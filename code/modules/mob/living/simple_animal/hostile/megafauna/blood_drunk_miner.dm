@@ -16,7 +16,7 @@ Difficulty: Medium
 
 /mob/living/simple_animal/hostile/megafauna/blood_drunk_miner
 	name = "blood-drunk miner"
-	desc = "A miner destined to wander forever, engaged in an endless hunt."
+	desc = "Шахтер, которому суждено скитаться вечно, занятый бесконечной охотой."
 	health = 2100
 	maxHealth = 2100
 	icon_state = "miner"
@@ -297,7 +297,7 @@ Difficulty: Medium
 /obj/item/gps/internal/miner
 	icon_state = null
 	gpstag = "Resonant Signal"
-	desc = "The sweet blood, oh, it sings to me."
+	desc = "Сладкая кровь, о, она поет мне."
 	invisibility = 100
 
 /mob/living/simple_animal/hostile/megafauna/blood_drunk_miner/guidance
@@ -310,7 +310,7 @@ Difficulty: Medium
 
 /mob/living/simple_animal/hostile/megafauna/blood_drunk_miner/doom
 	name = "hostile-environment miner"
-	desc = "A miner destined to hop across dimensions for all eternity, hunting anomalous creatures."
+	desc = "Шахтер, которому суждено вечно прыгать по измерениям, охотясь на аномальных существ."
 	speed = 8
 	move_to_delay = 8
 	ranged_cooldown_time = 8

@@ -1,5 +1,5 @@
 /obj/item/storage/backpack/duffelbag/syndie/med/sleeperbundle
-	desc = "A large duffel bag containing various knockout chemicals, a handheld chem sprayer, tear gas grenade, a Donksoft assault rifle, box of riot grade darts, a dart pistol, and a box of syringes."
+	desc = "Большая спортивная сумка, содержащая различные оглушающие химикаты, ручной химический распылитель, гранату со слезоточивым газом, штурмовую винтовку Donksoft, коробку дротиков для массовых беспорядков, пистолет-дротик и коробку шприцов."
 
 /obj/item/storage/backpack/duffelbag/syndie/med/sleeperbundle/PopulateContents()
 	new /obj/item/reagent_containers/spray/chemsprayer/sleeper(src)
@@ -12,7 +12,7 @@
 
 /obj/item/storage/backpack/sloogshell
 	name = "Sloog shell"
-	desc = "A large shell, belonging to probably a very large snail or slug... Wait... It can store things?"
+	desc = "Большая раковина, принадлежащая, вероятно, очень большой улитке или слизню... Подождите... В ней можно хранить вещи?"
 	icon = 'modular_splurt/icons/obj/storage.dmi'
 	icon_state = "sloog_backpack"
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/64_back.dmi'

@@ -1,6 +1,6 @@
 /obj/item/assembly/health
 	name = "health sensor"
-	desc = "Used for scanning and monitoring health."
+	desc = "Используется для сканирования и мониторинга здоровья."
 	icon_state = "health"
 	custom_materials = list(/datum/material/iron=800, /datum/material/glass=200)
 	attachable = TRUE

@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/food/snacks/donut/semen
 	name = "\"cream\" donut"
-	desc = "That cream looks a little runny..."
+	desc = "Крем кажется немного жидким..."
 	icon = 'modular_splurt/icons/obj/food/donut.dmi'
 	icon_state = "donut_cum"
 	bitesize = 10

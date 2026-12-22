@@ -3,7 +3,7 @@
 
 /obj/item/clothing/mask/gas/radmask
 	name = "radiation mask"
-	desc = "An mask that somewhat protects the user from radiation. Not as effective like a radiation hood, but is better than nothing."
+	desc = "Маска, которая в некоторой степени защищает пользователя от радиации. Не так эффективно, как радиационный капюшон, но лучше, чем ничего."
 	icon = 'modular_splurt/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/mask.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/mask_muzzle.dmi'
@@ -23,7 +23,7 @@
 // GWTB-inspired thing wooo
 /obj/item/clothing/mask/gas/goner
 	name = "operative trencher gas mask"
-	desc = "A protective, head-covering mask. This gas mask model is made by mooks and romantically apocalyptic people. It even have proper filter on!"
+	desc = "Защитная маска, закрывающая голову. Эту модель противогаза сделали дураки и романтически-апокалиптические люди. У него даже есть соответствующий фильтр!"
 	icon = 'modular_splurt/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/mask.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/mask_muzzle.dmi'
@@ -33,13 +33,13 @@
 
 /obj/item/clothing/mask/gas/goner/basic
 	name = "trencher gas mask"
-	desc = "A head-covering mask. This gas mask model is made by mooks and romantically apocalyptic people. Still isn't good for blocking gas flow."
+	desc = "Маска, закрывающая голову. Эту модель противогаза сделали дураки и романтически-апокалиптические люди. Все еще не подходит для блокировки потока газа."
 	armor_type = /datum/armor/none
 
 // Cosmetic gas mask for Bane Syndrome (masked_mook)
 /obj/item/clothing/mask/gas/cosmetic
 	name = "aesthetic gas mask"
-	desc = "A face-covering mask that resembles a traditional gas mask, but without the breathing functionality."
+	desc = "Маска, закрывающая лицо, напоминающая традиционный противогаз, но без функции дыхания."
 	clothing_flags = NONE
 	gas_transfer_coefficient = 0
 	permeability_coefficient = 0
@@ -47,7 +47,7 @@
 //Dr. K's Mask
 /obj/item/clothing/mask/gas/tscmask
 	name = "TSC mask"
-	desc = "An old mask from a lost time. Does not guarantee protection against transfurmation."
+	desc = "Старая маска из потерянного времени. Не гарантирует защиту от трансформации."
 	icon = 'modular_splurt/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/mask.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/mask_muzzle.dmi'

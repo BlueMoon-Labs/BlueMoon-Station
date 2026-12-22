@@ -1,6 +1,6 @@
 /obj/item/encryptionkey
 	name = "standard encryption key"
-	desc = "An encryption key for a radio headset."
+	desc = "Ключ шифрования для радиогарнитуры."
 	icon = 'icons/obj/radio.dmi'
 	icon_state = "cypherkey"
 	w_class = WEIGHT_CLASS_TINY
@@ -15,7 +15,7 @@
 /obj/item/encryptionkey/Initialize(mapload)
 	. = ..()
 	if(!length(channels) && !translate_binary)
-		desc = "An encryption key for a radio headset. Has no special codes in it. You should probably tell a coder!"
+		desc = "Ключ шифрования для радиогарнитуры. Никаких специальных кодов в нем нет. Вероятно, вам следует рассказать программисту!"
 
 /obj/item/encryptionkey/examine(mob/user)
 	. = ..()
@@ -123,7 +123,7 @@
 
 /obj/item/encryptionkey/heads/qm
 	name = "\proper The Quartermaster's Encryption Key"
-	desc = "An encryption key for a radio headset.  Channels are as follows: :u - supply, :c - command."
+	desc = "Ключ шифрования для радиогарнитуры.  Каналы следующие: :u – снабжение, :c – управление."
 	icon_state = "hop_cypherkey"
 	channels = list(RADIO_CHANNEL_SUPPLY = 1, RADIO_CHANNEL_COMMAND = 1)
 

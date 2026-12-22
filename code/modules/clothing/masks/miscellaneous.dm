@@ -1,6 +1,6 @@
 /obj/item/clothing/mask/muzzle
 	name = "muzzle"
-	desc = "To stop that awful noise."
+	desc = "Чтобы остановить этот ужасный шум."
 	icon_state = "muzzle"
 	item_state = "blindfold"
 	flags_cover = MASKCOVERSMOUTH
@@ -67,7 +67,7 @@
 
 /obj/item/clothing/mask/surgical
 	name = "sterile mask"
-	desc = "A sterile mask designed to help prevent the spread of diseases."
+	desc = "Стерильная маска, предназначенная для предотвращения распространения заболеваний."
 	icon_state = "sterile"
 	item_state = "sterile"
 	w_class = WEIGHT_CLASS_TINY
@@ -83,7 +83,7 @@
 
 /obj/item/clothing/mask/surgical/aesthetic
 	name = "aesthetic sterile mask"
-	desc = "A sterile mask designed to help prevent the spread of diseases. This one doesn't seem like it does a whole lot, somehow."
+	desc = "Стерильная маска, предназначенная для предотвращения распространения заболеваний. Почему-то кажется, что этот не так уж и много делает."
 	flags_inv = null
 	flags_cover = null
 	visor_flags_inv = null
@@ -96,14 +96,14 @@
 
 /obj/item/clothing/mask/fakemoustache
 	name = "fake moustache"
-	desc = "Warning: moustache is fake."
+	desc = "Внимание: усы искусственные."
 	icon_state = "fake-moustache"
 	flags_inv = HIDEFACE
 	mutantrace_variation = STYLE_MUZZLE
 
 /obj/item/clothing/mask/fakemoustache/italian
 	name = "italian moustache"
-	desc = "Made from authentic Italian moustache hairs. Gives the wearer an irresistable urge to gesticulate wildly."
+	desc = "Изготовлен из настоящих итальянских волосков усов. Вызывает у владельца непреодолимое желание бурно жестикулировать."
 	modifies_speech = TRUE
 
 /obj/item/clothing/mask/fakemoustache/italian/handle_speech(datum/source, list/speech_args)
@@ -127,7 +127,7 @@
 
 /obj/item/clothing/mask/joy
 	name = "Emotional Mask"
-	desc = "Express your happiness or hide your sorrows with this modular cutout."
+	desc = "Выразите свое счастье или скройте свои печали с помощью этого модульного выреза."
 	icon_state = "joy"
 	clothing_flags = ALLOWINTERNALS
 	mutantrace_variation = STYLE_MUZZLE
@@ -163,7 +163,7 @@
 
 /obj/item/clothing/mask/kitsune
 	name = "Kitsune Mask"
-	desc = "An oriental styled porcelain mask."
+	desc = "Фарфоровая маска в восточном стиле."
 	icon = 'icons/obj/clothing/masks/kitsune.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/mask/kitsune.dmi'
 	icon_state = "kitsune"
@@ -194,7 +194,7 @@
 
 /obj/item/clothing/mask/pig
 	name = "pig mask"
-	desc = "A rubber pig mask with a builtin voice modulator."
+	desc = "Резиновая маска свинки со встроенным голосовым модулятором."
 	icon = 'icons/obj/clothing/masks/animal.dmi'
 	icon_state = "pig"
 	item_state = "pig"
@@ -209,7 +209,7 @@
 
 /obj/item/clothing/mask/pig/cursed //needs to be different otherwise you could turn the speedmodification off and on
 	name = "Pig face"
-	desc = "It looks like a mask, but closer inspection reveals it's melded onto this persons face!" //It's only ever going to be attached to your face.
+	desc = "Это похоже на маску, но при ближайшем рассмотрении оказывается, что она слилась с лицом этого человека!" //It's only ever going to be attached to your face.
 	flags_inv = HIDEFACIALHAIR
 	clothing_flags = NONE
 
@@ -221,7 +221,7 @@
 ///frog mask - reeee!!
 /obj/item/clothing/mask/frog
 	name = "frog mask"
-	desc = "An ancient mask carved in the shape of a frog.<br> Sanity is like gravity, all it needs is a push."
+	desc = "Древняя маска, вырезанная в форме лягушки.<br> Разум подобен гравитации: все, что ему нужно, — это толчок."
 	icon = 'icons/obj/clothing/masks/animal.dmi'
 	icon_state = "frog"
 	item_state = "frog"
@@ -252,7 +252,7 @@
 
 /obj/item/clothing/mask/cowmask
 	name = "Cow mask with a builtin voice modulator."
-	desc = "A rubber cow mask,"
+	desc = "Резиновая маска коровы,"
 	icon_state = "cowmask"
 	item_state = "cowmask"
 	clothing_flags = VOICEBOX_TOGGLABLE
@@ -267,7 +267,7 @@
 
 /obj/item/clothing/mask/cowmask/cursed
 	name = "cow face"
-	desc = "It looks like a cow mask, but closer inspection reveals it's melded onto this persons face!"
+	desc = "Выглядит как маска коровы, но при ближайшем рассмотрении оказывается, что она слилась с лицом этого человека!"
 	flags_inv = HIDEFACIALHAIR
 	clothing_flags = NONE
 
@@ -278,7 +278,7 @@
 
 /obj/item/clothing/mask/horsehead
 	name = "horse head mask"
-	desc = "A mask made of soft vinyl and latex, representing the head of a horse."
+	desc = "Маска из мягкого винила и латекса, изображающая голову лошади."
 	icon = 'icons/obj/clothing/masks/animal.dmi'
 	icon_state = "horsehead"
 	item_state = "horsehead"
@@ -293,7 +293,7 @@
 
 /obj/item/clothing/mask/horsehead/cursed
 	name = "horse face"
-	desc = "It initially looks like a mask, but it's melded into the poor person's face."
+	desc = "Первоначально оно выглядит как маска, но сливается с лицом бедняка."
 	clothing_flags = NONE
 	flags_inv = HIDEFACIALHAIR
 
@@ -304,7 +304,7 @@
 
 /obj/item/clothing/mask/rat
 	name = "rat mask"
-	desc = "A mask made of soft vinyl and latex, representing the head of a rat."
+	desc = "Маска из мягкого винила и латекса, изображающая голову крысы."
 	icon = 'icons/obj/clothing/masks/animal.dmi'
 	icon_state = "rat"
 	flags_inv = HIDEFACE
@@ -312,49 +312,49 @@
 
 /obj/item/clothing/mask/rat/fox
 	name = "fox mask"
-	desc = "A mask made of soft vinyl and latex, representing the head of a fox."
+	desc = "Маска из мягкого винила и латекса, изображающая голову лисы."
 	icon = 'icons/obj/clothing/masks/animal.dmi'
 	icon_state = "fox"
 
 /obj/item/clothing/mask/rat/bee
 	name = "bee mask"
-	desc = "A mask made of soft vinyl and latex, representing the head of a bee."
+	desc = "Маска из мягкого винила и латекса, изображающая голову пчелы."
 	icon = 'icons/obj/clothing/masks/animal.dmi'
 	icon_state = "bee"
 
 /obj/item/clothing/mask/rat/bear
 	name = "bear mask"
-	desc = "A mask made of soft vinyl and latex, representing the head of a bear."
+	desc = "Маска из мягкого винила и латекса, изображающая голову медведя."
 	icon = 'icons/obj/clothing/masks/animal.dmi'
 	icon_state = "bear"
 
 /obj/item/clothing/mask/rat/bat
 	name = "bat mask"
-	desc = "A mask made of soft vinyl and latex, representing the head of a bat."
+	desc = "Маска из мягкого винила и латекса, изображающая голову летучей мыши."
 	icon = 'icons/obj/clothing/masks/animal.dmi'
 	icon_state = "bat"
 
 /obj/item/clothing/mask/rat/raven
 	name = "raven mask"
-	desc = "A mask made of soft vinyl and latex, representing the head of a raven."
+	desc = "Маска из мягкого винила и латекса, изображающая голову ворона."
 	icon = 'icons/obj/clothing/masks/animal.dmi'
 	icon_state = "raven"
 
 /obj/item/clothing/mask/rat/jackal
 	name = "jackal mask"
-	desc = "A mask made of soft vinyl and latex, representing the head of a jackal."
+	desc = "Маска из мягкого винила и латекса, изображающая голову шакала."
 	icon = 'icons/obj/clothing/masks/animal.dmi'
 	icon_state = "jackal"
 
 /obj/item/clothing/mask/rat/tribal
 	name = "tribal mask"
-	desc = "A mask carved out of wood, detailed carefully by hand."
+	desc = "Маска, вырезанная из дерева, тщательно детализированная вручную."
 	icon_state = "bumba"
 	item_state = "bumba"
 
 /obj/item/clothing/mask/bandana
 	name = "botany bandana"
-	desc = "A fine bandana with nanotech lining and a hydroponics pattern."
+	desc = "Изящная бандана с нанотехнологической подкладкой и рисунком гидропоники."
 	w_class = WEIGHT_CLASS_TINY
 	flags_cover = MASKCOVERSMOUTH
 	flags_inv = HIDEFACE|HIDEFACIALHAIR
@@ -384,7 +384,7 @@
 		if(user.is_holding(src))
 			var/obj/item/clothing/neck/neckerchief/nk = new(src)
 			nk.name = "[name] neckerchief"
-			nk.desc = "[desc] It's tied up like a neckerchief."
+			nk.desc = "[desc] Он завязан как шейный платок."
 			nk.icon_state = icon_state
 			nk.sourceBandanaType = src.type
 			var/currentHandIndex = user.get_held_index_of_item(src)
@@ -397,51 +397,51 @@
 
 /obj/item/clothing/mask/bandana/red
 	name = "red bandana"
-	desc = "A fine red bandana with nanotech lining."
+	desc = "Тонкая красная бандана с подкладкой из нанотехнологий."
 	icon_state = "bandred"
 
 /obj/item/clothing/mask/bandana/blue
 	name = "blue bandana"
-	desc = "A fine blue bandana with nanotech lining."
+	desc = "Тонкая синяя бандана с подкладкой из нанотехнологий."
 	icon_state = "bandblue"
 
 /obj/item/clothing/mask/bandana/green
 	name = "green bandana"
-	desc = "A fine green bandana with nanotech lining."
+	desc = "Прекрасная зеленая бандана с подкладкой из нанотехнологий."
 	icon_state = "bandgreen"
 
 /obj/item/clothing/mask/bandana/gold
 	name = "gold bandana"
-	desc = "A fine gold bandana with nanotech lining."
+	desc = "Изысканная золотая бандана с подкладкой из нанотехнологий."
 	icon_state = "bandgold"
 
 /obj/item/clothing/mask/bandana/black
 	name = "black bandana"
-	desc = "A fine black bandana with nanotech lining."
+	desc = "Тонкая черная бандана с подкладкой из нанотехнологий."
 	icon_state = "bandblack"
 
 /obj/item/clothing/mask/bandana/skull
 	name = "skull bandana"
-	desc = "A fine black bandana with nanotech lining and a skull emblem."
+	desc = "Прекрасная черная бандана с подкладкой из нанотехнологий и эмблемой в виде черепа."
 	icon_state = "bandskull"
 
 /obj/item/clothing/mask/mummy
 	name = "mummy mask"
-	desc = "Ancient bandages."
+	desc = "Древние повязки."
 	icon_state = "mummy_mask"
 	item_state = "mummy_mask"
 	flags_inv = HIDEFACE|HIDEHAIR|HIDEFACIALHAIR
 
 /obj/item/clothing/mask/scarecrow
 	name = "sack mask"
-	desc = "A burlap sack with eyeholes."
+	desc = "Мешковинный мешок с отверстиями для глаз."
 	icon_state = "scarecrow_sack"
 	item_state = "scarecrow_sack"
 	flags_inv = HIDEFACE|HIDEHAIR|HIDEFACIALHAIR
 
 /obj/item/clothing/mask/gondola
 	name = "gondola mask"
-	desc = "Genuine gondola fur."
+	desc = "Натуральный мех гондолы."
 	icon = 'icons/obj/clothing/masks/animal.dmi'
 	icon_state = "gondola"
 	item_state = "gondola"
@@ -465,12 +465,12 @@
 
 /obj/item/clothing/mask/bandana/durathread
 	name = "durathread bandana"
-	desc =  "A bandana made from durathread, you wish it would provide some protection to its wearer, but it's far too thin..."
+	desc =  "Бандана из дюрнита, хотелось бы, чтобы она обеспечивала некоторую защиту своему владельцу, но она слишком тонкая..."
 	icon_state = "banddurathread"
 
 /obj/item/clothing/mask/paper
 	name = "paper mask"
-	desc = "A neat, circular mask made out of paper."
+	desc = "Аккуратная круглая маска из бумаги."
 	icon_state = "plainmask"
 	icon = 'icons/obj/clothing/masks/paper_mask.dmi'
 	flags_inv = HIDEFACE|HIDEFACIALHAIR

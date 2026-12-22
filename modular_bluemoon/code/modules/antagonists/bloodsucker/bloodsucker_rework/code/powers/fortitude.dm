@@ -1,6 +1,6 @@
 /datum/action/cooldown/bloodsucker/fortitude
 	name = "Fortitude"
-	desc = "Withstand egregious physical wounds and walk away from attacks that would stun, pierce, and dismember lesser beings."
+	desc = "Выдержите ужасающие физические ранения и уклонитесь от атак, которые могут оглушить, пронзить и расчленить меньшие существа."
 	button_icon_state = "power_fortitude"
 	power_explanation = "Fortitude:\n\
 		Activating Fortitude will provide pierce, stun and dismember immunity.\n\

@@ -29,7 +29,7 @@
 
 /obj/item/disk/design_disk/plant_disk
 	name = "Plant Disk Blueprints"
-	desc = "A disk to be uploaded into the autolathen for more plant disks."
+	desc = "Диск, который необходимо загрузить в автолатен для получения дополнительных заводских дисков."
 	icon_state = "datadisk1"
 	max_blueprints = 1
 
@@ -42,7 +42,7 @@
 
 /obj/item/disk/design_disk/golem_shell
 	name = "Golem Creation Disk"
-	desc = "A gift from the Liberator."
+	desc = "Подарок от Освободителя."
 	icon_state = "datadisk1"
 	max_blueprints = 1
 
@@ -53,7 +53,7 @@
 
 /datum/design/golem_shell
 	name = "Golem Shell Construction"
-	desc = "Allows for the construction of a Golem Shell."
+	desc = "Позволяет построить панцирь голема."
 	id = "golem"
 	build_type = AUTOLATHE
 	materials = list(/datum/material/iron = 40000)
@@ -64,7 +64,7 @@
 	name = "incomplete free golem shell"
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "construct"
-	desc = "The incomplete body of a golem. Add ten sheets of any mineral to finish."
+	desc = "Неполное тело голема. Для завершения добавьте десять листов любого минерала."
 	var/shell_type = /obj/effect/mob_spawn/human/golem
 	var/has_owner = FALSE //if the resulting golem obeys someone
 	w_class = WEIGHT_CLASS_BULKY
@@ -230,7 +230,7 @@
 
 /obj/item/radio/headset/ds1
 	name = "DS-1 Headset"
-	desc = "A bowman headset with a large red cross on the earpiece, has a small 'IP' written on the top strap. Protects the ears from flashbangs."
+	desc = "Гарнитура Bowman с большим красным крестом на наушнике и маленькой надписью «IP» на верхнем ремешке. Защищает уши от светошумовых гранат."
 	icon_state = "syndie_headset"
 	radiosound = 'modular_sand/sound/radio/syndie.ogg'
 	freqlock = TRUE
@@ -238,7 +238,7 @@
 
 /obj/item/radio/headset/ds2
 	name = "DS-2 Headset"
-	desc = "A bowman headset with a large red cross on the earpiece, has a small 'IP' written on the top strap. Protects the ears from flashbangs."
+	desc = "Гарнитура Bowman с большим красным крестом на наушнике и маленькой надписью «IP» на верхнем ремешке. Защищает уши от светошумовых гранат."
 	icon_state = "syndie_headset"
 	radiosound = 'modular_sand/sound/radio/syndie.ogg'
 	freqlock = TRUE
@@ -246,14 +246,14 @@
 
 /obj/item/radio/headset/ds2/command
 	name = "DS-2 Command Headset"
-	desc = "A commanding headset to gather your underlings. Protects the ears from flashbangs."
+	desc = "Командирская гарнитура для сбора подчиненных. Защищает уши от светошумовых гранат."
 	keyslot = new /obj/item/encryptionkey/headset_syndicate/ds2
 	keyslot2 = new /obj/item/encryptionkey/headset_syndicate/ds1
 	command = TRUE
 
 /obj/item/radio/headset/ds1/comms
 	name = "Universal DS Command Headset"
-	desc = "A commanding headset to gather your underlings. Protects the ears from flashbangs."
+	desc = "Командирская гарнитура для сбора подчиненных. Защищает уши от светошумовых гранат."
 	keyslot = new /obj/item/encryptionkey/headset_syndicate/ds2
 	keyslot2 = new /obj/item/encryptionkey/headset_syndicate/ds1
 	command = TRUE

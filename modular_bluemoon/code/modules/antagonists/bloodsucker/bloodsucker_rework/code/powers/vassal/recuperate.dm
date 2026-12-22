@@ -1,7 +1,7 @@
 /// Used by Vassals
 /datum/action/cooldown/bloodsucker/recuperate
 	name = "Sanguine Recuperation"
-	desc = "Slowly heals you overtime using your master's blood, in exchange for some of your own blood and effort."
+	desc = "Медленно исцеляет вас сверхурочно, используя кровь вашего хозяина в обмен на часть вашей собственной крови и усилий."
 	button_icon_state = "power_recup"
 	power_explanation = "Recuperate:\n\
 		Activating this Power will begin to heal your wounds.\n\

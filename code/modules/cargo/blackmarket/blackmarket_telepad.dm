@@ -11,7 +11,7 @@
 
 /obj/machinery/ltsrbt
 	name = "Long-To-Short-Range-Bluespace-Transciever"
-	desc = "The LTSRBT is a compact teleportation machine for recieving and sending items outside the station and inside the station.\nUsing teleportation frequencies stolen from NT it is near undetectable.\nEssential for any illegal market operations on NT stations.\n"
+	desc = "LTSRBT — это компактная телепортационная машина для получения и отправки предметов за пределы станции и внутри станции. \nИспользуя частоты телепортации, украденные у NT, ее практически невозможно обнаружить. \nНезаменим для любых незаконных рыночных операций на станциях NT. \n"
 	icon_state = "exonet_node"
 	circuit = /obj/item/circuitboard/machine/ltsrbt
 	density = TRUE

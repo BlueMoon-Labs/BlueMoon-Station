@@ -1,6 +1,6 @@
 /datum/supply_pack/engineering/gasminer
 	name = "Gas miner"
-	desc = "Here's a gas miner circuitboard, that can generate any of four next gases - oxygen, nitrogen, plasma and carbon dioxide. Requires activated pyroclastic anomaly core."
+	desc = "Вот схема газодобывающего устройства, которая может генерировать любой из четырех следующих газов: кислород, азот, плазму и углекислый газ. Требуется активированное ядро ​​пирокластической аномалии."
 	cost = 10000
 	contains = list(/obj/item/circuitboard/machine/gas_miner)
 	crate_name = "gas miner circuitboard"
@@ -65,7 +65,7 @@
 
 /datum/supply_pack/engineering/cyborg_advexting
 	name = "Cyborg Upgrade Module (Advanced Fire Extinguisher)"
-	desc = "Atmospheric Technician-grade extinguisher for cyborg use. Can surpass most dangerous flames. Requires specialized foam tank to refill."
+	desc = "Атмосферный огнетушитель технического уровня для использования киборгами. Может превзойти самое опасное пламя. Для заправки требуется специальный резервуар для пены."
 	cost = 12000
 	contains = list(/obj/item/borg/upgrade/extinguisher_adv)
 	crate_name = "Cyborg Upgrade Module"

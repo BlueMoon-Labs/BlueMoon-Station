@@ -1,7 +1,7 @@
 // Starthistle
 /obj/item/seeds/starthistle
 	name = "pack of starthistle seeds"
-	desc = "A robust species of weed that often springs up in-between the cracks of spaceship parking lots. Grind down these seeds for a substitution for mustardgrind."
+	desc = "Крепкий вид сорняков, который часто растет в щелях стоянок космических кораблей. Измельчите эти семена, чтобы заменить горчичный порошок."
 	icon_state = "seed-starthistle"
 	species = "starthistle"
 	plantname = "Starthistle"
@@ -33,7 +33,7 @@
 // Corpse flower
 /obj/item/seeds/starthistle/corpse_flower
 	name = "pack of corpse flower seeds"
-	desc = "A species of plant that emits a horrible odor. The odor stops being produced in difficult atmospheric conditions."
+	desc = "Вид растения, издающего ужасный запах. Запах перестает проявляться в сложных атмосферных условиях."
 	icon_state = "seed-corpse-flower"
 	species = "corpse-flower"
 	plantname = "Corpse flower"
@@ -66,7 +66,7 @@
 //Galaxy Thistle
 /obj/item/seeds/galaxythistle
 	name = "pack of galaxythistle seeds"
-	desc = "An impressive species of weed that is thought to have evolved from the simple milk thistle. Contains flavolignans that can help repair a damaged liver."
+	desc = "Впечатляющий вид сорняков, который, как полагают, произошел от простого расторопши. Содержит флаволигнаны, которые могут помочь восстановить поврежденную печень."
 	icon_state = "seed-galaxythistle"
 	species = "galaxythistle"
 	plantname = "Galaxythistle"
@@ -91,7 +91,7 @@
 /obj/item/reagent_containers/food/snacks/grown/galaxythistle
 	seed = /obj/item/seeds/galaxythistle
 	name = "galaxythistle flower head"
-	desc = "This spiny cluster of florets reminds you of the highlands."
+	desc = "Эта колючая гроздь цветков напоминает вам о высокогорье."
 	icon_state = "galaxythistle"
 	filling_color = "#1E7549"
 	bitesize_mod = 3
@@ -102,7 +102,7 @@
 // Cabbage
 /obj/item/seeds/cabbage
 	name = "pack of cabbage seeds"
-	desc = "These seeds grow into cabbages."
+	desc = "Из этих семян вырастает капуста."
 	icon_state = "seed-cabbage"
 	species = "cabbage"
 	plantname = "Cabbages"
@@ -123,7 +123,7 @@
 /obj/item/reagent_containers/food/snacks/grown/cabbage
 	seed = /obj/item/seeds/cabbage
 	name = "cabbage"
-	desc = "Ewwwwwwwwww. Cabbage."
+	desc = "Фууууууу. Капуста."
 	icon_state = "cabbage"
 	filling_color = "#90EE90"
 	bitesize_mod = 2
@@ -133,7 +133,7 @@
 // Sugarcane
 /obj/item/seeds/sugarcane
 	name = "pack of sugarcane seeds"
-	desc = "These seeds grow into sugarcane."
+	desc = "Из этих семян вырастает сахарный тростник."
 	icon_state = "seed-sugarcane"
 	species = "sugarcane"
 	plantname = "Sugarcane"
@@ -151,7 +151,7 @@
 /obj/item/reagent_containers/food/snacks/grown/sugarcane
 	seed = /obj/item/seeds/sugarcane
 	name = "sugarcane"
-	desc = "Sickly sweet."
+	desc = "Приторно-сладкий."
 	icon_state = "sugarcane"
 	filling_color = "#FFD700"
 	bitesize_mod = 2
@@ -161,7 +161,7 @@
 // Gatfruit
 /obj/item/seeds/gatfruit
 	name = "pack of gatfruit seeds"
-	desc = "These seeds grow into .357 revolvers."
+	desc = "Из этих семян вырастают револьверы .357."
 	icon_state = "seed-gatfruit"
 	species = "gatfruit"
 	plantname = "Gatfruit Tree"
@@ -181,7 +181,7 @@
 /obj/item/reagent_containers/food/snacks/grown/shell/gatfruit
 	seed = /obj/item/seeds/gatfruit
 	name = "gatfruit"
-	desc = "It smells like burning."
+	desc = "Пахнет горелым."
 	icon_state = "gatfruit"
 	trash = /obj/item/gun/ballistic/revolver/gatfruit
 	bitesize_mod = 2
@@ -206,7 +206,7 @@
 //Cherry Bombs
 /obj/item/seeds/cherry/bomb
 	name = "pack of cherry bomb pits"
-	desc = "They give you vibes of dread and frustration."
+	desc = "Они вызывают у вас чувство страха и разочарования."
 	icon_state = "seed-cherry_bomb"
 	species = "cherry_bomb"
 	plantname = "Cherry Bomb Tree"
@@ -217,7 +217,7 @@
 
 /obj/item/reagent_containers/food/snacks/grown/cherry_bomb
 	name = "cherry bombs"
-	desc = "You think you can hear the hissing of a tiny fuse."
+	desc = "Вам кажется, что вы слышите шипение крошечного предохранителя."
 	icon_state = "cherry_bomb"
 	filling_color = rgb(20, 20, 20)
 	seed = /obj/item/seeds/cherry/bomb
@@ -253,7 +253,7 @@
 // Coconut
 /obj/item/seeds/coconut
 	name = "pack of coconut seeds"
-	desc = "They're seeds that grow into coconut palm trees."
+	desc = "Это семена, из которых вырастают кокосовые пальмы."
 	icon_state = "seed-coconut"
 	species = "coconut"
 	plantname = "Coconut Palm Tree"
@@ -270,7 +270,7 @@
 /obj/item/reagent_containers/food/snacks/grown/coconut
 	seed = /obj/item/seeds/coconut
 	name = "coconut"
-	desc = "Hard shell of a nut containing delicious milk inside. Perhaps try using something sharp?"
+	desc = "Твердая скорлупа ореха, содержащая внутри вкусное молоко. Может быть, попробовать использовать что-нибудь острое?"
 	icon_state = "coconut"
 	item_state = "coconut"
 	possible_transfer_amounts = list(5, 10, 15, 20, 25, 30, 50)
@@ -326,7 +326,7 @@
 		user.show_message("<span class='notice'>You cut the fuse!</span>", MSG_VISUAL)
 		playsound(user, W.hitsound, 50, 1, -1)
 		icon_state = "coconut_carved"
-		desc = "A coconut. This one's got a hole in it."
+		desc = "Кокос. В этом есть дырка."
 		name = "coconut"
 		defused = TRUE
 		fused = FALSE
@@ -346,7 +346,7 @@
 			log_grief("[key_name(user)] primed a coconut grenade for detonation at [AREACOORD(user)]")
 			addtimer(CALLBACK(src, PROC_REF(prime)), 5 SECONDS)
 			icon_state = "coconut_grenade_active"
-			desc = "RUN!"
+			desc = "БЕГИТЕ!"
 			if(!seed.get_gene(/datum/plant_gene/trait/glow))
 				light_color = "#FFCC66" //for the fuse
 				set_light(3, 0.8)
@@ -359,7 +359,7 @@
 			W.use(1)
 			fused = TRUE
 			icon_state = "coconut_grenade"
-			desc = "A makeshift bomb made out of a coconut. You estimate the fuse is long enough for 5 seconds."
+			desc = "Самодельная бомба из кокоса. По вашим оценкам, предохранителя хватит на 5 секунд."
 			name = "coconut bomb"
 			return
 	//ADDING STRAW LOGIC
@@ -368,7 +368,7 @@
 		straw = TRUE
 		W.use(1)
 		icon_state += "_straw"
-		desc = "You can already feel like you're on a tropical vacation."
+		desc = "Вы уже можете почувствовать, что находитесь на тропическом отдыхе."
 		return
 	//OPENING THE NUT LOGIC
 	if (!carved && !chopped)
@@ -381,7 +381,7 @@
 			reagent_flags = OPENCONTAINER
 			reagents.reagents_holder_flags |= OPENCONTAINER
 			icon_state = screwdrivered ? "coconut_carved" : "coconut_chopped"
-			desc = "A coconut. [screwdrivered ? "This one's got a hole in it" : "This one's sliced open, with all its delicious contents for your eyes to savour"]."
+			desc = "Кокос. [screwdrivered ? "В нём проделано отверстие" : "Он разрезан, открывая взору всё своё аппетитное содержимое"]."
 			playsound(user, W.hitsound, 50, 1, -1)
 			return
 	return ..()
@@ -526,7 +526,7 @@
 
 /obj/item/seeds/aloe
 	name = "pack of aloe seeds"
-	desc = "These seeds grow into aloe."
+	desc = "Из этих семян вырастает алоэ."
 	icon_state = "seed-aloe"
 	species = "aloe"
 	plantname = "Aloe"
@@ -543,7 +543,7 @@
 /obj/item/reagent_containers/food/snacks/grown/aloe
 	seed = /obj/item/seeds/aloe
 	name = "aloe"
-	desc = "Cut leaves from the aloe plant."
+	desc = "Срежьте листья с растения алоэ."
 	icon_state = "aloe"
 	filling_color = "#90EE90"
 	bitesize_mod = 5

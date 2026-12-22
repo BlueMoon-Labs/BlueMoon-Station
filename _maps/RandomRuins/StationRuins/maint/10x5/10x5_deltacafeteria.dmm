@@ -102,7 +102,7 @@
 	dir = 8
 	},
 /obj/machinery/microwave{
-	desc = "Cooks and boils stuff, somehow.";
+	desc = "Как-то готовит и варит что-нибудь.";
 	pixel_x = -3;
 	pixel_y = 5
 	},
@@ -250,7 +250,7 @@
 /area/template_noop)
 "z" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
 	name = "old sink";
 	pixel_y = 28
 	},

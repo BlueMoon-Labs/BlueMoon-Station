@@ -2,7 +2,7 @@
 // This is a base type, use subtypes on the map.
 /obj/structure/disposalpipe/sorting
 	name = "sorting disposal pipe"
-	desc = "An underfloor disposal pipe with a sorting mechanism."
+	desc = "Подпольная сливная труба с сортировочным механизмом."
 	icon_state = "pipe-j1s"
 	initialize_dirs = DISP_DIR_RIGHT | DISP_DIR_FLIP
 	canclank = TRUE
@@ -82,7 +82,7 @@
 
 // Wrap sorting junction, sorts objects destined for the mail office mail table (tomail = 1)
 /obj/structure/disposalpipe/sorting/wrap
-	desc = "An underfloor disposal pipe which sorts wrapped and unwrapped objects."
+	desc = "Труба для утилизации под полом, которая сортирует упакованные и развернутые предметы."
 	flip_type = /obj/structure/disposalpipe/sorting/wrap/flip
 	initialize_dirs = DISP_DIR_RIGHT | DISP_DIR_FLIP
 

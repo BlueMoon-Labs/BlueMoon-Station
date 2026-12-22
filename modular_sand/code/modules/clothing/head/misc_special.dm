@@ -1,6 +1,6 @@
 /obj/item/clothing/head/goatpelt
 	name = "goat pelt hat"
-	desc = "Fuzzy and Warm!"
+	desc = "Пушистый и теплый!"
 	icon = 'modular_sand/icons/obj/clothing/hats.dmi'
 	icon_state = "goatpelt"
 	mob_overlay_icon = 'modular_sand/icons/mob/clothing/head.dmi'
@@ -9,7 +9,7 @@
 
 /obj/item/clothing/head/goatpelt/king
 	name = "king goat pelt hat"
-	desc = "Fuzzy, Warm and Robust!"
+	desc = "Нежный, теплый и прочный!"
 	icon_state = "goatpelt"
 	item_state = "goatpelt"
 	color = "#ffd700"
@@ -30,7 +30,7 @@
 
 /obj/item/clothing/head/goatpope
 	name = "goat pope hat"
-	desc = "And on the seventh day King Goat said there will be cabbage!"
+	desc = "А на седьмой день Царь-Коза сказал, что будет капуста!"
 	mob_overlay_icon = 'modular_sand/icons/mob/large-worn-icons/64x64/head.dmi'
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 	icon = 'modular_sand/icons/obj/clothing/hats.dmi'

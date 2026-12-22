@@ -1,6 +1,6 @@
 /mob/living/simple_animal/qareen/verb/switch_gender()
 	set name = "Switch Gender"
-	set desc = "Allows you to set your gender."
+	set desc = "Позволяет вам установить свой пол."
 	set category = "Qareen"
 
 	if(stat != CONSCIOUS)
@@ -55,7 +55,7 @@
 
 /mob/living/simple_animal/qareen/verb/visibility()
 	set name = "Toggle Invisibility"
-	set desc = "Allows you to become visible."
+	set desc = "Позволяет стать видимым."
 	set category = "Qareen"
 
 	if(stat != CONSCIOUS)
@@ -90,7 +90,7 @@
 
 /mob/living/simple_animal/qareen/verb/changing_color()
 	set name = "Change Color"
-	set desc = "Allows you to change color."
+	set desc = "Позволяет менять цвет."
 	set category = "Qareen"
 
 	var/C = tgui_input_color(src, "Select Color", "Select color", "#ffffff")
@@ -99,7 +99,7 @@
 
 /mob/living/simple_animal/qareen/verb/return_home()
 	set name = "Return to Spawn"
-	set desc = "Allows you to return to your spawn position."
+	set desc = "Позволяет вернуться на позицию появления."
 	set category = "Qareen"
 
 	var/choice = tgui_alert(usr, "Do you wish to return to spawn? It will take a minute.", "Return to spawn?", list("Yes", "No"))
@@ -115,7 +115,7 @@
 // Essentially the ability to cryo - Flauros
 /mob/living/simple_animal/qareen/verb/qareen_ghostize()
 	set name = "Reliquinsh Form"
-	set desc = "Allows you to exit the physical realm and despawn, freeing up your ghost role slot."
+	set desc = "Позволяет вам выйти из физического мира и исчезнуть, освободив место для роли призрака."
 	set category = "Qareen"
 
 	if(alert("Would you like to relinquish your body and disappear? This action will delete your character and free your role slot.",,"Yes","No")!="Yes")

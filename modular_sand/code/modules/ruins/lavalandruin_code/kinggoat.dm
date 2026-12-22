@@ -4,7 +4,7 @@
 	initial_gas_mix = LAVALAND_DEFAULT_ATMOS
 	icon_state = "gold"
 	turf_flags = TURF_FLAGS_DEFAULT
-	desc = "Very rich floor made out of pure gold! This floor seems indestructible for some reason..."
+	desc = "Очень богатый пол из чистого золота! Почему-то этот пол кажется неразрушимым..."
 
 /turf/open/indestructible/diamond
 	name = "diamond floor"
@@ -12,7 +12,7 @@
 	initial_gas_mix = LAVALAND_DEFAULT_ATMOS
 	icon_state = "diamond"
 	turf_flags = TURF_FLAGS_DEFAULT
-	desc = "Very rich floor made out of pure diamond! This floor seems indestructible for some reason..."
+	desc = "Очень богатый пол из чистого алмаза! Почему-то этот пол кажется неразрушимым..."
 
 /obj/item/projectile/goat
 	name = "goat"
@@ -35,7 +35,7 @@
 
 /obj/item/gun/energy/goatgun
 	name = "goat gun"
-	desc = "Whoever you fire this at is gonna be in for a baaaaaaad surprise." //ha ha I am funny man please laugh HAHAHAHAHAHAHAHA
+	desc = "В кого бы ты ни выстрелил, его ждет офигенный сюрприз." //ha ha I am funny man please laugh HAHAHAHAHAHAHAHA
 	icon = 'modular_sand/icons/obj/guns/goatgun.dmi'
 	icon_state = "goat_gun"
 	item_state = "c20r"
@@ -47,7 +47,7 @@
 
 /obj/structure/ladder/unbreakable/goat
 	name = "Ladder Out of King Goats Lair"
-	desc = "Apparantly the exit was inside him the whole time...gross."
+	desc = "Судя по всему, выход все это время был внутри него… отвратительно."
 	resistance_flags = INDESTRUCTIBLE
 	id = "goatlayer"
 	height = 1

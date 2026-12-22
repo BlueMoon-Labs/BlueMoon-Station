@@ -5,7 +5,7 @@
 
 /obj/item/ammo_casing/a357/lewd
 	name = "Lewd .357 bullet casing"
-	desc = "A lewd .357 bullet casing."
+	desc = "Непристойная гильза от пули .357."
 	caliber = "lewd357"
 	projectile_type = /obj/item/projectile/bullet/a357/lewd
 
@@ -16,7 +16,7 @@
 
 /obj/item/gun/ballistic/revolver/russian/lewd
 	name = "\improper  Lewd russian revolver"
-	desc = "A Russian-made revolver for cumming games. Uses .357 ammo, and has a mechanism requiring you to spin the chamber before each trigger pull. Prepare for the embarrasment."
+	desc = "Револьвер российского производства для игр с каммингом. Использует патроны .357 и имеет механизм, требующий вращения патронника перед каждым нажатием на спусковой крючок. Приготовьтесь к смущению."
 	mag_type = /obj/item/ammo_box/magazine/internal/cylinder/rus357/lewd
 
 /obj/item/gun/ballistic/revolver/russian/lewd/afterattack(atom/target, mob/living/user, flag, params)

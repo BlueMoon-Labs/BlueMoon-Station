@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/targeted/emplosion
 	name = "Emplosion"
-	desc = "This spell emplodes an area."
+	desc = "Это заклинание взрывает область."
 	charge_max	= 250
 	cooldown_min = 50
 	var/emp_range = 4 //same as a 50/50 reaction of uranium and iron

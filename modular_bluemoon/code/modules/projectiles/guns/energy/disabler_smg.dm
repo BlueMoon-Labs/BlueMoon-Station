@@ -1,6 +1,6 @@
 /obj/item/gun/energy/disabler/smg
 	name = "disabler smg"
-	desc = "An automatic disabler variant, as opposed to the conventional model, boasts a higher ammunition capacity at the cost of slightly reduced beam effectiveness."
+	desc = "Вариант автоматического дизейблера, в отличие от обычной модели, может похвастаться большей боезапасностью за счет несколько сниженной эффективности луча."
 	icon = 'modular_bluemoon/icons/obj/guns/disabler_smg.dmi'
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/disabler_smg_lefthand.dmi'
 	righthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/disabler_smg_righthand.dmi'

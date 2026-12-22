@@ -1,7 +1,7 @@
 //simplemob plushie that can be controlled by players
 /mob/living/simple_animal/pet/plushie
 	name = "Plushie"
-	desc = "A living plushie!"
+	desc = "Живой плюшевый мишка!"
 	icon = 'icons/obj/plushes.dmi'
 	icon_state = "debug"
 	icon_living = "debug"
@@ -39,7 +39,7 @@
 //shell that lets people turn into the plush or poll for ghosts
 /obj/item/toy/plushie_shell
 	name = "Plushie Shell"
-	desc = "A plushie. Its eyes seem to be staring right back at you. Something isn't quite right."
+	desc = "Плюшевая игрушка. Кажется, что его глаза смотрят прямо на вас. Что-то не совсем так."
 	icon = 'icons/obj/plushes.dmi'
 	icon_state = "debug"
 	var/obj/item/toy/plush/stored_plush = null

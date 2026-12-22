@@ -1,6 +1,6 @@
 /obj/item/gun/energy/pulse
 	name = "\improper Pulse Rifle"
-	desc = "A heavy-duty, multifaceted energy rifle with three modes. Preferred by front-line combat personnel."
+	desc = "Мощная, многофункциональная энергетическая винтовка с тремя режимами. Предпочитается боевым персоналом на передовой."
 	icon_state = "pulse"
 	item_state = "gun"
 	w_class = WEIGHT_CLASS_BULKY
@@ -37,7 +37,7 @@
 
 /obj/item/gun/energy/pulse/carbine
 	name = "\improper Pulse Carbine"
-	desc = "A compact variant of the pulse rifle with less firepower but easier storage."
+	desc = "Компактный вариант импульсной винтовки с меньшей огневой мощью, но более удобным для хранения."
 	w_class = WEIGHT_CLASS_NORMAL
 	slot_flags = ITEM_SLOT_BELT
 	icon_state = "pulse_carbine"
@@ -52,7 +52,7 @@
 
 /obj/item/gun/energy/pulse/pistol
 	name = "\improper Pulse Pistol"
-	desc = "A pulse rifle in an easily concealed handgun package with low capacity."
+	desc = "Импульсная винтовка в легко скрываемом пистолетном корпусе небольшой мощности."
 	w_class = WEIGHT_CLASS_SMALL
 	slot_flags = ITEM_SLOT_BELT
 	icon_state = "pulse_pistol"
@@ -64,7 +64,7 @@
 
 /obj/item/gun/energy/pulse/destroyer
 	name = "\improper Pulse Destroyer"
-	desc = "A heavy-duty energy rifle built for pure destruction."
+	desc = "Мощная энергетическая винтовка, созданная для чистого разрушения."
 	cell_type = /obj/item/stock_parts/cell/infinite
 	ammo_type = list(/obj/item/ammo_casing/energy/laser/pulse)
 
@@ -73,12 +73,12 @@
 
 /obj/item/gun/energy/pulse/destroyer/annihilator
 	name = "\improper Pulse ANNIHILATOR"
-	desc = "For when the situation calls for a little more than a pulse destroyer."
+	desc = "Когда ситуация требует чего-то большего, чем просто уничтожитель импульсов."
 	ammo_type = list(/obj/item/ammo_casing/energy/laser/scatter/pulse)
 
 /obj/item/gun/energy/pulse/pistol/m1911
 	name = "\improper M1911-P"
-	desc = "A compact pulse core in a classic handgun frame for Nanotrasen officers. It's not the size of the gun, it's the size of the hole it puts through people."
+	desc = "Компактный импульсный сердечник в классической пистолетной рамке для офицеров НаноТрейзен. Дело не в размере пистолета, а в размере дыры, которую он пробивает в людях."
 	icon_state = "m1911"
 	item_state = "gun"
 	cell_type = /obj/item/stock_parts/cell/infinite

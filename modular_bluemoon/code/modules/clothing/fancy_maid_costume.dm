@@ -1,6 +1,6 @@
 /obj/item/clothing/under/costume/fancy_maid
 	name = "fancy maid costume"
-	desc = "Maid in China."
+	desc = "Горничная в Китае."
 	icon = 'modular_bluemoon/icons/obj/clothing/fancy_maid_costume.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/fancy_maid_costume_worn.dmi'
 	icon_state = "fancy_maid_costume"
@@ -15,7 +15,7 @@
 
 /obj/item/clothing/gloves/fancy_maid_arm_covers
 	name = "fancy maid arm covers"
-	desc = "Colourable maid gloves!"
+	desc = "Разноцветные перчатки горничной!"
 	icon = 'modular_bluemoon/icons/obj/clothing/fancy_maid_costume.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/fancy_maid_costume_worn.dmi'
 	icon_state = "fancy_maid_arm_covers"
@@ -28,7 +28,7 @@
 
 /obj/item/clothing/neck/fancy_maid_neck_cover
 	name = "fancy maid neck cover"
-	desc = "A neckpiece for a maid costume, it smells faintly of disappointment."
+	desc = "Шейка для костюма горничной, от нее слегка пахнет разочарованием."
 	icon = 'modular_bluemoon/icons/obj/clothing/fancy_maid_costume.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/fancy_maid_costume_worn.dmi'
 	icon_state = "fancy_maid_neck_cover"
@@ -41,7 +41,7 @@
 
 /obj/item/clothing/head/fancy_maid_headband
 	name = "fancy maid headband"
-	desc = "Just like from one of those Chinese cartoons!"
+	desc = "Прямо как из одного из этих китайских мультиков!"
 	icon = 'modular_bluemoon/icons/obj/clothing/fancy_maid_costume.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/fancy_maid_costume_worn.dmi'
 	icon_state = "fancy_maid_headband"
@@ -55,7 +55,7 @@
 //Время подумать о пиздинге "Garmentbag" с парадизов
 /obj/item/storage/box/fancy_maid_kit
 	name = "fancy maid kit"
-	desc = "Contains a full kit of the fancy maid costume."
+	desc = "Содержит полный комплект нарядного костюма горничной."
 	icon_state = "box"
 
 /obj/item/storage/box/fancy_maid_kit/PopulateContents()

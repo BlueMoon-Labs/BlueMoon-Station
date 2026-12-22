@@ -3,7 +3,7 @@
 	ru_name = "член" // BLUEMOON ADD
 	ru_name_v = "члене" // BLUEMOON ADD
 	ru_name_capital = "Член" // BLUEMOON ADD
-	desc = "A male reproductive organ."
+	desc = "Мужской репродуктивный орган."
 	icon_state = "penis"
 	icon = 'icons/obj/genitals/penis.dmi'
 	zone = BODY_ZONE_PRECISE_GROIN

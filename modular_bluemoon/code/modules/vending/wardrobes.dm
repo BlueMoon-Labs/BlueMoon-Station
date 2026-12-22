@@ -37,7 +37,7 @@
 
 /obj/machinery/vending/wardrobe/sec_wardrobe
 	name = "\improper SecDrobe"
-	desc = "A vending machine for security and security-related clothing!"
+	desc = "Автомат по продаже охранной и охранной одежды!"
 	icon_state = "secdrobe"
 	product_slogans = "Лови преступников стильно!;Мы пачкаем форму кровью, чтобы станция оставалась чистой!;У вас есть право соблюдать моду!;Дорогой, не забудь надеть бронежилет!"
 	vend_reply = "Удачной службы!"
@@ -196,7 +196,7 @@
 
 /obj/machinery/vending/wardrobe/engi_wardrobe
 	name = "EngiDrobe"
-	desc = "A vending machine renowned for vending industrial grade clothing."
+	desc = "Торговый автомат, известный продажей одежды промышленного класса."
 	icon_state = "engidrobe"
 	product_slogans = "Гарантированно защитит ваши ноги от несчастных случаев на производстве!;Боитесь радиации? Тогда носите жёлтое!;Жёлтое значит защита!"
 	vend_reply = "Спасибо за использование EngiDrobe!"
@@ -234,7 +234,7 @@
 
 /obj/machinery/vending/wardrobe/atmos_wardrobe
 	name = "AtmosDrobe"
-	desc = "This relatively unknown vending machine delivers clothing for Atmospherics Technicians, an equally unknown job."
+	desc = "Этот относительно неизвестный торговый автомат доставляет одежду для техников по атмосфере — столь же неизвестная работа."
 	icon_state = "atmosdrobe"
 	product_slogans = "Приобретайте легковоспламеняющуюся одежду прямо здесь!!!"
 	vend_reply = "Спасибо за использование AtmosDrobe!"
@@ -260,7 +260,7 @@
 
 /obj/machinery/vending/wardrobe/cargo_wardrobe
 	name = "CargoDrobe"
-	desc = "A highly advanced vending machine for buying cargo related clothing for free."
+	desc = "Высокотехнологичный торговый автомат для бесплатной покупки одежды, связанной с грузами."
 	icon_state = "cargodrobe"
 	product_slogans = "Обновленный стиль Техника Склада!;Выбери свой стиль сегодня!;Эти шорты удобны и просты в носке, получи свои сейчас!"
 	vend_reply = "Спасибо за использование CargoDrobe!"
@@ -300,7 +300,7 @@
 
 /obj/machinery/vending/wardrobe/robo_wardrobe
 	name = "RoboDrobe"
-	desc = "A vending machine designed to dispense clothing known only to roboticists."
+	desc = "Торговый автомат, предназначенный для продажи одежды, известной только робототехникам."
 	icon_state = "robodrobe"
 	product_slogans = "Ты превращаешь меня в TRUE, используй определения!;11010000 10111100 11010000 10110000 11010001 10000010 11010001 10001100 100000 11010000 10110101 11010000 10110001 11010000 10110000 11010000 10111011"
 	vend_reply = "Спасибо за использование RoboDrobe!"
@@ -339,7 +339,7 @@
 
 /obj/machinery/vending/wardrobe/science_wardrobe
 	name = "SciDrobe"
-	desc = "A simple vending machine suitable to dispense well tailored science clothing. Endorsed by Space Cubans."
+	desc = "Простой торговый автомат, подходящий для продажи хорошо сшитой научной одежды. Одобрено космическими кубинцами."
 	icon_state = "scidrobe"
 	product_slogans = "Тоскуете по запаху плазмы, сжигающей плоть?;Купите научную одежду прямо сейчас!;Изготовлена с использованием 10% ауксетика, так что вы можете не беспокоиться о том, что потеряете руку!"
 	vend_reply = "Спасибо за использование SciDrobe!"
@@ -369,7 +369,7 @@
 
 /obj/machinery/vending/wardrobe/hydro_wardrobe
 	name = "Hydrobe"
-	desc = "A machine with a catchy name. It dispenses botany related clothing and gear."
+	desc = "Машина с запоминающимся названием. Здесь продаются одежда и снаряжение, связанные с ботаникой."
 	icon_state = "hydrobe"
 	product_slogans = "Вы любите почву? Тогда покупайте нашу одежду!;Приобрести наряды, соответствующие вашему зеленому стилю, можно здесь!"
 	vend_reply = "Спасибо за использование Hydrobe!"
@@ -399,7 +399,7 @@
 
 /obj/machinery/vending/wardrobe/curator_wardrobe
 	name = "CuraDrobe"
-	desc = "A lowstock vendor only capable of vending clothing for curators and librarians."
+	desc = "Небольшой торговец, способный продавать одежду только для кураторов и библиотекарей."
 	icon_state = "curadrobe"
 	product_slogans = "Очки для глаз и литература для души - в Curadrobe есть все!;Впечатлите и поразите гостей вашей библиотеки расширенной линейкой ручек Curadrob!"
 	vend_reply = "Спасибо за использование CuraDrobe!"
@@ -435,7 +435,7 @@
 
 /obj/machinery/vending/wardrobe/bar_wardrobe
 	name = "BarDrobe"
-	desc = "A stylish vendor to dispense the most stylish bar clothing!"
+	desc = "Стильный продавец, предлагающий самую стильную барную одежду!"
 	icon_state = "bardrobe"
 	product_slogans = "Гарантированно предотвращает появление пятен от пролитых напитков!"
 	vend_reply = "Спасибо за использование BarDrobe!"
@@ -469,7 +469,7 @@
 
 /obj/machinery/vending/wardrobe/chef_wardrobe
 	name = "ChefDrobe"
-	desc = "This vending machine might not dispense meat, but it certainly dispenses chef related clothing."
+	desc = "Возможно, этот торговый автомат не продает мясо, но он определенно продает одежду, связанную с шеф-поваром."
 	icon_state = "chefdrobe"
 	product_slogans = "Наша одежда гарантированно защитит вас от брызга!;Сквирт!"
 	vend_reply = "Спасибо за использование ChefDrobe!"
@@ -498,7 +498,7 @@
 
 /obj/machinery/vending/wardrobe/jani_wardrobe
 	name = "JaniDrobe"
-	desc = "A self cleaning vending machine capable of dispensing clothing for janitors."
+	desc = "Самоочищающийся торговый автомат, способный выдавать одежду для дворников."
 	icon_state = "janidrobe"
 	product_slogans = "Приходите и получите свою одежду для уборщиков, которую теперь одобряют все чешуйчатые мира!;Чешуйчатые, объединяйтесь!"
 	vend_reply = "Спасибо за использование JaniDrobe!"
@@ -538,7 +538,7 @@
 
 /obj/machinery/vending/wardrobe/law_wardrobe
 	name = "LawDrobe"
-	desc = "Objection! This wardrobe dispenses the rule of law... and lawyer clothing."
+	desc = "Возражаю! Этот гардероб сочетает в себе верховенство закона... и одежду адвоката."
 	icon_state = "lawdrobe"
 	product_slogans = "Я ПРОТИВ!;Добейтесь верховенства закона сейчас же!"
 	vend_reply = "Спасибо за использование LawDrobe!"
@@ -580,7 +580,7 @@
 
 /obj/machinery/vending/wardrobe/chap_wardrobe
 	name = "DeusVend"
-	desc = "God wills your purchase."
+	desc = "Бог желает вашей покупки."
 	icon_state = "chapdrobe"
 	product_slogans = "Вас донимают культисты или назойливые ревенанты? Тогда приходите и оденьтесь как святой человек!;Одежда для настоящих мужчин!"
 	vend_reply = "Спасибо за использование DeusVend!"
@@ -709,7 +709,7 @@
 
 /obj/machinery/vending/wardrobe/det_wardrobe
 	name = "\improper DetDrobe"
-	desc = "A machine for all your detective needs, as long as you need clothes."
+	desc = "Машина для всех ваших детективных нужд, если вам нужна одежда."
 	icon_state = "detdrobe"
 	product_slogans = "Применяйте свои блестящие дедуктивные методы в стиле!"
 	vend_reply = "Спасибо за использование DetDrobe!"
@@ -797,7 +797,7 @@
 
 /obj/machinery/vending/wardrobe/syndie_wardrobe
 	name = "\improper SynDrobe"
-	desc = "A vending machine for our boys in red, now in brand new crimson!"
+	desc = "Торговый автомат для наших мальчиков в красном цвете, теперь в новом малиновом!"
 	icon_state = "syndrobe"
 	product_slogans = "Натягивай!;Целься, Одевайся, Стреляй!;Красная Бригада за ношение лучшего!"
 	vend_reply = "Спасибо за использование SynDrobe!"
@@ -855,7 +855,7 @@
 
 /obj/machinery/vending/wardrobe/centcom_wardrobe
 	name = "\improper CentDrobe"
-	desc = "A vending machine for our boys in blue, now in brand new black-green!"
+	desc = "Торговый автомат для наших мальчиков в синем цвете, теперь в новеньком черно-зеленом!"
 	icon_state = "greed"
 	product_slogans = "Натягивай!;Целься, Одевайся, Стреляй!;Синяя Бригада за ношение лучшего!"
 	vend_reply = "Спасибо за использование CentDrobe!"
@@ -901,7 +901,7 @@
 
 /obj/machinery/vending/wardrobe/syndie_wardrobe/civil
 	name = "\improper Civilian SynDrobe"
-	desc = "A vending machine for our boys in red, now in brand new crimson!"
+	desc = "Торговый автомат для наших мальчиков в красном цвете, теперь в новом малиновом!"
 	icon_state = "syndrobe"
 	product_slogans = "Натягивай!;Целься, Одевайся, Стреляй!;Красная Бригада за ношение лучшего!"
 	vend_reply = "Спасибо за использование SynDrobe!"
@@ -987,7 +987,7 @@
 
 /obj/machinery/vending/wardrobe/blueshield_wardrobe
 	name = "\improper BlueDrobe"
-	desc = "A vending machine for blueshield and blueshield-related clothing!"
+	desc = "Торговый автомат с синим щитом и одеждой, связанной с синим щитом!"
 	icon_state = "commdrobe"
 	icon = 'modular_splurt/icons/obj/objects.dmi'
 	product_slogans = "Защищать и служить!;Чувствуй себя хорошо, сохраняя жизнь людям!;"
@@ -1030,7 +1030,7 @@
 
 /obj/machinery/vending/wardrobe/bridgeofficer_wardrobe
 	name = "\improper CommDrobe"
-	desc = "A vending machine for bridge officers and officer-related clothing!"
+	desc = "Автомат по продаже офицерской и офицерской одежды!"
 	icon_state = "commdrobe"
 	icon = 'modular_splurt/icons/obj/objects.dmi'
 	product_slogans = "Почувствуйте себя важным!;Служить!!;Тебе следует быть лучше, щенок!!!"
@@ -1062,7 +1062,7 @@
 
 /obj/machinery/vending/wardrobe/hos_wardrobe
 	name = "\improper HOSDrobe"
-	desc = "A vending machine for the head of security and security-related clothing!"
+	desc = "Автомат по продаже одежды для начальника охраны и охранной спецодежды!"
 	icon_state = "secdrobe"
 	product_slogans = "Бей преступников в стиле!;На красном красного не видно!;Вы имеете право быть модным!;Теперь вы можете быть полицейским моды, которым вы всегда хотели быть!"
 	vend_reply = "Спасибо за использование HosDrobe!"

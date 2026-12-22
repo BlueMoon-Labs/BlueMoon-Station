@@ -22,7 +22,7 @@
 	var/l_hacking = 0
 	var/open = FALSE
 	w_class = WEIGHT_CLASS_NORMAL
-	desc = "This shouldn't exist. If it does, create an issue report."
+	desc = "Этого не должно существовать. Если да, создайте отчет о проблеме."
 
 /obj/item/storage/secure/Initialize(mapload)
 	. = ..()
@@ -135,7 +135,7 @@
 	item_state = "sec-case"
 	lefthand_file = 'icons/mob/inhands/equipment/briefcase_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/briefcase_righthand.dmi'
-	desc = "A large briefcase with a digital locking system."
+	desc = "Большой портфель с цифровой системой замка."
 	force = 8
 	hitsound = "swing_hit"
 	throw_speed = 2
@@ -166,7 +166,7 @@
 		new /obj/item/stack/spacecash/c1000(src)
 /obj/item/storage/secure/briefcase/mws_pack
 	name = "\improper \'MWS\' gun kit"
-	desc = "A storage case for a multi-purpose handgun. Variety hour!"
+	desc = "Кейс для хранения универсального пистолета. Час разнообразия!"
 
 /obj/item/storage/secure/briefcase/mws_pack/PopulateContents()
 	new /obj/item/gun/ballistic/revolver/mws(src)
@@ -176,7 +176,7 @@
 
 /obj/item/storage/secure/briefcase/hos/mws_pack_hos
 	name = "\improper \'MWS\' gun kit"
-	desc = "A storage case for a multi-purpose handgun. Variety hour!"
+	desc = "Кейс для хранения универсального пистолета. Час разнообразия!"
 
 /obj/item/storage/secure/briefcase/hos/mws_pack_hos/PopulateContents()
 	new /obj/item/gun/ballistic/revolver/mws(src)
@@ -195,14 +195,14 @@
 
 /obj/item/storage/secure/briefcase/hos/multiphase_box
 	name = "\improper X-01 Multiphase energy gun box"
-	desc = "A storage case for a high-tech energy firearm."
+	desc = "Кейс для хранения высокотехнологичного энергетического оружия."
 
 /obj/item/storage/secure/briefcase/hos/multiphase_box/PopulateContents()
 	new /obj/item/gun/energy/e_gun/hos(src)
 
 /obj/item/storage/secure/briefcase/hos/katyusha
 	name = "\improper Katysha shotgun box"
-	desc = "A storage case for a high-tech firearm."
+	desc = "Кейс для хранения высокотехнологичного огнестрельного оружия."
 
 /obj/item/storage/secure/briefcase/hos/katyusha/PopulateContents()
 	new /obj/item/gun/ballistic/automatic/shotgun/katyusha(src)
@@ -228,7 +228,7 @@
 	icon_opened = "safe0"
 	icon_locking = "safeb"
 	icon_sparking = "safespark"
-	desc = "Excellent for securing things away from grubby hands."
+	desc = "Отлично защищает вещи от грязных рук."
 	force = 8
 	w_class = WEIGHT_CLASS_GIGANTIC
 	anchored = TRUE
@@ -254,7 +254,7 @@
 
 /obj/item/storage/lockbox/departmental_lathe/security
 	name = "Spare techfab (Security) circuit"
-	desc = "A storage case spare techfab circuit"
+	desc = "Запасная схема techfab кейса для хранения"
 	armor_type = /datum/armor/bomb30_fire100_acid100
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | ACID_PROOF //на случай если какой то гений захочет заманчить платы
 	req_access = list(ACCESS_HOS)
@@ -264,7 +264,7 @@
 
 /obj/item/storage/lockbox/departmental_lathe/engineering
 	name = "Spare techfab (Engineering) circuit"
-	desc = "A storage case spare techfab circuit"
+	desc = "Запасная схема techfab кейса для хранения"
 	armor_type = /datum/armor/bomb30_fire100_acid100
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	req_access = list(ACCESS_CE)
@@ -274,7 +274,7 @@
 
 /obj/item/storage/lockbox/departmental_lathe/medical
 	name = "Spare techfab (Medical) circuit"
-	desc = "A storage case spare techfab circuit"
+	desc = "Запасная схема techfab кейса для хранения"
 	armor_type = /datum/armor/bomb30_fire100_acid100
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	req_access = list(ACCESS_CMO)
@@ -284,7 +284,7 @@
 
 /obj/item/storage/lockbox/departmental_lathe/cargo
 	name = "Spare techfab (Cargo) circuit"
-	desc = "A storage case spare techfab circuit"
+	desc = "Запасная схема techfab кейса для хранения"
 	armor_type = /datum/armor/bomb30_fire100_acid100
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	req_access = list(ACCESS_QM)
@@ -294,7 +294,7 @@
 
 /obj/item/storage/lockbox/departmental_lathe/service
 	name = "Spare techfab (Service) circuit"
-	desc = "A storage case spare techfab circuit"
+	desc = "Запасная схема techfab кейса для хранения"
 	armor_type = /datum/armor/bomb30_fire100_acid100
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	req_access = list(ACCESS_HOP)
@@ -304,7 +304,7 @@
 
 /obj/item/storage/lockbox/departmental_lathe/science
 	name = "Spare techfab (Science) circuit"
-	desc = "A storage case spare techfab circuit"
+	desc = "Запасная схема techfab кейса для хранения"
 	armor_type = /datum/armor/bomb30_fire100_acid100
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	req_access = list(ACCESS_RD)

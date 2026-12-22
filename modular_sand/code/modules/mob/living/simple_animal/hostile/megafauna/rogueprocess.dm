@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/megafauna/rogueprocess
 	name = "Rogue Process"
-	desc = "Once an experimental mecha carrying an advanced mining AI, now it's out for blood."
+	desc = "Когда-то это был экспериментальный механизм с продвинутым горнодобывающим ИИ, а теперь он жаждет крови."
 	health = 2500
 	maxHealth = 2500
 	movement_type = GROUND
@@ -39,7 +39,7 @@
 /obj/item/gps/internal/rogueprocess
 	icon_state = null
 	gpstag = "Corrupted Signal"
-	desc = "It's full of ransomware."
+	desc = "Он полон программ-вымогателей."
 	invisibility = 100
 
 /obj/item/projectile/plasma/rogue

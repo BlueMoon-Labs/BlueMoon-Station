@@ -2,7 +2,7 @@
 
 /mob/living/simple_animal/hostile/bread
 	name = "tumor bread"
-	desc = "I have done nothing but teleport bread for three days."
+	desc = "Я ничего не делал, кроме телепортации хлеба, вот уже три дня."
 	icon_state = "tumorbread"
 	health = 60
 	maxHealth = 60

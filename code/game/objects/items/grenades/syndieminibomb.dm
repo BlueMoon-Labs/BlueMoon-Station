@@ -1,5 +1,5 @@
 /obj/item/grenade/syndieminibomb
-	desc = "A syndicate manufactured explosive used to sow destruction and chaos."
+	desc = "Синдикат изготовил взрывчатку, используемую для сеяния разрушения и хаоса."
 	name = "syndicate minibomb"
 	icon = 'icons/obj/grenade.dmi'
 	icon_state = "syndicate"
@@ -17,7 +17,7 @@
 
 /obj/item/grenade/syndieminibomb/concussion
 	name = "HE Grenade"
-	desc = "A compact shrapnel grenade meant to devastate nearby organisms and cause some damage in the process. Pull pin and throw opposite direction."
+	desc = "Компактная шрапнельная граната, предназначенная для уничтожения близлежащих организмов и нанесения при этом некоторого ущерба. Вытащите булавку и бросьте в противоположном направлении."
 	icon_state = "concussion"
 	ex_heavy = 2
 	ex_light = 3
@@ -25,7 +25,7 @@
 
 /obj/item/grenade/frag
 	name = "frag grenade"
-	desc = "An anti-personnel fragmentation grenade, this weapon excels at killing soft targets by shredding them with metal shrapnel."
+	desc = "Противопехотная осколочная граната, это оружие превосходно уничтожает мягкие цели, разрывая их металлической шрапнелью."
 	icon_state = "frag"
 	shrapnel_type = /obj/item/projectile/bullet/shrapnel
 	shrapnel_radius = 4
@@ -35,7 +35,7 @@
 
 /obj/item/grenade/frag/mega
 	name = "FRAG grenade"
-	desc = "An anti-everything fragmentation grenade, this weapon excels at killing anything any everything by shredding them with metal shrapnel."
+	desc = "Осколочная граната против всего, это оружие превосходно уничтожает все что угодно, измельчая их металлической шрапнелью."
 	shrapnel_type = /obj/item/projectile/bullet/shrapnel/mega
 	shrapnel_radius = 12
 
@@ -45,7 +45,7 @@
 	qdel(src)
 
 /obj/item/grenade/gluon
-	desc = "An advanced grenade that releases a harmful stream of gluons inducing radiation in those nearby. These gluon streams will also make victims feel exhausted, and induce shivering. This extreme coldness will also likely wet any nearby floors."
+	desc = "Усовершенствованная граната, выпускающая вредный поток глюонов, вызывающий радиацию у находящихся рядом. Эти потоки глюонов также вызывают у жертв чувство изнеможения и дрожь. Этот чрезвычайный холод также, вероятно, намочит все близлежащие полы."
 	name = "gluon frag grenade"
 	icon = 'icons/obj/grenade.dmi'
 	icon_state = "bluefrag"

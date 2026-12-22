@@ -11,7 +11,7 @@
  */
 /obj/item/storage/firstaid
 	name = "first-aid kit"
-	desc = "It's an emergency medical kit for those serious boo-boos."
+	desc = "Это аптечка для тех серьезных недоумков."
 	icon_state = "firstaid"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/medical_righthand.dmi'
@@ -376,7 +376,7 @@
 
 /obj/item/storage/pill_bottle/aranesp
 	name = "suspicious pill bottle"
-	desc = "Этикетка пишет: \"gotta go fast\"."
+	desc = "На этикетке написано: \"Надо бежать быстрее\"."
 
 /obj/item/storage/pill_bottle/aranesp/PopulateContents()
 	for(var/i in 1 to 5)
@@ -581,7 +581,7 @@
 
 /obj/item/storage/hypospraykit/fire
 	name = "burn treatment hypospray kit"
-	desc = "Спецаилизированный набор с гипоспреем и ожоговыми препаратами. \"Apply with sass\"."
+	desc = "Специализированный набор с гипоспреем и препаратами от ожогов. \"Применять с дерзостью\"."
 	icon_state = "firstaid-burn-mini"
 	item_state = "firstaid-burn"
 

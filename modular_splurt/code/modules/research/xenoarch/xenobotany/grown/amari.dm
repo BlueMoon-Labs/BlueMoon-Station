@@ -1,6 +1,6 @@
 /obj/item/seeds/amauri
 	name = "pack of amauri seeds"
-	desc = "These seeds grow into amauri plants."
+	desc = "Из этих семян вырастают растения амаури."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/seeds.dmi'
 	icon_state = "amauri"
 	species = "amauri"
@@ -18,7 +18,7 @@
 /obj/item/reagent_containers/food/snacks/grown/amauri
 	seed = /obj/item/seeds/amauri
 	name = "amauri"
-	desc = "It's a little piece of amauri."
+	desc = "Это маленький кусочек амаури."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/harvests.dmi'
 	icon_state = "amauri"
 	filling_color = "#FF4500"

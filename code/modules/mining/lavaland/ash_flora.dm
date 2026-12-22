@@ -4,7 +4,7 @@
 	icon = 'icons/obj/lavaland/ash_flora.dmi'
 	icon_state = "l_mushroom"
 	name = "large mushrooms"
-	desc = "A number of large mushrooms, covered in a faint layer of ash and what can only be spores."
+	desc = "Несколько крупных грибов, покрытых тонким слоем пепла и чем-то, что может быть только спорами."
 	var/harvested_name = "shortened mushrooms"
 	var/harvested_desc = "Some quickly regrowing mushrooms, formerly known to be quite large."
 	var/needs_sharp_harvest = TRUE
@@ -74,7 +74,7 @@
 /obj/structure/flora/ash/leaf_shroom
 	icon_state = "s_mushroom"
 	name = "leafy mushrooms"
-	desc = "A number of mushrooms, each of which surrounds a greenish sporangium with a number of leaf-like structures."
+	desc = "Ряд грибов, каждый из которых окружает зеленоватый спорангий с множеством листовидных структур."
 	harvested_name = "leafless mushrooms"
 	harvested_desc = "A bunch of formerly-leafed mushrooms, with their sporangiums exposed. Scandalous?"
 	harvest = /obj/item/reagent_containers/food/snacks/grown/ash_flora/mushroom_leaf
@@ -90,7 +90,7 @@
 /obj/structure/flora/ash/cap_shroom
 	icon_state = "r_mushroom"
 	name = "tall mushrooms"
-	desc = "Several mushrooms, the larger of which have a ring of conks at the midpoint of their stems."
+	desc = "Несколько грибов, более крупный из которых имеет кольцо из шишек в середине ножки."
 	harvested_name = "small mushrooms"
 	harvested_desc = "Several small mushrooms near the stumps of what likely were larger mushrooms."
 	harvest = /obj/item/reagent_containers/food/snacks/grown/ash_flora/mushroom_cap
@@ -105,7 +105,7 @@
 /obj/structure/flora/ash/stem_shroom
 	icon_state = "t_mushroom"
 	name = "numerous mushrooms"
-	desc = "A large number of mushrooms, some of which have long, fleshy stems. They're radiating light!"
+	desc = "Большое количество грибов, некоторые из которых имеют длинные мясистые ножки. Они излучают свет!"
 	light_range = 1.5
 	light_power = 2.1
 	harvested_name = "tiny mushrooms"
@@ -122,7 +122,7 @@
 /obj/structure/flora/ash/cacti
 	icon_state = "cactus"
 	name = "fruiting cacti"
-	desc = "Several prickly cacti, brimming with ripe fruit and covered in a thin layer of ash."
+	desc = "Несколько колючих кактусов, наполненных спелыми фруктами и покрытых тонким слоем пепла."
 	harvested_name = "cacti"
 	harvested_desc = "A bunch of prickly cacti. You can see fruits slowly growing beneath the covering of ash."
 	harvest = /obj/item/reagent_containers/food/snacks/grown/ash_flora/cactus_fruit
@@ -142,7 +142,7 @@
 
 /obj/item/reagent_containers/food/snacks/grown/ash_flora
 	name = "mushroom shavings"
-	desc = "Some shavings from a tall mushroom. With enough, might serve as a bowl."
+	desc = "Немного стружки от высокого гриба. Если достаточно, то может служить миской."
 	icon = 'icons/obj/lavaland/ash_flora.dmi'
 	icon_state = "mushroom_shavings"
 	list_reagents = list(/datum/reagent/consumable/sugar = 3, /datum/reagent/consumable/ethanol = 2, /datum/reagent/stabilizing_agent = 3, /datum/reagent/toxin/minttoxin = 2)
@@ -162,7 +162,7 @@
 
 /obj/item/reagent_containers/food/snacks/grown/ash_flora/mushroom_leaf
 	name = "mushroom leaf"
-	desc = "A leaf, from a mushroom."
+	desc = "Листик от гриба."
 	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/vitfro = 2, /datum/reagent/drug/nicotine = 2)
 	icon_state = "mushroom_leaf"
 	seed = /obj/item/seeds/lavaland/porcini
@@ -170,7 +170,7 @@
 
 /obj/item/reagent_containers/food/snacks/grown/ash_flora/mushroom_cap
 	name = "mushroom cap"
-	desc = "The cap of a large mushroom."
+	desc = "Шляпка большого гриба."
 	list_reagents = list(/datum/reagent/toxin/mindbreaker = 2, /datum/reagent/consumable/entpoly = 4, /datum/reagent/drug/mushroomhallucinogen = 2)
 	icon_state = "mushroom_cap"
 	seed = /obj/item/seeds/lavaland/inocybe
@@ -178,7 +178,7 @@
 
 /obj/item/reagent_containers/food/snacks/grown/ash_flora/mushroom_stem
 	name = "mushroom stem"
-	desc = "A long mushroom stem. It's slightly glowing."
+	desc = "Длинная ножка гриба. Он слегка светится."
 	list_reagents = list(/datum/reagent/consumable/tinlux = 2, /datum/reagent/consumable/nutriment/vitamin = 1, /datum/reagent/drug/space_drugs = 1)
 	icon_state = "mushroom_stem"
 	seed = /obj/item/seeds/lavaland/ember
@@ -187,14 +187,14 @@
 /obj/item/reagent_containers/food/snacks/grown/ash_flora/cactus_fruit
 	name = "cactus fruit"
 	list_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 2, /datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/vitfro = 6)
-	desc = "A cactus fruit covered in a thick, reddish skin. And some ash."
+	desc = "Плод кактуса покрыт толстой красноватой кожицей. И немного пепла."
 	icon_state = "cactus_fruit"
 	seed = /obj/item/seeds/lavaland/cactus
 	wine_power = 50
 
 /obj/item/reagent_containers/glass/bowl/mushroom_bowl
 	name = "mushroom bowl"
-	desc = "A bowl made out of mushrooms. Not food, though it might have contained some at some point."
+	desc = "Миска из грибов. Не еда, хотя в какой-то момент она могла ее содержать."
 	icon = 'icons/obj/lavaland/ash_flora.dmi'
 	icon_state = "mushroom_bowl"
 
@@ -228,7 +228,7 @@
 
 /obj/item/seeds/lavaland
 	name = "lavaland seeds"
-	desc = "You should never see this."
+	desc = "Вы никогда не должны этого видеть."
 	lifespan = 50
 	endurance = 25
 	maturation = 7
@@ -242,7 +242,7 @@
 
 /obj/item/seeds/lavaland/cactus
 	name = "pack of fruiting cactus seeds"
-	desc = "These seeds grow into fruiting cacti."
+	desc = "Из этих семян вырастают плодоносящие кактусы."
 	icon_state = "seed-cactus"
 	species = "cactus"
 	plantname = "Fruiting Cactus"
@@ -254,7 +254,7 @@
 
 /obj/item/seeds/lavaland/polypore
 	name = "pack of polypore mycelium"
-	desc = "This mycelium grows into bracket mushrooms, also known as polypores. Woody and firm, shaft miners often use them for makeshift crafts."
+	desc = "Этот мицелий разрастается в грибы-скребки, также известные как полипоры. Древесные и крепкие шахтеры часто используют их для поделок."
 	icon_state = "mycelium-polypore"
 	species = "polypore"
 	plantname = "Polypore Mushrooms"
@@ -265,7 +265,7 @@
 
 /obj/item/seeds/lavaland/porcini
 	name = "pack of porcini mycelium"
-	desc = "This mycelium grows into Boletus edulus, also known as porcini. Native to the late Earth, but discovered on Lavaland. Has culinary, medicinal and relaxant effects."
+	desc = "Этот мицелий вырастает в Boletus edulus, также известный как белые грибы. Уроженец поздней Земли, но обнаружен в Лавалэнде. Обладает кулинарным, лечебным и расслабляющим действием."
 	icon_state = "mycelium-porcini"
 	species = "porcini"
 	plantname = "Porcini Mushrooms"
@@ -276,7 +276,7 @@
 
 /obj/item/seeds/lavaland/inocybe
 	name = "pack of inocybe mycelium"
-	desc = "This mycelium grows into an inocybe mushroom, a species of Lavaland origin with hallucinatory and toxic effects."
+	desc = "Этот мицелий вырастает в гриб-иноциб, разновидность лаваландского происхождения, обладающую галлюцинаторными и токсическими эффектами."
 	icon_state = "mycelium-inocybe"
 	species = "inocybe"
 	plantname = "Inocybe Mushrooms"
@@ -287,7 +287,7 @@
 
 /obj/item/seeds/lavaland/ember
 	name = "pack of embershroom mycelium"
-	desc = "This mycelium grows into embershrooms, a species of bioluminescent mushrooms native to Lavaland."
+	desc = "Из этого мицелия вырастают тлеющие грибы — разновидность биолюминесцентных грибов, произрастающих в Лавалэнде."
 	icon_state = "mycelium-ember"
 	species = "ember"
 	plantname = "Embershroom Mushrooms"
@@ -305,13 +305,13 @@
 	category = CAT_PRIMAL
 
 /obj/item/reagent_containers/food/snacks/customizable/salad/ashsalad
-	desc = "Very ashy."
+	desc = "Очень пепельный."
 	trash = /obj/item/reagent_containers/glass/bowl/mushroom_bowl
 	icon = 'icons/obj/lavaland/ash_flora.dmi'
 	icon_state = "mushroom_bowl"
 
 /obj/item/reagent_containers/food/snacks/customizable/soup/ashsoup
-	desc = "A bowl with ash and... stuff in it."
+	desc = "Миска с золой и... прочим в ней."
 	trash = /obj/item/reagent_containers/glass/bowl/mushroom_bowl
 	icon = 'icons/obj/lavaland/ash_flora.dmi'
 	icon_state = "mushroom_soup"

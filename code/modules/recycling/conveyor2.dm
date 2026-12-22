@@ -7,7 +7,7 @@ GLOBAL_LIST_EMPTY(conveyors_by_id)
 	icon = 'icons/obj/recycling.dmi'
 	icon_state = "conveyor_map"
 	name = "conveyor belt"
-	desc = "A conveyor belt."
+	desc = "Конвейерная лента."
 	layer = BELOW_OPEN_DOOR_LAYER
 	var/operating = CONVEYOR_OFF	// CONVEYOR_FORWARD if running forward, CONVEYOR_BACKWARDS if backwards, CONVEYOR_OFF if off
 	var/operable = 1	// true if can operate (no broken segments in this belt run)
@@ -205,7 +205,7 @@ GLOBAL_LIST_EMPTY(conveyors_by_id)
 
 /obj/machinery/conveyor_switch
 	name = "conveyor switch"
-	desc = "A conveyor control switch."
+	desc = "Переключатель управления конвейером."
 	icon = 'icons/obj/recycling.dmi'
 	icon_state = "switch-off"
 	//свитч событийный: do_process() зовётся из interact(), молотить
@@ -326,7 +326,7 @@ GLOBAL_LIST_EMPTY(conveyors_by_id)
 
 /obj/machinery/conveyor_switch/oneway
 	icon_state = "conveyor_switch_oneway"
-	desc = "A conveyor control switch. It appears to only go in one direction."
+	desc = "Переключатель управления конвейером. Кажется, что оно идет только в одном направлении."
 	oneway = TRUE
 
 /obj/machinery/conveyor_switch/oneway/Initialize(mapload)
@@ -336,7 +336,7 @@ GLOBAL_LIST_EMPTY(conveyors_by_id)
 
 /obj/item/conveyor_switch_construct
 	name = "conveyor switch assembly"
-	desc = "A conveyor control switch assembly."
+	desc = "Узел переключателя управления конвейером."
 	icon = 'icons/obj/recycling.dmi'
 	icon_state = "switch-off"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -369,7 +369,7 @@ GLOBAL_LIST_EMPTY(conveyors_by_id)
 
 /obj/item/stack/conveyor
 	name = "conveyor belt assembly"
-	desc = "A conveyor belt assembly."
+	desc = "Ленточный конвейер в сборе."
 	icon = 'icons/obj/recycling.dmi'
 	icon_state = "conveyor_construct"
 	max_amount = 30

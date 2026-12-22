@@ -1,6 +1,6 @@
 /obj/structure/closet/crate/critter
 	name = "critter crate"
-	desc = "A crate designed for safe transport of animals. It has an oxygen tank for safe transport in space."
+	desc = "Клетка предназначена для безопасной перевозки животных. Имеет кислородный баллон для безопасной транспортировки в космосе."
 	icon_state = "crittercrate"
 	horizontal = FALSE
 	allow_objects = FALSE

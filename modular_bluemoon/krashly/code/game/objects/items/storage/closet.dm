@@ -1,13 +1,13 @@
 /obj/structure/closet/syndicate/inteq
 	name = "armory closet"
-	desc = "Why is this here?"
+	desc = "Почему это здесь?"
 	icon_state = "inteq"
 
 /obj/structure/closet/syndicate/inteq/vanguard
 	icon_state = "inteq_boss"
 
 /obj/structure/closet/syndicate/inteq/personal
-	desc = "It's a personal storage unit for operative gear."
+	desc = "Это личное хранилище для оперативного снаряжения."
 
 /obj/structure/closet/syndicate/inteq/personal/PopulateContents()
 	..()
@@ -23,7 +23,7 @@
 	new /obj/item/clothing/under/inteq/maid
 
 /obj/structure/closet/syndicate/inteq/personal_raider
-	desc = "It's a personal storage unit for operative gear."
+	desc = "Это личное хранилище для оперативного снаряжения."
 
 /obj/structure/closet/syndicate/inteq/personal_raider/PopulateContents()
 	..()

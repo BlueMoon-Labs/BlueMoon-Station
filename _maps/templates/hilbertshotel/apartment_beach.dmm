@@ -42,7 +42,7 @@
 	pixel_x = -10;
 	pixel_y = -8;
 	used = 1;
-	desc = "A block that makes things sharp. At least, it used to.";
+	desc = "Блок, который делает вещи острыми. По крайней мере, так было раньше.";
 	name = "worn out whetstone"
 	},
 /turf/open/floor/plasteel/white,
@@ -407,7 +407,7 @@
 /area/hilbertshotel)
 "Ua" = (
 /obj/machinery/shower{
-	desc = "Despite their age, they seem clean and capable of providing hot water just as well as their modern counterparts. Hopefully Nanotrasen cleaned the water pipes this well...";
+	desc = "Несмотря на свой возраст, они кажутся чистыми и способны обеспечить горячую воду так же хорошо, как и их современные аналоги. Надеюсь, НаноТрейзен так хорошо очистил водопроводные трубы...";
 	pixel_y = -1;
 	dir = 4
 	},

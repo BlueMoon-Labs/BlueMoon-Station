@@ -12,7 +12,7 @@
 /obj/structure/closet,
 /obj/effect/decal/cleanable/cobweb/cobweb2,
 /obj/item/reagent_containers/food/drinks/beer{
-	desc = "Takes you to a whole new level of thinking.";
+	desc = "Выводит вас на совершенно новый уровень мышления.";
 	name = "Meta-Cider"
 	},
 /obj/effect/spawner/lootdrop/maintenance,
@@ -67,7 +67,7 @@
 /obj/item/clothing/gloves/color/fyellow,
 /obj/effect/spawner/lootdrop/maintenance,
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
 	name = "old sink";
 	pixel_y = 28
 	},

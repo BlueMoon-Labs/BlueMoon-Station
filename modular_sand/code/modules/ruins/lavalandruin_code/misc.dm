@@ -5,7 +5,7 @@
 	lefthand_file = 'modular_sand/icons/mob/inhands/weapons/swords_lefthand.dmi'
 	righthand_file = 'modular_sand/icons/mob/inhands/weapons/swords_righthand.dmi'
 	name = "Goldbrand"
-	desc = "Granted only to those who prove themselves in battle, this sword cuts and burns flesh."
+	desc = "Этот меч, дарованный только тем, кто проявил себя в бою, режет и сжигает плоть."
 	force = 18
 	armour_penetration = MELEE_AP_COMBAT
 	block_chance = 35 //not too bad really
@@ -61,7 +61,7 @@
 
 /obj/effect/wrath
 	name = "Wrath's Wall"
-	desc = "Only those who truly revel in destruction can pass."
+	desc = "Пройти смогут только те, кто действительно наслаждается разрушением."
 	anchored = TRUE
 	density = TRUE
 	icon_state = "shield-cult"

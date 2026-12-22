@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/crazysci
 	name = "Lunatic Scientist"
-	desc = "Once a regular nanotrasen scientist, now a blood-thirsty maniac."
+	desc = "Когда-то обычный учёный НаноТрейзен, теперь кровожадный маньяк."
 	icon = 'modular_splurt/icons/mobs/vharmob.dmi'
 	icon_state = "crazedsci"
 	icon_living = "crazedsci"

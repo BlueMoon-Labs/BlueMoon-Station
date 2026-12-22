@@ -1,6 +1,6 @@
 /obj/item/screwdriver
 	name = "screwdriver"
-	desc = "You can be totally screwy with this."
+	desc = "С этим ты можешь быть совершенно ненормальным."
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "screwdriver_map"
 	item_state = "screwdriver"
@@ -84,7 +84,7 @@
 
 /obj/item/screwdriver/brass
 	name = "brass screwdriver"
-	desc = "A screwdriver made of brass. The handle feels freezing cold."
+	desc = "Отвертка из латуни. Ручка кажется ледяной."
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	icon_state = "screwdriver_clock"
 	item_state = "screwdriver_brass"
@@ -96,7 +96,7 @@
 
 /obj/item/screwdriver/ashwalker
 	name = "bone screwdriver"
-	desc = "A rudimentary screwdriver made of carved bones."
+	desc = "Простейшая отвертка из резных костей."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "screwdriver_bone"
 	toolspeed = 0.75
@@ -104,7 +104,7 @@
 
 /obj/item/screwdriver/bronze
 	name = "bronze screwdriver"
-	desc = "A screwdriver plated with bronze."
+	desc = "Отвертка, покрытая бронзой."
 	icon_state = "screwdriver_brass"
 	item_state = "screwdriver_brass"
 	toolspeed = 0.95
@@ -112,7 +112,7 @@
 
 /obj/item/screwdriver/abductor
 	name = "alien screwdriver"
-	desc = "An ultrasonic screwdriver."
+	desc = "Ультразвуковая отвертка."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "screwdriver_a"
 	item_state = "screwdriver_nuke"
@@ -125,7 +125,7 @@
 
 /obj/item/screwdriver/power
 	name = "hand drill"
-	desc = "A simple powered hand drill. It's fitted with a screw bit."
+	desc = "Простая ручная дрель. Он оснащен винтовой насадкой."
 	icon_state = "drill_screw"
 	item_state = "drill"
 	slot_flags = ITEM_SLOT_BELT
@@ -159,7 +159,7 @@
 
 /obj/item/screwdriver/cyborg
 	name = "automated screwdriver"
-	desc = "An electrical screwdriver, designed to be both precise and quick."
+	desc = "Электрическая отвертка, разработанная для точной и быстрой работы."
 	icon = 'icons/obj/items_cyborg.dmi'
 	icon_state = "screwdriver_cyborg"
 	hitsound = 'sound/items/drill_hit.ogg'
@@ -169,7 +169,7 @@
 
 /obj/item/screwdriver/advanced
 	name = "advanced screwdriver"
-	desc = "A classy silver screwdriver with an alien alloy tip, it works almost as well as the real thing."
+	desc = "Классная серебряная отвертка с наконечником из инопланетного сплава работает почти так же хорошо, как настоящая."
 	icon = 'icons/obj/advancedtools.dmi'
 	icon_state = "adv_screwdriver"
 	item_state = "screwdriver_nuke"
@@ -188,5 +188,5 @@
 
 /obj/item/screwdriver/advanced/reskin_obj(mob/user)
 	if(current_skin == "Carbonized")
-		desc = "A classy carbon screwdriver with an alien alloy tip, it works almost as well as the real thing."
+		desc = "Классная карбоновая отвертка с наконечником из инопланетного сплава работает почти так же хорошо, как настоящая."
 // BLUEMOON ADD END

@@ -69,7 +69,7 @@
 
 /datum/supply_pack/misc/zombie
 	name = "NT-CZV-1 Vials"
-	desc = "Contains NT-CZV vials. Highly classified."
+	desc = "Содержит флаконы NT-CZV. Высоко засекречено."
 	special = TRUE
 	contains = list()
 	crate_type = /obj/structure/closet/crate/secure/medical/zombie

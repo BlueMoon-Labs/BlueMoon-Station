@@ -2,7 +2,7 @@
 
 /obj/item/clothing/under/rank/security/officer/nri_military
 	name = "nri military uniform"
-	desc = "keep calm and wait for russians."
+	desc = "сохраняйте спокойствие и ждите русских."
 	icon_state = "nri_soldier"
 	item_state = "nri_soldier"
 	can_adjust = FALSE
@@ -19,7 +19,7 @@
 
 /obj/item/clothing/suit/armor/nri_coat
 	name = "NRI Official Coat"
-	desc = "A greatcoat with armored fibers included to protect Empire officials."
+	desc = "Шинель с бронированными волокнами для защиты чиновников Империи."
 	icon_state = "nri_coat"
 	item_state = "nri_coat"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/rus/obj_rus.dmi'
@@ -31,7 +31,7 @@
 
 /obj/item/clothing/suit/armor/nri_vest
 	name = "NRI Officer Vest"
-	desc = "Very well. Now, shoot me if you can, pidor."
+	desc = "Очень хорошо. А теперь пристрели меня, если сможешь, пидор."
 	icon_state = "warden_jacket_newtg"
 	item_state = "warden_jacket_newtg"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
@@ -39,14 +39,14 @@
 	brc_mitigation_bonus = 20  // BLUEMOON ADD
 
 /obj/item/clothing/suit/armor/nri_coat/armorless
-	desc = "A greatcoat without armored fibers for cosplay purposes."
+	desc = "Шинель без армированных волокон для косплея."
 	armor_type = /datum/armor/none
 	brc_mitigation_bonus = 0  // BLUEMOON ADD
 
 // Cloaks
 /obj/item/clothing/neck/cloak/nri_cape
 	name = "new russian empire cape"
-	desc = "Worn by the servants of NRI."
+	desc = "Носили слуги НРИ."
 	icon_state = "nri_cape"
 	item_state = "nri_cape"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/rus/obj_rus.dmi'
@@ -54,7 +54,7 @@
 
 /obj/item/clothing/neck/cloak/nri_cloak
 	name = "new russian empire cloak"
-	desc = "Belongs to the Russian diplomacy personnel and commanders."
+	desc = "Принадлежит к личному составу и командирам российской дипломатии."
 	icon_state = "nri_cloak"
 	item_state = "nri_cloak"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/rus/obj_rus.dmi'
@@ -64,7 +64,7 @@
 
 /obj/item/clothing/head/HoS/beret/nri
 	name = "nri military beret"
-	desc = "A robust beret for the combatants of New Russian Empire."
+	desc = "Прочный берет для бойцов Новой Российской Империи."
 	icon_state = "rus_beret"
 	item_state = "rus_beret"
 	alternate_screams = RUSSIAN_SCREAMS
@@ -76,17 +76,17 @@
 
 /obj/item/clothing/head/HoS/beret/nri/cap
 	name = "nri cap"
-	desc = "A NRI Cap with armored fibers."
+	desc = "Кепка NRI с армированными волокнами."
 	icon_state = "admiral_cap"
 	item_state = "admiral_cap"
 
 /obj/item/clothing/head/HoS/beret/nri/cap/armorless
-	desc = "A NRI Cap without any protection."
+	desc = "Кепка NRI без какой-либо защиты."
 	armor_type = /datum/armor/none
 
 /obj/item/radio/headset/nri
 	name = "NRI Headset"
-	desc = "A green headset, used by NRI personnel"
+	desc = "Зеленая гарнитура, используемая персоналом NRI."
 	icon_state = "rus_headset"
 	item_state = "rus_headset"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/rus/obj_rus.dmi'
@@ -100,26 +100,26 @@
 
 /obj/item/radio/headset/nri/command
 	name = "NRI Command Headset"
-	desc = "A commanding headset to shut up loudly."
+	desc = "Командирская гарнитура, позволяющая громко заткнуться."
 	command = TRUE
 
 /obj/item/radio/headset/nri/bowman
 	name = "NRI Bowman Headset"
-	desc = "A green advanced headset, used by NRI Military. Protects your ears from flashbangs."
+	desc = "Усовершенствованная гарнитура зеленого цвета, используемая NRI Military. Защищает ваши уши от светошумовых гранат."
 	icon_state = "rus_headset_alt"
 	item_state = "rus_headset_alt"
 	bowman = TRUE
 
 /obj/item/radio/headset/nri/bowman/command
 	name = "NRI Bowman Command Headset"
-	desc = "A green advanced headset, used by NRI military. Protects your ears from flashbangs. Helps your to command your men."
+	desc = "Усовершенствованная гарнитура зеленого цвета, используемая военными NRI. Защищает ваши уши от светошумовых гранат. Помогает вам командовать своими людьми."
 	command = TRUE
 
 
 // NRI Hardsuit
 /obj/item/clothing/head/helmet/space/hardsuit/ert/alert/nri
 	name = "Ratnik-4 hardsuit helmet"
-	desc = "Stay with me, cyka!"
+	desc = "Останься со мной, Цика!"
 	icon_state = "hardsuit0-russian"
 	item_state = "hardsuit0-russian"
 	hardsuit_type = "russiansuit"
@@ -132,7 +132,7 @@
 /obj/item/clothing/suit/space/hardsuit/ert/alert/nri
 	rig_superheavy_pull_slowdown = -1
 	name = "Ratnik-4 hardsuit"
-	desc = "Reinforced greenish hardsuit, designated for NRI special forces."
+	desc = "Усиленный зеленоватый скафандр, предназначенный для спецподразделений НРИ."
 	icon_state = "russiansuit"
 	item_state = "russiansuit"
 	alternate_screams = RUSSIAN_SCREAMS
@@ -194,7 +194,7 @@
 
 // green webbing
 /obj/item/storage/belt/military/russianweb
-	desc = "A set of tactical webbing worn by NRI Spetsnaz troopers."
+	desc = "Комплект тактических лямок, которые носят бойцы спецназа НРИ."
 	icon_state = "russianweb"
 	item_state = "russianweb"
 
@@ -264,7 +264,7 @@
 
 /obj/item/clothing/under/syndicate/nri_drg
 	name = "covert ops tactical uniform"
-	desc = "A non-descript and slightly suspicious looking uniform."
+	desc = "Невзрачная и немного подозрительно выглядящая униформа."
 	icon_state = "nri_drg"
 	item_state = "nri_drg"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/rus/obj_drg.dmi'

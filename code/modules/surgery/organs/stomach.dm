@@ -7,7 +7,7 @@
 	zone = BODY_ZONE_CHEST
 	slot = ORGAN_SLOT_STOMACH
 	attack_verb = list("gored", "squished", "slapped", "digested")
-	desc = "Onaka ga suite imasu."
+	desc = "Онака га сюит имасу."
 	var/disgust_metabolism = 1
 	var/operated = FALSE	//whether we can still have our damages fixed through surgery
 
@@ -86,22 +86,22 @@
 /obj/item/organ/stomach/slime
 	name = "macrolysosome" //an original cell has multiple lysosomes, but in this case a slimeperson only really has one... a big one? probably give it "macro" in the name.
 	icon_state = "stomach-s"
-	desc = "A slimeperson organelle resembling a stomach. It breaks down, or digests macromolecules. Or food and drinks."
+	desc = "Органелла слизняка, напоминающая желудок. Он расщепляет или переваривает макромолекулы. Или еда и напитки."
 
 /obj/item/organ/stomach/fly
 	name = "insectoid stomach"
 	icon_state = "stomach-x" //xenomorph liver? It's just a black liver so it fits.
-	desc = "A mutant stomach designed to handle the unique diet of a flyperson."
+	desc = "Мутантный желудок, приспособленный к уникальной диете летающего человека."
 
 /obj/item/organ/stomach/plasmaman
 	name = "digestive crystal"
 	icon_state = "stomach-p"
-	desc = "A strange crystal that is responsible for metabolizing the unseen energy force that feeds plasmamen."
+	desc = "Странный кристалл, отвечающий за метаболизм невидимой энергетической силы, питающей плазмамены."
 
 /obj/item/organ/stomach/cybernetic
 	name = "basic cybernetic stomach"
 	icon_state = "stomach-c"
-	desc = "A basic device designed to mimic the functions of a human stomach"
+	desc = "Базовое устройство, имитирующее функции человеческого желудка."
 	organ_flags = ORGAN_SYNTHETIC
 	maxHealth = STANDARD_ORGAN_THRESHOLD * 0.5
 	var/emp_vulnerability = 1 //The value the severity of emps are divided by to determine the likelihood of permanent damage.
@@ -109,7 +109,7 @@
 /obj/item/organ/stomach/cybernetic/tier2
 	name = "cybernetic stomach"
 	icon_state = "stomach-c-u"
-	desc = "An electronic device designed to mimic the functions of a human stomach. Handles disgusting food a bit better."
+	desc = "Электронное устройство, имитирующее функции желудка человека. С отвратительной едой справляется немного лучше."
 	maxHealth = 1.5 * STANDARD_ORGAN_THRESHOLD
 	disgust_metabolism = 2
 	emp_vulnerability = 2
@@ -117,7 +117,7 @@
 /obj/item/organ/stomach/cybernetic/tier3
 	name = "upgraded cybernetic stomach"
 	icon_state = "stomach-c-u2"
-	desc = "An upgraded version of the cybernetic stomach, designed to improve further upon organic stomachs. Handles disgusting food very well."
+	desc = "Усовершенствованная версия кибернетического желудка, созданная для дальнейшего улучшения органических желудков. Отлично справляется с отвратительной едой."
 	maxHealth = 2 * STANDARD_ORGAN_THRESHOLD
 	disgust_metabolism = 3
 	emp_vulnerability = 3
@@ -241,7 +241,7 @@
 /obj/item/organ/stomach/ethereal
 	name = "biological battery"
 	icon_state = "stomach-p" //Welp. At least it's more unique in functionaliy.
-	desc = "A crystal-like organ that stores the electric charge of ethereals."
+	desc = "Кристаллоподобный орган, хранящий электрический заряд эфирных существ."
 	var/crystal_charge = ETHEREAL_CHARGE_FULL
 
 /obj/item/organ/stomach/ethereal/on_life()

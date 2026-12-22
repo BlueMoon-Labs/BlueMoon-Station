@@ -2,7 +2,7 @@
 
 /obj/item/wallframe/picture
 	name = "picture frame"
-	desc = "The perfect showcase for your favorite deathtrap memories."
+	desc = "Идеальная демонстрация ваших любимых воспоминаний о смертельной ловушке."
 	icon = 'icons/obj/decals.dmi'
 	custom_materials = list(/datum/material/wood = 2000)
 	flags_1 = 0
@@ -60,7 +60,7 @@
 
 /obj/structure/sign/picture_frame
 	name = "picture frame"
-	desc = "Every time you look it makes you laugh."
+	desc = "Каждый раз, когда вы смотрите, вы смеетесь."
 	icon = 'icons/obj/decals.dmi'
 	icon_state = "frame-empty"
 	custom_materials = list(/datum/material/wood = 2000)

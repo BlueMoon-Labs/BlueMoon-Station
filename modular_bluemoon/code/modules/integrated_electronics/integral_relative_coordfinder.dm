@@ -1,7 +1,7 @@
 /obj/item/integrated_circuit/input/relative_cfinder
 
 	name = "relative coordfinder"
-	desc = "Distance sensor and accelerometer combined in one circuit. Returns object's relative coordinates."
+	desc = "Датчик расстояния и акселерометр объединены в одну схему. Возвращает относительные координаты объекта."
 	icon_state = "recorder"
 	extended_desc = "Компактный сенсор, определяющий дистанцию до цели и её положение в пространстве. \
 	На входной пин подаётся референс к объекту. Выходные пины выдают координаты X и Y, а также дистанцию до цели. \

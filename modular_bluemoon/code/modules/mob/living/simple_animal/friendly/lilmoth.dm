@@ -1,7 +1,7 @@
 /mob/living/simple_animal/pet/dog/corgi/mothroach/lilmoth
 	name = "\improper Lil moth"
 	real_name = "Saimon"
-	desc = "It's a pretty little moth."
+	desc = "Это довольно маленький мотылек."
 	icon = 'modular_bluemoon/icons/mob/caimon.dmi'
 	icon_state = "nude"
 	icon_living = "nude"
@@ -30,7 +30,7 @@
 	icon_state = "weared"
 	icon_living = "weared"
 	icon_dead = "weared_krit"
-	desc = "It's a pretty little moth with a funny hat."
+	desc = "Это симпатичный мотылек в забавной шляпке."
 	held_icon = "dressed_caimon"
 
 /mob/living/simple_animal/pet/dog/corgi/mothroach/lilmoth/ComponentInitialize()

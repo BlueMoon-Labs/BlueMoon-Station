@@ -1,6 +1,6 @@
 /obj/item/projectile/bullet/reusable
 	name = "reusable bullet"
-	desc = "How do you even reuse a bullet?"
+	desc = "Как вообще можно повторно использовать пулю?"
 	var/ammo_type = /obj/item/ammo_casing/caseless
 	var/dropped = FALSE
 	impact_effect_type = null

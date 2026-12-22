@@ -4,7 +4,7 @@
 #define PCANNON_FIFO 3
 /obj/item/pneumatic_cannon
 	name = "pneumatic cannon"
-	desc = "A gas-powered cannon that can fire any object loaded into it."
+	desc = "Газовая пушка, способная выстрелить любым загруженным в нее предметом."
 	w_class = WEIGHT_CLASS_BULKY
 	force = 8 //Very heavy
 	attack_verb = list("bludgeoned", "smashed", "beaten")
@@ -241,7 +241,7 @@
 
 /obj/item/pneumatic_cannon/ghetto //Obtainable by improvised methods; more gas per use, less capacity, but smaller
 	name = "improvised pneumatic cannon"
-	desc = "A gas-powered, object-firing cannon made out of common parts."
+	desc = "Газовая пушка для стрельбы по объектам, сделанная из обычных частей."
 	force = 5
 	w_class = WEIGHT_CLASS_NORMAL
 	maxWeightClass = 7
@@ -286,7 +286,7 @@
 
 /obj/item/pneumatic_cannon/pie
 	name = "pie cannon"
-	desc = "Load cream pie for optimal results."
+	desc = "Загрузите кремовый пирог для достижения оптимальных результатов."
 	force = 10
 	icon_state = "piecannon"
 	gasPerThrow = 0

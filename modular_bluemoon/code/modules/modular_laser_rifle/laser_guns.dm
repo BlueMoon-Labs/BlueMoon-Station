@@ -11,9 +11,9 @@
 // Long version, takes both hands to use and doesn't fit in any bags out there
 /obj/item/gun/energy/modular_laser_rifle
 	name = "\improper Hyeseong modular laser rifle"
-	desc = "A popular energy weapon system that can be reconfigured into many different variants on the fly. \
-		Seen commonly amongst the Marsians who produce the weapon, with many different shapes and sizes to fit \
-		the wide variety of modders the planet is home to."
+	desc = "Популярная система энергетического оружия, которую можно на лету переконфигурировать во множество различных вариантов. \
+		Обычно встречается среди марсиан, производящих оружие, и имеет множество различных форм и размеров, подходящих для \
+		, для широкого спектра моддеров, населяющих планету."
 	base_icon_state = "hyeseong"
 	icon = 'modular_bluemoon/code/modules/modular_laser_rifle/icons/guns48x.dmi'
 	icon_state = "hyeseong_kill"
@@ -306,12 +306,12 @@
 // Power cell for the big rifle
 /obj/item/stock_parts/cell/hyeseong_internal_cell
 	name = "\improper Hyeseong modular laser rifle internal cell"
-	desc = "These are usually supposed to be inside of the gun, you know."
+	desc = "Знаете, обычно они должны быть внутри пистолета."
 	maxcharge = 10000
 
 /datum/action/item_action/toggle_personality
 	name = "Toggle Weapon Personality"
-	desc = "Toggles the weapon's personality core. Studies find that turning them off makes them quite sad, however."
+	desc = "Переключает ядро личности оружия. Однако исследования показывают, что их отключение делает их весьма грустными."
 
 //Short version of the above modular rifle, has less charge and different modes
 /obj/item/gun/energy/modular_laser_rifle/carbine

@@ -2,7 +2,7 @@
 
 /obj/machinery/fugitive_capture
 	name = "bluespace capture machine"
-	desc = "Much, MUCH bigger on the inside to transport prisoners safely."
+	desc = "Внутри гораздо, НАМНОГО больше, чтобы безопасно перевозить заключенных."
 	icon = 'icons/obj/machines/research.dmi'
 	icon_state = "bluespace-prison"
 	density = TRUE
@@ -39,7 +39,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/syndicate/hunter
 	name = "Shuttle Navigation Computer"
-	desc = "Used to designate a precise transit location to travel to."
+	desc = "Используется для обозначения точного транзитного места для поездки."
 	shuttleId = "huntership"
 	lock_override = CAMERA_LOCK_STATION
 	shuttlePortId = "huntership_custom"

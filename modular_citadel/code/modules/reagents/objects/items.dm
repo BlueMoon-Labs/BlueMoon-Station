@@ -1,6 +1,6 @@
 /obj/item/fermichem/pHbooklet
 	name = "pH indicator booklet"
-	desc = "A booklet containing paper soaked in universal indicator."
+	desc = "Буклет с бумагой, пропитанной универсальным индикатором."
 	icon_state = "pHbooklet"
 	icon = 'icons/obj/chemical.dmi'
 	item_flags = NOBLUDGEON
@@ -57,7 +57,7 @@
 
 /obj/item/fermichem/pHpaper
 	name = "pH indicator strip"
-	desc = "A piece of paper that will change colour depending on the pH of a solution."
+	desc = "Лист бумаги, который меняет цвет в зависимости от pH раствора."
 	icon_state = "pHpaper"
 	icon = 'icons/obj/chemical.dmi'
 	item_flags = NOBLUDGEON
@@ -105,13 +105,13 @@
 			color = "#ef1d26"
 		if(-INFINITY to 1)
 			color = "#c6040c"
-	desc += " The paper looks to be around a pH of [round(cont.reagents.pH, 1)]"
+	desc += " Похоже, pH бумаги около [round(cont.reagents.pH, 1)]."
 	name = "used [name]"
 	used = TRUE
 
 /obj/item/fermichem/pHmeter
 	name = "Chemistry Analyser"
-	desc = "A a electrode attached to a small circuit box that will tell you the pH of a solution. The screen currently displays nothing."
+	desc = "Электрод, прикрепленный к небольшой электрической коробке, которая будет сообщать вам pH раствора. На данный момент на экране ничего не отображается."
 	icon_state = "pHmeter"
 	icon = 'icons/obj/chemical.dmi'
 	resistance_flags = FLAMMABLE
@@ -153,4 +153,4 @@
 		if(scanmode)
 			out_message += "<b>Analysis:</b> [R.description]\n"
 	to_chat(user, "[out_message]</span>")
-	desc = "An electrode attached to a small circuit box that will analyse a beaker. It can be toggled to give a reduced or extended report. The screen currently displays [round(cont.reagents.pH, 0.1)]."
+	desc = "Электрод, прикрепленный к небольшой плате, которая будет анализировать химический стакан. Его можно переключить на предоставление сокращенного или расширенного отчета. На экране в настоящее время отображается [round(cont.reagents.pH, 0.1)]."

@@ -11,7 +11,7 @@ GLOBAL_LIST_EMPTY(ai_cores)
 	name = "\improper AI core"
 	icon = 'icons/mob/AI.dmi'
 	icon_state = "0"
-	desc = "The framework for an artificial intelligence core."
+	desc = "Структура ядра искусственного интеллекта."
 	max_integrity = 500
 	var/state = 0
 	var/datum/ai_laws/laws
@@ -87,7 +87,7 @@ GLOBAL_LIST_EMPTY(ai_cores)
 
 /obj/structure/ai_core/latejoin_inactive
 	name = "networked AI core"
-	desc = "This AI core is connected by bluespace transmitters to NTNet, allowing for an AI personality to be downloaded to it on the fly mid-shift."
+	desc = "Это ядро ИИ подключено блюспейс-передатчиками к NTNet, что позволяет загружать в него личность ИИ прямо в середине смены."
 	icon_state = "ai-empty"
 	anchored = TRUE
 	state = AI_READY_CORE

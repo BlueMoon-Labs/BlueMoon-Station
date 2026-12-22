@@ -1,6 +1,6 @@
 /obj/item/clothing/accessory/shortcrop
 	name = "short sleeved crop top"
-	desc = "A short sleeved crop top, for when it gets too hot."
+	desc = "Укороченный топ с короткими рукавами на случай, если станет слишком жарко."
 	icon = 'modular_splurt/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/accessories.dmi'
 	icon_state = "shortcrop"
@@ -9,7 +9,7 @@
 
 /obj/item/clothing/accessory/longcrop
 	name = "long sleeved crop top"
-	desc = "A long sleeved crop top, now with long sleeves!"
+	desc = "Укороченный топ с длинными рукавами, теперь с длинными рукавами!"
 	icon = 'modular_splurt/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/accessories.dmi'
 	icon_state = "longcrop"
@@ -18,7 +18,7 @@
 
 /obj/item/clothing/accessory/formalcrop
 	name = "formal crop top"
-	desc = "A 'formal' crop top. Not sure how this'll fool anyone."
+	desc = "«Формальный» кроп-топ. Не знаю, как это кого-то обманет."
 	icon = 'modular_splurt/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/accessories.dmi'
 	icon_state = "formalcrop"
@@ -27,7 +27,7 @@
 
 /obj/item/clothing/accessory/pride/other
 	name = "blank pin"
-	desc = "A holographic pin for showing off anything you wish. Comes with some basic selection."
+	desc = "Голографическая булавка для демонстрации всего, что вы пожелаете. Поставляется с базовым набором."
 	icon = 'modular_splurt/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/accessories.dmi'
 	icon_state = "pin_blank"

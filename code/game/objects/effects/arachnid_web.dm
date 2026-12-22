@@ -1,7 +1,7 @@
 /obj/structure/spider/stickyweb/arachnid
     name = "large web"
     icon = 'icons/effects/effects.dmi'
-    desc = "It's stringy and sticky, but the threads are larger than what spiderlings could produce."
+    desc = "Он тягучий и липкий, но нити крупнее, чем могут создать паучки."
     anchored = TRUE
     density = FALSE
     max_integrity = 20
@@ -12,7 +12,7 @@
 
 /obj/structure/spider/stickyweb/arachnid/cocoon
 	name = "cocoon"
-	desc = "Something wrapped in silky spider web."
+	desc = "Что-то завернутое в шелковистую паутину."
 	icon_state = "cocoon1"
 	anchored = FALSE
 	density = FALSE

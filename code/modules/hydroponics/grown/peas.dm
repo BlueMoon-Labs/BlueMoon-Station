@@ -1,7 +1,7 @@
 // Finally, peas. Base plant.
 /obj/item/seeds/peas
 	name = "pack of pea pods"
-	desc = "These seeds grows into vitamin rich peas!"
+	desc = "Из этих семян вырастает богатый витаминами горох!"
 	icon_state = "seed-peas"
 	species = "peas"
 	plantname = "Pea Vines"
@@ -21,7 +21,7 @@
 /obj/item/reagent_containers/food/snacks/grown/peas
 	seed = /obj/item/seeds/peas
 	name = "peapod"
-	desc = "Finally... peas."
+	desc = "Наконец... горох."
 	icon_state = "peas"
 	filling_color = "#739122"
 	bitesize_mod = 1
@@ -35,7 +35,7 @@
 // Laughin' Peas
 /obj/item/seeds/peas/laugh
 	name = "pack of laughin' peas"
-	desc = "These seeds give off a very soft purple glow.. they should grow into Laughin' Peas."
+	desc = "Эти семена излучают очень мягкий фиолетовый свет. Из них должен вырасти Laughin' Peas."
 	icon_state = "seed-laughpeas"
 	species = "laughpeas"
 	plantname = "Laughin' Peas"
@@ -57,7 +57,7 @@
 /obj/item/reagent_containers/food/snacks/grown/laugh
 	seed = /obj/item/seeds/peas/laugh
 	name = "pod of laughin' peas"
-	desc = "Ridens Cicer, guaranteed to improve your mood dramatically upon consumption!"
+	desc = "Ridens Cicer гарантированно улучшит ваше настроение после употребления!"
 	icon_state = "laughpeas"
 	filling_color = "#ee7bee"
 	bitesize_mod = 2
@@ -71,7 +71,7 @@
 // World Peas - Peace at last, peace at last...
 /obj/item/seeds/peas/laugh/peace
 	name = "pack of world peas"
-	desc = "These rather large seeds give off a soothing blue glow..."
+	desc = "Эти довольно крупные семена излучают успокаивающее голубое свечение..."
 	icon_state = "seed-worldpeas"
 	species = "worldpeas"
 	plantname = "World Peas"
@@ -93,7 +93,7 @@
 /obj/item/reagent_containers/food/snacks/grown/peace
 	seed = /obj/item/seeds/peas/laugh/peace
 	name = "cluster of world peas"
-	desc = "A plant discovered through extensive genetic engineering, and iterative graft work. It's rumored to bring peace to any who consume it. In the wider AgSci community, it's attained the nickname of 'Pax Mundi'." //at last... world peas. I'm not sorry.
+	desc = "Растение, открытое в результате обширной генной инженерии и многократной работы по прививке. Ходят слухи, что он принесет мир любому, кто его съест. В более широком сообществе AgSci он получил прозвище «Pax Mundi»." //at last... world peas. I'm not sorry.
 	icon_state = "worldpeas"
 	filling_color = "#0099CC"
 	bitesize_mod = 4

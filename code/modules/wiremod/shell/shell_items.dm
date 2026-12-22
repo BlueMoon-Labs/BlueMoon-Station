@@ -5,7 +5,7 @@
  */
 /obj/item/shell
 	name = "assembly"
-	desc = "A shell assembly that can be completed by screwdrivering it."
+	desc = "Сборка корпуса, которую можно выполнить, закрутив ее."
 	icon = 'icons/obj/wiremod.dmi'
 	var/shell_to_spawn
 	var/screw_delay = 3 SECONDS

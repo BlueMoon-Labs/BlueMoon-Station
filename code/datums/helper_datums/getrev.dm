@@ -56,7 +56,7 @@
 /client/verb/showrevinfo()
 	set category = "OOC"
 	set name = "Show Server Revision"
-	set desc = "Check the current server code revision"
+	set desc = "Проверьте текущую версию кода сервера"
 
 	var/list/msg = list("")
 	// Round ID

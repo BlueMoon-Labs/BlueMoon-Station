@@ -6,7 +6,7 @@
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
 	name = "double-bladed energy sword"
-	desc = "Handle with care."
+	desc = "Обращайтесь с осторожностью."
 	force = 3
 	throwforce = 5
 	throw_speed = 3
@@ -280,7 +280,7 @@
 	inhand_x_dimension = 64
 	inhand_y_dimension = 64
 	name = "hypereutactic blade"
-	desc = "A supermassive weapon envisioned to cleave the very fabric of space and time itself in twain, the hypereutactic blade dynamically flash-forges a hypereutactic crystaline nanostructure capable of passing through most known forms of matter like a hot knife through butter."
+	desc = "Сверхмассивное оружие, призванное расколоть саму ткань пространства и времени пополам, заэвтаксическое лезвие динамически выковывает заэвтактическую кристаллическую наноструктуру, способную проходить сквозь большинство известных форм материи, как горячий нож сквозь масло."
 	force = 7
 	hitsound_on = 'sound/weapons/nebhit.ogg'
 	wound_bonus = 14
@@ -355,7 +355,7 @@
 
 /obj/item/dualsaber/hypereutactic/chaplain
 	name = "divine lightblade"
-	desc = "A giant blade of bright and holy light, said to cut down the wicked with ease."
+	desc = "Гигантский клинок яркого и святого света, который, как говорят, с легкостью сразит нечестивцев."
 	force = 5
 	block_parry_data = /datum/block_parry_data/chaplain
 	var/chaplain_spawnable = TRUE

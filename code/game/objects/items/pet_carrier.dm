@@ -4,7 +4,7 @@
 //Comes with a handy lock to prevent them from running off.
 /obj/item/pet_carrier
 	name = "pet carrier"
-	desc = "A big white-and-blue pet carrier. Good for carrying <s>meat to the chef</s> cute animals around."
+	desc = "Большая бело-синяя переноска для домашних животных. Подходит для того, чтобы принести <s>мясо шеф-повару</s> милым животным."
 	icon = 'icons/obj/pet_carrier.dmi'
 	icon_state = "pet_carrier_open"
 	item_state = "pet_carrier"
@@ -264,7 +264,7 @@
 //bluespace jar, a reskin of the pet carrier that can fit people and smashes when thrown
 /obj/item/pet_carrier/bluespace
 	name = "bluespace jar"
-	desc = "A jar, that seems to be bigger on the inside, somehow allowing lifeforms to fit through its narrow entrance."
+	desc = "Банка, которая кажется больше внутри, каким-то образом позволяет формам жизни проходить через ее узкое отверстие."
 	open = FALSE //starts closed so it looks better on menus
 	icon_state = "bluespace_jar"
 	item_state = "bluespace_jar"
@@ -395,7 +395,7 @@
 		name = "[initial(name)] ([target])"
 
 /obj/item/pet_carrier/bluespace/single_use
-	desc = "A jar, that seems to be bigger on the inside, somehow allowing lifeforms to fit through its narrow entrance. This one looks exceptionally fragile."
+	desc = "Банка, которая кажется больше внутри, каким-то образом позволяет формам жизни проходить через ее узкое отверстие. Этот выглядит исключительно хрупким."
 
 /obj/item/pet_carrier/bluespace/single_use/remove_occupant(mob/living/occupant)
 	. = ..()

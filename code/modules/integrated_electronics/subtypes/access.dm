@@ -1,6 +1,6 @@
 /obj/item/integrated_circuit/input/card_reader
 	name = "ID card reader" //To differentiate it from the data card reader
-	desc = "A circuit that can read the registred name, assignment, and PassKey string from an ID card."
+	desc = "Схема, которая может считывать зарегистрированное имя, назначение и строку PassKey с удостоверения личности."
 	icon_state = "card_reader"
 
 	complexity = 4

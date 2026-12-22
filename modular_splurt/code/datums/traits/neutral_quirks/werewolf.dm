@@ -49,7 +49,7 @@
 
 /datum/action/cooldown/werewolf
 	name = "Werewolf Ability"
-	desc = "Do something related to werewolves."
+	desc = "Сделайте что-нибудь, связанное с оборотнями."
 	icon_icon = 'modular_splurt/icons/mob/actions/misc_actions.dmi'
 	button_icon_state = "Transform"
 	check_flags = AB_CHECK_RESTRAINED | AB_CHECK_STUN | AB_CHECK_CONSCIOUS | AB_CHECK_ALIVE
@@ -58,7 +58,7 @@
 
 /datum/action/cooldown/werewolf/transform
 	name = "Toggle Werewolf Form"
-	desc = "Transform in or out of your wolf form."
+	desc = "Трансформируйтесь в форму волка или выходите из нее."
 	var/transformed = FALSE
 	var/species_changed = FALSE
 	var/werewolf_gender = "Lycan"

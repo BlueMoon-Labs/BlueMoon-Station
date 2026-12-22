@@ -208,7 +208,7 @@
 
 /obj/machinery/shuttle_scrambler
 	name = "Data Siphon"
-	desc = "This heap of machinery steals credits and data from unprotected systems and locks down cargo shuttles."
+	desc = "Эта куча техники крадет кредиты и данные из незащищенных систем и блокирует грузовые шаттлы."
 	icon = 'icons/obj/machines/dominator.dmi'
 	icon_state = "dominator"
 	density = TRUE
@@ -298,7 +298,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/syndicate/pirate
 	name = "Pirate Shuttle Navigation Computer"
-	desc = "Used to designate a precise transit location for the pirate shuttle."
+	desc = "Используется для обозначения точного места транзита пиратского шаттла."
 	shuttleId = "pirateship"
 	lock_override = CAMERA_LOCK_STATION
 	shuttlePortId = "pirateship_custom"
@@ -353,7 +353,7 @@
 
 /obj/machinery/loot_locator
 	name = "Booty Locator"
-	desc = "This sophisticated machine scans the nearby space for items of value."
+	desc = "Эта сложная машина сканирует близлежащее пространство в поисках ценных предметов."
 	icon = 'icons/obj/machines/research.dmi'
 	icon_state = "tdoppler"
 	density = TRUE
@@ -725,7 +725,7 @@
 
 /obj/item/clothing/head/helmet/space/pirate/eva
 	name = "Modified EVA helmet"
-	desc = "A modified helmet to allow space pirates to intimidate their customers whilst staying safe from the void. Comes with some additional protection."
+	desc = "Модифицированный шлем, позволяющий космическим пиратам запугивать своих клиентов, оставаясь при этом в безопасности от пустоты. Имеет дополнительную защиту."
 	icon_state = "spacepirate"
 	item_state = "space_pirate_helmet"
 	armor_type = /datum/armor/pirate_spacesuit_eva
@@ -739,7 +739,7 @@
 
 /obj/item/clothing/suit/space/pirate/eva
 	name = "Modified EVA suit"
-	desc = "A modified suit to allow space pirates to board shuttles and stations while avoiding the maw of the void. Comes with additional protection and is lighter to move in."
+	desc = "Модифицированный костюм, позволяющий космическим пиратам садиться на шаттлы и станции, избегая при этом чрева пустоты. Поставляется с дополнительной защитой и легче перемещается."
 	icon_state = "spacepirate"
 	w_class = WEIGHT_CLASS_NORMAL
 	allowed = list(/obj/item/gun, /obj/item/ammo_box, /obj/item/ammo_casing, /obj/item/melee/baton, /obj/item/restraints/handcuffs, /obj/item/tank/internals, /obj/item/melee/transforming/energy/sword/pirate, /obj/item/clothing/glasses/cover/eyepatch, /obj/item/reagent_containers/food/drinks/bottle/rum)

@@ -61,7 +61,7 @@
  */
 /obj/item/tank/internals/air
 	name = "air tank"
-	desc = "Mixed anyone?"
+	desc = "Смешал кого-нибудь?"
 	item_state = "air"
 	force = 10
 	dog_fashion = /datum/dog_fashion/back
@@ -204,7 +204,7 @@
  */
 /obj/item/tank/internals/methyl_bromide
 	name = "mantid gas reactor"
-	desc = "A mantid gas processing plant that continuously synthesises 'breathable' atmosphere."
+	desc = "Завод по переработке газа богомолов, который постоянно синтезирует «пригодную для дыхания» атмосферу."
 	icon_state = "methyl_bromide"
 	slot_flags = ITEM_SLOT_BELT
 	w_class = WEIGHT_CLASS_SMALL

@@ -1,6 +1,6 @@
 /obj/item/clothing/under/bm/caprevskirt
 	name = "Regal-Looking Feminine Outfit"
-	desc = "An erotic top and panties tucked under a skirt. Everywhere, on the folds, you can see gold inserts, how rich!"
+	desc = "Эротический топ и трусики под юбкой. Повсюду, на складках, видны золотые вставки — какое богатство!"
 	icon_state = "caprevskirt"
 	item_state = "capspacehelmet"
 	body_parts_covered = CHEST|ARMS
@@ -10,7 +10,7 @@
 
 /obj/item/clothing/under/bm/gothrevskirt
 	name = "Ghotic Vulgar Dress"
-	desc = "A gothic dress of a frank character in black and red, which barely covers the groin and chest of the wearer!"
+	desc = "Готическое платье откровенного характера в черно-красной цветовой гамме, едва прикрывающее пах и грудь обладательницы!"
 	icon_state = "gothrevskirt"
 	item_state = "syndicate-black"
 	body_parts_covered = CHEST|ARMS
@@ -19,7 +19,7 @@
 
 /obj/item/clothing/under/bm/angelrevskirt
 	name = "Angelic Vulgar Dress"
-	desc = "An angelic dress of a vulgar character in white, how blessed!"
+	desc = "Ангельское платье вульгарного характера в белом цвете, какое счастье!"
 	icon_state = "angelrevskirt"
 	item_state = "capspacehelmet"
 	body_parts_covered = CHEST|ARMS
@@ -28,7 +28,7 @@
 
 /obj/item/clothing/under/bm/blackrevdress
 	name = "Black Revealing Dress"
-	desc = "A beautiful dress of a vulgar character in black!"
+	desc = "Красивое платье вульгарного характера черного цвета!"
 	icon_state = "blackrevdress"
 	item_state = "syndicate-black"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -37,7 +37,7 @@
 
 /obj/item/clothing/under/bm/whiterevdress
 	name = "White Revealing Dress"
-	desc = "A beautiful dress of a vulgar character in white!"
+	desc = "Красивое платье вульгарного характера белого цвета!"
 	icon_state = "whiterevdress"
 	item_state = "capspacehelmet"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -56,7 +56,7 @@
 
 /obj/item/clothing/under/dress/skirt/tacticool
 	name = "Tactical skirt"
-	desc = "A non-descript and slightly suspicious looking skirt."
+	desc = "Невзрачная и немного подозрительно выглядящая юбка."
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniforms.dmi'
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	icon_state = "skirt_tacticool"

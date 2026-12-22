@@ -1,6 +1,6 @@
 /obj/item/wrench
 	name = "wrench"
-	desc = "A wrench with common uses. Can be found in your hand."
+	desc = "Гаечный ключ общего назначения. Можно найти в руке."
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "wrench"
 	lefthand_file = 'icons/mob/inhands/equipment/tools_lefthand.dmi'
@@ -31,14 +31,14 @@
 
 /obj/item/wrench/cyborg
 	name = "automatic wrench"
-	desc = "An advanced robotic wrench. Can be found in construction cyborgs."
+	desc = "Усовершенствованный роботизированный ключ. Можно встретить у строительных киборгов."
 	icon = 'icons/obj/items_cyborg.dmi'
 	icon_state = "wrench_cyborg"
 	toolspeed = 0.5
 
 /obj/item/wrench/combat
 	name = "combat wrench"
-	desc = "It's like a normal wrench but edgier. Can be found on the battlefield."
+	desc = "Это как обычный гаечный ключ, но более острый. Можно найти на поле боя."
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "wrench_combat"
 	item_state = "wrench_combat"
@@ -80,7 +80,7 @@
 
 /obj/item/wrench/brass
 	name = "brass wrench"
-	desc = "A brass wrench. It's faintly warm to the touch."
+	desc = "Латунный ключ. На ощупь он слегка теплый."
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	icon_state = "wrench_clock"
 	toolspeed = 0.5
@@ -90,20 +90,20 @@
 
 /obj/item/wrench/ashwalker
 	name = "bone wrench"
-	desc = "A shoddy wrench made out of bent bones and sinew."
+	desc = "Дрянной гаечный ключ, сделанный из согнутых костей и сухожилий."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "wrench_bone"
 	toolspeed = 0.75
 
 /obj/item/wrench/bronze
 	name = "bronze plated wrench"
-	desc = "A bronze plated wrench."
+	desc = "Ключ с бронзовым покрытием."
 	icon_state = "wrench_brass"
 	toolspeed = 0.95
 
 /obj/item/wrench/abductor
 	name = "alien wrench"
-	desc = "A polarized wrench. It causes anything placed between the jaws to turn."
+	desc = "Поляризованный гаечный ключ. Это заставляет все, что находится между челюстями, вращаться."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "wrench"
 	usesound = 'sound/effects/empulse.ogg'
@@ -111,7 +111,7 @@
 
 /obj/item/wrench/power
 	name = "hand drill"
-	desc = "A simple powered hand drill. It's fitted with a bolt bit."
+	desc = "Простая ручная дрель. Он оснащен болтовой насадкой."
 	icon_state = "drill_bolt"
 	item_state = "drill"
 	lefthand_file = 'modular_sand/icons/mob/inhands/equipment/tools_lefthand.dmi'
@@ -141,7 +141,7 @@
 
 /obj/item/wrench/medical
 	name = "medical wrench"
-	desc = "A medical wrench with common(medical?) uses. Can be found in your hand."
+	desc = "Медицинский гаечный ключ общего (медицинского?) применения. Можно найти в руке."
 	icon_state = "wrench_medical"
 	force = 2 //MEDICAL
 	throwforce = 4
@@ -168,7 +168,7 @@
 
 	var/obj/item/wrench/medical/W = new /obj/item/wrench/medical(loc)
 	W.add_fingerprint(user)
-	W.desc += " For some reason, it reminds you of [user.name]."
+	W.desc += " Почему-то это напоминает [user.name]."
 
 	user.dust()
 
@@ -176,7 +176,7 @@
 
 /obj/item/wrench/bolter
 	name = "bolter wrench"
-	desc = "A wrench designed to grab into airlock's bolting system and raise it regardless of the airlock's power status."
+	desc = "Гаечный ключ, предназначенный для захвата системы болтов шлюза и поднятия его независимо от состояния питания шлюза."
 	icon = 'modular_bluemoon/icons/obj/tools_bolter.dmi'
 	icon_state = "bolter_wrench"
 	item_state = "bolter_wrench"
@@ -184,7 +184,7 @@
 
 /obj/item/wrench/advanced
 	name = "advanced wrench"
-	desc = "A wrench that uses the same magnetic technology that abductor tools use, but slightly more ineffeciently."
+	desc = "Гаечный ключ, в котором используется та же магнитная технология, что и в инструментах-похитителях, но немного более неэффективно."
 	icon = 'icons/obj/advancedtools.dmi'
 	icon_state = "adv_wrench"
 	usesound = 'sound/effects/empulse.ogg'

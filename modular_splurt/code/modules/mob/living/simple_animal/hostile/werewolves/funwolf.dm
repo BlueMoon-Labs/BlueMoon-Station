@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/werewolf/funwolf
 	name = "Fun Werewolf"
-	desc = "A massive, wolf like creature with powerful muscles, razor-sharp claws, and aggression to match. This one seems to have a strange look in its eyes.."
+	desc = "Массивное, похожее на волка существо с мощными мускулами, острыми как бритва когтями и соответствующей агрессией. У этого, кажется, странный взгляд в глазах.."
 	var/change_target_hole_cooldown = 0
 	var/chosen_hole
 	gold_core_spawnable = NO_SPAWN // Admin only
@@ -8,7 +8,7 @@
 
 /mob/living/simple_animal/hostile/werewolf/funwolf/gentle
 	name = "Gentle Werewolf"
-	desc = "A massive, wolf like creature with powerful muscles, razor-sharp claws, and aggression to match. This one has the bedroom eyes.."
+	desc = "Массивное, похожее на волка существо с мощными мускулами, острыми как бритва когтями и соответствующей агрессией. У этого глаза спальни.."
 	werewolf_mode = "gentle"
 
 /mob/living/simple_animal/hostile/ice_wolf/funwolf/gentle/pet_ice_wolf //Donator request
@@ -24,7 +24,7 @@
 
 /mob/living/simple_animal/hostile/werewolf/funwolf/abomination
 	name = "Exiled Werewolf"
-	desc = "A massive, wolf like creature with powerful muscles, razor-sharp claws, and aggression to match. This one has a strange smell for some reason.."
+	desc = "Массивное, похожее на волка существо с мощными мускулами, острыми как бритва когтями и соответствующей агрессией. У этого почему-то странный запах.."
 	werewolf_mode = "abomination"
 
 //BLUEMOON ADD START || The sex mob will no longer even try to attack targets that are not suitable for prefs.
@@ -245,7 +245,7 @@
 
 /mob/living/simple_animal/hostile/ice_wolf/funwolf
 	name = "Fun Ice Wolf"
-	desc = "A massive, ice wolf like creature with powerful muscles, gleaming-cold claws, and aggression to match. This one seems to have a strange look in its eyes.."
+	desc = "Массивное существо, похожее на ледяного волка, с мощными мускулами, блестящими холодными когтями и соответствующей агрессией. У этого, кажется, странный взгляд в глазах.."
 	var/change_target_hole_cooldown = 0
 	var/chosen_hole
 	gold_core_spawnable = NO_SPAWN // Admin only
@@ -253,12 +253,12 @@
 
 /mob/living/simple_animal/hostile/ice_wolf/funwolf/gentle
 	name = "Gentle Ice Wolf"
-	desc = "A massive, ice wolf like creature with powerful muscles, gleaming-cold claws, and aggression to match. This one has the bedroom eyes.."
+	desc = "Массивное существо, похожее на ледяного волка, с мощными мускулами, блестящими холодными когтями и соответствующей агрессией. У этого глаза спальни.."
 	werewolf_mode = "gentle"
 
 /mob/living/simple_animal/hostile/ice_wolf/funwolf/abomination
 	name = "Exiled Ice Wolf"
-	desc = "A massive, ice wolf like creature with powerful muscles, gleaming-cold claws, and aggression to match. This one has a strange smell for some reason.."
+	desc = "Массивное существо, похожее на ледяного волка, с мощными мускулами, блестящими холодными когтями и соответствующей агрессией. У этого почему-то странный запах.."
 	werewolf_mode = "abomination"
 
 //BLUEMOON ADD START || The sex mob will no longer even try to attack targets that are not suitable for prefs.
@@ -479,7 +479,7 @@
 
 /mob/living/simple_animal/hostile/hellhound/funwolf
 	name = "Fun Hell Hound"
-	desc = "A massive, firey wolf like creature with powerful muscles, magama-hot claws, and aggression to match. This one seems to have a strange look in its eyes.."
+	desc = "Массивное, огненное волкоподобное существо с мощными мускулами, раскаленными как магама когтями и соответствующей агрессией. У этого, кажется, странный взгляд в глазах.."
 	var/change_target_hole_cooldown = 0
 	var/chosen_hole
 	gold_core_spawnable = NO_SPAWN // Admin only
@@ -487,12 +487,12 @@
 
 /mob/living/simple_animal/hostile/hellhound/funwolf/gentle
 	name = "Gentle Hell Hound"
-	desc = "A massive, firey wolf like creature with powerful muscles, magama-hot claws, and aggression to match. This one has the bedroom eyes.."
+	desc = "Массивное, огненное волкоподобное существо с мощными мускулами, раскаленными как магама когтями и соответствующей агрессией. У этого глаза спальни.."
 	werewolf_mode = "gentle"
 
 /mob/living/simple_animal/hostile/hellhound/funwolf/abomination
 	name = "Exiled Hell Hound"
-	desc = "A massive, firey wolf like creature with powerful muscles, magama-hot claws, and aggression to match. This one has a strange smell for some reason.."
+	desc = "Массивное, огненное волкоподобное существо с мощными мускулами, раскаленными как магама когтями и соответствующей агрессией. У этого почему-то странный запах.."
 	werewolf_mode = "abomination"
 
 //BLUEMOON ADD START || The sex mob will no longer even try to attack targets that are not suitable for prefs.
@@ -713,7 +713,7 @@
 
 /mob/living/simple_animal/hostile/the_mosley/funwolf
 	name = "Fun Mosley"
-	desc = "A massive, unknown creature with powerful muscles, glittering-purple claws, and aggression to match. This one seems to have a strange look in its eyes.."
+	desc = "Массивное неизвестное существо с мощными мускулами, блестящими фиолетовыми когтями и соответствующей агрессией. У этого, кажется, странный взгляд в глазах.."
 	var/change_target_hole_cooldown = 0
 	var/chosen_hole
 	gold_core_spawnable = NO_SPAWN // Admin only
@@ -721,12 +721,12 @@
 
 /mob/living/simple_animal/hostile/the_mosley/funwolf/gentle
 	name = "Gentle Mosley"
-	desc = "A massive, unknown creature with powerful muscles, glittering-purple claws, and aggression to match. This one has the bedroom eyes.."
+	desc = "Массивное неизвестное существо с мощными мускулами, блестящими фиолетовыми когтями и соответствующей агрессией. У этого глаза спальни.."
 	werewolf_mode = "gentle"
 
 /mob/living/simple_animal/hostile/the_mosley/funwolf/abomination
 	name = "Exiled Mosley"
-	desc = "A massive, unknown creature with powerful muscles, glittering-purple claws, and aggression to match. This one has a strange smell for some reason.."
+	desc = "Массивное неизвестное существо с мощными мускулами, блестящими фиолетовыми когтями и соответствующей агрессией. У этого почему-то странный запах.."
 	werewolf_mode = "abomination"
 
 //BLUEMOON ADD START || The sex mob will no longer even try to attack targets that are not suitable for prefs.

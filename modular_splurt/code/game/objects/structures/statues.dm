@@ -3,19 +3,19 @@
 	icon = 'modular_splurt/icons/obj/structures/statue.dmi'
 	icon_state = "ashie"
 	max_integrity = 300
-	desc = "This is a suprisingly-well done statue made out of bone."
+	desc = "Это удивительно хорошо сделанная статуя из кости."
 	impressiveness = 10
 	custom_materials = list(/datum/material/bone = MINERAL_MATERIAL_AMOUNT*5)
 	abstract_type = /obj/structure/statue/bone
 
 /obj/structure/statue/boney/ashwalker
 	icon_state = "bone"
-	desc = "A statue honoring Owia-Akeshi, a brave ashwalker that perished while defending the nest from a wild ash drake. May his soul rest in peace."
+	desc = "Статуя в честь Овиа-Акеши, отважного пепельника, погибшего, защищая гнездо от дикого пепельного селезня. Пусть его душа упокоится с миром."
 	impressiveness = 25
 
 /obj/structure/statue/gargoyle
 	name = "statue"
-	desc = "An incredibly intricate statue, which... almost seems alive!"
+	desc = "Невероятно сложная статуя, которая... кажется почти живой!"
 	icon_state = "human_male"
 	density = TRUE
 	anchored = TRUE

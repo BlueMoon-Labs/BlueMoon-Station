@@ -74,7 +74,7 @@ GLOBAL_LIST_INIT(dwarf_last, world.file2list("strings/names/dwarf_last.txt")) //
 /obj/item/organ/liver/dwarf
 	name = "dwarf liver"
 	icon_state = "liver"
-	desc = "A dwarven liver, theres something magical about seeing one of these up close."
+	desc = "Дверфийская печень – есть что-то волшебное в том, чтобы увидеть ее вблизи."
 	alcohol_tolerance = 0 //dwarves really shouldn't be dying to alcohol.
 	toxTolerance = 5 //Shrugs off 5 units of toxins damage.
 	maxHealth = 150 //More health than the average liver, as you aren't going to be replacing this.
@@ -84,7 +84,7 @@ GLOBAL_LIST_INIT(dwarf_last, world.file2list("strings/names/dwarf_last.txt")) //
 /obj/item/organ/dwarfgland
 	name = "dwarf alcohol gland"
 	icon_state = "plasma" //Yes this is a actual icon in icons/obj/surgery.dmi
-	desc = "A genetically engineered gland which is hopefully a step forward for humanity."
+	desc = "Генно-инженерная железа, которая, мы надеемся, станет шагом вперед для человечества."
 	w_class = WEIGHT_CLASS_NORMAL
 	var/stored_alcohol = 250 //They start with 250 units, that ticks down and eventaully bad effects occur
 	var/max_alcohol = 500 //Max they can attain, easier than you think to OD on alcohol.

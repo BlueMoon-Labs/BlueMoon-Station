@@ -17,7 +17,7 @@
 /obj/item/card/id/inteq/crew_id
 	name = "InteQ Vanguard ID card"
 	id_type_name = "InteQ ID card"
-	desc = "An ID straight from the InteQ."
+	desc = "Идентификатор прямо из InteQ."
 	registered_name = "InteQ"
 	assignment = "InteQ Operative"
 	icon_state = "inteq"
@@ -27,7 +27,7 @@
 /obj/item/card/id/inteq/engineer
 	name = "InteQ Field Engineer ID card"
 	id_type_name = "InteQ ID card"
-	desc = "An ID straight from the InteQ."
+	desc = "Идентификатор прямо из InteQ."
 	registered_name = "InteQ"
 	assignment = "InteQ Field Engineer"
 	icon_state = "inteq"
@@ -37,7 +37,7 @@
 /obj/item/card/id/inteq/captain_id
 	name = "InteQ Vanguard Leader ID card"
 	id_type_name = "InteQ captain ID card"
-	desc = "An ID straight from the InteQ."
+	desc = "Идентификатор прямо из InteQ."
 	registered_name = "InteQ"
 	assignment = "InteQ Ship Captain"
 	icon_state = "inteq"

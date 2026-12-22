@@ -351,7 +351,7 @@
 
 /obj/structure/deployable_barricade/snow
 	name = "snow barricade"
-	desc = "A snowdrift, carefully rammed with palms up to a relatively solid state. The architect in your head believes that it is better than nothing. In principle, you agree with him."
+	desc = "Сугроб, тщательно утрамбованный ладонями до относительно твердого состояния. Архитектор в вашей голове считает, что это лучше, чем ничего. В принципе, вы с ним согласны."
 	icon_state = "snow_0"
 	barricade_type = "snow"
 	max_integrity = 75
@@ -366,7 +366,7 @@
 
 /obj/structure/deployable_barricade/guardrail
 	name = "fencing"
-	desc = "A small barricade made from metal posting, designed to stop you from going places you aren't supposed to."
+	desc = "Небольшая баррикада из металлических столбов, предназначенная для того, чтобы не дать вам пройти туда, куда вам не положено."
 	icon_state = "railing_0"
 	max_integrity = 150
 	armor_type = /datum/armor/guardrail
@@ -387,7 +387,7 @@
 
 /obj/structure/deployable_barricade/wooden
 	name = "wooden barricade"
-	desc = "A wall hammered out of wooden planks may not even look very strong, but it still provides some protection."
+	desc = "Стена, сколоченная из деревянных досок, возможно, даже не выглядит очень прочной, но некоторую защиту она все же обеспечивает."
 	icon = 'modular_bluemoon/icons/obj/barricade.dmi'
 	icon_state = "wooden"
 	max_integrity = 100
@@ -438,7 +438,7 @@
 
 /obj/structure/deployable_barricade/metal
 	name = "metal barricade"
-	desc = "A durable and easily mounted barricade made from metal plates, often used for rapid fortification. Repairing it requires a welder."
+	desc = "Прочная и легко монтируемая баррикада из металлических пластин, часто используемая для быстрого укрепления. Для его ремонта требуется сварщик."
 	icon_state = "metal_0"
 	max_integrity = 200
 	armor_type = /datum/armor/metal
@@ -757,7 +757,7 @@
 
 /obj/structure/deployable_barricade/metal/plasteel
 	name = "plasteel barricade"
-	desc = "A strong plasteel barricade, it can be lowered if necessary. Use a welder to repair it."
+	desc = "Прочная пластальная баррикада, при необходимости ее можно опустить. Для ремонта используйте сварочный аппарат."
 	icon_state = "plasteel_closed_0"
 	max_integrity = 500
 	stack_type = /obj/item/stack/sheet/plasteel
@@ -850,7 +850,7 @@
 //An item thats meant to be a template for quickly deploying stuff like barricades
 /obj/item/quickdeploy
 	name = "C.U.C.K.S"
-	desc = "Compact Universal Complex Kinetic Self-expanding Barricade. Great for deploying quick fortifications."
+	desc = "Компактная универсальная комплексная кинетическая саморасширяющаяся баррикада. Отлично подходит для развертывания быстрых укреплений."
 	icon = 'modular_bluemoon/icons/obj/barricade.dmi'
 	w_class = WEIGHT_CLASS_SMALL //While this is small, normal 50 stacks of metal is NORMAL so this is a bit on the bad space to cade ratio
 	var/delay = 0 //Delay on deploying the thing
@@ -917,7 +917,7 @@
 /obj/item/storage/barricade
 	icon = 'modular_bluemoon/icons/obj/barricade.dmi'
 	name = "C.U.C.K.S box"
-	desc = "Contains several deployable barricades."
+	desc = "Содержит несколько развертываемых баррикад."
 	icon_state = "box_metal"
 	w_class = WEIGHT_CLASS_NORMAL
 

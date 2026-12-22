@@ -1,7 +1,7 @@
 
 /obj/item/bodypart
 	name = "limb"
-	desc = "Why is it detached..."
+	desc = "Почему оно отдельное..."
 	force = 3
 	throwforce = 3
 	icon = 'icons/mob/human_parts.dmi'

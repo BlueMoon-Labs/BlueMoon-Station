@@ -14,7 +14,7 @@
 /obj/item/gun/energy
 	icon_state = "energy"
 	name = "energy gun"
-	desc = "A basic energy-based gun."
+	desc = "Базовое энергетическое оружие."
 	icon = 'icons/obj/guns/energy.dmi'
 	recoil = 0 //какая отдача у лазера???
 	dualwield_spread_mult = 0.5

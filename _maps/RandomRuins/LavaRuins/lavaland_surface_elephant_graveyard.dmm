@@ -77,7 +77,7 @@
 /area/ruin/lavaland/unpowered/elephant_graveyard)
 "aq" = (
 /obj/item/reagent_containers/glass/bottle/frostoil{
-	desc = "A small bottle. Contains cold sauce. There's a label on here: APPLY ON SEVERE BURNS.";
+	desc = "Маленькая бутылочка. Содержит холодный соус. Здесь есть этикетка: ПРИМЕНЯТЬ ПРИ СИЛЬНЫХ ОЖОГАХ.";
 	volume = 10
 	},
 /obj/effect/mapping_helpers/network_builder/power_cable,

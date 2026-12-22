@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/zombie
 	name = "Shambling Corpse"
-	desc = "When there is no more room in hell, the dead will walk in outer space."
+	desc = "Когда в аду больше не останется места, мертвецы будут ходить в космосе."
 	icon = 'icons/mob/simple_human.dmi'
 	icon_state = "zombie"
 	icon_living = "zombie"
@@ -78,7 +78,7 @@
 
 /mob/living/simple_animal/hostile/unemployedclone
 	name = "Failed clone"
-	desc = "Somebody failed chemistry."
+	desc = "Кто-то провалил химию."
 	icon = 'icons/mob/human.dmi'
 	icon_state = "husk"
 	icon_living = "husk"

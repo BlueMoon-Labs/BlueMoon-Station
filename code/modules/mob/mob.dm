@@ -620,7 +620,7 @@
 /mob/verb/memory()
 	set name = "📘 Заметки"
 	set category = "IC"
-	set desc = "View your character's notes memory."
+	set desc = "Просмотрите заметки вашего персонажа в памяти."
 	if(mind)
 		mind.show_memory(src)
 	else

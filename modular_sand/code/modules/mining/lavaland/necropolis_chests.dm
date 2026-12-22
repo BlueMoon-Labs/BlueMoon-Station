@@ -17,7 +17,7 @@
 
 /obj/item/shield/riot/tower/swat/gladiator
 	name = "\proper Gladiator's shield"
-	desc = "A very powerful and near indestructible shield, reinforced with drake and goliath hide. Can be used as a raft on lava."
+	desc = "Очень мощный и почти неразрушимый щит, усиленный шкурой дракона и голиафа. Можно использовать как плот по лаве."
 	icon = 'modular_sand/icons/obj/shields.dmi'
 	righthand_file = 'modular_sand/icons/mob/inhands/equipment/shields_righthand.dmi'
 	lefthand_file = 'modular_sand/icons/mob/inhands/equipment/shields_lefthand.dmi'
@@ -47,7 +47,7 @@
 
 /obj/vehicle/ridden/lavaboat/dragon/gladiator
 	name = "\proper Gladiator's surfboard"
-	desc = "This thing can be used to cross lava rivers... I guess. Alt click to turn into back into a shield."
+	desc = "Эту штуку можно использовать для пересечения лавовых рек... Я думаю. Нажмите Alt, чтобы снова превратиться в щит."
 	icon = 'modular_sand/icons/obj/shields.dmi'
 	icon_state = "raft"
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
@@ -189,14 +189,14 @@
 	return
 
 /obj/item/gun/ballistic/revolver/doublebarrel/super/upgraded
-	desc = "It was fearsome before, now it's even worse with an internal system that makes it fire both barrels at once."
+	desc = "Раньше это было страшно, а теперь стало еще хуже из-за внутренней системы, которая заставляет стрелять из обоих стволов одновременно."
 	burst_size = 2
 	burst_shot_delay = 1
 
 //crucible
 /obj/item/crucible
 	name = "Crucible Sword"
-	desc = "Made from pure argent energy, this sword can cut through flesh like butter."
+	desc = "Созданный из чистой энергии серебра, этот меч может прорезать плоть, как масло."
 	icon = 'modular_sand/icons/obj/1x2.dmi'
 	icon_state = "crucible0"
 	var/icon_state_on = "crucible1"
@@ -348,7 +348,7 @@
 //praetor suit and helmet
 /obj/item/clothing/suit/space/hardsuit/deathsquad/praetor
 	name = "Praetor Suit"
-	desc = "And those that tasted the bite of his sword named him... The Doom Slayer."
+	desc = "И те, кто вкусил укус его меча, назвали его... Убийцей Рока."
 	armor_type = /datum/armor/praetor
 	brc_mitigation_bonus = 15  // BLUEMOON ADD
 	strip_delay = 130
@@ -366,7 +366,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/deathsquad/praetor
 	name = "Praetor Suit helmet"
-	desc = "That's one doomed space marine."
+	desc = "Это один обреченный космический десантник."
 	armor_type = /datum/armor/praetor
 	strip_delay = 130
 	icon = 'modular_sand/icons/obj/clothing/hats.dmi'
@@ -471,7 +471,7 @@
 
 /obj/item/clothing/neck/necklace/memento_mori/king
 	name = "amulet of kings"
-	desc = "An amulet that shows everyone who the true emperor is."
+	desc = "Амулет, показывающий каждому, кто настоящий император."
 	icon = 'modular_sand/icons/obj/clothing/neck.dmi'
 	icon_state = "dragon_amulet"
 	item_state = "dragon_amulet"
@@ -493,7 +493,7 @@
 //crystal choosing thing from colosssus
 /obj/item/bluecrystal
 	name = "\improper blue crystal"
-	desc = "It's very shiny... one may wonder what it does."
+	desc = "Он очень блестящий... можно задаться вопросом, что он делает."
 	icon = 'modular_sand/icons/obj/lavaland/artefacts.dmi'
 	icon_state = "bluecrystal"
 	w_class = WEIGHT_CLASS_SMALL
@@ -621,7 +621,7 @@
 
 /obj/item/clothing/accessory/fireresist
 	name = "fire resistance medal"
-	desc = "A golden medal. Capable of making any jumpsuit able to withstand fire."
+	desc = "Золотая медаль. Способен сделать любой комбинезон устойчивым к огню."
 	icon_state = "gold"
 	var/stored_name = ""
 	var/stored_desc = ""
@@ -637,7 +637,7 @@
 	stored_max_heat_protection_temperature = cloth.max_heat_protection_temperature
 	stored_heat_protection = cloth.heat_protection
 	cloth.name = "fireproofed " + cloth.name
-	cloth.desc += " It has been fireproofed with [src]."
+	cloth.desc += " Он имеет противопожарную защиту [src]."
 	cloth.max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT
 	cloth.heat_protection = FULL_BODY
 	cloth.resistance_flags |= FIRE_PROOF
@@ -652,7 +652,7 @@
 
 /obj/item/clothing/accessory/lavawalk
 	name = "lava walking medal"
-	desc = "A golden medal. Capable of making any jumpsuit completely lava proof for a brief window of time."
+	desc = "Золотая медаль. Способен на короткое время сделать любой комбинезон полностью лавонепроницаемым."
 	icon_state = "gold"
 	var/datum/action/cooldown/lavawalk/lavawalk
 	var/effectduration = 10 SECONDS
@@ -687,7 +687,7 @@
 
 /datum/action/cooldown/lavawalk
 	name = "Lava Walk"
-	desc = "Become immune to lava for a brief period of time."
+	desc = "Станьте невосприимчивым к лаве на короткое время."
 	check_flags = AB_CHECK_RESTRAINED|AB_CHECK_STUN|AB_CHECK_CONSCIOUS
 	cooldown_time = 2 MINUTES //two full minutes
 	icon_icon = 'icons/obj/clothing/accessories.dmi'
@@ -713,7 +713,7 @@
 //Nerfing those on the chest because too OP yada yada
 /obj/item/clothing/suit/space/hardsuit/ert/paranormal/inquisitor/damaged
 	name = "damaged inquisitor's hardsuit"
-	desc = "It's not really in good shape, but still serves decent protection. Its worn soles still grip wet surfaces."
+	desc = "Он не в лучшей форме, но все равно служит достойной защитой. Изношенные подошвы все еще цепляются за мокрую поверхность."
 	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/ert/paranormal/inquisitor/damaged
 	clothing_flags = THICKMATERIAL // no space protection
 	armor_type = /datum/armor/paranormal_damaged
@@ -727,7 +727,7 @@
 /obj/item/clothing/suit/space/hardsuit/ert/paranormal/beserker/damaged
 	rig_bulwark = FALSE
 	name = "damaged berserker's hardsuit"
-	desc = "It's not really in good shape, but still serves decent protection. Its battered frame still helps haul heavy burdens."
+	desc = "Он не в лучшей форме, но все равно служит достойной защитой. Его потрепанная рама до сих пор помогает перевозить тяжелые грузы."
 	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/ert/paranormal/beserker/damaged
 	clothing_flags = THICKMATERIAL // no space protection
 	armor_type = /datum/armor/paranormal_damaged
@@ -740,7 +740,7 @@
 
 /obj/item/stock_parts/cell/high/plus/argent
 	name = "Argent Energy Cell"
-	desc = "Harvested from the necropolis, this autocharging energy cell can be crushed to provide a temporary 90% damage reduction bonus. Also useful for research."
+	desc = "Этот автоматически заряжающийся энергетический элемент, добытый в некрополе, можно разбить, чтобы обеспечить временный бонус к уменьшению урона на 90%. Также полезно для исследования."
 	self_recharge = 1
 	maxcharge = 15000 //only barely better than a normal power cell now
 	chargerate = 750 //good recharge time doe
@@ -872,7 +872,7 @@
 //dagoth ur mask
 /obj/item/clothing/mask/gas/dagoth
 	name = "Golden Mask"
-	desc = "Such a grand and intoxicating innocence."
+	desc = "Такая величественная и опьяняющая невинность."
 	icon = 'modular_sand/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_sand/icons/mob/clothing/mask.dmi'
 	anthro_mob_worn_overlay  = 'modular_sand/icons/mob/clothing/head_muzzled.dmi'
@@ -889,7 +889,7 @@
 
 /datum/action/item_action/ashstorm
 	name = "Summon Ash Storm"
-	desc = "Bring the wrath of the sixth house upon the area where you stand."
+	desc = "Принесите гнев шестого дома на место, где вы находитесь."
 
 /obj/item/clothing/mask/gas/dagoth/ui_action_click(mob/user, action)
 	if(istype(action, /datum/action/item_action/ashstorm))
@@ -986,7 +986,7 @@
 */
 /obj/item/melee/sword_of_the_forsaken
 	name = "Sword of the Forsaken"
-	desc = "A glowing giant heavy blade that grows and slightly shrinks in size depending on the wielder's strength."
+	desc = "Светящийся гигантский тяжелый клинок, размер которого увеличивается и слегка уменьшается в зависимости от силы владельца."
 	icon = 'modular_sand/icons/obj/lavaland/sif.dmi'
 	icon_state = "sword_of_the_forsaken"
 	item_state = "sword_of_the_forsaken"
@@ -1034,7 +1034,7 @@
 */
 /obj/item/clothing/neck/necklace/necklace_of_the_forsaken
 	name = "Necklace of the Forsaken"
-	desc = "A rose gold necklace with a small static ember that burns inside of the black gem stone, making it warm to the touch."
+	desc = "Ожерелье из розового золота с небольшим статическим угольком, который горит внутри черного драгоценного камня, делая его теплым на ощупь."
 	icon = 'modular_sand/icons/obj/lavaland/sif.dmi'
 	icon_state = "necklace_forsaken_active"
 	actions_types = list(/datum/action/item_action/hands_free/necklace_of_the_forsaken)
@@ -1081,7 +1081,7 @@
 /datum/action/item_action/hands_free/necklace_of_the_forsaken
 	check_flags = NONE
 	name = "Necklace of the Forsaken"
-	desc = "Bind the necklaces ember to yourself, so that next time you activate it, it will revive or fully heal you whether dead or knocked out. (Beware of being gibbed)"
+	desc = "Привяжите к себе уголек ожерелья, чтобы в следующий раз, когда вы его активируете, он оживил или полностью исцелил вас, мертвого или потерявшего сознание. (Остерегайтесь насмешек)"
 
 //What happens when the user clicks on datum
 /datum/action/item_action/hands_free/necklace_of_the_forsaken/Trigger()
@@ -1091,14 +1091,14 @@
 	if(!MM.active_owner)//apply bind if there is no active owner
 		if(iscarbon(owner))
 			MM.temp_buff(owner)
-		src.desc = "Revive or fully heal yourself, but you can only do this once! Can be used when knocked out or dead."
+		src.desc = "Оживите или полностью исцелите себя, но сделать это можно только один раз! Можно использовать, когда он нокаутирован или мертв."
 		to_chat(MM.active_owner, "<span class='userdanger'>You have binded the ember to yourself! The next time you use the necklace it will heal you!</span>")
 	else if(MM.numUses >= 1 && MM.active_owner)//revive / heal then remove usage
 		MM.second_chance()
 		MM.numUses = 0
 		MM.icon_state = "necklace_forsaken"
-		MM.desc = "A rose gold necklace that used to have a bright burning ember inside of it."
-		src.desc = "The necklaces ember has already been used..."
+		MM.desc = "Ожерелье из розового золота, внутри которого когда-то был яркий горящий уголек."
+		src.desc = "Уголек ожерелья уже был использован..."
 
 //=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=End of Necklace of The Forsaken=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=//
 
@@ -1139,7 +1139,7 @@
 
 /obj/item/rogue
 	name = "\proper Rogue's Drill"
-	desc = "A drill coupled with an internal mechanism that produces shockwaves on demand. Serves as a very robust melee."
+	desc = "Дрель в сочетании с внутренним механизмом, который по требованию производит ударные волны. Служит очень надежным оружием ближнего боя."
 	sharpness = SHARP_EDGED
 	icon = 'modular_sand/icons/obj/mining.dmi'
 	icon_state = "roguedrill"

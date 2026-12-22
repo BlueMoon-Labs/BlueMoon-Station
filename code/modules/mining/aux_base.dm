@@ -17,8 +17,8 @@
 	icon_state = "dorm_available"
 	icon_keyboard = null
 	var/shuttleId = "colony_drop"
-	desc = "Allows a deployable expedition base to be dropped from the station to a designated mining location. It can also \
-interface with the mining shuttle at the landing site if a mobile beacon is also deployed."
+	desc = "Позволяет перебросить развертываемую экспедиционную базу со станции в назначенное место добычи полезных ископаемых. Он также может \
+взаимодействовать с шахтерским шаттлом на месте приземления, если также развернут мобильный маяк."
 	var/launch_warning = TRUE
 	var/list/turrets = list() //List of connected turrets
 
@@ -196,7 +196,7 @@ interface with the mining shuttle at the landing site if a mobile beacon is also
 	item_state = "electronic"
 	lefthand_file = 'icons/mob/inhands/misc/devices_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/misc/devices_righthand.dmi'
-	desc = "Deploy to designate the landing zone of the auxillary base."
+	desc = "Развертывание для обозначения зоны высадки вспомогательной базы."
 	w_class = WEIGHT_CLASS_SMALL
 	shuttle_id = "colony_drop"
 	var/setting = FALSE
@@ -238,7 +238,7 @@ interface with the mining shuttle at the landing site if a mobile beacon is also
 
 /obj/item/assault_pod/mining/unrestricted
 	name = "omni-locational landing field designator"
-	desc = "Allows the deployment of the mining base ANYWHERE. Use with caution."
+	desc = "Позволяет разместить горнодобывающую базу ВЕЗДЕ. Используйте с осторожностью."
 	no_restrictions = TRUE
 
 
@@ -269,7 +269,7 @@ interface with the mining shuttle at the landing site if a mobile beacon is also
 
 /obj/structure/mining_shuttle_beacon
 	name = "mining shuttle beacon"
-	desc = "A bluespace beacon calibrated to mark a landing spot for the mining shuttle when deployed near the auxillary mining base."
+	desc = "Блюспейс-маяк, откалиброванный для обозначения места приземления шахтерского шаттла, когда он развернут рядом со вспомогательной горнодобывающей базой."
 	anchored = FALSE
 	density = FALSE
 	var/shuttle_ID = "landing_zone_dock"

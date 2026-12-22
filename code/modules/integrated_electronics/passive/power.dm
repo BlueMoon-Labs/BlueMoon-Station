@@ -1,7 +1,7 @@
 
 /obj/item/integrated_circuit/passive/power
 	name = "power thingy"
-	desc = "Does power stuff."
+	desc = "Делает силовые вещи."
 	complexity = 5
 	category_text = "Power - Passive"
 
@@ -11,7 +11,7 @@
 // For calculators.
 /obj/item/integrated_circuit/passive/power/solar_cell
 	name = "tiny photovoltaic cell"
-	desc = "It's a very tiny solar cell, generally used in calculators."
+	desc = "Это очень маленькая солнечная батарея, обычно используемая в калькуляторах."
 	extended_desc = "This cell generates 1 W of power in optimal lighting conditions. Less light will result in less power being generated."
 	icon_state = "solar_cell"
 	complexity = 8
@@ -29,7 +29,7 @@
 
 /obj/item/integrated_circuit/passive/power/starter
 	name = "starter"
-	desc = "This tiny circuit will send a pulse right after the device is turned on, or when power is restored to it."
+	desc = "Эта крошечная схема отправит импульс сразу после включения устройства или при восстановлении питания."
 	icon_state = "led"
 	complexity = 1
 	activators = list("pulse out" = IC_PINTYPE_PULSE_OUT)
@@ -51,7 +51,7 @@
 // For fat machines that need fat power, like drones.
 /obj/item/integrated_circuit/passive/power/relay
 	name = "tesla power relay"
-	desc = "A seemingly enigmatic device which connects to nearby APCs wirelessly and draws power from them."
+	desc = "На первый взгляд загадочное устройство, которое подключается по беспроводной сети к ближайшим ЛКП и получает от них энергию."
 	w_class = WEIGHT_CLASS_SMALL
 	extended_desc = "The siphon drains 50 W of power from an APC in the same room as it as long as it has charge remaining. It will always drain \
 	from the 'equipment' power channel."
@@ -73,7 +73,7 @@
 // For really fat machines.
 /obj/item/integrated_circuit/passive/power/relay/large
 	name = "large tesla power relay"
-	desc = "A seemingly enigmatic device which connects to nearby APCs wirelessly and draws power from them, now in industrial size!"
+	desc = "Загадочное на первый взгляд устройство, которое подключается по беспроводной сети к ближайшим ЛКП и получает от них электроэнергию, теперь в промышленных размерах!"
 	w_class = WEIGHT_CLASS_BULKY
 	extended_desc = "The siphon drains 2 kW of power from an APC in the same room as it as long as it has charge remaining. It will always drain \
 	from the 'equipment' power channel."
@@ -86,7 +86,7 @@
 //fuel cell
 /obj/item/integrated_circuit/passive/power/chemical_cell
 	name = "fuel cell"
-	desc = "Produces electricity from chemicals."
+	desc = "Производит электричество из химикатов."
 	icon_state = "chemical_cell"
 	extended_desc = "This is effectively an internal beaker. It will consume and produce power from plasma, slime jelly, welding fuel, carbon,\
 	 ethanol, nutriment, and blood in order of decreasing efficiency. It will consume fuel only if the battery can take more energy. But no fuel can be compared with blood of living human."

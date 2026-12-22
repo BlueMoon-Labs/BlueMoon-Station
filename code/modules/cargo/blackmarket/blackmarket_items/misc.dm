@@ -3,7 +3,7 @@
 
 /datum/blackmarket_item/misc/cap_gun
 	name = "Cap Gun"
-	desc = "Prank your friends with this harmless gun! Harmlessness guranteed."
+	desc = "Разыграйте друзей с помощью этого безобидного пистолета! Безвредность гарантирована."
 	item = /obj/item/toy/gun
 	price_min = 50
 	price_max = 200
@@ -12,7 +12,7 @@
 
 /datum/blackmarket_item/misc/clear_pda
 	name = "Clear PDA"
-	desc = "Show off your style with this limited edition clear PDA!."
+	desc = "Продемонстрируйте свой стиль с этим прозрачным КПК!, выпущенным ограниченным тиражом."
 	item = /obj/item/modular_computer/pda/clear
 	price_min = 250
 	price_max = 600
@@ -21,7 +21,7 @@
 
 /datum/blackmarket_item/misc/shoulder_holster
 	name = "Shoulder holster"
-	desc = "Yeehaw, hardboiled friends! This holster is the first step in your dream of becoming a detective and being allowed to shoot real guns!"
+	desc = "Ура, крутые друзья! Эта кобура — первый шаг к вашей мечте стать детективом и получить возможность стрелять из настоящего оружия!"
 	item = /obj/item/storage/belt/holster
 	price_min = 400
 	price_max = 800
@@ -30,7 +30,7 @@
 
 /datum/blackmarket_item/misc/holywater
 	name = "Flask of holy water"
-	desc = "Father Lootius' own brand of ready-made holy water."
+	desc = "Готовая святая вода собственного производства отца Лоотия."
 	item = /obj/item/reagent_containers/food/drinks/bottle/holywater
 	price_min = 400
 	price_max = 600
@@ -44,7 +44,7 @@
 
 /datum/blackmarket_item/misc/strange_seed
 	name = "Strange Seeds"
-	desc = "An Exotic Variety of seed that can contain anything from glow to acid."
+	desc = "Экзотический сорт семян, который может содержать что угодно — от свечения до кислоты."
 	item = /obj/item/seeds/random
 	price_min = 450
 	price_max = 650
@@ -54,7 +54,7 @@
 
 /datum/blackmarket_item/misc/smugglers_satchel
 	name = "Smuggler's Satchel"
-	desc = "This easily hidden satchel can become a versatile tool to anybody with the desire to keep certain items out of sight and out of mind."
+	desc = "Эта легко скрываемая сумка может стать универсальным инструментом для любого, кто желает спрятать определенные предметы от глаз и мыслей."
 	item = /obj/item/storage/backpack/satchel/flat/with_tools
 	price_min = 750
 	price_max = 1000
@@ -63,7 +63,7 @@
 
 /datum/blackmarket_item/misc/internals_box
 	name = "Internals Box"
-	desc = "The same one Nanotrasen gives you before starting the shift. Totally not stolen from a dead space-man floating in space."
+	desc = "Тот самый, который дает вам НаноТрейзен перед началом смены. Совершенно не украдено у мертвого космонавта, плавающего в космосе."
 	item = /obj/item/storage/box/survival
 	price_min = 250
 	price_max = 350

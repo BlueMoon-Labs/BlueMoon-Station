@@ -55,7 +55,7 @@
 		vore_selected = B
 		B.immutable = TRUE
 		B.name = "Stomach"
-		B.desc = "It appears to be rather warm and wet. Makes sense, considering it's inside [name]."
+		B.desc = "Кажется, что здесь довольно тепло и влажно. Это имеет смысл, учитывая, что он находится внутри [name]."
 		B.can_taste = TRUE
 		return TRUE
 

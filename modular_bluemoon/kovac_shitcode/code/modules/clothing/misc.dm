@@ -1,13 +1,13 @@
 /obj/item/clothing/neck/tie/cross
 	name = "Christian Cross Necklace"
-	desc = "Amen."
+	desc = "Аминь."
 	icon = 'modular_bluemoon/kovac_shitcode/icons/obj/clothing/misc.dmi'
 	mob_overlay_icon = 'modular_bluemoon/kovac_shitcode/icons/mob/clothing/misc.dmi'
 	icon_state = "cross"
 
 /obj/item/clothing/neck/tie/bandagewraps
 	name = "Bandage wraps"
-	desc = "Poor soldier. Take some medkit."
+	desc = "Бедный солдат. Возьми аптечку."
 	icon = 'modular_bluemoon/kovac_shitcode/icons/obj/clothing/misc.dmi'
 	mob_overlay_icon = 'modular_bluemoon/kovac_shitcode/icons/mob/clothing/misc.dmi'
 	icon_state = "head1"
@@ -28,7 +28,7 @@
 
 /obj/item/clothing/mask/balaclava/breath/redscarf
 	name = "Red facescarf"
-	desc = "tacticool"
+	desc = "тактично круто"
 	icon_state = "red"
 	item_state = "red"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/obj/clothing/misc.dmi'
@@ -61,7 +61,7 @@
 
 /obj/item/clothing/mask/gas/syndicate/ds/wide
 	name = "wide shape balaclava"
-	desc = "For organising your tricky covert operations. Provided with additional fibers, allowing user to breath normally"
+	desc = "За организацию ваших хитрых тайных операций. Оснащен дополнительными волокнами, позволяющими пользователю нормально дышать."
 	icon = 'modular_bluemoon/kovac_shitcode/icons/obj/clothing/misc.dmi'
 	mob_overlay_icon = 'modular_bluemoon/kovac_shitcode/icons/mob/clothing/misc.dmi'
 	icon_state = "balaclava_wide"
@@ -70,7 +70,7 @@
 
 /obj/item/clothing/mask/gas/syndicate/ds/mouth
 	name = "mouth balaclava"
-	desc = "Get down on the floor, cyka."
+	desc = "Ложись на пол, сука."
 	icon = 'modular_bluemoon/kovac_shitcode/icons/obj/clothing/misc.dmi'
 	mob_overlay_icon = 'modular_bluemoon/kovac_shitcode/icons/mob/clothing/misc.dmi'
 	icon_state = "balaclava_mouth"
@@ -79,7 +79,7 @@
 
 /obj/item/clothing/mask/gas/syndicate/ds/coif
 	name = "terra gov balaclava"
-	desc = "Solar Federation tactical coif"
+	desc = "Тактический капюшон Солнечной Федерации"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/obj/clothing/misc.dmi'
 	mob_overlay_icon = 'modular_bluemoon/kovac_shitcode/icons/mob/clothing/misc.dmi'
 	icon_state = "coif"
@@ -91,7 +91,7 @@
 
 /obj/item/clothing/under/rank/security/officer/urban_camo
 	name = "urban camouflage uniform"
-	desc = "an urban painted military suit, developed the Bibis&Co. Usually associated with CEHU and LonoMith PMC's"
+	desc = "городской раскрашенный военный костюм, разработанный Bibis&Co. Обычно ассоциируется с CEHU и ЧВК LonoMith."
 	icon_state = "urban_camo"
 	item_state = "urban_camo"
 	unique_reskin = list(
@@ -100,14 +100,14 @@
 
 /obj/item/clothing/neck/cloak/cape_blue
 	name = "blue cape"
-	desc = "Stylish."
+	desc = "Стильный."
 	icon_state = "cape_blue"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/obj/clothing/misc.dmi'
 	mob_overlay_icon = 'modular_bluemoon/kovac_shitcode/icons/mob/clothing/misc.dmi'
 
 /obj/item/clothing/neck/cloak/armplate_blue
 	name = "blue armplate"
-	desc = "Stylish."
+	desc = "Стильный."
 	icon_state = "armplate_blue"
 	item_state = "armplate_blue"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/obj/clothing/misc.dmi'
@@ -120,7 +120,7 @@
 
 /obj/item/clothing/under/rank/civilian/chaplain/nun
 	name = "nun robe"
-	desc = "Maximum piety in this star system."
+	desc = "Максимальное благочестие в этой звездной системе."
 	icon = 'icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/suit.dmi'
 	icon_state = "nun"
@@ -142,7 +142,7 @@
 
 /obj/item/clothing/suit/suspenders/suspenders_white
 	name = "white suspenders"
-	desc = "They suspend the illusion of painting."
+	desc = "Они приостанавливают иллюзию живописи."
 	icon_state = "suspenders_white"
 
 ////////////////////////

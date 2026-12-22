@@ -1,6 +1,6 @@
 /obj/item/implant/spell
 	name = "spell implant"
-	desc = "Allows you to cast a spell as if you were a wizard."
+	desc = "Позволяет вам произносить заклинание, как если бы вы были волшебником."
 	activated = FALSE
 
 	var/autorobeless = TRUE // Whether to automagically make the spell robeless on implant
@@ -38,5 +38,5 @@
 
 /obj/item/implantcase/spell
 	name = "implant case - 'Wizardry'"
-	desc = "A glass case containing an implant that can teach the user the arts of Wizardry."
+	desc = "Стеклянный ящик с имплантатом, который может научить пользователя искусству волшебства."
 	imp_type = /obj/item/implant/spell

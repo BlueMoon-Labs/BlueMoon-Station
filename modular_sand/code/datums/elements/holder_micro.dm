@@ -118,7 +118,7 @@
 
 /obj/item/clothing/head/mob_holder/micro
 	name = "micro"
-	desc = "Another person, small enough to fit in your hand."
+	desc = "Еще один человек, достаточно маленький, чтобы поместиться в вашей руке."
 	icon = null
 	icon_state = ""
 	slot_flags = ITEM_SLOT_FEET | ITEM_SLOT_HEAD | ITEM_SLOT_ID | ITEM_SLOT_BACK | ITEM_SLOT_NECK

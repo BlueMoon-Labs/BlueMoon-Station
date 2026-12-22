@@ -4,7 +4,7 @@
 
 /obj/item/storage/daki
 	name = "dakimakura"
-	desc = "A large pillow depicting a girl in a compromising position. Featuring as many dimensions as you."
+	desc = "Большая подушка с изображением девушки в компрометирующей позе. Имея столько же измерений, сколько и вы."
 	icon = 'icons/obj/daki.dmi'
 	icon_state = "daki_base"
 	slot_flags = ITEM_SLOT_BACK
@@ -32,7 +32,7 @@
 			return FALSE
 		if(custom_name)
 			name = custom_name
-			desc = "A large pillow depicting [custom_name] in a compromising position. Featuring as many dimensions as you."
+			desc = "Большая подушка с изображением [custom_name] в компрометирующей позе. Имея столько же измерений, сколько и вы."
 	else
 		switch(user.a_intent)
 			if(INTENT_HELP)

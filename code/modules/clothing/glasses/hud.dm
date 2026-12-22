@@ -1,6 +1,6 @@
 /obj/item/clothing/glasses/hud
 	name = "HUD"
-	desc = "A heads-up display that provides important info in (almost) real time."
+	desc = "Проекционный дисплей, предоставляющий важную информацию (почти) в реальном времени."
 	flags_1 = null //doesn't protect eyes because it's a monocle, duh
 	var/hud_type = null
 	///Used for topic calls. Just because you have a HUD display doesn't mean you should be able to interact with stuff.
@@ -20,7 +20,7 @@
 		if(G.vision_correction)
 			vision_correction = TRUE
 			name = "prescription [name]"
-			desc += " These have been made with some form of vision-correcting eyewear, thus making them innately correct some vision deficiencies."
+			desc += " Они были сделаны с использованием некоторой формы очков, корректирующих зрение, что позволяет им изначально корректировать некоторые недостатки зрения."
 			return
 
 /obj/item/clothing/glasses/hud/equipped(mob/living/carbon/human/user, slot)
@@ -67,7 +67,7 @@
 	if(obj_flags & EMAGGED || . & EMP_PROTECT_SELF)
 		return
 	obj_flags |= EMAGGED
-	desc = "[desc] The display is flickering slightly."
+	desc = "[desc] Дисплей слегка мерцает."
 
 /obj/item/clothing/glasses/hud/emag_act(mob/user)
 	. = ..()
@@ -76,7 +76,7 @@
 	log_admin("[key_name(usr)] emagged [src] at [AREACOORD(src)]")
 	obj_flags |= EMAGGED
 	to_chat(user, "<span class='warning'>PZZTTPFFFT</span>")
-	desc = "[desc] The display is flickering slightly."
+	desc = "[desc] Дисплей слегка мерцает."
 	return TRUE
 
 ////////////
@@ -342,7 +342,7 @@
 
 /obj/item/clothing/glasses/hud/security/sunglasses/gars
 	name = "\improper HUD gar glasses"
-	desc = "GAR glasses with a HUD."
+	desc = "Очки ГАР с HUD."
 	icon_state = "gars"
 	item_state = "garb"
 	force = 10
@@ -354,7 +354,7 @@
 
 /obj/item/clothing/glasses/hud/security/sunglasses/gars/supergars
 	name = "giga HUD gar glasses"
-	desc = "GIGA GAR glasses with a HUD."
+	desc = "Очки GIGA GAR с HUD."
 	icon_state = "supergars"
 	item_state = "garb"
 	force = 12
@@ -364,7 +364,7 @@
 
 /obj/item/clothing/glasses/hud/toggle
 	name = "Toggle HUD"
-	desc = "A hud with multiple functions."
+	desc = "HUD с множеством функций."
 	actions_types = list(/datum/action/item_action/switch_hud)
 
 
@@ -394,7 +394,7 @@
 
 /obj/item/clothing/glasses/hud/toggle/thermal
 	name = "thermal HUD scanner"
-	desc = "Thermal imaging HUD in the shape of glasses."
+	desc = "Тепловизионный HUD в форме очков."
 	icon_state = "thermal"
 	hud_type = DATA_HUD_SECURITY_ADVANCED
 	vision_flags = SEE_MOBS
@@ -425,13 +425,13 @@
 
 /obj/item/clothing/glasses/hud/spacecop
 	name = "police aviators"
-	desc = "For thinking you look cool while brutalizing protestors and minorities."
+	desc = "За то, что ты думаешь, что выглядишь круто, жестоко обращаясь с протестующими и меньшинствами."
 	icon_state = "bigsunglasses"
 	hud_type = ANTAG_HUD_GANGSTER
 
 /obj/item/clothing/glasses/hud/spacecop/hidden // for the undercover cop
 	name = "sunglasses"
-	desc = "These sunglasses are special, and let you view potential criminals."
+	desc = "Эти солнцезащитные очки особенные и позволяют видеть потенциальных преступников."
 	icon_state = "sun"
 	item_state = "sunglasses"
 

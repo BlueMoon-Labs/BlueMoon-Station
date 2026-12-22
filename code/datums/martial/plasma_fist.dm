@@ -87,7 +87,7 @@
 
 /mob/living/carbon/human/proc/plasma_fist_help()
 	set name = "Recall Teachings"
-	set desc = "Remember the martial techniques of the Plasma Fist."
+	set desc = "Помните боевые приемы Плазменного Кулака."
 	set category = "Plasma Fist"
 
 	to_chat(usr, "<b><i>You clench your fists and have a flashback of knowledge...</i></b>")

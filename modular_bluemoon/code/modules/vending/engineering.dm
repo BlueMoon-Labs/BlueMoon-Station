@@ -1,7 +1,7 @@
 //This one's from bay12
 /obj/machinery/vending/engineering
 	name = "\improper Robco Tool Maker"
-	desc = "Everything you need for do-it-yourself station repair."
+	desc = "Все необходимое для ремонта станции своими руками."
 	icon_state = "engi"
 	icon_deny = "engi-deny"
 	//panel_type = "panel10"

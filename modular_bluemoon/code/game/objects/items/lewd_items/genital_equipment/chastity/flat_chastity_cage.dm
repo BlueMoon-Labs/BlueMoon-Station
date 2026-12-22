@@ -1,6 +1,6 @@
 /obj/item/genital_equipment/chastity_cage/flat
 	name = "flat chastity cage"
-	desc = "Completely flat metal chastity cage for a pathetic little clitty."
+	desc = "Совершенно плоская металлическая клетка целомудрия для жалкого маленького клитора."
 	icon = 'modular_bluemoon/icons/obj/lewd_items/flat_chastity.dmi'
 	icon_state = "flat_cage"
 	mob_overlay_icon = 'modular_bluemoon/icons/obj/lewd_items/flat_chastity.dmi'

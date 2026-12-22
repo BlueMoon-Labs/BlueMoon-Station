@@ -1,6 +1,6 @@
 /obj/item/stack/license_plates
 	name = "invalid plate"
-	desc = "someone fucked up"
+	desc = "кто-то облажался"
 	icon = 'icons/obj/machines/prison.dmi'
 	icon_state = "empty_plate"
 	novariants = FALSE
@@ -8,14 +8,14 @@
 
 /obj/item/stack/license_plates/empty
 	name = "empty license plate"
-	desc = "Instead of a license plate number, this could contain a quote like \"Live laugh love\"."
+	desc = "Вместо номерного знака это может содержать цитату типа \"Liveсмех,любовь\"."
 
 /obj/item/stack/license_plates/empty/fifty
 	amount = 50
 
 /obj/item/stack/license_plates/filled
 	name = "license plate"
-	desc = "Prison labor paying off."
+	desc = "Тюремный труд приносит свои плоды."
 	icon_state = "filled_plate_1_1"
 
 ///Override to allow for variations

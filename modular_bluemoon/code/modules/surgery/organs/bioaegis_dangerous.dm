@@ -4,7 +4,7 @@
 
 /obj/item/organ/bodyoverload
 	name = "Optimia ossmodula"
-	desc = "A special gland which was made out of artificial bacteria via nanites. Dangerous. In this case, they are programmed to overload restorative bodily systems, but this puts a certain toll on body - causes severe oxygen loss, with toxic degeneration of body."
+	desc = "Особая железа, созданная из искусственных бактерий с помощью нанитов. Опасный. В этом случае они запрограммированы на перегрузку восстановительных систем организма, но это наносит организму определенный урон – вызывает сильную потерю кислорода с токсической дегенерацией организма."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "overload"
 	slot = ORGAN_SLOT_OSSMODULA //Only one at a time, organicpsychos would be funny but no.
@@ -23,7 +23,7 @@
 
 /obj/item/organ/neuralderanger
 	name = "Nemedia ossmodula"
-	desc = "A special gland which was made out of artificial bacteria via nanites. Dangerous. Due to some irregular encoding, causes removal of 'purge' drugs from the body. Allows body to withstand against any use of stamina and run 24/7 non-stop, but due to 'mishaps' in bodily processes, person will be afflicted with secreted drugs and general sense of insanity."
+	desc = "Особая железа, созданная из искусственных бактерий с помощью нанитов. Опасный. Из-за некоторой нерегулярной кодировки вызывает выведение «очищающих» лекарств из организма. Позволяет телу противостоять любому использованию выносливости и работать 24/7 без остановок, но из-за «сбоев» в телесных процессах человек будет страдать от выделяемых наркотиков и общего чувства безумия."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "nemedia"
 	slot = ORGAN_SLOT_OSSMODULA

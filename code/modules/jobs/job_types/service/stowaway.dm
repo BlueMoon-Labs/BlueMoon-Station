@@ -46,7 +46,7 @@ GLOBAL_LIST_EMPTY(roundstart_stowaway)
 
 /obj/item/card/id/stowaway_stolen
 	name = "Unknown ID Card"
-	desc = "An strange-looking old ID card."
+	desc = "Странное на вид старое удостоверение личности."
 	icon_state = "data_1"
 	uses_overlays = FALSE
 	registered_name = null

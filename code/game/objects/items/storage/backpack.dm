@@ -11,7 +11,7 @@
 
 /obj/item/storage/backpack
 	name = "backpack"
-	desc = "You wear this on your back and put items into it."
+	desc = "Вы носите это на спине и кладете в него предметы."
 	icon_state = "backpack"
 	item_state = "backpack"
 	lefthand_file = 'icons/mob/inhands/equipment/backpack_lefthand.dmi'
@@ -39,7 +39,7 @@
 
 /obj/item/storage/backpack/santabag
 	name = "Santa's Gift Bag"
-	desc = "Space Santa uses this to deliver toys to all the nice children in space in Christmas! Wow, it's pretty big!"
+	desc = "Космический Санта использует это, чтобы доставить игрушки всем милым детям в космосе на Рождество! Вау, он довольно большой!"
 	icon_state = "giftbag0"
 	item_state = "giftbag"
 	w_class = WEIGHT_CLASS_BULKY
@@ -57,43 +57,43 @@
 
 /obj/item/storage/backpack/cultpack
 	name = "trophy rack"
-	desc = "It's useful for both carrying extra gear and proudly declaring your insanity."
+	desc = "Это полезно как для того, чтобы носить с собой дополнительное снаряжение, так и для того, чтобы с гордостью заявить о своем безумии."
 	icon_state = "cultpack"
 	item_state = "backpack"
 
 /obj/item/storage/backpack/clown
 	name = "Giggles von Honkerton"
-	desc = "It's a backpack made by Honk! Co."
+	desc = "Это рюкзак от Honk! Ко."
 	icon_state = "clownpack"
 	item_state = "clownpack"
 
 /obj/item/storage/backpack/explorer
 	name = "explorer bag"
-	desc = "A robust backpack for stashing your loot."
+	desc = "Прочный рюкзак для хранения добычи."
 	icon_state = "explorerpack"
 	item_state = "explorerpack"
 
 /obj/item/storage/backpack/mime
 	name = "Parcel Parceaux"
-	desc = "A silent backpack made for those silent workers. Silence Co."
+	desc = "Бесшумный рюкзак, созданный для молчаливых работников. Компания Тишина."
 	icon_state = "mimepack"
 	item_state = "mimepack"
 
 /obj/item/storage/backpack/medic
 	name = "medical backpack"
-	desc = "It's a backpack especially designed for use in a sterile environment."
+	desc = "Этот рюкзак специально разработан для использования в стерильной среде."
 	icon_state = "medicalpack"
 	item_state = "medicalpack"
 
 /obj/item/storage/backpack/security
 	name = "security backpack"
-	desc = "It's a very robust backpack."
+	desc = "Это очень прочный рюкзак."
 	icon_state = "securitypack"
 	item_state = "securitypack"
 
 /obj/item/storage/backpack/captain
 	name = "captain's backpack"
-	desc = "It's a special backpack made exclusively for Nanotrasen officers."
+	desc = "Это специальный рюкзак, созданный специально для офицеров НаноТрейзен."
 	icon_state = "captainpack"
 	item_state = "captainpack"
 	resistance_flags = FIRE_PROOF
@@ -101,13 +101,13 @@
 
 /obj/item/storage/backpack/captain/ntr
 	name = "NanoTrasen Representative backpack"
-	desc = "It's a special backpack made exclusively for Nanotrasen officers."
+	desc = "Это специальный рюкзак, созданный специально для офицеров НаноТрейзен."
 	icon_state = "ntrpack"
 	item_state = "ntrpack"
 
 /obj/item/storage/backpack/industrial
 	name = "industrial backpack"
-	desc = "It's a tough backpack for the daily grind of station life."
+	desc = "Это прочный рюкзак для повседневной рутины станционной жизни."
 	icon_state = "engiepack"
 	item_state = "engiepack"
 	resistance_flags = FIRE_PROOF
@@ -115,7 +115,7 @@
 
 /obj/item/storage/backpack/atmospheric
 	name = "atmospheric backpack"
-	desc = "It's a backpack made of fire resistant fibers. Smells like plasma."
+	desc = "Это рюкзак из огнестойких волокон. Пахнет плазмой."
 	icon_state = "atmospack"
 	item_state = "atmospack"
 	resistance_flags = FIRE_PROOF
@@ -123,37 +123,37 @@
 
 /obj/item/storage/backpack/botany
 	name = "botany backpack"
-	desc = "It's a backpack made of all-natural fibers."
+	desc = "Это рюкзак из натуральных волокон."
 	icon_state = "botpack"
 	item_state = "botpack"
 
 /obj/item/storage/backpack/chemistry
 	name = "chemistry backpack"
-	desc = "A backpack specially designed to repel stains and hazardous liquids."
+	desc = "Рюкзак, специально разработанный для защиты от пятен и опасных жидкостей."
 	icon_state = "chempack"
 	item_state = "chempack"
 
 /obj/item/storage/backpack/genetics
 	name = "genetics backpack"
-	desc = "A bag designed to be super tough, just in case someone hulks out on you."
+	desc = "Сумка спроектирована так, чтобы быть очень прочной, на случай, если кто-нибудь нападет на вас."
 	icon_state = "genepack"
 	item_state = "genepack"
 
 /obj/item/storage/backpack/science
 	name = "science backpack"
-	desc = "A specially designed backpack. It's fire resistant and smells vaguely of plasma."
+	desc = "Специально разработанный рюкзак. Он огнестойкий и слегка пахнет плазмой."
 	icon_state = "toxpack"
 	item_state = "toxpack"
 
 /obj/item/storage/backpack/virology
 	name = "virology backpack"
-	desc = "A backpack made of hypo-allergenic fibers. It's designed to help prevent the spread of disease. Smells like monkey."
+	desc = "Рюкзак из гипоаллергенного волокна. Он создан, чтобы помочь предотвратить распространение болезней. Пахнет обезьяной."
 	icon_state = "viropack"
 	item_state = "viropack"
 
 /obj/item/storage/backpack/detective
 	name = "detective backpack"
-	desc = "It's a very robust backpack. Smells sigarets and noir"
+	desc = "Это очень прочный рюкзак. Пахнет сигаретами и нуаром"
 	icon_state = "backpack_detective"
 	item_state = "backpack_detective"
 
@@ -163,12 +163,12 @@
 
 /obj/item/storage/backpack/satchel
 	name = "satchel"
-	desc = "A trendy looking satchel."
+	desc = "Модно выглядящая сумка."
 	icon_state = "satchel-norm"
 
 /obj/item/storage/backpack/satchel/leather
 	name = "leather satchel"
-	desc = "It's a very fancy satchel made with fine leather."
+	desc = "Это очень модная сумка, сделанная из тонкой кожи."
 	icon_state = "satchel"
 
 /obj/item/storage/backpack/satchel/leather/withwallet/PopulateContents()
@@ -176,7 +176,7 @@
 
 /obj/item/storage/backpack/satchel/eng
 	name = "industrial satchel"
-	desc = "A tough satchel with extra pockets."
+	desc = "Прочная сумка с дополнительными карманами."
 	icon_state = "satchel-eng"
 	item_state = "engiepack"
 	resistance_flags = FIRE_PROOF
@@ -184,7 +184,7 @@
 
 /obj/item/storage/backpack/satchel/atmospheric
 	name = "atmospheric satchel"
-	desc = "A tough satchel made of fire resistant fibers. Smells like plasma."
+	desc = "Прочная сумка из огнестойких волокон. Пахнет плазмой."
 	icon_state = "satchel-atmos"
 	item_state = "satchel-atmos"
 	resistance_flags = FIRE_PROOF
@@ -192,55 +192,55 @@
 
 /obj/item/storage/backpack/satchel/med
 	name = "medical satchel"
-	desc = "A sterile satchel used in medical departments."
+	desc = "Стерильный ранец, используемый в медицинских учреждениях."
 	icon_state = "satchel-med"
 	item_state = "medicalpack"
 
 /obj/item/storage/backpack/satchel/vir
 	name = "virologist satchel"
-	desc = "A sterile satchel with virologist colours."
+	desc = "Стерильная сумка вирусологической расцветки."
 	icon_state = "satchel-vir"
 	item_state = "satchel-vir"
 
 /obj/item/storage/backpack/satchel/chem
 	name = "chemist satchel"
-	desc = "A sterile satchel with chemist colours."
+	desc = "Стерильный ранец в аптечных цветах."
 	icon_state = "satchel-chem"
 	item_state = "satchel-chem"
 
 /obj/item/storage/backpack/satchel/gen
 	name = "geneticist satchel"
-	desc = "A sterile satchel with geneticist colours."
+	desc = "Стерильный ранец генетической расцветки."
 	icon_state = "satchel-gen"
 	item_state = "satchel-gen"
 
 /obj/item/storage/backpack/satchel/tox
 	name = "scientist satchel"
-	desc = "Useful for holding research materials."
+	desc = "Полезно для хранения исследовательских материалов."
 	icon_state = "satchel-tox"
 	item_state = "satchel-tox"
 
 /obj/item/storage/backpack/satchel/hyd
 	name = "botanist satchel"
-	desc = "A satchel made of all natural fibers."
+	desc = "Сумка из натуральных волокон."
 	icon_state = "satchel-hyd"
 	item_state = "satchel-hyd"
 
 /obj/item/storage/backpack/satchel/sec
 	name = "security satchel"
-	desc = "A robust satchel for security related needs."
+	desc = "Прочная сумка для нужд, связанных с безопасностью."
 	icon_state = "satchel-sec"
 	item_state = "securitypack"
 
 /obj/item/storage/backpack/satchel/explorer
 	name = "explorer satchel"
-	desc = "A robust satchel for stashing your loot."
+	desc = "Прочная сумка для хранения добычи."
 	icon_state = "satchel-explorer"
 	item_state = "securitypack"
 
 /obj/item/storage/backpack/satchel/bone
 	name = "bone satchel"
-	desc = "A grotesque satchel made of sinews and bones."
+	desc = "Гротескная сумка из сухожилий и костей."
 	icon_state = "satchel-bone"
 	item_state = "satchel-bone"
 	slot_flags = ITEM_SLOT_BACK
@@ -253,7 +253,7 @@
 
 /obj/item/storage/backpack/satchel/cap
 	name = "captain's satchel"
-	desc = "An exclusive satchel for Nanotrasen officers."
+	desc = "Эксклюзивный ранец для офицеров НаноТрейзен."
 	icon_state = "satchel-cap"
 	item_state = "captainpack"
 	resistance_flags = FIRE_PROOF
@@ -261,19 +261,19 @@
 
 /obj/item/storage/backpack/satchel/cap/ntr  //BLUEMOON add
 	name = "NanoTrasen Representative's satchel"
-	desc = "An exclusive satchel for Nanotrasen officers."
+	desc = "Эксклюзивный ранец для офицеров НаноТрейзен."
 	icon_state = "satchel-ntr"
 	item_state = "satchel-ntr"
 
 /obj/item/storage/backpack/satchel/detective
 	name = "detective satchel"
-	desc = "It's a very robust satchel. Smells sigarets and noir"
+	desc = "Это очень прочный рюкзак. Пахнет сигаретами и нуаром"
 	icon_state = "satchel-detective"
 	item_state = "satchel-detective"
 
 /obj/item/storage/backpack/satchel/flat
 	name = "smuggler's satchel"
-	desc = "A very slim satchel that can easily fit into tight spaces."
+	desc = "Очень тонкая сумка, которая легко помещается в ограниченном пространстве."
 	icon_state = "satchel-flat"
 	w_class = WEIGHT_CLASS_NORMAL //Can fit in backpacks itself.
 	level = 1
@@ -365,7 +365,7 @@
 
 /obj/item/storage/backpack/duffelbag
 	name = "duffel bag"
-	desc = "A large duffel bag for holding extra things."
+	desc = "Большая спортивная сумка для хранения дополнительных вещей."
 	icon_state = "duffel"
 	item_state = "duffel"
 	slowdown = 0.5
@@ -377,7 +377,7 @@
 
 /obj/item/storage/backpack/duffelbag/captain
 	name = "captain's duffel bag"
-	desc = "A large duffel bag for holding extra captainly goods."
+	desc = "Большая спортивная сумка для хранения дополнительных капитанских вещей."
 	icon_state = "duffel-captain"
 	item_state = "duffel-captain"
 	resistance_flags = FIRE_PROOF //BLUEMOON add
@@ -385,25 +385,25 @@
 
 /obj/item/storage/backpack/duffelbag/captain/ntr //BLUEMOON add
 	name = "NanoTrasen Representative's duffel bag"
-	desc = "A large duffel bag for holding extra captainly goods."
+	desc = "Большая спортивная сумка для хранения дополнительных капитанских вещей."
 	icon_state = "duffel-ntr"
 	item_state = "duffel-ntr"
 
 /obj/item/storage/backpack/duffelbag/detective
 	name = "detective duffel bag"
-	desc = "A large robust duffel bag for holding extra things... you know, for detective things"
+	desc = "Большая прочная спортивная сумка для хранения дополнительных вещей... ну, ну, детективных вещей."
 	icon_state = "duffel_detective"
 	item_state = "duffel_detective"
 
 /obj/item/storage/backpack/duffelbag/med
 	name = "medical duffel bag"
-	desc = "A large duffel bag for holding extra medical supplies."
+	desc = "Большая спортивная сумка для хранения дополнительных медикаментов."
 	icon_state = "duffel-med"
 	item_state = "duffel-med"
 
 /obj/item/storage/backpack/duffelbag/med/surgery
 	name = "surgical tools case"
-	desc = "A large plastic case for holding surgical tools or most other medical supplies you could imagine."
+	desc = "Большой пластиковый ящик для хранения хирургических инструментов или большинства других медицинских принадлежностей, которые вы только можете себе представить."
 	icon_state = "firstaid-surgery"
 	item_state = "firstaid"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
@@ -511,7 +511,7 @@
 
 /obj/item/storage/backpack/duffelbag/med/surgery_empty
 	name = "surgical tools case"
-	desc = "A large plastic case for holding surgical tools or most other medical supplies you could imagine."
+	desc = "Большой пластиковый ящик для хранения хирургических инструментов или большинства других медицинских принадлежностей, которые вы только можете себе представить."
 	icon_state = "firstaid-surgery"
 	item_state = "firstaid"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
@@ -578,7 +578,7 @@
 
 /obj/item/storage/backpack/duffelbag/med/leather
 	name = "Surgery Bag"
-	desc = "Bag made from leather for surgery tools. Pretty small to place in bag, But have lack of space for all tools."
+	desc = "Кожаная сумка для хирургических инструментов. Довольно маленький, чтобы поместить его в сумку, но не хватает места для всех инструментов."
 	icon_state = "surgery_bag"
 	item_state = "firstaid"
 	w_class = WEIGHT_CLASS_SMALL
@@ -635,13 +635,13 @@
 
 /obj/item/storage/backpack/duffelbag/sec
 	name = "security duffel bag"
-	desc = "A large duffel bag for holding extra security supplies and ammunition."
+	desc = "Большая спортивная сумка для хранения дополнительных средств безопасности и боеприпасов."
 	icon_state = "duffel-sec"
 	item_state = "duffel-sec"
 
 /obj/item/storage/backpack/duffelbag/sec/surgery
 	name = "surgical duffel bag"
-	desc = "A large duffel bag for holding extra supplies - this one has a material inlay with space for various sharp-looking tools."
+	desc = "Большая спортивная сумка для хранения дополнительных принадлежностей. В ней имеется материальная вставка с местом для различных острых инструментов."
 
 /obj/item/storage/backpack/duffelbag/sec/surgery/PopulateContents()
 	new /obj/item/scalpel/upgraded_t2(src)
@@ -658,7 +658,7 @@
 
 /obj/item/storage/backpack/duffelbag/engineering
 	name = "industrial duffel bag"
-	desc = "A large duffel bag for holding extra tools and supplies."
+	desc = "Большая спортивная сумка для хранения дополнительных инструментов и расходных материалов."
 	icon_state = "duffel-eng"
 	item_state = "duffel-eng"
 	resistance_flags = FIRE_PROOF
@@ -666,7 +666,7 @@
 
 /obj/item/storage/backpack/duffelbag/atmospheric
 	name = "atmospheric duffel bag"
-	desc = "A large duffel bag made of fire resistant fibers. Smells like plasma."
+	desc = "Большая спортивная сумка из огнестойкого волокна. Пахнет плазмой."
 	icon_state = "duffel-atmos"
 	item_state = "duffel-atmos"
 	resistance_flags = FIRE_PROOF
@@ -674,7 +674,7 @@
 
 /obj/item/storage/backpack/duffelbag/durathread
 	name = "durathread duffel bag"
-	desc = "A lightweight duffel bag made out of durathread."
+	desc = "Легкая спортивная сумка из дюратрида."
 	icon_state = "duffel-durathread"
 	item_state = "duffel-durathread"
 	resistance_flags = FIRE_PROOF
@@ -682,7 +682,7 @@
 
 /obj/item/storage/backpack/duffelbag/drone
 	name = "drone duffel bag"
-	desc = "A large duffel bag for holding tools and hats."
+	desc = "Большая спортивная сумка для инструментов и головных уборов."
 	icon_state = "duffel-drone"
 	item_state = "duffel-drone"
 	resistance_flags = FIRE_PROOF
@@ -700,7 +700,7 @@
 
 /obj/item/storage/backpack/duffelbag/clown
 	name = "clown's duffel bag"
-	desc = "A large duffel bag for holding lots of funny gags!"
+	desc = "Большая спортивная сумка для хранения множества забавных приколов!"
 	icon_state = "duffel-clown"
 	item_state = "duffel-clown"
 
@@ -723,7 +723,7 @@
 
 /obj/item/storage/backpack/duffelbag/syndie/backpack
 	name = "Syndicate Backpack"
-	desc = "Military Backpack for holding extra tactical supplies with Fashion!."
+	desc = "Военный рюкзак для хранения дополнительных тактических принадлежностей вместе с Fashion!."
 	icon_state = "syndi_backpack"
 	item_state = "duffel-syndieammo"
 
@@ -733,7 +733,7 @@
 /obj/item/storage/backpack/duffelbag/syndie/backpack/eng
 	icon_state = "syndi_eng_backpack"
 	resistance_flags = FIRE_PROOF
-	desc = "Military Backpack for holding extra tactical supplies. Have Extra alloy what prevent burning"
+	desc = "Военный рюкзак для хранения дополнительных тактических принадлежностей. Имеет дополнительный сплав, который предотвращает горение"
 
 /obj/item/storage/backpack/duffelbag/syndie/backpack/cargo
 	icon_state = "syndi_cargo_backpack"
@@ -746,7 +746,7 @@
 	resistance_flags = FIRE_PROOF
 
 /obj/item/storage/backpack/duffelbag/syndie/hitman
-	desc = "A large duffel bag for holding extra things. There is a Nanotrasen logo on the back."
+	desc = "Большая спортивная сумка для хранения дополнительных вещей. На спине логотип НаноТрейзен."
 	icon_state = "duffel-syndieammo"
 	item_state = "duffel-syndieammo"
 
@@ -761,13 +761,13 @@
 
 /obj/item/storage/backpack/duffelbag/syndie/med
 	name = "medical duffel bag"
-	desc = "A large duffel bag for holding extra tactical medical supplies."
+	desc = "Большая спортивная сумка для хранения дополнительных тактических медикаментов."
 	icon_state = "duffel-syndiemed"
 	item_state = "duffel-syndiemed"
 
 /obj/item/storage/backpack/duffelbag/syndie/surgery
 	name = "surgery duffel bag"
-	desc = "A suspicious looking duffel bag for holding surgery tools."
+	desc = "Подозрительно выглядящая спортивная сумка для хирургических инструментов."
 	icon_state = "duffel-syndiemed"
 	item_state = "duffel-syndiemed"
 
@@ -790,7 +790,7 @@
 
 /obj/item/storage/backpack/duffelbag/syndie/surgery_adv
 	name = "advanced surgery duffel bag"
-	desc = "A large duffel bag for holding surgical tools. Bears the logo of an advanced med-tech firm."
+	desc = "Большая спортивная сумка для хранения хирургических инструментов. Имеет логотип передовой медицинской технологической фирмы."
 
 /obj/item/storage/backpack/duffelbag/syndie/surgery_adv/PopulateContents()
 	new /obj/item/scalpel/advanced(src)
@@ -808,12 +808,12 @@
 
 /obj/item/storage/backpack/duffelbag/syndie/ammo
 	name = "ammunition duffel bag"
-	desc = "A large duffel bag for holding extra weapons ammunition and supplies."
+	desc = "Большая спортивная сумка для хранения дополнительных боеприпасов и расходных материалов для оружия."
 	icon_state = "duffel-syndieammo"
 	item_state = "duffel-syndieammo"
 
 /obj/item/storage/backpack/duffelbag/syndie/ammo/shotgun
-	desc = "A large duffel bag, packed to the brim with Bulldog shotgun drum magazines."
+	desc = "Большая спортивная сумка, до краев набитая барабанными магазинами для дробовика Bulldog."
 
 /obj/item/storage/backpack/duffelbag/syndie/ammo/shotgun/PopulateContents()
 	for(var/i in 1 to 6)
@@ -826,14 +826,14 @@
 	new /obj/item/ammo_box/magazine/m12g/dragon(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/ammo/smg
-	desc = "A large duffel bag, packed to the brim with C-20r magazines."
+	desc = "Большая спортивная сумка, до краев набитая магазинами С-20р."
 
 /obj/item/storage/backpack/duffelbag/syndie/ammo/smg/PopulateContents()
 	for(var/i in 1 to 9)
 		new /obj/item/ammo_box/magazine/smgm45(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/ammo/dark_gygax
-	desc = "A large duffel bag, packed to the brim with various exosuit ammo."
+	desc = "Большая спортивная сумка, до краев набитая различными боеприпасами для экзокостюма."
 
 /obj/item/storage/backpack/duffelbag/syndie/ammo/dark_gygax/PopulateContents()
 	new /obj/item/mecha_ammo/incendiary(src)
@@ -844,7 +844,7 @@
 	new /obj/item/mecha_ammo/flashbang(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/ammo/mauler
-	desc = "A large duffel bag, packed to the brim with various exosuit ammo."
+	desc = "Большая спортивная сумка, до краев набитая различными боеприпасами для экзокостюма."
 
 /obj/item/storage/backpack/duffelbag/syndie/ammo/mauler/PopulateContents()
 	new /obj/item/mecha_ammo/lmg(src)
@@ -858,7 +858,7 @@
 	new /obj/item/mecha_ammo/missiles_he(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/c20rbundle
-	desc = "A large duffel bag containing a C-20r, some magazines, and a cheap looking suppressor."
+	desc = "Большая спортивная сумка, в которой находится C-20r, несколько магазинов и дешевый на вид глушитель."
 
 /obj/item/storage/backpack/duffelbag/syndie/c20rbundle/PopulateContents()
 	new /obj/item/ammo_box/magazine/smgm45(src)
@@ -867,7 +867,7 @@
 	new /obj/item/suppressor/specialoffer(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/bulldogbundle
-	desc = "A large duffel bag containing a Bulldog, some drums, and a pair of thermal imaging glasses."
+	desc = "Большая спортивная сумка с бульдогом, несколькими барабанами и парой тепловизионных очков."
 
 /obj/item/storage/backpack/duffelbag/syndie/bulldogbundle/PopulateContents()
 	new /obj/item/ammo_box/magazine/m12g(src)
@@ -876,7 +876,7 @@
 	new /obj/item/clothing/glasses/thermal/syndi(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/med/medicalbundle
-	desc = "A large duffel bag containing a tactical medkit, a Donksoft machine gun, a big jumbo box of riot darts, and a knock-off pair of magboots."
+	desc = "Большая спортивная сумка, в которой лежала тактическая аптечка, пулемет «Донксофт», большая коробка с дротиками для массовых беспорядков и пара поддельных ботинок."
 
 /obj/item/storage/backpack/duffelbag/syndie/med/medicalbundle/PopulateContents()
 	new /obj/item/clothing/shoes/magboots/syndie(src)
@@ -885,7 +885,7 @@
 	new /obj/item/ammo_box/foambox/riot(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/med/bioterrorbundle
-	desc = "A large duffel bag containing deadly chemicals, a handheld chem sprayer, Bioterror foam grenade, a Donksoft assault rifle, box of riot grade darts, a dart pistol, and a box of syringes."
+	desc = "Большая спортивная сумка со смертоносными химикатами, ручной химический распылитель, пенная граната «Биотеррор», штурмовая винтовка «Донксофт», коробка с дротиками для массовых беспорядков, пистолет с дротиками и коробка со шприцами."
 
 /obj/item/storage/backpack/duffelbag/syndie/med/bioterrorbundle/PopulateContents()
 	new /obj/item/reagent_containers/spray/chemsprayer/bioterror(src)
@@ -907,7 +907,7 @@
 		new /obj/item/grenade/plastic/x4(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/firestarter
-	desc = "A large duffel bag containing a New Russian pyro backpack sprayer, Elite hardsuit, a Stechkin APS pistol, minibomb, ammo, and other equipment."
+	desc = "Большая спортивная сумка, в которой находится рюкзак-распылитель «Новый русский», скафандр «Элит», пистолет Стечкина АПС, мини-бомба, патроны и другое снаряжение."
 
 /obj/item/storage/backpack/duffelbag/syndie/firestarter/PopulateContents()
 	new /obj/item/clothing/under/syndicate/soviet(src)
@@ -936,7 +936,7 @@
 	new /obj/item/implanter/sad_trombone(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/shredderbundle
-	desc = "A large duffel bag containing two CX Shredders, some magazines, an elite hardsuit, and a chest rig."
+	desc = "Большая спортивная сумка, в которой лежат два шредера CX, несколько журналов, элитный скафандр и сундук."
 
 /obj/item/storage/backpack/duffelbag/syndie/shredderbundle/PopulateContents()
 	new /obj/item/ammo_box/magazine/flechette/shredder(src)
@@ -950,13 +950,13 @@
 
 /obj/item/storage/backpack/snail
 	name = "snail shell"
-	desc = "Worn by snails as armor and storage compartment."
+	desc = "Носится улитками как броня и отсек для хранения вещей."
 	icon_state = "snailshell"
 	item_state = "snailshell"
 
 /obj/item/storage/backpack/henchmen
 	name = "wings"
-	desc = "Granted to the henchmen who deserve it. This probably doesn't include you."
+	desc = "Вручается приспешникам, которые этого заслуживают. Вас сюда, вероятно, не касается."
 	icon_state = "henchmen"
 	item_state = "henchmen"
 
@@ -964,7 +964,7 @@
 	name = "Cursed Dufflebag"
 	icon_state = "duffel-curse"
 	item_state = "duffel"
-	desc = "A duffelbag painted black with a red stripe. It looks more heavier than normal bags."
+	desc = "Спортивная сумка черного цвета с красной полосой. Выглядит тяжелее обычных сумок."
 	force = 24
 	throwforce = 38
 

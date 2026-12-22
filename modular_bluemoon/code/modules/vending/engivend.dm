@@ -1,6 +1,6 @@
 /obj/machinery/vending/engivend
 	name = "\improper Engi-Vend"
-	desc = "Spare tool vending. What? Did you expect some witty description?"
+	desc = "Продажа запасных инструментов. Что? Вы ожидали остроумного описания?"
 	icon_state = "engivend"
 	icon_deny = "engivend-deny"
 	//panel_type = "panel10"

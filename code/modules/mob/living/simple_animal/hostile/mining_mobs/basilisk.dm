@@ -1,7 +1,7 @@
 //A beast that fire freezing blasts.
 /mob/living/simple_animal/hostile/asteroid/basilisk
 	name = "basilisk"
-	desc = "A territorial beast, covered in a thick shell that absorbs energy. Its stare causes victims to freeze from the inside."
+	desc = "Территориальный зверь, покрытый толстым панцирем, поглощающим энергию. Его взгляд заставляет жертв замерзать изнутри."
 	icon = 'icons/mob/lavaland/lavaland_monsters.dmi'
 	icon_state = "Basilisk"
 	icon_living = "Basilisk"
@@ -70,7 +70,7 @@
 //Watcher
 /mob/living/simple_animal/hostile/asteroid/basilisk/watcher
 	name = "watcher"
-	desc = "A levitating, eye-like creature held aloft by winglike formations of sinew. A sharp spine of crystal protrudes from its body."
+	desc = "Левитирующее глазоподобное существо, удерживаемое в воздухе крылатообразными сухожилиями. Из его тела выступает острый кристаллический шип."
 	icon = 'icons/mob/lavaland/watcher.dmi'
 	icon_state = "watcher"
 	icon_living = "watcher"
@@ -125,7 +125,7 @@
 
 /mob/living/simple_animal/hostile/asteroid/basilisk/watcher/magmawing
 	name = "magmawing watcher"
-	desc = "When raised very close to lava, some watchers adapt to the extreme heat and use lava as both a weapon and wings."
+	desc = "Когда их поднимают очень близко к лаве, некоторые наблюдатели приспосабливаются к сильной жаре и используют лаву как оружие и крылья."
 	icon_state = "watcher_magmawing"
 	icon_living = "watcher_magmawing"
 	icon_aggro = "watcher_magmawing"
@@ -141,7 +141,7 @@
 
 /mob/living/simple_animal/hostile/asteroid/basilisk/watcher/icewing
 	name = "icewing watcher"
-	desc = "Very rarely, some watchers will eke out an existence far from heat sources. In the absence of warmth, they become icy and fragile but fire much stronger freezing blasts."
+	desc = "Очень редко некоторым наблюдателям удается влачить существование вдали от источников тепла. В отсутствие тепла они становятся ледяными и хрупкими, но испускают гораздо более сильные ледяные порывы."
 	icon_state = "watcher_icewing"
 	icon_living = "watcher_icewing"
 	icon_aggro = "watcher_icewing"

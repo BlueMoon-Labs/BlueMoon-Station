@@ -6,7 +6,7 @@
 
 /obj/item/stack/wrapping_paper
 	name = "wrapping paper"
-	desc = "Wrap packages with this festive paper to make gifts."
+	desc = "Оберните посылки этой праздничной бумагой и сделайте подарки."
 	icon = 'icons/obj/stack_objects.dmi'
 	icon_state = "wrap_paper"
 	item_flags = NOBLUDGEON
@@ -21,7 +21,7 @@
 		new /obj/item/c_tube(T)
 
 /obj/item/stack/wrapping_paper/small
-	desc = "Wrap packages with this festive paper to make gifts. This roll looks a bit skimpy."
+	desc = "Оберните посылки этой праздничной бумагой и сделайте подарки. Этот рулет выглядит немного скудно."
 	amount = 10
 
 /*
@@ -31,7 +31,7 @@
 /obj/item/stack/packageWrap
 	name = "package wrapper"
 	singular_name = "wrapping sheet"
-	desc = "You can use this to wrap items in."
+	desc = "Вы можете использовать это для упаковки предметов."
 	icon = 'icons/obj/stack_objects.dmi'
 	icon_state = "deliveryPaper"
 	item_flags = NOBLUDGEON
@@ -131,13 +131,13 @@
 		new /obj/item/c_tube(T)
 
 /obj/item/stack/packageWrap/small
-	desc = "You can use this to wrap items in. This roll looks a bit skimpy."
+	desc = "Вы можете использовать его для упаковки предметов. Этот рулон выглядит немного скудно."
 	w_class = WEIGHT_CLASS_SMALL
 	amount = 5
 
 /obj/item/c_tube
 	name = "cardboard tube"
-	desc = "A tube... of cardboard."
+	desc = "Трубка... картонная."
 	icon = 'icons/obj/stack_objects.dmi'
 	icon_state = "c_tube"
 	throwforce = 0

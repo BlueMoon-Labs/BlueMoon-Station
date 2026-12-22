@@ -1,6 +1,6 @@
 /obj/item/clothing/mask/balaclava/pmc_leader_balaclava
 	name = "M8 pattern armored balaclava"
-	desc = "An armored balaclava designed to conceal both the identity of the operator and act as an air-filter. This particular suit looks like it belongs to a high-ranking officer."
+	desc = "Бронированная балаклава, предназначенная как для скрытия личности оператора, так и для выполнения функции воздушного фильтра. Этот костюм выглядит так, будто принадлежит высокопоставленному офицеру."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/mask.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/mask.dmi'
 	icon_state = "officer_mask"
@@ -9,7 +9,7 @@
 
 /obj/item/clothing/mask/surgical/plaguedoc_new
 	name = "plague doctor mask"
-	desc = "A raven's beak and two dirty glasses."
+	desc = "Клюв ворона и два грязных стакана."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/mask.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/mask.dmi'
 	icon_state = "plaguedoc_mask"
@@ -22,7 +22,7 @@
 
 /obj/item/clothing/mask/balaclava/breath/inteq
 	name = "armored balaclava"
-	desc = "Black balaclava made of high quality fabric with two cutouts for the eyes."
+	desc = "Черная балаклава из высококачественной ткани с двумя вырезами для глаз."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/mask.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/mask.dmi'
 	icon_state = "inteq_balaclava"

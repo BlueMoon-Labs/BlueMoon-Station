@@ -4,7 +4,7 @@
 
 /mob/living/simple_animal/hostile/mining_drone
 	name = "nanotrasen minebot"
-	desc = "The instructions printed on the side read: This is a small robot used to support miners, can be set to search and collect loose ore, or to help fend off wildlife."
+	desc = "Инструкции, напечатанные сбоку, гласят: Это небольшой робот, используемый для поддержки шахтеров, его можно настроить для поиска и сбора свободной руды или для помощи в борьбе с дикими животными."
 	gender = NEUTER
 	icon = 'icons/mob/aibots.dmi'
 	icon_state = "mining_drone"
@@ -270,7 +270,7 @@
 
 /obj/item/mine_bot_upgrade
 	name = "minebot melee upgrade"
-	desc = "A minebot upgrade."
+	desc = "Обновление майнбота."
 	icon_state = "door_electronics"
 	icon = 'icons/obj/module.dmi'
 
@@ -305,7 +305,7 @@
 
 /obj/item/slimepotion/slime/sentience/mining
 	name = "minebot AI upgrade"
-	desc = "Can be used to grant sentience to minebots. It's incompatible with minebot armor and melee upgrades, and will override them."
+	desc = "Может использоваться для придания разума минным роботам. Он несовместим с броней миноботов и улучшениями для ближнего боя и отменяет их."
 	icon_state = "door_electronics"
 	icon = 'icons/obj/module.dmi'
 	sentience_type = SENTIENCE_MINEBOT

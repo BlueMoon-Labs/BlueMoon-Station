@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/clockcultistmelee
 	name = "Clockwork Cultist"
-	desc = "The clock is ticking."
+	desc = "Часы тикают."
 	icon = 'modular_splurt/icons/mobs/vharmob.dmi'
 	icon_state = "clockworknight"
 	icon_living = "clockworknight"

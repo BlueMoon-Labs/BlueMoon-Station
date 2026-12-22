@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/targeted/tesla
 	name = "Tesla Blast"
-	desc = "Blast lightning at your foes!"
+	desc = "Взорвите молнию в своих врагах!"
 	charge_type = "recharge"
 	charge_max	= 270
 	invocation = "UN'LTD P'WAH!"

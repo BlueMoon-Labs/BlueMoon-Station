@@ -1,6 +1,6 @@
 /obj/item/hand_labeler
 	name = "hand labeler"
-	desc = "A combined label printer, applicator, and remover, all in a single portable device. Designed to be easy to operate and use."
+	desc = "Комбинированный принтер, аппликатор и средство для удаления этикеток — все в одном портативном устройстве. Разработан, чтобы быть простым в эксплуатации и использовании."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "labeler0"
 	item_state = "flight"
@@ -115,7 +115,7 @@
 /obj/item/hand_labeler_refill
 	name = "hand labeler paper roll"
 	icon = 'icons/obj/bureaucracy.dmi'
-	desc = "A roll of paper. Use it on a hand labeler to refill it."
+	desc = "Рулон бумаги. Используйте его на ручном этикетировщике, чтобы пополнить его."
 	icon_state = "labeler_refill"
 	item_state = "electropack"
 	// item_state = "electropack"

@@ -2,7 +2,7 @@
 //malfunctioning combat drones
 /mob/living/simple_animal/hostile/malf_drone
 	name = "Combat Drone"
-	desc = "An automated combat drone armed with state of the art weaponry and shielding."
+	desc = "Автоматизированный боевой дрон, вооруженный современным вооружением и защитой."
 	icon_state = "drone3"
 	icon_living = "drone3"
 	icon_dead = "drone_dead"

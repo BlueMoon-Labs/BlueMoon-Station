@@ -1,6 +1,6 @@
 /obj/item/ammo_casing/caseless/arrow
 	name = "arrow of questionable material"
-	desc = "You shouldn't be seeing this arrow."
+	desc = "Вы не должны видеть эту стрелку."
 	projectile_type = /obj/item/projectile/bullet/reusable/arrow
 	caliber = "arrow"
 	icon_state = "arrow"
@@ -9,22 +9,22 @@
 
 /obj/item/ammo_casing/caseless/arrow/wood
 	name = "wooden arrow"
-	desc = "An arrow made of wood, typically fired from a bow."
+	desc = "Стрела из дерева, обычно выпущенная из лука."
 
 /obj/item/ammo_casing/caseless/arrow/ash
 	name = "ashen arrow"
-	desc = "An arrow made of wood, hardened by fire."
+	desc = "Стрела из дерева, закалённого огнем."
 	icon_state = "ashenarrow"
 	projectile_type = /obj/item/projectile/bullet/reusable/arrow/ash
 
 /obj/item/ammo_casing/caseless/arrow/bone
 	name = "bone arrow"
-	desc = "An arrow made of bone and sinew. The tip is sharp enough to pierce through a goliath plate."
+	desc = "Стрела из кости и сухожилий. Наконечник достаточно острый, чтобы пробить пластину голиафа."
 	icon_state = "bonearrow"
 	projectile_type = /obj/item/projectile/bullet/reusable/arrow/bone
 
 /obj/item/ammo_casing/caseless/arrow/bronze
 	name = "bronze arrow"
-	desc = "An arrow made of wood, tipped with bronze. The tip is dense enough to provide some armor penetration."
+	desc = "Стрела из дерева с бронзовым наконечником. Наконечник достаточно плотный, чтобы обеспечить некоторую бронепробиваемость."
 	icon_state = "bronzearrow"
 	projectile_type = /obj/item/projectile/bullet/reusable/arrow/bronze

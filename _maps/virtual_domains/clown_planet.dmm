@@ -582,7 +582,7 @@
 /area/lavaland/surface/outdoors/virtual_domain)
 "NL" = (
 /obj/machinery/disposal/deliveryChute{
-	desc = "The following is engraved upon the chute: A FATE WORSE THAN DEATH LIES WITHIN";
+	desc = "На желобе выгравировано следующее: СУДЬБА ХУЖЕ СМЕРТИ ЛЕЖИТ ВНУТРИ.";
 	dir = 1;
 	name = "THE TRIAL OF HONKITUDE"
 	},

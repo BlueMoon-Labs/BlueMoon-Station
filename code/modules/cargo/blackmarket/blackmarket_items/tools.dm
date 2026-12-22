@@ -3,7 +3,7 @@
 
 /datum/blackmarket_item/tool/caravan_wrench
 	name = "Experimental Wrench"
-	desc = "The extra fast and handy wrench you always wanted!"
+	desc = "Очень быстрый и удобный ключ, о котором вы всегда мечтали!"
 	item = /obj/item/wrench/caravan
 	stock = 1
 	price_min = 400
@@ -12,7 +12,7 @@
 
 /datum/blackmarket_item/tool/caravan_wirecutters
 	name = "Experimental Wirecutters"
-	desc = "The extra fast and handy wirecutters you always wanted!"
+	desc = "Очень быстрые и удобные кусачки, о которых вы всегда мечтали!"
 	item = /obj/item/wirecutters/caravan
 	stock = 1
 	price_min = 400
@@ -21,7 +21,7 @@
 
 /datum/blackmarket_item/tool/caravan_screwdriver
 	name = "Experimental Screwdriver"
-	desc = "The extra fast and handy screwdriver you always wanted!"
+	desc = "Очень быстрая и удобная отвертка, о которой вы всегда мечтали!"
 	item = /obj/item/screwdriver/caravan
 	stock = 1
 	price_min = 400
@@ -30,7 +30,7 @@
 
 /datum/blackmarket_item/tool/caravan_crowbar
 	name = "Experimental Crowbar"
-	desc = "The extra fast and handy crowbar you always wanted!"
+	desc = "Очень быстрый и удобный лом, о котором вы всегда мечтали!"
 	item = /obj/item/crowbar/red/caravan
 	stock = 1
 	price_min = 400
@@ -39,7 +39,7 @@
 
 /datum/blackmarket_item/tool/binoculars
 	name = "Binoculars"
-	desc = "Increase your sight by 150% with this handy tool!"
+	desc = "Увеличьте свое зрение на 150% с помощью этого удобного инструмента!"
 	item = /obj/item/binoculars
 	stock = 1
 	price_min = 400
@@ -48,7 +48,7 @@
 
 /datum/blackmarket_item/tool/riot_shield
 	name = "Riot Shield"
-	desc = "Protect yourself from an unexpected riot at your local police department!"
+	desc = "Защитите себя от неожиданного беспорядка в местном отделении полиции!"
 	item = /obj/item/shield/riot
 	price_min = 450
 	price_max = 650
@@ -57,7 +57,7 @@
 
 /datum/blackmarket_item/tool/thermite_bottle
 	name = "Thermite Bottle"
-	desc = "30 units of Thermite to assist in creating a quick access point or get away!"
+	desc = "30 единиц Термита для помощи в создании точки быстрого доступа или бегства!"
 	item = /obj/item/reagent_containers/glass/bottle/thermite
 	price_min = 750
 	price_max = 1500
@@ -66,7 +66,7 @@
 
 /datum/blackmarket_item/tool/science_goggles
 	name = "Science Goggles"
-	desc = "These glasses scan the contents of containers and projects their contents to the user in an easy-to-read format."
+	desc = "Эти очки сканируют содержимое контейнеров и проецируют его пользователю в удобном для чтения формате."
 	item = /obj/item/clothing/glasses/science
 	price_min = 200
 	price_max = 300
@@ -76,7 +76,7 @@
 
 /datum/blackmarket_item/tool/meson_goggles
 	name = "Meson Goggles"
-	desc = "These let you see through walls and inspect other structures."
+	desc = "Они позволяют вам видеть сквозь стены и осматривать другие постройки."
 	item = /obj/item/clothing/glasses/meson
 	price_min = 200
 	price_max = 300

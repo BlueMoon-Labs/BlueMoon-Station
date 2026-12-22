@@ -2,7 +2,7 @@
 
 /client/proc/thunderome()
   set name = "Start Thunderome"
-  set desc = "Start thunderome for ghosts"
+  set desc = "Запустите Thunderome для призраков"
   set category = "Admin.Events"
 
   var/datum/start_thunderome/ui = new(usr)

@@ -1,6 +1,6 @@
 /obj/item/gun/energy/e_gun/erotaser
 	name = "dominatrix taser"
-	desc = "This weapon uses an condensed energy in a cartridge to propel electric-charged projectiles. After hitting the target's body, it conducts a stimulating effect on most vulnerable nerve endings​. <span class='boldnotice'>Most effective against those, who wants to be non-coned.</span>​"
+	desc = "Это оружие использует конденсированную энергию в патроне для запуска снарядов с электрическим зарядом. После попадания в тело цели он оказывает стимулирующее воздействие на наиболее уязвимые нервные окончания. <span class='boldnotice'>Наиболее эффективен против тех, кто хочет быть неконусным.</span>​"
 	icon = 'modular_bluemoon/icons/obj/guns/energy.dmi'
 	icon_state = "erotaser"
 	item_state = "erotaser"

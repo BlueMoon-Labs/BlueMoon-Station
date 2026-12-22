@@ -1,7 +1,7 @@
 
 // This is literally the worst possible cheap tablet
 /obj/item/modular_computer/tablet/preset/cheap
-	desc = "A low-end tablet often seen among low ranked station personnel."
+	desc = "Недорогой планшет, часто встречающийся среди сотрудников станции низкого ранга."
 
 /obj/item/modular_computer/tablet/preset/cheap/Initialize(mapload)
 	. = ..()

@@ -1,6 +1,6 @@
 /obj/item/clothing/head/soft
 	name = "cargo cap"
-	desc = "It's a baseball hat in a tasteless yellow colour."
+	desc = "Это бейсболка безвкусного желтого цвета."
 	icon_state = "cargosoft"
 	item_state = "helmet"
 	var/soft_type = "cargo"
@@ -46,77 +46,77 @@
 
 /obj/item/clothing/head/soft/red
 	name = "red cap"
-	desc = "It's a baseball hat in a tasteless red colour."
+	desc = "Это бейсболка безвкусного красного цвета."
 	icon_state = "redsoft"
 	soft_type = "red"
 	dog_fashion = null
 
 /obj/item/clothing/head/soft/blue
 	name = "blue cap"
-	desc = "It's a baseball hat in a tasteless blue colour."
+	desc = "Это бейсболка безвкусного синего цвета."
 	icon_state = "bluesoft"
 	soft_type = "blue"
 	dog_fashion = null
 
 /obj/item/clothing/head/soft/green
 	name = "green cap"
-	desc = "It's a baseball hat in a tasteless green colour."
+	desc = "Это бейсболка безвкусного зеленого цвета."
 	icon_state = "greensoft"
 	soft_type = "green"
 	dog_fashion = null
 
 /obj/item/clothing/head/soft/yellow
 	name = "yellow cap"
-	desc = "It's a baseball hat in a tasteless yellow colour."
+	desc = "Это бейсболка безвкусного желтого цвета."
 	icon_state = "yellowsoft"
 	soft_type = "yellow"
 	dog_fashion = null
 
 /obj/item/clothing/head/soft/grey
 	name = "grey cap"
-	desc = "It's a baseball hat in a tasteful grey colour."
+	desc = "Это бейсболка стильного серого цвета."
 	icon_state = "greysoft"
 	soft_type = "grey"
 	dog_fashion = null
 
 /obj/item/clothing/head/soft/orange
 	name = "orange cap"
-	desc = "It's a baseball hat in a tasteless orange colour."
+	desc = "Это бейсболка безвкусного оранжевого цвета."
 	icon_state = "orangesoft"
 	soft_type = "orange"
 	dog_fashion = null
 
 /obj/item/clothing/head/soft/mime
 	name = "white cap"
-	desc = "It's a baseball hat in a tasteless white colour."
+	desc = "Это бейсболка безвкусного белого цвета."
 	icon_state = "mimesoft"
 	soft_type = "mime"
 	dog_fashion = null
 
 /obj/item/clothing/head/soft/purple
 	name = "purple cap"
-	desc = "It's a baseball hat in a tasteless purple colour."
+	desc = "Это бейсболка безвкусного фиолетового цвета."
 	icon_state = "purplesoft"
 	soft_type = "purple"
 	dog_fashion = null
 
 /obj/item/clothing/head/soft/black
 	name = "black cap"
-	desc = "It's a baseball hat in a tasteless black colour."
+	desc = "Это бейсболка безвкусного черного цвета."
 	icon_state = "blacksoft"
 	soft_type = "black"
 	dog_fashion = null
 
 /obj/item/clothing/head/soft/rainbow
 	name = "rainbow cap"
-	desc = "It's a baseball hat in a bright rainbow of colors."
+	desc = "Это бейсболка ярких цветов радуги."
 	icon_state = "rainbowsoft"
 	soft_type = "rainbow"
 	dog_fashion = null
 
 /obj/item/clothing/head/soft/sec
 	name = "Security Cap"
-	desc = "It's a robust baseball hat in tasteful red colour."
+	desc = "Это прочная бейсболка стильного красного цвета."
 	icon_state = "secsoft"
 	soft_type = "sec"
 	armor_type = /datum/armor/soft_head_sec
@@ -125,14 +125,14 @@
 
 /obj/item/clothing/head/soft/emt
 	name = "EMT cap"
-	desc = "It's a baseball hat with a dark turquoise color and a reflective cross on the top."
+	desc = "Это бейсболка темно-бирюзового цвета со светоотражающим крестом сверху."
 	icon_state = "emtsoft"
 	soft_type = "emt"
 	dog_fashion = null
 
 /obj/item/clothing/head/soft/baseball
 	name = "baseball cap"
-	desc = "It's a robust baseball hat, this one belongs to syndicate major league team."
+	desc = "Это прочная бейсболка, она принадлежит команде синдиката высшей лиги."
 	icon_state = "baseballsoft"
 	soft_type = "baseball"
 	item_state = "baseballsoft"

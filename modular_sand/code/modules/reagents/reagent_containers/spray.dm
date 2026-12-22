@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/spray/bluespace
 	name = "bluespace spray bottle"
-	desc = "A bluespace spray bottle, do not give it to the clown."
+	desc = "Блюспейс с распылителем, не давайте его клоуну."
 	volume = 600
 	amount_per_transfer_from_this = 2
 	stream_amount = 5

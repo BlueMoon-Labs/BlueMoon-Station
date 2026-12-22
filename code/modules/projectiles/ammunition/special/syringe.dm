@@ -1,6 +1,6 @@
 /obj/item/ammo_casing/syringegun
 	name = "syringe gun spring"
-	desc = "A high-power spring that throws syringes."
+	desc = "Мощная пружина, бросающая шприцы."
 	projectile_type = /obj/item/projectile/bullet/dart/syringe
 	firing_effect_type = null
 
@@ -24,7 +24,7 @@
 
 /obj/item/ammo_casing/chemgun
 	name = "dart synthesiser"
-	desc = "A high-power spring, linked to an energy-based piercing dart synthesiser."
+	desc = "Мощная пружина, связанная с энергетическим синтезатором пронзающих дротиков."
 	projectile_type = /obj/item/projectile/bullet/dart/piercing
 	firing_effect_type = null
 	var/dartvolume = 10
@@ -47,7 +47,7 @@
 //Smart dart version of reagent launcher.
 /obj/item/ammo_casing/chemgun/smart
 	name = "smartdart synthesiser"
-	desc = "A high-power spring, linked to an energy-based smartdart synthesiser."
+	desc = "Мощная пружина, связанная с энергетическим синтезатором SmartDart."
 	projectile_type = /obj/item/projectile/bullet/dart/syringe/dart
 	firing_effect_type = null
 	harmful = FALSE
@@ -55,7 +55,7 @@
 
 /obj/item/ammo_casing/dnainjector
 	name = "rigged syringe gun spring"
-	desc = "A high-power spring that throws DNA injectors."
+	desc = "Мощная пружина, бросающая инжекторы ДНК."
 	projectile_type = /obj/item/projectile/bullet/dnainjector
 	firing_effect_type = null
 
@@ -75,7 +75,7 @@
 
 /obj/item/ammo_casing/syringegun/dart
 	name = "used air canister"
-	desc = "A small canister of compressed gas."
+	desc = "Небольшой баллон со сжатым газом."
 	projectile_type = /obj/item/projectile/bullet/dart/syringe/dart
 	firing_effect_type = null
 	harmful = FALSE

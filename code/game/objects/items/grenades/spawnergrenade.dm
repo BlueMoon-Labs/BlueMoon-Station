@@ -1,5 +1,5 @@
 /obj/item/grenade/spawnergrenade
-	desc = "It will unleash an unspecified anomaly into the vicinity."
+	desc = "Это высвободит неустановленную аномалию в окрестностях."
 	name = "delivery grenade"
 	icon = 'icons/obj/grenade.dmi'
 	icon_state = "delivery"
@@ -38,7 +38,7 @@
 
 /obj/item/grenade/spawnergrenade/buzzkill
 	name = "Buzzkill grenade"
-	desc = "The label reads: \"WARNING: DEVICE WILL RELEASE LIVE SPECIMENS UPON ACTIVATION. SEAL SUIT BEFORE USE.\" It is warm to the touch and vibrates faintly."
+	desc = "На этикетке написано: \"ВНИМАНИЕ: УСТРОЙСТВО ВЫДАЕТ ЖИВЫЕ ОБРАЗЦЫ ПРИ АКТИВАЦИИ. УПЛОТНИТЕЛЬНЫЙ КОСТЮМ ПЕРЕД ИСПОЛЬЗОВАНИЕМ.\" Он теплый на ощупь и слабо вибрирует."
 	icon_state = "holy_grenade"
 	spawner_type = /mob/living/simple_animal/hostile/poison/bees/toxin
 	deliveryamt = 10

@@ -3,7 +3,7 @@
 
 /obj/item/melee/baton
 	name = "stunbaton"
-	desc = "A stun baton for incapacitating people with."
+	desc = "Электрошоковая дубинка для вывода из строя людей."
 	icon_state = "stunbaton"
 	item_state = "baton"
 	lefthand_file = 'icons/mob/inhands/equipment/security_lefthand.dmi'
@@ -302,7 +302,7 @@
 
 /obj/item/melee/baton/stunsword
 	name = "stunsword"
-	desc = "Not actually sharp, this sword is functionally identical to its baton counterpart."
+	desc = "Не совсем острый, этот меч функционально идентичен своему аналогу-дубинке."
 	icon_state = "stunsword"
 	item_state = "sword"
 
@@ -328,7 +328,7 @@
 
 /obj/item/ssword_kit
 	name = "stunsword kit"
-	desc = "a modkit for making a stunbaton into a stunsword"
+	desc = "модкит для превращения электрошокера в электрошокер"
 	icon = 'icons/obj/vending_restock.dmi'
 	icon_state = "refill_donksoft"
 	var/product = /obj/item/melee/baton/stunsword //what it makes
@@ -353,7 +353,7 @@
 //Makeshift stun baton. Replacement for stun gloves.
 /obj/item/melee/baton/cattleprod
 	name = "stunprod"
-	desc = "An improvised stun baton."
+	desc = "Импровизированная электрошоковая дубинка."
 	icon_state = "stunprod"
 	item_state = "prod"
 	lefthand_file = 'icons/mob/inhands/weapons/melee_lefthand.dmi'
@@ -381,7 +381,7 @@
 
 /obj/item/melee/baton/boomerang
 	name = "\improper OZtek Boomerang"
-	desc = "A device invented in 2486 for the great Space Emu War by the confederacy of Australicus, these high-tech boomerangs also work exceptionally well at stunning crewmembers. Just be careful to catch it when thrown!"
+	desc = "Эти высокотехнологичные бумеранги, изобретенные в 2486 году для великой войны космических эму Австралийской конфедерацией, также исключительно хорошо действуют на оглушающих членов экипажа. Только будьте осторожны, чтобы не поймать его, когда его бросят!"
 	throw_speed = 1.5
 	icon_state = "boomerang"
 	item_state = "boomerang"

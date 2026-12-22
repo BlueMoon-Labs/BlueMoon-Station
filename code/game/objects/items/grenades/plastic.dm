@@ -1,6 +1,6 @@
 /obj/item/grenade/plastic
 	name = "plastic explosive"
-	desc = "Used to put holes in specific areas without too much extra hole."
+	desc = "Используется для проделывания отверстий в определенных областях без слишком большого количества дополнительных отверстий."
 	icon_state = "plastic-explosive0"
 	item_state = "plastic-explosive"
 	lefthand_file = 'icons/mob/inhands/weapons/bombs_lefthand.dmi'
@@ -197,7 +197,7 @@
 
 /obj/item/grenade/plastic/c4
 	name = "C4"
-	desc = "Used to put holes in specific areas without too much extra hole. A saboteur's favorite."
+	desc = "Используется для проделывания отверстий в определенных областях без слишком большого количества дополнительных отверстий. Любимец диверсанта."
 	gender = PLURAL
 	var/open_panel = 0
 	can_attach_mob = TRUE
@@ -258,7 +258,7 @@
 
 /obj/item/grenade/plastic/x4
 	name = "X4"
-	desc = "A shaped high-explosive breaching charge. Designed to ensure user safety and wall nonsafety."
+	desc = "Кумулятивный фугасный прорывной заряд. Разработан для обеспечения безопасности пользователя и защиты стен."
 	icon_state = "plasticx40"
 	item_state = "plasticx4"
 	gender = PLURAL

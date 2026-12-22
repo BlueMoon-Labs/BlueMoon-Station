@@ -738,7 +738,7 @@
 /area/awaymission/academy/academyengine)
 "cu" = (
 /obj/structure/showcase{
-	desc = "A historical figure of great importance to the wizard federation. He spent his long life learning magic, stealing artifacts, and harassing idiots with swords. May he rest forever, Rodney.";
+	desc = "Историческая фигура, имеющая большое значение для федерации волшебников. Он провел свою долгую жизнь, изучая магию, воруя артефакты и изводя идиотов мечами. Пусть он упокоится навсегда, Родни.";
 	icon = 'icons/mob/mob.dmi';
 	icon_state = "nim";
 	name = "wizard of yendor showcase"
@@ -3048,7 +3048,7 @@
 /area/awaymission/academy/academyaft)
 "iK" = (
 /obj/structure/destructible/cult/forge{
-	desc = "An engine used in powering the wizard's ship";
+	desc = "Двигатель, используемый для привода корабля волшебника.";
 	name = "magma engine"
 	},
 /turf/open/floor/engine,
@@ -4712,7 +4712,7 @@
 	},
 /obj/structure/mineral_door/iron{
 	name = "transformation training class";
-	desc = "I think.. it's not worth it"
+	desc = "Я думаю.. оно того не стоит"
 	},
 /obj/structure/barricade/wooden,
 /turf/open/floor/plasteel,
@@ -5418,7 +5418,7 @@
 /area/awaymission/academy/classrooms)
 "wb" = (
 /obj/structure/destructible/cult/forge{
-	desc = "An engine used in powering the wizard's ship";
+	desc = "Двигатель, используемый для привода корабля волшебника.";
 	name = "magma engine"
 	},
 /obj/effect/decal/cleanable/oil,
@@ -5494,7 +5494,7 @@
 "ww" = (
 /obj/effect/decal/cleanable/oil,
 /obj/structure/destructible/cult/forge{
-	desc = "An engine used in powering the wizard's ship";
+	desc = "Двигатель, используемый для привода корабля волшебника.";
 	name = "magma engine"
 	},
 /turf/open/floor/engine,
@@ -5560,7 +5560,7 @@
 /area/awaymission/academy/academyaft)
 "xl" = (
 /obj/structure/showcase{
-	desc = "A historical figure of great importance to the wizard federation. He spent his long life learning magic, stealing artifacts, and harassing idiots with swords. May he rest forever, Rodney.";
+	desc = "Историческая фигура, имеющая большое значение для федерации волшебников. Он провел свою долгую жизнь, изучая магию, воруя артефакты и изводя идиотов мечами. Пусть он упокоится навсегда, Родни.";
 	icon = 'icons/mob/mob.dmi';
 	icon_state = "nim";
 	name = "wizard of yendor showcase"
@@ -8414,7 +8414,7 @@
 /area/awaymission/academy/classrooms)
 "Ug" = (
 /obj/structure/showcase{
-	desc = "A historical figure of great importance to the wizard federation. He spent his long life learning magic, stealing artifacts, and harassing idiots with swords. May he rest forever, Rodney.";
+	desc = "Историческая фигура, имеющая большое значение для федерации волшебников. Он провел свою долгую жизнь, изучая магию, воруя артефакты и изводя идиотов мечами. Пусть он упокоится навсегда, Родни.";
 	icon = 'icons/mob/mob.dmi';
 	icon_state = "nim";
 	name = "wizard of yendor showcase"

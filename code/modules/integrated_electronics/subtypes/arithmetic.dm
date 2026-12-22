@@ -20,7 +20,7 @@
 
 /obj/item/integrated_circuit/arithmetic/addition
 	name = "addition circuit"
-	desc = "This circuit can add numbers together."
+	desc = "Эта схема может складывать числа."
 	extended_desc = "The order that the calculation goes is;<br>\
 	result = ((((A + B) + C) + D) ... ) and so on, until all pins have been added. \
 	Null pins are ignored."
@@ -42,7 +42,7 @@
 
 /obj/item/integrated_circuit/arithmetic/subtraction
 	name = "subtraction circuit"
-	desc = "This circuit can subtract numbers."
+	desc = "Эта схема может вычитать числа."
 	extended_desc = "The order that the calculation goes is;<br>\
 	result = ((((A - B) - C) - D) ... ) and so on, until all pins have been subtracted. \
 	Null pins are ignored.  Pin A <b>must</b> be a number, or the circuit will not function."
@@ -68,7 +68,7 @@
 
 /obj/item/integrated_circuit/arithmetic/multiplication
 	name = "multiplication circuit"
-	desc = "This circuit can multiply numbers."
+	desc = "Эта схема может умножать числа."
 	extended_desc = "The order that the calculation goes is;<br>\
 	result = ((((A * B) * C) * D) ... ) and so on, until all pins have been multiplied. \
 	Null pins are ignored. Pin A <b>must</b> be a number, or the circuit will not function."
@@ -94,7 +94,7 @@
 
 /obj/item/integrated_circuit/arithmetic/division
 	name = "division circuit"
-	desc = "This circuit can divide numbers. Don't even think about trying to divide by zero!"
+	desc = "Эта схема может делить числа. Даже не думайте о попытке разделить на ноль!"
 	extended_desc = "The order that the calculation goes is;<br>\
 	result = ((((A / B) / C) / D) ... ) and so on, until all pins have been divided. \
 	Null pins, and pins containing 0, are ignored. Pin A <b>must</b> be a number or the circuit will not function."
@@ -122,7 +122,7 @@
 
 /obj/item/integrated_circuit/arithmetic/exponent
 	name = "exponent circuit"
-	desc = "Outputs A to the power of B."
+	desc = "Выводит A в степени B."
 	icon_state = "exponent"
 	inputs = list("A" = IC_PINTYPE_NUMBER, "B" = IC_PINTYPE_NUMBER)
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
@@ -142,7 +142,7 @@
 
 /obj/item/integrated_circuit/arithmetic/sign
 	name = "sign circuit"
-	desc = "This circuit can tell if a number is positive, negative, or zero."
+	desc = "Эта схема может определить, является ли число положительным, отрицательным или нулевым."
 	extended_desc = "Will output 1, -1, or 0, depending on if A is a positive number, a negative number, or zero, respectively."
 	icon_state = "sign"
 	inputs = list("A" = IC_PINTYPE_NUMBER)
@@ -167,7 +167,7 @@
 
 /obj/item/integrated_circuit/arithmetic/round
 	name = "round circuit"
-	desc = "Rounds A to the nearest B multiple of A."
+	desc = "Округляет A до ближайшего B, кратного A."
 	extended_desc = "If B is not given a number, it will output the floor of A instead."
 	icon_state = "round"
 	inputs = list("A" = IC_PINTYPE_NUMBER, "B" = IC_PINTYPE_NUMBER)
@@ -191,7 +191,7 @@
 
 /obj/item/integrated_circuit/arithmetic/absolute
 	name = "absolute circuit"
-	desc = "This outputs a non-negative version of the number you put in. This may also be thought of as its distance from zero."
+	desc = "В результате выводится неотрицательная версия введенного вами числа. Это также можно рассматривать как расстояние от нуля."
 	icon_state = "absolute"
 	inputs = list("A" = IC_PINTYPE_NUMBER)
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
@@ -212,7 +212,7 @@
 
 /obj/item/integrated_circuit/arithmetic/average
 	name = "average circuit"
-	desc = "This circuit is of average quality. It will compute the average of the numbers you give it."
+	desc = "Эта схема среднего качества. Он вычислит среднее значение чисел, которые вы ему дадите."
 	extended_desc = "Note that null pins are ignored, whereas a pin containing 0 is included in the averaging calculation."
 	icon_state = "average"
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
@@ -236,14 +236,14 @@
 // Pi, because why the hell not? //
 /obj/item/integrated_circuit/arithmetic/pi
 	name = "pi constant circuit"
-	desc = "Not recommended for cooking. Outputs '3.14159' when it receives a pulse."
+	desc = "Не рекомендуется для приготовления пищи. Выводит «3.14159» при получении импульса."
 	icon_state = "pi"
 	inputs = list()
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
 
 /obj/item/integrated_circuit/arithmetic/pi/Initialize(mapload)
 	. = ..()
-	desc = "Not recommended for cooking. Outputs '[PI]' when it receives a pulse."
+	desc = "Не рекомендуется для приготовления пищи. Выводит «[PI]» при получении импульса."
 
 /obj/item/integrated_circuit/arithmetic/pi/do_work()
 	set_pin_data(IC_OUTPUT, 1, PI)
@@ -253,7 +253,7 @@
 // Random //
 /obj/item/integrated_circuit/arithmetic/random
 	name = "random number generator circuit"
-	desc = "This gives a random (integer) number between values A and B inclusive."
+	desc = "Это дает случайное (целое) число между значениями A и B включительно."
 	extended_desc = "'Inclusive' means that the upper bound is included in the range of numbers, e.g. L = 1 and H = 3 will allow \
 	for outputs of 1, 2, or 3. H being the higher number is not <i>strictly</i> required."
 	icon_state = "random"
@@ -276,7 +276,7 @@
 
 /obj/item/integrated_circuit/arithmetic/square_root
 	name = "square root circuit"
-	desc = "This outputs the square root of the number you input."
+	desc = "Это выводит квадратный корень из введенного вами числа."
 	icon_state = "square_root"
 	inputs = list("A" = IC_PINTYPE_NUMBER)
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
@@ -294,7 +294,7 @@
 
 /obj/item/integrated_circuit/arithmetic/modulo
 	name = "modulo circuit"
-	desc = "Gets the remainder of A / B."
+	desc = "Получает остаток A/B."
 	icon_state = "modulo"
 	inputs = list("A" = IC_PINTYPE_NUMBER, "B" = IC_PINTYPE_NUMBER)
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
@@ -313,7 +313,7 @@
 // -Max- //
 /obj/item/integrated_circuit/arithmetic/max
 	name = "max circuit"
-	desc = "This circuit sends out the highest number."
+	desc = "Эта схема отправляет наибольшее число."
 	extended_desc = "The highest number is put out. Null is ignored."
 	icon_state = "addition"
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
@@ -336,6 +336,6 @@
 // -Min- //
 /obj/item/integrated_circuit/arithmetic/max/min
 	name = "min circuit"
-	desc = "This circuit sends out the smallest number."
+	desc = "Эта схема отправляет наименьшее число."
 	extended_desc = "The smallest number is put out. Null is ignored. In case no number is found, 0 is given out."
 	min_comparision = TRUE

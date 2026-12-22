@@ -1,7 +1,7 @@
 /obj/item/toy/carvingstone
 	var/stone_sound = 'modular_splurt/sound/carvings/hello.ogg'
 	name = "Hello Carving Stone"
-	desc = "This stone has a face that looks happy to see you carved onto it."
+	desc = "У этого камня лицо, которое выглядит счастливым, увидев, что вы вырезаны на нем."
 	attack_verb = list("bonked", "bapped")
 	icon = 'modular_splurt/icons/obj/carvingstones/carving_stones.dmi'
 	icon_state = "hello"
@@ -13,25 +13,25 @@
 /obj/item/toy/carvingstone/helpme
 	stone_sound = 'modular_splurt/sound/carvings/help_me.ogg'
 	name = "Help Me Carving Stone"
-	desc = "This stone has a face that looks like it's calling out for help carved onto it."
+	desc = "На этом камне высечено лицо, которое выглядит так, словно взывает о помощи."
 	icon_state = "help_me"
 
 /obj/item/toy/carvingstone/verygood
 	stone_sound = 'modular_splurt/sound/carvings/very_good.ogg'
 	name = "Very Good Carving Stone"
-	desc = "This carved stone has a face that looks like it's amused onto it."
+	desc = "Лицо этого резного камня выглядит так, словно его забавляют."
 	icon_state = "very_good"
 
 /obj/item/toy/carvingstone/imsorry
 	stone_sound = 'modular_splurt/sound/carvings/im_sorry.ogg'
 	name = "I'm Sorry Carving Stone"
-	desc = "This carved stone has a face that looks apologetic carved onto it."
+	desc = "На этом резном камне высечено лицо, которое выглядит извиняющимся."
 	icon_state = "im_sorry"
 
 /obj/item/toy/carvingstone/thankyou
 	stone_sound = 'modular_splurt/sound/carvings/thank_you.ogg'
 	name = "Thank You Carving Stone"
-	desc = "This carved stone has a face that looks grateful carved onto it."
+	desc = "На этом резном камне высечено лицо, которое выглядит благодарным."
 	icon_state = "thank_you"
 
 /obj/item/toy/carvingstone/attack(atom/target, mob/living/user, proximity_flag, clickparams)
@@ -60,7 +60,7 @@
 
 /datum/supply_pack/costumes_toys/carvingstones
 	name = "Carving Stones Crate"
-	desc = "Let your friends and foes know what you think about them, via stone-to-face communication!"
+	desc = "Расскажите своим друзьям и врагам, что вы о них думаете, посредством общения с глазу на глаз!"
 	cost = 600
 	contains = list(/obj/item/toy/carvingstone,
 	/obj/item/toy/carvingstone,

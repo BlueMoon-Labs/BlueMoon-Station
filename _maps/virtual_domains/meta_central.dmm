@@ -336,7 +336,7 @@
 /area/virtual_domain)
 "cC" = (
 /obj/structure/sign/map/left{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Фотография станции в рамке. По часовой стрелке от службы безопасности вверху (красный) вы видите инженерное дело (желтый), науку (фиолетовый), спасение (красный и белый), медотсек (зеленый), прибытие (синий и белый) и, наконец, груз (коричневый).";
 	icon_state = "map-left-MS";
 	pixel_y = 32
 	},
@@ -534,7 +534,7 @@
 "ep" = (
 /obj/structure/table/wood,
 /obj/item/storage/briefcase{
-	desc = "A large briefcase with a digital locking system, and the Nanotrasen logo emblazoned on the sides.";
+	desc = "Большой портфель с цифровым замком и логотипом НаноТрейзен по бокам.";
 	name = "\improper Nanotrasen-brand secure briefcase exhibit";
 	pixel_y = 2
 	},
@@ -2101,7 +2101,7 @@
 /area/virtual_domain)
 "ry" = (
 /obj/structure/sign/map/left{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Фотография станции в рамке. По часовой стрелке от службы безопасности вверху (красный) вы видите инженерное дело (желтый), науку (фиолетовый), спасение (красный и белый), медотсек (зеленый), прибытие (синий и белый) и, наконец, груз (коричневый).";
 	icon_state = "map-left-MS";
 	pixel_y = 32
 	},
@@ -2769,7 +2769,7 @@
 /area/virtual_domain)
 "xb" = (
 /obj/structure/sign/map/right{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Фотография станции в рамке. По часовой стрелке от службы безопасности вверху (красный) вы видите инженерное дело (желтый), науку (фиолетовый), спасение (красный и белый), медотсек (зеленый), прибытие (синий и белый) и, наконец, груз (коричневый).";
 	icon_state = "map-right-MS";
 	pixel_y = 32
 	},
@@ -3423,7 +3423,7 @@
 /area/virtual_domain)
 "CK" = (
 /obj/structure/sign/map/left{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Фотография станции в рамке. По часовой стрелке от службы безопасности вверху (красный) вы видите инженерное дело (желтый), науку (фиолетовый), спасение (красный и белый), медотсек (зеленый), прибытие (синий и белый) и, наконец, груз (коричневый).";
 	icon_state = "map-left-MS";
 	pixel_y = 32
 	},
@@ -5063,7 +5063,7 @@
 /area/virtual_domain)
 "Ra" = (
 /obj/structure/sign/map/right{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Фотография станции в рамке. По часовой стрелке от службы безопасности вверху (красный) вы видите инженерное дело (желтый), науку (фиолетовый), спасение (красный и белый), медотсек (зеленый), прибытие (синий и белый) и, наконец, груз (коричневый).";
 	icon_state = "map-right-MS";
 	pixel_y = 32
 	},
@@ -5755,7 +5755,7 @@
 "Xj" = (
 /obj/machinery/light/directional/north,
 /obj/structure/sign/map/right{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Фотография станции в рамке. По часовой стрелке от службы безопасности вверху (красный) вы видите инженерное дело (желтый), науку (фиолетовый), спасение (красный и белый), медотсек (зеленый), прибытие (синий и белый) и, наконец, груз (коричневый).";
 	icon_state = "map-right-MS";
 	pixel_y = 32
 	},

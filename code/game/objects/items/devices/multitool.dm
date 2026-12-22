@@ -12,7 +12,7 @@
 
 /obj/item/multitool
 	name = "multitool"
-	desc = "Used for pulsing wires to test which to cut. Not recommended by doctors. You can activate it in-hand to locate the nearest APC."
+	desc = "Используется для пульсации проводов, чтобы проверить, какой из них следует разрезать. Не рекомендуется врачами. Вы можете активировать его вручную, чтобы найти ближайший ЛКП."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "multitool"
 	item_state = "multitool"
@@ -38,7 +38,7 @@
 
 /obj/item/multitool/chaplain
 	name = "\improper hypertool"
-	desc = "Used for pulsing wires to test which to cut. Also emits microwaves to fry some brains!"
+	desc = "Используется для пульсации проводов, чтобы проверить, какой из них следует разрезать. Также излучает микроволны, чтобы поджарить мозги!"
 	damtype = BRAIN
 	force = 18
 	armour_penetration = MELEE_AP_ANTAGONIST
@@ -310,7 +310,7 @@
 
 /obj/item/multitool/cyborg
 	name = "multitool"
-	desc = "Optimised and stripped-down version of a regular multitool."
+	desc = "Оптимизированная и урезанная версия обычного мультитула."
 	icon = 'icons/obj/items_cyborg.dmi'
 	icon_state = "multitool_cyborg"
 	toolspeed = 0.5
@@ -320,7 +320,7 @@
 
 /obj/item/multitool/abductor
 	name = "alien multitool"
-	desc = "An omni-technological interface."
+	desc = "Омнитехнологичный интерфейс."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "multitool"
 	toolspeed = 0.1
@@ -331,7 +331,7 @@
 
 /obj/item/multitool/advanced
 	name = "advanced multitool"
-	desc = "The reproduction of an abductor's multitool, this multitool is a classy silver."
+	desc = "Копия мультитула похитителя, этот мультитул - классное серебро."
 	icon = 'icons/obj/advancedtools.dmi'
 	icon_state = "adv_multitool"
 	toolspeed = 0.2
@@ -342,7 +342,7 @@
 
 /obj/item/multitool/advanced/brass
 	name = "clockwork multitool"
-	desc = "A brass...multitool? With three prongs arcing electricity between them. It vibrates subtly in your hand."
+	desc = "Латунь...мультитул? С тремя контактами, между которыми возникает электрическая дуга. Он слегка вибрирует в вашей руке."
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "clockitool"
 	toolspeed = 0.2

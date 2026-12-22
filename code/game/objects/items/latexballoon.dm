@@ -1,6 +1,6 @@
 /obj/item/latexballon
 	name = "latex glove"
-	desc = "Sterile and airtight."
+	desc = "Стерильный и герметичный."
 	icon_state = "latexballon"
 	item_state = "lgloves"
 	force = 0

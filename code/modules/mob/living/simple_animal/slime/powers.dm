@@ -22,7 +22,7 @@
 
 /mob/living/simple_animal/slime/verb/Feed()
 	set category = "Slime"
-	set desc = "This will let you feed on any valid creature in the surrounding area. This should also be used to halt the feeding process."
+	set desc = "Это позволит вам питаться любым существом в окрестностях. Это также следует использовать для остановки процесса кормления."
 
 	if(stat)
 		return FALSE
@@ -125,7 +125,7 @@
 
 /mob/living/simple_animal/slime/verb/Evolve()
 	set category = "Slime"
-	set desc = "This will let you evolve from baby to adult slime."
+	set desc = "Это позволит вам превратиться из детского слайма во взрослого."
 
 	if(stat)
 		to_chat(src, "<i>I must be conscious to do this...</i>")
@@ -158,7 +158,7 @@
 
 /mob/living/simple_animal/slime/verb/Reproduce()
 	set category = "Slime"
-	set desc = "This will make you split into four Slimes."
+	set desc = "Это заставит вас разделиться на четырех слаймов."
 
 	if(stat)
 		to_chat(src, "<i>I must be conscious to do this...</i>")

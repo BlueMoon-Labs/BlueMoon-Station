@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/boss/clockcultistboss
 	name = "Clockwork Mechanic"
-	desc = "This one seems to be wielding some kind of clock and a brass wrench, what a chad."
+	desc = "Этот, кажется, держит в руках какие-то часы и медный гаечный ключ, что за чушь."
 	icon = 'modular_splurt/icons/mobs/vharmob.dmi'
 	icon_state = "clockboss"
 	icon_living = "clockboss"

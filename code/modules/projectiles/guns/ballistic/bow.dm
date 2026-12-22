@@ -1,6 +1,6 @@
 /obj/item/gun/ballistic/bow
 	name = "wooden bow"
-	desc = "Some sort of primitive projectile weapon. Used to fire arrows."
+	desc = "Какое-то примитивное метательное оружие. Используется для стрельбы стрелами."
 	icon_state = "bow"
 	item_state = "bow"
 	w_class = WEIGHT_CLASS_BULKY
@@ -53,14 +53,14 @@
 
 /obj/item/gun/ballistic/bow/ashen
 	name = "bone bow"
-	desc = "Some sort of primitive projectile weapon made of bone and sinew. Used to fire arrows."
+	desc = "Что-то вроде примитивного метательного оружия, сделанного из костей и сухожилий. Используется для стрельбы стрелами."
 	icon_state = "ashenbow"
 	item_state = "ashenbow"
 	force = 8
 
 /obj/item/gun/ballistic/bow/pipe
 	name = "pipe bow"
-	desc = "Some sort of pipe-based projectile weapon made of string and lots of bending. Used to fire arrows."
+	desc = "Что-то вроде метательного оружия на основе трубы, сделанного из веревки и сильно изгибающегося. Используется для стрельбы стрелами."
 	icon_state = "pipebow"
 	item_state = "pipebow"
 	force = 2

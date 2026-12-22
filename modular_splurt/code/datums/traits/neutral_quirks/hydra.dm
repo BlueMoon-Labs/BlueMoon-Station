@@ -25,13 +25,13 @@
 
 /datum/action/innate/hydra
 	name = "Switch head"
-	desc = "Switch between each of the heads on your body."
+	desc = "Переключайтесь между головами на вашем теле."
 	icon_icon = 'icons/mob/actions/actions_minor_antag.dmi'
 	button_icon_state = "art_summon"
 
 /datum/action/innate/hydrareset
 	name = "Reset speech"
-	desc = "Go back to speaking as a whole."
+	desc = "Вернитесь к разговору в целом."
 	icon_icon = 'icons/mob/actions/actions_minor_antag.dmi'
 	button_icon_state = "art_summon"
 

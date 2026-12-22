@@ -49,7 +49,7 @@
 	name = "straight razor"
 	icon = 'modular_sand/icons/obj/items_and_weapons.dmi'
 	icon_state = "straightrazor"
-	desc = "An incredibly sharp razor used to shave chins, make surgical incisions, and slit the throats of unpaying customers"
+	desc = "Невероятно острая бритва, которой брили подбородки, делали хирургические разрезы и перерезали глотки неплатежеспособным клиентам."
 	flags_1 = CONDUCT_1
 	force = 3
 	w_class = WEIGHT_CLASS_TINY
@@ -91,7 +91,7 @@
 
 /obj/item/handmirror
 	name = "hand mirror"
-	desc = "A cheap plastic hand mirror. Useful for shaving and self-diagnoses"
+	desc = "Дешевое пластиковое ручное зеркало. Полезно для бритья и самодиагностики."
 	icon = 'modular_sand/icons/obj/items_and_weapons.dmi'
 	icon_state = "handmirror"
 	w_class = WEIGHT_CLASS_SMALL

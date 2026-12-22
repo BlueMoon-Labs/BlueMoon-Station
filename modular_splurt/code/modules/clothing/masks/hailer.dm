@@ -1,6 +1,6 @@
 /obj/item/clothing/mask/gas/sechailer/slut
 	name = "Slutcurity Hailer"
-	desc = "A modified Security gas mask designed for softer apprehension, now with a hot pink paintjob!"
+	desc = "Модифицированный противогаз Security, предназначенный для более мягкого сдерживания, теперь с ярко-розовой окраской!"
 	icon = 'modular_splurt/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/lewd_clothing/head/lewd_masks.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/lewd_clothing/head/lewd_masks-digi.dmi'

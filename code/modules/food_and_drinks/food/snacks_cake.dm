@@ -18,7 +18,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/plain
 	name = "plain cake"
-	desc = "A plain cake, not a lie."
+	desc = "Обычный торт, а не ложь."
 	icon_state = "plaincake"
 	custom_food_type = /obj/item/reagent_containers/food/snacks/customizable/cake
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 10, /datum/reagent/consumable/nutriment/vitamin = 2)
@@ -27,7 +27,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/plain
 	name = "plain cake slice"
-	desc = "Just a slice of cake, it is enough for everyone."
+	desc = "Всего лишь кусочек торта, его хватит всем."
 	icon_state = "plaincake_slice"
 	filling_color = "#FFD700"
 	customfoodfilling = 1
@@ -36,7 +36,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/carrot
 	name = "carrot cake"
-	desc = "A favorite desert of a certain wascally wabbit. Not a lie."
+	desc = "Любимая пустыня одного болвана-ваббита. Не ложь."
 	icon_state = "carrotcake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/carrot
 	slices_num = 5
@@ -47,7 +47,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/carrot
 	name = "carrot cake slice"
-	desc = "Carrotty slice of Carrot Cake, carrots are good for your eyes! Also not a lie."
+	desc = "Морковный кусочек морковного пирога, морковь полезна для глаз! Тоже не ложь."
 	icon_state = "carrotcake_slice"
 	filling_color = "#FFA500"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/medicine/oculine = 2, /datum/reagent/consumable/nutriment/vitamin = 1)
@@ -56,7 +56,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/brain
 	name = "brain cake"
-	desc = "A squishy cake-thing."
+	desc = "Мягкая штука для торта."
 	icon_state = "braincake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/brain
 	slices_num = 5
@@ -68,7 +68,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/brain
 	name = "brain cake slice"
-	desc = "Lemme tell you something about prions. THEY'RE DELICIOUS."
+	desc = "Позвольте мне рассказать вам кое-что о прионах. ОНИ ВКУСНЫЕ."
 	icon_state = "braincakeslice"
 	filling_color = "#FF69B4"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/medicine/mannitol = 2, /datum/reagent/consumable/nutriment/vitamin = 1)
@@ -77,7 +77,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/cheese
 	name = "cheese cake"
-	desc = "DANGEROUSLY cheesy."
+	desc = "ОПАСНО дрянной."
 	icon_state = "cheesecake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/cheese
 	slices_num = 5
@@ -87,7 +87,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/brioche
 	name = "brioche cake"
-	desc = "A ring of sweet, glazed buns."
+	desc = "Кольцо сладких глазированных булочек."
 	icon_state = "briochecake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/brioche
 	slices_num = 6
@@ -95,13 +95,13 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/brioche
 	name = "brioche cake slice"
-	desc = "Delicious sweet-bread. Who needs anything else?"
+	desc = "Вкусный сладкий хлеб. Кому еще что-нибудь нужно?"
 	icon_state = "briochecake_slice"
 	filling_color = "#FFD700"
 
 /obj/item/reagent_containers/food/snacks/cakeslice/cheese
 	name = "cheese cake slice"
-	desc = "Slice of pure cheestisfaction."
+	desc = "Кусочек чистого веселья."
 	icon_state = "cheesecake_slice"
 	filling_color = "#FFFACD"
 	tastes = list("cake" = 4, "cream cheese" = 3)
@@ -109,7 +109,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/orange
 	name = "orange cake"
-	desc = "A cake with added orange."
+	desc = "Торт с добавлением апельсина."
 	icon_state = "orangecake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/orange
 	slices_num = 5
@@ -119,7 +119,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/orange
 	name = "orange cake slice"
-	desc = "Just a slice of cake, it is enough for everyone."
+	desc = "Всего лишь кусочек торта, его хватит всем."
 	icon_state = "orangecake_slice"
 	filling_color = "#FFA500"
 	tastes = list("cake" = 5, "sweetness" = 2, "oranges" = 2)
@@ -127,7 +127,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/lime
 	name = "lime cake"
-	desc = "A cake with added lime."
+	desc = "Торт с добавлением лайма."
 	icon_state = "limecake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/lime
 	slices_num = 5
@@ -137,7 +137,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/lime
 	name = "lime cake slice"
-	desc = "Just a slice of cake, it is enough for everyone."
+	desc = "Всего лишь кусочек торта, его хватит всем."
 	icon_state = "limecake_slice"
 	filling_color = "#00FF00"
 	tastes = list("cake" = 5, "sweetness" = 2, "unbearable sourness" = 2)
@@ -145,7 +145,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/lemon
 	name = "lemon cake"
-	desc = "A cake with added lemon."
+	desc = "Торт с добавлением лимона."
 	icon_state = "lemoncake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/lemon
 	slices_num = 5
@@ -155,7 +155,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/lemon
 	name = "lemon cake slice"
-	desc = "Just a slice of cake, it is enough for everyone."
+	desc = "Всего лишь кусочек торта, его хватит всем."
 	icon_state = "lemoncake_slice"
 	filling_color = "#FFEE00"
 	tastes = list("cake" = 5, "sweetness" = 2, "sourness" = 2)
@@ -163,7 +163,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/chocolate
 	name = "chocolate cake"
-	desc = "A cake with added chocolate."
+	desc = "Торт с добавлением шоколада."
 	icon_state = "chocolatecake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/chocolate
 	slices_num = 5
@@ -173,7 +173,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/chocolate
 	name = "chocolate cake slice"
-	desc = "Just a slice of cake, it is enough for everyone."
+	desc = "Всего лишь кусочек торта, его хватит всем."
 	icon_state = "chocolatecake_slice"
 	filling_color = "#A0522D"
 	tastes = list("cake" = 5, "sweetness" = 1, "chocolate" = 4)
@@ -181,7 +181,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/birthday
 	name = "birthday cake"
-	desc = "Happy Birthday little clown..."
+	desc = "С днем рождения, маленький клоун..."
 	icon_state = "birthdaycake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/birthday
 	slices_num = 5
@@ -192,7 +192,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/birthday
 	name = "birthday cake slice"
-	desc = "A slice of your birthday."
+	desc = "Кусочек твоего дня рождения."
 	icon_state = "birthdaycakeslice"
 	filling_color = "#DC143C"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/sprinkles = 2, /datum/reagent/consumable/nutriment/vitamin = 1)
@@ -201,7 +201,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/apple
 	name = "apple cake"
-	desc = "A cake centred with Apple."
+	desc = "Торт с яблоком."
 	icon_state = "applecake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/apple
 	slices_num = 5
@@ -211,7 +211,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/apple
 	name = "apple cake slice"
-	desc = "A slice of heavenly cake."
+	desc = "Кусочек райского торта."
 	icon_state = "applecakeslice"
 	filling_color = "#FF4500"
 	tastes = list("cake" = 5, "sweetness" = 1, "apple" = 1)
@@ -232,7 +232,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/slimecake
 	name = "Slime cake"
-	desc = "A cake made of slimes. Probably not electrified."
+	desc = "Торт из слаймов. Наверное, не электрифицирован."
 	icon_state = "slimecake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/slimecake
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 3)
@@ -241,7 +241,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/slimecake
 	name = "slime cake slice"
-	desc = "A slice of slime cake."
+	desc = "Кусочек торта-слизи."
 	icon_state = "slimecake_slice"
 	filling_color = "#00FFFF"
 	tastes = list("cake" = 5, "sweetness" = 1, "slime" = 1)
@@ -249,7 +249,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/pumpkinspice
 	name = "pumpkin spice cake"
-	desc = "A hollow cake with real pumpkin."
+	desc = "Полый торт с настоящей тыквой."
 	icon_state = "pumpkinspicecake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/pumpkinspice
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/nutriment/vitamin = 5)
@@ -258,7 +258,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/pumpkinspice
 	name = "pumpkin spice cake slice"
-	desc = "A spicy slice of pumpkin goodness."
+	desc = "Пикантный кусочек тыквенного вкуса."
 	icon_state = "pumpkinspicecakeslice"
 	filling_color = "#FFD700"
 	tastes = list("cake" = 5, "sweetness" = 1, "pumpkin" = 1)
@@ -266,7 +266,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/bsvc // blackberry strawberries vanilla cake
 	name = "blackberry and strawberry vanilla cake"
-	desc = "A plain cake, filled with assortment of blackberries and strawberries!"
+	desc = "Простой торт, наполненный разнообразной ежевикой и клубникой!"
 	icon_state = "blackbarry_strawberries_cake_vanilla_cake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/bsvc
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 14, /datum/reagent/consumable/nutriment/vitamin = 4)
@@ -275,7 +275,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/bsvc
 	name = "blackberry and strawberry vanilla cake slice"
-	desc = "Just a slice of cake  filled with assortment of blackberries and strawberries!"
+	desc = "Просто кусочек торта, наполненный разнообразной ежевикой и клубникой!"
 	icon_state = "blackbarry_strawberries_cake_vanilla_slice"
 	filling_color = "#FFD700"
 	tastes = list("blackbarry" = 2, "strawberries" = 2, "vanilla" = 2, "sweetness" = 2,"cake" = 3)
@@ -283,7 +283,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/bscc // blackbarry strawberries chocolate cake
 	name = "blackberry and strawberry chocolate cake"
-	desc = "A plain cake, filled with assortment of blackberries and strawberries!"
+	desc = "Простой торт, наполненный разнообразной ежевикой и клубникой!"
 	icon_state = "blackbarry_strawberries_cake_coco_cake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/bscc
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 14, /datum/reagent/consumable/nutriment/vitamin = 4, /datum/reagent/consumable/coco = 5)
@@ -292,7 +292,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/bscc
 	name = "blackberry and strawberry chocolate cake slice"
-	desc = "Just a slice of cake  filled with assortment of blackberries and strawberries!"
+	desc = "Просто кусочек торта, наполненный разнообразной ежевикой и клубникой!"
 	icon_state = "blackbarry_strawberries_cake_coco_slice"
 	filling_color = "#FFD700"
 	tastes = list("blackberry" = 2, "strawberries" = 2, "chocolate" = 2, "sweetness" = 2,"cake" = 3)
@@ -300,7 +300,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/holy_cake
 	name = "angel food cake"
-	desc = "A cake made for angels and chaplains alike! Contains holy water."
+	desc = "Торт, приготовленный как для ангелов, так и для капелланов! Содержит святую воду."
 	icon_state = "holy_cake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/holy_cake_slice
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 3, /datum/reagent/water/holywater = 10)
@@ -309,7 +309,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/holy_cake_slice
 	name = "angel food cake slice"
-	desc = "A slice of heavenly cake."
+	desc = "Кусочек райского торта."
 	icon_state = "holy_cake_slice"
 	filling_color = "#00FFFF"
 	tastes = list("cake" = 5, "sweetness" = 1, "clouds" = 1)
@@ -317,7 +317,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/pound_cake
 	name = "pound cake"
-	desc = "A condensed cake made for filling people up quickly."
+	desc = "Сгущенный торт, созданный для быстрого насыщения людей."
 	icon_state = "pound_cake"
 	slices_num = 7 //Its meant to feed the party
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/pound_cake_slice
@@ -327,7 +327,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/pound_cake_slice
 	name = "pound cake slice"
-	desc = "A slice of condensed cake made for filling people up quickly."
+	desc = "Кусочек сгущенного торта, созданный для того, чтобы быстро насытить людей."
 	icon_state = "pound_cake_slice"
 	filling_color = "#00FFFF"
 	tastes = list("cake" = 5, "sweetness" = 5, "batter" = 1)
@@ -335,7 +335,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/hardware_cake
 	name = "hardware cake"
-	desc = "A cake that is made with electronic boards and leaks acid..."
+	desc = "Торт, сделанный из электронных досок, из которого просачивается кислота..."
 	icon_state = "hardware_cake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/hardware_cake_slice
 	bonus_reagents = list(/datum/reagent/toxin/acid = 15, /datum/reagent/oil = 15)
@@ -344,7 +344,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/hardware_cake_slice
 	name = "hardware cake slice"
-	desc = "A slice of electronic boards and some acid."
+	desc = "Кусочек электронной платы и немного кислоты."
 	icon_state = "hardware_cake_slice"
 	filling_color = "#00FFFF"
 	tastes = list("acid" = 1, "metal" = 1, "regret" = 10)
@@ -352,7 +352,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/vanilla_cake
 	name = "vanilla cake"
-	desc = "A vanilla frosted cake."
+	desc = "Ванильный торт с глазурью."
 	icon_state = "vanillacake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/vanilla_slice
 	bonus_reagents = list(/datum/reagent/consumable/sugar = 15, /datum/reagent/consumable/vanilla = 15)
@@ -361,7 +361,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/vanilla_slice
 	name = "vanilla cake slice"
-	desc = "A slice of vanilla frosted cake."
+	desc = "Кусочек ванильного торта."
 	icon_state = "vanillacake_slice"
 	filling_color = "#00FFFF"
 	tastes = list("cake" = 1, "sugar" = 1, "vanilla" = 10)
@@ -369,7 +369,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/clown_cake
 	name = "clown cake"
-	desc = "A funny cake with a clown face on it."
+	desc = "Забавный торт с лицом клоуна."
 	icon_state = "clowncake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/clown_slice
 	bonus_reagents = list(/datum/reagent/consumable/sugar = 15, /datum/reagent/consumable/laughter = 15)
@@ -378,7 +378,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/clown_slice
 	name = "clown cake slice"
-	desc = "A slice of bad jokes, and silly props."
+	desc = "Кусочек плохих шуток и глупого реквизита."
 	icon_state = "clowncake_slice"
 	filling_color = "#00FFFF"
 	tastes = list("cake" = 1, "sugar" = 1, "joy" = 10)
@@ -386,7 +386,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/peach_cake
 	name = "peach cake"
-	desc = "A peach filled cake."
+	desc = "Торт с персиковой начинкой."
 	icon_state = "peachcake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/peach_slice
 	bonus_reagents = list(/datum/reagent/consumable/sugar = 5, /datum/reagent/consumable/peachjuice = 15)
@@ -395,7 +395,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/peach_slice
 	name = "peach cake slice"
-	desc = "A slice of peach cake."
+	desc = "Кусочек персикового торта."
 	icon_state = "peachcake_slice"
 	filling_color = "#00FFFF"
 	tastes = list("cake" = 1, "sugar" = 1, "peachjuice" = 10)
@@ -403,7 +403,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/trumpet
 	name = "spaceman's cake"
-	desc = "A spaceman's trumpet frosted cake."
+	desc = "Матовый торт «Труба космонавта»."
 	icon_state = "trumpetcake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/trumpet
 	bonus_reagents = list(/datum/reagent/medicine/polypyr = 15, /datum/reagent/consumable/cream = 5, /datum/reagent/consumable/nutriment/vitamin = 5, /datum/reagent/consumable/berryjuice = 5)
@@ -413,7 +413,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/trumpet
 	name = "spaceman's cake"
-	desc = "A spaceman's trumpet frosted cake."
+	desc = "Матовый торт «Труба космонавта»."
 	icon_state = "trumpetcakeslice"
 	filling_color = "#7A3D80"
 	tastes = list("cake" = 4, "violets" = 2, "jam" = 2)

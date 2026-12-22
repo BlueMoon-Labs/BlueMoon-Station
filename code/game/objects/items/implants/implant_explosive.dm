@@ -1,6 +1,6 @@
 /obj/item/implant/explosive
 	name = "microbomb implant"
-	desc = "And boom goes the weasel."
+	desc = "И бум идет ласка."
 	icon_state = "explosive"
 	actions_types = list(/datum/action/item_action/explosive_implant)
 	// Explosive implant action is always available.
@@ -95,7 +95,7 @@
 
 /obj/item/implant/explosive/macro
 	name = "macrobomb implant"
-	desc = "And boom goes the weasel. And everything else nearby."
+	desc = "И бум идет ласка. И все остальное рядом."
 	icon_state = "explosive"
 	weak = 16
 	medium = 8
@@ -116,5 +116,5 @@
 
 /obj/item/implantcase/explosive
 	name = "implant case - 'Explosive'"
-	desc = "A glass case containing an explosive implant."
+	desc = "Стеклянный ящик со взрывным имплантатом."
 	imp_type = /obj/item/implant/explosive

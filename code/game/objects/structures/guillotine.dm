@@ -14,7 +14,7 @@
 
 /obj/structure/guillotine
 	name = "guillotine"
-	desc = "A large structure used to remove the heads of traitors and treasonists."
+	desc = "Большое сооружение, используемое для снятия голов предателей и предателей."
 	icon = 'icons/obj/guillotine.dmi'
 	icon_state = "guillotine_raised"
 	can_buckle = TRUE

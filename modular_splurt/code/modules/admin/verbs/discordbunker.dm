@@ -16,7 +16,7 @@
 /client/proc/adddiscordbypass(ckeytobypass as text) // In case someone's too lazy to verify on discord
 	set category = "Special Verbs"
 	set name = "Add Discord Bypass"
-	set desc = "Allows a given ckey to connect through the discord bunker for the round even if they haven't verified yet."
+	set desc = "Позволяет данному ключу подключаться через бункер раздора в течение раунда, даже если он еще не прошел проверку."
 	if(!SSdbcore.IsConnected())
 		to_chat(usr, "<span class='adminnotice'>The Database is not connected!</span>")
 		return
@@ -36,7 +36,7 @@
 /client/proc/revokediscordbypass(ckeytobypass as text) // In case the person you let bypass turned out to be a griefer
 	set category = "Special Verbs"
 	set name = "Revoke Discord Bypass"
-	set desc = "Revoke's a ckey's permission to bypass the discord bunker for a given round."
+	set desc = "Отозвать разрешение ckey на обход бункера раздора в данном раунде."
 	if(!SSdbcore.IsConnected())
 		to_chat(usr, "<span class='adminnotice'>The Database is not connected!</span>")
 		return

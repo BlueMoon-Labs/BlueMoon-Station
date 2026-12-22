@@ -76,7 +76,7 @@
 
 /obj/effect/proc_holder/spell/targeted/touch/disintegrate
 	name = "Disintegrate"
-	desc = "This spell charges your hand with vile energy that can be used to violently explode victims."
+	desc = "Это заклинание заряжает вашу руку отвратительной энергией, которую можно использовать для жестокого взрыва жертв."
 	hand_path = /obj/item/melee/touch_attack/disintegrate
 
 	school = "evocation"
@@ -87,8 +87,8 @@
 
 /obj/effect/proc_holder/spell/targeted/touch/alive_bones
 	name = "Alive bones"
-	desc = "This spell charges your hand with necromancy energy, which rips the skeleton out of the victim's body and revives it. \
-			The victim is left without limbs and bones. Spell stops the decomposition of corpses."
+	desc = "Это заклинание заряжает вашу руку некромантской энергией, которая вырывает скелет из тела жертвы и оживляет ее. \
+			Жертва осталась без конечностей и костей. Заклинание останавливает разложение трупов."
 	hand_path = /obj/item/melee/touch_attack/alive_bones
 
 	school = "necromancy"
@@ -99,7 +99,7 @@
 
 /obj/effect/proc_holder/spell/targeted/touch/flesh_to_stone
 	name = "Flesh to Stone"
-	desc = "This spell charges your hand with the power to turn victims into inert statues for a long period of time."
+	desc = "Это заклинание заряжает вашу руку силой превращать жертв в инертные статуи на длительный период времени."
 	hand_path = /obj/item/melee/touch_attack/fleshtostone
 
 	school = "transmutation"
@@ -111,7 +111,7 @@
 
 /obj/effect/proc_holder/spell/targeted/touch/nuclear_fist
 	name = "Nuclear Fist"
-	desc = "This spell channels raw manliness, allowing you punch your enemies across the galaxy, causing them to detonate violently if hitting any other living being midflight. Does not work while laying down."
+	desc = "Это заклинание передает грубую мужественность, позволяя вам бить своих врагов по всей галактике, заставляя их сильно взорваться, если они заденут любое другое живое существо в полете. Не работает в положении лежа."
 	hand_path = /obj/item/melee/touch_attack/nuclearfist
 
 	school = "evocation"

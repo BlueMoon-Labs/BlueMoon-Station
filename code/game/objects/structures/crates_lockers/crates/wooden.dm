@@ -1,13 +1,13 @@
 /obj/structure/closet/crate/wooden
 	name = "wooden crate"
-	desc = "Works just as well as a metal one."
+	desc = "Работает так же хорошо, как и металлический."
 	material_drop = /obj/item/stack/sheet/mineral/wood
 	material_drop_amount = 6
 	icon_state = "wooden"
 
 /obj/structure/closet/crate/wooden/toy
 	name = "toy box"
-	desc = "It has the words \"Clown + Mime\" written underneath of it with marker."
+	desc = "Под ним маркером написаны слова \"Clown + Mime\"."
 
 /obj/structure/closet/crate/wooden/toy/PopulateContents()
 	. = ..()

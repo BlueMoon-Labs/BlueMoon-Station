@@ -323,7 +323,7 @@ CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/under/chameleon)
 	name = "black jumpsuit"
 	icon_state = "black"
 	item_state = "bl_suit"
-	desc = "It's a plain jumpsuit. It has a small dial on the wrist."
+	desc = "Это обычный комбинезон. На запястье имеется небольшой циферблат."
 	sensor_mode = SENSOR_OFF //Hey who's this guy on the Syndicate Shuttle??
 	sensor_flags = NONE
 	resistance_flags = NONE
@@ -334,7 +334,7 @@ CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/under/chameleon)
 
 /obj/item/clothing/under/chameleon/ratvar
 	name = "ratvarian engineer's jumpsuit"
-	desc = "A tough jumpsuit woven from alloy threads. It can take on the appearance of other jumpsuits."
+	desc = "Прочный комбинезон, сплетенный из легированных нитей. Он может принимать вид других комбинезонов."
 	icon_state = "engine"
 	item_state = "engi_suit"
 
@@ -358,7 +358,7 @@ CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/under/chameleon)
 
 CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/suit/chameleon)
 	name = "armor"
-	desc = "A slim armored vest that protects against most types of damage."
+	desc = "Тонкий бронежилет, защищающий от большинства видов повреждений."
 	icon_state = "armor"
 	item_state = "armor"
 	blood_overlay_type = "armor"
@@ -388,7 +388,7 @@ CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/suit/chameleon)
 
 CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/glasses/chameleon)
 	name = "Optical Meson Scanner"
-	desc = "Used by engineering and mining staff to see basic structural and terrain layouts through walls, regardless of lighting condition."
+	desc = "Используется инженерами и горнодобывающими специалистами для просмотра основных структурных планов и рельефа местности через стены, независимо от условий освещения."
 	icon_state = "meson"
 	item_state = "meson"
 	resistance_flags = NONE
@@ -415,7 +415,7 @@ CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/glasses/chameleon)
 	chameleon_action.emp_randomise(INFINITY)
 
 CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/gloves/chameleon)
-	desc = "These gloves will protect the wearer from electric shock."
+	desc = "Эти перчатки защитят пользователя от поражения электрическим током."
 	name = "insulated gloves"
 	icon_state = "yellow"
 	item_state = "ygloves"
@@ -448,7 +448,7 @@ CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/gloves/chameleon/insulated)
 
 CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/head/chameleon)
 	name = "grey cap"
-	desc = "It's a baseball hat in a tasteful grey colour."
+	desc = "Это бейсболка стильного серого цвета."
 	icon_state = "greysoft"
 
 	resistance_flags = NONE
@@ -491,7 +491,7 @@ CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/head/chameleon)
 
 CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/mask/chameleon)
 	name = "gas mask"
-	desc = "A face-covering mask that can be connected to an air supply. While good for concealing your identity, it isn't good for blocking gas flow." //More accurate
+	desc = "Маска, закрывающая лицо, которую можно подключить к источнику воздуха. Хотя он хорош для сокрытия вашей личности, он не годится для блокирования потока газа." //More accurate
 	icon_state = "gas_alt"
 	item_state = "gas_alt"
 	resistance_flags = NONE
@@ -549,7 +549,7 @@ CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/mask/chameleon)
 CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/shoes/chameleon)
 	name = "black shoes"
 	icon_state = "black"
-	desc = "A pair of black shoes."
+	desc = "Пара черных туфель."
 	permeability_coefficient = 0.05
 	resistance_flags = NONE
 	armor_type = /datum/armor/chameleon
@@ -574,7 +574,7 @@ CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/shoes/chameleon)
 CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/shoes/chameleon/noslip)
 	name = "black shoes"
 	icon_state = "black"
-	desc = "A pair of black shoes."
+	desc = "Пара черных туфель."
 	clothing_flags = NOSLIP
 
 /obj/item/clothing/shoes/chameleon/noslip/broken/Initialize(mapload)
@@ -604,7 +604,7 @@ CHAMELEON_CLOTHING_DEFINE(/obj/item/storage/backpack/chameleon)
 
 CHAMELEON_CLOTHING_DEFINE(/obj/item/storage/belt/chameleon)
 	name = "toolbelt"
-	desc = "Holds tools."
+	desc = "Держит инструменты."
 	var/datum/action/item_action/chameleon/change/chameleon_action
 
 /obj/item/storage/belt/chameleon/Initialize(mapload)
@@ -680,7 +680,7 @@ CHAMELEON_CLOTHING_DEFINE(/obj/item/stamp/chameleon)
 CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/neck/cloak/chameleon)
 	name = "black tie"
 	can_conceal = FALSE // Enabled when its selected disguise is a cloak.
-	desc = "A neosilk clip-on tie."
+	desc = "Галстук-застежка из неошелка."
 	icon = 'icons/obj/clothing/neck.dmi'
 	icon_state = "blacktie"
 	resistance_flags = NONE

@@ -17,7 +17,7 @@ GLOBAL_LIST_INIT(marker_beacon_colors, list(
 /obj/item/stack/marker_beacon
 	name = "marker beacon"
 	singular_name = "marker beacon"
-	desc = "Prism-brand path illumination devices. Used by miners to mark paths and warn of danger."
+	desc = "Устройства освещения дорожек марки «Призма». Используется шахтерами для обозначения путей и предупреждения об опасности."
 	icon = 'icons/obj/lighting.dmi'
 	icon_state = "marker"
 	merge_type = /obj/item/stack/marker_beacon
@@ -76,7 +76,7 @@ GLOBAL_LIST_INIT(marker_beacon_colors, list(
 /obj/structure/marker_beacon
 	armor_type = /datum/armor/marker_beacon
 	name = "marker beacon"
-	desc = "A Prism-brand path illumination device. It is anchored in place and glowing steadily."
+	desc = "Устройство освещения пути марки Prism. Он закреплен на месте и постоянно светится."
 	icon = 'icons/obj/lighting.dmi'
 	icon_state = "marker"
 	layer = BELOW_OPEN_DOOR_LAYER

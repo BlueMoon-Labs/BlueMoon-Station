@@ -413,7 +413,7 @@
 // Summonable contract storage for devils - keeps contracts organized and out of the backpack
 /obj/item/storage/box/contract_infernal
 	name = "infernal contract holder"
-	desc = "A hellish vessel that can only hold infernal contracts. Summoned from the void by devils to keep their paperwork tidy."
+	desc = "Адский сосуд, способный содержать только адские контракты. Вызваны из пустоты дьяволами, чтобы поддерживать порядок в своих документах."
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "cultpack"
 	illustration = null

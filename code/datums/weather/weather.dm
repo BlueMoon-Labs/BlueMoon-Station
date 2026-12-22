@@ -11,7 +11,7 @@
 	/// name of weather
 	var/name = "space wind"
 	/// description of weather
-	var/desc = "Heavy gusts of wind blanket the area, periodically knocking down anyone caught in the open."
+	var/desc = "Сильные порывы ветра окутывают территорию, периодически сбивая с ног всех, кто оказался на открытом месте."
 
 	/// The message displayed in chat to foreshadow the weather's beginning
 	var/telegraph_message = "<span class='warning'>The wind begins to pick up.</span>"

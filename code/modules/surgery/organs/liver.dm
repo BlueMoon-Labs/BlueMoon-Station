@@ -10,7 +10,7 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	zone = BODY_ZONE_CHEST
 	slot = ORGAN_SLOT_LIVER
-	desc = "Pairing suggestion: chianti and fava beans."
+	desc = "Рекомендуемое сочетание: кьянти и фасоль."
 
 	maxHealth = STANDARD_ORGAN_THRESHOLD
 	healing_factor = STANDARD_ORGAN_HEALING
@@ -86,18 +86,18 @@
 /obj/item/organ/liver/slime
 	name = "viscoplasm" //this is the name that Fermis came up with when working on that organ PR that never got finished - if Fermis ever updates this, this probably will have a lot more functionality.
 	icon_state = "liver-s"
-	desc = "An organelle resembling a liver for slimepeople."
+	desc = "Органелла, напоминающая печень у слизняков."
 
 /obj/item/organ/liver/fly
 	name = "insectoid liver"
 	icon_state = "liver-x" //xenomorph liver? It's just a black liver so it fits.
-	desc = "A mutant liver designed to handle the unique diet of a flyperson."
+	desc = "Мутантная печень, созданная для того, чтобы адаптироваться к уникальной диете летающего человека."
 	alcohol_tolerance = 0.007 //flies eat vomit, so a lower alcohol tolerance is perfect!
 
 /obj/item/organ/liver/plasmaman
 	name = "reagent processing crystal"
 	icon_state = "liver-p"
-	desc = "A large crystal that is somehow capable of metabolizing chemicals, these are found in plasmamen."
+	desc = "Большой кристалл, каким-то образом способный метаболизировать химические вещества. Он содержится в плазмаменах."
 
 /obj/item/organ/liver/ipc
 	name = "reagent processing liver"
@@ -121,7 +121,7 @@
 /obj/item/organ/liver/cybernetic
 	name = "basic cybernetic liver"
 	icon_state = "liver-c"
-	desc = "A very basic device designed to mimic the functions of a human liver. Handles toxins slightly worse than an organic liver."
+	desc = "Очень простое устройство, имитирующее функции печени человека. С токсинами справляется немного хуже, чем органическая печень."
 	organ_flags = ORGAN_SYNTHETIC
 	toxTolerance = 0.3 * LIVER_DEFAULT_TOX_TOLERANCE //little less than 1u of toxin purging
 	toxLethality = 1.1 * LIVER_DEFAULT_TOX_LETHALITY
@@ -132,7 +132,7 @@
 /obj/item/organ/liver/cybernetic/tier2
 	name = "cybernetic liver"
 	icon_state = "liver-c-u"
-	desc = "An electronic device designed to mimic the functions of a human liver. Handles toxins slightly better than an organic liver."
+	desc = "Электронное устройство, имитирующее функции печени человека. Справляется с токсинами немного лучше, чем органическая печень."
 	maxHealth = 1.5 * STANDARD_ORGAN_THRESHOLD
 	toxTolerance = 2 * LIVER_DEFAULT_TOX_TOLERANCE //6 units of toxin purging
 	toxLethality = 0.8 * LIVER_DEFAULT_TOX_LETHALITY //20% less damage than a normal liver
@@ -141,7 +141,7 @@
 /obj/item/organ/liver/cybernetic/tier3
 	name = "upgraded cybernetic liver"
 	icon_state = "liver-c-u2"
-	desc = "An upgraded version of the cybernetic liver, designed to improve further upon organic livers. It is resistant to alcohol poisoning and is very robust at filtering toxins."
+	desc = "Модернизированная версия кибернетической печени, предназначенная для дальнейшего улучшения органической печени. Он устойчив к отравлению алкоголем и очень хорошо фильтрует токсины."
 	alcohol_tolerance = 0.001
 	maxHealth = 2 * STANDARD_ORGAN_THRESHOLD
 	toxTolerance = 5 * LIVER_DEFAULT_TOX_TOLERANCE //15 units of toxin purging

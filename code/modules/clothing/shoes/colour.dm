@@ -5,7 +5,7 @@
 /obj/item/clothing/shoes/sneakers/black
 	name = "black shoes"
 	icon_state = "black"
-	desc = "A pair of black shoes."
+	desc = "Пара черных туфель."
 
 	cold_protection = FEET
 	min_cold_protection_temperature = SHOES_MIN_TEMP_PROTECT
@@ -14,7 +14,7 @@
 
 /obj/item/clothing/shoes/sneakers/brown
 	name = "brown shoes"
-	desc = "A pair of brown shoes."
+	desc = "Пара коричневых туфель."
 	icon_state = "brown"
 
 /obj/item/clothing/shoes/sneakers/blue
@@ -39,7 +39,7 @@
 
 /obj/item/clothing/shoes/sneakers/red
 	name = "red shoes"
-	desc = "Stylish red shoes."
+	desc = "Стильные красные туфли."
 	icon_state = "red"
 
 /obj/item/clothing/shoes/sneakers/crimson
@@ -53,12 +53,12 @@
 
 /obj/item/clothing/shoes/sneakers/rainbow
 	name = "rainbow shoes"
-	desc = "Very gay shoes."
+	desc = "Очень веселые туфли."
 	icon_state = "rain_bow"
 
 /obj/item/clothing/shoes/sneakers/poly/polychromic
 	name = "polychromic shoes"
-	desc = "Every color."
+	desc = "Каждый цвет."
 	icon_state = "poly"
 	item_state = "poly"
 	var/list/poly_colors = list("#FFFFFF", "#1D1D1D")

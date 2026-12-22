@@ -6,7 +6,7 @@
 
 /obj/item/clothing/head/helmet/space/deprivation_helmet
 	name = "deprivation helmet"
-	desc = "Completely cuts off the wearer from the outside world."
+	desc = "Полностью изолирует владельца от внешнего мира."
 	icon_state = "dephelmet"
 	item_state = "dephelmet"
 	armor_type = /datum/armor/deprivation_helmet
@@ -30,15 +30,15 @@
 //Declare action types
 /datum/action/item_action/toggle_vision
     name = "Vision switch"
-    desc = "Makes it impossible to see anything"
+    desc = "Делает невозможным что-либо увидеть"
 
 /datum/action/item_action/toggle_hearing
     name = "Hearing switch"
-    desc = "Makes it impossible to hear anything"
+    desc = "Делает невозможным что-либо услышать"
 
 /datum/action/item_action/toggle_speech
     name = "Speech switch"
-    desc = "Makes it impossible to say anything"
+    desc = "Делает невозможным что-либо сказать"
 
 //Vision switcher
 /datum/action/item_action/toggle_vision/Trigger()

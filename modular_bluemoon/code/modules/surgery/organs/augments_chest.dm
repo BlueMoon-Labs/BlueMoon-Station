@@ -29,7 +29,7 @@
 //Custom Content. New N-pump, and 3 'rehealer' augments
 /obj/item/organ/cyberimp/chest/nutrimentextreme
 	name = "Nutriment pump implant EXTREME"
-	desc = "This implant will synthesize and pump into your bloodstream a small amount of nutriment when you are hungry. This version of the pump also provides a proper water supply."
+	desc = "Этот имплант будет синтезировать и перекачивать в ваш кровоток небольшое количество питательных веществ, когда вы голодны. Эта версия насоса также обеспечивает правильную подачу воды."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "pumpextreme"
 	slot = ORGAN_SLOT_STOMACH_AID
@@ -59,7 +59,7 @@
 
 /obj/item/organ/cyberimp/chest/healer
 	name = "Broken Healer implant"
-	desc = "Implant is broken and useless."
+	desc = "Имплантат сломан и бесполезен."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "healerbrute"
 	slot = ORGAN_SLOT_HEART_AID
@@ -97,7 +97,7 @@
 
 /obj/item/organ/cyberimp/chest/healer/bruteburn
 	name = "Healer-BB implant"
-	desc = "This implant will slowly mend localized damage that it can find. This version mends only brute and fire injures!"
+	desc = "Этот имплантат будет медленно устранять локализованные повреждения, которые он сможет обнаружить. Эта версия лечит только грубые и огненные раны!"
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "healerbrute"
 	brute_heal = HEALER_IMPLANT_HEAL_AMOUNT
@@ -105,7 +105,7 @@
 
 /obj/item/organ/cyberimp/chest/healer/toxoxy
 	name = "Healer-TO implant"
-	desc = "This implant will slowly mend localized damage that it can find. This version filters out toxins, as well as considers any lack of oxygen in the bloodstream!"
+	desc = "Этот имплантат будет медленно устранять локализованные повреждения, которые он сможет обнаружить. Эта версия отфильтровывает токсины, а также учитывает недостаток кислорода в крови!"
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "healertox"
 	slot = ORGAN_SLOT_HEART_AID
@@ -115,7 +115,7 @@
 //Ultimate version of healer
 /obj/item/organ/cyberimp/chest/healer/revitilzer
 	name = "Revitalizing Cortex"
-	desc = "This attachable to the torso cortex optimizes the body's processes in order to preserve the body. Provides overall basic mending."
+	desc = "Этот прикрепляемый к коре туловища оптимизирует процессы организма, чтобы сохранить тело. Обеспечивает общий базовый ремонт."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "revitilizer"
 	slot = ORGAN_SLOT_HEART_AID

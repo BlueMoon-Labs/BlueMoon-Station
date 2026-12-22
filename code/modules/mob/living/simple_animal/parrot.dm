@@ -45,7 +45,7 @@
 
 /mob/living/simple_animal/parrot
 	name = "parrot"
-	desc = "The parrot squaks, \"It's a Parrot! BAWWK!\"" //'
+	desc = "Попугай пищит: \"Это попугай! БАВВК!\"" //'
 	icon = 'icons/mob/animal.dmi'
 	icon_state = "parrot_fly"
 	icon_living = "parrot_fly"
@@ -799,7 +799,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 /mob/living/simple_animal/parrot/proc/steal_from_ground()
 	set name = "Steal from ground"
 	set category = "Parrot"
-	set desc = "Grabs a nearby item."
+	set desc = "Хватает ближайший предмет."
 
 	if(stat)
 		return -1
@@ -827,7 +827,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 /mob/living/simple_animal/parrot/proc/steal_from_mob(mob/living/carbon/target = null)
 	set name = "Steal from mob"
 	set category = "Parrot"
-	set desc = "Steals an item right out of a person's hand!"
+	set desc = "Крадет предмет прямо из рук человека!"
 
 	if(stat)
 		return -1
@@ -859,7 +859,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 /mob/living/simple_animal/parrot/verb/drop_held_item_player()
 	set name = "Drop held item"
 	set category = "Parrot"
-	set desc = "Drop the item you're holding."
+	set desc = "Брось предмет, который ты держишь."
 
 	if(stat)
 		return
@@ -871,7 +871,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 /mob/living/simple_animal/parrot/proc/drop_held_item(drop_gently = 1)
 	set name = "Drop held item"
 	set category = "Parrot"
-	set desc = "Drop the item you're holding."
+	set desc = "Брось предмет, который ты держишь."
 
 	if(stat)
 		return -1
@@ -911,7 +911,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 /mob/living/simple_animal/parrot/proc/perch_player()
 	set name = "Sit"
 	set category = "Parrot"
-	set desc = "Sit on a nice comfy perch."
+	set desc = "Сядьте на красивую и удобную жердочку."
 
 	if(stat || !client)
 		return
@@ -989,7 +989,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 /mob/living/simple_animal/parrot/proc/toggle_mode()
 	set name = "Toggle mode"
 	set category = "Parrot"
-	set desc = "Time to bear those claws!"
+	set desc = "Пора вынести эти когти!"
 
 	if(stat || !client)
 		return
@@ -1008,7 +1008,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
  */
 /mob/living/simple_animal/parrot/Polly
 	name = "Polly"
-	desc = "Polly the Parrot. An expert on quantum cracker theory."
+	desc = "Попугай Полли. Эксперт по теории квантового взлома."
 	gold_core_spawnable = NO_SPAWN
 	speak_chance = 20
 	spawns_with_headset = TRUE
@@ -1383,7 +1383,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 
 /mob/living/simple_animal/parrot/Polly/ghost
 	name = "The Ghost of Polly"
-	desc = "Doomed to squawk the Earth."
+	desc = "Обречен пронзать Землю."
 	color = "#FFFFFF"
 	alpha = 77
 	speak_chance = 20
@@ -1433,7 +1433,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 
 /mob/living/simple_animal/parrot/clock_hawk
 	name = "clock hawk"
-	desc = "Cbyl jnaan penpxre! Fdhnnnjx!"
+	desc = "Cbyl jnaan penpxre! Фднннкс!"
 	icon_state = "clock_hawk_fly"
 	icon_living = "clock_hawk_fly"
 	icon_sit = "clock_hawk_sit"

@@ -91,28 +91,28 @@
 /obj/item/pod_parts/pod_frame/fore_port
 	name = "fore port pod frame"
 	icon_state = "pod_fp"
-	desc = "A space pod frame component. This is the fore port component."
+	desc = "Компонент каркаса космической капсулы. Это компонент переднего порта."
 	link_to = /obj/item/pod_parts/pod_frame/fore_starboard
 	link_angle = 90
 
 /obj/item/pod_parts/pod_frame/fore_starboard
 	name = "fore starboard pod frame"
 	icon_state = "pod_fs"
-	desc = "A space pod frame component. This is the fore starboard component."
+	desc = "Компонент каркаса космической капсулы. Это носовая часть правого борта."
 	link_to = /obj/item/pod_parts/pod_frame/aft_starboard
 	link_angle = 180
 
 /obj/item/pod_parts/pod_frame/aft_port
 	name = "aft port pod frame"
 	icon_state = "pod_ap"
-	desc = "A space pod frame component. This is the aft port component."
+	desc = "Компонент каркаса космической капсулы. Это кормовой компонент порта."
 	link_to = /obj/item/pod_parts/pod_frame/fore_port
 	link_angle = 0
 
 /obj/item/pod_parts/pod_frame/aft_starboard
 	name = "aft starboard pod frame"
 	icon_state = "pod_as"
-	desc = "A space pod frame component. This is the aft starboard component."
+	desc = "Компонент каркаса космической капсулы. Это кормовая часть правого борта."
 	link_to = /obj/item/pod_parts/pod_frame/aft_port
 	link_angle = 270
 
@@ -128,7 +128,7 @@
 /obj/item/pod_parts/armor/syndicate
 	name = "syndicate pod armor"
 	icon_state = "pod_armor_synd"
-	desc = "Tough-looking spacepod armor, with a bold \"FUCK NT\" stenciled directly into it."
+	desc = "Прочная на вид броня космической капсулы, прямо на которой нанесена жирная надпись \"FUCK NT\"."
 	pod_icon_state = "pod_synd"
 	pod_desc = "A menacing military space pod with \"FUCK NT\" stenciled onto the side"
 	pod_integrity = 400
@@ -167,7 +167,7 @@
 /obj/item/pod_parts/armor/security/red
 	name = "security pod armor"
 	icon_state = "pod_armor_synd"
-	desc = "Tough military-grade pod armor, meant for use by the NanoTrasen military and it's sub-divisons for space combat."
+	desc = "Прочная капсульная броня военного уровня, предназначенная для использования военными НаноТрейзен и их подразделениями для боевых действий в космосе."
 	pod_icon_state = "pod_synd"
 	pod_desc = "An armed security spacepod with reinforced armor plating brandishing the Nanotrasen Military insignia"
 	pod_integrity = 350

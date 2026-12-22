@@ -2,7 +2,7 @@
 
 /obj/item/slime_extract
 	name = "slime extract"
-	desc = "Goo extracted from a slime. Legends claim these to have \"magical powers\"."
+	desc = "Гу, извлеченная из слизи. Легенды утверждают, что они обладают магическими способностями \"\"."
 	icon = 'icons/mob/slimes.dmi'
 	icon_state = "grey slime extract"
 	force = 0
@@ -618,7 +618,7 @@
 
 /obj/item/slimepotion
 	name = "slime potion"
-	desc = "A hard yet gelatinous capsule excreted by a slime, containing mysterious substances."
+	desc = "Твердая, но желатиновая капсула, выделяемая слизью, содержащая загадочные вещества."
 	w_class = WEIGHT_CLASS_TINY
 
 /obj/item/slimepotion/afterattack(obj/item/reagent_containers/target, mob/user , proximity)
@@ -629,7 +629,7 @@
 
 /obj/item/slimepotion/slime/docility
 	name = "docility potion"
-	desc = "A potent chemical mix that nullifies a slime's hunger, causing it to become docile and tame."
+	desc = "Мощная химическая смесь, которая сводит на нет голод слайма, делая его послушным и ручным."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potsilver"
 
@@ -661,7 +661,7 @@
 
 /obj/item/slimepotion/slime/sentience
 	name = "Intelligence Potion"
-	desc = "A miraculous chemical mix that grants human like intelligence to living beings."
+	desc = "Чудесная химическая смесь, наделяющая живые существа интеллектом, подобным человеческому."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potpink"
 	var/list/not_interested = list()
@@ -710,7 +710,7 @@
 
 /obj/item/slimepotion/slime/sentience/nuclear
 	name = "syndicate intelligence potion"
-	desc = "A miraculous chemical mix that grants human like intelligence to living beings. It has been modified with Syndicate technology to also grant an internal radio implant to the target and authenticate with identification systems."
+	desc = "Чудесная химическая смесь, наделяющая живые существа интеллектом, подобным человеческому. Он был модифицирован с помощью технологии Syndicate, позволяющей также предоставить цели внутренний радиоимплант и аутентифицироваться с помощью систем идентификации."
 
 /obj/item/slimepotion/slime/sentience/nuclear/after_success(mob/living/user, mob/living/simple_animal/SM)
 	if(SM.can_be_implanted())
@@ -722,7 +722,7 @@
 
 /obj/item/slimepotion/transference
 	name = "consciousness transference potion"
-	desc = "A strange slime-based chemical that, when used, allows the user to transfer their consciousness to a lesser being."
+	desc = "Странное химическое вещество на основе слизи, которое при использовании позволяет пользователю передавать свое сознание меньшему существу."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potorange"
 	var/prompted = 0
@@ -772,7 +772,7 @@
 
 /obj/item/slimepotion/slime/steroid
 	name = "slime steroid"
-	desc = "A potent chemical mix that will cause a baby slime to generate more extract."
+	desc = "Мощная химическая смесь, которая заставит детскую слизь производить больше экстракта."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potred"
 
@@ -796,13 +796,13 @@
 
 /obj/item/slimepotion/enhancer
 	name = "extract enhancer"
-	desc = "A potent chemical mix that will give a slime extract an additional use."
+	desc = "Мощная химическая смесь, которая даст экстракту слизи дополнительное применение."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potpurple"
 
 /obj/item/slimepotion/slime/stabilizer
 	name = "slime stabilizer"
-	desc = "A potent chemical mix that will reduce the chance of a slime mutating."
+	desc = "Мощная химическая смесь, которая уменьшит вероятность мутации слизи."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potcyan"
 
@@ -823,7 +823,7 @@
 
 /obj/item/slimepotion/slime/mutator
 	name = "slime mutator"
-	desc = "A potent chemical mix that will increase the chance of a slime mutating."
+	desc = "Мощная химическая смесь, повышающая вероятность мутации слизи."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potgreen"
 
@@ -881,7 +881,7 @@
 
 /obj/item/slimepotion/fireproof
 	name = "slime chill potion"
-	desc = "A potent chemical mix that will fireproof any article of clothing. Has three uses."
+	desc = "Мощная химическая смесь, которая обеспечит огнестойкость любого предмета одежды. Имеет три применения."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potyellow"
 	var/uses = 3
@@ -908,7 +908,7 @@
 
 /obj/item/slimepotion/genderchange
 	name = "gender change potion"
-	desc = "An interesting chemical mix that changes the biological gender of what its applied to. Cannot be used on things that lack gender entirely."
+	desc = "Интересная химическая смесь, меняющая биологический пол того, к чему ее применили. Невозможно использовать для вещей, у которых полностью отсутствует пол."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potrainbow"
 
@@ -928,7 +928,7 @@
 
 /obj/item/slimepotion/slime/renaming
 	name = "renaming potion"
-	desc = "A potion that allows a self-aware being to change what name it subconciously presents to the world."
+	desc = "Зелье, которое позволяет самосознающему существу изменить то имя, которое оно подсознательно представляет миру."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potbrown"
 
@@ -962,7 +962,7 @@
 
 /obj/item/slimepotion/slime/slimeradio
 	name = "bluespace radio potion"
-	desc = "A strange chemical that grants those who ingest it the ability to broadcast and receive subscape radio waves."
+	desc = "Странное химическое вещество, которое дает тем, кто его глотает, возможность транслировать и принимать подземные радиоволны."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potbluespace"
 
@@ -986,7 +986,7 @@
 /obj/item/stack/tile/bluespace
 	name = "bluespace floor tile"
 	singular_name = "floor tile"
-	desc = "Through a series of micro-teleports these tiles let people move at incredible speeds."
+	desc = "Благодаря серии микротелепортов эти плитки позволяют людям двигаться с невероятной скоростью."
 	icon_state = "tile-bluespace"
 	w_class = WEIGHT_CLASS_NORMAL
 	force = 6
@@ -1002,7 +1002,7 @@
 /obj/item/stack/tile/sepia
 	name = "sepia floor tile"
 	singular_name = "floor tile"
-	desc = "Time seems to flow very slowly around these tiles."
+	desc = "Кажется, что время вокруг этих плиток течет очень медленно."
 	icon_state = "tile-sepia"
 	w_class = WEIGHT_CLASS_NORMAL
 	force = 6
@@ -1018,7 +1018,7 @@
 
 /obj/item/areaeditor/blueprints/slime
 	name = "cerulean prints"
-	desc = "A one use yet of blueprints made of jelly like organic material. Extends the reach of the management console."
+	desc = "Одноразовые чертежи, сделанные из желеобразного органического материала. Расширяет возможности консоли управления."
 	color = "#2956B2"
 
 /obj/item/areaeditor/blueprints/slime/edit_area()

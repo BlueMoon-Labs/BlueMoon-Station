@@ -26,7 +26,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/bread/plain
 	name = "bread"
-	desc = "Some plain old earthen bread."
+	desc = "Немного простого земляного хлеба."
 	icon_state = "bread"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 7)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 10)
@@ -37,14 +37,14 @@
 
 /obj/item/reagent_containers/food/snacks/breadslice/plain
 	name = "bread slice"
-	desc = "A slice of home."
+	desc = "Кусочек дома."
 	icon_state = "breadslice"
 	customfoodfilling = 1
 	foodtype = GRAIN
 
 /obj/item/reagent_containers/food/snacks/store/bread/meat
 	name = "meatbread loaf"
-	desc = "The culinary base of every self-respecting eloquen/tg/entleman."
+	desc = "Кулинарная база каждого уважающего себя красноречия/тг/энтльмена."
 	icon_state = "meatbread"
 	slice_path = /obj/item/reagent_containers/food/snacks/breadslice/meat
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/nutriment/vitamin = 10)
@@ -54,13 +54,13 @@
 
 /obj/item/reagent_containers/food/snacks/breadslice/meat
 	name = "meatbread slice"
-	desc = "A slice of delicious meatbread."
+	desc = "Кусочек вкусного мясного хлеба."
 	icon_state = "meatbreadslice"
 	foodtype = GRAIN | MEAT
 
 /obj/item/reagent_containers/food/snacks/store/bread/xenomeat
 	name = "xenomeatbread loaf"
-	desc = "The culinary base of every self-respecting eloquen/tg/entleman. Extra Heretical."
+	desc = "Кулинарная база каждого уважающего себя красноречия/тг/энтльмена. Экстра-еретик."
 	icon_state = "xenomeatbread"
 	slice_path = /obj/item/reagent_containers/food/snacks/breadslice/xenomeat
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/nutriment/vitamin = 10)
@@ -70,7 +70,7 @@
 
 /obj/item/reagent_containers/food/snacks/breadslice/xenomeat
 	name = "xenomeatbread slice"
-	desc = "A slice of delicious meatbread. Extra Heretical."
+	desc = "Кусочек вкусного мясного хлеба. Экстра-еретик."
 	icon_state = "xenobreadslice"
 	filling_color = "#32CD32"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/consumable/nutriment/vitamin = 1)
@@ -78,7 +78,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/bread/spidermeat
 	name = "spider meat loaf"
-	desc = "Reassuringly green meatloaf made from spider meat."
+	desc = "Умиротворяюще-зеленый мясной рулет из паучьего мяса."
 	icon_state = "spidermeatbread"
 	slice_path = /obj/item/reagent_containers/food/snacks/breadslice/spidermeat
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/nutriment/vitamin = 10)
@@ -88,7 +88,7 @@
 
 /obj/item/reagent_containers/food/snacks/breadslice/spidermeat
 	name = "spider meat bread slice"
-	desc = "A slice of meatloaf made from an animal that most likely still wants you dead."
+	desc = "Кусок мясного рулета, сделанный из животного, которое, скорее всего, все еще желает вашей смерти."
 	icon_state = "xenobreadslice"
 	filling_color = "#7CFC00"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/toxin = 3, /datum/reagent/consumable/nutriment/vitamin = 1)
@@ -96,7 +96,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/bread/banana
 	name = "banana-nut bread"
-	desc = "A heavenly and filling treat."
+	desc = "Небесное и сытное удовольствие."
 	icon_state = "bananabread"
 	slice_path = /obj/item/reagent_containers/food/snacks/breadslice/banana
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/banana = 20)
@@ -107,7 +107,7 @@
 
 /obj/item/reagent_containers/food/snacks/breadslice/banana
 	name = "banana-nut bread slice"
-	desc = "A slice of delicious banana bread."
+	desc = "Кусочек вкусного бананового хлеба."
 	icon_state = "bananabreadslice"
 	filling_color = "#FFD700"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/banana = 4)
@@ -115,7 +115,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/bread/tofu
 	name = "Tofubread"
-	desc = "Like meatbread but for vegetarians. Not guaranteed to give superpowers."
+	desc = "Как мясной хлеб, но для вегетарианцев. Не гарантированно дает сверхспособности."
 	icon_state = "tofubread"
 	slice_path = /obj/item/reagent_containers/food/snacks/breadslice/tofu
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/nutriment/vitamin = 10)
@@ -125,7 +125,7 @@
 
 /obj/item/reagent_containers/food/snacks/breadslice/tofu
 	name = "tofubread slice"
-	desc = "A slice of delicious tofubread."
+	desc = "Кусочек вкусного тофухлеба."
 	icon_state = "tofubreadslice"
 	filling_color = "#FF8C00"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/nutriment/vitamin = 1)
@@ -133,7 +133,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/bread/creamcheese
 	name = "cream cheese bread"
-	desc = "Yum yum yum!"
+	desc = "Ням-ням-ням!"
 	icon_state = "creamcheesebread"
 	slice_path = /obj/item/reagent_containers/food/snacks/breadslice/creamcheese
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/nutriment/vitamin = 5)
@@ -143,7 +143,7 @@
 
 /obj/item/reagent_containers/food/snacks/breadslice/creamcheese
 	name = "cream cheese bread slice"
-	desc = "A slice of yum!"
+	desc = "Кусочек ням!"
 	icon_state = "creamcheesebreadslice"
 	filling_color = "#FF8C00"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/nutriment/vitamin = 1)
@@ -151,7 +151,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/bread/mimana
 	name = "mimana bread"
-	desc = "Best eaten in silence."
+	desc = "Лучше всего есть в тишине."
 	icon_state = "mimanabread"
 	slice_path = /obj/item/reagent_containers/food/snacks/breadslice/mimana
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/nutriment/vitamin = 5)
@@ -161,7 +161,7 @@
 
 /obj/item/reagent_containers/food/snacks/breadslice/mimana
 	name = "mimana bread slice"
-	desc = "A slice of silence!"
+	desc = "Кусочек тишины!"
 	icon_state = "mimanabreadslice"
 	filling_color = "#C0C0C0"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/toxin/mutetoxin = 1, /datum/reagent/consumable/nothing = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
@@ -182,7 +182,7 @@
 
 /obj/item/reagent_containers/food/snacks/baguette
 	name = "baguette"
-	desc = "Bon appetit!"
+	desc = "Приятного аппетита!"
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "baguette"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/nutriment/vitamin = 2)
@@ -280,7 +280,7 @@
 
 /obj/item/reagent_containers/food/snacks/garlicbread
 	name = "garlic bread"
-	desc = "Alas, it is limited."
+	desc = "Увы, оно ограничено."
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "garlicbread"
 	item_state = "garlicbread"
@@ -292,7 +292,7 @@
 
 /obj/item/reagent_containers/food/snacks/butteredtoast
 	name = "buttered toast"
-	desc = "Butter lightly spread over a piece of toast."
+	desc = "Слегка намажьте сливочным маслом кусок тоста."
 	icon = 'icons/obj/food/food.dmi'
 	icon_state = "butteredtoast"
 	bitesize = 3
@@ -304,7 +304,7 @@
 
 /obj/item/reagent_containers/food/snacks/butterbiscuit
 	name = "butter biscuit"
-	desc = "Well butter my biscuit!"
+	desc = "Ну смажь мой бисквит маслом!"
 	icon = 'icons/obj/food/food.dmi'
 	icon_state = "butterbiscuit"
 	filling_color = "#F0E68C"
@@ -315,7 +315,7 @@
 
 /obj/item/reagent_containers/food/snacks/butterdog
 	name = "butterdog"
-	desc = "Made from exotic butters."
+	desc = "Изготовлено из экзотических масел."
 	icon = 'icons/obj/food/food.dmi'
 	icon_state = "butterdog"
 	bitesize = 1
@@ -330,7 +330,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/bread/tumor_bread
 	name = "dead tumor bread"
-	desc = "It's still within its expiration date, right?"
+	desc = "У него еще не истек срок годности, верно?"
 	icon_state = "tumorbread"
 	slice_path = /obj/item/reagent_containers/food/snacks/breadslice/tumor_bread
 	list_reagents = list(/datum/reagent/consumable/nutriment = 10, /datum/reagent/toxin = 10)
@@ -344,7 +344,7 @@
 
 /obj/item/reagent_containers/food/snacks/breadslice/tumor_bread
 	name = "tumor bread slice"
-	desc = "A slice of bread filled with tumors!"
+	desc = "Кусок хлеба, наполненный опухолями!"
 	icon_state = "tumorbreadslice"
 	filling_color = "#B2D72C"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/toxin = 2)
@@ -353,7 +353,7 @@
 // MARTIAN //
 /obj/item/reagent_containers/food/snacks/store/bread/reispan
 	name = "reispan"
-	desc = "Though the concept of rice bread has been common in Asia for centuries, the reispan as we know it today is most commonly associated with Mars- where limited arable land has forced ingenuity."
+	desc = "Хотя идея рисового хлеба была распространена в Азии на протяжении веков, реиспан, каким мы его знаем сегодня, чаще всего ассоциируется с Марсом, где ограниченность пахотных земель требует изобретательности."
 	icon_state = "reispan"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 9)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 15)
@@ -361,7 +361,7 @@
 
 /obj/item/reagent_containers/food/snacks/breadslice/reispan
 	name = "reispan slice"
-	desc = "A slice of reispan, for use in Martian-style sandwiches."
+	desc = "Кусочек реиспана для использования в бутербродах в марсианском стиле."
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "reispan_slice"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 3)

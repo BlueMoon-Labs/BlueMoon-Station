@@ -246,7 +246,7 @@
 	icon_icon = 'icons/mob/mob.dmi'
 	button_icon_state = "ghost"
 	name = "Ghostize"
-	desc = "Turn into a ghost and freely come back to your body."
+	desc = "Превратитесь в призрака и свободно вернитесь в свое тело."
 
 /datum/action/ghost/Trigger()
 	if(!..())
@@ -495,7 +495,7 @@
 
 /datum/action/item_action/toggle_headphones
 	name = "Toggle Headphones"
-	desc = "UNTZ UNTZ UNTZ"
+	desc = "УНТЗ УНТЗ УНТЗ"
 
 /datum/action/item_action/toggle_headphones/Trigger()
 	var/obj/item/clothing/ears/headphones/H = target
@@ -504,7 +504,7 @@
 
 /datum/action/item_action/toggle_unfriendly_fire
 	name = "Toggle Friendly Fire \[ON\]"
-	desc = "Toggles if the club's blasts cause friendly fire."
+	desc = "Включает или отключает урон союзникам от взрывов дубины."
 	icon_icon = 'icons/mob/actions/actions_items.dmi'
 	button_icon_state = "vortex_ff_on"
 
@@ -525,7 +525,7 @@
 
 /datum/action/item_action/vortex_recall
 	name = "Vortex Recall"
-	desc = "Recall yourself, and anyone nearby, to an attuned hierophant beacon at any time.<br>If the beacon is still attached, will detach it."
+	desc = "В любой момент переносит вас и всех поблизости к привязанному маяку иерофанта.<br>Если маяк ещё прикреплён к дубине, отсоединяет его."
 	icon_icon = 'icons/mob/actions/actions_items.dmi'
 	button_icon_state = "vortex_recall"
 
@@ -548,7 +548,7 @@
 
 /datum/action/item_action/clock/toggle_visor
 	name = "Create Judicial Marker"
-	desc = "Allows you to create a stunning Judicial Marker at any location in view. Click again to disable."
+	desc = "Позволяет создать оглушающую метку правосудия в любой видимой точке. Нажмите ещё раз, чтобы отключить."
 
 /datum/action/item_action/clock/toggle_visor/IsAvailable(silent = FALSE)
 	if(!is_servant_of_ratvar(owner))
@@ -561,12 +561,12 @@
 
 /datum/action/item_action/clock/hierophant
 	name = "Hierophant Network"
-	desc = "Lets you discreetly talk with all other servants. Nearby listeners can hear you whispering, so make sure to do this privately."
+	desc = "Позволяет вам незаметно разговаривать со всеми остальными слугами. Слушатели поблизости могут услышать ваш шепот, поэтому обязательно делайте это конфиденциально."
 	button_icon_state = "hierophant_slab"
 
 /datum/action/item_action/clock/quickbind
 	name = "Quickbind"
-	desc = "If you're seeing this, file a bug report."
+	desc = "Если вы видите это, отправьте отчет об ошибке."
 	var/scripture_index = 0 //the index of the scripture we're associated with
 
 /datum/action/item_action/toggle_helmet_flashlight
@@ -731,7 +731,7 @@
 
 /datum/action/item_action/instrument
 	name = "Use Instrument"
-	desc = "Use the instrument specified"
+	desc = "Используйте указанный инструмент"
 
 /datum/action/item_action/instrument/Trigger()
 	if(istype(target, /obj/item/instrument))
@@ -779,7 +779,7 @@
 
 /datum/action/item_action/cult_dagger
 	name = "Draw Blood Rune"
-	desc = "Use the ritual dagger to create a powerful blood rune"
+	desc = "Используйте ритуальный кинжал, чтобы создать мощную руну крови."
 	icon_icon = 'icons/mob/actions/actions_cult.dmi'
 	button_icon_state = "draw"
 	buttontooltipstyle = "cult"
@@ -808,7 +808,7 @@
 //MGS Box
 /datum/action/item_action/agent_box
 	name = "Deploy Box"
-	desc = "Find inner peace, here, in the box."
+	desc = "Найдите внутренний покой здесь, в коробке."
 	check_flags = AB_CHECK_RESTRAINED|AB_CHECK_STUN|AB_CHECK_CONSCIOUS
 	background_icon_state = "bg_agent"
 	icon_icon = 'icons/mob/actions/actions_items.dmi'
@@ -838,7 +838,7 @@
 
 /datum/action/item_action/removeAPCs
 	name = "Relinquish APC"
-	desc = "Let go of an APC, relinquish control back to the station."
+	desc = "Отпустить ЛКП, передать управление обратно на станцию."
 	icon_icon = 'icons/obj/implants.dmi'
 	button_icon_state = "hijackx"
 
@@ -860,7 +860,7 @@
 
 /datum/action/item_action/accessAPCs
 	name = "Access APC Interface"
-	desc = "Open the APC's interface."
+	desc = "Откройте интерфейс ЛКП."
 	icon_icon = 'icons/obj/implants.dmi'
 	button_icon_state = "hijacky"
 
@@ -879,7 +879,7 @@
 
 /datum/action/item_action/stealthmodetoggle
 	name = "Toggle Stealth Mode"
-	desc = "Toggles the stealth mode on the hijack implant."
+	desc = "Переключает режим скрытности на имплантате захвата."
 	icon_icon = 'icons/obj/implants.dmi'
 	button_icon_state = "hijackz"
 
@@ -1098,26 +1098,26 @@
 //surf_ss13
 /datum/action/item_action/bhop
 	name = "Activate Jump Boots"
-	desc = "Activates the jump boot's internal propulsion system, allowing the user to dash over 4-wide gaps."
+	desc = "Активирует встроенные двигатели прыжковых ботинок, позволяя преодолевать разрывы шириной в четыре клетки."
 	icon_icon = 'icons/mob/actions/actions_items.dmi'
 	button_icon_state = "jetboot"
 
 /datum/action/item_action/wheelys
 	name = "Toggle Wheely-Heel's Wheels"
-	desc = "Pops out or in your wheely-heel's wheels."
+	desc = "Выдвигает или убирает колёсики в каблуках обуви."
 	icon_icon = 'icons/mob/actions/actions_items.dmi'
 	button_icon_state = "wheelys"
 
 /datum/action/item_action/kindleKicks
 	name = "Activate Kindle Kicks"
-	desc = "Kick you feet together, activating the lights in your Kindle Kicks."
+	desc = "Стукните ботинками друг о друга, чтобы включить подсветку Kindle Kicks."
 	icon_icon = 'icons/mob/actions/actions_items.dmi'
 	button_icon_state = "kindleKicks"
 
 //Small sprites
 /datum/action/small_sprite
 	name = "Toggle Giant Sprite"
-	desc = "Others will always see you as giant"
+	desc = "Другие всегда будут видеть в вас гиганта"
 	button_icon_state = "smallqueen"
 	background_icon_state = "bg_alien"
 	var/small = FALSE
@@ -1154,7 +1154,7 @@
 
 /datum/action/item_action/storage_gather_mode
 	name = "Switch gathering mode"
-	desc = "Switches the gathering mode of a storage object."
+	desc = "Переключает режим сбора предметов в контейнер."
 	button_icon = 'icons/mob/actions/actions_items.dmi'
 	background_icon_state = "storage_gather_switch"
 
@@ -1168,7 +1168,7 @@
 
 /datum/action/item_action/toggle_cool_music
 	name = "Activate AI-assistant"
-	desc = "Activate a cool AI assistant and have him say all sorts of cool phrases."
+	desc = "Активируйте крутого помощника ИИ и пусть он говорит всякие крутые фразы."
 	icon_icon = 'icons/mob/actions/actions_items.dmi'
 	button_icon_state = "activate"
 	var/hevsound = 0

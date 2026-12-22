@@ -1,6 +1,6 @@
 /obj/item/clothing/mask/gas/plaguedoctor/red
 	name = "authentic plague doctor mask"
-	desc = "An authentic, modernised version of the classic design, with red lenses. This mask will not only filter out toxins but it can also be connected to an air supply."
+	desc = "Аутентичная модернизированная версия классического дизайна с красными линзами. Эта маска не только отфильтровывает токсины, но ее также можно подключить к системе подачи воздуха."
 	icon = 'modular_splurt/icons/obj/plaguedoc.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/mask.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/mask_muzzle.dmi'
@@ -10,35 +10,35 @@
 
 /obj/item/retractor/plague
 	name = "plague doctor's retractors"
-	desc = "A set of copper retractors, still just as useful as any other."
+	desc = "Набор медных ретракторов, столь же полезных, как и любые другие."
 	icon = 'modular_splurt/icons/obj/plaguedoc.dmi'
 	icon_state = "retractor_plague"
 	toolspeed = 1
 
 /obj/item/hemostat/plague
 	name = "plague doctor's hemostat"
-	desc = "A copper hemostat, just as effective as a regular one."
+	desc = "Медный кровоостанавливающий препарат, столь же эффективный, как и обычный."
 	icon = 'modular_splurt/icons/obj/plaguedoc.dmi'
 	icon_state = "hemostat_plague"
 	toolspeed = 1
 
 /obj/item/cautery/plague
 	name = "plague doctor's cautery"
-	desc = "Little more than a piece of red-hot steel. Just as effective as a normal cautery."
+	desc = "Чуть больше, чем кусок раскаленной стали. Так же эффективно, как и обычное прижигание."
 	icon = 'modular_splurt/icons/obj/plaguedoc.dmi'
 	icon_state = "cautery_plague"
 	toolspeed = 1
 
 /obj/item/surgicaldrill/plague
 	name = "plague doctor's drill"
-	desc = "A steel bit with a hand crank, still just as effective."
+	desc = "Стальное сверло с рукояткой, не менее эффективное."
 	icon = 'modular_splurt/icons/obj/plaguedoc.dmi'
 	icon_state = "drill_plague"
 	toolspeed = 1
 
 /obj/item/scalpel/plague
 	name = "plague doctor's scalpel"
-	desc = "A sharp, curved copper scalpel, just as effective."
+	desc = "Острый изогнутый медный скальпель не менее эффективен."
 	icon = 'modular_splurt/icons/obj/plaguedoc.dmi'
 	icon_state = "scalpel_plague"
 	hitsound = 'sound/weapons/bladeslice.ogg'
@@ -48,7 +48,7 @@
 
 /obj/item/circular_saw/plague
 	name = "plague doctor's saw"
-	desc = "A small manual saw, just as sharp and effective as a normal surgical saw"
+	desc = "Небольшая ручная пила, такая же острая и эффективная, как обычная хирургическая пила."
 	icon = 'modular_splurt/icons/obj/plaguedoc.dmi'
 	icon_state = "saw_plague"
 	hitsound = 'sound/weapons/circsawhit.ogg'
@@ -68,7 +68,7 @@
 	item_state = "briefcase"
 	lefthand_file = 'icons/mob/inhands/equipment/briefcase_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/briefcase_righthand.dmi'
-	desc = "A large black leather bag for storing medical tools"
+	desc = "Большая черная кожаная сумка для хранения медицинских инструментов."
 	slot_flags = null
 
 /obj/item/storage/backpack/docbag/ComponentInitialize()
@@ -86,7 +86,7 @@
 	name = "plague doctor's bag"
 	icon = 'modular_splurt/icons/obj/plaguedoc.dmi'
 	icon_state = "docbag"
-	desc = "A large black leather bag used by plague doctors to store medical tools"
+	desc = "Большая черная кожаная сумка, которую чумные врачи использовали для хранения медицинских инструментов."
 
 /obj/item/storage/backpack/docbag/plague/PopulateContents()
 	new /obj/item/clothing/neck/stethoscope(src)
@@ -103,7 +103,7 @@
 
 /obj/item/cane/plague
 	name = "plague doctor cane"
-	desc = "A cane used by a plague doctor, complete with fancy gold embelishments."
+	desc = "Трость чумного доктора, украшенная причудливыми золотыми украшениями."
 	icon = 'modular_splurt/icons/obj/plaguedoc.dmi'
 	icon_state = "cane_plague"
 	item_state = "stick"

@@ -1,6 +1,6 @@
 /datum/design/board/telepad
 	name = "Machine Design (Telepad Board)"
-	desc = "The circuit board for a telescience telepad."
+	desc = "Печатная плата теленаучного телепада."
 	id = "telepad"
 	build_path = /obj/item/circuitboard/machine/telesci_pad
 	category = list ("Teleportation Machinery")
@@ -8,7 +8,7 @@
 
 /datum/design/board/telesci_console
 	name = "Computer Design (Telepad Control Console Board)"
-	desc = "Allows for the construction of circuit boards used to build a telescience console."
+	desc = "Позволяет создавать печатные платы, используемые для сборки теленаучной консоли."
 	id = "telesci_console"
 	build_path = /obj/item/circuitboard/computer/telesci_console
 	category = list("Teleportation Machinery")
@@ -16,7 +16,7 @@
 
 /datum/design/mclunky_electronics
 	name = "Machine Design (McLunky Circuit Board)"
-	desc = "Now just give the parts to the botanist and they could perhaps be making power for you!"
+	desc = "Теперь просто отдайте детали ботанику, и, возможно, они смогут создать для вас энергию!"
 	id = "mclunky_circuit_board"
 	build_type = AUTOLATHE | PROTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/glass = 2000)
@@ -26,7 +26,7 @@
 
 /datum/design/board/autodoc
 	name = "Machine Design (Autodoc)"
-	desc = "The circuit board for an Autodoc."
+	desc = "Печатная плата для Autodoc."
 	id = "autodoc"
 	build_path = /obj/item/circuitboard/machine/autodoc
 	category = list("Medical Machinery")
@@ -35,7 +35,7 @@
 //Cryptocurrency Miners
 /datum/design/board/cryptominer
 	name = "Machine Design (Cryptocurrency Miner)"
-	desc = "The circuit board for a Cryptocurrency Miner."
+	desc = "Печатная плата для майнера криптовалюты."
 	id = "cryptominer"
 	build_path = /obj/item/circuitboard/machine/cryptominer
 	category = list("Cargo Machinery")
@@ -43,7 +43,7 @@
 
 /datum/design/board/cryptominer/syndie
 	name = "Machine Design (Syndicate Cryptocurrency Miner)"
-	desc = "The circuit board for a Syndicate Cryptocurrency Miner."
+	desc = "Печатная плата синдикатного майнера криптовалюты."
 	id = "cryptominersyndie"
 	build_path = /obj/item/circuitboard/machine/cryptominer/syndie
 	category = list("Cargo Machinery")
@@ -52,7 +52,7 @@
 //BS miner
 /datum/design/board/bluespace_miner
 	name = "Machine Design (Bluespace Miner)"
-	desc = "The circuit board for a Bluespace Miner."
+	desc = "Плата для блюспейса Miner."
 	id = "bluespace_miner"
 	build_path = /obj/item/circuitboard/machine/bluespace_miner
 	category = list("Production Machinery")

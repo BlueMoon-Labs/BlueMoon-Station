@@ -1,8 +1,8 @@
 #define CANDLE_LUMINOSITY	2
 /obj/item/candle
 	name = "candle"
-	desc = "In Greek myth, Prometheus stole fire from the Gods and gave it to \
-		humankind. The jewelry he kept for himself."
+	desc = "В греческом мифе Прометей украл огонь у богов и передал его человечеству \
+		. Драгоценности он оставил себе."
 	icon = 'icons/obj/candle.dmi'
 	icon_state = "candle1"
 	item_state = "candle1"

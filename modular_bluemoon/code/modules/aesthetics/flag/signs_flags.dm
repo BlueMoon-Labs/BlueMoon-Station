@@ -1,6 +1,6 @@
 /obj/structure/sign/flag
 	name = "blank flag"
-	desc = "The flag of nothing. It has nothing on it. Magnificient."
+	desc = "Флаг ничего. На нем ничего нет. Великолепно."
 	icon = 'modular_bluemoon/icons/obj/aesthetics/flag/flags.dmi'
 	icon_state = "flag_coder"
 	buildable_sign = FALSE
@@ -34,80 +34,80 @@
 
 /obj/structure/sign/flag/ssc
 	name = "flag of the Kingdom of Agurkrral"
-	desc = "The flag of the Kingdom of Agurkrral."
+	desc = "Флаг Королевства Агуркрал."
 	icon_state = "flag_agurk"
 	item_flag = /obj/item/sign/flag/ssc
 
 /obj/structure/sign/flag/nanotrasen
 	name = "flag of Nanotrasen"
-	desc = "The official corporate flag of Nanotrasen. Mostly flown as a ceremonial piece, or to mark land on a new frontier."
+	desc = "Официальный корпоративный флаг НаноТрейзен. В основном летают как церемониальный элемент или для обозначения земли на новой границе."
 	icon_state = "flag_nt"
 	item_flag = /obj/item/sign/flag/nanotrasen
 
 /obj/structure/sign/flag/tizira
 	name = "flag of the Republic of Northern Moghes"
-	desc = "The flag of the Great Republic of Northern Moghes. Depending on who you ask, it represents strength or being an ant in the hive."
+	desc = "Флаг Великой Республики Северных Могесов. В зависимости от того, кого вы спрашиваете, это символизирует силу или муравья в улье."
 	icon_state = "flag_tizira"
 	item_flag = /obj/item/sign/flag/tizira
 
 /obj/structure/sign/flag/mothic
 	name = "flag of the Grand Nomad Fleet"
-	desc = "The flag of the Mothic Grand Nomad Fleet. A classic naval ensign, its use has superceded the old national flag which can be seen in its canton."
+	desc = "Флаг Великого кочевнического флота Мотика. Классический военно-морской флаг, его использование заменило старый национальный флаг, который можно увидеть в его кантоне."
 	icon_state = "flag_mothic"
 	item_flag = /obj/item/sign/flag/mothic
 
 /obj/structure/sign/flag/mars
 	name = "flag of the Teshari League for Self-Determination"
-	desc = "The flag of the Teshari League for Self-Determination. Originally a revolutionary flag during the time of the Republic of the Golden Feather, it has since been adopted as the official flag of the planet, as a reminder of how Teshari fought for representation and independence."
+	desc = "Флаг Тешарской лиги самоопределения. Первоначально являвшийся революционным флагом во времена Республики Золотого Пера, с тех пор он был принят в качестве официального флага планеты как напоминание о том, как Тешари боролся за представительство и независимость."
 	icon_state = "flag_mars"
 	item_flag = /obj/item/sign/flag/mars
 
 /obj/structure/sign/flag/mars_sol
 	name = "flag of the Mars"
-	desc = "The flag of Mars. Originally a revolutionary flag during the Martian Rebellions, it has since been adopted as the official flag of the planet controlled by the Solar Federation."
+	desc = "Флаг Марса. Первоначально революционный флаг во время марсианских восстаний, с тех пор он был принят в качестве официального флага планеты, контролируемой Солнечной Федерацией."
 	icon_state = "flag_mars_sol"
 	item_flag = /obj/item/sign/flag/mars_sol
 
 /obj/structure/sign/flag/ger_sol
 	name = "flag of the FRG"
-	desc = "The flag of the Federal Republic of Germany, known as one of the many Solar Federation regions located on Terra."
+	desc = "Флаг Федеративной Республики Германия, известной как один из многих регионов Солнечной Федерации, расположенных на Терре."
 	icon_state = "flag_ger_sol"
 	item_flag = /obj/item/sign/flag/ger_sol
 
 /obj/structure/sign/flag/humancommonwealth
 	name = "flag of Human Commonwealth Association"
-	desc = "The official flag of the political party Human Commonwealth, which proudly flies over the soul of every human. If you have this flag, then you most likely belong to this association."
+	desc = "Официальный флаг политической партии Human Commonwealth, который гордо реет над душой каждого человека. Если у вас есть этот флаг, то вы, скорее всего, принадлежите к этой ассоциации."
 	icon_state = "flag_hca"
 	item_flag = /obj/item/sign/flag/humancommonwealth
 
 /obj/structure/sign/flag/terragov
 	name = "flag of Sol Federation"
-	desc = "The flag of Sol Federation. It's a symbol of humanity no matter where they go, or how much they wish it wasn't."
+	desc = "Флаг Солнечной Федерации. Это символ человечества, куда бы они ни пошли и как бы им этого не хотелось."
 	icon_state = "flag_solfed"
 	item_flag = /obj/item/sign/flag/terragov
 
 /obj/structure/sign/flag/nri
 	name = "flag of the Novaya Rossiyskaya Imperiya"
-	desc = "The flag of the Novaya Rossiyskaya Imperiya. The yellow, black and white colours represent its sovereignity, spirituality and pureness."
+	desc = "Флаг Новой Российской Империи. Желтый, черный и белый цвета олицетворяют его суверенитет, духовность и чистоту."
 	icon_state = "flag_nri"
 	item_flag = /obj/item/sign/flag/nri
 
 /// Please, for the love of God, use this in Black Mesa ONLY. NOWHERE ELSE. It's the only reason it was allowed in the game.
 /obj/structure/sign/flag/usa
 	name = "flag of the United States of America"
-	desc = "'Stars and Stripes', the flag of the United States of America. Its red color represents endurance and valor; blue one shows diligence, vigilance and justice, and the white one signs at pureness. Its thirteen red-and-white stripes show the initial thirteen founding colonies, and fifty stars designate the current fifty states."
+	desc = "«Звезды и полосы» — флаг Соединенных Штатов Америки. Его красный цвет символизирует выносливость и доблесть; синий показывает трудолюбие, бдительность и справедливость, а белый символизирует чистоту. Его тринадцать красно-белых полос обозначают первые тринадцать колоний-основателей, а пятьдесят звезд обозначают нынешние пятьдесят штатов."
 	icon_state = "flag_usa"
 	item_flag = /obj/item/sign/flag/usa
 
 /obj/structure/sign/flag/syndicate
 	name = "flag of the Syndicate"
-	desc = "The flag of the Sothran Syndicate. Previously used by the Sothran people as a way of declaring opposition against the Nanotrasen, now it became an intergalactic symbol of the same, yet way more skewed purpose, as more groups of interest have joined the rebellion's side for their own gain."
+	desc = "Флаг Сотранского Синдиката. Раньше народ Сотрана использовал его как способ объявить оппозицию НаноТрейзену, теперь он стал межгалактическим символом той же, но гораздо более искаженной цели, поскольку все больше групп интересов присоединилось к стороне восстания ради собственной выгоды."
 	icon_state = "flag_syndi"
 	item_flag = /obj/item/sign/flag/syndicate
 
 /obj/structure/sign/flag/vulp
 	name = "flag of Vulpkanins"
-	desc = "Flag of humanoid dog-like organisms from the Vazzend system. Now they live on the Kellun and Dalhstadt, although their original homeland was known as Altam."
+	desc = "Флаг гуманоидных собакоподобных организмов из системы Ваззенд. Сейчас они живут на Келлуне и Дальштадте, хотя их первоначальная родина называлась Альтам."
 	icon_state = "flag_vulp"
 	item_flag = /obj/item/sign/flag/vulp
 
@@ -141,7 +141,7 @@
 
 /obj/structure/sign/flag/germany
 	name = "flag of the Germany"
-	desc = "Die Flagge eines einst aufstrebenden Staates, der heute irgendwo in der Geschichte verloren ist. Aus irgendeinem Grund riecht sie nach Asche..."
+	desc = "Флаг некогда восходящего государства, ныне затерявшегося где-то в истории. Почему-то пахнет пеплом..."
 	icon_state = "flag_ger"
 
 /obj/structure/sign/flag/ukraine
@@ -162,7 +162,7 @@
 
 /obj/item/sign/flag
 	name = "folded blank flag"
-	desc = "The folded flag of nothing. It has nothing on it. Beautiful. {CTRL+SHIFT+LMB}"
+	desc = "Сложенный флаг ничего. На нем ничего нет. Красивый. {CTRL+SHIFT+ЛКМ}"
 	icon = 'modular_bluemoon/icons/obj/aesthetics/flag/flags.dmi'
 	icon_state = "folded_coder"
 	w_class = WEIGHT_CLASS_SMALL
@@ -270,120 +270,120 @@
 
 /obj/item/sign/flag/nanotrasen
 	name = "folded flag of the Nanotrasen"
-	desc = "The folded flag of the Nanotrasen."
+	desc = "Сложенный флаг НаноТрейзен."
 	icon_state = "folded_nt"
 	sign_path = /obj/structure/sign/flag/nanotrasen
 
 /obj/item/sign/flag/syndicate
 	name = "folded flag of the Syndicate"
-	desc = "The folded flag of the Sothran Syndicate."
+	desc = "Сложенный флаг Сотранского Синдиката."
 	icon_state = "folded_syndi"
 	sign_path = /obj/structure/sign/flag/syndicate
 
 /obj/item/sign/flag/ssc
 	name = "folded flag of the Kingdom of Agurkrral"
-	desc = "The folded flag of the Kingdom of Agurkrral."
+	desc = "Сложенный флаг Королевства Агуркрал."
 	icon_state = "folded_agurk"
 	sign_path = /obj/structure/sign/flag/ssc
 
 /obj/item/sign/flag/terragov
 	name = "folded flag of the Sol Federation"
-	desc = "The folded flag of Sol Federation."
+	desc = "Сложенный флаг Солнечной Федерации."
 	icon_state = "folded_solfed"
 	sign_path = /obj/structure/sign/flag/terragov
 
 /obj/item/sign/flag/tizira
 	name = "folded flag of the Republic of Northern Moghes"
-	desc = "The folded flag of the Republic of Northern Moghes."
+	desc = "Сложенный флаг Республики Северный Могес."
 	icon_state = "folded_tizira"
 	sign_path = /obj/structure/sign/flag/tizira
 
 /obj/item/sign/flag/mothic
 	name = "folded flag of the Grand Nomad Fleet"
-	desc = "The folded flag of the Grand Nomad Fleet."
+	desc = "Сложенный флаг Великого флота кочевников."
 	icon_state = "folded_mothic"
 	sign_path = /obj/structure/sign/flag/mothic
 
 /obj/item/sign/flag/mars
 	name = "folded flag of the Teshari League for Self-Determination"
-	desc = "The folded flag of the Teshari League for Self-Determination."
+	desc = "Сложенный флаг Тешарской лиги самоопределения."
 	icon_state = "folded_mars"
 	sign_path = /obj/structure/sign/flag/mars
 
 /obj/item/sign/flag/nri
 	name = "folded flag of the Novaya Rossiyskaya Imperiya"
-	desc = "The folded flag of the Novaya Rossiyskaya Imperiya."
+	desc = "Сложенный флаг Новой Российской Империи."
 	icon_state = "folded_nri"
 	sign_path = /obj/structure/sign/flag/nri
 
 /// Please, for the love of God, use this in Black Mesa ONLY. NOWHERE ELSE. It's the only reason it was allowed in the game.
 /obj/item/sign/flag/usa
 	name = "folded flag of the United States of America"
-	desc = "The folded flag of the United States of America."
+	desc = "Сложенный флаг Соединенных Штатов Америки."
 	icon_state = "folded_usa"
 	sign_path = /obj/structure/sign/flag/usa
 
 /obj/item/sign/flag/rus
 	name = "folded flag of the Russian Federation"
-	desc = "The folded flag of the Russian Federation."
+	desc = "Сложенный флаг Российской Федерации."
 	icon_state = "folded_coder"
 	sign_path = /obj/structure/sign/flag/rus
 
 /obj/item/sign/flag/soviet
 	name = "folded flag of the Soviet Union"
-	desc = "The folded flag of the Soviet Union."
+	desc = "Сложенный флаг Советского Союза."
 	icon_state = "folded_coder"
 	sign_path = /obj/structure/sign/flag/soviet
 
 /// Flags related to the sergals canon
 /obj/item/sign/flag/shigu
 	name = "folded flag of the Shigu Empire"
-	desc = "The folded flag of the Shigu Empire."
+	desc = "Сложенный флаг Империи Сигу."
 	icon_state = "folded_shigu"
 	sign_path = /obj/structure/sign/flag/shigu
 
 /// Flags related to the sergals canon
 /obj/structure/sign/flag/shigu
 	name = "flag of the Shigu Empire"
-	desc = "This is the flag of the Shigu Empire. The Shigu Empire was once just an association of northern tribes that feared and revered wildlife. However, with the arrival of General Rain, Shigu became the largest empire, which seized a huge amount of land, but returned some of it when her son ascended to the throne."
+	desc = "Это флаг Империи Сигу. Империя Сигу когда-то была всего лишь объединением северных племен, которые боялись и почитали дикую природу. Однако с приходом генерала Рейна Сигу стала крупнейшей империей, которая захватила огромное количество земель, но вернула часть их, когда на престол взошел ее сын."
 	icon_state = "flag_shigu"
 	item_flag = /obj/item/sign/flag/shigu
 
 /// Flags related to the sergals canon
 /obj/item/sign/flag/goldring
 	name = "folded flag of the Gold Ring"
-	desc = "The folded flag of the Gold Ring."
+	desc = "Сложенный флаг Золотого кольца."
 	icon_state = "folded_goldring"
 	sign_path = /obj/structure/sign/flag/goldring
 
 /// Flags related to the sergals canon
 /obj/structure/sign/flag/goldring
 	name = "flag of the Gold Ring"
-	desc = "This is the flag of the Gold Ring. The Golden Ring is a megalopolis in the southern part of Tal that has grown to the size of a full-fledged state. Being located around the ColVilous salt Lake, the Golden Ring has become an oasis in the boundless desert where trade and culture flourish"
+	desc = "Это флаг Золотого кольца. Золотое кольцо — мегаполис в южной части Таля, разросшийся до размеров полноценного государства. Расположенное вокруг соленого озера КольВилус, Золотое кольцо стало оазисом среди бескрайней пустыни, где процветают торговля и культура."
 	icon_state = "flag_goldring"
 	item_flag = /obj/item/sign/flag/goldring
 
 /obj/item/sign/flag/vulp
 	name = "folded flag of Vulpkanins"
-	desc = "The folded flag of Vulps."
+	desc = "Сложенный флаг Вульпов."
 	icon_state = "folded_vulp"
 	sign_path = /obj/structure/sign/flag/vulp
 
 /obj/item/sign/flag/mars_sol
 	name = "folded flag of the Mars"
-	desc = "The folded flag of the Sol Mars."
+	desc = "Сложенный флаг Солнца Марс."
 	icon_state = "folded_mars_sol"
 	sign_path = /obj/structure/sign/flag/mars_sol
 
 /obj/item/sign/flag/ger_sol
 	name = "folded flag of the FRG"
-	desc = "The folded flag of the Sol FRG."
+	desc = "Сложенный флаг Солнечной ФРГ."
 	icon_state = "folded_ger_sol"
 	sign_path = /obj/structure/sign/flag/ger_sol
 
 /obj/item/sign/flag/humancommonwealth
 	name = "folded flag of the Human Commonwealth Association"
-	desc = "The folded flag of the Human Commonwealth Association. Humanity above all!"
+	desc = "Сложенный флаг Ассоциации Человеческого Содружества. Человечность превыше всего!"
 	icon_state = "folded_flag_hca"
 	sign_path = /obj/structure/sign/flag/humancommonwealth
 
@@ -413,13 +413,13 @@
 
 /obj/structure/sign/flag/saareflag
 	name = "SAARE flag"
-	desc = "The Hephaestus flag, designed for SAARE, hangs on walls without any physical effort and sits perfectly."
+	desc = "Флаг Гефеста, созданный для СААРЕ, висит на стене без каких-либо физических усилий и отлично сидит."
 	icon_state = "flag_saare"
 	item_flag = /obj/item/sign/flag/saaref
 
 /obj/item/sign/flag/saaref
 	name = "folded flag of the SAARE"
-	desc = "The folded flag of the SAARE."
+	desc = "Сложенный флаг СААРЕ."
 	icon_state = "folded_saare"
 	sign_path = /obj/structure/sign/flag/saareflag
 

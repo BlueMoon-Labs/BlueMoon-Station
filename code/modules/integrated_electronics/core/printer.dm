@@ -5,7 +5,7 @@
 
 /obj/item/integrated_circuit_printer
 	name = "integrated circuit printer"
-	desc = "A portable(ish) machine made to print tiny modular circuitry out of metal."
+	desc = "Портативная машина, предназначенная для печати крошечных модульных схем из металла."
 	icon = 'icons/obj/assemblies/electronic_tools.dmi'
 	icon_state = "circuit_printer"
 	w_class = WEIGHT_CLASS_BULKY
@@ -402,7 +402,7 @@
 // FUKKEN UPGRADE DISKS
 /obj/item/disk/integrated_circuit/upgrade
 	name = "integrated circuit printer upgrade disk"
-	desc = "Install this into your integrated circuit printer to enhance it."
+	desc = "Установите это в свой принтер с интегральной схемой, чтобы улучшить его."
 	icon = 'icons/obj/assemblies/electronic_tools.dmi'
 	icon_state = "upgrade_disk"
 	item_state = "card-id"
@@ -410,11 +410,11 @@
 
 /obj/item/disk/integrated_circuit/upgrade/advanced
 	name = "integrated circuit printer upgrade disk - advanced designs"
-	desc = "Install this into your integrated circuit printer to enhance it.  This one adds new, advanced designs to the printer."
+	desc = "Установите это в свой принтер с интегральной схемой, чтобы улучшить его.  Этот добавляет в принтер новые, усовершенствованные конструкции."
 
 /obj/item/disk/integrated_circuit/upgrade/clone
 	name = "integrated circuit printer upgrade disk - instant cloner"
-	desc = "Install this into your integrated circuit printer to enhance it.  This one allows the printer to duplicate assemblies instantaneously."
+	desc = "Установите это в свой принтер с интегральной схемой, чтобы улучшить его.  Это позволяет принтеру мгновенно дублировать сборки."
 	icon_state = "upgrade_disk_clone"
 
 #undef ADVANCED

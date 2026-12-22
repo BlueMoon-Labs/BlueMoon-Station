@@ -2,7 +2,7 @@
 
 /obj/item/sparkler
 	name = "sparkler"
-	desc = "A little stick coated with metal powder and barium nitrate, burns with a pleasing sparkle."
+	desc = "Маленькая палочка, покрытая металлическим порошком и нитратом бария, горит приятным блеском."
 	icon = 'modular_bluemoon/icons/misc/holiday_misc.dmi'
 	icon_state = "sparkler"
 	w_class = WEIGHT_CLASS_TINY
@@ -61,7 +61,7 @@
 
 /obj/item/grenade/firecracker
 	name = "large firecracker"
-	desc = "Outlawed in most of the sector. Doubles as an excellent finger remover."
+	desc = "Запрещено в большинстве секторов. Также является отличным средством для удаления пальцев."
 	icon = 'modular_bluemoon/icons/misc/holiday_misc.dmi'
 	icon_state = "firecracker"
 	lefthand_file = 'icons/mob/inhands/misc/devices_lefthand.dmi'

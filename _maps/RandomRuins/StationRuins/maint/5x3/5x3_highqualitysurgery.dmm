@@ -17,7 +17,7 @@
 /obj/structure/table,
 /obj/item/shard,
 /obj/item/kitchen/knife/butcher{
-	desc = "A huge thing used for chopping and chopping up meat. Doesn't look very sharp, will do for surgery.";
+	desc = "Огромная вещь, используемая для измельчения и измельчения мяса. Выглядит не очень остро, для операции сгодится.";
 	force = 5;
 	name = "rusty butcher's cleaver"
 	},

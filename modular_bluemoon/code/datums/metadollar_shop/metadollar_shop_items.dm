@@ -368,7 +368,7 @@
 
 /datum/metadollar_shop_item/item/jukebox_sponsor
 	name = "Personal music box"
-	desc = "A portable music box. You can load your own .ogg tracks from your computer and play them nearby."
+	desc = "Портативная музыкальная шкатулка. Вы можете загрузить свои собственные треки в формате .ogg со своего компьютера и воспроизводить их поблизости."
 	cost = 50
 	catalog = METADOLLAR_CATALOG_SMUGGLE
 	spawn_type = /obj/item/personal_music_box

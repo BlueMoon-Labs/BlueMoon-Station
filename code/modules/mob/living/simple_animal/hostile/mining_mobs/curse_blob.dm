@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/asteroid/curseblob
 	name = "curse mass"
-	desc = "A mass of purple... smoke?"
+	desc = "Масса фиолетового... дыма?"
 	icon = 'icons/mob/lavaland/lavaland_monsters.dmi'
 	icon_state = "curseblob"
 	icon_living = "curseblob"

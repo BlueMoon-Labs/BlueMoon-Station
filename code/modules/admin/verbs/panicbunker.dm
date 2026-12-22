@@ -18,7 +18,7 @@
 /client/proc/addbunkerbypass(ckeytobypass as text)
 	set category = "Special Verbs"
 	set name = "Add PB Bypass"
-	set desc = "Allows a given ckey to connect despite the panic bunker for a given round."
+	set desc = "Позволяет данному ключу подключаться, несмотря на наличие панического бункера в данном раунде."
 	if(!CONFIG_GET(flag/sql_enabled))
 		to_chat(usr, "<span class='adminnotice'>The Database is not enabled!</span>")
 		return
@@ -33,7 +33,7 @@
 /client/proc/revokebunkerbypass(ckeytobypass as text)
 	set category = "Special Verbs"
 	set name = "Revoke PB Bypass"
-	set desc = "Revoke's a ckey's permission to bypass the panic bunker for a given round."
+	set desc = "Отозвать разрешение ключа на обход бункера паники в данном раунде."
 	if(!CONFIG_GET(flag/sql_enabled))
 		to_chat(usr, "<span class='adminnotice'>The Database is not enabled!</span>")
 		return

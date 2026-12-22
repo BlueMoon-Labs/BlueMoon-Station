@@ -1,6 +1,6 @@
 /datum/design/cybernetic_heart/anomalock
 	name = "Voltaic Combat Cyberheart"
-	desc = "A cutting-edge cyberheart, originally designed for Nanotrasen killsquad usage but later declassified for normal research. Voltaic technology allows the heart to keep the body upright in dire circumstances, alongside redirecting anomalous flux energy to fully shield the user from shocks and electro-magnetic pulses. Does nothing without a flux anomaly core."
+	desc = "Ультрасовременное киберсердце, изначально разработанное для использования отрядами убийц НаноТрейзен, но позже рассекреченное для обычных исследований. Вольтовическая технология позволяет сердцу поддерживать тело в вертикальном положении в тяжелых обстоятельствах, а также перенаправлять аномальную энергию потока, чтобы полностью защитить пользователя от ударов и электромагнитных импульсов. Ничего не делает без ядра аномалии потока."
 	id = "cybernetic_heart_anomalock"
 	construction_time = 50
 	materials = list(

@@ -1,6 +1,6 @@
 /datum/action/cooldown/bloodsucker/targeted/lunge
 	name = "Predatory Lunge"
-	desc = "Spring at your target to grapple them without warning, or tear the dead's heart out. Attacks from concealment or the rear may even knock them down if strong enough."
+	desc = "Прыгните на свою цель, чтобы схватить ее без предупреждения или вырвать сердце мертвеца. Атаки из укрытия или с тыла могут даже сбить их с толку, если они достаточно сильны."
 	button_icon_state = "power_lunge"
 	power_explanation = "Predatory Lunge:\n\
 		Click any player to start spinning wildly and, after a short delay, dash at them.\n\

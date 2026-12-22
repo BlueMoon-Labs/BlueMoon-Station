@@ -6,7 +6,7 @@
 //trees
 /obj/structure/flora/tree
 	name = "tree"
-	desc = "A large tree."
+	desc = "Большое дерево."
 	density = TRUE
 	pixel_x = -16
 	layer = FLY_LAYER
@@ -36,7 +36,7 @@
 
 /obj/structure/flora/stump
 	name = "stump"
-	desc = "This represents our promise to the crew, and the station itself, to cut down as many trees as possible." //running naked through the trees
+	desc = "Это означает наше обещание экипажу и самой станции вырубить как можно больше деревьев." //running naked through the trees
 	icon = 'icons/obj/flora/pinetrees.dmi'
 	icon_state = "tree_stump"
 	density = FALSE
@@ -55,7 +55,7 @@
 
 /obj/structure/flora/tree/pine
 	name = "pine tree"
-	desc = "A coniferous pine tree."
+	desc = "Хвойная сосна."
 	icon = 'icons/obj/flora/pinetrees.dmi'
 	icon_state = "pine_1"
 	var/list/icon_states = list("pine_1", "pine_2", "pine_3")
@@ -68,14 +68,14 @@
 
 /obj/structure/flora/tree/pine/xmas
 	name = "xmas tree"
-	desc = "A wondrous decorated Christmas tree."
+	desc = "Замечательно украшенная елка."
 	icon_state = "pine_c"
 	icon_states = null
 	resistance_flags = INDESTRUCTIBLE  //Sorry grinch, not this time
 
 /obj/structure/flora/tree/pine/xmas/presents
 	icon_state = "pinepresents"
-	desc = "A wondrous decorated Christmas tree. It has presents!"
+	desc = "Замечательно украшенная елка. Есть подарки!"
 	var/gift_type = /obj/item/a_gift/anything
 	var/list/ckeys_that_took = list()
 
@@ -96,12 +96,12 @@
 
 /obj/structure/flora/tree/dead
 	icon = 'icons/obj/flora/deadtrees.dmi'
-	desc = "A dead tree. How it died, you know not."
+	desc = "Мертвое дерево. Как оно умерло, вы не знаете."
 	icon_state = "tree_1"
 
 /obj/structure/flora/tree/palm
 	icon = 'icons/misc/beach2.dmi'
-	desc = "A tree straight from the tropics."
+	desc = "Дерево прямо из тропиков."
 	icon_state = "palm1"
 
 /obj/structure/flora/tree/palm/Initialize(mapload)
@@ -113,11 +113,11 @@
 	name = "festivus pole"
 	icon = 'icons/obj/flora/pinetrees.dmi'
 	icon_state = "festivus_pole"
-	desc = "During last year's Feats of Strength the Research Director was able to suplex this passing immobile rod into a planter."
+	desc = "Во время прошлогоднего «Подвига силы» директор по исследованиям смог вставить этот пролетающий неподвижный стержень в цветочный горшок."
 
 /obj/structure/festivus/anchored
 	name = "suplexed rod"
-	desc = "A true feat of strength, almost as good as last year."
+	desc = "Настоящий подвиг, почти такой же хороший, как и в прошлом году."
 	icon_state = "anchored_rod"
 	anchored = TRUE
 
@@ -128,7 +128,7 @@
 /obj/structure/flora/tree/jungle
 	name = "tree"
 	icon_state = "tree"
-	desc = "It's seriously hampering your view of the jungle."
+	desc = "Это серьезно мешает вашему обзору джунглей."
 	icon = 'icons/obj/flora/jungletrees.dmi'
 	pixel_x = -48
 	pixel_y = -20
@@ -145,7 +145,7 @@
 //grass
 /obj/structure/flora/grass
 	name = "grass"
-	desc = "A patch of overgrown grass."
+	desc = "Клочок заросшей травы."
 	icon = 'icons/obj/flora/snowflora.dmi'
 	gender = PLURAL	//"this is grass" not "this is a grass"
 
@@ -175,7 +175,7 @@
 //bushes
 /obj/structure/flora/bush
 	name = "bush"
-	desc = "Some type of shrub."
+	desc = "Какой-то кустарник."
 	icon = 'icons/obj/flora/snowflora.dmi'
 	icon_state = "snowbush1"
 	anchored = TRUE
@@ -188,7 +188,7 @@
 
 /obj/structure/flora/ausbushes
 	name = "bush"
-	desc = "Some kind of plant."
+	desc = "Какое-то растение."
 	icon = 'icons/obj/flora/ausflora.dmi'
 	icon_state = "firstbush_1"
 
@@ -306,7 +306,7 @@
 	name = "potted plant"
 	icon = 'icons/obj/flora/plants.dmi'
 	icon_state = "plant-01"
-	desc = "A little bit of nature contained in a pot."
+	desc = "Немного природы в горшке."
 	layer = ABOVE_MOB_LAYER
 	w_class = WEIGHT_CLASS_HUGE
 	force = 10
@@ -400,12 +400,12 @@
 
 /obj/item/kirbyplants/dead
 	name = "RD's potted plant"
-	desc = "A gift from the botanical staff, presented after the RD's reassignment. There's a tag on it that says \"Y'all come back now, y'hear?\"\nIt doesn't look very healthy..."
+	desc = "Подарок от ботанического коллектива, преподнесенный после переназначения РД. На нем есть бирка с надписью \"Y: «Все вернитесь сейчас, слышите?» \"\nВыглядит не очень здорово..."
 	icon_state = "plant-25"
 
 /obj/item/kirbyplants/photosynthetic
 	name = "photosynthetic potted plant"
-	desc = "A bioluminescent plant."
+	desc = "Биолюминесцентное растение."
 	icon_state = "plant-09"
 	light_color = "#2cb2e8"
 	light_range = 3
@@ -416,7 +416,7 @@
 
 /obj/structure/flora/rock
 	icon_state = "basalt"
-	desc = "A volcanic rock. Pioneers used to ride these babies for miles."
+	desc = "Вулканическая скала. Пионеры возили этих малышей на многие мили."
 	icon = 'icons/obj/flora/rocks.dmi'
 	resistance_flags = FIRE_PROOF
 	density = TRUE
@@ -444,14 +444,14 @@
 
 /obj/structure/flora/rock/pile
 	icon_state = "lavarocks"
-	desc = "A pile of rocks."
+	desc = "Куча камней."
 	density = FALSE //BLUEMOON ADD это реально куча косточек на полу, оно проходимо по всей логике
 
 //Jungle grass
 
 /obj/structure/flora/grass/jungle
 	name = "jungle grass"
-	desc = "Thick alien flora."
+	desc = "Густая инопланетная флора."
 	icon = 'icons/obj/flora/jungleflora.dmi'
 	icon_state = "grassa"
 
@@ -467,7 +467,7 @@
 
 /obj/structure/flora/rock/jungle
 	icon_state = "pile of rocks"
-	desc = "A pile of rocks."
+	desc = "Куча камней."
 	icon_state = "rock"
 	icon = 'icons/obj/flora/jungleflora.dmi'
 	density = FALSE
@@ -481,7 +481,7 @@
 
 /obj/structure/flora/junglebush
 	name = "bush"
-	desc = "A wild plant that is found in jungles."
+	desc = "Дикое растение, встречающееся в джунглях."
 	icon = 'icons/obj/flora/jungleflora.dmi'
 	icon_state = "busha"
 

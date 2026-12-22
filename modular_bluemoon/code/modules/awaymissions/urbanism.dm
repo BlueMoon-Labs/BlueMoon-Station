@@ -103,7 +103,7 @@
 
 /obj/structure/urbanismdamagedbarrel
 	name = "Old rusty barrel"
-	desc = "An old barrel with some junk in"
+	desc = "Старая бочка с каким-то хламом внутри."
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism.dmi'
 	icon_state = "drumfire"
 	anchored = TRUE
@@ -112,7 +112,7 @@
 
 /obj/structure/reagent_dispensers/urbanismbarrel
 	name = "Barrel"
-	desc = "Typical barrel. Contains... Something"
+	desc = "Типичная бочка. Содержит... Что-то"
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism.dmi'
 	icon_state = "barrel"
 	anchored = TRUE
@@ -125,7 +125,7 @@
 
 /obj/structure/barricade/urbanism
 	name = "Barricade"
-	desc = "Basic barricade meant to protect idiots like you from danger."
+	desc = "Обычная баррикада, предназначенная для защиты таких идиотов, как ты, от опасности."
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism.dmi'
 	icon_state = "crowd_barrier"
 	anchored = TRUE
@@ -142,7 +142,7 @@
 
 /obj/structure/urbanismpile
 	name = "Trash Crate"
-	desc = "Crate full of trash... Found someone?"
+	desc = "Ящик полный мусора... Нашли кого-нибудь?"
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism.dmi'
 	icon_state = "dumpsteropen_halffull"
 	resistance_flags = INDESTRUCTIBLE
@@ -151,7 +151,7 @@
 
 /obj/structure/urbanismtire
 	name = "Tire"
-	desc = "Tire for cars and fireplaces"
+	desc = "Шина для автомобилей и каминов"
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism.dmi'
 	icon_state = "shina"
 	anchored = TRUE
@@ -176,7 +176,7 @@
 
 /obj/structure/urbanismbigcrate
 	name = "Big boxes"
-	desc = "One big box with one smaller on it. Honestly, they are empty"
+	desc = "Одна большая коробка и еще одна поменьше. Честно говоря, они пусты."
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi'
 	icon_state = "crate"
 	anchored = TRUE
@@ -192,7 +192,7 @@
 
 /obj/structure/urbanismcars
 	name = "Damaged car"
-	desc = "Just lost in time broken (and bit rusty) vehicle"
+	desc = "Просто потерянный во времени сломанный (и немного ржавый) автомобиль"
 	icon = 'modular_bluemoon/icons/obj/urbanism/vehicles140x140.dmi'
 	icon_state = "car_wreck"
 	anchored = TRUE
@@ -202,7 +202,7 @@
 
 /obj/structure/urbanismradio
 	name = "Radio"
-	desc = "Big rusty radio tower"
+	desc = "Большая ржавая радиовышка"
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi'
 	icon_state = "radio"
 	anchored = TRUE
@@ -213,7 +213,7 @@
 
 /obj/structure/urbanismdisplay
 	name = "Black mesa based display"
-	desc = "Looks like black mesa BIOS is sucks."
+	desc = "Похоже, что BIOS Black Mesa - отстой."
 	icon = 'modular_bluemoon/icons/obj/urbanism/mesa_display.dmi'
 	icon_state = "display_broken"
 	anchored = TRUE
@@ -226,7 +226,7 @@
 
 /obj/structure/urbanismdisplay/urbanismchalk
 	name = "Big chalkboard"
-	desc = "Here is many of symbols and text... You barely can understand this smart words and scientific formulas"
+	desc = "Здесь много символов и текста... Эти умные слова и научные формулы едва ли можно понять."
 	icon = 'modular_bluemoon/icons/obj/urbanism/mesa_display.dmi'
 	icon_state = "chalkboard"
 	anchored = TRUE
@@ -239,7 +239,7 @@
 /obj/structure/urbanismmachines
 
 	name = "old machine"
-	desc = "some kind of old (and sometimes broken) machine"
+	desc = "какая-то старая (а иногда и сломанная) машина"
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism.dmi'
 	icon_state = "server_desrtoyed"
 	anchored = TRUE
@@ -249,7 +249,7 @@
 /obj/structure/urbanismmachines/hecucamp
 
 	name = "abandoned camp"
-	desc = "abandoned camp of hecu"
+	desc = "заброшенный лагерь хеку"
 	icon = 'modular_bluemoon/icons/obj/urbanism/camps.dmi'
 	icon_state = "camp"
 	anchored = TRUE
@@ -259,7 +259,7 @@
 /obj/structure/urbanismmachines/osprey
 
 	name = "crushed osprey"
-	desc = "something terryfying happened here..."
+	desc = "здесь произошло что-то ужасное..."
 	icon = 'modular_bluemoon/icons/obj/urbanism/crushedosprey.dmi'
 	icon_state = "crushedosprey"
 	anchored = TRUE
@@ -276,7 +276,7 @@
 /obj/structure/urbanismmounted
 
 	name = "Mounted kind of machine"
-	desc = "here's many terminals and generators... Be careful"
+	desc = "здесь много терминалов и генераторов... Будьте осторожны"
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism.dmi'
 	icon_state = "terminal_broken"
 	anchored = TRUE
@@ -286,7 +286,7 @@
 
 /obj/structure/urbanismbillboard
 	name = "Big billboard"
-	desc = "YOUR AD COULD BE HERE!"
+	desc = "ВАШЕ ОБЪЯВЛЕНИЕ МОЖЕТ БЫТЬ ЗДЕСЬ!"
 	icon = 'modular_bluemoon/icons/obj/urbanism/bilboards.dmi'
 	icon_state = "bilboard1"
 	anchored = TRUE
@@ -321,7 +321,7 @@
 
 /obj/structure/mesaflora
 	name = "bush"
-	desc = "A wild plant that is found in jungles."
+	desc = "Дикое растение, встречающееся в джунглях."
 	icon = 'modular_bluemoon/icons/obj/urbanism/flora.dmi'
 	icon_state = "flora1"
 	anchored = TRUE
@@ -329,7 +329,7 @@
 
 /obj/structure/deadmesa
 	name = "Damaged body"
-	desc = "Horrific consequences of Resonance Cascade."
+	desc = "Ужасающие последствия Резонансного Каскада."
 	icon = 'modular_bluemoon/icons/obj/urbanism/deadhuman.dmi'
 	icon_state = "deadhecu"
 	anchored = TRUE
@@ -408,13 +408,13 @@
 //заебала эта хуета с сломанными стейтами блять.
 /obj/structure/flora/grass/snowgrass
 	name = "snowy grass"
-	desc = "A patch of overgrown grass."
+	desc = "Клочок заросшей травы."
 	icon = 'icons/obj/flora/snowflora.dmi'
 	icon_state = "snowgrass"
 
 /obj/structure/urbanismhuge
 	name = "huge construction"
-	desc = "Oh my god, what a huge construction is this?"
+	desc = "Боже мой, что это за огромная конструкция?"
 	icon = 'modular_bluemoon/icons/obj/urbanism/hugeshit.dmi'
 	icon_state = "huge1"
 	anchored = TRUE
@@ -428,7 +428,7 @@
 
 /obj/structure/urbanismmachinery
 	name = "heavy machinery"
-	desc = "Huge piece of machinery, probably used in construction works."
+	desc = "Огромная машина, вероятно, используемая в строительных работах."
 	icon = 'modular_bluemoon/icons/obj/urbanism/communication.dmi'
 	icon_state = "communication"
 	anchored = TRUE
@@ -441,7 +441,7 @@
 
 /obj/structure/urbanismfabricator
 	name = "heavy machinery"
-	desc = "Huge piece of machinery, probably used in construction works."
+	desc = "Огромная машина, вероятно, используемая в строительных работах."
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanismmachinery.dmi'
 	icon_state = "hugem1"
 	anchored = TRUE
@@ -454,7 +454,7 @@
 
 /obj/structure/microwaveexplosive
 	name = "suspicious microwave"
-	desc = "This microwave looks... off. Better not touch it."
+	desc = "Эта микроволновка выглядит... выключенной. Лучше не трогайте."
 	icon = 'icons/obj/kitchen.dmi'
 	icon_state = "mw"
 	density = TRUE
@@ -486,7 +486,7 @@
 
 /obj/structure/barricade/wooden/reinforced
 	name = "reinforced wooden barricade"
-	desc = "A heavily reinforced wooden barricade. It seems impervious to conventional damage."
+	desc = "Сильно укрепленная деревянная баррикада. Кажется, он невосприимчив к обычным повреждениям."
 	icon = 'modular_bluemoon/icons/obj/barricade.dmi'
 	icon_state = "wooden"
 	max_integrity = 500
@@ -520,7 +520,7 @@
 
 /obj/structure/barricade/wooden/crude/reinforced
 	name = "reinforced crude wooden barricade"
-	desc = "A heavily reinforced crude wooden barricade. It seems impervious to conventional damage."
+	desc = "Сильно укрепленная грубая деревянная баррикада. Кажется, он невосприимчив к обычным повреждениям."
 	max_integrity = 400
 	armor = list(MELEE = 100, BULLET = 100, LASER = 100, ENERGY = 100, BOMB = 0, BIO = 100, RAD = 100, FIRE = 100, ACID = 100)
 	resistance_flags = FIRE_PROOF | ACID_PROOF | UNACIDABLE
@@ -550,7 +550,7 @@
 
 /obj/structure/mad_scientist
 	name = "mad scientist"
-	desc = "A deranged scientist who seems to be working on something dangerous."
+	desc = "Сумасшедший учёный, который, кажется, работает над чем-то опасным."
 	icon = 'modular_bluemoon/icons/mob/mesa_mobs.dmi'
 	icon_state = "madscientist"
 	density = TRUE
@@ -571,7 +571,7 @@
 
 /obj/structure/fence/nocut
 	name = "reinforced fence"
-	desc = "A chain link fence reinforced to prevent cutting."
+	desc = "Забор из звеньев цепи усилен для предотвращения порезов."
 	cuttable = FALSE
 	pass_flags_self = PASSFENCE // Allow mobs with PASSFENCE to pass through
 
@@ -592,7 +592,7 @@
 
 /obj/structure/reagent_dispensers/urbanismbarrel/radium
 	name = "Radium barrel"
-	desc = "Barrel filled with radium. Very dangerous."
+	desc = "Бочка, наполненная радием. Очень опасно."
 	icon_state = "radiumbarrel"
 	reagent_id = /datum/reagent/radium
 	tank_volume = 300
@@ -612,7 +612,7 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 
 /obj/structure/urbanism_generator
 	name = "generator"
-	desc = "A strange generator. Activate it with an empty hand."
+	desc = "Странный генератор. Активируйте его пустой рукой."
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism.dmi'
 	icon_state = "generatorold-off"
 	anchored = TRUE
@@ -662,7 +662,7 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 
 /turf/open/floor/plating/smooth/grass/urbanism
 	name = "urbanism grass"
-	desc = "A patch of grass found in urban areas."
+	desc = "Клочок травы, найденный в городских районах."
 	icon_state = "grass"
 	base_icon_state = "grass"
 	footstep = FOOTSTEP_GRASS
@@ -1062,7 +1062,7 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 
 /obj/structure/urbanism_generator/reward
 	name = "supply generator"
-	desc = "A generator that dispenses supplies when activated."
+	desc = "Генератор, который распределяет припасы при активации."
 	reward_type = /obj/item/storage/firstaid/regular
 	spawn_mobs = TRUE
 	mob_types = list(
@@ -1081,7 +1081,7 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 
 /obj/structure/urbanism_generator/button
 	name = "door generator"
-	desc = "A generator that opens a blastdoor when activated."
+	desc = "Генератор, открывающий взрывную дверь при активации."
 	blastdoor_id = "urbanism_door_1"
 	reward_type = null
 	spawn_mobs = TRUE
@@ -1106,7 +1106,7 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 
 /obj/structure/urbanism_generator/button/safe
 	name = "safe door generator"
-	desc = "A generator that opens a blastdoor when activated, without spawning any mobs."
+	desc = "Генератор, который при активации открывает взрывную дверь, не порождая мобов."
 	blastdoor_id = "urbanism_door_1"
 	reward_type = null
 	spawn_mobs = FALSE
@@ -1115,7 +1115,7 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 
 /obj/structure/urbanism_generator/continuous
 	name = "hive generator"
-	desc = "A generator that continuously spawns infected while active."
+	desc = "Генератор, который постоянно порождает зараженных, пока активен."
 	reward_type = null
 	spawn_mobs = TRUE
 	mob_types = list(
@@ -1128,7 +1128,7 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 
 /obj/structure/urbanism_generator/fuel
 	name = "fuel generator"
-	desc = "A generator that needs specific items before it can activate."
+	desc = "Генератор, которому нужны определенные предметы, прежде чем он сможет активироваться."
 	required_item_type = /obj/item/stock_parts/cell/mesa_battery
 	required_item_count = 8
 	waiting_for_fuel = TRUE
@@ -1215,7 +1215,7 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 
 /turf/closed/wall/r_wall/blackmesa
 	name = "indestructible reinforced wall"
-	desc = "An extremely reinforced wall that cannot be dismantled by any means."
+	desc = "Чрезвычайно усиленная стена, которую невозможно демонтировать никакими способами."
 	icon = 'icons/turf/walls/reinforced_wall.dmi'
 	icon_state = "r_wall"
 	smooth = SMOOTH_TRUE
@@ -1293,12 +1293,12 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 
 /obj/machinery/light/urbanism_tube
 	name = "tube lamp"
-	desc = "A steady-burning tube lamp fixture."
+	desc = "Лампа-лампочка с постоянным горением."
 	bulb_colour = "#5E747F"
 
 /obj/machinery/light/urbanism_flicker
 	name = "flickering light fixture"
-	desc = "A malfunctioning light fixture that flickers chaotically."
+	desc = "Неисправный светильник, который хаотично мигает."
 	flickering = TRUE
 	var/datum/looping_sound/urbanism_flicker/sound_loop
 	var/flickering_active = FALSE
@@ -1379,7 +1379,7 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 
 /obj/machinery/light/urbanism_flicker/silent
 	name = "silent flickering light fixture"
-	desc = "A malfunctioning light fixture that flickers chaotically without sound."
+	desc = "Неисправный светильник, который хаотично мигает без звука."
 
 /obj/machinery/light/urbanism_flicker/silent/Initialize(mapload)
 	. = ..()
@@ -1409,7 +1409,7 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 
 /obj/structure/urbanismmachines/sign
 	name = "road sign"
-	desc = "Average road sign... Anyway! You have no car"
+	desc = "Средний дорожный знак... Да ладно! У тебя нет машины"
 	icon = 'modular_bluemoon/icons/obj/urbanism/roadsign.dmi'
 	icon_state = "roadsign1"
 
@@ -1417,7 +1417,7 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 /obj/structure/urbanismmachines/xenplant
 	name = "strange plant"
 	layer = 5.4
-	desc = "A mysterious plant growing in the urban landscape."
+	desc = "Загадочное растение, растущее в городском пейзаже."
 	icon = 'modular_bluemoon/icons/obj/urbanism/xensheet.dmi'
 	icon_state = "xentree"
 
@@ -1445,7 +1445,7 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 
 /obj/structure/urbanism_generator/truck
 	name = "truck generator"
-	desc = "A generator that powers the truck fueling system."
+	desc = "Генератор, питающий систему заправки грузовика."
 	var/obj/structure/urbanismcars/truck/linked_truck = null
 	var/obj/effect/landmark/truck_start/start_landmark = null
 	var/obj/effect/landmark/truck_end/end_landmark = null
@@ -1537,7 +1537,7 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 
 /obj/structure/urbanismcars/truck
 	name = "truck"
-	desc = "A heavy military truck."
+	desc = "Тяжелый военный грузовик."
 	icon = 'modular_bluemoon/icons/obj/urbanism/vehicles140x140.dmi'
 	icon_state = "car_wreck"
 	anchored = TRUE

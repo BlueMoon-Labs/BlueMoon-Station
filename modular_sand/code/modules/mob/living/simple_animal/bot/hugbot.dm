@@ -14,7 +14,7 @@
 
 /mob/living/simple_animal/bot/hugbot
 	name = "\improper Hugbot"
-	desc = "A little cudly robot. He looks excited."
+	desc = "Маленький приятный робот. Он выглядит взволнованным."
 	icon = 'modular_sand/icons/mob/aibots.dmi'
 	icon_state = "hugbot1"
 	density = FALSE
@@ -407,7 +407,7 @@
 	req_one_access = list(ACCESS_ROBOTICS)
 
 /obj/item/bot_assembly/hugbot
-	desc = "It's a box of hugs with an arm attached."
+	desc = "Это коробка для объятий с прикрепленной рукой."
 	name = "incomplete hugbot assembly"
 	icon = 'modular_sand/icons/mob/aibots.dmi'
 	icon_state = "hugbot_arm"

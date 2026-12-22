@@ -8,7 +8,7 @@
 
 /obj/item/clothing/glasses/meson/engine
 	name = "engineering scanner goggles"
-	desc = "Goggles used by engineers. The Meson Scanner mode lets you see basic structural and terrain layouts through walls, the T-ray Scanner mode lets you see underfloor objects such as cables and pipes, and the Radiation Scanner mode let's you see objects contaminated by radiation."
+	desc = "Очки, используемые инженерами. Режим мезонного сканера позволяет вам видеть основные конструкции и схемы местности через стены, режим Т-лучевого сканера позволяет вам видеть объекты под полом, такие как кабели и трубы, а режим радиационного сканера позволяет вам видеть объекты, загрязненные радиацией."
 	icon_state = "trayson-meson"
 	item_state = "trayson-meson"
 	actions_types = list(/datum/action/item_action/toggle_mode)
@@ -23,7 +23,7 @@
 
 /obj/item/clothing/glasses/meson/engine/prescription
 	name = "prescription engineering scanner goggles"
-	desc = "Goggles used by engineers. The Meson Scanner mode lets you see basic structural and terrain layouts through walls, the T-ray Scanner mode lets you see underfloor objects such as cables and pipes, and the Radiation Scanner mode let's you see objects contaminated by radiation. Each lens has been replaced with a corrective lens."
+	desc = "Очки, используемые инженерами. Режим мезонного сканера позволяет вам видеть основные конструкции и схемы местности через стены, режим Т-лучевого сканера позволяет вам видеть объекты под полом, такие как кабели и трубы, а режим радиационного сканера позволяет вам видеть объекты, загрязненные радиацией. Каждая линза заменена на корректирующую линзу."
 	vision_correction = 1
 
 /obj/item/clothing/glasses/meson/engine/Initialize(mapload)
@@ -134,20 +134,20 @@
 	name = "optical t-ray scanner"
 	icon_state = "trayson-t-ray"
 	item_state = "trayson-t-ray"
-	desc = "Used by engineering staff to see underfloor objects such as cables and pipes."
+	desc = "Используется инженерным персоналом для обнаружения объектов под полом, таких как кабели и трубы."
 	range = 2
 	modes = list(MODE_NONE = MODE_TRAY, MODE_TRAY = MODE_NONE)
 
 /obj/item/clothing/glasses/meson/engine/tray/prescription
 	name = "prescription optical t-ray scanner"
-	desc = "Goggles used by engineers. The Meson Scanner mode lets you see basic structural and terrain layouts through walls, the T-ray Scanner mode lets you see underfloor objects such as cables and pipes, and the Radiation Scanner mode let's you see objects contaminated by radiation. This one has a lens that help correct eye sight."
+	desc = "Очки, используемые инженерами. Режим мезонного сканера позволяет вам видеть основные конструкции и схемы местности через стены, режим Т-лучевого сканера позволяет вам видеть объекты под полом, такие как кабели и трубы, а режим радиационного сканера позволяет вам видеть объекты, загрязненные радиацией. У этого есть линза, которая помогает корректировать зрение."
 	vision_correction = 1
 
 /obj/item/clothing/glasses/meson/engine/shuttle
 	name = "shuttle region scanner"
 	icon_state = "trayson-shuttle"
 	item_state = "trayson-shuttle"
-	desc = "Used to see the boundaries of shuttle regions."
+	desc = "Используется для просмотра границ челночных регионов."
 	modes = list(MODE_NONE = MODE_SHUTTLE, MODE_SHUTTLE = MODE_NONE)
 
 #undef MODE_NONE

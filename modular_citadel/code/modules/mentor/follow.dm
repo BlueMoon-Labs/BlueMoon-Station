@@ -17,7 +17,7 @@
 /client/proc/mentor_unfollow()
 	set category = "Mentor"
 	set name = "Stop Following"
-	set desc = "Stop following the followed."
+	set desc = "Перестаньте следить за следующим."
 
 	if(!is_mentor())
 		return

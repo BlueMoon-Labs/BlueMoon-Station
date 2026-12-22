@@ -123,7 +123,7 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 
 /client/proc/set_ooc()
 	set name = "Set Player OOC Color"
-	set desc = "Modifies player OOC Color"
+	set desc = "Изменяет цвет OOC игрока."
 	set category = "Admin.Fun"
 	if(IsAdminAdvancedProcCall())
 		return
@@ -141,7 +141,7 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 
 /client/proc/reset_ooc()
 	set name = "Reset Player OOC Color"
-	set desc = "Returns player OOC Color to default"
+	set desc = "Возвращает цвет OOC игрока по умолчанию"
 	set category = "Admin.Fun"
 	if(IsAdminAdvancedProcCall())
 		return
@@ -173,7 +173,7 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 
 /client/verb/resetcolorooc()
 	set name = "Reset Your OOC Color"
-	set desc = "Returns your OOC Color to default"
+	set desc = "Возвращает цвет OOC по умолчанию."
 	set category = "Preferences.OOC"
 
 	if(!holder || check_rights_for(src, R_ADMIN))
@@ -187,7 +187,7 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 /client/verb/admin_notice()
 	set name = "Adminnotice"
 	set category = "Admin"
-	set desc ="Check the admin notice if it has been set"
+	set desc ="Проверьте уведомление администратора, если оно было установлено."
 
 	if(GLOB.admin_notice)
 		to_chat(src, "<span class='boldnotice'>Admin Notice:</span>\n \t [GLOB.admin_notice]")
@@ -198,7 +198,7 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 /client/verb/motd()
 	set name = "MOTD"
 	set category = "OOC"
-	set desc ="Check the Message of the Day"
+	set desc ="Проверьте сообщение дня"
 
 	var/motd = global.config.motd
 	if(motd)
@@ -209,7 +209,7 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 /client/proc/self_notes()
 	set name = "View Admin Remarks"
 	set category = "OOC"
-	set desc = "View the notes that admins have written about you"
+	set desc = "Просмотр заметок, которые администраторы написали о вас"
 
 	if(!CONFIG_GET(flag/see_own_notes))
 		to_chat(usr, "<span class='notice'>Sorry, that function is not enabled on this server.</span>")
@@ -220,7 +220,7 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 /client/proc/self_playtime()
 	set name = "View tracked playtime"
 	set category = "OOC"
-	set desc = "View the amount of playtime for roles the server has tracked."
+	set desc = "Просмотр количества игрового времени для ролей, отслеживаемых сервером."
 
 	if(!CONFIG_GET(flag/use_exp_tracking))
 		to_chat(usr, "<span class='notice'>Sorry, tracking is currently disabled.</span>")
@@ -240,7 +240,7 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 /client/verb/select_ignore()
 	set name = "Ignore"
 	set category = "OOC"
-	set desc ="Ignore a player's messages on the OOC channel"
+	set desc ="Игнорировать сообщения игрока на канале OOC"
 
 
 	var/see_ghost_names = isobserver(mob)
@@ -263,14 +263,14 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 /client/proc/show_previous_roundend_report()
 	set name = "Your Last Round"
 	set category = "OOC"
-	set desc = "View the last round end report you've seen"
+	set desc = "Просмотрите последний отчет об окончании раунда, который вы видели"
 
 	SSticker.show_roundend_report(src, report_type = PERSONAL_LAST_ROUND)
 
 /client/proc/show_servers_last_roundend_report()
 	set name = "Server's Last Round"
 	set category = "OOC"
-	set desc = "View the last round end report from this server"
+	set desc = "Посмотреть отчет об окончании последнего раунда с этого сервера"
 
 	SSticker.show_roundend_report(src, report_type = SERVER_LAST_ROUND)
 
@@ -341,7 +341,7 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 /client/verb/fit_viewport()
 	set name = "Fit Viewport"
 	set category = "OOC"
-	set desc = "Fit the width of the map window to match the viewport"
+	set desc = "Установите ширину окна карты в соответствии с окном просмотра."
 
 	var/datum/viewport_fit_queue/queue = get_viewport_fit_queue()
 	queue.run_fit()
@@ -426,7 +426,7 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 /client/verb/fix_ui_layout()
 	set name = "Fix UI Layout"
 	set category = "OOC"
-	set desc = "Reset splitters and pane layout for high-DPI safety."
+	set desc = "Сбросьте разделители и макет панели для обеспечения безопасности при высоком разрешении."
 
 	acquire_dpi()
 	normalize_ui_layout()

@@ -64,7 +64,7 @@
 
 /datum/supply_pack/security/forensics
 	name = "Forensics Crate"
-	desc = "Идите по горячим следам преступника с помощью Nanotrasen's Detective Essentials(tm). Содержит криминалистический сканер, шесть пакетов для улик, фотоаппарат, магнитофон, белый карандаш и, конечно же, федору. Для открытия требуется доступ СБ."
+	desc = "Идите по горячим следам преступника с набором детектива НаноТрейзен™. Содержит криминалистический сканер, шесть пакетов для улик, фотоаппарат, диктофон, белый карандаш и, конечно же, федору. Для открытия требуется доступ СБ."
 	cost = 1800
 	contains = list(/obj/item/detective_scanner,
 					/obj/item/storage/box/evidence,
@@ -86,7 +86,7 @@
 
 /datum/supply_pack/security/plate_carriers
 	name = "Plate Carrier Crate"
-	desc = "Contains three standard-issue cool Plate Carriers. Requires Security access to open." // Я не знаю как это перевести
+	desc = "Содержит три стандартных классных носителя пластин. Для открытия требуется доступ безопасности." // Я не знаю как это перевести
 	cost = 2000
 	contains = list(/obj/item/clothing/suit/armor/hos/platecarrier,
 					/obj/item/clothing/suit/armor/hos/platecarrier,

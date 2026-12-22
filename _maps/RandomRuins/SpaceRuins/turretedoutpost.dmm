@@ -183,7 +183,7 @@
 	pixel_y = 32
 	},
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
 	dir = 2;
 	name = "Broken Computer"
 	},

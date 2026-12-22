@@ -1,7 +1,7 @@
 //Barrier cube - Chilling Grey
 /obj/item/barriercube
 	name = "barrier cube"
-	desc = "A compressed cube of slime. When squeezed, it grows to massive size!"
+	desc = "Спрессованный кубик слизи. При сжатии он вырастает до огромных размеров!"
 	icon = 'icons/obj/slimecrossing.dmi'
 	icon_state = "barriercube"
 	w_class = WEIGHT_CLASS_TINY
@@ -18,7 +18,7 @@
 //Slime barricade - Chilling Grey
 /obj/structure/barricade/slime
 	name = "gelatinous barrier"
-	desc = "A huge chunk of grey slime. Bullets might get stuck in it."
+	desc = "Огромный кусок серой слизи. Пули могут в нем застрять."
 	icon = 'icons/obj/slimecrossing.dmi'
 	icon_state = "slimebarrier"
 	proj_pass_rate = 40
@@ -27,7 +27,7 @@
 //Melting Gel Wall - Chilling Metal
 /obj/effect/forcefield/slimewall
 	name = "solidified gel"
-	desc = "A mass of solidified slime gel - completely impenetrable, but it's melting away!"
+	desc = "Масса застывшего геля слизи – совершенно непроницаемая, но тает!"
 	icon = 'icons/obj/slimecrossing.dmi'
 	icon_state = "slimebarrier_thick"
 	CanAtmosPass = ATMOS_PASS_NO
@@ -37,13 +37,13 @@
 //Rainbow barrier - Chilling Rainbow
 /obj/effect/forcefield/slimewall/rainbow
 	name = "rainbow barrier"
-	desc = "Despite others' urgings, you probably shouldn't taste this."
+	desc = "Несмотря на призывы других, вам, вероятно, не стоит это пробовать."
 	icon_state = "rainbowbarrier"
 
 //Ration pack - Chilling Silver
 /obj/item/reagent_containers/food/snacks/rationpack
 	name = "ration pack"
-	desc = "A square bar that sadly <i>looks</i> like chocolate, packaged in a nondescript grey wrapper. Has saved soldiers' lives before - usually by stopping bullets."
+	desc = "Квадратная плитка, которая, к сожалению, <i> выглядит как </i> как шоколад, упакованная в невзрачную серую обертку. Раньше спасал жизни солдат – обычно останавливая пули."
 	icon_state = "rationpack"
 	bitesize = 3
 	junkiness = 15
@@ -66,7 +66,7 @@
 //Ice stasis block - Chilling Dark Blue
 /obj/structure/ice_stasis
 	name = "ice block"
-	desc = "A massive block of ice. You can see something vaguely humanoid inside."
+	desc = "Огромная глыба льда. Внутри вы можете увидеть что-то смутно гуманоидное."
 	icon = 'icons/obj/slimecrossing.dmi'
 	icon_state = "frozen"
 	density = TRUE
@@ -86,7 +86,7 @@
 //Gold capture device - Chilling Gold
 /obj/item/capturedevice
 	name = "gold capture device"
-	desc = "Bluespace technology packed into a roughly egg-shaped device, used to store nonhuman creatures. Can't catch them all, though - it only fits one."
+	desc = "Технология блюспейса, упакованная в устройство примерно яйцеобразной формы, используемое для хранения нечеловеческих существ. Однако всех их не уловишь — подойдет только один."
 	w_class = WEIGHT_CLASS_SMALL
 	icon = 'icons/obj/slimecrossing.dmi'
 	icon_state = "capturedevice"

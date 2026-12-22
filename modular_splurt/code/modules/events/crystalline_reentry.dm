@@ -67,7 +67,7 @@
 
 /obj/effect/crystalline_reentry
 	name = "dense ice asteroid"
-	desc = "Oh shit."
+	desc = "О черт."
 	icon = 'modular_splurt/icons/obj/meteor.dmi'
 	icon_state = "ice"
 	throwforce = 100
@@ -225,7 +225,7 @@
 //Crystalline Tendrils, which spawn crystalline monsters
 /obj/structure/spawner/crystalline
 	name = "crystalline tendril"
-	desc = "A vile tendril of corruption, originating from gods know where. Terrible monsters are pouring out of it."
+	desc = "Мерзкий щупальце порчи, берущее начало бог знает откуда. Из него вылезают ужасные монстры."
 	icon = 'icons/mob/nest.dmi'
 	icon_state = "tendril"
 	faction = list("mining")
@@ -275,7 +275,7 @@
 
 /obj/effect/cloud_collapse
 	name = "collapsing crystalline tendril"
-	desc = "Get clear!"
+	desc = "Получите ясность!"
 	layer = TABLE_LAYER
 	icon = 'icons/mob/nest.dmi'
 	icon_state = "tendril"

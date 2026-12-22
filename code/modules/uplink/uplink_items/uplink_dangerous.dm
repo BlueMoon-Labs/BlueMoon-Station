@@ -63,7 +63,7 @@
 
 /datum/uplink_item/dangerous/pie_cannon
 	name = "Banana Cream Pie Cannon"
-	desc = "A special pie cannon for a special clown, this gadget can hold up to 20 pies and automatically fabricates one every two seconds!"
+	desc = "Особая пироговая пушка для особого клоуна. Этот гаджет вмещает до 20 пирогов и автоматически изготавливает один каждые две секунды!"
 	cost = 10
 	item = /obj/item/pneumatic_cannon/pie/selfcharge
 	surplus = 0
@@ -71,9 +71,9 @@
 
 /datum/uplink_item/dangerous/bananashield
 	name = "Bananium Energy Shield"
-	desc = "A clown's most powerful defensive weapon, this personal shield provides near immunity to ranged energy attacks \
-		by bouncing them back at the ones who fired them. It can also be thrown to bounce off of people, slipping them, \
-		and returning to you even if you miss. WARNING: DO NOT ATTEMPT TO STAND ON SHIELD WHILE DEPLOYED, EVEN IF WEARING ANTI-SLIP SHOES."
+	desc = "Это самое мощное защитное оружие клоуна, этот личный щит обеспечивает почти невосприимчивость к энергетическим атакам дальнего боя \
+		, отражая их обратно в тех, кто их выпустил. Его также можно бросить, чтобы он отскочил от людей, соскользнул с них, \
+		и вернулся к вам, даже если вы промахнулись. ВНИМАНИЕ: НЕ ПЫТАЙТЕСЬ СТАТЬ НА ЭКРАНЕ, ВО ВРЕМЯ РАЗВЕРТЫВАНИЯ, ДАЖЕ ЕСЛИ НАДЕТЬ ПРОТИВОСКОЛЬЗЯЩУЮ ОБУВЬ."
 	item = /obj/item/shield/energy/bananium
 	cost = 16
 	surplus = 0
@@ -81,8 +81,8 @@
 
 /datum/uplink_item/dangerous/clownsword
 	name = "Bananium Energy Sword"
-	desc = "An energy sword that deals no damage, but will slip anyone it contacts, be it by melee attack, thrown \
-	impact, or just stepping on it. Beware friendly fire, as even anti-slip shoes will not protect against it."
+	desc = "Энергетический меч, который не наносит урона, но заставляет поскользнуться любого при контакте — при ударе в ближнем бою, попадании после броска \
+	или даже если на него наступить. Остерегайтесь задеть союзников: не спасёт даже нескользящая обувь."
 	item = /obj/item/melee/transforming/energy/sword/bananium
 	cost = 3
 	surplus = 0
@@ -369,14 +369,14 @@
 
 /datum/uplink_item/dangerous/cowboy
 	name = "The Man Without A Name Kit"
-	desc = "Includes a belt and two revolvers that can be reloaded instantly using the belt with cartridges, shooting with both hands is highly recommended."
+	desc = "В комплекте ремень и два револьвера, которые можно моментально перезарядить с помощью ремня с патронами, настоятельно рекомендуется стрелять обеими руками."
 	item = /obj/item/storage/box/inteq_kit/cowboy_kit
 	cost = 10
 	purchasable_from = UPLINK_NUKE_OPS | UPLINK_CLOWN_OPS | UPLINK_SYNDICATE | UPLINK_TRAITORS
 
 /datum/uplink_item/dangerous/ncr
 	name = "Passing Bell"
-	desc = "45-70 revolver, nothing to say."
+	desc = "Револьвер 45-70, нечего сказать."
 	item = /obj/item/storage/box/inteq_kit/ncr_kit
 	cost = 10
 	purchasable_from = UPLINK_NUKE_OPS | UPLINK_CLOWN_OPS | UPLINK_SYNDICATE | UPLINK_TRAITORS

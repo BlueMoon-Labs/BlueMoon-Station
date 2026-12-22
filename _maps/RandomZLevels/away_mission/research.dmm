@@ -1338,13 +1338,13 @@
 "df" = (
 /obj/structure/closet/crate,
 /obj/item/disk/data{
-	desc = "A data disk used to store cloning and genetic records. The name on the label appears to be scratched off.";
+	desc = "Диск с данными, используемый для хранения клонирующих и генетических записей. Кажется, что имя на этикетке поцарапано.";
 	fields = list("label" = "Buffer1:Kr-$$@##", "UI" = "f8f603857000f930127c4", "SE" = "414401462231053131010241514651403453121613263463440351136366", "UE" = "340008485c321e542aed4df7032ac04d", "name" = "Krystal Symers", "blood_type" = "A+");
 	name = "dusty genetics data disk";
 	read_only = 1
 	},
 /obj/item/disk/data{
-	desc = "A specialized data disk for holding critical genetic backup data. Without proper passwords, information will turn up blank on most DNA machines.";
+	desc = "Специализированный диск данных для хранения важных генетических резервных данных. Без правильных паролей информация на большинстве машин ДНК останется пустой.";
 	name = "encrypted genetic data disk";
 	read_only = 1
 	},
@@ -1702,12 +1702,12 @@
 "dL" = (
 /obj/structure/closet/crate,
 /obj/item/disk/data{
-	desc = "A specialized data disk for holding critical genetic backup data. Without proper passwords, information will turn up blank on most DNA machines.";
+	desc = "Специализированный диск данных для хранения важных генетических резервных данных. Без правильных паролей информация на большинстве машин ДНК останется пустой.";
 	name = "encrypted genetic data disk";
 	read_only = 1
 	},
 /obj/item/disk/data{
-	desc = "A data disk used to store cloning and genetic records. The name on the label appears to be scratched off.";
+	desc = "Диск с данными, используемый для хранения клонирующих и генетических записей. Кажется, что имя на этикетке поцарапано.";
 	fields = list("label" = "Buffer1:Kr-$$@##", "UI" = "f8f603857000f930127c4", "SE" = "414401462231053131010241514651403453121613263463440351136366", "UE" = "340008485c321e542aed4df7032ac04d", "name" = "Krystal Symers", "blood_type" = "A+");
 	name = "dusty genetics data disk";
 	read_only = 1
@@ -1719,12 +1719,12 @@
 "dM" = (
 /obj/structure/closet/crate,
 /obj/item/disk/data{
-	desc = "A specialized data disk for holding critical genetic backup data. Without proper passwords, information will turn up blank on most DNA machines.";
+	desc = "Специализированный диск данных для хранения важных генетических резервных данных. Без правильных паролей информация на большинстве машин ДНК останется пустой.";
 	name = "encrypted genetic data disk";
 	read_only = 1
 	},
 /obj/item/disk/data{
-	desc = "A data disk used to store cloning and genetic records. The name on the label appears to be scratched off.";
+	desc = "Диск с данными, используемый для хранения клонирующих и генетических записей. Кажется, что имя на этикетке поцарапано.";
 	fields = list("label" = "Buffer1:Kr-$$@##", "UI" = "f8f603857000f930127c4", "SE" = "414401462231053131010241514651403453121613263463440351136366", "UE" = "340008485c321e542aed4df7032ac04d", "name" = "Krystal Symers", "blood_type" = "A+");
 	name = "dusty genetics data disk";
 	read_only = 1
@@ -2976,7 +2976,7 @@
 	dir = 4
 	},
 /mob/living/simple_animal/bot/secbot/beepsky{
-	desc = "A beefy variant of the standard securitron model.";
+	desc = "Мощный вариант стандартной модели секьюритрона.";
 	emagged = 1;
 	faction = list("nanotrasenprivate");
 	health = 50;
@@ -4061,12 +4061,12 @@
 	name = "dusty hat"
 	},
 /obj/item/disk/data{
-	desc = "A specialized data disk for holding critical genetic backup data. Without proper passwords, information will turn up blank on most DNA machines.";
+	desc = "Специализированный диск данных для хранения важных генетических резервных данных. Без правильных паролей информация на большинстве машин ДНК останется пустой.";
 	name = "encrypted genetic data disk";
 	read_only = 1
 	},
 /obj/item/disk/data{
-	desc = "A data disk used to store cloning and genetic records. The name on the label appears to be scratched off.";
+	desc = "Диск с данными, используемый для хранения клонирующих и генетических записей. Кажется, что имя на этикетке поцарапано.";
 	fields = list("label" = "Buffer1:Kr-$$@##", "UI" = "f8f603857000f930127c4", "SE" = "414401462231053131010241514651403453121613263463440351136366", "UE" = "340008485c321e542aed4df7032ac04d", "name" = "Krystal Symers", "blood_type" = "A+");
 	name = "dusty genetics data disk";
 	read_only = 1
@@ -4078,12 +4078,12 @@
 "hT" = (
 /obj/structure/closet/crate,
 /obj/item/disk/data{
-	desc = "A specialized data disk for holding critical genetic backup data. Without proper passwords, information will turn up blank on most DNA machines.";
+	desc = "Специализированный диск данных для хранения важных генетических резервных данных. Без правильных паролей информация на большинстве машин ДНК останется пустой.";
 	name = "encrypted genetic data disk";
 	read_only = 1
 	},
 /obj/item/disk/data{
-	desc = "A data disk used to store cloning and genetic records. The name on the label appears to be scratched off.";
+	desc = "Диск с данными, используемый для хранения клонирующих и генетических записей. Кажется, что имя на этикетке поцарапано.";
 	fields = list("label" = "Buffer1:Kr-$$@##", "UI" = "f8f603857000f930127c4", "SE" = "414401462231053131010241514651403453121613263463440351136366", "UE" = "340008485c321e542aed4df7032ac04d", "name" = "Krystal Symers", "blood_type" = "A+");
 	name = "dusty genetics data disk";
 	read_only = 1
@@ -4203,7 +4203,7 @@
 /area/awaymission/research/interior/security)
 "ii" = (
 /obj/item/kirbyplants{
-	desc = "A potted plant, it doesn't look very healthy...";
+	desc = "Горшечное растение выглядит не очень здоровым...";
 	name = "dead potted plant"
 	},
 /obj/effect/turf_decal/tile/red{
@@ -4226,12 +4226,12 @@
 "il" = (
 /obj/structure/closet/crate,
 /obj/item/disk/data{
-	desc = "A specialized data disk for holding critical genetic backup data. Without proper passwords, information will turn up blank on most DNA machines.";
+	desc = "Специализированный диск данных для хранения важных генетических резервных данных. Без правильных паролей информация на большинстве машин ДНК останется пустой.";
 	name = "encrypted genetic data disk";
 	read_only = 1
 	},
 /obj/item/disk/data{
-	desc = "A data disk used to store cloning and genetic records. The name on the label appears to be scratched off.";
+	desc = "Диск с данными, используемый для хранения клонирующих и генетических записей. Кажется, что имя на этикетке поцарапано.";
 	fields = list("label" = "Buffer1:Kr-$$@##", "UI" = "f8f603857000f930127c4", "SE" = "414401462231053131010241514651403453121613263463440351136366", "UE" = "340008485c321e542aed4df7032ac04d", "name" = "Krystal Symers", "blood_type" = "A+");
 	name = "dusty genetics data disk";
 	read_only = 1
@@ -4705,7 +4705,7 @@
 /area/awaymission/research/interior/dorm)
 "jp" = (
 /obj/structure/barricade/wooden{
-	desc = "A wooden table hastily flipped over for cover.";
+	desc = "Деревянный стол поспешно перевернулся в поисках укрытия.";
 	icon = 'icons/obj/smooth_structures/wood_table.dmi';
 	icon_state = "wood_table";
 	max_integrity = 55;
@@ -4855,7 +4855,7 @@
 /area/awaymission/research/interior/dorm)
 "jG" = (
 /obj/structure/barricade/wooden{
-	desc = "A wooden table hastily flipped over for cover.";
+	desc = "Деревянный стол поспешно перевернулся в поисках укрытия.";
 	icon = 'icons/obj/smooth_structures/wood_table.dmi';
 	icon_state = "wood_table";
 	max_integrity = 55;
@@ -5032,7 +5032,7 @@
 /area/awaymission/research/interior/dorm)
 "kb" = (
 /obj/structure/barricade/wooden{
-	desc = "A wooden table hastily flipped over for cover.";
+	desc = "Деревянный стол поспешно перевернулся в поисках укрытия.";
 	icon = 'icons/obj/smooth_structures/wood_table.dmi';
 	icon_state = "wood_table";
 	max_integrity = 55;

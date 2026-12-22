@@ -1,6 +1,6 @@
 /obj/structure/musician
 	name = "Not A Piano"
-	desc = "Something broke, contact coderbus."
+	desc = "Что-то сломалось, обратитесь к разработчикам."
 	interaction_flags_atom = INTERACT_ATOM_ATTACK_HAND | INTERACT_ATOM_UI_INTERACT | INTERACT_ATOM_REQUIRES_DEXTERITY
 	var/can_play_unanchored = FALSE
 	var/list/allowed_instrument_ids
@@ -45,9 +45,9 @@
 	. = ..()
 	if(prob(50) && icon_state == initial(icon_state))
 		name = "space minimoog"
-		desc = "This is a minimoog, like a space piano, but more spacey!"
+		desc = "Это минимуг, похож на космическое пианино, только более просторный!"
 		icon_state = "minimoog"
 	else
 		name = "space piano"
-		desc = "This is a space piano, like a regular piano, but always in tune! Even if the musician isn't."
+		desc = "Это космическое пианино, как обычное фортепиано, но всегда настроенное! Даже если музыканта нет."
 		icon_state = "piano"

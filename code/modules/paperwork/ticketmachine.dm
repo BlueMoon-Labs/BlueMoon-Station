@@ -6,7 +6,7 @@
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "ticketmachine"
 	// base_icon_state = "ticketmachine"
-	desc = "A marvel of bureaucratic engineering encased in an efficient plastic shell. It can be refilled with a hand labeler refill roll and linked to buttons with a multitool."
+	desc = "Чудо бюрократической инженерии, заключенное в практичный пластиковый корпус. Его можно заправить с помощью рулона заправки ручного этикетировщика и привязать к кнопкам с мультитулом."
 	density = FALSE
 	maptext_height = 26
 	maptext_width = 32
@@ -63,7 +63,7 @@
 
 /obj/machinery/button/ticket_machine
 	name = "increment ticket counter"
-	desc = "Use this button after you've served someone to tell the next person to come forward."
+	desc = "Используйте эту кнопку после того, как вы обслужили кого-то, чтобы попросить следующего человека выйти вперед."
 	device_type = /obj/item/assembly/control/ticket_machine
 	req_access = list()
 	id = "ticket_machine_default"
@@ -88,7 +88,7 @@
 
 /obj/item/assembly/control/ticket_machine
 	name = "ticket machine controller"
-	desc = "A remote controller for the HoP's ticket machine."
+	desc = "Пульт дистанционного управления для билетного автомата HoP."
 	var/datum/weakref/linked //To whom are we linked?
 
 /obj/item/assembly/control/ticket_machine/Initialize(mapload)
@@ -198,7 +198,7 @@
 
 /obj/item/ticket_machine_ticket
 	name = "Ticket"
-	desc = "A ticket which shows your place in the Head of Personnel's line. Made from Nanotrasen patented NanoPaper®. Though solid, its form seems to shimmer slightly. Feels (and burns) just like the real thing."
+	desc = "Билет, подтверждающий ваше место в очереди к руководителю отдела кадров. Изготовлен из запатентованной НаноТрейзен NanoPaper®. Несмотря на то, что его форма твердая, кажется, что она слегка мерцает. Ощущается (и горит) как настоящая вещь."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "ticket"
 	maptext_x = 7

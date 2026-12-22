@@ -2,7 +2,7 @@
 
 /obj/item/mesmetron
 	name = "Mesmetron"
-	desc = "An elaborate pocketwatch, with a captivating gold etching and an enchanting face..."
+	desc = "Изысканные карманные часы с очаровательной золотой гравировкой и очаровательным циферблатом..."
 	icon = 'modular_splurt/icons/obj/pocketwatch.dmi'
 	icon_state = "pocketwatch"
 	item_state = "pocketwatch"
@@ -92,12 +92,12 @@
 	if(icon_state == "pocketwatch")
 		icon_state = "pocketwatch_closed"
 		item_state = "pocketwatch_closed"
-		desc = "An elaborate pocketwatch, with a captivating gold etching. It's closed however and you can't see it's face"
+		desc = "Изысканные карманные часы с очаровательной золотой гравировкой. Однако он закрыт, и вы не можете видеть его лицо."
 		closed = TRUE
 		return
 	//Open it
 	icon_state = "pocketwatch"
 	item_state = "pocketwatch"
-	desc = "An elaborate pocketwatch, with a captivating gold etching and an enchanting face..."
+	desc = "Изысканные карманные часы с очаровательной золотой гравировкой и очаровательным циферблатом..."
 	closed = FALSE
 

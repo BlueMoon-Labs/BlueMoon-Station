@@ -1,13 +1,13 @@
 /obj/item/clothing/shoes/archangel_boots
 	name = "Archangel Group boots"
-	desc = "A pair of fancy boots of Archangel Group."
+	desc = "Пара модных ботинок ГК «Архангельск»."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/shoes.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/shoes.dmi'
 	icon_state = "archangel_boots"
 
 /obj/item/clothing/shoes/jackboots/sec/white
 	name = "white jackboots"
-	desc = "Security jackboots in white colors."
+	desc = "Сапоги защитные белого цвета."
 	icon_state = "jackboots_sec_white"
 	item_state = "jackboots_sec_white"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/shoes.dmi'
@@ -37,7 +37,7 @@
 
 /obj/item/clothing/shoes/jackboots/tall/soviet_jackboots
 	name = "Soviet Black Jackboots"
-	desc = "High-quality clothes made of a mixture of fleece and cotton. The logo in the form of an eagle and the caption of the Strategic Assault Tactical Team are visible on the tag. If you inhale the smell, you can smell the slices of a war crime."
+	desc = "Качественная одежда из смеси флиса и хлопка. На бирке виден логотип в виде орла и надпись «Стратегически-штурмовая тактическая группа». Если вы вдыхаете этот запах, вы можете почувствовать запах военных преступлений."
 
 /obj/item/clothing/shoes/jackboots/tall/mu88_boots
 	name = "M.U. 88 New hope boots"
@@ -72,7 +72,7 @@
 
 /obj/item/clothing/shoes/blood_boots
 	name = "crimson aristocracy boots"
-	desc = "Leather boots of burgundy shades, stitched with blood-red thread."
+	desc = "Кожаные сапоги бордового оттенка, прошитые кроваво-красной нитью."
 	icon_state = "blood_boots"
 	item_state = "blood_boots"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/shoes.dmi'
@@ -82,7 +82,7 @@
 
 /obj/item/clothing/shoes/black_sneakers
 	name = "black sneakers"
-	desc = "Black sneakers from limited collection. The label reads: 'Harr'."
+	desc = "Черные кроссовки из лимитированной коллекции. На этикетке написано: «Харр»."
 	icon_state = "black_sneakers"
 	item_state = "black_sneakers"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/shoes.dmi'
@@ -90,7 +90,7 @@
 
 /obj/item/modkit/formal_concord_boots_kit
 	name = "Formal concord boots Kit"
-	desc = "A modkit for making a MOPP boots into a Formal concord boots."
+	desc = "Модкит для превращения ботинок MOPP в ботинки Formal Concord."
 	icon_state = "boots_kit"
 	product = /obj/item/clothing/shoes/jackboots/cbrn/mopp/formal_concord_boots
 	fromitem = list(/obj/item/clothing/shoes/jackboots/cbrn/mopp)

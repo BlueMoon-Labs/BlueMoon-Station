@@ -8,7 +8,7 @@
 
 /obj/structure/dead_ratvar
 	name = "hulking wreck"
-	desc = "The remains of a monstrous war machine."
+	desc = "Остатки чудовищной военной машины."
 	icon = 'icons/obj/lavaland/dead_ratvar.dmi'
 	icon_state = "dead_ratvar"
 	flags_1 = ON_BORDER_1

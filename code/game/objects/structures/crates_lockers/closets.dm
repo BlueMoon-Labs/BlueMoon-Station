@@ -1,6 +1,6 @@
 /obj/structure/closet
 	name = "closet"
-	desc = "It's a basic storage unit."
+	desc = "Это базовая единица хранения."
 	icon = 'icons/obj/closet.dmi'
 	icon_state = "generic"
 	density = TRUE

@@ -1,6 +1,6 @@
 /obj/item/integrated_circuit/manipulation/interacter
 	name = "Usage module"
-	desc = "A circuit capable of using objects."
+	desc = "Схема, способная использовать объекты."
 	icon_state = "grabber"
 	extended_desc = "На вход данной интегралки надо подавать референс объекта для взаимодействия на первый вход. Интент и части тела для взаимодействия указываются как help, harm, disarm, grab и chest, head, groin и т.д. соответственно. Если в интегралку не вставлен инструмент, то она взаимодействует с объектами как обычная пустая рука, иначе использует поданый на вход инструмент. МОЖНО ВСТАВИТЬ НЕ БОЛЕЕ ОДНОЙ ТАКОЙ ДЕТАЛИ В ОДНУ СХЕМУ."
 	w_class = WEIGHT_CLASS_SMALL

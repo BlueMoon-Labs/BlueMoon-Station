@@ -9,40 +9,40 @@
 
 /datum/uplink_item/role_restricted/ancient_jumpsuit
 	name = "Ancient Jumpsuit"
-	desc = "A tattered old jumpsuit that will provide absolutely no benefit to you. It fills the wearer with a strange compulsion to blurt out 'glorf'."
+	desc = "Старый, рваный комбинезон, который не принесет вам абсолютно никакой пользы. Он наполняет владельца странным желанием выпалить «слава»."
 	item = /obj/item/clothing/under/color/grey/glorf
 	cost = 20
 	restricted_roles = list("Assistant")
 
 /datum/uplink_item/role_restricted/pie_cannon
 	name = "Banana Cream Pie Cannon"
-	desc = "A special pie cannon for a special clown, this gadget can hold up to 20 pies and automatically fabricates one every two seconds!"
+	desc = "Особая пироговая пушка для особого клоуна. Этот гаджет вмещает до 20 пирогов и автоматически изготавливает один каждые две секунды!"
 	cost = 10
 	item = /obj/item/pneumatic_cannon/pie/selfcharge
 	restricted_roles = list("Clown")
 
 /datum/uplink_item/role_restricted/blastcannon
 	name = "Blast Cannon"
-	desc = "A highly specialized weapon, the Blast Cannon is actually relatively simple. It contains an attachment for a tank transfer valve mounted to an angled pipe specially constructed \
-			withstand extreme pressure and temperatures, and has a mechanical trigger for triggering the transfer valve. Essentially, it turns the explosive force of a bomb into a narrow-angle \
-			blast wave \"projectile\". Aspiring scientists may find this highly useful, as forcing the pressure shockwave into a narrow angle seems to be able to bypass whatever quirk of physics \
-			disallows explosive ranges above a certain distance, allowing for the device to use the theoretical yield of a transfer valve bomb, instead of the factual yield."
+	desc = "Узкоспециализированное оружие, Взрывная Пушка, на самом деле относительно простое. Он содержит насадку для перепускного клапана резервуара, прикрепленную к угловой трубе, специально сконструированной \
+			, выдерживающей экстремальное давление и температуру, и имеет механический триггер для срабатывания перепускного клапана. По сути, он превращает взрывную силу бомбы в узкоугольную взрывную волну \
+			\"снаряд\". Начинающие учёные могут найти это весьма полезным, так как принуждение ударной волны давления под узким углом, по-видимому, способно обойти любую причуду физики, \
+			запрещает взрывные действия на расстоянии выше определенного расстояния, позволяя устройству использовать теоретическую мощность бомбы с передаточным клапаном вместо фактической мощности."
 	item = /obj/item/gun/blastcannon
 	cost = 14							//High cost because of the potential for extreme damage in the hands of a skilled gas masked scientist.
 	restricted_roles = list("Research Director", "Scientist")
 
 /datum/uplink_item/role_restricted/alientech
 	name = "Alien Research Disk"
-	desc = "A technology disk holding a terabyte of highly confidential abductor technology. \
-			Simply insert into research console of choice and import the files from the disk. Because of its foreign nature, it may require multiple uploads to work properly."
+	desc = "Технологический диск, содержащий терабайт строго конфиденциальной информации о похитителях. \
+			Просто вставьте в выбранную исследовательскую консоль и импортируйте файлы с диска. Из-за своего чужеродного характера для правильной работы может потребоваться несколько загрузок."
 	item = /obj/item/disk/tech_disk/abductor
 	cost = 10
 	restricted_roles = list("Research Director", "Scientist", "Roboticist")
 
 /datum/uplink_item/device_tools/brainwash_disk
 	name = "Brainwashing Surgery Program"
-	desc = "A disk containing the procedure to perform a brainwashing surgery, allowing you to implant an objective onto a target. \
-	Insert into an Operating Console to enable the procedure."
+	desc = "Диск, содержащий процедуру проведения операции по «промыванию мозгов», позволяющую имплантировать цель в цель. \
+	Вставьте в операционную консоль, чтобы активировать процедуру."
 	item = /obj/item/disk/surgery/brainwashing
 	restricted_roles = list("Medical Doctor", "Roboticist")
 	cost = 5
@@ -50,23 +50,23 @@
 
 /datum/uplink_item/role_restricted/clown_bomb
 	name = "Clown Bomb"
-	desc = "The Clown bomb is a hilarious device capable of massive pranks. It has an adjustable timer, \
-			with a minimum of 60 seconds, and can be bolted to the floor with a wrench to prevent \
-			movement. The bomb is bulky and cannot be moved; upon ordering this item, a smaller beacon will be \
-			transported to you that will teleport the actual bomb to it upon activation. Note that this bomb can \
-			be defused, and some crew may attempt to do so. \
-			The bomb core can be pried out and manually detonated with other explosives."
+	desc = "Бомба-клоун — забавное устройство, способное устраивать массовые розыгрыши. Он оснащен регулируемым таймером \
+			минимум на 60 секунд и может быть прикреплен к полу с помощью гаечного ключа, чтобы предотвратить перемещение \
+			. Бомба громоздкая, ее невозможно переместить; При заказе этого предмета вам будет доставлен маяк меньшего размера \
+			, который телепортирует к нему настоящую бомбу при активации. Обратите внимание, что эту бомбу \
+			можно обезвредить, и некоторые экипажи могут попытаться это сделать. \
+			Ядро бомбы можно вырвать и взорвать вручную с помощью другой взрывчатки."
 	item = /obj/item/sbeacondrop/clownbomb
 	cost = 10
 	restricted_roles = list("Clown")
 
 /datum/uplink_item/role_restricted/clowncar
 	name = "Clown Car"
-	desc = "The Clown Car is the ultimate transportation method for any worthy clown! \
-			Simply insert your bikehorn and get in, and get ready to have the funniest ride of your life! \
-			You can ram any spacemen you come across and stuff them into your car, kidnapping them and locking them inside until \
-			someone saves them or they manage to crawl out. Be sure not to ram into any walls or vending machines, as the springloaded seats \
-			are very sensetive. Now with our included lube defense mechanism which will protect you against any angry shitcurity!"
+	desc = "Автомобиль-клоун — лучший способ передвижения для любого достойного клоуна! \
+			Просто вставьте велосипедный сигнал, садитесь в машину и приготовьтесь к самой веселой поездке в своей жизни! \
+			Вы можете таранить любых встреченных космонавтов и запихивать их в свою машину, похищать и запирать внутри до тех пор, пока \
+			кто-нибудь не спасет их или им не удастся выползти. Старайтесь не врезаться в стены или торговые автоматы, поскольку подпружиненные сиденья \
+			очень чувствительны. Теперь с нашим включенным в комплект защитным механизмом смазки, который защитит вас от любого злого дерьма!"
 	item = /obj/item/choice_beacon/vehicle/clown_car
 	cost = 15
 	restricted_roles = list("Clown")
@@ -81,8 +81,8 @@
 
 /datum/uplink_item/role_restricted/haunted_magic_eightball
 	name = "Haunted Magic Eightball"
-	desc = "Most magic eightballs are toys with dice inside. Although identical in appearance to the harmless toys, this occult device reaches into the spirit world to find its answers. \
-			Be warned, that spirits are often capricious or just little assholes. To use, simply speak your question aloud, then begin shaking."
+	desc = "Большинство волшебных восьмерок представляют собой игрушки с кубиками внутри. Хотя внешне это оккультное устройство идентично безобидным игрушкам, оно проникает в духовный мир, чтобы найти ответы. \
+			Будьте осторожны, духи часто бывают капризными или просто засранцами. Чтобы использовать, просто произнесите свой вопрос вслух, а затем начните трясти."
 	item = /obj/item/toy/eightball/haunted
 	cost = 2
 	restricted_roles = list("Curator")
@@ -90,10 +90,10 @@
 
 /datum/uplink_item/role_restricted/his_grace
 	name = "His Grace"
-	desc = "An incredibly dangerous weapon recovered from a station overcome by the grey tide. Once activated, He will thirst for blood and must be used to kill to sate that thirst. \
-	His Grace grants gradual regeneration and complete stun immunity to His wielder, but be wary: if He gets too hungry, He will become impossible to drop and eventually kill you if not fed. \
-	However, if left alone for long enough, He will fall back to slumber. \
-	To activate His Grace, simply unlatch Him."
+	desc = "Невероятно опасное оружие, найденное на станции, охваченной серым приливом. После активации Он будет жаждать крови, и его нужно будет использовать для убийства, чтобы утолить эту жажду. \
+	His Grace дарует своему владельцу постепенную регенерацию и полный иммунитет к оглушению, но будьте осторожны: если он слишком проголодается, его станет невозможно уронить, и в конечном итоге он убьет вас, если его не накормить. \
+	Однако, если оставить его одного на достаточно долгое время, Он снова заснет. \
+	Чтобы активировать Его Милость, просто разблокируйте Его."
 	item = /obj/item/his_grace
 	cost = 20
 	restricted_roles = list("Chaplain", "Assistant")
@@ -102,7 +102,7 @@
 
 /datum/uplink_item/role_restricted/clockwork_slab
 	name = "Clockwork Slab"
-	desc = "A reverse engineered clockwork slab. Is this really a good idea?."
+	desc = "Реверс-инжиниринг часового механизма. Это действительно хорошая идея?"
 	item = /obj/item/clockwork/slab/traitor
 	cost = 20
 	player_minimum = 20
@@ -111,7 +111,7 @@
 
 /datum/uplink_item/role_restricted/arcane_tome
 	name = "Arcane Tome"
-	desc = "A replica of a Nar'sian tome. This is probably a bad idea.."
+	desc = "Копия нар'сианского тома. Наверное это плохая идея.."
 	item = /obj/item/tome/traitor
 	cost = 20
 	player_minimum = 20
@@ -120,23 +120,23 @@
 
 /datum/uplink_item/role_restricted/explosive_hot_potato
 	name = "Exploding Hot Potato"
-	desc = "A potato rigged with explosives. On activation, a special mechanism is activated that prevents it from being dropped. \
-			The only way to get rid of it if you are holding it is to attack someone else with it, causing it to latch to that person instead."
+	desc = "Картошка, начиненная взрывчаткой. При активации срабатывает специальный механизм, предотвращающий его падение. \
+			Единственный способ избавиться от него, если вы его держите, — это атаковать им кого-то другого, в результате чего он вместо этого прицепится к этому человеку."
 	item = /obj/item/hot_potato/syndicate
 	cost = 4
 	restricted_roles = list("Cook", "Botanist", "Clown", "Mime")
 
 /datum/uplink_item/role_restricted/strange_seeds_10pack
 	name = "Pack of strange seeds"
-	desc = "Mysterious seeds as strange as their name implies. Spooky. These come in bulk"
+	desc = "Таинственные семена, столь же странные, как следует из их названия. Жуткий. Они приходят в большом количестве"
 	item = /obj/item/storage/box/strange_seeds_10pack
 	cost = 10
 	restricted_roles = list("Botanist")
 
 /datum/uplink_item/role_restricted/ez_clean_bundle
 	name = "EZ Clean Grenade Bundle"
-	desc = "A box with three cleaner grenades using the trademark Waffle Co. formula. Serves as a cleaner and causes acid damage to anyone standing nearby. \
-			The acid only affects carbon-based creatures."
+	desc = "Ящик с тремя гранатами-очистителями по формуле торговой марки Waffle Co. Служит очистителем и наносит кислотный урон всем, кто стоит рядом. \
+			Кислота действует только на существ, основанных на углероде."
 	item = /obj/item/storage/box/syndie_kit/ez_clean
 	cost = 6
 	surplus = 20
@@ -144,14 +144,14 @@
 
 /datum/uplink_item/role_restricted/goldenbox
 	name = "Gold Toolbox"
-	desc = "A gold plated plastitanium toolbox. It comes loaded with a full tool set including a AI detector multitool and combat gloves."
+	desc = "Ящик для инструментов из позолоченного пластика. В комплект поставки входит полный набор инструментов, включая мультитул-детектор ИИ и боевые перчатки."
 	item = /obj/item/storage/toolbox/plastitanium/gold_real
 	cost = 4 // Has syndie tools + gloves + a robust weapon
 	restricted_roles = list("Assistant", "Curator") //Curator due to this being made of gold - It fits the theme
 
 /datum/uplink_item/role_restricted/oldtoolboxclean // this is the fourth item relating to toolboxes to be placed into this godforsaken bloated uplink
 	name = "Ancient Toolbox"
-	desc = "An iconic toolbox design notorious with Assistants everywhere, this design was especially made to become more robust the more credits it has inside it! Tools and insulated gloves included."
+	desc = "Знаменитый дизайн ящика для инструментов, известный повсюду помощниками. Этот дизайн был специально создан для того, чтобы становиться тем надежнее, чем больше в нем кредитов! В комплект входят инструменты и изолирующие перчатки."
 	item = /obj/item/storage/toolbox/mechanical/old/clean
 	cost = 2 // with eighteen credits you are still weaker than a desword and without any of its defenses -- the scary part comes from collaborating with allies for a fifty eight force toolbox oh fuck
 	restricted_roles = list("Assistant")
@@ -159,8 +159,8 @@
 
 /datum/uplink_item/role_restricted/mimery
 	name = "Guide to Advanced Mimery Series"
-	desc = "The classical two part series on how to further hone your mime skills. Upon studying the series, the user should be able to make 3x1 invisible walls, and shoot bullets out of their fingers. \
-			Obviously only works for Mimes."
+	desc = "Классическая серия из двух частей о том, как отточить свои навыки пантомимы. Изучив серию, пользователь сможет создавать невидимые стены 3x1 и стрелять пулями из пальцев. \
+			Очевидно, работает только для мимов."
 	cost = 12
 	item = /obj/item/storage/box/syndie_kit/mimery
 	restricted_roles = list("Mime")
@@ -175,16 +175,16 @@
 
 /datum/uplink_item/role_restricted/ultrahonkpins
 	name = "Hilarious firing pin"
-	desc = "A single firing pin made for Clown agents, this firing pin makes any gun honk when fired if not a true clown! \
-	This firing pin also helps you fire the gun correctly. May the HonkMother HONK you agent."
+	desc = "Единственный боек, созданный для агентов-клоунов. Этот боек заставляет сигналить при выстреле любой пистолет, если только это не настоящий клоун! \
+	Этот ударник также помогает правильно стрелять. Пусть HonkMother посигналит вам, агент."
 	item = /obj/item/firing_pin/clown/ultra
 	cost = 1
 	restricted_roles = list("Clown")
 
 /datum/uplink_item/role_restricted/pressure_mod
 	name = "Kinetic Accelerator Pressure Mod"
-	desc = "A modification kit which allows Kinetic Accelerators to do greatly increased damage while indoors. \
-			Occupies 35% mod capacity."
+	desc = "Комплект модификации, позволяющий кинетическим ускорителям наносить значительно больший урон, находясь в помещении. \
+			Занимает 35% мощности мода."
 	item = /obj/item/borg/upgrade/modkit/indoors
 	cost = 5 //you need two for full damage, so total of 10 for maximum damage
 	limited_stock = 2 //you can't use more than two!
@@ -192,8 +192,8 @@
 
 /datum/uplink_item/role_restricted/kitchen_gun
 	name = "Kitchen Gun (TM)"
-	desc = "A revolutionary .45 caliber cleaning solution! Say goodbye to daily stains and dirty surfaces with Kitchen Gun (TM)! \
-	Just three shots from Kitchen Gun (TM), and it'll sparkle like new! Includes two extra ammunition clips!"
+	desc = "Революционное чистящее средство калибра .45! Попрощайтесь с ежедневными пятнами и грязными поверхностями с помощью Kitchen Gun (TM)! \
+	Всего три выстрела из Kitchen Gun (TM), и он засияет как новый! В комплект входят две дополнительные обоймы для боеприпасов!"
 	cost = 10
 	surplus = 40
 	restricted_roles = list("Cook", "Janitor")
@@ -201,89 +201,89 @@
 
 /datum/uplink_item/role_restricted/kitchen_gun_ammo
 	name = "Kitchen Gun (TM) .45 Magazine"
-	desc = "An extra eight bullets for an extra eight uses of Kitchen Gun (TM)!"
+	desc = "Дополнительные восемь пуль за дополнительные восемь использований Kitchen Gun (TM)!"
 	cost = 1
 	restricted_roles = list("Cook", "Janitor")
 	item = /obj/item/ammo_box/magazine/m45/kitchengun
 
 /datum/uplink_item/role_restricted/magillitis_serum
 	name = "Magillitis Serum Autoinjector"
-	desc = "A single-use autoinjector which contains an experimental serum that causes rapid muscular growth in Hominidae. \
-			Side-affects may include hypertrichosis, violent outbursts, and an unending affinity for bananas."
+	desc = "Одноразовый автоинъектор, содержащий экспериментальную сыворотку, вызывающую быстрый рост мышц у гоминид. \
+			Побочные эффекты могут включать гипертрихоз, вспышки гнева и бесконечную тягу к бананам."
 	item = /obj/item/reagent_containers/hypospray/medipen/magillitis
 	cost = 8
 	restricted_roles = list("Geneticist", "Chief Medical Officer")
 
 /datum/uplink_item/role_restricted/modified_syringe_gun
 	name = "Modified Syringe Gun"
-	desc = "A syringe gun that fires DNA injectors instead of normal syringes."
+	desc = "Шприц-пистолет, который стреляет инжекторами ДНК вместо обычных шприцев."
 	item = /obj/item/gun/syringe/dna
 	cost = 12
 	restricted_roles = list("Geneticist", "Chief Medical Officer")
 
 /datum/uplink_item/role_restricted/chemical_gun
 	name = "Reagent Dartgun"
-	desc = "A heavily modified syringe gun which is capable of synthesizing its own chemical darts using input reagents. \
-			Synthesizes one piercing 10 unit dart every 30 seconds up to a maximum of five. Can hold 100u of reagents."
+	desc = "Сильно модифицированный шприц-пистолет, способный синтезировать собственные химические дротики с использованием входных реагентов. \
+			Синтезирует один дротик на 10 единиц каждые 30 секунд, максимум до пяти. Вмещает 100 ед. реагентов."
 	item = /obj/item/gun/chem
 	cost = 10
 	restricted_roles = list("Chemist", "Chief Medical Officer")
 
 /datum/uplink_item/role_restricted/reverse_bear_trap
 	name = "Reverse Bear Trap"
-	desc = "An ingenious execution device worn on (or forced onto) the head. Arming it starts a 1-minute kitchen timer mounted on the bear trap. When it goes off, the trap's jaws will \
-	violently open, instantly killing anyone wearing it by tearing their jaws in half. To arm, attack someone with it while they're not wearing headgear, and you will force it onto their \
-	head after three seconds uninterrupted."
+	desc = "Гениальное устройство казни, надеваемое (или надеваемое) на голову. При постановке на охрану включается кухонный таймер на 1 минуту, установленный на медвежьей ловушке. Когда он взорвется, челюсти ловушки \
+	резко раскроются, мгновенно убивая любого, кто носит ее, разрывая челюсти пополам. Чтобы вооружиться, атакуйте им кого-нибудь, пока он не носит головного убора, и вы нанесете его на его голову \
+	через три секунды без перерыва."
 	cost = 5
 	item = /obj/item/reverse_bear_trap
 	restricted_roles = list("Clown")
 
 /datum/uplink_item/role_restricted/reverse_revolver
 	name = "Reverse Revolver"
-	desc = "A revolver that always fires at its user. \"Accidentally\" drop your weapon, then watch as the greedy corporate pigs blow their own brains all over the wall. \
-	The revolver itself is actually real. Only clumsy people, and clowns, can fire it normally. Comes in a box of hugs. Honk."
+	desc = "Револьвер, который всегда стреляет в своего владельца. \"Случайно\" уроните оружие и наблюдайте, как жадные корпоративные свиньи разносят себе мозги по всей стене. \
+	Сам револьвер на самом деле настоящий. Только неуклюжие люди и клоуны могут из него нормально стрелять. Поставляется в коробке для объятий. Посигнальте."
 	cost = 5
 	item = /obj/item/storage/box/hug/reverse_revolver
 	restricted_roles = list("Clown")
 
 /datum/uplink_item/role_restricted/taeclowndo_shoes
 	name = "Tae-clown-do Shoes"
-	desc = "A pair of shoes for the most elite agents of the honkmotherland. They grant the mastery of taeclowndo with some honk-fu moves as long as they're worn."
+	desc = "Пара обуви для самых элитных агентов Родины. Пока их носят, они позволяют освоить тэклоундо с некоторыми движениями хонк-фу."
 	cost = 7
 	item = /obj/item/clothing/shoes/clown_shoes/taeclowndo
 	restricted_roles = list("Clown")
 
 /datum/uplink_item/role_restricted/emitter_cannon
 	name = "Emitter Cannon"
-	desc = "A small emitter fitted into a gun case, do to size constraints and safety it can only shoot about ten times when fully charged."
+	desc = "Небольшой излучатель, встроенный в корпус пистолета, соответствует ограничениям по размеру и безопасности: при полной зарядке он может выстрелить только около десяти раз."
 	cost = 10 //Low ammo, and deals same as 10mm but emp-able // BLIEMOOD EDIT this rofl about same as 10 mm was fixed, robust weapon
 	item = /obj/item/gun/energy/emitter
 	restricted_roles = list("Chief Engineer", "Station Engineer", "Atmospheric Technician")
 
 /datum/uplink_item/role_restricted/crushmagboots
 	name = "Crushing Magboots"
-	desc = "A pair of extra-strength magboots that crush anyone you walk over."
+	desc = "Пара сверхпрочных магических сапог, которые раздавят любого, по кому вы пройдете."
 	cost = 2
 	item = /obj/item/clothing/shoes/magboots/crushing
 	restricted_roles = list("Chief Engineer", "Station Engineer", "Atmospheric Technician")
 
 /datum/uplink_item/role_restricted/turretbox
 	name = "Disposable Sentry Gun"
-	desc = "A disposable sentry gun deployment system cleverly disguised as a toolbox, apply wrench for functionality."
+	desc = "Одноразовая система развертывания турели, искусно замаскированная под ящик для инструментов, функциональна."
 	item = /obj/item/storage/toolbox/emergency/turret
 	cost = 5
 	restricted_roles = list("Station Engineer")
 
 /datum/uplink_item/role_restricted/combat_rcd
 	name = "Syndicate RCD"
-	desc = "Special RCD capable to destroy reinforced walls and have 500 matter units instead of 100."
+	desc = "Специальное УЗО, способное разрушать усиленные стены и имеющее 500 единиц материи вместо 100."
 	cost = 6
 	item = /obj/item/construction/rcd/combat
 	restricted_roles = list("Chief Engineer", "Station Engineer", "Atmospheric Technician")
 
 /datum/uplink_item/role_restricted/gbs
 	name = "GBS virus bottle"
-	desc = "A bottle containing Gravitokinetic Bipotential SADS culture. Also known as GBS, extremely deadly virus."
+	desc = "Бутылка, содержащая гравитокинетическую бипотенциальную культуру SADS. Также известный как GBS, чрезвычайно смертельный вирус."
 	item = /obj/item/reagent_containers/glass/bottle/gbs
 	cost = 12
 	surplus = 0
@@ -291,42 +291,42 @@
 
 /datum/uplink_item/role_restricted/energizedfireaxe
 	name = "Energized Fire Axe"
-	desc = "A fire axe with a massive energy charge built into it. Upon striking someone while charged it will throw them backwards while stunning them briefly, but will take some time to charge up again. It is also much sharper than a regular axe and can pierce light armor."
+	desc = "Пожарный топор со встроенным в него мощным энергетическим зарядом. При ударе кого-то, пока он заряжен, он отбросит его назад и на короткое время оглушит, но для повторного заряда потребуется некоторое время. Он также намного острее обычного топора и может пробить легкую броню."
 	item = /obj/item/fireaxe/energized
 	cost = 4
 	restricted_roles = list("Chief Engineer", "Station Engineer", "Atmospheric Technician")
 
 /datum/uplink_item/role_restricted/KS23
 	name = "KS-23 shotgun"
-	desc = "War crimes are fun!"
+	desc = "Военные преступления – это весело!"
 	item = /obj/item/gun/ballistic/shotgun/KS23/Inquisitor
 	cost = 5
 	restricted_roles = list("Chaplain")
 
 /datum/uplink_item/role_restricted/slug23
 	name = "KS-23 slug box"
-	desc = "8 lead slugs."
+	desc = "8 свинцовых пуль."
 	item = /obj/item/ammo_box/slug23
 	cost = 1
 	restricted_roles = list("Chaplain")
 
 /datum/uplink_item/role_restricted/slug_rubber23
 	name = "KS-23 rubber slug box"
-	desc = "8 rubber slugs."
+	desc = "8 резиновых пуль."
 	item = /obj/item/ammo_box/slug_rubber23
 	cost = 1
 	restricted_roles = list("Chaplain")
 
 /datum/uplink_item/role_restricted/buckshot23
 	name = "KS-23 buckshot box"
-	desc = "8 buckshots."
+	desc = "8 картечи."
 	item = /obj/item/ammo_box/buckshot23
 	cost = 1
 	restricted_roles = list("Chaplain")
 
 /datum/uplink_item/role_restricted/rubbershot23
 	name = "KS-23 rubbershot box"
-	desc = "8 rubber shots."
+	desc = "8 патронов с резиновой дробью."
 	item = /obj/item/ammo_box/rubbershot23
 	cost = 1
 	restricted_roles = list("Chaplain")

@@ -2,27 +2,27 @@
 
 /obj/item/wrench/caravan
 	icon_state = "wrench_caravan"
-	desc = "A prototype of a new wrench design, allegedly the red color scheme makes it go faster."
+	desc = "Прототип гаечного ключа новой конструкции, предположительно, красная цветовая гамма заставляет его работать быстрее."
 	name = "experimental wrench"
 	toolspeed = 0.3
 
 /obj/item/screwdriver/caravan
 	icon_state = "screwdriver_caravan"
-	desc = "A prototype of a new screwdriver design, allegedly the red color scheme makes it go faster."
+	desc = "Прототип отвертки новой конструкции, якобы красная цветовая гамма заставляет ее работать быстрее."
 	name = "experimental screwdriver"
 	toolspeed = 0.3
 	random_color = FALSE
 
 /obj/item/wirecutters/caravan
 	icon_state = "cutters_caravan"
-	desc = "A prototype of a new wirecutter design, allegedly the red color scheme makes it go faster."
+	desc = "Прототип новой конструкции кусачек, предположительно, красная цветовая гамма заставляет его работать быстрее."
 	name = "experimental wirecutters"
 	toolspeed = 0.3
 	random_color = FALSE
 
 /obj/item/crowbar/red/caravan
 	icon_state = "crowbar_caravan"
-	desc = "A prototype of a new crowbar design, allegedly the red color scheme makes it go faster."
+	desc = "Прототип новой конструкции лома, предположительно красная цветовая гамма заставляет его двигаться быстрее."
 	name = "experimental crowbar"
 	toolspeed = 0.3
 
@@ -51,7 +51,7 @@
 
 /obj/machinery/computer/shuttle/caravan/trade1
 	name = "Small Freighter Shuttle Console"
-	desc = "Used to control the Small Freighter."
+	desc = "Используется для управления малым грузовым судном."
 	circuit = /obj/item/circuitboard/computer/caravan/trade1
 	shuttleId = "caravantrade1"
 	possible_destinations = "whiteship_away;whiteship_home;whiteship_z4;whiteship_lavaland;caravantrade1_custom;caravantrade1_ambush"
@@ -66,7 +66,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/caravan/trade1
 	name = "Small Freighter Navigation Computer"
-	desc = "Used to designate a precise transit location for the Small Freighter."
+	desc = "Используется для обозначения точного места транзита малого грузового судна."
 	shuttleId = "caravantrade1"
 	lock_override = NONE
 	shuttlePortId = "caravantrade1_custom"
@@ -78,7 +78,7 @@
 
 /obj/machinery/computer/shuttle/caravan/pirate
 	name = "Pirate Cutter Shuttle Console"
-	desc = "Used to control the Pirate Cutter."
+	desc = "Используется для управления пиратским катером."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	light_color = LIGHT_COLOR_RED
@@ -88,7 +88,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/caravan/pirate
 	name = "Pirate Cutter Navigation Computer"
-	desc = "Used to designate a precise transit location for the Pirate Cutter."
+	desc = "Используется для обозначения точного места транзита пиратского катера."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "caravanpirate"
@@ -101,7 +101,7 @@
 
 /obj/machinery/computer/shuttle/caravan/syndicate1
 	name = "Syndicate Fighter Shuttle Console"
-	desc = "Used to control the Syndicate Fighter."
+	desc = "Используется для управления бойцом Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	light_color = LIGHT_COLOR_RED
@@ -112,7 +112,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/caravan/syndicate1
 	name = "Syndicate Fighter Navigation Computer"
-	desc = "Used to designate a precise transit location for the Syndicate Fighter."
+	desc = "Используется для обозначения точного места транзита бойца Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "caravansyndicate1"
@@ -125,7 +125,7 @@
 
 /obj/machinery/computer/shuttle/caravan/syndicate2
 	name = "Syndicate Fighter Shuttle Console"
-	desc = "Used to control the Syndicate Fighter."
+	desc = "Используется для управления бойцом Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	req_access = list(ACCESS_SYNDICATE)
@@ -136,7 +136,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/caravan/syndicate2
 	name = "Syndicate Fighter Navigation Computer"
-	desc = "Used to designate a precise transit location for the Syndicate Fighter."
+	desc = "Используется для обозначения точного места транзита бойца Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "caravansyndicate2"
@@ -149,7 +149,7 @@
 
 /obj/machinery/computer/shuttle/caravan/syndicate3
 	name = "Syndicate Drop Ship Console"
-	desc = "Used to control the Syndicate Drop Ship."
+	desc = "Используется для управления десантным кораблем Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	req_access = list(ACCESS_SYNDICATE)
@@ -160,7 +160,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/caravan/syndicate3
 	name = "Syndicate Drop Ship Navigation Computer"
-	desc = "Used to designate a precise transit location for the Syndicate Drop Ship."
+	desc = "Используется для обозначения точного места транзита десантного корабля Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "caravansyndicate3"
@@ -173,7 +173,7 @@
 
 /obj/machinery/computer/shuttle/caravan/syndicate4
 	name = "SBC Starfury Console"
-	desc = "Used to control the Syndicate Drop Ship."
+	desc = "Используется для управления десантным кораблем Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	req_access = list(ACCESS_SYNDICATE)
@@ -197,7 +197,7 @@
 */
 /obj/machinery/computer/shuttle/ds_syndicate
 	name = "Starfury Navigation Computer"
-	desc = "A console that controls the Syndicate Drop Ship."
+	desc = "Консоль, управляющая десантным кораблем Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	circuit = /obj/item/circuitboard/computer/ds_syndicate

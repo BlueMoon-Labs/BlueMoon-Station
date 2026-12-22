@@ -1,6 +1,6 @@
 /obj/item/clothing/accessory/ring/syntech/winterschock
 	name = "Ouroboros"
-	desc = "An expensive and personally customized version of the normalizer ring with few modifications"
+	desc = "Дорогая и индивидуально настроенная версия кольца нормализатора с небольшими модификациями."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/gloves.dmi'
 	icon_state = "ouroboros"
 	var/current_normalized_size = 1
@@ -54,7 +54,7 @@
 // copypaste from /obj/item/clothing/gloves/combat/maid/civil
 /obj/item/clothing/gloves/toggled/hug/combat_maid_civil
 	name = "Combat Maid Sleeves"
-	desc = "These 'tactical' gloves and sleeves are fireproof and electrically insulated. Warm to boot."
+	desc = "Эти «тактические» перчатки и нарукавники пожаробезопасны и электрически изолированы. Тепло в придачу."
 	icon_state = "syndimaid_arms"
 	item_state = "blackgloves"
 	strip_delay = 80
@@ -69,7 +69,7 @@
 // copypaste from /obj/item/clothing/gloves/poly_evening
 /obj/item/clothing/gloves/toggled/hug/poly_evening
 	name = "Polychromic evening gloves"
-	desc = "Thin, pretty polychromic gloves intended for use in regal feminine attire."
+	desc = "Тонкие, красивые полихромные перчатки, предназначенные для использования в царственном женском наряде."
 	icon = 'modular_bluemoon/icons/obj/clothing/gloves.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hands.dmi'
 	icon_state = "poly_evening"
@@ -94,7 +94,7 @@
 
 /obj/item/clothing/gloves/color/black/transparent
 	name = "Transparent Gloves"
-	desc = "Regular gloves made of transparent material."
+	desc = "Обычные перчатки из прозрачного материала."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/gloves.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/gloves.dmi'
 	icon_state = "transparent_gloves"
@@ -102,7 +102,7 @@
 
 /obj/item/modkit/hardlight_gloves_kit
 	name = "Fingerless hardlight gloves Kit"
-	desc = "A modkit for making a gripper gloves into a Fingerless hardlight gloves."
+	desc = "Модкомплект для превращения перчаток-грипперов в перчатки Hardlight без пальцев."
 	icon_state = "gloves_kit"
 	product = /obj/item/clothing/gloves/tackler/hardlight_gloves
 	fromitem = list(/obj/item/clothing/gloves/tackler)
@@ -118,11 +118,11 @@
 		return
 	switch(select_type)
 		if("Gripper gloves")
-			desc = "A modkit for making a gripper gloves into a Fingerless hardlight gloves."
+			desc = "Модкомплект для превращения перчаток-грипперов в перчатки Hardlight без пальцев."
 			product = /obj/item/clothing/gloves/tackler/hardlight_gloves
 			fromitem = list(/obj/item/clothing/gloves/tackler)
 		if("Guerrilla Gloves")
-			desc = "A modkit for making a Guerrilla Gloves into a Fingerless hardlight gloves."
+			desc = "Модкомплект для превращения партизанских перчаток в перчатки без пальцев с жестким освещением."
 			product = /obj/item/clothing/gloves/tackler/combat/insulated/hardlight_gloves
 			fromitem = list(/obj/item/clothing/gloves/tackler/combat/insulated)
 

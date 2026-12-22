@@ -9,7 +9,7 @@
  */
 /obj/effect/spawner/abandoned_crate
 	name = "abandoned crate loot spawner"
-	desc = "i feel lucky"
+	desc = "я чувствую себя удачливым"
 	/// Associative list with actual loot: item_type = quantity
 	var/list/loot
 

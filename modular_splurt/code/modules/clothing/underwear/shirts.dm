@@ -1,6 +1,6 @@
 /obj/item/clothing/underwear/shirt/top/bra_cow
 	name = "cow-kini bra"
-	desc = "Moo."
+	desc = "Муу."
 	body_parts_covered = CHEST
 	icon_state = "bra_cow"
 	icon = 'modular_splurt/icons/obj/clothing/underwear.dmi'

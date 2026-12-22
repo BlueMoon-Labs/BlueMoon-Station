@@ -2,7 +2,7 @@
 
 /obj/item/autosurgeon
 	name = "autosurgeon"
-	desc = "A device that automatically inserts an implant or organ into the user without the hassle of extensive surgery. It has a slot to insert implants/organs and a screwdriver slot for removing accidentally added items."
+	desc = "Устройство, которое автоматически вводит имплантат или орган пользователю без необходимости проведения обширной хирургической операции. Он имеет слот для установки имплантатов/органов и слот для отвертки для удаления случайно добавленных предметов."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "autoimplanter"
 	item_state = "nothing"
@@ -38,7 +38,7 @@
 	if(uses != INFINITE)
 		uses--
 	if(!uses)
-		desc = "[initial(desc)] Looks like it's been used up."
+		desc = "[initial(desc)] Похоже, он израсходован."
 
 /obj/item/autosurgeon/attack_self_tk(mob/user)
 	return //stops TK fuckery
@@ -78,16 +78,16 @@
 		if(uses != INFINITE)
 			uses--
 		if(!uses)
-			desc = "[initial(desc)] Looks like it's been used up."
+			desc = "[initial(desc)] Похоже, он израсходован."
 	return TRUE
 
 /obj/item/autosurgeon/cmo
-	desc = "A single use autosurgeon that contains a medical heads-up display augment. A screwdriver can be used to remove it, but implants can't be placed back in."
+	desc = "Одноразовый автохирург, оснащенный медицинским проекционным дисплеем. Для его удаления можно использовать отвертку, но имплантаты нельзя вставить обратно."
 	uses = 1
 	starting_organ = /obj/item/organ/cyberimp/eyes/hud/medical
 
 /obj/item/autosurgeon/gloweyes
-	desc = "A single use autosurgeon that contains a set of Luminescent Eyes augments. A screwdriver can be used to remove it, but implants can't be placed back in."
+	desc = "Одноразовый автохирург, содержащий набор дополнений «Люминесцентные глаза». Для его удаления можно использовать отвертку, но имплантаты нельзя вставить обратно."
 	uses = 1
 	starting_organ = /obj/item/organ/eyes/robotic/toggled/glow
 
@@ -201,7 +201,7 @@
 
 /obj/item/storage/box/cyber_implants
 	name = "boxed cybernetic implants"
-	desc = "A sleek, sturdy box."
+	desc = "Стильная, прочная коробка."
 	icon_state = "syndiebox"
 	illustration = "cyber_implants"
 	var/list/boxed = list(
@@ -219,36 +219,36 @@
 
 /obj/item/autosurgeon/penis
 	name = "autosurgeon (penis)"
-	desc = "A single use autosurgeon that contains a penis. A screwdriver can be used to remove it, but implants can't be placed back in."
+	desc = "Одноразовый автохирург, содержащий пенис. Для его удаления можно использовать отвертку, но имплантаты нельзя вставить обратно."
 	uses = 1
 	starting_organ = /obj/item/organ/genital/penis
 
 /obj/item/autosurgeon/testicles
 	name = "autosurgeon (testicles)"
-	desc = "A single use autosurgeon that contains a set of testicles. A screwdriver can be used to remove it, but implants can't be placed back in."
+	desc = "Одноразовый автохирург, содержащий набор яичек. Для его удаления можно использовать отвертку, но имплантаты нельзя вставить обратно."
 	uses = 1
 	starting_organ = /obj/item/organ/genital/testicles
 
 /obj/item/autosurgeon/vagina
 	name = "autosurgeon (vagina)"
-	desc = "A single use autosurgeon that contains a vagina. A screwdriver can be used to remove it, but implants can't be placed back in."
+	desc = "Одноразовый аутохирург, содержащий влагалище. Для его удаления можно использовать отвертку, но имплантаты нельзя вставить обратно."
 	uses = 1
 	starting_organ = /obj/item/organ/genital/vagina
 
 /obj/item/autosurgeon/breasts
 	name = "autosurgeon (breasts)"
-	desc = "A single use autosurgeon that contains a set of breasts. A screwdriver can be used to remove it, but implants can't be placed back in."
+	desc = "Одноразовый автохирург, содержащий набор грудей. Для его удаления можно использовать отвертку, но имплантаты нельзя вставить обратно."
 	uses = 1
 	starting_organ = /obj/item/organ/genital/breasts
 
 /obj/item/autosurgeon/womb
 	name = "autosurgeon (womb)"
-	desc = "A single use autosurgeon that contains a womb. A screwdriver can be used to remove it, but implants can't be placed back in."
+	desc = "Одноразовый автохирург, содержащий матку. Для его удаления можно использовать отвертку, но имплантаты нельзя вставить обратно."
 	uses = 1
 	starting_organ = /obj/item/organ/genital/womb
 
 /obj/item/autosurgeon/breathing_tube
 	name = "autosurgeon (breathing_tube)"
-	desc = "A single use autosurgeon that contains a breathing tube. A screwdriver can be used to remove it, but implants can't be placed back in."
+	desc = "Одноразовый автохирург с дыхательной трубкой. Для его удаления можно использовать отвертку, но имплантаты нельзя вставить обратно."
 	uses = 1
 	starting_organ = /obj/item/organ/cyberimp/mouth/breathing_tube

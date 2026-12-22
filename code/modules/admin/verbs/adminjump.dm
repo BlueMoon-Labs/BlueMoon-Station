@@ -1,6 +1,6 @@
 /client/proc/jumptoarea(area/A in GLOB.sortedAreas)
 	set name = "Jump to Area"
-	set desc = "Area to jump to"
+	set desc = "Область, куда можно прыгнуть"
 	set category = "Admin.Game"
 	if(!src.holder)
 		to_chat(src, "Only administrators may use this command.", confidential = TRUE)
@@ -99,7 +99,7 @@
 /client/proc/Getmob(mob/M in GLOB.mob_list - GLOB.dummy_mob_list)
 	set category = "Admin.Game"
 	set name = "Get Mob"
-	set desc = "Mob to teleport"
+	set desc = "Моб для телепортации"
 	if(!src.holder)
 		to_chat(src, "Only administrators may use this command.", confidential = TRUE)
 		return
@@ -115,7 +115,7 @@
 /client/proc/Getkey()
 	set category = "Admin.Game"
 	set name = "Get Key"
-	set desc = "Key to teleport"
+	set desc = "Ключ для телепортации"
 
 	if(!src.holder)
 		to_chat(src, "Only administrators may use this command.", confidential = TRUE)
@@ -177,7 +177,7 @@
 
 /client/proc/admin_jump_to()
 	set name = "Admin Jump To"
-	set desc = "Open the unified jump to interface"
+	set desc = "Откройте единый переход к интерфейсу"
 	set category = "Admin.Game"
 	if(!src.holder)
 		to_chat(src, "Only administrators may use this command.", confidential = TRUE)

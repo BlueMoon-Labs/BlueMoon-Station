@@ -3,7 +3,7 @@
 	name = "sucking machine"
 	icon_state = "Off"
 	item_state = "Off"
-	desc = "A pocket sized pump and tubing assembly designed to collect and store products from mammary glands."
+	desc = "Карманный насос и комплект трубок, предназначенный для сбора и хранения продуктов молочных желез."
 
 	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_POCKETS
 
@@ -69,7 +69,7 @@
 	name = "cock milker"
 	icon_state = "PenisOff"
 	item_state = "PenisOff"
-	desc = "A pocket sized pump and tubing assembly designed to collect and store products from the penis."
+	desc = "Карманный комплект насоса и трубок, предназначенный для сбора и хранения продуктов из полового члена."
 	target_organ = ORGAN_SLOT_PENIS
 
 /obj/item/sucking_machine/penis/update_icon_state()

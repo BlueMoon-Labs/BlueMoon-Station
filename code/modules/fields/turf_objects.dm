@@ -1,7 +1,7 @@
 
 /obj/effect/abstract/proximity_checker/advanced
 	name = "field"
-	desc = "Why can you see energy fields?!"
+	desc = "Почему вы можете видеть энергетические поля?!"
 	icon = null
 	icon_state = null
 	alpha = 0
@@ -21,11 +21,11 @@
 
 /obj/effect/abstract/proximity_checker/advanced/center
 	name = "field anchor"
-	desc = "No."
+	desc = "Нет."
 
 /obj/effect/abstract/proximity_checker/advanced/field_turf
 	name = "energy field"
-	desc = "Get off my turf!"
+	desc = "Уйди с моей территории!"
 
 /obj/effect/abstract/proximity_checker/advanced/field_turf/CanAllowThrough(atom/movable/AM, turf/target)
 	. = ..()
@@ -50,7 +50,7 @@
 
 /obj/effect/abstract/proximity_checker/advanced/field_edge
 	name = "energy field edge"
-	desc = "Edgy description here."
+	desc = "Пикантное описание здесь."
 
 /obj/effect/abstract/proximity_checker/advanced/field_edge/CanAllowThrough(atom/movable/AM, turf/target)
 	. = ..()

@@ -18,7 +18,7 @@
 /mob/living/simple_animal/hostile/construct/proteon
 	name = "Proteon"
 	real_name = "Proteon"
-	desc = "A weaker construct meant to scour ruins for objects of Nar'Sie's affection. Those barbed claws are no joke."
+	desc = "Более слабая конструкция, предназначенная для обыскивания руин в поисках объектов привязанности Нар'Си. Эти колючие когти – не шутка."
 	icon_state = "proteon"
 	icon_living = "proteon"
 	maxHealth = 35

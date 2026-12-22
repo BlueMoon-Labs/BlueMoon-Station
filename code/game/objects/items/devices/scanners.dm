@@ -13,7 +13,7 @@ GENETICS SCANNER
 
 /obj/item/t_scanner
 	name = "\improper T-ray scanner"
-	desc = "A terahertz-ray emitter and scanner used to detect underfloor objects such as cables and pipes."
+	desc = "Излучатель и сканер терагерцового излучения, используемый для обнаружения объектов под полом, таких как кабели и трубы."
 	custom_price = PRICE_REALLY_CHEAP
 	icon = 'icons/obj/device.dmi'
 	icon_state = "t-ray0"
@@ -1102,7 +1102,7 @@ GENETICS SCANNER
 /obj/item/healthanalyzer/wound
 	name = "first aid analyzer"
 	icon_state = "adv_spectrometer"
-	desc = "A prototype MeLo-Tech medical scanner used to diagnose injuries and recommend treatment for serious wounds, but offers no further insight into the patient's health. You hope the final version is less annoying to read!"
+	desc = "Прототип медицинского сканера MeLo-Tech используется для диагностики травм и рекомендаций по лечению серьезных ран, но не дает дополнительной информации о состоянии здоровья пациента. Вы надеетесь, что финальная версия будет менее утомительной для чтения!"
 	offers_discharge = FALSE
 	var/next_encouragement
 	var/greedy
@@ -1435,7 +1435,7 @@ GENETICS SCANNER
 	to_chat(user, examine_block(results))
 
 /obj/item/analyzer/ranged
-	desc = "A hand-held scanner which uses advanced spectroscopy and infrared readings to analyze gases as a distance. Alt-Click to use the built in barometer function."
+	desc = "Ручной сканер, который использует передовую спектроскопию и инфракрасные показания для анализа газов на расстоянии. Alt-Click, чтобы использовать встроенную функцию барометра."
 	name = "long-range analyzer"
 	icon = 'icons/obj/device.dmi'
 	icon_state = "ranged_analyzer"
@@ -1452,7 +1452,7 @@ GENETICS SCANNER
 
 /obj/item/slime_scanner
 	name = "slime scanner"
-	desc = "A device that analyzes a slime's internal composition and measures its stats."
+	desc = "Устройство, которое анализирует внутренний состав слизи и измеряет его характеристики."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "adv_spectrometer"
 	item_state = "analyzer"
@@ -1539,7 +1539,7 @@ GENETICS SCANNER
 	item_state = "healthanalyzer"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/medical_righthand.dmi'
-	desc = "A hand-held scanner for analyzing someones gene sequence on the fly. Hold near a DNA console to update the internal database."
+	desc = "Ручной сканер для анализа последовательности чьих-либо генов на лету. Держите рядом с консолью ДНК, чтобы обновить внутреннюю базу данных."
 	flags_1 = CONDUCT_1
 	item_flags = NOBLUDGEON
 	slot_flags = ITEM_SLOT_BELT

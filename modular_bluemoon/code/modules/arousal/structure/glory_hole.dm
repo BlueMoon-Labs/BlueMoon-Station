@@ -1,6 +1,6 @@
 /obj/structure/chair/gloryhole
 	name = "glory hole"
-	desc = "A restraining device in the wall box. It provides easier access to the victim's genitalia and other holes."
+	desc = "Удерживающее устройство в настенной коробке. Это обеспечивает более легкий доступ к гениталиям жертвы и другим отверстиям."
 	icon = 'modular_bluemoon/icons/obj/structures/lewd_devices.dmi'
 	icon_state = "gloryhole"
 	var/over_state = "nothing"
@@ -303,7 +303,7 @@
 
 /obj/item/gloryhole_kit
 	name = "gloryhole construction kit"
-	desc = "Construction requires a screwdriver. Put it on the ground first!"
+	desc = "Для сборки потребуется отвертка. Сначала положи его на землю!"
 	icon = 'modular_bluemoon/icons/obj/structures/lewd_devices.dmi'
 	icon_state = "kit"
 	throwforce = 0

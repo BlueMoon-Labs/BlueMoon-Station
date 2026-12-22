@@ -748,7 +748,7 @@
 /area/maintenance/central/frozen/upper)
 "LW" = (
 /obj/machinery/door/airlock{
-	desc = "A small bathroom with a sink, toilet and shower.";
+	desc = "Небольшая ванная комната с раковиной, туалетом и душем.";
 	name = "Bathroom"
 	},
 /turf/open/floor/plasteel/freezer,

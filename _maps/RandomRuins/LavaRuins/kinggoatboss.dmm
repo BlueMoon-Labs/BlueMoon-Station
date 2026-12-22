@@ -27,7 +27,7 @@
 "h" = (
 /obj/effect/mob_spawn/human/miner{
 	assignedrole = "null";
-	desc = "Seems this miner tried to cheese the arena using bluespace crystals. Did not turn out well";
+	desc = "Кажется, этот шахтер пытался зачистить арену, используя блюспейс кристаллы. Не получилось хорошо";
 	mob_gender = "female";
 	mob_name = "Lyna Lavas";
 	name = "Lyna Lavas"

@@ -1,6 +1,6 @@
 /datum/skill/level/dwarfy/blacksmithing
 	name = "Blacksmithing"
-	desc = "Making metal into fancy shapes using heat and force. Higher levels increase both your working speed at an anvil as well as the quality of your works."
+	desc = "Придание металлу причудливых форм с использованием тепла и силы. Более высокие уровни увеличивают как скорость вашей работы на наковальне, так и качество ваших работ."
 	name_color = COLOR_FLOORTILE_GRAY
 	skill_traits = list(SKILL_SANITY, SKILL_INTELLIGENCE, SKILL_USE_TOOL, SKILL_TRAINING_TOOL)
 	ui_category = SKILL_UI_CAT_MISC

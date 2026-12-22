@@ -56,7 +56,7 @@
 		typeofmeat = H.dna.species.meat
 	var/obj/item/reagent_containers/food/snacks/meat/slab/human/newmeat = new typeofmeat
 	newmeat.name = "fatty meat"
-	newmeat.desc = "Extremely fatty tissue taken from a patient."
+	newmeat.desc = "Чрезвычайно жировая ткань, взятая у пациента."
 	newmeat.subjectname = H.real_name
 	newmeat.subjectjob = H.job
 	newmeat.reagents.add_reagent (/datum/reagent/consumable/nutriment, (removednutriment / 15)) //To balance with nutriment_factor of nutriment

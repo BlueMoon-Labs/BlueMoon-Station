@@ -1209,7 +1209,7 @@
 "asH" = (
 /obj/structure/closet/secure_closet/genpop,
 /obj/item/radio/headset{
-	desc = "An updated, modular intercom that fits over the head. Takes encryption keys. It looks like it has been modified to not broadcast.";
+	desc = "Обновленный модульный домофон, который крепится через голову. Берет ключи шифрования. Похоже, его изменили, чтобы он не транслировался.";
 	name = "prisoner headset";
 	prison_radio = 1
 	},
@@ -3519,7 +3519,7 @@
 /obj/structure/table/wood,
 /obj/item/paper_bin,
 /obj/item/pen{
-	desc = "Writes upside down!";
+	desc = "Пишет вверх ногами!";
 	name = "astronaut pen"
 	},
 /obj/machinery/door/window{
@@ -4074,7 +4074,7 @@
 	},
 /turf/open/floor/mineral/titanium/white{
 	barefootstep = "carpetbarefoot";
-	desc = "Stops the mentally unfit from hurting themselves";
+	desc = "Не дает психически нездоровым причинить себе вред";
 	heavyfootstep = "carpetbarefoot";
 	name = "Padded Floor"
 	},
@@ -5259,7 +5259,7 @@
 	},
 /turf/open/floor/mineral/titanium/white{
 	barefootstep = "carpetbarefoot";
-	desc = "Stops the mentally unfit from hurting themselves";
+	desc = "Не дает психически нездоровым причинить себе вред";
 	heavyfootstep = "carpetbarefoot";
 	name = "Padded Floor"
 	},
@@ -8039,7 +8039,7 @@
 /obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/mineral/titanium/white{
 	barefootstep = "carpetbarefoot";
-	desc = "Stops the mentally unfit from hurting themselves";
+	desc = "Не дает психически нездоровым причинить себе вред";
 	heavyfootstep = "carpetbarefoot";
 	name = "Padded Floor"
 	},
@@ -8135,7 +8135,7 @@
 	pixel_y = -36
 	},
 /obj/item/radio/headset{
-	desc = "An updated, modular intercom that fits over the head. Takes encryption keys. It looks like it has been modified to not broadcast.";
+	desc = "Обновленный модульный домофон, который крепится через голову. Берет ключи шифрования. Похоже, его изменили, чтобы он не транслировался.";
 	name = "prisoner headset";
 	prison_radio = 1
 	},
@@ -11992,7 +11992,7 @@
 "dPW" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/machinery/door/poddoor/shutters/preopen{
-	desc = "Privacy shutters for the Private Study. Stops people spying in on your game.";
+	desc = "Ставни конфиденциальности для частного кабинета. Не позволяет людям шпионить за вашей игрой.";
 	id = "PrivateStudy1";
 	name = "Privacy Shutters"
 	},
@@ -12294,7 +12294,7 @@
 "dVq" = (
 /obj/item/bikehorn{
 	color = "#000";
-	desc = "A horn off of a bicycle. This one has been charred to hell and back, yet somehow it still honks.";
+	desc = "Звуковой сигнал от велосипеда. Этот прогорел до чертиков и обратно, но почему-то все еще сигналит.";
 	name = "charred bike horn"
 	},
 /turf/closed/mineral/random/snow,
@@ -14276,7 +14276,7 @@
 /area/service/chapel/main)
 "eIy" = (
 /obj/machinery/door/airlock{
-	desc = "A place to read books.";
+	desc = "Место для чтения книг.";
 	id_tag = "PrivateStudy";
 	name = "Library"
 	},
@@ -16673,7 +16673,7 @@
 /area/service/chapel/main)
 "fDs" = (
 /mob/living/simple_animal/hostile/asteroid/wolf{
-	desc = "A captive winter hound with bits of flesh sticking from its jaws, that explains all the remains.";
+	desc = "Пленная зимняя гончая, из пасти которой торчат куски мяса, этим и объясняются все останки.";
 	name = "Klondike"
 	},
 /turf/open/floor/plating/snowed/smoothed/icemoon,
@@ -18530,32 +18530,32 @@
 /obj/item/clothing/shoes/winterboots,
 /obj/item/clothing/shoes/winterboots,
 /obj/item/radio/headset{
-	desc = "An updated, modular intercom that fits over the head. Takes encryption keys. It looks like it has been modified to not broadcast.";
+	desc = "Обновленный модульный домофон, который крепится через голову. Берет ключи шифрования. Похоже, его изменили, чтобы он не транслировался.";
 	name = "prisoner headset";
 	prison_radio = 1
 	},
 /obj/item/radio/headset{
-	desc = "An updated, modular intercom that fits over the head. Takes encryption keys. It looks like it has been modified to not broadcast.";
+	desc = "Обновленный модульный домофон, который крепится через голову. Берет ключи шифрования. Похоже, его изменили, чтобы он не транслировался.";
 	name = "prisoner headset";
 	prison_radio = 1
 	},
 /obj/item/radio/headset{
-	desc = "An updated, modular intercom that fits over the head. Takes encryption keys. It looks like it has been modified to not broadcast.";
+	desc = "Обновленный модульный домофон, который крепится через голову. Берет ключи шифрования. Похоже, его изменили, чтобы он не транслировался.";
 	name = "prisoner headset";
 	prison_radio = 1
 	},
 /obj/item/radio/headset{
-	desc = "An updated, modular intercom that fits over the head. Takes encryption keys. It looks like it has been modified to not broadcast.";
+	desc = "Обновленный модульный домофон, который крепится через голову. Берет ключи шифрования. Похоже, его изменили, чтобы он не транслировался.";
 	name = "prisoner headset";
 	prison_radio = 1
 	},
 /obj/item/radio/headset{
-	desc = "An updated, modular intercom that fits over the head. Takes encryption keys. It looks like it has been modified to not broadcast.";
+	desc = "Обновленный модульный домофон, который крепится через голову. Берет ключи шифрования. Похоже, его изменили, чтобы он не транслировался.";
 	name = "prisoner headset";
 	prison_radio = 1
 	},
 /obj/item/radio/headset{
-	desc = "An updated, modular intercom that fits over the head. Takes encryption keys. It looks like it has been modified to not broadcast.";
+	desc = "Обновленный модульный домофон, который крепится через голову. Берет ключи шифрования. Похоже, его изменили, чтобы он не транслировался.";
 	name = "prisoner headset";
 	prison_radio = 1
 	},
@@ -19219,7 +19219,7 @@
 /area/hallway/primary/starboard/fore)
 "gyg" = (
 /mob/living/simple_animal/hostile/asteroid/wolf{
-	desc = "A captive winter hound with bits of flesh sticking from its jaws, that explains all the remains.";
+	desc = "Пленная зимняя гончая, из пасти которой торчат куски мяса, этим и объясняются все останки.";
 	name = "Jäger"
 	},
 /turf/open/floor/plating/snowed/smoothed/icemoon,
@@ -19408,7 +19408,7 @@
 	},
 /mob/living/simple_animal/bot/medbot{
 	auto_patrol = 1;
-	desc = "A little medical robot, officially part of the Nanotrasen medical inspectorate. He looks somewhat underwhelmed.";
+	desc = "Маленький медицинский робот, официально входящий в состав медицинской инспекции НаноТрейзен. Он выглядит несколько расстроенным.";
 	name = "Experimentor Lab Medibot"
 	},
 /turf/open/floor/plasteel/dark,
@@ -23181,7 +23181,7 @@
 "hPa" = (
 /obj/structure/table,
 /obj/item/reagent_containers/food/snacks/hotdog{
-	desc = "Wow, they have it! GLIZZY!";
+	desc = "Вау, оно у них есть! ГЛИЗЗИ!";
 	name = "glizzy"
 	},
 /turf/open/floor/plasteel/cafeteria,
@@ -23961,7 +23961,7 @@
 	},
 /turf/open/floor/mineral/titanium/white{
 	barefootstep = "carpetbarefoot";
-	desc = "Stops the mentally unfit from hurting themselves";
+	desc = "Не дает психически нездоровым причинить себе вред";
 	heavyfootstep = "carpetbarefoot";
 	name = "Padded Floor"
 	},
@@ -24822,7 +24822,7 @@
 /area/maintenance/port/fore)
 "itE" = (
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: EXTERNAL AIRLOCK";
 	pixel_x = 32
@@ -24908,7 +24908,7 @@
 	dir = 8
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch for secure storage.";
+	desc = "Пульт дистанционного управления для безопасного хранения.";
 	id = "Secure Storage";
 	name = "Engineering Secure Storage";
 	pixel_x = 24;
@@ -25886,7 +25886,7 @@
 /area/command/bridge)
 "iNS" = (
 /obj/machinery/door/airlock{
-	desc = "A small bathroom with a sink, toilet and shower.";
+	desc = "Небольшая ванная комната с раковиной, туалетом и душем.";
 	id_tag = "Bath2";
 	name = "Bathroom"
 	},
@@ -27933,7 +27933,7 @@
 /area/service/theater)
 "jxR" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -28618,7 +28618,7 @@
 "jGp" = (
 /obj/structure/closet/secure_closet/genpop,
 /obj/item/radio/headset{
-	desc = "An updated, modular intercom that fits over the head. Takes encryption keys. It looks like it has been modified to not broadcast.";
+	desc = "Обновленный модульный домофон, который крепится через голову. Берет ключи шифрования. Похоже, его изменили, чтобы он не транслировался.";
 	name = "prisoner headset";
 	prison_radio = 1
 	},
@@ -31143,7 +31143,7 @@
 	},
 /obj/structure/table/reinforced,
 /obj/item/reagent_containers/food/drinks/britcup{
-	desc = "Kingston's personal cup.";
+	desc = "Персональный кубок Кингстона.";
 	pixel_x = 12;
 	pixel_y = 2
 	},
@@ -32753,7 +32753,7 @@
 /area/mine/eva)
 "laI" = (
 /mob/living/simple_animal/pet/cat/Runtime{
-	desc = "Meow.";
+	desc = "Мяу.";
 	gender = "male";
 	name = "Salem"
 	},
@@ -34406,7 +34406,7 @@
 /obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/mineral/titanium/white{
 	barefootstep = "carpetbarefoot";
-	desc = "Stops the mentally unfit from hurting themselves";
+	desc = "Не дает психически нездоровым причинить себе вред";
 	heavyfootstep = "carpetbarefoot";
 	name = "Padded Floor"
 	},
@@ -34426,7 +34426,7 @@
 /obj/effect/decal/cleanable/blood/gibs/human/body,
 /turf/open/floor/mineral/titanium/white{
 	barefootstep = "carpetbarefoot";
-	desc = "Stops the mentally unfit from hurting themselves";
+	desc = "Не дает психически нездоровым причинить себе вред";
 	heavyfootstep = "carpetbarefoot";
 	name = "Padded Floor"
 	},
@@ -36632,7 +36632,7 @@
 /area/tcommsat/computer)
 "mqq" = (
 /turf/closed/indestructible{
-	desc = "A wall impregnated with Fixium, able to withstand massive explosions with ease";
+	desc = "Стена, пропитанная Фиксиумом, способная легко выдержать мощные взрывы.";
 	icon_state = "riveted";
 	name = "hyper-reinforced wall"
 	},
@@ -38273,11 +38273,11 @@
 	dir = 4
 	},
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /mob/living/simple_animal/hostile/retaliate/bat/secbat{
-	desc = "An adorable fruit bat with a cute little hat, may or may not have a reputation for biting out eyeballs, or at least that's what the HoS'd tell you.";
+	desc = "Очаровательная фруктовая летучая мышь в милой маленькой шляпке может иметь, а может и не иметь репутацию человека, выкусывающего глазные яблоки, или, по крайней мере, так вам скажет HoS.";
 	name = "Colonel Chomps"
 	},
 /turf/open/floor/carpet,
@@ -39410,7 +39410,7 @@
 	},
 /turf/open/floor/mineral/titanium/white{
 	barefootstep = "carpetbarefoot";
-	desc = "Stops the mentally unfit from hurting themselves";
+	desc = "Не дает психически нездоровым причинить себе вред";
 	heavyfootstep = "carpetbarefoot";
 	name = "Padded Floor"
 	},
@@ -39801,7 +39801,7 @@
 "nsZ" = (
 /obj/structure/table/reinforced,
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления в холле медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Doors Control";
 	normaldoorcontrol = 1;
@@ -40880,7 +40880,7 @@
 /obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/mineral/titanium/white{
 	barefootstep = "carpetbarefoot";
-	desc = "Stops the mentally unfit from hurting themselves";
+	desc = "Не дает психически нездоровым причинить себе вред";
 	heavyfootstep = "carpetbarefoot";
 	name = "Padded Floor"
 	},
@@ -42459,7 +42459,7 @@
 "onq" = (
 /obj/structure/closet/secure_closet/genpop,
 /obj/item/radio/headset{
-	desc = "An updated, modular intercom that fits over the head. Takes encryption keys. It looks like it has been modified to not broadcast.";
+	desc = "Обновленный модульный домофон, который крепится через голову. Берет ключи шифрования. Похоже, его изменили, чтобы он не транслировался.";
 	name = "prisoner headset";
 	prison_radio = 1
 	},
@@ -42574,7 +42574,7 @@
 "opO" = (
 /obj/machinery/vending/coffee,
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: EXTERNAL AIRLOCK";
 	pixel_y = 32
@@ -44946,7 +44946,7 @@
 "piK" = (
 /obj/structure/table/glass,
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения продуктов в сырье и жидкости.";
 	pixel_y = 5
 	},
 /obj/item/stack/sheet/mineral/plasma{
@@ -46592,7 +46592,7 @@
 	dir = 1
 	},
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: EXTERNAL AIRLOCK";
 	pixel_y = 32
@@ -47214,7 +47214,7 @@
 	name = "Cell 3 Locker"
 	},
 /obj/item/radio/headset{
-	desc = "An updated, modular intercom that fits over the head. Takes encryption keys. It looks like it has been modified to not broadcast.";
+	desc = "Обновленный модульный домофон, который крепится через голову. Берет ключи шифрования. Похоже, его изменили, чтобы он не транслировался.";
 	name = "prisoner headset";
 	prison_radio = 1
 	},
@@ -48604,7 +48604,7 @@
 /area/science/robotics/lab)
 "quD" = (
 /mob/living/simple_animal/hostile/asteroid/wolf{
-	desc = "A captive winter hound with bits of flesh sticking from its jaws, that explains all the remains.";
+	desc = "Пленная зимняя гончая, из пасти которой торчат куски мяса, этим и объясняются все останки.";
 	name = "Reese"
 	},
 /turf/open/floor/plating/snowed/smoothed/icemoon,
@@ -48877,7 +48877,7 @@
 /area/maintenance/department/bridge)
 "qAZ" = (
 /obj/machinery/button/door{
-	desc = "A remote control-switch for secure storage.";
+	desc = "Пульт дистанционного управления для безопасного хранения.";
 	id = "Secure Storage";
 	name = "Engineering Secure Storage";
 	pixel_x = -24;
@@ -49946,7 +49946,7 @@
 "qSW" = (
 /obj/item/melee/baseball_bat{
 	attack_verb = list("punished","smacked","pulverised","cracked");
-	desc = "An old bat with dried blood filling its crooks and crevices, this bat is used to quench sadistic thirst. If the mind doesn't break to this torture device, the body will break.";
+	desc = "Старая летучая мышь с засохшей кровью, заполняющей складки и щели. Эта летучая мышь используется для утоления садистской жажды. Если разум не сломается перед этим орудием пыток, сломается тело.";
 	name = "\improper Mind Breaker"
 	},
 /obj/item/electropack,
@@ -51621,7 +51621,7 @@
 	dir = 4
 	},
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: EXTERNAL AIRLOCK";
 	pixel_y = -32
@@ -51676,7 +51676,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/table/wood,
 /obj/item/paicard{
-	desc = "A real Nanotrasen success, these personal AIs provide all of the companionship of an AI without any law related red-tape.";
+	desc = "Настоящий успех НаноТрейзена: эти персональные ИИ обеспечивают все возможности ИИ без какой-либо бюрократической волокиты, связанной с законом.";
 	name = "Nanotrasen-brand personal AI device exhibit"
 	},
 /obj/structure/cable{
@@ -52219,7 +52219,7 @@
 	pixel_y = 25
 	},
 /obj/item/radio/headset{
-	desc = "An updated, modular intercom that fits over the head. Takes encryption keys. It looks like it has been modified to not broadcast.";
+	desc = "Обновленный модульный домофон, который крепится через голову. Берет ключи шифрования. Похоже, его изменили, чтобы он не транслировался.";
 	name = "prisoner headset";
 	prison_radio = 1
 	},
@@ -52244,7 +52244,7 @@
 "rGP" = (
 /obj/structure/table,
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения продуктов в сырье и жидкости.";
 	pixel_y = 5
 	},
 /turf/open/floor/plasteel/white,
@@ -53139,7 +53139,7 @@
 	name = "south facing firelock"
 	},
 /obj/machinery/door/airlock{
-	desc = "A place to read books.";
+	desc = "Место для чтения книг.";
 	id_tag = "PrivateStudy";
 	name = "Library"
 	},
@@ -56397,7 +56397,7 @@
 /area/maintenance/department/science)
 "tbw" = (
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'BOMB RANGE";
+	desc = "Предупреждающий знак с надписью «ПОЛИГОН БОМБ».";
 	name = "BOMB RANGE"
 	},
 /turf/closed/wall,
@@ -59493,7 +59493,7 @@
 	icon_state = "4-8"
 	},
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: EXTERNAL AIRLOCK";
 	pixel_y = -32
@@ -61225,7 +61225,7 @@
 /area/hallway/primary/central)
 "uGa" = (
 /obj/machinery/door/airlock{
-	desc = "A small bathroom with a sink, toilet and shower.";
+	desc = "Небольшая ванная комната с раковиной, туалетом и душем.";
 	id_tag = "Bath1";
 	name = "Bathroom"
 	},
@@ -64800,7 +64800,7 @@
 "vQI" = (
 /obj/structure/closet/secure_closet/genpop,
 /obj/item/radio/headset{
-	desc = "An updated, modular intercom that fits over the head. Takes encryption keys. It looks like it has been modified to not broadcast.";
+	desc = "Обновленный модульный домофон, который крепится через голову. Берет ключи шифрования. Похоже, его изменили, чтобы он не транслировался.";
 	name = "prisoner headset";
 	prison_radio = 1
 	},
@@ -65212,7 +65212,7 @@
 /area/service/hydroponics/garden)
 "vYs" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -68426,7 +68426,7 @@
 	name = "north facing firelock"
 	},
 /obj/item/reagent_containers/food/snacks/hotdog{
-	desc = "Wow, they have it! GLIZZY!";
+	desc = "Вау, оно у них есть! ГЛИЗЗИ!";
 	name = "glizzy"
 	},
 /turf/open/floor/plasteel/white,
@@ -68905,7 +68905,7 @@
 /obj/structure/bed,
 /obj/item/bedsheet/cult,
 /obj/machinery/button/door{
-	desc = "Bolts the doors to the Library.";
+	desc = "Запирает двери в библиотеку.";
 	id = "PrivateStudy";
 	name = "Library Door Lock";
 	normaldoorcontrol = 1;
@@ -69831,7 +69831,7 @@
 	},
 /turf/open/floor/mineral/titanium/white{
 	barefootstep = "carpetbarefoot";
-	desc = "Stops the mentally unfit from hurting themselves";
+	desc = "Не дает психически нездоровым причинить себе вред";
 	heavyfootstep = "carpetbarefoot";
 	name = "Padded Floor"
 	},
@@ -70826,7 +70826,7 @@
 	dir = 8
 	},
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: EXTERNAL AIRLOCK";
 	pixel_y = 32
@@ -71327,7 +71327,7 @@
 /area/science)
 "yfP" = (
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: EXTERNAL AIRLOCK";
 	pixel_x = -32

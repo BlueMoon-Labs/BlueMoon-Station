@@ -1,6 +1,6 @@
 /obj/machinery/implantchair
 	name = "mindshield implanter"
-	desc = "Used to implant occupants with mindshield implants."
+	desc = "Используется для имплантации пассажирам имплантатов разумного щита."
 	icon = 'icons/obj/machines/implantchair.dmi'
 	icon_state = "implantchair"
 	density = TRUE
@@ -153,7 +153,7 @@
 
 /obj/machinery/implantchair/genepurge
 	name = "Genetic purifier"
-	desc = "Used to purge a human genome of foreign influences."
+	desc = "Используется для очистки генома человека от чужеродных влияний."
 	special = TRUE
 	special_name = "Purge genome"
 	injection_cooldown = 0
@@ -170,7 +170,7 @@
 
 /obj/machinery/implantchair/brainwash
 	name = "Neural Imprinter"
-	desc = "Used to <s>indoctrinate</s> rehabilitate hardened recidivists."
+	desc = "Используется для <s>идеологической обработки</s> реабилитации закоренелых рецидивистов."
 	special_name = "Imprint"
 	injection_cooldown = 3000
 	auto_inject = FALSE

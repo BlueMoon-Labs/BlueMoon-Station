@@ -1,7 +1,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/reaper
 	name = "Reaper of Terror"
-	desc = "A terrible-looking spider, she appears to have sharp claws and jaws, and her body is covered with tumors. You can see agony and thirst for blood in her glowing eyes.."
+	desc = "Ужасного вида паук, у нее острые когти и челюсти, а ее тело покрыто опухолями. В ее светящихся глазах можно увидеть агонию и жажду крови.."
 	ai_target_method = TS_DAMAGE_BRUTE
 	icon_state = "terror_reaper"
 	icon_living = "terror_reaper"

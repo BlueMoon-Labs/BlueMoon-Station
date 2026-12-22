@@ -17,13 +17,13 @@
 /datum/verbs/menu/Settings/verb/setup_character_appearance()
 	set name = "Character Preferences"
 	set category = "Preferences.Game"
-	set desc = "Open Character Preferences Window"
+	set desc = "Открыть окно настроек персонажа"
 	usr.client.prefs.ShowChoices(usr)
 
 /datum/verbs/menu/Settings/verb/setup_character()
 	set name = "Game Preferences"
 	set category = "Preferences.Game"
-	set desc = "Open Game Preferences Window"
+	set desc = "Открыть окно настроек игры"
 	usr.client.prefs.ui_interact(usr)
 
 //toggles
@@ -33,7 +33,7 @@
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Ghost/chatterbox, toggle_ghost_ears)()
 	set name = "Show/Hide GhostEars"
 	set category = "Preferences.Ghost"
-	set desc = "See All Speech"
+	set desc = "Посмотреть все выступления"
 	usr.client.prefs.chat_toggles ^= CHAT_GHOSTEARS
 	to_chat(usr, "As a ghost, you will now [(usr.client.prefs.chat_toggles & CHAT_GHOSTEARS) ? "see all speech in the world" : "only see speech from nearby mobs"].")
 	usr.client.prefs.save_pref_var("chat_toggles")
@@ -44,7 +44,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Ghost/chatterbox, toggle_ghost_ears)(
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Ghost/chatterbox, toggle_ghost_sight)()
 	set name = "Show/Hide GhostSight"
 	set category = "Preferences.Ghost"
-	set desc = "See All Emotes"
+	set desc = "Посмотреть все эмоции"
 	usr.client.prefs.chat_toggles ^= CHAT_GHOSTSIGHT
 	to_chat(usr, "As a ghost, you will now [(usr.client.prefs.chat_toggles & CHAT_GHOSTSIGHT) ? "see all emotes in the world" : "only see emotes from nearby mobs"].")
 	usr.client.prefs.save_pref_var("chat_toggles")
@@ -55,7 +55,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Ghost/chatterbox, toggle_ghost_sight)
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Ghost/chatterbox, toggle_ghost_whispers)()
 	set name = "Show/Hide GhostWhispers"
 	set category = "Preferences.Ghost"
-	set desc = "See All Whispers"
+	set desc = "Посмотреть все шепоты"
 	usr.client.prefs.chat_toggles ^= CHAT_GHOSTWHISPER
 	to_chat(usr, "As a ghost, you will now [(usr.client.prefs.chat_toggles & CHAT_GHOSTWHISPER) ? "see all whispers in the world" : "only see whispers from nearby mobs"].")
 	usr.client.prefs.save_pref_var("chat_toggles")
@@ -66,7 +66,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Ghost/chatterbox, toggle_ghost_whispe
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Ghost/chatterbox, toggle_ghost_radio)()
 	set name = "Show/Hide GhostRadio"
 	set category = "Preferences.Ghost"
-	set desc = "See All Radio Chatter"
+	set desc = "Просмотреть все Радио-чат"
 	usr.client.prefs.chat_toggles ^= CHAT_GHOSTRADIO
 	to_chat(usr, "As a ghost, you will now [(usr.client.prefs.chat_toggles & CHAT_GHOSTRADIO) ? "see radio chatter" : "not see radio chatter"].")
 	usr.client.prefs.save_pref_var("chat_toggles")
@@ -77,7 +77,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Ghost/chatterbox, toggle_ghost_radio)
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Ghost/chatterbox, toggle_ghost_pda)()
 	set name = "Show/Hide GhostPDA"
 	set category = "Preferences.Ghost"
-	set desc = "See All PDA Messages"
+	set desc = "Посмотреть все сообщения КПК"
 	usr.client.prefs.chat_toggles ^= CHAT_GHOSTPDA
 	to_chat(usr, "As a ghost, you will now [(usr.client.prefs.chat_toggles & CHAT_GHOSTPDA) ? "see all pda messages in the world" : "only see pda messages from nearby mobs"].")
 	usr.client.prefs.save_pref_var("chat_toggles")
@@ -92,7 +92,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Ghost/chatterbox, toggle_ghost_pda)()
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Ghost/chatterbox/Events, toggle_deathrattle)()
 	set name = "Toggle Deathrattle"
 	set category = "Preferences.Ghost"
-	set desc = "Death"
+	set desc = "Смерть"
 	usr.client.prefs.toggles ^= DISABLE_DEATHRATTLE
 	usr.client.prefs.save_pref_var("toggles")
 	to_chat(usr, "You will [(usr.client.prefs.toggles & DISABLE_DEATHRATTLE) ? "no longer" : "now"] get messages when a sentient mob dies.")
@@ -103,7 +103,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Ghost/chatterbox/Events, toggle_death
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Ghost/chatterbox/Events, toggle_arrivalrattle)()
 	set name = "Toggle Arrivalrattle"
 	set category = "Preferences.Ghost"
-	set desc = "New Player Arrival"
+	set desc = "Прибытие нового игрока"
 	usr.client.prefs.toggles ^= DISABLE_ARRIVALRATTLE
 	to_chat(usr, "You will [(usr.client.prefs.toggles & DISABLE_ARRIVALRATTLE) ? "no longer" : "now"] get messages when someone joins the station.")
 	usr.client.prefs.save_pref_var("toggles")
@@ -114,7 +114,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Ghost/chatterbox/Events, toggle_arriv
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Ghost, togglemidroundantag)()
 	set name = "Toggle Midround Antagonist"
 	set category = "Preferences.Game"
-	set desc = "Midround Antagonist"
+	set desc = "Средний антагонист"
 	usr.client.prefs.toggles ^= MIDROUND_ANTAG
 	usr.client.prefs.save_pref_var("toggles")
 	to_chat(usr, "You will [(usr.client.prefs.toggles & MIDROUND_ANTAG) ? "now" : "no longer"] be considered for midround antagonist positions.")
@@ -125,7 +125,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Ghost, togglemidroundantag)()
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggletitlemusic)()
 	set name = "Hear/Silence Lobby Music"
 	set category = "Preferences.Sounds"
-	set desc = "Hear Music In Lobby"
+	set desc = "Слушайте музыку в холле"
 	usr.client.prefs.toggles ^= SOUND_LOBBY
 	usr.client.prefs.save_pref_var("toggles")
 	if(usr.client.prefs.toggles & SOUND_LOBBY)
@@ -142,7 +142,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggletitlemusic)()
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, togglemidis)()
 	set name = "Hear/Silence Midis"
 	set category = "Preferences.Sounds"
-	set desc = "Hear Admin Triggered Sounds (Midis)"
+	set desc = "Слушайте звуки, запускаемые администратором (Midis)"
 	usr.client.prefs.toggles ^= SOUND_MIDI
 	usr.client.prefs.save_pref_var("toggles")
 	if(usr.client.prefs.toggles & SOUND_MIDI)
@@ -160,7 +160,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, togglemidis)()
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggle_instruments)()
 	set name = "Hear/Silence Instruments"
 	set category = "Preferences.Sounds"
-	set desc = "Hear In-game Instruments"
+	set desc = "Слушайте внутриигровые инструменты"
 	usr.client.prefs.toggles ^= SOUND_INSTRUMENTS
 	usr.client.prefs.save_pref_var("toggles")
 	if(usr.client.prefs.toggles & SOUND_INSTRUMENTS)
@@ -174,7 +174,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggle_instruments)()
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggle_jukeboxes)()
 	set name = "Hear/Silence Jukeboxes"
 	set category = "Preferences.Sounds"
-	set desc = "Hear In-game Jukeboxes"
+	set desc = "Слушайте внутриигровые музыкальные автоматы"
 	usr.client.prefs.toggles ^= SOUND_JUKEBOXES
 	usr.client.prefs.save_pref_var("toggles")
 	if(usr.client.prefs.toggles & SOUND_JUKEBOXES)
@@ -188,7 +188,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggle_jukeboxes)()
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggle_personal_jukeboxes)()
 	set name = "Hear/Silence Personal Music Boxes"
 	set category = "Preferences.Sounds"
-	set desc = "Hear personal music boxes playing custom tracks"
+	set desc = "Слушайте персональные музыкальные шкатулки, воспроизводящие собственные треки"
 	usr.client.prefs.toggles ^= SOUND_PERSONAL_JUKEBOXES
 	usr.client.prefs.save_pref_var("toggles")
 	if(usr.client.prefs.toggles & SOUND_PERSONAL_JUKEBOXES)
@@ -202,7 +202,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggle_personal_jukeboxes)()
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, Toggle_Soundscape)()
 	set name = "Hear/Silence Ambience"
 	set category = "Preferences.Sounds"
-	set desc = "Hear Ambient Sound Effects"
+	set desc = "Слушайте окружающие звуковые эффекты"
 	usr.client.prefs.toggles ^= SOUND_AMBIENCE
 	usr.client.prefs.save_pref_var("toggles")
 	if(usr.client.prefs.toggles & SOUND_AMBIENCE)
@@ -219,7 +219,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, Toggle_Soundscape)()
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggle_ship_ambience)()
 	set name = "Hear/Silence Constant Ambience"
 	set category = "Preferences.Sounds"
-	set desc = "Hear Constant Ambience Sounds"
+	set desc = "Слушайте постоянные звуки окружения"
 	usr.client.prefs.toggles ^= SOUND_SHIP_AMBIENCE
 	usr.client.prefs.save_pref_var("toggles")
 	if(usr.client.prefs.toggles & SOUND_SHIP_AMBIENCE)
@@ -236,7 +236,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggle_ship_ambience)()
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggle_announcement_sound)()
 	set name = "Hear/Silence Announcements"
 	set category = "Preferences.Sounds"
-	set desc = "Hear Announcement Sound"
+	set desc = "Прослушать звук объявления"
 	usr.client.prefs.toggles ^= SOUND_ANNOUNCEMENTS
 	to_chat(usr, "You will now [(usr.client.prefs.toggles & SOUND_ANNOUNCEMENTS) ? "hear announcement sounds" : "no longer hear announcements"].")
 	usr.client.prefs.save_pref_var("toggles")
@@ -248,7 +248,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggle_announcement_sound)()
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggleprayersounds)()
 	set name = "Hear/Silence Prayer Sounds"
 	set category = "Preferences.Sounds"
-	set desc = "Hear Prayer Sounds"
+	set desc = "Слушайте звуки молитвы"
 	usr.client.prefs.toggles ^= SOUND_PRAYERS
 	usr.client.prefs.save_pref_var("toggles")
 	if(usr.client.prefs.toggles & SOUND_PRAYERS)
@@ -263,7 +263,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggleprayersounds)()
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggle_bark)()
 	set name = "Hear/Silence Vocal Barks"
 	set category = "Preferences.Sounds"
-	set desc = "Hear Vocal Barks"
+	set desc = "Слушайте вокальный лай"
 	usr.client.prefs.toggles ^= SOUND_BARK
 	usr.client.prefs.save_pref_var("toggles")
 	to_chat(usr, "You will now [(usr.client.prefs.toggles & SOUND_BARK) ? "hear" : "no longer hear"] vocal barks when other people talk.")
@@ -285,7 +285,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggle_tts)()
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggleeatingnoise)()
 	set name = "Toggle Eating Noises"
 	set category = "Preferences.Sounds"
-	set desc = "Hear Eating noises"
+	set desc = "Слушайте звуки еды"
 	usr.client.prefs.cit_toggles ^= EATING_NOISES
 	usr.client.prefs.save_pref_var("cit_toggles")
 	usr.stop_sound_channel(CHANNEL_PRED)
@@ -296,7 +296,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggleeatingnoise)()
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggledigestionnoise)()
 	set name = "Toggle Digestion Noises"
 	set category = "Preferences.Sounds"
-	set desc = "Hear digestive noises"
+	set desc = "Слушайте пищеварительные шумы"
 	usr.client.prefs.cit_toggles ^= DIGESTION_NOISES
 	usr.client.prefs.save_pref_var("cit_toggles")
 	usr.stop_sound_channel(CHANNEL_DIGEST)
@@ -307,7 +307,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggledigestionnoise)()
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, togglehoundsleeper)()
 	set name = "Toggle Voracious Hound Sleepers"
 	set category = "Preferences.Game"
-	set desc = "Toggles Voracious MediHound Sleepers"
+	set desc = "Переключает прожорливых спящих MediHound"
 	usr.client.prefs.cit_toggles ^= MEDIHOUND_SLEEPER
 	usr.client.prefs.save_pref_var("cit_toggles")
 	if(usr.client.prefs.cit_toggles & MEDIHOUND_SLEEPER)
@@ -321,7 +321,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, togglehoundsleeper)()
 /datum/verbs/menu/Settings/Sound/verb/stop_client_sounds()
 	set name = "Stop Sounds"
 	set category = "Preferences.Sounds"
-	set desc = "Stop Current Sounds"
+	set desc = "Остановить текущие звуки"
 	SEND_SOUND(usr, sound(null))
 	var/client/C = usr.client
 	C?.tgui_panel?.stop_music()
@@ -331,7 +331,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, togglehoundsleeper)()
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings, listen_ooc)()
 	set name = "Show/Hide OOC"
 	set category = "Preferences.OOC"
-	set desc = "Show OOC Chat"
+	set desc = "Показать ООС-чат"
 	usr.client.prefs.chat_toggles ^= CHAT_OOC
 	usr.client.prefs.save_pref_var("chat_toggles")
 	to_chat(usr, "You will [(usr.client.prefs.chat_toggles & CHAT_OOC) ? "now" : "no longer"] see messages on the OOC channel.")
@@ -342,7 +342,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings, listen_ooc)()
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings, listen_looc)()
 	set name = "Show/Hide LOOC"
 	set category = "Preferences.OOC"
-	set desc = "Toggles seeing LocalOutOfCharacter chat"
+	set desc = "Переключает просмотр чата LocalOutOfCharacter"
 	usr.client.prefs.chat_toggles ^= CHAT_LOOC
 	usr.client.prefs.save_pref_var("chat_toggles")
 	to_chat(usr, "You will [(usr.client.prefs.chat_toggles & CHAT_LOOC) ? "now" : "no longer"] see messages on the LOOC channel.")
@@ -353,7 +353,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings, listen_looc)()
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings, listen_bank_card)()
 	set name = "Show/Hide Income Updates"
 	set category = "Preferences.Game"
-	set desc = "Show or hide updates to your income"
+	set desc = "Показать или скрыть обновления вашего дохода"
 	usr.client.prefs.chat_toggles ^= CHAT_BANKCARD
 	usr.client.prefs.save_pref_var("chat_toggles")
 	to_chat(usr, "You will [(usr.client.prefs.chat_toggles & CHAT_BANKCARD) ? "now" : "no longer"] be notified when you get paid.")
@@ -412,7 +412,7 @@ GLOBAL_LIST_INIT(ghost_orbits, list(GHOST_ORBIT_CIRCLE,GHOST_ORBIT_TRIANGLE,GHOS
 /client/verb/pick_ghost_customization()
 	set name = "Ghost Customization"
 	set category = "Preferences.Ghost"
-	set desc = "Customize your ghastly appearance."
+	set desc = "Настройте свой ужасный внешний вид."
 	if(is_content_unlocked())
 		switch(alert("Which setting do you want to change?",,"Ghost Form","Ghost Orbit","Ghost Accessories"))
 			if("Ghost Form")
@@ -427,7 +427,7 @@ GLOBAL_LIST_INIT(ghost_orbits, list(GHOST_ORBIT_CIRCLE,GHOST_ORBIT_TRIANGLE,GHOS
 /client/verb/pick_ghost_others()
 	set name = "Ghosts of Others"
 	set category = "Preferences.Ghost"
-	set desc = "Change display settings for the ghosts of other players."
+	set desc = "Измените настройки отображения призраков других игроков."
 	var/new_ghost_others = alert("Do you want the ghosts of others to show up as their own setting, as their default sprites or always as the default white ghost?",,"Their Setting", "Default Sprites", "White Ghost")
 	if(new_ghost_others)
 		switch(new_ghost_others)
@@ -445,7 +445,7 @@ GLOBAL_LIST_INIT(ghost_orbits, list(GHOST_ORBIT_CIRCLE,GHOST_ORBIT_TRIANGLE,GHOS
 /client/verb/toggle_intent_style()
 	set name = "Toggle Intent Selection Style"
 	set category = "Preferences.Game"
-	set desc = "Toggle between directly clicking the desired intent or clicking to rotate through."
+	set desc = "Переключайтесь между прямым щелчком по желаемому намерению или щелчком для поворота."
 	prefs.toggles ^= INTENT_STYLE
 	to_chat(src, "[(prefs.toggles & INTENT_STYLE) ? "Clicking directly on intents selects them." : "Clicking on intents rotates selection clockwise."]")
 	prefs.save_pref_var("toggles")
@@ -453,7 +453,7 @@ GLOBAL_LIST_INIT(ghost_orbits, list(GHOST_ORBIT_CIRCLE,GHOST_ORBIT_TRIANGLE,GHOS
 
 /client/verb/toggle_inquisition() // warning: unexpected inquisition
 	set name = "Toggle Inquisitiveness"
-	set desc = "Sets whether your ghost examines everything on click by default"
+	set desc = "Устанавливает, будет ли ваш призрак проверять все при нажатии по умолчанию."
 	set category = "Preferences.Ghost"
 
 	prefs.inquisitive_ghost = !prefs.inquisitive_ghost
@@ -468,7 +468,7 @@ GLOBAL_LIST_INIT(ghost_orbits, list(GHOST_ORBIT_CIRCLE,GHOST_ORBIT_TRIANGLE,GHOS
 /client/proc/toggleadminhelpsound()
 	set name = "Hear/Silence Adminhelps"
 	set category = "Preferences.Admin"
-	set desc = "Toggle hearing a notification when admin PMs are received"
+	set desc = "Включить прослушивание уведомления при получении сообщений администратора"
 	if(!holder)
 		return
 	prefs.toggles ^= SOUND_ADMINHELP
@@ -479,7 +479,7 @@ GLOBAL_LIST_INIT(ghost_orbits, list(GHOST_ORBIT_CIRCLE,GHOST_ORBIT_TRIANGLE,GHOS
 /client/proc/toggleannouncelogin()
 	set name = "Do/Don't Announce Login"
 	set category = "Preferences.Admin"
-	set desc = "Toggle if you want an announcement to admins when you login during a round"
+	set desc = "Включите, если вы хотите, чтобы администраторы получали уведомление при входе в систему во время раунда."
 	if(!holder)
 		return
 	prefs.toggles ^= ANNOUNCE_LOGIN
@@ -490,7 +490,7 @@ GLOBAL_LIST_INIT(ghost_orbits, list(GHOST_ORBIT_CIRCLE,GHOST_ORBIT_TRIANGLE,GHOS
 /client/proc/toggle_hear_radio()
 	set name = "Show/Hide Radio Chatter"
 	set category = "Preferences.Admin"
-	set desc = "Toggle seeing radiochatter from nearby radios and speakers"
+	set desc = "Включить просмотр радиопереговоров от ближайших радиоприемников и динамиков"
 	if(!holder)
 		return
 	prefs.chat_toggles ^= CHAT_RADIO
@@ -501,7 +501,7 @@ GLOBAL_LIST_INIT(ghost_orbits, list(GHOST_ORBIT_CIRCLE,GHOST_ORBIT_TRIANGLE,GHOS
 /client/proc/deadchat()
 	set name = "Show/Hide Deadchat"
 	set category = "Preferences.Admin"
-	set desc ="Toggles seeing deadchat"
+	set desc ="Переключает просмотр мертвого чата"
 	prefs.chat_toggles ^= CHAT_DEAD
 	prefs.save_pref_var("chat_toggles")
 	to_chat(src, "You will [(prefs.chat_toggles & CHAT_DEAD) ? "now" : "no longer"] see deadchat.")
@@ -510,7 +510,7 @@ GLOBAL_LIST_INIT(ghost_orbits, list(GHOST_ORBIT_CIRCLE,GHOST_ORBIT_TRIANGLE,GHOS
 /client/proc/toggleprayers()
 	set name = "Show/Hide Prayers"
 	set category = "Preferences.Admin"
-	set desc = "Toggles seeing prayers"
+	set desc = "Переключает просмотр молитв"
 	prefs.chat_toggles ^= CHAT_PRAYER
 	prefs.save_pref_var("chat_toggles")
 	to_chat(src, "You will [(prefs.chat_toggles & CHAT_PRAYER) ? "now" : "no longer"] see prayerchat.")

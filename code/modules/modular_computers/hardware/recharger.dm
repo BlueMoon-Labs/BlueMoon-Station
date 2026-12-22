@@ -25,7 +25,7 @@
 
 /obj/item/computer_hardware/recharger/apc_recharger
 	name = "area power connector"
-	desc = "A device that wirelessly recharges connected device from nearby APC."
+	desc = "Устройство, которое заряжает по беспроводной сети подключенное устройство от ближайшей ЛКП."
 	icon_state = "charger_APC"
 	w_class = WEIGHT_CLASS_SMALL // Can't be installed into tablets/PDAs
 
@@ -48,7 +48,7 @@
 
 /obj/item/computer_hardware/recharger/wired
 	name = "wired power connector"
-	desc = "A power connector that recharges connected device from nearby power wire. Incompatible with portable computers."
+	desc = "Разъем питания, который заряжает подключенное устройство от ближайшего провода питания. Несовместим с портативными компьютерами."
 	icon_state = "charger_wire"
 	w_class = WEIGHT_CLASS_NORMAL
 
@@ -80,7 +80,7 @@
 /// the program that displays laws should always be usable, and the exceptions were starting to pile.
 /obj/item/computer_hardware/recharger/cyborg
 	name = "modular interface power harness"
-	desc = "A standard connection to power a small computer device from a cyborg's chassis."
+	desc = "Стандартное соединение для питания небольшого компьютерного устройства от шасси киборга."
 
 /obj/item/computer_hardware/recharger/cyborg/use_power(amount, charging=0)
 	return TRUE
@@ -89,7 +89,7 @@
 // This is not intended to be obtainable in-game. Intended for adminbus and debugging purposes.
 /obj/item/computer_hardware/recharger/lambda
 	name = "lambda coil"
-	desc = "A very complex device that draws power from its own bluespace dimension."
+	desc = "Очень сложное устройство, черпающее энергию из собственного блуспейс-измерения."
 	icon_state = "charger_lambda"
 	w_class = WEIGHT_CLASS_TINY
 	charge_rate = 100000

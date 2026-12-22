@@ -1,7 +1,7 @@
 // Tea
 /obj/item/seeds/tea
 	name = "pack of tea aspera seeds"
-	desc = "These seeds grow into tea plants."
+	desc = "Из этих семян вырастают чайные растения."
 	icon_state = "seed-teaaspera"
 	species = "teaaspera"
 	plantname = "Tea Aspera Plant"
@@ -19,7 +19,7 @@
 /obj/item/reagent_containers/food/snacks/grown/tea
 	seed = /obj/item/seeds/tea
 	name = "Tea Aspera tips"
-	desc = "These aromatic tips of the tea plant can be dried to make tea."
+	desc = "Эти ароматные кончики чайного растения можно высушить и приготовить чай."
 	icon_state = "tea_aspera_leaves"
 	filling_color = "#008000"
 	grind_results = list(/datum/reagent/toxin/teapowder = 0)
@@ -48,7 +48,7 @@
 /obj/item/seeds/tea/catnip
 	name = "pack of catnip seeds"
 	icon_state = "seed-catnip"
-	desc = "Long stocks with flowering tips that contain a chemical to make felines attracted to it."
+	desc = "Длинные побеги с цветущими кончиками, содержащие химическое вещество, привлекающее к ним кошек."
 	species = "catnip"
 	plantname = "Catnip Plant"
 	growthstages = 3
@@ -69,7 +69,7 @@
 // Coffee
 /obj/item/seeds/coffee
 	name = "pack of coffee arabica seeds"
-	desc = "These seeds grow into coffee arabica bushes."
+	desc = "Из этих семян вырастают кусты кофе арабика."
 	icon_state = "seed-coffeea"
 	species = "coffeea"
 	plantname = "Coffee Arabica Bush"
@@ -89,7 +89,7 @@
 /obj/item/reagent_containers/food/snacks/grown/coffee
 	seed = /obj/item/seeds/coffee
 	name = "coffee arabica beans"
-	desc = "Dry them out to make coffee."
+	desc = "Высушите их, чтобы приготовить кофе."
 	icon_state = "coffee_arabica"
 	filling_color = "#DC143C"
 	bitesize_mod = 2
@@ -100,7 +100,7 @@
 // Coffee Robusta
 /obj/item/seeds/coffee/robusta
 	name = "pack of coffee robusta seeds"
-	desc = "These seeds grow into coffee robusta bushes."
+	desc = "Из этих семян вырастают кусты кофейной робусты."
 	icon_state = "seed-coffeer"
 	species = "coffeer"
 	plantname = "Coffee Robusta Bush"
@@ -112,6 +112,6 @@
 /obj/item/reagent_containers/food/snacks/grown/coffee/robusta
 	seed = /obj/item/seeds/coffee/robusta
 	name = "coffee robusta beans"
-	desc = "Increases robustness by 37 percent!"
+	desc = "Увеличивает надежность на 37 процентов!"
 	icon_state = "coffee_robusta"
 	grind_results = list(/datum/reagent/toxin/coffeepowder = 0, /datum/reagent/medicine/morphine = 0)

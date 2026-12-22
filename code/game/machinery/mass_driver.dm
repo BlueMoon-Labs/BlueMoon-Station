@@ -1,6 +1,6 @@
 /obj/machinery/mass_driver
 	name = "mass driver"
-	desc = "The finest in spring-loaded piston toy technology, now on a space station near you."
+	desc = "Лучшие разработки в области игрушек с подпружиненными поршнями теперь на ближайшей к вам космической станции."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "mass_driver"
 	use_power = IDLE_POWER_USE

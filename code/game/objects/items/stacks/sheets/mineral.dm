@@ -32,7 +32,7 @@ GLOBAL_LIST_INIT(sandstone_recipes, list ( \
 
 /obj/item/stack/sheet/mineral/sandstone
 	name = "sandstone brick"
-	desc = "This appears to be a combination of both sand and stone."
+	desc = "Похоже, это сочетание песка и камня."
 	singular_name = "sandstone brick"
 	icon_state = "sheet-sandstone"
 	item_state = "sheet-sandstone"
@@ -76,7 +76,7 @@ GLOBAL_LIST_INIT(sandbag_recipes, list ( \
 
 /obj/item/emptysandbag
 	name = "empty sandbag"
-	desc = "A bag to be filled with sand."
+	desc = "Мешок, который нужно наполнить песком."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "sandbag"
 	w_class = WEIGHT_CLASS_TINY
@@ -376,7 +376,7 @@ GLOBAL_LIST_INIT(adamantine_recipes, list(
 
 /obj/item/stack/sheet/mineral/runite
 	name = "Runite"
-	desc = "Rare material found in distant lands."
+	desc = "Редкий материал, найденный в далеких странах."
 	singular_name = "runite bar"
 	icon_state = "sheet-runite"
 	item_state = "sheet-runite"
@@ -461,7 +461,7 @@ GLOBAL_LIST_INIT(abductor_recipes, list ( \
 
 /obj/item/stack/sheet/mineral/coal
 	name = "coal"
-	desc = "Someone's gotten on the naughty list."
+	desc = "Кто-то попал в список непослушных."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "slag"
 	singular_name = "coal lump"

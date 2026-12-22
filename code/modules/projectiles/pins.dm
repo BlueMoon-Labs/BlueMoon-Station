@@ -101,12 +101,12 @@
 
 /obj/item/firing_pin/magic
 	name = "magic crystal shard"
-	desc = "A small enchanted shard which allows magical weapons to fire."
+	desc = "Небольшой зачарованный осколок, позволяющий стрелять магическому оружию."
 
 // Test pin, works only near firing range.
 /obj/item/firing_pin/test_range
 	name = "test-range firing pin"
-	desc = "This safety firing pin allows weapons to be fired within proximity to a firing range."
+	desc = "Этот предохранительный ударник позволяет стрелять из оружия в непосредственной близости от стрельбища."
 	fail_message = "<span class='warning'>TEST RANGE CHECK FAILED.</span>"
 	pin_removeable = TRUE
 
@@ -121,7 +121,7 @@
 // Implant pin, checks for implant
 /obj/item/firing_pin/implant
 	name = "Implant-Keyed Firing Pin"
-	desc = "This is a security firing pin which only authorizes users who are implanted with a certain device."
+	desc = "Это предохранительный ударник, который авторизует только пользователей, которым имплантировано определенное устройство."
 	fail_message = "<span class='warning'>IMPLANT CHECK FAILED.</span>"
 	var/obj/item/implant/req_implant = null
 
@@ -134,7 +134,7 @@
 
 /obj/item/firing_pin/implant/mindshield
 	name = "Mindshield Firing Pin"
-	desc = "This Security firing pin authorizes the weapon for only mindshield-implanted users."
+	desc = "Этот предохранительный ударник разрешает использовать оружие только пользователям с имплантированными мысленными щитами."
 	icon_state = "firing_pin_loyalty"
 	req_implant = /obj/item/implant/mindshield
 
@@ -149,7 +149,7 @@
 // Can replace other pins. Replace a pin in cap's laser for extra fun!
 /obj/item/firing_pin/clown
 	name = "Hilarious Firing Pin"
-	desc = "Advanced clowntech that can convert any firearm into a far more useful object."
+	desc = "Передовая клоунская технология, способная превратить любое огнестрельное оружие в гораздо более полезный предмет."
 	color = "#FFFF00"
 	fail_message = "<span class='warning'>HONK!</span>"
 	force_replace = TRUE
@@ -176,7 +176,7 @@
 
 // Now two times deadlier!
 /obj/item/firing_pin/clown/ultra/selfdestruct
-	desc = "Advanced clowntech that can convert any firearm into a far more useful object. It has a small nitrobananium charge on it."
+	desc = "Передовая клоунская технология, способная превратить любое огнестрельное оружие в гораздо более полезный предмет. На нем имеется небольшой заряд нитробанана."
 	selfdestruct = TRUE
 
 
@@ -184,7 +184,7 @@
 // When you want to keep your toys for yourself.
 /obj/item/firing_pin/dna
 	name = "DNA-keyed firing pin"
-	desc = "This is a DNA-locked firing pin which only authorizes one user. Attempt to fire once to DNA-link."
+	desc = "Это боек, заблокированный ДНК, который разрешает использовать только одному пользователю. Попытайтесь выстрелить один раз по ДНК-связи."
 	icon_state = "firing_pin_dna"
 	fail_message = "<span class='warning'>DNA CHECK FAILED.</span>"
 	var/unique_enzymes = null
@@ -212,12 +212,12 @@
 		..()
 
 /obj/item/firing_pin/dna/dredd
-	desc = "This is a DNA-locked firing pin which only authorizes one user. Attempt to fire once to DNA-link. It has a small explosive charge on it."
+	desc = "Это боек, заблокированный ДНК, который разрешает использовать только одному пользователю. Попытайтесь выстрелить один раз по ДНК-связи. На нем находится небольшой заряд взрывчатого вещества."
 	selfdestruct = TRUE
 
 /obj/item/firing_pin/holy
 	name = "blessed pin"
-	desc = "A firing pin that only responds to those who are holier than thou."
+	desc = "Боек, который реагирует только на тех, кто святее тебя."
 
 /obj/item/firing_pin/holy/pin_auth(mob/living/user)
 	if(user.mind.isholy)
@@ -227,7 +227,7 @@
 // Laser tag pins
 /obj/item/firing_pin/tag
 	name = "laser tag firing pin"
-	desc = "A recreational firing pin, used in laser tag units to ensure users have their vests on."
+	desc = "Развлекательный ударник, используемый в лазертаг-устройствах, чтобы гарантировать, что пользователи наденут жилеты."
 	fail_message = "<span class='warning'>SUIT CHECK FAILED.</span>"
 	var/obj/item/clothing/suit/suit_requirement = null
 	var/tagcolor = ""
@@ -275,7 +275,7 @@
 
 /obj/item/firing_pin/security_level
 	name = "security level firing pin"
-	desc = "A sophisticated firing pin that authorizes operation based on its settings and current security level."
+	desc = "Сложный ударник, который разрешает работу на основе его настроек и текущего уровня безопасности."
 	icon_state = "firing_pin_sec_level"
 	var/min_sec_level = SEC_LEVEL_GREEN
 	var/max_sec_level = SEC_LEVEL_DELTA
@@ -383,7 +383,7 @@
 /obj/item/firing_pin/alert_level
 	name = "alert level firing pin"
 	var/desired_minimium_alert = SEC_LEVEL_AMBER
-	desc = "A small authentication device, to be inserted into a firearm receiver to allow operation. This one is configured to only fire on amber alert or higher."
+	desc = "Небольшое устройство аутентификации, которое вставляется в ствольную коробку огнестрельного оружия для обеспечения работы. Этот настроен на срабатывание только при тревоге желтого цвета или выше."
 	fail_message = "<span class='warning'>НЕКОРРЕКТНЫЙ УРОВЕНЬ ТРЕВОГИ!</span>"
 
 /obj/item/firing_pin/alert_level/pin_auth(mob/living/user)
@@ -394,5 +394,5 @@
 /obj/item/firing_pin/alert_level/blue
 	name = "alert level firing pin"
 	desired_minimium_alert = SEC_LEVEL_BLUE
-	desc = "A small authentication device, to be inserted into a firearm receiver to allow operation. This one is configured to only fire on blue alert or higher."
+	desc = "Небольшое устройство аутентификации, которое вставляется в ствольную коробку огнестрельного оружия для обеспечения работы. Этот настроен на стрельбу только при синем оповещении или выше."
 	fail_message = "<span class='warning'>НЕКОРРЕКТНЫЙ УРОВЕНЬ ТРЕВОГИ!</span>"

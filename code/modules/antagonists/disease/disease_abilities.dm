@@ -172,7 +172,7 @@ new /datum/disease_ability/symptom/powerful/youth
 	name = "Cough"
 	icon_icon = 'icons/mob/actions/actions_minor_antag.dmi'
 	button_icon_state = "cough"
-	desc = "Force the host you are following to cough with extra force, spreading your infection to those within two meters of your host even if your transmissibility is low.<br>Cooldown: 10 seconds"
+	desc = "Заставьте хозяина, за которым вы следуете, кашлять с большей силой, распространяя инфекцию среди тех, кто находится в пределах двух метров от него, даже если ваша заразность низкая. <br>Перезарядка: 10 секунд."
 	cooldown_time = 100
 
 /datum/action/cooldown/disease_cough/Activate()
@@ -202,7 +202,7 @@ new /datum/disease_ability/symptom/powerful/youth
 	name = "Sneeze"
 	icon_icon = 'icons/mob/actions/actions_minor_antag.dmi'
 	button_icon_state = "sneeze"
-	desc = "Force the host you are following to sneeze with extra force, spreading your infection to any victims in a 4 meter cone in front of your host even if your transmissibility is low.<br>Cooldown: 20 seconds"
+	desc = "Заставьте хоста, за которым вы следуете, чихнуть с большей силой, распространяя инфекцию среди всех жертв в 4-метровом конусе перед вашим хостом, даже если ваша заразность низкая.<br>Перезарядка: 20 секунд."
 	cooldown_time = 200
 
 /datum/action/cooldown/disease_sneeze/Activate()
@@ -236,7 +236,7 @@ new /datum/disease_ability/symptom/powerful/youth
 	name = "Secrete Infection"
 	icon_icon = 'icons/mob/actions/actions_minor_antag.dmi'
 	button_icon_state = "infect"
-	desc = "Cause the host you are following to excrete an infective substance from their pores, causing all objects touching their skin to transmit your infection to anyone who touches them for the next 30 seconds.<br>Cooldown: 40 seconds"
+	desc = "Заставьте хозяина, за которым вы следуете, выделять инфекционное вещество из своих пор, в результате чего все предметы, соприкасающиеся с его кожей, передадут вашу инфекцию любому, кто к ним прикоснется, в течение следующих 30 секунд. <br>Перезарядка: 40 секунд."
 	cooldown_time = 400
 
 /datum/action/cooldown/disease_infect/Activate()

@@ -3,7 +3,7 @@
 /obj/item/clothing/head/helmet/space
 	name = "space helmet"
 	icon_state = "spaceold"
-	desc = "A special helmet with solar UV shielding to protect your eyes from harmful rays."
+	desc = "Специальный шлем с УФ-защитой для защиты глаз от вредных лучей."
 	clothing_flags = STOPSPRESSUREDAMAGE | THICKMATERIAL | BLOCK_GAS_SMOKE_EFFECT | ALLOWINTERNALS
 	item_state = "spaceold"
 	permeability_coefficient = 0.01
@@ -26,7 +26,7 @@
 
 /obj/item/clothing/suit/space
 	name = "space suit"
-	desc = "A suit that protects against low pressure environments. Has a big 13 on the back."
+	desc = "Костюм, защищающий от сред низкого давления. На спине большая цифра 13."
 	icon_state = "spaceold"
 	item_state = "s_suit"
 	tail_state = "syndicate-winter"

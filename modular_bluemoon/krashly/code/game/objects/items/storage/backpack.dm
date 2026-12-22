@@ -1,12 +1,12 @@
 /obj/item/storage/backpack/satchel/lfwb
 	name = "fabric satchel"
-	desc = "Bag with a flimsy closure and slit sides."
+	desc = "Сумка с хлипкой застежкой и разрезами по бокам."
 	icon_state = "satchel"
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/backpack.dmi'
 
 /obj/item/storage/belt/medical/aesculapus
 	name = "aesculapus medical belt"
-	desc = "Can hold various medical equipment."
+	desc = "Может хранить различное медицинское оборудование."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/belt.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/belt.dmi'
 	icon_state = "medicalbelt"
@@ -17,7 +17,7 @@
 
 /obj/item/storage/backpack/security/inteq
 	name = "combat backpack"
-	desc = "Comfortable and stylish backpack."
+	desc = "Удобный и стильный рюкзак."
 	icon_state = "backpack_inteq"
 	item_state = "backpack_inteq"
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/backpack.dmi'
@@ -25,7 +25,7 @@
 
 /obj/item/storage/backpack/satchel/inteq
 	name = "combat satchel"
-	desc = "The bag looks like a mail bag and has brown-yellow inserts."
+	desc = "Сумка выглядит как почтовый мешок и имеет коричнево-желтые вставки."
 	icon_state = "satchel_inteq"
 	item_state = "satchel_inteq"
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/backpack.dmi'
@@ -33,7 +33,7 @@
 
 /obj/item/storage/belt/military/inteq
 	name = "combat webbing"
-	desc = "Can hold various 'suspicious' items."
+	desc = "Может хранить различные «подозрительные» предметы."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/belt.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/belt.dmi'
 	icon_state = "inteq_webbing"
@@ -69,7 +69,7 @@
 //Parent ^^^
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/hitman
-	desc = "A large duffel bag for holding extra things. There is a InteQ logo on the back."
+	desc = "Большая спортивная сумка для хранения дополнительных вещей. Сзади имеется логотип InteQ."
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/hitman/PopulateContents()
 	new /obj/item/clothing/under/suit/black(src)
@@ -82,13 +82,13 @@
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/med
 	name = "medical duffel bag"
-	desc = "A large duffel bag for holding extra tactical medical supplies."
+	desc = "Большая спортивная сумка для хранения дополнительных тактических медикаментов."
 	icon_state = "duffel-inteqmed"
 	item_state = "duffel-inteqmed"
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/surgery
 	name = "surgery duffel bag"
-	desc = "A suspicious looking duffel bag for holding surgery tools."
+	desc = "Подозрительно выглядящая спортивная сумка для хирургических инструментов."
 	icon_state = "duffel-inteqmed"
 	item_state = "duffel-inteqmed"
 
@@ -111,7 +111,7 @@
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/surgery_adv
 	name = "advanced surgery duffel bag"
-	desc = "A large duffel bag for holding surgical tools. Bears the logo of an advanced med-tech firm."
+	desc = "Большая спортивная сумка для хранения хирургических инструментов. Имеет логотип передовой медицинской технологической фирмы."
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/surgery_adv/PopulateContents()
 	new /obj/item/scalpel/advanced(src)
@@ -129,10 +129,10 @@
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/ammo
 	name = "ammunition duffel bag"
-	desc = "A large duffel bag for holding extra weapons ammunition and supplies."
+	desc = "Большая спортивная сумка для хранения дополнительных боеприпасов и расходных материалов для оружия."
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/shotgun
-	desc = "A large duffel bag, packed to the brim with Bulldog shotgun drum magazines."
+	desc = "Большая спортивная сумка, до краев набитая барабанными магазинами для дробовика Bulldog."
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/ammo/shotgun/PopulateContents()
 	for(var/i in 1 to 6)
@@ -142,14 +142,14 @@
 	new /obj/item/ammo_box/magazine/m12g/dragon(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/ammo/smg
-	desc = "A large duffel bag, packed to the brim with C-20r magazines."
+	desc = "Большая спортивная сумка, до краев набитая магазинами С-20р."
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/ammo/smg/PopulateContents()
 	for(var/i in 1 to 9)
 		new /obj/item/ammo_box/magazine/smgm45(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/ammo/hermes
-	desc = "A large duffel bag, packed to the brim with various exosuit ammo."
+	desc = "Большая спортивная сумка, до краев набитая различными боеприпасами для экзокостюма."
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/ammo/hermes/PopulateContents()
 	new /obj/item/mecha_ammo/incendiary(src)
@@ -160,7 +160,7 @@
 	new /obj/item/mecha_ammo/flashbang(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/ammo/ares
-	desc = "A large duffel bag, packed to the brim with various exosuit ammo."
+	desc = "Большая спортивная сумка, до краев набитая различными боеприпасами для экзокостюма."
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/ammo/ares/PopulateContents()
 	new /obj/item/mecha_ammo/lmg(src)
@@ -174,7 +174,7 @@
 	new /obj/item/mecha_ammo/missiles_he(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/c20rbundle
-	desc = "A large duffel bag containing a C-20r, some magazines, and a cheap looking suppressor."
+	desc = "Большая спортивная сумка, в которой находится C-20r, несколько магазинов и дешевый на вид глушитель."
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/c20rbundle/PopulateContents()
 	new /obj/item/ammo_box/magazine/smgm45(src)
@@ -183,7 +183,7 @@
 	new /obj/item/suppressor/specialoffer(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/bulldogbundle
-	desc = "A large duffel bag containing a Bulldog, some drums, and a pair of thermal imaging glasses."
+	desc = "Большая спортивная сумка с бульдогом, несколькими барабанами и парой тепловизионных очков."
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/bulldogbundle/PopulateContents()
 	new /obj/item/ammo_box/magazine/m12g(src)
@@ -192,7 +192,7 @@
 	new /obj/item/clothing/glasses/thermal/syndi(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/med/medicalbundle
-	desc = "A large duffel bag containing a tactical medkit, a Donksoft machine gun, a big jumbo box of riot darts, and a knock-off pair of magboots."
+	desc = "Большая спортивная сумка, в которой лежала тактическая аптечка, пулемет «Донксофт», большая коробка с дротиками для массовых беспорядков и пара поддельных ботинок."
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/med/medicalbundle/PopulateContents()
 	new /obj/item/clothing/shoes/magboots/syndie(src)
@@ -201,7 +201,7 @@
 	new /obj/item/ammo_box/foambox/riot(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/med/bioterrorbundle
-	desc = "A large duffel bag containing deadly chemicals, a handheld chem sprayer, Bioterror foam grenade, a Donksoft assault rifle, box of riot grade darts, a dart pistol, and a box of syringes."
+	desc = "Большая спортивная сумка со смертоносными химикатами, ручной химический распылитель, пенная граната «Биотеррор», штурмовая винтовка «Донксофт», коробка с дротиками для массовых беспорядков, пистолет с дротиками и коробка со шприцами."
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/med/bioterrorbundle/PopulateContents()
 	new /obj/item/reagent_containers/spray/chemsprayer/bioterror(src)
@@ -223,7 +223,7 @@
 		new /obj/item/grenade/plastic/x4(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/firestarter
-	desc = "A large duffel bag containing a New Russian pyro backpack sprayer, Elite hardsuit, a Stechkin APS pistol, minibomb, ammo, and other equipment."
+	desc = "Большая спортивная сумка, в которой находится рюкзак-распылитель «Новый русский», скафандр «Элит», пистолет Стечкина АПС, мини-бомба, патроны и другое снаряжение."
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/firestarter/PopulateContents()
 	new /obj/item/clothing/under/syndicate/soviet(src)
@@ -237,7 +237,7 @@
 	new /obj/item/grenade/syndieminibomb(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/shredderbundle
-	desc = "A large duffel bag containing two CX Shredders, some magazines, an elite hardsuit, and a chest rig."
+	desc = "Большая спортивная сумка, в которой лежат два шредера CX, несколько журналов, элитный скафандр и сундук."
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/shredderbundle/PopulateContents()
 	new /obj/item/ammo_box/magazine/flechette/shredder(src)

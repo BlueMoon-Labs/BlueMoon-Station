@@ -58,9 +58,9 @@
 
 /obj/item/clothing/gloves/boxing/modern
 	name = "modern boxing gloves"
-	desc = "A pair of modern electronic fighting gloves. They do count the amount of times you strike and send a signal to the opponent's boxing gloves, \
-	as a sign of round end. Usually used in modern box matches to remove any strength advantages, leaving only technique. \
-	Some people find it less entertaining due lack of primal randomness."
+	desc = "Пара современных электронных боевых перчаток. Они подсчитывают количество нанесенных вами ударов и посылают сигнал боксерским перчаткам противника \
+	как знак завершения раунда. Обычно используется в современных коробочных матчах, чтобы убрать преимущество в силе, оставив только технику. \
+	Некоторые люди находят это менее интересным из-за отсутствия первичной случайности."
 	icon = 'modular_bluemoon/icons/obj/clothing/gloves.dmi'
 	icon_state = "modern_boxing_gloves_red"
 	style = new /datum/martial_art/modern_boxing

@@ -2,7 +2,7 @@
 	name = "girder"
 	icon = 'icons/obj/smooth_structures/girder.dmi'
 	icon_state = "girder"
-	desc = "A large structural assembly made out of metal; It requires a layer of metal before it can be considered a wall."
+	desc = "Большая металлическая конструкция; Прежде чем ее можно будет считать стеной, требуется слой металла."
 	anchored = TRUE
 	density = TRUE
 	var/state = GIRDER_NORMAL
@@ -366,7 +366,7 @@
 
 /obj/structure/girder/cult
 	name = "runed girder"
-	desc = "Framework made of a strange and shockingly cold metal. It doesn't seem to have any bolts."
+	desc = "Каркас из странного и поразительно холодного металла. У него вроде нет никаких болтов."
 	icon = 'icons/obj/cult.dmi'
 	icon_state= "cultgirder"
 	can_displace = FALSE
@@ -450,7 +450,7 @@
 
 /obj/structure/girder/bronze
 	name = "wall gear"
-	desc = "A girder made out of sturdy bronze, made to resemble a gear."
+	desc = "Балка из прочной бронзы, напоминающая шестерню."
 	icon = 'icons/obj/clockwork_objects.dmi'
 	icon_state = "wall_gear"
 	can_displace = FALSE

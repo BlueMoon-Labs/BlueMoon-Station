@@ -7,7 +7,7 @@
 
 /obj/item/garrote // 6TC traitor item //  12TC Bluemoon edition
 	name = "Garrote"
-	desc = "A length of razor-thin wire with an elegant wooden handle on either end.<br>You suspect you'd have to be behind the target to use this weapon effectively."
+	desc = "Тонкая, как бритва, проволока с элегантными деревянными ручками на обоих концах.<br>Вы подозреваете, что вам придется находиться позади цели, чтобы эффективно использовать это оружие."
 	icon = 'modular_bluemoon/icons/obj/items_and_weapons.dmi'
 	icon_state = "garrot_wrap"
 	w_class = WEIGHT_CLASS_TINY
@@ -51,7 +51,7 @@
 /obj/item/garrote/improvised // Made via tablecrafting
 	//.=..()
 	name = "fiber wire"
-	desc = "A length of cable with a shoddily-carved wooden handle tied to either end.<br>You suspect you'd have to be behind the target to use this weapon effectively."
+	desc = "Длинный трос с плохо вырезанными деревянными ручками, привязанными к обоим концам. <br>Вы подозреваете, что вам придется находиться позади цели, чтобы эффективно использовать это оружие."
 	icon = 'modular_bluemoon/icons/obj/items_and_weapons.dmi'
 	icon_state = "garrot_I_wrap"
 	improvised = 1

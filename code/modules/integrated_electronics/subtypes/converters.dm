@@ -9,7 +9,7 @@
 
 /obj/item/integrated_circuit/converter/num2text
 	name = "number to string"
-	desc = "This circuit can convert a number variable into a string."
+	desc = "Эта схема может преобразовать числовую переменную в строку."
 	extended_desc = "Because of circuit limitations, null/false variables will output a '0' string."
 	icon_state = "num-string"
 	inputs = list("A" = IC_PINTYPE_NUMBER,
@@ -47,7 +47,7 @@
 
 /obj/item/integrated_circuit/converter/text2num
 	name = "string to number"
-	desc = "This circuit can convert a string variable into a number."
+	desc = "Эта схема может преобразовать строковую переменную в число."
 	icon_state = "string-num"
 	inputs = list(
 		"A" = IC_PINTYPE_STRING,
@@ -80,7 +80,7 @@
 
 /obj/item/integrated_circuit/converter/ref2text
 	name = "reference to string"
-	desc = "This circuit can convert a reference to something else to a string, specifically the name of that reference."
+	desc = "Эта схема может преобразовать ссылку на что-то другое в строку, в частности, имя этой ссылки."
 	icon_state = "ref-string"
 	inputs = list("input" = IC_PINTYPE_REF)
 	outputs = list("output" = IC_PINTYPE_STRING)
@@ -99,7 +99,7 @@
 
 /obj/item/integrated_circuit/converter/refcode
 	name = "reference encoder"
-	desc = "This circuit can encode a reference into a string, which can then be read by a reference decoder circuit."
+	desc = "Эта схема может кодировать ссылку в строку, которая затем может быть прочитана схемой декодера ссылки."
 	icon_state = "ref-string"
 	inputs = list("input" = IC_PINTYPE_REF)
 	outputs = list("output" = IC_PINTYPE_STRING)
@@ -118,7 +118,7 @@
 
 /obj/item/integrated_circuit/converter/refdecode
 	name = "reference decoder"
-	desc = "This circuit can convert an encoded reference to an actual reference."
+	desc = "Эта схема может преобразовать закодированное задание в фактическое задание."
 	icon_state = "ref-string"
 	inputs = list("input" = IC_PINTYPE_STRING)
 	outputs = list("output" = IC_PINTYPE_REF)
@@ -134,7 +134,7 @@
 
 /obj/item/integrated_circuit/converter/lowercase
 	name = "lowercase string converter"
-	desc = "this circuit will cause a string to come out in all lowercase."
+	desc = "эта схема приведет к тому, что строка будет выводиться в нижнем регистре."
 	icon_state = "lowercase"
 	inputs = list("input" = IC_PINTYPE_STRING)
 	outputs = list("output" = IC_PINTYPE_STRING)
@@ -153,7 +153,7 @@
 
 /obj/item/integrated_circuit/converter/uppercase
 	name = "uppercase string converter"
-	desc = "THIS WILL CAUSE A STRING TO COME OUT IN ALL UPPERCASE."
+	desc = "ЭТО ПРИВЕДЕТ К ВЫВОДУ СТРОКИ В ПРОПИСНЫХ РЕГИСТРАХ."
 	icon_state = "uppercase"
 	inputs = list("input" = IC_PINTYPE_STRING)
 	outputs = list("output" = IC_PINTYPE_STRING)
@@ -172,7 +172,7 @@
 
 /obj/item/integrated_circuit/converter/concatenator
 	name = "concatenator"
-	desc = "This can join up to 8 strings together to get a string with a maximum of 512 characters."
+	desc = "Это может объединить до 8 строк, чтобы получить строку длиной не более 512 символов."
 	complexity = 4
 	inputs = list()
 	outputs = list("result" = IC_PINTYPE_STRING)
@@ -217,21 +217,21 @@
 
 /obj/item/integrated_circuit/converter/concatenator/small
 	name = "small concatenator"
-	desc = "This can join up to 4 strings together to get a string with a maximum of 256 characters."
+	desc = "Это может объединить до 4 строк, чтобы получить строку длиной не более 256 символов."
 	complexity = 2
 	number_of_pins = 4
 	max_string_length = 256
 
 /obj/item/integrated_circuit/converter/concatenator/large
 	name = "large concatenator"
-	desc = "This can join up to 16 strings together to get a string with a maximum of 1024 characters."
+	desc = "Это может объединить до 16 строк, чтобы получить строку длиной не более 1024 символов."
 	complexity = 6
 	number_of_pins = 16
 	max_string_length = 1024
 
 /obj/item/integrated_circuit/converter/separator
 	name = "separator"
-	desc = "This splits a single string into two at the relative split point."
+	desc = "Это разбивает одну строку на две в относительной точке разделения."
 	extended_desc = "This circuit splits a given string into two, based on the string and the index value. \
 	The index splits the string <b>after</b> the given index, including spaces. So 'a person' with an index of '3' \
 	will split into 'a p' and 'erson'."
@@ -265,7 +265,7 @@
 
 /obj/item/integrated_circuit/converter/indexer
 	name = "indexer"
-	desc = "This circuit takes a string and an index value, then returns the character found at in the string at the given index."
+	desc = "Эта схема принимает строку и значение индекса, а затем возвращает символ, найденный в строке по данному индексу."
 	extended_desc = "Make sure the index is not longer or shorter than the string length. If you don't, the circuit will return empty."
 	icon_state = "split"
 	complexity = 4
@@ -291,7 +291,7 @@
 
 /obj/item/integrated_circuit/converter/findstring
 	name = "find text"
-	desc = "This outputs the position of the sample in the string, or returns 0."
+	desc = "Это выводит позицию образца в строке или возвращает 0."
 	extended_desc = "The first pin is the string to be examined. The second pin is the sample to be found. \
 	For example, inputting 'my wife has caught on fire' with 'has' as the sample will give you position 9. \
 	This circuit isn't case sensitive, and it does not ignore spaces."
@@ -322,7 +322,7 @@
 
 /obj/item/integrated_circuit/converter/stringlength
 	name = "get length"
-	desc = "This circuit will return the number of characters in a string."
+	desc = "Эта схема вернет количество символов в строке."
 	complexity = 1
 	inputs = list(
 		"string" = IC_PINTYPE_STRING
@@ -341,7 +341,7 @@
 
 /obj/item/integrated_circuit/converter/exploders
 	name = "string exploder"
-	desc = "This splits a single string into a list of strings."
+	desc = "Это разбивает одну строку на список строк."
 	extended_desc = "This circuit splits a given string into a list of strings based on the string and given delimiter. \
 	For example, 'eat this burger' will be converted to list('eat','this','burger'). Leave the delimiter null to get a list \
 	of every individual character."
@@ -370,7 +370,7 @@
 
 /obj/item/integrated_circuit/converter/radians2degrees
 	name = "radians to degrees converter"
-	desc = "Converts radians to degrees."
+	desc = "Преобразует радианы в градусы."
 	inputs = list("radian" = IC_PINTYPE_NUMBER)
 	outputs = list("degrees" = IC_PINTYPE_NUMBER)
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
@@ -388,7 +388,7 @@
 
 /obj/item/integrated_circuit/converter/degrees2radians
 	name = "degrees to radians converter"
-	desc = "Converts degrees to radians."
+	desc = "Преобразует градусы в радианы."
 	inputs = list("degrees" = IC_PINTYPE_NUMBER)
 	outputs = list("radians" = IC_PINTYPE_NUMBER)
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
@@ -407,7 +407,7 @@
 
 /obj/item/integrated_circuit/converter/abs_to_rel_coords
 	name = "abs to rel coordinate converter"
-	desc = "Easily convert absolute coordinates to relative coordinates with this."
+	desc = "С его помощью можно легко преобразовать абсолютные координаты в относительные."
 	extended_desc = "Keep in mind that both sets of input coordinates should be absolute."
 	complexity = 1
 	inputs = list(
@@ -439,7 +439,7 @@
 
 /obj/item/integrated_circuit/converter/rel_to_abs_coords
 	name = "rel to abs coordinate converter"
-	desc = "Convert relative coordinates to absolute coordinates with this."
+	desc = "С его помощью преобразуйте относительные координаты в абсолютные координаты."
 	extended_desc = "Keep in mind that only one set of input coordinates should be absolute, and the other relative. \
 	The output coordinates will be the absolute form of the input relative coordinates."
 	complexity = 1
@@ -472,7 +472,7 @@
 
 /obj/item/integrated_circuit/converter/adv_rel_to_abs_coords
 	name = "advanced rel to abs coordinate converter"
-	desc = "Easily convert relative coordinates to absolute coordinates with this."
+	desc = "С его помощью можно легко преобразовать относительные координаты в абсолютные координаты."
 	extended_desc = "This circuit only requires a single set of relative inputs to output absolute coordinates."
 	complexity = 2
 	inputs = list(
@@ -504,7 +504,7 @@
 
 /obj/item/integrated_circuit/converter/hsv2hex
 	name = "hsv to hexadecimal"
-	desc = "This circuit can convert a HSV (Hue, Saturation, and Value) color to a Hexadecimal RGB color."
+	desc = "Эта схема может преобразовывать цвет HSV (оттенок, насыщенность и значение) в шестнадцатеричный цвет RGB."
 	extended_desc = "The first pin controls tint (0-359), the second pin controls how intense the tint is (0-255), and the third controls how bright the tint is (0 for black, 127 for normal, 255 for white)."
 	icon_state = "hsv-hex"
 	inputs = list(
@@ -530,7 +530,7 @@
 
 /obj/item/integrated_circuit/converter/rgb2hex
 	name = "rgb to hexadecimal"
-	desc = "This circuit can convert a RGB (Red, Green, Blue) color to a Hexadecimal RGB color."
+	desc = "Эта схема может преобразовывать цвет RGB (красный, зеленый, синий) в шестнадцатеричный цвет RGB."
 	extended_desc = "The first pin controls red amount, the second pin controls green amount, and the third controls blue amount. They all go from 0-255."
 	icon_state = "rgb-hex"
 	inputs = list(

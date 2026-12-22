@@ -1,6 +1,6 @@
 /obj/item/gun/energy/e_gun
 	name = "Energy Gun"
-	desc = "A basic hybrid energy gun with two settings: disable and kill."
+	desc = "Базовая гибридная энергетическая пушка с двумя настройками: отключить и убить."
 	icon_state = "energy"
 	item_state = null	//so the human update icon uses the icon_state instead.
 	ammo_type = list(/obj/item/ammo_casing/energy/disabler, /obj/item/ammo_casing/energy/laser)
@@ -13,7 +13,7 @@
 
 /obj/item/gun/energy/e_gun/mini
 	name = "Miniature Energy Gun"
-	desc = "A small, pistol-sized energy gun with a built-in flashlight. It has two settings: stun and kill."
+	desc = "Небольшой энергетический пистолет размером с пистолет со встроенным фонариком. У него есть две настройки: оглушить и убить."
 	icon_state = "mini"
 	item_state = "gun"
 	w_class = WEIGHT_CLASS_SMALL
@@ -30,7 +30,7 @@
 
 /obj/item/gun/energy/e_gun/stun
 	name = "Tactical Energy Gun"
-	desc = "Military issue energy gun, is able to fire stun rounds."
+	desc = "Энергетический пистолет военного образца, способный стрелять оглушающими патронами."
 	icon_state = "energytac"
 	ammo_x_offset = 2
 	cell_type = /obj/item/stock_parts/cell{charge = 3500; maxcharge = 3500}  //bluemoon change
@@ -38,14 +38,14 @@
 
 /obj/item/gun/energy/e_gun/old
 	name = "Prototype Energy Gun"
-	desc = "NT-P:01 Prototype Energy Gun. Early stage development of a unique laser rifle that has multifaceted energy lens allowing the gun to alter the form of projectile it fires on command."
+	desc = "NT-P:01 Прототип энергетической пушки. Ранняя стадия разработки уникальной лазерной винтовки с многогранной энергетической линзой, позволяющей изменять форму снаряда, который он выпускает по команде."
 	icon_state = "protolaser"
 	ammo_x_offset = 2
 	ammo_type = list(/obj/item/ammo_casing/energy/laser, /obj/item/ammo_casing/energy/electrode/old)
 
 /obj/item/gun/energy/e_gun/mini/practice_phaser
 	name = "Practice Phaser"
-	desc = "A modified version of the basic phaser gun, this one fires less concentrated energy bolts designed for target practice."
+	desc = "Модифицированная версия базового фазера, стреляет менее концентрированными энергетическими зарядами, предназначенными для тренировок по мишеням."
 	ammo_type = list(/obj/item/ammo_casing/energy/disabler, /obj/item/ammo_casing/energy/laser/practice)
 	icon_state = "decloner"
 	//You have no icons for energy types, you're a decloner
@@ -53,7 +53,7 @@
 
 /obj/item/gun/energy/e_gun/hos
 	name = "\improper X-01 MultiPhase Energy Gun"
-	desc = "This is an expensive, modern recreation of an antique laser gun. This gun has several unique firemodes, but lacks the ability to recharge over time in exchange for inbuilt advanced firearm EMP shielding. <span class='boldnotice'>Right click in combat mode, or use the action menu, to fire a taser shot with a cooldown.</span>"
+	desc = "Это дорогая современная версия старинного лазерного пистолета. Это ружье имеет несколько уникальных режимов огня, но не имеет возможности перезарядки с течением времени в обмен на встроенную усовершенствованную ЭМИ-защиту огнестрельного оружия. <span class='boldnotice'>Щелкните правой кнопкой мыши в боевом режиме или воспользуйтесь меню действий, чтобы произвести выстрел электрошокером с перезарядкой.</span>"
 	icon_state = "hoslaser"
 	cell_type = /obj/item/stock_parts/cell{charge = 1500; maxcharge = 1500}
 	force = 10
@@ -79,7 +79,7 @@
 
 /obj/item/gun/energy/e_gun/dragnet
 	name = "\improper DRAGnet"
-	desc = "The \"Dynamic Rapid-Apprehension of the Guilty\" net is a revolution in law enforcement technology."
+	desc = "Сеть \"Dynamic Rapid-Prehension of Guilty\" — это революция в технологиях правоохранительных органов."
 	icon_state = "dragnet"
 	item_state = "dragnet"
 	lefthand_file = 'icons/mob/inhands/weapons/guns_lefthand.dmi'
@@ -92,12 +92,12 @@
 
 /obj/item/gun/energy/e_gun/dragnet/snare
 	name = "Energy Snare Launcher"
-	desc = "Fires an energy snare that slows the target down."
+	desc = "Выпускает энергетическую ловушку, замедляющую цель."
 	ammo_type = list(/obj/item/ammo_casing/energy/trap)
 
 /obj/item/gun/energy/e_gun/turret
 	name = "Hybrid Turret Gun"
-	desc = "A heavy hybrid energy cannon with two settings: Stun and kill."
+	desc = "Тяжелая гибридная энергетическая пушка с двумя настройками: оглушить и убить."
 	icon_state = "turretlaser"
 	item_state = "turretlaser"
 	slot_flags = null
@@ -110,7 +110,7 @@
 
 /obj/item/gun/energy/e_gun/nuclear
 	name = "Advanced Energy Gun"
-	desc = "An energy gun with an experimental miniaturized nuclear reactor that automatically charges the internal power cell."
+	desc = "Энергетическая пушка с экспериментальным миниатюрным ядерным реактором, автоматически заряжающим внутренний аккумулятор."
 	icon_state = "nucgun"
 	item_state = "nucgun"
 	charge_delay = 5
@@ -174,7 +174,7 @@
 
 /obj/item/gun/energy/e_gun/nuclear/ert
 	name = "ERT energy pistol"
-	desc = "Advanced energy pistol with an experimental miniaturized nuclear reactor that automatically charges the internal power cell."
+	desc = "Усовершенствованный энергетический пистолет с экспериментальным миниатюрным ядерным реактором, который автоматически заряжает внутренний аккумулятор."
 	icon_state = "nucgun_ert"
 	item_state = "gun"
 	charge_delay = 5

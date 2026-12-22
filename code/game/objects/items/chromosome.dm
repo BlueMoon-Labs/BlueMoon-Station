@@ -2,7 +2,7 @@
 	name = "blank chromosome"
 	icon = 'icons/obj/chromosomes.dmi'
 	icon_state = ""
-	desc = "A tube holding chromosomic data."
+	desc = "Пробирка с хромосомными данными."
 	force = 0
 	w_class = WEIGHT_CLASS_SMALL
 
@@ -53,25 +53,25 @@
 
 /obj/item/chromosome/stabilizer
 	name = "stabilizer chromosome"
-	desc = "A chromosome that reduces mutation instability by 20%."
+	desc = "Хромосома, которая снижает нестабильность мутаций на 20%."
 	icon_state = "stabilizer"
 	stabilizer_coeff = 0.8
 	weight = 1
 
 /obj/item/chromosome/synchronizer
 	name = "synchronizer chromosome"
-	desc = "A chromosome that reduces mutation knockback and downsides by 50%."
+	desc = "Хромосома, которая уменьшает отбрасывание мутаций и негативные последствия на 50%."
 	icon_state = "synchronizer"
 	synchronizer_coeff = 0.5
 
 /obj/item/chromosome/power
 	name = "power chromosome"
-	desc = "A chromosome that increases mutation power by 50%."
+	desc = "Хромосома, которая увеличивает силу мутации на 50%."
 	icon_state = "power"
 	power_coeff = 1.5
 
 /obj/item/chromosome/energy
 	name = "energetic chromosome"
-	desc = "A chromosome that reduces action based mutation cooldowns by by 50%."
+	desc = "Хромосома, которая сокращает время восстановления мутаций, основанных на действиях, на 50%."
 	icon_state = "energy"
 	energy_coeff = 0.5

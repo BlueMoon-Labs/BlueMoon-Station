@@ -115,7 +115,7 @@
 "U" = (
 /mob/living/simple_animal/crab{
 	name = "la creatura";
-	desc = "ay dios mios..."
+	desc = "ай, диос миос..."
 	},
 /turf/open/floor/plating/asteroid,
 /area/maintenance/department/science)

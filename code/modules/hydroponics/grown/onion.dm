@@ -1,6 +1,6 @@
 /obj/item/seeds/onion
 	name = "pack of onion seeds"
-	desc = "These seeds grow into onions."
+	desc = "Из этих семян вырастает лук."
 	icon_state = "seed-onion"
 	species = "onion"
 	plantname = "Onion Sprouts"
@@ -20,7 +20,7 @@
 /obj/item/reagent_containers/food/snacks/grown/onion
 	seed = /obj/item/seeds/onion
 	name = "onion"
-	desc = "Nothing to cry over."
+	desc = "Не из-за чего плакать."
 	icon_state = "onion"
 	filling_color = "#C0C9A0"
 	bitesize_mod = 2
@@ -31,7 +31,7 @@
 
 /obj/item/seeds/onion/red
 	name = "pack of red onion seeds"
-	desc = "For growing exceptionally potent onions."
+	desc = "Для выращивания исключительно мощного лука."
 	icon_state = "seed-onionred"
 	species = "onion_red"
 	plantname = "Red Onion Sprouts"
@@ -42,7 +42,7 @@
 /obj/item/reagent_containers/food/snacks/grown/onion/red
 	seed = /obj/item/seeds/onion/red
 	name = "red onion"
-	desc = "Purple despite the name."
+	desc = "Фиолетовый, несмотря на название."
 	icon_state = "onion_red"
 	filling_color = "#C29ACF"
 	slice_path = /obj/item/reagent_containers/food/snacks/onion_slice/red
@@ -68,7 +68,7 @@
 
 /obj/item/reagent_containers/food/snacks/onion_slice
 	name = "onion slices"
-	desc = "Rings, not for wearing."
+	desc = "Кольца, не для ношения."
 	icon_state = "onionslice"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/nutriment/vitamin = 2)
 	filling_color = "#C0C9A0"
@@ -77,7 +77,7 @@
 
 /obj/item/reagent_containers/food/snacks/onion_slice/red
 	name = "red onion slices"
-	desc = "They shine like exceptionally low quality amethyst."
+	desc = "Они блестят, как аметист исключительно низкого качества."
 	icon_state = "onionslice_red"
 	filling_color = "#C29ACF"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/nutriment/vitamin = 2, /datum/reagent/consumable/tearjuice = 2.5)

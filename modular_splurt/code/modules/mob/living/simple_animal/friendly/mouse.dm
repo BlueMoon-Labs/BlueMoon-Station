@@ -1,6 +1,6 @@
 /mob/living/simple_animal/mouse/boommouse
 	name = "boommouse" //obviously inspired on rimworld
-	desc = "A mutated rat with a pack of... Plasma on its back? I wouldn't really touch it if I were you."
+	desc = "Мутировавшая крыса с кучей... плазмы на спине? Я бы на твоем месте не прикасался к этому."
 	icon = 'modular_splurt/icons/mob/animal.dmi'
 	icon_state = "mouse_plasma"
 	icon_living = "mouse_plasma"
@@ -47,7 +47,7 @@
 
 /mob/living/simple_animal/hostile/bigmouse
 	name = "oversized mouse"
-	desc = "The one who makes all the rules. You should probably just let it be."
+	desc = "Тот, кто устанавливает все правила. Наверное, тебе стоит просто оставить это в покое."
 	icon = 'icons/mob/animal.dmi'
 	icon_state = "mouse_gray"
 	icon_living = "mouse_gray"
@@ -107,7 +107,7 @@
 
 /mob/living/simple_animal/hostile/mouse/mentor
 	name = "mentor mouse"
-	desc = "A helpful pink mouse! If it's interested in you, you should pick it up."
+	desc = "Полезная розовая мышка! Если оно вас заинтересовало, вам стоит его взять."
 	icon = 'modular_splurt/icons/mob/animal.dmi'
 	icon_state = "mouse_mentor"
 	icon_living = "mouse_mentor"
@@ -149,7 +149,7 @@
 
 /mob/living/simple_animal/hostile/mouse/admin
 	name = "Admin mouse"
-	desc = "A strange red mouse. If it's interested in you, you should pick it up."
+	desc = "Странная красная мышь. Если оно вас заинтересовало, вам стоит его взять."
 	icon = 'modular_splurt/icons/mob/animal.dmi'
 	icon_state = "mouse_admin"
 	icon_living = "mouse_admin"

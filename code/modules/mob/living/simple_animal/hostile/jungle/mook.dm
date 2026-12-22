@@ -8,7 +8,7 @@
 //They'll attempt to leap at their target from afar using their hatchets.
 /mob/living/simple_animal/hostile/jungle/mook
 	name = "wanderer"
-	desc = "This unhealthy looking primitive is wielding a rudimentary hatchet, swinging it with wild abandon. One isn't much of a threat, but in numbers they can quickly overwhelm a superior opponent."
+	desc = "Этот нездорового на вид примитив держит в руках примитивный топор и размахивает им с дикой энергией. Один из них не представляет особой угрозы, но по численности они могут быстро сокрушить превосходящего противника."
 	icon = 'icons/mob/jungle/mook.dmi'
 	icon_state = "mook"
 	icon_living = "mook"
@@ -41,7 +41,7 @@
 			return TRUE
 
 /mob/living/simple_animal/hostile/jungle/mook/death()
-	desc = "A deceased primitive. Upon closer inspection, it was suffering from severe cellular degeneration and its garments are machine made..."//Can you guess the twist
+	desc = "Умерший примитив. При ближайшем рассмотрении выяснилось, что он страдает от серьезной клеточной дегенерации, а его одежда изготовлена машинным способом..."//Can you guess the twist
 	return ..()
 
 /mob/living/simple_animal/hostile/jungle/mook/AttackingTarget()
@@ -208,7 +208,7 @@
 
 /obj/effect/temp_visual/mook_dust
 	name = "dust"
-	desc = "It's just a dust cloud!"
+	desc = "Это просто облако пыли!"
 	icon = 'icons/mob/jungle/mook.dmi'
 	icon_state = "mook_leap_cloud"
 	layer = BELOW_MOB_LAYER

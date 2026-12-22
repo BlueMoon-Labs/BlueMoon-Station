@@ -92,7 +92,7 @@
 
 /obj/effect/proc_holder/spell/aimed/lightningbolt
 	name = "Lightning Bolt"
-	desc = "Fire a high powered lightning bolt at your foes!"
+	desc = "Выпустите в своих врагов мощную молнию!"
 	school = "evocation"
 	clothes_req = NONE
 	charge_max = 150
@@ -110,7 +110,7 @@
 
 /obj/effect/proc_holder/spell/aimed/fireball
 	name = "Fireball"
-	desc = "This spell fires a fireball at a target and does not require wizard garb."
+	desc = "Это заклинание выпускает огненный шар в цель и не требует облачения волшебника."
 	school = "evocation"
 	charge_max = 100
 	clothes_req = NONE
@@ -128,7 +128,7 @@
 
 /obj/effect/proc_holder/spell/aimed/spell_cards
 	name = "Spell Cards"
-	desc = "Blazing hot rapid-fire homing cards. Banish your foes with its mystical power!"
+	desc = "Горячие карты скорострельного самонаведения. Изгоните своих врагов своей мистической силой!"
 	school = "evocation"
 	charge_max = 50
 	clothes_req = NONE

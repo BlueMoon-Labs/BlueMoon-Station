@@ -11,7 +11,7 @@
 "ad" = (
 /obj/machinery/porta_turret/syndicate/energy/raven{
 	armor = list("melee" = 90, "bullet" = 70, "laser" = 70, "energy" = 50, "bomb" = 100, "bio" = 0, "rad" = 0, "fire" = 90, "acid" = 90);
-	desc = "A Raven-Class laser turret repurposed by the Russians for the defense of their numerous Bunkers. This turret appears to have anti-explosive plating.";
+	desc = "Лазерная турель класса «Ворон», перепрофилированная русскими для защиты своих многочисленных бункеров. Судя по всему, эта башня имеет противовзрывное покрытие.";
 	faction = list("russian");
 	name = "Russian Defense Turret MK-II";
 	dir = 10
@@ -63,7 +63,7 @@
 /area/ruin/space/has_grav/russianbunker)
 "an" = (
 /mob/living/simple_animal/hostile/viscerator{
-	desc = "A small, twin-bladed machine capable of inflicting very deadly lacerations. This one appears to be painted in the colors of the russian flag.";
+	desc = "Небольшая машина с двумя лезвиями, способная нанести очень смертельные ранения. Судя по всему, он окрашен в цвета российского флага.";
 	faction = list("russian");
 	name = "Russ-erator"
 	},
@@ -110,7 +110,7 @@
 	pixel_y = -4
 	},
 /mob/living/simple_animal/hostile/viscerator{
-	desc = "A small, twin-bladed machine capable of inflicting very deadly lacerations. This one appears to be painted in the colors of the russian flag.";
+	desc = "Небольшая машина с двумя лезвиями, способная нанести очень смертельные ранения. Судя по всему, он окрашен в цвета российского флага.";
 	faction = list("russian");
 	name = "Russ-erator"
 	},
@@ -156,7 +156,7 @@
 /obj/machinery/turretid{
 	ailock = 1;
 	control_area = null;
-	desc = "A specially designed set of turret controls. Looks to be covered in protective casing to prevent AI interfacing.";
+	desc = "Специально разработанный набор органов управления турелью. Похоже, что он покрыт защитным кожухом для предотвращения взаимодействия с ИИ.";
 	icon_state = "control_kill";
 	lethal = 1;
 	name = "Shuttle turret control";
@@ -174,37 +174,37 @@
 /area/ruin/space/has_grav/russianbunker)
 "aJ" = (
 /mob/living/simple_animal/hostile/viscerator{
-	desc = "A small, twin-bladed machine capable of inflicting very deadly lacerations. This one appears to be painted in the colors of the russian flag.";
+	desc = "Небольшая машина с двумя лезвиями, способная нанести очень смертельные ранения. Судя по всему, он окрашен в цвета российского флага.";
 	faction = list("russian");
 	name = "Russ-erator"
 	},
 /mob/living/simple_animal/hostile/viscerator{
-	desc = "A small, twin-bladed machine capable of inflicting very deadly lacerations. This one appears to be painted in the colors of the russian flag.";
+	desc = "Небольшая машина с двумя лезвиями, способная нанести очень смертельные ранения. Судя по всему, он окрашен в цвета российского флага.";
 	faction = list("russian");
 	name = "Russ-erator"
 	},
 /mob/living/simple_animal/hostile/viscerator{
-	desc = "A small, twin-bladed machine capable of inflicting very deadly lacerations. This one appears to be painted in the colors of the russian flag.";
+	desc = "Небольшая машина с двумя лезвиями, способная нанести очень смертельные ранения. Судя по всему, он окрашен в цвета российского флага.";
 	faction = list("russian");
 	name = "Russ-erator"
 	},
 /mob/living/simple_animal/hostile/viscerator{
-	desc = "A small, twin-bladed machine capable of inflicting very deadly lacerations. This one appears to be painted in the colors of the russian flag.";
+	desc = "Небольшая машина с двумя лезвиями, способная нанести очень смертельные ранения. Судя по всему, он окрашен в цвета российского флага.";
 	faction = list("russian");
 	name = "Russ-erator"
 	},
 /mob/living/simple_animal/hostile/viscerator{
-	desc = "A small, twin-bladed machine capable of inflicting very deadly lacerations. This one appears to be painted in the colors of the russian flag.";
+	desc = "Небольшая машина с двумя лезвиями, способная нанести очень смертельные ранения. Судя по всему, он окрашен в цвета российского флага.";
 	faction = list("russian");
 	name = "Russ-erator"
 	},
 /mob/living/simple_animal/hostile/viscerator{
-	desc = "A small, twin-bladed machine capable of inflicting very deadly lacerations. This one appears to be painted in the colors of the russian flag.";
+	desc = "Небольшая машина с двумя лезвиями, способная нанести очень смертельные ранения. Судя по всему, он окрашен в цвета российского флага.";
 	faction = list("russian");
 	name = "Russ-erator"
 	},
 /mob/living/simple_animal/hostile/viscerator{
-	desc = "A small, twin-bladed machine capable of inflicting very deadly lacerations. This one appears to be painted in the colors of the russian flag.";
+	desc = "Небольшая машина с двумя лезвиями, способная нанести очень смертельные ранения. Судя по всему, он окрашен в цвета российского флага.";
 	faction = list("russian");
 	name = "Russ-erator"
 	},
@@ -256,7 +256,7 @@
 "aT" = (
 /obj/machinery/porta_turret/syndicate/energy/raven{
 	armor = list("melee" = 90, "bullet" = 70, "laser" = 70, "energy" = 50, "bomb" = 100, "bio" = 0, "rad" = 0, "fire" = 90, "acid" = 90);
-	desc = "A Raven-Class laser turret repurposed by the Russians for the defense of their numerous Bunkers. This turret appears to have anti-explosive plating.";
+	desc = "Лазерная турель класса «Ворон», перепрофилированная русскими для защиты своих многочисленных бункеров. Судя по всему, эта башня имеет противовзрывное покрытие.";
 	faction = list("russian");
 	name = "Russian Defense Turret MK-II";
 	dir = 4
@@ -336,7 +336,7 @@
 "bq" = (
 /obj/structure/table,
 /mob/living/simple_animal/hostile/viscerator{
-	desc = "A small, twin-bladed machine capable of inflicting very deadly lacerations. This one appears to be painted in the colors of the russian flag.";
+	desc = "Небольшая машина с двумя лезвиями, способная нанести очень смертельные ранения. Судя по всему, он окрашен в цвета российского флага.";
 	faction = list("russian");
 	name = "Russ-erator"
 	},
@@ -390,7 +390,7 @@
 "do" = (
 /obj/machinery/porta_turret/syndicate/energy/raven{
 	armor = list("melee" = 90, "bullet" = 70, "laser" = 70, "energy" = 50, "bomb" = 100, "bio" = 0, "rad" = 0, "fire" = 90, "acid" = 90);
-	desc = "A Raven-Class laser turret repurposed by the Russians for the defense of their numerous Bunkers. This turret appears to have anti-explosive plating.";
+	desc = "Лазерная турель класса «Ворон», перепрофилированная русскими для защиты своих многочисленных бункеров. Судя по всему, эта башня имеет противовзрывное покрытие.";
 	faction = list("russian");
 	name = "Russian Defense Turret MK-II";
 	dir = 8
@@ -424,7 +424,7 @@
 "gY" = (
 /obj/item/restraints/handcuffs,
 /mob/living/simple_animal/hostile/viscerator{
-	desc = "A small, twin-bladed machine capable of inflicting very deadly lacerations. This one appears to be painted in the colors of the russian flag.";
+	desc = "Небольшая машина с двумя лезвиями, способная нанести очень смертельные ранения. Судя по всему, он окрашен в цвета российского флага.";
 	faction = list("russian");
 	name = "Russ-erator"
 	},
@@ -462,7 +462,7 @@
 "ll" = (
 /obj/machinery/porta_turret/syndicate/energy/raven{
 	armor = list("melee" = 90, "bullet" = 70, "laser" = 70, "energy" = 50, "bomb" = 100, "bio" = 0, "rad" = 0, "fire" = 90, "acid" = 90);
-	desc = "A Raven-Class laser turret repurposed by the Russians for the defense of their numerous Bunkers. This turret appears to have anti-explosive plating.";
+	desc = "Лазерная турель класса «Ворон», перепрофилированная русскими для защиты своих многочисленных бункеров. Судя по всему, эта башня имеет противовзрывное покрытие.";
 	faction = list("russian");
 	name = "Russian Defense Turret MK-II";
 	dir = 9
@@ -625,7 +625,7 @@
 "AY" = (
 /obj/machinery/porta_turret/syndicate/energy/raven{
 	armor = list("melee" = 90, "bullet" = 70, "laser" = 70, "energy" = 50, "bomb" = 100, "bio" = 0, "rad" = 0, "fire" = 90, "acid" = 90);
-	desc = "A Raven-Class laser turret repurposed by the Russians for the defense of their numerous Bunkers. This turret appears to have anti-explosive plating.";
+	desc = "Лазерная турель класса «Ворон», перепрофилированная русскими для защиты своих многочисленных бункеров. Судя по всему, эта башня имеет противовзрывное покрытие.";
 	faction = list("russian");
 	name = "Russian Defense Turret MK-II";
 	dir = 1
@@ -658,7 +658,7 @@
 "Dm" = (
 /obj/item/ammo_casing/a357,
 /mob/living/simple_animal/hostile/viscerator{
-	desc = "A small, twin-bladed machine capable of inflicting very deadly lacerations. This one appears to be painted in the colors of the russian flag.";
+	desc = "Небольшая машина с двумя лезвиями, способная нанести очень смертельные ранения. Судя по всему, он окрашен в цвета российского флага.";
 	faction = list("russian");
 	name = "Russ-erator"
 	},
@@ -740,7 +740,7 @@
 "KH" = (
 /obj/effect/decal/cleanable/blood/splatter,
 /mob/living/simple_animal/hostile/viscerator{
-	desc = "A small, twin-bladed machine capable of inflicting very deadly lacerations. This one appears to be painted in the colors of the russian flag.";
+	desc = "Небольшая машина с двумя лезвиями, способная нанести очень смертельные ранения. Судя по всему, он окрашен в цвета российского флага.";
 	faction = list("russian");
 	name = "Russ-erator"
 	},
@@ -751,7 +751,7 @@
 /obj/item/reagent_containers/food/snacks/bearsteak,
 /obj/item/reagent_containers/food/snacks/bearsteak,
 /mob/living/simple_animal/hostile/viscerator{
-	desc = "A small, twin-bladed machine capable of inflicting very deadly lacerations. This one appears to be painted in the colors of the russian flag.";
+	desc = "Небольшая машина с двумя лезвиями, способная нанести очень смертельные ранения. Судя по всему, он окрашен в цвета российского флага.";
 	faction = list("russian");
 	name = "Russ-erator"
 	},
@@ -842,7 +842,7 @@
 "Rp" = (
 /obj/machinery/porta_turret/syndicate/energy/raven{
 	armor = list("melee" = 90, "bullet" = 70, "laser" = 70, "energy" = 50, "bomb" = 100, "bio" = 0, "rad" = 0, "fire" = 90, "acid" = 90);
-	desc = "A Raven-Class laser turret repurposed by the Russians for the defense of their numerous Bunkers. This turret appears to have anti-explosive plating.";
+	desc = "Лазерная турель класса «Ворон», перепрофилированная русскими для защиты своих многочисленных бункеров. Судя по всему, эта башня имеет противовзрывное покрытие.";
 	faction = list("russian");
 	name = "Russian Defense Turret MK-II";
 	dir = 5
@@ -866,7 +866,7 @@
 "SI" = (
 /obj/machinery/porta_turret/syndicate/energy/raven{
 	armor = list("melee" = 90, "bullet" = 70, "laser" = 70, "energy" = 50, "bomb" = 100, "bio" = 0, "rad" = 0, "fire" = 90, "acid" = 90);
-	desc = "A Raven-Class laser turret repurposed by the Russians for the defense of their numerous Bunkers. This turret appears to have anti-explosive plating.";
+	desc = "Лазерная турель класса «Ворон», перепрофилированная русскими для защиты своих многочисленных бункеров. Судя по всему, эта башня имеет противовзрывное покрытие.";
 	faction = list("russian");
 	name = "Russian Defense Turret MK-II";
 	dir = 8
@@ -920,7 +920,7 @@
 "Zh" = (
 /obj/machinery/porta_turret/syndicate/energy/raven{
 	armor = list("melee" = 90, "bullet" = 70, "laser" = 70, "energy" = 50, "bomb" = 100, "bio" = 0, "rad" = 0, "fire" = 90, "acid" = 90);
-	desc = "A Raven-Class laser turret repurposed by the Russians for the defense of their numerous Bunkers. This turret appears to have anti-explosive plating.";
+	desc = "Лазерная турель класса «Ворон», перепрофилированная русскими для защиты своих многочисленных бункеров. Судя по всему, эта башня имеет противовзрывное покрытие.";
 	faction = list("russian");
 	name = "Russian Defense Turret MK-II";
 	dir = 6
@@ -936,7 +936,7 @@
 "ZD" = (
 /obj/effect/decal/cleanable/blood/drip,
 /mob/living/simple_animal/hostile/viscerator{
-	desc = "A small, twin-bladed machine capable of inflicting very deadly lacerations. This one appears to be painted in the colors of the russian flag.";
+	desc = "Небольшая машина с двумя лезвиями, способная нанести очень смертельные ранения. Судя по всему, он окрашен в цвета российского флага.";
 	faction = list("russian");
 	name = "Russ-erator"
 	},

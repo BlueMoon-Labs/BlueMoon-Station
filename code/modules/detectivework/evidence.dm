@@ -2,7 +2,7 @@
 
 /obj/item/evidencebag
 	name = "evidence bag"
-	desc = "An empty evidence bag."
+	desc = "Пустой мешок для улик."
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "evidenceobj"
 	item_state = ""
@@ -59,7 +59,7 @@
 	add_overlay(in_evidence)
 	add_overlay("evidence")	//should look nicer for transparent stuff. not really that important, but hey.
 
-	desc = "An evidence bag containing [I]. [I.desc]"
+	desc = "Пакет для улик, содержащий [I]. [I.desc]"
 	I.forceMove(src)
 	w_class = I.w_class
 	return TRUE
@@ -73,7 +73,7 @@
 		user.put_in_hands(I)
 		w_class = WEIGHT_CLASS_TINY
 		icon_state = "evidenceobj"
-		desc = "An empty evidence bag."
+		desc = "Пустой мешок для улик."
 
 	else
 		to_chat(user, "[src] is empty.")
@@ -82,7 +82,7 @@
 
 /obj/item/storage/box/evidence
 	name = "evidence bag box"
-	desc = "A box claiming to contain evidence bags."
+	desc = "Коробка, в которой якобы лежат пакеты с вещественными доказательствами."
 
 /obj/item/storage/box/evidence/New()
 	new /obj/item/evidencebag(src)

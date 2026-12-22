@@ -1,6 +1,6 @@
 /obj/item/implant/chem
 	name = "chem implant"
-	desc = "Injects things."
+	desc = "Вводит вещи."
 	icon_state = "reagents"
 	activated = FALSE
 	var/obj/item/imp_chemholder/chemholder
@@ -74,7 +74,7 @@
 
 /obj/item/implantcase/chem
 	name = "implant case - 'Remote Chemical'"
-	desc = "A glass case containing a remote chemical implant."
+	desc = "Стеклянный ящик с дистанционным химическим имплантатом."
 	imp_type = /obj/item/implant/chem
 
 /obj/item/implantcase/chem/attackby(obj/item/W, mob/user, params)

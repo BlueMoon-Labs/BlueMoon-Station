@@ -1,6 +1,6 @@
 /obj/item/toy/plush/borgplushie/meddrake
 	name = "MediDrake Plushie"
-	desc = "An adorable stuffed toy of a Medidrake."
+	desc = "Очаровательная мягкая игрушка Медрейк."
 	icon = 'modular_sand/icons/obj/plushes.dmi'
 	icon_state = "meddrake"
 	lefthand_file = 'modular_sand/icons/mob/inhands/misc/plushes_lefthand.dmi'
@@ -8,7 +8,7 @@
 
 /obj/item/toy/plush/borgplushie/secdrake
 	name = "SecDrake Plushie"
-	desc = "An adorable stuffed toy of a Secdrake."
+	desc = "Очаровательная мягкая игрушка Секдрайк."
 	icon = 'modular_sand/icons/obj/plushes.dmi'
 	icon_state = "secdrake"
 	lefthand_file = 'modular_sand/icons/mob/inhands/misc/plushes_lefthand.dmi'

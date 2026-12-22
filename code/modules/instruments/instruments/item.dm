@@ -92,7 +92,7 @@
 
 /obj/item/instrument/violin
 	name = "space violin"
-	desc = "A wooden musical instrument with four strings and a bow. \"The devil went down to space, he was looking for an assistant to grief.\""
+	desc = "Деревянный музыкальный инструмент с четырьмя струнами и смычком. \"Дьявол спустился в космос, он искал помощника горю.\""
 	icon_state = "violin"
 	item_state = "violin"
 	hitsound = "swing_hit"
@@ -101,14 +101,14 @@
 
 /obj/item/instrument/violin/golden
 	name = "golden violin"
-	desc = "A golden musical instrument with four strings and a bow. \"The devil went down to space, he was looking for an assistant to grief.\""
+	desc = "Золотой музыкальный инструмент с четырьмя струнами и смычком. \"Дьявол спустился в космос, он искал помощника горю.\""
 	icon_state = "golden_violin"
 	item_state = "golden_violin"
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 
 /obj/item/instrument/piano_synth
 	name = "synthesizer"
-	desc = "An advanced electronic synthesizer that can be used as various instruments."
+	desc = "Усовершенствованный электронный синтезатор, который можно использовать в качестве различных инструментов."
 	icon_state = "synth"
 	item_state = "synth"
 	allowed_instrument_ids = "piano"
@@ -119,7 +119,7 @@
 
 /obj/item/instrument/guitar
 	name = "guitar"
-	desc = "It's made of wood and has bronze strings."
+	desc = "Он сделан из дерева и имеет бронзовые струны."
 	icon_state = "guitar"
 	item_state = "guitar"
 	attack_verb = list("played metal on", "serenaded", "crashed", "smashed")
@@ -129,7 +129,7 @@
 
 /obj/item/instrument/eguitar
 	name = "electric guitar"
-	desc = "Makes all your shredding needs possible."
+	desc = "Делает возможным все ваши потребности в измельчении."
 	icon_state = "eguitar"
 	item_state = "eguitar"
 	force = 12
@@ -140,7 +140,7 @@
 
 /obj/item/instrument/glockenspiel
 	name = "glockenspiel"
-	desc = "Smooth metal bars perfect for any marching band."
+	desc = "Гладкие металлические прутья идеально подходят для любого марширующего оркестра."
 	icon_state = "glockenspiel"
 	item_state = "glockenspiel"
 	allowed_instrument_ids = "glockenspiel"
@@ -148,7 +148,7 @@
 
 /obj/item/instrument/accordion
 	name = "accordion"
-	desc = "Pun-Pun not included."
+	desc = "Пун-Пун не включен."
 	icon_state = "accordion"
 	item_state = "accordion"
 	allowed_instrument_ids = "accordion"
@@ -156,7 +156,7 @@
 
 /obj/item/instrument/trumpet
 	name = "trumpet"
-	desc = "To announce the arrival of the king!"
+	desc = "Чтобы объявить о прибытии короля!"
 	icon_state = "trumpet"
 	item_state = "trombone"
 	allowed_instrument_ids = "trombone"
@@ -164,7 +164,7 @@
 
 /obj/item/instrument/trumpet/spectral
 	name = "spectral trumpet"
-	desc = "Things are about to get spooky!"
+	desc = "Ситуация станет жуткой!"
 	icon_state = "trumpet"
 	item_state = "trombone"
 	force = 0
@@ -180,7 +180,7 @@
 
 /obj/item/instrument/saxophone
 	name = "saxophone"
-	desc = "This soothing sound will be sure to leave your audience in tears."
+	desc = "Этот успокаивающий звук обязательно заставит вашу аудиторию плакать."
 	icon_state = "saxophone"
 	item_state = "saxophone"
 	allowed_instrument_ids = "saxophone"
@@ -188,7 +188,7 @@
 
 /obj/item/instrument/saxophone/spectral
 	name = "spectral saxophone"
-	desc = "This spooky sound will be sure to leave mortals in bones."
+	desc = "Этот жуткий звук наверняка оставит смертных в костях."
 	icon_state = "saxophone"
 	item_state = "saxophone"
 	force = 0
@@ -204,7 +204,7 @@
 
 /obj/item/instrument/trombone
 	name = "trombone"
-	desc = "How can any pool table ever hope to compete?"
+	desc = "Как может какой-либо бильярдный стол когда-либо надеяться конкурировать?"
 	icon_state = "trombone"
 	item_state = "trombone"
 	allowed_instrument_ids = "trombone"
@@ -212,7 +212,7 @@
 
 /obj/item/instrument/trombone/spectral
 	name = "spectral trombone"
-	desc = "A skeleton's favorite instrument. Apply directly on the mortals."
+	desc = "Любимый инструмент скелета. Применяйте непосредственно к смертным."
 	icon_state = "trombone"
 	item_state = "trombone"
 	force = 0
@@ -228,7 +228,7 @@
 
 /obj/item/instrument/recorder
 	name = "recorder"
-	desc = "Just like in school, playing ability and all."
+	desc = "Точно так же, как в школе, игровые способности и все такое."
 	force = 5
 	icon_state = "recorder"
 	item_state = "recorder"
@@ -237,7 +237,7 @@
 
 /obj/item/instrument/harmonica
 	name = "harmonica"
-	desc = "For when you get a bad case of the space blues."
+	desc = "На тот случай, если у вас тяжелый случай космического блюза."
 	icon_state = "harmonica"
 	item_state = "harmonica"
 	allowed_instrument_ids = "harmonica"
@@ -262,7 +262,7 @@
 
 /obj/item/instrument/bikehorn
 	name = "gilded bike horn"
-	desc = "An exquisitely decorated bike horn, capable of honking in a variety of notes."
+	desc = "Изящно украшенный велосипедный сигнал, способный издавать самые разные ноты."
 	icon_state = "bike_horn"
 	item_state = "bike_horn"
 	lefthand_file = 'icons/mob/inhands/equipment/horns_lefthand.dmi'
@@ -278,7 +278,7 @@
 
 /obj/item/instrument/banjo
 	name = "banjo"
-	desc = "A 'Mura' brand banjo. It's pretty much just a drum with a neck and strings."
+	desc = "Банджо марки «Мура». По сути, это просто барабан с грифом и струнами."
 	icon_state = "banjo"
 	item_state = "banjo"
 	attack_verb = list("scruggs-styled", "hum-diggitied", "shin-digged", "clawhammered")
@@ -288,7 +288,7 @@
 
 /obj/item/musicaltuner
 	name = "musical tuner"
-	desc = "A device for tuning musical instruments both manual and electronic alike."
+	desc = "Устройство для настройки музыкальных инструментов как ручное, так и электронное."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "musicaltuner"
 	slot_flags = ITEM_SLOT_BELT
@@ -299,7 +299,7 @@
 
 /obj/item/choice_beacon/music
 	name = "instrument delivery beacon"
-	desc = "Summon your tool of art."
+	desc = "Призовите свой инструмент искусства."
 	icon_state = "gangtool-red"
 
 /obj/item/choice_beacon/music/generate_display_names()

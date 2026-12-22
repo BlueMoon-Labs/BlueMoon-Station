@@ -1,7 +1,7 @@
 //Created if a sleeper is deconstructed, to contain the reagents within it.
 /obj/item/reagent_containers/sleeper_buffer
 	name = "Sleeper buffer container"
-	desc = "A closed container for insertion in the Medical Sleepers."
+	desc = "Закрытый контейнер для размещения в медицинских шпалах."
 	icon_state = "sleeper_buffer"
 	volume = 500
 	reagent_flags = NO_REACT

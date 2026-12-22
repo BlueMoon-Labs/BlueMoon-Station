@@ -241,7 +241,7 @@
 	return BULLET_ACT_HIT
 
 /obj/item/projectile/bullet/paperball
-	desc = "Doink!"
+	desc = "Дуинк!"
 	damage = 1
 	range = 10
 	shrapnel_type = null

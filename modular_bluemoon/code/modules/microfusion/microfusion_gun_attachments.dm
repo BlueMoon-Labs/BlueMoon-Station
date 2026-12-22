@@ -33,7 +33,7 @@
 
 /obj/item/microfusion_gun_attachment/barrel/disabler
 	name = "microfusion disabler module"
-	desc = "A barrel module that converts a microfusion rifle's laser into a non-lethal disabler beam."
+	desc = "Модуль ствола, преобразующий лазер микрофузионной винтовки в несмертельный дизейблерный луч."
 	icon_state = "attachment_disabler"
 	overlay_state = "attachment_disabler"
 	delay_to_add = 0.3 SECONDS
@@ -42,7 +42,7 @@
 
 /obj/item/microfusion_gun_attachment/barrel/scatter
 	name = "diffuser microfusion lens upgrade"
-	desc = "A diffusing lens system that splits one beam into three."
+	desc = "Система рассеивающих линз, разделяющая один луч на три."
 	icon_state = "attachment_scatter"
 	overlay_state = "attachment_scatter"
 	projectile_override = /obj/item/projectile/beam/laser/microfusion/scatter
@@ -51,7 +51,7 @@
 
 /obj/item/microfusion_gun_attachment/barrel/scatter/max
 	name = "crystalline diffuser microfusion lens upgrade"
-	desc = "An experimental lens that splits a beam into seven, with increased recoil and power draw."
+	desc = "Экспериментальная линза, разделяющая луч на семь частей, с увеличенной отдачей и потребляемой мощностью."
 	icon_state = "attachment_scattermax"
 	overlay_state = "attachment_scattermax"
 	projectile_override = /obj/item/projectile/beam/laser/microfusion/scatter/max
@@ -63,7 +63,7 @@
 
 /obj/item/microfusion_gun_attachment/barrel/superheat
 	name = "superheating phase emitter upgrade"
-	desc = "A barrel attachment that superheats the beam to ignite targets."
+	desc = "Насадка для ствола, которая перегревает луч для поджигания целей."
 	icon_state = "attachment_superheat"
 	overlay_state = "attachment_superheat"
 	heat_addition = 90
@@ -72,7 +72,7 @@
 
 /obj/item/microfusion_gun_attachment/barrel/hellfire
 	name = "hellfire emitter upgrade"
-	desc = "A barrel attachment that produces fast hellfire bolts capable of inflicting nastier wounds."
+	desc = "Насадка для ствола, выпускающая быстрые стрелы адского огня, способные нанести более серьезные раны."
 	icon_state = "attachment_hellfire"
 	overlay_state = "attachment_hellfire"
 	heat_addition = 50
@@ -82,7 +82,7 @@
 
 /obj/item/microfusion_gun_attachment/barrel/repeater
 	name = "repeating phase emitter upgrade"
-	desc = "Fires two beams in quick succession at the cost of heat and recoil."
+	desc = "Выпускает два луча подряд за счет тепла и отдачи."
 	icon_state = "attachment_repeater"
 	overlay_state = "attachment_repeater"
 	heat_addition = 40
@@ -94,7 +94,7 @@
 
 /obj/item/microfusion_gun_attachment/barrel/repeater/penetrator
 	name = "focused repeating phase emitter upgrade"
-	desc = "A focused repeater that penetrates armour at the cost of much higher power draw."
+	desc = "Сфокусированный репитер, пробивающий броню за счет гораздо более высокого энергопотребления."
 	icon_state = "attachment_penetrator"
 	overlay_state = "attachment_penetrator"
 	power_usage = 80
@@ -102,7 +102,7 @@
 
 /obj/item/microfusion_gun_attachment/barrel/xray
 	name = "quantum phase inverter array"
-	desc = "Shifts the beam into X-rays that pass through solid matter. Power-hungry and prone to overheating."
+	desc = "Смещает луч в рентгеновские лучи, которые проходят через твердое вещество. Энергоемок и склонен к перегреву."
 	icon_state = "attachment_xray"
 	overlay_state = "attachment_xray"
 	heat_addition = 90
@@ -112,7 +112,7 @@
 
 /obj/item/microfusion_gun_attachment/barrel/suppressor
 	name = "laser suppressor"
-	desc = "A barrel attachment that dampens the emitter's report."
+	desc = "Насадка для ствола, которая глушит сигнал излучателя."
 	icon_state = "attachment_suppressor"
 	overlay_state = "attachment_suppressor"
 	new_fire_sound = 'sound/weapons/heavy_shot_suppressed.ogg'
@@ -135,7 +135,7 @@
 
 /obj/item/microfusion_gun_attachment/barrel/honk
 	name = "bananium phase emitter upgrade"
-	desc = "A honksperimental barrel attachment that makes your lasers funnier."
+	desc = "Гудящая экспериментальная насадка для ствола, которая сделает ваши лазеры веселее."
 	icon_state = "attachment_honk"
 	overlay_state = "attachment_honk"
 	delay_to_add = 2 SECONDS
@@ -144,7 +144,7 @@
 
 /obj/item/microfusion_gun_attachment/barrel/lance
 	name = "lance induction carriage"
-	desc = "Converts the MCR-01 into a marksman rifle with faster, heavier beams that produce a great deal of heat."
+	desc = "Превращает MCR-01 в стрелковую винтовку с более быстрыми и тяжелыми лучами, выделяющими много тепла."
 	icon = 'modular_bluemoon/icons/obj/guns/gunkit.dmi'
 	icon_state = "kitsuitcase"
 	overlay_state = "attachment_lance"
@@ -157,7 +157,7 @@
 
 /obj/item/microfusion_gun_attachment/barrel/pulse
 	name = "pulse induction carriage"
-	desc = "An experimental bluespace capacitor and lens that fires military-grade pulse rounds in bursts."
+	desc = "Экспериментальный блюспейс-конденсатор и линза, стреляющая очередями импульсными снарядами военного уровня."
 	icon_state = "attachment_pulse"
 	overlay_state = "attachment_pulse"
 	heat_addition = 150
@@ -168,7 +168,7 @@
 
 /obj/item/microfusion_gun_attachment/grip
 	name = "grip attachment"
-	desc = "An underbarrel grip that improves accuracy."
+	desc = "Подствольная рукоятка, повышающая точность."
 	icon_state = "attachment_grip"
 	overlay_state = "attachment_grip"
 	slot = "underbarrel"
@@ -177,7 +177,7 @@
 
 /obj/item/microfusion_gun_attachment/heatsink
 	name = "phase emitter heatsink"
-	desc = "An underbarrel heatsink that greatly increases the phase emitter's cooling rate."
+	desc = "Подствольный радиатор, значительно увеличивающий скорость охлаждения фазового эмиттера."
 	icon_state = "attachment_heatsink"
 	overlay_state = "attachment_heatsink"
 	slot = "underbarrel"
@@ -185,7 +185,7 @@
 
 /obj/item/microfusion_gun_attachment/rgb
 	name = "phase emitter spectrograph"
-	desc = "Adjusts the colour of the rifle's laser beam. Use it in hand or through the rifle's maintenance panel."
+	desc = "Регулирует цвет лазерного луча винтовки. Используйте его в руке или через панель обслуживания винтовки."
 	icon_state = "attachment_rgb"
 	overlay_state = "attachment_rgb"
 	var/beam_color = COLOR_MOSTLY_PURE_RED
@@ -200,7 +200,7 @@
 
 /obj/item/microfusion_gun_attachment/rail
 	name = "gun rail attachment"
-	desc = "A rail that lets the rifle mount a seclite and a bayonet."
+	desc = "Планка, позволяющая установить на винтовку секлит и штык."
 	icon_state = "attachment_rail"
 	overlay_state = "attachment_rail"
 	slot = "rail"
@@ -220,7 +220,7 @@
 
 /obj/item/microfusion_gun_attachment/scope
 	name = "scope attachment"
-	desc = "A telescopic scope for long-range aiming."
+	desc = "Телескопический прицел для дальнего прицеливания."
 	icon_state = "attachment_scope"
 	overlay_state = "attachment_scope"
 	slot = "rail"
@@ -241,25 +241,25 @@
 
 /obj/item/microfusion_gun_attachment/camo
 	name = "black camo microfusion frame"
-	desc = "A frame modification that changes the MCR-01's colour to black."
+	desc = "Модификация рамки, меняющая цвет MCR-01 на черный."
 	icon_state = "attachment_black"
 	overlay_state = "attachment_black"
 	slot = "camo"
 
 /obj/item/microfusion_gun_attachment/camo/honk
 	name = "bananium microfusion frame"
-	desc = "A frame modification that plates the MCR-01 in bananium."
+	desc = "Модификация рамы, которая покрывает MCR-01 банановым цветом."
 	icon_state = "attachment_honk_camo"
 	overlay_state = "attachment_honk_camo"
 
 /obj/item/microfusion_gun_attachment/camo/syndicate
 	name = "blood red camo microfusion frame"
-	desc = "A frame modification that changes the MCR-01's colour to blood red."
+	desc = "Модификация рамы, меняющая цвет MCR-01 на кроваво-красный."
 	icon_state = "attachment_syndi_camo"
 	overlay_state = "attachment_syndi_camo"
 
 /obj/item/microfusion_gun_attachment/camo/nanotrasen
 	name = "\improper Nanotrasen brand microfusion frame"
-	desc = "A frame modification that changes the MCR-01's colour to Nanotrasen blue."
+	desc = "Модификация рамки, меняющая цвет MCR-01 на синий НаноТрейзен."
 	icon_state = "attachment_nt_camo"
 	overlay_state = "attachment_nt_camo"

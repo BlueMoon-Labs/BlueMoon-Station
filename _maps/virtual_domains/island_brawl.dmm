@@ -107,7 +107,7 @@
 "bx" = (
 /obj/machinery/defibrillator_mount/directional/west,
 /obj/structure/bed/pod{
-	desc = "An old medical bed, just waiting for replacement with something up to date.";
+	desc = "Старая медицинская кровать, ожидающая замены на что-то более современное.";
 	dir = 4;
 	name = "medical bed"
 	},
@@ -193,7 +193,7 @@
 	specialfunctions = 4
 	},
 /obj/item/claymore{
-	desc = "A piratey, foam sword used by kids to train themselves in the business of \"negotiating\" the transfer of treasure.";
+	desc = "Пиратский меч из пенопласта, используемый детьми для обучения \" ведению переговоров\" о передаче сокровищ.";
 	force = 0;
 	name = "foam cutlass";
 	throwforce = 0
@@ -547,7 +547,7 @@
 "gc" = (
 /obj/structure/table/bronze,
 /obj/item/paicard{
-	desc = "A real Nanotrasen success, these personal AIs provide all of the companionship of an AI without any law related red-tape.";
+	desc = "Настоящий успех НаноТрейзена: эти персональные ИИ обеспечивают все возможности ИИ без какой-либо бюрократической волокиты, связанной с законом.";
 	name = "\improper Nanotrasen-brand personal AI device exhibit";
 	pixel_y = 4
 	},
@@ -616,7 +616,7 @@
 /obj/structure/bed/double,
 /obj/item/bedsheet/hos/double{
 	name = "bedsheet";
-	desc = "A bedsheet from the beach hotel."
+	desc = "Простыня из пляжного отеля."
 	},
 /turf/open/floor/carpet,
 /area/virtual_domain)
@@ -763,7 +763,7 @@
 "iP" = (
 /obj/structure/chair/plastic,
 /obj/item/clothing/head/collectable/paper{
-	desc = "What looks like an ordinary paper hat is actually a rare and valuable collector's edition paper hat. Keep away from fire, Curators, and ocean waves.";
+	desc = "То, что выглядит как обычная бумажная шляпа, на самом деле является редкой и ценной бумажной шляпой коллекционного издания. Держитесь подальше от огня, Кураторов и океанских волн.";
 	pixel_y = -4
 	},
 /turf/open/floor/plating/beach/sand,
@@ -1166,7 +1166,7 @@
 "oQ" = (
 /obj/structure/table/bronze,
 /obj/item/paicard{
-	desc = "A real Nanotrasen success, these personal AIs provide all of the companionship of an AI without any law related red-tape.";
+	desc = "Настоящий успех НаноТрейзена: эти персональные ИИ обеспечивают все возможности ИИ без какой-либо бюрократической волокиты, связанной с законом.";
 	name = "\improper Nanotrasen-brand personal AI device exhibit";
 	pixel_y = 2
 	},
@@ -2543,7 +2543,7 @@
 "Gp" = (
 /obj/structure/signpost{
 	pixel_y = 6;
-	desc = "Northwest: Hotel. South: Seaside Bar. East: Dressing Rooms."
+	desc = "Северо-Запад: Отель. Юг: Приморский бар. Восток: раздевалки."
 	},
 /turf/open/floor/plating/beach/sand,
 /area/virtual_domain/fullbright)
@@ -2676,7 +2676,7 @@
 /area/virtual_domain)
 "HT" = (
 /obj/structure/bed/pod{
-	desc = "An old medical bed, just waiting for replacement with something up to date.";
+	desc = "Старая медицинская кровать, ожидающая замены на что-то более современное.";
 	dir = 4;
 	name = "medical bed"
 	},
@@ -3244,7 +3244,7 @@
 "Om" = (
 /obj/structure/bed/double,
 /obj/item/bedsheet/hop/double{
-	desc = "A blue bedsheet. Likely from the beach hotel.";
+	desc = "Синяя простыня. Вероятно, из пляжного отеля.";
 	name = "blue bedsheet"
 	},
 /turf/open/floor/carpet/cyan,
@@ -3438,7 +3438,7 @@
 /area/virtual_domain)
 "QX" = (
 /obj/machinery/vending/boozeomat{
-	desc = "A technological marvel, supposedly able to mix just the mixture you'd like to drink the moment you ask for one. May not work for bartenders that don't have Nanotrasen bank accounts."
+	desc = "Технологическое чудо, предположительно способное приготовить именно ту смесь, которую вы хотите выпить, в тот момент, когда вы ее попросите. Может не работать для барменов, у которых нет банковских счетов НаноТрейзен."
 	},
 /turf/open/floor/wood/large,
 /area/virtual_domain)
@@ -3909,7 +3909,7 @@
 "Vs" = (
 /obj/structure/table/wood,
 /obj/item/paicard{
-	desc = "A real Nanotrasen success, these personal AIs provide all of the companionship of an AI without any law related red-tape.";
+	desc = "Настоящий успех НаноТрейзена: эти персональные ИИ обеспечивают все возможности ИИ без какой-либо бюрократической волокиты, связанной с законом.";
 	name = "\improper Nanotrasen-brand personal AI device exhibit";
 	pixel_y = 3;
 	pixel_x = 10
@@ -4230,7 +4230,7 @@
 "ZV" = (
 /obj/structure/chair/plastic,
 /obj/item/paicard{
-	desc = "A real Nanotrasen success, these personal AIs provide all of the companionship of an AI without any law related red-tape.";
+	desc = "Настоящий успех НаноТрейзена: эти персональные ИИ обеспечивают все возможности ИИ без какой-либо бюрократической волокиты, связанной с законом.";
 	name = "\improper Nanotrasen-brand personal AI device exhibit";
 	pixel_y = 3;
 	pixel_x = -1

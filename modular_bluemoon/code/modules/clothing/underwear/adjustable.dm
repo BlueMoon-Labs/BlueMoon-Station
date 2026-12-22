@@ -115,7 +115,7 @@
 
 /obj/item/clothing/underwear/shirt/adjustable/toggle/adjustable_shirt
 	name = "adjustable shirt"
-	desc = "An adjustable shirt."
+	desc = "Регулируемая рубашка."
 	icon = 'modular_bluemoon/icons/obj/clothing/adjustable_shirt.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/obj/clothing/adjustable_shirt.dmi'
 	icon_state = "adjustableshirt"
@@ -125,7 +125,7 @@
 /obj/item/clothing/underwear/shirt/adjustable/bra
 	slot_flags = ITEM_SLOT_TOP
 	name = "adjustable bra"
-	desc = "A bra that adjusts its size to fit your breasts"
+	desc = "Бюстгальтер, размер которого регулируется по размеру вашей груди."
 	icon = 'modular_bluemoon/icons/mob/clothing/bra_overhaul.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/bra_overhaul.dmi'
 	icon_state = "bra"

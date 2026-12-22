@@ -2,7 +2,7 @@
 
 /obj/machinery/manned_turret
 	name = "machine gun turret"
-	desc = "While the trigger is held down, this gun will redistribute recoil to allow its user to easily shift targets."
+	desc = "Пока спусковой крючок удерживается нажатым, это оружие будет перераспределять отдачу, позволяя пользователю легко перемещать цели."
 	icon = 'icons/obj/turrets.dmi'
 	icon_state = "machinegun"
 	can_buckle = TRUE

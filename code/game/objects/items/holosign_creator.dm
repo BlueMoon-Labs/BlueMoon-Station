@@ -1,6 +1,6 @@
 /obj/item/holosign_creator
 	name = "holographic sign projector"
-	desc = "A handy-dandy holographic projector that displays a janitorial sign."
+	desc = "Удобный голографический проектор, отображающий табличку с надписью «Уборка»."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "signmaker"
 	item_state = "electronic"
@@ -151,7 +151,7 @@
 
 /obj/item/holosign_creator/security
 	name = "security holobarrier projector"
-	desc = "A holographic projector that creates holographic security barriers."
+	desc = "Голографический проектор, создающий голографические барьеры безопасности."
 	icon_state = "signmaker_sec"
 	holosign_type = /obj/structure/holosign/barrier
 	creation_time = 30
@@ -159,7 +159,7 @@
 
 /obj/item/holosign_creator/engineering
 	name = "engineering holobarrier projector"
-	desc = "A holographic projector that creates holographic engineering barriers."
+	desc = "Голографический проектор, создающий голографические инженерные барьеры."
 	icon_state = "signmaker_engi"
 	holosign_type = /obj/structure/holosign/barrier/engineering
 	creation_time = 30
@@ -188,7 +188,7 @@
 
 /obj/item/holosign_creator/firelock
 	name = "ATMOS holofirelock projector"
-	desc = "A holographic projector that creates holographic barriers that prevent changes in temperature conditions."
+	desc = "Голографический проектор, создающий голографические барьеры, препятствующие изменению температурного режима."
 	icon_state = "signmaker_engi"
 	holosign_type = /obj/structure/holosign/barrier/firelock
 	creation_time = 0
@@ -207,7 +207,7 @@
 
 /obj/item/holosign_creator/medical
 	name = "\improper PENLITE barrier projector"
-	desc = "A holographic projector that creates PENLITE holobarriers. Useful during quarantines since they halt those with malicious diseases."
+	desc = "Голографический проектор, создающий голобарьеры PENLITE. Полезно во время карантина, так как останавливает больных вредоносными заболеваниями."
 	icon_state = "signmaker_med"
 	holosign_type = /obj/structure/holosign/barrier/medical
 	creation_time = 30
@@ -215,7 +215,7 @@
 
 /obj/item/holosign_creator/cyborg
 	name = "Energy Barrier Projector"
-	desc = "A holographic projector that creates fragile energy fields."
+	desc = "Голографический проектор, создающий хрупкие энергетические поля."
 	creation_time = 15
 	max_signs = 9
 	holosign_type = /obj/structure/holosign/barrier/cyborg

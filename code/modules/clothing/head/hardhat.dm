@@ -1,6 +1,6 @@
 /obj/item/clothing/head/hardhat
 	name = "hard hat"
-	desc = "A piece of headgear used in dangerous working conditions to protect the head. Comes with a built-in flashlight."
+	desc = "Головной убор, используемый в опасных условиях труда для защиты головы. Поставляется со встроенным фонариком."
 	icon_state = "hardhat0_yellow"
 	item_state = "hardhat0_yellow"
 	var/brightness_on = 4 //luminosity when on
@@ -64,7 +64,7 @@
 
 /obj/item/clothing/head/hardhat/red/upgraded
 	name = "workplace-ready firefighter helmet"
-	desc = "By applying state of the art lighting technology to a fire helmet, and using photo-chemical hardening methods, this hardhat will protect you from robust workplace hazards."
+	desc = "Благодаря применению современной технологии освещения в пожарном шлеме и использованию методов фотохимической закалки эта каска защитит вас от серьезных опасностей на рабочем месте."
 	icon_state = "hardhat0_purple"
 	item_state = "hardhat0_purple"
 	dynamic_hair_suffix = ""
@@ -98,7 +98,7 @@
 	dog_fashion = null
 	dynamic_hair_suffix = ""
 	name = "atmospheric technician's firefighting helmet"
-	desc = "A firefighter's helmet, able to keep the user cool in any situation."
+	desc = "Шлем пожарного, способный сохранить хладнокровие в любой ситуации."
 	clothing_flags = STOPSPRESSUREDAMAGE | THICKMATERIAL | BLOCK_GAS_SMOKE_EFFECT
 	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE|HIDEHAIR|HIDEFACIALHAIR|HIDESNOUT
 	heat_protection = HEAD
@@ -109,7 +109,7 @@
 
 /obj/item/clothing/head/hardhat/weldhat
 	name = "welding hard hat"
-	desc = "A piece of headgear used in dangerous working conditions to protect the head. Comes with a built-in flashlight AND welding shield! The bulb seems a little smaller though."
+	desc = "Головной убор, используемый в опасных условиях труда для защиты головы. В комплект поставки входит встроенный фонарик И сварочный щиток! Хотя лампочка кажется немного меньше."
 	brightness_on = 3 //Needs a little bit of tradeoff
 	dog_fashion = null
 	actions_types = list(/datum/action/item_action/toggle_helmet_light, /datum/action/item_action/toggle_welding_screen)
@@ -162,7 +162,7 @@
 	hat_type = "orange"
 
 /obj/item/clothing/head/hardhat/weldhat/white
-	desc = "A piece of headgear used in dangerous working conditions to protect the head. Comes with a built-in flashlight AND welding shield!" //This bulb is not smaller
+	desc = "Головной убор, используемый в опасных условиях труда для защиты головы. В комплект поставки входит встроенный фонарик И сварочный щиток!" //This bulb is not smaller
 	icon_state = "hardhat0_white"
 	item_state = "hardhat0_white"
 	brightness_on = 4 //Boss always takes the best stuff

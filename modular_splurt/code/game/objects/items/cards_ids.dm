@@ -1,18 +1,18 @@
 /obj/item/card/id/syndicate/slaver
 	name = "\improper Slaver Trader ID"
-	desc = "A cheap ID used by slave traders."
+	desc = "Дешевое удостоверение личности, используемое работорговцами."
 	access = list(ACCESS_MAINT_TUNNELS, ACCESS_EXTERNAL_AIRLOCKS, ACCESS_SLAVER)
 	anyone = TRUE
 
 /obj/item/card/id/syndicate/slaver/leader
 	name = "\improper Slaver Master ID"
-	desc = "A cheap ID used by slave traders. This guy seems to run the show."
+	desc = "Дешевое удостоверение личности, используемое работорговцами. Кажется, этот парень заправляет всем."
 
 /obj/item/card/id/away/hotel/splurt
 	name = "Staff ID"
 	assignment = "Hotel Staff"
 	icon_state = "hotel"
-	desc = "A staff ID used to access the hotel's doors."
+	desc = "Идентификатор персонала, используемый для доступа к дверям отеля."
 	access = list(ACCESS_AWAY_GENERAL, ACCESS_AWAY_MAINT, ACCESS_AWAY_ENGINE)
 
 /obj/item/card/id/away/hotel/splurt/security
@@ -28,5 +28,5 @@
 /obj/item/card/id/away/hotel/splurt/tourist
 	name = "Tourist ID"
 	assignment = "Hotel Tourist"
-	desc = "A hotel tourist ID used by rich people."
+	desc = "Удостоверение туриста в отеле, которым пользуются богатые люди."
 	access = list(ACCESS_AWAY_GENERAL)

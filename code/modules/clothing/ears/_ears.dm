@@ -10,7 +10,7 @@
 
 /obj/item/clothing/ears/earmuffs
 	name = "earmuffs"
-	desc = "Protects your hearing from loud noises, and quiet ones as well."
+	desc = "Защищает ваш слух как от громких, так и от тихих звуков."
 	icon_state = "earmuffs"
 	item_state = "earmuffs"
 	strip_delay = 15
@@ -24,7 +24,7 @@
 
 /obj/item/clothing/ears/earmuffs/kink
 	name = "kinky earmuffs"
-	desc = "Protects your hearing from loud noises, and quiet ones as well. Also deprives hearing based on setting."
+	desc = "Защищает ваш слух как от громких, так и от тихих звуков. Также лишает слуха в зависимости от постановки."
 	var/deprive_percent = 50
 
 /obj/item/clothing/ears/earmuffs/kink/equipped(mob/user, slot)
@@ -40,7 +40,7 @@
 
 /obj/item/clothing/ears/headphones
 	name = "Headphones"
-	desc = "Unce unce unce unce. Boop!"
+	desc = "Унце-унцу-уце. Буп!"
 	icon = 'icons/obj/clothing/accessories.dmi'
 	icon_state = "headphones"
 	item_state = "headphones"

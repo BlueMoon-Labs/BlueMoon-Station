@@ -443,11 +443,11 @@ structure_check() searches for nearby cultist structures required for the invoca
 	inner_portal = new /obj/effect/temp_visual/cult/portal(T)
 	if(portal_type == "space")
 		light_color = color
-		desc += "<br><b>A tear in reality reveals a black void interspersed with dots of light... something recently teleported here from space.<br><u>The void feels like it's trying to pull you to the [dir2text(get_dir(T, origin))]!</u></b>"
+		desc += "<br><b>A в реальности открывает черную пустоту, перемежающуюся точками света... что-то недавно телепортировалось сюда из космоса.<br><u>Ощущение пустоты такое, словно она пытается притянуть вас к [dir2text(get_dir(T, origin))]!</u></b>"
 	else
 		inner_portal.icon_state = "lava"
 		light_color = LIGHT_COLOR_FIRE
-		desc += "<br><b>A tear in reality reveals a coursing river of lava... something recently teleported here from the Lavaland Mines!</b>"
+		desc += "<br><b>A в действительности открывает бегущую реку лавы... что-то недавно телепортировалось сюда из шахт Лавалэнда!</b>"
 	outer_portal = new(T, 600, color)
 	light_range = 4
 	update_light()

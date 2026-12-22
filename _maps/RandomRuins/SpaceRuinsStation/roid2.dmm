@@ -32,7 +32,7 @@
 /area/ruin/space/has_grav)
 "F" = (
 /mob/living/simple_animal/crab{
-	desc = "This little bugger seems so happy to dance.!";
+	desc = "Этот маленький педераст, кажется, так счастлив танцевать!";
 	name = "raving crab"
 	},
 /turf/open/floor/holofloor/beach/coast_t,
@@ -46,7 +46,7 @@
 /area/ruin/space)
 "R" = (
 /mob/living/simple_animal/crab{
-	desc = "This little bugger seems so happy to dance.!";
+	desc = "Этот маленький педераст, кажется, так счастлив танцевать!";
 	name = "raving crab"
 	},
 /turf/open/floor/holofloor/beach,

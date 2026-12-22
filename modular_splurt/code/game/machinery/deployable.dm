@@ -1,6 +1,6 @@
 /obj/item/grenade/secbed
 	name = "security bed grenade"
-	desc = "A nice red and black pet bed, now in a compact, throwable package! No more wrestling entire beds out of vending machines!"
+	desc = "Красивая красно-черная лежанка для домашних животных теперь в компактной упаковке, которую можно бросать! Больше не нужно вытаскивать целые кровати из торговых автоматов!"
 	icon = 'icons/obj/grenade.dmi'
 	icon_state = "flashbang"
 	item_state = "flashbang"

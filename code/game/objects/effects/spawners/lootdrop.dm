@@ -445,7 +445,7 @@
 
 /obj/effect/spawner/lootdrop/gloves
 	name = "random gloves"
-	desc = "These gloves are supposed to be a random color..."
+	desc = "Эти перчатки должны быть случайного цвета..."
 	icon = 'icons/obj/clothing/gloves.dmi'
 	icon_state = "random_gloves"
 	loot = list(
@@ -1038,7 +1038,7 @@
 
 /obj/effect/spawner/lootdrop/melee
 	name = "Random Melee Weapon"
-	desc = "This is a random melee weapon."
+	desc = "Это случайное оружие ближнего боя."
 	icon_state = "esword_dual"
 	lootcount = 1
 	loot = list(

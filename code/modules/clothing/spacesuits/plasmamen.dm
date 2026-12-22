@@ -3,7 +3,7 @@
 
 /obj/item/clothing/suit/space/eva/plasmaman
 	name = "EVA plasma envirosuit"
-	desc = "A special plasma containment suit designed to be space-worthy, as well as worn over other clothing. Like its smaller counterpart, it can automatically extinguish the wearer in a crisis, and holds twice as many charges."
+	desc = "Специальный костюм для сдерживания плазмы, предназначенный для ношения в космосе и поверх другой одежды. Как и его меньший аналог, он может автоматически тушить владельца в кризисной ситуации и содержит в два раза больше зарядов."
 	allowed = list(/obj/item/gun, /obj/item/ammo_casing, /obj/item/ammo_casing, /obj/item/melee/baton, /obj/item/melee/transforming/energy/sword, /obj/item/restraints/handcuffs, /obj/item/tank)
 	armor_type = /datum/armor/spacesuit_plasmaman
 	resistance_flags = FIRE_PROOF
@@ -36,7 +36,7 @@
 //I just want the light feature of the hardsuit helmet
 /obj/item/clothing/head/helmet/space/plasmaman
 	name = "plasma envirosuit helmet"
-	desc = "A special containment helmet that allows plasma-based lifeforms to exist safely in an oxygenated environment. It is space-worthy, and may be worn in tandem with other EVA gear."
+	desc = "Специальный сдерживающий шлем, позволяющий плазменным формам жизни безопасно существовать в насыщенной кислородом среде. Его можно носить в космосе, и его можно носить в тандеме с другим снаряжением для выхода в открытый космос."
 	icon_state = "plasmaman-helm"
 	item_state = "plasmaman-helm"
 	strip_delay = 80
@@ -184,143 +184,143 @@
 
 /obj/item/clothing/head/helmet/space/plasmaman/security
 	name = "security plasma envirosuit helmet"
-	desc = "A plasmaman containment helmet designed for security officers, protecting them from being flashed and burning alive, along-side other undesirables."
+	desc = "Шлем, сдерживающий плазмамен, предназначенный для сотрудников службы безопасности и защищающий их от вспышки и горения заживо, а также других нежелательных лиц."
 	icon_state = "security_envirohelm"
 	item_state = "security_envirohelm"
 	armor_type = /datum/armor/armored_headgear
 
 /obj/item/clothing/head/helmet/space/plasmaman/security/warden
 	name = "warden's plasma envirosuit helmet"
-	desc = "A plasmaman containment helmet designed for the warden, a pair of white stripes being added to differeciate them from other members of security."
+	desc = "Шлем, сдерживающий плазмамен, предназначенный для надзирателей, с добавлением пары белых полос, чтобы отличать их от других сотрудников службы безопасности."
 	icon_state = "warden_envirohelm"
 	item_state = "warden_envirohelm"
 
 /obj/item/clothing/head/helmet/space/plasmaman/security/hos
 	name = "head of security's plasma envirosuit helmet"
-	desc = "A plasmaman containment helmet designed for the head of security, manacing black with red stripes, to differenciate them from other members of security."
+	desc = "Сдерживающий плазмамен шлем, предназначенный для глав службы безопасности, управляющих черным с красными полосами, чтобы отличать их от других сотрудников службы безопасности."
 	icon_state = "hos_envirohelm"
 	item_state = "hos_envirohelm"
 
 /obj/item/clothing/head/helmet/space/plasmaman/prisoner
 	name = "prisoner's plasma envirosuit helmet"
-	desc = "A plasmaman containment helmet for prisoners."
+	desc = "Шлем сдерживания плазмамен для заключенных."
 
 /obj/item/clothing/head/helmet/space/plasmaman/medical
 	name = "medical's plasma envirosuit helmet"
-	desc = "An envriohelmet designed for plasmaman medical doctors, having two stripes down it's length to denote as much."
+	desc = "Энвриошлем, предназначенный для врачей-плазмаменов, имеющий две полосы по длине, обозначающие это."
 	icon_state = "doctor_envirohelm"
 	item_state = "doctor_envirohelm"
 
 /obj/item/clothing/head/helmet/space/plasmaman/cmo
 	name = "chief medical officer's plasma envirosuit helmet"
-	desc = "A blue and white envriohelmet designed for the chief medical officer."
+	desc = "Сине-белый энвриошлем, предназначенный для главного врача."
 	icon_state = "cmo_envirohelm"
 	item_state = "cmo_envirohelm"
 
 /obj/item/clothing/head/helmet/space/plasmaman/genetics
 	name = "geneticist's plasma envirosuit helmet"
-	desc = "A plasmaman envirohelmet designed for geneticists."
+	desc = "Плазмамен энвирошлем, предназначенный для генетиков."
 	icon_state = "geneticist_envirohelm"
 	item_state = "geneticist_envirohelm"
 
 /obj/item/clothing/head/helmet/space/plasmaman/viro
 	name = "virology plasma envirosuit helmet"
-	desc = "The helmet worn by the safest people on the station, those who are completely immune to the monstrosities they create."
+	desc = "Шлем, который носят самые безопасные люди на станции, те, кто полностью невосприимчив к созданным ими чудовищам."
 	icon_state = "virologist_envirohelm"
 	item_state = "virologist_envirohelm"
 
 /obj/item/clothing/head/helmet/space/plasmaman/chemist
 	name = "chemistry plasma envirosuit helmet"
-	desc = "A plasmaman envirosuit designed for chemists, two orange stripes going down it's face."
+	desc = "Защитный костюм плазмамен, предназначенный для химиков, по лицу идут две оранжевые полосы."
 	icon_state = "chemist_envirohelm"
 	item_state = "chemist_envirohelm"
 
 /obj/item/clothing/head/helmet/space/plasmaman/science
 	name = "science plasma envirosuit helmet"
-	desc = "A plasmaman envirohelmet designed for scientists."
+	desc = "Плазмамен энвирошлем, предназначенный для ученых."
 	icon_state = "scientist_envirohelm"
 	item_state = "scientist_envirohelm"
 
 /obj/item/clothing/head/helmet/space/plasmaman/rd
 	name = "research director's plasma envirosuit helmet"
-	desc = "A sturdier plasmaman envirohelmet designed for research directors."
+	desc = "Более прочный плазмамен-энвирошлем, предназначенный для руководителей исследований."
 	icon_state = "rd_envirohelm"
 	item_state = "rd_envirohelm"
 	armor_type = /datum/armor/spacesuit_rd
 
 /obj/item/clothing/head/helmet/space/plasmaman/robotics
 	name = "robotics plasma envirosuit helmet"
-	desc = "A plasmaman envirohelmet designed for roboticists."
+	desc = "Плазмамен энвирошлем, предназначенный для робототехников."
 	icon_state = "roboticist_envirohelm"
 	item_state = "roboticist_envirohelm"
 
 /obj/item/clothing/head/helmet/space/plasmaman/engineering
 	name = "engineering plasma envirosuit helmet"
-	desc = "A space-worthy helmet specially designed for engineer plasmamen, the usual purple stripes being replaced by engineering's orange."
+	desc = "Космический шлем, специально разработанный для инженерных плазмаменов, в котором обычные фиолетовые полосы заменены инженерно-оранжевыми."
 	icon_state = "engineer_envirohelm"
 	item_state = "engineer_envirohelm"
 	armor_type = /datum/armor/spacesuit_engineering
 
 /obj/item/clothing/head/helmet/space/plasmaman/engineering/ce
 	name = "chief engineer's plasma envirosuit helmet"
-	desc = "A space-worthy helmet specially designed for the chief engineer, white with gold stripes designed for high visibility."
+	desc = "Космический шлем, специально разработанный для главного инженера, белого цвета с золотыми полосами, предназначенный для повышенной видимости."
 	icon_state = "ce_envirohelm"
 	item_state = "ce_envirohelm"
 
 /obj/item/clothing/head/helmet/space/plasmaman/atmospherics
 	name = "atmospherics plasma envirosuit helmet"
-	desc = "A space-worthy helmet specially designed for atmos technician plasmamen, the usual purple stripes being replaced by engineering's blue."
+	desc = "Космический шлем, специально разработанный для техников атмосферы плазмамены, в котором обычные фиолетовые полосы заменены инженерно-синими."
 	icon_state = "atmos_envirohelm"
 	item_state = "atmos_envirohelm"
 
 /obj/item/clothing/head/helmet/space/plasmaman/cargo
 	name = "cargo plasma envirosuit helmet"
-	desc = "An plasmaman envirohelmet designed for cargo techs and quartermasters."
+	desc = "Плазмамен окружающий шлем, предназначенный для грузовых техников и интендантов."
 	icon_state = "cargo_envirohelm"
 	item_state = "cargo_envirohelm"
 
 /obj/item/clothing/head/helmet/space/plasmaman/bitrunner
 	name = "bitrunner's plasma envirosuit helmet"
-	desc = "An envirohelmet with extended blue light filters for bitrunning plasmamen."
+	desc = "Энвирошлем с расширенными фильтрами синего света для работы с плазмаменами."
 	icon_state = "bitrunner_envirohelm"
 	item_state = "bitrunner_envirohelm"
 	light_overlay = "bitrunner_envirohelm-light"
 
 /obj/item/clothing/head/helmet/space/plasmaman/mining
 	name = "mining plasma envirosuit helmet"
-	desc = "A khaki helmet given to plasmamen miners operating on lavaland."
+	desc = "Шлем цвета хаки, выдаваемый шахтерам плазмамены, работающим в стране лавы."
 	icon_state = "explorer_envirohelm"
 	item_state = "explorer_envirohelm"
 	visor_icon = "explorer_envisor"
 
 /obj/item/clothing/head/helmet/space/plasmaman/chaplain
 	name = "chaplain's plasma envirosuit helmet"
-	desc = "An envirohelmet specially designed for only the most pious of plasmamen."
+	desc = "Энвирошлем, специально созданный только для самых набожных из плазмаменов."
 	icon_state = "chap_envirohelm"
 	item_state = "chap_envirohelm"
 
 /obj/item/clothing/head/helmet/space/plasmaman/white
 	name = "white plasma envirosuit helmet"
-	desc = "A generic white envirohelm."
+	desc = "Обычный белый шлем окружающей среды."
 	icon_state = "white_envirohelm"
 	item_state = "white_envirohelm"
 
 /obj/item/clothing/head/helmet/space/plasmaman/hop
 	name = "head of personell's plasma envirosuit helmet"
-	desc = "A finely tailored azure envirohelm designed for head of personell."
+	desc = "Прекрасно скроенный лазурный шлем, предназначенный для руководителя персонала."
 	icon_state = "hop_envirohelm"
 	item_state = "hop_envirohelm"
 
 /obj/item/clothing/head/helmet/space/plasmaman/captain
 	name = "captain's plasma envirosuit helmet"
-	desc = "A blue and gold envirohelm designed for the station's captain, nonetheless. Made of superior materials to protect them from the station hazards and more."
+	desc = "Тем не менее, сине-золотой энвирошлем, предназначенный для капитана станции. Изготовлены из превосходных материалов для защиты от опасностей на станции и многого другого."
 	icon_state = "captain_envirohelm"
 	item_state = "captain_envirohelm"
 	armor_type = /datum/armor/spacesuit_captain
 
 /obj/item/clothing/head/helmet/space/plasmaman/curator
 	name = "curator's plasma envirosuit helmet"
-	desc = "A slight modification on a tradiational voidsuit helmet, this helmet was Nano-Trasen's first solution to the *logistical problems* that come with employing plasmamen. Despite their limitations, these helmets still see use by historian and old-styled plasmamen alike."
+	desc = "Небольшая модификация традиционного шлема пустотного скафандра, этот шлем стал первым решением Нано-Трасена *логистических проблем*, возникающих при использовании плазмаменов. Несмотря на свои ограничения, эти шлемы до сих пор используются как историками, так и плазмаменами старого образца."
 	icon_state = "prototype_envirohelm"
 	item_state = "prototype_envirohelm"
 	light_overlay = null
@@ -330,19 +330,19 @@
 
 /obj/item/clothing/head/helmet/space/plasmaman/botany
 	name = "botany plasma envirosuit helmet"
-	desc = "A green and blue envirohelmet designating it's wearer as a botanist. While not specially designed for it, it would protect against minor planet-related injuries."
+	desc = "Зелено-синий экологический шлем, обозначающий, что его владелец — ботаник. Хотя он и не был специально разработан для этого, он защитил бы от незначительных травм, связанных с планетой."
 	icon_state = "botany_envirohelm"
 	item_state = "botany_envirohelm"
 
 /obj/item/clothing/head/helmet/space/plasmaman/janitor
 	name = "janitor's plasma envirosuit helmet"
-	desc = "A grey helmet bearing a pair of purple stripes, designating the wearer as a janitor."
+	desc = "Серый шлем с парой фиолетовых полос, обозначающих, что его владелец — дворник."
 	icon_state = "janitor_envirohelm"
 	item_state = "janitor_envirohelm"
 
 /obj/item/clothing/head/helmet/space/plasmaman/mime
 	name = "mime envirosuit helmet"
-	desc = "The make-up is painted on, it's a miracle it doesn't chip. It's not very colourful."
+	desc = "Макияж прорисован, чудом не скалывается. Это не очень красочно."
 	icon_state = "mime_envirohelm"
 	item_state = "mime_envirohelm"
 	light_overlay = "mime_envirohelm-light"
@@ -350,7 +350,7 @@
 
 /obj/item/clothing/head/helmet/space/plasmaman/clown
 	name = "clown envirosuit helmet"
-	desc = "The make-up is painted on, it's a miracle it doesn't chip. <i>'HONK!'</i>"
+	desc = "Макияж прорисован, чудом не скалывается. <i>'ГОНК!'</i>"
 	icon_state = "clown_envirohelm"
 	item_state = "clown_envirohelm"
 	light_overlay = "clown_envirohelm-light"

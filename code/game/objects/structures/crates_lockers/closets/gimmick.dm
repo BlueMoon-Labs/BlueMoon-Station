@@ -1,6 +1,6 @@
 /obj/structure/closet/cabinet
 	name = "cabinet"
-	desc = "Old will forever be in fashion."
+	desc = "Старое всегда будет в моде."
 	icon_state = "cabinet"
 	resistance_flags = FLAMMABLE
 	max_integrity = 70
@@ -10,18 +10,18 @@
 
 /obj/structure/closet/acloset
 	name = "strange closet"
-	desc = "It looks alien!"
+	desc = "Выглядит инопланетным!"
 	icon_state = "alien"
 
 
 /obj/structure/closet/gimmick
 	name = "administrative supply closet"
-	desc = "It's a storage unit for things that have no right being here."
+	desc = "Это хранилище для вещей, которые не имеют права здесь находиться."
 	icon_state = "syndicate"
 
 /obj/structure/closet/gimmick/russian
 	name = "\improper Russian surplus closet"
-	desc = "It's a storage unit for Russian standard-issue surplus."
+	desc = "Это хранилище для излишков российского стандарта."
 
 /obj/structure/closet/gimmick/russian/PopulateContents()
 	..()
@@ -32,7 +32,7 @@
 
 /obj/structure/closet/gimmick/tacticool
 	name = "tacticool gear closet"
-	desc = "It's a storage unit for Tacticool gear."
+	desc = "Это хранилище для снаряжения Tacticool."
 
 /obj/structure/closet/gimmick/tacticool/PopulateContents()
 	..()
@@ -54,7 +54,7 @@
 
 /obj/structure/closet/thunderdome
 	name = "\improper Thunderdome closet"
-	desc = "Everything you need!"
+	desc = "Все, что вам нужно!"
 	anchored = TRUE
 
 /obj/structure/closet/thunderdome/tdred
@@ -96,7 +96,7 @@
 		new /obj/item/clothing/head/helmet/thunderdome(src)
 
 /obj/structure/closet/malf/suits
-	desc = "It's a storage unit for operational gear."
+	desc = "Это хранилище оперативного снаряжения."
 	icon_state = "syndicate"
 
 /obj/structure/closet/malf/suits/PopulateContents()

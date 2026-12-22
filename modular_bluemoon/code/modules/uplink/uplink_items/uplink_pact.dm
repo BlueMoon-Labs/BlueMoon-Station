@@ -19,7 +19,7 @@
 
 /datum/uplink_item/pact/combat_rcd
 	name = "Combat RCD"
-	desc = "A device used to rapidly build and deconstruct. Reload with metal, plasteel, glass or compressed matter cartridges."
+	desc = "Устройство, используемое для быстрого строительства и разрушения. Перезаряжайте патронами из металла, пластика, стекла или сжатого материала."
 	item = /obj/item/construction/rcd/combat
 	cost = 4 //Дешёво, но не слишком, дабы не покупали все подряд
 
@@ -123,7 +123,7 @@
 
 /datum/uplink_item/implants/arm_shied
 	name = "Corporate Arm Shield"
-	desc = "A deployable riot shield to help deal with civil unrest."
+	desc = "Развертываемый щит, помогающий справиться с гражданскими беспорядками."
 	item = /obj/item/autosurgeon/syndicate/corp_arm_shied
 	cost = 3
 	purchasable_from = UPLINK_SYNDICATE_PACT_CREW
@@ -133,7 +133,7 @@
 
 /datum/uplink_item/implants/nutriment_pump
 	name = "Extreme Nutriment Pump"
-	desc = "This implant will synthesize and pump into your bloodstream a small amount of nutriment when you are hungry. This version of the pump also provides a proper water supply."
+	desc = "Этот имплант будет синтезировать и перекачивать в ваш кровоток небольшое количество питательных веществ, когда вы голодны. Эта версия насоса также обеспечивает правильную подачу воды."
 	item = /obj/item/autosurgeon/syndicate/nutriment_pump
 	cost = 2
 	purchasable_from = UPLINK_SYNDICATE_PACT_CREW
@@ -143,7 +143,7 @@
 
 /datum/uplink_item/implants/internal_health_analyzer
 	name = "Internal Health Analyzer"
-	desc = "An advanced health analyzer implant, designed to directly interface with a host's body and relay scan information to the brain on command."
+	desc = "Усовершенствованный имплантат анализатора здоровья, предназначенный для прямого взаимодействия с телом хозяина и передачи информации от сканирования в мозг по команде."
 	item = /obj/item/autosurgeon/syndicate/scanner
 	cost = 1
 	purchasable_from = UPLINK_SYNDICATE_PACT_CREW
@@ -153,7 +153,7 @@
 
 /datum/uplink_item/implants/thrusters
 	name = "Implantable Thrusters Set"
-	desc = "An implantable set of thruster ports. They use the gas from environment or subject's internals for propulsion in zero-gravity areas. Unlike regular jetpacks, this device has no stabilization system."
+	desc = "Имплантируемый набор портов двигателя. Они используют газ из окружающей среды или внутренних органов субъекта для движения в зонах невесомости. В отличие от обычных реактивных ранцев, это устройство не имеет системы стабилизации."
 	item = /obj/item/autosurgeon/syndicate/thrusters
 	cost = 3
 	purchasable_from = UPLINK_SYNDICATE_PACT_CREW
@@ -163,7 +163,7 @@
 
 /datum/uplink_item/implants/arm_taser
 	name = "Arm-mounted Taser Implant"
-	desc = "A variant of the arm cannon implant that fires electrodes and disabler shots. The cannon emerges from the subject's arm and remains inside when not in use."
+	desc = "Вариант имплантата ручной пушки, стреляющий электродами и дизейблерными выстрелами. Пушка выходит из руки субъекта и остается внутри, когда не используется."
 	item = /obj/item/autosurgeon/syndicate/arm_taser
 	cost = 8
 	purchasable_from = UPLINK_SYNDICATE_PACT_CREW
@@ -173,7 +173,7 @@
 
 /datum/uplink_item/implants/high_intensity_photon_projector
 	name = "Integrated High-Intensity Photon Projector"
-	desc = "An integrated projector mounted onto a user's arm that is able to be used as a powerful flash."
+	desc = "Встроенный проектор, закрепленный на руке пользователя, можно использовать в качестве мощной вспышки."
 	item = /obj/item/autosurgeon/syndicate/high_intensity_photon_projector
 	cost = 2
 	purchasable_from = UPLINK_SYNDICATE_PACT_CREW
@@ -183,7 +183,7 @@
 
 /datum/uplink_item/implants/sandevistan
 	name = "Sandevistan"
-	desc = "A neural implant that allows you to briefly overclock your nervous system, greatly increasing your speed and reaction time. Comes with a long cooldown."
+	desc = "Нейронный имплант, позволяющий ненадолго разогнать нервную систему, значительно увеличивая скорость и время реакции. Имеет длительное время восстановления."
 	item = /obj/item/autosurgeon/syndicate/sandevistan
 	cost = 12
 	purchasable_from = UPLINK_SYNDICATE | UPLINK_SYNDICATE_PACT_CREW
@@ -193,7 +193,7 @@
 
 /datum/uplink_item/implants/sandevistan_military
 	name = "Cybersun Sandevistan"
-	desc = "A military-grade neural overclocking implant. While active, it grants a burst of speed and lets you dodge incoming projectiles with a 45% chance. Comes with a long cooldown."
+	desc = "Имплантат военного уровня для нейронного разгона. Пока он активен, он увеличивает скорость и позволяет вам уклоняться от летящих снарядов с вероятностью 45%. Имеет длительное время восстановления."
 	item = /obj/item/autosurgeon/syndicate/sandevistan_military
 	cost = 10
 	purchasable_from = UPLINK_SYNDICATE | UPLINK_NUKE_OPS | UPLINK_TRAITORS
@@ -203,7 +203,7 @@
 
 /datum/uplink_item/implants/sandevistan_corp
 	name = "Corporate Sandevistan"
-	desc = "A corporate-issued neural overclocking implant, tuned for security use. Offers a balanced burst of speed with a reasonable cooldown."
+	desc = "Корпоративный нейронный имплантат для разгона, настроенный для обеспечения безопасности. Обеспечивает сбалансированный прирост скорости с разумным временем восстановления."
 	item = /obj/item/autosurgeon/syndicate/sandevistan_corp
 	cost = 10
 	purchasable_from = UPLINK_SYNDICATE_PACT_CREW
@@ -213,7 +213,7 @@
 
 /datum/uplink_item/stealthy_weapons/telescopic_baton
 	name = "Telescopic Baton"
-	desc = "A compact yet robust personal defense weapon. Can be concealed when folded."
+	desc = "Компактное, но надежное оружие индивидуальной защиты. Можно спрятать в сложенном виде."
 	item = /obj/item/melee/classic_baton/telescopic
 	purchasable_from = UPLINK_SYNDICATE | UPLINK_SYNDICATE | UPLINK_SYNDICATE_PACT_CREW
 	cost = 5

@@ -1,7 +1,7 @@
 //latex gloves
 /obj/item/clothing/gloves/latex_gloves
 	name = "Latex gloves"
-	desc = "Awesome looking gloves that are satisfying to the touch."
+	desc = "Отличные перчатки, приятные на ощупь."
 	icon_state = "latexgloves"
 	item_state = "latexgloves"
 	w_class = WEIGHT_CLASS_SMALL

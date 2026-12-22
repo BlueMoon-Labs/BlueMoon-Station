@@ -1,6 +1,6 @@
 /turf/closed/wall/r_wall/lf_haron
 	name = "hull"
-	desc = "The armored hull of an ominous looking ship."
+	desc = "Бронированный корпус зловещего вида корабля."
 	icon = 'modular_bluemoon/krashly/icons/turf/walls/lf_haron_walls.dmi'
 	icon_state = "haron_first"
 	explosion_block = 20

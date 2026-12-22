@@ -5,7 +5,7 @@
 	icon = 'icons/obj/assemblies.dmi'
 	name = "syndicate bomb"
 	icon_state = "syndicate-bomb"
-	desc = "A large and menacing device. Can be bolted down with a wrench."
+	desc = "Огромное и грозное устройство. Можно закрутить гаечным ключом."
 
 	anchored = FALSE
 	density = FALSE
@@ -223,25 +223,25 @@
 /obj/machinery/syndicatebomb/training
 	name = "training bomb"
 	icon_state = "training-bomb"
-	desc = "A salvaged syndicate device gutted of its explosives to be used as a training aid for aspiring bomb defusers."
+	desc = "Утилизированное устройство синдиката, из которого выпотрошили взрывчатку, будет использоваться в качестве учебного пособия для начинающих обезвреживателей бомб."
 	payload = /obj/item/bombcore/training
 
 /obj/machinery/syndicatebomb/badmin
 	name = "generic summoning badmin bomb"
-	desc = "Oh god what is in this thing?"
+	desc = "О боже, что в этой штуке?"
 	payload = /obj/item/bombcore/badmin/summon
 
 /obj/machinery/syndicatebomb/badmin/clown
 	name = "clown bomb"
 	icon_state = "clown-bomb"
-	desc = "HONK."
+	desc = "ГУДОК."
 	payload = /obj/item/bombcore/badmin/summon/clown
 	beepsound = 'sound/items/bikehorn.ogg'
 
 /obj/machinery/syndicatebomb/empty
 	name = "bomb"
 	icon_state = "base-bomb"
-	desc = "An ominous looking device designed to detonate an explosive payload. Can be bolted down using a wrench."
+	desc = "Зловещее на вид устройство, предназначенное для подрыва взрывчатого груза. Можно закрутить с помощью гаечного ключа."
 	payload = null
 	open_panel = TRUE
 	timer_set = 120
@@ -252,7 +252,7 @@
 
 /obj/machinery/syndicatebomb/self_destruct
 	name = "self destruct device"
-	desc = "Do not taunt. Warranty invalid if exposed to high temperature. Not suitable for agents under 3 years of age."
+	desc = "Не издевайтесь. Гарантия недействительна при воздействии высокой температуры. Не подходит для агентов младше 3 лет."
 	payload = /obj/item/bombcore/self_destruct
 	can_unanchor = FALSE
 
@@ -260,7 +260,7 @@
 
 /obj/item/bombcore
 	name = "bomb payload"
-	desc = "A powerful secondary explosive of syndicate design and unknown composition, it should be stable under normal conditions..."
+	desc = "Мощное вторичное взрывчатое вещество синдикатной разработки неизвестного состава, оно должно быть стабильным в нормальных условиях..."
 	icon = 'icons/obj/assemblies.dmi'
 	icon_state = "bombcore"
 	item_state = "eshield0"
@@ -300,7 +300,7 @@
 
 /obj/item/bombcore/training
 	name = "dummy payload"
-	desc = "A Nanotrasen replica of a syndicate payload. Its not intended to explode but to announce that it WOULD have exploded, then rewire itself to allow for more training."
+	desc = "Точная копия НаноТрейзен полезной нагрузки синдиката. Он предназначен не для взрыва, а для того, чтобы объявить, что он БЫЛ взорван, а затем перемонтировать себя, чтобы обеспечить дополнительную тренировку."
 	var/defusals = 0
 	var/attempts = 0
 
@@ -338,7 +338,7 @@
 
 /obj/item/bombcore/badmin
 	name = "badmin payload"
-	desc = "If you're seeing this someone has either made a mistake or gotten dangerously savvy with var editing!"
+	desc = "Если вы видите это, то кто-то либо допустил ошибку, либо слишком разобрался в редактировании var!"
 
 /obj/item/bombcore/badmin/defuse() //because we wouldn't want them being harvested by players
 	var/obj/machinery/syndicatebomb/B = loc
@@ -397,7 +397,7 @@
 
 /obj/item/bombcore/chemical
 	name = "chemical payload"
-	desc = "An explosive payload designed to spread chemicals, dangerous or otherwise, across a large area. Properties of the core may vary with grenade casing type, and must be loaded before use."
+	desc = "Взрывчатая полезная нагрузка, предназначенная для распространения химикатов, опасных или иных, на большой территории. Свойства сердечника могут различаться в зависимости от типа корпуса гранаты, и перед использованием его необходимо зарядить."
 	icon_state = "chemcore"
 	var/list/beakers = list()
 	var/max_beakers = 1 // Read on about grenade casing properties below
@@ -521,7 +521,7 @@
 
 /obj/item/syndicatedetonator
 	name = "big red button"
-	desc = "Your standard issue bomb synchronizing button. Two second safety delay to prevent 'accidents'."
+	desc = "Стандартная кнопка синхронизации бомбы. Двухсекундная задержка безопасности для предотвращения «несчастных случаев»."
 	icon = 'icons/obj/assemblies.dmi'
 	icon_state = "bigred"
 	item_state = "electronic"

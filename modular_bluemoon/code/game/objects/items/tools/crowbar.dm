@@ -1,6 +1,6 @@
 // Buffs
 /obj/item/crowbar/red
-	desc = "A crowbar with blood-red coloring. It looks pretty robust and seems to have sharper edges than regular crowbar."
+	desc = "Лом кроваво-красной окраски. Он выглядит довольно прочным и имеет более острые края, чем обычный лом."
 	toolspeed = 0.9
 
 //////////////////////////////////////////////
@@ -8,7 +8,7 @@
 // Перенос с оффов ТГ (Скайратов) Т2 инструментов для учёных от nopeingeneer и доделано мною.
 /obj/item/crowbar/power/science
 	name = "hybrid cutters"
-	desc = "Quite similar to the jaws of life, this tool combines the utility of a crowbar and a set of wirecutters without the hydraulic force required to pry open doors."
+	desc = "Этот инструмент, очень похожий на челюсти жизни, сочетает в себе функциональность лома и набора кусачек без гидравлической силы, необходимой для открытия дверей."
 	icon = 'modular_bluemoon/phenyamomota/icon/obj/tools.dmi'
 	icon_state = "jaws_sci_pry"
 	item_state = "jaws_sci"

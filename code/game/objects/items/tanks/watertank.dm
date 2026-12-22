@@ -1,7 +1,7 @@
 //Hydroponics tank and base code
 /obj/item/watertank
 	name = "backpack water tank"
-	desc = "A S.U.N.S.H.I.N.E. brand watertank backpack with nozzle to water plants."
+	desc = "С.Н.С.Х.И.Н.Е. брендовый рюкзак с резервуаром для воды и насадкой для полива растений."
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	icon_state = "waterbackpack"
 	item_state = "waterbackpack"
@@ -103,7 +103,7 @@
 // watertank object will likely lead to weird behaviour or runtimes.
 /obj/item/reagent_containers/spray/mister
 	name = "water mister"
-	desc = "A mister nozzle attached to a water tank."
+	desc = "Мистерная насадка, прикрепленная к резервуару для воды."
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	icon_state = "mister"
 	item_state = "mister"
@@ -149,7 +149,7 @@
 //Janitor tank
 /obj/item/watertank/janitor
 	name = "backpack water tank"
-	desc = "A janitorial watertank backpack with nozzle to clean dirt and graffiti."
+	desc = "Рюкзак с резервуаром для воды и насадкой для уборки грязи и граффити."
 	icon_state = "waterbackpackjani"
 	item_state = "waterbackpackjani"
 	custom_price = PRICE_ALMOST_ONE_GRAND
@@ -160,7 +160,7 @@
 
 /obj/item/reagent_containers/spray/mister/janitor
 	name = "janitor spray nozzle"
-	desc = "A janitorial spray nozzle attached to a watertank, designed to clean up large messes."
+	desc = "Распылительная насадка для уборки, прикрепленная к резервуару с водой, предназначенная для уборки крупных загрязнений."
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	icon_state = "misterjani"
 	item_state = "misterjani"
@@ -184,7 +184,7 @@
 
 /obj/item/watertank/atmos
 	name = "backpack firefighter tank"
-	desc = "A refrigerated and pressurized backpack tank with extinguisher nozzle, intended to fight fires. Swaps between extinguisher, resin launcher and a smaller scale resin foamer."
+	desc = "Охлаждаемый герметичный рюкзак-цистерна с насадкой для огнетушителя, предназначенный для тушения пожаров. Заменяется огнетушителем, устройством для запуска смолы и пеногенератором меньшего размера."
 	item_state = "waterbackpackatmos"
 	icon_state = "waterbackpackatmos"
 	volume = 200
@@ -206,7 +206,7 @@
 
 /obj/item/extinguisher/mini/nozzle
 	name = "extinguisher nozzle"
-	desc = "A heavy duty nozzle attached to a firefighter's backpack tank."
+	desc = "Мощная насадка, прикрепленная к рюкзаку пожарного."
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	icon_state = "atmos_nozzle"
 	item_state = "nozzleatmos"
@@ -322,7 +322,7 @@
 
 /obj/effect/resin_container
 	name = "resin container"
-	desc = "A compacted ball of expansive resin, used to repair the atmosphere in a room, or seal off breaches."
+	desc = "Уплотненный шарик из расширяющейся смолы, используемый для восстановления атмосферы в комнате или герметизации брешей."
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "frozen_smoke_capsule"
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
@@ -341,7 +341,7 @@
 
 /obj/item/reagent_containers/chemtank
 	name = "backpack chemical injector"
-	desc = "A chemical autoinjector that can be carried on your back."
+	desc = "Химический автоинжектор, который можно носить на спине."
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	icon_state = "waterbackpackatmos"
 	item_state = "waterbackpackatmos"
@@ -448,7 +448,7 @@
 //Operator backpack spray
 /obj/item/watertank/op
 	name = "backpack water tank"
-	desc = "A New Russian backpack spray for systematic cleansing of carbon lifeforms."
+	desc = "Новый российский рюкзак-спрей для систематического очищения от углеродных форм жизни."
 	icon_state = "waterbackpackjani"
 	item_state = "waterbackpackjani"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -466,7 +466,7 @@
 	reagents.add_reagent(/datum/reagent/consumable/condensedcapsaicin,500)
 
 /obj/item/reagent_containers/spray/mister/op
-	desc = "A mister nozzle attached to several extended water tanks. It suspiciously has a compressor in the system and is labelled entirely in New Cyrillic."
+	desc = "Мистерная насадка, прикрепленная к нескольким удлиненным резервуарам для воды. Он подозрительно имеет в системе компрессор и полностью помечен новой кириллицей."
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	icon_state = "misterjani"
 	item_state = "misterjani"

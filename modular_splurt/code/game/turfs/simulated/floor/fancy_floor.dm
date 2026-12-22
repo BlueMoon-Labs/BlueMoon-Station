@@ -1,12 +1,12 @@
 /turf/open/floor/wood/shadow
-	desc = "Stylish shadown wood."
+	desc = "Стильное теневое дерево."
 	icon = 'modular_splurt/icons/turf/floors.dmi'
 	icon_state = "shadow_wood"
 	floor_tile = /obj/item/stack/tile/wood/shadow
 	broken_states = list("shadow_wood-broken", "shadow_wood-broken2", "shadow_wood-broken3", "shadow_wood-broken4", "shadow_wood-broken5", "shadow_wood-broken6", "shadow_wood-broken7")
 
 /turf/open/floor/wood/mushroom
-	desc = "Stylish mushroom 'wood'."
+	desc = "Стильный гриб «дерево»."
 	icon = 'modular_splurt/icons/turf/floors.dmi'
 	icon_state = "mush_wood"
 	floor_tile = /obj/item/stack/tile/wood/mushroom

@@ -20,7 +20,7 @@
 /client/proc/debug_ammo_selftest()
 	set category = "Debug"
 	set name = "Debug Ammo Compatibility"
-	set desc = "Run ammo caliber compatibility self-test and write results to AMMODBG logs."
+	set desc = "Запустите самотестирование совместимости калибра боеприпасов и запишите результаты в журналы AMMODBG."
 
 	if(!check_rights(R_ADMIN))
 		return
@@ -71,7 +71,7 @@
 
 /obj/item/ammo_box
 	name = "ammo box (null_reference_exception)"
-	desc = "A box of ammo."
+	desc = "Ящик с патронами."
 	icon = 'icons/obj/ammo.dmi'
 	flags_1 = CONDUCT_1
 	slot_flags = ITEM_SLOT_BELT

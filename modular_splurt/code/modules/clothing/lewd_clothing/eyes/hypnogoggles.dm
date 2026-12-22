@@ -1,6 +1,6 @@
 /obj/item/clothing/glasses/hypno
 	name = "hypnotic goggles"
-	desc = "Woaa-a-ah... This is lewd."
+	desc = "Воаа-а-а... Это непристойно."
 	icon = 'modular_splurt/icons/obj/clothing/lewd_clothes/eyes/lewd_eyes.dmi'
 	icon_state = "hypnogoggles"
 	item_state = "hypnogoggles"
@@ -106,7 +106,7 @@
 
 /datum/brain_trauma/induced_hypnosis
 	name = "Hypnosis"
-	desc = "Patient's subconscious is completely enthralled by a word or sentence. It appears to be induced by something they're wearing."
+	desc = "Подсознание пациента полностью захвачено словом или предложением. Похоже, это вызвано чем-то, что они носят."
 	scan_desc = "epileptic induced looping thought pattern"
 	gain_text = ""
 	lose_text = ""
@@ -136,7 +136,7 @@
 									"These words keep echoing in your mind. You find yourself completely fascinated by them.")))
 	to_chat(owner, span_boldwarning("You've been hypnotized by this sentence. You must follow these words. If it isn't a clear order, you can freely interpret how to do so, as long as you act like the words are your highest priority."))
 	var/atom/movable/screen/alert/hypnosis/hypno_alert = owner.throw_alert("hypnosis", /atom/movable/screen/alert/hypnosis)
-	hypno_alert.desc = "[hypnotic_phrase]... your mind seems to be fixated on this concept."
+	hypno_alert.desc = "[hypnotic_phrase]... кажется, твой разум зациклен на этой концепции."
 	return ..()
 
 /datum/brain_trauma/induced_hypnosis/on_lose()

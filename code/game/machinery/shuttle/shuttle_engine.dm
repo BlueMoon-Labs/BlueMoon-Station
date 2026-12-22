@@ -7,7 +7,7 @@
 
 /obj/machinery/shuttle/engine
 	name = "shuttle thruster"
-	desc = "A thruster for shuttles."
+	desc = "Двигатель для шаттлов."
 	density = TRUE
 	obj_integrity = 250
 	max_integrity = 250
@@ -24,7 +24,7 @@
 
 /obj/machinery/shuttle/engine/plasma
 	name = "plasma thruster"
-	desc = "A thruster that burns plasma stored in an adjacent plasma thruster heater."
+	desc = "Двигатель, сжигающий плазму, хранящуюся в соседнем нагревателе плазменного двигателя."
 	icon_state = "burst_plasma"
 	icon_state_off = "burst_plasma_off"
 
@@ -37,7 +37,7 @@
 
 /obj/machinery/shuttle/engine/void
 	name = "void thruster"
-	desc = "A thruster using technology to breach voidspace for propulsion."
+	desc = "Двигатель, использующий технологию выхода из пустотного пространства для движения."
 	icon_state = "burst_void"
 	icon_state_off = "burst_void"
 	icon_state_closed = "burst_void"

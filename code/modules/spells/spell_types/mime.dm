@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/aoe_turf/conjure/mime_wall
 	name = "Invisible Wall"
-	desc = "The mime's performance transmutates into physical reality."
+	desc = "Представление мима трансмутирует в физическую реальность."
 	school = "mime"
 	panel = "Mime"
 	summon_type = list(/obj/effect/forcefield/mime)
@@ -30,7 +30,7 @@
 
 /obj/effect/proc_holder/spell/targeted/mime/speak
 	name = "Speech"
-	desc = "Make or break a vow of silence."
+	desc = "Примите или нарушите обет молчания."
 	school = "mime"
 	panel = "Mime"
 	clothes_req = NONE
@@ -68,7 +68,7 @@
 
 /obj/effect/proc_holder/spell/targeted/forcewall/mime
 	name = "Invisible Blockade"
-	desc = "Form an invisible three tile wide blockade."
+	desc = "Создайте невидимую блокаду шириной в три плитки."
 	school = "mime"
 	panel = "Mime"
 	wall_type = /obj/effect/forcefield/mime/advanced
@@ -96,7 +96,7 @@
 
 /obj/effect/proc_holder/spell/aimed/finger_guns
 	name = "Finger Guns"
-	desc = "Shoot a mimed bullet from your fingers that stuns and does some damage."
+	desc = "Выпустите из пальцев имитируемую пулю, которая оглушит и нанесет некоторый урон."
 	school = "mime"
 	panel = "Mime"
 	charge_max = 300
@@ -132,7 +132,7 @@
 
 /obj/effect/proc_holder/spell/targeted/touch/mimerope
 	name = "Invisible Rope"
-	desc = "Form an invisible rope to tie people or trip people with."
+	desc = "Сформируйте невидимую веревку, чтобы связать людей или сбить с толку людей."
 	school = "mime"
 	panel = "Mime"
 	invocation_type = "emote"
@@ -167,11 +167,11 @@
 	item_state = ""
 	icon_state = ""
 	name = "mime rope"
-	desc = "An invisible rope."
+	desc = "Невидимая веревка."
 
 /obj/item/restraints/handcuffs/cable/mime
 	name = "mime restraints"
-	desc = "An invisible rope."
+	desc = "Невидимая веревка."
 	item_state = ""
 	icon_state = ""
 
@@ -179,7 +179,7 @@
 	spell = /obj/effect/proc_holder/spell/targeted/forcewall/mime
 	spellname = "Invisible Blockade"
 	name = "Guide to Advanced Mimery Vol 1"
-	desc = "The pages don't make any sound when turned."
+	desc = "Страницы не издают звуков при перелистывании."
 	icon_state ="bookmime"
 	remarks = list("...")
 
@@ -192,7 +192,7 @@
 	spell = /obj/effect/proc_holder/spell/aimed/finger_guns
 	spellname = "Finger Guns"
 	name = "Guide to Advanced Mimery Vol 2"
-	desc = "There aren't any words written..."
+	desc = "Слов не написано..."
 	icon_state ="bookmime"
 	remarks = list("...")
 

@@ -3,7 +3,7 @@
 	ru_name = "уши"
 	ru_name_capital = "Уши"
 	icon_state = "ears"
-	desc = "There are three parts to the ear. Inner, middle and outer. Only one of these parts should be normally visible."
+	desc = "Ухо состоит из трех частей. Внутренний, средний и внешний. Только одна из этих частей должна быть нормально видна."
 	zone = BODY_ZONE_HEAD
 	slot = ORGAN_SLOT_EARS
 	gender = PLURAL
@@ -117,21 +117,21 @@
 
 /obj/item/organ/ears/bronze
 	name = "tin ears"
-	desc = "The robust ears of a bronze golem. "
+	desc = "Крепкие уши бронзового голема. "
 	damage_multiplier = 0.1 //STRONK
 	bang_protect = 1 //Fear me weaklings.
 
 /obj/item/organ/ears/cybernetic
 	name = "cybernetic ears"
 	icon_state = "ears-c"
-	desc = "a basic cybernetic designed to mimic the operation of ears."
+	desc = "базовая кибернетика, предназначенная для имитации работы ушей."
 	damage_multiplier = 0.9
 	organ_flags = ORGAN_SYNTHETIC
 
 /obj/item/organ/ears/cybernetic/upgraded
 	name = "upgraded cybernetic ears"
 	icon_state = "ears-c-u"
-	desc = "an advanced cybernetic ear, surpassing the performance of organic ears"
+	desc = "продвинутое кибернетическое ухо, превосходящее по характеристикам органическое ухо"
 	damage_multiplier = 0.5
 
 /obj/item/organ/ears/cybernetic/emp_act(severity)
@@ -143,7 +143,7 @@
 /obj/item/organ/ears/ipc
 	name = "audio sensor array"
 	icon_state = "ears-c"
-	desc = "A calibrated microphone array intended for IPC chassis."
+	desc = "Калиброванная микрофонная решетка, предназначенная для шасси IPC."
 	zone = BODY_ZONE_HEAD
 	slot = ORGAN_SLOT_EARS
 	gender = PLURAL

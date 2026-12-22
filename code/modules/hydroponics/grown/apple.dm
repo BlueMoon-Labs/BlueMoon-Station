@@ -1,7 +1,7 @@
 // Apple
 /obj/item/seeds/apple
 	name = "pack of apple seeds"
-	desc = "These seeds grow into apple trees."
+	desc = "Из этих семян вырастают яблони."
 	icon_state = "seed-apple"
 	species = "apple"
 	plantname = "Apple Tree"
@@ -19,7 +19,7 @@
 /obj/item/reagent_containers/food/snacks/grown/apple
 	seed = /obj/item/seeds/apple
 	name = "apple"
-	desc = "It's a little piece of Eden."
+	desc = "Это маленький кусочек Эдема."
 	icon_state = "apple"
 	filling_color = "#FF4500"
 	bitesize = 100 // Always eat the apple in one bite
@@ -31,7 +31,7 @@
 // Gold Apple
 /obj/item/seeds/apple/gold
 	name = "pack of golden apple seeds"
-	desc = "These seeds grow into golden apple trees. Good thing there are no firebirds in space."
+	desc = "Из этих семян вырастают золотые яблони. Хорошо, что в космосе нет жар-птиц."
 	icon_state = "seed-goldapple"
 	species = "goldapple"
 	plantname = "Golden Apple Tree"
@@ -45,7 +45,7 @@
 /obj/item/reagent_containers/food/snacks/grown/apple/gold
 	seed = /obj/item/seeds/apple/gold
 	name = "golden apple"
-	desc = "Emblazoned upon the apple is the word 'Kallisti'."
+	desc = "На яблоке изображено слово «Каллисти»."
 	icon_state = "goldapple"
 	filling_color = "#FFD700"
 	distill_reagent = null

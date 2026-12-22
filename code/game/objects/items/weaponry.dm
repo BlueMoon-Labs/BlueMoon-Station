@@ -1,5 +1,5 @@
 /obj/item/banhammer
-	desc = "A banhammer."
+	desc = "Банхаммер."
 	name = "banhammer"
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "toyhammer"
@@ -33,7 +33,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/sord
 	name = "\improper SORD"
-	desc = "This thing is so unspeakably shitty you are having a hard time even holding it."
+	desc = "Эта штука настолько невыразимо дерьмовая, что вам трудно ее даже держать."
 	icon_state = "sord"
 	item_state = "sord"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
@@ -52,7 +52,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/claymore
 	name = "claymore"
-	desc = "What are you standing around staring at this for? Get to killing!"
+	desc = "Зачем ты стоишь и смотришь на это? Приступайте к убийству!"
 	icon_state = "claymore"
 	item_state = "claymore"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
@@ -82,13 +82,13 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/claymore/purified
 	name = "purified longsword"
-	desc = "A hastily-purified longsword. While not as holy as it could be, it's still a formidable weapon against those who would rather see you dead."
+	desc = "Наспех очищенный длинный меч. Хоть это и не так свято, как могло бы быть, но все же это грозное оружие против тех, кто предпочел бы видеть вас мертвым."
 	force = 25
 	block_chance = 0
 
 /obj/item/claymore/shortsword
 	name = "shortsword"
-	desc = "A mercenary's sword, chipped and worn from battles long gone. You could say it is a swordsman's shortsword short sword."
+	desc = "Меч наемника, потертый и потертый в давно минувших битвах. Можно сказать, что это короткий меч фехтовальщика."
 	icon_state = "shortsword"
 	item_state = "shortsword"
 	slot_flags = ITEM_SLOT_BELT
@@ -96,7 +96,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 	block_chance = 30
 
 /obj/item/claymore/highlander //ALL COMMENTS MADE REGARDING THIS SWORD MUST BE MADE IN ALL CAPS
-	desc = "<b><i>THERE CAN BE ONLY ONE, AND IT WILL BE YOU!!!</i></b>\nActivate it in your hand to point to the nearest victim."
+	desc = "<b><i>МОЖЕТ БЫТЬ ТОЛЬКО ОДИН, И ЭТО БУДЕШЬ ТЫ!!!</i></b>\nАктивируйте его в руке, чтобы указать на ближайшую жертву."
 	flags_1 = CONDUCT_1
 	item_flags = DROPDEL //WOW BRO YOU LOST AN ARM, GUESS WHAT YOU DONT GET YOUR SWORD ANYMORE //I CANT BELIEVE SPOOKYDONUT WOULD BREAK THE REQUIREMENTS
 	slot_flags = null
@@ -244,7 +244,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/katana
 	name = "katana"
-	desc = "Woefully underpowered in D20."
+	desc = "Ужасно недостаточная мощность в D20."
 	icon_state = "katana"
 	item_state = "katana"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
@@ -264,7 +264,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 	total_mass = TOTAL_MASS_MEDIEVAL_WEAPON
 
 /obj/item/katana/lavaland
-	desc = "Woefully underpowered in Lavaland."
+	desc = "Ужасно слаб в Лавалэнде."
 	block_chance = 30
 	force = 25 //Like a fireaxe but one handed and can block!
 
@@ -282,7 +282,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/katana/timestop
 	name = "temporal katana"
-	desc = "Delicately balanced, this finely-crafted blade hums with barely-restrained potential."
+	desc = "Это тонко сбалансированное лезвие гудит с едва сдерживаемым потенциалом."
 	icon_state = "temporalkatana"
 	item_state = "temporalkatana"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
@@ -315,7 +315,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/melee/bokken // parrying stick
 	name = "bokken"
-	desc = "A space-Japanese training sword made of wood and shaped like a katana."
+	desc = "Космически-японский тренировочный меч, сделанный из дерева и по форме напоминающий катану."
 	icon_state = "bokken"
 	item_state = "bokken"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
@@ -445,7 +445,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/melee/bokken/steelwood
 	name = "steelwood bokken"
-	desc = "A misnomer of sorts, this is effectively a blunt katana made from steelwood, a dense organic wood derived from steelcaps. Why steelwood? Druids can use it. Duh."
+	desc = "Это своего рода неправильное название, но по сути это тупая катана, сделанная из стального дерева, плотной органической древесины, полученной из стальных колпачков. Почему стальная древесина? Друиды могут использовать его. Да."
 	icon_state = "bokken_steel"
 	item_state = "bokken_steel"
 	force = 12
@@ -453,7 +453,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/melee/bokken/waki
 	name = "wakizashi bokken"
-	desc = "A space-Japanese training sword made of wood and shaped like a wakizashi."
+	desc = "Космически-японский тренировочный меч, сделанный из дерева и имеющий форму вакидзаси."
 	icon_state = "wakibokken"
 	item_state = "wakibokken"
 	slot_flags = ITEM_SLOT_BELT
@@ -495,7 +495,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/melee/bokken/waki/steelwood
 	name = "wakizashi steelwood bokken"
-	desc = "A misnomer of sorts, this is effectively a blunt wakizashi made from steelwood, a dense organic wood derived from steelcaps. Why steelwood? Druids can use it. Duh."
+	desc = "Это своего рода неправильное название, но по сути это тупой вакидзаси, сделанный из стальной древесины, плотной органической древесины, полученной из стальных колпачков. Почему стальная древесина? Друиды могут использовать его. Да."
 	icon_state = "wakibokken_steel"
 	item_state = "wakibokken_steel"
 	force = 8
@@ -503,7 +503,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/melee/bokken/debug
 	name = "funny debug parrying stick"
-	desc = "if you see this you've fucked up somewhere my good man"
+	desc = "если ты это видишь, ты где-то облажался, мой хороший друг"
 	block_parry_data = /datum/block_parry_data/bokken/debug
 	default_parry_data = /datum/block_parry_data/bokken/debug
 	quick_parry_data = /datum/block_parry_data/bokken/quick_parry/debug
@@ -532,7 +532,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/bokken_blade
 	name = "training bokken wooden blade"
-	desc = "The blade piece of a bokken katana."
+	desc = "Лезвие боккен-катаны."
 	icon = 'icons/obj/smith.dmi'
 	icon_state = "bokken"
 	item_state = "bone_dagger"
@@ -542,7 +542,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/bokken_steelblade
 	name = "training bokken steelwood blade"
-	desc = "The blade piece of a steelwood bokken katana."
+	desc = "Лезвие боккен-катаны из стального дерева."
 	icon = 'icons/obj/smith.dmi'
 	icon_state = "bokken_steel"
 	item_state = "switchblade_ext"
@@ -552,7 +552,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/wakibokken_blade
 	name = "training bokken wooden wakizashi blade"
-	desc = "The blade piece of a bokken wakizashi."
+	desc = "Часть клинка боккен вакидзаси."
 	icon = 'icons/obj/smith.dmi'
 	icon_state = "wakibokken"
 	item_state = "bone_dagger"
@@ -562,7 +562,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/wakibokken_steelblade
 	name = "training bokken steelwood wakizashi blade"
-	desc = "The blade piece of a steelwood bokken katana."
+	desc = "Лезвие боккен-катаны из стального дерева."
 	icon = 'icons/obj/smith.dmi'
 	icon_state = "wakibokken_steel"
 	item_state = "switchblade_ext"
@@ -572,7 +572,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/bokken_hilt
 	name = "training bokken hilt"
-	desc = "The hilt piece of a bokken. This hilt is appropriate for any potential blade length or material."
+	desc = "Часть рукояти боккена. Эта рукоять подходит для любой потенциальной длины клинка и материала."
 	icon = 'icons/obj/smith.dmi'
 	icon_state = "bokken_hilt"
 	item_state = "bone_dagger"
@@ -581,7 +581,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/wirerod
 	name = "wired rod"
-	desc = "A rod with some wire wrapped around the top. It'd be easy to attach something to the top bit."
+	desc = "Стержень, обмотанный сверху проволокой. Было бы легко прикрепить что-нибудь к верхней части."
 	icon_state = "wiredrod"
 	item_state = "rods"
 	flags_1 = CONDUCT_1
@@ -637,7 +637,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/throwing_star
 	name = "throwing star"
-	desc = "An ancient weapon still used to this day, due to its ease of lodging itself into its victim's body parts."
+	desc = "Древнее оружие, которое до сих пор используется из-за легкости проникновения в части тела жертвы."
 	icon_state = "throwingstar"
 	item_state = "throwingstar"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
@@ -656,7 +656,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/throwing_star/stamina
 	name = "energy throwing star"
-	desc = "An aerodynamic disc designed to cause excruciating pain when stuck inside fleeing targets, hopefully without causing fatal harm."
+	desc = "Аэродинамический диск, предназначенный для того, чтобы причинять мучительную боль при попадании в убегающую цель, не причиняя при этом смертельного вреда."
 	icon_state = "energystar"
 	item_state = "energystar"
 	throwforce = 5
@@ -664,7 +664,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/throwing_star/toy
 	name = "toy throwing star"
-	desc = "An aerodynamic disc strapped with adhesive for sticking to people, good for playing pranks and getting yourself killed by security."
+	desc = "Аэродинамический диск с клейкой лентой, предназначенный для приклеивания к людям, хорош для того, чтобы разыграть и убить себя охраной."
 	sharpness = SHARP_NONE
 	force = 0
 	throwforce = 0
@@ -676,7 +676,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 	icon_state = "switchblade"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
-	desc = "A sharp, concealable, spring-loaded knife."
+	desc = "Острый, скрытый, подпружиненный нож."
 	flags_1 = CONDUCT_1
 	force = 3
 	w_class = WEIGHT_CLASS_SMALL
@@ -715,7 +715,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/phone
 	name = "red phone"
-	desc = "Should anything ever go wrong..."
+	desc = "Если что-то пойдет не так..."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "red_phone"
 	force = 3
@@ -735,7 +735,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/cane
 	name = "cane"
-	desc = "A cane used by a true gentleman. Or a clown."
+	desc = "Трость, которой пользуется настоящий джентльмен. Или клоун."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "cane"
 	base_icon_state = "cane"
@@ -781,7 +781,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/staff
 	name = "wizard staff"
-	desc = "Apparently a staff used by the wizard."
+	desc = "Судя по всему, посох, которым пользовался волшебник."
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "staff"
 	lefthand_file = 'icons/mob/inhands/weapons/staves_lefthand.dmi'
@@ -797,14 +797,14 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/staff/broom
 	name = "broom"
-	desc = "Used for sweeping, and flying into the night while cackling. Black cat not included."
+	desc = "Используется для подметания и полетов в ночь с кудахтаньем. Черная кошка в комплект не входит."
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "broom"
 	resistance_flags = FLAMMABLE
 
 /obj/item/staff/stick
 	name = "stick"
-	desc = "A great tool to drag someone else's drinks across the bar."
+	desc = "Отличный инструмент, чтобы перетащить чужие напитки через бар."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "cane"
 	item_state = "stick"
@@ -818,7 +818,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/ectoplasm
 	name = "ectoplasm"
-	desc = "Spooky."
+	desc = "Жуткий."
 	gender = PLURAL
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "ectoplasm"
@@ -833,7 +833,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/mounted_chainsaw
 	name = "mounted chainsaw"
-	desc = "A chainsaw that has replaced your arm."
+	desc = "Бензопила, которая заменила вам руку."
 	icon_state = "chainsaw_on"
 	item_state = "mounted_chainsaw"
 	lefthand_file = 'icons/mob/inhands/weapons/chainsaw_lefthand.dmi'
@@ -869,7 +869,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/statuebust
 	name = "bust"
-	desc = "A priceless ancient marble bust, the kind that belongs in a museum." //or you can hit people with it
+	desc = "Бесценный древний мраморный бюст, которому место в музее." //or you can hit people with it
 	icon = 'icons/obj/statue.dmi'
 	icon_state = "bust"
 	force = 15
@@ -892,7 +892,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/tailclub
 	name = "tail club"
-	desc = "For the beating to death of lizards with their own tails."
+	desc = "За избиение до смерти ящериц собственными хвостами."
 	icon_state = "tailclub"
 	force = 14
 	throwforce = 1 // why are you throwing a club do you even weapon
@@ -902,18 +902,18 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/melee/chainofcommand/tailwhip
 	name = "liz o' nine tails"
-	desc = "A whip fashioned from the severed tails of lizards."
+	desc = "Кнут, сделанный из отрубленных хвостов ящериц."
 	icon_state = "tailwhip"
 	item_flags = NONE
 
 /obj/item/melee/chainofcommand/tailwhip/kitty
 	name = "cat o' nine tails"
-	desc = "A whip fashioned from the severed tails of cats."
+	desc = "Кнут, сделанный из отрубленных кошачьих хвостов."
 	icon_state = "catwhip"
 
 /obj/item/melee/skateboard
 	name = "skateboard"
-	desc = "A skateboard. It can be placed on its wheels and ridden, or used as a radical weapon."
+	desc = "Скейтборд. Его можно поставить на колеса и ездить на нем или использовать в качестве радикального оружия."
 	icon_state = "skateboard"
 	item_state = "skateboard"
 	force = 12
@@ -932,12 +932,12 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/melee/skateboard/improvised
 	name = "improvised skateboard"
-	desc = "A jury-rigged skateboard. It can be placed on its wheels and ridden, or used as a radical weapon."
+	desc = "Скейтборд, оснащенный жюри. Его можно поставить на колеса и ездить на нем или использовать в качестве радикального оружия."
 	// board_item_type = /obj/vehicle/ridden/scooter/skateboard/improvised
 
 /obj/item/melee/skateboard/pro
 	name = "skateboard"
-	desc = "An EightO brand professional skateboard. It looks sturdy and well made."
+	desc = "Профессиональный скейтборд бренда EightO. Он выглядит прочным и хорошо сделанным."
 	icon_state = "skateboard2"
 	item_state = "skateboard2"
 	board_item_type = /obj/vehicle/ridden/scooter/skateboard/pro
@@ -945,7 +945,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/melee/skateboard/hoverboard
 	name = "hoverboard"
-	desc = "A blast from the past, so retro!"
+	desc = "Взрыв из прошлого, такой ретро!"
 	icon_state = "hoverboard_red"
 	item_state = "hoverboard_red"
 	board_item_type = /obj/vehicle/ridden/scooter/skateboard/hoverboard
@@ -953,7 +953,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/melee/skateboard/hoverboard/admin
 	name = "Board Of Directors"
-	desc = "The engineering complexity of a spaceship concentrated inside of a board. Just as expensive, too."
+	desc = "Инженерная сложность космического корабля сосредоточена внутри борта. Столь же дорого."
 	icon_state = "hoverboard_nt"
 	item_state = "hoverboard_nt"
 	board_item_type = /obj/vehicle/ridden/scooter/skateboard/hoverboard/admin
@@ -968,7 +968,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/melee/baseball_bat
 	name = "baseball bat"
-	desc = "There ain't a skull in the league that can withstand a swatter."
+	desc = "В лиге нет черепа, который мог бы выдержать удар."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "baseball_bat"
 	item_state = "baseball_bat"
@@ -1006,7 +1006,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/melee/baseball_bat/chaplain
 	name = "blessed baseball bat"
-	desc = "There ain't a cult in the league that can withstand a swatter."
+	desc = "В лиге нет секты, способной противостоять мухобойке."
 	force = 14
 	throwforce = 14
 	obj_flags = UNIQUE_RENAME
@@ -1020,7 +1020,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/melee/baseball_bat/homerun
 	name = "home run bat"
-	desc = "This thing looks dangerous... Dangerously good at baseball, that is."
+	desc = "Эта штука выглядит опасной... То есть опасно хороша в бейсболе."
 	homerun_able = 1
 
 /obj/item/melee/baseball_bat/attack_self(mob/user)
@@ -1059,7 +1059,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 //END EROS REMOVE
 /obj/item/melee/baseball_bat/ablative
 	name = "metal baseball bat"
-	desc = "This bat is made of highly reflective, highly armored material."
+	desc = "Эта бита изготовлена из высокоотражающего и прочного материала."
 	icon_state = "baseball_bat_metal"
 	item_state = "baseball_bat_metal"
 	force = 12
@@ -1075,7 +1075,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/melee/baseball_bat/ablative/syndi
 	name = "syndicate major league bat"
-	desc = "A metal bat made by the syndicate for the major league team."
+	desc = "Металлическая бита, изготовленная синдикатом для команды высшей лиги."
 	force = 26 //Spear damage...
 	throwforce = 30
 
@@ -1087,7 +1087,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/melee/baseball_bat/telescopic
 	name = "telescopic baseball bat"
-	desc = "A stealthy telescopic bat that can fit in a pocket when collapsed."
+	desc = "Скрытная телескопическая бита, которая в сложенном состоянии помещается в карман."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "baseball_bat_telescopic_0"
 	lefthand_file = 'icons/mob/inhands/weapons/melee_lefthand.dmi'
@@ -1134,7 +1134,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/melee/flyswatter
 	name = "flyswatter"
-	desc = "Useful for killing pests of all sizes."
+	desc = "Полезно для уничтожения вредителей любого размера."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "flyswatter"
 	item_state = "flyswatter"
@@ -1178,7 +1178,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/extendohand
 	name = "extendo-hand"
-	desc = "Futuristic tech has allowed these classic spring-boxing toys to essentially act as a fully functional hand-operated hand prosthetic."
+	desc = "Футуристические технологии позволили этим классическим пружинным боксерским игрушкам по существу действовать как полнофункциональный ручной протез руки."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "extendohand"
 	item_state = "extendohand"
@@ -1191,7 +1191,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/extendohand/acme
 	name = "\improper ACME Extendo-Hand"
-	desc = "A novelty extendo-hand produced by the ACME corporation. Originally designed to knock out roadrunners."
+	desc = "Новинка-удлинитель-ручка производства корпорации ACME. Первоначально разработанный, чтобы выбить из строя дорожных бегунов."
 
 /obj/item/extendohand/attack(atom/M, mob/living/carbon/human/user)
 	var/dist = get_dist(M, user)
@@ -1220,7 +1220,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
 	name = "vibro sword"
-	desc = "A potent weapon capable of cutting through nearly anything. Wielding it in two hands will allow you to deflect gunfire."
+	desc = "Мощное оружие, способное прорезать практически всё. Держа его двумя руками, вы сможете отражать выстрелы."
 	armour_penetration = MELEE_AP_EXCLUSIVE
 	block_chance = 40
 	force = 20
@@ -1276,7 +1276,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/soap/tongue
 	name = "tongue"
-	desc = "Mlem."
+	desc = "Млем."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "tonguenormal"
 	item_flags = DROPDEL | ABSTRACT | HAND_ITEM | NOBLUDGEON

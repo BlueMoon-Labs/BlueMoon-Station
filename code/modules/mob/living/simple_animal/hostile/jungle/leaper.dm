@@ -5,7 +5,7 @@
 //Its eyes will turn red to signal an imminent attack!
 /mob/living/simple_animal/hostile/jungle/leaper
 	name = "leaper"
-	desc = "Commonly referred to as 'leapers', the Geron Toad is a massive beast that spits out highly pressurized bubbles containing a unique toxin, knocking down its prey and then crushing it with its girth."
+	desc = "Геронская жаба, которую обычно называют «прыгуном», представляет собой массивного зверя, который выплевывает пузырьки под высоким давлением, содержащие уникальный токсин, сбивая добычу с ног, а затем раздавливая ее своим обхватом."
 	icon = 'icons/mob/jungle/leaper.dmi'
 	icon_state = "leaper"
 	icon_living = "leaper"
@@ -66,13 +66,13 @@
 
 /obj/effect/decal/cleanable/leaper_sludge
 	name = "leaper sludge"
-	desc = "A small pool of sludge, containing trace amounts of leaper venom."
+	desc = "Небольшая лужа ила, содержащая следы яда прыгунов."
 	icon = 'icons/effects/tomatodecal.dmi'
 	icon_state = "tomato_floor1"
 
 /obj/structure/leaper_bubble
 	name = "leaper bubble"
-	desc = "A floating bubble containing leaper venom. The contents are under a surprising amount of pressure."
+	desc = "Плавающий пузырь, содержащий яд прыгунов. Содержание находится под удивительным давлением."
 	icon = 'icons/obj/projectiles.dmi'
 	icon_state = "leaper"
 	max_integrity = 10
@@ -118,7 +118,7 @@
 
 /obj/effect/temp_visual/leaper_crush
 	name = "grim tidings"
-	desc = "Incoming leaper!"
+	desc = "Входящий прыгун!"
 	icon = 'icons/effects/96x96.dmi'
 	icon_state = "lily_pad"
 	layer = BELOW_MOB_LAYER

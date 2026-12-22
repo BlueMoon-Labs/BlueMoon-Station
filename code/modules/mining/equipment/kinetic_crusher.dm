@@ -6,8 +6,8 @@
 	lefthand_file = 'icons/mob/inhands/weapons/hammers_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/hammers_righthand.dmi'
 	name = "proto-kinetic crusher"
-	desc = "An early design of the proto-kinetic accelerator, it is little more than an combination of various mining tools cobbled together, forming a high-tech club. \
-	While it is an effective mining tool, it did little to aid any but the most skilled and/or suicidal miners against local fauna."
+	desc = "Ранняя конструкция протокинетического ускорителя, представляющая собой не что иное, как комбинацию различных горнодобывающих инструментов, собранных вместе, образующих клуб высоких технологий. \
+	Хотя это эффективный инструмент для добычи полезных ископаемых, он мало что помогает кому-либо, кроме самых опытных и/или склонных к суициду шахтеров против местной фауны."
 	force = 0 //You can't hit stuff unless wielded
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = ITEM_SLOT_BACK
@@ -32,7 +32,7 @@
 /obj/item/kinetic_crusher/cyborg
 	icon_state = "crusher-cyborg"
 	item_state = "crusher0-cyborg"
-	desc = "An integrated version of the standard kinetic crusher with a kinetic dampener module installed to limit harmful usage misusage against organics. Deals damage equal to the standard crusher against creatures."
+	desc = "Интегрированная версия стандартной кинетической дробилки с модулем кинетического демпфера, установленным для ограничения вредного неправильного использования в отношении органических веществ. Наносит существам урон, равный стандартному сокрушителю."
 	force = 10 //wouldn't want to give a borg a 20 brute melee weapon unemagged now would we
 	detonation_damage = 60
 	wielded = 1
@@ -185,9 +185,9 @@
 
 /obj/item/kinetic_crusher/glaive
 	name = "proto-kinetic glaive"
-	desc = "A modified design of a proto-kinetic crusher, it is still little more of a combination of various mining tools cobbled together \
-	and kit-bashed into a high-tech cleaver on a stick - with a handguard and a goliath hide grip. While it is still of little use to any \
-	but the most skilled and/or suicidal miners against local fauna, it's an elegant weapon for a more civilized hunter."
+	desc = "Модифицированная конструкция протокинетической дробилки, это по-прежнему не что иное, как комбинация различных горнодобывающих инструментов, собранных вместе \
+	и собранных в виде высокотехнологичного тесака на палке - с цевьем и рукояткой из шкуры голиафа. Хотя для любого \
+	, кроме самых опытных и/или склонных к суициду шахтёров против местной фауны, от него всё ещё мало пользы, это элегантное оружие для более цивилизованного охотника."
 	attack_verb = list("stabbed", "diced", "sliced", "cleaved", "chopped", "lacerated", "cut", "jabbed", "punctured")
 	icon_state = "crusher-glaive"
 	item_state = "crusher0-glaive"
@@ -243,8 +243,8 @@
 
 /obj/item/kinetic_crusher/glaive/bone
 	name = "necropolis bone glaive"
-	desc = "Tribals trying to immitate technology have spent a long time to somehow assemble bits and pieces to work together just like the real thing. \
-	Although it does take a lot of effort and luck to create, it was a success."
+	desc = "Племена, пытающиеся имитировать технологию, потратили много времени на то, чтобы каким-то образом собрать кусочки и кусочки, чтобы они работали вместе, как настоящие. \
+	Хотя для его создания потребовалось много усилий и удачи, оно увенчалось успехом."
 	icon_state = "crusher-bone"
 	item_state = "crusher0-bone"
 
@@ -253,10 +253,10 @@
 
 /obj/item/kinetic_crusher/glaive/gauntlets
 	name = "proto-kinetic gauntlets"
-	desc = "A pair of scaled-down proto-kinetic crusher destabilizer modules shoved into gauntlets and concealed greaves, \
-	often fielded by those who wish to spit in the eyes of God. Sacrifices outright damage for \
-	a reliance on backstabs and the ability to stagger fauna on a parry, \
-	slowing them and increasing the time between their special attacks."
+	desc = "Пара уменьшенных в размерах модулей протокинетических дробилок-дестабилизаторов, засунутых в рукавицы и скрытые поножи, \
+	часто выставляют на вооружение те, кто желает плюнуть в глаза Богу. Жертвует прямым уроном ради \
+	a, полагаясь на удары в спину и способность ошеломлять фауну при парировании, \
+	замедляет их и увеличивает время между их специальными атаками."
 	attack_verb = list("pummeled", "punched", "jabbed", "hammer-fisted", "uppercut", "slammed")
 	hitsound = 'sound/weapons/resonator_blast.ogg'
 	sharpness = SHARP_NONE // use your survival dagger or smth
@@ -386,7 +386,7 @@
 //trophies
 /obj/item/crusher_trophy
 	name = "tail spike"
-	desc = "A strange spike with no usage."
+	desc = "Странный шип, которым никто не пользуется."
 	icon = 'icons/obj/lavaland/artefacts.dmi'
 	icon_state = "tail_spike"
 	var/bonus_value = 10 //if it has a bonus effect, this is how much that effect is
@@ -426,7 +426,7 @@
 //goliath
 /obj/item/crusher_trophy/goliath_tentacle
 	name = "goliath tentacle"
-	desc = "A sliced-off goliath tentacle. Suitable as a trophy for a kinetic crusher."
+	desc = "Отрезанное щупальце голиафа. Подходит в качестве трофея для кинетической дробилки."
 	icon_state = "goliath_tentacle"
 	denied_type = /obj/item/crusher_trophy/goliath_tentacle
 	bonus_value = 2
@@ -446,7 +446,7 @@
 //watcher
 /obj/item/crusher_trophy/watcher_wing
 	name = "watcher wing"
-	desc = "A wing ripped from a watcher. Suitable as a trophy for a kinetic crusher."
+	desc = "У наблюдателя оторвало крыло. Подходит в качестве трофея для кинетической дробилки."
 	icon_state = "watcher_wing"
 	denied_type = /obj/item/crusher_trophy/watcher_wing
 	bonus_value = 10
@@ -466,7 +466,7 @@
 //magmawing watcher
 /obj/item/crusher_trophy/blaster_tubes/magma_wing
 	name = "magmawing watcher wing"
-	desc = "A still-searing wing from a magmawing watcher. Suitable as a trophy for a kinetic crusher."
+	desc = "Все еще горящее крыло наблюдателя, поглощающего магму. Подходит в качестве трофея для кинетической дробилки."
 	icon_state = "magma_wing"
 	gender = NEUTER
 	bonus_value = 5
@@ -485,14 +485,14 @@
 //icewing watcher
 /obj/item/crusher_trophy/watcher_wing/ice_wing
 	name = "icewing watcher wing"
-	desc = "A carefully preserved frozen wing from an icewing watcher. Suitable as a trophy for a kinetic crusher."
+	desc = "Бережно сохранившееся замороженное крыло наблюдателя ледяного крыла. Подходит в качестве трофея для кинетической дробилки."
 	icon_state = "ice_wing"
 	bonus_value = 8
 
 //wolf
 /obj/item/crusher_trophy/wolf_ear
 	name = "wolf ear"
-	desc = "It's a wolf ear."
+	desc = "Это волчье ухо."
 	icon_state = "wolf_ear"
 	denied_type = /obj/item/crusher_trophy/wolf_ear
 
@@ -510,7 +510,7 @@
 //ice demon
 /obj/item/crusher_trophy/ice_demon_cube
 	name = "demonic cube"
-	desc = "A stone cold cube dropped from an ice demon."
+	desc = "Каменный холодный куб выпал из ледяного демона."
 	icon_state = "ice_demon_cube"
 	denied_type = /obj/item/crusher_trophy/ice_demon_cube
 	var/summon_amount = 2
@@ -547,7 +547,7 @@
 //legion
 /obj/item/crusher_trophy/legion_skull
 	name = "legion skull"
-	desc = "A dead and lifeless legion skull. Suitable as a trophy for a kinetic crusher."
+	desc = "Мертвый и безжизненный череп легиона. Подходит в качестве трофея для кинетической дробилки."
 	icon_state = "legion_skull"
 	denied_type = /obj/item/crusher_trophy/legion_skull
 	bonus_value = 3
@@ -568,7 +568,7 @@
 //blood-drunk hunter
 /obj/item/crusher_trophy/miner_eye
 	name = "eye of a blood-drunk hunter"
-	desc = "Its pupil is collapsed and turned to mush. Suitable as a trophy for a kinetic crusher."
+	desc = "Его зрачок схлопнулся и превратился в кашу. Подходит в качестве трофея для кинетической дробилки."
 	icon_state = "hunter_eye"
 	denied_type = /obj/item/crusher_trophy/miner_eye
 
@@ -580,7 +580,7 @@
 
 //ash drake
 /obj/item/crusher_trophy/tail_spike
-	desc = "A spike taken from an ash drake's tail. Suitable as a trophy for a kinetic crusher."
+	desc = "Шип, взятый из хвоста пепельного дракона. Подходит в качестве трофея для кинетической дробилки."
 	denied_type = /obj/item/crusher_trophy/tail_spike
 	bonus_value = 5
 
@@ -603,7 +603,7 @@
 //bubblegum
 /obj/item/crusher_trophy/demon_claws
 	name = "demon claws"
-	desc = "A set of blood-drenched claws from a massive demon's hand. Suitable as a trophy for a kinetic crusher."
+	desc = "Набор окровавленных когтей из огромной руки демона. Подходит в качестве трофея для кинетической дробилки."
 	icon_state = "demon_claws"
 	gender = PLURAL
 	denied_type = /obj/item/crusher_trophy/demon_claws
@@ -636,7 +636,7 @@
 //colossus
 /obj/item/crusher_trophy/blaster_tubes
 	name = "blaster tubes"
-	desc = "The blaster tubes from a colossus's arm. Suitable as a trophy for a kinetic crusher."
+	desc = "Бластерные трубки из руки колосса. Подходит в качестве трофея для кинетической дробилки."
 	icon_state = "blaster_tubes"
 	gender = PLURAL
 	denied_type = /obj/item/crusher_trophy/blaster_tubes
@@ -665,7 +665,7 @@
 //hierophant
 /obj/item/crusher_trophy/vortex_talisman
 	name = "vortex talisman"
-	desc = "A glowing trinket that was originally the Hierophant's beacon. Suitable as a trophy for a kinetic crusher."
+	desc = "Светящаяся безделушка, которая изначально была маяком Иерофанта. Подходит в качестве трофея для кинетической дробилки."
 	icon_state = "vortex_talisman"
 	denied_type = /obj/item/crusher_trophy/vortex_talisman
 	var/vortex_cd

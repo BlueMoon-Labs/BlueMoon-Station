@@ -1,6 +1,6 @@
 /obj/item/ammo_box/magazine/m10mm
 	name = "pistol magazine (10mm)"
-	desc = "A gun magazine."
+	desc = "Пистолетный магазин."
 	icon = 'icons/obj/ammo.dmi'
 	icon_state = "9x19p"
 	ammo_type = /obj/item/ammo_casing/c10mm
@@ -11,26 +11,26 @@
 /obj/item/ammo_box/magazine/m10mm/fire
 	name = "pistol magazine (10mm incendiary)"
 	icon_state = "9x19pI"
-	desc = "A gun magazine. Loaded with rounds which ignite the target."
+	desc = "Пистолетный магазин с зажигательными патронами."
 	ammo_type = /obj/item/ammo_casing/c10mm/fire
 
 /obj/item/ammo_box/magazine/m10mm/hp
 	name = "pistol magazine (10mm HP)"
 	icon_state = "9x19pH"
-	desc= "A gun magazine. Loaded with hollow-point rounds, extremely effective against unarmored targets, but nearly useless against protective clothing."
+	desc= "Пистолетный магазин с экспансивными патронами. Крайне эффективны против небронированных целей, но почти бесполезны против защитной одежды."
 	ammo_type = /obj/item/ammo_casing/c10mm/hp
 
 /obj/item/ammo_box/magazine/m10mm/ap
 	name = "pistol magazine (10mm AP)"
 	icon_state = "9x19pA"
-	desc= "A gun magazine. Loaded with rounds which penetrate armour, but are less effective against normal targets."
+	desc= "Пистолетный магазин с бронебойными патронами. Пробивают броню, но менее эффективны против небронированных целей."
 	ammo_type = /obj/item/ammo_casing/c10mm/ap
 
 /obj/item/ammo_box/magazine/m10mm/soporific
 	name = "pistol magazine (10mm soporific)"
 	icon = 'modular_citadel/icons/obj/guns/cit_guns.dmi'
 	icon_state = "9x19pS"
-	desc = "A gun magazine. Loaded with rounds which inject the target with a variety of illegal substances to induce sleep in the target."
+	desc = "Пистолетный магазин с патронами, вводящими в цель различные запрещённые усыпляющие вещества."
 	ammo_type = /obj/item/ammo_casing/c10mm/soporific
 
 /obj/item/ammo_box/magazine/m45
@@ -46,7 +46,7 @@
 
 /obj/item/ammo_box/magazine/m45/kitchengun
 	name = "handgun magazine (.45 cleaning)"
-	desc = "BANG! BANG! BANG!"
+	desc = "БАХ! БАХ! БАХ!"
 	ammo_type = /obj/item/ammo_casing/c45/kitchengun
 
 /obj/item/ammo_box/magazine/pistolm9mm

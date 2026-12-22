@@ -48,7 +48,7 @@
 
 /turf/closed/indestructible/wall
 	name = "Wall"
-	desc = "A wall with metal plating. Tough."
+	desc = "Стена с металлическим покрытием. Жесткий."
 	icon = 'icons/turf/walls/wall.dmi'
 	icon_state = "wall"
 	baseturfs = /turf/closed/indestructible/wall
@@ -62,7 +62,7 @@
 
 /turf/closed/indestructible/sandstone
 	name = "sandstone wall"
-	desc = "A wall with sandstone plating. Rough."
+	desc = "Стена с обшивкой из песчаника. Грубый."
 	icon = 'icons/turf/walls/sandstone_wall.dmi'
 	icon_state = "sandstone"
 	baseturfs = /turf/closed/indestructible/sandstone
@@ -70,7 +70,7 @@
 
 /turf/closed/indestructible/wood
 	name = "wooden wall"
-	desc = "A wall with wooden plating. Stiff."
+	desc = "Стена с деревянной обшивкой. Жесткий."
 	icon = 'icons/turf/walls/wood_wall.dmi'
 	icon_state = "wood"
 	baseturfs = /turf/closed/indestructible/wood
@@ -178,7 +178,7 @@ INITIALIZE_IMMEDIATE(/turf/closed/indestructible/splashscreen)
 
 /turf/closed/indestructible/rock
 	name = "dense rock"
-	desc = "An extremely densely-packed rock, most mining tools or explosives would never get through this."
+	desc = "Чрезвычайно плотно упакованная порода, большинство горнодобывающих инструментов или взрывчатых веществ никогда не смогут пройти через нее."
 	icon = 'icons/turf/mining.dmi'
 	icon_state = "rock"
 
@@ -200,7 +200,7 @@ INITIALIZE_IMMEDIATE(/turf/closed/indestructible/splashscreen)
 
 /turf/closed/indestructible/rock/snow
 	name = "mountainside"
-	desc = "An extremely densely-packed rock, sheeted over with centuries worth of ice and snow."
+	desc = "Чрезвычайно плотно слежавшаяся скала, покрытая многовековым слоем льда и снега."
 	icon = 'icons/turf/walls.dmi'
 	icon_state = "snowrock"
 	turf_flags = TURF_FLAGS_DEFAULT | TURF_BULLET_SIZZLE
@@ -208,7 +208,7 @@ INITIALIZE_IMMEDIATE(/turf/closed/indestructible/splashscreen)
 
 /turf/closed/indestructible/rock/snow/ice
 	name = "iced rock"
-	desc = "Extremely densely-packed sheets of ice and rock, forged over the years of the harsh cold."
+	desc = "Чрезвычайно плотно упакованные пласты льда и камня, выкованные за годы сурового холода."
 	icon = 'icons/turf/walls.dmi'
 	icon_state = "icerock"
 
@@ -223,13 +223,13 @@ INITIALIZE_IMMEDIATE(/turf/closed/indestructible/splashscreen)
 
 /turf/closed/indestructible/paper
 	name = "thick paper wall"
-	desc = "A wall layered with impenetrable sheets of paper."
+	desc = "Стена, покрытая непроницаемыми листами бумаги."
 	icon = 'icons/turf/walls.dmi'
 	icon_state = "paperwall"
 
 /turf/closed/indestructible/necropolis
 	name = "necropolis wall"
-	desc = "A seemingly impenetrable wall."
+	desc = "Казалось бы, непробиваемая стена."
 	icon = 'icons/turf/walls.dmi'
 	icon_state = "necro"
 	explosion_block = 50
@@ -242,7 +242,7 @@ INITIALIZE_IMMEDIATE(/turf/closed/indestructible/splashscreen)
 
 /turf/closed/indestructible/riveted/boss
 	name = "necropolis wall"
-	desc = "A thick, seemingly indestructible stone wall."
+	desc = "Толстая, казалось бы, нерушимая каменная стена."
 	icon = 'icons/turf/walls/boss_wall.dmi'
 	icon_state = "wall"
 	canSmoothWith = list(/turf/closed/indestructible/riveted/boss, /turf/closed/indestructible/riveted/boss/see_through)
@@ -259,19 +259,19 @@ INITIALIZE_IMMEDIATE(/turf/closed/indestructible/splashscreen)
 
 /turf/closed/indestructible/riveted/hierophant
 	name = "wall"
-	desc = "A wall made out of a strange metal. The squares on it pulse in a predictable pattern."
+	desc = "Стена из странного металла. Квадраты на нем пульсируют по предсказуемому шаблону."
 	icon = 'icons/turf/walls/hierophant_wall.dmi'
 	icon_state = "wall"
 
 /turf/closed/indestructible/rock/glacierrock
 	name = "unaturally hard ice wall"
-	desc = "Ice, hardened over thousands of years, you're not breaking through this."
+	desc = "Лед, закаленный тысячами лет, вам не пробиться."
 	icon = 'icons/turf/walls.dmi'
 	icon_state = "snow_rock"
 
 /turf/closed/indestructible/rock/glacierrock/blue
 	name = "blue ice wall"
-	desc = "The incredible compressive forces that formed this sturdy ice wall gave it a blue color."
+	desc = "Невероятные сжимающие силы, сформировавшие эту прочную ледяную стену, придали ей синий цвет."
 	icon = 'icons/turf/walls.dmi'
 	icon_state = "ice"
 	canSmoothWith = list(/turf/closed/indestructible/rock/glacierrock/blue)

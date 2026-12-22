@@ -1,6 +1,6 @@
 /mob/living/simple_animal/banana_spider
 	name = "banana spider"
-	desc = "What the fuck is this abomination?"
+	desc = "Что это за мерзость?"
 	icon_state = "bananaspider"
 	icon_dead = "bananaspider_peel"
 	health = 1
@@ -95,7 +95,7 @@
 
 /obj/item/reagent_containers/food/snacks/deadbanana_spider
 	name = "dead banana spider"
-	desc = "Thank god it's gone...but it does look slippery."
+	desc = "Слава богу, его больше нет... но он выглядит скользким."
 	icon_state = "bananaspider"
 	bitesize = 3
 	eatverb = "devours"

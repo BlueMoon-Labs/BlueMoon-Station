@@ -2,7 +2,7 @@
 
 /obj/item/ammo_box/magazine/m45
 	name = "M1911 magazine (.45 Lethal)"
-	desc = "A M1911 magazine."
+	desc = "Магазин для M1911."
 	ammo_type = /obj/item/ammo_casing/c45/lethal
 
 /obj/item/ammo_box/magazine/m45/rubber
@@ -15,7 +15,7 @@
 	icon_state = "enforcer"
 	ammo_type = /obj/item/ammo_casing/c45
 	caliber = ".45"
-	desc = "A Mk. 58 magazine. Loaded with rubber rounds."
+	desc = "Магазин для Mk. 58 с резиновыми патронами."
 	max_ammo = 8
 
 /obj/item/ammo_box/magazine/e45/update_icon()
@@ -24,48 +24,48 @@
 
 /obj/item/ammo_box/magazine/e45/empty
 	name = "Enforcer magazine"
-	desc = "A Mk. 58 magazine."
+	desc = "Магазин для Mk. 58."
 	start_empty = 1
 	custom_materials = list(/datum/material/iron = 600)
 
 /obj/item/ammo_box/magazine/e45/lethal
 	name = "Enforcer magazine (.45 Lethal)"
-	desc = "A Mk. 58 magazine. Loaded with lethal rounds."
+	desc = "Магазин для Mk. 58 с боевыми патронами."
 	ammo_type = /obj/item/ammo_casing/c45/lethal
 
 /obj/item/ammo_box/magazine/e45/hydra
 	name = "Enforcer magazine (.45 Hydra)"
-	desc = "A Mk. 58 magazine. Loaded with Hydra-shock."
+	desc = "Магазин для Mk. 58 с патронами Hydra-Shock."
 	ammo_type = /obj/item/ammo_casing/c45/hydra
 
 /obj/item/ammo_box/magazine/e45/taser
 	name = "Enforcer magazine (.45 Taser)"
-	desc = "A Mk. 58 magazine. Loaded with taser rounds."
+	desc = "Магазин для Mk. 58 с электрошоковыми патронами."
 	ammo_type = /obj/item/ammo_casing/c45/taser
 
 /obj/item/ammo_box/magazine/e45/trac
 	name = "Enforcer magazine (.45 Tracking)"
-	desc = "A Mk. 58 magazine. Loaded with trac rounds."
+	desc = "Магазин для Mk. 58 с патронами, внедряющими отслеживающий имплант."
 	ammo_type = /obj/item/ammo_casing/c45/trac
 
 /obj/item/ammo_box/magazine/e45/hotshot
 	name = "Enforcer magazine (.45 Hotshot)"
-	desc = "A Mk. 58 magazine. Loaded with Hotshot rounds."
+	desc = "Магазин для Mk. 58 с патронами Hotshot."
 	ammo_type = /obj/item/ammo_casing/c45/hotshot
 
 /obj/item/ammo_box/magazine/e45/ion
 	name = "Enforcer magazine (.45 Ion)"
-	desc = "A Mk. 58 magazine. Loaded with Ion rounds."
+	desc = "Магазин для Mk. 58 с ионными патронами."
 	ammo_type = /obj/item/ammo_casing/c45/ion
 
 /obj/item/ammo_box/magazine/e45/laser
 	name = "Enforcer magazine (.45 Laser)"
-	desc = "A Mk. 58 magazine. Loaded with Laser rounds."
+	desc = "Магазин для Mk. 58 с лазерными патронами."
 	ammo_type = /obj/item/ammo_casing/c45/laser
 
 /obj/item/ammo_box/magazine/e45/stun
 	name = "Enforcer magazine (.45 Stun)"
-	desc = "A Mk. 58 magazine. Loaded with Stun rounds."
+	desc = "Магазин для Mk. 58 с оглушающими патронами."
 	ammo_type = /obj/item/ammo_casing/c45/stun
 
 /obj/item/ammo_box/magazine/m9
@@ -74,7 +74,7 @@
 	icon_state = "m9mmds"
 	ammo_type = /obj/item/ammo_casing/c9mm
 	caliber = "9mm"
-	desc = "A cheap handgun magazine."
+	desc = "Дешевый магазин для пистолета."
 	max_ammo = 10
 
 /obj/item/ammo_box/magazine/m9/update_icon()
@@ -91,7 +91,7 @@
 	icon_state = "pistol22"
 	ammo_type = /obj/item/ammo_casing/c22lr
 	caliber = ".22"
-	desc = "A cheap handgun magazine."
+	desc = "Дешевый магазин для пистолета."
 	max_ammo = 12
 
 /obj/item/ammo_box/magazine/m22/update_icon()
@@ -138,7 +138,7 @@
 
 /datum/design/e45/e45rubber
 	name = "Enforcer magazine (.45 Rubber)"
-	desc = "A magazine of .45 Rubber for the Mk. 58 Enforcer"
+	desc = "Магазин калибра .45 Rubber для Mk. 58 Инфорсер"
 	id = "e45_rubber"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1200)
@@ -146,7 +146,7 @@
 
 /datum/design/e45/e45lethal
 	name = "Enforcer magazine (.45 Lethal)"
-	desc = "A magazine of .45 Lethal for the Mk. 58 Enforcer"
+	desc = "Магазин калибра .45 Lethal для Mk. 58 Инфорсер"
 	id = "e45_lethal"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1600)
@@ -154,7 +154,7 @@
 
 /datum/design/e45/e45taser
 	name = "Enforcer magazine (.45 Taser)"
-	desc = "A magazine of .45 Taser for the Mk. 58 Enforcer"
+	desc = "Магазин .45 Taser для Mk. 58 Инфорсер"
 	id = "e45_taser"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1200, /datum/material/silver = 50)
@@ -172,7 +172,7 @@
 
 /datum/design/e45/hotshot
 	name = "Enforcer magazine (.45 Hotshot)"
-	desc = "A magazine of .45 Hotshot for the Mk. 58 Enforcer"
+	desc = "Магазин калибра .45 Hotshot для Mk. 58 Инфорсер"
 	id = "e45_hot"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1200, /datum/material/plasma = 50)
@@ -180,7 +180,7 @@
 
 /datum/design/e45/hydra
 	name = "Enforcer magazine (.45 Hydra)"
-	desc = "A magazine of .45 Hydra-Shock for the Mk. 58 Enforcer"
+	desc = "Магазин .45 Hydra-Shock для Mk. 58 Инфорсер"
 	id = "e45_hydra"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1500)
@@ -188,7 +188,7 @@
 
 /datum/design/e45/e45ion
 	name = "Enforcer magazine (.45 Ion)"
-	desc = "A magazine of .45 Ion for the Mk. 58 Enforcer"
+	desc = "Магазин калибра .45 Ion для Mk. 58 Инфорсер"
 	id = "e45_ion"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1200, /datum/material/uranium = 50)
@@ -196,7 +196,7 @@
 
 /datum/design/e45/e45stun
 	name = "Enforcer magazine (.45 Stun)"
-	desc = "A magazine of .45 Stun for the Mk. 58 Enforcer"
+	desc = "Магазин калибра .45 Stun для Mk. 58 Инфорсер"
 	id = "e45_stun"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1200, /datum/material/uranium = 50)
@@ -204,7 +204,7 @@
 
 /datum/design/e45/e45laser
 	name = "Enforcer magazine (.45 Laser)"
-	desc = "A magazine of .45 Laser for the Mk. 58 Enforcer"
+	desc = "Магазин калибра .45 Laser для Mk. 58 Инфорсер"
 	id = "e45_laser"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1200, /datum/material/uranium = 50, /datum/material/plasma = 50)

@@ -30,7 +30,7 @@
 /obj/machinery/modular_computer/console/preset/engineering
 	console_department = "Engineering"
 	name = "engineering console"
-	desc = "A stationary computer. This one comes preloaded with engineering programs."
+	desc = "Стационарный компьютер. Он поставляется с предустановленными инженерными программами."
 
 /obj/machinery/modular_computer/console/preset/engineering/install_programs()
 	var/obj/item/computer_hardware/hard_drive/hard_drive = cpu.all_components[MC_HDD]
@@ -43,7 +43,7 @@
 /obj/machinery/modular_computer/console/preset/research
 	console_department = "Research"
 	name = "research director's console"
-	desc = "A stationary computer. This one comes preloaded with research programs."
+	desc = "Стационарный компьютер. Он поставляется с предустановленными исследовательскими программами."
 	_has_second_id_slot = TRUE
 	_has_ai = TRUE
 
@@ -59,7 +59,7 @@
 /obj/machinery/modular_computer/console/preset/command
 	console_department = "Command"
 	name = "command console"
-	desc = "A stationary computer. This one comes preloaded with command programs."
+	desc = "Стационарный компьютер. Он поставляется с предустановленными командными программами."
 	_has_second_id_slot = TRUE
 	_has_printer = TRUE
 
@@ -74,7 +74,7 @@
 /obj/machinery/modular_computer/console/preset/id
 	console_department = "Identification"
 	name = "identification console"
-	desc = "A stationary computer. This one comes preloaded with identification modification programs."
+	desc = "Стационарный компьютер. Он поставляется с предустановленными программами модификации идентификации."
 	_has_second_id_slot = TRUE
 	_has_printer = TRUE
 
@@ -86,7 +86,7 @@
 	hard_drive.store_file(new/datum/computer_file/program/crew_manifest())
 
 /obj/machinery/modular_computer/console/preset/id/centcom
-	desc = "A stationary computer. This one comes preloaded with CentCom identification modification programs."
+	desc = "Стационарный компьютер. Он поставляется с предустановленными программами модификации идентификации ЦентКом."
 
 /obj/machinery/modular_computer/console/preset/id/centcom/install_programs()
 	var/obj/item/computer_hardware/hard_drive/hard_drive = cpu.all_components[MC_HDD]
@@ -101,7 +101,7 @@
 /obj/machinery/modular_computer/console/preset/civilian
 	console_department = "Civilian"
 	name = "civilian console"
-	desc = "A stationary computer. This one comes preloaded with generic programs."
+	desc = "Стационарный компьютер. Он поставляется с предустановленными универсальными программами."
 
 /obj/machinery/modular_computer/console/preset/civilian/install_programs()
 	var/obj/item/computer_hardware/hard_drive/hard_drive = cpu.all_components[MC_HDD]
@@ -112,7 +112,7 @@
 /obj/machinery/modular_computer/console/preset/curator
 	console_department = "Civilian"
 	name = "curator console"
-	desc = "A stationary computer. This one comes preloaded with art programs."
+	desc = "Стационарный компьютер. Этот поставляется с предустановленными художественными программами."
 	_has_printer = TRUE
 
 /obj/machinery/modular_computer/console/preset/curator/install_programs()
@@ -122,7 +122,7 @@
 // ===== CARGO CHAT CONSOLES =====
 /obj/machinery/modular_computer/console/preset/cargochat
 	name = "cargo chatroom console"
-	desc = "A stationary computer. This one comes preloaded with a chatroom for your cargo requests."
+	desc = "Стационарный компьютер. В нем уже предустановлен чат для ваших запросов на груз."
 	///chat client installed on this computer, just helpful for linking all the computers
 	var/datum/computer_file/program/chatclient/chatprogram
 
@@ -139,7 +139,7 @@
 /obj/machinery/modular_computer/console/preset/cargochat/cargo
 	console_department = "Cargo"
 	name = "department chatroom console"
-	desc = "A stationary computer. This one comes preloaded with a chatroom for incoming cargo requests. You may moderate it from this computer."
+	desc = "Стационарный компьютер. В нем уже предустановлен чат для входящих запросов на груз. Вы можете модерировать его с этого компьютера."
 
 /obj/machinery/modular_computer/console/preset/cargochat/cargo/install_programs()
 	var/obj/item/computer_hardware/hard_drive/hard_drive = cpu.all_components[MC_HDD]

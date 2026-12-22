@@ -97,7 +97,7 @@
 // APC HULL
 /obj/item/wallframe/apc
 	name = "\improper APC frame"
-	desc = "Used for repairing or building APCs."
+	desc = "Используется для ремонта или строительства ЛКП."
 	icon_state = "apc"
 	result_path = /obj/machinery/power/apc
 	inverse = 1
@@ -126,7 +126,7 @@
 
 
 /obj/item/electronics
-	desc = "Looks like a circuit. Probably is."
+	desc = "Похоже на цепь. Вероятно, так и есть."
 	icon = 'icons/obj/module.dmi'
 	icon_state = "door_electronics"
 	item_state = "electronic"

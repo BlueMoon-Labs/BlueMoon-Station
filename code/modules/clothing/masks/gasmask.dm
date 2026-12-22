@@ -1,6 +1,6 @@
 /obj/item/clothing/mask/gas
 	name = "Gas Mask"
-	desc = "A face-covering mask that can be connected to an air supply. While good for concealing your identity, it isn't good for blocking gas flow." //More accurate
+	desc = "Маска, закрывающая лицо, которую можно подключить к источнику воздуха. Хотя он хорош для сокрытия вашей личности, он не годится для блокирования потока газа." //More accurate
 	icon_state = "gas_alt"
 	clothing_flags = BLOCK_GAS_SMOKE_EFFECT | ALLOWINTERNALS
 	flags_inv = HIDEEYES|HIDEFACE|HIDEFACIALHAIR|HIDESNOUT
@@ -16,7 +16,7 @@
 
 /obj/item/clothing/mask/gas/atmos
 	name = "Atmospheric Gas Mask"
-	desc = "Improved gas mask utilized by atmospheric technicians. It's flameproof!"
+	desc = "Улучшенный противогаз, используемый специалистами по атмосфере. Он пожаробезопасен!"
 	icon_state = "gas_atmos"
 	item_state = "gas_atmos"
 	armor_type = /datum/armor/mask_atmos
@@ -24,20 +24,20 @@
 
 /obj/item/clothing/mask/gas/atmos/captain
 	name = "Captain's Gas Mask"
-	desc = "Nanotrasen cut corners and repainted a spare atmospheric gas mask, but don't tell anyone."
+	desc = "НаноТрейзен срезал углы и перекрасил запасной атмосферный противогаз, но никому не говорите."
 	icon_state = "gas_cap"
 	item_state = "gasmask_captain"
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 
 /obj/item/clothing/mask/gas/atmos/captain/corporate
 	name = "\improper CentCom Gas Mask"
-	desc = "Oooh, gold and green. Fancy! This should help as you sit in your office."
+	desc = "Ох, золото и зеленый. Изысканный! Это должно помочь, когда вы сидите в офисе."
 	icon_state = "gas_centcom"
 	item_state = "gasmask_centcom"
 
 /obj/item/clothing/mask/gas/glass
 	name = "Glass Gas Mask"
-	desc = "A face-covering mask that can be connected to an air supply. This one doesn't obscure your face however." //More accurate
+	desc = "Маска, закрывающая лицо, которую можно подключить к источнику воздуха. Однако это не закроет ваше лицо." //More accurate
 	icon_state = "gas_clear"
 	flags_inv = 0
 
@@ -49,7 +49,7 @@
 
 /obj/item/clothing/mask/gas/welding
 	name = "Welding Mask"
-	desc = "A gas mask with built-in welding goggles and a face shield. Looks like a skull - clearly designed by a nerd."
+	desc = "Противогаз со встроенными сварочными очками и защитной маской. Похоже на череп, явно созданный ботаником."
 	icon_state = "weldingmask"
 	custom_materials = list(/datum/material/iron=4000, /datum/material/glass=2000)
 	flash_protect = 2
@@ -75,7 +75,7 @@
 //Plague Dr suit can be found in clothing/suits/bio.dm
 /obj/item/clothing/mask/gas/plaguedoctor
 	name = "Plague Doctor Mask"
-	desc = "A modernised version of the classic design, this mask will not only filter out toxins but it can also be connected to an air supply."
+	desc = "Эта маска, модернизированная версия классической конструкции, не только отфильтровывает токсины, но и может быть подключена к системе подачи воздуха."
 	icon_state = "plaguedoctor"
 	item_state = "gas_mask"
 	armor_type = /datum/armor/plaguedoctor
@@ -137,24 +137,24 @@
 
 /obj/item/clothing/mask/gas/syndicate/blackcool_version
 	name = "CFIS Gasmask"
-	desc = "Tactical gasmask for Catcrin Foreign Intelligence Service operatives. The compact mask has dark glass and small filters in the front part of the mask with breath venting."
+	desc = "Тактический противогаз для сотрудников Службы внешней разведки Каткрина. Компактная маска имеет темное стекло и небольшие фильтры в передней части маски с вентиляцией дыхания."
 	icon_state = "syndicate_blackcool"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 
 /obj/item/clothing/mask/gas/syndicate/yekitezh
 	name = "M1062"
-	desc = "Standard military issue gas mask, it replaced the previous M55 gas mask series in Yekitezh Army."
+	desc = "Стандартный противогаз военного образца, он заменил предыдущую серию противогазов М55 в Екитежской армии."
 	icon_state = "m1062"
 	mutantrace_variation = STYLE_MUZZLE
 /obj/item/clothing/mask/gas/syndicate/yekitezh_red
 	name = "M1062-B"
-	desc = "Standard military gas mask of the Yekitezh Army, except this one optimized with glowing red lenses and black coverage for 'tactical' issues."
+	desc = "Стандартный военный противогаз Екитежской армии, за исключением этого, оптимизированного со светящимися красными линзами и черным покрытием для «тактических» задач."
 	icon_state = "m1062b"
 	mutantrace_variation = STYLE_MUZZLE
 
 /obj/item/clothing/mask/gas/clown_hat
 	name = "Clown Wig and Mask"
-	desc = "A true prankster's facial attire. A clown is incomplete without his wig and mask."
+	desc = "Лицевой наряд настоящего шутника. Клоун будет неполным без парика и маски."
 	clothing_flags = ALLOWINTERNALS
 	icon_state = "clown"
 	item_state = "clown_hat"
@@ -198,7 +198,7 @@
 
 /obj/item/clothing/mask/gas/clown_hat_polychromic
 	name = "polychromic clown wig and mask"
-	desc = "A true prankster's facial attire. A clown is incomplete without his wig and mask."
+	desc = "Лицевой наряд настоящего шутника. Клоун будет неполным без парика и маски."
 	clothing_flags = ALLOWINTERNALS
 	icon_state = "clown"
 	item_state = "clown_hat"
@@ -215,14 +215,14 @@
 
 /obj/item/clothing/mask/gas/clown_hat/sexy
 	name = "sexy-clown wig and mask"
-	desc = "A feminine clown mask for the dabbling crossdressers or female entertainers."
+	desc = "Женственная маска клоуна для любителей трансвеститов или артисток."
 	icon_state = "sexyclown"
 	item_state = "sexyclown"
 	actions_types = list()
 
 /obj/item/clothing/mask/gas/mime
 	name = "mime mask"
-	desc = "The traditional mime's mask. It has an eerie facial posture."
+	desc = "Традиционная маска мима. У него жуткая поза лица."
 	clothing_flags = ALLOWINTERNALS
 	icon_state = "mime"
 	item_state = "mime"
@@ -264,14 +264,14 @@
 
 /obj/item/clothing/mask/gas/mime/sexy
 	name = "sexy mime mask"
-	desc = "A traditional female mime's mask."
+	desc = "Традиционная маска женского мима."
 	icon_state = "sexymime"
 	item_state = "sexymime"
 	actions_types = list()
 
 /obj/item/clothing/mask/gas/timidcostume
 	name = "timid woman mask"
-	desc = "Most people who wear these are not really that timid."
+	desc = "Большинство людей, которые их носят, на самом деле не такие уж робкие."
 	clothing_flags = ALLOWINTERNALS
 	icon_state = "timidwoman"
 	item_state = "timidwoman"
@@ -285,7 +285,7 @@
 
 /obj/item/clothing/mask/gas/monkeymask
 	name = "monkey mask"
-	desc = "A mask used when acting as a monkey."
+	desc = "Маска, используемая при игре в роли обезьяны."
 	clothing_flags = ALLOWINTERNALS
 	icon_state = "monkeymask"
 	item_state = "monkeymask"
@@ -299,13 +299,13 @@
 
 /obj/item/clothing/mask/gas/cyborg
 	name = "cyborg visor"
-	desc = "Beep boop."
+	desc = "Бип-буп."
 	icon_state = "death"
 	resistance_flags = FLAMMABLE
 
 /obj/item/clothing/mask/gas/owl_mask
 	name = "owl mask"
-	desc = "Twoooo!"
+	desc = "Дваооо!"
 	icon = 'icons/obj/clothing/masks/animal.dmi'
 	icon_state = "owl"
 	clothing_flags = ALLOWINTERNALS
@@ -314,12 +314,12 @@
 
 /obj/item/clothing/mask/gas/carp
 	name = "carp mask"
-	desc = "Gnash gnash."
+	desc = "Скрип, скрежет."
 	icon_state = "carp_mask"
 
 /obj/item/clothing/mask/gas/tiki_mask
 	name = "tiki mask"
-	desc = "A creepy wooden mask. Surprisingly expressive for a poorly carved bit of wood."
+	desc = "Жуткая деревянная маска. Удивительно выразительно для плохо вырезанного куска дерева."
 	icon_state = "tiki_eyebrow"
 	item_state = "tiki_eyebrow"
 	icon = 'icons/obj/clothing/masks/tiki.dmi'
@@ -342,7 +342,7 @@
 
 /obj/item/clothing/mask/gas/hunter
 	name = "bounty hunting mask"
-	desc = "A custom tactical mask with decals added."
+	desc = "Добавлена специальная тактическая маска с декалями."
 	icon_state = "hunter"
 	item_state = "hunter"
 	resistance_flags = FIRE_PROOF | ACID_PROOF
@@ -351,7 +351,7 @@
 
 /obj/item/clothing/mask/gas/driscoll
 	name = "driscoll mask"
-	desc = "Great for train hijackings. Works like a normal full face gas mask, but won't conceal your identity."
+	desc = "Отлично подходит для угона поездов. Работает как обычный полнолицевой противогаз, но не скроет вашу личность."
 	icon_state = "driscoll_mask"
 	flags_inv = HIDEFACIALHAIR
 	w_class = WEIGHT_CLASS_NORMAL
@@ -359,12 +359,12 @@
 
 /obj/item/clothing/mask/gas/syndicate/blackcool_version
 	name = "CFIS Gasmask"
-	desc = "Tactical gasmask for Catcrin Foreign Intelligence Service operatives. The compact mask has dark glass and small filters in the front part of the mask with breath venting."
+	desc = "Тактический противогаз для сотрудников Службы внешней разведки Каткрина. Компактная маска имеет темное стекло и небольшие фильтры в передней части маски с вентиляцией дыхания."
 	icon_state = "syndicate_blackcool"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 
 /obj/item/clothing/mask/gas/syndicate/ranger_gasmask
 	name = "Ranger Gasmask"
-	desc = "A specialized gas mask for special police units. It is a fairly good individual means of protection for the respiratory system, eyes, and face from toxic substances, radioactive dust, and combustion products."
+	desc = "Специализированный противогаз для специальных подразделений полиции. Это достаточно хорошее индивидуальное средство защиты органов дыхания, глаз и лица от токсичных веществ, радиоактивной пыли и продуктов горения."
 	icon_state = "ranger_gasmask"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON

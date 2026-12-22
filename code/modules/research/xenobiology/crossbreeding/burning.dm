@@ -5,7 +5,7 @@ Burning extracts:
 */
 /obj/item/slimecross/burning
 	name = "burning extract"
-	desc = "It's boiling over with barely-contained energy."
+	desc = "Он кипит от едва сдерживаемой энергии."
 	effect = "burning"
 	icon_state = "burning"
 
@@ -135,7 +135,7 @@ Burning extracts:
 		var/obj/item/O = new path(pick(turfs))
 		O.reagents.add_reagent(/datum/reagent/toxin/slimejelly, 5) //Oh god it burns
 		if(prob(50))
-			O.desc += " It smells strange..."
+			O.desc += " Пахнет странно..."
 	user.visible_message("<span class='danger'>[src] produces a few pieces of food!</span>")
 	..()
 
@@ -379,7 +379,7 @@ Burning extracts:
 
 /obj/item/slimepotion/extract_cloner
 	name = "extract cloning potion"
-	desc = "An more powerful version of the extract enhancer potion, capable of cloning regular slime extracts."
+	desc = "Более мощная версия зелья усиления экстракта, способная клонировать обычные экстракты слизи."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potpurple"
 
@@ -406,7 +406,7 @@ Burning extracts:
 
 /obj/item/melee/arm_blade/slime
 	name = "slimy boneblade"
-	desc = "What remains of the bones in your arm. Incredibly sharp, and painful for both you and your opponents."
+	desc = "То, что осталось от костей в твоей руке. Невероятно остро и болезненно как для вас, так и для ваших противников."
 	force = 15
 	force_string = "painful"
 
@@ -448,7 +448,7 @@ Burning extracts:
 
 /obj/item/kitchen/knife/rainbowknife
 	name = "Rainbow Knife"
-	desc = "A strange, transparent knife which constantly shifts color. It hums slightly when moved."
+	desc = "Странный прозрачный нож, постоянно меняющий цвет. При движении слегка гудит."
 	icon = 'icons/obj/slimecrossing.dmi'
 	icon_state = "rainbowknife"
 	force = 15
@@ -478,7 +478,7 @@ Burning extracts:
 
 /obj/item/shield/adamantineshield
 	name = "adamantine shield"
-	desc = "A gigantic shield made of solid adamantium."
+	desc = "Гигантский щит из твердого адамантия."
 	icon = 'icons/obj/slimecrossing.dmi'
 	icon_state = "adamshield"
 	item_state = "adamshield"
@@ -498,7 +498,7 @@ Burning extracts:
 
 /obj/effect/proc_holder/spell/targeted/shapeshift/slimeform
 	name = "Slime Transformation"
-	desc = "Transform from a human to a slime, or back again!"
+	desc = "Превратитесь из человека в слизь или обратно!"
 	action_icon_state = "transformslime"
 	cooldown_min = 0
 	charge_max = 0

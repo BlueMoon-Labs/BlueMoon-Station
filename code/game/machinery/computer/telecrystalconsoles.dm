@@ -4,7 +4,7 @@ GLOBAL_LIST_INIT(possible_uplinker_IDs, list("Alfa","Bravo","Charlie","Delta","E
 
 /obj/machinery/computer/telecrystals
 	name = "\improper Credit assignment station"
-	desc = "A device used to manage telecrystals during group operations. You shouldn't be looking at this particular one..."
+	desc = "Устройство, используемое для управления телекристаллами во время групповых операций. Не стоит смотреть именно на это..."
 	icon_state = "tcstation"
 	icon_keyboard = "tcstation_key"
 	icon_screen = "syndie"
@@ -16,8 +16,8 @@ GLOBAL_LIST_INIT(possible_uplinker_IDs, list("Alfa","Bravo","Charlie","Delta","E
 /////////////////////////////////////////////
 /obj/machinery/computer/telecrystals/uplinker
 	name = "\improper Credit upload/receive station"
-	desc = "A device used to manage credits during group operations. To use, simply insert your uplink. With your uplink installed \
-			you can upload your credits to the group's pool using the console, or be assigned additional credits by your lieutenant."
+	desc = "Устройство, используемое для управления кредитами во время групповых операций. Для использования просто вставьте свою аплинк. Установив аплинк \
+			, вы можете загрузить свои кредиты в пул группы с помощью консоли или получить дополнительные кредиты от своего лейтенанта."
 	var/obj/item/uplinkholder = null
 	var/obj/machinery/computer/telecrystals/boss/linkedboss = null
 
@@ -122,9 +122,9 @@ GLOBAL_LIST_INIT(possible_uplinker_IDs, list("Alfa","Bravo","Charlie","Delta","E
 /////////////////////////////////////////
 /obj/machinery/computer/telecrystals/boss
 	name = "team credit management console"
-	desc = "A device used to manage credits during group operations. To use, simply initialize the machine by scanning for nearby uplink stations. \
-	Once the consoles are linked up, you can assign any credits amongst your operatives; be they donated by your agents or rationed to the squad \
-	based on the danger rating of the mission."
+	desc = "Устройство, используемое для управления кредитами во время групповых операций. Чтобы использовать, просто инициализируйте машину, просканировав близлежащие станции аплинк. \
+	После подключения консолей вы можете распределять любые кредиты среди своих оперативников; будут ли они пожертвованы вашими агентами или нормированы для отряда \
+	в зависимости от рейтинга опасности миссии."
 	icon_state = "computer"
 	icon_screen = "tcboss"
 	icon_keyboard = "syndie_key"

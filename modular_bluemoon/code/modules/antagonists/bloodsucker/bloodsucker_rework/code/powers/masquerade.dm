@@ -12,7 +12,7 @@
 
 /datum/action/cooldown/bloodsucker/masquerade
 	name = "Masquerade"
-	desc = "Feign the vital signs of a mortal, and escape both casual and medical notice as the monster you truly are."
+	desc = "Симулируйте жизненные признаки смертного и избегайте как случайного, так и медицинского внимания, будучи монстром, которым вы на самом деле являетесь."
 	button_icon_state = "power_human"
 	power_explanation = "Masquerade:\n\
 		Activating Masquerade will forge your identity to be practically identical to that of a human;\n\
@@ -87,7 +87,7 @@
 
 /atom/movable/screen/alert/status_effect/masquerade
 	name = "Masquerade"
-	desc = "You are currently hiding your identity using the Masquerade power. This halts Vampiric healing."
+	desc = "В настоящее время вы скрываете свою личность, используя силу Маскарада. Это останавливает вампирическое исцеление."
 	icon = 'modular_bluemoon/code/modules/antagonists/bloodsucker/bloodsucker_rework/icons/actions_bloodsucker.dmi'
 	icon_state = "power_human"
 	alerttooltipstyle = "cult"

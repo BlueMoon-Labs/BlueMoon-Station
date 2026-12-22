@@ -1,6 +1,6 @@
 /obj/item/stock_parts/cell/microfusion
 	name = "microfusion cell"
-	desc = "A Micron Control Systems power cell. It can only be charged while installed in a microfusion rifle."
+	desc = "Аккумулятор Micron Control Systems. Его можно заряжать только при установке в микрофузионную винтовку."
 	icon = 'modular_bluemoon/code/modules/microfusion/icons/microfusion_cells.dmi'
 	icon_state = "microfusion"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -171,7 +171,7 @@
 
 /obj/item/stock_parts/cell/microfusion/makeshift
 	name = "makeshift microfusion cell"
-	desc = "An empty can packed with civilian batteries. It loosely resembles a microfusion cell and may malfunction even in a compatible rifle."
+	desc = "Пустая банка с гражданскими батарейками. Он чем-то напоминает микрофузионный элемент и может работать неправильно даже в совместимой винтовке."
 	icon_state = "microfusion_makeshift"
 	maxcharge = 600
 	max_attachments = 0
@@ -179,27 +179,27 @@
 
 /obj/item/stock_parts/cell/microfusion/enhanced
 	name = "enhanced microfusion cell"
-	desc = "A second-generation microfusion cell with a higher capacity than the standard model."
+	desc = "Микрофузионная ячейка второго поколения с большей производительностью, чем стандартная модель."
 	icon_state = "microfusion_enhanced"
 	maxcharge = 1500
 
 /obj/item/stock_parts/cell/microfusion/advanced
 	name = "advanced microfusion cell"
-	desc = "A third-generation microfusion cell with a larger capacity and room for three attachments."
+	desc = "Микрофузионная ячейка третьего поколения с большей емкостью и местом для трех насадок."
 	icon_state = "microfusion_advanced"
 	maxcharge = 1700
 	max_attachments = 3
 
 /obj/item/stock_parts/cell/microfusion/bluespace
 	name = "bluespace microfusion cell"
-	desc = "A fourth-generation microfusion cell with bluespace storage and room for four attachments."
+	desc = "Микрофузионная ячейка четвертого поколения с отсеком для хранения блюспейсов и местом для четырех насадок."
 	icon_state = "microfusion_bluespace"
 	maxcharge = 2000
 	max_attachments = 4
 
 /obj/item/stock_parts/cell/microfusion/nanocarbon
 	name = "nanocarbon fusion cell"
-	desc = "An experimental high-capacity microfusion cell built for Nanotrasen Asset Protection."
+	desc = "Экспериментальная микросварочная ячейка большой мощности, созданная для НаноТрейзен Asset Protection."
 	icon_state = "microfusion_nanocarbon"
 	maxcharge = 30000
 	max_attachments = 420

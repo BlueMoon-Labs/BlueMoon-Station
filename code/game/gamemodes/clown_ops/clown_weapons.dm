@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/spray/waterflower/lube
 	name = "water flower"
-	desc = "A seemingly innocent sunflower...with a twist. A <i>slippery</i> twist."
+	desc = "На первый взгляд невинный подсолнух... с изюминкой. <i>скользкий</i> поворот."
 	icon = 'icons/obj/hydroponics/harvest.dmi'
 	icon_state = "sunflower"
 	item_state = "sunflower"
@@ -14,7 +14,7 @@
 //Clown shoes with combat stats and noslip. Of course they still squeak.
 /obj/item/clothing/shoes/clown_shoes/combat
 	name = "combat clown shoes"
-	desc = "advanced clown shoes that protect the wearer and render them nearly immune to slipping on their own peels. They also squeak at 100% capacity."
+	desc = "продвинутые клоунские туфли, которые защищают владельца и делают его почти невосприимчивым к скольжению по собственной шкуре. Они тоже пищат на 100% мощности."
 	clothing_flags = NOSLIP
 	slowdown = SHOES_SLOWDOWN
 	armor_type = /datum/armor/shoe_combat
@@ -26,7 +26,7 @@
 //The super annoying version
 /obj/item/clothing/shoes/clown_shoes/banana_shoes/combat
 	name = "mk-honk combat shoes"
-	desc = "The culmination of years of clown combat research, these shoes leave a trail of chaos in their wake. They will slowly recharge themselves over time, or can be manually charged with bananium."
+	desc = "Эти туфли, ставшие кульминацией многолетних исследований борьбы с клоунами, оставляют за собой след хаоса. Со временем они будут медленно перезаряжаться, или их можно вручную заряжать бананом."
 	slowdown = SHOES_SLOWDOWN
 	armor_type = /datum/armor/shoe_combat
 	strip_delay = 70
@@ -56,7 +56,7 @@
 
 /obj/item/melee/transforming/energy/sword/bananium
 	name = "bananium sword"
-	desc = "An elegant weapon, for a more civilized age."
+	desc = "Элегантное оружие для более цивилизованной эпохи."
 	force_on = 15
 	throwforce_on = 15
 	hitsound = null
@@ -116,7 +116,7 @@
 
 /obj/item/shield/energy/bananium
 	name = "bananium energy shield"
-	desc = "A shield that stops most melee attacks, protects user from almost all energy projectiles, and can be thrown to slip opponents."
+	desc = "Щит, который останавливает большинство атак ближнего боя, защищает пользователя почти от всех энергетических снарядов и может быть брошен, чтобы ускользнуть от противников."
 	throw_speed = 1
 	clumsy_check = 0
 	base_icon_state = "bananaeshield"
@@ -169,7 +169,7 @@
 	list_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 1)
 
 /obj/item/grown/bananapeel/bombanana
-	desc = "A peel from a banana. Why is it beeping?"
+	desc = "Кожура от банана. Почему он пищит?"
 	seed = null
 	var/det_time = 50
 	var/obj/item/grenade/syndieminibomb/bomb
@@ -199,7 +199,7 @@
 
 /obj/item/grenade/chem_grenade/teargas/moustache
 	name = "tear-stache grenade"
-	desc = "A handsomely-attired teargas grenade."
+	desc = "Красиво оформленная граната со слезоточивым газом."
 	icon_state = "moustacheg"
 	clumsy_check = GRENADE_NONCLUMSY_FUMBLE
 

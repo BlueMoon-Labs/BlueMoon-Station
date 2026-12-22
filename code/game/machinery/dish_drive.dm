@@ -1,8 +1,8 @@
 /obj/machinery/dish_drive
 	name = "dish drive"
-	desc = "A culinary marvel that uses matter-to-energy conversion to store dishes and shards. Convenient! \
-	Additional features include a vacuum function to suck in nearby dishes, and an automatic transfer beam that empties its contents into nearby disposal bins every now and then. \
-	Or you can just drop your plates on the floor, like civilized folk."
+	desc = "Кулинарное чудо, использующее преобразование материи в энергию для хранения посуды и осколков. Удобный! \
+	Дополнительные функции включают в себя функцию вакуума для всасывания близлежащей посуды и автоматический транспортер, который время от времени выгружает ее содержимое в близлежащие контейнеры для мусора. \
+	Или вы можете просто бросить тарелки на пол, как цивилизованные люди."
 	icon = 'icons/obj/machines/kitchen.dmi'
 	icon_state = "synthesizer"
 	idle_power_usage = 8 //5 with default parts

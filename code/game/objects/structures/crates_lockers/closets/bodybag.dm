@@ -241,7 +241,7 @@
 
 /obj/structure/closet/body_bag/containment/prisoner
 	name = "prisoner transport bag"
-	desc = "Intended for transport of prisoners through hazardous environments, this containment protection bag comes with straps to keep an occupant secure."
+	desc = "Эта защитная сумка, предназначенная для перевозки заключенных в опасных условиях, снабжена ремнями, обеспечивающими безопасность находящегося в ней человека."
 	icon = 'icons/obj/bodybag.dmi'
 	icon_state = "prisonerenvirobag"
 	foldedbag_path = /obj/item/bodybag/containment/prisoner
@@ -351,7 +351,7 @@
 
 /obj/structure/closet/body_bag/containment/prisoner/syndicate
 	name = "syndicate prisoner transport bag"
-	desc = "An alteration of Nanotrasen's containment protection bag which has been used in several high-profile kidnappings. Designed to keep a victim unconscious, alive, and secured during transport."
+	desc = "Модификация защитной сумки НаноТрейзена, которая использовалась при нескольких громких похищениях. Предназначен для сохранения пострадавшего без сознания, живым и безопасным во время транспортировки."
 	icon = 'icons/obj/bodybag.dmi'
 	icon_state = "syndieenvirobag"
 	foldedbag_path = /obj/item/bodybag/containment/prisoner/syndicate

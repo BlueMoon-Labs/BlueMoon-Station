@@ -1,5 +1,5 @@
 /obj/structure/closet/secure_closet/personal
-	desc = "It's a secure locker for personnel. The first card swiped gains control."
+	desc = "Это безопасный шкафчик для персонала. Первая сдвинутая карта получает контроль."
 	name = "personal closet"
 	req_access = list(ACCESS_ALL_PERSONAL_LOCKERS)
 	var/registered_name = null
@@ -60,7 +60,7 @@
 
 			if(!registered_name)
 				registered_name = I.registered_name
-				desc = "Owned by [I.registered_name]."
+				desc = "Владелец [I.registered_name]."
 		else if(!locked && registered_name && istype(I) && (registered_name != I.registered_name)) // Reprogram
 			reprograming = TRUE
 			update_icon()
@@ -73,7 +73,7 @@
 			if(failed)
 				return
 			registered_name = I.registered_name
-			desc = "Owned by [I.registered_name]."
+			desc = "Владелец [I.registered_name]."
 		else
 			to_chat(user, "<span class='danger'>Access Denied.</span>")
 	else

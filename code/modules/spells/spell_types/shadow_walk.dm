@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/targeted/shadowwalk
 	name = "Shadow Walk"
-	desc = "Grants unlimited movement in darkness."
+	desc = "Предоставляет неограниченное передвижение в темноте."
 	charge_max = 0
 	clothes_req = NONE
 	phase_allowed = 1

@@ -11,7 +11,7 @@
 
 /obj/item/clothing/head/helmet/space/hev_suit
 	name = "hazardous environment suit helmet"
-	desc = "The Mark IV HEV suit helmet. Provides excellent protection against hazardous environments."
+	desc = "Шлем костюма Mark IV HEV. Обеспечивает превосходную защиту от опасных сред."
 	icon = 'modular_splurt/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/head/helmet.dmi'
 	icon_state = "hev"
@@ -39,7 +39,7 @@
 
 /obj/item/clothing/suit/space/hev_suit
 	name = "hazardous environment suit"
-	desc = "The Mark IV HEV suit protects the user from hazardous environments and provides ballistic protection. Has an integrated medical system powered by a cell."
+	desc = "Костюм Mark IV HEV защищает пользователя от опасных сред и обеспечивает баллистическую защиту. Имеет интегрированную медицинскую систему, работающую на клеточном уровне."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/suits/armor.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/suits/armor_digi.dmi'

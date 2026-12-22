@@ -3,7 +3,7 @@
 //goat
 /mob/living/simple_animal/hostile/retaliate/goat
 	name = "goat"
-	desc = "Not known for their pleasant disposition."
+	desc = "Не известны своим приятным нравом."
 	icon_state = "goat"
 	icon_living = "goat"
 	icon_dead = "goat_dead"
@@ -119,7 +119,7 @@
 //cow
 /mob/living/simple_animal/cow
 	name = "cow"
-	desc = "Known for their milk, just don't tip them over."
+	desc = "Известные своим молоком, только не опрокидывайте их."
 	icon_state = "cow"
 	icon_living = "cow"
 	icon_dead = "cow_dead"
@@ -205,7 +205,7 @@
 //a cow that produces a random reagent in its udder
 /mob/living/simple_animal/cow/random
 	name = "strange cow"
-	desc = "Something seems off about the milk this cow is producing."
+	desc = "Кажется, что-то не так с молоком, которое производит эта корова."
 
 /mob/living/simple_animal/cow/random/Initialize(mapload)
 	milk_reagent = get_random_reagent_id() //this has a blacklist so don't worry about romerol cows, etc
@@ -214,7 +214,7 @@
 //Wisdom cow, speaks and bestows great wisdoms
 /mob/living/simple_animal/cow/wisdom
 	name = "wisdom cow"
-	desc = "Known for its wisdom, shares it with all"
+	desc = "Известен своей мудростью, делится ею со всеми"
 	butcher_results = list(/obj/item/reagent_containers/food/snacks/meat/slab/wisdomcow = 1) //truly the best meat
 	gold_core_spawnable = FALSE
 	speak_chance = 10 //the cow is eager to share its wisdom! //but is wise enough to not lag  the server too bad
@@ -226,7 +226,7 @@
 
 /mob/living/simple_animal/chick
 	name = "\improper chick"
-	desc = "Adorable! They make such a racket though."
+	desc = "Очаровательны! Хотя они устраивают такой рэкет."
 	icon_state = "chick"
 	icon_living = "chick"
 	icon_dead = "chick_dead"
@@ -294,7 +294,7 @@
 
 /mob/living/simple_animal/chicken
 	name = "\improper chicken"
-	desc = "Hopefully the eggs are good this season."
+	desc = "Надеюсь, яйца в этом сезоне будут хорошими."
 	gender = FEMALE
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	icon_state = "chicken_brown"
@@ -395,7 +395,7 @@
 
 /mob/living/simple_animal/kiwi
 	name = "space kiwi"
-	desc = "Exposure to low gravity made them grow larger."
+	desc = "Воздействие низкой гравитации заставило их вырасти больше."
 	gender = FEMALE
 	icon_state = "kiwi"
 	icon_living = "kiwi"
@@ -481,7 +481,7 @@
 
 /mob/living/simple_animal/babyKiwi
 	name = "baby space kiwi"
-	desc = "So huggable."
+	desc = "Такой обнимающийся."
 	icon_state = "babykiwi"
 	icon_living = "babykiwi"
 	icon_dead = "babykiwi_dead"
@@ -530,7 +530,7 @@
 
 /obj/item/reagent_containers/food/snacks/egg/kiwiEgg
 	name = "kiwi egg"
-	desc = "A slightly bigger egg!"
+	desc = "Яйцо немного больше!"
 	icon_state = "kiwiegg"
 
 /obj/item/udder
@@ -560,7 +560,7 @@
 
 /mob/living/simple_animal/deer
 	name = "doe"
-	desc = "A gentle, peaceful forest animal. How did this get into space?"
+	desc = "Ласковое, мирное лесное животное. Как это попало в космос?"
 	icon_state = "deer-doe"
 	icon_living = "deer-doe"
 	icon_dead = "deer-doe-dead"

@@ -3,7 +3,7 @@
 
 /obj/item/clothing/head/beanie //Default is white, this is meant to be seen
 	name = "white beanie"
-	desc = "A stylish beanie. The perfect winter accessory for those with a keen fashion sense, and those who just can't handle a cold breeze on their heads."
+	desc = "Стильная шапочка. Идеальный зимний аксессуар для тех, кто тонко чувствует моду, а также для тех, кто просто не переносит холодный ветерок на голове."
 	icon_state = "beanie" //Default white
 
 /obj/item/clothing/head/beanie/black
@@ -70,13 +70,13 @@
 
 /obj/item/clothing/head/beanie/durathread
 	name = "durathread beanie"
-	desc = "A beanie made from durathread, its resilient fibres provide some protection to the wearer."
+	desc = "Шапка изготовлена из дюратрида, ее эластичные волокна обеспечивают некоторую защиту владельцу."
 	icon_state = "beaniedurathread"
 	armor_type = /datum/armor/durathread_headwear
 
 /obj/item/clothing/head/beanie/waldo
 	name = "red striped bobble hat"
-	desc = "If you're going on a worldwide hike, you'll need some cold protection."
+	desc = "Если вы собираетесь в поход по всему миру, вам понадобится защита от холода."
 	icon_state = "waldo_hat"
 	item_state = "waldo_hat"
 

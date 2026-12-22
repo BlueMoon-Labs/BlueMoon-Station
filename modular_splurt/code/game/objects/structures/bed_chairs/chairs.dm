@@ -1,6 +1,6 @@
 /obj/structure/chair/wood/shadow
 	name = "shadow wood chair"
-	desc = "Fashionable dark."
+	desc = "Модный темный."
 	icon = 'modular_splurt/icons/obj/chairs.dmi'
 	icon_state = "shadow_chair"
 	buildstacktype = /obj/item/stack/sheet/mineral/wood/shadow
@@ -8,7 +8,7 @@
 
 /obj/structure/chair/wood/mushroom
 	name = "mushroom chair"
-	desc = "You don't need to worry about losing your seat in case of fire!"
+	desc = "Вам не нужно беспокоиться о том, что вы потеряете свое место в случае пожара!"
 	icon = 'modular_splurt/icons/obj/chairs.dmi'
 	icon_state = "mushroom_chair"
 	resistance_flags = FIRE_PROOF

@@ -1,6 +1,6 @@
 /obj/item/stack/sheet/silk
 	name = "silk"
-	desc = "A long soft material. This one is just made out of cotton rather then any spiders or wyrms"
+	desc = "Длинный мягкий материал. Этот просто сделан из хлопка, а не из пауков или змей."
 	singular_name = "silk sheet"
 	icon_state = "sheet-silk"
 	item_state = "sheet-cloth"
@@ -30,7 +30,7 @@ GLOBAL_LIST_INIT(micro_bricks_recipes, list( \
 
 /obj/item/stack/sheet/micro_bricks
 	name = "Micro Bricks"
-	desc = "an studless version of the iconic bricks for recreation use on station with big crewmembers "
+	desc = "нешипованная версия культовых кубиков для отдыха на станции с большими членами экипажа "
 	singular_name = "Micro Brick"
 	icon = 'modular_splurt/icons/obj/stack_objects.dmi'
 	icon_state = "SmallBucket"

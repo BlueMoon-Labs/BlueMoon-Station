@@ -10,7 +10,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/prince
 	name = "Prince of Terror"
-	desc = "An enormous, terrifying spider. It looks like it is judging everything it sees. Its hide seems armored, and it bears the scars of many battles."
+	desc = "Огромный устрашающий паук. Кажется, он осуждает всё, что видит. Его панцирь выглядит бронированным и покрыт шрамами множества сражений."
 	ai_target_method = TS_DAMAGE_BRUTE
 	icon_state = "terror_allblack"
 	icon_living = "terror_allblack"

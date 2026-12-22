@@ -13,7 +13,7 @@
 
 /obj/effect/proc_holder/spell/aoe_turf/area_conversion
 	name = "Area Conversion"
-	desc = "This spell instantly converts a small area around you."
+	desc = "Это заклинание мгновенно преобразует небольшую область вокруг вас."
 
 	school = "transmutation"
 	charge_max = 50
@@ -33,7 +33,7 @@
 
 /obj/effect/proc_holder/spell/aoe_turf/conjure/floor
 	name = "Summon Cult Floor"
-	desc = "This spell constructs a cult floor."
+	desc = "Это заклинание создает культовый этаж."
 
 	school = "conjuration"
 	charge_max = 20
@@ -49,7 +49,7 @@
 
 /obj/effect/proc_holder/spell/aoe_turf/conjure/wall
 	name = "Summon Cult Wall"
-	desc = "This spell constructs a cult wall."
+	desc = "Это заклинание возводит стену культа."
 
 	school = "conjuration"
 	charge_max = 100
@@ -66,7 +66,7 @@
 
 /obj/effect/proc_holder/spell/aoe_turf/conjure/wall/reinforced
 	name = "Greater Construction"
-	desc = "This spell constructs a reinforced metal wall."
+	desc = "Это заклинание создает усиленную металлическую стену."
 
 	school = "conjuration"
 	charge_max = 300
@@ -79,7 +79,7 @@
 
 /obj/effect/proc_holder/spell/aoe_turf/conjure/soulstone
 	name = "Summon Soulstone"
-	desc = "This spell reaches into Nar'Sie's realm, summoning one of the legendary fragments across time and space."
+	desc = "Это заклинание проникает в царство Нар'Си, призывая один из легендарных фрагментов сквозь время и пространство."
 
 	school = "conjuration"
 	charge_max = 2400
@@ -102,7 +102,7 @@
 
 /obj/effect/proc_holder/spell/targeted/forcewall/cult
 	name = "Shield"
-	desc = "This spell creates a temporary forcefield to shield yourself and allies from incoming fire."
+	desc = "Это заклинание создает временное силовое поле, защищающее вас и союзников от входящего огня."
 	school = "transmutation"
 	charge_max = 400
 	clothes_req = NONE
@@ -117,7 +117,7 @@
 
 /obj/effect/proc_holder/spell/targeted/ethereal_jaunt/shift
 	name = "Phase Shift"
-	desc = "This spell allows you to pass through walls."
+	desc = "Это заклинание позволяет проходить сквозь стены."
 
 	school = "transmutation"
 	charge_max = 250
@@ -139,7 +139,7 @@
 
 /obj/effect/proc_holder/spell/targeted/projectile/magic_missile/lesser
 	name = "Lesser Magic Missile"
-	desc = "This spell fires several, slow moving, magic projectiles at nearby targets."
+	desc = "Это заклинание выпускает несколько медленно движущихся магических снарядов по ближайшим целям."
 
 	school = "evocation"
 	charge_max = 400
@@ -157,7 +157,7 @@
 
 /obj/effect/proc_holder/spell/targeted/smoke/disable
 	name = "Paralysing Smoke"
-	desc = "This spell spawns a cloud of paralysing smoke."
+	desc = "Это заклинание порождает облако парализующего дыма."
 
 	school = "conjuration"
 	charge_max = 200
@@ -176,7 +176,7 @@
 
 /obj/effect/proc_holder/spell/targeted/abyssal_gaze
 	name = "Abyssal Gaze"
-	desc = "This spell instills a deep terror in your target, temporarily chilling and blinding it."
+	desc = "Это заклинание вселяет в вашу цель глубокий ужас, временно охлаждая и ослепляя ее."
 
 	charge_max = 750
 	range = 5
@@ -223,7 +223,7 @@
 
 /obj/effect/proc_holder/spell/targeted/dominate
 	name = "Dominate"
-	desc = "This spell dominates the mind of a lesser creature to the will of Nar'Sie, allying it only to her direct followers."
+	desc = "Это заклинание подчиняет разум меньшего существа воле Нар'Си, объединяя его только с ее прямыми последователями."
 
 	charge_max = 600
 	range = 7
@@ -287,7 +287,7 @@
 
 /obj/effect/proc_holder/spell/dumbfire/juggernaut
 	name = "Gauntlet Echo"
-	desc = "Channels energy into your gauntlet - firing its essence forward in a slow moving, yet devastating, attack."
+	desc = "Направляет энергию в вашу перчатку, выпуская ее вперед в медленной, но разрушительной атаке."
 	proj_icon_state = "cultfist"
 	proj_name = "gauntlet echo"
 	proj_type = "/obj/effect/proc_holder/spell/targeted/inflict_handler/juggernaut" //IMPORTANT use only subtypes of this

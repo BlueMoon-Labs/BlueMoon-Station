@@ -173,7 +173,7 @@
 
 /obj/item/book/manual/wiki/splurt/splurt_space_law
 	name = "Local Space Law"
-	desc = "A set of Nanotrasen guidelines for keeping law and order on their space stations. This one is specific to the local space station."
+	desc = "Набор инструкций НаноТрейзен по поддержанию правопорядка на своих космических станциях. Это специфично для местной космической станции."
 	icon_state = "bookSpaceLaw"
 	author = "Nanotrasen"
 	title = "Space Law"

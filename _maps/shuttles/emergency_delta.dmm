@@ -37,23 +37,23 @@
 /area/shuttle/escape)
 "ah" = (
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/tank/internals/emergency_oxygen/double{

@@ -232,7 +232,7 @@
 
 /datum/supply_pack/medical/sprays
 	name = "Medical Sprays"
-	desc = "Содержит две банки of Styptic Spray, Silver Sulfadiazine Spray, Synthflesh Spray и Sterilizer Compound Spray."
+	desc = "Содержит по два баллончика спрея с кровоостанавливающей пудрой, сульфадиазином серебра, синтплотью и стерилизующим составом."
 	cost = 2250
 	contains = list(/obj/item/reagent_containers/medspray/styptic,
 					/obj/item/reagent_containers/medspray/styptic,

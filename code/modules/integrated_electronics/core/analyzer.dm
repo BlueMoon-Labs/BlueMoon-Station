@@ -1,6 +1,6 @@
 /obj/item/integrated_electronics/analyzer
 	name = "circuit analyzer"
-	desc = "This tool can scan an assembly and generate code necessary to recreate it in a circuit printer."
+	desc = "Этот инструмент может сканировать сборку и генерировать код, необходимый для ее воссоздания на печатном принтере."
 	icon = 'icons/obj/assemblies/electronic_tools.dmi'
 	icon_state = "analyzer"
 	flags_1 = CONDUCT_1

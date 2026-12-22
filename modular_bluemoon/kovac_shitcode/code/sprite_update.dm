@@ -31,7 +31,7 @@
 
 /obj/item/clothing/suit/armor/vest/agent
 	name = "agent armored vest"
-	desc = "A Type II armored vest that provides protection against most types of damage. This one is used by the Internal Affairs Agents."
+	desc = "Бронежилет II типа, обеспечивающий защиту от большинства типов повреждений. Его используют агенты внутренних дел."
 	icon_state = "agent"
 	item_state = "agent"
 	dog_fashion = null
@@ -42,7 +42,7 @@
 	name = "flak helmet"
 	icon_state = "m1helm"
 	item_state = "m1helm"
-	desc = "A dilapidated helmet used in ancient wars. This one is brittle and essentially useless. An ace of spades is tucked into the band around the outer shell."
+	desc = "Полуразрушенный шлем, использовавшийся в древних войнах. Этот хрупкий и по сути бесполезный. Пиковый туз заправлен в ленту вокруг внешней оболочки."
 	pocket_storage_component_path = /datum/component/storage/concrete/pockets/tiny/spacenam	//So you can stuff other things in the elastic band instead of it simply being a fluff thing.
 
 /obj/item/clothing/head/helmet/russian_green_helmet
@@ -50,7 +50,7 @@
 	icon_state = "russian_green_helmet"
 	item_state = "russian_green_helmet"
 	can_flashlight = TRUE
-	desc = "One of the newest NRI helmets, also widely spread asross space corporations security forces."
+	desc = "Один из новейших шлемов NRI, также широко распространенный в силовых структурах космических корпораций."
 	icon = 'modular_bluemoon/kovac_shitcode/icons/rus/obj_rus.dmi'
 	mob_overlay_icon = 'modular_bluemoon/kovac_shitcode/icons/rus/mob_rus.dmi'
 
@@ -58,7 +58,7 @@
 	name = "aviator helmet"
 	icon_state = "avipilotdown"
 	item_state = "avipilotdown"
-	desc = "Touch the skies and above!"
+	desc = "Прикоснитесь к небу и выше!"
 
 /obj/item/clothing/head/helmet/aviator_helmet/no_armor
 	armor_type = /datum/armor/none
@@ -68,11 +68,11 @@
 	icon_state = "blast_helmet"
 	item_state = "blast_helmet"
 	can_flashlight = TRUE
-	desc = "Generic heavy troopers helmet. Reinforced parts and plates were replaced with simpler parts."
+	desc = "Универсальный шлем тяжелого солдата. Усиленные детали и пластины были заменены более простыми деталями."
 
 /obj/item/clothing/suit/chaplain/clownpriest
 	name = "honkmother garb"
-	desc = "This outfit makes you proud of being clown mate."
+	desc = "Этот наряд заставит вас гордиться тем, что вы приятель-клоун."
 	icon_state = "clownpriest"
 	item_state = "clownpriest"
 	body_parts_covered = CHEST|GROIN|LEGS|ARMS
@@ -80,7 +80,7 @@
 
 /obj/item/clothing/suit/chaplain/shrinehand
 	name = "shrinehand garb"
-	desc = "Siddhartha Gautama - Superstar."
+	desc = "Сиддхартха Гаутама – суперзвезда."
 	icon_state = "shrinehand"
 	item_state = "shrinehand"
 	body_parts_covered = CHEST|GROIN|LEGS|ARMS
@@ -88,14 +88,14 @@
 
 /obj/item/clothing/head/clownmitre
 	name = "clown mitre"
-	desc = "A mitre, worn by Honkmother faith servants."
+	desc = "Митра, которую носят служители религии Хонкмать."
 	icon_state = "clownmitre"
 	item_state = "clownmitre"
 	flags_inv = HIDEHAIR
 
 /obj/item/clothing/mask/gas/nri
 	name = "NRI Gas Mask"
-	desc = "An additional part of 6b79 helmet, provided with wide clear visor and simple breathing systems."
+	desc = "Дополнительная часть шлема 6б79, снабженная широким прозрачным козырьком и простой системой дыхания."
 	alternate_screams = RUSSIAN_SCREAMS
 	icon_state = "nri_gas"
 	item_state = "nri_gas"
@@ -177,7 +177,7 @@
 	name = "alien stealth helmet"
 	icon_state = "vox-stealth"
 	item_state = "vox-stealth"
-	desc = "A smoothly contoured, matte-black alien helmet."
+	desc = "Матово-черный шлем пришельца с плавными контурами."
 
 	armor_type = /datum/armor/stealth
 
@@ -185,7 +185,7 @@
 	name = "alien stealth suit"
 	icon_state = "vox-stealth"
 	item_state = "vox-stealth"
-	desc = "A sleek black suit. it seems to be rather heavy."
+	desc = "Элегантный черный костюм. кажется, что он довольно тяжелый."
 
 	armor_type = /datum/armor/stealth
 
@@ -199,7 +199,7 @@
 ////
 /datum/action/item_action/vox_stealth
 	name = "Toggle Stealth"
-	desc = "Toggles stealth mode on and off."
+	desc = "Включает и выключает режим скрытности."
 	button_icon_state = "ninja_cloak"
 	icon_icon = 'icons/mob/actions/actions_minor_antag.dmi'
 ///
@@ -341,14 +341,14 @@
 	name = "alien medical helmet"
 	icon_state = "vox-medic"
 	item_state = "vox-medic"
-	desc = "An alien helmet with enormous lenseю"
+	desc = "Инопланетный шлем с огромной линзой."
 	armor_type = /datum/armor/medic
 
 /obj/item/clothing/suit/space/vox/medic
 	name = "alien medical armor"
 	icon_state = "vox-medic"
 	item_state = "vox-medic"
-	desc = "A nonhuman pressure suit."
+	desc = "Нечеловеческий скафандр."
 	slowdown = 0.5
 	var/mob/living/carbon/human/wearer
 	armor_type = /datum/armor/medic
@@ -392,7 +392,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/syndi/vox
 	name = "alien carapace helmet"
-	desc = "A dark heavy helmet, made with unknown materials."
+	desc = "Темный тяжелый шлем, сделанный из неизвестных материалов."
 	icon_state = "hardsuit0-voxcarapace"
 	item_state = "hardsuit0-voxcarapace"
 	hardsuit_type = "voxcarapace"
@@ -400,7 +400,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/syndi/vox
 	name = "alien carapace hardsuit"
-	desc = "An armoured, segmented carapace. It looks pretty run-down."
+	desc = "Бронированный сегментированный панцирь. Выглядит довольно запущенно."
 	icon_state = "hardsuit0-voxcarapace"
 	item_state = "hardsuit0-voxcarapace"
 	hardsuit_type = "voxcarapace"
@@ -447,7 +447,7 @@
 
 /obj/item/gun/energy/kinetic_accelerator/spikethrower
 	name = "spike thrower"
-	desc = "A vicious alien projectile weapon. Parts of it quiver gelatinously, as though the thing is insectile and alive."
+	desc = "Жестокое инопланетное метательное оружие. Части его студенисто дрожат, как будто это существо насекомое и живое."
 	w_class = WEIGHT_CLASS_NORMAL
 	suppressed = FALSE
 	ammo_type = list(/obj/item/ammo_casing/energy/bolt/spike)
@@ -528,7 +528,7 @@
 
 /mob/living/simple_animal/pet/cat/moro
 	name = "Moro"
-	desc = "He likes grechkya."
+	desc = "Ему нравится гречка."
 	icon_state = "moro"
 	icon_living = "moro"
 	icon_dead = "moro_dead"
@@ -543,7 +543,7 @@
 
 /mob/living/simple_animal/pet/cat/alta
 	name = "Alta"
-	desc = "A cute white cat."
+	desc = "Милый белый кот."
 	icon_state = "alta"
 	icon_living = "alta"
 	icon_dead = "alta_dead"
@@ -555,7 +555,7 @@
 
 /mob/living/simple_animal/pet/cat/space/alta
 	name = "Space Alta"
-	desc = "An ordinary Alta, except that she is wearing a special elite modsuit from a Cybersun to protect herself in space."
+	desc = "Обычная Альта, за исключением того, что она одета в специальный элитный модкостюм от Cybersun для защиты в космосе."
 	icon_state = "spacealta"
 	icon_living = "spacealta"
 	icon_dead = "spacealta_dead"
@@ -575,7 +575,7 @@
 
 /mob/living/simple_animal/pet/cat/alta/dar
 	name = "Dar Jr"
-	desc = "A little kitten with a cool little bag and a cap! He is trying really hard to bring you your order and happiness!"
+	desc = "Маленький котёнок с классной сумочкой и кепкой! Он очень старается принести вам ваш порядок и счастье!"
 	icon_state = "dar"
 	icon_living = "dar"
 	icon_dead = "dar_dead"
@@ -589,7 +589,7 @@
 	name = "Ada"
 	real_name = "Ada"
 	gender = FEMALE
-	desc = "She will bite your throat till you die."
+	desc = "Она будет кусать тебя за горло, пока ты не умрешь."
 	gold_core_spawnable = NO_SPAWN
 	unique_pet = TRUE
 	icon_state = "ada"
@@ -600,7 +600,7 @@
 
 /mob/living/simple_animal/pet/dog/juda
 	name = "Juda"
-	desc = "Adorable shark that moves its paws funny and resembles a banana."
+	desc = "Очаровательная акула, которая забавно двигает лапами и напоминает банан."
 	icon_state = "juda"
 	icon_living = "juda"
 	icon_dead = "juda_dead"
@@ -615,7 +615,7 @@
 	name = "Zlat"
 	real_name = "Zlat"
 	gender = MALE
-	desc = "A happy coyote, in a green officer's cap with the name Zlat written on the back."
+	desc = "Счастливый койот в зеленой офицерской фуражке с надписью Злат на спине."
 	gold_core_spawnable = NO_SPAWN
 	unique_pet = TRUE
 	icon_state = "zlat"
@@ -662,7 +662,7 @@
 
 /mob/living/simple_animal/pet/cat/jruttie
 	name = "Jruttie"
-	desc = "A grey magical cat, full of funnies."
+	desc = "Серый волшебный кот, полный забав."
 	icon_state = "jruttie"
 	icon_living = "jruttie"
 	icon_dead = "jruttie_dead"

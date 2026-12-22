@@ -39,7 +39,7 @@
 /area/virtual_domain/safehouse)
 "gF" = (
 /obj/machinery/abductor/pad{
-	desc = "A funky looking disc, built into the floor."
+	desc = "Причудливый диск, встроенный в пол."
 	},
 /turf/open/floor/plating/abductor,
 /area/virtual_domain)
@@ -272,7 +272,7 @@
 "Lz" = (
 /obj/structure/table/abductor,
 /obj/item/melee/baton/abductor{
-	desc = "Even aliens can see the use of a good old-fashioned beating stick.";
+	desc = "Даже инопланетяне могут увидеть использование старой доброй палки для битья.";
 	pixel_x = 6;
 	pixel_y = -5
 	},
@@ -365,7 +365,7 @@
 "Us" = (
 /obj/structure/table/abductor,
 /obj/item/abductor/mind_device{
-	desc = "Just holding this makes your head ache.";
+	desc = "Просто держи это, и у тебя болит голова.";
 	pixel_x = 3
 	},
 /turf/open/floor/plating/abductor,

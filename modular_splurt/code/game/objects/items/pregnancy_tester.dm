@@ -1,6 +1,6 @@
 /obj/item/pregnancytest
 	name = "pregnancy test"
-	desc = "A one time use small device, used to determine whether someone is pregnant or not."
+	desc = "Небольшое одноразовое устройство, используемое для определения того, беременен человек или нет."
 	icon = 'modular_splurt/icons/obj/pregnancytest.dmi'
 	throwforce= 0
 	icon_state = "ptest"

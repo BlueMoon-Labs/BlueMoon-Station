@@ -12,7 +12,7 @@
 
 /obj/item/grenade/iedcasing/pipebomb
 	name = "improvised explosive"
-	desc = "An improvised explosive device."
+	desc = "Самодельное взрывное устройство."
 	base_icon_state = "pipebomb"
 	icon_state = "slicedapart"
 	shrapnel_type = /obj/item/projectile/bullet/shrapnel/ied
@@ -179,7 +179,7 @@
 
 /obj/item/sliced_pipe
 	name = "halved pipe"
-	desc = "Two half-size pipes made from one."
+	desc = "Две половинные трубы, сделанные из одной."
 	w_class = WEIGHT_CLASS_SMALL
 	icon = 'icons/obj/grenade.dmi'
 	icon_state = "slicedapart"

@@ -1,6 +1,6 @@
 /obj/item/soapstone
 	name = "soapstone"
-	desc = "Leave informative messages for the crew, including the crew of future shifts!\nEven if out of uses, it can still be used to remove messages.\n(Not suitable for engraving on shuttles, off station or on cats. Side effects may include prompt beatings, psychotic clown incursions, and/or orbital bombardment.)"
+	desc = "Оставляйте информативные сообщения для экипажа, включая экипаж будущих смен!\nДаже если он не используется, его все равно можно использовать для удаления сообщений.\n(Не подходит для гравировки на шаттлах, за пределами станции или на кошках. Побочные эффекты могут включать быстрые избиения, вторжения психотических клоунов и/или орбитальную бомбардировку.)"
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "soapstone"
 	throw_speed = 3
@@ -109,7 +109,7 @@
 
 /obj/structure/chisel_message
 	name = "engraved message"
-	desc = "A message from a past traveler."
+	desc = "Сообщение от прошлого путешественника."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "soapstone_message"
 	layer = LATTICE_LAYER

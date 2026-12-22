@@ -62,7 +62,7 @@
 ///We can empty beakers in here and everything
 /obj/machinery/plumbing/input
 	name = "input gate"
-	desc = "Can be manually filled with reagents from containers."
+	desc = "Возможна заправка реагентами вручную из контейнеров."
 	icon_state = "pipe_input"
 	reagent_flags = TRANSPARENT | REFILLABLE
 	rcd_cost = 5
@@ -75,7 +75,7 @@
 ///We can fill beakers in here and everything. we dont inheret from input because it has nothing that we need
 /obj/machinery/plumbing/output
 	name = "output gate"
-	desc = "A manual output for plumbing systems, for taking reagents directly into containers."
+	desc = "Ручной вывод для водопроводных систем, для забора реагентов непосредственно в емкости."
 	icon_state = "pipe_output"
 	reagent_flags = TRANSPARENT | DRAINABLE
 	rcd_cost = 5
@@ -87,7 +87,7 @@
 
 /obj/machinery/plumbing/tank
 	name = "chemical tank"
-	desc = "A massive chemical holding tank."
+	desc = "Огромный резервуар для хранения химикатов."
 	icon_state = "tank"
 	buffer = 400
 	rcd_cost = 25

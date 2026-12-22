@@ -5,7 +5,7 @@
  */
 /datum/action/cooldown/spell/shapeshift/bat
 	name = "Bat Form"
-	desc = "Take on the shape of a space bat."
+	desc = "Примите форму космической летучей мыши."
 	invocation = "SQUEAAAAK!"
 	invocation_type = INVOCATION_SHOUT
 	spell_requirements = NONE

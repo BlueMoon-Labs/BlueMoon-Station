@@ -1,7 +1,7 @@
 // Base chasm, defaults to oblivion but can be overridden
 /turf/open/chasm
 	name = "chasm"
-	desc = "Watch your step."
+	desc = "Следи за своим шагом."
 	baseturfs = /turf/open/chasm
 	smooth = SMOOTH_TRUE | SMOOTH_BORDER | SMOOTH_MORE
 	icon = 'icons/turf/floors/Chasms.dmi'
@@ -117,7 +117,7 @@
 
 /turf/open/chasm/magic
 	name = "tear in the fabric of reality"
-	desc = "Where does it lead?"
+	desc = "Куда это ведет?"
 	icon = 'icons/turf/floors/magic_chasm.dmi'
 	baseturfs = /turf/open/chasm/magic
 	light_range = 1.9

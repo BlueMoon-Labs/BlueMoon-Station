@@ -7,7 +7,7 @@ GLOBAL_VAR_INIT(singularity_counter, 0)
 ////////////////////////////////////////
 /obj/machinery/power/singularity_beacon
 	name = "ominous beacon"
-	desc = "This looks suspicious..."
+	desc = "Это выглядит подозрительно..."
 	icon = 'icons/obj/singularity.dmi'
 	icon_state = "beacon0"
 
@@ -133,7 +133,7 @@ GLOBAL_VAR_INIT(singularity_counter, 0)
 	icon_state = "beacon"
 	lefthand_file = 'icons/mob/inhands/misc/devices_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/misc/devices_righthand.dmi'
-	desc = "A label on it reads: <i>Warning: Activating this device will send a special beacon to your location</i>."
+	desc = "Наклейка на нем гласит: <i>Внимание: при активации этого устройства в ваше местоположение будет отправлен специальный маяк</i>."
 	w_class = WEIGHT_CLASS_SMALL
 	var/droptype = /obj/machinery/power/singularity_beacon/syndicate
 
@@ -147,15 +147,15 @@ GLOBAL_VAR_INIT(singularity_counter, 0)
 	return
 
 /obj/item/sbeacondrop/bomb
-	desc = "A label on it reads: <i>Warning: Activating this device will send a high-ordinance explosive to your location</i>."
+	desc = "Наклейка на нем гласит: <i>Внимание: активация этого устройства приведет к отправке взрывчатки высокой мощи в ваше местоположение</i>."
 	droptype = /obj/machinery/syndicatebomb
 
 /obj/item/sbeacondrop/powersink
-	desc = "A label on it reads: <i>Warning: Activating this device will send a power draining device to your location</i>."
+	desc = "Наклейка на нем гласит: <i>Внимание: при активации этого устройства в ваше местоположение будет отправлено устройство, потребляющее электроэнергию</i>."
 	droptype = /obj/item/powersink
 
 /obj/item/sbeacondrop/clownbomb
-	desc = "A label on it reads: <i>Warning: Activating this device will send a silly explosive to your location</i>."
+	desc = "Наклейка на нем гласит: <i>Внимание: активация этого устройства приведет к отправке дурацкой взрывчатки в ваше местоположение</i>."
 	droptype = /obj/machinery/syndicatebomb/badmin/clown
 
 #undef METEOR_DISASTER_MODIFIER

@@ -5,7 +5,7 @@
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "orebox"
 	name = "ore box"
-	desc = "A heavy wooden box, which can be filled with a lot of ores."
+	desc = "Тяжелый деревянный ящик, который можно наполнить большим количеством руд."
 	density = TRUE
 	pressure_resistance = 5*ONE_ATMOSPHERE
 

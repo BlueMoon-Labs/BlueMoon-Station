@@ -1,19 +1,19 @@
 /obj/item/clothing/mask/durak
 	name = "Fools Village Clown Mask"
-	desc = "For the Samogon!"
+	desc = "За Самогон!"
 	icon_state = "durak"
 	item_state = "durak"
 
 /obj/item/clothing/mask/kindle
 	name = "Kindred`s mask"
-	desc = "Wooden mask with strange blue glow"
+	desc = "Деревянная маска со странным голубым свечением"
 	icon = 'modular_bluemoon/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/masks.dmi'
 	icon_state = "kindle"
 
 /obj/item/clothing/mask/balaclava/breath/hijab
 	name = "Polychromic Hijab"
-	desc = "Inshallah"
+	desc = "Иншаллах"
 	icon_state = "hijab_he"
 	item_state = "hijab"
 	icon = 'modular_bluemoon/icons/obj/clothing/masks.dmi'
@@ -32,7 +32,7 @@
 
 /obj/item/clothing/mask/muzzle/mouthring
 	name = "Mouth ring"
-	desc = "Provides oral plessure without partner`s consent."
+	desc = "Обеспечивает оральное удовольствие без согласия партнера."
 	icon = 'modular_bluemoon/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/masks.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/mask_muzzled.dmi'
@@ -46,14 +46,14 @@
 */
 /obj/item/clothing/mask/transparent_mask
 	name = "transparent mask"
-	desc = "A transparent mask, made for concubines and belly dancers!"
+	desc = "Прозрачная маска для наложниц и танцовщиц!"
 	icon = 'modular_bluemoon/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/mask.dmi'
 	icon_state = "transparent_mask"
 
 /obj/item/clothing/mask/carnival
 	name = "carnival mask"
-	desc = "For special occasions!"
+	desc = "Для особых случаев!"
 	icon = 'modular_bluemoon/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/mask.dmi'
 	icon_state = "carnival"
@@ -62,7 +62,7 @@
 
 /obj/item/clothing/mask/muzzle/rag_gag
 	name = "rag gag"
-	desc = "To stop that awful noise, but dirty."
+	desc = "Чтобы остановить этот ужасный шум, но грязный."
 	icon = 'modular_bluemoon/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/mask.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/mask.dmi'

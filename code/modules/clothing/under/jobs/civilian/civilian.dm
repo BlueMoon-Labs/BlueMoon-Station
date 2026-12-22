@@ -1,12 +1,12 @@
 /obj/item/clothing/under/rank/civilian/bartender
-	desc = "It looks like it could use some more flair."
+	desc = "Похоже, ему не помешало бы больше чутья."
 	name = "bartender's uniform"
 	icon_state = "barman"
 	item_state = "bar_suit"
 	alt_covers_chest = TRUE
 
 /obj/item/clothing/under/rank/civilian/bartender/purple
-	desc = "It looks like it has lots of flair!"
+	desc = "Похоже, у него много таланта!"
 	name = "purple bartender's uniform"
 	icon_state = "purplebartender"
 	item_state = "purplebartender"
@@ -16,7 +16,7 @@
 
 /obj/item/clothing/under/rank/civilian/bartender/skirt
 	name = "bartender's skirt"
-	desc = "It looks like it could use some more flair."
+	desc = "Похоже, ему не помешало бы больше чутья."
 	icon_state = "barman_skirt"
 	item_state = "bar_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -27,48 +27,48 @@
 
 /obj/item/clothing/under/rank/civilian/util
 	name = "utility uniform"
-	desc = "A utility uniform worn by various crew."
+	desc = "Рабочая униформа, которую носят различные члены экипажа."
 	icon_state = "utilgen"
 	item_state = "utilgen"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/rank/civilian/util/greyshirt
 	name = "grey uniform"
-	desc = "A bland, grey uniform."
+	desc = "Простая серая униформа."
 	icon_state = "greyshirt"
 	item_state = "greyshirt"
 
 /obj/item/clothing/under/rank/civilian/victorian_redsleeves
 	name = "black vest red victorian suit"
-	desc = "A stark red victorian suit with a black vest."
+	desc = "Ярко-красный викторианский костюм с черным жилетом."
 	icon_state = "victorianblred"
 	item_state = "victorianblred"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/rank/civilian/victorian_redvest
 	name = "red-vested victorian suit"
-	desc = "A victorian suit with a red vest."
+	desc = "Викторианский костюм с красным жилетом."
 	icon_state = "victorianredvest"
 	item_state = "victorianredvest"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/rank/civilian/victorian_vest
 	name = "black victorian suit"
-	desc = "A simple black victorian suit."
+	desc = "Простой черный костюм в викторианском стиле."
 	icon_state = "victorianvest"
 	item_state = "victorianvest"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/rank/civilian/victorian_purple
 	name = "purple victorian suit"
-	desc = "A victorian suit in regal purple."
+	desc = "Викторианский костюм королевского фиолетового цвета."
 	icon_state = "victorianlightfire"
 	item_state = "victorianlightfire"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/rank/civilian/victorianreddress
 	name = "red victorian dress"
-	desc = "A flashy red victorian dress."
+	desc = "Яркое красное платье в викторианском стиле."
 	icon_state = "victorianreddress"
 	item_state = "victorianreddress"
 	can_adjust = FALSE
@@ -77,7 +77,7 @@
 
 /obj/item/clothing/under/rank/civilian/victorianblackdress
 	name = "black victorian dress"
-	desc = "A victorian dress in somber black."
+	desc = "Викторианское платье мрачного черного цвета."
 	icon_state = "victorianblackdress"
 	item_state = "victorianblackdress"
 	can_adjust = FALSE
@@ -86,13 +86,13 @@
 
 /obj/item/clothing/under/rank/civilian/dutch
 	name = "dutch suit"
-	desc = "A dapper dutch suit."
+	desc = "Элегантный голландский костюм."
 	icon_state = "dutch"
 	item_state = "dutch"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/rank/civilian/chaplain
-	desc = "It's a black jumpsuit, often worn by religious folk."
+	desc = "Это черный комбинезон, который часто носят религиозные люди."
 	name = "chaplain's jumpsuit"
 	icon_state = "chaplain"
 	item_state = "bl_suit"
@@ -100,7 +100,7 @@
 
 /obj/item/clothing/under/rank/civilian/chaplain/skirt
 	name = "chaplain's jumpskirt"
-	desc = "It's a black jumpskirt, often worn by religious folk."
+	desc = "Это черная юбка-комбинезон, которую часто носят религиозные люди."
 	icon_state = "chaplain_skirt"
 	item_state = "bl_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -111,13 +111,13 @@
 
 /obj/item/clothing/under/rank/civilian/chef
 	name = "cook's suit"
-	desc = "A suit which is given only to the most <b>hardcore</b> cooks in space."
+	desc = "Костюм, который выдают только самым <b>суровым</b> поварам в космосе."
 	icon_state = "chef"
 	alt_covers_chest = TRUE
 
 /obj/item/clothing/under/rank/civilian/chef/skirt
 	name = "cook's skirt"
-	desc = "A skirt which is given only to the most <b>hardcore</b> cooks in space."
+	desc = "Юбка, которую выдают только самым <b>суровым</b> поварам в космосе."
 	icon_state = "chef_skirt"
 	body_parts_covered = CHEST|GROIN|ARMS
 	can_adjust = FALSE
@@ -126,7 +126,7 @@
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/rank/civilian/head_of_personnel
-	desc = "It's a jumpsuit worn by someone who works in the position of \"Head of Personnel\"."
+	desc = "Комбинезон главы персонала."
 	name = "head of personnel's jumpsuit"
 	icon_state = "hop"
 	item_state = "b_suit"
@@ -134,13 +134,13 @@
 
 /obj/item/clothing/under/rank/civilian/head_of_personnel/whimsy
 	name = "casual head of personnel's jumpsuit"
-	desc = "It's a jumpsuit worn by someone who works in the position of \"Head of Personnel\", this one seems to be a bit more casual."
+	desc = "Комбинезон главы персонала. Выглядит более повседневным."
 	icon_state = "hop_casual"
 	item_state = "hop_casual"
 
 /obj/item/clothing/under/rank/civilian/head_of_personnel/skirt
 	name = "head of personnel's jumpskirt"
-	desc = "It's a jumpskirt worn by someone who works in the position of \"Head of Personnel\"."
+	desc = "Юбка-комбинезон главы персонала."
 	icon_state = "hop_skirt"
 	item_state = "b_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -151,14 +151,14 @@
 
 /obj/item/clothing/under/rank/civilian/head_of_personnel/suit
 	name = "head of personnel's suit"
-	desc = "A teal suit and yellow necktie. An authoritative yet tacky ensemble."
+	desc = "Бирюзовый костюм и желтый галстук. Авторитетный, но безвкусный ансамбль."
 	icon_state = "teal_suit"
 	item_state = "g_suit"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/rank/civilian/head_of_personnel/suit/skirt
 	name = "teal suitskirt"
-	desc = "A teal suitskirt and yellow necktie. An authoritative yet tacky ensemble."
+	desc = "Бирюзовая костюмная юбка и желтый галстук. Авторитетный, но безвкусный ансамбль."
 	icon_state = "teal_suit_skirt"
 	item_state = "g_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -168,7 +168,7 @@
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/rank/civilian/hydroponics
-	desc = "It's a jumpsuit designed to protect against minor plant-related hazards."
+	desc = "Это комбинезон, предназначенный для защиты от незначительных опасностей, связанных с растениями."
 	name = "botanist's jumpsuit"
 	icon_state = "hydroponics"
 	item_state = "g_suit"
@@ -176,7 +176,7 @@
 
 /obj/item/clothing/under/rank/civilian/hydroponics/skirt
 	name = "botanist's jumpskirt"
-	desc = "It's a jumpskirt designed to protect against minor plant-related hazards."
+	desc = "Это юбка-комбинезон, предназначенная для защиты от незначительных опасностей, связанных с растениями."
 	icon_state = "hydroponics_skirt"
 	item_state = "g_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -186,14 +186,14 @@
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/rank/civilian/janitor
-	desc = "It's the official uniform of the station's janitor. It has minor protection from biohazards."
+	desc = "Это официальная форма дворника станции. Имеет незначительную защиту от биологических опасностей."
 	name = "janitor's jumpsuit"
 	icon_state = "janitor"
 	armor_type = /datum/armor/bio10_wound5
 
 /obj/item/clothing/under/rank/civilian/janitor/skirt
 	name = "janitor's jumpskirt"
-	desc = "It's the official skirt of the station's janitor. It has minor protection from biohazards."
+	desc = "Это официальная юбка смотрителя станции. Имеет незначительную защиту от биологических опасностей."
 	icon_state = "janitor_skirt"
 	body_parts_covered = CHEST|GROIN|ARMS
 	can_adjust = FALSE
@@ -203,7 +203,7 @@
 
 /obj/item/clothing/under/rank/civilian/janitor/maid
 	name = "maid uniform"
-	desc = "A simple maid uniform for housekeeping."
+	desc = "Простая униформа горничной для ведения домашнего хозяйства."
 	icon_state = "janimaid"
 	item_state = "janimaid"
 	body_parts_covered = CHEST|GROIN
@@ -226,7 +226,7 @@
 	AddElement(/datum/element/polychromic, poly_colors, 2)
 
 /obj/item/clothing/under/rank/civilian/lawyer
-	desc = "Slick threads."
+	desc = "Гладкие нитки."
 	name = "Lawyer suit"
 	can_adjust = FALSE
 
@@ -237,7 +237,7 @@
 
 /obj/item/clothing/under/rank/civilian/lawyer/black/alt
 	name = "lawyer black suit"
-	desc = "A professional black suit. Nanotrasen Investigation Bureau approved!"
+	desc = "Профессиональный черный костюм. НаноТрейзен Бюро Расследований одобрило!"
 	icon_state = "blacksuit"
 	item_state = "bar_suit"
 	can_adjust = TRUE
@@ -253,13 +253,13 @@
 
 /obj/item/clothing/under/rank/civilian/lawyer/really_black
 	name = "executive suit"
-	desc = "A formal black suit and red tie, intended for the station's finest."
+	desc = "Формальный черный костюм и красный галстук, предназначенный для лучших представителей радиостанции."
 	icon_state = "really_black_suit"
 	item_state = "bl_suit"
 
 /obj/item/clothing/under/rank/civilian/lawyer/really_black/skirt
 	name = "executive suitskirt"
-	desc = "A formal black suitskirt and red tie, intended for the station's finest."
+	desc = "Формальная черная костюмная юбка и красный галстук, предназначенные для лучших на радиостанции."
 	icon_state = "really_black_suit_skirt"
 	item_state = "bl_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -317,7 +317,7 @@
 
 /obj/item/clothing/under/rank/civilian/lawyer/bluesuit
 	name = "blue suit"
-	desc = "A classy suit and tie."
+	desc = "Классный костюм и галстук."
 	icon_state = "bluesuit"
 	item_state = "b_suit"
 	can_adjust = TRUE
@@ -325,7 +325,7 @@
 
 /obj/item/clothing/under/rank/civilian/lawyer/bluesuit/skirt
 	name = "blue suitskirt"
-	desc = "A classy suitskirt and tie."
+	desc = "Классная костюмная юбка и галстук."
 	icon_state = "bluesuit_skirt"
 	item_state = "b_suit"
 	body_parts_covered = CHEST|GROIN|ARMS

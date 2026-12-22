@@ -3,7 +3,7 @@
 	name = "red space helmet"
 	icon_state = "syndicate"
 	item_state = "syndicate"
-	desc = "Has a tag on it: Totally not property of an enemy corporation, honest!"
+	desc = "Имеет бирку: «Совершенно не собственность вражеской корпорации, честное слово!»"
 	armor_type = /datum/armor/spacesuit_syndicate
 
 /obj/item/clothing/suit/space/syndicate
@@ -11,7 +11,7 @@
 	icon_state = "syndicate"
 	item_state = "space_suit_syndicate"
 	tail_state = "deathsquad"
-	desc = "Has a tag on it: Totally not property of an enemy corporation, honest!"
+	desc = "Имеет бирку: «Совершенно не собственность вражеской корпорации, честное слово!»"
 	w_class = WEIGHT_CLASS_NORMAL
 	allowed = list(/obj/item/gun, /obj/item/ammo_box, /obj/item/ammo_casing, /obj/item/melee/baton, /obj/item/melee/transforming/energy/sword/saber, /obj/item/restraints/handcuffs, /obj/item/tank/internals)
 	armor_type = /datum/armor/spacesuit_syndicate
@@ -95,14 +95,14 @@
 //Black-red syndicate contract varient
 /obj/item/clothing/head/helmet/space/syndicate/contract
 	name = "contractor helmet"
-	desc = "A specialised black and gold helmet that's more compact than its standard Syndicate counterpart. Can be ultra-compressed into even the tightest of spaces."
+	desc = "Специализированный черно-золотой шлем, более компактный, чем его стандартный аналог Syndicate. Может быть сверхкомпрессирован даже в самом ограниченном пространстве."
 	w_class = WEIGHT_CLASS_SMALL
 	icon_state = "syndicate-contract-helm"
 	item_state = "syndicate-contract-helm"
 
 /obj/item/clothing/suit/space/syndicate/contract
 	name = "contractor space suit"
-	desc = "A specialised black and gold space suit that's quicker, and more compact than its standard Syndicate counterpart. Can be ultra-compressed into even the tightest of spaces."
+	desc = "Специализированный черно-золотой скафандр, более быстрый и компактный, чем его стандартный аналог Syndicate. Может быть сверхкомпрессирован даже в самом ограниченном пространстве."
 	slowdown = 0.55
 	w_class = WEIGHT_CLASS_SMALL
 	icon_state = "syndicate-contract"

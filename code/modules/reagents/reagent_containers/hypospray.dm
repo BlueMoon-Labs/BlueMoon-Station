@@ -263,7 +263,7 @@
 
 /obj/item/reagent_containers/hypospray/medipen/tuberculosiscure
 	name = "BVAK autoinjector"
-	desc = "Автоинъектор \"Bio Virus Antidote Kit\". Имеет две системы: для вас и для кого-то ещё. Применять при инфекционном заражении."
+	desc = "Автоинъектор с противовирусным антидотом. Подходит для введения себе или другому человеку. Применять при инфекционном заражении."
 	icon_state = "tbpen"
 	item_state = "tbpen"
 	volume = 60
@@ -403,7 +403,7 @@
 
 /obj/item/hypospray/mkii/CMO/combat
 	name = "combat hypospray mk.II"
-	desc = "Готовый к бою deluxe-гипоспрей, делающий укол почти мгновенно. Может быть тактически перезаряжен другой ампулой в руках."
+	desc = "Готовый к бою усовершенствованный гипоспрей, делающий укол почти мгновенно. Можно тактически перезарядить другой ампулой в руках."
 	icon_state = "combat2"
 	start_vial = /obj/item/reagent_containers/glass/bottle/vial/large/combat
 	inject_wait = COMBAT_WAIT_INJECT

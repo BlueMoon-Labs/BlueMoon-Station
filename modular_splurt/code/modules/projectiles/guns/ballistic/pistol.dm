@@ -10,7 +10,7 @@
 
 /obj/item/gun/ballistic/automatic/pistol/enforcer
 	name = "\improper Mk. 58 Enforcer (.45)"
-	desc = "A polymer frame pistol made by Nanotreason. Won't show up on Space port X-rays and cost more then you make in a month."
+	desc = "Пистолет с полимерной рамкой производства Nanotreason. Не появится на рентгеновских снимках космического порта и будет стоить больше, чем вы зарабатываете за месяц."
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	icon_state = "enforcer_black"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -38,7 +38,7 @@
 
 /obj/item/gun/ballistic/automatic/pistol/enforcerred
 	name = "\improper Blueshield Mk. 58 Enforcer (.45)"
-	desc = "A polymer frame pistol made by Nanotreason. Won't show up on Space port X-rays and cost more then you make in a month. Respect mah Authorita!"
+	desc = "Пистолет с полимерной рамкой производства Nanotreason. Не виден на рентгеновских снимках космопорта и стоит больше, чем вы зарабатываете за месяц. Уважай мой авторитет!"
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	icon_state = "enforcer_blue"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -67,7 +67,7 @@
 
 /obj/item/gun/ballistic/automatic/pistol/enforcergold
 	name = "\improper Gold Mk. 58 Enforcer (.45)"
-	desc = "A titianium gold plated Enforcer. A vulger display of power. A show of force in a public execution."
+	desc = "Enforcer с титановым позолоченным покрытием. Вульгарная демонстрация силы. Демонстрация силы при публичной казни."
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	icon_state = "enforcer_gold"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -82,7 +82,7 @@
 
 /obj/item/gun/ballistic/automatic/pistol/m9mmpistol
 	name = "\improper Cheap 9mm Handgun"
-	desc = "An extremly cheap 9mm handgun produced by M&A Firearms."
+	desc = "Чрезвычайно дешевый 9-мм пистолет производства M&A Firearms."
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	icon_state = "ninemil"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -105,7 +105,7 @@
 
 /obj/item/gun/ballistic/automatic/pistol/m22pistol
 	name = "\improper Cheap .22 Handgun"
-	desc = "An extremly cheap .22 handgun produced by a Martain weapons maker. Great for mouse hunting, not much else."
+	desc = "Чрезвычайно дешевый пистолет калибра .22, произведенный производителем оружия Martain. Отлично подходит для охоты на мышей, не более того."
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	icon_state = "silenced22"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -122,7 +122,7 @@
 
 /obj/item/gun/ballistic/automatic/pistol/deagle2
 	name = "\improper Desert Eagle (.357)"
-	desc = "A robust .357 Magnum handgun."
+	desc = "Прочный пистолет калибра .357 Magnum."
 	icon_state = "deagle"
 	force = 14
 	mag_type = /obj/item/ammo_box/magazine/m357
@@ -162,7 +162,7 @@
 	item_state = "assembly"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
-	desc = "generic gun part is generic."
+	desc = "Общая часть пистолета является общей."
 	force = 3
 	w_class = WEIGHT_CLASS_NORMAL
 	throwforce = 5
@@ -174,27 +174,27 @@
 
 /obj/item/gunpart/pistol22frame
 	name = ".22 pistol frame"
-	desc = "a .22 pistol frame"
+	desc = "корпус пистолета .22"
 	icon_state = "silenced22frame"
 
 /obj/item/gunpart/pistol22barrel
 	name = ".22 pistol barrel"
-	desc = "a .22 pistol barrel"
+	desc = "ствол пистолета .22"
 	icon_state = "silenced22barrel"
 
 /obj/item/gunpart/pistol22bolt
 	name = ".22 pistol bolt"
-	desc = "a .22 pistol bolt"
+	desc = "пистолетный болт .22"
 	icon_state = "silenced22bolt"
 
 /obj/item/gunpart/pistol9frame
 	name = "9mm pistol frame"
-	desc = "a 9mm pistol frame"
+	desc = "пистолетная рамка калибра 9 мм."
 	icon_state = "ninemilframe"
 
 /obj/item/gunpart/pistol9slide
 	name = "9mm pistol slide"
-	desc = "a 9mm pistol slide and barrel"
+	desc = "пистолетный затвор и ствол калибра 9 мм."
 	icon_state = "ninemilslide"
 
 /datum/crafting_recipe/pistol22assemble

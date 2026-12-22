@@ -1,6 +1,6 @@
 /obj/item/papercutter
 	name = "paper cutter"
-	desc = "Standard office equipment. Precisely cuts paper using a large blade."
+	desc = "Стандартная оргтехника. Точно режет бумагу с помощью большого лезвия."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "papercutter"
 	force = 5
@@ -108,7 +108,7 @@
 
 /obj/item/paper/paperslip
 	name = "paper slip"
-	desc = "A little slip of paper left over after a larger piece was cut. Whoa."
+	desc = "Небольшой клочок бумаги остался после того, как был отрезан большой кусок. Ого."
 	icon_state = "paperslip"
 	icon = 'icons/obj/bureaucracy.dmi'
 	resistance_flags = FLAMMABLE
@@ -128,7 +128,7 @@
 
 /obj/item/hatchet/cutterblade
 	name = "paper cutter"
-	desc = "The blade of a paper cutter. Most likely removed for polishing or sharpening."
+	desc = "Лезвие ножа для бумаги. Скорее всего снимали для полировки или заточки."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "cutterblade"
 	item_state = "knife"

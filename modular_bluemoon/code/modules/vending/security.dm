@@ -1,6 +1,6 @@
 /obj/machinery/vending/security
 	name = "\improper SecTech"
-	desc = "A security equipment vendor."
+	desc = "Поставщик охранного оборудования."
 	product_slogans = "Разбейте коммунистические черепа!;Побейте несколько голов!;Не забывайте - вред есть благо!;Ваше оружие здесь.;Наручники!;Стоять, подонок!;Не бейте меня!;Бейте их, Большой Брат.;Почему бы не съесть пончик?"
 	icon_state = "sec"
 	icon_deny = "sec-deny"

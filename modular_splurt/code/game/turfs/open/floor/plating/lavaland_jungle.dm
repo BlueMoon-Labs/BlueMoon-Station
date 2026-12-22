@@ -1,6 +1,6 @@
 /turf/open/floor/plating/smooth
 	name = "grass patch"
-	desc = "You can't tell if this is real grass or just cheap plastic imitation."
+	desc = "Вы не можете сказать, настоящая ли это трава или просто дешевая пластиковая имитация."
 	icon = 'modular_splurt/icons/turf/smooth/_smooth.dmi'
 	icon_state = "grass"
 	base_icon_state = "grass"
@@ -30,7 +30,7 @@
 
 /turf/open/floor/plating/smooth/grass
 	name = "grass patch"
-	desc = "Lush jungle grass."
+	desc = "Пышная трава джунглей."
 	icon_state = "grass"
 	base_icon_state = "grass"
 	footstep = FOOTSTEP_GRASS
@@ -44,7 +44,7 @@
 
 /turf/open/floor/plating/smooth/dirt
 	name = "dirt"
-	desc = "Upon closer examination, it's still dirt."
+	desc = "При ближайшем рассмотрении это все равно грязь."
 	icon_state = "dirt"
 	base_icon_state = "dirt"
 	footstep = FOOTSTEP_SAND

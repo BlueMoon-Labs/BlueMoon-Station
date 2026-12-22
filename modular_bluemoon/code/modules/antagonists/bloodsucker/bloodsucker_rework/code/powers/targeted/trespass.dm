@@ -1,6 +1,6 @@
 /datum/action/cooldown/bloodsucker/targeted/trespass
 	name = "Trespass"
-	desc = "Become mist and advance two tiles in one direction. Useful for skipping past doors and barricades."
+	desc = "Станьте туманом и продвиньте две плитки в одном направлении. Полезно для пропуска мимо дверей и баррикад."
 	button_icon_state = "power_tres"
 	power_explanation = "Trespass:\n\
 		Click anywhere from 1-2 tiles away from you to teleport.\n\

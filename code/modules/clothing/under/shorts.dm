@@ -1,6 +1,6 @@
 /obj/item/clothing/under/shorts
 	name = "athletic shorts"
-	desc = "95% Polyester, 5% Spandex!"
+	desc = "95% полиэстер, 5% спандекс!"
 	gender = PLURAL
 	body_parts_covered = GROIN
 	fitted = NO_FEMALE_UNIFORM
@@ -33,7 +33,7 @@
 
 /obj/item/clothing/under/shorts/polychromic
 	name = "polychromic athletic shorts"
-	desc = "95% Polychrome, 5% Spandex!"
+	desc = "95% Полихром, 5% Спандекс!"
 	icon_state = "polyshortpants"
 	item_state = "rainbow"
 	mutantrace_variation = STYLE_DIGITIGRADE
@@ -45,14 +45,14 @@
 
 /obj/item/clothing/under/shorts/polychromic/polyworkout
 	name = "polychromatic workout shorts"
-	desc = "Unnaturally scanty and provocative for anyone with a posterior larger than your average malnourished station secretary."
+	desc = "Неестественно скудный и вызывающий вид для любого, у кого зад больше, чем у среднестатистического истощенного секретаря станции."
 	icon_state = "workout"
 	item_state = "rainbow"
 	poly_colors = list("#323232", "#FFFFFF")
 
 /obj/item/clothing/under/shorts/polychromic/pantsu
 	name = "polychromic panties"
-	desc = "Topless striped panties. Now with 120% more polychrome!"
+	desc = "Полосатые трусики топлесс. Теперь на 120 % больше полихромности!"
 	icon_state = "polypantsu"
 	item_state = "rainbow"
 	body_parts_covered = GROIN

@@ -1,7 +1,7 @@
 // Soybeans
 /obj/item/seeds/soya
 	name = "pack of soybean seeds"
-	desc = "These seeds grow into soybean plants."
+	desc = "Из этих семян вырастают растения сои."
 	icon_state = "seed-soybean"
 	species = "soybean"
 	plantname = "Soybean Plants"
@@ -20,7 +20,7 @@
 /obj/item/reagent_containers/food/snacks/grown/soybeans
 	seed = /obj/item/seeds/soya
 	name = "soybeans"
-	desc = "It's pretty bland, but oh the possibilities..."
+	desc = "Это довольно банально, но ох, какие возможности..."
 	gender = PLURAL
 	icon_state = "soybeans"
 	filling_color = "#F0E68C"
@@ -33,7 +33,7 @@
 // Koibean
 /obj/item/seeds/soya/koi
 	name = "pack of koibean seeds"
-	desc = "These seeds grow into koibean plants."
+	desc = "Из этих семян вырастают растения коибе."
 	icon_state = "seed-koibean"
 	species = "koibean"
 	plantname = "Koibean Plants"
@@ -46,7 +46,7 @@
 /obj/item/reagent_containers/food/snacks/grown/koibeans
 	seed = /obj/item/seeds/soya/koi
 	name = "koibean"
-	desc = "Something about these seems fishy."
+	desc = "Что-то в этом кажется подозрительным."
 	icon_state = "koibeans"
 	filling_color = "#F0E68C"
 	bitesize_mod = 2

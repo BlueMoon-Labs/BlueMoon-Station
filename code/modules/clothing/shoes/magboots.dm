@@ -1,5 +1,5 @@
 /obj/item/clothing/shoes/magboots
-	desc = "Magnetic boots, often used during extravehicular activity to ensure the user remains safely attached to the vehicle."
+	desc = "Магнитные ботинки, часто используемые во время выхода в открытый космос, чтобы гарантировать, что пользователь остается надежно прикрепленным к транспортному средству."
 	name = "magboots"
 	icon_state = "magboots0"
 	var/magboot_state = "magboots"
@@ -51,7 +51,7 @@
 
 
 /obj/item/clothing/shoes/magboots/advance
-	desc = "Advanced magnetic boots that have a lighter magnetic pull, placing less burden on the wearer."
+	desc = "Усовершенствованные магнитные ботинки с меньшим магнитным притяжением, что снижает нагрузку на пользователя."
 	name = "advanced magboots"
 	icon_state = "advmag0"
 	magboot_state = "advmag"
@@ -67,20 +67,20 @@
 		attack_self(L)
 
 /obj/item/clothing/shoes/magboots/paramedic
-	desc = "A pair of magboots decked in colors matching the equipment of an emergency medical technician."
+	desc = "Пара магических ботинок, раскрашенных в цвета, соответствующие экипировке техника скорой медицинской помощи."
 	name = "paramedic magboots"
 	icon_state = "para_magboots0"
 	magboot_state = "para_magboots"
 
 /obj/item/clothing/shoes/magboots/syndie
-	desc = "Reverse-engineered magnetic boots that have a heavy magnetic pull. Property of Gorlex Marauders."
+	desc = "Магнитные ботинки реверс-инжиниринга с сильным магнитным притяжением. Собственность Горлекс Мародеров."
 	name = "blood-red magboots"
 	icon_state = "syndiemag0"
 	magboot_state = "syndiemag"
 	slowdown_active = 1
 
 /obj/item/clothing/shoes/magboots/syndie/advance //For the Syndicate Strike Team and Nuclear operative
-	desc = "Reverse-engineered magboots that appear to be based on an advanced model, as they have a lighter magnetic pull. Property of Gorlex Marauders."
+	desc = "Магнитные ботинки, созданные методом реверс-инжиниринга, которые кажутся основанными на усовершенствованной модели, поскольку имеют меньшее магнитное притяжение. Собственность Горлекс Мародеров."
 	name = "advanced blood-red magboots"
 	icon_state = "advsyndiemag0"
 	magboot_state = "advsyndiemag"
@@ -93,7 +93,7 @@
 		attack_self(L)
 
 /obj/item/clothing/shoes/magboots/crushing
-	desc = "Normal looking magboots that are altered to increase magnetic pull to crush anything underfoot."
+	desc = "Обычные на вид магнитные ботинки, измененные таким образом, чтобы увеличить магнитное притяжение, способное раздавить все, что угодно под ногами."
 
 /obj/item/clothing/shoes/magboots/crushing/proc/crush(mob/living/user)
 	if (!isturf(user.loc) || !magpulse)

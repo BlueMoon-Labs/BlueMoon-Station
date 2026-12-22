@@ -3,7 +3,7 @@
 /obj/item/clothing/head/centhat
 	name = "\improper CentCom hat"
 	icon_state = "centcom"
-	desc = "It's good to be emperor."
+	desc = "Хорошо быть императором."
 	item_state = "that"
 	flags_inv = 0
 	armor_type = /datum/armor/centhat
@@ -17,19 +17,19 @@
 
 /obj/item/clothing/head/spacepolice
 	name = "space police cap"
-	desc = "A blue cap for patrolling the daily beat."
+	desc = "Синяя кепка для повседневного патрулирования."
 	icon_state = "policecap_families"
 	item_state = "policecap_families"
 
 /obj/item/clothing/head/powdered_wig
 	name = "powdered wig"
-	desc = "A powdered wig."
+	desc = "Напудренный парик."
 	icon_state = "pwig"
 	item_state = "pwig"
 
 /obj/item/clothing/head/that
 	name = "top-hat"
-	desc = "It's an amish looking hat."
+	desc = "Это шляпа в стиле амишей."
 	icon_state = "tophat"
 	item_state = "that"
 	throwforce = 1
@@ -39,36 +39,36 @@
 
 /obj/item/clothing/head/canada
 	name = "striped red tophat"
-	desc = "It smells like fresh donut holes. / <i>Il sent comme des trous de beignets frais.</i>"
+	desc = "Пахнет свежими дырочками от пончиков. / <i>Аромат свежих пончиков.</i>"
 	icon_state = "canada"
 	item_state = "canada"
 
 /obj/item/clothing/head/redcoat
 	name = "redcoat's hat"
 	icon_state = "redcoat"
-	desc = "<i>'I guess it's a redhead.'</i>"
+	desc = "<i>'Я думаю, это рыжий.'</i>"
 
 /obj/item/clothing/head/mailman
 	name = "mailman's hat"
 	icon_state = "mailman"
-	desc = "<i>'Right-on-time'</i> mail service head wear."
+	desc = "<i>'Точно в срок'</i> Головной убор почтовой службы."
 
 /obj/item/clothing/head/plaguedoctorhat
 	name = "plague doctor's hat"
-	desc = "These were once used by plague doctors. They're pretty much useless."
+	desc = "Когда-то их использовали чумные врачи. Они практически бесполезны."
 	icon_state = "plaguedoctor"
 	permeability_coefficient = 0.01
 
 /obj/item/clothing/head/hasturhood
 	name = "hastur's hood"
-	desc = "It's <i>unspeakably</i> stylish."
+	desc = "Это <i> невыразимо стильный </i>."
 	icon_state = "hasturhood"
 	flags_inv = HIDEHAIR
 	flags_cover = HEADCOVERSEYES
 
 /obj/item/clothing/head/nursehat
 	name = "nurse's hat"
-	desc = "It allows quick identification of trained medical personnel."
+	desc = "Это позволяет быстро идентифицировать обученный медицинский персонал."
 	icon_state = "nursehat"
 	dynamic_hair_suffix = ""
 
@@ -78,14 +78,14 @@
 	name = "black space-helmet replica"
 	icon_state = "syndicate-helm-black-red"
 	item_state = "syndicate-helm-black-red"
-	desc = "A plastic replica of a Syndicate agent's space helmet. You'll look just like a real murderous Syndicate agent in this! This is a toy, it is not made for use in space!"
+	desc = "Пластиковая копия космического шлема агента Синдиката. В этом ты будешь выглядеть как настоящий кровожадный агент Синдиката! Это игрушка, она не предназначена для использования в космосе!"
 	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE|HIDEHAIR|HIDEFACIALHAIR|HIDESNOUT
 	mutantrace_variation = STYLE_MUZZLE
 	dynamic_hair_suffix = ""
 
 /obj/item/clothing/head/cueball
 	name = "cueball helmet"
-	desc = "A large, featureless white orb meant to be worn on your head. How do you even see out of this thing?"
+	desc = "Большой безликий белый шар, предназначенный для ношения на голове. Как ты вообще видишь эту штуку?"
 	icon_state = "cueball"
 	item_state="cueball"
 	flags_cover = HEADCOVERSEYES|HEADCOVERSMOUTH
@@ -94,7 +94,7 @@
 
 /obj/item/clothing/head/snowman
 	name = "Snowman Head"
-	desc = "A ball of white styrofoam. So festive."
+	desc = "Шарик из белого пенопласта. Такой праздничный."
 	icon_state = "snowman_h"
 	item_state = "snowman_h"
 	flags_cover = HEADCOVERSEYES
@@ -103,7 +103,7 @@
 
 /obj/item/clothing/head/justice
 	name = "justice hat"
-	desc = "Fight for what's righteous!"
+	desc = "Боритесь за то, что праведно!"
 	icon_state = "justicered"
 	item_state = "justicered"
 	flags_inv = HIDEHAIR|HIDEEARS|HIDEEYES|HIDEFACE|HIDEFACIALHAIR|HIDESNOUT
@@ -127,20 +127,20 @@
 
 /obj/item/clothing/head/rabbitears
 	name = "rabbit ears"
-	desc = "Wearing these makes you look useless, and only good for your sex appeal."
+	desc = "В них вы будете выглядеть бесполезным и пойдет только на пользу вашей сексуальной привлекательности."
 	icon_state = "bunny"
 	dynamic_hair_suffix = ""
 	dog_fashion = /datum/dog_fashion/head/rabbit
 
 /obj/item/clothing/head/flatcap
 	name = "flat cap"
-	desc = "A working man's cap."
+	desc = "Кепка рабочего человека."
 	icon_state = "flat_cap"
 	item_state = "detective"
 
 /obj/item/clothing/head/pirate
 	name = "Pirate hat"
-	desc = "Yarr."
+	desc = "Ярр."
 	icon_state = "pirate"
 	item_state = "pirate"
 
@@ -154,49 +154,49 @@
 
 /obj/item/clothing/head/bandana
 	name = "Pirate bandana"
-	desc = "Yarr."
+	desc = "Ярр."
 	icon_state = "bandana"
 	item_state = "bandana"
 	dynamic_hair_suffix = ""
 
 /obj/item/clothing/head/bowler
 	name = "bowler-hat"
-	desc = "Gentleman, elite aboard!"
+	desc = "Джентльмены, элита на борту!"
 	icon_state = "bowler"
 	item_state = "bowler"
 	dynamic_hair_suffix = ""
 
 /obj/item/clothing/head/witchwig
 	name = "witch costume wig"
-	desc = "Eeeee~heheheheheheh!"
+	desc = "Ээээ~хехехехехехехе!"
 	icon_state = "witch"
 	item_state = "witch"
 	flags_inv = HIDEHAIR
 
 /obj/item/clothing/head/chicken
 	name = "chicken suit head"
-	desc = "Bkaw!"
+	desc = "Бкау!"
 	icon_state = "chickenhead"
 	item_state = "chickensuit"
 	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE|HIDEHAIR|HIDEFACIALHAIR|HIDESNOUT
 
 /obj/item/clothing/head/richard
 	name = "Richard Head"
-	desc = "Bkaw!"
+	desc = "Бкау!"
 	icon_state = "richard"
 	item_state = "chickensuit"
 	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE|HIDEHAIR|HIDEFACIALHAIR|HIDESNOUT
 
 /obj/item/clothing/head/griffin
 	name = "griffon head"
-	desc = "Why not 'eagle head'? Who knows."
+	desc = "Почему не «голова орла»? Кто знает."
 	icon_state = "griffinhat"
 	item_state = "griffinhat"
 	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE|HIDEHAIR|HIDEFACIALHAIR|HIDESNOUT
 
 /obj/item/clothing/head/bearpelt
 	name = "bear pelt hat"
-	desc = "Fuzzy."
+	desc = "Нечеткий."
 	alternate_screams = RUSSIAN_SCREAMS
 	icon_state = "bearpelt"
 	item_state = "bearpelt"
@@ -205,7 +205,7 @@
 	name = "xenos helmet"
 	icon_state = "xenos"
 	item_state = "xenos_helm"
-	desc = "A helmet made out of chitinous alien hide."
+	desc = "Шлем, сделанный из хитиновой шкуры пришельцев."
 	alternate_screams = list('sound/voice/hiss6.ogg')
 	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE|HIDEHAIR|HIDEFACIALHAIR|HIDESNOUT
 
@@ -213,7 +213,7 @@
 	name = "fedora"
 	icon_state = "fedora"
 	item_state = "fedora"
-	desc = "A really cool hat if you're a mobster. A really lame hat if you're not."
+	desc = "Действительно крутая шляпа, если ты гангстер. Действительно паршивая шляпа, если нет."
 	pocket_storage_component_path = /datum/component/storage/concrete/pockets/small
 
 	beepsky_fashion = /datum/beepsky_fashion/fedora
@@ -232,7 +232,7 @@
 	name = "sombrero"
 	icon_state = "sombrero"
 	item_state = "sombrero"
-	desc = "You can practically taste the fiesta."
+	desc = "Вы можете практически попробовать фиесту."
 	flags_inv = HIDEEARS
 
 	dog_fashion = /datum/dog_fashion/head/sombrero
@@ -242,7 +242,7 @@
 	name = "green sombrero"
 	icon_state = "greensombrero"
 	item_state = "greensombrero"
-	desc = "As elegant as a dancing cactus."
+	desc = "Элегантный, как танцующий кактус."
 	flags_inv = HIDEEARS|HIDEFACE
 
 	dog_fashion = null
@@ -251,7 +251,7 @@
 	name = "shamebrero"
 	icon_state = "shamebrero"
 	item_state = "shamebrero"
-	desc = "Once it's on, it never comes off."
+	desc = "Если он включен, он никогда не отключается."
 
 	dog_fashion = null
 
@@ -260,7 +260,7 @@
 	ADD_TRAIT(src, TRAIT_NODROP, SHAMEBRERO_TRAIT)
 
 /obj/item/clothing/head/cone
-	desc = "This cone is trying to warn you of something!"
+	desc = "Этот конус пытается вас о чем-то предупредить!"
 	name = "warning cone"
 	icon = 'icons/obj/janitor.dmi'
 	icon_state = "cone"
@@ -276,7 +276,7 @@
 
 /obj/item/clothing/head/santa
 	name = "santa hat"
-	desc = "On the first day of christmas my employer gave to me!"
+	desc = "В первый день Рождества мой работодатель подарил мне!"
 	icon_state = "santahatnorm"
 	item_state = "that"
 	cold_protection = HEAD
@@ -288,35 +288,35 @@
 
 /obj/item/clothing/head/jester
 	name = "jester hat"
-	desc = "A hat with bells, to add some merriness to the suit."
+	desc = "Шапка с колокольчиками, придающая костюму веселья."
 	icon_state = "jester_hat"
 	dynamic_hair_suffix = ""
 
 /obj/item/clothing/head/rice_hat
 	name = "rice hat"
-	desc = "Welcome to the rice fields, motherfucker."
+	desc = "Добро пожаловать на рисовые поля, ублюдок."
 	icon_state = "rice_hat"
 
 /obj/item/clothing/head/lizard
 	name = "lizardskin cloche hat"
-	desc = "How many lizards died to make this hat? Not enough."
+	desc = "Сколько ящериц погибло, чтобы сделать эту шляпу? Недостаточно."
 	icon_state = "lizard"
 
 /obj/item/clothing/head/papersack
 	name = "paper sack hat"
-	desc = "A paper sack with crude holes cut out for eyes. Useful for hiding one's identity or ugliness."
+	desc = "Бумажный пакет с грубыми дырочками для глаз. Полезно для сокрытия своей личности или уродства."
 	icon_state = "papersack"
 	flags_inv = HIDEHAIR|HIDEFACE|HIDEEARS|HIDESNOUT
 
 /obj/item/clothing/head/papersack/smiley
 	name = "paper sack hat"
-	desc = "A paper sack with crude holes cut out for eyes and a sketchy smile drawn on the front. Not creepy at all."
+	desc = "Бумажный пакет с грубыми отверстиями для глаз и схематичной улыбкой, нарисованной спереди. Совсем не жутко."
 	icon_state = "papersack_smile"
 	flags_inv = HIDEHAIR|HIDEFACE|HIDEEARS|HIDESNOUT
 
 /obj/item/clothing/head/crown
 	name = "crown"
-	desc = "A crown fit for a king, a petty king maybe."
+	desc = "Корона, достойная короля, может быть, мелкого короля."
 	icon_state = "crown"
 	armor_type = /datum/armor/crown
 	resistance_flags = FIRE_PROOF
@@ -326,47 +326,47 @@
 
 /obj/item/clothing/head/crown/fancy
 	name = "magnificent crown"
-	desc = "A crown worn by only the highest emperors of the <s>land</s> space."
+	desc = "Корона, которую носят только высшие императоры <s>земли</s> космоса."
 	icon_state = "fancycrown"
 
 /obj/item/clothing/head/scarecrow_hat
 	name = "scarecrow hat"
-	desc = "A simple straw hat."
+	desc = "Простая соломенная шляпа."
 	icon_state = "scarecrow_hat"
 
 /obj/item/clothing/head/lobsterhat
 	name = "foam lobster head"
-	desc = "When everything's going to crab, protecting your head is the best choice."
+	desc = "Когда все идет к краху, защита головы — лучший выбор."
 	icon_state = "lobster_hat"
 	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE|HIDEHAIR|HIDEFACIALHAIR|HIDESNOUT
 
 /obj/item/clothing/head/drfreezehat
 	name = "doctor freeze's wig"
-	desc = "A cool wig for cool people."
+	desc = "Крутой парик для крутых людей."
 	icon_state = "drfreeze_hat"
 	flags_inv = HIDEHAIR
 
 /obj/item/clothing/head/pharaoh
 	name = "pharaoh hat"
-	desc = "Walk like an Egyptian."
+	desc = "Ходи как египтянин."
 	icon_state = "pharaoh_hat"
 	icon_state = "pharaoh_hat"
 
 /obj/item/clothing/head/jester/alt
 	name = "jester hat"
-	desc = "A hat with bells, to add some merriness to the suit."
+	desc = "Шапка с колокольчиками, придающая костюму веселья."
 	icon_state = "jester_hat2"
 	dynamic_hair_suffix = ""
 
 /obj/item/clothing/head/nemes
 	name = "headdress of Nemes"
-	desc = "Lavish space tomb not included."
+	desc = "Роскошная космическая гробница в комплект не входит."
 	icon_state = "nemes_headdress"
 	icon_state = "nemes_headdress"
 
 /obj/item/clothing/head/frenchberet
 	name = "french beret"
-	desc = "A quality beret, infused with the aroma of chain-smoking, wine-swilling Parisians. You feel less inclined to engage military conflict, for some reason."
+	desc = "Качественный берет, наполненный ароматом заядлых курящих и любящих вино парижан. По какой-то причине вы чувствуете себя менее склонным к участию в военном конфликте."
 	icon_state = "beretblack"
 	dynamic_hair_suffix = ""
 
@@ -404,30 +404,30 @@
 	name = "DAB helmet"
 	icon_state = "assu_helmet"
 	item_state = "assu_helmet"
-	desc = "A cheap replica of old riot helmet without visor. It has \"D.A.B.\" written on the front."
+	desc = "Дешевая копия старого шлема без забрала. На лицевой стороне написано \"D.A.B.\"."
 	flags_inv = HIDEHAIR
 
 /obj/item/clothing/head/hotel
 	name = "Telegram cap"
-	desc = "A bright red cap warn by hotel staff. Or people who want to be a singing telegram"
+	desc = "Ярко-красная кепка предупреждает персонал отеля. Или люди, которые хотят быть поющими телеграммами"
 	icon_state = "telegram"
 	dog_fashion = /datum/dog_fashion/head/telegram
 
 /obj/item/clothing/head/christmashat
 	name = "red santa hat"
-	desc = "A red Christmas Hat! How festive!"
+	desc = "Красная рождественская шляпа! Как празднично!"
 	icon_state = "christmashat"
 	item_state = "christmashat"
 
 /obj/item/clothing/head/christmashatg
 	name = "green santa hat"
-	desc = "A green Christmas Hat! How festive!"
+	desc = "Зеленая рождественская шляпа! Как празднично!"
 	icon_state = "christmashatg"
 	item_state = "christmashatg"
 
 /obj/item/clothing/head/cowboyhat
 	name = "cowboy hat"
-	desc = "A standard brown cowboy hat, yeehaw."
+	desc = "Стандартная коричневая ковбойская шляпа, дааа."
 	icon_state = "cowboyhat"
 	item_state = "cowboyhat"
 
@@ -435,25 +435,25 @@
 
 /obj/item/clothing/head/cowboyhat/black
 	name = "black cowboy hat"
-	desc = "A a black cowboy hat, perfect for any outlaw"
+	desc = "Черная ковбойская шляпа, идеальная для любого преступника."
 	icon_state = "cowboyhat_black"
 	item_state= "cowboyhat_black"
 
 /obj/item/clothing/head/cowboyhat/white
 	name = "white cowboy hat"
-	desc = "A white cowboy hat, perfect for your every day rancher"
+	desc = "Белая ковбойская шляпа, идеально подходящая для повседневного владельца ранчо."
 	icon_state = "cowboyhat_white"
 	item_state= "cowboyhat_white"
 
 /obj/item/clothing/head/cowboyhat/pink
 	name = "pink cowboy hat"
-	desc = "A pink cowboy? more like cowgirl hat, just don't be a buckle bunny."
+	desc = "Розовый ковбой? больше похоже на ковбойскую шляпу, только не будь кроликом с пряжкой."
 	icon_state = "cowboyhat_pink"
 	item_state= "cowboyhat_pink"
 
 /obj/item/clothing/head/cowboyhat/sec
 	name = "security cowboy hat"
-	desc = "A security cowboy hat, perfect for any true lawman"
+	desc = "Ковбойская шляпа безопасности, идеальная для любого настоящего законника."
 	icon_state = "cowboyhat_sec"
 	item_state= "cowboyhat_sec"
 	armor_type = /datum/armor/armored_headgear
@@ -461,7 +461,7 @@
 
 /obj/item/clothing/head/cowboyhat/polychromic
 	name = "Polychromic Cowboy Hat"
-	desc = "A polychromic cowboy hat, perfect for your indecisive rancher"
+	desc = "Полихромная ковбойская шляпа, идеально подходящая для нерешительного владельца ранчо."
 	icon_state = "cowboyhat_poly"
 	item_state= "cowboyhat_poly"
 
@@ -474,11 +474,11 @@
 	icon_state = "squatter_hat"
 	item_state = "squatter_hat"
 	alternate_screams = RUSSIAN_SCREAMS
-	desc = "Cyka blyat."
+	desc = "Цика блять."
 
 /obj/item/clothing/head/russobluecamohat
 	name = "russian blue camo beret"
-	desc = "A symbol of discipline, honor, and lots and lots of removal of some type of skewered food."
+	desc = "Символ дисциплины, чести и удаления большого количества шашлыков."
 	icon_state = "russobluecamohat"
 	item_state = "russobluecamohat"
 	alternate_screams = RUSSIAN_SCREAMS
@@ -486,7 +486,7 @@
 
 /obj/item/clothing/head/hunter
 	name = "bounty hunting hat"
-	desc = "Ain't nobody gonna cheat the hangman in my town."
+	desc = "В моем городе никто не станет обманывать палача."
 	icon_state = "hunter"
 	item_state = "hunter"
 	armor_type = /datum/armor/head_hunter
@@ -494,16 +494,16 @@
 
 /obj/item/clothing/head/kepi
 	name = "kepi"
-	desc = "A white cap with visor. Oui oui, mon capitane!"
+	desc = "Белая кепка с козырьком. Да да, мой капитан!"
 	icon_state = "kepi"
 
 /obj/item/clothing/head/kepi/old
 	icon_state = "kepi_old"
-	desc = "A flat, white circular cap with a visor, that demands some honor from it's wearer."
+	desc = "Плоская белая круглая кепка с козырьком, требующая уважения от владельца."
 
 /obj/item/clothing/head/maid
 	name = "maid headband"
-	desc = "Maid in China."
+	desc = "Горничная в Китае."
 	icon_state = "maid"
 	item_state = "maid"
 	dynamic_hair_suffix = ""
@@ -522,25 +522,25 @@
 
 /obj/item/clothing/head/widered
 	name = "Wide red hat"
-	desc = "It is both wide, and red. Stylish!"
+	desc = "Он и широкий, и красный. Стильно!"
 	icon_state = "widehat_red"
 	item_state = "widehat_red"
 
 /obj/item/clothing/head/kabuto
 	name = "Kabuto helmet"
-	desc = "A traditional kabuto helmet."
+	desc = "Традиционный шлем кабуто."
 	icon_state = "kabuto"
 	item_state = "kabuto"
 	flags_inv = HIDEHAIR|HIDEEARS
 
 /obj/item/clothing/head/human_leather
 	name = "human skin hat"
-	desc = "This will scare them. All will know my power."
+	desc = "Это их напугает. Все узнают мою силу."
 	icon_state = "human_leather"
 	item_state = "human_leather"
 
 /obj/item/clothing/head/jackbros
 	name = "frosty hat"
-	desc = "Hee-ho!"
+	desc = "Хи-хо!"
 	icon_state = "JackFrostHat"
 	item_state = "JackFrostHat"

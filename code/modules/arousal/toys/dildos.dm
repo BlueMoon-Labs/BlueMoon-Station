@@ -3,7 +3,7 @@
 //////////
 /obj/item/dildo
 	name 				= "dildo"
-	desc 				= "Floppy!"
+	desc 				= "Флоппи!"
 	icon 				= 'icons/obj/genitals/dildo.dmi'
 	force 				= 0
 	hitsound			= 'sound/weapons/tap.ogg'
@@ -109,7 +109,7 @@
 
 /obj/item/dildo/flared/huge
 	name 				= "The Penetrator"
-	desc 				= "The absurdity of a sex toy with the lethality of a baseball bat."
+	desc 				= "Абсурдность секс-игрушки и смертоносность бейсбольной биты."
 	dildo_size 			= 4
 	force				= 10
 	hitsound			= 'sound/weapons/klonk.ogg'
@@ -123,7 +123,7 @@
 
 /obj/item/dildo/custom
 	name 				= "customizable dildo"
-	desc 				= "Thanks to significant advances in synthetic nanomaterials, this dildo is capable of taking on many different forms to fit the user's preferences! Pricy!"
+	desc 				= "Благодаря значительным достижениям в области синтетических наноматериалов, этот фаллоимитатор способен принимать самые разные формы в соответствии с предпочтениями пользователя! Дорого!"
 	can_customize		= TRUE
 	random_color 		= TRUE
 	random_shape 		= TRUE

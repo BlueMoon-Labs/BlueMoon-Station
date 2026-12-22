@@ -171,7 +171,7 @@
 
 /datum/action/innate/ai/malf_fake_ion_storm/New()
 	..()
-	desc = "[desc] It has [uses] use\s remaining."
+	desc = "[desc] Осталось применений: [uses]."
 
 /datum/action/innate/ai/malf_fake_ion_storm/Activate()
 
@@ -181,7 +181,7 @@
 	to_chat(owner, span_notice("Ложный анонс отправлен. Законов никому не меняло."))
 	adjust_uses(-1)
 	if(src && uses)
-		desc = "[initial(desc)] It has [uses] use\s remaining."
+	desc = "[initial(desc)] Осталось применений: [uses]."
 		UpdateButtons()
 
 // ================= APC STEALTH  =================
@@ -196,7 +196,7 @@
 
 /datum/action/innate/ai/malf_apc_stealth
 	name = "APC Camouflage"
-	desc = "Переключить маскировку взломанных АПЦ. Обычный спрайт + скрытие в examine."
+	desc = "Переключить маскировку взломанных ЛКП. Возвращает обычный спрайт и скрывает признаки взлома при осмотре."
 	icon_icon = 'icons/mob/actions/actions.dmi'
 	button_icon_state = "null_charge"
 	auto_use_uses = FALSE

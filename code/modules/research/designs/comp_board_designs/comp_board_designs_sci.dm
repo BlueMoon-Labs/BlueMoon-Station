@@ -4,7 +4,7 @@
 
 /datum/design/board/rdcamera
 	name = "Computer Design (Research Monitor)"
-	desc = "Allows for the construction of circuit boards used to build research camera computers."
+	desc = "Позволяет создавать печатные платы, используемые для создания компьютеров с исследовательскими камерами."
 	id = "rdcamera"
 	build_path = /obj/item/circuitboard/computer/research
 	category = list("Computer Boards")
@@ -12,7 +12,7 @@
 
 /datum/design/board/xenobiocamera
 	name = "Computer Design (Xenobiology Console)"
-	desc = "Allows for the construction of circuit boards used to build xenobiology camera computers."
+	desc = "Позволяет создавать печатные платы, используемые для создания компьютеров с ксенобиологическими камерами."
 	id = "xenobioconsole"
 	build_path = /obj/item/circuitboard/computer/xenobiology
 	category = list("Computer Boards")
@@ -58,7 +58,7 @@
 
 /datum/design/board/mechapower
 	name = "Computer Design (Mech Bay Power Control Console)"
-	desc = "Allows for the construction of circuit boards used to build a mech bay power control console."
+	desc = "Позволяет создавать печатные платы, используемые для сборки консоли управления питанием механического отсека."
 	id = "mechapower"
 	build_path = /obj/item/circuitboard/computer/mech_bay_power_console
 	category = list("Computer Boards")
@@ -66,7 +66,7 @@
 
 /datum/design/board/rdconsole
 	name = "Computer Design (R&D Console)"
-	desc = "Allows for the construction of circuit boards used to build a new R&D console."
+	desc = "Позволяет создавать печатные платы, используемые для создания новой консоли для исследований и разработок."
 	id = "rdconsole"
 	build_path = /obj/item/circuitboard/computer/rdconsole
 	category = list("Computer Boards")
@@ -90,7 +90,7 @@
 
 /datum/design/board/aifixer
 	name = "Computer Design (AI Integrity Restorer)"
-	desc = "Allows for the construction of circuit boards used to build an AI Integrity Restorer."
+	desc = "Позволяет создавать печатные платы, используемые для создания Восстановителя целостности ИИ."
 	id = "aifixer"
 	build_path = /obj/item/circuitboard/computer/aifixer
 	category = list("Computer Boards")

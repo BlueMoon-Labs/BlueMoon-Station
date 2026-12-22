@@ -32,7 +32,7 @@
 
 /obj/item/ammo_box/magazine/garand
 	name = "Enbloc clip (.308)"
-	desc = "An enbloc clip for a Mars Service Rifle."
+	desc = "Обойма для служебной винтовки Mars."
 	icon = 'modular_splurt/icons/obj/ammo.dmi'
 	icon_state = "enbloc"
 	ammo_type = /obj/item/ammo_casing/a308
@@ -53,7 +53,7 @@
 
 /obj/item/ammo_box/magazine/regm4mag
 	name = "STANLEY 20-Round Magazine"
-	desc = "A magazine for the M46A1 Carbine"
+	desc = "Магазин для карабина М46А1."
 	icon = 'modular_splurt/icons/obj/ammo.dmi'
 	icon_state = "regm4mag"
 	ammo_type = /obj/item/ammo_casing/a543
@@ -66,7 +66,7 @@
 
 /obj/item/ammo_box/magazine/kaijumag
 	name = "KAIJU 20-Round Magazine"
-	desc = "Magazine used by the Kaiju SMG."
+	desc = "Магазин, используемый Kaiju SMG."
 	icon = 'modular_splurt/icons/obj/ammo.dmi'
 	icon_state = "kaijumag"
 	ammo_type = /obj/item/ammo_casing/kaiju
@@ -79,7 +79,7 @@
 
 /obj/item/ammo_box/magazine/aegismag
 	name = "AEGIS 20-Round Magazine"
-	desc = "A magazine for the Aegis Assault System"
+	desc = "Магазин для штурмовой системы Aegis."
 	icon = 'modular_splurt/icons/obj/ammo.dmi'
 	icon_state = "aegismag"
 	ammo_type = /obj/item/ammo_casing/a543
@@ -92,7 +92,7 @@
 
 /obj/item/ammo_box/magazine/rrcmag
 	name = "RRC Shotgun 8-shells Magazine"
-	desc = "A magazine for the RRC Shotgun, why not just make a internal one like the other shotguns? 'cuz no."
+	desc = "Магазин для дробовика RRC, почему бы просто не сделать внутренний, как у других дробовиков? 'Потому что нет."
 	icon = 'modular_splurt/icons/obj/ammo.dmi'
 	icon_state = "rrcmag"
 	ammo_type = /obj/item/ammo_casing/shotgun/buckshot
@@ -105,7 +105,7 @@
 
 /obj/item/ammo_box/magazine/caelusmag
 	name = "CAELAI 100-Round Magazine"
-	desc = "A magazine for the Caelus LMG"
+	desc = "Магазин для Caelus LMG"
 	icon = 'modular_splurt/icons/obj/ammo.dmi'
 	icon_state = "caelusmag"
 	ammo_type = /obj/item/ammo_casing/a308
@@ -118,7 +118,7 @@
 
 /obj/item/ammo_box/magazine/m9smgmag
 	name = "M9SMG 10-Round Magazine"
-	desc = "A magazine for the M9SMG"
+	desc = "Магазин для M9SMG"
 	icon = 'modular_splurt/icons/obj/ammo.dmi'
 	icon_state = "m9smgmag"
 	ammo_type = /obj/item/ammo_casing/c45
@@ -131,7 +131,7 @@
 
 /obj/item/ammo_box/magazine/fal
 	name = "FTU 20 round magazine (.308)"
-	desc = "A magazine for a FTU Rifle."
+	desc = "Магазин для винтовки FTU."
 	icon = 'modular_splurt/icons/obj/ammo.dmi'
 	icon_state = "r20"
 	ammo_type = /obj/item/ammo_casing/a308
@@ -165,7 +165,7 @@
 
 /obj/item/ammo_box/magazine/smg22
 	name = "FTU SMG magazine (.22)"
-	desc = "A magazine for a FTU SMG."
+	desc = "Магазин для ФТУ-ПП."
 	icon = 'modular_splurt/icons/obj/ammo.dmi'
 	icon_state = "smg22"
 	ammo_type = /obj/item/ammo_casing/c22lr

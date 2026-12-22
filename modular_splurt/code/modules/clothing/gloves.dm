@@ -1,6 +1,6 @@
 /obj/item/clothing/gloves/cbrn
 	name = "CBRN gloves"
-	desc = "Chemical, Biological, Radiological and Nuclear. Thick black gloves design for working in hazardous environments. Warning not shock proof."
+	desc = "Толстые чёрные перчатки химической, биологической, радиационной и ядерной защиты для работы в опасных условиях. Внимание: не защищают от поражения током!"
 	icon_state = "black"
 	item_state = "blackgloves"
 	siemens_coefficient = 1
@@ -21,18 +21,18 @@
 /obj/item/clothing/gloves/cbrn/engineer
 	name = "engineer CBRN gloves"
 	siemens_coefficient = 0
-	desc = "Chemical, Biological, Radiological and Nuclear. Thick black gloves design for working in hazardous environments. Improved for engineering hazards"
+	desc = "Толстые чёрные перчатки химической, биологической, радиационной и ядерной защиты для работы в опасных условиях. Инженерная версия с электроизоляцией."
 
 /obj/item/clothing/gloves/cbrn/mopp
 	name = "MOPP gloves"
-	desc = "Mission Oriented Protective Posture. Thick black gloves design for working in hazardous combat environments. Still not shock proof"
+	desc = "Толстые чёрные защитные перчатки MOPP для опасных боевых условий. По-прежнему не защищают от поражения током!"
 //	icon_state = "combat" // BLUEMOON COMMENTED OUT using own states in module
 	armor_type = /datum/armor/suit_mopp
 	clothing_flags = STOPSPRESSUREDAMAGE | THICKMATERIAL
 
 /obj/item/clothing/gloves/cbrn/mopp/advance
 	name = "advance MOPP gloves"
-	desc = "Mission Oriented Protective Posture. Thick black gloves design for working in hazardous combat environments. Advance variants for Central Command staff and ERT team. Insulated."
+	desc = "Толстые чёрные защитные перчатки MOPP для опасных боевых условий. Усовершенствованная версия для сотрудников Центрального командования и ОБР. С электроизоляцией."
 //	icon_state = "combat" // BLUEMOON COMMENTED OUT using own states in module
 	siemens_coefficient = 0
 	armor_type = /datum/armor/glove_advance
@@ -40,7 +40,7 @@
 // research nods
 /datum/design/cbrn/cbrngloves
 	name = "CBRN Gloves"
-	desc = "A pair of CBRN gloves."
+	desc = "Перчатки химической, биологической, радиационной и ядерной защиты."
 	id = "cbrn_gloves"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 200, /datum/material/uranium = 50, /datum/material/iron = 200)
@@ -50,7 +50,7 @@
 
 /datum/design/cbrn/cbrnglovesengi
 	name = "Engineering CBRN Gloves"
-	desc = "A pair of engineering CBRN gloves."
+	desc = "Инженерные перчатки химической, биологической, радиационной и ядерной защиты."
 	id = "cbrn_glovesengi"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 200, /datum/material/uranium = 55, /datum/material/iron = 200)
@@ -60,7 +60,7 @@
 
 /datum/design/cbrn/moppgloves
 	name = "MOPP Gloves"
-	desc = "A pair of MOPP gloves."
+	desc = "Пара перчаток MOPP."
 	id = "mopp_gloves"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 200, /datum/material/uranium = 50, /datum/material/iron = 200)

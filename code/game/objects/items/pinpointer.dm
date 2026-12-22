@@ -1,7 +1,7 @@
 //Pinpointers are used to track atoms from a distance as long as they're on the same z-level. The captain and nuke ops have ones that track the nuclear authentication disk.
 /obj/item/pinpointer
 	name = "pinpointer"
-	desc = "A handheld tracking device that locks onto certain signals."
+	desc = "Портативное устройство слежения, которое фиксирует определенные сигналы."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "pinpointer"
 	item_state = "electronic"
@@ -110,7 +110,7 @@
 
 /obj/item/pinpointer/crew // A replacement for the old crew monitoring consoles
 	name = "crew pinpointer"
-	desc = "A handheld tracking device that points to crew suit sensors."
+	desc = "Портативное устройство слежения, указывающее на датчики костюма экипажа."
 	icon_state = "pinpointer_crew"
 	item_state = "electronic"
 	custom_price = PRICE_ABOVE_EXPENSIVE
@@ -201,7 +201,7 @@
 
 /obj/item/pinpointer/crew/centcom
 	name = "Centcom Pinpointer"
-	desc = "A handheld tracking device that locks onto certain signals. Ignores suit sensors, but is much less accurate."
+	desc = "Портативное устройство слежения, которое фиксирует определенные сигналы. Игнорирует датчики костюма, но гораздо менее точен."
 	icon_state = "pinpointer_centcom"
 	item_state = "electronic"
 	minimum_range = 12
@@ -209,7 +209,7 @@
 
 /obj/item/pinpointer/pair
 	name = "pair pinpointer"
-	desc = "A handheld tracking device that locks onto its other half of the matching pair."
+	desc = "Портативное устройство слежения, которое фиксируется на другой половине соответствующей пары."
 	icon_state = "pinpointer_syndicate" // BLUEMOON ADD
 	item_state = "electronic" // BLUEMOON ADD - чтобы проще отличать от пинпоинтера на диск
 	var/other_pair
@@ -242,7 +242,7 @@
 
 /obj/item/pinpointer/shuttle
 	name = "fugitive pinpointer"
-	desc = "A handheld tracking device that locates the bounty hunter shuttle for quick escapes."
+	desc = "Портативное устройство слежения, которое обнаруживает шаттл охотника за головами и позволяет быстро скрыться."
 	icon_state = "pinpointer_hunter"
 	item_state = "electronic"
 	var/obj/shuttleport
@@ -260,7 +260,7 @@
 
 /obj/item/pinpointer/ian
 	name = "ian pinpointer"
-	desc = "A handheld tracking device that locates Ian. Made with real corgis!"
+	desc = "Портативное устройство слежения, которое находит Яна. Сделано из настоящих корги!"
 	icon_state = "pinpointer_ian"
 
 /obj/item/pinpointer/ian/scan_for_target()

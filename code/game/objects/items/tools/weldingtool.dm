@@ -1,7 +1,7 @@
 #define WELDER_FUEL_BURN_INTERVAL 13
 /obj/item/weldingtool
 	name = "welding tool"
-	desc = "A standard edition welder provided by Nanotrasen."
+	desc = "Сварщик стандартной версии, предоставленный НаноТрейзен."
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "welder"
 	item_state = "welder"
@@ -387,7 +387,7 @@
 
 /obj/item/weldingtool/largetank
 	name = "industrial welding tool"
-	desc = "A slightly larger welder with a larger tank."
+	desc = "Сварщик немного большего размера с баком большего размера."
 	icon_state = "indwelder"
 	item_state = "upindwelder"
 	max_fuel = 40
@@ -396,7 +396,7 @@
 
 /obj/item/weldingtool/largetank/cyborg
 	name = "integrated welding tool"
-	desc = "An advanced welder designed to be used in robotic systems."
+	desc = "Усовершенствованный сварочный аппарат, предназначенный для использования в роботизированных системах."
 	icon = /*'icons/obj/items_cyborg.dmi'*/ 'modular_bluemoon/icons/obj/items_cyborg.dmi'
 	icon_state = "indwelder_cyborg"
 	toolspeed = 0.5
@@ -406,7 +406,7 @@
 
 /obj/item/weldingtool/mini
 	name = "emergency welding tool"
-	desc = "A miniature welder used during emergencies."
+	desc = "Миниатюрный сварочный аппарат, используемый в чрезвычайных ситуациях."
 	icon_state = "miniwelder"
 	item_state = "miniwelder"
 	max_fuel = 10
@@ -419,7 +419,7 @@
 
 /obj/item/weldingtool/hugetank
 	name = "upgraded industrial welding tool"
-	desc = "An upgraded welder based of the industrial welder."
+	desc = "Модернизированный сварочный аппарат на базе промышленного сварочного аппарата."
 	icon_state = "upindwelder"
 	item_state = "upindwelder"
 	max_fuel = 80
@@ -428,7 +428,7 @@
 
 /obj/item/weldingtool/bronze
 	name = "bronze plated welding tool"
-	desc = "A bronze plated welder."
+	desc = "Сварщик с бронзовым покрытием."
 	max_fuel = 21
 	toolspeed = 0.95
 	icon_state = "brasswelder"
@@ -438,7 +438,7 @@
 
 /obj/item/weldingtool/experimental
 	name = "experimental welding tool"
-	desc = "An experimental welder capable of self-fuel generation and less harmful to the eyes."
+	desc = "Экспериментальный сварщик, способный самостоятельно генерировать топливо и менее вредный для глаз."
 	icon_state = "exwelder"
 	item_state = "exwelder"
 	max_fuel = 40
@@ -451,7 +451,7 @@
 
 /obj/item/weldingtool/experimental/brass
 	name = "brass welding tool"
-	desc = "A brass welder that seems to constantly refuel itself. It is faintly warm to the touch."
+	desc = "Сварщик латуни, который, кажется, постоянно дозаправляется. На ощупь он слегка теплый."
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	refueling_interval = 5
 	icon_state = "clockwelder"
@@ -459,7 +459,7 @@
 
 /obj/item/weldingtool/experimental/ashwalker
 	name = "necropolis welding torch"
-	desc = "A mysterious welding tool with its origins in the depths of the necropolis. A mysterious force keeps replenishing its fuel."
+	desc = "Загадочный сварочный инструмент, берущий свое начало в глубинах некрополя. Таинственная сила продолжает пополнять запасы топлива."
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	refueling_interval = 5
 	toolspeed = 0.75
@@ -469,7 +469,7 @@
 
 /obj/item/weldingtool/abductor
 	name = "alien welding tool"
-	desc = "An alien welding tool. Whatever fuel it uses, it never runs out."
+	desc = "Инопланетный сварочный инструмент. Какое бы топливо он ни использовал, оно никогда не кончается."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "welder"
 	item_state = "alienwelder"
@@ -482,7 +482,7 @@
 
 /obj/item/weldingtool/advanced
 	name = "advanced welding tool"
-	desc = "A modern welding tool combined with an alien welding tool, it almost never runs out of fuel and works nearly as fast."
+	desc = "Современный сварочный инструмент в сочетании со сварочным инструментом инопланетян, он почти никогда не заканчивает топливо и работает почти так же быстро."
 	icon = 'icons/obj/advancedtools.dmi'
 	icon_state = "adv_welder"
 	item_state = "alienwelder"

@@ -1,6 +1,6 @@
 /datum/action/item_action/ninjastar
 	name = "Create Throwing Stars (1E)"
-	desc = "Creates a throwing star in your hand, if possible."
+	desc = "Если возможно, создаёт метательную звезду в вашей руке."
 	button_icon_state = "shuriken"
 	icon_icon = 'icons/mob/actions/actions_ninja.dmi'
 	background_icon_state = "background_green"
@@ -51,7 +51,7 @@
 
 /datum/action/item_action/ninjastar_lethal
 	name = "Create Upgraded Throwing Stars (1E)"
-	desc = "Creates a throwing star in your hand, if possible."
+	desc = "Если возможно, создаёт метательную звезду в вашей руке."
 	button_icon_state = "shuriken_red"
 	icon_icon = 'icons/mob/actions/actions_ninja.dmi'
 	background_icon_state = "background_green"

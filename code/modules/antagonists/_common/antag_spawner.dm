@@ -15,7 +15,7 @@
 
 /obj/item/antag_spawner/contract
 	name = "contract"
-	desc = "A magic contract previously signed by an apprentice. In exchange for instruction in the magical arts, they are bound to answer your call for aid."
+	desc = "Магический контракт, ранее подписанный учеником. В обмен на обучение магическим искусствам они обязательно ответят на ваш призыв о помощи."
 	icon = 'icons/obj/wizard.dmi'
 	icon_state ="scroll2"
 
@@ -101,7 +101,7 @@
 
 /obj/item/antag_spawner/nuke_ops
 	name = "syndicate operative teleporter"
-	desc = "A single-use teleporter designed to quickly reinforce operatives in the field."
+	desc = "Одноразовый телепорт, предназначенный для быстрого подкрепления оперативников на местах."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "locator"
 	var/borg_to_spawn
@@ -152,7 +152,7 @@
 //////CLOWN OP
 /obj/item/antag_spawner/nuke_ops/clown
 	name = "clown operative teleporter"
-	desc = "A single-use teleporter designed to quickly reinforce clown operatives in the field."
+	desc = "Одноразовый телепорт, предназначенный для быстрого подкрепления оперативников-клоунов в полевых условиях."
 
 /obj/item/antag_spawner/nuke_ops/clown/spawn_antag(client/C, turf/T, kind, datum/mind/user)
 	var/mob/living/carbon/human/M = new/mob/living/carbon/human(T)
@@ -171,7 +171,7 @@
 //////SYNDICATE BORG
 /obj/item/antag_spawner/nuke_ops/borg_tele
 	name = "InteQ cyborg teleporter"
-	desc = "A single-use teleporter designed to quickly reinforce operatives in the field."
+	desc = "Одноразовый телепорт, предназначенный для быстрого подкрепления оперативников на местах."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "locator"
 
@@ -227,7 +227,7 @@
 
 /obj/item/antag_spawner/slaughter_demon //Warning edgiest item in the game
 	name = "vial of blood"
-	desc = "A magically infused bottle of blood, distilled from countless murder victims. Used in unholy rituals to attract horrifying creatures."
+	desc = "Магически наполненная бутылка с кровью, полученной из бесчисленных жертв убийств. Используется в нечестивых ритуалах для привлечения ужасающих существ."
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "vial"
 
@@ -272,7 +272,7 @@
 
 /obj/item/antag_spawner/slaughter_demon/laughter
 	name = "vial of tickles"
-	desc = "A magically infused bottle of clown love, distilled from countless hugging attacks. Used in funny rituals to attract adorable creatures."
+	desc = "Магически наполненная бутылка клоунской любви, полученная в результате бесчисленных объятий. Используется в забавных ритуалах для привлечения очаровательных существ."
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "vial"
 	color = "#FF69B4" // HOT PINK
@@ -283,7 +283,7 @@
 
 /obj/item/antag_spawner/synd_borg
 	name = "Syndicate Cyborg Teleporter"
-	desc = "A single-use teleporter designed to quickly reinforce operatives in the field."
+	desc = "Одноразовый телепорт, предназначенный для быстрого подкрепления оперативников на местах."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "locator"
 	var/borg_to_spawn

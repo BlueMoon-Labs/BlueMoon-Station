@@ -5,7 +5,7 @@
 	icon = 'icons/obj/lavaland/ash_flora.dmi'
 	icon_state = "l_mushroom"
 	name = "large mushrooms"
-	desc = "A number of large mushrooms, covered in a faint layer of ash and what can only be spores."
+	desc = "Несколько крупных грибов, покрытых тонким слоем пепла и чем-то, что может быть только спорами."
 	var/harvested_name = "shortened mushrooms"
 	var/harvested_desc = "Some quickly regrowing mushrooms, formerly known to be quite large."
 	var/needs_sharp_harvest = FALSE

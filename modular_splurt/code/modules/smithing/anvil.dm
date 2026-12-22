@@ -1,7 +1,7 @@
 //Manly anvil stuff
 /obj/structure/anvil/obtainable/dwarfvil
 	name = "manly anvil"
-	desc = "someone reinforced an ordinary anvil with a wooden barrel and stained it with booze. You see a skull embedded in it. Its eye sockets are encrusted with legion cores."
+	desc = "кто-то укрепил обычную наковальню деревянной бочкой и испачкал ее выпивкой. Вы видите череп, встроенный в него. Его глазницы инкрустированы ядрами легионов."
 	icon = 'modular_splurt/icons/obj/smith.dmi'
 	icon_state = "dwarfvil"
 	anvilquality = 1

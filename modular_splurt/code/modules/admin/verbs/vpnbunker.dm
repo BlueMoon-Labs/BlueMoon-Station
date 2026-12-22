@@ -13,7 +13,7 @@
 /client/proc/addvpnbypass(ckeytobypass as text)
 	set category = "Special Verbs"
 	set name = "Add VPN Bypass"
-	set desc = "Allows a given ckey to connect through the VPN Blocker."
+	set desc = "Позволяет данному ключу подключаться через VPN Blocker."
 	if(!CONFIG_GET(flag/kick_vpn))
 		to_chat(usr, span_adminnotice("VPN Blocker is currently off!"))
 
@@ -26,7 +26,7 @@
 /client/proc/revokevpnbypass(ckeytobypass as text)
 	set category = "Special Verbs"
 	set name = "Revoke VPN Bypass"
-	set desc = "Removes a ckey from the VPN Blocker bypass list."
+	set desc = "Удаляет ключ из списка обхода VPN Blocker."
 	if(!CONFIG_GET(flag/kick_vpn))
 		to_chat(usr, span_adminnotice("VPN Blocker is currently off!"))
 

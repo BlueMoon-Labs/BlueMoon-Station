@@ -1,6 +1,6 @@
 /obj/item/gun/energy/e_gun/advtaser/mounted
 	name = "mounted taser"
-	desc = "An arm mounted dual-mode weapon that fires electrodes and disabler shots."
+	desc = "Установленное на руке двухрежимное оружие, стреляющее электродами и дизейблерными выстрелами."
 	icon = 'icons/obj/items_cyborg.dmi'
 	icon_state = "taser"
 	item_state = "armcannonstun4"
@@ -11,7 +11,7 @@
 
 /obj/item/gun/energy/laser/mounted
 	name = "mounted laser"
-	desc = "An arm mounted cannon that fires lethal lasers."
+	desc = "Установленная на руке пушка, стреляющая смертоносными лазерами."
 	icon = 'icons/obj/items_cyborg.dmi'
 	icon_state = "laser_cyborg"
 	item_state = "armcannonlase"

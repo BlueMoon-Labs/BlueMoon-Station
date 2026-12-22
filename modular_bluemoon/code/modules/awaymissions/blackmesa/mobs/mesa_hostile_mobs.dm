@@ -115,7 +115,7 @@
 
 /obj/structure/bullsquidshot
 	name = "Ball of ooze"
-	desc = "A floating bubble containing leaper venom. The contents are under a surprising amount of pressure."
+	desc = "Плавающий пузырь, содержащий яд прыгунов. Содержание находится под удивительным давлением."
 	icon = 'icons/obj/projectiles.dmi'
 	icon_state = "declone"
 	max_integrity = 10
@@ -287,7 +287,7 @@
 
 /mob/living/simple_animal/hostile/blackmesa/xen/snark
 	name = "Snark"
-	desc = "Snarks are small, beetle-like xenian creatures with one beady green eye, an extendable beak, antennae, four legs, and a dark red thick segmented shell"
+	desc = "Снарки — это маленькие, похожие на жуков ксенианские существа с одним зеленым глазом-бусинкой, выдвижным клювом, усиками, четырьмя ногами и темно-красным толстым сегментированным панцирем."
 	icon = 'modular_bluemoon/icons/mob/mesa_mobs.dmi'
 	icon_state = "snark"
 	icon_living = "snark"
@@ -336,7 +336,7 @@
 
 /mob/living/simple_animal/hostile/blackmesa/xen/snark/friendly
 	name = "Snark with damaged beak"
-	desc = "Snark, which beak has been damaged, now they're cant hurt you (but still tries to bite your fingers)"
+	desc = "Снарк, у которого поврежден клюв, теперь не может причинить вам вреда (но все равно пытается укусить вас за пальцы)"
 	gold_core_spawnable = FRIENDLY_SPAWN
 	faction = list("neutral")
 
@@ -350,7 +350,7 @@
 
 /mob/living/simple_animal/hostile/blackmesa/xen/vortigaunt
 	name = "vortigaunt"
-	desc = "There is no distance between us. No false veils of time or space may intervene."
+	desc = "Между нами нет расстояния. Никакие ложные завесы времени и пространства не могут вмешаться."
 	icon = 'modular_bluemoon/icons/mob/mesa_mobs.dmi'
 	icon_state = "vortigaunt"
 	icon_living = "vortigaunt"
@@ -408,5 +408,5 @@
 
 /mob/living/simple_animal/hostile/blackmesa/xen/vortigaunt/slave
 	name = "slave vortigaunt"
-	desc = "Bound by the shackles of a sinister force. He does not want to hurt you."
+	desc = "Скованный оковами зловещей силы. Он не хочет причинить вам боль."
 	icon_state = "vortigaunt_slave"

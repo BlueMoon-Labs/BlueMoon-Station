@@ -4,7 +4,7 @@
 
 /obj/item/ammo_box/g45l
 	name = "ammo box (.45 Long Rubber)"
-	desc = "Brought to you at great expense,this box contains .45 Long Rubber cartridges."
+	desc = "Эта коробка, доставленная вам за большие деньги, содержит патроны .45 Long Rubber."
 	ammo_type = /obj/item/ammo_casing/g45l
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "45lbox-r"
@@ -12,7 +12,7 @@
 
 /obj/item/ammo_box/g45l/lethal
 	name = "ammo box (.45 Long Lethal)"
-	desc = "Brought to you at great expense,this box contains .45 Long Lethal cartridges."
+	desc = "Эта коробка, доставленная вам за большие деньги, содержит патроны .45 Long Lethal."
 	icon_state = "45lbox"
 	ammo_type = /obj/item/ammo_casing/g45l/lehtal
 
@@ -97,7 +97,7 @@
 
 /obj/item/ammo_box/a308
 	name = "stripper clip (.308)"
-	desc = "A stripper clip."
+	desc = "Клип для стриптизера."
 	icon_state = "762"
 	ammo_type = /obj/item/ammo_casing/a308
 	custom_materials = list(/datum/material/iron = 5600) // 5000 bullets + 600 clip (10%)
@@ -107,7 +107,7 @@
 
 /obj/item/ammo_box/a308/rubber
 	name = "stripper clip (.308 rubber)"
-	desc = "A stripper clip."
+	desc = "Клип для стриптизера."
 	icon_state = "762"
 	ammo_type = /obj/item/ammo_casing/a308/rubber
 	custom_materials = list(/datum/material/iron = 3100) // 2500 bullets + 600 clip (10%)
@@ -124,7 +124,7 @@
 
 /datum/design/c45/c45r
 	name = "Box of ammo (.45 Rubber)"
-	desc = "A box of .45 Rubber"
+	desc = "Коробка .45 Rubber"
 	id = "c45r"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 20000)
@@ -134,7 +134,7 @@
 
 /datum/design/c45/c45leath
 	name = "Box of ammo (.45 Lethal)"
-	desc = "A box of .45 Lethal"
+	desc = "Коробка с .45 Lethal"
 	id = "c45leath"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 20000)
@@ -144,7 +144,7 @@
 
 /datum/design/c45/c45t
 	name = "Box of ammo (.45 Taser)"
-	desc = "A box of .45 Taser"
+	desc = "Коробка с .45 Taser"
 	id = "c45t"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 20000)
@@ -154,7 +154,7 @@
 
 /datum/design/c45/c45hydra
 	name = "Box of ammo (.45 Hydra-Shock)"
-	desc = "A box of .45 Hydra-shock"
+	desc = "Коробка с патронами .45 Hydra-shock."
 	id = "c45hydra"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 20000)
@@ -164,7 +164,7 @@
 
 /datum/design/c45/c45hot
 	name = "Box of ammo (.45 Hotshot)"
-	desc = "A box of .45 Hotshot"
+	desc = "Коробка с патронами .45 Hotshot"
 	id = "c45hot"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 20000)
@@ -186,7 +186,7 @@
 
 /datum/design/c45/c45stun
 	name = "Box of ammo (.45 Stun)"
-	desc = "A box of .45 Stun"
+	desc = "Коробка с электрошокером .45"
 	id = "c45stun"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 20000, /datum/material/uranium = 1500)
@@ -196,7 +196,7 @@
 
 /datum/design/c45/c45las
 	name = "Box of ammo (.45 Laser)"
-	desc = "A box of .45 Laser"
+	desc = "Коробка .45 Laser"
 	id = "c45las"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 20000, /datum/material/uranium = 1500)
@@ -206,7 +206,7 @@
 
 /datum/design/c45/c45ion
 	name = "Box of ammo (.45 Ion)"
-	desc = "A box of .45 Ion"
+	desc = "Коробка с .45 Ion"
 	id = "c45ion"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 20000, /datum/material/uranium = 1500)
@@ -238,7 +238,7 @@
 
 /datum/design/a543_lethal
 	name = "Ammo box (.5x43mm Lethal)"
-	desc = "A 40 round ammunition box that stores .5x43mm lethal bullets."
+	desc = "Ящик для боеприпасов на 40 патронов, в котором хранятся смертоносные пули калибра .5x43 мм."
 	id = "a543_lethal"
 	materials = list(/datum/material/iron = 48000, /datum/material/silver = 12000)
 	build_path = /obj/item/ammo_box/a543/lethal
@@ -248,7 +248,7 @@
 
 /datum/design/a543_rubber
 	name = "Ammo box (.5x43mm Rubber)"
-	desc = "A 40 round ammunition box that stores .5x43mm rubber bullets."
+	desc = "Ящик для боеприпасов на 40 патронов, в котором хранятся резиновые пули .5x43 мм."
 	id = "a543_rubber"
 	materials = list(/datum/material/iron = 36000, /datum/material/silver = 6000)
 	build_path = /obj/item/ammo_box/a543/rubber
@@ -258,7 +258,7 @@
 
 /datum/supply_pack/security/armory/ammo5x43mm
 	name = ".5x43mm Ammunition Crate"
-	desc = "Contains two boxes of .5x43mm rubber bullets and two boxes of .5x43mm lethal bullets. Requires Armory access to open."
+	desc = "Содержит две коробки с резиновыми пулями .5x43 мм и две коробки со смертоносными пулями .5x43 мм. Для открытия требуется доступ к Оружейной."
 	cost = 8500
 	contains = list(/obj/item/ammo_box/a543/rubber,
 					/obj/item/ammo_box/a543/rubber,

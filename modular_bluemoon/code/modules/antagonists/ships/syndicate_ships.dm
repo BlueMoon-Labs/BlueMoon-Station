@@ -6,7 +6,7 @@
 
 /obj/machinery/computer/shuttle/syndicate/fighter
 	name = "Syndicate Fighter Console"
-	desc = "Used to control the Syndicate Fighter."
+	desc = "Используется для управления бойцом Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	req_access = list(ACCESS_SYNDICATE)
@@ -17,7 +17,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/syndicate/fighter
 	name = "Syndicate Fighter Computer"
-	desc = "Used to designate a precise transit location for the Syndicate Fighter."
+	desc = "Используется для обозначения точного места транзита бойца Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "syndicate_fighter"
@@ -37,7 +37,7 @@
 
 /obj/machinery/computer/shuttle/syndicate/dropship
 	name = "Syndicate Dropship Console"
-	desc = "Used to control the Syndicate Dropship."
+	desc = "Используется для управления десантным кораблем Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	req_access = list(ACCESS_SYNDICATE)
@@ -48,7 +48,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/syndicate/dropship
 	name = "Syndicate Dropship Computer"
-	desc = "Used to designate a precise transit location for the Syndicate Dropship."
+	desc = "Используется для обозначения точного места транзита десантного корабля Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "syndicate_dropship"
@@ -68,7 +68,7 @@
 
 /obj/machinery/computer/shuttle/syndicate/frigate
 	name = "Syndicate Battle Frigate Console"
-	desc = "Used to control the Syndicate Frigate."
+	desc = "Используется для управления фрегатом Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	req_access = list(ACCESS_SYNDICATE)
@@ -79,7 +79,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/syndicate/frigate
 	name = "Syndicate Frigate Computer"
-	desc = "Used to designate a precise transit location for the Syndicate Frigate."
+	desc = "Используется для обозначения точного места транзита фрегата Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "syndicate_frigate"

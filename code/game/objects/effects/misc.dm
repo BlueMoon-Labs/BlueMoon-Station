@@ -1,7 +1,7 @@
 //The effect when you wrap a dead body in gift wrap
 /obj/effect/spresent
 	name = "strange present"
-	desc = "It's a ... present?"
+	desc = "Это... подарок?"
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "strangepresent"
 	density = TRUE
@@ -32,7 +32,7 @@
 
 /obj/effect/overlay/thermite
 	name = "thermite"
-	desc = "Looks hot."
+	desc = "Выглядит жарко."
 	icon = 'icons/effects/fire.dmi'
 	icon_state = "2" //what?
 	anchored = TRUE
@@ -83,7 +83,7 @@ GLOBAL_LIST_EMPTY(fullbright_turf_overlays)
 
 /obj/effect/dummy/lighting_obj
 	name = "lighting fx obj"
-	desc = "Tell a coder if you're seeing this."
+	desc = "Сообщите программисту, если вы видите это."
 	icon_state = "nothing"
 	// Оверлейный свет: вспышки висят на движущихся мобах, корнер-систему не трогаем
 	light_system = OVERLAY_LIGHT

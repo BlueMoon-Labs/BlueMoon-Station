@@ -1,6 +1,6 @@
 /datum/action/item_action/ninja_sword_recall
 	name = "Recall Energy Katana (Variable Cost)"
-	desc = "Teleports the Energy Katana linked to this suit to its wearer, cost based on distance."
+	desc = "Телепортирует энергетическую катану, связанную с этим костюмом, к владельцу, стоимость зависит от расстояния."
 	button_icon_state = "energy_katana"
 	icon_icon = 'icons/obj/items_and_weapons.dmi'
 	background_icon_state = "background_green"
@@ -52,7 +52,7 @@
 
 /datum/action/item_action/ninja_naginata_recall
 	name = "Recall Energy Naginata (Variable Cost)"
-	desc = "Teleports the Energy Naginata linked to this suit to its wearer, cost based on distance."
+	desc = "Телепортирует Энергетическую Нагинату, связанную с этим костюмом, к владельцу, стоимость зависит от расстояния."
 	button_icon_state = "energy_naginata"
 	icon_icon = 'icons/obj/items_and_weapons.dmi'
 	background_icon_state = "background_green"

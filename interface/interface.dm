@@ -1,7 +1,7 @@
 //Please use mob or src (not usr) in these procs. This way they can be called in the same fashion as procs.
 /client/verb/wiki()
 	set name = "wiki"
-	set desc = "Type what you want to know about.  This will open the wiki in your web browser. Type nothing to go to the main page."
+	set desc = "Введите то, о чем вы хотите узнать.  Вики откроется в вашем веб-браузере. Ничего не вводите, чтобы перейти на главную страницу."
 	set hidden = 1
 	var/wikiurl = CONFIG_GET(string/wikiurl)
 	if(!wikiurl)
@@ -19,7 +19,7 @@
 
 /client/verb/discord()
 	set name = "discord"
-	set desc = "Join the discord."
+	set desc = "Присоединяйтесь к раздору."
 	set hidden = 1
 	var/discordurl = CONFIG_GET(string/discordurl)
 	if(discordurl)
@@ -32,7 +32,7 @@
 
 /client/verb/rules()
 	set name = "rules"
-	set desc = "Show Server Rules."
+	set desc = "Показать правила сервера."
 	set hidden = 1
 	var/rulesurl = CONFIG_GET(string/rulesurl)
 	if(rulesurl)
@@ -45,7 +45,7 @@
 
 /client/verb/github()
 	set name = "github"
-	set desc = "Visit Github"
+	set desc = "Посетите Гитхаб"
 	set hidden = 1
 	var/githuburl = CONFIG_GET(string/githuburl)
 	if(githuburl)
@@ -58,7 +58,7 @@
 
 /client/verb/reportissue()
 	set name = "report-issue"
-	set desc = "Report an issue"
+	set desc = "Сообщить о проблеме"
 	set hidden = 1
 	var/reportissue = CONFIG_GET(string/reportissue)
 	var/message

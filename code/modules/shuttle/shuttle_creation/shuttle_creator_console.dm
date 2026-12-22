@@ -1,7 +1,7 @@
 //============The internal camera console used for designating the area=============
 /obj/machinery/computer/camera_advanced/shuttle_creator
 	name = "internal shuttle creator console"
-	desc = "You should not have access to this, please report this as a bug"
+	desc = "У вас не должно быть доступа к этому, пожалуйста, сообщите об этом как об ошибке"
 	networks = list()
 	move_up_action = null
 	move_down_action = null

@@ -409,7 +409,7 @@ All the important duct code:
 
 /obj/item/stack/ducts
 	name = "stack of duct"
-	desc = "A stack of fluid ducts."
+	desc = "Стопка жидкостных каналов."
 	singular_name = "duct"
 	icon = 'icons/obj/plumbing/fluid_ducts.dmi'
 	icon_state = "ducts"

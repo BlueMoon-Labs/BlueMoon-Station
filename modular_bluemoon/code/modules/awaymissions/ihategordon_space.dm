@@ -9,7 +9,7 @@
 // отдельный источник (прожектор/объект), а не подсветка каждого тайла.
 /turf/open/floor/fakespace/lit
 	name = "void floor"
-	desc = "A stretch of open space - or so it seems. There is air and gravity here."
+	desc = "Участок открытого пространства — по крайней мере, так кажется. Здесь есть воздух и гравитация."
 	density = 1
 
 GLOBAL_VAR_INIT(ihategordon_zlevels, alist())

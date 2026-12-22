@@ -82,7 +82,7 @@
 
 /obj/item/radio/headset/headset_exp
 	name = "expeditor's headset"
-	desc = "This is used by expeditors."
+	desc = "Этим пользуются экспедиторы."
 	icon = 'modular_bluemoon/phenyamomota/icon/obj/radio.dmi'
 	//mob_overlay_icon = 'modular_bluemoon/phenyamomota/icon/mob/ears.dmi'
 	icon_state = "exp_headset"
@@ -91,14 +91,14 @@
 
 /obj/item/radio/headset/headset_exp/bowman
 	name = "expeditor's bowman headset"
-	desc = "This is used by expeditors. It protects from flashbangs"
+	desc = "Этим пользуются экспедиторы. Защищает от светошумовых гранат"
 	icon_state = "exp_headset_alt"
 	item_state = "exp_headset_alt"
 	bowman = TRUE
 
 /obj/item/clothing/under/syndicate/combat/exp
 	name = "expeditionary turtleneck"
-	desc = "Standart combat turtleneck with printed expiditionary marks."
+	desc = "Стандартная боевая водолазка с нанесенными экспедиционными знаками."
 	icon_state = "exp_corps"
 	item_state = "exp_corps"
 	has_sensor = HAS_SENSORS //BLUEMOON CHANGE они являются станционным персоналом
@@ -109,7 +109,7 @@
 	mob_overlay_icon = 'modular_bluemoon/phenyamomota/icon/mob/clothing/shoes.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/phenyamomota/icon/mob/clothing/shoes_digi.dmi'
 	name = "expeditionary boots"
-	desc = "Black hardboots with solid sole."
+	desc = "Черные жесткие ботинки на твердой подошве."
 	icon_state = "combat_exp"
 	item_state = "combat_exp"
 
@@ -117,7 +117,7 @@
 	icon = 'modular_bluemoon/phenyamomota/icon/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_bluemoon/phenyamomota/icon/mob/clothing/suits.dmi'
 	name = "expeditionary armor vest"
-	desc = "Base armor vest designed for ordinary expeditors. With cool speedy violet vertical line."
+	desc = "Базовый бронежилет предназначен для рядовых экспедиторов. С прохладной быстрой фиолетовой вертикальной линией."
 	icon_state = "vest_exp"
 	item_state = "vest_exp"
 	armor_type = /datum/armor/exp
@@ -144,7 +144,7 @@
 	icon = 'modular_bluemoon/phenyamomota/icon/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/phenyamomota/icon/mob/clothing/head.dmi'
 	name = "expeditionary helmet"
-	desc = "Sturdy ballistic helmet with violet protective glass."
+	desc = "Прочный баллистический шлем с фиолетовым защитным стеклом."
 	icon_state = "helmet_exp"
 	item_state = "helmet_exp"
 	armor_type = /datum/armor/exp

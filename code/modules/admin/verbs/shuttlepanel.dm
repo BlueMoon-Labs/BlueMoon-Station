@@ -1,7 +1,7 @@
 /datum/admins/proc/open_shuttlepanel()
 	set category = "Admin.Shuttles"
 	set name = "Shuttle Manipulator"
-	set desc = "Opens the shuttle manipulator UI."
+	set desc = "Открывает пользовательский интерфейс манипулятора шаттла."
 
 	if(!check_rights(R_ADMIN))
 		return

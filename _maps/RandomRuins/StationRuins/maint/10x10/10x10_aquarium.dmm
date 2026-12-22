@@ -103,7 +103,7 @@
 /area/template_noop)
 "t" = (
 /mob/living/simple_animal/crab{
-	desc = "OH GOD HE ATE THEM! HE ATE THEM ALL!"
+	desc = "О БОЖЕ ОН ИХ СЪЕЛ! ОН СЪЕЛ ИХ ВСЕХ!"
 	},
 /turf/open/floor/plating/beach/sand,
 /area/template_noop)
@@ -251,7 +251,7 @@
 /area/template_noop)
 "X" = (
 /obj/item/toy/beach_ball{
-	desc = "The simple beach ball is one of Nanotrasen's most popular products. 'Why do we make beach balls? Because we can! (TM)' - Nanotrasen";
+	desc = "Простой пляжный мяч — один из самых популярных продуктов НаноТрейзен. «Почему мы делаем пляжные мячи? Потому что мы можем! (ТМ)' - НаноТрейзен";
 	item_state = "beachball";
 	name = "Nanotrasen-brand beach ball";
 	pixel_y = 7

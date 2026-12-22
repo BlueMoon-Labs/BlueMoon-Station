@@ -1,7 +1,7 @@
 // ACR-5Mm30
 /obj/item/gun/ballistic/automatic/acr5m30
 	name = "ACR-5m26"
-	desc = "A military service rifle designed by Aussec Armory, outdated by modern standarts. It is still robust enough to deal with assigned combat tasks."
+	desc = "Военная винтовка, разработанная Aussec Armory, устаревшая по современным меркам. Он по-прежнему достаточно прочен для решения поставленных боевых задач."
 	icon_state = "acr5"
 	item_state = "acr5"
 	icon = 'modular_bluemoon/icons/obj/guns/projectile48x32.dmi'
@@ -37,7 +37,7 @@
 //ACR modification for 7.62
 /obj/item/gun/ballistic/automatic/acrm
 	name = "ACR-M"
-	desc = "Famous syndicate assault carabine for boarding parties. Reffited for usage of more common 7.62x39 caliber for active duty in the frontier."
+	desc = "Знаменитый штурмовой карабин синдиката для абордажных групп. Переоборудован для использования более распространенного калибра 7,62x39 для действительной службы на границе."
 	icon_state = "acr5"
 	item_state = "acr5"
 	icon = 'modular_bluemoon/icons/obj/guns/projectile48x32.dmi'
@@ -68,7 +68,7 @@
 // M16A4 and variations
 /obj/item/gun/ballistic/automatic/m16a4
 	name = "\improper M16A4 rifle"
-	desc = "A Solar Federation automatic rifle chambered for the 5.56 round, designed for use by SWAT."
+	desc = "Автоматическая винтовка Солнечной Федерации под патрон 5,56, разработанная для использования спецназом."
 	icon = 'modular_bluemoon/phenyamomota/icon/obj/guns/rifles.dmi'
 	icon_state = "m16"
 	lefthand_file = 'modular_bluemoon/phenyamomota/icon/mob/inhand/guns_lefthand.dmi'
@@ -93,7 +93,7 @@
 ///
 /obj/item/gun/ballistic/automatic/m16a4/tactical
 	name = "\improper tactical M16A4 rifle"
-	desc = "A Solar Federation automatic rifle chambered for the 5.56 round, designed for use by Special Ops."
+	desc = "Автоматическая винтовка Солнечной Федерации под патрон 5,56, разработанная для использования силами специальных операций."
 	icon_state = "m16_tactical"
 	item_state = "m16"
 	burst_size = 3 // EDIT - was "burst_size = 5"
@@ -108,7 +108,7 @@
 ///
 /obj/item/gun/ballistic/automatic/m16a4/stock
 	name = "\improper stock M16A4 rifle"
-	desc = "A Solar Federation automatic rifle chambered for the 5.56 round, just bought from nearest gun-shop."
+	desc = "Автоматическая винтовка Солнечной Федерации под патрон 5,56, только что купленная в ближайшем оружейном магазине."
 	icon_state = "m16_stock"
 	item_state = "m16_stock"
 	burst_size = 3
@@ -124,7 +124,7 @@
 // AK-47 and variations
 /obj/item/gun/ballistic/automatic/ak47
 	name = "\improper AK-47 rifle"
-	desc = "A timeless human design of a carbine chambered for the 7.62 ammo. A weapon so simple that even a child could use it - and they often did. Respected by illegal mercenaries."
+	desc = "Вечная человеческая конструкция карабина под патрон 7,62. Оружие настолько простое, что им мог воспользоваться даже ребенок – и они часто так и делали. Пользуется уважением нелегальных наемников."
 	icon = 'modular_bluemoon/phenyamomota/icon/obj/guns/rifles.dmi'
 	icon_state = "ak47"
 	lefthand_file = 'modular_bluemoon/phenyamomota/icon/mob/inhand/guns_lefthand.dmi'
@@ -152,7 +152,7 @@
 ///
 /obj/item/gun/ballistic/automatic/ak47/akm
 	name = "\improper AKM rifle"
-	desc = "A timeless human design of a carbine chambered for the 7.62 ammo. Imported from far-far-away frontier spaces."
+	desc = "Вечная человеческая конструкция карабина под патрон 7,62. Привезены из далеких приграничных пространств."
 	icon_state = "akm"
 	item_state = "akm"
 
@@ -165,7 +165,7 @@
 ///
 /obj/item/gun/ballistic/automatic/ak47/homemade
 	name = "\improper HomeMade AK-47 rifle"
-	desc = "Kalak-12 with zatvornaya zaderjka like M16. Karch not included."
+	desc = "Калак-12 с затворной задержкой типа М16. Карч не входит в комплект."
 	icon_state = "ak47_hm"
 	item_state = "ak47_hm"
 	burst_size = 3

@@ -31,7 +31,7 @@
 /area/awaymission/wildwest/vault)
 "ah" = (
 /turf/closed/indestructible{
-	desc = "The patterns engraved on the wall seem to shift as you try to focus on them. You feel sick.";
+	desc = "Узоры, выгравированные на стене, кажутся смещающимися, когда вы пытаетесь на них сосредоточиться. Вы чувствуете себя больным.";
 	icon = 'icons/turf/walls/cult_wall.dmi';
 	icon_state = "cult"
 	},
@@ -42,7 +42,7 @@
 /area/awaymission/wildwest/vault)
 "aj" = (
 /obj/machinery/porta_turret/centcom_shuttle/weak{
-	desc = "A turret built with substandard parts and run down further with age.";
+	desc = "Башня построена из некачественных деталей и с возрастом изнашивается.";
 	dir = 5;
 	faction = list("pirate")
 	},
@@ -2785,7 +2785,7 @@
 /area/awaymission/wildwest/mines)
 "jq" = (
 /obj/structure/chair/comfy/shuttle{
-	desc = "A comfortable looking seat that's clearly an upgrade for a Captain.";
+	desc = "Удобное на вид сиденье, которое явно является улучшением для капитана.";
 	dir = 4;
 	name = "Captain's Chair"
 	},
@@ -4076,7 +4076,7 @@
 "oE" = (
 /obj/effect/decal/cleanable/blood,
 /obj/structure/chair/comfy/shuttle{
-	desc = "A comfortable looking seat that's clearly an upgrade for a Captain.";
+	desc = "Удобное на вид сиденье, которое явно является улучшением для капитана.";
 	dir = 4;
 	name = "Captain's Chair"
 	},
@@ -5736,7 +5736,7 @@
 /area/awaymission/wildwest/mines)
 "vC" = (
 /obj/machinery/porta_turret/centcom_shuttle/weak{
-	desc = "A turret built with substandard parts and run down further with age.";
+	desc = "Башня построена из некачественных деталей и с возрастом изнашивается.";
 	dir = 6;
 	faction = list("pirate")
 	},
@@ -7524,7 +7524,7 @@
 "CP" = (
 /obj/effect/decal/cleanable/blood,
 /turf/closed/indestructible{
-	desc = "The patterns engraved on the wall seem to shift as you try to focus on them. You feel sick.";
+	desc = "Узоры, выгравированные на стене, кажутся смещающимися, когда вы пытаетесь на них сосредоточиться. Вы чувствуете себя больным.";
 	icon = 'icons/turf/walls/cult_wall.dmi';
 	icon_state = "cult"
 	},
@@ -10824,7 +10824,7 @@
 /area/awaymission/wildwest/vault)
 "Qa" = (
 /obj/structure/chair/comfy/shuttle{
-	desc = "A comfortable looking seat that's clearly an upgrade for a Captain.";
+	desc = "Удобное на вид сиденье, которое явно является улучшением для капитана.";
 	dir = 4;
 	name = "Captain's Chair"
 	},
@@ -11277,7 +11277,7 @@
 /area/awaymission/wildwest/vault)
 "RX" = (
 /obj/machinery/porta_turret/centcom_shuttle/weak{
-	desc = "A turret built with substandard parts and run down further with age.";
+	desc = "Башня построена из некачественных деталей и с возрастом изнашивается.";
 	dir = 10;
 	faction = list("pirate")
 	},
@@ -12016,7 +12016,7 @@
 /area/awaymission/wildwest/mines)
 "UH" = (
 /obj/machinery/porta_turret/centcom_shuttle/weak{
-	desc = "A turret built with substandard parts and run down further with age.";
+	desc = "Башня построена из некачественных деталей и с возрастом изнашивается.";
 	dir = 9;
 	faction = list("pirate")
 	},
@@ -12240,7 +12240,7 @@
 /area/awaymission/wildwest/mines)
 "VC" = (
 /obj/structure/chair/comfy/shuttle{
-	desc = "A comfortable looking seat that's clearly an upgrade for a Captain.";
+	desc = "Удобное на вид сиденье, которое явно является улучшением для капитана.";
 	dir = 4;
 	name = "Captain's Chair"
 	},

@@ -12,7 +12,7 @@
  */
 /obj/structure/alien/resin/flower_bud //inheriting basic attack/damage stuff from alien structures
 	name = "flower bud"
-	desc = "A large pulsating plant..."
+	desc = "Большое пульсирующее растение..."
 	icon = 'icons/effects/spacevines.dmi'
 	icon_state = "bud0"
 	layer = SPACEVINE_MOB_LAYER
@@ -63,7 +63,7 @@
 /obj/effect/ebeam/vine
 	name = "thick vine"
 	mouse_opacity = MOUSE_OPACITY_ICON
-	desc = "A thick vine, painful to the touch."
+	desc = "Толстая лоза, болезненная на ощупь."
 
 /obj/effect/ebeam/vine/Initialize(mapload)
 	. = ..()
@@ -94,7 +94,7 @@
  */
 /mob/living/simple_animal/hostile/venus_human_trap
 	name = "venus human trap"
-	desc = "Now you know how the fly feels."
+	desc = "Теперь вы знаете, что чувствует муха."
 	icon = 'icons/effects/spacevines.dmi'
 	icon_state = "venus_human_trap"
 	health_doll_icon = "venus_human_trap"

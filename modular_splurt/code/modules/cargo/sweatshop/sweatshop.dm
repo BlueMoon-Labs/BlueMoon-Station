@@ -1,13 +1,13 @@
 //THE TOOLS
 /obj/item/carpentry
 	name = "carpentry"
-	desc = "You shouldn't be seeing this!"
+	desc = "Вы не должны этого видеть!"
 	icon = 'modular_splurt/icons/obj/cargo/sweatshop/sweatshop.dmi'
 	usesound = list('sound/effects/picaxe1.ogg', 'sound/effects/picaxe2.ogg', 'sound/effects/picaxe3.ogg')
 
 /obj/item/carpentry/handsaw
 	name = "handsaw"
-	desc = "A shoddy tool used to process wood into smaller segments."
+	desc = "Дрянной инструмент, используемый для обработки древесины на более мелкие сегменты."
 	icon_state = "handsaw"
 	slot_flags = ITEM_SLOT_BACK
 	force = 8
@@ -18,7 +18,7 @@
 
 /obj/item/carpentry/hammer
 	name = "hammer"
-	desc = "A tool used to manually bash nails into place."
+	desc = "Инструмент, используемый для забивания гвоздей вручную."
 	icon_state = "hammer"
 	slot_flags = ITEM_SLOT_BELT
 	force = 7
@@ -29,7 +29,7 @@
 
 /obj/item/carpentry/glue
 	name = "glue"
-	desc = "Used to haphazardly stick things together; secured by the toughest Monkey Glue(TM)."
+	desc = "Используется для беспорядочного склеивания вещей; закреплено самым прочным клеем Monkey Glue™."
 	icon_state = "glue"
 	force = 0
 	sharpness = FALSE
@@ -39,7 +39,7 @@
 
 /obj/item/carpentry/borer
 	name = "manual borer"
-	desc = "An incredibly awful tool used to manually drill holes into something... Surely there's a better option."
+	desc = "Невероятно ужасный инструмент, которым вручную просверливают отверстия... Конечно, есть вариант получше."
 	icon_state = "borer"
 	force = 3
 	sharpness = TRUE
@@ -49,7 +49,7 @@
 
 /obj/item/carpentry/sandpaper
 	name = "sandpaper strip"
-	desc = "A strip of sandpaper, commonly used for sanding down rough surfaces into a more smooth shape."
+	desc = "Полоса наждачной бумаги, обычно используемая для шлифования шероховатых поверхностей до более гладкой формы."
 	icon_state = "sandpaper"
 	force = 1
 	sharpness = FALSE
@@ -59,7 +59,7 @@
 
 /obj/item/nails
 	name = "metal nails"
-	desc = "A bunch of nails, used for hammering into things."
+	desc = "Связка гвоздей, которыми забивают предметы."
 	icon = 'modular_splurt/icons/obj/cargo/sweatshop/sweatshop.dmi'
 	icon_state = "nails"
 	force = 0
@@ -70,7 +70,7 @@
 
 /obj/item/cushion
 	name = "Basic Cushion"
-	desc = "Beats sitting on the floor."
+	desc = "Бьется сидя на полу."
 	icon = 'modular_splurt/icons/obj/cargo/sweatshop/cloth.dmi'
 	icon_state = "clothcushion"
 	force = 0
@@ -80,7 +80,7 @@
 
 /obj/item/cushion/silk
 	name = "Silk Cushion"
-	desc = "How'd it turn red?!"
+	desc = "Как он стал красным?!"
 	icon_state = "silkcushion"
 
 //BASIC RECIPES - To do, add sound. As well as refactor everything in a more smart way so we can add the possibility of multiple wood types in the future.

@@ -4,7 +4,7 @@
 
 /obj/machinery/computer/custom_shuttle
 	name = "nanotrasen shuttle flight controller"
-	desc = "A terminal used to fly shuttles defined by the Shuttle Zoning Designator"
+	desc = "Терминал, используемый для полетов шаттлов, определенных указателем зонирования шаттлов."
 	circuit = /obj/item/circuitboard/computer/shuttle/flight_control
 	icon_screen = "shuttle"
 	icon_keyboard = "tech_key"
@@ -224,7 +224,7 @@
 //Custom shuttle docker locations
 /obj/machinery/computer/camera_advanced/shuttle_docker/custom
 	name = "Shuttle Navigation Computer"
-	desc = "Used to designate a precise transit location for private ships."
+	desc = "Используется для обозначения точного места транзита частных судов."
 	lock_override = NONE
 	whitelist_turfs = list(/turf/open/space,
 		/turf/open/lava,

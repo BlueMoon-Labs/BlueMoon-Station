@@ -953,7 +953,7 @@
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "spacehotelwindow";
 	name = "Space Protection Shutters";
-	desc = "ask a manager to close this, if need."
+	desc = "попросите менеджера закрыть это, если необходимо."
 	},
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/bluemoon/hotel/dock)
@@ -1970,7 +1970,7 @@
 	dir = 8
 	},
 /obj/machinery/telecomms/relay/preset/ruskie{
-	desc = "A mighty piece of hardware used to send massive amounts of data far away. This one seems to be tuned to pick up any nearby Nanotrasen equipment!";
+	desc = "Мощное оборудование, используемое для отправки огромных объемов данных на большие расстояния. Похоже, он настроен на то, чтобы подобрать любое находящееся поблизости оборудование НаноТрейзен!";
 	id = "Twin Spires Relay";
 	name = "NT-Auth Telecoms Linkup"
 	},
@@ -2762,7 +2762,7 @@
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "spacehotelwindow";
 	name = "Space Protection Shutters";
-	desc = "ask a manager to close this, if need."
+	desc = "попросите менеджера закрыть это, если необходимо."
 	},
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/bluemoon/hotel/guestroom)
@@ -2890,7 +2890,7 @@
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "spacehotelwindow";
 	name = "Space Protection Shutters";
-	desc = "ask a manager to close this, if need."
+	desc = "попросите менеджера закрыть это, если необходимо."
 	},
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/bluemoon/hotel/workroom)
@@ -3623,7 +3623,7 @@
 	specialfunctions = 4
 	},
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /turf/open/floor/carpet/black,
@@ -4832,7 +4832,7 @@
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "spacehotelwindow";
 	name = "Space Protection Shutters";
-	desc = "ask a manager to close this, if need."
+	desc = "попросите менеджера закрыть это, если необходимо."
 	},
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/bluemoon/hotel/bar)
@@ -6530,7 +6530,7 @@
 /area/ruin/space/has_grav/bluemoon/hotel/pool)
 "Jh" = (
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /mob/living/simple_animal/pet/cat{
@@ -6775,7 +6775,7 @@
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "spacehotelwindow";
 	name = "Space Protection Shutters";
-	desc = "ask a manager to close this, if need."
+	desc = "попросите менеджера закрыть это, если необходимо."
 	},
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/bluemoon/hotel)
@@ -8048,7 +8048,7 @@
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "spacehotelwindow";
 	name = "Space Protection Shutters";
-	desc = "ask a manager to close this, if need."
+	desc = "попросите менеджера закрыть это, если необходимо."
 	},
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/bluemoon/hotel/pool)
@@ -8152,7 +8152,7 @@
 /area/ruin/space/has_grav/bluemoon/hotel/workroom)
 "RV" = (
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /mob/living/simple_animal/bot/medbot{
@@ -8444,7 +8444,7 @@
 	name = "Space Window Shutters";
 	pixel_y = -11;
 	pixel_x = 6;
-	desc = "In case of a window breach, press this."
+	desc = "В случае разбития окна нажмите эту кнопку."
 	},
 /obj/item/stack/spacecash/c1000,
 /obj/item/stack/sheet/mineral/silver{

@@ -1,6 +1,6 @@
 /obj/item/tank/jetpack
 	name = "jetpack (empty)"
-	desc = "A tank of compressed gas for use as propulsion in zero-gravity areas. Use with caution."
+	desc = "Резервуар со сжатым газом для использования в качестве двигателя в условиях невесомости. Используйте с осторожностью."
 	icon_state = "jetpack"
 	item_state = "jetpack"
 	lefthand_file = 'icons/mob/inhands/equipment/jetpacks_lefthand.dmi'
@@ -147,7 +147,7 @@
 
 /obj/item/tank/jetpack/improvised
 	name = "improvised jetpack"
-	desc = "A jetpack made from two air tanks, a fire extinguisher and some atmospherics equipment. It doesn't look like it can hold much."
+	desc = "Реактивный ранец, состоящий из двух баллонов с воздухом, огнетушителя и атмосферного оборудования. Не похоже, что он сможет выдержать много."
 	icon_state = "jetpack-improvised"
 	item_state = "jetpack-sec"
 	volume = 30 //normal jetpacks have 70 volume
@@ -164,7 +164,7 @@
 
 /obj/item/tank/jetpack/void
 	name = "void jetpack (oxygen)"
-	desc = "It works well in a void."
+	desc = "Это хорошо работает в пустоте."
 	volume = 60
 	icon_state = "jetpack-void"
 	item_state =  "jetpack-void"
@@ -172,13 +172,13 @@
 
 /obj/item/tank/jetpack/oxygen
 	name = "jetpack (oxygen)"
-	desc = "A tank of compressed oxygen for use as propulsion in zero-gravity areas. Use with caution."
+	desc = "Баллон со сжатым кислородом для использования в качестве двигателя в условиях невесомости. Используйте с осторожностью."
 	icon_state = "jetpack"
 	item_state = "jetpack"
 
 /obj/item/tank/jetpack/oxygen/harness
 	name = "jet harness (oxygen)"
-	desc = "A lightweight tactical harness, used by those who don't want to be weighed down by traditional jetpacks."
+	desc = "Легкая тактическая подвеска, используемая теми, кто не хочет отягощаться традиционными реактивными ранцами."
 	icon_state = "jetpack-mini"
 	item_state = "jetpack-mini"
 	volume = 50
@@ -188,7 +188,7 @@
 
 /obj/item/tank/jetpack/oxygen/captain
 	name = "\improper Captain's jetpack"
-	desc = "A compact, lightweight jetpack containing a high amount of compressed oxygen."
+	desc = "Компактный и легкий реактивный ранец, содержащий большое количество сжатого кислорода."
 	icon_state = "jetpack-captain"
 	item_state = "jetpack-captain"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -197,14 +197,14 @@
 
 /obj/item/tank/jetpack/oxygen/security
 	name = "security jetpack (oxygen)"
-	desc = "A tank of compressed oxygen for use as propulsion in zero-gravity areas by security forces."
+	desc = "Баллон со сжатым кислородом для использования силами безопасности в качестве двигателя в зонах невесомости."
 	icon_state = "jetpack-sec"
 	item_state = "jetpack-sec"
 	full_speed = TRUE
 
 /obj/item/tank/jetpack/carbondioxide
 	name = "jetpack (carbon dioxide)"
-	desc = "A tank of compressed carbon dioxide for use as propulsion in zero-gravity areas. Painted black to indicate that it should not be used as a source for internals."
+	desc = "Резервуар со сжатым углекислым газом для использования в качестве двигателя в условиях невесомости. Окрашен в черный цвет, чтобы указать, что его не следует использовать в качестве источника внутренних компонентов."
 	icon_state = "jetpack-black"
 	item_state =  "jetpack-black"
 	distribute_pressure = 0
@@ -212,12 +212,12 @@
 
 /obj/item/tank/jetpack/carbondioxide/eva
 	name = "surplus jetpack (carbon dioxide)"
-	desc = "A tank of compressed carbon dioxide for use as propulsion in zero-gravity areas. Painted black to indicate that it should not be used as a source for internals. Rated for less than stellar EVA speeds!"
+	desc = "Резервуар со сжатым углекислым газом для использования в качестве двигателя в условиях невесомости. Окрашен в черный цвет, чтобы указать, что его не следует использовать в качестве источника внутренних компонентов. Рассчитан на менее звездную скорость выхода в открытый космос!"
 	full_speed = FALSE
 
 /obj/item/tank/jetpack/suit
 	name = "hardsuit jetpack upgrade"
-	desc = "A modular, compact set of thrusters designed to integrate with a hardsuit. It is fueled by a tank inserted into the suit's storage compartment."
+	desc = "Модульный компактный набор подруливающих устройств, предназначенный для интеграции со скафандром. Он питается из бака, вставленного в отсек для хранения костюма."
 	icon_state = "jetpack-mining"
 	item_state = "jetpack-black"
 	w_class = WEIGHT_CLASS_NORMAL

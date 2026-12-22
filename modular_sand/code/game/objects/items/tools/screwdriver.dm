@@ -1,6 +1,6 @@
 /obj/item/screwdriver/makeshift
 	name = "Makeshift Screwdriver"
-	desc = "It's a metal rod with a crudely hammered tip."
+	desc = "Это металлический стержень с грубо отчеканенным кончиком."
 	icon = 'modular_sand/icons/obj/tools.dmi'
 	icon_state = "screwdriver"
 	random_color = FALSE

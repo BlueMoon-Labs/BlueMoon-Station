@@ -7,7 +7,7 @@ GLOBAL_DATUM(character_directory, /datum/character_directory)
 /client/verb/show_character_directory()
 	set name = "Character Directory"
 	set category = "OOC"
-	set desc = "Shows a listing of all active characters, along with their associated OOC notes, flavor text, and more."
+	set desc = "Показывает список всех активных персонажей, а также связанные с ними примечания OOC, особый текст и многое другое."
 
 	// This is primarily to stop malicious users from trying to lag the server by spamming this verb
 	if(!COOLDOWN_FINISHED(src, char_directory_cooldown))

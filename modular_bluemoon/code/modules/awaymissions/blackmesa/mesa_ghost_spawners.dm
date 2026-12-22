@@ -120,7 +120,7 @@
 /obj/item/card/id/away/mesasci
 	name = "Black mesa scientist"
 	assignment = "Black mesa scientist"
-	desc = "An access card designated for \"the science team\". You are forgotten basically immediately when it comes to the lab."
+	desc = "Карта доступа, предназначенная для \", научной группы \". О вас практически сразу забывают, когда дело доходит до лаборатории."
 	access = list(ACCESS_ROBOTICS, ACCESS_AWAY_GENERAL, ACCESS_WEAPONS)
 
 //охрана
@@ -150,7 +150,7 @@
 /obj/item/card/id/away/mesasec
 	name = "Black mesa security id card"
 	assignment = "Black mesa security guard"
-	desc = "An access card designated for \"security members\". Everyone wants your guns, partner. Yee-haw."
+	desc = "Карта доступа, предназначенная для членов службы безопасности \"\". Всем нужно твое оружие, партнер. Угу."
 	access = list(ACCESS_AWAY_GENERAL, ACCESS_BRIG, ACCESS_WEAPONS, ACCESS_SEC_DOORS, ACCESS_SECURITY)
 
 //одежда?
@@ -165,7 +165,7 @@
 
 /obj/item/storage/backpack/satchel/blueshield/mesasec
 	name = "Black mesa security guard satchel"
-	desc = "A robust satchel for security guard related needs."
+	desc = "Прочная сумка для нужд охраны."
 
 /obj/item/clothing/under/rank/rnd/scientist/halflife
 	name = "science team costume"
@@ -211,7 +211,7 @@
 /obj/item/card/id/away/mesadirector
 	name = "Black mesa sector H director id card"
 	assignment = "Black mesa sector H director"
-	desc = "An access card designated for \"the sector H director\". The whole facility answers to you. Or at least it did."
+	desc = "Карта доступа, предназначенная для \", директора сектора H \". Весь объект отвечает за вас. Или, по крайней мере, так оно и было."
 	access = list(ACCESS_AWAY_GENERAL, ACCESS_SEC_DOORS, ACCESS_SECURITY, ACCESS_BRIG, ACCESS_ROBOTICS, ACCESS_AWAY_GENERAL, ACCESS_WEAPONS, ACCESS_RD)
 
 

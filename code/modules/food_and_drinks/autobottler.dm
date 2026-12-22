@@ -1,6 +1,6 @@
 /obj/machinery/rnd/production/protolathe/department/autobottler //We want to link with Rnd
 	name = "auto bottler"
-	desc = "Takes glass, metal and booze to make exports."
+	desc = "Для экспорта требуется стекло, металл и выпивка."
 	icon_state = "protolathe"
 	circuit = /obj/item/circuitboard/machine/autobottler
 	categories = list(

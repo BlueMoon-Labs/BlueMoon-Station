@@ -4,7 +4,7 @@ Difficulty: Extremely Hard
 
 /mob/living/simple_animal/hostile/megafauna/demonic_frost_miner
 	name = "demonic-frost miner"
-	desc = "An extremely geared miner, driven crazy or possessed by the demonic forces here, either way a terrifying enemy."
+	desc = "Чрезвычайно подготовленный шахтер, сошедший с ума или одержимый демоническими силами, в любом случае ужасный враг."
 	health = 1900
 	maxHealth = 1900
 	icon_state = "demonic_miner"
@@ -311,7 +311,7 @@ Difficulty: Extremely Hard
 
 /obj/item/resurrection_crystal
 	name = "resurrection crystal"
-	desc = "When used by anything holding it, this crystal gives them a second chance at life if they die."
+	desc = "При использовании кем-либо, удерживающим его, этот кристалл дает им второй шанс на жизнь, если они умрут."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "demonic_crystal"
 
@@ -339,7 +339,7 @@ Difficulty: Extremely Hard
 
 /obj/item/clothing/shoes/winterboots/ice_boots/speedy
 	name = "cursed ice hiking boots"
-	desc = "A pair of winter boots contractually made by a devil, they cannot be taken off once put on."
+	desc = "Пара зимних ботинок, изготовленных по контракту дьяволом, их нельзя снять, если надеть."
 	slowdown = SHOES_SPEED_SLIGHT
 
 /obj/item/clothing/shoes/winterboots/ice_boots/speedy/Initialize(mapload)
@@ -348,7 +348,7 @@ Difficulty: Extremely Hard
 
 /obj/item/pickaxe/drill/jackhammer/demonic
 	name = "demonic jackhammer"
-	desc = "Cracks rocks at an inhuman speed, as well as being enhanced for combat purposes."
+	desc = "Трещины раскачиваются с нечеловеческой скоростью, а также совершенствуются для боевых целей."
 	toolspeed = 0
 
 /obj/item/pickaxe/drill/jackhammer/demonic/Initialize(mapload)
@@ -358,7 +358,7 @@ Difficulty: Extremely Hard
 
 /obj/item/crusher_trophy/ice_block_talisman
 	name = "ice block talisman"
-	desc = "A glowing trinket that a demonic miner had on him, it seems he couldn't utilize it for whatever reason."
+	desc = "Светящаяся безделушка, которую носил с собой демон-шахтер, кажется, он не мог использовать ее по какой-то причине."
 	icon_state = "ice_trap_talisman"
 	denied_type = /obj/item/crusher_trophy/ice_block_talisman
 
@@ -378,7 +378,7 @@ Difficulty: Extremely Hard
 
 /atom/movable/screen/alert/status_effect/ice_block_talisman
 	name = "Frozen Solid"
-	desc = "You're frozen inside an ice cube, and cannot move!"
+	desc = "Вы заморожены внутри кубика льда и не можете пошевелиться!"
 	icon_state = "frozen"
 
 /datum/status_effect/ice_block_talisman/on_apply()

@@ -1,13 +1,13 @@
 /obj/item/implant/tracking
 	name = "tracking implant"
-	desc = "Track with this."
+	desc = "Следите за этим."
 	activated = FALSE
 	var/lifespan_postmortem = 10 MINUTES //for how many deciseconds after user death will the implant work?
 	var/allow_teleport = FALSE //will people implanted with this act as teleporter beacons?
 
 /obj/item/implant/tracking/c38
 	name = "TRAC implant"
-	desc = "A smaller tracking implant that supplies power for only a few minutes."
+	desc = "Меньший следящий имплант, который подает питание всего на несколько минут."
 	var/lifespan = 5 MINUTES //how many deciseconds does the implant last?
 	allow_teleport = TRUE
 
@@ -35,7 +35,7 @@
 
 /obj/item/implant/gps
 	name = "\improper GPS implant"
-	desc = "Track with this and a GPS."
+	desc = "Отслеживайте с помощью этого и GPS."
 	activated = FALSE
 	var/obj/item/gps/internal/mining/real_gps
 
@@ -76,5 +76,5 @@
 
 /obj/item/implantcase/track
 	name = "implant case - 'Tracking'"
-	desc = "A glass case containing a tracking implant."
+	desc = "Стеклянный ящик с трекинговым имплантатом."
 	imp_type = /obj/item/implant/tracking

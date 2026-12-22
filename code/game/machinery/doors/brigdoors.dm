@@ -17,7 +17,7 @@
 	name = "Door Timer"
 	icon = 'icons/obj/status_display.dmi'
 	icon_state = "frame"
-	desc = "A remote control for a door."
+	desc = "Пульт дистанционного управления для двери."
 	req_access = list(ACCESS_BRIG)
 	anchored = 1    		// can't pick it up
 	density = 0       		// can walk through it.

@@ -43,7 +43,7 @@
 
 /obj/effect/tear
 	name="Dimensional Tear"
-	desc="A tear in the dimensional fabric of space and time."
+	desc="Разрыв в пространственной ткани пространства и времени."
 	icon='icons/effects/tear.dmi'
 	icon_state="tear"
 	density = 0

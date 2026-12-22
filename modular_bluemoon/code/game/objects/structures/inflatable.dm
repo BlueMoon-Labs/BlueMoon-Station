@@ -1,7 +1,7 @@
 // Inflatable barriers and their folded forms, ported from Paradise.
 /obj/item/inflatable
 	name = "inflatable wall"
-	desc = "A folded membrane which rapidly expands into a large cubical shape on activation."
+	desc = "Складчатая мембрана, которая при активации быстро расширяется до большой кубической формы."
 	icon = 'modular_bluemoon/icons/obj/structures/inflatable.dmi'
 	icon_state = "folded_wall"
 	w_class = WEIGHT_CLASS_SMALL
@@ -33,7 +33,7 @@
 /obj/structure/inflatable
 	armor_type = /datum/armor/inflatable
 	name = "inflatable wall"
-	desc = "An inflated membrane. Do not puncture."
+	desc = "Надутая мембрана. Не прокалывайте."
 	anchored = TRUE
 	density = TRUE
 	max_integrity = 50
@@ -113,7 +113,7 @@
 
 /obj/item/inflatable/door
 	name = "inflatable door"
-	desc = "A folded membrane which rapidly expands into a simple door on activation."
+	desc = "Складчатая мембрана, которая при активации быстро расширяется в простую дверь."
 	icon_state = "folded_door"
 	structure_path = /obj/structure/inflatable/door
 
@@ -181,7 +181,7 @@
 
 /obj/item/inflatable/torn
 	name = "torn inflatable wall"
-	desc = "A folded membrane which rapidly expands into a large cubical shape on activation. It is too torn to be usable."
+	desc = "Складчатая мембрана, которая при активации быстро расширяется до большой кубической формы. Он слишком порван, чтобы его можно было использовать."
 	icon_state = "folded_wall_torn"
 	structure_path = null
 
@@ -191,7 +191,7 @@
 
 /obj/item/inflatable/door/torn
 	name = "torn inflatable door"
-	desc = "A folded membrane which rapidly expands into a simple door on activation. It is too torn to be usable."
+	desc = "Складчатая мембрана, которая при активации быстро расширяется в простую дверь. Он слишком порван, чтобы его можно было использовать."
 	icon_state = "folded_door_torn"
 	structure_path = null
 
@@ -201,7 +201,7 @@
 
 /obj/item/storage/briefcase/inflatable
 	name = "inflatable barrier case"
-	desc = "Contains inflatable walls and doors."
+	desc = "Содержит надувные стены и двери."
 	icon_state = "inf_box"
 	item_state = "syringe_kit"
 	w_class = WEIGHT_CLASS_SMALL
@@ -223,7 +223,7 @@
 
 /obj/item/storage/briefcase/inflatable_mini
 	name = "emergency barrier case"
-	desc = "Contains inflatable walls and doors."
+	desc = "Содержит надувные стены и двери."
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "inf_box_mini"
 	item_state = "syringe_kit"
@@ -245,7 +245,7 @@
 
 /obj/item/storage/briefcase/inflatable_airbag
 	name = "emergency airbag case"
-	desc = "Contains emergency airbags."
+	desc = "Содержит аварийные подушки безопасности."
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "inf_box_airbag"
 	item_state = "syringe_kit"

@@ -11,7 +11,7 @@
 
 /obj/item/clothing/mask/magickitsune
 	name = "Magical Kitsune Mask"
-	desc = "An oriental styled porcelain mask, this one is white and red. You can feel ancient power emitting from it!"
+	desc = "Фарфоровая маска в восточном стиле, бело-красная. Вы можете почувствовать, как от него исходит древняя сила!"
 	icon_state = "magickitsunemask"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/mask.dmi'
@@ -61,7 +61,7 @@
 
 /obj/item/clothing/mask/gas/syndicate/cool_version/mihana_mask
 	name = "Andromeda Mask"
-	desc = "A close-fitting tactical mask that can be connected to an air supply."
+	desc = "Плотно прилегающая тактическая маска, которую можно подключить к системе подачи воздуха."
 	icon_state = "mihana_mask"
 
 /obj/item/clothing/mask/gas/syndicate/ataraxia_mask
@@ -102,7 +102,7 @@
 
 /obj/item/clothing/mask/gas/srt_mask
 	name = "SRT Balaclava with Eye patch"
-	desc = "Ordinary Balaclava with non-ordinary Eyepatch. It's is an optoelectronic device invented by Unknown Syndicate company. The Device appeared similar to a plastic eye patch, with text of the device name and serial number printed on the front, with a small camera lens positioned below. It can detect in body temperature, heart rate and sweat secretion to calculate a subject's physical and emotional state. "
+	desc = "Обычная Балаклава с необычной повязкой на глазу. Это оптоэлектронное устройство, изобретенное компанией Unknown Syndicate. Устройство выглядело как пластиковая повязка на глазу, с текстом названия устройства и серийным номером, напечатанным спереди, и небольшим объективом камеры, расположенным ниже. Он может определять температуру тела, частоту сердечных сокращений и выделение пота, чтобы рассчитать физическое и эмоциональное состояние субъекта. "
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/mask.dmi'
 	icon_state = "srt_mask"
@@ -110,8 +110,8 @@
 
 /obj/item/clothing/mask/gas/syndicate/hahun_mask/eo95_mask
 	name = "EO-95 mask"
-	desc = "A mask with ariral design, emits  a strange purple particles around it, allow the user to breath more cleaner air, \
-			that would be safer for it's owner because of anatomy of arirals."
+	desc = "Маска с дизайном ariral излучает вокруг себя странные фиолетовые частицы, позволяя пользователю дышать более чистым воздухом, \
+			, что будет безопаснее для ее владельца из-за анатомии ariral."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/mask.dmi'
 	icon_state = "eo-95_mask"
@@ -137,7 +137,7 @@
 
 /obj/item/clothing/mask/breath/gestapo
 	name = "Truth Enforcer mask"
-	desc = "Filter their thoughts"
+	desc = "Фильтруйте их мысли"
 	icon_state = "gestapo_mask"
 	item_state = "gestapo_mask"
 	icon = 'modular_bluemoon/icons/obj/clothing/masks.dmi'
@@ -147,7 +147,7 @@
 
 /obj/item/clothing/mask/gas/syndicate/cool_version/winter_mask
 	name = "Ami's Winter Mask"
-	desc = "If you look closely, the owner's name, Ami'Ira Vel'Ssaran, is written on the inside of the mask. On the outside, it's a regular white military-style mask."
+	desc = "Если присмотреться, то на внутренней стороне маски написано имя владельца, Ами'Ира Вел'Ссаран. Внешне это обычная белая маска в стиле милитари."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/mask.dmi'
 	icon_state = "winter_mask"
@@ -187,7 +187,7 @@
 
 /obj/item/modkit/star_dust_kit
 	name = "\"Star dust\" rebriser mask Kit"
-	desc = "A modkit for making a Security Gas Mask into a \"Star dust\" rebriser mask."
+	desc = "Модкит для превращения защитного противогаза в маску ребрайзера \"Star Dust\"."
 	icon_state = "gas-mask_kit"
 	product = /obj/item/clothing/mask/gas/sechailer/star_dust
 	fromitem = list(/obj/item/clothing/mask/gas/sechailer)
@@ -202,7 +202,7 @@
 
 /obj/item/clothing/mask/gas/half_mask_skull
     name = "Skull Gaiter"
-    desc = "Gaiter made from high-quality materials. On the inside, there is a label: Harr."
+    desc = "Гетры изготовлены из высококачественных материалов. Внутри имеется этикетка: Harr."
     actions_types = list(/datum/action/item_action/adjust)
     icon_state = "half_mask_skull"
     item_state = "half_mask_skull"
@@ -227,7 +227,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 
 /obj/item/modkit/melatonin_gasmask_kit
 	name = "Dishonored \"Star Dust\" Combat Rebreather Kit"
-	desc = "A modkit for making a Security Gas Mask into a Dishonored \"Star Dust\" Combat Rebreather."
+	desc = "Модкомплект для превращения защитного противогаза в боевой ребризер Dishonored \"Star Dust\"."
 	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
 	icon_state = "melatonin_modkit"
 	product = /obj/item/clothing/mask/gas/sechailer/melatonin
@@ -243,7 +243,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 
 /obj/item/clothing/mask/gas/syndicate/hahun_mask
 	name = "MI13 infiltrator mask"
-	desc = "High-quality mask made of expensive materials, has a filtration system, as well as improved scanning of the environment. There are three lenses that shimmer red."
+	desc = "Качественная маска изготовлена из дорогих материалов, имеет систему фильтрации, а также улучшенное сканирование окружающей среды. Есть три линзы, которые мерцают красным."
 	icon = 'modular_bluemoon/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/masks.dmi'
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_lefthand.dmi'
@@ -286,16 +286,16 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 
 /obj/item/clothing/mask/gas/syndicate/hahun_mask/eidovox
 	name = "EIDOVOX Type-3"
-	desc = "A sealed, seamless shell with no visible apertures. The visor is a solid, matte surface — almost alive — reacting to light and movement, concealing the operator’s gaze behind a mirror \
-			of void. Lateral filtration conduits connect to a rear-mounted respiratory capsule, integrated directly into the cervical interface. The soft hum within isn’t the sound of filters — it’s the presence of active neural scanning. \
-			On the left side, the Eidolon insignia is etched into pseudo-osseous polymer. Fine strands of bioluminescent tracer lines arc across the surface, responding to the wearer’s vitals."
+	desc = "Герметичная бесшовная оболочка без видимых отверстий. Визор представляет собой твердую, матовую поверхность — почти живую — реагирующую на свет и движение, скрывающую взгляд оператора за зеркалом \
+			пустоты. Боковые фильтрационные каналы подключаются к установленной сзади дыхательной капсуле, встроенной непосредственно в шейный интерфейс. Мягкий гул внутри — это не звук фильтров, а присутствие активного нейронного сканирования. \
+			С левой стороны на псевдокостном полимере выгравирован знак Эйдолона. Тонкие нити биолюминесцентных индикаторных линий проходят по поверхности, реагируя на жизненно важные функции владельца."
 	icon_state = "hahun_eidovox"
 	item_state = "hahun_eidovox"
 
 /////////////////////////////////////////////////////
 /obj/item/clothing/mask/gas/syndicate/legion
 	name = "Frank mask"
-	desc = "A mad smile that haunts its victims in their nightmares."
+	desc = "Безумная улыбка, преследующая своих жертв в кошмарах."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask/legion.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/mask/legion.dmi'
 	icon_state = "frank"
@@ -342,7 +342,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 
 /obj/item/clothing/mask/gas/syndicate/pmc_skull_mask
 	name = "Skull mask"
-	desc = "No fear, no regrets, no mercy."
+	desc = "Ни страха, ни сожалений, ни пощады."
 	icon_state = "pmc_skull_mask"
 	item_state = null
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask.dmi'
@@ -357,7 +357,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 
 /obj/item/clothing/mask/gas/syndicate/wypmc_gasmask
 	name = "Arctic PMC gasmask"
-	desc = "A specialized gas mask for special police units. It is a fairly good individual means of protection for the respiratory system, eyes, and face from toxic substances, radioactive dust, and combustion products."
+	desc = "Специализированный противогаз для специальных подразделений полиции. Это достаточно хорошее индивидуальное средство защиты органов дыхания, глаз и лица от токсичных веществ, радиоактивной пыли и продуктов горения."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/masks.dmi'
 	icon_state = "wypmcgasmask"

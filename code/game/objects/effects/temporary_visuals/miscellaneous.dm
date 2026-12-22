@@ -142,7 +142,7 @@
 
 /obj/effect/temp_visual/bsa_splash
 	name = "\improper Bluespace energy wave"
-	desc = "A massive, rippling wave of bluepace energy, all rapidly exhausting itself the moment it leaves the concentrated beam of light."
+	desc = "Массивная, пульсирующая волна энергии синего пространства, быстро истощающая себя в тот момент, когда она покидает концентрированный луч света."
 	icon = 'icons/effects/beam_splash.dmi'
 	icon_state = "beam_splash_l"
 	layer = ABOVE_ALL_MOB_LAYER
@@ -194,7 +194,7 @@
 	icon_state = "phaseout"
 
 /obj/effect/temp_visual/decoy
-	desc = "It's a decoy!"
+	desc = "Это приманка!"
 	duration = 15
 
 /obj/effect/temp_visual/decoy/Initialize(mapload, atom/mimiced_atom)

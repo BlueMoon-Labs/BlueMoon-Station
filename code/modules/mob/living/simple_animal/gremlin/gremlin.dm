@@ -9,7 +9,7 @@ GLOBAL_LIST(bad_gremlin_items)
 
 /mob/living/simple_animal/hostile/gremlin
 	name = "gremlin"
-	desc = "This tiny creature finds great joy in discovering and using technology. Nothing excites it more than pushing random buttons on a computer to see what it might do."
+	desc = "Это крошечное существо находит огромную радость в открытии и использовании технологий. Ничто не волнует его больше, чем нажатие случайных кнопок на компьютере, чтобы посмотреть, что он может сделать."
 	icon = 'icons/mob/mob.dmi'
 	icon_state = "gremlin"
 	icon_living = "gremlin"

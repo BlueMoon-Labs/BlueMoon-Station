@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/hellhound
 	name = "Hell Hound"
-	desc = "A massive, firey wolf like creature with powerful muscles, magama-hot claws, and aggression to match."
+	desc = "Массивное, огненное волкоподобное существо с мощными мускулами, раскаленными как магама когтями и соответствующей агрессией."
 	icon = 'modular_splurt/icons/mobs/werewolf.dmi'
 	icon_state = "Hell_Hound_idle"
 	icon_living = "Hell_Hound_idle"
@@ -50,7 +50,7 @@
 
 /mob/living/simple_animal/hostile/hellhound/pacifist
 	name = "Friendly Hell Hound"
-	desc = "A massive, firey wolf like creature with powerful muscles, magama-hot claws, and aggression to match."
+	desc = "Массивное, огненное волкоподобное существо с мощными мускулами, раскаленными как магама когтями и соответствующей агрессией."
 	werewolf_mode = "friendly"
 	friendly_verb_continuous = "howls at"
 	friendly_verb_simple = "howl at"

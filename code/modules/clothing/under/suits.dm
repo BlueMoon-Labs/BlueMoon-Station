@@ -1,14 +1,14 @@
 
 /obj/item/clothing/under/suit/white_on_white
 	name = "white suit"
-	desc = "A white suit, suitable for an excellent host."
+	desc = "Белый костюм, подойдет отличному хозяину."
 	icon_state = "scratch"
 	item_state = "scratch"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/suit/white_on_white/skirt
 	name = "white suitskirt"
-	desc = "A white suitskirt, suitable for an excellent host."
+	desc = "Белая костюмная юбка подойдет отличной хозяйке."
 	icon_state = "white_suit_skirt"
 	item_state = "scratch"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -18,96 +18,96 @@
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/suit/sl
-	desc = "It's a very amish looking suit."
+	desc = "Это очень амивовидный костюм."
 	name = "amish suit"
 	icon_state = "sl_suit"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/suit/waiter
 	name = "waiter's outfit"
-	desc = "It's a very smart uniform with a special pocket for tip."
+	desc = "Это очень нарядная униформа со специальным карманом для чаевых."
 	icon_state = "waiter"
 	item_state = "waiter"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/suit/black
 	name = "black suit"
-	desc = "A black suit and red tie. Very formal."
+	desc = "Черный костюм и красный галстук. Очень формально."
 	icon_state = "black_suit"
 	item_state = "bl_suit"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/suit/black_really
 	name = "executive suit"
-	desc = "A formal black suit and red tie, intended for the station's finest."
+	desc = "Формальный черный костюм и красный галстук, предназначенный для лучших представителей радиостанции."
 	icon_state = "really_black_suit"
 	item_state = "bl_suit"
 
 /obj/item/clothing/under/suit/black/skirt
 	name = "executive suit"
-	desc = "A formal trouser suit for women, intended for the station's finest."
+	desc = "Официальный брючный костюм для женщин, предназначенный для лучших представителей радиостанции."
 	icon_state = "black_suit_fem"
 	item_state = "black_suit_fem"
 	body_parts_covered = CHEST|GROIN|ARMS
 
 /obj/item/clothing/under/suit/green
 	name = "green suit"
-	desc = "A green suit and yellow necktie. Baller."
+	desc = "Зеленый костюм и желтый галстук. Баллер."
 	icon_state = "green_suit"
 	item_state = "dg_suit"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/suit/red
 	name = "red suit"
-	desc = "A red suit and blue tie. Somewhat formal."
+	desc = "Красный костюм и синий галстук. Несколько формально."
 	icon_state = "red_suit"
 	item_state = "r_suit"
 
 /obj/item/clothing/under/suit/charcoal
 	name = "charcoal suit"
-	desc = "A charcoal suit and red tie. Very professional."
+	desc = "Темно-серый костюм и красный галстук. Очень профессионально."
 	icon_state = "charcoal_suit"
 	item_state = "charcoal_suit"
 
 /obj/item/clothing/under/suit/navy
 	name = "navy suit"
-	desc = "A navy suit and red tie, intended for the station's finest."
+	desc = "Темно-синий костюм и красный галстук, предназначенные для лучших на станции."
 	icon_state = "navy_suit"
 	item_state = "navy_suit"
 
 /obj/item/clothing/under/suit/burgundy
 	name = "burgundy suit"
-	desc = "A burgundy suit and black tie. Somewhat formal."
+	desc = "Бордовый костюм и черный галстук. Несколько формально."
 	icon_state = "burgundy_suit"
 	item_state = "burgundy_suit"
 
 /obj/item/clothing/under/suit/checkered
 	name = "checkered suit"
-	desc = "That's a very nice suit you have there. Shame if something were to happen to it, eh?"
+	desc = "У вас очень красивый костюм. Жалко, если с ним что-нибудь случится, а?"
 	icon_state = "checkered_suit"
 	item_state = "checkered_suit"
 
 /obj/item/clothing/under/suit/tan
 	name = "tan suit"
-	desc = "A tan suit with a yellow tie. Smart, but casual."
+	desc = "Светло-коричневый костюм с желтым галстуком. Умный, но случайный."
 	icon_state = "tan_suit"
 	item_state = "tan_suit"
 
 /obj/item/clothing/under/suit/charismatic_suit
 	name = "charismatic suit"
-	desc = "Luck is for losers, baby."
+	desc = "Удача сопутствует неудачникам, детка."
 	icon_state = "charismatic_suit"
 	item_state = "charismatic_suit"
 
 /obj/item/clothing/under/suit/white
 	name = "white suit"
-	desc = "A white suit and jacket with a blue shirt. You wanna play rough? OKAY!"
+	desc = "Белый костюм и пиджак с синей рубашкой. Хочешь сыграть грубо? ХОРОШО!"
 	icon_state = "white_suit"
 	item_state = "white_suit"
 
 /obj/item/clothing/under/suit/telegram
 	name = "telegram suit"
-	desc = "Bright and red, hard to miss. Mostly warn by hotel staff or singing telegram."
+	desc = "Яркий и красный, его трудно не заметить. В основном предупреждают сотрудники отеля или поют телеграммы."
 	icon_state = "telegram"
 	item_state = "telegram"
 	body_parts_covered = CHEST|GROIN
@@ -116,14 +116,14 @@
 
 /obj/item/clothing/under/suit/beige
 	name = "beige suit"
-	desc = "An excellent light colored suit, experts in the field stress that it should not to be confused with the inferior tan suit."
+	desc = "Превосходный светлый костюм, эксперты в этой области подчеркивают, что его не следует путать с некачественным коричневым костюмом."
 	icon_state = "beige_suit"
 	item_state = "beige_suit"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 
 /obj/item/clothing/under/suit/henchmen
 	name = "henchmen jumpsuit"
-	desc = "A very gaudy jumpsuit for a proper Henchman. Guild regulations, you understand."
+	desc = "Очень яркий комбинезон для настоящего Хенчмена. Правила гильдии, как вы понимаете."
 	icon = 'icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/uniform.dmi'
 	icon_state = "henchmen"
@@ -135,7 +135,7 @@
 
 /obj/item/clothing/under/suit/polychromic	//enables all three overlays to reduce copypasta and defines basic stuff
 	name = "polychromic suit"
-	desc = "For when you want to show off your horrible colour coordination skills."
+	desc = "Для тех случаев, когда вы хотите продемонстрировать свои ужасные навыки координации цветов."
 	icon_state = "polysuit"
 	item_state = "sl_suit"
 	can_adjust = FALSE
@@ -146,7 +146,7 @@
 	AddElement(/datum/element/polychromic, list("#FFFFFF", "#FFFFFF", "#808080"), 3)
 
 /obj/item/clothing/under/suit/turtle
-	desc = "a debatably stylish turtleneck."
+	desc = "спорно стильная водолазка."
 	can_adjust = FALSE
 
 /obj/item/clothing/under/suit/turtle/teal

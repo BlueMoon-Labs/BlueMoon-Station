@@ -15,7 +15,7 @@
  */
 /obj/item/clothing/head/welding
 	name = "Welding Helmet"
-	desc = "A head-mounted face cover designed to protect the wearer completely from space-arc eye."
+	desc = "Крепящаяся на голову маска для лица, предназначенная для полной защиты владельца от глаз космической дуги."
 	icon_state = "welding"
 	item_state = "welding"
 	can_toggle = TRUE
@@ -72,7 +72,7 @@
  */
 /obj/item/clothing/head/hardhat/cakehat
 	name = "cakehat"
-	desc = "You put the cake on your head. Brilliant."
+	desc = "Ты кладешь торт себе на голову. Великолепно."
 	icon_state = "hardhat0_cakehat"
 	item_state = "hardhat0_cakehat"
 	hat_type = "cakehat"
@@ -117,7 +117,7 @@
  */
 /obj/item/clothing/head/ushanka
 	name = "ushanka"
-	desc = "Perfect for winter in Siberia, da?"
+	desc = "Идеально подходит для зимы в Сибири, да?"
 	icon_state = "ushankadown"
 	item_state = "ushankadown"
 	alternate_screams = RUSSIAN_SCREAMS
@@ -147,7 +147,7 @@
 
 /obj/item/clothing/head/ushanka/soviet
 	name = "soviet ushanka"
-	desc = "For the union!"
+	desc = "За профсоюз!"
 	flags_inv = HIDEEARS
 	icon_state = "sovietushankadown"
 	item_state = "sovietushankadown"
@@ -156,7 +156,7 @@
 
 /obj/item/clothing/head/ushanka/black
 	name = "Soviet Black Ushanka"
-	desc = "For the union!"
+	desc = "За профсоюз!"
 	flags_inv = HIDEEARS
 	icon_state = "blackushankadown"
 	item_state = "blackushankadown"
@@ -169,7 +169,7 @@
 /obj/item/clothing/head/hardhat/pumpkinhead
 	armor_type = /datum/armor/none
 	name = "carved pumpkin"
-	desc = "A jack o' lantern! Believed to ward off evil spirits."
+	desc = "Фонарь из тыквы! Считается, что он отгоняет злых духов."
 	icon_state = "hardhat0_pumpkin"
 	item_state = "hardhat0_pumpkin"
 	hat_type = "pumpkin"
@@ -183,7 +183,7 @@
  */
 /obj/item/clothing/head/kitty
 	name = "kitty ears"
-	desc = "A pair of kitty ears. Meow!"
+	desc = "Пара кошачьих ушей. Мяу!"
 	icon_state = "kitty"
 	color = "#999999"
 	dynamic_hair_suffix = ""
@@ -203,13 +203,13 @@
 		add_atom_colour("#[user.hair_color]", FIXED_COLOUR_PRIORITY)
 
 /obj/item/clothing/head/kitty/genuine
-	desc = "A pair of kitty ears. A tag on the inside says \"Hand made from real cats.\""
+	desc = "Пара кошачьих ушей. На бирке внутри написано \"Сделано из настоящих кошек.\""
 
 
 /obj/item/clothing/head/hardhat/reindeer
 	armor_type = /datum/armor/none
 	name = "novelty reindeer hat"
-	desc = "Some fake antlers and a very fake red nose."
+	desc = "Несколько искусственных рогов и очень искусственный красный нос."
 	icon_state = "hardhat0_reindeer"
 	item_state = "hardhat0_reindeer"
 	hat_type = "reindeer"
@@ -222,7 +222,7 @@
 
 /obj/item/clothing/head/cardborg
 	name = "cardborg helmet"
-	desc = "A helmet made out of a box."
+	desc = "Шлем, сделанный из коробки."
 	icon_state = "cardborg_h"
 	item_state = "cardborg_h"
 	flags_cover = HEADCOVERSEYES
@@ -247,7 +247,7 @@
 
 /obj/item/clothing/head/wig
 	name = "wig"
-	desc = "A bunch of hair without a head attached."
+	desc = "Пучок волос без прикрепленной головы."
 	icon = 'icons/mob/hair.dmi'	  // default icon for all hairs
 	icon_state = "hair_vlong"
 	flags_inv = HIDEHAIR
@@ -286,7 +286,7 @@
 
 /obj/item/clothing/head/bronze
 	name = "bronze hat"
-	desc = "A crude helmet made out of bronze plates. It offers very little in the way of protection."
+	desc = "Грубый шлем из бронзовых пластин. Он предлагает очень мало средств защиты."
 	icon = 'icons/obj/clothing/clockwork_garb.dmi'
 	icon_state = "clockwork_helmet_old"
 	flags_inv = HIDEEARS|HIDEHAIR
@@ -294,7 +294,7 @@
 
 /obj/item/clothing/head/foilhat
 	name = "tinfoil hat"
-	desc = "Thought control rays, psychotronic scanning. Don't mind that, I'm protected cause I made this hat."
+	desc = "Лучи контроля мыслей, психотронное сканирование. Не обращайте внимания, я защищен, потому что я сделал эту шляпу."
 	icon_state = "foilhat"
 	item_state = "foilhat"
 	armor_type = /datum/armor/foilhat
@@ -337,7 +337,7 @@
 
 /obj/item/clothing/head/foilhat/proc/warp_up()
 	name = "scorched tinfoil hat"
-	desc = "A badly warped up hat. Quite unprobable this will still work against any of fictional and contemporary dangers it used to."
+	desc = "Сильно помятая шляпа. Совершенно маловероятно, что это по-прежнему будет работать против какой-либо из вымышленных и современных опасностей, которые были раньше."
 	warped = TRUE
 	if(!isliving(loc) || !paranoia)
 		return

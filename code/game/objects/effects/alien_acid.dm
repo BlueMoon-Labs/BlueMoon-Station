@@ -1,7 +1,7 @@
 /obj/effect/acid
 	gender = PLURAL
 	name = "acid"
-	desc = "Burbling corrosive stuff."
+	desc = "Бурлящая едкая штука."
 	icon_state = "acid"
 	density = FALSE
 	opacity = 0

@@ -176,7 +176,7 @@
 
 /turf/open/floor/plating/foam
 	name = "metal foam plating"
-	desc = "Thin, fragile flooring created with metal foam."
+	desc = "Тонкое, хрупкое напольное покрытие из металлической пены."
 	icon_state = "foam_plating"
 	base_icon_state = "foam_plating"
 

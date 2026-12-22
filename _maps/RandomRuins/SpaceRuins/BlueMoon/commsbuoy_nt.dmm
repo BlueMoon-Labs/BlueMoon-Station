@@ -22,7 +22,7 @@
 "ew" = (
 /obj/structure/fluff{
 	name = "telecommunication hub";
-	desc = "A mighty piece of hardware used to send/receive massive amounts of data.";
+	desc = "Мощное оборудование, используемое для отправки/получения огромных объемов данных.";
 	icon = 'icons/obj/machines/telecomms.dmi';
 	icon_state = "hub"
 	},
@@ -270,7 +270,7 @@
 "KS" = (
 /mob/living/simple_animal/hostile/syndimouse{
 	name = "Syndicate Chefpretive";
-	desc = "A strange mouse in a Syndicate combat MODsuit, built for mice!";
+	desc = "Странная мышь в боевом модкостюме Syndicate, созданном для мышей!";
 	faction = list("Syndicate,neutral")
 	},
 /turf/open/floor/mineral/titanium/yellow,
@@ -314,7 +314,7 @@
 "Sy" = (
 /mob/living/simple_animal/hostile/syndimouse{
 	name = "Syndicate Chefpretive";
-	desc = "A strange mouse in a Syndicate combat MODsuit, built for mice!";
+	desc = "Странная мышь в боевом модкостюме Syndicate, созданном для мышей!";
 	faction = list("Syndicate,neutral")
 	},
 /turf/open/floor/mineral/plastitanium,

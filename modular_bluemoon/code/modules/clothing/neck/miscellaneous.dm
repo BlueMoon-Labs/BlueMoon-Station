@@ -20,17 +20,17 @@
 
 /obj/item/clothing/neck/bm/windy_scarf
 	name = "windy scarf"
-	desc = "It doesn't seem to be windy here, but the scarf continues to squirm like a snake."
+	desc = "Ветра здесь вроде бы нет, но шарф продолжает извиваться змеей."
 	icon_state = "windyscarf"
 
 /obj/item/clothing/neck/bm/oldcross
 	name = "old cross"
-	desc = "Old shabby cross. For some reason it doesn't look like a Christian..."
+	desc = "Старый потертый крест. Почему-то это не похоже на христианство..."
 	icon_state = "oldcross"
 	w_class = WEIGHT_CLASS_TINY
 
 /obj/item/clothing/neck/bm/epitrachelion
 	name = "epitrachelion"
-	desc = "The epitrachelion is the only required vestment whenever a priest is conducting an Orthodox service; without it, he is unable to perform the service."
+	desc = "Епитрахиль — единственное необходимое облачение, когда священник совершает православное богослужение; без этого он не сможет выполнить услугу."
 	icon_state = "epitrachelion"
 	w_class = WEIGHT_CLASS_NORMAL

@@ -46,7 +46,7 @@
 // Action for rapid wardrobe removal
 /datum/action/item_action/disrobe
 	name = "Rapid Disrobe"
-	desc = "Instantly eject all covering clothing from your body."
+	desc = "Немедленно снимите с тела всю закрывающую одежду."
 	icon_icon = 'modular_splurt/icons/mob/actions/misc_actions.dmi'
 	button_icon_state = "no_uniform"
 	background_icon_state = "bg_tech"
@@ -63,5 +63,5 @@
 // Implant case item
 /obj/item/implantcase/disrobe
 	name = "implant case - 'rapid disrobe'"
-	desc = "A glass case containing a rapid disrobe implant."
+	desc = "Стеклянный футляр с имплантатом для быстрого снятия."
 	imp_type = /obj/item/implant/disrobe

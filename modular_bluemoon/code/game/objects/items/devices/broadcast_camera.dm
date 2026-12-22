@@ -1,6 +1,6 @@
 /obj/item/broadcast_camera
 	name = "broadcast camera"
-	desc = "A large camera that streams its live feed and audio to entertainment monitors across the station, allowing everyone to watch the broadcast."
+	desc = "Большая камера, которая транслирует прямую трансляцию и звук на развлекательные мониторы по всей станции, позволяя всем смотреть трансляцию."
 	icon = 'modular_bluemoon/icons/obj/service/broadcast.dmi'
 	icon_state = "broadcast_cam0"
 	base_icon_state = "broadcast_cam"
@@ -65,7 +65,7 @@
 
 /obj/item/radio/microphone
 	name = "microphone"
-	desc = "A microphone used for broadcasting."
+	desc = "Микрофон, используемый для вещания."
 	icon = 'modular_bluemoon/icons/obj/service/broadcast.dmi'
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/items/devices_lefthand.dmi'
 	righthand_file = 'modular_bluemoon/icons/mob/inhands/items/devices_righthand.dmi'

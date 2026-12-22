@@ -1,7 +1,7 @@
 //BDM pka
 /obj/item/gun/energy/kinetic_accelerator/premiumka/bdminer
 	name = "bloody accelerator"
-	desc = "A modded premium kinetic accelerator with an increased mod capacity as well as lesser cooldown."
+	desc = "Модифицированный кинетический ускоритель премиум-класса с увеличенной емкостью мода и меньшим временем восстановления."
 	icon = 'modular_sand/icons/obj/guns/energy.dmi'
 	icon_state = "bdpka"
 	item_state = "kineticgun"
@@ -51,7 +51,7 @@
 		..()
 
 /obj/item/gun/energy/kinetic_accelerator/nopenalty
-	desc = "A self recharging, ranged mining tool that does increased damage in low pressure. This one feels a bit heavier than usual."
+	desc = "Самоперезаряжающийся горнодобывающий инструмент дальнего боя, наносящий повышенный урон при низком давлении. Этот кажется немного тяжелее, чем обычно."
 	ammo_type = list(/obj/item/ammo_casing/energy/kinetic/nopenalty)
 
 /obj/item/ammo_casing/energy/kinetic/nopenalty
@@ -93,7 +93,7 @@
 //Rapid KA
 /obj/item/gun/energy/kinetic_accelerator/premiumka/rapid
 	name = "Rapid accelerator"
-	desc = "A Kinetic Accelerator featuring an overclocked charger and a smaller pressure tank."
+	desc = "Кинетический ускоритель с разогнанным зарядным устройством и резервуаром под давлением меньшего размера."
 	icon = 'modular_sand/icons/obj/guns/energy.dmi'
 	icon_state = "rapidka"
 	item_state = "kineticgun"
@@ -118,7 +118,7 @@
 //Heavy KA
 /obj/item/gun/energy/kinetic_accelerator/premiumka/heavy
 	name = "Heavy accelerator"
-	desc = "A rather bulky Kinetic Accelerator capable of splitting large groups of rocks and hurting those near its impact"
+	desc = "Довольно громоздкий кинетический ускоритель, способный раскалывать большие группы камней и причинять вред тем, кто находится рядом с ним."
 	icon = 'modular_sand/icons/obj/guns/energy.dmi'
 	icon_state = "heavyka"
 	item_state = "kineticgun"
@@ -149,7 +149,7 @@
 //Precise KA
 /obj/item/gun/energy/kinetic_accelerator/premiumka/precise
 	name = "Precise accelerator"
-	desc = "A modified Accelerator. This one has been zeroed in with a choked down barrel to give a longer range"
+	desc = "Модифицированный ускоритель. Этот пистолет был пристрелян с заглушенным стволом, чтобы обеспечить большую дальность стрельбы."
 	icon = 'modular_sand/icons/obj/guns/energy.dmi'
 	icon_state = "preciseka"
 	item_state = "kineticgun"
@@ -175,7 +175,7 @@
 //Modular KA
 /obj/item/gun/energy/kinetic_accelerator/premiumka/modular
 	name = "Modular accelerator"
-	desc = "A rather bare-bones kinetic accelerator capable of forming to one's preferences."
+	desc = "Довольно простой кинетический ускоритель, способный формироваться по своему усмотрению."
 	icon = 'modular_sand/icons/obj/guns/energy.dmi'
 	icon_state = "modularka"
 	item_state = "kineticgun"
@@ -201,7 +201,7 @@
 //BYOKA
 /obj/item/gun/energy/kinetic_accelerator/premiumka/byoka
 	name = "Custom accelerator"
-	desc = "You're not sure how it's made, but it is truly a kinetic accelerator fit for a clown. Its handle smells faintly of bananas."
+	desc = "Вы не знаете, как он сделан, но это действительно кинетический ускоритель, достойный клоуна. Его ручка слегка пахнет бананами."
 	icon = 'modular_sand/icons/obj/guns/energy.dmi'
 	icon_state = "byoka"
 	item_state = "kineticgun"
@@ -224,7 +224,7 @@
 //Ashen KA
 /obj/item/gun/energy/kinetic_accelerator/premiumka/ashenka
 	name = "Ashen accelerator"
-	desc = "A kinetic accelerator of a bygone era, its design emits an aura of dread and malice. Holding it makes you want to hunt..."
+	desc = "Кинетический ускоритель ушедшей эпохи, его конструкция излучает ауру страха и злобы. Держа его в руках, хочется охотиться..."
 	icon = 'modular_sand/icons/obj/guns/energy.dmi'
 	icon_state = "ashenka"
 	item_state = "kineticgun"
@@ -249,7 +249,7 @@
 //bubblegum
 /obj/item/borg/upgrade/modkit/shotgun
 	name = "shotgun blast modification kit"
-	desc = "Makes you fire 3 kinetic shots instead of one."
+	desc = "Заставляет вас сделать 3 кинетических выстрела вместо одного."
 	denied_type = /obj/item/borg/upgrade/modkit/aoe
 	cost = 40
 	modifier = 3
@@ -277,7 +277,7 @@
 //drake
 /obj/item/borg/upgrade/modkit/knockback
 	name = "knockback modification kit"
-	desc = "Makes your shots deal knockback."
+	desc = "Заставляет ваши выстрелы отбрасывать вас."
 	cost = 25
 	modifier = 1
 	var/burndam = 5
@@ -299,7 +299,7 @@
 
 /obj/item/borg/upgrade/modkit/wall
 	name = "wall modification kit"
-	desc = "Makes a wall on impact on a living being."
+	desc = "Создает стену при воздействии на живое существо."
 	cost = 40
 	var/cooldown = 0
 	var/cdmultiplier = 2.25
@@ -329,7 +329,7 @@
 
 /obj/item/borg/upgrade/modkit/bolter
 	name = "death bolt modification kit"
-	desc = "Makes your shots reload faster if you hit a mob or mineral."
+	desc = "Ускоряет перезарядку ваших выстрелов, если вы попали в моба или минерал."
 	cost = 50
 	modifier = 0.4
 
@@ -354,7 +354,7 @@
 //legion
 /mob/living/simple_animal/hostile/asteroid/hivelordbrood/explosivelegion
 	name = "explosive legion skull"
-	desc = "Oh no."
+	desc = "О нет."
 	icon = 'icons/mob/lavaland/lavaland_monsters.dmi'
 	icon_state = "legion_head"
 	icon_living = "legion_head"
@@ -388,7 +388,7 @@
 
 /obj/item/borg/upgrade/modkit/skull
 	name = "skull launcher modification kit"
-	desc = "Makes your shots create an explosive legion skull on impact. Can backfire."
+	desc = "Ваши выстрелы создают взрывной череп легиона при ударе. Может иметь неприятные последствия."
 	cost = 50
 
 /obj/item/borg/upgrade/modkit/skull/projectile_strike(obj/item/projectile/kinetic/K, turf/target_turf, atom/target, obj/item/gun/energy/kinetic_accelerator/KA)
@@ -404,7 +404,7 @@
 //blood drunk miner
 /obj/item/borg/upgrade/modkit/lifesteal/miner
 	name = "resonant lifesteal crystal"
-	desc = "Causes kinetic accelerator shots to heal the firer on striking a living target."
+	desc = "Заставляет выстрелы кинетического ускорителя исцелять стрелка при попадании в живую цель."
 	modifier = 4
 	cost = 30
 	denied_type = /obj/item/borg/upgrade/modkit/lifesteal/miner
@@ -413,7 +413,7 @@
 //drakeling
 /obj/item/borg/upgrade/modkit/fire
 	name = "flamethrower modification kit"
-	desc = "Makes your kinetic shots deal a mild amount of burn damage, along with spewing flames."
+	desc = "Ваши кинетические выстрелы наносят небольшое количество ожогов и извергают пламя."
 	modifier = 10
 	cost = 25
 
@@ -434,7 +434,7 @@
 //king goat
 /obj/item/borg/upgrade/modkit/cooldown/cooler
 	name = "cooler modification kit"
-	desc = "Makes your kinetic accelerator shoot much faster, at the cost of 10 damage."
+	desc = "Заставляет ваш кинетический ускоритель стрелять намного быстрее за счет 10 урона."
 	modifier = 5
 	cost = 35
 
@@ -444,7 +444,7 @@
 //rogue process
 /obj/item/borg/upgrade/modkit/plasma
 	name = "plasma modification kit"
-	desc = "Makes your accelerator also shoot a burst of plasma."
+	desc = "Заставляет ваш ускоритель также выстреливать плазмой."
 	modifier = 10
 	cost = 35
 
@@ -464,7 +464,7 @@
 //gladiator
 /obj/item/borg/upgrade/modkit/shielding
 	name = "shielding modification kit"
-	desc = "Makes your kinetic accelerator block <b>15%</b> of all attacks while held."
+	desc = "Заставляет ваш кинетический ускоритель блокировать <b>15%</b> всех атак, пока он удерживается."
 	modifier = 15
 	cost = 30
 
@@ -478,12 +478,12 @@
 
 // 10mm modkit — ballistic shot; modkit effects only on impact (not every tile in flight).
 /obj/item/gun/energy/kinetic_accelerator/tenmm
-	desc = "A self recharging, ranged mining tool that does increased damage in low pressure. This one feels a bit heavier than usual."
+	desc = "Самоперезаряжающийся горнодобывающий инструмент дальнего боя, наносящий повышенный урон при низком давлении. Этот кажется немного тяжелее, чем обычно."
 	ammo_type = list(/obj/item/ammo_casing/energy/kinetic/etenmm)
 
 /obj/item/borg/upgrade/modkit/tenmm
 	name = "10mm modification kit"
-	desc = "Makes your accelerator shoot 10mm bullets instead of kinetic shots."
+	desc = "Заставляет ваш ускоритель стрелять 10-миллиметровыми пулями вместо кинетических выстрелов."
 	cost = 50
 
 /obj/item/borg/upgrade/modkit/tenmm/install(obj/item/gun/energy/kinetic_accelerator/KA, mob/user)
@@ -535,7 +535,7 @@
 //sif
 /obj/item/borg/upgrade/modkit/critical
 	name = "critical modification kit"
-	desc = "Makes your kinetic accelerator have a <b>20%</b> chance to critically wound your target."
+	desc = "Дает вашему кинетическому ускорителю <b>20%</b> шанс критически ранить вашу цель."
 	modifier = 20
 	var/multiplier = 2
 	cost = 30
@@ -550,7 +550,7 @@
 //AoE blasts (Unremovable)
 /obj/item/borg/upgrade/modkit/aoe/heavy
 	name = "mining explosion"
-	desc = "Causes the Heavy KA to work properly. If you have this, Report it to ZenithEevee on Discord."
+	desc = "Заставляет Heavy KA работать правильно. Если это у вас есть, сообщите об этом ZenithEevee в Discord."
 	denied_type = /obj/item/borg/upgrade/modkit/aoe
 	turf_aoe = TRUE
 	modifier = 0.33
@@ -570,7 +570,7 @@
 	unique_reskin = list(
 		"Default" = list(
 			"name" = "premium accelerator",
-			"desc" = "A premium kinetic accelerator fitted with an extended barrel and increased pressure tank.",
+			"desc" = "Премиальный кинетический ускоритель с удлиненным стволом и баком повышенного давления.",
 			"icon" = 'icons/obj/guns/energy.dmi',
 			"icon_state" = "premiumgun",
 			"item_state" = "premiumgun",
@@ -579,7 +579,7 @@
 		),
 		"Conscript's tapper" = list(
 			"name" = "Conscript's tapper",
-			"desc" = "Good 'ol kinetic handgun that has been revised to mining and killing tool, works better in pair.", // lies
+			"desc" = "Старый добрый кинетический пистолет, который был преобразован в инструмент для добычи полезных ископаемых и убийств, лучше работает в паре.", // lies
 			"icon" = 'modular_sand/icons/obj/guns/energy.dmi',
 			"icon_state" = "commando-gun",
 			"item_state" = "commando-gun",

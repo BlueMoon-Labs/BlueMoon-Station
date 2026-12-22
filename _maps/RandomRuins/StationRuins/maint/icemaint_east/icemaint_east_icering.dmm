@@ -611,7 +611,7 @@
 "ML" = (
 /obj/structure/table,
 /obj/item/reagent_containers/food/snacks/hotdog{
-	desc = "Wow, they have it! GLIZZY!";
+	desc = "Вау, оно у них есть! ГЛИЗЗИ!";
 	name = "glizzy"
 	},
 /turf/open/floor/plating/snowed/smoothed/warmer,

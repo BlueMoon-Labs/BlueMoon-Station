@@ -1,7 +1,7 @@
 ///?
 /obj/structure/tank_holder
 	name = "tank holder"
-	desc = "A metallic frame that can hold tanks and extinguishers."
+	desc = "Металлический каркас, на котором можно разместить резервуары и огнетушители."
 	icon = 'modular_sand/icons/obj/tank.dmi'
 	icon_state = "holder"
 

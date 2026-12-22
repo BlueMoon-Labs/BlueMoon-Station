@@ -1,6 +1,6 @@
 /obj/item/banner
 	name = "banner"
-	desc = "A banner with Nanotrasen's logo on it."
+	desc = "Баннер с логотипом НаноТрейзен."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "banner"
 	item_state = "banner"
@@ -73,7 +73,7 @@
 
 /obj/item/banner/security
 	name = "securistan banner"
-	desc = "The banner of Securistan, ruling the station with an iron fist."
+	desc = "Знамя Секуристана, железной рукой правящего станцией."
 	icon_state = "banner_security"
 	job_loyalties = list("Security Officer", "Warden", "Detective", "Head of Security")
 	warcry = "EVERYONE DOWN ON THE GROUND!!"
@@ -83,7 +83,7 @@
 
 /obj/item/banner/medical
 	name = "meditopia banner"
-	desc = "The banner of Meditopia, generous benefactors that cure wounds and shelter the weak."
+	desc = "Знамя Медитопии, щедрых благотворителей, которые лечат раны и защищают слабых."
 	icon_state = "banner_medical"
 	job_loyalties = list("Medical Doctor", "Chemist", "Virologist", "Chief Medical Officer")
 	warcry = "No wounds cannot be healed!"
@@ -101,7 +101,7 @@
 
 /obj/item/banner/science
 	name = "sciencia banner"
-	desc = "The banner of Sciencia, bold and daring thaumaturges and researchers that take the path less traveled."
+	desc = "Знамя Sciencia, смелых и отважных чародеев и исследователей, идущих менее проторенным путем."
 	icon_state = "banner_science"
 	job_loyalties = list("Scientist", "Roboticist", "Geneticist", "Research Director")
 	warcry = "For Cuban Pete!"
@@ -114,7 +114,7 @@
 
 /obj/item/banner/cargo
 	name = "cargonia banner"
-	desc = "The banner of the eternal Cargonia, with the mystical power of conjuring any object into existence."
+	desc = "Знамя вечной Каргонии, обладающее мистической силой вызывать к жизни любой объект."
 	icon_state = "banner_cargo"
 	job_loyalties = list("Cargo Technician", "Shaft Miner", "Quartermaster")
 	warcry = "Hail Cargonia!"
@@ -124,7 +124,7 @@
 
 /obj/item/banner/engineering
 	name = "engitopia banner"
-	desc = "The banner of Engitopia, wielders of limitless power."
+	desc = "Знамя Энгитопии, обладателей безграничной власти."
 	icon_state = "banner_engineering"
 	job_loyalties = list("Station Engineer", "Atmospheric Technician", "Chief Engineer")
 	warcry = "All hail lord Singuloth!!"
@@ -137,7 +137,7 @@
 
 /obj/item/banner/command
 	name = "command banner"
-	desc = "The banner of Command, a staunch and ancient line of bueraucratic kings and queens."
+	desc = "Знамя командования, стойкой и древней линии бюрократических королей и королев."
 	//No icon state here since the default one is the NT banner
 	job_loyalties = list("Captain", "Head of Personnel", "Chief Engineer", "Head of Security", "Research Director", "Chief Medical Officer")
 	warcry = "Hail Nanotrasen!"
@@ -152,17 +152,17 @@
 	name = "red banner"
 	icon_state = "banner-red"
 	item_state = "banner-red"
-	desc = "A banner with the logo of the red deity."
+	desc = "Баннер с логотипом красного божества."
 
 /obj/item/banner/blue
 	name = "blue banner"
 	icon_state = "banner-blue"
 	item_state = "banner-blue"
-	desc = "A banner with the logo of the blue deity."
+	desc = "Баннер с логотипом синего божества."
 
 /obj/item/storage/backpack/bannerpack
 	name = "nanotrasen banner backpack"
-	desc = "It's a backpack with lots of extra room.  A banner with Nanotrasen's logo is attached, that can't be removed."
+	desc = "Это рюкзак с большим количеством дополнительного места.  Прилагается баннер с логотипом НаноТрейзен, который невозможно удалить."
 	icon_state = "bannerpack"
 
 /obj/item/storage/backpack/bannerpack/Initialize(mapload)
@@ -172,18 +172,18 @@
 
 /obj/item/storage/backpack/bannerpack/red
 	name = "red banner backpack"
-	desc = "It's a backpack with lots of extra room.  A red banner is attached, that can't be removed."
+	desc = "Это рюкзак с большим количеством дополнительного места.  Прикреплено красное знамя, которое невозможно снять."
 	icon_state = "bannerpack-red"
 
 /obj/item/storage/backpack/bannerpack/blue
 	name = "blue banner backpack"
-	desc = "It's a backpack with lots of extra room.  A blue banner is attached, that can't be removed."
+	desc = "Это рюкзак с большим количеством дополнительного места.  Прилагается синий баннер, который невозможно удалить."
 	icon_state = "bannerpack-blue"
 
 //this is all part of one item set
 /obj/item/clothing/suit/armor/plate/crusader
 	name = "Crusader's Armour"
-	desc = "Armour that's comprised of metal and cloth."
+	desc = "Доспехи, состоящие из металла и ткани."
 	icon_state = "crusader"
 	w_class = WEIGHT_CLASS_BULKY
 	slowdown = 2.0 //gotta pretend we're balanced.
@@ -200,7 +200,7 @@
 
 /obj/item/clothing/head/helmet/plate/crusader
 	name = "Crusader's Hood"
-	desc = "A brownish hood."
+	desc = "Коричневый капюшон."
 	icon_state = "crusader"
 	w_class = WEIGHT_CLASS_NORMAL
 	flags_inv = HIDEHAIR|HIDEEARS|HIDEFACE
@@ -215,7 +215,7 @@
 //Prophet helmet
 /obj/item/clothing/head/helmet/plate/crusader/prophet
 	name = "Prophet's Hat"
-	desc = "A religious-looking hat."
+	desc = "Религиозная шляпа."
 	icon_state = "prophet"
 	mob_overlay_icon = 'icons/mob/large-worn-icons/64x64/head.dmi'
 	flags_1 = NONE
@@ -232,7 +232,7 @@
 //Structure conversion staff
 /obj/item/godstaff
 	name = "godstaff"
-	desc = "It's a stick..?"
+	desc = "Это палка..?"
 	icon_state = "godstaff-red"
 	lefthand_file = 'icons/mob/inhands/weapons/staves_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/staves_righthand.dmi'
@@ -260,7 +260,7 @@
 /obj/item/clothing/gloves/plate
 	name = "Plate Gauntlets"
 	icon_state = "crusader"
-	desc = "They're like gloves, but made of metal."
+	desc = "Они похожи на перчатки, но сделаны из металла."
 	siemens_coefficient = 0
 	cold_protection = HANDS
 	min_cold_protection_temperature = GLOVES_MIN_TEMP_PROTECT
@@ -275,7 +275,7 @@
 
 /obj/item/clothing/shoes/plate
 	name = "Plate Boots"
-	desc = "Metal boots, they look heavy."
+	desc = "Металлические ботинки, они кажутся тяжелыми."
 	icon_state = "crusader"
 	w_class = WEIGHT_CLASS_NORMAL
 	armor_type = /datum/armor/crusader_plate
@@ -293,7 +293,7 @@
 
 /obj/item/storage/box/itemset/crusader
 	name = "Crusader's Armour Set" //i can't into ck2 references
-	desc = "This armour is said to be based on the armor of kings on another world thousands of years ago, who tended to assassinate, conspire, and plot against everyone who tried to do the same to them.  Some things never change."
+	desc = "Говорят, что эта броня основана на доспехах королей другого мира, существовавших тысячи лет назад, которые имели склонность убивать, строить заговоры и заговоры против каждого, кто пытался сделать с ними то же самое.  Некоторые вещи никогда не меняются."
 
 /obj/item/storage/box/itemset/crusader/blue/PopulateContents()
 	new /obj/item/clothing/suit/armor/plate/crusader/blue(src)
@@ -308,12 +308,12 @@
 	new /obj/item/clothing/shoes/plate/red(src)
 
 /obj/item/claymore/weak
-	desc = "This one is rusted."
+	desc = "Этот заржавел."
 	force = 30
 	armour_penetration = MELEE_AP_COMBAT
 
 /obj/item/claymore/weak/ceremonial
-	desc = "A rusted claymore, once at the heart of a powerful scottish clan struck down and oppressed by tyrants, it has been passed down the ages as a symbol of defiance."
+	desc = "Ржавый клеймор, когда-то находившийся в сердце могущественного шотландского клана, побежденного и угнетаемого тиранами, теперь передается из поколения в поколение как символ неповиновения."
 	force = 15
 	block_chance = 30
 	armour_penetration = MELEE_AP_CIVILIAN

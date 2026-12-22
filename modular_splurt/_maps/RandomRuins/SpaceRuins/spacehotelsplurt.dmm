@@ -646,7 +646,7 @@
 /area/ruin/space/has_grav/bluemoon/hotel/security)
 "cR" = (
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /turf/open/floor/wood/wood_tiled,
@@ -656,7 +656,7 @@
 	dir = 8
 	},
 /obj/machinery/telecomms/relay/preset/ruskie{
-	desc = "A mighty piece of hardware used to send massive amounts of data far away. This one seems to be tuned to pick up any nearby Nanotrasen equipment!";
+	desc = "Мощное оборудование, используемое для отправки огромных объемов данных на большие расстояния. Похоже, он настроен на то, чтобы подобрать любое находящееся поблизости оборудование НаноТрейзен!";
 	id = "Twin Spires Relay";
 	name = "NT-Auth Telecoms Linkup"
 	},
@@ -4019,7 +4019,7 @@
 "sh" = (
 /obj/machinery/light,
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /mob/living/simple_animal/bot/medbot{
@@ -9357,7 +9357,7 @@
 /area/ruin/space/has_grav/bluemoon/hotel)
 "RZ" = (
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,

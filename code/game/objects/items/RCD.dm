@@ -854,7 +854,7 @@ RLD
 
 /obj/item/construction/rld
 	name = "rapid-light-device (RLD)"
-	desc = "A device used to rapidly provide lighting sources to an area. Reload with metal, plasteel, glass or compressed matter cartridges."
+	desc = "Устройство, используемое для быстрого обеспечения источника освещения в помещении. Перезаряжайте патронами из металла, пластика, стекла или сжатого материала."
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "rld"
 	lefthand_file = 'icons/mob/inhands/equipment/tools_lefthand.dmi'
@@ -1022,14 +1022,14 @@ RLD
 
 /obj/item/construction/rld/mini
 	name = "mini-rapid-light-device (MRLD)"
-	desc = "A device used to rapidly provide lighting sources to an area. Reload with metal, plasteel, glass or compressed matter cartridges."
+	desc = "Устройство, используемое для быстрого обеспечения источника освещения в помещении. Перезаряжайте патронами из металла, пластика, стекла или сжатого материала."
 	matter = 100
 	max_matter = 100
 	w_class = WEIGHT_CLASS_SMALL
 
 /obj/item/rcd_upgrade
 	name = "RCD advanced design disk"
-	desc = "It seems to be empty."
+	desc = "Кажется, здесь пусто."
 	icon = 'icons/obj/module.dmi'
 	icon_state = "datadisk3"
 	var/upgrade
@@ -1064,14 +1064,14 @@ RLD
 
 /datum/action/item_action/rcd_scan
 	name = "Destruction Scan"
-	desc = "Scans the surrounding area for destruction. Scanned structures will rebuild significantly faster."
+	desc = "Сканирует окружающую местность на наличие разрушений. Отсканированные структуры будут восстанавливаться значительно быстрее."
 	icon_icon = 'icons/obj/tools.dmi'
 	button_icon_state = "rcd"
 
 
 /obj/item/construction/plumbing
 	name = "Plumbing Constructor"
-	desc = "An expertly modified RCD outfitted to construct plumbing machinery. Reload with compressed matter cartridges."
+	desc = "Искусно модифицированное УЗО, предназначенное для сборки сантехнического оборудования. Перезарядка патронами со сжатым веществом."
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "arcd"
 	item_state = "oldrcd"

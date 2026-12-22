@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/carp/ranged
 	name = "magicarp"
-	desc = "50% magic, 50% carp, 100% horrible."
+	desc = "50% магия, 50% карп, 100% ужас."
 	icon_state = "magicarp"
 	icon_living = "magicarp"
 	icon_dead = "magicarp_dead"
@@ -23,7 +23,7 @@
 
 /mob/living/simple_animal/hostile/carp/ranged/chaos
 	name = "chaos magicarp"
-	desc = "50% carp, 100% magic, 150% horrible."
+	desc = "50% карп, 100% магия, 150% ужас."
 	color = "#00FFFF"
 	maxHealth = 75
 	health = 75

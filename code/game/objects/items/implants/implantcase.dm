@@ -1,6 +1,6 @@
 /obj/item/implantcase
 	name = "implant case"
-	desc = "A glass case containing an implant."
+	desc = "Стеклянный ящик с имплантатом."
 	icon = 'icons/obj/syringe.dmi'
 	icon_state = "implantcase-0"
 	item_state = "implantcase"
@@ -74,15 +74,15 @@
 
 /obj/item/implantcase/tracking
 	name = "implant case - 'Tracking'"
-	desc = "A glass case containing a tracking implant."
+	desc = "Стеклянный ящик с трекинговым имплантатом."
 	imp_type = /obj/item/implant/tracking
 
 /obj/item/implantcase/weapons_auth
 	name = "implant case - 'Firearms Authentication'"
-	desc = "A glass case containing a firearms authentication implant."
+	desc = "Стеклянный ящик с имплантатом для аутентификации огнестрельного оружия."
 	imp_type = /obj/item/implant/weapons_auth
 
 /obj/item/implantcase/adrenaline
 	name = "implant case - 'Adrenaline'"
-	desc = "A glass case containing an adrenaline implant."
+	desc = "Стеклянный ящик с имплантатом адреналина."
 	imp_type = /obj/item/implant/adrenalin

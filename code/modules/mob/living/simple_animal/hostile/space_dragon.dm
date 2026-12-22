@@ -33,7 +33,7 @@
  */
 /mob/living/simple_animal/hostile/space_dragon
 	name = "Space Dragon"
-	desc = "A vile, leviathan-esque creature that flies in the most unnatural way.  Looks slightly similar to a space carp."
+	desc = "Мерзкое существо, похожее на левиафана, которое летает самым неестественным образом.  Немного похож на космического карпа."
 	maxHealth = 700
 	health = 700
 	a_intent = INTENT_HARM
@@ -522,7 +522,7 @@
 /// Ground Slam: same as Alt-click wing gust, but 2x faster (windup and endlag).
 /obj/effect/proc_holder/spell/aoe_turf/space_dragon_slam
 	name = "Ground Slam"
-	desc = "Same wing gust as Alt-click, but twice as fast."
+	desc = "Тот же порыв крыла, что и при нажатии Alt, но в два раза быстрее."
 	base_action = /datum/action/spell_action/space_dragon
 	action_icon = 'icons/mob/actions/actions_spells.dmi'
 	action_icon_state = "slam"
@@ -561,7 +561,7 @@
 
 /datum/action/innate/summon_rift
 	name = "Summon Rift"
-	desc = "Summon a rift to bring forth a horde of space carp."
+	desc = "Вызовите разлом, чтобы породить орду космических карпов."
 	background_icon_state = "bg_default"
 	icon_icon = 'icons/mob/actions/actions_space_dragon.dmi'
 	button_icon_state = "carp_rift"
@@ -606,7 +606,7 @@
   */
 /obj/structure/carp_rift
 	name = "carp rift"
-	desc = "A rift akin to the ones space carp use to travel long distances."
+	desc = "Разлом, подобный тем, которые космические карпы используют для путешествий на большие расстояния."
 	armor_type = /datum/armor/carp_rift
 	max_integrity = 300
 	icon = 'icons/obj/carp_rift.dmi'

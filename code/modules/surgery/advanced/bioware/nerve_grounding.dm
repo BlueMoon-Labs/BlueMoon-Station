@@ -32,7 +32,7 @@
 
 /datum/bioware/grounded_nerves
 	name = "Grounded Nerves"
-	desc = "Nerves form a safe path for electricity to traverse, protecting the body from electric shocks."
+	desc = "Нервы образуют безопасный путь прохождения электричества, защищая тело от ударов электрическим током."
 	mod_type = BIOWARE_NERVES
 
 /datum/bioware/grounded_nerves/on_gain()

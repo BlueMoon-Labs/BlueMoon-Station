@@ -5,7 +5,7 @@
  */
 /obj/item/circuit_component/length
 	display_name = "Length"
-	desc = "A component that returns the length of its input."
+	desc = "Компонент, который возвращает длину введенных данных."
 
 	/// The input port
 	var/datum/port/input/input_port

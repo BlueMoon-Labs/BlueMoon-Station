@@ -20,7 +20,7 @@
 
 /obj/item/advanced_mop_upgrade
 	name = "advanced mop modification kit"
-	desc = "An upgrade for advacned mop."
+	desc = "Обновление для усовершенствованной швабры."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "modkit"
 	var/refill_rate

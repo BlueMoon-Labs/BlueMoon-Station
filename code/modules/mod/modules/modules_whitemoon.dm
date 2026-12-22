@@ -142,11 +142,11 @@
 
 /obj/item/mod/module/status_readout
 	name = "MOD status readout module"
-	desc = "A once-common module, this technology unfortunately went out of fashion in the safer regions of space; \
-		and found new life in the research networks of the Periphery. This particular unit hooks into the suit's spine, \
-		capable of capturing and displaying all possible biometric data of the wearer; sleep, nutrition, fitness, fingerprints, \
-		and even useful information such as their overall health and wellness. The vitals monitor also comes with a speaker, loud enough \
-		to alert anyone nearby that someone has, in fact, died."
+	desc = "Когда-то эта технология была обычным явлением, но, к сожалению, вышла из моды в более безопасных регионах космоса; \
+		и обрела новую жизнь в исследовательских сетях Периферии. Это устройство \
+		крепится к позвоночнику костюма и способно собирать и отображать все возможные биометрические данные владельца; сон, питание, фитнес, отпечатки пальцев, \
+		и даже полезная информация, такая как общее состояние здоровья и самочувствие. Монитор жизненно важных показателей также оснащен динамиком, достаточно громким \
+		, чтобы предупредить любого, кто находится поблизости, о том, что кто-то действительно умер."
 	icon = 'icons/obj/clothing/modsuit/mod_modules_whitemoon.dmi'
 	icon_state = "status"
 	mod_module_flags = MOD_MODULE_GENERAL
@@ -237,7 +237,7 @@
 
 /obj/item/mod/module/shock_absorber
 	name = "MOD shock absorption module"
-	desc = "Absorbs the disabling shock of stun batons."
+	desc = "Поглощает выводящий из строя шок от электрошоковых дубинок."
 	icon = 'icons/obj/clothing/modsuit/mod_modules_whitemoon.dmi'
 	icon_state = "no_baton"
 	complexity = 1
@@ -260,7 +260,7 @@
 
 /obj/item/mod/module/tanner
 	name = "MOD tanning module"
-	desc = "A spray-tanning module. Rumors of radiation exposure remain unconfirmed."
+	desc = "Модуль автозагара. Слухи о радиационном облучении остаются неподтвержденными."
 	icon = 'icons/obj/clothing/modsuit/mod_modules_whitemoon.dmi'
 	icon_state = "tanning"
 	module_type = MODULE_USABLE
@@ -286,7 +286,7 @@
 
 /obj/item/mod/module/headprotector
 	name = "MOD safety-first head protection module"
-	desc = "Helmet dampeners protect the brain from blunt impacts."
+	desc = "Демпферы шлема защищают мозг от тупых ударов."
 	icon_state = "welding"
 	complexity = 1
 	required_modpart_index = MOD_PART_HEAD
@@ -302,7 +302,7 @@
 
 /obj/item/mod/module/plasma_stabilizer
 	name = "MOD plasma stabilizer module"
-	desc = "Maintains an oxygen-free atmosphere around a plasmaman's head, even with the helmet retracted."
+	desc = "Поддерживает бескислородную атмосферу вокруг головы плазмамена, даже если шлем убран."
 	icon = 'icons/obj/clothing/modsuit/mod_modules_whitemoon.dmi'
 	icon_state = "plasma_stabilizer"
 	complexity = 1
@@ -318,7 +318,7 @@
 
 /obj/item/mod/module/quick_cuff
 	name = "MOD restraint assist module"
-	desc = "Enhanced gauntlet grip pads help the wearer apply restraints more quickly."
+	desc = "Усовершенствованные подушечки на перчатках помогают пользователю быстрее накладывать ограничения."
 	complexity = 0
 	required_modpart_index = MOD_PART_GLOVES
 	incompatible_modules = list(/obj/item/mod/module/quick_cuff)
@@ -333,7 +333,7 @@
 
 /obj/item/mod/module/disposal_connector
 	name = "MOD disposal selector module"
-	desc = "Selects a destination while travelling through the disposal pipeline."
+	desc = "Выбирает пункт назначения во время путешествия по трубопроводу утилизации."
 	icon = 'icons/obj/clothing/modsuit/mod_modules_whitemoon.dmi'
 	icon_state = "disposal"
 	complexity = 2
@@ -366,7 +366,7 @@
 
 /obj/item/mod/module/thread_ripper
 	name = "MOD thread ripper module"
-	desc = "Opens clothing around the selected body part for medical access and repairs it when the patient leaves."
+	desc = "Открывает одежду вокруг выбранной части тела для медицинского доступа и ремонтирует ее, когда пациент уходит."
 	icon = 'icons/obj/clothing/modsuit/mod_modules_whitemoon.dmi'
 	icon_state = "thread_ripper"
 	module_type = MODULE_ACTIVE
@@ -442,7 +442,7 @@
 
 /obj/item/mod/module/organizer
 	name = "MOD organizer module"
-	desc = "Stores up to five organs and replaces exposed organs during surgery from a distance."
+	desc = "Хранит до пяти органов и заменяет обнаженные органы во время операции на расстоянии."
 	icon = 'icons/obj/clothing/modsuit/mod_modules_whitemoon.dmi'
 	icon_state = "organizer"
 	module_type = MODULE_ACTIVE
@@ -524,7 +524,7 @@
 
 /obj/item/mod/module/scorpion_hook
 	name = "MOD SCORPION hook module"
-	desc = "A wrist-mounted hardlight hook pulls its target closer and exhausts them."
+	desc = "Крепящийся на запястье крюк жесткого света притягивает цель ближе и утомляет ее."
 	icon = 'icons/obj/clothing/modsuit/contractor_modules.dmi'
 	icon_state = "hook"
 	module_type = MODULE_ACTIVE
@@ -540,7 +540,7 @@
 
 /obj/item/gun/magic/hook/contractor
 	name = "SCORPION hook"
-	desc = "A hardlight hook used to non-lethally pull targets closer."
+	desc = "Жёсткий крюк, используемый для несмертельного притягивания цели ближе."
 	icon = 'icons/obj/clothing/modsuit/contractor_hook.dmi'
 	icon_state = "hook_weapon"
 	item_state = ""
@@ -659,7 +659,7 @@
 
 /obj/item/mod/module/adrenaline_boost
 	name = "MOD adrenaline boost module"
-	desc = "Clears incapacitating effects and fatigue with a stimulant injection. Refill with radium."
+	desc = "Снимает выводящие из строя эффекты и усталость с помощью инъекции стимулятора. Заправьте радием."
 	icon = 'icons/obj/clothing/modsuit/mod_modules_whitemoon.dmi'
 	icon_state = "adrenaline_boost"
 	module_type = MODULE_USABLE
@@ -740,7 +740,7 @@
 /obj/item/mod/module/auto_doc
 	parent_type = /obj/item/mod/module/adrenaline_boost
 	name = "MOD automatic paramedical module"
-	desc = "Injects damage-specific medical compounds, coagulants and painkillers. Refill with cryptobiolin. Repeated treatments risk overdosing."
+	desc = "Вводит специальные медицинские соединения, коагулянты и обезболивающие. Залейте криптобиолин. Повторные курсы лечения могут привести к передозировке."
 	module_type = MODULE_TOGGLE
 	removable = TRUE
 	allowed_incapacitated = FALSE
@@ -845,7 +845,7 @@
 
 /obj/item/mod/module/recycler
 	name = "MOD recycler module"
-	desc = "Recycles loose garbage into raw materials. Select a nearby floor or container to unload. May recycle live ammunition."
+	desc = "Перерабатывает сыпучий мусор в сырье. Выберите ближайший этаж или контейнер для разгрузки. Возможна переработка боевых патронов."
 	icon = 'icons/obj/clothing/modsuit/mod_modules_whitemoon.dmi'
 	icon_state = "recycler"
 	module_type = MODULE_ACTIVE
@@ -945,7 +945,7 @@
 
 /obj/item/mod/module/recycler/donk
 	name = "MOD riot foam dart recycler module"
-	desc = "Recycles garbage and spent darts into half-size boxes of riot foam darts."
+	desc = "Перерабатывает мусор и использованные дротики в коробки половинного размера для дротиков из пенопласта."
 	icon_state = "donk_recycler"
 	efficiency = 0.7
 	accepted_materials = list(/datum/material/iron)
@@ -960,7 +960,7 @@
 
 /obj/item/mod/module/recycler/donk/safe
 	name = "MOD foam dart recycler module"
-	desc = "Recycles spent foam darts into half-size boxes of harmless foam darts."
+	desc = "Перерабатывает использованные пенопластовые дротики в коробки половинного размера с безвредными пенопластовыми дротиками."
 	icon_state = "donk_safe_recycler"
 	complexity = 1
 	efficiency = 1
@@ -982,7 +982,7 @@
 
 /obj/item/mod/module/energy_net
 	name = "MOD energy net module"
-	desc = "A hardlight net launcher that immobilizes its target until the net is destroyed or the suit is shut down."
+	desc = "Устройство для запуска жесткой сети, которое обездвиживает цель до тех пор, пока сеть не будет уничтожена или пока не отключится костюм."
 	icon = 'icons/obj/clothing/modsuit/mod_modules_whitemoon.dmi'
 	icon_state = "energy_net"
 	module_type = MODULE_ACTIVE

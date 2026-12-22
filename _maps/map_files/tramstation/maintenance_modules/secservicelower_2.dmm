@@ -342,7 +342,7 @@
 /area/maintenance/central/greater)
 "mF" = (
 /obj/structure/closet/crate/miningcar{
-	desc = "A mining cart. This one doesn't work on rails, which is good because we never had rails to begin with.";
+	desc = "Шахтерская тележка. Этот не работает на рельсах, и это хорошо, потому что рельсов у нас никогда не было.";
 	name = "mining cart"
 	},
 /obj/item/stack/ore/glass{

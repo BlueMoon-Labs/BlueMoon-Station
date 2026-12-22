@@ -8,7 +8,7 @@
 
 /mob/living/simple_animal/hostile/megafauna/dragon/lesser/akatosh
 	name = "Holy Dragon"
-	desc = "Destroyer of the gates."
+	desc = "Разрушитель ворот."
 	icon = 'modular_sand/icons/mob/lavaland/drake_greyscale.dmi'
 	icon_state = "dragon"
 	maxHealth = 350
@@ -22,7 +22,7 @@
 
 /mob/living/simple_animal/hostile/megafauna/dragon/sand
 	name = "Sand"
-	desc = "The ultimate form of lord Sand, if he is in this form, he is either saving someone from something, or killing some honkers"
+	desc = "Высшая форма лорда Сэнда, если он в этой форме, то он либо спасает кого-то от чего-то, либо убивает каких-то хонкеров."
 	maxHealth = 30000
 	health = 30000
 	faction = list("boss","friendly","deity")

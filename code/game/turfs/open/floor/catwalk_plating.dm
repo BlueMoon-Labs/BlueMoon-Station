@@ -14,7 +14,7 @@
 	icon_state = "maint_below"
 	floor_tile = /obj/item/stack/tile/catwalk_tile
 	name = "catwalk floor"
-	desc = "Flooring that shows its contents underneath. Engineers love it!"
+	desc = "Пол, на котором видно его содержимое. Инженерам это нравится!"
 	baseturfs = /turf/open/floor/plating
 	footstep = FOOTSTEP_CATWALK
 	barefootstep = FOOTSTEP_CATWALK

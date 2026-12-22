@@ -1,6 +1,6 @@
 /obj/item/gun/energy/kinetic_accelerator
 	name = "proto-kinetic accelerator"
-	desc = "A self recharging, ranged mining tool that does increased damage in low pressure."
+	desc = "Самоперезаряжающийся горнодобывающий инструмент дальнего боя, наносящий повышенный урон при низком давлении."
 	icon_state = "kineticgun"
 	item_state = "kineticgun"
 	ammo_type = list(/obj/item/ammo_casing/energy/kinetic)
@@ -29,7 +29,7 @@
 
 /obj/item/gun/energy/kinetic_accelerator/premiumka
 	name = "premium accelerator"
-	desc = "A premium kinetic accelerator fitted with an extended barrel and increased pressure tank."
+	desc = "Премиальный кинетический ускоритель с удлиненным стволом и баком повышенного давления."
 	icon_state = "premiumgun"
 	item_state = "premiumgun"
 	lefthand_file = 'icons/mob/inhands/weapons/guns_lefthand.dmi'
@@ -279,7 +279,7 @@
 //Modkits
 /obj/item/borg/upgrade/modkit
 	name = "kinetic accelerator modification kit"
-	desc = "An upgrade for kinetic accelerators."
+	desc = "Модернизация кинетических ускорителей."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "modkit"
 	w_class = WEIGHT_CLASS_SMALL
@@ -389,7 +389,7 @@
 //Range
 /obj/item/borg/upgrade/modkit/range
 	name = "range increase"
-	desc = "Increases the range of a kinetic accelerator when installed."
+	desc = "Увеличивает дальность действия кинетического ускорителя при установке."
 	modifier = 1
 	cost = 25
 
@@ -400,7 +400,7 @@
 //Damage
 /obj/item/borg/upgrade/modkit/damage
 	name = "damage increase"
-	desc = "Increases the damage of kinetic accelerator when installed."
+	desc = "Увеличивает урон кинетического ускорителя при установке."
 	modifier = 10
 
 /obj/item/borg/upgrade/modkit/damage/modify_projectile(obj/item/projectile/kinetic/K)
@@ -410,7 +410,7 @@
 //Cooldown
 /obj/item/borg/upgrade/modkit/cooldown
 	name = "cooldown decrease"
-	desc = "Decreases the cooldown of a kinetic accelerator. Not rated for minebot use."
+	desc = "Уменьшает время восстановления кинетического ускорителя. Не предназначен для использования майнботами."
 	modifier = 2.5
 	minebot_upgrade = FALSE
 	var/decreased
@@ -429,7 +429,7 @@
 
 /obj/item/borg/upgrade/modkit/cooldown/minebot
 	name = "minebot cooldown decrease"
-	desc = "Decreases the cooldown of a kinetic accelerator. Only rated for minebot use."
+	desc = "Уменьшает время восстановления кинетического ускорителя. Рассчитан только на использование майнботов."
 	icon_state = "door_electronics"
 	icon = 'icons/obj/module.dmi'
 	denied_type = /obj/item/borg/upgrade/modkit/cooldown/minebot
@@ -483,19 +483,19 @@
 
 /obj/item/borg/upgrade/modkit/aoe/turfs
 	name = "mining explosion"
-	desc = "Causes the kinetic accelerator to destroy rock in an AoE."
+	desc = "Заставляет кинетический ускоритель разрушать камень по площади."
 	denied_type = /obj/item/borg/upgrade/modkit/aoe/turfs
 	turf_aoe = TRUE
 
 /obj/item/borg/upgrade/modkit/aoe/turfs/andmobs
 	name = "offensive mining explosion"
-	desc = "Causes the kinetic accelerator to destroy rock and damage mobs in an AoE."
+	desc = "Заставляет кинетический ускоритель разрушать камни и наносить урон мобам по площади."
 	maximum_of_type = 3
 	modifier = 0.25
 
 /obj/item/borg/upgrade/modkit/aoe/mobs
 	name = "offensive explosion"
-	desc = "Causes the kinetic accelerator to damage mobs in an AoE."
+	desc = "Заставляет кинетический ускоритель наносить урон мобам по площади."
 	modifier = 0.2
 
 //Minebot passthrough
@@ -509,7 +509,7 @@
 //Tendril-unique modules
 /obj/item/borg/upgrade/modkit/cooldown/repeater
 	name = "rapid repeater"
-	desc = "Quarters the kinetic accelerator's cooldown on striking a living target, but greatly increases the base cooldown."
+	desc = "Уменьшает время восстановления кинетического ускорителя при ударе по живой цели, но значительно увеличивает базовое время восстановления."
 	denied_type = /obj/item/borg/upgrade/modkit/cooldown/repeater
 	modifier = -14 //Makes the cooldown 3 seconds(with no cooldown mods) if you miss. Don't miss.
 	cost = 50
@@ -528,7 +528,7 @@
 
 /obj/item/borg/upgrade/modkit/lifesteal
 	name = "lifesteal crystal"
-	desc = "Causes kinetic accelerator shots to slightly heal the firer on striking a living target."
+	desc = "Заставляет выстрелы кинетического ускорителя слегка исцелить стрелка при попадании в живую цель."
 	icon_state = "modkit_crystal"
 	modifier = 2.5 //Not a very effective method of healing.
 	cost = 20
@@ -544,7 +544,7 @@
 
 /obj/item/borg/upgrade/modkit/resonator_blasts
 	name = "resonator blast"
-	desc = "Causes kinetic accelerator shots to leave and detonate resonator blasts."
+	desc = "Вызывает выстрелы кинетического ускорителя и взрывают резонатор."
 	denied_type = /obj/item/borg/upgrade/modkit/resonator_blasts
 	cost = 30
 	modifier = 0.25 //A bonus 15 damage if you burst the field on a target, 60 if you lure them into it.
@@ -560,7 +560,7 @@
 
 /obj/item/borg/upgrade/modkit/bounty
 	name = "death syphon"
-	desc = "Killing or assisting in killing a creature permanently increases your damage against that type of creature."
+	desc = "Убийство существа или помощь в убийстве существа навсегда увеличивает ваш урон по этому типу существ."
 	denied_type = /obj/item/borg/upgrade/modkit/bounty
 	modifier = 1.25
 	cost = 30
@@ -600,7 +600,7 @@
 //Indoors
 /obj/item/borg/upgrade/modkit/indoors
 	name = "decrease pressure penalty"
-	desc = "A syndicate modification kit that increases the damage a kinetic accelerator does in high pressure environments."
+	desc = "Комплект модификации синдиката, увеличивающий урон, наносимый кинетическим ускорителем в условиях высокого давления."
 	modifier = 2
 	denied_type = /obj/item/borg/upgrade/modkit/indoors
 	maximum_of_type = 2
@@ -616,7 +616,7 @@
 //Trigger Guard
 /obj/item/borg/upgrade/modkit/trigger_guard
 	name = "modified trigger guard"
-	desc = "Allows creatures normally incapable of firing guns to operate the weapon when installed."
+	desc = "Позволяет существам, обычно не способным стрелять, управлять установленным оружием."
 	cost = 20
 	denied_type = /obj/item/borg/upgrade/modkit/trigger_guard
 
@@ -634,7 +634,7 @@
 
 /obj/item/borg/upgrade/modkit/chassis_mod
 	name = "super chassis"
-	desc = "Makes your KA yellow. All the fun of having a more powerful KA without actually having a more powerful KA."
+	desc = "Делает ваш КА желтым. Вся прелесть иметь более мощный КА, но на самом деле не иметь более мощного КА."
 	cost = 0
 	denied_type = /obj/item/borg/upgrade/modkit/chassis_mod
 	var/chassis_icon = "kineticgun_u"
@@ -653,13 +653,13 @@
 
 /obj/item/borg/upgrade/modkit/chassis_mod/orange
 	name = "hyper chassis"
-	desc = "Makes your KA orange. All the fun of having explosive blasts without actually having explosive blasts."
+	desc = "Делает ваш KA оранжевым. Все удовольствие от взрывных взрывов, но на самом деле взрывных взрывов не происходит."
 	chassis_icon = "kineticgun_h"
 	chassis_name = "hyper-kinetic accelerator"
 
 /obj/item/borg/upgrade/modkit/tracer
 	name = "white tracer bolts"
-	desc = "Causes kinetic accelerator bolts to have a white tracer trail and explosion."
+	desc = "Заставляет кинетические ускорительные болты иметь белый след и взрыв."
 	cost = 0
 	denied_type = /obj/item/borg/upgrade/modkit/tracer
 	var/bolt_color = "#FFFFFF"
@@ -670,7 +670,7 @@
 
 /obj/item/borg/upgrade/modkit/tracer/adjustable
 	name = "adjustable tracer bolts"
-	desc = "Causes kinetic accelerator bolts to have an adjustable-colored tracer trail and explosion. Use in-hand to change color."
+	desc = "Заставляет кинетические ускорительные болты иметь трассирующий след регулируемого цвета и взрыв. Используйте в руке, чтобы изменить цвет."
 
 /obj/item/borg/upgrade/modkit/tracer/adjustable/attack_self(mob/user)
 	bolt_color = tgui_input_color(user,"","Choose Color",bolt_color)

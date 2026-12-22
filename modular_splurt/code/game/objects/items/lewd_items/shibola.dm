@@ -1,6 +1,6 @@
 /obj/item/shibola
 	name = "Shibari Bola"
-	desc = "A set of skillfully entwined bondage ropes, capable of being thrown at unsuspecting targets. Clothing items may be hidden inside of it, forcing the clothing to be worn on a successful hit. Additionally, bondage ropes may be added to bind the target on hit."
+	desc = "Набор искусно переплетенных связывающих веревок, которые можно бросать в ничего не подозревающих целей. Внутри него могут быть спрятаны предметы одежды, поэтому при успешном попадании одежду придется надеть. Кроме того, могут быть добавлены веревки для связывания цели при попадании."
 	icon = 'modular_splurt/icons/obj/shibola.dmi'
 	icon_state = "shibola"
 	item_state = "legcuff"

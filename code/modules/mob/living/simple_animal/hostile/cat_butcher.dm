@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/cat_butcherer
 	name = "Cat Surgeon"
-	desc = "A man with the quest of chasing endless feline tail."
+	desc = "Мужчина, стремящийся гоняться за бесконечным кошачьим хвостом."
 	icon = 'icons/mob/simple_human.dmi'
 	icon_state = "cat_butcher"
 	icon_living = "cat_butcher"

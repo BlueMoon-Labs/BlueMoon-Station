@@ -1,6 +1,6 @@
 /obj/machinery/dryer
 	name = "hand dryer"
-	desc = "The Breath Of Lizards-3000, an experimental dryer."
+	desc = "Дыхание Ящериц-3000, экспериментальная сушилка."
 	icon = 'modular_bluemoon/icons/bitrunning/dryer.dmi'
 	icon_state = "dryer"
 	density = FALSE
@@ -30,7 +30,7 @@
 /obj/structure/flora/mushroom
 	parent_type = /obj/structure/flora/ash/leaf_shroom
 	name = "mushrooms"
-	desc = "A cluster of small mushrooms."
+	desc = "Гроздь маленьких грибов."
 
 /obj/structure/flora/mushroom/blue
 	parent_type = /obj/structure/flora/ash/cap_shroom

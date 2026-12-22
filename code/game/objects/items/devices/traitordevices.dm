@@ -17,7 +17,7 @@ effective or pretty fucking useless.
 
 /obj/item/batterer
 	name = "mind batterer"
-	desc = "A strange device with twin antennas."
+	desc = "Странное устройство с двумя антеннами."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "batterer"
 	throwforce = 5
@@ -189,7 +189,7 @@ effective or pretty fucking useless.
 
 /obj/item/shadowcloak
 	name = "Cloaker Belt"
-	desc = "Makes you invisible for short periods of time. Recharges in darkness."
+	desc = "Делает вас невидимым на короткое время. Перезаряжается в темноте."
 	icon = 'icons/obj/clothing/belts.dmi'
 	icon_state = "utilitybelt"
 	item_state = "utility"
@@ -262,7 +262,7 @@ effective or pretty fucking useless.
 
 /obj/item/jammer
 	name = "radio jammer"
-	desc = "Device used to disrupt nearby radio communication."
+	desc = "Устройство, используемое для нарушения близлежащей радиосвязи."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "jammer"
 	var/active = FALSE
@@ -286,7 +286,7 @@ effective or pretty fucking useless.
 
 /*portable turret*/
 /obj/item/storage/toolbox/emergency/turret
-	desc = "You feel a strange urge to hit this with a wrench."
+	desc = "Вы чувствуете странное желание ударить по нему гаечным ключом."
 
 /obj/item/storage/toolbox/emergency/turret/PopulateContents()
 	new /obj/item/screwdriver(src)
@@ -317,13 +317,13 @@ effective or pretty fucking useless.
 
 /obj/item/headsetupgrader
 	name = "headset upgrader"
-	desc = "A tool that can be used to upgrade a normal headset to be able to protect from flashbangs."
+	desc = "Инструмент, который можно использовать для модернизации обычной гарнитуры, чтобы она могла защищать от светошумовых гранат."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "headset_upgrade"
 
 /obj/item/syndicate_teleporter
 	name = "Experimental Teleporter"
-	desc = "A reverse-engineered version of the Nanotrasen portable handheld teleporter. Lacks the advanced safety features of its counterpart. A three-headed serpent can be seen on the back."
+	desc = "Переработанная версия портативного ручного телепортера НаноТрейзен. Не имеет расширенных функций безопасности своего аналога. На спине можно увидеть трехглавую змею."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "syndi-tele"
 	item_state = "electronic"

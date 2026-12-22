@@ -1,6 +1,6 @@
 /obj/machinery/turnstile
 	name = "turnstile"
-	desc = "A mechanical door that permits one-way access and prevents tailgating."
+	desc = "Механическая дверь, обеспечивающая односторонний доступ и предотвращающая закрытие багажника."
 	icon = 'icons/obj/turnstile.dmi'
 	icon_state = "turnstile_map"
 	density = FALSE

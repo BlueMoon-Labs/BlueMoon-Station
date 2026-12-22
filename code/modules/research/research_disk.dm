@@ -1,7 +1,7 @@
 
 /obj/item/disk/tech_disk
 	name = "technology disk"
-	desc = "A disk for storing technology data for further research."
+	desc = "Диск для хранения технологических данных для дальнейших исследований."
 	icon_state = "datadisk0"
 	custom_materials = list(/datum/material/iron=300, /datum/material/glass=100)
 	var/datum/techweb/stored_research
@@ -14,7 +14,7 @@
 
 /obj/item/disk/tech_disk/debug
 	name = "\improper CentCom technology disk"
-	desc = "A debug item for research"
+	desc = "Отладочный предмет для исследования"
 	custom_materials = null
 
 /obj/item/disk/tech_disk/debug/Initialize(mapload)
@@ -23,7 +23,7 @@
 
 /obj/item/disk/tech_disk/major
 	name = "Reformatted technology disk"
-	desc = "A disk containing a new, completed tech from the B.E.P.I.S. Upload the disk to an R&D Console to redeem the tech."
+	desc = "Диск, содержащий новую завершенную технологию из B.E.P.I.S. Загрузите диск в консоль исследований и разработок, чтобы активировать технологию."
 	icon_state = "rndmajordisk"
 	custom_materials = list(/datum/material/iron=300, /datum/material/glass=100)
 
@@ -33,7 +33,7 @@
 
 /obj/item/disk/tech_disk/illegal
 	name = "Illegal technology disk"
-	desc = "A technology disk containing schematics for syndicate inspired equipment."
+	desc = "Технологический диск, содержащий схемы оборудования, вдохновленного синдикатом."
 	custom_materials = null
 
 /obj/item/disk/tech_disk/illegal/Initialize(mapload)
@@ -42,7 +42,7 @@
 
 /obj/item/disk/tech_disk/abductor
 	name = "Gray technology disk"
-	desc = "You feel like it's not Gray because of its color."
+	desc = "Вы чувствуете, что это не серый цвет из-за его цвета."
 	custom_materials = null
 
 /obj/item/disk/tech_disk/abductor/Initialize(mapload)
@@ -53,7 +53,7 @@
 
 /obj/item/disk/tech_disk/upgraded
 	name = "NT upgraded weaponry disk"
-	desc = "A technology disk containing schematics for improved NT equipment."
+	desc = "Технологический диск, содержащий схемы улучшенного оборудования NT."
 	custom_materials = null
 
 /obj/item/disk/tech_disk/upgraded/Initialize(mapload)

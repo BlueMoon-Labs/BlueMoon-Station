@@ -1,7 +1,7 @@
 //A slow, melee, crazy miner.
 /mob/living/simple_animal/hostile/asteroid/miner
 	name = "shambling miner"
-	desc = "Consumed by the ash storm, this shell of a human being only seeks to harm those he once called coworkers."
+	desc = "Поглощенная пепельной бурей, эта человеческая оболочка стремится только навредить тем, кого он когда-то называл коллегами."
 	icon = 'modular_sand/icons/mob/lavaland/lavaland_monsters.dmi'
 	icon_state = "miner"
 	icon_living = "miner"

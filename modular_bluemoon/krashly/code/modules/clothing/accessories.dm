@@ -1,6 +1,6 @@
 /obj/item/toy/fluff/bant
 	name = "polychromic bow"
-	desc = "Полихромический бант. (Alt+CLCK for change variants (23 possible))."
+	desc = "Полихромный бант. Нажмите с зажатым Alt, чтобы сменить вариант (доступно 23)."
 	icon = 'modular_bluemoon/krashly/icons/mob/clothing/bant.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/bant.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/bant.dmi'
@@ -66,7 +66,7 @@
 
 /obj/item/clothing/accessory/ac_patch
 	name = "PMC AC patch"
-	desc = "Patch that wear every Mercenary  in PMC Adamas Cattus. It looks like a cat... Or dog... in the some sort of diamond.'"
+	desc = "Нашивка, которую носит каждый наемник в ЧВК Адамас Каттус. Похоже на кота... Или на собаку... в каком-то ромбе."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/patch.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/patch.dmi'
 	icon_state = "ac_patch"
@@ -74,7 +74,7 @@
 
 /obj/item/clothing/accessory/monolith_patch
 	name = "Monolith patch"
-	desc = "We are the guardians of the Monolith! We are His chosen warriors! And each of us is a messenger of His will! We don't know fatigue! We know no fear! GLORY TO THE MONOLITH."
+	desc = "Мы — хранители Монолита! Мы Его избранные воины! И каждый из нас – посланник Его воли! Мы не знаем усталости! Мы не знаем страха! СЛАВА МОНОЛИТУ."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/patch.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/patch.dmi'
 	icon_state = "monolith_patch"
@@ -100,7 +100,7 @@
 	name = "PAWS Patch"
 	desc = "Смотря на этот патч, глубоко в сердце вы слышите 'Процветание, Свобода, Лапо-Кратия - Наш жизненный путь!' Но лапы не даются за даром... \
 	Прими свое важнейшее решение в жизни докажи, что ты имеешь - мужество и силу, чтобы быть распространителем Лапко-Кратии! Вступай в наши ряды! \
-	Say Hello to Paw-Ocraty!"
+	Поприветствуй Лапко-Кратию!"
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/patch.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/patch.dmi'
 	icon_state = "paws_patch"
@@ -115,7 +115,7 @@
 
 /obj/item/clothing/accessory/bear_patch
 	name = "BEAR Patch"
-	desc = "BEAR - Symbols of the 446th Special Reconnaissance Group of the USCM Charlie Detachment."
+	desc = "МЕДВЕДЬ — символика 446-й специальной разведывательной группы отряда КМП США «Чарли»."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/patch.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/patch.dmi'
 	icon_state = "bear_patch"
@@ -123,7 +123,7 @@
 
 /obj/item/clothing/accessory/usec_patch
 	name = "USEC Patch"
-	desc = "USEC - Standard symbolism of PCCMG contract soldiers. As they say: Always on guard. Always on surveillance."
+	desc = "USEC - Стандартная символика солдат-контрактников PCCMG. Как говорится: Всегда на страже. Всегда под наблюдением."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/patch.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/patch.dmi'
 	icon_state = "usec_patch"

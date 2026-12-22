@@ -1,6 +1,6 @@
 /obj/structure/railing
 	name = "railing"
-	desc = "Basic railing meant to protect idiots like you from falling."
+	desc = "Простые перила, предназначенные для защиты таких идиотов, как ты, от падения."
 	icon = 'icons/obj/railings.dmi'
 	icon_state = "railing"
 	density = TRUE

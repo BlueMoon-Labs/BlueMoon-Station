@@ -12,7 +12,7 @@
 /atom/movable/screen/blob/BlobHelp
 	icon_state = "ui_help"
 	name = "Blob Help"
-	desc = "Help on playing blob!"
+	desc = "Справка по игре за блоба."
 
 /atom/movable/screen/blob/BlobHelp/Click()
 	if(isovermind(usr))
@@ -22,7 +22,7 @@
 /atom/movable/screen/blob/JumpToNode
 	icon_state = "ui_tonode"
 	name = "Jump to Node"
-	desc = "Moves your camera to a selected blob node."
+	desc = "Перемещает камеру к выбранному узлу блоба."
 
 /atom/movable/screen/blob/JumpToNode/Click()
 	if(isovermind(usr))
@@ -32,14 +32,14 @@
 /atom/movable/screen/blob/JumpToCore
 	icon_state = "ui_tocore"
 	name = "Jump to Core"
-	desc = "Moves your camera to your blob core."
+	desc = "Перемещает камеру к вашему ядру блоба."
 
 /atom/movable/screen/blob/JumpToCore/MouseEntered(location,control,params)
 	if(hud && hud.mymob && isovermind(hud.mymob))
 		var/mob/camera/blob/B = hud.mymob
 		if(!B.placed)
 			name = "Place Blob Core"
-			desc = "Attempt to place your blob core at this location."
+			desc = "Попытаться разместить ядро блоба в этом месте."
 		else
 			name = initial(name)
 			desc = initial(desc)
@@ -55,7 +55,7 @@
 /atom/movable/screen/blob/Blobbernaut
 	icon_state = "ui_blobbernaut"
 	name = "Produce Blobbernaut (40)"
-	desc = "Produces a strong, smart blobbernaut from a factory blob for 40 resources.<br>The factory blob used will become fragile and unable to produce spores."
+	desc = "Создаёт сильного и разумного блоббернаута из фабрики блоба за 40 ресурсов.<br>Использованная фабрика станет хрупкой и больше не сможет производить споры."
 
 /atom/movable/screen/blob/Blobbernaut/Click()
 	if(isovermind(usr))
@@ -65,7 +65,7 @@
 /atom/movable/screen/blob/ResourceBlob
 	icon_state = "ui_resource"
 	name = "Produce Resource Blob (40)"
-	desc = "Produces a resource blob for 40 resources.<br>Resource blobs will give you resources every few seconds."
+	desc = "Создаёт ресурсный блоб за 40 ресурсов.<br>Ресурсные блобы приносят ресурсы каждые несколько секунд."
 
 /atom/movable/screen/blob/ResourceBlob/Click()
 	if(isovermind(usr))
@@ -75,7 +75,7 @@
 /atom/movable/screen/blob/NodeBlob
 	icon_state = "ui_node"
 	name = "Produce Node Blob (50)"
-	desc = "Produces a node blob for 50 resources.<br>Node blobs will expand and activate nearby resource and factory blobs."
+	desc = "Создаёт узел блоба за 50 ресурсов.<br>Узлы расширяют блоба и активируют ближайшие ресурсные блобы и фабрики."
 
 /atom/movable/screen/blob/NodeBlob/Click()
 	if(isovermind(usr))
@@ -85,7 +85,7 @@
 /atom/movable/screen/blob/FactoryBlob
 	icon_state = "ui_factory"
 	name = "Produce Factory Blob (60)"
-	desc = "Produces a factory blob for 60 resources.<br>Factory blobs will produce spores every few seconds."
+	desc = "Создаёт фабрику блоба за 60 ресурсов.<br>Фабрики производят споры каждые несколько секунд."
 
 /atom/movable/screen/blob/FactoryBlob/Click()
 	if(isovermind(usr))
@@ -95,14 +95,14 @@
 /atom/movable/screen/blob/ReadaptStrain
 	icon_state = "ui_chemswap"
 	name = "Readapt Strain (40)"
-	desc = "Allows you to choose a new strain from 4 random choices for 40 resources."
+	desc = "Позволяет выбрать новый штамм из 4 случайных вариантов за 40 ресурсов."
 
 /atom/movable/screen/blob/ReadaptStrain/MouseEntered(location,control,params)
 	if(hud && hud.mymob && isovermind(hud.mymob))
 		var/mob/camera/blob/B = hud.mymob
 		if(B.free_strain_rerolls)
 			name = "Readapt Strain (FREE)"
-			desc = "Randomly rerolls your strain for free."
+			desc = "Случайно меняет ваш штамм бесплатно."
 		else
 			name = initial(name)
 			desc = initial(desc)
@@ -116,7 +116,7 @@
 /atom/movable/screen/blob/RelocateCore
 	icon_state = "ui_swap"
 	name = "Relocate Core (80)"
-	desc = "Swaps a node and your core for 80 resources."
+	desc = "Меняет местами узел и ваше ядро за 80 ресурсов."
 
 /atom/movable/screen/blob/RelocateCore/Click()
 	if(isovermind(usr))

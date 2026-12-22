@@ -172,13 +172,13 @@
 
 /obj/item/storage/box/syndie_kit
 	name = "box"
-	desc = "A sleek, sturdy box."
+	desc = "Стильная, прочная коробка."
 	icon = 'modular_bluemoon/krashly/icons/obj/box.dmi'
 	icon_state = "syndiebox"
 
 /obj/item/storage/box/inteq_kit
 	name = "InteQ Box"
-	desc = "A sleek, sturdy box."
+	desc = "Стильная, прочная коробка."
 	icon = 'modular_bluemoon/krashly/icons/obj/box.dmi'
 	icon_state = "inteqbox"
 
@@ -423,7 +423,7 @@
 
 /obj/item/storage/box/syndie_kit/bee_grenades
 	name = "buzzkill grenade box"
-	desc = "A sleek, sturdy box with a buzzing noise coming from the inside. Uh oh."
+	desc = "Гладкая, прочная коробка, изнутри доносится жужжание. Ой-ой."
 
 /obj/item/storage/box/syndie_kit/bee_grenades/PopulateContents()
 	for(var/i in 1 to 3)
@@ -489,12 +489,12 @@
 
 /obj/item/storage/box/syndie_kit/contract_kit
 	name = "contractor kit"
-	desc = "Supplied to InteQ contractors in active mission areas."
+	desc = "Поставляется подрядчикам InteQ в районах активных миссий."
 	icon_state = "inteqbox"
 
 /obj/item/storage/box/syndicate/contractor_loadout
 	name = "standard loadout"
-	desc = "Supplied to InteQ contractors, providing their specialised space suit and chameleon uniform."
+	desc = "Поставляется подрядчикам InteQ со специальным скафандром и униформой-хамелеоном."
 	icon = 'modular_bluemoon/krashly/icons/obj/box.dmi'
 	icon_state = "inteqbox"
 
@@ -613,7 +613,7 @@
 
 /obj/item/storage/box/syndie_kit/imp_deathrattle
 	name = "deathrattle implant box"
-	desc = "Contains eight linked deathrattle implants."
+	desc = "Содержит восемь связанных имплантатов предсмертного хрипа."
 
 /obj/item/storage/box/syndie_kit/imp_deathrattle/PopulateContents()
 	new /obj/item/implanter(src)
@@ -627,11 +627,11 @@
 
 	for(var/i in implants)
 		group.register(i)
-	desc += " The implants are registered to the \"[group.name]\" group."
+	desc += " Имплантаты зарегистрированы в группе \"[group.name]\"."
 
 /obj/item/storage/box/inteq_kit/chameleon_hardsuit
 	name = "Oxygen Deprivation First Aid Kit"
-	desc = "A first aid kit that contains four pills of salbutamol, which is able to counter injuries caused by suffocation. Also contains a health analyzer to determine the health of the patient."
+	desc = "Аптечка первой помощи, содержащая четыре таблетки сальбутамола, способного противостоять травмам, вызванным удушьем. Также содержит анализатор здоровья для определения состояния здоровья пациента."
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "firstaid-o2"
 	item_state = "firstaid-o2"
@@ -653,7 +653,7 @@
 
 /obj/item/storage/box/inteq_kit/origami_bundle
 	name = "Origami Bundle"
-	desc = "Box with book, that will teach you how to use origami to kill your enemies"
+	desc = "Коробка с книгой, которая научит вас использовать оригами, чтобы убивать врагов."
 
 /obj/item/storage/box/inteq_kit/origami_bundle/PopulateContents()
 	new /obj/item/book/granter/action/origami(src)

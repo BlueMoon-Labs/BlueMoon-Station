@@ -2,7 +2,7 @@
 
 /datum/surgery/robot_eye_surgery
 	name = "Camera Repair"
-	desc = "The operation allows the robot's cameras to be repaired and its vision to be restored."
+	desc = "Операция позволяет отремонтировать камеры робота и восстановить его зрение."
 	possible_locs = list(BODY_ZONE_PRECISE_EYES)
 	requires_bodypart_type = BODYPART_ROBOTIC	//If you are a Synth with a organic head (somehow), this won't work.
 	steps = list(/datum/surgery_step/mechanic_open, /datum/surgery_step/open_hatch, /datum/surgery_step/fix_cameras, /datum/surgery_step/mechanic_close)

@@ -3,7 +3,7 @@
 
 /datum/blackmarket_item/clothing/ninja_mask
 	name = "Space Ninja Mask"
-	desc = "Apart from being acid, lava, fireproof and being hard to take off someone it does nothing special on it's own."
+	desc = "Помимо того, что он кислотный, лавовый, огнеупорный и его трудно сбить с кого-то, сам по себе он не делает ничего особенного."
 	item = /obj/item/clothing/mask/gas/space_ninja
 	price_min = 200
 	price_max = 500
@@ -12,7 +12,7 @@
 
 /datum/blackmarket_item/clothing/durathread_vest
 	name = "Durathread Vest"
-	desc = "Dont let them tell you this stuff is \"Like asbestos\" or \"Pulled from the market for safety concerns\". It could be the difference between a robusting and a retaliation."
+	desc = "Не позволяйте им говорить вам, что это \", как асбест \" или \". Убрано с рынка по соображениям безопасности. \". В этом может быть разница между усилением и возмездием."
 	item = /obj/item/clothing/suit/armor/vest/durathread
 	price_min = 200
 	price_max = 400
@@ -21,7 +21,7 @@
 
 /datum/blackmarket_item/clothing/durathread_helmet
 	name = "Durathread Helmet"
-	desc = "Customers ask why it's called a helmet when it's just made from armoured fabric and I always say the same thing: No refunds."
+	desc = "Клиенты спрашивают, почему он называется шлемом, если он просто сделан из бронеткани, и я всегда говорю одно и то же: возврата денег нет."
 	item = /obj/item/clothing/head/helmet/durathread
 	price_min = 100
 	price_max = 200
@@ -30,7 +30,7 @@
 
 /datum/blackmarket_item/clothing/full_spacesuit_set
 	name = "Nanotrasen Branded Spacesuit Box"
-	desc = "A few boxes of \"Old Style\" space suits fell off the back of a space truck."
+	desc = "Несколько коробок скафандров \"Old Style\" упали с кузова космического грузовика."
 	item = /obj/item/storage/box
 	price_min = 1500
 	price_max = 4000
@@ -40,14 +40,14 @@
 /datum/blackmarket_item/clothing/full_spacesuit_set/spawn_item(loc)
 	var/obj/item/storage/box/B = ..()
 	B.name = "Spacesuit Box"
-	B.desc = "It has a NT logo on it."
+	B.desc = "На нем есть логотип NT."
 	new /obj/item/clothing/suit/space(B)
 	new /obj/item/clothing/head/helmet/space(B)
 	return B
 
 /datum/blackmarket_item/clothing/chameleon_hat
 	name = "Chameleon Hat"
-	desc = "Pick any hat you want with this Handy device. Not Quality Tested."
+	desc = "С помощью этого удобного устройства выберите любую шляпу, которую захотите. Не проверено на качество."
 	item = /obj/item/clothing/head/chameleon/broken
 	price_min = 100
 	price_max = 200
@@ -57,7 +57,7 @@
 
 /datum/blackmarket_item/clothing/earmuffs
 	name = "Earmuffs"
-	desc = "Protect your precious ears from security's flashbangs with this handy device."
+	desc = "Защитите свои драгоценные уши от светошумовых гранат с помощью этого удобного устройства."
 	item = /obj/item/clothing/ears/earmuffs
 	price_min = 100
 	price_max = 200

@@ -152,7 +152,7 @@ GLOBAL_DATUM_INIT(atmos_control_panel, /datum/atmos_control_panel, new)
 
 /datum/admins/proc/atmos_control_panel()
 	set category = "Debug.3) Fixing"
-	set desc = "Live SSair counters, phase costs and the speed lever."
+	set desc = "Живые счетчики SSair, стоимость фаз и рычаг скорости."
 	set name = "Atmos Control Panel"
 
 	GLOB.atmos_control_panel.ui_interact(usr)

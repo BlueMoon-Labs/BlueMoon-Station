@@ -1,7 +1,7 @@
 	//Шлем
 /obj/item/clothing/head/helmet/space/hardsuit/ert/alert/sec/fire
     name = "Firesquad Helmet"
-    desc = "Fireproof ERT trooper hardsuit helmet."
+    desc = "Огнестойкий шлем солдата ERT скафандр."
     icon_state = "hardsuit0-fire"
     item_state = "hardsuit0-fire"
     hardsuit_type = "fire"
@@ -9,7 +9,7 @@
 //Хардсьют огненного ертшника
 /obj/item/clothing/suit/space/hardsuit/ert/alert/sec/fire
 	name = "Firesquad Suit"
-	desc = "Fireproof ERT trooper hardsuit."
+	desc = "Огнестойкий десантный скафандр ERT."
 	icon_state = "ert_security-alert"
 	icon_state = "ert_security-alert"
 	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/ert/alert/sec/fire
@@ -19,14 +19,14 @@
 //Helmet_ELITE
 /obj/item/clothing/head/helmet/space/hardsuit/syndi/elite/clown
 	name = "HONK elite hardsuit helmet"
-	desc = "HONK HONK HONK Bith ass motherfucker!"
+	desc = "ГУДОК, ГУДОК, Ублюдок с жопой!"
 	icon_state = "hardsuit0-clown"
 	item_state = "hardsuit0-clown"
 	hardsuit_type = "clown"
 //Suit_ELITE
 /obj/item/clothing/suit/space/hardsuit/syndi/elite/clown
 	name = "HONK elite hardsuit"
-	desc = "HONK HONK HONK Bith ass motherfucker!"
+	desc = "ГУДОК, ГУДОК, Ублюдок с жопой!"
 	icon_state = "hardsuit0-clown"
 	item_state = "hardsuit0-clown"
 	hardsuit_type = "clown"
@@ -37,7 +37,7 @@
 	//Helmet_SHIELDED
 /obj/item/clothing/head/helmet/space/hardsuit/shielded/syndi/clown
 	name = "HONK shielded hardsuit helmet"
-	desc = "Get out of my sword or I will rip your honking asshole."
+	desc = "Убирайся из моего меча, или я разорву твою гудящую задницу."
 	icon_state = "hardsuit0-clown"
 	item_state = "hardsuit0-clown"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/obj/clothing/hats.dmi'
@@ -48,7 +48,7 @@
 //Suit_SHIELDED
 /obj/item/clothing/suit/space/hardsuit/shielded/syndi/clown
 	name = "HONK shielded hardsuit"
-	desc = "Get out of my sword or I will rip your honking asshole."
+	desc = "Убирайся из моего меча, или я разорву твою гудящую задницу."
 	icon_state = "hardsuit0-clown"
 	item_state = "hardsuit0-clown"
 	hardsuit_type = "clown"

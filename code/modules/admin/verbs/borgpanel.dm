@@ -1,7 +1,7 @@
 /datum/admins/proc/open_borgopanel(borgo in GLOB.silicon_mobs)
 	set category = "Admin.Game"
 	set name = "Show Borg Panel"
-	set desc = "Show borg panel"
+	set desc = "Показать панель боргов"
 
 	if(!check_rights(R_ADMIN))
 		return
@@ -267,7 +267,7 @@
 /datum/admins/proc/change_laws()
 	set category = "Admin.Player Interaction"
 	set name = "Change Silicon Laws"
-	set desc = "Change Silicon Laws"
+	set desc = "Изменить кремниевые законы"
 
 	if(!check_rights(R_ADMIN))
 		return

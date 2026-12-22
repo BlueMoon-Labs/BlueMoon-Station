@@ -1,6 +1,6 @@
 /obj/item/seeds/cocaleaf
 	name = "coca leaf seed pack"
-	desc = "These seeds grow into coca shrubs. They make you feel energized just looking at them..."
+	desc = "Из этих семян вырастают кусты коки. Они заставляют вас чувствовать себя энергичным, просто глядя на них..."
 	icon = 'modular_bluemoon/icons/obj/hydroponics/cocoleaf.dmi'
 	growing_icon = 'modular_bluemoon/icons/obj/hydroponics/cocoleaf.dmi'
 	icon_state = "seed-cocoleaf"
@@ -17,7 +17,7 @@
 /obj/item/reagent_containers/food/snacks/grown/cocaleaf
 	seed = /obj/item/seeds/cocaleaf
 	name = "coca leaf"
-	desc = "A leaf of the coca shrub, which contains a potent psychoactive alkaloid known as 'cocaine'."
+	desc = "Лист куста коки, содержащий мощный психоактивный алкалоид, известный как «кокаин»."
 	icon = 'modular_bluemoon/icons/obj/hydroponics/cocoleaf.dmi'
 	icon_state = "cocoleaf"
 	foodtype = FRUIT

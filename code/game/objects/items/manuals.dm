@@ -364,7 +364,7 @@
 
 /obj/item/book/manual/wiki/security_space_law
 	name = "Outdated Space Law" // SPLURT change - makes sure people don't confuse it for our local law
-	desc = "A set of Nanotrasen guidelines for keeping law and order on their space stations. This one has been out of print since 2660." // SPLURT change - makes sure people don't confuse it for our local law
+	desc = "Набор инструкций НаноТрейзен по поддержанию правопорядка на своих космических станциях. Этот экземпляр не издавался с 2660 года." // SPLURT change - makes sure people don't confuse it for our local law
 	icon_state = "bookSpaceLaw"
 	author = "Nanotrasen"
 	title = "Space Law"
@@ -439,7 +439,7 @@
 
 /obj/item/book/manual/wiki/cooking_to_serve_man
 	name = "To Serve Man"
-	desc = "It's a cookbook!"
+	desc = "Это кулинарная книга!"
 	icon_state ="cooked_book"
 	author = "the Kanamitan Empire"
 	title = "To Serve Man"

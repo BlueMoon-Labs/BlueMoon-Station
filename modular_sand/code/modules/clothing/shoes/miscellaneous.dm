@@ -1,6 +1,6 @@
 /obj/item/clothing/shoes/jackboots/puttee
 	name = "Putte Boots"
-	desc = "A World War 1 era set of wool british puttees wrapped over the leg and boots."
+	desc = "Комплект британских шерстяных обмоток времен Первой мировой войны, наматываемых на ногу и ботинки."
 	icon = 'modular_sand/icons/obj/clothing/shoes.dmi'
 	icon_state = "puttee"
 	item_state = "puttee"

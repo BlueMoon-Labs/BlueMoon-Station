@@ -6,7 +6,7 @@
 //the nuke core - objective item
 /obj/item/nuke_core
 	name = "plutonium core"
-	desc = "Extremely radioactive. Wear goggles."
+	desc = "Чрезвычайно радиоактивный. Носите очки."
 	icon = 'icons/obj/nuke_tools.dmi'
 	icon_state = "plutonium_core"
 	item_state = "plutoniumcore"
@@ -52,7 +52,7 @@
 //nuke core box, for carrying the core
 /obj/item/nuke_core_container
 	name = "nuke core container"
-	desc = "Solid container for radioactive objects."
+	desc = "Твердый контейнер для радиоактивных предметов."
 	icon = 'icons/obj/nuke_tools.dmi'
 	icon_state = "core_container_empty"
 	item_state = "tile"
@@ -105,7 +105,7 @@
 //snowflake screwdriver, works as a key to start nuke theft, traitor only
 /obj/item/screwdriver/nuke
 	name = "screwdriver"
-	desc = "A screwdriver with an ultra thin tip."
+	desc = "Отвертка с ультратонким наконечником."
 	icon = 'icons/obj/nuke_tools.dmi'
 	icon_state = "screwdriver_nuke"
 	item_state = "screwdriver_nuke"
@@ -113,7 +113,7 @@
 	random_color = FALSE
 
 /obj/item/screwdriver/nuke/nt
-	desc = "A screwdriver with an ultra thin diamon tip."
+	desc = "Отвертка с ультратонким алмазным наконечником."
 	toolspeed = 0.25
 	icon_state = "screwdriver_nt"
 
@@ -156,7 +156,7 @@
 
 /obj/item/nuke_core/supermatter_sliver
 	name = "supermatter sliver"
-	desc = "A tiny, highly volatile sliver of a supermatter crystal. Do not handle without protection!"
+	desc = "Крошечный, очень летучий осколок кристалла суперматерии. Не обращаться без защиты!"
 	icon_state = "supermatter_sliver"
 	item_state = "supermattersliver"
 	pulseicon = "supermatter_sliver_pulse"
@@ -198,7 +198,7 @@
 
 /obj/item/nuke_core_container/supermatter
 	name = "supermatter bin"
-	desc = "A tiny receptacle that releases an inert hyper-noblium mix upon sealing, allowing a sliver of a supermatter crystal to be safely stored.."
+	desc = "Крошечный сосуд, из которого при запечатывании выделяется инертная смесь гиперноблиума, позволяющая безопасно хранить кусочек кристалла суперматерии."
 	var/obj/item/nuke_core/supermatter_sliver/sliver
 
 /obj/item/nuke_core_container/supermatter/Destroy()
@@ -234,7 +234,7 @@
 
 /obj/item/scalpel/supermatter
 	name = "supermatter scalpel"
-	desc = "A scalpel with a tip of condensed hyper-noblium gas, searingly cold to the touch, that can safely shave a sliver off a supermatter crystal."
+	desc = "Скальпель с кончиком конденсированного гиперноблиевого газа, обжигающе холодного на ощупь, который может безопасно сбрить осколок кристалла суперматерии."
 	icon = 'icons/obj/nuke_tools.dmi'
 	icon_state = "supermatter_scalpel"
 	toolspeed = 0.5
@@ -248,7 +248,7 @@
 
 /obj/item/hemostat/supermatter
 	name = "supermatter extraction tongs"
-	desc = "A pair of tongs made from condensed hyper-noblium gas, searingly cold to the touch, that can safely grip a supermatter sliver."
+	desc = "Пара щипцов, сделанных из конденсированного гиперноблиевого газа, обжигающе холодного на ощупь, способного безопасно схватить кусочек суперматерии."
 	icon = 'icons/obj/nuke_tools.dmi'
 	icon_state = "supermatter_tongs"
 	toolspeed = 0.75

@@ -2,7 +2,7 @@
 /obj/item/reagent_containers/food/snacks/grown/ambrosia
 	seed = /obj/item/seeds/ambrosia
 	name = "ambrosia branch"
-	desc = "This is a plant."
+	desc = "Это растение."
 	icon_state = "ambrosiavulgaris"
 	slot_flags = ITEM_SLOT_HEAD
 	filling_color = "#008000"
@@ -13,7 +13,7 @@
 // Ambrosia Vulgaris
 /obj/item/seeds/ambrosia
 	name = "pack of ambrosia vulgaris seeds"
-	desc = "These seeds grow into common ambrosia, a plant grown by and from medicine."
+	desc = "Из этих семян вырастает амброзия обыкновенная, растение, выращиваемое в медицине."
 	icon_state = "seed-ambrosiavulgaris"
 	species = "ambrosiavulgaris"
 	plantname = "Ambrosia Vulgaris"
@@ -31,13 +31,13 @@
 /obj/item/reagent_containers/food/snacks/grown/ambrosia/vulgaris
 	seed = /obj/item/seeds/ambrosia
 	name = "ambrosia vulgaris branch"
-	desc = "This is a plant containing various healing chemicals."
+	desc = "Это растение, содержащее различные целебные химические вещества."
 	wine_power = 30
 
 // Ambrosia Deus
 /obj/item/seeds/ambrosia/deus
 	name = "pack of ambrosia deus seeds"
-	desc = "These seeds grow into ambrosia deus. Could it be the food of the gods..?"
+	desc = "Из этих семян вырастает амброзия божественная. Может ли это быть пища богов?..?"
 	icon_state = "seed-ambrosiadeus"
 	species = "ambrosiadeus"
 	plantname = "Ambrosia Deus"
@@ -49,7 +49,7 @@
 /obj/item/reagent_containers/food/snacks/grown/ambrosia/deus
 	seed = /obj/item/seeds/ambrosia/deus
 	name = "ambrosia deus branch"
-	desc = "Eating this makes you feel immortal!"
+	desc = "Съев это, вы почувствуете себя бессмертным!"
 	foodtype = VEGETABLES | ANTITOXIC
 	icon_state = "ambrosiadeus"
 	filling_color = "#008B8B"
@@ -58,7 +58,7 @@
 //Ambrosia Gaia
 /obj/item/seeds/ambrosia/gaia
 	name = "pack of ambrosia gaia seeds"
-	desc = "These seeds grow into ambrosia gaia, filled with infinite potential."
+	desc = "Из этих семян вырастает амброзия гайя, наполненная бесконечным потенциалом."
 	icon_state = "seed-ambrosia_gaia"
 	species = "ambrosia_gaia"
 	plantname = "Ambrosia Gaia"
@@ -72,7 +72,7 @@
 
 /obj/item/reagent_containers/food/snacks/grown/ambrosia/gaia
 	name = "ambrosia gaia branch"
-	desc = "Eating this <i>makes</i> you immortal."
+	desc = "Съев этот <i>, вы сделаете </i> бессмертным."
 	icon_state = "ambrosia_gaia"
 	filling_color = rgb(255, 175, 0)
 	light_range = 3

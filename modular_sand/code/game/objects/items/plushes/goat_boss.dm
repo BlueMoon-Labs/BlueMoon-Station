@@ -3,7 +3,7 @@
 	name = "strange goat plushie"
 	icon = 'modular_sand/icons/obj/plushes.dmi'
 	icon_state = "goat"
-	desc = "Despite its cuddly appearance and plush nature, it will beat you up all the same. Goats never change."
+	desc = "Несмотря на свой приятный внешний вид и плюшевый характер, он все равно вас побьет. Козы никогда не меняются."
 	squeak_override = list('modular_sand/sound/items/goatsound.ogg'=1)
 
 /obj/item/toy/plush/goatplushie/angry
@@ -61,13 +61,13 @@
 /obj/item/toy/plush/realgoat
 	name = "goat plushie"
 	icon = 'modular_sand/icons/obj/plushes.dmi'
-	desc = "Despite its cuddly appearance and plush nature, it will beat you up all the same... or at least it would if it wasn't a normal plushie."
+	desc = "Несмотря на свой приятный внешний вид и плюшевый характер, он все равно вас побьет... или, по крайней мере, так бы и сделал, если бы это не был обычный плюшевый мишка."
 	icon_state = "realgoat"
 	squeak_override = list('modular_sand/sound/items/goatsound.ogg'=1)
 
 /obj/item/toy/plush/goatplushie/angry/kinggoat
 	name = "King Goat Plushie"
-	desc = "A plushie depicting the king of all goats."
+	desc = "Плюшевый мишка с изображением короля всех коз."
 	icon = 'modular_sand/icons/obj/plushes.dmi'
 	icon_state = "kinggoat"
 	throwforce = 8
@@ -77,7 +77,7 @@
 
 /obj/item/toy/plush/goatplushie/angry/kinggoat/ascendedkinggoat
 	name = "Ascended King Goat Plushie"
-	desc = "A plushie depicting the god of all goats."
+	desc = "Плюшевая игрушка с изображением бога всех коз."
 	icon = 'modular_sand/icons/obj/plushes.dmi'
 	icon_state = "ascendedkinggoat"
 	throwforce = 10
@@ -120,14 +120,14 @@
 
 /obj/item/toy/plush/goatplushie/angry/guardgoat
 	name = "guard goat plushie"
-	desc = "A plushie depicting one of the King Goat's guards, tasked to protect the king at all costs."
+	desc = "Плюшевый мишка с изображением одного из стражников Короля Козла, которому поручено защищать короля любой ценой."
 	icon = 'modular_sand/icons/obj/plushes.dmi'
 	icon_state = "guardgoat"
 	throwforce = 6
 
 /obj/item/toy/plush/goatplushie/angry/guardgoat/masterguardgoat
 	name = "royal guard goat plushie"
-	desc = "A plushie depicting one of the royal King Goat's guards, tasked to protecting the king at all costs and training new goat guards."
+	desc = "Плюшевый плюшевый мишка с изображением одного из стражей королевского короля Козла, которому поручено защищать короля любой ценой и обучать новых козлиных охранников."
 	icon = 'modular_sand/icons/obj/plushes.dmi'
 	icon_state = "royalguardgoat"
 	throwforce = 7

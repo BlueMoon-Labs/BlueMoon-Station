@@ -1,6 +1,6 @@
 /obj/machinery/vending/liberationstation
 	name = "\improper Liberation Station"
-	desc = "An overwhelming amount of <b>ancient patriotism</b> washes over you just by looking at the machine."
+	desc = "Подавляющее количество <b>древнего патриотизма</b> окутывает вас, просто взглянув на машину."
 	icon_state = "liberationstation"
 	product_slogans = "Станция Освобождения: Ваш универсальный магазин для всех вещей, связанных со второй поправкой!;Будь патриотом сегодня, возьми оружие!;Качественное оружие по низким ценам!;Лучше мертвый, чем красный!;Плавать как космонавт, жалить как пуля!;Вырази свою вторую поправку сегодня!;Оружие не убивает людей, но ты можешь!;Кому нужна ответственность, когда у тебя есть оружие?"
 	vend_reply = "Remember the name: Liberation Station!"
@@ -110,19 +110,19 @@
 
 /obj/item/gun_voucher
 	name = "Security Weapon Voucher"
-	desc = "A token used to redeem guns from the SecTech vendor."
+	desc = "Токен, используемый для выкупа оружия у продавца SecTech."
 	icon = 'icons/obj/vending.dmi'
 	icon_state = "sec-voucher"
 	w_class = WEIGHT_CLASS_TINY //WS end
 
 /obj/item/gun_voucher/syndicate
 	name = "Syndicate Weapon Voucher"
-	desc = "A token used to redeem equipment from your nearest marine vendor."
+	desc = "Жетон, используемый для выкупа оборудования у ближайшего морского поставщика."
 	icon_state = "syndie-voucher"
 
 /obj/item/gun_voucher/nanotrasen
 	name = "Nanotrasen Weapon Voucher"
-	desc = "A token used to redeem equipment from your nearest marine vendor."
+	desc = "Жетон, используемый для выкупа оборудования у ближайшего морского поставщика."
 	icon_state = "nanotrasen-voucher"
 
 /obj/machinery/vending/ultimateliberation

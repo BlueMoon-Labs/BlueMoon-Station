@@ -10,7 +10,7 @@
 
 /mob/living/simple_animal/hostile/asteroid/elite/gonarch
 	name = "gonarch"
-	desc = "A massive monstrous creature that is completely alien in appearence. The sac dangling upon it churns with intensity, with creatures visibly pushing against it from within."
+	desc = "Массивное чудовищное существо, совершенно инопланетное на вид. Мешок, висящий на нем, интенсивно бурлит, и существа явно давят на него изнутри."
 	gender = FEMALE
 	faction = list(FACTION_XEN)
 	icon = 'modular_bluemoon/icons/mob/gonarch.dmi'
@@ -463,7 +463,7 @@
 // bubblegum/legionnaire, но спрайт gonarch_warning (64x64) из gonarch.dmi.
 /obj/effect/temp_visual/dragon_swoop/gonarch
 	name = "gonarch warning"
-	desc = "Don't just stand there, move!"
+	desc = "Не стой там, двигайся!"
 	icon = 'modular_bluemoon/icons/mob/gonarch.dmi'
 	icon_state = "gonarch_warning"
 	pixel_x = -32

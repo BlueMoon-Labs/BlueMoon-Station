@@ -1,6 +1,6 @@
 /obj/item/implant/freedom
 	name = "freedom implant"
-	desc = "Use this to escape from those evil Red Shirts."
+	desc = "Используйте это, чтобы сбежать от злых красных рубашек."
 	icon_state = "freedom"
 	implant_color = "r"
 	uses = 4
@@ -40,5 +40,5 @@ No Implant Specifics"}
 
 /obj/item/implantcase/freedom
 	name = "implant case - 'Freedom'"
-	desc = "A glass case containing a freedom implant."
+	desc = "Стеклянный ящик с имплантатом свободы."
 	imp_type = /obj/item/implant/freedom

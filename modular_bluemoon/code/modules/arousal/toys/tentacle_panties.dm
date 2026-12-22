@@ -64,7 +64,7 @@
 /obj/item/storage/box/tentacle_panties
 	name =  "Living panties box"
 	icon = 'modular_sand/icons/obj/fleshlight.dmi'
-	desc = "A small silver box with Silver Love Co embossed."
+	desc = "Небольшая серебряная шкатулка с тиснением Silver Love Co."
 	icon_state = "box"
 	custom_price = 500
 

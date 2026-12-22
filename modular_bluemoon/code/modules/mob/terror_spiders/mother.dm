@@ -10,7 +10,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/mother
 	name = "Mother of Terror"
-	desc = "An enormous spider. Tiny spiderlings are crawling all over it. Their beady little eyes all stare at you. The horror!"
+	desc = "Огромный паук. По всему его телу ползают крошечные паучата. Их маленькие глазки-бусинки смотрят прямо на вас. Ужас!"
 	ai_target_method = TS_DAMAGE_SIMPLE
 	icon_state = "terror_mother"
 	icon_living = "terror_mother"

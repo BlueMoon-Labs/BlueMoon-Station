@@ -79,7 +79,7 @@
 "am" = (
 /obj/structure/rack,
 /obj/machinery/nuclearbomb/beer{
-	desc = "A nuclear fission warhead designed to be fired from a high-speed matter-propellent cannon to turn some unlucky sod in the distance into a sun. This one has a jolly roger crudely painted on the side of it. Interestingly, there's a tap on the back and it sloshes when it moves.";
+	desc = "Боеголовка ядерного деления, предназначенная для запуска из высокоскоростной материально-реактивной пушки, чтобы превратить какого-нибудь неудачливого дерьма на расстоянии в солнце. На этом боку грубо нарисован веселый Роджер. Интересно, что сзади есть кран, и он хлюпает при движении.";
 	name = "\improper Very Real Nuclear Explosive"
 	},
 /obj/effect/decal/cleanable/dirt,

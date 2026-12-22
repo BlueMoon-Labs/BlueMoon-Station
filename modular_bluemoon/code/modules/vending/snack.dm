@@ -1,6 +1,6 @@
 /obj/machinery/vending/snack
 	name = "\improper Getmore Chocolate Corp"
-	desc = "A snack machine courtesy of the Getmore Chocolate Corporation, based out of Mars."
+	desc = "Автомат для закусок, любезно предоставленный Getmore Chocolate Corporation, базирующейся на Марсе."
 	product_slogans = "Попробуйте нашу новую плитку нуги!;В два раза больше калорий за полцены!;Самая полезная!;Отмеченная наградами шоколадная плитка!;Ммм! Так вкусно!;Боже мой, как сочно!;Перекусите.;Перекусы полезны для вас!;Возьмите еще!!!;Самые качественные закуски прямо с Марса.;Мы любим шоколад!;Попробуйте наше новое вяленое мясо!"
 	icon_state = "snack"
 	//panel_type = "panel2"
@@ -54,7 +54,7 @@
 /obj/machinery/vending/snack/random
 	name = "\improper Random Snackies"
 	icon_state = "random_snack"
-	desc = "Uh oh!"
+	desc = "Ой-ой!"
 
 /obj/machinery/vending/snack/random/Initialize(mapload)
 	. = ..()

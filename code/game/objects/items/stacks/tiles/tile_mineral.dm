@@ -1,7 +1,7 @@
 /obj/item/stack/tile/mineral/plasma
 	name = "plasma tile"
 	singular_name = "plasma floor tile"
-	desc = "A tile made out of highly flammable plasma. This can only end well."
+	desc = "Плитка, сделанная из легковоспламеняющейся плазмы. Это может закончиться только хорошо."
 	icon_state = "tile_plasma"
 	turf_type = /turf/open/floor/mineral/plasma
 	mineralType = "plasma"
@@ -10,7 +10,7 @@
 /obj/item/stack/tile/mineral/uranium
 	name = "uranium tile"
 	singular_name = "uranium floor tile"
-	desc = "A tile made out of uranium. You feel a bit woozy."
+	desc = "Плитка из урана. Вы чувствуете себя немного одурманенным."
 	icon_state = "tile_uranium"
 	turf_type = /turf/open/floor/mineral/uranium
 	mineralType = "uranium"
@@ -19,7 +19,7 @@
 /obj/item/stack/tile/mineral/gold
 	name = "gold tile"
 	singular_name = "gold floor tile"
-	desc = "A tile made out of gold, the swag seems strong here."
+	desc = "Плитка из золота, хабар здесь кажется крепким."
 	icon_state = "tile_gold"
 	turf_type = /turf/open/floor/mineral/gold
 	mineralType = "gold"
@@ -28,7 +28,7 @@
 /obj/item/stack/tile/mineral/silver
 	name = "silver tile"
 	singular_name = "silver floor tile"
-	desc = "A tile made out of silver, the light shining from it is blinding."
+	desc = "Плитка из серебра, свет от нее ослепляет."
 	icon_state = "tile_silver"
 	turf_type = /turf/open/floor/mineral/silver
 	mineralType = "silver"
@@ -37,7 +37,7 @@
 /obj/item/stack/tile/mineral/diamond
 	name = "diamond tile"
 	singular_name = "diamond floor tile"
-	desc = "A tile made out of diamond. Wow, just, wow."
+	desc = "Плитка из алмаза. Вау, просто вау."
 	icon_state = "tile_diamond"
 	turf_type = /turf/open/floor/mineral/diamond
 	mineralType = "diamond"
@@ -46,7 +46,7 @@
 /obj/item/stack/tile/mineral/bananium
 	name = "bananium tile"
 	singular_name = "bananium floor tile"
-	desc = "A tile made out of bananium, HOOOOOOOOONK!"
+	desc = "Плитка из банана, УУУУУУУУ!"
 	icon_state = "tile_bananium"
 	turf_type = /turf/open/floor/mineral/bananium
 	mineralType = "bananium"
@@ -55,7 +55,7 @@
 /obj/item/stack/tile/mineral/abductor
 	name = "alien floor tile"
 	singular_name = "alien floor tile"
-	desc = "A tile made out of alien alloy."
+	desc = "Плитка из инопланетного сплава."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "tile_abductor"
 	turf_type = /turf/open/floor/mineral/abductor
@@ -64,7 +64,7 @@
 /obj/item/stack/tile/mineral/titanium
 	name = "titanium tile"
 	singular_name = "titanium floor tile"
-	desc = "Sleek titanium tiles, used for shuttles." //sandstorm change - tile floofing
+	desc = "Гладкая титановая плитка, используемая для шаттлов." //sandstorm change - tile floofing
 	icon_state = "tile_shuttle"
 	turf_type = /turf/open/floor/mineral/titanium
 	mineralType = "titanium"
@@ -73,7 +73,7 @@
 /obj/item/stack/tile/mineral/plastitanium
 	name = "plastitanium tile"
 	singular_name = "plastitanium floor tile"
-	desc = "A tile made of plastitanium, used for very evil shuttles."
+	desc = "Плитка из пластитана, используемая для очень злых шаттлов."
 	icon_state = "tile_darkshuttle"
 	turf_type = /turf/open/floor/mineral/plastitanium
 	mineralType = "plastitanium"
@@ -82,7 +82,7 @@
 /obj/item/stack/tile/mineral/wax
 	name = "wax tile"
 	singular_name = "wax tile"
-	desc = "A large, flat sheet of wax."
+	desc = "Большой плоский лист воска."
 	icon_state = "tile_wax"
 	item_state = "tile-wax"
 	turf_type = /turf/open/floor/wax

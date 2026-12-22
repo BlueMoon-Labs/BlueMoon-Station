@@ -157,7 +157,7 @@
 /area/template_noop)
 "O" = (
 /obj/structure/closet/crate/miningcar{
-	desc = "A mining cart. This one doesn't work on rails, which is good because we never had rails to begin with.";
+	desc = "Шахтерская тележка. Этот не работает на рельсах, и это хорошо, потому что рельсов у нас никогда не было.";
 	name = "mining cart"
 	},
 /turf/open/floor/plating/asteroid,

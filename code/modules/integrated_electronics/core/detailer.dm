@@ -1,6 +1,6 @@
 /obj/item/integrated_electronics/detailer
 	name = "assembly detailer"
-	desc = "A combination autopainter and flash anodizer designed to give electronic assemblies a colorful, wear-resistant finish."
+	desc = "Комбинация автопокраски и флэш-анодирования, предназначенная для придания электронным узлам красочной и износостойкой отделки."
 	icon = 'icons/obj/assemblies/electronic_tools.dmi'
 	icon_state = "detailer"
 	flags_1 = CONDUCT_1

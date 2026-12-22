@@ -96,7 +96,7 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 
 /obj/effect/proc_holder/spell
 	name = "Spell"
-	desc = "A wizard spell."
+	desc = "Заклинание волшебника."
 	panel = "Spells"
 	var/sound = null //The sound the spell makes when it is cast
 	anchored = TRUE // Crap like fireball projectiles are proc_holders, this is needed so fireballs don't get blown back into your face via atmos etc.
@@ -540,7 +540,7 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 
 /obj/effect/proc_holder/spell/self/basic_heal //This spell exists mainly for debugging purposes, and also to show how casting works
 	name = "Lesser Heal"
-	desc = "Heals a small amount of brute and burn damage."
+	desc = "Заживляет небольшое количество физических повреждений и ожогов."
 	mobs_whitelist = list(/mob/living/carbon/human)
 	clothes_req = NONE
 	charge_max = 100

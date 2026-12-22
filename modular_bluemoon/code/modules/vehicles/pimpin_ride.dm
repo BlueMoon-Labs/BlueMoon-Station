@@ -3,7 +3,7 @@
  */
 /obj/vehicle/ridden/janicart
 	name = "janicart (pimpin' ride)"
-	desc = "A brave janitor cyborg gave its life to produce such an amazing combination of speed and utility."
+	desc = "Отважный киборг-уборщик отдал свою жизнь, чтобы создать такое удивительное сочетание скорости и полезности."
 	icon_state = "pussywagon"
 	key_type = /obj/item/key/janitor
 	interaction_flags_atom = INTERACT_ATOM_ATTACK_HAND | INTERACT_ATOM_UI_INTERACT
@@ -235,7 +235,7 @@
  */
 /obj/item/janicart_upgrade
 	name = "base upgrade"
-	desc = "An abstract upgrade for mobile janicarts."
+	desc = "Абстрактное обновление мобильных джаникартов."
 	icon = 'icons/obj/service/janicart_upgrade.dmi'
 	icon_state = "janicart_upgrade"
 	var/janicart_overlay
@@ -264,14 +264,14 @@
 
 /obj/item/janicart_upgrade/buffer
 	name = "floor buffer upgrade"
-	desc = "An upgrade for mobile janicarts which adds a floor buffer functionality."
+	desc = "Обновление для мобильных тележек, добавляющее функцию напольного буфера."
 	icon_state = "/obj/item/janicart_upgrade/buffer"
 	janicart_overlay = "buffer_upgrade"
 	cleaning = TRUE
 
 /obj/item/janicart_upgrade/vacuum
 	name = "vacuum upgrade"
-	desc = "An upgrade for mobile janicarts which adds a vacuum functionality."
+	desc = "Обновление для мобильных тележек, добавляющее функцию вакуума."
 	icon_state = "/obj/item/janicart_upgrade/vacuum"
 	janicart_overlay = "vacuum_upgrade"
 	vacuum = TRUE
@@ -279,7 +279,7 @@
 // омни улучшение, комбинация предыдущих двух
 /obj/item/janicart_upgrade/omni
 	name = "omni upgrade"
-	desc = "An upgrade for mobile janicarts which adds both functionality of vacuum and floor buffer upgrade."
+	desc = "Обновление для мобильных тележек, добавляющее функции вакуума и обновления напольного буфера."
 	icon_state = "/obj/item/janicart_upgrade/omni"
 	janicart_overlay = "omni_upgrade"
 	cleaning = TRUE

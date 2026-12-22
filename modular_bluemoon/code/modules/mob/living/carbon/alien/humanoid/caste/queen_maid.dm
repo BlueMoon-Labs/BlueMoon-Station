@@ -2,7 +2,7 @@
 
 /mob/living/carbon/alien/humanoid/royal/queen/maid
 	name = "alien queen maid"
-	desc = "Lusty, Sexy"
+	desc = "похотливый, сексуальный"
 	caste = "qmaid"
 	eggsac = FALSE
 	icon = 'icons/mob/alienqueen.dmi'
@@ -11,7 +11,7 @@
 
 /datum/action/maid
 	name = "Maidify"
-	desc = "Permanently take on a maidly appearance. This cannot be undone."
+	desc = "Постоянно принимать девственный вид. Это невозможно отменить."
 	button_icon_state = "alien_queen_maidify"
 	check_flags = AB_CHECK_RESTRAINED|AB_CHECK_STUN|AB_CHECK_LYING|AB_CHECK_CONSCIOUS
 	background_icon_state = "bg_alien"
@@ -30,7 +30,7 @@
 
 /mob/living/carbon/alien/humanoid/royal/queen/proc/maidify()
 	name = "alien queen maid"
-	desc = "Lusty, Sexy"
+	desc = "похотливый, сексуальный"
 	icon = 'icons/mob/alienqueen.dmi'
 	alt_inhands_file = 'icons/mob/alienqueen.dmi'
 	caste = "qmaid"

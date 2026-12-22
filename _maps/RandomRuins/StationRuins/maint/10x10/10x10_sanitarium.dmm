@@ -261,7 +261,7 @@
 /obj/item/clothing/suit/straight_jacket,
 /obj/item/clothing/mask/muzzle,
 /obj/item/clothing/head/helmet{
-	desc = "A special helmet, to prevent a psychotic individual from injuring their head.";
+	desc = "Специальный шлем, чтобы психотик не повредил голову.";
 	name = "safety helmet"
 	},
 /obj/item/tape/random,

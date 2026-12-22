@@ -1,6 +1,6 @@
 /obj/item/organ/cyberimp/arm/mantis_blade
 	name = "Mantis blade implant"
-	desc = "An integrated blade implant designed to be installed into a persons arm. Stylish and deadly; Although, being caught with this without proper permits is sure to draw unwanted attention."
+	desc = "Имплантат с интегрированным лезвием, предназначенный для установки в руку человека. Стильный и смертоносный; Хотя если вас поймают с этим без надлежащего разрешения, это наверняка привлечет нежелательное внимание."
 	contents = newlist(/obj/item/melee/implantarmblade)
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "mantis_dual"
@@ -23,7 +23,7 @@
 
 /obj/item/organ/cyberimp/arm/monostring
 	name = "Monowire implant"
-	desc = "A thin monomolecular filament concealed in the forearm, designed to deploy as a razor wire garrote. Occupies both arms when installed."
+	desc = "Тонкая мономолекулярная нить, спрятанная в предплечье, предназначена для использования в качестве гарроты из колючей проволоки. При установке занимает оба кронштейна."
 	contents = newlist(/obj/item/melee/implantmonostring)
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "implant_mono_wire_sec"
@@ -45,7 +45,7 @@
 
 /obj/item/organ/cyberimp/arm/gorilla
 	name = "Gorilla arms implant"
-	desc = "Reinforced myomer actuators integrated into both arms. Passively enhances punch damage, allows forcing airlocks open with an alt-click, and stabilizes your arms to fully negate weapon recoil. Occupies both arms when installed."
+	desc = "Усиленные миомерные приводы интегрированы в обе руки. Пассивно увеличивает урон от удара, позволяет открыть шлюзы нажатием клавиши Alt и стабилизирует ваши руки, чтобы полностью компенсировать отдачу оружия. При установке занимает оба кронштейна."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "implant_gorilla_arms_sec"
 	occupies_both_arms = TRUE
@@ -244,7 +244,7 @@
 
 /obj/item/organ/cyberimp/arm/handgun
 	name = "Integrated hand cannon implant"
-	desc = "A compact, arm-integrated explosive launcher. The barrel deploys from the forearm and retracts when not in use."
+	desc = "Компактный взрывной гранатомет, встроенный в руку. Ствол выдвигается из цевья и убирается, когда он не используется."
 	contents = newlist(/obj/item/gun/energy/implanthandgun)
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "implant_projectile_launcher_sec"
@@ -297,7 +297,7 @@
 
 /obj/item/organ/cyberimp/arm/ballistic_processor
 	name = "Ballistic processor implant"
-	desc = "A neural-linked ballistic processor that allows bullets to ricochet off of surfaces and home towards nearby targets."
+	desc = "Баллистический процессор с нейронной связью, позволяющий пулям рикошетить от поверхностей и направляться к ближайшим целям."
 	icon_state = "ballistic_coprocessor"
 	actions_types = list()
 	zone = BODY_ZONE_R_ARM
@@ -337,7 +337,7 @@
 
 /obj/item/organ/cyberimp/brain/berserker
 	name = "Berserker implant"
-	desc = "A combat implant that floods the user's system with stimulants, greatly enhancing melee combat at the cost of temporarily disabling ranged weapon use. Occupies the same slot as the Sandevistan, replacing it."
+	desc = "Боевой имплант, который наполняет систему пользователя стимуляторами, значительно улучшая рукопашный бой за счет временного отключения использования оружия дальнего боя. Занимает тот же слот, что и Сандевистан, заменяя его."
 	slot = ORGAN_SLOT_BRAIN_SANDEVISTAN
 	icon_state = "moore_berserker"
 	actions_types = list(/datum/action/item_action/organ_action/use)
@@ -489,7 +489,7 @@
 
 /obj/item/melee/implantarmblade
 	name = "Mantis blade"
-	desc = "A blade designed to be hidden just beneath the skin. The brain is directly linked to this bad boy, allowing it to spring into action."
+	desc = "Лезвие, предназначенное для того, чтобы его можно было спрятать под кожей. Мозг напрямую связан с этим плохим парнем, что позволяет ему начать действовать."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	lefthand_file = 'icons/mob/inhands/weapons/melee_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/melee_righthand.dmi'
@@ -526,7 +526,7 @@
 
 /obj/item/melee/implantmonostring
 	name = "Monowire"
-	desc = "A nearly invisible monomolecular filament, perfect for cutting through flesh with surgical precision. Can be lashed out at distant targets, or wrapped around an unsuspecting victim's neck."
+	desc = "Почти невидимая мономолекулярная нить, идеально подходящая для разрезания плоти с хирургической точностью. Можно наброситься на удаленные цели или обернуть вокруг шеи ничего не подозревающей жертвы."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	lefthand_file = 'icons/mob/inhands/weapons/melee_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/melee_righthand.dmi'
@@ -650,7 +650,7 @@
 
 /obj/item/gun/energy/implanthandgun
 	name = "Integrated hand cannon"
-	desc = "A compact arm-integrated explosive launcher. No visible barrel until deployed."
+	desc = "Компактный взрывной гранатомет, встроенный в руку. Никакого видимого ствола, пока он не развернут."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "implant_projectile_launcher_sec_laser"
 	item_state = "projectile_launcher"

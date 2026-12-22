@@ -53,7 +53,7 @@
 	name = "InteQ Agent"
 	real_name = "InteQ Agent"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/gigachad_inteq.dmi'
-	desc = "An experiment had gone out of control.."
+	desc = "Эксперимент вышел из-под контроля.."
 	icon_state = "gigachad_inteq"
 	icon_living = "gigachad_inteq"
 	icon_dead = "syndicate_dead"
@@ -146,7 +146,7 @@
 
 /obj/item/ammo_casing/p50/inteqsniper
 	name = "cheap .50 bullet casing"
-	desc = "A cheap .50 bullet casing."
+	desc = "Дешевая гильза для пули .50."
 	projectile_type = /obj/item/projectile/bullet/p50/inteqsniper
 
 /obj/item/projectile/bullet/p50/inteqsniper
@@ -216,7 +216,7 @@
 	name = "Space Mosquito"
 	real_name = "Space Mosquito"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/animals.dmi'
-	desc = "An expert of battle and survival in extremal environment."
+	desc = "Эксперт боя и выживания в экстремальных условиях."
 	icon_state = "komar"
 	icon_living = "komar"
 	icon_dead = "syndicate_dead"
@@ -252,7 +252,7 @@
 	return
 /mob/living/simple_animal/hostile/malf_drone/experimental
 	name = "Experimental drone"
-	desc = "You see an unusual drone, primed but not painted.The front part is dotted with sensors, and a large-caliber machine gun and a rocket launcher mouth are visible under the bottom."
+	desc = "Вы видите необычный дрон, загрунтованный, но не покрашенный. Передняя часть усеяна датчиками, а под днищем виден крупнокалиберный пулемет и ротовая часть ракетницы."
 	projectiletype = /obj/item/projectile/bullet/a308
 	projectilesound = 'modular_bluemoon/sound/weapons/carcannon1.ogg'
 	var/alt_projectilesound = 'modular_bluemoon/sound/weapons/rocketlaunch.ogg'
@@ -346,7 +346,7 @@
 /mob/living/simple_animal/hostile/alien/queen/king
 	icon = 'modular_bluemoon/icons/mob/king.dmi'
 	name = "King"
-	desc = "It has a massive body with a characteristic head crest divided into two horns, between which there is a third, shorter protrusion. The king lacks the pair of pectoral limbs typical of the queen, but has a massive tail and dorsal breathing tubes resembling small tails."
+	desc = "Имеет массивное тело с характерным гребнем на голове, разделенным на два рога, между которыми имеется третий, более короткий выступ. У короля нет типичной для королевы пары грудных конечностей, но есть массивный хвост и спинные дыхательные трубки, напоминающие маленькие хвосты."
 	icon_state = "Normal King Walking"
 	icon_living = "Normal King Walking"
 	icon_dead = "Normal King Dead"

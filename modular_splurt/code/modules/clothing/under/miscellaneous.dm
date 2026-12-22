@@ -1,6 +1,6 @@
 /obj/item/clothing/under/tunic
 	name = "tunic"
-	desc = "A simple tunic."
+	desc = "Простая туника."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "tunic"
@@ -11,7 +11,7 @@
 
 /obj/item/clothing/under/latex
 	name = "full latex jumpsuit"
-	desc = "A tight fitting jumpsuit made of latex."
+	desc = "Плотно прилегающий комбинезон из латекса."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	icon_state = "latex_full"
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
@@ -24,7 +24,7 @@
 
 /obj/item/clothing/under/latex/half
 	name = "latex bodysuit"
-	desc = "A tight fitting outfit made of latex, that covers the wearers torso."
+	desc = "Облегающий костюм из латекса, закрывающий туловище пользователя."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	icon_state = "latex_half"
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
@@ -34,7 +34,7 @@
 
 /obj/item/clothing/under/sexynursesuit
 	name = "sexy nurse outfit"
-	desc = "A very revealing nurse's outfit. Not very sanitary. Does it even count as clothing?"
+	desc = "Очень откровенный наряд медсестры. Не очень гигиенично. Это вообще считается одеждой?"
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	icon_state = "sexynursesuit"
 	mob_overlay_icon = 'modular_splurt/icons/mobs/suits.dmi'
@@ -45,7 +45,7 @@
 
 /obj/item/clothing/under/lumberjack
 	name = "lumberjack outfit"
-	desc = "I am a lumberjack and I am okay, I sleep all night and I work all day."
+	desc = "Я лесоруб, и со мной все в порядке, я сплю всю ночь и работаю весь день."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	icon_state = "lumberjack"
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
@@ -54,7 +54,7 @@
 
 /obj/item/clothing/under/bunnysuit
 	name = "bunny outfit"
-	desc = "A simple black bunny outfit."
+	desc = "Простой костюм черного зайчика."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "bunnysuit"
@@ -70,7 +70,7 @@
 
 /obj/item/clothing/under/domina
 	name = "Dominatrix Dress"
-	desc = "This dress makes you feel like you wanna get on all fours and beg for more!"
+	desc = "В этом платье вам хочется встать на четвереньки и просить большего!"
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "bluedress"
@@ -82,7 +82,7 @@
 
 /obj/item/clothing/under/bluedress
 	name = "Blue Royal Dress"
-	desc = "This dress is made with fine blue silks, it also smells of expensive perfumes and oils."
+	desc = "Это платье сшито из тонкого синего шелка, а также пахнет дорогими духами и маслами."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "bluedress"
@@ -95,7 +95,7 @@
 
 /obj/item/clothing/under/performer
 	name = "Performers one piece"
-	desc = "This outfit smells a bit like cum and lube."
+	desc = "Этот наряд немного пахнет спермой и смазкой."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "performer"
@@ -108,7 +108,7 @@
 
 /obj/item/clothing/under/blutigen_undergarment
 	name = "Blutigen Undergarments"
-	desc = "It'd barely cover your chest and groin."
+	desc = "Оно едва прикрывает грудь и пах."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "blutigen_undergarment"
@@ -120,7 +120,7 @@
 
 /obj/item/clothing/under/bunnysuit/white
 	name = "white bunny outfit"
-	desc = "A simple white bunny outfit."
+	desc = "Простой наряд белого зайчика."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "whitebunnysuit"
@@ -128,7 +128,7 @@
 
 /obj/item/clothing/under/lewdmaid
 	name = "lewd maid outfit"
-	desc = "For all your lewd maid needs."
+	desc = "Для всех твоих потребностей непристойной горничной."
 	icon = 'modular_splurt/icons/mob/clothing/lewd_clothing/uniform/lewd_uniform.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/lewd_clothing/uniform/lewd_uniform.dmi'
 	icon_state = "lewdmaid"
@@ -141,7 +141,7 @@
 
 /obj/item/clothing/under/rank/security/skirt/slut
 	name = "slutty security jumpskirt"
-	desc = "A \"\"\"tactical\"\"\" security jumpsuit with the legs replaced by a skirt. No matter how you adjust it, it always feels a little too small."
+	desc = "\"\"\"Тактический\"\"\" комбинезон службы безопасности с юбкой вместо штанин. Как ни подгоняй, он всегда кажется слишком маленьким."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	icon_state = "secslutskirt"
 	item_state = "secslutskirt"
@@ -153,7 +153,7 @@
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/rank/security/skirt/slut/pink
-	desc = "A \"\"\"tactical\"\"\" security jumpsuit with the legs replaced by a skirt. No matter how you adjust it, it always feels a little too small. This one seems to have an experimental color scheme."
+	desc = "\"\"\"Тактический\"\"\" комбинезон службы безопасности с юбкой вместо штанин. Как ни подгоняй, он всегда кажется слишком маленьким. У этого, похоже, экспериментальная расцветка."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	icon_state = "secslutskirtpink"
 	item_state = "secslutskirtpink"
@@ -165,7 +165,7 @@
 
 /obj/item/clothing/under/rank/security/stripper
 	name = "security stripper outfit"
-	desc = "This can't be dress code compliant, can it?"
+	desc = "Это не может соответствовать дресс-коду, не так ли?"
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	icon_state = "secstripper"
 	item_state = "secstripper"
@@ -175,7 +175,7 @@
 
 /obj/item/clothing/under/rank/brigdoc
 	name = "brig physician outfit"
-	desc = "The uniform of the Brig Physician. Do know harm."
+	desc = "Униформа бригадного врача. Знай вред."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "brigphys"
@@ -191,7 +191,7 @@
 
 /obj/item/clothing/under/rank/brigdoc/skirt
 	name = "brig physician skirt"
-	desc = "The uniform of the Brig Physician. Do know harm, with a skirt"
+	desc = "Униформа бригадного врача. Знай вреда, с юбкой"
 	icon_state = "brigphysf"
 	item_state = "brigphysf"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -200,7 +200,7 @@
 
 /obj/item/clothing/under/rank/blueshield
 	name = "blueshield outfit"
-	desc = "The uniform of the Blueshield. It makes you feel protected"
+	desc = "Униформа Синего Щита. Это заставляет вас чувствовать себя защищенным"
 	icon_state = "hosalt_blue"
 	item_state = "hosalt_blue"
 	armor_type = /datum/armor/under_blueshield
@@ -213,7 +213,7 @@
 
 /obj/item/clothing/under/rank/blueshield/formal
 	name = "blueshield formal outfit"
-	desc = "The formal uniform of the Blueshield. It makes you feel protected while looking great."
+	desc = "Официальная форма Синего Щита. Это заставляет вас чувствовать себя защищенным и при этом отлично выглядеть."
 	icon_state = "blueformal"
 	item_state = "blueformal"
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
@@ -222,7 +222,7 @@
 
 /obj/item/clothing/under/rank/blueshield/formal/skirt
 	name = "blueshield formal skirt"
-	desc = "The formal uniform of the Blueshield. It makes you feel protected while looking great. A lot better than the stuffy pants."
+	desc = "Официальная форма Синего Щита. Это заставляет вас чувствовать себя защищенным и при этом отлично выглядеть. Это намного лучше, чем душные штаны."
 	icon_state = "blueshieldskirt"
 	item_state = "blueshieldskirt"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -232,7 +232,7 @@
 
 /obj/item/clothing/under/rank/blueshield/skirt
 	name = "blueshield skirt"
-	desc = "The uniform of the Blueshield. It makes you feel protected, even with a bit of a breeze."
+	desc = "Униформа Синего Щита. Это заставляет вас чувствовать себя защищенным, даже при небольшом ветре."
 	icon_state = "hosalt_blue_skirt"
 	item_state = "hosalt_blue_skirt"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
@@ -241,7 +241,7 @@
 
 /obj/item/clothing/under/plasmaman/security/blueshield
 	name = "blueshield plasma envirosuit"
-	desc = "A slick black and blue  plasmaman containment suit designed for the Blueshield."
+	desc = "Гладкий черно-синий костюм для сдерживания плазмаменов, созданный для Синего Щита."
 	icon_state = "bs_envirosuit"
 	item_state = "bs_envirosuit"
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
@@ -250,7 +250,7 @@
 
 /obj/item/clothing/head/helmet/space/plasmaman/security/blueshield
 	name = "blueshield plasma envirosuit helmet"
-	desc = "A plasmaman containment helmet designed for the Blueshield, menacing black with blue stripes."
+	desc = "Шлем сдерживания плазмаменов, разработанный для Синего Щита, грозный чёрный с синими полосами."
 	icon_state = "bs_envirohelm"
 	item_state = "bs_envirohelm"
 	icon = 'modular_splurt/icons/obj/clothing/head.dmi'
@@ -259,7 +259,7 @@
 
 /obj/item/clothing/under/cyberpunksleek
 	name = "modern sweater"
-	desc = "A modern-styled sweater typically worn on more urban planets, made with a neo-laminated fiber lining."
+	desc = "Свитер в современном стиле, который обычно носят на более городских планетах, выполнен на подкладке из неоламинированного волокна."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/uniform_digi.dmi'
@@ -270,7 +270,7 @@
 
 /obj/item/clothing/under/costume/cyberpunksleek/long
 	name = "long modern sweater"
-	desc = "A long modern-styled sweater typically worn on more urban planets, made with a neo-laminated fiber lining."
+	desc = "Длинный свитер в современном стиле, который обычно носят на более городских планетах, изготовлен на подкладке из неоламинированного волокна."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/uniform_digi.dmi'
@@ -281,7 +281,7 @@
 
 /obj/item/clothing/under/pentatop
 	name = "Pentagram Crop Top"
-	desc = "For those goth girls with lots of chest to show."
+	desc = "Для тех девушек-готов, у которых есть большая грудь, которую можно показать."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/uniform_digi.dmi'
@@ -296,7 +296,7 @@
 // GWTB-inspired stuff wooo
 /obj/item/clothing/under/goner
 	name = "trencher uniform"
-	desc = "An utilitarian uniform of rugged warfare. This one have purple-colored, corporate insignias."
+	desc = "Утилитарная форма суровой войны. У этого есть корпоративные знаки отличия фиолетового цвета."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/uniform_digi.dmi'
@@ -306,12 +306,12 @@
 
 /obj/item/clothing/under/goner/fake
 	name = "trencher uniform replica"
-	desc = "A 90% replica of No Man's Land-type uniform."
+	desc = "90% копия униформы No Man's Land."
 	armor_type = /datum/armor/none
 
 /obj/item/clothing/under/goner/fake/poly
 	name = "polychromic trencher uniform"
-	desc = "An utilitarian uniform with polychromic spots."
+	desc = "Утилитарная униформа с полихромными пятнами."
 	var/list/poly_colors = list("#E6E6E6")
 
 /obj/item/clothing/under/goner/fake/poly/ComponentInitialize()
@@ -320,27 +320,27 @@
 
 /obj/item/clothing/under/goner/red
 	name = "red trencher uniform"
-	desc = "An utilitarian uniform of rugged warfare, with red insignias."
+	desc = "Утилитарная форма суровой войны с красными знаками отличия."
 	icon_state = "goner_uniform_r"
 
 /obj/item/clothing/under/goner/green
 	name = "green trencher uniform"
-	desc = "An utilitarian uniform of rugged warfare, with green insignias."
+	desc = "Утилитарная форма суровой войны с зелеными знаками различия."
 	icon_state = "goner_uniform_g"
 
 /obj/item/clothing/under/goner/blue
 	name = "blue trencher uniform"
-	desc = "An utilitarian uniform of rugged warfare, with blue insignias."
+	desc = "Утилитарная форма суровой войны с синими знаками различия."
 	icon_state = "goner_uniform_b"
 
 /obj/item/clothing/under/goner/yellow
 	name = "yellow trencher uniform"
-	desc = "An utilitarian uniform of rugged warfare, with yellow insignias."
+	desc = "Утилитарная униформа суровой войны с желтыми знаками отличия."
 	icon_state = "goner_uniform_y"
 
 /obj/item/clothing/under/misc/leia_outfit
 	name = "space princess outfit"
-	desc = "Chain for your Master's erotic asphyxiation not included."
+	desc = "Цепочка для эротического удушения вашего Мастера в комплект не входит."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "leia"
@@ -364,7 +364,7 @@
 
 /obj/item/clothing/under/rank/cargo/miner/lavaland/stripper
 	name = "explorer stripper outfit"
-	desc = "This can't be dress code compliant, can it?"
+	desc = "Это не может соответствовать дресс-коду, не так ли?"
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	icon_state = "explorerstripper"
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
@@ -422,7 +422,7 @@
 
 /obj/item/clothing/under/misc/wench
 	name = "Wench's Dress"
-	desc = "A white dress styled like a Ye Old Barmaid. Saucy!"
+	desc = "Белое платье в стиле старой буфетчицы. Дерзко!"
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "wench"
@@ -441,7 +441,7 @@
 
 /obj/item/clothing/under/misc/tian_dress
 	name = "Tian Dress"
-	desc= "A simple, tight fitting purple dress."
+	desc= "Простое, облегающее фиолетовое платье."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "tian_dress"
@@ -456,7 +456,7 @@
 
 /obj/item/clothing/under/misc/vneck
 	name = "V-neck Dress"
-	desc = "A black V-neck Dress with an exaggerated neckline covered in a sheer mesh."
+	desc = "Черное платье с V-образным вырезом и объемным вырезом, покрытым прозрачной сеткой."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "vneckdress"
@@ -471,7 +471,7 @@
 
 /obj/item/clothing/under/misc/revealingdress
 	name = "Revealing Dress"
-	desc = "A very revealing polychromatic dress. Is this work appropriate?"
+	desc = "Очень откровенное полихромное платье. Целесообразна ли эта работа?"
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "revealingdress"
@@ -486,7 +486,7 @@
 
 /obj/item/clothing/under/misc/rippedpunk
 	name = "ripped punk jeans"
-	desc = "Black ripped jeans and a fishnet top. How punk."
+	desc = "Черные рваные джинсы и топ в сетку. Какой панк."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/uniform_digi.dmi'
@@ -501,7 +501,7 @@
 
 /obj/item/clothing/under/misc/gothic
 	name = "gothic dress"
-	desc = "A polychromatic dress with a sheer mesh over it, tastefully old school goth."
+	desc = "Полихромное платье с прозрачной сеткой поверх него в стиле старой школьной готики."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "gothic"
@@ -516,7 +516,7 @@
 
 /obj/item/clothing/under/misc/pentagram
 	name = "pentagram dress"
-	desc = "A polychromatic dress with straps over the chest in the shape of a pentagram."
+	desc = "Полихромное платье с бретелями на груди в форме пентаграммы."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "pentagram"
@@ -531,7 +531,7 @@
 
 /obj/item/clothing/under/misc/swoop
 	name = "swooped dress"
-	desc = "A polychromatic dress that swoops to the side."
+	desc = "Полихромное платье, спадающее набок."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "swoop"
@@ -546,7 +546,7 @@
 
 /obj/item/clothing/under/misc/asym
 	name = "asymmetrical slit skirt"
-	desc = "A futuristic uniform with asymmetrical slit skirt. Trendy!"
+	desc = "Футуристическая униформа с асимметричной юбкой с разрезом. Модно!"
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "asym"
@@ -561,7 +561,7 @@
 
 /obj/item/clothing/under/misc/sheer
 	name = "sheer dress"
-	desc = "An entirely sheer dress. Best worn with nothing underneath!"
+	desc = "Совершенно прозрачное платье. Лучше всего носить без ничего под ним!"
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "sheer"
@@ -576,7 +576,7 @@
 
 /obj/item/clothing/under/misc/corsetdress
 	name = "corset dress"
-	desc = "A polychromatic dress with a corset, really makes the gals pop."
+	desc = "Полихромное платье с корсетом действительно сделает девушку эффектной."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "corsetdress"
@@ -591,7 +591,7 @@
 
 /obj/item/clothing/under/misc/miniskirt
 	name = "fashionable miniskirt"
-	desc = "An impractically short miniskirt allegedly making waves through the local fashion scene."
+	desc = "Непрактично короткая мини-юбка, которая якобы произвела фурор в местной моде."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "miniskirt"
@@ -606,7 +606,7 @@
 
 /obj/item/clothing/under/misc/miniskirt_sheer
 	name = "fashionable sheer miniskirt"
-	desc = "An impractically short miniskirt, can it even be called clothing though?"
+	desc = "Непрактично короткая мини-юбка, можно ли ее вообще назвать одеждой?"
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "miniskirt_sheer"
@@ -621,7 +621,7 @@
 
 /obj/item/clothing/under/latex_bodysuit
 	name = "latex bodysuit"
-	desc = "Some sort of soft latex material made for cover your silly thoughts."
+	desc = "Что-то вроде мягкого латекса, созданного для прикрытия твоих глупых мыслей."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/uniform.dmi'

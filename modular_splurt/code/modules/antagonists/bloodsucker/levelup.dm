@@ -16,7 +16,7 @@
 
 /datum/action/cooldown/bloodsucker/levelup
 	name = "Forced Evolution"
-	desc = "Spend the lovely sanguine running through your veins; aging you at an accelerated rate."
+	desc = "Проведите прекрасную сангину, текущую по вашим венам; вы стареете ускоренными темпами."
 	button_icon_state = "power_feed"
 	var/total_uses = 1
 	bloodcost = 50

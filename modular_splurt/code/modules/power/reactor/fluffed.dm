@@ -6,7 +6,7 @@ Nowhere else to really put this.
 
 /obj/structure/fluff/destroyed_nuclear_reactor
 	name = "Destroyed Nuclear Reactor"
-	desc = "What in the hell happened here?"
+	desc = "Что, черт возьми, здесь произошло?"
 	icon = 'icons/obj/machines/rbmk.dmi'
 	icon_state = "reactor_slagged"
 	pixel_x = -32

@@ -253,7 +253,7 @@
 "Yo" = (
 /obj/structure/statue/sandstone/venus{
 	anchored = 1;
-	desc = "Ugh, this is merely an ugly amateurish replica of the other statue! The letters RIPGOAT are scribbled onto the base.";
+	desc = "Ух, это всего лишь уродливая дилетантская копия другой статуи! На основании нацарапаны буквы RIPGOAT.";
 	dir = 8
 	},
 /obj/effect/turf_decal/sand/plating,

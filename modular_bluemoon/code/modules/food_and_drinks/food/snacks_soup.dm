@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/food/snacks/soup/satsuma_black
 	name = "Satsuma Black Soup"
-	desc = "A rich, heavy seafood and noodle soup from Mars, employing squid ink to give a strong taste of the sea."
+	desc = "Насыщенный, насыщенный суп из морепродуктов и лапши с Марса, в котором используются чернила кальмара, придающие сильный вкус моря."
 	icon = 'modular_bluemoon/icons/obj/food/soupsalad.dmi'
 	icon_state = "satsuma_black"
 	// bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 11) - незнаю что сюда добавлять
@@ -15,7 +15,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/shoyu_ramen
 	name = "shōyu ramen"
-	desc = "A soy-sauce based ramen, with noodles, fishcake, barbecued meat and a boiled egg."
+	desc = "Рамен на основе соевого соуса с лапшой, рыбными котлетами, мясом на гриле и вареным яйцом."
 	icon = 'modular_bluemoon/icons/obj/food/soupsalad.dmi'
 	icon_state = "shoyu_ramen"
 	list_reagents = list(
@@ -28,7 +28,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/secret_noodle_soup
 	name = "secret Noodle Soup"
-	desc = "Made to a secret family recipe (that's in several cookbooks). What is the secret ingredient, you ask? Well, let's just say it could be anything..."
+	desc = "Сделано по секретному семейному рецепту (он есть в нескольких кулинарных книгах). Вы спросите, в чем секретный ингредиент? Ну, скажем так, может быть что угодно..."
 	icon = 'modular_bluemoon/icons/obj/food/soupsalad.dmi'
 	icon_state = "secret_noodle_soup"
 	list_reagents = list(
@@ -41,7 +41,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/new_osaka_sunrise
 	name = "new Osaka Sunrise Soup"
-	desc = "A bright, flavourful miso soup with tofu that commonly forms part of a traditional Martian breakfast, at least in the capital."
+	desc = "Яркий, ароматный суп мисо с тофу, который обычно является частью традиционного марсианского завтрака, по крайней мере, в столице."
 	icon = 'modular_bluemoon/icons/obj/food/soupsalad.dmi'
 	icon_state = "new_osaka_sunrise"
 	tastes = list("miso" = 1, "tofu" = 1, "onion" = 1, "eggplant" = 1)
@@ -55,7 +55,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/miso
 	name = "Miso Soup"
-	desc = "The universes best soup! Yum!!!"
+	desc = "Лучший суп на свете! Ням!!!"
 	icon = 'modular_bluemoon/icons/obj/food/soupsalad.dmi'
 	icon_state = "misosoup"
 	tastes = list("miso" = 1)
@@ -68,7 +68,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/gyuramen
 	name = "gyuramen miy käzu"
-	desc = "A rich beef and onion ramen with cheese- blending several cultural influences seemlessly into one tasty dish."
+	desc = "Насыщенный рамен из говядины, лука и сыра, гармонично сочетающий в себе несколько культурных веяний в одном вкуснейшем блюде."
 	icon = 'modular_bluemoon/icons/obj/food/soupsalad.dmi'
 	icon_state = "gyuramen"
 	tastes = list("beef broth" = 1, "onion" = 1, "cheese" = 1)
@@ -82,7 +82,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/dragon_ramen
 	name = "\improper Dragon Style ramen"
-	desc = "For the ramen fan who hates their tastebuds and digestive tract. Traditionally made with seven different chilis, although after two or so the point sorta gets lost."
+	desc = "Для любителей рамэна, которые ненавидят свои вкусовые рецепторы и пищеварительный тракт. Традиционно готовится из семи разных перцев чили, хотя после двух или около того смысл как бы теряется."
 	icon = 'modular_bluemoon/icons/obj/food/soupsalad.dmi'
 	icon_state = "gyuramen"
 	tastes = list("meat" = 1, "liquid hot magma" = 1, "noodles" = 1)
@@ -96,7 +96,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/foxs_prize_soup
 	name = "fox's prize soup"
-	desc = "Originally based on the Chinese classic of egg-drop soup, fox's prize soup iterated on the concept via the addition of aburaage and dashi, making a dish that would truly appeal to any hungry fox."
+	desc = "Первоначально основанный на классическом китайском супе из яичных капель, суп-приз лисы повторяет эту концепцию, добавляя абурааге и даси, создавая блюдо, которое действительно понравится любой голодной лисе."
 	icon = 'modular_bluemoon/icons/obj/food/soupsalad.dmi'
 	icon_state = "foxs_prize_soup"
 	tastes = list("egg" = 1, "chicken" = 1, "fried tofu" = 1, "umami broth" = 1)
@@ -110,7 +110,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/secret_noodle_soup
 	name = "secret noodle soup"
-	desc = "Made to a secret family recipe (that's in several cookbooks). What is the secret ingredient, you ask? Well, let's just say it could be anything..."
+	desc = "Сделано по секретному семейному рецепту (он есть в нескольких кулинарных книгах). Вы спросите, в чем секретный ингредиент? Ну, скажем так, может быть что угодно..."
 	icon = 'modular_bluemoon/icons/obj/food/soupsalad.dmi'
 	icon_state = "foxs_prize_soup"
 	tastes = list("noodles" = 1, "chicken" = 1, "aromatic broth" = 1)
@@ -124,7 +124,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/dashi
 	name = "Dashi soup"
-	desc = "Made with kombu and katsuobushi, this mother stock forms the basis for a large number of Japanese dishes."
+	desc = "Этот исходный бульон, приготовленный из комбу и кацуобуси, составляет основу большого количества японских блюд."
 	icon = 'icons/obj/food/soupsalad.dmi'
 	icon_state = "wishsoup"
 	tastes = list("umami" = 1)
@@ -135,7 +135,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/shrimp
 	name = "shrimp soup"
-	desc = "A warm broth with fried shrimp, tomato and garlic."
+	desc = "Теплый бульон с жареными креветками, помидорами и чесноком."
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "shrimpsoup"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/protein = 3, /datum/reagent/consumable/nutriment/vitamin = 2)

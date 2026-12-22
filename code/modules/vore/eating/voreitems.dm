@@ -1,7 +1,7 @@
 // -------------- Sickshot -------------
 /obj/item/gun/energy/sickshot
 	name = "\improper MPA6 \'Sickshot\'"
-	desc = "A device that can trigger convusions in specific areas to eject foreign material from a host. Must be used very close to a target. Not for Combat usage."
+	desc = "Устройство, которое может вызвать судороги в определенных областях, чтобы вытолкнуть инородный материал из тела хозяина. Необходимо использовать очень близко к цели. Не для боевого использования."
 
 	icon_state = "dragnet"
 	item_state = "dragnet"

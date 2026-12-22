@@ -1,28 +1,28 @@
 //regular
 /obj/item/clothing/accessory/badge_nt
 	name = "NT specialist badge"
-	desc = "A regular badge given to NT employees"
+	desc = "Обычный значок, вручаемый сотрудникам NT."
 	icon_state = "badge_nt"
 	icon = 'modular_bluemoon/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/accessories.dmi'
 
 /obj/item/clothing/accessory/badge_syndi
 	name = "Syndicate specialist badge"
-	desc = "A regular badge given to Syndicate employees"
+	desc = "Обычный значок для сотрудников Синдиката."
 	icon_state = "badge_syndi"
 	icon = 'modular_bluemoon/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/accessories.dmi'
 
 /obj/item/clothing/accessory/medaldoblest
 	name = "For Military Valor, 2nd Class"
-	desc = "Made of nickel silver; it is circular in shape, with a diameter of 32 mm and a raised rim on both sides."
+	desc = "Изготовлен из нейзильбера; он имеет круглую форму, диаметр 32 мм и приподнятый край с обеих сторон."
 	icon_state = "medaldoblest"
 	icon = 'modular_bluemoon/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/accessories.dmi'
 
 /obj/item/clothing/accessory/armband/hcaarmband
 	name = "HCA armband"
-	desc = "A black and white armband depicting two swords crossed around the fascia within wreaths representing prosperity. This flag refers to the political party of the Human Commonwealth."
+	desc = "Черно-белая повязка с изображением двух мечей, скрещенных вокруг фасции внутри венков, символизирует процветание. Этот флаг относится к политической партии Человеческого Содружества."
 	icon_state = "hcaarmbanditem"
 	item_state = "hcaarmbanditem"
 	icon = 'modular_bluemoon/icons/obj/clothing/accessories.dmi'
@@ -32,14 +32,14 @@
 
 /obj/item/clothing/accessory/armband/polyband
 	name = "medical guard armband"
-	desc = "An armband, usually worn by the station's security forces to display which department they're assigned to."
+	desc = "Повязка, которую обычно носят сотрудники службы безопасности станции, чтобы указать, к какому отделу они приписаны."
 	icon = 'modular_bluemoon/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/accessories.dmi'
 	icon_state = "polyband"
 
 /obj/item/clothing/accessory/waistcoat_color
 	name = "waistcoat"
-	desc = "For some classy, murderous fun."
+	desc = "Для классного, убийственного развлечения."
 	icon = 'modular_bluemoon/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/accessories.dmi'
 	icon_state = "waistcoat_color"
@@ -48,7 +48,7 @@
 
 /obj/item/clothing/accessory/poly_sweater
 	name = "polychromic sweater"
-	desc = "A polychromic sweater."
+	desc = "Полихромный свитер."
 	icon = 'modular_bluemoon/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/accessories.dmi'
 	icon_state = "poly_sweater"
@@ -92,7 +92,7 @@
 
 /obj/item/clothing/accessory/poly_sweater_shoulderless
 	name = "shoulderless polychromic sweater"
-	desc = "A polychromic sweater made for the girls, who like to flash their shoulders."
+	desc = "Полихромный свитер создан для девушек, которые любят блистать плечами."
 	icon = 'modular_bluemoon/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/accessories.dmi'
 	icon_state = "poly_sweater_shoulderless"
@@ -136,7 +136,7 @@
 
 /obj/item/clothing/accessory/poly_sweater_shoulderlessalt
 	name = "shoulderless polychromic sweater alt"
-	desc = "A polychromic sweater made for the girls, who like to flash their shoulders."
+	desc = "Полихромный свитер создан для девушек, которые любят блистать плечами."
 	icon = 'modular_bluemoon/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/accessories.dmi'
 	icon_state = "poly_sweater_shoulderlessalt"
@@ -180,7 +180,7 @@
 
 /obj/item/clothing/accessory/poly_keyholesweater
 	name = "polychromic keyhole sweater"
-	desc = "What is the point of this, anyway?"
+	desc = "Какой вообще в этом смысл?"
 	icon = 'modular_bluemoon/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/accessories.dmi'
 	icon_state = "poly_keyholesweater"

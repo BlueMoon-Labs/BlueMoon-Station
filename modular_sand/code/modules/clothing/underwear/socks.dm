@@ -1,6 +1,6 @@
 /obj/item/clothing/underwear/socks
 	name = "socks"
-	desc = "A pair of socks."
+	desc = "Пара носков."
 	icon_state = "socks"
 	under_type = /obj/item/clothing/underwear/socks
 	body_parts_covered = FEET
@@ -34,27 +34,27 @@
 
 /obj/item/clothing/underwear/socks/knee/bee
 	name = "bee knee socks"
-	desc = "<i>You like jazz?</i>"
+	desc = "<i>Любишь джаз?</i>"
 	icon_state = "socks_knee_bee"
 
 /obj/item/clothing/underwear/socks/knee/candycane
 	name = "candy cane knee socks"
-	desc = "Jingle bell."
+	desc = "Звонкий колокольчик."
 	icon_state = "socks_knee_candycane"
 
 /obj/item/clothing/underwear/socks/knee/candycane/green
 	name = "green candy cane knee socks"
-	desc = "Jingle bell."
+	desc = "Звонкий колокольчик."
 	icon_state = "socks_knee_candycanegreen"
 
 /obj/item/clothing/underwear/socks/knee/christmas
 	name = "christmas knee socks"
-	desc = "Jingle bell."
+	desc = "Звонкий колокольчик."
 	icon_state = "socks_knee_christmas"
 
 /obj/item/clothing/underwear/socks/knee/commie
 	name = "commie knee socks"
-	desc = "Karl Marx or something."
+	desc = "Карл Маркс или что-то в этом роде."
 	icon_state = "socks_knee_commie"
 
 /obj/item/clothing/underwear/socks/knee/rainbow
@@ -71,17 +71,17 @@
 
 /obj/item/clothing/underwear/socks/knee/uk
 	name = "uk knee socks"
-	desc = "Brexit or something."
+	desc = "Брекзит или что-то в этом роде."
 	icon_state = "socks_knee_uk"
 
 /obj/item/clothing/underwear/socks/knee/usa
 	name = "usa knee socks"
-	desc = "I'm running out of america jokes."
+	desc = "У меня кончились американские шутки."
 	icon_state = "socks_knee_assblastusa"
 
 /obj/item/clothing/underwear/socks/latex
 	name = "latex socks"
-	desc = "A pair of latex socks."
+	desc = "Пара латексных носков."
 	icon_state = "socks_latex"
 
 /obj/item/clothing/underwear/socks/latex/Initialize()
@@ -90,7 +90,7 @@
 
 /obj/item/clothing/underwear/socks/pantyhose
 	name = "pantyhose"
-	desc = "Pantyhose."
+	desc = "Колготки."
 	body_parts_covered = FEET | LEGS | GROIN
 	icon_state = "socks_pantyhose"
 
@@ -110,27 +110,27 @@
 
 /obj/item/clothing/underwear/socks/thigh/bee
 	name = "bee thigh high socks"
-	desc = "Bee socks."
+	desc = "Пчелиные носки."
 	icon_state = "socks_thigh_bee"
 
 /obj/item/clothing/underwear/socks/thigh/candycane
 	name = "candy cane thigh high socks"
-	desc = "Santa claus or something."
+	desc = "Санта-Клаус или что-то в этом роде."
 	icon_state = "socks_thigh_candycane"
 
 /obj/item/clothing/underwear/socks/thigh/candycane/green
 	name = "green candy cane thigh high socks"
-	desc = "Santa claus or something."
+	desc = "Санта-Клаус или что-то в этом роде."
 	icon_state = "socks_thigh_candycanegreen"
 
 /obj/item/clothing/underwear/socks/thigh/christmas
 	name = "christmas thigh high socks"
-	desc = "Santa claus or something."
+	desc = "Санта-Клаус или что-то в этом роде."
 	icon_state = "socks_thigh_christmas"
 
 /obj/item/clothing/underwear/socks/thigh/commie
 	name = "commie thigh high socks"
-	desc = "Something something the USSR."
+	desc = "Что-то-то СССР."
 	icon_state = "socks_thigh_commie"
 
 /obj/item/clothing/underwear/socks/thigh/rainbow
@@ -139,7 +139,7 @@
 
 /obj/item/clothing/underwear/socks/thigh/stockings
 	name = "pink stockings"
-	desc = "A pair of stockings."
+	desc = "Пара чулок."
 	body_parts_covered = LEGS | FEET
 	icon_state = "stockings_lpink"
 
@@ -189,17 +189,17 @@
 
 /obj/item/clothing/underwear/socks/thigh/uk
 	name = "uk thigh high socks"
-	desc = "Something something british people have bad teeth."
+	desc = "Что-то у британцев плохие зубы."
 	icon_state = "socks_thigh_uk"
 
 /obj/item/clothing/underwear/socks/thigh/usa
 	name = "usa thigh high socks"
-	desc = "McDonald's or something."
+	desc = "Макдональдс или что-то в этом роде."
 	icon_state = "socks_thigh_assblastusa"
 
 /obj/item/clothing/underwear/socks/stir
 	name = "polychromatic stirrups"
-	desc = "A type of close-fitting ladies' pant that tapers at the ankle, similar to leggings, except that the material extends to a band, or strap, that is worn under the arch of the foot to hold the pant leg in place."
+	desc = "Тип облегающих женских брюк, сужающихся к лодыжке, похожих на леггинсы, за исключением того, что материал дополняется лентой или ремешком, который надевается под свод стопы и удерживает штанину на месте."
 	body_parts_covered = NONE
 	icon_state = "socks_norm-stir"
 	var/polychromic = TRUE
@@ -257,7 +257,7 @@
 
 /obj/item/clothing/underwear/socks/thigh/l_stockings
 	name = "Latex stockings"
-	desc = "A pair of stockings."
+	desc = "Пара чулок."
 	body_parts_covered = LEGS | FEET
 	icon_state = "stockings_latex"
 
@@ -267,6 +267,6 @@
 
 /obj/item/clothing/underwear/socks/thigh/leggings_stir
 	name = "Thigh-high Stirrups (Black)"
-	desc = "A pair of stockings."
+	desc = "Пара чулок."
 	body_parts_covered = LEGS | FEET
 	icon_state = "leggings-stir-black_bk"

@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/skeleton
 	name = "reanimated skeleton"
-	desc = "A real bonefied skeleton, doesn't seem like it wants to socialize."
+	desc = "Настоящий костлявый скелет, похоже, не хочет общаться."
 	icon = 'icons/mob/simple_human.dmi'
 	icon_state = "skeleton"
 	icon_living = "skeleton"
@@ -50,7 +50,7 @@
 
 /mob/living/simple_animal/hostile/skeleton/eskimo
 	name = "undead eskimo"
-	desc = "The reanimated remains of some poor traveler."
+	desc = "Ожившие останки какого-то бедного путешественника."
 	icon_state = "eskimo"
 	icon_living = "eskimo"
 	icon_dead = "eskimo_dead"
@@ -69,7 +69,7 @@
 
 /mob/living/simple_animal/hostile/skeleton/templar
 	name = "undead templar"
-	desc = "The reanimated remains of a holy templar knight."
+	desc = "Ожившие останки святого рыцаря-тамплиера."
 	icon_state = "templar"
 	icon_living = "templar"
 	icon_dead = "templar_dead"
@@ -92,7 +92,7 @@
 
 /mob/living/simple_animal/hostile/skeleton/ice
 	name = "ice skeleton"
-	desc = "A reanimated skeleton protected by a thick sheet of natural ice armor. Looks slow, though."
+	desc = "Оживший скелет, защищенный толстым листом естественной ледяной брони. Хотя выглядит медленно."
 	speed = 5
 	maxHealth = 75
 	health = 75
@@ -102,7 +102,7 @@
 
 /mob/living/simple_animal/hostile/skeleton/plasmaminer
 	name = "shambling miner"
-	desc = "A plasma-soaked miner, their exposed limbs turned into a grossly incandescent bone seemingly made of plasma."
+	desc = "Шахтеры, пропитанные плазмой, их обнаженные конечности превратились в сильно раскалённую кость, по-видимому, сделанную из плазмы."
 	icon_state = "plasma_miner"
 	icon_living = "plasma_miner"
 	icon_dead = "plasma_miner"
@@ -119,7 +119,7 @@
 	loot = list(/obj/effect/decal/remains/plasma)
 
 /mob/living/simple_animal/hostile/skeleton/plasmaminer/jackhammer
-	desc = "A plasma-soaked miner, their exposed limbs turned into a grossly incandescent bone seemingly made of plasma. They seem to still have their mining tool in their hand, gripping tightly."
+	desc = "Шахтеры, пропитанные плазмой, их обнаженные конечности превратились в сильно раскалённую кость, по-видимому, сделанную из плазмы. Кажется, они все еще держат в руках свой горнодобывающий инструмент, крепко сжимая его."
 	icon_state = "plasma_miner_tool"
 	icon_living = "plasma_miner_tool"
 	icon_dead = "plasma_miner_tool"

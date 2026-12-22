@@ -3,7 +3,7 @@
 GLOBAL_LIST_EMPTY(power_sinks)
 
 /obj/item/powersink
-	desc = "A nulling power sink which drains energy from electrical systems."
+	desc = "Обнуляющий приемник мощности, который отбирает энергию из электрических систем."
 	name = "power sink"
 	icon = 'icons/obj/device.dmi'
 	icon_state = "powersink0"

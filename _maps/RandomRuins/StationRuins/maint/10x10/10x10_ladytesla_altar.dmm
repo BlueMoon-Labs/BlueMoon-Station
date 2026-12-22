@@ -160,7 +160,7 @@
 /area/template_noop)
 "I" = (
 /obj/item/cardboard_cutout{
-	desc = "A cardboard cutout of the tesla ball generator. You could scribble over it easily.";
+	desc = "Картонный вырез генератора шариков Тесла. Вы могли бы легко написать над ним.";
 	icon = 'icons/obj/tesla_engine/tesla_generator.dmi';
 	icon_state = "TheSingGen";
 	name = "energy ball generator";

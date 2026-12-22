@@ -5,7 +5,7 @@
 
 /obj/structure/spider/spiderling/terror_spiderling
 	name = "spiderling"
-	desc = "A fast-moving tiny spider, prone to making aggressive hissing sounds. Hope it doesn't grow up."
+	desc = "Быстро движущийся крошечный паук, склонный издавать агрессивные шипящие звуки. Надеюсь, оно не вырастет."
 	icon_state = "spiderling"
 	anchored = 0
 	layer = 2.75
@@ -202,7 +202,7 @@
 
 /obj/structure/spider/eggcluster/terror_eggcluster
 	name = "terror egg cluster"
-	desc = "A cluster of tiny spider eggs. They pulse with a strong inner life, and appear to have sharp thorns on the sides."
+	desc = "Скопление крошечных паучьих яиц. Они пульсируют сильной внутренней жизнью и, кажется, имеют острые шипы по бокам."
 	icon_state = "egg"
 	max_integrity = 40
 	var/spider_growinstantly = FALSE

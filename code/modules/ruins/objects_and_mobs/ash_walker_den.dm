@@ -2,7 +2,7 @@
 //The ash walker den consumes corpses or unconscious mobs to create ash walker eggs. For more info on those, check ghost_role_spawners.dm
 /obj/structure/lavaland/ash_walker
 	name = "necropolis tendril nest"
-	desc = "A vile tendril of corruption. It's surrounded by a nest of rapidly growing eggs..."
+	desc = "Подлый завиток коррупции. Он окружен гнездом из быстро растущих яиц..."
 	icon = 'icons/mob/nest.dmi'
 	icon_state = "ash_walker_nest"
 	move_resist=INFINITY // just killing it tears a massive hole in the ground, let's not move it

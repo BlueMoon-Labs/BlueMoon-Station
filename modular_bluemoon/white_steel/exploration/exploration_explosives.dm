@@ -1,6 +1,6 @@
 /obj/item/grenade/exploration
 	name = "Breaching charge"
-	desc = "Used by vanguard mercenarys for breaching. Requires detonation device nearby to work"
+	desc = "Используется наемниками авангарда для взлома. Для работы требуется наличие поблизости детонационного устройства."
 	icon_state = "plasticexp-explosive0"
 	item_state = "sheet-plastitaniumglass"
 	lefthand_file = 'icons/mob/inhands/misc/sheets_lefthand.dmi'
@@ -100,7 +100,7 @@
 
 /obj/item/exploration_detonator
 	name = "Detonation device"
-	desc = "One crosed wire... and CABLOOE!"
+	desc = "Один перекрещенный провод... и КАБЛУ!"
 	icon = 'modular_bluemoon/white/valtos/icons/objects.dmi'
 	icon_state = "detonator"
 	w_class = WEIGHT_CLASS_SMALL

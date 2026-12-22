@@ -1,6 +1,6 @@
 /obj/item/toy/cards/cardhand
 	name = "hand of cards"
-	desc = "A number of cards not in a deck, customarily held in ones hand."
+	desc = "Количество карт, не входящих в колоду, которые обычно держат в руках."
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "nanotrasen_hand2"
 	w_class = WEIGHT_CLASS_TINY

@@ -2,7 +2,7 @@
 
 /obj/structure/cursed_slot_machine //Greed's slot machine: Used in the Greed ruin. Deals clone damage on each use, with a successful use giving a d20 of fate.
 	name = "greed's slot machine"
-	desc = "High stakes, high rewards."
+	desc = "Высокие ставки, высокие награды."
 	icon = 'icons/obj/economy.dmi'
 	icon_state = "slots1"
 	anchored = TRUE
@@ -47,7 +47,7 @@
 
 /obj/structure/cursed_money
 	name = "bag of money"
-	desc = "RICH! YES! YOU KNEW IT WAS WORTH IT! YOU'RE RICH! RICH! RICH!"
+	desc = "БОГАТЫЙ! ДА! ВЫ ЗНАЛИ, ЧТО ЭТО СТОИТ! ТЫ БОГАТЫЙ! БОГАТЫЙ! БОГАТЫЙ!"
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "moneybag"
 	anchored = FALSE
@@ -79,7 +79,7 @@
 
 /obj/effect/gluttony //Gluttony's wall: Used in the Gluttony ruin. Only lets the overweight through.
 	name = "gluttony's wall"
-	desc = "Only those who truly indulge may pass."
+	desc = "Только те, кто действительно балуется, могут пройти."
 	anchored = TRUE
 	density = TRUE
 	icon_state = "blob"
@@ -100,7 +100,7 @@
 
 /obj/structure/mirror/magic/pride //Pride's mirror: Used in the Pride ruin.
 	name = "pride's mirror"
-	desc = "Pride cometh before the..."
+	desc = "Гордость предшествует..."
 	icon_state = "magic_mirror"
 
 /obj/structure/mirror/magic/pride/curse(mob/user)
@@ -122,7 +122,7 @@
 
 /obj/item/kitchen/knife/envy //Envy's knife: Found in the Envy ruin. Attackers take on the appearance of whoever they strike.
 	name = "envy's knife"
-	desc = "Their success will be yours."
+	desc = "Их успех будет вашим."
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "render"
 	item_state = "knife"

@@ -15,7 +15,7 @@
 /obj/structure/table,
 /obj/item/wisp_lantern,
 /obj/structure/sign/warning/securearea{
-	desc = "Under the painting a plaque reads: 'While the meat grinder may not have spared you, fear not. Not one part of you has gone to waste... You were delicious.'";
+	desc = "Под картиной табличка гласит: «Хотя мясорубка, возможно, и не пощадила вас, не бойтесь. Ни одна часть тебя не пропала даром... Ты был восхитителен».";
 	icon_state = "monkey_painting";
 	name = "Mr. Deempisi portrait";
 	pixel_x = 0;
@@ -121,7 +121,7 @@
 /area/ruin/space/has_grav)
 "rp" = (
 /turf/closed/wall/mineral/iron{
-	desc = "A wall with rough metal plating. Looks like it would take ages to slice it open with a welder.";
+	desc = "Стена с грубым металлическим покрытием. Похоже, чтобы разрезать его сварщиком, понадобится целая вечность.";
 	name = "tough metal wall";
 	slicing_duration = 5000
 	},

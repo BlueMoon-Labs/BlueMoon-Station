@@ -212,7 +212,7 @@
 ///Орган космодесанта. От него идут основные силы
 /obj/item/organ/organic_implants/ossmodula
 	name = "Ossmodula"
-	desc = "Strange small gland"
+	desc = "Странная маленькая железа"
 	icon_state = "pheropod"
 	slot = ORGAN_SLOT_ORGANIC_IMPLANT
 
@@ -394,7 +394,7 @@
 // ретекстур бейсбол набора
 /obj/item/clothing/under/inteq/baseball
 	name = "Striped white shirt"
-	desc = "Just a striped shirt whith turtleneck under it."
+	desc = "Просто полосатая рубашка с водолазкой под ней."
 	icon = 'modular_bluemoon/Ren/Icons/Obj/cloth.dmi'
 	mob_overlay_icon = 'modular_bluemoon/Ren/Icons/Mob/clothing.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/Ren/Icons/Mob/clothing_digi.dmi'
@@ -404,7 +404,7 @@
 
 /obj/item/clothing/head/soft/inteq/baseball
 	name = "Baseball cap"
-	desc = "Soft, cozy, grim."
+	desc = "Мягкий, уютный, мрачный."
 	icon_state = "baseballsoft"
 	soft_type = "baseball"
 	item_state = "baseballsoft"

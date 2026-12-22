@@ -1,7 +1,7 @@
 
 /obj/item/reagent_containers/food/snacks/spaghetti
 	name = "spaghetti"
-	desc = "Now that's a nic'e pasta!"
+	desc = "Вот это классная паста!"
 	icon = 'icons/obj/food/pizzaspaghetti.dmi'
 	icon_state = "spaghetti"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
@@ -12,7 +12,7 @@
 
 /obj/item/reagent_containers/food/snacks/boiledspaghetti
 	name = "boiled spaghetti"
-	desc = "A plain dish of noodles, this needs more ingredients."
+	desc = "Простое блюдо из лапши, для него нужно больше ингредиентов."
 	icon = 'icons/obj/food/pizzaspaghetti.dmi'
 	icon_state = "spaghettiboiled"
 	trash = /obj/item/trash/plate
@@ -25,7 +25,7 @@
 
 /obj/item/reagent_containers/food/snacks/pastatomato
 	name = "spaghetti"
-	desc = "Spaghetti and crushed tomatoes. Just like your abusive father used to make!"
+	desc = "Спагетти и измельченные помидоры. Точно так же, как это делал твой жестокий отец!"
 	icon = 'icons/obj/food/pizzaspaghetti.dmi'
 	icon_state = "pastatomato"
 	trash = /obj/item/trash/plate
@@ -38,7 +38,7 @@
 
 /obj/item/reagent_containers/food/snacks/copypasta
 	name = "copypasta"
-	desc = "You probably shouldn't try this, you always hear people talking about how bad it is..."
+	desc = "Вам, наверное, не стоит это пробовать, вы всегда слышите, как люди говорят о том, насколько это плохо..."
 	icon = 'icons/obj/food/pizzaspaghetti.dmi'
 	icon_state = "copypasta"
 	trash = /obj/item/trash/plate
@@ -51,7 +51,7 @@
 
 /obj/item/reagent_containers/food/snacks/meatballspaghetti
 	name = "spaghetti and meatballs"
-	desc = "Now that's a nic'e meatball!"
+	desc = "Вот это вкусная фрикаделька!"
 	icon = 'icons/obj/food/pizzaspaghetti.dmi'
 	icon_state = "meatballspaghetti"
 	trash = /obj/item/trash/plate
@@ -63,7 +63,7 @@
 
 /obj/item/reagent_containers/food/snacks/spesslaw
 	name = "spesslaw"
-	desc = "A lawyers favourite."
+	desc = "Любимец юристов."
 	icon = 'icons/obj/food/pizzaspaghetti.dmi'
 	icon_state = "spesslaw"
 	trash = /obj/item/trash/plate
@@ -75,7 +75,7 @@
 
 /obj/item/reagent_containers/food/snacks/chowmein
 	name = "chow mein"
-	desc = "A nice mix of noodles and fried vegetables."
+	desc = "Хорошее сочетание лапши и жареных овощей."
 	icon = 'icons/obj/food/pizzaspaghetti.dmi'
 	icon_state = "chowmein"
 	trash = /obj/item/trash/plate
@@ -86,7 +86,7 @@
 
 /obj/item/reagent_containers/food/snacks/beefnoodle
 	name = "beef noodle"
-	desc = "Nutritious, beefy and noodly."
+	desc = "Питательный, мясистый и лапша."
 	icon = 'icons/obj/food/pizzaspaghetti.dmi'
 	icon_state = "beefnoodle"
 	trash = /obj/item/reagent_containers/glass/bowl
@@ -96,7 +96,7 @@
 
 /obj/item/reagent_containers/food/snacks/butternoodles
 	name = "butter noodles"
-	desc = "Noodles covered in savory butter. Simple and slippery, but delicious."
+	desc = "Лапша, покрытая пикантным сливочным маслом. Просто и скользко, но вкусно."
 	icon = 'icons/obj/food/pizzaspaghetti.dmi'
 	icon_state = "butternoodles"
 	trash = /obj/item/trash/plate

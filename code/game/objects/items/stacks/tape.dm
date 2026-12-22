@@ -3,7 +3,7 @@
 /obj/item/stack/sticky_tape
 	name = "sticky tape"
 	singular_name = "sticky tape"
-	desc = "Used for sticking to things for sticking said things to people."
+	desc = "Используется для приклеивания к вещам, для приклеивания указанных вещей к людям."
 	icon = 'icons/obj/tapes.dmi'
 	icon_state = "tape_w"
 	var/prefix = "sticky"
@@ -56,14 +56,14 @@
 
 /obj/item/stack/sticky_tape/infinite //endless tape that applies far faster, for maximum honks
 	name = "endless sticky tape"
-	desc = "This roll of sticky tape somehow has no end."
+	desc = "Этот рулон липкой ленты почему-то не имеет конца."
 	endless = TRUE
 	apply_time = 10
 
 /obj/item/stack/sticky_tape/super
 	name = "super sticky tape"
 	singular_name = "super sticky tape"
-	desc = "Quite possibly the most mischevious substance in the galaxy. Use with extreme lack of caution."
+	desc = "Вполне возможно, самое вредное вещество в галактике. Используйте с крайней неосторожностью."
 	icon_state = "tape_y"
 	prefix = "super sticky"
 	conferred_embed = EMBED_HARMLESS_SUPERIOR
@@ -72,7 +72,7 @@
 /obj/item/stack/sticky_tape/pointy
 	name = "pointy tape"
 	singular_name = "pointy tape"
-	desc = "Used for sticking to things for sticking said things inside people."
+	desc = "Используется для приклеивания к вещам, для вклеивания указанных вещей в людей."
 	icon_state = "tape_evil"
 	prefix = "pointy"
 	conferred_embed = EMBED_POINTY
@@ -80,7 +80,7 @@
 /obj/item/stack/sticky_tape/pointy/super
 	name = "super pointy tape"
 	singular_name = "super pointy tape"
-	desc = "You didn't know tape could look so sinister. Welcome to Space Station 13."
+	desc = "Вы не знали, что лента может выглядеть так зловеще. Добро пожаловать на Космическую станцию 13."
 	icon_state = "tape_spikes"
 	prefix = "super pointy"
 	conferred_embed = EMBED_POINTY_SUPERIOR
@@ -88,7 +88,7 @@
 /obj/item/stack/sticky_tape/surgical
 	name = "surgical tape"
 	singular_name = "surgical tape"
-	desc = "Made for patching broken bones back together alongside bone gel, not for playing pranks."
+	desc = "Создан для сшивания сломанных костей вместе с помощью костного геля, а не для розыгрышей."
 	icon_state = "tape_spikes"
 	prefix = "surgical"
 	conferred_embed = list("embed_chance" = 30, "pain_mult" = 0, "jostle_pain_mult" = 0, "ignore_throwspeed_threshold" = TRUE)

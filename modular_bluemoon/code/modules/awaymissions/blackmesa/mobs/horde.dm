@@ -18,7 +18,7 @@
 
 /obj/effect/decal/cleanable/acid_ooze
 	name = "acid ooze"
-	desc = "A bubbling pool of acidic sludge that burns on contact."
+	desc = "Пузырящаяся лужа кислой грязи, которая горит при контакте."
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "greenglow"
 	color = "#32CD32"
@@ -224,7 +224,7 @@
 
 /mob/living/simple_animal/hostile/infected
 	name = "infected"
-	desc = "A horrific creature that was once human."
+	desc = "Ужасное существо, которое когда-то было человеком."
 	icon = 'modular_bluemoon/icons/mob/mesa_mobs.dmi'
 	icon_state = "scientist_zombie"
 	icon_living = "scientist_zombie"
@@ -382,7 +382,7 @@
 
 /mob/living/simple_animal/hostile/infected/runner
 	name = "runner infected"
-	desc = "A fast-moving infected creature. It moves with terrifying speed."
+	desc = "Быстро движущееся зараженное существо. Он движется с ужасающей скоростью."
 	icon = 'modular_bluemoon/icons/mob/mesa_mobs.dmi'
 	icon_state = "hecu_zombie"
 	icon_living = "hecu_zombie"
@@ -397,7 +397,7 @@
 
 /mob/living/simple_animal/hostile/infected/bruiser
 	name = "bruiser infected"
-	desc = "A heavily built infected creature with thick muscle mass. It can take a lot of punishment."
+	desc = "Заражённое существо тяжелого телосложения с толстой мышечной массой. Это может повлечь за собой большое наказание."
 	icon = 'modular_bluemoon/icons/mob/gonome.dmi'
 	icon_state = "former_gonome"
 	icon_living = "former_gonome"
@@ -434,7 +434,7 @@
 
 /mob/living/simple_animal/hostile/infected/acid_spitter
 	name = "acid spitter infected"
-	desc = "A heavily built infected creature with swollen acid glands. It can spit corrosive acid and explodes into a toxic pool when killed."
+	desc = "Заражённое существо тяжелого телосложения с раздутыми кислотными железами. Он может плеваться едкой кислотой и взрывается, образуя токсичную лужу, когда его убивают."
 	icon = 'modular_bluemoon/icons/mob/gonome.dmi'
 	icon_state = "boomer"
 	icon_living = "boomer"
@@ -505,7 +505,7 @@
 
 /mob/living/simple_animal/hostile/infected/charger
 	name = "charger infected"
-	desc = "A muscular infected creature built for speed. It charges at high velocity to slam into targets."
+	desc = "Мускулистое зараженное существо, созданное для скорости. Он заряжается с высокой скоростью, чтобы поразить цель."
 	icon = 'modular_bluemoon/icons/mob/gonome.dmi'
 	icon_state = "charger"
 	icon_living = "charger"
@@ -664,7 +664,7 @@
 
 /mob/living/simple_animal/hostile/infected/hunter
 	name = "hunter infected"
-	desc = "A terrifying creature that moves silently through darkness, hunting isolated prey with deadly leaps."
+	desc = "Ужасающее существо, которое бесшумно движется во тьме, охотясь на изолированную добычу смертельными прыжками."
 	icon = 'modular_bluemoon/icons/mob/gonome.dmi'
 	icon_state = "gonome_fast"
 	icon_living = "gonome_fast"
@@ -950,7 +950,7 @@
 
 /mob/living/simple_animal/hostile/infected/tank
 	name = "tank infected"
-	desc = "A massive infected creature whose heavy blows send its victims flying."
+	desc = "Огромное зараженное существо, чьи сильные удары отправляют своих жертв в полет."
 	icon = 'modular_bluemoon/icons/mob/tank.dmi'
 	icon_state = "tank"
 	icon_living = "tank"

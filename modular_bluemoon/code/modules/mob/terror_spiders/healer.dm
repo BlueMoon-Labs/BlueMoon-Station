@@ -10,7 +10,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/healer
 	name = "Healer of Terror"
-	desc = "An ominous-looking green spider. It has a small egg-sac attached to it, and dried blood stains on its carapace."
+	desc = "Зловещий зеленый паук. К нему прикреплен небольшой яичный мешок, а на панцире засохшие пятна крови."
 	ai_target_method = TS_DAMAGE_BRUTE
 	icon_state = "terror_green"
 	icon_living = "terror_green"
@@ -127,7 +127,7 @@
 
 /obj/structure/spider/terrorweb/green
 	name = "slimy web"
-	desc = "This web is partly composed of strands of green slime."
+	desc = "Эта паутина частично состоит из нитей зеленой слизи."
 
 /obj/structure/spider/terrorweb/green/web_special_ability(mob/living/carbon/C)
 	if(istype(C))

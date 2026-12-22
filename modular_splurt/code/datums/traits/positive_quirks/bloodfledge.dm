@@ -152,7 +152,7 @@
 // Basic action preset
 /datum/action/cooldown/bloodfledge
 	name = "Broken Bloodfledge Ability"
-	desc = "You shouldn't be seeing this!"
+	desc = "Вы не должны этого видеть!"
 	button_icon_state = "power_torpor"
 	background_icon_state = "vamp_power_off"
 	buttontooltipstyle = "cult"
@@ -184,7 +184,7 @@
 // Action: Bite
 /datum/action/cooldown/bloodfledge/bite
 	name = "Fledgling Bite"
-	desc = "Sink your vampiric fangs into the person you are grabbing, and attempt to drink their blood."
+	desc = "Вонзите свои вампирические клыки в человека, которого вы схватили, и попытайтесь выпить его кровь."
 	button_icon_state = "power_feed"
 	cooldown_time = BLOODFLEDGE_COOLDOWN_BITE
 	var/time_interact = 30
@@ -792,7 +792,7 @@
 // Action: Revive
 /datum/action/cooldown/bloodfledge/revive
 	name = "Fledgling Revive"
-	desc = "Expend all of your remaining energy to escape death."
+	desc = "Потратьте всю оставшуюся энергию, чтобы избежать смерти."
 	button_icon_state = "power_strength"
 	cooldown_time = BLOODFLEDGE_COOLDOWN_REVIVE
 

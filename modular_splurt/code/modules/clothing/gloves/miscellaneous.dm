@@ -1,6 +1,6 @@
 /obj/item/clothing/gloves/clussy_gloves
 	name = "Clussy gloves"
-	desc = "Why honking horns when you can honk someone's balls?"
+	desc = "Зачем сигналить, если можно посигналить чьим-то яйцам?"
 	icon = 'modular_splurt/icons/obj/clothing/gloves.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/hands.dmi'
 	icon_state = "clussy_gloves"

@@ -14,14 +14,14 @@
 
 /obj/item/paper/crumpled/bloody/ruins/thederelict/unfinished
 	name = "unfinished paper scrap"
-	desc = "Looks like someone started shakily writing a will in space common, but were interrupted by something bloody..."
+	desc = "Похоже, кто-то начал трясущимся образом писать завещание в космосе, но его прервало что-то кровавое..."
 	default_raw_text = "__Objectives #1__: Find out what is hidden in Kosmicheskaya Stantsiya 13s Vault"
 
 /// Vault controller for use on the derelict/KS13.
 /obj/machinery/computer/vaultcontroller
 	name = "vault controller"
 	idle_sleeps = FALSE // own periodic work in process(); must not doze off via the parent typing-indicator path
-	desc = "It seems to be powering and controlling the vault locks."
+	desc = "Похоже, он питает и управляет замками хранилища."
 	icon_screen = "power"
 	icon_keyboard = "power_key"
 	light_color = LIGHT_COLOR_YELLOW
@@ -149,7 +149,7 @@
 // So drones can teach borgs and AI dronespeak. For best effect, combine with mother drone lawset.
 /obj/item/dronespeak_manual
 	name = "dronespeak manual"
-	desc = "The book's cover reads: \"Understanding Dronespeak - An exercise in futility.\""
+	desc = "На обложке книги написано: \"Понимание дронспика — бесполезное упражнение.\""
 	icon = 'icons/obj/library.dmi'
 	icon_state = "book2"
 
@@ -186,7 +186,7 @@
 
 /obj/structure/fluff/oldturret
 	name = "broken turret"
-	desc = "An obsolete model of turret, long non-functional."
+	desc = "Устаревшая модель турели, давно вышедшая из строя."
 	icon = 'icons/obj/turrets.dmi'
 	icon_state = "turretCover"
 	density = TRUE

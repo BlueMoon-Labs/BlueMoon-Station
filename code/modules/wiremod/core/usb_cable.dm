@@ -1,7 +1,7 @@
 /// A cable that can connect integrated circuits to anything with a USB port, such as computers and machines.
 /obj/item/usb_cable
 	name = "usb cable"
-	desc = "A cable that can connect integrated circuits to anything with a USB port, such as computers and machines."
+	desc = "Кабель, с помощью которого можно соединить интегральные схемы с чем угодно, имеющим порт USB, например с компьютерами и машинами."
 	icon = 'icons/obj/wiremod.dmi'
 	icon_state = "usb_cable"
 	item_state = "coil"

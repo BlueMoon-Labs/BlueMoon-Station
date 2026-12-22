@@ -2,7 +2,7 @@
 
 /mob/living/simple_animal/pickle
 	name = "pickle"
-	desc = "It's a pickle. It might just be the funniest thing you have ever seen."
+	desc = "Это огурец. Возможно, это самая забавная вещь, которую вы когда-либо видели."
 	health = 100
 	maxHealth = 100
 	icon = 'icons/mob/32x64.dmi'

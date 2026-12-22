@@ -1,6 +1,6 @@
 /obj/machinery/nuclearbomb/syndicate/bananium
 	name = "bananium fission explosive"
-	desc = "You probably shouldn't stick around to see if this is armed."
+	desc = "Вам, вероятно, не стоит оставаться здесь и проверять, вооружен ли он."
 	icon = 'icons/obj/machines/nuke.dmi'
 	icon_state = "bananiumbomb_base"
 

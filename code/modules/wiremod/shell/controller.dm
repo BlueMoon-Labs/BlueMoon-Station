@@ -23,7 +23,7 @@
 
 /obj/item/circuit_component/controller
 	display_name = "Controller"
-	desc = "Used to receive inputs from the controller shell. Use the shell in hand to trigger the output signal. Alt-click for the alternate signal. Right click for the extra signal."
+	desc = "Используется для получения входных данных от оболочки контроллера. Используйте оболочку в руке, чтобы вызвать выходной сигнал. Удерживая клавишу Alt, щелкните альтернативный сигнал. Щелкните правой кнопкой мыши для получения дополнительного сигнала."
 
 	/// The three separate buttons that are called in attack_hand on the shell.
 	var/datum/port/output/signal

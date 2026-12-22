@@ -1,7 +1,7 @@
 ///The item used as the basis for construction kits for organic interface
 /obj/item/construction_kit
 	name = "construction kit"
-	desc = "Used for constructing various things"
+	desc = "Используется для создания различных вещей."
 	w_class = WEIGHT_CLASS_BULKY
 	obj_flags = CAN_BE_HIT
 	throwforce = 0

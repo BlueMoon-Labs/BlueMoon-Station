@@ -90,7 +90,7 @@
 //////////////////// NARRATE ////////////////////
 /mob/living/verb/player_narrate()
 	set name = "Narrate (Player)"
-	set desc = "Narrate an action or event! An alternative to emoting, for when your emote shouldn't start with your name!"
+	set desc = "Расскажите о действии или событии! Альтернатива эмоциям, если ваша эмоция не должна начинаться с вашего имени!"
 	set category = "Say"
 	if(GLOB.say_disabled)
 		to_chat(usr, "<span class='danger'>Speech is currently admin-disabled.</span>")
@@ -108,7 +108,7 @@
 
 /mob/living/verb/player_narrate_subtler()
 	set name = "Narrate Subtler (Player)"
-	set desc = "Narrate an action or event! An alternative to emoting, for when your emote shouldn't start with your name! Only for adjacent players excluding ghosts."
+	set desc = "Расскажите о действии или событии! Альтернатива эмоциям, если ваша эмоция не должна начинаться с вашего имени! Только для соседних игроков, исключая призраков."
 	set category = "Say"
 	if(GLOB.say_disabled)
 		to_chat(usr, "<span class='danger'>Speech is currently admin-disabled.</span>")

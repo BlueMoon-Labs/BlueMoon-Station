@@ -8,14 +8,14 @@
 
 /obj/item/gun/energy/e_gun/mini/expeditor
 	name = "expeditor's miniature energy gun"
-	desc = "Modernized pistol-sized energy gun with a built-in flashlight and expanded cell. It has two settings: stun and kill."
+	desc = "Модернизированный энергетический пистолет размером с пистолет со встроенным фонариком и расширенной камерой. У него есть две настройки: оглушить и убить."
 	w_class = WEIGHT_CLASS_SMALL
 	cell_type = /obj/item/stock_parts/cell{charge = 1200; maxcharge = 1200}
 	pin = /obj/item/firing_pin/explorer
 
 /obj/item/gun/ballistic/automatic/laser/vanguard
 	name = "Vanguard miniature energy gun"
-	desc = "Modernized version of standart miniature energy gun with a built-in flashlight and changebale cell, usable by Vanguard squadrons. Seemes like switch is stuck in kill mode"
+	desc = "Модернизированная версия стандартного миниатюрного энергетического пистолета со встроенным фонариком и сменным аккумулятором, используемая эскадрильями Авангарда. Похоже, переключатель застрял в режиме уничтожения"
 	icon = 'modular_bluemoon/icons/obj/guns/energy.dmi'
 	icon_state = "laspistol"
 	item_state = "gun"
@@ -42,7 +42,7 @@
 
 /obj/item/ammo_box/magazine/recharge/vanguard
 	name = "Detachable laser battery"
-	desc = "A rechargeable, detachable battery that serves as a magazine for laser rifles."
+	desc = "Перезаряжаемая съемная батарея, служащая магазином для лазерных винтовок."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "energypack"
 	ammo_type = /obj/item/ammo_casing/caseless/laser
@@ -81,7 +81,7 @@
 
 /obj/item/ammo_box/magazine/sig
 	name = "Sig Sauer p320 mag"
-	desc = "A Sig Sauer p320 standart mag."
+	desc = "Стандартный магазин Sig Sauer P320."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "sauer"
 	ammo_type = /obj/item/ammo_casing/c9mm
@@ -90,7 +90,7 @@
 
 /obj/item/ammo_box/magazine/sig/sig_ext
 	name = "Sig Sauer p320 extended mag"
-	desc = "A Sig Sauer p320 extended mag."
+	desc = "Удлиненный магазин Sig Sauer P320."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "sauer_ext"
 	max_ammo = 24
@@ -111,7 +111,7 @@
 
 /obj/item/shield/riot/pointman
 	name = "pointman shield"
-	desc = "A shield fit for those that want to sprint headfirst into the unknown! Cumbersome as hell."
+	desc = "Щит для тех, кто хочет броситься с головой в неизведанное! Чертовски громоздко."
 	icon_state = "riot"
 	icon = 'modular_bluemoon/icons/mob/vanguard/riot.dmi'
 	lefthand_file = 'modular_bluemoon/icons/mob/vanguard/riot_left.dmi'
@@ -131,7 +131,7 @@
 
 /obj/item/pointman_broken
 	name = "broken pointman shield"
-	desc = "Might be able to be repaired with plasteel and a welder."
+	desc = "Возможно, можно будет отремонтировать с помощью пласталя и сварщика."
 	icon_state = "riot_broken"
 	icon = 'modular_bluemoon/icons/mob/vanguard/riot.dmi'
 	w_class = WEIGHT_CLASS_BULKY
@@ -150,7 +150,7 @@
 
 /obj/item/gun/ballistic/revolver/r45l/vanguard
 	name = "Vanguard Service Revolver"
-	desc = "A standard revolver chambered in the .45 long caliber, marked with vanguard marks on the cylinder. "
+	desc = "Стандартный револьвер под патрон длинного калибра .45, отмеченный авангардными знаками на цилиндре. "
 	pin = /obj/item/firing_pin/explorer
 	icon = 'modular_bluemoon/icons/obj/guns/projectile.dmi'
 	icon_state = "45revolvervanguard"
@@ -159,8 +159,8 @@
 
 /obj/item/melee/tomahawk
 	name = "Vanguard magnetic tomahawk"
-	desc = "A somewhat dulled axe blade upon a short fibremetal handle. \
-		A powerful electromagnet in the grip ensures this weapon always finds its way back to the thrower's hand when activated."
+	desc = "Несколько притупленное лезвие топора на короткой рукоятке из волокнистого металла. \
+		Мощный электромагнит в рукоятке гарантирует, что это оружие всегда возвращается в руку метателя при активации."
 	icon = 'modular_bluemoon/icons/mob/vanguard/tomahawk.dmi'
 	icon_state = "tomahawk"
 	item_state = "tomahawk"
@@ -373,7 +373,7 @@
 
 /obj/item/kitchen/knife/combat/marksman
 	name = "throwing knife"
-	desc = "Very well weighted for throwing, feels awkward to use for anything else."
+	desc = "Очень хорошо подходит для метания, но его неудобно использовать для чего-либо еще."
 	icon_state = "throwing"
 	force = 10
 	throwforce = 35
@@ -386,7 +386,7 @@
 
 /obj/item/ammo_casing/c46x30mm/hunting
 	name = "4.6x30mm hunting bullet casing"
-	desc = "A 4.6x30mm hunting bullet casing."
+	desc = "Гильза для охотничьей пули 4,6х30 мм."
 	caliber = "4.6x30mm"
 	projectile_type = /obj/item/projectile/bullet/c46x30mm/hunt
 	can_be_printed = TRUE

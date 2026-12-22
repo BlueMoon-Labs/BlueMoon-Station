@@ -1,13 +1,13 @@
 /obj/effect/decal/cleanable/generic
 	name = "clutter"
-	desc = "Someone should clean that up."
+	desc = "Кто-то должен это убрать."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "shards"
 	beauty = -50
 
 /obj/effect/decal/cleanable/ash
 	name = "ashes"
-	desc = "Ashes to ashes, dust to dust, and into space."
+	desc = "Пепел к пеплу, прах к праху и в космос."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "ash"
 	mergeable_decal = FALSE
@@ -36,7 +36,7 @@
 
 /obj/effect/decal/cleanable/glass
 	name = "tiny shards"
-	desc = "Back to sand."
+	desc = "Вернемся к песку."
 	icon = 'icons/obj/shards.dmi'
 	icon_state = "tiny"
 	beauty = -100
@@ -65,7 +65,7 @@
 
 /obj/effect/decal/cleanable/dirt
 	name = "dirt"
-	desc = "Someone should clean that up."
+	desc = "Кто-то должен это убрать."
 	icon_state = "dirt"
 	alpha = 127
 	canSmoothWith = list(/obj/effect/decal/cleanable/dirt, /turf/closed/wall, /obj/structure/falsewall)
@@ -111,21 +111,21 @@
 
 /obj/effect/decal/cleanable/flour
 	name = "flour"
-	desc = "It's still good. Four second rule!"
+	desc = "Это все еще хорошо. Правило четырех секунд!"
 	icon_state = "flour"
 
 /obj/effect/decal/cleanable/dirt/dust
 	name = "dust"
-	desc = "A thin layer of dust coating the floor."
+	desc = "Тонкий слой пыли покрыл пол."
 
 /obj/effect/decal/cleanable/greenglow/ecto
 	name = "ectoplasmic puddle"
-	desc = "You know who to call."
+	desc = "Ты знаешь, кому позвонить."
 	light_power = 2
 
 /obj/effect/decal/cleanable/greenglow
 	name = "glowing goo"
-	desc = "Jeez. I hope that's not for lunch."
+	desc = "Господи. Надеюсь, это не на обед."
 	light_power = 1
 	light_range = 1
 	light_color = LIGHT_COLOR_GREEN
@@ -146,7 +146,7 @@
 
 /obj/effect/decal/cleanable/cobweb
 	name = "cobweb"
-	desc = "Somebody should remove that."
+	desc = "Кто-то должен это удалить."
 	gender = NEUTER
 	layer = WALL_OBJ_LAYER
 	icon_state = "cobweb1"
@@ -158,7 +158,7 @@
 
 /obj/effect/decal/cleanable/molten_object
 	name = "gooey grey mass"
-	desc = "It looks like a melted... something."
+	desc = "Похоже на расплавленное... что-то."
 	gender = NEUTER
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "molten"
@@ -175,7 +175,7 @@
 //Vomit (sorry)
 /obj/effect/decal/cleanable/vomit
 	name = "vomit"
-	desc = "Gosh, how unpleasant."
+	desc = "Господи, как неприятно."
 	icon = 'icons/effects/blood.dmi'
 	icon_state = "vomit_1"
 	random_icon_states = list("vomit_1", "vomit_2", "vomit_3", "vomit_4")
@@ -207,7 +207,7 @@
 
 /obj/effect/decal/cleanable/vomit/old
 	name = "crusty dried vomit"
-	desc = "You try not to look at the chunks, and fail."
+	desc = "Вы пытаетесь не смотреть на куски и терпите неудачу."
 
 /obj/effect/decal/cleanable/vomit/old/Initialize(mapload, list/datum/disease/diseases)
 	. = ..()
@@ -215,7 +215,7 @@
 
 /obj/effect/decal/cleanable/tomato_smudge
 	name = "tomato smudge"
-	desc = "It's red."
+	desc = "Это красный."
 	gender = NEUTER
 	icon = 'icons/effects/tomatodecal.dmi'
 	random_icon_states = list("tomato_floor1", "tomato_floor2", "tomato_floor3")
@@ -233,7 +233,7 @@
 
 /obj/effect/decal/cleanable/egg_smudge
 	name = "smashed egg"
-	desc = "Seems like this one won't hatch."
+	desc = "Похоже, этот не вылупится."
 	gender = NEUTER
 	icon = 'icons/effects/tomatodecal.dmi'
 	random_icon_states = list("smashed_egg1", "smashed_egg2", "smashed_egg3")
@@ -242,7 +242,7 @@
 
 /obj/effect/decal/cleanable/pie_smudge //honk
 	name = "smashed pie"
-	desc = "It's pie cream from a cream pie."
+	desc = "Это крем для пирога с кремом."
 	gender = NEUTER
 	icon = 'icons/effects/tomatodecal.dmi'
 	random_icon_states = list("smashed_pie")
@@ -251,7 +251,7 @@
 
 /obj/effect/decal/cleanable/chem_pile
 	name = "chemical pile"
-	desc = "A pile of chemicals. You can't quite tell what's inside it."
+	desc = "Куча химикатов. Вы не можете точно сказать, что у него внутри."
 	gender = NEUTER
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "ash"
@@ -260,7 +260,7 @@
 
 /obj/effect/decal/cleanable/shreds
 	name = "shreds"
-	desc = "The shredded remains of what appears to be clothing."
+	desc = "Измельченные остатки чего-то, похожего на одежду."
 	icon_state = "shreds"
 	gender = PLURAL
 	mergeable_decal = FALSE
@@ -283,14 +283,14 @@
 
 /obj/effect/decal/cleanable/salt
 	name = "salt pile"
-	desc = "A sizable pile of table salt. Someone must be upset."
+	desc = "Значительная куча поваренной соли. Кто-то, должно быть, расстроен."
 	icon = 'icons/effects/tomatodecal.dmi'
 	icon_state = "salt_pile"
 	gender = NEUTER
 
 /obj/effect/decal/cleanable/glitter
 	name = "generic glitter pile"
-	desc = "The herpes of arts and crafts."
+	desc = "Герпес декоративно-прикладного искусства."
 	icon = 'icons/effects/atmospherics.dmi'
 	gender = NEUTER
 	mergeable_decal = TRUE
@@ -310,13 +310,13 @@
 
 /obj/effect/decal/cleanable/plasma
 	name = "stabilized plasma"
-	desc = "A puddle of stabilized plasma."
+	desc = "Лужа стабилизированной плазмы."
 	icon_state = "flour"
 	color = "#9e0089"
 
 /obj/effect/decal/cleanable/insectguts
 	name = "insect guts"
-	desc = "One bug squashed. Four more will rise in its place."
+	desc = "Один баг устранен. На его месте появятся еще четыре."
 	icon = 'icons/effects/blood.dmi'
 	icon_state = "xfloor1"
 	random_icon_states = list("xfloor1", "xfloor2", "xfloor3", "xfloor4", "xfloor5", "xfloor6", "xfloor7")
@@ -325,7 +325,7 @@
 
 /obj/effect/decal/cleanable/confetti
 	name = "confetti"
-	desc = "Tiny bits of colored paper thrown about for the janitor to enjoy!"
+	desc = "Крошечные кусочки цветной бумаги, брошенные уборщику на радость!"
 	icon = 'icons/effects/confetti_and_decor.dmi'
 	icon_state = "confetti"
 	random_icon_states = list("confetti1", "confetti2", "confetti3")
@@ -353,6 +353,6 @@
 
 /obj/effect/decal/cleanable/wrapping
 	name = "wrapping shreds"
-	desc = "Torn pieces of cardboard and paper, left over from a package."
+	desc = "Рваные куски картона и бумаги, оставшиеся от упаковки."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "paper_shreds"

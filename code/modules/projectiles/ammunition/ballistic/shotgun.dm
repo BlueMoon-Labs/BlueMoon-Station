@@ -2,7 +2,7 @@
 
 /obj/item/ammo_casing/shotgun
 	name = "shotgun slug"
-	desc = "A 12 gauge lead slug."
+	desc = "Свинцовая пуля 12 калибра."
 	icon_state = "blshell"
 	caliber = "shotgun"
 	projectile_type = /obj/item/projectile/bullet/shotgun_slug
@@ -11,19 +11,19 @@
 
 /obj/item/ammo_casing/shotgun/executioner
 	name = "executioner slug"
-	desc = "A 12 gauge lead slug purpose built to annihilate flesh on impact."
+	desc = "Свинцовая пуля 12-го калибра, предназначенная для уничтожения плоти при ударе."
 	icon_state = "stunshell"
 	projectile_type = /obj/item/projectile/bullet/shotgun_slug/executioner
 
 /obj/item/ammo_casing/shotgun/pulverizer
 	name = "pulverizer slug"
-	desc = "A 12 gauge lead slug purpose built to annihilate bones on impact."
+	desc = "Свинцовая пуля 12-го калибра, предназначенная для разрушения костей при ударе."
 	icon_state = "stunshell"
 	projectile_type = /obj/item/projectile/bullet/shotgun_slug/pulverizer
 
 /obj/item/ammo_casing/shotgun/beanbag
 	name = "beanbag slug"
-	desc = "A weak beanbag slug for riot control."
+	desc = "Слабая пуля-погремушка для борьбы с беспорядками."
 	icon_state = "bshell"
 	projectile_type = /obj/item/projectile/bullet/shotgun_beanbag
 	harmful = FALSE
@@ -31,13 +31,13 @@
 
 /obj/item/ammo_casing/shotgun/incendiary
 	name = "incendiary slug"
-	desc = "An incendiary-coated shotgun slug."
+	desc = "Пуля для дробовика с зажигательным покрытием."
 	icon_state = "ishell"
 	projectile_type = /obj/item/projectile/bullet/incendiary/shotgun
 
 /obj/item/ammo_casing/shotgun/dragonsbreath
 	name = "dragonsbreath shell"
-	desc = "A shotgun shell which fires a spread of incendiary pellets."
+	desc = "Патрон для дробовика, стреляющий зажигательными дробями."
 	icon_state = "ishell2"
 	projectile_type = /obj/item/projectile/bullet/incendiary/shotgun/dragonsbreath
 	pellets = 4
@@ -45,7 +45,7 @@
 
 /obj/item/ammo_casing/shotgun/stunslug
 	name = "taser slug"
-	desc = "A stunning taser slug."
+	desc = "Потрясающая пуля-тазер."
 	icon_state = "stunshell"
 	projectile_type = /obj/item/projectile/bullet/shotgun_stunslug
 	harmful = FALSE
@@ -53,27 +53,27 @@
 
 /obj/item/ammo_casing/shotgun/meteorslug
 	name = "meteorslug shell"
-	desc = "A shotgun shell rigged with CMC technology, which launches a massive slug when fired."
+	desc = "Патрон для дробовика, оснащенный технологией CMC, который при выстреле выпускает массивную пулю."
 	icon_state = "mshell"
 	projectile_type = /obj/item/projectile/bullet/shotgun_meteorslug
 
 /obj/item/ammo_casing/shotgun/pulseslug
 	name = "pulse slug"
-	desc = "A delicate device which can be loaded into a shotgun. The primer acts as a button which triggers the gain medium and fires a powerful \
-	energy blast. While the heat and power drain limit it to one use, it can still allow an operator to engage targets that ballistic ammunition \
-	would have difficulty with."
+	desc = "Хрупкое устройство, которое можно зарядить в дробовик. Праймер действует как кнопка, которая запускает средство усиления и производит мощный заряд \
+	энергии. Хотя нагрев и расход энергии делают его одноразовым, оно позволяет поражать цели, с которыми баллистические боеприпасы \
+	столкнулись бы с трудностями."
 	icon_state = "pshell"
 	projectile_type = /obj/item/projectile/beam/pulse/shotgun
 
 /obj/item/ammo_casing/shotgun/frag12
 	name = "FRAG-12 slug"
-	desc = "A high explosive breaching round for a 12 gauge shotgun."
+	desc = "Фугасный пробивной патрон для дробовика 12-го калибра."
 	icon_state = "heshell"
 	projectile_type = /obj/item/projectile/bullet/shotgun_frag12
 
 /obj/item/ammo_casing/shotgun/buckshot
 	name = "buckshot shell"
-	desc = "A 12 gauge buckshot shell."
+	desc = "Картеный патрон 12-го калибра."
 	icon_state = "gshell"
 	projectile_type = /obj/item/projectile/bullet/pellet/shotgun_buckshot
 	pellets = 6
@@ -81,7 +81,7 @@
 
 /obj/item/ammo_casing/shotgun/rubbershot
 	name = "rubber shot"
-	desc = "A shotgun casing filled with densely-packed rubber balls, used to incapacitate crowds from a distance."
+	desc = "Гильза для дробовика, наполненная плотно набитыми резиновыми шариками, используется для выведения из строя толпы на расстоянии."
 	icon_state = "bshell"
 	projectile_type = /obj/item/projectile/bullet/pellet/shotgun_rubbershot
 	harmful = FALSE
@@ -91,7 +91,7 @@
 
 /obj/item/ammo_casing/shotgun/improvised
 	name = "improvised shell"
-	desc = "An extremely weak shotgun shell with multiple small pellets made out of metal shards."
+	desc = "Чрезвычайно слабый патрон для дробовика с множеством мелких дробинок, состоящих из металлических осколков."
 	icon_state = "improvshell"
 	projectile_type = /obj/item/projectile/bullet/pellet/shotgun_improvised
 	custom_materials = list(/datum/material/iron=250)
@@ -100,8 +100,8 @@
 
 /obj/item/ammo_casing/shotgun/ion
 	name = "ion shell"
-	desc = "An advanced shotgun shell which uses a subspace ansible crystal to produce an effect similar to a standard ion rifle. \
-	The unique properties of the crystal split the pulse into a spread of individually weaker bolts."
+	desc = "Усовершенствованный снаряд для дробовика, в котором используется подпространственный анзибл-кристалл, обеспечивающий эффект, аналогичный стандартной ионной винтовке. \
+	Уникальные свойства кристалла разделяют импульс на ряд отдельных более слабых болтов."
 	icon_state = "ionshell"
 	projectile_type = /obj/item/projectile/ion/weak
 	pellets = 4
@@ -109,7 +109,7 @@
 
 /obj/item/ammo_casing/shotgun/laserslug
 	name = "scatter laser shell"
-	desc = "An advanced shotgun shell that uses a micro laser to replicate the effects of a scatter laser weapon in a ballistic package."
+	desc = "Усовершенствованный патрон для дробовика, в котором используется микролазер, имитирующий эффекты рассеивающего лазерного оружия в баллистическом корпусе."
 	icon_state = "lshell"
 	projectile_type = /obj/item/projectile/beam/scatter
 	pellets = 6
@@ -117,13 +117,13 @@
 
 /obj/item/ammo_casing/shotgun/techshell
 	name = "unloaded technological shell"
-	desc = "A high-tech shotgun shell which can be loaded with materials to produce unique effects."
+	desc = "Высокотехнологичный патрон для дробовика, который можно заряжать материалами для создания уникальных эффектов."
 	icon_state = "cshell"
 	projectile_type = null
 
 /obj/item/ammo_casing/shotgun/dart
 	name = "shotgun dart"
-	desc = "A dart for use in shotguns. Can be injected with up to 30 units of any chemical."
+	desc = "Дротик для использования в дробовиках. Можно вводить до 30 единиц любого химиката."
 	icon_state = "cshell"
 	projectile_type = /obj/item/projectile/bullet/dart
 	var/reagent_amount = 30
@@ -137,7 +137,7 @@
 
 /obj/item/ammo_casing/shotgun/dart/noreact
 	name = "cryostasis shotgun dart"
-	desc = "A dart for use in shotguns. Uses technology similar to cryostasis beakers to keep internal reagents from reacting. Can be injected with up to 10 units of any chemical."
+	desc = "Дротик для использования в дробовиках. Использует технологию, аналогичную мензуркам для криостаза, чтобы предотвратить реакцию внутренних реагентов. Можно вводить до 10 единиц любого химиката."
 	icon_state = "cnrshell"
 	reagent_amount = 10
 
@@ -146,7 +146,7 @@
 	reagents.reagents_holder_flags |= NO_REACT
 
 /obj/item/ammo_casing/shotgun/dart/bioterror
-	desc = "A shotgun dart filled with an obscene amount of lethal reagents. God help whoever is shot with this."
+	desc = "Дротик из дробовика, наполненный непристойным количеством смертоносных реагентов. Да поможет Бог тому, кого из этого застрелят."
 	projectile_type = /obj/item/projectile/bullet/dart/piercing
 	reagent_amount = 50
 
@@ -162,7 +162,7 @@
 
 /obj/item/ammo_casing/shotgun/incapacitate
 	name = "custom incapacitating shot"
-	desc = "A shotgun casing filled with... something. used to incapacitate targets."
+	desc = "Гильза для дробовика, наполненная... чем-то. используется для выведения из строя целей."
 	icon_state = "bountyshell"
 	projectile_type = /obj/item/projectile/bullet/pellet/shotgun_incapacitate
 	pellets = 12//double the pellets, but half the stun power of each, which makes this best for just dumping right in someone's face.

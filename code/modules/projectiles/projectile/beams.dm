@@ -50,7 +50,7 @@
 
 /obj/item/projectile/beam/laser/mutation
 	name = "ocular laser"
-	desc = "Focused burn from mutated eye tissue — mirrors real laser projectile rules so reflective plating can send it back."
+	desc = "Сфокусированный ожог от мутировавшей ткани глаза — отражает реальные правила лазерного снаряда, поэтому отражающее покрытие может отправить его обратно."
 	icon = 'icons/effects/genetics.dmi'
 	icon_state = "eyelasers"
 

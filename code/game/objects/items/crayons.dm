@@ -18,7 +18,7 @@
 
 /obj/item/toy/crayon
 	name = "crayon"
-	desc = "A colourful crayon. Looks tasty. Mmmm..."
+	desc = "Красочный карандаш. Выглядит вкусно. Мммм..."
 	icon = 'icons/obj/crayons.dmi'
 	icon_state = "crayonred"
 
@@ -556,7 +556,7 @@
 	tag.my_gang = user_gang.my_gang
 	tag.icon_state = "[user_gang.gang_id]_tag"
 	tag.name = "[tag.my_gang.name] gang tag"
-	tag.desc = "Looks like someone's claimed this area for [tag.my_gang.name]."
+	tag.desc = "Похоже, кто-то заявил права на эту территорию для [tag.my_gang.name]."
 	to_chat(user, "<span class='notice'>You tagged [territory] for [tag.my_gang.name]!</span>")
 
 /obj/item/toy/crayon/proc/territory_claimed(area/territory, mob/user)
@@ -632,7 +632,7 @@
 
 /obj/item/toy/crayon/mime
 	icon_state = "crayonmime"
-	desc = "A very sad-looking crayon."
+	desc = "Очень грустный карандаш."
 	paint_color = "#FFFFFF"
 	crayon_color = "mime"
 	reagent_contents = list(/datum/reagent/consumable/nutriment = 0.1, /datum/reagent/colorful_reagent/crayonpowder/invisible = 0.9)
@@ -727,7 +727,7 @@
 	item_state = "spraycan"
 	lefthand_file = 'icons/mob/inhands/equipment/hydroponics_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/hydroponics_righthand.dmi'
-	desc = "A metallic container containing tasty paint."
+	desc = "Металлический контейнер с вкусной краской."
 
 	instant = TRUE
 	edible = FALSE
@@ -883,7 +883,7 @@
 
 /obj/item/toy/crayon/spraycan/borg
 	name = "Cyborg Spraycan"
-	desc = "A metallic container containing shiny synthesised paint."
+	desc = "Металлический контейнер, содержащий блестящую синтезированную краску."
 	charges = -1
 	stun_delay = 5 SECONDS
 
@@ -908,7 +908,7 @@
 
 /obj/item/toy/crayon/spraycan/hellcan
 	name = "Hellcan"
-	desc = "This spraycan doesn't seem to be filled with paint..."
+	desc = "Этот баллончик, похоже, не наполнен краской..."
 	icon_state = "deathcan2_cap"
 	icon_capped = "deathcan2_cap"
 	icon_uncapped = "deathcan2"
@@ -922,7 +922,7 @@
 
 /obj/item/toy/crayon/spraycan/lubecan
 	name = "Slippery Spraycan"
-	desc = "You can barely keep hold of this thing."
+	desc = "Вы едва можете удержать эту вещь."
 	icon_state = "clowncan2_cap"
 	icon_capped = "clowncan2_cap"
 	icon_uncapped = "clowncan2"
@@ -936,7 +936,7 @@
 
 /obj/item/toy/crayon/spraycan/mimecan
 	name = "Silent Spraycan"
-	desc = "Art is best seen, not heard."
+	desc = "Искусство лучше всего видеть, а не слышать."
 	icon_state = "mimecan_cap"
 	icon_capped = "mimecan_cap"
 	icon_uncapped = "mimecan"
@@ -952,7 +952,7 @@
 /obj/item/toy/crayon/spraycan/infinite
 	name = "Infinite Spraycan"
 	charges = -1
-	desc = "Now with 30% more bluespace technology."
+	desc = "Теперь на 30 % больше технологии блюспейс."
 
 #undef RANDOM_GRAFFITI
 #undef RANDOM_LETTER

@@ -1,13 +1,13 @@
 /obj/machinery/door/keycard/library
 	name = "wooden door"
-	desc = "A dusty, scratched door with a thick lock attached."
+	desc = "Пыльная, поцарапанная дверь с толстым замком."
 	icon = 'icons/obj/doors/puzzledoor/wood.dmi'
 	puzzle_id = "library"
 	open_message = "The door opens with a loud creak."
 
 /obj/item/keycard/library
 	name = "golden key"
-	desc = "A dull, golden key."
+	desc = "Тусклый золотой ключик."
 	icon_state = "golden_key"
 	puzzle_id = "library"
 
@@ -25,7 +25,7 @@
 
 /obj/item/feather
 	name = "feather"
-	desc = "A dark, wilting feather. It seems as old as time."
+	desc = "Темное, увядающее перо. Кажется, это старо, как время."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "feather"
 	force = 0

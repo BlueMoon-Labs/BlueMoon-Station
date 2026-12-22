@@ -142,7 +142,7 @@
 /mob/living/simple_animal/hostile/construct/armored
 	name = "Juggernaut"
 	real_name = "Juggernaut"
-	desc = "A massive, armored construct built to spearhead attacks and soak up enemy fire."
+	desc = "Массивная бронированная конструкция, созданная для того, чтобы возглавить атаки и поглотить вражеский огонь."
 	icon_state = "behemoth"
 	icon_living = "behemoth"
 	maxHealth = 150
@@ -206,7 +206,7 @@
 /mob/living/simple_animal/hostile/construct/wraith
 	name = "Wraith"
 	real_name = "Wraith"
-	desc = "A wicked, clawed shell constructed to assassinate enemies and sow chaos behind enemy lines."
+	desc = "Зловещий когтистый панцирь, созданный для убийства врагов и сеяния хаоса в тылу врага."
 	icon_state = "floating"
 	icon_living = "floating"
 	maxHealth = 65
@@ -298,7 +298,7 @@
 /mob/living/simple_animal/hostile/construct/builder
 	name = "Artificer"
 	real_name = "Artificer"
-	desc = "A bulbous construct dedicated to building and maintaining the Cult of Nar'Sie's armies."
+	desc = "Луковичная конструкция, предназначенная для создания и поддержания армий Культа Нар'Си."
 	icon_state = "artificer"
 	icon_living = "artificer"
 	maxHealth = 50
@@ -367,7 +367,7 @@
 /mob/living/simple_animal/hostile/construct/harvester
 	name = "Harvester"
 	real_name = "Harvester"
-	desc = "A long, thin construct built to herald Nar'Sie's rise. It'll be all over soon."
+	desc = "Длинная и тонкая конструкция, возвещающая о возвышении Нар'Си. Скоро все закончится."
 	icon_state = "chosen"
 	icon_living = "chosen"
 	maxHealth = 40
@@ -433,7 +433,7 @@
 
 /datum/action/innate/seek_master
 	name = "Seek your Master"
-	desc = "You and your master share a soul-link that informs you of their location"
+	desc = "Вы и ваш хозяин разделяете душевную связь, которая сообщает вам об их местонахождении."
 	background_icon_state = "bg_demon"
 	buttontooltipstyle = "cult"
 	button_icon_state = "cult_mark"
@@ -468,7 +468,7 @@
 
 /datum/action/innate/seek_prey
 	name = "Seek the Harvest"
-	desc = "None can hide from Nar'Sie, activate to track a survivor attempting to flee the red harvest!"
+	desc = "Никто не сможет спрятаться от Нар'Си. Активируйте, чтобы отследить выжившего, пытающегося сбежать с красной жатвы!"
 	icon_icon = 'icons/mob/actions/actions_cult.dmi'
 	background_icon_state = "bg_demon"
 	buttontooltipstyle = "cult"
@@ -479,7 +479,7 @@
 		return
 	var/mob/living/simple_animal/hostile/construct/the_construct = owner
 	if(the_construct.seeking)
-		desc = "None can hide from Nar'Sie, activate to track a survivor attempting to flee the red harvest!"
+		desc = "Никто не сможет спрятаться от Нар'Си. Активируйте, чтобы отследить выжившего, пытающегося сбежать с красной жатвы!"
 		button_icon_state = "cult_mark"
 		the_construct.seeking = FALSE
 		to_chat(the_construct, "<span class='cult italic'>You are now tracking Nar'Sie, return to reap the harvest!</span>")
@@ -492,7 +492,7 @@
 		else
 			to_chat(the_construct, "<span class='cult italic'>Nar'Sie has completed her harvest!</span>")
 			return
-		desc = "Activate to track Nar'Sie!"
+		desc = "Активируйте, чтобы отслеживать Нар'Си!"
 		button_icon_state = "sintouch"
 		the_construct.seeking = TRUE
 

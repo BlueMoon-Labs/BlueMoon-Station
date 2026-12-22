@@ -1,6 +1,6 @@
 /obj/item/implant/slave
 	name = "slave implant"
-	desc = "Turns criminals into security's new pet."
+	desc = "Превращает преступников в новых любимцев службы безопасности."
 	resistance_flags = INDESTRUCTIBLE
 	activated = 0
 
@@ -73,5 +73,5 @@
 
 /obj/item/implantcase/slave
 	name = "implant case - 'Slave'"
-	desc = "A glass case containing a slave implant."
+	desc = "Стеклянный ящик с рабским имплантатом."
 	imp_type = /obj/item/implant/slave

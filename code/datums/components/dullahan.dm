@@ -70,7 +70,7 @@
 	var/mob/living/carbon/human/H = parent
 	if(length(H.name))
 		dullahan_head.name = "[H.name]'s head"
-		dullahan_head.desc = "the decapitated head of [H.name]"
+		dullahan_head.desc = "обезглавленная голова [H.name]"
 		return TRUE
 	addtimer(CALLBACK(src, PROC_REF(update_name), retries + 1), 2 SECONDS)
 
@@ -88,7 +88,7 @@
 
 /obj/item/organ/eyes/dullahan
 	name = "head vision"
-	desc = "An abstraction."
+	desc = "Абстракция."
 	actions_types = list(/datum/action/item_action/organ_action/dullahan)
 	zone = "abstract"
 	tint = INFINITY // used to switch the vision perspective to the head on species_gain().
@@ -96,7 +96,7 @@
 
 /obj/item/dullahan_head
 	name = "coders lament"
-	desc = "you shouldn't be reading this"
+	desc = "тебе не следует это читать"
 	flags_1 = HEAR_1
 	var/mob/living/carbon/human/owner
 	// this is for keeping track of the overlays because you can't read the actual overlays list as it's a special byond var
@@ -158,7 +158,7 @@
 
 /datum/action/item_action/organ_action/dullahan
 	name = "Toggle Perspective"
-	desc = "Switch between seeing normally from your head, or blindly from your body."
+	desc = "Переключайтесь между обычным видением головы или слепым наблюдением тела."
 
 /datum/action/item_action/organ_action/dullahan/Trigger()
 	. = ..()

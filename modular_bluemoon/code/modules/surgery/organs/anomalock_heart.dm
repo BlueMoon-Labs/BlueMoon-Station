@@ -1,6 +1,6 @@
 /obj/item/organ/heart/cybernetic/anomalock
 	name = "voltaic combat cyberheart"
-	desc = "A cutting-edge cyberheart, originally designed for Nanotrasen killsquad usage but later declassified for normal research. Voltaic technology allows the heart to keep the body upright in dire circumstances; when struck by an electromagnetic pulse it goes into overdrive, absorbing the hit and shielding its owner for 30 seconds before needing five minutes to recharge. Requires a refined Flux core as a power source."
+	desc = "Ультрасовременное киберсердце, изначально разработанное для использования отрядами убийц НаноТрейзен, но позже рассекреченное для обычных исследований. Вольтовическая технология позволяет сердцу сохранять тело в вертикальном положении в тяжелых обстоятельствах; при ударе электромагнитным импульсом он переходит в перегрузку, поглощая удар и защищая своего владельца на 30 секунд, прежде чем ему потребуется пять минут для перезарядки. В качестве источника питания требуется усовершенствованный сердечник Flux."
 	icon = 'modular_bluemoon/icons/obj/anomalock_heart.dmi'
 	icon_state = "anomalock_heart"
 
@@ -250,4 +250,4 @@
 	name = "voltaic overdrive"
 	icon = 'modular_bluemoon/icons/mob/anomalock_alert.dmi'
 	icon_state = "anomalock_heart"
-	desc = "Voltaic energy is flooding your muscles, keeping your body upright. You have 30 seconds before it falters!"
+	desc = "Вольтовая энергия наполняет ваши мышцы, удерживая ваше тело в вертикальном положении. У вас есть 30 секунд, прежде чем он сорвется!"

@@ -1,5 +1,5 @@
 /obj/item/wirecutters/red
-	desc = "A pair of wirecutters with extra sharp blades..."
+	desc = "Пара кусачек с очень острыми лезвиями..."
 	icon_state = "cutters_map"
 	force = 9
 	toolspeed = 0.9
@@ -10,7 +10,7 @@
 // Перенос с оффов ТГ (Скайратов) Т2 инструментов для учёных от nopeingeneer и доделано мною.
 /obj/item/wirecutters/power/science
 	name = "hybrid cutters"
-	desc = "Quite similar to the jaws of life, this tool combines the utility of a crowbar and a set of wirecutters without the hydraulic force required to pry open doors."
+	desc = "Этот инструмент, очень похожий на челюсти жизни, сочетает в себе функциональность лома и набора кусачек без гидравлической силы, необходимой для открытия дверей."
 	icon = 'modular_bluemoon/phenyamomota/icon/obj/tools.dmi'
 	icon_state = "jaws_sci_cutter"
 	item_state = "jaws_sci"

@@ -2,7 +2,7 @@
 //Put handheld rocket launchers here if someone ever decides to make something so hilarious ~Paprika
 
 /obj/item/gun/ballistic/revolver/grenadelauncher//this is only used for underbarrel grenade launchers at the moment, but admins can still spawn it if they feel like being assholes
-	desc = "A break-operated grenade launcher."
+	desc = "Гранатомет с тормозным механизмом."
 	name = "grenade launcher"
 	icon_state = "dshotgun-sawn"
 	item_state = "gun"
@@ -21,7 +21,7 @@
 		chamber_round()
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/cyborg
-	desc = "A 6-shot grenade launcher."
+	desc = "Гранатомет на 6 выстрелов."
 	name = "multi grenade launcher"
 	icon = 'icons/mecha/mecha_equipment.dmi'
 	icon_state = "mecha_grenadelnchr"
@@ -55,7 +55,7 @@
 
 /obj/item/gun/ballistic/automatic/gyropistol
 	name = "gyrojet pistol"
-	desc = "A prototype pistol designed to fire self propelled rockets."
+	desc = "Прототип пистолета, предназначенный для стрельбы самоходными ракетами."
 	icon_state = "gyropistol"
 	fire_sound = 'sound/weapons/rocketlaunch.ogg'
 	mag_type = /obj/item/ammo_box/magazine/m75
@@ -70,7 +70,7 @@
 
 /obj/item/gun/ballistic/automatic/speargun
 	name = "kinetic speargun"
-	desc = "A weapon favored by carp hunters. Fires specialized spears using kinetic energy."
+	desc = "Оружие, любимое охотниками на карпа. Стреляет специальными копьями, используя кинетическую энергию."
 	icon_state = "speargun"
 	item_state = "speargun"
 	w_class = WEIGHT_CLASS_BULKY
@@ -101,7 +101,7 @@
 
 /obj/item/gun/ballistic/rocketlauncher
 	name = "\improper PML-9"
-	desc = "A reusable rocket propelled grenade launcher. The words \"NT this way\" and an arrow have been written near the barrel."
+	desc = "Многоразовый реактивный гранатомет. Рядом с стволом написаны слова \"NT вот так \" и стрелка."
 	icon_state = "rocketlauncher"
 	item_state = "rocketlauncher"
 	mag_type = /obj/item/ammo_box/magazine/internal/rocketlauncher

@@ -23,7 +23,7 @@ GLOBAL_LIST_INIT(bsatmos_pipe_recipes, build_atmos_pipe_recipes(list(
 // SKYRAT CHANGE: Made BSRPD into a subtype of RPD, additionally made it work at range.
 /obj/item/pipe_dispenser/bluespace
 	name = "Bluespace Rapid Piping Device (BSRPD)"
-	desc = "A device used to rapidly pipe things at a distance."
+	desc = "Устройство, используемое для быстрой передачи вещей на расстоянии."
 	icon = /*'modular_sand/icons/obj/tools.dmi'*/ 'modular_bluemoon/phenyamomota/icon/obj/tools.dmi'
 	icon_state = "bsrpd"
 	lefthand_file = /*'modular_sand/icons/mob/inhands/equipment/tools_righthand.dmi'*/ 'modular_bluemoon/icons/mob/inhands/equipment/tools_lefthand.dmi'

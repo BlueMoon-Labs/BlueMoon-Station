@@ -98,7 +98,7 @@
 	icon = 'icons/obj/clockwork_objects.dmi';
 	icon_state = "stargazer";
 	name = "stargazer";
-	desc = "A lantern-shaped generator that produces power when near starlight."
+	desc = "Генератор в форме фонаря, вырабатывающий энергию при свете звезд."
 	},
 /turf/open/floor/clockwork/reebe,
 /area/ruin/space/has_grav/powered/clockworkhaven)

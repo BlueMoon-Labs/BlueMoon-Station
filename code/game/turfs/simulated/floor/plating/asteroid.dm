@@ -170,7 +170,7 @@ GLOBAL_LIST_EMPTY(dug_up_basalt)
 /turf/open/floor/plating/asteroid/snow
 	gender = PLURAL
 	name = "snow"
-	desc = "Looks cold."
+	desc = "Выглядит холодно."
 	icon = 'icons/turf/snow.dmi'
 	baseturfs = /turf/open/floor/plating/asteroid/snow
 	icon_state = "snow"
@@ -213,7 +213,7 @@ GLOBAL_LIST_EMPTY(dug_up_basalt)
 
 /turf/open/floor/plating/asteroid/snow/ice
 	name = "icy snow"
-	desc = "Looks colder."
+	desc = "Выглядит холоднее."
 	baseturfs = /turf/open/floor/plating/asteroid/snow/ice
 	initial_gas_mix = "n2=82;plasma=24;TEMP=120"
 	floor_variance = 0

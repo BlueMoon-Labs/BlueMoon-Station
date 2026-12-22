@@ -5371,14 +5371,14 @@
 	req_access_txt = "24"
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch for secure storage.";
+	desc = "Пульт дистанционного управления для безопасного хранения.";
 	id = "Secure Storage";
 	name = "Engineering Secure Storage";
 	pixel_x = -24;
 	req_access_txt = "11"
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch for the engineering security doors.";
+	desc = "Дистанционное управление-выключатель инженерных защитных дверей.";
 	id = "Engineering";
 	name = "Engineering Lockdown";
 	pixel_x = -24;
@@ -7934,7 +7934,7 @@
 /obj/effect/mapping_helpers/network_builder/atmos_pipe/scrubbers/hidden/layer4,
 /obj/effect/mapping_helpers/network_builder/atmos_pipe/supply/hidden/layer2,
 /mob/living/simple_animal/hostile/retaliate/bat{
-	desc = "A fierce companion for any person of power, this spider has been carefully trained by Nanotrasen specialists. Its beady, staring eyes send shivers down your spine.";
+	desc = "Яростный спутник любого человека власти, этот паук был тщательно обучен специалистами НаноТрейзен. Его пристальные глаза-бусинки вызывают дрожь по спине.";
 	emote_hear = list("chitters");
 	faction = list("spiders");
 	harm_intent_damage = 3;
@@ -10817,7 +10817,7 @@
 /area/security/processing)
 "azT" = (
 /obj/machinery/button/door{
-	desc = "A remote control switch for the exit.";
+	desc = "Пульт дистанционного управления для выхода.";
 	id = "laborexit";
 	name = "exit button";
 	normaldoorcontrol = 1;
@@ -13193,7 +13193,7 @@
 /area/science/xenobiology)
 "aGL" = (
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: BIOHAZARD CELL"
 	},
@@ -17436,7 +17436,7 @@
 	pixel_y = 3
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch.";
+	desc = "Переключатель дистанционного управления.";
 	id = "scidoor";
 	name = "Science Cell Control";
 	normaldoorcontrol = 1;
@@ -18346,7 +18346,7 @@
 "aSD" = (
 /obj/structure/table/wood,
 /obj/machinery/microwave{
-	desc = "Cooks and boils stuff, somehow.";
+	desc = "Как-то готовит и варит что-нибудь.";
 	pixel_x = -3;
 	pixel_y = 5
 	},
@@ -18974,7 +18974,7 @@
 	dir = 4
 	},
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'SERVER ROOM'.";
+	desc = "Предупреждающий знак с надписью «СЕРВЕРНАЯ КОМНАТА».";
 	name = "SERVER ROOM";
 	pixel_y = 32
 	},
@@ -19331,7 +19331,7 @@
 /area/science/server)
 "aVh" = (
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'SERVER ROOM'.";
+	desc = "Предупреждающий знак с надписью «СЕРВЕРНАЯ КОМНАТА».";
 	name = "SERVER ROOM";
 	pixel_y = -32
 	},
@@ -22232,7 +22232,7 @@
 "bcW" = (
 /obj/structure/table/reinforced,
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching the RD's goons from the safety of his office.";
+	desc = "Используется для наблюдения за головорезами РД из безопасного кабинета.";
 	dir = 4;
 	name = "Research Monitor";
 	network = list("rd");
@@ -25161,7 +25161,7 @@
 	},
 /obj/structure/table/wood,
 /obj/machinery/microwave{
-	desc = "Cooks and boils stuff, somehow.";
+	desc = "Как-то готовит и варит что-нибудь.";
 	pixel_x = -3;
 	pixel_y = 5
 	},
@@ -28411,7 +28411,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения продуктов в сырье и жидкости.";
 	pixel_y = 5
 	},
 /obj/effect/turf_decal/stripes/yellow/line{
@@ -28623,7 +28623,7 @@
 	},
 /obj/structure/table/wood,
 /obj/machinery/microwave{
-	desc = "Cooks and boils stuff, somehow.";
+	desc = "Как-то готовит и варит что-нибудь.";
 	pixel_x = -3;
 	pixel_y = 5
 	},
@@ -28759,7 +28759,7 @@
 "btu" = (
 /obj/structure/table/reinforced,
 /obj/machinery/microwave{
-	desc = "Cooks and boils stuff, somehow.";
+	desc = "Как-то готовит и варит что-нибудь.";
 	pixel_y = 8
 	},
 /turf/open/floor/plasteel/checker,
@@ -33571,7 +33571,7 @@
 /area/medical/genetics/cloning)
 "bDW" = (
 /obj/machinery/button/door{
-	desc = "A remote control switch for the genetics doors.";
+	desc = "Пульт дистанционного управления генетическими дверями.";
 	id = "GeneticsDoor";
 	name = "Genetics Exit Button";
 	normaldoorcontrol = 1;
@@ -34876,7 +34876,7 @@
 	light_color = "#e8eaff"
 	},
 /obj/structure/noticeboard{
-	desc = "A board for pinning important notices upon. Probably helpful for keeping track of requests.";
+	desc = "Доска для размещения важных объявлений. Вероятно, полезно для отслеживания запросов.";
 	name = "requests board";
 	pixel_x = 32
 	},
@@ -38145,7 +38145,7 @@
 /area/commons/arcade)
 "bNF" = (
 /obj/structure/noticeboard{
-	desc = "A board for pinning important notices upon. Probably helpful for keeping track of requests.";
+	desc = "Доска для размещения важных объявлений. Вероятно, полезно для отслеживания запросов.";
 	name = "requests board";
 	pixel_x = 32
 	},
@@ -43504,7 +43504,7 @@
 /area/service/kitchen/coldroom)
 "bZv" = (
 /obj/structure/closet/crate/freezer{
-	desc = "A small crate with a cooling system, keeps fresh produce chilled.";
+	desc = "Небольшой ящик с системой охлаждения сохраняет свежие продукты охлажденными.";
 	name = "Food Chiller"
 	},
 /obj/item/storage/box/ingredients/american,
@@ -44328,7 +44328,7 @@
 	},
 /obj/structure/disposalpipe/segment,
 /obj/structure/reagent_dispensers/keg{
-	desc = "A keg of laughter.";
+	desc = "Бочонок смеха.";
 	reagent_id = "laughter"
 	},
 /turf/open/floor/plasteel/cafeteria,
@@ -44508,7 +44508,7 @@
 /obj/structure/table,
 /obj/item/reagent_containers/rag/towel,
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения продуктов в сырье и жидкости.";
 	pixel_x = -5;
 	pixel_y = 5
 	},
@@ -48815,23 +48815,23 @@
 "clQ" = (
 /obj/effect/turf_decal/bot/yellow,
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/tank/internals/emergency_oxygen/double{
@@ -53107,7 +53107,7 @@
 /area/maintenance/department/medical)
 "cxJ" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/mapping_helpers/network_builder/atmos_pipe/scrubbers/hidden/layer4,
@@ -53134,7 +53134,7 @@
 /area/maintenance/department/medical)
 "cxM" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/chair/comfy/black,
@@ -53342,7 +53342,7 @@
 /area/maintenance/department/medical)
 "cyB" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/mapping_helpers/network_builder/atmos_pipe/scrubbers/hidden/layer4,
@@ -53428,7 +53428,7 @@
 "cyP" = (
 /obj/structure/table/reinforced,
 /obj/machinery/microwave{
-	desc = "Cooks and boils stuff, somehow.";
+	desc = "Как-то готовит и варит что-нибудь.";
 	pixel_y = 8
 	},
 /obj/machinery/power/apc/auto_name{
@@ -56608,46 +56608,46 @@
 /area/command/corporate_showroom)
 "hGn" = (
 /obj/structure/closet/crate/freezer{
-	desc = "A small crate with a cooling system, keeps fresh produce chilled.";
+	desc = "Небольшой ящик с системой охлаждения сохраняет свежие продукты охлажденными.";
 	name = "Food Chiller"
 	},
 /obj/item/reagent_containers/food/condiment/flour{
-	desc = "A large sack of flour for restaurants, not the home-baker!";
+	desc = "Большой мешок муки для ресторана, а не для домашнего пекаря!";
 	list_reagents = list(/datum/reagent/consumable/flour=90);
 	name = "Large Flour Sack"
 	},
 /obj/item/reagent_containers/food/condiment/flour{
-	desc = "A large sack of flour for restaurants, not the home-baker!";
+	desc = "Большой мешок муки для ресторана, а не для домашнего пекаря!";
 	list_reagents = list(/datum/reagent/consumable/flour=90);
 	name = "Large Flour Sack"
 	},
 /obj/item/reagent_containers/food/condiment/flour{
-	desc = "A large sack of flour for restaurants, not the home-baker!";
+	desc = "Большой мешок муки для ресторана, а не для домашнего пекаря!";
 	list_reagents = list(/datum/reagent/consumable/flour=90);
 	name = "Large Flour Sack"
 	},
 /obj/item/reagent_containers/food/condiment/flour{
-	desc = "A large sack of flour for restaurants, not the home-baker!";
+	desc = "Большой мешок муки для ресторана, а не для домашнего пекаря!";
 	list_reagents = list(/datum/reagent/consumable/flour=90);
 	name = "Large Flour Sack"
 	},
 /obj/item/reagent_containers/food/condiment/rice{
-	desc = "A huge sack of rice. Probably for restaurants that actually go through such a huge volume of it easily, not for the home cook.";
+	desc = "Огромный мешок риса. Вероятно, для ресторанов, которые на самом деле легко справляются с таким огромным объемом, а не для домашнего повара.";
 	list_reagents = list(/datum/reagent/consumable/rice=90);
 	name = "Large Rice Sack"
 	},
 /obj/item/reagent_containers/food/condiment/rice{
-	desc = "A huge sack of rice. Probably for restaurants that actually go through such a huge volume of it easily, not for the home cook.";
+	desc = "Огромный мешок риса. Вероятно, для ресторанов, которые на самом деле легко справляются с таким огромным объемом, а не для домашнего повара.";
 	list_reagents = list(/datum/reagent/consumable/rice=90);
 	name = "Large Rice Sack"
 	},
 /obj/item/reagent_containers/food/condiment/rice{
-	desc = "A huge sack of rice. Probably for restaurants that actually go through such a huge volume of it easily, not for the home cook.";
+	desc = "Огромный мешок риса. Вероятно, для ресторанов, которые на самом деле легко справляются с таким огромным объемом, а не для домашнего повара.";
 	list_reagents = list(/datum/reagent/consumable/rice=90);
 	name = "Large Rice Sack"
 	},
 /obj/item/reagent_containers/food/condiment/rice{
-	desc = "A huge sack of rice. Probably for restaurants that actually go through such a huge volume of it easily, not for the home cook.";
+	desc = "Огромный мешок риса. Вероятно, для ресторанов, которые на самом деле легко справляются с таким огромным объемом, а не для домашнего повара.";
 	list_reagents = list(/datum/reagent/consumable/rice=90);
 	name = "Large Rice Sack"
 	},
@@ -57350,7 +57350,7 @@
 "iOS" = (
 /obj/structure/table,
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения продуктов в сырье и жидкости.";
 	pixel_x = -5;
 	pixel_y = 5
 	},
@@ -59631,7 +59631,7 @@
 /obj/item/clothing/under/syndicate/baseball,
 /obj/item/clothing/head/beret/sec{
 	armor = list("melee"=0,"bullet"=0,"laser"=0,"energy"=0,"bomb"=0,"bio"=0,"rad"=0);
-	desc = "A replica beret resembling that of a special operations officer under Nanotrasen.";
+	desc = "Точная копия берета, напоминающая берет офицера спецназа НаноТрейзена.";
 	name = "replica officer's beret"
 	},
 /turf/open/floor/wood,
@@ -59853,7 +59853,7 @@
 /area/science/xenobiology)
 "ooy" = (
 /obj/machinery/vending/dinnerware{
-	desc = "A vending machine stocked full of condiments to put on food.";
+	desc = "Торговый автомат, полный приправ для еды.";
 	name = "\improper Condiments Dispenser";
 	products = list(/obj/item/storage/bag/tray=10,/obj/item/kitchen/fork=6,/obj/item/kitchen/knife=6,/obj/item/reagent_containers/food/drinks/drinkingglass=20,/obj/item/clothing/suit/apron/chef=2,/obj/item/storage/box/cups=10,/obj/item/reagent_containers/food/condiment/pack/ketchup=20,/obj/item/reagent_containers/food/condiment/pack/mustard=20,/obj/item/reagent_containers/food/condiment/pack/hotsauce=20,/obj/item/reagent_containers/food/condiment/pack/astrotame=20,/obj/item/reagent_containers/food/condiment/saltshaker=20,/obj/item/reagent_containers/food/condiment/peppermill=20,/obj/item/reagent_containers/glass/bowl=30)
 	},
@@ -62172,7 +62172,7 @@
 /area/cargo/warehouse)
 "sEK" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/wood,
@@ -63187,7 +63187,7 @@
 /area/edina)
 "uBB" = (
 /obj/structure/closet/crate/freezer{
-	desc = "A small crate with a cooling system, keeps fresh produce chilled.";
+	desc = "Небольшой ящик с системой охлаждения сохраняет свежие продукты охлажденными.";
 	name = "Food Chiller"
 	},
 /obj/item/storage/box/ingredients/american,
@@ -64603,7 +64603,7 @@
 /area/edina/street/intersection/princessservitor)
 "xqx" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/mapping_helpers/network_builder/atmos_pipe/scrubbers/hidden/layer4,
@@ -64863,7 +64863,7 @@
 	},
 /obj/item/clothing/head/centhat{
 	armor = list("melee"=0,"bullet"=0,"laser"=0,"energy"=0,"bomb"=0,"bio"=0,"rad"=0);
-	desc = "A replica hat of a Central Commander's attire. It has a small tag on it saying, 'It's good to be emperor.'";
+	desc = "Копия шляпы мундира командующего. На нем есть небольшая бирка с надписью: «Хорошо быть императором».";
 	name = "Replica CentCom hat"
 	},
 /turf/open/floor/wood,
@@ -64895,7 +64895,7 @@
 "xQh" = (
 /obj/structure/table,
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения продуктов в сырье и жидкости.";
 	pixel_x = -5;
 	pixel_y = 5
 	},

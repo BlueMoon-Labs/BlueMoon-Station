@@ -584,7 +584,7 @@
 /area/hilbertshotel)
 "Rz" = (
 /obj/machinery/shower{
-	desc = "Despite their age, they seem clean and capable of providing hot water just as well as their modern counterparts. Hopefully Nanotrasen cleaned the water pipes this well...";
+	desc = "Несмотря на свой возраст, они кажутся чистыми и способны обеспечить горячую воду так же хорошо, как и их современные аналоги. Надеюсь, НаноТрейзен так хорошо очистил водопроводные трубы...";
 	dir = 4
 	},
 /turf/open/pool/water,

@@ -630,7 +630,7 @@
 /obj/machinery/door/firedoor,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden,
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: PRESSURIZED DOORS";
 	pixel_x = -32
@@ -711,7 +711,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: PRESSURIZED DOORS";
 	pixel_x = 32
@@ -2088,7 +2088,7 @@
 	id = "cargounload"
 	},
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: BLAST DOORS";
 	pixel_y = 32
@@ -3143,7 +3143,7 @@
 /obj/item/stack/spacecash/c500,
 /obj/item/stack/spacecash/c500,
 /obj/item/book{
-	desc = "An undeniably handy book.";
+	desc = "Бесспорно полезная книга.";
 	icon_state = "bookknock";
 	name = "A Simpleton's Guide to Safe-cracking with Stethoscopes"
 	},
@@ -4166,7 +4166,7 @@
 /area/cargo/storage)
 "aig" = (
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления в холле медотсека.";
 	id = "secexterior";
 	name = "Security Exterior Doors Control";
 	normaldoorcontrol = 1;
@@ -4174,7 +4174,7 @@
 	pixel_y = 24
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления в холле медотсека.";
 	id = "secinterior";
 	name = "Security Interior Doors Control";
 	normaldoorcontrol = 1;
@@ -4893,7 +4893,7 @@
 /area/hallway/primary/fore)
 "ajA" = (
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: PRESSURIZED DOORS";
 	pixel_y = 32
@@ -8088,7 +8088,7 @@
 	},
 /obj/effect/turf_decal/tile/red,
 /mob/living/simple_animal/bot/secbot/beepsky{
-	desc = "It's Officer Beepsky! Powered by a potato and a shot of whiskey.";
+	desc = "Это офицер Бипски! На основе картофеля и стопки виски.";
 	name = "Officer Beepsky"
 	},
 /turf/open/floor/plasteel,
@@ -8922,7 +8922,7 @@
 "arf" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: PRESSURIZED DOORS";
 	pixel_x = 32
@@ -9204,7 +9204,7 @@
 /area/security/brig)
 "arN" = (
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления в холле медотсека.";
 	id = "secexterior";
 	name = "Security Exterior Doors Control";
 	normaldoorcontrol = 1;
@@ -9212,7 +9212,7 @@
 	pixel_y = 24
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления в холле медотсека.";
 	id = "secinterior";
 	name = "Security Interior Doors Control";
 	normaldoorcontrol = 1;
@@ -10307,23 +10307,23 @@
 /area/commons/storage/primary)
 "atT" = (
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/mask/breath{
@@ -10526,7 +10526,7 @@
 /area/service/bar/atrium)
 "auk" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
 	name = "sink";
 	pixel_y = 28
 	},
@@ -11923,7 +11923,7 @@
 "axb" = (
 /obj/structure/table/wood,
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения продуктов в сырье и жидкости.";
 	pixel_y = 5
 	},
 /obj/machinery/firealarm{
@@ -12287,7 +12287,7 @@
 "axJ" = (
 /obj/structure/closet/secure_closet/personal/cabinet,
 /obj/item/clothing/suit/jacket{
-	desc = "All the class of a trenchcoat without the security fibers.";
+	desc = "Полный класс плаща без защитных волокон.";
 	icon_state = "detective";
 	name = "trenchcoat"
 	},
@@ -13709,7 +13709,7 @@
 	},
 /obj/structure/bedsheetbin/color,
 /obj/structure/sign/warning/fire{
-	desc = "A sign that states the labeled room's number.";
+	desc = "Табличка с номером указанной комнаты.";
 	dir = 1;
 	icon_state = "roomnum";
 	name = "Room Number 2";
@@ -14338,7 +14338,7 @@
 	dir = 4
 	},
 /obj/structure/sign/warning/fire{
-	desc = "A sign that states the labeled room's number.";
+	desc = "Табличка с номером указанной комнаты.";
 	dir = 8;
 	icon_state = "roomnum";
 	name = "Room Number 4";
@@ -14958,7 +14958,7 @@
 /area/service/kitchen)
 "aCX" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
 	name = "sink";
 	pixel_y = 28
 	},
@@ -14994,7 +14994,7 @@
 "aDa" = (
 /obj/structure/table/reinforced,
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения продуктов в сырье и жидкости.";
 	pixel_y = 5
 	},
 /obj/structure/sign/warning/nosmoking{
@@ -15882,7 +15882,7 @@
 "aEO" = (
 /obj/structure/closet/secure_closet/personal/cabinet,
 /obj/item/clothing/suit/jacket{
-	desc = "All the class of a trenchcoat without the security fibers.";
+	desc = "Полный класс плаща без защитных волокон.";
 	icon_state = "detective";
 	name = "trenchcoat"
 	},
@@ -15909,7 +15909,7 @@
 "aEQ" = (
 /obj/structure/closet/secure_closet/personal/cabinet,
 /obj/item/clothing/suit/jacket{
-	desc = "All the class of a trenchcoat without the security fibers.";
+	desc = "Полный класс плаща без защитных волокон.";
 	icon_state = "greydet";
 	name = "trenchcoat"
 	},
@@ -16643,7 +16643,7 @@
 "aGc" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: EXTERNAL AIRLOCK"
 	},
@@ -16877,7 +16877,7 @@
 /area/maintenance/port/central)
 "aGA" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -17158,7 +17158,7 @@
 "aGW" = (
 /obj/structure/table/reinforced,
 /obj/machinery/microwave{
-	desc = "Cooks and boils stuff, somehow.";
+	desc = "Как-то готовит и варит что-нибудь.";
 	pixel_x = -3;
 	pixel_y = 5
 	},
@@ -18275,7 +18275,7 @@
 /area/service/kitchen)
 "aIU" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
 	name = "sink";
 	pixel_y = 28
 	},
@@ -19514,7 +19514,7 @@
 /area/service/hydroponics)
 "aKY" = (
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения продуктов в сырье и жидкости.";
 	pixel_y = 5
 	},
 /obj/item/reagent_containers/glass/bottle/nutrient/ez{
@@ -20517,7 +20517,7 @@
 "aNd" = (
 /obj/effect/turf_decal/delivery,
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching the Engine.";
+	desc = "Используется для просмотра двигателя.";
 	dir = 1;
 	name = "Engine Monitor";
 	network = list("engine");
@@ -20649,7 +20649,7 @@
 	pixel_y = -38
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления в холле медотсека.";
 	id = "cloningfoyer";
 	name = "Cloning Doors Control";
 	normaldoorcontrol = 1;
@@ -22437,7 +22437,7 @@
 /area/command/heads_quarters/rd)
 "aQF" = (
 /obj/structure/sign/warning/fire{
-	desc = "A sign that states the labeled room's number.";
+	desc = "Табличка с номером указанной комнаты.";
 	icon_state = "roomnum";
 	name = "Room Number 1";
 	pixel_x = -1;
@@ -22624,7 +22624,7 @@
 	icon_state = "4-8"
 	},
 /obj/structure/sign/warning/fire{
-	desc = "A sign that states the labeled room's number.";
+	desc = "Табличка с номером указанной комнаты.";
 	dir = 4;
 	icon_state = "roomnum";
 	name = "Room Number 3";
@@ -25538,11 +25538,11 @@
 "aXi" = (
 /obj/structure/bonfire,
 /obj/item/reagent_containers/food/drinks/bottle/orangejuice{
-	desc = "For the weary spacemen on their quest to rekindle the first plasma fire.";
+	desc = "Для утомленных космонавтов, пытающихся разжечь первый плазменный огонь.";
 	name = "Carton of Estus"
 	},
 /obj/item/nullrod/claymore/glowing{
-	desc = "Don't tell anyone you put any points into dex, though.";
+	desc = "Однако никому не говорите, что вы вкладываете очки в ловкость.";
 	force = 10;
 	name = "moonlight greatsword"
 	},
@@ -25652,7 +25652,7 @@
 	icon_state = "plant-21"
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления в холле медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Doors Control";
 	normaldoorcontrol = 1;
@@ -26647,7 +26647,7 @@
 	dir = 1
 	},
 /obj/structure/bookcase/random/adult{
-	desc = "Oh whoa, what's this?";
+	desc = "Ой, эй, что это?";
 	name = "Forbidden Knowledge"
 	},
 /turf/open/floor/wood,
@@ -29217,7 +29217,7 @@
 	dir = 8
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления в холле медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Doors Control";
 	normaldoorcontrol = 1;
@@ -30301,7 +30301,7 @@
 /area/hallway/primary/aft)
 "bfM" = (
 /obj/machinery/shower{
-	desc = "From what you understand it was put in rather recently, but the design looks right out of the 2510's. Weird.";
+	desc = "Насколько вы понимаете, его поставили сравнительно недавно, но дизайн напоминает 2510-е. Странный.";
 	dir = 1;
 	name = "Emergency Shower"
 	},
@@ -32220,7 +32220,7 @@
 /obj/item/paper_bin,
 /obj/item/pen,
 /obj/structure/noticeboard{
-	desc = "A board for remembering the fallen of the station.";
+	desc = "Доска в память о павших на станции.";
 	dir = 1;
 	name = "memorial board";
 	pixel_y = -32
@@ -32316,7 +32316,7 @@
 "bjX" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: EXTERNAL AIRLOCK"
 	},
@@ -35826,7 +35826,7 @@
 	pixel_x = -26
 	},
 /obj/structure/sign/directions/engineering{
-	desc = "A handy sign praising the engineering department.";
+	desc = "Удобная табличка, восхваляющая инженерный отдел.";
 	icon_state = "safety";
 	name = "engineering plaque";
 	pixel_y = -32
@@ -39423,11 +39423,11 @@
 "sIR" = (
 /obj/structure/table,
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/mask/breath,
@@ -39557,7 +39557,7 @@
 /area/service/bar/atrium)
 "sJq" = (
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: EXTERNAL AIRLOCK"
 	},

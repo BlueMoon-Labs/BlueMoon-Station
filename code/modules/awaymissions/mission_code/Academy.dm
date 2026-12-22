@@ -77,14 +77,14 @@
 
 /obj/item/clothing/glasses/meson/truesight
 	name = "The Lens of Truesight"
-	desc = "I can see forever!"
+	desc = "Я вижу вечность!"
 	icon_state = "monocle"
 	item_state = "headset"
 
 
 /obj/structure/academy_wizard_spawner
 	name = "Academy Defensive System"
-	desc = "Made by Abjuration, Inc."
+	desc = "Сделано компанией Abjuration, Inc."
 	icon = 'icons/obj/cult.dmi'
 	icon_state = "forge"
 	anchored = TRUE
@@ -164,7 +164,7 @@
 
 /obj/item/dice/d20/fate
 	name = "Die of Fate"
-	desc = "A die with twenty sides. You can feel unearthly energies radiating from it. Using this might be VERY risky."
+	desc = "Игральная кость с двадцатью гранями. Вы можете почувствовать исходящие от него неземные энергии. Использование этого может быть ОЧЕНЬ рискованным."
 	icon_state = "d20"
 	sides = 20
 	can_be_rigged = FALSE
@@ -341,7 +341,7 @@
 
 /obj/effect/proc_holder/spell/targeted/summonmob
 	name = "Summon Servant"
-	desc = "This spell can be used to call your servant, whenever you need it."
+	desc = "Это заклинание можно использовать для вызова вашего слуги, когда вам это понадобится."
 	charge_max = 100
 	clothes_req = NONE
 	invocation = "JE VES"
@@ -366,7 +366,7 @@
 
 /obj/structure/ladder/unbreakable/rune
 	name = "\improper Teleportation Rune"
-	desc = "Could lead anywhere."
+	desc = "Мог вести куда угодно."
 	icon = 'icons/obj/rune.dmi'
 	icon_state = "1"
 	color = rgb(0,0,255)

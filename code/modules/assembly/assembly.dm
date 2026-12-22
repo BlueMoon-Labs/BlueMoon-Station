@@ -7,7 +7,7 @@
 
 /obj/item/assembly
 	name = "assembly"
-	desc = "A small electronic device that should never exist."
+	desc = "Небольшое электронное устройство, которое никогда не должно существовать."
 	icon = 'icons/obj/assemblies/new_assemblies.dmi'
 	icon_state = ""
 	flags_1 = CONDUCT_1

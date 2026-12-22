@@ -1,6 +1,6 @@
 /obj/item/storage/belt
 	name = "belt"
-	desc = "Can hold various things."
+	desc = "Может хранить разные вещи."
 	icon = 'icons/obj/clothing/belts.dmi'
 	icon_state = "utilitybelt"
 	item_state = "utility"
@@ -40,7 +40,7 @@
 
 /obj/item/storage/belt/utility
 	name = "toolbelt" //Carn: utility belt is nicer, but it bamboozles the text parsing.
-	desc = "Holds tools."
+	desc = "Держит инструменты."
 	icon_state = "utilitybelt"
 	item_state = "utility"
 	content_overlays = TRUE
@@ -90,7 +90,7 @@
 
 /obj/item/storage/belt/utility/chief
 	name = "\improper Chief Engineer's toolbelt" //"the Chief Engineer's toolbelt", because "Chief Engineer's toolbelt" is not a proper noun
-	desc = "Holds tools, looks snazzy."
+	desc = "Держит инструменты, выглядит шикарно."
 	icon_state = "utilitybelt_ce"
 	item_state = "utility_ce"
 
@@ -165,7 +165,7 @@
 
 /obj/item/storage/belt/medical
 	name = "medical belt"
-	desc = "Can hold various medical equipment."
+	desc = "Может хранить различное медицинское оборудование."
 	icon_state = "medicalbelt"
 	item_state = "medical"
 	content_overlays = TRUE
@@ -234,7 +234,7 @@
 
 /obj/item/storage/belt/medical/surgery_belt_adv
 	name = "surgical supply belt"
-	desc = "A specialized belt designed for holding surgical equipment. It seems to have specific pockets for each and every surgical tool you can think of."
+	desc = "Специализированный ремень, предназначенный для хранения хирургического оборудования. Кажется, в нем есть специальные карманы для каждого хирургического инструмента, который только можно придумать."
 	content_overlays = FALSE
 	var/advanced_drapes = FALSE
 
@@ -254,7 +254,7 @@
 
 /obj/item/storage/belt/security
 	name = "security belt"
-	desc = "Can hold security gear like handcuffs and flashes."
+	desc = "Может держать защитное снаряжение, такое как наручники и вспышки."
 	icon_state = "securitybelt"
 	item_state = "security"//Could likely use a better one.
 	content_overlays = TRUE
@@ -313,7 +313,7 @@
 
 /obj/item/storage/belt/mining
 	name = "explorer's webbing"
-	desc = "A versatile chest rig, cherished by miners and hunters alike."
+	desc = "Универсальное нагрудное снаряжение, полюбившееся как шахтерам, так и охотникам."
 	icon_state = "explorer1"
 	item_state = "explorer1"
 	w_class = WEIGHT_CLASS_BULKY
@@ -374,7 +374,7 @@
 
 /obj/item/storage/belt/mining/primitive
 	name = "hunter's belt"
-	desc = "A versatile belt, woven from sinew."
+	desc = "Универсальный ремень, сплетенный из сухожилий."
 	icon_state = "ebelt"
 	item_state = "ebelt"
 
@@ -385,7 +385,7 @@
 
 /obj/item/storage/belt/soulstone
 	name = "soul stone belt"
-	desc = "Designed for ease of access to the shards during a fight, as to not let a single enemy spirit slip away."
+	desc = "Создан для удобства доступа к осколкам во время боя, чтобы не дать ускользнуть ни одному вражескому духу."
 	icon_state = "soulstonebelt"
 	item_state = "soulstonebelt"
 
@@ -407,7 +407,7 @@
 
 /obj/item/storage/belt/champion
 	name = "championship belt"
-	desc = "Proves to the world that you are the strongest!"
+	desc = "Докажите всему миру, что вы сильнейший!"
 	icon_state = "championbelt"
 	item_state = "champion"
 	custom_materials = list(/datum/material/gold=400)
@@ -422,7 +422,7 @@
 
 /obj/item/storage/belt/military
 	name = "chest rig"
-	desc = "A set of tactical webbing worn by Syndicate boarding parties."
+	desc = "Комплект тактических лямок, которые носят абордажные отряды Синдиката."
 	icon_state = "militarywebbing"
 	item_state = "militarywebbing"
 	rad_flags = RAD_PROTECT_CONTENTS | RAD_NO_CONTAMINATE
@@ -434,7 +434,7 @@
 
 /obj/item/storage/belt/military/green
 	name = "military belt"
-	desc = "A tactical belt with a woodland pattern, designed for infantry operations in dense vegetation."
+	desc = "Тактический пояс с лесным рисунком, предназначенный для действий пехоты в густой растительности."
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/belt.dmi'
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/equipment/belt_lefthand.dmi'
 	righthand_file = 'modular_bluemoon/icons/mob/inhands/equipment/belt_righthand.dmi'
@@ -447,7 +447,7 @@
 /obj/item/storage/belt/military/snack/Initialize(mapload)
 	. = ..()
 	var/sponsor = pick("DonkCo", "Waffle Co.", "Roffle Co.", "Gorlax Marauders", "Tiger Cooperative")
-	desc = "A set of snack-tical webbing worn by athletes of the [sponsor] VR sports division."
+	desc = "Комплект закусочных лямок, которые носят спортсмены спортивного подразделения [sponsor] VR."
 
 /obj/item/storage/belt/military/snack/ComponentInitialize()
 	. = ..()
@@ -492,7 +492,7 @@
 
 /obj/item/storage/belt/military/abductor
 	name = "agent belt"
-	desc = "A belt used by abductor agents."
+	desc = "Ремень, используемый агентами похитителей."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "belt"
 	item_state = "security"
@@ -508,13 +508,13 @@
 
 /obj/item/storage/belt/military/army
 	name = "army belt"
-	desc = "A belt used by military forces."
+	desc = "Ремень, используемый военными."
 	icon_state = "grenadebeltold"
 	item_state = "security"
 
 /obj/item/storage/belt/military/assault
 	name = "assault belt"
-	desc = "A tactical assault belt."
+	desc = "Тактический штурмовой пояс."
 	icon_state = "assaultbelt"
 	item_state = "security"
 
@@ -525,7 +525,7 @@
 
 /obj/item/storage/belt/durathread
 	name = "durathread toolbelt"
-	desc = "A toolbelt made out of durathread, it seems robust enough to hold bigger tools like RCDs or RPDs, with enough pouches to hold more gear than a normal belt."
+	desc = "Ремень для инструментов, изготовленный из дюрантеда, кажется достаточно прочным, чтобы вместить более крупные инструменты, такие как УЗО или РПД, с достаточным количеством карманов, чтобы вместить больше снаряжения, чем обычный ремень."
 	icon_state = "webbing-durathread"
 	item_state = "webbing-durathread"
 	resistance_flags = FIRE_PROOF
@@ -570,7 +570,7 @@
 
 /obj/item/storage/belt/grenade
 	name = "grenadier belt"
-	desc = "A belt for holding grenades."
+	desc = "Ремень для хранения гранат."
 	icon_state = "grenadebeltnew"
 	item_state = "security"
 	rad_flags = RAD_PROTECT_CONTENTS | RAD_NO_CONTAMINATE
@@ -623,7 +623,7 @@
 
 /obj/item/storage/belt/wands
 	name = "wand belt"
-	desc = "A belt designed to hold various rods of power. A veritable fanny pack of exotic magic."
+	desc = "Пояс, предназначенный для хранения различных силовых жезлов. Настоящая поясная сумка, наполненная экзотическим волшебством."
 	icon_state = "soulstonebelt"
 	item_state = "soulstonebelt"
 	rad_flags = RAD_PROTECT_CONTENTS | RAD_NO_CONTAMINATE
@@ -650,7 +650,7 @@
 
 /obj/item/storage/belt/janitor
 	name = "janibelt"
-	desc = "A belt used to hold most janitorial supplies."
+	desc = "Ремень, используемый для хранения большинства предметов домашнего обихода."
 	icon_state = "janibelt"
 	item_state = "janibelt"
 
@@ -699,7 +699,7 @@
 
 /obj/item/storage/belt/bandolier
 	name = "bandolier"
-	desc = "A bandolier for holding ammunition."
+	desc = "Патронташ для хранения боеприпасов."
 	icon_state = "bandolier"
 	item_state = "bandolier"
 
@@ -715,7 +715,7 @@
 
 /obj/item/storage/belt/bandolier/durathread
 	name = "durathread bandolier"
-	desc = "An double stacked bandolier made out of durathread."
+	desc = "Двойной патронташ из дюратрида."
 	icon_state = "bandolier-durathread"
 	item_state = "bandolier-durathread"
 	resistance_flags = FIRE_PROOF
@@ -732,7 +732,7 @@
 
 /obj/item/storage/belt/quiver
 	name = "leather quiver"
-	desc = "A quiver made from the hide of some animal. Used to hold arrows."
+	desc = "Колчан, сделанный из шкуры какого-нибудь животного. Используется для хранения стрел."
 	icon_state = "quiver"
 	item_state = "quiver"
 
@@ -747,7 +747,7 @@
 
 /obj/item/storage/belt/medolier
 	name = "medolier"
-	desc = "A medical bandolier for holding smartdarts."
+	desc = "Медицинский патронташ для стрельбы из смарт-дротиков."
 	icon_state = "medolier"
 	item_state = "medolier"
 
@@ -788,14 +788,14 @@
 
 /obj/item/storage/belt/holster
 	name = "shoulder holster"
-	desc = "A holster to carry a handgun and ammo. WARNING: Badasses only."
+	desc = "Кобура для ношения пистолета и патронов. ВНИМАНИЕ: только задиры."
 	icon_state = "holster"
 	item_state = "holster"
 	alternate_worn_layer = UNDER_SUIT_LAYER
 
 /obj/item/storage/belt/holster/nukie
 	name = "operative holster"
-	desc = "A deep shoulder holster capable of holding almost any form of firearm and its ammo."
+	desc = "Глубокая наплечная кобура, способная вместить практически любое огнестрельное оружие и патроны к нему."
 	icon_state = "syndicate_holster"
 	item_state = "syndicate_holster"
 	w_class = WEIGHT_CLASS_BULKY
@@ -837,7 +837,7 @@
 
 /obj/item/storage/belt/holster/energy
 	name = "energy shoulder holsters"
-	desc = "A rather plain pair of shoulder holsters with a bit of insulated padding inside. Designed to hold energy weaponry."
+	desc = "Довольно простая пара наплечных кобур с небольшой утепленной подкладкой внутри. Предназначен для хранения энергетического оружия."
 	icon_state = "holster"
 	item_state = "holster"
 
@@ -852,7 +852,7 @@
 
 /obj/item/storage/belt/holster/energy/thermal
 	name = "thermal shoulder holsters"
-	desc = "A rather plain pair of shoulder holsters with a bit of insulated padding inside. Meant to hold a twinned pair of thermal pistols, but can fit several kinds of energy handguns as well."
+	desc = "Довольно простая пара наплечных кобур с небольшой утепленной подкладкой внутри. Предназначен для размещения сдвоенной пары термопистолетов, но также подходит для нескольких видов энергетических пистолетов."
 	icon_state = "syndicate_holster"
 	w_class = WEIGHT_CLASS_BULKY
 
@@ -873,7 +873,7 @@
 
 /obj/item/storage/belt/fannypack
 	name = "fannypack"
-	desc = "A dorky fannypack for keeping small items in."
+	desc = "Необычная поясная сумка для хранения мелких вещей."
 	icon_state = "fannypack_leather"
 	item_state = "fannypack_leather"
 	dying_key = DYE_REGISTRY_FANNYPACK
@@ -937,7 +937,7 @@
 
 /obj/item/storage/belt/sabre
 	name = "sabre sheath"
-	desc = "An ornate sheath designed to hold an officer's blade."
+	desc = "Изысканные ножны, предназначенные для хранения офицерского клинка."
 	icon_state = "sheath"
 	item_state = "sheath"
 	w_class = WEIGHT_CLASS_BULKY
@@ -966,7 +966,7 @@
 
 /obj/item/storage/belt/sabre/rapier
 	name = "rapier sheath"
-	desc = "A sinister, thin sheath, suitable for a rapier."
+	desc = "Зловещие тонкие ножны, подходящие для рапиры."
 	icon_state = "rsheath"
 	item_state = "rsheath"
 	force = 5
@@ -991,7 +991,7 @@
 
 /obj/item/storage/belt/sabre/secbelt
 	name = "security sheath"
-	desc = "A statement on modern practical fashion; this limber black sheath is fitted to a lightened security belt, allowing one to look fashionable with their sword-shaped stun-baton, while of course carrying less things."
+	desc = "Заявление о современной практичной моде; эти гибкие черные ножны крепятся к облегченному ремню безопасности, что позволяет выглядеть модно с электрошокером в форме меча, при этом, конечно, неся меньше вещей."
 	icon_state = "secsheath"
 	item_state = "secsheath"
 	w_class = WEIGHT_CLASS_BULKY
@@ -1025,7 +1025,7 @@
 
 /obj/item/storage/belt/sabre/twin
 	name = "twin sheath"
-	desc = "Two sheaths. One is capable of holding a katana (or bokken) and the other a wakizashi. You could put two wakizashis in if you really wanted to. Now you can really roleplay as a samurai."
+	desc = "Две оболочки. Один способен держать катану (или боккен), а другой - вакидзаси. Если бы вы действительно этого хотели, вы могли бы поставить двух вакидзаси. Теперь вы действительно можете играть роль самурая."
 	icon_state = "2sheath"
 	item_state = "katana" //this'll do.
 	w_class = WEIGHT_CLASS_BULKY
@@ -1077,7 +1077,7 @@
 
 /obj/item/storage/belt/plant
 	name = "botanical belt"
-	desc = "A belt used to hold most hydroponics supplies. Suprisingly, not green."
+	desc = "Ремень, используемый для хранения большинства принадлежностей для гидропоники. На удивление, не зеленый."
 	icon_state = "plantbelt"
 	item_state = "plantbelt"
 	content_overlays = TRUE

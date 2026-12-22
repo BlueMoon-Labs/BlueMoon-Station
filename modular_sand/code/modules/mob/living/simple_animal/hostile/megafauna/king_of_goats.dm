@@ -21,7 +21,7 @@ Difficulty: Insanely Hard
 //the king and his court
 /mob/living/simple_animal/hostile/megafauna/king
 	name = "king of the goats"
-	desc = "The oldest and wisest of the goats. King of his race, peerless in dignity and power. His golden fleece radiates nobility."
+	desc = "Самый старый и мудрый из коз. Король своей расы, несравненный в достоинстве и силе. Его золотое руно излучает благородство."
 	icon = 'modular_sand/icons/mob/king_of_goats.dmi'
 	icon_state = "king_goat"
 	icon_living = "king_goat"
@@ -83,7 +83,7 @@ Difficulty: Insanely Hard
 
 /mob/living/simple_animal/hostile/megafauna/king/phase2
 	name = "emperor of the goats"
-	desc = "The King of Kings, God amongst men, and your superior in every way."
+	desc = "Царь царей, Бог среди людей и превосходящий тебя во всех отношениях."
 	icon_state = "king_goat2"
 	icon_living = "king_goat2"
 	butcher_results = list(/obj/item/reagent_containers/food/snacks/meat/slab = 4, /obj/item/clothing/head/goatpelt/king = 1)
@@ -110,7 +110,7 @@ Difficulty: Insanely Hard
 
 /mob/living/simple_animal/hostile/retaliate/goat/guard
 	name = "honour guard"
-	desc = "A very handsome and noble beast."
+	desc = "Очень красивый и благородный зверь."
 	icon = 'modular_sand/icons/mob/king_of_goats.dmi'
 	icon_state = "goat_guard"
 	icon_living = "goat_guard"
@@ -132,7 +132,7 @@ Difficulty: Insanely Hard
 
 /mob/living/simple_animal/hostile/retaliate/goat/guard/master
 	name = "master of the guard"
-	desc = "A very handsome and noble beast - the most trusted of all the king's men."
+	desc = "Очень красивый и благородный зверь – самый доверенный из всех людей короля."
 	icon_state = "goat_guard_m"
 	icon_living = "goat_guard_m"
 	icon_dead = "goat_guard_m_dead"
@@ -145,7 +145,7 @@ Difficulty: Insanely Hard
 
 /mob/living/simple_animal/hostile/retaliate/goat/guard/pope
 	name = "Goat Pope"
-	desc = "For what is a God without a pope to spread their holy words"
+	desc = "Ибо что такое Бог без папы, который распространял бы свои святые слова?"
 	icon_state = "goat_pope"
 	icon_living = "goat_pope"
 	icon_dead = "goat_pope_dead"

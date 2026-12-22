@@ -1,13 +1,13 @@
 /obj/item/integrated_circuit/text
 	name = "text thingy"
-	desc = "Does text-processing related things."
+	desc = "Занимается вещами, связанными с обработкой текста."
 	category_text = "Text"
 	complexity = 1
 
 // - Text Replacer - //
 /obj/item/integrated_circuit/text/text_replacer
 	name = "find-replace circuit"
-	desc = "Replaces all of one bit of text with another"
+	desc = "Заменяет весь один бит текста другим"
 	extended_desc = "Takes a string(haystack) and puts out the string while having a certain word(needle) replaced with another."
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
 	inputs = list(

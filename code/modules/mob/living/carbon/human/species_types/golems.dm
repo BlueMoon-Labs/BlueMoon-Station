@@ -129,7 +129,7 @@
 
 /datum/action/innate/ignite
 	name = "Ignite"
-	desc = "Set yourself aflame, bringing yourself closer to exploding!"
+	desc = "Подожгите себя, приближаясь к взрыву!"
 	check_flags = AB_CHECK_CONSCIOUS
 	button_icon_state = "sacredflame"
 
@@ -741,7 +741,7 @@
 /obj/structure/cloth_pile
 	armor_type = /datum/armor/cloth_pile
 	name = "pile of bandages"
-	desc = "It emits a strange aura, as if there was still life within it..."
+	desc = "Он излучает странную ауру, как будто внутри него все еще есть жизнь..."
 	max_integrity = 50
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "pile_bandages"
@@ -989,7 +989,7 @@
 
 /datum/action/innate/bonechill
 	name = "Bone Chill"
-	desc = "Rattle your bones and strike fear into your enemies!"
+	desc = "Сотрясайте кости и вселяйте страх в своих врагов!"
 	check_flags = AB_CHECK_CONSCIOUS
 	icon_icon = 'icons/mob/actions/actions_spells.dmi'
 	button_icon_state = "bonechill"

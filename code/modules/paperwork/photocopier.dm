@@ -58,7 +58,7 @@ GLOBAL_LIST_INIT(paper_blanks, init_paper_blanks())
 
 /obj/machinery/photocopier
 	name = "photocopier"
-	desc = "Used to copy important documents and anatomy studies."
+	desc = "Используется для копирования важных документов и исследований по анатомии."
 	icon = 'icons/obj/library.dmi'
 	icon_state = "photocopier"
 	density = TRUE
@@ -522,7 +522,7 @@ GLOBAL_LIST_INIT(paper_blanks, init_paper_blanks())
 		temp_img = icon('icons/ass/assdrone.png')
 
 	var/obj/item/photo/copied_ass = new /obj/item/photo(src)
-	var/datum/picture/toEmbed = new(name = "[ass]'s Ass", desc = "You see [ass]'s ass on the photo.", image = temp_img)
+	var/datum/picture/toEmbed = new(name = "[ass]'s Ass", desc = "На фото вы видите задницу [ass].", image = temp_img)
 	toEmbed.psize_x = 128
 	toEmbed.psize_y = 128
 	if(custom_photo_url)
@@ -673,14 +673,14 @@ GLOBAL_LIST_INIT(paper_blanks, init_paper_blanks())
 
 /// Subtype of photocopier that is free to use.
 /obj/machinery/photocopier/gratis
-	desc = "Does the same important paperwork, but it's free to use! The best type of free."
+	desc = "Делает те же важные документы, но его можно использовать бесплатно! Лучший вид бесплатного."
 
 /*
  * Toner cartridge
  */
 /obj/item/toner
 	name = "toner cartridge"
-	desc = "A small, lightweight cartridge of Nanotrasen ValueBrand toner. Fits photocopiers and autopainters alike."
+	desc = "Небольшой и легкий картридж с тонером НаноТрейзен ValueBrand. Подходит как для копировальных аппаратов, так и для автомаляров."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "tonercartridge"
 	grind_results = list(/datum/reagent/iodine = 40, /datum/reagent/iron = 10)
@@ -693,14 +693,14 @@ GLOBAL_LIST_INIT(paper_blanks, init_paper_blanks())
 
 /obj/item/toner/large
 	name = "large toner cartridge"
-	desc = "A hefty cartridge of Nanotrasen ValueBrand toner. Fits photocopiers and autopainters alike."
+	desc = "Здоровенный картридж тонера НаноТрейзен ValueBrand. Подходит как для копировальных аппаратов, так и для автомаляров."
 	grind_results = list(/datum/reagent/iodine = 90, /datum/reagent/iron = 10)
 	charges = 25
 	max_charges = 25
 
 /obj/item/toner/extreme
 	name = "extremely large toner cartridge"
-	desc = "Why would ANYONE need THIS MUCH TONER?"
+	desc = "Зачем КОМУ-ТО ТАКОЕ МНОГО ТОНЕРА?"
 	charges = 200
 	max_charges = 200
 

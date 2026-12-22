@@ -1,6 +1,6 @@
 /datum/action/item_action/toggle_glove
 	name = "Toggle interaction"
-	desc = "Switch between normal interaction and drain mode."
+	desc = "Переключение между обычным взаимодействием и режимом слива."
 	button_icon_state = "s-ninjan"
 	icon_icon = 'icons/obj/clothing/gloves.dmi'
 	background_icon_state = "background_green"

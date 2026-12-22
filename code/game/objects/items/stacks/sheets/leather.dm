@@ -1,13 +1,13 @@
 /obj/item/stack/sheet/animalhide
 	name = "hide"
-	desc = "Something went wrong."
+	desc = "Что-то пошло не так."
 	icon_state = "sheet-hide"
 	item_state = "sheet-hide"
 	novariants = TRUE
 
 /obj/item/stack/sheet/animalhide/human
 	name = "human skin"
-	desc = "The by-product of human farming."
+	desc = "Побочный продукт человеческого земледелия."
 	singular_name = "human skin piece"
 	novariants = FALSE
 
@@ -22,13 +22,13 @@ GLOBAL_LIST_INIT(human_recipes, list( \
 
 /obj/item/stack/sheet/animalhide/generic
 	name = "skin"
-	desc = "A piece of skin."
+	desc = "Кусок кожи."
 	singular_name = "skin piece"
 	novariants = FALSE
 
 /obj/item/stack/sheet/animalhide/corgi
 	name = "corgi hide"
-	desc = "The by-product of corgi farming."
+	desc = "Побочный продукт разведения корги."
 	singular_name = "corgi hide piece"
 	icon_state = "sheet-corgi"
 	item_state = "sheet-corgi"
@@ -42,7 +42,7 @@ GLOBAL_LIST_INIT(gondola_recipes, list ( \
 
 /obj/item/stack/sheet/animalhide/gondola
 	name = "gondola hide"
-	desc = "The extremely valuable product of gondola hunting."
+	desc = "Чрезвычайно ценный продукт гондольной охоты."
 	singular_name = "gondola hide piece"
 	icon_state = "sheet-gondola"
 	item_state = "sheet-gondola"
@@ -61,14 +61,14 @@ GLOBAL_LIST_INIT(corgi_recipes, list ( \
 
 /obj/item/stack/sheet/animalhide/cat
 	name = "cat hide"
-	desc = "The by-product of cat farming."
+	desc = "Побочный продукт кошачьего разведения."
 	singular_name = "cat hide piece"
 	icon_state = "sheet-cat"
 	item_state = "sheet-cat"
 
 /obj/item/stack/sheet/animalhide/monkey
 	name = "monkey hide"
-	desc = "The by-product of monkey farming."
+	desc = "Побочный продукт обезьяноводства."
 	singular_name = "monkey hide piece"
 	icon_state = "sheet-monkey"
 	icon_state = "sheet-monkey"
@@ -84,14 +84,14 @@ GLOBAL_LIST_INIT(monkey_recipes, list ( \
 
 /obj/item/stack/sheet/animalhide/lizard
 	name = "lizard skin"
-	desc = "Sssssss..."
+	desc = "Тсссссс..."
 	singular_name = "lizard skin piece"
 	icon_state = "sheet-lizard"
 	item_state = "sheet-lizard"
 
 /obj/item/stack/sheet/animalhide/xeno
 	name = "alien hide"
-	desc = "The skin of a terrible creature."
+	desc = "Шкура ужасного существа."
 	singular_name = "alien hide piece"
 	icon_state = "sheet-xeno"
 	item_state = "sheet-xeno"
@@ -108,7 +108,7 @@ GLOBAL_LIST_INIT(xeno_recipes, list ( \
 //don't see anywhere else to put these, maybe together they could be used to make the xenos suit?
 /obj/item/stack/sheet/xenochitin
 	name = "alien chitin"
-	desc = "A piece of the hide of a terrible creature."
+	desc = "Кусок шкуры ужасного существа."
 	singular_name = "alien hide piece"
 	icon = 'icons/mob/alien.dmi'
 	icon_state = "chitin"
@@ -116,26 +116,26 @@ GLOBAL_LIST_INIT(xeno_recipes, list ( \
 
 /obj/item/xenos_claw
 	name = "alien claw"
-	desc = "The claw of a terrible creature."
+	desc = "Коготь ужасного существа."
 	icon = 'icons/mob/alien.dmi'
 	icon_state = "claw"
 
 /obj/item/weed_extract
 	name = "weed extract"
-	desc = "A piece of slimy, purplish weed."
+	desc = "Кусок слизистой пурпурной травы."
 	icon = 'icons/mob/alien.dmi'
 	icon_state = "weed_extract"
 
 /obj/item/stack/sheet/hairlesshide
 	name = "hairless hide"
-	desc = "This hide was stripped of its hair, but still needs washing and tanning."
+	desc = "С этой шкуры содрали волосы, но она все еще нуждается в стирке и дублении."
 	singular_name = "hairless hide piece"
 	icon_state = "sheet-hairlesshide"
 	item_state = "sheet-hairlesshide"
 
 /obj/item/stack/sheet/wetleather
 	name = "wet leather"
-	desc = "This leather has been cleaned but still needs to be dried."
+	desc = "Эта кожа была очищена, но ее еще нужно высушить."
 	singular_name = "wet leather piece"
 	icon_state = "sheet-wetleather"
 	item_state = "sheet-wetleather"
@@ -153,7 +153,7 @@ GLOBAL_LIST_INIT(xeno_recipes, list ( \
  */
 /obj/item/stack/sheet/leather
 	name = "leather"
-	desc = "The by-product of mob grinding."
+	desc = "Побочный продукт измельчения мобов."
 	singular_name = "leather piece"
 	icon_state = "sheet-leather"
 	item_state = "sheet-leather"
@@ -183,14 +183,14 @@ GLOBAL_LIST_INIT(leather_recipes, list ( \
 /obj/item/stack/sheet/sinew
 	name = "watcher sinew"
 	icon = 'icons/obj/mining.dmi'
-	desc = "Long stringy filaments which presumably came from a watcher's wings."
+	desc = "Длинные волокнистые нити, предположительно выходящие из крыльев наблюдателя."
 	singular_name = "watcher sinew"
 	icon_state = "sinew"
 	novariants = TRUE
 
 /obj/item/stack/sheet/sinew/wolf
 	name = "wolf sinew"
-	desc = "Long stringy filaments which came from the insides of a wolf."
+	desc = "Длинные волокнистые нити, выходящие из внутренностей волка."
 	singular_name = "wolf sinew"
 
 
@@ -207,7 +207,7 @@ GLOBAL_LIST_INIT(sinew_recipes, list ( \
  		*/
 /obj/item/stack/sheet/animalhide/goliath_hide
 	name = "goliath hide plates"
-	desc = "Pieces of a goliath's rocky hide, these might be able to make your suit a bit more durable to attack from the local fauna."
+	desc = "Кусочки каменистой шкуры голиафа, возможно, сделают ваш костюм более устойчивым к атакам местной фауны."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "goliath_hide"
 	singular_name = "hide plate"
@@ -219,13 +219,13 @@ GLOBAL_LIST_INIT(sinew_recipes, list ( \
 
 /obj/item/stack/sheet/animalhide/goliath_hide/polar_bear_hide
 	name = "polar bear hides"
-	desc = "Pieces of a polar bear's fur, these might be able to make your suit a bit more durable to attack from the local fauna."
+	desc = "Кусочки меха белого медведя, возможно, сделают ваш костюм более устойчивым к атакам местной фауны."
 	icon_state = "polar_bear_hide"
 	singular_name = "polar bear hide"
 
 /obj/item/stack/sheet/animalhide/ashdrake
 	name = "ash drake hide"
-	desc = "The strong, scaled hide of an ash drake."
+	desc = "Крепкая чешуйчатая шкура пепельного селезня."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "dragon_hide"
 	singular_name = "drake plate"

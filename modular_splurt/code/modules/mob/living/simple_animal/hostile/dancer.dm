@@ -1,6 +1,6 @@
 /mob/living/dancercaptain
 	name = "Captain Beats"
-	desc = "A captain cursed to dance for all eternity!"
+	desc = "Капитан, проклятый танцевать вечность!"
 	icon = 'modular_splurt/icons/mobs/dancer/captain.dmi'
 	icon_state = "idle"
 	var/danceaction = 1

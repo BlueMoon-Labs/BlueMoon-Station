@@ -1,6 +1,6 @@
 /obj/machinery/door/poddoor
 	name = "blast door"
-	desc = "A heavy duty blast door that opens mechanically."
+	desc = "Прочная противовзрывная дверь, открывающаяся механически."
 	icon = 'icons/obj/doors/blastdoor.dmi'
 	icon_state = "closed"
 	var/id = 1
@@ -198,7 +198,7 @@
 	opacity = 0
 
 /obj/machinery/door/poddoor/ert
-	desc = "A heavy duty blast door that only opens for dire emergencies."
+	desc = "Прочная противовзрывная дверь, которая открывается только в случае крайней необходимости."
 
 //special poddoors that open when emergency shuttle docks at centcom
 /obj/machinery/door/poddoor/shuttledock

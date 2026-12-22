@@ -2,7 +2,7 @@ GLOBAL_DATUM_INIT(inteqcrew_deathrattle_group, /datum/deathrattle_group, new)
 
 /obj/item/implant/deathrattle/inteqcrew
 	name = "Inteqs ship crew deathrattle implant"
-	desc = "Hope no one else dies, prepare for when they do"
+	desc = "Надеюсь, никто больше не умрет, готовьтесь к тому, когда они это сделают."
 
 /obj/item/implant/deathrattle/inteqcrew/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE)
 	. = ..()

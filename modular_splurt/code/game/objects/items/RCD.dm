@@ -1,6 +1,6 @@
 /obj/item/construction/tables
 	name = "Rapid Table Constructor"
-	desc = "A poorly modified RCD outfitted to construct only tables. Reload with metal, glass and plasteel."
+	desc = "Плохо модифицированное УЗО, предназначенное только для сборки столов. Перезагрузитесь металлом, стеклом и пластиком."
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "arcd"
 	item_state = "oldrcd"

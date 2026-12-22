@@ -3,7 +3,7 @@
 // Униформа
 /obj/item/clothing/under/suit/lobotomy/rabbit
 	name = "\improper r-corp uniform"
-	desc = "A black uniform with a orange line worn by R-corps mercenaries."
+	desc = "Черная униформа с оранжевой полосой, которую носят наемники корпуса R."
 	armor_type = /datum/armor/rabbit
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniforms.dmi'
@@ -12,13 +12,13 @@
 
 /obj/item/clothing/under/suit/lobotomy/rabbit/officer
 	name = "\improper officer's uniform"
-	desc = "A black uniform with a orange line worn by R-corps lieutenants. The rank boards on this are bronze."
+	desc = "Черная униформа с оранжевой полосой, которую носят лейтенанты корпуса Р. Таблички рангов здесь бронзовые."
 	icon_state = "rabbitofficer"
 
 // Шлем
 /obj/item/clothing/head/rabbit_helmet //No armor since the ego-gears do it's job.
 	name = "\improper rabbit team command helmet"
-	desc = "An Combat helmet worn by R-Corporation mercenaries in the field, this one look rather unique"
+	desc = "Боевой шлем, который носят наемники R-Corporation в полевых условиях, выглядит довольно уникально."
 	armor_type = /datum/armor/rabbit_gear
 	icon_state = "rabbit"
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
@@ -29,7 +29,7 @@
 
 /obj/item/clothing/head/rabbit_helmet/grunt
 	name = "\improper rabbit team helmet"
-	desc = "An Combat helmet worn by R-Corporation mercenaries in the field."
+	desc = "Боевой шлем, который носят наемники R-Corporation в полевых условиях."
 	armor_type = /datum/armor/rabbit_gear
 	icon_state = "rabbit"
 
@@ -37,7 +37,7 @@
 	. = ..()
 	icon_state = pick("rabbit_grunt", "rabbit_grunt_one", "rabbit_grunt_two", "rabbit_grunt_three")
 	if(prob(1))
-		desc = "I'm all ears, honestly."
+		desc = "Я весь внимание, честно."
 		mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/large-worn-icons/32x64/head.dmi'
 		icon_state = "rabbit_grunt_four"
 
@@ -45,7 +45,7 @@
 // Верхняя одежда
 /obj/item/clothing/suit/armor/ego_gear/rabbit
 	name = "\improper rabbit team command suit"
-	desc = "An armored combat suit worn by R-Corporation 4th pack infantry commanders. The orange cloak denotes the rank of 'Captain', as a beacon for the infantry to follow."
+	desc = "Бронированный боевой костюм, который носят командиры 4-го ранга пехоты R-Corporation. Оранжевый плащ обозначает звание «капитан» и является маяком для пехоты."
 	icon = 'modular_bluemoon/icons/obj/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/suit.dmi'
 	icon_state = "rabbit"
@@ -54,6 +54,6 @@
 
 /obj/item/clothing/suit/armor/ego_gear/rabbit/grunts
 	name = "\improper rabbit suppressive suit"
-	desc = "An armored combat suit worn by R-Corporation light infantry shocktroopers. It's cape is long, but the material catches shrapnel well."
+	desc = "Бронированный боевой костюм, который носят ударники легкой пехоты R-Corporation. Накидка длинная, но материал хорошо улавливает шрапнель."
 	icon_state = "rabbit_grunt"
 	armor_type = /datum/armor/rabbit_gear

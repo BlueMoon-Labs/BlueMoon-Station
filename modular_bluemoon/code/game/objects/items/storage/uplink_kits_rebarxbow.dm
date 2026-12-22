@@ -1,6 +1,6 @@
 /obj/item/storage/box/syndie_kit/rebarxbowsyndie
 	name = "Boxed Rebar Crossbow"
-	desc = "A scoped weapon with low armor penetration, but devastating against flesh. Features instruction manual for making specialty ammo."
+	desc = "Оружие с оптическим прицелом, с низкой пробиваемостью брони, но разрушительное против плоти. Содержит инструкцию по изготовлению специальных боеприпасов."
 
 /obj/item/storage/box/syndie_kit/rebarxbowsyndie/PopulateContents()
 	new /obj/item/book/granter/crafting_recipe/rebarxbowsyndie_ammo(src)

@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/spray
 	name = "spray bottle"
-	desc = "A spray bottle, with an unscrewable top."
+	desc = "Распылитель с отвинчивающейся крышкой."
 	icon = 'icons/obj/janitor.dmi'
 	icon_state = "cleaner"
 	item_state = "cleaner"
@@ -166,7 +166,7 @@
 //Drying Agent
 /obj/item/reagent_containers/spray/drying_agent
 	name = "drying agent spray"
-	desc = "A spray bottle for drying agent."
+	desc = "Распылитель для осушителя."
 	icon_state = "cleaner_drying"
 	volume = 100
 	list_reagents = list(/datum/reagent/drying_agent = 100)
@@ -177,14 +177,14 @@
 /obj/item/reagent_containers/spray/spraytan
 	name = "spray tan"
 	volume = 50
-	desc = "Gyaro brand spray tan. Do not spray near eyes or other orifices."
+	desc = "Спрей для загара марки Gyaro. Не распыляйте вблизи глаз или других отверстий."
 	list_reagents = list(/datum/reagent/spraytan = 50)
 
 
 //pepperspray
 /obj/item/reagent_containers/spray/pepper
 	name = "pepperspray"
-	desc = "Manufactured by UhangInc. Condensed capsaicin formula: blinds, paralyses briefly and causes severe disorientation. Effective non-lethal tool."
+	desc = "Производитель UhangInc. Сжатая формула капсаицина: ослепляет, кратковременно парализует и вызывает тяжелую дезориентацию. Эффективное нелетальное средство."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "pepperspray"
 	item_state = "pepperspray"
@@ -214,7 +214,7 @@
 //water flower
 /obj/item/reagent_containers/spray/waterflower
 	name = "water flower"
-	desc = "A seemingly innocent sunflower...with a twist."
+	desc = "На первый взгляд невинный подсолнух... с изюминкой."
 	icon = 'icons/obj/hydroponics/harvest.dmi'
 	icon_state = "sunflower"
 	item_state = "sunflower"
@@ -228,7 +228,7 @@
 ///Subtype used for the lavaland clown ruin.
 /obj/item/reagent_containers/spray/waterflower/superlube
 	name = "clown flower"
-	desc = "A delightly devilish flower... you got a feeling where this is going."
+	desc = "Восхитительный дьявольский цветок... ты чувствуешь, к чему все идет."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "clownflower"
 	volume = 30
@@ -246,7 +246,7 @@
 
 /obj/item/reagent_containers/spray/waterflower/cyborg/hacked
 	name = "nova flower"
-	desc = "This doesn't look safe at all..."
+	desc = "Это выглядит совсем не безопасно..."
 	list_reagents = list(/datum/reagent/clf3 = 3)
 	volume = 3
 	generate_type = /datum/reagent/clf3
@@ -277,7 +277,7 @@
 //chemsprayer
 /obj/item/reagent_containers/spray/chemsprayer
 	name = "chem sprayer"
-	desc = "A utility used to spray large amounts of reagents in a given area."
+	desc = "Утилита, используемая для распыления большого количества реагентов на определенной площади."
 	icon = 'icons/obj/guns/projectile.dmi'
 	icon_state = "chemsprayer"
 	item_state = "chemsprayer"
@@ -320,7 +320,7 @@
 // Plant-B-Gone
 /obj/item/reagent_containers/spray/plantbgone // -- Skie
 	name = "Plant-B-Gone"
-	desc = "Kills those pesky weeds!"
+	desc = "Убивает эти надоедливые сорняки!"
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	icon_state = "plantbgone"
 	item_state = "plantbgone"

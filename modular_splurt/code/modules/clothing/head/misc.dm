@@ -19,7 +19,7 @@
 
 /obj/item/clothing/head/bridgeofficer
 	name = "bridge officer cap"
-	desc = "A generic blue cap for the back ground officer"
+	desc = "Обычная синяя фуражка для наземного офицера."
 	icon_state = "bridgeseccap"
 	item_state = "bridgeseccap"
 	icon = 'modular_splurt/icons/obj/clothing/head.dmi'
@@ -31,7 +31,7 @@
 
 /obj/item/clothing/head/bridgeofficer/beret
 	name = "bridge officer beret"
-	desc = "A generic blue beret for the back ground officer"
+	desc = "Обычный синий берет для наземного офицера."
 	icon_state = "beret_bridgesec"
 	item_state = "beret_bridgesec"
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi'
@@ -40,7 +40,7 @@
 	name = "press helmet"
 	icon_state = "press_helmet"
 	item_state = "press_helmet"
-	desc = "A lightweight helmet for reporting on security. You swear up and down it is made of Kevlar and not old cloth and plastic."
+	desc = "Легкий шлем для репортажей по вопросам безопасности. Вы клянетесь, что он сделан из кевлара, а не из старой ткани и пластика."
 	icon = 'modular_splurt/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi'
 	flags_inv = HIDEHAIR
@@ -50,7 +50,7 @@
 
 /obj/item/clothing/head/helmet/cbrn
 	name = "CBRN hood Civilian"
-	desc = "Chemical, Biological, Radiological and Nuclear. A hood design for harsh environmental conditions short of no atmosphere"
+	desc = "Капюшон химической, биологической, радиационной и ядерной защиты для опасных условий, но не для вакуума."
 	icon_state = "cbrnhoodciv"
 	item_state = "cbrnhoodciv"
 	icon = 'modular_splurt/icons/obj/clothing/head.dmi'
@@ -80,14 +80,14 @@
 	max_heat_protection_temperature = FIRE_SUIT_MAX_TEMP_PROTECT
 	resistance_flags = FIRE_PROOF
 	armor_type = /datum/armor/cbrn_engineering
-	desc = "Chemical, Biological, Radiological and Nuclear. A hood design for harsh environmental conditions short of no atmosphere and for engineer squads fireproof."
+	desc = "Капюшон химической, биологической, радиационной и ядерной защиты для опасных условий, но не для вакуума. Огнестойкая версия для инженеров."
 
 /obj/item/clothing/head/helmet/cbrn/sec
 	name = "CBRN hood Security"
 	icon_state = "cbrnhoodsec"
 	item_state = "cbrnhoodsec"
 	armor_type = /datum/armor/cbrn_head_sec
-	desc = "Chemical, Biological, Radiological and Nuclear. A hood design for harsh environmental conditions short of no atmosphere and for security squads was armor padded."
+	desc = "Капюшон химической, биологической, радиационной и ядерной защиты для опасных условий, но не для вакуума. Версия службы безопасности с броневой подкладкой."
 
 /obj/item/clothing/head/helmet/cbrn/med
 	name = "CBRN hood Medical"
@@ -103,12 +103,12 @@
 	name = "CBRN hood Cargo"
 	icon_state = "cbrnhoodcargo"
 	item_state = "cbrnhoodcargo"
-	desc = "Chemical, Biological, Radiological and Nuclear. A hood design for harsh environmental conditions short of no atmosphere and for cargo some a bit defend from attacks."
+	desc = "Капюшон химической, биологической, радиационной и ядерной защиты для опасных условий, но не для вакуума. Версия отдела снабжения с небольшой защитой от атак."
 
 
 /obj/item/clothing/head/helmet/cbrn/mopp
 	name = "MOPP hood"
-	desc = "Mission Oriented Protective Posture. A hood design for harsh combat conditions short of no atmosphere. This one has a helmet towed onto the hood for added protection."
+	desc = "Защитный капюшон MOPP для опасных боевых условий, но не для вакуума. К капюшону прикреплён шлем для дополнительной защиты."
 	icon_state = "mopphood"
 	item_state = "mopphood"
 	can_flashlight = 1
@@ -138,7 +138,7 @@
 
 /obj/item/clothing/head/helmet/cbrn/mopp/advance
 	name = "advance MOPP hood"
-	desc = "Mission Oriented Protective Posture. A hood design for harsh combat conditions short of no atmosphere. This is an advance versoin for ERT units and Central Command Staff."
+	desc = "Защитный капюшон MOPP для опасных боевых условий, но не для вакуума. Усовершенствованная версия для ОБР и сотрудников Центрального командования."
 	can_flashlight = 1
 	armor_type = /datum/armor/head_advance
 // 	clothing_flags = NONE // BLUEMOON COMMENTED OUT led to loss of parental clothing flags = no space protection
@@ -146,7 +146,7 @@
 
 /obj/item/clothing/head/invisihat
 	name = "invisifiber hat"
-	desc = "A hat made of transparent fibers, often used with reinforcement kits."
+	desc = "Шляпа из прозрачных волокон, часто используется с комплектами усиления."
 	icon = 'modular_splurt/icons/obj/clothing/head.dmi'
 	// No overlay, because they're invisible!
 	icon_state = "hat_transparent"
@@ -155,7 +155,7 @@
 
 /obj/item/clothing/head/clussy_wig
 	name = "Clussy wig"
-	desc = "Wearing this will certainly make your pussy honk..."
+	desc = "Надев это, ваша киска наверняка засигналит..."
 	icon = 'modular_splurt/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi'
 	icon_state = "clussy_wig"
@@ -164,7 +164,7 @@
 
 /obj/item/clothing/head/hoodcowl
 	name = "Hood cowl"
-	desc = "A dirty, worn-down rag with crudely cut-out eyeholes that barely qualifies as clothing."
+	desc = "Грязная, потертая тряпка с грубо вырезанными глазницами, которую едва ли можно назвать одеждой."
 	icon = 'modular_splurt/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi'
 	icon_state = "hoodcowl"

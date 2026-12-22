@@ -254,7 +254,7 @@
 /mob/living/simple_animal/chicken{
 	name = "Teshari";
 	real_name = "Teshari";
-	desc = "A timeless classic.";
+	desc = "Вечная классика.";
 	unsuitable_atmos_damage = 0;
 	minbodytemp = 0;
 	maxbodytemp = 30000
@@ -311,23 +311,23 @@
 "acs" = (
 /obj/structure/table,
 /obj/item/stock_parts/micro_laser{
-	desc = "A tiny laser used in certain devices. A lil left.";
+	desc = "Крошечный лазер, используемый в некоторых устройствах. Осталось немного.";
 	pixel_x = -6
 	},
 /obj/item/stock_parts/micro_laser{
-	desc = "A tiny laser used in certain devices. A lil left.";
+	desc = "Крошечный лазер, используемый в некоторых устройствах. Осталось немного.";
 	pixel_x = -6
 	},
 /obj/item/stock_parts/micro_laser{
-	desc = "A tiny laser used in certain devices. A lil left.";
+	desc = "Крошечный лазер, используемый в некоторых устройствах. Осталось немного.";
 	pixel_x = -6
 	},
 /obj/item/stock_parts/micro_laser{
-	desc = "A tiny laser used in certain devices. A lil left.";
+	desc = "Крошечный лазер, используемый в некоторых устройствах. Осталось немного.";
 	pixel_x = -6
 	},
 /obj/item/stock_parts/micro_laser{
-	desc = "A tiny laser used in certain devices. A lil left.";
+	desc = "Крошечный лазер, используемый в некоторых устройствах. Осталось немного.";
 	pixel_x = -6
 	},
 /obj/item/stock_parts/manipulator,
@@ -1100,7 +1100,7 @@
 /obj/structure/table,
 /obj/machinery/light/small/directional/west,
 /obj/item/assembly/prox_sensor{
-	desc = "Used for scanning and alerting when someone enters a certain proximity. This one is slightly shifted to the left.";
+	desc = "Используется для сканирования и оповещения, когда кто-то входит в определенную близость. Этот немного сдвинут влево.";
 	pixel_x = -6;
 	pixel_y = 6
 	},
@@ -1934,7 +1934,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_x = -32
 	},
 /obj/effect/turf_decal/bot,
@@ -2242,7 +2242,7 @@
 /obj/structure/sign/warning{
 	icon_state = "heat";
 	name = "SUPERHEATED AIR sign";
-	desc = "A sign that warns of extremely hot air in the vicinity.";
+	desc = "Знак, предупреждающий о чрезвычайно жарком воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /obj/machinery/firealarm/directional/west,
@@ -3393,7 +3393,7 @@
 	},
 /obj/machinery/power/apc/auto_name/west,
 /obj/machinery/button/door{
-	desc = "Controls the blast doors in front of the prison wing.";
+	desc = "Управляет взрывозащитными дверями перед тюремным крылом.";
 	id = "brigprison";
 	name = "Prison Wing Lockdown";
 	pixel_x = -6;
@@ -3401,7 +3401,7 @@
 	req_access_txt = "2"
 	},
 /obj/machinery/button/door{
-	desc = "Controls the shutters over the cell windows.";
+	desc = "Управляет ставнями на окнах камеры.";
 	id = "brigwindows";
 	name = "Cell Window Control";
 	pixel_x = -6;
@@ -3410,7 +3410,7 @@
 	req_access_txt = "1"
 	},
 /obj/machinery/button/door{
-	desc = "Controls the shutters over the brig windows.";
+	desc = "Управляет ставнями на окнах брига.";
 	id = "briglockdown";
 	name = "Brig Control Lockdown";
 	pixel_x = 6;
@@ -3993,7 +3993,7 @@
 /obj/structure/sign/warning{
 	icon_state = "chemdiamond";
 	name = "REACTIVE CHEMICALS sign";
-	desc = "A sign that warns of potentially reactive chemicals nearby, be they explosive, flammable, or acidic.";
+	desc = "Знак, предупреждающий о наличии поблизости потенциально реактивных химических веществ, будь то взрывоопасные, легковоспламеняющиеся или кислотные.";
 	pixel_x = -32
 	},
 /obj/machinery/disposal/bin,
@@ -4041,7 +4041,7 @@
 /area/command/heads_quarters/ntr)
 "aUz" = (
 /obj/structure/table/optable{
-	desc = "A cold, hard place for your final rest.";
+	desc = "Холодное и жесткое место для вашего последнего отдыха.";
 	name = "Morgue Slab"
 	},
 /obj/effect/turf_decal/box/blue,
@@ -4321,7 +4321,7 @@
 /obj/structure/sign/warning{
 	icon_state = "heat";
 	name = "SUPERHEATED AIR sign";
-	desc = "A sign that warns of extremely hot air in the vicinity.";
+	desc = "Знак, предупреждающий о чрезвычайно жарком воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/pod/dark,
@@ -4587,7 +4587,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_x = 32
 	},
 /obj/machinery/firealarm/directional/north,
@@ -4599,7 +4599,7 @@
 	pixel_y = 32;
 	icon_state = "gym-right";
 	name = "Gym Encouragement Sign";
-	desc = "A sign of a hulking green man encouraging you to 'Unleash Your Inner Hulk'."
+	desc = "Знак огромного зеленого человечка, призывающего вас «раскрыть своего внутреннего Халка»."
 	},
 /obj/effect/turf_decal/bot,
 /turf/open/floor/plasteel/smooth/large,
@@ -4913,7 +4913,7 @@
 	},
 /obj/effect/decal/cleanable/generic{
 	name = "plastic shreds";
-	desc = "Bits of torn, broken, worthless plastic.";
+	desc = "Кусочки порванного, сломанного, бесполезного пластика.";
 	color = "#c6f4ff"
 	},
 /obj/effect/spawner/lootdrop{
@@ -5794,7 +5794,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = -32;
 	pixel_x = 9
 	},
@@ -6029,7 +6029,7 @@
 /obj/structure/sign/basic{
 	icon_state = "aisat";
 	name = "AI Satellite sign";
-	desc = "A sign labelling the AI's heavily-fortified satellite.";
+	desc = "Знак, обозначающий сильно укрепленный спутник ИИ.";
 	pixel_y = -32
 	},
 /obj/effect/turf_decal/trimline/blue/filled/warning{
@@ -8141,11 +8141,11 @@
 /obj/structure/closet/secure_closet/ntr,
 /obj/item/clothing/accessory/medal/gold{
 	name = "The OrdoM Memorial Medal For Excellence in Paperwork";
-	desc = "Awarded for outstanding excellence in paperwork, administration, and bureaucracy."
+	desc = "Награждается за выдающиеся достижения в делопроизводстве, администрировании и бюрократии."
 	},
 /obj/item/clothing/accessory/medal/silver{
 	name = "\improper Excellence in Bureaucracy Medal";
-	desc = "Awarded for exemplary managerial services rendered while under contract with Nanotrasen."
+	desc = "Награжден за образцовые управленческие услуги, оказанные по контракту с НаноТрейзен."
 	},
 /obj/item/hand_labeler,
 /obj/item/taperecorder{
@@ -8251,12 +8251,12 @@
 "bVN" = (
 /obj/structure/table,
 /obj/item/reagent_containers/food/condiment/saltshaker{
-	desc = "Salt. From space oceans, presumably. A staple of modern medicine.";
+	desc = "Соль. Вероятно, из космических океанов. Основа современной медицины.";
 	pixel_x = 8;
 	pixel_y = 12
 	},
 /obj/item/reagent_containers/food/condiment/peppermill{
-	desc = "Often used to flavor food or make people sneeze. Fashionably moved to the left side of the table.";
+	desc = "Часто используется для придания вкуса еде или для того, чтобы заставить людей чихать. Модно перенесено на левую часть стола.";
 	pixel_x = 8;
 	pixel_y = 2
 	},
@@ -8887,7 +8887,7 @@
 /obj/structure/sign/departments{
 	icon_state = "mait1";
 	name = "Maintenance Tunnel sign";
-	desc = "A sign labelling an area where the departments of the station are linked together.";
+	desc = "Знак, обозначающий зону, где отделения станции связаны между собой.";
 	pixel_x = 32
 	},
 /turf/open/floor/plasteel/dark,
@@ -10294,7 +10294,7 @@
 	pixel_x = -32;
 	icon_state = "direction_arrival";
 	name = "arrivals sign";
-	desc = "A direction sign, pointing out which way the arrivals shuttle dock is."
+	desc = "Указатель направления, указывающий, в каком направлении находится причал для шаттла прибытия."
 	},
 /obj/machinery/light/directional/west,
 /turf/open/floor/plasteel/smooth/edge{
@@ -10852,7 +10852,7 @@
 	dir = 6
 	},
 /obj/machinery/microwave{
-	desc = "Cooks and boils stuff, somehow.";
+	desc = "Как-то готовит и варит что-нибудь.";
 	pixel_x = -2;
 	pixel_y = 5
 	},
@@ -10914,7 +10914,7 @@
 /mob/living/simple_animal/hostile/lizard{
 	name = "Wags-His-Tail";
 	real_name = "Wags-His-Tail";
-	desc = "The janitorial department's trusty pet lizard."
+	desc = "Верная домашняя ящерица отдела уборки."
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2,
 /obj/effect/turf_decal/tile/dark/fourcorners,
@@ -11743,7 +11743,7 @@
 /area/maintenance/port/central)
 "cNF" = (
 /obj/structure/chair/sofa/corp/right{
-	desc = "Looks like someone threw it out. Covered in donut crumbs.";
+	desc = "Похоже, кто-то его выбросил. Покрыт крошками пончика.";
 	dir = 4;
 	name = "couch"
 	},
@@ -14048,7 +14048,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/generic{
 	name = "plastic shreds";
-	desc = "Bits of torn, broken, worthless plastic.";
+	desc = "Кусочки порванного, сломанного, бесполезного пластика.";
 	color = "#c6f4ff"
 	},
 /turf/open/floor/plating,
@@ -14087,7 +14087,7 @@
 	pixel_y = 32;
 	icon_state = "gym-left";
 	name = "Gym Encouragement Sign";
-	desc = "A sign of a hulking green man encouraging you to 'Unleash Your Inner Hulk'."
+	desc = "Знак огромного зеленого человечка, призывающего вас «раскрыть своего внутреннего Халка»."
 	},
 /obj/structure/lattice/catwalk,
 /turf/open/space/basic,
@@ -15389,7 +15389,7 @@
 	pixel_y = 32;
 	icon_state = "gym-left";
 	name = "Gym Encouragement Sign";
-	desc = "A sign of a hulking green man encouraging you to 'Unleash Your Inner Hulk'."
+	desc = "Знак огромного зеленого человечка, призывающего вас «раскрыть своего внутреннего Халка»."
 	},
 /obj/structure/cable/yellow{
 	icon_state = "2-8"
@@ -16355,7 +16355,7 @@
 /obj/structure/sign/basic{
 	icon_state = "aisat";
 	name = "AI Satellite sign";
-	desc = "A sign labelling the AI's heavily-fortified satellite.";
+	desc = "Знак, обозначающий сильно укрепленный спутник ИИ.";
 	pixel_x = 32
 	},
 /obj/machinery/light/cold/directional/east,
@@ -16486,7 +16486,7 @@
 /obj/effect/turf_decal/tile/purple/fourcorners,
 /obj/machinery/computer/security/telescreen{
 	name = "isolation cell monitor";
-	desc = "A telescreen that connects to the isolation cells camera network.";
+	desc = "Телеэкран, подключаемый к сети камер изоляционных камер.";
 	network = list("isolation");
 	pixel_y = 32
 	},
@@ -16833,7 +16833,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_x = 32
 	},
 /obj/structure/disposalpipe/segment{
@@ -17480,7 +17480,7 @@
 	dir = 5
 	},
 /obj/machinery/microwave{
-	desc = "Cooks and boils stuff, somehow.";
+	desc = "Как-то готовит и варит что-нибудь.";
 	pixel_x = -8;
 	pixel_y = 5
 	},
@@ -19183,7 +19183,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_x = -32
 	},
 /obj/machinery/firealarm/directional/south,
@@ -19232,20 +19232,20 @@
 	},
 /obj/effect/turf_decal/delivery,
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	name = "security PDW";
 	pixel_x = -3;
 	pixel_y = 3;
 	spawnwithmagazine = 0
 	},
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	layer = 3.1;
 	name = "security PDW";
 	spawnwithmagazine = 0
 	},
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	layer = 3.2;
 	name = "security PDW";
 	pixel_x = 3;
@@ -19534,7 +19534,7 @@
 /obj/structure/sign/warning{
 	icon_state = "firingrange";
 	name = "FIRING RANGE sign";
-	desc = "A sign reminding you to remain behind the firing line, and to wear ear protection.";
+	desc = "Знак, напоминающий вам оставаться за линией огня и носить наушники.";
 	pixel_x = -32
 	},
 /obj/effect/turf_decal/trimline/dark_red/filled/line{
@@ -20465,7 +20465,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = -32
 	},
 /obj/effect/turf_decal/siding/wood{
@@ -20872,7 +20872,7 @@
 	dir = 8
 	},
 /obj/machinery/microwave{
-	desc = "Cooks and boils stuff, somehow.";
+	desc = "Как-то готовит и варит что-нибудь.";
 	pixel_x = -2;
 	pixel_y = 5
 	},
@@ -21525,7 +21525,7 @@
 /obj/structure/sign/departments{
 	icon_state = "rndserver";
 	name = "R&D Server sign";
-	desc = "A sign labelling an area where scientific data is stored.";
+	desc = "Знак, обозначающий место хранения научных данных.";
 	pixel_y = 32
 	},
 /obj/item/taperecorder,
@@ -22594,7 +22594,7 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /turf/open/floor/plasteel/showroomfloor,
 /area/medical/coldroom)
@@ -22719,7 +22719,7 @@
 	pixel_y = -32;
 	icon_state = "pharmacy";
 	name = "Pharmacy sign";
-	desc = "A sign labelling an area containing pharmacy equipment."
+	desc = "Знак, обозначающий зону, где находится аптечное оборудование."
 	},
 /obj/machinery/disposal/bin,
 /obj/effect/turf_decal/box,
@@ -22742,7 +22742,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = 32
 	},
 /obj/machinery/coffeemaker/impressa{
@@ -22884,7 +22884,7 @@
 	dir = 8
 	},
 /obj/item/toy/plush/beeplushie{
-	desc = "Maybe hugging this will make you feel better about yourself.";
+	desc = "Возможно, обняв это, вы почувствуете себя лучше.";
 	name = "Therabee"
 	},
 /turf/open/floor/carpet,
@@ -23609,7 +23609,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = 32
 	},
 /obj/effect/turf_decal/bot,
@@ -23818,12 +23818,12 @@
 /obj/structure/disposalpipe/segment,
 /obj/structure/table,
 /obj/item/reagent_containers/food/condiment/saltshaker{
-	desc = "Salt. From space oceans, presumably. A staple of modern medicine.";
+	desc = "Соль. Вероятно, из космических океанов. Основа современной медицины.";
 	pixel_x = -8;
 	pixel_y = 12
 	},
 /obj/item/reagent_containers/food/condiment/peppermill{
-	desc = "Often used to flavor food or make people sneeze. Fashionably moved to the left side of the table.";
+	desc = "Часто используется для придания вкуса еде или для того, чтобы заставить людей чихать. Модно перенесено на левую часть стола.";
 	pixel_x = -8;
 	pixel_y = 2
 	},
@@ -23893,7 +23893,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/service/kitchen,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /turf/open/floor/catwalk_floor/iron_smooth,
 /area/maintenance/starboard/greater)
@@ -23984,7 +23984,7 @@
 	},
 /obj/item/storage/toolbox/ammo{
 	name = "ammunition case (4.6x30mm magazines)";
-	desc = "It contains a few 4.6x30mm magazines.";
+	desc = "В нем находится несколько магазинов размером 4,6х30 мм.";
 	ammotype = /obj/item/ammo_box/magazine/wt550m9
 	},
 /obj/effect/turf_decal/delivery/red,
@@ -24018,12 +24018,12 @@
 	pixel_y = 4
 	},
 /obj/item/reagent_containers/food/condiment/saltshaker{
-	desc = "Salt. From space oceans, presumably. A staple of modern medicine.";
+	desc = "Соль. Вероятно, из космических океанов. Основа современной медицины.";
 	pixel_x = -8;
 	pixel_y = 12
 	},
 /obj/item/reagent_containers/food/condiment/peppermill{
-	desc = "Often used to flavor food or make people sneeze. Fashionably moved to the left side of the table.";
+	desc = "Часто используется для придания вкуса еде или для того, чтобы заставить людей чихать. Модно перенесено на левую часть стола.";
 	pixel_x = -8;
 	pixel_y = 2
 	},
@@ -24962,7 +24962,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = 32
 	},
 /obj/machinery/keycard_auth{
@@ -25339,7 +25339,7 @@
 /obj/structure/sign/basic{
 	icon_state = "telecomms";
 	name = "Telecommunications sign";
-	desc = "A sign labelling an area where the station's radio and NTnet servers are stored.";
+	desc = "Знак, обозначающий место, где хранятся радиостанции и серверы NTnet.";
 	pixel_x = -32
 	},
 /turf/open/floor/plasteel/rivets/edge{
@@ -27661,7 +27661,7 @@
 /area/solars/starboard/aft)
 "gky" = (
 /obj/item/phone{
-	desc = "Supposedly a direct line to Nanotrasen Central Command. It's not even plugged in.";
+	desc = "Предположительно прямая линия с Центральным Командованием НаноТрейзен. Он даже не подключен.";
 	pixel_x = -8;
 	pixel_y = -3
 	},
@@ -28296,7 +28296,7 @@
 	dir = 4;
 	icon_state = "direction_lavaland";
 	name = "lava sign";
-	desc = "A direction sign, pointing out which way the hot stuff is.";
+	desc = "Указатель направления, указывающий, в каком направлении находится горячее.";
 	pixel_y = -32
 	},
 /obj/structure/sign/directions/supply{
@@ -28340,7 +28340,7 @@
 	dir = 1
 	},
 /obj/item/radio{
-	desc = "An old handheld radio. You could use it, if you really wanted to.";
+	desc = "Старое портативное радио. Вы могли бы использовать его, если бы действительно захотели.";
 	icon_state = "radio";
 	name = "old radio"
 	},
@@ -31337,7 +31337,7 @@
 	pixel_y = 32;
 	icon_state = "psychology";
 	name = "Psychology sign";
-	desc = "A sign labelling an area where the Psychologist works, they can probably help you get your head straight."
+	desc = "Табличка, обозначающая место, где работает психолог. Вероятно, они помогут вам разобраться в голове."
 	},
 /obj/effect/turf_decal/tile/blue/diagonal_centre,
 /turf/open/floor/plasteel/white/smooth/diagonal,
@@ -31458,7 +31458,7 @@
 	pixel_y = 32;
 	icon_state = "gym-left";
 	name = "Gym Encouragement Sign";
-	desc = "A sign of a hulking green man encouraging you to 'Unleash Your Inner Hulk'."
+	desc = "Знак огромного зеленого человечка, призывающего вас «раскрыть своего внутреннего Халка»."
 	},
 /obj/machinery/firealarm/directional/west,
 /obj/effect/landmark/start/hangover,
@@ -31639,7 +31639,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = -32
 	},
 /turf/open/floor/wood/wood_large,
@@ -33151,7 +33151,7 @@
 	dir = 2;
 	icon_state = "direction_lavaland";
 	name = "lava sign";
-	desc = "A direction sign, pointing out which way the hot stuff is.";
+	desc = "Указатель направления, указывающий, в каком направлении находится горячее.";
 	pixel_x = 32
 	},
 /obj/structure/sign/directions/engineering{
@@ -34331,7 +34331,7 @@
 "hMf" = (
 /obj/structure/table/reinforced,
 /obj/machinery/button/door{
-	desc = "A door remote control switch for the interior brig doors.";
+	desc = "Дверной дистанционный переключатель управления внутренними дверями брига.";
 	id = "innerbrig";
 	name = "Brig Interior Door Control";
 	normaldoorcontrol = 1;
@@ -34340,7 +34340,7 @@
 	req_access_txt = "1"
 	},
 /obj/machinery/button/door{
-	desc = "A door remote control switch for the exterior brig doors.";
+	desc = "Дверной дистанционный переключатель управления внешними дверями брига.";
 	id = "outerbrig";
 	name = "Brig Exterior Door Control";
 	normaldoorcontrol = 1;
@@ -35294,7 +35294,7 @@
 "hWj" = (
 /mob/living/simple_animal/hostile/poison/giant_spider/hunter{
 	name = "scrawny spider";
-	desc = "Furry and black, it makes you shudder to look at it. This one has sparkling purple eyes, and looks abnormally thin and frail.";
+	desc = "Пушистый и черный, он заставляет содрогнуться, глядя на него. У этого сверкающие фиолетовые глаза, и он выглядит ненормально худым и хрупким.";
 	health = 60;
 	maxHealth = 60;
 	melee_damage_lower = 5;
@@ -37134,7 +37134,7 @@
 /obj/machinery/light/directional/north,
 /obj/machinery/computer/security/telescreen{
 	name = "tcomms camera monitor";
-	desc = "A telescreen that connects to the tcomms camera network.";
+	desc = "Телеэкран, подключаемый к сети камер tcomms.";
 	network = list("tcomms");
 	pixel_x = -32
 	},
@@ -39092,7 +39092,7 @@
 "iNW" = (
 /obj/effect/turf_decal/siding/dark_blue/corner,
 /obj/machinery/shuttle_manipulator{
-	desc = "A holographic display of the ship we're on right now.";
+	desc = "Голографическое изображение корабля, на котором мы сейчас находимся.";
 	name = "ship holographic display"
 	},
 /obj/effect/turf_decal/tile/blue/half{
@@ -41541,7 +41541,7 @@
 	pixel_x = -32;
 	icon_state = "pharmacy";
 	name = "Pharmacy sign";
-	desc = "A sign labelling an area containing pharmacy equipment."
+	desc = "Знак, обозначающий зону, где находится аптечное оборудование."
 	},
 /turf/open/floor/plasteel/smooth/edge{
 	dir = 4
@@ -41594,7 +41594,7 @@
 	},
 /obj/structure/table,
 /obj/machinery/microwave{
-	desc = "Cooks and boils stuff, somehow.";
+	desc = "Как-то готовит и варит что-нибудь.";
 	pixel_x = -2;
 	pixel_y = 5
 	},
@@ -42496,7 +42496,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/fluff{
 	name = "supply pod";
-	desc = "Someone must have sent this a long way.";
+	desc = "Должно быть, кто-то отправил это далеко.";
 	icon = 'icons/obj/supplypods.dmi';
 	icon_state = "pod";
 	pixel_x = -16
@@ -42857,7 +42857,7 @@
 /obj/structure/sign/warning{
 	icon_state = "chemdiamond";
 	name = "REACTIVE CHEMICALS sign";
-	desc = "A sign that warns of potentially reactive chemicals nearby, be they explosive, flammable, or acidic.";
+	desc = "Знак, предупреждающий о наличии поблизости потенциально реактивных химических веществ, будь то взрывоопасные, легковоспламеняющиеся или кислотные.";
 	pixel_x = 32
 	},
 /obj/structure/rack/shelf,
@@ -43065,7 +43065,7 @@
 "jJX" = (
 /obj/structure/table,
 /obj/item/radio{
-	desc = "An old handheld radio. You could use it, if you really wanted to.";
+	desc = "Старое портативное радио. Вы могли бы использовать его, если бы действительно захотели.";
 	icon_state = "radio";
 	name = "old radio"
 	},
@@ -43501,7 +43501,7 @@
 	dir = 5
 	},
 /obj/structure/closet/crate/secure{
-	desc = "A secure crate containing various materials for building a customised test-site.";
+	desc = "Безопасный ящик, содержащий различные материалы для создания индивидуального испытательного полигона.";
 	name = "Test Site Materials Crate"
 	},
 /obj/item/target/syndicate,
@@ -45315,7 +45315,7 @@
 	pixel_x = -32;
 	icon_state = "direction_arrival";
 	name = "arrivals sign";
-	desc = "A direction sign, pointing out which way the arrivals shuttle dock is."
+	desc = "Указатель направления, указывающий, в каком направлении находится причал для шаттла прибытия."
 	},
 /obj/structure/sign/directions/command{
 	dir = 1;
@@ -45429,7 +45429,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = 32
 	},
 /obj/machinery/computer/med_data/laptop,
@@ -46217,7 +46217,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one."
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить."
 	},
 /turf/closed/wall/r_wall,
 /area/command/heads_quarters/rd)
@@ -46534,7 +46534,7 @@
 /obj/machinery/light/cold/directional/west,
 /obj/machinery/computer/security/telescreen{
 	name = "tcomms camera monitor";
-	desc = "A telescreen that connects to the tcomms camera network.";
+	desc = "Телеэкран, подключаемый к сети камер tcomms.";
 	network = list("tcomms");
 	pixel_x = -32
 	},
@@ -46968,7 +46968,7 @@
 /mob/living/simple_animal/hostile/lizard{
 	name = "Eats-The-Roaches";
 	real_name = "Eats-The-Roaches";
-	desc = "The janitorial department's less trusty pet lizard."
+	desc = "Менее надежная домашняя ящерица из отдела уборки."
 	},
 /obj/effect/turf_decal/trimline/green/filled/corner,
 /turf/open/floor/noslip,
@@ -47762,7 +47762,7 @@
 /obj/structure/sign/warning{
 	icon_state = "chemdiamond";
 	name = "REACTIVE CHEMICALS sign";
-	desc = "A sign that warns of potentially reactive chemicals nearby, be they explosive, flammable, or acidic.";
+	desc = "Знак, предупреждающий о наличии поблизости потенциально реактивных химических веществ, будь то взрывоопасные, легковоспламеняющиеся или кислотные.";
 	pixel_y = 32
 	},
 /obj/structure/rack/shelf,
@@ -48320,13 +48320,13 @@
 	},
 /obj/structure/bed/dogbed{
 	name = "Lia's bed";
-	desc = "Seems kind of... fishy.";
+	desc = "Выглядит как-то... подозрительно.";
 	anchored = 1
 	},
 /mob/living/simple_animal/hostile/carp/pet_carp{
 	name = "Lia";
 	real_name = "Lia";
-	desc = "A failed experiment of Nanotrasen to create weaponised carp technology. This less than intimidating carp now serves as the Head of Security's pet.";
+	desc = "Неудачный эксперимент НаноТрейзен по созданию технологии вооружения карпа. Этот совсем не устрашающий карп теперь служит любимцем начальника службы безопасности.";
 	AIStatus = 3
 	},
 /obj/machinery/light/directional/south,
@@ -48485,7 +48485,7 @@
 /area/hallway/primary/central/fore)
 "kXz" = (
 /obj/structure/chair/sofa/left/brown{
-	desc = "Made of very expensive furs, probably from an endangered animal.";
+	desc = "Изготовлен из очень дорогого меха, вероятно, вымирающего животного.";
 	dir = 8;
 	name = "Luxurious sofa"
 	},
@@ -48591,7 +48591,7 @@
 /obj/item/reagent_containers/spray{
 	pixel_x = 6;
 	name = "barber's aid";
-	desc = "Causes rapid hair and facial hair growth!";
+	desc = "Вызывает быстрый рост волос и волос на лице!";
 	amount_per_transfer_from_this = 1;
 	possible_transfer_amounts = list(1,5);
 	volume = 50;
@@ -50581,7 +50581,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_x = 32
 	},
 /turf/open/floor/wood/wood_large,
@@ -51487,7 +51487,7 @@
 	pixel_y = 32;
 	icon_state = "gym-right";
 	name = "Gym Encouragement Sign";
-	desc = "A sign of a hulking green man encouraging you to 'Unleash Your Inner Hulk'."
+	desc = "Знак огромного зеленого человечка, призывающего вас «раскрыть своего внутреннего Халка»."
 	},
 /obj/effect/turf_decal/trimline/brown/filled/line{
 	dir = 1
@@ -52735,7 +52735,7 @@
 "lUR" = (
 /obj/structure/table/wood,
 /obj/machinery/microwave{
-	desc = "Cooks and boils stuff, somehow.";
+	desc = "Как-то готовит и варит что-нибудь.";
 	pixel_x = -2;
 	pixel_y = 5
 	},
@@ -53284,7 +53284,7 @@
 /obj/structure/sign/departments{
 	icon_state = "aiupload";
 	name = "AI Upload sign";
-	desc = "A sign labelling an area where laws are uploaded to the station's AI and cyborgs.";
+	desc = "Знак, обозначающий зону, где в ИИ станции загружаются законы и киборги.";
 	pixel_x = -32
 	},
 /obj/effect/turf_decal/trimline/blue/filled/line{
@@ -53703,7 +53703,7 @@
 	pixel_x = -32;
 	icon_state = "court";
 	name = "Courtroom sign";
-	desc = "A sign labelling the courtroom, where the ever sacred Space Law is upheld."
+	desc = "Табличка, обозначающая зал суда, где соблюдается священный Космический Закон."
 	},
 /obj/effect/turf_decal/trimline/blue/filled/line{
 	dir = 8
@@ -54171,13 +54171,13 @@
 /area/security/interrogation)
 "mma" = (
 /obj/machinery/computer/arcade/orion_trail{
-	desc = "For gamers only. Casuals need not apply.";
+	desc = "Только для геймеров. Случайные люди не должны применяться.";
 	icon_screen = "library";
 	icon_state = "oldcomp";
 	name = "Gamer Computer"
 	},
 /obj/item/toy/katana{
-	desc = "As seen in your favourite Japanese cartoon.";
+	desc = "Как в любимом японском мультфильме.";
 	name = "anime katana"
 	},
 /obj/structure/table/wood,
@@ -54551,7 +54551,7 @@
 "mpw" = (
 /obj/vehicle/sealed/mecha/working/ripley{
 	name = "APLU Big Bess";
-	desc = "An ailing, old, repurposed cargo hauler."
+	desc = "Больной, старый, перепрофилированный грузовой самосвал."
 	},
 /obj/effect/turf_decal/trimline/brown/filled/line{
 	dir = 1
@@ -56233,7 +56233,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_x = 32
 	},
 /turf/open/floor/plasteel/rivets/edge{
@@ -57456,7 +57456,7 @@
 /obj/effect/landmark/start/depsec/science,
 /obj/machinery/computer/security/telescreen{
 	name = "research telescreen";
-	desc = "A telescreen with access to the research division's camera network.";
+	desc = "Телекран с доступом к сети камер исследовательского отдела.";
 	network = list("rd");
 	pixel_x = 32
 	},
@@ -57758,7 +57758,7 @@
 	pixel_y = 32;
 	icon_state = "gym-left";
 	name = "Gym Encouragement Sign";
-	desc = "A sign of a hulking green man encouraging you to 'Unleash Your Inner Hulk'."
+	desc = "Знак огромного зеленого человечка, призывающего вас «раскрыть своего внутреннего Халка»."
 	},
 /obj/effect/turf_decal/trimline/brown/filled/line{
 	dir = 1
@@ -58384,7 +58384,7 @@
 	pixel_y = 32;
 	icon_state = "gym-right";
 	name = "Gym Encouragement Sign";
-	desc = "A sign of a hulking green man encouraging you to 'Unleash Your Inner Hulk'."
+	desc = "Знак огромного зеленого человечка, призывающего вас «раскрыть своего внутреннего Халка»."
 	},
 /turf/open/floor/plasteel/smooth/edge,
 /area/commons/fitness/recreation/entertainment)
@@ -58490,7 +58490,7 @@
 /mob/living/simple_animal/crab{
 	name = "Shuffle";
 	real_name = "Shuffle";
-	desc = "Oh no, it's him!";
+	desc = "О нет, это он!";
 	color = "#ff0000";
 	gender = "male"
 	},
@@ -58689,7 +58689,7 @@
 	pixel_y = 17
 	},
 /obj/structure{
-	desc = "This is the ship we're on. It's amazing what Nanotrasen can do once they actually put more than ten seconds of effort into their projects.";
+	desc = "Это корабль, на котором мы находимся. Удивительно, на что способны НаноТрейзен, если они действительно вложили в свои проекты более десяти секунд усилий.";
 	icon = 'icons/obj/machines/shuttle_manipulator.dmi';
 	icon_state = "hologram_whiteship";
 	light_color = "#2cb2e8";
@@ -58718,7 +58718,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity."
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях."
 	},
 /turf/closed/wall,
 /area/medical/coldroom)
@@ -59573,7 +59573,7 @@
 /mob/living/simple_animal/pet/dog/cheems{
 	name = "Markus";
 	real_name = "Markus";
-	desc = "The supply department's overfed yet still beloved dog."
+	desc = "Перекормленная, но все еще любимая собака отдела снабжения."
 	},
 /turf/open/floor/plasteel/rivets/edge{
 	dir = 8
@@ -60672,7 +60672,7 @@
 "nIC" = (
 /obj/structure/table,
 /obj/item/reagent_containers/food/drinks/bottle/orangejuice{
-	desc = "An emerald flask, from the Keeper's soul. High in vitamins!";
+	desc = "Изумрудная фляга из души Хранителя. Высокое содержание витаминов!";
 	name = "estus flask";
 	pixel_y = 4
 	},
@@ -61313,7 +61313,7 @@
 	pixel_y = 32;
 	icon_state = "gym-right";
 	name = "Gym Encouragement Sign";
-	desc = "A sign of a hulking green man encouraging you to 'Unleash Your Inner Hulk'."
+	desc = "Знак огромного зеленого человечка, призывающего вас «раскрыть своего внутреннего Халка»."
 	},
 /obj/structure/lattice/catwalk,
 /turf/open/space/basic,
@@ -61433,7 +61433,7 @@
 	},
 /obj/structure/table/wood/fancy/purple,
 /obj/item/folder/syndicate{
-	desc = "A folder stamped \"Top Secret - Property of Nanotrasen.\"";
+	desc = "Папка с грифом \"Совершенно секретно - Собственность НаноТрейзен.\"";
 	pixel_x = 3;
 	pixel_y = 6
 	},
@@ -65015,7 +65015,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "A sign that warns of dangerous particulates or gasses in the air, instructing you to wear internals.";
+	desc = "Знак, предупреждающий об опасных частицах или газах в воздухе и предписывающий носить внутренние средства.";
 	pixel_x = 32
 	},
 /turf/open/floor/plasteel/rivets,
@@ -65560,7 +65560,7 @@
 	},
 /obj/item/lighter{
 	color = "#d4af37";
-	desc = "Cap's Lucky Lighter. Given to him by NT staff for being the most capable person to secure the disk.";
+	desc = "Счастливая зажигалка Кэпа. Вручен ему сотрудниками NT как наиболее способный человек для защиты диска.";
 	name = "The Captain's Lucky Lighter";
 	pixel_x = 5;
 	pixel_y = 4
@@ -66932,7 +66932,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /turf/open/floor/engine,
 /area/tcommsat/computer)
@@ -69097,7 +69097,7 @@
 "pGJ" = (
 /mob/living/simple_animal/hostile/poison/giant_spider/hunter{
 	name = "scrawny spider";
-	desc = "Furry and black, it makes you shudder to look at it. This one has sparkling purple eyes, and looks abnormally thin and frail.";
+	desc = "Пушистый и черный, он заставляет содрогнуться, глядя на него. У этого сверкающие фиолетовые глаза, и он выглядит ненормально худым и хрупким.";
 	health = 60;
 	maxHealth = 60;
 	melee_damage_lower = 5;
@@ -69131,7 +69131,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = -32
 	},
 /obj/machinery/photocopier,
@@ -72305,7 +72305,7 @@
 	},
 /mob/living/simple_animal/pet/cat{
 	name = "Jerry";
-	desc = "Tom is VERY amused.";
+	desc = "Том ОЧЕНЬ удивлен.";
 	gender = "male"
 	},
 /turf/open/floor/wood,
@@ -72535,23 +72535,23 @@
 /area/hallway/secondary/entry/ferry_dock)
 "quY" = (
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/tank/internals/emergency_oxygen{
@@ -73654,7 +73654,7 @@
 /obj/structure/sign/warning{
 	icon_state = "heat";
 	name = "SUPERHEATED AIR sign";
-	desc = "A sign that warns of extremely hot air in the vicinity.";
+	desc = "Знак, предупреждающий о чрезвычайно жарком воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /obj/structure/rack,
@@ -74349,7 +74349,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_x = -32
 	},
 /turf/open/floor/wood/wood_large,
@@ -74443,7 +74443,7 @@
 /obj/structure/sign/basic{
 	icon_state = "telecomms2";
 	name = "Telecommunications sign";
-	desc = "A sign labelling an area where the station's radio and NTnet servers are stored.";
+	desc = "Знак, обозначающий место, где хранятся радиостанции и серверы NTnet.";
 	pixel_x = -32
 	},
 /obj/structure/reagent_dispensers/fueltank,
@@ -75073,7 +75073,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = -32
 	},
 /obj/machinery/status_display/ai{
@@ -77700,7 +77700,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /turf/open/floor/plasteel/dark/smooth/large,
 /area/science/server)
@@ -77922,7 +77922,7 @@
 /obj/structure/sign/warning{
 	icon_state = "testchamber";
 	name = "TESTING AREA sign";
-	desc = "A sign that warns of high-power testing equipment in the area.";
+	desc = "Знак, предупреждающий о наличии в этом районе мощного испытательного оборудования.";
 	pixel_y = 32
 	},
 /obj/structure/disposalpipe/segment{
@@ -79004,7 +79004,7 @@
 /mob/living/simple_animal/hostile/lizard{
 	name = "Gus";
 	real_name = "Gus";
-	desc = "The Research Department's beloved pet tegu.";
+	desc = "Любимый домашний тегу Исследовательского отдела.";
 	gender = "male"
 	},
 /turf/open/floor/plating/beach/coastline_t,
@@ -79113,7 +79113,7 @@
 /mob/living/simple_animal/pet/gondola{
 	name = "Funky";
 	real_name = "Funky";
-	desc = "Gondola is the silent walker. Having no hands he embodies the Taoist principle of wu-wei (non-action) while his smiling facial expression shows his utter and complete acceptance of the world as it is. Its hide is extremely valuable. This one seems a little skinny and attached to the Theater."
+	desc = "Гондола — бесшумный ходок. Не имея рук, он воплощает даосский принцип у-вэй (недействие), а его улыбающееся выражение лица показывает его полное и полное принятие мира таким, какой он есть. Его шкура чрезвычайно ценна. Этот кажется немного тощим и привязанным к Театру."
 	},
 /turf/open/floor/plasteel/smooth/herringbone,
 /area/service/theater)
@@ -79265,7 +79265,7 @@
 /obj/structure/sign/warning{
 	icon_state = "yessmoking";
 	name = "YES SMOKING sign";
-	desc = "A warning sign which reads 'YES SMOKING'.";
+	desc = "Предупреждающий знак с надписью «ДА КУРИТЬ».";
 	pixel_x = -32
 	},
 /obj/effect/turf_decal/siding/wood/thin{
@@ -79391,7 +79391,7 @@
 /mob/living/simple_animal/hostile/bear{
 	name = "Wojtek";
 	real_name = "Wojtek";
-	desc = "The bearer of Bluespace Artillery.";
+	desc = "Носитель блюспейс Артиллерии.";
 	faction = list("neutral");
 	vision_range = 0;
 	aggro_vision_range = 0;
@@ -81601,15 +81601,15 @@
 /area/medical/medbay/central)
 "swD" = (
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/tank/internals/emergency_oxygen{
@@ -82193,7 +82193,7 @@
 	pixel_x = 32;
 	icon_state = "lawyer";
 	name = "Legal Department sign";
-	desc = "A sign labelling an area where the Lawyers work, apply here for arrivals shuttle whiplash settlement."
+	desc = "Знак, обозначающий место, где работают юристы, подайте заявку здесь на урегулирование хлыстовой травмы при прилете."
 	},
 /obj/machinery/light/directional/east,
 /turf/open/floor/plasteel/smooth/edge{
@@ -83164,7 +83164,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "A sign that warns of dangerous particulates or gasses in the air, instructing you to wear internals.";
+	desc = "Знак, предупреждающий об опасных частицах или газах в воздухе и предписывающий носить внутренние средства.";
 	pixel_x = -32
 	},
 /turf/open/floor/plating,
@@ -85957,7 +85957,7 @@
 "twJ" = (
 /mob/living/simple_animal/bot/secbot/beepsky{
 	name = "Officer Beepsky";
-	desc = "It's Officer Beepsky! Powered by a potato and a shot of whiskey, and with a sturdier reinforced chassis, too.";
+	desc = "Это офицер Бипски! Он оснащен картошкой и порцией виски, а также имеет более прочное усиленное шасси.";
 	health = 45;
 	maxHealth = 45
 	},
@@ -86549,7 +86549,7 @@
 /obj/structure/table,
 /obj/effect/turf_decal/tile/dark/opposingcorners,
 /obj/machinery/microwave{
-	desc = "Cooks and boils stuff, somehow.";
+	desc = "Как-то готовит и варит что-нибудь.";
 	pixel_x = -2;
 	pixel_y = 5
 	},
@@ -87423,7 +87423,7 @@
 	pixel_x = 2;
 	pixel_y = 3;
 	name = "Internal Affairs records";
-	desc = "A densely compiled stack of Internal Affairs records, documenting various investigations, audits and disciplinary proceedings, extensively redacted under the authority of Central Command."
+	desc = "Плотно составленная стопка документов внутренних дел, документирующих различные расследования, проверки и дисциплинарные разбирательства, тщательно отредактированных под руководством Центрального командования."
 	},
 /turf/open/floor/carpet/green,
 /area/command/heads_quarters/ntr)
@@ -87486,7 +87486,7 @@
 /obj/structure/sign/directions/command{
 	icon_state = "direction_vault";
 	name = "vault sign";
-	desc = "A direction sign, pointing out which way the station's Vault is.";
+	desc = "Указатель направления, указывающий, в какой стороне находится хранилище станции.";
 	pixel_x = 32;
 	dir = 4
 	},
@@ -89003,7 +89003,7 @@
 /obj/structure/sign/directions/command{
 	icon_state = "direction_upload";
 	name = "upload sign";
-	desc = "A direction sign, pointing out which way the station's AI Upload is.";
+	desc = "Указатель направления, указывающий, в каком направлении находится загрузка ИИ станции.";
 	pixel_x = -32;
 	pixel_y = 8;
 	dir = 8
@@ -89327,7 +89327,7 @@
 /obj/structure/sign/basic{
 	icon_state = "aisat";
 	name = "AI Satellite sign";
-	desc = "A sign labelling the AI's heavily-fortified satellite.";
+	desc = "Знак, обозначающий сильно укрепленный спутник ИИ.";
 	pixel_x = -32
 	},
 /turf/open/floor/circuit,
@@ -89674,7 +89674,7 @@
 	pixel_x = -32;
 	icon_state = "direction_arrival";
 	name = "arrivals sign";
-	desc = "A direction sign, pointing out which way the arrivals shuttle dock is."
+	desc = "Указатель направления, указывающий, в каком направлении находится причал для шаттла прибытия."
 	},
 /obj/structure/sign/directions/dormsdirection{
 	pixel_x = -32;
@@ -91128,7 +91128,7 @@
 "uGY" = (
 /obj/effect/turf_decal/bot,
 /obj/machinery/chem_master/condimaster{
-	desc = "Looks like a knock-off chem-master. Perhaps useful for separating liquids when mixing drinks precisely. Also dispenses condiments.";
+	desc = "Выглядит как подделка химика. Возможно, пригодится для разделения жидкостей при точном смешивании напитков. Также дозирует приправы.";
 	name = "HoochMaster Deluxe"
 	},
 /obj/item/radio/intercom{
@@ -91504,7 +91504,7 @@
 /obj/structure/table/wood,
 /obj/structure/extinguisher_cabinet/directional/east,
 /obj/machinery/microwave{
-	desc = "Cooks and boils stuff, somehow.";
+	desc = "Как-то готовит и варит что-нибудь.";
 	pixel_x = -2;
 	pixel_y = 5
 	},
@@ -92061,7 +92061,7 @@
 /obj/structure/sign/warning{
 	icon_state = "chemdiamond";
 	name = "REACTIVE CHEMICALS sign";
-	desc = "A sign that warns of potentially reactive chemicals nearby, be they explosive, flammable, or acidic.";
+	desc = "Знак, предупреждающий о наличии поблизости потенциально реактивных химических веществ, будь то взрывоопасные, легковоспламеняющиеся или кислотные.";
 	pixel_x = 32
 	},
 /obj/machinery/camera{
@@ -92448,7 +92448,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /turf/open/floor/catwalk_floor/iron_smooth,
 /area/maintenance/department/medical/central)
@@ -93982,7 +93982,7 @@
 	},
 /obj/effect/decal/cleanable/generic{
 	name = "plastic shreds";
-	desc = "Bits of torn, broken, worthless plastic.";
+	desc = "Кусочки порванного, сломанного, бесполезного пластика.";
 	color = "#c6f4ff"
 	},
 /obj/effect/decal/cleanable/oil,
@@ -94238,7 +94238,7 @@
 /obj/structure/table/wood/fancy/royalblue,
 /obj/machinery/light/warm/directional/north,
 /obj/item/folder/syndicate{
-	desc = "A folder stamped \"Top Secret - Property of Nanotrasen.\"";
+	desc = "Папка с грифом \"Совершенно секретно - Собственность НаноТрейзен.\"";
 	pixel_y = 4
 	},
 /obj/item/pen/fourcolor{
@@ -95081,7 +95081,7 @@
 /obj/item/reagent_containers/spray{
 	pixel_x = 6;
 	name = "quantum hair dye";
-	desc = "Changes hair colour RANDOMLY! Don't forget to read the label!";
+	desc = "Меняет цвет волос СЛУЧАЙНО! Не забудьте прочитать этикетку!";
 	amount_per_transfer_from_this = 1;
 	possible_transfer_amounts = list(1,5);
 	volume = 50;
@@ -95227,7 +95227,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /turf/open/floor/plasteel/freezer,
 /area/service/kitchen/coldroom)
@@ -95408,7 +95408,7 @@
 /mob/living/simple_animal/hostile/carp/pet_carp{
 	name = "Shorki";
 	real_name = "Shorki";
-	desc = "A not so ferocious, fang bearing creature that resembles a shark. This one seems a little big for its tank.";
+	desc = "Не столь свирепое существо с клыками, напоминающее акулу. Этот кажется немного большим для своего танка.";
 	gender = "male";
 	AIStatus = 3
 	},
@@ -95566,7 +95566,7 @@
 /obj/structure/sign/basic{
 	icon_state = "aisat";
 	name = "AI Satellite sign";
-	desc = "A sign labelling the AI's heavily-fortified satellite.";
+	desc = "Знак, обозначающий сильно укрепленный спутник ИИ.";
 	pixel_x = -32
 	},
 /obj/machinery/light/cold/directional/west,
@@ -95910,7 +95910,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = -32
 	},
 /obj/effect/turf_decal/delivery/blue,
@@ -96488,7 +96488,7 @@
 /area/cargo/warehouse)
 "vMG" = (
 /obj/machinery/chem_master/condimaster{
-	desc = "Used to separate out liquids - useful for purifying botanical extracts. Also dispenses condiments.";
+	desc = "Используется для отделения жидкостей – полезен для очистки растительных экстрактов. Также дозирует приправы.";
 	name = "SapMaster XP"
 	},
 /turf/open/floor/plasteel/dark/smooth/large,
@@ -97113,7 +97113,7 @@
 	gender = "male";
 	name = "Walter";
 	real_name = "Walter";
-	desc = "It's Walter, he bites criminals just as well as he bites toddlers."
+	desc = "Это Уолтер, он кусает преступников так же хорошо, как и малышей."
 	},
 /turf/open/floor/carpet/blue,
 /area/command/blueshieldoffice)
@@ -100305,7 +100305,7 @@
 /obj/effect/decal/cleanable/dirt,
 /mob/living/simple_animal/hostile/poison/giant_spider/hunter{
 	name = "scrawny spider";
-	desc = "Furry and black, it makes you shudder to look at it. This one has sparkling purple eyes, and looks abnormally thin and frail.";
+	desc = "Пушистый и черный, он заставляет содрогнуться, глядя на него. У этого сверкающие фиолетовые глаза, и он выглядит ненормально худым и хрупким.";
 	health = 60;
 	maxHealth = 60;
 	melee_damage_lower = 5;
@@ -100379,12 +100379,12 @@
 /obj/structure/bed/dogbed{
 	anchored = 1;
 	name = "McGriff's bed";
-	desc = "McGriff's bed, because even crimefighters sometimes need a nap."
+	desc = "Кровать МакГриффа, потому что даже борцам с преступностью иногда нужно вздремнуть."
 	},
 /mob/living/simple_animal/pet/dog/pug{
 	name = "McGriff";
 	real_name = "McGriff";
-	desc = "This dog can tell something smells around here, and that something is CRIME!"
+	desc = "Эта собака может сказать, что здесь что-то пахнет, и это ПРЕСТУПЛЕНИЕ!"
 	},
 /obj/item/key/security,
 /obj/structure/cable/yellow{
@@ -101009,7 +101009,7 @@
 /obj/structure/sign/basic{
 	icon_state = "vault";
 	name = "Vault sign";
-	desc = "A sign labelling a saferoom where the station's resources and self-destruct are secured.";
+	desc = "Знак, обозначающий безопасную комнату, где находятся ресурсы станции и система самоуничтожения.";
 	pixel_x = 32
 	},
 /obj/structure/lattice/catwalk,
@@ -102488,7 +102488,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = -32
 	},
 /turf/open/floor/carpet/blue,
@@ -103497,7 +103497,7 @@
 /obj/structure/sign/basic{
 	icon_state = "aisat";
 	name = "AI Satellite sign";
-	desc = "A sign labelling the AI's heavily-fortified satellite.";
+	desc = "Знак, обозначающий сильно укрепленный спутник ИИ.";
 	pixel_y = 32
 	},
 /obj/machinery/light/cold/directional/north,
@@ -103672,7 +103672,7 @@
 "xvV" = (
 /obj/structure/table/reinforced,
 /obj/machinery/microwave{
-	desc = "Cooks and boils stuff, somehow.";
+	desc = "Как-то готовит и варит что-нибудь.";
 	pixel_x = -2;
 	pixel_y = 5
 	},
@@ -105071,7 +105071,7 @@
 	dir = 4;
 	icon_state = "direction_lavaland";
 	name = "lava sign";
-	desc = "A direction sign, pointing out which way the hot stuff is.";
+	desc = "Указатель направления, указывающий, в каком направлении находится горячее.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/rivets/edge,
@@ -105718,7 +105718,7 @@
 /mob/living/simple_animal/chicken/rabbit/normal{
 	name = "Daisy";
 	real_name = "Daisy";
-	desc = "The Curator's pet bnuuy.";
+	desc = "Любимчик Куратора бнууй.";
 	gender = "female"
 	},
 /turf/open/floor/carpet,
@@ -107269,7 +107269,7 @@
 "ykO" = (
 /obj/structure/closet/secure_closet/personal/cabinet,
 /obj/item/clothing/suit/jacket{
-	desc = "All the class of a trenchcoat without the security fibers.";
+	desc = "Полный класс плаща без защитных волокон.";
 	icon_state = "detective";
 	name = "trenchcoat"
 	},

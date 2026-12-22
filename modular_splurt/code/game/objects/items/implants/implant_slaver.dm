@@ -1,6 +1,6 @@
 /obj/item/implant/slaver
 	name = "emergency teleport implant"
-	desc = "Returns you to the slave hideout (single use)."
+	desc = "Возвращает вас в убежище рабов (одноразовое использование)."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "implant"
 

@@ -9,7 +9,7 @@
 	name = "chef's hat"
 	item_state = "chef"
 	icon_state = "chef"
-	desc = "The commander in chef's head wear."
+	desc = "Командир в поварском головном уборе."
 	strip_delay = 10
 	equip_delay_other = 10
 	dynamic_hair_suffix = ""
@@ -29,7 +29,7 @@
 //Captain
 /obj/item/clothing/head/caphat
 	name = "captain's hat"
-	desc = "It's good being the king."
+	desc = "Хорошо быть королём."
 	icon_state = "captain"
 	item_state = "that"
 	flags_inv = 0
@@ -42,14 +42,14 @@
 //Captain: This is no longer space-worthy
 /obj/item/clothing/head/caphat/parade
 	name = "captain's parade cap"
-	desc = "Worn only by Captains with an abundance of class."
+	desc = "Носят только капитаны высокого класса."
 	icon_state = "cap_parade"
 
 	dog_fashion = null
 
 /obj/item/clothing/head/caphat/beret
 	name = "captain's beret"
-	desc = "A beret fit for a leader."
+	desc = "Берет, достойный лидера."
 	icon_state = "capberet"
 	dynamic_hair_suffix = ""
 
@@ -57,20 +57,20 @@
 
 /obj/item/clothing/head/caphat/beret/white
 	name = "captain's white beret"
-	desc = "A white beret fit for a leader."
+	desc = "Белый берет, достойный лидера."
 	icon_state = "beret_captain_white"
 
 //Head of Personnel
 /obj/item/clothing/head/hopcap
 	name = "head of personnel's cap"
 	icon_state = "hopcap"
-	desc = "The symbol of true bureaucratic micromanagement."
+	desc = "Символ настоящего бюрократического микроменеджмента."
 	armor_type = /datum/armor/hopcap
 	dog_fashion = /datum/dog_fashion/head/hop
 
 /obj/item/clothing/head/hopcap/beret
 	name = "head of personnel's beret"
-	desc = "The symbol of true bureaucratic micromanagement, although in a fancy form."
+	desc = "Символ настоящего бюрократического микроменеджмента, хотя и в причудливой форме."
 	icon_state = "hopberet"
 	dynamic_hair_suffix = ""
 
@@ -78,13 +78,13 @@
 
 /obj/item/clothing/head/hopcap/beret/white
 	name = "head of personnel's white beret"
-	desc = "The symbol of true bureaucratic micromanagement, although in a fancy form."
+	desc = "Символ настоящего бюрократического микроменеджмента, хотя и в причудливой форме."
 	icon_state = "beret_white_hop"
 
 //Chaplain
 /obj/item/clothing/head/nun_hood
 	name = "nun hood"
-	desc = "Maximum piety in this star system."
+	desc = "Максимальное благочестие в этой звездной системе."
 	icon_state = "nun_hood"
 	flags_inv = HIDEHAIR
 	flags_cover = HEADCOVERSEYES
@@ -92,7 +92,7 @@
 //Detective
 /obj/item/clothing/head/fedora/det_hat
 	name = "detective's fedora"
-	desc = "There's only one man who can sniff out the dirty stench of crime, and he's likely wearing this hat."
+	desc = "Есть только один человек, который может учуять грязный запах преступности, и он, скорее всего, носит эту шляпу."
 	armor_type = /datum/armor/det_hat
 	icon_state = "detective"
 	var/candy_cooldown = 0
@@ -123,28 +123,28 @@
 //Mime
 /obj/item/clothing/head/beret
 	name = "beret"
-	desc = "A beret, a mime's favorite headwear."
+	desc = "Берет – любимый головной убор мима."
 	icon_state = "beret"
 	dog_fashion = /datum/dog_fashion/head/beret
 	dynamic_hair_suffix = ""
 
 /obj/item/clothing/head/beret/black
 	name = "black beret"
-	desc = "A black beret, perfect for war veterans and dark, brooding, anti-hero mimes."
+	desc = "Черный берет идеально подходит для ветеранов войны и мрачных, задумчивых мимов-антигероев."
 	icon_state = "beretblack"
 
 /obj/item/clothing/head/beret/purple
 	name = "purple beret"
-	desc = "A purple beret."
+	desc = "Фиолетовый берет."
 	icon_state = "beret_purple"
 
 /obj/item/clothing/head/beret/blue
 	name = "blue beret"
-	desc = "A blue beret"
+	desc = "Синий берет"
 	icon_state = "beret_blue"
 
 /obj/item/clothing/head/beret/highlander
-	desc = "That was white fabric. <i>Was.</i>"
+	desc = "Это была белая ткань. <i>Was.</i>"
 	dog_fashion = null //THIS IS FOR SLAUGHTER, NOT PUPPIES
 
 /obj/item/clothing/head/beret/highlander/Initialize(mapload)
@@ -155,7 +155,7 @@
 
 /obj/item/clothing/head/HoS
 	name = "head of security cap"
-	desc = "The robust standard-issue cap of the Head of Security. For showing the officers who's in charge."
+	desc = "Прочная стандартная фуражка начальника службы безопасности. За то, что показал офицерам, кто здесь главный."
 	icon_state = "hoscap"
 	armor_type = /datum/armor/command_and_security
 	strip_delay = 80
@@ -163,25 +163,25 @@
 
 /obj/item/clothing/head/HoS/syndicate
 	name = "Syndicate Cap"
-	desc = "A black cap fit for a high ranking syndicate officer."
+	desc = "Черная кепка, подходящая для высокопоставленного офицера синдиката."
 
 /obj/item/clothing/head/HoS/beret
 	name = "head of security beret"
-	desc = "A robust beret for the Head of Security, for looking stylish while not sacrificing protection."
+	desc = "Прочный берет для начальника службы безопасности: он выглядит стильно, не жертвуя при этом защитой."
 	icon_state = "hosberetblack"
 
 /obj/item/clothing/head/HoS/beret/officer
 	name = "Head of Security Officer Beret"
-	desc = "A robust beret for the Head of Security, for looking stylish while not sacrificing protection."
+	desc = "Прочный берет для начальника службы безопасности: он выглядит стильно, не жертвуя при этом защитой."
 	icon_state = "beret_centcom_officer"
 
 /obj/item/clothing/head/HoS/beret/syndicate
 	name = "syndicate beret"
-	desc = "A black beret with thick armor padding inside. Stylish and robust."
+	desc = "Черный берет с толстой броневой подкладкой внутри. Стильный и надежный."
 
 /obj/item/clothing/head/warden
 	name = "warden's police hat"
-	desc = "It's a special armored hat issued to the Warden of a security force. Protects the head from impacts."
+	desc = "Это специальная бронированная фуражка, выдаваемая начальнику службы безопасности. Защищает голову от ударов."
 	icon_state = "policehelm"
 	armor_type = /datum/armor/warden
 	strip_delay = 60
@@ -189,7 +189,7 @@
 
 /obj/item/clothing/head/warden/drill
 	name = "warden's campaign hat"
-	desc = "A special armored campaign hat with the security insignia emblazoned on it. Uses reinforced fabric to offer sufficient protection. Has the letters 'FMJ' enscribed on its side."
+	desc = "Специальная бронированная фуражка с нанесенными на нее знаками безопасности. Использует армированную ткань для обеспечения достаточной защиты. На боковой стороне написаны буквы «FMJ»."
 	icon_state = "wardendrill"
 	item_state = "wardendrill"
 	dog_fashion = null
@@ -197,7 +197,7 @@
 
 /obj/item/clothing/head/warden/campaignhat
 	name = "sheriff department's campaign hat"
-	desc = "A formal, broad-brimmed hat of the local sheriff's office, with its insignia emblazoned on it. Usually worn by the sheriff and its subordinates."
+	desc = "Формальная широкополая шляпа местного шерифа с красующимися на ней знаками отличия. Обычно носят шериф и его подчиненные."
 	icon_state = "campaignhat"
 	item_state = "campaignhat"
 	dog_fashion = null
@@ -263,7 +263,7 @@
 
 /obj/item/clothing/head/beret/sec
 	name = "security beret"
-	desc = "A robust beret with the security insignia emblazoned on it. Uses reinforced fabric to offer sufficient protection."
+	desc = "Прочный берет с вышитыми на нем знаками безопасности. Использует армированную ткань для обеспечения достаточной защиты."
 	icon_state = "beret_badge"
 	armor_type = /datum/armor/beret_sec_and_brigdoc_and_helmet
 	strip_delay = 60
@@ -271,17 +271,17 @@
 
 /obj/item/clothing/head/beret/sec/navyhos
 	name = "head of security's beret"
-	desc = "A special beret with the Head of Security's insignia emblazoned on it. A symbol of excellence, a badge of courage, a mark of distinction."
+	desc = "Специальный берет, на котором красовался знак отличия начальника службы безопасности. Символ совершенства, знак мужества, знак отличия."
 	icon_state = "hosberet"
 
 /obj/item/clothing/head/beret/sec/navywarden
 	name = "warden's beret"
-	desc = "A special beret with the Warden's insignia emblazoned on it. For wardens with class."
+	desc = "Особый берет с гербом Стража. Для надзирателей с классом."
 	icon_state = "wardenberet"
 
 /obj/item/clothing/head/beret/sec/navywarden/syndicate
 	name = "Master at Arms' Beret"
-	desc = "Surprisingly stylish, if you lived in a silent impressionist film."
+	desc = "Удивительно стильно, если ты жил в немом импрессионистском фильме."
 	color = "#353535"
 	icon_state = "beret_badge"
 	armor_type = /datum/armor/head_syndicate
@@ -289,61 +289,61 @@
 
 /obj/item/clothing/head/beret/sec/corporatewarden
 	name = "warden's corporate beret"
-	desc = "A special beret with the Warden's insignia emblazoned on it. For wardens with class."
+	desc = "Особый берет с гербом Стража. Для надзирателей с классом."
 	icon_state = "beret_corporate_warden"
 
 /obj/item/clothing/head/beret/sec/navyofficer
-	desc = "A special beret with the security insignia emblazoned on it. For officers with class."
+	desc = "Специальный берет с нанесенными на него знаками различия безопасности. Для офицеров с классом."
 	icon_state = "officerberet"
 
 //Curator
 /obj/item/clothing/head/fedora/curator
 	name = "treasure hunter's fedora"
-	desc = "You got red text today kid, but it doesn't mean you have to like it."
+	desc = "Сегодня тебе пришло красное сообщение, малыш, но это не значит, что оно тебе должно нравиться."
 	icon_state = "curator"
 
 //Chief Medical Officer
 /obj/item/clothing/head/beret/cmo
 	name = "chief medical officer's beret"
-	desc = "A fancy beret with a green cross, signifying your status in the station's medbay."
+	desc = "Роскошный берет с зеленым крестом, обозначающим ваш статус в медотсеке станции."
 	icon_state = "cmoberet"
 
 /obj/item/clothing/head/beret/cmo/blue
 	name = "chief medical officer's blue beret"
-	desc = "A fancy beret with a blue and white cross, try not to be chief malpractice officer in it."
+	desc = "Модный берет с сине-белым крестом, постарайтесь в нем не оказаться начальником службы врачебной халатности."
 	icon_state = "beret_blue_cmo"
 
 //Medical
 /obj/item/clothing/head/beret/med
 	name = "medical officer's beret"
-	desc = "A fancy beret with a blue cross, smells sterile"
+	desc = "Модный берет с синим крестом, пахнет стерильностью."
 	icon_state = "beret_med"
 
 /obj/item/clothing/head/beret/medical
 	name = "medical beret"
-	desc = "A medical-flavored beret for the doctor in you!"
+	desc = "Берет с медицинским вкусом для врача внутри вас!"
 	icon_state = "beret_med"
 
 /obj/item/clothing/head/beret/medical/paramedic
 	name = "paramedic beret"
-	desc = "For finding corpses in style!"
+	desc = "За стильный поиск трупов!"
 	icon_state = "beret_paramedic"
 	item_state = "beret_paramedic"
 
 /obj/item/clothing/head/beret/chem
 	name = "chemist's beret"
-	desc = "A fancy beret with a orange beaker, you're not sure if you should smell it"
+	desc = "Модный берет с оранжевым стаканчиком, не уверен, стоит ли его нюхать."
 	icon_state = "beret_chem"
 
 /obj/item/clothing/head/beret/viro
 	name = "virologist's beret"
-	desc = "A fancy beret with a green gross, hopefully it's virus free!"
+	desc = "Модный берет с зеленым оптом, надеюсь, без вирусов!"
 	icon_state = "beret_viro"
 
 //Research Director
 /obj/item/clothing/head/beret/rd
 	name = "research director's beret"
-	desc = "A beret worn only by highly intelligent people."
+	desc = "Берет носят только высокоинтеллектуальные люди."
 	icon_state = "rdberet"
 
 
@@ -351,48 +351,48 @@
 //Scientist
 /obj/item/clothing/head/beret/sci
 	name = "scientist's beret"
-	desc = "A Scientist's beret, looks like it's covered in slime."
+	desc = "Берет ученого выглядит так, словно покрыт слизью."
 	icon_state = "beret_sci"
 
 //Roboticist
 /obj/item/clothing/head/beret/robo
 	name = "roboticist's beret"
-	desc = "A Roboticist's beret, almost more oil than hat."
+	desc = "Берет робототехника, масла в нем почти больше, чем в шляпе."
 	icon_state = "beret_robot"
 
 
 //Chief Engineer
 /obj/item/clothing/head/beret/ce
 	name = "chief engineer's beret"
-	desc = "A beret that will surely make you look way cooler than a hard hat, although lack of protection is the price."
+	desc = "Берет, в котором вы наверняка будете выглядеть намного круче, чем каска, хотя цена — отсутствие защиты."
 	icon_state = "ceberet"
 
 /obj/item/clothing/head/beret/ce/white
 	name = "chief engineer's white beret"
-	desc = "A beret that will surely make you look way cooler than a hard hat, although lack of protection is the price."
+	desc = "Берет, в котором вы наверняка будете выглядеть намного круче, чем каска, хотя цена — отсутствие защиты."
 	icon_state = "beret_ce_white"
 
 //Atmos
 /obj/item/clothing/head/beret/atmos
 	name = "atmospheric technician's beret"
-	desc = "An Atmospheric Technician's beret. Smells like plasma fire."
+	desc = "Берет атмосферного техника. Пахнет плазмой."
 	icon_state = "beret_atmos"
 
 //Engineer
 /obj/item/clothing/head/beret/eng
 	name = "engineer's beret"
-	desc = "An Engineer's beret, try not to lose it to space wind."
+	desc = "Берет инженера, постарайтесь не потерять его из-за космического ветра."
 	icon_state = "beret_engineering"
 
 //Quartermaster
 /obj/item/clothing/head/beret/qm
 	name = "quartermaster's beret"
-	desc = "This headwear shows off your Cargonian leadership"
+	desc = "Этот головной убор демонстрирует ваше каргонианское лидерство."
 	icon_state = "qmberet"
 
 /obj/item/clothing/head/beret/durathread
 	name = "durathread beret"
-	desc =  "A beret made from durathread, its resilient fibres provide some protection to the wearer."
+	desc =  "Берет сделан из дюратрида, его эластичные волокна обеспечивают некоторую защиту владельцу."
 	icon_state = "beretdurathread"
 	armor_type = /datum/armor/beret_head_durathread
 

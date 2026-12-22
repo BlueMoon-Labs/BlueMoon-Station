@@ -1,6 +1,6 @@
 /obj/item/small_delivery/silo_multitool
 	name = "Cargonia gift"
-	desc = "Special gift from Cargot to Head of Scientific Shenanigans."
+	desc = "Особый подарок от Каргота руководителю научного отдела."
 	w_class = WEIGHT_CLASS_SMALL
 	var/unwrap_count = 0 //просто небольшая шутка
 	var/times_to_unwrap = 1 //количество раз нужное для разматывания подарка
@@ -41,7 +41,7 @@
 
 /obj/item/multitool/silo
 	name = "multitool"
-	desc = "Used for pulsing wires to test which to cut. Not recommended by doctors. /br It is exactly a unique gift of Cargonia with a pre-installed buffer with station silo"
+	desc = "Используется для пульсации проводов, чтобы проверить, какой из них следует разрезать. Не рекомендуется врачами. /br Это именно уникальный подарок Каргонии с предустановленным буфером со станционным бункером."
 
 /obj/item/multitool/silo/Initialize(mapload)
 	. = ..()

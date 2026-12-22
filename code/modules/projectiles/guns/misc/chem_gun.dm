@@ -2,7 +2,7 @@
 //this is meant to hold reagents/obj/item/gun/syringe
 /obj/item/gun/chem
 	name = "Reagent Repeater"
-	desc = "A Nanotrasen smartdart repeater rifle, modified to automatically synthesize piercing darts."
+	desc = "Умная многозарядная винтовка НаноТрейзен, модифицированная для автоматического синтеза колющих дротиков."
 	icon_state = "chemgun"
 	item_state = "chemgun"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -108,7 +108,7 @@
 //Smart dart version of the reagent launcher
 /obj/item/gun/chem/smart
 	name = "Smartdart repeater rifle"
-	desc = "An experimental improved version of the smartdart rifle. It synthesizes medicinal smart darts which it fills using an inserted hypovial. It can accommodate both large and small hypovials."
+	desc = "Экспериментальная улучшенная версия смарт-дротика. Он синтезирует медицинские умные дротики, которые наполняет с помощью вставленного гиповиала. В нем можно разместить как большие, так и маленькие гиповиалы."
 	icon_state = "chemgunrepeater"
 	item_state = "syringegun"
 

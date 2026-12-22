@@ -67,7 +67,7 @@
 
 /obj/item/blackbox
 	name = "The Blackbox"
-	desc = "A strange relic, capable of recording data on extradimensional vertices. It lives inside the blackbox recorder for safe keeping."
+	desc = "Странная реликвия, способная записывать данные о вершинах экстрамерности. Он находится внутри черного ящика для безопасного хранения."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "blackcube"
 	w_class = WEIGHT_CLASS_BULKY
@@ -84,7 +84,7 @@
 	icon = 'icons/obj/machines/research.dmi'
 	icon_state = "server"
 	name = "Messaging Server"
-	desc = "A machine that attempts to gather the secret knowledge of the universe."
+	desc = "Машина, которая пытается собрать тайные знания Вселенной."
 	density = TRUE
 	use_power = IDLE_POWER_USE
 	idle_power_usage = 10

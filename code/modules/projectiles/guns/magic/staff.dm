@@ -6,7 +6,7 @@
 
 /obj/item/gun/magic/staff/change
 	name = "staff of change"
-	desc = "An artefact that spits bolts of coruscating energy which cause the target's very form to reshape itself."
+	desc = "Артефакт, выплескивающий заряды сверкающей энергии, заставляющие саму форму цели изменять свою форму."
 	fire_sound = 'sound/magic/staff_change.ogg'
 	ammo_type = /obj/item/ammo_casing/magic/change
 	icon_state = "staffofchange"
@@ -14,7 +14,7 @@
 
 /obj/item/gun/magic/staff/animate
 	name = "staff of animation"
-	desc = "An artefact that spits bolts of life-force which causes objects which are hit by it to animate and come to life! This magic doesn't affect machines."
+	desc = "Артефакт, выплевывающий заряды жизненной силы, заставляющие объекты, на которые он попадает, оживляться и оживать! Эта магия не действует на машины."
 	fire_sound = 'sound/magic/staff_animation.ogg'
 	ammo_type = /obj/item/ammo_casing/magic/animate
 	icon_state = "staffofanimation"
@@ -22,7 +22,7 @@
 
 /obj/item/gun/magic/staff/healing
 	name = "staff of healing"
-	desc = "An artefact that spits bolts of restoring magic which can remove ailments of all kinds and even raise the dead."
+	desc = "Артефакт, извергающий заряды восстанавливающей магии, которые могут избавить от всех недугов и даже воскрешать мертвых."
 	fire_sound = 'sound/magic/staff_healing.ogg'
 	ammo_type = /obj/item/ammo_casing/magic/heal
 	icon_state = "staffofhealing"
@@ -34,7 +34,7 @@
 
 /obj/item/gun/magic/staff/chaos
 	name = "staff of chaos"
-	desc = "An artefact that spits bolts of chaotic magic that can potentially do anything."
+	desc = "Артефакт, извергающий заряды хаотической магии, потенциально способные на все."
 	fire_sound = 'sound/magic/staff_chaos.ogg'
 	ammo_type = /obj/item/ammo_casing/magic/chaos
 	icon_state = "staffofchaos"
@@ -52,7 +52,7 @@
 
 /obj/item/gun/magic/staff/door
 	name = "staff of door creation"
-	desc = "An artefact that spits bolts of transformative magic that can create doors in walls."
+	desc = "Артефакт, извергающий заряды трансформирующей магии, которые могут создавать двери в стенах."
 	fire_sound = 'sound/magic/staff_door.ogg'
 	ammo_type = /obj/item/ammo_casing/magic/door
 	icon_state = "staffofdoor"
@@ -63,7 +63,7 @@
 
 /obj/item/gun/magic/staff/honk
 	name = "staff of the honkmother"
-	desc = "Honk."
+	desc = "Посигнальте."
 	fire_sound = 'sound/items/airhorn.ogg'
 	ammo_type = /obj/item/ammo_casing/magic/honk
 	icon_state = "honker"
@@ -73,7 +73,7 @@
 
 /obj/item/gun/magic/staff/spellblade
 	name = "spellblade"
-	desc = "A deadly combination of laziness and boodlust, this blade allows the user to dismember their enemies without all the hard work of actually swinging the sword."
+	desc = "Смертоносное сочетание лени и жажды крови, этот клинок позволяет пользователю расчленять своих врагов без тяжелой работы по размахиванию мечом."
 	fire_sound = 'sound/magic/fireball.ogg'
 	ammo_type = /obj/item/ammo_casing/magic/spellblade
 	icon_state = "spellblade"
@@ -105,7 +105,7 @@
 
 /obj/item/gun/magic/staff/locker
 	name = "staff of the locker"
-	desc = "An artefact that expells encapsulating bolts, for incapacitating thy enemy."
+	desc = "Артефакт, выпускающий изолирующие болты, выводящие из строя вашего врага."
 	fire_sound = 'sound/magic/staff_change.ogg'
 	ammo_type = /obj/item/ammo_casing/magic/locker
 	icon_state = "locker"

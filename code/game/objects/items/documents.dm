@@ -1,6 +1,6 @@
 /obj/item/documents
 	name = "secret documents"
-	desc = "\"Совершенно Секретно\" documents."
+	desc = "Документы с грифом \"Совершенно секретно\"."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "docs_generic"
 	item_state = "paper"

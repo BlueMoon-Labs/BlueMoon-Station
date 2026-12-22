@@ -1,6 +1,6 @@
 /obj/structure/falsewall/wood/shadow
 	name = "shadow wall"
-	desc = "A wall with shadow wood plating."
+	desc = "Стена с обшивкой из темного дерева."
 	icon = 'modular_splurt/icons/turf/walls/wall_shadow.dmi'
 	icon_state = "shadow"
 	mineral = /obj/item/stack/sheet/mineral/wood/shadow
@@ -10,7 +10,7 @@
 
 /obj/structure/falsewall/wood/mushroom
 	name = "mushroom wall"
-	desc = "A wall with mushroom plating."
+	desc = "Стена с грибовидной обшивкой."
 	icon = 'modular_splurt/icons/turf/walls/wall_mushwood.dmi'
 	icon_state = "mushwood"
 	mineral = /obj/item/stack/sheet/mineral/wood/mushroom

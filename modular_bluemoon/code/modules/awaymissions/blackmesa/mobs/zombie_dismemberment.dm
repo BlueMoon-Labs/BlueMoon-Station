@@ -60,7 +60,7 @@
 
 /mob/living/simple_animal/hostile/infected/modular
 	name = "infected scientist"
-	desc = "A horrifying mutated research scientist with modular decaying limbs."
+	desc = "Ужасающий мутировавший учёный-исследователь с модульными разлагающимися конечностями."
 	icon = 'modular_bluemoon/icons/mob/gibsnguts/infected.dmi'
 	icon_state = "sci_body"
 	icon_living = "sci_body"

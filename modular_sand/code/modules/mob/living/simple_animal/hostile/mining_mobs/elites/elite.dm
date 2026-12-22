@@ -33,7 +33,7 @@
 		to_chat(E, span_big(span_bold("Note that you now share the loyalties of [user].  You are expected not to intentionally sabotage their faction unless commanded to!")))
 		E.maxHealth *= 0.5
 		E.health = E.maxHealth
-		E.desc = "[E.desc]  However, this one appears appears less wild in nature, and calmer around people."
+		E.desc = "[E.desc] Однако по своей природе этот кажется менее диким и более спокойным среди людей."
 		E.sentience_type = SENTIENCE_ORGANIC
 		E.owner = user
 		qdel(src)

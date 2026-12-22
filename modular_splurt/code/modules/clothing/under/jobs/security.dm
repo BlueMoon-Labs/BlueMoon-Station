@@ -11,7 +11,7 @@
 
 /obj/item/clothing/under/rank/security/officer/metrocop
 	name = "Civil Protection Jumpsuit"
-	desc = "Pick up that can."
+	desc = "Возьмите эту банку."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/uniform_digi.dmi'
@@ -21,7 +21,7 @@
 
 /obj/item/clothing/under/rank/security/officer/peacekeeper
 	name = "security peacekeeper jumpsuit"
-	desc = "Keeping the peace, one baton at a time."
+	desc = "Сохраняя мир, по одной дубинке за раз."
 	icon_state = "policecadetalt"
 	item_state = "policecadetalt"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_ALL_TAURIC
@@ -35,7 +35,7 @@
 
 /obj/item/clothing/under/rank/security/head_of_security/peacekeeper
 	name = "head of security's peacekeeper jumpsuit"
-	desc = "Keeping the peace, one baton at a time."
+	desc = "Сохраняя мир, по одной дубинке за раз."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/uniform_digi.dmi'
@@ -50,7 +50,7 @@
 
 /obj/item/clothing/under/rank/security/warden/peacekeeper
 	name = "warden's peacekeeper jumpsuit"
-	desc = "Keeping the peace, one baton at a time."
+	desc = "Сохраняя мир, по одной дубинке за раз."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/uniform_digi.dmi'

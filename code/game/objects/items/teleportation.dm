@@ -12,7 +12,7 @@
  */
 /obj/item/locator
 	name = "bluespace locator"
-	desc = "Used to track portable teleportation beacons and targets with embedded tracking implants."
+	desc = "Используется для отслеживания переносных телепортационных маяков и целей со встроенными имплантатами слежения."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "locator"
 	var/temp = null
@@ -96,7 +96,7 @@
  */
 /obj/item/hand_tele
 	name = "hand tele"
-	desc = "A portable item using blue-space technology."
+	desc = "Портативный предмет, использующий технологию синего космоса."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "hand_tele"
 	item_state = "electronic"

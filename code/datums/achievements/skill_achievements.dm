@@ -4,7 +4,7 @@
 
 /datum/award/achievement/skill/legendary_miner
 	name = "Legendary miner"
-	desc = "No mere rock can stop me!"
+	desc = "Никакой камень меня не остановит!"
 	database_id = MEDAL_LEGENDARY_MINER
 	icon = "mining"
 

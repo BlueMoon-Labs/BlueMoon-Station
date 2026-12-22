@@ -1,6 +1,6 @@
 /obj/item/antag_spawner/monkey_agent
 	name = "monkey agent beacon"
-	desc = "Call up some backup from ARC for monkey mayhem."
+	desc = "Вызовите кого-нибудь из ARC на случай обезьяньего хаоса."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "locator"
 

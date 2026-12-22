@@ -1,5 +1,5 @@
 /obj/item/clothing/head/helmet/hephaestus
-	desc = "A hephaestus made by Hephaestus Industries. Comfy, reliable and, most importantly, fucking stylish! You can also apply a helmet cover for free."
+	desc = "Гефест производства Hephaestus Industries. Удобный, надежный и самое главное чертовски стильный! Вы также можете бесплатно применить чехол для шлема."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
 	icon_state = "hephaestus"
@@ -51,7 +51,7 @@
 
 /obj/item/clothing/head/helmet/biker
 	name = "biker helmet"
-	desc = "A durable biker helmet. You suddenly get unusual subtle neon retrowave vibes with a smell of blood."
+	desc = "Прочный байкерский шлем. Вы внезапно ощутите необычные тонкие неоновые ретроволновые вибрации с запахом крови."
 	armor_type = /datum/armor/biker
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'

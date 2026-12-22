@@ -1,6 +1,6 @@
 /client/proc/log_viewer()
 	set name = "Log Viewer"
-	set desc = "Opens the TGUI log viewer"
+	set desc = "Открывает средство просмотра журнала TGUI."
 	set category = "Admin.Game"
 
 	if(!check_rights(R_ADMIN))

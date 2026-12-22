@@ -14,7 +14,7 @@
 
 /obj/item/clothing/under/rank/civilian/clown/clussy_outfit
 	name = "Clussy outfit"
-	desc = "Uniform for clowns who really enjoy being honked."
+	desc = "Униформа для клоунов, которым очень нравится, когда им сигналят."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "clussy_outfit"

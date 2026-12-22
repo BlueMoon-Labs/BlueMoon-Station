@@ -10,7 +10,7 @@ Self-sustaining extracts:
 
 /obj/item/autoslime
 	name = "autoslime"
-	desc = "It resembles a normal slime extract, but seems filled with a strange, multi-colored fluid."
+	desc = "Он напоминает обычный экстракт слизи, но кажется наполненным странной разноцветной жидкостью."
 	var/obj/item/slime_extract/extract
 
 //Just divides into the actual item.

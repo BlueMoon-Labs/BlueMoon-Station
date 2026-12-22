@@ -25,7 +25,7 @@ Difficulty: Very Hard
 
 /mob/living/simple_animal/hostile/megafauna/colossus
 	name = "colossus"
-	desc = "A monstrous creature protected by heavy shielding."
+	desc = "Чудовищное существо, защищенное тяжелым щитом."
 	health = 3000
 	maxHealth = 3000
 	attack_verb_continuous = "judges"
@@ -104,7 +104,7 @@ Difficulty: Very Hard
 
 /obj/effect/temp_visual/at_shield
 	name = "anti-toolbox field"
-	desc = "A shimmering forcefield protecting the colossus."
+	desc = "Мерцающее силовое поле защищает колосса."
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "at_shield2"
 	layer = FLY_LAYER
@@ -251,7 +251,7 @@ Difficulty: Very Hard
 /obj/item/gps/internal/colossus
 	icon_state = null
 	gpstag = "Angelic Signal"
-	desc = "Get in the fucking robot."
+	desc = "Садись в чертового робота."
 	invisibility = 100
 
 
@@ -260,7 +260,7 @@ Difficulty: Very Hard
 
 /obj/machinery/smartfridge/black_box
 	name = "black box"
-	desc = "A completely indestructible chunk of crystal, rumoured to predate the start of this universe. It looks like you could store things inside it."
+	desc = "Совершенно неразрушимый кусок кристалла, который, по слухам, появился еще до начала этой вселенной. Похоже, внутри него можно хранить вещи."
 	icon = 'icons/obj/lavaland/artefacts.dmi'
 	icon_state = "blackbox"
 	light_range = 8
@@ -378,7 +378,7 @@ GLOBAL_VAR(blackbox_smartfridge)
 
 /obj/machinery/anomalous_crystal
 	name = "anomalous crystal"
-	desc = "A strange chunk of crystal, being in the presence of it fills you with equal parts excitement and dread."
+	desc = "Странный кусок кристалла, присутствие которого наполняет вас в равной степени волнением и страхом."
 	var/observer_desc = "Anomalous crystals have descriptions that only observers can see. But this one hasn't been changed from the default."
 	icon = 'icons/obj/lavaland/artefacts.dmi'
 	icon_state = "anomaly_crystal"
@@ -630,7 +630,7 @@ GLOBAL_VAR(blackbox_smartfridge)
 
 /mob/living/simple_animal/hostile/lightgeist
 	name = "lightgeist"
-	desc = "This small floating creature is a completely unknown form of life... being near it fills you with a sense of tranquility."
+	desc = "Это маленькое плавающее существо представляет собой совершенно неизвестную форму жизни... пребывание рядом с ним наполняет вас ощущением умиротворения."
 	icon_state = "lightgeist"
 	icon_living = "lightgeist"
 	icon_dead = "butterfly_dead"
@@ -736,7 +736,7 @@ GLOBAL_VAR(blackbox_smartfridge)
 
 /obj/structure/closet/stasis
 	name = "quantum entanglement stasis warp field"
-	desc = "You can hardly comprehend this thing... which is why you can't see it."
+	desc = "Вы с трудом можете понять эту вещь... вот почему вы не можете ее увидеть."
 	icon_state = null //This shouldn't even be visible, so if it DOES show up, at least nobody will notice
 	density = TRUE
 	anchored = TRUE
@@ -795,7 +795,7 @@ GLOBAL_VAR(blackbox_smartfridge)
 
 /obj/effect/proc_holder/spell/targeted/exit_possession
 	name = "Exit Possession"
-	desc = "Exits the body you are possessing."
+	desc = "Выход из тела, которым вы владеете."
 	charge_max = 60
 	clothes_req = NONE
 	invocation_type = "none"

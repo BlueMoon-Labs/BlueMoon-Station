@@ -9,7 +9,7 @@
 
 /obj/item/ammo_box/magazine/katyusha
 	name = "\improper Katyusha Drum Magazine"
-	desc = "A drum magazine of shotgun shells, suitable for the Katyusha combat shotgun."
+	desc = "Барабанный магазин патронов для дробовика, подходящий к боевому ружью «Катюша»."
 	icon = 'modular_bluemoon/modules/modular_weapons/icons/obj/company_and_or_faction_based/nanotrasen_armories/magazines.dmi'
 	icon_state = "spikewall_mag"
 	base_icon_state = "spikewall_mag"
@@ -30,7 +30,7 @@
 
 /obj/item/ammo_box/magazine/jager
 	name = "\improper jager Magazine"
-	desc = "A magazine of shotgun shells, suitable for the 'jager' combat shotgun."
+	desc = "Магазин патронов для дробовика, подходящий для боевого дробовика «Ягер»."
 	icon = 'modular_bluemoon/modules/modular_weapons/icons/obj/company_and_or_faction_based/nanotrasen_armories/magazines.dmi'
 	icon_state = "jager_mag"
 	base_icon_state = "jager_mag"

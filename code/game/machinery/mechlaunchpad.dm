@@ -1,6 +1,6 @@
 /obj/machinery/mechpad
 	name = "orbital mech pad"
-	desc = "A slab of heavy plating designed to withstand orbital-drop impacts. Through some sort of advanced bluespace tech, this one seems able to send and receive Mechs. Requires linking to a console to function."
+	desc = "Плита из тяжелой обшивки, предназначенная для того, чтобы выдерживать удары при падении с орбиты. Благодаря какой-то передовой блюспейс-технологии этот, похоже, способен отправлять и получать мехов. Для работы требуется подключение к консоли."
 	icon = 'icons/obj/telescience.dmi'
 	icon_state = "mechpad"
 	circuit = /obj/item/circuitboard/machine/mechpad

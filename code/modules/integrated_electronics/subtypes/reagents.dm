@@ -42,7 +42,7 @@
 
 /obj/item/integrated_circuit/reagent/injector
 	name = "integrated hypo-injector"
-	desc = "This scary looking thing is able to pump liquids into, or suck liquids out of, whatever it's pointed at."
+	desc = "Эта устрашающе выглядящая штука способна закачивать или высасывать жидкость, куда бы она ни была направлена."
 	icon_state = "injector"
 	extended_desc = "This autoinjector can push up to 30 units of reagents into another container or someone else outside of the machine. The target \
 	must be adjacent to the machine, and if it is a person, they cannot be wearing thick clothing. Negative given amounts makes the injector suck out reagents instead."
@@ -194,7 +194,7 @@
 
 /obj/item/integrated_circuit/reagent/pump
 	name = "reagent pump"
-	desc = "Moves liquids safely inside a machine, or even nearby it."
+	desc = "Безопасно перемещает жидкости внутри машины или даже рядом с ней."
 	icon_state = "reagent_pump"
 	extended_desc = "This is a pump which will move liquids from the source ref to the target ref. The third pin determines \
 	how much liquid is moved per pulse, between 0 and 50. The pump can move reagents to any open container inside the machine, or \
@@ -256,7 +256,7 @@
 /obj/item/integrated_circuit/reagent/storage
 	cooldown_per_use = 1
 	name = "reagent storage"
-	desc = "Stores liquid inside the device away from electrical components. It can store up to 60u."
+	desc = "Сохраняет жидкость внутри устройства вдали от электрических компонентов. Он может хранить до 60u."
 	icon_state = "reagent_storage"
 	extended_desc = "This is effectively an internal beaker."
 
@@ -285,7 +285,7 @@
 /obj/item/integrated_circuit/reagent/storage/big
 	name = "big reagent storage"
 	icon_state = "reagent_storage_big"
-	desc = "Stores liquid inside the device away from electrical components. Can store up to 180u."
+	desc = "Сохраняет жидкость внутри устройства вдали от электрических компонентов. Может хранить до 180u."
 
 	volume = 180
 
@@ -294,7 +294,7 @@
 
 /obj/item/integrated_circuit/reagent/storage/cryo
 	name = "cryo reagent storage"
-	desc = "Stores liquid inside the device away from electrical components. It can store up to 60u. This will also prevent reactions."
+	desc = "Сохраняет жидкость внутри устройства вдали от электрических компонентов. Он может хранить до 60u. Это также предотвратит реакции."
 	icon_state = "reagent_storage_cryo"
 	extended_desc = "This is effectively an internal cryo beaker."
 
@@ -307,7 +307,7 @@
 
 /obj/item/integrated_circuit/reagent/storage/grinder
 	name = "reagent grinder"
-	desc = "This is a reagent grinder. It accepts a ref to something, and refines it into reagents. It can store up to 100u."
+	desc = "Это реагентная мельница. Он принимает ссылку на что-то и перерабатывает ее в реагенты. Он может хранить до 100u."
 	icon_state = "blender"
 	extended_desc = ""
 	inputs = list(
@@ -354,7 +354,7 @@
 
 /obj/item/integrated_circuit/reagent/storage/juicer
 	name = "reagent juicer"
-	desc = "This is a reagent juicer. It accepts a ref to something and refines it into reagents. It can store up to 100u."
+	desc = "Это реагентная соковыжималка. Он принимает ссылку на что-то и перерабатывает ее в реагенты. Он может хранить до 100u."
 	icon_state = "blender"
 	extended_desc = ""
 	inputs = list(
@@ -400,7 +400,7 @@
 
 /obj/item/integrated_circuit/reagent/storage/scan
 	name = "reagent scanner"
-	desc = "Stores liquid inside the device away from electrical components. It can store up to 60u. On pulse this beaker will send list of contained reagents."
+	desc = "Сохраняет жидкость внутри устройства вдали от электрических компонентов. Он может хранить до 60u. При каждом импульсе этот стакан отправит список содержащихся в нем реагентов."
 	icon_state = "reagent_scan"
 	extended_desc = "Mostly useful for filtering reagents."
 
@@ -430,7 +430,7 @@
 
 /obj/item/integrated_circuit/reagent/filter
 	name = "reagent filter"
-	desc = "Filters liquids by list of desired or unwanted reagents."
+	desc = "Фильтрует жидкости по списку желаемых или нежелательных реагентов."
 	icon_state = "reagent_filter"
 	extended_desc = "This is a filter which will move liquids from the source to its target. \
 	If the amount in the fourth pin is positive, it will move all reagents except those in the unwanted list. \
@@ -499,8 +499,8 @@
 
 /obj/item/integrated_circuit/reagent/storage/heater
 	name = "chemical heater"
-	desc = "Stores liquid inside the device away from electrical components. It can store up to 60u. It will heat or cool the reagents \
-	to the target temperature when turned on."
+	desc = "Сохраняет жидкость внутри устройства вдали от электрических компонентов. Он может хранить до 60u. При включении он будет нагревать или охлаждать реагенты \
+	до заданной температуры."
 	icon_state = "heater"
 	complexity = 8
 	inputs = list(
@@ -547,7 +547,7 @@
 
 /obj/item/integrated_circuit/reagent/smoke
 	name = "smoke generator"
-	desc = "Unlike most electronics, creating smoke is completely intentional."
+	desc = "В отличие от большинства электронных устройств, дым создается намеренно."
 	icon_state = "smoke"
 	extended_desc = "This smoke generator creates clouds of smoke on command. It can also hold liquids inside, which will go \
 	into the smoke clouds when activated. The reagents are consumed when the smoke is made. Requires at least 10 units of reagents to generate smoke."
@@ -605,7 +605,7 @@
 // - Integrated extinguisher - //
 /obj/item/integrated_circuit/reagent/extinguisher
 	name = "integrated extinguisher"
-	desc = "This circuit sprays any of its contents out like an extinguisher."
+	desc = "Этот контур распыляет все свое содержимое, как огнетушитель."
 	icon_state = "injector"
 	extended_desc = "This circuit can hold up to 30 units of any given chemicals. On each use, it sprays these reagents like a fire extinguisher. Requires at least 10 units of reagents to work."
 
@@ -710,7 +710,7 @@
 	category_text = "Reagent"
 	cooldown_per_use = 1
 	name = "beaker slot"
-	desc = "Lets you add a beaker to your assembly and remove it even when the assembly is closed."
+	desc = "Позволяет добавить стакан в сборку и удалить его, даже если сборка закрыта."
 	icon_state = "reagent_storage"
 	extended_desc = "It can help you extract reagents easier."
 	complexity = 4

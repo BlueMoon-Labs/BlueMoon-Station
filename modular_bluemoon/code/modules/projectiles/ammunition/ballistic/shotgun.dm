@@ -1,7 +1,7 @@
 /obj/item/ammo_casing/shotgun/flechette
 	name = "flechette shell"
-	desc = "A shotgun casing filled with small metal darts. Pokes many tiny holes into meat and kevlar alike. Useful for turning someones insides \
-		into outsides."
+	desc = "Гильза для дробовика, наполненная небольшими металлическими дротиками. Протыкает множество крошечных дырок как в мясе, так и в кевларе. Полезно для превращения внутреннего \
+		во внешнее."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "flechette"
 	projectile_type = /obj/item/projectile/bullet/pellet/shotgun_flechette
@@ -10,14 +10,14 @@
 
 /obj/item/ammo_casing/shotgun/frangible
 	name = "frangible slug"
-	desc = "A weak anti materiel shell intended for dislodging airlock, breaking down barricades and structures. Not effective against people."
+	desc = "Слабый противоматериальный снаряд, предназначенный для выбития шлюза, разрушения баррикад и сооружений. Неэффективен против людей."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "breacher"
 	projectile_type = /obj/item/projectile/bullet/frangible_slug
 
 /obj/item/ammo_casing/slug23
 	name = "23 slug"
-	desc = "A 23 gauge lead slug."
+	desc = "Свинцовая пуля 23 калибра."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "23slug"
 	caliber = "23"
@@ -25,7 +25,7 @@
 
 /obj/item/ammo_casing/slug_rubber23
 	name = "23 rubber slug"
-	desc = "A 23 gauge rubber slug."
+	desc = "Резиновая пуля 23 калибра."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "23ruberslug"
 	caliber = "23"
@@ -34,7 +34,7 @@
 
 /obj/item/ammo_casing/buckshot23
 	name = "23 buckshot shell"
-	desc = "A 23 gauge buckshot shell."
+	desc = "Картечь 23-го калибра."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "23buckshot"
 	caliber = "23"
@@ -44,7 +44,7 @@
 
 /obj/item/ammo_casing/rubbershot23
 	name = "23 rubbershot shell"
-	desc = "A 23 gauge rubbershot shell."
+	desc = "Резиновая дробовая гильза 23 калибра."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "23rubershot"
 	caliber = "23"

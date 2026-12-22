@@ -1,6 +1,6 @@
 /obj/item/crowbar/freeman
 	name = "blood soaked crowbar"
-	desc = "A heavy handed crowbar, it drips with blood."
+	desc = "Тяжелый лом, с него капает кровь."
 	icon = 'modular_bluemoon/icons/obj/items_and_weapons.dmi'
 	icon_state = "freeman_crowbar"
 	force = 35
@@ -13,7 +13,7 @@
 
 /obj/item/crowbar/freeman/ultimate
 	name = "\improper Freeman's crowbar"
-	desc = "A weapon wielded by an ancient physicist, the blood of hundreds seeps through this rod of iron and malice."
+	desc = "Оружие, принадлежащее древнему физику, сквозь этот железный прут и злобу сочится кровь сотен людей."
 	force = 45
 
 /obj/item/crowbar/freeman/ultimate/Initialize(mapload)

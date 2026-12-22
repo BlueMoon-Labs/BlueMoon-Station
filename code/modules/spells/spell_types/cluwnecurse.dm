@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/targeted/cluwnecurse
 	name = "Curse of the Cluwne"
-	desc = "This spell dooms the fate of any unlucky soul to the live of a pitiful cluwne, a terrible creature that is hunted for fun."
+	desc = "Это заклинание обрекает судьбу любой неудачливой души на жизнь жалкого клуна, ужасного существа, на которого охотятся ради развлечения."
 	school = "transmutation"
 	charge_type = "recharge"
 	charge_max	= 600

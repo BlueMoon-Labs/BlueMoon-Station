@@ -4,7 +4,7 @@
 	lefthand_file = 'icons/mob/inhands/weapons/polearms_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/polearms_righthand.dmi'
 	name = "pitchfork"
-	desc = "A simple tool used for moving hay."
+	desc = "Простой инструмент, используемый для перемещения сена."
 	force = 7
 	throwforce = 15
 	w_class = WEIGHT_CLASS_BULKY
@@ -38,7 +38,7 @@
 
 /obj/item/pitchfork/demonic
 	name = "demonic pitchfork"
-	desc = "A red pitchfork, it looks like the work of the devil."
+	desc = "Красные вилы, похоже, дело рук дьявола."
 	force = 19
 	throwforce = 24
 

@@ -13,7 +13,7 @@
 
 /obj/item/gun/ballistic/automatic/proto
 	name = "\improper Nanotrasen Saber SMG"
-	desc = "A prototype three-round burst 9mm submachine gun, designated 'SABR'. Has a threaded barrel for suppressors."
+	desc = "Прототип 9-мм пистолета-пулемета с трехзарядной очередью, получивший обозначение SABR. Имеет ствол с резьбой для глушителей."
 	icon_state = "saber"
 	fire_sound = "sound/weapons/gunshot_smg_alt.ogg"
 	mag_type = /obj/item/ammo_box/magazine/smgm9mm
@@ -50,7 +50,7 @@
 
 /obj/item/gun/ballistic/automatic/c20r
 	name = "\improper C-20r SMG"
-	desc = "A bullpup two-round burst .45 SMG, designated 'C-20r'. Has a 'Scarborough Arms - Per falcis, per pravitas' buttstamp."
+	desc = "Пистолет-пулемёт C-20r калибра .45, выполненный по схеме булл-пап и стреляющий очередями по два патрона. На прикладе клеймо «Scarborough Arms — Per falcis, per pravitas»."
 	icon_state = "c20r"
 	item_state = "c20r"
 	mag_type = /obj/item/ammo_box/magazine/smgm45
@@ -79,7 +79,7 @@
 
 /obj/item/gun/ballistic/automatic/wt550
 	name = "WT-550 PDW"
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 Semi-Automatic SMG."
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6x30 мм и имеет обозначение полуавтоматический пистолет-пулемет WT-550."
 	icon_state = "wt550"
 	item_state = "wt550"
 	fire_sound = "sound/weapons/gunshot_smg_alt.ogg"
@@ -116,7 +116,7 @@
 
 /obj/item/gun/ballistic/automatic/mini_uzi
 	name = "\improper Type U3 Uzi"
-	desc = "A lightweight, burst-fire submachine gun, for when you really want someone dead. Uses 9mm rounds."
+	desc = "Легкий пистолет-пулемет с очередями на случай, если вы действительно хотите кого-то убить. Используются патроны калибра 9 мм."
 	icon_state = "mini-uzi"
 	item_state = "arg"
 	mag_type = /obj/item/ammo_box/magazine/uzim9mm
@@ -125,7 +125,7 @@
 
 /obj/item/gun/ballistic/automatic/m90
 	name = "\improper M-90gl Carbine"
-	desc = "A three-round burst 5.56 toploading carbine, designated 'M-90gl'. Has an attached underbarrel grenade launcher. Right-click to fire the grenade launcher."
+	desc = "Карабин M-90gl калибра 5,56 мм с верхним расположением магазина, стреляющий очередями по три патрона. Оснащён подствольным гранатомётом. Нажмите ПКМ, чтобы выстрелить из гранатомёта."
 	icon_state = "m90"
 	item_state = "m90"
 	mag_type = /obj/item/ammo_box/magazine/m556
@@ -172,7 +172,7 @@
 
 /obj/item/gun/ballistic/automatic/tommygun
 	name = "\improper Thompson SMG"
-	desc = "Based on the classic 'Chicago Typewriter'."
+	desc = "На основе классической «Чикагской пишущей машинки»."
 	icon_state = "tommygun"
 	item_state = "arg"
 	w_class = WEIGHT_CLASS_BULKY
@@ -186,7 +186,7 @@
 
 /obj/item/gun/ballistic/shotgun/toy/tommygun
 	name = "Tommy Gun"
-	desc = "Looks almost like the real thing! Great for practicing Drive-bys. Ages 8 and up."
+	desc = "Выглядит почти как настоящий! Отлично подходит для тренировочной стрельбы из проезжающей машины. Для детей от 8 лет."
 	icon = 'icons/obj/guns/toy.dmi'
 	icon_state = "tommygun"
 	item_state = "shotgun"
@@ -196,7 +196,7 @@
 
 /obj/item/gun/ballistic/automatic/ar
 	name = "\improper NT-ARG 'Boarder'"
-	desc = "A robust assault rifle used by Nanotrasen fighting forces."
+	desc = "Прочная штурмовая винтовка, используемая боевыми силами НаноТрейзен."
 	icon_state = "arg"
 	item_state = "arifle-wielded"
 	slot_flags = 0
@@ -212,7 +212,7 @@
 
 /obj/item/gun/ballistic/automatic/shotgun/bulldog
 	name = "\improper Bulldog Shotgun"
-	desc = "A semi-auto, mag-fed shotgun for combat in narrow corridors, nicknamed 'Bulldog' by boarding parties. Compatible only with specialized 8-round drum magazines."
+	desc = "Полуавтоматический дробовик с магазинным питанием для боя в узких коридорах, прозванный абордажными группами «Бульдогом». Совместим только со специальными барабанными магазинами на 8 патронов."
 	icon_state = "bulldog"
 	item_state = "bulldog"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -252,7 +252,7 @@
 
 /obj/item/gun/ballistic/automatic/l6_saw
 	name = "\improper L6 SAW"
-	desc = "A heavily modified 7.12x82mm light machine gun, designated 'L6 SAW'. Has 'Aussec Armoury - 2531' engraved on the receiver below the designation."
+	desc = "Сильно модифицированный ручной пулемет калибра 7,12x82 мм, получивший обозначение L6 SAW. На ствольной коробке под обозначением выгравировано «Aussec Armory - 2531»."
 	icon_state = "l6closed100"
 	item_state = "l6closedmag"
 	fire_sound = "sound/weapons/lmgshot.ogg"
@@ -326,7 +326,7 @@
 
 /obj/item/gun/ballistic/automatic/sniper_rifle
 	name = "sniper rifle"
-	desc = "A long ranged weapon that does significant damage. No, you can't quickscope."
+	desc = "Дальнобойное оружие, наносящее значительный урон. Нет, мгновенно прицелиться и выстрелить не получится."
 	icon_state = "sniper"
 	item_state = "sniper"
 	fire_sound = "sound/weapons/noscope.ogg"
@@ -353,7 +353,7 @@
 
 /obj/item/gun/ballistic/automatic/sniper_rifle/toy
 	name = "donksoft sniper rifle"
-	desc = "A recoil-operated, semi-automatic donksoft sniper rifle. Perfect to annoy/kill the neighbour’s cat! Ages 8 and up."
+	desc = "Полуавтоматическая снайперская винтовка Donksoft с приводом от отдачи. Идеально подходит, чтобы рассердить/убить соседского кота! Возраст от 8 лет и старше."
 	icon = 'icons/obj/guns/toy.dmi'
 	fire_sound = 'sound/weapons/gunshot.ogg'
 	can_suppress = FALSE
@@ -363,7 +363,7 @@
 
 /obj/item/gun/ballistic/automatic/sniper_rifle/syndicate
 	name = "syndicate sniper rifle"
-	desc = "An illegally modified .50 cal sniper rifle with suppression compatibility. Quickscoping still doesn't work."
+	desc = "Незаконно модифицированная снайперская винтовка калибра .50 с возможностью установки глушителя. Мгновенно прицелиться и выстрелить по-прежнему не получится."
 	pin = /obj/item/firing_pin/implant/pindicate
 
 /obj/item/gun/ballistic/automatic/sniper_rifle/unrestricted
@@ -373,7 +373,7 @@
 
 /obj/item/gun/ballistic/automatic/surplus
 	name = "Surplus Rifle"
-	desc = "One of countless obsolete ballistic rifles that still sees use as a cheap deterrent. Uses 10mm ammo and its bulky frame prevents one-hand firing."
+	desc = "Одна из бесчисленных устаревших винтовок, которые до сих пор служат дешёвым средством сдерживания. Использует 10-мм патроны; громоздкая конструкция не позволяет стрелять одной рукой."
 	icon_state = "surplus"
 	item_state = "sks"
 	fire_sound = 'sound/weapons/rifleshot.ogg'
@@ -398,7 +398,7 @@
 
 /obj/item/gun/ballistic/automatic/laser
 	name = "laser rifle"
-	desc = "Though sometimes mocked for the relatively weak firepower of their energy weapons, the logistic miracle of rechargeable ammunition has given Nanotrasen a decisive edge over many a foe."
+	desc = "Хотя над относительно слабой огневой мощью энергетического оружия НаноТрейзен порой насмехаются, возможность пополнять боезапас простой подзарядкой даёт компании решающее преимущество в снабжении перед многими противниками."
 	icon_state = "oldrifle"
 	item_state = "arifle-wielded"
 	mag_type = /obj/item/ammo_box/magazine/recharge
@@ -415,7 +415,7 @@
 
 /obj/item/gun/ballistic/automatic/laser/lasgun
 	name = "Thilium Boarding Lascarbine"
-	desc = "The Thilium-pattern lascarbine, Is a special type of larcarbines used for CQC."
+	desc = "Лазерный карабин модели Thilium — особая разновидность лазерных карабинов для ближнего боя."
 	icon = 'icons/obj/guns/40x32_energy.dmi'
 	icon_state = "boarding"
 	item_state = "laser-wielded"

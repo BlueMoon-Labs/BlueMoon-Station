@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/deathclaw
 	name = "deathclaw"
-	desc = "A massive, reptilian creature with powerful muscles, razor-sharp claws, and aggression to match."
+	desc = "Массивное существо, напоминающее рептилию, с мощными мускулами, острыми как бритва когтями и соответствующей агрессией."
 	icon = 'modular_splurt/icons/mob/deathclaw.dmi'
 	icon_state = "deathclaw"
 	icon_living = "deathclaw"
@@ -47,7 +47,7 @@
 
 /mob/living/simple_animal/hostile/deathclaw/pacifist
 	name = "Friendly Deathclaw"
-	desc = "A massive, reptilian creature with powerful muscles, razor-sharp claws, and aggression to match. This one seems friendly."
+	desc = "Массивное существо, напоминающее рептилию, с мощными мускулами, острыми как бритва когтями и соответствующей агрессией. Этот кажется дружелюбным."
 	deathclaw_mode = "friendly"
 
 /mob/living/simple_animal/hostile/deathclaw/bullet_act(obj/item/projectile/Proj)

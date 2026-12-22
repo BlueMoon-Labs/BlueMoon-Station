@@ -8,7 +8,7 @@
 
 /atom/movable/screen/alert/status_effect/freon
 	name = "Frozen Solid"
-	desc = "You're frozen inside an ice cube, and cannot move! You can still do stuff, like shooting. Resist out of the cube!"
+	desc = "Вы заморожены внутри кубика льда и не можете пошевелиться! Вы все еще можете заниматься чем-то, например, стрелять. Сопротивляйтесь выходу из куба!"
 	icon_state = "frozen"
 
 /datum/status_effect/freon/on_apply()

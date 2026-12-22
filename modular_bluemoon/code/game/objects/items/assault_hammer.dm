@@ -1,6 +1,6 @@
 /obj/item/melee/breaching_hammer
 	name = "D-4 tactical hammer"
-	desc = "A metallic-plastic composite breaching hammer, looks like a whack with this would severly harm or tire someone. You can pry a door alone, but each swing is about twice as slow as when two people with two hammers work in tandem."
+	desc = "Отбойный молоток из металлопластикового композита выглядит так, будто его удар может кому-то серьезно навредить или утомить. Вы можете взломать дверь в одиночку, но каждый взмах происходит примерно в два раза медленнее, чем когда два человека работают с двумя молотками в тандеме."
 	icon = 'modular_bluemoon/icons/obj/assault_items.dmi'
 	icon_state = "assault_hammer"
 	item_state = "assault_hammer"

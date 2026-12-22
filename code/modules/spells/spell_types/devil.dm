@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/targeted/conjure_item/summon_pitchfork
 	name = "Summon Pitchfork"
-	desc = "A devil's weapon of choice.  Use this to summon/unsummon your pitchfork."
+	desc = "Излюбленное оружие дьявола.  Используйте это, чтобы вызвать/отменить вызов вил."
 	invocation_type = "none"
 	include_user = 1
 	range = -1
@@ -22,7 +22,7 @@
 
 /obj/effect/proc_holder/spell/targeted/conjure_item/violin
 	item_type = /obj/item/instrument/violin/golden
-	desc = "A devil's instrument of choice.  Use this to summon/unsummon your golden violin."
+	desc = "Орудие дьявола.  Используйте это, чтобы вызвать/отменить призыв своей золотой скрипки."
 	invocation_type = "whisper"
 	invocation = "I aint have this much fun since Georgia."
 	action_icon_state = "golden_violin"
@@ -32,7 +32,7 @@
 
 /obj/effect/proc_holder/spell/targeted/conjure_item/summon_contract_holder
 	name = "Summon Contract Holder"
-	desc = "Summon or banish a hellish vessel for storing your infernal contracts. Keeps evidence tidy."
+	desc = "Призовите или изгоните адский сосуд для хранения ваших адских контрактов. Содержит доказательства в порядке."
 	item_type = /obj/item/storage/box/contract_infernal
 	action_icon = 'icons/mob/actions/actions_cult.dmi'
 	action_icon_state = "artificer"
@@ -40,7 +40,7 @@
 
 /obj/effect/proc_holder/spell/targeted/summon_contract
 	name = "Summon infernal contract"
-	desc = "Skip making a contract by hand, just do it by magic."
+	desc = "Не заключайте контракт вручную, просто сделайте это с помощью волшебства."
 	invocation_type = "whisper"
 	invocation = "Just sign on the dotted line."
 	include_user = 0
@@ -83,7 +83,7 @@
 
 /obj/effect/proc_holder/spell/targeted/recall_contract
 	name = "Recall Contract"
-	desc = "Return an unsigned contract to the void, or summon one you've already created into your hand. Prevents paper clutter from refusals."
+	desc = "Верните неподписанный контракт в пустоту или призовите в руку уже созданный. Предотвращает засорение бумаги из-за отказов."
 	invocation_type = "whisper"
 	invocation = "Return to me..."
 	include_user = 1
@@ -131,7 +131,7 @@
 
 /obj/effect/proc_holder/spell/aimed/fireball/hellish
 	name = "Hellfire"
-	desc = "This spell launches hellfire at the target."
+	desc = "Это заклинание запускает в цель адский огонь."
 
 	school = "evocation"
 	charge_max = 80
@@ -146,7 +146,7 @@
 
 /obj/effect/proc_holder/spell/targeted/infernal_jaunt
 	name = "Infernal Jaunt"
-	desc = "Use hellfire to phase out of existence."
+	desc = "Используйте адский огонь, чтобы прекратить существование."
 	charge_max = 200
 	clothes_req = NONE
 	selection_type = "range"
@@ -221,7 +221,7 @@
 
 /obj/effect/proc_holder/spell/targeted/sintouch
 	name = "Sin Touch"
-	desc = "Subtly encourage someone to sin."
+	desc = "Тонко побуждайте кого-то грешить."
 	charge_max = 1800
 	clothes_req = NONE
 	selection_type = "range"
@@ -259,7 +259,7 @@
 
 /obj/effect/proc_holder/spell/targeted/summon_dancefloor
 	name = "Summon Dancefloor"
-	desc = "When what a Devil really needs is funk."
+	desc = "Когда Дьяволу действительно нужен фанк."
 	include_user = 1
 	range = -1
 	clothes_req = NONE

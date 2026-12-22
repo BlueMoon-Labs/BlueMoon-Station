@@ -463,7 +463,7 @@
 /client/proc/DB_ban_panel()
 	set category = "Admin.Player Interaction"
 	set name = "Banning & Unbanning"
-	set desc = "SQL ban lookup, custom ban, job role grid (WhiteMoon-style)"
+	set desc = "Поиск запретов SQL, индивидуальный запрет, таблица ролей (в стиле WhiteMoon)"
 
 	if(!holder)
 		return

@@ -36,7 +36,7 @@ Difficulty: Normal
 
 /mob/living/simple_animal/hostile/megafauna/hierophant
 	name = "hierophant"
-	desc = "A massive metal club that hangs in the air as though waiting. It'll make you dance to its beat."
+	desc = "Массивная металлическая дубинка, которая висит в воздухе, словно ожидая. Он заставит вас танцевать в его такт."
 	health = 3000
 	maxHealth = 3000
 	attack_verb_continuous = "clubs"
@@ -662,7 +662,7 @@ Difficulty: Normal
 	name = "vortex blast"
 	light_range = 2
 	light_power = 2
-	desc = "Get out of the way!"
+	desc = "Уйди с дороги!"
 	duration = 9
 	var/damage = 14 //how much damage do we do?
 	var/monster_damage_boost = TRUE //do we deal extra damage to monsters? Used by the boss
@@ -744,7 +744,7 @@ Difficulty: Normal
 
 /obj/effect/hierophant
 	name = "hierophant beacon"
-	desc = "A strange beacon, allowing mass teleportation for those able to use it."
+	desc = "Странный маяк, позволяющий массово телепортироваться тем, кто может его использовать."
 	icon = 'icons/obj/lavaland/artefacts.dmi'
 	icon_state = "hierophant_tele_off"
 	light_range = 2
@@ -781,5 +781,5 @@ Difficulty: Normal
 /obj/item/gps/internal/hierophant
 	icon_state = null
 	gpstag = "Zealous Signal"
-	desc = "Heed its words."
+	desc = "Прислушайтесь к его словам."
 	invisibility = 100

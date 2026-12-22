@@ -66,7 +66,7 @@
 		vore_selected = B
 		B.immutable = TRUE
 		B.name = vore_stomach_name ? vore_stomach_name : "stomach"
-		B.desc = vore_stomach_flavor ? vore_stomach_flavor : "Your surroundings are warm, soft, and slimy. Makes sense, considering you're inside \the [name]."
+		B.desc = vore_stomach_flavor ? vore_stomach_flavor : "Ваше окружение теплое, мягкое и скользкое. Это имеет смысл, учитывая, что вы находитесь внутри \the [name]."
 		B.digest_mode = vore_default_mode
 		B.vore_sound = vore_default_sound
 		B.release_sound = vore_default_release
@@ -104,7 +104,7 @@
 //
 /mob/living/simple_animal/verb/toggle_digestion()
 	set name = "Toggle Animal's Digestion"
-	set desc = "Enables digestion on this mob for 20 minutes."
+	set desc = "Включает пищеварение у этого моба на 20 минут."
 	set category = "Object"
 	set src in oview(1)
 
@@ -131,7 +131,7 @@
 /mob/living/simple_animal/proc/animal_nom()
 	set name = "Animal Nom (pull target)"
 	set category = "Vore"
-	set desc = "Since you can't grab, you get a verb!"
+	set desc = "Раз схватить нельзя, получается глагол!"
 
 	if(stat != CONSCIOUS)
 		return

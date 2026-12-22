@@ -9,7 +9,7 @@
 
 /mob/living/silicon/robot/verb/toggle_liquit()
 	set name = "Liquit"
-	set desc = "Allows you to choose a liquid for the cyborg"
+	set desc = "Позволяет выбрать жидкость для киборга."
 	set category = "Robot Commands"
 	change_silicon_fluid()
 
@@ -26,13 +26,13 @@
 /mob/living/silicon/robot/verb/silicon_climax_verb()
 	set category = "Robot Commands"
 	set name = "Climax"
-	set desc = "Lets you choose a couple ways to ejaculate"
+	set desc = "Позволяет вам выбрать пару способов эякуляции."
 	mob_climax_silicon()
 
 /mob/living/silicon/robot/verb/set_liquit_amount()
 	set category = "Robot Commands"
 	set name = "Set Liquit Amount"
-	set desc = "You can change the amount of lubricant released"
+	set desc = "Вы можете изменить количество выделяемой смазки."
 	change_fluid_amount()
 
 /mob/living/silicon/robot/proc/change_fluid_amount() //Изменение текущего количества вещества

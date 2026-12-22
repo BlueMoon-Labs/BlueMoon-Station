@@ -4,7 +4,7 @@
 
 /obj/item/clothing/neck/SMART_fabric_boatcloak
 	name = "SMART-fabric boatcloak"
-	desc = "The tissue is capable of changing its structure by reading small nerve impulses from the body."
+	desc = "Ткань способна изменять свою структуру, считывая небольшие нервные импульсы, поступающие из организма."
 	icon_state = "general"
 	item_state = "general"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/neck.dmi'
@@ -44,15 +44,15 @@
 
 /obj/item/clothing/neck/eidolon_cape
 	name = "Eidolon officer cape"
-	desc = "A cape of MI13 operatives who have proven themself in Eidolon corporation, \
-			infused with purple energy it looks very stylish and even do not restrict movement."
+	desc = "Накидка оперативников МИ13, зарекомендовавших себя в корпорации Эйдолон, \
+			, наделенная фиолетовой энергией, выглядит очень стильно и даже не сковывает движений."
 	icon_state = "eidolon_cape"
 	item_state = "eidolon_cape"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/neck.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/neck.dmi'
 
 /obj/item/clothing/neck/cloak/cybersun/civil
-	desc = "Souvenir version without protection of cloack worn by High-Ranking Cybersun Personnel, the cybersun shall rise!"
+	desc = "Сувенирная версия без защитного плаща, которую носят высокопоставленные сотрудники Киберсолнца, Киберсолнце взойдет!"
 	armor_type = /datum/armor/none
 
 /datum/action/item_action/polychromic/circuit/cloak
@@ -157,7 +157,7 @@
 
 /obj/item/clothing/neck/petcollar/longtie
 	name = "Long tie"
-	desc = "Some long tie"
+	desc = "Какой-то длинный галстук"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/neck.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/neck.dmi'
 	icon_state = "longtie"
@@ -168,7 +168,7 @@
 
 /obj/item/clothing/neck/cloak/gestapo
 	name = "Truth Enforcer Cloak"
-	desc = "Great!"
+	desc = "Отлично!"
 	icon_state = "gestapo_cloak"
 	item_state = "gestapo_cloak"
 	icon = 'modular_bluemoon/icons/obj/clothing/neck.dmi'
@@ -189,7 +189,7 @@
 
 /obj/item/clothing/neck/cloak/wintercape
 	name = "Winter Cape"
-	desc = "The cape is made of fairly thick fabric and trimmed with gold. The cape itself is designed in a wintery style, with icy accents and prominent gold shoulder straps."
+	desc = "Накидка изготовлена из достаточно плотной ткани и отделана золотом. Сама накидка выполнена в зимнем стиле, с ледяными акцентами и заметными золотыми бретелями."
 	icon_state = "wintercape"
 	item_state = "wintercape"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/neck.dmi'
@@ -199,7 +199,7 @@
 
 /obj/item/clothing/neck/donator/bm/antique_cape
 	name = "Antique cape"
-	desc = "An antique cape reminiscent of bygone times."
+	desc = "Старинная накидка, напоминающая об ушедших временах."
 	icon_state = "antique_cape"
 
 /obj/item/clothing/neck/donator/bm/antique_cape/ComponentInitialize()
@@ -279,6 +279,6 @@
 
 /obj/item/clothing/neck/donator/bm/baron
 	name = "terrifying cloak"
-	desc = "A black cloak of expensive fabric with loose hair from some strange creature around the neck."
+	desc = "Черный плащ из дорогой ткани с распущенными волосами какого-то странного существа на шее."
 	icon_state = "baron"
 	w_class = WEIGHT_CLASS_NORMAL

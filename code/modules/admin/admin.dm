@@ -44,14 +44,14 @@
 /datum/admins/proc/show_player_panel(mob/M in GLOB.mob_list)
 	set category = "Admin.Game"
 	set name = "Show Player Panel"
-	set desc="Edit player (respawn, ban, heal, etc)"
+	set desc="Редактирование игрока (возрождение, бан, лечение и т. д.)"
 
 	usr.client.holder.show_player_panel2(M)
 
 /datum/admins/proc/access_news_network() //MARKER
 	set category = "Admin.Events"
 	set name = "Access Newscaster Network"
-	set desc = "Allows you to view, add and edit news feeds."
+	set desc = "Позволяет просматривать, добавлять и редактировать ленты новостей."
 
 	if (!istype(src, /datum/admins))
 		src = usr.client.holder
@@ -298,7 +298,7 @@
 /datum/admins/proc/restart()
 	set category = "Server"
 	set name = "Reboot World"
-	set desc="Restarts the world immediately"
+	set desc="Немедленно перезапускает мир"
 	if (!usr.client.holder)
 		return
 
@@ -349,7 +349,7 @@
 /datum/admins/proc/end_round()
 	set category = "Server"
 	set name = "End Round"
-	set desc = "Attempts to produce a round end report and then restart the server organically."
+	set desc = "Пытается создать окончательный отчет, а затем органически перезапустить сервер."
 
 	if (!usr.client.holder)
 		return
@@ -383,7 +383,7 @@
 /datum/admins/proc/set_admin_notice()
 	set category = "Special Verbs"
 	set name = "Set Admin Notice"
-	set desc ="Set an announcement that appears to everyone who joins the server. Only lasts this round"
+	set desc ="Установите объявление, которое будет показываться всем, кто присоединяется к серверу. Длится только в этом раунде"
 	if(!check_rights(0))
 		return
 
@@ -405,7 +405,7 @@
 
 /datum/admins/proc/toggleooc()
 	set category = "Server"
-	set desc="Toggle dis bitch"
+	set desc="Переключить эту суку"
 	set name="Toggle OOC"
 	toggle_ooc()
 	log_admin("[key_name(usr)] toggled OOC.")
@@ -414,7 +414,7 @@
 
 /datum/admins/proc/toggleooclocal()
 	set category = "Server"
-	set desc="Toggle dat bitch"
+	set desc="Переключить эту суку"
 	set name="Toggle Local OOC"
 	toggle_looc()
 	log_admin("[key_name(usr)] toggled LOOC.")
@@ -423,7 +423,7 @@
 
 /datum/admins/proc/toggleoocdead()
 	set category = "Server"
-	set desc="Toggle dis bitch"
+	set desc="Переключить эту суку"
 	set name="Toggle Dead OOC"
 	toggle_dooc()
 
@@ -433,7 +433,7 @@
 
 /datum/admins/proc/toggleaooc()
 	set category = "Server"
-	set desc="Toggle to bitch"
+	set desc="Переключиться на сука"
 	set name="Toggle Antag OOC"
 	toggle_aooc()
 	log_admin("[key_name(usr)] toggled Antagonist OOC.")
@@ -442,7 +442,7 @@
 
 /datum/admins/proc/startnow()
 	set category = "Server"
-	set desc="Start the round RIGHT NOW"
+	set desc="Начни раунд ПРЯМО СЕЙЧАС"
 	set name="Start Now"
 	if(!isnull(usr.client.address)) //skyrat edit - confirm early game start unless connecting locally
 		message_admins("[key_name(usr)] is deciding to start the game early")
@@ -476,7 +476,7 @@
 
 /datum/admins/proc/toggleenter()
 	set category = "Server"
-	set desc="People can't enter"
+	set desc="Люди не могут войти"
 	set name="Toggle Entering"
 	GLOB.enter_allowed = !( GLOB.enter_allowed )
 	if (!( GLOB.enter_allowed ))
@@ -490,7 +490,7 @@
 
 /datum/admins/proc/toggleAI()
 	set category = "Server"
-	set desc="People can't be AI"
+	set desc="Люди не могут быть ИИ"
 	set name="Toggle AI"
 	var/alai = CONFIG_GET(flag/allow_ai)
 	CONFIG_SET(flag/allow_ai, !alai)
@@ -504,7 +504,7 @@
 
 /datum/admins/proc/toggleMulticam()
 	set category = "Server"
-	set desc="Turns mutlicam on and off."
+	set desc="Включает и выключает мутликам."
 	set name="Toggle Multicam"
 	var/almcam = CONFIG_GET(flag/allow_ai_multicam)
 	CONFIG_SET(flag/allow_ai_multicam, !almcam)
@@ -520,7 +520,7 @@
 
 /datum/admins/proc/toggleaban()
 	set category = "Server"
-	set desc="Respawn basically"
+	set desc="Респаун в основном"
 	set name="Toggle Respawn"
 	var/new_nores = CONFIG_GET(flag/respawns_enabled)
 	CONFIG_SET(flag/respawns_enabled, !new_nores)
@@ -564,7 +564,7 @@
 
 /datum/admins/proc/togglenightshift()
 	set category = "Server"
-	set desc = "Toggle night shift lighting"
+	set desc = "Переключить освещение ночной смены"
 	set name = "Toggle Night Shift"
 	var/val = tgui_alert(usr, "Установить ночной режим освещения.\n[SSnightshift.get_admin_status_text()]", "Ночной Режим", list("Вкл", "Выкл", "Авто"))
 	if(!val)
@@ -573,7 +573,7 @@
 
 /datum/admins/proc/setsolartime()
 	set category = "Server"
-	set desc = "Set solar time for nightshift verification"
+	set desc = "Установите солнечное время для проверки ночной смены"
 	set name = "Set Solar Time"
 
 	var/status = SSnightshift.get_admin_status_text()
@@ -606,7 +606,7 @@
 
 /datum/admins/proc/delay()
 	set category = "Server"
-	set desc="Delay the game start"
+	set desc="Отложить начало игры"
 	set name="Delay Pre-Game"
 
 	var/newtime = input("Set a new time in seconds. Set -1 for indefinite delay.","Set Delay",round(SSticker.GetTimeLeft()/10)) as num|null
@@ -640,7 +640,7 @@
 
 /datum/admins/proc/spawn_atom(object as text)
 	set category = "Debug.5) Spawn"
-	set desc = "(atom path) Spawn an atom"
+	set desc = "(путь атома) Создать атом"
 	set name = "Spawn"
 
 	if(!check_rights(R_SPAWN) || !object)
@@ -673,7 +673,7 @@
 
 /datum/admins/proc/podspawn_atom(object as text)
 	set category = "Debug.5) Spawn"
-	set desc = "(atom path) Spawn an atom via supply drop"
+	set desc = "(путь атома) Создать атом с помощью грузовой капсулы."
 	set name = "Podspawn"
 
 	if(!check_rights(R_SPAWN))
@@ -702,7 +702,7 @@
 
 /datum/admins/proc/spawn_cargo(object as text)
 	set category = "Debug.5) Spawn"
-	set desc = "(atom path) Spawn a cargo crate"
+	set desc = "(путь атома) Создать грузовой ящик."
 	set name = "Spawn Cargo"
 
 	if(!check_rights(R_SPAWN))
@@ -720,7 +720,7 @@
 
 /datum/admins/proc/show_traitor_panel(mob/target_mob in GLOB.mob_list)
 	set category = "Admin.Game"
-	set desc = "Edit mobs's memory and role"
+	set desc = "Редактировать память и роль мобов"
 	set name = "Show Traitor Panel"
 	var/datum/mind/target_mind = target_mob.mind
 	if(!target_mind)
@@ -735,7 +735,7 @@
 
 /datum/admins/proc/toggletintedweldhelmets()
 	set category = "Debug.8) Misc"
-	set desc="Reduces view range when wearing welding helmets"
+	set desc="Уменьшает дальность обзора при ношении сварочной маски."
 	set name="Toggle tinted welding helmes"
 	GLOB.tinted_weldhelh = !( GLOB.tinted_weldhelh )
 	if (GLOB.tinted_weldhelh)
@@ -748,7 +748,7 @@
 
 /datum/admins/proc/toggleguests()
 	set category = "Server"
-	set desc="Guests can't enter"
+	set desc="Гости не могут войти"
 	set name="Toggle guests"
 	var/new_guest_ban = !CONFIG_GET(flag/guest_ban)
 	CONFIG_SET(flag/guest_ban, new_guest_ban)

@@ -8,7 +8,7 @@
 //DRONE SHELL
 /obj/item/drone_shell
 	name = "drone shell"
-	desc = "A shell of a maintenance drone, an expendable robot built to perform station repairs."
+	desc = "Корпус обслуживающего дрона, одноразового робота, созданного для ремонта станций."
 	icon = 'icons/mob/drone.dmi'
 	icon_state = "drone_maint_hat"//yes reuse the _hat state.
 	layer = BELOW_MOB_LAYER

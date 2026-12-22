@@ -1,7 +1,7 @@
 
 /obj/machinery/vending/cola
 	name = "\improper Robust Softdrinks"
-	desc = "A softdrink vendor provided by Robust Industries, LLC."
+	desc = "Поставщик безалкогольных напитков, предоставленный Robust Industries, LLC."
 	icon_state = "Cola_Machine"
 	//panel_type = "panel2"
 	product_slogans = "Robust Softdrinks: прочнее, чем ящиком с инструментами по голове!;Освежающие!;Надеюсь, вы хотите пить!;Продано более одного миллиона напитков за сутки!;Хотите пить? Почему не кола?;Пожалуйста, выпейте!;Выпейте!;Лучшие напитки в космосе."
@@ -45,7 +45,7 @@
 /obj/machinery/vending/cola/random
 	name = "\improper Random Drinkies"
 	icon_state = "random_cola"
-	desc = "Uh oh!"
+	desc = "Ой-ой!"
 
 /obj/machinery/vending/cola/random/Initialize(mapload)
 	. = ..()
@@ -67,7 +67,7 @@
 /obj/machinery/vending/cola/red
 	icon_state = "red_cola"
 	name = "\improper Space Cola Vendor"
-	desc = "It vends cola, in space."
+	desc = "Он продаёт колу в космосе."
 	product_slogans = "Космическая Кола!"
 	light_mask = "red_cola-light-mask"
 	light_color = COLOR_DARK_RED
@@ -75,7 +75,7 @@
 /obj/machinery/vending/cola/space_up
 	icon_state = "space_up"
 	name = "\improper Space-up! Vendor"
-	desc = "Indulge in an explosion of flavor."
+	desc = "Побалуйте себя взрывом вкуса."
 	product_slogans = "В космос! Как пробоина в корпусе, но во рту."
 	light_mask = "space_up-light-mask"
 	light_color = COLOR_DARK_MODERATE_LIME_GREEN
@@ -83,7 +83,7 @@
 /obj/machinery/vending/cola/starkist
 	icon_state = "starkist"
 	name = "\improper Star-kist Vendor"
-	desc = "The taste of a star in liquid form."
+	desc = "Вкус звезды в жидком виде."
 	product_slogans = "Пейте звезды! Star-kist!"
 	//panel_type = "panel7"
 	light_mask = "starkist-light-mask"
@@ -98,7 +98,7 @@
 /obj/machinery/vending/cola/pwr_game
 	icon_state = "pwr_game"
 	name = "\improper Pwr Game Vendor"
-	desc = "You want it, we got it. Brought to you in partnership with Vlad's Salads."
+	desc = "Вы этого хотите, мы это получили. Приведено для вас в партнерстве с Салатами Влада."
 	product_slogans = "Мощь, которую жаждут геймеры! PWR GAME!!"
 	light_mask = "pwr_game-light-mask"
 	light_color = COLOR_STRONG_VIOLET
@@ -124,7 +124,7 @@
 
 /obj/machinery/vending/cola/buzz_fuzz
 	name = "\improper Buzz Fuzz Vendor"
-	desc = "~A hive of Flavour!~"
+	desc = "~Улей вкуса!~"
 	icon_state = "honey_vender"
 	products = list(
 		/obj/item/reagent_containers/food/drinks/soda_cans/cola = 10,

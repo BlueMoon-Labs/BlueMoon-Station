@@ -3,7 +3,7 @@
 
 /obj/item/coupon
 	name = "coupon"
-	desc = "It doesn't matter if you didn't want it before, what matters now is that you've got a coupon for it!"
+	desc = "Неважно, не хотели ли вы этого раньше, сейчас важно то, что у вас есть на это купон!"
 	icon_state = "data_1"
 	icon = 'icons/obj/card.dmi'
 	item_flags = NOBLUDGEON
@@ -20,7 +20,7 @@
 	discount_pct_off = pickweight(chances)
 	if(discount_pct_off == COUPON_OMEN)
 		name = "coupon - fuck you"
-		desc = "The small text reads, 'You will be slaughtered'... That doesn't sound right, does it?"
+		desc = "Небольшой текст гласит: «Вы будете зарезаны»… Это звучит неправильно, не так ли?"
 		if(ismob(loc))
 			var/mob/M = loc
 			to_chat(M, "<span class='warning'>The coupon reads '<b>fuck you</b>' in large, bold text... is- is that a prize, or?</span>")

@@ -1,7 +1,7 @@
 // Pineapple!
 /obj/item/seeds/pineapple
 	name = "pack of pineapple seeds"
-	desc = "Oooooooooooooh!"
+	desc = "Ооооооооооо!"
 	icon_state = "seed-pineapple"
 	species = "pineapple"
 	plantname = "Pineapple Plant"
@@ -17,7 +17,7 @@
 /obj/item/reagent_containers/food/snacks/grown/pineapple
 	seed = /obj/item/seeds/pineapple
 	name = "pineapples"
-	desc = "Blorble."
+	desc = "Блорбл."
 	icon_state = "pineapple"
 	force = 4
 	throwforce = 8

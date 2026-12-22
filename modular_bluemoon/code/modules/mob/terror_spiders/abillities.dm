@@ -7,7 +7,7 @@
 //STEALTH AKA INVISIBILLITY
 /obj/effect/proc_holder/spell/self/terror_stealth
 	name = "Stealth"
-	desc = "Become completely invisible for a short time."
+	desc = "Станьте полностью невидимым на короткое время."
 	action_icon_state = "stealth"
 	action_background_icon_state = "bg_terror"
 	charge_max = 25 SECONDS
@@ -34,7 +34,7 @@
 //LESSER HEALING
 /obj/effect/proc_holder/spell/aoe_turf/terror_healing
 	name = "Heal"
-	desc = "Exude feromones to heal your allies"
+	desc = "Источайте феромоны, чтобы исцелить своих союзников."
 	action_icon_state = "heal"
 	action_background_icon_state = "bg_terror"
 	charge_max = 30 SECONDS
@@ -86,7 +86,7 @@
 //VENOM SPIT
 /obj/effect/proc_holder/spell/aimed/fireball/venom_spit
 	name = "Venom spit"
-	desc = "Spit an acid that creates smoke filled with drugs and venom on impact."
+	desc = "Выплюньте кислоту, которая при ударе создает дым, наполненный наркотиками и ядом."
 	invocation_type = "none"
 	action_icon_state = "fake_death"
 	action_background_icon_state = "bg_terror"
@@ -124,7 +124,7 @@
 //SMOKE SPIT
 /obj/effect/proc_holder/spell/aimed/fireball/smoke_spit
 	name = "Smoke spit"
-	desc = "Spit an acid that creates smoke on impact."
+	desc = "Выплюньте кислоту, которая при ударе образует дым."
 	invocation_type = "none"
 	action_icon_state = "smoke"
 	action_background_icon_state = "bg_terror"
@@ -163,7 +163,7 @@
 
 /obj/effect/proc_holder/spell/self/terror_emp
 	name = "EMP shriek"
-	desc = "Emits a shriek that causes EMP pulse."
+	desc = "Издает визг, вызывающий ЭМИ-импульс."
 	action_icon_state = "emp_new"
 	action_background_icon_state = "bg_terror"
 	charge_max = 40 SECONDS
@@ -185,7 +185,7 @@
 //EXPLOSION
 /obj/effect/proc_holder/spell/self/explosion/terror_burn
 	name = "Burn!"
-	desc = "Release your energy to create a massive fire ring."
+	desc = "Высвободите свою энергию, чтобы создать огромное огненное кольцо."
 	action_icon_state = "explosion"
 	action_background_icon_state = "bg_terror"
 	cooldown_min = 60 SECONDS
@@ -205,7 +205,7 @@
 //SHIELD
 /obj/effect/proc_holder/spell/aoe_turf/conjure/terror_shield
 	name = "Guardian shield"
-	desc = "Create a temporary organic shield to protect your hive."
+	desc = "Создайте временный органический щит для защиты своего улья."
 	action_icon_state = "terror_shield"
 	action_background_icon_state = "bg_terror"
 	cooldown_min = 8 SECONDS
@@ -219,7 +219,7 @@
 // 	new wall_type(get_turf(user),user)
 
 /obj/effect/forcefield/terror
-	desc = "Thick protective membrane produced by Guardians of Terror."
+	desc = "Толстая защитная мембрана производства Стражей Ужаса."
 	name = "Guardian shield"
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "terror_shield"
@@ -248,7 +248,7 @@
 //SMOKE
 /obj/effect/proc_holder/spell/targeted/smoke/terror_smoke
 	name = "Smoke"
-	desc = "Erupt a smoke to confuse your enemies."
+	desc = "Извергайте дым, чтобы сбить с толку своих врагов."
 	action_icon_state = "smoke"
 	action_background_icon_state = "bg_terror"
 	charge_max = 8 SECONDS
@@ -265,7 +265,7 @@
 //PARALYSING SMOKE
 /obj/effect/proc_holder/spell/targeted/smoke/terror_parasmoke
 	name = "Paralyzing Smoke"
-	desc = "Erupt a smoke to paralyze your enemies."
+	desc = "Извергайте дым, чтобы парализовать врагов."
 	action_icon_state = "biohazard2"
 	action_background_icon_state = "bg_terror"
 	cooldown_min = 60 SECONDS
@@ -291,7 +291,7 @@
 //TERRIFYING SHRIEK
 /obj/effect/proc_holder/spell/aoe_turf/terror_shriek
 	name = "Terrify"
-	desc = "Emit a loud shriek to terrify your enemies."
+	desc = "Издайте громкий крик, чтобы напугать своих врагов."
 	action_icon_state = "terror_shriek"
 	action_background_icon_state = "bg_terror"
 	charge_max = 60 SECONDS
@@ -344,7 +344,7 @@
 //SHRIEK
 /obj/effect/proc_holder/spell/aoe_turf/terror_shriek/princess
 	name = "Princess Shriek"
-	desc = "Emits a loud shriek that weakens your enemies."
+	desc = "Издает громкий вопль, ослабляющий ваших врагов."
 	action_icon_state = "terror_shriek"
 	action_background_icon_state = "bg_terror"
 	charge_max = 30 SECONDS
@@ -373,7 +373,7 @@
 //SLAM
 /obj/effect/proc_holder/spell/aoe_turf/terror_slam
 	name = "Slam"
-	desc = "Slam the ground with your body."
+	desc = "Ударьте по земле своим телом."
 	action_icon_state = "slam"
 	action_background_icon_state = "bg_terror"
 
@@ -419,7 +419,7 @@
 //JELLY PRODUCTION
 /obj/effect/proc_holder/spell/aoe_turf/conjure/terror_jelly
 	name = "Produce jelly"
-	desc = "Produce an organic jelly that heals spiders."
+	desc = "Произведите органическое желе, которое лечит пауков."
 	action_icon_state = "spiderjelly"
 	action_background_icon_state = "bg_terror"
 	clothes_req = FALSE
@@ -430,7 +430,7 @@
 
 /obj/structure/spider/royaljelly
 	name = "royal jelly"
-	desc = "A pulsating mass of slime, jelly, blood, and or liquified human organs considered delicious and highly nutritious by terror spiders."
+	desc = "Пульсирующая масса слизи, желе, крови и/или сжиженных человеческих органов, которую ужасные пауки считают вкусной и очень питательной."
 	icon_state = "spiderjelly"
 
 //MASS HEAL
@@ -449,7 +449,7 @@
 //SHRIEK
 /obj/effect/proc_holder/spell/aoe_turf/terror_shriek/queen
 	name = "Queen Shriek"
-	desc = "Emit a loud shriek that weakens your enemies."
+	desc = "Издайте громкий крик, ослабляющий ваших врагов."
 	action_icon_state = "terror_shriek"
 	action_background_icon_state = "bg_terror"
 	charge_max = 45 SECONDS

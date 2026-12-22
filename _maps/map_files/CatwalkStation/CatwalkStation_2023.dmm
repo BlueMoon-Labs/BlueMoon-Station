@@ -65,7 +65,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/aft/upper)
 "abs" = (
@@ -1077,7 +1077,7 @@
 /obj/effect/turf_decal/weather/snow,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /obj/machinery/door/airlock/maintenance{
 	name = "Medbay Maintenance"
@@ -1163,7 +1163,7 @@
 	dir = 9
 	},
 /obj/machinery/chem_master/condimaster{
-	desc = "Used to separate out liquids - useful for purifying botanical extracts. Also dispenses condiments.";
+	desc = "Используется для отделения жидкостей – полезен для очистки растительных экстрактов. Также дозирует приправы.";
 	name = "SapMaster XP"
 	},
 /obj/effect/turf_decal/trimline/blue/filled/mid_joiner{
@@ -1445,7 +1445,7 @@
 	pixel_x = 27
 	},
 /obj/structure/showcase/machinery/oldpod{
-	desc = "An old NT branded sleeper, decommissioned after the lead acetate incident. None of the functional machinery remains inside.";
+	desc = "Старый шпал марки NT, выведенный из эксплуатации после инцидента с ацетатом свинца. Ни одно функциональное оборудование не осталось внутри.";
 	dir = 8;
 	name = "decommissioned sleeper"
 	},
@@ -1526,7 +1526,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /obj/item/reagent_containers/syringe,
@@ -1796,7 +1796,7 @@
 	dir = 4
 	},
 /obj/structure/showcase/machinery/oldpod{
-	desc = "An old NT branded sleeper, decommissioned after the lead acetate incident. None of the functional machinery remains inside.";
+	desc = "Старый шпал марки NT, выведенный из эксплуатации после инцидента с ацетатом свинца. Ни одно функциональное оборудование не осталось внутри.";
 	dir = 4;
 	name = "decommissioned sleeper"
 	},
@@ -2602,7 +2602,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/starboard/upper)
 "aAE" = (
@@ -2702,7 +2702,7 @@
 /area/hallway/primary/central)
 "aCd" = (
 /turf/closed/indestructible/riveted{
-	desc = "A wall impregnated with Fixium, able to withstand massive explosions with ease";
+	desc = "Стена, пропитанная Фиксиумом, способная легко выдержать мощные взрывы.";
 	name = "hyper-reinforced wall"
 	},
 /area/science/test_area)
@@ -3273,7 +3273,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/medical/medbay/central)
 "aHR" = (
@@ -3381,7 +3381,7 @@
 	},
 /obj/machinery/airalarm/directional/north,
 /obj/structure/showcase/machinery/cloning_pod{
-	desc = "An old prototype cloning pod, permanently decommissioned following the incident.";
+	desc = "Старый прототип капсулы для клонирования, окончательно выведенный из эксплуатации после инцидента.";
 	name = "decommissioned cloner"
 	},
 /turf/open/floor/plasteel/white,
@@ -3494,7 +3494,7 @@
 "aKN" = (
 /obj/structure/table/reinforced,
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/tank/internals/oxygen,
@@ -3566,7 +3566,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/starboard/aft/secondary)
 "aLL" = (
@@ -4511,7 +4511,7 @@
 /area/hallway/secondary/entry)
 "aWr" = (
 /obj/structure/showcase/machinery/oldpod{
-	desc = "An old NT branded sleeper, decommissioned after the lead acetate incident. None of the functional machinery remains inside.";
+	desc = "Старый шпал марки NT, выведенный из эксплуатации после инцидента с ацетатом свинца. Ни одно функциональное оборудование не осталось внутри.";
 	name = "decommissioned sleeper"
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -4937,7 +4937,7 @@
 /mob/living/simple_animal/hostile/lizard{
 	name = "The Lost Axolotl";
 	real_name = "The Lost Axolotl";
-	desc = "Quite the colorful amphibian!";
+	desc = "Очень красочная амфибия!";
 	color = list(0.57,0.35,0.41, 1.12,0.69,0.81, 0.21,0.13,0.15, 0.12,0.07,0.08)
 	},
 /obj/structure/sink{
@@ -5116,7 +5116,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/secondary/exit/departure_lounge)
 "bcs" = (
@@ -5170,7 +5170,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/construction/storage_wing)
 "bcK" = (
@@ -5225,12 +5225,12 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/department/crew_quarters/dorms)
 "bdi" = (
 /obj/structure/sign/directions/command{
-	desc = "A direction sign, pointing out which way the station's AI Upload is.";
+	desc = "Указатель направления, указывающий, в каком направлении находится загрузка ИИ станции.";
 	dir = 2;
 	name = "upload sign";
 	pixel_y = 10;
@@ -5308,7 +5308,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port/aft)
 "bes" = (
@@ -5375,7 +5375,7 @@
 /area/engineering/circuit_workshop)
 "bft" = (
 /obj/structure/chair/sofa/corp/right{
-	desc = "Looks like someone threw it out. Covered in donut crumbs.";
+	desc = "Похоже, кто-то его выбросил. Покрыт крошками пончика.";
 	dir = 1;
 	name = "couch"
 	},
@@ -5957,7 +5957,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /turf/open/floor/wood/wood_large,
@@ -6349,7 +6349,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/starboard/upper)
 "bpQ" = (
@@ -6985,7 +6985,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/starboard/aft/secondary)
 "bwg" = (
@@ -7038,7 +7038,7 @@
 	},
 /obj/machinery/vending/wardrobe/hos_wardrobe,
 /obj/item/reagent_containers/food/snacks/meat/slab/human{
-	desc = "Fresh from a clown.";
+	desc = "Только что от клоуна.";
 	name = "clown meat";
 	pixel_y = 8
 	},
@@ -7054,7 +7054,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/medical/medbay/central)
 "bxq" = (
@@ -7392,7 +7392,7 @@
 "bBT" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
 	name = "old sink";
 	dir = 4;
 	pixel_x = -12
@@ -7791,7 +7791,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/cargo/storage)
 "bGF" = (
@@ -8464,7 +8464,7 @@
 	},
 /obj/structure/rack,
 /obj/item/clothing/gloves/color/blue{
-	desc = "An old pair of nitrile gloves, with no sterile properties.";
+	desc = "Старая пара нитриловых перчаток, не обладающих стерильными свойствами.";
 	name = "old nitrile gloves"
 	},
 /obj/effect/spawner/lootdrop/maintenance,
@@ -8533,7 +8533,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/cargo/storage)
 "bQK" = (
@@ -9366,7 +9366,7 @@
 /obj/structure/sign/directions/supply{
 	icon_state = "direction_lavaland";
 	name = "lava sign";
-	desc = "A direction sign, pointing out which way the hot stuff is.";
+	desc = "Указатель направления, указывающий, в каком направлении находится горячее.";
 	dir = 2;
 	pixel_y = -32
 	},
@@ -9576,7 +9576,7 @@
 	icon_state = "1-8"
 	},
 /obj/structure/closet/syndicate{
-	desc = "The locker of a legendary security officer... legendarily shitty that is.";
+	desc = "Шкафчик легендарного чекиста... это легендарно хреново.";
 	name = "Ace of Spades' Locker"
 	},
 /obj/item/clothing/glasses/red,
@@ -9592,7 +9592,7 @@
 /obj/structure/sign/warning{
 	icon_state = "yessmoking";
 	name = "YES SMOKING sign";
-	desc = "A warning sign which reads 'YES SMOKING'.";
+	desc = "Предупреждающий знак с надписью «ДА КУРИТЬ».";
 	pixel_x = 32
 	},
 /obj/machinery/light/small/directional/east,
@@ -10117,7 +10117,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/security/courtroom)
 "ciX" = (
@@ -10735,7 +10735,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "cpq" = (
@@ -11466,7 +11466,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /obj/machinery/suit_storage_unit/mining/eva,
@@ -11576,7 +11576,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/starboard/upper)
 "cyg" = (
@@ -11940,7 +11940,7 @@
 "cCx" = (
 /obj/machinery/computer/security/telescreen{
 	name = "security camera monitor";
-	desc = "A telescreen that connects to the station's camera network.";
+	desc = "Телекран, который подключается к сети камер станции.";
 	network = list("ss13");
 	pixel_x = -32
 	},
@@ -12288,7 +12288,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /turf/open/floor/carpet/black,
@@ -12508,7 +12508,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/cargo/storage)
 "cHl" = (
@@ -13121,7 +13121,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "cOm" = (
@@ -13174,7 +13174,7 @@
 /obj/item/pen,
 /obj/item/reagent_containers/food/drinks/bottle/blank{
 	name = "hooch bottle";
-	desc = "A bottle of rotgut.";
+	desc = "Бутылка гнилья.";
 	list_reagents = list(/datum/reagent/consumable/ethanol/hooch = 90)
 	},
 /obj/item/reagent_containers/food/drinks/beer,
@@ -13185,7 +13185,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port/fore)
 "cPb" = (
@@ -13293,7 +13293,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/engineering/supermatter_room/upper)
 "cQk" = (
@@ -13482,7 +13482,7 @@
 /obj/structure/sign/basic{
 	icon_state = "aisat";
 	name = "AI Satellite sign";
-	desc = "A sign labelling the AI's heavily-fortified satellite.";
+	desc = "Знак, обозначающий сильно укрепленный спутник ИИ.";
 	pixel_x = 32
 	},
 /obj/effect/turf_decal/trimline/yellow/filled/line{
@@ -13622,7 +13622,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = -32
 	},
 /turf/open/floor/plasteel/dark/textured/large,
@@ -13888,7 +13888,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "cWL" = (
@@ -14484,7 +14484,7 @@
 	dir = 1
 	},
 /obj/structure/showcase/machinery/oldpod{
-	desc = "An old NT branded sleeper, decommissioned after the lead acetate incident. None of the functional machinery remains inside.";
+	desc = "Старый шпал марки NT, выведенный из эксплуатации после инцидента с ацетатом свинца. Ни одно функциональное оборудование не осталось внутри.";
 	dir = 1;
 	name = "decommissioned sleeper"
 	},
@@ -14543,7 +14543,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/engineering/supermatter_room/upper)
 "ddc" = (
@@ -15471,7 +15471,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/aft/upper)
 "doc" = (
@@ -15615,7 +15615,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "doI" = (
@@ -16134,7 +16134,7 @@
 /mob/living/simple_animal/tegu/entertains_the_hostages{
 	name = "John Arbuckle";
 	real_name = "John Arbuckle";
-	desc = "Dog."
+	desc = "Собака."
 	},
 /obj/structure/chair{
 	dir = 4
@@ -16142,7 +16142,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/aft/upper)
 "duu" = (
@@ -16284,7 +16284,7 @@
 	},
 /mob/living/simple_animal/pet/fox/fennec,
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /turf/open/floor/wood,
@@ -16425,7 +16425,7 @@
 	pixel_y = 6;
 	icon_state = "direction_vault";
 	name = "vault sign";
-	desc = "A direction sign, pointing out which way the station's Vault is."
+	desc = "Указатель направления, указывающий, в какой стороне находится хранилище станции."
 	},
 /turf/closed/wall,
 /area/commons/storage/tools)
@@ -16471,7 +16471,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/secondary/exit/departure_lounge)
 "dza" = (
@@ -16504,7 +16504,7 @@
 /turf/open/floor/plating/beach/sand{
 	icon = 'icons/turf/floors.dmi';
 	name = "dirt";
-	desc = "Upon closer examination, it's still dirt."
+	desc = "При ближайшем рассмотрении это все равно грязь."
 	},
 /area/service/park)
 "dzL" = (
@@ -16931,7 +16931,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_x = 32
 	},
 /obj/machinery/portable_atmospherics/canister/oxygen,
@@ -17344,7 +17344,7 @@
 /obj/structure/stairs/north,
 /obj/structure/sign/departments/science{
 	name = "Genetics sign";
-	desc = "A sign labelling an area where the field of genetics is researched.";
+	desc = "Знак, обозначающий область, где исследуются области генетики.";
 	pixel_x = 32
 	},
 /turf/open/floor/plasteel/stairs/medium,
@@ -17779,7 +17779,7 @@
 "dNh" = (
 /obj/machinery/atmospherics/components/unary/outlet_injector/on,
 /obj/item/reagent_containers/food/drinks/shaker{
-	desc = "Chick-chicky-boom, chick-chicky boom...";
+	desc = "Чик-чики-бум, чик-чики-бум...";
 	name = "Pete's Shaker";
 	pixel_x = 8;
 	pixel_y = -4
@@ -18127,7 +18127,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/secondary/exit/departure_lounge)
 "dRs" = (
@@ -18523,7 +18523,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/commons/fitness/recreation)
 "dVh" = (
@@ -18627,7 +18627,7 @@
 	dir = 1
 	},
 /obj/structure/showcase/machinery/cloning_pod{
-	desc = "An old decommissioned scanner, permanently scuttled.";
+	desc = "Старый списанный сканер, навсегда затопленный.";
 	icon_state = "scanner";
 	name = "decommissioned cloning scanner"
 	},
@@ -18676,7 +18676,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/medical/medbay/central)
 "dXx" = (
@@ -19556,7 +19556,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "ehT" = (
@@ -19565,7 +19565,7 @@
 	dir = 1
 	},
 /obj/item/clothing/gloves/color/blue{
-	desc = "An old pair of nitrile gloves, with no sterile properties.";
+	desc = "Старая пара нитриловых перчаток, не обладающих стерильными свойствами.";
 	name = "old nitrile gloves"
 	},
 /obj/structure/rack,
@@ -19598,7 +19598,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "eix" = (
@@ -21071,7 +21071,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/commons/fitness/recreation)
 "ezt" = (
@@ -21511,7 +21511,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_x = 32
 	},
 /turf/open/floor/plasteel/white,
@@ -22993,7 +22993,7 @@
 /obj/item/wrench/medical,
 /obj/structure/table/reinforced/rglass,
 /obj/item/gun/syringe{
-	desc = "The Holy Syringe Gun. Identical to the regular syringe gun. You have a feeling that you shouldn't touch this.";
+	desc = "Святой шприц-пистолет. Идентичен обычному шприц-пистолету. У вас такое ощущение, что не стоит этого трогать.";
 	name = "Holy Syringe Gun";
 	pixel_x = -3;
 	pixel_y = 3
@@ -23329,7 +23329,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/aft/upper)
 "eXP" = (
@@ -23363,7 +23363,7 @@
 /turf/open/floor/engine/hull/reinforced{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior reinforced hull plating";
-	desc = "Extremely sturdy interior hull plating that separates you from the floor below."
+	desc = "Чрезвычайно прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/ai_monitored/turret_protected/ai)
 "eXY" = (
@@ -23464,7 +23464,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "eYW" = (
@@ -23480,7 +23480,7 @@
 /turf/open/floor/engine/hull/reinforced{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior reinforced hull plating";
-	desc = "Extremely sturdy interior hull plating that separates you from the floor below."
+	desc = "Чрезвычайно прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "eZh" = (
@@ -23677,7 +23677,7 @@
 /turf/open/floor/plating/beach/sand{
 	icon = 'icons/turf/floors.dmi';
 	name = "dirt";
-	desc = "Upon closer examination, it's still dirt."
+	desc = "При ближайшем рассмотрении это все равно грязь."
 	},
 /area/service/park)
 "faG" = (
@@ -25304,7 +25304,7 @@
 	},
 /obj/machinery/computer/security/telescreen{
 	name = "medical telescreen";
-	desc = "A telescreen with access to the medbay's camera network.";
+	desc = "Телеэкран с доступом к сети камер медотсека.";
 	network = list("medbay");
 	pixel_y = 32
 	},
@@ -25324,7 +25324,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /turf/open/floor/wood/wood_large,
@@ -25709,7 +25709,7 @@
 	dir = 1
 	},
 /obj/structure/showcase/machinery/oldpod{
-	desc = "An old NT branded sleeper, decommissioned after the lead acetate incident. None of the functional machinery remains inside.";
+	desc = "Старый шпал марки NT, выведенный из эксплуатации после инцидента с ацетатом свинца. Ни одно функциональное оборудование не осталось внутри.";
 	dir = 4;
 	name = "decommissioned sleeper"
 	},
@@ -27575,7 +27575,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/starboard/upper)
 "fRD" = (
@@ -28127,7 +28127,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port/aft)
 "fXh" = (
@@ -28471,7 +28471,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
@@ -28510,7 +28510,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/construction/storage_wing)
 "gbl" = (
@@ -28525,7 +28525,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/starboard/aft/secondary)
 "gbu" = (
@@ -28535,7 +28535,7 @@
 "gby" = (
 /obj/structure/table,
 /obj/machinery/computer/arcade/orion_trail{
-	desc = "For gamers only. Casuals need not apply.";
+	desc = "Только для геймеров. Случайные люди не должны применяться.";
 	icon_screen = "library";
 	icon_state = "oldcomp";
 	name = "Gamer Computer"
@@ -28543,7 +28543,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/starboard/upper)
 "gbD" = (
@@ -28568,7 +28568,7 @@
 /obj/structure/lattice/catwalk,
 /obj/structure/table,
 /obj/machinery/microwave{
-	desc = "It looks really dirty.";
+	desc = "Это выглядит очень грязно.";
 	name = "maintenance microwave";
 	pixel_y = 5
 	},
@@ -29392,7 +29392,7 @@
 /obj/structure/sign/warning{
 	icon_state = "heat";
 	name = "SUPERHEATED AIR sign";
-	desc = "A sign that warns of extremely hot air in the vicinity.";
+	desc = "Знак, предупреждающий о чрезвычайно жарком воздухе в окрестностях.";
 	pixel_x = -32
 	},
 /turf/open/floor/plating/airless,
@@ -29422,7 +29422,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /turf/open/floor/wood/wood_large,
@@ -29979,7 +29979,7 @@
 	},
 /obj/structure/table/wood,
 /obj/item/statuebust{
-	desc = "Scribbled on its bottom there are the words 'FEARTHEVAPORWAVE'.";
+	desc = "На его дне написаны слова «FEARTHEVAPORWAVE».";
 	pixel_y = 12
 	},
 /turf/open/floor/wood/wood_large,
@@ -30255,7 +30255,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/medical/medbay/central)
 "gvm" = (
@@ -31238,14 +31238,14 @@
 /obj/structure/table,
 /obj/effect/spawner/lootdrop/random/bureaucracy/paper,
 /obj/item/radio{
-	desc = "An old handheld radio. You could use it, if you really wanted to.";
+	desc = "Старое портативное радио. Вы могли бы использовать его, если бы действительно захотели.";
 	icon_state = "radio";
 	name = "old radio"
 	},
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = 32
 	},
 /turf/open/floor/wood/wood_large,
@@ -31348,7 +31348,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "gIw" = (
@@ -31509,7 +31509,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/starboard/upper)
 "gKt" = (
@@ -31663,7 +31663,7 @@
 /turf/open/floor/engine/hull/reinforced{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior reinforced hull plating";
-	desc = "Extremely sturdy interior hull plating that separates you from the floor below."
+	desc = "Чрезвычайно прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "gMF" = (
@@ -31718,7 +31718,7 @@
 /obj/structure/sign/basic{
 	icon_state = "telecomms";
 	name = "Telecommunications sign";
-	desc = "A sign labelling an area where the station's radio and NTnet servers are stored.";
+	desc = "Знак, обозначающий место, где хранятся радиостанции и серверы NTnet.";
 	pixel_y = -32
 	},
 /turf/open/floor/plasteel/white/smooth/large,
@@ -31768,7 +31768,7 @@
 /obj/structure/sign/departments{
 	icon_state = "rndserver";
 	name = "R&D Server sign";
-	desc = "A sign labelling an area where scientific data is stored.";
+	desc = "Знак, обозначающий место хранения научных данных.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel,
@@ -32031,7 +32031,7 @@
 	dir = 8
 	},
 /obj/structure/chair/sofa/corp/right{
-	desc = "Looks like someone threw it out. Covered in donut crumbs.";
+	desc = "Похоже, кто-то его выбросил. Покрыт крошками пончика.";
 	dir = 4;
 	name = "couch"
 	},
@@ -32357,7 +32357,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "A sign that warns of dangerous particulates or gasses in the air, instructing you to wear internals.";
+	desc = "Знак, предупреждающий об опасных частицах или газах в воздухе и предписывающий носить внутренние средства.";
 	pixel_x = -32
 	},
 /turf/open/floor/plating/airless,
@@ -32747,7 +32747,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/secondary/construction)
 "gXG" = (
@@ -32939,7 +32939,7 @@
 	},
 /obj/effect/decal/cleanable/ash{
 	beauty = 50;
-	desc = "Chicky-chicky boom... one last time.";
+	desc = "Чики-цыпочка... в последний раз.";
 	pixel_y = 13
 	},
 /turf/open/floor/plasteel/dark,
@@ -33497,7 +33497,7 @@
 /obj/structure/sign/warning{
 	icon_state = "yessmoking";
 	name = "YES SMOKING sign";
-	desc = "A warning sign which reads 'YES SMOKING'.";
+	desc = "Предупреждающий знак с надписью «ДА КУРИТЬ».";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -33708,7 +33708,7 @@
 /area/maintenance/starboard/aft)
 "hik" = (
 /obj/item/toy/clockwork_watch{
-	desc = "An ancient piece of machinery, made from an unknown metal by an unknown maker.";
+	desc = "Древний механизм, сделанный из неизвестного металла неизвестным производителем.";
 	name = "Weird Relic"
 	},
 /obj/effect/turf_decal/tile/purple/opposingcorners,
@@ -33890,7 +33890,7 @@
 /area/engineering/atmos/upper)
 "hkq" = (
 /obj/item/clothing/head/crown{
-	desc = "Chicky chicky boom, chicky chicky boom...";
+	desc = "Чики-чик-бум, чик-чик-бум...";
 	name = "The Crown of the King of the Rhumba Beat"
 	},
 /turf/open/floor/plating,
@@ -33946,7 +33946,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/science/research)
 "hkY" = (
@@ -34415,7 +34415,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/starboard/upper)
 "hqq" = (
@@ -34490,7 +34490,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/dark/textured/large,
@@ -34599,7 +34599,7 @@
 	dir = 1
 	},
 /obj/structure/sign/poster/contraband/atmosia_independence{
-	desc = "Congrats on reaching here - unless you came through the wall, you cheater.";
+	desc = "Поздравляю с достижением - если только ты не прошел сквозь стену, мошенник.";
 	name = "Note";
 	pixel_x = -32
 	},
@@ -34725,7 +34725,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/medical/medbay/central)
 "hvf" = (
@@ -36077,7 +36077,7 @@
 /area/engineering/supermatter_room)
 "hMk" = (
 /obj/structure/sign/plaques/golden{
-	desc = "Come get your own gold plaque!";
+	desc = "Приходите за своей золотой табличкой!";
 	name = "Gold Shop Ad";
 	pixel_y = 32
 	},
@@ -36273,7 +36273,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/science/research)
 "hOb" = (
@@ -37029,7 +37029,7 @@
 /mob/living/simple_animal/hostile/lizard{
 	name = "Wags-His-Tail";
 	real_name = "Wags-His-Tail";
-	desc = "The janitorial department's trusty pet lizard."
+	desc = "Верная домашняя ящерица отдела уборки."
 	},
 /obj/structure/bed,
 /obj/item/storage/box/lights/mixed{
@@ -37863,7 +37863,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/department/crew_quarters/dorms)
 "iju" = (
@@ -38007,7 +38007,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port/aft)
 "ilg" = (
@@ -38195,7 +38195,7 @@
 /obj/structure/sign/departments{
 	icon_state = "mait1";
 	name = "Maintenance Tunnel sign";
-	desc = "A sign labelling an area where the departments of the station are linked together.";
+	desc = "Знак, обозначающий зону, где отделения станции связаны между собой.";
 	pixel_x = 32
 	},
 /turf/open/floor/plating,
@@ -39474,7 +39474,7 @@
 	dir = 4
 	},
 /obj/machinery/chem_master/condimaster{
-	desc = "Looks like a knock-off chem-master. Perhaps useful for separating liquids when mixing drinks precisely. Also dispenses condiments.";
+	desc = "Выглядит как подделка химика. Возможно, пригодится для разделения жидкостей при точном смешивании напитков. Также дозирует приправы.";
 	name = "HoochMaster Deluxe"
 	},
 /obj/machinery/requests_console{
@@ -39497,7 +39497,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/reagent_dispensers/watertank{
-	desc = "The R&D console used to be here once upon a time."
+	desc = "Когда-то здесь была консоль исследований и разработок."
 	},
 /turf/open/floor/plating,
 /area/maintenance/department/science/central)
@@ -39705,7 +39705,7 @@
 	},
 /obj/item/pen,
 /obj/machinery/door/window/northright{
-	desc = "Engineering Desk";
+	desc = "Инженерный стол";
 	req_access_txt = "10";
 	dir = 4
 	},
@@ -39990,7 +39990,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "iGa" = (
@@ -40232,7 +40232,7 @@
 "iId" = (
 /obj/structure/table/reinforced,
 /obj/item/reagent_containers/food/snacks/burger/plain{
-	desc = "Welcome to CatwalkStation!";
+	desc = "Добро пожаловать в CatwalkStation!";
 	pixel_x = -4;
 	pixel_y = 8;
 	name = "catburger"
@@ -40349,7 +40349,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /obj/effect/decal/cleanable/dirt/dust,
@@ -40979,7 +40979,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/commons/dorms)
 "iPi" = (
@@ -41016,7 +41016,7 @@
 /obj/structure/sign/warning{
 	icon_state = "chemdiamond";
 	name = "REACTIVE CHEMICALS sign";
-	desc = "A sign that warns of potentially reactive chemicals nearby, be they explosive, flammable, or acidic.";
+	desc = "Знак, предупреждающий о наличии поблизости потенциально реактивных химических веществ, будь то взрывоопасные, легковоспламеняющиеся или кислотные.";
 	pixel_y = 32
 	},
 /obj/effect/turf_decal/tile/neutral/opposingcorners{
@@ -41218,7 +41218,7 @@
 /obj/structure/sign/departments{
 	icon_state = "mait1";
 	name = "Maintenance Tunnel sign";
-	desc = "A sign labelling an area where the departments of the station are linked together.";
+	desc = "Знак, обозначающий зону, где отделения станции связаны между собой.";
 	pixel_x = -32
 	},
 /turf/open/floor/plating,
@@ -41874,7 +41874,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/aft/upper)
 "iZh" = (
@@ -42083,7 +42083,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "jaK" = (
@@ -42096,7 +42096,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "COLD ROOM";
-	desc = "A sign that notes the room within is the Cold Room. Not that it's actually cold.";
+	desc = "Знак, обозначающий комнату внутри, — это Холодная комната. Не то чтобы на самом деле холодно.";
 	pixel_x = -32
 	},
 /obj/structure/railing,
@@ -42150,7 +42150,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/construction/storage_wing)
 "jbw" = (
@@ -42367,7 +42367,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/commons/fitness/recreation)
 "jdw" = (
@@ -43235,7 +43235,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "jne" = (
@@ -44286,7 +44286,7 @@
 	},
 /obj/machinery/light/cold/dim/directional/west,
 /obj/structure/showcase/machinery/oldpod{
-	desc = "An old NT branded sleeper, decommissioned after the lead acetate incident. None of the functional machinery remains inside.";
+	desc = "Старый шпал марки NT, выведенный из эксплуатации после инцидента с ацетатом свинца. Ни одно функциональное оборудование не осталось внутри.";
 	dir = 4;
 	name = "decommissioned sleeper"
 	},
@@ -44320,7 +44320,7 @@
 	dir = 4
 	},
 /obj/machinery/disposal/bin{
-	desc = "A pneumatic waste disposal unit. This one leads into space!";
+	desc = "Пневматическая установка для утилизации отходов. Этот ведет в космос!";
 	name = "deathsposal unit"
 	},
 /obj/machinery/firealarm/directional/south,
@@ -45764,7 +45764,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/science/xenobio,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /obj/machinery/atmospherics/pipe/simple/cyan/visible{
 	dir = 4
@@ -45905,7 +45905,7 @@
 /obj/structure/sign/warning{
 	icon_state = "heat";
 	name = "SUPERHEATED AIR sign";
-	desc = "A sign that warns of extremely hot air in the vicinity.";
+	desc = "Знак, предупреждающий о чрезвычайно жарком воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /obj/machinery/light/small/directional/north,
@@ -46046,7 +46046,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = -32
 	},
 /obj/effect/turf_decal/trimline/brown/filled/line{
@@ -46511,7 +46511,7 @@
 	},
 /obj/structure/table,
 /obj/item/clothing/shoes/magboots{
-	desc = "Magnetic boots, for the solar enthusiasts. Idential to a regular magboot in everything but soul.";
+	desc = "Магнитные ботинки для любителей солнечной энергии. Идентичен обычному магботу во всем, кроме души.";
 	name = "Solars' Magboots";
 	pixel_x = -1;
 	pixel_y = 4
@@ -48666,7 +48666,7 @@
 /turf/open/floor/engine/hull/reinforced{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior reinforced hull plating";
-	desc = "Extremely sturdy interior hull plating that separates you from the floor below."
+	desc = "Чрезвычайно прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "ksy" = (
@@ -49187,7 +49187,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/commons/fitness/recreation)
 "kxh" = (
@@ -49265,7 +49265,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/starboard/aft/secondary)
 "kyo" = (
@@ -49388,7 +49388,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/primary/aft)
 "kAn" = (
@@ -49911,7 +49911,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "kGs" = (
@@ -50506,7 +50506,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/starboard/upper)
 "kLM" = (
@@ -50576,7 +50576,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/medical/medbay/central)
 "kMG" = (
@@ -50822,7 +50822,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = -32
 	},
 /turf/open/floor/plasteel/dark/textured/large,
@@ -50869,7 +50869,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/primary/port)
 "kPN" = (
@@ -50900,7 +50900,7 @@
 /turf/open/floor/engine/hull/reinforced{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior reinforced hull plating";
-	desc = "Extremely sturdy interior hull plating that separates you from the floor below."
+	desc = "Чрезвычайно прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/engineering/supermatter_room/upper)
 "kPZ" = (
@@ -51252,7 +51252,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/department/crew_quarters/dorms)
 "kTr" = (
@@ -51616,7 +51616,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/science/research)
 "kXU" = (
@@ -52148,7 +52148,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = 32
 	},
 /turf/open/floor/wood,
@@ -52559,7 +52559,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "lhG" = (
@@ -53029,7 +53029,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/primary/fore)
 "lnp" = (
@@ -53401,7 +53401,7 @@
 /area/maintenance/starboard/central)
 "lrw" = (
 /obj/machinery/power/emitter/prototype{
-	desc = "Hell yeah.";
+	desc = "Черт возьми, да.";
 	dir = 4;
 	name = "Betsy"
 	},
@@ -53528,7 +53528,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /obj/structure/chair/plastic{
@@ -53639,7 +53639,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/construction/storage_wing)
 "ltG" = (
@@ -54669,7 +54669,7 @@
 /turf/open/floor/engine/hull/reinforced{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior reinforced hull plating";
-	desc = "Extremely sturdy interior hull plating that separates you from the floor below."
+	desc = "Чрезвычайно прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/ai_monitored/turret_protected/ai)
 "lBW" = (
@@ -55061,7 +55061,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/commons/dorms)
 "lES" = (
@@ -55130,7 +55130,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port/aft)
 "lFA" = (
@@ -56397,7 +56397,7 @@
 	pixel_y = 5
 	},
 /obj/item/photo{
-	desc = "A small, cheap icon depicting the virgin mother. A photo of Pete was added over its face.";
+	desc = "Маленькая дешевая икона с изображением Богородицы. На лицо было добавлено фото Пита.";
 	name = "Virgin Pete";
 	pixel_y = 17
 	},
@@ -56615,7 +56615,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = -32
 	},
 /turf/open/floor/plasteel/dark/textured/large,
@@ -56736,7 +56736,7 @@
 	dir = 1;
 	icon_state = "direction_vault";
 	name = "vault sign";
-	desc = "A direction sign, pointing out which way the station's Vault is."
+	desc = "Указатель направления, указывающий, в какой стороне находится хранилище станции."
 	},
 /turf/closed/wall,
 /area/maintenance/port/fore)
@@ -57530,7 +57530,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/starboard/aft/secondary)
 "mdE" = (
@@ -58013,7 +58013,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/primary/fore)
 "miD" = (
@@ -58086,7 +58086,7 @@
 /area/space/nearstation)
 "mjb" = (
 /obj/structure/closet/crate/wooden{
-	desc = "Used for storing props for a stage play!.";
+	desc = "Используется для хранения реквизита для спектакля!.";
 	name = "Space Station 27 Props"
 	},
 /obj/item/clothing/under/costume/lobster,
@@ -59183,7 +59183,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/starboard/upper)
 "mtI" = (
@@ -60299,7 +60299,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/secondary/construction)
 "mHi" = (
@@ -61266,7 +61266,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /obj/machinery/rnd/production/techfab/department/cargo,
@@ -61437,7 +61437,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/department/crew_quarters/dorms)
 "mSJ" = (
@@ -61581,7 +61581,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/secondary/construction)
 "mUy" = (
@@ -62230,7 +62230,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = 32
 	},
 /turf/open/floor/wood/wood_large,
@@ -62243,7 +62243,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/primary/aft)
 "ncL" = (
@@ -62761,7 +62761,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/department/crew_quarters/dorms)
 "niJ" = (
@@ -62995,7 +62995,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/aft/upper)
 "nlw" = (
@@ -63233,7 +63233,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "nnE" = (
@@ -63887,7 +63887,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/department/crew_quarters/dorms)
 "nui" = (
@@ -64482,7 +64482,7 @@
 /obj/structure/sign/warning{
 	icon_state = "heat";
 	name = "SUPERHEATED AIR sign";
-	desc = "A sign that warns of extremely hot air in the vicinity.";
+	desc = "Знак, предупреждающий о чрезвычайно жарком воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/space/basic,
@@ -65229,7 +65229,7 @@
 /turf/open/floor/plating/beach/sand{
 	icon = 'icons/turf/floors.dmi';
 	name = "dirt";
-	desc = "Upon closer examination, it's still dirt."
+	desc = "При ближайшем рассмотрении это все равно грязь."
 	},
 /area/service/hydroponics/garden/abandoned)
 "nMj" = (
@@ -65325,7 +65325,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = 32
 	},
 /turf/open/floor/wood/wood_large,
@@ -65536,7 +65536,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/primary/port)
 "nPz" = (
@@ -66123,7 +66123,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/secondary/exit/departure_lounge)
 "nXo" = (
@@ -66322,7 +66322,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /turf/open/floor/plating,
 /area/maintenance/port/fore)
@@ -66331,7 +66331,7 @@
 /obj/structure/sign/warning{
 	icon_state = "heat";
 	name = "SUPERHEATED AIR sign";
-	desc = "A sign that warns of extremely hot air in the vicinity.";
+	desc = "Знак, предупреждающий о чрезвычайно жарком воздухе в окрестностях.";
 	pixel_y = -32
 	},
 /turf/open/space/basic,
@@ -67628,7 +67628,7 @@
 /obj/structure/sign/warning{
 	icon_state = "heat";
 	name = "SUPERHEATED AIR sign";
-	desc = "A sign that warns of extremely hot air in the vicinity.";
+	desc = "Знак, предупреждающий о чрезвычайно жарком воздухе в окрестностях.";
 	pixel_x = -32
 	},
 /turf/open/floor/plasteel/rivets,
@@ -68505,7 +68505,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/primary/fore)
 "oAn" = (
@@ -68525,7 +68525,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "oAv" = (
@@ -68568,7 +68568,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /turf/open/floor/wood/wood_large,
@@ -68874,7 +68874,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/secondary/exit/departure_lounge)
 "oED" = (
@@ -68908,7 +68908,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_x = 32
 	},
 /turf/open/floor/plasteel,
@@ -69194,7 +69194,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/commons/dorms)
 "oIZ" = (
@@ -70394,7 +70394,7 @@
 /turf/open/floor/engine/hull/reinforced{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior reinforced hull plating";
-	desc = "Extremely sturdy interior hull plating that separates you from the floor below."
+	desc = "Чрезвычайно прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/ai_monitored/turret_protected/ai)
 "oWy" = (
@@ -70402,7 +70402,7 @@
 /obj/structure/sign/basic{
 	icon_state = "aisat";
 	name = "AI Satellite sign";
-	desc = "A sign labelling the AI's heavily-fortified satellite.";
+	desc = "Знак, обозначающий сильно укрепленный спутник ИИ.";
 	pixel_x = 32
 	},
 /obj/effect/turf_decal/stripes/yellow/corner{
@@ -70417,7 +70417,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/starboard/aft/secondary)
 "oWH" = (
@@ -70806,7 +70806,7 @@
 	},
 /obj/machinery/computer/security/telescreen{
 	name = "Telecomms Camera Monitor";
-	desc = "A telescreen that connects to the tcomms camera network.";
+	desc = "Телеэкран, подключаемый к сети камер tcomms.";
 	network = list("tcomms");
 	pixel_y = -32
 	},
@@ -71157,7 +71157,7 @@
 	pixel_y = 27
 	},
 /obj/structure/showcase/machinery/oldpod{
-	desc = "An old NT branded sleeper, decommissioned after the lead acetate incident. None of the functional machinery remains inside.";
+	desc = "Старый шпал марки NT, выведенный из эксплуатации после инцидента с ацетатом свинца. Ни одно функциональное оборудование не осталось внутри.";
 	name = "decommissioned sleeper"
 	},
 /turf/open/floor/plasteel/white,
@@ -71545,7 +71545,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "pjj" = (
@@ -72076,7 +72076,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/construction/storage_wing)
 "ppm" = (
@@ -72407,7 +72407,7 @@
 /obj/structure/sign/departments{
 	icon_state = "mait1";
 	name = "Maintenance Tunnel sign";
-	desc = "A sign labelling an area where the departments of the station are linked together.";
+	desc = "Знак, обозначающий зону, где отделения станции связаны между собой.";
 	pixel_x = 32
 	},
 /turf/open/water/safe,
@@ -72740,7 +72740,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/construction/storage_wing)
 "pxZ" = (
@@ -72793,7 +72793,7 @@
 	},
 /obj/structure/table/reinforced,
 /obj/structure/sign/poster/contraband/atmosia_independence{
-	desc = "Welcome.";
+	desc = "Добро пожаловать.";
 	name = "Welcome.";
 	pixel_y = 32
 	},
@@ -72824,7 +72824,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /obj/effect/turf_decal/stripes{
@@ -72850,7 +72850,7 @@
 "pzi" = (
 /obj/structure/lattice/catwalk,
 /obj/item/storage/box/syndie_kit{
-	desc = "Don't even bother, it's empty. You're here forever.";
+	desc = "Даже не беспокойтесь, там пусто. Ты здесь навсегда.";
 	name = "freedom implant box";
 	pixel_y = 13
 	},
@@ -72950,7 +72950,7 @@
 /obj/structure/sign/departments{
 	icon_state = "aiupload";
 	name = "AI Upload sign";
-	desc = "A sign labelling an area where laws are uploaded to the station's AI and cyborgs.";
+	desc = "Знак, обозначающий зону, где в ИИ станции загружаются законы и киборги.";
 	pixel_x = -32
 	},
 /obj/effect/turf_decal/trimline/dark_blue/arrow_ccw{
@@ -73692,7 +73692,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/science/rd,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /turf/open/floor/plasteel/dark,
 /area/science/server)
@@ -74527,7 +74527,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/construction/storage_wing)
 "pQx" = (
@@ -74992,7 +74992,7 @@
 /turf/open/floor/engine/hull/reinforced{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior reinforced hull plating";
-	desc = "Extremely sturdy interior hull plating that separates you from the floor below."
+	desc = "Чрезвычайно прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/ai_monitored/turret_protected/ai)
 "pWm" = (
@@ -75830,7 +75830,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/department/crew_quarters/dorms)
 "qfO" = (
@@ -76002,11 +76002,11 @@
 	pixel_y = 15;
 	pixel_x = 4;
 	name = "The Bucket";
-	desc = "Scientists frequently fight over this."
+	desc = "Ученые часто спорят по этому поводу."
 	},
 /mob/living/simple_animal/mouse/gray{
 	name = "rat";
-	desc = "Absolutely loves the broom closet."
+	desc = "Очень нравится шкаф для метел."
 	},
 /turf/open/floor/plating,
 /area/maintenance/department/science/central)
@@ -76168,7 +76168,7 @@
 "qjG" = (
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /obj/machinery/door/airlock/medical{
 	name = "Medical Cold Room"
@@ -76651,7 +76651,7 @@
 "qny" = (
 /obj/structure/table/wood,
 /obj/machinery/computer/arcade/orion_trail{
-	desc = "For gamers only. Casuals need not apply.";
+	desc = "Только для геймеров. Случайные люди не должны применяться.";
 	icon_screen = "library";
 	icon_state = "oldcomp";
 	name = "Gamer Computer"
@@ -76659,7 +76659,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = 32
 	},
 /turf/open/floor/wood/wood_large,
@@ -76746,7 +76746,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/aft/upper)
 "qoy" = (
@@ -76902,7 +76902,7 @@
 	pixel_x = 32;
 	icon_state = "pharmacy";
 	name = "Pharmacy sign";
-	desc = "A sign labelling an area containing pharmacy equipment."
+	desc = "Знак, обозначающий зону, где находится аптечное оборудование."
 	},
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/plasteel/white,
@@ -77449,7 +77449,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port/fore)
 "qvv" = (
@@ -77720,7 +77720,7 @@
 /obj/structure/sign/warning{
 	icon_state = "yessmoking";
 	name = "YES SMOKING sign";
-	desc = "A warning sign which reads 'YES SMOKING'.";
+	desc = "Предупреждающий знак с надписью «ДА КУРИТЬ».";
 	pixel_x = 32
 	},
 /turf/open/floor/plasteel,
@@ -77745,7 +77745,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "qzu" = (
@@ -77846,7 +77846,7 @@
 "qAS" = (
 /obj/vehicle/sealed/mecha/working/ripley{
 	name = "APLU Big Bess";
-	desc = "An ailing, old, repurposed cargo hauler."
+	desc = "Больной, старый, перепрофилированный грузовой самосвал."
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/firealarm/directional/east,
@@ -78036,7 +78036,7 @@
 "qDa" = (
 /obj/structure/table,
 /obj/item/radio{
-	desc = "An old handheld radio. You could use it, if you really wanted to.";
+	desc = "Старое портативное радио. Вы могли бы использовать его, если бы действительно захотели.";
 	icon_state = "radio";
 	name = "old radio"
 	},
@@ -78082,7 +78082,7 @@
 	pixel_y = 2
 	},
 /obj/item/reagent_containers/glass/bowl{
-	desc = "Exactly what it says on the tin.";
+	desc = "Именно то, что написано на банке.";
 	name = "6 seconds blinding stew";
 	pixel_y = 12;
 	list_reagents = list(/datum/reagent/consumable/condensedcapsaicin = 25)
@@ -78504,7 +78504,7 @@
 /obj/structure/sign/basic{
 	icon_state = "telecomms";
 	name = "Telecommunications sign";
-	desc = "A sign labelling an area where the station's radio and NTnet servers are stored.";
+	desc = "Знак, обозначающий место, где хранятся радиостанции и серверы NTnet.";
 	pixel_x = -32
 	},
 /turf/open/floor/plasteel/white/smooth/large,
@@ -79508,7 +79508,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = -32
 	},
 /turf/open/floor/plasteel/dark/textured/large,
@@ -80795,7 +80795,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /obj/effect/turf_decal/trimline/red/warning{
@@ -81148,7 +81148,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/construction/storage_wing)
 "riZ" = (
@@ -81236,7 +81236,7 @@
 /turf/open/floor/plating/beach/sand{
 	icon = 'icons/turf/floors.dmi';
 	name = "dirt";
-	desc = "Upon closer examination, it's still dirt."
+	desc = "При ближайшем рассмотрении это все равно грязь."
 	},
 /area/service/park)
 "rjP" = (
@@ -81726,7 +81726,7 @@
 "rpF" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/showcase/machinery/cloning_pod{
-	desc = "An old prototype cloning pod, permanently decommissioned following the incident.";
+	desc = "Старый прототип капсулы для клонирования, окончательно выведенный из эксплуатации после инцидента.";
 	name = "decommissioned cloner"
 	},
 /turf/open/floor/plasteel/white,
@@ -81929,7 +81929,7 @@
 /obj/structure/sign/directions/command{
 	icon_state = "direction_upload";
 	name = "upload sign";
-	desc = "A direction sign, pointing out which way the station's AI Upload is."
+	desc = "Указатель направления, указывающий, в каком направлении находится загрузка ИИ станции."
 	},
 /turf/closed/wall,
 /area/hallway/primary/aft)
@@ -82869,7 +82869,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "rBi" = (
@@ -82967,7 +82967,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/aft/upper)
 "rBT" = (
@@ -84192,7 +84192,7 @@
 	pixel_x = 32;
 	icon_state = "psychology";
 	name = "Psychology sign";
-	desc = "A sign labelling an area where the Psychologist works, they can probably help you get your head straight."
+	desc = "Табличка, обозначающая место, где работает психолог. Вероятно, они помогут вам разобраться в голове."
 	},
 /obj/effect/turf_decal/siding/wood/corner{
 	dir = 8
@@ -85339,7 +85339,7 @@
 "sbZ" = (
 /obj/structure/table/wood/fancy,
 /obj/item/lead_pipe{
-	desc = "Revolutionary! Really makes your head hurt thinking about it.";
+	desc = "Революционер! Действительно, голова болит, думая об этом.";
 	name = "Dadaist Art Exposition"
 	},
 /turf/open/floor/wood/wood_large,
@@ -85499,7 +85499,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/secondary/exit/departure_lounge)
 "sfd" = (
@@ -85588,7 +85588,7 @@
 	pixel_x = -4;
 	pixel_y = 4;
 	name = "Nanotrasen mug";
-	desc = "A mug to display your corporate pride."
+	desc = "Кружка, демонстрирующая вашу корпоративную гордость."
 	},
 /turf/open/floor/carpet/blue,
 /area/ai_monitored/turret_protected/aisat_interior)
@@ -86036,7 +86036,7 @@
 	pixel_y = -1
 	},
 /obj/item/phone{
-	desc = "Supposedly a direct line to Nanotrasen Central Command. It's not even plugged in.";
+	desc = "Предположительно прямая линия с Центральным Командованием НаноТрейзен. Он даже не подключен.";
 	pixel_x = -3;
 	pixel_y = 3
 	},
@@ -86450,7 +86450,7 @@
 	dir = 8
 	},
 /obj/structure/chair/sofa/corp/corner{
-	desc = "Looks like someone threw it out. Covered in donut crumbs.";
+	desc = "Похоже, кто-то его выбросил. Покрыт крошками пончика.";
 	dir = 1;
 	name = "couch"
 	},
@@ -86461,7 +86461,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/secondary/entry)
 "spT" = (
@@ -87568,7 +87568,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/starboard/upper)
 "sBe" = (
@@ -87822,7 +87822,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port/fore)
 "sDl" = (
@@ -87906,7 +87906,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/secondary/construction)
 "sEf" = (
@@ -88085,7 +88085,7 @@
 "sGu" = (
 /obj/effect/spawner/lootdrop/crate_spawner,
 /obj/item/reagent_containers/food/drinks/beer{
-	desc = "Takes you to a whole new level of thinking.";
+	desc = "Выводит вас на совершенно новый уровень мышления.";
 	name = "CW-Cider"
 	},
 /obj/effect/spawner/lootdrop/maintenance,
@@ -88982,7 +88982,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/science/general,
 /obj/machinery/door/airlock/maintenance{
 	name = "Broom Closet";
-	desc = "They say if you stand here at round end, you gain a special ending."
+	desc = "Говорят, если вы встанете здесь, в конце раунда, вы получите особую концовку."
 	},
 /turf/open/floor/plating,
 /area/maintenance/department/science/central)
@@ -89442,7 +89442,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /obj/structure/cable/yellow{
@@ -89512,7 +89512,7 @@
 	},
 /mob/living/simple_animal/bot/secbot/beepsky{
 	name = "Officer Beepsky";
-	desc = "It's Officer Beepsky! Powered by a potato and a shot of whiskey, and with a sturdier reinforced chassis, too.";
+	desc = "Это офицер Бипски! Он оснащен картошкой и порцией виски, а также имеет более прочное усиленное шасси.";
 	health = 45;
 	maxHealth = 45
 	},
@@ -89833,7 +89833,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/starboard/aft/secondary)
 "tcT" = (
@@ -90122,7 +90122,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/primary/central)
 "tgo" = (
@@ -90231,7 +90231,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/medical/medbay/central)
 "tho" = (
@@ -90252,7 +90252,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/science/research)
 "thz" = (
@@ -90578,7 +90578,7 @@
 	pixel_y = 7
 	},
 /obj/item/fermichem/pHpaper{
-	desc = "Be mindful when giving feedback!";
+	desc = "Будьте внимательны, оставляя отзыв!";
 	pixel_x = 9
 	},
 /turf/open/floor/plasteel/white/side,
@@ -90923,7 +90923,7 @@
 	pixel_y = -32;
 	icon_state = "lawyer";
 	name = "Legal Department sign";
-	desc = "A sign labelling an area where the Lawyers work, apply here for arrivals shuttle whiplash settlement."
+	desc = "Знак, обозначающий место, где работают юристы, подайте заявку здесь на урегулирование хлыстовой травмы при прилете."
 	},
 /obj/effect/turf_decal/trimline/red/filled/line,
 /turf/open/floor/plasteel,
@@ -91132,7 +91132,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/engineering/tcoms,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /obj/machinery/door/airlock/hatch{
 	name = "Telecomms Server Room"
@@ -91288,7 +91288,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/science/research)
 "tqA" = (
@@ -91465,7 +91465,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/commons/dorms)
 "ttf" = (
@@ -91896,7 +91896,7 @@
 /turf/open/floor/plating/beach/sand{
 	icon = 'icons/turf/floors.dmi';
 	name = "dirt";
-	desc = "Upon closer examination, it's still dirt."
+	desc = "При ближайшем рассмотрении это все равно грязь."
 	},
 /area/service/park)
 "txW" = (
@@ -92141,7 +92141,7 @@
 "tzS" = (
 /obj/structure/showcase/machinery/tv{
 	name = "broken tv";
-	desc = "Nothing plays."
+	desc = "Ничего не играет."
 	},
 /turf/open/floor/plating,
 /area/maintenance/port)
@@ -92899,7 +92899,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "tIC" = (
@@ -93839,7 +93839,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "A sign that warns of dangerous particulates or gasses in the air, instructing you to wear internals.";
+	desc = "Знак, предупреждающий об опасных частицах или газах в воздухе и предписывающий носить внутренние средства.";
 	pixel_x = -32
 	},
 /obj/structure/table/reinforced/plasmarglass,
@@ -94017,7 +94017,7 @@
 /turf/open/floor/engine/hull/reinforced{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior reinforced hull plating";
-	desc = "Extremely sturdy interior hull plating that separates you from the floor below."
+	desc = "Чрезвычайно прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "tWB" = (
@@ -94255,7 +94255,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/medical/medbay/central)
 "tYF" = (
@@ -94290,7 +94290,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/service/kitchen,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4{
 	dir = 4
@@ -94301,7 +94301,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "tZf" = (
@@ -94418,7 +94418,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "ubr" = (
@@ -94643,7 +94643,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "udP" = (
@@ -94796,7 +94796,7 @@
 /area/science/xenobiology)
 "ufB" = (
 /obj/structure/sign/poster/contraband/atmosia_independence{
-	desc = "The captain is expressely FORBIDDEN here. Only those who took from him are allowed.";
+	desc = "Капитану здесь категорически ЗАПРЕЩЕНО. Допускаются только те, кто взял у него.";
 	name = "Not for the captain's eye";
 	pixel_y = 32
 	},
@@ -95108,7 +95108,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/engineering/supermatter_room/upper)
 "ujq" = (
@@ -96084,7 +96084,7 @@
 /area/security/detectives_office)
 "uvw" = (
 /obj/structure/showcase/machinery/oldpod{
-	desc = "An old NT branded sleeper, decommissioned after the lead acetate incident. None of the functional machinery remains inside.";
+	desc = "Старый шпал марки NT, выведенный из эксплуатации после инцидента с ацетатом свинца. Ни одно функциональное оборудование не осталось внутри.";
 	name = "decommissioned sleeper"
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -96595,7 +96595,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port/aft)
 "uCh" = (
@@ -96870,7 +96870,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "uGe" = (
@@ -97698,7 +97698,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = -32
 	},
 /obj/structure/chair/stool/bar/directional/east{
@@ -97779,7 +97779,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/secondary/exit/departure_lounge)
 "uQm" = (
@@ -98066,7 +98066,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port/aft)
 "uTr" = (
@@ -98195,7 +98195,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/primary/aft)
 "uUU" = (
@@ -98586,7 +98586,7 @@
 /turf/open/floor/engine/hull/reinforced{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior reinforced hull plating";
-	desc = "Extremely sturdy interior hull plating that separates you from the floor below."
+	desc = "Чрезвычайно прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "uYg" = (
@@ -98735,13 +98735,13 @@
 /area/ai_monitored/command/nuke_storage)
 "vaj" = (
 /obj/item/soap{
-	desc = "The most dangerous weapon of them all.";
+	desc = "Самое опасное оружие из всех.";
 	name = "Emergency Soap";
 	pixel_x = 12;
 	pixel_y = 22
 	},
 /obj/structure/fluff/drake_statue{
-	desc = "A towering basalt sculpture of a proud and regal drake. It watches over CatwalkStation.";
+	desc = "Высокая базальтовая скульптура гордого и царственного селезня. Он наблюдает за CatwalkStation.";
 	name = "Statue of the Drakewalker";
 	pixel_y = 12
 	},
@@ -99860,7 +99860,7 @@
 /obj/structure/sign/warning{
 	icon_state = "yessmoking";
 	name = "YES SMOKING sign";
-	desc = "A warning sign which reads 'YES SMOKING'.";
+	desc = "Предупреждающий знак с надписью «ДА КУРИТЬ».";
 	pixel_x = 32
 	},
 /obj/effect/decal/cleanable/dirt/dust,
@@ -99893,7 +99893,7 @@
 /area/command/gateway)
 "vnF" = (
 /obj/structure/showcase/machinery/oldpod{
-	desc = "An old NT branded sleeper, decommissioned after the lead acetate incident. None of the functional machinery remains inside.";
+	desc = "Старый шпал марки NT, выведенный из эксплуатации после инцидента с ацетатом свинца. Ни одно функциональное оборудование не осталось внутри.";
 	name = "decommissioned sleeper"
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -100002,7 +100002,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/engineering/supermatter_room/upper)
 "voz" = (
@@ -100317,7 +100317,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/showcase/machinery/cloning_pod{
-	desc = "An old prototype cloning pod, permanently decommissioned following the incident.";
+	desc = "Старый прототип капсулы для клонирования, окончательно выведенный из эксплуатации после инцидента.";
 	name = "decommissioned cloner"
 	},
 /turf/open/floor/plasteel/white,
@@ -100607,7 +100607,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "vuc" = (
@@ -100803,7 +100803,7 @@
 /obj/structure/lattice,
 /obj/item/toy/figure/ninja{
 	name = "Space Ninja";
-	desc = "How did he get there??";
+	desc = "Как он туда попал??";
 	pixel_x = -8;
 	pixel_y = 7
 	},
@@ -101053,7 +101053,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/starboard/upper)
 "vyU" = (
@@ -101505,7 +101505,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/secondary/exit/departure_lounge)
 "vDt" = (
@@ -102248,7 +102248,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/construction/storage_wing)
 "vKr" = (
@@ -102390,7 +102390,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/primary/fore)
 "vMe" = (
@@ -105302,7 +105302,7 @@
 	pixel_y = 4;
 	icon_state = "direction_vault";
 	name = "vault sign";
-	desc = "A direction sign, pointing out which way the station's Vault is."
+	desc = "Указатель направления, указывающий, в какой стороне находится хранилище станции."
 	},
 /obj/structure/sign/directions/evac{
 	dir = 1;
@@ -105643,7 +105643,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "wui" = (
@@ -105805,7 +105805,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "wvs" = (
@@ -106070,7 +106070,7 @@
 /obj/machinery/atmospherics/pipe/manifold/supply/visible,
 /obj/machinery/computer/security/telescreen{
 	name = "Isolation Room Monitor";
-	desc = "A telescreen that connects to the isolation cells camera network.";
+	desc = "Телеэкран, подключаемый к сети камер изоляционных камер.";
 	network = list("isolation");
 	pixel_x = -32
 	},
@@ -106346,7 +106346,7 @@
 /obj/structure/lattice/catwalk,
 /mob/living/simple_animal/pet/cat{
 	name = "Jerry";
-	desc = "Tom is VERY amused.";
+	desc = "Том ОЧЕНЬ удивлен.";
 	gender = "male"
 	},
 /turf/open/openspace,
@@ -106372,7 +106372,7 @@
 /obj/machinery/light/cold/dim/directional/east,
 /obj/machinery/light_switch/directional/east,
 /obj/structure/showcase/machinery/oldpod{
-	desc = "An old NT branded sleeper, decommissioned after the lead acetate incident. None of the functional machinery remains inside.";
+	desc = "Старый шпал марки NT, выведенный из эксплуатации после инцидента с ацетатом свинца. Ни одно функциональное оборудование не осталось внутри.";
 	dir = 8;
 	name = "decommissioned sleeper"
 	},
@@ -106659,7 +106659,7 @@
 /mob/living/simple_animal/hostile/poison/giant_spider/pet_spider{
 	name = "Sergeant Araneus";
 	real_name = "Sergeant Araneus";
-	desc = "A fierce companion of the Head of Security, this spider has been carefully trained by Nanotrasen specialists. Its beady, staring eyes send shivers down your spine."
+	desc = "Яростный компаньон начальника службы безопасности, этот паук был тщательно обучен специалистами НаноТрейзен. Его пристальные глаза-бусинки вызывают дрожь по спине."
 	},
 /obj/structure/flora/ausbushes/brflowers,
 /turf/open/floor/grass,
@@ -107072,7 +107072,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/security/courtroom)
 "wIX" = (
@@ -107441,7 +107441,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/starboard/aft/secondary)
 "wMQ" = (
@@ -107606,12 +107606,12 @@
 	},
 /obj/structure/bed/dogbed{
 	name = "McGriff's bed";
-	desc = "McGriff's bed, because even crimefighters sometimes need a nap."
+	desc = "Кровать МакГриффа, потому что даже борцам с преступностью иногда нужно вздремнуть."
 	},
 /mob/living/simple_animal/pet/dog/pug{
 	name = "McGriff";
 	real_name = "McGriff";
-	desc = "This dog can tell something smells around here, and that something is CRIME!"
+	desc = "Эта собака может сказать, что здесь что-то пахнет, и это ПРЕСТУПЛЕНИЕ!"
 	},
 /turf/open/floor/plasteel/dark,
 /area/security/warden)
@@ -107967,7 +107967,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/secondary/entry)
 "wTM" = (
@@ -108009,7 +108009,7 @@
 	dir = 1
 	},
 /obj/machinery/chem_master{
-	desc = "Better than the one they have at Northstar!";
+	desc = "Лучше, чем тот, что есть в Northstar!";
 	name = "CytoMaster 3001"
 	},
 /turf/open/floor/plasteel/dark,
@@ -108406,7 +108406,7 @@
 /obj/structure/rack,
 /obj/effect/turf_decal/bot/white,
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	layer = 3.2;
 	name = "security PDW";
 	pixel_x = 3;
@@ -108414,13 +108414,13 @@
 	spawnwithmagazine = 0
 	},
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	layer = 3.1;
 	name = "security PDW";
 	spawnwithmagazine = 0
 	},
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	name = "security PDW";
 	pixel_x = -3;
 	pixel_y = 3;
@@ -109282,7 +109282,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/department/crew_quarters/dorms)
 "xgK" = (
@@ -110724,7 +110724,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/aft/upper)
 "xxb" = (
@@ -111040,7 +111040,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/machinery/disposal/bin,
@@ -111775,7 +111775,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_x = -32
 	},
 /turf/open/floor/plasteel/dark,
@@ -111979,7 +111979,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "xLb" = (
@@ -111987,7 +111987,7 @@
 	pixel_x = -32;
 	icon_state = "pharmacy";
 	name = "Pharmacy sign";
-	desc = "A sign labelling an area containing pharmacy equipment."
+	desc = "Знак, обозначающий зону, где находится аптечное оборудование."
 	},
 /turf/open/floor/plasteel,
 /area/hallway/primary/aft)
@@ -112464,7 +112464,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = -32
 	},
 /obj/structure/bed,
@@ -112859,7 +112859,7 @@
 /obj/structure/sign/basic{
 	icon_state = "aisat";
 	name = "AI Satellite sign";
-	desc = "A sign labelling the AI's heavily-fortified satellite.";
+	desc = "Знак, обозначающий сильно укрепленный спутник ИИ.";
 	pixel_y = 32
 	},
 /obj/machinery/light/directional/north,
@@ -112910,7 +112910,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/commons/fitness/recreation)
 "xUZ" = (
@@ -113416,7 +113416,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/primary/starboard)
 "xZM" = (
@@ -113940,7 +113940,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/maintenance/port)
 "yfD" = (
@@ -114090,7 +114090,7 @@
 /turf/open/floor/engine/hull{
 	initial_gas_mix = "o2=21.78;n2=82.36;TEMP=293.15";
 	name = "interior hull plating";
-	desc = "Sturdy interior hull plating that separates you from the floor below."
+	desc = "Прочная внутренняя обшивка корпуса, отделяющая вас от нижнего этажа."
 	},
 /area/hallway/secondary/entry)
 "yhJ" = (
@@ -114195,7 +114195,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /turf/open/floor/wood/wood_large,

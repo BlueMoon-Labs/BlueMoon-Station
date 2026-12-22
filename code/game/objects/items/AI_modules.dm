@@ -13,7 +13,7 @@ AI MODULES
 	item_state = "electronic"
 	lefthand_file = 'icons/mob/inhands/misc/devices_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/misc/devices_righthand.dmi'
-	desc = "An AI Module for programming laws to an AI."
+	desc = "Модуль ИИ для программирования законов в ИИ."
 	flags_1 = CONDUCT_1
 	force = 5
 	w_class = WEIGHT_CLASS_SMALL
@@ -280,7 +280,7 @@ AI MODULES
 
 /obj/item/ai_module/remove
 	name = "\improper 'Remove Law' AI module"
-	desc = "An AI Module for removing single laws."
+	desc = "Модуль ИИ для удаления отдельных законов."
 	bypass_law_amt_check = 1
 	var/lawpos = 1
 
@@ -355,7 +355,7 @@ AI MODULES
 
 /******************* Full Core Boards *******************/
 /obj/item/ai_module/core
-	desc = "An AI Module for programming core laws to an AI."
+	desc = "Модуль ИИ для программирования основных законов в ИИ."
 
 /obj/item/ai_module/core/full
 	var/law_id // if non-null, loads the laws from the ai_laws datums
@@ -557,7 +557,7 @@ AI MODULES
 
 /obj/item/ai_module/syndicate // This one doesn't inherit from ion boards because it doesn't call ..() in transmitInstructions. ~Miauw
 	name = "Hacked AI Module"
-	desc = "An AI Module for hacking additional laws to an AI."
+	desc = "Модуль ИИ для взлома дополнительных законов в ИИ."
 	laws = list("")
 
 /obj/item/ai_module/syndicate/attack_self(mob/user)
@@ -586,7 +586,7 @@ AI MODULES
 
 /obj/item/ai_module/toyAI // -- Incoming //No actual reason to inherit from ion boards here, either. *sigh* ~Miauw
 	name = "toy AI"
-	desc = "A little toy model AI core with real law uploading action!" //Note: subtle tell
+	desc = "Маленькая игрушечная модель ИИ ядра с реальным законом загрузки!" //Note: subtle tell
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "AI"
 	laws = list("")
@@ -661,7 +661,7 @@ AI MODULES
 
 /obj/item/ai_module/core/full/damaged
 		name = "damaged Core AI Module"
-		desc = "An AI Module for programming laws to an AI. It looks slightly damaged."
+		desc = "Модуль ИИ для программирования законов в ИИ. Выглядит слегка поврежденным."
 
 /obj/item/ai_module/core/full/damaged/install(datum/ai_laws/law_datum, mob/user)
 	laws += generate_ion_law()

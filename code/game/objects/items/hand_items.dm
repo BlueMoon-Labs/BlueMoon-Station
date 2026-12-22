@@ -3,7 +3,7 @@
 
 /obj/item/hand_item/circlegame
 	name = "circled hand"
-	desc = "If somebody looks at this while it's below your waist, you get to bop them."
+	desc = "Если кто-то посмотрит на это, пока оно ниже вашей талии, вы можете его ударить."
 	icon_state = "madeyoulook"
 	force = 0
 	throwforce = 0
@@ -103,7 +103,7 @@
 
 /obj/item/hand_item/slapper
 	name = "slapper"
-	desc = "This is how real men fight."
+	desc = "Вот как дерутся настоящие мужчины."
 	icon_state = "latexballon"
 	item_state = "nothing"
 	force = 0
@@ -238,7 +238,7 @@
 
 /obj/item/hand_item/kisser
 	name = "kiss"
-	desc = "I want you all to know, everyone and anyone, to seal it with a kiss."
+	desc = "Я хочу, чтобы вы все знали, каждый и каждый, скрепив это поцелуем."
 	icon = 'icons/mob/animal.dmi'
 	icon_state = "heart"
 	/// The kind of projectile this version of the kiss blower fires
@@ -279,7 +279,7 @@
 
 /obj/item/hand_item/kisser/death
 	name = "kiss of death"
-	desc = "If looks could kill, they'd be this."
+	desc = "Если бы взгляды могли убивать, они были бы такими."
 	color = COLOR_BLACK
 	kiss_type = /obj/item/projectile/kiss/death
 
@@ -297,7 +297,7 @@
 
 /obj/item/hand_item/kisser/honk
 	name = "honking kiss"
-	desc = "HONK!"
+	desc = "ГУДОК!"
 	color = "#FFFF00"
 	kiss_type = /obj/item/projectile/kiss/honk
 

@@ -1,7 +1,7 @@
 
 /obj/item/clothing/head/beekeeper_head
 	name = "beekeeper hat"
-	desc = "Keeps the lil buzzing buggers out of your eyes."
+	desc = "Убережет ваши глаза от маленьких жужжащих педерастов."
 	icon_state = "beekeeper"
 	item_state = "beekeeper"
 	clothing_flags = THICKMATERIAL
@@ -9,7 +9,7 @@
 
 /obj/item/clothing/suit/beekeeper_suit
 	name = "beekeeper suit"
-	desc = "Keeps the lil buzzing buggers away from your squishy bits."
+	desc = "Держит маленьких жужжащих педерастов подальше от ваших мягких кусочков."
 	icon_state = "beekeeper"
 	item_state = "beekeeper"
 	tail_state = ""

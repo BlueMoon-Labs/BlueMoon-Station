@@ -103,7 +103,7 @@
 "au" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
 	name = "Broken Computer"
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -112,7 +112,7 @@
 "av" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
 	name = "Broken Computer"
 	},
 /obj/item/paper/fluff/ruins/oldstation/damagereport,
@@ -122,7 +122,7 @@
 "aw" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
 	name = "Broken Computer"
 	},
 /obj/item/paper/fluff/ruins/oldstation/report,
@@ -233,7 +233,7 @@
 "aP" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
 	name = "Broken Computer"
 	},
 /obj/effect/turf_decal/tile/blue{
@@ -253,7 +253,7 @@
 "aR" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
 	name = "Broken Computer"
 	},
 /obj/effect/turf_decal/tile/blue,
@@ -1162,7 +1162,7 @@
 "dq" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/reagent_dispensers/watertank/high{
-	desc = "A highly-pressurized water tank, this one seems almost empty..";
+	desc = "Резервуар для воды под высоким давлением кажется почти пустым..";
 	tank_volume = 1000
 	},
 /obj/item/reagent_containers/glass/bucket,
@@ -1394,7 +1394,7 @@
 "dT" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
 	name = "Broken Computer"
 	},
 /obj/effect/turf_decal/tile/red{
@@ -1489,7 +1489,7 @@
 "ej" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
 	name = "Broken Computer"
 	},
 /obj/item/card/id/away/old/apc,
@@ -2139,7 +2139,7 @@
 "fN" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
 	name = "Broken Computer"
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -4353,7 +4353,7 @@
 "kF" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
 	dir = 8;
 	name = "Broken Computer"
 	},
@@ -4541,7 +4541,7 @@
 "kZ" = (
 /obj/structure/table/reinforced,
 /obj/item/healthanalyzer{
-	desc = "A prototype hand-held body scanner able to distinguish vital signs of the subject.";
+	desc = "Прототип ручного сканера тела, способный различать жизненно важные признаки субъекта.";
 	name = "prototype health analyzer"
 	},
 /turf/open/floor/plasteel/white,
@@ -4554,7 +4554,7 @@
 "lb" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
 	dir = 1;
 	name = "Broken Computer"
 	},
@@ -4701,7 +4701,7 @@
 "mP" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
 	dir = 1;
 	name = "Broken Computer"
 	},

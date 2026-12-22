@@ -901,7 +901,7 @@
 /area/awaymission)
 "arm" = (
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'BOMB RANGE";
+	desc = "Предупреждающий знак с надписью «ПОЛИГОН БОМБ».";
 	name = "BOMB RANGE"
 	},
 /turf/closed/wall/r_wall/rust,
@@ -1895,7 +1895,7 @@
 /area/lavaland/surface/outdoors)
 "aKD" = (
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching Prison Wing holding areas.";
+	desc = "Используется для наблюдения за зонами содержания в тюремном крыле.";
 	name = "Prison Monitor";
 	network = list("prison");
 	pixel_y = 30
@@ -5038,7 +5038,7 @@
 /area/tcommsat/server)
 "bPY" = (
 /obj/machinery/disposal/deliveryChute{
-	desc = "The following is engraved upon the chute: A FATE WORSE THAN DEATH LIES WITHIN";
+	desc = "На желобе выгравировано следующее: СУДЬБА ХУЖЕ СМЕРТИ ЛЕЖИТ ВНУТРИ.";
 	dir = 1;
 	name = "THE TRIAL OF HONKITUDE"
 	},
@@ -9473,7 +9473,7 @@
 /area/cargo/warehouse)
 "dwU" = (
 /obj/structure/closet/crate/internals{
-	desc = "An emergency supply crate with the NT logo attached to it, it has a small reading below which seems to signify that you probably shouldn't open this incase of an emergency. It also says only for security personell"
+	desc = "Ящик с припасами для экстренных случаев с прикрепленным к нему логотипом NT. Ниже есть небольшая надпись, которая, похоже, означает, что вам, вероятно, не следует открывать этот ящик в случае чрезвычайной ситуации. Там также написано, что только для сотрудников службы безопасности."
 	},
 /obj/item/storage/toolbox/mechanical,
 /obj/item/tank/internals/emergency_oxygen,
@@ -10010,14 +10010,14 @@
 "dGe" = (
 /obj/structure/rack,
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	name = "security PDW";
 	pixel_x = -3;
 	pixel_y = 3;
 	spawnwithmagazine = 0
 	},
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	layer = 3.2;
 	name = "security PDW";
 	pixel_x = 3;
@@ -10026,7 +10026,7 @@
 	},
 /obj/effect/turf_decal/bot/yellow,
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	layer = 3.2;
 	name = "security PDW";
 	pixel_x = 3;
@@ -10034,7 +10034,7 @@
 	spawnwithmagazine = 0
 	},
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	layer = 3.2;
 	name = "security PDW";
 	pixel_x = 3;
@@ -10042,7 +10042,7 @@
 	spawnwithmagazine = 0
 	},
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	layer = 3.2;
 	name = "security PDW";
 	pixel_x = 3;
@@ -10050,7 +10050,7 @@
 	spawnwithmagazine = 0
 	},
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	layer = 3.2;
 	name = "security PDW";
 	pixel_x = 3;
@@ -12716,7 +12716,7 @@
 /obj/item/target/alien,
 /obj/item/target/clown,
 /obj/structure/closet/crate/secure{
-	desc = "A secure crate containing various materials for building a customised test-site.";
+	desc = "Безопасный ящик, содержащий различные материалы для создания индивидуального испытательного полигона.";
 	name = "Test Site Materials Crate";
 	req_access_txt = "8"
 	},
@@ -20911,7 +20911,7 @@
 	name = "Rustbucket"
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch for secure storage.";
+	desc = "Пульт дистанционного управления для безопасного хранения.";
 	id = "outpost";
 	name = "Закрыть/Открыть аванпост";
 	pixel_x = -24;
@@ -24223,7 +24223,7 @@
 	},
 /mob/living/simple_animal/hostile/carp/cayenne{
 	color = "";
-	desc = "A failed experiment of Nanotrasen to create weaponised carp technology. This less than intimidating carp now serves as an authority figure's pet.";
+	desc = "Неудачный эксперимент НаноТрейзен по созданию технологии вооружения карпа. Этот менее чем устрашающий карп теперь служит домашним любимцем авторитетного деятеля.";
 	health = 200;
 	icon_dead = "magicarp_dead";
 	icon_gib = "magicarp_gib";
@@ -24302,7 +24302,7 @@
 "iMw" = (
 /obj/effect/mob_spawn/human/nanotrasensoldier,
 /obj/item/gun/ballistic/automatic/pistol/m1911{
-	desc = "A classic .45 handgun with a small magazine capacity, this one has a name engraved on it that reads 'Samantha'";
+	desc = "Классический пистолет .45 с небольшим магазином, на нем выгравировано название «Саманта».";
 	name = "Samantha"
 	},
 /obj/effect/decal/cleanable/blood,
@@ -26579,7 +26579,7 @@
 /area/awaymission)
 "jCm" = (
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for monitoring medbay to ensure patient safety.";
+	desc = "Используется для мониторинга медотсека для обеспечения безопасности пациентов.";
 	dir = 4;
 	name = "Medbay Monitor";
 	network = list("medbay");
@@ -33931,7 +33931,7 @@
 	icon_state = "0-4"
 	},
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /turf/open/floor/plating/rust,
@@ -42826,7 +42826,7 @@
 /area/awaymission)
 "ppe" = (
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for monitoring medbay to ensure patient safety.";
+	desc = "Используется для мониторинга медотсека для обеспечения безопасности пациентов.";
 	dir = 8;
 	name = "Medbay Monitor";
 	network = list("medbay");
@@ -46447,7 +46447,7 @@
 /area/command/heads_quarters/captain)
 "qID" = (
 /obj/structure/closet/wardrobe/red{
-	desc = "The Pilot won't be needing any of this....";
+	desc = "Пилоту ничего из этого не понадобится....";
 	name = "Pilots Belongings"
 	},
 /obj/item/ammo_box/c45,
@@ -46730,7 +46730,7 @@
 	pixel_y = 23
 	},
 /obj/item/toy/plush/plushvar{
-	desc = "I fixed the wiring for you.";
+	desc = "Я починил тебе проводку.";
 	name = "Engivar"
 	},
 /obj/structure/extinguisher_cabinet{
@@ -47750,7 +47750,7 @@
 "rjn" = (
 /obj/structure/table/reinforced,
 /obj/item/reagent_containers/food/drinks/britcup{
-	desc = "Kingston's personal cup."
+	desc = "Персональный кубок Кингстона."
 	},
 /obj/machinery/door/window/northleft{
 	name = "Reception Desk";
@@ -56983,7 +56983,7 @@
 /area/ruin/lavaland/powered)
 "uue" = (
 /obj/machinery/chem_master/condimaster{
-	desc = "Used to separate out liquids - useful for purifying botanical extracts. Also dispenses condiments.";
+	desc = "Используется для отделения жидкостей – полезен для очистки растительных экстрактов. Также дозирует приправы.";
 	name = "BrewMaster 2199";
 	pixel_x = -4
 	},
@@ -61388,7 +61388,7 @@
 /obj/structure/chair/wood/wings,
 /obj/effect/decal/remains/human,
 /obj/item/clothing/head/festive{
-	desc = "A festive party hat with the name 'timmy' scribbled on the front.";
+	desc = "Праздничная шляпа для вечеринок с надписью «Тимми» спереди.";
 	name = "party hat"
 	},
 /obj/structure/trap/fire,

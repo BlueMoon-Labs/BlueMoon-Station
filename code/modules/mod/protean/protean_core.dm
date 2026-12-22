@@ -1,7 +1,7 @@
 /obj/item/mod/core/protean
 	name = "MOD protean core"
 	icon_state = "mod-core-ethereal"
-	desc = "If you see this, go scream at a coder and tell them how you managed to do this."
+	desc = "Если вы видите это, накричите на программиста и расскажите ему, как вам удалось это сделать."
 
 	var/mob/living/carbon/human/linked_protean
 

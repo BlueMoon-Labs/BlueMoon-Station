@@ -1,9 +1,9 @@
 /obj/item/zombie_hand
 	name = "zombie claw"
-	desc = "A zombie's claw is its primary tool, capable of infecting \
-		humans, butchering all other living things to \
-		sustain the zombie, smashing open airlock doors and opening \
-		child-safe caps on bottles."
+	desc = "Коготь зомби — его основной инструмент, способный заражать \
+		людей, уничтожать все остальные живые существа, чтобы \
+		поддержать зомби, разбивать открытые шлюзовые двери и открывать \
+		безопасные для детей крышки на бутылках."
 	item_flags = ABSTRACT | DROPDEL
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
 	icon = 'icons/effects/blood.dmi'

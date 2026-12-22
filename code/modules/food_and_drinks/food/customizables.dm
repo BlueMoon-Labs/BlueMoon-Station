@@ -162,7 +162,7 @@
 
 /obj/item/reagent_containers/food/snacks/customizable/burger
 	name = "burger"
-	desc = "A timeless classic."
+	desc = "Вечная классика."
 	ingredients_placement = INGREDIENTS_STACKPLUSTOP
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "custburg"
@@ -191,7 +191,7 @@
 
 /obj/item/reagent_containers/food/snacks/customizable/kebab
 	name = "kebab"
-	desc = "Delicious food on a stick."
+	desc = "Вкусная еда на палочке."
 	ingredients_placement = INGREDIENTS_LINE
 	trash = /obj/item/stack/rods
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1)
@@ -200,7 +200,7 @@
 
 /obj/item/reagent_containers/food/snacks/customizable/pasta
 	name = "spaghetti"
-	desc = "Noodles. With stuff. Delicious."
+	desc = "Лапша. С вещами. Вкусный."
 	ingredients_placement = INGREDIENTS_SCATTER
 	ingMax = 6
 	icon = 'icons/obj/food/pizzaspaghetti.dmi'
@@ -218,7 +218,7 @@
 
 /obj/item/reagent_containers/food/snacks/customizable/pizza
 	name = "pizza"
-	desc = "A personalized pan pizza meant for only one person."
+	desc = "Персонализированная пицца на сковороде, рассчитанная только на одного человека."
 	ingredients_placement = INGREDIENTS_SCATTER
 	ingMax = 8
 	slice_path = /obj/item/reagent_containers/food/snacks/pizzaslice/custom
@@ -230,7 +230,7 @@
 
 /obj/item/reagent_containers/food/snacks/customizable/salad
 	name = "salad"
-	desc = "Very tasty."
+	desc = "Очень вкусно."
 	trash = /obj/item/reagent_containers/glass/bowl
 	ingMax = 6
 	icon = 'icons/obj/food/soupsalad.dmi'
@@ -239,7 +239,7 @@
 
 /obj/item/reagent_containers/food/snacks/customizable/sandwich
 	name = "toast"
-	desc = "A timeless classic."
+	desc = "Вечная классика."
 	ingredients_placement = INGREDIENTS_STACK
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "breadslice"
@@ -276,7 +276,7 @@
 
 /obj/item/reagent_containers/food/snacks/customizable/soup
 	name = "soup"
-	desc = "A bowl with liquid and... stuff in it."
+	desc = "Миска с жидкостью и... прочим."
 	trash = /obj/item/reagent_containers/glass/bowl
 	ingMax = 8
 	icon = 'icons/obj/food/soupsalad.dmi'
@@ -294,7 +294,7 @@
 
 /obj/item/reagent_containers/glass/bowl
 	name = "bowl"
-	desc = "A simple bowl, used for soups and salads."
+	desc = "Простая миска, используемая для супов и салатов."
 	icon = 'icons/obj/food/soupsalad.dmi'
 	icon_state = "bowl"
 	reagent_flags = OPENCONTAINER|DUNKABLE

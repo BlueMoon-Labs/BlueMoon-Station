@@ -1,6 +1,6 @@
 /obj/item/stamp
 	name = "\improper GRANTED rubber stamp"
-	desc = "A rubber stamp for stamping important documents."
+	desc = "Штамп для штамповки важных документов."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "stamp-ok"
 	item_state = "stamp"

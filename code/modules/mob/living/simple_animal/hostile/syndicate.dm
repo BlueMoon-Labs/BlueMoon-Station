@@ -580,7 +580,7 @@
 
 	name = "viscerator"
 
-	desc = "A small, twin-bladed machine capable of inflicting very deadly lacerations."
+	desc = "Небольшая машина с двумя лезвиями, способная нанести очень смертельные ранения."
 
 	icon_state = "viscerator_attack"
 

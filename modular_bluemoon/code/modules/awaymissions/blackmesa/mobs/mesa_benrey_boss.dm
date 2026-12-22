@@ -15,7 +15,7 @@
 //F E E L M Y P A S S P O R T
 /mob/living/simple_animal/hostile/boss/benrey
 	name = "Benrey"
-	desc = "WHAT THE ACTUAL HELL"
+	desc = "КАКОЙ НАСТОЯЩИЙ АД"
 	icon = 'modular_bluemoon/icons/mob/mesa_mobs.dmi'
 	icon_state = "security_guard_melee"
 	icon_living = "security_guard_melee"
@@ -98,7 +98,7 @@
 //fancy effects
 /obj/effect/temp_visual/benrey_scatter
 	name = "scattering paper"
-	desc = "Black mesa sweet voice starts to explode."
+	desc = "Сладкий голос Черной Мезы начинает взрываться."
 	layer = ABOVE_OPEN_TURF_LAYER
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "explosion"
@@ -108,7 +108,7 @@
 
 /obj/effect/temp_visual/benrey_death
 	name = "craft portal"
-	desc = "A big anomalious explosion kills this monster. Forewer"
+	desc = "Большой аномальный взрыв убивает этого монстра. Форевер"
 	layer = ABOVE_OPEN_TURF_LAYER
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "explosionOLD"
@@ -137,7 +137,7 @@
 
 /mob/living/simple_animal/hostile/skeleton/benrey
 	name = "black mesa skeleton"
-	desc = "BLACK MESA SWEET VOICE IS STUNNED ME!"
+	desc = "СЛАДКИЙ ГОЛОС ЧЕРНОЙ МЕЗЫ ошеломил меня!"
 	turns_per_move = 5
 	maxHealth = 50
 	blood_volume = 0
@@ -187,7 +187,7 @@
 // Sweetvoice hand item for emote - works like kiss emote
 /obj/item/hand_item/sweetvoice_blower
 	name = "sweet voice"
-	desc = "SWEET VOICE is ready to be deployed."
+	desc = "SWEET VOICE готов к использованию."
 	icon = 'icons/obj/projectiles.dmi'
 	icon_state = "red_laser"
 	var/list/intent_colors = list(
@@ -258,7 +258,7 @@
 // следует за целью - собственный свет моба не трогаем.
 /obj/effect/temp_visual/sweetvoice_glow
 	name = "sweet voice glow"
-	desc = "A brief bloom of amplified voice-light."
+	desc = "Краткий расцвет усиленного голосового света."
 	density = FALSE
 	duration = 1 SECONDS
 	light_range = 2

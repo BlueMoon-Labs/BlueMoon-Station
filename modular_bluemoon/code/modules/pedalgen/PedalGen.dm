@@ -70,7 +70,7 @@
 
 /obj/structure/chair/pedalgen
 	name = "Pedal Generator"
-	desc = "Push it to the limit! Generate power from raw human force! Or just let a monkey handle it."
+	desc = "Доведите это до предела! Генерируйте силу из грубой человеческой силы! Или просто позвольте обезьяне справиться с этим."
 	icon = 'modular_bluemoon/icons/obj/pedalgen.dmi'
 	icon_state = "pedalgen"
 	anchored = TRUE

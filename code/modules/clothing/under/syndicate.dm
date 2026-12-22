@@ -1,6 +1,6 @@
 /obj/item/clothing/under/syndicate
 	name = "tactical turtleneck"
-	desc = "A non-descript and slightly suspicious looking turtleneck with digital camouflage cargo pants."
+	desc = "Невзрачная и немного подозрительно выглядящая водолазка и брюки-карго с цифровым камуфляжем."
 	icon_state = "syndicate"
 	item_state = "bl_suit"
 	has_sensor = NO_SENSORS
@@ -9,7 +9,7 @@
 
 /obj/item/clothing/under/syndicate/skirt
 	name = "tactical skirtleneck"
-	desc = "A non-descript and slightly suspicious looking skirtleneck."
+	desc = "Невзрачная и немного подозрительная на вид водолазка с юбкой."
 	icon_state = "syndicate_skirt"
 	item_state = "bl_suit"
 	has_sensor = NO_SENSORS
@@ -22,7 +22,7 @@
 
 /obj/item/clothing/under/syndicate/bloodred
 	name = "blood-red sneaksuit"
-	desc = "An insidious armored jumpsuit lined with Syndicate nanofibers and prototype platings, slightly resistant to most forms of damage, but is far too bulky to have anything attached to it. It still counts as stealth if there are no witnesses."
+	desc = "Коварный бронированный комбинезон, облицованный нановолокнами Синдиката и пластинами-прототипами, слегка устойчивый к большинству повреждений, но слишком громоздкий, чтобы к нему можно было что-нибудь прикрепить. Это по-прежнему считается скрытностью, если нет свидетелей."
 	icon_state = "bloodred_pajamas"
 	item_state = "bl_suit"
 	armor_type = /datum/armor/tactical
@@ -31,7 +31,7 @@
 
 /obj/item/clothing/under/syndicate/bloodred/sleepytime
 	name = "blood-red pajamas"
-	desc = "Do operatives dream of nuclear sheep?"
+	desc = "Мечтают ли оперативники о ядерных овцах?"
 	icon_state = "bloodred_pajamas"
 	item_state = "bl_suit"
 	resistance_flags = FIRE_PROOF | ACID_PROOF
@@ -39,7 +39,7 @@
 
 /obj/item/clothing/under/syndicate/tacticool
 	name = "tacticool turtleneck"
-	desc = "Just looking at it makes you want to buy an SKS, go into the woods, and -operate-."
+	desc = "Просто глядя на него, хочется купить СКС, пойти в лес и -поработать-."
 	icon_state = "tactifool"
 	item_state = "bl_suit"
 	has_sensor = HAS_SENSORS //BLUEMOON CHANGE красота не должна требовать жертв
@@ -47,7 +47,7 @@
 
 /obj/item/clothing/under/syndicate/tacticool/skirt
 	name = "tacticool skirtleneck"
-	desc = "Just looking at it makes you want to buy an SKS, go into the woods, and -operate-."
+	desc = "Просто глядя на него, хочется купить СКС, пойти в лес и -поработать-."
 	icon_state = "tactifool_skirt"
 	item_state = "bl_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -58,14 +58,14 @@
 
 /obj/item/clothing/under/syndicate/sniper
 	name = "Tactical suit"
-	desc = "A double seamed tactical fatigues disguised as a civilian grade silk suit. Intended for the most formal operator. The collar is really sharp."
+	desc = "Тактическая униформа с двойными швами, замаскированная под гражданский шелковый костюм. Предназначен для самого формального оператора. Ошейник действительно острый."
 	icon_state = "really_black_suit"
 	item_state = "bl_suit"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/syndicate/camo
 	name = "camouflage fatigues"
-	desc = "A green military camouflage uniform."
+	desc = "Зеленая военная камуфляжная форма."
 	icon_state = "camogreen"
 	item_state = "g_suit"
 	can_adjust = FALSE
@@ -77,7 +77,7 @@
 
 /obj/item/clothing/under/syndicate/soviet
 	name = "Ratnik 5 tracksuit"
-	desc = "Badly translated labels tell you to clean this in Vodka. Great for squatting in."
+	desc = "Плохо переведенные этикетки советуют чистить это водкой. Отлично подходит для приседаний."
 	alternate_screams = RUSSIAN_SCREAMS
 	icon_state = "trackpants"
 	can_adjust = FALSE
@@ -86,7 +86,7 @@
 
 /obj/item/clothing/under/syndicate/combat
 	name = "combat uniform"
-	desc = "With a suit lined with this many pockets, you are ready to operate."
+	desc = "В костюме с таким количеством карманов вы готовы к работе."
 	icon_state = "syndicate_combat"
 	can_adjust = FALSE
 	mutantrace_variation = STYLE_DIGITIGRADE|USE_SNEK_CLIP_MASK|USE_QUADRUPED_CLIP_MASK
@@ -96,7 +96,7 @@
 
 /obj/item/clothing/under/syndicate/rus_army
 	name = "Military Tracksuit"
-	desc = "Military grade tracksuits for frontline squatting."
+	desc = "Спортивные костюмы военного образца для приседаний на передовой."
 	alternate_screams = RUSSIAN_SCREAMS
 	icon_state = "rus_under"
 	can_adjust = FALSE
@@ -106,7 +106,7 @@
 
 /obj/item/clothing/under/syndicate/rus_army_alt
 	name = "Advanced Military Tracksuit"
-	desc = "Advanced Military grade tracksuits for frontline squatting."
+	desc = "Усовершенствованные спортивные костюмы военного уровня для приседаний на передовой."
 	alternate_screams = RUSSIAN_SCREAMS
 	icon_state = "rus_under_alt"
 	can_adjust = FALSE
@@ -116,13 +116,13 @@
 
 /obj/item/clothing/under/syndicate/green_camo
 	name = "green camouflage uniform"
-	desc = "an green painted military suit, developed the Bibis&Co. Usually associated with CEHU and LonoMith PMC's"
+	desc = "Военный костюм зеленого цвета, разработанный Bibis&Co. Обычно ассоциируется с CEHU и ЧВК LonoMith."
 	icon_state = "russian_green_uniform"
 	alternate_screams = RUSSIAN_SCREAMS
 
 /obj/item/clothing/under/syndicate/enclave
 	name = "neo american sergeant uniform"
-	desc = "Throughout the stars, rumors of mad scientists and angry drill sergeant run rampent, of creatures in armor black as night being led by men or women wearing this uniform, they share one thing, a deep, natonalistic zeal of the dream of America."
+	desc = "По звездам распространяются слухи о сумасшедших учёных и разгневанном сержанте-инструкторе, о существах в чёрных как ночь доспехах, возглавляемых мужчинами или женщинами в этой форме, их объединяет одно — глубокое натоналистическое рвение к мечте об Америке."
 	icon_state = "enclave"
 	armor_type = /datum/armor/enclave_and_russian_army
 	resistance_flags = NONE
@@ -130,7 +130,7 @@
 
 /obj/item/clothing/under/syndicate/enclave_alt
 	name = "neo american officer uniform"
-	desc = "Throughout the stars, rumors of mad scientists and angry drill sergeant run rampent, of creatures in armor black as night being led by men or women wearing this uniform, they share one thing, a deep, natonalistic zeal of the dream of America."
+	desc = "По звездам распространяются слухи о сумасшедших учёных и разгневанном сержанте-инструкторе, о существах в чёрных как ночь доспехах, возглавляемых мужчинами или женщинами в этой форме, их объединяет одно — глубокое натоналистическое рвение к мечте об Америке."
 	icon_state = "enclaveo"
 	armor_type = /datum/armor/enclave_and_russian_army
 	resistance_flags = NONE
@@ -138,7 +138,7 @@
 
 /obj/item/clothing/under/syndicate/baseball
 	name = "major league, number unknown"
-	desc = "A major league outfit with the number faded number on the back. Seems rather robust for just a game..."
+	desc = "Форма высшей лиги с выцветшим номером на спине. Выглядит довольно надежно для простой игры..."
 	icon_state = "syndicatebaseball"
 	item_state = "syndicatebaseball"
 	has_sensor = NO_SENSORS
@@ -148,7 +148,7 @@
 
 /obj/item/clothing/under/syndicate/scrubs
 	name = "tactical scrubs"
-	desc = "A deep burgundy set of scrubs, made tactically for tactical reasons."
+	desc = "Набор халатов темно-бордового цвета, созданный тактически по тактическим соображениям."
 	icon = 'icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/uniform.dmi'
 	anthro_mob_worn_overlay = 'icons/mob/clothing/uniform_digi.dmi'

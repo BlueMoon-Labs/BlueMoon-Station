@@ -2,7 +2,7 @@ GLOBAL_LIST_EMPTY(rubber_toolbox_icons)
 
 /obj/item/storage/toolbox
 	name = "toolbox"
-	desc = "Danger. Very robust."
+	desc = "Опасность. Очень прочный."
 	icon_state = "toolbox_default"
 	item_state = "toolbox_default"
 	lefthand_file = 'icons/mob/inhands/equipment/toolbox_lefthand.dmi'
@@ -104,7 +104,7 @@ GLOBAL_LIST_EMPTY(rubber_toolbox_icons)
 
 /obj/item/storage/toolbox/mechanical/old/heirloom
 	name = "old, robust toolbox" //this will be named "X family toolbox"
-	desc = "It's seen better days."
+	desc = "Видели лучшие дни."
 	slot_flags = ITEM_SLOT_BELT
 	//Citadel change buffed to base levels
 	total_mass = 2
@@ -168,7 +168,7 @@ GLOBAL_LIST_EMPTY(rubber_toolbox_icons)
 	name = "black and red toolbox"
 	icon_state = "syndicate"
 	item_state = "toolbox_syndi"
-	desc = "A toolbox painted black with a red stripe. It looks more heavier than normal toolboxes."
+	desc = "Ящик для инструментов, окрашенный в черный цвет с красной полосой. Он выглядит тяжелее обычных ящиков для инструментов."
 	force = 15
 	throwforce = 18
 	floorbot_base = FALSE
@@ -207,7 +207,7 @@ GLOBAL_LIST_EMPTY(rubber_toolbox_icons)
 
 /obj/item/storage/toolbox/brass
 	name = "brass box"
-	desc = "A huge brass box with several indentations in its surface."
+	desc = "Огромная латунная коробка с несколькими углублениями на поверхности."
 	icon_state = "brassbox"
 	item_state = null
 	has_latches = FALSE
@@ -250,7 +250,7 @@ GLOBAL_LIST_EMPTY(rubber_toolbox_icons)
 
 /obj/item/storage/toolbox/plastitanium
 	name = "plastitanium toolbox"
-	desc = "A toolbox made out of plastitanium. Probably packs a massive punch."
+	desc = "Ящик для инструментов из пластитана. Вероятно, он нанесет мощный удар."
 	total_mass = 5
 	icon_state = "blue"
 	item_state = "toolbox_blue"
@@ -266,7 +266,7 @@ GLOBAL_LIST_EMPTY(rubber_toolbox_icons)
 
 /obj/item/storage/toolbox/artistic
 	name = "artistic toolbox"
-	desc = "A toolbox painted bright green. Why anyone would store art supplies in a toolbox is beyond you, but it has plenty of extra space."
+	desc = "Ящик для инструментов, окрашенный в ярко-зеленый цвет. Вы не понимаете, почему кто-то хранит художественные принадлежности в ящике для инструментов, но в нем достаточно места."
 	icon_state = "green"
 	item_state = "toolbox_green"
 	w_class = WEIGHT_CLASS_GIGANTIC //Holds more than a regular toolbox!
@@ -292,7 +292,7 @@ GLOBAL_LIST_EMPTY(rubber_toolbox_icons)
 
 /obj/item/storage/toolbox/ammo
 	name = "ammunition case (7.62mm stripper clips)"
-	desc = "It contains a few 7.62 stripper clips."
+	desc = "Он содержит несколько стриптизерш формата 7.62."
 	icon_state = "ammobox"
 	item_state = "ammobox"
 	var/ammotype = /obj/item/ammo_box/a762 // make sure this is a typepath thanks
@@ -306,12 +306,12 @@ GLOBAL_LIST_EMPTY(rubber_toolbox_icons)
 
 /obj/item/storage/toolbox/ammo/surplus
 	name = "ammunition case (10mm rifle magazines)"
-	desc = "It contains a few 10mm rifle magazines."
+	desc = "В нем имеется несколько магазинов для винтовок калибра 10 мм."
 	ammotype = /obj/item/ammo_box/magazine/m10mm/rifle
 
 /obj/item/storage/toolbox/infiltrator
 	name = "insidious case"
-	desc = "Bearing the emblem of the Syndicate, this case contains a full infiltrator stealth suit, and has enough room to fit weaponry if necessary while being quite the heavy bludgeoning implement when in a pinch."
+	desc = "В этом кейсе, на котором изображена эмблема Синдиката, находится полный стелс-костюм лазутчика, в нем достаточно места для размещения оружия, если это необходимо, и в то же время он является довольно тяжелым орудием для дробления в трудной ситуации."
 	icon_state = "infiltrator_case"
 	item_state = "infiltrator_case"
 	lefthand_file = 'icons/mob/inhands/equipment/case_lefthand.dmi'
@@ -353,7 +353,7 @@ GLOBAL_LIST_EMPTY(rubber_toolbox_icons)
 
 /obj/item/storage/toolbox/plastitanium/gold_real
 	name = "golden toolbox"
-	desc = "A larger then normal toolbox made of gold plated plastitanium."
+	desc = "Ящик для инструментов большего размера, чем обычный, изготовлен из позолоченного пластитана."
 	icon_state = "gold"
 	item_state = "toolbox_gold"
 	has_latches = FALSE
@@ -375,7 +375,7 @@ GLOBAL_LIST_EMPTY(rubber_toolbox_icons)
 
 /obj/item/storage/toolbox/gold_fake // used in crafting
 	name = "golden toolbox"
-	desc = "A gold plated toolbox, fancy and harmless due to the gold plating being on cardboard!"
+	desc = "Позолоченный ящик для инструментов, необычный и безобидный, поскольку позолота нанесена на картон!"
 	icon_state = "gold"
 	item_state = "toolbox_gold"
 	has_latches = FALSE
@@ -385,9 +385,9 @@ GLOBAL_LIST_EMPTY(rubber_toolbox_icons)
 
 /obj/item/storage/toolbox/proc/rubberify()
 	name = "rubber [name]"
-	desc = replacetext(desc, "Danger", "Bouncy")
-	desc = replacetext(desc, "robust", "safe")
-	desc = replacetext(desc, "heavier", "bouncier")
+	desc = replacetext(desc, "Опасность", "Прыгучесть")
+	desc = replacetext(desc, "прочный", "безопасный")
+	desc = replacetext(desc, "тяжелее", "прыгучее")
 	flags_1 &= ~(CONDUCT_1)
 	custom_materials = null
 	damtype = STAMINA
@@ -410,7 +410,7 @@ GLOBAL_LIST_EMPTY(rubber_toolbox_icons)
 
 /obj/item/storage/toolbox/rubber
 	name = "rubber toolbox"
-	desc = "Bouncy. Very safe."
+	desc = "Надувной. Очень безопасно."
 	flags_1 = null
 	custom_materials = null
 	damtype = STAMINA

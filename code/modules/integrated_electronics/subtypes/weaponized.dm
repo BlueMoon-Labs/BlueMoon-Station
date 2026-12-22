@@ -3,7 +3,7 @@
 
 /obj/item/integrated_circuit/weaponized/weapon_firing
 	name = "weapon firing mechanism"
-	desc = "This somewhat complicated system allows one to slot in a gun, direct it towards a position, and remotely fire it."
+	desc = "Эта довольно сложная система позволяет вставить пистолет, направить его на позицию и вести дистанционный огонь."
 	extended_desc = "The firing mechanism can slot in any energy weapon. \
 	The first and second inputs need to be numbers which correspond to coordinates for the gun to fire at relative to the machine itself. \
 	The 'fire' activator will cause the mechanism to attempt to fire the weapon at the coordinates, if possible. Mode will switch between \
@@ -160,7 +160,7 @@
 
 /obj/item/integrated_circuit/weaponized/grenade
 	name = "grenade primer"
-	desc = "This circuit comes with the ability to attach most types of grenades and prime them at will."
+	desc = "Эта схема позволяет прикреплять большинство типов гранат и запускать их по желанию."
 	extended_desc = "The time between priming and detonation is limited to between 1 to 12 seconds, but is optional. \
 					If the input is not set, not a number, or a number less than 1, the grenade's built-in timing will be used. \
 					Beware: Once primed, there is no aborting the process!"
@@ -224,7 +224,7 @@
 /obj/item/integrated_circuit/weaponized/grenade/proc/attach_grenade(var/obj/item/grenade/G)
 	attached_grenade = G
 	G.forceMove(src)
-	desc += " \An [attached_grenade] is attached to it!"
+	desc += " К нему прилагается \An [attached_grenade]!"
 
 /obj/item/integrated_circuit/weaponized/grenade/proc/detach_grenade()
 	if(!attached_grenade)
@@ -235,7 +235,7 @@
 
 /obj/item/integrated_circuit/weaponized/air_cannon
 	name = "pneumatic cannon"
-	desc = "A compact pneumatic cannon to throw things from inside or nearby tiles at a high enough velocity to cause damage. Requires air from a canister to fire."
+	desc = "Компактная пневматическая пушка, позволяющая бросать предметы изнутри или рядом с плитками с достаточно высокой скоростью, чтобы нанести урон. Для воспламенения требуется воздух из баллона."
 	extended_desc = "The first and second inputs need to be numbers which correspond to the coordinates to throw objects at relative to the machine itself. \
 	The 'fire' activator will cause the mechanism to attempt to launch objects at the coordinates, if possible. Note that the \
 	projectile needs to be inside the machine, or on an adjacent tile, and must be medium sized or smaller. The assembly \

@@ -1,11 +1,11 @@
 /obj/item/reagent_containers/food/drinks/bottle/blank/vampire_bottle
 	name = "Vampire Delight"
-	desc = "To sate the fanged gentlemen and gentlewomen."
+	desc = "Чтобы насытить клыкастых господ и джентльменов."
 	list_reagents = list(/datum/reagent/blood/fancy = 90)
 
 /obj/item/reagent_containers/food/drinks/bottle/blank/syrup_bottle
 	name = "Syrup Bottle"
-	desc = "In cooking, syrup is a condiment that is a thick, viscous liquid consisting primarily of a solution of sugar in water, containing a large amount of dissolved sugars but showing little tendency to deposit crystals."
+	desc = "В кулинарии сироп представляет собой приправу, которая представляет собой густую вязкую жидкость, состоящую в основном из раствора сахара в воде, содержащую большое количество растворенных сахаров, но имеющую небольшую склонность к отложению кристаллов."
 	icon = 'modular_bluemoon/icons/obj/drinks.dmi'
 	icon_state = "common_syrop_b"
 	volume = 40
@@ -36,73 +36,73 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/blank/syrup_bottle/banana
 	name = "Banana Syrup Bottle"
-	desc = "Banana syrup is a simple syrup with a delicious banana flavor. Like all simple syrup, it's mainly made of sugar and water, then flavored with ripe bananas."
+	desc = "Банановый сироп — простой сироп с восхитительным банановым вкусом. Как и все простые сиропы, он в основном состоит из сахара и воды, а затем приправляется спелыми бананами."
 	icon_state = "banana_syrop_b"
 	list_reagents = list(/datum/reagent/consumable/sugar/syrup/banana = 40)
 
 /obj/item/reagent_containers/food/drinks/bottle/blank/syrup_bottle/caramel
 	name = "Caramel Syrup Bottle"
-	desc = "It is surprisingly easy to make caramel syrup from scratch, calling for just sugar, water, vanilla extract, and a pinch of salt. It adds a rich sweetness to drinks, including your morning coffee or evening cocktails."
+	desc = "Приготовить карамельный сироп с нуля на удивление легко, для этого потребуется всего лишь сахар, вода, ванильный экстракт и щепотка соли. Он придает насыщенную сладость напиткам, включая утренний кофе или вечерние коктейли."
 	icon_state = "caramel_syrop_b"
 	list_reagents = list(/datum/reagent/consumable/sugar/syrup/caramel = 40)
 
 /obj/item/reagent_containers/food/drinks/bottle/blank/syrup_bottle/chili
 	name = "Chili Syrup Bottle"
-	desc = "Sweet and spicy chili simple syrup is made by soaking chili peppers in a simple syrup.  The simple syrup becomes infused with the chili peppers creating a slightly spicy, sultry, amber colored simple syrup that is truly addicting."
+	desc = "Сладкий и пряный простой сироп чили готовят путем замачивания перца чили в простом сиропе.  Простой сироп пропитывается перцем чили, создавая слегка пряный, знойный простой сироп янтарного цвета, который действительно вызывает привыкание."
 	icon_state = "chili_syrop_b"
 	list_reagents = list(/datum/reagent/consumable/sugar/syrup/chili = 40)
 
 /obj/item/reagent_containers/food/drinks/bottle/blank/syrup_bottle/crocin
 	name = "Crocin Syrup Bottle"
-	desc = "Naturally found in the crocus and gardenia flowers, this drug acts as a natural and safe aphrodisiac. Now turned into a syrup!"
+	desc = "Этот препарат, содержащийся в цветках крокуса и гардении, действует как естественный и безопасный афродизиак. Теперь превратился в сироп!"
 	icon_state = "crocin_syrop_b"
 	list_reagents = list(/datum/reagent/drug/aphrodisiac/syrup = 40)
 
 /obj/item/reagent_containers/food/drinks/bottle/blank/syrup_bottle/semen
 	name = "Semen Syrup Bottle"
-	desc = "Sperm turned into syrup. Succubi love those!"
+	desc = "Сперма превратилась в сироп. Суккубы их любят!"
 	icon_state = "cum_syrop_b"
 	list_reagents = list(/datum/reagent/consumable/semen/syrup = 40)
 
 /obj/item/reagent_containers/food/drinks/bottle/blank/syrup_bottle/grape
 	name = "Grape Syrup Bottle"
-	desc = "Grape syrup is a condiment made with concentrated grape juice. It is thick and sweet because of its high ratio of sugar to water. Grape syrup is made by boiling grapes, removing their skins, squeezing them through a sieve to extract the juice."
+	desc = "Виноградный сироп – это приправа, приготовленная из концентрированного виноградного сока. Он густой и сладкий из-за высокого соотношения сахара и воды. Виноградный сироп готовят путем кипячения винограда, удаления с него кожицы и отжимания через сито для получения сока."
 	icon_state = "grape_syrop_b"
 	list_reagents = list(/datum/reagent/consumable/sugar/syrup/grape = 40)
 
 /obj/item/reagent_containers/food/drinks/bottle/blank/syrup_bottle/cactus
 	name = "Cactus Syrup Bottle"
-	desc = "Cactus Syrup expertly recreates the exciting taste of this world-famous plant. With a floral nose and flavour, this syrup makes a fantastic addition to cocktails, mocktails, sodas and more. Be adventurous and give this one a try!"
+	desc = "Сироп кактуса мастерски воссоздает волнующий вкус этого всемирно известного растения. Этот сироп с цветочным ароматом и ароматом станет прекрасным дополнением к коктейлям, безалкогольным напиткам, газированным напиткам и многому другому. Будьте смелыми и попробуйте!"
 	icon_state = "cactus_syrop_b"
 	list_reagents = list(/datum/reagent/consumable/sugar/syrup/cactus = 40)
 
 /obj/item/reagent_containers/food/drinks/bottle/blank/syrup_bottle/mint
 	name = "Mint Syrup Bottle"
-	desc = "This mint simple syrup is made with fresh mint leaves, sugar, and water to create a minty fresh sweet syrup to add a refreshing lift to cocktails, mocktails, pastry glazes, and frozen desserts."
+	desc = "Этот простой мятный сироп сделан из листьев свежей мяты, сахара и воды, чтобы создать мятный свежий сладкий сироп, который придаст освежающую нотку коктейлям, коктейлям, глазури для выпечки и замороженным десертам."
 	icon_state = "mint_syrop_b"
 	list_reagents = list(/datum/reagent/consumable/sugar/syrup/mint = 40)
 
 /obj/item/reagent_containers/food/drinks/bottle/blank/syrup_bottle/orange
 	name = "Orange Syrup Bottle"
-	desc = "This Orange Syrup tastes exactly like it sounds – sweet, silky  orange syrup – the perfect amount of citrus, the perfect amount of sugar and the perfect kiss of butter."
+	desc = "На вкус этот апельсиновый сироп точно такой же, как и звучит – сладкий, шелковистый апельсиновый сироп – идеальное количество цитрусовых, идеальное количество сахара и идеальный поцелуй масла."
 	icon_state = "orange_syrop_b"
 	list_reagents = list(/datum/reagent/consumable/sugar/syrup/orange = 40)
 
 /obj/item/reagent_containers/food/drinks/bottle/blank/syrup_bottle/saltcaramel
 	name = "Saltcaramel Syrup Bottle"
-	desc = "The decadence of caramel combined with the complement of salt makes for a surprising flavor pairing. Salted Caramel adds delicious salty sweetness to specialty cocktails, hot and cold lattes, cappuccinos and coffee beverages."
+	desc = "Декаданс карамели в сочетании с добавлением соли создает удивительное вкусовое сочетание. Соленая карамель придает вкусную соленую сладость фирменным коктейлям, горячим и холодным латте, капучино и кофейным напиткам."
 	icon_state = "saltcaramel_syrop_b"
 	list_reagents = list(/datum/reagent/consumable/sugar/syrup/saltcaramel = 40)
 
 /obj/item/reagent_containers/food/drinks/bottle/blank/syrup_bottle/vanilla
 	name = "Vanilla Syrup Bottle"
-	desc = "Nothing beats the original. Inspired by premium vanilla flavor, it’s clean, pure and creamy. And that spells delicious every time you add it."
+	desc = "Ничто не сравнится с оригиналом. Вдохновленный премиальным ванильным вкусом, он чистый, чистый и кремовый. И это получается вкусно каждый раз, когда вы его добавляете."
 	icon_state = "vanila_syrop_b"
 	list_reagents = list(/datum/reagent/consumable/sugar/syrup/vanilla = 40)
 
 /obj/item/reagent_containers/food/drinks/bottle/blank/syrup_bottle/watermelon
 	name = "Watermelon Syrup Bottle"
-	desc = "Succulent and sweet, watermelon is a summertime picnic favorite that is now available year round. Use our Watermelon Syrup to freshen up your sodas, slushes, teas and exotic cocktails."
+	desc = "Сочный и сладкий арбуз — любимое блюдо для летнего пикника, которое теперь доступно круглый год. Используйте наш арбузный сироп, чтобы освежить газированные напитки, напитки, чай и экзотические коктейли."
 	icon_state = "watermelon_syrop_b"
 	list_reagents = list(/datum/reagent/consumable/sugar/syrup/watermelon = 40)
 
@@ -129,7 +129,7 @@
 
 /obj/item/reagent_containers/food/drinks/beer/macvulp
 	name = "Macvulp non-alcoholic beer"
-	desc = "Beer. In space."
+	desc = "Пиво. В космосе."
 	icon = 'modular_bluemoon/icons/obj/drinks.dmi'
 	icon_state = "macvulp_beer"
 	list_reagents = list(/datum/reagent/consumable/non_alcoholic_beer = 30)

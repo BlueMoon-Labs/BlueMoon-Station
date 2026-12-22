@@ -1,7 +1,7 @@
 // Corn
 /obj/item/seeds/corn
 	name = "pack of corn seeds"
-	desc = "I don't mean to sound corny..."
+	desc = "Я не хочу показаться банальным..."
 	icon_state = "seed-corn"
 	species = "corn"
 	plantname = "Corn Stalks"
@@ -19,7 +19,7 @@
 /obj/item/reagent_containers/food/snacks/grown/corn
 	seed = /obj/item/seeds/corn
 	name = "ear of corn"
-	desc = "Needs some butter!"
+	desc = "Нужно немного масла!"
 	icon_state = "corn"
 	cooked_type = /obj/item/reagent_containers/food/snacks/popcorn
 	filling_color = "#FFFF00"
@@ -32,7 +32,7 @@
 
 /obj/item/grown/corncob
 	name = "corn cob"
-	desc = "A reminder of meals gone by."
+	desc = "Напоминание о прошедшей трапезе."
 	icon_state = "corncob"
 	item_state = "corncob"
 	w_class = WEIGHT_CLASS_TINY
@@ -52,7 +52,7 @@
 // Snapcorn
 /obj/item/seeds/corn/snapcorn
 	name = "pack of snapcorn seeds"
-	desc = "Oh snap!"
+	desc = "Ох, щелк!"
 	icon_state = "seed-snapcorn"
 	species = "snapcorn"
 	plantname = "Snapcorn Stalks"
@@ -63,7 +63,7 @@
 /obj/item/grown/snapcorn
 	seed = /obj/item/seeds/corn/snapcorn
 	name = "snap corn"
-	desc = "A cob with snap pops."
+	desc = "Початок с щелчком хлопает."
 	icon_state = "snapcorn"
 	item_state = "corncob"
 	w_class = WEIGHT_CLASS_TINY

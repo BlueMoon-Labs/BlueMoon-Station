@@ -1,6 +1,6 @@
 /obj/item/gun/magic/wand
 	name = "wand of nothing"
-	desc = "It's not just a stick, it's a MAGIC stick!"
+	desc = "Это не просто палка, это ВОЛШЕБНАЯ палка!"
 	ammo_type = /obj/item/ammo_casing/magic
 	icon_state = "nothingwand"
 	item_state = "wand"
@@ -59,7 +59,7 @@
 
 /obj/item/gun/magic/wand/death
 	name = "wand of death"
-	desc = "This deadly wand overwhelms the victim's body with pure energy, slaying them without fail."
+	desc = "Эта смертоносная палочка наполняет тело жертвы чистой энергией, безошибочно убивая ее."
 	fire_sound = 'sound/magic/wandodeath.ogg'
 	ammo_type = /obj/item/ammo_casing/magic/death
 	icon_state = "deathwand"
@@ -74,7 +74,7 @@
 	charges--
 
 /obj/item/gun/magic/wand/death/debug
-	desc = "In some obscure circles, this is known as the 'cloning tester's friend'."
+	desc = "В некоторых темных кругах это известно как «друг тестировщика-клонирования»."
 	max_charges = 500
 	variable_charges = FALSE
 	can_charge = TRUE
@@ -86,7 +86,7 @@
 
 /obj/item/gun/magic/wand/dust
 	name = "wand of dust"
-	desc = "Erases creatures from reality."
+	desc = "Стирает существ из реальности."
 	fire_sound = 'sound/magic/wandodeath.ogg'
 	ammo_type = /obj/item/ammo_casing/magic/dust
 	icon_state = "deathwand"
@@ -111,7 +111,7 @@
 
 /obj/item/gun/magic/wand/resurrection
 	name = "wand of healing"
-	desc = "This wand uses healing magics to heal and revive. They are rarely utilized within the Wizard Federation for some reason."
+	desc = "Эта палочка использует целебную магию для исцеления и возрождения. По какой-то причине они редко используются в Федерации Волшебников."
 	ammo_type = /obj/item/ammo_casing/magic/heal
 	fire_sound = 'sound/magic/staff_healing.ogg'
 	icon_state = "revivewand"
@@ -140,7 +140,7 @@
 
 /obj/item/gun/magic/wand/polymorph
 	name = "wand of polymorph"
-	desc = "This wand is attuned to chaos and will radically alter the victim's form."
+	desc = "Эта палочка настроена на хаос и радикально меняет форму жертвы."
 	ammo_type = /obj/item/ammo_casing/magic/change
 	icon_state = "polywand"
 	fire_sound = 'sound/magic/staff_change.ogg'
@@ -157,7 +157,7 @@
 
 /obj/item/gun/magic/wand/teleport
 	name = "wand of teleportation"
-	desc = "This wand will wrench targets through space and time to move them somewhere else."
+	desc = "Эта палочка будет перемещать цели сквозь пространство и время, чтобы переместить их куда-то еще."
 	ammo_type = /obj/item/ammo_casing/magic/teleport
 	fire_sound = 'sound/magic/wand_teleport.ogg'
 	icon_state = "telewand"
@@ -178,7 +178,7 @@
 
 /obj/item/gun/magic/wand/door
 	name = "wand of door creation"
-	desc = "This particular wand can create doors in any wall for the unscrupulous wizard who shuns teleportation magics."
+	desc = "Эта особая палочка может создать двери в любой стене для недобросовестного волшебника, избегающего магии телепортации."
 	ammo_type = /obj/item/ammo_casing/magic/door
 	icon_state = "doorwand"
 	fire_sound = 'sound/magic/staff_door.ogg'
@@ -196,7 +196,7 @@
 
 /obj/item/gun/magic/wand/fireball
 	name = "wand of fireball"
-	desc = "This wand shoots scorching balls of fire that explode into destructive flames."
+	desc = "Эта палочка стреляет обжигающими огненными шарами, которые взрываются разрушительным пламенем."
 	fire_sound = 'sound/magic/fireball.ogg'
 	ammo_type = /obj/item/ammo_casing/magic/fireball
 	icon_state = "firewand"
@@ -213,7 +213,7 @@
 
 /obj/item/gun/magic/wand/arcane
 	name = "wand of arcane missile"
-	desc = "This wand fires off small bolts of concentrated magic energy, searing any victim."
+	desc = "Эта палочка выпускает небольшие заряды концентрированной магической энергии, обжигая любую жертву."
 	ammo_type = /obj/item/ammo_casing/magic/arcane_barrage
 	fire_sound = 'sound/weapons/mmlbuster.ogg'
 	icon_state = "arcanewand"

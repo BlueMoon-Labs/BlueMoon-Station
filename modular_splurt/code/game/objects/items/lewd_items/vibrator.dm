@@ -31,7 +31,7 @@
 
 /obj/item/electropack/vibrator
 	name = "remote vibrator"
-	desc = "A remote device that can deliver pleasure at a fair. It has three intensities that can be set by twisting the base."
+	desc = "Пульт дистанционного управления, способный доставить удовольствие на ярмарке. Имеет три степени интенсивности, которые можно настроить, поворачивая основание."
 	icon = 'modular_splurt/icons/obj/vibrator.dmi'
 	icon_state = "vibe"
 	item_state = "vibe"

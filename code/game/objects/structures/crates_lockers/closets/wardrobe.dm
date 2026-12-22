@@ -60,7 +60,7 @@
 	return
 /obj/structure/closet/wardrobe/orange
 	name = "prison wardrobe"
-	desc = "It's a storage unit for Nanotrasen-regulation prisoner attire."
+	desc = "Это хранилище для одежды заключенных НаноТрейзен."
 	icon_door = "orange"
 /obj/structure/closet/wardrobe/orange/PopulateContents()
 	for(var/i in 1 to 3)

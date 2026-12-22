@@ -3,7 +3,7 @@
 
 /obj/item/integrated_circuit/manipulation/locomotion
 	name = "locomotion circuit"
-	desc = "This allows a machine to move in a given direction."
+	desc = "Это позволяет машине двигаться в заданном направлении."
 	icon_state = "locomotion"
 	extended_desc = "The circuit accepts a 'dir' number as a direction to move towards.<br>\
 	Pulsing the 'step towards dir' activator pin will cause the machine to move one step in that direction, assuming it is not \
@@ -43,7 +43,7 @@
 
 /obj/item/integrated_circuit/manipulation/plant_module
 	name = "plant manipulation module"
-	desc = "Used to uproot weeds and harvest/plant trays."
+	desc = "Используется для выкорчевывания сорняков и сбора урожая/посадки лотков."
 	icon_state = "plant_m"
 	extended_desc = "The circuit accepts a reference to a hydroponic tray or an item on an adjacent tile. \
 	Mode input (0-harvest, 1-uproot weeds, 2-uproot plant, 3-plant seed) determines action. \
@@ -128,7 +128,7 @@
 
 /obj/item/integrated_circuit/manipulation/seed_extractor
 	name = "seed extractor module"
-	desc = "Used to extract seeds from grown produce."
+	desc = "Используется для извлечения семян из выращенных продуктов."
 	icon_state = "plant_m"
 	extended_desc = "The circuit accepts a reference to a plant item and extracts seeds from it, outputting the results to a list."
 	complexity = 8
@@ -157,7 +157,7 @@
 
 /obj/item/integrated_circuit/manipulation/grabber
 	name = "grabber"
-	desc = "A circuit with its own inventory for items. Used to grab and store things."
+	desc = "Схема со своим инвентарем для предметов. Используется для захвата и хранения вещей."
 	icon_state = "grabber"
 	extended_desc = "This circuit accepts a reference to an object to be grabbed, and can store up to 10 objects. Modes: 1 to grab, 0 to eject the first object, -1 to eject all objects, and -2 to eject the target. If you throw something from a grabber's inventory with a thrower, the grabber will update its outputs accordingly."
 	w_class = WEIGHT_CLASS_SMALL
@@ -229,7 +229,7 @@
 
 /obj/item/integrated_circuit/manipulation/claw
 	name = "pulling claw"
-	desc = "Circuit which can pull things.."
+	desc = "Схема, которая может тянуть вещи."
 	icon_state = "pull_claw"
 	extended_desc = "This circuit accepts a reference to a thing to be pulled. Modes: 0 for release. 1 for pull."
 	w_class = WEIGHT_CLASS_SMALL
@@ -285,7 +285,7 @@
 
 /obj/item/integrated_circuit/manipulation/thrower
 	name = "thrower"
-	desc = "A compact launcher to throw things from inside or nearby tiles at a low enough velocity not to harm someone."
+	desc = "Компактная пусковая установка, позволяющая бросать предметы изнутри или рядом с плитками с достаточно низкой скоростью, чтобы не причинить кому-либо вреда."
 	extended_desc = "The first and second inputs need to be numbers which correspond to the coordinates to throw objects at relative to the machine itself. \
 	The 'fire' activator will cause the mechanism to attempt to throw objects at the coordinates, if possible. Note that the \
 	projectile needs to be inside the machine, or on an adjacent tile, and must be medium sized or smaller. The assembly \
@@ -369,7 +369,7 @@
 
 /obj/item/integrated_circuit/manipulation/matman
 	name = "material manager"
-	desc = "This circuit is designed for automatic storage and distribution of materials."
+	desc = "Данная схема предназначена для автоматического хранения и распределения материалов."
 	extended_desc = "The first input takes a ref of a machine with a material container. \
 					Second input is used for inserting material stacks into the internal material storage. \
 					Inputs 3-13 are used to transfer materials between target machine and circuit storage. \
@@ -563,7 +563,7 @@
 // - inserter circuit - //
 /obj/item/integrated_circuit/manipulation/inserter
 	name = "inserter"
-	desc = "A nimble circuit that puts stuff inside a storage like a backpack and can take it out aswell."
+	desc = "Шустрая схема, которая помещает вещи в хранилище, например в рюкзак, а также может их вынимать."
 	icon_state = "grabber"
 	extended_desc = "This circuit accepts a reference to an object to be inserted or extracted depending on mode. If a storage is given for extraction, the extracted item will be put in the new storage. Modes: 1 insert, 0 to extract."
 	w_class = WEIGHT_CLASS_SMALL
@@ -615,7 +615,7 @@
 // Renamer circuit. Renames the assembly it is in. Useful in cooperation with telecomms-based circuits.
 /obj/item/integrated_circuit/manipulation/renamer
 	name = "renamer"
-	desc = "A small circuit that renames the assembly it is in. Useful paired with speech-based circuits."
+	desc = "Небольшая схема, которая переименовывает сборку, в которой она находится. Полезна в сочетании со схемами на основе речи."
 	icon_state = "internalbm"
 	extended_desc = "This circuit accepts a string as input, and can be pulsed to rewrite the current assembly's name with said string. On success, it pulses the default pulse-out wire."
 	inputs = list("name" = IC_PINTYPE_STRING)
@@ -644,7 +644,7 @@
 // - redescribing circuit - //
 /obj/item/integrated_circuit/manipulation/redescribe
 	name = "redescriber"
-	desc = "Takes any string as an input and will set it as the assembly's description."
+	desc = "Принимает любую строку в качестве входных данных и устанавливает ее в качестве описания сборки."
 	extended_desc = "Strings should can be of any length."
 	icon_state = "speaker"
 	cooldown_per_use = 10
@@ -671,7 +671,7 @@
 // - repainting circuit - //
 /obj/item/integrated_circuit/manipulation/repaint
 	name = "auto-repainter"
-	desc = "There's an oddly high amount of spraying cans fitted right inside this circuit."
+	desc = "Прямо внутри этого контура установлено странно большое количество аэрозольных баллончиков."
 	extended_desc = "Takes a value in hexadecimal and uses it to repaint the assembly it is in."
 	cooldown_per_use = 10
 	complexity = 3

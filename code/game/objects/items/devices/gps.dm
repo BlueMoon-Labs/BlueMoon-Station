@@ -1,6 +1,6 @@
 /obj/item/gps
 	name = "global positioning system"
-	desc = "Helping lost spacemen find their way through the planets since 2016."
+	desc = "Помогаем заблудившимся космонавтам найти путь через планеты с 2016 года."
 	icon = 'icons/obj/telescience.dmi'
 	icon_state = "gps-c"
 	w_class = WEIGHT_CLASS_SMALL
@@ -91,7 +91,7 @@
 /obj/item/gps/mining
 	icon_state = "gps-m"
 	gpstag = "MINE0"
-	desc = "A positioning system helpful for rescuing trapped or injured miners, keeping one on you at all times while mining might just save your life."
+	desc = "Система позиционирования, полезная для спасения застрявших или раненых шахтеров, постоянно держащая ее при себе во время добычи, может просто спасти вам жизнь."
 
 /obj/item/gps/mining/off
 	starton = FALSE
@@ -99,7 +99,7 @@
 /obj/item/gps/cyborg
 	icon_state = "gps-b"
 	gpstag = "BORG0"
-	desc = "A mining cyborg internal positioning system. Used as a recovery beacon for damaged cyborg assets, or a collaboration tool for mining teams."
+	desc = "Система внутреннего позиционирования шахтерского киборга. Используется в качестве маяка для восстановления поврежденных активов киборгов или инструмента совместной работы для горнодобывающих команд."
 
 /obj/item/gps/cyborg/Initialize(mapload)
 	. = ..()
@@ -109,7 +109,7 @@
 	icon_state = null
 	item_flags = ABSTRACT
 	gpstag = "Eerie Signal"
-	desc = "Report to a coder immediately."
+	desc = "Немедленно сообщите кодировщику."
 	invisibility = INVISIBILITY_MAXIMUM
 	var/obj/item/implant/gps/implant
 
@@ -126,18 +126,18 @@
 /obj/item/gps/internal/mining
 	icon_state = "gps-m"
 	gpstag = "MINER"
-	desc = "A positioning system helpful for rescuing trapped or injured miners, keeping one on you at all times while mining might just save your life."
+	desc = "Система позиционирования, полезная для спасения застрявших или раненых шахтеров, постоянно держащая ее при себе во время добычи, может просто спасти вам жизнь."
 
 /obj/item/gps/internal/base
 	gpstag = "NT_AUX"
-	desc = "A homing signal from Nanotrasen's mining base."
+	desc = "Сигнал самонаведения с шахтерской базы НаноТрейзен."
 
 /obj/item/gps/visible_debug
 	name = "visible GPS"
 	gpstag = "ADMIN"
-	desc = "This admin-spawn GPS unit leaves the coordinates visible \
-		on any turf that it passes over, for debugging. Especially useful \
-		for marking the area around the transition edges."
+	desc = "Этот GPS-модуль, созданный администратором, оставляет видимыми координаты \
+		на любой территории, над которой он проходит, для отладки. Особенно пригодится \
+		для разметки области вокруг краев перехода."
 	var/list/turf/tagged
 
 /obj/item/gps/visible_debug/Initialize(mapload)

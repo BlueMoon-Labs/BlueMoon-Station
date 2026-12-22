@@ -21,7 +21,7 @@
 
 /obj/item/integrated_circuit/trig/sine
 	name = "sin circuit"
-	desc = "Only evil if you're allergic to math. Takes a degree and outputs the sine of said degree."
+	desc = "Только зло, если у тебя аллергия на математику. Принимает степень и выводит синус этой степени."
 	icon_state = "sine"
 	inputs = list("A" = IC_PINTYPE_NUMBER)
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
@@ -41,7 +41,7 @@
 
 /obj/item/integrated_circuit/trig/cosine
 	name = "cos circuit"
-	desc = "Takes a degree and outputs the cosine of said degree."
+	desc = "Принимает степень и выводит косинус этой степени."
 	icon_state = "cosine"
 	inputs = list("A" = IC_PINTYPE_NUMBER)
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
@@ -61,7 +61,7 @@
 
 /obj/item/integrated_circuit/trig/tangent
 	name = "tan circuit"
-	desc = "Takes a degree and outputs the tangent of said degree."
+	desc = "Принимает степень и выводит тангенс этой степени."
 	icon_state = "tangent"
 	inputs = list("A" = IC_PINTYPE_NUMBER)
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
@@ -81,7 +81,7 @@
 
 /obj/item/integrated_circuit/trig/arcsine
 	name = "Arcsine (ASIN) circuit"
-	desc = "Takes a degree and outputs the arcsine of said degree."
+	desc = "Принимает степень и выводит арксинус этой степени."
 	icon_state = "asine"
 	inputs = list("A" = IC_PINTYPE_NUMBER)
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
@@ -101,7 +101,7 @@
 
 /obj/item/integrated_circuit/trig/arccosine
 	name = "Arccosine (ACOS) circuit"
-	desc = "Takes a degree and outputs the arccosine of said degree."
+	desc = "Принимает степень и выводит арккосинус этой степени."
 	icon_state = "acosine"
 	inputs = list("A" = IC_PINTYPE_NUMBER)
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
@@ -121,7 +121,7 @@
 
 /obj/item/integrated_circuit/trig/arctangent
 	name = "Arctangent (ATG) circuit"
-	desc = "Takes a degree and outputs the arctangent of said degree."
+	desc = "Принимает степень и выводит арктангенс этой степени."
 	icon_state = "atangent"
 	inputs = list("A" = IC_PINTYPE_NUMBER)
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
@@ -141,7 +141,7 @@
 
 /obj/item/integrated_circuit/trig/cosecant
 	name = "cosecant (CSC) circuit"
-	desc = "Takes a degree and outputs the cosecant of said degree."
+	desc = "Принимает степень и выводит косеканс этой степени."
 	icon_state = "cosecant"
 	inputs = list("A" = IC_PINTYPE_NUMBER)
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
@@ -161,7 +161,7 @@
 
 /obj/item/integrated_circuit/trig/secant
 	name = "secant (SEC) circuit"
-	desc = "Takes a degree and outputs the secant of said degree."
+	desc = "Принимает степень и выводит секанс этой степени."
 	icon_state = "secant"
 	inputs = list("A" = IC_PINTYPE_NUMBER)
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
@@ -181,7 +181,7 @@
 
 /obj/item/integrated_circuit/trig/cotangent
 	name = "cotangent (COT) circuit"
-	desc = "Takes a degree and outputs the cotangent of said degree."
+	desc = "Принимает степень и выводит котангенс этой степени."
 	icon_state = "cotangent"
 	inputs = list("A" = IC_PINTYPE_NUMBER)
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH

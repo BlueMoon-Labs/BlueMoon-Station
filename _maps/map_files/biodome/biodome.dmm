@@ -374,13 +374,13 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "A sign that warns of dangerous particulates or gasses in the air, instructing you to wear internals.";
+	desc = "Знак, предупреждающий об опасных частицах или газах в воздухе и предписывающий носить внутренние средства.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating/beach/sand{
 	icon = 'icons/turf/floors.dmi';
 	name = "dirt";
-	desc = "Upon closer examination, it's still dirt."
+	desc = "При ближайшем рассмотрении это все равно грязь."
 	},
 /area/maintenance/department/science)
 "agH" = (
@@ -767,7 +767,7 @@
 	req_access_txt = "24"
 	},
 /obj/machinery/button/door/directional/north{
-	desc = "A door remote control switch for the engineering security airlocks.";
+	desc = "Дверной дистанционный выключатель шлюзов инженерной безопасности.";
 	id = "Engineering";
 	name = "Engineering Lockdown";
 	pixel_x = 6;
@@ -1393,7 +1393,7 @@
 	pixel_x = 32;
 	icon_state = "direction_arrival";
 	name = "arrivals sign";
-	desc = "A direction sign, pointing out which way the arrivals shuttle dock is."
+	desc = "Указатель направления, указывающий, в каком направлении находится причал для шаттла прибытия."
 	},
 /turf/open/floor/plasteel,
 /area/hallway/primary/port)
@@ -1962,7 +1962,7 @@
 	pixel_x = 32;
 	icon_state = "direction_arrival";
 	name = "arrivals sign";
-	desc = "A direction sign, pointing out which way the arrivals shuttle dock is."
+	desc = "Указатель направления, указывающий, в каком направлении находится причал для шаттла прибытия."
 	},
 /obj/effect/turf_decal/tile/brown/half/contrasted{
 	dir = 4
@@ -2205,7 +2205,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/science/rd,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /obj/machinery/door/airlock/rd{
 	name = "Server Room";
@@ -2441,7 +2441,7 @@
 /obj/structure/sign/departments{
 	icon_state = "aiupload";
 	name = "AI Upload sign";
-	desc = "A sign labelling an area where laws are uploaded to the station's AI and cyborgs.";
+	desc = "Знак, обозначающий зону, где в ИИ станции загружаются законы и киборги.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/dark,
@@ -2547,7 +2547,7 @@
 /obj/item/screwdriver,
 /obj/item/storage/toolbox/ammo{
 	name = "ammunition case (4.6x30mm magazines)";
-	desc = "It contains a few 4.6x30mm magazines.";
+	desc = "В нем находится несколько магазинов размером 4,6х30 мм.";
 	ammotype = /obj/item/ammo_box/magazine/wt550m9
 	},
 /obj/item/shield/riot,
@@ -3308,7 +3308,7 @@
 /obj/structure/sign/basic{
 	icon_state = "telecomms2";
 	name = "Telecommunications sign";
-	desc = "A sign labelling an area where the station's radio and NTnet servers are stored.";
+	desc = "Знак, обозначающий место, где хранятся радиостанции и серверы NTnet.";
 	pixel_x = 32
 	},
 /turf/open/floor/plasteel/terracotta,
@@ -3869,7 +3869,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = -32
 	},
 /obj/machinery/light/directional/south,
@@ -4417,19 +4417,19 @@
 	pixel_x = 6;
 	pixel_y = -6;
 	name = "Nanotrasen 'Biodome' Travel Brochure";
-	desc = "A somewhat tacky brochure for Nanotrasen's new line of 'Biodome'-class stations.";
+	desc = "Несколько безвкусная брошюра о новой линейке станций класса «Биоком» от НаноТрейзен.";
 	default_raw_text = "<center><b>NANOTRASEN 'BIODOME' TRAVEL BROCHURE</b></center><br>Take a scenic tour through the Biodome skybridge, looking down upon the tamed wilderness!<br>Relax by the fountain in the expanded Biodome service department!<br>Now with live, open-air entertainment (entertainment is still largely clown-based)...<br>See the dome in style with our new 'BioTube' transit system...<br>Take a calming river ride across the scenic Biodome Lake! (Minimum speed 70 kph).<br>Research in style in our state-of-the-art 'VapoRnDwave' facilities!<br>Now with safety measures to prevent turbine exhaust from destroying atmosian windows!<br>See such exciting zoo exhibits as axolotls, endangered lagomorphs, or even the rare Gondolas! (Gondola flesh not included)<br>Note: due to construction expenses, transfers to 'Biodome'-class stations currently comes with a 20% pay cut...<br>All the comforts of living on a planet without actually being on a planet!<br>Too warm? Take a trip to the wintery medical bay, kept at a bracing 17 C at all times...<br>All employee breakrooms equipped with cozy fireplaces (fuel supplies minimal to prevent smoke inhalation)...<br>There is nothing behind the walls.<br>The captain can always watch over you with our new, patented 'OverBridge' design! Give them a wave!<br>Climbing across the rooftops is strictly prohibited...<br>Maybe you COULD use a vacation..."
 	},
 /obj/item/paper/pamphlet{
 	name = "Nanotrasen 'Biodome' Travel Brochure";
-	desc = "A somewhat tacky brochure for Nanotrasen's new line of 'Biodome'-class stations.";
+	desc = "Несколько безвкусная брошюра о новой линейке станций класса «Биоком» от НаноТрейзен.";
 	default_raw_text = "<center><b>NANOTRASEN 'BIODOME' TRAVEL BROCHURE</b></center><br>Take a scenic tour through the Biodome skybridge, looking down upon the tamed wilderness!<br>Relax by the fountain in the expanded Biodome service department!<br>Now with live, open-air entertainment (entertainment is still largely clown-based)...<br>See the dome in style with our new 'BioTube' transit system...<br>Take a calming river ride across the scenic Biodome Lake! (Minimum speed 70 kph).<br>Research in style in our state-of-the-art 'VapoRnDwave' facilities!<br>Now with safety measures to prevent turbine exhaust from destroying atmosian windows!<br>See such exciting zoo exhibits as axolotls, endangered lagomorphs, or even the rare Gondolas! (Gondola flesh not included)<br>Note: due to construction expenses, transfers to 'Biodome'-class stations currently comes with a 20% pay cut...<br>All the comforts of living on a planet without actually being on a planet!<br>Too warm? Take a trip to the wintery medical bay, kept at a bracing 17 C at all times...<br>All employee breakrooms equipped with cozy fireplaces (fuel supplies minimal to prevent smoke inhalation)...<br>There is nothing behind the walls.<br>The captain can always watch over you with our new, patented 'OverBridge' design! Give them a wave!<br>Climbing across the rooftops is strictly prohibited...<br>Maybe you COULD use a vacation..."
 	},
 /obj/item/paper/pamphlet{
 	pixel_x = -6;
 	pixel_y = 6;
 	name = "Nanotrasen 'Biodome' Travel Brochure";
-	desc = "A somewhat tacky brochure for Nanotrasen's new line of 'Biodome'-class stations.";
+	desc = "Несколько безвкусная брошюра о новой линейке станций класса «Биоком» от НаноТрейзен.";
 	default_raw_text = "<center><b>NANOTRASEN 'BIODOME' TRAVEL BROCHURE</b></center><br>Take a scenic tour through the Biodome skybridge, looking down upon the tamed wilderness!<br>Relax by the fountain in the expanded Biodome service department!<br>Now with live, open-air entertainment (entertainment is still largely clown-based)...<br>See the dome in style with our new 'BioTube' transit system...<br>Take a calming river ride across the scenic Biodome Lake! (Minimum speed 70 kph).<br>Research in style in our state-of-the-art 'VapoRnDwave' facilities!<br>Now with safety measures to prevent turbine exhaust from destroying atmosian windows!<br>See such exciting zoo exhibits as axolotls, endangered lagomorphs, or even the rare Gondolas! (Gondola flesh not included)<br>Note: due to construction expenses, transfers to 'Biodome'-class stations currently comes with a 20% pay cut...<br>All the comforts of living on a planet without actually being on a planet!<br>Too warm? Take a trip to the wintery medical bay, kept at a bracing 17 C at all times...<br>All employee breakrooms equipped with cozy fireplaces (fuel supplies minimal to prevent smoke inhalation)...<br>There is nothing behind the walls.<br>The captain can always watch over you with our new, patented 'OverBridge' design! Give them a wave!<br>Climbing across the rooftops is strictly prohibited...<br>Maybe you COULD use a vacation..."
 	},
 /turf/open/floor/carpet/green,
@@ -5413,7 +5413,7 @@
 	pixel_x = -32;
 	icon_state = "pharmacy";
 	name = "Pharmacy sign";
-	desc = "A sign labelling an area containing pharmacy equipment."
+	desc = "Знак, обозначающий зону, где находится аптечное оборудование."
 	},
 /obj/effect/landmark/start/hangover,
 /obj/effect/turf_decal/tile/yellow/half/contrasted{
@@ -5549,7 +5549,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /obj/effect/landmark/start/hangover,
@@ -5881,7 +5881,7 @@
 /mob/living/simple_animal/hostile/carp/pet_carp{
 	name = "Fun-Fun";
 	real_name = "Fun-Fun";
-	desc = "This carp has been created as a decoration in the biodome. You feel you should love him and believe him.";
+	desc = "Этот карп создан как украшение биодома. Вы чувствуете, что должны любить его и верить ему.";
 	gender = "male"
 	},
 /turf/open/floor/plating/beach/water,
@@ -7586,7 +7586,7 @@
 	pixel_x = 32;
 	icon_state = "direction_arrival";
 	name = "arrivals sign";
-	desc = "A direction sign, pointing out which way the arrivals shuttle dock is."
+	desc = "Указатель направления, указывающий, в каком направлении находится причал для шаттла прибытия."
 	},
 /turf/open/floor/plasteel,
 /area/hallway/primary/port)
@@ -8193,7 +8193,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/openspace,
@@ -8477,7 +8477,7 @@
 	dir = 10
 	},
 /mob/living/simple_animal/hostile/retaliate/goat{
-	desc = "Not known for their pleasant disposition. This one seems a bit more hardy to the cold.";
+	desc = "Не известны своим приятным нравом. Этот кажется немного более выносливым к холоду.";
 	name = "Snowy Pete";
 	minbodytemp = 150;
 	atmos_requirements = list("min_oxy" = 1, "max_oxy" = 0, "min_tox" = 0, "max_tox" = 1, "min_co2" = 0, "max_co2" = 5, "min_n2" = 0, "max_n2" = 0)
@@ -8518,7 +8518,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = -32
 	},
 /turf/open/floor/plasteel/dark,
@@ -10730,7 +10730,7 @@
 "cOb" = (
 /obj/structure/showcase/machinery/tv{
 	name = "broken tv";
-	desc = "Nothing plays."
+	desc = "Ничего не играет."
 	},
 /turf/open/floor/plating/asteroid/airless,
 /area/asteroid/tramstation)
@@ -10800,13 +10800,13 @@
 /obj/machinery/airalarm/directional/west,
 /obj/structure/bed/dogbed{
 	name = "Lia's bed";
-	desc = "Seems kind of... fishy.";
+	desc = "Выглядит как-то... подозрительно.";
 	anchored = 1
 	},
 /mob/living/simple_animal/hostile/carp/pet_carp{
 	name = "Lia";
 	real_name = "Lia";
-	desc = "A failed experiment of Nanotrasen to create weaponised carp technology. This less than intimidating carp now serves as the Head of Security's pet."
+	desc = "Неудачный эксперимент НаноТрейзен по созданию технологии вооружения карпа. Этот совсем не устрашающий карп теперь служит любимцем начальника службы безопасности."
 	},
 /turf/open/floor/wood,
 /area/command/heads_quarters/hos)
@@ -12566,7 +12566,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = -32
 	},
 /turf/open/floor/plasteel,
@@ -12916,7 +12916,7 @@
 /obj/structure/sign/warning{
 	icon_state = "yessmoking";
 	name = "YES SMOKING sign";
-	desc = "A warning sign which reads 'YES SMOKING'.";
+	desc = "Предупреждающий знак с надписью «ДА КУРИТЬ».";
 	pixel_y = -32
 	},
 /turf/open/floor/wood/wood_large,
@@ -15983,7 +15983,7 @@
 /obj/structure/sign/warning{
 	icon_state = "testchamber";
 	name = "TESTING AREA sign";
-	desc = "A sign that warns of high-power testing equipment in the area.";
+	desc = "Знак, предупреждающий о наличии в этом районе мощного испытательного оборудования.";
 	pixel_y = -32
 	},
 /obj/machinery/firealarm/directional/east,
@@ -16505,7 +16505,7 @@
 	pixel_x = 32;
 	icon_state = "direction_arrival";
 	name = "arrivals sign";
-	desc = "A direction sign, pointing out which way the arrivals shuttle dock is."
+	desc = "Указатель направления, указывающий, в каком направлении находится причал для шаттла прибытия."
 	},
 /obj/effect/turf_decal/siding/wideplating_new{
 	dir = 8
@@ -18019,7 +18019,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_x = -32
 	},
 /turf/open/floor/eighties/red,
@@ -18477,19 +18477,19 @@
 	pixel_x = -6;
 	pixel_y = 6;
 	name = "Nanotrasen 'Biodome' Travel Brochure";
-	desc = "A somewhat tacky brochure for Nanotrasen's new line of 'Biodome'-class stations.";
+	desc = "Несколько безвкусная брошюра о новой линейке станций класса «Биоком» от НаноТрейзен.";
 	default_raw_text = "<center><b>NANOTRASEN 'BIODOME' TRAVEL BROCHURE</b></center><br>Take a scenic tour through the Biodome skybridge, looking down upon the tamed wilderness!<br>Relax by the fountain in the expanded Biodome service department!<br>Now with live, open-air entertainment (entertainment is still largely clown-based)...<br>See the dome in style with our new 'BioTube' transit system...<br>Take a calming river ride across the scenic Biodome Lake! (Minimum speed 70 kph).<br>Research in style in our state-of-the-art 'VapoRnDwave' facilities!<br>Now with safety measures to prevent turbine exhaust from destroying atmosian windows!<br>See such exciting zoo exhibits as axolotls, endangered lagomorphs, or even the rare Gondolas! (Gondola flesh not included)<br>Note: due to construction expenses, transfers to 'Biodome'-class stations currently comes with a 20% pay cut...<br>All the comforts of living on a planet without actually being on a planet!<br>Too warm? Take a trip to the wintery medical bay, kept at a bracing 17 C at all times...<br>All employee breakrooms equipped with cozy fireplaces (fuel supplies minimal to prevent smoke inhalation)...<br>There is nothing behind the walls.<br>The captain can always watch over you with our new, patented 'OverBridge' design! Give them a wave!<br>Climbing across the rooftops is strictly prohibited...<br>Maybe you COULD use a vacation..."
 	},
 /obj/item/paper/pamphlet{
 	name = "Nanotrasen 'Biodome' Travel Brochure";
-	desc = "A somewhat tacky brochure for Nanotrasen's new line of 'Biodome'-class stations.";
+	desc = "Несколько безвкусная брошюра о новой линейке станций класса «Биоком» от НаноТрейзен.";
 	default_raw_text = "<center><b>NANOTRASEN 'BIODOME' TRAVEL BROCHURE</b></center><br>Take a scenic tour through the Biodome skybridge, looking down upon the tamed wilderness!<br>Relax by the fountain in the expanded Biodome service department!<br>Now with live, open-air entertainment (entertainment is still largely clown-based)...<br>See the dome in style with our new 'BioTube' transit system...<br>Take a calming river ride across the scenic Biodome Lake! (Minimum speed 70 kph).<br>Research in style in our state-of-the-art 'VapoRnDwave' facilities!<br>Now with safety measures to prevent turbine exhaust from destroying atmosian windows!<br>See such exciting zoo exhibits as axolotls, endangered lagomorphs, or even the rare Gondolas! (Gondola flesh not included)<br>Note: due to construction expenses, transfers to 'Biodome'-class stations currently comes with a 20% pay cut...<br>All the comforts of living on a planet without actually being on a planet!<br>Too warm? Take a trip to the wintery medical bay, kept at a bracing 17 C at all times...<br>All employee breakrooms equipped with cozy fireplaces (fuel supplies minimal to prevent smoke inhalation)...<br>There is nothing behind the walls.<br>The captain can always watch over you with our new, patented 'OverBridge' design! Give them a wave!<br>Climbing across the rooftops is strictly prohibited...<br>Maybe you COULD use a vacation..."
 	},
 /obj/item/paper/pamphlet{
 	pixel_x = 6;
 	pixel_y = -6;
 	name = "Nanotrasen 'Biodome' Travel Brochure";
-	desc = "A somewhat tacky brochure for Nanotrasen's new line of 'Biodome'-class stations.";
+	desc = "Несколько безвкусная брошюра о новой линейке станций класса «Биоком» от НаноТрейзен.";
 	default_raw_text = "<center><b>NANOTRASEN 'BIODOME' TRAVEL BROCHURE</b></center><br>Take a scenic tour through the Biodome skybridge, looking down upon the tamed wilderness!<br>Relax by the fountain in the expanded Biodome service department!<br>Now with live, open-air entertainment (entertainment is still largely clown-based)...<br>See the dome in style with our new 'BioTube' transit system...<br>Take a calming river ride across the scenic Biodome Lake! (Minimum speed 70 kph).<br>Research in style in our state-of-the-art 'VapoRnDwave' facilities!<br>Now with safety measures to prevent turbine exhaust from destroying atmosian windows!<br>See such exciting zoo exhibits as axolotls, endangered lagomorphs, or even the rare Gondolas! (Gondola flesh not included)<br>Note: due to construction expenses, transfers to 'Biodome'-class stations currently comes with a 20% pay cut...<br>All the comforts of living on a planet without actually being on a planet!<br>Too warm? Take a trip to the wintery medical bay, kept at a bracing 17 C at all times...<br>All employee breakrooms equipped with cozy fireplaces (fuel supplies minimal to prevent smoke inhalation)...<br>There is nothing behind the walls.<br>The captain can always watch over you with our new, patented 'OverBridge' design! Give them a wave!<br>Climbing across the rooftops is strictly prohibited...<br>Maybe you COULD use a vacation..."
 	},
 /turf/open/floor/plasteel/grimy,
@@ -19684,7 +19684,7 @@
 /obj/structure/sign/warning{
 	icon_state = "radshelter";
 	name = "RADSTORM SHELTER sign";
-	desc = "A warning sign which reads 'RADSTORM SHELTER'.";
+	desc = "Предупреждающий знак с надписью «RADSTORM SHELTER».";
 	pixel_x = -32
 	},
 /obj/effect/turf_decal/siding/wideplating_new,
@@ -21385,7 +21385,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = -32
 	},
 /obj/machinery/camera{
@@ -21805,7 +21805,7 @@
 /obj/structure/sign/warning{
 	icon_state = "yessmoking";
 	name = "YES SMOKING sign";
-	desc = "A warning sign which reads 'YES SMOKING'.";
+	desc = "Предупреждающий знак с надписью «ДА КУРИТЬ».";
 	pixel_y = -32
 	},
 /obj/effect/landmark/start/bouncer,
@@ -22330,7 +22330,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = -32
 	},
 /turf/open/floor/wood,
@@ -22916,7 +22916,7 @@
 /area/commons/vacant_room/commissary)
 "fUo" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
 	name = "old sink";
 	pixel_y = 12
 	},
@@ -24256,7 +24256,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/effect/turf_decal/tile/blue/opposingcorners,
@@ -24848,7 +24848,7 @@
 /obj/structure/sign/picture_frame{
 	pixel_y = -32;
 	name = "distinguished crew display";
-	desc = "A photo frame to commemorate crewmembers that distinguished themselves in the line of duty. WARNING: unauthorized tampering will be severely punished.";
+	desc = "Фоторамка в память о членах экипажа, отличившихся при исполнении служебных обязанностей. ВНИМАНИЕ: несанкционированное вмешательство будет строго наказываться.";
 	can_decon = 0
 	},
 /turf/open/floor/wood/wood_large,
@@ -25275,7 +25275,7 @@
 "gBf" = (
 /obj/structure/table,
 /obj/item/radio{
-	desc = "An old handheld radio. You could use it, if you really wanted to.";
+	desc = "Старое портативное радио. Вы могли бы использовать его, если бы действительно захотели.";
 	icon_state = "radio";
 	name = "old radio"
 	},
@@ -25283,7 +25283,7 @@
 /area/cargo/miningdock)
 "gBi" = (
 /obj/structure/closet/crate/bin{
-	desc = "A rat bin, place your rat here for the janitor to collect.";
+	desc = "Контейнер для крыс, поместите сюда свою крысу, чтобы уборщик ее забрал.";
 	name = "rat bin"
 	},
 /obj/machinery/camera{
@@ -25608,7 +25608,7 @@
 	pixel_x = -32;
 	icon_state = "direction_vault";
 	name = "vault sign";
-	desc = "A direction sign, pointing out which way the station's Vault is."
+	desc = "Указатель направления, указывающий, в какой стороне находится хранилище станции."
 	},
 /obj/structure/sign/directions/command{
 	dir = 2;
@@ -26030,7 +26030,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /turf/open/floor/plasteel/freezer/coldroom,
 /area/service/kitchen/coldroom)
@@ -26480,7 +26480,7 @@
 /mob/living/simple_animal/pet/dog/corgi/Lisa,
 /obj/structure/bed/dogbed/ian{
 	name = "Lisa's bed";
-	desc = "Lisa's bed! Looks comfy."
+	desc = "Кровать Лизы! Выглядит удобно."
 	},
 /turf/open/floor/wood,
 /area/command/heads_quarters/ntr)
@@ -26551,7 +26551,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = -32
 	},
 /obj/effect/turf_decal/trimline/blue/line{
@@ -27414,7 +27414,7 @@
 	pixel_x = 32;
 	icon_state = "direction_arrival";
 	name = "arrivals sign";
-	desc = "A direction sign, pointing out which way the arrivals shuttle dock is."
+	desc = "Указатель направления, указывающий, в каком направлении находится причал для шаттла прибытия."
 	},
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
 	dir = 8
@@ -28678,7 +28678,7 @@
 "hsN" = (
 /obj/vehicle/sealed/mecha/working/ripley{
 	name = "APLU Big Bess";
-	desc = "An ailing, old, repurposed cargo hauler."
+	desc = "Больной, старый, перепрофилированный грузовой самосвал."
 	},
 /turf/open/floor/plasteel/rivets,
 /area/cargo/warehouse)
@@ -29288,7 +29288,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = -32
 	},
 /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{
@@ -30063,7 +30063,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /turf/open/floor/plasteel/dark,
 /area/tcommsat/computer)
@@ -30467,7 +30467,7 @@
 	dir = 8;
 	icon_state = "direction_arrival";
 	name = "arrivals sign";
-	desc = "A direction sign, pointing out which way the arrivals shuttle dock is."
+	desc = "Указатель направления, указывающий, в каком направлении находится причал для шаттла прибытия."
 	},
 /turf/open/floor/plasteel,
 /area/hallway/primary/fore)
@@ -31414,7 +31414,7 @@
 /turf/open/floor/plating/beach/sand{
 	icon = 'icons/turf/floors.dmi';
 	name = "dirt";
-	desc = "Upon closer examination, it's still dirt."
+	desc = "При ближайшем рассмотрении это все равно грязь."
 	},
 /area/maintenance/department/science)
 "igD" = (
@@ -32034,13 +32034,13 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_x = 32
 	},
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "A sign that warns of dangerous particulates or gasses in the air, instructing you to wear internals.";
+	desc = "Знак, предупреждающий об опасных частицах или газах в воздухе и предписывающий носить внутренние средства.";
 	pixel_x = -32
 	},
 /obj/effect/landmark/xeno_spawn,
@@ -33794,11 +33794,11 @@
 /obj/structure/closet/secure_closet/ntr,
 /obj/item/clothing/accessory/medal/gold{
 	name = "The OrdoM Memorial Medal For Excellence in Paperwork";
-	desc = "Awarded for outstanding excellence in paperwork, administration, and bureaucracy."
+	desc = "Награждается за выдающиеся достижения в делопроизводстве, администрировании и бюрократии."
 	},
 /obj/item/clothing/accessory/medal/silver{
 	name = "\improper Excellence in Bureaucracy Medal";
-	desc = "Awarded for exemplary managerial services rendered while under contract with Nanotrasen."
+	desc = "Награжден за образцовые управленческие услуги, оказанные по контракту с НаноТрейзен."
 	},
 /obj/item/hand_labeler,
 /obj/item/clothing/accessory/pocketprotector,
@@ -33922,7 +33922,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = -32
 	},
 /obj/structure/disposalpipe/trunk{
@@ -33938,7 +33938,7 @@
 	pixel_x = 2;
 	pixel_y = 5;
 	name = "Nanotrasen 'Biodome' Travel Brochure";
-	desc = "A somewhat tacky brochure for Nanotrasen's new line of 'Biodome'-class stations.";
+	desc = "Несколько безвкусная брошюра о новой линейке станций класса «Биоком» от НаноТрейзен.";
 	default_raw_text = "<center><b>NANOTRASEN 'BIODOME' TRAVEL BROCHURE</b></center><br>Take a scenic tour through the Biodome skybridge, looking down upon the tamed wilderness!<br>Relax by the fountain in the expanded Biodome service department!<br>Now with live, open-air entertainment (entertainment is still largely clown-based)...<br>See the dome in style with our new 'BioTube' transit system...<br>Take a calming river ride across the scenic Biodome Lake! (Minimum speed 70 kph).<br>Research in style in our state-of-the-art 'VapoRnDwave' facilities!<br>Now with safety measures to prevent turbine exhaust from destroying atmosian windows!<br>See such exciting zoo exhibits as axolotls, endangered lagomorphs, or even the rare Gondolas! (Gondola flesh not included)<br>Note: due to construction expenses, transfers to 'Biodome'-class stations currently comes with a 20% pay cut...<br>All the comforts of living on a planet without actually being on a planet!<br>Too warm? Take a trip to the wintery medical bay, kept at a bracing 17 C at all times...<br>All employee breakrooms equipped with cozy fireplaces (fuel supplies minimal to prevent smoke inhalation)...<br>There is nothing behind the walls.<br>The captain can always watch over you with our new, patented 'OverBridge' design! Give them a wave!<br>Climbing across the rooftops is strictly prohibited...<br>Maybe you COULD use a vacation..."
 	},
 /turf/open/floor/plasteel/grimy,
@@ -34076,7 +34076,7 @@
 /area/maintenance/aft)
 "iSx" = (
 /turf/closed/indestructible/riveted{
-	desc = "A wall impregnated with Fixium, able to withstand massive explosions with ease";
+	desc = "Стена, пропитанная Фиксиумом, способная легко выдержать мощные взрывы.";
 	name = "hyper-reinforced wall"
 	},
 /area/science/test_area)
@@ -34587,7 +34587,7 @@
 	dir = 1
 	},
 /obj/machinery/disposal/bin{
-	desc = "A pneumatic waste disposal unit. This one leads to the frozen exterior of the moon.";
+	desc = "Пневматическая установка для утилизации отходов. Этот ведет к замерзшей поверхности Луны.";
 	name = "deathsposal unit"
 	},
 /obj/structure/sign/warning/deathsposal{
@@ -34729,7 +34729,7 @@
 /obj/machinery/computer/security/telescreen{
 	name = "Cargo Camera Monitor";
 	network = list("cargo");
-	desc = "A telescreen that connects to the cargo camera network.";
+	desc = "Телекран, подключаемый к сети грузовых камер.";
 	pixel_y = 32
 	},
 /turf/open/floor/carpet,
@@ -34938,7 +34938,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /turf/open/floor/wood/wood_large,
@@ -35366,7 +35366,7 @@
 /mob/living/simple_animal/pet/dog/cheems{
 	name = "Markus";
 	real_name = "Markus";
-	desc = "The supply department's overfed yet still beloved dog."
+	desc = "Перекормленная, но все еще любимая собака отдела снабжения."
 	},
 /turf/open/floor/plasteel,
 /area/cargo/storage)
@@ -36348,7 +36348,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /turf/open/floor/plasteel/white/smooth/large,
@@ -36527,7 +36527,7 @@
 	icon_state = "wasteland";
 	base_icon_state = "wasteland";
 	name = "cracked earth";
-	desc = "Looks a bit dry."
+	desc = "Выглядит немного суховато."
 	},
 /area/maintenance/aft)
 "jBd" = (
@@ -36538,7 +36538,7 @@
 "jBi" = (
 /obj/item/gun/energy/kinetic_accelerator{
 	color = "#FFFF00";
-	desc = "A self recharging, ranged mining tool that does increased damage in low pressure. This one seems corroded and unreliable.";
+	desc = "Самоперезаряжающийся горнодобывающий инструмент дальнего боя, наносящий повышенный урон при низком давлении. Этот кажется ржавым и ненадежным.";
 	name = "corroded proto-kinetic accelerator";
 	overheat_time = 32
 	},
@@ -36787,7 +36787,7 @@
 /obj/structure/sign/picture_frame{
 	pixel_y = 32;
 	name = "distinguished crew display";
-	desc = "A photo frame to commemorate crewmembers that distinguished themselves in the line of duty. WARNING: unauthorized tampering will be severely punished.";
+	desc = "Фоторамка в память о членах экипажа, отличившихся при исполнении служебных обязанностей. ВНИМАНИЕ: несанкционированное вмешательство будет строго наказываться.";
 	can_decon = 0;
 	persistence_id = "frame_showroom1"
 	},
@@ -36950,7 +36950,7 @@
 /area/cargo/miningdock)
 "jHi" = (
 /obj/structure/showcase/machinery/cloning_pod{
-	desc = "An old prototype cloning pod, permanently decommissioned following the incident.";
+	desc = "Старый прототип капсулы для клонирования, окончательно выведенный из эксплуатации после инцидента.";
 	name = "decommissioned cloner"
 	},
 /turf/open/floor/plating,
@@ -39263,7 +39263,7 @@
 	pixel_x = 32;
 	icon_state = "direction_arrival";
 	name = "arrivals sign";
-	desc = "A direction sign, pointing out which way the arrivals shuttle dock is."
+	desc = "Указатель направления, указывающий, в каком направлении находится причал для шаттла прибытия."
 	},
 /obj/effect/turf_decal/siding/wideplating_new{
 	dir = 8
@@ -39496,7 +39496,7 @@
 	},
 /obj/machinery/computer/security/telescreen{
 	name = "tcomms camera monitor";
-	desc = "A telescreen that connects to the tcomms camera network.";
+	desc = "Телеэкран, подключаемый к сети камер tcomms.";
 	network = list("tcomms");
 	pixel_y = -32
 	},
@@ -40370,7 +40370,7 @@
 /obj/structure/sign/departments{
 	icon_state = "mait1";
 	name = "Maintenance Tunnel sign";
-	desc = "A sign labelling an area where the departments of the station are linked together.";
+	desc = "Знак, обозначающий зону, где отделения станции связаны между собой.";
 	pixel_x = 32
 	},
 /obj/machinery/door/firedoor,
@@ -41404,7 +41404,7 @@
 /obj/structure/sign/picture_frame{
 	pixel_y = 32;
 	name = "distinguished crew display";
-	desc = "A photo frame to commemorate crewmembers that distinguished themselves in the line of duty. WARNING: unauthorized tampering will be severely punished.";
+	desc = "Фоторамка в память о членах экипажа, отличившихся при исполнении служебных обязанностей. ВНИМАНИЕ: несанкционированное вмешательство будет строго наказываться.";
 	can_decon = 0;
 	persistence_id = "frame_showroom4"
 	},
@@ -43258,7 +43258,7 @@
 	pixel_x = -32;
 	icon_state = "direction_arrival";
 	name = "arrivals sign";
-	desc = "A direction sign, pointing out which way the arrivals shuttle dock is."
+	desc = "Указатель направления, указывающий, в каком направлении находится причал для шаттла прибытия."
 	},
 /obj/effect/turf_decal/tile/dark_blue/half/contrasted{
 	dir = 8
@@ -43467,7 +43467,7 @@
 /obj/machinery/light/small/directional/east,
 /obj/machinery/computer/security/telescreen{
 	name = "security camera monitor";
-	desc = "A telescreen that connects to the station's camera network.";
+	desc = "Телекран, который подключается к сети камер станции.";
 	network = list("ss13");
 	pixel_y = -32
 	},
@@ -43648,19 +43648,19 @@
 	pixel_x = 6;
 	pixel_y = -6;
 	name = "Nanotrasen 'Biodome' Travel Brochure";
-	desc = "A somewhat tacky brochure for Nanotrasen's new line of 'Biodome'-class stations.";
+	desc = "Несколько безвкусная брошюра о новой линейке станций класса «Биоком» от НаноТрейзен.";
 	default_raw_text = "<center><b>NANOTRASEN 'BIODOME' TRAVEL BROCHURE</b></center><br>Take a scenic tour through the Biodome skybridge, looking down upon the tamed wilderness!<br>Relax by the fountain in the expanded Biodome service department!<br>Now with live, open-air entertainment (entertainment is still largely clown-based)...<br>See the dome in style with our new 'BioTube' transit system...<br>Take a calming river ride across the scenic Biodome Lake! (Minimum speed 70 kph).<br>Research in style in our state-of-the-art 'VapoRnDwave' facilities!<br>Now with safety measures to prevent turbine exhaust from destroying atmosian windows!<br>See such exciting zoo exhibits as axolotls, endangered lagomorphs, or even the rare Gondolas! (Gondola flesh not included)<br>Note: due to construction expenses, transfers to 'Biodome'-class stations currently comes with a 20% pay cut...<br>All the comforts of living on a planet without actually being on a planet!<br>Too warm? Take a trip to the wintery medical bay, kept at a bracing 17 C at all times...<br>All employee breakrooms equipped with cozy fireplaces (fuel supplies minimal to prevent smoke inhalation)...<br>There is nothing behind the walls.<br>The captain can always watch over you with our new, patented 'OverBridge' design! Give them a wave!<br>Climbing across the rooftops is strictly prohibited...<br>Maybe you COULD use a vacation..."
 	},
 /obj/item/paper/pamphlet{
 	name = "Nanotrasen 'Biodome' Travel Brochure";
-	desc = "A somewhat tacky brochure for Nanotrasen's new line of 'Biodome'-class stations.";
+	desc = "Несколько безвкусная брошюра о новой линейке станций класса «Биоком» от НаноТрейзен.";
 	default_raw_text = "<center><b>NANOTRASEN 'BIODOME' TRAVEL BROCHURE</b></center><br>Take a scenic tour through the Biodome skybridge, looking down upon the tamed wilderness!<br>Relax by the fountain in the expanded Biodome service department!<br>Now with live, open-air entertainment (entertainment is still largely clown-based)...<br>See the dome in style with our new 'BioTube' transit system...<br>Take a calming river ride across the scenic Biodome Lake! (Minimum speed 70 kph).<br>Research in style in our state-of-the-art 'VapoRnDwave' facilities!<br>Now with safety measures to prevent turbine exhaust from destroying atmosian windows!<br>See such exciting zoo exhibits as axolotls, endangered lagomorphs, or even the rare Gondolas! (Gondola flesh not included)<br>Note: due to construction expenses, transfers to 'Biodome'-class stations currently comes with a 20% pay cut...<br>All the comforts of living on a planet without actually being on a planet!<br>Too warm? Take a trip to the wintery medical bay, kept at a bracing 17 C at all times...<br>All employee breakrooms equipped with cozy fireplaces (fuel supplies minimal to prevent smoke inhalation)...<br>There is nothing behind the walls.<br>The captain can always watch over you with our new, patented 'OverBridge' design! Give them a wave!<br>Climbing across the rooftops is strictly prohibited...<br>Maybe you COULD use a vacation..."
 	},
 /obj/item/paper/pamphlet{
 	pixel_x = -6;
 	pixel_y = 6;
 	name = "Nanotrasen 'Biodome' Travel Brochure";
-	desc = "A somewhat tacky brochure for Nanotrasen's new line of 'Biodome'-class stations.";
+	desc = "Несколько безвкусная брошюра о новой линейке станций класса «Биоком» от НаноТрейзен.";
 	default_raw_text = "<center><b>NANOTRASEN 'BIODOME' TRAVEL BROCHURE</b></center><br>Take a scenic tour through the Biodome skybridge, looking down upon the tamed wilderness!<br>Relax by the fountain in the expanded Biodome service department!<br>Now with live, open-air entertainment (entertainment is still largely clown-based)...<br>See the dome in style with our new 'BioTube' transit system...<br>Take a calming river ride across the scenic Biodome Lake! (Minimum speed 70 kph).<br>Research in style in our state-of-the-art 'VapoRnDwave' facilities!<br>Now with safety measures to prevent turbine exhaust from destroying atmosian windows!<br>See such exciting zoo exhibits as axolotls, endangered lagomorphs, or even the rare Gondolas! (Gondola flesh not included)<br>Note: due to construction expenses, transfers to 'Biodome'-class stations currently comes with a 20% pay cut...<br>All the comforts of living on a planet without actually being on a planet!<br>Too warm? Take a trip to the wintery medical bay, kept at a bracing 17 C at all times...<br>All employee breakrooms equipped with cozy fireplaces (fuel supplies minimal to prevent smoke inhalation)...<br>There is nothing behind the walls.<br>The captain can always watch over you with our new, patented 'OverBridge' design! Give them a wave!<br>Climbing across the rooftops is strictly prohibited...<br>Maybe you COULD use a vacation..."
 	},
 /turf/open/floor/plasteel/grimy,
@@ -44404,7 +44404,7 @@
 /area/hallway/secondary/entry)
 "lGM" = (
 /obj/structure/showcase/machinery/cloning_pod{
-	desc = "An old decommissioned scanner, permanently scuttled.";
+	desc = "Старый списанный сканер, навсегда затопленный.";
 	icon_state = "scanner";
 	name = "decommissioned cloning scanner"
 	},
@@ -46013,7 +46013,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = -32
 	},
 /obj/machinery/camera{
@@ -46316,7 +46316,7 @@
 /obj/structure/sign/warning{
 	icon_state = "radshelter";
 	name = "RADSTORM SHELTER sign";
-	desc = "A warning sign which reads 'RADSTORM SHELTER'.";
+	desc = "Предупреждающий знак с надписью «RADSTORM SHELTER».";
 	pixel_x = 32
 	},
 /obj/effect/turf_decal/siding/wideplating_new{
@@ -46906,7 +46906,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/machinery/camera{
@@ -47766,7 +47766,7 @@
 /turf/open/floor/plating/beach/sand{
 	icon = 'icons/turf/floors.dmi';
 	name = "dirt";
-	desc = "Upon closer examination, it's still dirt."
+	desc = "При ближайшем рассмотрении это все равно грязь."
 	},
 /area/maintenance/department/science)
 "mCU" = (
@@ -48583,7 +48583,7 @@
 	pixel_y = -25
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the brig exterior doors.";
+	desc = "Дистанционный переключатель управления наружными дверями брига.";
 	id = "outerbrig";
 	name = "Brig Exterior Doors Control";
 	normaldoorcontrol = 1;
@@ -48605,7 +48605,7 @@
 	},
 /obj/machinery/firealarm/directional/west,
 /obj/machinery/button/door{
-	desc = "A remote control switch for the brig interior doors.";
+	desc = "Дистанционный переключатель управления внутренними дверями брига.";
 	id = "innerbrig";
 	name = "Brig Interior Doors Control";
 	normaldoorcontrol = 1;
@@ -50967,7 +50967,7 @@
 /area/service/park/biodome/aft)
 "nwC" = (
 /obj/machinery/chem_master/condimaster{
-	desc = "Looks like a knock-off chem-master. Perhaps useful for separating liquids when mixing drinks precisely. Also dispenses condiments.";
+	desc = "Выглядит как подделка химика. Возможно, пригодится для разделения жидкостей при точном смешивании напитков. Также дозирует приправы.";
 	name = "HoochMaster Deluxe"
 	},
 /turf/open/floor/wood/wood_tiled,
@@ -51385,7 +51385,7 @@
 /obj/structure/sign/departments{
 	icon_state = "rndserver";
 	name = "R&D Server sign";
-	desc = "A sign labelling an area where scientific data is stored.";
+	desc = "Знак, обозначающий место хранения научных данных.";
 	pixel_y = 32
 	},
 /obj/effect/turf_decal/tile/purple/half/contrasted{
@@ -52837,7 +52837,7 @@
 /turf/open/floor/plating/beach/sand{
 	icon = 'icons/turf/floors.dmi';
 	name = "dirt";
-	desc = "Upon closer examination, it's still dirt."
+	desc = "При ближайшем рассмотрении это все равно грязь."
 	},
 /area/maintenance/department/science)
 "nZW" = (
@@ -53284,7 +53284,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /turf/open/floor/carpet,
@@ -53694,13 +53694,13 @@
 "onc" = (
 /obj/structure/bed/dogbed{
 	name = "McGriff's bed";
-	desc = "McGriff's bed, because even crimefighters sometimes need a nap."
+	desc = "Кровать МакГриффа, потому что даже борцам с преступностью иногда нужно вздремнуть."
 	},
 /obj/item/reagent_containers/food/snacks/meat/steak/plain,
 /mob/living/simple_animal/pet/dog/pug{
 	name = "McGriff";
 	real_name = "McGriff";
-	desc = "This dog can tell something smells around here, and that something is CRIME!"
+	desc = "Эта собака может сказать, что здесь что-то пахнет, и это ПРЕСТУПЛЕНИЕ!"
 	},
 /obj/effect/turf_decal/tile/red/fourcorners,
 /obj/structure/cable/yellow{
@@ -55776,7 +55776,7 @@
 	pixel_y = -25
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the brig exterior doors.";
+	desc = "Дистанционный переключатель управления наружными дверями брига.";
 	id = "outerbrig";
 	name = "Brig Exterior Doors Control";
 	normaldoorcontrol = 1;
@@ -55785,7 +55785,7 @@
 	req_access_txt = "2"
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the brig interior doors.";
+	desc = "Дистанционный переключатель управления внутренними дверями брига.";
 	id = "innerbrig";
 	name = "Brig Interior Doors Control";
 	normaldoorcontrol = 1;
@@ -56171,7 +56171,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = 32
 	},
 /obj/effect/turf_decal/tile/blue{
@@ -57210,7 +57210,7 @@
 /obj/structure/sign/basic{
 	icon_state = "aisat";
 	name = "AI Satellite sign";
-	desc = "A sign labelling the AI's heavily-fortified satellite.";
+	desc = "Знак, обозначающий сильно укрепленный спутник ИИ.";
 	pixel_x = -32
 	},
 /obj/structure/disposalpipe/segment,
@@ -57620,7 +57620,7 @@
 	pixel_x = -32;
 	icon_state = "direction_arrival";
 	name = "arrivals sign";
-	desc = "A direction sign, pointing out which way the arrivals shuttle dock is."
+	desc = "Указатель направления, указывающий, в каком направлении находится причал для шаттла прибытия."
 	},
 /obj/structure/sign/directions/science{
 	pixel_y = 4;
@@ -57795,7 +57795,7 @@
 	},
 /obj/structure/noticeboard{
 	name = "detective notice board";
-	desc = "A board for linking evidence to crimes.";
+	desc = "Доска для привязки улик к преступлениям.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/rivets/large,
@@ -60470,7 +60470,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_x = 32
 	},
 /turf/open/floor/wood,
@@ -60768,7 +60768,7 @@
 /obj/structure/sign/picture_frame{
 	pixel_y = -32;
 	name = "distinguished crew display";
-	desc = "A photo frame to commemorate crewmembers that distinguished themselves in the line of duty. WARNING: unauthorized tampering will be severely punished.";
+	desc = "Фоторамка в память о членах экипажа, отличившихся при исполнении служебных обязанностей. ВНИМАНИЕ: несанкционированное вмешательство будет строго наказываться.";
 	can_decon = 0
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -60807,7 +60807,7 @@
 /area/hallway/primary/port)
 "qdj" = (
 /obj/structure/showcase/machinery/oldpod{
-	desc = "An old NT branded sleeper, decommissioned after the lead acetate incident. None of the functional machinery remains inside.";
+	desc = "Старый шпал марки NT, выведенный из эксплуатации после инцидента с ацетатом свинца. Ни одно функциональное оборудование не осталось внутри.";
 	name = "decommissioned sleeper"
 	},
 /turf/open/floor/plating,
@@ -63928,7 +63928,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = -32
 	},
 /turf/open/floor/plasteel,
@@ -64443,7 +64443,7 @@
 /mob/living/simple_animal/chicken/rabbit/normal{
 	name = "Trefoil";
 	real_name = "Trefoil";
-	desc = "This rabbit is always planning elaborate set pieces for their newest act."
+	desc = "Этот кролик всегда планирует тщательно продуманные декорации для своего нового выступления."
 	},
 /turf/open/floor/wood,
 /area/service/abandoned_gambling_den)
@@ -65498,7 +65498,7 @@
 	icon_state = "wasteland";
 	base_icon_state = "wasteland";
 	name = "cracked earth";
-	desc = "Looks a bit dry."
+	desc = "Выглядит немного суховато."
 	},
 /area/maintenance/aft)
 "rpK" = (
@@ -65691,7 +65691,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_x = 32
 	},
 /turf/open/floor/plasteel/white/smooth/large{
@@ -66252,7 +66252,7 @@
 /obj/item/reagent_containers/spray{
 	pixel_x = 6;
 	name = "quantum hair dye";
-	desc = "Changes hair colour RANDOMLY! Don't forget to read the label!";
+	desc = "Меняет цвет волос СЛУЧАЙНО! Не забудьте прочитать этикетку!";
 	amount_per_transfer_from_this = 1;
 	possible_transfer_amounts = list(1,5);
 	volume = 50;
@@ -66639,7 +66639,7 @@
 "rFb" = (
 /obj/item/toy/plush/random,
 /obj/structure/closet/crate/necropolis{
-	desc = "Presumably placed here by top men.";
+	desc = "Предположительно поместили сюда высокопоставленные люди.";
 	name = "\improper Ark of the Covenant"
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -67439,7 +67439,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = -32
 	},
 /obj/machinery/oven/range,
@@ -67471,7 +67471,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = -32
 	},
 /turf/open/floor/plasteel/dark,
@@ -68381,7 +68381,7 @@
 /obj/item/reagent_containers/food/drinks/mug{
 	pixel_x = 10;
 	name = "Nanotrasen mug";
-	desc = "A mug to display your corporate pride."
+	desc = "Кружка, демонстрирующая вашу корпоративную гордость."
 	},
 /obj/item/flashlight/lamp{
 	pixel_y = 11;
@@ -68710,7 +68710,7 @@
 	icon_state = "wasteland";
 	base_icon_state = "wasteland";
 	name = "cracked earth";
-	desc = "Looks a bit dry."
+	desc = "Выглядит немного суховато."
 	},
 /area/maintenance/aft)
 "slf" = (
@@ -69041,7 +69041,7 @@
 "som" = (
 /obj/structure/noticeboard{
 	name = "detective notice board";
-	desc = "A board for linking evidence to crimes.";
+	desc = "Доска для привязки улик к преступлениям.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/rivets/large,
@@ -69185,7 +69185,7 @@
 	pixel_y = 28;
 	icon_state = "direction_arrival";
 	name = "arrivals sign";
-	desc = "A direction sign, pointing out which way the arrivals shuttle dock is."
+	desc = "Указатель направления, указывающий, в каком направлении находится причал для шаттла прибытия."
 	},
 /turf/open/floor/plasteel,
 /area/hallway/primary/fore)
@@ -69340,10 +69340,10 @@
 /area/hallway/secondary/exit/departure_lounge)
 "ssa" = (
 /obj/machinery/telecomms/server/presets/command{
-	desc = "A machine used to store data and network statisstics."
+	desc = "Машина, используемая для хранения данных и сетевой статистики."
 	},
 /obj/item/toy/gun{
-	desc = "An engineer jokingly armed the command server to protect the security server."
+	desc = "Инженер в шутку активировал командный сервер, чтобы защитить сервер безопасности."
 	},
 /turf/open/floor/plasteel/dark/telecomms,
 /area/tcommsat/server)
@@ -70099,7 +70099,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/science/xenobio,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /turf/open/floor/plasteel/freezer,
 /area/science/xenobiology)
@@ -70441,7 +70441,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = -32
 	},
 /turf/open/floor/plasteel/dark/textured,
@@ -71612,7 +71612,7 @@
 /obj/structure/sign/departments{
 	icon_state = "mait2";
 	name = "Maintenance Tunnel sign";
-	desc = "A sign labelling an area where the departments of the station are linked together.";
+	desc = "Знак, обозначающий зону, где отделения станции связаны между собой.";
 	pixel_y = 32
 	},
 /obj/effect/turf_decal/tile/purple/half/contrasted{
@@ -71664,7 +71664,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/dark,
@@ -71744,7 +71744,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = -32
 	},
 /turf/open/floor/eighties/red,
@@ -71850,7 +71850,7 @@
 	pixel_x = 32;
 	icon_state = "direction_arrival";
 	name = "arrivals sign";
-	desc = "A direction sign, pointing out which way the arrivals shuttle dock is."
+	desc = "Указатель направления, указывающий, в каком направлении находится причал для шаттла прибытия."
 	},
 /obj/effect/turf_decal/siding/wideplating_new{
 	dir = 8
@@ -72188,7 +72188,7 @@
 "tco" = (
 /obj/structure/safe,
 /obj/item/book{
-	desc = "An undeniably handy book.";
+	desc = "Бесспорно полезная книга.";
 	icon_state = "bookknock";
 	name = "\improper A Simpleton's Guide to Safe-cracking with Stethoscopes"
 	},
@@ -72410,7 +72410,7 @@
 	pixel_y = -32;
 	icon_state = "psychology";
 	name = "Psychology sign";
-	desc = "A sign labelling an area where the Psychologist works, they can probably help you get your head straight."
+	desc = "Табличка, обозначающая место, где работает психолог. Вероятно, они помогут вам разобраться в голове."
 	},
 /turf/open/floor/plasteel/white,
 /area/medical/medbay/central)
@@ -72944,7 +72944,7 @@
 /obj/structure/sign/departments{
 	icon_state = "mait2";
 	name = "Maintenance Tunnel sign";
-	desc = "A sign labelling an area where the departments of the station are linked together.";
+	desc = "Знак, обозначающий зону, где отделения станции связаны между собой.";
 	pixel_x = 32
 	},
 /obj/effect/turf_decal/tile/brown/half/contrasted{
@@ -72986,7 +72986,7 @@
 /obj/structure/sign/warning{
 	icon_state = "chemdiamond";
 	name = "REACTIVE CHEMICALS sign";
-	desc = "A sign that warns of potentially reactive chemicals nearby, be they explosive, flammable, or acidic.";
+	desc = "Знак, предупреждающий о наличии поблизости потенциально реактивных химических веществ, будь то взрывоопасные, легковоспламеняющиеся или кислотные.";
 	pixel_y = -32
 	},
 /obj/effect/turf_decal/tile/yellow{
@@ -73318,7 +73318,7 @@
 	icon_state = "wasteland";
 	base_icon_state = "wasteland";
 	name = "cracked earth";
-	desc = "Looks a bit dry."
+	desc = "Выглядит немного суховато."
 	},
 /area/maintenance/aft)
 "trU" = (
@@ -73456,7 +73456,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "A sign that warns of dangerous particulates or gasses in the air, instructing you to wear internals."
+	desc = "Знак, предупреждающий об опасных частицах или газах в воздухе и предписывающий носить внутренние средства."
 	},
 /turf/closed/wall,
 /area/cargo/storage)
@@ -74065,7 +74065,7 @@
 /area/science/lab)
 "tDT" = (
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'BOMB RANGE";
+	desc = "Предупреждающий знак с надписью «ПОЛИГОН БОМБ».";
 	name = "BOMB RANGE"
 	},
 /turf/closed/wall,
@@ -74243,7 +74243,7 @@
 	icon_state = "wasteland";
 	base_icon_state = "wasteland";
 	name = "cracked earth";
-	desc = "Looks a bit dry."
+	desc = "Выглядит немного суховато."
 	},
 /area/maintenance/aft)
 "tGa" = (
@@ -74573,7 +74573,7 @@
 	icon_state = "wasteland";
 	base_icon_state = "wasteland";
 	name = "cracked earth";
-	desc = "Looks a bit dry."
+	desc = "Выглядит немного суховато."
 	},
 /area/maintenance/aft)
 "tKW" = (
@@ -75678,7 +75678,7 @@
 /area/service/kitchen/coldroom)
 "tVI" = (
 /obj/structure/table/optable{
-	desc = "A cold, hard place for your final rest.";
+	desc = "Холодное и жесткое место для вашего последнего отдыха.";
 	name = "Morgue Slab"
 	},
 /obj/effect/spawner/lootdrop{
@@ -76064,7 +76064,7 @@
 	},
 /obj/machinery/computer/security/telescreen{
 	name = "research telescreen";
-	desc = "A telescreen with access to the research division's camera network.";
+	desc = "Телекран с доступом к сети камер исследовательского отдела.";
 	network = list("rd");
 	pixel_y = -32
 	},
@@ -76114,7 +76114,7 @@
 	pixel_x = -6;
 	pixel_y = 4;
 	name = "barber's aid";
-	desc = "Causes rapid hair and facial hair growth!";
+	desc = "Вызывает быстрый рост волос и волос на лице!";
 	amount_per_transfer_from_this = 1;
 	possible_transfer_amounts = list(1,5);
 	volume = 50;
@@ -76487,7 +76487,7 @@
 	pixel_x = 32;
 	icon_state = "direction_arrival";
 	name = "arrivals sign";
-	desc = "A direction sign, pointing out which way the arrivals shuttle dock is."
+	desc = "Указатель направления, указывающий, в каком направлении находится причал для шаттла прибытия."
 	},
 /turf/open/floor/plasteel{
 	icon_state = "stone_floor";
@@ -77296,7 +77296,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "A sign that warns of dangerous particulates or gasses in the air, instructing you to wear internals.";
+	desc = "Знак, предупреждающий об опасных частицах или газах в воздухе и предписывающий носить внутренние средства.";
 	pixel_y = -32
 	},
 /turf/open/floor/plating,
@@ -77474,7 +77474,7 @@
 /obj/structure/sign/directions/supply{
 	icon_state = "direction_lavaland";
 	name = "lava sign";
-	desc = "A direction sign, pointing out which way the hot stuff is.";
+	desc = "Указатель направления, указывающий, в каком направлении находится горячее.";
 	dir = 1;
 	pixel_y = 32
 	},
@@ -77701,7 +77701,7 @@
 /area/hallway/secondary/construction/engineering)
 "uyE" = (
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения продуктов в сырье и жидкости.";
 	pixel_y = 5
 	},
 /obj/item/stack/sheet/mineral/plasma/thirty,
@@ -77911,7 +77911,7 @@
 /obj/item/paper/pamphlet{
 	pixel_x = -6;
 	name = "Nanotrasen 'Biodome' Travel Brochure";
-	desc = "A somewhat tacky brochure for Nanotrasen's new line of 'Biodome'-class stations.";
+	desc = "Несколько безвкусная брошюра о новой линейке станций класса «Биоком» от НаноТрейзен.";
 	default_raw_text = "<center><b>NANOTRASEN 'BIODOME' TRAVEL BROCHURE</b></center><br>Take a scenic tour through the Biodome skybridge, looking down upon the tamed wilderness!<br>Relax by the fountain in the expanded Biodome service department!<br>Now with live, open-air entertainment (entertainment is still largely clown-based)...<br>See the dome in style with our new 'BioTube' transit system...<br>Take a calming river ride across the scenic Biodome Lake! (Minimum speed 70 kph).<br>Research in style in our state-of-the-art 'VapoRnDwave' facilities!<br>Now with safety measures to prevent turbine exhaust from destroying atmosian windows!<br>See such exciting zoo exhibits as axolotls, endangered lagomorphs, or even the rare Gondolas! (Gondola flesh not included)<br>Note: due to construction expenses, transfers to 'Biodome'-class stations currently comes with a 20% pay cut...<br>All the comforts of living on a planet without actually being on a planet!<br>Too warm? Take a trip to the wintery medical bay, kept at a bracing 17 C at all times...<br>All employee breakrooms equipped with cozy fireplaces (fuel supplies minimal to prevent smoke inhalation)...<br>There is nothing behind the walls.<br>The captain can always watch over you with our new, patented 'OverBridge' design! Give them a wave!<br>Climbing across the rooftops is strictly prohibited...<br>Maybe you COULD use a vacation..."
 	},
 /turf/open/floor/plasteel/grimy,
@@ -78327,7 +78327,7 @@
 /area/maintenance/department/bridge)
 "uHM" = (
 /obj/machinery/chem_master/condimaster{
-	desc = "Used to separate out liquids - useful for purifying botanical extracts. Also dispenses condiments.";
+	desc = "Используется для отделения жидкостей – полезен для очистки растительных экстрактов. Также дозирует приправы.";
 	name = "SapMaster XP"
 	},
 /turf/open/floor/plasteel/terracotta/small,
@@ -80591,7 +80591,7 @@
 /turf/open/floor/plating/beach/sand{
 	icon = 'icons/turf/floors.dmi';
 	name = "dirt";
-	desc = "Upon closer examination, it's still dirt."
+	desc = "При ближайшем рассмотрении это все равно грязь."
 	},
 /area/maintenance/department/science)
 "vnA" = (
@@ -81713,7 +81713,7 @@
 /obj/machinery/light/small/directional/north,
 /obj/structure/noticeboard{
 	name = "detective notice board";
-	desc = "A board for linking evidence to crimes.";
+	desc = "Доска для привязки улик к преступлениям.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/rivets/large,
@@ -81910,7 +81910,7 @@
 /obj/structure/sign/picture_frame{
 	pixel_y = 32;
 	name = "distinguished crew display";
-	desc = "A photo frame to commemorate crewmembers that distinguished themselves in the line of duty. WARNING: unauthorized tampering will be severely punished.";
+	desc = "Фоторамка в память о членах экипажа, отличившихся при исполнении служебных обязанностей. ВНИМАНИЕ: несанкционированное вмешательство будет строго наказываться.";
 	can_decon = 0;
 	persistence_id = "frame_showroom2"
 	},
@@ -82097,7 +82097,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/machinery/camera{
@@ -82412,7 +82412,7 @@
 	pixel_y = -32;
 	icon_state = "court";
 	name = "Courtroom sign";
-	desc = "A sign labelling the courtroom, where the ever sacred Space Law is upheld."
+	desc = "Табличка, обозначающая зал суда, где соблюдается священный Космический Закон."
 	},
 /obj/machinery/camera{
 	c_tag = "Biodome - Law Office Entrance";
@@ -82628,7 +82628,7 @@
 	pixel_x = 32;
 	icon_state = "direction_vault";
 	name = "vault sign";
-	desc = "A direction sign, pointing out which way the station's Vault is."
+	desc = "Указатель направления, указывающий, в какой стороне находится хранилище станции."
 	},
 /turf/open/floor/plasteel,
 /area/hallway/primary/starboard)
@@ -83017,7 +83017,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = 32
 	},
 /obj/effect/turf_decal/tile/brown/anticorner/contrasted{
@@ -83236,7 +83236,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /obj/machinery/door/airlock/freezer{
 	name = "Kitchen Coldroom"
@@ -86892,7 +86892,7 @@
 /obj/structure/sign/basic{
 	icon_state = "telecomms";
 	name = "Telecommunications sign";
-	desc = "A sign labelling an area where the station's radio and NTnet servers are stored.";
+	desc = "Знак, обозначающий место, где хранятся радиостанции и серверы NTnet.";
 	pixel_x = 32
 	},
 /turf/open/floor/plasteel/terracotta,
@@ -87448,7 +87448,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = 32
 	},
 /obj/machinery/computer/cargo/request,
@@ -88043,7 +88043,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "A sign that warns of dangerous particulates or gasses in the air, instructing you to wear internals.";
+	desc = "Знак, предупреждающий об опасных частицах или газах в воздухе и предписывающий носить внутренние средства.";
 	pixel_y = -32
 	},
 /obj/machinery/atmospherics/pipe/simple/orange/visible{
@@ -88116,7 +88116,7 @@
 /turf/open/floor/plating/beach/sand{
 	icon = 'icons/turf/floors.dmi';
 	name = "dirt";
-	desc = "Upon closer examination, it's still dirt."
+	desc = "При ближайшем рассмотрении это все равно грязь."
 	},
 /area/maintenance/department/science)
 "xkf" = (
@@ -89181,7 +89181,7 @@
 /mob/living/simple_animal/hostile/carp/pet_carp{
 	name = "Fang-Fang";
 	real_name = "Fang-Fang";
-	desc = "This carp has been created as a decoration in the biodome. You feel you should come and see him.";
+	desc = "Этот карп создан как украшение биодома. Вы чувствуете, что вам следует прийти и увидеться с ним.";
 	gender = "male"
 	},
 /turf/open/floor/plating/beach/sand,
@@ -91138,7 +91138,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /turf/open/floor/plasteel/freezer/coldroom,
 /area/service/kitchen/coldroom)
@@ -91613,7 +91613,7 @@
 	icon_state = "wasteland";
 	base_icon_state = "wasteland";
 	name = "cracked earth";
-	desc = "Looks a bit dry."
+	desc = "Выглядит немного суховато."
 	},
 /area/maintenance/aft)
 "ygE" = (

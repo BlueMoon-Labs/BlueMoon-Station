@@ -10,7 +10,7 @@ Borg Hypospray
 */
 /obj/item/reagent_containers/borghypo
 	name = "cyborg hypospray"
-	desc = "An advanced chemical synthesizer and injection system, designed for heavy-duty medical equipment."
+	desc = "Усовершенствованный химический синтезатор и система впрыска, предназначенная для тяжелого медицинского оборудования."
 	icon = 'icons/obj/syringe.dmi'
 	item_state = "hypo"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
@@ -162,19 +162,19 @@ Borg Hypospray
 
 /obj/item/reagent_containers/borghypo/clown
 	name = "laughter injector"
-	desc = "Keeps the crew happy and productive!"
+	desc = "Делает команду счастливой и продуктивной!"
 	reagent_ids = list(/datum/reagent/consumable/laughter)
 	accepts_reagent_upgrades = FALSE
 
 /obj/item/reagent_containers/borghypo/clown/hacked
 	name = "laughter injector"
-	desc = "Keeps the crew so happy they don't work!"
+	desc = "Делает команду такой счастливой, что они не работают!"
 	reagent_ids = list(/datum/reagent/consumable/superlaughter)
 	accepts_reagent_upgrades = FALSE
 
 /obj/item/reagent_containers/borghypo/syndicate
 	name = "syndicate cyborg hypospray"
-	desc = "An experimental piece of Syndicate technology used to produce powerful restorative nanites used to very quickly restore injuries of all types. Also metabolizes potassium iodide, for radiation poisoning, and morphine, for offense."
+	desc = "Экспериментальная часть технологии Синдиката, используемая для производства мощных восстанавливающих нанитов, используемых для очень быстрого восстановления травм всех типов. Также метаболизирует йодид калия при радиационном отравлении и морфин при отравлении."
 	icon_state = "borghypo_s"
 	charge_cost = 20
 	recharge_time = 2
@@ -187,7 +187,7 @@ Borg Shaker
 */
 /obj/item/reagent_containers/borghypo/borgshaker
 	name = "cyborg shaker"
-	desc = "An advanced drink synthesizer and mixer."
+	desc = "Усовершенствованный синтезатор и микшер напитков."
 	icon = 'icons/obj/drinks.dmi'
 	icon_state = "shaker"
 	possible_transfer_amounts = list(5,10,20)
@@ -240,7 +240,7 @@ Borg Shaker
 
 /obj/item/reagent_containers/borghypo/borgshaker/hacked
 	name = "cyborg shaker"
-	desc = "Will mix drinks that knock them dead."
+	desc = "Будут смешивать напитки, которые сбивают их с толку."
 	icon = 'icons/obj/drinks.dmi'
 	icon_state = "threemileislandglass"
 	possible_transfer_amounts = list(5,10,20)
@@ -256,7 +256,7 @@ Borg Shaker
 	accepts_reagent_upgrades = FALSE
 
 /obj/item/reagent_containers/borghypo/peace/hacked
-	desc = "Everything's peaceful in death!"
+	desc = "В смерти все мирно!"
 	icon_state = "borghypo_s"
 	reagent_ids = list(/datum/reagent/peaceborg_confuse, /datum/reagent/peaceborg_tire, /datum/reagent/pax/peaceborg,
 					/datum/reagent/toxin/staminatoxin,/datum/reagent/toxin/sulfonal,/datum/reagent/toxin/sodium_thiopental,
@@ -265,6 +265,6 @@ Borg Shaker
 
 /obj/item/reagent_containers/borghypo/epi
 	name = "Stabilizer injector"
-	desc = "An advanced chemical synthesizer and injection system, designed to stabilize patients."
+	desc = "Усовершенствованный химический синтезатор и система инъекций, предназначенная для стабилизации пациентов."
 	reagent_ids = list(/datum/reagent/medicine/epinephrine, /datum/reagent/medicine/insulin, /datum/reagent/medicine/potass_iodide)
 	accepts_reagent_upgrades = FALSE

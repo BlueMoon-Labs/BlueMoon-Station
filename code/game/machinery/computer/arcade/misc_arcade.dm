@@ -4,7 +4,7 @@
 
 /obj/machinery/computer/arcade/amputation
 	name = "Mediborg's Amputation Adventure"
-	desc = "A picture of a blood-soaked medical cyborg flashes on the screen. The mediborg has a speech bubble that says, \"Put your hand in the machine if you aren't a <b>coward!</b>\""
+	desc = "На экране мелькает изображение окровавленного медицинского киборга. У медиборга есть речевой пузырь с надписью: \"Сунь руку в машину, если ты не <b> трус!</b>\""
 	icon_state = "arcade"
 	circuit = /obj/item/circuitboard/computer/arcade/amputation
 
@@ -32,5 +32,5 @@
 
 /obj/machinery/computer/arcade/amputation/festive //dispenses wrapped gifts instead of arcade prizes, also known as the ancap christmas tree
 	name = "Mediborg's Festive Amputation Adventure"
-	desc = "A picture of a blood-soaked medical cyborg wearing a Santa hat flashes on the screen. The mediborg has a speech bubble that says, \"Put your hand in the machine if you aren't a <b>coward!</b>\""
+	desc = "На экране мелькает изображение окровавленного медицинского киборга в шапке Санты. У медиборга есть речевой пузырь с надписью: \"Сунь руку в машину, если ты не <b> трус!</b>\""
 	prize_override = list(/obj/item/a_gift/anything = 1)

@@ -1,7 +1,7 @@
 //From Hyper
 /obj/item/clothing/gloves/latexsleeves
 	name = "latex sleeves"
-	desc = "A pair of shiny latex sleeves that covers ones arms."
+	desc = "Пара блестящих латексных рукавов, закрывающих руки."
 	icon_state = "latex"
 	item_state = "latex"
 	icon = 'modular_splurt/icons/obj/clothing/gloves.dmi'
@@ -14,13 +14,13 @@
 
 /obj/item/clothing/gloves/latexsleeves/security
 	name = "security sleeves"
-	desc = "A pair of latex sleeves, with a band of red above the elbows denoting that the wearer is part of the security team."
+	desc = "Пара латексных рукавов с красной полосой над локтями, обозначающей, что владелец является сотрудником службы безопасности."
 	icon_state = "latexsec"
 	item_state = "latexsec"
 
 /obj/item/clothing/head/dominatrixcap
 	name = "dominatrix cap"
-	desc = "A sign of authority, over the body."
+	desc = "Знак власти над телом."
 	icon_state = "dominatrix"
 	item_state = "dominatrix"
 	icon = 'modular_splurt/icons/obj/clothing/head.dmi'
@@ -29,7 +29,7 @@
 
 /obj/item/clothing/shoes/highheels
 	name = "high heels"
-	desc = "They make the wearer appear taller, and more noisey!"
+	desc = "Они заставляют владельца казаться выше и шумнее!"
 	icon_state = "highheels"
 	item_state = "highheels"
 	icon = 'modular_splurt/icons/obj/clothing/shoes.dmi'
@@ -43,7 +43,7 @@
 
 /obj/item/clothing/neck/stole
 	name = "white boa"
-	desc = "Fluffy neck wear to keep you warm, and attract others."
+	desc = "Пушистая одежда на шее согреет вас и привлечет внимание окружающих."
 	icon = 'modular_splurt/icons/obj/clothing/neck.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/neck.dmi'
 	w_class = WEIGHT_CLASS_SMALL
@@ -52,7 +52,7 @@
 
 /obj/item/clothing/neck/stole/black
 	name = "black boa"
-	desc = "Fluffy neck wear to keep you warm, and attract others."
+	desc = "Пушистая одежда на шее согреет вас и привлечет внимание окружающих."
 	icon = 'modular_splurt/icons/obj/clothing/neck.dmi'
 	w_class = WEIGHT_CLASS_SMALL
 	icon_state = "stole"
@@ -61,7 +61,7 @@
 
 /obj/item/clothing/suit/fluffyhalfcrop
 	name = "fluffy half-crop jacket"
-	desc = "A fluffy synthetic fur half-cropped jacket, less about warmth, more about style!"
+	desc = "Пушистая полуукороченная куртка из синтетического меха – не столько о тепле, сколько о стиле!"
 	icon_state = "fluffy"
 	item_state = "fluffy"
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
@@ -72,7 +72,7 @@
 
 /obj/item/clothing/under/centcomdress
 	name = "CentCom Dress Uniform"
-	desc = "A stylish yet revealing dress uniform worn in extravagant black and gold, worthy of those who sit around and watch cameras all day in an office."
+	desc = "Стильная, но откровенная парадная форма экстравагантного черного и золотого цветов, достойная тех, кто весь день сидит и смотрит в камеры в офисе."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	icon_state = "ccdress"
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
@@ -91,12 +91,12 @@
 
 /obj/item/clothing/under/centcomdress/vk
 	name = "Virginkiller CentCom Dress Uniform"
-	desc = "This black and gold beauty does not help paperwork get done, it seems."
+	desc = "Эта черно-золотая красавица, похоже, не помогает в оформлении документов."
 	icon_state = "ccdressvk"
 
 /obj/item/clothing/under/raccveralls
 	name = "Form Fitting Overalls"
-	desc = "A tight form fitting pair of overalls."
+	desc = "Облегающий комбинезон по фигуре."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	icon_state = "raccveralls"
@@ -106,14 +106,14 @@
 
 /obj/item/clothing/under/raccveralls/flush_shirt
 	name = "Flushed Shirt"
-	desc = "Flushed Shirt."
+	desc = "Покрасневшая рубашка."
 	icon_state = "flushshirt"
 	item_state = "y_suit"
 	body_parts_covered = CHEST|ARMS
 
 /obj/item/clothing/under/officesexy
 	name = "Revealing office uniform"
-	desc = "A sexy office uniform, that has a low cropped front to show off some chest, or bra. And a tall dress that covers the stomach, complete with a set of buttons."
+	desc = "Сексуальная офисная униформа с низкой укороченной передней частью, позволяющей продемонстрировать грудь или бюстгальтер. И высокое платье, прикрывающее живот, в комплекте с набором пуговиц."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	icon_state = "office_revealing"
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
@@ -136,7 +136,7 @@
 
 /obj/item/clothing/under/vaultsuit
 	name = "vault suit"
-	desc = "A tight form fitting Vault-Tec standard issue Vault Jumpsuit! Snazzy!"
+	desc = "Плотно облегающий стандартный комбинезон Vault-Tec! Шикарно!"
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	icon_state = "vaultsuit"
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
@@ -168,7 +168,7 @@
 
 /obj/item/clothing/suit/toggle/tunnelfox
 	name = "tunnel fox jacket"
-	desc = "Tunnel Foxes Rule!"
+	desc = "Правило туннельных лисиц!"
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	icon_state = "tunnelfox"
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi'

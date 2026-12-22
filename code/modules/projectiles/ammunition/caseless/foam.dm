@@ -1,6 +1,6 @@
 /obj/item/ammo_casing/caseless/foam_dart
 	name = "foam dart"
-	desc = "It's nerf or nothing! Ages 8 and up."
+	desc = "Либо нерф, либо ничего! Возраст от 8 лет и старше."
 	projectile_type = /obj/item/projectile/bullet/reusable/foam_dart
 	caliber = "foam_force"
 	icon = 'icons/obj/guns/toy.dmi'
@@ -12,12 +12,12 @@
 /obj/item/ammo_casing/caseless/foam_dart/update_icon_state()
 	if (modified)
 		icon_state = "foamdart_empty"
-		desc = "It's nerf or nothing! ... Although, this one doesn't look too safe."
+		desc = "Либо нерф, либо ничего! ... Хотя этот выглядит не слишком безопасным."
 		if(BB)
 			BB.icon_state = "foamdart_empty"
 	else
 		icon_state = initial(icon_state)
-		desc = "It's nerf or nothing! Ages 8 and up."
+		desc = "Либо нерф, либо ничего! Возраст от 8 лет и старше."
 		if(BB)
 			BB.icon_state = initial(BB.icon_state)
 
@@ -58,19 +58,19 @@
 
 /obj/item/ammo_casing/caseless/foam_dart/riot
 	name = "riot foam dart"
-	desc = "Whose smart idea was it to use toys as crowd control? Ages 18 and up."
+	desc = "Чья умная идея заключалась в использовании игрушек для сдерживания толпы? Возраст от 18 лет и старше."
 	projectile_type = /obj/item/projectile/bullet/reusable/foam_dart/riot
 	icon_state = "foamdart_riot"
 	custom_materials = list(/datum/material/iron = 1125)
 
 /obj/item/ammo_casing/caseless/foam_dart/mag
 	name = "magfoam dart"
-	desc = "A foam dart with fun light-up projectiles powered by magnets!"
+	desc = "Пенопластовый дротик с забавными светящимися снарядами, приводимыми в действие магнитами!"
 	projectile_type = /obj/item/projectile/bullet/reusable/foam_dart/mag
 
 /obj/item/ammo_casing/caseless/foam_dart/sniper
 	name = "foam sniper dart"
-	desc = "For the big nerf! Ages 8 and up."
+	desc = "Для большого нерфа! Возраст от 8 лет и старше."
 	icon_state = "foamdartsniper"
 	custom_materials = list(/datum/material/iron = 1125)
 	caliber = "foam_force_sniper"
@@ -80,7 +80,7 @@
 	..()
 	if(modified)
 		icon_state = "foamdartsniper_empty"
-		desc = "Its nerf or nothing! ... Although, this one doesn't look too safe."
+		desc = "Это нерф или ничего! ... Хотя этот выглядит не слишком безопасным."
 		if(BB)
 			BB.icon_state = "foamdartsniper_empty"
 	else
@@ -90,7 +90,7 @@
 
 /obj/item/ammo_casing/caseless/foam_dart/sniper/riot
 	name = "riot foam sniper dart"
-	desc = "For the bigger brother of the crowd control toy. Ages 18 and up."
+	desc = "Для старшего брата игрушки по контролю толпы. Возраст от 18 лет и старше."
 	icon_state = "foamdartsniper_riot"
 	custom_materials = list(/datum/material/iron = 1800)
 	caliber = "foam_force_sniper"

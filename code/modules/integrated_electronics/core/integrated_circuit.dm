@@ -1,6 +1,6 @@
 /obj/item/integrated_circuit
 	name = "integrated circuit"
-	desc = "It's a tiny chip!  This one doesn't seem to do much, however."
+	desc = "Это крошечный чип!  Однако этот, похоже, мало что делает."
 	icon = 'icons/obj/assemblies/electronic_components.dmi'
 	icon_state = "template"
 	w_class = WEIGHT_CLASS_TINY
@@ -154,7 +154,7 @@ a creative player the means to solve many problems.  Circuits are held inside an
 /obj/item/integrated_circuit/verb/rename_component()
 	set name = "Rename Circuit"
 	set category = "Object"
-	set desc = "Rename your circuit, useful to stay organized."
+	set desc = "Переименуйте свою схему, это поможет вам оставаться организованным."
 
 	var/mob/M = usr
 	if(!check_interactivity(M))

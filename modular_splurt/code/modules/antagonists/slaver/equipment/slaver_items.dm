@@ -190,7 +190,7 @@
 // A chameleon kit that anybody can use, with a generic name.
 /obj/item/storage/box/syndie_kit/chameleon/ghostcafe/generic
 	name = "chameleon kit"
-	desc = "Now you don't have to steal your mom's clothes anymore."
+	desc = "Теперь тебе больше не придется воровать мамину одежду."
 
 /obj/item/storage/backpack/duffelbag/syndie/garand_rubber
 	name = "Mars Service Rifle kit (rubber)"
@@ -308,7 +308,7 @@
 
 /obj/item/storage/belt/cummerbund/slaver
 	name = "ammo cummerbund"
-	desc = "A pleated sash that holds kinky ammo."
+	desc = "Плиссированный пояс, на котором можно хранить необычные боеприпасы."
 
 /obj/item/storage/belt/cummerbund/slaver/PopulateContents()
 	new /obj/item/ammo_box/magazine/sniper_rounds/soporific/lewd(src)

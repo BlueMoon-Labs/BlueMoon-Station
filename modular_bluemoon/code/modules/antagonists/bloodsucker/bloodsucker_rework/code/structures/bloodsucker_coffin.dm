@@ -40,7 +40,7 @@
 
 /obj/structure/closet/crate/coffin/blackcoffin
 	name = "black coffin"
-	desc = "For those departed who are not so dear."
+	desc = "Для ушедших, кто не так дорог."
 	icon_state = "coffin"
 	icon = 'modular_bluemoon/code/modules/antagonists/bloodsucker/bloodsucker_rework/icons/vamp_obj.dmi'
 	open_sound = 'sound/bloodsucker/coffin_open.ogg'
@@ -62,7 +62,7 @@
 
 /obj/structure/closet/crate/coffin/securecoffin
 	name = "secure coffin"
-	desc = "For those too scared of having their place of rest disturbed."
+	desc = "Для тех, кто слишком боится, что их место отдыха будет нарушено."
 	icon_state = "securecoffin"
 	icon = 'modular_bluemoon/code/modules/antagonists/bloodsucker/bloodsucker_rework/icons/vamp_obj.dmi'
 	open_sound = 'sound/bloodsucker/coffin_open.ogg'
@@ -84,7 +84,7 @@
 
 /obj/structure/closet/crate/coffin/meatcoffin
 	name = "meat coffin"
-	desc = "When you're ready to meat your maker, the steaks can never be too high."
+	desc = "Когда вы будете готовы нарезать мясо своему создателю, стейки никогда не будут слишком высокими."
 	icon_state = "meatcoffin"
 	icon = 'modular_bluemoon/code/modules/antagonists/bloodsucker/bloodsucker_rework/icons/vamp_obj.dmi'
 	resistance_flags = FIRE_PROOF
@@ -106,7 +106,7 @@
 
 /obj/structure/closet/crate/coffin/metalcoffin
 	name = "metal coffin"
-	desc = "A big metal sardine can inside of another big metal sardine can, in space."
+	desc = "Большая металлическая банка из-под сардин внутри другой большой металлической банки из-под сардин в космосе."
 	icon_state = "metalcoffin"
 	icon = 'modular_bluemoon/code/modules/antagonists/bloodsucker/bloodsucker_rework/icons/vamp_obj.dmi'
 	resistance_flags = FIRE_PROOF | LAVA_PROOF

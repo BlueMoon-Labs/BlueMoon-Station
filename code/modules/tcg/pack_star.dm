@@ -3,7 +3,7 @@
 
 /datum/tcg_card/pack_star/golem
 	name = "Adamantine Golem"
-	desc = "An adamantine golem, immune to magic and being able to coordinate other golems, has a great power in combat."
+	desc = "Адамантиновый голем, невосприимчивый к магии и способный координировать действия других големов, обладает огромной силой в бою."
 	rules = "Holy. Taunt."
 	icon_state = "golem"
 
@@ -20,7 +20,7 @@
 
 /datum/tcg_card/pack_star/xenomaid
 	name = "Lusty Xenomorph Maid"
-	desc = "Just a lusty xenomorph maid, nothing to see here."
+	desc = "Просто похотливая служанка-ксеноморф, здесь не на что смотреть."
 	rules = "Blocker. Each turn, gain -1/-1."
 	icon_state = "xenomaid"
 
@@ -37,7 +37,7 @@
 
 /datum/tcg_card/pack_star/morph
 	name = "Morph"
-	desc = "A revolting, pulsating pile of flesh that can mimic everything it sees."
+	desc = "Отвратительная, пульсирующая куча плоти, которая может имитировать все, что видит."
 	rules = "On summon: Copy stats of an opponent's card."
 	icon_state = "morph"
 
@@ -54,7 +54,7 @@
 
 /datum/tcg_card/pack_star/demonic_miner
 	name = "Demonic Miner"
-	desc = "An soul of extremely geared miner, driven crazy or possessed by the demonic forces here, either way a terrifying enemy."
+	desc = "Душа чрезвычайно подготовленного шахтера, сошедшего с ума или одержимого здешними демоническими силами, в любом случае ужасный враг."
 	rules = "Each turn: Deal 1 damage to all the creatures on the field."
 	icon_state = "demonic_miner"
 
@@ -71,7 +71,7 @@
 
 /datum/tcg_card/pack_star/wendigo
 	name = "Wendigo"
-	desc = "A mythological man-eating legendary creature, you probably aren't going to survive this."
+	desc = "Мифологическое легендарное существо-людоед, вы, вероятно, этого не переживете."
 	rules = ""
 	icon_state = "wendigo"
 
@@ -88,7 +88,7 @@
 
 /datum/tcg_card/pack_star/honk
 	name = "H.O.N.K. Mech"
-	desc = "Produced by \"Tyranny of Honk, INC\", this exosuit is designed as heavy clown-support. Used to spread the fun and joy of life. HONK!"
+	desc = "Этот экзокостюм, созданный \"Tyranny of Honk, INC\", спроектирован как тяжелая клоунская опора. Используется для распространения веселья и радости жизни. ГУДОК!"
 	rules = "Taunt."
 	icon_state = "honk"
 
@@ -105,7 +105,7 @@
 
 /datum/tcg_card/pack_star/ratvar
 	name = "Clockwork Slab"
-	desc = "A link between clockwork servants and the Celestial Derelict. It contains information, recites scripture, and is Servant's most vital tool."
+	desc = "Связь между механическими слугами и Небесным Реликтом. Он содержит информацию, декламирует Священные Писания и является самым важным инструментом Слуги."
 	rules = "Equipped unit gains Clockwork and can't attack units with Holy."
 	icon_state = "ratvar"
 
@@ -122,7 +122,7 @@
 
 /datum/tcg_card/pack_star/hierophant
 	name = "Hierophant Club"
-	desc = "The strange technology of this large club allows various nigh-magical feats. It used to beat you, but now you can set the beat."
+	desc = "Странная технология этой большой дубинки позволяет совершать почти магические подвиги. Раньше он тебя бил, но теперь ты можешь задавать ритм."
 	rules = "Give equipped unit First Strike."
 	icon_state = "hierophant"
 
@@ -139,7 +139,7 @@
 
 /datum/tcg_card/pack_star/abductor
 	name = "Alien Gland"
-	desc = "A nausea-inducing hunk of twisting flesh and metal. These things are often found after people were abducted by grey-skinned aliens."
+	desc = "Вызывающий тошноту кусок извивающейся плоти и металла. Эти вещи часто находят после того, как людей похитили серокожие инопланетяне."
 	rules = "Each turn: Flip a coin. If heads, unit gain +1/+1. If tails, unit gains -2/-1."
 	icon_state = "abductor"
 
@@ -156,7 +156,7 @@
 
 /datum/tcg_card/pack_star/space_carp
 	name = "Space Carp"
-	desc = "A failed weaponery experiment, looking like a ferocious, fang-bearing creature that resembles a fish."
+	desc = "Неудачный эксперимент с оружием, похожий на свирепое существо с клыками, напоминающее рыбу."
 	rules = ""
 	icon_state = "space_carp"
 
@@ -173,7 +173,7 @@
 
 /datum/tcg_card/pack_star/spess_pirate
 	name = "Space Pirate"
-	desc = "Space Pirate does whatever he wants because he is free. Sadly, Space Rum insn't free."
+	desc = "Космический Пират делает все, что хочет, потому что он свободен. К сожалению, Space Rum не бесплатен."
 	rules = "On summon: Draw 2 cards. If there are no spells, discard them."
 	icon_state = "spess_pirate"
 
@@ -190,7 +190,7 @@
 
 /datum/tcg_card/pack_star/gondola
 	name = "Gondola"
-	desc = "Gondola is the silent walker. Having no hands he embodies the Taoist principle of wu-wei (non-action) while his smiling facial expression shows his utter and complete acceptance of the world as it is. Its hide is extremely valuable."
+	desc = "Гондола — бесшумный ходок. Не имея рук, он воплощает даосский принцип у-вэй (недействие), а его улыбающееся выражение лица показывает его полное и полное принятие мира таким, какой он есть. Его шкура чрезвычайно ценна."
 	rules = "Taunt. Holy."
 	icon_state = "gondola"
 
@@ -207,7 +207,7 @@
 
 /datum/tcg_card/pack_star/phazon
 	name = "Phazon"
-	desc = "The pinnacle of scientific research and pride of Nanotrasen, Phazon uses cutting edge bluespace technology and expensive materials."
+	desc = "Вершина научных исследований и гордость НаноТрейзен, Фазон использует передовые блюспейс-технологии и дорогие материалы."
 	rules = "Whenever this unit takes damage, flip a coin. If heads, take no damage. If tails, take double damage."
 	icon_state = "phazon"
 
@@ -229,7 +229,7 @@
 
 /datum/tcg_card/exodia/exodia_singulo
 	name = "Singularity"
-	desc = "A monstrous gravitational singularity, pitch black(but not quiet) and very menacings."
+	desc = "Чудовищная гравитационная сингулярность, угольно-черная (но не тихая) и очень угрожающая."
 	rules = "This card doesn't leave field. At the end of each turn: Remove all the cards(except other Exodia cards) from the field."
 	icon_state = "exodia_singularity"
 
@@ -241,7 +241,7 @@
 
 /datum/tcg_card/exodia/exodia_tesla
 	name = "Energy Orb"
-	desc = "An orb made out of hypercharged plasma. An ultimate bug zapper."
+	desc = "Сфера, сделанная из гиперзаряженной плазмы. Идеальное средство борьбы с ошибками."
 	rules = "This card doesn't leave field. Every turn all units take 4 damage."
 	icon_state = "exodia_tesla"
 
@@ -253,7 +253,7 @@
 
 /datum/tcg_card/exodia/exodia_narie
 	name = "Nar-Sie"
-	desc = "An avatar of the Nar-Sie, one of the Eldritch Gods."
+	desc = "Аватар Нар-Си, одного из Жутких Богов."
 	rules = "This card doesn't leave field. Every turn all units take 1 damage and you restore 1 lifeshard."
 	icon_state = "exodia_narsie"
 
@@ -265,7 +265,7 @@
 
 /datum/tcg_card/exodia/exodia_ratvar
 	name = "Ratvar"
-	desc = "Ratvar, the god of cogs and clockwork mechanisms, was trapped by Nar-Sie a long ago."
+	desc = "Ратвар, бог шестеренок и часовых механизмов, давным-давно попал в ловушку Нар-Си."
 	rules = "This card doesn't leave field. Every turn enemy hero recieves 2 lifeshard damage."
 	icon_state = "exodia_ratvar"
 
@@ -277,7 +277,7 @@
 
 /datum/tcg_card/exodia/exodia
 	name = "Eldritch Horror"
-	desc = "The Eldritch Horror is a long forgotten demon that was the beginning of everything. Afterwards, his creations revolted and left him abadoned in endless void."
+	desc = "Жуткий Ужас — давно забытый демон, который был началом всего. После этого его творения восстали и оставили его в бесконечной пустоте."
 	rules = "This card doesn't leave field. If all other 4 Exodia cards are on the field(Singularity, Energy Orb, Nar-Sie and Ratvar), the game is won."
 	icon_state = "exodia_eldritch"
 

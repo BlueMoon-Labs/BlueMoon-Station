@@ -955,7 +955,7 @@
 	},
 /obj/effect/turf_decal/delivery,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -9024,7 +9024,7 @@
 /area/commons/fitness)
 "azL" = (
 /obj/machinery/door/airlock{
-	desc = "A small bathroom with a sink, toilet and shower.";
+	desc = "Небольшая ванная комната с раковиной, туалетом и душем.";
 	id_tag = "Bath1";
 	name = "Bathroom"
 	},
@@ -10958,7 +10958,7 @@
 /area/security/office)
 "aDZ" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/siding/wood{
@@ -12172,7 +12172,7 @@
 /area/hallway/primary/port/fore)
 "aGK" = (
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /obj/machinery/power/apc/auto_name/north,
@@ -13703,7 +13703,7 @@
 	alpha = 150
 	},
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching the Engine.";
+	desc = "Используется для просмотра двигателя.";
 	layer = 4;
 	name = "Engine Monitor";
 	network = list("engine");
@@ -14193,7 +14193,7 @@
 /area/service/chapel/office)
 "aLB" = (
 /obj/machinery/door/airlock{
-	desc = "A small bathroom with a sink, toilet and shower.";
+	desc = "Небольшая ванная комната с раковиной, туалетом и душем.";
 	id_tag = "Bath2";
 	name = "Bathroom"
 	},
@@ -15081,7 +15081,7 @@
 /obj/effect/turf_decal/delivery,
 /obj/structure/closet/crate/trashcart{
 	name = "Forensic Cart";
-	desc = "A heavy, metal cart with wheels."
+	desc = "Тяжелая металлическая тележка на колесах."
 	},
 /obj/item/storage/box/evidence,
 /obj/item/storage/box/evidence,
@@ -15413,7 +15413,7 @@
 /obj/machinery/portable_atmospherics/canister/air,
 /obj/effect/turf_decal/delivery,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -20299,7 +20299,7 @@
 /obj/effect/turf_decal/delivery,
 /obj/effect/spawner/lootdrop/maintenance,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -20761,7 +20761,7 @@
 	alpha = 150
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -20880,7 +20880,7 @@
 	},
 /obj/structure/rack,
 /obj/machinery/button/door{
-	desc = "A remote control-switch for secure storage.";
+	desc = "Пульт дистанционного управления для безопасного хранения.";
 	id = "Secure Storage";
 	name = "Engineering Secure Storage";
 	pixel_x = -24;
@@ -20917,7 +20917,7 @@
 /obj/machinery/cell_charger,
 /obj/item/stock_parts/cell/high/plus,
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching the Engine.";
+	desc = "Используется для просмотра двигателя.";
 	layer = 4;
 	name = "Engine Monitor";
 	network = list("engine");
@@ -21167,7 +21167,7 @@
 	},
 /obj/structure/table,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/item/storage/firstaid/regular,
@@ -21190,7 +21190,7 @@
 	alpha = 150
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/closet/secure_closet/engineering_electrical,
@@ -22116,7 +22116,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/tile/yellow{
@@ -22543,7 +22543,7 @@
 	alpha = 150
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/tile/yellow{
@@ -23124,7 +23124,7 @@
 	network = list("tcomms")
 	},
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'SERVER ROOM'.";
+	desc = "Предупреждающий знак с надписью «СЕРВЕРНАЯ КОМНАТА».";
 	name = "SERVER ROOM";
 	pixel_y = -32
 	},
@@ -23503,7 +23503,7 @@
 /obj/effect/turf_decal/bot/yellow,
 /obj/machinery/portable_atmospherics/canister/oxygen,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/dark,
@@ -24116,7 +24116,7 @@
 /obj/item/stack/sheet/metal/fifty,
 /obj/effect/spawner/lootdrop/maintenance,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/spawner/lootdrop/gloves,
@@ -25162,7 +25162,7 @@
 /obj/item/lightreplacer,
 /obj/item/lightreplacer,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/dark,
@@ -25364,7 +25364,7 @@
 	name = "secure storage"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/dark,
@@ -26428,7 +26428,7 @@
 	alpha = 150
 	},
 /obj/structure/sign/poster/contraband/power{
-	desc = "Lord Singuloth must feed. Annoyingly, it's really easy for people to sabotage containment and let Lord Singuloth eat the entire  station.. For this reason, Nanotrasen prefers Supermatter reactors.";
+	desc = "Лорд Сингулот должен питаться. К сожалению, людям очень легко саботировать условия содержания и позволить Лорду Сингулоту съесть всю станцию. По этой причине НаноТрейзен предпочитает реакторы суперматерии.";
 	pixel_x = -32;
 	poster_item_desc = "This poster depicts Lord Singuloth. Nanotrasen doesn't approve. Nanotrasen wants Supermatter over Singularities, as they are usually much safer."
 	},
@@ -26546,7 +26546,7 @@
 	icon_state = "4-8"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/dark,
@@ -26710,7 +26710,7 @@
 /obj/item/crowbar,
 /obj/item/crowbar,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -26765,7 +26765,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/dark,
@@ -27008,7 +27008,7 @@
 	alpha = 150
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -27107,7 +27107,7 @@
 /area/maintenance/department/electrical)
 "bzp" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/dark,
@@ -27130,7 +27130,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/wood,
@@ -27291,7 +27291,7 @@
 /area/medical/morgue)
 "bzZ" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/airalarm{
@@ -27621,7 +27621,7 @@
 "bBy" = (
 /obj/machinery/vending/cigarette,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/light{
@@ -27646,7 +27646,7 @@
 	pixel_y = 32
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/vending/assist,
@@ -27913,7 +27913,7 @@
 "bCr" = (
 /obj/machinery/power/emitter,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/light{
@@ -29737,7 +29737,7 @@
 /area/science/xenobiology)
 "bHZ" = (
 /turf/closed/indestructible{
-	desc = "A wall impregnated with Fixium, able to withstand massive explosions with ease";
+	desc = "Стена, пропитанная Фиксиумом, способная легко выдержать мощные взрывы.";
 	icon_state = "riveted";
 	name = "hyper-reinforced wall"
 	},
@@ -32081,7 +32081,7 @@
 	},
 /obj/item/clothing/under/rank/centcom/commander{
 	name = "\improper captain's jumpsuit";
-	desc = "It's a green jumpsuit with some gold markings denoting the rank of Captain."
+	desc = "Это зеленый комбинезон с золотыми отметинами, обозначающими звание капитана."
 	},
 /obj/item/clothing/suit/armor/vest/alt,
 /obj/item/clothing/gloves/tackler/combat/insulated,
@@ -32089,7 +32089,7 @@
 /obj/item/clothing/head/helmet/swat/nanotrasen,
 /obj/item/clothing/head/centhat{
 	name = "\improper captain's hat";
-	desc = "It's good being the king."
+	desc = "Хорошо быть королём."
 	},
 /turf/open/floor/carpet/arcade,
 /area/command/heads_quarters/captain)
@@ -32504,7 +32504,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating,
@@ -32857,7 +32857,7 @@
 "bRz" = (
 /obj/structure/table/wood,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/wood,
@@ -33608,7 +33608,7 @@
 	alpha = 150
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -34080,7 +34080,7 @@
 "bUV" = (
 /obj/machinery/shieldgen,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/light,
@@ -37886,7 +37886,7 @@
 /area/hallway/primary/port/fore)
 "cfg" = (
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /turf/open/floor/wood,
@@ -39591,7 +39591,7 @@
 /area/maintenance/central)
 "cmJ" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/wood{
@@ -41161,7 +41161,7 @@
 /area/science/mixing)
 "crJ" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -41695,7 +41695,7 @@
 /obj/effect/turf_decal/delivery,
 /obj/effect/spawner/lootdrop/maintenance,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -41837,7 +41837,7 @@
 	alpha = 150
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -42771,7 +42771,7 @@
 /area/medical/medbay/central)
 "cwv" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/power/emitter,
@@ -42873,7 +42873,7 @@
 	alpha = 150
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -42919,7 +42919,7 @@
 	alpha = 150
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -43428,7 +43428,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/wood,
@@ -47748,7 +47748,7 @@
 /obj/effect/turf_decal/bot/yellow,
 /obj/machinery/portable_atmospherics/canister/nitrous_oxide,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/dark,
@@ -48118,7 +48118,7 @@
 /obj/structure/table/reinforced,
 /obj/structure/window/reinforced/spawner/north,
 /obj/item/reagent_containers/food/drinks/britcup{
-	desc = "Kingston's personal cup."
+	desc = "Персональный кубок Кингстона."
 	},
 /turf/open/floor/plating,
 /area/medical/medbay/central)
@@ -49893,7 +49893,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -50266,7 +50266,7 @@
 /obj/machinery/portable_atmospherics/canister/air,
 /obj/effect/turf_decal/delivery,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -51604,7 +51604,7 @@
 "duQ" = (
 /obj/structure/chair/sofa,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -51632,7 +51632,7 @@
 "dwk" = (
 /obj/effect/turf_decal/delivery,
 /obj/structure/closet/secure_closet/personal{
-	desc = "It's a secure locker for evidence storage.";
+	desc = "Это безопасный шкафчик для хранения улик.";
 	name = "Secure Evidence Closet"
 	},
 /turf/open/floor/plasteel,
@@ -52008,7 +52008,7 @@
 "dFd" = (
 /obj/structure/chair/sofa/right,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -52648,7 +52648,7 @@
 /obj/structure/reagent_dispensers/fueltank,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -52662,7 +52662,7 @@
 /area/service/theater)
 "dRj" = (
 /obj/structure/sign/departments/custodian{
-	desc = "A sign labelling an area where the psychologist works.";
+	desc = "Табличка, обозначающая место, где работает психолог.";
 	icon_state = "psychology";
 	name = "\improper PSYCHOLOGY";
 	pixel_y = 32
@@ -53029,7 +53029,7 @@
 /obj/item/storage/box/bodybags,
 /obj/item/pen,
 /obj/item/toy/plush/borgplushie{
-	desc = "A horrible abomination to God in plushie form. Legends say this is used to torture prisoners by repeatedly beating them in the head with it.. ..It feels sorta heavy.";
+	desc = "Ужасная мерзость перед Богом в плюшевой форме. Легенды говорят, что его используют для пыток заключенных, неоднократно бья их им по голове... ..Оно кажется тяжелым.";
 	force = 1;
 	name = "dogborg plushie";
 	throwforce = 1
@@ -53592,7 +53592,7 @@
 	},
 /obj/effect/spawner/lootdrop/weapon_parts,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -53894,7 +53894,7 @@
 	alpha = 150
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -54903,7 +54903,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating,
@@ -55461,7 +55461,7 @@
 	icon_state = "0-8"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -55706,7 +55706,7 @@
 "eWD" = (
 /obj/structure/disposalpipe/segment,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating,
@@ -55868,7 +55868,7 @@
 /obj/structure/rack,
 /obj/item/stack/sheet/metal/fifty,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -56075,7 +56075,7 @@
 	alpha = 150
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -56897,7 +56897,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/wood,
@@ -57159,7 +57159,7 @@
 "fAP" = (
 /obj/machinery/light/small,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/wood,
@@ -57743,7 +57743,7 @@
 "fLM" = (
 /obj/structure/reagent_dispensers/watertank,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -57778,7 +57778,7 @@
 "fMG" = (
 /obj/structure/chair/stool/bar,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -58299,7 +58299,7 @@
 "fXA" = (
 /obj/structure/reagent_dispensers/fueltank,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -58729,7 +58729,7 @@
 /obj/item/crowbar,
 /obj/effect/spawner/lootdrop/maintenance,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/light/small{
@@ -58749,7 +58749,7 @@
 /area/science/xenobiology)
 "ggR" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/wood,
@@ -58866,7 +58866,7 @@
 	pixel_x = 12
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating,
@@ -59362,7 +59362,7 @@
 /obj/item/key/collar,
 /obj/effect/spawner/lootdrop/prison_contraband,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating,
@@ -60038,7 +60038,7 @@
 /area/science/lab)
 "gMy" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating,
@@ -60575,7 +60575,7 @@
 	dir = 6
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating,
@@ -61134,7 +61134,7 @@
 	icon_state = "1-4"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating,
@@ -61147,7 +61147,7 @@
 /obj/effect/turf_decal/bot/yellow,
 /obj/machinery/portable_atmospherics/canister/air,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/dark,
@@ -62414,7 +62414,7 @@
 	alpha = 80
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/extinguisher_cabinet{
@@ -62979,12 +62979,12 @@
 	pixel_x = 30
 	},
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /mob/living/simple_animal/pet/cat/space{
 	name = "Captain Jones";
-	desc = "It is he, Captain Jones the captain's space cat"
+	desc = "Это он, капитан Джонс, космический кот капитана."
 	},
 /turf/open/floor/wood,
 /area/command/heads_quarters/captain)
@@ -63725,7 +63725,7 @@
 "iel" = (
 /obj/structure/chair/sofa/corner,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -63919,7 +63919,7 @@
 /area/medical/psychology)
 "ihq" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/siding/wood{
@@ -66171,7 +66171,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/wood,
@@ -68293,7 +68293,7 @@
 	alpha = 150
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -68668,7 +68668,7 @@
 /area/service/chapel/office)
 "jQX" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/closed/wall,
@@ -70236,7 +70236,7 @@
 /obj/structure/rack,
 /obj/effect/spawner/lootdrop/maintenance,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/railing,
@@ -70737,7 +70737,7 @@
 	pixel_x = 30
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/tank_dispenser,
@@ -70761,7 +70761,7 @@
 	},
 /obj/machinery/photocopier,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -70956,7 +70956,7 @@
 "kHs" = (
 /obj/structure/reagent_dispensers/watertank,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -71251,7 +71251,7 @@
 /obj/effect/turf_decal/delivery,
 /obj/structure/closet/toolcloset,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -72923,7 +72923,7 @@
 /area/service/hydroponics/garden)
 "luB" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/power/port_gen/pacman,
@@ -72969,7 +72969,7 @@
 	alpha = 150
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -73045,7 +73045,7 @@
 	pixel_y = 4;
 	pixel_x = -3;
 	name = "NSS Michael Trasen";
-	desc = "A tiny ship inside a bottle. Named after co-creator of Nanotrasen Corp. alongside Jonathan Nexus from Nanotech Industries"
+	desc = "Крошечный корабль внутри бутылки. Назван в честь соавтора NanoTreyzen Corp. вместе с Джонатаном Нексусом из Nanotech Industries."
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -73515,7 +73515,7 @@
 	name = "scrubbers"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating,
@@ -73529,7 +73529,7 @@
 	pixel_y = 2
 	},
 /obj/item/reagent_containers/food/condiment/peppermill{
-	desc = "Often used to flavor food or make people sneeze. Fashionably moved to the left side of the table.";
+	desc = "Часто используется для придания вкуса еде или для того, чтобы заставить людей чихать. Модно перенесено на левую часть стола.";
 	pixel_x = -8;
 	pixel_y = 2
 	},
@@ -75299,7 +75299,7 @@
 	alpha = 150
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -75915,7 +75915,7 @@
 	},
 /obj/effect/decal/cleanable/oil,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating,
@@ -76675,7 +76675,7 @@
 /area/maintenance/starboard/fore)
 "mLN" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/portable_atmospherics/canister/toxins,
@@ -78650,7 +78650,7 @@
 "nqz" = (
 /obj/machinery/power/emitter,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/dark,
@@ -78690,7 +78690,7 @@
 "nrg" = (
 /obj/structure/disposalpipe/segment,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/closed/wall,
@@ -78781,7 +78781,7 @@
 /obj/machinery/vending/sustenance,
 /obj/effect/turf_decal/delivery,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -80245,7 +80245,7 @@
 /area/security/checkpoint/customs/auxiliary)
 "nSY" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/power/apc/auto_name/west,
@@ -80293,7 +80293,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -80351,7 +80351,7 @@
 	},
 /obj/structure/closet/crate/trashcart{
 	name = "Forensic Cart";
-	desc = "A heavy, metal cart with wheels."
+	desc = "Тяжелая металлическая тележка на колесах."
 	},
 /obj/item/storage/box/evidence,
 /obj/item/storage/box/evidence,
@@ -80552,7 +80552,7 @@
 	icon_state = "0-4"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating,
@@ -80656,7 +80656,7 @@
 /area/hallway/primary/aft)
 "oaj" = (
 /obj/structure/closet/crate/secure/weapon{
-	desc = "A secure clothing crate.";
+	desc = "Надежный ящик для одежды.";
 	name = "formal uniform crate";
 	req_access_txt = "3"
 	},
@@ -80699,7 +80699,7 @@
 "oau" = (
 /obj/effect/spawner/lootdrop/weapon_parts,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -81595,7 +81595,7 @@
 "ouB" = (
 /obj/effect/turf_decal/stripes/yellow/line,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -82191,7 +82191,7 @@
 "oDA" = (
 /obj/structure/window/reinforced/spawner/north,
 /obj/machinery/shower{
-	desc = "The HS-451. Standard Nanotrasen Hygiene Division design, although it looks like this one was installed more recently.";
+	desc = "ХС-451. Стандартная конструкция НаноТрейзен Отдела Гигиены, хотя похоже, что этот был установлен совсем недавно.";
 	dir = 8;
 	name = "emergency shower";
 	pixel_y = -4
@@ -82509,7 +82509,7 @@
 	alpha = 150
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -83316,7 +83316,7 @@
 "oYx" = (
 /obj/structure/chair/sofa/corner,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/wood,
@@ -84268,7 +84268,7 @@
 /area/service/library)
 "pof" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/extinguisher_cabinet{
@@ -85010,7 +85010,7 @@
 /obj/effect/turf_decal/bot/yellow,
 /obj/machinery/portable_atmospherics/canister/nitrogen,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/dark,
@@ -85971,7 +85971,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -86347,7 +86347,7 @@
 /area/command/gateway)
 "pWY" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/power/rad_collector,
@@ -87640,7 +87640,7 @@
 /obj/machinery/space_heater,
 /obj/effect/turf_decal/delivery,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -87725,7 +87725,7 @@
 	},
 /obj/machinery/light,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -87792,7 +87792,7 @@
 /obj/item/dildo/custom,
 /obj/effect/spawner/lootdrop/prison_contraband,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating,
@@ -87864,7 +87864,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/power/rad_collector,
@@ -88406,7 +88406,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/wood,
@@ -88897,7 +88897,7 @@
 "rbs" = (
 /obj/machinery/portable_atmospherics/scrubber,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating/airless,
@@ -88999,7 +88999,7 @@
 	alpha = 150
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/tile/neutral{
@@ -89412,7 +89412,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -90009,7 +90009,7 @@
 	icon_state = "floor5"
 	},
 /mob/living/simple_animal/bot/secbot/beepsky{
-	desc = "It's Officer Beepsky! Powered by a potato and a shot of whiskey, and with a sturdier reinforced chassis, too. ";
+	desc = "Это офицер Бипски! Он оснащен картошкой и порцией виски, а также имеет более прочное усиленное шасси. ";
 	health = 45;
 	maxHealth = 45;
 	name = "Officer Beepsky"
@@ -90612,7 +90612,7 @@
 /area/hallway/primary/aft)
 "rLj" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -91573,7 +91573,7 @@
 /obj/effect/spawner/lootdrop/maintenance,
 /obj/item/roller,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/railing{
@@ -91993,7 +91993,7 @@
 	},
 /obj/structure/rack,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/spawner/lootdrop/maintenance,
@@ -93421,7 +93421,7 @@
 "sLq" = (
 /obj/structure/disposalpipe/segment,
 /mob/living/simple_animal/chicken{
-	desc = "At least it isn't a court kangaroo.";
+	desc = "По крайней мере, это не придворный кенгуру.";
 	name = "amusing cluck";
 	real_name = "amusing cluck"
 	},
@@ -93595,7 +93595,7 @@
 	},
 /obj/effect/landmark/event_spawn,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating,
@@ -93831,7 +93831,7 @@
 	},
 /obj/structure/disposalpipe/segment,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating,
@@ -94169,7 +94169,7 @@
 /area/security/prison)
 "sVT" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/power/tesla_coil,
@@ -94725,7 +94725,7 @@
 "teb" = (
 /obj/effect/decal/cleanable/dirt,
 /mob/living/simple_animal/hostile/retaliate/goose{
-	desc = "Some evil loose goose.";
+	desc = "Какой-то злой бродячий гусь.";
 	name = "Cere"
 	},
 /turf/open/floor/plating,
@@ -95292,7 +95292,7 @@
 /obj/effect/turf_decal/delivery,
 /obj/structure/closet/secure_closet/engineering_welding,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -95466,7 +95466,7 @@
 /obj/machinery/space_heater,
 /obj/effect/turf_decal/delivery,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -96969,7 +96969,7 @@
 	alpha = 150
 	},
 /obj/structure/sign/poster/contraband/smoke{
-	desc = "This poster reminds us all that the Detective is a parasite. Year after year, they must get replacement lungs because of their addiction. ";
+	desc = "Этот плакат напоминает нам всем, что детектив — паразит. Год за годом им приходится получать замену легких из-за зависимости. ";
 	pixel_y = -32
 	},
 /turf/open/floor/plasteel,
@@ -97005,7 +97005,7 @@
 	alpha = 150
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/rack,
@@ -97194,7 +97194,7 @@
 "tZO" = (
 /obj/machinery/vending/snack/random,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/wood,
@@ -98530,7 +98530,7 @@
 "uzy" = (
 /obj/machinery/portable_atmospherics/canister/air,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating,
@@ -101015,7 +101015,7 @@
 	},
 /obj/effect/turf_decal/stripes/yellow/corner,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -101176,7 +101176,7 @@
 /area/maintenance/disposal/incinerator)
 "vyu" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -102053,7 +102053,7 @@
 	},
 /mob/living/simple_animal/pet/bumbles{
 	name = "Heisenbee";
-	desc = "Heisenbee, the very sleepy bee."
+	desc = "Heisenbee, очень сонная пчела."
 	},
 /turf/open/floor/carpet/purple,
 /area/command/heads_quarters/rd)
@@ -102561,7 +102561,7 @@
 "waE" = (
 /obj/machinery/shieldgen,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/dark,
@@ -103087,7 +103087,7 @@
 	pixel_y = 9;
 	pixel_x = 9;
 	name = "washing machine electronics";
-	desc = "A washing machine circuit. Can handle heat levels up to 40 degrees celsius. Not designed to be waterproof."
+	desc = "Схема стиральной машины. Выдерживает температуру до 40 градусов Цельсия. Не предназначен для водонепроницаемости."
 	},
 /obj/item/screwdriver{
 	pixel_x = 1;
@@ -104317,7 +104317,7 @@
 /obj/item/mop,
 /obj/item/reagent_containers/glass/bucket,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating,
@@ -104551,7 +104551,7 @@
 /obj/item/clothing/glasses/sunglasses/reagent,
 /obj/structure/cable,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/power/apc/auto_name/south,
@@ -105650,7 +105650,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -105765,7 +105765,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/wood,
@@ -106032,7 +106032,7 @@
 	alpha = 150
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
@@ -106563,11 +106563,11 @@
 /obj/structure/rack,
 /obj/item/reagent_containers/food/snacks/burger/plain{
 	name = "Borgir";
-	desc = "It's Borgir, OHHH MAW GAAAW OH WEYEYEEEEEAAAAAH!!"
+	desc = "Это Боргир, ОХХ МАУ ГАААА О ВЕЙАААААААААА!!"
 	},
 /obj/effect/spawner/lootdrop/prison_contraband,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating,
@@ -107420,7 +107420,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating,
@@ -107852,7 +107852,7 @@
 	icon_state = "4-8"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating,
@@ -107943,7 +107943,7 @@
 	},
 /obj/effect/turf_decal/delivery,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,

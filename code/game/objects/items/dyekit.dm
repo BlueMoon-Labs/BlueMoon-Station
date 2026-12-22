@@ -1,6 +1,6 @@
 /obj/item/dyespray
 	name = "hair dye spray"
-	desc = "A spray to dye your hair any gradients you'd like."
+	desc = "Спрей для окрашивания волос в любой желаемый градиент."
 	icon = 'icons/obj/dyespray.dmi'
 	icon_state = "dyespray"
 	w_class = WEIGHT_CLASS_SMALL

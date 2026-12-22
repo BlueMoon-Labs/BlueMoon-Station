@@ -1,6 +1,6 @@
 /obj/item/assembly/control
 	name = "blast door controller"
-	desc = "A small electronic device able to control a blast door remotely."
+	desc = "Небольшое электронное устройство, способное удаленно управлять взрывозащищенной дверью."
 	icon_state = "control"
 	attachable = TRUE
 	/// Our ID. Make the first character ! if you want to obfuscate it as a mapper via randomization.
@@ -51,7 +51,7 @@
 
 /obj/item/assembly/control/airlock
 	name = "airlock controller"
-	desc = "A small electronic device able to control an airlock remotely."
+	desc = "Небольшое электронное устройство, способное удаленно управлять шлюзом."
 	id = "badmin" // Set it to null for MEGAFUN.
 	var/specialfunctions = OPEN
 	/*
@@ -101,7 +101,7 @@
 
 /obj/item/assembly/control/massdriver
 	name = "mass driver controller"
-	desc = "A small electronic device able to control a mass driver."
+	desc = "Небольшое электронное устройство, способное управлять массовым драйвером."
 
 /obj/item/assembly/control/massdriver/activate()
 	cooldown = TRUE
@@ -126,7 +126,7 @@
 
 /obj/item/assembly/control/igniter
 	name = "ignition controller"
-	desc = "A remote controller for a mounted igniter."
+	desc = "Пульт дистанционного управления для навесного запальника."
 
 /obj/item/assembly/control/igniter/activate()
 	cooldown = TRUE
@@ -144,7 +144,7 @@
 
 /obj/item/assembly/control/flasher
 	name = "flasher controller"
-	desc = "A remote controller for a mounted flasher."
+	desc = "Пульт дистанционного управления для навесной мигалки."
 
 /obj/item/assembly/control/flasher/activate()
 	cooldown = TRUE
@@ -156,7 +156,7 @@
 
 /obj/item/assembly/control/crematorium
 	name = "crematorium controller"
-	desc = "An evil-looking remote controller for a crematorium."
+	desc = "Зловещий пульт дистанционного управления для крематория."
 
 /obj/item/assembly/control/crematorium/activate()
 	cooldown = TRUE
@@ -168,7 +168,7 @@
 
 /obj/item/assembly/control/electrochromatic
 	name = "electrochromatic glazing controller"
-	desc = "Toggles linked electrochromatic windows, windoors, and glass-paneled airlocks."
+	desc = "Переключатели связывали электрохроматические окна, оконные двери и шлюзы со стеклянными панелями."
 	can_change_id = TRUE
 	/// Stores our status to prevent windows from desyncing.
 	var/on = FALSE

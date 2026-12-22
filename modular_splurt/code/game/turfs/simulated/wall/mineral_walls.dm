@@ -1,6 +1,6 @@
 /turf/closed/wall/mineral/wood/shadow
 	name = "shadow wall"
-	desc = "A wall with shadow wood plating."
+	desc = "Стена с обшивкой из темного дерева."
 	icon = 'modular_splurt/icons/turf/walls/wall_shadow.dmi'
 	icon_state = "shadow"
 	sheet_type = /obj/item/stack/sheet/mineral/wood/shadow
@@ -11,7 +11,7 @@
 
 /turf/closed/wall/mineral/wood/mushroom
 	name = "mushroom wall"
-	desc = "A wall with mushroom plating."
+	desc = "Стена с грибовидной обшивкой."
 	icon = 'modular_splurt/icons/turf/walls/wall_mushwood.dmi'
 	icon_state = "mushwood"
 	sheet_type = /obj/item/stack/sheet/mineral/wood/mushroom

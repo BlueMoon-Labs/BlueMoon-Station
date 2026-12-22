@@ -8,7 +8,7 @@
 /mob/living/simple_animal/pet/dog/cheems
 	held_icon = "cheems"
 	name = "\proper Cheems"
-	desc = "Cargo's overfed and slightly greasy disposal bin."
+	desc = "Перекормленный и слегка засаленный контейнер для мусора."
 	icon = 'modular_sand/icons/mob/doges.dmi'
 	icon_state = "cheems"
 	icon_dead = "cheems_dead"

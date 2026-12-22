@@ -1,6 +1,6 @@
 /obj/item/stamp_block
 	name = "wooden block"
-	desc = "A hatchet-hewn middle-sized wooden block. Too tough to carve anything out of."
+	desc = "Деревянный брусок среднего размера, высеченный топором. Слишком сложно из чего-то вырезать."
 	icon = 'modular_bluemoon/icons/obj/bureaucracy.dmi'
 	icon_state = "replica_stamp_block"
 
@@ -20,7 +20,7 @@
 
 /obj/item/stamp_base
 	name = "wooden stamp base"
-	desc = "A blank stamp base, sloppily cut from a block of wood. It lacks any marking."
+	desc = "Пустая основа штампа, небрежно вырезанная из куска дерева. На нем отсутствует какая-либо маркировка."
 	icon = 'modular_bluemoon/icons/obj/bureaucracy.dmi'
 	icon_state = "replica_stamp_base"
 	custom_materials = list(/datum/material/wood=60)

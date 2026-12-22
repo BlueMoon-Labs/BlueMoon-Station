@@ -1,6 +1,6 @@
 /obj/item/clothing/mask/gas/cluwne
 	name = "clown wig and mask"
-	desc = "A true prankster's facial attire. A clown is incomplete without his wig and mask."
+	desc = "Лицевой наряд настоящего шутника. Клоун будет неполным без парика и маски."
 	flags_cover = MASKCOVERSEYES
 	icon_state = "cluwne"
 	item_state = "cluwne"
@@ -62,7 +62,7 @@
 
 /obj/item/clothing/mask/gas/cluwne/happy_cluwne
 	name = "Happy Cluwne Mask"
-	desc = "The mask of a poor cluwne that has been scrubbed of its curse by the Nanotrasen supernatural machinations division. Guaranteed to be %99 curse free and %99.9 not haunted. "
+	desc = "Маска бедного клуна, очищенного от проклятия подразделением сверхъестественных махинаций НаноТрейзен. Гарантировано отсутствие проклятий на 99% и отсутствие привидений на 99,9%. "
 	item_flags = ABSTRACT
 	var/can_cluwne = FALSE
 	var/is_cursed = FALSE //i don't care that this is *slightly* memory wasteful, it's just one more byte and it's not like some madman is going to spawn thousands of these

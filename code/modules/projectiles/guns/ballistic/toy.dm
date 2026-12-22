@@ -1,6 +1,6 @@
 /obj/item/gun/ballistic/automatic/toy
 	name = "foam force SMG"
-	desc = "A prototype three-round burst toy submachine gun. Ages 8 and up."
+	desc = "Прототип игрушечного пистолета-пулемета с трехзарядной очередью. Возраст от 8 лет и старше."
 	icon = 'icons/obj/guns/toy.dmi'
 	icon_state = "saber"
 	item_state = "gun"
@@ -20,7 +20,7 @@
 
 /obj/item/gun/ballistic/automatic/toy/pistol
 	name = "foam force pistol"
-	desc = "A small, easily concealable toy handgun. Ages 8 and up."
+	desc = "Небольшой, легко скрываемый игрушечный пистолет. Возраст от 8 лет и старше."
 	icon_state = "pistol"
 	w_class = WEIGHT_CLASS_SMALL
 	mag_type = /obj/item/ammo_box/magazine/toy/pistol
@@ -48,7 +48,7 @@
 
 /obj/item/gun/ballistic/automatic/toy/pistol/enforcer
 	name = "foam enforcer"
-	desc = "A foam shooting version of the Enforcer meant to be used for training new caddets who can't be trusted with rubber bullets."
+	desc = "Версия Enforcer для стрельбы пеной, предназначенная для обучения новых кадетов, которым нельзя доверять резиновые пули."
 	icon_state = "enforcer"
 	mag_type = /obj/item/ammo_box/magazine/toy/enforcer
 	can_flashlight = TRUE
@@ -67,7 +67,7 @@
 
 /obj/item/gun/ballistic/shotgun/toy
 	name = "foam force shotgun"
-	desc = "A toy shotgun with wood furniture and a four-shell capacity underneath. Ages 8 and up."
+	desc = "Игрушечный дробовик с деревянной фурнитурой и емкостью на четыре патрона под ней. Возраст от 8 лет и старше."
 	icon = 'icons/obj/guns/toy.dmi'
 	force = 0
 	throwforce = 0
@@ -90,7 +90,7 @@
 
 /obj/item/gun/ballistic/shotgun/toy/crossbow
 	name = "foam force crossbow"
-	desc = "A weapon favored by many overactive children. Ages 8 and up."
+	desc = "Оружие, любимое многими чрезмерно активными детьми. Возраст от 8 лет и старше."
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "foamcrossbow"
 	item_state = "crossbow"
@@ -101,7 +101,7 @@
 
 /obj/item/gun/ballistic/automatic/c20r/toy //This is the syndicate variant with syndicate firing pin and riot darts.
 	name = "donksoft SMG"
-	desc = "A bullpup two-round burst toy SMG, designated 'C-20r'. Ages 8 and up."
+	desc = "Игрушечный пистолет-пулемет с двухзарядной очередью в стиле булл-пап, получивший обозначение C-20r. Возраст от 8 лет и старше."
 	icon = 'icons/obj/guns/toy.dmi'
 	can_suppress = TRUE
 	item_flags = NONE
@@ -119,7 +119,7 @@
 
 /obj/item/gun/ballistic/automatic/l6_saw/toy //This is the syndicate variant with syndicate firing pin and riot darts.
 	name = "donksoft LMG"
-	desc = "A heavily modified toy light machine gun, designated 'L6 SAW'. Ages 8 and up."
+	desc = "Сильно модифицированный игрушечный ручной пулемет, получивший обозначение «L6 SAW». Возраст от 8 лет и старше."
 	icon = 'icons/obj/guns/toy.dmi'
 	can_suppress = FALSE
 	item_flags = NONE
@@ -137,7 +137,7 @@
 
 /obj/item/gun/ballistic/automatic/toy/magrifle
 	name = "foamag rifle"
-	desc = "A foam launching magnetic rifle. Ages 8 and up."
+	desc = "Пенопластовая магнитная винтовка. Возраст от 8 лет и старше."
 	icon_state = "foamagrifle"
 	obj_flags = NONE
 	mag_type = /obj/item/ammo_box/magazine/toy/foamag
@@ -156,7 +156,7 @@
 
 /obj/item/gun/ballistic/shotgun/toy/mag
 	name = "foam force magpistol"
-	desc = "A fancy toy sold alongside light-up foam force darts. Ages 8 and up."
+	desc = "Причудливая игрушка, продаваемая вместе со светящимися дротиками из пенопласта. Возраст от 8 лет и старше."
 	icon_state = "toymag"
 	item_state = "gun"
 	mag_type = /obj/item/ammo_box/magazine/internal/shot/toy/mag

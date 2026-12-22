@@ -28,7 +28,7 @@
 
 /obj/structure/spawner/skeleton
 	name = "bone pit"
-	desc = "A pit full of bones, and some still seem to be moving..."
+	desc = "Яма, полная костей, а некоторые, кажется, все еще шевелятся..."
 	icon_state = "hole"
 	icon = 'icons/mob/nest.dmi'
 	max_integrity = 150
@@ -40,7 +40,7 @@
 
 /obj/structure/spawner/mining
 	name = "monster den"
-	desc = "A hole dug into the ground, harboring all kinds of monsters found within most caves or mining asteroids."
+	desc = "Яма, вырытая в земле, укрывающая всевозможных монстров, обитающих в большинстве пещер или добывающих астероиды."
 	icon_state = "hole"
 	max_integrity = 200
 	max_mobs = 3
@@ -51,32 +51,32 @@
 
 /obj/structure/spawner/mining/goldgrub
 	name = "goldgrub den"
-	desc = "A den housing a nest of goldgrubs, annoying but arguably much better than anything else you'll find in a nest."
+	desc = "Логово с гнездом золотых личинок, раздражающее, но, возможно, намного лучшее, чем все остальное, что вы найдете в гнезде."
 	mob_types = list(/mob/living/simple_animal/hostile/asteroid/goldgrub)
 
 /obj/structure/spawner/mining/goliath
 	name = "goliath den"
-	desc = "A den housing a nest of goliaths, oh god why?"
+	desc = "Логово, в котором обитает гнездо голиафов, о боже, почему?"
 	mob_types = list(/mob/living/simple_animal/hostile/asteroid/goliath)
 
 /obj/structure/spawner/mining/hivelord
 	name = "hivelord den"
-	desc = "A den housing a nest of hivelords."
+	desc = "Логово, в котором обитает гнездо повелителей улья."
 	mob_types = list(/mob/living/simple_animal/hostile/asteroid/hivelord)
 
 /obj/structure/spawner/mining/basilisk
 	name = "basilisk den"
-	desc = "A den housing a nest of basilisks, bring a coat."
+	desc = "В логово, где гнездо василисков, принесите шубу."
 	mob_types = list(/mob/living/simple_animal/hostile/asteroid/basilisk)
 
 /obj/structure/spawner/mining/wumborian
 	name = "wumborian fugu den"
-	desc = "A den housing a nest of wumborian fugus, how do they all even fit in there?"
+	desc = "Логово, в котором находится гнездо вумборийских фугу, как они все там вообще поместились?"
 	mob_types = list(/mob/living/simple_animal/hostile/asteroid/fugu)
 
 /obj/structure/spawner/clown
 	name = "Laughing Larry"
-	desc = "A laughing, jovial figure. Something seems stuck in his throat."
+	desc = "Смеющаяся, весёлая фигура. Кажется, что-то застряло у него в горле."
 	icon_state = "clownbeacon"
 	icon = 'icons/obj/device.dmi'
 	max_integrity = 200
@@ -88,7 +88,7 @@
 
 /obj/structure/spawner/headcrab
 	name = "headcrab nest"
-	desc = "A living nest for headcrabs. It is moving ominously."
+	desc = "Живое гнездо для хедкрабов. Оно движется зловеще."
 	icon_state = "headcrab_nest"
 	icon = 'icons/mob/headcrab.dmi'
 	max_integrity = 200

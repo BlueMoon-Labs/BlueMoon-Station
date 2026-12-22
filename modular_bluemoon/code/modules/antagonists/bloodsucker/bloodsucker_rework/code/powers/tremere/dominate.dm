@@ -14,7 +14,7 @@
 	name = "Level 1: Dominate"
 	upgraded_power = /datum/action/cooldown/bloodsucker/targeted/tremere/dominate/two
 	level_current = 1
-	desc = "Mesmerize any foe who stands still long enough."
+	desc = "Загипнотизируйте любого противника, который стоит на месте достаточно долго."
 	button_icon_state = "power_dominate"
 	power_explanation = "Level 1: Dominate:\n\
 		Click any person to, after a 4 second timer, Mesmerize them.\n\
@@ -30,7 +30,7 @@
 	name = "Level 2: Dominate"
 	upgraded_power = /datum/action/cooldown/bloodsucker/targeted/tremere/dominate/three
 	level_current = 2
-	desc = "Mesmerize and mute any foe who stands still long enough."
+	desc = "Загипнотизируйте и заглушите любого противника, который стоит на месте достаточно долго."
 	power_explanation = "Level 2: Dominate:\n\
 		Click any person to, after a 4 second timer, Mesmerize them.\n\
 		This will completely immobilize and mute them for the next 12 seconds."
@@ -41,7 +41,7 @@
 	name = "Level 3: Dominate"
 	upgraded_power = /datum/action/cooldown/bloodsucker/targeted/tremere/dominate/advanced
 	level_current = 3
-	desc = "Mesmerize, mute and blind any foe who stands still long enough."
+	desc = "Загипнотизируйте, заглушите и ослепите любого противника, который стоит на месте достаточно долго."
 	power_explanation = "Level 3: Dominate:\n\
 		Click any person to, after a 4 second timer, Mesmerize them.\n\
 		This will completely immobilize, mute, and blind them for the next 13.5 seconds."
@@ -68,7 +68,7 @@
 	name = "Level 4: Possession"
 	upgraded_power = /datum/action/cooldown/bloodsucker/targeted/tremere/dominate/advanced/two
 	level_current = 4
-	desc = "Mesmerize, mute and blind any foe who stands still long enough, or convert the damaged to temporary Vassals."
+	desc = "Загипнотизируйте, заглушите и ослепите любого противника, который стоит на месте достаточно долго, или превратите раненых во временных вассалов."
 	power_explanation = "Level 4: Possession:\n\
 		Click any person to, after a 4 second timer, Mesmerize them.\n\
 		This will completely immobilize, mute, and blind them for the next 13.5 seconds.\n\
@@ -83,7 +83,7 @@
 
 /datum/action/cooldown/bloodsucker/targeted/tremere/dominate/advanced/two
 	name = "Level 5: Possession"
-	desc = "Mesmerize, mute and blind any foe who stands still long enough, or convert the damaged to temporary Vassals."
+	desc = "Загипнотизируйте, заглушите и ослепите любого противника, который стоит на месте достаточно долго, или превратите раненых во временных вассалов."
 	level_current = 5
 	upgraded_power = null
 	power_explanation = "Level 5: Possession:\n\

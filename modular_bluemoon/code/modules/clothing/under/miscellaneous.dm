@@ -1,12 +1,12 @@
 /obj/item/clothing/under/bm/gift_ribbon
 	name = "Gift ribbon"
-	desc = "You know how to use it, right? You know... right?"
+	desc = "Ты знаешь, как этим пользоваться, верно? Знаешь... да?"
 	icon_state = "gift_ribbon"
 	mutantrace_variation = STYLE_DIGITIGRADE|USE_TAUR_CLIP_MASK|STYLE_NO_ANTHRO_ICON
 
 /obj/item/clothing/under/bm/sigu
 	name = "SIGU"
-	desc = "Tactical uniform of a special-special purpose unit."
+	desc = "Тактическая форма подразделения специального назначения."
 	icon_state = "sigu"
 	item_state = "coatsecurity"
 	body_parts_covered = CHEST|ARMS
@@ -14,7 +14,7 @@
 
 /obj/item/clothing/under/bm/regaloutfit
 	name = "Regal-Looking Feminine Outfit"
-	desc = "An erotic top and panties tucked under a skirt. Everywhere, on the folds, you can see gold inserts, how rich!"
+	desc = "Эротический топ и трусики под юбкой. Повсюду, на складках, видны золотые вставки — какое богатство!"
 	icon_state = "regal"
 	item_state = "capspacehelmet"
 	body_parts_covered = CHEST|ARMS
@@ -24,22 +24,22 @@
 
 /obj/item/clothing/under/bm/utility
 	name = "green utility uniform"
-	desc = "A green utility uniform, eerily reminds of these that the Terrans use."
+	desc = "Зеленая служебная униформа жутко напоминает ту, которую используют терраны."
 	icon_state = "utilgreen"
 
 /obj/item/clothing/under/bm/utility/navy
 	name = "navy utility uniform"
-	desc = "A navy utility uniform, primarily seen in SolGov fleet use."
+	desc = "Военно-морская служебная униформа, в основном используемая флотом SolGov."
 	icon_state = "utilnavy"
 
 /obj/item/clothing/under/bm/utility/tan
 	name = "tan utility uniform"
-	desc = "A tan utility uniform, now all you need is a FUCKIN' CAS!"
+	desc = "Светло-коричневая рабочая униформа, теперь все, что вам нужно, это FUCKIN' CAS!"
 	icon_state = "utiltan"
 
 /obj/item/clothing/under/bm/chronos
 	name = "new mecca uniform"
-	desc = "In this suit, your grandfather fucked cromag."
+	desc = "В этом костюме твой дедушка трахал кромага."
 	icon_state = "torch_uniform"
 	mutantrace_variation = STYLE_DIGITIGRADE|USE_TAUR_CLIP_MASK|STYLE_NO_ANTHRO_ICON
 	can_adjust = FALSE
@@ -49,7 +49,7 @@
 
 /obj/item/clothing/under/dress/white
 	name = "white dress"
-	desc = "A tight white dress"
+	desc = "Облегающее белое платье"
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "dress_white"
@@ -61,7 +61,7 @@
 
 /obj/item/clothing/under/dress/skirt/blackjumpskirt
 	name = "black jumpskirt"
-	desc = "A black jumpskirt, with a pink undershirt."
+	desc = "Черная юбка-комбинезон, с розовой майкой."
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "blackjumpskirt"
@@ -73,7 +73,7 @@
 
 /obj/item/clothing/under/dress/gown
 	name = "silk gown"
-	desc = "A long silky sleeveless gown with a flared hem."
+	desc = "Длинное шелковистое платье без рукавов с расклешенным подолом."
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "gowndress"
@@ -85,7 +85,7 @@
 
 /obj/item/clothing/under/dress/longdress
 	name = "maxi dress"
-	desc = "A sleeveless dress that reaches the wearer's ankles."
+	desc = "Платье без рукавов, доходящее до щиколоток."
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "longdress"
@@ -97,7 +97,7 @@
 
 /obj/item/clothing/under/dress/skirt/nightie
 	name = "transparent nightie"
-	desc = "Famous girls nightwear. You can see right through it!"
+	desc = "Знаменитое ночное белье для девочек. Вы можете видеть это насквозь!"
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "nightie"
@@ -108,7 +108,7 @@
 
 /obj/item/clothing/under/dress/skirt/shortdress
 	name = "short dress"
-	desc = "A short plain sleeveless dress."
+	desc = "Короткое простое платье без рукавов."
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "shortdress"
@@ -119,7 +119,7 @@
 
 /obj/item/clothing/under/dress/skirt/minidress
 	name = "mini dress"
-	desc = "A very short plain sleeveless dress. It almost covers nothing at all!"
+	desc = "Очень короткое простое платье без рукавов. Он почти ничего не покрывает!"
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "minidress"
@@ -130,7 +130,7 @@
 
 /obj/item/clothing/under/dress/skirt/tightevening
 	name = "tight evening dress"
-	desc = "A fancy short plain sleeveless dress. It is really tight!"
+	desc = "Модное короткое однотонное платье без рукавов. Это действительно тесно!"
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "tightevening"
@@ -141,7 +141,7 @@
 
 /obj/item/clothing/under/dress/skirt/leather
 	name = "leather skirt"
-	desc = "A short skirt, made of leather material."
+	desc = "Короткая юбка из кожаного материала."
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "skirt_leather"
@@ -153,7 +153,7 @@
 
 /obj/item/clothing/under/dress/skirt/short
 	name = "short skirt"
-	desc = "A short skirt, made of some semi-gloss material."
+	desc = "Короткая юбка из какого-то полуглянцевого материала."
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "skirt_short"
@@ -165,7 +165,7 @@
 
 /obj/item/clothing/under/dress/skirt/long
 	name = "long skirt"
-	desc = "A long skirt, made of some semi-gloss material that reaches the wearer's ankles."
+	desc = "Длинная юбка из полуглянцевого материала, доходящая до щиколоток."
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "skirt_long"
@@ -178,7 +178,7 @@
 
 /obj/item/clothing/under/dress/skirt/pleatedmedium
 	name = "pleated skirt"
-	desc = "A pleated skirt, made of some semi-gloss material."
+	desc = "Плиссированная юбка из полуглянцевого материала."
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "skirt_pleated"
@@ -190,7 +190,7 @@
 
 /obj/item/clothing/under/dress/skirt/pleatedshort
 	name = "short pleated skirt"
-	desc = "A short pleated skirt, made of some semi-gloss material."
+	desc = "Короткая плиссированная юбка из полуглянцевого материала."
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "skirt_pleatedshort"
@@ -202,7 +202,7 @@
 
 /obj/item/clothing/under/dress/vintage
 	name = "vintage dress"
-	desc = "Makes you want to dance!"
+	desc = "Вызывает желание танцевать!"
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "vintage_dress"
@@ -213,7 +213,7 @@
 
 /obj/item/clothing/under/dress/polychromic/evening
 	name = "fancy evening dress"
-	desc = "An evening dress made with the finest silk."
+	desc = "Вечернее платье из тончайшего шёлка."
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "evening"
@@ -230,7 +230,7 @@
 
 /obj/item/clothing/under/dress/party
 	name = "party dress"
-	desc = "Fancy and with style!"
+	desc = "Необычно и со стилем!"
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "party_dress"
@@ -241,7 +241,7 @@
 
 /obj/item/clothing/under/dress/skirt/transparent
 	name = "transparent skirt"
-	desc = "A transparent skirt, made for concubines and belly dancers!"
+	desc = "Прозрачная юбка для наложниц и танцовщиц!"
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "skirt_transparent"
@@ -253,7 +253,7 @@
 
 /obj/item/clothing/under/dress/skirt/toga
 	name = "half-shoulder white toga"
-	desc = "A short simple cloth toga, covering just one of the shoulders. It has a fancy spheric golden button."
+	desc = "Короткая простая тога из ткани, закрывающая лишь одно плечо. У него красивая сферическая золотая кнопка."
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "toga"
@@ -264,7 +264,7 @@
 
 /obj/item/clothing/under/dress/skirt/lustymaid
 	name = "Revealing Maid Uniform"
-	desc = "A sexy maid uniform, that has a low cropped front to show off some chest, or bra. And a short dress that reveals thighs."
+	desc = "Сексуальная униформа горничной с низкой укороченной передней частью, позволяющей продемонстрировать грудь или бюстгальтер. И короткое платье, открывающее бедра."
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "maid_revealing"
@@ -275,7 +275,7 @@
 
 /obj/item/clothing/under/dress/skirt/maidsexy
 	name = "Sexy Maid Uniform"
-	desc = "A sexy maid uniform that reveals everything."
+	desc = "Сексуальная униформа горничной, раскрывающая все."
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "sexymaid"
@@ -303,7 +303,7 @@
 
 /obj/item/clothing/under/dress/turtledress
 	name = "Turtleneck dress"
-	desc = "It moves with the body, and it's flattering too, because it accentuates the face and elongates the figure."
+	desc = "Он движется вместе с телом и к тому же льстит, потому что подчеркивает лицо и удлиняет фигуру."
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "turtledress"
@@ -314,7 +314,7 @@
 
 /obj/item/clothing/under/commissar
 	name = "Commissar Uniform"
-	desc = "A great way to cosplay the hero of the Imperium!"
+	desc = "Отличный способ косплеить героя Империума!"
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/uniform_digi.dmi'
@@ -324,7 +324,7 @@
 
 /obj/item/clothing/under/poly_sweater
 	name = "polychromic sweater"
-	desc = "A polychromic sweater."
+	desc = "Полихромный свитер."
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "poly_sweater"
@@ -378,7 +378,7 @@
 
 /obj/item/clothing/under/poly_sweater_shoulderless
 	name = "shoulderless polychromic sweater"
-	desc = "A polychromic sweater made for the girls, who like to flash their shoulders."
+	desc = "Полихромный свитер создан для девушек, которые любят блистать плечами."
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "poly_sweater_shoulderless"
@@ -425,7 +425,7 @@
 
 /obj/item/clothing/under/poly_sweater_shoulderlessalt
 	name = "shoulderless polychromic sweater alt"
-	desc = "A polychromic sweater made for the girls, who like to flash their shoulders."
+	desc = "Полихромный свитер создан для девушек, которые любят блистать плечами."
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "poly_sweater_shoulderlessalt"
@@ -472,7 +472,7 @@
 
 /obj/item/clothing/under/poly_keyholesweater
 	name = "polychromic keyhole sweater"
-	desc = "What is the point of this, anyway?"
+	desc = "Какой вообще в этом смысл?"
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "poly_keyholesweater"
@@ -566,7 +566,7 @@
 
 /obj/item/clothing/under/bm/yun_outfit
 	name = "strange chinese clothing"
-	desc = "Prepare for the battle, prepare for the war, Prepare for the real STREET FIGHTER BLOOD WAR!"
+	desc = "Готовьтесь к битве, готовьтесь к войне, готовьтесь к настоящей КРОВАВОЙ ВОЙНЕ STREET FIGHTER!"
 	icon = 'modular_bluemoon/icons/mob/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniforms.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/uniforms_digi.dmi'

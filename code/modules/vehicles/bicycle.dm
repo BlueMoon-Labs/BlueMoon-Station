@@ -1,6 +1,6 @@
 /obj/vehicle/ridden/bicycle
 	name = "bicycle"
-	desc = "Keep away from electricity."
+	desc = "Держитесь подальше от электричества."
 	icon_state = "bicycle"
 	var/easter_egg_chance = 1
 
@@ -27,7 +27,7 @@
 /obj/vehicle/ridden/bicycle/zap_act(zap_str, zap_flags, shocked_targets) // :::^^^)))
 	//This didn't work for 3 years because none ever tested it I hate life
 	name = "fried bicycle"
-	desc = "Well spent."
+	desc = "Хорошо потрачено."
 	color = rgb(63, 23, 4)
 	can_buckle = FALSE
 	. = ..()

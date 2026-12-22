@@ -91,7 +91,7 @@
 
 /obj/item/gun/ballistic/shotgun/riot //for spawn in the armory
 	name = "Riot Shotgun"
-	desc = "A sturdy shotgun with a longer magazine and a fixed tactical stock designed for non-lethal riot control."
+	desc = "Прочный дробовик с удлиненным магазином и фиксированным тактическим прикладом, предназначенный для несмертельного подавления массовых беспорядков."
 	icon_state = "riotshotgun"
 	item_state = "gun_wielded"
 	fire_delay = 2
@@ -114,7 +114,7 @@
 
 /obj/item/gun/ballistic/shotgun/riot/syndicate
 	name = "\improper Peacebreaker shotgun"
-	desc = "A Scarborough riot control shotgun fitted with a crimson furnishing and a wooden tactical stock. You swear you've seen this model elsewhere before..."
+	desc = "Ружье Скарборо для борьбы с беспорядками, оснащенное малиновой отделкой и деревянным тактическим прикладом. Вы клянетесь, что видели эту модель где-то раньше..."
 	icon = 'icons/obj/guns/projectile.dmi'
 	icon_state = "riotshotgun_syndie"
 	item_state = "riot_shotgun_syndie"
@@ -126,7 +126,7 @@
 
 /obj/item/gun/ballistic/shotgun/boltaction
 	name = "\improper Mosin Nagant"
-	desc = "This piece of junk looks like something that could have been used 700 years ago. It feels slightly moist."
+	desc = "Этот кусок мусора выглядит так, будто его использовали 700 лет назад. Ощущение слегка влажное."
 	icon_state = "moistnugget"
 	item_state = "moistnugget"
 	slot_flags = 0 //no ITEM_SLOT_BACK sprite, alas
@@ -142,7 +142,7 @@
 	icon_state = "ishotgun"
 	icon_state = "irifle"
 	item_state = "shotgun"
-	desc = "A bolt-action breechloaded rifle that takes 7.62mm bullets."
+	desc = "Винтовка с продольно-скользящим затвором и патронами калибра 7,62 мм."
 	mag_type = /obj/item/ammo_box/magazine/internal/boltaction/improvised
 	can_bayonet = FALSE
 	var/slung = FALSE
@@ -185,14 +185,14 @@
 
 /obj/item/gun/ballistic/shotgun/boltaction/enchanted
 	name = "Enchanted Bolt Action Rifle"
-	desc = "Careful not to lose your head."
+	desc = "Осторожно, не потеряйте голову."
 	var/guns_left = 30
 	var/gun_type
 	mag_type = /obj/item/ammo_box/magazine/internal/boltaction/enchanted
 
 /obj/item/gun/ballistic/shotgun/boltaction/enchanted/arcane_barrage
 	name = "Arcane Barrage"
-	desc = "Pew! Pew-pew!!"
+	desc = "Пью! Тьфу-тьфу!!"
 	fire_sound = 'sound/weapons/emitter.ogg'
 	pin = /obj/item/firing_pin/magic
 	icon_state = "arcane_barrage"
@@ -242,7 +242,7 @@
 
 /obj/item/gun/ballistic/shotgun/automatic/combat
 	name = "Combat Shotgun"
-	desc = "A modified version of the semi-automatic combat shotgun with a collapsible stock and a safety that prevents firing while folded. For close encounters."
+	desc = "Модифицированная версия боевого полуавтоматического ружья со складным прикладом и предохранителем, предотвращающим стрельбу в сложенном состоянии. Для близких встреч."
 	icon_state = "cshotgun"
 	item_state = "cshotgun-wielded"
 	fire_delay = 5
@@ -298,7 +298,7 @@
 
 /obj/item/gun/ballistic/shotgun/automatic/dual_tube
 	name = "Cycler Shotgun"
-	desc = "An advanced shotgun with two separate magazine tubes, allowing you to quickly toggle between ammo types."
+	desc = "Усовершенствованный дробовик с двумя отдельными трубками магазина, позволяющими быстро переключаться между типами боеприпасов."
 	icon_state = "cycler"
 	mag_type = /obj/item/ammo_box/magazine/internal/shot/tube
 	w_class = WEIGHT_CLASS_HUGE
@@ -342,7 +342,7 @@
 
 /obj/item/gun/ballistic/shotgun/doublebarrel/hook
 	name = "Hook Modified Sawn-Off Shotgun"
-	desc = "Range isn't an issue when you can bring your victim to you."
+	desc = "Расстояние не является проблемой, если вы можете привести жертву к себе."
 	icon_state = "hookshotgun"
 	item_state = "shotgun"
 	mag_type = /obj/item/ammo_box/magazine/internal/shot/bounty
@@ -360,8 +360,8 @@
 
 /obj/item/gun/ballistic/shotgun/leveraction
 	name = "Lever-Action Rifle"
-	desc = "While lever-actions have been horribly out of date for hundreds of years now, \
-	the reported potential versatility of .38 Special is worth paying attention to."
+	desc = "Хотя рычажные механизмы ужасно устарели уже сотни лет, \
+	, сообщающая о потенциальной универсальности .38 Special, заслуживает внимания."
 	fire_sound = "sound/weapons/revolvershot2.ogg"
 	mag_type = /obj/item/ammo_box/magazine/internal/shot/levergun
 	icon_state = "levercarabine"
@@ -379,8 +379,8 @@
 
 /obj/item/gun/ballistic/shotgun/brush
 	name = "Brush Gun"
-	desc = "While lever-actions have been horribly out of date for hundreds of years now, \
-	putting a nicely sized hole in a man-sized target with a .45-70 round has stayed relatively timeless."
+	desc = "В то время как рычажные механизмы ужасно устарели уже сотни лет, \
+	, пробивающий дыру хорошего размера в мишени размером с человека с помощью патрона .45-70, остался относительно вечным."
 	icon_state = "brushgun"
 	item_state = "leveraction"
 	mag_type = /obj/item/ammo_box/magazine/internal/shot/levergun/brush

@@ -5,11 +5,11 @@
 	name = "toy Savannah-Ivanov"
 	icon = 'modular_splurt/icons/obj/toy.dmi'
 	icon_state = "savannahivanovtoy"
-	desc = "Mini-Mecha action figure! Collect them all! 13/12."
+	desc = "Фигурка мини-механика! Соберите их все! 13/12."
 
 /obj/item/toy/figure/assistant/imaginary_friend
 	name = "imaginary friend action figure"
-	desc = "A toy that resembles a special friend."
+	desc = "Игрушка, напоминающая особенного друга."
 	toysay = "I'll always be your best friend!"
 	var/item_used
 
@@ -41,7 +41,7 @@
 
 	// Set flavor text
 	name = "generic action figure"
-	desc = "It\'s just a normal toy."
+	desc = "It\'s просто нормальная игрушка."
 
 /obj/item/toy/beach_ball
 	var/obj/item/vibrator
@@ -50,7 +50,7 @@
 /obj/item/toy/beach_ball/syndicate
 	icon_state = "ballsyndicate"
 	icon = 'modular_splurt/icons/misc/beach.dmi'
-	desc = "Hmm. This ball is a bit heavier and tougher than the others."
+	desc = "Хм. Этот мяч немного тяжелее и жестче остальных."
 
 /obj/item/toy/beach_ball/attackby(obj/item/I, mob/living/user)
 	if(istype(I, /obj/item/electropack/vibrator))

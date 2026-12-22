@@ -17,7 +17,7 @@
 //Crytek Nanosuit made by YoYoBatty
 /obj/item/clothing/under/syndicate/combat/nano
 	name = "nanosuit lining"
-	desc = "Foreign body resistant lining built below the nanosuit. Provides internal protection. Property of CryNet Systems."
+	desc = "Подкладка, устойчивая к инородным телам, расположена под нанокостюмом. Обеспечивает внутреннюю защиту. Собственность CryNet Systems."
 	resistance_flags = INDESTRUCTIBLE | FIRE_PROOF | ACID_PROOF | FREEZE_PROOF
 	item_flags = DROPDEL
 
@@ -28,7 +28,7 @@
 
 /obj/item/clothing/mask/gas/nano_mask
 	name = "nanosuit gas mask"
-	desc = "Operator mask. Property of CryNet Systems." //More accurate
+	desc = "Маска оператора. Собственность CryNet Systems." //More accurate
 	icon_state = "syndicate"
 	resistance_flags = INDESTRUCTIBLE | FIRE_PROOF | ACID_PROOF | FREEZE_PROOF
 	item_flags = DROPDEL
@@ -40,7 +40,7 @@
 
 /obj/item/clothing/shoes/combat/coldres/nano
 	name = "nanosuit boots"
-	desc = "Boots part of a nanosuit. Slip resistant. Property of CryNet Systems."
+	desc = "Сапоги — часть нанокостюма. Устойчив к скольжению. Собственность CryNet Systems."
 	clothing_flags = NOSLIP
 	gas_transfer_coefficient = 0.01
 	armor_type = /datum/armor/bio100
@@ -54,7 +54,7 @@
 
 /obj/item/clothing/gloves/tackler/combat/insulated/nano
 	name = "nanosuit gorilla gloves"
-	desc = "CryNet-issue guerrilla tackling gloves built into the nanosuit. Fireproof, shock resistant, and tuned for devastating rushes."
+	desc = "Перчатки для партизанских действий CryNet, встроенные в нанокостюм. Огнеупорный, ударопрочный и настроенный на разрушительные рывки."
 	resistance_flags = INDESTRUCTIBLE | FIRE_PROOF | ACID_PROOF | FREEZE_PROOF
 	gas_transfer_coefficient = 0.01
 	armor_type = /datum/armor/bio100
@@ -72,7 +72,7 @@
 
 /obj/item/radio/headset/syndicate/alt/nano
 	name = "\proper the nanosuit's bowman headset"
-	desc = "Operator communication headset. Property of CryNet Systems. ПКМ to toggle interface."
+	desc = "Гарнитура связи оператора. Собственность CryNet Systems. Нажмите ПКМ, чтобы переключить интерфейс."
 	icon_state = "syndie_headset"
 	item_state = "syndie_headset"
 	subspace_transmission = FALSE
@@ -102,7 +102,7 @@
 
 /obj/item/clothing/glasses/nano_goggles
 	name = "nanosuit goggles"
-	desc = "Goggles built for a nanosuit. Property of CryNet Systems. Includes a combo HUD, thermal vision and night vision."
+	desc = "Очки, созданные для нанокостюма. Собственность CryNet Systems. Включает комбинированный HUD, тепловизионное и ночное видение."
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/nanosuit/nanosuit_mob.dmi'
 	icon = 'modular_bluemoon/icons/mob/nanosuit/nanosuit.dmi'
 	icon_state = "nvgmesonnano"
@@ -175,7 +175,7 @@
 	icon_state = "nanosuit"
 	item_state = "nanosuit"
 	name = "nanosuit"
-	desc = "Some sort of alien future suit. It looks very robust. Property of CryNet Systems."
+	desc = "Какой-то инопланетный костюм будущего. Он выглядит очень прочным. Собственность CryNet Systems."
 	armor_type = /datum/armor/nano
 	brc_mitigation_bonus = 15  // BLUEMOON ADD
 	allowed = list(/obj/item/gun, /obj/item/melee, /obj/item/grenade, /obj/item/nullrod, /obj/item/ammo_box, /obj/item/ammo_casing, /obj/item/tank/internals)
@@ -589,7 +589,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/nano
 	name = "nanosuit helmet"
-	desc = "The cherry on top. Property of CryNet Systems."
+	desc = "Вишня сверху. Собственность CryNet Systems."
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/nanosuit/nanosuit_mob.dmi'
 	icon = 'modular_bluemoon/icons/mob/nanosuit/nanosuit.dmi'
 	icon_state = "nanohelmet"
@@ -1112,7 +1112,7 @@
 
 /obj/item/storage/box/syndie_kit/nanosuit
 	name = "\improper Crynet Systems kit"
-	desc = "Maximum Death."
+	desc = "Максимальная смерть."
 
 /obj/item/storage/box/syndie_kit/nanosuit/PopulateContents()
 	new /obj/item/clothing/suit/space/hardsuit/nano(src)
@@ -1147,7 +1147,7 @@
 
 /obj/item/tank/internals/emergency_oxygen/recharge
 	name = "self-filling miniature oxygen tank"
-	desc = "An oxygen tank that uses bluespace technology to replenish it's oxygen supply."
+	desc = "Кислородный баллон, в котором используется технология блюспейс для пополнения запаса кислорода."
 	volume = 3
 	icon_state = "emergency_tst"
 	item_flags = DROPDEL
@@ -1183,7 +1183,7 @@
 
 /mob/living/carbon/human/proc/Nanosuit_help()
 	set name = "Crytek Product Manual"
-	set desc = "You read through the manual..."
+	set desc = "Вы прочитали инструкцию..."
 	set category = "Nanosuit help"
 
 	to_chat(src, "<b><i>Welcome to CryNet Systems user manual 1.22 rev. 6618. Today we will learn about what your new piece of hardware has to offer.</i></b>")

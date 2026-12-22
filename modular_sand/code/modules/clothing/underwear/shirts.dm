@@ -1,6 +1,6 @@
 /obj/item/clothing/underwear/shirt
 	name = "shirt"
-	desc = "A shirt."
+	desc = "Рубашка."
 	icon_state = "undershirt"
 	under_type = /obj/item/clothing/underwear/shirt
 	body_parts_covered = CHEST | ARMS
@@ -11,7 +11,7 @@
 
 /obj/item/clothing/underwear/shirt/alien
 	name = "alien shirt"
-	desc = "I regret nothing."
+	desc = "Я ни о чем не жалею."
 	icon_state = "undershirt_alien"
 
 /obj/item/clothing/underwear/shirt/band
@@ -20,13 +20,13 @@
 
 /obj/item/clothing/underwear/shirt/bee
 	name = "bee shirt"
-	desc = "Bee yourself!"
+	desc = "Пчела сама!"
 	icon_state = "undershirt_bee"
 
 /obj/item/clothing/underwear/shirt/corset
 	slot_flags = ITEM_SLOT_TOP
 	name = "corset"
-	desc = "A support garment commonly worn to hold and train the torso into a desired shape, traditionally a smaller waist or larger bottom, for aesthetic or medical purposes, or support the breasts."
+	desc = "Поддерживающая одежда, которую обычно носят для удержания и придания туловищу желаемой формы (традиционно с меньшей талией или большим низом) в эстетических или медицинских целях или для поддержки груди."
 	body_parts_covered = CHEST
 	icon_state = "corset"
 
@@ -53,7 +53,7 @@
 /obj/item/clothing/underwear/shirt/bra
 	slot_flags = ITEM_SLOT_TOP
 	name = "bra"
-	desc = "A bra."
+	desc = "Бюстгальтер."
 	body_parts_covered = CHEST
 	icon_state = "bra"
 
@@ -63,17 +63,17 @@
 
 /obj/item/clothing/underwear/shirt/bra/babydoll
 	name = "babydoll"
-	desc = "A babydoll."
+	desc = "Куколка."
 	icon_state = "babydoll"
 
 /obj/item/clothing/underwear/shirt/bra/beekini
 	name = "bee-kini bra"
-	desc = "Buzz buzz."
+	desc = "Шум-шум."
 	icon_state = "bra_bee-kini"
 
 /obj/item/clothing/underwear/shirt/bra/bikini
 	name = "bikini"
-	desc = "A bikini."
+	desc = "Бикини."
 	body_parts_covered = CHEST | GROIN
 	icon_state = "swimming"
 
@@ -82,7 +82,7 @@
 	icon_state = "swimsuit"
 	icon = 'modular_bluemoon/icons/obj/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
-	desc = "A perfectly tailored swimsuit that fits the body and does not constrain you in any movements."
+	desc = "Идеально скроенный купальник, облегающий тело и не сковывающий вас ни в каких движениях."
 
 /obj/item/clothing/underwear/shirt/bra/bikini/swimsuit/ComponentInitialize()
 	. = ..()
@@ -95,7 +95,7 @@
 /obj/item/clothing/underwear/shirt/bra/bikini/swimsuit/horny
 	name = "polychromic slim~ swimsuit"
 	icon_state = "swimsuit_horny_alt"
-	desc = "A perfectly tailored swimsuit that fits the body and does not constrain you in any movements... With additional bottom mounting... I don't think you can put it on properly without plugging it in."
+	desc = "Идеально скроенный купальник, облегающий тело и не сковывающий ни в каких движениях... С дополнительным нижним креплением... Не думаю, что его можно будет правильно надеть, не вставив в розетку."
 
 /obj/item/clothing/underwear/shirt/bra/bikini/black
 	name = "black bikini"
@@ -111,7 +111,7 @@
 
 /obj/item/clothing/underwear/shirt/top
 	name = "top"
-	desc = "A top."
+	desc = "Топ."
 	slot_flags = ITEM_SLOT_TOP
 
 /obj/item/clothing/underwear/shirt/top/bra_binder
@@ -125,7 +125,7 @@
 
 /obj/item/clothing/underwear/shirt/bra/commie
 	name = "commie bra"
-	desc = "Seize the mammaries of production."
+	desc = "Захватить грудинки производства."
 	icon_state = "bra_commie"
 
 /obj/item/clothing/underwear/shirt/bra/fishnet
@@ -152,12 +152,12 @@
 
 /obj/item/clothing/underwear/shirt/bra/kinky
 	name = "kinky bra"
-	desc = "Kinky."
+	desc = "Странный."
 	icon_state = "bra_kinky"
 
 /obj/item/clothing/underwear/shirt/bra/neko
 	name = "neko bra"
-	desc = "Favored by cat \"girls\"."
+	desc = "В фаворе у кошко-\"девочек\"."
 	icon_state = "bra_neko"
 
 /obj/item/clothing/underwear/shirt/bra/sports
@@ -199,17 +199,17 @@
 
 /obj/item/clothing/underwear/shirt/bra/uk
 	name = "uk bra"
-	desc = "You got a loicense for those tiddies?"
+	desc = "У тебя есть лицензия на эти мелочи?"
 	icon_state = "bra_uk"
 
 /obj/item/clothing/underwear/shirt/bra/usa
 	name = "usa bra"
-	desc = "Not nearly as free as letting them bounce."
+	desc = "Не так бесплатно, как позволить им подпрыгивать."
 	icon_state = "bra_assblastusa"
 
 /obj/item/clothing/underwear/shirt/clown
 	name = "clown shirt"
-	desc = "HONK!"
+	desc = "ГУДОК!"
 	icon_state = "undershirt_clown"
 
 /obj/item/clothing/underwear/shirt/commie
@@ -218,7 +218,7 @@
 
 /obj/item/clothing/underwear/shirt/cowboy
 	name = "cowboy shirt"
-	desc = "Yee haw."
+	desc = "Дааа."
 	icon_state = "undershirt_cowboy"
 
 /obj/item/clothing/underwear/shirt/cowboy/navy
@@ -388,10 +388,10 @@
 
 /obj/item/clothing/underwear/shirt/uk
 	name = "uk shirt"
-	desc = "I'm running out of UK jokes."
+	desc = "У меня заканчиваются британские шутки."
 	icon_state = "undershirt_uk"
 
 /obj/item/clothing/underwear/shirt/usa
 	name = "usa shirt"
-	desc = "Freedom and obesity."
+	desc = "Свобода и ожирение."
 	icon_state = "undershirt_assblastusa"

@@ -1,6 +1,6 @@
 /obj/item/gun/energy/laser
 	name = "laser gun"
-	desc = "A basic energy-based laser gun that fires concentrated beams of light which pass through glass and thin metal."
+	desc = "Базовая энергетическая лазерная пушка, стреляющая концентрированными лучами света, проходящими через стекло и тонкий металл."
 	icon_state = "laser"
 	item_state = "laser"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -16,14 +16,14 @@
 /obj/item/gun/energy/laser/practice
 	name = "practice laser gun"
 	icon_state = "laser-p"
-	desc = "A modified version of the basic laser gun, this one fires less concentrated energy bolts designed for target practice."
+	desc = "Модифицированная версия обычного лазерного оружия, стреляющая менее концентрированными энергетическими импульсами для тренировок по мишеням."
 	ammo_type = list(/obj/item/ammo_casing/energy/laser/practice)
 	clumsy_check = 0
 	item_flags = NONE
 
 /obj/item/gun/energy/laser/practice/hyperburst
 	name = "toy hyper-burst launcher"
-	desc = "A toy laser with a unique beam shaping lens that projects harmless bolts capable of going through objects. Compatible with existing laser tag systems."
+	desc = "Игрушечный лазер с особой фокусирующей линзой. Выпускает безвредные лучи, проходящие сквозь предметы. Совместим с существующими системами лазертага."
 	ammo_type = list(/obj/item/ammo_casing/energy/laser/magtag)
 	icon_state = "toyburst"
 	obj_flags = NONE
@@ -39,19 +39,19 @@
 	name ="retro laser gun"
 	icon_state = "retro"
 	item_state = "laser_old"
-	desc = "An older model of the basic lasergun, no longer used by Nanotrasen's private security or military forces. Nevertheless, it is still quite deadly and easy to maintain, making it a favorite amongst pirates and other outlaws."
+	desc = "Старая модель лазерного пистолета, больше не используемая охраной и вооружёнными силами НаноТрейзен. Всё ещё смертоносен и прост в обслуживании, за что его любят пираты и другие преступники."
 	ammo_x_offset = 3
 
 /obj/item/gun/energy/laser/retro/old
 	name ="laser gun"
 	icon_state = "retro"
-	desc = "First generation lasergun, developed by Nanotrasen. Suffers from ammo issues but its unique ability to recharge its ammo without the need of a magazine helps compensate. You really hope someone has developed a better lasergun while you were in cryo."
+	desc = "Лазерный пистолет первого поколения от НаноТрейзен. Малый боезапас отчасти компенсируется возможностью подзарядки без смены магазина. Очень хочется верить, что за время вашего криосна кто-нибудь придумал лазерный пистолет получше."
 	ammo_type = list(/obj/item/ammo_casing/energy/lasergun/old)
 	ammo_x_offset = 3
 
 /obj/item/gun/energy/laser/hellgun
 	name ="hellfire laser gun"
-	desc = "A relic of a weapon, built before NT began installing regulators on its laser weaponry. This pattern of laser gun became infamous for the gruesome burn wounds it caused, and was quietly discontinued once it began to affect NT's reputation."
+	desc = "Оружейный реликт времён, когда НаноТрейзен ещё не ставила ограничители мощности на лазерное оружие. Эта модель прославилась чудовищными ожогами и была тихо снята с производства, когда начала портить репутацию компании."
 	icon_state = "hellgun"
 	item_state = "lasernew"
 	ammo_type = list(/obj/item/ammo_casing/energy/laser/hellfire)
@@ -60,7 +60,7 @@
 	name = "antique laser gun"
 	icon_state = "caplaser"
 	item_state = "caplaser"
-	desc = "This is an antique laser gun. All craftsmanship is of the highest quality. It is decorated with assistant leather and chrome. The object menaces with spikes of energy. On the item is an image of Space Station 13. The station is exploding."
+	desc = "Это старинный лазерный пистолет. Мастерство исполнения высочайшее. Он украшен кожей ассистента и хромом. Изделие угрожающе ощетинилось энергетическими шипами. На нём изображена Космическая станция 13. Станция взрывается."
 	force = 10
 	w_class = WEIGHT_CLASS_NORMAL
 	ammo_x_offset = 3
@@ -72,7 +72,7 @@
 
 /obj/item/gun/energy/laser/carbine
 	name = "laser carbine"
-	desc = "A ruggedized laser carbine featuring much higher capacity and improved handling when compared to a normal laser gun."
+	desc = "Усиленный лазерный карабин со значительно большим боезапасом и более удобным управлением, чем у обычного лазерного пистолета."
 	icon_state = "lasernew"
 	item_state = "laser-wielded"
 	slot_flags = ITEM_SLOT_BACK
@@ -94,13 +94,13 @@
 	name = "scatter shot laser rifle"
 	icon_state = "lasercannon"
 	item_state = "laser"
-	desc = "An industrial-grade heavy-duty laser rifle with a modified laser lens to scatter its shot into multiple smaller lasers. The inner-core can self-charge for theoretically infinite use."
+	desc = "Мощная лазерная винтовка промышленного класса. Модифицированная линза разделяет выстрел на несколько слабых лучей, а самозаряжающийся источник питания теоретически позволяет стрелять бесконечно."
 	ammo_type = list(/obj/item/ammo_casing/energy/laser/scatter, /obj/item/ammo_casing/energy/laser)
 	shaded_charge = FALSE
 
 /obj/item/gun/energy/laser/cyborg
 	can_charge = FALSE
-	desc = "An energy-based laser gun that draws power from the cyborg's internal energy cell directly. So this is what freedom looks like?"
+	desc = "Лазерное оружие, питающееся напрямую от внутреннего аккумулятора киборга. Так вот как выглядит свобода?"
 	icon = 'icons/obj/items_cyborg.dmi'
 	icon_state = "laser_cyborg"
 	selfcharge = EGUN_SELFCHARGE_BORG
@@ -116,7 +116,7 @@
 
 /obj/item/gun/energy/laser/scatter
 	name = "scatter laser gun"
-	desc = "A laser gun equipped with a refraction kit that spreads bolts."
+	desc = "Лазерное оружие с преломляющей оптикой, рассеивающей лучи."
 	ammo_type = list(/obj/item/ammo_casing/energy/laser/scatter, /obj/item/ammo_casing/energy/laser)
 
 /obj/item/gun/energy/laser/scatter/shotty
@@ -124,7 +124,7 @@
 	icon = 'icons/obj/guns/projectile.dmi'
 	icon_state = "cshotgun"
 	item_state = "shotgun"
-	desc = "A combat shotgun gutted and refitted with an internal laser system. Can switch between taser and scattered disabler shots."
+	desc = "Боевой дробовик, чьи внутренности заменены лазерной системой. Переключается между электрошоковыми выстрелами и веером лучей дизейблера."
 	shaded_charge = 0
 	pin = /obj/item/firing_pin/implant/mindshield
 	ammo_type = list(/obj/item/ammo_casing/energy/laser/scatter/disabler, /obj/item/ammo_casing/energy/electrode)
@@ -133,7 +133,7 @@
 
 /obj/item/gun/energy/lasercannon
 	name = "accelerator laser cannon"
-	desc = "An advanced laser cannon that does more damage the farther away the target is."
+	desc = "Усовершенствованная лазерная пушка, которая наносит тем больше урона, чем дальше находится цель."
 	icon_state = "lasercannon"
 	item_state = "lasernew"
 	w_class = WEIGHT_CLASS_BULKY
@@ -162,7 +162,7 @@
 
 /obj/item/gun/energy/xray
 	name = "\improper X-ray laser gun"
-	desc = "A high-power laser gun capable of expelling concentrated X-ray blasts that pass through multiple soft targets and heavier materials."
+	desc = "Мощное лазерное оружие, испускающее концентрированные рентгеновские импульсы, которые пробивают несколько небронированных целей и более плотные материалы."
 	icon_state = "xray"
 	item_state = null
 	ammo_type = list(/obj/item/ammo_casing/energy/xray)
@@ -174,7 +174,7 @@
 /obj/item/gun/energy/laser/bluetag
 	name = "laser tag gun"
 	icon_state = "bluetag"
-	desc = "A retro laser gun modified to fire harmless blue beams of light. Sound effects included!"
+	desc = "Ретро-лазерный пистолет, модифицированный для стрельбы безвредными синими лучами света. Звуковые эффекты включены!"
 	ammo_type = list(/obj/item/ammo_casing/energy/laser/bluetag)
 	item_flags = NONE
 	clumsy_check = FALSE
@@ -188,7 +188,7 @@
 /obj/item/gun/energy/laser/redtag
 	name = "laser tag gun"
 	icon_state = "redtag"
-	desc = "A retro laser gun modified to fire harmless beams red of light. Sound effects included!"
+	desc = "Ретро-лазерная пушка, модифицированная для стрельбы безвредными лучами красного света. Звуковые эффекты включены!"
 	ammo_type = list(/obj/item/ammo_casing/energy/laser/redtag)
 	item_flags = NONE
 	clumsy_check = FALSE
@@ -201,7 +201,7 @@
 
 /obj/item/gun/energy/laser/redtag/hitscan/chaplain
 	name = "\improper holy lasrifle"
-	desc = "A lasrifle from the old Imperium. This one seems to be blessed by techpriests."
+	desc = "Лазерная винтовка старого Империума. Похоже, её благословили техножрецы."
 	icon_state = "LaserAK"
 	item_state = null
 	force = 14
@@ -260,7 +260,7 @@
 
 /obj/item/gun/energy/laser/hellgun/immolator
 	name = "Immolator laser gun"
-	desc = "A modified laser gun, shooting highly concetrated beams with higher intensity that ignites the target, for the cost of draining more power per shot"
+	desc = "Модифицированная лазерная пушка, стреляющая концентрированными лучами с более высокой интенсивностью, которые воспламеняют цель, за счет большего расхода энергии за выстрел."
 	icon_state = "immolator"
 	item_state = "immolator-wielded"
 	slot_flags = ITEM_SLOT_BACK
@@ -288,7 +288,7 @@
 
 /obj/item/gun/energy/laser/hellgun/immolator/multi //Щит спавн для ОБР
 	name = "multi lens immolator cannon"
-	desc = "A large laser cannon, similar to the Immolator Laser, with toggleable firemodes. It is frequently used by military-like forces through Nanotrasen."
+	desc = "Большая лазерная пушка с переключаемыми режимами огня, похожая на «Испепелитель». Часто используется военизированными формированиями НаноТрейзен."
 	icon_state = "multilensimmolator"
 	item_state = "immolator-wielded"
 	ammo_type = list(/obj/item/ammo_casing/energy/laser/hellfire/immolator)

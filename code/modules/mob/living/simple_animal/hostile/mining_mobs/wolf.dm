@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/asteroid/wolf
 	name = "white wolf"
-	desc = "A beast that survives by feasting on weaker opponents, they're much stronger with numbers."
+	desc = "Зверь, который выживает, питаясь более слабыми противниками, он намного сильнее численно."
 	icon = 'icons/mob/icemoon/icemoon_monsters.dmi'
 	icon_state = "whitewolf"
 	icon_living = "whitewolf"

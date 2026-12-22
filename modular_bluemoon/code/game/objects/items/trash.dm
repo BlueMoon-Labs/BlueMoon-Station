@@ -76,7 +76,7 @@ GLOBAL_LIST_INIT(gauze_trash_icon_kinds, list(
 
 /obj/item/trash/fried_vox // Bluemoon ADD
 	name = "\improper Kentucky Fried Vox bucket"
-	desc = "An empty Kentucky Fried Vox bucket. You could wear it as a hat."
+	desc = "Пустое ведро Kentucky Fried Vox. Вы можете носить его как шляпу."
 	icon = 'modular_bluemoon/icons/obj/food/vox_food.dmi'
 	icon_state = "fried_vox_empty"
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/misc/vox_food_lefthand.dmi'

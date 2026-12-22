@@ -134,7 +134,7 @@ GLOBAL_LIST_INIT(dye_registry, list(
 
 /obj/machinery/washing_machine
 	name = "washing machine"
-	desc = "Gets rid of those pesky bloodstains, or your money back!"
+	desc = "Избавьтесь от надоедливых пятен крови или верните свои деньги!"
 	icon = 'icons/obj/machines/washing_machine.dmi'
 	icon_state = "wm_1_0"
 	density = TRUE
@@ -244,7 +244,7 @@ GLOBAL_LIST_INIT(dye_registry, list(
 			inhand_x_dimension = initial(target_type.inhand_x_dimension)
 			inhand_y_dimension = initial(target_type.inhand_y_dimension)
 			name = initial(target_type.name)
-			desc = "[initial(target_type.desc)] The colors look a little dodgy."
+			desc = "[initial(target_type.desc)] Цвета выглядят немного странно."
 			return target_type //successfully "appearance copy" dyed something; returns the target type as a hacky way of extending
 	add_atom_colour(dye_color, FIXED_COLOUR_PRIORITY)
 	return FALSE

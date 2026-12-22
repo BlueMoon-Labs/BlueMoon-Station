@@ -1,6 +1,6 @@
 /obj/item/clothing/head/hooded/ablative
     name = "ablative hood"
-    desc = "Hood hopefully belonging to an ablative trenchcoat. Includes a visor for cool-o-vision."
+    desc = "Капюшон, возможно, принадлежит абляционному плащу. В комплект входит козырек для лучшего обзора."
     icon_state = "ablativehood"
     flags_inv = HIDEHAIR|HIDEEARS
     strip_delay = 30
@@ -16,7 +16,7 @@
 
 /obj/item/clothing/suit/hooded/ablative
     name = "ablative trenchcoat"
-    desc = "Experimental trenchcoat specially crafted to reflect and absorb laser and disabler shots. Don't expect it to do all that much against an axe or a shotgun, however."
+    desc = "Экспериментальный плащ, специально созданный для отражения и поглощения лазерных и дизейблерных выстрелов. Однако не ожидайте, что он будет так эффективен против топора или дробовика."
     icon_state = "ablativecoat"
     body_parts_covered = CHEST|GROIN|LEGS|ARMS
     armor_type = /datum/armor/ablative

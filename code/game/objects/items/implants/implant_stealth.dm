@@ -1,13 +1,13 @@
 /obj/item/implant/stealth
 	name = "S3 implant"
-	desc = "Allows you to be hidden in plain sight."
+	desc = "Позволяет спрятаться на виду."
 	actions_types = list(/datum/action/item_action/agent_box)
 
 //Box Object
 
 /obj/structure/closet/cardboard/agent
 	name = "inconspicious box"
-	desc = "It's so normal that you didn't notice it before."
+	desc = "Это настолько нормально, что вы не замечали этого раньше."
 	icon_state = "agentbox"
 	max_integrity = 1
 	use_mob_movespeed = TRUE

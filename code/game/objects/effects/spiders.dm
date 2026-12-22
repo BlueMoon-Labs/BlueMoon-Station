@@ -2,7 +2,7 @@
 /obj/structure/spider
 	name = "web"
 	icon = 'icons/effects/effects.dmi'
-	desc = "It's stringy and sticky."
+	desc = "Он вязкий и липкий."
 	anchored = TRUE
 	density = FALSE
 	max_integrity = 15
@@ -87,7 +87,7 @@
 
 /obj/structure/spider/eggcluster
 	name = "egg cluster"
-	desc = "They seem to pulse slightly with an inner life."
+	desc = "Кажется, что в них слегка пульсирует внутренняя жизнь."
 	icon_state = "eggs"
 	var/amount_grown = 0
 	var/player_spiders = 0
@@ -120,7 +120,7 @@
 
 /obj/structure/spider/spiderling
 	name = "spiderling"
-	desc = "It never stays still for long."
+	desc = "Оно никогда не остается на месте надолго."
 	icon_state = "spiderling"
 	anchored = FALSE
 	layer = PROJECTILE_HIT_THRESHHOLD_LAYER
@@ -321,7 +321,7 @@
 
 /obj/structure/spider/cocoon
 	name = "cocoon"
-	desc = "Something wrapped in silky spider web."
+	desc = "Что-то завернутое в шелковистую паутину."
 	icon_state = "cocoon1"
 	max_integrity = 60
 

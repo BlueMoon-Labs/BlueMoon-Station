@@ -5,7 +5,7 @@
 //Elite mining mobs
 /mob/living/simple_animal/hostile/asteroid/elite
 	name = "elite"
-	desc = "An elite monster, found in one of the strange tumors on lavaland."
+	desc = "Элитный монстр, найденный в одной из странных опухолей в стране лавы."
 	icon = 'icons/mob/lavaland/lavaland_elites.dmi'
 	faction = list("boss")
 	robust_searching = TRUE
@@ -154,7 +154,7 @@ While using this makes the system rely on OnFire, it still gives options for tim
 
 /obj/structure/elite_tumor
 	name = "pulsing tumor"
-	desc = "An odd, pulsing tumor sticking out of the ground.  You feel compelled to reach out and touch it..."
+	desc = "Странная пульсирующая опухоль, торчащая из земли.  Вы чувствуете необходимость протянуть руку и прикоснуться к нему..."
 	armor_type = /datum/armor/secure_and_special_objects
 	resistance_flags = INDESTRUCTIBLE
 	var/activity = TUMOR_INACTIVE
@@ -178,7 +178,7 @@ While using this makes the system rely on OnFire, it still gives options for tim
 /obj/item/gps/internal/elite
 	icon_state = null
 	gpstag = "Menacing Signal"
-	desc = "You're not quite sure how a signal can be menacing."
+	desc = "Вы не совсем понимаете, почему сигнал может быть опасным."
 	invisibility = 100
 
 /obj/structure/elite_tumor/on_attack_hand(mob/user, act_intent = user.a_intent, unarmed_attack_flags)
@@ -271,7 +271,7 @@ While using this makes the system rely on OnFire, it still gives options for tim
 		icon_state = "advanced_tumor"
 		boosted = TRUE
 		light_range = 6
-		desc = "[desc]  This one seems to glow with a strong intensity."
+		desc = "[desc] Кажется, этот светится очень ярко."
 		qdel(core)
 		return TRUE
 
@@ -352,7 +352,7 @@ While using this makes the system rely on OnFire, it still gives options for tim
 
 /obj/item/tumor_shard
 	name = "tumor shard"
-	desc = "A strange, sharp, crystal shard from an odd tumor on Lavaland.  Stabbing the corpse of a lavaland elite with this will revive them, assuming their soul still lingers.  Revived lavaland elites only have half their max health, but are completely loyal to their reviver."
+	desc = "Странный острый осколок кристалла странной опухоли в Лавалэнде.  Удар этим ножом по трупу элиты лавовых земель оживит их, если предположить, что их душа все еще жива.  У возрожденной элиты лавовых земель только половина максимального здоровья, но они полностью преданы своему возродителю."
 	icon = 'icons/obj/lavaland/artefacts.dmi'
 	icon_state = "crevice_shard"
 	lefthand_file = 'icons/mob/inhands/equipment/tools_lefthand.dmi'
@@ -385,7 +385,7 @@ While using this makes the system rely on OnFire, it still gives options for tim
 			to_chat(E, "<span class='boldnotice'>[policy]</span>")
 		E.maxHealth = E.maxHealth * 0.5
 		E.health = E.maxHealth
-		E.desc = "[E.desc]  However, this one appears appears less wild in nature, and calmer around people."
+		E.desc = "[E.desc] Однако по своей природе этот кажется менее диким и более спокойным среди людей."
 		E.sentience_type = SENTIENCE_ORGANIC
 		E.owner = user
 		qdel(src)

@@ -1,5 +1,5 @@
 /obj/structure/closet/crate/secure/radiation
-	desc = "A crate with a lock on it and with radiation sign on it to store all of your uranium rods."
+	desc = "Ящик с замком и знаком радиации для хранения всех ваших урановых стержней."
 	name = "secure radiation crate"
 	icon = 'modular_bluemoon/icons/obj/crates.dmi'
 	icon_state = "radiation_secure_crate"

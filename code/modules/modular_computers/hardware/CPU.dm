@@ -3,7 +3,7 @@
 
 /obj/item/computer_hardware/processor_unit
 	name = "processor board"
-	desc = "A standard CPU board used in most computers. It can run up to three programs simultaneously."
+	desc = "Стандартная плата ЦП, используемая в большинстве компьютеров. Он может запускать до трех программ одновременно."
 	icon_state = "cpuboard"
 	w_class = WEIGHT_CLASS_SMALL
 	power_usage = 50
@@ -17,7 +17,7 @@
 
 /obj/item/computer_hardware/processor_unit/small
 	name = "microprocessor"
-	desc = "A miniaturised CPU used in portable devices. It can run up to two programs simultaneously."
+	desc = "Миниатюрный процессор, используемый в портативных устройствах. Он может запускать до двух программ одновременно."
 	icon_state = "cpu"
 	w_class = WEIGHT_CLASS_TINY
 	power_usage = 25
@@ -25,7 +25,7 @@
 
 /obj/item/computer_hardware/processor_unit/photonic
 	name = "photonic processor board"
-	desc = "An advanced experimental CPU board that uses photonic core instead of regular circuitry. It can run up to five programs simultaneously, but uses a lot of power."
+	desc = "Усовершенствованная экспериментальная плата ЦП, в которой вместо обычной схемы используется фотонное ядро. Он может запускать до пяти программ одновременно, но потребляет много энергии."
 	icon_state = "cpuboard_super"
 	w_class = WEIGHT_CLASS_SMALL
 	power_usage = 250
@@ -33,7 +33,7 @@
 
 /obj/item/computer_hardware/processor_unit/photonic/small
 	name = "photonic microprocessor"
-	desc = "An advanced miniaturised CPU for use in portable devices. It uses photonic core instead of regular circuitry. It can run up to three programs simultaneously."
+	desc = "Усовершенствованный миниатюрный процессор для использования в портативных устройствах. Вместо обычной схемы здесь используется фотонное ядро. Он может запускать до трех программ одновременно."
 	icon_state = "cpu_super"
 	w_class = WEIGHT_CLASS_TINY
 	power_usage = 75

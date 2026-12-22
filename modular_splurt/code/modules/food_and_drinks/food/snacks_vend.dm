@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/food/snacks/jellybean
 	name = "jelly bean"
-	desc = "A rather large sized, colorful bean full of sugar."
+	desc = "Довольно крупные, красочные бобы, наполненные сахаром."
 	icon_state = "bean_template"
 	icon = 'modular_splurt/icons/obj/food/food.dmi'
 	bitesize = 4
@@ -94,7 +94,7 @@
 	filling_color = possible_colors[chosen_color]
 
 /obj/item/reagent_containers/food/snacks/jellybean/lewd
-	desc = "A rather large sized, colorful bean full of sugar... or not...?"
+	desc = "Довольно крупная, красочная фасоль, полная сахара... или нет...?"
 
 /obj/item/reagent_containers/food/snacks/jellybean/lewd/Initialize(mapload)
 	if(!prob(50))
@@ -129,7 +129,7 @@
 
 /obj/item/storage/fancy/jellybean_bowl
 	name = "jelly bean bowl"
-	desc = "It says \"take three\""
+	desc = "Там написано \"возьми три\""
 	icon = 'modular_splurt/icons/obj/food/food.dmi'
 	icon_state = "bowl_beans"
 	icon_type = "jelly bean"
@@ -191,7 +191,7 @@
 
 /obj/item/storage/fancy/jellybean_pack
 	name = "Mystery Beans"
-	desc = "A pack full of jelly beans! It says there's a 50/50 chance of finding candy or... something else."
+	desc = "Полная пачка желейных конфет! Там написано, что вероятность найти конфету или... что-то еще составляет 50/50."
 	icon = 'modular_splurt/icons/obj/food/food.dmi'
 	icon_state = "bean_bag"
 	icon_type = "jelly bean"
@@ -214,7 +214,7 @@
 	name = "\improper Old Glory sunflower seeds"
 	icon_state = "sfseeds"
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
-	desc = "Sunflower seeds grown in the land of the free."
+	desc = "Семена подсолнечника, выращенные в стране свободной."
 	trash = /obj/item/trash/sfseeds
 	list_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/sodiumchloride = 3)
 	junkiness = 20

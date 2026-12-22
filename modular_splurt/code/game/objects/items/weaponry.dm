@@ -1,6 +1,6 @@
 /obj/item/bdsm_whip
 	name = "bdsm whip"
-	desc = "A less lethal version of the whip the librarian has. Still hurts, but just the way you like it."
+	desc = "Менее смертоносная версия кнута, который есть у библиотекаря. Все еще больно, но так, как тебе нравится."
 	icon_state = "whip"
 	item_state = "crop"
 	lefthand_file = 'modular_splurt/icons/mob/inhands/weapons/melee_lefthand.dmi'
@@ -16,7 +16,7 @@
 /obj/item/bdsm_whip/ridingcrop
 	name = "riding crop"
 	icon = 'modular_splurt/icons/obj/items_and_weapons.dmi'
-	desc = "For teaching a lesson in a more compact fashion."
+	desc = "Для более компактного проведения урока."
 	icon_state = "ridingcrop"
 	force = 30
 
@@ -31,7 +31,7 @@
 
 /obj/item/khopesh
 	name = "khopesh"
-	desc = "An sickle-shaped sword that evolved from battle axes"
+	desc = "Серповидный меч, произошедший от боевых топоров."
 	icon_state = "khopesh"
 	item_state = "khopesh"
 	icon = 'modular_splurt/icons/obj/items_and_weapons.dmi'

@@ -1,7 +1,7 @@
 // Poppy
 /obj/item/seeds/poppy
 	name = "pack of poppy seeds"
-	desc = "These seeds grow into poppies."
+	desc = "Из этих семян вырастают маки."
 	icon_state = "seed-poppy"
 	species = "poppy"
 	plantname = "Poppy Plants"
@@ -20,7 +20,7 @@
 /obj/item/reagent_containers/food/snacks/grown/poppy
 	seed = /obj/item/seeds/poppy
 	name = "poppy"
-	desc = "Long-used as a symbol of rest, peace, and death."
+	desc = "Издавна использовался как символ покоя, мира и смерти."
 	icon_state = "poppy"
 	slot_flags = ITEM_SLOT_HEAD
 	filling_color = "#FF6347"
@@ -32,7 +32,7 @@
 // Lily
 /obj/item/seeds/poppy/lily
 	name = "pack of lily seeds"
-	desc = "These seeds grow into lilies."
+	desc = "Из этих семян вырастают лилии."
 	icon_state = "seed-lily"
 	species = "lily"
 	plantname = "Lily Plants"
@@ -42,14 +42,14 @@
 /obj/item/reagent_containers/food/snacks/grown/poppy/lily
 	seed = /obj/item/seeds/poppy/lily
 	name = "lily"
-	desc = "A beautiful orange flower."
+	desc = "Красивый оранжевый цветок."
 	icon_state = "lily"
 	tastes = list("pelts " = 1)
 	filling_color = "#FFA500"
 
 /obj/item/seeds/poppy/lily/trumpet
 	name = "pack of spaceman's trumpet seeds"
-	desc = "A plant sculped by extensive genetic engineering. The spaceman's trumpet is said to bear no resemblance to its wild ancestors. Inside NT AgriSci circles it is better known as NTPW-0372."
+	desc = "Растение, созданное с помощью обширной генной инженерии. Говорят, что труба космонавта не имеет никакого сходства со своими дикими предками. В кругах NT AgriSci он более известен как NTPW-0372."
 	icon_state = "seed-trumpet"
 	species = "spacemanstrumpet"
 	plantname = "Spaceman's Trumpet Plant"
@@ -79,7 +79,7 @@
 /obj/item/reagent_containers/food/snacks/grown/trumpet
 	seed = /obj/item/seeds/poppy/lily/trumpet
 	name = "spaceman's trumpet"
-	desc = "A vivid flower that smells faintly of freshly cut grass. Touching the flower seems to stain the skin some time after contact, yet most other surfaces seem to be unaffected by this phenomenon."
+	desc = "Яркий цветок со слабым запахом свежескошенной травы. Прикосновение к цветку через некоторое время после контакта приводит к окрашиванию кожи, однако на большинство других поверхностей это явление не влияет."
 	icon_state = "spacemanstrumpet"
 	filling_color = "#FF6347"
 	bitesize_mod = 3
@@ -88,7 +88,7 @@
 // Geranium
 /obj/item/seeds/poppy/geranium
 	name = "pack of geranium seeds"
-	desc = "These seeds grow into geranium."
+	desc = "Из этих семян вырастает герань."
 	icon_state = "seed-geranium"
 	species = "geranium"
 	plantname = "Geranium Plants"
@@ -98,7 +98,7 @@
 /obj/item/reagent_containers/food/snacks/grown/poppy/geranium
 	seed = /obj/item/seeds/poppy/geranium
 	name = "geranium"
-	desc = "A beautiful blue flower."
+	desc = "Красивый синий цветок."
 	icon_state = "geranium"
 	filling_color = "#008B8B"
 	tastes = list("pelts " = 1)
@@ -106,7 +106,7 @@
 // Harebell
 /obj/item/seeds/harebell
 	name = "pack of harebell seeds"
-	desc = "These seeds grow into pretty little flowers."
+	desc = "Из этих семян вырастают красивые маленькие цветы."
 	icon_state = "seed-harebell"
 	species = "harebell"
 	plantname = "Harebells"
@@ -125,7 +125,7 @@
 /obj/item/reagent_containers/food/snacks/grown/harebell
 	seed = /obj/item/seeds/harebell
 	name = "harebell"
-	desc = "\"I'll sweeten thy sad grave: thou shalt not lack the flower that's like thy face, pale primrose, nor the azured hare-bell, like thy veins; no, nor the leaf of eglantine, whom not to slander, out-sweeten'd not thy breath.\""
+	desc = "\"Я подслащу твою печальную могилу: ты не будешь лишен цветка, подобного твоему лицу, бледной примулы, ни лазурного заячьего колокольчика, подобного твоим венам; нет, ни лист шиповника, на которого нельзя клеветать, не подсластит твое дыхание. \""
 	icon_state = "harebell"
 	tastes = list("salt" = 1)
 	slot_flags = ITEM_SLOT_HEAD
@@ -136,7 +136,7 @@
 // Sunflower
 /obj/item/seeds/sunflower
 	name = "pack of sunflower seeds"
-	desc = "These seeds grow into sunflowers."
+	desc = "Из этих семян вырастают подсолнухи."
 	icon_state = "seed-sunflower"
 	species = "sunflower"
 	plantname = "Sunflowers"
@@ -154,7 +154,7 @@
 /obj/item/grown/sunflower // FLOWER POWER!
 	seed = /obj/item/seeds/sunflower
 	name = "sunflower"
-	desc = "It's beautiful! A certain person might beat you to death if you trample these."
+	desc = "Это красиво! Определенный человек может забить вас до смерти, если вы их растопчете."
 	icon_state = "sunflower"
 	lefthand_file = 'icons/mob/inhands/weapons/plants_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/plants_righthand.dmi'
@@ -174,7 +174,7 @@
 // Moonflower
 /obj/item/seeds/sunflower/moonflower
 	name = "pack of moonflower seeds"
-	desc = "These seeds grow into moonflowers."
+	desc = "Из этих семян вырастают лунные цветы."
 	icon_state = "seed-moonflower"
 	lefthand_file = 'icons/mob/inhands/misc/food_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/misc/food_righthand.dmi'
@@ -191,7 +191,7 @@
 /obj/item/reagent_containers/food/snacks/grown/moonflower
 	seed = /obj/item/seeds/sunflower/moonflower
 	name = "moonflower"
-	desc = "Store in a location at least 50 yards away from werewolves."
+	desc = "Храните в месте, находящемся на расстоянии не менее 50 ярдов от оборотней."
 	icon_state = "moonflower"
 	slot_flags = ITEM_SLOT_HEAD
 	filling_color = "#E6E6FA"
@@ -202,7 +202,7 @@
 // Novaflower
 /obj/item/seeds/sunflower/novaflower
 	name = "pack of novaflower seeds"
-	desc = "These seeds grow into novaflowers."
+	desc = "Из этих семян вырастают новые цветы."
 	icon_state = "seed-novaflower"
 	species = "novaflower"
 	plantname = "Novaflowers"
@@ -216,7 +216,7 @@
 /obj/item/grown/novaflower
 	seed = /obj/item/seeds/sunflower/novaflower
 	name = "novaflower"
-	desc = "These beautiful flowers have a crisp smokey scent, like a summer bonfire."
+	desc = "Эти красивые цветы имеют свежий дымный аромат, напоминающий летний костер."
 	icon_state = "novaflower"
 	lefthand_file = 'icons/mob/inhands/weapons/plants_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/plants_righthand.dmi'
@@ -264,7 +264,7 @@
 // Beebalm
 /obj/item/seeds/bee_balm
 	name = "pack of Bee Balm seeds"
-	desc = "These seeds grow into Bee Balms."
+	desc = "Из этих семян получаются пчелиные бальзамы."
 	icon_state = "seed-bee_balm"
 	species = "bee_balm"
 	plantname = "Bee Balm Buds"
@@ -283,7 +283,7 @@
 /obj/item/reagent_containers/food/snacks/grown/bee_balm
 	seed = /obj/item/seeds/bee_balm
 	name = "bee balm"
-	desc = "A flower used for medical antiseptic in history."
+	desc = "Цветок, использовавшийся в истории в качестве медицинского антисептика."
 	icon_state = "bee_balm"
 	filling_color = "#FF6347"
 	bitesize_mod = 8
@@ -293,7 +293,7 @@
 // Beebalm
 /obj/item/seeds/bee_balm/honey_balm
 	name = "pack of Honey Balm seeds"
-	desc = "These seeds grow into Honey Balms."
+	desc = "Из этих семян получаются медовые бальзамы."
 	icon_state = "seed-honey_balm"
 	species = "honey_balm"
 	plantname = "Honey Balm Pods"
@@ -312,7 +312,7 @@
 /obj/item/reagent_containers/food/snacks/grown/bee_balm/honey
 	seed = /obj/item/seeds/bee_balm/honey_balm
 	name = "honey balm"
-	desc = "A large honey filled pod of a flower."
+	desc = "Большой стручок цветка, наполненный медом."
 	icon_state = "honey_balm"
 	filling_color = "#FF6347"
 	bitesize_mod = 8

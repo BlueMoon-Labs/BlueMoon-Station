@@ -59,7 +59,7 @@
 "ct" = (
 /obj/structure/closet/syndicate{
 	anchored = 1;
-	desc = "A basic closet for all your villainous needs.";
+	desc = "Простой шкаф для всех ваших злодейских нужд.";
 	locked = 1;
 	name = "Closet";
 	req_access = list(150);
@@ -71,7 +71,7 @@
 "cw" = (
 /obj/structure/closet/syndicate{
 	anchored = 1;
-	desc = "A basic closet for all your villainous needs.";
+	desc = "Простой шкаф для всех ваших злодейских нужд.";
 	locked = 1;
 	name = "Closet";
 	req_access = list(150);
@@ -385,7 +385,7 @@
 /area/virtual_domain)
 "pz" = (
 /obj/machinery/computer/security{
-	desc = "Used to access interrogation room camera.";
+	desc = "Используется для доступа к камере в комнате для допросов.";
 	dir = 8;
 	name = "Ship cameras console";
 	network = list("fsc","fsci");
@@ -451,7 +451,7 @@
 "rM" = (
 /obj/structure/closet/syndicate{
 	anchored = 1;
-	desc = "A basic closet for all your villainous needs.";
+	desc = "Простой шкаф для всех ваших злодейских нужд.";
 	locked = 1;
 	name = "Closet";
 	req_access = list(150);
@@ -484,7 +484,7 @@
 "sH" = (
 /obj/structure/closet/syndicate{
 	anchored = 1;
-	desc = "A basic closet for all your villainous needs.";
+	desc = "Простой шкаф для всех ваших злодейских нужд.";
 	locked = 1;
 	name = "Closet";
 	req_access = list(150);
@@ -578,7 +578,7 @@
 "xJ" = (
 /obj/structure/closet/syndicate{
 	anchored = 1;
-	desc = "A basic closet for all your villainous needs.";
+	desc = "Простой шкаф для всех ваших злодейских нужд.";
 	locked = 1;
 	name = "Closet";
 	req_access = list(150);
@@ -666,7 +666,7 @@
 "Ci" = (
 /obj/structure/closet/syndicate{
 	anchored = 1;
-	desc = "A basic closet for all your villainous needs.";
+	desc = "Простой шкаф для всех ваших злодейских нужд.";
 	locked = 1;
 	name = "Closet";
 	req_access = list(150);
@@ -696,7 +696,7 @@
 "CR" = (
 /obj/structure/closet/syndicate{
 	anchored = 1;
-	desc = "A basic closet for all your villainous needs.";
+	desc = "Простой шкаф для всех ваших злодейских нужд.";
 	locked = 1;
 	name = "Closet";
 	req_access = list(150);
@@ -903,7 +903,7 @@
 "Mc" = (
 /obj/structure/closet/syndicate{
 	anchored = 1;
-	desc = "A basic closet for all your villainous needs.";
+	desc = "Простой шкаф для всех ваших злодейских нужд.";
 	locked = 1;
 	name = "Closet";
 	req_access = list(150);
@@ -918,7 +918,7 @@
 "Mm" = (
 /obj/structure/closet/syndicate{
 	anchored = 1;
-	desc = "A basic closet for all your villainous needs.";
+	desc = "Простой шкаф для всех ваших злодейских нужд.";
 	locked = 1;
 	name = "Closet";
 	req_access = list(150);
@@ -994,7 +994,7 @@
 	},
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/grunge{
-	desc = "Vault airlock preventing air from going out.";
+	desc = "Шлюзовый шлюз, предотвращающий выход воздуха.";
 	name = "Syndicate Vault Airlock"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
@@ -1055,7 +1055,7 @@
 "Sd" = (
 /obj/structure/closet/syndicate{
 	anchored = 1;
-	desc = "A basic closet for all your villainous needs.";
+	desc = "Простой шкаф для всех ваших злодейских нужд.";
 	locked = 1;
 	name = "Closet";
 	req_access = list(150);

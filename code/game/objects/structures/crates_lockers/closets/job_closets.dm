@@ -2,7 +2,7 @@
 
 /obj/structure/closet/gmcloset
 	name = "formal closet"
-	desc = "It's a storage unit for formal clothing."
+	desc = "Это хранилище для официальной одежды."
 	icon_door = "black"
 
 /obj/structure/closet/gmcloset/PopulateContents()
@@ -32,7 +32,7 @@
 
 /obj/structure/closet/chefcloset
 	name = "\proper chef's closet"
-	desc = "It's a storage unit for foodservice garments and mouse traps."
+	desc = "Это склад одежды для предприятий общественного питания и мышеловок."
 	icon_door = "black"
 
 /obj/structure/closet/chefcloset/PopulateContents()
@@ -57,7 +57,7 @@
 
 /obj/structure/closet/jcloset
 	name = "custodial closet"
-	desc = "It's a storage unit for janitorial clothes and gear."
+	desc = "Это хранилище для уборочной одежды и инвентаря."
 	icon_door = "mixed"
 
 /obj/structure/closet/jcloset/PopulateContents()
@@ -83,7 +83,7 @@
 
 /obj/structure/closet/lawcloset
 	name = "legal closet"
-	desc = "It's a storage unit for courtroom apparel and items."
+	desc = "Это хранилище для судебной одежды и предметов."
 	icon_door = "blue"
 
 /obj/structure/closet/lawcloset/PopulateContents()
@@ -104,7 +104,7 @@
 
 /obj/structure/closet/wardrobe/chaplain_black
 	name = "chapel wardrobe"
-	desc = "It's a storage unit for Nanotrasen-approved religious attire."
+	desc = "Это хранилище для религиозной одежды, одобренной НаноТрейзен."
 	icon_door = "black"
 
 /obj/structure/closet/wardrobe/chaplain_black/PopulateContents()

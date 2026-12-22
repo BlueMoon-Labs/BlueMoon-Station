@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/pill
 	name = "pill"
-	desc = "A tablet or capsule."
+	desc = "Таблетка или капсула."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "pill"
 	item_state = "pill"
@@ -84,126 +84,126 @@
 
 /obj/item/reagent_containers/pill/tox
 	name = "toxins pill"
-	desc = "Highly toxic."
+	desc = "Высокотоксичный."
 	icon_state = "pill5"
 	list_reagents = list(/datum/reagent/toxin = 50)
 	roundstart = TRUE
 
 /obj/item/reagent_containers/pill/cyanide
 	name = "cyanide pill"
-	desc = "Don't swallow this."
+	desc = "Не глотай это."
 	icon_state = "pill5"
 	list_reagents = list(/datum/reagent/toxin/cyanide = 50)
 	roundstart = TRUE
 
 /obj/item/reagent_containers/pill/adminordrazine
 	name = "adminordrazine pill"
-	desc = "It's magic. We don't have to explain it."
+	desc = "Это волшебство. Нам не нужно это объяснять."
 	icon_state = "pill16"
 	list_reagents = list(/datum/reagent/medicine/adminordrazine = 50)
 	roundstart = TRUE
 
 /obj/item/reagent_containers/pill/morphine
 	name = "morphine pill"
-	desc = "Commonly used to treat insomnia. Also, known as a good painkiller." // BLUEMOON EDIT - добавил упоминание эффекта обезболивания
+	desc = "Обычно используется для лечения бессонницы. Также известен как хорошее обезболивающее." // BLUEMOON EDIT - добавил упоминание эффекта обезболивания
 	icon_state = "pill8"
 	list_reagents = list(/datum/reagent/medicine/morphine = 20) // BLUEMOON EDIT - было 30, стало 20. Какой конченный сделал таблетк с передозом и немедленным эффектом зависимости?
 	roundstart = TRUE
 
 /obj/item/reagent_containers/pill/stimulant
 	name = "stimulant pill"
-	desc = "Often taken by overworked employees, athletes, and the inebriated. You'll snap to attention immediately!"
+	desc = "Часто принимают перегруженные работой сотрудники, спортсмены и пьяные люди. Вы сразу привлечете внимание!"
 	icon_state = "pill19"
 	list_reagents = list(/datum/reagent/medicine/ephedrine = 10, /datum/reagent/medicine/antihol = 10, /datum/reagent/consumable/coffee = 30)
 	roundstart = TRUE
 
 /obj/item/reagent_containers/pill/salbutamol
 	name = "salbutamol pill"
-	desc = "Used to treat oxygen deprivation."
+	desc = "Используется для лечения кислородного голодания."
 	icon_state = "pill16"
 	list_reagents = list(/datum/reagent/medicine/salbutamol = 30)
 	roundstart = TRUE
 
 /obj/item/reagent_containers/pill/charcoal
 	name = "charcoal pill"
-	desc = "Neutralizes many common toxins."
+	desc = "Нейтрализует многие распространенные токсины."
 	icon_state = "pill17"
 	list_reagents = list(/datum/reagent/medicine/charcoal = 10)
 	roundstart = TRUE
 
 /obj/item/reagent_containers/pill/epinephrine
 	name = "epinephrine pill"
-	desc = "Used to stabilize patients."
+	desc = "Используется для стабилизации пациентов."
 	icon_state = "pill5"
 	list_reagents = list(/datum/reagent/medicine/epinephrine = 15)
 	roundstart = TRUE
 
 /obj/item/reagent_containers/pill/mannitol
 	name = "mannitol pill"
-	desc = "Used to treat brain damage."
+	desc = "Используется для лечения повреждений головного мозга."
 	icon_state = "pill17"
 	list_reagents = list(/datum/reagent/medicine/mannitol = 25)
 	roundstart = TRUE
 
 /obj/item/reagent_containers/pill/mutadone
 	name = "mutadone pill"
-	desc = "Used to treat genetic damage."
+	desc = "Используется для лечения генетических повреждений."
 	icon_state = "pill20"
 	list_reagents = list(/datum/reagent/medicine/mutadone = 25)
 	roundstart = TRUE
 
 /obj/item/reagent_containers/pill/salicyclic
 	name = "salicylic acid pill"
-	desc = "Used to dull pain."
+	desc = "Используется для притупления боли."
 	icon_state = "pill9"
 	list_reagents = list(/datum/reagent/medicine/sal_acid = 24)
 	roundstart = TRUE
 
 /obj/item/reagent_containers/pill/oxandrolone
 	name = "oxandrolone pill"
-	desc = "Used to stimulate burn healing."
+	desc = "Используется для стимуляции заживления ожогов."
 	icon_state = "pill11"
 	list_reagents = list(/datum/reagent/medicine/oxandrolone = 24)
 	roundstart = TRUE
 
 /obj/item/reagent_containers/pill/insulin
 	name = "insulin pill"
-	desc = "Handles hyperglycaemic coma."
+	desc = "Справляется с гипергликемической комой."
 	icon_state = "pill18"
 	list_reagents = list(/datum/reagent/medicine/insulin = 50)
 	roundstart = TRUE
 
 /obj/item/reagent_containers/pill/psicodine
 	name = "psicodine pill"
-	desc = "Used to treat mental instability and phobias."
+	desc = "Используется для лечения психической нестабильности и фобий."
 	list_reagents = list(/datum/reagent/medicine/psicodine = 10)
 	icon_state = "pill22"
 	roundstart = TRUE
 
 /obj/item/reagent_containers/pill/antirad
 	name = "potassium iodide pill"
-	desc = "Used to treat radition used to counter radiation poisoning."
+	desc = "Используется для лечения радиации, используемой для борьбы с радиационным отравлением."
 	icon_state = "pill18"
 	list_reagents = list(/datum/reagent/medicine/potass_iodide = 50)
 	roundstart = TRUE
 
 /obj/item/reagent_containers/pill/antirad_plus
 	name = "prussian blue pill"
-	desc = "Used to treat heavy radition poisoning."
+	desc = "Используется для лечения тяжелых радиационных отравлений."
 	icon_state = "prussian_blue"
 	list_reagents = list(/datum/reagent/medicine/prussian_blue = 25)
 	roundstart = TRUE
 
 /obj/item/reagent_containers/pill/mutarad
 	name = "radiation treatment deluxe pill"
-	desc = "Used to treat heavy radition poisoning and genetic defects."
+	desc = "Используется для лечения тяжелых радиационных отравлений и генетических дефектов."
 	icon_state = "anit_rad_fixgene"
 	list_reagents = list(/datum/reagent/medicine/prussian_blue = 10, /datum/reagent/medicine/potass_iodide = 10, /datum/reagent/medicine/mutadone = 5)
 	roundstart = TRUE
 
 /obj/item/reagent_containers/pill/neurine
 	name = "neurine pill"
-	desc = "Used to treat non-severe mental traumas."
+	desc = "Используется для лечения нетяжелых психических травм."
 	list_reagents = list(/datum/reagent/medicine/neurine = 10)
 	icon_state = "pill22"
 	roundstart = TRUE
@@ -211,7 +211,7 @@
 ///////////////////////////////////////// this pill is used only in a legion mob drop
 /obj/item/reagent_containers/pill/shadowtoxin
 	name = "black pill"
-	desc = "I wouldn't eat this if I were you."
+	desc = "Я бы не ел это на твоем месте."
 	icon_state = "pill9"
 	color = "#454545"
 	list_reagents = list(/datum/reagent/mutationtoxin/shadow = 1)
@@ -237,13 +237,13 @@
 
 /obj/item/reagent_containers/pill/happiness
 	name = "happiness pill"
-	desc = "It has a creepy smiling face on it."
+	desc = "На нем жутко улыбающееся лицо."
 	icon_state = "pill_happy"
 	list_reagents = list(/datum/reagent/drug/happiness = 10)
 
 /obj/item/reagent_containers/pill/floorpill
 	name = "floorpill"
-	desc = "A strange pill found in the depths of maintenance"
+	desc = "В недрах технического обслуживания нашли странную таблетку"
 	icon_state = "pill21"
 	var/static/list/names = list("maintenance pill","floorpill","mystery pill","suspicious pill","strange pill")
 	var/static/list/descs = list("Your feeling is telling you no, but...","Drugs are expensive, you can't afford not to eat any pills that you find."\

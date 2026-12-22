@@ -8,7 +8,7 @@ GLOBAL_VAR_INIT(observer_default_invisibility, INVISIBILITY_OBSERVER)
 
 /mob/dead/observer
 	name = "ghost"
-	desc = "It's a g-g-g-g-ghooooost!" //jinkies!
+	desc = "Это о-о-о-ооооо!" //jinkies!
 	icon = 'icons/mob/mob.dmi'
 	icon_state = "ghost"
 	layer = GHOST_LAYER
@@ -385,7 +385,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 /mob/living/verb/ghost()
 	set category = "OOC"
 	set name = "Ghost"
-	set desc = "Relinquish your life and enter the land of the dead."
+	set desc = "Оставьте свою жизнь и войдите в страну мертвых."
 
 	var/penalty = CONFIG_GET(number/suicide_reenter_round_timer) MINUTES
 	var/roundstart_quit_limit = CONFIG_GET(number/roundstart_suicide_time_limit) MINUTES
@@ -423,7 +423,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 /mob/camera/verb/ghost()
 	set category = "OOC"
 	set name = "Ghost"
-	set desc = "Relinquish your life and enter the land of the dead."
+	set desc = "Оставьте свою жизнь и войдите в страну мертвых."
 
 	var/sig_flags = SEND_SIGNAL(src, COMSIG_MOB_GHOSTIZE, FALSE, FALSE)
 
@@ -547,7 +547,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 /mob/dead/observer/proc/dead_tele()
 	set category = "Ghost"
 	set name = "Teleport"
-	set desc= "Teleport to a location"
+	set desc= "Телепортироваться в локацию"
 	if(!isobserver(usr))
 		to_chat(usr, "Not when you're not dead!")
 		return
@@ -574,7 +574,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 /mob/dead/observer/proc/view_gas()
 	set category = "Ghost"
 	set name = "View Gases"
-	set desc= "View the atmospheric conditions in a location"
+	set desc= "Просмотр атмосферных условий в локации"
 
 	var/turf/loc = get_turf(src)
 	show_air_status_to(loc, usr)
@@ -582,7 +582,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 /mob/dead/observer/verb/follow()
 	set category = "Ghost"
 	set name = "Orbit" // "Haunt"
-	set desc = "Follow and orbit a mob."
+	set desc = "Следуйте и вращайтесь вокруг толпы."
 
 	if(!orbit_menu)
 		orbit_menu = new(src)
@@ -630,7 +630,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 /mob/dead/observer/verb/jumptomob() //Moves the ghost instead of just changing the ghosts's eye -Nodrak
 	set category = "Ghost"
 	set name = "Jump to Mob"
-	set desc = "Teleport to a mob"
+	set desc = "Телепортироваться к мобу"
 
 	if(isobserver(usr)) //Make sure they're an observer!
 
@@ -657,7 +657,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 /mob/dead/observer/verb/change_view_range()
 	set category = "Ghost"
 	set name = "View Range"
-	set desc = "Change your view range."
+	set desc = "Измените диапазон обзора."
 
 	var/max_view = client.prefs.unlock_content ? GHOST_MAX_VIEW_RANGE_MEMBER : GHOST_MAX_VIEW_RANGE_DEFAULT
 	if(client.view_size.getView() == client.view_size.default)
@@ -682,7 +682,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 /mob/dead/observer/verb/boo()
 	set category = "Ghost"
 	set name = "Boo!"
-	set desc= "Scare your crew members because of boredom!"
+	set desc= "Напугайте членов своей команды от скуки!"
 
 	if(bootime > world.time)
 		return
@@ -705,7 +705,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 
 /mob/dead/observer/verb/toggle_ghostsee()
 	set name = "Toggle Ghost Vision"
-	set desc = "Toggles your ability to see things only ghosts can see, like other ghosts."
+	set desc = "Включает вашу способность видеть то, что могут видеть только призраки, как и другие призраки."
 	set category = "Ghost"
 	ghostvision = !(ghostvision)
 	update_sight()
@@ -801,7 +801,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 /mob/dead/observer/verb/possess()
 	set category = "Ghost"
 	set name = "Possess!"
-	set desc= "Take over the body of a mindless creature!"
+	set desc= "Захватите тело безмозглого существа!"
 
 	if(!can_reenter_round())
 		return FALSE
@@ -943,7 +943,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 
 /mob/dead/observer/verb/toggle_health_scan()
 	set name = "Toggle Health Scan"
-	set desc = "Toggles whether you health-scan living beings on click"
+	set desc = "Переключает, сканируете ли вы здоровье живых существ по клику"
 	set category = "Ghost"
 
 	if(health_scan) //remove old huds
@@ -955,8 +955,8 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 
 /mob/dead/observer/verb/restore_ghost_appearance()
 	set name = "Restore Ghost Character"
-	set desc = "Sets your deadchat name and ghost appearance to your \
-		roundstart character."
+	set desc = "Устанавливает имя мертвого чата и внешний вид призрака для вашего персонажа \
+		в начале раунда."
 	set category = "Ghost"
 
 	set_ghost_appearance()
@@ -1075,7 +1075,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 /mob/dead/observer/verb/register_pai_candidate()
 	set category = "Ghost"
 	set name = "pAI Setup"
-	set desc = "Upload a fragment of your personality to the global pAI databanks"
+	set desc = "Загрузите фрагмент своей личности в глобальные банки данных ПИИ"
 
 	register_pai()
 
@@ -1096,7 +1096,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 /mob/dead/observer/verb/mafia_game_signup()
 	set category = "Ghost"
 	set name = "Signup for Mafia"
-	set desc = "Sign up for a game of Mafia to pass the time while dead."
+	set desc = "Зарегистрируйтесь в игре Mafia, чтобы скоротать время, будучи мертвым."
 	mafia_signup()
 
 /mob/dead/observer/proc/mafia_signup()
@@ -1141,7 +1141,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 
 /mob/dead/observer/proc/open_spawners_menu()
 	set name = "Ghost Role Spawners"
-	set desc = "See all currently available ghost roles"
+	set desc = "Посмотреть все доступные на данный момент роли-призраки"
 	set category = "Ghost"
 	if(QDELETED(spawners_menu))
 		spawners_menu = new /datum/job_menu/ghost(client?.prefs)

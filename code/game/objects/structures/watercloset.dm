@@ -1,6 +1,6 @@
 /obj/structure/toilet
 	name = "toilet"
-	desc = "The HT-451, a torque rotation-based, waste disposal unit for small matter. This one seems remarkably clean."
+	desc = "HT-451, устройство для удаления мелких отходов с вращающимся моментом. Этот кажется удивительно чистым."
 	icon = 'icons/obj/watercloset.dmi'
 	icon_state = "toilet00"
 	density = FALSE
@@ -188,7 +188,7 @@
 
 /obj/structure/urinal
 	name = "urinal"
-	desc = "The HU-452, an experimental urinal. Comes complete with experimental urinal cake."
+	desc = "HU-452, экспериментальный писсуар. В комплект входит экспериментальный торт-писсуар."
 	icon = 'icons/obj/watercloset.dmi'
 	icon_state = "urinal"
 	density = FALSE
@@ -265,7 +265,7 @@
 
 /obj/item/reagent_containers/food/urinalcake
 	name = "urinal cake"
-	desc = "The noble urinal cake, protecting the station's pipes from the station's pee. Do not eat."
+	desc = "Благородный торт-писсуар, защищающий трубы станции от станционной мочи. Не ешьте."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "urinalcake"
 	w_class = WEIGHT_CLASS_TINY
@@ -278,7 +278,7 @@
 
 /obj/machinery/shower
 	name = "shower"
-	desc = "The HS-451. Installed in the 2550s by the Nanotrasen Hygiene Division."
+	desc = "ХС-451. Установлен в 2550-х годах Отделом гигиены НаноТрейзен."
 	icon = 'icons/obj/watercloset.dmi'
 	icon_state = "shower"
 	density = FALSE
@@ -723,7 +723,7 @@
 
 /obj/item/bikehorn/rubberducky
 	name = "Rubber Ducky"
-	desc = "Rubber ducky you're so fine, you make bathtime lots of fuuun. Rubber ducky I'm awfully fooooond of yooooouuuu~"	//thanks doohl
+	desc = "Резиновая уточка, ты такая классная, купание с тобой доставляет массу удовольствия. Резиновая уточка, я тебя ужасно обожаю~"	//thanks doohl
 	icon = 'icons/obj/watercloset.dmi'
 	icon_state = "rubberducky"
 	item_state = "rubberducky"
@@ -739,7 +739,7 @@
 	name = "sink"
 	icon = 'icons/obj/watercloset.dmi'
 	icon_state = "sink"
-	desc = "A sink used for washing one's hands and face."
+	desc = "Раковина, используемая для мытья рук и лица."
 	anchored = TRUE
 	var/busy = FALSE 	//Something's being washed at the moment
 	var/dispensedreagent = /datum/reagent/water // for whenever plumbing happens
@@ -959,13 +959,13 @@
 
 /obj/structure/sink/well
 	name = "well"
-	desc = "A well, used to get water from an underground reservoir."
+	desc = "Колодец, используемый для получения воды из подземного резервуара."
 	icon_state = "well"
 
 //The making of the well
 /obj/structure/well_foundation
 	name = "well foundation"
-	desc = "A small patch of dirt, ready for a well to be made over it. Just use a shovel!"
+	desc = "Небольшой участок земли, готовый для того, чтобы над ним сделать колодец. Просто используйте лопату!"
 	icon = 'icons/obj/watercloset.dmi'
 	icon_state = "well_1"
 	density = FALSE
@@ -977,13 +977,13 @@
 	if(steps == 0 && S.tool_behaviour == TOOL_SHOVEL)
 		S.use_tool(src, user, 80, volume=100)
 		steps = 1
-		desc = "A deep patch of dirt, ready for a well to be made over it. Just add some sandstone!"
+		desc = "Глубокий участок земли, готовый для того, чтобы над ним прорыли колодец. Просто добавьте немного песчаника!"
 		icon_state = "well_1"
 		return TRUE
 	if(steps == 1 && istype(S, /obj/item/stack/sheet/mineral/sandstone))
 		if(S.use(15))
 			steps = 2
-			desc = "A patch of dirt and bricks. Just add some more sandstone!"
+			desc = "Клочок грязи и кирпичей. Просто добавьте еще немного песчаника!"
 			icon_state = "well_2"
 			return TRUE
 		else
@@ -992,7 +992,7 @@
 	if(steps == 2 && istype(S, /obj/item/stack/sheet/mineral/sandstone))
 		if(S.use(25))
 			steps = 3
-			desc = "A large well foundation ready to be dug out. Just use a shovel!"
+			desc = "Большой колодец, готовый к выкапыванию. Просто используйте лопату!"
 			icon_state = "well_3"
 			return TRUE
 		else
@@ -1001,13 +1001,13 @@
 	if(steps == 3 && S.tool_behaviour == TOOL_SHOVEL)
 		S.use_tool(src, user, 80, volume=100)
 		steps = 4
-		desc = "A deep patch of dirt, needs something to hold a bucket and rope. Just add some wood planks!"
+		desc = "Глубокий участок земли, нужно что-нибудь, чтобы держать ведро и веревку. Просто добавьте несколько деревянных досок!"
 		icon_state = "well_3"
 		return TRUE
 	if(steps == 4 && istype(S, /obj/item/stack/sheet/mineral/wood))
 		if(S.use(3))
 			steps = 5
-			desc = "A dug out well, A dug out well without rope. Just add some cloth!"
+			desc = "Колодец выкопанный, Колодец выкопанный без веревки. Просто добавьте немного ткани!"
 			icon_state = "well_4"
 			return TRUE
 		else
@@ -1016,7 +1016,7 @@
 	if(steps == 5 && istype(S, /obj/item/stack/sheet/cloth))
 		if(S.use(2))
 			steps = 6
-			desc = "A dug out well with a rope. Just add a wooden bucket!"
+			desc = "Выкопанный колодец с веревкой. Просто добавьте деревянное ведро!"
 			icon_state = "well_5"
 			return TRUE
 		else
@@ -1032,7 +1032,7 @@
 
 /obj/structure/sink/puddle	//splishy splashy ^_^
 	name = "puddle"
-	desc = "A puddle used for washing one's hands and face."
+	desc = "Лужа, используемая для мытья рук и лица."
 	icon_state = "puddle"
 	resistance_flags = UNACIDABLE
 
@@ -1059,7 +1059,7 @@
 
 /obj/structure/curtain
 	name = "curtain"
-	desc = "Contains less than 1% mercury."
+	desc = "Содержит менее 1% ртути."
 	icon = 'icons/obj/watercloset.dmi'
 	icon_state = "curtain"
 	color = "#ACD1E9" //Default color, didn't bother hardcoding other colors, mappers can and should easily change it.

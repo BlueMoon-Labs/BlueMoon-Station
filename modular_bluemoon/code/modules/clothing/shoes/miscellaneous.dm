@@ -1,6 +1,6 @@
 /obj/item/clothing/shoes/legwrap // Ported from Fluffy Frontier
 	name = "Leg wrap"
-	desc = "A roll of treated canvas used for wrapping claws or paws."
+	desc = "Рулон обработанного холста, используемый для обматывания когтей или лап."
 	icon = 'modular_bluemoon/icons/obj/clothing/shoes.dmi'
 	icon_state = "legwrap"
 	item_state = "legwrap"
@@ -16,7 +16,7 @@
 
 /obj/item/clothing/shoes/polyflats
 	name = "Polychromic flat shoes"
-	desc = "Flats."
+	desc = "Квартиры."
 	icon = 'modular_bluemoon/icons/obj/clothing/shoes.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/shoes.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/shoes_digi.dmi'
@@ -24,7 +24,7 @@
 
 /obj/item/clothing/shoes/polywhitedress
 	name = "Polychromic dress shoes"
-	desc = "Shiny dress shoes."
+	desc = "Блестящие туфли."
 	icon = 'modular_bluemoon/icons/obj/clothing/shoes.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/shoes.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/shoes_digi.dmi'
@@ -32,7 +32,7 @@
 
 /obj/item/clothing/shoes/polyheels
 	name = "Polychromic high heels"
-	desc = "Shoes with high heels."
+	desc = "Туфли на высоком каблуке."
 	icon = 'modular_bluemoon/icons/obj/clothing/shoes.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/shoes.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/shoes_digi.dmi'
@@ -44,7 +44,7 @@
 
 /obj/item/clothing/shoes/polyheels_boots
 	name = "Polychromic high heeled boots"
-	desc = "Boots with high heels."
+	desc = "Сапоги на высоком каблуке."
 	name = "High heeled boots"
 	icon = 'modular_bluemoon/icons/obj/clothing/shoes.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/shoes.dmi'
@@ -58,7 +58,7 @@
 
 /obj/item/clothing/shoes/polyheels_boots_high
 	name = "Polychromic high heeled high boots"
-	desc = "High boots with high heels."
+	desc = "Высокие сапоги на высоком каблуке."
 	icon = 'modular_bluemoon/icons/obj/clothing/shoes.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/shoes.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/shoes_digi.dmi'
@@ -70,7 +70,7 @@
 
 /obj/item/clothing/shoes/sandals_fancy
 	name = "Fancy sandals"
-	desc = "A pair of fancy wooden sandals."
+	desc = "Пара модных деревянных сандалий."
 	icon = 'modular_bluemoon/icons/obj/clothing/shoes.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/shoes.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/shoes_digi.dmi'
@@ -78,7 +78,7 @@
 
 /obj/item/clothing/shoes/yun_sneakers
 	name = "Strange Sneakers"
-	desc = "average sneakers. Or not"
+	desc = "средние кроссовки. Или нет"
 	icon = 'modular_bluemoon/icons/obj/clothing/shoes.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/shoes.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/shoes_digi.dmi'

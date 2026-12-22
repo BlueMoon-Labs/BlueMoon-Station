@@ -90,7 +90,7 @@
 
 /datum/action/innate/vomit
 	name = "Vomit"
-	desc = "Vomit some digested food from your body."
+	desc = "Выбросьте из организма немного переваренной пищи."
 	icon_icon = 'icons/mob/actions/actions_xeno.dmi'
 	button_icon_state = "alien_barf"
 
@@ -101,7 +101,7 @@
 
 /datum/action/innate/secrete_chemicals
 	name = "Screte Chemicals"
-	desc = "Screte some chemicals into your blood."
+	desc = "Выбросьте в кровь некоторые химические вещества."
 	icon_icon = 'icons/mob/actions/actions_xeno.dmi'
 	button_icon_state = "alien_acid"
 

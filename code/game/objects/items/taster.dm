@@ -1,6 +1,6 @@
 /obj/item/taster
 	name = "taster"
-	desc = "Tastes things, so you don't have to!"
+	desc = "Пробует вещи, так что вам не обязательно!"
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "tonguenormal"
 

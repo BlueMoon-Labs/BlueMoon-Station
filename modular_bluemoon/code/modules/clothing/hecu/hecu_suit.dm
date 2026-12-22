@@ -1,6 +1,6 @@
 /obj/item/clothing/suit/armor/hecu
 	name = "Powered Combat Vest"
-	desc = "An electrically charged piece of body armor, the power stiffens the suit's fibers to provide a layer of resilient armor in response to trauma received from kinetic force.  It's fitted with a geiger counter, tactical radio, a heads up display and a combat cocktail injector that allows the user to function normally even after serious injury. The concentration of mass in the lower rear side from the onboard computer makes your ass feel heavy."
+	desc = "Электрически заряженный элемент бронежилета, сила которого укрепляет волокна костюма, создавая слой упругой брони в ответ на травму, полученную от кинетической силы.  Он оснащен счетчиком Гейгера, тактическим радиоприемником, проекционным дисплеем и инжектором боевого коктейля, что позволяет пользователю нормально функционировать даже после серьезной травмы. Из-за концентрации массы в нижней части задней части от бортового компьютера задница становится тяжелой."
 	icon = 'modular_bluemoon/icons/mob/clothing/hecu/hecucloth.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hecu/hecumob.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/hecu/hecumob_digi.dmi'

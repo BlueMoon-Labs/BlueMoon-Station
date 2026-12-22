@@ -1,7 +1,7 @@
 /obj/machinery/computer/apc_control
 	name = "power flow control console"
 	idle_sleeps = FALSE // own periodic work in process(); must not doze off via the parent typing-indicator path
-	desc = "Used to remotely control the flow of power to different parts of the station."
+	desc = "Используется для дистанционного управления подачей электроэнергии в разные части станции."
 	icon_screen = "solar"
 	icon_keyboard = "power_key"
 	req_access = list(ACCESS_CE)

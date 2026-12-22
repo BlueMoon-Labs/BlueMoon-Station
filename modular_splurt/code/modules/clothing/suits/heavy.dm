@@ -2,7 +2,7 @@
 
 /obj/item/clothing/suit/hooded/cbrn
 	name = "civilian CBRN suit"
-	desc = "Chemical, Biological, Radiological and Nuclear. A suit design for harsh environmental conditions short of no atmosphere. This one has civilian colors."
+	desc = "Костюм химической, биологической, радиационной и ядерной защиты для опасных условий, но не для вакуума. Гражданская расцветка."
 	icon_state = "cbrnsuitciv"
 	item_state = "cbrnsuitciv"
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
@@ -48,7 +48,7 @@
 
 /obj/item/clothing/suit/hooded/cbrn/engineering
 	name = "engineering CBRN suit"
-	desc = "Chemical, Biological, Radiological and Nuclear. A suit design for harsh environmental conditions short of no atmosphere. This one has engineering colors and protects from fire."
+	desc = "Костюм химической, биологической, радиационной и ядерной защиты для опасных условий, но не для вакуума. Расцветка инженерного отдела; защищает от огня."
 	armor_type = /datum/armor/cbrn_engineering
 	icon_state = "cbrnsuiteng"
 	item_state = "cbrnsuiteng"
@@ -59,7 +59,7 @@
 
 /obj/item/clothing/suit/hooded/cbrn/security
 	name = "security CBRN suit"
-	desc = "Chemical, Biological, Radiological and Nuclear. A suit design for harsh environmental conditions short of no atmosphere. This one has security colors and protects a little bit better."
+	desc = "Костюм химической, биологической, радиационной и ядерной защиты для опасных условий, но не для вакуума. Расцветка службы безопасности и немного усиленная защита."
 	armor_type = /datum/armor/suit_security
 	brc_mitigation_bonus = 10  // BLUEMOON ADD
 	icon_state = "cbrnsuitsec"
@@ -69,7 +69,7 @@
 
 /obj/item/clothing/suit/hooded/cbrn/medical
 	name = "medical CBRN suit"
-	desc = "Chemical, Biological, Radiological and Nuclear. A suit design for harsh environmental conditions short of no atmosphere. This one has medical colors and almost not slows it's wearer."
+	desc = "Костюм химической, биологической, радиационной и ядерной защиты для опасных условий, но не для вакуума. Расцветка медицинского отдела; почти не замедляет владельца."
 	icon_state = "cbrnsuitmed"
 	item_state = "cbrnsuitmed"
 	slowdown = 0.25
@@ -78,7 +78,7 @@
 
 /obj/item/clothing/suit/hooded/cbrn/cargo
 	name = "cargo CBRN suit"
-	desc = "Chemical, Biological, Radiological and Nuclear. A suit design for harsh environmental conditions short of no atmosphere. This one has cargo colors and slows the wearer less and defend a bit."
+	desc = "Костюм химической, биологической, радиационной и ядерной защиты для опасных условий, но не для вакуума. Расцветка отдела снабжения; меньше замедляет владельца и обеспечивает небольшую защиту от атак."
 	icon_state = "cbrnsuitcargo"
 	item_state = "cbrnsuitcargo"
 	slowdown = 0.3
@@ -86,7 +86,7 @@
 
 /obj/item/clothing/suit/hooded/cbrn/science
 	name = "science CBRN suit"
-	desc = "Chemical, Biological, Radiological and Nuclear. A suit design for harsh environmental conditions short of no atmosphere. This one has science colors and has soft padding."
+	desc = "Костюм химической, биологической, радиационной и ядерной защиты для опасных условий, но не для вакуума. Расцветка научного отдела и мягкая подкладка."
 	icon_state = "cbrnsuitsci"
 	item_state = "cbrnsuitsci"
 	slowdown = 0.4
@@ -94,7 +94,7 @@
 
 /obj/item/clothing/suit/hooded/cbrn/service
 	name = "service CBRN suit"
-	desc = "Chemical, Biological, Radiological and Nuclear. A suit design for harsh environmental conditions short of no atmosphere. This one has service colors and slows the wearer less."
+	desc = "Костюм химической, биологической, радиационной и ядерной защиты для опасных условий, но не для вакуума. Расцветка сервисного отдела; меньше замедляет владельца."
 	icon_state = "cbrnsuitserv"
 	item_state = "cbrnsuitserv"
 	slowdown = 0.5
@@ -104,7 +104,7 @@
 
 /obj/item/clothing/suit/hooded/cbrn/mopp
 	name = "MOPP suit"
-	desc = "Mission Oriented Protective Posture. A suit design for harsh combat conditions short of no atmosphere. It has armor sowed into it."
+	desc = "Защитный костюм MOPP для опасных боевых условий, но не для вакуума. В костюм вшита броня."
 	icon_state = "moppsuit"
 	item_state = "moppsuit"
 	allowed = list(/obj/item/flashlight, /obj/item/gun/ballistic/revolver, /obj/item/gun/ballistic/automatic, /obj/item/gun/ballistic/automatic/pistol, /obj/item/gun/energy, /obj/item/gun/ballistic/shotgun,  /obj/item/tank/internals/doubleoxygen, /obj/item/tank/internals/oxygen, /obj/item/tank/internals/emergency_oxygen, /obj/item/tank/internals/plasmaman, /obj/item/geiger_counter)
@@ -125,7 +125,7 @@
 
 /obj/item/clothing/suit/hooded/cbrn/mopp/advance
 	name = "advance MOPP suit"
-	desc = "Mission Oriented Protective Posture. A suit design for harsh combat conditions short of no atmosphere. This is an advance version for Non-ERT Central Command Staff."
+	desc = "Защитный костюм MOPP для опасных боевых условий, но не для вакуума. Усовершенствованная версия для сотрудников Центрального командования, не входящих в ОБР."
 	slowdown = 0 // This is suppose to be advance, hopefully not too OP
 	armor_type = /datum/armor/suit_advance //Scale with standard MOPP suits as this effects all ERT suits
 	brc_mitigation_bonus = 20  // BLUEMOON ADD
@@ -133,26 +133,26 @@
 
 /obj/item/clothing/suit/hooded/cbrn/mopp/advance/commander
 	name = "advance MOPP suit 'Commander'"
-	desc = "Mission Oriented Protective Posture. A suit design for harsh combat conditions short of no atmosphere. This is an advance version for ERT Commanders."
+	desc = "Защитный костюм MOPP для опасных боевых условий, но не для вакуума. Усовершенствованная версия для командиров ОБР."
 	icon_state = "moppsuitertcom"
 	item_state = "moppsuitertcom"
 
 /obj/item/clothing/suit/hooded/cbrn/mopp/advance/security
 	name = "advance MOPP suit 'Security'"
-	desc = "Mission Oriented Protective Posture. A suit design for harsh combat conditions short of no atmosphere. This is an advance version for ERT Security members."
+	desc = "Защитный костюм MOPP для опасных боевых условий, но не для вакуума. Усовершенствованная версия для бойцов ОБР."
 	icon_state = "moppsuitertsec"
 	item_state = "moppsuitertsec"
 
 /obj/item/clothing/suit/hooded/cbrn/mopp/advance/medical
 	name = "advance MOPP suit 'Medical'"
-	desc = "Mission Oriented Protective Posture. A suit design for harsh combat conditions short of no atmosphere. This is an advance version for ERT Medical members."
+	desc = "Защитный костюм MOPP для опасных боевых условий, но не для вакуума. Усовершенствованная версия для медиков ОБР."
 	icon_state = "moppsuitertmed"
 	item_state = "moppsuitertmed"
 	allowed = list(/obj/item/flashlight, /obj/item/gun/ballistic/revolver, /obj/item/gun/ballistic/automatic, /obj/item/gun/ballistic/automatic/pistol, /obj/item/gun/energy, /obj/item/gun/ballistic/shotgun,  /obj/item/tank/internals/doubleoxygen, /obj/item/tank/internals/oxygen, /obj/item/tank/internals/emergency_oxygen, /obj/item/tank/internals/plasmaman, /obj/item/geiger_counter, /obj/item/gun/medbeam, /obj/item/healthanalyzer, /obj/item/stack/medical, /obj/item/storage/firstaid, /obj/item/analyzer, /obj/item/reagent_containers/syringe, /obj/item/reagent_containers/hypospray)
 
 /obj/item/clothing/suit/hooded/cbrn/mopp/advance/engi
 	name = "advance MOPP suit 'Engineer'"
-	desc = "Mission Oriented Protective Posture. A suit design for harsh combat conditions short of no atmosphere. This is an advance version for ERT Engineering members."
+	desc = "Защитный костюм MOPP для опасных боевых условий, но не для вакуума. Усовершенствованная версия для инженеров ОБР."
 	icon_state = "moppsuiterteng"
 	item_state = "moppsuiterteng"
 
@@ -160,7 +160,7 @@
 
 /obj/item/tank/internals/doubleoxygen
 	name = "double oxygen tank"
-	desc = "Two tanks of oxygen stuck together. Double the oxygen double the fun"
+	desc = "Два соединённых кислородных баллона. Вдвое больше кислорода — вдвое больше веселья!"
 	icon_state = "oxygencbrn"
 	icon = 'modular_splurt/icons/obj/items_and_weapons.dmi'
 	lefthand_file = 'modular_splurt/icons/mob/inhands/items_lefthand.dmi'
@@ -177,7 +177,7 @@
 
 /obj/item/tank/internals/plasmamandouble
 	name = "double plasma internals tank"
-	desc = "A double tank of plasma gas designed specifically for use as internals, particularly for plasma-based lifeforms. If you're not a Plasmaman, you probably shouldn't use this."
+	desc = "Сдвоенный баллон с плазмой для системы дыхания, предназначенный прежде всего для плазменных форм жизни. Если вы не плазмамен, вам, пожалуй, не стоит им пользоваться."
 	icon_state = "plasmaman_tankcbrn"
 	item_state = "plasmaman_tankcbrn"
 	icon = 'modular_splurt/icons/obj/items_and_weapons.dmi'
@@ -194,7 +194,7 @@
 
 /obj/item/tank/internals/doublenitrogen
 	name = "double nitrogen tank"
-	desc = "Two tanks of nitrogen stuck together. Double the nitrogen double the fun"
+	desc = "Два соединённых азотных баллона. Вдвое больше азота — вдвое больше веселья!"
 	icon_state = "nitrogencbrn"
 	icon = 'modular_splurt/icons/obj/items_and_weapons.dmi'
 	lefthand_file = 'modular_splurt/icons/mob/inhands/items_lefthand.dmi'
@@ -212,7 +212,7 @@
 
 /datum/design/cbrn/cbrncivi
 	name = "Civilian CBRN Suit"
-	desc = "A civilian CBRN suit."
+	desc = "Гражданский костюм химической, биологической, радиационной и ядерной защиты."
 	id = "cbrn_civi"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 500, /datum/material/uranium = 100, /datum/material/iron = 600)
@@ -222,7 +222,7 @@
 
 /datum/design/cbrn/cbrnsec
 	name = "Security CBRN Suit"
-	desc = "A security CBRN suit."
+	desc = "Костюм химической, биологической, радиационной и ядерной защиты службы безопасности."
 	id = "cbrn_sec"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 2000, /datum/material/uranium = 500, /datum/material/iron = 600, /datum/material/titanium = 500)
@@ -232,7 +232,7 @@
 
 /datum/design/cbrn/cbrnengi
 	name = "Engineering CBRN Suit"
-	desc = "A engineering CBRN suit."
+	desc = "Костюм химической, биологической, радиационной и ядерной защиты инженерного отдела."
 	id = "cbrn_engi"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 2000, /datum/material/uranium = 500, /datum/material/iron = 600, /datum/material/plasma = 500)
@@ -242,7 +242,7 @@
 
 /datum/design/cbrn/cbrnser
 	name = "Service CBRN Suit"
-	desc = "A service CBRN suit."
+	desc = "Костюм химической, биологической, радиационной и ядерной защиты сервисного отдела."
 	id = "cbrn_serv"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 2000, /datum/material/uranium = 500, /datum/material/iron = 600)
@@ -252,7 +252,7 @@
 
 /datum/design/cbrn/cbrncargo
 	name = "Cargo CBRN Suit"
-	desc = "A cargo CBRN suit."
+	desc = "Костюм химической, биологической, радиационной и ядерной защиты отдела снабжения."
 	id = "cbrn_cargo"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 2000, /datum/material/uranium = 500, /datum/material/iron = 600)
@@ -262,7 +262,7 @@
 
 /datum/design/cbrn/cbrnsci
 	name = "Science CBRN Suit"
-	desc = "A science CBRN suit."
+	desc = "Костюм химической, биологической, радиационной и ядерной защиты научного отдела."
 	id = "cbrn_sci"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 2000, /datum/material/uranium = 500, /datum/material/iron = 600)
@@ -272,7 +272,7 @@
 
 /datum/design/cbrn/cbrnmed
 	name = "Medical CBRN Suit"
-	desc = "A medical CBRN suit."
+	desc = "Костюм химической, биологической, радиационной и ядерной защиты медицинского отдела."
 	id = "cbrn_med"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 2000, /datum/material/uranium = 500, /datum/material/iron = 600, /datum/material/silver = 400)
@@ -282,7 +282,7 @@
 
 /datum/design/cbrn/moppsuit
 	name = "MOPP Suit"
-	desc = "A security MOPP suit."
+	desc = "Защитный костюм MOPP службы безопасности."
 	id = "mopp_suit"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 4000, /datum/material/uranium = 1500, /datum/material/iron = 2000, /datum/material/titanium = 1000)
@@ -292,7 +292,7 @@
 
 /datum/design/cbrn/oxytank
 	name = "Double Oxygen Tank"
-	desc = "A Double Oxygen."
+	desc = "Сдвоенный кислородный баллон."
 	id = "cbrn_oxy"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 200)
@@ -302,7 +302,7 @@
 
 /datum/design/cbrn/plasmatank
 	name = "Double Plasma Tank"
-	desc = "A CBRN hood."
+	desc = "Капюшон химической, биологической, радиационной и ядерной защиты."
 	id = "cbrn_plasma"
 	build_type = PROTOLATHE
 	materials = list( /datum/material/plasma = 200, /datum/material/iron = 200)
@@ -312,7 +312,7 @@
 
 /datum/design/cbrn/nitrotank
 	name = "Double Nitrogen Tank"
-	desc = "A Double Nitrogen tank."
+	desc = "Сдвоенный азотный баллон."
 	id = "cbrn_nitrogen"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 200)

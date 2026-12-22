@@ -3,7 +3,7 @@
 
 /obj/item/genital_equipment/condom //TODO: fucking fix whatever the shit this it
 	name 				= "condom"
-	desc 				= "Dont be silly, cover your willy!"
+	desc 				= "Не глупи, прикрой свою волю!"
 	icon 				= 'modular_splurt/icons/obj/condom.dmi'
 	throwforce			= 0
 	icon_state 			= "b_condom_wrapped"
@@ -181,6 +181,6 @@
 	armor_type = /datum/armor/condom
 	name = "condom"
 	icon = 'modular_splurt/icons/obj/condom.dmi'
-	desc = "Looks like someone had abit of some fun!"
+	desc = "Похоже, кто-то немного повеселился!"
 	mob_overlay_icon = 'modular_splurt/icons/obj/clothing/head.dmi'
 	icon_state = "b_condom_out"

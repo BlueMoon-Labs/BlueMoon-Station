@@ -34,7 +34,7 @@
 /mob/living/simple_animal/pet/dog/corgi
 	name = "\improper corgi"
 	real_name = "corgi"
-	desc = "It's a corgi."
+	desc = "Это корги."
 	icon_state = "corgi"
 	icon_living = "corgi"
 	icon_dead = "corgi_dead"
@@ -76,7 +76,7 @@
 /mob/living/simple_animal/pet/dog/pug
 	name = "\improper pug"
 	real_name = "pug"
-	desc = "It's a pug."
+	desc = "Это мопс."
 	icon = 'icons/mob/pets.dmi'
 	icon_state = "pug"
 	icon_living = "pug"
@@ -90,7 +90,7 @@
 	held_icon = "bullterrier"
 	name = "\improper bull terrier"
 	real_name = "bull terrier"
-	desc = "It's a bull terrier."
+	desc = "Это бультерьер."
 	icon = 'icons/mob/pets.dmi'
 	icon_state = "bullterrier"
 	icon_living = "bullterrier"
@@ -102,7 +102,7 @@
 /mob/living/simple_animal/pet/dog/corgi/exoticcorgi
 	held_icon = "corgigrey"
 	name = "Exotic Corgi"
-	desc = "As cute as it is colorful!"
+	desc = "Столь же мило, сколь и красочно!"
 	icon = 'icons/mob/pets.dmi'
 	icon_state = "corgigrey"
 	icon_living = "corgigrey"
@@ -415,7 +415,7 @@ GLOBAL_LIST_INIT(strippable_corgi_items, create_strippable_list(list(
 	name = "Ian"
 	real_name = "Ian"	//Intended to hold the name without altering it.
 	gender = MALE
-	desc = "It's the HoP's beloved corgi."
+	desc = "Это любимый корги ХоП."
 	var/turns_since_scan = 0
 	var/obj/movement_target
 	gold_core_spawnable = NO_SPAWN
@@ -437,14 +437,14 @@ GLOBAL_LIST_INIT(strippable_corgi_items, create_strippable_list(list(
 			P.name = "Ian"
 			P.real_name = "Ian"
 			P.gender = MALE
-			P.desc = "It's the HoP's beloved corgi puppy."
+			P.desc = "Это любимый щенок корги ХоП."
 			Write_Memory(FALSE)
 			return INITIALIZE_HINT_QDEL
 	else if(age == record_age)
 		icon_state = "old_corgi"
 		icon_living = "old_corgi"
 		icon_dead = "old_corgi_dead"
-		desc = "At a ripe old age of [record_age], Ian's not as spry as he used to be, but he'll always be the HoP's beloved corgi." //RIP
+		desc = "В преклонном возрасте [record_age] Йен уже не такой проворный, как раньше, но он всегда будет любимым корги HoP." //RIP
 		turns_per_move = 20
 		RemoveElement(/datum/element/mob_holder, held_icon)
 		AddElement(/datum/element/mob_holder, "old_corgi", inv_slots = mob_size <= MOB_SIZE_SMALL ? (ITEM_SLOT_HEAD | ITEM_SLOT_NECK) : NONE)
@@ -575,7 +575,7 @@ GLOBAL_LIST_INIT(strippable_corgi_items, create_strippable_list(list(
 
 /mob/living/simple_animal/pet/dog/corgi/narsie
 	name = "Nars-Ian"
-	desc = "Ia! Ia!"
+	desc = "Йа! Я!"
 	icon_state = "narsian"
 	icon_living = "narsian"
 	icon_dead = "narsian_dead"
@@ -659,7 +659,7 @@ GLOBAL_LIST_INIT(strippable_corgi_items, create_strippable_list(list(
 	held_icon = "puppy"
 	name = "\improper corgi puppy"
 	real_name = "corgi"
-	desc = "It's a corgi puppy!"
+	desc = "Это щенок корги!"
 	icon_state = "puppy"
 	icon_living = "puppy"
 	icon_dead = "puppy_dead"
@@ -682,7 +682,7 @@ GLOBAL_LIST_INIT(strippable_corgi_items, create_strippable_list(list(
 /mob/living/simple_animal/pet/dog/corgi/puppy/void		//Tribute to the corgis born in nullspace
 	name = "\improper void puppy"
 	real_name = "voidy"
-	desc = "A corgi puppy that has been infused with deep space energy. It's staring back..."
+	desc = "Щенок корги, наделенный энергией глубокого космоса. Оно смотрит назад..."
 	icon_state = "void_puppy"
 	icon_living = "void_puppy"
 	icon_dead = "void_puppy_dead"
@@ -703,7 +703,7 @@ GLOBAL_LIST_INIT(strippable_corgi_items, create_strippable_list(list(
 	name = "Lisa"
 	real_name = "Lisa"
 	gender = FEMALE
-	desc = "She's tearing you apart."
+	desc = "Она разрывает тебя на части."
 	gold_core_spawnable = NO_SPAWN
 	unique_pet = TRUE
 	icon_state = "lisa"

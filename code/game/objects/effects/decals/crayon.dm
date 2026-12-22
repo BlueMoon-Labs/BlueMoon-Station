@@ -2,7 +2,7 @@ GLOBAL_LIST(gang_tags)
 
 /obj/effect/decal/cleanable/crayon
 	name = "rune"
-	desc = "Graffiti. Damn kids."
+	desc = "Граффити. Чертовы дети."
 	icon = 'icons/effects/crayondecal.dmi'
 	icon_state = "rune1"
 	plane = ABOVE_WALL_PLANE //makes the graffiti visible over a wall.
@@ -20,7 +20,7 @@ GLOBAL_LIST(gang_tags)
 
 	if(e_name)
 		name = e_name
-	desc = "A [name] vandalizing the station."
+	desc = "[name] разрушает станцию."
 	if(alt_icon)
 		icon = alt_icon
 	if(type)
@@ -71,7 +71,7 @@ GLOBAL_LIST(gang_tags)
 
 /obj/effect/decal/cleanable/crayon/gang
 	name = "Leet Like Jeff K gang tag"
-	desc = "Looks like someone's claimed this area for Leet Like Jeff K."
+	desc = "Похоже, кто-то заявил права на эту территорию для Лита вроде Джеффа К."
 	icon = 'icons/obj/gang/tags.dmi'
 	layer = BELOW_MOB_LAYER
 	var/datum/team/gang/my_gang

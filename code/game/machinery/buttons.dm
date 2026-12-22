@@ -1,6 +1,6 @@
 /obj/machinery/button
 	name = "button"
-	desc = "A remote control switch."
+	desc = "Переключатель дистанционного управления."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "doorctrl"
 	var/skin = "doorctrl"
@@ -310,7 +310,7 @@
 
 /obj/machinery/button/door
 	name = "door button"
-	desc = "A door remote control switch."
+	desc = "Дверной дистанционный выключатель."
 	var/normaldoorcontrol = FALSE
 	var/specialfunctions = OPEN // Bitflag, see assembly file
 	/// Should linked blast doors toggle together based on the first door's state
@@ -371,21 +371,21 @@
 
 /obj/machinery/button/massdriver
 	name = "mass driver button"
-	desc = "A remote control switch for a mass driver."
+	desc = "Дистанционный переключатель управления для массового водителя."
 	icon_state = "launcher"
 	skin = "launcher"
 	device_type = /obj/item/assembly/control/massdriver
 
 /obj/machinery/button/ignition
 	name = "ignition switch"
-	desc = "A remote control switch for a mounted igniter."
+	desc = "Дистанционный переключатель для установленного запальника."
 	icon_state = "launcher"
 	skin = "launcher"
 	device_type = /obj/item/assembly/control/igniter
 
 /obj/machinery/button/ignition/incinerator
 	name = "combustion chamber ignition switch"
-	desc = "A remote control switch for the combustion chamber's igniter."
+	desc = "Дистанционный переключатель управления воспламенителем камеры сгорания."
 
 /obj/machinery/button/ignition/incinerator/toxmix
 	id = INCINERATOR_TOXMIX_IGNITER
@@ -398,14 +398,14 @@
 
 /obj/machinery/button/flasher
 	name = "flasher button"
-	desc = "A remote control switch for a mounted flasher."
+	desc = "Дистанционный переключатель для навесного фонаря."
 	icon_state = "launcher"
 	skin = "launcher"
 	device_type = /obj/item/assembly/control/flasher
 
 /obj/machinery/button/crematorium
 	name = "crematorium igniter"
-	desc = "Burn baby burn!"
+	desc = "Гори, детка, гори!"
 	icon_state = "launcher"
 	skin = "launcher"
 	device_type = /obj/item/assembly/control/crematorium
@@ -414,12 +414,12 @@
 
 /obj/machinery/button/electrochromatic
 	name = "smart glass control"
-	desc = "Controls linked electrochromatic windows, windoors, and glass-paneled airlocks."
+	desc = "Органы управления связаны электрохроматическими окнами, оконными дверями и шлюзами со стеклянными панелями."
 	device_type = /obj/item/assembly/control/electrochromatic
 
 /obj/item/wallframe/button
 	name = "button frame"
-	desc = "Used for building buttons."
+	desc = "Используется для создания кнопок."
 	icon_state = "button"
 	result_path = /obj/machinery/button
 	custom_materials = list(/datum/material/iron = MINERAL_MATERIAL_AMOUNT)

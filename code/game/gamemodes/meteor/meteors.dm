@@ -85,7 +85,7 @@ GLOBAL_LIST_INIT(meteorsC, list(/obj/effect/meteor/dust)) //for space dust event
 
 /obj/effect/meteor
 	name = "\proper the concept of meteor"
-	desc = "You should probably run instead of gawking at this."
+	desc = "Тебе, наверное, стоит бежать, а не пялиться на это."
 	icon = 'icons/obj/meteor.dmi'
 	icon_state = "small"
 	density = TRUE
@@ -288,7 +288,7 @@ GLOBAL_LIST_INIT(meteorsC, list(/obj/effect/meteor/dust)) //for space dust event
 /obj/effect/meteor/meaty
 	name = "meaty ore"
 	icon_state = "meateor"
-	desc = "Just... don't think too hard about where this thing came from."
+	desc = "Просто... не думай слишком много о том, откуда взялась эта штука."
 	hits = 2
 	heavy = TRUE
 	meteorsound = 'sound/effects/blobattack.ogg'
@@ -339,7 +339,7 @@ GLOBAL_LIST_INIT(meteorsC, list(/obj/effect/meteor/dust)) //for space dust event
 /obj/effect/meteor/tunguska
 	name = "tunguska meteor"
 	icon_state = "flaming"
-	desc = "Your life briefly passes before your eyes the moment you lay them on this monstrosity."
+	desc = "Ваша жизнь ненадолго проносится перед вашими глазами в тот момент, когда вы кладете их на это чудовище."
 	hits = 30
 	hitpwr = EXPLODE_DEVASTATE
 	heavy = TRUE
@@ -369,7 +369,7 @@ GLOBAL_LIST_INIT(meteorsSPOOKY, list(/obj/effect/meteor/pumpkin))
 
 /obj/effect/meteor/pumpkin
 	name = "PUMPKING"
-	desc = "THE PUMPKING'S COMING!"
+	desc = "ОТКАЧКА ПРИХОДИТ!"
 	icon = 'icons/obj/meteor_spooky.dmi'
 	icon_state = "pumpkin"
 	hits = 10

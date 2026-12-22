@@ -1,6 +1,6 @@
 /obj/item/tank/internals/nitrogen
 	name = "nitrogen internals tank"
-	desc = "An enlarged internals tank. This one is full of nitrogen. If you don't breathe nitrogen, you shouldn't use this."
+	desc = "Увеличенный внутренний бак. Этот полон азота. Если вы не дышите азотом, вам не следует его использовать."
 	icon_state = "nitrogen_belt"
 	icon = 'modular_splurt/icons/obj/items_and_weapons.dmi'
 	lefthand_file = 'modular_splurt/icons/mob/inhands/items_lefthand.dmi'

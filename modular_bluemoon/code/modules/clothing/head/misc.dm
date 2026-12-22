@@ -7,7 +7,7 @@
 
 /obj/item/clothing/head/npc_questhuh_hat
 	name = "NPC Hat"
-	desc = "The hat that looks like a big question..."
+	desc = "Шляпа, которая выглядит как большой вопрос..."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/large-worn-icons/32x48/head.dmi'
 	icon_state = "huh"
@@ -15,7 +15,7 @@
 
 /obj/item/clothing/head/npc_questhey_hat
 	name = "NPC Hat"
-	desc = "The hat that looks like a big exclamation mark..."
+	desc = "Шляпа, похожая на большой восклицательный знак..."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/large-worn-icons/32x48/head.dmi'
 	icon_state = "hey"
@@ -23,7 +23,7 @@
 
 /obj/item/clothing/head/hcaberet
 	name = "HCA beret"
-	desc = "A black beret with a silver sun, around which rays spread. The symbol of the Triad of the Sun - the main idea of the political party Human Commonwealth. Glory to Humanity!"
+	desc = "Черный берет с серебряным солнцем, вокруг которого растекаются лучи. Символ Триады Солнца — основная идея политической партии Человеческое Содружество. Слава Человечеству!"
 	icon_state = "hcaberetitem"
 	item_state = "hcaberetitem"
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
@@ -33,7 +33,7 @@
 
 /obj/item/clothing/head/beret/chronos
 	name = "new mecca beret"
-	desc = "But burning those villages, watching those naked peasants cry..."
+	desc = "Но сжигать эти деревни, смотреть, как плачут обнаженные крестьяне..."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
 	icon_state = "torch_beret"
@@ -53,7 +53,7 @@
 
 /obj/item/clothing/head/cracked_pot
 	name = "Cracked pot"
-	desc = "It looks extremely stupid, but for some reason wearing it makes you feel proud."
+	desc = "Выглядит это крайне глупо, но носить его почему-то вызывает чувство гордости."
 	flags_inv = HIDEHAIR|HIDEFACIALHAIR|HIDEEARS|HIDESNOUT
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
@@ -68,7 +68,7 @@
 
 /obj/item/clothing/head/fez
 	name = "fez"
-	desc = "Put it on your monkey, make lots of cash money."
+	desc = "Наденьте это на свою обезьянку и заработайте много денег."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
 	icon_state = "fez"
@@ -76,7 +76,7 @@
 
 /obj/item/clothing/head/flower_crown
 	name = "flower crown"
-	desc = "A colorful flower crown made out of lilies, sunflowers and poppies."
+	desc = "Красочная цветочная корона из лилий, подсолнухов и маков."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
 	icon_state = "flower_crown"
@@ -84,7 +84,7 @@
 
 /obj/item/clothing/head/sunflower_crown
 	name = "sunflower crown"
-	desc = "A bright flower crown made out sunflowers that is sure to brighten up anyone's day!"
+	desc = "Яркая цветочная корона из подсолнухов обязательно украсит любой день!"
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
 	icon_state = "sunflower_crown"
@@ -92,7 +92,7 @@
 
 /obj/item/clothing/head/poppy_crown
 	name = "poppy crown"
-	desc = "A flower crown made out of a string of bright red poppies."
+	desc = "Цветочная корона из гирлянды ярко-красных маков."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
 	icon_state = "poppy_crown"
@@ -100,7 +100,7 @@
 
 /obj/item/clothing/head/lily_crown
 	name = "lily crown"
-	desc = "A leafy flower crown with a cluster of large white lilies at the front."
+	desc = "Листовая цветочная крона с гроздью крупных белых лилий спереди."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
 	icon_state = "lily_crown"
@@ -108,7 +108,7 @@
 
 /obj/item/clothing/head/geranium_crown
 	name = "geranium crown"
-	desc = "A flower crown made out of an array of rich purple geraniums."
+	desc = "Цветочная корона из массива насыщенно-фиолетовой герани."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
 	icon_state = "geranium_crown"
@@ -116,7 +116,7 @@
 
 /obj/item/clothing/head/laurel_crown
 	name = "Golden laurel wreath"
-	desc = "A wreath of bay leaves made of gold."
+	desc = "Венок из лаврового листа из золота."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
 	icon_state = "laurel_crown"
@@ -124,7 +124,7 @@
 
 /obj/item/clothing/head/commissar
 	name = "commissar hat"
-	desc = "A great way to cosplay the hero of the Imperium!"
+	desc = "Отличный способ косплеить героя Империума!"
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
 	icon_state = "commissar"

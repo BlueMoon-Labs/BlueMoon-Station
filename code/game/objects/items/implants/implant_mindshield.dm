@@ -1,6 +1,6 @@
 /obj/item/implant/mindshield
 	name = "Mindshield Implant"
-	desc = "Protects against brainwashing."
+	desc = "Защищает от промывания мозгов."
 	activated = 0
 
 /obj/item/implant/mindshield/get_data()
@@ -73,5 +73,5 @@
 
 /obj/item/implantcase/mindshield
 	name = "implant case - 'Mindshield'"
-	desc = "A glass case containing a mindshield implant."
+	desc = "Стеклянный ящик с имплантатом мысленного щита."
 	imp_type = /obj/item/implant/mindshield

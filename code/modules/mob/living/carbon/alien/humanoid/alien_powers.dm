@@ -66,7 +66,7 @@ Doesn't work on other aliens/AI.*/
 
 /obj/effect/proc_holder/alien/plant
 	name = "Plant Weeds"
-	desc = "Plants Alien weeds which spread resin which heals any alien. These weeds also regenerate plasma faster. Costs 50 Plasma."
+	desc = "Растения инопланетных сорняков, распространяющих смолу, исцеляющую любого инопланетянина. Эти сорняки также быстрее восстанавливают плазму. Стоит 50 Плазмы."
 	plasma_cost = 50
 	check_turf = TRUE
 	action_icon_state = "alien_plant"
@@ -81,7 +81,7 @@ Doesn't work on other aliens/AI.*/
 
 /obj/effect/proc_holder/alien/whisper
 	name = "Whisper"
-	desc = "Whisper to someone through the hivemind. Costs 10 Plasma."
+	desc = "Пошепните кому-нибудь через коллективный разум. Стоит 10 Плазмы."
 	plasma_cost = 10
 	action_icon_state = "alien_whisper"
 
@@ -115,7 +115,7 @@ Doesn't work on other aliens/AI.*/
 
 /obj/effect/proc_holder/alien/transfer
 	name = "Transfer Plasma"
-	desc = "Transfer Plasma to another alien."
+	desc = "Перенесите плазму другому инопланетянину."
 	plasma_cost = 0
 	action_icon_state = "alien_transfer"
 
@@ -141,7 +141,7 @@ Doesn't work on other aliens/AI.*/
 
 /obj/effect/proc_holder/alien/acid
 	name = "Corrosive Acid"
-	desc = "Drench an object in acid, destroying it over time. Costs 200 Plasma."
+	desc = "Облейте объект кислотой, разрушив его с течением времени. Стоит 200 Плазмы."
 	plasma_cost = 200
 	action_icon_state = "alien_acid"
 
@@ -236,7 +236,7 @@ Doesn't work on other aliens/AI.*/
 //BLUEMOON EDIT END
 /obj/effect/proc_holder/alien/neurotoxin
 	name = "Spit Neurotoxin"
-	desc = "Activates your Neurotoxin glands. You can shoot paralyzing shots. Each shot costs 50 Plasma."
+	desc = "Активирует ваши нейротоксиновые железы. Вы можете стрелять парализующими выстрелами. Каждый выстрел стоит 50 Плазмы."
 	action_icon_state = "alien_neurotoxin_0"
 	active = FALSE
 
@@ -305,7 +305,7 @@ Doesn't work on other aliens/AI.*/
 
 /obj/effect/proc_holder/alien/resin
 	name = "Secrete Resin"
-	desc = "Secrete tough malleable resin. Costs 55 Plasma."
+	desc = "Выделяют прочную податливую смолу. Стоит 55 Плазмы."
 	plasma_cost = 55
 	check_turf = TRUE
 	var/list/structures = list(
@@ -337,7 +337,7 @@ Doesn't work on other aliens/AI.*/
 
 /obj/effect/proc_holder/alien/regurgitate
 	name = "Regurgitate"
-	desc = "Empties the contents of your stomach."
+	desc = "Опорожняет содержимое желудка."
 	plasma_cost = 0
 	action_icon_state = "alien_barf"
 
@@ -354,7 +354,7 @@ Doesn't work on other aliens/AI.*/
 
 /obj/effect/proc_holder/alien/sneak
 	name = "Sneak"
-	desc = "Blend into the shadows to stalk your prey."
+	desc = "Сливайтесь с тенями, чтобы преследовать свою добычу."
 	active = 0
 
 	action_icon_state = "alien_sneak"

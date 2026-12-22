@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/retaliate/clown
 	name = "Clown"
-	desc = "A denizen of clown planet."
+	desc = "Житель планеты клоунов."
 	icon = 'icons/mob/clown_mobs.dmi'
 	icon_state = "clown"
 	icon_living = "clown"
@@ -78,7 +78,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/clown/lube
 	name = "Living Lube"
-	desc = "A puddle of lube brought to life by the honkmother."
+	desc = "Лужа смазки, ожившая хонкмать."
 	icon_state = "lube"
 	icon_living = "lube"
 	turns_per_move = 1
@@ -95,7 +95,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/clown/banana
 	name = "Clownana"
-	desc = "A fusion of clown and banana DNA birthed from a botany experiment gone wrong."
+	desc = "Слияние ДНК клоуна и банана, возникшее в результате неудачного ботанического эксперимента."
 	icon_state = "banana tree"
 	icon_living = "banana tree"
 	response_disarm_continuous = "peels"
@@ -113,7 +113,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/clown/honkling
 	name = "Honkling"
-	desc = "A divine being sent by the Honkmother to spread joy. It's not dangerous, but it's a bit of a nuisance."
+	desc = "Божественное существо, посланное Хонкматерью, чтобы распространять радость. Это не опасно, но немного неприятно."
 	icon_state = "honkling"
 	icon_living = "honkling"
 	turns_per_move = 1
@@ -129,7 +129,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/clown/fleshclown
 	name = "Fleshclown"
-	desc = "A being forged out of the pure essence of pranking, cursed into existence by a cruel maker."
+	desc = "Существо, созданное из чистой сущности розыгрышей, проклятое жестоким создателем."
 	icon_state = "fleshclown"
 	icon_living = "fleshclown"
 	response_help_continuous = "reluctantly pokes"
@@ -157,7 +157,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/clown/longface
 	name = "Longface"
-	desc = "Often found walking into the bar."
+	desc = "Часто встречается заходящим в бар."
 	icon_state = "long face"
 	icon_living = "long face"
 	move_resist = INFINITY
@@ -183,7 +183,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/clown/clownhulk
 	name = "Honk Hulk"
-	desc = "A cruel and fearsome clown. Don't make him angry."
+	desc = "Жестокий и грозный клоун. Не злите его."
 	icon_state = "honkhulk"
 	icon_living = "honkhulk"
 	move_resist = INFINITY
@@ -211,7 +211,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/clown/clownhulk/chlown
 	name = "Chlown"
-	desc = "A real lunkhead who somehow gets all the girls."
+	desc = "Настоящий придурок, который каким-то образом заводит всех девушек."
 	icon_state = "chlown"
 	icon_living = "chlown"
 	response_help_continuous = "submits to"
@@ -233,7 +233,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/clown/clownhulk/honcmunculus
 	name = "Honkmunculus"
-	desc = "A slender wiry figure of alchemical origin."
+	desc = "Стройная жилистая фигура алхимического происхождения."
 	icon_state = "honkmunculus"
 	icon_living = "honkmunculus"
 	response_help_continuous = "skeptically pokes"
@@ -257,7 +257,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/clown/clownhulk/destroyer
 	name = "The Destroyer"
-	desc = "An ancient being born of arcane honking."
+	desc = "Древнее существо, рожденное тайным сигналом."
 	icon_state = "destroyer"
 	icon_living = "destroyer"
 	response_disarm_continuous = "bounces off of"
@@ -281,7 +281,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/clown/mutant
 	name = "Unknown"
-	desc = "Kill it for its own sake."
+	desc = "Убейте его ради него самого."
 	icon_state = "mutant"
 	icon_living = "mutant"
 	move_resist = INFINITY
@@ -308,7 +308,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/clown/mutant/blob
 	name = "Something that was once a clown"
-	desc = "A grotesque bulging figure far mutated from it's original state."
+	desc = "Гротескная выпуклая фигура, далекая от своего первоначального состояния мутировавшая."
 	icon_state = "blob"
 	icon_living = "blob"
 	speak = list("hey, buddy", "HONK!!!", "H-h-h-H-HOOOOONK!!!!", "HONKHONKHONK!!!", "HEY, BUCKO, GET BACK HERE!!!", "HOOOOOOOONK!!!")
@@ -324,7 +324,7 @@
 /mob/living/simple_animal/hostile/retaliate/clown/mutant/goblin
 	icon = 'icons/mob/animal.dmi'
 	name = "clown goblin"
-	desc = "A tiny walking mask and clown shoes. You want to honk his nose!"
+	desc = "Крошечная маска для ходьбы и клоунские туфли. Вы хотите посигналить ему носом!"
 	playable_by_ghost = TRUE
 	ghost_possess_title = "Клоун-гоблин"
 	ghost_possess_question = "Стать клоун-гоблином?"

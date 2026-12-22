@@ -5,7 +5,7 @@
  */
 /obj/item/circuit_component/direction
 	display_name = "Get Direction"
-	desc = "A component that returns the direction of itself and an entity."
+	desc = "Компонент, который возвращает направление себя и объекта."
 
 	/// The input port
 	var/datum/port/input/input_port

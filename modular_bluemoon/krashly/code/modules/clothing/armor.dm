@@ -1,6 +1,6 @@
 /obj/item/clothing/suit/armor/hos/pmc_leader_armor
 	name = "M4 pattern PMC leader armor"
-	desc = "A modification of the M4 body armor, it is designed for high-profile security operators and corporate mercenaries in mind. This particular suit looks like it belongs to a high-ranking officer."
+	desc = "Модификация бронежилета М4, она предназначена для высокопоставленных сотрудников службы безопасности и корпоративных наемников. Этот костюм выглядит так, будто принадлежит высокопоставленному офицеру."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/suits.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/suits.dmi'
@@ -9,7 +9,7 @@
 
 /obj/item/clothing/suit/donator/bm/cerberus_suit/butler
 	name = "butler jacket"
-	desc = "White butler jacket."
+	desc = "Белый пиджак дворецкого."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/suits.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/suits.dmi'
@@ -48,7 +48,7 @@
 
 /obj/item/clothing/suit/donator/bm/cerberus_suit/armored/censor
 	name = "censor's coat"
-	desc = "A red overcoat with the coat of arms of Ravenheart in the middle. It has steel plates sewn into it."
+	desc = "Красное пальто с гербом Рэйвенхарта посередине. В него вшиты стальные пластины."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/suits.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/suits.dmi'
@@ -57,7 +57,7 @@
 
 /obj/item/clothing/suit/donator/bm/cerberus_suit/armored/baron
 	name = "gorgeous red outfit"
-	desc = "Lush black outfit with red stripes. Looks definitely very rich."
+	desc = "Пышный черный наряд с красными полосками. Выглядит определенно очень богато."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/suits.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/suits.dmi'
@@ -66,7 +66,7 @@
 //////////////////////////////////////////////
 /obj/item/clothing/suit/hooded/chaplain_hoodie/monk_robe
 	name = "monk robe"
-	desc = "Now with a hood."
+	desc = "Теперь с капюшоном."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/suits.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/suits.dmi'
@@ -76,7 +76,7 @@
 //
 /obj/item/clothing/head/hooded/chaplain_hood/monk_robe_hood
 	name = "monk robe hood"
-	desc = "A torn hoodie that fits over your head."
+	desc = "Рваная толстовка, которая надевается на голову."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	icon_state = "monk_robe_hood"
@@ -97,7 +97,7 @@
 ////////////////////////////////////////////////
 /obj/item/clothing/suit/hooded/plaguedoc_new
 	name = "plague doctor robe"
-	desc = "Everything will be fine..."
+	desc = "Все будет хорошо..."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/suits.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/suits.dmi'
@@ -117,7 +117,7 @@
 //
 /obj/item/clothing/head/hooded/plaguedoc_new
 	name = "plague doctor hood"
-	desc = "A torn hoodie that fits over your head."
+	desc = "Рваная толстовка, которая надевается на голову."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	icon_state = "plaguedoc_hood"
@@ -126,7 +126,7 @@
 ///////////////////////////////////////////////
 /obj/item/clothing/suit/donator/bm/cerberus_suit/armored/inkvd
 	name = "inquisitor's overcoat"
-	desc = "Large overcoat with red embroidery on the sleeves. It also has a cross stitch on it."
+	desc = "Большое пальто с красной вышивкой на рукавах. На нем также есть вышивка крестом."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/suits.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/suits.dmi'
@@ -137,7 +137,7 @@
 
 /obj/item/clothing/suit/armor/inteq
 	name = "InteQ armor vest"
-	desc = "Strict black armor vest. Well, at least you won't die immediately."
+	desc = "Строгий черный бронежилет. Ну, по крайней мере, ты не умрешь сразу."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/suits.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/suits.dmi'
@@ -147,26 +147,26 @@
 
 /obj/item/clothing/suit/armor/inteq/honorable_vanguard
 	name = "InteQ black armored coat"
-	desc = "Lush overcoat with fur around the neck. Has armor plates in its composition."
+	desc = "Пышное пальто с мехом вокруг шеи. Имеет в своем составе бронелисты."
 	icon_state = "armor_inteq_honorable_battlecoat"
 	item_state = "armor_inteq_honorable_battlecoat"
 
 /obj/item/clothing/suit/armor/inteq/vanguard
 	name = "InteQ armored coat"
-	desc = "Lush overcoat with fur around the neck. Has armor plates in its composition."
+	desc = "Пышное пальто с мехом вокруг шеи. Имеет в своем составе бронелисты."
 	icon_state = "armor_vanguard"
 	item_state = "armor_vanguard"
 
 /obj/item/clothing/suit/armor/inteq/labcoat
 	name = "InteQ armored labcoat"
-	desc = "Sterile (or almost) lab coat of the InteQ department for the modernization of existing technologies."
+	desc = "Стерильный (или почти) лабораторный халат отдела InteQ по модернизации существующих технологий."
 	icon_state = "labcoat_inteq"
 	item_state = "labcoat_inteq"
 
 ///Winter Coat
 /obj/item/clothing/suit/hooded/wintercoat/syndicate/inteq
 	name = "InteQ winter coat"
-	desc = "A sinister brown coat with black accents and a fancy mantle, it feels like it can take a hit."
+	desc = "Зловещее коричневое пальто с черными вставками и причудливая мантия, кажется, способны выдержать удар."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/suits.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/suits.dmi'
@@ -176,7 +176,7 @@
 ///Hood
 /obj/item/clothing/head/hooded/winterhood/syndicate/inteq
 	name = "InteQ winter hood"
-	desc = "A sinister brown hood with armor padding."
+	desc = "Зловещий коричневый капюшон с броней."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	icon_state = "winterhood_inteq"
@@ -188,7 +188,7 @@
 //Helmet_ELITE
 /obj/item/clothing/head/helmet/space/hardsuit/syndi/elite/inteq
 	name = "InteQ elite hardsuit helmet"
-	desc = "InteQ elite stormtrooper hardsuit helmet."
+	desc = "Шлем скафандр элитного штурмовика InteQ."
 	icon_state = "hardsuit0-inteqe"
 	item_state = "hardsuit0-inteqe"
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
@@ -198,7 +198,7 @@
 //Suit_ELITE
 /obj/item/clothing/suit/space/hardsuit/syndi/elite/inteq
 	name = "InteQ elite hardsuit"
-	desc = "InteQ elite stormtrooper hardsuit."
+	desc = "InteQ элитный штурмовик скафандр."
 	icon_state = "hardsuit0-inteqe"
 	item_state = "hardsuit0-inteqe"
 	tail_state = "inteq-elite"
@@ -224,7 +224,7 @@
 //Helmet_STANDART
 /obj/item/clothing/head/helmet/space/hardsuit/syndi/inteq
 	name = "InteQ hardsuit helmet"
-	desc = "InteQ stormtrooper hardsuit helmet."
+	desc = "Шлем штурмовика-скафандр InteQ."
 	icon_state = "hardsuit0-inteq"
 	item_state = "hardsuit0-inteq"
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
@@ -234,7 +234,7 @@
 //Suit_STANDART
 /obj/item/clothing/suit/space/hardsuit/syndi/inteq
 	name = "InteQ hardsuit"
-	desc = "InteQ stormtrooper hardsuit."
+	desc = "InteQ штурмовик скафандр."
 	icon_state = "hardsuit0-inteq"
 	item_state = "hardsuit0-inteq"
 	tail_state = "inteq"
@@ -249,7 +249,7 @@
 //Helmet_ALLIANCE
 /obj/item/clothing/head/helmet/space/hardsuit/syndi/elite/alliance
 	name = "OTA Hardsuit Helmet"
-	desc = "OTA stormtrooper hardsuit helmet."
+	desc = "Шлем штурмовика ОТА скафандр."
 	icon_state = "hardsuit0-alliance"
 	item_state = "hardsuit0-alliance"
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
@@ -259,7 +259,7 @@
 //Suit_ALLIANCE
 /obj/item/clothing/suit/space/hardsuit/syndi/elite/alliance
 	name = "OTA Hardsuit"
-	desc = "OTA Stormtrooper Hardsuit."
+	desc = "ОТА Штурмовик скафандр."
 	icon_state = "hardsuit-alliance"
 	item_state = "hardsuit-alliance"
 	tail_state = "hardsuit-winter"
@@ -272,7 +272,7 @@
 //Helmet_SHIELDED
 /obj/item/clothing/head/helmet/space/hardsuit/shielded/syndi/inteq
 	name = "InteQ shielded hardsuit helmet"
-	desc = "InteQ shielded stormtrooper hardsuit helmet."
+	desc = "Экранированный шлем штурмовика InteQ."
 	icon_state = "hardsuit0-inteq"
 	item_state = "hardsuit0-inteq"
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
@@ -282,7 +282,7 @@
 //Suit_SHIELDED
 /obj/item/clothing/suit/space/hardsuit/shielded/syndi/inteq
 	name = "InteQ shielded hardsuit"
-	desc = "InteQ shielded stormtrooper hardsuit."
+	desc = "Скафандр-штурмовик с защитой InteQ."
 	icon_state = "hardsuit0-inteq"
 	item_state = "hardsuit0-inteq"
 	tail_state = "inteq"

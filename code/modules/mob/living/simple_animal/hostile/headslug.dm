@@ -2,7 +2,7 @@
 
 /mob/living/simple_animal/hostile/headslug
 	name = "headslug"
-	desc = "Absolutely not de-beaked or harmless. Keep away from corpses."
+	desc = "Абсолютно не клювый и безобидный. Держитесь подальше от трупов."
 	icon_state = "headcrab"
 	icon_living = "headcrab"
 	icon_dead = "headcrab_dead"
@@ -56,7 +56,7 @@
 
 /obj/item/organ/body_egg/changeling_egg
 	name = "changeling egg"
-	desc = "Twitching and disgusting."
+	desc = "Дергается и противно."
 	var/datum/mind/origin
 	var/time
 

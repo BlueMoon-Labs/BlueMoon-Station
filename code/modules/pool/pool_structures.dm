@@ -8,7 +8,7 @@
 /obj/structure/pool/ladder
 	name = "Ladder"
 	icon_state = "ladder"
-	desc = "A ladder at the edge of the pool. Lets you climb out of the water with ease."
+	desc = "Лестница на краю бассейна. Позволяет легко вылезать из воды."
 	layer = ABOVE_MOB_LAYER
 	dir = EAST
 	anchored = TRUE
@@ -28,7 +28,7 @@
 
 /obj/item/pool_ladder
 	name = "Pool Ladder"
-	desc = "A ladder for a pool. Place it at the pool's edge while standing in the water to climb out safely."
+	desc = "Лестница для бассейна. Поместите его на краю бассейна, стоя в воде, чтобы безопасно выбраться."
 	icon = 'icons/obj/machines/pool.dmi'
 	icon_state = "ladder"
 	w_class = WEIGHT_CLASS_SMALL
@@ -73,12 +73,12 @@
 	name = "JumpBoard"
 	density = FALSE
 	icon_state = "boardright"
-	desc = "The less-loved portion of the jumping board."
+	desc = "Менее любимая часть трамплина."
 	dir = EAST
 
 /obj/structure/pool/Lboard
 	name = "JumpBoard"
 	icon_state = "boardleft"
-	desc = "Get on there to jump!"
+	desc = "Иди туда, чтобы прыгать!"
 	layer = FLY_LAYER
 	dir = WEST

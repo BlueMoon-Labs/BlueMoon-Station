@@ -1,6 +1,6 @@
 /datum/mafia_role
 	var/name = "Assistant"
-	var/desc = "You are a crewmember without any special abilities."
+	var/desc = "Вы член экипажа без каких-либо особых способностей."
 	var/win_condition = "kill all mafia and solo killing roles."
 	var/team = MAFIA_TEAM_TOWN
 	///how the random setup chooses which roles get put in
@@ -145,7 +145,7 @@
 
 /datum/mafia_role/detective
 	name = "Detective"
-	desc = "You can investigate a single person each night to learn their team."
+	desc = "Каждую ночь вы можете исследовать одного человека, чтобы узнать его команду."
 	revealed_outfit = /datum/outfit/mafia/detective
 	role_type = TOWN_INVEST
 	winner_award = /datum/award/achievement/mafia/detective
@@ -205,7 +205,7 @@
 
 /datum/mafia_role/psychologist
 	name = "Psychologist"
-	desc = "You can visit someone ONCE PER GAME to reveal their true role in the morning!"
+	desc = "Вы можете посетить кого-нибудь ОДИН РАЗ ЗА ИГРУ, чтобы утром раскрыть его истинную роль!"
 	revealed_outfit = /datum/outfit/mafia/psychologist
 	role_type = TOWN_INVEST
 	winner_award = /datum/award/achievement/mafia/psychologist
@@ -247,7 +247,7 @@
 
 /datum/mafia_role/chaplain
 	name = "Chaplain"
-	desc = "You can communicate with spirits of the dead each night to discover dead crewmember roles."
+	desc = "Вы можете общаться с духами мертвых каждую ночь, чтобы узнать роли мертвых членов экипажа."
 	revealed_outfit = /datum/outfit/mafia/chaplain
 	role_type = TOWN_INVEST
 	hud_icon = "hudchaplain"
@@ -286,7 +286,7 @@
 
 /datum/mafia_role/md
 	name = "Medical Doctor"
-	desc = "You can protect a single person each night from killing."
+	desc = "Вы можете каждую ночь защищать одного человека от убийства."
 	revealed_outfit = /datum/outfit/mafia/md
 	role_type = TOWN_PROTECT
 	hud_icon = "hudmedicaldoctor"
@@ -348,7 +348,7 @@
 
 /datum/mafia_role/officer
 	name = "Security Officer"
-	desc = "You can protect a single person each night. If they are attacked, you will retaliate, killing yourself and the attacker."
+	desc = "Каждую ночь вы можете защищать одного человека. Если на них нападут, вы ответите, убив себя и нападавшего."
 	revealed_outfit = /datum/outfit/mafia/security
 	revealed_icon = "securityofficer"
 	hud_icon = "hudsecurityofficer"
@@ -414,7 +414,7 @@
 
 /datum/mafia_role/lawyer
 	name = "Internal Affairs Agent"
-	desc = "You can choose a person during the day to provide extensive legal advice to during the night, preventing night actions."
+	desc = "Вы можете выбрать человека в течение дня, чтобы предоставить ему обширную юридическую консультацию в ночное время, предотвращая ночные действия."
 	revealed_outfit = /datum/outfit/mafia/lawyer
 	role_type = TOWN_SUPPORT
 	hud_icon = "hudlawyer"
@@ -473,7 +473,7 @@
 
 /datum/mafia_role/hop
 	name = "Head of Personnel"
-	desc = "You can reveal yourself once per game, tripling your vote power but becoming unable to be protected!"
+	desc = "Вы можете раскрыть себя один раз за игру, утроив силу своего голоса, но потеряв защиту!"
 	role_type = TOWN_SUPPORT
 	role_flags = ROLE_UNIQUE
 	hud_icon = "hudheadofpersonnel"
@@ -497,7 +497,7 @@
 
 /datum/mafia_role/hos
 	name = "Head of Security"
-	desc = "You can decide to execute during the night, visiting someone killing, and revealing them. If they are innocent, you will die at the start of the next night."
+	desc = "Вы можете казнить ночью, посетив кого-то, кто убивает, и раскрыть его. Если они невиновны, ты умрешь в начале следующей ночи."
 	role_type = TOWN_KILLING
 	role_flags = ROLE_CAN_KILL | ROLE_UNIQUE
 	revealed_outfit = /datum/outfit/mafia/hos
@@ -555,7 +555,7 @@
 
 /datum/mafia_role/warden
 	name = "Warden"
-	desc = "You can lockdown during the night once, killing any visitors. WARNING: This kills fellow town members, too!"
+	desc = "Вы можете один раз заблокировать его ночью, убивая всех посетителей. ВНИМАНИЕ: это убивает и других жителей города!"
 
 	role_type = TOWN_KILLING
 	role_flags = ROLE_CAN_KILL
@@ -619,7 +619,7 @@
 
 /datum/mafia_role/mafia
 	name = "Changeling"
-	desc = "You're a member of the changeling hive. Use ':j' talk prefix to talk to your fellow lings."
+	desc = "Вы член улья генокрад. Используйте префикс разговора «:j», чтобы разговаривать с другими людьми."
 	team = MAFIA_TEAM_MAFIA
 	role_type = MAFIA_REGULAR
 	hud_icon = "hudchangeling"
@@ -642,7 +642,7 @@
 //better detective for mafia
 /datum/mafia_role/mafia/thoughtfeeder
 	name = "Thoughtfeeder"
-	desc = "You're a changeling variant that feeds on the memories of others. Use ':j' talk prefix to talk to your fellow lings, and visit people at night to learn their role."
+	desc = "Ты вариант генокрада, питающийся воспоминаниями других. Используйте префикс разговора «:j», чтобы разговаривать с вашими собратьями, и посещайте людей по ночам, чтобы узнать их роль."
 	role_type = MAFIA_SPECIAL
 	hud_icon = "hudthoughtfeeder"
 	revealed_icon = "thoughtfeeder"
@@ -684,7 +684,7 @@
 
 /datum/mafia_role/traitor
 	name = "Traitor"
-	desc = "You're a solo traitor. You are immune to night kills, can kill every night and you win by outnumbering everyone else."
+	desc = "Ты предатель-одиночка. Вы невосприимчивы к ночным убийствам, можете убивать каждую ночь и побеждаете, превосходя всех остальных по численности."
 	win_condition = "kill everyone."
 	team = MAFIA_TEAM_SOLO
 	role_type = NEUTRAL_KILL
@@ -745,7 +745,7 @@
 
 /datum/mafia_role/nightmare
 	name = "Nightmare"
-	desc = "You're a solo monster that cannot be detected by detective roles. You can flicker lights of another room each night, becoming immune to attacks from those roles. You can instead decide to hunt, killing everyone in a flickering room. Kill everyone to win."
+	desc = "Вы монстр-одиночка, которого невозможно обнаружить в роли детектива. Вы можете каждую ночь мерцать светом в другой комнате, становясь невосприимчивым к атакам этих ролей. Вместо этого вы можете решить поохотиться, убивая всех в мерцающей комнате. Убейте всех, чтобы победить."
 	win_condition = "kill everyone."
 	revealed_outfit = /datum/outfit/mafia/nightmare
 	role_flags = ROLE_UNDETECTABLE | ROLE_CAN_KILL
@@ -833,7 +833,7 @@
 
 /datum/mafia_role/fugitive
 	name = "Fugitive"
-	desc = "You're on the run. You can become immune to night kills exactly twice, and you win by surviving to the end of the game with anyone."
+	desc = "Ты в бегах. Вы можете стать невосприимчивым к ночным убийствам ровно дважды, и выиграете, если доживете до конца игры с кем угодно."
 	win_condition = "survive to the end of the game, with anyone"
 	revealed_outfit = /datum/outfit/mafia/fugitive
 	team = MAFIA_TEAM_SOLO
@@ -902,7 +902,7 @@
 
 /datum/mafia_role/obsessed
 	name = "Obsessed"
-	desc = "You're completely lost in your own mind. You win by lynching your obsession before you get killed in this mess. Obsession assigned on the first night!"
+	desc = "Вы полностью потерялись в своем уме. Вы выиграете, линчевав свою одержимость, прежде чем вас убьют в этом беспорядке. Одержимость назначена в первую ночь!"
 	win_condition = "lynch their obsession."
 	revealed_outfit = /datum/outfit/mafia/obsessed
 	team = MAFIA_TEAM_SOLO
@@ -951,7 +951,7 @@
 
 /datum/mafia_role/clown
 	name = "Clown"
-	desc = "If you are lynched you take down one of your voters (guilty or abstain) with you and win. HONK!"
+	desc = "Если вас линчевали, вы заберете с собой одного из своих избирателей (виновных или воздержавшихся) и победите. ГУДОК!"
 	win_condition = "get themselves lynched!"
 	revealed_outfit = /datum/outfit/mafia/clown
 	team = MAFIA_TEAM_SOLO

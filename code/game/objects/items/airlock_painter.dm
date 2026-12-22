@@ -4,7 +4,7 @@
 
 /obj/item/airlock_painter
 	name = "airlock painter"
-	desc = "An advanced autopainter preprogrammed with several paintjobs for airlocks. Use it on an airlock during or after construction to change the paintjob."
+	desc = "Продвинутый автопокрасщик, запрограммированный на несколько покрасочных работ для шлюзов. Используйте его на шлюзе во время или после строительства, чтобы изменить покраску."
 //	desc_controls = "Alt-Click to remove the ink cartridge."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "paint_sprayer"
@@ -160,7 +160,7 @@
 
 /obj/item/airlock_painter/decal
 	name = "decal painter"
-	desc = "An airlock painter, reprogramed to use a different style of paint in order to apply decals for floor tiles as well, in addition to repainting doors. Decals break when the floor tiles are removed."
+	desc = "Художник по шлюзам, перепрограммированный для использования другого стиля окраски, чтобы наносить наклейки на напольную плитку, а также перекрашивать двери. Наклейки ломаются при снятии напольной плитки."
 //	desc_controls = "Alt-Click to remove the ink cartridge."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "decal_sprayer"
@@ -389,7 +389,7 @@
 
 /obj/item/airlock_painter/decal/tile
 	name = "tile sprayer"
-	desc = "An airlock painter, reprogramed to use a different style of paint in order to spray colors on floor tiles as well, in addition to repainting doors. Decals break when the floor tiles are removed."
+	desc = "Художник по шлюзам, перепрограммированный на использование краски другого стиля, чтобы распылять краски на напольную плитку, а также перекрашивать двери. Наклейки ломаются при снятии напольной плитки."
 //	desc_controls = "Alt-Click to remove the ink cartridge."
 	icon_state = "tile_sprayer"
 	stored_dir = 2

@@ -26,7 +26,7 @@
 
 /obj/item/chainsaw/dual
 	name = "double-ended chainsaw spear"
-	desc = "A dangerous, crazy contraption that could fall apart from a slight breeze. WHAT WERE THEY THINKING?!"
+	desc = "Опасное, безумное изобретение, которое может развалиться от легкого ветерка. О ЧЕМ ОНИ ДУМАЛИ?!"
 	icon = 'modular_splurt/icons/obj/chainsaw.dmi'
 	icon_state = "chainsawdual"
 	lefthand_file = 'modular_splurt/icons/mob/inhands/weapons/chainsaw_lefthand.dmi'

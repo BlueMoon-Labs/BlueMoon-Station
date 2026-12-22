@@ -4,7 +4,7 @@
 #define MOP_AFTER_LIQUID_STOP_ANIMATE 4
 
 /obj/item/mop
-	desc = "The world of janitalia wouldn't be complete without a mop."
+	desc = "Мир джаниталии был бы неполным без швабры."
 	name = "mop"
 	icon = 'icons/obj/janitor.dmi'
 	icon_state = "mop"
@@ -160,7 +160,7 @@
 	insertable = FALSE
 
 /obj/item/mop/advanced
-	desc = "The most advanced tool in a custodian's arsenal, complete with a condenser for self-wetting! Just think of all the viscera you will clean up with this!"
+	desc = "Самый совершенный инструмент в арсенале смотрителя, в комплекте с конденсором для самосмачивания! Только подумайте, сколько внутренностей вы этим очистите!"
 	name = "advanced mop"
 	mopcap = 10
 	icon_state = "advmop"

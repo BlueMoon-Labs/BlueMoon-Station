@@ -1,7 +1,7 @@
 // Chili
 /obj/item/seeds/chili
 	name = "pack of chili seeds"
-	desc = "These seeds grow into chili plants. HOT! HOT! HOT!"
+	desc = "Из этих семян вырастают растения чили. ГОРЯЧИЙ! ГОРЯЧИЙ! ГОРЯЧИЙ!"
 	icon_state = "seed-chili"
 	species = "chili"
 	plantname = "Chili Plants"
@@ -22,7 +22,7 @@
 /obj/item/reagent_containers/food/snacks/grown/chili
 	seed = /obj/item/seeds/chili
 	name = "chili"
-	desc = "It's spicy! Wait... IT'S BURNING ME!!"
+	desc = "Это остро! Подождите... ЭТО МЕНЯ ЖГЕТ!!"
 	icon_state = "chilipepper"
 	filling_color = "#FF0000"
 	bitesize_mod = 2
@@ -32,7 +32,7 @@
 // Ice Chili
 /obj/item/seeds/chili/ice
 	name = "pack of ice pepper seeds"
-	desc = "These seeds grow into ice pepper plants."
+	desc = "Из этих семян вырастают растения ледяного перца."
 	icon_state = "seed-icepepper"
 	species = "chiliice"
 	plantname = "Ice Pepper Plants"
@@ -47,7 +47,7 @@
 /obj/item/reagent_containers/food/snacks/grown/icepepper
 	seed = /obj/item/seeds/chili/ice
 	name = "ice pepper"
-	desc = "It's a mutant strain of chili."
+	desc = "Это мутантный штамм перца чили."
 	icon_state = "icepepper"
 	filling_color = "#0000CD"
 	bitesize_mod = 2
@@ -57,7 +57,7 @@
 // Ghost Chili
 /obj/item/seeds/chili/ghost
 	name = "pack of ghost chili seeds"
-	desc = "These seeds grow into a chili said to be the hottest in the galaxy."
+	desc = "Из этих семян вырастает перец чили, который считается самым острым в галактике."
 	icon_state = "seed-chilighost"
 	species = "chilighost"
 	plantname = "Ghost Chili Plants"
@@ -73,7 +73,7 @@
 /obj/item/reagent_containers/food/snacks/grown/ghost_chili
 	seed = /obj/item/seeds/chili/ghost
 	name = "ghost chili"
-	desc = "It seems to be vibrating gently."
+	desc = "Кажется, он мягко вибрирует."
 	icon_state = "ghostchilipepper"
 	var/mob/living/carbon/human/held_mob
 	filling_color = "#F8F8FF"

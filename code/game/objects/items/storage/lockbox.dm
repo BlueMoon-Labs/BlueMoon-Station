@@ -1,6 +1,6 @@
 /obj/item/storage/lockbox
 	name = "lockbox"
-	desc = "A locked box."
+	desc = "Запертый ящик."
 	icon_state = "lockbox+l"
 	item_state = "syringe_kit"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
@@ -53,7 +53,7 @@
 		return
 	broken = TRUE
 	SEND_SIGNAL(src, COMSIG_TRY_STORAGE_SET_LOCKSTATE, FALSE)
-	desc += "It appears to be broken."
+	desc += "Кажется, он сломан."
 	icon_state = src.icon_broken
 	if(user)
 		visible_message("<span class='warning'>\The [src] has been broken by [user] with an electromagnetic card!</span>")
@@ -81,7 +81,7 @@
 
 /obj/item/storage/lockbox/clusterbang
 	name = "lockbox of clusterbangs"
-	desc = "You have a bad feeling about opening this."
+	desc = "У тебя плохое предчувствие по поводу открытия этого."
 	req_access = list(ACCESS_SECURITY)
 
 /obj/item/storage/lockbox/clusterbang/PopulateContents()
@@ -89,7 +89,7 @@
 
 /obj/item/storage/lockbox/medal
 	name = "medal box"
-	desc = "A locked box used to store medals of honor."
+	desc = "Запертый ящик для хранения почетных медалей."
 	icon_state = "medalbox+l"
 	item_state = "syringe_kit"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
@@ -164,7 +164,7 @@
 
 /obj/item/storage/lockbox/medal/sec
 	name = "security medal box"
-	desc = "A locked box used to store medals to be given to members of the security department."
+	desc = "Запертый ящик, в котором хранились медали для вручения сотрудникам службы безопасности."
 	req_access = list(ACCESS_HOS)
 
 /obj/item/storage/lockbox/medal/sec/PopulateContents()
@@ -173,7 +173,7 @@
 
 /obj/item/storage/lockbox/medal/cargo
 	name = "cargo award box"
-	desc = "A locked box used to store awards to be given to members of the cargo department."
+	desc = "Запертый ящик, в котором хранятся награды, которые вручаются членам грузового отдела."
 	req_access = list(ACCESS_QM)
 
 /obj/item/storage/lockbox/medal/cargo/PopulateContents()
@@ -181,7 +181,7 @@
 
 /obj/item/storage/lockbox/medal/sci
 	name = "science medal box"
-	desc = "A locked box used to store medals to be given to members of the science department."
+	desc = "Запертый ящик, в котором хранились медали, которые вручались сотрудникам научного факультета."
 	req_access = list(ACCESS_RD)
 
 /obj/item/storage/lockbox/medal/sci/PopulateContents()
@@ -190,7 +190,7 @@
 
 /obj/item/storage/lockbox/medal/engineering
 	name = "engineering medal box"
-	desc = "A locked box used to store medals to be given to the members of the engineering department."
+	desc = "Запертый ящик, в котором хранились медали для вручения членам инженерного отдела."
 	req_access = list(ACCESS_CE)
 
 /obj/item/storage/lockbox/medal/engineering/PopulateContents()
@@ -199,7 +199,7 @@
 
 /obj/item/storage/lockbox/medal/medical
 	name = "medical medal box"
-	desc = "A locked box used to store medals to be given to the members of the medical department."
+	desc = "Запертый ящик, в котором хранились медали для вручения медицинским работникам."
 	req_access = list(ACCESS_CMO)
 
 /obj/item/storage/lockbox/medal/medical/PopulateContents()

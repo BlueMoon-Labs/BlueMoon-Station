@@ -32,7 +32,7 @@
 
 /datum/bioware/hooked_ligaments
 	name = "Hooked Ligaments"
-	desc = "The ligaments and nerve endings that connect the torso to the limbs are formed into a hook-like shape, so limbs can be attached without requiring surgery, but are easier to sever."
+	desc = "Связки и нервные окончания, соединяющие туловище с конечностями, имеют крючкообразную форму, поэтому конечности можно прикрепить без хирургического вмешательства, но их легче разорвать."
 	mod_type = BIOWARE_LIGAMENTS
 
 /datum/bioware/hooked_ligaments/on_gain()

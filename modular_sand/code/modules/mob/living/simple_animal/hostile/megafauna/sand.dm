@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/megafauna/sand
 	name = "Sand"
-	desc = "Its our lord, Sand... you better not be a sinner..."
+	desc = "Это наш господин, Сэнд... тебе лучше не быть грешником..."
 	icon = 'modular_sand/icons/mob/lavaland/Sand.dmi'
 	icon_state = "sand"
 	icon_living = "sand"

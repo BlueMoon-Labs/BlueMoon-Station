@@ -13,7 +13,7 @@
 /obj/item/clothing/suit/storage/trek/ds9
 	armor_type = /datum/armor/none
 	name = "Padded Overcoat"
-	desc = "The overcoat worn by all officers of the 2380s."
+	desc = "Шинель, которую носили все офицеры 2380-х годов."
 	icon = 'modular_citadel/icons/obj/clothing/trek_item_icon.dmi'
 	icon_state = "trek_ds9_coat"
 	mob_overlay_icon = 'modular_citadel/icons/mob/clothing/trek_mob_icon.dmi'
@@ -45,7 +45,7 @@
 
 /obj/item/clothing/suit/storage/trek/ds9/admiral // Only for adminuz
 	name = "Admiral Overcoat"
-	desc = "Admirality specialty coat to keep flag officers fashionable and protected."
+	desc = "Специальное пальто Admirality, обеспечивающее модность и защиту флагманов."
 	icon_state = "trek_ds9_coat_adm"
 	item_state = "trek_ds9_coat_adm"
 	permeability_coefficient = 0.01
@@ -57,7 +57,7 @@
 //For general use
 /obj/item/clothing/suit/storage/fluff/fedcoat
 	name = "Federation Uniform Jacket"
-	desc = "A uniform jacket from the United Federation. Set phasers to awesome."
+	desc = "Форменная куртка из США. Установите фазеры на потрясающий уровень."
 	icon = 'modular_citadel/icons/obj/clothing/trek_item_icon.dmi'
 	mob_overlay_icon = 'modular_citadel/icons/mob/clothing/trek_mob_icon.dmi'
 	icon_state = "fedcoat"
@@ -140,7 +140,7 @@
 
 /obj/item/clothing/suit/storage/fluff/modernfedcoat
 	name = "Modern Federation Uniform Jacket"
-	desc = "A modern uniform jacket from the United Federation."
+	desc = "Современный форменный пиджак из США."
 	icon = 'modular_citadel/icons/obj/clothing/trek_item_icon.dmi'
 	mob_overlay_icon = 'modular_citadel/icons/mob/clothing/trek_mob_icon.dmi'
 	icon_state = "fedmodern"
@@ -199,7 +199,7 @@
 /obj/item/clothing/head/caphat/formal/fedcover
 	name = "Federation Officer's Cap"
 	armor_type = /datum/armor/head_captain
-	desc = "An officer's cap that demands discipline from the one who wears it."
+	desc = "Офицерская фуражка, требующая дисциплины от того, кто ее носит."
 	icon = 'modular_citadel/icons/obj/clothing/trek_item_icon.dmi'
 	icon_state = "fedcapofficer"
 	mob_overlay_icon = 'modular_citadel/icons/mob/clothing/trek_mob_icon.dmi'
@@ -229,7 +229,7 @@
 //orvilike caps
 /obj/item/clothing/head/kepi/orvi
 	name = "\improper Federation kepi"
-	desc = "A visored cap worn by all officers since 2550s."
+	desc = "Фуражка с козырьком, которую носят все офицеры с 2550-х годов."
 	icon_state = "kepi_ass"
 
 /obj/item/clothing/head/kepi/orvi/command

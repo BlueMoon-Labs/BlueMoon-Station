@@ -8,7 +8,7 @@
 /obj/item/gun/energy/pumpaction/toy
 	icon_state = "blastertoy"
 	name = "pump-action plastic blaster"
-	desc = "A fearsome toy of terrible power. It has the ability to fire beams of pure light in either dispersal mode or overdrive mode. Requires the operation of a 40KW power shunt between every shot to prepare the beam focusing chamber."
+	desc = "Грозная игрушка страшной силы. Он способен стрелять лучами чистого света как в режиме рассеивания, так и в режиме ускорения. Требуется работа силового шунта мощностью 40 кВт между каждым выстрелом для подготовки камеры фокусировки луча."
 	item_state = "particleblaster"
 	lefthand_file = 'modular_citadel/icons/mob/inhands/guns_lefthand.dmi'
 	righthand_file = 'modular_citadel/icons/mob/inhands/guns_righthand.dmi'
@@ -54,7 +54,7 @@
 
 /obj/item/toy/gun/justicar
 	name = "\improper replica F3 Justicar"
-	desc = "An authentic cap-firing reproduction of a F3 Justicar big-bore revolver! Pretend to blow your friend's brains out with this 100% safe toy! Satisfaction guaranteed!"
+	desc = "Аутентичная копия крупнокалиберного револьвера F3 Justicar! Притворитесь, что вышибите мозги своему другу с помощью этой 100% безопасной игрушки! Удовлетворение гарантировано!"
 	icon_state = "justicar"
 	icon = 'modular_citadel/icons/obj/guns/toys.dmi'
 	custom_materials = list(/datum/material/iron=2000, /datum/material/glass=250)
@@ -62,7 +62,7 @@
 
 /obj/item/toy/gun/m41
 	name = "Toy M41A Pulse Rifle"
-	desc = "A toy replica of the Corporate Mercenaries' standard issue rifle. For Avtomat is inscribed on the side."
+	desc = "Игрушечная копия стандартной винтовки Корпоративных наемников. Ибо Автомат написано сбоку."
 	icon_state = "toym41"
 	icon = 'modular_citadel/icons/obj/guns/toys.dmi'
 	custom_materials = list(/datum/material/iron=2000, /datum/material/glass=250)

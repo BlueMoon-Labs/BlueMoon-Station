@@ -1,6 +1,6 @@
 /datum/supply_pack/security/blastwave
 	name = "Blastwave Costume Crate"
-	desc = "Contains an outfit, which replicates the style of army clothing from the underrated video game \"Blastwave: Goners of the Lost City\"."
+	desc = "Содержит одежду, повторяющую стиль армейской одежды из недооцененной видеоигры \"Blastwave: Goners of the Lost City\"."
 	cost = 5600
 	contains = list(
 		/obj/item/clothing/under/blastwave,
@@ -23,7 +23,7 @@
 
 /datum/supply_pack/security/helmets/special
 	name = "Special Helmet Crate"
-	desc = "Contains three Special Helmet Crate with NVG-device. Requires Security access to open."
+	desc = "Содержит три ящика для специальных шлемов с устройствами ПНВ. Для открытия требуется доступ безопасности."
 	cost = 4000
 	contains = list(/obj/item/clothing/head/helmet/nvg,
 					/obj/item/clothing/head/helmet/nvg,
@@ -33,7 +33,7 @@
 
 /datum/supply_pack/security/armor/liquidator
 	name = "Liquidator's Kit"
-	desc = "A freaking Liquidator Kit that makes VERY strange noises..."
+	desc = "Чертов набор ликвидатора, который издает ОЧЕНЬ странные звуки..."
 	cost = 2500
 	contains = list(/obj/item/clothing/suit/armor/vest/russian_winter_coat,
 					/obj/item/clothing/suit/armor/vest/russian_coat/liquidator,
@@ -49,7 +49,7 @@
 
 /datum/supply_pack/security/armor
 	name = "C.U.C.K.S Deployable Barricades"
-	desc = "Four cases of deployable barricades, for all your fortification needs."
+	desc = "Четыре ящика с развертываемыми баррикадами для всех ваших потребностей в укреплении."
 	cost = 4510
 	contains = list(/obj/item/storage/barricade,
 					/obj/item/storage/barricade,

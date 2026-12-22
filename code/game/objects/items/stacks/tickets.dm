@@ -1,6 +1,6 @@
 /obj/item/stack/arcadeticket
 	name = "arcade tickets"
-	desc = "Wow! With enough of these, you could buy a bike! ...Pssh, yeah right."
+	desc = "Вау! Если их будет достаточно, вы сможете купить велосипед! ...Псс, да, верно."
 	singular_name = "arcade ticket"
 	icon_state = "arcade-ticket"
 	item_state = "tickets"

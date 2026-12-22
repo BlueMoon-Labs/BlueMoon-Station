@@ -137,7 +137,7 @@
 	unique_reskin = list(
 		"Default" = list(
 			"name" = "mining hardsuit",
-			"desc" = "A special suit that protects against hazardous, low pressure environments. Has reinforced plating for wildlife encounters.",
+			"desc" = "Специальный костюм, защищающий от опасных сред низкого давления. Имеет усиленное покрытие для встреч с дикой природой.",
 			"icon" = 'icons/obj/clothing/suits.dmi',
 			"icon_state" = "hardsuit-mining",
 			"mob_overlay_icon" = null,
@@ -145,7 +145,7 @@
 		),
 		"Conscript" = list(
 			"name" = "Conscript suit",
-			"desc" = "<span style=\"font-family:Lucida Console;font-size:85%\">..and so he left, with new orders and new questions.</span>",
+			"desc" = "<span style=\"font-family:Lucida Console;font-size:85%\">..и вот он ушел с новыми заказами и новыми вопросами.</span>",
 			"icon" = 'modular_sand/icons/obj/clothing/suits.dmi',
 			"icon_state" = "commando-armor",
 			"mob_overlay_icon" = 'modular_sand/icons/mob/clothing/suit.dmi',

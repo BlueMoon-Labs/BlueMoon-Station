@@ -127,7 +127,7 @@
 /area/ruin/lavaland/powered)
 "aaF" = (
 /turf/closed/wall/mineral/iron{
-	desc = "A wall with rough metal plating. Looks like it would take ages to slice it open with a welder.";
+	desc = "Стена с грубым металлическим покрытием. Похоже, чтобы разрезать его сварщиком, понадобится целая вечность.";
 	name = "tough metal wall";
 	slicing_duration = 5000
 	},
@@ -665,7 +665,7 @@
 "aQG" = (
 /obj/structure/fans/tiny/invisible,
 /obj/machinery/door/airlock/shuttle{
-	desc = "There's a smudged note wedged into it that says something about pizza dropoffs.";
+	desc = "Там вставлена нечеткая записка, в которой говорится что-то о доставке пиццы.";
 	name = "Staff Entrance"
 	},
 /turf/open/floor/plating,
@@ -1184,7 +1184,7 @@
 "bzj" = (
 /obj/machinery/porta_turret/syndicate/energy/raven{
 	armor = list("melee" = 90, "bullet" = 70, "laser" = 70, "energy" = 50, "bomb" = 100, "bio" = 0, "rad" = 0, "fire" = 90, "acid" = 90);
-	desc = "A Raven-Class laser turret repurposed by the Russians for the defense of their numerous Bunkers. This turret appears to have anti-explosive plating.";
+	desc = "Лазерная турель класса «Ворон», перепрофилированная русскими для защиты своих многочисленных бункеров. Судя по всему, эта башня имеет противовзрывное покрытие.";
 	faction = list("russian");
 	name = "Russian Defense Turret MK-II";
 	dir = 9
@@ -3109,7 +3109,7 @@
 /area/ruin/lavaland/powered/animal_hospital)
 "epE" = (
 /mob/living/simple_animal/bot/medbot{
-	desc = "A little medical robot. It's programmed to only act in emergencies.";
+	desc = "Маленький медицинский робот. Он запрограммирован действовать только в чрезвычайных ситуациях.";
 	heal_threshold = 40;
 	name = "emergency Medibot"
 	},
@@ -4356,7 +4356,7 @@
 "gkG" = (
 /obj/effect/mob_spawn/human/miner{
 	assignedrole = "null";
-	desc = "Seems this miner tried to cheese the arena using bluespace crystals. Did not turn out well";
+	desc = "Кажется, этот шахтер пытался зачистить арену, используя блюспейс кристаллы. Не получилось хорошо";
 	mob_gender = "female";
 	mob_name = "Lyna Lavas";
 	name = "Lyna Lavas"
@@ -5091,7 +5091,7 @@
 "hrG" = (
 /obj/machinery/porta_turret/syndicate/energy/raven{
 	armor = list("melee" = 90, "bullet" = 70, "laser" = 70, "energy" = 50, "bomb" = 100, "bio" = 0, "rad" = 0, "fire" = 90, "acid" = 90);
-	desc = "A Raven-Class laser turret repurposed by the Russians for the defense of their numerous Bunkers. This turret appears to have anti-explosive plating.";
+	desc = "Лазерная турель класса «Ворон», перепрофилированная русскими для защиты своих многочисленных бункеров. Судя по всему, эта башня имеет противовзрывное покрытие.";
 	faction = list("russian");
 	name = "Russian Defense Turret MK-II";
 	dir = 1
@@ -6695,7 +6695,7 @@
 "jOZ" = (
 /obj/machinery/porta_turret/syndicate/energy/raven{
 	armor = list("melee" = 90, "bullet" = 70, "laser" = 70, "energy" = 50, "bomb" = 100, "bio" = 0, "rad" = 0, "fire" = 90, "acid" = 90);
-	desc = "A Raven-Class laser turret repurposed by the Russians for the defense of their numerous Bunkers. This turret appears to have anti-explosive plating.";
+	desc = "Лазерная турель класса «Ворон», перепрофилированная русскими для защиты своих многочисленных бункеров. Судя по всему, эта башня имеет противовзрывное покрытие.";
 	faction = list("russian");
 	name = "Russian Defense Turret MK-II";
 	dir = 8
@@ -6903,7 +6903,7 @@
 /area/ruin/space/has_grav)
 "keP" = (
 /obj/machinery/door/airlock/highsecurity{
-	desc = "Nothing to see here, folks, just an inconspicuous airlock. Now go away!";
+	desc = "Ребята, здесь не на что смотреть, просто неприметный шлюз. Теперь уходи!";
 	name = "Inconspicuous Airlock";
 	req_access_txt = "200"
 	},
@@ -7618,7 +7618,7 @@
 "lwM" = (
 /obj/machinery/porta_turret/syndicate/energy/raven{
 	armor = list("melee" = 90, "bullet" = 70, "laser" = 70, "energy" = 50, "bomb" = 100, "bio" = 0, "rad" = 0, "fire" = 90, "acid" = 90);
-	desc = "A Raven-Class laser turret repurposed by the Russians for the defense of their numerous Bunkers. This turret appears to have anti-explosive plating.";
+	desc = "Лазерная турель класса «Ворон», перепрофилированная русскими для защиты своих многочисленных бункеров. Судя по всему, эта башня имеет противовзрывное покрытие.";
 	faction = list("russian");
 	name = "Russian Defense Turret MK-II";
 	dir = 10
@@ -7631,7 +7631,7 @@
 /obj/item/ammo_casing/shotgun/dart,
 /obj/item/ammo_casing/shotgun/dart,
 /obj/item/gun/ballistic/revolver/doublebarrel{
-	desc = "For putting critters out to pasture."
+	desc = "За то, что выгнали тварей на пастбище."
 	},
 /obj/item/ammo_casing/shotgun/buckshot,
 /obj/item/storage/box/bodybags,
@@ -7648,7 +7648,7 @@
 /area/ruin/lavaland/unpowered/ash_walkers)
 "lys" = (
 /obj/machinery/door/airlock/highsecurity{
-	desc = "Nothing to see here, folks, just an inconspicuous airlock. Now go away!";
+	desc = "Ребята, здесь не на что смотреть, просто неприметный шлюз. Теперь уходи!";
 	name = "Inconspicuous Airlock";
 	req_access_txt = "200"
 	},
@@ -8354,7 +8354,7 @@
 /obj/structure/table,
 /obj/machinery/cell_charger,
 /obj/item/melee/baton/cattleprod{
-	desc = "On-the-fly rabies treatment.";
+	desc = "Оперативное лечение бешенства.";
 	name = "cattle prod"
 	},
 /obj/item/stock_parts/cell/high,
@@ -9070,12 +9070,12 @@
 "nWd" = (
 /obj/structure/table,
 /obj/item/storage/toolbox/electrical{
-	desc = "Not many people like it. The blue one was always much more popular.";
+	desc = "Не многим это нравится. Синий всегда был гораздо популярнее.";
 	pixel_x = 1;
 	pixel_y = 6
 	},
 /obj/item/weldingtool/hugetank{
-	desc = "An upgraded welder based of the industrial welder. It is not useless, but mostly underappreciated."
+	desc = "Модернизированный сварочный аппарат на базе промышленного сварочного аппарата. Это не бесполезно, но по большей части недооценено."
 	},
 /turf/open/floor/plasteel,
 /area/ruin/lavaland/powered/animal_hospital)
@@ -9160,7 +9160,7 @@
 "odE" = (
 /obj/structure/closet/cabinet,
 /obj/item/card/id/away{
-	desc = "A specialized ID meant for accessing some sort of specific door.";
+	desc = "Специализированный идентификатор, предназначенный для доступа к какой-то конкретной двери.";
 	icon_state = "centcom";
 	name = "bunker access ID"
 	},
@@ -9334,7 +9334,7 @@
 /area/ruin/lavaland/powered/animal_hospital)
 "ouc" = (
 /obj/machinery/door/airlock/shuttle{
-	desc = "There's a smudged note wedged into it that says something about pizza dropoffs.";
+	desc = "Там вставлена нечеткая записка, в которой говорится что-то о доставке пиццы.";
 	name = "Staff Entrance"
 	},
 /obj/effect/turf_decal/tile/blue{
@@ -9977,7 +9977,7 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/spider/stickyweb,
 /mob/living/simple_animal/hostile/poison/giant_spider{
-	desc = "No sane person would ever have one of these as a pet.";
+	desc = "Ни один здравомыслящий человек никогда не станет иметь такое животное в качестве домашнего животного.";
 	maxHealth = 350;
 	name = "enlarged giant spider";
 	poison_type = /datum/reagent/growthserum;
@@ -11847,7 +11847,7 @@
 /obj/structure/table,
 /obj/item/wisp_lantern,
 /obj/structure/sign/warning/securearea{
-	desc = "Under the painting a plaque reads: 'While the meat grinder may not have spared you, fear not. Not one part of you has gone to waste... You were delicious.'";
+	desc = "Под картиной табличка гласит: «Хотя мясорубка, возможно, и не пощадила вас, не бойтесь. Ни одна часть тебя не пропала даром... Ты был восхитителен».";
 	icon_state = "monkey_painting";
 	name = "Mr. Deempisi portrait";
 	pixel_x = 0;

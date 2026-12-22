@@ -137,13 +137,13 @@
 
 /obj/item/organ/heart/slime
 	name = "mitochondria"
-	desc = "The powerhouse of the cell. Or in this case, the hearty organelle of a slimeperson."
+	desc = "Электростанция клетки. Или, в данном случае, сердечная органелла слизняка."
 	icon_state = "heart-s-on"
 	icon_base = "heart-s"
 
 /obj/item/organ/heart/cursed
 	name = "cursed heart"
-	desc = "A heart that, when inserted, will force you to pump it manually."
+	desc = "Сердце, которое при установке заставит вас качать его вручную."
 	icon_state = "cursedheart-off"
 	icon_base = "cursedheart"
 	decay_factor = 0
@@ -236,7 +236,7 @@
 
 /obj/item/organ/heart/cybernetic
 	name = "basic cybernetic heart"
-	desc = "A basic electronic device designed to mimic the functions of an organic human heart."
+	desc = "Базовое электронное устройство, имитирующее функции органического человеческого сердца."
 	icon_state = "heart-c"
 	organ_flags = ORGAN_SYNTHETIC
 	maxHealth = STANDARD_ORGAN_THRESHOLD*0.75 //This also hits defib timer, so a bit higher than its less important counterparts
@@ -248,7 +248,7 @@
 
 /obj/item/organ/heart/cybernetic/tier2
 	name = "cybernetic heart"
-	desc = "An electronic device designed to mimic the functions of an organic human heart. Also holds an emergency dose of epinephrine, used automatically after facing severe trauma."
+	desc = "Электронное устройство, имитирующее функции органического человеческого сердца. Также содержит экстренную дозу адреналина, которая автоматически используется после тяжелой травмы."
 	icon_state = "heart-c-u"
 	maxHealth = 1.5 * STANDARD_ORGAN_THRESHOLD
 	dose_available = TRUE
@@ -256,7 +256,7 @@
 
 /obj/item/organ/heart/cybernetic/tier3
 	name = "upgraded cybernetic heart"
-	desc = "An electronic device designed to mimic the functions of an organic human heart. Also holds an emergency dose of epinephrine, used automatically after facing severe trauma. This upgraded model can regenerate its dose after use."
+	desc = "Электронное устройство, имитирующее функции органического человеческого сердца. Также содержит экстренную дозу адреналина, которая автоматически используется после тяжелой травмы. Эта модернизированная модель может восстанавливать дозу после использования."
 	icon_state = "heart-c-u2"
 	maxHealth = 2 * STANDARD_ORGAN_THRESHOLD
 	dose_available = TRUE
@@ -300,7 +300,7 @@
 
 /obj/item/organ/heart/ipc
 	name = "hydraulic pump"
-	desc = "A shielded electrohydraulic pump that regulates pressure throughout an IPC chassis."
+	desc = "Экранированный электрогидравлический насос, регулирующий давление во всем шасси IPC."
 	icon_state = "heart-c"
 	organ_flags = ORGAN_SYNTHETIC // BLUEMOON ADD - органы синтетиков не должны гнить и должны быть подвержены ЭМИ
 
@@ -321,7 +321,7 @@
 
 /obj/item/organ/heart/freedom
 	name = "heart of freedom"
-	desc = "This heart pumps with the passion to give... something freedom."
+	desc = "Это сердце бьется от страсти дать... что-то свободу."
 	organ_flags = ORGAN_SYNTHETIC //the power of freedom prevents heart attacks
 	var/min_next_adrenaline = 0
 

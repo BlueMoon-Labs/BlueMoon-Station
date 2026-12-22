@@ -35,7 +35,7 @@
 
 /obj/item/tank/internals/generic
 	name = "gas tank"
-	desc = "A generic tank used for storing and transporting gasses. Can be used for internals."
+	desc = "Общий резервуар, используемый для хранения и транспортировки газов. Можно использовать для внутренних работ."
 	icon = 'modular_sand/icons/obj/tank.dmi'
 	icon_state = "generic"
 	lefthand_file = 'modular_sand/icons/mob/inhands/equipment/tanks_lefthand.dmi'

@@ -105,7 +105,7 @@
 
 /obj/item/reagent_containers/glass/bottle/heroinhydrochloride
 	name = "Гидрохлорид диацетилморфина bottle"
-	desc = "A small bottle of Гидрохлорид диацетилморфина."
+	desc = "Маленькая бутылочка гидрохлорида диацетилморфина."
 	icon = 'icons/obj/chemical.dmi'
 	list_reagents = list(/datum/reagent/drug/heroinhydrochloride = 30)
 
@@ -309,7 +309,7 @@
 
 /obj/item/reagent_containers/syringe/heroin
 	name = "syringe (heroin)"
-	desc = "Contains heroin - a strong opioid."
+	desc = "Содержит героин – сильный опиоид."
 	list_reagents = list(/datum/reagent/drug/heroin = 15)
 
 

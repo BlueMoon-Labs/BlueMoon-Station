@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/crack
 	name = "crack"
-	desc = "A rock of freebase cocaine, otherwise known as crack."
+	desc = "Камень свободного кокаина, также известный как крэк."
 	icon = 'modular_bluemoon/icons/obj/drugs.dmi'
 	icon_state = "crack"
 	volume = 10
@@ -8,7 +8,7 @@
 
 /obj/item/reagent_containers/crackbrick
 	name = "crack brick"
-	desc = "A brick of crack cocaine."
+	desc = "Кирпич крэк-кокаина."
 	icon = 'modular_bluemoon/icons/obj/drugs.dmi'
 	icon_state = "crackbrick"
 	volume = 40
@@ -33,7 +33,7 @@
 
 /obj/item/reagent_containers/cocaine
 	name = "cocaine"
-	desc = "Reenact your favorite scenes from Scarface!"
+	desc = "Воссоздайте свои любимые сцены из «Лица со шрамом»!"
 	icon = 'modular_bluemoon/icons/obj/drugs.dmi'
 	icon_state = "cocaine"
 	volume = 5
@@ -67,7 +67,7 @@
 
 /obj/item/reagent_containers/cocainebrick
 	name = "cocaine brick"
-	desc = "A brick of cocaine. Good for transport!"
+	desc = "Кирпич кокаина. Хорошо для транспорта!"
 	icon = 'modular_bluemoon/icons/obj/drugs.dmi'
 	icon_state = "cocainebrick"
 	volume = 25

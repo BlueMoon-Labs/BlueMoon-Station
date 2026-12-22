@@ -161,12 +161,12 @@
 
 /obj/item/organ/brain/rotten_brain
 	name = "rotten brain"
-	desc = "Flies seem to be attracted to it..."
+	desc = "Кажется, мух это привлекает..."
 	organ_flags = ORGAN_VITAL|ORGAN_EXTERNAL|ORGAN_NO_SPOIL
 
 /obj/item/organ/eyes/decayed
 	name = "shabriri grapes"
-	desc = "Delectably tender and sweet, yet searing..."
+	desc = "Невероятно нежный и сладкий, но обжигающий..."
 	organ_flags = ORGAN_EXTERNAL
 	//Budget night_vision... Fear the sun, you monster
 	lighting_alpha = LIGHTING_PLANE_ALPHA_NV_TRAIT
@@ -175,7 +175,7 @@
 
 /obj/item/organ/heart/decayed_heart
 	name = "rotten heart"
-	desc = "A rotting mass of twisted viscera."
+	desc = "Гниющая масса извращенных внутренностей."
 	organ_flags = ORGAN_EXTERNAL
 
 	low_threshold_passed = "<span class='info'>Something forgotten weakens within your chest.</span>"
@@ -237,7 +237,7 @@
 
 /obj/item/organ/undead_infection
 	name = "festering ooze"
-	desc = "A black web of pus and viscera."
+	desc = "Черная паутина гноя и внутренностей."
 	zone = BODY_ZONE_HEAD
 	slot = ORGAN_SLOT_ZOMBIE
 	icon_state = "blacktumor"
@@ -402,7 +402,7 @@
 
 	form = "Anomaly"
 	name = "Immortal Ambition"
-	desc = "A newly freed soul desperately clinging onto any source of life..."
+	desc = "Недавно освобожденная душа отчаянно цепляется за любой источник жизни..."
 	cure_text = "404 file not found"
 
 	stage_prob = 10
@@ -411,7 +411,7 @@
 
 /obj/item/reagent_containers/pill/planz
 	name = "Plan Z"
-	desc = "All out of options, are we?"
+	desc = "У нас нет вариантов, не так ли?"
 	icon_state = "pill5"
 	color = "#830000"
 	list_reagents = list(/datum/reagent/draughtofundeath = 1)

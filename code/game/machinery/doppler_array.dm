@@ -2,7 +2,7 @@ GLOBAL_LIST_EMPTY(doppler_arrays)
 
 /obj/machinery/doppler_array
 	name = "tachyon-doppler array"
-	desc = "A highly precise directional sensor array which measures the release of quants from decaying tachyons. The doppler shifting of the mirror-image formed by these quants can reveal the size, location and temporal affects of energetic disturbances within a large radius ahead of the array.\n"
+	desc = "Высокоточный массив направленных датчиков, измеряющий высвобождение квантов из распадающихся тахионов. Доплеровское смещение зеркального изображения, формируемого этими квантами, может выявить размер, местоположение и временные последствия энергетических возмущений в большом радиусе перед массивом. \n"
 	icon = 'icons/obj/machines/research.dmi'
 	icon_state = "tdoppler"
 	density = TRUE
@@ -180,7 +180,7 @@ GLOBAL_LIST_EMPTY(doppler_arrays)
 
 /obj/machinery/doppler_array/research
 	name = "tachyon-doppler research array"
-	desc = "A specialized tachyon-doppler bomb detection array that uses the results of the highest yield of explosions for research."
+	desc = "Специализированная тахионно-доплеровская установка для обнаружения бомб, использующая для исследований результаты взрывов высочайшей мощности."
 	var/datum/techweb/linked_techweb
 
 /obj/machinery/doppler_array/research/science

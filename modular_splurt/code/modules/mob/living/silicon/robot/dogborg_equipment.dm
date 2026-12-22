@@ -5,7 +5,7 @@ SLEEPER CODE IS IN game/objects/items/devices/dogborg_sleeper.dm !
 
 /obj/item/dogborg/jaws
 	name = "Dogborg jaws"
-	desc = "The jaws of the debug errors oh god."
+	desc = "Челюсти ошибок отладки, о боже."
 	icon = 'modular_sand/icons/mob/dogborg.dmi'
 	flags_1 = CONDUCT_1
 	force = 1
@@ -16,14 +16,14 @@ SLEEPER CODE IS IN game/objects/items/devices/dogborg_sleeper.dm !
 
 /obj/item/dogborg/jaws/big
 	name = "combat jaws"
-	desc = "The jaws of the law. Very sharp."
+	desc = "Челюсти закона. Очень острый."
 	icon_state = "jaws_2"
 	force = 10 //Lowered to match secborg. No reason it should be more than a secborg's baton.
 	attack_verb = list("chomped", "bit", "ripped", "mauled", "enforced")
 
 /obj/item/dogborg/jaws/small
 	name = "puppy jaws"
-	desc = "Rubberized teeth designed to protect accidental harm. Sharp enough for specialized tasks however."
+	desc = "Прорезиненные зубы предназначены для защиты от случайных повреждений. Однако достаточно острый для специализированных задач."
 	icon_state = "jaws_2"
 	force = 6
 	attack_verb = list("nibbled", "bit", "gnawed", "chomped", "nommed")
@@ -39,7 +39,7 @@ SLEEPER CODE IS IN game/objects/items/devices/dogborg_sleeper.dm !
 		if(R.emagged && status == 0)
 			name = "combat jaws"
 			icon_state = "jaws"
-			desc = "The jaws of the law."
+			desc = "Челюсти закона."
 			force = 12
 			attack_verb = list("chomped", "bit", "ripped", "mauled", "enforced")
 			status = 1
@@ -47,7 +47,7 @@ SLEEPER CODE IS IN game/objects/items/devices/dogborg_sleeper.dm !
 		else
 			name = "puppy jaws"
 			icon_state = "smalljaws"
-			desc = "The jaws of a small dog."
+			desc = "Челюсти маленькой собаки."
 			force = 5
 			attack_verb = list("nibbled", "bit", "gnawed", "chomped", "nommed")
 			status = 0
@@ -61,7 +61,7 @@ SLEEPER CODE IS IN game/objects/items/devices/dogborg_sleeper.dm !
 	name = "boop module"
 	icon = 'modular_sand/icons/mob/dogborg.dmi'
 	icon_state = "nose"
-	desc = "The BOOP module"
+	desc = "Модуль БООП"
 	flags_1 = CONDUCT_1
 	force = 0
 	throwforce = 0
@@ -131,7 +131,7 @@ SLEEPER CODE IS IN game/objects/items/devices/dogborg_sleeper.dm !
 //Delivery
 /obj/item/storage/bag/borgdelivery
 	name = "fetching storage"
-	desc = "Fetch the thing!"
+	desc = "Принеси вещь!"
 	icon = 'modular_sand/icons/mob/dogborg.dmi'
 	icon_state = "dbag"
 	w_class = WEIGHT_CLASS_BULKY
@@ -147,7 +147,7 @@ SLEEPER CODE IS IN game/objects/items/devices/dogborg_sleeper.dm !
 //Tongue stuff
 /obj/item/soap/synthtongue
 	name = "synthetic tongue"
-	desc = "Useful for slurping mess off the floor before affectionally licking the crew members in the face."
+	desc = "Полезно для того, чтобы слизать грязь с пола перед тем, как ласково облизать лица членов экипажа."
 	icon = 'modular_sand/icons/mob/dogborg.dmi'
 	icon_state = "synthtongue"
 	hitsound = 'sound/effects/attackblob.ogg'
@@ -165,13 +165,13 @@ SLEEPER CODE IS IN game/objects/items/devices/dogborg_sleeper.dm !
 		if(!overcharge && user.emagged)
 			overcharge = TRUE
 			name = "energized tongue"
-			desc = "Your tongue is energized for dangerously maximum efficency."
+			desc = "Ваш язык заряжен энергией для опасно максимальной эффективности."
 			icon_state = "syndietongue"
 			cleanspeed = 10 //(nerf'd)tator soap stat
 		else
 			overcharge = FALSE
 			name = "synthetic tongue"
-			desc = "Useful for slurping mess off the floor before affectionally licking the crew members in the face."
+			desc = "Полезно для того, чтобы слизать грязь с пола перед тем, как ласково облизать лица членов экипажа."
 			icon_state = "synthtongue"
 			cleanspeed = initial(cleanspeed)
 		if(user.emagged)
@@ -262,7 +262,7 @@ SLEEPER CODE IS IN game/objects/items/devices/dogborg_sleeper.dm !
 
 /obj/item/trash/rkibble
 	name = "robo kibble"
-	desc = "A novelty bowl of assorted mech fabricator byproducts. Mockingly feed this to the sec-dog to help it recharge."
+	desc = "Новинка, состоящая из различных побочных продуктов производителей мехов. Насмешливо скормите это второй собаке, чтобы она перезарядилась."
 	icon = 'modular_sand/icons/mob/dogborg.dmi'
 	icon_state= "kibble"
 
@@ -270,7 +270,7 @@ SLEEPER CODE IS IN game/objects/items/devices/dogborg_sleeper.dm !
 
 /obj/item/shockpaddles/cyborg/hound
 	name = "Paws of Life"
-	desc = "MediHound specific shock paws."
+	desc = "Специальные ударные лапы MediHound."
 	icon = 'modular_sand/icons/mob/dogborg.dmi'
 	icon_state = "defibpaddles0"
 	item_state = "defibpaddles0"
@@ -285,7 +285,7 @@ SLEEPER CODE IS IN game/objects/items/devices/dogborg_sleeper.dm !
 	name = "pounce"
 	icon = 'modular_sand/icons/mob/dogborg.dmi'
 	icon_state = "pounce"
-	desc = "Leap at your target to momentarily stun them."
+	desc = "Прыгните на цель, чтобы на мгновение оглушить ее."
 	force = 0
 	throwforce = 0
 
@@ -391,7 +391,7 @@ SLEEPER CODE IS IN game/objects/items/devices/dogborg_sleeper.dm !
 //pleasuremaw stuff
 /obj/item/sucking_machine/pleasuremaw
 	name = "pleasuremaw"
-	desc = "A module that makes hound maws become slippery, warm, sticky, and soft, perfect place to slip your dick inside and relax, feed and help charge the borgs."
+	desc = "Модуль, благодаря которому собачья пасть становится скользкой, теплой, липкой и мягкой. Идеальное место, чтобы вставить член внутрь и расслабиться, накормить и помочь заряжать боргов."
 	icon = 'modular_sand/icons/mob/dogborg.dmi'
 	icon_state = "pleasuremaw"
 	on = TRUE
@@ -403,7 +403,7 @@ SLEEPER CODE IS IN game/objects/items/devices/dogborg_sleeper.dm !
 	. = ..()
 	inserted_item = new /obj/item/reagent_containers/glass/beaker/large(src)
 	inserted_item.name = "cyborg stomach"
-	inserted_item.desc = "A cyborg stomach. It seems integrated into [src]'s machinery."
+	inserted_item.desc = "Желудок киборга. Кажется, он интегрирован в механизм [src]."
 
 /obj/item/sucking_machine/pleasuremaw/Destroy()
 	STOP_PROCESSING(SSobj, src) //please no

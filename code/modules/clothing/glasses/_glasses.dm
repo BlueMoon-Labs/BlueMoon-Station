@@ -41,7 +41,7 @@
 /obj/item/clothing/glasses/proc/prescribe()
 	vision_correction = TRUE
 	name = "prescription [name]"
-	desc += " These have been fitted with a prescription overlay device, and thus correct some vision deficiencies."
+	desc += " Они оснащены устройством наложения рецепта и, таким образом, исправляют некоторые недостатки зрения."
 
 /obj/item/clothing/glasses/visor_toggling()
 	..()
@@ -119,7 +119,7 @@
 	name = "gar mesons"
 	icon_state = "garm"
 	item_state = "garm"
-	desc = "Do the impossible, see the invisible!"
+	desc = "Совершите невозможное, увидите невидимое!"
 	force = 10
 	throwforce = 10
 	throw_speed = 4
@@ -182,7 +182,7 @@
 
 /obj/item/clothing/glasses/syndicate_eyepatch
 	name = "cybernetic eyepatch"
-	desc = "An eyepatch used to enhance one's aim with guns."
+	desc = "Повязка на глазу, используемая для улучшения прицеливания из оружия."
 	icon_state = "syndicatepatch"
 	item_state = "syndicatepatch"
 	resistance_flags = ACID_PROOF
@@ -208,13 +208,13 @@
 
 /obj/item/clothing/glasses/monocle
 	name = "monocle"
-	desc = "Such a dapper eyepiece!"
+	desc = "Какой классный окуляр!"
 	icon_state = "monocle"
 	item_state = "headset" // lol
 
 /obj/item/clothing/glasses/material
 	name = "optical material scanner"
-	desc = "Very confusing glasses."
+	desc = "Очень запутанные очки."
 	icon_state = "material"
 	item_state = "glasses"
 	vision_flags = SEE_OBJS
@@ -222,7 +222,7 @@
 
 /obj/item/clothing/glasses/material/mining
 	name = "optical material scanner"
-	desc = "Used by miners to detect ores deep within the rock."
+	desc = "Используется горняками для обнаружения руд глубоко в породе."
 	icon_state = "material"
 	item_state = "glasses"
 	darkness_view = 0
@@ -231,7 +231,7 @@
 	name = "gar material scanner"
 	icon_state = "garm"
 	item_state = "garm"
-	desc = "Do the impossible, see the invisible!"
+	desc = "Совершите невозможное, увидите невидимое!"
 	force = 10
 	throwforce = 20
 	throw_speed = 4
@@ -243,32 +243,32 @@
 
 /obj/item/clothing/glasses/regular
 	name = "prescription glasses"
-	desc = "Made by Nerd. Co."
+	desc = "Сделано Nerd. Ко."
 	icon_state = "glasses"
 	item_state = "glasses"
 	vision_correction = 1 //corrects nearsightedness
 
 /obj/item/clothing/glasses/regular/jamjar
 	name = "jamjar glasses"
-	desc = "Also known as Virginity Protectors."
+	desc = "Также известны как защитники девственности."
 	icon_state = "jamjar_glasses"
 	item_state = "jamjar_glasses"
 
 /obj/item/clothing/glasses/regular/hipster
 	name = "prescription glasses"
-	desc = "Made by Uncool. Co."
+	desc = "Сделано Uncool. Ко."
 	icon_state = "hipster_glasses"
 	item_state = "hipster_glasses"
 
 /obj/item/clothing/glasses/regular/circle
 	name = "circle glasses"
-	desc = "Why would you wear something so controversial yet so brave?"
+	desc = "Зачем вам носить что-то столь противоречивое, но столь смелое?"
 	icon_state = "circle_glasses"
 	item_state = "circle_glasses"
 
 /obj/item/clothing/glasses/regular/modern
 	name = "modern glasses"
-	desc = "A Dork. Co. revamp and/or revision of Nerd. Co.'s classic prescription glasses, with less opaque lenses."
+	desc = "Придурок. Обновление и/или доработка Nerd. Классические очки по рецепту компании Co. с менее непрозрачными линзами."
 	icon_state = "glasses_alt"
 	item_state = "glasses_alt"
 
@@ -276,7 +276,7 @@
 
 /obj/item/clothing/glasses/sunglasses
 	name = "Sunglasses"
-	desc = "Strangely ancient technology used to help provide rudimentary eye cover. Enhanced shielding blocks flashes."
+	desc = "Странно древняя технология, используемая для обеспечения элементарного прикрытия глаз. Усиленная защита блокирует вспышки."
 	icon_state = "sun"
 	item_state = "sunglasses"
 	darkness_view = 1
@@ -287,17 +287,17 @@
 
 /obj/item/clothing/glasses/sunglasses/fake
 	name = "Cheap Sunglasses"
-	desc = "Cheap, plastic sunglasses. They don't even have UV protection."
+	desc = "Дешевые пластиковые солнцезащитные очки. У них нет даже защиты от ультрафиолета."
 	flash_protect = 0
 
 /obj/item/clothing/glasses/sunglasses/reagent
 	name = "beer goggles"
-	desc = "A pair of sunglasses outfitted with apparatus to scan reagents."
+	desc = "Пара солнцезащитных очков с аппаратом для сканирования реагентов."
 	clothing_flags = SCAN_REAGENTS
 
 /obj/item/clothing/glasses/sunglasses/garb
 	name = "black gar glasses"
-	desc = "Go beyond impossible and kick reason to the curb!"
+	desc = "Выйдите за рамки невозможного и отбросьте разум на обочину!"
 	icon_state = "garb"
 	item_state = "garb"
 	force = 10
@@ -309,7 +309,7 @@
 
 /obj/item/clothing/glasses/sunglasses/garb/supergarb
 	name = "black giga gar glasses"
-	desc = "Believe in us humans."
+	desc = "Верьте в нас, людей."
 	icon_state = "supergarb"
 	item_state = "garb"
 	force = 12
@@ -317,7 +317,7 @@
 
 /obj/item/clothing/glasses/sunglasses/gar
 	name = "gar glasses"
-	desc = "Just who the hell do you think I am?!"
+	desc = "Кто, черт возьми, ты меня считаешь?!"
 	icon_state = "gar"
 	item_state = "gar"
 	force = 10
@@ -330,7 +330,7 @@
 
 /obj/item/clothing/glasses/sunglasses/gar/supergar
 	name = "giga gar glasses"
-	desc = "We evolve past the person we were a minute before. Little by little we advance with each turn. That's how a drill works!"
+	desc = "Мы эволюционируем за пределы того человека, которым были минуту назад. Постепенно мы продвигаемся с каждым поворотом. Вот как работает дрель!"
 	icon_state = "supergar"
 	item_state = "gar"
 	force = 12
@@ -339,7 +339,7 @@
 
 /obj/item/clothing/glasses/sunglasses/stunglasses
 	name = "stunglasses"
-	desc = "Sunglasses with inbuilt flashes. Made for those who prefer to walk around in style, who needs clumsy flashes anyway?"
+	desc = "Солнцезащитные очки со встроенной вспышкой. Создан для тех, кто предпочитает ходить стильно и кому все равно нужны неуклюжие вспышки?"
 	actions_types = list(/datum/action/item_action/flash)
 	var/obj/item/assembly/flash/installed
 
@@ -369,7 +369,7 @@
 
 /obj/item/clothing/glasses/welding
 	name = "welding goggles"
-	desc = "Protects the eyes from welders; approved by the mad scientist association."
+	desc = "Защищает глаза от сварщиков; одобрено ассоциацией безумных учёных."
 	icon_state = "welding-g"
 	item_state = "welding-g"
 	actions_types = list(/datum/action/item_action/toggle)
@@ -387,7 +387,7 @@
 
 /obj/item/clothing/glasses/sunglasses/blindfold
 	name = "blindfold"
-	desc = "Covers the eyes, preventing sight."
+	desc = "Закрывает глаза, мешая видеть."
 	icon_state = "blindfold"
 	item_state = "blindfold"
 	flash_protect = 2
@@ -427,7 +427,7 @@
 
 /obj/item/clothing/glasses/sunglasses/blindfold/white
 	name = "blind personnel blindfold"
-	desc = "Indicates that the wearer suffers from blindness."
+	desc = "Указывает на то, что владелец страдает слепотой."
 	icon_state = "blindfoldwhite"
 	item_state = "blindfoldwhite"
 	var/colored_before = FALSE
@@ -454,13 +454,13 @@
 		. += M
 
 /obj/item/clothing/glasses/sunglasses/big
-	desc = "Strangely ancient technology used to help provide rudimentary eye cover. Larger than average enhanced shielding blocks flashes."
+	desc = "Странно древняя технология, используемая для обеспечения элементарного прикрытия глаз. Мигают блоки усиленной защиты большего размера, чем обычно."
 	icon_state = "bigsunglasses"
 	item_state = "bigsunglasses"
 
 /obj/item/clothing/glasses/thermal
 	name = "optical thermal scanner"
-	desc = "Thermals in the shape of glasses."
+	desc = "Термобелье в форме очков."
 	icon_state = "thermal"
 	item_state = "glasses"
 	vision_flags = SEE_MOBS
@@ -477,7 +477,7 @@
 
 /obj/item/clothing/glasses/thermal/syndi	//These are now a traitor item, concealed as mesons.	-Pete
 	name = "chameleon thermals"
-	desc = "A pair of thermal optic goggles with an onboard chameleon generator."
+	desc = "Пара теплооптических очков со встроенным генератором-хамелеоном."
 	flash_protect = -1
 
 	var/datum/action/item_action/chameleon/change/chameleon_action
@@ -498,54 +498,54 @@
 
 /obj/item/clothing/glasses/thermal/monocle
 	name = "thermoncle"
-	desc = "Never before has seeing through walls felt so gentlepersonly."
+	desc = "Никогда ещё возможность видеть сквозь стены не была столь изысканной для джентльперсоны."
 	icon_state = "thermoncle"
 	flags_1 = null //doesn't protect eyes because it's a monocle, duh
 
 /obj/item/clothing/glasses/thermal/monocle/examine(mob/user) //Different examiners see a different description!
 	var/desk = desc
 	if(user.gender == MALE)
-		desc = replacetext(desc, "person", "man")
+		desc = replacetext(desc, "джентльперсоны", "джентльмена")
 	else if(user.gender == FEMALE)
-		desc = replacetext(desc, "person", "woman")
+		desc = replacetext(desc, "джентльперсоны", "леди")
 	. = ..()
 	desc = desk
 
 /obj/item/clothing/glasses/thermal/eyepatch
 	name = "optical thermal eyepatch"
-	desc = "An eyepatch with built-in thermal optics."
+	desc = "Повязка на глаз со встроенной тепловой оптикой."
 	icon_state = "eyepatch"
 	item_state = "eyepatch"
 
 /obj/item/clothing/glasses/cold
 	name = "cold goggles"
-	desc = "A pair of goggles meant for low temperatures."
+	desc = "Пара очков, предназначенных для низких температур."
 	icon_state = "cold"
 	item_state = "cold"
 
 /obj/item/clothing/glasses/heat
 	name = "heat goggles"
-	desc = "A pair of goggles meant for high temperatures."
+	desc = "Пара очков, предназначенных для высоких температур."
 	icon_state = "heat"
 	item_state = "heat"
 
 /obj/item/clothing/glasses/orange
 	name = "orange glasses"
-	desc = "A sweet pair of orange shades."
+	desc = "Нежная пара оранжевых оттенков."
 	icon_state = "orangeglasses"
 	item_state = "orangeglasses"
 	glass_colour_type = /datum/client_colour/glass_colour/lightorange
 
 /obj/item/clothing/glasses/red
 	name = "red glasses"
-	desc = "Hey, you're looking good, senpai!"
+	desc = "Эй, ты хорошо выглядишь, сэмпай!"
 	icon_state = "redglasses"
 	item_state = "redglasses"
 	glass_colour_type = /datum/client_colour/glass_colour/red
 
 /obj/item/clothing/glasses/godeye
 	name = "eye of god"
-	desc = "A strange eye, said to have been torn from an omniscient creature that used to roam the wastes."
+	desc = "Странный глаз, предположительно вырванный у всеведущего существа, бродившего по пустошам."
 	icon_state = "godeye"
 	item_state = "godeye"
 	vision_flags = SEE_TURFS|SEE_MOBS|SEE_OBJS
@@ -565,7 +565,7 @@
 		if(W.icon_state == "godeye")
 			W.icon_state = "doublegodeye"
 			W.item_state = "doublegodeye"
-			W.desc = "A pair of strange eyes, said to have been torn from an omniscient creature that used to roam the wastes. There's no real reason to have two, but that isn't stopping you."
+			W.desc = "Пара странных глаз, предположительно вырванных у всеведущего существа, бродившего по пустошам. Нет реальной причины иметь два, но это вас не останавливает."
 			if(iscarbon(user))
 				var/mob/living/carbon/C = user
 				C.update_inv_wear_mask()
@@ -606,7 +606,7 @@
 
 /obj/item/clothing/glasses/debug
 	name = "debug glasses"
-	desc = "Medical, security and diagnostic hud. Alt click to toggle xray."
+	desc = "Медицинский, охранно-диагностический худ. Щелкните Alt, чтобы переключить рентгеновский снимок."
 	icon_state = "nvgmeson"
 	item_state = "nvgmeson"
 	flags_cover = GLASSESCOVERSEYES
@@ -650,19 +650,19 @@
 
 /obj/item/clothing/glasses/osi
 	name = "O.S.I. Sunglasses"
-	desc = "There's no such thing as good news! Just bad news and... weird news.."
+	desc = "Хороших новостей не бывает! Просто плохие новости и... странные новости.."
 	icon_state = "osi_glasses"
 	item_state = "osi_glasses"
 
 /obj/item/clothing/glasses/phantom
 	name = "Phantom Thief Mask"
-	desc = "Lookin' cool."
+	desc = "Выглядишь круто."
 	icon_state = "phantom_glasses"
 	item_state = "phantom_glasses"
 
 /obj/item/clothing/glasses/veil
 	name = "Veil"
-	desc = "Furui's company have brought this from far lands using culture of Jingdai"
+	desc = "Компания Фуруи привезла это из далеких стран, используя культуру Цзиндай."
 	icon_state = "veil"
 	item_state = "veil"
 	icon = 'modular_bluemoon/icons/obj/clothing/glasses.dmi'

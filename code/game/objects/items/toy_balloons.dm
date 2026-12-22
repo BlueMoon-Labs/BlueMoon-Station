@@ -4,7 +4,7 @@
 
 /obj/item/toy/waterballoon
 	name = "water balloon"
-	desc = "A translucent balloon. There's nothing in it."
+	desc = "Полупрозрачный воздушный шар. В этом нет ничего."
 	icon = 'icons/obj/toys/balloons.dmi'
 	icon_state = "balloon_red-e"
 	item_state = "balloon-empty"
@@ -31,7 +31,7 @@
 	else
 		RD.reagents.trans_to(src, 10)
 		to_chat(user, span_notice("You fill the balloon with the contents of [RD]."))
-		desc = "A translucent balloon with some form of liquid sloshing around in it."
+		desc = "Полупрозрачный шарик, внутри которого плещется какая-то жидкость."
 		update_icon()
 
 /obj/item/toy/waterballoon/attackby(obj/item/I, mob/user, params)
@@ -42,7 +42,7 @@
 			else if(reagents.total_volume >= 10)
 				to_chat(user, span_warning("[src] is full."))
 			else
-				desc = "A translucent balloon with some form of liquid sloshing around in it."
+				desc = "Полупрозрачный шарик, внутри которого плещется какая-то жидкость."
 				to_chat(user, span_notice("You fill the balloon with the contents of [I]."))
 				I.reagents.trans_to(src, 10)
 				update_icon()
@@ -78,7 +78,7 @@
 
 /obj/item/toy/balloon
 	name = "balloon"
-	desc = "No birthday is complete without it. Sealed with a mechanical bluespace wrap so it remains floating no matter what."
+	desc = "Ни один день рождения не обходится без него. Запечатан механической блюспейс-пленкой, поэтому он остается плавающим, несмотря ни на что."
 	icon = 'icons/obj/toys/balloons.dmi'
 	icon_state = "balloon"
 	item_state = "balloon"
@@ -91,7 +91,7 @@
 
 /obj/item/toy/balloon/long
 	name = "long balloon"
-	desc = "A perfect balloon to contort into goofy forms. Sealed with a mechanical bluespace wrap so it remains floating no matter what."
+	desc = "Идеальный воздушный шар, который можно принимать причудливые формы. Запечатан механической блюспейс-пленкой, поэтому он остается плавающим, несмотря ни на что."
 	icon_state = "balloon_long"
 	item_state = "balloon"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -190,21 +190,21 @@
 
 /obj/item/toy/balloon/corgi
 	name = "corgi balloon"
-	desc = "A balloon in the shape of a corgi's head. For the all year good boys."
+	desc = "Воздушный шар в форме головы корги. На весь год хорошие мальчики."
 	icon_state = "corgi"
 	item_state = "corgi"
 	random_color = FALSE
 
 /obj/item/toy/balloon/heart
 	name = "heart balloon"
-	desc = "A balloon in the shape of a heart. How lovely."
+	desc = "Воздушный шар в форме сердца. Как мило."
 	icon_state = "heart"
 	item_state = "heart"
 	random_color = FALSE
 
 /obj/item/toy/balloon/syndicate
 	name = "syndicate balloon"
-	desc = "There is a tag on the back that reads \"FUK NT!11!\"."
+	desc = "На обратной стороне имеется бирка с надписью \"FUK NT!11!\"."
 	icon_state = "syndballoon"
 	item_state = "syndballoon"
 	random_color = FALSE
@@ -227,7 +227,7 @@
 
 /obj/item/toy/balloon/arrest
 	name = "arreyst balloon"
-	desc = "A half inflated balloon about a boyband named Arreyst that was popular about ten years ago, famous for making fun of red jumpsuits as unfashionable."
+	desc = "Полунадутый воздушный шар о популярном около десяти лет назад бойз-бэнде Arreyst, известном тем, что высмеивали красные комбинезоны как немодные."
 	icon_state = "arrestballoon"
 	item_state = "arrestballoon"
 	random_color = FALSE
@@ -244,7 +244,7 @@
 
 /obj/item/toy/balloon_animal
 	name = "balloon animal"
-	desc = "You shouldn't have this."
+	desc = "У тебя не должно быть этого."
 	icon = 'icons/obj/toys/balloons.dmi'
 	item_state = "balloon"
 	lefthand_file = 'icons/mob/inhands/items/balloons_lefthand.dmi'
@@ -256,90 +256,90 @@
 
 /obj/item/toy/balloon_animal/guy
 	name = "balloon guy"
-	desc = "A balloon effigy of the everyday standard issue human guy. Wonder if he pays balloon taxes. He probably evades them."
+	desc = "Фигурка обычного обычного человека на воздушном шаре. Интересно, платит ли он воздушные налоги? Вероятно, он уклоняется от них."
 	icon_state = "balloon_guy"
 	item_state = "balloon_guy"
 
 /obj/item/toy/balloon_animal/nukie
 	name = "balloon nukie"
-	desc = "A balloon effigy of syndicate's nuclear operative. Either made to appease them and pray for survival, or to poke fun at them."
+	desc = "Чучело ядерного оперативника синдиката на воздушном шаре. Либо для того, чтобы умилостивить их и помолиться за выживание, либо для того, чтобы подшутить над ними."
 	icon_state = "balloon_nukie"
 	item_state = "balloon_nukie"
 
 /obj/item/toy/balloon_animal/clown
 	name = "balloon clown"
-	desc = "A balloon clown, smiling from ear to ear and beyond!"
+	desc = "Клоун из воздушного шара, улыбающийся от уха до уха и дальше!"
 	icon_state = "balloon_clown"
 	item_state = "balloon_clown"
 
 /obj/item/toy/balloon_animal/cat
 	name = "balloon cat"
-	desc = "Without the sharp claws, balloon cats are possibly cuter than their live counterparts."
+	desc = "Без острых когтей воздушные шары, возможно, симпатичнее своих живых собратьев."
 	icon_state = "balloon_cat"
 	item_state = "balloon_cat"
 
 /obj/item/toy/balloon_animal/fly
 	name = "balloon fly"
-	desc = "A balloon effigy of a flyperson. Thankfully, it doesn't come with balloon vomit."
+	desc = "Фигурка летающего человека из воздушного шара. К счастью, это не сопровождается рвотой воздушным шариком."
 	icon_state = "balloon_fly"
 	item_state = "balloon_fly"
 
 /obj/item/toy/balloon_animal/podguy
 	name = "balloon podguy"
-	desc = "A balloon effigy of a podperson."
+	desc = "Фигурка подперсона из воздушного шара."
 	icon_state = "balloon_podguy"
 	item_state = "balloon_podguy"
 
 /obj/item/toy/balloon_animal/ai
 	name = "balloon ai core"
-	desc = "A somewhat unrealistic balloon effigy of the station's AI core."
+	desc = "Несколько нереалистичное изображение ядра ИИ станции на воздушном шаре."
 	icon_state = "balloon_ai"
 	item_state = "balloon_ai"
 
 /obj/item/toy/balloon_animal/dog
 	name = "balloon dog"
-	desc = "A balloon effigy of the best boy."
+	desc = "Фигурка лучшего мальчика из воздушного шара."
 	icon_state = "balloon_dog"
 	item_state = "balloon_dog"
 
 /obj/item/toy/balloon_animal/xeno
 	name = "balloon xeno"
-	desc = "A balloon effigy of a spooky xeno!"
+	desc = "Фигурка жуткого ксеноса на воздушном шаре!"
 	icon_state = "balloon_xeno"
 	item_state = "balloon_xeno"
 
 /obj/item/toy/balloon_animal/banana
 	name = "balloon banana"
-	desc = "A balloon banana. This one can't be slipped on."
+	desc = "Банан из воздушного шара. Эту нельзя надеть."
 	icon_state = "balloon_banana"
 	item_state = "balloon_banana"
 
 /obj/item/toy/balloon_animal/lizard
 	name = "balloon lizard"
-	desc = "A balloon effigy of a lizard."
+	desc = "Фигурка ящерицы из воздушного шара."
 	icon_state = "balloon_lizard"
 	item_state = "balloon_lizard"
 
 /obj/item/toy/balloon_animal/slime
 	name = "balloon slime"
-	desc = "A balloon effigy of a purple slime."
+	desc = "Фигурка фиолетового слизняка в виде воздушного шара."
 	icon_state = "balloon_slime"
 	item_state = "balloon_slime"
 
 /obj/item/toy/balloon_animal/moth
 	name = "balloon moth"
-	desc = "A balloon effigy of a moth."
+	desc = "Фигурка мотылька из воздушного шара."
 	icon_state = "balloon_moth"
 	item_state = "balloon_moth"
 
 /obj/item/toy/balloon_animal/ethereal
 	name = "balloon ethereal"
-	desc = "A balloon effigy of an ethereal artisan."
+	desc = "Фигурка неземного мастера из воздушного шара."
 	icon_state = "balloon_ethereal"
 	item_state = "balloon_ethereal"
 
 /obj/item/toy/balloon_animal/plasmaman
 	name = "balloon plasmaman"
-	desc = "A balloon effigy of a plasmaman."
+	desc = "Воздушный шар с изображением плазмамена."
 	icon_state = "balloon_plasmaman"
 	item_state = "balloon_plasmaman"

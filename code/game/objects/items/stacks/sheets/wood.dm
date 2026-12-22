@@ -73,7 +73,7 @@ GLOBAL_LIST_INIT(wood_recipes, list (
 
 /obj/item/stack/sheet/mineral/wood
 	name = "wooden plank"
-	desc = "One can only guess that this is a bunch of wood. You might be able to make a stake with this if you use something sharp on it"
+	desc = "Можно только догадываться, что это кучка дерева. Возможно, вы сможете сделать ставку на это, если примените к нему что-нибудь острое."
 	singular_name = "wood plank"
 	icon_state = "sheet-wood"
 	item_state = "sheet-wood"
@@ -144,7 +144,7 @@ GLOBAL_LIST_INIT(shadow_wood_recipes, list ( \
 
 /obj/item/stack/sheet/mineral/wood/shadow
 	name = "shadow wood"
-	desc = "An purplish wood, it has nothing of special besides its color."
+	desc = "Пурпурное дерево, кроме цвета, не имеет ничего особенного."
 	singular_name = "shadow wood plank"
 	icon_state = "sheet-shadow_wood"
 	item_state = "sheet-shadow_wood"
@@ -175,7 +175,7 @@ GLOBAL_LIST_INIT(mush_wood_recipes, list (
 
 /obj/item/stack/sheet/mineral/wood/mushroom
 	name = "mushroom \"wood\""
-	desc = "A material similar to wood, except for being fireproof."
+	desc = "Материал, похожий на дерево, но пожаробезопасный."
 	singular_name = "mushroom plank"
 	icon_state = "sheet-mush_wood"
 	item_state = "sheet-mush_wood"

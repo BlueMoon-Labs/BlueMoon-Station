@@ -3,7 +3,7 @@
 
 /obj/item/clothing/head/collectable
 	name = "collectable hat"
-	desc = "A rare collectable hat."
+	desc = "Редкая коллекционная шляпа."
 	icon_state = null
 
 /obj/item/clothing/head/collectable/Initialize()
@@ -12,23 +12,23 @@
 
 /obj/item/clothing/head/collectable/petehat
 	name = "ultra rare Pete's hat!"
-	desc = "It smells faintly of plasma."
+	desc = "Он слегка пахнет плазмой."
 	icon_state = "petehat"
 
 /obj/item/clothing/head/collectable/slime
 	name = "collectable slime cap!"
-	desc = "It just latches right in place!"
+	desc = "Он просто фиксируется на месте!"
 	icon_state = "slime"
 	dynamic_hair_suffix = ""
 
 /obj/item/clothing/head/collectable/xenom
 	name = "collectable xenomorph helmet!"
-	desc = "Hiss hiss hiss!"
+	desc = "Шипение шипение!"
 	icon_state = "xenom"
 
 /obj/item/clothing/head/collectable/chef
 	name = "collectable chef's hat"
-	desc = "A rare chef's hat meant for hat collectors!"
+	desc = "Редкий поварской колпак, предназначенный для коллекционеров шляп!"
 	icon_state = "chef"
 	item_state = "chef"
 	dynamic_hair_suffix = ""
@@ -38,14 +38,14 @@
 
 /obj/item/clothing/head/collectable/paper
 	name = "collectable paper hat"
-	desc = "What looks like an ordinary paper hat is actually a rare and valuable collector's edition paper hat. Keep away from water, fire, and Curators."
+	desc = "То, что выглядит как обычная бумажная шляпа, на самом деле является редкой и ценной бумажной шляпой коллекционного издания. Беречь от воды, огня и кураторов."
 	icon_state = "paper"
 
 	dog_fashion = /datum/dog_fashion/head
 
 /obj/item/clothing/head/collectable/tophat
 	name = "collectable top hat"
-	desc = "A top hat worn by only the most prestigious hat collectors."
+	desc = "Цилиндр, который носят только самые престижные коллекционеры шляп."
 	icon_state = "tophat"
 	item_state = "that"
 
@@ -53,7 +53,7 @@
 
 /obj/item/clothing/head/collectable/captain
 	name = "collectable captain's hat"
-	desc = "A collectable hat that'll make you look just like a real comdom!"
+	desc = "Коллекционная шляпа, в которой вы будете выглядеть как настоящий комдом!"
 	icon_state = "captain"
 	item_state = "caphat"
 
@@ -62,7 +62,7 @@
 
 /obj/item/clothing/head/collectable/police
 	name = "collectable police officer's hat"
-	desc = "A collectable police officer's Hat. This hat emphasizes that you are THE LAW."
+	desc = "Коллекционная полицейская фуражка. Эта шляпа подчеркивает, что вы – ЗАКОН."
 	icon_state = "policehelm"
 	dynamic_hair_suffix = ""
 
@@ -70,33 +70,33 @@
 
 /obj/item/clothing/head/collectable/beret
 	name = "collectable beret"
-	desc = "A collectable red beret. It smells faintly of garlic."
+	desc = "Коллекционный красный берет. Слегка пахнет чесноком."
 	icon_state = "beret"
 
 	dog_fashion = /datum/dog_fashion/head/beret
 
 /obj/item/clothing/head/collectable/welding
 	name = "collectable welding helmet"
-	desc = "A collectable welding helmet. Now with 80% less lead! Not for actual welding. Any welding done while wearing this helmet is done so at the owner's own risk!"
+	desc = "Коллекционная сварочная каска. Теперь свинца на 80 % меньше! Не для настоящей сварки. Любые сварочные работы, выполняемые в этом шлеме, выполняются на страх и риск владельца!"
 	icon_state = "welding"
 	item_state = "welding"
 	resistance_flags = NONE
 
 /obj/item/clothing/head/collectable/slime
 	name = "collectable slime hat"
-	desc = "Just like a real brain slug!"
+	desc = "Совсем как настоящий мозговой слизень!"
 	icon_state = "headslime"
 	item_state = "headslime"
 
 /obj/item/clothing/head/collectable/flatcap
 	name = "collectable flat cap"
-	desc = "A collectible farmer's flat cap!"
+	desc = "Коллекционная фермерская плоская кепка!"
 	icon_state = "flat_cap"
 	item_state = "detective"
 
 /obj/item/clothing/head/collectable/pirate
 	name = "collectable pirate hat"
-	desc = "You'd make a great Dread Syndie Roberts!"
+	desc = "Из тебя получился бы отличный Дред Синди Робертс!"
 	icon_state = "pirate"
 	item_state = "pirate"
 
@@ -105,7 +105,7 @@
 
 /obj/item/clothing/head/collectable/kitty
 	name = "collectable kitty ears"
-	desc = "The fur feels... a bit too realistic."
+	desc = "Мех кажется... слишком реалистичным."
 	icon_state = "kitty"
 	item_state = "kitty"
 	dynamic_hair_suffix = ""
@@ -115,7 +115,7 @@
 
 /obj/item/clothing/head/collectable/rabbitears
 	name = "collectable rabbit ears"
-	desc = "Not as lucky as the feet!"
+	desc = "Не так повезло, как ногам!"
 	icon_state = "bunny"
 	item_state = "bunny"
 	dynamic_hair_suffix = ""
@@ -124,7 +124,7 @@
 
 /obj/item/clothing/head/collectable/wizard
 	name = "collectable wizard's hat"
-	desc = "NOTE: Any magical powers gained from wearing this hat are purely coincidental."
+	desc = "ПРИМЕЧАНИЕ. Любые магические силы, полученные от ношения этой шляпы, являются чисто случайными."
 	icon_state = "wizard"
 
 	dog_fashion = /datum/dog_fashion/head/blue_wizard
@@ -132,7 +132,7 @@
 
 /obj/item/clothing/head/collectable/hardhat
 	name = "collectable hard hat"
-	desc = "WARNING! Offers no real protection, or luminosity, but damn, is it fancy!"
+	desc = "ВНИМАНИЕ! Никакой реальной защиты или яркости не дает, но, черт возьми, это фантастика!"
 	icon_state = "hardhat0_yellow"
 	item_state = "hardhat0_yellow"
 
@@ -140,19 +140,19 @@
 
 /obj/item/clothing/head/collectable/HoS
 	name = "collectable HoS hat"
-	desc = "Now you too can beat prisoners, set silly sentences, and arrest for no reason!"
+	desc = "Теперь и вы можете избивать заключенных, выносить глупые приговоры и арестовывать без причины!"
 	icon_state = "hoscap"
 	dynamic_hair_suffix = ""
 
 /obj/item/clothing/head/collectable/HoP
 	name = "collectable HoP hat"
-	desc = "It's your turn to demand excessive paperwork, signatures, stamps, and hire more clowns! Papers, please!"
+	desc = "Пришла ваша очередь требовать лишнего оформления документов, подписей, печатей и нанимать побольше клоунов! Документы, пожалуйста!"
 	icon_state = "hopcap"
 	dog_fashion = /datum/dog_fashion/head/hop
 
 /obj/item/clothing/head/collectable/thunderdome
 	name = "collectable Thunderdome helmet"
-	desc = "Go Red! I mean Green! I mean Red! No Green!"
+	desc = "Стань красным! Я имею в виду Зелёного! Я имею в виду Красного! Нет Зеленого!"
 	icon_state = "thunderdome"
 	item_state = "thunderdome"
 	resistance_flags = NONE
@@ -160,7 +160,7 @@
 
 /obj/item/clothing/head/collectable/swat
 	name = "collectable SWAT helmet"
-	desc = "That's not real blood. That's red paint." //Reference to the actual description
+	desc = "Это не настоящая кровь. Это красная краска." //Reference to the actual description
 	icon_state = "swat"
 	item_state = "swat"
 	resistance_flags = NONE

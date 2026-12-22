@@ -1,7 +1,7 @@
 /obj/item/gun/ballistic/automatic/shotgun/katyusha
 	name = "\improper Katyusha Shotgun"
-	desc = "A mag-fed shotgun for combat in narrow corridors, \
-		nicknamed 'Katyusha' by the blueshields for its versatility. Compatible only with specialized 10-shell drum magazines."
+	desc = "Дробовик с магнитным питанием для боя в узких коридорах, \
+		, прозванный синими щитами «Катюшей» за свою универсальность. Совместим только со специализированными барабанными магазинами на 10 патронов."
 
 	icon = 'modular_bluemoon/modules/modular_weapons/icons/obj/company_and_or_faction_based/nanotrasen_armories/ballistic48x.dmi'
 	icon_state = "spikewall"
@@ -79,8 +79,8 @@
 
 /obj/item/gun/ballistic/automatic/shotgun/katyusha/jager
 	name = "\improper Jäger Shotgun"
-	desc = "A mag-fed shotgun for combat in narrow corridors, \
-		nicknamed 'Jäger' by the Solar Federation Marines for its versatility in clearing tight corridors, and special operations in hunting individuals."
+	desc = "Дробовик с магнитным питанием для боя в узких коридорах, \
+		, прозванный Морскими пехотинцами Солнечной Федерации «Егерем» за его универсальность при расчистке узких коридоров и специальных операциях по охоте на людей."
 
 	icon_state = "jager"
 	item_state = "jager"

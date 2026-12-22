@@ -1,6 +1,6 @@
 /obj/item/storage/pill_bottle/belly_inflation
 	name = "Super Bubble Pills"
-	desc = "Are you ready to become a blimp?"
+	desc = "Вы готовы стать дирижаблем?"
 
 /obj/item/storage/pill_bottle/belly_inflation/PopulateContents()
 	for(var/i in 1 to 10)
@@ -33,7 +33,7 @@
 
 /obj/item/storage/pill_bottle/happinesspsych
 	name = "happiness pill bottle"
-	desc = "Contains pills used as a last resort means to temporarily stabilize depression and anxiety. WARNING: side effects may include slurred speech, drooling, and severe addiction."
+	desc = "Содержит таблетки, используемые в качестве крайнего средства для временной стабилизации депрессии и тревоги. ВНИМАНИЕ: побочные эффекты могут включать невнятную речь, слюнотечение и тяжелую зависимость."
 
 /obj/item/storage/pill_bottle/happinesspsych/PopulateContents()
 	for(var/i in 1 to 5)
@@ -41,7 +41,7 @@
 
 /obj/item/storage/pill_bottle/lsdpsych
 	name = "mindbreaker toxin pill bottle"
-	desc = "!FOR THERAPEUTIC USE ONLY! Contains pills used to alleviate the symptoms of Reality Dissociation Syndrome."
+	desc = "!ТОЛЬКО ДЛЯ ТЕРАПЕВТИЧЕСКОГО ИСПОЛЬЗОВАНИЯ! Содержит таблетки, используемые для облегчения симптомов синдрома диссоциации реальности."
 
 /obj/item/storage/pill_bottle/lsdpsych/PopulateContents()
 	for(var/i in 1 to 5)
@@ -49,7 +49,7 @@
 
 /obj/item/storage/pill_bottle/paxpsych
 	name = "pacification pill bottle"
-	desc = "Contains pills used to temporarily pacify patients that are deemed a harm to themselves or others."
+	desc = "Содержит таблетки, используемые для временного успокоения пациентов, которые считаются вредными для них самих или других."
 
 /obj/item/storage/pill_bottle/paxpsych/PopulateContents()
 	for(var/i in 1 to 5)
@@ -57,7 +57,7 @@
 
 /obj/item/storage/pill_bottle/anal_allure
 	name = "anal allure pill bottle"
-	desc = "Increase the pleasure!"
+	desc = "Увеличьте удовольствие!"
 
 /obj/item/storage/pill_bottle/anal_allure/PopulateContents()
 	for(var/i in 1 to 10)
@@ -65,7 +65,7 @@
 
 /obj/item/storage/pill_bottle/breast_buzzer
 	name = "breast buzzer pill bottle"
-	desc = "Increase the pleasure!"
+	desc = "Увеличьте удовольствие!"
 
 /obj/item/storage/pill_bottle/breast_buzzer/PopulateContents()
 	for(var/i in 1 to 10)
@@ -73,7 +73,7 @@
 
 /obj/item/storage/pill_bottle/vaginal_vigour
 	name = "vaginal vigour pill bottle"
-	desc = "Increase the pleasure!"
+	desc = "Увеличьте удовольствие!"
 
 /obj/item/storage/pill_bottle/vaginal_vigour/PopulateContents()
 	for(var/i in 1 to 10)
@@ -81,7 +81,7 @@
 
 /obj/item/storage/pill_bottle/peen_pop
 	name = "peen pop pill bottle"
-	desc = "Increase the pleasure!"
+	desc = "Увеличьте удовольствие!"
 
 /obj/item/storage/pill_bottle/peen_pop/PopulateContents()
 	for(var/i in 1 to 10)
@@ -89,7 +89,7 @@
 
 /obj/item/storage/pill_bottle/PEsmaller
 	name = "penis reduction pills"
-	desc = "You want penis reduction pills?"
+	desc = "Вы хотите таблетки для уменьшения пениса?"
 
 /obj/item/storage/pill_bottle/PEsmaller/PopulateContents()
 	for(var/i in 1 to 10)
@@ -97,7 +97,7 @@
 
 /obj/item/storage/pill_bottle/BEsmaller
 	name = "breast reduction pills"
-	desc = "You want breast reduction pills?"
+	desc = "Вы хотите таблетки для уменьшения груди?"
 
 /obj/item/storage/pill_bottle/BEsmaller/PopulateContents()
 	for(var/i in 1 to 10)

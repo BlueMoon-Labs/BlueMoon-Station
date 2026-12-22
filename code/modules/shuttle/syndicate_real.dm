@@ -15,7 +15,7 @@
 
 /obj/machinery/computer/shuttle/real_syndicate
 	name = "Syndicate Shuttle Terminal"
-	desc = "The terminal used to control the Syndicate transport shuttle."
+	desc = "Терминал, используемый для управления транспортным шаттлом Синдиката."
 	circuit = /obj/item/circuitboard/computer/real_syndicate_shuttle
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
@@ -44,7 +44,7 @@
 
 /obj/machinery/computer/shuttle/real_syndicate
 	name = "Syndicate Shuttle Terminal"
-	desc = "The terminal used to control the Syndicate transport shuttle."
+	desc = "Терминал, используемый для управления транспортным шаттлом Синдиката."
 	circuit = /obj/item/circuitboard/computer/real_syndicate_shuttle
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
@@ -56,12 +56,12 @@
 
 /obj/machinery/computer/shuttle/real_syndicate/recall
 	name = "Syndicate shuttle recall terminal"
-	desc = "Use this if your friends left you behind."
+	desc = "Используйте это, если ваши друзья оставили вас позади."
 	possible_destinations = "syndicate_away"
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/syndicate/real_syndicate
 	name = "Syndicate Shuttle Navigation Computer"
-	desc = "Used to designate a precise transit location for the syndicate shuttle."
+	desc = "Используется для обозначения точного места транзита шаттла синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "real_syndicate"

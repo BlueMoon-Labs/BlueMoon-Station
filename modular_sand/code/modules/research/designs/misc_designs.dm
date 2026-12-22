@@ -1,6 +1,6 @@
 /datum/design/bluespacespray
 	name = "Bluespace Spray"
-	desc = "A bluespace sprayer, may be illegal in some places due to honkers."
+	desc = "Блюспейс-распылитель в некоторых местах может быть запрещен законом из-за звуковых сигналов."
 	id = "bluespacespray"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 2250, /datum/material/plasma = 2250, /datum/material/diamond = 185, /datum/material/bluespace = 185)
@@ -10,7 +10,7 @@
 
 /datum/design/dropper
 	name = "Dropper"
-	desc = "A dropper. Holds up to 5 units."
+	desc = "Капельница. Вмещает до 5 единиц."
 	id = "dropper"
 	build_type = PROTOLATHE | AUTOLATHE
 	materials = list(/datum/material/plastic = 500)
@@ -20,7 +20,7 @@
 
 /datum/design/shuttle_smoothsail_upgrade
 	name = "Shuttle Smooth Sailing Upgrade"
-	desc = "A disk that allows for steadier movement without the need of raw force to move. (Makes shuttles not throw stuff around)"
+	desc = "Диск, который обеспечивает более устойчивое движение без необходимости применения грубой силы. (Заставляет шаттлы не разбрасывать вещи)"
 	id = "disk_shuttle_smoothsail"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/glass = 1000)

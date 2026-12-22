@@ -5,7 +5,7 @@
 /// implant is installed as a pair and occupies both leg slots at once.
 /obj/item/organ/cyberimp/leg
 	name = "leg-mounted implant"
-	desc = "You shouldn't see this! Adminhelp and report this as an issue on github!"
+	desc = "Вы не должны этого видеть! Помогите администратору и сообщите об этом как о проблеме на github!"
 	zone = BODY_ZONE_R_LEG
 	organ_flags = ORGAN_SYNTHETIC
 	icon_state = "implant-toolkit"
@@ -124,7 +124,7 @@
 ///////////////
 /obj/item/organ/cyberimp/leg/tendons
 	name = "reinforced tendons implant"
-	desc = "A pair of synthetic tendon bundles replacing the muscles of both legs. Built-in micro-servos let the user perform a second jump in mid-air."
+	desc = "Пара синтетических сухожильных пучков, заменяющих мышцы обеих ног. Встроенные микросервоприводы позволяют пользователю совершить второй прыжок в воздухе."
 	icon_state = "strengthened_tendons"
 
 /obj/item/organ/cyberimp/leg/tendons/Insert(mob/living/carbon/M, special = 0, drop_if_replaced = TRUE)
@@ -176,7 +176,7 @@
 ///////////////
 /obj/item/organ/cyberimp/leg/ankles
 	name = "fortified ankles implant"
-	desc = "Hydraulic pistons grafted into both ankles. They grant a built-in impulse boost that allows the user to dash forward in the direction they're facing."
+	desc = "Гидравлические поршни вживлены в обе лодыжки. Они дают встроенный импульсный импульс, который позволяет пользователю броситься вперед в том направлении, в котором он смотрит."
 	icon_state = "jenkins_tendons"
 	actions_types = list(/datum/action/item_action/organ_action/use)
 	var/recharging_time = 0
@@ -214,7 +214,7 @@
 ///////////////
 /obj/item/organ/cyberimp/leg/lynx_paws
 	name = "lynx paws implant"
-	desc = "Sound-dampening pads and artificial nerves installed in both feet. The user's footsteps become completely silent."
+	desc = "В обе стопы установлены звукопоглощающие подушечки и искусственные нервы. Шаги пользователя становятся совершенно бесшумными."
 	icon_state = "lynx_paws"
 
 /obj/item/organ/cyberimp/leg/lynx_paws/Insert(mob/living/carbon/M, special = 0, drop_if_replaced = TRUE)

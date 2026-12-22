@@ -40,7 +40,7 @@
 
 /obj/item/implant/deathrattle
 	name = "deathrattle implant"
-	desc = "Hope no one else dies, prepare for when they do."
+	desc = "Надеюсь, никто больше не умрет, готовьтесь к тому, когда они это сделают."
 
 	activated = FALSE
 
@@ -76,14 +76,14 @@
 
 /obj/item/implantcase/deathrattle
 	name = "implant case - 'Deathrattle'"
-	desc = "A glass case containing a deathrattle implant."
+	desc = "Стеклянный ящик с имплантатом предсмертного хрипа."
 	imp_type = /obj/item/implant/deathrattle
 
 GLOBAL_DATUM_INIT(centcom_deathrattle_group, /datum/deathrattle_group, new)
 
 /obj/item/implant/deathrattle/centcom
 	name = "centcom deathrattle implant"
-	desc = "Hope no one else dies, prepare for when they do"
+	desc = "Надеюсь, никто больше не умрет, готовьтесь к тому, когда они это сделают."
 
 /obj/item/implant/deathrattle/centcom/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE)
 	. = ..()
@@ -92,7 +92,7 @@ GLOBAL_DATUM_INIT(centcom_deathrattle_group, /datum/deathrattle_group, new)
 
 /obj/item/implant/death_alert
 	name = "death alert implant"
-	desc = "Hope no one else dies, prepare for when they do"
+	desc = "Надеюсь, никто больше не умрет, готовьтесь к тому, когда они это сделают."
 	var/obj/item/radio/radio = null
 	activated = FALSE
 
@@ -133,7 +133,7 @@ GLOBAL_DATUM_INIT(centcom_deathrattle_group, /datum/deathrattle_group, new)
 
 /obj/item/implantcase/death_alert
 	name = "implant case - 'death alert'"
-	desc = "A glass case containing a death alert implant."
+	desc = "Стеклянный ящик с имплантатом предупреждения о смерти."
 	imp_type = /obj/item/implant/death_alert
 
 /obj/item/implanter/death_alert
@@ -144,7 +144,7 @@ GLOBAL_DATUM_INIT(deepspacecrew_deathrattle_group, /datum/deathrattle_group, new
 
 /obj/item/implant/deathrattle/deepspacecrew
 	name = "deep space crew deathrattle implant"
-	desc = "Hope no one else dies, prepare for when they do"
+	desc = "Надеюсь, никто больше не умрет, готовьтесь к тому, когда они это сделают."
 
 /obj/item/implant/deathrattle/deepspacecrew/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE)
 	. = ..()

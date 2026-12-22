@@ -5,7 +5,7 @@
 
 /obj/machinery/power/emitter/energycannon/magical
 	name = "wabbajack statue"
-	desc = "Who am I? What is my purpose in life? What do I mean by who am I?"
+	desc = "Кто я? Какова моя цель в жизни? Что я имею в виду под тем, кто я?"
 	projectile_type = /obj/item/projectile/magic/change
 	icon = 'icons/obj/machines/magic_emitter.dmi'
 	icon_state = "wabbajack_statue"
@@ -18,7 +18,7 @@
 /obj/machinery/power/emitter/energycannon/magical/Initialize(mapload)
 	. = ..()
 	if(prob(50))
-		desc = "Oh no, not again."
+		desc = "О нет, не снова."
 	update_icon()
 
 /obj/machinery/power/emitter/energycannon/magical/update_icon_state()
@@ -52,7 +52,7 @@
 
 /obj/structure/table/abductor/wabbajack
 	name = "wabbajack altar"
-	desc = "Whether you're sleeping or waking, it's going to be quite chaotic."
+	desc = "Спите ли вы или бодрствуете, это будет довольно хаотично."
 	max_integrity = 1000
 	verb_say = "chants"
 	var/obj/machinery/power/emitter/energycannon/magical/our_statue
@@ -125,17 +125,17 @@
 		sleeper.ghostize(TRUE, voluntary = TRUE)
 
 /obj/structure/table/abductor/wabbajack/left
-	desc = "You sleep so it may wake."
+	desc = "Ты спишь, чтобы оно могло проснуться."
 
 /obj/structure/table/abductor/wabbajack/right
-	desc = "It wakes so you may sleep."
+	desc = "Оно просыпается, чтобы вы могли поспать."
 
 // Bar staff, GODMODE mobs that just want to make sure people have drinks
 // and a good time.
 
 /mob/living/simple_animal/drone/snowflake/bardrone
 	name = "Bardrone"
-	desc = "A barkeeping drone, an indestructible robot built to tend bars."
+	desc = "Дрон-бармен, неразрушимый робот, созданный для обслуживания баров."
 	hacked = TRUE
 	laws = "1. Serve drinks.\n\
 		2. Talk to patrons.\n\
@@ -151,7 +151,7 @@
 /mob/living/simple_animal/hostile/alien/maid/barmaid
 	gold_core_spawnable = NO_SPAWN
 	name = "Barmaid"
-	desc = "A barmaid, a maiden found in a bar."
+	desc = "Барменша, девушка, найденная в баре."
 	pass_flags = PASSTABLE
 	status_flags = GODMODE
 	unique_name = FALSE
@@ -270,12 +270,12 @@
 
 /mob/living/simple_animal/hostile/bear/fightpit
 	name = "fight pit bear"
-	desc = "This bear's trained through ancient Russian secrets to fear the walls of its glass prison."
+	desc = "Этот медведь обучен с помощью древних русских секретов бояться стен своей стеклянной тюрьмы."
 	environment_smash = ENVIRONMENT_SMASH_NONE
 
 /obj/effect/decal/hammerandsickle
 	name = "hammer and sickle"
-	desc = "Communism powerful force."
+	desc = "Мощная сила коммунизма."
 	icon = 'icons/effects/96x96.dmi'
 	icon_state = "communist"
 	layer = ABOVE_OPEN_TURF_LAYER

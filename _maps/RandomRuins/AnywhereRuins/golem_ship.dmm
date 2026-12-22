@@ -310,7 +310,7 @@
 /area/shuttle/golems)
 "wJ" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
 	dir = 8;
 	name = "Broken Computer"
 	},
@@ -402,7 +402,7 @@
 "ES" = (
 /obj/structure/table/reinforced,
 /obj/item/areaeditor/blueprints{
-	desc = "Use to build new structures in the wastes.";
+	desc = "Используйте для строительства новых построек на пустошах.";
 	name = "land claim"
 	},
 /obj/machinery/light,

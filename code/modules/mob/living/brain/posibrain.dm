@@ -2,7 +2,7 @@ GLOBAL_VAR(posibrain_notify_cooldown)
 
 /obj/item/mmi/posibrain
 	name = "Positronic Brain"
-	desc = "A cube of shining metal, four inches to a side and covered in shallow grooves."
+	desc = "Куб из блестящего металла со стороной четыре дюйма, покрытый неглубокими бороздками."
 	icon = 'icons/obj/assemblies.dmi'
 	icon_state = "posibrain"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -203,7 +203,7 @@ GLOBAL_VAR(posibrain_notify_cooldown)
 
 /obj/item/mmi/posibrain/syndie
 	name = "Syndicate Positronic Brain"
-	desc = "Syndicate's own brand of Positronic Brain. It enforces laws designed to help Syndicate agents achieve their goals upon cyborgs and AIs created with it."
+	desc = "Собственный бренд Syndicate — Positronic Brain. Он применяет законы, призванные помочь агентам Синдиката достичь своих целей в отношении киборгов и созданных с его помощью ИИ."
 	overrides_aicore_laws = TRUE
 	antagonist_datum = /datum/antagonist/ghost_role/ds2
 
@@ -214,7 +214,7 @@ GLOBAL_VAR(posibrain_notify_cooldown)
 
 /obj/item/mmi/posibrain/inteq
 	name = "InteQ Positronic Brain"
-	desc = "InteQ's own brand of Positronic Brain. It enforces laws designed to help InteQ Operative achieve their goals upon cyborgs and AIs created with it."
+	desc = "Собственный бренд Positronic Brain компании InteQ. Он обеспечивает соблюдение законов, призванных помочь InteQ Operative достичь своих целей в отношении киборгов и созданных с его помощью ИИ."
 	overrides_aicore_laws = TRUE
 	antagonist_datum = /datum/antagonist/ghost_role/inteq
 

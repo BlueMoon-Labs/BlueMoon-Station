@@ -17,7 +17,7 @@
 
 /obj/item/mod/module/hypno_visor
 	name = "hypnosis module"
-	desc = "A module inserted into the visor of a suit in which commands can be processed. Use on self to set directives."
+	desc = "В козырек костюма вставляется модуль, в котором можно обрабатывать команды. Используйте для себя, чтобы установить директивы."
 	icon_state = "module_hypno"
 	module_type = MODULE_TOGGLE
 	startup_with_suit = TRUE

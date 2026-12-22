@@ -3,7 +3,7 @@
 /////////////////////////////////////////
 /datum/design/cyberimp_welding
 	name = "Welding Shield Eyes"
-	desc = "These reactive micro-shields will protect you from welders and flashes without obscuring your vision."
+	desc = "Эти реактивные микрощиты защитят вас от сварщиков и вспышек, не закрывая обзор."
 	id = "ci-welding"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 40
@@ -14,7 +14,7 @@
 
 /datum/design/cyberimp_gloweyes
 	name = "Luminescent Eyes"
-	desc = "A pair of cybernetic eyes that can emit multicolored light"
+	desc = "Пара кибернетических глаз, способных излучать разноцветный свет."
 	id = "ci-gloweyes"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 40
@@ -26,13 +26,13 @@
 // Derivative of glow eyes
 /datum/design/cyberimp_gloweyes/cyberimp_hypnoeyes
 	name = "Mesmer Eyes"
-	desc = "Cybernetic eyes with integrated memetic sub-systems."
+	desc = "Кибернетические глаза со встроенными меметическими подсистемами."
 	id = "ci-hypnoeyes"
 	build_path = /obj/item/organ/eyes/robotic/hypno
 
 /datum/design/cyberimp_thermals
 	name = "Corporate Thermal Eyes"
-	desc = "These cybernetic eyes will give you Thermal vision. Vertical slit pupil included."
+	desc = "Эти кибернетические глаза дадут вам тепловое зрение. В комплект входит вертикальный щелевой зрачок."
 	id = "ci-thermals"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 60
@@ -53,7 +53,7 @@
 
 /datum/design/cybernetic_liver
 	name = "Basic Cybernetic Liver"
-	desc = "A basic cybernetic liver."
+	desc = "Базовая кибернетическая печень."
 	id = "cybernetic_liver"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 40
@@ -64,14 +64,14 @@
 
 /datum/design/cybernetic_liver/tier2
 	name = "Cybernetic Liver"
-	desc = "A cybernetic liver."
+	desc = "Кибернетическая печень."
 	id = "cybernetic_liver_tier2"
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 500)
 	build_path = /obj/item/organ/liver/cybernetic/tier2
 
 /datum/design/cybernetic_liver/tier3
 	name = "Upgraded Cybernetic Liver"
-	desc = "An upgraded cybernetic liver."
+	desc = "Модернизированная кибернетическая печень."
 	id = "cybernetic_liver_tier3"
 	construction_time = 50
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 500, /datum/material/silver = 600, /datum/material/gold = 600, /datum/material/plasma = 1000, /datum/material/diamond = 2000)
@@ -79,7 +79,7 @@
 
 /datum/design/cybernetic_heart
 	name = "Basic Cybernetic Heart"
-	desc = "A basic cybernetic heart."
+	desc = "Базовое кибернетическое сердце."
 	id = "cybernetic_heart"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 40
@@ -90,14 +90,14 @@
 
 /datum/design/cybernetic_heart/tier2
 	name = "Cybernetic Heart"
-	desc = "A cybernetic heart."
+	desc = "Кибернетическое сердце."
 	id = "cybernetic_heart_tier2"
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 500)
 	build_path = /obj/item/organ/heart/cybernetic/tier2
 
 /datum/design/cybernetic_heart/tier3
 	name = "Upgraded Cybernetic Heart"
-	desc = "An upgraded cybernetic heart."
+	desc = "Модернизированное кибернетическое сердце."
 	id = "cybernetic_heart_tier3"
 	construction_time = 50
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 500, /datum/material/silver = 600, /datum/material/gold = 600, /datum/material/plasma = 1000, /datum/material/diamond = 2000)
@@ -105,7 +105,7 @@
 
 /datum/design/cybernetic_lungs
 	name = "Basic Cybernetic Lungs"
-	desc = "A basic pair of cybernetic lungs."
+	desc = "Базовая пара кибернетических легких."
 	id = "cybernetic_lungs"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 40
@@ -116,14 +116,14 @@
 
 /datum/design/cybernetic_lungs/tier2
 	name = "Cybernetic Lungs"
-	desc = "A pair of cybernetic lungs."
+	desc = "Пара кибернетических легких."
 	id = "cybernetic_lungs_tier2"
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 500)
 	build_path = /obj/item/organ/lungs/cybernetic/tier2
 
 /datum/design/cybernetic_lungs/tier3
 	name = "Upgraded Cybernetic Lungs"
-	desc = "A pair of upgraded cybernetic lungs."
+	desc = "Пара модернизированных кибернетических легких."
 	id = "cybernetic_lungs_tier3"
 	construction_time = 50
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 500, /datum/material/silver = 600, /datum/material/gold = 600, /datum/material/plasma = 1000, /datum/material/diamond = 2000)
@@ -131,7 +131,7 @@
 
 /datum/design/cybernetic_stomach
 	name = "Basic Cybernetic Stomach"
-	desc = "A basic cybernetic stomach."
+	desc = "Базовый кибернетический желудок."
 	id = "cybernetic_stomach"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 40
@@ -142,14 +142,14 @@
 
 /datum/design/cybernetic_stomach/tier2
 	name = "Cybernetic Stomach"
-	desc = "A cybernetic stomach."
+	desc = "Кибернетический желудок."
 	id = "cybernetic_stomach_tier2"
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 500)
 	build_path = /obj/item/organ/stomach/cybernetic/tier2
 
 /datum/design/cybernetic_stomach/tier3
 	name = "Upgraded Cybernetic Stomach"
-	desc = "An upgraded cybernetic stomach."
+	desc = "Модернизированный кибернетический желудок."
 	id = "cybernetic_stomach_tier3"
 	construction_time = 50
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 500, /datum/material/silver = 600, /datum/material/gold = 600, /datum/material/plasma = 1000, /datum/material/diamond = 2000)
@@ -157,7 +157,7 @@
 
 /datum/design/cybernetic_tongue
 	name = "Cybernetic tongue"
-	desc = "A fancy cybernetic tongue."
+	desc = "Причудливый кибернетический язык."
 	id = "cybernetic_tongue"
 	build_type = PROTOLATHE | MECHFAB
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 500)
@@ -167,7 +167,7 @@
 
 /datum/design/cybernetic_ears
 	name = "Cybernetic Ears"
-	desc = "A pair of cybernetic ears."
+	desc = "Пара кибернетических ушей."
 	id = "cybernetic_ears"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 30
@@ -178,7 +178,7 @@
 
 /datum/design/cybernetic_ears_u
 	name = "Upgraded Cybernetic Ears"
-	desc = "A pair of upgraded cybernetic ears."
+	desc = "Пара модернизированных кибернетических ушей."
 	id = "cybernetic_ears_u"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 40
@@ -197,7 +197,7 @@
 
 /datum/design/basic_l_arm
 	name = "Surplus prosthetic left arm"
-	desc = "Basic outdated and fragile prosthetic left arm."
+	desc = "Базовый устаревший и хрупкий протез левой руки."
 	id = "basic_l_arm"
 	build_type = PROTOLATHE | MECHFAB
 	materials = list(/datum/material/iron = 5000, /datum/material/glass = 2500)
@@ -208,7 +208,7 @@
 
 /datum/design/basic_r_arm
 	name = "Surplus prosthetic right arm"
-	desc = "Basic outdated and fragile prosthetic left arm."
+	desc = "Базовый устаревший и хрупкий протез левой руки."
 	id = "basic_r_arm"
 	build_type = PROTOLATHE | MECHFAB
 	materials = list(/datum/material/iron = 5000, /datum/material/glass = 2500)
@@ -219,7 +219,7 @@
 
 /datum/design/basic_l_leg
 	name = "Surplus prosthetic left leg"
-	desc = "Basic outdated and fragile prosthetic left leg."
+	desc = "Базовый устаревший и хрупкий протез левой ноги."
 	id = "basic_l_leg"
 	build_type = PROTOLATHE | MECHFAB
 	materials = list(/datum/material/iron = 5000, /datum/material/glass = 2500)
@@ -230,7 +230,7 @@
 
 /datum/design/basic_r_leg
 	name = "Surplus prosthetic right leg"
-	desc = "Basic outdated and fragile prosthetic right leg."
+	desc = "Базовый устаревший и хрупкий протез правой ноги."
 	id = "basic_r_leg"
 	build_type = PROTOLATHE | MECHFAB
 	materials = list(/datum/material/iron = 5000, /datum/material/glass = 2500)
@@ -241,7 +241,7 @@
 
 /datum/design/adv_r_leg
 	name = "Advanced prosthetic right leg"
-	desc = "A renforced prosthetic right leg."
+	desc = "Усиленный протез правой ноги."
 	id = "adv_r_leg"
 	build_type = PROTOLATHE | MECHFAB
 	materials = list(/datum/material/iron = 6000, /datum/material/glass = 3500, /datum/material/gold = 500, /datum/material/titanium = 800)
@@ -252,7 +252,7 @@
 
 /datum/design/adv_l_leg
 	name = "Advanced prosthetic left leg"
-	desc = "A renforced prosthetic left leg."
+	desc = "Усиленный протез левой ноги."
 	id = "adv_l_leg"
 	build_type = PROTOLATHE | MECHFAB
 	materials = list(/datum/material/iron = 6000, /datum/material/glass = 3500, /datum/material/gold = 500, /datum/material/titanium = 800)
@@ -263,7 +263,7 @@
 
 /datum/design/adv_l_arm
 	name = "Advanced prosthetic left arm"
-	desc = "A renforced prosthetic left arm."
+	desc = "Усиленный протез левой руки."
 	id = "adv_l_arm"
 	build_type = PROTOLATHE | MECHFAB
 	materials = list(/datum/material/iron = 6000, /datum/material/glass = 3500, /datum/material/gold = 500, /datum/material/titanium = 800)
@@ -274,7 +274,7 @@
 
 /datum/design/adv_r_arm
 	name = "Advanced prosthetic right arm"
-	desc = "A renforced prosthetic right arm."
+	desc = "Усиленный протез правой руки."
 	id = "adv_r_arm"
 	build_type = PROTOLATHE | MECHFAB
 	materials = list(/datum/material/iron = 6000, /datum/material/glass = 3500, /datum/material/gold = 500, /datum/material/titanium = 800)
@@ -291,7 +291,7 @@
 /datum/design/plasmavessel
 	name = "Plasma Vessel"
 	id = "plasmavessel"
-	desc = "A design for xenochimeric plasma vessel."
+	desc = "Проект сосуда с ксенохимерной плазмой."
 	build_type = PROTOLATHE
 	construction_time = 150
 	reagents_list = list(/datum/reagent/consumable/organicprecursor/xenochimeric = 200)
@@ -304,7 +304,7 @@
 /datum/design/resinspinner
 	name = "Resin Spinner"
 	id = "resinspinner"
-	desc = "A design for xenochimeric resin spinner."
+	desc = "Дизайн спиннера из ксенохимерной смолы."
 	build_type = PROTOLATHE
 	construction_time = 150
 	reagents_list = list(/datum/reagent/consumable/organicprecursor/xenochimeric = 200)
@@ -317,7 +317,7 @@
 /datum/design/acidgland
 	name = "Acid Gland"
 	id = "acidgland"
-	desc = "A design for xenochimeric acid gland."
+	desc = "Дизайн ксенохимерной кислой железы."
 	build_type = PROTOLATHE
 	construction_time = 150
 	reagents_list = list(/datum/reagent/consumable/organicprecursor/xenochimeric = 200)
@@ -330,7 +330,7 @@
 /datum/design/neurotoxingland
 	name = "Neurotoxin Gland"
 	id = "neurotoxin"
-	desc = "A design for xenochimeric neurotoxin gland."
+	desc = "Дизайн ксенохимерной нейротоксиновой железы."
 	build_type = PROTOLATHE
 	construction_time = 150
 	reagents_list = list(/datum/reagent/consumable/organicprecursor/xenochimeric = 200)
@@ -343,7 +343,7 @@
 /datum/design/eggsac
 	name = "Egg Sac"
 	id = "eggsac"
-	desc = "A design for xenochimeric egg sac."
+	desc = "Дизайн ксенохимерного яйцевого мешка."
 	build_type = PROTOLATHE
 	construction_time = 150
 	reagents_list = list(/datum/reagent/consumable/organicprecursor/xenochimeric = 200)
@@ -356,7 +356,7 @@
 /datum/design/hivenode
 	name = "Hive node"
 	id = "hivenode"
-	desc = "A design for xenochimeric hive node."
+	desc = "Проект ксенохимерного узла улья."
 	build_type = PROTOLATHE
 	construction_time = 150
 	reagents_list = list(/datum/reagent/consumable/organicprecursor/xenochimeric = 200)
@@ -369,7 +369,7 @@
 /datum/design/alientongue
 	name = "Alien Tongue"
 	id = "alientongue"
-	desc = "A design for xenochimeric alien tongue."
+	desc = "Дизайн ксенохимерного инопланетного языка."
 	build_type = PROTOLATHE
 	construction_time = 150
 	reagents_list = list(/datum/reagent/consumable/organicprecursor/xenochimeric = 200)

@@ -45,7 +45,7 @@
 
 /obj/machinery/computer/shuttle/medieval
 	name = "Medieval shuttle console"
-	desc = "A crudely made console covered in scratches and strange runes."
+	desc = "Грубо сделанная консоль, вся в царапинах и странных рунах."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	light_color = LIGHT_COLOR_RED
@@ -73,7 +73,7 @@
 
 /obj/machinery/computer/shuttle/medieval/drop_pod
 	name = "Medieval assault pod control"
-	desc = "Controls the medieval shuttle's launch system. Used to crash into the station."
+	desc = "Управляет системой запуска средневекового шаттла. Раньше врезался в станцию."
 	icon_keyboard = null
 	light_color = LIGHT_COLOR_BLUE
 	shuttleId = "medieval"
@@ -97,7 +97,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/medieval
 	name = "Medieval Shuttle Navigation Computer"
-	desc = "A map of the station used to designate a precise landing location."
+	desc = "Карта станции, используемая для обозначения точного места посадки."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "medieval"
@@ -123,7 +123,7 @@
 	name = "Shuttle placement designator"
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "blueprints"
-	desc = "A map of the station used to select where you want to land your shuttle."
+	desc = "Карта станции, используемая для выбора места посадки шаттла."
 	w_class = WEIGHT_CLASS_SMALL
 	shuttle_id = "medieval"
 	dwidth = 7

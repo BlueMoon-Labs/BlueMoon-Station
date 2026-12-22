@@ -36,7 +36,7 @@ DEFINE_BITFIELD(turret_flags, list(
 	layer = OBJ_LAYER
 	invisibility = INVISIBILITY_OBSERVER	//the turret is invisible if it's inside its cover
 	density = TRUE
-	desc = "A covered turret that shoots at its enemies."
+	desc = "Крытая турель, стреляющая по врагам."
 	use_power = IDLE_POWER_USE				//this turret uses and requires power
 	idle_power_usage = 50		//when inactive, this turret takes up constant 50 Equipment power
 	active_power_usage = 300	//when active, this turret takes up constant 300 Equipment power
@@ -844,7 +844,7 @@ DEFINE_BITFIELD(turret_flags, list(
 	icon_state = "syndie_off"
 	base_icon_state = "syndie"
 	faction = list(ROLE_SYNDICATE)
-	desc = "A ballistic machine gun auto-turret."
+	desc = "Баллистический пулемет-автотурель."
 
 /obj/machinery/porta_turret/syndicate/ComponentInitialize()
 	. = ..()
@@ -872,7 +872,7 @@ DEFINE_BITFIELD(turret_flags, list(
 	nonlethal_projectile_sound = 'sound/weapons/taser2.ogg'
 	lethal_projectile = /obj/item/projectile/beam/laser
 	lethal_projectile_sound = 'sound/weapons/laser.ogg'
-	desc = "An energy blaster auto-turret."
+	desc = "Энергетический бластер с автоматической турелью."
 
 /obj/machinery/porta_turret/syndicate/energy/heavy
 	icon_state = "standard_stun"
@@ -883,7 +883,7 @@ DEFINE_BITFIELD(turret_flags, list(
 	nonlethal_projectile_sound = 'sound/weapons/taser2.ogg'
 	lethal_projectile = /obj/item/projectile/beam/laser/heavylaser
 	lethal_projectile_sound = 'sound/weapons/lasercannonfire.ogg'
-	desc = "An energy blaster auto-turret."
+	desc = "Энергетический бластер с автоматической турелью."
 
 /obj/machinery/porta_turret/syndicate/energy/pirate
 	max_integrity = 260
@@ -946,7 +946,7 @@ DEFINE_BITFIELD(turret_flags, list(
 
 /obj/machinery/porta_turret/aux_base
 	name = "perimeter defense turret"
-	desc = "A plasma beam turret calibrated to defend outposts against non-humanoid fauna. It is more effective when exposed to the environment."
+	desc = "Плазменная турель, предназначенная для защиты аванпостов от негуманоидной фауны. Он более эффективен при воздействии окружающей среды."
 	installation = null
 	lethal_projectile = /obj/item/projectile/plasma/turret
 	lethal_projectile_sound = 'sound/weapons/plasma_cutter.ogg'
@@ -997,7 +997,7 @@ DEFINE_BITFIELD(turret_flags, list(
 	max_integrity = 120
 	integrity_failure = 0.5
 	name = "Old Laser Turret"
-	desc = "A turret built with substandard parts and run down further with age. Still capable of delivering lethal lasers to the odd space carp, but not much else."
+	desc = "Башня построена из некачественных деталей и с возрастом изнашивается. Все еще способен доставлять смертельные лазеры странному космическому карпу, но не более того."
 	stun_projectile = /obj/item/projectile/beam/weak/penetrator
 	lethal_projectile = /obj/item/projectile/beam/weak/penetrator
 	faction = list("neutral","silicon","turret")
@@ -1007,7 +1007,7 @@ DEFINE_BITFIELD(turret_flags, list(
 	lethal_projectile = /obj/item/projectile/bullet
 	lethal_projectile_sound = 'sound/weapons/gunshot.ogg'
 	stun_projectile_sound = 'sound/weapons/gunshot.ogg'
-	desc = "A ballistic machine gun auto-turret."
+	desc = "Баллистический пулемет-автотурель."
 
 ////////////////////////
 //Turret Control Panel//
@@ -1015,7 +1015,7 @@ DEFINE_BITFIELD(turret_flags, list(
 
 /obj/machinery/turretid
 	name = "turret control panel"
-	desc = "Used to control a room's automated defenses."
+	desc = "Используется для управления автоматической защитой комнаты."
 	icon = 'icons/obj/machines/turret_control.dmi'
 	icon_state = "control_standby"
 	density = FALSE
@@ -1194,7 +1194,7 @@ DEFINE_BITFIELD(turret_flags, list(
 
 /obj/item/wallframe/turret_control
 	name = "turret control frame"
-	desc = "Used for building turret control panels."
+	desc = "Используется для создания панелей управления турелями."
 	icon_state = "apc"
 	result_path = /obj/machinery/turretid
 	custom_materials = list(/datum/material/iron=MINERAL_MATERIAL_AMOUNT)

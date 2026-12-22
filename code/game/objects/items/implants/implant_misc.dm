@@ -1,6 +1,6 @@
 /obj/item/implant/weapons_auth
 	name = "firearms authentication implant"
-	desc = "Lets you shoot your guns."
+	desc = "Позволяет стрелять из оружия."
 	icon_state = "auth"
 	activated = 0
 
@@ -15,7 +15,7 @@
 
 /obj/item/implant/adrenalin
 	name = "adrenal implant"
-	desc = "Removes all stuns."
+	desc = "Снимает все оглушения."
 	icon_state = "adrenal"
 	uses = 3
 
@@ -40,7 +40,7 @@
 
 /obj/item/implant/warp
 	name = "warp implant"
-	desc = "Warps you to where you were 10 seconds before when activated."
+	desc = "Перемещает вас туда, где вы были 10 секунд назад при активации."
 	icon_state = "warp"
 	uses = -1
 	var/total_delay = 10 SECONDS
@@ -126,7 +126,7 @@
 
 /obj/item/implant/emp
 	name = "emp implant"
-	desc = "Triggers an EMP."
+	desc = "Запускает ЭМИ."
 	icon_state = "emp"
 	uses = 3
 

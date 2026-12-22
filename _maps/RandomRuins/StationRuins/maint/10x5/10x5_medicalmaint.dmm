@@ -170,7 +170,7 @@
 	pixel_y = 3
 	},
 /obj/item/reagent_containers/food/drinks/britcup{
-	desc = "Kingston's personal cup.";
+	desc = "Персональный кубок Кингстона.";
 	pixel_x = -4;
 	pixel_y = -2
 	},

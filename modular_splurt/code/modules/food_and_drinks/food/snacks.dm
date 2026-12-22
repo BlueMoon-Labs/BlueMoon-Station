@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/food/snacks/store/book
 	name = "book"
-	desc = "Could it be? A LoR reference? And is it... Edible?"
+	desc = "Может быть? Отсылка к Лору? И это... съедобно?"
 	icon = 'icons/obj/library.dmi'
 	icon_state = "book"
 	tastes = list("broken dreams and promises" = 10)

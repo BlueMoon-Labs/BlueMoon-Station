@@ -59,7 +59,7 @@
  */
 /obj/machinery/wish_granter_dark
 	name = "Wish Granter"
-	desc = "You're not so sure about this, anymore..."
+	desc = "Ты уже не так уверен в этом..."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "syndbeacon"
 
@@ -124,7 +124,7 @@
 
 /obj/effect/meatgrinder
 	name = "Meat Grinder"
-	desc = "What is that thing?"
+	desc = "Что это за штука?"
 	density = TRUE
 	anchored = TRUE
 	icon = 'icons/mob/blob.dmi'

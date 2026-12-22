@@ -741,7 +741,7 @@
 /mob/proc/edit_objectives_and_ambitions()
 	set name = "Objectives and Ambitions"
 	set category = "IC"
-	set desc = "View and edit your character's objectives and ambitions."
+	set desc = "Просматривайте и редактируйте цели и амбиции вашего персонажа."
 	mind.do_edit_objectives_ambitions()
 
 

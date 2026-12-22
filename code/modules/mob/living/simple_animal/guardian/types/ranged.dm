@@ -81,7 +81,7 @@
 /mob/living/simple_animal/hostile/guardian/ranged/verb/Snare()
 	set name = "Set Surveillance Snare"
 	set category = "Guardian"
-	set desc = "Set an invisible snare that will alert you when living creatures walk over it. Max of 5"
+	set desc = "Установите невидимую ловушку, которая будет предупреждать вас, если через нее пройдут живые существа. Макс 5"
 	if(src.snares.len <6)
 		var/turf/snare_loc = get_turf(src.loc)
 		var/obj/effect/snare/S = new /obj/effect/snare(snare_loc)
@@ -95,7 +95,7 @@
 /mob/living/simple_animal/hostile/guardian/ranged/verb/DisarmSnare()
 	set name = "Remove Surveillance Snare"
 	set category = "Guardian"
-	set desc = "Disarm unwanted surveillance snares."
+	set desc = "Обезвредьте нежелательные ловушки наблюдения."
 	var/picked_snare = input(src, "Pick which snare to remove", "Remove Snare") as null|anything in src.snares
 	if(picked_snare)
 		src.snares -= picked_snare
@@ -104,7 +104,7 @@
 
 /obj/effect/snare
 	name = "snare"
-	desc = "You shouldn't be seeing this!"
+	desc = "Вы не должны этого видеть!"
 	var/mob/living/simple_animal/hostile/guardian/spawner
 	invisibility = INVISIBILITY_ABSTRACT
 

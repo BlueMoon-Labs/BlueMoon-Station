@@ -42,7 +42,7 @@
 
 /obj/item/pickaxe/mini
 	name = "compact pickaxe"
-	desc = "A smaller, compact version of the standard pickaxe."
+	desc = "Уменьшенная и компактная версия стандартной кирки."
 	icon_state = "minipick"
 	force = 10
 	throwforce = 7
@@ -55,7 +55,7 @@
 	icon_state = "spickaxe"
 	item_state = "spickaxe"
 	toolspeed = 0.5 //mines faster than a normal pickaxe, bought from mining vendor
-	desc = "A silver-plated pickaxe that mines slightly faster than standard-issue."
+	desc = "Посеребренная кирка, добывающая немного быстрее стандартной кирки."
 	force = 17
 	custom_materials = list(/datum/material/silver=4000)
 
@@ -64,7 +64,7 @@
 	icon_state = "dpickaxe"
 	item_state = "dpickaxe"
 	toolspeed = 0.3
-	desc = "A pickaxe with a diamond pick head. Extremely robust at cracking rock walls and digging up dirt."
+	desc = "Кирка с алмазной головкой. Чрезвычайно прочный при разрушении каменных стен и раскапывании грязи."
 	force = 19
 	custom_materials = list(/datum/material/diamond=4000)
 
@@ -73,7 +73,7 @@
 	icon_state = "rgpickaxe"
 	item_state = "rgpickaxe"
 	toolspeed = 0.1
-	desc = "A pickaxe with a light rose gold head and some red glowing runes. Extremely robust at cracking rock walls and digging up dirt."
+	desc = "Кирка со светло-розовой головкой и красными светящимися рунами. Чрезвычайно прочный при разрушении каменных стен и раскапывании грязи."
 	force = 19
 	custom_materials = list(/datum/material/gold=4000)
 	digrange = 3
@@ -82,7 +82,7 @@
 	name = "plasteel-tipped pickaxe"
 	icon_state = "titaxe"
 	toolspeed = 0.5
-	desc = "A pickaxe with a plasteel pick head. Less robust at cracking rock walls and digging up dirt than the titanium pickaxe, but better at cracking open skulls."
+	desc = "Кирка с пластиковой головкой. Менее надежен при разрушении каменных стен и раскапывании земли, чем титановая кирка, но лучше раскалывает черепа."
 	force = 19
 	custom_materials = list(/datum/material/iron=2000, /datum/material/plasma=2000)
 
@@ -90,7 +90,7 @@
 	name = "titanium-tipped pickaxe"
 	icon_state = "psteelaxe"
 	toolspeed = 0.3
-	desc = "A pickaxe with a titanium pick head. Extremely robust at cracking rock walls and digging up dirt, but less than the plasteel pickaxe at cracking open skulls."
+	desc = "Кирка с титановой головкой. Чрезвычайно прочен при разрушении каменных стен и раскапывании земли, но хуже, чем пластальная кирка, при раскалывании черепов."
 	force = 17
 	custom_materials = list(/datum/material/titanium=4000)
 
@@ -102,7 +102,7 @@
 	toolspeed = 0.6 //available from roundstart, faster than a pickaxe.
 	usesound = 'sound/weapons/drill.ogg'
 	hitsound = 'sound/weapons/drill.ogg'
-	desc = "An electric mining drill for the especially scrawny."
+	desc = "Электрический горный бур для особо худых."
 	var/diamonded = FALSE
 
 /obj/item/pickaxe/drill/examine(mob/user)
@@ -124,7 +124,7 @@
 
 /obj/item/pickaxe/drill/cyborg
 	name = "cyborg mining drill"
-	desc = "An integrated electric mining drill."
+	desc = "Интегрированный электрический буровой станок."
 	flags_1 = NONE
 	toolspeed = 0.5
 
@@ -137,7 +137,7 @@
 	icon_state = "diamonddrill"
 	item_state = "diamonddrill"
 	toolspeed = 0.4
-	desc = "Yours is the drill that will pierce the heavens!"
+	desc = "Ваше сверло пронзит небеса!"
 	diamonded = TRUE
 
 /obj/item/pickaxe/drill/cyborg/diamond //This is the BORG version!
@@ -156,12 +156,12 @@
 	toolspeed = 0.2 //the epitome of powertools. extremely fast mining, laughs at puny walls
 	usesound = 'sound/weapons/sonic_jackhammer.ogg'
 	hitsound = 'sound/weapons/sonic_jackhammer.ogg'
-	desc = "Cracks rocks with sonic blasts, and doubles as a demolition power tool for smashing walls."
+	desc = "Раскалывает камни звуковыми взрывами и служит электроинструментом для разрушения стен."
 	digrange = 2
 
 /obj/item/shovel
 	name = "shovel"
-	desc = "A large tool for digging and moving dirt."
+	desc = "Большой инструмент для копания и перемещения грязи."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "shovel"
 	lefthand_file = 'icons/mob/inhands/equipment/mining_lefthand.dmi'
@@ -192,7 +192,7 @@
 
 /obj/item/shovel/spade
 	name = "spade"
-	desc = "A small tool for digging and moving dirt."
+	desc = "Небольшой инструмент для копания и перемещения грязи."
 	icon_state = "spade"
 	item_state = "spade"
 	lefthand_file = 'icons/mob/inhands/equipment/hydroponics_lefthand.dmi'
@@ -205,13 +205,13 @@
 
 /obj/item/shovel/spade/bone
 	name = "bone spade"
-	desc = "A bone spade, suitable for digging and moving dirt."
+	desc = "Костяная лопата, подходящая для копания и перемещения земли."
 	icon_state = "spade_bone"
 	toolspeed = 0.75
 
 /obj/item/shovel/serrated
 	name = "serrated bone shovel"
-	desc = "A wicked tool that cleaves through dirt just as easily as it does flesh. The design was styled after ancient lavaland tribal designs."
+	desc = "Коварный инструмент, который рассекает грязь так же легко, как и плоть. Дизайн был стилизован под дизайн древних племен лавовых земель."
 	icon_state = "shovel_bone"
 	item_state = "shovel_bone"
 	lefthand_file = 'icons/mob/inhands/equipment/mining_lefthand.dmi'

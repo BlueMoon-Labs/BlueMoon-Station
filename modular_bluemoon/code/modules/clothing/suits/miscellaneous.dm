@@ -6,7 +6,7 @@
 
 /obj/item/clothing/suit/toggle/uniform_parade
 	name = "Officer's parade uniform"
-	desc = "Glorious and shining uniform for honorable officers."
+	desc = "Славная и блестящая форма для благородных офицеров."
 	icon = 'modular_bluemoon/icons/mob/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniforms.dmi'
 	icon_state = "uniform_parade"
@@ -17,7 +17,7 @@
 
 /obj/item/clothing/suit/garland_suit
 	name = "garlands"
-	desc = "X-mas garlands"
+	desc = "Рождественские гирлянды"
 	icon = 'modular_bluemoon/icons/obj/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mutantrace_variation = STYLE_DIGITIGRADE | STYLE_NO_ANTHRO_ICON
@@ -26,7 +26,7 @@
 
 /obj/item/clothing/suit/bm/suit_corset
 	name = "Corset"
-	desc = "A support garment commonly worn to hold and train the torso into a desired shape, traditionally a smaller waist or larger bottom, for aesthetic or medical purposes, or support the breasts."
+	desc = "Поддерживающая одежда, которую обычно носят для удержания и придания туловищу желаемой формы (традиционно с меньшей талией или большим низом) в эстетических или медицинских целях или для поддержки груди."
 	icon = 'modular_bluemoon/icons/obj/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/suit.dmi'
 	mutantrace_variation = STYLE_DIGITIGRADE | STYLE_NO_ANTHRO_ICON
@@ -35,7 +35,7 @@
 
 /obj/item/clothing/suit/jacket/paratrench
 	name = "trenchcoat"
-	desc = "A trenchcoat with a TailorCo brand on the tag. Looks expensive."
+	desc = "Тренч с логотипом TailorCo на бирке. Выглядит дорого."
 	icon_state = "paratrench"
 	icon = 'modular_bluemoon/icons/obj/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/suit.dmi'
@@ -48,7 +48,7 @@
 
 /obj/item/clothing/suit/toggle/warm_poncho
 	name = "warm rainbow poncho"
-	desc = "Warm coarse knit wool poncho."
+	desc = "Теплое пончо из шерсти грубой вязки."
 	icon = 'modular_bluemoon/icons/obj/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/suit.dmi'
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_lefthand.dmi'
@@ -60,22 +60,22 @@
 
 /obj/item/clothing/suit/toggle/warm_poncho/green
 	name = "warm green poncho"
-	desc = "Warm coarse knit wool poncho."
+	desc = "Теплое пончо из шерсти грубой вязки."
 	icon_state = "green_warm_poncho"
 
 /obj/item/clothing/suit/toggle/warm_poncho/red
 	name = "warm red poncho"
-	desc = "Warm coarse knit wool poncho."
+	desc = "Теплое пончо из шерсти грубой вязки."
 	icon_state = "red_warm_poncho"
 
 /obj/item/clothing/suit/toggle/warm_poncho/blue
 	name = "warm blue poncho"
-	desc = "Warm coarse knit wool poncho."
+	desc = "Теплое пончо из шерсти грубой вязки."
 	icon_state = "blue_warm_poncho"
 
 /obj/item/clothing/suit/toggle/polysuitjacket
 	name = "polychromic suit jacket"
-	desc = "A snappy polychromic dress jacket."
+	desc = "Эффектный полихромный пиджак."
 	icon = 'modular_bluemoon/icons/obj/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/suit.dmi'
 	icon_state = "polysuitjacket"
@@ -87,7 +87,7 @@
 
 /obj/item/clothing/suit/polyrobes
 	name = "polychromic robes"
-	desc = "A magnificant robe."
+	desc = "Великолепный халат."
 	icon = 'modular_bluemoon/icons/obj/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/suit.dmi'
 	icon_state = "polyrobes"
@@ -98,7 +98,7 @@
 
 /obj/item/clothing/suit/toggle/poly_labcoat
 	name = "polychromic labcoat"
-	desc = "A suit that protects against minor chemical spills."
+	desc = "Костюм, защищающий от небольших разливов химических веществ."
 	icon = 'modular_bluemoon/icons/obj/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/suit.dmi'
 	icon_state = "poly_labcoat"
@@ -130,7 +130,7 @@
 
 /obj/item/clothing/suit/hooded/genetor
 	name = "Adeptus Mechanicus fancy robe"
-	desc = "Bless Omnissiah!"
+	desc = "Благослови Омниссию!"
 	icon = 'modular_bluemoon/icons/obj/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/suit.dmi'
 	icon_state = "genetor"
@@ -142,7 +142,7 @@
 
 /obj/item/clothing/suit/hooded/genetor_follower
 	name = "Adeptus Mechanicus follower robe"
-	desc = "Bless Omnissiah!"
+	desc = "Благослови Омниссию!"
 	icon = 'modular_bluemoon/icons/obj/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/suit.dmi'
 	icon_state = "genetor"
@@ -154,7 +154,7 @@
 
 /obj/item/clothing/head/hooded/genetor_hood
 	name = "Adeptus Mechanicus Hood"
-	desc = "Bless Omnissiah in my head."
+	desc = "Благослови Омниссию в моей голове."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
 	icon_state = "techpriestnew"  // или "genetor_hood" — какой спрайт есть
@@ -163,7 +163,7 @@
 
 /obj/item/clothing/head/hooded/genetor_follower_hood
 	name = "Adeptus Mechanicus Follower Hood"
-	desc = "Bless Omnissiah in my head."
+	desc = "Благослови Омниссию в моей голове."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
 	icon_state = "genetor"  // или "genetor_follower_hood"
@@ -172,7 +172,7 @@
 
 /obj/item/clothing/suit/commissar
 	name = "commissar coat"
-	desc = "A great way to cosplay the hero of the Imperium!"
+	desc = "Отличный способ косплеить героя Империума!"
 	icon = 'modular_bluemoon/icons/obj/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/suit.dmi'
 	icon_state = "commissar"

@@ -1,6 +1,6 @@
 /obj/item/wirecutters
 	name = "wirecutters"
-	desc = "This cuts wires."
+	desc = "Это перерезает провода."
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "cutters_map"
 	item_state = "cutters"
@@ -82,7 +82,7 @@
 
 /obj/item/wirecutters/brass
 	name = "brass wirecutters"
-	desc = "A pair of eloquent wirecutters made of brass. The handle feels freezing cold to the touch."
+	desc = "Пара эффектных кусачек из латуни. Ручка на ощупь холодная."
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	icon_state = "cutters_clock"
 	random_color = FALSE
@@ -93,7 +93,7 @@
 
 /obj/item/wirecutters/ashwalker
 	name = "bone wirecutters"
-	desc = "Rudimentary wirecutters made out of sharpened bones and sinew."
+	desc = "Простейшие кусачки, сделанные из заточенных костей и сухожилий."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "cutters_bone"
 	toolspeed = 0.75
@@ -101,14 +101,14 @@
 
 /obj/item/wirecutters/bronze
 	name = "bronze plated wirecutters"
-	desc = "A pair of wirecutters plated with bronze."
+	desc = "Пара кусачек, покрытых бронзой."
 	icon_state = "cutters_brass"
 	random_color = FALSE
 	toolspeed = 0.95 //Wire cutters have 0 time bars though
 
 /obj/item/wirecutters/abductor
 	name = "alien wirecutters"
-	desc = "Extremely sharp wirecutters, made out of a silvery-green metal."
+	desc = "Чрезвычайно острые кусачки из серебристо-зеленого металла."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "cutters"
 	toolspeed = 0.1
@@ -116,7 +116,7 @@
 
 /obj/item/wirecutters/cyborg
 	name = "wirecutters"
-	desc = "This cuts wires."
+	desc = "Это перерезает провода."
 	icon = 'icons/obj/items_cyborg.dmi'
 	icon_state = "wirecutters_cyborg"
 	toolspeed = 0.5
@@ -124,7 +124,7 @@
 
 /obj/item/wirecutters/power
 	name = "jaws of life"
-	desc = "A set of jaws of life, compressed through the magic of science. It's fitted with a cutting head."
+	desc = "Челюсти жизни, сжатые магией науки. Он оснащен режущей головкой."
 	icon_state = "jaws_cutter"
 	item_state = "jawsoflife"
 	lefthand_file = 'modular_sand/icons/mob/inhands/equipment/tools_lefthand.dmi'
@@ -139,7 +139,7 @@
 
 /obj/item/wirecutters/power/syndicate
 	name = "Syndicate jaws of life"
-	desc = "A pocket sized re-engineered copy of Nanotrasen's standard jaws of life. Can be used to force open airlocks in its crowbar configuration."
+	desc = "Карманная переработанная копия стандартных челюстей жизни НаноТрейзена. Может использоваться для принудительного открытия шлюзов в своей конфигурации «лома»."
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "jaws_syndie_cutter"
 	item_state = "jawsoflife"
@@ -192,7 +192,7 @@
 
 /obj/item/wirecutters/advanced
 	name = "advanced wirecutters"
-	desc = "A set of reproduction alien wirecutters, they have a silver handle with an exceedingly sharp blade."
+	desc = "Набор репродукций кусачек инопланетян, у них серебряная ручка с чрезвычайно острым лезвием."
 	icon = 'icons/obj/advancedtools.dmi'
 	icon_state = "adv_cutters"
 	toolspeed = 0.2
@@ -209,5 +209,5 @@
 
 /obj/item/wirecutters/advanced/reskin_obj(mob/user)
 	if(current_skin == "Carbonized")
-		desc = "A set of reproduction alien wirecutters, they have a carbon handle with an exceedingly sharp blade."
+		desc = "Набор репродукций кусачек инопланетян, у них карбоновая рукоятка с чрезвычайно острым лезвием."
 // BLUEMOON ADD END

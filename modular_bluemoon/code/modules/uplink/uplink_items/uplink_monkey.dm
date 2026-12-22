@@ -1,7 +1,7 @@
 /datum/uplink_item/support/monkey_agent
 	name = "Monkey Agent Beacon"
-	desc = "Call in a mind-magnified InteQ monkey operative stolen from the Animal Rights Consortium's banana camps. \
-			Arrives with syndicate flair, an explosive implant, and absolute loyalty to you."
+	desc = "Позовите увеличенного разумом оперативника-обезьяну InteQ, украденного из банановых лагерей Консорциума по правам животных. \
+			Прибывает с синдикатным чутьем, взрывным имплантатом и абсолютной преданностью вам."
 	item = /obj/item/antag_spawner/monkey_agent
 	cost = 6
 	refundable = TRUE

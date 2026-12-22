@@ -1,6 +1,6 @@
 /obj/item/seeds/nofruit
 	name = "pack of nofruit seeds"
-	desc = "These seeds grow into nofruit plants."
+	desc = "Из этих семян вырастают бесплодные растения."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/seeds.dmi'
 	icon_state = "nofruit"
 	species = "nofruit"
@@ -18,7 +18,7 @@
 /obj/item/reagent_containers/food/snacks/grown/nofruit
 	seed = /obj/item/seeds/nofruit
 	name = "nofruit"
-	desc = "It's a little piece of nofruit."
+	desc = "Это маленький кусочек безфрукта."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/harvests.dmi'
 	icon_state = "nofruit"
 	filling_color = "#FF4500"

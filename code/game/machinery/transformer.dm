@@ -1,8 +1,8 @@
 /obj/machinery/transformer
 	name = "\improper Automatic Robotic Factory 5000"
-	desc = "A large metallic machine with an entrance and an exit. A sign on \
-		the side reads, 'human go in, robot come out'. The human must be \
-		lying down and alive. Has to cooldown between each use."
+	desc = "Большая металлическая машина со входом и выходом. Надпись на \
+		сбоку гласит: «Человек входит, робот выходит». Человек, должно быть, \
+		лежит и жив. Требуется время восстановления между каждым использованием."
 	icon = 'icons/obj/recycling.dmi'
 	icon_state = "separator-AO1"
 	layer = ABOVE_ALL_MOB_LAYER // Overhead

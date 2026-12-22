@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/heavymaniac
 	name = "Heavily Armoured Trooper"
-	desc = "Aim for the... i don't hecking know, shoot this beast down asap!"
+	desc = "Цельтесь в... черт возьми, пристрелите этого зверя как можно скорее!"
 	icon = 'modular_splurt/icons/mobs/vharmob.dmi'
 	icon_state = "flaksoldner"
 	icon_living = "flaksoldner"

@@ -3,7 +3,7 @@
 
 /obj/item/gun/ballistic/automatic/x9	//will be adminspawn only so ERT or something can use them
 	name = "\improper X9 Assault Rifle"
-	desc = "A rather old design of a cheap, reliable assault rifle made for combat against unknown enemies. Uses 5.56mm ammo."
+	desc = "Довольно старая конструкция дешевого и надежного автомата, предназначенного для борьбы с неизвестными врагами. Использует патроны калибра 5,56 мм."
 	icon = 'modular_citadel/icons/obj/guns/cit_guns.dmi'
 	icon_state = "x9"
 	item_state = "arg"
@@ -29,7 +29,7 @@
 
 /obj/item/gun/ballistic/automatic/x9/toy
 	name = "\improper Foam Force X9"
-	desc = "An old but reliable assault rifle made for combat against unknown enemies. Appears to be hastily converted. Ages 8 and up."
+	desc = "Старый, но надежный автомат, созданный для борьбы с неизвестными врагами. Похоже, что его поспешно переоборудовали. Возраст от 8 лет и старше."
 	icon = 'modular_citadel/icons/obj/guns/cit_guns.dmi'
 	icon_state = "toy9"
 	can_suppress = 0
@@ -44,7 +44,7 @@
 
 /obj/item/ammo_casing/c46x30mm/rubber
 	name = "4.6x30mm rubberbullet casing"
-	desc = "A 4.6x30mm rubberbullet casing."
+	desc = "Резиновая гильза от пули размером 4,6х30 мм."
 	caliber = "4.6x30mm"
 	projectile_type = /obj/item/projectile/bullet/c46x30mm/rubber
 	harmful = FALSE
@@ -74,7 +74,7 @@
 
 /obj/item/gun/ballistic/automatic/x9/toy
 	name = "\improper Foam Force X9"
-	desc = "An old but reliable assault rifle made for combat against unknown enemies. Appears to be hastily converted. Ages 8 and up."
+	desc = "Старый, но надежный автомат, созданный для борьбы с неизвестными врагами. Похоже, что его поспешно переоборудовали. Возраст от 8 лет и старше."
 	icon = 'modular_citadel/icons/obj/guns/cit_guns.dmi'
 	icon_state = "toy9"
 	can_suppress = 0
@@ -109,7 +109,7 @@
 
 /obj/item/ammo_casing/caseless/flechetteap
 	name = "flechette (armor piercing)"
-	desc = "A flechette made with a tungsten alloy."
+	desc = "Игла, изготовленная из вольфрамового сплава."
 	projectile_type = /obj/item/projectile/bullet/cflechetteap
 	caliber = "flechette"
 	throwforce = 1
@@ -117,7 +117,7 @@
 
 /obj/item/ammo_casing/caseless/flechettes
 	name = "flechette (serrated)"
-	desc = "A serrated flechette made of a special alloy intended to deform drastically upon penetration of human flesh."
+	desc = "Зазубренное стрело, изготовленное из специального сплава, способное резко деформироваться при проникновении в человеческую плоть."
 	projectile_type = /obj/item/projectile/bullet/cflechettes
 	caliber = "flechette"
 	throwforce = 2
@@ -143,7 +143,7 @@
 
 /obj/item/gun/ballistic/automatic/flechette
 	name = "\improper CX Flechette Launcher"
-	desc = "A flechette launching machine pistol with an unconventional bullpup frame."
+	desc = "Пистолет-пулемет с иглой и нетрадиционной рамкой булл-пап."
 	icon = 'modular_citadel/icons/obj/guns/cit_guns.dmi'
 	icon_state = "flechettegun"
 	item_state = "gun"
@@ -183,7 +183,7 @@
 
 /obj/item/ammo_casing/caseless/flechetteshredder
 	name = "flechette (shredder)"
-	desc = "A serrated flechette made of a special alloy that forms a monofilament edge."
+	desc = "Зубчатое лезвие из специального сплава, образующее монофильную кромку."
 	projectile_type = /obj/item/projectile/bullet/cflechetteshredder
 
 /obj/item/ammo_box/magazine/flechette/shredder
@@ -193,7 +193,7 @@
 
 /obj/item/gun/ballistic/automatic/flechette/shredder
 	name = "\improper CX Shredder"
-	desc = "A flechette launching machine pistol made of ultra-light CFRP optimized for firing serrated monofilament flechettes."
+	desc = "Пистолет-пулемет с иглами, изготовленный из сверхлегкого углепластика, оптимизированный для стрельбы зазубренными мононитями."
 	w_class = WEIGHT_CLASS_SMALL
 	spread = 15
 	recoil = 0.1
@@ -212,7 +212,7 @@
 
 /obj/item/gun/ballistic/automatic/AM4B
 	name = "AM4-B"
-	desc = "A Relic from a bygone age. Nobody quite knows why it's here. Has a polychromic coating."
+	desc = "Реликвия ушедшей эпохи. Никто толком не знает, почему оно здесь. Имеет полихромное покрытие."
 	icon = 'modular_citadel/icons/obj/guns/cit_guns.dmi'
 	icon_state = "AM4"
 	item_state = "arg"
@@ -269,7 +269,7 @@
 
 /obj/item/gun/ballistic/automatic/AM4C
 	name = "AM4-C"
-	desc = "A Relic from a bygone age. This one seems newer, yet less effective."
+	desc = "Реликвия ушедшей эпохи. Этот кажется более новым, но менее эффективным."
 	icon = 'modular_citadel/icons/obj/guns/cit_guns.dmi'
 	icon_state = "AM4C"
 	item_state = "arg"

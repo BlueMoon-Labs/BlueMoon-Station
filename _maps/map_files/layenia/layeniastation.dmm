@@ -1003,7 +1003,7 @@
 	dir = 8
 	},
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching the test chamber.";
+	desc = "Используется для наблюдения за испытательной камерой.";
 	dir = 4;
 	layer = 4;
 	name = "Test Chamber Telescreen";
@@ -2238,7 +2238,7 @@
 /area/service/hydroponics/garden)
 "atW" = (
 /obj/structure/chair/sofa/left/brown{
-	desc = "More inviting than the average couch.";
+	desc = "Более привлекательный, чем обычный диван.";
 	dir = 8;
 	name = "comfy couch"
 	},
@@ -4502,7 +4502,7 @@
 	},
 /obj/item/pen,
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления в холле медотсека.";
 	id = "MedbayFoyer2";
 	name = "Medbay Doors Control";
 	normaldoorcontrol = 1;
@@ -13157,7 +13157,7 @@
 	pixel_y = 23
 	},
 /obj/item/toy/plush/plushvar{
-	desc = "I fixed the wiring for you.";
+	desc = "Я починил тебе проводку.";
 	name = "Engivar"
 	},
 /obj/structure/extinguisher_cabinet{
@@ -15132,7 +15132,7 @@
 "coU" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления в холле медотсека.";
 	id = "cargoshut3";
 	name = "Mailroom Shutter Controls";
 	pixel_y = 26
@@ -16813,7 +16813,7 @@
 "cBR" = (
 /obj/structure/table/reinforced,
 /obj/item/reagent_containers/food/drinks/britcup{
-	desc = "Kingston's personal cup."
+	desc = "Персональный кубок Кингстона."
 	},
 /obj/machinery/door/window/northleft{
 	name = "Reception Desk";
@@ -22012,7 +22012,7 @@
 /area/commons/fitness)
 "dnp" = (
 /obj/machinery/computer{
-	desc = "A console used to monitor fuel reserves for the shuttles that dock here. It seems iced-over and non-functional.";
+	desc = "Пульт, используемый для мониторинга запасов топлива для шаттлов, пришвартовавшихся здесь. Кажется, он обледенел и нефункционален.";
 	name = "Fuel Monitoring Console 2"
 	},
 /obj/effect/turf_decal/stripes/yellow/line{
@@ -23020,7 +23020,7 @@
 /area/medical/medbay/central)
 "dve" = (
 /obj/machinery/computer{
-	desc = "A console used to monitor fuel reserves for the shuttles that dock here. It seems iced-over and non-functional.";
+	desc = "Пульт, используемый для мониторинга запасов топлива для шаттлов, пришвартовавшихся здесь. Кажется, он обледенел и нефункционален.";
 	name = "Fuel Monitoring Console 3"
 	},
 /obj/effect/turf_decal/stripes/yellow/line{
@@ -23727,23 +23727,23 @@
 "dzR" = (
 /obj/structure/closet/crate/internals,
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/flashlight,
@@ -27842,7 +27842,7 @@
 /area/service/hydroponics/garden)
 "eeW" = (
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления в холле медотсека.";
 	id = "outerbrig";
 	name = "Brig Exterior Doors Control";
 	normaldoorcontrol = 1;
@@ -27851,7 +27851,7 @@
 	req_access_txt = "63"
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления в холле медотсека.";
 	id = "innerbrig";
 	name = "Brig Interior Doors Control";
 	normaldoorcontrol = 1;
@@ -28751,7 +28751,7 @@
 	pixel_y = 2
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления в холле медотсека.";
 	id = "storageA";
 	name = "Storage Office A Shutter Controls";
 	pixel_y = 26
@@ -30100,11 +30100,11 @@
 /area/medical/virology)
 "euY" = (
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'BOMB RANGE";
+	desc = "Предупреждающий знак с надписью «ПОЛИГОН БОМБ».";
 	name = "BOMB RANGE"
 	},
 /turf/closed/indestructible{
-	desc = "A wall impregnated with Fixium, able to withstand massive explosions with ease";
+	desc = "Стена, пропитанная Фиксиумом, способная легко выдержать мощные взрывы.";
 	icon_state = "riveted";
 	name = "hyper-reinforced wall"
 	},
@@ -30653,7 +30653,7 @@
 /area/security/brig)
 "eyM" = (
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления в холле медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Exit Button";
 	normaldoorcontrol = 1;
@@ -32695,7 +32695,7 @@
 	volume_rate = 200
 	},
 /mob/living/carbon/monkey{
-	desc = "When the candle is lit, you know the burn is good.";
+	desc = "Когда свеча зажжена, вы знаете, что ожог хороший.";
 	name = "Candle"
 	},
 /turf/open/floor/engine/vacuum,
@@ -33942,7 +33942,7 @@
 /area/service/library)
 "eZj" = (
 /obj/machinery/computer{
-	desc = "A console used to monitor fuel reserves for the shuttles that dock here. It seems iced-over and non-functional.";
+	desc = "Пульт, используемый для мониторинга запасов топлива для шаттлов, пришвартовавшихся здесь. Кажется, он обледенел и нефункционален.";
 	name = "Fuel Monitoring Console 1"
 	},
 /obj/effect/turf_decal/stripes/yellow/line{
@@ -48552,7 +48552,7 @@
 	dir = 1
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления в холле медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Doors Control";
 	normaldoorcontrol = 1;
@@ -49796,7 +49796,7 @@
 /area/maintenance/aft)
 "hst" = (
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления в холле медотсека.";
 	id = "storageB";
 	name = "Storage Office B Shutter Controls";
 	pixel_x = 24
@@ -70368,7 +70368,7 @@
 	pixel_y = 24
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the genetics doors.";
+	desc = "Пульт дистанционного управления генетическими дверями.";
 	id = "GeneticsDoor";
 	name = "Genetics Exit Button";
 	normaldoorcontrol = 1;
@@ -70613,20 +70613,20 @@
 "koH" = (
 /obj/structure/rack,
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	name = "security PDW";
 	pixel_x = -3;
 	pixel_y = 3;
 	spawnwithmagazine = 0
 	},
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	layer = 3.1;
 	name = "security PDW";
 	spawnwithmagazine = 0
 	},
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	layer = 3.2;
 	name = "security PDW";
 	pixel_x = 3;
@@ -80349,7 +80349,7 @@
 	},
 /obj/structure/cable,
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'SERVER ROOM'.";
+	desc = "Предупреждающий знак с надписью «СЕРВЕРНАЯ КОМНАТА».";
 	name = "SERVER ROOM"
 	},
 /obj/structure/cable{
@@ -82791,7 +82791,7 @@
 	},
 /mob/living/simple_animal/pet/cat{
 	color = "#ff5733";
-	desc = "A deranged, feral cat.";
+	desc = "Невменяемый, дикий кот.";
 	name = "Verse"
 	},
 /turf/open/floor/plasteel{
@@ -85404,7 +85404,7 @@
 	dir = 8
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления в холле медотсека.";
 	id = "serviceshut";
 	layer = 4;
 	name = "Service Shutter Controls";
@@ -86209,7 +86209,7 @@
 	},
 /obj/structure/closet/emcloset,
 /obj/machinery/button/door{
-	desc = "A remote control switch for the exit.";
+	desc = "Пульт дистанционного управления для выхода.";
 	id = "laborexit";
 	name = "exit button";
 	normaldoorcontrol = 1;
@@ -86957,7 +86957,7 @@
 	name = "drain"
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления в холле медотсека.";
 	id = "cargoshut3";
 	name = "Mailroom Shutter Controls";
 	pixel_y = -22
@@ -96107,7 +96107,7 @@
 /area/medical/medbay/central)
 "nVk" = (
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'SERVER ROOM'.";
+	desc = "Предупреждающий знак с надписью «СЕРВЕРНАЯ КОМНАТА».";
 	name = "SERVER ROOM"
 	},
 /turf/closed/wall,
@@ -97317,7 +97317,7 @@
 /area/maintenance/department/medical/morgue)
 "oeU" = (
 /turf/closed/indestructible{
-	desc = "A wall impregnated with Fixium, able to withstand massive explosions with ease";
+	desc = "Стена, пропитанная Фиксиумом, способная легко выдержать мощные взрывы.";
 	icon_state = "riveted";
 	name = "hyper-reinforced wall"
 	},
@@ -117651,7 +117651,7 @@
 /area/commons/fitness)
 "riy" = (
 /obj/structure/chair/sofa/left/brown{
-	desc = "More inviting than the average couch.";
+	desc = "Более привлекательный, чем обычный диван.";
 	dir = 8;
 	name = "comfy couch"
 	},
@@ -117992,11 +117992,11 @@
 	},
 /obj/machinery/power/apc/auto_name/west,
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /mob/living/simple_animal/hostile/retaliate/bat/secbat{
-	desc = "An adorable fruit bat with a cute little hat, may or may not have a reputation for biting out eyeballs, or at least that's what the HoS'd tell you.";
+	desc = "Очаровательная фруктовая летучая мышь в милой маленькой шляпке может иметь, а может и не иметь репутацию человека, выкусывающего глазные яблоки, или, по крайней мере, так вам скажет HoS.";
 	name = "Colonel Chomps"
 	},
 /turf/open/floor/plasteel/dark,
@@ -123854,7 +123854,7 @@
 /area/service/theater)
 "scX" = (
 /obj/structure/chair/sofa/left/brown{
-	desc = "More inviting than the average couch.";
+	desc = "Более привлекательный, чем обычный диван.";
 	dir = 8;
 	name = "comfy couch"
 	},
@@ -124884,7 +124884,7 @@
 	dir = 4
 	},
 /obj/structure/chair/sofa/left/brown{
-	desc = "More inviting than the average couch.";
+	desc = "Более привлекательный, чем обычный диван.";
 	dir = 8;
 	name = "comfy couch"
 	},
@@ -127809,7 +127809,7 @@
 	},
 /obj/structure/cable,
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'SERVER ROOM'.";
+	desc = "Предупреждающий знак с надписью «СЕРВЕРНАЯ КОМНАТА».";
 	name = "SERVER ROOM"
 	},
 /obj/machinery/door/firedoor{
@@ -132114,7 +132114,7 @@
 /area/commons/fitness)
 "tjE" = (
 /obj/machinery/button/door{
-	desc = "A remote control-switch for the engineering security doors.";
+	desc = "Дистанционное управление-выключатель инженерных защитных дверей.";
 	id = "Engineering";
 	name = "Engineering Lockdown";
 	pixel_x = -11;
@@ -132122,7 +132122,7 @@
 	req_access_txt = "10"
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch for secure storage.";
+	desc = "Пульт дистанционного управления для безопасного хранения.";
 	id = "Secure Storage";
 	name = "Engineering Secure Storage";
 	pixel_y = 26;
@@ -133312,7 +133312,7 @@
 /area/security/prison)
 "trB" = (
 /obj/machinery/computer{
-	desc = "A console used to monitor fuel reserves for the shuttles that dock here. It seems iced-over and non-functional.";
+	desc = "Пульт, используемый для мониторинга запасов топлива для шаттлов, пришвартовавшихся здесь. Кажется, он обледенел и нефункционален.";
 	name = "Fuel Monitoring Console 4"
 	},
 /obj/effect/turf_decal/stripes/yellow/line{
@@ -138892,7 +138892,7 @@
 /area/hallway/primary/fore)
 "ugA" = (
 /obj/structure/chair/sofa/left/brown{
-	desc = "More inviting than the average couch.";
+	desc = "Более привлекательный, чем обычный диван.";
 	dir = 8;
 	name = "comfy couch"
 	},
@@ -150168,7 +150168,7 @@
 /area/maintenance/port/aft)
 "vTn" = (
 /obj/structure/chair/sofa/left/brown{
-	desc = "More inviting than the average couch.";
+	desc = "Более привлекательный, чем обычный диван.";
 	dir = 8;
 	name = "comfy couch"
 	},

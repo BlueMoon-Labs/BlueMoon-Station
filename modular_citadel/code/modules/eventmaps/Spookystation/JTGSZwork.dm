@@ -63,7 +63,7 @@
 	name = "matrix"
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/iconfile32.dmi'
 	icon_state = "matrix"
-	desc = "<font color='#157206'>You suddenly realize the truth - there is no spoon.<br>Digital simulation ends here ONCE AGAIN.</font>"
+	desc = "<font color='#157206'>Вы внезапно осознаете правду: ложки не существует.<br>Цифровое моделирование СНОВА заканчивается.</font>"
 
 /*
 	OUTSIDE TURFS WITH NO GEN JUS MIDNIGHT LIGHT BABY
@@ -79,7 +79,7 @@
 //Parent of all our outside turfs. Both the inside and outside should be on a parent like this.
 /turf/open/floor/spooktime //But for now, we just handle what is outside, for light control etc.
 	name = "You fucked up pal"
-	desc = "Don't use this turf its a parent and just a holder."
+	desc = "Не используйте этот газон, он является родителем и просто держателем."
 	planetary_atmos = 1 //REVERT TO INITIAL AIR GASMIX OVER TIME WITH LINDA. AKA SUPERSCRUBBER
 	light_range = 3 //MIDNIGHT BLUE
 	light_power = 0.15 //NOT PITCH BLACK, JUST REALLY DARK
@@ -103,7 +103,7 @@
 //WARNING VERY IMPORTANT AND HACKJOBBISH - Basically this handles construction on everything.
 /turf/open/floor/plating/spookbase/dirtattachmentpoint //Lighted variant
 	name = "the ground"
-	desc = "Looks like its been dugged out and prepped for construction"
+	desc = "Похоже, его выкопали и подготовили к строительству."
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/iconfile32.dmi'
 	icon_state = "dugdirt"
 	base_icon_state = "dugdirt"
@@ -121,7 +121,7 @@
 
 /turf/open/floor/plating/spookbase/dirtattachmentpoint/mountain
 	name = "the ground"
-	desc = "It has been dug out and prepared for construction."
+	desc = "Его выкопали и подготовили к строительству."
 	light_range = 0
 	light_power = 0
 
@@ -129,7 +129,7 @@
 
 /turf/open/floor/plating/spookbase/sandattachmentpoint
 	name = "the sand"
-	desc = "Looks like its been dugged out and prepped for construction"
+	desc = "Похоже, его выкопали и подготовили к строительству."
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/iconfile32.dmi'
 	icon_state = "dugsand"
 	base_icon_state = "dugsand"
@@ -151,7 +151,7 @@
 /obj/item/stack/tile/nonspooktimegrass
 	name = "clumps of grass"
 	singular_name = "clump of grass"
-	desc = "This is a clump of grass."
+	desc = "Это комок травы."
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/iconfile32.dmi'
 	icon_state = "grass_clump"
 	turf_type = /turf/open/floor/spooktime/nonspooktimegrass
@@ -162,7 +162,7 @@
 //Grass with no flora generation on it.
 /turf/open/floor/spooktime/nonspooktimegrass
 	name = "grass patch"
-	desc = "You can't tell if this is real grass... Ah, who are you kidding, it totally is real grass."
+	desc = "Непонятно, настоящая ли это трава... Ах, да кого вы шутите, это совершенно настоящая трава."
 	icon_state = "grass_1" //Grass of the varied variety.
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/iconfile32.dmi'
 	baseturfs = /turf/open/floor/plating/spookbase/dirtattachmentpoint
@@ -189,7 +189,7 @@
 //Dirt patches with no lighting.
 /turf/open/floor/spooktime/dirtpatch
 	name = "clearly dirt"
-	desc = "Its dirt alright"
+	desc = "Это грязь, это нормально"
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/iconfile32.dmi'
 	icon_state = "smoothdarkdirt"
 	light_range = 0 //We set the lights to nothing on the CLEARLY DIRT
@@ -214,7 +214,7 @@
 	gender = PLURAL
 	name = "snow"
 	icon = 'icons/turf/snow.dmi'
-	desc = "Looks cold."
+	desc = "Выглядит холодно."
 	icon_state = "snow"
 	slowdown = 2
 	light_range = 0
@@ -236,7 +236,7 @@
 									*/
 /turf/open/floor/spooktime/spooktimegrass
 	name = "the ground"
-	desc = "It clearly looks like grass and dirt, clearly."
+	desc = "Это явно похоже на траву и грязь, ясно."
 	icon_state = "grass_1"
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/iconfile32.dmi' //32x32 iconfile, sry we had different sizes.
 	broken_states = list("sand")
@@ -466,7 +466,7 @@ GLOBAL_LIST_EMPTY(rain_sounds)
 										*/
 /datum/weather/long_rain
 	name = "Long rain at midnight"
-	desc = "The planet sometimes rains, nothing special about it really."
+	desc = "На планете иногда идет дождь, в этом нет ничего особенного."
 
 	telegraph_duration = 130
 	telegraph_message = "<span class='notice'>Water droplets begin falling from the sky.</span>"
@@ -570,7 +570,7 @@ GLOBAL_LIST_EMPTY(rain_sounds)
 
 /obj/machinery/grandfatherclock
 	name = "grandfather clock"
-	desc = "Keeps track of the time with its dials."
+	desc = "Отслеживает время с помощью циферблатов."
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/clock32x49.dmi'
 	icon_state = "grandfathermk4right"
 	density = 1
@@ -677,7 +677,7 @@ GLOBAL_LIST_EMPTY(rain_sounds)
 //Technically we could also randomize the pixel_x, pixel_y placement of these guys for more dynamic thickets.
 /obj/structure/flora/grass/spookytime
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/iconfile32.dmi' //32x32 iconfile
-	desc = "Some dry, virtually dead grass, cause its fall and not a wasteland this time."
+	desc = "Причиной его падения стала сухая, практически мертвая трава, а на этот раз не пустырь."
 	icon_state = "tall_grass_1"
 
 /obj/structure/flora/grass/spookytime/New()
@@ -701,7 +701,7 @@ GLOBAL_LIST_EMPTY(rain_sounds)
 
 /obj/structure/flora/tree/spookytime
 	name = "dead tree"
-	desc = "It's a tree. Useful for combustion and/or construction."
+	desc = "Это дерево. Полезно для сжигания и/или строительства."
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/iconfile64.dmi' //64x64 iconfile
 	icon_state = "deadtree_1"
 	log_amount = 3
@@ -715,7 +715,7 @@ GLOBAL_LIST_EMPTY(rain_sounds)
 
 /obj/structure/flora/tree/spookytimexl
 	name = "tall dead tree"
-	desc = "It's a tree. Useful for combustion and/or construction. This one's quite tall."
+	desc = "Это дерево. Полезно для сжигания и/или строительства. Этот довольно высокий."
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/talltree128.dmi'
 	icon_state = "tree_1"
 	log_amount = 12
@@ -729,7 +729,7 @@ GLOBAL_LIST_EMPTY(rain_sounds)
 
 /obj/structure/flora/tree/spookybranch
 	name = "fallen branch"
-	desc = "A branch from a tree."
+	desc = "Ветка от дерева."
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/iconfile32.dmi'
 	icon_state = "branch_1"
 	log_amount = 1
@@ -743,7 +743,7 @@ GLOBAL_LIST_EMPTY(rain_sounds)
 
 /obj/structure/flora/tree/spookylog
 	name = "fallen tree"
-	desc = "A tree, that turned horizontal after it died."
+	desc = "Дерево, которое после смерти стало горизонтальным."
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/iconfile32.dmi'
 	icon_state = "timber"
 	log_amount = 5
@@ -753,7 +753,7 @@ GLOBAL_LIST_EMPTY(rain_sounds)
 
 /obj/structure/flora/spookyrock
 	name = "rock"
-	desc = "Its a rock man. Hard as shit, and for you quite impassible."
+	desc = "Это рок-мужчина. Чертовски тяжело и для тебя совершенно невыносимо."
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/iconfile32.dmi'
 	icon_state = "rock_1"
 	density = 1
@@ -846,7 +846,7 @@ GLOBAL_LIST_EMPTY(rain_sounds)
 /turf/open/floor/spooktime/riverwatermotion
 	gender = PLURAL
 	name = "water"
-	desc = "Shallow water."
+	desc = "Мелководье."
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/iconfile32.dmi'
 	icon_state = "riverwater_motion"
 	slowdown = 1
@@ -863,7 +863,7 @@ GLOBAL_LIST_EMPTY(rain_sounds)
 
 /turf/open/indestructible/spooknecropolis
 	name = "necropolis floor"
-	desc = "It's regarding you suspiciously."
+	desc = "Это относится к вам подозрительно."
 	icon = 'icons/turf/floors.dmi'
 	icon_state = "necro1"
 	baseturfs = /turf/open/indestructible/necropolis
@@ -877,7 +877,7 @@ GLOBAL_LIST_EMPTY(rain_sounds)
 
 /obj/item/umbrella
     name = "umbrella"
-    desc = "To keep the rain off you. Use with caution on windy days."
+    desc = "Чтобы дождь не сбил тебя с толку. Используйте с осторожностью в ветреные дни."
     icon = 'icons/obj/items_and_weapons.dmi'
     lefthand_file = 'icons/mob/inhands/items_lefthand.dmi'
     righthand_file = 'icons/mob/inhands/items_righthand.dmi'
@@ -905,7 +905,7 @@ GLOBAL_LIST_EMPTY(rain_sounds)
 //Keep the mechs out of the mech arena
 /obj/structure/trap/ctf/nomech
 	name = "anti-mech barrier"
-	desc = "attempts to bring mechs into the regular ball space may result in spontaneous crabification"
+	desc = "попытки перенести мехов в обычное пространство шара могут привести к спонтанному крабификации"
 
 /obj/structure/trap/ctf/nomech/Crossed(atom/movable/AM)
 	if(is_type_in_typecache(AM, ignore_typecache))
@@ -926,7 +926,7 @@ GLOBAL_LIST_INIT(hay_recipes, list ( \
 //Thanks Gomble
 /obj/item/stack/sheet/hay
 	name = "hay"
-	desc = "A bundle of hay. Food for livestock, and useful for weaving. Hail the Wickerman."
+	desc = "Ствол сена. Еда для скота и полезна для ткачества. Приветствую Плетеного человека."
 	singular_name = "hay stalk"
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/iconfile32.dmi'
 	icon_state = "hay"
@@ -969,7 +969,7 @@ GLOBAL_LIST_INIT(hay_recipes, list ( \
 //Shitty bed
 /obj/structure/bed/badhaybed
 	name = "low-quality hay bed"
-	desc = "It looks like someone hastily put this together, even if the builder didn't."
+	desc = "Похоже, кто-то поспешно собрал это, даже если строитель этого не делал."
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/iconfile32.dmi'
 	icon_state = "shitty_hay_bed"
 	anchored = 1
@@ -984,7 +984,7 @@ GLOBAL_LIST_INIT(hay_recipes, list ( \
 //Awful Wicker Basket
 /obj/structure/closet/crate/awfulwickerbasket
 	name = "low-quality wicker basket"
-	desc = "A handmade wicker basket, you don't know why it looks like this. But you probably don't like it."
+	desc = "Плетеная корзина ручной работы, вы не знаете, почему она так выглядит. Но вам это, вероятно, не нравится."
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/iconfile32.dmi'
 	icon_state = "shitty_basket" //yes, there is no space on crates so the other state is shitty_basketopen
 	resistance_flags = FLAMMABLE

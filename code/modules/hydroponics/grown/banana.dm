@@ -1,7 +1,7 @@
 // Banana
 /obj/item/seeds/banana
 	name = "pack of banana seeds"
-	desc = "They're seeds that grow into banana trees. When grown, keep away from clown."
+	desc = "Это семена, из которых вырастают банановые деревья. Когда вырастет, держитесь подальше от клоуна."
 	icon_state = "seed-banana"
 	species = "banana"
 	plantname = "Banana Tree"
@@ -18,7 +18,7 @@
 /obj/item/reagent_containers/food/snacks/grown/banana
 	seed = /obj/item/seeds/banana
 	name = "banana"
-	desc = "It's an excellent prop for a clown."
+	desc = "Это отличный реквизит для клоуна."
 	icon_state = "banana"
 	item_state = "banana"
 	trash = /obj/item/grown/bananapeel
@@ -51,7 +51,7 @@
 /obj/item/grown/bananapeel
 	seed = /obj/item/seeds/banana
 	name = "banana peel"
-	desc = "A peel from a banana."
+	desc = "Кожура от банана."
 	lefthand_file = 'icons/mob/inhands/misc/food_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/misc/food_righthand.dmi'
 	icon_state = "banana_peel"
@@ -69,7 +69,7 @@
 // Mimana - invisible sprites are totally a feature!
 /obj/item/seeds/banana/mime
 	name = "pack of mimana seeds"
-	desc = "They're seeds that grow into mimana trees. When grown, keep away from mime."
+	desc = "Это семена, из которых вырастают деревья мимана. Когда вырастет, держитесь подальше от мимов."
 	icon_state = "seed-mimana"
 	species = "mimana"
 	plantname = "Mimana Tree"
@@ -82,7 +82,7 @@
 /obj/item/reagent_containers/food/snacks/grown/banana/mime
 	seed = /obj/item/seeds/banana/mime
 	name = "mimana"
-	desc = "It's an excellent prop for a mime."
+	desc = "Это отличный реквизит для мима."
 	icon_state = "mimana"
 	trash = /obj/item/grown/bananapeel/mimanapeel
 	filling_color = "#FFFFEE"
@@ -91,14 +91,14 @@
 /obj/item/grown/bananapeel/mimanapeel
 	seed = /obj/item/seeds/banana/mime
 	name = "mimana peel"
-	desc = "A mimana peel."
+	desc = "Мимановый пилинг."
 	icon_state = "mimana_peel"
 	item_state = "mimana_peel"
 
 // Bluespace Banana
 /obj/item/seeds/banana/bluespace
 	name = "pack of bluespace banana seeds"
-	desc = "They're seeds that grow into bluespace banana trees. When grown, keep away from bluespace clown."
+	desc = "Это семена, из которых вырастают блюспейс банановые деревья. Когда вырастет, держитесь подальше от блюспейс-клоуна."
 	icon_state = "seed-banana-blue"
 	species = "bluespacebanana"
 	icon_grow = "banana-grow"
@@ -123,13 +123,13 @@
 /obj/item/grown/bananapeel/bluespace
 	seed = /obj/item/seeds/banana/bluespace
 	name = "bluespace banana peel"
-	desc = "A peel from a bluespace banana."
+	desc = "Кожура от блюспейс банана."
 	icon_state = "banana_peel_blue"
 
 //Banana Spider.
 /obj/item/seeds/banana/exotic_banana
 	name = "pack of exotic banana seeds"
-	desc = "They're seeds that grow into banana trees. However, those bananas might be alive."
+	desc = "Это семена, из которых вырастают банановые деревья. Однако эти бананы могут быть живыми."
 	icon_state = "seed_exoticbanana"
 	species = "exoticbanana"
 	icon_grow = "banana-grow"
@@ -141,7 +141,7 @@
 /obj/item/reagent_containers/food/snacks/grown/banana/banana_spider_spawnable
 	seed = /obj/item/seeds/banana/exotic_banana
 	name = "banana spider"
-	desc = "You do not know what it is, but you can bet the clown would love it."
+	desc = "Вы не знаете, что это такое, но можете поспорить, что клоуну это понравится."
 	icon_state = "exoticbanana"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/nutriment/vitamin = 2)
 	foodtype = GROSS | MEAT | RAW | FRUIT
@@ -164,7 +164,7 @@
 // Other
 /obj/item/grown/bananapeel/specialpeel     //used by /obj/item/clothing/shoes/clown_shoes/banana_shoes
 	name = "synthesized banana peel"
-	desc = "A synthetic banana peel."
+	desc = "Синтетическая банановая кожура."
 
 /obj/item/grown/bananapeel/specialpeel/Initialize(mapload, AM)
 	. = ..()

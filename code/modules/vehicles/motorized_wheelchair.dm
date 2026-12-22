@@ -1,6 +1,6 @@
 /obj/vehicle/ridden/wheelchair/motorized
 	name = "Hoverchair"
-	desc = "A chair with thrusters. It seems to have a motor in it."
+	desc = "Кресло с подруливающими устройствами. Кажется, там есть мотор."
 	icon = 'icons/obj/vehicles.dmi'
 	icon_state = "wheelchair_motorized"
 	max_integrity = 150

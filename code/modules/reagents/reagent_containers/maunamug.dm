@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/glass/maunamug
 	name = "mauna mug"
-	desc = "A drink served in a classy mug. Now with built-in heating!"
+	desc = "Напиток подается в стильной кружке. Теперь со встроенным подогревом!"
 	icon = 'icons/obj/mauna_mug.dmi'
 	icon_state = "maunamug"
 	spillable = TRUE

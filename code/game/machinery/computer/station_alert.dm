@@ -1,6 +1,6 @@
 /obj/machinery/computer/station_alert
 	name = "консоль тревожной сигнализации"
-	desc = "Used to access the station's automated alert system."
+	desc = "Используется для доступа к автоматизированной системе оповещения станции."
 	icon_screen = "alert:0"
 	icon_keyboard = "atmos_key"
 	circuit = /obj/item/circuitboard/computer/stationalert

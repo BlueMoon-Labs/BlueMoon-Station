@@ -1,6 +1,6 @@
 /mob/living/simple_animal/bot/ed209
 	name = "\improper ED-209 Security Robot"
-	desc = "A security robot.  He looks less than thrilled."
+	desc = "Робот-охранник.  Он выглядит менее чем взволнованным."
 	icon = 'icons/mob/aibots.dmi'
 	icon_state = "ed2090"
 	density = TRUE
@@ -556,7 +556,7 @@
 
 /mob/living/simple_animal/bot/ed209/lethal
 	name = "\improper ED-209 Enforcer"
-	desc = "A security robot with its combat inhibitor disabled. It fires live ammunition."
+	desc = "Робот-охранник с отключенным боевым ингибитором. Он стреляет боевыми патронами."
 	emagged = 2
 	arrest_type = TRUE
 	declare_arrests = FALSE

@@ -40,7 +40,7 @@
 /obj/item/stack/medical/mesa_tactical
 	name = "black mesa tactical medical pack"
 	singular_name = "black mesa tactical medical pack"
-	desc = "A tactical medical pack designed for use in the field. It contains a unique healing solution developed by Black Mesa scientists, which accelerates the healing process of burns, wounds, and toxins."
+	desc = "Тактический медицинский рюкзак, предназначенный для использования в полевых условиях. Он содержит уникальный лечебный раствор, разработанный учеными Черной Мезы, который ускоряет процесс заживления ожогов, ран и токсинов."
 	icon = 'modular_bluemoon/icons/obj/mesameds.dmi'
 	icon_state = "basicmed"
 	item_state = "medkit-tactical"
@@ -138,7 +138,7 @@
 
 /obj/item/reagent_containers/hypospray/medipen/mesa_healing
 	name = "Black Mesa healing syringe"
-	desc = "A specialized healing syringe containing Black Mesa's unique healing solution. Treats fractures, dislocations, and injects healing reagent."
+	desc = "Специализированный лечебный шприц, содержащий уникальный лечебный раствор Чёрной Мезы. Лечит переломы, вывихи, вводит заживляющий реагент."
 	icon = 'modular_bluemoon/icons/obj/mesameds.dmi'
 	icon_state = "basicsyringe"
 	item_state = "syringe_0"
@@ -211,7 +211,7 @@
 
 /obj/item/stock_parts/cell/mesa_battery
 	name = "HEV battery"
-	desc = "A high-capacity battery designed for HEV suits and synthetic entities. Can charge suits below 20% and restore shield charges."
+	desc = "Аккумулятор большой емкости, предназначенный для HEV-костюмов и синтетических объектов. Может заряжать костюмы ниже 20% и восстанавливать заряды щита."
 	icon = 'modular_bluemoon/icons/obj/mesameds.dmi'
 	icon_state = "hevbattery"
 	item_state = "bone-gel"
@@ -295,7 +295,7 @@
 
 /obj/item/mesa_robot_kit
 	name = "Black Mesa robot repair kit"
-	desc = "A specialized repair kit for synthetic entities. Repairs damage and charges the target's battery."
+	desc = "Специализированный ремонтный комплект для синтетических объектов. Восстанавливает повреждения и заряжает аккумулятор цели."
 	icon = 'modular_bluemoon/icons/obj/mesameds.dmi'
 	icon_state = "synthmed"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
@@ -374,7 +374,7 @@
 
 /obj/item/reagent_containers/hypospray/medipen/mesa_robot
 	name = "Black Mesa robot repair syringe"
-	desc = "A specialized repair syringe for synthetic entities. Repairs damage and charges the target's battery."
+	desc = "Специализированный ремонтный шприц для синтетических объектов. Восстанавливает повреждения и заряжает аккумулятор цели."
 	icon = 'modular_bluemoon/icons/obj/mesameds.dmi'
 	icon_state = "synthsyringe"
 	item_state = "syringe_0"
@@ -510,7 +510,7 @@
 // но блокируется DNR/адскими контрактами. Одноразовость обеспечивает mesa_used.
 /obj/item/shockpaddles/mesa
 	name = "paddles of the Sector H defibrillator"
-	desc = "A pair of paddles wired into the unique Sector H combat defibrillator. Delivers a full medical reboot to the patient."
+	desc = "Пара электродов, подключенных к уникальному боевому дефибриллятору Сектора H. Обеспечивает полную медицинскую перезагрузку пациента."
 	combat = TRUE
 	icon = 'icons/obj/defibrillators.dmi'
 	icon_state = "syndiepaddles0"

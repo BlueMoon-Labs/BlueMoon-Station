@@ -30,7 +30,7 @@
 
 /obj/item/upgradescroll
 	name = "item fortification scroll"
-	desc = "Somehow, this piece of paper can be applied to items to make them \"better\". Apparently there's a risk of losing the item if it's already \"too good\". <i>This all feels so arbitrary...</i>"
+	desc = "Каким-то образом этот лист бумаги можно применить к предметам, чтобы сделать их \"лучше\". Видимо есть риск потерять предмет, если он уже \" слишком хорош \". <i>Все это кажется таким произвольным...</i>"
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "scroll"
 	w_class = WEIGHT_CLASS_TINY
@@ -51,6 +51,6 @@
 
 /obj/item/upgradescroll/unlimited
 	name = "unlimited foolproof item fortification scroll"
-	desc = "Somehow, this piece of paper can be applied to items to make them \"better\". This scroll is made from the tongues of dead paper wizards, and can be used an unlimited number of times, with no drawbacks."
+	desc = "Каким-то образом этот лист бумаги можно применить к предметам, чтобы сделать их \"лучше\". Этот свиток сделан из языков мертвых бумажных волшебников, и его можно использовать неограниченное количество раз без каких-либо недостатков."
 	uses = INFINITY
 	can_backfire = FALSE

@@ -557,7 +557,7 @@ GLOBAL_LIST_INIT(closed_turf_smooth_targets, list(/turf/closed))
 		activated_overlay = mutable_appearance('icons/turf/smoothrocks.dmi', "rock_Gibtonite_inactive", ON_EDGED_TURF_LAYER) //shows in gaps between pulses if there are any
 		add_overlay(activated_overlay)
 		name = "gibtonite deposit"
-		desc = "An active gibtonite reserve. Run!"
+		desc = "Активный запас гибтонита. Бегать!"
 		stage = GIBTONITE_ACTIVE
 		visible_message("<span class='danger'>There's gibtonite inside! It's going to explode!</span>")
 
@@ -589,7 +589,7 @@ GLOBAL_LIST_INIT(closed_turf_smooth_targets, list(/turf/closed))
 		cut_overlay(activated_overlay)
 		activated_overlay.icon_state = "rock_Gibtonite_inactive"
 		add_overlay(activated_overlay)
-		desc = "An inactive gibtonite reserve. The ore can be extracted."
+		desc = "Неактивный запас гибтонита. Руду можно добывать."
 		stage = GIBTONITE_STABLE
 		if(det_time < 0)
 			det_time = 0
@@ -644,7 +644,7 @@ GLOBAL_LIST_INIT(closed_turf_smooth_targets, list(/turf/closed))
 
 /turf/closed/mineral/strong
 	name = "Very strong rock"
-	desc = "Seems to be stronger than the other rocks in the area. Only a master of mining techniques could destroy this."
+	desc = "Кажется, прочнее других камней в этом районе. Разрушить это мог только мастер горного дела."
 	turf_type = /turf/open/floor/plating/asteroid/basalt/lava_land_surface
 	baseturfs = /turf/open/floor/plating/asteroid/basalt/lava_land_surface
 	initial_gas_mix = LAVALAND_DEFAULT_ATMOS

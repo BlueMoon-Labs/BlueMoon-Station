@@ -42,17 +42,17 @@
 	radio_key = /obj/item/encryptionkey/headset_cargo
 
 /obj/item/implant/radio/centcom
-	desc = "Are you there God? It's me, NanoTrasen SecOps Officer."
+	desc = "Ты здесь, Бог? Это я, офицер службы безопасности НаноТрейзен."
 	radio_key = /obj/item/encryptionkey/headset_cent
 	subspace_transmission = TRUE
 
 /obj/item/implant/radio/syndicate
-	desc = "Are you there God? It's me, Syndicate Comms Agent."
+	desc = "Ты здесь, Бог? Это я, агент связи Синдиката."
 	radio_key = /obj/item/encryptionkey/syndicate
 	subspace_transmission = TRUE
 
 /obj/item/implant/radio/inteq_subspace
-	desc = "Are you there God? It's me, Admiral Brown"
+	desc = "Ты здесь, Бог? Это я, адмирал Браун"
 	radio_key = /obj/item/encryptionkey/inteq
 	subspace_transmission = TRUE
 

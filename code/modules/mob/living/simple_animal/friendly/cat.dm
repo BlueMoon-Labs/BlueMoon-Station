@@ -1,7 +1,7 @@
 //Cat
 /mob/living/simple_animal/pet/cat
 	name = "cat"
-	desc = "Kitty!!"
+	desc = "Китти!!"
 	icon = 'icons/mob/pets.dmi'
 	icon_state = "cat2"
 	icon_living = "cat2"
@@ -63,7 +63,7 @@
 
 /mob/living/simple_animal/pet/cat/space
 	name = "space cat"
-	desc = "It's a cat... in space!"
+	desc = "Это кот... в космосе!"
 	icon_state = "spacecat"
 	icon_living = "spacecat"
 	icon_dead = "spacecat_dead"
@@ -74,7 +74,7 @@
 
 /mob/living/simple_animal/pet/cat/original
 	name = "Batsy"
-	desc = "The product of alien DNA and bored geneticists."
+	desc = "Продукт чужой ДНК и скучающих генетиков."
 	gender = FEMALE
 	icon_state = "original"
 	icon_living = "original"
@@ -86,7 +86,7 @@
 /mob/living/simple_animal/pet/cat/kitten
 	held_icon = "kitten"
 	name = "kitten"
-	desc = "D'aaawwww."
+	desc = "Даааааа."
 	icon_state = "kitten"
 	icon_living = "kitten"
 	icon_dead = "kitten_dead"
@@ -98,7 +98,7 @@
 
 /mob/living/simple_animal/pet/cat/floppa
 	name = "Floppa"
-	desc = "He looks like he's about to commit a warcrime..."
+	desc = "Похоже, он собирается совершить военное преступление..."
 	icon_state = "floppa"
 	icon_living = "floppa"
 	icon_dead = "floppa_dead"
@@ -109,7 +109,7 @@
 //RUNTIME IS ALIVE! SQUEEEEEEEE~
 /mob/living/simple_animal/pet/cat/Runtime
 	name = "Runtime"
-	desc = "GCAT"
+	desc = "Божественный кот."
 	icon_state = "cat"
 	icon_living = "cat"
 	icon_dead = "cat_dead"
@@ -294,7 +294,7 @@
 
 /mob/living/simple_animal/pet/cat/cak //I told you I'd do it, Remie
 	name = "Keeki"
-	desc = "It's a cat made out of cake."
+	desc = "Это кот из торта."
 	icon_state = "cak"
 	icon_living = "cak"
 	icon_dead = "cak_dead"
@@ -347,7 +347,7 @@
 //Cat made
 /mob/living/simple_animal/pet/cat/custom_cat
 	name = "White cat" //Incase it somehow gets spawned without an ID
-	desc = "A cute white catto!"
+	desc = "Милый белый котик!"
 	icon_state = "custom_cat"
 	icon_living = "custom_cat"
 	icon_dead = "custom_cat_dead"

@@ -12,7 +12,7 @@
 
 /mob/living/simple_animal/hostile/poison/bees
 	name = "bee"
-	desc = "Buzzy buzzy bee, stingy sti- Ouch!"
+	desc = "Жужжащая пчелка, скупая сти- Ой!"
 	icon_state = ""
 	icon_living = ""
 	icon = 'icons/mob/bees.dmi'
@@ -181,7 +181,7 @@
 
 /mob/living/simple_animal/hostile/poison/bees/queen
 	name = "queen bee"
-	desc = "She's the queen of bees, BZZ BZZ!"
+	desc = "Она королева пчел, БЗЗ БЗЗ!"
 	icon_base = "queen"
 	isqueen = TRUE
 
@@ -210,7 +210,7 @@
 
 /obj/item/queen_bee
 	name = "queen bee"
-	desc = "She's the queen of bees, BZZ BZZ!"
+	desc = "Она королева пчел, БЗЗ БЗЗ!"
 	icon_state = "queen_item"
 	item_state = ""
 	icon = 'icons/mob/bees.dmi'
@@ -257,7 +257,7 @@
 	return ..()
 
 /mob/living/simple_animal/hostile/poison/bees/short
-	desc = "These bees seem unstable and won't survive for long."
+	desc = "Эти пчелы кажутся нестабильными и долго не проживут."
 
 /mob/living/simple_animal/hostile/poison/bees/short/Initialize(mapload)
 	. = ..()
@@ -265,7 +265,7 @@
 
 /mob/living/simple_animal/hostile/poison/bees/space
 	name = "killer space bee"
-	desc = "I mean, killer is 'IN' the name..."
+	desc = "Я имею в виду, что убийца - это «В» имени..."
 	atmos_requirements = list("min_oxy" = 0, "max_oxy" = 0, "min_tox" = 0, "max_tox" = 0, "min_co2" = 0, "max_co2" = 0, "min_n2" = 0, "max_n2" = 0)
 	minbodytemp = 0
 	maxbodytemp = 1500

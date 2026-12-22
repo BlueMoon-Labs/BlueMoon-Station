@@ -1050,7 +1050,7 @@
 /area/ruin/space/has_grav/deepstorage)
 "cq" = (
 /obj/machinery/vending/medical/syndicate_access/cybersun{
-	desc = "An advanced vendor that dispenses medical drugs, both recreational and medicinal. It's said to have been salvaged from an old decomissioned Cybersun Cruiser.";
+	desc = "Передовой поставщик медицинских препаратов, как рекреационных, так и медицинских. Говорят, что его спасли от старого списанного Cybersun Cruiser.";
 	name = "\improper SyndiMed ++"
 	},
 /obj/effect/turf_decal/tile/dark_blue/fourcorners,
@@ -2157,7 +2157,7 @@
 "ey" = (
 /obj/structure/closet/cabinet,
 /obj/item/card/id/away{
-	desc = "A specialized ID meant for accessing some sort of specific door.";
+	desc = "Специализированный идентификатор, предназначенный для доступа к какой-то конкретной двери.";
 	icon_state = "centcom";
 	name = "bunker access ID"
 	},
@@ -3043,7 +3043,7 @@
 /area/ruin/space/has_grav/deepstorage/dorm)
 "gz" = (
 /obj/machinery/door/airlock/highsecurity{
-	desc = "Nothing to see here, folks, just an inconspicuous airlock. Now go away!";
+	desc = "Ребята, здесь не на что смотреть, просто неприметный шлюз. Теперь уходи!";
 	name = "Inconspicuous Airlock";
 	req_access_txt = "200"
 	},
@@ -3178,7 +3178,7 @@
 /area/ruin/space/has_grav/deepstorage/power)
 "gQ" = (
 /obj/machinery/door/airlock/highsecurity{
-	desc = "Nothing to see here, folks, just an inconspicuous airlock. Now go away!";
+	desc = "Ребята, здесь не на что смотреть, просто неприметный шлюз. Теперь уходи!";
 	name = "Inconspicuous Airlock";
 	req_access_txt = "200"
 	},

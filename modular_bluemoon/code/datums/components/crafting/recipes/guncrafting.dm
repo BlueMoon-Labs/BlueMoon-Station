@@ -1,6 +1,6 @@
 /obj/item/weaponcrafting/gunkit //переношу ган-киты с скайратов.
 	name = "generic gun parts kit"
-	desc = "It's an empty gun parts container! Why do you have this?"
+	desc = "Это пустой контейнер из-под запчастей для оружия! Зачем тебе это?"
 	icon = 'modular_bluemoon/icons/obj/guns/gunkit.dmi'
 	icon_state = "kitsuitcase"
 
@@ -24,19 +24,19 @@
 
 /obj/item/weaponcrafting/gunkit/mk60
 	name = "MK60 Enforcer gun conversion kit"
-	desc = "A set of spare parts for upgrading the enforcer pistol to the MK60 version. Can be used only on empty gun"
+	desc = "Набор запчастей для модернизации пистолета Инфорсер до версии МК60. Можно использовать только на пустом пистолете."
 
 /obj/item/weaponcrafting/gunkit/mk62
 	name = "MK62 Enforcer gun conversion kit"
-	desc = "A set of spare parts for upgrading the MK60 pistol to the MK62 version. Can be used only on empty gun"
+	desc = "Комплект запчастей для модернизации пистолета МК60 до версии МК62. Можно использовать только на пустом пистолете."
 
 /obj/item/weaponcrafting/gunkit/vector
 	name = "Vector SMG conversion kit"
-	desc = "A set of spare parts for upgrading the MK60 pistol to the Vector SMG. Can be used only on empty gun"
+	desc = "Набор запчастей для модернизации пистолета МК60 до пистолета-пулемета Вектор. Можно использовать только на пустом пистолете."
 
 /obj/item/weaponcrafting/gunkit/jager
 	name = "\improper jager Shotgun conversion kit"
-	desc = "A set of spare parts for converting a combat shotgun into the jager mag-fed shotgun. Can be used only on empty gun"
+	desc = "Комплект запчастей для переделки боевого дробовика в дробовик с магазинным питанием «Ягер». Можно использовать только на пустом пистолете."
 
 /////////////////////////////
 //Сбушные конверсии ревиков //
@@ -44,21 +44,21 @@
 
 /obj/item/weaponcrafting/gunkit/liturgy
 	name = "Liturgy gun conversion kit"
-	desc = "A set of spare parts for upgrading the Apostle pistol to the Liturgy version. Can be used only on empty gun"
+	desc = "Набор запчастей для модернизации пистолета «Апостол» до версии «Литургия». Можно использовать только на пустом пистолете."
 
 /obj/item/weaponcrafting/gunkit/dies_irae
 	name = "Dies Irae gun conversion kit"
-	desc = "A set of spare parts for upgrading the Apostle to the Dies Irae version. Can be used only on empty gun"
+	desc = "Набор запчастей для модернизации Апостола до версии Dies Irae. Можно использовать только на пустом пистолете."
 
 /obj/item/weaponcrafting/gunkit/anathema
 	name = "Anathema gun conversion kit"
-	desc = "A set of spare parts for upgrading the Apostle to the anathema. Can be used only on empty gun"
+	desc = "Набор запчастей для модернизации Апостола до Анафемы. Можно использовать только на пустом пистолете."
 
 /obj/item/weaponcrafting/gunkit/Mea_culpa
 	name = "Mea_culpaa gun conversion kit"
-	desc = "A set of spare parts for upgrading the Apostle to the Mea culpa. Can be used only on empty gun"
+	desc = "Набор запчастей для модернизации Апостола до Меа Кульпа. Можно использовать только на пустом пистолете."
 
 /obj/item/weaponcrafting/gunkit/Misericordia
 	name = "Misericordia gun conversion kit"
-	desc = "A set of spare parts for upgrading the Exorcist to the Misericordia. Can be used only on empty gun"
+	desc = "Набор запчастей для модернизации Экзорциста до Мизерикордии. Можно использовать только на пустом пистолете."
 

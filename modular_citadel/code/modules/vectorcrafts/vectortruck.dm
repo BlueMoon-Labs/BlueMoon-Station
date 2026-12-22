@@ -1,6 +1,6 @@
 /obj/vehicle/sealed/vectorcraft/boot
 	name = "Hovertruck"
-	desc = "An all-terrain vehicle built for traversing rough terrain with ease. This one comes equipt with a sizeable boot that can store up to 3 items!"
+	desc = "Вездеход, созданный для легкого перемещения по пересеченной местности. В комплект поставки входит просторный багажник, в который можно поместить до 3 предметов!"
 	icon_state = "truck"
 	max_integrity = 200
 	var/obj/structure/boot = list()//Trunkspace of craft

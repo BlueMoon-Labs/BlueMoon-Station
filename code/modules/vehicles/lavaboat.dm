@@ -3,7 +3,7 @@
 
 /obj/vehicle/ridden/lavaboat
 	name = "lava boat"
-	desc = "A boat used for traversing lava."
+	desc = "Лодка, используемая для перемещения по лаве."
 	icon_state = "goliath_boat"
 	icon = 'icons/obj/lavaland/dragonboat.dmi'
 	resistance_flags = LAVA_PROOF | FIRE_PROOF
@@ -22,7 +22,7 @@
 	item_state = "oar"
 	lefthand_file = 'icons/mob/inhands/misc/lavaland_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/misc/lavaland_righthand.dmi'
-	desc = "Not to be confused with the kind Research hassles you for."
+	desc = "Не путать с теми исследованиями, которые вас беспокоят."
 	force = 12
 	w_class = WEIGHT_CLASS_NORMAL
 	resistance_flags = LAVA_PROOF | FIRE_PROOF
@@ -46,7 +46,7 @@
 
 /obj/item/ship_in_a_bottle
 	name = "ship in a bottle"
-	desc = "A tiny ship inside a bottle."
+	desc = "Крошечный корабль внутри бутылки."
 	icon = 'icons/obj/lavaland/artefacts.dmi'
 	icon_state = "ship_bottle"
 
@@ -58,7 +58,7 @@
 
 /obj/vehicle/ridden/lavaboat/dragon
 	name = "mysterious boat"
-	desc = "This boat moves where you will it, without the need for an oar."
+	desc = "Эта лодка движется куда угодно, без весла."
 	icon_state = "dragon_boat"
 
 /obj/vehicle/ridden/lavaboat/dragon/Initialize(mapload)

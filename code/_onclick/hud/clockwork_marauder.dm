@@ -34,7 +34,7 @@
 /atom/movable/screen/marauder/emerge
 	icon_state = "clockguard_emerge"
 	name = "Emerge/Return"
-	desc = "Emerge or Return."
+	desc = "Появиться или вернуться."
 
 /atom/movable/screen/marauder/emerge/Click()
 	if(istype(usr, /mob/living/simple_animal/hostile/clockwork/guardian))

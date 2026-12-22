@@ -293,7 +293,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 /client/proc/respawn_character()
 	set category = "Admin.Game"
 	set name = "Respawn Character"
-	set desc = "Respawn a person that has been gibbed/dusted/killed. They must be a ghost for this to work and preferably should not have a body to go back into."
+	set desc = "Возродите человека, которого избили/зачистили/убили. Чтобы это сработало, они должны быть призраками и желательно не иметь тела, в которое можно вернуться."
 	if(!check_rights(R_ADMIN))
 		return
 
@@ -791,7 +791,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 /client/proc/toggle_view_range()
 	set category = "Admin.Game"
 	set name = "Change View Range"
-	set desc = "switches between 1x and custom views"
+	set desc = "переключается между 1x и пользовательскими представлениями"
 
 	if(view_size.getView() == view_size.default)
 		view_size.setTo(input("Select view range:", "FUCK YE", 7) in list(1,2,3,4,5,6,7,8,9,10,11,12,13,14,37) - 7)
@@ -886,7 +886,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 /client/proc/everyone_random()
 	set category = "Admin.Fun"
 	set name = "Make Everyone Random"
-	set desc = "Make everyone have a random appearance. You can only use this before rounds!"
+	set desc = "Сделайте так, чтобы у всех был случайный внешний вид. Вы можете использовать это только перед раундами!"
 
 	if(SSticker.HasRoundStarted())
 		to_chat(usr, "Nope you can't do this, the game's already started. This only works before rounds!")
@@ -919,7 +919,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 /client/proc/toggle_random_events()
 	set category = "Server"
 	set name = "Toggle random events on/off"
-	set desc = "Toggles random events such as meteors, black holes, blob (but not space dust) on/off"
+	set desc = "Включает/выключает случайные события, такие как метеоры, черные дыры, капли (но не космическую пыль)."
 	var/new_are = !CONFIG_GET(flag/allow_random_events)
 	CONFIG_SET(flag/allow_random_events, new_are)
 	if(new_are)
@@ -933,7 +933,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 /client/proc/admin_enable_disk_inactive_msg()
 	set category = "Server"
 	set name = "Toggle nuke disk stationary admin logging"
-	set desc = "Toggles nuke disk stationary admin logs for all admins"
+	set desc = "Переключает журналы администрирования стационарного диска nuke для всех администраторов."
 	var/current_state = !CONFIG_GET(flag/admin_disk_inactive_msg)
 	CONFIG_SET(flag/admin_disk_inactive_msg, current_state)
 	if(current_state)
@@ -947,7 +947,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 /client/proc/admin_change_sec_level()
 	set category = "Admin.Events"
 	set name = "Set Security Level"
-	set desc = "Changes the security level. Announcement only, i.e. setting to Delta won't activate nuke"
+	set desc = "Изменяет уровень безопасности. Только объявление, т.е. установка на Дельту не активирует ядерное оружие."
 
 	if(!check_rights(R_ADMIN))
 		return
@@ -1199,7 +1199,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 /client/proc/toggle_combo_hud()
 	set category = "Admin.Game"
 	set name = "Toggle Combo HUD"
-	set desc = "Toggles the Admin Combo HUD (antag, sci, med, eng)"
+	set desc = "Переключает комбинированный интерфейс администратора (antag, sci, med, eng)"
 
 	if(!check_rights(R_ADMIN))
 		return
@@ -1234,7 +1234,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 /client/proc/run_weather()
 	set category = "Admin.Events"
 	set name = "Run Weather"
-	set desc = "Triggers a weather on the z-level you choose."
+	set desc = "Запускает погоду на выбранном вами z-уровне."
 
 	if(!holder)
 		return
@@ -1258,8 +1258,8 @@ Traitors and the like can also be revived with the previous role mostly intact.
 /client/proc/mass_zombie_infection()
 	set category = "Admin.Fun"
 	set name = "Mass Zombie Infection"
-	set desc = "Infects all humans with a latent organ that will zombify \
-		them on death."
+	set desc = "Заражает всех людей скрытым органом, который после смерти зомбирует их \
+		."
 
 	if(!check_rights(R_ADMIN))
 		return
@@ -1278,7 +1278,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 /client/proc/mass_zombie_cure()
 	set category = "Admin.Fun"
 	set name = "Mass Zombie Cure"
-	set desc = "Removes the zombie infection from all humans, returning them to normal."
+	set desc = "Удаляет зомби-инфекцию со всех людей, возвращая их в нормальное состояние."
 	if(!check_rights(R_ADMIN))
 		return
 
@@ -1296,7 +1296,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 /client/proc/polymorph_all()
 	set category = "Admin.Fun"
 	set name = "Polymorph All"
-	set desc = "Applies the effects of the bolt of change to every single mob."
+	set desc = "Применяет эффекты молнии к каждому мобу."
 
 	if(!check_rights(R_ADMIN))
 		return
@@ -1329,8 +1329,8 @@ Traitors and the like can also be revived with the previous role mostly intact.
 /client/proc/show_tip()
 	set category = "Admin.Events"
 	set name = "Show Tip"
-	set desc = "Sends a tip (that you specify) to all players. After all \
-		you're the experienced player here."
+	set desc = "Отправляет подсказку (указанную вами) всем игрокам. В конце концов, \
+		, ты здесь опытный игрок."
 
 	if(!check_rights(R_ADMIN))
 		return
@@ -1528,7 +1528,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "fireball"
 	name = "fireball"
-	desc = "Get out of the way!"
+	desc = "Уйди с дороги!"
 	layer = FLY_LAYER
 	randomdir = FALSE
 	duration = 9
@@ -1654,7 +1654,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 /client/proc/spawn_floor_cluwne()
 	set name = "Unleash Floor Cluwne"
 	set category = "Admin.Fun"
-	set desc = "Pick a specific target or just let it select randomly and spawn the floor cluwne mob on the station. Be warned: spawning more than one may cause issues!"
+	set desc = "Выберите конкретную цель или просто позвольте ей выбирать случайным образом и создайте на станции моба-клуна. Будьте осторожны: появление более одного может вызвать проблемы!"
 	var/target
 
 	if(!check_rights(R_FUN))

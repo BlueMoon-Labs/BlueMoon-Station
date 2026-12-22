@@ -11,7 +11,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/knight
 	name = "Knight of Terror"
-	desc = "An ominous-looking red spider, it has eight beady red eyes, and nasty, big, pointy fangs! It looks like it has a vicious streak a mile wide."
+	desc = "Зловещий на вид красный паук, у него восемь красных глаз-бусинок и ужасные, большие, заостренные клыки! Похоже, у него порочная полоса шириной в милю."
 	ai_target_method = TS_DAMAGE_BRUTE
 	icon_state = "terror_red"
 	icon_living = "terror_red"
@@ -115,4 +115,4 @@
 /obj/structure/spider/terrorweb/knight
 	max_integrity = 30
 	name = "reinforced web"
-	desc = "This web is reinforced with extra strands, for added strength."
+	desc = "Эта паутина усилена дополнительными нитями для дополнительной прочности."

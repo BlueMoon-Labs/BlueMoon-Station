@@ -19,7 +19,7 @@
 
 /obj/belly/megafauna/dragon/maw
 	name = "maw"
-	desc = "The maw of the dreaded Ash drake closes around you, engulfing you into a swelteringly hot, disgusting enviroment. The acidic saliva tingles over your form while that tongue pushes you further back...towards the dark gullet beyond."
+	desc = "Пасть ужасного пепельного дракона смыкается вокруг вас, погружая вас в невыносимо жаркую и отвратительную среду. Кислотная слюна покалывает ваше тело, а язык толкает вас дальше назад... к темному пищеводу."
 	vore_verb = "scoop"
 	vore_sound = "Stomach Move"
 	swallow_time = 60
@@ -31,7 +31,7 @@
 
 /obj/belly/megafauna/dragon/gullet
 	name = "gullet"
-	desc = "A ripple of muscle and arching of the tongue pushes you down like any other food. No choice in the matter, you're simply consumed. The dark ambiance of the outside world is replaced with working, wet flesh. Your only light being what you brought with you."
+	desc = "Дрожь мышц и выгибание языка толкают вас вниз, как и любая другая еда. Выбора нет, ты просто поглощен. Мрачная атмосфера внешнего мира заменяется работающей влажной плотью. Ваш единственный свет — это то, что вы принесли с собой."
 	swallow_time = 60  // costs extra time to eat directly to here
 	escapechance = 5
 	vore_sound = "Squish2"
@@ -44,7 +44,7 @@
 	name = "gut"
 	vore_capacity = 5 //I doubt this many people will actually last in the gut, but...
 	vore_sound = "Tauric Swallow"
-	desc = "With a rush of burning ichor greeting you, you're introduced to the Drake's stomach. Wrinkled walls greedily grind against you, acidic slimes working into your body as you become fuel and nutriton for a superior predator. All that's left is your body's willingness to resist your destiny."
+	desc = "Вас приветствует поток жгучей сукровицы, и вы попадаете в желудок Дрейка. Морщинистые стены жадно трутся о вас, кислотная слизь проникает в ваше тело, а вы становитесь топливом и пищей для превосходящего хищника. Все, что осталось, — это готовность вашего тела противостоять своей судьбе."
 	digest_mode = DM_DRAGON
 	digest_burn = 2
 	swallow_time = 100  // costs extra time to eat directly to here

@@ -1,6 +1,6 @@
 /obj/item/microfusion_phase_emitter
 	name = "basic microfusion phase emitter"
-	desc = "A first-generation phase emitter, the core of a microfusion rifle and the source of its laser beam."
+	desc = "Фазовый излучатель первого поколения, ядро микротермальной винтовки и источник ее лазерного луча."
 	icon = 'modular_bluemoon/code/modules/microfusion/icons/microfusion_gun_attachments.dmi'
 	icon_state = "phase_emitter"
 	base_icon_state = "phase_emitter"
@@ -102,7 +102,7 @@
 
 /obj/item/microfusion_phase_emitter/enhanced
 	name = "enhanced microfusion phase emitter"
-	desc = "A second-generation phase emitter with better heat capacity and cooling."
+	desc = "Фазовый излучатель второго поколения с лучшей теплоемкостью и охлаждением."
 	max_heat = 2500
 	throttle_percentage = 85
 	heat_dissipation = 40
@@ -112,7 +112,7 @@
 
 /obj/item/microfusion_phase_emitter/advanced
 	name = "advanced microfusion phase emitter"
-	desc = "A third-generation phase emitter built from durable materials for greater heat capacity and cooling."
+	desc = "Фазовый излучатель третьего поколения, изготовленный из прочных материалов для большей теплоемкости и охлаждения."
 	max_heat = 3000
 	throttle_percentage = 90
 	heat_dissipation = 50
@@ -122,7 +122,7 @@
 
 /obj/item/microfusion_phase_emitter/bluespace
 	name = "bluespace microfusion phase emitter"
-	desc = "A fourth-generation phase emitter that uses a bluespace medium to store and dissipate heat."
+	desc = "Фазовый излучатель четвертого поколения, использующий блюспейс-среду для хранения и рассеивания тепла."
 	max_heat = 3500
 	throttle_percentage = 95
 	heat_dissipation = 60
@@ -132,7 +132,7 @@
 
 /obj/item/microfusion_phase_emitter/nanocarbon
 	name = "nanocarbon microfusion phase emitter"
-	desc = "An experimental phase emitter with a nanocarbon heat storage system."
+	desc = "Экспериментальный фазовый излучатель с наноуглеродной системой аккумулирования тепла."
 	max_heat = 15000
 	throttle_percentage = 95
 	heat_dissipation = 130

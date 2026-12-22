@@ -1,6 +1,6 @@
 /obj/item/grenade/smokebomb
 	name = "smoke grenade"
-	desc = "The word 'Dank' is scribbled on it in crayon."
+	desc = "На нем карандашом написано слово «Данк»."
 	icon = 'icons/obj/grenade.dmi'
 	icon_state = "smokewhite"
 	det_time = 20

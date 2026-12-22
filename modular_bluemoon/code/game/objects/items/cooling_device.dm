@@ -2,9 +2,9 @@
 
 /obj/item/device/cooler
 	name = "portable cooling unit"
-	desc = "PCU is a large portable heat sink with liquid cooled radiator packaged into a modified backpack. \
-	It has an internal power unit with power rating of 10 KJ. There is the magnetic charger on top of the PCU for recharging. \
-	System of strapes allows it to be worn <b>as a suit, on your back, strapped to a hazard vest, an armor or a hardsuit</b>."
+	desc = "PCU — это большой портативный радиатор с радиатором жидкостного охлаждения, упакованный в модифицированный рюкзак. \
+	Он имеет внутренний блок питания номинальной мощностью 10 кДж. В верхней части PCU имеется магнитное зарядное устройство для подзарядки. \
+	Система ремней позволяет носить <b> как костюм на спине, привязав его к спасательному жилету, бронежилету или жесткому костюму</b>."
 	w_class = WEIGHT_CLASS_BULKY // Не лезет в сумку
 	icon = 'modular_bluemoon/icons/obj/cooling_device.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/back.dmi'
@@ -40,10 +40,10 @@
 
 /obj/item/device/cooler/lavaland // Специальный для шахтёров и планетоидов
 	name = "mining cooling unit"
-	desc = "PCU is a large portable heat sink with liquid cooled radiator packaged into a modified backpack. \
-	It has an internal power unit with rating of 6 KJ, which can be charge with APCs or power cells with the magnetic charger on top of PCU. \
-	System of strapes allows it to be worn <b>as a suit, on your back, on belt, strapped to a hazard vest, an armor an exploration suit or a hardsuit</b>. \
-	Cooling efficient was significantly reduced, but it still can be used for planetary operations."
+	desc = "PCU — это большой портативный радиатор с радиатором жидкостного охлаждения, упакованный в модифицированный рюкзак. \
+	Имеет внутренний блок питания мощностью 6 кДж, который можно заряжать от ЛКП или аккумуляторов с помощью магнитного зарядного устройства наверху PCU. \
+	Система ремней позволяет носить <b> как костюм, на спине, на поясе, привязывая его к спасательному жилету, броне, исследовательскому костюму или жесткому костюму</b>. \
+	Эффективность охлаждения была значительно снижена, но его по-прежнему можно использовать для планетарных операций."
 	slot_flags = ITEM_SLOT_BELT |  ITEM_SLOT_BACK | ITEM_SLOT_OCLOTHING
 	force = 5 // маленький, но далеко не лёгкий
 	max_cooling = 6 // этого вполне хватает для планетоида
@@ -270,9 +270,9 @@
 
 /obj/item/device/cooler/advanced // Улучшенный кулер меньших размеров
 	name = "advanced PCU"
-	desc = "PCU is a large portable heat sink with liquid cooled radiator packaged into a modified backpack. \
-	This is modernized version designed for mobility, holding on a belt and storing in your backpack storage. \
-	Carrying uranium elements feels to be oddly unhealthy... Not for a synths, though?"
+	desc = "PCU — это большой портативный радиатор с радиатором жидкостного охлаждения, упакованный в модифицированный рюкзак. \
+	Это модернизированная версия, предназначенная для мобильности, ношения на ремне и хранения в рюкзаке. \
+	Ношение урановых элементов кажется странным вредом для здоровья... Но не для синтезатора?"
 	w_class = WEIGHT_CLASS_NORMAL
 	icon_state = "suitcooler_adv"
 	item_state = "suitcooler_adv"
@@ -314,7 +314,7 @@
 
 /datum/design/cooler
 	name = "Portable Cooling Unit"
-	desc = "A large portable heat sink with liquid cooled radiator packaged into a modified backpack. Useful for IPCs and other synthetics during EVA operations."
+	desc = "Большой портативный радиатор с радиатором жидкостного охлаждения, упакованный в модифицированный рюкзак. Полезно для IPC и других синтетических материалов во время операций в открытом космосе."
 	id = "cooler"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 30000, /datum/material/glass = 4500)
@@ -323,8 +323,8 @@
 
 /datum/design/cooler/lavaland
 	name = "Mining Cooling Unit"
-	desc = "A large portable heat sink with liquid cooled radiator packaged into a modified backpack. \
-	This one can be strapped on belt, but lost in efficiency due reduced size. Useful for IPCs and other synthetics during mining operations."
+	desc = "Большой портативный радиатор с радиатором жидкостного охлаждения, упакованный в модифицированный рюкзак. \
+	Этот вариант можно прикрепить к ремню, но при этом теряется эффективность из-за меньшего размера. Полезно для IPC и других синтетических материалов во время горнодобывающих работ."
 	id = "cooler_mining"
 	materials = list(/datum/material/iron = 22000, /datum/material/glass = 3000)
 	build_path = /obj/item/device/cooler/lavaland
@@ -333,7 +333,7 @@
 
 /datum/design/cooler/advanced
 	name = "Advanced Portable Cooling Unit"
-	desc = "Well known portable heat sink, now sized to oxygen tank dimensions. Fittable for backpacks."
+	desc = "Хорошо известный портативный радиатор, размер которого теперь соответствует размерам кислородного баллона. Подходит для рюкзаков."
 	id = "cooler_advanced"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 62000, /datum/material/glass = 7200, /datum/material/gold = 15200, /datum/material/uranium = 1600)

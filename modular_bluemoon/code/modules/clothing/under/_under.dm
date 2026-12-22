@@ -6,7 +6,7 @@
 
 /obj/item/clothing/under/pants/cargo
 	name = "Cargo pants"
-	desc = "A pair of well-tailored trousers. The design is similar to the Syndicate’s cargo pants."
+	desc = "Пара хорошо сшитых брюк. Дизайн похож на брюки-карго Синдиката."
 	icon_state = "cargo"
 	icon_state = "cargo"
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'

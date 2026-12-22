@@ -41,7 +41,7 @@
 /obj/item/lightreplacer
 
 	name = "light replacer"
-	desc = "A device to automatically replace lights. Refill with broken or working light bulbs, or sheets of glass."
+	desc = "Устройство для автоматической замены ламп. Замените сломанные или работающие лампочки или листы стекла."
 
 	icon = 'icons/obj/janitor.dmi'
 	icon_state = "lightreplacer0"
@@ -268,7 +268,7 @@
 
 /obj/item/lightreplacer/blue
 	name = "bluespace light replacer"
-	desc = "A modified light replacer that zaps lights into place. Refill with broken or working lightbulbs, or sheets of glass."
+	desc = "Модифицированный заменитель света, который ставит фонари на место. Замените сломанные или работающие лампочки или листы стекла."
 	icon_state = "lightreplacer_blue"
 	bluespace_toggle = TRUE
 

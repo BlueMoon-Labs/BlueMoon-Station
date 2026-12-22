@@ -1,7 +1,7 @@
 
 /obj/vehicle/ridden/atv
 	name = "all-terrain vehicle"
-	desc = "An all-terrain vehicle built for traversing rough terrain with ease. One of the few old-Earth technologies that are still relevant on most planet-bound outposts."
+	desc = "Вездеход, созданный для легкого перемещения по пересеченной местности. Одна из немногих технологий старой Земли, которая до сих пор актуальна на большинстве планетарных аванпостов."
 	icon_state = "atv"
 	key_type = /obj/item/key
 	var/static/mutable_appearance/atvcover
@@ -67,7 +67,7 @@
 
 /obj/vehicle/ridden/atv/snowmobile
 	name = "snowmobile"
-	desc = "a tracked vehicle designed for use in the snow, it looks like it would have difficulty moving elsewhere, however."
+	desc = "гусеничная машина, предназначенная для использования по снегу, однако похоже, что ей будет трудно передвигаться в другом месте."
 	icon_state = "snowmobile"
 
 /obj/vehicle/ridden/atv/snowmobile/Moved()
@@ -81,6 +81,6 @@
 
 /obj/vehicle/ridden/atv/snowmobile/snowcurity
 	name = "security snowmobile"
-	desc = "for when you want to look like even more of a tool than riding a secway."
+	desc = "для тех случаев, когда вы хотите выглядеть еще большим инструментом, чем езда на секвее."
 	icon_state = "snowcurity"
 	key_type = /obj/item/key/security

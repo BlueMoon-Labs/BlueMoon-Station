@@ -11,7 +11,7 @@
 
 /obj/item/organ/lungs/vox
 	name = "vox lungs"
-	desc = "A regular Vox usually needs nitrogen instead of oxygen."
+	desc = "Обычному воксу обычно требуется азот вместо кислорода."
 	icon_state = "vox_lungs"
 	vox_origin = TRUE // Bluemoon ADD
 	breathing_class = BREATH_NITROGEN
@@ -20,7 +20,7 @@
 
 /obj/item/organ/tongue/vox
 	name = "vox tongue"
-	desc = "Generic Vox tongue."
+	desc = "Общий язык Vox."
 	icon_state = "vox_tongue"
 	vox_origin = TRUE // Bluemoon ADD
 	say_mod = "shrieks"
@@ -30,7 +30,7 @@
 
 /obj/item/organ/heart/vox
 	name = "vox heart"
-	desc = "Vox hearts are placed in groin."
+	desc = "Сердца Vox располагаются в паху."
 	icon_state = "vox_heart"
 	vox_origin = TRUE // Bluemoon ADD
 	zone = BODY_ZONE_PRECISE_GROIN
@@ -47,7 +47,7 @@
 
 /obj/item/organ/brain/vox
 	name = "cortical stack"
-	desc = "What is this?"
+	desc = "Что это?"
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "stack"
 	vox_origin = TRUE // Bluemoon ADD
@@ -195,7 +195,7 @@
  */
 /obj/item/tank/internals/emergency_nitrogen
 	name = "nitrogen tank"
-	desc = "A bit extended capacity tank for nitrogen breathing species"
+	desc = "Немного увеличенный резервуар для видов, дышащих азотом."
 	icon_state = "nitrogen"
 	flags_1 = CONDUCT_1
 	slot_flags = ITEM_SLOT_BELT
@@ -217,7 +217,7 @@
 
 /obj/item/tank/internals/emergency_nitrogen/double
 	name = "double nitrogen tank"
-	desc = "Two combined red tanks for nitrogen breathing species"
+	desc = "Два комбинированных красных резервуара для видов, дышащих азотом."
 	icon_state = "nitrogen_double"
 	force = 6
 	volume = 7
@@ -235,7 +235,7 @@
 
 /obj/item/tank/internals/emergency_nitrogen_ext
 	name = "extended nitrogen tank"
-	desc = "Huge tank for nitrogen breathing species"
+	desc = "Огромный резервуар для видов, дышащих азотом"
 	icon_state = "nitrogen_ext"
 	flags_1 = CONDUCT_1
 	slot_flags = ITEM_SLOT_BELT

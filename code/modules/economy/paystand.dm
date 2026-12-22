@@ -105,7 +105,7 @@
 				signaler = S
 				signaler_threshold = cash_limit
 				to_chat(user, "You attach the signaler to the paystand.")
-				desc += " A signaler appears to be attached to the scanner."
+				desc += " Похоже, к сканеру подключен сигнальщик."
 		else
 			to_chat(user, "<span class='warning'>A signaler is already attached to this unit!</span>")
 

@@ -1,6 +1,6 @@
 /obj/machinery/vending/sustenance
 	name = "\improper Sustenance Vendor"
-	desc = "A vending machine which vends food, as required by section 47-C of the NT's Prisoner Ethical Treatment Agreement."
+	desc = "Торговый автомат, в котором продаются продукты питания, как того требует раздел 47-C Соглашения NT об этическом обращении с заключенными."
 	product_slogans = "Наслаждайтесь едой.;Достаточно калорий, чтобы поддерживать напряженный труд.;Достаточно полезно.;Эффективно произведенный тофу!;Ммм! Так вкусно!;Поешьте.;Вам нужна еда, чтобы жить!;Даже заключенные заслуживают хлеба насущного!;Съешьте еще конфет-корн!;Попробуйте наши новые стаканчики со льдом.!"
 	light_mask = "snack-light-mask"
 	icon_state = "sustenance"

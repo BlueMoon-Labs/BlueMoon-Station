@@ -460,13 +460,13 @@ SUBSYSTEM_DEF(air)
 
 /datum/admins/proc/fixcorruption()
 	set category = "Debug.3) Fixing"
-	set desc="Fixes air that has weird NaNs (-1.#IND and such). Hopefully."
+	set desc="Исправляет воздух со странными NaN (-1.#IND и тому подобное). С надеждой."
 	set name="Fix Infinite Air"
 	fix_corrupted_atmos()
 
 /datum/admins/proc/atmos_active_report()
 	set category = "Debug.3) Fixing"
-	set desc = "Breakdown of SSair active turfs by z-level and area, for hunting atmos churn."
+	set desc = "Разбивка активных территорий SSair по z-уровню и площади для поиска оттока атмосферы."
 	set name = "Atmos Active Turfs Report"
 
 	var/list/z_counts = list()
@@ -534,7 +534,7 @@ SUBSYSTEM_DEF(air)
 
 /datum/admins/proc/atmos_heat_toggle()
 	set category = "Debug.3) Fixing"
-	set desc = "Turn heat conduction through walls, windows and conductive materials on or off for the rest of the round."
+	set desc = "Включите или выключите теплопроводность через стены, окна и проводящие материалы до конца раунда."
 	set name = "Toggle Atmos Heat Conduction"
 
 	var/new_state = !SSair.heat_enabled

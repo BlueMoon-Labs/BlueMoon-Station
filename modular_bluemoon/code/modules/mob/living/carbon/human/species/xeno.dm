@@ -21,12 +21,12 @@
 
 /obj/item/organ/eyes/night_vision/hybrids
 	name = "heat-seeking eyes"
-	desc = "These eyes seem to have incredible sensitivity to bright light, offset by basic night vision. It seems they are rudimentary and their owner actually uses other senses to examine the world."
+	desc = "Эти глаза, кажется, обладают невероятной чувствительностью к яркому свету, что компенсируется базовым ночным зрением. Кажется, что они рудиментарны, и их владелец на самом деле использует другие чувства для изучения мира."
 	see_in_dark = 8
 	flash_protect = -3
 
 /obj/effect/proc_holder/alien/resin/hybrids // Ослабленная версия
-	desc = "Secrete tough malleable resin. Takes time to build and all structures are weak, but hey, it's free!"
+	desc = "Выделяют прочную податливую смолу. На постройку уходит время, и все конструкции слабые, но, эй, это бесплатно!"
 	plasma_cost = 0
 	structures = list(
 		"resin wall" = /obj/structure/alien/resin/wall/weak,
@@ -66,25 +66,25 @@
 
 /obj/structure/alien/resin/wall/weak
 	name = "weak resin wall"
-	desc = "Thick resin solidified into a wall. Looks pretty weak."
+	desc = "Густая смола затвердела в стену. Выглядит довольно слабо."
 	max_integrity = 50
 	canSmoothWith = list(/obj/structure/alien/resin/wall/weak, /obj/structure/alien/resin/membrane/weak)
 
 /obj/structure/alien/resin/membrane/weak
 	name = "weak resin membrane"
-	desc = "Resin just thin enough to let light pass through. Looks pretty weak."
+	desc = "Смола достаточно тонкая, чтобы пропускать свет. Выглядит довольно слабо."
 	max_integrity = 30
 	canSmoothWith = list(/obj/structure/alien/resin/wall/weak, /obj/structure/alien/resin/membrane/weak)
 
 /obj/structure/bed/nest/weak
 	name = "alien nest"
-	desc = "It's a gruesome pile of thick, sticky resin shaped like a nest. Looks pretty weak."
+	desc = "Это жуткая куча толстой, липкой смолы, имеющая форму гнезда. Выглядит довольно слабо."
 	weak = TRUE
 	max_integrity = 25
 
 /obj/structure/alien/weeds/node/weak
 	name = "weak glowing resin"
-	desc = "Blue bioluminescence shines from beneath the surface. Seems like it doesn't expands and weed."
+	desc = "Голубая биолюминесценция сияет из-под поверхности. Вроде не расширяется и не прорастает."
 	icon_state = "weednode"
 	weak = TRUE
 

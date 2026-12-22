@@ -1,6 +1,6 @@
 /obj/item/basaltblock
 	name = "basalt block"
-	desc = "A block of basalt."
+	desc = "Блок базальта."
 	icon = 'icons/obj/smith.dmi'
 	icon_state = "sandvilnoir"
 
@@ -84,7 +84,7 @@
 
 /obj/item/ingot/ratvar
 	custom_materials = list(/datum/material/brass=12000)
-	desc = "On closer inspection, what appears to be wholly-unsuitable-for-smithing brass is actually primarily replicant alloy. Nezbere must have switched it while you weren't looking."
+	desc = "При ближайшем рассмотрении то, что кажется совершенно непригодной для кузнечного дела латунью, на самом деле представляет собой в первую очередь репликантный сплав. Незбер, должно быть, переключил его, пока ты не смотрел."
 
 /obj/item/smithing/examine(mob/user)
 	. = ..()
@@ -128,7 +128,7 @@
 		dwarfyartifact(finalitem, mat)
 	else
 		finalitem.name = "[qualname] [mat] [initial(finalitem.name)]"
-		finalitem.desc = "A [qualname] [initial(finalitem.name)]. Its quality is [quality]."
+		finalitem.desc = "А [qualname] [initial(finalitem.name)]. Его качество [quality]."
 	finalitem.forceMove(get_turf(src))
 	qdel(src)
 
@@ -331,7 +331,7 @@
 	finalitem.icon = 'icons/obj/smith.dmi'
 	finalitem.icon_state = "dagger"
 	finalitem.name = "dagger"
-	finalitem.desc = "A dagger."
+	finalitem.desc = "Кинжал."
 	var/mutable_appearance/overlay = mutable_appearance('icons/obj/smith.dmi', "daggerhilt")
 	overlay.appearance_flags = RESET_COLOR
 	finalitem.add_overlay(overlay)
@@ -413,13 +413,13 @@
 
 /obj/item/stick
 	name = "wooden rod"
-	desc = "It's a rod, suitable for use of a handle of a tool. Also could serve as a weapon, in a pinch."
+	desc = "Это стержень, пригодный для использования в качестве ручки инструмента. В крайнем случае, также может служить оружием."
 	icon = 'icons/obj/smith.dmi'
 	icon_state = "stick"
 	force = 7
 
 /obj/item/swordhandle
 	name = "sword handle"
-	desc = "It's a crudlely shaped wooden sword hilt."
+	desc = "Это деревянная рукоять меча в форме колыбели."
 	icon = 'icons/obj/smith.dmi'
 	icon_state = "shorthilt"

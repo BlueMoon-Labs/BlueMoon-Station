@@ -4,7 +4,7 @@
   */
 /obj/structure/loot_pile
 	name = "pile of junk"
-	desc = "Lots of junk lying around. They say one man's trash is another man's treasure."
+	desc = "Вокруг много мусора. Говорят, что для одного мусор – для другого сокровище."
 	icon = 'icons/obj/loot_piles.dmi'
 	icon_state = "randompile"
 	density = FALSE
@@ -43,7 +43,7 @@
 //uses the maintenance_loot global list, mostly boring stuff and mices.
 /obj/structure/loot_pile/maint
 	name = "trash pile"
-	desc = "A heap of garbage, but maybe there's something interesting inside?"
+	desc = "Куча мусора, но может быть внутри есть что-то интересное?"
 	density = TRUE
 	layer = TABLE_LAYER
 	climbable = TRUE

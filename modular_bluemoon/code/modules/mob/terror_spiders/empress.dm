@@ -9,7 +9,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/queen/empress
 	name = "Empress of Terror"
-	desc = "The unholy offspring of spiders, nightmares, and lovecraft fiction."
+	desc = "Нечестивое порождение пауков, кошмаров и фантастики Лавкрафта."
 	ai_target_method = TS_DAMAGE_SIMPLE
 	maxHealth = 600
 	health = 600

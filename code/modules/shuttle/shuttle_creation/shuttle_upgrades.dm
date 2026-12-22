@@ -1,6 +1,6 @@
 /obj/item/shuttle_route_optimisation
 	name = "Route Optimisation Upgrade"
-	desc = "Used on a custom shuttle control console to calculate more efficient routes."
+	desc = "Используется на специальной консоли управления шаттлом для расчета более эффективных маршрутов."
 	icon = 'icons/obj/module.dmi'
 	icon_state = "shuttledisk"
 	force = 0
@@ -14,13 +14,13 @@
 
 /obj/item/shuttle_route_optimisation/hyperlane
 	name = "Bluespace Hyperlane Calculator"
-	desc = "Used on a custom shuttle control console to allow for the following of bluespace hyperlanes, increasing the efficiency of the shuttle."
+	desc = "Используется на специальной консоли управления шаттлом, чтобы обеспечить движение по блюспейс-гиперлиниям, повышая эффективность шаттла."
 	icon_state = "shuttledisk_better"
 	upgrade_amount = 0.6
 
 /obj/item/shuttle_route_optimisation/void
 	name = "Voidspace Route Calculator"
-	desc = "Used on a custom shuttle control console to allow it to navigate into voidspace, making the routes almost instant."
+	desc = "Используется на специальной консоли управления шаттлом, чтобы позволить ему перемещаться в пустое пространство, делая маршруты почти мгновенными."
 	icon_state = "shuttledisk_void"
 	upgrade_amount = 0.2
 

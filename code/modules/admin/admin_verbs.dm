@@ -493,7 +493,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/invisimin()
 	set name = "Invisimin"
 	set category = "Admin.Game"
-	set desc = "Toggles ghost-like invisibility (Don't abuse this)"
+	set desc = "Включает призрачную невидимость (не злоупотребляйте этим)"
 	if(holder && mob)
 		if(mob.invisibility == INVISIBILITY_OBSERVER)
 			mob.invisibility = initial(mob.invisibility)
@@ -604,7 +604,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/drop_bomb()
 	set category = "Admin.Fun"
 	set name = "Drop Bomb"
-	set desc = "Cause an explosion of varying strength at your location."
+	set desc = "Вызвать взрыв различной силы в вашем месте."
 
 	var/list/choices = list("Small Bomb (1, 2, 3, 3)", "Medium Bomb (2, 3, 4, 4)", "Big Bomb (3, 5, 7, 5)", "Maxcap", "Custom Bomb")
 	var/choice = input("What size explosion would you like to produce? NOTE: You can do all this rapidly and in an IC manner (using cruise missiles!) with the Config/Launch Supplypod verb. WARNING: These ignore the maxcap") as null|anything in choices
@@ -646,7 +646,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/drop_wave_explosion()
 	set category = "Special Verbs"
 	set name = "Drop Wave Explosion"
-	set desc = "Cause an explosive shockwave at your location."
+	set desc = "Вызовите взрывную ударную волну в вашем месте."
 
 	var/power = input(src, "Wave initial power", "Power", 50) as num|null
 	if(isnull(power))
@@ -691,7 +691,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/drop_dynex_bomb()
 	set category = "Admin.Fun"
 	set name = "Drop DynEx Bomb"
-	set desc = "Cause an explosion of varying strength at your location."
+	set desc = "Вызвать взрыв различной силы в вашем месте."
 
 	var/ex_power = input("Explosive Power:") as null|num
 	var/turf/epicenter = mob.loc
@@ -704,7 +704,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/get_dynex_range()
 	set category = "Debug.2) Info"
 	set name = "Get DynEx Range"
-	set desc = "Get the estimated range of a bomb, using explosive power."
+	set desc = "Получите расчетную дальность полета бомбы, используя взрывную силу."
 
 	var/ex_power = input("Explosive Power:") as null|num
 	if (isnull(ex_power))
@@ -715,7 +715,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/get_dynex_power()
 	set category = "Debug.2) Info"
 	set name = "Get DynEx Power"
-	set desc = "Get the estimated required power of a bomb, to reach a specific range."
+	set desc = "Получите расчетную необходимую мощность бомбы для достижения определенной дальности."
 
 	var/ex_range = input("Light Explosion Range:") as null|num
 	if (isnull(ex_range))
@@ -726,7 +726,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/set_dynex_scale()
 	set category = "Debug.6) Tweak"
 	set name = "Set DynEx Scale"
-	set desc = "Set the scale multiplier of dynex explosions. The default is 0.5."
+	set desc = "Установите множитель масштаба взрывов динекса. По умолчанию — 0,5."
 
 	var/ex_scale = input("New DynEx Scale:") as null|num
 	if(!ex_scale)
@@ -787,7 +787,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/give_spell(mob/T in GLOB.mob_list)
 	set category = "Admin.Fun"
 	set name = "Give Spell"
-	set desc = "Gives a spell to a mob."
+	set desc = "Дает заклинание мобу."
 
 	var/list/spell_list = list()
 	var/type_length = length_char("/obj/effect/proc_holder/spell") + 2
@@ -812,7 +812,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/remove_spell(mob/T in GLOB.mob_list)
 	set category = "Admin.Fun"
 	set name = "Remove Spell"
-	set desc = "Remove a spell from the selected mob."
+	set desc = "Снимите заклинание с выбранного моба."
 
 	if(T?.mind)
 		var/obj/effect/proc_holder/spell/S = tgui_input_list(usr, "Choose the spell to remove", "NO ABRAKADABRA", sort_list(T.mind.spell_list)) // input("Choose the spell to remove", "NO ABRAKADABRA") as null|anything in sort_list(T.mind.spell_list)
@@ -825,7 +825,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/give_disease(mob/living/T in GLOB.mob_living_list)
 	set category = "Admin.Fun"
 	set name = "Give Disease"
-	set desc = "Gives a Disease to a mob."
+	set desc = "Дает болезнь мобу."
 	if(!istype(T))
 		to_chat(src, "<span class='notice'>You can only give a disease to a mob of type /mob/living.</span>", confidential = TRUE)
 		return
@@ -840,7 +840,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/object_say(obj/O in world)
 	set category = "Admin.Events"
 	set name = "OSay"
-	set desc = "Makes an object say something."
+	set desc = "Заставляет объект что-то сказать."
 	var/message = input(usr, "What do you want the message to be?", "Make Sound") as text | null
 	if(!message)
 		return
@@ -866,7 +866,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/deadmin()
 	set name = "Deadmin"
 	set category = "Admin"
-	set desc = "Shed your admin powers."
+	set desc = "Откажитесь от своих административных полномочий."
 
 	if(!holder)
 		return
@@ -884,7 +884,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/readmin()
 	set name = "Readmin"
 	set category = "Admin"
-	set desc = "Regain your admin powers."
+	set desc = "Восстановите свои административные полномочия."
 
 	var/datum/admins/A = GLOB.deadmins[ckey]
 
@@ -909,7 +909,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/populate_world(amount = 50 as num)
 	set name = "Populate World"
 	set category = "Debug.7) Testing"
-	set desc = "(\"Amount of mobs to create\") Populate the world with test mobs."
+	set desc = "(\"Количество мобов для создания\") Заселите мир тестовыми мобами."
 
 	if (amount > 0)
 		var/area/area
@@ -943,7 +943,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/toggle_AI_interact()
 	set name = "Toggle Admin AI Interact"
 	set category = "Admin.Game"
-	set desc = "Allows you to interact with most machines as an AI would as a ghost"
+	set desc = "Позволяет вам взаимодействовать с большинством машин, как ИИ в роли призрака."
 
 	AI_Interact = !AI_Interact
 	if(mob && IsAdminGhost(mob))

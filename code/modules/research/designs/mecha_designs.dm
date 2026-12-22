@@ -4,7 +4,7 @@
 
 /datum/design/board/ripley_main
 	name = "APLU \"Ripley\" Central Control module"
-	desc = "Allows for the construction of a \"Ripley\" Central Control module."
+	desc = "Позволяет построить модуль центрального управления \"Ripley\"."
 	id = "ripley_main"
 	build_path = /obj/item/circuitboard/mecha/ripley/main
 	category = list("Exosuit Modules")
@@ -12,7 +12,7 @@
 
 /datum/design/board/ripley_peri
 	name = "APLU \"Ripley\" Peripherals Control module"
-	desc = "Allows for the construction of a  \"Ripley\" Peripheral Control module."
+	desc = "Позволяет построить модуль управления периферией \"Ripley\"."
 	id = "ripley_peri"
 	build_path = /obj/item/circuitboard/mecha/ripley/peripherals
 	category = list("Exosuit Modules")
@@ -20,7 +20,7 @@
 
 /datum/design/board/odysseus_main
 	name = "\"Odysseus\" Central Control module"
-	desc = "Allows for the construction of a \"Odysseus\" Central Control module."
+	desc = "Позволяет построить модуль центрального управления \"Odysseus\"."
 	id = "odysseus_main"
 	build_path = /obj/item/circuitboard/mecha/odysseus/main
 	category = list("Exosuit Modules")
@@ -28,7 +28,7 @@
 
 /datum/design/board/odysseus_peri
 	name = "\"Odysseus\" Peripherals Control module"
-	desc = "Allows for the construction of a \"Odysseus\" Peripheral Control module."
+	desc = "Позволяет построить модуль управления периферией \"Odysseus\"."
 	id = "odysseus_peri"
 	build_path = /obj/item/circuitboard/mecha/odysseus/peripherals
 	category = list("Exosuit Modules")
@@ -36,7 +36,7 @@
 
 /datum/design/board/gygax_main
 	name = "\"Gygax\" Central Control module"
-	desc = "Allows for the construction of a \"Gygax\" Central Control module."
+	desc = "Позволяет построить модуль центрального управления \"Gygax\"."
 	id = "gygax_main"
 	build_path = /obj/item/circuitboard/mecha/gygax/main
 	category = list("Exosuit Modules")
@@ -45,7 +45,7 @@
 
 /datum/design/board/gygax_peri
 	name = "\"Gygax\" Peripherals Control module"
-	desc = "Allows for the construction of a \"Gygax\" Peripheral Control module."
+	desc = "Позволяет построить модуль управления периферией \"Gygax\"."
 	id = "gygax_peri"
 	build_path = /obj/item/circuitboard/mecha/gygax/peripherals
 	category = list("Exosuit Modules")
@@ -54,7 +54,7 @@
 
 /datum/design/board/gygax_targ
 	name = "\"Gygax\" Weapons & Targeting Control module"
-	desc = "Allows for the construction of a \"Gygax\" Weapons & Targeting Control module."
+	desc = "Позволяет построить модуль \"Gygax\" управления оружием и наведением."
 	id = "gygax_targ"
 	build_path = /obj/item/circuitboard/mecha/gygax/targeting
 	category = list("Exosuit Modules")
@@ -63,7 +63,7 @@
 
 /datum/design/board/durand_main
 	name = "\"Durand\" Central Control module"
-	desc = "Allows for the construction of a \"Durand\" Central Control module."
+	desc = "Позволяет построить модуль центрального управления \"Durand\"."
 	id = "durand_main"
 	build_path = /obj/item/circuitboard/mecha/durand/main
 	category = list("Exosuit Modules")
@@ -72,7 +72,7 @@
 
 /datum/design/board/durand_peri
 	name = "\"Durand\" Peripherals Control module"
-	desc = "Allows for the construction of a \"Durand\" Peripheral Control module."
+	desc = "Позволяет построить модуль управления периферией \"Durand\"."
 	id = "durand_peri"
 	build_path = /obj/item/circuitboard/mecha/durand/peripherals
 	category = list("Exosuit Modules")
@@ -81,7 +81,7 @@
 
 /datum/design/board/durand_targ
 	name = "\"Durand\" Weapons & Targeting Control module"
-	desc = "Allows for the construction of a \"Durand\" Weapons & Targeting Control module."
+	desc = "Позволяет построить модуль \"Durand\" управления оружием и наведением."
 	id = "durand_targ"
 	build_path = /obj/item/circuitboard/mecha/durand/targeting
 	category = list("Exosuit Modules")
@@ -90,7 +90,7 @@
 
 /datum/design/board/honker_main
 	name = "\"H.O.N.K\" Central Control module"
-	desc = "Allows for the construction of a \"H.O.N.K\" Central Control module."
+	desc = "Позволяет построить модуль центрального управления \"H.O.N.K\"."
 	id = "honker_main"
 	build_path = /obj/item/circuitboard/mecha/honker/main
 	category = list("Exosuit Modules")
@@ -98,7 +98,7 @@
 
 /datum/design/board/honker_peri
 	name = "\"H.O.N.K\" Peripherals Control module"
-	desc = "Allows for the construction of a \"H.O.N.K\" Peripheral Control module."
+	desc = "Позволяет построить модуль управления периферией \"H.O.N.K\"."
 	id = "honker_peri"
 	build_path = /obj/item/circuitboard/mecha/honker/peripherals
 	category = list("Exosuit Modules")
@@ -106,7 +106,7 @@
 
 /datum/design/board/honker_targ
 	name = "\"H.O.N.K\" Weapons & Targeting Control module"
-	desc = "Allows for the construction of a \"H.O.N.K\" Weapons & Targeting Control module."
+	desc = "Позволяет построить модуль \"H.O.N.K\" управления оружием и наведением."
 	id = "honker_targ"
 	build_path = /obj/item/circuitboard/mecha/honker/targeting
 	category = list("Exosuit Modules")
@@ -114,7 +114,7 @@
 
 /datum/design/board/phazon_main
 	name = "\"Phazon\" Central Control module"
-	desc = "Allows for the construction of a \"Phazon\" Central Control module."
+	desc = "Позволяет построить модуль центрального управления \"Phazon\"."
 	id = "phazon_main"
 	materials = list(/datum/material/glass = 1000, /datum/material/bluespace = 100)
 	build_path = /obj/item/circuitboard/mecha/phazon/main
@@ -124,7 +124,7 @@
 
 /datum/design/board/phazon_peri
 	name = "\"Phazon\" Peripherals Control module"
-	desc = "Allows for the construction of a \"Phazon\" Peripheral Control module."
+	desc = "Позволяет построить модуль управления периферией \"Phazon\"."
 	id = "phazon_peri"
 	materials = list(/datum/material/glass = 1000, /datum/material/bluespace = 100)
 	build_path = /obj/item/circuitboard/mecha/phazon/peripherals
@@ -134,7 +134,7 @@
 
 /datum/design/board/phazon_targ
 	name = "\"Phazon\" Weapons & Targeting Control module"
-	desc = "Allows for the construction of a \"Phazon\" Weapons & Targeting Control module."
+	desc = "Позволяет построить модуль \"Phazon\" управления оружием и наведением."
 	id = "phazon_targ"
 	materials = list(/datum/material/glass = 1000, /datum/material/bluespace = 100)
 	build_path = /obj/item/circuitboard/mecha/phazon/targeting
@@ -148,7 +148,7 @@
 
 /datum/design/mech_scattershot
 	name = "Exosuit Weapon (LBX AC 10 \"Scattershot\")"
-	desc = "Allows for the construction of LBX AC 10."
+	desc = "Позволяет построить LBX AC 10."
 	id = "mech_scattershot"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/scattershot
@@ -159,7 +159,7 @@
 
 /datum/design/mech_seedscatter
 	name = "Exosuit Weapon (Melon Seed \"Scattershot\")"
-	desc = "Allows for the construction of Melon Seed Scattershot."
+	desc = "Позволяет изготовить Scattershot из семян дыни."
 	id = "mech_seedscatter"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/seedscatter
@@ -170,7 +170,7 @@
 
 /datum/design/mech_scattershot_ammo
 	name = "Scattershot Ammunition"
-	desc = "Ammunition for the LBX AC 10 and Melon Seed exosuit weapon."
+	desc = "Боеприпасы для LBX AC 10 и экзокостюма «Семя дыни»."
 	id = "mech_scattershot_ammo"
 	build_type = PROTOLATHE | MECHFAB
 	build_path = /obj/item/mecha_ammo/scattershot
@@ -182,7 +182,7 @@
 
 /datum/design/mech_carbine
 	name = "Exosuit Weapon (FNX-99 \"Hades\" Carbine)"
-	desc = "Allows for the construction of FNX-99 \"Hades\" Carbine."
+	desc = "Позволяет построить карабин FNX-99 \"Hades\"."
 	id = "mech_carbine"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/carbine
@@ -193,7 +193,7 @@
 
 /datum/design/mech_carbine_ammo
 	name = "FNX-99 Carbine Ammunition"
-	desc = "Ammunition for the FNX-99 \"Hades\" Carbine."
+	desc = "Боеприпасы для карабина FNX-99 \"Hades\"."
 	id = "mech_carbine_ammo"
 	build_type = PROTOLATHE | MECHFAB
 	build_path = /obj/item/mecha_ammo/incendiary
@@ -205,7 +205,7 @@
 
 /datum/design/mech_ion
 	name = "Exosuit Weapon (MKIV Ion Heavy Cannon)"
-	desc = "Allows for the construction of MKIV Ion Heavy Cannon."
+	desc = "Позволяет построить ионную тяжелую пушку MKIV."
 	id = "mech_ion"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/weapon/energy/ion
@@ -216,7 +216,7 @@
 
 /datum/design/mech_tesla
 	name = "Exosuit Weapon (MKI Tesla Cannon)"
-	desc = "Allows for the construction of MKI Tesla Cannon."
+	desc = "Позволяет построить пушку Тесла MKI."
 	id = "mech_tesla"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/weapon/energy/tesla
@@ -227,7 +227,7 @@
 
 /datum/design/mech_laser
 	name = "Exosuit Weapon (CH-PS \"Immolator\" Laser)"
-	desc = "Allows for the construction of CH-PS Laser."
+	desc = "Позволяет построить лазер CH-PS."
 	id = "mech_laser"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/weapon/energy/laser
@@ -238,7 +238,7 @@
 
 /datum/design/mech_laser_heavy
 	name = "Exosuit Weapon (CH-LC \"Solaris\" Laser Cannon)"
-	desc = "Allows for the construction of CH-LC Laser Cannon."
+	desc = "Позволяет построить лазерную пушку CH-LC."
 	id = "mech_laser_heavy"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/weapon/energy/laser/heavy
@@ -249,7 +249,7 @@
 
 /datum/design/mech_grenade_launcher
 	name = "Exosuit Weapon (SGL-6 Grenade Launcher)"
-	desc = "Allows for the construction of SGL-6 Grenade Launcher."
+	desc = "Позволяет построить гранатомет СГЛ-6."
 	id = "mech_grenade_launcher"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/launcher/flashbang
@@ -260,7 +260,7 @@
 
 /datum/design/mech_grenade_launcher_ammo
 	name = "SGL-6 Grenade Launcher Ammunition"
-	desc = "Ammunition for the SGL-6 Grenade Launcher."
+	desc = "Боеприпасы для гранатомета СГЛ-6."
 	id = "mech_grenade_launcher_ammo"
 	build_type = PROTOLATHE | MECHFAB
 	build_path = /obj/item/mecha_ammo/flashbang
@@ -272,7 +272,7 @@
 
 /datum/design/mech_missile_rack
 	name = "Exosuit Weapon (BRM-6 Missile Rack)"
-	desc = "Allows for the construction of an BRM-6 Breaching Missile Rack."
+	desc = "Позволяет построить ракетную стойку для прорыва БРМ-6."
 	id = "mech_missile_rack"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/breaching
@@ -283,7 +283,7 @@
 
 /datum/design/mech_missile_rack_ammo
 	name = "BRM-6 Missile Rack Ammunition"
-	desc = "Ammunition for the BRM-6 Missile Rack."
+	desc = "Боекомплект к ракетной стойке БРМ-6."
 	id = "mech_missile_rack_ammo"
 	build_type = PROTOLATHE | MECHFAB
 	build_path = /obj/item/mecha_ammo/missiles_br
@@ -295,7 +295,7 @@
 
 /datum/design/clusterbang_launcher
 	name = "Exosuit Module (SOB-3 Clusterbang Launcher)"
-	desc = "A weapon that violates the Geneva Convention at 3 rounds per minute"
+	desc = "Оружие, нарушающее Женевскую конвенцию, со скоростью 3 выстрела в минуту."
 	id = "clusterbang_launcher"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/launcher/flashbang/clusterbang
@@ -306,7 +306,7 @@
 
 /datum/design/clusterbang_launcher_ammo
 	name = "SOB-3 Clusterbang Launcher Ammunition"
-	desc = "Ammunition for the SOB-3 Clusterbang Launcher"
+	desc = "Боеприпасы для гранатомета SOB-3"
 	id = "clusterbang_launcher_ammo"
 	build_type = PROTOLATHE | MECHFAB
 	build_path = /obj/item/mecha_ammo/clusterbang
@@ -318,7 +318,7 @@
 
 /datum/design/mech_wormhole_gen
 	name = "Exosuit Module (Localized Wormhole Generator)"
-	desc = "An exosuit module that allows generating of small quasi-stable wormholes."
+	desc = "Модуль экзокостюма, позволяющий создавать небольшие квазистабильные червоточины."
 	id = "mech_wormhole_gen"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/wormhole_generator
@@ -328,7 +328,7 @@
 
 /datum/design/mech_teleporter
 	name = "Exosuit Module (Teleporter Module)"
-	desc = "An exosuit module that allows exosuits to teleport to any position in view."
+	desc = "Модуль экзокостюма, позволяющий экзокостюму телепортироваться в любую точку обзора."
 	id = "mech_teleporter"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/teleporter
@@ -338,7 +338,7 @@
 
 /datum/design/mech_rcd
 	name = "Exosuit Module (RCD Module)"
-	desc = "An exosuit-mounted Rapid Construction Device."
+	desc = "Устройство быстрого строительства, установленное в экзокостюме."
 	id = "mech_rcd"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/rcd
@@ -348,7 +348,7 @@
 
 /datum/design/mech_gravcatapult
 	name = "Exosuit Module (Gravitational Catapult Module)"
-	desc = "An exosuit mounted Gravitational Catapult."
+	desc = "Гравитационная катапульта, установленная на экзокостюме."
 	id = "mech_gravcatapult"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/gravcatapult
@@ -358,7 +358,7 @@
 
 /datum/design/mech_repair_droid
 	name = "Exosuit Module (Repair Droid Module)"
-	desc = "Automated Repair Droid. BEEP BOOP"
+	desc = "Автоматический ремонтный дроид. ЗВУКОВОЙ СИГНАЛ БУП"
 	id = "mech_repair_droid"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/repair_droid
@@ -368,7 +368,7 @@
 
 /datum/design/mech_energy_relay
 	name = "Exosuit Module (Tesla Energy Relay)"
-	desc = "Tesla Energy Relay"
+	desc = "Энергетическое реле Тесла"
 	id = "mech_energy_relay"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/tesla_energy_relay
@@ -378,7 +378,7 @@
 
 /datum/design/mech_ccw_armor
 	name = "Exosuit Module (Reactive Armor Booster Module)"
-	desc = "Exosuit-mounted armor booster."
+	desc = "Усилитель брони, установленный на экзокостюме."
 	id = "mech_ccw_armor"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/anticcw_armor_booster
@@ -388,7 +388,7 @@
 
 /datum/design/mech_proj_armor
 	name = "Exosuit Module (Reflective Armor Booster Module)"
-	desc = "Exosuit-mounted armor booster."
+	desc = "Усилитель брони, установленный на экзокостюме."
 	id = "mech_proj_armor"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/antiproj_armor_booster
@@ -398,7 +398,7 @@
 
 /datum/design/mech_diamond_drill
 	name = "Exosuit Module (Diamond Mining Drill)"
-	desc = "An upgraded version of the standard drill."
+	desc = "Модернизированная версия стандартной дрели."
 	id = "mech_diamond_drill"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/drill/diamonddrill
@@ -408,7 +408,7 @@
 
 /datum/design/mech_generator_nuclear
 	name = "Exosuit Module (ExoNuclear Reactor)"
-	desc = "Compact nuclear reactor module."
+	desc = "Компактный модуль ядерного реактора."
 	id = "mech_generator_nuclear"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/generator/nuclear
@@ -418,7 +418,7 @@
 
 /datum/design/mech_plasma_cutter
 	name = "Exosuit Module Design (217-D Heavy Plasma Cutter)"
-	desc = "A device that shoots resonant plasma bursts at extreme velocity. The blasts are capable of crushing rock and demolishing solid obstacles."
+	desc = "Устройство, стреляющее резонансными плазменными всплесками с огромной скоростью. Взрывы способны крушить скалы и разрушать твердые препятствия."
 	id = "mech_plasma_cutter"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/weapon/energy/plasma
@@ -428,7 +428,7 @@
 
 /datum/design/mech_taser
 	name = "Exosuit Weapon (PBT \"Pacifier\" Mounted Taser)"
-	desc = "A weapon for combat exosuits. Shoots non-lethal stunning electrodes."
+	desc = "Оружие для боевых экзокостюмов. Стреляет несмертельными оглушающими электродами."
 	id = "mech_taser"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/weapon/energy/taser
@@ -439,7 +439,7 @@
 
 /datum/design/mech_lmg
 	name = "Exosuit Weapon (\"Ultra AC 2\" LMG)"
-	desc = "A weapon for combat exosuits. Shoots a rapid, three shot burst."
+	desc = "Оружие для боевых экзокостюмов. Стреляет быстрой очередью из трех выстрелов."
 	id = "mech_lmg"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/lmg
@@ -450,7 +450,7 @@
 
 /datum/design/mech_lmg_ammo
 	name = "Ultra AC 2 Ammunition"
-	desc = "Ammunition for the Ultra AC 2 LMG"
+	desc = "Боеприпасы для Ultra AC 2 LMG"
 	id = "mech_lmg_ammo"
 	build_type = PROTOLATHE | MECHFAB
 	build_path = /obj/item/mecha_ammo/lmg
@@ -472,7 +472,7 @@
 
 /datum/design/mech_sleeper
 	name = "Exosuit Medical Equipment (Mounted Sleeper)"
-	desc = "Equipment for medical exosuits. A mounted sleeper that stabilizes patients and can inject reagents in the exosuit's reserves."
+	desc = "Оборудование для медицинских экзокостюмов. Установленное спальное место, которое стабилизирует пациентов и может вводить реагенты в резервы экзокостюма."
 	id = "mech_sleeper"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/medical/sleeper
@@ -482,7 +482,7 @@
 
 /datum/design/mech_syringe_gun
 	name = "Exosuit Medical Equipment (Syringe Gun)"
-	desc = "Equipment for medical exosuits. A chem synthesizer with syringe gun. Reagents inside are held in stasis, so no reactions will occur."
+	desc = "Оборудование для медицинских экзокостюмов. Химический синтезатор со шприцем-пистолетом. Реагенты внутри находятся в стазисе, поэтому никаких реакций не происходит."
 	id = "mech_syringe_gun"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/medical/syringe_gun
@@ -512,7 +512,7 @@
 
 /datum/design/ripleyupgrade
 	name = "Ripley MK-II Conversion Kit"
-	desc = "A pressurized canopy attachment kit for an Autonomous Power Loader Unit \"Ripley\" MK-I mecha, to convert it to the slower, but space-worthy MK-II design. This kit cannot be removed, once applied."
+	desc = "Комплект крепления герметичного купола для автономного силового погрузчика \"Ripley\" меха MK-I, позволяющий превратить его в более медленную, но пригодную для использования в космосе конструкцию MK-II. Этот комплект нельзя снять после применения."
 	id = "ripley_mk2_kit"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/ripleyupgrade
@@ -522,7 +522,7 @@
 
 /datum/design/combat_mech_beacon
 	name = "Combat Mech Beacon"
-	desc = "Combat Mech Beacon."
+	desc = "Боевой механический маяк."
 	id = "combat_mech_beacon"
 	build_type = PROTOLATHE
 	build_path = /obj/item/choice_beacon/vehicle/pact/mech/combat
@@ -534,7 +534,7 @@
 
 /datum/design/combat_mech_beacon/medical
 	name = "Medical Mech Beacon"
-	desc = "Medical Mech Beacon."
+	desc = "Медицинский механический маяк."
 	id = "medical_mech_beacon"
 	build_path = /obj/item/choice_beacon/vehicle/pact/mech/medical
 	materials = list(/datum/material/iron=175100, /datum/material/glass=36670, /datum/material/gold=8000, /datum/material/diamond=22000, /datum/material/titanium=10000, /datum/material/plasma=3000)
@@ -544,7 +544,7 @@
 
 /datum/design/combat_mech_beacon/cargo
 	name = "Cargo Mech Beacon"
-	desc = "Cargo Mech Beacon."
+	desc = "Грузовой механический маяк."
 	id = "cargo_mech_beacon"
 	build_path = /obj/item/choice_beacon/vehicle/pact/mech/cargo
 	materials = list(/datum/material/iron=180100, /datum/material/glass=15670, /datum/material/gold=2000, /datum/material/silver=23000, /datum/material/plasma=25000, /datum/material/diamond=6500, /datum/material/titanium=15000)
@@ -554,7 +554,7 @@
 
 /datum/design/combat_mech_beacon/engineer
 	name = "Engineer Mech Beacon"
-	desc = "Engineer Mech Beacon."
+	desc = "Инженер Механический Маяк."
 	id = "engineer_mech_beacon"
 	build_path = /obj/item/choice_beacon/vehicle/pact/mech/engineer
 	materials = list(/datum/material/iron=180100, /datum/material/glass=12170, /datum/material/gold=22000, /datum/material/silver=23000, /datum/material/plasma=25000, /datum/material/diamond=6500)

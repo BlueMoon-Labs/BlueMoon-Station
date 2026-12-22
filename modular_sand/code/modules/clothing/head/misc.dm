@@ -1,6 +1,6 @@
 /obj/item/clothing/head/slouch_hat
 	name = "Slouch hat"
-	desc = "An Australian Military slouch hat with one side turned up... Smells faintly of Kangaroos."
+	desc = "Кепка австралийских военных с поднятой одной стороной... Слегка пахнет кенгуру."
 	icon = 'modular_sand/icons/obj/clothing/hats.dmi'
 	icon_state = "slouch"
 	item_state = "slouch"
@@ -9,7 +9,7 @@
 
 /obj/item/clothing/head/lawdog
 	name = "Law dog"
-	desc = "Hat of the old west law bringers like bass reeves and wyatt erp."
+	desc = "Шляпа носителей закона Старого Запада, таких как Басс Ривз и Уятт Эрп."
 	icon = 'modular_sand/icons/obj/clothing/hats.dmi'
 	icon_state = "lawdog"
 	item_state = "lawdog"
@@ -18,7 +18,7 @@
 
 /obj/item/clothing/head/gunfighter
 	name = "Gun fighter"
-	desc = "One hell of a bastard wears this hat upon their head... with its hat band made out of bullet casings folks can tell you mean business."
+	desc = "Один чертов ублюдок носит эту шляпу на голове... с лентой на шляпе, сделанной из гильз, люди могут сказать вам, что это серьезный бизнес."
 	icon = 'modular_sand/icons/obj/clothing/hats.dmi'
 	icon_state = "gunfighter"
 	item_state = "gunfighter"

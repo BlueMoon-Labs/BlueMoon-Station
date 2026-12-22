@@ -1,6 +1,6 @@
 /obj/structure/trap
 	name = "IT'S A TRAP"
-	desc = "Stepping on me is a guaranteed bad day."
+	desc = "Наступить на меня — гарантированно плохой день."
 	icon = 'icons/obj/hand_of_god_structures.dmi'
 	icon_state = "trap"
 	density = FALSE
@@ -82,7 +82,7 @@
 
 /obj/structure/trap/stun
 	name = "shock trap"
-	desc = "A trap that will shock and render you immobile. You'd better avoid it."
+	desc = "Ловушка, которая шокирует и обездвижит вас. Вам лучше избегать этого."
 	icon_state = "trap-shock"
 	var/stun_time = 100
 
@@ -92,7 +92,7 @@
 
 /obj/structure/trap/fire
 	name = "flame trap"
-	desc = "A trap that will set you ablaze. You'd better avoid it."
+	desc = "Ловушка, которая вас подожжет. Вам лучше избегать этого."
 	icon_state = "trap-fire"
 
 /obj/structure/trap/fire/trap_effect(mob/living/L)
@@ -106,7 +106,7 @@
 
 /obj/structure/trap/chill
 	name = "frost trap"
-	desc = "A trap that will chill you to the bone. You'd better avoid it."
+	desc = "Ловушка, которая проморозит вас до костей. Вам лучше избегать этого."
 	icon_state = "trap-frost"
 
 /obj/structure/trap/chill/trap_effect(mob/living/L)
@@ -118,7 +118,7 @@
 
 /obj/structure/trap/damage
 	name = "earth trap"
-	desc = "A trap that will summon a small earthquake, just for you. You'd better avoid it."
+	desc = "Ловушка, которая вызовет небольшое землетрясение специально для вас. Вам лучше избегать этого."
 	icon_state = "trap-earth"
 
 
@@ -135,7 +135,7 @@
 
 /obj/structure/trap/ward
 	name = "divine ward"
-	desc = "A divine barrier, It looks like you could destroy it with enough effort, or wait for it to dissipate..."
+	desc = "Божественный барьер. Похоже, его можно разрушить, приложив достаточно усилий, или подождать, пока он рассеется..."
 	icon_state = "ward"
 	density = TRUE
 	time_between_triggers = 1200 //Exists for 2 minutes
@@ -146,7 +146,7 @@
 
 /obj/structure/trap/cult
 	name = "unholy trap"
-	desc = "A trap that rings with unholy energy. You think you hear... chittering?"
+	desc = "Ловушка, наполненная нечестивой энергией. Думаешь, ты слышишь... щебетание?"
 	icon_state = "trap-cult"
 
 /obj/structure/trap/cult/trap_effect(mob/living/L)
@@ -160,7 +160,7 @@
 //fugitive traps
 /obj/structure/trap/stun/hunter
 	name = "bounty trap"
-	desc = "A trap that only goes off when a fugitive steps on it, announcing the location and stunning the target. You'd better avoid it."
+	desc = "Ловушка, которая срабатывает только тогда, когда на нее наступает беглец, объявляя местоположение и оглушая цель. Вам лучше избегать этого."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "bounty_trap_on"
 	stun_time = 200
@@ -200,7 +200,7 @@
 
 /obj/item/bountytrap
 	name = "bounty trap"
-	desc = "A trap that only goes off when a fugitive steps on it, announcing the location and stunning the target. It's currently inactive."
+	desc = "Ловушка, которая срабатывает только тогда, когда на нее наступает беглец, объявляя местоположение и оглушая цель. В настоящее время он неактивен."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "bounty_trap_off"
 	var/obj/structure/trap/stun/hunter/stored_trap

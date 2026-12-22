@@ -4,7 +4,7 @@
 /datum/bioware
 	var/name = "Generic Bioware"
 	var/mob/living/carbon/human/owner
-	var/desc = "If you see this something's wrong, warn a coder."
+	var/desc = "Если вы видите, что что-то не так, предупредите программиста."
 	var/active = FALSE
 	var/mod_type = BIOWARE_GENERIC
 

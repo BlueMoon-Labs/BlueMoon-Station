@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/food/snacks/sandwich
 	name = "sandwich"
-	desc = "A grand creation of meat, cheese, bread, and several leaves of lettuce! Arthur Dent would be proud."
+	desc = "Великолепное творение из мяса, сыра, хлеба и нескольких листьев салата! Артур Дент гордился бы."
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "sandwich"
 	trash = /obj/item/trash/plate
@@ -12,7 +12,7 @@
 
 /obj/item/reagent_containers/food/snacks/toastedsandwich
 	name = "toasted sandwich"
-	desc = "Now if you only had a pepper bar."
+	desc = "Вот если бы у вас был только перец."
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "toastedsandwich"
 	trash = /obj/item/trash/plate
@@ -23,7 +23,7 @@
 
 /obj/item/reagent_containers/food/snacks/baconlettucetomato
 	name = "blt sandwich"
-	desc = "The classic bacon, lettuce tomato sandwich."
+	desc = "Классический сэндвич с беконом и помидорами."
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "blt"
 	trash = /obj/item/trash/plate
@@ -34,7 +34,7 @@
 
 /obj/item/reagent_containers/food/snacks/grilledcheese
 	name = "grilled cheese sandwich"
-	desc = "Goes great with Tomato soup!"
+	desc = "Прекрасно сочетается с томатным супом!"
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "toastedsandwich"
 	trash = /obj/item/trash/plate
@@ -45,7 +45,7 @@
 
 /obj/item/reagent_containers/food/snacks/jellysandwich
 	name = "jelly sandwich"
-	desc = "You wish you had some peanut butter to go with this..."
+	desc = "Вам бы хотелось иметь с этим немного арахисового масла..."
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "jellysandwich"
 	trash = /obj/item/trash/plate
@@ -65,7 +65,7 @@
 
 /obj/item/reagent_containers/food/snacks/jellysandwich/pbj
 	name = "\improper PB & J sandwich"
-	desc = "A grand creation of peanut butter, jelly and bread! An all-american classic."
+	desc = "Великолепное творение из арахисового масла, желе и хлеба! Полностью американская классика."
 	icon_state = "pbjsandwich"
 	tastes = list("bread" = 1, "jelly" = 1, "peanuts" = 1)
 
@@ -81,7 +81,7 @@
 
 /obj/item/reagent_containers/food/snacks/peanutbutter_sandwich
 	name = "peanut butter sandwich"
-	desc = "You wish you had some jelly to go with this..."
+	desc = "Вам бы хотелось иметь к этому немного желе..."
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "peanutbuttersandwich"
 	trash = /obj/item/trash/plate
@@ -92,7 +92,7 @@
 
 /obj/item/reagent_containers/food/snacks/notasandwich
 	name = "not-a-sandwich"
-	desc = "Something seems to be wrong with this, you can't quite figure what. Maybe it's his moustache."
+	desc = "Кажется, что-то здесь не так, вы не можете понять, что именно. Может быть, это его усы."
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "notasandwich"
 	trash = /obj/item/trash/plate
@@ -103,7 +103,7 @@
 
 /obj/item/reagent_containers/food/snacks/jelliedtoast
 	name = "jellied toast"
-	desc = "A slice of toast covered with delicious jam."
+	desc = "Кусочек тоста, покрытый вкусным джемом."
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "jellytoast"
 	trash = /obj/item/trash/plate
@@ -123,7 +123,7 @@
 
 /obj/item/reagent_containers/food/snacks/peanut_buttertoast
 	name = "peanut butter toast"
-	desc = "A slice of toast covered with delicious peanut butter."
+	desc = "Кусочек тоста, покрытый вкуснейшим арахисовым маслом."
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "peanutbuttertoast"
 	trash = /obj/item/trash/plate
@@ -136,7 +136,7 @@
 
 /obj/item/reagent_containers/food/snacks/twobread
 	name = "two bread"
-	desc = "This seems awfully bitter."
+	desc = "Это кажется ужасно горьким."
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "twobread"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 2)
@@ -146,7 +146,7 @@
 
 /obj/item/reagent_containers/food/snacks/tuna_sandwich
 	name = "tuna sandwich"
-	desc = "Both a salad and a sandwich in one."
+	desc = "И салат, и бутерброд в одном."
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "tunasandwich"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 12, /datum/reagent/consumable/nutriment/vitamin = 4)
@@ -156,7 +156,7 @@
 
 /obj/item/reagent_containers/food/snacks/meatballsub
 	name = "meatball sub"
-	desc = "At some point, you need to be the chief sub."
+	desc = "В какой-то момент вам придется стать старшим заместителем."
 	icon = 'icons/obj/food/food.dmi'
 	icon_state = "meatballsub"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 12, /datum/reagent/consumable/nutriment/vitamin = 4)

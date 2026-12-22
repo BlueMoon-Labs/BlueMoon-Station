@@ -67,7 +67,7 @@ GLOBAL_LIST_EMPTY(attackby_recipes)
 /obj/machinery/power/manufacturing
 	icon = 'modular_bluemoon/icons/obj/machines/crafter.dmi'
 	name = "base manufacture receiving type"
-	desc = "this shouldnt exist"
+	desc = "этого не должно существовать"
 	density = TRUE
 	var/may_be_moved = TRUE
 
@@ -147,7 +147,7 @@ GLOBAL_LIST_EMPTY(attackby_recipes)
 
 /obj/machinery/power/manufacturing/crafter
 	name = "factorio crafter"
-	desc = "Assembles (crafts) the set recipe until it runs out of resources. Only resources on it will be used."
+	desc = "Собирает (создает) набор рецептов до тех пор, пока не закончатся ресурсы. Будут использоваться только ресурсы на нем."
 	icon_state = "crafter"
 	density = FALSE
 	circuit = /obj/item/circuitboard/machine/manucrafter
@@ -488,7 +488,7 @@ GLOBAL_LIST_EMPTY(attackby_recipes)
 
 /obj/machinery/power/manufacturing/crafter/cooker
 	name = "cooking crafter"
-	desc = "Cooks the set recipe until it runs out of resources. Only resources on it will be used. Use multitool to set the recipe."
+	desc = "Готовит по установленному рецепту, пока не закончатся ресурсы. Будут использоваться только ресурсы на нем. Используйте мультитул, чтобы установить рецепт."
 	icon_state = "crafter"
 	circuit = /obj/item/circuitboard/machine/manucrafter/cooker
 

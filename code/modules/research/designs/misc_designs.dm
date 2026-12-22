@@ -4,7 +4,7 @@
 
 /datum/design/health_hud
 	name = "Health Scanner HUD"
-	desc = "A heads-up display that scans the humans in view and provides accurate data about their health status."
+	desc = "Проекционный дисплей, который сканирует людей в поле зрения и предоставляет точные данные о состоянии их здоровья."
 	id = "health_hud"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 500)
@@ -14,7 +14,7 @@
 
 /datum/design/health_hud_night
 	name = "Night Vision Health Scanner HUD"
-	desc = "An advanced medical head-up display that allows doctors to find patients in complete darkness."
+	desc = "Усовершенствованный медицинский проекционный дисплей, позволяющий врачам находить пациентов в полной темноте."
 	id = "health_hud_night"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 600, /datum/material/glass = 600, /datum/material/uranium = 1000, /datum/material/silver = 350)
@@ -24,7 +24,7 @@
 
 /datum/design/security_hud
 	name = "Security HUD"
-	desc = "A heads-up display that scans the humans in view and provides accurate data about their ID status."
+	desc = "Проекционный дисплей, который сканирует людей в поле зрения и предоставляет точные данные об их идентификационном статусе."
 	id = "security_hud"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 500)
@@ -34,7 +34,7 @@
 
 /datum/design/security_hud_night
 	name = "Night Vision Security HUD"
-	desc = "A heads-up display which provides id data and vision in complete darkness."
+	desc = "Проекционный дисплей, предоставляющий идентификационные данные и обзор в полной темноте."
 	id = "security_hud_night"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 600, /datum/material/glass = 600, /datum/material/uranium = 1000, /datum/material/gold = 350)
@@ -44,7 +44,7 @@
 
 /datum/design/diagnostic_hud
 	name = "Diagnostic HUD"
-	desc = "A HUD used to analyze and determine faults within robotic machinery."
+	desc = "HUD, используемый для анализа и определения неисправностей роботизированного оборудования."
 	id = "diagnostic_hud"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 500)
@@ -54,7 +54,7 @@
 
 /datum/design/diagnostic_hud_night
 	name = "Night Vision Diagnostic HUD"
-	desc = "Upgraded version of the diagnostic HUD designed to function during a power failure."
+	desc = "Модернизированная версия диагностического HUD, предназначенная для работы во время сбоя питания."
 	id = "diagnostic_hud_night"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 600, /datum/material/glass = 600, /datum/material/uranium = 1000, /datum/material/plasma = 300)
@@ -64,7 +64,7 @@
 
 /datum/design/sci_goggles
 	name = "Science Goggles"
-	desc = "Goggles fitted with a portable analyzer capable of determining the research worth of an item or components of a machine."
+	desc = "Очки, оснащенные портативным анализатором, способным определить исследовательскую ценность предмета или компонентов машины."
 	id = "scigoggles"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 500)
@@ -74,7 +74,7 @@
 
 /datum/design/mesons
 	name = "Optical Meson Scanners"
-	desc = "Used by engineering and mining staff to see basic structural and terrain layouts through walls, regardless of lighting condition."
+	desc = "Используется инженерами и горнодобывающими специалистами для просмотра основных структурных планов и рельефа местности через стены, независимо от условий освещения."
 	id = "mesons"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 500)
@@ -84,7 +84,7 @@
 
 /datum/design/engine_goggles
 	name = "Engineering Scanner Goggles"
-	desc = "Goggles used by engineers. The Meson Scanner mode lets you see basic structural and terrain layouts through walls, regardless of lighting condition. The T-ray Scanner mode lets you see underfloor objects such as cables and pipes."
+	desc = "Очки, используемые инженерами. Режим мезонного сканера позволяет вам видеть основные структурные схемы и схемы местности через стены, независимо от условий освещения. Режим рентгеновского сканера позволяет видеть объекты под полом, такие как кабели и трубы."
 	id = "engine_goggles"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 500, /datum/material/plasma = 100)
@@ -94,7 +94,7 @@
 
 /datum/design/tray_goggles
 	name = "Optical T-Ray Scanners"
-	desc = "Used by engineering staff to see underfloor objects such as cables and pipes."
+	desc = "Используется инженерным персоналом для обнаружения объектов под полом, таких как кабели и трубы."
 	id = "tray_goggles"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 500)
@@ -104,7 +104,7 @@
 
 /datum/design/nvgmesons
 	name = "Night Vision Optical Meson Scanners"
-	desc = "Prototype meson scanners fitted with an extra sensor which amplifies the visible light spectrum and overlays it to the UHD display."
+	desc = "Прототипы мезонных сканеров оснащены дополнительным датчиком, который усиливает спектр видимого света и накладывает его на UHD-дисплей."
 	id = "nvgmesons"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 600, /datum/material/glass = 600, /datum/material/plasma = 350, /datum/material/uranium = 1000)
@@ -114,7 +114,7 @@
 
 /datum/design/night_vision_goggles
 	name = "Night Vision Goggles"
-	desc = "Goggles that let you see through darkness unhindered."
+	desc = "Очки, которые позволяют беспрепятственно видеть в темноте."
 	id = "night_vision_goggles"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 600, /datum/material/glass = 600, /datum/material/plasma = 350, /datum/material/uranium = 1000)
@@ -124,7 +124,7 @@
 
 /datum/design/prescription_kit
 	name = "Prescription Lens Kit"
-	desc = "A do-it-yourself kit that lets you add a prescription overlay to any HUDs or other eyewear. Even the ones that shouldn't."
+	desc = "Комплект «сделай сам», который позволяет добавить накладку с рецептом на любой HUD или другие очки. Даже те, которые не должны."
 	id = "prescription_kit"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 200, /datum/material/silver = 100) // silver because i guess all the prescription HUDs had it?
@@ -138,7 +138,7 @@
 
 /datum/design/welding_mask
 	name = "Welding Gas Mask"
-	desc = "A gas mask with built in welding goggles and face shield. Looks like a skull, clearly designed by a nerd."
+	desc = "Противогаз со встроенными сварочными очками и защитной маской. Выглядит как череп, явно созданный ботаником."
 	id = "weldingmask"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 3000, /datum/material/glass = 1000)
@@ -148,7 +148,7 @@
 
 /datum/design/bright_helmet
 	name = "Workplace-Ready Firefighter Helmet"
-	desc = "By applying state of the art lighting technology to a fire helmet with industry standard photo-chemical hardening methods, this hardhat will protect you from robust workplace hazards."
+	desc = "Благодаря применению современной технологии освещения в пожарной каске с использованием стандартных методов фотохимической закалки эта каска защитит вас от серьезных опасностей на рабочем месте."
 	id = "bright_helmet"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 4000, /datum/material/glass = 1000, /datum/material/plastic = 3000, /datum/material/silver = 500)
@@ -158,7 +158,7 @@
 
 /datum/design/mauna_mug
 	name = "Mauna Mug"
-	desc = "This awesome mug will ensure your coffee never stays cold!"
+	desc = "Эта потрясающая кружка гарантирует, что ваш кофе никогда не остынет!"
 	id = "mauna_mug"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/glass = 100)
@@ -167,7 +167,7 @@
 
 /datum/design/rolling_table
 	name = "Rolly poly"
-	desc = "We duct-taped some wheels to the bottom of a table. It's goddamn science alright?"
+	desc = "Мы приклеили скотчем несколько колесиков к нижней части стола. Это чертова наука, ясно?"
 	id = "rolling_table"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 4000)
@@ -177,7 +177,7 @@
 
 /datum/design/portaseeder
 	name = "Portable Seed Extractor"
-	desc = "For the enterprising botanist on the go. Less efficient than the stationary model, it creates one seed per plant."
+	desc = "Для предприимчивого ботаника. Менее эффективная, чем стационарная модель, она создает одно семя на растение."
 	id = "portaseeder"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/glass = 400)
@@ -187,7 +187,7 @@
 
 /datum/design/flora_gun
 	name = "Floral Somatoray"
-	desc = "A tool that discharges controlled radiation which induces mutation in plant cells. Harmless to other organic life."
+	desc = "Инструмент, который испускает контролируемое излучение, вызывающее мутации в растительных клетках. Безвреден для другой органической жизни."
 	id = "flora_gun"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 2000, /datum/material/glass = 500, /datum/material/uranium = 2000)
@@ -197,7 +197,7 @@
 
 /datum/design/emptybottle
 	name = "Glass Bottle"
-	desc = "A small, empty bottle for storing liquids."
+	desc = "Маленькая пустая бутылочка для хранения жидкостей."
 	id = "emptyglassbottle"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 400)
@@ -207,7 +207,7 @@
 
 /datum/design/largeemptybottle
 	name = "Large Glass Bottle"
-	desc = "A large, empty bottle for storing liquids."
+	desc = "Большая пустая бутылка для хранения жидкостей."
 	id = "largeemptyglassbottle"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 2000)
@@ -217,7 +217,7 @@
 
 /datum/design/emptypitcher
 	name = "Pitcher"
-	desc = "A large Pitcher to hold vast amounts of liquid."
+	desc = "Большой кувшин для хранения большого количества жидкости."
 	id = "emptypitcher"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 3600)
@@ -227,7 +227,7 @@
 
 /datum/design/air_horn
 	name = "Air Horn"
-	desc = "Damn son, where'd you find this?"
+	desc = "Блин, сынок, где ты это нашел?"
 	id = "air_horn"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 4000, /datum/material/bananium = 1000)
@@ -237,7 +237,7 @@
 
 /datum/design/magboots
 	name = "Magnetic Boots"
-	desc = "Magnetic boots, often used during extravehicular activity to ensure the user remains safely attached to the vehicle."
+	desc = "Магнитные ботинки, часто используемые во время выхода в открытый космос, чтобы гарантировать, что пользователь остается надежно прикрепленным к транспортному средству."
 	id = "magboots"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 4500, /datum/material/silver = 1500, /datum/material/gold = 2500)
@@ -247,7 +247,7 @@
 
 /datum/design/sci_goggles
 	name = "Science Goggles"
-	desc = "Goggles fitted with a portable analyzer capable of determining the research worth of an item or components of a machine."
+	desc = "Очки, оснащенные портативным анализатором, способным определить исследовательскую ценность предмета или компонентов машины."
 	id = "scigoggles"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 500)
@@ -257,7 +257,7 @@
 
 /datum/design/diskplantgene
 	name = "Plant Data Disk"
-	desc = "A disk for storing plant genetic data."
+	desc = "Диск для хранения генетических данных растений."
 	id = "diskplantgene"
 	build_type = PROTOLATHE | AUTOLATHE
 	materials = list(/datum/material/iron=200, /datum/material/glass=100)
@@ -267,7 +267,7 @@
 
 /datum/design/roastingstick
 	name = "Advanced Roasting Stick"
-	desc = "A roasting stick for cooking sausages in exotic ovens."
+	desc = "Палочка для жарки колбас в экзотических печах."
 	id = "roastingstick"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron=1000, /datum/material/glass=500, /datum/material/bluespace = 250)
@@ -277,7 +277,7 @@
 
 /datum/design/locator
 	name = "Bluespace Locator"
-	desc = "Used to track portable teleportation beacons and targets with embedded tracking implants."
+	desc = "Используется для отслеживания переносных телепортационных маяков и целей со встроенными имплантатами слежения."
 	id = "locator"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron=1000, /datum/material/glass=500, /datum/material/silver = 500)
@@ -287,7 +287,7 @@
 
 /datum/design/donksoft_refill
 	name = "Donksoft Toy Vendor Refill"
-	desc = "A refill canister for Donksoft Toy Vendors."
+	desc = "Канистра для заправки для продавцов игрушек Donksoft."
 	id = "donksoft_refill"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 25000, /datum/material/glass = 15000, /datum/material/plasma = 20000, /datum/material/gold = 10000, /datum/material/silver = 10000)
@@ -296,7 +296,7 @@
 
 /datum/design/eng_gloves
 	name = "Tinkers Gloves"
-	desc = "Overdesigned engineering gloves that have automated construction subroutines dialed in, allowing for faster construction while worn."
+	desc = "Усовершенствованные инженерные перчатки, в которые включены автоматические строительные подпрограммы, позволяющие быстрее строить во время ношения."
 	id = "eng_gloves"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron=2000, /datum/material/silver=1500, /datum/material/gold = 1000)
@@ -328,7 +328,7 @@
 
 /datum/design/broom
 	name = "Broom"
-	desc = "Just your everyday standard broom."
+	desc = "Просто ваша повседневная стандартная метла."
 	id = "broom"
 	build_type = PROTOLATHE | AUTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/glass = 600)
@@ -338,7 +338,7 @@
 
 /datum/design/mop
 	name = "Mop"
-	desc = "Just your everyday standard mop."
+	desc = "Просто ваша повседневная стандартная швабра."
 	id = "mop"
 	build_type = PROTOLATHE | AUTOLATHE
 	materials = list(/datum/material/iron = 1200, /datum/material/glass = 100)
@@ -348,7 +348,7 @@
 
 /datum/design/advmop
 	name = "Advanced Mop"
-	desc = "An upgraded mop with a large internal capacity for holding water or other cleaning chemicals."
+	desc = "Модернизированная швабра с большой внутренней емкостью для воды и других чистящих средств."
 	id = "advmop"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 2500, /datum/material/glass = 200)
@@ -377,7 +377,7 @@
 
 /datum/design/light_replacer
 	name = "Light Replacer"
-	desc = "A device to automatically replace lights. Refill with working light bulbs."
+	desc = "Устройство для автоматической замены ламп. Заправить рабочие лампочки."
 	id = "light_replacer"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1500, /datum/material/silver = 150, /datum/material/glass = 3000)
@@ -387,7 +387,7 @@
 
 /datum/design/light_replacer_blue
 	name = "Bluespace Light Replacer"
-	desc = "A device to automatically replace lights at a distance. Refill with working light bulbs."
+	desc = "Устройство для автоматической замены света на расстоянии. Заправить рабочие лампочки."
 	id = "light_replacer_blue"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1500, /datum/material/silver = 150, /datum/material/glass = 3000, /datum/material/bluespace = 300)
@@ -397,7 +397,7 @@
 
 /datum/design/normtrash
 	name = "Trashbag"
-	desc = "It's a bag for trash, you put garbage in it."
+	desc = "Это мешок для мусора, в него складываешь мусор."
 	id = "normtrash"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 2000)
@@ -407,7 +407,7 @@
 
 /datum/design/blutrash
 	name = "Trashbag of Holding"
-	desc = "An advanced trash bag with bluespace properties; capable of holding a plethora of garbage."
+	desc = "Усовершенствованный мешок для мусора с блюспейс свойствами; способен вместить огромное количество мусора."
 	id = "blutrash"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/gold = 1500, /datum/material/uranium = 250, /datum/material/bluespace = 1200)
@@ -417,7 +417,7 @@
 
 /datum/design/buffer
 	name = "(janicart) Floor Buffer Upgrade"
-	desc = "A floor buffer that can be attached to vehicular janicarts."
+	desc = "Напольный буфер, который можно прикрепить к автомобильным тележкам."
 	id = "buffer"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 3000, /datum/material/glass = 200)
@@ -427,7 +427,7 @@
 
 /datum/design/vacuum
 	name = "(janicart) Vacuum upgrade"
-	desc = "A vacuum that can be attached to vehicular janicarts."
+	desc = "Пылесос, который можно прикрепить к автомобильным тележкам."
 	id = "vacuum"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 3000, /datum/material/glass = 200)
@@ -437,7 +437,7 @@
 
 /datum/design/paint_remover
 	name = "Paint Remover"
-	desc = "Removes stains from the floor, and not much else."
+	desc = "Удаляет пятна с пола, и не более того."
 	id = "paint_remover"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000)
@@ -448,7 +448,7 @@
 
 /datum/design/beartrap
 	name = "Bear Trap"
-	desc = "A trap used to catch space bears and other legged creatures."
+	desc = "Ловушка, используемая для ловли космических медведей и других четвероногих существ."
 	id = "beartrap"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 5000, /datum/material/titanium = 1000)
@@ -462,7 +462,7 @@
 
 /datum/design/holosign
 	name = "Holographic Sign Projector"
-	desc = "A holograpic projector used to project various warning signs."
+	desc = "Голографический проектор, используемый для проецирования различных предупреждающих знаков."
 	id = "holosign"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 2000, /datum/material/glass = 1000)
@@ -472,7 +472,7 @@
 
 /datum/design/holosignsec
 	name = "Security Holobarrier Projector"
-	desc = "A holographic projector that creates holographic security barriers."
+	desc = "Голографический проектор, создающий голографические барьеры безопасности."
 	id = "holosignsec"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 5000, /datum/material/glass = 1000, /datum/material/gold = 1000, /datum/material/silver = 1000)
@@ -482,7 +482,7 @@
 
 /datum/design/holosignengi
 	name = "Engineering Holobarrier Projector"
-	desc = "A holographic projector that creates holographic engineering barriers."
+	desc = "Голографический проектор, создающий голографические инженерные барьеры."
 	id = "holosignengi"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 5000, /datum/material/glass = 1000, /datum/material/gold = 1000, /datum/material/silver = 1000)
@@ -492,7 +492,7 @@
 
 /datum/design/holosignatmos
 	name = "ATMOS Holofan Projector"
-	desc = "A holographic projector that creates holographic barriers that prevent changes in atmospheric conditions."
+	desc = "Голографический проектор, создающий голографические барьеры, предотвращающие изменения атмосферных условий."
 	id = "holosignatmos"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 5000, /datum/material/glass = 1000, /datum/material/gold = 1000, /datum/material/silver = 1000)
@@ -522,7 +522,7 @@
 
 /datum/design/holosigncombifan
 	name = "ATMOS Holo-Combifan Projector"
-	desc = "A holographic projector that creates holographic barriers that prevent changes in atmospheric and temperature conditions."
+	desc = "Голографический проектор, создающий голографические барьеры, предотвращающие изменения атмосферного и температурного режима."
 	id = "holosigncombifan"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 7500, /datum/material/glass = 2500, /datum/material/silver = 2500, /datum/material/gold = 2500, /datum/material/titanium = 1750)
@@ -532,7 +532,7 @@
 
 /datum/design/forcefield_projector
 	name = "Forcefield Projector"
-	desc = "A device which can project temporary forcefields to seal off an area."
+	desc = "Устройство, которое может создавать временные силовые поля для изоляции области."
 	id = "forcefield_projector"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 2500, /datum/material/glass = 1000)
@@ -546,7 +546,7 @@
 
 /datum/design/quantum_keycard
 	name = "Quantum Keycard"
-	desc = "Allows for the construction of a quantum keycard."
+	desc = "Позволяет создать квантовую карту-ключ."
 	id = "quantum_keycard"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 500, /datum/material/iron = 500, /datum/material/silver = 500, /datum/material/bluespace = 1000)
@@ -556,7 +556,7 @@
 
 /datum/design/anomaly_neutralizer
 	name = "Anomaly Neutralizer"
-	desc = "An advanced tool capable of instantly neutralizing anomalies, designed to capture the fleeting aberrations created by the engine."
+	desc = "Усовершенствованный инструмент, способный мгновенно нейтрализовать аномалии, предназначенный для улавливания мимолетных отклонений, создаваемых двигателем."
 	id = "anomaly_neutralizer"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 2000, /datum/material/gold = 2000, /datum/material/plasma = 5000, /datum/material/uranium = 2000)
@@ -566,7 +566,7 @@
 
 /datum/design/pHmeter
 	name = "Chemical Analyser"
-	desc = "A a electrode attached to a small circuit box that will tell you the pH of a solution."
+	desc = "Электрод, прикрепленный к небольшой электрической коробке, которая будет сообщать вам pH раствора."
 	id   = "pHmeter"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/silver = 100, /datum/material/plastic = 100)
@@ -580,7 +580,7 @@
 
 /datum/design/reactive_armour
 	name = "Reactive Armour Shell"
-	desc = "An experimental suit of armour capable of utilizing an implanted anomaly core to protect the user."
+	desc = "Экспериментальный доспех, способный использовать имплантированное аномальное ядро для защиты пользователя."
 	id = "reactive_armour"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 10000, /datum/material/diamond = 5000, /datum/material/uranium = 8000, /datum/material/silver = 4500, /datum/material/gold = 5000)
@@ -590,7 +590,7 @@
 
 /datum/design/knight_armour
 	name = "Knight Armour"
-	desc = "A royal knight's favorite garments. Can be trimmed by any friendly person."
+	desc = "Любимая одежда королевского рыцаря. Обрезать может любой дружелюбный человек."
 	id = "knight_armour"
 	build_type = AUTOLATHE
 	materials = list(MAT_CATEGORY_RIGID = 10000)
@@ -599,7 +599,7 @@
 
 /datum/design/knight_helmet
 	name = "Knight Helmet"
-	desc = "A royal knight's favorite hat. If you hold it upside down it's actually a bucket."
+	desc = "Любимая шляпа королевского рыцаря. Если держать его вверх дном, то это на самом деле ведро."
 	id = "knight_helmet"
 	build_type = AUTOLATHE
 	materials = list(MAT_CATEGORY_RIGID = 5000)
@@ -612,7 +612,7 @@
 
 /datum/design/seclite
 	name = "Seclite"
-	desc = "A robust flashlight used by security."
+	desc = "Прочный фонарик, используемый службой безопасности."
 	id = "seclite"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 2500)
@@ -622,7 +622,7 @@
 
 /datum/design/detective_scanner
 	name = "Forensic Scanner"
-	desc = "Used to remotely scan objects and biomass for DNA and fingerprints. Can print a report of the findings."
+	desc = "Используется для удаленного сканирования объектов и биомассы на предмет ДНК и отпечатков пальцев. Могу распечатать отчет о результатах."
 	id = "detective_scanner"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 5000, /datum/material/glass = 1000, /datum/material/gold = 2500, /datum/material/silver = 2000)
@@ -632,7 +632,7 @@
 
 /datum/design/pepperspray
 	name = "Pepper Spray"
-	desc = "Manufactured by UhangInc, used to blind and down an opponent quickly. Printed pepper sprays do not contain reagents."
+	desc = "Произведено UhangInc, используется для быстрого ослепления и подавления противника. Печатные перцовые баллончики не содержат реагентов."
 	id = "pepperspray"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 5000, /datum/material/glass = 1000)
@@ -642,7 +642,7 @@
 
 /datum/design/bola_energy
 	name = "Energy Bola"
-	desc = "A specialized hard-light bola designed to ensnare fleeing criminals and aid in arrests."
+	desc = "Специализированная бола с жестким светом, предназначенная для поимки убегающих преступников и помощи в арестах."
 	id = "bola_energy"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/silver = 500, /datum/material/plasma = 500, /datum/material/titanium = 500)
@@ -652,7 +652,7 @@
 
 /datum/design/body_camera
 	name = "Body Camera"
-	desc = "A specialized camera to carry on your suit"
+	desc = "Специализированная камера, которую можно носить с собой в костюме."
 	id = "body_camera"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/glass = 400, /datum/material/gold = 200)
@@ -662,7 +662,7 @@
 
 /datum/design/zipties
 	name = "Zipties"
-	desc = "Plastic, disposable zipties that can be used to restrain temporarily but are destroyed after use."
+	desc = "Пластиковые одноразовые застежки-молнии, которые можно использовать для временной фиксации, но они уничтожаются после использования."
 	id = "zipties"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 250)
@@ -672,7 +672,7 @@
 
 /datum/design/evidencebag
 	name = "Evidence Bag"
-	desc = "An empty evidence bag."
+	desc = "Пустой мешок для улик."
 	id = "evidencebag"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 100)
@@ -686,7 +686,7 @@
 
 /datum/design/meteor_defence
 	name = "Meteor Defence"
-	desc = "A blue print of a early model of the Meteor defence turret."
+	desc = "Чертеж ранней модели защитной башни «Метеор»."
 	id = "meteor_defence"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 50000, /datum/material/glass = 50000, /datum/material/silver = 8500, /datum/material/gold = 8500, /datum/material/titanium = 7500, /datum/material/uranium = 7500)
@@ -696,7 +696,7 @@
 
 /datum/design/meteor_disk
 	name = "Meteor Defence Upgrade Disk"
-	desc = "A disk containing debugging programming to solve and monitor meteors more effectively."
+	desc = "Диск, содержащий отладочные программы для более эффективного обнаружения и мониторинга метеоров."
 	id = "meteor_disk"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1500, /datum/material/glass = 1500, /datum/material/silver = 2500, /datum/material/gold = 1000)
@@ -706,7 +706,7 @@
 
 /datum/design/board/meteor_console
 	name = "Computer Design (Meteor Satellite Console)"
-	desc = "Allows for the construction of circuit boards used to build a new Meteor Satellite monitor console."
+	desc = "Позволяет создавать печатные платы, используемые для сборки новой консоли монитора Meteor Satellite."
 	id = "meteor_console"
 	build_path = /obj/item/circuitboard/computer/sat_control
 	category = list("Computer Boards")
@@ -742,7 +742,7 @@
 
 /datum/design/oxygen_tank
 	name = "Oxygen Tank"
-	desc = "An empty oxygen tank."
+	desc = "Пустой кислородный баллон."
 	id = "oxygen_tank"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 2000)
@@ -752,7 +752,7 @@
 
 /datum/design/plasma_tank
 	name = "Plasma Tank"
-	desc = "An empty plasma tank."
+	desc = "Пустой плазменный резервуар."
 	id = "plasma_tank"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 2000)
@@ -762,7 +762,7 @@
 
 /datum/design/emergency_oxygen
 	name = "Emergency Oxygen Tank"
-	desc = "A small emergency oxygen tank."
+	desc = "Небольшой аварийный кислородный баллон."
 	id = "emergency_oxygen"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000)
@@ -772,7 +772,7 @@
 
 /datum/design/plasma_belt_tank
 	name = "Plasmaman Belt Tank"
-	desc = "A small tank of plasma for plasmamen."
+	desc = "Небольшой резервуар плазмы для плазмамены."
 	id = "plasmaman_tank_belt"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000)
@@ -782,7 +782,7 @@
 
 /datum/design/emergency_oxygen_engi
 	name = "Engineering Emergency Oxygen Tank"
-	desc = "An emergency oxygen tank for engineers."
+	desc = "Аварийный кислородный баллон для инженеров."
 	id = "emergency_oxygen_engi"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/titanium = 300)
@@ -827,7 +827,7 @@
 
 /datum/design/shuttle_speed_upgrade
 	name = "Shuttle Route Optimisation Upgrade"
-	desc = "A disk that allows for calculating shorter routes when inserted into a flight control console."
+	desc = "Диск, позволяющий рассчитывать более короткие маршруты, если его вставить в консоль управления полетом."
 	id = "disk_shuttle_route"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/glass = 1000)
@@ -837,7 +837,7 @@
 
 /datum/design/shuttle_speed_upgrade_hyper
 	name = "Shuttle Bluespace Hyperlane Optimisation Upgrade"
-	desc = "A disk that allows for calculating shorter routes when inserted into a flight control console. This one abuses bluespace hyperlanes for increased efficiency."
+	desc = "Диск, позволяющий рассчитывать более короткие маршруты, если его вставить в консоль управления полетом. Здесь злоупотребляют блюспейс-гиперполосами для повышения эффективности."
 	id = "disk_shuttle_route_hyper"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/glass = 1000)
@@ -847,7 +847,7 @@
 
 /datum/design/shuttle_speed_upgrade_void
 	name = "Shuttle Voidspace Optimisation Upgrade"
-	desc = "A disk that allows for calculating shorter routes when inserted into a flight control console. This one access voidspace for increased efficiency."
+	desc = "Диск, позволяющий рассчитывать более короткие маршруты, если его вставить в консоль управления полетом. Это доступ к пустотному пространству для повышения эффективности."
 	id = "disk_shuttle_route_void"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/glass = 1000)
@@ -861,7 +861,7 @@
 
 /datum/design/encryptionkey_sec
 	name = "Security Radio Encryption Key"
-	desc = "An encryption key for a radio headset!"
+	desc = "Ключ шифрования для радиогарнитуры!"
 	id = "encryptionkey_sec"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/glass = 100)
@@ -871,7 +871,7 @@
 
 /datum/design/encryptionkey_eng
 	name = "Engineering Radio Encryption Key"
-	desc = "An encryption key for a radio headset!"
+	desc = "Ключ шифрования для радиогарнитуры!"
 	id = "encryptionkey_eng"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/glass = 100)
@@ -881,7 +881,7 @@
 
 /datum/design/encryptionkey_med
 	name = "Medical Radio Encryption Key"
-	desc = "An encryption key for a radio headset!"
+	desc = "Ключ шифрования для радиогарнитуры!"
 	id = "encryptionkey_med"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/glass = 100)
@@ -891,7 +891,7 @@
 
 /datum/design/encryptionkey_medsci
 	name = "Medical Research Radio Encryption Key"
-	desc = "An encryption key for a radio headset!"
+	desc = "Ключ шифрования для радиогарнитуры!"
 	id = "encryptionkey_medsci"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/glass = 100)
@@ -901,7 +901,7 @@
 
 /datum/design/encryptionkey_sci
 	name = "Science Radio Encryption Key"
-	desc = "An encryption key for a radio headset!"
+	desc = "Ключ шифрования для радиогарнитуры!"
 	id = "encryptionkey_sci"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/glass = 100)
@@ -911,7 +911,7 @@
 
 /datum/design/encryptionkey_cargo
 	name = "Сargo Radio Encryption Key"
-	desc = "An encryption key for a radio headset!"
+	desc = "Ключ шифрования для радиогарнитуры!"
 	id = "encryptionkey_cargo"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/glass = 100)
@@ -921,7 +921,7 @@
 
 /datum/design/encryptionkey_mining
 	name = "Mining Radio Encryption Key"
-	desc = "An encryption key for a radio headset!"
+	desc = "Ключ шифрования для радиогарнитуры!"
 	id = "encryptionkey_mining"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/glass = 100)
@@ -931,7 +931,7 @@
 
 /datum/design/encryptionkey_service
 	name = "Service Radio Encryption Key"
-	desc = "An encryption key for a radio headset!"
+	desc = "Ключ шифрования для радиогарнитуры!"
 	id = "encryptionkey_service"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/glass = 100)

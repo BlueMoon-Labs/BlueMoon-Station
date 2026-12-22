@@ -1,6 +1,6 @@
 /obj/machinery/launchpad
 	name = "bluespace launchpad"
-	desc = "A bluespace pad able to thrust matter through bluespace, teleporting it to or from nearby locations."
+	desc = "Блюспейс-панель, способная проталкивать материю через блюспейс, телепортируя ее в близлежащие места или из них."
 	icon = 'icons/obj/telescience.dmi'
 	icon_state = "lpad-idle"
 	use_power = TRUE
@@ -207,7 +207,7 @@
 //Starts in the briefcase. Don't spawn this directly, or it will runtime when closing.
 /obj/machinery/launchpad/briefcase
 	name = "briefcase launchpad"
-	desc = "A portable bluespace pad able to thrust matter through bluespace, teleporting it to or from nearby locations. Controlled via remote."
+	desc = "Портативная блюспейс-панель, способная проталкивать материю через блюспейс, телепортируя ее в близлежащие места или из них. Управляется через пульт."
 	icon_state = "blpad-idle"
 	icon_teleport = "blpad-beam"
 	anchored = FALSE
@@ -304,7 +304,7 @@
 
 /obj/item/launchpad_remote
 	name = "folder"
-	desc = "A folder."
+	desc = "Папка."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "folder"
 	w_class = WEIGHT_CLASS_SMALL

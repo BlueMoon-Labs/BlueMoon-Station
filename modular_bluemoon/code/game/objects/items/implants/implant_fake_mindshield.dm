@@ -116,7 +116,7 @@
 
 /obj/item/implantcase/fake_mindshield
 	name = "implant case - 'Mindshield'"
-	desc = "A glass case containing a mindshield implant."
+	desc = "Стеклянный ящик с имплантатом мысленного щита."
 	imp_type = /obj/item/implant/fake_mindshield
 
 /obj/item/storage/box/syndie_kit/imp_fake_mindshield

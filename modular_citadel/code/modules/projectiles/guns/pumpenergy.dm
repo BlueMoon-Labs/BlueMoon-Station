@@ -5,7 +5,7 @@
 /obj/item/gun/energy/pumpaction		//parent object with all procs defined under. Useless in-game, but VERY important codewise
 	icon_state = "blaster"
 	name = "pump-action particle blaster"
-	desc = "A pump action energy gun that requires manual racking to charge supercapacitors."
+	desc = "Энергетическая пушка помпового действия, требующая ручной перестановки для зарядки суперконденсаторов."
 	icon = 'modular_citadel/icons/obj/guns/pumpactionblaster.dmi'
 	cell_type = /obj/item/stock_parts/cell/pumpaction
 	var/recentpump = 0 // to prevent spammage
@@ -114,7 +114,7 @@
 /obj/item/gun/energy/pumpaction/blaster
 	icon_state = "blaster"
 	name = "pump-action particle blaster"
-	desc = "A non-lethal pump-action particle blaster with an overdrive firing mode. Requires manual racking after every shot to charge an integral bank of supercapacitors."
+	desc = "Нелетальный помповый бластер с ускоренным режимом стрельбы. Требуется ручная перестановка после каждого выстрела для зарядки встроенной батареи суперконденсаторов."
 	item_state = "particleblaster"
 	lefthand_file = 'modular_citadel/icons/mob/inhands/guns_lefthand.dmi'
 	righthand_file = 'modular_citadel/icons/mob/inhands/guns_righthand.dmi'
@@ -127,7 +127,7 @@
 /obj/item/gun/energy/pumpaction/defender
 	icon_state = "defender"
 	name = "particle defender"
-	desc = "A pump-action particle blaster with a unique particle focusing chamber optimized for decisive de-escalation. Requires manual racking after every shot to charge an integral bank of supercapacitors."
+	desc = "Помповый бластер частиц с уникальной камерой фокусировки частиц, оптимизированной для решительной деэскалации. Требуется ручная перестановка после каждого выстрела для зарядки встроенной батареи суперконденсаторов."
 	item_state = "particleblaster"
 	lefthand_file = 'modular_citadel/icons/mob/inhands/guns_lefthand.dmi'
 	righthand_file = 'modular_citadel/icons/mob/inhands/guns_righthand.dmi'

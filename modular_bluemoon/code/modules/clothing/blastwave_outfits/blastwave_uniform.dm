@@ -1,6 +1,6 @@
 /obj/item/clothing/under/blastwave
 	name = "blastwave uniform"
-	desc = "An utilitarian uniform of rugged warfare."
+	desc = "Утилитарная форма суровой войны."
 	icon = 'modular_bluemoon/icons/obj/clothing/blastwave_uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/uniform_digi.dmi'

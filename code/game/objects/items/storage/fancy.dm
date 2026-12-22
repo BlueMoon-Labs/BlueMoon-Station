@@ -66,7 +66,7 @@
 
 /obj/item/storage/fancy/donut_box
 	name = "donut box"
-	desc = "Mmm. Donuts."
+	desc = "Ммм. Пончики."
 	icon = 'icons/obj/food/donut.dmi'
 	icon_state = "donutbox_inner"
 	icon_type = "donut"
@@ -135,7 +135,7 @@
 	lefthand_file = 'icons/mob/inhands/misc/food_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/misc/food_righthand.dmi'
 	name = "egg box"
-	desc = "A carton for containing eggs."
+	desc = "Коробка для яиц."
 	spawn_type = /obj/item/reagent_containers/food/snacks/egg
 
 /obj/item/storage/fancy/egg_box/ComponentInitialize()
@@ -162,7 +162,7 @@
 
 /obj/item/storage/fancy/candle_box
 	name = "candle pack"
-	desc = "A pack of red candles."
+	desc = "Пачка красных свечей."
 	icon = 'icons/obj/candle.dmi'
 	icon_state = "candlebox5"
 	icon_type = "candle"
@@ -185,7 +185,7 @@
 ////////////
 /obj/item/storage/fancy/cigarettes
 	name = "\improper Space Cigarettes packet"
-	desc = "The most popular brand of cigarettes, sponsors of the Space Olympics."
+	desc = "Самая популярная марка сигарет, спонсор Космической Олимпиады."
 	icon = 'icons/obj/cigarettes.dmi'
 	icon_state = "cig"
 	item_state = "cigpacket"
@@ -207,7 +207,7 @@
 		attached_coupon = null
 		spawn_coupon = FALSE
 		name = "discarded cigarette packet"
-		desc = "An old cigarette packet with the back torn off, worth less than nothing now."
+		desc = "Старая сигаретная пачка с оторванной задней частью, которая сейчас стоит меньше ничего."
 		var/datum/component/storage/STR = GetComponent(/datum/component/storage)
 		STR.max_items = 0
 		return
@@ -289,73 +289,73 @@
 
 /obj/item/storage/fancy/cigarettes/dromedaryco
 	name = "\improper DromedaryCo packet"
-	desc = "A packet of six imported DromedaryCo cancer sticks. A label on the packaging reads, \"Wouldn't a slow death make a change?\""
+	desc = "Упаковка из шести импортных раковых палочек DromedaryCo. Этикетка на упаковке гласит: \" Разве медленная смерть не изменит ситуацию? \""
 	icon_state = "dromedary"
 	spawn_type = /obj/item/clothing/mask/cigarette/dromedary
 
 /obj/item/storage/fancy/cigarettes/cigpack_uplift
 	name = "\improper Uplift Smooth packet"
-	desc = "Your favorite brand, now menthol flavored."
+	desc = "Ваша любимая марка, теперь со вкусом ментола."
 	icon_state = "uplift"
 	spawn_type = /obj/item/clothing/mask/cigarette/uplift
 
 /obj/item/storage/fancy/cigarettes/cigpack_robust
 	name = "\improper Robust packet"
-	desc = "Smoked by the robust."
+	desc = "Копченый крепкий."
 	icon_state = "robust"
 	spawn_type = /obj/item/clothing/mask/cigarette/robust
 
 /obj/item/storage/fancy/cigarettes/cigpack_robustgold
 	name = "\improper Robust Gold packet"
-	desc = "Smoked by the truly robust."
+	desc = "Курят по-настоящему крепкие."
 	icon_state = "robustg"
 	spawn_type = /obj/item/clothing/mask/cigarette/robustgold
 
 /obj/item/storage/fancy/cigarettes/cigpack_carp
 	name = "\improper Carp Classic packet"
-	desc = "Since 2313."
+	desc = "С 2313."
 	icon_state = "carp"
 	spawn_type = /obj/item/clothing/mask/cigarette/carp
 
 /obj/item/storage/fancy/cigarettes/cigpack_syndicate
 	name = "cigarette packet"
-	desc = "An obscure brand of cigarettes."
+	desc = "Малоизвестная марка сигарет."
 	icon_state = "syndie"
 	spawn_type = /obj/item/clothing/mask/cigarette/syndicate
 
 /obj/item/storage/fancy/cigarettes/cigpack_midori
 	name = "\improper Midori Tabako packet"
-	desc = "You can't understand the runes, but the packet smells funny."
+	desc = "Руны не разберешь, но пакетик странно пахнет."
 	icon_state = "midori"
 	spawn_type = /obj/item/clothing/mask/cigarette/rollie/nicotine
 
 /obj/item/storage/fancy/cigarettes/cigpack_shadyjims
 	name = "\improper Shady Jim's Super Slims packet"
-	desc = "Is your weight slowing you down? Having trouble running away from gravitational singularities? Can't stop stuffing your mouth? Smoke Shady Jim's Super Slims and watch all that fat burn away. Guaranteed results!"
+	desc = "Ваш вес замедляет вас? Возникли проблемы с бегством от гравитационных сингулярностей? Не можешь перестать набивать рот? Выкурите Super Slims от Shady Jim и наблюдайте, как сгорает весь жир. Гарантированный результат!"
 	icon_state = "shadyjim"
 	spawn_type = /obj/item/clothing/mask/cigarette/shadyjims
 
 /obj/item/storage/fancy/cigarettes/cigpack_xeno
 	name = "\improper Xeno Filtered packet"
-	desc = "Loaded with 100% pure slime. And also nicotine."
+	desc = "Содержит 100% чистую слизь. А еще никотин."
 	icon_state = "slime"
 	spawn_type = /obj/item/clothing/mask/cigarette/xeno
 
 /obj/item/storage/fancy/cigarettes/cigpack_cannabis
 	name = "\improper Freak Brothers' Special packet"
-	desc = "A label on the packaging reads, \"Endorsed by Phineas, Freddy and Franklin.\""
+	desc = "На упаковке написано: \"Одобрено Финеасом, Фредди и Франклином.\""
 	icon_state = "midori"
 	spawn_type = /obj/item/clothing/mask/cigarette/rollie/cannabis
 
 /obj/item/storage/fancy/cigarettes/cigpack_mindbreaker
 	name = "\improper Leary's Delight packet"
-	desc = "Banned in over 36 galaxies."
+	desc = "Запрещен в более чем 36 галактиках."
 	icon_state = "shadyjim"
 	spawn_type = /obj/item/clothing/mask/cigarette/rollie/mindbreaker
 
 /obj/item/storage/fancy/rollingpapers
 	name = "rolling paper pack"
-	desc = "A pack of Nanotrasen brand rolling papers."
+	desc = "Пачка рулонной бумаги марки НаноТрейзен."
 	w_class = WEIGHT_CLASS_TINY
 	icon = 'icons/obj/cigarettes.dmi'
 	icon_state = "cig_paper_pack"
@@ -382,7 +382,7 @@
 //Derringer "Cigarettes"//
 /obj/item/storage/fancy/cigarettes/derringer
 	name = "\improper Robust packet"
-	desc = "Smoked by the robust."
+	desc = "Копченый крепкий."
 	icon_state = "robust"
 	spawn_type = /obj/item/gun/ballistic/derringer/traitor
 
@@ -416,14 +416,14 @@
 //For traitors with luck/class
 /obj/item/storage/fancy/cigarettes/derringer/gold
 	name = "\improper Robust Gold packet"
-	desc = "Smoked by the truly robust."
+	desc = "Курят по-настоящему крепкие."
 	icon_state = "robustg"
 	spawn_type = /obj/item/gun/ballistic/derringer/gold
 
 //For operatives, bound in a ka-tet.
 /obj/item/storage/fancy/cigarettes/derringer/midworld
 	name = "\improper Midworld's Lime Bend"
-	desc = "The wheel of Ka turns, Gunslinger."
+	desc = "Колесо Ка вращается, Стрелок."
 	icon_state = "slime"
 	spawn_type = /obj/item/gun/ballistic/derringer/nukeop
 
@@ -439,7 +439,7 @@
 //For Cargomen, looking for a good deal on arms, with no quarrels as to where they're from.
 /obj/item/storage/fancy/cigarettes/derringer/smuggled
 	name = "\improper Shady Jim's Super Slims packet"
-	desc = "If you get caught with this, we don't know you, capiche?"
+	desc = "Если тебя поймают на этом, мы тебя не узнаем, капиш?"
 	icon_state = "shadyjim"
 	spawn_type = /obj/item/gun/ballistic/derringer
 
@@ -457,7 +457,7 @@
 
 /obj/item/storage/fancy/cigarettes/cigars
 	name = "\improper premium cigar case"
-	desc = "A case of premium cigars. Very expensive."
+	desc = "Ящик сигар премиум-класса. Очень дорого."
 	icon = 'icons/obj/cigarettes.dmi'
 	icon_state = "cigarcase"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -489,13 +489,13 @@
 
 /obj/item/storage/fancy/cigarettes/cigars/cohiba
 	name = "\improper Cohiba Robusto cigar case"
-	desc = "A case of imported Cohiba cigars, renowned for their strong flavor."
+	desc = "Ящик импортных сигар Cohiba, известных своим сильным вкусом."
 	icon_state = "cohibacase"
 	spawn_type = /obj/item/clothing/mask/cigarette/cigar/cohiba
 
 /obj/item/storage/fancy/cigarettes/cigars/havana
 	name = "\improper premium Havanian cigar case"
-	desc = "A case of classy Havanian cigars."
+	desc = "Ящик классных гаванских сигар."
 	icon_state = "cohibacase"
 	spawn_type = /obj/item/clothing/mask/cigarette/cigar/havana
 
@@ -505,7 +505,7 @@
 
 /obj/item/storage/fancy/heart_box
 	name = "heart-shaped box"
-	desc = "A heart-shaped box for holding tiny chocolates."
+	desc = "Коробочка в форме сердца для хранения крошечных шоколадных конфет."
 	icon = 'icons/obj/food/containers.dmi'
 	item_state = "chocolatebox"
 	icon_state = "chocolatebox"
@@ -522,7 +522,7 @@
 
 /obj/item/storage/fancy/nugget_box
 	name = "nugget box"
-	desc = "A cardboard box used for holding chicken nuggies."
+	desc = "Картонная коробка, в которой хранятся куриные наггисы."
 	icon = 'icons/obj/food/containers.dmi'
 	icon_state = "nuggetbox"
 	icon_type = "nugget"
@@ -536,7 +536,7 @@
 
 /obj/item/storage/fancy/treat_box
 	name = "treat box"
-	desc = "A cardboard box used for holding dog treats."
+	desc = "Картонная коробка, в которой хранятся лакомства для собак."
 	icon = 'icons/obj/food/containers.dmi'
 	icon_state = "treatbox"
 	icon_type = "treat"
@@ -550,7 +550,7 @@
 
 /obj/item/storage/fancy/cracker_pack
 	name = "cracker pack"
-	desc = "A pack of delicious crackers. Keep away from parrots!"
+	desc = "Пачка вкусных крекеров. Держитесь подальше от попугаев!"
 	icon = 'icons/obj/food/containers.dmi'
 	icon_state = "crackerbox"
 	icon_type = "cracker"
@@ -568,7 +568,7 @@
 
 /obj/item/storage/fancy/ringbox
 	name = "ring box"
-	desc = "A tiny box covered in soft red felt made for holding rings."
+	desc = "Крошечная коробочка, покрытая мягким красным фетром, предназначенная для хранения колец."
 	icon = 'icons/obj/ring.dmi'
 	icon_state = "gold ringbox"
 	icon_type = "gold ring"

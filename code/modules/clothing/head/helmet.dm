@@ -1,6 +1,6 @@
 /obj/item/clothing/head/helmet
 	name = "Helmet"
-	desc = "Standard Security gear. Protects the head from impacts."
+	desc = "Стандартное охранное снаряжение. Защищает голову от ударов."
 	icon_state = "helmet"
 	item_state = "helmet"
 	armor_type = /datum/armor/beret_sec_and_brigdoc_and_helmet
@@ -119,8 +119,8 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/military
 	name = "Hounskull With Aventail"
-	desc = "A steel hounskull bascinet with a thick maille aventail secured to the inside. Just as a froggemund befits a knight in the tournaments, an \
-	aventailed bascinet befits a knight on the battlefield; unmatched in coverage, durability, and weight."
+	desc = "Стальной бацинет в форме черепа с толстой кольчужной бармицей, закрепленной внутри. Точно так же, как лягушка подобает рыцарю на турнирах, бацинет с хвостом \
+	подобает рыцарю на поле боя; не имеет себе равных по покрытию, долговечности и весу."
 	icon_state = "visaventail"
 	item_state = "visaventail"
 	flags_inv = HIDEEARS|HIDEEYES|HIDEFACE|HIDESNOUT
@@ -235,7 +235,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/knight/warlord
 	name = "golden barbute helmet"
-	desc = "There is no man behind the helmet, only a terrible thought."
+	desc = "За шлемом нет человека, только ужасная мысль."
 	icon_state = "warlord"
 	armor_type = /datum/armor/knight_warlord
 	flags_inv = HIDEEARS|HIDEEYES|HIDEFACE|HIDEMASK|HIDEHAIR|HIDEFACIALHAIR|HIDESNOUT
@@ -244,7 +244,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/nvg
 	name = "NVG Helmet"
-	desc = "Standard Security gear. Protects the head from impacts. Equipped with a night vision apparatus on the front edge."
+	desc = "Стандартное охранное снаряжение. Защищает голову от ударов. Оснащен прибором ночного видения на передней кромке."
 	icon_state = "helmetNVG"
 	item_state = "helmetNVG"
 	darkness_view = 8
@@ -254,7 +254,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/nvg/hecu
 	name = "Powered Combat Helmet with NVG"
-	desc = "A deprecated combat helmet developed during the early 21th century in Sol-3, with protections rated level III-A. Protects the head from impacts. Equipped with a night vision apparatus on the front edge."
+	desc = "Устаревший боевой шлем, разработанный в начале 21 века на Сол-3, с уровнем защиты III-A. Защищает голову от ударов. Оснащен прибором ночного видения на передней кромке."
 	icon = 'modular_bluemoon/icons/mob/clothing/hecu/hecucloth.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hecu/hecumob.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/hecu/hecumob_muzzled.dmi'
@@ -314,7 +314,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/alt
 	name = "bulletproof Helmet"
-	desc = "A bulletproof combat helmet that excels in protecting the wearer against traditional projectile weaponry and explosives to a minor extent."
+	desc = "Пуленепробиваемый боевой шлем, который в незначительной степени превосходно защищает владельца от традиционного метательного оружия и взрывчатых веществ."
 	icon_state = "helmetalt"
 	armor_type = /datum/armor/bulletproof
 	can_flashlight = TRUE
@@ -349,7 +349,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/old
 	name = "degrading Helmet"
-	desc = "Standard issue security helmet. Due to degradation the helmet's visor obstructs the users ability to see long distances."
+	desc = "Стандартный защитный шлем. Из-за износа козырек шлема мешает пользователю видеть на большие расстояния."
 	tint = 2
 	dynamic_hair_suffix = ""
 	dynamic_fhair_suffix = ""
@@ -358,7 +358,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/blueshirt
 	name = "peacekeeper's helmet"
-	desc = "A reliable, dark-tinted helmet reminding you that you <i>still</i> owe that engineer a beer."
+	desc = "Надежный темный шлем, напоминающий о том, что вы <i>все еще</i> должны этому инженеру пиво."
 	icon_state = "peacekeeper"
 	item_state = "peacekeeper"
 	custom_premium_price = PRICE_ABOVE_EXPENSIVE
@@ -375,13 +375,13 @@ GLOBAL_PROTECT(aventail_pride_colors)
 			RESKIN_ICON_STATE = "bluepeacekeeper",
 			RESKIN_ITEM_STATE = "bluepeacekeeper",
 			name = "peacekeeper's blue helmet",
-			desc = "A reliable, yet infamous blue-tinted helmet of every other international peacekeeping force you can think of."
+			desc = "Надежный, но печально известный синий шлем всех других международных миротворческих сил, о которых вы только можете подумать."
 		)
 	)
 
 /obj/item/clothing/head/helmet/riot
 	name = "riot helmet"
-	desc = "It's a helmet specifically designed to protect against close-range attacks."
+	desc = "Это шлем, специально разработанный для защиты от атак с близкого расстояния."
 	icon_state = "riot"
 	item_state = "helmet"
 	toggle_message = "You pull the visor down on"
@@ -433,7 +433,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/justice
 	name = "helmet of justice"
-	desc = "WEEEEOOO. WEEEEEOOO. WEEEEOOOO."
+	desc = "УЕЕЕЕЕЕЕЕЕЕЕЕЕЕЕ. УЕЕЕЕЕЕЕЕЕЕЕЕЕЕЕЕ. УЕЕЕЕЕЕЕЕЕЕЕЕЕЕЕТ."
 	icon_state = "justice"
 	toggle_message = "You turn off the lights on"
 	alt_toggle_message = "You turn on the lights on"
@@ -462,7 +462,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/justice/escape
 	name = "alarm Helmet"
-	desc = "WEEEEOOO. WEEEEEOOO. STOP THAT MONKEY. WEEEOOOO."
+	desc = "УЕЕЕЕЕЕЕЕЕЕЕЕЕЕЕ. УЕЕЕЕЕЕЕЕЕЕЕЕЕЕЕЕ. ОСТАНОВИТЕ ЭТУ ОБЕЗЬЯНУ. УЕЕЕЕЕЕЕЕЕЕЕЕЕЕТ."
 	icon_state = "justice2"
 	toggle_message = "You turn off the light on"
 	alt_toggle_message = "You turn on the light on"
@@ -471,7 +471,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/swat
 	name = "\improper SWAT Helmet"
-	desc = "An extremely robust, space-worthy helmet in a nefarious red and black stripe pattern."
+	desc = "Чрезвычайно прочный, достойный космоса шлем с гнусным узором в красно-черные полосы."
 	icon_state = "swatsyndie"
 	item_state = "swatsyndie"
 	can_flashlight = TRUE
@@ -488,7 +488,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/swat/nanotrasen
 	name = "\improper SWAT Helmet"
-	desc = "An extremely robust, space-worthy helmet with the Nanotrasen logo emblazoned on the top."
+	desc = "Чрезвычайно прочный, пригодный для использования в космосе шлем с логотипом НаноТрейзен сверху."
 	icon_state = "swat"
 	item_state = "swat"
 	dynamic_hair_suffix = ""
@@ -537,40 +537,40 @@ GLOBAL_PROTECT(aventail_pride_colors)
 //Commander
 /obj/item/clothing/head/helmet/swat/command
 	name = "\improper Emergency Response Team commander Helmet"
-	desc = "An in-atmosphere helmet worn by the commander of a Nanotrasen Emergency Response Team. Has blue highlights."
+	desc = "Атмосферный шлем командира группы экстренного реагирования НаноТрейзен. Имеет синие блики."
 	icon_state = "erthelmet_cmd"
 	mutantrace_variation = STYLE_MUZZLE
 
 //Security
 /obj/item/clothing/head/helmet/swat/security
 	name = "\improper Emergency Response Team security Helmet"
-	desc = "An in-atmosphere helmet worn by security members of the Nanotrasen Emergency Response Team. Has red highlights."
+	desc = "Шлем для работы в атмосфере, который носят сотрудники службы безопасности отряда реагирования на чрезвычайные ситуации НаноТрейзен. Имеет красные блики."
 	icon_state = "erthelmet_sec"
 	mutantrace_variation = STYLE_MUZZLE
 
 //Engineer
 /obj/item/clothing/head/helmet/swat/engineer
 	name = "\improper Emergency Response Team engineer Helmet"
-	desc = "An in-atmosphere helmet worn by engineering members of the Nanotrasen Emergency Response Team. Has orange highlights."
+	desc = "Шлем для работы в атмосфере, который носят инженеры группы реагирования на чрезвычайные ситуации НаноТрейзен. Имеет оранжевые блики."
 	icon_state = "erthelmet_eng"
 	mutantrace_variation = STYLE_MUZZLE
 
 //Medical
 /obj/item/clothing/head/helmet/swat/medical
 	name = "\improper Emergency Response Team medical Helmet"
-	desc = "A set of armor worn by medical members of the Nanotrasen Emergency Response Team. Has red and white highlights."
+	desc = "Комплект брони, который носят медики бригады экстренного реагирования НаноТрейзен. Имеет красные и белые блики."
 	icon_state = "erthelmet_med"
 	mutantrace_variation = STYLE_MUZZLE
 
 //Janitorial
 /obj/item/clothing/head/helmet/swat/janitor
 	name = "\improper Emergency Response Team janitor Helmet"
-	desc = "A set of armor worn by janitorial members of the Nanotrasen Emergency Response Team. Has red and white highlights."
+	desc = "Комплект брони, который носят санитары отряда экстренного реагирования НаноТрейзен. Имеет красные и белые блики."
 	icon_state = "erthelmet_jan"
 
 /obj/item/clothing/head/helmet/thunderdome
 	name = "\improper Thunderdome Helmet"
-	desc = "<i>'Let the battle commence!'</i>"
+	desc = "<i>'Да начнется битва!'</i>"
 	flags_inv = HIDEEARS|HIDEHAIR
 	dynamic_hair_suffix = ""
 	dynamic_fhair_suffix = ""
@@ -586,7 +586,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/roman
 	name = "\improper Roman Helmet"
-	desc = "An ancient helmet made of bronze and leather."
+	desc = "Древний шлем из бронзы и кожи."
 	flags_inv = HIDEEARS|HIDEHAIR
 	flags_cover = HEADCOVERSEYES
 	dynamic_hair_suffix = ""
@@ -600,22 +600,22 @@ GLOBAL_PROTECT(aventail_pride_colors)
 	dog_fashion = null
 
 /obj/item/clothing/head/helmet/roman/fake
-	desc = "An ancient helmet made of plastic and leather."
+	desc = "Древний шлем из пластика и кожи."
 	armor_type = /datum/armor/none
 
 /obj/item/clothing/head/helmet/roman/legionnaire
 	name = "\improper Roman legionnaire Helmet"
-	desc = "An ancient helmet made of bronze and leather. Has a red crest on top of it."
+	desc = "Древний шлем из бронзы и кожи. Наверху имеется красный гребень."
 	icon_state = "roman_c"
 	item_state = "roman_c"
 
 /obj/item/clothing/head/helmet/roman/legionnaire/fake
-	desc = "An ancient helmet made of plastic and leather. Has a red crest on top of it."
+	desc = "Древний шлем из пластика и кожи. Наверху имеется красный гребень."
 	armor_type = /datum/armor/none
 
 /obj/item/clothing/head/helmet/gladiator
 	name = "gladiator Helmet"
-	desc = "Ave, Imperator, morituri te salutant."
+	desc = "Славься, император! Идущие на смерть приветствуют тебя."
 	icon_state = "gladiator"
 	item_state = "gladiator"
 	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEHAIR
@@ -626,7 +626,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/redtaghelm
 	name = "red laser tag Helmet"
-	desc = "They have chosen their own end."
+	desc = "Они выбрали свой собственный конец."
 	icon_state = "redtaghelm"
 	flags_cover = HEADCOVERSEYES
 	clothing_flags = null
@@ -639,7 +639,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/bluetaghelm
 	name = "blue laser tag Helmet"
-	desc = "They'll need more men."
+	desc = "Им понадобится больше людей."
 	icon_state = "bluetaghelm"
 	clothing_flags = null
 	flags_cover = HEADCOVERSEYES
@@ -650,7 +650,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/knight
 	name = "medieval Helmet"
-	desc = "A classic metal helmet."
+	desc = "Классический металлический шлем."
 	icon_state = "knight_green"
 	item_state = "knight_green"
 	armor_type = /datum/armor/suit_riot
@@ -682,7 +682,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/knight/greyscale
 	name = "knight Helmet"
-	desc = "A classic medieval helmet, if you hold it upside down you could see that it's actually a bucket."
+	desc = "Классический средневековый шлем. Если держать его вверх тормашками, можно увидеть, что на самом деле это ведро."
 	icon_state = "knight_greyscale"
 	item_state = "knight_greyscale"
 	armor_type = /datum/armor/greyscale
@@ -690,7 +690,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/skull
 	name = "skull Helmet"
-	desc = "An intimidating tribal helmet, it doesn't look very comfortable."
+	desc = "Устрашающий племенной шлем, выглядит не очень удобным."
 	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE
 	flags_cover = HEADCOVERSEYES
 	armor_type = /datum/armor/skull
@@ -703,7 +703,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/infiltrator
 	name = "insidious Helmet"
-	desc = "An insidious armored combat helmet signed with Syndicate insignia. The visor is coated with a resistant paste guaranteed to withstand bright flashes perfectly."
+	desc = "Коварный бронированный боевой шлем, украшенный эмблемой Синдиката. Визор покрыт стойкой пастой, которая гарантированно отлично выдерживает яркие вспышки."
 	icon_state = "infiltrator"
 	item_state = "infiltrator"
 	armor_type = /datum/armor/head_infiltrator
@@ -779,7 +779,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 /obj/item/clothing/head/helmet/proc/toggle_helmlight()
 	set name = "Toggle Helmetlight"
 	set category = "Object"
-	set desc = "Click to toggle your helmet's attached flashlight."
+	set desc = "Нажмите, чтобы переключить фонарик, прикрепленный к вашему шлему."
 
 	if(!attached_light)
 		return
@@ -809,7 +809,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/durathread
 	name = "makeshift Helmet"
-	desc = "A hardhat with strips of leather and durathread for additional blunt protection."
+	desc = "Каска с полосками кожи и прочной нитью для дополнительной защиты от тупого оружия."
 	icon_state = "durathread"
 	item_state = "durathread"
 	armor_type = /datum/armor/durathread_headwear
@@ -817,7 +817,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/rus_helmet
 	name = "Russian Helmet"
-	desc = "It can hold a bottle of vodka."
+	desc = "В него можно положить бутылку водки."
 	alternate_screams = RUSSIAN_SCREAMS
 	icon_state = "rus_helmet"
 	item_state = "rus_helmet"
@@ -827,7 +827,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/rus_cap
 	name = "Russian Officer's Hat"
-	desc = "It can hold a bottle of vodka."
+	desc = "В него можно положить бутылку водки."
 	alternate_screams = RUSSIAN_SCREAMS
 	icon_state = "ruscap"
 	item_state = "ruscap"
@@ -847,7 +847,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/rus_ushanka
 	name = "Battle Ushanka"
-	desc = "100% bear."
+	desc = "100% медведь."
 	alternate_screams = RUSSIAN_SCREAMS
 	icon_state = "rus_ushanka"
 	item_state = "rus_ushanka"
@@ -860,7 +860,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/police
 	name = "police officer's hat"
-	desc = "A police officer's Hat. This hat emphasizes that you are THE LAW."
+	desc = "Фуражка полицейского. Эта шляпа подчеркивает, что вы – ЗАКОН."
 	icon_state = "policehelm"
 	dynamic_hair_suffix = ""
 	flags_inv = HIDEEARS

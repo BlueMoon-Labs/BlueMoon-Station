@@ -1,6 +1,6 @@
 /datum/design/bsrpd
 	name = "Bluespace Rapid Pipe Dispenser (BSRPD)"
-	desc = "A tool that can construct and deconstruct pipes on the fly."
+	desc = "Инструмент, который может создавать и разбирать трубы на лету."
 	id = "bsrpd"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 75000, /datum/material/glass = 37500, /datum/material/bluespace = 1000)
@@ -10,7 +10,7 @@
 
 /datum/design/computermath
 	name = "Problem Computer"
-	desc = "Solve math problems. Get them correct, get credits."
+	desc = "Решайте математические задачи. Сделайте их правильными, получите кредиты."
 	id = "computermath"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 250, /datum/material/glass = 250, /datum/material/plastic = 250)
@@ -20,7 +20,7 @@
 
 /datum/design/upgraded_welder
 	name = "Upgraded Industrial Welding Tool"
-	desc = "An upgraded welder based of the industrial welder."
+	desc = "Модернизированный сварочный аппарат на базе промышленного сварочного аппарата."
 	id = "upgraded_welder"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron=70, /datum/material/glass=120)

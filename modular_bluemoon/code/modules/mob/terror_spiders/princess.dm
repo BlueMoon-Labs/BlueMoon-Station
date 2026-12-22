@@ -10,7 +10,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/queen/princess
 	name = "Princess of Terror spider"
-	desc = "An enormous spider. It looks strangely cute and fluffy."
+	desc = "Огромный паук. Выглядит на удивление милым и пушистым."
 	ai_target_method = TS_DAMAGE_SIMPLE
 	icon_state = "terror_princess1"
 	icon_living = "terror_princess1"
@@ -76,17 +76,17 @@
 		icon_state = "terror_princess1"
 		icon_living = "terror_princess1"
 		icon_dead = "terror_princess1_dead"
-		desc = "An enormous spider. It looks strangely cute and fluffy, with soft pink fur covering most of its body."
+		desc = "Огромный паук. Он выглядит странно милым и пушистым, с нежно-розовым мехом, покрывающим большую часть его тела."
 	else if(brood_count < (spider_max_children /2))
 		icon_state = "terror_princess2"
 		icon_living = "terror_princess2"
 		icon_dead = "terror_princess2_dead"
-		desc = "An enormous spider. It used to look strangely cute and fluffy, but now the effect is spoiled by parts of its fur, which have turned an ominous blood red in color."
+		desc = "Огромный паук. Раньше он выглядел странно милым и пушистым, но теперь эффект портят части его меха, которые приобрели зловещий кроваво-красный цвет."
 	else
 		icon_state = "terror_princess3"
 		icon_living = "terror_princess3"
 		icon_dead = "terror_princess3_dead"
-		desc = "An enormous spider. Its entire body looks to be the color of dried blood."
+		desc = "Огромный паук. Все его тело имеет цвет засохшей крови."
 
 	if((brood_count + canlay) >= spider_max_children)
 		return

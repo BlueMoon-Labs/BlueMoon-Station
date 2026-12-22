@@ -618,7 +618,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = -32
 	},
 /obj/item/storage/secure/safe{
@@ -880,11 +880,11 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/bed/dogbed{
 	name = "cat bed";
-	desc = "A comfy-looking cat bed. You can even strap your pet in, in case the gravity turns off."
+	desc = "Удобная лежанка для кошки. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится."
 	},
 /mob/living/simple_animal/pet/cat{
 	name = "Jerry";
-	desc = "Tom is VERY amused.";
+	desc = "Том ОЧЕНЬ удивлен.";
 	gender = "male"
 	},
 /turf/open/floor/plasteel,
@@ -959,7 +959,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /turf/open/floor/circuit/telecomms/server,
 /area/science/server)
@@ -1322,7 +1322,7 @@
 	pixel_y = 14;
 	icon_state = "direction_upload";
 	name = "upload sign";
-	desc = "A direction sign, pointing out which way the station's AI Upload is."
+	desc = "Указатель направления, указывающий, в каком направлении находится загрузка ИИ станции."
 	},
 /obj/structure/sign/directions/engineering{
 	pixel_y = 7
@@ -3657,7 +3657,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = -32
 	},
 /turf/open/floor/plasteel,
@@ -3683,7 +3683,7 @@
 	pixel_x = -32;
 	icon_state = "pharmacy";
 	name = "Pharmacy sign";
-	desc = "A sign labelling an area containing pharmacy equipment."
+	desc = "Знак, обозначающий зону, где находится аптечное оборудование."
 	},
 /turf/open/floor/plasteel,
 /area/hallway/primary/tram/center)
@@ -4514,7 +4514,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = -32
 	},
 /turf/open/floor/plasteel,
@@ -6885,7 +6885,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/structure/cable/yellow{
@@ -6931,7 +6931,7 @@
 	pixel_y = 7;
 	icon_state = "direction_vault";
 	name = "vault sign";
-	desc = "A direction sign, pointing out which way the station's Vault is."
+	desc = "Указатель направления, указывающий, в какой стороне находится хранилище станции."
 	},
 /obj/structure/sign/directions/command{
 	dir = 8;
@@ -6980,7 +6980,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_x = 32
 	},
 /obj/effect/turf_decal/tile/blue/opposingcorners,
@@ -7370,7 +7370,7 @@
 	dir = 4;
 	icon_state = "chemdiamond";
 	name = "REACTIVE CHEMICALS sign";
-	desc = "A sign that warns of potentially reactive chemicals nearby, be they explosive, flammable, or acidic."
+	desc = "Знак, предупреждающий о наличии поблизости потенциально реактивных химических веществ, будь то взрывоопасные, легковоспламеняющиеся или кислотные."
 	},
 /obj/structure/chair/office/light,
 /obj/effect/landmark/start/chemist,
@@ -7516,7 +7516,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/item/fancy_pillow,
@@ -7587,7 +7587,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/showroomfloor,
@@ -8675,7 +8675,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = -32
 	},
 /turf/open/floor/plasteel/dark/smooth/small,
@@ -9398,7 +9398,7 @@
 	},
 /obj/machinery/elevator_control_panel/directional/south{
 	name = "Dumbwaiter control Panel";
-	desc = "A small control panel used to move the kitchen dumbwaiter up and down.";
+	desc = "Небольшая панель управления, используемая для перемещения кухонного кухонного лифта вверх и вниз.";
 	linked_elevator_id = "dumbwaiter_lift";
 	preset_destination_names = list("2"="Hydroponics", "3"="Kitchen")
 	},
@@ -10790,7 +10790,7 @@
 	pixel_y = 7;
 	icon_state = "direction_vault";
 	name = "vault sign";
-	desc = "A direction sign, pointing out which way the station's Vault is."
+	desc = "Указатель направления, указывающий, в какой стороне находится хранилище станции."
 	},
 /obj/structure/sign/directions/command{
 	dir = 8;
@@ -12010,7 +12010,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /turf/open/floor/carpet,
@@ -12894,7 +12894,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /turf/open/floor/glass,
@@ -12944,7 +12944,7 @@
 "dEO" = (
 /obj/structure/sign/warning/securearea{
 	name = "BOMB RANGE";
-	desc = "A warning sign which reads 'BOMB RANGE"
+	desc = "Предупреждающий знак с надписью «ПОЛИГОН БОМБ»."
 	},
 /turf/closed/wall,
 /area/science/test_area)
@@ -13499,7 +13499,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /obj/effect/landmark/event_spawn,
@@ -13513,7 +13513,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/machinery/light/directional/north,
@@ -14826,7 +14826,7 @@
 /obj/machinery/airalarm/directional/north,
 /obj/structure/noticeboard{
 	name = "detective notice board";
-	desc = "A board for linking evidence to crimes.";
+	desc = "Доска для привязки улик к преступлениям.";
 	pixel_x = 32;
 	dir = 8
 	},
@@ -14944,7 +14944,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/structure/rack,
@@ -15010,7 +15010,7 @@
 /area/science/robotics/lab)
 "eho" = (
 /obj/vehicle/ridden/wheelchair/motorized{
-	desc = "Oh, I'm a cowboy. On a steel horse I ride. I'm wanted (wanted), dead or alive"
+	desc = "О, я ковбой. На стальном коне я еду. Меня разыскивают (разыскивают), жив или мертв"
 	},
 /turf/open/floor/plating/asteroid/airless,
 /area/asteroid/tramstation)
@@ -15129,7 +15129,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/grimy,
@@ -15701,7 +15701,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /obj/item/fancy_pillow,
@@ -15799,7 +15799,7 @@
 	},
 /obj/item/reagent_containers/glass/bottle{
 	name = "Barber's Aid bottle";
-	desc = "A small bottle of Barber's Aid.";
+	desc = "Маленькая бутылочка «Помощи парикмахера».";
 	pixel_x = 10;
 	pixel_y = 3;
 	list_reagents = list(/datum/reagent/barbers_aid=30)
@@ -15866,7 +15866,7 @@
 	pixel_y = 7;
 	icon_state = "direction_upload";
 	name = "upload sign";
-	desc = "A direction sign, pointing out which way the station's AI Upload is."
+	desc = "Указатель направления, указывающий, в каком направлении находится загрузка ИИ станции."
 	},
 /obj/structure/sign/directions/engineering{
 	dir = 4;
@@ -16078,7 +16078,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_x = 32
 	},
 /turf/open/floor/plasteel/dark,
@@ -16463,7 +16463,7 @@
 	},
 /obj/machinery/button/door/directional/north{
 	name = "Engineering Lockdown";
-	desc = "A door remote control switch for the engineering security airlocks.";
+	desc = "Дверной дистанционный выключатель шлюзов инженерной безопасности.";
 	pixel_x = 6;
 	id = "Engineering";
 	req_access_txt = "10"
@@ -18501,7 +18501,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_x = 32
 	},
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
@@ -18775,7 +18775,7 @@
 	},
 /obj/item/toy/plush/lizardplushie{
 	name = "Runs-The-Rails";
-	desc = "An adorable, hard working lizard that runs in circles to keep the tram operating safely."
+	desc = "Очаровательная, трудолюбивая ящерица, которая бегает кругами, чтобы обеспечить безопасную работу трамвая."
 	},
 /turf/open/floor/plasteel,
 /area/tcommsat/computer)
@@ -19240,7 +19240,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/machinery/light/directional/north,
@@ -19686,7 +19686,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = -32
 	},
 /obj/effect/turf_decal/tile/yellow/fourcorners,
@@ -20646,7 +20646,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /obj/structure/disposalpipe/trunk{
@@ -21707,7 +21707,7 @@
 /obj/effect/turf_decal/weather/sand/plating,
 /obj/structure/sign/warning{
 	name = "FALLING HAZARD sign";
-	desc = "A sign warning you to be cautious of falling packages.";
+	desc = "Знак, предупреждающий вас о необходимости быть осторожными с падающими пакетами.";
 	pixel_y = 32
 	},
 /obj/machinery/light/small/directional/south,
@@ -23394,7 +23394,7 @@
 /obj/structure/sign/basic{
 	icon_state = "telecomms";
 	name = "Telecommunications sign";
-	desc = "A sign labelling an area where the station's radio and NTnet servers are stored.";
+	desc = "Знак, обозначающий место, где хранятся радиостанции и серверы NTnet.";
 	pixel_y = -32
 	},
 /turf/open/floor/plasteel,
@@ -23431,7 +23431,7 @@
 /obj/structure/sign/warning{
 	icon_state = "heat";
 	name = "SUPERHEATED AIR sign";
-	desc = "A sign that warns of extremely hot air in the vicinity.";
+	desc = "Знак, предупреждающий о чрезвычайно жарком воздухе в окрестностях.";
 	pixel_y = -32
 	},
 /obj/machinery/atmospherics/components/unary/thermomachine/freezer{
@@ -24355,7 +24355,7 @@
 /obj/structure/sign/warning{
 	icon_state = "testchamber";
 	name = "TESTING AREA sign";
-	desc = "A sign that warns of high-power testing equipment in the area.";
+	desc = "Знак, предупреждающий о наличии в этом районе мощного испытательного оборудования.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/white,
@@ -24612,7 +24612,7 @@
 	},
 /obj/item/reagent_containers/glass/bottle{
 	name = "Barber's Aid bottle";
-	desc = "A small bottle of Barber's Aid.";
+	desc = "Маленькая бутылочка «Помощи парикмахера».";
 	pixel_x = -2;
 	pixel_y = 10;
 	list_reagents = list(/datum/reagent/barbers_aid=30)
@@ -25448,7 +25448,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /turf/open/floor/plasteel/freezer,
 /area/medical/coldroom)
@@ -26344,7 +26344,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = 32
 	},
 /obj/effect/turf_decal/tile/dark_blue/fourcorners,
@@ -27636,7 +27636,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /turf/open/floor/plasteel/cafeteria,
@@ -27655,7 +27655,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /turf/open/floor/plasteel/grimy,
@@ -27810,7 +27810,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/effect/turf_decal/tile/blue/opposingcorners{
@@ -29473,7 +29473,7 @@
 	},
 /obj/structure/shuttle/engine/propulsion{
 	name = "inactive propulsion engine";
-	desc = "A standard reliable bluespace engine used by many forms of shuttles. This one has the bluespace core removed."
+	desc = "Стандартный надежный блюспейс-двигатель, используемый во многих шаттлах. У этого удалено ядро ​​блюспейса."
 	},
 /obj/effect/decal/cleanable/oil,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
@@ -29911,7 +29911,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /obj/structure/sink{
@@ -30173,7 +30173,7 @@
 	pixel_y = -7;
 	icon_state = "direction_upload";
 	name = "upload sign";
-	desc = "A direction sign, pointing out which way the station's AI Upload is."
+	desc = "Указатель направления, указывающий, в каком направлении находится загрузка ИИ станции."
 	},
 /obj/structure/sign/directions/engineering{
 	pixel_y = 7
@@ -30387,7 +30387,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/structure/cable/yellow{
@@ -30743,7 +30743,7 @@
 "iGn" = (
 /mob/living/simple_animal/bot/medbot{
 	name = "T.R.A.M Unit";
-	desc = "A Trauma Response Activation Medibot. It seems overwhelmed.";
+	desc = "Медибот, активирующий реакцию на травму. Кажется, он ошеломлен.";
 	auto_patrol = 1
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -30807,7 +30807,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/item/fancy_pillow,
@@ -31159,7 +31159,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/dark,
@@ -32387,7 +32387,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/sign/warning/docking{
 	name = "KEEP CLEAR: TRAM DOCKING AREA sign";
-	desc = "A warning sign which reads 'KEEP CLEAR OF TRAM DOCKING AREA'.";
+	desc = "Предупреждающий знак с надписью «ДЕРЖИТЕСЬ В стороне от зоны причала трамвая».";
 	pixel_y = 32;
 	dir = 1
 	},
@@ -32930,7 +32930,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = -32
 	},
 /turf/open/floor/plasteel,
@@ -34203,7 +34203,7 @@
 "jBY" = (
 /turf/closed/indestructible/riveted{
 	name = "hyper-reinforced wall";
-	desc = "A wall impregnated with Fixium, able to withstand massive explosions with ease"
+	desc = "Стена, пропитанная Фиксиумом, способная легко выдержать мощные взрывы."
 	},
 /area/science/test_area)
 "jCb" = (
@@ -35023,7 +35023,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /turf/open/floor/circuit/telecomms/server,
 /area/science/server)
@@ -36413,7 +36413,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_x = 32
 	},
 /obj/structure/disposalpipe/segment,
@@ -37038,7 +37038,7 @@
 	pixel_y = 7;
 	icon_state = "direction_upload";
 	name = "upload sign";
-	desc = "A direction sign, pointing out which way the station's AI Upload is."
+	desc = "Указатель направления, указывающий, в каком направлении находится загрузка ИИ станции."
 	},
 /obj/structure/sign/directions/engineering{
 	dir = 8;
@@ -37344,7 +37344,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/item/storage/pill_bottle,
@@ -38064,7 +38064,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /turf/open/floor/catwalk_floor,
 /area/service/kitchen/coldroom)
@@ -38519,7 +38519,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/structure/disposalpipe/segment{
@@ -38651,7 +38651,7 @@
 	},
 /obj/structure/table,
 /obj/item/phone{
-	desc = "He bought?";
+	desc = "Он купил?";
 	pixel_x = -3;
 	pixel_y = 3
 	},
@@ -38878,7 +38878,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = -32
 	},
 /turf/open/floor/plasteel,
@@ -39747,7 +39747,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = -32
 	},
 /turf/open/floor/plasteel/white,
@@ -39829,7 +39829,7 @@
 	dir = 4;
 	icon_state = "psychology";
 	name = "Psychology sign";
-	desc = "A sign labelling an area where the Psychologist works, they can probably help you get your head straight."
+	desc = "Табличка, обозначающая место, где работает психолог. Вероятно, они помогут вам разобраться в голове."
 	},
 /turf/open/floor/plasteel/white,
 /area/medical/medbay/central)
@@ -40108,7 +40108,7 @@
 	pixel_y = -32;
 	icon_state = "gymmirror-right";
 	name = "Gym Encouragement Sign";
-	desc = "A sign of a hulking green man encouraging you to 'Unleash Your Inner Hulk'."
+	desc = "Знак огромного зеленого человечка, призывающего вас «раскрыть своего внутреннего Халка»."
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2{
 	dir = 4
@@ -40583,7 +40583,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /turf/open/openspace,
@@ -41078,7 +41078,7 @@
 	},
 /obj/machinery/incident_display/tram/directional/north{
 	name = "darwin award counter";
-	desc = "A display that indicates how many dents that'll need fixed after the shift is over."
+	desc = "Дисплей, показывающий, сколько вмятин необходимо устранить после окончания смены."
 	},
 /turf/open/floor/plasteel,
 /area/maintenance/port/central)
@@ -43937,7 +43937,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = -32
 	},
 /obj/item/fancy_pillow,
@@ -44655,7 +44655,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_x = -32
 	},
 /turf/open/floor/carpet,
@@ -44686,7 +44686,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/sign/warning{
 	name = "FALLING HAZARD sign";
-	desc = "A sign warning you to be cautious of falling packages.";
+	desc = "Знак, предупреждающий вас о необходимости быть осторожными с падающими пакетами.";
 	pixel_y = 32
 	},
 /obj/machinery/door/window{
@@ -45111,7 +45111,7 @@
 	},
 /obj/item/paper{
 	name = "Genpop - Inmate Processing and You";
-	desc = "A nicely folded paper explaining how to use the Genpop locker and brigging system.";
+	desc = "Красиво сложенный документ, объясняющий, как пользоваться шкафчиком и системой хранения Genpop.";
 	default_raw_text = "<center><b>INSTRUCTIONAL GUIDE TO PROCESSING NEW INMATES</b></center><br>To process inmates through this genpop system, please see the below described lists to proper processing procedures:<br>1. Swipe new prisoner ID on a genpop locker to link them together. Store the inmate's equipment in this locker.<br>2. Swipe your ID on the prisoner ID and assign a time for their sentencing. Attach ID to inmate.<br>3. Process inmate through the labeled security gate, either willingly or by force. This will activate the timer on their card and start their sentencing.<br>4. Once their sentence is over, their ID will allow them to pass through the gate once again and they will be able to freely collect their belongings.<br>5. Escort the newly ex-inmate out through the front brig doors back out into the station."
 	},
 /obj/machinery/light/directional/north,
@@ -46545,7 +46545,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel,
@@ -46997,7 +46997,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = -32
 	},
 /turf/open/floor/wood/wood_large,
@@ -47628,7 +47628,7 @@
 /obj/structure/table/wood,
 /obj/structure/window/reinforced,
 /obj/item/phone{
-	desc = "Supposedly a direct line to Nanotrasen Central Command. It's not even plugged in.";
+	desc = "Предположительно прямая линия с Центральным Командованием НаноТрейзен. Он даже не подключен.";
 	pixel_x = -3;
 	pixel_y = 3
 	},
@@ -48302,7 +48302,7 @@
 /obj/structure/table/wood,
 /obj/machinery/chem_master/condimaster{
 	name = "HoochMaster Deluxe";
-	desc = "Looks like a knock-off chem-master. Perhaps useful for separating liquids when mixing drinks precisely. Also dispenses condiments."
+	desc = "Выглядит как подделка химика. Возможно, пригодится для разделения жидкостей при точном смешивании напитков. Также дозирует приправы."
 	},
 /turf/open/floor/plasteel/dark,
 /area/service/bar)
@@ -49033,7 +49033,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = -32
 	},
 /obj/item/fancy_pillow,
@@ -51625,7 +51625,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = -32
 	},
 /turf/open/floor/circuit/telecomms,
@@ -52037,7 +52037,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/dark,
@@ -53134,7 +53134,7 @@
 	dir = 1;
 	icon_state = "radshelter";
 	name = "RADSTORM SHELTER sign";
-	desc = "A warning sign which reads 'RADSTORM SHELTER'."
+	desc = "Предупреждающий знак с надписью «RADSTORM SHELTER»."
 	},
 /obj/machinery/light/directional/east,
 /turf/open/floor/plasteel,
@@ -53545,7 +53545,7 @@
 	pixel_y = -32;
 	icon_state = "gym-left";
 	name = "Gym Encouragement Sign";
-	desc = "A sign of a hulking green man encouraging you to 'Unleash Your Inner Hulk'."
+	desc = "Знак огромного зеленого человечка, призывающего вас «раскрыть своего внутреннего Халка»."
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4{
 	dir = 4
@@ -53579,7 +53579,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/structure/closet/secure_closet/security/engine,
@@ -53798,7 +53798,7 @@
 /mob/living/simple_animal/pet/dog/pug{
 	name = "McGriff";
 	real_name = "McGriff";
-	desc = "This dog can tell something smells around here, and that something is CRIME!"
+	desc = "Эта собака может сказать, что здесь что-то пахнет, и это ПРЕСТУПЛЕНИЕ!"
 	},
 /obj/effect/turf_decal/siding/thinplating/corner{
 	dir = 1
@@ -53808,7 +53808,7 @@
 	},
 /obj/structure/bed/dogbed{
 	name = "McGriff's bed";
-	desc = "McGriff's bed, because even crimefighters sometimes need a nap."
+	desc = "Кровать МакГриффа, потому что даже борцам с преступностью иногда нужно вздремнуть."
 	},
 /turf/open/floor/glass/reinforced,
 /area/security/warden)
@@ -55532,7 +55532,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /obj/item/fancy_pillow,
@@ -57501,7 +57501,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = -32
 	},
 /obj/structure/extinguisher_cabinet/directional/east,
@@ -58729,7 +58729,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/machinery/camera{
@@ -58777,7 +58777,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_x = 32
 	},
 /turf/open/floor/carpet,
@@ -59199,7 +59199,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /obj/machinery/firealarm/directional/north{
@@ -59578,7 +59578,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/machinery/camera{
@@ -59622,7 +59622,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = -32
 	},
 /obj/effect/turf_decal/tile/dark_green/fourcorners,
@@ -60546,7 +60546,7 @@
 	pixel_y = -32;
 	icon_state = "gym-right";
 	name = "Gym Encouragement Sign";
-	desc = "A sign of a hulking green man encouraging you to 'Unleash Your Inner Hulk'."
+	desc = "Знак огромного зеленого человечка, призывающего вас «раскрыть своего внутреннего Халка»."
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4{
 	dir = 4
@@ -61517,7 +61517,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/item/fancy_pillow,
@@ -62947,7 +62947,7 @@
 "rrV" = (
 /obj/machinery/elevator_control_panel/directional/north{
 	name = "Dumbwaiter control Panel";
-	desc = "A small control panel used to move the kitchen dumbwaiter up and down.";
+	desc = "Небольшая панель управления, используемая для перемещения кухонного кухонного лифта вверх и вниз.";
 	linked_elevator_id = "dumbwaiter_lift";
 	preset_destination_names = list("2"="Hydroponics", "3"="Kitchen")
 	},
@@ -63709,7 +63709,7 @@
 "rCT" = (
 /obj/machinery/door/airlock/centcom{
 	name = "Syndicate Secure Airlock System";
-	desc = "Truly, a marvel of modern engineering."
+	desc = "Действительно, чудо современной инженерной мысли."
 	},
 /obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /turf/open/floor/plasteel/showroomfloor,
@@ -66134,7 +66134,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /turf/open/floor/plasteel,
@@ -66853,7 +66853,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/machinery/vending/wardrobe/hos_wardrobe,
@@ -67731,7 +67731,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_x = 32
 	},
 /turf/open/floor/plasteel/cafeteria,
@@ -68622,7 +68622,7 @@
 "sTA" = (
 /obj/structure/closet/crate/secure{
 	name = "Firing Range Gear Crate";
-	desc = "A secure crate containing various materials for building a customised test-site.";
+	desc = "Безопасный ящик, содержащий различные материалы для создания индивидуального испытательного полигона.";
 	req_access_txt = "47"
 	},
 /obj/item/target/syndicate,
@@ -69642,7 +69642,7 @@
 "tgN" = (
 /obj/machinery/door/airlock/centcom{
 	name = "Syndicate Secure Airlock System";
-	desc = "Truly, a marvel of modern engineering."
+	desc = "Действительно, чудо современной инженерной мысли."
 	},
 /obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /obj/structure/cable/yellow{
@@ -69828,7 +69828,7 @@
 "tiN" = (
 /obj/structure/table/wood,
 /obj/structure/showcase/machinery/tv{
-	desc = "A slightly battered looking TV. Several slideshows play on the screen, showcasing Nanotrasen's various technological marvels. They even got the Nanoplay on this thing!";
+	desc = "Немного потрепанный телевизор. На экране воспроизводится несколько слайд-шоу, демонстрирующих различные технологические чудеса НаноТрейзен. У них даже есть Nanoplay на эту штуку!";
 	dir = 1;
 	pixel_x = 2;
 	pixel_y = 3
@@ -70225,7 +70225,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = -32
 	},
 /turf/open/floor/wood/wood_large,
@@ -70516,7 +70516,7 @@
 "ttS" = (
 /obj/machinery/door/airlock/centcom{
 	name = "Syndicate Secure Airlock System";
-	desc = "Truly, a marvel of modern engineering."
+	desc = "Действительно, чудо современной инженерной мысли."
 	},
 /obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /turf/open/floor/plasteel/grimy,
@@ -71083,7 +71083,7 @@
 	pixel_x = -8;
 	pixel_y = 32;
 	name = "distinguished crew display";
-	desc = "A photo frame to commemorate crewmembers that distinguished themselves in the line of duty. WARNING: unauthorized tampering will be severely punished.";
+	desc = "Фоторамка в память о членах экипажа, отличившихся при исполнении служебных обязанностей. ВНИМАНИЕ: несанкционированное вмешательство будет строго наказываться.";
 	can_decon = 0;
 	persistence_id = "frame_showroom3"
 	},
@@ -71091,12 +71091,12 @@
 	pixel_x = 8;
 	pixel_y = 32;
 	name = "distinguished crew display";
-	desc = "A photo frame to commemorate crewmembers that distinguished themselves in the line of duty. WARNING: unauthorized tampering will be severely punished.";
+	desc = "Фоторамка в память о членах экипажа, отличившихся при исполнении служебных обязанностей. ВНИМАНИЕ: несанкционированное вмешательство будет строго наказываться.";
 	can_decon = 0;
 	persistence_id = "frame_showroom4"
 	},
 /obj/item/phone{
-	desc = "Supposedly a direct line to Nanotrasen Central Command. It's not even plugged in.";
+	desc = "Предположительно прямая линия с Центральным Командованием НаноТрейзен. Он даже не подключен.";
 	pixel_x = -3;
 	pixel_y = 3
 	},
@@ -71431,7 +71431,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/item/fancy_pillow,
@@ -71744,7 +71744,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = -32
 	},
 /turf/open/floor/plasteel,
@@ -72307,7 +72307,7 @@
 	pixel_y = 7;
 	icon_state = "direction_vault";
 	name = "vault sign";
-	desc = "A direction sign, pointing out which way the station's Vault is."
+	desc = "Указатель направления, указывающий, в какой стороне находится хранилище станции."
 	},
 /obj/structure/sign/directions/command{
 	dir = 1;
@@ -72693,7 +72693,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "A sign that warns of dangerous particulates or gasses in the air, instructing you to wear internals.";
+	desc = "Знак, предупреждающий об опасных частицах или газах в воздухе и предписывающий носить внутренние средства.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -74090,7 +74090,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /obj/item/fancy_pillow,
@@ -74508,7 +74508,7 @@
 	pixel_x = 8;
 	pixel_y = 32;
 	name = "distinguished crew display";
-	desc = "A photo frame to commemorate crewmembers that distinguished themselves in the line of duty. WARNING: unauthorized tampering will be severely punished.";
+	desc = "Фоторамка в память о членах экипажа, отличившихся при исполнении служебных обязанностей. ВНИМАНИЕ: несанкционированное вмешательство будет строго наказываться.";
 	can_decon = 0;
 	persistence_id = "frame_showroom2"
 	},
@@ -74516,7 +74516,7 @@
 	pixel_x = -8;
 	pixel_y = 32;
 	name = "distinguished crew display";
-	desc = "A photo frame to commemorate crewmembers that distinguished themselves in the line of duty. WARNING: unauthorized tampering will be severely punished.";
+	desc = "Фоторамка в память о членах экипажа, отличившихся при исполнении служебных обязанностей. ВНИМАНИЕ: несанкционированное вмешательство будет строго наказываться.";
 	can_decon = 0;
 	persistence_id = "frame_showroom1"
 	},
@@ -75146,7 +75146,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = -32
 	},
 /obj/item/fancy_pillow,
@@ -75711,7 +75711,7 @@
 "uNI" = (
 /obj/vehicle/sealed/mecha/working/ripley{
 	name = "APLU Big Bess";
-	desc = "An ailing, old, repurposed cargo hauler."
+	desc = "Больной, старый, перепрофилированный грузовой самосвал."
 	},
 /obj/machinery/requests_console{
 	name = "Cargo Bay Requests Console";
@@ -76013,7 +76013,7 @@
 /obj/structure/sign/basic{
 	icon_state = "aisat";
 	name = "AI Satellite sign";
-	desc = "A sign labelling the AI's heavily-fortified satellite.";
+	desc = "Знак, обозначающий сильно укрепленный спутник ИИ.";
 	pixel_x = -32
 	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
@@ -76056,7 +76056,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/machinery/computer/secure_data,
@@ -77096,7 +77096,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_x = -32
 	},
 /obj/machinery/fax{
@@ -77245,7 +77245,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_x = -32
 	},
 /turf/open/floor/plasteel/grimy,
@@ -77254,7 +77254,7 @@
 /obj/structure/table/wood,
 /obj/item/paicard{
 	name = "\improper Nanotrasen-brand personal AI device exhibit";
-	desc = "A real Nanotrasen success, these personal AIs provide all of the companionship of an AI without any law related red-tape."
+	desc = "Настоящий успех НаноТрейзена: эти персональные ИИ обеспечивают все возможности ИИ без какой-либо бюрократической волокиты, связанной с законом."
 	},
 /obj/machinery/light/warm/directional/west,
 /turf/open/floor/carpet,
@@ -77420,7 +77420,7 @@
 /obj/structure/sign/warning{
 	icon_state = "chemdiamond";
 	name = "REACTIVE CHEMICALS sign";
-	desc = "A sign that warns of potentially reactive chemicals nearby, be they explosive, flammable, or acidic.";
+	desc = "Знак, предупреждающий о наличии поблизости потенциально реактивных химических веществ, будь то взрывоопасные, легковоспламеняющиеся или кислотные.";
 	pixel_y = 32
 	},
 /obj/item/reagent_containers/glass/bottle/mercury{
@@ -77493,7 +77493,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = -32
 	},
 /obj/item/fancy_pillow,
@@ -78001,7 +78001,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /turf/open/floor/plasteel/dark,
 /area/tcommsat/computer)
@@ -78362,7 +78362,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/white,
@@ -78920,7 +78920,7 @@
 /obj/structure/sign/warning{
 	icon_state = "firingrange";
 	name = "FIRING RANGE sign";
-	desc = "A sign reminding you to remain behind the firing line, and to wear ear protection.";
+	desc = "Знак, напоминающий вам оставаться за линией огня и носить наушники.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/white,
@@ -79103,7 +79103,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_x = 32
 	},
 /turf/open/floor/carpet,
@@ -79584,7 +79584,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = 32
 	},
 /obj/structure/cable/yellow{
@@ -80181,7 +80181,7 @@
 /obj/effect/turf_decal/box,
 /obj/structure/sign/warning{
 	name = "FALLING HAZARD sign";
-	desc = "A sign warning you to be cautious of falling packages.";
+	desc = "Знак, предупреждающий вас о необходимости быть осторожными с падающими пакетами.";
 	pixel_x = -32
 	},
 /obj/item/stack/sheet/cardboard,
@@ -80349,7 +80349,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = -32
 	},
 /turf/open/floor/plasteel/dark,
@@ -80410,7 +80410,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /obj/item/fancy_pillow,
@@ -80524,7 +80524,7 @@
 	pixel_y = -7;
 	icon_state = "direction_upload";
 	name = "upload sign";
-	desc = "A direction sign, pointing out which way the station's AI Upload is."
+	desc = "Указатель направления, указывающий, в каком направлении находится загрузка ИИ станции."
 	},
 /obj/structure/sign/directions/engineering{
 	dir = 4;
@@ -80623,7 +80623,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /turf/open/floor/plasteel/white,
 /area/science/xenobiology)
@@ -80960,7 +80960,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
 	},
 /turf/open/floor/plasteel/freezer,
 /area/medical/coldroom)
@@ -81126,7 +81126,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/item/fancy_pillow,
@@ -81769,7 +81769,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/machinery/light/cold/directional/north,
@@ -82072,7 +82072,7 @@
 "wwS" = (
 /mob/living/simple_animal/bot/secbot/beepsky{
 	name = "Officer Beepsky";
-	desc = "It's Officer Beepsky! Powered by a potato and a shot of whiskey, and with a sturdier reinforced chassis, too.";
+	desc = "Это офицер Бипски! Он оснащен картошкой и порцией виски, а также имеет более прочное усиленное шасси.";
 	health = 45;
 	maxHealth = 45
 	},
@@ -82879,7 +82879,7 @@
 	pixel_y = -32;
 	icon_state = "gymmirror-left";
 	name = "Gym Encouragement Sign";
-	desc = "A sign of a hulking green man encouraging you to 'Unleash Your Inner Hulk'."
+	desc = "Знак огромного зеленого человечка, призывающего вас «раскрыть своего внутреннего Халка»."
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2{
 	dir = 4
@@ -83938,7 +83938,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/structure/disposalpipe/trunk{
@@ -84108,7 +84108,7 @@
 /obj/structure/sign/basic{
 	icon_state = "vault";
 	name = "Vault sign";
-	desc = "A sign labelling a saferoom where the station's resources and self-destruct are secured.";
+	desc = "Знак, обозначающий безопасную комнату, где находятся ресурсы станции и система самоуничтожения.";
 	pixel_y = 32
 	},
 /obj/effect/turf_decal/stripes/yellow/end,
@@ -84491,7 +84491,7 @@
 	},
 /obj/item/storage/toolbox/mechanical{
 	name = "moderately suspicious looking toolbox";
-	desc = "Danger. Kinda robust.";
+	desc = "Опасность. Типа крепкий.";
 	icon_state = "syndicate";
 	item_state = "toolbox_syndi"
 	},
@@ -84936,7 +84936,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_x = 32
 	},
 /turf/open/floor/plasteel,
@@ -85279,7 +85279,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel,
@@ -85312,13 +85312,13 @@
 "xoU" = (
 /obj/machinery/chem_master/condimaster{
 	name = "HoochMaster Deluxe";
-	desc = "Looks like a knock-off chem-master. Perhaps useful for separating liquids when mixing drinks precisely. Also dispenses condiments.";
+	desc = "Выглядит как подделка химика. Возможно, пригодится для разделения жидкостей при точном смешивании напитков. Также дозирует приправы.";
 	pixel_x = -4
 	},
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/machinery/light_switch/directional/north{
@@ -85386,7 +85386,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = -32
 	},
 /turf/open/floor/plasteel/cafeteria,
@@ -86322,7 +86322,7 @@
 "xDN" = (
 /obj/machinery/chem_master/condimaster{
 	name = "SapMaster XP";
-	desc = "Used to separate out liquids - useful for purifying botanical extracts. Also dispenses condiments."
+	desc = "Используется для отделения жидкостей – полезен для очистки растительных экстрактов. Также дозирует приправы."
 	},
 /obj/machinery/requests_console{
 	name = "Hydroponics Requests Console";
@@ -86915,7 +86915,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = 32
 	},
 /turf/open/floor/carpet,
@@ -87133,7 +87133,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = -32
 	},
 /obj/item/fancy_pillow,
@@ -87270,7 +87270,7 @@
 	pixel_y = 7;
 	icon_state = "direction_vault";
 	name = "vault sign";
-	desc = "A direction sign, pointing out which way the station's Vault is."
+	desc = "Указатель направления, указывающий, в какой стороне находится хранилище станции."
 	},
 /obj/structure/sign/directions/command{
 	dir = 8;
@@ -87389,7 +87389,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
 	pixel_y = 32
 	},
 /obj/machinery/camera{
@@ -88444,7 +88444,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel,
@@ -88566,7 +88566,7 @@
 /obj/effect/turf_decal/box,
 /obj/structure/sign/warning{
 	name = "FALLING HAZARD sign";
-	desc = "A sign warning you to be cautious of falling packages.";
+	desc = "Знак, предупреждающий вас о необходимости быть осторожными с падающими пакетами.";
 	pixel_x = -32
 	},
 /turf/open/floor/plating,

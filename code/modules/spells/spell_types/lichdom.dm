@@ -1,11 +1,11 @@
 /obj/effect/proc_holder/spell/targeted/lichdom
 	name = "Bind Soul"
-	desc = "A dark necromantic pact that can forever bind your soul to an \
-	item of your choosing. So long as both your body and the item remain \
-	intact and on the same plane you can revive from death, though the time \
-	between reincarnations grows steadily with use, along with the weakness \
-	that the new skeleton body will experience upon 'birth'. Note that \
-	becoming a lich destroys all internal organs except the brain."
+	desc = "Темный некромантский договор, который может навсегда связать вашу душу с предметом \
+	по вашему выбору. Пока и ваше тело, и предмет остаются \
+	неповрежденными и находятся на одном плане, вы можете возродиться после смерти, хотя время \
+	между реинкарнациями неуклонно растет по мере использования вместе со слабостью \
+	, которую новое тело скелета испытает при «рождении». Обратите внимание, что \
+	, становясь личем, уничтожает все внутренние органы, кроме мозга."
 	school = "necromancy"
 	charge_max = 10
 	clothes_req = NONE
@@ -51,7 +51,7 @@
 			return
 
 		marked_item.name = "ensouled [marked_item.name]"
-		marked_item.desc += "\nA terrible aura surrounds this item, its very existence is offensive to life itself..."
+		marked_item.desc += "\n Этот предмет окружает ужасная аура, само его существование оскорбительно для самой жизни..."
 		marked_item.add_atom_colour("#003300", ADMIN_COLOUR_PRIORITY)
 
 		new /obj/item/phylactery(marked_item, M.mind)
@@ -73,7 +73,7 @@
 
 /obj/item/phylactery
 	name = "phylactery"
-	desc = "Stores souls. Revives liches. Also repels mosquitos."
+	desc = "Хранит души. Оживляет личей. Также отпугивает комаров."
 	icon = 'icons/obj/projectiles.dmi'
 	icon_state = "bluespace"
 	color = "#003300"

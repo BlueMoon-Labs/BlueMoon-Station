@@ -3,7 +3,7 @@
 ///////////////////
 /datum/design/board/smes
 	name = "Machine Design (SMES Board)"
-	desc = "The circuit board for a SMES."
+	desc = "Плата для СМС."
 	id = "smes"
 	build_path = /obj/item/circuitboard/machine/smes
 	category = list ("Engineering Machinery")
@@ -11,7 +11,7 @@
 
 /datum/design/board/circulator
 	name = "Machine Design (Circulator Board)"
-	desc = "The circuit board for a circulator."
+	desc = "Плата для циркулятора."
 	id = "circulator"
 	build_path = /obj/item/circuitboard/machine/circulator
 	category = list ("Engineering Machinery")
@@ -19,7 +19,7 @@
 
 /datum/design/board/teg
 	name = "Machine Design (TEG Board)"
-	desc = "The circuit board for a TEG."
+	desc = "Печатная плата ТЭГа."
 	id = "teg"
 	build_path = /obj/item/circuitboard/machine/generator
 	category = list ("Engineering Machinery")
@@ -27,7 +27,7 @@
 
 /datum/design/board/turbine_computer
 	name = "Computer Design (Power Turbine Console Board)"
-	desc = "The circuit board for a power turbine console."
+	desc = "Печатная плата консоли силовой турбины."
 	id = "power_turbine_console"
 	build_path = /obj/item/circuitboard/computer/turbine_computer
 	category = list ("Engineering Machinery")
@@ -35,7 +35,7 @@
 
 /datum/design/board/emitter
 	name = "Machine Design (Emitter Board)"
-	desc = "The circuit board for an emitter."
+	desc = "Плата эмиттера."
 	id = "emitter"
 	build_path = /obj/item/circuitboard/machine/emitter
 	category = list ("Engineering Machinery")
@@ -43,7 +43,7 @@
 
 /datum/design/board/power_compressor
 	name = "Machine Design (Power Compressor Board)"
-	desc = "The circuit board for a power compressor."
+	desc = "Печатная плата силового компрессора."
 	id = "power_compressor"
 	build_path = /obj/item/circuitboard/machine/power_compressor
 	category = list ("Engineering Machinery")
@@ -51,7 +51,7 @@
 
 /datum/design/board/power_turbine
 	name = "Machine Design (Power Turbine Board)"
-	desc = "The circuit board for a power turbine."
+	desc = "Печатная плата силовой турбины."
 	id = "power_turbine"
 	build_path = /obj/item/circuitboard/machine/power_turbine
 	category = list ("Engineering Machinery")
@@ -59,7 +59,7 @@
 
 /datum/design/board/tesla_coil
 	name = "Machine Design (Tesla Coil Board)"
-	desc = "The circuit board for a tesla coil."
+	desc = "Печатная плата катушки Тесла."
 	id = "tesla_coil"
 	build_path = /obj/item/circuitboard/machine/tesla_coil
 	category = list ("Engineering Machinery")
@@ -67,7 +67,7 @@
 
 /datum/design/board/rad_collector
 	name = "Machine Design (Radiation Collector Board)"
-	desc = "The circuit board for a radiation collector array."
+	desc = "Печатная плата массива коллекторов излучения."
 	id = "rad_collector"
 	build_path = /obj/item/circuitboard/machine/rad_collector
 	category = list ("Engineering Machinery")
@@ -75,7 +75,7 @@
 
 /datum/design/board/grounding_rod
 	name = "Machine Design (Grounding Rod Board)"
-	desc = "The circuit board for a grounding rod."
+	desc = "Плата для заземляющего стержня."
 	id = "grounding_rod"
 	build_path = /obj/item/circuitboard/machine/grounding_rod
 	category = list ("Engineering Machinery")
@@ -83,7 +83,7 @@
 
 /datum/design/board/thermomachine
 	name = "Machine Design (Thermomachine Board)"
-	desc = "The circuit board for a thermomachine."
+	desc = "Печатная плата термомашины."
 	id = "thermomachine"
 	build_path = /obj/item/circuitboard/machine/thermomachine
 	category = list ("Engineering Machinery")
@@ -91,7 +91,7 @@
 
 /datum/design/board/scrubber
 	name = "Portable Air Scrubber Board"
-	desc = "Used to build a portable air scrubber."
+	desc = "Используется для изготовления портативного воздухоочистителя."
 	id = "scrubber"
 	build_path = /obj/item/circuitboard/machine/scrubber
 	category = list ("Engineering Machinery")
@@ -99,7 +99,7 @@
 
 /datum/design/board/pump
 	name = "Portable Air Pump Board"
-	desc = "Used to build a portable air pump."
+	desc = "Используется для сборки портативного воздушного насоса."
 	id = "pump"
 	build_path = /obj/item/circuitboard/machine/pump
 	category = list ("Engineering Machinery")
@@ -107,7 +107,7 @@
 
 /datum/design/board/crystallizer
 	name = "Machine Design (Crystallizer Board)"
-	desc = "The circuit board for a crystallizer."
+	desc = "Плата кристаллизатора."
 	id = "crystallizer"
 	build_path = /obj/item/circuitboard/machine/crystallizer
 	category = list ("Engineering Machinery")
@@ -115,7 +115,7 @@
 
 /datum/design/board/stasis
 	name = "Machine Design (Lifeform Stasis Unit)"
-	desc = "The circuit board for a stasis unit."
+	desc = "Печатная плата стазисного блока."
 	id = "stasis"
 	build_path = /obj/item/circuitboard/machine/stasis
 	category = list("Medical Machinery")
@@ -123,7 +123,7 @@
 
 /datum/design/board/spaceship_navigation_beacon
 	name = "Machine Design (Bluespace Navigation Gigabeacon)"
-	desc = "The circuit board for a Bluespace Navigation Gigabeacon."
+	desc = "Печатная плата блюспейса Navigation Gigabeacon."
 	id = "spaceship_navigation_beacon"
 	build_path = /obj/item/circuitboard/machine/spaceship_navigation_beacon
 	category = list ("Teleportation Machinery")
@@ -131,7 +131,7 @@
 
 /datum/design/board/manucrafter
 	name = "Machine Design (Manufacturing Assembling Machine Board)"
-	desc = "The circuit board for a manufacturing assembling machine."
+	desc = "Печатная плата для производственно-сборочного станка."
 	id = "manucrafter"
 	build_path = /obj/item/circuitboard/machine/manucrafter
 	category = list("Engineering Machinery")
@@ -139,7 +139,7 @@
 
 /datum/design/board/manucrafter/cooker
 	name = "Machine Design (Manufacturing Cooking Machine Board)"
-	desc = "The circuit board for a manufacturing cooking machine."
+	desc = "Печатная плата для промышленной кухонной машины."
 	id = "manucraftercooker"
 	build_path = /obj/item/circuitboard/machine/manucrafter/cooker
 	category = list("Engineering Machinery")
@@ -147,7 +147,7 @@
 
 /datum/design/board/circuit_imprinter
 	name = "Machine Design (Circuit Imprinter Board)"
-	desc = "The circuit board for a circuit imprinter."
+	desc = "Печатная плата для впечатывающего устройства."
 	id = "circuit_imprinter"
 	build_path = /obj/item/circuitboard/machine/circuit_imprinter
 	category = list("Production Machinery")

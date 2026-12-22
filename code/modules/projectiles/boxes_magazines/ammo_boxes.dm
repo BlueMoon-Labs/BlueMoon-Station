@@ -1,6 +1,6 @@
 /obj/item/ammo_box/a357
 	name = "speed loader (.357)"
-	desc = "Designed to quickly reload revolvers."
+	desc = "Предназначен для быстрой перезарядки револьверов."
 	icon_state = "357"
 	ammo_type = /obj/item/ammo_casing/a357
 	caliber = "357"
@@ -11,7 +11,7 @@
 
 /obj/item/ammo_box/a357/match
 	name = "speed loader (.357 Match)"
-	desc = "Designed to quickly reload revolvers. These rounds are manufactured within extremely tight tolerances, making them easy to show off trickshots with."
+	desc = "Предназначен для быстрой перезарядки револьверов. Эти патроны изготовлены с высочайшей точностью, что облегчает выполнение трюковых выстрелов."
 	ammo_type = /obj/item/ammo_casing/a357/match
 
 /obj/item/ammo_box/a357/ap
@@ -20,12 +20,12 @@
 
 /obj/item/ammo_box/a357/dumdum
 	name = "speed loader (.357 DumDum)"
-	desc = "Designed to quickly reload revolvers. Usage of these rounds will constitute a war crime in your area."
+	desc = "Предназначен для быстрой перезарядки револьверов. Применение этих патронов может считаться военным преступлением в вашем регионе."
 	ammo_type = /obj/item/ammo_casing/a357/dumdum
 
 /obj/item/ammo_box/a357/requiem
 	name = "speed loader (12.7x55mm)"
-	desc = "A five-round speedloader for the Requiem. Each cartridge is a massive low-velocity heavy slug: extreme tissue damage, brutal recoil, no mixing with .357."
+	desc = "Пятизарядный спидлоадер для Реквиема. Каждый патрон представляет собой массивную тяжелую пулю с низкой скоростью: сильное повреждение тканей, жестокая отдача, никакого смешивания с .357."
 	icon = 'icons/obj/ammo.dmi'
 	icon_state = "rsh-12"
 	caliber = "12.7x55mm"
@@ -38,7 +38,7 @@
 
 /obj/item/ammo_box/c38
 	name = "speed loader (.38 rubber)"
-	desc = "Designed to quickly reload revolvers."
+	desc = "Предназначен для быстрой перезарядки револьверов."
 	icon_state = "38"
 	caliber = "38"
 	ammo_type = /obj/item/ammo_casing/c38
@@ -54,39 +54,39 @@
 
 /obj/item/ammo_box/c38/trac
 	name = "speed loader (.38 TRAC)"
-	desc = "Designed to quickly reload revolvers. TRAC bullets embed a tracking implant within the target's body."
+	desc = "Предназначен для быстрой перезарядки револьверов. Пули TRAC встраивают в тело цели следящий имплант."
 	ammo_type = /obj/item/ammo_casing/c38/trac
 
 /obj/item/ammo_box/c38/hotshot
 	name = "speed loader (.38 Hot Shot)"
-	desc = "Designed to quickly reload revolvers. Hot Shot bullets contain an incendiary payload."
+	desc = "Предназначен для быстрой перезарядки револьверов. Пули Hot Shot содержат зажигательный заряд."
 	ammo_type = /obj/item/ammo_casing/c38/hotshot
 
 /obj/item/ammo_box/c38/iceblox
 	name = "speed loader (.38 Iceblox)"
-	desc = "Designed to quickly reload revolvers. Iceblox bullets contain a cryogenic payload."
+	desc = "Предназначен для быстрой перезарядки револьверов. Пули Iceblox содержат криогенный заряд."
 	ammo_type = /obj/item/ammo_casing/c38/iceblox
 
 /obj/item/ammo_box/c38/dumdum
 	name = "speed loader (.38 DumDum)"
-	desc = "Designed to quickly reload revolvers. These rounds expand on impact, allowing them to shred the target and cause massive bleeding. Very weak against armor and distant targets."
+	desc = "Предназначен для быстрой перезарядки револьверов. Эти пули раскрываются при попадании, разрывая ткани и вызывая сильное кровотечение. Малоэффективны против брони и на больших дистанциях."
 	ammo_type = /obj/item/ammo_casing/c38/dumdum
 
 /obj/item/ammo_box/c38/match
 	name = "speed loader (.38 Match)"
-	desc = "Designed to quickly reload revolvers. These rounds are manufactured within extremely tight tolerances, making them easy to show off trickshots with."
+	desc = "Предназначен для быстрой перезарядки револьверов. Эти патроны изготовлены с высочайшей точностью, что облегчает выполнение трюковых выстрелов."
 	ammo_type = /obj/item/ammo_casing/c38/match
 
 /obj/item/ammo_box/c38/pouch
 	name = "ammo packet (.38)"
-	desc = "A small ammunition packet made of synthleather. Not particularly useful for speedily reloading, but can hold a bit more."
+	desc = "Небольшой подсумок для боеприпасов из синтетической кожи. Не слишком удобен для быстрой перезарядки, зато вмещает чуть больше патронов."
 	multiload = FALSE
 	max_ammo = 8
 	icon_state = "38pch"
 
 /obj/item/ammo_box/g4570
 	name = "ammo box (.45-70 GOVT)"
-	desc = "Brought to you at great expense,this box contains 10 more .45-70 GOVT bullets."
+	desc = "Эта недешёвая коробка содержит ещё 10 патронов калибра .45-70 GOVT."
 	ammo_type = /obj/item/ammo_casing/g4570
 	icon_state = "45box"
 	max_ammo = 10
@@ -144,7 +144,7 @@
 
 /obj/item/ammo_box/a762
 	name = "stripper clip (7.62mm)"
-	desc = "A stripper clip."
+	desc = "Обойма для быстрой зарядки винтовки."
 	icon_state = "762"
 	ammo_type = /obj/item/ammo_casing/a762
 	max_ammo = 5
@@ -180,7 +180,7 @@
 //Shotgun clips
 /obj/item/ammo_box/shotgun
 	name = "stripper clip (shotgun shells)"
-	desc = "A stripper clip, designed to help with loading a shotgun slightly faster."
+	desc = "Зажим для съемника, предназначенный для ускорения заряжания дробовика."
 	icon = 'icons/obj/ammo.dmi'
 	icon_state = "shotgunclip"
 	caliber = "shotgun" // slapped in to allow shell mix n match
@@ -238,7 +238,7 @@
 
 /obj/item/ammo_box/cal41
 	name = "speed loader (.41 rubber)"
-	desc = "Designed to quickly reload revolvers."
+	desc = "Предназначен для быстрой перезарядки револьверов."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi' 
 	icon_state = "41"
 	caliber = ".41cal"
@@ -289,7 +289,7 @@
 
 /obj/item/ammo_box/magnum44
 	name = "speed loader (.44 HE)"
-	desc = "Designed to quickly reload revolvers."
+	desc = "Предназначен для быстрой перезарядки револьверов."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi' 
 	icon_state = "41"
 	caliber = ".44 magnum"
@@ -301,7 +301,7 @@
 
 /obj/item/ammo_box/magnum44_kinetic
 	name = "speed loader (.44 RC)"
-	desc = "Designed to quickly reload revolvers."
+	desc = "Предназначен для быстрой перезарядки револьверов."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi' 
 	icon_state = "41"
 	caliber = ".44 magnum"

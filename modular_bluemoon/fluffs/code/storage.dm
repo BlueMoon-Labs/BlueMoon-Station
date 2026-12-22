@@ -1,6 +1,6 @@
 /obj/item/storage/box/donator/bm/case_ds
 	name = "Dmitry Strelnikov military case"
-	desc = "A military supply box."
+	desc = "Ящик военного снабжения."
 	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
 	icon_state = "case_ds"
 	var/box_state = "case_ds"
@@ -86,7 +86,7 @@
 
 /obj/item/storage/box/donator/bm/wh_kit
 	name = "A box of Unholy Armor"
-	desc = "This is a box imbued with the demonic influence of the Dark Gods, containing armor modkit inside"
+	desc = "Это коробка, пропитанная демоническим влиянием Темных Богов, содержащая внутри комплект модификаций брони."
 	icon_state = "box"
 
 /obj/item/storage/box/donator/bm/wh_kit/PopulateContents()
@@ -97,7 +97,7 @@
 
 /obj/item/storage/belt/medical/hahun_medvest
 	name = "rescue task force vest"
-	desc = "A convenient piece of equipment that sits on the chest, has many pouches and fastenings for medical instruments, drugs, bandages."
+	desc = "Удобный предмет снаряжения, который сидит на груди, имеет множество кармашков и креплений для медицинских инструментов, лекарств, бинтов."
 	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/belt.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_left.dmi'
@@ -108,7 +108,7 @@
 
 /obj/item/storage/backpack/satchel/hahun_bag
 	name = "unloading bag"
-	desc = "Tactical and comfortable hip bag with lots of free space and pockets, has an Eidolon squad insignia on it."
+	desc = "Тактическая и удобная поясная сумка с большим количеством свободного места и карманами, украшена эмблемой отряда Эйдолон."
 	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/storage.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/storage_lefthand.dmi'
@@ -118,7 +118,7 @@
 
 /obj/item/storage/backpack/case/medical/hahun
 	name = "Irellian rescue compartment case"
-	desc = "A case full of medical acrador related clothing and equipment. Contains medvest, gloves and exosuit."
+	desc = "Чемодан, полный медицинской одежды и оборудования, связанных с акрадором. В комплекте медвест, перчатки и экзокостюм."
 	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
 	icon_state = "hahun_case"
 	item_state = "hahun_case"
@@ -134,7 +134,7 @@
 
 /obj/item/storage/backpack/satchel/dilivery_bag
 	name = "Delivery Bag"
-	desc = "A food delivery service backpack with aluminum foiling on the inside, which sustains heat. Smells oddly like fried chicken."
+	desc = "Рюкзак для службы доставки еды с алюминиевой фольгой внутри, устойчивой к теплу. Странно пахнет жареной курицей."
 	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/storage.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/storage_lefthand.dmi'
@@ -144,7 +144,7 @@
 
 /obj/item/storage/backpack/satchel/pawpack
 	name = "Paw Backpack"
-	desc = "A trendy looking backpack shaped like a paw."
+	desc = "Модный рюкзак в форме лапы."
 	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/storage.dmi'
 	icon_state = "pawpack"
@@ -152,7 +152,7 @@
 
 /obj/item/storage/backpack/satchel/rawk
 	name = "Rawk Satchel"
-	desc = "Tactical military satchel for a special forces group."
+	desc = "Тактическая военная сумка для группы специального назначения."
 	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/storage.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/storage_lefthand.dmi'
@@ -192,7 +192,7 @@
 
 /obj/item/storage/backpack/case/dm_staff
 	name = "military uniform compartment case"
-	desc = "A clothing case with ready-to-go uniform for needs in forest color patterns. You can see label \"DM Arms\". Contains infantry jumpsuit, jacket and helmet."
+	desc = "Чемодан для одежды с готовой униформой для нужд в лесных тонах. Вы можете увидеть этикетку \"DM Arms\". Содержит пехотный комбинезон, куртку и шлем."
 	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
 	icon_state = "dm_case"
 	item_state = "dm_case"
@@ -208,13 +208,13 @@
 
 /obj/item/storage/belt/esabre_belt/fluff
 	name = "Cybersun Sabre Sheath"
-	desc = "An ornate sheath designed to hold an Cybersun Officer's Blade. This one seems to be souvenir version."
+	desc = "Изысканные ножны, предназначенные для хранения офицерского клинка Киберсолнца. Судя по всему, это сувенирная версия."
 	fitting_swords = list(/obj/item/melee/transforming/energy/sword/energy_sabre/fluff/toy)
 	starting_sword = /obj/item/melee/transforming/energy/sword/energy_sabre/fluff/toy
 
 /obj/item/storage/belt/esabre_belt/fluff/real
 	name = "Cybersun Sabre Sheath"
-	desc = "An ornate sheath designed to hold an Cybersun Officer's Blade."
+	desc = "Изысканные ножны, предназначенные для хранения офицерского клинка Киберсолнца."
 	fitting_swords = list(/obj/item/melee/transforming/energy/sword/energy_sabre/fluff)
 	starting_sword = null
 
@@ -244,7 +244,7 @@
 // Принадлежит xaeshkavd
 /obj/item/storage/box/donator/bm/armolex_box
 	name = "Armolex Box"
-	desc = "Military box that contains some weapons kits. Hello From XVD."
+	desc = "Военная коробка, содержащая несколько комплектов оружия. Привет из XVD."
 	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
 	icon_state = "armolex_box"
 
@@ -303,7 +303,7 @@
 
 /obj/item/modkit/white_belt_kit
 	name = "White security belt Kit"
-	desc = "A modkit for making a brig officer webbing into a White security belt."
+	desc = "Модкомплект для изготовления лямки бригадного офицера в ремень безопасности Белого цвета."
 	icon_state = "belt_kit"
 	product = /obj/item/storage/belt/security/webbing/ds/lapkee_belt
 	fromitem = list(/obj/item/storage/belt/security/webbing/ds)
@@ -363,7 +363,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/storage/belt/security/webbing/ds/lapkee_bel
 
 /obj/item/storage/backpack/wypmcbackpack
 	name = "Arctic PMC packed radiostation"
-	desc = "Judging by the camouflage and various types of seals, this portable radio station featuring an integrated backpack for storing various items belongs to a private military organization."
+	desc = "Судя по камуфляжу и различным типам пломб, эта портативная радиостанция со встроенным рюкзаком для хранения различных предметов принадлежит частной военной организации."
 	icon_state = "wypmc_backpack"
 	item_state = "wypmc_backpack"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/accessories.dmi'
@@ -400,7 +400,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/storage/belt/security/webbing/ds/melatonin_
 
 /obj/item/modkit/melatonin_belt_kit
 	name = "Lycanthrope's Heavy Tactical Belt Kit"
-	desc = "A modkit for making a brig officer webbing into a Lycanthrope's Heavy Tactical Belt."
+	desc = "Модкомплект для изготовления лямки бригадного офицера в тяжелом тактическом поясе Ликантропа."
 	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
 	icon_state = "melatonin_modkit"
 	product = /obj/item/storage/belt/security/webbing/ds/melatonin_belt

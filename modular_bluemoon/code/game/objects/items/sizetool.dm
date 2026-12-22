@@ -1,10 +1,10 @@
 /obj/item/melee/sizetool
 	name = "size tool"
-	desc = "A small tool with ability to change size of living creatures. While manufactured by Syntech, it was banned in most of the civilized countries, \
-	as it is a popular tool for slave traders and perverts alike. There are rumors they have used some unknown alien technologies for it. \
-	Seems like NT doesn't give much of attention to its status since the station is out of borders.<br><br> \
-	It has an information patch at a side: <i>\"Do not remain under the effect of the device for more than 24 hours to reduce sensory deprivation, \
-	as well as the risk of cancer development!\"</i>"
+	desc = "Небольшой инструмент с возможностью изменения размера живых существ. Несмотря на то, что он производится Syntech, он был запрещен в большинстве цивилизованных стран, поскольку \
+	является популярным инструментом как среди работорговцев, так и среди извращенцев. Ходят слухи, что для этого они использовали какие-то неизвестные инопланетные технологии. \
+	Похоже, что NT не уделяет особого внимания своему статусу, так как станция находится за пределами границ. <br><br> \
+	Сбоку имеется информационная нашивка: <i>\"Не оставайтесь под воздействием устройства более 24 часов, чтобы уменьшить сенсорную депривацию, \
+	а также риск развития рака!\"</i>"
 	icon_state = "silencer"
 	icon_state = "silencer"
 	icon = 'icons/obj/abductor.dmi'

@@ -18,7 +18,7 @@
 //basic spider mob, these generally guard nests
 /mob/living/simple_animal/hostile/poison/giant_spider
 	name = "giant spider"
-	desc = "Furry and black, it makes you shudder to look at it. This one has deep red eyes."
+	desc = "Пушистый и черный, он заставляет содрогнуться, глядя на него. У этого темно-красные глаза."
 	icon_state = "guard"
 	icon_living = "guard"
 	icon_dead = "guard_dead"
@@ -104,7 +104,7 @@
 
 //nursemaids - these create webs and eggs
 /mob/living/simple_animal/hostile/poison/giant_spider/nurse
-	desc = "Furry and black, it makes you shudder to look at it. This one has brilliant green eyes."
+	desc = "Пушистый и черный, он заставляет содрогнуться, глядя на него. У этого блестящие зеленые глаза."
 	icon_state = "nurse"
 	icon_living = "nurse"
 	icon_dead = "nurse_dead"
@@ -139,7 +139,7 @@
 
 //hunters have the most poison and move the fastest, so they can find prey
 /mob/living/simple_animal/hostile/poison/giant_spider/hunter
-	desc = "Furry and black, it makes you shudder to look at it. This one has sparkling purple eyes."
+	desc = "Пушистый и черный, он заставляет содрогнуться, глядя на него. У этого сверкающие фиолетовые глаза."
 	icon_state = "hunter"
 	icon_living = "hunter"
 	icon_dead = "hunter_dead"
@@ -153,7 +153,7 @@
 //vipers are the rare variant of the hunter, no IMMEDIATE damage but so much poison medical care will be needed fast.
 /mob/living/simple_animal/hostile/poison/giant_spider/hunter/viper
 	name = "viper"
-	desc = "Furry and black, it makes you shudder to look at it. This one has effervescent purple eyes."
+	desc = "Пушистый и черный, он заставляет содрогнуться, глядя на него. У этого шипучие фиолетовые глаза."
 	icon_state = "viper"
 	icon_living = "viper"
 	icon_dead = "viper_dead"
@@ -170,7 +170,7 @@
 //tarantulas are really tanky, regenerating (maybe), hulky monster but are also extremely slow, so.
 /mob/living/simple_animal/hostile/poison/giant_spider/tarantula
 	name = "tarantula"
-	desc = "Furry and black, it makes you shudder to look at it. This one has abyssal red eyes."
+	desc = "Пушистый и черный, он заставляет содрогнуться, глядя на него. У этого бездонно-красные глаза."
 	icon_state = "tarantula"
 	icon_living = "tarantula"
 	icon_dead = "tarantula_dead"
@@ -199,7 +199,7 @@
 //midwives are the queen of the spiders, can send messages to all them and web faster. That rare round where you get a queen spider and turn your 'for honor' players into 'r6siege' players will be a fun one.
 /mob/living/simple_animal/hostile/poison/giant_spider/nurse/midwife
 	name = "midwife"
-	desc = "Furry and black, it makes you shudder to look at it. This one has scintillating green eyes."
+	desc = "Пушистый и черный, он заставляет содрогнуться, глядя на него. У этого сверкающие зеленые глаза."
 	icon_state = "midwife"
 	icon_living = "midwife"
 	icon_dead = "midwife_dead"
@@ -299,7 +299,7 @@
 
 /datum/action/innate/spider/lay_web
 	name = "Spin Web"
-	desc = "Spin a web to slow down potential prey."
+	desc = "Плетите паутину, чтобы замедлить потенциальную добычу."
 	check_flags = AB_CHECK_CONSCIOUS
 	button_icon_state = "lay_web"
 
@@ -334,7 +334,7 @@
 	name = "Wrap"
 	panel = "Spider"
 	active = FALSE
-	desc = "Wrap something or someone in a cocoon. If it's a living being, you'll also consume them, allowing you to lay eggs."
+	desc = "Завернуть что-нибудь или кого-нибудь в кокон. Если это живое существо, вы также съедите его, что позволит вам откладывать яйца."
 	ranged_mousepointer = 'icons/effects/wrap_target.dmi'
 	action_icon = 'icons/mob/actions/actions_animal.dmi'
 	action_icon_state = "wrap_0"
@@ -384,7 +384,7 @@
 
 /datum/action/innate/spider/lay_eggs
 	name = "Lay Eggs"
-	desc = "Lay a cluster of eggs, which will soon grow into more spiders. You must wrap a living being to do this."
+	desc = "Отложите кучку яиц, из которых вскоре вырастут новые пауки. Для этого вам необходимо обернуть живое существо."
 	check_flags = AB_CHECK_CONSCIOUS
 	button_icon_state = "lay_eggs"
 
@@ -429,7 +429,7 @@
 
 /datum/action/innate/spider/set_directive
 	name = "Set Directive"
-	desc = "Set a directive for your children to follow."
+	desc = "Установите директиву, которой ваши дети будут следовать."
 	check_flags = AB_CHECK_CONSCIOUS
 	button_icon_state = "directive"
 
@@ -449,7 +449,7 @@
 
 /datum/action/innate/spider/comm
 	name = "Command"
-	desc = "Send a command to all living spiders."
+	desc = "Отправьте команду всем живым паукам."
 	button_icon_state = "command"
 
 /datum/action/innate/spider/comm/IsAvailable(silent = FALSE)

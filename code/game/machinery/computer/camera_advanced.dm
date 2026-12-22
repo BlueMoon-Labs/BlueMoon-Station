@@ -1,6 +1,6 @@
 /obj/machinery/computer/camera_advanced
 	name = "advanced camera console"
-	desc = "Used to access the various cameras on the station."
+	desc = "Используется для доступа к различным камерам на станции."
 	icon_screen = "cameras"
 	icon_keyboard = "security_key"
 	light_color = LIGHT_COLOR_RED

@@ -137,7 +137,7 @@
 //Clockwork floor: Slowly heals toxin damage on nearby servants.
 /turf/open/floor/clockwork
 	name = "clockwork floor"
-	desc = "Tightly-pressed brass tiles. They emit minute vibration."
+	desc = "Плотно спрессованные латунные плитки. Они излучают минутную вибрацию."
 	icon_state = "plating"
 	baseturfs = /turf/open/floor/clockwork
 	footstep = FOOTSTEP_PLATING
@@ -234,7 +234,7 @@
 
 /turf/open/floor/clockwork/reebe
 	name = "cogplate"
-	desc = "Warm brass plating. You can feel it gently vibrating, as if machinery is on the other side."
+	desc = "Теплое латунное покрытие. Вы можете почувствовать, как он слегка вибрирует, как будто машина находится на другой стороне."
 	icon_state = "reebe"
 	baseturfs = /turf/open/floor/clockwork/reebe
 	uses_overlay = FALSE
@@ -254,34 +254,34 @@
 /turf/open/floor/bluespace
 	slowdown = -1
 	icon_state = "bluespace"
-	desc = "Through a series of micro-teleports these tiles let people move at incredible speeds."
+	desc = "Благодаря серии микротелепортов эти плитки позволяют людям двигаться с невероятной скоростью."
 	floor_tile = /obj/item/stack/tile/bluespace
 
 
 /turf/open/floor/sepia
 	slowdown = 2
 	icon_state = "sepia"
-	desc = "Time seems to flow very slowly around these tiles."
+	desc = "Кажется, что время вокруг этих плиток течет очень медленно."
 	floor_tile = /obj/item/stack/tile/sepia
 
 
 /turf/open/floor/bronze
 	name = "bronze floor"
-	desc = "Some heavy bronze tiles."
+	desc = "Несколько тяжелых бронзовых плиток."
 	icon = 'icons/obj/clockwork_objects.dmi'
 	icon_state = "clockwork_floor"
 	floor_tile = /obj/item/stack/sheet/bronze
 
 /turf/open/floor/padded
 	name = "padded floor"
-	desc = "Keeps crazy people from hurting themselves. It's soft, plush, and very nice to get shoved against."
+	desc = "Удерживает сумасшедших от причинения себе вреда. Он мягкий, плюшевый, и его очень приятно толкать."
 	icon = 'icons/turf/floors.dmi'
 	icon_state = "floor_padded"
 	floor_tile = /obj/item/stack/tile/padded
 
 /turf/open/floor/plating/rust
 	name = "rusted plating"
-	desc = "Corrupted steel."
+	desc = "Испорченная сталь."
 	icon_state = "plating_rust"
 	base_icon_state = "plating_rust"
 	footstep = FOOTSTEP_RUST

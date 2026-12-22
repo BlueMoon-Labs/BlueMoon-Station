@@ -5,7 +5,7 @@
 
 /obj/structure/easel
 	name = "easel"
-	desc = "Only for the finest of art!"
+	desc = "Только для лучших произведений искусства!"
 	icon = 'icons/obj/artstuff.dmi'
 	icon_state = "easel"
 	density = TRUE
@@ -37,7 +37,7 @@
 
 /obj/item/canvas
 	name = "Small Сanvas"
-	desc = "Draw out your soul on this canvas!"
+	desc = "Изобразите свою душу на этом холсте!"
 	icon = 'icons/obj/artstuff.dmi'
 	icon_state = "11x11"
 	// flags_1 = UNPAINTABLE_1
@@ -340,7 +340,7 @@
 
 /obj/item/canvas/twentyfour_twentyfour
 	name = "Ai Universal Standard Canvas"
-	desc = "Besides being very large, the AI can accept these as a display from their internal database after you've hung it up."
+	desc = "Помимо того, что они очень большие, ИИ может принимать их в качестве отображения из своей внутренней базы данных после того, как вы их повесили."
 	icon_state = "24x24"
 	width = 24
 	height = 24
@@ -351,7 +351,7 @@
 
 /obj/item/canvas/thirtysix_twentyfour
 	name = "Large Canvas"
-	desc = "A very large canvas to draw out your soul on. You'll need a larger frame to put it on a wall."
+	desc = "Очень большой холст, на котором можно изобразить свою душу. Чтобы повесить его на стену, вам понадобится рамка большего размера."
 	icon_state = "32x32" //The vending spritesheet needs the icons to be 32x32. We'll set the actual icon on Initialize.
 	width = 36
 	height = 24
@@ -374,7 +374,7 @@
 
 /obj/item/canvas/fortyfive_twentyseven
 	name = "Ultra-Large Canvas"
-	desc = "The largest canvas available on the space market. You'll need a larger frame to put it on a wall."
+	desc = "Самый большой холст, доступный на космическом рынке. Чтобы повесить его на стену, вам понадобится рамка большего размера."
 	icon_state = "32x32" //The vending spritesheet needs the icons to be 32x32. We'll set the actual icon on Initialize.
 	width = 45
 	height = 27
@@ -397,7 +397,7 @@
 
 /obj/item/wallframe/painting
 	name = "painting frame"
-	desc = "The perfect showcase for your favorite deathtrap memories."
+	desc = "Идеальная демонстрация ваших любимых воспоминаний о смертельной ловушке."
 	icon = 'icons/obj/decals.dmi'
 	custom_materials = list(/datum/material/wood = 2000)
 	flags_1 = NONE
@@ -407,7 +407,7 @@
 
 /obj/structure/sign/painting
 	name = "Painting"
-	desc = "Art or \"Art\"? You decide."
+	desc = "Арт или \"Art\"? Вы решаете."
 	icon = 'icons/obj/decals.dmi'
 	icon_state = "frame-empty"
 	// base_icon_state = "frame"
@@ -632,19 +632,19 @@
 //Presets for art gallery mapping, for paintings to be shared across stations
 /obj/structure/sign/painting/library
 	name = "\improper Public Painting Exhibit mounting"
-	desc = "For art pieces hung by the public."
+	desc = "Для произведений искусства, выставленных публикой."
 	desc_with_canvas = "A piece of art (or \"art\"). Anyone could've hung it."
 	persistence_id = "library"
 
 /obj/structure/sign/painting/library_secure
 	name = "\improper Curated Painting Exhibit mounting"
-	desc = "For masterpieces hand-picked by the curator."
+	desc = "За шедевры, отобранные куратором."
 	desc_with_canvas = "A masterpiece hand-picked by the curator, supposedly."
 	persistence_id = "library_secure"
 
 /obj/structure/sign/painting/library_private // keep your smut away from prying eyes, or non-librarians at least
 	name = "\improper Private Painting Exhibit mounting"
-	desc = "For art pieces deemed too subversive or too illegal to be shared outside of curators."
+	desc = "Для произведений искусства, которые считаются слишком подрывными или слишком незаконными, чтобы их можно было распространять за пределами кураторов."
 	desc_with_canvas = "A painting hung away from lesser minds."
 	persistence_id = "library_private"
 
@@ -681,7 +681,7 @@
 
 /obj/item/wallframe/painting/large
 	name = "large painting frame"
-	desc = "The perfect showcase for your favorite deathtrap memories. Make sure you have enough space to mount this one to the wall."
+	desc = "Идеальная демонстрация ваших любимых воспоминаний о смертельной ловушке. Убедитесь, что у вас достаточно места, чтобы прикрепить его к стене."
 	custom_materials = list(/datum/material/wood = 2000*2)
 	result_path = /obj/structure/sign/painting/large
 	pixel_shift = 0
@@ -722,13 +722,13 @@
 
 /obj/structure/sign/painting/large/library
 	name = "\improper Large Painting Exhibit mounting"
-	desc = "For the bulkier art pieces, hand-picked by the curator."
+	desc = "Для более объемных произведений искусства, отобранных куратором."
 	desc_with_canvas = "A curated, large piece of art (or \"art\"). Hopefully the price of the canvas was worth it."
 	persistence_id = "library_large"
 
 /obj/structure/sign/painting/large/library_private
 	name = "\improper Private Painting Exhibit mounting"
-	desc = "For the privier and less tasteful compositions that oughtn't to be shown in a parlor nor to the masses."
+	desc = "Для более приватных и менее изящных композиций, которые не следует показывать в гостиной или публике."
 	desc_with_canvas = "A painting that oughn't to be shown to the less open-minded commoners."
 	persistence_id = "library_large_private"
 

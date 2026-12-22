@@ -1,6 +1,6 @@
 /obj/item/ancientartifact
 	name = "Admin Debug. Parent Artifact"
-	desc = "You shouldn't have this."
+	desc = "У тебя не должно быть этого."
 	icon = 'modular_splurt/code/modules/research/xenoarch/fossil_and_artifact.dmi'
 
 
@@ -21,7 +21,7 @@
 
 /obj/item/ancientartifact/useless
 	name = "nonfunctional artifact"
-	desc = "This artifact is nonfunctional... perhaps it can be researched or sold."
+	desc = "Этот артефакт нефункционален... возможно, его можно исследовать или продать."
 
 /obj/item/ancientartifact/useless/Initialize()
 	icon_state = pick(list("urn","statuette","instrument","unknown1","unknown2","unknown3"))
@@ -40,7 +40,7 @@
 
 /obj/item/ancientartifact/faunafossil
 	name = "fauna fossil"
-	desc = "This is a fossil of an animal... seems dead."
+	desc = "Это окаменелость животного... кажется мертвым."
 
 /obj/item/ancientartifact/faunafossil/Initialize()
 	icon_state = pick(list("bone1","bone2","bone3","bone4","bone5","bone6"))
@@ -59,7 +59,7 @@
 
 /obj/item/ancientartifact/florafossil
 	name = "flora fossil"
-	desc = "This is a fossil of a plant... seems dead."
+	desc = "Это окаменелость растения... кажется мертвым."
 
 /obj/item/ancientartifact/florafossil/Initialize()
 	icon_state = pick(list("plant1","plant2","plant3","plant4","plant5","plant6"))

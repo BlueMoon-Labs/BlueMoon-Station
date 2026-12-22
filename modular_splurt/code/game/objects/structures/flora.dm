@@ -1,6 +1,6 @@
 /obj/structure/flora/tree/shadow
 	name = "shadow tree"
-	desc = "A native lavaland tree, with a remarkable purple color."
+	desc = "Местное дерево лавовой земли удивительного фиолетового цвета."
 	icon = 'modular_splurt/icons/obj/flora/lavaland.dmi'
 	icon_state = "shadowtree_1"
 	spawned_wood = /obj/item/grown/log/tree/shadow
@@ -14,7 +14,7 @@
 
 /obj/structure/flora/stump/shadow
 	name = "shadow tree stump"
-	desc = "Hidden in the shadowns."
+	desc = "Спрятанный в тени."
 	icon = 'modular_splurt/icons/obj/flora/lavaland.dmi'
 	icon_state = "shadowtree_stump"
 
@@ -22,7 +22,7 @@
 
 /obj/structure/flora/tree/mushroom
 	name = "giant mushroom"
-	desc = "An impressive overgrown mushroom."
+	desc = "Впечатляющий разросшийся гриб."
 	icon = 'modular_splurt/icons/obj/flora/lavaland.dmi'
 	icon_state = "gmushroom_1"
 	spawned_wood = /obj/item/grown/log/tree/mushroom
@@ -37,7 +37,7 @@
 
 /obj/structure/flora/stump/mushroom
 	name = "giant mushroom stump"
-	desc = "It will grow back. Maybe. One day."
+	desc = "Оно вырастет снова. Может быть. Один день."
 	icon = 'modular_splurt/icons/obj/flora/lavaland.dmi'
 	icon_state = "gmushroom_stump"
 
@@ -45,7 +45,7 @@
 
 /obj/structure/flora/grass/red
 	name = "tall grass"
-	desc = "A patch of overgrown red grass."
+	desc = "Клочок заросшей красной травы."
 	icon = 'modular_splurt/icons/obj/flora/lavaland.dmi'
 	icon_state = "tallgrass1bb"
 	gender = PLURAL
@@ -84,7 +84,7 @@
 
 /obj/structure/flora/biolumi
 	name = "glowing plants"
-	desc = "Several sticks with bulbous, bioluminescent tips."
+	desc = "Несколько палочек с выпуклыми биолюминесцентными кончиками."
 	icon = 'modular_splurt/icons/obj/flora/jungleflora.dmi'
 	icon_state = "stick"
 	gender = PLURAL
@@ -114,21 +114,21 @@
 
 /obj/structure/flora/biolumi/mine
 	name = "glowing plant"
-	desc = "Glowing sphere encased in jungle leaves."
+	desc = "Светящаяся сфера, заключенная в листья джунглей."
 	icon_state = "mine"
 	variants = 4
 	random_light = list("#FF0066","#00FFEE", "#D9FF00", "#FFC800")
 
 /obj/structure/flora/biolumi/flower
 	name = "glowing flower"
-	desc = "Beautiful, bioluminescent flower."
+	desc = "Красивый биолюминесцентный цветок."
 	icon_state = "flower"
 	variants = 2
 	random_light = list("#6F00FF","#00FFEE", "#D9FF00", "#FF73D5")
 
 /obj/structure/flora/biolumi/lamp
 	name = "plant lamp"
-	desc = "Bioluminescent plant much in a shape of a street lamp."
+	desc = "Биолюминесцентное растение, внешне напоминающее уличный фонарь."
 	icon_state = "lamp"
 	variants = 2
 	random_light = list("#6AFF00","#00FFEE", "#D9FF00", "#FFC800")

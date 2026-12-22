@@ -6,12 +6,12 @@
 
 /obj/item/paper/crumpled/bloody/ruins/syndicate_derelict_station/lore1
 	name = "Unfinished Paper Scrap"
-	desc = "It appears to have been written in a rush. Unfortunately, the blood stain does not give a clear view of its text."
+	desc = "Судя по всему, оно было написано в спешке. К сожалению, пятно крови не дает четкого представления о тексте."
 	default_raw_text = "##### -- there's no way this fucking happened...<br><br>whoever sees this, please, let them kno-- ###-_"
 
 /obj/item/paper/crumpled/bloody/ruins/syndicate_derelict_station/lore2
 	name = "Bloody Paper Scrap"
-	desc = "Barely readable due to the blood stains covering the whole paper."
+	desc = "Читать трудно из-за пятен крови, покрывающих всю бумагу."
 	default_raw_text = "##### -- DO NOT G-###-_ SIDE__###"
 
 /obj/item/paper/crumpled/ruins/syndicate_derelict_station/important_note

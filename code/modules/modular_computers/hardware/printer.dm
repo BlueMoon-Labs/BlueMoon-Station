@@ -1,6 +1,6 @@
 /obj/item/computer_hardware/printer
 	name = "printer"
-	desc = "Computer-integrated printer with paper recycling module."
+	desc = "Компьютерно-интегрированный принтер с модулем переработки бумаги."
 	power_usage = 100
 	icon_state = "printer"
 	w_class = WEIGHT_CLASS_SMALL
@@ -90,7 +90,7 @@
 
 /obj/item/computer_hardware/printer/mini
 	name = "miniprinter"
-	desc = "A small printer with paper recycling module."
+	desc = "Небольшой принтер с модулем переработки бумаги."
 	power_usage = 50
 	icon_state = "printer_mini"
 	stored_paper = 5

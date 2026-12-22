@@ -1,6 +1,6 @@
 /obj/structure/life_candle
 	name = "life candle"
-	desc = "You are dead. Insert quarter to continue."
+	desc = "Вы мертвы. Вставьте четверть, чтобы продолжить."
 	icon = 'icons/obj/candle.dmi'
 	icon_state = "candle1"
 	light_color = LIGHT_COLOR_FIRE

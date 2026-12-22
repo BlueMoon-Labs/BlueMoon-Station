@@ -4,7 +4,7 @@
 
 /mob/living/simple_animal/hostile/blackmesa/hecu
 	name = "HECU Grunt"
-	desc = "I didn't sign on for this shit. Monsters, sure, but civilians? Who ordered this operation anyway?"
+	desc = "Я не подписывался на это дерьмо. Монстры, конечно, но гражданские? Кто вообще заказал эту операцию?"
 	icon = 'modular_bluemoon/icons/mob/mesa_mobs.dmi'
 	icon_state = "hecu_melee"
 	icon_living = "hecu_melee"
@@ -70,7 +70,7 @@
 
 /mob/living/simple_animal/hostile/blackmesa/sec
 	name = "Security Guard"
-	desc = "About that beer I owe'd ya!"
+	desc = "О том пиве, которое я тебе должен!"
 	icon = 'modular_bluemoon/icons/mob/mesa_mobs.dmi'
 	icon_state = "security_guard_melee"
 	icon_living = "security_guard_melee"
@@ -175,7 +175,7 @@
 
 /mob/living/simple_animal/hostile/blackmesa/blackops
 	name = "black operative"
-	desc = "Why do we always have to clean up a mess the grunts can't handle?"
+	desc = "Почему нам всегда приходится убирать беспорядок, с которым солдаты не могут справиться?"
 	icon = 'modular_bluemoon/icons/mob/mesa_mobs.dmi'
 	icon_state = "blackops"
 	icon_living = "blackops"

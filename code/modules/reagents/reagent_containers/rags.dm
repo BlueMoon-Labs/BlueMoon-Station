@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/rag
 	name = "damp rag"
-	desc = "For cleaning up messes, you suppose."
+	desc = "Вы думаете, для того, чтобы навести порядок."
 	w_class = WEIGHT_CLASS_TINY
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "rag"
@@ -115,7 +115,7 @@
 
 /obj/item/reagent_containers/rag/towel
 	name = "towel"
-	desc = "A soft cotton towel."
+	desc = "Мягкое хлопковое полотенце."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "towel"
 	item_state = "towel"
@@ -185,7 +185,7 @@
 /obj/item/reagent_containers/rag/towel/syndicate
 	armor_type = /datum/armor/item_syndicate
 	name = "Syndicate Towel"
-	desc = "Truly a weapon of mass destruction."
+	desc = "Действительно оружие массового поражения."
 	possible_colors = list("#DD1A1A", "#DB4325", "#E02700")
 	force = 4
 	armour_penetration = MELEE_AP_CIVILIAN

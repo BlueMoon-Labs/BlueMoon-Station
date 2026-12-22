@@ -1,6 +1,6 @@
 /obj/item/quantum_keycard
 	name = "quantum keycard"
-	desc = "A keycard able to link to a quantum pad's particle signature, allowing other quantum pads to travel there instead of their linked pad."
+	desc = "Карта-ключ, способная связываться с сигнатурой частиц квантовой панели, позволяя другим квантовым площадкам путешествовать туда вместо связанной с ней панели."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "quantum_keycard"
 	item_state = "card-id"

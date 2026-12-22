@@ -2,7 +2,7 @@
 
 /obj/item/seeds/replicapod
 	name = "pack of replica pod seeds"
-	desc = "These seeds grow into replica pods. They say these are used to harvest humans."
+	desc = "Эти семена превращаются в стручки-копии. Говорят, их используют для добычи людей."
 	icon_state = "seed-replicapod"
 	species = "replicapod"
 	plantname = "Replica Pod"

@@ -1,6 +1,6 @@
 /obj/item/integrated_circuit/time
 	name = "time circuit"
-	desc = "Now you can build your own clock!"
+	desc = "Теперь вы можете построить свои собственные часы!"
 	complexity = 1
 	inputs = list()
 	outputs = list()
@@ -8,8 +8,8 @@
 
 /obj/item/integrated_circuit/time/delay
 	name = "two-sec delay circuit"
-	desc = "This sends a pulse signal out after a delay, critical for ensuring proper control flow in a complex machine.  \
-	This circuit is set to send a pulse after a delay of two seconds."
+	desc = "При этом импульсный сигнал отправляется после задержки, что имеет решающее значение для обеспечения правильного потока управления в сложной машине.  \
+	Эта схема настроена на отправку импульса с задержкой в ​​две секунды."
 	icon_state = "delay-20"
 	var/delay = 20
 	activators = list("incoming"= IC_PINTYPE_PULSE_IN,"outgoing" = IC_PINTYPE_PULSE_OUT)
@@ -21,41 +21,41 @@
 
 /obj/item/integrated_circuit/time/delay/five_sec
 	name = "five-sec delay circuit"
-	desc = "This sends a pulse signal out after a delay, critical for ensuring proper control flow in a complex machine.  \
-	This circuit is set to send a pulse after a delay of five seconds."
+	desc = "При этом импульсный сигнал отправляется после задержки, что имеет решающее значение для обеспечения правильного потока управления в сложной машине.  \
+	Эта схема настроена на отправку импульса с задержкой в ​​пять секунд."
 	icon_state = "delay-50"
 	delay = 50
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
 
 /obj/item/integrated_circuit/time/delay/one_sec
 	name = "one-sec delay circuit"
-	desc = "This sends a pulse signal out after a delay, critical for ensuring proper control flow in a complex machine.  \
-	This circuit is set to send a pulse after a delay of one second."
+	desc = "При этом импульсный сигнал отправляется после задержки, что имеет решающее значение для обеспечения правильного потока управления в сложной машине.  \
+	Эта схема настроена на отправку импульса с задержкой в ​​одну секунду."
 	icon_state = "delay-10"
 	delay = 10
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
 
 /obj/item/integrated_circuit/time/delay/half_sec
 	name = "half-sec delay circuit"
-	desc = "This sends a pulse signal out after a delay, critical for ensuring proper control flow in a complex machine.  \
-	This circuit is set to send a pulse after a delay of half a second."
+	desc = "При этом импульсный сигнал отправляется после задержки, что имеет решающее значение для обеспечения правильного потока управления в сложной машине.  \
+	Эта схема настроена на отправку импульса с задержкой в ​​полсекунды."
 	icon_state = "delay-5"
 	delay = 5
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
 
 /obj/item/integrated_circuit/time/delay/tenth_sec
 	name = "tenth-sec delay circuit"
-	desc = "This sends a pulse signal out after a delay, critical for ensuring proper control flow in a complex machine.  \
-	This circuit is set to send a pulse after a delay of 1/10th of a second."
+	desc = "При этом импульсный сигнал отправляется после задержки, что имеет решающее значение для обеспечения правильного потока управления в сложной машине.  \
+	Эта схема настроена на отправку импульса после задержки в 1/10 секунды."
 	icon_state = "delay-1"
 	delay = 1
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
 
 /obj/item/integrated_circuit/time/delay/custom
 	name = "custom delay circuit"
-	desc = "This sends a pulse signal out after a delay defined in tenths of a second, critical for ensuring proper control \
-	flow in a complex machine. This circuit's delay can be customized, between 1/10th of a second to one hour. \
-	The delay is updated upon receiving a pulse."
+	desc = "При этом импульсный сигнал отправляется после задержки, определяемой десятыми долями секунды, что имеет решающее значение для обеспечения надлежащего управления потоком \
+	в сложной машине. Задержку этой схемы можно настроить в пределах от 1/10 секунды до одного часа. \
+	Задержка обновляется при получении импульса."
 	extended_desc = "The delay is defined in tenths of a second. For instance, 4 will be a delay of 0.4 seconds, or 15 for 1.5 seconds."
 	icon_state = "delay"
 	inputs = list("delay time" = IC_PINTYPE_NUMBER)
@@ -71,7 +71,7 @@
 
 /obj/item/integrated_circuit/time/ticker
 	name = "ticker circuit"
-	desc = "This circuit sends an automatic pulse every four seconds."
+	desc = "Эта схема посылает автоматический импульс каждые четыре секунды."
 	icon_state = "tick-m"
 	complexity = 4
 	var/delay = 4 SECONDS
@@ -106,7 +106,7 @@
 
 /obj/item/integrated_circuit/time/ticker/custom
 	name = "custom ticker"
-	desc = "This advanced circuit sends an automatic pulse every given interval, defined in tenths of a second."
+	desc = "Эта усовершенствованная схема отправляет автоматический импульс через каждый заданный интервал, определенный в десятых долях секунды."
 	extended_desc ="This advanced circuit sends an automatic pulse every given interval, defined in tenths of a second. \
 	For example, setting the time pin to 4 will send a pulse every 0.4 seconds, or 15 for every 1.5 seconds."
 	icon_state = "tick-f"
@@ -125,7 +125,7 @@
 
 /obj/item/integrated_circuit/time/ticker/fast
 	name = "fast ticker"
-	desc = "This advanced circuit sends an automatic pulse every two seconds."
+	desc = "Эта усовершенствованная схема автоматически посылает импульс каждые две секунды."
 	icon_state = "tick-f"
 	complexity = 6
 	delay = 2 SECONDS
@@ -134,7 +134,7 @@
 
 /obj/item/integrated_circuit/time/ticker/slow
 	name = "slow ticker"
-	desc = "This simple circuit sends an automatic pulse every six seconds."
+	desc = "Эта простая схема отправляет автоматический импульс каждые шесть секунд."
 	icon_state = "tick-s"
 	complexity = 2
 	delay = 6 SECONDS
@@ -143,7 +143,7 @@
 
 /obj/item/integrated_circuit/time/clock
 	name = "integrated clock (NT Common Time)"
-	desc = "Tells you what the time is, in Nanotrasen Common Time."				//round time
+	desc = "Сообщает вам, сколько сейчас времени по общепринятому времени НаноТрейзен."				//round time
 	icon_state = "clock"
 	inputs = list()
 	outputs = list(
@@ -172,14 +172,14 @@
 
 /obj/item/integrated_circuit/time/clock/station
 	name = "integrated clock (Station Time)"
-	desc = "Tells you what the time is, in terms and adjusted for your local station or planet"
+	desc = "Сообщает вам время в терминах и с поправкой на вашу местную станцию или планету."
 
 /obj/item/integrated_circuit/time/clock/station/get_time()
 	return STATION_TIME(FALSE, world.time)
 
 /obj/item/integrated_circuit/time/clock/bluespace
 	name = "integrated clock (Bluespace Absolute Time)"
-	desc = "Tells you what the time is, in Bluespace Absolute Time, unaffected by local time dilation or other phenomenon."
+	desc = "Сообщает вам, какое время в блюспейсе «Абсолютное время», независимо от местного замедления времени или других явлений."
 
 /obj/item/integrated_circuit/time/clock/bluespace/get_time()
 	return REALTIMEOFDAY

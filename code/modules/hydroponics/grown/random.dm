@@ -2,7 +2,7 @@
 
 /obj/item/seeds/random
 	name = "pack of strange seeds"
-	desc = "Mysterious seeds as strange as their name implies. Spooky."
+	desc = "Таинственные семена, столь же странные, как следует из их названия. Жуткий."
 	icon_state = "seed-x"
 	species = "?????"
 	plantname = "strange plant"
@@ -24,7 +24,7 @@
 /obj/item/reagent_containers/food/snacks/grown/random
 	seed = /obj/item/seeds/random
 	name = "strange plant"
-	desc = "What could this even be?"
+	desc = "Что это вообще может быть?"
 	icon_state = "crunchy"
 	bitesize_mod = 2
 

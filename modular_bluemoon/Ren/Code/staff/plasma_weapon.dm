@@ -99,7 +99,7 @@
 
 /obj/effect/temp_visual/scythe_block
 	name = "scythe block"
-	desc = "A shimmering plasma blade."
+	desc = "Мерцающий плазменный клинок."
 	icon = 'modular_bluemoon/Ren/Icons/Obj/misc.dmi'
 	layer = FLY_LAYER
 	light_range = 2
@@ -176,7 +176,7 @@
 
 /obj/item/plasmascythe/toy
 	name = "Toy Plasma Scythe"
-	desc = "A cheap, plastic replica of a plasma scythe. Realistic lights and sounds! Ages 8 and up."
+	desc = "Дешевая пластиковая копия плазменной косы. Реалистичные огни и звуки! Возраст от 8 лет и старше."
 	force = 0
 	throwforce = 0
 	heat = 0

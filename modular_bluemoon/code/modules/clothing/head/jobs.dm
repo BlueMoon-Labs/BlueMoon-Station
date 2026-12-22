@@ -1,6 +1,6 @@
 /obj/item/clothing/head/utilcover
 	name = "utility cover"
-	desc = "An utility cover used by various forces. Uses reinforced fabric to offer sufficient protection."
+	desc = "Вспомогательное прикрытие, используемое различными силами. Использует армированную ткань для обеспечения достаточной защиты."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/head_muzzled.dmi'

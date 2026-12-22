@@ -1,7 +1,7 @@
 /mob/living/simple_animal/hostile/construct/shade
 	name = "Shade"
 	real_name = "Shade"
-	desc = "A bound spirit."
+	desc = "Связанный дух."
 	icon_state = "shade"
 	icon_living = "shade"
 	mob_biotypes = MOB_SPIRIT

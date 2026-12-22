@@ -278,7 +278,7 @@
 /area/ruin/space)
 "lV" = (
 /obj/machinery/power/smes/magical{
-	desc = "A high-capacity superconducting magnetic energy storage (SMES) unit. Produces power through an unstable bluespace pocket.";
+	desc = "Сверхпроводящий магнитный накопитель энергии (СМЕС) большой емкости. Вырабатывает мощность через нестабильный блюспейс-карман.";
 	name = "bluespace-powered power storage unit"
 	},
 /turf/open/floor/plating,

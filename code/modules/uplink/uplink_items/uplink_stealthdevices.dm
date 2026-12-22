@@ -68,9 +68,9 @@
 
 /datum/uplink_item/stealthy_tools/combatbananashoes
 	name = "Combat Banana Shoes"
-	desc = "While making the wearer immune to most slipping attacks like regular combat clown shoes, these shoes \
-		can generate a large number of synthetic banana peels as the wearer walks, slipping up would-be pursuers. They also \
-		squeak significantly louder."
+	desc = "Делая владельца невосприимчивым к большинству атак со скольжением, как обычные боевые клоунские туфли, эти ботинки \
+		могут генерировать большое количество синтетической банановой кожуры при ходьбе, ускользая от потенциальных преследователей. Они же \
+		пищат значительно громче."
 	item = /obj/item/clothing/shoes/clown_shoes/banana_shoes/combat
 	cost = 6
 	surplus = 0

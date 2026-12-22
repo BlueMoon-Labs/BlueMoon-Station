@@ -2,7 +2,7 @@
 
 /client/proc/secrets() //Creates a verb for admins to open up the ui
 	set name = "Secrets"
-	set desc = "Abuse harder than you ever have before with this handy dandy semi-misc stuff menu"
+	set desc = "Злоупотреблять сильнее, чем когда-либо прежде, с этим удобным меню для денди-полуразных вещей"
 	set category = "Admin.Game"
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Secrets Panel") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 	var/datum/secrets_menu/tgui  = new(usr)//create the datum
@@ -503,19 +503,19 @@
 
 			var/list/settings = list(
 				"mainsettings" = list(
-					"typepath" = list("desc" = "Path to spawn", "type" = "datum", "path" = "/mob/living", "subtypesonly" = TRUE, "value" = /mob/living/simple_animal/hostile/poison/bees),
-					"humanoutfit" = list("desc" = "Outfit if human", "type" = "datum", "path" = "/datum/outfit", "subtypesonly" = TRUE, "value" = /datum/outfit),
-					"amount" = list("desc" = "Number per portal", "type" = "number", "value" = 1),
-					"portalnum" = list("desc" = "Number of total portals", "type" = "number", "value" = 10),
-					"offerghosts" = list("desc" = "Get ghosts to play mobs", "type" = "boolean", "value" = "No"),
-					"minplayers" = list("desc" = "Minimum number of ghosts", "type" = "number", "value" = 1),
-					"playersonly" = list("desc" = "Only spawn ghost-controlled mobs", "type" = "boolean", "value" = "No"),
-					"ghostpoll" = list("desc" = "Ghost poll question", "type" = "string", "value" = "Do you want to play as %TYPE% portal invader?"),
-					"delay" = list("desc" = "Time between portals, in deciseconds", "type" = "number", "value" = 50),
-					"color" = list("desc" = "Portal color", "type" = "color", "value" = "#00FF00"),
-					"playlightning" = list("desc" = "Play lightning sounds on announcement", "type" = "boolean", "value" = "Yes"),
-					"announce_players" = list("desc" = "Make an announcement", "type" = "boolean", "value" = "Yes"),
-					"announcement" = list("desc" = "Announcement", "type" = "string", "value" = "Massive bluespace anomaly detected en route to %STATION%. Brace for impact."),
+					"typepath" = list("desc" = "Путь к появлению", "type" = "datum", "path" = "/mob/living", "subtypesonly" = TRUE, "value" = /mob/living/simple_animal/hostile/poison/bees),
+					"humanoutfit" = list("desc" = "Наряд, если человек", "type" = "datum", "path" = "/datum/outfit", "subtypesonly" = TRUE, "value" = /datum/outfit),
+					"amount" = list("desc" = "Количество на портал", "type" = "number", "value" = 1),
+					"portalnum" = list("desc" = "Общее количество порталов", "type" = "number", "value" = 10),
+					"offerghosts" = list("desc" = "Заставьте призраков играть в мобов", "type" = "boolean", "value" = "No"),
+					"minplayers" = list("desc" = "Минимальное количество призраков", "type" = "number", "value" = 1),
+					"playersonly" = list("desc" = "Создавать только мобов, контролируемых призраками.", "type" = "boolean", "value" = "No"),
+					"ghostpoll" = list("desc" = "Вопрос для опроса призраков", "type" = "string", "value" = "Do you want to play as %TYPE% portal invader?"),
+					"delay" = list("desc" = "Время между порталами, в децисекундах", "type" = "number", "value" = 50),
+					"color" = list("desc" = "Цвет портала", "type" = "color", "value" = "#00FF00"),
+					"playlightning" = list("desc" = "Воспроизведение звуков молнии при объявлении", "type" = "boolean", "value" = "Yes"),
+					"announce_players" = list("desc" = "Сделать объявление", "type" = "boolean", "value" = "Yes"),
+					"announcement" = list("desc" = "Объявление", "type" = "string", "value" = "Massive bluespace anomaly detected en route to %STATION%. Brace for impact."),
 				)
 			)
 

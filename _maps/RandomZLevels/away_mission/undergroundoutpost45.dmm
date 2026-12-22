@@ -92,21 +92,21 @@
 /area/awaymission/undergroundoutpost45/central)
 "aq" = (
 /obj/machinery/button/door{
-	desc = "A remote control-switch for the elevator doors.";
+	desc = "Дистанционное управление-выключатель дверей лифта.";
 	id = "UO45_Elevator";
 	name = "Elevator Doors";
 	pixel_x = 6;
 	pixel_y = -24
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch to call the elevator to your level.";
+	desc = "Пульт-переключатель для вызова лифта на ваш уровень.";
 	id = "UO45_useless";
 	name = "B1";
 	pixel_x = -6;
 	pixel_y = -24
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch to call the elevator to your level.";
+	desc = "Пульт-переключатель для вызова лифта на ваш уровень.";
 	id = "UO45_useless";
 	name = "B2";
 	pixel_x = -6;
@@ -200,14 +200,14 @@
 /area/awaymission/undergroundoutpost45/central)
 "aG" = (
 /obj/machinery/button/door{
-	desc = "A remote control-switch to call the elevator to your level.";
+	desc = "Пульт-переключатель для вызова лифта на ваш уровень.";
 	id = "UO45_useless";
 	name = "Call Elevator";
 	pixel_x = -6;
 	pixel_y = 24
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch for the elevator doors.";
+	desc = "Дистанционное управление-выключатель дверей лифта.";
 	id = "UO45_Elevator";
 	name = "Elevator Doors";
 	pixel_x = 6;
@@ -310,7 +310,7 @@
 "aU" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden,
 /obj/structure/closet/secure_closet{
-	desc = "It's a secure locker for personnel. The first card swiped gains control.";
+	desc = "Это безопасный шкафчик для персонала. Первая сдвинутая карта получает контроль.";
 	icon_state = "cabinet";
 	locked = 0;
 	name = "personal closet";
@@ -363,7 +363,7 @@
 	dir = 8
 	},
 /obj/structure/closet/secure_closet{
-	desc = "It's a secure locker for personnel. The first card swiped gains control.";
+	desc = "Это безопасный шкафчик для персонала. Первая сдвинутая карта получает контроль.";
 	icon_state = "cabinet";
 	locked = 0;
 	name = "personal closet";
@@ -1458,7 +1458,7 @@
 /obj/machinery/disposal/bin,
 /obj/structure/disposalpipe/trunk,
 /obj/structure/sign/warning/deathsposal{
-	desc = "A warning sign which reads 'DISPOSAL: LEADS TO EXTERIOR'";
+	desc = "Предупреждающий знак с надписью «УТИЛИЗАЦИЯ: ВЕДЕТ НА ВНЕШНИЙ ВИД».";
 	name = "\improper DISPOSAL: LEADS TO EXTERIOR";
 	pixel_y = 32
 	},
@@ -2091,7 +2091,7 @@
 "ev" = (
 /obj/item/clothing/under/misc/pj/red,
 /obj/structure/closet/secure_closet{
-	desc = "It's a secure locker for personnel. The first card swiped gains control.";
+	desc = "Это безопасный шкафчик для персонала. Первая сдвинутая карта получает контроль.";
 	icon_state = "cabinet";
 	locked = 0;
 	name = "personal closet";
@@ -2970,7 +2970,7 @@
 	dir = 1
 	},
 /obj/structure/sign/warning/deathsposal{
-	desc = "A warning sign which reads 'DISPOSAL: LEADS TO EXTERIOR'";
+	desc = "Предупреждающий знак с надписью «УТИЛИЗАЦИЯ: ВЕДЕТ НА ВНЕШНИЙ ВИД».";
 	name = "\improper DISPOSAL: LEADS TO EXTERIOR";
 	pixel_y = -32
 	},
@@ -3073,7 +3073,7 @@
 /area/awaymission/undergroundoutpost45/crew_quarters)
 "gm" = (
 /obj/structure/closet/crate{
-	desc = "It's a storage unit for kitchen clothes and equipment.";
+	desc = "Это место для хранения кухонной одежды и инвентаря.";
 	name = "Kitchen Crate"
 	},
 /obj/item/storage/box/mousetraps,
@@ -4465,7 +4465,7 @@
 	dir = 4
 	},
 /obj/structure/sign/warning/deathsposal{
-	desc = "A warning sign which reads 'DISPOSAL: LEADS TO EXTERIOR'";
+	desc = "Предупреждающий знак с надписью «УТИЛИЗАЦИЯ: ВЕДЕТ НА ВНЕШНИЙ ВИД».";
 	name = "\improper DISPOSAL: LEADS TO EXTERIOR";
 	pixel_y = -32
 	},
@@ -5139,7 +5139,7 @@
 "km" = (
 /obj/item/clothing/under/suit/navy,
 /obj/structure/closet/secure_closet{
-	desc = "It's a secure locker for personnel. The first card swiped gains control.";
+	desc = "Это безопасный шкафчик для персонала. Первая сдвинутая карта получает контроль.";
 	icon_state = "cabinet";
 	locked = 0;
 	name = "personal closet";
@@ -6228,7 +6228,7 @@
 	dir = 1
 	},
 /obj/structure/sign/warning/deathsposal{
-	desc = "A warning sign which reads 'DISPOSAL: LEADS TO EXTERIOR'";
+	desc = "Предупреждающий знак с надписью «УТИЛИЗАЦИЯ: ВЕДЕТ НА ВНЕШНИЙ ВИД».";
 	name = "\improper DISPOSAL: LEADS TO EXTERIOR";
 	pixel_y = -32
 	},
@@ -7052,7 +7052,7 @@
 "nq" = (
 /obj/structure/table,
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for monitoring the research division and the labs within.";
+	desc = "Используется для наблюдения за исследовательским отделом и лабораториями внутри.";
 	dir = 8;
 	name = "research monitor";
 	network = list("uo45r")
@@ -7388,7 +7388,7 @@
 	dir = 1
 	},
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for monitoring the research division and the labs within.";
+	desc = "Используется для наблюдения за исследовательским отделом и лабораториями внутри.";
 	name = "research monitor";
 	network = list("uo45r")
 	},
@@ -7881,14 +7881,14 @@
 	dir = 8
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch which locks the research division down in the event of a biohazard leak or contamination.";
+	desc = "Дистанционный переключатель управления, который блокирует исследовательское подразделение в случае утечки или заражения биологической опасностью.";
 	id = "UO45_biohazard";
 	name = "Biohazard Door Control";
 	pixel_y = 8;
 	req_access_txt = "201"
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch that controls the privacy shutters.";
+	desc = "Пульт дистанционного управления, который управляет жалюзи.";
 	id = "UO45_rdprivacy";
 	name = "Privacy Shutter Control";
 	pixel_y = -2;
@@ -8259,7 +8259,7 @@
 	dir = 4
 	},
 /obj/structure/sign/warning/deathsposal{
-	desc = "A warning sign which reads 'DISPOSAL: LEADS TO EXTERIOR'";
+	desc = "Предупреждающий знак с надписью «УТИЛИЗАЦИЯ: ВЕДЕТ НА ВНЕШНИЙ ВИД».";
 	name = "\improper DISPOSAL: LEADS TO EXTERIOR";
 	pixel_y = -32
 	},
@@ -8318,7 +8318,7 @@
 "pi" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden,
 /obj/machinery/button/door{
-	desc = "A remote control-switch whichs locks the research division down in the event of a biohazard leak or contamination.";
+	desc = "Дистанционный переключатель управления, который блокирует исследовательское подразделение в случае утечки или заражения биологической опасностью.";
 	id = "UO45_biohazard";
 	name = "Biohazard Door Control";
 	pixel_y = -24;
@@ -8857,7 +8857,7 @@
 "qj" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'SERVER ROOM'.";
+	desc = "Предупреждающий знак с надписью «СЕРВЕРНАЯ КОМНАТА».";
 	name = "SERVER ROOM";
 	pixel_y = 32
 	},
@@ -9584,7 +9584,7 @@
 	dir = 1
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch for the engineering security doors.";
+	desc = "Дистанционное управление-выключатель инженерных защитных дверей.";
 	id = "UO45_Engineering";
 	name = "Engineering Lockdown";
 	pixel_x = 24;
@@ -9612,7 +9612,7 @@
 /area/awaymission/undergroundoutpost45/engineering)
 "rs" = (
 /obj/structure/closet/secure_closet{
-	desc = "It's a secure locker for personnel. The first card swiped gains control.";
+	desc = "Это безопасный шкафчик для персонала. Первая сдвинутая карта получает контроль.";
 	icon_state = "cabinet";
 	locked = 0;
 	name = "personal closet";
@@ -9696,7 +9696,7 @@
 "rA" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'SERVER ROOM'.";
+	desc = "Предупреждающий знак с надписью «СЕРВЕРНАЯ КОМНАТА».";
 	name = "SERVER ROOM";
 	pixel_y = -32
 	},
@@ -10180,7 +10180,7 @@
 	dir = 4
 	},
 /obj/structure/closet/secure_closet{
-	desc = "It's a secure locker for personnel. The first card swiped gains control.";
+	desc = "Это безопасный шкафчик для персонала. Первая сдвинутая карта получает контроль.";
 	icon_state = "cabinet";
 	locked = 0;
 	name = "personal closet";
@@ -10326,7 +10326,7 @@
 	dir = 1
 	},
 /obj/structure/sign/warning/deathsposal{
-	desc = "A warning sign which reads 'DISPOSAL: LEADS TO EXTERIOR'";
+	desc = "Предупреждающий знак с надписью «УТИЛИЗАЦИЯ: ВЕДЕТ НА ВНЕШНИЙ ВИД».";
 	name = "\improper DISPOSAL: LEADS TO EXTERIOR";
 	pixel_y = -32
 	},
@@ -10964,7 +10964,7 @@
 	network = list("uo45")
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch for the security privacy shutters.";
+	desc = "Пульт дистанционного управления защитными ставнями.";
 	id = "UO45_EngineeringOffice";
 	name = "Privacy Shutters";
 	pixel_x = -24;
@@ -12646,7 +12646,7 @@
 	dir = 4
 	},
 /obj/structure/sign/warning/deathsposal{
-	desc = "A warning sign which reads 'DISPOSAL: LEADS TO EXTERIOR'";
+	desc = "Предупреждающий знак с надписью «УТИЛИЗАЦИЯ: ВЕДЕТ НА ВНЕШНИЙ ВИД».";
 	name = "\improper DISPOSAL: LEADS TO EXTERIOR";
 	pixel_x = -32
 	},
@@ -13224,7 +13224,7 @@
 	dir = 1
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch for the engineering security doors.";
+	desc = "Дистанционное управление-выключатель инженерных защитных дверей.";
 	id = "UO45_Engineering";
 	name = "Engineering Lockdown";
 	pixel_x = -6;
@@ -13232,7 +13232,7 @@
 	req_access_txt = "201"
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch for secure storage.";
+	desc = "Пульт дистанционного управления для безопасного хранения.";
 	id = "UO45_Secure Storage";
 	name = "Engineering Secure Storage";
 	pixel_x = 6;
@@ -13863,7 +13863,7 @@
 "AF" = (
 /obj/effect/landmark/awaystart,
 /obj/structure/sign/warning/vacuum{
-	desc = "A beacon used by a teleporter.";
+	desc = "Маяк, используемый телепортатором.";
 	icon = 'icons/obj/device.dmi';
 	icon_state = "beacon";
 	name = "tracking beacon"

@@ -106,7 +106,7 @@
 // Ordinary survival box
 /obj/item/storage/box/survival
 	name = "Survival Box"
-	desc = "A box with the bare essentials of ensuring the survival of you and others."
+	desc = "Коробка с самым необходимым для обеспечения выживания вас и других."
 	icon_state = "internals"
 	illustration = "emergencytank"
 	var/mask_type = /obj/item/clothing/mask/breath
@@ -169,7 +169,7 @@
 // Engineer survival box
 /obj/item/storage/box/survival/engineer
 	name = "Extended-Capacity Survival Box"
-	desc = "A box with the bare essentials of ensuring the survival of you and others. This one is labelled to contain an extended-capacity tank."
+	desc = "Коробка с самым необходимым для обеспечения выживания вас и других. На нем указано, что в нем находится бак увеличенной емкости."
 	icon_state = "engibox"
 	illustration = "extendedtank"
 	internal_type = /obj/item/tank/internals/emergency_oxygen/engi
@@ -181,7 +181,7 @@
 // Syndie survival box
 /obj/item/storage/box/survival/syndie //why is this its own thing if it's just the engi box with a syndie mask and medipen?
 	name = "Extended-Capacity Survival Box"
-	desc = "A box with the bare essentials of ensuring the survival of you and others. This one is labelled to contain an extended-capacity tank."
+	desc = "Коробка с самым необходимым для обеспечения выживания вас и других. На нем указано, что в нем находится бак увеличенной емкости."
 	illustration = "extendedtank"
 	mask_type = /obj/item/clothing/mask/gas/syndicate
 	internal_type = /obj/item/tank/internals/emergency_oxygen/engi/syndi
@@ -316,7 +316,7 @@
 //ert ammo boxes
 /obj/item/storage/box/ammo
 	name = "box of ammo"
-	desc = "Contains some extra ammo"
+	desc = "Содержит дополнительные боеприпасы"
 	var/ammo = /obj/item/ammo_box/magazine/smgm9mm
 
 /obj/item/storage/box/ammo/smgap
@@ -358,17 +358,17 @@
 
 /obj/item/storage/box/cells
 	name = "box of powercells"
-	desc = "Contains powercells."
+	desc = "Содержит силовые элементы."
 	illustration = "power_cell"
 
 /obj/item/storage/box/ammoshells
 	name = "box of loose ammo"
-	desc = "Contains loose ammo."
+	desc = "Содержит свободные боеприпасы."
 	illustration = "loose_ammo"
 
 /obj/item/storage/box/otwo
 	name = "box of o2 supplies"
-	desc = "Contains o2 supplies."
+	desc = "Содержит запасы O2."
 	illustration = "02"
 
 /obj/item/storage/box/otwo/PopulateContents()
@@ -377,7 +377,7 @@
 
 /obj/item/storage/box/gloves
 	name = "box of latex gloves"
-	desc = "Contains sterile latex gloves."
+	desc = "В комплекте стерильные латексные перчатки."
 	illustration = "latex"
 
 /obj/item/storage/box/gloves/PopulateContents()
@@ -386,7 +386,7 @@
 
 /obj/item/storage/box/masks
 	name = "box of sterile masks"
-	desc = "This box contains sterile medical masks."
+	desc = "В этой коробке находятся стерильные медицинские маски."
 	illustration = "sterile"
 
 /obj/item/storage/box/masks/PopulateContents()
@@ -395,7 +395,7 @@
 
 /obj/item/storage/box/syringes
 	name = "box of syringes"
-	desc = "A box full of syringes."
+	desc = "Коробка полная шприцев."
 	illustration = "syringe"
 
 /obj/item/storage/box/syringes/PopulateContents()
@@ -404,7 +404,7 @@
 
 /obj/item/storage/box/medipens
 	name = "box of medipens"
-	desc = "A box full of epinephrine MediPens."
+	desc = "Коробка, полная MediPens с адреналином."
 	illustration = "syringe"
 
 /obj/item/storage/box/medipens/PopulateContents()
@@ -413,7 +413,7 @@
 
 /obj/item/storage/box/medipens/utility
 	name = "stimpack value kit"
-	desc = "A box with several stimpack medipens for the economical miner."
+	desc = "Коробка с несколькими стимуляторами-медикаментами для экономного шахтера."
 	illustration = "syringe"
 
 /obj/item/storage/box/medipens/utility/PopulateContents()
@@ -439,7 +439,7 @@
 
 /obj/item/storage/box/medsprays
 	name = "box of medical sprayers"
-	desc = "A box full of medical sprayers, with unscrewable caps and precision spray heads."
+	desc = "Коробка, полная медицинских распылителей с отвинчивающимися крышками и точными распылительными головками."
 
 /obj/item/storage/box/medsprays/PopulateContents()
 	for(var/i in 1 to 7)
@@ -447,7 +447,7 @@
 
 /obj/item/storage/box/injectors
 	name = "box of DNA injectors"
-	desc = "This box contains injectors, it seems."
+	desc = "В этой коробке, кажется, форсунки."
 
 /obj/item/storage/box/injectors/PopulateContents()
 	for(var/i in 1 to 3)
@@ -457,7 +457,7 @@
 
 /obj/item/storage/box/flashbangs
 	name = "Box of Flashbangs (WARNING)"
-	desc = "<B>WARNING: These devices are extremely dangerous and can cause blindness or deafness in repeated use.</B>"
+	desc = "<B>ВНИМАНИЕ: Эти устройства чрезвычайно опасны и при многократном использовании могут вызвать слепоту или глухоту.</B>"
 	icon_state = "secbox"
 	illustration = "flashbang"
 
@@ -467,7 +467,7 @@
 
 /obj/item/storage/box/flashbangs/super
 	name = "Box of Super Flashbangs (WARNING)"
-	desc = "<B>WARNING: These devices are extremely dangerous and can cause blindness or deafness in repeated use.</B>"
+	desc = "<B>ВНИМАНИЕ: Эти устройства чрезвычайно опасны и при многократном использовании могут вызвать слепоту или глухоту.</B>"
 	icon_state = "secbox"
 	illustration = "flashbang"
 
@@ -477,7 +477,7 @@
 
 /obj/item/storage/box/stingbangs
 	name = "box of stingbangs (WARNING)"
-	desc = "<B>WARNING: These devices are extremely dangerous and can cause severe injuries or death in repeated use.</B>"
+	desc = "<B>ВНИМАНИЕ: Эти устройства чрезвычайно опасны и при повторном использовании могут привести к серьезным травмам или смерти. </B>"
 	icon_state = "secbox"
 	illustration = "flashbang"
 
@@ -487,7 +487,7 @@
 
 /obj/item/storage/box/flashes
 	name = "box of flashbulbs"
-	desc = "<B>WARNING: Flashes can cause serious eye damage, protective eyewear is required.</B>"
+	desc = "<B>ВНИМАНИЕ: Вспышки могут привести к серьезному повреждению глаз, необходимы защитные очки.</B>"
 	icon_state = "secbox"
 	illustration = "flashbang"
 
@@ -497,7 +497,7 @@
 
 /obj/item/storage/box/wall_flash
 	name = "wall-mounted flash kit"
-	desc = "This box contains everything necessary to build a wall-mounted flash. <B>WARNING: Flashes can cause serious eye damage, protective eyewear is required.</B>"
+	desc = "В этой коробке содержится все необходимое для сборки настенной вспышки. <B>ВНИМАНИЕ: Вспышки могут привести к серьезному повреждению глаз, необходимы защитные очки.</B>"
 	illustration = "flashbang"
 
 /obj/item/storage/box/wall_flash/PopulateContents()
@@ -515,7 +515,7 @@
 
 /obj/item/storage/box/teargas
 	name = "box of tear gas grenades (WARNING)"
-	desc = "<B>WARNING: These devices are extremely dangerous and can cause blindness and skin irritation.</B>"
+	desc = "<B>ВНИМАНИЕ: Эти устройства чрезвычайно опасны и могут вызвать слепоту и раздражение кожи.</B>"
 	illustration = "flashbang"
 
 /obj/item/storage/box/teargas/PopulateContents()
@@ -524,7 +524,7 @@
 
 /obj/item/storage/box/emps
 	name = "box of emp grenades"
-	desc = "A box with 5 emp grenades."
+	desc = "Ящик с 5 ЭМП гранатами."
 	illustration = "flashbang"
 
 /obj/item/storage/box/emps/PopulateContents()
@@ -533,7 +533,7 @@
 
 /obj/item/storage/box/minibombs
 	name = "box of syndicate minibombs"
-	desc = "A box containing 2 highly explosive syndicate minibombs."
+	desc = "Коробка с двумя фугасными мини-бомбами синдиката."
 	icon_state = "syndiebox"
 	illustration = "frag"
 
@@ -543,7 +543,7 @@
 
 /obj/item/storage/box/bombananas
 	name = "box of bombananas"
-	desc = "A box containing 2 highly explosive bombananas. Discard peel at enemy after consumption."
+	desc = "Ящик с двумя взрывоопасными бомбанами. После употребления кожуру выбросьте на врага."
 	icon_state = "syndiebox"
 	illustration = "frag"
 
@@ -588,7 +588,7 @@
 
 /obj/item/storage/box/exileimp
 	name = "boxed exile implant kit"
-	desc = "Box of exile implants. It has a picture of a clown being booted through the Gateway."
+	desc = "Коробка с изгнанными имплантатами. Там есть изображение клоуна, которого загружают через Врата."
 	illustration = "implant"
 
 /obj/item/storage/box/exileimp/PopulateContents()
@@ -617,7 +617,7 @@
 
 /obj/item/storage/box/drinkingglasses
 	name = "box of drinking glasses"
-	desc = "It has a picture of drinking glasses on it."
+	desc = "На нем изображены стаканы для питья."
 
 /obj/item/storage/box/drinkingglasses/PopulateContents()
 	for(var/i in 1 to 6)
@@ -625,7 +625,7 @@
 
 /obj/item/storage/box/condimentbottles
 	name = "box of condiment bottles"
-	desc = "It has a large ketchup smear on it."
+	desc = "На нем большое пятно от кетчупа."
 
 /obj/item/storage/box/condimentbottles/PopulateContents()
 	for(var/i in 1 to 6)
@@ -633,7 +633,7 @@
 
 /obj/item/storage/box/cups
 	name = "box of paper cups"
-	desc = "It has pictures of paper cups on the front."
+	desc = "На лицевой стороне изображены бумажные стаканчики."
 
 /obj/item/storage/box/cups/PopulateContents()
 	for(var/i in 1 to 7)
@@ -641,7 +641,7 @@
 
 /obj/item/storage/box/donkpockets
 	name = "box of donk-pockets"
-	desc = "<B>Instructions:</B> <I>Heat in microwave. Product will cool if not eaten within seven minutes.</I>"
+	desc = "<B>Инструкция: </B> <I>Нагрейте в микроволновой печи. Продукт остынет, если его не съесть в течение семи минут.</I>"
 	icon_state = "donkpocketbox"
 	illustration=null
 	custom_premium_price = PRICE_ABOVE_NORMAL // git gud
@@ -657,7 +657,7 @@
 
 /obj/item/storage/box/monkeycubes
 	name = "monkey cube box"
-	desc = "Drymate brand monkey cubes. Just add water!"
+	desc = "Кубики обезьянки торговой марки Drymate. Просто добавьте воды!"
 	icon_state = "monkeycubebox"
 	illustration = null
 
@@ -673,7 +673,7 @@
 
 /obj/item/storage/box/ids
 	name = "box of spare IDs"
-	desc = "Has so many empty IDs."
+	desc = "Имеет так много пустых идентификаторов."
 	illustration = "id"
 
 /obj/item/storage/box/ids/PopulateContents()
@@ -683,7 +683,7 @@
 //Some spare PDAs in a box
 /obj/item/storage/box/PDAs
 	name = "spare PDAs"
-	desc = "A box of spare PDA microcomputers."
+	desc = "Ящик запасных микрокомпьютеров КПК."
 	illustration = "pda"
 
 /obj/item/storage/box/PDAs/PopulateContents()
@@ -702,7 +702,7 @@
 
 /obj/item/storage/box/silver_ids
 	name = "box of spare silver IDs"
-	desc = "Shiny IDs for important people."
+	desc = "Блестящие удостоверения личности для важных людей."
 	illustration = "id"
 
 /obj/item/storage/box/silver_ids/PopulateContents()
@@ -711,7 +711,7 @@
 
 /obj/item/storage/box/prisoner
 	name = "box of prisoner IDs"
-	desc = "Take away their last shred of dignity, their name."
+	desc = "Отнимите у них последнюю крупицу достоинства, их имя."
 	illustration = "id"
 
 /obj/item/storage/box/prisoner/PopulateContents()
@@ -726,7 +726,7 @@
 
 /obj/item/storage/box/seccarts
 	name = "box of PDA security cartridges"
-	desc = "A box full of PDA cartridges used by Security."
+	desc = "Коробка с патронами КПК, используемыми службой безопасности."
 	illustration = "pda"
 
 /obj/item/storage/box/seccarts/PopulateContents()
@@ -736,7 +736,7 @@
 
 /obj/item/storage/box/firingpins
 	name = "box of standard firing pins"
-	desc = "A box full of standard firing pins, to allow newly-developed firearms to operate."
+	desc = "Коробка, полная стандартных ударников, позволяющих использовать недавно разработанное огнестрельное оружие."
 	illustration = "firing_pins"
 
 /obj/item/storage/box/firingpins/PopulateContents()
@@ -745,7 +745,7 @@
 
 /obj/item/storage/box/lasertagpins
 	name = "box of laser tag firing pins"
-	desc = "A box full of laser tag firing pins, to allow newly-developed firearms to require wearing brightly coloured plastic armor before being able to be used."
+	desc = "Коробка, полная боек для лазертага, позволяющая использовать недавно разработанное огнестрельное оружие с использованием яркой пластиковой брони."
 	illustration = "firing_pins"
 
 /obj/item/storage/box/lasertagpins/PopulateContents()
@@ -755,7 +755,7 @@
 
 /obj/item/storage/box/handcuffs
 	name = "box of spare handcuffs"
-	desc = "A box full of handcuffs."
+	desc = "Коробка, полная наручников."
 	icon_state = "secbox"
 	illustration = "handcuff"
 
@@ -765,7 +765,7 @@
 
 /obj/item/storage/box/zipties
 	name = "box of spare zipties"
-	desc = "A box full of zipties."
+	desc = "Коробка, полная молний."
 	icon_state = "secbox"
 	illustration = "handcuff"
 
@@ -775,7 +775,7 @@
 
 /obj/item/storage/box/alienhandcuffs
 	name = "box of spare handcuffs"
-	desc = "A box full of handcuffs."
+	desc = "Коробка, полная наручников."
 	icon_state = "alienbox"
 	illustration = "handcuff"
 
@@ -785,7 +785,7 @@
 
 /obj/item/storage/box/fakesyndiesuit
 	name = "boxed space suit and helmet"
-	desc = "A sleek, sturdy box used to hold replica spacesuits."
+	desc = "Гладкий и прочный ящик, в котором хранились копии скафандров."
 	icon_state = "syndiebox"
 
 /obj/item/storage/box/fakesyndiesuit/PopulateContents()
@@ -794,7 +794,7 @@
 
 /obj/item/storage/box/mousetraps
 	name = "box of Pest-B-Gon mousetraps"
-	desc = "<span class='alert'>Keep out of reach of children.</span>"
+	desc = "<span class='alert'>Хранить в недоступном для детей месте.</span>"
 	illustration = "mousetraps"
 
 /obj/item/storage/box/mousetraps/PopulateContents()
@@ -803,7 +803,7 @@
 
 /obj/item/storage/box/pillbottles
 	name = "box of pill bottles"
-	desc = "It has pictures of pill bottles on its front."
+	desc = "На лицевой стороне изображены флаконы с таблетками."
 	illustration = "pillbox"
 
 /obj/item/storage/box/pillbottles/PopulateContents()
@@ -812,7 +812,7 @@
 
 /obj/item/storage/box/snappops
 	name = "snap pop box"
-	desc = "Eight wrappers of fun! Ages 8 and up. Not suitable for children."
+	desc = "Восемь оберток веселья! Возраст от 8 лет и старше. Не подходит для детей."
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "spbox"
 	illustration = null
@@ -829,7 +829,7 @@
 
 /obj/item/storage/box/matches
 	name = "matchbox"
-	desc = "A small box of Almost But Not Quite Plasma Premium Matches."
+	desc = "Небольшая коробка почти, но не совсем плазменных премиум-спичек."
 	icon = 'icons/obj/cigarettes.dmi'
 	icon_state = "matchbox"
 	item_state = "zippo"
@@ -858,7 +858,7 @@
 	name = "box of replacement bulbs"
 	icon = 'icons/obj/storage.dmi'
 	illustration = "light"
-	desc = "This box is shaped on the inside so that only light tubes and bulbs fit."
+	desc = "Эта коробка имеет такую внутреннюю форму, что в нее помещаются только осветительные трубки и лампочки."
 	item_state = "syringe_kit"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/medical_righthand.dmi'
@@ -896,7 +896,7 @@
 
 /obj/item/storage/box/deputy
 	name = "box of deputy armbands"
-	desc = "To be issued to those authorized to act as deputy of security."
+	desc = "Выдается лицам, уполномоченным выполнять функции заместителя по безопасности."
 
 /obj/item/storage/box/deputy/PopulateContents()
 	for(var/i in 1 to 7)
@@ -904,7 +904,7 @@
 
 /obj/item/storage/box/metalfoam
 	name = "box of metal foam grenades"
-	desc = "To be used to rapidly seal hull breaches."
+	desc = "Используется для быстрой герметизации пробоин в корпусе."
 	illustration = "flashbang"
 
 /obj/item/storage/box/metalfoam/PopulateContents()
@@ -913,7 +913,7 @@
 
 /obj/item/storage/box/smart_metal_foam
 	name = "box of smart metal foam grenades"
-	desc = "Used to rapidly seal hull breaches. This variety conforms to the walls of its area."
+	desc = "Используется для быстрой герметизации пробоин в корпусе. Этот сорт соответствует стенам своей площади."
 	illustration = "flashbang"
 
 /obj/item/storage/box/smart_metal_foam/PopulateContents()
@@ -922,7 +922,7 @@
 
 /obj/item/storage/box/hug
 	name = "box of hugs"
-	desc = "A special box for sensitive people."
+	desc = "Специальный бокс для чувствительных людей."
 	icon_state = "hugbox"
 	illustration = "heart"
 	foldable = null
@@ -941,7 +941,7 @@
 /////clown box & honkbot assembly
 /obj/item/storage/box/clown
 	name = "clown box"
-	desc = "A colorful cardboard box for the clown"
+	desc = "Красочная картонная коробка для клоуна."
 	illustration = "clown"
 
 /obj/item/storage/box/clown/attackby(obj/item/I, mob/user, params)
@@ -986,7 +986,7 @@
 
 /obj/item/storage/box/rubbershot
 	name = "box of rubber shots"
-	desc = "A box full of rubber shots, designed for riot shotguns."
+	desc = "Коробка с резиновыми дробями, предназначенными для дробовиков для массовых беспорядков."
 	icon_state = "rubbershot_box"
 	illustration = null
 
@@ -996,7 +996,7 @@
 
 /obj/item/storage/box/lethalshot
 	name = "box of buckshot (Lethal)"
-	desc = "A box full of lethal shots, designed for riot shotguns."
+	desc = "Коробка со смертоносными патронами, предназначенными для дробовиков для массовых беспорядков."
 	icon_state = "lethalshot_box"
 	illustration = null
 
@@ -1006,7 +1006,7 @@
 
 /obj/item/storage/box/beanbag
 	name = "box of beanbags"
-	desc = "A box full of beanbag shells."
+	desc = "Коробка, полная ракушек-мешков."
 	icon_state = "rubbershot_box"
 	illustration = null
 
@@ -1016,7 +1016,7 @@
 
 /obj/item/storage/box/lethalslugs
 	name = "box of 12g shotgun slugs"
-	desc = "A box full of lethal 12g slug, designed for riot shotguns."
+	desc = "Коробка со смертоносными пулями весом 12 г, предназначенными для дробовиков для массовых беспорядков."
 	icon_state = "12g_box"
 	illustration = null
 
@@ -1026,7 +1026,7 @@
 
 /obj/item/storage/box/stunslug
 	name = "box of stun slugs"
-	desc = "A box full of stun 12g slugs."
+	desc = "Коробка с оглушающими пулями весом 12 г."
 	icon_state = "stunslug_box"
 	illustration = null
 
@@ -1036,7 +1036,7 @@
 
 /obj/item/storage/box/techsslug
 	name = "box of tech shotgun shells"
-	desc = "A box full of tech shotgun shells."
+	desc = "Коробка, полная патронов для технологического дробовика."
 	icon_state = "techslug_box"
 	illustration = null
 
@@ -1046,7 +1046,7 @@
 
 /obj/item/storage/box/fireshot
 	name = "box of incendiary ammo"
-	desc = "A box full of incendiary ammo."
+	desc = "Коробка с зажигательными патронами."
 	icon_state = "fireshot_box"
 	illustration = null
 
@@ -1056,7 +1056,7 @@
 
 /obj/item/storage/box/actionfigure
 	name = "box of action figures"
-	desc = "The latest set of collectable action figures."
+	desc = "Новейший набор коллекционных фигурок."
 	icon_state = "box"
 
 /obj/item/storage/box/actionfigure/PopulateContents()
@@ -1066,7 +1066,7 @@
 
 /obj/item/storage/box/mechfigures
 	name = "box of mech figures"
-	desc = "The latest set of collectable mech figures."
+	desc = "Новейший набор коллекционных фигурок роботов."
 	icon_state = "box"
 
 /obj/item/storage/box/mechfigures/PopulateContents()
@@ -1076,7 +1076,7 @@
 
 /obj/item/storage/box/papersack
 	name = "paper sack"
-	desc = "A sack neatly crafted out of paper."
+	desc = "Мешочек, аккуратно сделанный из бумаги."
 	icon_state = "paperbag_None"
 	item_state = "paperbag_None"
 	resistance_flags = FLAMMABLE
@@ -1110,15 +1110,15 @@
 			return FALSE
 		switch(choice)
 			if("None")
-				desc = "A sack neatly crafted out of paper."
+				desc = "Мешочек, аккуратно сделанный из бумаги."
 			if("NanotrasenStandard")
-				desc = "A standard Nanotrasen paper lunch sack for loyal employees on the go."
+				desc = "Стандартный бумажный пакет для обеда НаноТрейзен для преданных сотрудников, которые всегда в пути."
 			if("SyndiSnacks")
-				desc = "The design on this paper sack is a remnant of the notorious 'SyndieSnacks' program."
+				desc = "Дизайн этого бумажного пакета является остатком пресловутой программы SyndieSnacks."
 			if("Heart")
-				desc = "A paper sack with a heart etched onto the side."
+				desc = "Бумажный пакет с выгравированным на боку сердечком."
 			if("SmileyFace")
-				desc = "A paper sack with a crude smile etched onto the side."
+				desc = "Бумажный пакет с выгравированной на боку грубой улыбкой."
 			else
 				return FALSE
 		to_chat(user, "<span class='notice'>You make some modifications to [src] using your pen.</span>")
@@ -1168,7 +1168,7 @@
 	. = ..()
 	if(theme_name)
 		name = "[name] ([theme_name])"
-		desc = "A box containing supplementary ingredients for the aspiring chef. The box's theme is '[theme_name]'."
+		desc = "Коробка с дополнительными ингредиентами для начинающего шеф-повара. Тема коробки — «[theme_name]»."
 		item_state = "syringe_kit"
 
 /obj/item/storage/box/ingredients/wildcard
@@ -1347,7 +1347,7 @@
 
 /obj/item/storage/box/gum
 	name = "bubblegum packet"
-	desc = "The packaging is entirely in Japanese, apparently. You can't make out a single word of it."
+	desc = "Упаковка, судя по всему, полностью на японском языке. Вы не можете разобрать ни единого слова."
 	icon = 'icons/obj/storage/gum.dmi'
 	icon_state = "bubblegum_generic"
 	w_class = WEIGHT_CLASS_TINY
@@ -1367,7 +1367,7 @@
 
 /obj/item/storage/box/gum/nicotine
 	name = "nicotine gum packet"
-	desc = "Designed to help with nicotine addiction and oral fixation all at once without destroying your lungs in the process. Mint flavored!"
+	desc = "Разработан, чтобы помочь одновременно справиться с никотиновой зависимостью и оральной фиксацией, не разрушая при этом легкие. Со вкусом мяты!"
 	icon_state = "bubblegum_nicotine"
 	custom_premium_price = PAYCHECK_MEDIUM * 1.5
 
@@ -1377,7 +1377,7 @@
 
 /obj/item/storage/box/gum/happiness
 	name = "HP+ gum packet"
-	desc = "A seemingly homemade packaging with an odd smell. It has a weird drawing of a smiling face sticking out its tongue."
+	desc = "На вид самодельная упаковка со странным запахом. У него странный рисунок улыбающегося лица, высунувшего язык."
 	icon_state = "bubblegum_happiness"
 	custom_price = PAYCHECK_COMMAND * 3
 	custom_premium_price = PAYCHECK_COMMAND * 3
@@ -1385,7 +1385,7 @@
 /obj/item/storage/box/gum/happiness/Initialize(mapload)
 	. = ..()
 	if (prob(25))
-		desc += " You can faintly make out the word 'Hemopagopril' was once scribbled on it."
+		desc += " Вы можете едва различить, что когда-то на нем было написано слово «Гемопагоприл»."
 
 /obj/item/storage/box/gum/happiness/PopulateContents()
 	for(var/i in 1 to 4)
@@ -1393,7 +1393,7 @@
 
 /obj/item/storage/box/gum/bubblegum
 	name = "bubblegum gum packet"
-	desc = "The packaging is entirely in Demonic, apparently. You feel like even opening this would be a sin."
+	desc = "Упаковка, судя по всему, полностью в Demonic. Вы чувствуете, что даже открыть это было бы грехом."
 	icon_state = "bubblegum_bubblegum"
 
 /obj/item/storage/box/gum/bubblegum/PopulateContents()
@@ -1409,7 +1409,7 @@
 
 /obj/item/storage/box/rndboards
 	name = "\proper the liberator's legacy"
-	desc = "A box containing a gift for worthy golems."
+	desc = "Коробка с подарком для достойных големов."
 
 /obj/item/storage/box/rndboards/PopulateContents()
 	new /obj/item/circuitboard/machine/protolathe(src)
@@ -1420,7 +1420,7 @@
 
 /obj/item/storage/box/silver_sulf
 	name = "box of silver sulfadiazine patches"
-	desc = "Contains patches used to treat burns."
+	desc = "Содержит пластыри, используемые для лечения ожогов."
 
 /obj/item/storage/box/silver_sulf/PopulateContents()
 	for(var/i in 1 to 7)
@@ -1435,7 +1435,7 @@
 
 /obj/item/storage/box/holy_grenades
 	name = "box of holy hand grenades"
-	desc = "Contains several grenades used to rapidly purge heresy."
+	desc = "Содержит несколько гранат, используемых для быстрого устранения ереси."
 	illustration = "flashbang"
 
 /obj/item/storage/box/holy_grenades/PopulateContents()
@@ -1444,7 +1444,7 @@
 
 /obj/item/storage/box/stockparts/basic //for ruins where it's a bad idea to give access to an autolathe/protolathe, but still want to make stock parts accessible
 	name = "box of stock parts"
-	desc = "Contains a variety of basic stock parts."
+	desc = "Содержит различные базовые детали."
 
 /obj/item/storage/box/stockparts/basic/PopulateContents()
 	new /obj/item/stock_parts/capacitor(src)
@@ -1465,7 +1465,7 @@
 
 /obj/item/storage/box/stockparts/deluxe
 	name = "box of deluxe stock parts"
-	desc = "Contains a variety of deluxe stock parts."
+	desc = "Содержит множество роскошных стандартных деталей."
 	icon_state = "syndiebox"
 
 /obj/item/storage/box/stockparts/deluxe/PopulateContents()
@@ -1516,7 +1516,7 @@
 
 /obj/item/storage/box/emergencytank
 	name = "emergency oxygen tank box"
-	desc = "A box of emergency oxygen tanks."
+	desc = "Ящик с аварийными кислородными баллонами."
 	illustration = "emergencytank"
 
 /obj/item/storage/box/emergencytank/PopulateContents()
@@ -1526,7 +1526,7 @@
 
 /obj/item/storage/box/engitank
 	name = "extended-capacity emergency oxygen tank box"
-	desc = "A box of extended-capacity emergency oxygen tanks."
+	desc = "Ящик с аварийными кислородными баллонами увеличенной вместимости."
 	illustration = "extendedtank"
 
 /obj/item/storage/box/engitank/PopulateContents()
@@ -1536,7 +1536,7 @@
 
 /obj/item/storage/box/mre //base MRE type.
 	name = "Nanotrasen MRE Ration Kit Menu 0"
-	desc = "A package containing food suspended in an outdated bluespace pocket which lasts for centuries. If you're lucky you may even be able to enjoy the meal without getting food poisoning."
+	desc = "Пакет с едой подвешен в устаревшем блюспейс-кармане, который прослужит века. Если вам повезет, вы даже сможете насладиться едой, не получив пищевого отравления."
 	icon_state = "mre"
 	illustration = null
 	var/can_expire = TRUE
@@ -1549,7 +1549,7 @@
 	. = ..()
 	if(can_expire)
 		expiration_date = rand(expiration_date_min, expiration_date_max)
-		desc += "\n<span_clas='notice'>An expiry date is listed on it. It reads: [expiration_date]</span>"
+		desc += "\n<span_clas='notice'>На нем указан срок годности. Там написано: [expiration_date]</span>."
 		var/spess_current_year = GLOB.year_integer
 		if(expiration_date < spess_current_year)
 			var/gross_risk = min(round(spess_current_year - expiration_date * 0.1), 1)
@@ -1564,7 +1564,7 @@
 	name = "\improper Nanotrasen MRE Ration Kit Menu 1"
 
 /obj/item/storage/box/mre/menu1/safe
-	desc = "A package containing food suspended in a bluespace pocket capable of lasting till the end of time."
+	desc = "Пакет с едой, подвешенный в блюспейс-кармане, способен прослужить до скончания веков."
 	spawner_chance = 0
 	can_expire = FALSE
 
@@ -1580,7 +1580,7 @@
 
 /obj/item/storage/box/mre/menu2/safe
 	spawner_chance = 0
-	desc = "A package containing food suspended in a bluespace pocket capable of lasting till the end of time."
+	desc = "Пакет с едой, подвешенный в блюспейс-кармане, способен прослужить до скончания веков."
 	can_expire = FALSE
 
 /obj/item/storage/box/mre/menu2/PopulateContents()
@@ -1592,7 +1592,7 @@
 
 /obj/item/storage/box/mre/menu3
 	name = "\improper Nanotrasen MRE Ration Kit Menu 3"
-	desc = "The holy grail of MREs. This item contains the fabled MRE pizza, spicy nachos and a sample of coffee instant type 2. Any NT employee lucky enough to get their hands on one of these is truly blessed."
+	desc = "Святой Грааль MRE. Этот предмет содержит легендарную пиццу MRE, острые начос и образец растворимого кофе типа 2. Любой сотрудник NT, которому посчастливилось заполучить один из них, действительно счастлив."
 	icon_state = "menu3"
 	can_expire = FALSE //always fresh, never expired.
 	spawner_chance = 1
@@ -1610,7 +1610,7 @@
 
 /obj/item/storage/box/mre/menu4/safe
 	spawner_chance = 0
-	desc = "A package containing food suspended in a bluespace pocket capable of lasting till the end of time."
+	desc = "Пакет с едой, подвешенный в блюспейс-кармане, способен прослужить до скончания веков."
 	can_expire = FALSE
 
 /obj/item/storage/box/mre/menu4/PopulateContents()
@@ -1650,7 +1650,7 @@
 //Where do I put this?
 /obj/item/secbat
 	name = "Secbat box"
-	desc = "Contained inside is a secbat for use with law enforcement."
+	desc = "Внутри находится секбат для использования правоохранительными органами."
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "box"
 	item_state = "syringe_kit"
@@ -1666,7 +1666,7 @@
 
 /obj/item/storage/box/marshmallow
 	name = "box of marshmallows"
-	desc = "A box of marshmallows."
+	desc = "Коробка зефира."
 	illustration = "marshmallow"
 	custom_premium_price = PRICE_BELOW_NORMAL
 
@@ -1761,7 +1761,7 @@
 
 /obj/item/storage/box/shipping
 	name = "box of shipping supplies"
-	desc = "Contains several scanners and labelers for shipping things. Wrapping Paper not included."
+	desc = "Содержит несколько сканеров и этикетировщиков для отправки вещей. Оберточная бумага в комплект не входит."
 	illustration = "shipping"
 
 /obj/item/storage/box/shipping/PopulateContents()
@@ -1776,7 +1776,7 @@
 
 /obj/item/storage/box/fireworks
 	name = "box of fireworks"
-	desc = "Contains an assortment of fireworks."
+	desc = "Содержит ассортимент фейерверков."
 	illustration = "sparkler"
 
 /obj/item/storage/box/fireworks/PopulateContents()
@@ -1786,7 +1786,7 @@
 	new /obj/item/toy/snappop(src)
 
 /obj/item/storage/box/fireworks/dangerous
-	desc = "This box has a small label on it stating that it's from the Gorlex Marauders. Contains an assortment of \"fireworks\"."
+	desc = "На этой коробке есть небольшая этикетка, на которой указано, что она принадлежит Мародерам Горлекса. Содержит ассортимент фейерверков \"\"."
 
 /obj/item/storage/box/fireworks/dangerous/PopulateContents()
 	for(var/i in 1 to 3)
@@ -1827,7 +1827,7 @@
 
 /obj/item/storage/box/acrador_kit
 	name = "Acrador kit"
-	desc = "Contains a full kit of Acrador equipment."
+	desc = "Содержит полный комплект оборудования Acrador."
 	icon_state = "box"
 
 /obj/item/storage/box/acrador_kit/PopulateContents()
@@ -1840,7 +1840,7 @@
 
 /obj/item/storage/box/forensic_cards
 	name = "fingerprint card box"
-	desc = "A box containing blank fingerprint cards for forensic use."
+	desc = "Коробка с чистыми картами отпечатков пальцев для судебно-медицинской экспертизы."
 	icon_state = "box"
 
 /obj/item/storage/box/forensic_cards/PopulateContents()

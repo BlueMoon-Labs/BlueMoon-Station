@@ -1,6 +1,6 @@
 /obj/item/clothing/suit/hooded/techpriest
 	name = "techpriest robes"
-	desc = "For those who REALLY love their toasters."
+	desc = "Для тех, кто ДЕЙСТВИТЕЛЬНО любит свои тостеры."
 	icon_state = "techpriest"
 	item_state = "techpriest"
 	body_parts_covered = CHEST|GROIN|LEGS|ARMS
@@ -10,7 +10,7 @@
 
 /obj/item/clothing/head/hooded/techpriest
 	name = "techpriest's hood"
-	desc = "A hood for those who REALLY love their toasters."
+	desc = "Вытяжка для тех, кто ДЕЙСТВИТЕЛЬНО любит свои тостеры."
 	icon_state = "techpriesthood"
 	item_state = "techpriesthood"
 	body_parts_covered = HEAD

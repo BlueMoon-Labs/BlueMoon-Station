@@ -1,6 +1,6 @@
 /obj/machinery/door/window
 	name = "interior door"
-	desc = "A strong door."
+	desc = "Крепкая дверь."
 	icon = 'icons/obj/doors/windoor.dmi'
 	icon_state = "left"
 	opens_with_door_remote = TRUE
@@ -331,7 +331,7 @@
 	if(QDELETED(src))
 		return
 	operating = FALSE
-	desc += "<BR><span class='warning'>Its access panel is smoking slightly.</span>"
+	desc += "<BR><span class='warning'>Ее панель доступа слегка дымится.</span>"
 	open(2)
 
 /obj/machinery/door/window/attackby(obj/item/I, mob/living/user, params)
@@ -483,7 +483,7 @@
 
 /obj/machinery/door/window/brigdoor/security/cell
 	name = "cell door"
-	desc = "For keeping in criminal scum."
+	desc = "За содержание в криминальных отбросах."
 	req_access = list(ACCESS_BRIG)
 
 /obj/machinery/door/window/brigdoor/security/holding
@@ -492,7 +492,7 @@
 
 /obj/machinery/door/window/clockwork
 	name = "brass windoor"
-	desc = "A thin door with translucent brass paneling."
+	desc = "Тонкая дверь с полупрозрачными латунными панелями."
 	icon_state = "clockwork"
 	base_state = "clockwork"
 	shards = 0

@@ -1,6 +1,6 @@
 /obj/structure/barricade/wooden/shadow
 	name = "shadow barricade"
-	desc = "This space is blocked off by a shadow wood barricade."
+	desc = "Это пространство заблокировано теневой деревянной баррикадой."
 	icon = 'modular_splurt/icons/obj/structures.dmi'
 	icon_state = "barricade_shadow"
 	plank_type = /obj/item/stack/sheet/mineral/wood/shadow
@@ -8,7 +8,7 @@
 
 /obj/structure/barricade/wooden/mushroom
 	name = "mushroom barricade"
-	desc = "This space is blocked off by a mushroom barricade."
+	desc = "Это пространство перекрыто грибной баррикадой."
 	icon = 'modular_splurt/icons/obj/structures.dmi'
 	icon_state = "barricade_mushwood"
 	plank_type = /obj/item/stack/sheet/mineral/wood/mushroom

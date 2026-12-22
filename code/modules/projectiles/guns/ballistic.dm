@@ -1,5 +1,5 @@
 /obj/item/gun/ballistic
-	desc = "Now comes in flavors like GUN. Uses 10mm ammo, for some reason."
+	desc = "Теперь выпускается с такими вкусами, как GUN. По какой-то причине использует патроны калибра 10 мм."
 	name = "projectile gun"
 	icon_state = "pistol"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -272,7 +272,7 @@
 
 /obj/item/suppressor
 	name = "suppressor"
-	desc = "A syndicate small-arms suppressor for maximum espionage."
+	desc = "Синдикатный глушитель стрелкового оружия для максимального шпионажа."
 	icon = 'icons/obj/guns/projectile.dmi'
 	icon_state = "suppressor"
 	w_class = WEIGHT_CLASS_TINY
@@ -281,7 +281,7 @@
 
 /obj/item/suppressor/specialoffer
 	name = "cheap suppressor"
-	desc = "A foreign knock-off suppressor, it feels flimsy, cheap, and brittle. Still fits some weapons."
+	desc = "Иностранный глушитель-подделка, он кажется хрупким, дешевым и хрупким. Все еще подходит для некоторого оружия."
 
 
 /obj/item/gun/ballistic/proc/swarmer_unload(mob/living/victim)

@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/blood
 	name = "blood pack"
-	desc = "Contains blood used for transfusion. Must be attached to an IV drip."
+	desc = "Содержит кровь, используемую для переливания. Должен быть подключен к капельнице."
 	icon = 'icons/obj/bloodpack.dmi'
 	icon_state = "bloodpack"
 	volume = 200
@@ -81,7 +81,7 @@
 
 /obj/item/reagent_containers/blood/oilblood
 	name = "hydraulic fluid pack" // BLUEMOON ADD
-	desc = "Contains hydraulic fluid used in synthetics." // BLUEMOON ADD
+	desc = "Содержит гидравлическую жидкость, используемую в синтетике." // BLUEMOON ADD
 	blood_type = "HF"
 	labelled = TRUE // BLUEMOON ADD
 
@@ -152,7 +152,7 @@
 
 /obj/item/reagent_containers/blood/bluespace
 	name = "bluespace blood pack"
-	desc = "Contains blood used for transfusion, this one has been made with bluespace technology to hold much more blood. Must be attached to an IV drip."
+	desc = "Содержит кровь, использованную для переливания. Этот флакон был изготовлен с использованием блюспейс-технологии, позволяющей удерживать гораздо больше крови. Должен быть подключен к капельнице."
 	icon_state = "bsbloodpack"
 	volume = 600 //its a blood bath!
 
