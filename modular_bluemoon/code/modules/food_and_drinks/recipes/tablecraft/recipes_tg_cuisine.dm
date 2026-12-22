@@ -205,6 +205,43 @@
 	subcategory = CAT_MEAT
 	cooking_method = COOK_GRIDDLE
 
+/datum/crafting_recipe/food/vox_aurora_ramen
+	name = "Vox aurora ramen"
+	reqs = list(
+		/obj/item/reagent_containers/glass/bowl = 1,
+		/obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/vox = 1,
+		/obj/item/reagent_containers/food/drinks/dry_ramen = 1,
+		/obj/item/reagent_containers/food/snacks/grown/garlic = 1,
+		/obj/item/reagent_containers/food/snacks/grown/herbs = 1,
+	)
+	result = /obj/item/reagent_containers/food/snacks/soup/vox_aurora_ramen
+	subcategory = CAT_MEAT
+	cooking_method = COOK_STOVE
+
+/datum/crafting_recipe/food/dionaea_sunroot_terrine
+	name = "Dionaea sunroot terrine"
+	reqs = list(
+		/obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/plant = 1,
+		/obj/item/reagent_containers/food/snacks/grown/carrot = 1,
+		/obj/item/reagent_containers/food/snacks/grown/potato = 1,
+		/obj/item/reagent_containers/food/snacks/grown/herbs = 1,
+	)
+	result = /obj/item/reagent_containers/food/snacks/salad/dionaea_sunroot_terrine
+	subcategory = CAT_MEAT
+	cooking_method = COOK_OVEN
+
+/datum/crafting_recipe/food/abductor_plasma_fritter
+	name = "Abductor plasma fritter"
+	reqs = list(
+		/obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/abductor = 1,
+		/obj/item/reagent_containers/food/snacks/grown/corn = 1,
+		/datum/reagent/consumable/cooking_oil = 5,
+		/obj/item/stack/sheet/mineral/plasma = 1,
+	)
+	result = /obj/item/reagent_containers/food/snacks/abductor_plasma_fritter
+	subcategory = CAT_MEAT
+	cooking_method = COOK_FRYER
+
 /datum/crafting_recipe/food/stuffed_eggplant
 	name = "Stuffed eggplant"
 	reqs = list(

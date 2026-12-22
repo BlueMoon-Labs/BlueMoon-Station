@@ -247,6 +247,47 @@
 	tastes = list("ночное мясо" = 2, "грибы" = 1, "острый перец" = 1)
 	foodtype = MEAT
 
+/obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/abductor
+	name = "abductor meat"
+	desc = "Плотный кусок мяса абдуктора с холодным металлическим блеском."
+	icon = 'modular_bluemoon/icons/obj/food/tg_cuisine.dmi'
+	icon_state = "abductor_meat"
+	cooked_type = null
+	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/nutriment/protein = 4)
+	filling_color = "#8a9ab5"
+	tastes = list("мясо" = 1, "металл" = 1)
+	foodtype = MEAT | RAW
+
+/obj/item/reagent_containers/food/snacks/soup/vox_aurora_ramen
+	name = "vox aurora ramen"
+	desc = "Горячий рамэн с мясом вокса, чесноком и зеленью."
+	icon = 'modular_bluemoon/icons/obj/food/tg_cuisine.dmi'
+	icon_state = "vox_aurora_ramen"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 10, /datum/reagent/consumable/nutriment/protein = 4)
+	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 2)
+	tastes = list("рамэн" = 2, "мясо вокса" = 2, "чеснок" = 1)
+	foodtype = MEAT | GRAIN
+
+/obj/item/reagent_containers/food/snacks/salad/dionaea_sunroot_terrine
+	name = "dionaea sunroot terrine"
+	desc = "Запечённая овощная террина с растительным мясом дионы и корнеплодами."
+	icon = 'modular_bluemoon/icons/obj/food/tg_cuisine.dmi'
+	icon_state = "dionaea_sunroot_terrine"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 11, /datum/reagent/consumable/nutriment/vitamin = 5)
+	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 3)
+	tastes = list("растительная начинка" = 2, "корнеплоды" = 2, "травы" = 1)
+	foodtype = VEGETABLES
+
+/obj/item/reagent_containers/food/snacks/abductor_plasma_fritter
+	name = "abductor plasma fritter"
+	desc = "Хрустящая жареная котлета из мяса абдуктора с плазменной пылью."
+	icon = 'modular_bluemoon/icons/obj/food/tg_cuisine.dmi'
+	icon_state = "abductor_plasma_fritter"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 9, /datum/reagent/consumable/nutriment/protein = 5)
+	bonus_reagents = list(/datum/reagent/consumable/capsaicin = 1)
+	tastes = list("хрустящая корочка" = 2, "мясо абдуктора" = 2, "плазма" = 1)
+	foodtype = MEAT | FRIED
+
 /obj/item/reagent_containers/food/snacks/falafel
 	name = "falafel"
 	desc = "Хрустящие шарики из бобов, зелени, лука и чеснока, обжаренные во фритюре."
