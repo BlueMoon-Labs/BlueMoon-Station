@@ -43,9 +43,12 @@ GLOBAL_LIST_EMPTY(total_extraction_beacons)
 	if(!beacon)
 		to_chat(user, "[src] is not linked to a beacon, and cannot be used.")
 		return
+	var/area/target_area = get_area(A)
+	if(!target_area?.fulton_allowed)
+		to_chat(user, span_warning("В этой зоне фултон использовать нельзя."))
+		return
 	if(!can_use_indoors)
-		var/area/area = get_area(A)
-		if(!area.outdoors)
+		if(!target_area?.outdoors)
 			to_chat(user, "[src] can only be used on things that are outdoors!")
 			return
 	if(!flag)
@@ -66,6 +69,12 @@ GLOBAL_LIST_EMPTY(total_extraction_beacons)
 	set waitfor = FALSE
 	to_chat(user, "<span class='notice'>You start attaching the pack to [A]...</span>")
 	if(do_after(user,50,target=A))
+		if(QDELETED(src) || QDELETED(A) || QDELETED(beacon))
+			return
+		var/area/target_area = get_area(A)
+		if(!target_area?.fulton_allowed)
+			to_chat(user, span_warning("В этой зоне фултон использовать нельзя."))
+			return
 		to_chat(user, "<span class='notice'>You attach the pack to [A] and activate it.</span>")
 		if(loc == user && istype(user.back, /obj/item/storage/backpack))
 			var/obj/item/storage/backpack/B = user.back

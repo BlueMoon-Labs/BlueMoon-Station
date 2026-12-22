@@ -7,6 +7,7 @@
 						"taur" = "None", "horns" = "None", "legs" = "Plantigrade", "meat_type" = "Mammalian",
 						"mam_snouts" = "None", "mam_body_markings" = list()) // BLUEMOON CHANES - убран хвост, добавленны ноги; BLUEMOON ADD - доступны морды и разметка тела
 	allowed_limb_ids = list("mammal","aquatic","avian","shadekin")
+	meat = /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/shadekin
 	override_bp_icon = DEFAULT_BODYPART_ICON_ORGANIC
 	species_language_holder = /datum/language_holder/shadekin // BLUEMOON ADD - язык Marish
 

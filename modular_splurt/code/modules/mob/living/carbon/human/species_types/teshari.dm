@@ -19,6 +19,7 @@
 	exotic_blood_color = "#D514F7"
 	disliked_food = GROSS | GRAIN
 	liked_food = MEAT
+	meat = /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/teshari
 	payday_modifier = 0.75
 	attack_verb = "claw"
 	attack_sound = 'sound/weapons/slash.ogg'

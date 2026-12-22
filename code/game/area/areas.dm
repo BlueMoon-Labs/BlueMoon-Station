@@ -173,6 +173,8 @@
 	var/nightshift_public_area = NIGHTSHIFT_AREA_NONE		//considered a public area for nightshift
 
 	var/area_emergency_mode = FALSE // When true, fire alarms cannot unset emergency lighting. Not to be confused with emergency_mode var on light objects.
+	// Разрешена ли эвакуация фултоном из этой зоны.
+	var/fulton_allowed = TRUE
 
 /**
  * A list of teleport locations
