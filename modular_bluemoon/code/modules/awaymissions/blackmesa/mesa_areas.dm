@@ -3,6 +3,7 @@
 	shipambience ='modular_bluemoon/sound/ambience/mesa/ambinside.ogg'
 	ambientsounds = list('modular_bluemoon/sound/ambience/mesa/metal1.ogg' , 'modular_bluemoon/sound/ambience/mesa/metal2.ogg' , 'modular_bluemoon/sound/ambience/mesa/metal3.ogg' , 'modular_bluemoon/sound/ambience/mesa/metal5.ogg' , 'modular_bluemoon/sound/ambience/mesa/metal6.ogg' , 'modular_bluemoon/sound/ambience/mesa/metal7.ogg' )
 	area_flags = NOTELEPORT
+	fulton_allowed = FALSE
 
 /area/awaymission/ihategordon/entrance
 	name = "Facility entrance"
