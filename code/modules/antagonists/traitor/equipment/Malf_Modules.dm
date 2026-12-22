@@ -22,7 +22,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 //The malf AI action subtype. All malf actions are subtypes of this.
 /datum/action/innate/ai
 	name = "AI Action"
-	desc = "You aren't entirely sure what this does, but it's very beepy and boopy."
+	desc = "Вы не совсем понимаете, что это делает, но оно забавно пищит и жужжит."
 	background_icon_state = "bg_tech_blue"
 	icon_icon = 'icons/mob/actions/actions_AI.dmi'
 	check_flags = AB_CHECK_CONSCIOUS //can't doomsday if dead.
@@ -34,7 +34,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 
 /datum/action/innate/ai/New()
 	..()
-	desc = "[desc] It has [uses] use\s remaining."
+	desc = "[desc] Осталось применений: [uses]."
 
 /datum/action/innate/ai/Destroy()
 	owner_AI = null
@@ -72,7 +72,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 	if(uses)
 		if(!silent)
 			to_chat(owner, "<span class='notice'>[name] now has <b>[uses]</b> use[uses > 1 ? "s" : ""] remaining.</span>")
-		desc = "[initial(desc)] It has [uses] use\s remaining."
+		desc = "[initial(desc)] Осталось применений: [uses]."
 		UpdateButtons()
 		return
 	if(initial(uses) > 1) //no need to tell 'em if it was one-use anyway!
@@ -101,7 +101,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 	if(uses)
 		if(!silent)
 			to_chat(owner, "<span class='notice'>[name] now has <b>[uses]</b> use[uses > 1 ? "s" : ""] remaining.</span>")
-		desc = "[initial(desc)] It has [uses] use\s remaining."
+		desc = "[initial(desc)] Осталось применений: [uses]."
 		UpdateButtons()
 		return
 	if(initial(uses) > 1) //no need to tell 'em if it was one-use anyway!
@@ -292,7 +292,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 
 /datum/action/innate/ai/nuke_station
 	name = "Doomsday Device"
-	desc = "Activates the doomsday device. This is not reversible."
+	desc = "Активирует устройство судного дня. Отменить запуск нельзя."
 	button_icon_state = "doomsday_device"
 	auto_use_uses = FALSE
 
@@ -437,7 +437,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 	icon = 'icons/obj/machines/nuke_terminal.dmi'
 	name = "doomsday device"
 	icon_state = "nuclearbomb_base"
-	desc = "A weapon which disintegrates all organic life in a large area."
+	desc = "Оружие, дезинтегрирующее всю органическую жизнь в большой области."
 	density = TRUE
 	verb_exclaim = "blares"
 	var/timing = FALSE
@@ -640,7 +640,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 
 /datum/action/innate/ai/lockdown
 	name = "Lockdown"
-	desc = "Closes, bolts, and depowers every airlock, firelock, and blast door on the station. After 90 seconds, they will reset themselves."
+	desc = "Закрывает, блокирует и обесточивает все шлюзы, противопожарные двери и гермодвери станции. Через 90 секунд они вернутся в исходное состояние."
 	button_icon_state = "lockdown"
 	uses = 1
 
@@ -675,7 +675,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 
 /datum/action/innate/ai/destroy_rcds
 	name = "Destroy RCDs"
-	desc = "Detonate all non-cyborg RCDs on the station."
+	desc = "Подрывает все переносные РСУ на станции, кроме киборгов."
 	button_icon_state = "detonate_rcds"
 	uses = 1
 	cooldown_period = 100
@@ -716,7 +716,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 
 /datum/action/innate/ai/break_fire_alarms
 	name = "Override Thermal Sensors"
-	desc = "Disables the automatic temperature sensing on all fire alarms, making them effectively useless."
+	desc = "Отключает автоматические температурные датчики всех пожарных сигнализаций, фактически делая их бесполезными."
 	button_icon_state = "break_fire_alarms"
 	uses = 1
 
@@ -743,7 +743,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 
 /datum/action/innate/ai/break_air_alarms
 	name = "Override Air Alarm Safeties"
-	desc = "Enables the Flood setting on all air alarms."
+	desc = "Включает режим затопления на всех воздушных сигнализациях."
 	button_icon_state = "break_air_alarms"
 	uses = 1
 
@@ -768,7 +768,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 
 /datum/action/innate/ai/ranged/overload_machine
 	name = "Overload Machine"
-	desc = "Overheats a machine, causing a small explosion after a short time."
+	desc = "Перегревает машину, вызывая небольшой взрыв спустя короткое время."
 	button_icon_state = "overload_machine"
 	uses = 2
 	linked_ability_type = /obj/effect/proc_holder/ranged_ai/overload_machine
@@ -820,7 +820,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 
 /datum/action/innate/ai/ranged/override_machine
 	name = "Override Machine"
-	desc = "Animates a targeted machine, causing it to attack anyone nearby."
+	desc = "Оживляет выбранную машину, заставляя её атаковать всех поблизости."
 	button_icon_state = "override_machine"
 	uses = 4
 	linked_ability_type = /obj/effect/proc_holder/ranged_ai/override_machine
@@ -868,7 +868,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 
 /datum/action/innate/ai/place_transformer
 	name = "Place Robotics Factory"
-	desc = "Places a machine that converts humans into cyborgs. Conveyor belts included!"
+	desc = "Устанавливает машину для превращения людей в киборгов. Конвейерные ленты в комплекте!"
 	button_icon_state = "robotic_factory"
 	uses = 1
 	auto_use_uses = FALSE //So we can attempt multiple times
@@ -944,14 +944,14 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 
 /datum/action/innate/ai/blackout
 	name = "Blackout"
-	desc = "Overloads random lights across the station."
+	desc = "Перегружает случайные светильники по всей станции."
 	button_icon_state = "blackout"
 	uses = 3
 	auto_use_uses = FALSE
 
 /datum/action/innate/ai/blackout/New()
 	..()
-	desc = "[desc] It has [uses] use\s remaining."
+	desc = "[desc] Осталось применений: [uses]."
 
 /datum/action/innate/ai/blackout/Activate()
 	for(var/obj/machinery/power/apc/apc in GLOB.apcs_list)
@@ -964,7 +964,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 	adjust_uses(-1)
 	if(QDELETED(src) || uses) //Not sure if not having src here would cause a runtime, so it's here to be safe
 		return
-	desc = "[initial(desc)] It has [uses] use\s remaining."
+		desc = "[initial(desc)] Осталось применений: [uses]."
 	UpdateButtons()
 
 //Disable Emergency Lights
@@ -980,7 +980,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 
 /datum/action/innate/ai/emergency_lights
 	name = "Disable Emergency Lights"
-	desc = "Disables all emergency lighting. Note that emergency lights can be restored through reboot at an APC."
+	desc = "Отключает всё аварийное освещение. Его можно восстановить, перезагрузив АПЦ."
 	button_icon_state = "emergency_lights"
 	uses = 1
 
@@ -1007,7 +1007,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 
 /datum/action/innate/ai/reactivate_cameras
 	name = "Reactivate Cameras"
-	desc = "Reactivates disabled cameras across the station; remaining uses can be used later."
+	desc = "Повторно активирует отключённые камеры по всей станции. Оставшиеся заряды можно использовать позже."
 	button_icon_state = "reactivate_cameras"
 	uses = 30
 	auto_use_uses = FALSE
@@ -1015,7 +1015,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 
 /datum/action/innate/ai/reactivate_cameras/New()
 	..()
-	desc = "[desc] It has [uses] use\s remaining."
+	desc = "[desc] Осталось применений: [uses]."
 
 /datum/action/innate/ai/reactivate_cameras/Activate()
 	var/fixed_cameras = 0
@@ -1035,7 +1035,7 @@ GLOBAL_LIST_INIT(blacklisted_malf_machines, typecacheof(list(
 	adjust_uses(0, TRUE) //Checks the uses remaining
 	if(QDELETED(src) || !uses) //Not sure if not having src here would cause a runtime, so it's here to be safe
 		return
-	desc = "[initial(desc)] It has [uses] use\s remaining."
+		desc = "[initial(desc)] Осталось применений: [uses]."
 	UpdateButtons()
 
 //Upgrade Camera Network: EMP-proofs all cameras, in addition to giving them X-ray vision.

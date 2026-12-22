@@ -2,7 +2,7 @@
 	name = "blob node"
 	icon = 'icons/mob/blob.dmi'
 	icon_state = "blank_blob"
-	desc = "A large, pulsating yellow mass."
+	desc = "Большая пульсирующая жёлтая масса."
 	max_integrity = 200
 	armor_type = /datum/armor/node
 	health_regen = 3

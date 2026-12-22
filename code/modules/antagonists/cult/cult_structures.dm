@@ -81,7 +81,7 @@
 
 /obj/structure/destructible/cult/talisman
 	name = "altar"
-	desc = "A bloodstained altar dedicated to Nar'Sie."
+	desc = "Залитый кровью алтарь, посвящённый Нар’Си."
 	icon_state = "talismanaltar"
 	break_message = "<span class='warning'>The altar shatters, leaving only the wailing of the damned!</span>"
 
@@ -129,7 +129,7 @@
 
 /obj/structure/destructible/cult/forge
 	name = "daemon forge"
-	desc = "A forge used in crafting the unholy weapons used by the armies of Nar'Sie."
+	desc = "Кузня для изготовления нечестивого оружия армий Нар’Си."
 	icon_state = "forge"
 	light_range = 2
 	light_color = LIGHT_COLOR_LAVA
@@ -187,7 +187,7 @@
 
 /obj/structure/destructible/cult/pylon
 	name = "pylon"
-	desc = "A floating crystal that slowly heals those faithful to Nar'Sie."
+	desc = "Парящий кристалл, медленно исцеляющий верных Нар’Си."
 	icon_state = "pylon"
 	light_range = 1.5
 	light_color = LIGHT_COLOR_RED
@@ -289,7 +289,7 @@
 
 /obj/structure/destructible/cult/tome
 	name = "archives"
-	desc = "A desk covered in arcane manuscripts and tomes in unknown languages. Looking at the text makes your skin crawl."
+	desc = "Стол, заваленный тайными рукописями и фолиантами на неизвестных языках. От одного взгляда на текст по коже бегут мурашки."
 	icon_state = "tomealtar"
 	light_range = 1.5
 	light_color = LIGHT_COLOR_FIRE
@@ -337,7 +337,7 @@
 
 /obj/effect/gateway
 	name = "gateway"
-	desc = "You're pretty sure that abyss is staring back."
+	desc = "Кажется, эта бездна смотрит прямо на вас."
 	icon = 'icons/obj/cult.dmi'
 	icon_state = "hole"
 	density = TRUE

@@ -8,7 +8,7 @@
 //AGENT VEST
 /obj/item/clothing/suit/armor/abductor/vest
 	name = "agent vest"
-	desc = "A vest outfitted with advanced stealth technology. It has two modes - combat and stealth."
+	desc = "Жилет с продвинутой системой маскировки. Имеет два режима: боевой и скрытный."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "vest_stealth"
 	item_state = "armor"
@@ -168,7 +168,7 @@
 
 /obj/item/abductor/gizmo
 	name = "science tool"
-	desc = "A dual-mode tool for retrieving specimens and scanning appearances. Scanning can be done through cameras."
+	desc = "Двухрежимный инструмент для захвата образцов и сканирования внешности. Сканировать можно через камеры."
 	icon_state = "gizmo_scan"
 	item_state = "silencer"
 	var/mode = GIZMO_SCAN
@@ -252,7 +252,7 @@
 
 /obj/item/abductor/silencer
 	name = "abductor silencer"
-	desc = "A compact device used to shut down communications equipment."
+	desc = "Компактное устройство для отключения средств связи."
 	icon_state = "silencer"
 	item_state = "gizmo"
 
@@ -294,8 +294,8 @@
 
 /obj/item/abductor/mind_device
 	name = "mental interface device"
-	desc = "A dual-mode tool for directly communicating with sentient brains. It can be used to send a direct message to a target, \
-			or to send a command to a test subject with a charged gland."
+	desc = "Двухрежимное устройство для прямой связи с разумом. Позволяет отправить сообщение цели \
+			или приказать подопытному с заряженной железой выполнить команду."
 	icon_state = "mind_device_message"
 	item_state = "silencer"
 	var/mode = MIND_DEVICE_MESSAGE
@@ -376,8 +376,7 @@
 /obj/item/firing_pin/abductor
 	name = "alien firing pin"
 	icon_state = "firing_pin_ayy"
-	desc = "This firing pin is slimy and warm; you can swear you feel it \
-		constantly trying to mentally probe you."
+	desc = "Этот скользкий и тёплый ударник будто постоянно пытается прощупать ваш разум."
 	fail_message = "<span class='abductor'>\
 		Firing error, please contact Command.</span>"
 
@@ -386,7 +385,7 @@
 
 /obj/item/gun/energy/alien
 	name = "alien pistol"
-	desc = "A complicated gun that fires bursts of high-intensity radiation."
+	desc = "Сложное оружие, выпускающее импульсы высокоинтенсивного излучения."
 	ammo_type = list(/obj/item/ammo_casing/energy/declone)
 	pin = /obj/item/firing_pin/abductor
 	icon_state = "alienpistol"
@@ -395,8 +394,8 @@
 
 /obj/item/gun/energy/shrink_ray
 	name = "shrink ray blaster"
-	desc = "This is a piece of frightening alien tech that enhances the magnetic pull of atoms in a localized space to temporarily make an object shrink. \
-			That or it's just space magic. Either way, it shrinks stuff."
+	desc = "Жуткая инопланетная технология усиливает магнитное притяжение атомов в небольшой области и временно уменьшает предметы. \
+			Или это просто космическая магия. Как бы то ни было, вещи становятся меньше."
 	ammo_type = list(/obj/item/ammo_casing/energy/shrink)
 	item_state = "shrink_ray"
 	icon_state = "shrink_ray"
@@ -440,7 +439,7 @@
 
 /obj/item/abductor/baton
 	name = "advanced baton"
-	desc = "A quad-mode baton used for incapacitation and restraining of specimens."
+	desc = "Четырёхрежимная дубинка для обездвиживания и сдерживания подопытных."
 	var/mode = BATON_STUN
 	icon_state = "wonderprodStun"
 	item_state = "wonderprod"
@@ -584,7 +583,7 @@
 						span_userdanger("[user] probes you!"))
 
 	var/species = span_warning("Unknown species")
-	var/helptext = span_warning("Species unsuitable for experiments.")
+	var/helptext = span_warning("Вид не подходит для экспериментов.")
 
 	if(ishuman(L))
 		var/mob/living/carbon/human/H = L
@@ -593,19 +592,19 @@
 			species = span_warning("Changeling lifeform")
 		var/obj/item/organ/heart/gland/temp = locate() in H.internal_organs
 		if(temp)
-			helptext = span_warning("Experimental gland detected!")
+			helptext = span_warning("Обнаружена экспериментальная железа!")
 		else
 			if (L.getorganslot(ORGAN_SLOT_HEART))
-				helptext = span_notice("Subject suitable for experiments.")
+				helptext = span_notice("Подопытный подходит для экспериментов.")
 			else
-				helptext = span_warning("Subject unsuitable for experiments.")
+				helptext = span_warning("Подопытный не подходит для экспериментов.")
 
 	to_chat(user, "<span class='notice'>Probing result:</span>[species]")
 	to_chat(user, "[helptext]")
 
 /obj/item/restraints/handcuffs/energy
 	name = "hard-light energy field"
-	desc = "A hard-light field restraining the hands."
+	desc = "Поле из твёрдого света, сковывающее руки."
 	icon_state = "cuff" // Needs sprite
 	lefthand_file = 'icons/mob/inhands/equipment/security_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/security_righthand.dmi'
@@ -638,7 +637,7 @@
 
 /obj/item/radio/headset/abductor
 	name = "alien headset"
-	desc = "An advanced alien headset designed to monitor communications of human space stations. Why does it have a microphone? No one knows."
+	desc = "Продвинутая инопланетная гарнитура для прослушивания связи на человеческих станциях. Зачем в ней микрофон? Никто не знает."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "abductor_headset"
 	item_state = "abductor_headset"
@@ -656,7 +655,7 @@
 
 /obj/item/abductor_machine_beacon
 	name = "machine beacon"
-	desc = "A beacon designed to instantly tele-construct abductor machinery."
+	desc = "Маяк для мгновенного телепостроения оборудования абдукторов."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "beacon"
 	w_class = WEIGHT_CLASS_TINY
@@ -697,7 +696,7 @@
 
 /obj/item/scalpel/alien
 	name = "alien scalpel"
-	desc = "It's a gleaming sharp knife made out of silvery-green metal."
+	desc = "Блестящий острый нож из серебристо-зелёного металла."
 	icon = 'icons/obj/abductor.dmi'
 	w_class = WEIGHT_CLASS_TINY
 	light_color = LIGHT_COLOR_PINK
@@ -706,7 +705,7 @@ ALIEN_LIGHT_ON(/obj/item/scalpel/alien)
 
 /obj/item/scalpel/advanced/alien
 	name = "alien combi scalpel"
-	desc = "It's a gleaming sharp tool. It looks like it could cut off your hand."
+	desc = "Блестящий острый инструмент. Кажется, им можно отрезать себе руку."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "combi_scalpel"
 	light_color = LIGHT_COLOR_PINK
@@ -715,7 +714,7 @@ ALIEN_LIGHT_ON(/obj/item/scalpel/advanced/alien)
 
 /obj/item/hemostat/alien
 	name = "alien hemostat"
-	desc = "You've never seen this before."
+	desc = "Вы никогда раньше такого не видели."
 	icon = 'icons/obj/abductor.dmi'
 	w_class = WEIGHT_CLASS_TINY
 	light_color = LIGHT_COLOR_PINK
@@ -724,7 +723,7 @@ ALIEN_LIGHT_ON(/obj/item/hemostat/alien)
 
 /obj/item/retractor/alien
 	name = "alien retractor"
-	desc = "You're not sure if you want the veil pulled back."
+	desc = "Вы не уверены, что хотите отдёрнуть завесу."
 	icon = 'icons/obj/abductor.dmi'
 	w_class = WEIGHT_CLASS_TINY
 	light_color = LIGHT_COLOR_PINK
@@ -733,7 +732,7 @@ ALIEN_LIGHT_ON(/obj/item/retractor/alien)
 
 /obj/item/retractor/advanced/alien
 	name = "alien combi retractor"
-	desc = "An agglomerate of lasers and something else."
+	desc = "Скопление лазеров и чего-то ещё."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "combi_retractor"
 	light_color = LIGHT_COLOR_PINK
@@ -742,7 +741,7 @@ ALIEN_LIGHT_ON(/obj/item/retractor/advanced/alien)
 
 /obj/item/circular_saw/alien
 	name = "alien saw"
-	desc = "Do the aliens also lose this, and need to find an alien hatchet?"
+	desc = "Инопланетяне тоже теряют такие пилы и ищут себе инопланетный топор?"
 	icon = 'icons/obj/abductor.dmi'
 	w_class = WEIGHT_CLASS_SMALL
 	light_color = LIGHT_COLOR_PINK
@@ -752,7 +751,7 @@ ALIEN_LIGHT_ON(/obj/item/circular_saw/alien)
 
 /obj/item/surgicaldrill/alien
 	name = "alien drill"
-	desc = "Maybe alien surgeons have finally found a use for the drill."
+	desc = "Возможно, инопланетные хирурги наконец нашли применение дрели."
 	icon = 'icons/obj/abductor.dmi'
 	w_class = WEIGHT_CLASS_SMALL
 	light_color = LIGHT_COLOR_PINK
@@ -761,7 +760,7 @@ ALIEN_LIGHT_ON(/obj/item/surgicaldrill/alien)
 
 /obj/item/surgicaldrill/advanced/alien
 	name = "alien combi drill"
-	desc = "Some energy tool. It can burn and drill holes in flesh."
+	desc = "Какой-то энергетический инструмент. Может обжигать и прожигать плоть."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "combi_drill"
 	light_color = LIGHT_COLOR_PINK
@@ -770,7 +769,7 @@ ALIEN_LIGHT_ON(/obj/item/surgicaldrill/advanced/alien)
 
 /obj/item/cautery/alien
 	name = "alien cautery"
-	desc = "Why would bloodless aliens have a tool to stop bleeding? Unless..."
+	desc = "Зачем бескровным инопланетянам инструмент для остановки кровотечения? Если только..."
 	icon = 'icons/obj/abductor.dmi'
 	w_class = WEIGHT_CLASS_TINY
 	light_color = LIGHT_COLOR_PINK
@@ -781,7 +780,7 @@ ALIEN_LIGHT_ON(/obj/item/cautery/alien)
 
 /obj/item/clothing/head/helmet/abductor
 	name = "Agent Headgear"
-	desc = "Abduct with style - spiky style. Prevents digital tracking."
+	desc = "Похищайте со стилем — колючим стилем. Защищает от цифрового отслеживания."
 	icon_state = "alienhelmet"
 	item_state = "alienhelmet"
 	blockTracking = TRUE
@@ -791,14 +790,14 @@ ALIEN_LIGHT_ON(/obj/item/cautery/alien)
 
 /obj/structure/bed/abductor
 	name = "resting contraption"
-	desc = "This looks similar to contraptions from Earth. Could aliens be stealing our technology?"
+	desc = "Похоже на устройство с Земли. Неужели инопланетяне крадут наши технологии?"
 	icon = 'icons/obj/abductor.dmi'
 	buildstacktype = /obj/item/stack/sheet/mineral/abductor
 	icon_state = "bed"
 
 /obj/structure/table_frame/abductor
 	name = "alien table frame"
-	desc = "A sturdy table frame made from alien alloy."
+	desc = "Прочный каркас стола из инопланетного сплава."
 	icon_state = "alien_frame"
 	framestack = /obj/item/stack/sheet/mineral/abductor
 	framestackamount = 1
@@ -907,7 +906,7 @@ ALIEN_LIGHT_ON(/obj/item/cautery/alien)
 
 /obj/structure/closet/abductor
 	name = "alien locker"
-	desc = "Contains secrets of the universe."
+	desc = "Хранит тайны Вселенной."
 	icon_state = "abductor"
 	icon_door = "abductor"
 	can_weld_shut = FALSE
@@ -924,7 +923,7 @@ ALIEN_LIGHT_ON(/obj/item/cautery/alien)
 	noglass = TRUE
 
 /obj/item/clothing/under/abductor
-	desc = "The most advanced form of jumpsuit known to reality, looks uncomfortable."
+	desc = "Самый совершенный комбинезон из всех известных. На вид неудобный."
 	name = "alien jumpsuit"
 	icon_state = "abductor"
 	item_state = "bl_suit"
