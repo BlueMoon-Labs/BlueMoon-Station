@@ -25,7 +25,7 @@
 	filling_color = "#FA8072"
 	cooked_type = /obj/item/reagent_containers/food/snacks/meat/steak/fish
 	tastes = list("fish" = 1)
-	foodtype = MEAT | SEAFOOD
+	foodtype = MEAT | SEAFOOD | RAW
 
 /obj/item/reagent_containers/food/snacks/carpmeat/Initialize(mapload)
 	. = ..()
@@ -35,6 +35,7 @@
 	icon_state = "fishfillet_imitation"
 	name = "imitation carp fillet"
 	desc = "Almost just like the real thing, kinda."
+	foodtype = MEAT | SEAFOOD
 
 /obj/item/reagent_containers/food/snacks/fishfingers
 	icon = 'modular_bluemoon/fishing/icons/obj/food.dmi'
@@ -360,7 +361,7 @@
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/consumable/capsaicin = 5)
 	filling_color = "#FA8072"
 	tastes = list("fish" = 1, "hot peppers" = 1)
-	foodtype = MEAT | TOXIC | SEAFOOD
+	foodtype = MEAT | TOXIC | SEAFOOD | RAW
 
 /obj/item/reagent_containers/food/snacks/nugget
 	name = "chicken nugget"

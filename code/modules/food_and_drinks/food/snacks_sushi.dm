@@ -35,7 +35,7 @@
 	bitesize = 1
 	filling_color = "#F2EEEA" //rgb(242, 238, 234)
 	tastes = list("fish" = 1, "rice" = 1, "salt" = 1)
-	foodtype = MEAT | VEGETABLES | SEAFOOD
+	foodtype = MEAT | VEGETABLES | SEAFOOD | RAW
 
 /obj/item/reagent_containers/food/snacks/sushie_adv
 	name = "Funa Nigiri"
@@ -46,7 +46,7 @@
 	bitesize = 1
 	filling_color = "#F2EEEA" //rgb(242, 238, 234)
 	tastes = list("fish" = 1, "rice" = 1, "salt" = 1)
-	foodtype = MEAT | VEGETABLES | SEAFOOD
+	foodtype = MEAT | VEGETABLES | SEAFOOD | RAW
 
 /obj/item/reagent_containers/food/snacks/sushie_pro
 	name = "Funa Nigiri"
@@ -57,7 +57,7 @@
 	bitesize = 1
 	filling_color = "#F2EEEA" //rgb(242, 238, 234)
 	tastes = list("fish" = 1, "rice" = 1, "salt" = 1)
-	foodtype = MEAT | VEGETABLES | SEAFOOD
+	foodtype = MEAT | VEGETABLES | SEAFOOD | RAW
 
 /obj/item/reagent_containers/food/snacks/tobiko
 	name = "Tobiko"
@@ -84,4 +84,4 @@
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/consumable/capsaicin = 5)
 	filling_color = "#FA8072"
 	tastes = list("fish" = 1, "hot peppers" = 1)
-	foodtype = MEAT | TOXIC | SEAFOOD
+	foodtype = MEAT | TOXIC | SEAFOOD | RAW

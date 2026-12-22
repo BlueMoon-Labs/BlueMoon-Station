@@ -3,6 +3,11 @@
 /obj/structure/closet/crate/trashcart,
 /turf/open/floor/plating/asteroid/airless,
 /area/ruin/space/has_grav/powered/fisherstore)
+"cZ" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/structure/aquarium/filled,
+/turf/open/floor/wood,
+/area/ruin/space/has_grav/powered/fisherstore)
 "dU" = (
 /obj/structure/fence/corner{
 	dir = 8
@@ -58,7 +63,7 @@
 /turf/open/floor/wood,
 /area/ruin/space/has_grav)
 "ml" = (
-/obj/structure/table/reinforced,
+/obj/structure/aquarium/filled,
 /turf/open/floor/wood,
 /area/ruin/space/has_grav/powered/fisherstore)
 "nU" = (
@@ -158,6 +163,12 @@
 /obj/structure/marker_beacon/jade,
 /turf/open/space/basic,
 /area/ruin/space/has_grav/powered/fisherstore)
+"tl" = (
+/obj/structure/table/reinforced,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/item/aquarium_kit/filled,
+/turf/open/floor/wood,
+/area/ruin/space/has_grav/powered/fisherstore)
 "uJ" = (
 /obj/structure/sign/poster/contraband/bulldog{
 	pixel_x = 32
@@ -182,6 +193,7 @@
 "wX" = (
 /obj/structure/rack/shelf,
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/item/fish/lcm/mosb,
 /turf/open/floor/plasteel/smooth/large,
 /area/ruin/space/has_grav/powered/fisherstore)
 "xj" = (
@@ -281,8 +293,9 @@
 	dir = 4
 	},
 /obj/structure/closet/crate/large,
-/obj/item/clothing/mask/gas/carp,
-/obj/item/toy/plush/carpplushie,
+/obj/item/clothing/neck/cloak/fishing,
+/obj/item/clothing/gloves/fishing,
+/obj/item/clothing/head/fishing_hat,
 /turf/open/floor/plasteel/smooth,
 /area/ruin/space/has_grav/powered/fisherstore)
 "IY" = (
@@ -297,7 +310,7 @@
 /area/ruin/space/has_grav/powered/fisherstore)
 "Jt" = (
 /obj/structure/rack/shelf,
-/obj/item/clothing/suit/space/hardsuit/carp,
+/obj/item/fish_catalog,
 /turf/open/floor/plasteel/smooth/large,
 /area/ruin/space/has_grav/powered/fisherstore)
 "Kj" = (
@@ -391,6 +404,11 @@
 /obj/structure/rack/shelf,
 /turf/open/floor/plasteel/smooth,
 /area/ruin/space/has_grav/powered/fisherstore)
+"RV" = (
+/obj/structure/rack/shelf,
+/obj/item/fishing_rod/gold,
+/turf/open/floor/plasteel/smooth,
+/area/ruin/space/has_grav/powered/fisherstore)
 "Sf" = (
 /obj/structure/billboard/fishstore,
 /obj/structure/lattice/catwalk,
@@ -422,9 +440,9 @@
 /area/ruin/space/has_grav/powered/fisherstore)
 "Wr" = (
 /obj/structure/rack/shelf,
-/obj/item/toy/plush/carpplushie,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/cobweb/cobweb2,
+/obj/item/fish/chainsawfish,
 /turf/open/floor/plasteel/smooth/large,
 /area/ruin/space/has_grav/powered/fisherstore)
 "WK" = (
@@ -660,7 +678,7 @@ UN
 sk
 Hq
 XF
-uV
+cZ
 EN
 rt
 EN
@@ -764,7 +782,7 @@ zl
 sk
 Wr
 sq
-uV
+tl
 PQ
 Lh
 nY
@@ -866,7 +884,7 @@ sq
 ob
 XF
 sk
-Re
+RV
 Ls
 Ze
 Er

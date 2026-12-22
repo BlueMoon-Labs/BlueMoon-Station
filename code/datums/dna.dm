@@ -695,7 +695,16 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 	if(HAS_TRAIT(src, TRAIT_ROBOTIC_ORGANISM))
 		return
 	// BLUEMOON ADD END
-	var/mutation = pick(candidates)
+	var/list/random_candidates = list()
+	for(var/mutation_candidate in candidates)
+		var/datum/mutation/human/mutation = mutation_candidate
+		if(!istype(mutation))
+			mutation = GET_INITIALIZED_MUTATION(mutation_candidate)
+		if(mutation?.random_mutation)
+			random_candidates += mutation.type
+	if(!length(random_candidates))
+		return
+	var/mutation = pick(random_candidates)
 	. = dna.add_mutation(mutation)
 
 /mob/living/carbon/proc/easy_randmut(quality = POSITIVE + NEGATIVE + MINOR_NEGATIVE, scrambled = TRUE, sequence = TRUE, exclude_monkey = TRUE)
@@ -714,7 +723,7 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 		mutations += GLOB.not_good_mutations
 	var/list/possible = list()
 	for(var/datum/mutation/human/A in mutations)
-		if((!sequence || dna.mutation_in_sequence(A.type)) && !dna.get_mutation(A.type))
+		if(A.random_mutation && (!sequence || dna.mutation_in_sequence(A.type)) && !dna.get_mutation(A.type))
 			possible += A.type
 	if(exclude_monkey)
 		possible.Remove(RACEMUT)

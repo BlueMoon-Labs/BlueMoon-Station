@@ -50,7 +50,7 @@
 	var/turf/T = get_turf(ui_host())
 	if(!T)
 		return
-	for(var/obj/machinery/power/supermatter_crystal/S in GLOB.machines)
+	for(var/obj/machinery/power/supermatter_crystal/S as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/power/supermatter_crystal))
 		// Delaminating, not within coverage, not on a tile.
 		if (!isturf(S.loc) || !(is_station_level(S.z) || is_mining_level(S.z) || S.z == T.z))
 			continue

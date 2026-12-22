@@ -27,7 +27,7 @@
 	drop_limb()
 	C.update_equipment_speed_mods() // Update in case speed affecting item unequipped by dismemberment
 
-	if(!harmless) C.bleed(40)
+	if(!harmless && !GetComponent(/datum/component/protean_limb)) C.bleed(40) // BLUEMOON EDIT: конечности Protean не теряют гидравлику при разрушении
 
 	if(QDELETED(src)) //Could have dropped into lava/explosion/chasm/whatever
 		return TRUE
@@ -36,7 +36,7 @@
 			burn()
 			return TRUE
 		add_mob_blood(C)
-		C.bleed(rand(20, 40))
+		if(!GetComponent(/datum/component/protean_limb)) C.bleed(rand(20, 40)) // BLUEMOON EDIT: см. выше
 	var/direction = pick(GLOB.cardinals)
 	var/t_range = rand(2,max(throw_range/2, 2))
 	var/turf/target_turf = get_turf(src)
@@ -75,7 +75,7 @@
 	var/turf/T = get_turf(C)
 	var/mob/attacker = get_mob_by_ckey(C.lastattackerckey)
 	var/fly_dir = attacker ? get_dir(attacker, C) : null
-	C.bleed(50)
+	if(!GetComponent(/datum/component/protean_limb)) C.bleed(50) // BLUEMOON EDIT: грудь Protean тоже не кровоточит
 	playsound(get_turf(C), 'sound/misc/splort.ogg', 80, 1)
 	for(var/X in C.internal_organs)
 		var/obj/item/organ/O = X
@@ -96,11 +96,14 @@
 		C.visible_message("<span class='danger'><B>[C]'s internal organs spill out onto the floor!</B></span>")
 
 //limb removal. The "special" argument is used for swapping a limb with a new one without the effects of losing a limb kicking in.
-/obj/item/bodypart/proc/drop_limb(special, dismembered)
+// "voluntary" marks deliberate detachment (например, модульные конечности) - квирк «Одна Жизнь» не должен уничтожать такую конечность.
+/obj/item/bodypart/proc/drop_limb(special, dismembered, voluntary = FALSE)
 	if(!owner)
 		return
 	var/atom/Tsec = owner.drop_location()
 	var/mob/living/carbon/C = owner
+	if(isvox(C)) // Bluemoon ADD: Record the donor even if this limb uses another species' sprites.
+		vox_origin = TRUE
 	SEND_SIGNAL(C, COMSIG_CARBON_REMOVE_LIMB, src, dismembered)
 	SEND_SIGNAL(src, COMSIG_PROTEAN_LIMB_REMOVED, special)
 	update_limb(1)
@@ -236,11 +239,11 @@
 	LB.eyes = src
 	..()
 
-/obj/item/bodypart/chest/drop_limb(special)
+/obj/item/bodypart/chest/drop_limb(special, dismembered, voluntary)
 	if(special)
 		..()
 
-/obj/item/bodypart/r_arm/drop_limb(special)
+/obj/item/bodypart/r_arm/drop_limb(special, dismembered, voluntary)
 	var/mob/living/carbon/C = owner
 	..()
 	if(C && !special)
@@ -258,7 +261,7 @@
 		C.update_inv_gloves() //to remove the bloody hands overlay
 
 
-/obj/item/bodypart/l_arm/drop_limb(special)
+/obj/item/bodypart/l_arm/drop_limb(special, dismembered, voluntary)
 	var/mob/living/carbon/C = owner
 	..()
 	if(C && !special)
@@ -276,7 +279,7 @@
 		C.update_inv_gloves() //to remove the bloody hands overlay
 
 
-/obj/item/bodypart/r_leg/drop_limb(special)
+/obj/item/bodypart/r_leg/drop_limb(special, dismembered, voluntary)
 	if(owner && !special)
 		if(owner.legcuffed)
 			owner.legcuffed.forceMove(owner.drop_location()) //At this point bodypart is still in nullspace
@@ -287,7 +290,7 @@
 			owner.dropItemToGround(owner.shoes, TRUE)
 	..()
 
-/obj/item/bodypart/l_leg/drop_limb(special) //copypasta
+/obj/item/bodypart/l_leg/drop_limb(special, dismembered, voluntary) //copypasta
 	if(owner && !special)
 		if(owner.legcuffed)
 			owner.legcuffed.forceMove(owner.drop_location())
@@ -298,7 +301,7 @@
 			owner.dropItemToGround(owner.shoes, TRUE)
 	..()
 
-/obj/item/bodypart/head/drop_limb(special)
+/obj/item/bodypart/head/drop_limb(special, dismembered, voluntary)
 	if(!owner)                            // ← ранний выход
 		return
 	if(!special)

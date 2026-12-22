@@ -292,7 +292,7 @@
 				if(MV.contents && MV.contents.len)
 					stack += MV.contents
 
-	user.visible_message(message = message, self_message = message, vision_distance = vision_dist, ignored_mobs = ignored_mobs_list, omni = TRUE, runechat_popup = TRUE, rune_msg = raw_message)
+	user.visible_message(message = message, self_message = message, vision_distance = vision_dist, ignored_mobs = ignored_mobs_list, omni = TRUE, runechat_popup = FALSE, rune_msg = raw_message)
 
 ///////////////// SUBTLE 3: DARE DICE /////////////////
 
@@ -371,7 +371,7 @@
 
 	for(var/i in show_to)
 		var/mob/M = i
-		M.receive_emote(user, message, raw_message)
+		M.receive_emote(user, message, raw_message, chat_popup = FALSE)
 
 ///////////////// SUBTLE 4: TARGET /////////////////
 
@@ -487,14 +487,14 @@
 
 	// Отправка сообщений
 	if(!QDELETED(target) && get_dist(user, target) <= work_distance)
-		target.receive_emote(user, "[span_nicegreen("Ты замечаешь, как")] [message]", raw_message)
+		target.receive_emote(user, "[span_nicegreen("Ты замечаешь, как")] [message]", raw_message, chat_popup = FALSE)
 		// Логи
 		user.log_message("[message] (SUBTLER-TARGET to [target.name])", LOG_SUBTLER)
 	else
 		to_chat(user, span_alert("[target_name] удали[target.ru_sya()] слишком далеко и не увидел[target.ru_a()] твои действия."))
 		// Логи
 		user.log_message("[message] (SUBTLER-TARGET to [target.name] (unheard))", LOG_SUBTLER)
-	user.receive_emote(user, message, raw_message)
+	user.receive_emote(user, message, raw_message, chat_popup = FALSE)
 
 ///////////////// NARRATE /////////////////
 /datum/emote/sound/human/narrate
@@ -577,7 +577,7 @@
 
 	var/raw_message = user.say_emphasis(message)
 	message = "<span class='name'>([user])</span> <span class='pnarrate'>[raw_message]</span>"
-	user.visible_message(message = message, self_message = message, vision_distance = vision_dist, ignored_mobs = ignored_mobs_list, omni = TRUE, runechat_popup = TRUE, rune_msg = raw_message)
+	user.visible_message(message = message, self_message = message, vision_distance = vision_dist, ignored_mobs = ignored_mobs_list, omni = TRUE, runechat_popup = !subtler, rune_msg = raw_message)
 
 /datum/emote/sound/human/narrate/subtler
 	key = "narrate_subtler"

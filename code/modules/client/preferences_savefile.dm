@@ -5,7 +5,7 @@
 //	You do not need to raise this if you are adding new values that have sane defaults.
 //	Only raise this value when changing the meaning/format/name/layout of an existing value
 //	where you would want the updater procs below to run
-#define SAVEFILE_VERSION_MAX	93
+#define SAVEFILE_VERSION_MAX	95
 
 /datum/preferences
 	var/tmp/pending_savefile_version
@@ -188,6 +188,20 @@
 
 	if(current_version < 93 && isnull(show_in_who))
 		show_in_who = TRUE
+
+	if(current_version < 94)
+		// Миграция старой версии: TTS включён по умолчанию, но флаг живёт в sound_toggles.
+		sound_toggles |= SOUND_TTS
+
+	if(current_version < 95)
+		// SOUND_TTS ранее ошибочно жил в toggles как 1<<24; это переполняло 24-битную мантиссу DM float.
+		// Переносим выбор игрока в sound_toggles и снимаем старый бит из toggles.
+		var/legacy_tts_enabled = current_version < 94 || !!(toggles & 16777216)
+		if(legacy_tts_enabled)
+			sound_toggles |= SOUND_TTS
+		else
+			sound_toggles &= ~SOUND_TTS
+		toggles &= ~16777216
 
 /datum/preferences/proc/update_character(current_version, savefile/S)
 	if(current_version < 19)
@@ -636,6 +650,9 @@
 	//general preferences
 	READ_PLAYER_SAVE(S, document, "ooccolor", ooccolor)
 	READ_PLAYER_SAVE(S, document, "aooccolor", aooccolor)
+	READ_PLAYER_SAVE(S, document, "ooc_nickname", ooc_nickname)
+	READ_PLAYER_SAVE(S, document, "ooc_icon", ooc_icon)
+	READ_PLAYER_SAVE(S, document, "ooc_effect", ooc_effect)
 	READ_PLAYER_SAVE(S, document, "lastchangelog", lastchangelog)
 	READ_PLAYER_SAVE(S, document, "lastchangelog_date", lastchangelog_date)
 	READ_PLAYER_SAVE(S, document, "UI_style", UI_style)
@@ -694,6 +711,7 @@
 	READ_PLAYER_SAVE(S, document, "action_buttons_hide_on_spawn", action_buttons_hide_on_spawn)
 	READ_PLAYER_SAVE(S, document, "action_buttons_screen_locs", action_buttons_screen_locs)
 	READ_PLAYER_SAVE(S, document, "be_special", be_special)
+	READ_PLAYER_SAVE(S, document, "be_special_stage_disabled", be_special_stage_disabled)
 	var/ghost_antag_preferences_initialized
 	READ_PLAYER_SAVE(S, document, "ghost_antag_preferences_initialized", ghost_antag_preferences_initialized)
 	READ_PLAYER_SAVE(S, document, "antag_opt_in_notice_seen", antag_opt_in_notice_seen)
@@ -754,8 +772,12 @@
 	READ_PLAYER_SAVE(S, document, "sound_volume_fax", sound_volume_fax)
 	READ_PLAYER_SAVE(S, document, "mentor_toggles", mentor_toggles)
 	READ_PLAYER_SAVE(S, document, "parallax", parallax)
+	READ_PLAYER_SAVE(S, document, "blink_display", blink_display)
 	READ_PLAYER_SAVE(S, document, "ambientocclusion", ambientocclusion)
+	READ_PLAYER_SAVE(S, document, "ash_storm_particles", ash_storm_particles)
 	READ_PLAYER_SAVE(S, document, "lighting_blur", lighting_blur)
+	READ_PLAYER_SAVE(S, document, "visibility_fade", visibility_fade)
+	READ_PLAYER_SAVE(S, document, "visibility_transition", visibility_transition)
 	READ_PLAYER_SAVE(S, document, "multiz_performance", multiz_performance)
 	READ_PLAYER_SAVE(S, document, "multiz_parallax", multiz_parallax)
 	READ_PLAYER_SAVE(S, document, "lighting_brightness", lighting_brightness)
@@ -845,6 +867,9 @@
 	//Sanitize
 	ooccolor = sanitize_ooccolor(sanitize_hexcolor(ooccolor, 6, 1, initial(ooccolor)))
 	aooccolor = sanitize_ooccolor(sanitize_hexcolor(aooccolor, 6, 1, initial(aooccolor)))
+	ooc_nickname = sanitize_ooc_profile_nickname(ooc_nickname)
+	ooc_icon = sanitize_inlist(ooc_icon, GLOB.ooc_profile_icons, OOC_PROFILE_DEFAULT_ICON)
+	ooc_effect = sanitize_inlist(ooc_effect, GLOB.ooc_profile_effects, "none")
 	outline_color = sanitize_hexcolor(outline_color, 6, 1, initial(outline_color))
 	outline_enabled = sanitize_integer(outline_enabled, 0, 1, initial(outline_enabled))
 	lastchangelog = sanitize_text(lastchangelog, initial(lastchangelog))
@@ -940,8 +965,12 @@
 	mentor_toggles = sanitize_integer(mentor_toggles, 0, 16777215, initial(mentor_toggles))
 	preferred_chaos_level = sanitize_integer(preferred_chaos_level, 0, 3, 2)
 	parallax = sanitize_integer(parallax, PARALLAX_DISABLE, PARALLAX_INSANE, null)
+	blink_display = sanitize_integer(blink_display, FALSE, TRUE, TRUE)
 	ambientocclusion = sanitize_integer(ambientocclusion, 0, 1, initial(ambientocclusion))
+	ash_storm_particles = sanitize_integer(ash_storm_particles, FALSE, TRUE, initial(ash_storm_particles))
 	lighting_blur = sanitize_integer(lighting_blur, LIGHTING_BLUR_MIN, LIGHTING_BLUR_MAX, LIGHTING_BLUR_DEFAULT)
+	visibility_fade = sanitize_integer(visibility_fade, 0, VISIBILITY_FADE_MAX, VISIBILITY_FADE_DEFAULT)
+	visibility_transition = sanitize_integer(visibility_transition, 0, VISIBILITY_TRANSITION_MAX, VISIBILITY_TRANSITION_DEFAULT)
 	multiz_performance = sanitize_integer(multiz_performance, MULTIZ_PERFORMANCE_DISABLE, MAX_EXPECTED_Z_DEPTH - 1, initial(multiz_performance))
 	multiz_parallax = sanitize_integer(multiz_parallax, 0, 1, initial(multiz_parallax))
 	lighting_brightness = sanitize_integer(lighting_brightness, LIGHTING_BRIGHTNESS_MIN, LIGHTING_BRIGHTNESS_MAX, LIGHTING_BRIGHTNESS_DEFAULT)
@@ -971,6 +1000,22 @@
 	ghost_others = sanitize_inlist(ghost_others, GLOB.ghost_others_options, GHOST_OTHERS_DEFAULT_OPTION)
 	menuoptions = SANITIZE_LIST(menuoptions)
 	be_special = SANITIZE_LIST(be_special)
+	// Поэтапные выключения: только известные роли и этапы, без дублей и пустых
+	// списков. У старых сейвов поля ещё нет - тогда роль включена на всех этапах.
+	be_special_stage_disabled = SANITIZE_LIST(be_special_stage_disabled)
+	for(var/disabled_role in be_special_stage_disabled.Copy())
+		var/list/disabled_stages = be_special_stage_disabled[disabled_role]
+		if(!(disabled_role in GLOB.special_roles) || !islist(disabled_stages))
+			be_special_stage_disabled -= disabled_role
+			continue
+		var/list/valid_stages = list()
+		for(var/disabled_stage in disabled_stages)
+			if(disabled_stage in list(ANTAG_STAGE_ROUNDSTART, ANTAG_STAGE_MIDROUND, ANTAG_STAGE_LATEJOIN) && !(disabled_stage in valid_stages))
+				valid_stages += disabled_stage
+		if(length(valid_stages))
+			be_special_stage_disabled[disabled_role] = valid_stages
+		else
+			be_special_stage_disabled -= disabled_role
 	if(!ghost_antag_preferences_initialized)
 		// Keep old accounts eligible for the same ghost polls on their first load.
 		if(ROLE_ALIEN in be_special)
@@ -1411,6 +1456,9 @@ GLOBAL_VAR(player_save_migration_timer)
 	//general preferences
 	WRITE_PLAYER_SAVE(S, document, "ooccolor", ooccolor)
 	WRITE_PLAYER_SAVE(S, document, "aooccolor", aooccolor)
+	WRITE_PLAYER_SAVE(S, document, "ooc_nickname", ooc_nickname)
+	WRITE_PLAYER_SAVE(S, document, "ooc_icon", ooc_icon)
+	WRITE_PLAYER_SAVE(S, document, "ooc_effect", ooc_effect)
 	WRITE_PLAYER_SAVE(S, document, "lastchangelog", lastchangelog)
 	WRITE_PLAYER_SAVE(S, document, "lastchangelog_date", lastchangelog_date)
 	WRITE_PLAYER_SAVE(S, document, "UI_style", UI_style)
@@ -1465,6 +1513,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	// Одиночный путь кладёт в буфер уже санитизированный список - пишем тем же видом.
 	WRITE_PLAYER_SAVE(S, document, "action_buttons_screen_locs", sanitize_action_button_positions(action_buttons_screen_locs))
 	WRITE_PLAYER_SAVE(S, document, "be_special", be_special)
+	WRITE_PLAYER_SAVE(S, document, "be_special_stage_disabled", be_special_stage_disabled)
 	WRITE_PLAYER_SAVE(S, document, "ghost_antag_preferences_initialized", TRUE)
 	WRITE_PLAYER_SAVE(S, document, "antag_opt_in_notice_seen", antag_opt_in_notice_seen)
 	WRITE_PLAYER_SAVE(S, document, "default_slot", default_slot)
@@ -1515,8 +1564,12 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "sound_volume_fax", sound_volume_fax)
 	WRITE_PLAYER_SAVE(S, document, "mentor_toggles", mentor_toggles)
 	WRITE_PLAYER_SAVE(S, document, "parallax", parallax)
+	WRITE_PLAYER_SAVE(S, document, "blink_display", blink_display)
 	WRITE_PLAYER_SAVE(S, document, "ambientocclusion", ambientocclusion)
+	WRITE_PLAYER_SAVE(S, document, "ash_storm_particles", ash_storm_particles)
 	WRITE_PLAYER_SAVE(S, document, "lighting_blur", lighting_blur)
+	WRITE_PLAYER_SAVE(S, document, "visibility_fade", visibility_fade)
+	WRITE_PLAYER_SAVE(S, document, "visibility_transition", visibility_transition)
 	WRITE_PLAYER_SAVE(S, document, "multiz_performance", multiz_performance)
 	WRITE_PLAYER_SAVE(S, document, "multiz_parallax", multiz_parallax)
 	WRITE_PLAYER_SAVE(S, document, "lighting_brightness", lighting_brightness)
@@ -1815,6 +1868,10 @@ GLOBAL_VAR(player_save_migration_timer)
 "ass_photo" = "",
 "meat_type" = "Mammalian",
 "body_model" = MALE,
+"vox_body_model" = "BlueMoon", // Bluemoon ADD
+"vox_body_color" = VOX_BODY_COLOR_DEFAULT, // Bluemoon ADD
+"vox_limb_color" = VOX_LIMB_COLOR_DEFAULT, // Bluemoon ADD
+"vox_tail_color" = VOX_TAIL_COLOR_DEFAULT, // Bluemoon ADD
 "body_size" = RESIZE_DEFAULT_SIZE,
 "fuzzy" = FALSE,
 "color_scheme" = OLD_CHARACTER_COLORING,
@@ -1858,6 +1915,18 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "body_is_always_random", be_random_body)
 	READ_PLAYER_SAVE(S, document, "gender", gender)
 	READ_PLAYER_SAVE(S, document, "body_model", features["body_model"])
+	READ_PLAYER_SAVE(S, document, "feature_vox_torso", features["vox_body_model"]) // Bluemoon ADD: Retain the old save key for existing Vox selections.
+	READ_PLAYER_SAVE(S, document, "feature_vox_body_color", features["vox_body_color"]) // Bluemoon ADD
+	var/saved_vox_limb_color = PLAYER_SAVE_VALUE(S, document, "feature_vox_limb_color") // Bluemoon ADD
+	var/had_saved_vox_limb_color = !isnull(saved_vox_limb_color) && saved_vox_limb_color != ""
+	if(had_saved_vox_limb_color)
+		READ_PLAYER_SAVE(S, document, "feature_vox_limb_color", features["vox_limb_color"])
+	var/saved_vox_tail_color = PLAYER_SAVE_VALUE(S, document, "feature_vox_tail_color") // Bluemoon ADD
+	var/had_saved_vox_tail_color = !isnull(saved_vox_tail_color) && saved_vox_tail_color != ""
+	if(had_saved_vox_tail_color)
+		READ_PLAYER_SAVE(S, document, "feature_vox_tail_color", features["vox_tail_color"])
+	var/legacy_vox_paradise_tone
+	READ_PLAYER_SAVE(S, document, "feature_vox_paradise_skin_tone", legacy_vox_paradise_tone) // Bluemoon legacy: migrated to vox_body_color below.
 	READ_PLAYER_SAVE(S, document, "body_size", features["body_size"])
 	READ_PLAYER_SAVE(S, document, "character_height", features["character_height"])
 	READ_PLAYER_SAVE(S, document, "normalized_size", features["normalized_size"])
@@ -1871,6 +1940,10 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "eye_type", eye_type)
 	READ_PLAYER_SAVE(S, document, "left_eye_color", left_eye_color)
 	READ_PLAYER_SAVE(S, document, "right_eye_color", right_eye_color)
+	READ_PLAYER_SAVE(S, document, "blink_enabled", blink_enabled)
+	READ_PLAYER_SAVE(S, document, "blink_style", blink_style)
+	READ_PLAYER_SAVE(S, document, "blink_speed", blink_speed)
+	READ_PLAYER_SAVE(S, document, "eyelid_color", eyelid_color)
 	READ_PLAYER_SAVE(S, document, "use_custom_skin_tone", use_custom_skin_tone)
 	READ_PLAYER_SAVE(S, document, "skin_tone", skin_tone)
 	READ_PLAYER_SAVE(S, document, "hair_style_name", hair_style)
@@ -1921,6 +1994,13 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "onelife_death_type", onelife_death_type) // BLUEMOON ADD - форма рассыпания для Одной Жизни
 	READ_PLAYER_SAVE(S, document, "distant_start_enabled", distant_start_enabled)
 	READ_PLAYER_SAVE(S, document, "feature_hardsuit_with_tail", features["hardsuit_with_tail"])
+	var/list/saved_hardlight_layers
+	READ_PLAYER_SAVE(S, document, "rig_hardlight_layers", saved_hardlight_layers)
+	rig_hardlight_layers = list()
+	if(islist(saved_hardlight_layers))
+		for(var/layer_key in GLOB.rig_hardlight_options)
+			if(layer_key in saved_hardlight_layers)
+				rig_hardlight_layers += layer_key
 	READ_PLAYER_SAVE(S, document, "persistent_scars", persistent_scars)
 	READ_PLAYER_SAVE(S, document, "scars1", scars_list["1"])
 	READ_PLAYER_SAVE(S, document, "scars2", scars_list["2"])
@@ -2150,6 +2230,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "vore_flags", vore_flags)
 	READ_PLAYER_SAVE(S, document, "vore_taste", vore_taste)
 	READ_PLAYER_SAVE(S, document, "vore_smell", vore_smell)
+	READ_PLAYER_SAVE(S, document, "eating_privacy_global", eating_privacy_global)
 
 	READ_PLAYER_SAVE(S, document, "feature_breasts_stuffing", features["breasts_stuffing"])
 	READ_PLAYER_SAVE(S, document, "feature_cock_stuffing", features["cock_stuffing"])
@@ -2315,6 +2396,16 @@ GLOBAL_VAR(player_save_migration_timer)
 	character_slot_name = player_save_slot_name(character_slot_name)
 	gender = sanitize_gender(gender, TRUE, TRUE)
 	features["body_model"] = sanitize_gender(features["body_model"], FALSE, FALSE, gender == FEMALE ? FEMALE : MALE)
+	features["vox_body_model"] = resolve_vox_body_model(features["vox_body_model"]) // Bluemoon ADD
+	features["vox_body_color"] = sanitize_vox_body_color(features["vox_body_color"]) // Bluemoon ADD
+	features["vox_limb_color"] = sanitize_vox_limb_color(features["vox_limb_color"]) // Bluemoon ADD
+	features["vox_tail_color"] = sanitize_vox_tail_color(features["vox_tail_color"]) // Bluemoon ADD
+	if(features["vox_body_model"] == "Paradise" && features["vox_body_color"] == VOX_BODY_COLOR_DEFAULT) // Bluemoon ADD: Keep the look of old baked Paradise presets.
+		var/legacy_vox_color = get_legacy_vox_paradise_tone_color(legacy_vox_paradise_tone)
+		if(legacy_vox_color)
+			features["vox_body_color"] = legacy_vox_color
+	if(features["vox_body_model"] == "Paradise" && !had_saved_vox_limb_color && features["vox_body_color"] != VOX_BODY_COLOR_DEFAULT) // Bluemoon ADD: Старые персонажи красились целиком, поэтому конечности получают тот же цвет.
+		features["vox_limb_color"] = features["vox_body_color"]
 	if(!real_name)
 		real_name = random_unique_name(gender)
 	custom_species = reject_bad_name(custom_species, TRUE)
@@ -2354,6 +2445,13 @@ GLOBAL_VAR(player_save_migration_timer)
 		phobia_type = SStraumas.sanitize_phobia_type(phobia_type)
 	left_eye_color = sanitize_hexcolor(left_eye_color, 6, FALSE)
 	right_eye_color = sanitize_hexcolor(right_eye_color, 6, FALSE)
+	blink_enabled = sanitize_integer(blink_enabled, FALSE, TRUE, TRUE)
+	blink_style = sanitize_inlist(blink_style, GLOB.blink_styles, BLINK_STYLE_NORMAL)
+	blink_speed = sanitize_integer(blink_speed, BLINK_SPEED_MIN, BLINK_SPEED_MAX, BLINK_SPEED_NORMAL)
+	if(length(eyelid_color))
+		eyelid_color = sanitize_hexcolor(eyelid_color, 6, FALSE)
+	else
+		eyelid_color = ""
 
 	var/static/allow_custom_skintones
 	if(isnull(allow_custom_skintones))
@@ -2373,7 +2471,10 @@ GLOBAL_VAR(player_save_migration_timer)
 	uplink_spawn_loc = sanitize_inlist(uplink_spawn_loc, GLOB.uplink_spawn_loc_list, initial(uplink_spawn_loc))
 	features["mcolor"] = sanitize_hexcolor(features["mcolor"], 6, FALSE)
 	features["tail_lizard"] = sanitize_inlist(features["tail_lizard"], GLOB.tails_list_lizard)
-	features["mam_tail"] = sanitize_inlist(features["mam_tail"], GLOB.mam_tails_list, "None")
+	var/loaded_mam_tail = features["mam_tail"] // Bluemoon ADD: Удалённые запечённые варианты Primalis переходят на перекрашиваемый хвост.
+	features["mam_tail"] = sanitize_inlist(loaded_mam_tail, GLOB.mam_tails_list, "None")
+	if(istype(pref_species, /datum/species/mammal/vox) && !istype(GLOB.mam_tails_list[features["mam_tail"]], /datum/sprite_accessory/tails/mam_tails/vox))
+		features["mam_tail"] = resolve_vox_tail_style(loaded_mam_tail)
 	features["snout"] = sanitize_inlist(features["snout"], GLOB.snouts_list)
 	features["horns"] = sanitize_inlist(features["horns"], GLOB.horns_list)
 	features["ears"] = sanitize_inlist(features["ears"], GLOB.ears_list)
@@ -2540,6 +2641,21 @@ GLOBAL_VAR(player_save_migration_timer)
 					if(PLAYER_SAVE_VALUE(S, document, "feature_[tertiary_string]"))
 						READ_PLAYER_SAVE(S, document, "feature_[tertiary_string]", features[tertiary_string])
 
+	// Bluemoon ADD: старые хвосты вокса следовали цвету чешуи или продвинутой раскраске; сохраняем окрас после выделения отдельного цвета хвоста.
+	if(istype(pref_species, /datum/species/mammal/vox) && !had_saved_vox_tail_color)
+		var/legacy_tail_color
+		if(features["color_scheme"] == ADVANCED_CHARACTER_COLORING)
+			var/advanced_tail = features["tail_primary"]
+			if(istext(advanced_tail) && advanced_tail != "FFFFFF" && advanced_tail != "F8F8F8")
+				legacy_tail_color = sanitize_vox_tail_color(advanced_tail)
+		if(!legacy_tail_color)
+			var/legacy_body_color = get_vox_body_color(features)
+			if(legacy_body_color != VOX_BODY_COLOR_DEFAULT)
+				legacy_tail_color = legacy_body_color
+		if(legacy_tail_color)
+			features["vox_tail_color"] = legacy_tail_color
+		features -= "tail_primary"
+
 	persistent_scars = sanitize_integer(persistent_scars)
 	scars_list["1"] = sanitize_text(scars_list["1"])
 	scars_list["2"] = sanitize_text(scars_list["2"])
@@ -2607,6 +2723,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	vore_flags = sanitize_integer(vore_flags, 0, MAX_VORE_FLAG, 0)
 	vore_taste = copytext(vore_taste, 1, MAX_TASTE_LEN)
 	vore_smell = copytext(vore_smell, 1, MAX_TASTE_LEN)
+	eating_privacy_global = eating_privacy_global ? TRUE : FALSE
 	belly_prefs = SANITIZE_LIST(belly_prefs)
 
 	//SPLURT EDIT BEGIN - gregnancy
@@ -2853,6 +2970,10 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "body_is_always_random", be_random_body)
 	WRITE_PLAYER_SAVE(S, document, "gender", gender)
 	WRITE_PLAYER_SAVE(S, document, "body_model", features["body_model"])
+	WRITE_PLAYER_SAVE(S, document, "feature_vox_torso", features["vox_body_model"]) // Bluemoon ADD
+	WRITE_PLAYER_SAVE(S, document, "feature_vox_body_color", features["vox_body_color"]) // Bluemoon ADD
+	WRITE_PLAYER_SAVE(S, document, "feature_vox_limb_color", features["vox_limb_color"]) // Bluemoon ADD
+	WRITE_PLAYER_SAVE(S, document, "feature_vox_tail_color", features["vox_tail_color"]) // Bluemoon ADD
 	WRITE_PLAYER_SAVE(S, document, "body_size", features["body_size"])
 	WRITE_PLAYER_SAVE(S, document, "character_height", features["character_height"])
 	WRITE_PLAYER_SAVE(S, document, "normalized_size", features["normalized_size"])
@@ -2868,8 +2989,13 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "onelife_death_type", onelife_death_type) // BLUEMOON ADD
 	WRITE_PLAYER_SAVE(S, document, "distant_start_enabled", distant_start_enabled)
 	WRITE_PLAYER_SAVE(S, document, "feature_hardsuit_with_tail", features["hardsuit_with_tail"])
+	WRITE_PLAYER_SAVE(S, document, "rig_hardlight_layers", rig_hardlight_layers)
 	WRITE_PLAYER_SAVE(S, document, "left_eye_color", left_eye_color)
 	WRITE_PLAYER_SAVE(S, document, "right_eye_color", right_eye_color)
+	WRITE_PLAYER_SAVE(S, document, "blink_enabled", blink_enabled)
+	WRITE_PLAYER_SAVE(S, document, "blink_style", blink_style)
+	WRITE_PLAYER_SAVE(S, document, "blink_speed", blink_speed)
+	WRITE_PLAYER_SAVE(S, document, "eyelid_color", eyelid_color)
 	WRITE_PLAYER_SAVE(S, document, "use_custom_skin_tone", use_custom_skin_tone)
 	WRITE_PLAYER_SAVE(S, document, "pda_ringtone", pda_ringtone)
 	WRITE_PLAYER_SAVE(S, document, "pda_theme", pda_theme)
@@ -3088,10 +3214,11 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "language"			, language)
 	//
 
-	WRITE_PLAYER_SAVE(S, document, "vore_flags"			, vore_flags)
-	WRITE_PLAYER_SAVE(S, document, "vore_taste"			, vore_taste)
-	WRITE_PLAYER_SAVE(S, document, "vore_smell"			, vore_smell)
-	WRITE_PLAYER_SAVE(S, document, "belly_prefs", belly_prefs)
+	WRITE_PLAYER_SAVE(S, document, "vore_flags"				, vore_flags)
+	WRITE_PLAYER_SAVE(S, document, "vore_taste"				, vore_taste)
+	WRITE_PLAYER_SAVE(S, document, "vore_smell"				, vore_smell)
+	WRITE_PLAYER_SAVE(S, document, "belly_prefs"			, belly_prefs)
+	WRITE_PLAYER_SAVE(S, document, "eating_privacy_global"	, eating_privacy_global)
 
 	WRITE_PLAYER_SAVE(S, document, "persistent_scars"			, persistent_scars)
 	WRITE_PLAYER_SAVE(S, document, "scars1"						, scars_list["1"])

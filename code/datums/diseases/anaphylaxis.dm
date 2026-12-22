@@ -3,7 +3,7 @@
 	name = "Anaphylaxis"
 	desc = "Пациент переживает угрожающую жизни аллергическую реакцию и умрёт, если не лечить."
 	max_stages = 3
-	cure_text = "Эпинефрин"
+	cure_text = "Epinephrine"
 	cures = list(/datum/reagent/medicine/epinephrine)
 	cure_chance = 20
 	agent = "Аллергия"
@@ -15,17 +15,19 @@
 	visibility_flags = HIDDEN_PANDEMIC
 	bypasses_immunity = TRUE
 	stage_prob = 5
+	var/temperature_drop_per_stage = 10
 
 /datum/disease/anaphylaxis/stage_act()
-	. = ..()
-	if(!.)
+	..()
+	if(QDELETED(src) || carrier || QDELETED(affected_mob))
 		return
 
 	if(HAS_TRAIT(affected_mob, TRAIT_TOXINLOVER))
 		cure()
 		return
 
-	affected_mob.adjust_bodytemperature(-10 * stage, BODYTEMP_COLD_DAMAGE_LIMIT - 70)
+	if(temperature_drop_per_stage)
+		affected_mob.adjust_bodytemperature(-temperature_drop_per_stage * stage, BODYTEMP_COLD_DAMAGE_LIMIT - 70)
 
 	switch(stage)
 		if(1)

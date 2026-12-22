@@ -31,6 +31,7 @@
 	server_ref = WEAKREF(server)
 	self_ref = WEAKREF(src)
 	server.avatar_connection_refs.Add(self_ref)
+	linked_damage_multiplier = get_linked_damage_multiplier(server.generated_domain)
 
 	var/mob/living/carbon/human/human_avatar
 	if(copy_body && ishuman(avatar) && ishuman(old_body))
@@ -46,7 +47,9 @@
 		if(bodycam?.bodycam)
 			bodycam.bodycam.c_tag = "Avatar [human_avatar.real_name]"
 
+	ADD_TRAIT(old_body, TRAIT_MIND_TEMPORARILY_GONE, REF(src))
 	avatar.PossessByPlayer(old_body.key)
+	GLOB.ssd_mob_list -= old_body
 	if(!QDELETED(human_avatar))
 		// Ограничения на раскраску учитывают игрока, который управляет аватаром.
 		if(appearance_paint_banned(resolve_mob_ban_ckey(human_avatar)))
@@ -55,7 +58,6 @@
 		human_avatar.update_hair()
 	start_virtual_ambience(avatar)
 	ADD_TRAIT(avatar, TRAIT_NO_MINDSWAP, REF(src))
-	ADD_TRAIT(old_body, TRAIT_MIND_TEMPORARILY_GONE, REF(src))
 
 #ifndef UNIT_TESTS
 	RegisterSignal(avatar.mind, COMSIG_MIND_TRANSFER, PROC_REF(on_mind_transfer))
@@ -83,9 +85,9 @@
 	avatar.set_blindness(1)
 
 /datum/component/avatar_connection/Destroy(force)
-	var/datum/mind/old_mind = old_mind_ref?.resolve()
-	if(!QDELETED(old_mind))
-		UnregisterSignal(old_mind, COMSIG_MIND_TRANSFER)
+	var/mob/living/avatar = parent
+	if(isliving(avatar) && !QDELETED(avatar.mind))
+		UnregisterSignal(avatar.mind, COMSIG_MIND_TRANSFER)
 
 	var/obj/machinery/quantum_server/server = server_ref?.resolve()
 	if(!QDELETED(server) && self_ref)
@@ -199,6 +201,8 @@
 	var/obj/machinery/netpod/hosting_netpod = netpod_ref?.resolve()
 	if(isnull(hosting_netpod) && istype(source, /obj/machinery/netpod))
 		hosting_netpod = source
+	if(!QDELETED(hosting_netpod))
+		hosting_netpod.avatar_ref = null
 
 	hosting_netpod?.disconnect_occupant(cause_damage)
 
@@ -252,7 +256,12 @@
 	if(damage > 30 && prob(30))
 		INVOKE_ASYNC(old_body, TYPE_PROC_REF(/mob/living, emote), "scream")
 
-	INVOKE_ASYNC(src, PROC_REF(apply_linked_damage), old_body, damage, damage_type, def_zone, blocked)
+	var/zone = def_zone
+	if(isbodypart(def_zone))
+		var/obj/item/bodypart/avatar_bodypart = def_zone
+		zone = avatar_bodypart.body_zone
+
+	INVOKE_ASYNC(src, PROC_REF(apply_linked_damage), old_body, damage, damage_type, zone, blocked)
 
 	nohit = FALSE
 
@@ -271,7 +280,7 @@
 	if(disconnecting || QDELETED(src) || QDELETED(parent))
 		return
 
-	if(QDELETED(new_body) || !isliving(new_body) || locate(/obj/shapeshift_holder) in new_body)
+	if(QDELETED(new_body) || !isliving(new_body))
 		return
 	if(QDELETED(previous_body) || !isliving(previous_body))
 		return
@@ -336,6 +345,20 @@
 	SIGNAL_HANDLER
 
 	full_avatar_disconnect(cause_damage = TRUE, source = source)
+
+/datum/component/avatar_connection/proc/get_linked_damage_multiplier(datum/lazy_template/virtual_domain/domain)
+	if(isnull(domain))
+		return 0.5
+	if(domain.cost >= BITRUNNER_COST_EXTREME)
+		return 1.1
+	switch(domain.difficulty)
+		if(BITRUNNER_DIFFICULTY_NONE, BITRUNNER_DIFFICULTY_LOW)
+			return 0.5
+		if(BITRUNNER_DIFFICULTY_MEDIUM)
+			return 0.8
+		if(BITRUNNER_DIFFICULTY_HIGH)
+			return 1
+	return 1.1
 
 /datum/component/avatar_connection/proc/domain_has_no_linked_damage()
 	var/obj/machinery/quantum_server/server = server_ref?.resolve()
@@ -421,6 +444,7 @@
 		old_mind.set_current(old_body)
 		ghost.forceMove(get_turf(old_body))
 
+	GLOB.ssd_mob_list -= old_body
 	REMOVE_TRAIT(old_body, TRAIT_MIND_TEMPORARILY_GONE, REF(src))
 
 // Копит очки и открывает крэйт при достижении порога.
@@ -626,11 +650,14 @@
 
 	previous_factions = player.get_faction()
 	player.add_faction(npc_factions)
+	ADD_TRAIT(player, TRAIT_NPC_FRIENDLY, REF(src))
 
 /datum/component/npc_friendly/Destroy(force)
 	var/mob/living/player = parent
-	if(!QDELETED(player) && !isnull(previous_factions))
-		player.set_faction(previous_factions)
+	if(!QDELETED(player))
+		REMOVE_TRAIT(player, TRAIT_NPC_FRIENDLY, REF(src))
+		if(!isnull(previous_factions))
+			player.set_faction(previous_factions)
 	return ..()
 
 /datum/component/heretic_sacrifice

@@ -240,7 +240,7 @@
 /proc/fix_noid_research_servers()
 	var/list/no_id_servers = list()
 	var/list/server_ids = list()
-	for(var/obj/machinery/rnd/server/S in GLOB.machines)
+	for(var/obj/machinery/rnd/server/S as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/rnd/server))
 		switch(S.server_id)
 			if(-1)
 				continue
@@ -301,7 +301,7 @@
 	var/index = 0
 
 	// Считаем работающие серверы по сетям и доход по тем же правилам, что SSresearch.fire().
-	for(var/obj/machinery/rnd/server/server in GLOB.machines)
+	for(var/obj/machinery/rnd/server/server as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/rnd/server))
 		if(QDELETED(server) || !server.working || !server.stored_research)
 			continue
 		var/datum/techweb/web = server.stored_research
@@ -318,7 +318,7 @@
 		for(var/datum/techweb/web as anything in working_servers_by_network)
 			income_by_network[web] = SSresearch.single_server_income[TECHWEB_POINT_TYPE_GENERIC] || 0
 
-	for(var/obj/machinery/rnd/server/server in GLOB.machines)
+	for(var/obj/machinery/rnd/server/server as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/rnd/server))
 		if(QDELETED(server))
 			continue
 		index++

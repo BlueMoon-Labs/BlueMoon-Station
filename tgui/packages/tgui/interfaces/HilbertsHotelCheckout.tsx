@@ -16,11 +16,12 @@ import { Window } from '../layouts';
 type RoomsData = {
   current_room: number;
   selected_template: string;
-  user_donator_tier: number;
+  user_donator_tier: string; // "NONE" | "T1" | "T2" | "T3"
   user_ckey: string;
   active_rooms: any[];
   conservated_rooms: any[];
   hotel_map_list: any[];
+  nv_block: boolean;
 };
 
 /*
@@ -170,6 +171,17 @@ const OpenRooms = ({ data, act, selected_template }) => { // WIP content
   );
 };
 */
+
+const CATEGORIES = [
+  { icon: 'shuffle', label: 'Misc' },
+  { icon: 'building', label: 'Apartment' },
+  { icon: 'umbrella-beach', label: 'Beach' },
+  { icon: 'satellite', label: 'Station' },
+  { icon: 'snowflake', label: 'Winter' },
+  { icon: 'heart', label: 'Special' },
+  { icon: 'gem', label: 'Donator' },
+];
+
 const RoomCheckIn = ({
   data,
   act,
@@ -179,58 +191,50 @@ const RoomCheckIn = ({
 }) => {
   const { current_room = 1, selected_template = 'Standard' } = data;
   return (
-    <Section title="Room Check-In">
+    <Section
+      title="Room Check-In"
+      buttons={
+        <Button
+          icon={data.nv_block ? 'moon' : 'sun'}
+          color={data.nv_block ? 'red' : 'green'}
+          tooltip={
+            data.nv_block
+              ? 'Ночное зрение принудительно отключено в комнатах'
+              : 'Ночное зрение работает в обычном режиме'
+          }
+          content={data.nv_block ? 'Ночное зрение: ВЫКЛ' : 'Ночное зрение: ВКЛ'}
+          onClick={() => act('toggle_night_vision')}
+        />
+      }
+    >
       <Stack>
         <Stack.Item grow>
-          <Tabs>
-            <Tabs.Tab
-              key={0}
-              selected={selectedTab === 0}
-              onClick={() => setSelectedTab(0)}
-              style={{ cursor: 'pointer' }}
-            >
-              <Icon name="shuffle" /> Misc
-            </Tabs.Tab>
-            <Tabs.Tab
-              key={1}
-              selected={selectedTab === 1}
-              onClick={() => setSelectedTab(1)}
-              style={{ cursor: 'pointer' }}
-            >
-              <Icon name="building" /> Apartment
-            </Tabs.Tab>
-            <Tabs.Tab
-              key={2}
-              selected={selectedTab === 2}
-              onClick={() => setSelectedTab(2)}
-              style={{ cursor: 'pointer' }}
-            >
-              <Icon name="umbrella-beach" /> Beach
-            </Tabs.Tab>
-            <Tabs.Tab
-              key={3}
-              selected={selectedTab === 3}
-              onClick={() => setSelectedTab(3)}
-              style={{ cursor: 'pointer' }}
-            >
-              <Icon name="satellite" /> Station
-            </Tabs.Tab>
-            <Tabs.Tab
-              key={4}
-              selected={selectedTab === 4}
-              onClick={() => setSelectedTab(4)}
-              style={{ cursor: 'pointer' }}
-            >
-              <Icon name="snowflake" /> Winter
-            </Tabs.Tab>
-            <Tabs.Tab
-              key={5}
-              selected={selectedTab === 5}
-              onClick={() => setSelectedTab(5)}
-              style={{ cursor: 'pointer' }}
-            >
-              <Icon name="heart" /> Special
-            </Tabs.Tab>
+          <Tabs style={{ display: 'flex' }}>
+            {CATEGORIES.map((cat, index) => (
+              <Tabs.Tab
+                key={index}
+                selected={selectedTab === index}
+                onClick={() => setSelectedTab(index)}
+                style={{
+                  cursor: 'pointer',
+                  flex: 1,
+                  textAlign: 'center',
+                  padding: '5px 2px',
+                  lineHeight: '1.2',
+                }}
+              >
+                <Box
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                  }}
+                >
+                  <Icon name={cat.icon} mb={1} />
+                  <Box fontSize="11px">{cat.label}</Box>
+                </Box>
+              </Tabs.Tab>
+            ))}
           </Tabs>
           <Box mt={1}>{tabContent[selectedTab]}</Box>
         </Stack.Item>
@@ -330,6 +334,11 @@ export const CheckoutMenu = (props) => {
       category="Special"
       selected_template={data?.selected_template}
     />,
+    <RoomsTab
+      key="donator"
+      category="Donator"
+      selected_template={data?.selected_template}
+    />,
   ];
 
   return (
@@ -381,6 +390,7 @@ const RoomsTab = (props) => {
     winter: 'snowflake',
     special: 'heart',
     misc: 'shuffle',
+    donator: 'gem',
   };
 
   return (
@@ -456,7 +466,7 @@ export const HilbertsHotelCheckout = (props) => {
   const { act, data } = useBackend();
 
   return (
-    <Window width={565} height={330} title="Dr. Hilbert's Hotel Room Reception">
+    <Window width={650} height={330} title="Dr. Hilbert's Hotel Room Reception">
       <Window.Content>
         <CheckoutMenu />
       </Window.Content>

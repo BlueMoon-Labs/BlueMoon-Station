@@ -15,14 +15,22 @@
 	ignore_clothes = TRUE
 
 /datum/surgery/debride/can_start(mob/living/user, mob/living/carbon/target)
-	if(..())
-		var/obj/item/bodypart/targeted_bodypart = target.get_bodypart(user.zone_selected)
-		var/datum/wound/burn/burn_wound = targeted_bodypart.get_wound_type(targetable_wound)
-		return(burn_wound && burn_wound.infestation > 0)
+	if(!..())
+		return FALSE
+	var/obj/item/bodypart/targeted_bodypart = get_target_bodypart(target, user.zone_selected)
+	var/datum/wound/burn/burn_wound = targeted_bodypart?.get_wound_type(targetable_wound)
+	if(QDELETED(burn_wound))
+		return FALSE
+	if(requires_bodypart_type == BODYPART_HYBRID)
+		return burn_wound.synthetic_mode && !burn_wound.nanogel_active
+	return !burn_wound.synthetic_mode && burn_wound.infestation > 0
 
 /datum/surgery/debride/biomech
-	name = "Debride infected synthetic flesh"
+	name = "Замена проводки"
+	desc = "Восстановление внешней проводки и внутренних цепей без наногеля. Потребуется 5 единиц кабеля."
+	steps = list(/datum/surgery_step/mechanic_open, /datum/surgery_step/cut_wires, /datum/surgery_step/replace_wires, /datum/surgery_step/mechanic_close)
 	requires_bodypart_type = BODYPART_HYBRID
+	icon_state = "robot_healing"
 
 //SURGERY STEPS
 

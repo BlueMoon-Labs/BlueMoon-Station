@@ -24,7 +24,7 @@
 	var/obj/effect/anomaly/anomaly_path = /obj/effect/anomaly/flux
 	///The admin-chosen spawn location.
 	var/turf/spawn_location
-	/// Подтипы с ANOMALY_ANNOUNCE_DANGEROUS_TEXT поднимают зелёный код при появлении.
+	// Повышать зелёный код до оранжевого при появлении аномалии.
 	var/raise_orange_alert = FALSE
 
 /datum/round_event/anomaly/announce(fake)
@@ -52,8 +52,7 @@
 
 	. = new anomaly_path(anomaly_turf)
 	if(.)
-		// Базовый флюкс тоже использует опасный анонс; прочие подтипы включают флаг явно.
-		if((type == /datum/round_event/anomaly || raise_orange_alert) && GLOB.security_level == SEC_LEVEL_GREEN)
+		if(raise_orange_alert && GLOB.security_level == SEC_LEVEL_GREEN)
 			SSsecurity_level.set_level(SEC_LEVEL_ORANGE)
 		apply_anomaly_properties(.)
 		announce_to_ghosts(.)

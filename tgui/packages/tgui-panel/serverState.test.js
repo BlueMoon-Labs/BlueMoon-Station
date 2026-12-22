@@ -14,7 +14,7 @@ import {
   utf8Length,
 } from './serverState';
 import { CHANNEL_TYPES, GAME_EFFECTS, MESSAGE_STYLE_ANIMATIONS, MESSAGE_STYLE_FONTS, MESSAGE_STYLES, TYPE_ANIM_KEYFRAMES } from './settings/constants';
-import { createHighlightSet, FILTER_TEXT_MAX, HIGHLIGHT_SET_LIMIT, HIGHLIGHT_TEXT_MAX } from './settings/highlightSets';
+import { createHighlightSet, FILTER_TEXT_MAX, HIGHLIGHT_SET_LIMIT, HIGHLIGHT_TEXT_MAX, sanitizeHighlightSets } from './settings/highlightSets';
 import { RADIO_JOB_IDS } from './settings/radioJobs';
 import { settingsReducer } from './settings/reducer';
 import { PRESETS_MAX_BYTES } from './settings/userPresets';
@@ -416,7 +416,11 @@ describe('tgui panel serverState', () => {
       radioJobColors: Object.fromEntries(RADIO_JOB_IDS.map(id => [id, '#123456'])),
       appearancePresets: presets,
       highlightSets: Array.from({ length: HIGHLIGHT_SET_LIMIT }, (_, i) => (
-        createHighlightSet(i + 1, { text: 'ж'.repeat(HIGHLIGHT_TEXT_MAX) }))),
+        createHighlightSet(i + 1, {
+          text: 'ж'.repeat(HIGHLIGHT_TEXT_MAX), enabled: false,
+          sound: true, speechOnly: true, matchWord: true,
+          matchStart: true, matchEnd: true, matchCase: true,
+        }))),
       filterWords: 'ж'.repeat(FILTER_TEXT_MAX),
       filterNames: 'ж'.repeat(FILTER_TEXT_MAX),
     };
@@ -439,5 +443,7 @@ describe('tgui panel serverState', () => {
     const chunks = backendCreatePayloadQueue.mock.calls[0][0].chunks;
     expect(utf8Length(chunks.join('')))
       .toBeLessThanOrEqual(PANEL_STATE_MAX_BYTES - 1024);
+    expect(sanitizeHighlightSets(JSON.parse(chunks.join('')).settings.highlightSets))
+      .toEqual(settings.highlightSets);
   });
 });

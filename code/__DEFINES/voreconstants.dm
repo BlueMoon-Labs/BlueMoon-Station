@@ -21,9 +21,113 @@
 #define ABSORBABLE		(1<<9)
 /// Can get simplemob vored?
 #define MOBVORE			(1<<10)
+/// не хочет получать хил от нутра
+#define NO_HEALBELLY	(1<<11)
+/// не хочет получать урон от температуры нутра
+#define NO_TEMPERATURE	(1<<12)
+/// не хочет, чтобы его автоматически перемещали между нутрами
+#define NO_AUTOTRANSFER	(1<<13)
+
+/// не оставлять останки после переваривания
+#define NO_REMAINS		(1<<14)
+/// не позволять есть себя, пока игрок ссд
+#define NO_AFK_PREY		(1<<15)
+/// не позволять кормить себя, пока игрок ссд
+#define NO_AFK_PRED		(1<<16)
 
 /// Change this whenever you add a vore flag, must be largest vore flag*2-1
-#define MAX_VORE_FLAG	(1<<11)-1
+#define MAX_VORE_FLAG	(1<<17)-1
+
+/// Типы нутра
+GLOBAL_LIST_INIT(vore_type_options, list(
+	"Oral Vore",
+	"Anal Vore",
+	"Cock Vore",
+	"Sheath Vore",
+	"Unbirth",
+	"Breast Vore",
+	"Tail Vore",
+	"Absorption",
+	"Soul Vore",
+	"Hard Vore",
+	"Other",
+))
+
+/// Дополнения режима нутра с реальными эффектами
+GLOBAL_LIST_INIT(vore_addon_options, list(
+	"TURBO MODE",
+	"Leave Remains",
+	"Absorbed Prey Can Devour",
+))
+
+/// Доступные жидкости для нутра
+GLOBAL_LIST_INIT(vore_liquid_reagents, list(
+	"Вода" = /datum/reagent/water,
+	"Молоко" = /datum/reagent/consumable/milk,
+	"Сливки" = /datum/reagent/consumable/cream,
+	"Мёд" = /datum/reagent/consumable/honey,
+))
+
+GLOBAL_LIST_INIT(belly_vfx, list(
+	"VBO_belly8",
+	"VBO_belly9",
+	"VBO_belly9_fluidless",
+	"VBO_breast",
+	"VBO_breast1",
+	"VBO_coils",
+	"VBO_coils1",
+	"VBO_darkslit",
+	"VBO_fleshs",
+	"VBO_fleshs1",
+	"VBO_foot",
+	"VBO_gematically_angular",
+	"VBO_intestines9",
+	"VBO_intestines9_fluidless",
+	"VBO_maw13",
+	"VBO_maw14",
+	"VBO_maw15",
+	"VBO_maw16",
+	"VBO_maw17",
+	"VBO_maw18",
+	"VBO_maw19",
+	"VBO_maw20",
+	"VBO_maw21",
+	"VBO_maw22",
+	"VBO_maw23",
+	"VBO_maw24",
+	"VBO_maw25",
+	"VBO_maw26",
+	"VBO_maw27",
+	"VBO_notbelly",
+	"VBO_paw",
+	"VBO_synth1",
+	"VBO_vines",
+	"VBO_wriggly",
+	"VBOanim_belly1",
+	"VBOanim_belly2",
+	"VBOanim_belly3",
+	"VBOanim_belly4",
+	"VBOanim_belly5",
+	"VBOanim_belly6",
+	"VBOanim_belly7",
+	"VBOanim_belly8",
+	"VBOanim_belly9",
+	"VBOanim_belly10",
+	"VBOanim_gullet1",
+	"VBOanim_intestine1",
+	"VBOanim_intestine2",
+	"VBOanim_snakebelly1",
+	"VBOanim_synthbelly1",
+	"VBOanim_taurbelly1",
+	"a_tumby",
+	"another_tumby",
+	"brown_internals",
+	"brown_internals_hole",
+	"da_tumby",
+	"dark",
+	"synth_flesh_mono",
+	"synth_flesh_mono_hole",
+))
 
 #define isbelly(A) istype(A, /obj/belly)
 

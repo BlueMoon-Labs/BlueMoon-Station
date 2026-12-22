@@ -22,6 +22,7 @@
 			charge_counter = charge_max
 			return
 		log_directed_talk(user, M, msg, LOG_SAY, "[name]")
+		msg = span_speech(msg)
 		to_chat(user, "<span class='[boldnotice]'>You transmit to [M]:</span> <span class='[notice]'>[msg]</span>")
 		if(!M.anti_magic_check(magic_check, holy_check, tinfoil_check, 0)) //hear no evil
 			M.balloon_alert(M, "Голос в голове")
@@ -33,4 +34,4 @@
 			if(get_dist(observer, user) > 7 || observer.z != user.z)
 				if(!(observer.client.prefs.chat_toggles & CHAT_GHOSTEARS)) //they're talking normally and we have hearing at any range off
 					continue
-			to_chat(observer, "[FOLLOW_LINK(observer, user)] <span class='[boldnotice]'>[user] [name]:</span> <span class='[notice]'>\"[msg]\" to</span> [FOLLOW_LINK(observer, M)] <span class='name'>[M]</span>")
+			to_chat(observer, "[FOLLOW_LINK(observer, user)] <span class='[boldnotice]'>[span_speech_name("[user]")] [name]:</span> <span class='[notice]'>\"[msg]\" для</span> [FOLLOW_LINK(observer, M)] <span class='name'>[M]</span>")

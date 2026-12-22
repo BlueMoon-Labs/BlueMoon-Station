@@ -19,6 +19,7 @@ type SoundsData = {
   sound_fax: boolean;
   sound_reverb: boolean;
   sound_bark: boolean;
+  sound_tts: boolean;
   sound_emote: boolean;
   sound_volume_master: number;
   sound_volume_buttons: number;
@@ -128,6 +129,11 @@ const GROUPS: SoundGroup[] = [
         volKey: 'sound_volume_fax',
       },
       { key: 'sound_bark', label: 'Голосовые барки', volKey: 'sound_volume_bark' },
+      {
+        key: 'sound_tts',
+        label: 'Синтез речи (TTS)',
+        hint: 'Озвучка текста в голос, например Поли. Громкость — ползунок барков',
+      },
       { key: 'sound_emote', label: 'Эмоуты', volKey: 'sound_volume_emote' },
     ],
   },

@@ -35,7 +35,7 @@
 	relevant_layers = list(BODY_BEHIND_LAYER, BODY_FRONT_LAYER)
 
 /datum/sprite_accessory/xeno_tail/is_not_visible(var/mob/living/carbon/human/H, var/tauric)
-	return (!H.dna.features["xenotail"] || H.dna.features["xenotail"] == "None" || H.wear_suit && (H.wear_suit.flags_inv & HIDEJUMPSUIT))
+	return (!H.dna.features["xenotail"] || H.dna.features["xenotail"] == "None" || H.worn_suit_hides_tail(HIDEJUMPSUIT))
 
 /datum/sprite_accessory/xeno_tail/none
 	name = "None"

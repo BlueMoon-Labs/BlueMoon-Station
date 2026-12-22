@@ -2396,16 +2396,50 @@
 	possible_disguises = null
 	return ..()
 
+/obj/item/mod/module/chameleon/proc/get_effective_user()
+	// Оператор костюма: носитель, а для Protean внутри собственного костюма — сам Protean.
+	var/obj/item/mod/control/pre_equipped/protean/protean_suit = astype(mod, /obj/item/mod/control/pre_equipped/protean)
+	if(protean_suit)
+		var/mob/living/carbon/human/protean = protean_suit.get_protean()
+		if(protean && protean.loc == protean_suit)
+			return protean
+	return mod?.wearer
+
+/obj/item/mod/module/chameleon/on_select()
+	if(mod?.wearer)
+		return ..()
+	var/mob/living/user = get_effective_user()
+	if(!user)
+		return
+	var/activated = on_use()
+	if(activated)
+		to_chat(user, span_notice("Модуль \"[name]\" активирован"))
+	SEND_SIGNAL(mod, COMSIG_MOD_MODULE_SELECTED, src)
+	return activated
+
 /obj/item/mod/module/chameleon/on_use()
-	if(!..())
+	var/mob/living/user = get_effective_user()
+	if(!user)
 		return FALSE
+	if(mod?.wearer)
+		if(!..())
+			return FALSE
+	else
+		// Без носителя базовый on_use() недоступен: повторяем его проверки для оператора внутри костюма.
+		if(SEND_SIGNAL(src, COMSIG_MODULE_TRIGGERED, user) & MOD_ABORT_USE)
+			return FALSE
+		if(!COOLDOWN_FINISHED(src, cooldown_current_timer))
+			return FALSE
+		if(!check_power(use_power_cost))
+			return FALSE
+		COOLDOWN_START(src, cooldown_current_timer, cooldown_time)
 	if(mod.is_active() || mod.is_activating())
-		balloon_alert(mod.wearer, "сначала выключите MOD")
+		balloon_alert(user, "сначала выключите MOD")
 		return FALSE
 	if(current_disguise)
 		return return_look()
 	var/obj/item/mod/control/suit = mod
-	var/picked = tgui_input_list(mod.wearer, "Выберите внешний вид MOD", "Маскировка", possible_disguises)
+	var/picked = tgui_input_list(user, "Выберите внешний вид MOD", "Маскировка", possible_disguises)
 	if(QDELETED(src) || mod != suit || !picked)
 		return FALSE
 	return set_disguise(possible_disguises[picked])

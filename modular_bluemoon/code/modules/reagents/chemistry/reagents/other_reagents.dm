@@ -20,7 +20,7 @@
 /datum/reagent/samosbor
 	parent_type = /datum/reagent/consumable/condensedcapsaicin
 	name = "Samosbor Mist"
-	description = "Аномальный фиолетовый туман с запахом сырого мяса. Раздражает лицо как перцовый баллончик; при вдыхании заражает тяжёлой случайной болезнью."
+	description = "Аномальный фиолетовый туман с запахом сырого мяса. Раздражает лицо как перцовый баллончик. При вдыхании может заразить вирусом Самосбора."
 	reagent_state = GAS
 	color = "#9933CC"
 	taste_description = "raw meat"
@@ -37,8 +37,13 @@
 	for(var/datum/disease/disease as anything in victim.diseases)
 		if(disease.strain_data["samosbor"])
 			return FALSE
-	var/datum/disease/advance/random/samosbor/disease = new(TRUE, rand(4, VIRUS_SYMPTOM_LIMIT))
-	return victim.ForceContractDisease(disease, make_copy = FALSE, del_on_fail = TRUE)
+	// У созданного вручную тумана нет события, поэтому закрепляем штамм за самим реагентом.
+	if(!LAZYACCESS(data, "samosbor_strain_id"))
+		LAZYSET(data, "samosbor_strain_id", create_samosbor_strain_id())
+	var/datum/disease/advance/strain = SSdisease.archive_diseases[data["samosbor_strain_id"]]
+	if(QDELETED(strain) || !strain.strain_data["samosbor"])
+		return FALSE
+	return victim.ForceContractDisease(strain, make_copy = TRUE)
 
 /datum/reagent/consumable/organicprecursor
 	name = "Organic Precursor"

@@ -223,7 +223,7 @@
 	human.invalidate_naga_hud()
 	return TRUE
 
-/obj/item/bodypart/l_leg/naga_tail/drop_limb(special, dismembered)
+/obj/item/bodypart/l_leg/naga_tail/drop_limb(special, dismembered, voluntary)
 	var/mob/living/carbon/human/human = owner
 	if(human?.legcuffed)
 		human.dropItemToGround(human.legcuffed, TRUE)

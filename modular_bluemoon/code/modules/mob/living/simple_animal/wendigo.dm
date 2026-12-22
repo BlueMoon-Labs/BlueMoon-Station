@@ -20,6 +20,7 @@
 	obj_damage = 20
 	pixel_x = -16
 	loot = list(/obj/item/wendigo_blood)
+	vore_active = TRUE
 	blood_volume = BLOOD_VOLUME_NORMAL
 	deathmessage = "falls, shaking the ground around it"
 	deathsound = 'sound/effects/gravhit.ogg'

@@ -53,6 +53,7 @@
 	. = ..()
 	var/datum/component/storage/STR = GetComponent(/datum/component/storage)
 	STR.max_w_class = WEIGHT_CLASS_NORMAL
+	STR.allow_big_nesting = TRUE // Чтобы блюспейс-заменитель полов (хранилище того же размера, что и пояс) помещался в тулбелт.
 	var/static/list/can_hold = typecacheof(list(
 		/obj/item/crowbar,
 		/obj/item/screwdriver,
@@ -78,6 +79,7 @@
 		/obj/item/carpentry/glue,
 		/obj/item/inducer,
 		/obj/item/lightreplacer,
+		/obj/item/storage/floor_replacer,
 		/obj/item/healthanalyzer, /// Для робототехников
 		/obj/item/surgical_drapes, ///
         /obj/item/construction/rcd,
@@ -535,6 +537,7 @@
 	STR.max_items = 14
 	STR.max_combined_w_class = 32
 	STR.max_w_class = WEIGHT_CLASS_NORMAL
+	STR.allow_big_nesting = TRUE // Чтобы блюспейс-заменитель полов (хранилище того же размера, что и пояс) помещался в тулбелт.
 	STR.can_hold = typecacheof(list(
 		/obj/item/crowbar,
 		/obj/item/screwdriver,
@@ -554,6 +557,7 @@
 		/obj/item/forcefield_projector,
 		/obj/item/assembly/signaler,
 		/obj/item/lightreplacer,
+		/obj/item/storage/floor_replacer,
 		/obj/item/rcd_ammo,
 		/obj/item/construction,
 		/obj/item/pipe_dispenser,
@@ -635,7 +639,7 @@
 /obj/item/storage/belt/wands/full/PopulateContents()
 	new /obj/item/gun/magic/wand/death(src)
 	new /obj/item/gun/magic/wand/resurrection(src)
-	new /obj/item/gun/magic/wand/polymorph(src)
+	new /obj/item/gun/magic/wand/skeleton(src)
 	new /obj/item/gun/magic/wand/teleport(src)
 	new /obj/item/gun/magic/wand/door(src)
 	new /obj/item/gun/magic/wand/fireball(src)

@@ -383,12 +383,11 @@
 		//считать ли стекло и решётку укрытием (см. threat_model.dm). Пишем и для
 		//дружественного огня: знать тип снаряда полезно независимо от обиды.
 		ai_controller?.note_incoming_projectile(P.firer, P)
-		if(get_dist(src, P.firer) <= aggro_vision_range)
-			//A stray allied projectile must not turn an entire squad against itself.
-			//Direct melee attacks still use RetaliateAgainst() and preserve grudges.
-			var/friendly_fire = isliving(P.firer) && faction_check_mob(P.firer) && !attack_same && (!foes || !foes[P.firer])
-			if(!friendly_fire)
-				RetaliateAgainst(P.firer)
+		//A stray allied projectile must not turn an entire squad against itself.
+		//Direct melee attacks still use RetaliateAgainst() and preserve grudges.
+		var/friendly_fire = isliving(P.firer) && faction_check_mob(P.firer) && !attack_same && (!foes || !foes[P.firer])
+		if(!friendly_fire)
+			RetaliateAgainst(P.firer)
 	return ..()
 
 /// Focus aggro on whoever just hurt us, even if we already had another target.
@@ -472,6 +471,9 @@
 
 // Please do not add one-off mob AIs here, but override this function for your mob
 /mob/living/simple_animal/hostile/CanAttack(atom/the_target)//Can we actually attack a possible target?
+	// пацифицированная фауна не атакует никого и ни при каких условиях
+	if(HAS_TRAIT(src, TRAIT_PACIFISM))
+		return FALSE
 	if(isturf(the_target) || !the_target) // bail out on invalids
 		return FALSE
 	if(!src.loc || QDELETED(src)) // we're being destroyed or already removed from world
@@ -484,6 +486,8 @@
 	if(ismob(the_target)) //Target is in godmode, ignore it.
 		var/mob/M = the_target
 		if(M.status_flags & GODMODE)
+			return FALSE
+		if(HAS_TRAIT(M, TRAIT_NPC_FRIENDLY))
 			return FALSE
 
 	if(see_invisible < the_target.invisibility)//Target's invisible to us, forget it
@@ -880,6 +884,8 @@ GLOBAL_VAR_INIT(ai_move_delay_scale, 1)
 		return AI_FIRE_LANE_BLOCKED
 
 /mob/living/simple_animal/hostile/proc/OpenFire(atom/A)
+	if(HAS_TRAIT(src, TRAIT_PACIFISM))
+		return FALSE
 	return fire_ranged_projectiles(A)
 
 /mob/living/simple_animal/hostile/proc/fire_ranged_projectiles(atom/A, params)

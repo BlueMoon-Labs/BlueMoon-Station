@@ -4,7 +4,7 @@
 	name = "imp"
 	real_name = "imp"
 	unique_name = TRUE
-	desc = "A large, menacing creature covered in armored black scales."
+	desc = "Крупное угрожающее существо, покрытое бронированной чёрной чешуёй."
 	speak_emote = list("cackles")
 	emote_hear = list("cackles","screeches")
 	response_help_continuous = "thinks better of touching"

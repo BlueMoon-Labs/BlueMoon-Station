@@ -71,7 +71,7 @@
 
 /obj/item/pinpointer/nuke/syndicate // Syndicate pinpointers automatically point towards the infiltrator once the nuke is active.
 	name = "syndicate pinpointer"
-	desc = "A handheld tracking device that locks onto certain signals. It's configured to switch tracking modes once it detects the activation signal of a nuclear device."
+	desc = "Ручное устройство слежения, наводящееся на определённые сигналы. Переключается в режим поиска ядерного устройства, обнаружив его сигнал активации."
 	icon_state = "pinpointer_syndicate"
 	item_state = "pinpointer_black"
 
@@ -83,7 +83,7 @@
 
 /obj/item/pinpointer/spider_cyborg // Cyborg pinpointers just look for a random space ninja.
 	name = "cyborg spider clan pinpointer"
-	desc = "An integrated tracking device, jury-rigged to search for living Spider Clan members."
+	desc = "Встроенное устройство слежения, кустарно настроенное на поиск живых членов Клана Паука."
 	flags_1 = NONE
 
 /obj/item/pinpointer/syndicate_cyborg/Initialize(mapload)

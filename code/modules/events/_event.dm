@@ -218,8 +218,7 @@ Runs the event
 	/// When in the lifetime to call start().
 	/// This is in seconds - so 1 = ~2 seconds in.
 	var/start_when = 0
-	/// When in the lifetime to call announce(). If you don't want it to announce use announce_chance, below.
-	/// This is in seconds - so 1 = ~2 seconds in.
+	// Время объявления в тиках директора от начала события. Дробная часть задаёт задержку внутри тика.
 	var/announce_when = 0
 	/// Probability of announcing, used in prob(), 0 to 100, default 100. Called in process, and for a second time in the ion storm event.
 	var/announce_chance = 100
@@ -233,6 +232,7 @@ Runs the event
 	var/current_players = 0
 	/// Can be faked by fake news event.
 	var/fakeable = TRUE
+	var/announce_timer
 
 //Called first before processing.
 //Allows you to setup your event, such as randomly
@@ -261,11 +261,15 @@ Runs the event
 			notify_ghosts("[control.name] has an object of interest: [atom_of_interest]!", source=atom_of_interest, action=NOTIFY_ORBIT, header="Something's Interesting!")
 	return
 
-//Called when the tick is equal to the announce_when variable.
-//Allows you to announce before starting or vice versa.
-//Only called once.
+// Вызывается один раз в момент announce_when или напрямую для ложной тревоги.
 /datum/round_event/proc/announce(fake)
 	return
+
+/datum/round_event/proc/dispatch_announcement()
+	announce_timer = null
+	processing = FALSE
+	announce(FALSE)
+	processing = TRUE
 
 //Called on or after the tick counter is equal to start_when.
 //You can include code related to your event or add your own
@@ -294,10 +298,13 @@ Runs the event
 		start()
 		processing = TRUE
 
-	if(activeFor == announce_when && prob(announce_chance))
-		processing = FALSE
-		announce(FALSE)
-		processing = TRUE
+	// Например, 5 EVENT_SECONDS — это 2,5 тика. На втором тике остаётся подождать одну секунду.
+	if(activeFor == FLOOR(announce_when, 1) && prob(announce_chance))
+		if(activeFor == announce_when)
+			dispatch_announcement()
+		else
+			var/delay = (announce_when - activeFor) * SSdirector.wait
+			announce_timer = addtimer(CALLBACK(src, PROC_REF(dispatch_announcement)), delay, TIMER_STOPPABLE)
 
 	if(start_when < activeFor && activeFor < end_when)
 		processing = FALSE
@@ -310,7 +317,7 @@ Runs the event
 		processing = TRUE
 
 	// Everything is done, let's clean up.
-	if(activeFor >= end_when && activeFor >= announce_when && activeFor >= start_when)
+	if(!announce_timer && activeFor >= end_when && activeFor >= announce_when && activeFor >= start_when)
 		processing = FALSE
 		kill()
 
@@ -321,6 +328,9 @@ Runs the event
 //which should be the only place it's referenced.
 //Called when start(), announce() and end() has all been called.
 /datum/round_event/proc/kill()
+	if(announce_timer)
+		deltimer(announce_timer)
+		announce_timer = null
 	SSdirector.running -= src
 	if(control)
 		SSdirector.remove_intensity(control.action_name(), control.intensity_linger)

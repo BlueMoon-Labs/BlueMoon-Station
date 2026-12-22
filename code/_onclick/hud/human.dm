@@ -587,7 +587,7 @@
 
 // Sandstorm edit
 /datum/hud/human/extra_inventory_update(mob/viewer)
-	if(!mymob)
+	if(!istype(mymob, /mob/living/carbon/human))
 		return
 	var/mob/living/carbon/human/H = mymob
 

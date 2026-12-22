@@ -24,8 +24,10 @@
 		baseturf_to_replace = formatted
 
 	var/area/our_area = get_area(src)
-	for(var/i in get_area_turfs(our_area, z))
-		replace_baseturf(i)
+	if(our_area)
+		for(var/turf/thing in our_area.contents)
+			if(thing.z == z)
+				replace_baseturf(thing)
 
 	qdel(src)
 
@@ -38,6 +40,7 @@
 		if(!baseturf_cache.len)
 			thing.assemble_baseturfs(baseturf)
 		else
+			thing.baseturfs = baseturf_cache
 			thing.PlaceOnBottom(null, baseturf)
 	else if(baseturf_to_replace[thing.baseturfs])
 		thing.assemble_baseturfs(baseturf)

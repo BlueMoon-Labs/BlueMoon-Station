@@ -22,17 +22,25 @@
 	. = ..()
 	if(!isinhands)
 		if(damaged_clothes)
-			. += mutable_appearance('icons/effects/item_damage.dmi', "damaged[blood_overlay_type]")
+			var/mutable_appearance/damage = mutable_appearance('icons/effects/item_damage.dmi', "damaged[blood_overlay_type]")
+			if(style_flags & STYLE_ALL_TAURIC)
+				// Рисунок повреждений занимает один тайл в центре двухтайлового костюма.
+				damage.pixel_x = world.icon_size / 2
+				damage.blend_mode = BLEND_INSET_OVERLAY
+			. += damage
 		if(blood_DNA)
 			var/file2use = (style_flags & STYLE_ALL_TAURIC) ? 'modular_citadel/icons/mob/64x32_effects.dmi' : 'icons/effects/blood.dmi'
 			. += mutable_appearance(file2use, "[blood_overlay_type]blood", color = blood_DNA_to_color(), blend_mode = blood_DNA_to_blend())
 		var/mob/living/carbon/human/M = loc
 		if(!ishuman(loc))
 			return
-		var/datum/dna/D = M.dna
-		if(D.features["hardsuit_with_tail"])
-			var/tail_under_suit = tail_suit_worn_overlay || 'modular_bluemoon/icons/mob/clothing/tails_digi.dmi'
-			. += mutable_appearance(tail_under_suit, tail_state)
+		if(tail_state && tail_state != "none" && M.dna?.features["hardsuit_with_tail"] && !M.get_bodypart_effect_params("tail"))
+			// Для некоторых костюмов заявлена поддержка тавров, но в DMI нет нужного спрайта.
+			var/has_taur_sprite = (style_flags & STYLE_ALL_TAURIC) && icon_exists(icon_file, used_state)
+			var/open_rig = istype(src, /obj/item/clothing/suit/space/hardsuit) && !M.worn_suit_hides_tail()
+			if(!has_taur_sprite && !open_rig)
+				var/tail_icon = tail_suit_worn_overlay || 'modular_bluemoon/icons/mob/clothing/tails_digi.dmi'
+				. += mutable_appearance(tail_icon, tail_state)
 		var/obj/item/clothing/under/U = M.w_uniform
 		//SANDSTORM EDIT
 		if(istype(U) && !CHECK_BITFIELD(U.flags_inv, HIDEACCESSORY))

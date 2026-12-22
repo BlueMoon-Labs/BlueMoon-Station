@@ -44,10 +44,14 @@
 	P.attackby(T, user, params)
 
 /turf/open/floor/wood/pry_tile(obj/item/C, mob/user, silent = FALSE)
+	if(in_virtual_safe_zone(src))
+		return
 	C.play_tool_sound(src, 80)
 	return remove_tile(user, silent, (C.tool_behaviour == TOOL_SCREWDRIVER))
 
 /turf/open/floor/wood/remove_tile(mob/user, silent = FALSE, make_tile = TRUE, forced = FALSE)
+	if(in_virtual_safe_zone(src))
+		return
 	if(broken || burnt)
 		broken = FALSE
 		burnt = FALSE
@@ -92,6 +96,58 @@
 /turf/open/floor/wood/wood_parquet
 	icon_state = "wood_parquet"
 	floor_tile = /obj/item/stack/tile/wood/wood_parquet
+
+/turf/open/floor/wood/wood_1
+	desc = "Stylish dark wood."
+	icon_state = "wood_1"
+
+/turf/open/floor/wood/wood_2
+	desc = "Stylish dark wood."
+	icon_state = "wood_2"
+
+/turf/open/floor/wood/wood_3
+	desc = "Stylish dark wood."
+	icon_state = "wood_3"
+
+/turf/open/floor/wood/wood_4
+	desc = "Stylish dark wood."
+	icon_state = "wood_4"
+
+/turf/open/floor/wood/wood_5
+	desc = "Stylish dark wood."
+	icon_state = "wood_5"
+
+/turf/open/floor/wood/wood_6
+	desc = "Stylish dark wood."
+	icon_state = "wood_6"
+
+/turf/open/floor/wood/wood_7
+	desc = "Stylish dark wood."
+	icon_state = "wood_7"
+
+/turf/open/floor/wood/wood_8
+	desc = "Stylish dark wood."
+	icon_state = "wood_8"
+
+/turf/open/floor/wood/wood_9
+	desc = "Stylish dark wood."
+	icon_state = "wood_9"
+
+/turf/open/floor/wood/wood_10
+	desc = "Stylish dark wood."
+	icon_state = "wood_10"
+
+/turf/open/floor/wood/wood_11
+	desc = "Stylish dark wood."
+	icon_state = "wood_11"
+
+/turf/open/floor/wood/wood_12
+	desc = "Stylish dark wood."
+	icon_state = "wood_12"
+
+/turf/open/floor/wood/wood_13
+	desc = "Stylish dark wood."
+	icon_state = "wood_13"
 
 /turf/open/floor/grass
 	name = "grass patch"

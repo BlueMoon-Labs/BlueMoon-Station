@@ -27,7 +27,7 @@
 	name = "Box"
 	desc = "Самая обыкновенная коробка."
 	icon_state = "box"
-	item_state = "syringe_kit"
+	item_state = "box"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/medical_righthand.dmi'
 	resistance_flags = FLAMMABLE
@@ -120,8 +120,10 @@
 		mask_type = null
 		internal_type = null
 		medipen_type = /obj/item/reagent_containers/hypospray/medipen/ferrocortex
-	if(!isnull(mask_type))
 	// BLUEMOON ADD END
+	if(mask_type == /obj/item/clothing/mask/breath && isvox(loc)) // Bluemoon ADD
+		new /obj/item/clothing/mask/vox(src)
+	else if(!isnull(mask_type))
 		new mask_type(src)
 	if(!isnull(medipen_type))
 		new medipen_type(src)
@@ -327,7 +329,11 @@
 
 /obj/item/storage/box/ammo/wt
 	name = "box of WT ammo"
-	ammo = /obj/item/ammo_box/magazine/wt550m9
+	ammo = /obj/item/ammo_box/magazine/wt550m9/wtap
+
+/obj/item/storage/box/ammo/acr
+	name = "box of ACR ammo"
+	ammo = /obj/item/ammo_box/magazine/acr5m30/ap
 
 /obj/item/storage/box/ammo/m10mm
 	name = "box of M10mm ammo"
@@ -961,7 +967,10 @@
 
 // Clown survival box
 /obj/item/storage/box/hug/survival/PopulateContents()
-	new /obj/item/clothing/mask/breath(src)
+	if(isvox(loc)) // Bluemoon EDIT
+		new /obj/item/clothing/mask/vox(src)
+	else
+		new /obj/item/clothing/mask/breath(src)
 	new /obj/item/reagent_containers/hypospray/medipen(src)
 
 	if(isplasmaman(loc))

@@ -41,6 +41,10 @@ GLOBAL_VAR_INIT(icon_alloc_admins_warned, FALSE)
 /// ровно тот же момент; она мала, но проверять это на живом сервере незачем.
 GLOBAL_DATUM_INIT(icon_alloc_placeholder, /icon, icon('icons/effects/effects.dmi', "nothing"))
 
+/// Проверяет, что исключение означает отказ системного аллокатора BYOND.
+/proc/is_icon_alloc_failure(exception/error)
+	return istype(error) && copytext(error.name, 1, 18) == "Out of resources!"
+
 /**
  * Записать провалившуюся сборку иконки.
  *

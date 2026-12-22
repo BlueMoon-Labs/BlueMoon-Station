@@ -207,6 +207,24 @@ GLOBAL_LIST_EMPTY(record_photos_in_flight)
 	var/locked_security_reason
 	/// Ленивый источник фотографии, общий у general- и locked-записи; пуст у записей с консоли.
 	var/datum/record_photo_source/photo_source
+	var/tmp/notes_source
+	var/tmp/notes_html
+
+// Записи могут меняться и вне консоли. При повторном просмотре сверяем сам исходник.
+/datum/data/record/proc/formatted_notes()
+	var/notes = fields["notes"]
+	if(!istext(notes) || !length(notes))
+		notes_source = null
+		notes_html = null
+		return ""
+	if(notes_source != notes)
+		notes_source = notes
+		notes_html = format_flavor_for_tgui(html_decode(notes))
+	return notes_html
+
+// Отдельный HTML-блок не даёт Markdown бумаги повторно разобрать текст и экранированные символы.
+/datum/data/record/proc/paper_notes()
+	return "\n\n<div>[formatted_notes()]</div>\n\n"
 
 /// All gameplay status changes must preserve permanent arrest warrants.
 /datum/data/record/proc/set_security_status(status)

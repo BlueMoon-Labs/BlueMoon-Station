@@ -157,13 +157,16 @@
 /datum/quirk/bluemoon_shower_need/proc/check_for_clothing()
 	if(ishuman(quirk_holder))
 		var/mob/living/carbon/human/holder = quirk_holder
+		var/obj/item/mod/control/pre_equipped/protean/protean_suit = astype(holder.back, /obj/item/mod/control/pre_equipped/protean)
 
 		if(holder.w_shirt) // мыться в футболках нельзя
 			if(!(holder.w_shirt.type in typesof(/obj/item/clothing/underwear/shirt/bra, /obj/item/clothing/underwear/shirt/top, /obj/item/clothing/underwear/shirt/adjustable))) // мыться в лифчике можно
 				return
 
 		if(holder.back) // мыться с рюкзаком нельзя
-			return
+			// Встроенный МОД Protean не считается рюкзаком и не мешает душу.
+			if(!protean_suit || protean_suit.get_protean() != holder)
+				return
 
 		if(holder.gloves) // мыться в перчатках нельзя
 			if(!(holder.gloves.type in typesof(/obj/item/clothing/accessory/ring))) // с кольцами можно
@@ -174,6 +177,9 @@
 				return
 
 		if(holder.wear_suit) // мыться в костюме нельзя
+			if(!protean_suit || holder.wear_suit != protean_suit.get_chestplate())
+				return
+		if(protean_suit?.get_chestplate()?.overslot)
 			return
 
 		if(!get_location_accessible(holder, BODY_ZONE_HEAD)) // мыться в шапочке нельзя

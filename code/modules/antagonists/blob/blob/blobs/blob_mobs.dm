@@ -59,7 +59,7 @@
 
 /mob/living/simple_animal/hostile/blob/proc/blob_chat(msg)
 	var/spanned_message = say_quote(msg)
-	var/rendered = "<font color=\"#EE4000\"><b>\[Blob Telepathy\] [real_name]</b> [spanned_message]</font>"
+	var/rendered = "<font color=\"#EE4000\"><b>\[Телепатия блоба\] [span_speech_name(real_name)]</b> [spanned_message]</font>"
 	for(var/mob/M as anything in GLOB.mob_list)
 		if((isovermind(M) || istype(M, /mob/living/simple_animal/hostile/blob)) && M.training_origin == training_origin)
 			to_chat(M, rendered)
@@ -73,7 +73,7 @@
 
 /mob/living/simple_animal/hostile/blob/blobspore
 	name = "blob spore"
-	desc = "A floating, fragile spore."
+	desc = "Парящая хрупкая спора."
 	icon_state = "blobpod"
 	icon_living = "blobpod"
 	health = 150
@@ -132,7 +132,7 @@
 	maxHealth += 120
 	health = maxHealth
 	name = "blob zombie"
-	desc = "A shambling corpse animated by the blob."
+	desc = "Волочащий ноги труп, оживлённый блобом."
 	mob_biotypes += MOB_HUMANOID
 	melee_damage_lower += 8
 	melee_damage_upper += 11
@@ -207,7 +207,7 @@
 
 /mob/living/simple_animal/hostile/blob/blobbernaut
 	name = "blobbernaut"
-	desc = "A hulking, mobile chunk of blobmass."
+	desc = "Громадный подвижный сгусток блоба."
 	icon_state = "blobbernaut"
 	icon_living = "blobbernaut"
 	icon_dead = "blobbernaut_dead"

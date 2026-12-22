@@ -47,26 +47,37 @@
 		charged++
 	return
 
-/obj/item/singularityhammer/proc/vortex(turf/pull, mob/wielder)
-	for(var/atom/X in orange(5,pull))
-		if(ismovable(X))
-			var/atom/movable/A = X
-			if(A == wielder)
+#define SINGULARITY_VORTEX_RADIUS 5
+#define SINGULARITY_VORTEX_STEPS 3
+
+/proc/singularity_vortex(turf/center, mob/exempt = null, physical_targets_only = FALSE)
+	if(!center)
+		return
+	// У волчка под импульс попадает и тот, кто держит его в момент срабатывания.
+	var/list/targets = physical_targets_only ? range(SINGULARITY_VORTEX_RADIUS, center) : orange(SINGULARITY_VORTEX_RADIUS, center)
+	for(var/atom/movable/target in targets)
+		if(QDELETED(target) || target == exempt)
+			continue
+		if(physical_targets_only)
+			if(target.anchored || target.move_resist == INFINITY || !isturf(target.loc))
 				continue
-			if(A && !A.anchored && !ishuman(X))
-				step_towards(A,pull)
-				step_towards(A,pull)
-				step_towards(A,pull)
-			else if(ishuman(X))
-				var/mob/living/carbon/human/H = X
-				if(istype(H.shoes, /obj/item/clothing/shoes/magboots))
-					var/obj/item/clothing/shoes/magboots/M = H.shoes
-					if(M.magpulse)
-						continue
-				H.apply_effect(20, EFFECT_KNOCKDOWN, 0)
-				step_towards(H,pull)
-				step_towards(H,pull)
-				step_towards(H,pull)
+			if(!isliving(target) && (!isobj(target) || iseffect(target) || isprojectile(target)))
+				continue
+		if(ishuman(target))
+			var/mob/living/carbon/human/human = target
+			if(human.has_active_magboots())
+				continue
+			human.apply_effect(2 SECONDS, EFFECT_KNOCKDOWN)
+		else if(target.anchored)
+			continue
+		for(var/step_index in 1 to SINGULARITY_VORTEX_STEPS)
+			if(QDELETED(target) || !isturf(target.loc) || target.z != center.z || target.loc == center)
+				break
+			if(!step_towards(target, center))
+				break
+
+#undef SINGULARITY_VORTEX_RADIUS
+#undef SINGULARITY_VORTEX_STEPS
 
 /obj/item/singularityhammer/afterattack(atom/A as mob|obj|turf|area, mob/user, proximity)
 	. = ..()
@@ -80,7 +91,7 @@
 				Z.take_bodypart_damage(20,0)
 			playsound(user, 'sound/weapons/marauder.ogg', 50, 1)
 			var/turf/target = get_turf(A)
-			vortex(target,user)
+			singularity_vortex(target, user)
 
 /obj/item/mjollnir
 	name = "Mjolnir"

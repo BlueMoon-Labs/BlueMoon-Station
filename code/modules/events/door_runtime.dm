@@ -1,3 +1,15 @@
+#define DOOR_RUNTIME_DURATION (90 SECONDS)
+#define SAMOSBOR_START_DELAY (30 SECONDS)
+
+/proc/is_samosbor_excluded_area(area/location)
+	var/static/list/excluded_areas = typecacheof(list(
+		/area/commons/dorms,
+		/area/commons/toilet,
+		/area/security/prison,
+		/area/maintenance,
+	))
+	return location && excluded_areas[location.type]
+
 /datum/round_event_control/door_runtime
 	name = "Door Runtime"
 	typepath = /datum/round_event/door_runtime
@@ -8,7 +20,7 @@
 	severity = DIRECTOR_SEVERITY_MINOR
 	family = "door_malf" // общая пауза с Grey Tide
 	disruption = DIRECTOR_DISRUPTION_DISRUPTIVE // полуторминутный локдаун всей станции
-	description = "Блокировка шлюзов. Самосбор (10% при случайном): фиолетовый газ из всей вентиляции и враждебные существа; режим можно выбрать вручную."
+	description = "Блокировка шлюзов. При Самосборе из вентиляции выходит фиолетовый газ и появляются враждебные существа. Шанс Самосбора при случайном запуске — 10%. Режим можно выбрать вручную."
 	admin_setup = list(/datum/event_admin_setup/door_runtime_secret_mode)
 
 /datum/round_event/door_runtime
@@ -31,30 +43,39 @@
 		/mob/living/simple_animal/hostile/killertomato,
 	)
 	var/list/samosbor_spawn_bag = list()
+	var/samosbor_strain_id
 
 /datum/round_event/door_runtime/announce()
 	if(secret_mode)
-		priority_announce("Шлюзы закрываются, вентиляция дрожит от давления: вы в ловушке. Спрячьтесь и защитите свои органы дыхания. Будьте внимательны - это не учения.", "САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР")
+		priority_announce("Через [SAMOSBOR_START_DELAY / (1 SECONDS)] секунд шлюзы закроются и из вентиляции хлынет фиолетовый газ. Самосбор не затронет общежития, туалеты, тюремное крыло и технические тоннели. Укройтесь в этих зонах и защитите органы дыхания. Это не учения.", "САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР САМОСБОР")
 		for(var/mob/listener as anything in GLOB.player_list)
 			if((listener.client?.prefs?.toggles & SOUND_MIDI) && is_station_level(listener.z))
 				listener.playsound_local(listener, 'modular_bluemoon/sound/effects/samosbor.ogg', 25, FALSE, channel = CHANNEL_EVENT_MUSIC, pressure_affected = FALSE)
-		samosbor_starts_at = world.time + 5 SECONDS
-		addtimer(CALLBACK(src, PROC_REF(start_samosbor)), 15 SECONDS)
 	else
 		priority_announce("Вредоносное программное обеспечение обнаружено в системе контроля шлюзов. Задействованы протоколы изоляции. Пожалуйста, сохраняйте спокойствие.", "ВНИМАНИЕ: УЯЗВИМОСТЬ СЕТИ.")
 
 /datum/round_event/door_runtime/start()
 	secret_mode = force_secret_mode || (triggered_randomly && prob(10))
-	end_when = CEILING(90 SECONDS / SSdirector.wait, 1) + 1
+	end_when = CEILING(DOOR_RUNTIME_DURATION / SSdirector.wait, 1) + 1
+	addtimer(CALLBACK(src, PROC_REF(reboot)), DOOR_RUNTIME_DURATION)
 	if(secret_mode)
-		samosbor_ends_at = world.time + 90 SECONDS
+		// Песня начинается в этот же тик. При тихом запуске администратором announce() пропускается.
+		samosbor_ends_at = world.time + DOOR_RUNTIME_DURATION
+		samosbor_starts_at = world.time + SAMOSBOR_START_DELAY
+		addtimer(CALLBACK(src, PROC_REF(start_samosbor)), SAMOSBOR_START_DELAY)
+		return
+	start_lockdown(DOOR_RUNTIME_DURATION)
+
+/datum/round_event/door_runtime/proc/start_lockdown(duration)
 	// Станционных шлюзов тысячи: локдаун всех одним тиком - это секундный фриз,
-	// а по персональному таймеру на дверь - залп из тысяч колбеков в один тик через 90с.
+	// а по персональному таймеру на дверь - залп из тысяч колбеков при разблокировке.
 	// Поэтому обе волны идут одним списком через чанкованные глобальные проки,
 	// не привязанные к времени жизни события.
 	var/list/station_doors = list()
 	for(var/obj/machinery/door/door in GLOB.airlocks)
 		if(!is_station_level(door.z) || door.machine_stat)
+			continue
+		if(secret_mode && is_samosbor_excluded_area(get_area(door)))
 			continue
 		if(istype(door, /obj/machinery/door/airlock))
 			var/obj/machinery/door/airlock/airlock = door
@@ -62,9 +83,8 @@
 				continue
 		station_doors += door
 	door_runtime_set_lockdown(station_doors, TRUE)
-	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(door_runtime_set_lockdown), station_doors, FALSE), 90 SECONDS)
-	addtimer(CALLBACK(src, PROC_REF(reboot)), 90 SECONDS)
-	var/obj/machinery/computer/communications/C = locate() in GLOB.machines
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(door_runtime_set_lockdown), station_doors, FALSE), duration)
+	var/obj/machinery/computer/communications/C = locate() in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/communications)
 	if(C)
 		C.post_status("alert", "lockdown")
 
@@ -86,8 +106,9 @@
 	// По два существа на живого активного игрока со станционной должностью за всё событие.
 	for(var/mob/crew_member as anything in GLOB.player_list)
 		if(crew_member.client && !crew_member.client.is_afk() && is_effective_crew_mob(crew_member))
-			samosbor_mobs_remaining += 2
+			samosbor_mobs_remaining += 1
 	samosbor_vents = get_samosbor_vents()
+	start_lockdown(samosbor_ends_at - world.time)
 	if(!length(samosbor_vents))
 		message_admins("Самосбор: на станционных уровнях не найдено вентиляций или скрабберов для выброса тумана.")
 		log_game("Samosbor: no station vents found for smoke emission.")
@@ -102,7 +123,7 @@
 	))
 		for(var/obj/machinery/atmospherics/vent as anything in SSmachines.get_machines_by_type_and_subtypes(vent_type))
 			// Самосбор аномален: питание, трубы и сварка не препятствуют выбросам.
-			if(!QDELETED(vent) && is_station_level(vent.z))
+			if(!QDELETED(vent) && is_station_level(vent.z) && !is_samosbor_excluded_area(get_area(vent)))
 				vents += vent
 	return vents
 
@@ -129,11 +150,13 @@
 /// Самостоятельная процедура выброса, чтобы проверять её на настоящих вентилях без локдауна станции.
 /datum/round_event/door_runtime/proc/emit_vent_smoke(obj/machinery/atmospherics/vent)
 	var/turf/open/source = get_turf(vent)
-	if(!istype(source))
+	if(!istype(source) || is_samosbor_excluded_area(source.loc))
 		return
+	if(!samosbor_strain_id)
+		samosbor_strain_id = create_samosbor_strain_id()
 	var/datum/reagents/chemicals = new(100)
 	chemicals.my_atom = vent
-	chemicals.add_reagent(/datum/reagent/samosbor, 100)
+	chemicals.add_reagent(/datum/reagent/samosbor, 100, list("samosbor_strain_id" = samosbor_strain_id))
 	var/datum/effect_system/smoke_spread/chem/samosbor/smoke = new
 	// Как у Aphrodisiac Flood: небольшой бюджет распространения и без спама админам.
 	smoke.set_up(chemicals, 5, source, TRUE)
@@ -149,7 +172,7 @@
 		if(QDELETED(smoke) || smoke.lifetime < 1 || !is_station_level(smoke.z))
 			continue
 		var/turf/open/gas_turf = get_turf(smoke)
-		if(!istype(gas_turf) || seen_turfs[gas_turf] || gas_turf.is_blocked_turf())
+		if(!istype(gas_turf) || seen_turfs[gas_turf] || is_samosbor_excluded_area(gas_turf.loc) || gas_turf.is_blocked_turf())
 			continue
 		seen_turfs[gas_turf] = TRUE
 		candidates += gas_turf
@@ -160,7 +183,7 @@
 			return
 		var/turf/open/spawn_turf = pick_n_take(candidates)
 		var/obj/effect/particle_effect/smoke/chem/samosbor/smoke = locate() in spawn_turf
-		if(!smoke || smoke.lifetime < 1 || spawn_turf.is_blocked_turf())
+		if(!smoke || smoke.lifetime < 1 || is_samosbor_excluded_area(spawn_turf.loc) || spawn_turf.is_blocked_turf())
 			continue
 		if(!length(samosbor_spawn_bag))
 			samosbor_spawn_bag = samosbor_mob_types.Copy()
@@ -205,3 +228,6 @@
 
 /datum/event_admin_setup/door_runtime_secret_mode/apply_to_event(datum/round_event/door_runtime/event)
 	event.force_secret_mode = chose_secret
+
+#undef SAMOSBOR_START_DELAY
+#undef DOOR_RUNTIME_DURATION

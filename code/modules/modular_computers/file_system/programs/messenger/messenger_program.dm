@@ -1155,7 +1155,10 @@ GLOBAL_VAR_INIT(pda_messenger_directory_time, -1)
 		return
 	if(QDELETED(computer))
 		return
-	if(!usr.canUseTopic(computer, BE_CLOSE, no_tk = TRUE, check_resting = FALSE))
+	var/can_interact = usr.canUseTopic(computer, BE_CLOSE, no_tk = TRUE, check_resting = FALSE)
+	if(istype(computer, /obj/item/modular_computer/pda/protean))
+		can_interact = computer.ui_status(usr, computer.ui_state(usr)) == UI_INTERACTIVE
+	if(!can_interact)
 		return
 	if(isobserver(usr))
 		return

@@ -23,7 +23,7 @@
 	description = "Использование блюспейса, чтобы делать вещи быстрее и лучше."
 	informing_radio_channels = list(RADIO_CHANNEL_SCIENCE, RADIO_CHANNEL_MEDICAL, RADIO_CHANNEL_ENGINEERING, RADIO_CHANNEL_SUPPLY, RADIO_CHANNEL_SERVICE)
 	prereq_ids = list("bluespace_basic", "engineering")
-	design_ids = list("bs_rped", "biobag_holding", "minerbag_holding", "bluespacebeaker", "hypovial_bs", "large_hypovial_bs", "bluespacesyringe", "phasic_scanning", "bluespacesmartdart", "bluespace_tray", "m_warp_beacon") // BLUEMOON REMOIVAL of "light_replacer_blue" to /datum/techweb_node/janitor/bspspray
+	design_ids = list("bs_rped", "bluespace_floor_replacer", "biobag_holding", "minerbag_holding", "bluespacebeaker", "hypovial_bs", "large_hypovial_bs", "bluespacesyringe", "phasic_scanning", "bluespacesmartdart", "bluespace_tray", "m_warp_beacon") // BLUEMOON: заменитель ламп перенесён в /datum/techweb_node/janitor/bspspray.
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = 5000)
 
 /datum/techweb_node/adv_bluespace
@@ -101,7 +101,7 @@
 /datum/techweb_node/shuttle_route_upgrade
 	id = "shuttle_route_upgrade"
 	display_name = "Route Optimisation Upgrade"
-	description = "Исследования блюспейс-туннелирования, позволяющие сократить время полёта на величину до 20%!"
+	description = "Исследования блюспейс-туннелирования, позволяющие сократить время полёта на целых 20%!"
 	informing_radio_channels = list(RADIO_CHANNEL_ENGINEERING)
 	prereq_ids = list("basic_shuttle")
 	design_ids = list("disk_shuttle_route")
@@ -110,7 +110,7 @@
 /datum/techweb_node/shuttle_route_upgrade_hyper
 	id = "shuttle_route_upgrade_hyper"
 	display_name = "Hyperlane Optimisation Upgrade"
-	description = "Исследования блюспейс-гипертрассы, позволяющие сократить время полёта на величину до 40%!"
+	description = "Исследования блюспейс-гипертрассы, позволяющие сократить время полёта на целых 40%!"
 	informing_radio_channels = list(RADIO_CHANNEL_ENGINEERING)
 	prereq_ids = list("shuttle_route_upgrade", "bluespace_warping")
 	design_ids = list("disk_shuttle_route_hyper")

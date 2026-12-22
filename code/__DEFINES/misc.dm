@@ -93,6 +93,9 @@ Will print: "/mob/living/carbon/human/death" (you can optionally embed it in a s
 #define TOTAL_LAYERS              51
 /// Tops have a separate overlay cache, but render just underneath shirts.
 #define TOP_WORN_LAYER (SHIRT_LAYER + 0.1)
+/// При Always visible грудь и регулируемый бюстгальтер образуют пару над верхней одеждой.
+#define EXPOSED_BREASTS_LAYER (SUIT_LAYER - 0.1)
+#define EXPOSED_BRA_LAYER (SUIT_LAYER - 0.2)
 
 /// Задняя половина составной конечности без своего слоя рисуется на столько глубже передней.
 #define BEHIND_LIMB_LAYER_OFFSET 0.1
@@ -668,6 +671,7 @@ GLOBAL_LIST_INIT(payed_ert, list(
 #define VOMIT_TOXIC 1
 #define VOMIT_PURPLE 2
 #define VOMIT_NANITE 3
+#define VOMIT_NEBULA 4
 
 // possible bitflag return values of intercept_zImpact(atom/movable/AM, levels = 1) calls
 #define FALL_INTERCEPTED		(1<<0) //Stops the movable from falling further and crashing on the ground

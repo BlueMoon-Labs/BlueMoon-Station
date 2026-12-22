@@ -229,6 +229,8 @@
 
 	if (opacity && isturf(loc))
 		var/turf/T = loc
+		if(!(T.lighting_flags & TURF_HAS_OPAQUE_ATOM))
+			SSspatial_grid.mark_visibility_changed(T)
 		T.lighting_flags |= TURF_HAS_OPAQUE_ATOM // No need to recalculate it in this case, it's guaranteed to be on afterwards anyways.
 
 	if (canSmoothWith)

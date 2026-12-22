@@ -272,6 +272,10 @@
 	icon_state = "lightreplacer_blue"
 	bluespace_toggle = TRUE
 
+/obj/item/lightreplacer/blue/update_icon_state()
+	. = ..()
+	icon_state = "lightreplacer_blue"
+
 /obj/item/lightreplacer/blue/emag_act()
 	return  // balancing against longrange explosions
 
@@ -279,3 +283,104 @@
 #undef LIGHT_EMPTY
 #undef LIGHT_BROKEN
 #undef LIGHT_BURNED
+
+/obj/item/storage/floor_replacer
+	name = "bluespace floor replacer"
+	desc = "Блюспейс-устройство для дистанционной замены напольного покрытия. Загрузите плитку и активируйте устройство в руке, чтобы выбрать покрытие, затем нажмите на видимый пол. Снятая плитка остаётся на полу."
+	icon = 'icons/obj/floor_replacer.dmi'
+	icon_state = "floor_replacer"
+	item_state = "floor_replacer"
+	lefthand_file = 'icons/mob/inhands/misc/floor_replacer_lefthand.dmi'
+	righthand_file = 'icons/mob/inhands/misc/floor_replacer_righthand.dmi'
+	flags_1 = CONDUCT_1
+	slot_flags = ITEM_SLOT_BELT
+	item_flags = NOBLUDGEON
+	var/datum/weakref/selected_tiles
+	var/replace_range = 7
+
+/obj/item/storage/floor_replacer/ComponentInitialize()
+	. = ..()
+	var/datum/component/storage/storage = GetComponent(/datum/component/storage)
+	var/static/list/tile_types = typecacheof(/obj/item/stack/tile)
+	storage.can_hold = tile_types
+	storage.max_w_class = WEIGHT_CLASS_NORMAL
+	storage.max_items = 10
+	storage.max_combined_w_class = storage.max_items * WEIGHT_CLASS_NORMAL
+	storage.display_numerical_stacking = TRUE
+	storage.rustle_sound = FALSE
+
+/obj/item/storage/floor_replacer/Destroy()
+	selected_tiles = null
+	return ..()
+
+/obj/item/storage/floor_replacer/examine(mob/user)
+	. = ..()
+	var/obj/item/stack/tile/tiles = selected_tiles?.resolve()
+	if(!QDELETED(tiles) && tiles.loc == src)
+		. += span_notice("Выбрано покрытие: [tiles.name]. Осталось плиток в выбранной стопке: [tiles.get_amount()].")
+	. += span_notice("Вмещает до 10 стопок плитки. Утопленные покрытия нужно укладывать вручную; усиленные и специальные полы сначала нужно разобрать обычными инструментами.")
+
+/obj/item/storage/floor_replacer/attack_self(mob/user)
+	. = ..()
+	if(user.get_active_held_item() != src || user.incapacitated())
+		return
+	var/list/choices = list()
+	for(var/obj/item/stack/tile/tiles in contents)
+		if(!QDELETED(tiles) && tiles.get_amount() > 0)
+			choices["[length(choices) + 1]. [tiles.name] ([tiles.get_amount()])"] = tiles
+	if(!length(choices))
+		to_chat(user, span_warning("Сначала загрузите плитку в [src]."))
+		return
+	var/choice = tgui_input_list(user, "Выберите стопку плитки для укладки.", "Замена пола", choices)
+	if(QDELETED(src) || QDELETED(user) || user.get_active_held_item() != src || user.incapacitated())
+		return
+	var/obj/item/stack/tile/tiles = choices[choice]
+	if(QDELETED(tiles) || tiles.loc != src || tiles.get_amount() < 1)
+		return
+	selected_tiles = WEAKREF(tiles)
+	to_chat(user, span_notice("Выбрано покрытие: [tiles.name]."))
+
+/obj/item/storage/floor_replacer/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
+	. = ..()
+	if(!isturf(target) && (!isobj(target) || !isturf(target.loc) || target.density || target.level != 1))
+		return
+	var/turf/open/floor/floor = get_turf(target)
+	if(!istype(floor) || !isturf(user.loc) || user.get_active_held_item() != src || user.incapacitated())
+		return
+	if(!(floor in view(replace_range, user)) || !CheckAttackCooldown(user, floor))
+		return
+	if(SEND_SIGNAL(src, COMSIG_IS_STORAGE_LOCKED, user, TRUE))
+		return
+	var/obj/item/stack/tile/tiles = selected_tiles?.resolve()
+	if(QDELETED(tiles) || tiles.loc != src || tiles.get_amount() < 1)
+		to_chat(user, span_warning("Активируйте [src] в руке и выберите загруженную плитку."))
+		return
+	var/turf/new_floor_type = tiles.turf_type
+	if(!ispath(new_floor_type, /turf/open/floor) || initial(new_floor_type.turf_height) <= -TURF_HEIGHT_BLOCK_THRESHOLD)
+		to_chat(user, span_warning("Утопленное покрытие нужно укладывать вручную."))
+		return
+	if(floor.type == new_floor_type && !floor.broken && !floor.burnt)
+		return
+	var/turf/open/floor/plating/plating = floor
+	var/floor_x = floor.x
+	var/floor_y = floor.y
+	var/floor_z = floor.z
+	if(!istype(plating))
+		// Снимаем только обычное покрытие с обшивки, сохраняя нижние слои пола.
+		var/base_floor_type = islist(floor.baseturfs) ? floor.baseturfs[length(floor.baseturfs)] : floor.baseturfs
+		if(!ispath(base_floor_type, /turf/open/floor/plating) || !ispath(floor.floor_tile, /obj/item/stack/tile) || istype(floor, /turf/open/floor/tram) || istype(floor, /turf/open/floor/holofloor))
+			to_chat(user, span_warning("Это покрытие сначала нужно разобрать обычными инструментами."))
+			return
+		plating = floor.remove_tile(silent = TRUE)
+	if(!istype(plating))
+		return
+	var/previous_amount = tiles.get_amount()
+	// Штатная укладка проверяет повреждения обшивки, пристёгнутых мобов и свойства плитки.
+	plating.attackby(tiles, user, click_parameters)
+	if(!QDELETED(tiles) && tiles.get_amount() == previous_amount)
+		return
+	add_fingerprint(user)
+	var/turf/new_floor = locate(floor_x, floor_y, floor_z)
+	ApplyAttackCooldown(user, new_floor)
+	user.Beam(new_floor, icon_state = "rped_upgrade", time = 1 SECONDS)
+	playsound(src, 'sound/items/pshoom.ogg', 40, TRUE)

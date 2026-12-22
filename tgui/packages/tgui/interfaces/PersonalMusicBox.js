@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { useBackend } from '../backend';
 import {
@@ -6,296 +6,416 @@ import {
   Button,
   Input,
   Knob,
-  LabeledList,
   NoticeBox,
   NumberInput,
+  ProgressBar,
   Section,
   Stack,
+  TextArea,
 } from '../components';
+import { formatTime } from '../format';
 import { Window } from '../layouts';
 
-export const PersonalMusicBox = (props) => {
-  const { act, data } = useBackend();
+const clock = (seconds) => formatTime(Math.round(seconds * 10)).slice(3);
+const roundTime = (seconds) => Math.round(seconds * 10) / 10;
+
+// Как в Bard Music Library, метки куплетов и пустые строки не поются.
+const splitLyrics = (text) => text
+  .replace(/\[[^\]\r\n]*\]/g, '')
+  .replace(/\t/g, ' ')
+  .split(/\r\n?|\n/)
+  .map((line) => line.trim())
+  .filter(Boolean);
+
+const checkLyrics = (lines, maxLines, maxLength, duration) => {
+  if (lines.length > maxLines) {
+    return `В песне может быть не более ${maxLines} строк.`;
+  }
+  for (const [index, line] of lines.entries()) {
+    const label = `Строка ${index + 1}`;
+    if (!line.text.trim() || line.text.trim() === '%') {
+      return `${label} пустая. Введите текст или удалите строку.`;
+    }
+    if (Array.from(line.text).length > maxLength) {
+      return `${label} длиннее ${maxLength} символов.`;
+    }
+    if (!Number.isFinite(line.time) || line.time < 0 || line.time >= duration) {
+      return `${label} выходит за границы трека. Уменьшите интервал или сдвиньте начало.`;
+    }
+    if (index && roundTime(line.time - lines[index - 1].time) < 1) {
+      return `${label} должна начинаться хотя бы через секунду после предыдущей.`;
+    }
+  }
+};
+
+export const PersonalMusicBox = () => {
+  const { data, act, outgoingPayloadQueues } = useBackend();
+  const sending = Object.keys(outgoingPayloadQueues).length > 0;
+  return (
+    <Window title="Персональная музыкальная шкатулка" width={790} height={565}>
+      <Window.Content scrollable>
+        <MusicPlayer key={data.lyrics_revision} data={data} act={act} sending={sending} />
+      </Window.Content>
+    </Window>
+  );
+};
+
+const MusicPlayer = ({ data, act, sending }) => {
   const {
-    playing,
-    repeat,
-    has_track,
-    track_name,
-    track_duration,
-    volume,
-    upload_ready,
-    play_ready,
-    upload_block_reason,
-    play_block_reason,
-    in_hand,
-    library = [],
-    uploads_max,
-    track_id,
-    track_seconds,
-    lyrics,
-    lyrics_max,
-    lyric_max_length,
-    singing,
-    singing_self,
-    importing_lyrics,
+    playing, repeat, has_track, track_name, track_seconds, elapsed_seconds,
+    volume, play_ready, play_block_reason, in_hand, singing, lyrics,
+    lyrics_revision: revision, importing_lyrics,
   } = data;
+  const [draft, setLines] = useState(null);
+  const [rawText, setRawText] = useState(null);
+  const [spacing, setSpacing] = useState(data.spacing);
+  const lines = draft ?? lyrics;
+  const dirty = draft !== null || spacing !== data.spacing;
+  const locked = dirty || playing || importing_lyrics || sending;
+  const canEdit = revision !== null && !!in_hand;
+  const error = useMemo(() => checkLyrics(lines, data.lyrics_max, data.lyric_max_length, track_seconds),
+    [lines, data.lyrics_max, data.lyric_max_length, track_seconds]);
 
   return (
-    <Window title="Персональная музыкальная шкатулка" width={620} height={720}>
-      <Window.Content scrollable>
-        {!in_hand && (
-          <NoticeBox mb={1}>
-            Возьмите шкатулку в руку, чтобы загрузить или выбрать трек.
-          </NoticeBox>
-        )}
-        <Section
-          title="Воспроизведение"
-          buttons={(
-            <Box>
-              <Button
-                content={repeat ? 'Повтор' : '1 Раз'}
-                selected={repeat}
-                disabled={!has_track}
-                onClick={() => act('repeat')}
-              />
-              <Button
-                icon={playing ? 'stop' : 'play'}
-                content={playing ? 'Стоп' : 'Играть'}
-                color={playing ? 'bad' : 'good'}
-                disabled={playing ? false : (!has_track || !play_ready)}
-                onClick={() => act('toggle')}
-              />
-            </Box>
-          )}>
-          <LabeledList>
-            <LabeledList.Item label="Трек">
-              {has_track ? track_name : 'Не загружен'}
-            </LabeledList.Item>
-            {!!track_duration && (
-              <LabeledList.Item label="Длительность">
-                {track_duration}
-              </LabeledList.Item>
-            )}
-            <LabeledList.Item label="Статус">
-              {playing ? 'Играет' : (has_track ? 'Готов' : 'Ожидает .ogg')}
-            </LabeledList.Item>
-            <LabeledList.Item label="Громкость">
+    <Stack vertical fill className="PersonalMusicBox">
+      <Stack.Item>
+        <Section>
+          <Stack align="center" wrap>
+            <Stack.Item grow minWidth={12} basis={0}>
+              <Box bold fontSize={1.2} style={{ overflowWrap: 'anywhere' }}>
+                {has_track ? track_name : 'Выберите трек или загрузите .ogg'}
+              </Box>
+            </Stack.Item>
+            <Stack.Item>
               <Knob
-                size={1.25}
                 value={volume}
                 unit="%"
                 minValue={0}
                 maxValue={100}
                 step={5}
                 stepPixelSize={1}
-                disabled={!has_track}
-                onDrag={(e, value) => act('set_volume', { volume: value })}
+                onDrag={(event, value) => act('set_volume', { volume: value })}
               />
-            </LabeledList.Item>
-          </LabeledList>
+            </Stack.Item>
+            <Stack.Item color="label">{volume}%</Stack.Item>
+            <Stack.Item>
+              <Button
+                icon={repeat ? 'repeat' : 'step-forward'}
+                content={repeat ? 'Повтор' : 'Один раз'}
+                selected={repeat}
+                disabled={!has_track}
+                onClick={() => act('repeat')}
+              />
+              <Button
+                icon={singing ? 'microphone' : 'microphone-slash'}
+                content={singing ? 'Не петь' : 'Петь'}
+                tooltip="Персонаж поёт по разметке, пока держит шкатулку в руке."
+                selected={singing}
+                disabled={!canEdit || (!singing && (dirty || !lyrics.length))}
+                onClick={() => act('toggle_singing', { revision })}
+              />
+              <Button
+                icon={playing ? 'stop' : 'play'}
+                content={playing ? 'Стоп' : 'Играть'}
+                color={playing ? 'bad' : 'good'}
+                disabled={!playing && (!has_track || !play_ready || locked)}
+                onClick={() => act('toggle')}
+              />
+            </Stack.Item>
+          </Stack>
+          {!!has_track && (
+            <ProgressBar mt={0.5} value={elapsed_seconds} maxValue={track_seconds}>
+              {clock(Math.min(elapsed_seconds, track_seconds))} / {clock(track_seconds)}
+            </ProgressBar>
+          )}
           {!!has_track && !playing && !play_ready && play_block_reason && (
             <NoticeBox mt={1}>{play_block_reason}</NoticeBox>
           )}
+          {!in_hand && (
+            <NoticeBox mt={1}>Возьмите шкатулку в руку, чтобы выбрать трек или петь.</NoticeBox>
+          )}
         </Section>
-        {!!has_track && (
-          <LyricsEditor
-            key={track_id}
-            {...{
-              act,
-              track_id,
-              track_seconds,
-              lyrics,
-              lyrics_max,
-              lyric_max_length,
-              singing,
-              singing_self,
-              importing_lyrics,
-              in_hand,
-              playing,
-            }}
-          />
-        )}
-        <Section title={`Библиотека (${library.length} из ${uploads_max})`}>
-          {library.length === 0 && (
-            <Box color="label">
-              Загруженные за раунд треки появятся здесь.
-            </Box>
+      </Stack.Item>
+      <Stack.Item grow minHeight={0}>
+        <Box className={`PersonalMusicBox__panes${canEdit ? '' : ' PersonalMusicBox__panes--library-first'}`}>
+          <Box minWidth={0}>
+            <MusicLibrary data={data} act={act} locked={locked} />
+          </Box>
+          <Box minWidth={0} className="PersonalMusicBox__editor">
+            {!canEdit ? (
+              <Section title="Пение" fill>
+                Загрузите свой трек и вставьте текст песни. Каждая строка прозвучит
+                в заданный момент. Режим «Петь» можно включить даже во время музыки.
+              </Section>
+            ) : playing ? (
+              <LiveLyrics lines={lyrics} elapsed={elapsed_seconds} singing={singing} />
+            ) : (
+              <Stack vertical fill>
+                <Stack.Item grow minHeight={0}>
+                  {sending || importing_lyrics ? (
+                    <NoticeBox>{sending ? 'Сохраняем текст песни…' : 'Выберите файл с текстом песни…'}</NoticeBox>
+                  ) : (
+                    <LyricsEditor {...{ data, lines, setLines, spacing, setSpacing, rawText, setRawText }} />
+                  )}
+                </Stack.Item>
+                {!!error && <Stack.Item><NoticeBox danger>{error}</NoticeBox></Stack.Item>}
+                <Stack.Item>
+                  <Section>
+                    <Stack align="center" wrap>
+                      <Stack.Item grow>
+                        <Button
+                          icon="file-import"
+                          content="Импорт JSON"
+                          disabled={locked}
+                          onClick={() => act('import_lyrics', { revision })}
+                        />
+                        <Button
+                          icon="file-export"
+                          content="Экспорт JSON"
+                          disabled={dirty || !lyrics.length}
+                          onClick={() => act('export_lyrics', { revision })}
+                        />
+                      </Stack.Item>
+                      <Stack.Item>
+                        {dirty && !sending && (
+                          <Button
+                            content="Отменить"
+                            onClick={() => {
+                              setLines(null);
+                              setRawText(null);
+                              setSpacing(data.spacing);
+                            }}
+                          />
+                        )}
+                        <Button
+                          icon="save"
+                          color="good"
+                          content="Сохранить"
+                          disabled={!dirty || !!error || importing_lyrics || sending}
+                          onClick={() => act('save_lyrics', { revision, lines, spacing })}
+                        />
+                      </Stack.Item>
+                    </Stack>
+                    <Box color="label" mt={0.5}>
+                      {dirty
+                        ? 'Перед запуском или сменой трека сохраните либо отмените правки.'
+                        : 'Текст хранится до конца раунда. Для следующего раунда экспортируйте JSON.'}
+                    </Box>
+                  </Section>
+                </Stack.Item>
+              </Stack>
+            )}
+          </Box>
+        </Box>
+      </Stack.Item>
+    </Stack>
+  );
+};
+
+const MusicLibrary = ({ data, act, locked }) => {
+  const { library, uploads_max, upload_ready, upload_block_reason, in_hand, playing } = data;
+  return (
+    <Stack vertical fill>
+      <Stack.Item grow minHeight={0}>
+        <Section fill scrollable title={`Библиотека (${library.length} из ${uploads_max})`}>
+          {!library.length && (
+            <Box color="label">Загруженные за раунд треки появятся здесь.</Box>
           )}
           {library.map((track) => (
             <Button
               key={track.index}
               fluid
               ellipsis
-              icon="music"
-              content={`${track.name} (${track.duration})`}
+              mb={0.5}
+              icon={track.has_lyrics ? 'microphone' : 'music'}
+              content={track.name}
+              tooltip={`${track.name} · ${track.duration}`}
               selected={track.current}
-              disabled={!in_hand || playing}
+              disabled={!in_hand || locked}
               onClick={() => act('select_track', { index: track.index })}
             />
           ))}
         </Section>
-        <Section title="Загрузка">
-          <Box mb={1}>
-            Выберите файл <b>.ogg</b> с компьютера (до 6 МБ, Ogg Vorbis).
-          </Box>
+      </Stack.Item>
+      <Stack.Item>
+        <Section>
           <Button
             fluid
             icon="upload"
             content="Загрузить трек"
-            disabled={!in_hand || playing || !upload_ready}
+            disabled={!in_hand || locked || !upload_ready}
             onClick={() => act('upload')}
           />
-          {!!in_hand && !upload_ready && upload_block_reason && (
+          <Box mt={0.5} color="label">Ogg Vorbis (.ogg) до 6 МБ</Box>
+          {!!in_hand && !playing && !upload_ready && upload_block_reason && (
             <NoticeBox mt={1}>{upload_block_reason}</NoticeBox>
           )}
         </Section>
-      </Window.Content>
-    </Window>
+      </Stack.Item>
+    </Stack>
   );
 };
 
-const LyricsEditor = (props) => {
-  const {
-    act,
-    track_id,
-    track_seconds,
-    lyrics,
-    lyrics_max,
-    lyric_max_length,
-    singing,
-    singing_self,
-    importing_lyrics,
-    in_hand,
-    playing,
-  } = props;
-  const [editing, setEditing] = useState(null);
-  const [time, setTime] = useState(0);
-  const [text, setText] = useState('%');
-  const editable = !!in_hand && !playing;
+const LyricsEditor = ({ data, lines, setLines, spacing, setSpacing, rawText, setRawText }) => {
+  const [timing, setTiming] = useState(!!lines.length);
+  const [shiftFollowing, setShiftFollowing] = useState(true);
+  const start = lines[0]?.time ?? 0;
+  const nextTime = lines.length ? lines[lines.length - 1].time + spacing : 0;
+  const setTime = (index, value) => {
+    if (!Number.isFinite(value)) return;
+    const delta = roundTime(value - lines[index].time);
+    setLines(lines.map((line, i) => i === index || (shiftFollowing && i > index)
+      ? { ...line, time: roundTime(line.time + delta) }
+      : line));
+  };
 
   return (
-    <Section
-      title={`Текст песни (${lyrics.length} из ${lyrics_max})`}
-      buttons={(
-        <Button
-          icon="microphone"
-          content={singing_self ? 'Вы поёте' : (singing ? 'Остановить пение' : 'Петь')}
-          selected={singing_self}
-          disabled={!in_hand || !lyrics.length}
-          onClick={() => act('toggle_singing')}
-        />
-      )}>
-      <Box mb={1} color="label">
-        Время от начала трека в секундах. % в начале строки включает пение.
-        Интервал между строками — от секунды. Для исполнения держите шкатулку в руке.
-      </Box>
-      <Stack mb={1}>
-        <Stack.Item>
-          <Button
-            icon="file-import"
-            content="Импорт JSON"
-            disabled={!editable || importing_lyrics}
-            onClick={() => {
-              setEditing(null);
-              act('import_lyrics', { track_id });
+    <Stack vertical fill>
+      <Stack.Item>
+        <Section>
+          <Stack align="center" wrap>
+            <Stack.Item grow>
+              <Button
+                icon="align-left"
+                content="Текст"
+                selected={!timing}
+                onClick={() => setTiming(false)}
+              />
+              <Button
+                icon="clock"
+                content={`Разметка (${lines.length})`}
+                selected={timing}
+                disabled={!lines.length || lines.length > data.lyrics_max}
+                onClick={() => {
+                  setRawText(null);
+                  setTiming(true);
+                }}
+              />
+            </Stack.Item>
+            <Stack.Item>
+              {timing ? (
+                <Button.Checkbox
+                  checked={shiftFollowing}
+                  content="Сдвигать следующие строки"
+                  onClick={() => setShiftFollowing(!shiftFollowing)}
+                />
+              ) : (
+                <>
+                  Интервал{' '}
+                  <NumberInput
+                    value={spacing}
+                    unit="с"
+                    width={6}
+                    minValue={1}
+                    maxValue={data.spacing_max}
+                    step={0.1}
+                    stepPixelSize={5}
+                    onChange={(event, value) => {
+                      if (!Number.isFinite(value)) return;
+                      const step = roundTime(value);
+                      setSpacing(step);
+                      setLines(lines.map((line, index) => ({
+                        ...line, time: roundTime(start + index * step),
+                      })));
+                    }}
+                  />
+                </>
+              )}
+            </Stack.Item>
+          </Stack>
+          <Box mt={0.5} color="label">
+            {timing
+              ? 'Время в секундах от начала трека. Между строками нужна хотя бы секунда.'
+              : 'Одна фраза на строку. Пустые строки и [Припев] пропускаются. Изменение интервала пересчитает время всех строк.'}
+          </Box>
+        </Section>
+      </Stack.Item>
+      <Stack.Item grow minHeight={0}>
+        {!timing ? (
+          <TextArea
+            fluid
+            scrollbar
+            dontUseTabForIndent
+            height="100%"
+            value={rawText ?? lines.map((line) => line.text).join('\n')}
+            placeholder="Вставьте текст песни целиком"
+            onInput={(event, value) => {
+              setRawText(value);
+              const phrases = splitLyrics(value);
+              setLines(phrases.map((text, index) => ({
+                text,
+                time: lines[index]?.time ?? roundTime(nextTime + (index - lines.length) * spacing),
+              })));
             }}
           />
-        </Stack.Item>
-        <Stack.Item>
-          <Button
-            icon="file-export"
-            content="Экспорт JSON"
-            disabled={!in_hand}
-            onClick={() => act('export_lyrics')}
-          />
-        </Stack.Item>
-      </Stack>
-      <Box mb={1} color="label">
-        Строки сохраняются для трека до конца раунда. Экспортируйте JSON,
-        чтобы сохранить их на компьютере; импорт заменяет текущий текст.
-      </Box>
-      {!lyrics.length && <Box mb={1}>Добавьте первую строку песни.</Box>}
-      {lyrics.map((line, index) => (
-        <Stack key={index} mb={0.5} align="center">
-          <Stack.Item width={6}>
-            {line.time} с
-          </Stack.Item>
-          <Stack.Item grow style={{ overflowWrap: 'anywhere' }}>
+        ) : (
+          <Section fill scrollable>
+            {lines.map((line, index) => (
+              <Stack key={index} align="center" mb={0.5}>
+                <Stack.Item>
+                  <NumberInput
+                    value={line.time}
+                    minValue={0}
+                    maxValue={Math.max(0, data.track_seconds - 0.1)}
+                    step={0.1}
+                    stepPixelSize={5}
+                    width={6}
+                    unit="с"
+                    onChange={(event, value) => setTime(index, value)}
+                  />
+                </Stack.Item>
+                <Stack.Item grow minWidth={0}>
+                  <Input
+                    fluid
+                    value={line.text}
+                    maxLength={data.lyric_max_length}
+                    placeholder={`Строка ${index + 1}`}
+                    onInput={(event, text) => setLines(lines.map((entry, i) =>
+                      i === index ? { ...entry, text } : entry))}
+                  />
+                </Stack.Item>
+                <Stack.Item>
+                  <Button
+                    icon="trash"
+                    aria-label={`Удалить строку ${index + 1}`}
+                    tooltip="Удалить строку"
+                    onClick={() => setLines(lines.filter((entry, i) => i !== index))}
+                  />
+                </Stack.Item>
+              </Stack>
+            ))}
+            <Button
+              icon="plus"
+              content="Добавить строку"
+              disabled={lines.length >= data.lyrics_max}
+              onClick={() => setLines([...lines, { text: '', time: roundTime(nextTime) }])}
+            />
+          </Section>
+        )}
+      </Stack.Item>
+    </Stack>
+  );
+};
+
+const LiveLyrics = ({ lines, elapsed, singing }) => {
+  const next = lines.findIndex((line) => line.time > elapsed);
+  const current = next === -1 ? lines.length - 1 : next - 1;
+  return (
+    <Section fill scrollable title={singing ? 'Вы поёте' : 'Текст песни'}>
+      {!lines.length && <Box color="label">Остановите музыку, чтобы добавить текст.</Box>}
+      {lines.slice(Math.max(0, current - 1), current + 5).map((line) => (
+        <Stack
+          key={line.time}
+          align="center"
+          mb={1}
+          bold={line === lines[current]}
+          color={line === lines[current] ? 'good' : (line.time < elapsed ? 'label' : undefined)}>
+          <Stack.Item width={4}>{clock(line.time)}</Stack.Item>
+          <Stack.Item grow fontSize={line === lines[current] ? 1.4 : 1.1} style={{ overflowWrap: 'anywhere' }}>
             {line.text}
-          </Stack.Item>
-          <Stack.Item>
-            <Button
-              icon="pen"
-              tooltip="Изменить строку"
-              disabled={!editable}
-              onClick={() => {
-                setEditing(index + 1);
-                setTime(line.time);
-                setText(line.text);
-              }}
-            />
-            <Button
-              icon="trash"
-              tooltip="Удалить строку"
-              disabled={!editable}
-              onClick={() => {
-                setEditing(null);
-                act('remove_lyric', { track_id, index: index + 1 });
-              }}
-            />
           </Stack.Item>
         </Stack>
       ))}
-      {editable && (
-        <Box mt={1}>
-          <Stack mb={1} align="center">
-            <Stack.Item>
-              <NumberInput
-                value={time}
-                minValue={0}
-                maxValue={Math.max(0, track_seconds - 0.1)}
-                step={0.1}
-                stepPixelSize={10}
-                unit="с"
-                width={7}
-                onChange={(event, value) => setTime(value)}
-              />
-            </Stack.Item>
-            <Stack.Item grow>
-              <Input
-                fluid
-                value={text}
-                maxLength={lyric_max_length}
-                placeholder="%Текст строки"
-                onInput={(event, value) => setText(value)}
-              />
-            </Stack.Item>
-          </Stack>
-          <Button
-            icon={editing === null ? 'plus' : 'save'}
-            content={editing === null ? 'Добавить строку' : 'Сохранить строку'}
-            disabled={!text.trim() || text.trim() === '%'
-              || (editing === null && lyrics.length >= lyrics_max)}
-            onClick={() => {
-              act('save_lyric', { track_id, index: editing ?? 0, time, text });
-              setEditing(null);
-            }}
-          />
-          {editing !== null && (
-            <Button
-              content="Новая строка"
-              onClick={() => {
-                setEditing(null);
-                setText('%');
-                setTime(Math.min(time + 1, Math.max(0, track_seconds - 0.1)));
-              }}
-            />
-          )}
-        </Box>
-      )}
-      {!!playing && (
-        <NoticeBox mt={1}>Остановите музыку, чтобы изменить текст песни.</NoticeBox>
-      )}
     </Section>
   );
 };

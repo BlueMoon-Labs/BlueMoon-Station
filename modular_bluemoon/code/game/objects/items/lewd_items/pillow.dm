@@ -448,6 +448,8 @@ GLOBAL_DATUM_INIT(pillow_piles, /datum/pillow_pile_helper, new)
 	custom_materials = list(/datum/material/cloth = MINERAL_MATERIAL_AMOUNT*6)
 	buildstackamount = 6
 	item_chair = null
+	/// Для маппинга - выключает наложение оверлеев при false
+	var/armrest_overlay_enabled = TRUE
 
 /obj/structure/chair/pillow_small/Initialize(mapload)
 	. = ..()
@@ -463,7 +465,8 @@ GLOBAL_DATUM_INIT(pillow_piles, /datum/pillow_pile_helper, new)
 
 /obj/structure/chair/pillow_small/update_overlays()
 	. = ..()
-	. += mutable_appearance(icon, "[icon_state]_armrest", ABOVE_MOB_LAYER, src, appearance_flags = KEEP_APART)
+	if(armrest_overlay_enabled)
+		. += mutable_appearance(icon, "[icon_state]_armrest", ABOVE_MOB_LAYER, appearance_flags = KEEP_APART)
 
 /obj/structure/chair/pillow_small/AltClick(mob/user)
 	. = ..()
@@ -508,6 +511,8 @@ GLOBAL_DATUM_INIT(pillow_piles, /datum/pillow_pile_helper, new)
 	buildstacktype = /obj/item/stack/sheet/cloth
 	custom_materials = list(/datum/material/cloth = MINERAL_MATERIAL_AMOUNT*9)
 	buildstackamount = 9
+	/// Для маппинга - выключает наложение оверлеев при false
+	var/armrest_overlay_enabled = TRUE
 
 /obj/structure/bed/pillow_large/Initialize(mapload)
 	. = ..()
@@ -519,7 +524,8 @@ GLOBAL_DATUM_INIT(pillow_piles, /datum/pillow_pile_helper, new)
 
 /obj/structure/bed/pillow_large/update_overlays()
 	. = ..()
-	. += mutable_appearance(icon, "[icon_state]_armrest", ABOVE_MOB_LAYER, src, appearance_flags = KEEP_APART)
+	if(armrest_overlay_enabled)
+		. += mutable_appearance(icon, "[icon_state]_armrest", ABOVE_MOB_LAYER, appearance_flags = KEEP_APART)
 
 /obj/structure/bed/pillow_large/AltClick(mob/user)
 	. = ..()

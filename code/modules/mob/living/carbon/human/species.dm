@@ -21,6 +21,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	var/name
 	// Default color. If mutant colors are disabled, this is the color that will be used by that race.
 	var/default_color = "#FFF"
+	/// Show the body-size field in character setup even if mutant colors are not editable.
+	var/allow_custom_body_size = FALSE // Bluemoon ADD
 
 	///Whether or not the race has sexual characteristics (biological genders). At the moment this is only FALSE for skeletons and shadows
 	var/sexes = TRUE
@@ -135,6 +137,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	///Damage at which punches from this race will stun
 	var/punchstunthreshold = 10 //yes it should be to the attacked race but it's not useful that way even if it's logical
 	var/punchwoundbonus = 0 // additional wound bonus. generally zero.
+	/// Additional wound bonus from sharp unarmed attacks against a limb with no wound armor.
+	var/punch_bare_wound_bonus = 0 // Bluemoon ADD
 	///Base electrocution coefficient.  Basically a multiplier for damage from electrocutions.
 	var/siemens_coeff = 1
 	///What kind of damage overlays (if any) appear on our species when wounded? If this is "", does not add an overlay.
@@ -235,6 +239,10 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	var/override_bp_icon
 	//the icon state of the eyes this species has
 	var/eye_type = "normal"
+	/// Стили моргания, доступные расе; null - все из GLOB.blink_styles.
+	var/list/allowed_blink_styles
+	/// Стиль моргания, который раса выбирает по умолчанию.
+	var/default_blink_style = BLINK_STYLE_NORMAL
 
 	///For custom overrides for species ass images
 	var/icon/ass_image
@@ -725,7 +733,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	H.apply_overlay(HAIR_LAYER)
 
 /// The editor requests the selected, unpainted layers from the same renderer used in the world.
-/datum/species/proc/get_hair_overlays(mob/living/carbon/human/H, forced_colour, list/editable, facial = FALSE)
+/datum/species/proc/get_hair_overlays(mob/living/carbon/human/H, forced_colour, list/editable, facial = FALSE, hardlight_projection = FALSE)
 	var/obj/item/bodypart/head/HD = H.get_bodypart(BODY_ZONE_HEAD)
 	if(!HD) //Decapitated
 		return
@@ -760,9 +768,12 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		if(M.flags_inv & HIDEFACIALHAIR)
 			facialhair_hidden = TRUE
 
-	if(H.facial_hair_style && (FACEHAIR in species_traits) && (!facialhair_hidden || dynamic_fhair_suffix))
+	// Скрытые волосы строим отдельно для проекции, не меняя флаги одежды.
+	if(hardlight_projection && facialhair_hidden)
+		dynamic_fhair_suffix = ""
+	if(H.facial_hair_style && (FACEHAIR in species_traits) && (!facialhair_hidden || dynamic_fhair_suffix || hardlight_projection))
 		S = GLOB.facial_hair_styles_list[H.facial_hair_style]
-		if(S)
+		if(S && facial_hair_matches_species(H.facial_hair_style, id)) // Bluemoon EDIT
 			//List of all valid dynamic_fhair_suffixes
 			var/static/list/fextensions
 			if(!fextensions)
@@ -823,13 +834,15 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		if(M.flags_inv & HIDEHAIR)
 			hair_hidden = TRUE
 
-	if(!hair_hidden || dynamic_hair_suffix)
+	if(hardlight_projection && hair_hidden)
+		dynamic_hair_suffix = ""
+	if(!hair_hidden || dynamic_hair_suffix || hardlight_projection)
 		var/mutable_appearance/hair_overlay = mutable_appearance(layer = -HAIR_LAYER)
 		hair_overlay.category = "HEAD"
 		var/mutable_appearance/gradient_overlay = mutable_appearance(layer = -HAIR_LAYER)
 		gradient_overlay.category = "HEAD"
-		if(!hair_hidden && !H.getorgan(/obj/item/organ/brain) && !H.GetComponent(/datum/component/dullahan)) //Applies the debrained overlay if there is no brain (ignore if they are dullahan)
-			if(!(NOBLOOD in species_traits))
+		if((!hair_hidden || hardlight_projection) && !H.getorgan(/obj/item/organ/brain) && !H.GetComponent(/datum/component/dullahan)) // Без мозга в обычном рендере показываем соответствующий спрайт.
+			if(!hardlight_projection && !(NOBLOOD in species_traits))
 				hair_overlay.icon = 'icons/mob/human_parts.dmi'
 				hair_overlay.icon_state = "debrained"
 
@@ -900,7 +913,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 									temp = note_icon_alloc_failure("градиент волос [gradient.icon_state] поверх [hair_state]", icon_error)
 							gradient_overlay.icon = temp
 							gradient_overlay.color = "#" + grad_color
-						else if(!editable)
+						else if(!editable && !hardlight_projection)
 							grad_style = null
 							H.grad_style = null
 
@@ -929,6 +942,14 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			standing += gradient_overlay
 	return standing
 
+/// Разрешён ли расе выбранный стиль моргания.
+/datum/species/proc/can_blink_style(style)
+	if(!style)
+		return FALSE
+	if(!allowed_blink_styles)
+		return (style in GLOB.blink_styles)
+	return (style in allowed_blink_styles)
+
 /datum/species/proc/handle_body(mob/living/carbon/human/H, block_recursive_calls = FALSE)
 	H.remove_overlay(BODY_LAYER)
 
@@ -950,42 +971,72 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			standing += lip_overlay
 
 		// eyes
-		if(!(NOEYES in species_traits))
-			var/has_eyes = H.getorganslot(ORGAN_SLOT_EYES) || HAS_TRAIT(H, TRAIT_DULLAHAN) // if they are a dullahan just assume eyes exist
-			if(!has_eyes)
+		// У видов с NOEYES глаза нарисованы прямо в спрайте головы, но веки для моргания всё равно нужны.
+		var/hide_eye_overlay = (NOEYES in species_traits)
+		var/obj/item/organ/eyes/eyes_organ = H.getorganslot(ORGAN_SLOT_EYES)
+		var/has_eyes = eyes_organ || HAS_TRAIT(H, TRAIT_DULLAHAN) // if they are a dullahan just assume eyes exist
+		if(!has_eyes)
+			if(!hide_eye_overlay)
 				standing += mutable_appearance('icons/mob/eyes.dmi', "eyes_missing", -BODY_LAYER)
+		else
+			var/left_state = DEFAULT_LEFT_EYE_STATE
+			var/right_state = DEFAULT_RIGHT_EYE_STATE
+			if(eye_type in GLOB.eye_types)
+				left_state = "[eye_type]_left_eye"
+				right_state = "[eye_type]_right_eye"
+			/*BLUEMOON REMOVAL START - EYES
+			var/mutable_appearance/left_eye = mutable_appearance('icons/mob/eyes.dmi', left_state, -BODY_LAYER)
+			var/mutable_appearance/right_eye = mutable_appearance('icons/mob/eyes.dmi', right_state, -BODY_LAYER)
+			BLUEMOON REMOVAL END - EYES*/
+			//BLUEMON ADD - EYES. Это грубый костыль, чтобы не нужно было изменять оригинальный dmi файл
+			var/eye_icon = 'modular_bluemoon/icons/mob/eyes.dmi' // Bluemoon EDIT
+			if(eye_type == "vox") // Bluemoon ADD: Donor eye sockets use their own positions; the colors remain editable.
+				eye_icon = get_vox_body_model_eye_icon(H, HD) || eye_icon
+			var/mutable_appearance/left_eye = mutable_appearance(eye_icon, left_state, -BODY_LAYER)
+			var/mutable_appearance/right_eye = mutable_appearance(eye_icon, right_state, -BODY_LAYER)
+			//BLUEMON END - EYES. Туда скопированы оригинальные глаза. Если сплюрт добавит новые, нужно добавить их и сюда.
+			//bro tip: можно сделать так, чтобы если не находил глаза в оригинале, ссылался на новый файл. Но автору не хватило сил
+			left_eye.category = "HEAD"
+			right_eye.category = "HEAD"
+			var/eyelid_color = eyes_organ?.eyelid_color
+			if(length(eyelid_color))
+				eyelid_color = "#[eyelid_color]"
 			else
-				var/left_state = DEFAULT_LEFT_EYE_STATE
-				var/right_state = DEFAULT_RIGHT_EYE_STATE
-				if(eye_type in GLOB.eye_types)
-					left_state = "[eye_type]_left_eye"
-					right_state = "[eye_type]_right_eye"
-				/*BLUEMOON REMOVAL START - EYES
-				var/mutable_appearance/left_eye = mutable_appearance('icons/mob/eyes.dmi', left_state, -BODY_LAYER)
-				var/mutable_appearance/right_eye = mutable_appearance('icons/mob/eyes.dmi', right_state, -BODY_LAYER)
-				BLUEMOON REMOVAL END - EYES*/
-				//BLUEMON ADD - EYES. Это грубый костыль, чтобы не нужно было изменять оригинальный dmi файл
-				var/mutable_appearance/left_eye = mutable_appearance('modular_bluemoon/icons/mob/eyes.dmi', left_state, -BODY_LAYER)
-				var/mutable_appearance/right_eye = mutable_appearance('modular_bluemoon/icons/mob/eyes.dmi', right_state, -BODY_LAYER)
-				//BLUEMON END - EYES. Туда скопированы оригинальные глаза. Если сплюрт добавит новые, нужно добавить их и сюда.
-				//bro tip: можно сделать так, чтобы если не находил глаза в оригинале, ссылался на новый файл. Но автору не хватило сил
-				left_eye.category = "HEAD"
-				right_eye.category = "HEAD"
-				if((EYECOLOR in species_traits) && has_eyes)
-					left_eye.color = "#[H.left_eye_color]"
-					right_eye.color = "#[H.right_eye_color]"
-				if(OFFSET_EYES in offset_features)
-					left_eye.pixel_x += offset_features[OFFSET_EYES][1]
-					left_eye.pixel_y += offset_features[OFFSET_EYES][2]
-					right_eye.pixel_x += offset_features[OFFSET_EYES][1]
-					right_eye.pixel_y += offset_features[OFFSET_EYES][2]
+				eyelid_color = HD.get_eyelid_color()
+			if(!length(eyelid_color))
+				// У синтетиков и видов без тона кожи цвет век всё равно нужен, иначе моргание молча отключается.
+				eyelid_color = SKINTONE2HEX(H.skin_tone)
+			if(!length(eyelid_color))
+				eyelid_color = "#ffffff"
+			// Глаза закрыты, когда носитель без сознания или мёртв.
+			var/eyes_closed = eyes_organ?.blink_enabled && eyelid_color && H.stat >= UNCONSCIOUS
+			if(eyes_closed)
+				// Затемнённый цвет кожи читается как опущенное веко.
+				var/list/closed_color = rgb2num(eyelid_color)
+				left_eye.color = rgb(closed_color[1] * 0.85, closed_color[2] * 0.85, closed_color[3] * 0.85)
+				right_eye.color = left_eye.color
+			else if((EYECOLOR in species_traits) && has_eyes)
+				left_eye.color = "#[H.left_eye_color]"
+				right_eye.color = "#[H.right_eye_color]"
+			if(OFFSET_EYES in offset_features)
+				left_eye.pixel_x += offset_features[OFFSET_EYES][1]
+				left_eye.pixel_y += offset_features[OFFSET_EYES][2]
+				right_eye.pixel_x += offset_features[OFFSET_EYES][1]
+				right_eye.pixel_y += offset_features[OFFSET_EYES][2]
+			if(!hide_eye_overlay)
 				standing += left_eye
 				standing += right_eye
-				// Свечение глаз — pixel-accurate glow copying the eye's exact icon/state/pixels
-				// via emissive_copy (BlueMoon white emissive convention against the lighting mask)
-				if(has_emissive_part(H.dna?.features, "eyes"))
-					standing += emissive_copy(left_eye, offset_spokesman = H)
-					standing += emissive_copy(right_eye, offset_spokesman = H)
+			if(eyes_organ && !eyes_closed)
+				var/list/eyelids = eyes_organ.get_eyelid_overlays(H, left_eye, right_eye, eyelid_color)
+				if(LAZYLEN(eyelids))
+					standing += eyelids
+			else if(eyes_organ)
+				eyes_organ.stop_blinking()
+			// Свечение глаз — pixel-accurate glow copying the eye's exact icon/state/pixels
+			// via emissive_copy (BlueMoon white emissive convention against the lighting mask)
+			if(!hide_eye_overlay && !eyes_closed && has_emissive_part(H.dna?.features, "eyes"))
+				standing += emissive_copy(left_eye, offset_spokesman = H)
+				standing += emissive_copy(right_eye, offset_spokesman = H)
 
 	if(H.nail_style && H.get_num_arms(FALSE))
 		var/mutable_appearance/nail_overlay = mutable_appearance('modular_splurt/icons/mobs/nails.dmi', "nails", -NAIL_POLISH_LAYER)
@@ -1001,6 +1052,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 // MARK: handle_mutant_bodyparts
 /datum/species/proc/handle_mutant_bodyparts(mob/living/carbon/human/H, forced_colour, block_recursive_calls = FALSE, edit_part, list/editable)
 	var/list/bodyparts_to_add = mutant_bodyparts.Copy()
+	if(isvox(H) && !H.get_bodypart(BODY_ZONE_TAIL)) // Bluemoon ADD: Keep the chosen tail style for reattachment, but do not draw it.
+		bodyparts_to_add -= list("mam_tail", "tail_lizard", "waggingtail_lizard", wagging_type)
 	H.cleanup_overlays()
 	if(!length(mutant_bodyparts))
 		return
@@ -1023,7 +1076,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 				S = reference_list[H.dna.features[transformed_part]]
 			else
 				S = reference_list[H.dna.features[mutant_part]]
-			if(!S || S.is_not_visible(H, tauric) && !((S.mutant_part_string || transformed_part || mutant_part) in H.layers_for_apply_effect))
+			if(!S || S.is_not_visible(H, tauric) && !H.get_bodypart_effect_params(S.mutant_part_string || transformed_part || mutant_part))
 				bodyparts_to_add -= mutant_part
 
 	if(handle_digitigrade(H.bodyparts, H, tauric)) //Если хоть один бодипарт будет digi, то true. Если ни один - false
@@ -1109,7 +1162,10 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			var/tertiary_string = advanced_color_system ? "[mutant_string]_tertiary" : "mcolor3"
 			//failsafe: if there's no value for any of these, set it to white
 			if(!H.dna.features[primary_string])
-				H.dna.features[primary_string] = advanced_color_system ? H.dna.features["mcolor"] : "FFFFFF"
+				if(advanced_color_system && isvox(H) && mutant_string == "tail") // Bluemoon ADD: Хвосты вокса используют отдельный цвет хвоста.
+					H.dna.features[primary_string] = get_vox_tail_color(H.dna.features, FALSE)
+				else
+					H.dna.features[primary_string] = advanced_color_system ? H.dna.features["mcolor"] : "FFFFFF"
 			if(!H.dna.features[secondary_string])
 				H.dna.features[secondary_string] = advanced_color_system ? H.dna.features["mcolor2"] : "FFFFFF"
 			if(!H.dna.features[tertiary_string])
@@ -1123,6 +1179,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 						if(MUTCOLORS)
 							if(fixed_mut_color)
 								accessory_overlay.color = "#[fixed_mut_color]"
+							else if(isvox(H) && mutant_string == "tail") // Bluemoon ADD: Хвосты вокса используют свой цвет, независимый от красителя тела.
+								accessory_overlay.color = "#[get_vox_tail_color(H.dna.features, advanced_color_system)]"
 							else
 								accessory_overlay.color = "#[H.dna.features[primary_string]]"
 						if(MUTCOLORS2)
@@ -1367,7 +1425,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	return
 
 /datum/species/proc/can_equip(obj/item/I, slot, disable_warning, mob/living/carbon/human/H, bypass_equip_delay_self = FALSE, clothing_check = FALSE, list/return_warning)
-	if(istype(I, /obj/item/radio/headset) && (slot in list(ITEM_SLOT_EARS_LEFT, ITEM_SLOT_EARS_RIGHT)) && isrobotic(H) && !H.synth_outfit_equipping)
+	if(istype(I, /obj/item/radio/headset) && (slot in list(ITEM_SLOT_EARS_LEFT, ITEM_SLOT_EARS_RIGHT)) && (isrobotic(H) || H.synth_radio) && !H.synth_outfit_equipping)
 		if(return_warning)
 			return_warning[1] = span_warning("Синтетики используют встроенную радиосистему, гарнитура им не нужна.")
 		return FALSE
@@ -1904,7 +1962,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		return TRUE
 	else
 
-		var/atk_verb = user.dna.species.attack_verb
+		var/datum/species/attacker_species = user.dna.species // Bluemoon ADD: harm() is dispatched through the target's species.
+		var/atk_verb = attacker_species.attack_verb // Bluemoon EDIT
 		var/can_kick = user.get_num_supporting_limbs() > 0
 		if(atk_verb == ATTACK_EFFECT_KICK && !can_kick)
 			atk_verb = ATTACK_EFFECT_PUNCH
@@ -1987,13 +2046,15 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			target.apply_damage(damage*1.5, attack_type, affecting, armor_block, wound_bonus = punchwoundbonus)
 			target.apply_damage(damage*0.5, STAMINA, affecting, armor_block)
 			log_combat(user, target, "kicked")
-		else if(HAS_TRAIT(user, TRAIT_MAULER)) // mauler punches deal 1.2x raw damage but nstam
-			target.apply_damage(damage*1.2, attack_type, affecting, armor_block, wound_bonus = punchwoundbonus)
-			log_combat(user, target, "punched (mauler)")
-		else //other attacks deal full raw damage + 2x in stamina damage
-			target.apply_damage(damage, attack_type, affecting, armor_block, wound_bonus = punchwoundbonus)
-			target.apply_damage(damage*2, STAMINA, affecting, armor_block)
-			log_combat(user, target, "punched")
+		else // Bluemoon EDIT: Both versions of a hand strike use the same sharpness and wound rules.
+			var/sharpness = attacker_species.get_unarmed_attack_sharpness(user, atk_verb)
+			var/bare_wound_bonus = sharpness ? attacker_species.punch_bare_wound_bonus : 0
+			var/punch_damage_type = sharpness ? attacker_species.attack_type : attack_type
+			var/mauler = HAS_TRAIT(user, TRAIT_MAULER)
+			target.apply_damage(mauler ? damage * 1.2 : damage, punch_damage_type, affecting, armor_block, wound_bonus = punchwoundbonus, bare_wound_bonus = bare_wound_bonus, sharpness = sharpness)
+			if(!mauler)
+				target.apply_damage(damage * 2, STAMINA, affecting, armor_block)
+			log_combat(user, target, mauler ? "punched (mauler)" : "punched")
 
 		if((target.stat != DEAD) && damage >= user.dna.species.punchstunthreshold)
 			if((punchedstam > 50) && prob(punchedstam*0.5)) //If our punch victim has been hit above the threshold, and they have more than 50 stamina damage, roll for stun, probability of 1% per 2 stamina damage
@@ -2018,6 +2079,9 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 
 		else if(!(target.mobility_flags & MOBILITY_STAND))
 			target.forcesay(GLOB.hit_appends)
+
+/datum/species/proc/get_unarmed_attack_sharpness(mob/living/carbon/human/user, attack_verb) // Bluemoon ADD
+	return SHARP_NONE
 
 /datum/species/proc/spec_unarmedattacked(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	return
@@ -2554,6 +2618,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 				def_zone = BODY_ZONE_CHEST
 			BP = H.get_bodypart(check_zone(def_zone))
 		if(!BP)
+			if(def_zone == BODY_ZONE_TAIL) // Bluemoon ADD: A missing tail must not redirect the blow to another limb.
+				return FALSE
 			BP = H.bodyparts[1]
 
 	switch(damagetype)

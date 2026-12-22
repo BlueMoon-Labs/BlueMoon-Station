@@ -97,6 +97,8 @@
 		var/turf/targetloc = location_atom
 		stored_pet = new selected_pet(targetloc) //stores reference to the pet to be able to do the recall
 		stored_pet.name = new_name //Apply the customized name
+		// питомец ручной: крупного можно оседлать (мелкого отсекает проверка размера)
+		stored_pet.tame = TRUE
 
 		// smoke & message effect
 		loc.visible_message("<span class='warning'>\The [src] opens, [stored_pet.name] suddenly appearing!</span>")

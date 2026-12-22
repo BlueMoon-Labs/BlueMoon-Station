@@ -48,7 +48,6 @@ NOTE: there are two lists of areas in the end of this file: centcom and station 
 /area/admin
 	name = "Admin room"
 	icon_state = "start"
-	sound_environment = SOUND_ENVIRONMENT_NONE
 
 /area/space
 	icon_state = "space"
@@ -79,14 +78,12 @@ NOTE: there are two lists of areas in the end of this file: centcom and station 
 	requires_power = FALSE
 	dynamic_lighting = DYNAMIC_LIGHTING_DISABLED
 	has_gravity = STANDARD_GRAVITY
-	sound_environment = SOUND_ENVIRONMENT_NONE
 
 
 /area/testroom
 	requires_power = FALSE
 	name = "Test Room"
 	icon_state = "storage"
-	sound_environment = SOUND_ENVIRONMENT_ROOM
 
 //EXTRA
 
@@ -1700,10 +1697,12 @@ NOTE: there are two lists of areas in the end of this file: centcom and station 
 
 /area/station/cargo/bitrunning
 	name = "Bitrunning"
+	icon_state = "bit_den"
 
 /area/station/cargo/bitrunning/den
 	name = "Bitrunning Den"
 	desc = "Офис битраннеров, здесь хранится их снаряжение."
+	icon_state = "bit_den"
 
 /area/cargo/qm/private
 	name = "Quartermaster's Private Quarters"

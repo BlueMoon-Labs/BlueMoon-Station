@@ -488,6 +488,7 @@
 #include "heretic_preparation.dm"
 #include "heretic_onboarding.dm"
 #include "inducer_magazine.dm"
+#include "inhand_sprites.dm"
 #include "integrated_circuit_list_refs.dm"
 #include "interaction_contained_mobs.dm"
 #include "interaction_menu_payload.dm"
@@ -595,6 +596,7 @@
 #include "monowire_shield.dm"
 #include "nightshift.dm"
 #include "northstar.dm"
+#include "npc_label_hat.dm"
 #include "ntnet_responses.dm"
 // #include "ntnetwork_tests.dm"
 // #include "outfit_sanity.dm"
@@ -679,6 +681,7 @@
 #include "signal_teardown.dm"
 #include "sky_event_pacifism.dm"
 // #include "siunit.dm"
+#include "slime_extract_rainbow.dm"
 #include "slippery_worn_items.dm"
 #include "sort_tim.dm"
 #include "sound_file_formats.dm"
@@ -785,6 +788,7 @@
 #include "effect_system_cleanup.dm"
 #include "fov_hearers.dm"
 #include "gc_refcount.dm"
+#include "pacified_fauna.dm"
 #include "pet_capsule_recall.dm"
 #include "ghost_role_limbs.dm"
 #include "gravity_deferred_update.dm"
@@ -810,6 +814,16 @@
 #include "vote_player_start.dm"
 #include "vox_announcement_preload.dm"
 #include "vox_balance.dm"
+// Bluemoon ADD
+#include "../../../modular_bluemoon/code/modules/food_and_drinks/food/vox_diet_tests.dm"
+// Bluemoon ADD
+#include "../../../modular_bluemoon/code/modules/mob/dead/new_player/sprite_accesories/vox_facial_hair_tests.dm"
+// Bluemoon ADD
+#include "../../../modular_bluemoon/code/modules/mob/living/carbon/human/vox_claw_tests.dm"
+// Bluemoon ADD
+#include "../../../modular_bluemoon/code/modules/mob/living/carbon/human/vox_emote_tests.dm"
+// Bluemoon ADD
+#include "../../../modular_bluemoon/code/modules/surgery/vox_tail_tests.dm"
 #include "wizard_event_costs.dm"
 #include "hud_screen_lifecycle.dm"
 #include "icon_alloc_guard.dm"

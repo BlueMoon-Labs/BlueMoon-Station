@@ -13,7 +13,7 @@
 
 /obj/machinery/abductor/console
 	name = "abductor console"
-	desc = "Ship command center."
+	desc = "Командный центр корабля."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "console"
 	density = TRUE

@@ -71,6 +71,8 @@
 	TEST_ASSERT_EQUAL(mount.stat, DEAD, "test premise: корги должен умереть")
 	TEST_ASSERT(!QDELETED(mount), "test premise: труп корги должен остаться")
 	TEST_ASSERT_NULL(rider.buckled, "Седок остался на трупе скакуна")
+	mount.MouseDrop_T(rider, rider)
+	TEST_ASSERT_NULL(rider.buckled, "На труп скакуна удалось сесть повторно")
 
 /// Без рук транспорт не водят: ни безрукий персонаж, ни мышь.
 /datum/unit_test/vehicle_needs_driver_arms

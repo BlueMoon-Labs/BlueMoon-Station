@@ -17,6 +17,9 @@
 		"bark_speed" = "scalar",
 		"bark_variance" = "scalar",
 		"bgstate" = "scalar",
+		"blink_enabled" = "scalar",
+		"blink_speed" = "scalar",
+		"blink_style" = "scalar",
 		"blood_color" = "scalar",
 		"blood_type" = "scalar",
 		"body_is_always_random" = "scalar",
@@ -44,6 +47,7 @@
 		"extreme_harm" = "scalar",
 		"extreme_pref" = "scalar",
 		"eye_type" = "scalar",
+		"eyelid_color" = "scalar",
 		"facial_hair_color" = "scalar",
 		"facial_hair_paint" = "hair_paint",
 		"facial_style_name" = "scalar",
@@ -159,6 +163,11 @@
 		"feature_vag_shape" = "scalar",
 		"feature_vag_stuffing" = "scalar",
 		"feature_vag_visibility" = "scalar",
+		"feature_vox_torso" = "scalar", // Bluemoon ADD
+		"feature_vox_body_color" = "scalar", // Bluemoon ADD
+		"feature_vox_limb_color" = "scalar", // Bluemoon ADD
+		"feature_vox_tail_color" = "scalar", // Bluemoon ADD
+		"feature_vox_paradise_skin_tone" = "scalar", // Bluemoon legacy: accepted on import and migrated to the scale colour.
 		"feature_wings_color" = "scalar",
 		"feature_womb_fluid" = "fluid",
 		"feature_xeno_dors" = "scalar",
@@ -212,6 +221,7 @@
 		"pregnancy_inflation" = "scalar",
 		"real_name" = "name",
 		"right_eye_color" = "scalar",
+		"rig_hardlight_layers" = "list",
 		"security_records" = "encoded",
 		"sexual_potency" = "scalar",
 		"shirt_color" = "scalar",

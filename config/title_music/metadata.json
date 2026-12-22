@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "tracks": {
+    "ax_and_the_hatchetmen - hotel_room.ogg": {
+      "analyzer": 1,
+      "artist": "Ax and the Hatchetmen",
+      "cover": "ax_and_the_hatchetmen - hotel_room.jpg",
+      "mtime_ns": 1797436696127816100,
+      "sha256": "ae39062d03d2caa9dd3c74d59cc7b3c185663708a2d4c0c19bf49c849d48d4e4",
+      "size": 2487604,
+      "title": "Hotel Room"
+    },
+    "cupsize - neudobno.ogg": {
+      "analyzer": 1,
+      "artist": "CUPSIZE",
+      "cover": "cupsize - neudobno.jpg",
+      "mtime_ns": 1797436696148851000,
+      "sha256": "1738a4eeeaea737f25125c29117fe56798975d16e4bf963a2e0cc75cc29bc391",
+      "size": 4703385,
+      "title": "неудобно"
+    },
+    "finne - my_moon_my_man.ogg": {
+      "analyzer": 1,
+      "artist": "FINNE",
+      "cover": "finne - my_moon_my_man.jpg",
+      "mtime_ns": 1797436696169432800,
+      "sha256": "5de3366abbc51c2bdfccb5e46eb1a165c166df18173de3505f8bd338164b1af8",
+      "size": 3449249,
+      "title": "My Moon My Man"
+    },
+    "joji - sanctuary.ogg": {
+      "analyzer": 1,
+      "artist": "Joji",
+      "cover": "joji - sanctuary.jpg",
+      "mtime_ns": 1797436696185968000,
+      "sha256": "3fe66d7394ac188b66486b9b243c1a8f0fbb5d88aec006394778729b3129a61a",
+      "size": 3227923,
+      "title": "Sanctuary"
+    },
+    "valentin_strykalo - bespolezno.ogg": {
+      "analyzer": 1,
+      "artist": "Валентин Стрыкало",
+      "cover": "valentin_strykalo - razvlechenie.jpg",
+      "mtime_ns": 1797436696225604800,
+      "sha256": "b7977f0b8e3074b2253a38e8d0b4b4bc5d90b52722fcab632a370b90cc75ea0e",
+      "size": 7145069,
+      "title": "Бесполезно"
+    },
+    "valentin_strykalo - teni.ogg": {
+      "analyzer": 1,
+      "artist": "Валентин Стрыкало",
+      "cover": "valentin_strykalo - razvlechenie.jpg",
+      "mtime_ns": 1797436696265232700,
+      "sha256": "fbedd68997142f47bd6a3408f415b27b9f6b5df71ae2a1fefd2f2e1a3bc6aa1c",
+      "size": 6758147,
+      "title": "Тени"
+    }
+  }
+}

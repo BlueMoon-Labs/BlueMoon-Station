@@ -3,7 +3,7 @@
 	name = "Cellular Degeneration"
 	max_stages = 5
 	stage_prob = 0.5
-	cure_text = "Резадон, мутадон для продления или смерть."
+	cure_text = "Rezadone, Mutadone for prolonging, or death."
 	agent = "Сильное генетическое повреждение"
 	viable_mobtypes = list(/mob/living/carbon/human)
 	desc = @"Если не лечить, субъект [REDACTED]!"

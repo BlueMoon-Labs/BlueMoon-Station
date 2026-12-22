@@ -3,6 +3,7 @@
 #define APPEARANCE_PAINT_EMPTY "------"
 #define APPEARANCE_PAINT_ERASED "......"
 #define APPEARANCE_PAINT_CACHE_LIMIT 128
+#define GENITAL_PAINT_MAX_SPRITE_LENGTH 256
 
 /// Stored in top-first rows. An empty cell keeps the native pixel; an erased cell clears it.
 /proc/appearance_paint_frames(list/submitted, width, height, allow_legacy = FALSE)
@@ -245,7 +246,26 @@
 	// Рисунок привязан к виду и стилю части тела и сохраняется при смене пола или модели тела.
 	return paint && paint["style"] == style && paint["species"] == "[character.dna.species.type]" && !appearance_paint_banned(resolve_mob_ban_ckey(character))
 
-/proc/appearance_paint_record(list/paint, list/styles)
+/proc/genital_paint_key(organ_slot, aroused)
+	return aroused ? "[organ_slot]_aroused" : organ_slot
+
+// Передний и задний слои одного спрайта используют общий рисунок.
+/proc/genital_paint_state_prefix(state)
+	return copytext(state, 1, findlasttext(state, "_") + 1)
+
+/proc/apply_genital_paint(image/base, image/nipples, list/paint)
+	if(!icon_exists(base.icon, base.icon_state))
+		return
+	var/state_prefix = genital_paint_state_prefix(base.icon_state)
+	if(paint["sprite"] != "[base.icon]|[state_prefix]")
+		return
+	// Новые пиксели рисуем один раз. У тавров бывает только задний слой.
+	var/add_pixels = base.layer == -GENITALS_FRONT_LAYER || !icon_exists(base.icon, "[state_prefix]FRONT")
+	appearance_paint_apply(base, paint, add_pixels)
+	if(nipples && icon_exists(nipples.icon, nipples.icon_state))
+		appearance_paint_apply(nipples, paint, add_pixels = FALSE)
+
+/proc/appearance_paint_record(list/paint, list/styles, genital = FALSE)
 	if(!islist(paint) || !istext(paint["style"]) || !styles?[paint["style"]] || !istext(paint["species"]) || !ispath(text2path(paint["species"]), /datum/species))
 		return null
 	var/list/geometry = appearance_paint_geometry(paint["width"], paint["height"], paint["x"], paint["y"])
@@ -257,6 +277,10 @@
 	geometry["style"] = paint["style"]
 	geometry["species"] = paint["species"]
 	geometry["model"] = paint["model"] == FEMALE ? FEMALE : MALE
+	if(genital)
+		if(!istext(paint["sprite"]) || !ISINRANGE(length(paint["sprite"]), 1, GENITAL_PAINT_MAX_SPRITE_LENGTH))
+			return null
+		geometry["sprite"] = paint["sprite"]
 	return appearance_paint_finish(geometry, frames)
 
 /proc/appearance_paint_accessory_records(list/records)
@@ -266,6 +290,17 @@
 			var/list/paint = appearance_paint_record(records[part], GLOB.mutant_reference_list[part])
 			if(paint)
 				result[part] = paint
+		var/list/shapes = genital_sprite_lists()
+		for(var/organ_slot in shapes)
+			var/list/paint = appearance_paint_record(records[organ_slot], shapes[organ_slot], genital = TRUE)
+			if(paint)
+				result[organ_slot] = paint
+			var/key = genital_paint_key(organ_slot, TRUE)
+			var/list/aroused = appearance_paint_record(records[key], shapes[organ_slot], genital = TRUE)
+			if(aroused)
+				var/datum/sprite_accessory/accessory = shapes[organ_slot][aroused["style"]]
+				if(accessory.alt_aroused)
+					result[key] = aroused
 	return result
 
 /// Body marking entries own their drawing, so reordering or removing a row carries its art with it.
@@ -305,3 +340,4 @@
 #undef APPEARANCE_PAINT_EMPTY
 #undef APPEARANCE_PAINT_ERASED
 #undef APPEARANCE_PAINT_CACHE_LIMIT
+#undef GENITAL_PAINT_MAX_SPRITE_LENGTH

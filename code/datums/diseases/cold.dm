@@ -1,7 +1,7 @@
 /datum/disease/cold
 	name = "The Cold"
 	max_stages = 3
-	cure_text = "Отдых и спейсациллин"
+	cure_text = "Rest & Spaceacillin"
 	cures = list(/datum/reagent/medicine/spaceacillin)
 	agent = "XY-rhinovirus"
 	viable_mobtypes = list(/mob/living/carbon/human, /mob/living/carbon/monkey)
@@ -11,6 +11,8 @@
 
 /datum/disease/cold/stage_act()
 	..()
+	if(QDELETED(src) || carrier || QDELETED(affected_mob))
+		return
 	switch(stage)
 		if(2)
 			if(affected_mob.lying && prob(40))  //changed FROM prob(10) until sleeping is fixed

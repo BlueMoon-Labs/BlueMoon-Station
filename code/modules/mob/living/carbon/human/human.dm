@@ -256,7 +256,7 @@
 										var/list/major_entries = list()
 										for(var/datum/data/crime/c in R.fields["ma_crim"])
 											major_entries += "<b>[html_encode(c.crimeName)]</b><br>[html_encode(c.crimeDetails)]<br><span class='examine_meta'>Добавившее лицо: [html_encode(c.author)]. Время: [html_encode(c.time)]</span>"
-										var/list/sec_rows = list("Статус" = examine_record_text(R.fields["criminal"]), "Заметки" = examine_spoiler("Показать", examine_record_text(R.fields["notes"]), 100))
+										var/list/sec_rows = list("Статус" = examine_record_text(R.fields["criminal"]), "Заметки" = examine_spoiler("Показать", R.formatted_notes(), 100))
 										to_chat(usr, examine_box("Записи СБ: [html_encode(R.fields["name"])]", examine_table(sec_rows) + examine_box("Малые правонарушения", examine_entries(minor_entries, "Нет записей."), FALSE) + examine_box("Крупные правонарушения", examine_entries(major_entries, "Нет записей."), FALSE)))
 									return
 								if(href_list["add_crime"])
@@ -372,7 +372,7 @@
 				"ДНК" = examine_record_text(R.fields["b_dna"]),
 				"Незнач. ограничения" = "[examine_record_text(R.fields["mi_dis"])]<br>[span_examine_meta(examine_record_text(R.fields["mi_dis_d"]))]",
 				"Серьёзные ограничения" = "[examine_record_text(R.fields["ma_dis"])]<br>[span_examine_meta(examine_record_text(R.fields["ma_dis_d"]))]",
-				"Заметки" = examine_spoiler("Показать", examine_record_text(R.fields["notes"]), 100))
+				"Заметки" = examine_spoiler("Показать", R.formatted_notes(), 100))
 			to_chat(usr, examine_box("Медицинская запись", "<div class='examine_medical_record'>[examine_table(record_rows)]</div><div class='examine_record_actions'><a href='?src=[UID()];medrecordComment=`'>\[Просмотреть комментарии\]</a></div>"))
 
 	if(href_list["medrecordComment"])
@@ -891,7 +891,7 @@
 /// and their twelve get_bodypart() scans.
 /mob/living/carbon/human/proc/get_healthdoll_cache_key(ui_style)
 	if(stat == DEAD)
-		return "dead"
+		return get_bodypart(BODY_ZONE_TAIL) ? "dead-vox-tail" : "dead" // Bluemoon EDIT
 	var/hide_damage = (hal_screwyhud == SCREWYHUD_HEALTHY)
 	var/list/limb_states = list()
 	for(var/obj/item/bodypart/limb as anything in bodyparts)
@@ -907,6 +907,10 @@
 		var/icon_num = hide_damage ? 0 : limb.get_healthdoll_state()
 		if(istype(limb, /obj/item/bodypart/l_leg/naga_tail))
 			continue
+		if(istype(limb, /obj/item/bodypart/vox_tail)) // Bluemoon ADD
+			var/obj/item/bodypart/vox_tail/tail = limb
+			. += tail.get_doll_overlay(hide_damage)
+			continue
 		if(icon_num)
 			. += get_healthdoll_appearance(doll_icons, "[limb.body_zone][icon_num]")
 	for(var/zone in get_missing_limbs())
@@ -914,6 +918,8 @@
 			continue
 		. += get_healthdoll_appearance(doll_icons, "[zone]6")
 	for(var/zone in get_disabled_limbs())
+		if(zone == BODY_ZONE_TAIL) // Bluemoon ADD: Draw the disabled tail through the tail-specific overlay above.
+			continue
 		if(HAS_TRAIT(src, TRAIT_NAGA_ANATOMY) && (zone == BODY_ZONE_L_LEG || zone == BODY_ZONE_R_LEG))
 			continue
 		. += get_healthdoll_appearance(doll_icons, "[zone]7")
@@ -927,6 +933,8 @@
 	// сдвинулась с прошлого вызова, перерисовывать нечего.
 	var/stamina_amount = getStaminaLoss()
 	var/hud_signature = "[health];[maxHealth];[stamina_amount];[stat];[hal_screwyhud];[hud_used.ui_style]"
+	if(isvox(src)) // Bluemoon ADD: Losing a healthy tail does not change the total health signature.
+		hud_signature += ";[get_vox_tail_hud_state()]"
 	//пустой doll_cache_key = хелсдолл только что создан (пересборка HUD) и обязан
 	//быть отрисован, даже если цифры не менялись
 	var/atom/movable/screen/healthdoll/existing_doll = hud_used.healthdoll
@@ -976,6 +984,9 @@
 				else
 					doll.icon = HAS_TRAIT(src, TRAIT_NAGA_ANATOMY) ? NAGA_DOLL_ICON : ui_style_modular(hud_used.ui_style, "health")
 					doll.icon_state = "healthdoll_DEAD"
+					var/obj/item/bodypart/vox_tail/tail = get_bodypart(BODY_ZONE_TAIL) // Bluemoon ADD
+					if(istype(tail))
+						doll.add_overlay(tail.get_doll_overlay(dead = TRUE))
 
 		hud_used.staminas?.update_icon_state()
 		hud_used.staminabuffer?.mark_dirty()
@@ -1162,7 +1173,7 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 		return
 	if(istype(target, /mob/living/simple_animal))
 		var/mob/living/simple_animal/rideable = target
-		if(rideable.can_buckle && rideable.tame && rideable != src && !src.buckled)
+		if(rideable.can_buckle && rideable.is_tame_for_riding() && rideable != src && !src.buckled)
 			rideable.prepare_riding()
 			if(rideable.mouse_buckle_handling(src, user))
 				return
@@ -1686,26 +1697,35 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 
 
 /mob/living/carbon/human/proc/handle_synth_battery_interaction(obj/item/I, mob/user)
-	if(!isrobotic(src) || !I)
+	if((!isrobotic(src) && !synth_radio) || !I)
 		return FALSE
 	if(lying && surgeries.len)
 		return FALSE
 
 	if(I.tool_behaviour == TOOL_SCREWDRIVER)
 		var/open_head = user.zone_selected == BODY_ZONE_HEAD
+		if(!open_head && !isrobotic(src))
+			return FALSE
+		var/panel_zone = open_head ? BODY_ZONE_HEAD : BODY_ZONE_CHEST
 		var/target_open = open_head ? synth_head_panel_open : battery_panel_open
-		if(!target_open)
-			if(open_head)
-				if(!synth_radio)
-					to_chat(user, span_warning("Встроенное радио не установлено - панели ключей нет."))
-					return TRUE
-				if(head)
-					to_chat(user, span_warning("Сначала снимите головной убор."))
-					return TRUE
-			else if(w_uniform || wear_suit)
-				to_chat(user, span_warning("Снимите униформу и внешний костюм, чтобы открыть панель батареи."))
-				return TRUE
+		if(!target_open && open_head && !synth_radio)
+			to_chat(user, span_warning("Встроенное радио не установлено - панели ключей нет."))
+			return TRUE
+		if(!target_open && !get_location_accessible(src, panel_zone))
+			to_chat(user, span_warning("Экипировка закрывает доступ к панели."))
+			return TRUE
 		if(!I.use_tool(src, user, 2 SECONDS, volume = 50))
+			return TRUE
+		if(QDELETED(src) || QDELETED(user) || ((!isrobotic(src) && !synth_radio)) || (lying && surgeries.len))
+			return TRUE
+		if(target_open != (open_head ? synth_head_panel_open : battery_panel_open))
+			return TRUE
+		if(!open_head && !isrobotic(src))
+			return TRUE
+		if(!target_open && open_head && !synth_radio)
+			return TRUE
+		if(!target_open && !get_location_accessible(src, panel_zone))
+			to_chat(user, span_warning("Экипировка закрывает доступ к панели."))
 			return TRUE
 		if(open_head)
 			synth_head_panel_open = !synth_head_panel_open
@@ -1736,7 +1756,7 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 		install_synth_head_key(I, user)
 		return TRUE
 
-	if(istype(I, /obj/item/stock_parts/cell) && battery_panel_open)
+	if(istype(I, /obj/item/stock_parts/cell) && battery_panel_open && isrobotic(src))
 		if(user == src)
 			to_chat(user, span_warning("Вы не можете заменить батарею в себе - нужна помощь другого персонажа."))
 			return TRUE
@@ -1770,9 +1790,9 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 	return ..()
 
 /mob/living/carbon/human/proc/handle_synth_alt_extraction(mob/user)
-	if(!isrobotic(src) || !user)
+	if((!isrobotic(src) && !synth_radio) || !user)
 		return FALSE
-	if(battery_panel_open && synth_battery)
+	if(isrobotic(src) && battery_panel_open && synth_battery)
 		if(user == src)
 			to_chat(user, span_warning("Вы не можете вытащить батарею из себя - нужна помощь другого персонажа."))
 			return TRUE

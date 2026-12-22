@@ -25,6 +25,7 @@
 	throw_range = 7
 	grind_results = list(/datum/reagent/lye = 10)
 	var/cleanspeed = 50 //slower than mop
+	var/foam_bubbles = 3 // сколько пузырей пены появляется вокруг намыливаемой куклы
 	force_string = "robust... against germs"
 
 /obj/item/soap/Initialize(mapload)
@@ -56,6 +57,49 @@
 	icon_state = "soapsyndie"
 	cleanspeed = 10 //much faster than mop so it is useful for traitors who want to clean crime scenes
 
+/obj/item/soap/shampoo
+	name = "shampoo"
+	desc = "Бутылка шампуня. Намыливает волосы куда пышнее обычного мыла — вокруг головы поднимается целый облачный венок из пены и пузырей."
+	icon = 'icons/obj/chemical.dmi'
+	icon_state = "bottle"
+	color = "#bfe3ff"
+	cleanspeed = 35
+	foam_bubbles = 6
+
+/obj/item/soap/shower_gel
+	name = "shower gel"
+	desc = "Бутылка геля для душа. Мягко очищает кожу и даёт густую приятную пену при мытье под душем."
+	icon = 'icons/obj/chemical.dmi'
+	icon_state = "bottle"
+	color = "#ffd9ec"
+	cleanspeed = 32
+	foam_bubbles = 5
+
+/obj/item/bath_whisk
+	name = "bath whisk"
+	desc = "Веник из берёзовых ветвей для парной. Попарьте им человека — поднимется жаркий пар, кожа покраснеет, а настроение заметно улучшится."
+	icon = 'modular_bluemoon/icons/obj/bath_whisk.dmi'
+	icon_state = "bath_whisk"
+	lefthand_file = 'modular_bluemoon/icons/mob/inhands/bath_whisk_lefthand.dmi'
+	righthand_file = 'modular_bluemoon/icons/mob/inhands/bath_whisk_righthand.dmi'
+	w_class = WEIGHT_CLASS_NORMAL
+	force = 5
+	throwforce = 5
+	attack_verb_continuous = list("хлещет веником", "похлопывает веником")
+	attack_verb_simple = list("хлещет веником", "похлопывает веником")
+	resistance_flags = FLAMMABLE
+
+/obj/item/bath_whisk/attack(mob/living/carbon/target, mob/living/carbon/user)
+	if(!ishuman(target))
+		return ..()
+	target.visible_message(span_notice("[user] начинает хлестать [target] банным веником, поднимая пар!"), span_notice("[user] начинает хлестать вас банным веником! Пар так и валит..."))
+	for(var/i in 1 to 3)
+		new /obj/effect/particle_effect/steam(get_turf(target))
+	if(do_after(user, 3 SECONDS, target))
+		SEND_SIGNAL(target, COMSIG_ADD_MOOD_EVENT, "bath_whisk", /datum/mood_event/bath_whisk)
+		target.visible_message(span_notice("[user] заканчивает парить [target] банным веником."), span_notice("После банного веника тепло и бодро!"))
+	return TRUE
+
 /obj/item/soap/suicide_act(mob/user)
 	user.say(";FFFFFFFFFFFFFFFFUUUUUUUDGE!!", forced="soap suicide")
 	user.visible_message("<span class='suicide'>[user] lifts [src] to [user.ru_ego()] mouth and gnaws on it furiously, producing a thick froth! [user.ru_who(TRUE)]'ll never get that BB gun now!</span>")
@@ -81,6 +125,9 @@
 				return scrub_nail_polish(target, user, scrub_zone)
 			to_chat(user, span_warning("Часть тела, что вы пытались намылить на [target], сейчас закрыта одеждой."))
 			return FALSE
+
+	if(!tongue)
+		spawn_soap_foam(target, 6 SECONDS, foam_bubbles)
 
 	var/try_to_clean_genitals = FALSE
 	switch(user.zone_selected)

@@ -32,6 +32,7 @@
 	/// Гарантирует хотя бы один симптом указанной тяжести, если он доступен на max_level.
 	var/min_disease_severity = 0
 	var/list/symptom_weights = list()
+	var/list/excluded_symptoms
 
 /datum/disease/advance/random/New(make_typecache = TRUE, max_symptoms, max_level = 8)
 	if(!max_symptoms)
@@ -41,6 +42,8 @@
 	var/list/datum/symptom/dangerous_symptoms = list()
 	for(var/symptom in subtypesof(/datum/symptom))
 		var/datum/symptom/S = symptom
+		if(LAZYFIND(excluded_symptoms, S))
+			continue
 		if(initial(S.level) > max_level)
 			continue
 		if(initial(S.level) <= 0) //unobtainable symptoms
@@ -76,6 +79,14 @@
 /datum/disease/advance/random/samosbor
 	parent_type = /datum/disease/advance/random/severe
 	strain_data = list("samosbor" = TRUE)
+	excluded_symptoms = list(/datum/symptom/monkey_transform)
+
+// При создании болезни Refresh() сохраняет независимую копию в архиве SSdisease.
+/proc/create_samosbor_strain_id()
+	var/datum/disease/advance/random/samosbor/strain = new(TRUE, rand(4, VIRUS_SYMPTOM_LIMIT))
+	var/strain_id = strain.GetDiseaseID()
+	qdel(strain)
+	return strain_id
 
 /// При любом количестве симптомов до лимита штамм остаётся воздушно-капельным.
 /datum/disease/advance/random/outbreak

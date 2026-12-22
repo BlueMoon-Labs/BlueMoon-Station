@@ -467,12 +467,60 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/storage/belt/security/webbing/ds/melatonin_
 
 ///////////////////////////////////////////
 
-#define WARDROBE_BOX_ITEMS /obj/item/clothing/suit/donator/bm/long_fancy_kimono, /obj/item/clothing/suit/hooded/wintercoat/bm/donator/long_wintercoat, /obj/item/clothing/neck/cloak/cybersun/civil, /obj/item/clothing/neck/cloak/syndieadm, /obj/item/modkit/invis_belt
+#define WARDROBE_BOX_ITEMS /obj/item/clothing/suit/donator/bm/long_fancy_kimono, /obj/item/clothing/suit/hooded/wintercoat/bm/donator/long_wintercoat, /obj/item/clothing/neck/cloak/cybersun/civil, /obj/item/clothing/neck/cloak/syndieadm, /obj/item/modkit/invis_belt, /obj/item/clothing/mask/gas/syndicate/officer, /obj/item/clothing/suit/hooded/bm/donator/crimson_circuit, /obj/item/clothing/neck/cloak/cybersun/civil/officer, /obj/item/choice_beacon/pet/grindelpuh, /obj/item/light_cycle_baton
 
 /obj/item/storage/box/wardrobe_box
 	name = "Wardrobe Box"
-	desc = "Коробка для путешествий с аккуратно упакованными вещами."
-	icon_state = "box_brown"
+	desc = "Дорожная коробка с аккуратно упакованными вещами. Выглядит технологично, но это просто картон с голограммой."
+	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
+	icon_state = "wardrobe_box"
+	item_state = "wardrobe_box"
+	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/storage_lefthand.dmi'
+	righthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/storage_righthand.dmi'
+	illustration = null
+	var/glow_enabled = TRUE
+
+/obj/item/storage/box/wardrobe_box/examine(mob/user)
+	. = ..()
+	. += span_notice("Ctrl-клик по коробке в инвентаре, чтобы [glow_enabled ? "выключить" : "включить"] подсветку и анимацию.")
+
+/obj/item/storage/box/wardrobe_box/CtrlClick(mob/user)
+	if(isturf(loc))
+		return ..()
+	if(!isliving(user) || !user.canUseTopic(src, BE_CLOSE, NO_DEXTERY, NO_TK, check_resting = FALSE))
+		return
+	var/atom/movable/holder = get_atom_on_turf(src, /mob)
+	if(holder != user && (ismob(holder) || !user.CanReach(src)))
+		return
+	glow_enabled = !glow_enabled
+	icon_state = glow_enabled ? initial(icon_state) : "[initial(icon_state)]_off"
+	item_state = icon_state
+	update_icon(UPDATE_OVERLAYS)
+	if(user.is_holding(src))
+		user.update_inv_hands()
+	to_chat(user, span_notice("Вы [glow_enabled ? "включаете" : "выключаете"] подсветку коробки."))
+	return TRUE
+
+/obj/item/storage/box/wardrobe_box/update_overlays()
+	. = ..()
+	if(glow_enabled)
+		. += emissive_appearance(icon, "[icon_state]_emissive", offset_spokesman = src)
+
+/obj/item/storage/box/wardrobe_box/build_worn_icon(default_layer = 0, default_icon_file = null, isinhands = FALSE, femaleuniform = NO_FEMALE_UNIFORM, override_state, style_flags = NONE, use_mob_overlay_icon = TRUE, alpha_mask)
+	. = ..()
+	var/mutable_appearance/worn = .
+	if(glow_enabled && isinhands && worn?.icon_state)
+		return with_worn_glow(worn, worn.icon, "[worn.icon_state]_emissive", default_layer)
+
+/obj/item/storage/box/wardrobe_box/onTransitZ(old_z, new_z)
+	. = ..()
+	if(!SSmapping.max_plane_offset || !new_z || !ismob(loc) || !glow_enabled)
+		return
+	if(old_z && GET_Z_PLANE_OFFSET(old_z) == GET_Z_PLANE_OFFSET(new_z))
+		return
+	var/mob/holder = loc
+	if(holder.is_holding(src))
+		holder.update_inv_hands()
 
 /obj/item/storage/box/wardrobe_box/ComponentInitialize()
 	. = ..()

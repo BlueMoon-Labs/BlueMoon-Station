@@ -81,6 +81,9 @@
 #define DEFAULT_BODYPART_ICON 'icons/mob/human_parts.dmi'
 #define DEFAULT_BODYPART_ICON_ORGANIC 'modular_bluemoon/icons/mob/human/species.dmi' // BLUEMOON CHANGES - was 'icons/mob/human_parts_greyscale.dmi'
 #define DEFAULT_BODYPART_ICON_ROBOTIC 'icons/mob/augmentation/augments.dmi'
+#define VOX_BODY_COLOR_DEFAULT "526D29" // Bluemoon ADD: Choosing the natural shade uses the original, unmodified body art.
+#define VOX_LIMB_COLOR_DEFAULT "526D29" // Bluemoon ADD: Цвет конечностей по умолчанию возвращает оригинальную окраску модели.
+#define VOX_TAIL_COLOR_DEFAULT "526D29" // Bluemoon ADD: Цвет хвоста по умолчанию возвращает естественную окраску модели.
 
 #define MONKEY_BODYPART  "monkey"
 #define ALIEN_BODYPART   "alien"
@@ -114,6 +117,8 @@
 #define BRAIN_DAMAGE_MILD   20
 #define BRAIN_DAMAGE_SEVERE 100
 #define BRAIN_DAMAGE_DEATH  200
+/// С этого урона мозга моргание перестаёт быть синхронным у обоих глаз.
+#define BRAIN_DAMAGE_ASYNC_BLINKING 60
 
 #define BRAIN_TRAUMA_MILD /datum/brain_trauma/mild
 #define BRAIN_TRAUMA_SEVERE /datum/brain_trauma/severe

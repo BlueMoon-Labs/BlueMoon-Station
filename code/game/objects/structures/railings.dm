@@ -9,6 +9,9 @@
 	layer = RAILING_LAYER
 	///Initial direction of the railing.
 	var/ini_dir
+	///отключить сдвиг слоя у направленных на юг перил
+	var/disable_south_layer = FALSE
+
 
 /obj/structure/railing/unbreakable
 	resistance_flags = INDESTRUCTIBLE
@@ -62,7 +65,8 @@
 	AddElement(/datum/element/contextual_screentip_tools, tool_behaviors)
 
 	RegisterSignal(src, COMSIG_ATOM_DIR_CHANGE, PROC_REF(on_change_layer))
-	adjust_dir_layer(dir)
+	if(!disable_south_layer)
+		adjust_dir_layer(dir)
 
 /obj/structure/railing/attackby(obj/item/I, mob/living/user, params)
 	..()
@@ -152,7 +156,8 @@
 
 /obj/structure/railing/proc/on_change_layer(datum/source, old_dir, new_dir)
 	SIGNAL_HANDLER
-	adjust_dir_layer(new_dir)
+	if(!disable_south_layer)
+		adjust_dir_layer(new_dir)
 
 /obj/structure/railing/proc/adjust_dir_layer(direction)
 	layer = (direction & SOUTH) ? TURF_LAYER : initial(layer)

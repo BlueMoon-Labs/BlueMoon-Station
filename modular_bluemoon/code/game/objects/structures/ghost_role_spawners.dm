@@ -114,7 +114,7 @@
 	if(switch_on)
 		AddElement(/datum/element/ghost_role_eligibility, free_ghosting = TRUE, _low_priority = TRUE)
 		AddElement(/datum/element/dusts_on_catatonia)
-		var/list/Not_dust_area = list(/area/centcom/holding/exterior, /area/centcom/holding/shootingrange, /area/hilbertshotel)
+		var/list/Not_dust_area = list(/area/centcom/holding/exterior, /area/centcom/holding/shootingrange, /area/hilbertshotel, /area/hilbertshotel/ambience)
 		if(additional_area)
 			Not_dust_area += additional_area
 		AddElement(/datum/element/dusts_on_leaving_area, Not_dust_area)
@@ -132,9 +132,9 @@
 		RemoveElement(/datum/element/dusts_on_catatonia)
 		var/datum/antagonist/ghost_role/ghost_cafe/GC = mind?.has_antag_datum(/datum/antagonist/ghost_role/ghost_cafe)
 		if(GC)
-			RemoveElement(/datum/element/dusts_on_leaving_area, list(/area/centcom/holding/exterior, /area/centcom/holding/shootingrange, /area/hilbertshotel, GC.adittonal_allowed_area))
+			RemoveElement(/datum/element/dusts_on_leaving_area, list(/area/centcom/holding/exterior, /area/centcom/holding/shootingrange, /area/hilbertshotel, /area/hilbertshotel/ambience, GC.adittonal_allowed_area))
 		else
-			RemoveElement(/datum/element/dusts_on_leaving_area, list(/area/centcom/holding/exterior, /area/centcom/holding/shootingrange, /area/hilbertshotel))
+			RemoveElement(/datum/element/dusts_on_leaving_area, list(/area/centcom/holding/exterior, /area/centcom/holding/shootingrange, /area/hilbertshotel, /area/hilbertshotel/ambience))
 
 		REMOVE_TRAIT(src, TRAIT_SIXTHSENSE, GHOSTROLE_TRAIT)
 		REMOVE_TRAIT(src, TRAIT_EXEMPT_HEALTH_EVENTS, GHOSTROLE_TRAIT)

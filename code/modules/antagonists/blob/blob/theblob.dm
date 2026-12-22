@@ -3,7 +3,7 @@
 	name = "blob"
 	icon = 'icons/mob/blob.dmi'
 	light_range = 2
-	desc = "A thick wall of writhing tendrils."
+	desc = "Плотная стена извивающихся щупалец."
 	density = TRUE
 	opacity = 0
 	anchored = TRUE
@@ -382,10 +382,10 @@
 	if(obj_integrity <= 15)
 		icon_state = "blob_damaged"
 		name = "fragile blob"
-		desc = "A thin lattice of slightly twitching tendrils."
+		desc = "Тонкая решётка из слегка подрагивающих щупалец."
 		brute_resist = 0.5
 	else
 		icon_state = "blob"
 		name = "blob"
-		desc = "A thick wall of writhing tendrils."
+		desc = "Плотная стена извивающихся щупалец."
 		brute_resist = 0.25

@@ -8,7 +8,7 @@
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	flags_inv = HIDEEARS|HIDEHAIR|HIDEFACE|HIDESNOUT
 	mutantrace_variation = STYLE_MUZZLE
-	armor_type = /datum/armor/head_clockwork
+	armor_type = /datum/armor/clockwork
 
 /obj/item/clothing/head/helmet/clockwork/Initialize(mapload)
 	. = ..()
@@ -26,12 +26,12 @@
 		max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT
 		min_cold_protection_temperature = SPACE_HELM_MIN_TEMP_PROTECT
 	else if(GLOB.ratvar_approaches)
-		armor = getArmor(melee = 70, bullet = 50, laser = 65, energy = 65, bomb = 75, bio = 0, rad = 0, fire = 100, acid = 100,, magic = 70, wound = 75)
+		armor = getArmor(melee = 65, bullet = 65, laser = 65, energy = 75, bomb = 75, bio = 75, rad = 75, fire = 100, acid = 100, magic = 75, wound = 75)
 		clothing_flags |= STOPSPRESSUREDAMAGE
 		max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT
 		min_cold_protection_temperature = SPACE_HELM_MIN_TEMP_PROTECT
 	else
-		armor = getArmor(melee = 50, bullet = 25, laser = 50, energy = 50, bomb = 50, bio = 0, rad = 0, fire = 50, acid = 100, magic = 60, wound = 50)
+		armor = getArmor(melee = 50, bullet = 50, laser = 50, energy = 50, bomb = 50, bio = 50, rad = 50, fire = 50, acid = 100, magic = 50, wound = 50)
 		clothing_flags &= ~STOPSPRESSUREDAMAGE
 		max_heat_protection_temperature = initial(max_heat_protection_temperature)
 		min_cold_protection_temperature = initial(min_cold_protection_temperature)
@@ -69,7 +69,7 @@
 	heat_protection = CHEST|GROIN|LEGS
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	flags_inv = HIDETAUR|HIDETAIL
-	armor_type = /datum/armor/suit_clockwork
+	armor_type = /datum/armor/clockwork
 	brc_mitigation_bonus = 25  // BLUEMOON ADD
 	allowed = list(/obj/item/clockwork, /obj/item/clothing/glasses/wraith_spectacles, /obj/item/clothing/glasses/judicial_visor, /obj/item/mmi/posibrain/soul_vessel, /obj/item/reagent_containers/food/drinks/bottle/holyoil)
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_SNEK_TAURIC
@@ -90,12 +90,12 @@
 		max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT
 		min_cold_protection_temperature = SPACE_HELM_MIN_TEMP_PROTECT
 	else if(GLOB.ratvar_approaches)
-		armor = getArmor(melee = 70, bullet = 50, laser = 65, energy = 65, bomb = 75, bio = 0, rad = 0, fire = 100, acid = 100,, magic = 70, wound = 75)
+		armor = getArmor(melee = 65, bullet = 65, laser = 65, energy = 75, bomb = 75, bio = 75, rad = 75, fire = 100, acid = 100, magic = 75, wound = 75)
 		clothing_flags |= STOPSPRESSUREDAMAGE
 		max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT
 		min_cold_protection_temperature = SPACE_HELM_MIN_TEMP_PROTECT
 	else
-		armor = getArmor(melee = 50, bullet = 25, laser = 50, energy = 50, bomb = 50, bio = 0, rad = 0, fire = 50, acid = 100, magic = 60, wound = 50)
+		armor = getArmor(melee = 50, bullet = 50, laser = 50, energy = 50, bomb = 50, bio = 50, rad = 50, fire = 50, acid = 100, magic = 50, wound = 50)
 		clothing_flags &= ~STOPSPRESSUREDAMAGE
 		max_heat_protection_temperature = initial(max_heat_protection_temperature)
 		min_cold_protection_temperature = initial(min_cold_protection_temperature)
@@ -118,7 +118,7 @@
 			to_chat(user, "<span class='heavy_brass'>\"Эта броня для тебя слишком горячая штучка.\"</span>")
 			to_chat(user, "<span class='userdanger'>Кираса извергает языки пламени, обжигая тебя, пока ты изо всех сил пытаешься избавиться от неё!</span>")
 			user.emote("realagony")
-			user.apply_damage(15, BURN, BODY_ZONE_CHEST)
+			user.apply_damage(30, BURN, BODY_ZONE_CHEST)
 			user.adjust_fire_stacks(2)
 			user.IgniteMob()
 		addtimer(CALLBACK(user, TYPE_PROC_REF(/mob/living, dropItemToGround), src, TRUE), 1)
@@ -155,7 +155,7 @@
 		max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT
 		min_cold_protection_temperature = SPACE_HELM_MIN_TEMP_PROTECT
 	else
-		armor = getArmor(melee = 50, bullet = 50, laser = 50, energy = 50, bomb = 50, bio = 0, rad = 0, fire = 50, acid = 100, magic = 50, wound = 50)
+		armor = getArmor(melee = 50, bullet = 50, laser = 50, energy = 50, bomb = 50, bio = 50, rad = 50, fire = 50, acid = 100, magic = 50, wound = 50)
 		clothing_flags &= ~STOPSPRESSUREDAMAGE
 		max_heat_protection_temperature = initial(max_heat_protection_temperature)
 		min_cold_protection_temperature = initial(min_cold_protection_temperature)
@@ -178,8 +178,8 @@
 			to_chat(user, "<span class='heavy_brass'>\"Тебе нравилось, что у тебя были руки?\"</span>")
 			to_chat(user, "<span class='userdanger'>Перчатки внезапно сжимаются, сдавливая руки, и ты не успеваешь их снять!</span>")
 			user.emote("realagony")
-			user.apply_damage(7, BRUTE, BODY_ZONE_L_ARM)
-			user.apply_damage(7, BRUTE, BODY_ZONE_R_ARM)
+			user.apply_damage(14, BRUTE, BODY_ZONE_L_ARM)
+			user.apply_damage(14, BRUTE, BODY_ZONE_R_ARM)
 		addtimer(CALLBACK(user, TYPE_PROC_REF(/mob/living, dropItemToGround), src, TRUE), 1)
 
 /obj/item/clothing/shoes/clockwork
@@ -228,6 +228,6 @@
 			to_chat(user, "<span class='heavy_brass'>\"Посмотрим, сможешь ли ты танцевать в этом.\"</span>")
 			to_chat(user, "<span class='userdanger'>Когда ты пытаешься их снять, подошвы становятся раскаленными!</span>")
 			user.emote("realagony")
-			user.apply_damage(7, BURN, BODY_ZONE_L_LEG)
-			user.apply_damage(7, BURN, BODY_ZONE_R_LEG)
+			user.apply_damage(14, BURN, BODY_ZONE_L_LEG)
+			user.apply_damage(14, BURN, BODY_ZONE_R_LEG)
 		addtimer(CALLBACK(user, TYPE_PROC_REF(/mob/living, dropItemToGround), src, TRUE), 1)

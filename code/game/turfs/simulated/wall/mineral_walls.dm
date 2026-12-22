@@ -22,7 +22,7 @@
 	icon = 'icons/turf/walls/silver_wall.dmi'
 	icon_state = "silver"
 	sheet_type = /obj/item/stack/sheet/mineral/silver
-	canSmoothWith = list(/turf/closed/wall/mineral/silver, /obj/structure/falsewall/silver)
+	canSmoothWith = list(/turf/closed/wall/mineral/silver, /obj/structure/falsewall/silver, /obj/structure/window/fulltile, /obj/structure/window/reinforced/fulltile, /obj/structure/window/reinforced/tinted/fulltile, /obj/structure/window/shuttle)
 
 /turf/closed/wall/mineral/diamond
 	name = "diamond wall"
@@ -196,17 +196,35 @@
 
 /////////////////////Titanium walls/////////////////////
 
-/turf/closed/wall/mineral/titanium //has to use this path due to how building walls works
+// Сохраняем путь для карт, строительства и сглаживания, но наследуем механику усиленных стен.
+/turf/closed/wall/mineral/titanium
+	parent_type = /turf/closed/wall/r_wall
 	name = "wall"
 	desc = "A light-weight titanium wall used in shuttles."
 	icon = 'icons/turf/walls/shuttle_wall.dmi'
 	icon_state = "map-shuttle"
-	explosion_block = 2
+	explosion_block = 4
 	flags_1 = CAN_BE_DIRTY_1 | DEFAULT_RICOCHET_1
 	flags_ricochet = RICOCHET_SHINY | RICOCHET_HARD
 	sheet_type = /obj/item/stack/sheet/mineral/titanium
+	sheet_amount = 2
 	smooth = SMOOTH_MORE|SMOOTH_DIAGONAL
 	canSmoothWith = list(/turf/closed/wall/mineral/titanium, /obj/machinery/door/airlock/shuttle, /obj/machinery/door/airlock, /obj/structure/window/shuttle, /obj/structure/shuttle/engine/heater, /obj/structure/falsewall/titanium)
+
+/turf/closed/wall/mineral/titanium/update_icon_state()
+	if(d_state != INTACT)
+		icon = 'icons/turf/walls/shuttle_wall.dmi'
+		icon_state = "r_wall-[d_state]"
+	else
+		icon = initial(icon)
+		icon_state = initial(icon_state)
+
+/turf/closed/wall/mineral/titanium/update_icon()
+	. = ..()
+	if(d_state == INTACT)
+		smooth = initial(smooth)
+		queue_smooth_neighbors(src)
+		queue_smooth(src)
 
 /turf/closed/wall/mineral/titanium/nodiagonal
 	smooth = SMOOTH_MORE

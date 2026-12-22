@@ -1,7 +1,7 @@
 /datum/action/changeling/chameleon_skin
 	name = "Chameleon Skin"
-	desc = "Our skin pigmentation rapidly changes to suit our current environment."
-	helptext = "Allows us to become invisible after a few seconds of standing still. Can be toggled on and off."
+	desc = "Пигментация нашей кожи быстро подстраивается под окружение."
+	helptext = "Позволяет стать невидимыми, если несколько секунд не двигаться. Способность можно включать и выключать."
 	button_icon_state = "chameleon_skin"
 	dna_cost = 2
 	req_human = TRUE

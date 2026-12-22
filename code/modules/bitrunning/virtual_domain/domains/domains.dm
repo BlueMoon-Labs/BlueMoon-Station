@@ -145,6 +145,8 @@
 
 /obj/effect/mine/explosive/light/ancient_milsim
 	name = "low-yield landmine"
+	icon = 'icons/obj/grenade.dmi'
+	icon_state = "landmine"
 	range_devastation = 0
 	range_heavy = 0
 	range_light = 1
@@ -153,6 +155,8 @@
 /obj/item/minespawner/ancient_milsim
 	name = "deactivated low-yield landmine"
 	desc = "При активации через короткую задержку развернёт маломощную взрывную мину — идеально для ловушек в узких коридорах."
+	icon = 'icons/obj/grenade.dmi'
+	icon_state = "landmine-inactive"
 	mine_type = /obj/effect/mine/explosive/light/ancient_milsim
 
 // Спавнеры добычи
@@ -250,12 +254,35 @@
 	ears = /obj/item/radio/headset/syndicate
 	mask = /obj/item/clothing/mask/balaclava
 	head = /obj/item/clothing/head/helmet/russian_green_helmet
+	glasses = /obj/item/clothing/glasses/night
 	back = /obj/item/storage/backpack/security
-	backpack_contents = list(
-		/obj/item/gun/ballistic/automatic/miecz = 1,
-		/obj/item/ammo_box/magazine/miecz = 2,
-	)
 	id = /obj/item/card/id/advanced
+
+/datum/outfit/cin_soldier_player/pre_equip(mob/living/carbon/human/user, visuals_only)
+	back = pick_ancient_milsim_backpack()
+
+/proc/pick_ancient_milsim_backpack()
+	return pick(
+		/obj/item/storage/backpack/security/milsim/ak47,
+		/obj/item/storage/backpack/security/milsim/aa12,
+		/obj/item/storage/backpack/security/milsim/uzi,
+	)
+
+/obj/item/storage/backpack/security/milsim/ak47/PopulateContents()
+	new /obj/item/gun/ballistic/automatic/ak47(src)
+	new /obj/item/ammo_box/magazine/ak47(src)
+	new /obj/item/ammo_box/magazine/ak47(src)
+
+/obj/item/storage/backpack/security/milsim/aa12/PopulateContents()
+	new /obj/item/gun/ballistic/automatic/shotgun/aa12(src)
+	new /obj/item/ammo_box/magazine/aa12(src)
+	new /obj/item/ammo_box/magazine/aa12(src)
+	new /obj/item/ammo_box/magazine/aa12/drum(src)
+
+/obj/item/storage/backpack/security/milsim/uzi/PopulateContents()
+	new /obj/item/gun/ballistic/automatic/mini_uzi(src)
+	new /obj/item/ammo_box/magazine/uzim9mm(src)
+	new /obj/item/ammo_box/magazine/uzim9mm(src)
 
 /datum/modular_mob_segment/cin_mobs
 	max = 3
@@ -534,7 +561,7 @@
 
 // Ящик выглядит тяжёлым, но его можно тащить к цели.
 /obj/structure/closet/crate/secure/bitrunning/encrypted/gondola
-	move_resist = MOVE_FORCE_NORMAL
+	move_resist = MOVE_FORCE_STRONG
 
 /mob/living/simple_animal/pet/gondola/virtual_domain
 	health = 50
@@ -555,10 +582,21 @@
 
 /datum/reagent/gondola_mutation_toxin
 	name = "Tranquility"
+	description = "Высокомутирующая жидкость неизвестного происхождения."
 	color = "#c8a2c8"
+	taste_description = "внутреннее спокойствие"
+	can_synth = FALSE
+	value = REAGENT_VALUE_GLORIOUS
+
+	var/datum/disease/transformation/gondola_disease = /datum/disease/transformation/gondola
+
+/datum/reagent/gondola_mutation_toxin/reaction_mob(mob/living/L, method=TOUCH, reac_volume, show_message = 1, touch_protection = 0, affected_bodypart)
+	if(method==PATCH || method==INGEST || method==INJECT || (method == VAPOR && prob(min(reac_volume,100)*(1 - touch_protection))))
+		L.ForceContractDisease(new gondola_disease(), FALSE, TRUE)
 
 /datum/reagent/gondola_mutation_toxin/virtual_domain
 	name = "Advanced Tranquility"
+	gondola_disease = /datum/disease/transformation/gondola/virtual_domain
 
 /datum/disease/transformation/gondola/virtual_domain
 	stage_prob = 9
@@ -602,7 +640,7 @@
 	map_name = "heretic_hunt"
 	reward_points = BITRUNNER_REWARD_LOW
 
-// В Heretical Hunt очки начисляются за убийства: старые простые мобы не таскают трупы на руну.
+// В Heretical Hunt мобы оставляют переносимое тело, а очки начисляет heretic_sacrifice только после доставки тела на руну.
 /datum/lazy_template/virtual_domain/heretic_hunt/setup_domain(list/created_atoms)
 	for(var/mob/living/simple_animal/hostile/target in created_atoms)
 		if(istype(target, /mob/living/simple_animal/hostile/fake_crewman) || \
@@ -614,6 +652,12 @@
 			target.melee_damage_lower = min(target.melee_damage_lower, 5)
 			target.melee_damage_upper = min(target.melee_damage_upper, 8)
 			target.faction = list("vdom_fake_crew")
+			var/list/loot_without_corpses = list()
+			for(var/loot_entry in target.loot)
+				if(ispath(loot_entry, /obj/effect/mob_spawn/human/corpse) || ispath(loot_entry, /obj/effect/gibspawner))
+					continue
+				loot_without_corpses += loot_entry
+			target.loot = loot_without_corpses
 			RegisterSignal(target, COMSIG_LIVING_DEATH, PROC_REF(on_crew_death))
 
 	var/obj/effect/heretic_rune/big/rune = locate(/obj/effect/heretic_rune/big) in created_atoms
@@ -626,33 +670,48 @@
 		prophet.melee_damage_lower = 3
 		prophet.melee_damage_upper = 6
 
-/datum/lazy_template/virtual_domain/heretic_hunt/proc/on_crew_death(datum/source)
+/datum/lazy_template/virtual_domain/heretic_hunt/proc/on_crew_death(datum/source, gibbed)
 	SIGNAL_HANDLER
 
-	var/mob/living/simple_animal/hostile/dead_crewman = source
-	if(istype(dead_crewman, /mob/living/simple_animal/hostile/fake_crewman))
-		var/mob/living/simple_animal/hostile/fake_crewman/fake = dead_crewman
-		spawn_sacrifice_body(fake)
+	if(gibbed)
 		return
 
-	var/points = 1
-	if(istype(dead_crewman, /mob/living/simple_animal/hostile/nanotrasen/ranged/smg) || \
-		istype(dead_crewman, /mob/living/simple_animal/hostile/syndicate/ranged/smg))
-		points = 2
-	add_points(points)
+	var/mob/living/simple_animal/hostile/dead_crewman = source
+	if(!istype(dead_crewman))
+		return
+	spawn_sacrifice_body(dead_crewman)
 
-/datum/lazy_template/virtual_domain/heretic_hunt/proc/spawn_sacrifice_body(mob/living/simple_animal/hostile/fake_crewman/fake)
-	var/turf/death_turf = get_turf(fake)
+/datum/lazy_template/virtual_domain/heretic_hunt/proc/spawn_sacrifice_body(mob/living/simple_animal/hostile/dead_crewman)
+	var/turf/death_turf = get_turf(dead_crewman)
 	if(isnull(death_turf))
 		return
 
+	var/body_name = "crewmember"
+	var/outfit_type = /datum/outfit/job/assistant
+	var/points_value = 1
+	if(istype(dead_crewman, /mob/living/simple_animal/hostile/fake_crewman))
+		var/mob/living/simple_animal/hostile/fake_crewman/fake = dead_crewman
+		body_name = fake.body_name
+		outfit_type = fake.body_outfit
+		points_value = fake.points_value
+	else if(istype(dead_crewman, /mob/living/simple_animal/hostile/nanotrasen))
+		body_name = dead_crewman.name
+		outfit_type = /datum/outfit/nanotrasensoldiercorpse2
+		points_value = istype(dead_crewman, /mob/living/simple_animal/hostile/nanotrasen/ranged/smg) ? 2 : 1
+	else if(istype(dead_crewman, /mob/living/simple_animal/hostile/syndicate))
+		body_name = dead_crewman.name
+		outfit_type = /datum/outfit/syndicatesoldiercorpse
+		points_value = istype(dead_crewman, /mob/living/simple_animal/hostile/syndicate/ranged/smg) ? 2 : 1
+	else
+		return
+
 	var/mob/living/carbon/human/body = new /mob/living/carbon/human(death_turf)
-	body.real_name = fake.body_name
+	body.real_name = body_name
 	body.name = body.real_name
-	if(fake.body_outfit)
-		body.equipOutfit(new fake.body_outfit())
+	if(outfit_type)
+		body.equipOutfit(new outfit_type())
 	body.death(FALSE)
-	body.AddComponent(/datum/component/heretic_sacrifice, src, fake.points_value)
+	body.AddComponent(/datum/component/heretic_sacrifice, src, points_value)
 
 /datum/outfit/virtual_domain_heretic
 	name = "Virtual Domain Heretic"
@@ -669,10 +728,12 @@
 /obj/effect/heretic_rune/big
 	name = "ritual rune"
 	desc = "Кровавый ритуальный круг."
-	icon = 'icons/effects/blood.dmi'
-	icon_state = "floor1"
+	icon = 'icons/effects/96x96.dmi'
+	icon_state = "transmutation_rune"
+	pixel_x = -32
+	pixel_y = -32
 	anchored = TRUE
-	layer = LOW_OBJ_LAYER
+	layer = SIGIL_LAYER
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
 /obj/effect/heretic_rune/big/proc/set_greyscale(new_color)
@@ -934,7 +995,7 @@
 /datum/lazy_template/virtual_domain/pirates
 	name = "Corsair Cove"
 	announce_to_ghosts = TRUE
-	ghost_spawner_type = /obj/effect/mob_spawn/human/virtual_domain/pirate
+	ghost_spawner_type = /obj/effect/mob_spawn/human/virtual_domain/pirate/corsair
 	ghost_spawn_limit = 2
 	cost = BITRUNNER_COST_MEDIUM
 	desc = "Пробивайтесь к спрятанному сокровищу, забирайте добычу и уходите, пока пираты не переломили ход боя."
@@ -1068,6 +1129,10 @@
 	head = /obj/item/clothing/head/HoS/beret/sol
 	id = /obj/item/card/id/advanced
 
+/datum/outfit/solfed_bitrun/pre_equip(mob/living/carbon/human/user, visuals_only)
+	// generate_avatar() обнуляет glasses до вызова equipOutfit(), поэтому ПНВ выдаём здесь.
+	glasses = /obj/item/clothing/glasses/night
+
 /datum/outfit/solfed_bitrun/post_equip(mob/living/carbon/human/user, visuals_only)
 	. = ..()
 	var/obj/item/card/id/id_card = user.wear_id
@@ -1076,7 +1141,7 @@
 		id_card.update_label()
 /area/virtual_domain/ancient_milsim
 	name = "intro_2"
-	icon_state = "unknown"
+	icon_state = "bit_ruin"
 	area_flags = VIRTUAL_AREA | HIDDEN_AREA | RADIO_BLACKOUT | NO_ALERTS | VIRTUAL_GHOST_SPAWN_ALLOWED
 
 /area/virtual_domain/ancient_milsim/entrance
@@ -1180,6 +1245,11 @@
 /turf/open/lava/plasma/virtual_domain
 	name = "plasma lake"
 	initial_gas_mix = FROZEN_ATMOS
+
+// Рудные стены боссовых доменов при разрушении переходят в неуязвимый пол.
+/turf/closed/mineral/volcanic/lava_land_surface/virtual_domain
+	turf_type = /turf/open/indestructible/basalt
+	baseturfs = /turf/open/indestructible/basalt
 
 /datum/outfit/job/virtual_domain_iceclimber
 	name = "Ice Climber"

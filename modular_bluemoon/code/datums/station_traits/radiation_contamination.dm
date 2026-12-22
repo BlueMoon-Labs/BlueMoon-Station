@@ -2,6 +2,8 @@
 #define REACTOR_LEAK_HALLWAY_LIMIT 48
 #define REACTOR_LEAK_LANDMARK_RADIUS 7
 #define REACTOR_LEAK_FRAGMENT_RADIATION 900
+#define REACTOR_LEAK_SAMPLE_RADIATION 400
+#define REACTOR_LEAK_SAMPLE_VOLUME 30
 
 /// Area contamination + mandatory CBRN / MOPP response gear.
 /datum/station_trait/radiation_contamination
@@ -316,12 +318,24 @@
 
 /obj/item/reactor_leak_sample
 	name = "sealed reactor waste sample"
-	desc = "Герметичная ёмкость с отходами реакторного груза. Снабжение принимает её на утилизацию."
+	desc = "Герметичная бутылка с ярко-зелёными реакторными отходами. Образец радиоактивен! Отнесите его в отдел снабжения для продажи."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle"
 	w_class = WEIGHT_CLASS_SMALL
+
+/obj/item/reactor_leak_sample/Initialize(mapload)
+	. = ..()
+	create_reagents(REACTOR_LEAK_SAMPLE_VOLUME, TRANSPARENT, NO_REAGENTS_VALUE)
+	reagents.add_reagent(/datum/reagent/toxin/mutagen, REACTOR_LEAK_SAMPLE_VOLUME)
+	add_overlay(mutable_appearance('icons/obj/reagentfillings.dmi', "bottle100", color = mix_color_from_reagents(reagents.reagent_list)))
+
+/obj/item/reactor_leak_sample/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/radioactive, REACTOR_LEAK_SAMPLE_RADIATION, src, 0, FALSE)
 
 #undef REACTOR_LEAK_EXTRA_SOURCES
 #undef REACTOR_LEAK_HALLWAY_LIMIT
 #undef REACTOR_LEAK_LANDMARK_RADIUS
 #undef REACTOR_LEAK_FRAGMENT_RADIATION
+#undef REACTOR_LEAK_SAMPLE_RADIATION
+#undef REACTOR_LEAK_SAMPLE_VOLUME

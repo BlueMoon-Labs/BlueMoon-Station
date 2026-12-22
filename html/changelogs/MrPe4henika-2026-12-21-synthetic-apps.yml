@@ -1,0 +1,5 @@
+author: MrPe4henika
+delete-after: true
+changes:
+  - bugfix: "Исправлен запуск Syndimatic из системного монитора синтетика."
+  - bugfix: "AtmoZphere в системном мониторе синтетика снова показывает состав газов."

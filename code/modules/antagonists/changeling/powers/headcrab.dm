@@ -1,7 +1,7 @@
 /datum/action/changeling/headcrab
 	name = "Last Resort"
-	desc = "We sacrifice our current body in a moment of need, placing us in control of a vessel that can plant our likeness in a new host. Costs 20 chemicals."
-	helptext = "We will be placed in control of a small, fragile creature. We may attack a corpse like this to plant an egg which will slowly mature into a new form for us. This ability is loud, and might cause our blood to react violently to heat."
+	desc = "В критический момент мы жертвуем нынешним телом и переселяемся в существо, способное внедрить нашу сущность в нового носителя. Стоимость: 20 ед. химикатов."
+	helptext = "Мы получим контроль над маленьким и хрупким существом. Атаковав труп, можно отложить яйцо, которое постепенно вырастет в наше новое тело. Применение заметно окружающим и может вызвать опасную реакцию нашей крови на нагрев."
 	button_icon_state = "last_resort"
 	chemical_cost = 20
 	dna_cost = 1

@@ -5,6 +5,7 @@
 #define GHC_STATION "Station"
 #define GHC_WINTER "Winter"
 #define GHC_SPECIAL "Special"
+#define GHC_DONATOR "Donator"
 
 /datum/map_template/hilbertshotel
 	name = "Hotel Room"
@@ -12,8 +13,9 @@
 	var/landingZoneRelativeX = 2
 	var/landingZoneRelativeY = 8
 	var/category = GHC_MISC //Room categorizing
-	var/donator_tier = DONATOR_GROUP_NONE //For donator rooms // WIP content
+	var/donator_tier = DONATOR_GROUP_NONE //For donator rooms
 	var/list/ckeywhitelist = list() // Original keys, normalized ckeys and enc1 IDs; empty allows everyone.
+	var/list/ambience_tracks = list()
 
 /datum/map_template/hilbertshotel/proc/is_allowed_for(user_key)
 	return is_key_in_whitelist(user_key, ckeywhitelist)
@@ -155,7 +157,37 @@
 	mappath = '_maps/templates/hilbertshotel/stationside.dmm'
 	landingZoneRelativeX = 2
 	landingZoneRelativeY = 2
-	category = GHC_STATION	
+	category = GHC_STATION
+
+/datum/map_template/hilbertshotel/apartment/donator_holiday
+	name = "Donator-Holiday"
+	mappath = '_maps/templates/hilbertshotel/apartment_donator_holiday.dmm'
+	landingZoneRelativeX = 15
+	landingZoneRelativeY = 2
+	category = GHC_DONATOR
+	donator_tier = DONATOR_GROUP_TIER_1
+	ambience_tracks = list(
+		list("file" = 'modular_bluemoon/sound/ambience/winter.ogg', "channel" = CHANNEL_HOTEL_SNOW, "volume" = 5)
+	)
+
+/datum/map_template/hilbertshotel/apartment/donator_longe
+	name = "Donator-Lounge"
+	mappath = '_maps/templates/hilbertshotel/apartment_donator_lounge.dmm'
+	landingZoneRelativeX = 16
+	landingZoneRelativeY = 29
+	category = GHC_DONATOR
+	donator_tier = DONATOR_GROUP_TIER_1
+
+/datum/map_template/hilbertshotel/apartment/pomoyka
+	name = "Donator-Pomoyka"
+	mappath = '_maps/templates/hilbertshotel/apartment_donator_pomoyka.dmm'
+	landingZoneRelativeX = 8
+	landingZoneRelativeY = 2
+	category = GHC_DONATOR
+	donator_tier = DONATOR_GROUP_TIER_1
+	ambience_tracks = list(
+		list("file" = 'modular_bluemoon/sound/ambience/rain.ogg', "channel" = CHANNEL_HOTEL_RAIN, "volume" = 40)
+	)
 
 #undef GHC_MISC
 #undef GHC_APARTMENT
@@ -163,3 +195,4 @@
 #undef GHC_STATION
 #undef GHC_WINTER
 #undef GHC_SPECIAL
+#undef GHC_DONATOR

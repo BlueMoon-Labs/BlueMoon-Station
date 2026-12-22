@@ -151,10 +151,22 @@
 	var/heal_amount = 15
 
 	var/obj/item/bodypart/affecting = H.get_bodypart(check_zone(user.zone_selected))
+	var/obj/item/stack/sheet/metal/repair_metal
 
 	if(!affecting || !affecting.is_robotic_limb())
 		robotic_healing_in_process = FALSE
 		return
+	if(user == H)
+		affecting.update_threshhold_state(burn = FALSE)
+		if(affecting.threshhold_brute_passed)
+			for(var/obj/item/stack/sheet/metal/metal_stack in user.contents)
+				if(metal_stack.get_amount() >= 5)
+					repair_metal = metal_stack
+					break
+			if(!repair_metal)
+				to_chat(user, span_warning("Для восстановления критически повреждённого протеза нужны 5 листов металла и сварочный аппарат."))
+				robotic_healing_in_process = FALSE
+				return
 	if(!use_tool(H, user, 0, volume=50, amount=1))
 		robotic_healing_in_process = FALSE
 		return
@@ -168,9 +180,21 @@
 	else if(!do_mob(user, H, 5))
 		robotic_healing_in_process = FALSE
 		return
+	if(affecting != H.get_bodypart(check_zone(user.zone_selected)))
+		robotic_healing_in_process = FALSE
+		return
 	damage = affecting.brute_dam
 	affecting.update_threshhold_state(burn = FALSE)
 	if(affecting.threshhold_brute_passed)
+		if(user == H)
+			if(!repair_metal || repair_metal.get_amount() < 5)
+				to_chat(user, span_warning("Для восстановления критически повреждённого протеза нужны 5 листов металла и сварочный аппарат."))
+				robotic_healing_in_process = FALSE
+				return
+			repair_metal.use(5)
+			item_heal_robotic(H, user, damage, 0)
+			robotic_healing_in_process = FALSE
+			return
 		heal_amount = min(heal_amount, damage - affecting.threshhold_passed_mindamage)
 		if(!heal_amount)
 			to_chat(user, span_notice("Обнаружены сильные внутренние повреждения: [affecting.ru_name] персонажа [H]. Требуется углублённый ремонт с хирургической точностью."))

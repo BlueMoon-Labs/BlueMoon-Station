@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useBackend } from "../backend";
 import { Box, Button, ByondUi, Collapsible, Flex, LabeledList, Section, Tooltip } from "../components";
 import { Window } from "../layouts";
+import { FlavorText } from './common/FlavorText';
 
 const getTagColor = (erptag) => {
   switch (erptag) {
@@ -82,7 +83,7 @@ export const CharacterProfile = (props) => {
             {!data.hide_body_description && data.flavortext ? (
               <Collapsible title="Описание Персонажа" open>
                 <Section>
-                  <Box dangerouslySetInnerHTML={{ __html: data.flavortext }} />
+                  <FlavorText html={data.flavortext} />
                 </Section>
               </Collapsible>
             ) : (<Box />)}
@@ -90,7 +91,7 @@ export const CharacterProfile = (props) => {
             {!data.hide_body_description && data.flavortext_naked ? (
                <Collapsible title="Описание Голого Тела Персонажа" open>
                 <Section>
-                  <Box dangerouslySetInnerHTML={{ __html: data.flavortext_naked }} />
+                  <FlavorText html={data.flavortext_naked} />
                 </Section>
                </Collapsible>
             ) : (<Box />)}
@@ -98,7 +99,7 @@ export const CharacterProfile = (props) => {
             {data.security_records ? (
               <Collapsible title="База Данных Службы Безопасности" open>
                 <Section>
-                  <Box dangerouslySetInnerHTML={{ __html: data.security_records || "———" }} />
+                  <FlavorText html={data.security_records || "———"} />
                 </Section>
               </Collapsible>
             ) : (<Box />)}
@@ -106,7 +107,7 @@ export const CharacterProfile = (props) => {
             {data.medical_records ? (
               <Collapsible title="База Данных Медицинского Отдела" open>
                 <Section>
-                  <Box dangerouslySetInnerHTML={{ __html: data.medical_records || "———" }} />
+                  <FlavorText html={data.medical_records || "———"} />
                 </Section>
               </Collapsible>
             ) : (<Box />)}
@@ -114,13 +115,13 @@ export const CharacterProfile = (props) => {
             {data.custom_species_lore ? (
               <Collapsible title={`Вид – ${data.species_name}`} open>
                 <Section>
-                  <Box dangerouslySetInnerHTML={{ __html: data.custom_species_lore }} />
+                  <FlavorText html={data.custom_species_lore} />
                 </Section>
               </Collapsible>
             ) : (<Box />)}
             <Collapsible title="Внеигровые заметки" open>
               <Section>
-                <Box dangerouslySetInnerHTML={{ __html: data.oocnotes || "———" }} />
+                <FlavorText html={data.oocnotes || "———"} />
               </Section>
             </Collapsible>
             <Section title="Предпочтения персонажа" width="100%">

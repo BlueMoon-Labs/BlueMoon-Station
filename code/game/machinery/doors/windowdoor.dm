@@ -314,6 +314,8 @@
 	take_damage(round(exposed_air.return_volume() / 200), BURN, 0, 0)
 
 /obj/machinery/door/window/emag_act(mob/user)
+	if(in_virtual_safe_zone(src))
+		return FALSE
 	. = ..()
 	if(operating || !density || obj_flags & EMAGGED)
 		return

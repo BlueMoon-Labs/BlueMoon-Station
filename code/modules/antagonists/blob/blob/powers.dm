@@ -59,14 +59,14 @@
 /mob/camera/blob/verb/transport_core()
 	set category = "Blob"
 	set name = "Jump to Core"
-	set desc = "Move your camera to your core."
+	set desc = "Переместить камеру к ядру."
 	if(blob_core)
 		forceMove(blob_core.drop_location())
 
 /mob/camera/blob/verb/jump_to_node()
 	set category = "Blob"
 	set name = "Jump to Node"
-	set desc = "Move your camera to a selected node."
+	set desc = "Переместить камеру к выбранному узлу."
 	var/list/nodes = node_choices()
 	if(length(nodes))
 		var/node_name = input(src, "Choose a node to jump to.", "Node Jump") in nodes
@@ -109,7 +109,7 @@
 /mob/camera/blob/verb/toggle_node_req()
 	set category = "Blob"
 	set name = "Toggle Node Requirement"
-	set desc = "Toggle requiring nodes to place resource and factory blobs."
+	set desc = "Включить или выключить необходимость узлов для размещения ресурсных блобов и фабрик."
 	nodes_required = !nodes_required
 	if(nodes_required)
 		to_chat(src, "<span class='warning'>You now require a nearby node or core to place factory and resource blobs.</span>")
@@ -119,7 +119,7 @@
 /mob/camera/blob/verb/create_shield_power()
 	set category = "Blob"
 	set name = "Create/Upgrade Shield Blob (15)"
-	set desc = "Create a shield blob, which will block fire and is hard to kill. Using this on an existing shield blob turns it into a reflective blob, capable of reflecting most projectiles but making it much weaker than usual to brute attacks."
+	set desc = "Создать щитовой блоб, блокирующий огонь и устойчивый к разрушению. Применение на уже существующем щитовом блобе превращает его в отражающий: он сможет отражать большинство снарядов, но станет значительно уязвимее к физическому урону."
 	create_shield()
 
 /mob/camera/blob/proc/create_shield(turf/T)
@@ -139,25 +139,25 @@
 /mob/camera/blob/verb/create_resource()
 	set category = "Blob"
 	set name = "Create Resource Blob (40)"
-	set desc = "Create a resource tower which will generate resources for you."
+	set desc = "Создать ресурсную башню, производящую для вас ресурсы."
 	createSpecial(40, /obj/structure/blob/resource, 4, 1)
 
 /mob/camera/blob/verb/create_node()
 	set category = "Blob"
 	set name = "Create Node Blob (50)"
-	set desc = "Create a node, which will power nearby factory and resource blobs."
+	set desc = "Создать узел, питающий расположенные рядом фабрики и ресурсные блобы."
 	createSpecial(50, /obj/structure/blob/node, 5, 0)
 
 /mob/camera/blob/verb/create_factory()
 	set category = "Blob"
 	set name = "Create Factory Blob (60)"
-	set desc = "Create a spore tower that will spawn spores to harass your enemies."
+	set desc = "Создать башню спор, выпускающую споры для нападения на врагов."
 	createSpecial(60, /obj/structure/blob/factory, 5, 1)
 
 /mob/camera/blob/verb/create_blobbernaut()
 	set category = "Blob"
 	set name = "Create Blobbernaut (40)"
-	set desc = "Create a powerful blobbernaut which is mildly smart and will attack enemies."
+	set desc = "Создать мощного блоббернаута, способного самостоятельно атаковать врагов."
 	var/turf/T = get_turf(src)
 	var/obj/structure/blob/factory/B = locate(/obj/structure/blob/factory) in T
 	if(!B)
@@ -206,7 +206,7 @@
 /mob/camera/blob/verb/relocate_core()
 	set category = "Blob"
 	set name = "Relocate Core (80)"
-	set desc = "Swaps the locations of your core and the selected node."
+	set desc = "Поменять местами ядро и выбранный узел."
 	var/turf/T = get_turf(src)
 	var/obj/structure/blob/node/B = locate(/obj/structure/blob/node) in T
 	if(!B)
@@ -231,7 +231,7 @@
 /mob/camera/blob/verb/revert()
 	set category = "Blob"
 	set name = "Remove Blob"
-	set desc = "Removes a blob, giving you back some resources."
+	set desc = "Убрать блоб и вернуть часть ресурсов."
 	var/turf/T = get_turf(src)
 	remove_blob(T)
 
@@ -254,7 +254,7 @@
 /mob/camera/blob/verb/expand_blob_power()
 	set category = "Blob"
 	set name = "Expand/Attack Blob ([BLOB_SPREAD_COST])"
-	set desc = "Attempts to create a new blob in this tile. If the tile isn't clear, instead attacks it without spending resources."
+	set desc = "Попытаться создать блоб на этой клетке. Если клетка занята, вместо этого атаковать её без затрат ресурсов."
 	var/turf/T = get_turf(src)
 	expand_blob(T)
 
@@ -315,7 +315,7 @@
 /mob/camera/blob/verb/rally_spores_power()
 	set category = "Blob"
 	set name = "Rally Spores"
-	set desc = "Rally your spores to move to a target location."
+	set desc = "Приказать спорам собраться в указанном месте."
 	var/turf/T = get_turf(src)
 	rally_spores(T)
 
@@ -331,7 +331,7 @@
 /mob/camera/blob/verb/blob_broadcast()
 	set category = "Blob"
 	set name = "Blob Broadcast"
-	set desc = "Speak with your blob spores and blobbernauts as your mouthpieces."
+	set desc = "Общаться через споры и блоббернаутов."
 	var/speak_text = stripped_input(src, "What would you like to say with your minions?", "Blob Broadcast", null)
 	if(!speak_text)
 		return
@@ -345,7 +345,7 @@
 /mob/camera/blob/verb/strain_reroll()
 	set category = "Blob"
 	set name = "Reactive Strain Adaptation (40)"
-	set desc = "Replaces your strain with a random, different one."
+	set desc = "Заменить свой штамм на другой случайный."
 	if(!rerolling && (free_strain_rerolls || can_buy(40)))
 		rerolling = TRUE
 		reroll_strain()
@@ -368,7 +368,7 @@
 /mob/camera/blob/verb/blob_help()
 	set category = "Blob"
 	set name = "*Blob Help*"
-	set desc = "Help on how to blob."
+	set desc = "Справка по управлению блобом."
 	to_chat(src, "<b>As the overmind, you can control the blob!</b>")
 	to_chat(src, "Your blob reagent is: <b><font color=\"[blobstrain.color]\">[blobstrain.name]</b></font>!")
 	to_chat(src, "The <b><font color=\"[blobstrain.color]\">[blobstrain.name]</b></font> reagent [blobstrain.description]")

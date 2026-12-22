@@ -1,13 +1,11 @@
 import { NtosWindow } from '../layouts';
-import { AiRestorerContent } from './AiRestorer';
+import { AiRestorerWorkspace } from './AiOverhaul/AiRestorer';
 
 export const NtosAiRestorer = () => {
   return (
-    <NtosWindow
-      width={370}
-      height={400}>
-      <NtosWindow.Content overflow="auto">
-        <AiRestorerContent />
+    <NtosWindow width={470} height={550}>
+      <NtosWindow.Content fitted className="AiOS">
+        <AiRestorerWorkspace />
       </NtosWindow.Content>
     </NtosWindow>
   );

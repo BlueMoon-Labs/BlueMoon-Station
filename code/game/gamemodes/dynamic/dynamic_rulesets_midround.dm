@@ -225,6 +225,7 @@
 		poll_header = "[name] ([antag_flag])",
 		poll_alert_pic = /obj/item/card/id/syndicate,
 		additional_jobban = additional_jobban,
+		be_special_stage = ANTAG_STAGE_MIDROUND,
 	)
 
 	if(!length(candidates))
@@ -486,7 +487,7 @@
 	antag_datum = /datum/antagonist/heretic
 	antag_flag = "heretic mid"
 	antag_flag_override = ROLE_HERETIC
-	protected_roles = list("Vanguard Operative", "NanoTrasen Representative", "Internal Affairs Agent", "Blueshield", "Peacekeeper", "Brig Physician", "Security Officer", "Warden", "Detective", "Head of Security","Bridge Officer", "Captain", "Prisoner", "Head of Personnel", "Quartermaster", "Chief Engineer", "Chief Medical Officer", "Research Director")
+	protected_roles = list("Vanguard Operative", "NanoTrasen Representative", "Internal Affairs Agent", "Blueshield", "Peacekeeper", "Brig Physician", "Security Officer", "Warden", "Detective", "Head of Security","Bridge Officer", "Captain", "Chaplain", "Prisoner", "Head of Personnel", "Quartermaster", "Chief Engineer", "Chief Medical Officer", "Research Director")
 	required_round_type = list(ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_MEDIUM)
 	weight = 10
 	family = "heretic" // с латеджойн-контрабандистом: не подряд
@@ -640,7 +641,7 @@
 
 		if(player.mind && (player.mind.special_role || length(player.mind.antag_datums) > 0))
 			candidates -= player
-	candidates = pollCandidates("Do you want to be a wizard?", antag_flag_override, be_special_flag = antag_flag_override, ignore_category = antag_flag_override, poll_time = 300)
+	candidates = pollCandidates("Do you want to be a wizard?", antag_flag_override, be_special_flag = antag_flag_override, ignore_category = antag_flag_override, poll_time = 300, be_special_stage = ANTAG_STAGE_MIDROUND)
 
 /datum/dynamic_ruleset/midround/wizard/ready(forced = FALSE)
 	if(GLOB.wizardstart.len == 0)
@@ -1183,7 +1184,7 @@
 /datum/dynamic_ruleset/midround/from_ghosts/terror_spiders/execute()
 	spider_type = rand(1,4)
 	required_candidates = spider_types[spider_type]
-	for(var/obj/machinery/atmospherics/components/unary/vent_pump/temp_vent in GLOB.machines)
+	for(var/obj/machinery/atmospherics/components/unary/vent_pump/temp_vent as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/atmospherics/components/unary/vent_pump))
 		if(QDELETED(temp_vent))
 			continue
 		if(is_station_level(temp_vent.loc.z) && !temp_vent.welded)

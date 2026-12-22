@@ -11,11 +11,42 @@
 /datum/asset/spritesheet_batched/chat/create_spritesheets()
 	insert_all_icons("emoji", 'icons/emoji.dmi')
 	insert_all_icons("emoji", 'icons/emoji_32.dmi')
-	// Значки BYOND-членства в OOC/AOOC, под высоту строки чата.
-	var/datum/universal_icon/ooc_badge = uni_icon('icons/obj/plushes.dmi', "plushie_nuke")
-	insert_icon("member-ooc", ooc_badge.scale(16, 16))
-	var/datum/universal_icon/aooc_badge = uni_icon('icons/member_content.dmi', "blag")
-	insert_icon("member-aooc", aooc_badge.scale(16, 16))
+	// Значки BYOND-членства сохраняют исходные 32x32 и 28x28; до размера строки их уменьшает CSS чата.
+	insert_icon("member-ooc", uni_icon('icons/obj/plushes.dmi', "plushie_nuke"))
+	insert_icon("member-aooc", uni_icon('icons/member_content.dmi', "blag"))
+	// Берём первые южные кадры из исходных DMI, без отдельного набора копий 16x16.
+	var/static/list/profile_icons_by_file = list(
+		'icons/obj/plushes.dmi' = list(
+			"plushie_nuke", "cat", "plushie_bee", "plushie_slime", "teddy", "ninja_plushie_blue",
+			"carpplush", "narplush", "plushie_snake", "plushie_lizard", "plushie_sus",
+			"plushie_minisus", "plushie_awwman", "plushie_awake", "securityk9", "drake", "kobold", "plushie_lamp",
+			"medihound", "scrubpuppy", "mr_buckety", "dr_scanny", "fermis", "moff",
+			"plushie_spacelizard", "malfai", "corgi", "girlycorgi", "fox", "deer", "xeno",
+			"gondola", "crab", "pupdozer", "bird", "sergal", "plushie_abductor",
+		),
+		'icons/obj/tools.dmi' = list(
+			"wrench", "crowbar", "welder", "drill_screw", "jaws_cutter", "saw",
+		),
+		'icons/obj/advancedtools.dmi' = list(
+			"adv_multitool", "adv_wrench", "adv_welder",
+		),
+		'icons/obj/assemblies/electronic_tools.dmi' = list(
+			"analyzer", "debugger", "circuit_printer", "upgrade_disk",
+		),
+		'icons/obj/items_and_weapons.dmi' = list(
+			"gavelhammer", "toyhammer", "camera", "binoculars", "umbrella_closed", "skateboard",
+			"punching_glove", "blueprints", "pride", "rosary", "paint_red", "latexballon", "banner",
+		),
+		'icons/obj/food/food.dmi' = list(
+			"donkpocket", "waffles", "chocolatebar", "fortune_cookie", "hotdog", "taco",
+		),
+		'icons/effects/effects.dmi' = list("flux"),
+		'icons/obj/module.dmi' = list("nucleardisk"),
+	)
+	for(var/icon/icon_file as anything in profile_icons_by_file)
+		var/list/profile_icons = profile_icons_by_file[icon_file]
+		for(var/icon_id in profile_icons)
+			insert_icon("ooc-profile-[icon_id]", uni_icon(icon_file, icon_id, SOUTH, 1))
 	// Значки профессий перед тегом должности в рации (say.dm), HUD-значки 8x8 вдвое.
 	for(var/job_state in icon_states('icons/ui_icons/tgui/jobs.dmi'))
 		var/datum/universal_icon/job_badge = uni_icon('icons/ui_icons/tgui/jobs.dmi', job_state)

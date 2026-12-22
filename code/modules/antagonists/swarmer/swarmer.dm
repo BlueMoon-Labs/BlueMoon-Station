@@ -646,7 +646,7 @@
 
 /mob/living/simple_animal/hostile/swarmer/proc/swarmer_chat(message)
 	log_talk(message, LOG_SAY, tag = "рой")
-	var/formatted = span_swarmer("[span_bold(name)] передаёт: [html_encode(message)]")
+	var/formatted = span_swarmer("[span_bold(span_speech_name(name))] передаёт: [span_speech(html_encode(message))]")
 	for(var/mob/living/swarmer as anything in team?.bodies)
 		to_chat(swarmer, formatted)
 	for(var/mob/dead/observer/ghost in GLOB.dead_mob_list)

@@ -649,6 +649,8 @@
 	mesa_shotgun_bonus = TRUE
 	mesa_melee_knockback = TRUE
 	mesa_damage_bonus = 1.2
+	// У этих дробовиков собственное отбрасывание в упор в mesa_guns.dm
+	pb_knockback = 0
 
 /obj/item/gun/ballistic/shotgun/m870/attack(mob/living/M, mob/user)
 	. = ..()
@@ -738,6 +740,8 @@
 	mesa_shotgun_bonus = TRUE
 	mesa_melee_knockback = TRUE
 	mesa_damage_bonus = 1.2
+	// У этих дробовиков собственное отбрасывание в упор в mesa_guns.dm
+	pb_knockback = 0
 
 /obj/item/gun/ballistic/shotgun/spas/attack(mob/living/M, mob/user)
 	. = ..()
@@ -827,6 +831,8 @@
 	mesa_shotgun_bonus = TRUE
 	mesa_melee_knockback = TRUE
 	mesa_damage_bonus = 1.2
+	// У этих дробовиков собственное отбрасывание в упор в mesa_guns.dm
+	pb_knockback = 0
 
 /obj/item/gun/ballistic/shotgun/m500/attack(mob/living/M, mob/user)
 	. = ..()

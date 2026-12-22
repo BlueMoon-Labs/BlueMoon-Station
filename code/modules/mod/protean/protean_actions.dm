@@ -29,10 +29,33 @@
 
 /datum/action/protean/ui
 	name = "Интерфейс MOD"
-	desc = "Открыть интерфейс встроенного MOD."
+	desc = "Открыть интерфейс встроенного MOD, включая управление носителем через сервомодуль."
 	button_icon_state = "panel"
 	ability_proc = TYPE_PROC_REF(/mob/living/carbon, do_protean_ui)
 	icon_icon = 'icons/mob/actions/actions_mod.dmi'
+
+/datum/action/protean/pda
+	name = "Встроенный ПДА"
+	desc = "Открыть встроенный ПДА Protean."
+	button_icon_state = "panel"
+	ability_proc = TYPE_PROC_REF(/mob/living/carbon, do_protean_pda)
+	icon_icon = 'icons/mob/actions/actions_mod.dmi'
+
+/datum/action/protean/pda/IsAvailable(silent = FALSE)
+	return ..()
+
+/datum/action/protean/paint
+	name = "Покраска MOD"
+	desc = "Открыть встроенный редактор окраски и скина MOD."
+	button_icon_state = "panel"
+	ability_proc = TYPE_PROC_REF(/mob/living/carbon, do_protean_paint)
+	icon_icon = 'icons/mob/actions/actions_mod.dmi'
+
+/datum/action/protean/paint/IsAvailable(silent = FALSE)
+	if(!..())
+		return FALSE
+	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(owner)
+	return (owner.loc == suit || suit.wearer == owner) && !suit.is_active() && !suit.is_activating() && locate(/obj/item/mod/module/protean_paint) in suit.modules
 
 /datum/action/protean/heal
 	name = "Восстановить органы и конечности"
@@ -52,6 +75,19 @@
 	button_icon_state = "deploy"
 	ability_proc = TYPE_PROC_REF(/mob/living/carbon, do_protean_transform)
 	icon_icon = 'icons/mob/actions/actions_mod.dmi'
+
+/datum/action/protean/corpse_mount
+	name = "Надеть MOD на труп"
+	desc = "Надеть встроенный MOD на соседний труп или снять его. Сервомодуль позволит двигать труп, но не управлять его руками."
+	button_icon_state = "deploy"
+	ability_proc = TYPE_PROC_REF(/mob/living/carbon, do_protean_corpse_mount)
+	icon_icon = 'icons/mob/actions/actions_mod.dmi'
+
+/datum/action/protean/corpse_mount/IsAvailable(silent = FALSE)
+	if(!..())
+		return FALSE
+	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(owner)
+	return owner.loc == suit && !suit.is_active() && !suit.is_activating()
 
 /datum/action/protean/remove_suit
 	name = "Извлечь поглощённый MOD"
@@ -119,6 +155,27 @@
 	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(src)
 	suit?.ui_interact(src)
 
+/mob/living/carbon/proc/protean_pda()
+	set name = "Встроенный ПДА"
+	set category = "Protean"
+	var/datum/action/protean/pda/ability = locate() in actions
+	ability?.Trigger()
+
+/mob/living/carbon/proc/do_protean_pda()
+	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(src)
+	suit?.integrated_pda?.interact(src)
+
+/mob/living/carbon/proc/protean_paint()
+	set name = "Покраска MOD"
+	set category = "Protean"
+	var/datum/action/protean/paint/ability = locate() in actions
+	ability?.Trigger()
+
+/mob/living/carbon/proc/do_protean_paint()
+	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(src)
+	var/obj/item/mod/module/protean_paint/paint_module = locate() in suit?.modules
+	paint_module?.open_editor(src)
+
 /mob/living/carbon/proc/protean_heal()
 	set name = "Восстановить органы и конечности"
 	set category = "Protean"
@@ -158,6 +215,16 @@
 		brain.leave_modsuit()
 	else if(isturf(loc) && !incapacitated())
 		brain.go_into_suit()
+
+/mob/living/carbon/proc/protean_corpse_mount()
+	set name = "Надеть MOD на труп"
+	set category = "Protean"
+	var/datum/action/protean/corpse_mount/ability = locate() in actions
+	ability?.Trigger()
+
+/mob/living/carbon/proc/do_protean_corpse_mount()
+	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(src)
+	suit?.toggle_corpse_mount(src)
 
 /mob/living/carbon/proc/protean_remove_suit()
 	set name = "Извлечь поглощённый MOD"
@@ -266,13 +333,83 @@
 
 /obj/item/mod/module/protean_servo
 	name = "protean MOD servo module"
-	desc = "The folded Protean can assist a second wearer with movement, medicine, or construction."
+	desc = "Свёрнутый Protean может помогать носителю с перемещением, медициной или строительством. Активный сервомодуль позволяет Protean вести надетый MOD, включая MOD на трупе; каждый шаг расходует заряд."
 	icon_state = "no_baton"
 	complexity = 0
 	use_power_cost = DEFAULT_CHARGE_DRAIN
 	module_type = MODULE_TOGGLE
+	allowed_inactive = TRUE
+	var/movement_power_cost = DEFAULT_CHARGE_DRAIN * 2.5
 	var/list/servo_actions = list()
 	var/datum/weakref/servo_wearer_ref
+
+/obj/item/mod/module/protean_kinetic_recharger
+	name = "protean kinetic recovery module"
+	desc = "Встроенный рекуператор возвращает небольшое количество энергии при ходьбе Protean в разложенном MOD."
+	icon_state = "power"
+	removable = FALSE
+	module_type = MODULE_PASSIVE
+	complexity = 0
+	var/charge_per_step = 0.1
+	var/recharge_delay = 1 SECONDS
+	var/atom/movable/listening_wearer
+	COOLDOWN_DECLARE(recharge_cooldown)
+
+/obj/item/mod/module/protean_kinetic_recharger/on_equip()
+	. = ..()
+	var/obj/item/mod/control/pre_equipped/protean/protean_mod = mod
+	if(mod?.wearer && protean_mod?.get_protean())
+		listening_wearer = mod.wearer
+		RegisterSignal(listening_wearer, COMSIG_MOVABLE_MOVED, PROC_REF(on_protean_moved))
+
+/obj/item/mod/module/protean_kinetic_recharger/on_unequip()
+	. = ..()
+	stop_listening()
+
+/obj/item/mod/module/protean_kinetic_recharger/on_uninstall(deleting, user)
+	stop_listening()
+	return ..()
+
+/obj/item/mod/module/protean_kinetic_recharger/proc/stop_listening()
+	if(listening_wearer)
+		UnregisterSignal(listening_wearer, COMSIG_MOVABLE_MOVED)
+		listening_wearer = null
+
+/obj/item/mod/module/protean_kinetic_recharger/proc/on_protean_moved(atom/movable/source, atom/old_loc, direction, forced)
+	SIGNAL_HANDLER
+	var/obj/item/mod/control/pre_equipped/protean/protean_mod = mod
+	if(source != listening_wearer || forced || !isturf(old_loc) || get_turf(source) == old_loc || !mod?.is_active() || !protean_mod?.get_protean() || !COOLDOWN_FINISHED(src, recharge_cooldown))
+		return
+	if(mod.core?.add_charge(charge_per_step))
+		COOLDOWN_START(src, recharge_cooldown, recharge_delay)
+
+/obj/item/mod/module/protean_paint
+	name = "protean integrated paint module"
+	desc = "Встроенный редактор меняет цвет и скин собственного MOD, как набор для покраски."
+	icon_state = "module"
+	removable = FALSE
+	complexity = 0
+	var/datum/mod_paint_editor/editor
+
+/obj/item/mod/module/protean_paint/Destroy()
+	QDEL_NULL(editor)
+	return ..()
+
+/obj/item/mod/module/protean_paint/proc/open_editor(mob/living/carbon/human/user)
+	var/obj/item/mod/control/pre_equipped/protean/suit = mod
+	if(!istype(suit) || user != suit.get_protean() || (user.loc != suit && suit.wearer != user) || suit.is_active() || suit.is_activating())
+		return FALSE
+	if(editor?.can_edit(user))
+		editor.ui_interact(user)
+		return TRUE
+	QDEL_NULL(editor)
+	editor = new(src, suit, suit, user)
+	editor.ui_interact(user)
+	return TRUE
+
+/obj/item/mod/module/protean_paint/proc/clear_editor(datum/mod_paint_editor/paint_editor)
+	if(editor == paint_editor)
+		editor = null
 
 /obj/item/mod/module/protean_servo/Initialize(mapload)
 	. = ..()
@@ -351,7 +488,7 @@
 	if(!..())
 		return FALSE
 	var/obj/item/mod/module/protean_servo/module = target
-	return module?.active && module.get_protean() == owner && !module.activation_error()
+	return module?.active && module.get_protean() == owner && module.mod.wearer?.stat != DEAD && !module.activation_error()
 
 /datum/action/cooldown/protean_servo/Activate(atom/clicked)
 	if(!IsAvailable())

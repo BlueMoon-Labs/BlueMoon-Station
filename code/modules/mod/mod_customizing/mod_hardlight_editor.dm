@@ -18,8 +18,8 @@
 	var/datum/weakref/mod_ref
 	var/atom/movable/screen/map_view/mod_hardlight/preview
 
-/datum/mod_hardlight_editor/New(obj/item/mod/control/mod)
-	mod_ref = WEAKREF(mod)
+/datum/mod_hardlight_editor/New(datum/source)
+	mod_ref = WEAKREF(source)
 	return ..()
 
 /datum/mod_hardlight_editor/Destroy()
@@ -28,12 +28,39 @@
 	mod_ref = null
 	return ..()
 
+/datum/mod_hardlight_editor/proc/get_hardlight_wearer()
+	var/datum/source = mod_ref?.resolve()
+	if(istype(source, /obj/item/mod/control))
+		var/obj/item/mod/control/mod = source
+		return mod.wearer
+	if(istype(source, /datum/action/item_action/rig_hardlight))
+		var/datum/action/item_action/rig_hardlight/rig = source
+		return rig.get_sealed_wearer()
+
+/datum/mod_hardlight_editor/proc/get_hardlight_effect()
+	var/datum/source = mod_ref?.resolve()
+	if(istype(source, /obj/item/mod/control))
+		var/obj/item/mod/control/mod = source
+		return mod.hardlight_effect
+	if(istype(source, /datum/action/item_action/rig_hardlight))
+		var/datum/action/item_action/rig_hardlight/rig = source
+		return rig.hardlight_effect
+
+/datum/mod_hardlight_editor/proc/apply_hardlight_style(new_color, effect_type)
+	var/datum/source = mod_ref?.resolve()
+	if(istype(source, /obj/item/mod/control))
+		var/obj/item/mod/control/mod = source
+		return mod.set_hardlight_style(new_color, effect_type)
+	if(istype(source, /datum/action/item_action/rig_hardlight))
+		var/datum/action/item_action/rig_hardlight/rig = source
+		return rig.set_hardlight_style(new_color, effect_type)
+	return FALSE
+
 /datum/mod_hardlight_editor/ui_state(mob/user)
 	return GLOB.conscious_state
 
 /datum/mod_hardlight_editor/ui_status(mob/user, datum/ui_state/state)
-	var/obj/item/mod/control/mod = mod_ref?.resolve()
-	if(!mod?.wearer || user != mod.wearer)
+	if(user != get_hardlight_wearer() || !get_hardlight_effect())
 		return UI_CLOSE
 	return GLOB.conscious_state.can_use_topic(src, user)
 
@@ -42,11 +69,14 @@
 		return
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		var/obj/item/mod/control/mod = mod_ref.resolve()
+		var/mob/living/carbon/human/wearer = get_hardlight_wearer()
+		var/datum/overlay_effect/effect = get_hardlight_effect()
+		if(!wearer || !effect)
+			return
 		QDEL_NULL(preview)
 		preview = new()
 		preview.generate_view("mod_hardlight_[REF(src)]")
-		preview.snapshot(mod.wearer, mod.hardlight_effect)
+		preview.snapshot(wearer, effect)
 		ui = new(user, src, "MODHardlight", "Настройка hardlight")
 		ui.set_autoupdate(FALSE)
 		ui.open()
@@ -57,12 +87,11 @@
 	return ..()
 
 /datum/mod_hardlight_editor/ui_data(mob/user)
-	var/obj/item/mod/control/mod = mod_ref?.resolve()
-	return list("color" = mod?.hardlight_effect?.color, "effect" = "[mod?.hardlight_effect?.type]")
+	var/datum/overlay_effect/effect = get_hardlight_effect()
+	return list("color" = effect?.color, "effect" = "[effect?.type]")
 
 /datum/mod_hardlight_editor/ui_static_data(mob/user)
-	var/obj/item/mod/control/mod = mod_ref?.resolve()
-	if(!mod?.wearer || user != mod.wearer)
+	if(user != get_hardlight_wearer() || !get_hardlight_effect())
 		return list()
 	var/list/effects = list()
 	for(var/effect_type in typesof(/datum/overlay_effect))
@@ -72,12 +101,14 @@
 /datum/mod_hardlight_editor/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..() || ui_status(usr) != UI_INTERACTIVE)
 		return FALSE
-	var/obj/item/mod/control/mod = mod_ref.resolve()
+	var/mob/living/carbon/human/wearer = get_hardlight_wearer()
+	if(!wearer)
+		return FALSE
 	switch(action)
 		if("apply")
-			return mod.set_hardlight_style(params["color"], text2path(params["effect"]))
+			return apply_hardlight_style(params["color"], text2path(params["effect"]))
 		if("preview")
-			preview?.update_preview(mod.wearer, params["color"], text2path(params["effect"]), params["direction"], params["zoom"])
+			preview?.update_preview(wearer, params["color"], text2path(params["effect"]), params["direction"], params["zoom"])
 	return FALSE
 
 /atom/movable/screen/map_view/mod_hardlight
@@ -86,6 +117,7 @@
 	var/matrix/body_transform
 	var/list/base_overlays
 	var/list/sources
+	var/list/source_positions
 	var/list/styles = list()
 	var/current_effect
 	var/current_color
@@ -97,6 +129,7 @@
 	body_transform = null
 	base_overlays = null
 	sources = null
+	source_positions = null
 	styles = null
 	QDEL_NULL(background)
 	return ..()
@@ -118,17 +151,22 @@
 	body_transform = matrix(human.transform)
 	body.pixel_x = 0
 	body.pixel_y = 0
-	base_overlays = human.get_overlays_copy(list(BODYPART_EFFECT_LAYER, GENITAL_EFFECT_LAYER, BODY_HARDLIGHT_LAYER))
+	// Сохраняем порядок всех слоёв, заменяем только проекции этого источника.
+	base_overlays = human.get_overlays_copy()
 	sources = list()
-	for(var/layer in list(BODYPART_EFFECT_LAYER, GENITAL_EFFECT_LAYER, BODY_HARDLIGHT_LAYER))
-		for(var/mutable_appearance/projection as anything in human.overlays_standing[layer])
-			var/mutable_appearance/copy = new()
-			copy.appearance = projection.appearance
-			copy.name = projection.name
-			copy.hardlight_icon = projection.hardlight_icon
-			copy.hardlight_state = projection.hardlight_state
-			sources += copy
-	body.overlays = base_overlays + sources
+	source_positions = list()
+	for(var/index in 1 to length(base_overlays))
+		var/mutable_appearance/projection = base_overlays[index]
+		if(!istype(projection) || projection.used_effect_datum != effect || !projection.hardlight_icon)
+			continue
+		var/mutable_appearance/copy = new()
+		copy.appearance = projection.appearance
+		copy.name = projection.name
+		copy.hardlight_icon = projection.hardlight_icon
+		copy.hardlight_state = projection.hardlight_state
+		sources += copy
+		source_positions += index
+	body.overlays = base_overlays
 	current_effect = effect.type
 	current_color = effect.color
 	shown_offset = PLANE_TO_OFFSET(human.plane)
@@ -152,13 +190,14 @@
 		if(!style)
 			style = build_style(human, effect_type)
 			styles["[effect_type]"] = style
-		var/list/colored = list()
-		for(var/mutable_appearance/layer as anything in style)
+		var/list/colored = base_overlays.Copy()
+		for(var/index in 1 to length(style))
+			var/mutable_appearance/layer = style[index]
 			var/mutable_appearance/copy = new()
 			copy.appearance = layer.appearance
 			copy.color = new_color
-			colored += copy
-		body.overlays = base_overlays + colored
+			colored[source_positions[index]] = copy
+		body.overlays = colored
 		current_effect = effect_type
 		current_color = new_color
 	body_transform = matrix(human.transform)

@@ -12,13 +12,23 @@
 	if(!free_shells)
 		return
 
-	var/turf/open/turf = locate() in RANGE_TURFS(1, AI)
+	// На некоторых станциях между ядром и свободным полом стоит стеклянная дверь.
+	var/turf/core_turf = get_turf(AI)
+	var/list/spawn_turfs = list()
+	for(var/turf/open/candidate in spiral_range_turfs(2, core_turf, orange = TRUE))
+		if(candidate.loc != core_turf.loc || candidate.is_blocked_turf())
+			continue
+		if(!isfloorturf(candidate) && !(locate(/obj/structure/lattice/catwalk) in candidate))
+			continue
+		spawn_turfs += candidate
+		if(length(spawn_turfs) >= free_shells)
+			break
 
-	// Why the fuck is the station AI completely blocked
-	var/turf/where = turf || get_turf(AI)
-
-	// Creating AI shells for the AI.
+	// Даже в тесной камере выдаём все настроенные оболочки.
+	if(!length(spawn_turfs))
+		spawn_turfs += core_turf
 	for(var/iteration in 1 to free_shells)
+		var/turf/where = spawn_turfs[WRAP(iteration, 1, length(spawn_turfs) + 1)]
 		var/mob/living/silicon/robot/shell/roundstart/free_borg = new(where)
 		free_borg.TryConnectToAI(AI)
 

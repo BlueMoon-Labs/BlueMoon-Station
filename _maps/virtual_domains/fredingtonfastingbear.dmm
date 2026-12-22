@@ -2,10 +2,6 @@
 "aV" = (
 /turf/open/floor/plasteel/kitchen/small,
 /area/virtual_domain)
-"bu" = (
-/obj/machinery/grill,
-/turf/open/floor/plasteel/kitchen/small,
-/area/virtual_domain)
 "bL" = (
 /obj/effect/turf_decal/tile/bar/opposingcorners,
 /obj/effect/turf_decal/tile/bar/opposingcorners,
@@ -60,12 +56,6 @@
 /area/virtual_domain)
 "dz" = (
 /obj/structure/table/wood,
-/turf/open/floor/plasteel/kitchen,
-/area/virtual_domain)
-"dN" = (
-/obj/effect/turf_decal/tile/blue/opposingcorners,
-/obj/effect/turf_decal/tile/blue/opposingcorners,
-/obj/effect/decal/cleanable/blood/tracks,
 /turf/open/floor/plasteel/kitchen,
 /area/virtual_domain)
 "dV" = (
@@ -415,16 +405,8 @@
 	},
 /turf/open/floor/plasteel/kitchen,
 /area/virtual_domain)
-"uZ" = (
-/obj/effect/decal/cleanable,
-/turf/open/floor/plasteel/kitchen/small,
-/area/virtual_domain)
 "ve" = (
 /turf/closed/indestructible/reinforced,
-/area/virtual_domain)
-"vk" = (
-/obj/structure/railing,
-/turf/open/floor/wood,
 /area/virtual_domain)
 "vm" = (
 /obj/effect/landmark/bitrunning/cache_spawn,
@@ -552,10 +534,6 @@
 "Bc" = (
 /turf/template_noop,
 /area/virtual_domain/safehouse)
-"Bf" = (
-/obj/effect/spawner/lootdrop/trashbin,
-/turf/open/floor/plasteel/kitchen,
-/area/virtual_domain)
 "Bj" = (
 /obj/machinery/computer/arcade/amputation,
 /obj/effect/decal/cleanable/confetti,
@@ -608,13 +586,6 @@
 	},
 /obj/effect/decal/cleanable/confetti,
 /turf/open/floor/plasteel/kitchen,
-/area/virtual_domain)
-"EP" = (
-/obj/structure/railing{
-	dir = 4
-	},
-/obj/effect/decal/cleanable/leaper_sludge,
-/turf/open/floor/wood,
 /area/virtual_domain)
 "Fc" = (
 /turf/closed/indestructible/reinforced,
@@ -748,10 +719,6 @@
 /obj/effect/decal/cleanable/confetti,
 /turf/open/floor/plasteel/kitchen,
 /area/virtual_domain)
-"LP" = (
-/obj/item/trash,
-/turf/open/floor/plasteel/kitchen,
-/area/virtual_domain)
 "LU" = (
 /obj/effect/turf_decal/tile/bar/opposingcorners,
 /obj/effect/turf_decal/tile/bar/opposingcorners,
@@ -768,9 +735,8 @@
 /obj/effect/decal/cleanable/blood/tracks{
 	dir = 4
 	},
-/obj/effect/turf_decal/caution/stand_clear,
 /obj/structure/stairs{
-	dir = 8
+	dir = 4
 	},
 /turf/open/floor/plasteel/kitchen,
 /area/virtual_domain)
@@ -973,10 +939,6 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/confetti,
-/turf/open/floor/plasteel/kitchen,
-/area/virtual_domain)
-"XG" = (
-/obj/machinery/computer/slot_machine,
 /turf/open/floor/plasteel/kitchen,
 /area/virtual_domain)
 "Yd" = (
@@ -1438,7 +1400,7 @@ Bj
 Ux
 Ux
 Yy
-Bf
+YK
 Ux
 Ux
 Ux
@@ -1621,7 +1583,7 @@ dl
 hI
 to
 Vs
-dN
+ms
 vT
 oO
 ML
@@ -1677,8 +1639,8 @@ tC
 MS
 ve
 Ux
-XG
-XG
+sk
+sk
 Ux
 NA
 pX
@@ -1870,7 +1832,7 @@ Ux
 Ux
 NA
 vz
-LP
+Gb
 lc
 ve
 sg
@@ -1959,8 +1921,8 @@ fz
 TW
 ve
 Ux
-XG
-XG
+sk
+sk
 Ux
 NA
 NA
@@ -2147,7 +2109,7 @@ Ux
 Ux
 Ux
 Ux
-Pm
+nX
 Ye
 km
 Ux
@@ -2200,7 +2162,7 @@ ur
 Ux
 Bo
 aV
-uZ
+FA
 KJ
 Ve
 lL
@@ -2241,7 +2203,7 @@ Ux
 Ux
 Ux
 Dz
-nX
+Pm
 Ti
 sR
 Ux
@@ -2391,7 +2353,7 @@ Cm
 ve
 vs
 Gn
-bu
+fy
 ve
 Cm
 Cm

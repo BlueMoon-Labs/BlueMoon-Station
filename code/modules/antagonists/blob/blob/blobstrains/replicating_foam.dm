@@ -1,5 +1,5 @@
 /datum/blobstrain/reagent/replicating_foam
-	description = "will do medium brute damage and occasionally expand again when expanding."
+	description = "наносит умеренный физический урон и иногда дополнительно расширяется при росте."
 	shortdesc = "will do medium brute damage."
 	effectdesc = "will also expand when attacked with burn damage, but takes more brute damage."
 	color = "#7B5A57"

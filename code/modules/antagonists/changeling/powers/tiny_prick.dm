@@ -1,6 +1,6 @@
 /datum/action/changeling/sting//parent path, not meant for users afaik
 	name = "Tiny Prick"
-	desc = "Stabby stabby"
+	desc = "Готовит жало для скрытой атаки. Используйте Alt+клик или нажмите среднюю кнопку мыши по цели."
 	gamemode_restriction_type = ANTAG_DYNAMIC
 	var/sting_icon = null
 
@@ -72,8 +72,8 @@
 
 /datum/action/changeling/sting/transformation
 	name = "Transformation Sting"
-	desc = "We silently sting a human, injecting a chemical that forces them to transform into a chosen being for a limited time. Costs 10 chemicals."
-	helptext = "The victim will transform much like a changeling would for a limited time. Does not provide a warning to others. Mutations will not be transferred, and monkeys will become human. This ability is loud, and might cause our blood to react violently to heat."
+	desc = "Тайно жалим человека и вводим химикат, временно превращающий его в выбранное существо. Стоимость: 10 ед. химикатов."
+	helptext = "Жертва на время изменит облик, как генокрад. Окружающие не получат предупреждения. Мутации не переносятся, а обезьяны превращаются в людей. Применение заметно окружающим и может вызвать опасную реакцию нашей крови на нагрев."
 	button_icon_state = "sting_transform"
 	sting_icon = "sting_transform"
 	chemical_cost = 10
@@ -119,8 +119,8 @@
 
 /datum/action/changeling/sting/false_armblade
 	name = "False Armblade Sting"
-	desc = "We silently sting a human, injecting a retrovirus that mutates their arm to temporarily appear as an armblade. Costs 20 chemicals."
-	helptext = "The victim will form an armblade much like a changeling would, except the armblade is dull and useless. This ability is somewhat loud, and carries a small risk of our blood gaining violent sensitivity to heat."
+	desc = "Тайно жалим человека и вводим ретровирус, временно превращающий его руку в подобие клинка. Стоимость: 20 ед. химикатов."
+	helptext = "У жертвы вырастет клинок, похожий на клинок генокрада, но тупой и бесполезный. Применение заметно окружающим и несёт небольшой риск опасной реакции нашей крови на нагрев."
 	button_icon_state = "sting_armblade"
 	sting_icon = "sting_armblade"
 	chemical_cost = 20
@@ -128,7 +128,7 @@
 	loudness = 1
 
 /obj/item/melee/arm_blade/false
-	desc = "A grotesque mass of flesh that used to be your arm. Although it looks dangerous at first, you can tell it's actually quite dull and useless."
+	desc = "Отвратительная масса плоти, раньше бывшая вашей рукой. На вид опасная, но на деле совершенно тупая и бесполезная."
 	force = 5 //Basically as strong as a punch
 	fake = TRUE
 	tool_behaviour = NONE
@@ -174,8 +174,8 @@
 
 /datum/action/changeling/sting/extract_dna
 	name = "Extract DNA Sting"
-	desc = "We stealthily sting a target and extract their DNA. Costs 25 chemicals."
-	helptext = "Will give you the DNA of your target, allowing you to transform into them."
+	desc = "Тайно жалим цель и извлекаем её ДНК. Стоимость: 25 ед. химикатов."
+	helptext = "Позволяет получить ДНК цели и принимать её облик."
 	button_icon_state = "sting_extract"
 	sting_icon = "sting_extract"
 	chemical_cost = 25
@@ -196,8 +196,8 @@
 
 /datum/action/changeling/sting/mute
 	name = "Mute Sting"
-	desc = "We silently sting a human, completely silencing them for a short time. Costs 20 chemicals."
-	helptext = "Does not provide a warning to the victim that they have been stung, until they try to speak and cannot. This ability is loud, and might cause our blood to react violently to heat."
+	desc = "Тайно жалим человека и полностью лишаем его голоса на короткое время. Стоимость: 20 ед. химикатов."
+	helptext = "Жертва не поймёт, что её ужалили, пока не попытается заговорить. Применение заметно окружающим и может вызвать опасную реакцию нашей крови на нагрев."
 	button_icon_state = "sting_mute"
 	sting_icon = "sting_mute"
 	chemical_cost = 20
@@ -212,8 +212,8 @@
 
 /datum/action/changeling/sting/blind
 	name = "Blind Sting"
-	desc = "Temporarily blinds the target. Costs 25 chemicals."
-	helptext = "This sting completely blinds a target for a short time. This ability is somewhat loud, and carries a small risk of our blood gaining violent sensitivity to heat."
+	desc = "Временно ослепляет цель. Стоимость: 25 ед. химикатов."
+	helptext = "Полностью ослепляет цель на короткое время. Применение заметно окружающим и несёт небольшой риск опасной реакции нашей крови на нагрев."
 	button_icon_state = "sting_blind"
 	sting_icon = "sting_blind"
 	chemical_cost = 25
@@ -231,8 +231,8 @@
 
 /datum/action/changeling/sting/LSD
 	name = "Hallucination Sting"
-	desc = "Causes terror in the target and deals a minor amount of toxin damage. Costs 10 chemicals."
-	helptext = "We evolve the ability to sting a target with a powerful toxic hallucinogenic chemical. The target does not notice they have been stung, and the effect begins instantaneously. This ability is somewhat loud, and carries a small risk of our blood gaining violent sensitivity to heat."
+	desc = "Вызывает у цели ужас и наносит небольшой урон токсинами. Стоимость: 10 ед. химикатов."
+	helptext = "Позволяет ввести сильный токсичный галлюциноген. Жертва не замечает укола, а эффект начинается мгновенно. Применение заметно окружающим и несёт небольшой риск опасной реакции нашей крови на нагрев."
 	button_icon_state = "sting_lsd"
 	sting_icon = "sting_lsd"
 	chemical_cost = 10
@@ -249,8 +249,8 @@
 
 /datum/action/changeling/sting/cryo
 	name = "Cryogenic Sting"
-	desc = "We silently sting our victim with a cocktail of chemicals that freezes them from the inside. Costs 15 chemicals."
-	helptext = "Does not provide a warning to the victim, though they will likely realize they are suddenly freezing. This ability is somewhat loud, and carries a small risk of our blood gaining violent sensitivity to heat."
+	desc = "Тайно вводим жертве смесь химикатов, замораживающую её изнутри. Стоимость: 15 ед. химикатов."
+	helptext = "Жертва не получит предупреждения, но, вероятно, сразу почувствует сильный холод. Применение заметно окружающим и несёт небольшой риск опасной реакции нашей крови на нагрев."
 	button_icon_state = "sting_cryo"
 	sting_icon = "sting_cryo"
 	chemical_cost = 15

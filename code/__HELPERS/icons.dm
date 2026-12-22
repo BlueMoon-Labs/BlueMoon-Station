@@ -830,7 +830,7 @@ GLOBAL_LIST_EMPTY(cached_dmi_state_dirs)
 
 // Собирает /atom или /image в одну иконку. icon_offsets получает смещение её исходной точки привязки.
 // Камера передаёт photo_transform вместе с icon_offsets. Эта обработка матриц может уступать тик.
-/proc/getFlatIcon(image/A, defdir, deficon, defstate, defblend, start = TRUE, no_anim = FALSE, list/icon_offsets = null, photo_transform = null)
+/proc/getFlatIcon(image/A, defdir, deficon, defstate, defblend, start = TRUE, no_anim = FALSE, list/icon_offsets = null, photo_transform = null, list/photo_immersion = null)
 	//Define... defines.
 	var/static/icon/flat_template = icon('icons/effects/effects.dmi', "nothing")
 
@@ -921,6 +921,7 @@ GLOBAL_LIST_EMPTY(cached_dmi_state_dirs)
 	var/pivot_x = world.icon_size / 2
 	var/pivot_y = world.icon_size / 2
 	var/matrix/pose = photo_transform ? A.transform : null
+	var/matrix/layer_pose
 	if(pose && pose.a == 1 && !pose.b && !pose.c && !pose.d && pose.e == 1 && !pose.f)
 		pose = null
 
@@ -946,7 +947,9 @@ GLOBAL_LIST_EMPTY(cached_dmi_state_dirs)
 				if(!current)
 					continue
 				if(current.plane != FLOAT_PLANE && current.plane != A.plane)
-					continue
+					// На фото сохраняем цвет надсветовых деталей, но не их служебные эмиссивные копии.
+					if(!photo_transform || PLANE_TO_TRUE(current.plane) != ABOVE_LIGHTING_PLANE)
+						continue
 				var/current_layer = current.layer
 				if(current_layer < 0)
 					if(current_layer <= -1000)
@@ -1086,6 +1089,7 @@ GLOBAL_LIST_EMPTY(cached_dmi_state_dirs)
 		else
 			. = icon(flat, "", SOUTH)
 		if(layer_offsets)
+			layer_pose = pose
 			pose = null
 	else	//There's no overlays.
 		if(!noIcon)
@@ -1097,6 +1101,10 @@ GLOBAL_LIST_EMPTY(cached_dmi_state_dirs)
 				pivot_x = base_icon.Width() / 2 - A.icon_w
 				pivot_y = base_icon.Height() / 2 - A.icon_z
 
+	// Маска погружения действует один раз на собранный спрайт до его общего преобразования.
+	if(photo_transform && photo_immersion && .)
+		var/icon/subject_icon = .
+		subject_icon.apply_camera_immersion(photo_immersion, icon_offsets, pivot_x, pivot_y, layer_pose, A.appearance_flags & PIXEL_SCALE, photo_transform)
 	if(pose && .)
 		. = call(photo_transform)(., pose, icon_offsets, pivot_x, pivot_y, A.appearance_flags & PIXEL_SCALE)
 

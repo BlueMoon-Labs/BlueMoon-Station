@@ -52,6 +52,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/custom_colors = TOGGLES_DEFAULT_CUSTOM_COLORS
 	var/ooccolor = "#c43b23"
 	var/aooccolor = "#ce254f"
+	var/ooc_nickname = ""
+	var/ooc_icon = OOC_PROFILE_DEFAULT_ICON
+	var/ooc_effect = "none"
 	var/enable_tips = TRUE
 	var/tip_delay = 500 //tip delay in milliseconds
 
@@ -60,6 +63,10 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 	//Antag preferences
 	var/list/be_special = list(ROLE_SWARMER = ANTAG_PRIORITY_HIGH, ROLE_GLITCH = ANTAG_PRIORITY_HIGH)
+	// Этапы (ANTAG_STAGE_*), на которых роль из be_special выключена отдельно:
+	// ключ - роль, значение - список этапов. Пустой список у роли и отсутствие
+	// ключа означают одно и то же: роль включена на всех своих этапах.
+	var/list/be_special_stage_disabled = list()
 	var/tmp/old_be_special = 0			//Bitflag version of be_special, used to update old savefiles and nothing more
 										//If it's 0, that's good, if it's anything but 0, the owner of this prefs file's antag choices were,
 										//autocorrected this round, not that you'd need to check that.
@@ -126,7 +133,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/syndimatic_notifications = TRUE
 	var/mood_vignette = TRUE
 	var/toggles = TOGGLES_DEFAULT
-	var/sound_toggles = SOUND_BUTTONS
+	var/sound_toggles = (SOUND_BUTTONS|SOUND_TTS)
 	/// A separate variable for deadmin toggles, only deals with those.
 	var/deadmin = DEADMIN_AUTODMENTOR
 	var/mentor_toggles = SOUND_MENTORHELP
@@ -227,6 +234,10 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/right_eye_color = "000000"
 	var/eye_type = DEFAULT_EYES_TYPE	//Eye type
 	var/split_eye_colors = FALSE
+	var/blink_enabled = FALSE		// Whether automatic blinking is enabled
+	var/blink_style = BLINK_STYLE_NORMAL	// Blinking animation style
+	var/blink_speed = BLINK_SPEED_NORMAL	// Blinking speed as a percentage of the base
+	var/eyelid_color = ""			// Eyelid color without "#"; empty means skin color
 	var/datum/species/pref_species = new /datum/species/human()	//Mutant race
 	var/list/features = list(
 "mcolor" = "FFFFFF",
@@ -344,6 +355,10 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 "ass_photo" = "",
 "meat_type" = "Mammalian",
 "body_model" = MALE,
+"vox_body_model" = "BlueMoon", // Bluemoon ADD
+"vox_body_color" = VOX_BODY_COLOR_DEFAULT, // Bluemoon ADD
+"vox_limb_color" = VOX_LIMB_COLOR_DEFAULT, // Bluemoon ADD
+"vox_tail_color" = VOX_TAIL_COLOR_DEFAULT, // Bluemoon ADD
 "body_size" = RESIZE_DEFAULT_SIZE,
 "character_height" = CHARACTER_HEIGHT_AVERAGE,
 "fuzzy" = FALSE,
@@ -427,11 +442,16 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/sound_volume_fax = 100
 
 	var/parallax = PARALLAX_INSANE
+	/// Показывать анимацию моргания век.
+	var/blink_display = TRUE
 
 	var/fullscreen = TRUE
 
 	var/ambientocclusion = TRUE
+	var/ash_storm_particles = TRUE
 	var/lighting_blur = LIGHTING_BLUR_DEFAULT
+	var/visibility_fade = VISIBILITY_FADE_DEFAULT
+	var/visibility_transition = VISIBILITY_TRANSITION_DEFAULT
 	var/multiz_performance = MULTIZ_PERFORMANCE_DISABLE
 	var/multiz_parallax = TRUE
 	var/lighting_brightness = LIGHTING_BRIGHTNESS_DEFAULT
@@ -476,6 +496,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/list/belly_prefs = list()
 	var/vore_taste = ""
 	var/vore_smell = ""
+	var/eating_privacy_global = FALSE
 	var/toggleeatingnoise = TRUE
 	var/toggledigestionnoise = TRUE
 	var/hound_sleeper = TRUE
@@ -645,6 +666,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/custom_emote_sync = FALSE
 	var/alt_click_turf_mode = ALT_CLICK_TURF_ALWAYS
 	var/character_setup_appearance_split_view = TRUE
+	var/list/rig_hardlight_layers = list()
 
 /datum/preferences/proc/get_vending_layout(machine_type)
 	return vending_layouts["[machine_type]"] || "grid"
@@ -989,7 +1011,6 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 	// Кибернетические импланты из обновления: одна и та же группа занимает одни и те же слоты.
 	list("id" = "lynx_paws", "label" = "Лапы рыси", "desc" = "Звукопоглощающие подушечки и искусственные нервы в обеих стопах. Шаги становятся беззвучными.", "cost" = 1, "path" = /obj/item/organ/cyberimp/leg/lynx_paws, "organ" = TRUE, "group" = "leg_augments"),
 	list("id" = "reinforced_tendons", "label" = "Усиленные сухожилия", "desc" = "Синтетические сухожилия обеих ног с микросерво: позволяют совершить второй прыжок в воздухе.", "cost" = 1, "path" = /obj/item/organ/cyberimp/leg/tendons, "organ" = TRUE, "group" = "leg_augments"),
-	list("id" = "fortified_ankles", "label" = "Усиленные лодыжки", "desc" = "Гидравлические поршни в лодыжках: рывок вперёд по направлению взгляда.", "cost" = 1, "path" = /obj/item/organ/cyberimp/leg/ankles, "organ" = TRUE, "group" = "leg_augments"),
 	list("id" = "corp_blood_pump", "label" = "Корпоративная кровяная помпа", "desc" = "Насос перекачивает кровь и ускоряет заживление, а при активации мгновенно восстанавливает синтетическую плоть.", "cost" = 4, "path" = /obj/item/organ/cyberimp/chest/blood_pump/sec_level, "organ" = TRUE),
 	list("id" = "razor_claws", "label" = "Выдвижные когти", "desc" = "Пара выдвижных когтей из лёгкого сплава: при выборе в редакторе имплант получают обе руки.", "cost" = 3, "path" = /obj/item/organ/cyberimp/arm/razor_claws, "offhand_path" = /obj/item/organ/cyberimp/arm/razor_claws/left, "organ" = TRUE, "group" = "arm_augments"),
 	list("id" = "subdermal_armor", "label" = "Подкожная броня", "desc" = "Композитные пластины под кожей: снижают урон от ближнего боя, пуль и лазеров.", "cost" = 6, "path" = /obj/item/organ/cyberimp/chest/subdermal_armor, "organ" = TRUE),
@@ -1467,6 +1488,7 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 	character.socks_color = socks_color
 	character.taste_desc = vore_taste
 	character.smell_desc = vore_smell
+	character.eating_privacy_global = eating_privacy_global
 
 	var/datum/species/chosen_species
 	if(!roundstart_checks || (pref_species.id in GLOB.roundstart_races))
@@ -1493,6 +1515,15 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 		if(facial_hair_paint)
 			character.dna.features["facial_hair_paint"] = facial_hair_paint
 	character.dna.species.eye_type = eye_type
+	// Настройки моргания живут на самом органе глаз: set_species выше пересоздаёт органы.
+	var/obj/item/organ/eyes/blinking_eyes = character.getorganslot(ORGAN_SLOT_EYES)
+	if(blinking_eyes)
+		if(!pref_species?.can_blink_style(blink_style))
+			blink_style = pref_species?.default_blink_style || BLINK_STYLE_NORMAL
+		blinking_eyes.blink_enabled = blink_enabled
+		blinking_eyes.blink_style = blink_style
+		blinking_eyes.blink_speed = blink_speed
+		blinking_eyes.eyelid_color = eyelid_color
 	if(chosen_limb_id && (chosen_limb_id in character.dna.species.allowed_limb_ids))
 		character.dna.species.mutant_bodyparts["limbs_id"] = chosen_limb_id
 	character.dna.real_name = character.real_name

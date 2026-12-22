@@ -26,6 +26,7 @@ GLOBAL_DATUM(error_cache, /datum/error_viewer/error_cache)
 	/// world.timeofday записи: метка печатается при показе, удерживаемые имена с меткой впереди тянули ветку дерева строк (string_tree_anchors.dm).
 	var/logged_at
 	var/bold_stamp = TRUE
+	var/logged_tick
 
 /datum/error_viewer/proc/display_name()
 	if(isnull(logged_at))
@@ -34,75 +35,154 @@ GLOBAL_DATUM(error_cache, /datum/error_viewer/error_cache)
 	return bold_stamp ? "<b>[stamp]</b> [name]" : "[stamp] [name]"
 
 /datum/error_viewer/proc/browse_to(client/user, html)
-	var/datum/browser/browser = new(user.mob, "error_viewer", null, 600, 400)
+	if(!check_rights_for(user, 0))
+		return
+	var/datum/browser/browser = new(user, "error_viewer", null, 1100, 760)
 	browser.set_content(html)
-	browser.add_head_content({"
-	<style>
-	.runtime
-	{
-		background-color: #171717;
-		border: solid 1px #202020;
-		font-family: "Courier New";
-		padding-left: 10px;
-		color: #CCCCCC;
-	}
-	.runtime_line
-	{
-		margin-bottom: 10px;
-		display: inline-block;
-	}
-	</style>
-	"})
-	browser.open()
+	browser.add_stylesheet("runtime_viewer", 'html/admin/runtime_viewer.css')
+	browser.add_script("runtime_viewer", 'html/admin/runtime_viewer.js')
+	// Окно не владеет игровыми объектами и не нуждается в обработчике закрытия.
+	browser.open(FALSE)
+	qdel(browser)
 
 /datum/error_viewer/proc/build_header(datum/error_viewer/back_to, linear)
-	// Common starter HTML for show_to
-
-	. = ""
-
-	if (istype(back_to))
-		. += back_to.make_link("<b>&lt;&lt;&lt;</b>", null, linear)
-
-	. += "[make_link("Refresh")]<br><br>"
+	. = "<nav class='runtime-nav' aria-label='Навигация'>"
+	if(istype(back_to))
+		. += back_to.make_link("← Назад", null, linear)
+	if(GLOB.error_cache && src != GLOB.error_cache && back_to != GLOB.error_cache)
+		. += GLOB.error_cache.make_link("Все рантаймы")
+	. += "[make_link("Обновить снимок", back_to, linear)]</nav>"
 
 /datum/error_viewer/proc/show_to(user, datum/error_viewer/back_to, linear)
-	// Specific to each child type
-	return
+	if(!check_rights_for(user, 0))
+		return
+	var/static/layout = file2text('html/admin/runtime_viewer.html')
+	var/list/snapshot = build_snapshot(TRUE)
+	snapshot["linear"] = !!linear
+	snapshot["download_txt"] = "[build_href()];viewruntime_export=txt"
+	var/html = "<main class='runtime-viewer'>[build_header(back_to, linear)][layout]"
+	// JSON передаётся как текст, а не исполняемый скрипт: стек может содержать произвольный ввод.
+	html += "<div id='runtime-data' hidden>[html_encode(json_encode(snapshot))]</div></main>"
+	browse_to(user, html)
+
+/datum/error_viewer/proc/build_snapshot(include_links = FALSE)
+	return list(
+		"format" = "bluemoon-runtimes",
+		"version" = 1,
+		"round_id" = GLOB.round_id,
+		"commit" = GLOB.revdata?.commit,
+		"byond_version" = "[world.byond_version].[world.byond_build]",
+		"created" = time2text(world.realtime, "YYYY-MM-DD hh:mm:ss"),
+		"total_runtimes" = GLOB.total_runtimes,
+		"total_skipped" = GLOB.total_runtimes_skipped,
+		"cache_note" = "Снимок ограниченного кэша, а не полный лог раунда: до 2000 записей в общем списке и до 500 в истории каждого источника. Сводка хранит накопленные счётчики по месту ошибки; стеки старых записей вытесняются. Подавленные повторы поступают в сводку после окончания периода подавления, без отдельных стеков. Экспорт может содержать данные игроков из стека: перед публикацией проверьте содержимое.",
+	)
+
+/datum/error_viewer/proc/export_to(client/user, export_mode = "detailed")
+	if(!check_rights_for(user, 0) || !(export_mode in list("simple", "detailed")))
+		return
+	// Экспорт строится заново без административных токенов и ссылок управления.
+	var/list/snapshot = build_snapshot()
+	var/text = build_export_text(snapshot, export_mode)
+	var/static/sequence = 0
+	var/temp_path = "data/runtime_exports/export_[num2text(world.realtime, 12)]_[++sequence].txt"
+	if(!text2file(text, temp_path))
+		fdel(temp_path)
+		to_chat(user, span_warning("Не удалось создать экспорт рантаймов."))
+		return
+	var/resource = fcopy_rsc(temp_path)
+	fdel(temp_path)
+	if(!resource)
+		to_chat(user, span_warning("Не удалось подготовить файл рантаймов к скачиванию."))
+		return
+	user << ftp(resource, "runtimes-round-[GLOB.round_id]-[export_mode].txt")
+
+/datum/error_viewer/proc/build_export_text(list/snapshot, export_mode)
+	var/static/list/profile_names = list("simple" = "Простой список", "detailed" = "Подробный разбор")
+	var/list/sources = snapshot["sources"]
+	var/list/entries = snapshot["entries"]
+	var/scope_label = snapshot["scope"] == "all" ? "общий кэш" : (snapshot["scope"] == "source" ? "история источника" : "отдельная запись")
+	var/list/lines = list()
+	lines += list(
+		"Рантаймы BlueMoon | раунд [snapshot["round_id"]] | [snapshot["created"]]",
+		"Вариант: [profile_names[export_mode]] (TXT)",
+		"Коммит: [snapshot["commit"]]",
+		"BYOND: [snapshot["byond_version"]]",
+		"Всего ошибок: [snapshot["total_runtimes"]]; подавлено: [snapshot["total_skipped"]]",
+		"В выборке источников: [length(sources)]; сохранённых записей: [length(entries)]",
+		snapshot["cache_note"],
+		"Область: [scope_label]. Тип записей: все. Поиск: не задан",
+		"Счётчики источников накопительные; число записей выборки не равно числу ошибок за раунд.",
+		"", export_mode == "simple" ? "СПИСОК ИСТОЧНИКОВ" : "ПОДРОБНОСТИ ПО ИСТОЧНИКАМ",
+	)
+	// Индексируем один раз, чтобы не обходить весь кэш заново для каждого источника.
+	var/list/buckets = list()
+	for(var/list/entry_data as anything in entries)
+		var/source_key = json_encode(list(entry_data["file"], entry_data["line"]))
+		var/list/source_entries = buckets[source_key]
+		if(isnull(source_entries))
+			source_entries = list()
+			buckets[source_key] = source_entries
+		source_entries += list(entry_data)
+	if(!length(sources))
+		lines += "В выборке нет источников ошибок."
+	var/source_index = 0
+	for(var/list/source_data as anything in sortTim(sources.Copy(), GLOBAL_PROC_REF(cmp_runtime_report_sources)))
+		var/source_id = "R[++source_index]"
+		var/source_key = json_encode(list(source_data["file"], source_data["line"]))
+		var/list/source_entries = buckets[source_key]
+		lines += list(
+			"", "\[[source_id]] [source_data["file"]]:[source_data["line"]]",
+			"Последнее сообщение: [source_data["message"]]",
+			"Записано за раунд: [source_data["logged_count"]]; подавлено (завершённые отчёты): [source_data["skipped_count"]]; в кэше источника: [source_data["cached_count"]]",
+		)
+		if(export_mode == "simple")
+			continue
+		lines += list(
+			"Первое появление: [source_data["first_seen"]]; последний отчёт: [source_data["last_seen"]]",
+			"СОХРАНЁННЫЕ ЗАПИСИ В ВЫБОРКЕ: [length(source_entries)]",
+		)
+		if(!length(source_entries))
+			lines += "Записи вытеснены из данного кэша или не попали в выборку. Стек отсутствует."
+		if(export_mode == "detailed")
+			var/entry_index = 0
+			for(var/list/entry_data as anything in source_entries)
+				lines += list("", "\[[source_id]-E[++entry_index]] \[[entry_data["time"]]] [entry_data["message"]]")
+				if(entry_data["skipped_count"])
+					lines += "Подавлено повторов: [entry_data["skipped_count"]] (без стека)"
+				else
+					lines += entry_data["details"] || "Стек отсутствует."
+	return jointext(lines, "\n")
+
+/datum/error_viewer/proc/build_href(datum/error_viewer/back_to, linear)
+	. = "?_src_=holder;[HrefToken()];viewruntime=[REF(src)]"
+	if(istype(back_to))
+		. += ";viewruntime_backto=[REF(back_to)]"
+	if(linear)
+		. += ";viewruntime_linear=1"
 
 /datum/error_viewer/proc/make_link(linktext, datum/error_viewer/back_to, linear)
-	var/back_to_param = ""
-	if (!linktext)
+	if(!linktext)
 		linktext = display_name()
-
-	if (istype(back_to))
-		back_to_param = ";viewruntime_backto=[REF(back_to)]"
-
-	if (linear)
-		back_to_param += ";viewruntime_linear=1"
-
-	return "<a href='?_src_=holder;[HrefToken()];viewruntime=[REF(src)][back_to_param]'>[linktext]</a>"
+	return "<a href='[build_href(back_to, linear)]'>[linktext]</a>"
 
 /datum/error_viewer/error_cache
 	var/list/errors = list()
 	var/list/error_sources = list()
 	var/list/errors_silenced = list()
 
-/datum/error_viewer/error_cache/show_to(user, datum/error_viewer/back_to, linear)
-	var/html = build_header()
-	html += "<b>[GLOB.total_runtimes]</b> runtimes, <b>[GLOB.total_runtimes_skipped]</b> skipped<br><br>"
-	if (!linear)
-		html += "organized | [make_link("linear", null, 1)]<hr>"
-		var/datum/error_viewer/error_source/error_source
-		for (var/erroruid in error_sources)
-			error_source = error_sources[erroruid]
-			html += "[error_source.make_link(null, src)]<br>"
-
-	else
-		html += "[make_link("organized", null)] | linear<hr>"
-		for (var/datum/error_viewer/error_entry/error_entry in errors)
-			html += "[error_entry.make_link(null, src, 1)]<br>"
-
-	browse_to(user, html)
+/datum/error_viewer/error_cache/build_snapshot(include_links = FALSE)
+	. = ..()
+	.["scope"] = "all"
+	var/list/sources = list()
+	var/list/entries = list()
+	for(var/erroruid in error_sources)
+		var/datum/error_viewer/error_source/error_source = error_sources[erroruid]
+		sources += list(error_source.serialize_runtime(include_links))
+	for(var/datum/error_viewer/error_entry/entry as anything in errors)
+		entries += list(entry.serialize_runtime(include_links))
+	.["sources"] = sources
+	.["entries"] = entries
 
 /datum/error_viewer/error_cache/proc/log_error(exception/e, list/desclines, skip_count)
 	if (!istype(e))
@@ -118,6 +198,13 @@ GLOBAL_DATUM(error_cache, /datum/error_viewer/error_cache)
 	error_entry.error_source = error_source
 	errors += error_entry
 	error_source.errors += error_entry
+	error_source.last_seen_at = error_entry.logged_at
+	error_source.last_seen_tick = error_entry.logged_tick
+	if(skip_count)
+		error_source.skipped_count += skip_count
+	else
+		error_source.logged_count++
+		error_source.message = e.name
 	// Ограничение роста при лавине рантаймов — утечка памяти
 	if(length(errors) > 2000)
 		errors.Cut(1, length(errors) - 1500)
@@ -142,25 +229,58 @@ GLOBAL_DATUM(error_cache, /datum/error_viewer/error_cache)
 /datum/error_viewer/error_source
 	var/list/errors = list()
 	var/next_message_at = 0
+	var/file_path
+	var/line_number
+	var/message
+	var/logged_count = 0
+	var/skipped_count = 0
+	var/last_seen_at
+	var/last_seen_tick
 
 /datum/error_viewer/error_source/New(exception/e)
 	logged_at = world.timeofday
+	logged_tick = world.time
+	last_seen_at = logged_at
+	last_seen_tick = logged_tick
 	if (!istype(e))
 		name = "Uncaught exceptions"
 		bold_stamp = FALSE
 		return
 
 	name = "Runtime in <b>[e.file]</b>, line <b>[e.line]</b>: <b>[html_encode(e.name)]</b>"
+	file_path = e.file
+	line_number = e.line
+	message = e.name
+
+/datum/error_viewer/error_source/proc/serialize_runtime(include_links = FALSE)
+	. = list(
+		"file" = file_path,
+		"line" = line_number,
+		"message" = message,
+		"first_seen" = time2text(logged_at, "hh:mm:ss"),
+		"last_seen" = time2text(last_seen_at, "hh:mm:ss"),
+		"last_tick" = last_seen_tick,
+		"logged_count" = logged_count,
+		"skipped_count" = skipped_count,
+		"cached_count" = length(errors),
+	)
+	if(include_links)
+		.["href"] = build_href()
+
+/datum/error_viewer/error_source/build_snapshot(include_links = FALSE)
+	. = ..()
+	.["scope"] = "source"
+	.["sources"] = list(serialize_runtime(include_links))
+	var/list/entries = list()
+	for(var/datum/error_viewer/error_entry/entry as anything in errors)
+		entries += list(entry.serialize_runtime(include_links))
+	.["entries"] = entries
 
 /datum/error_viewer/error_source/show_to(user, datum/error_viewer/back_to, linear)
 	if (!istype(back_to))
 		back_to = GLOB.error_cache
 
-	var/html = build_header(back_to)
-	for (var/datum/error_viewer/error_entry/error_entry in errors)
-		html += "[error_entry.make_link(null, src)]<br>"
-
-	browse_to(user, html)
+	return ..(user, back_to, linear)
 
 /datum/error_viewer/error_entry
 	var/datum/error_viewer/error_source/error_source
@@ -169,45 +289,71 @@ GLOBAL_DATUM(error_cache, /datum/error_viewer/error_cache)
 	var/usr_ref
 	var/turf/usr_loc
 	var/is_skip_count
+	var/skipped_count = 0
 
 /datum/error_viewer/error_entry/New(exception/e, list/desclines, skip_count)
 	logged_at = world.timeofday
+	logged_tick = world.time
 	if (!istype(e))
-		name = "Uncaught exception: <b>[html_encode(e.name)]</b>"
+		name = "Uncaught exception"
 		return
 
 	if(skip_count)
 		name = "Skipped [skip_count] runtimes in [e.file],[e.line]."
 		bold_stamp = FALSE
 		is_skip_count = TRUE
+		skipped_count = skip_count
 		return
 
 	name = "Runtime in <b>[e.file]</b>, line <b>[e.line]</b>: <b>[html_encode(e.name)]</b>"
 	exc = e
-	if (istype(desclines))
-		for (var/line in desclines)
-			// There's probably a better way to do this than non-breaking spaces...
-			desc += "<span class='runtime_line'>[html_encode(line)]</span><br>"
+	if(islist(desclines) && length(desclines))
+		desc = jointext(desclines, "\n")
+	else
+		desc = e.desc || ""
 
 	if (usr)
 		usr_ref = "[REF(usr)]"
 		usr_loc = get_turf(usr)
 
+/datum/error_viewer/error_entry/proc/serialize_runtime(include_links = FALSE)
+	. = list(
+		"time" = time2text(logged_at, "hh:mm:ss"),
+		"tick" = logged_tick,
+		"file" = error_source ? error_source.file_path : exc?.file,
+		"line" = error_source ? error_source.line_number : exc?.line,
+		"message" = is_skip_count ? error_source?.message : exc?.name,
+		"skipped_count" = skipped_count,
+		"details" = desc,
+	)
+	if(!include_links)
+		return
+	var/list/actions = list()
+	if(error_source)
+		actions += list(list("label" = "Все записи источника", "href" = error_source.build_href()))
+	if(usr_ref && locate(usr_ref))
+		actions += list(list("label" = "Переменные usr", "href" = "?_src_=vars;[HrefToken()];Vars=[usr_ref]"))
+		actions += list(list("label" = "Панель игрока", "href" = "?_src_=holder;[HrefToken()];adminplayeropts=[usr_ref]"))
+		actions += list(list("label" = "Следовать", "href" = "?_src_=holder;[HrefToken()];adminplayerobservefollow=[usr_ref]"))
+	if(istype(usr_loc))
+		actions += list(list("label" = "Переменные usr.loc", "href" = "?_src_=vars;[HrefToken()];Vars=[REF(usr_loc)]"))
+		actions += list(list("label" = "Перейти к месту", "href" = "?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[usr_loc.x];Y=[usr_loc.y];Z=[usr_loc.z]"))
+	.["actions"] = actions
+
+/datum/error_viewer/error_entry/build_snapshot(include_links = FALSE)
+	. = ..()
+	.["scope"] = "entry"
+	.["sources"] = error_source ? list(error_source.serialize_runtime(include_links)) : list()
+	.["entries"] = list(serialize_runtime(include_links))
+
 /datum/error_viewer/error_entry/show_to(user, datum/error_viewer/back_to, linear)
 	if (!istype(back_to))
 		back_to = error_source
 
-	var/html = build_header(back_to, linear)
-	html += "[display_name()]<div class='runtime'>[desc]</div>"
-	if (usr_ref)
-		html += "<br><b>usr</b>: <a href='?_src_=vars;[HrefToken()];Vars=[usr_ref]'>VV</a>"
-		html += " <a href='?_src_=holder;[HrefToken()];adminplayeropts=[usr_ref]'>PP</a>"
-		html += " <a href='?_src_=holder;[HrefToken()];adminplayerobservefollow=[usr_ref]'>Follow</a>"
-		if (istype(usr_loc))
-			html += "<br><b>usr.loc</b>: <a href='?_src_=vars;[HrefToken()];Vars=[REF(usr_loc)]'>VV</a>"
-			html += " <a href='?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[usr_loc.x];Y=[usr_loc.y];Z=[usr_loc.z]'>JMP</a>"
-
-	browse_to(user, html)
+	return ..(user, back_to, linear)
 
 /datum/error_viewer/error_entry/make_link(linktext, datum/error_viewer/back_to, linear)
 	return is_skip_count ? display_name() : ..()
+
+/proc/cmp_runtime_report_sources(list/first_source, list/second_source)
+	return (second_source["logged_count"] + second_source["skipped_count"]) <=> (first_source["logged_count"] + first_source["skipped_count"])

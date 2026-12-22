@@ -6,7 +6,7 @@
 	lefthand_file = 'icons/mob/inhands/misc/devices_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/misc/devices_righthand.dmi'
 	layer = HIGH_OBJ_LAYER
-	desc = "A fragment of the legendary treasure known simply as the 'Soul Stone'. The shard still flickers with a fraction of the full artefact's power."
+	desc = "Осколок легендарного сокровища, известного как Камень Душ. В нём всё ещё мерцает частица силы целого артефакта."
 	w_class = WEIGHT_CLASS_TINY
 	slot_flags = ITEM_SLOT_BELT
 	var/usability = FALSE
@@ -18,9 +18,8 @@
 	if(old_shard)
 		spent = TRUE
 		name = "dull [name]"
-		desc = "A fragment of the legendary treasure known simply as \
-			the 'Soul Stone'. The shard lies still, dull and lifeless; \
-			whatever spark it once held long extinguished."
+		desc = "Осколок легендарного сокровища, известного как Камень Душ. \
+			Он неподвижен, тускл и безжизнен; искра, некогда горевшая в нём, давно угасла."
 
 /obj/item/soulstone/anybody
 	usability = TRUE
@@ -136,7 +135,7 @@
 	name = "empty shell"
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "construct-cult"
-	desc = "A wicked machine used by those skilled in magical arts. It is inactive."
+	desc = "Зловещая машина, которой пользуются мастера магических искусств. Сейчас она неактивна."
 
 /obj/structure/constructshell/examine(mob/user)
 	. = ..()

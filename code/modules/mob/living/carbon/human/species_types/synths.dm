@@ -101,9 +101,9 @@
 //Proc redirects:
 //Passing procs onto the fake_species, to ensure we look as much like them as possible
 
-/datum/species/synth/get_hair_overlays(mob/living/carbon/human/H, forced_colour, list/editable, facial = FALSE)
+/datum/species/synth/get_hair_overlays(mob/living/carbon/human/H, forced_colour, list/editable, facial = FALSE, hardlight_projection = FALSE)
 	if(fake_species)
-		return fake_species.get_hair_overlays(H, forced_colour, editable, facial)
+		return fake_species.get_hair_overlays(H, forced_colour, editable, facial, hardlight_projection)
 	return ..()
 
 /datum/species/synth/handle_body(mob/living/carbon/human/H)

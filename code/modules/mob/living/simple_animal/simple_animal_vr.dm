@@ -51,13 +51,13 @@
 
 // Simple animals have only one belly.  This creates it (if it isn't already set up)
 /mob/living/simple_animal/init_vore()
-	vore_flags |= VORE_INIT
+	. = ..()
 	if((flags_1 & HOLOGRAM_1))
 		return
 	if(!vore_active || (vore_flags & NO_VORE)) //If it can't vore, let's not give it a stomach.
 		return
 	if(vore_active && !IsAdvancedToolUser()) //vore active, but doesn't have thumbs to grab people with.
-		verbs |= /mob/living/simple_animal/proc/animal_nom
+		add_verb(src, /mob/living/simple_animal/proc/animal_nom)
 
 /mob/living/simple_animal/lazy_init_belly()
 	if(!LAZYLEN(vore_organs))
@@ -128,13 +128,13 @@
 //
 // Simple nom proc for if you get ckey'd into a simple_animal mob! Avoids grabs.
 //
-/mob/living/simple_animal/proc/animal_nom(var/mob/living/T in oview(1))
+/mob/living/simple_animal/proc/animal_nom()
 	set name = "Animal Nom (pull target)"
 	set category = "Vore"
 	set desc = "Since you can't grab, you get a verb!"
 
-	if (stat != CONSCIOUS)
+	if(stat != CONSCIOUS)
 		return
-	if(!(T.vore_flags & DEVOURABLE))
+	if(!isliving(pulling))
 		return
-	return vore_attack(src,T,src)
+	return vore_attack(src, pulling, src)

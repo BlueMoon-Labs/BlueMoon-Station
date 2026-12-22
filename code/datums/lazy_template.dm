@@ -93,6 +93,7 @@ GLOBAL_VAR_INIT(lazy_template_atoms_initializing, FALSE)
 		bottom_left.z,
 		placeOnTop = place_on_top,
 	)
+	repopulate_sorted_areas()
 
 	// Списки для общей загрузки.
 	var/list/loaded_atom_movables = list()

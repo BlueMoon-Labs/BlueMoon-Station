@@ -14,7 +14,7 @@
 	)
 	bitesize = 4
 	tastes = list("fish" = 1)
-	foodtype = SEAFOOD
+	foodtype = SEAFOOD | RAW
 	cooked_type = /obj/item/food/cooked_fish
 
 /obj/item/food/fishmeat/quality
@@ -55,6 +55,7 @@
 	icon_state = "fishfillet_imitation"
 	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 3)
 	cooked_type = /obj/item/food/cooked_fish/imitation
+	foodtype = SEAFOOD
 
 /obj/item/food/fishmeat/carp/no_tox
 	icon_state = "fishfillet_carp"
@@ -69,6 +70,7 @@
 	icon_state = "fishfillet_imitation"
 	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 3)
 	cooked_type = /obj/item/food/cooked_fish/imitation
+	foodtype = SEAFOOD
 
 /obj/item/food/fishmeat/moonfish
 	name = "moonfish fillet"
@@ -241,7 +243,7 @@
 	)
 	bitesize = 3
 	tastes = list("raw crab" = 1)
-	foodtype = SEAFOOD
+	foodtype = SEAFOOD | RAW
 	cooked_type = /obj/item/food/cooked_fish/crab
 
 /obj/item/food/grilled_moonfish
@@ -272,7 +274,7 @@
 		/datum/reagent/consumable/nutriment/protein = 2,
 		/datum/reagent/consumable/nutriment/vitamin = 1,
 	)
-	foodtype = SEAFOOD
+	foodtype = SEAFOOD | RAW
 	cooked_type = /obj/item/food/moonfish_caviar
 
 /obj/item/food/moonfish_caviar
