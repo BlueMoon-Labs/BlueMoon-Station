@@ -216,7 +216,7 @@
 	list_reagents = list(/datum/reagent/consumable/nutriment = 11, /datum/reagent/consumable/nutriment/protein = 5)
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 2)
 	tastes = list("мясо" = 2, "картофель" = 2, "грибы" = 1)
-	foodtype = MEAT | GRAIN | VEGETABLES
+	foodtype = MEAT | VEGETABLES
 
 /obj/item/reagent_containers/food/snacks/mammal_herb_roast
 	name = "mammal herb roast"
@@ -278,7 +278,7 @@
 	list_reagents = list(/datum/reagent/consumable/nutriment = 10, /datum/reagent/consumable/nutriment/protein = 4)
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 2)
 	tastes = list("рамэн" = 2, "мясо вокса" = 2, "чеснок" = 1)
-	foodtype = MEAT | GRAIN
+	foodtype = MEAT | GRAIN | TOXIC
 
 /obj/item/reagent_containers/food/snacks/salad/dionaea_sunroot_terrine
 	name = "dionaea sunroot terrine"
