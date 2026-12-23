@@ -574,13 +574,13 @@
 	for(var/datum/clockwork_rite/R in GLOB.all_clockwork_rites)
 		if(is_servant_of_ratvar(user, require_full_power = TRUE) || !R.requires_full_power)
 			possible_rites[R] = R
-	var/input_key = input(user, "Выберите ритуал", "Выбор ритуала") as null|anything in possible_rites
+	var/input_key = tgui_input_list(user, "Выберите ритуал", "Выбор ритуала", possible_rites)
 	if(!input_key)
 		return
 	var/datum/clockwork_rite/CR = possible_rites[input_key]
 	if(!CR)
 		return
-	var/choice = alert(user, "Что делать с этим ритуалом?", "Что сделать?", "Применить", "Показать информацию", "Отмена")
+	var/choice = tgui_alert(user, "Что делать с этим ритуалом?", "Что сделать?", list("Применить", "Показать информацию", "Отмена"))
 	switch(choice)
 		if("Применить")
 			CR.try_cast(src, user)

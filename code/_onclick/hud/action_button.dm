@@ -124,8 +124,8 @@
 		linked_action.update_button_status(src)
 		return
 	var/datum/action/action = linked_action
-	var/new_key = input(user, "Введите клавишу или сочетание для этого действия с учётом регистра, например Space или CtrlE.") as text
-	if(QDELETED(src) || QDELETED(action) || linked_action != action || !can_use(user))
+	var/new_key = tgui_input_text(user, "Введите клавишу или сочетание для этого действия с учётом регистра, например Space или CtrlE.", trim_input = FALSE)
+	if(isnull(new_key) || QDELETED(src) || QDELETED(action) || linked_action != action || !can_use(user))
 		return
 	action.full_key = new_key
 	action.update_button_status(src)

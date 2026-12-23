@@ -57,7 +57,9 @@
 		subject = null
 		return
 
-	var/response = alert(user, "Would you like to release your subject or give them a suggestion?", "Mesmetron", "Suggestion", "Release")
+	var/response = tgui_alert(user, "Would you like to release your subject or give them a suggestion?", "Mesmetron", list("Suggestion", "Release"))
+	if(isnull(response))
+		return
 	if(!subject)
 		to_chat(user, "Your victim's mind has wandered, you should try again.")
 		return
@@ -67,7 +69,10 @@
 			to_chat(user, "You must stand in whisper range of [subject].")
 			return
 
-		text = input("What would you like to suggest?", "Hypnotic suggestion", null, null)
+		var/suggestion = tgui_input_text(usr, "What would you like to suggest?", "Hypnotic suggestion", null, trim_input = FALSE)
+		if(isnull(suggestion))
+			return
+		text = suggestion
 		if(!subject)
 			to_chat(user, "Your victim's mind has wandered, you should try again.")
 			return

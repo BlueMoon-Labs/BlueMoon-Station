@@ -110,7 +110,7 @@
 			return
 		// Блюспейс кристаллы вытащить нельзя, поэтому даём предупреждение, если пытается вставить > 10 слитков
 		if(added_amount > MINERAL_MATERIAL_AMOUNT * 10)
-			var/confirmation = alert(user, "Вы уверены, что хотите установить столько [new_material]? В дальнейшем его изъять будет невозможно.", "Загрузка", "Да", "Нет")
+			var/confirmation = tgui_alert(user, "Вы уверены, что хотите установить столько [new_material]? В дальнейшем его изъять будет невозможно.", "Загрузка", list("Да", "Нет"))
 			if(confirmation != "Да")
 				return
 		new_material.use(floor(added_amount / MINERAL_MATERIAL_AMOUNT))

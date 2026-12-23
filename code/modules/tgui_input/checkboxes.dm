@@ -21,6 +21,8 @@
 			user = client.mob
 		else
 			return
+	if(QDELETED(user) || !user.client)
+		return null
 	if(!user.client.prefs.tgui_input_mode)
 		var/mob/prompt_mob = begin_native_prompt(user)
 		var/native_answer = input(user, message, title) as null|anything in items

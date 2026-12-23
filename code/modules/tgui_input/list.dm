@@ -73,24 +73,24 @@
 	src.message = message
 	src.items = list()
 	src.items_map = list()
-	src.default = default
 	var/list/repeat_items = list()
-
-	// Gets rid of illegal characters
-	var/static/regex/whitelistedWords = regex(@{"([^\u0020-\u8000]+)"})
 
 	for(var/i in items)
 		if(isnull(i))
 			stack_trace("Null in a tgui_input_list() items")
 			continue
 
-		var/string_key = whitelistedWords.Replace("[i]", "")
+		// Убираем управляющие символы, сохраняя кириллицу, иероглифы и эмодзи.
+		var/string_key = strip_control_chars("[i]")
 
 		//avoids duplicated keys E.g: when areas have the same name
 		string_key = avoid_assoc_duplicate_keys(string_key, repeat_items)
 
 		src.items += string_key
 		src.items_map[string_key] = i
+		// Клиент выбирает по подписи, но вызывающий может передать объект или число.
+		if(isnull(src.default) && i == default)
+			src.default = string_key
 
 
 	if (timeout)

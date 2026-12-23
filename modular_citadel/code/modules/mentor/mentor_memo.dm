@@ -6,7 +6,7 @@
 	if(!SSdbcore.IsConnected())
 		to_chat(src, "<span class='danger'>Failed to establish database connection.</span>", confidential = TRUE)
 		return
-	var/memotask = input(usr,"Choose task.","Memo") in list("Show","Write","Edit","Remove")
+	var/memotask = tgui_input_list(usr, "Choose task.", "Memo", list("Show", "Write", "Edit", "Remove"))
 	if(!memotask)
 		return
 	mentor_memo_output(memotask)
@@ -43,7 +43,7 @@
 				return
 			qdel(query_memocheck)
 
-			var/memotext = input(src,"Write your Memo","Memo") as message
+			var/memotext = tgui_input_text(src, "Write your Memo", "Memo", multiline = TRUE, trim_input = FALSE)
 			if(!memotext)
 				return
 			var/datum/db_query/query_memoadd = SSdbcore.NewQuery({"
@@ -73,7 +73,7 @@
 			if(!memolist.len)
 				to_chat(src, "No memos found in database.")
 				return
-			var/target_ckey = input(src, "Select whose memo to edit", "Select memo") as null|anything in memolist
+			var/target_ckey = tgui_input_list(src, "Select whose memo to edit", "Select memo", memolist)
 			if(!target_ckey)
 				return
 			var/datum/db_query/query_memofind = SSdbcore.NewQuery({"
@@ -87,7 +87,7 @@
 			if(query_memofind.NextRow())
 				var/old_memo = query_memofind.item[1]
 				qdel(query_memofind)
-				var/new_memo = input("Input new memo", "New Memo", "[old_memo]", null) as message
+				var/new_memo = tgui_input_text(usr, "Input new memo", "New Memo", "[old_memo]", multiline = TRUE, trim_input = FALSE)
 				if(!new_memo)
 					return
 				var/display_old_memo = html_encode(old_memo)
@@ -148,7 +148,7 @@
 			if(!memolist.len)
 				to_chat(src, "No memos found in database.")
 				return
-			var/target_ckey = input(src, "Select whose mentor memo to delete", "Select mentor memo") as null|anything in memolist
+			var/target_ckey = tgui_input_list(src, "Select whose mentor memo to delete", "Select mentor memo", memolist)
 			if(!target_ckey)
 				return
 			var/datum/db_query/query_memodel = SSdbcore.NewQuery({"

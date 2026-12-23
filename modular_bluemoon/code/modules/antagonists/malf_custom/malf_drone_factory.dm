@@ -87,7 +87,7 @@
 /datum/action/innate/ai/place_drone_factory/Activate()
 	if(!owner_AI || !owner_AI.can_place_drone_factory())
 		return
-	if(alert(owner, "Установить фабрику дронов здесь?", "Подтверждение установки", "Да", "Нет") != "Да")
+	if(tgui_alert(owner, "Установить фабрику дронов здесь?", "Подтверждение установки", list("Да", "Нет")) != "Да")
 		return
 	if(!owner_AI || !owner_AI.can_place_drone_factory())
 		return

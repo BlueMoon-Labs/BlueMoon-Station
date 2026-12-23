@@ -472,6 +472,6 @@ GLOBAL_DATUM_INIT(check_antagonists_ui, /datum/check_antagonists_ui, new)
 
 /datum/admins/proc/check_antagonists()
 	if(!SSticker.HasRoundStarted())
-		alert("The game hasn't started yet!")
+		tgui_alert(usr, "The game hasn't started yet!", null, list("Ok"))
 		return
 	GLOB.check_antagonists_ui.ui_interact(usr)

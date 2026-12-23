@@ -54,7 +54,7 @@
 		return
 	say_verb(message)
 
-/mob/verb/say_verb(message = "" as text)
+/mob/verb/say_verb(message = "" as text|null)
 	set name = "Say"
 	set category = "Say"
 	if(GLOB.say_disabled)	//This is here to try to identify lag problems
@@ -81,8 +81,10 @@
 
 	QUEUE_OR_CALL_VERB_FOR(VERB_CALLBACK(src, TYPE_PROC_REF(/atom/movable, say), message), SSspeech_controller)
 
-/mob/verb/speak_verb(message as text) // Специально для "saybutton"
+/mob/verb/speak_verb(message = null as text|null) // Специально для "saybutton".
 	set name = "Speak"
+	if(isnull(message))
+		return say_verb()
 	// say() санитизит сам — отдаём сырой текст, иначе получим двойное экранирование (< -> &lt; -> &amp;lt;)
 	message = raw_text_or_reflect(usr, message)
 	if(!length(message))
@@ -128,7 +130,7 @@
 		return
 	me_verb(message)
 
-/mob/verb/me_verb(message = "" as message)
+/mob/verb/me_verb(message = "" as message|null)
 	set name = "Me"
 	set category = "Say"
 	if(GLOB.say_disabled)	//This is here to try to identify lag problems
@@ -154,8 +156,10 @@
 
 	QUEUE_OR_CALL_VERB_FOR(VERB_CALLBACK(usr, TYPE_PROC_REF(/mob, emote), "me", 1, message, TRUE), SSspeech_controller)
 
-/mob/verb/emote_verb(message as text) // Специально для "mebutton"
+/mob/verb/emote_verb(message = null as text|null) // Специально для "mebutton".
 	set name = "Emote"
+	if(isnull(message))
+		return me_verb()
 	if(GLOB.say_disabled)	//This is here to try to identify lag problems
 		to_chat(usr, "<span class='danger'>Speech is currently admin-disabled.</span>")
 		return
@@ -214,7 +218,7 @@
 		return
 	whisper_verb(message)
 
-/mob/verb/whisper_verb(message = "" as text)
+/mob/verb/whisper_verb(message = "" as text|null)
 	set name = "Whisper"
 	set category = "Say"
 	if(GLOB.say_disabled)	//This is here to try to identify lag problems

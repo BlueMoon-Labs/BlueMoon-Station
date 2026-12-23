@@ -16,7 +16,8 @@
  * * timeout - The timeout of the textbox, after which the modal will close and qdel itself. Set to zero for no timeout.
  * * button_labels - Optional TGUI labels keyed by "submit" and "cancel".
  */
-/proc/tgui_input_text(mob/user, message = "", title = "Text Input", default, max_length = INFINITY, multiline = FALSE, encode = FALSE, timeout = 0, prevent_enter = FALSE, hint = null, list/button_labels = null)
+// trim_input = FALSE сохраняет крайние пробелы, не отключая лимит и фильтрацию управляющих символов.
+/proc/tgui_input_text(mob/user, message = "", title = "Text Input", default, max_length = INFINITY, multiline = FALSE, encode = FALSE, timeout = 0, prevent_enter = FALSE, hint = null, list/button_labels = null, trim_input = TRUE)
 	if (istext(user))
 		stack_trace("tgui_input_text() received text for user instead of mob")
 		return
@@ -28,29 +29,51 @@
 			user = client.mob
 		else
 			return
+	if(QDELETED(user) || !user.client)
+		return null
 	// Client does NOT have tgui_input on: Returns regular input
 	if(!user.client.prefs.tgui_input_mode)
-		if(encode)
-			if(multiline)
-				return stripped_multiline_input(user, message, title, default, max_length)
-			else
-				return stripped_input(user, message, title, default, max_length)
-		else
-			// Even raw (encode=FALSE) input must drop control characters: they break
-			// the DM<->TGUI round-trip and any savefile key built from this text.
-			var/mob/prompt_mob = begin_native_prompt(user)
-			var/native_answer
-			if(multiline)
-				native_answer = input(user, message, title, default) as message|null
-			else
-				native_answer = input(user, message, title, default) as text|null
-			end_native_prompt(prompt_mob)
-			return strip_control_chars(native_answer)
-	var/datum/tgui_input_text/text_input = new(user, message, title, default, max_length, multiline, encode, timeout, prevent_enter, hint)
+		var/native_answer = tgui_input_text_raw(user, message, title, default, multiline)
+		if(isnull(native_answer))
+			return null
+		if(!trim_input)
+			native_answer = strip_control_chars(native_answer)
+			if(encode)
+				native_answer = html_encode_readable(native_answer)
+			return max_length ? copytext_char(native_answer, 1, max_length + 1) : native_answer
+		// Прежний режим сохраняет историческую санитизацию нативного fallback.
+		return encode ? finalize_stripped_input(native_answer, max_length, FALSE) : strip_control_chars(native_answer)
+	var/datum/tgui_input_text/text_input = new(user, message, title, default, max_length, multiline, encode, timeout, prevent_enter, hint, trim_input)
 	text_input.button_labels = button_labels
 	text_input.ui_interact(user)
 	text_input.wait()
 	if (text_input)
+		. = text_input.entry
+		qdel(text_input)
+
+// Сохраняет ответ без обрезки и кодирования: ограничения и санитизация остаются у вызывающего.
+/proc/tgui_input_text_raw(mob/user, message = "", title = "", default = "", multiline = FALSE)
+	if(!user)
+		user = usr
+	if(istype(user, /client))
+		var/client/prompt_client = user
+		user = prompt_client.mob
+	if(!istype(user) || QDELETED(user) || !user.client)
+		return null
+	if(!user.client.prefs?.tgui_input_mode)
+		var/mob/prompt_mob = begin_native_prompt(user)
+		var/native_answer
+		if(multiline)
+			native_answer = input(user, message, title, default) as message|null
+		else
+			native_answer = input(user, message, title, default) as text|null
+		end_native_prompt(prompt_mob)
+		return native_answer
+	// Лимит здесь не задаётся: старые обёртки проверяют байты, HTML-сущности и отмену по-разному.
+	var/datum/tgui_input_text/raw/text_input = new(user, message, title, default, INFINITY, multiline, FALSE, 0)
+	text_input.ui_interact(user)
+	text_input.wait()
+	if(!QDELETED(text_input))
 		. = text_input.entry
 		qdel(text_input)
 
@@ -87,8 +110,10 @@
 	var/prevent_enter
 
 	var/hint
+	// Обрезать крайние пробелы после фильтрации и ограничения длины.
+	var/trim_input = TRUE
 
-/datum/tgui_input_text/New(mob/user, message, title, default, max_length, multiline, encode, timeout, prevent_enter, hint)
+/datum/tgui_input_text/New(mob/user, message, title, default, max_length, multiline, encode, timeout, prevent_enter, hint, trim_input = TRUE)
 	src.default = default
 	src.encode = encode
 	src.max_length = max_length
@@ -96,6 +121,7 @@
 	src.multiline = multiline
 	src.title = title
 	src.hint = hint
+	src.trim_input = trim_input
 	if (timeout)
 		src.timeout = timeout
 		start_time = world.time
@@ -183,7 +209,14 @@
 	entry = strip_control_chars(entry)
 	var/converted_entry = encode ? html_encode_readable(entry) : entry
 	// trim использует исключающую правую границу copytext_char: сохраняем все max_length символов.
-	src.entry = trim(converted_entry, max_length ? max_length + 1 : null)
+	if(max_length)
+		converted_entry = copytext_char(converted_entry, 1, max_length + 1)
+	src.entry = trim_input ? trim(converted_entry) : converted_entry
+
+// В отличие от encode = FALSE, не удаляет пробелы и управляющие символы до проверок вызывающего.
+/datum/tgui_input_text/raw/set_entry(entry)
+	if(istext(entry))
+		src.entry = entry
 
 /**
  * Creates an asynchronous TGUI input text window with an associated callback.
@@ -197,7 +230,7 @@
  * * callback - The callback to be invoked when a choice is made.
  * * timeout - The timeout of the input box, after which the menu will close and qdel itself. Set to zero for no timeout.
  */
-/proc/tgui_input_text_async(mob/user, message, title, default, datum/callback/callback, max_length, multiline, encode, timeout = 60 SECONDS)
+/proc/tgui_input_text_async(mob/user, message, title, default, datum/callback/callback, max_length, multiline, encode, timeout = 60 SECONDS, trim_input = TRUE)
 	if (istext(user))
 		stack_trace("tgui_input_text_async() received text for user instead of mob")
 		return
@@ -209,7 +242,9 @@
 			user = client.mob
 		else
 			return
-	var/datum/tgui_input_text/async/input = new(user, message, title, default, callback, max_length, multiline, encode, timeout)
+	if(QDELETED(user) || !user.client)
+		return null
+	var/datum/tgui_input_text/async/input = new(user, message, title, default, callback, max_length, multiline, encode, timeout, trim_input)
 	input.ui_interact(user)
 
 /**
@@ -221,8 +256,8 @@
 	/// The callback to be invoked by the tgui_text_input upon having a choice made.
 	var/datum/callback/callback
 
-/datum/tgui_input_text/async/New(mob/user, message, title, default, callback, max_length, multiline, encode, timeout)
-	..(user, message, title, default, max_length, multiline, encode, timeout)
+/datum/tgui_input_text/async/New(mob/user, message, title, default, callback, max_length, multiline, encode, timeout, trim_input = TRUE)
+	..(user, message, title, default, max_length, multiline, encode, timeout, trim_input = trim_input)
 	src.callback = callback
 
 /datum/tgui_input_text/async/Destroy(force, ...)

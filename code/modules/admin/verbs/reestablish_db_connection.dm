@@ -7,11 +7,11 @@
 
 	if (SSdbcore.IsConnected())
 		if (!check_rights(R_DEBUG,0))
-			alert("The database is already connected! (Only those with +debug can force a reconnection)", "The database is already connected!")
+			tgui_alert(usr, "The database is already connected! (Only those with +debug can force a reconnection)", "The database is already connected!", list("Ok"))
 			return
 		var/datum/admins/action_holder = holder
 
-		var/reconnect = alert("The database is already connected! If you *KNOW* that this is incorrect, you can force a reconnection", "The database is already connected!", "Force Reconnect", "Cancel")
+		var/reconnect = tgui_alert(usr, "The database is already connected! If you *KNOW* that this is incorrect, you can force a reconnection", "The database is already connected!", list("Force Reconnect", "Cancel"))
 		if (reconnect != "Force Reconnect")
 			return
 		if(!action_holder?.can_continue_admin_action(src, R_DEBUG))

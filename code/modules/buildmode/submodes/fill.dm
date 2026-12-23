@@ -12,7 +12,7 @@
 	to_chat(c, "<span class='notice'>***********************************************************</span>")
 
 /datum/buildmode_mode/fill/change_settings(client/c)
-	var/target_path = input(c, "Enter typepath:" ,"Typepath","/obj/structure/closet")
+	var/target_path = tgui_input_text(c, "Enter typepath:", "Typepath", "/obj/structure/closet", trim_input = FALSE)
 	if(QDELETED(src) || QDELETED(BM) || !c?.mob || isnull(target_path))
 		return
 	objholder = text2path(target_path)
@@ -21,11 +21,11 @@
 		if(QDELETED(src) || QDELETED(BM) || !c?.mob)
 			return
 		if(!objholder)
-			alert("No path has been selected.")
+			tgui_alert(usr, "No path has been selected.", null, list("Ok"))
 			return
 		else if(ispath(objholder, /area))
 			objholder = null
-			alert("Area paths are not supported for this mode, use the area edit mode instead.")
+			tgui_alert(usr, "Area paths are not supported for this mode, use the area edit mode instead.", null, list("Ok"))
 			return
 	deselect_region()
 

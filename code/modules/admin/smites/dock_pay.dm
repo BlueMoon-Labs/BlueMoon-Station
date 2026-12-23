@@ -18,7 +18,7 @@
 	if (card.registered_account.account_balance == 0)
 		to_chat(user,  span_warning("ID Card lacks any funds. No pay to dock."))
 		return
-	var/new_cost = input("How much pay are we docking? Current balance: [card.registered_account.account_balance] credits.", "BUDGET CUTS") as num|null
+	var/new_cost = tgui_input_number(usr, "How much pay are we docking? Current balance: [card.registered_account.account_balance] credits.", "BUDGET CUTS")
 	if (!new_cost)
 		return
 	var/datum/bank_account/account = card.registered_account

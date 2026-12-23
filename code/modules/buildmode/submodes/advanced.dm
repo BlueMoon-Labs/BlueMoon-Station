@@ -17,7 +17,7 @@
 	to_chat(c, "<span class='notice'>***********************************************************</span>")
 
 /datum/buildmode_mode/advanced/change_settings(client/c)
-	var/target_path = input(c, "Enter typepath:", "Typepath", "/obj/structure/closet")
+	var/target_path = tgui_input_text(c, "Enter typepath:", "Typepath", "/obj/structure/closet", trim_input = FALSE)
 	if(QDELETED(src) || QDELETED(BM) || !c?.mob || isnull(target_path))
 		return
 	objholder = text2path(target_path)
@@ -26,11 +26,11 @@
 		if(QDELETED(src) || QDELETED(BM) || !c?.mob)
 			return
 		if(!objholder)
-			alert("No path was selected")
+			tgui_alert(usr, "No path was selected", null, list("Ok"))
 			return
 		else if(ispath(objholder, /area))
 			objholder = null
-			alert("That path is not allowed.")
+			tgui_alert(usr, "That path is not allowed.", null, list("Ok"))
 			return
 
 /datum/buildmode_mode/advanced/handle_click(client/c, params, obj/object)

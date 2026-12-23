@@ -18,7 +18,9 @@
 	custom_examine_tooltip[1] = usrinput
 	if(!usrinput)
 		return
-	usrinput = alert(usr, "Оставлять описание даже после снятия предмета с персонажа?", "Постоянное описание", "Да", "Нет")
+	usrinput = tgui_alert(usr, "Оставлять описание даже после снятия предмета с персонажа?", "Постоянное описание", list("Да", "Нет"))
+	if(isnull(usrinput))
+		return
 	custom_examine_tooltip[2] = (usrinput == "Да") ? FALSE : TRUE
 
 /obj/item/clothing/get_examine_name(mob/user)

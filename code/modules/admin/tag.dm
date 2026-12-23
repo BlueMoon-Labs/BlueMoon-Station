@@ -119,7 +119,7 @@
 	if(!amount_of_tags)
 		to_chat(owner, span_warning("There are no tagged datums to clear."))
 		return
-	var/confirmation = alert(usr, "Clear your tagged datums? ([amount_of_tags])", "Confirmation", "Yes", "No")
+	var/confirmation = tgui_alert(usr, "Clear your tagged datums? ([amount_of_tags])", "Confirmation", list("Yes", "No"))
 	if(confirmation != "Yes")
 		return
 	LAZYNULL(tagged_datums)

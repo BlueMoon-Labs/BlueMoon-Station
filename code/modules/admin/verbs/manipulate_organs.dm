@@ -1,7 +1,17 @@
-/client/proc/manipulate_organs(mob/living/carbon/C in world)
+/client/proc/manipulate_organs(mob/living/carbon/C = null)
 	set name = "Manipulate Organs"
 	set category = "Debug.9) Debug Verbs"
-	var/operation = input("Select organ operation.", "Organ Manipulation", "cancel") as null|anything in list("add organ", "add implant", "drop organ/implant", "remove organ/implant", "cancel")
+	if(isnull(C))
+		if(!check_rights(0))
+			return
+		var/datum/admins/target_holder = holder
+		var/list/targets = list()
+		for(var/mob/living/carbon/target in world)
+			targets += target
+		C = tgui_input_list(src, "Выберите моба.", "Управление органами", targets)
+		if(QDELETED(C) || !target_holder?.can_continue_admin_action(src, 0))
+			return
+	var/operation = tgui_input_list(usr, "Select organ operation.", "Organ Manipulation", list("add organ", "add implant", "drop organ/implant", "remove organ/implant", "cancel"), "cancel")
 	if (!operation)
 		return
 
@@ -12,7 +22,7 @@
 				var/dat = replacetext("[path]", "/obj/item/organ/", ":")
 				organs[dat] = path
 
-			var/obj/item/organ/organ = input("Select organ type:", "Organ Manipulation", null) as null|anything in organs
+			var/obj/item/organ/organ = tgui_input_list(usr, "Select organ type:", "Organ Manipulation", organs)
 			if(!organ)
 				return
 			organ = organs[organ]
@@ -26,7 +36,7 @@
 				var/dat = replacetext("[path]", "/obj/item/implant/", ":")
 				organs[dat] = path
 
-			var/obj/item/implant/organ = input("Select implant type:", "Organ Manipulation", null) as null|anything in organs
+			var/obj/item/implant/organ = tgui_input_list(usr, "Select implant type:", "Organ Manipulation", organs)
 			if(!organ)
 				return
 			organ = organs[organ]
@@ -44,7 +54,7 @@
 				var/obj/item/implant/I = X
 				organs["[I.name] ([I.type])"] = I
 
-			var/obj/item/organ = input("Select organ/implant:", "Organ Manipulation", null) as null|anything in organs
+			var/obj/item/organ = tgui_input_list(usr, "Select organ/implant:", "Organ Manipulation", organs)
 			if(!organ)
 				return
 			organ = organs[organ]

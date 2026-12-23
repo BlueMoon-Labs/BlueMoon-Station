@@ -90,7 +90,7 @@
 	if(!user.canUseTopic(src, BE_CLOSE, TRUE, FALSE) || zero_amount())
 		return
 	var/max_amt = get_amount()
-	var/split_amount = round(input(user, "Сколько метадолларов отделить? (макс.: [max_amt])", "Стопка метадолларов") as null|num)
+	var/split_amount = round(tgui_input_number(user, "Сколько метадолларов отделить? (макс.: [max_amt])", "Стопка метадолларов", null))
 	if(split_amount == null || split_amount <= 0 || !user.canUseTopic(src, BE_CLOSE, TRUE, FALSE))
 		return
 	split_amount = min(max_amt, split_amount)

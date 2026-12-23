@@ -6,7 +6,7 @@
 	if(!SSdbcore.Connect())
 		to_chat(src, "<span class='danger'>Failed to establish database connection.</span>")
 		return
-	var/polltype = input("Choose poll type.","Poll Type") as null|anything in list("Single Option","Text Reply","Rating","Multiple Choice", "Instant Runoff Voting")
+	var/polltype = tgui_input_list(usr, "Choose poll type.", "Poll Type", list("Single Option","Text Reply","Rating","Multiple Choice", "Instant Runoff Voting"))
 	var/choice_amount = 0
 	switch(polltype)
 		if("Single Option")
@@ -17,7 +17,7 @@
 			polltype = POLLTYPE_RATING
 		if("Multiple Choice")
 			polltype = POLLTYPE_MULTI
-			choice_amount = input("How many choices should be allowed?","Select choice amount") as num|null
+			choice_amount = tgui_input_number(usr, "How many choices should be allowed?", "Select choice amount")
 			switch(choice_amount)
 				if(0)
 					to_chat(src, "Multiple choice poll must have at least one choice allowed.")
@@ -31,7 +31,7 @@
 		else
 			return FALSE
 	var/starttime = SQLtime()
-	var/endtime = input("Set end time for poll as format YYYY-MM-DD HH:MM:SS. All times in server time. HH:MM:SS is optional and 24-hour. Must be later than starting time for obvious reasons.", "Set end time", SQLtime()) as text
+	var/endtime = tgui_input_text(usr, "Set end time for poll as format YYYY-MM-DD HH:MM:SS. All times in server time. HH:MM:SS is optional and 24-hour. Must be later than starting time for obvious reasons.", "Set end time", SQLtime(), trim_input = FALSE)
 	if(!endtime)
 		return
 	var/datum/db_query/query_validate_time = SSdbcore.NewQuery({"
@@ -49,7 +49,7 @@
 		endtime = query_validate_time.item[1]
 	qdel(query_validate_time)
 	var/adminonly
-	switch(alert("Admin only poll?",,"Да","Нет","Cancel"))
+	switch(tgui_alert(usr, "Admin only poll?", null, list("Да", "Нет", "Cancel")))
 		if("Да")
 			adminonly = 1
 		if("Нет")
@@ -57,26 +57,26 @@
 		else
 			return
 	var/dontshow
-	switch(alert("Hide poll results from tracking until completed?",,"Да","Нет","Cancel"))
+	switch(tgui_alert(usr, "Hide poll results from tracking until completed?", null, list("Да", "Нет", "Cancel")))
 		if("Да")
 			dontshow = 1
 		if("Нет")
 			dontshow = 0
 		else
 			return
-	var/question = input("Write your question","Question") as message|null
+	var/question = tgui_input_text(usr, "Write your question", "Question", multiline = TRUE, trim_input = FALSE)
 	if(!question)
 		return
 	var/list/sql_option_list = list()
 	if(polltype != POLLTYPE_TEXT)
 		var/add_option = 1
 		while(add_option)
-			var/option = input("Write your option","Option") as message|null
+			var/option = tgui_input_text(usr, "Write your option", "Option", multiline = TRUE, trim_input = FALSE)
 			if(!option)
 				return
 			var/default_percentage_calc = 0
 			if(polltype != POLLTYPE_IRV)
-				switch(alert("Should this option be included by default when poll result percentages are generated?",,"Да","Нет","Cancel"))
+				switch(tgui_alert(usr, "Should this option be included by default when poll result percentages are generated?", null, list("Да", "Нет", "Cancel")))
 					if("Да")
 						default_percentage_calc = 1
 					if("Нет")
@@ -89,29 +89,29 @@
 			var/descmid = ""
 			var/descmax = ""
 			if(polltype == POLLTYPE_RATING)
-				minval = input("Set minimum rating value.","Minimum rating") as num|null
+				minval = tgui_input_number(usr, "Set minimum rating value.", "Minimum rating")
 				if(minval == null)
 					return
-				maxval = input("Set maximum rating value.","Maximum rating") as num|null
+				maxval = tgui_input_number(usr, "Set maximum rating value.", "Maximum rating")
 				if(minval >= maxval)
 					to_chat(src, "Maximum rating value can't be less than or equal to minimum rating value")
 					continue
 				if(maxval == null)
 					return
-				descmin = input("Optional: Set description for minimum rating","Minimum rating description") as message|null
+				descmin = tgui_input_text(usr, "Optional: Set description for minimum rating", "Minimum rating description", multiline = TRUE, trim_input = FALSE)
 				if(descmin == null)
 					return
-				descmid = input("Optional: Set description for median rating","Median rating description") as message|null
+				descmid = tgui_input_text(usr, "Optional: Set description for median rating", "Median rating description", multiline = TRUE, trim_input = FALSE)
 				if(descmid == null)
 					return
-				descmax = input("Optional: Set description for maximum rating","Maximum rating description") as message|null
+				descmax = tgui_input_text(usr, "Optional: Set description for maximum rating", "Maximum rating description", multiline = TRUE, trim_input = FALSE)
 				if(descmax == null)
 					return
 			sql_option_list += list(list(
 				"text" = option, "minval" = minval, "maxval" = maxval,
 				"descmin" = descmin, "descmid" = descmid, "descmax" = descmax,
 				"default_percentage_calc" = default_percentage_calc))
-			switch(alert(" ",,"Add option","Finish", "Cancel"))
+			switch(tgui_alert(usr, " ", null, list("Add option", "Finish", "Cancel")))
 				if("Add option")
 					add_option = 1
 				if("Finish")

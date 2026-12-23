@@ -31,6 +31,7 @@
 		"nanomap-map-files-northstar-north-star-z2.png" = 'icons/_nanomaps/nanomap-map-files-northstar-north-star-z2.png',
 		"nanomap-map-files-northstar-north-star-z3.png" = 'icons/_nanomaps/nanomap-map-files-northstar-north-star-z3.png',
 		"nanomap-map-files-northstar-north-star-z4.png" = 'icons/_nanomaps/nanomap-map-files-northstar-north-star-z4.png',
+		"nanomap-map-files-boxstations-ntboxstation-z1.png" = 'icons/_nanomaps/nanomap-map-files-boxstations-ntboxstation-z1.png',
 		"nanomap-map-files-omegastation-omegastation-z1.png" = 'icons/_nanomaps/nanomap-map-files-omegastation-omegastation-z1.png',
 		"nanomap-map-files-ouroboros-ouroboros-z1.png" = 'icons/_nanomaps/nanomap-map-files-ouroboros-ouroboros-z1.png',
 		"nanomap-map-files-ouroboros-ouroboros-z2.png" = 'icons/_nanomaps/nanomap-map-files-ouroboros-ouroboros-z2.png',
@@ -105,6 +106,9 @@
 			list("asset" = "nanomap-map-files-northstar-north-star-z2.png", "width" = 255, "height" = 255),
 			list("asset" = "nanomap-map-files-northstar-north-star-z3.png", "width" = 255, "height" = 255),
 			list("asset" = "nanomap-map-files-northstar-north-star-z4.png", "width" = 255, "height" = 255),
+		),
+		"map_files/BoxStations/NTBoxStation.dmm" = list(
+			list("asset" = "nanomap-map-files-boxstations-ntboxstation-z1.png", "width" = 255, "height" = 255),
 		),
 		"map_files/OmegaStation/OmegaStation.dmm" = list(
 			list("asset" = "nanomap-map-files-omegastation-omegastation-z1.png", "width" = 255, "height" = 255),

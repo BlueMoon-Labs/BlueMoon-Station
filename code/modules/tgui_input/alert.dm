@@ -14,6 +14,8 @@
 	if (istext(buttons))
 		stack_trace("tgui_alert() received text for buttons instead of list")
 		return
+	if(!islist(buttons) || !length(buttons))
+		return null
 	if (istext(user))
 		stack_trace("tgui_alert() received text for user instead of list")
 		return
@@ -25,6 +27,8 @@
 			user = client.mob
 		else
 			return
+	if(QDELETED(user) || !user.client)
+		return null
 	// A gentle nudge - you should not be using TGUI alert for anything other than a simple message.
 	//if(length(buttons) > 3)
 	//	log_tgui(user, "Error: TGUI Alert initiated with too many buttons. Use a list.", "TguiAlert")
@@ -32,10 +36,12 @@
 
 	// Client does NOT have tgui_input on: Returns regular input
 	if(!user.client?.prefs?.tgui_input_mode || strict_byond)
-		if(length(buttons) == 2 || length(buttons) == 3)
+		if(length(buttons) >= 1 && length(buttons) <= 3)
 			var/mob/prompt_mob = begin_native_prompt(user)
 			var/native_answer
-			if(length(buttons) == 2)
+			if(length(buttons) == 1)
+				native_answer = alert(user, message, title, buttons[1])
+			else if(length(buttons) == 2)
 				native_answer = alert(user, message, title, buttons[1], buttons[2])
 			else
 				native_answer = alert(user, message, title, buttons[1], buttons[2], buttons[3])
@@ -162,6 +168,8 @@
 	if (istext(buttons))
 		stack_trace("tgui_alert() received text for buttons instead of list")
 		return
+	if(!islist(buttons) || !length(buttons))
+		return null
 	if (istext(user))
 		stack_trace("tgui_alert() received text for user instead of list")
 		return
@@ -173,6 +181,8 @@
 			user = client.mob
 		else
 			return
+	if(QDELETED(user) || !user.client)
+		return null
 	var/datum/tgui_alert/async/alert = new(user, message, title, buttons, callback, timeout, autofocus)
 	alert.ui_interact(user)
 
