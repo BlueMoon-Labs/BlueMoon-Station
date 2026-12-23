@@ -1426,6 +1426,9 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 	return FALSE
 
 /mob/living/carbon/human/updatehealth()
+	// У роя нанитов нет генома: очищаем урон до пересчёта здоровья и потери сознания, в том числе при GODMODE.
+	if(getCloneLoss() > 0 && isprotean(src))
+		setCloneLoss(0, updating_health = FALSE, forced = TRUE)
 	. = ..()
 	dna?.species?.spec_updatehealth(src)
 	if(HAS_TRAIT(src, TRAIT_IGNORESLOWDOWN))	//if we want to ignore slowdown from damage and equipment
