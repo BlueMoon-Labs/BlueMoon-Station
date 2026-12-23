@@ -75,8 +75,10 @@
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 	actions_types = list(/datum/action/item_action/maskhalt)
 	var/static/list/halt_sounds = list(
-		'sound/voice/complionator/justice.ogg',
-		'sound/voice/complionator/halt.ogg',
+		'sound/voice/complionator/hulthusky.ogg',
+		'sound/voice/complionator/hulthusky2.ogg',
+		'sound/voice/complionator/hulthusky3.ogg',
+		'sound/voice/complionator/hulthusky4.ogg',
 	)
 
 /obj/item/clothing/mask/gas/syndicate/husky_mask/ui_action_click(mob/user, action)
