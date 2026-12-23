@@ -21577,6 +21577,10 @@
 "bOj" = (
 /obj/effect/turf_decal/bot/yellow,
 /obj/structure/closet/secure_closet/medical1,
+/obj/structure/cable,
+/obj/machinery/power/apc/auto_name/south{
+	pixel_y = -27
+	},
 /turf/open/floor/plasteel,
 /area/medical/virology)
 "bOk" = (
@@ -23347,6 +23351,7 @@
 /obj/effect/turf_decal/tile/green/half/contrasted{
 	dir = 1
 	},
+/mob/living/carbon/monkey,
 /turf/open/floor/plasteel/white,
 /area/medical/virology)
 "bUc" = (
@@ -37308,6 +37313,15 @@
 /obj/effect/overlay/palmtree_r,
 /turf/open/floor/grass/grass0,
 /area/commons/dorms)
+"dGe" = (
+/obj/effect/turf_decal/trimline/green/filled/line{
+	dir = 8
+	},
+/obj/structure/cable{
+	icon_state = "2-4"
+	},
+/turf/open/floor/plasteel/white,
+/area/medical/virology)
 "dGk" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 8
@@ -37315,6 +37329,9 @@
 /turf/open/floor/plasteel/dark/smooth/large,
 /area/command/gateway)
 "dGo" = (
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel/white/smooth/large,
 /area/medical/medbay/zone2)
 "dGq" = (
@@ -38174,6 +38191,7 @@
 /obj/effect/turf_decal/tile/green/anticorner/contrasted{
 	dir = 4
 	},
+/mob/living/carbon/monkey,
 /turf/open/floor/plasteel/white,
 /area/medical/virology)
 "dZJ" = (
@@ -40757,6 +40775,9 @@
 /obj/effect/turf_decal{
 	dir = 1
 	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel/white,
 /area/medical/virology)
 "fcd" = (
@@ -43243,6 +43264,9 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
 	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/open/floor/plasteel/white/smooth/edge{
 	dir = 1
 	},
@@ -44101,6 +44125,9 @@
 /obj/effect/turf_decal/trimline/green/filled/corner{
 	dir = 4
 	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel,
 /area/medical/virology)
 "gpD" = (
@@ -44371,6 +44398,9 @@
 	req_access_txt = "39";
 	pixel_x = -22
 	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel,
 /area/medical/virology)
 "gtZ" = (
@@ -44432,9 +44462,6 @@
 	dir = 8
 	},
 /obj/machinery/power/apc/auto_name/west,
-/obj/structure/cable{
-	icon_state = "0-4"
-	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 6
 	},
@@ -44442,6 +44469,9 @@
 	dir = 6
 	},
 /obj/effect/turf_decal/trimline/blue/filled/warning,
+/obj/structure/cable{
+	icon_state = "0-4"
+	},
 /turf/open/floor/plasteel/white,
 /area/medical/medbay/zone2)
 "gxs" = (
@@ -44551,6 +44581,9 @@
 /obj/effect/turf_decal/trimline/green/filled/corner,
 /obj/effect/turf_decal/trimline/green/filled/corner{
 	dir = 8
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
 	},
 /turf/open/floor/plasteel/white/smooth/edge{
 	dir = 1
@@ -46823,6 +46856,9 @@
 /area/commons/fishing_nook)
 "hmW" = (
 /obj/machinery/holopad,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel/white,
 /area/medical/virology)
 "hnc" = (
@@ -47033,6 +47069,9 @@
 /obj/machinery/light/small,
 /obj/effect/turf_decal,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel/white,
 /area/medical/virology)
 "hrF" = (
@@ -50078,6 +50117,9 @@
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 1
 	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/open/floor/plasteel/white,
 /area/medical/virology)
 "iGw" = (
@@ -52564,6 +52606,9 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "2-8"
 	},
 /turf/open/floor/plasteel/white/smooth/large,
 /area/medical/medbay/zone2)
@@ -55373,6 +55418,9 @@
 /obj/effect/turf_decal/trimline/green/filled/corner{
 	dir = 1
 	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel/white,
 /area/medical/virology)
 "kJQ" = (
@@ -55602,6 +55650,9 @@
 	req_access_txt = "39"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel/white,
 /area/medical/virology)
 "kPi" = (
@@ -67417,7 +67468,10 @@
 "pEt" = (
 /obj/effect/turf_decal/trimline/green/filled/line,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 8
+	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
 	},
 /turf/open/floor/plasteel/white,
 /area/medical/virology)
@@ -67688,7 +67742,9 @@
 /turf/open/floor/plasteel/smooth/large,
 /area/ai_monitored/security/armory)
 "pKR" = (
-/obj/structure/disposalpipe/segment,
+/obj/structure/disposalpipe/segment{
+	dir = 2
+	},
 /obj/structure/closet/l3closet/virology,
 /obj/effect/turf_decal/bot/yellow,
 /obj/machinery/atmospherics/pipe/layer_manifold,
@@ -69464,6 +69520,9 @@
 /area/hallway/secondary/entry)
 "qtB" = (
 /obj/effect/turf_decal/trimline/green/filled/corner,
+/obj/structure/cable{
+	icon_state = "1-8"
+	},
 /turf/open/floor/plasteel/white,
 /area/medical/virology)
 "qtD" = (
@@ -74643,6 +74702,9 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 4
 	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel/white,
 /area/medical/virology)
 "sDg" = (
@@ -78811,6 +78873,9 @@
 	req_access_txt = "39"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel,
 /area/medical/virology)
 "ujX" = (
@@ -79610,6 +79675,9 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/open/floor/plasteel/white/smooth/corner{
 	dir = 8
@@ -82954,11 +83022,14 @@
 /area/security/brig)
 "vMZ" = (
 /obj/structure/cable{
-	icon_state = "1-8"
+	icon_state = "1-4"
 	},
 /obj/effect/turf_decal/trimline/blue/filled/line,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4,
+/obj/structure/cable{
+	icon_state = "1-8"
+	},
 /turf/open/floor/plasteel/white/smooth/edge{
 	dir = 1
 	},
@@ -83515,6 +83586,9 @@
 /area/medical/surgery)
 "vZw" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel/white,
 /area/medical/virology)
 "vZy" = (
@@ -83807,6 +83881,7 @@
 /obj/effect/turf_decal/tile/green/anticorner/contrasted{
 	dir = 1
 	},
+/mob/living/carbon/monkey,
 /turf/open/floor/plasteel/white,
 /area/medical/virology)
 "wfi" = (
@@ -128124,7 +128199,7 @@ bNd
 bNd
 ePV
 eXK
-kun
+dGe
 kJO
 gpx
 pEt
