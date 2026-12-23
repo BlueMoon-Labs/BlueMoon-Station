@@ -50,6 +50,16 @@
 			return FALSE
 	return ..()
 
+// Между входом на станцию и отложенной выдачей роли настройки могли измениться.
+/datum/dynamic_ruleset/latejoin/pre_execute()
+	if(!..())
+		return FALSE
+	trim_candidates()
+	if(length(candidates) < required_candidates)
+		execution_failure_reason = "к моменту выдачи роли не осталось достаточно согласных кандидатов"
+		return FALSE
+	return TRUE
+
 /datum/dynamic_ruleset/latejoin/execute()
 	var/mob/M = pick(candidates)
 	assigned += M.mind
