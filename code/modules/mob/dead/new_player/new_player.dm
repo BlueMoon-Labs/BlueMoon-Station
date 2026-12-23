@@ -580,8 +580,11 @@
 	// BLUEMOON ADD START - предупреждение, если у игрока включены роли
 	if((client.prefs.toggles & MIDROUND_ANTAG) && !(client.prefs.toggles & NO_ANTAG))
 		if(tgui_alert(src, "У вас включена возможность стать антагонистом посреди раунда. Вы уверены, что не хотите выключить её?", "...клянусь, что не сдам роль...", list("Я готов", "Прошу временно отключить")) == "Прошу временно отключить")
-			client.prefs.toggles ^= MIDROUND_ANTAG
-			to_chat(src, "<span class='redtext'>На этот раунд, у вас отключена возможность стать антагонистом посреди раунда (её можно настроить в Параметрах Игры > Антагонисты).</span>")
+			if(QDELETED(src) || !client)
+				return
+			client.prefs.toggles &= ~MIDROUND_ANTAG
+			SStgui.update_uis(client.prefs)
+			to_chat(src, span_warning("На этот раунд у вас отключена возможность стать антагонистом посреди раунда (её можно настроить в Параметрах Игры > Антагонисты)."))
 	// BLUEMOON ADD END
 
 	open_job_menu()

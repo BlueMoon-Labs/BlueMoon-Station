@@ -188,6 +188,17 @@ GLOBAL_LIST_INIT(antag_preference_group_stages, list(
 		return FALSE
 	return antag_preference_enabled_for_stage(role, stage)
 
+// Общий запрет не меняет выбранные роли и отдельное согласие на мидраунд.
+// Лобби и открытые настройки должны показывать одно и то же состояние.
+/datum/preferences/proc/set_antag_roles_enabled(enabled)
+	if(enabled)
+		toggles &= ~NO_ANTAG
+	else
+		toggles |= NO_ANTAG
+	if(isnewplayer(parent?.mob))
+		parent << output(!(toggles & NO_ANTAG), "bm_lobby_browser:bm_toggle_antag")
+	SStgui.update_uis(src)
+
 /// Приоритет карточки на этапе в виде UI: выключенная на этапе роль
 /// отчитывается как DISABLED, даже если в общем списке она ещё есть.
 /datum/preferences/proc/antag_preference_priority_for_stage(role, stage)
