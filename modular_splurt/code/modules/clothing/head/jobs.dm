@@ -52,7 +52,7 @@
 
 /obj/item/clothing/head/beret/sec/peacekeeper/warden
 	name = "warden's peacekeeper beret"
-	desc = "Прочный берет с красным вариантом охранного знака. Его выдают надзирателям."
+	desc = "Прочный берет с красным вариантом охранного знака. Его выдают смотрителям."
 	icon_state = "policeberetred"
 	item_state = "policeberetred"
 

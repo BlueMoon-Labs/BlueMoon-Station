@@ -4,7 +4,7 @@
 	lefthand_file = 'icons/mob/inhands/weapons/polearms_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/polearms_righthand.dmi'
 	name = "spear"
-	desc = "Случайно сконструированное, но все же смертоносное оружие древней конструкции."
+	desc = "Наспех собранное, но всё ещё смертоносное оружие древней конструкции."
 	force = 10
 	reach = 2
 	w_class = WEIGHT_CLASS_BULKY
@@ -192,7 +192,7 @@
 /obj/item/spear/grey_tide
 	icon_state = "spearglass0"
 	name = "\improper Grey Tide"
-	desc = "Восстановлен после восстания на борту оборонительного аванпоста Тета Эгида, в ходе которого, казалось бы, бесконечная волна Помощников привела к тяжелым потерям среди вооруженных сил НаноТрейзен."
+	desc = "Найдено после восстания на оборонительном аванпосте «Тета Эгида», где, казалось, бесконечные полчища ассистентов нанесли тяжёлые потери вооружённым силам НаноТрейзен."
 	throwforce = 40
 	throw_speed = 4
 	attack_verb = list("gored")
@@ -231,7 +231,7 @@
 	lefthand_file = 'icons/mob/inhands/weapons/polearms_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/polearms_righthand.dmi'
 	name = "bone spear"
-	desc = "Случайно сконструированное, но все же смертоносное оружие. Вершина современных технологий."
+	desc = "Наспех собранное, но всё ещё смертоносное оружие. Вершина современных технологий."
 	force = 11
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = ITEM_SLOT_BACK
@@ -252,7 +252,7 @@
 /obj/item/spear/bonespear/Khasal	//An artifact of the Ashwalker tribe, one of a kind
 	icon_state = "bonemetal_spear0"
 	name = "Khasal"
-	desc = "Смертоносное копье, проходящее через племя от Цикла к Циклу. Как и его первоначальный владелец, он вынужден проливать кровь до конца времен."
+	desc = "Смертоносное копьё, передаваемое в племени от Цикла к Циклу. Как и его первый владелец, оно обречено проливать кровь до конца времён."
 	force = 18
 	throwforce = 60
 	armour_penetration = MELEE_AP_ANTAGONIST 				//Enhanced armor piercing
@@ -269,7 +269,7 @@
 	righthand_file = 'icons/mob/inhands/weapons/polearms_righthand.dmi'
 	icon_prefix = "military_spear"
 	name = "military javelin"
-	desc = "Палка с, казалось бы, тупым наконечником на конце. Похоже, он может легко сломать кости."
+	desc = "Палка с вроде бы тупым наконечником копья. Похоже, ею легко ломать кости."
 	attack_verb_continuous = list("attacks", "pokes", "jabs")
 	attack_verb_simple = list("attack", "poke", "jab")
 	force = 20

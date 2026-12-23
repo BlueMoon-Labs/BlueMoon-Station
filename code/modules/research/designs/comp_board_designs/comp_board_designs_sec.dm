@@ -4,7 +4,7 @@
 
 /datum/design/board/seccamera
 	name = "Computer Design (Security Camera)"
-	desc = "Позволяет создавать печатные платы, используемые для создания компьютеров с камерами видеонаблюдения."
+	desc = "Позволяет изготавливать платы для сборки компьютеров управления камерами видеонаблюдения."
 	id = "seccamera"
 	build_path = /obj/item/circuitboard/computer/security
 	category = list("Computer Boards")
@@ -20,7 +20,7 @@
 
 /datum/design/board/secdata
 	name = "Computer Design (Security Records Console)"
-	desc = "Позволяет создавать печатные платы, используемые для создания консоли записей безопасности."
+	desc = "Позволяет изготавливать платы для сборки консоли записей службы безопасности."
 	id = "secdata"
 	build_path = /obj/item/circuitboard/computer/secure_data
 	category = list("Computer Boards")
@@ -28,7 +28,7 @@
 
 /datum/design/board/prisonmanage
 	name = "Computer Design (Prisoner Management Console)"
-	desc = "Позволяет создавать печатные платы, используемые для создания консоли управления заключенными."
+	desc = "Позволяет изготавливать платы для сборки консоли управления заключёнными."
 	id = "prisonmanage"
 	build_path = /obj/item/circuitboard/computer/prisoner
 	category = list("Computer Boards")

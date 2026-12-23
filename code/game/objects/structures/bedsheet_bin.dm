@@ -234,7 +234,7 @@ GLOBAL_LIST_INIT(double_bedsheets, list(/obj/item/bedsheet/double,
 
 /obj/item/bedsheet/centcom
 	name = "\improper CentCom bedsheet"
-	desc = "Соткана из усовершенствованной нанонити, обеспечивающей тепло и при этом очень красиво украшена, что необходимо всем чиновникам."
+	desc = "Соткана из усовершенствованной нанонити для сохранения тепла и богато украшена — необходимая вещь для любого чиновника."
 	icon_state = "sheetcentcom"
 	dream_messages = list("a unique ID", "authority", "artillery", "an ending")
 
@@ -515,7 +515,7 @@ GLOBAL_LIST_INIT(double_bedsheets, list(/obj/item/bedsheet/double,
 //cook: use microwave 100 times properly (contents must make one good item) as cook
 /obj/item/bedsheet/unlockable/cook
 	name = "cook bedsheet"
-	desc = "Серая простыня с микроволновой печью спереди."
+	desc = "Серая простыня с изображением микроволновой печи спереди."
 	icon_state = "sheetcook"
 
 //miner: redeem 100,000 mining points

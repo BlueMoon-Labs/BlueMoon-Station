@@ -62,7 +62,7 @@
 
 /obj/item/clothing/head/helmet/space/plasmaman/security/reaper
 	name = "Security Plasma Envirosuit Helmet"
-	desc = "плазмамен Энвирошлем. Имеет красную маркировку и усилен некоторыми композитными материалами."
+	desc = "Шлем защитного костюма плазмамена. Имеет красную маркировку и усилен композитными материалами."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/head.dmi'
 	icon_state = "pluto_enviro"
@@ -75,7 +75,7 @@
 
 /obj/item/clothing/head/donator/bm/nri_drg_head // civil version of nri antagonist beret
 	name = "covet ops headgear"
-	desc = "Специальный разъем, содержащий неизвестные волокна и электронику, обеспечивающий пользователю эффект ПНВ. Раньше."
+	desc = "Специальный головной убор с неизвестными волокнами и электроникой, обеспечивающий владельцу ночное зрение. Когда-то обеспечивавший."
 	icon_state = "nri_drg_ushanka"
 	item_state = "nri_drg_ushanka"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/rus/obj_drg.dmi'
@@ -196,7 +196,7 @@
 
 /obj/item/clothing/head/hardhat/weldhat/mengineer
 	name = "master engineer's hardhat"
-	desc = "Модифицированная сварочная каска с наушниками. Бело-желтая окраска, судя по всему, указывает на некую инженерную технику среднего ранга, не используемую стандартами НаноТрейзен. Внутри шляпы вы можете увидеть личный номер: KVM:829917."
+	desc = "Модифицированная сварочная каска с защитой ушей. Бело-жёлтая окраска, похоже, обозначает некое среднее инженерное звание, которого нет в стандартах НаноТрейзен. Внутри выгравирован личный номер: KVM:829917."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/head.dmi'
 	icon_state = "hardhat0_mengineer"
@@ -264,7 +264,7 @@
 
 /obj/item/clothing/head/ranger_helmet
 	name = "Ranger Helmet"
-	desc = "В средствах защиты для сотрудников полиции специального назначения, предназначенных для снижения поражающих факторов в боевых и экстремальных условиях, используются композитные броневые пластины на основе кевлара и керамические вставки, устойчивые к шрапнели и малокалиберным пулям. Легкий, носимый и удобный."
+	desc = "Защитный шлем для полицейского спецназа, снижающий воздействие поражающих факторов в боевых и экстремальных условиях. Композитные бронепластины на основе кевлара и керамические вставки защищают от осколков и малокалиберных пуль. Лёгкий и удобный в ношении."
 	icon_state = "ranger_helmet"
 	item_state = "ranger_helmet"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/head.dmi'
@@ -323,7 +323,7 @@
 
 /obj/item/clothing/head/donator/bm/gestapo
 	name = "Truth Enforcer cap"
-	desc = "Верните справедливость..!~"
+	desc = "Несите справедливость..!~"
 	icon_state = "gestapo_head"
 	item_state = "gestapo_head"
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
@@ -532,7 +532,7 @@
 
 /obj/item/clothing/head/helmet/sec/sallet
 	name = "Helmet with visor"
-	desc = "Стандартный шлем с защитным козырьком. Когда девушки хотят сохранить лицо!"
+	desc = "Стандартный шлем с защитным забралом. Когда девушки хотят сохранить лицо!"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/head.dmi'
 	icon_state = "sec_helmet_zabralo"
@@ -652,7 +652,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/head/helmet/riot/concord_riot_helm
 
 /obj/item/clothing/head/donator/bm/hounskull_with_aventail
 	name = "Hounskull With Aventail"
-	desc = "Стальной бацинет в форме черепа с толстой кольчужной бармицей, закрепленной внутри. Как лягушачий мунд подобает рыцарю на турнирах, так и бацинет с хвостиком подобает рыцарю на поле боя; не имеет себе равных по покрытию, долговечности и весу."
+	desc = "Стальной бацинет с забралом «хундсгугель» и плотной кольчужной бармицей, закреплённой изнутри. Как шлем «жабья голова» подобает рыцарю на турнире, так бацинет с бармицей — на поле боя. Не имеет себе равных по площади защиты, прочности и весу."
 	icon = 'icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/head.dmi'
 	icon_state = "visaventail"
@@ -786,7 +786,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/head/helmet/riot/melatonin_helmet)
 
 /obj/item/clothing/head/helmet/sec/tau
 	name = "Gugnir Helmet"
-	desc = " Шлем Гунгнир с бинокулярным модулем. Обычно используется вместе с боевым экзоскелетом Jaeger. Защитные пластины сильно повреждены и обеспечивают пониженную защиту; рекомендуется замена пластины."
+	desc = " Шлем Гунгнир с бинокулярным модулем. Обычно используется вместе с боевым экзоскелетом Jaeger. Бронепластины сильно повреждены и хуже защищают; рекомендуется их заменить."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/head.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/fluffs/icons/mob/clothing/head.dmi'
@@ -813,7 +813,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/head/helmet/sec/tau)
 
 /obj/item/clothing/head/donator/bm/kumiko_ncr_helmet
 	name = "NCR ranger helmet"
-	desc = "Шлем, подходящий к тряпке NCR Ranger."
+	desc = "Шлем, подходящий к плащу рейнджера НКР."
 	icon_state = "ranger"
 	item_state = "ranger"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/head.dmi'

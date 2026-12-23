@@ -227,7 +227,7 @@
 /// Module duplicator, allows you to save and recreate module components.
 /obj/machinery/module_duplicator
 	name = "module duplicator"
-	desc = "Позволяет дублировать компоненты модуля, чтобы не приходилось создавать их заново. Отсканируйте компонент модуля на этом компьютере, чтобы добавить его в качестве записи."
+	desc = "Позволяет копировать компоненты-модули, чтобы не создавать их заново. Отсканируйте компонент-модуль этим устройством, чтобы добавить его в список."
 	icon = 'icons/obj/wiremod_fab.dmi'
 	icon_state = "module-fab-idle"
 	circuit = /obj/item/circuitboard/machine/module_duplicator

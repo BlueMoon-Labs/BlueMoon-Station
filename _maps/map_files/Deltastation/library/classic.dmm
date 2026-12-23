@@ -1135,7 +1135,7 @@
 "QH" = (
 /obj/effect/spawner/structure/window,
 /obj/machinery/door/poddoor/shutters/preopen{
-	desc = "Ставни конфиденциальности для частного кабинета. Не позволяет людям шпионить за вашей игрой.";
+	desc = "Жалюзи личного кабинета. Не дают посторонним подсматривать за вашей игрой.";
 	id = "PrivateStudy1";
 	name = "Private Study Privacy Shutters"
 	},

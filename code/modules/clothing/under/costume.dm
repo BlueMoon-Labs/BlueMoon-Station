@@ -11,7 +11,7 @@
 
 /obj/item/clothing/under/costume/jabroni
 	name = "Jabroni Outfit"
-	desc = "Кожаный клуб находится двумя секторами ниже."
+	desc = "Клуб любителей кожи — двумя секторами ниже."
 	icon_state = "darkholme"
 	item_state = "darkholme"
 	can_adjust = FALSE
@@ -24,7 +24,7 @@
 
 /obj/item/clothing/under/costume/griffin
 	name = "griffon uniform"
-	desc = "Мягкий коричневый комбинезон с белым перьевым воротником из синтетических перьев и жаждой хаоса."
+	desc = "Мягкий коричневый комбинезон с белым перьевым воротником, созданный из синтетических перьев и жажды хаоса."
 	icon_state = "griffin"
 	can_adjust = FALSE
 

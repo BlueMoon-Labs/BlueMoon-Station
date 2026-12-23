@@ -25,7 +25,7 @@
 
 /obj/item/clothing/under/rank/civilian/clown
 	name = "clown suit"
-	desc = "<i>'ГОНК!'</i>"
+	desc = "<i>'ХОНК!'</i>"
 	icon_state = "clown"
 	item_state = "clown"
 	fitted = FEMALE_UNIFORM_TOP
@@ -34,7 +34,7 @@
 
 /obj/item/clothing/under/rank/civilian/polychromic_clown
 	name = "polychromic clown suit"
-	desc = "<i>'ГОНК!'</i>"
+	desc = "<i>'ХОНК!'</i>"
 	icon_state = "clown"
 	item_state = "clown"
 	fitted = FEMALE_UNIFORM_TOP
@@ -49,7 +49,7 @@
 
 /obj/item/clothing/under/rank/civilian/clown/blue
 	name = "blue clown suit"
-	desc = "<i>'СИНИЙ ГОНК!'</i>"
+	desc = "<i>'СИНИЙ ХОНК!'</i>"
 	icon_state = "blueclown"
 	item_state = "blueclown"
 	fitted = FEMALE_UNIFORM_TOP
@@ -59,7 +59,7 @@
 
 /obj/item/clothing/under/rank/civilian/clown/green
 	name = "green clown suit"
-	desc = "<i>'ЗЕЛЁНЫЙ ГОНК!'</i>"
+	desc = "<i>'ЗЕЛЁНЫЙ ХОНК!'</i>"
 	icon_state = "greenclown"
 	item_state = "greenclown"
 	fitted = FEMALE_UNIFORM_TOP
@@ -69,7 +69,7 @@
 
 /obj/item/clothing/under/rank/civilian/clown/yellow
 	name = "yellow clown suit"
-	desc = "<i>'ЖЁЛТЫЙ ГОНК!'</i>"
+	desc = "<i>'ЖЁЛТЫЙ ХОНК!'</i>"
 	icon_state = "yellowclown"
 	item_state = "yellowclown"
 	fitted = FEMALE_UNIFORM_TOP
@@ -79,7 +79,7 @@
 
 /obj/item/clothing/under/rank/civilian/clown/purple
 	name = "purple clown suit"
-	desc = "<i>'ФИОЛЕТОВЫЙ ГОНК!'</i>"
+	desc = "<i>'ФИОЛЕТОВЫЙ ХОНК!'</i>"
 	icon_state = "purpleclown"
 	item_state = "purpleclown"
 	fitted = FEMALE_UNIFORM_TOP
@@ -89,7 +89,7 @@
 
 /obj/item/clothing/under/rank/civilian/clown/orange
 	name = "orange clown suit"
-	desc = "<i>'ОРАНЖЕВЫЙ ГОНК!'</i>"
+	desc = "<i>'ОРАНЖЕВЫЙ ХОНК!'</i>"
 	icon_state = "orangeclown"
 	item_state = "orangeclown"
 	fitted = FEMALE_UNIFORM_TOP
@@ -116,7 +116,7 @@
 
 /obj/item/clothing/under/rank/civilian/clown/sexy
 	name = "sexy-clown suit"
-	desc = "В этом вы выглядите ГОНКательно!"
+	desc = "В этом вы выглядите ХОНКательно!"
 	icon_state = "sexyclown"
 	item_state = "sexyclown"
 	can_adjust = FALSE

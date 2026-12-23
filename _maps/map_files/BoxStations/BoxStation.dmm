@@ -645,7 +645,7 @@
 	dir = 1
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Doors Control";
 	normaldoorcontrol = 1;
@@ -13594,7 +13594,7 @@
 "blm" = (
 /obj/structure/table/reinforced,
 /obj/item/reagent_containers/food/drinks/britcup{
-	desc = "Персональный кубок Кингстона."
+	desc = "Личная кружка Кингстона."
 	},
 /obj/machinery/camera{
 	c_tag = "Medbay Foyer";
@@ -16330,7 +16330,7 @@
 /area/science)
 "btV" = (
 /obj/machinery/door/airlock{
-	desc = "Небольшая ванная комната с раковиной, туалетом и душем.";
+	desc = "Небольшая ванная комната с раковиной, унитазом и душем.";
 	id_tag = "Bath2";
 	name = "Bathroom"
 	},
@@ -17740,7 +17740,7 @@
 "bAm" = (
 /obj/structure/table/reinforced,
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /turf/open/floor/plasteel,
@@ -20011,7 +20011,7 @@
 /area/science/mixing)
 "bIX" = (
 /obj/structure/sign/warning/securearea{
-	desc = "Предупреждающий знак с надписью «ПОЛИГОН БОМБ».";
+	desc = "Предупреждающий знак с надписью «ПОЛИГОН ДЛЯ ИСПЫТАНИЯ БОМБ».";
 	name = "BOMB RANGE"
 	},
 /turf/closed/wall,
@@ -23569,7 +23569,7 @@
 	pixel_y = 23
 	},
 /obj/machinery/button/door{
-	desc = "Дистанционное управление-выключатель инженерных защитных дверей.";
+	desc = "Пульт дистанционного управления защитными дверями инженерного отдела.";
 	id = "Engineering";
 	name = "Engineering Lockdown";
 	pixel_x = -24;
@@ -26555,7 +26555,7 @@
 	req_access_txt = "24"
 	},
 /obj/machinery/button/door{
-	desc = "Дистанционное управление-выключатель инженерных защитных дверей.";
+	desc = "Пульт дистанционного управления защитными дверями инженерного отдела.";
 	id = "Engineering";
 	name = "Engineering Lockdown";
 	pixel_x = 26;
@@ -26563,7 +26563,7 @@
 	req_access_txt = "10"
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления для безопасного хранения.";
+	desc = "Пульт дистанционного управления защищённым хранилищем.";
 	id = "Secure Storage";
 	name = "Engineering Secure Storage";
 	pixel_x = 26;
@@ -30693,7 +30693,7 @@
 	dir = 4
 	},
 /obj/structure/sign/poster/contraband/power{
-	desc = "Лорд Сингулот должен питаться. К сожалению, людям очень легко саботировать условия содержания и позволить Лорду Сингулоту съесть всю станцию. По этой причине НаноТрейзен предпочитает реакторы суперматерии.";
+	desc = "Лорд Сингулот должен питаться. К сожалению, людям очень легко саботировать систему сдерживания и позволить ему съесть всю станцию... Поэтому НаноТрейзен предпочитает реакторы суперматерии.";
 	pixel_x = -32;
 	poster_item_desc = "This poster depicts Lord Singuloth. Nanotrasen doesn't approve. Nanotrasen wants Supermatter over Singularities, as they are usually much safer."
 	},
@@ -33975,7 +33975,7 @@
 	},
 /obj/item/folder/blue,
 /obj/item/phone{
-	desc = "Предположительно прямая линия с Центральным Командованием НаноТрейзен. Он даже не подключен.";
+	desc = "Предположительно прямая линия связи с Центральным командованием NanoTrasen. Даже не подключена.";
 	pixel_x = -3;
 	pixel_y = 3
 	},
@@ -35613,7 +35613,7 @@
 "dax" = (
 /obj/item/razor,
 /obj/item/toy/plush/borgplushie{
-	desc = "Ужасная мерзость перед Богом в плюшевой форме. Легенды говорят, что его используют для пыток заключенных, неоднократно бья их им по голове... ..Оно кажется тяжелым.";
+	desc = "Ужасная богохульная мерзость в виде плюшевой игрушки. Легенды гласят, что ею пытают заключённых, многократно ударяя по голове... Она кажется довольно тяжёлой.";
 	force = 1;
 	name = "dogborg plushie";
 	throwforce = 1
@@ -42453,7 +42453,7 @@
 "fII" = (
 /obj/structure/table/wood,
 /obj/item/phone{
-	desc = "Предположительно прямая линия с Центральным Командованием НаноТрейзен. Он даже не подключен.";
+	desc = "Предположительно прямая линия связи с Центральным командованием NanoTrasen. Даже не подключена.";
 	pixel_x = -3;
 	pixel_y = 3
 	},
@@ -43730,7 +43730,7 @@
 	},
 /obj/structure/table/glass,
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/effect/turf_decal/stripes/yellow/line{
@@ -48362,7 +48362,7 @@
 "hQt" = (
 /obj/machinery/photocopier,
 /obj/structure/sign/poster/contraband/smoke{
-	desc = "Этот плакат напоминает нам всем, что детектив — паразит. Год за годом им приходится получать замену легких из-за зависимости. ";
+	desc = "Этот плакат напоминает, что детектив — паразит. Из-за своей зависимости ему год за годом приходится получать новые лёгкие.";
 	pixel_x = 32
 	},
 /obj/effect/turf_decal/siding/dark{
@@ -64889,7 +64889,7 @@
 	network = list("ss13","medbay")
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления генетическими дверями.";
+	desc = "Пульт дистанционного управления дверями отдела генетики.";
 	id = "GeneticsDoor";
 	name = "Genetics Exit Button";
 	normaldoorcontrol = 1;
@@ -68664,7 +68664,7 @@
 /area/security/office)
 "qfD" = (
 /obj/machinery/door/poddoor/shutters/preopen{
-	desc = "Ставни конфиденциальности для частного кабинета. Не позволяет людям шпионить за вашей игрой.";
+	desc = "Жалюзи личного кабинета. Не дают посторонним подсматривать за вашей игрой.";
 	id = "PrivateStudy1";
 	name = "Private Study Privacy Shutters"
 	},
@@ -68806,7 +68806,7 @@
 /obj/effect/turf_decal/stripes/yellow/line,
 /obj/structure/table/glass,
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /turf/open/floor/plasteel/smooth/large,
@@ -70797,7 +70797,7 @@
 /area/cargo/miningdock)
 "qYC" = (
 /obj/machinery/door/airlock{
-	desc = "Небольшая ванная комната с раковиной, туалетом и душем.";
+	desc = "Небольшая ванная комната с раковиной, унитазом и душем.";
 	id_tag = "Bath1";
 	name = "Bathroom"
 	},
@@ -74373,7 +74373,7 @@
 /area/medical/virology)
 "syD" = (
 /obj/structure/closet/crate/secure/weapon{
-	desc = "Надежный ящик для одежды.";
+	desc = "Защищённый ящик для одежды.";
 	name = "formal uniform crate";
 	req_access_txt = "3"
 	},
@@ -79416,7 +79416,7 @@
 /area/maintenance/port/aft)
 "uvV" = (
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Doors Control";
 	normaldoorcontrol = 1;
@@ -82589,7 +82589,7 @@
 	icon_state = "1-8"
 	},
 /mob/living/simple_animal/parrot/commonblackbird{
-	desc = "Говорят, что черные дрозды доставляют души проклятых сатане.";
+	desc = "Говорят, чёрные дрозды доставляют души проклятых Сатане.";
 	name = "Omen";
 	speak_chance = 0
 	},
@@ -84425,7 +84425,7 @@
 "wrk" = (
 /obj/effect/spawner/structure/window,
 /obj/machinery/door/poddoor/shutters/preopen{
-	desc = "Ставни конфиденциальности для частного кабинета. Не позволяет людям шпионить за вашей игрой.";
+	desc = "Жалюзи личного кабинета. Не дают посторонним подсматривать за вашей игрой.";
 	id = "PrivateStudy1";
 	name = "Private Study Privacy Shutters"
 	},
@@ -87429,7 +87429,7 @@
 "xEY" = (
 /obj/structure/table,
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/item/lighter,

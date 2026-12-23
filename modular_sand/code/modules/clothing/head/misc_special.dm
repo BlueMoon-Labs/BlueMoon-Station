@@ -9,7 +9,7 @@
 
 /obj/item/clothing/head/goatpelt/king
 	name = "king goat pelt hat"
-	desc = "Нежный, теплый и прочный!"
+	desc = "Пушистый, теплый и прочный!"
 	icon_state = "goatpelt"
 	item_state = "goatpelt"
 	color = "#ffd700"

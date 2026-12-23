@@ -507,7 +507,7 @@
 	icon_state = "1-8"
 	},
 /mob/living/simple_animal/hostile/zombie{
-	desc = "Этот злодей-нежить выглядит сильно разложившимся.";
+	desc = "Этот злой мертвец выглядит сильно разложившимся.";
 	environment_smash = 0;
 	health = 60;
 	melee_damage_lower = 11;
@@ -641,7 +641,7 @@
 	},
 /obj/effect/decal/cleanable/blood/old,
 /mob/living/simple_animal/hostile/zombie{
-	desc = "Этот злодей-нежить выглядит сильно разложившимся.";
+	desc = "Этот злой мертвец выглядит сильно разложившимся.";
 	environment_smash = 0;
 	health = 60;
 	melee_damage_lower = 11;
@@ -1416,7 +1416,7 @@
 	},
 /obj/effect/decal/cleanable/blood/old,
 /mob/living/simple_animal/hostile/zombie{
-	desc = "Этот злодей-нежить выглядит сильно разложившимся.";
+	desc = "Этот злой мертвец выглядит сильно разложившимся.";
 	environment_smash = 0;
 	health = 60;
 	melee_damage_lower = 11;
@@ -2397,7 +2397,7 @@
 	},
 /obj/effect/decal/cleanable/blood/gibs/old,
 /mob/living/simple_animal/hostile/zombie{
-	desc = "Этот злодей-нежить выглядит сильно разложившимся.";
+	desc = "Этот злой мертвец выглядит сильно разложившимся.";
 	environment_smash = 0;
 	health = 60;
 	melee_damage_lower = 11;

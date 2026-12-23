@@ -38,7 +38,7 @@
 	name = "internal bluespace pocket"
 	icon_state = "pillbox"
 	w_class = WEIGHT_CLASS_TINY
-	desc = "Крошечный, но просторный карман, обычно имплантируемый внутри подлых агентов синдиката и больше нигде."
+	desc = "Крошечный, но вместительный карман, который обычно можно обнаружить лишь внутри скрытных агентов Синдиката."
 	component_type = /datum/component/storage/concrete/implant
 	resistance_flags = INDESTRUCTIBLE //A bomb!
 

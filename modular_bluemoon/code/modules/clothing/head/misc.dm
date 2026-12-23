@@ -7,7 +7,7 @@
 
 /obj/item/clothing/head/npc_questhuh_hat
 	name = "NPC Hat"
-	desc = "Шляпа, которая выглядит как большой вопрос..."
+	desc = "Шляпа, похожая на большой вопросительный знак..."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/large-worn-icons/32x48/head.dmi'
 	icon_state = "huh"
@@ -23,7 +23,7 @@
 
 /obj/item/clothing/head/hcaberet
 	name = "HCA beret"
-	desc = "Черный берет с серебряным солнцем, вокруг которого растекаются лучи. Символ Триады Солнца — основная идея политической партии Человеческое Содружество. Слава Человечеству!"
+	desc = "Чёрный берет с серебряным солнцем и расходящимися от него лучами. Символ Триады Солнца — главной идеи политической партии «Человеческое содружество». Слава Человечеству!"
 	icon_state = "hcaberetitem"
 	item_state = "hcaberetitem"
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
@@ -53,7 +53,7 @@
 
 /obj/item/clothing/head/cracked_pot
 	name = "Cracked pot"
-	desc = "Выглядит это крайне глупо, но носить его почему-то вызывает чувство гордости."
+	desc = "Выглядит крайне глупо, но почему-то вызывает чувство гордости, когда вы это носите."
 	flags_inv = HIDEHAIR|HIDEFACIALHAIR|HIDEEARS|HIDESNOUT
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
@@ -116,7 +116,7 @@
 
 /obj/item/clothing/head/laurel_crown
 	name = "Golden laurel wreath"
-	desc = "Венок из лаврового листа из золота."
+	desc = "Венок из золотых лавровых листьев."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
 	icon_state = "laurel_crown"

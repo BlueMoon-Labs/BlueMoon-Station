@@ -19,7 +19,7 @@
 /obj/item/reagent_containers/food/snacks/grown/tea
 	seed = /obj/item/seeds/tea
 	name = "Tea Aspera tips"
-	desc = "Эти ароматные кончики чайного растения можно высушить и приготовить чай."
+	desc = "Эти ароматные верхушки чайных побегов можно высушить для приготовления чая."
 	icon_state = "tea_aspera_leaves"
 	filling_color = "#008000"
 	grind_results = list(/datum/reagent/toxin/teapowder = 0)

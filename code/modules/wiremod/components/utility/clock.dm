@@ -5,7 +5,7 @@
  */
 /obj/item/circuit_component/clock
 	display_name = "Clock"
-	desc = "Компонент, который срабатывает неоднократно."
+	desc = "Компонент, который периодически срабатывает."
 
 	/// Whether the clock is on or not
 	var/datum/port/input/on

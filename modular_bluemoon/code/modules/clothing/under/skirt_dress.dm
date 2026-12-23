@@ -10,7 +10,7 @@
 
 /obj/item/clothing/under/bm/gothrevskirt
 	name = "Ghotic Vulgar Dress"
-	desc = "Готическое платье откровенного характера в черно-красной цветовой гамме, едва прикрывающее пах и грудь обладательницы!"
+	desc = "Откровенное чёрно-красное готическое платье, едва прикрывающее пах и грудь обладательницы!"
 	icon_state = "gothrevskirt"
 	item_state = "syndicate-black"
 	body_parts_covered = CHEST|ARMS
@@ -19,7 +19,7 @@
 
 /obj/item/clothing/under/bm/angelrevskirt
 	name = "Angelic Vulgar Dress"
-	desc = "Ангельское платье вульгарного характера в белом цвете, какое счастье!"
+	desc = "Ангельское, но вульгарное белое платье. Какое благословение!"
 	icon_state = "angelrevskirt"
 	item_state = "capspacehelmet"
 	body_parts_covered = CHEST|ARMS
@@ -28,7 +28,7 @@
 
 /obj/item/clothing/under/bm/blackrevdress
 	name = "Black Revealing Dress"
-	desc = "Красивое платье вульгарного характера черного цвета!"
+	desc = "Красивое вульгарное платье чёрного цвета!"
 	icon_state = "blackrevdress"
 	item_state = "syndicate-black"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -37,7 +37,7 @@
 
 /obj/item/clothing/under/bm/whiterevdress
 	name = "White Revealing Dress"
-	desc = "Красивое платье вульгарного характера белого цвета!"
+	desc = "Красивое вульгарное платье белого цвета!"
 	icon_state = "whiterevdress"
 	item_state = "capspacehelmet"
 	body_parts_covered = CHEST|GROIN|ARMS

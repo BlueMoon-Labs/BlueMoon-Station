@@ -39,7 +39,7 @@
 
 /obj/item/storage/backpack/santabag
 	name = "Santa's Gift Bag"
-	desc = "Космический Санта использует это, чтобы доставить игрушки всем милым детям в космосе на Рождество! Вау, он довольно большой!"
+	desc = "Космический Санта носит в нём рождественские игрушки всем послушным детям в космосе! Ого, какой большой!"
 	icon_state = "giftbag0"
 	item_state = "giftbag"
 	w_class = WEIGHT_CLASS_BULKY
@@ -63,7 +63,7 @@
 
 /obj/item/storage/backpack/clown
 	name = "Giggles von Honkerton"
-	desc = "Это рюкзак от Honk! Ко."
+	desc = "Рюкзак производства Honk! Co."
 	icon_state = "clownpack"
 	item_state = "clownpack"
 
@@ -135,7 +135,7 @@
 
 /obj/item/storage/backpack/genetics
 	name = "genetics backpack"
-	desc = "Сумка спроектирована так, чтобы быть очень прочной, на случай, если кто-нибудь нападет на вас."
+	desc = "Невероятно прочная сумка — на случай, если кто-нибудь превратится в Халка и нападёт на вас."
 	icon_state = "genepack"
 	item_state = "genepack"
 
@@ -168,7 +168,7 @@
 
 /obj/item/storage/backpack/satchel/leather
 	name = "leather satchel"
-	desc = "Это очень модная сумка, сделанная из тонкой кожи."
+	desc = "Очень изысканная сумка из высококачественной кожи."
 	icon_state = "satchel"
 
 /obj/item/storage/backpack/satchel/leather/withwallet/PopulateContents()
@@ -192,7 +192,7 @@
 
 /obj/item/storage/backpack/satchel/med
 	name = "medical satchel"
-	desc = "Стерильный ранец, используемый в медицинских учреждениях."
+	desc = "Стерильная сумка, используемая в медицинских отделениях."
 	icon_state = "satchel-med"
 	item_state = "medicalpack"
 
@@ -204,13 +204,13 @@
 
 /obj/item/storage/backpack/satchel/chem
 	name = "chemist satchel"
-	desc = "Стерильный ранец в аптечных цветах."
+	desc = "Стерильная сумка в расцветке химиков."
 	icon_state = "satchel-chem"
 	item_state = "satchel-chem"
 
 /obj/item/storage/backpack/satchel/gen
 	name = "geneticist satchel"
-	desc = "Стерильный ранец генетической расцветки."
+	desc = "Стерильная сумка в расцветке генетиков."
 	icon_state = "satchel-gen"
 	item_state = "satchel-gen"
 
@@ -228,7 +228,7 @@
 
 /obj/item/storage/backpack/satchel/sec
 	name = "security satchel"
-	desc = "Прочная сумка для нужд, связанных с безопасностью."
+	desc = "Прочная сумка для нужд службы безопасности."
 	icon_state = "satchel-sec"
 	item_state = "securitypack"
 
@@ -253,7 +253,7 @@
 
 /obj/item/storage/backpack/satchel/cap
 	name = "captain's satchel"
-	desc = "Эксклюзивный ранец для офицеров НаноТрейзен."
+	desc = "Эксклюзивная сумка для офицеров НаноТрейзен."
 	icon_state = "satchel-cap"
 	item_state = "captainpack"
 	resistance_flags = FIRE_PROOF
@@ -261,13 +261,13 @@
 
 /obj/item/storage/backpack/satchel/cap/ntr  //BLUEMOON add
 	name = "NanoTrasen Representative's satchel"
-	desc = "Эксклюзивный ранец для офицеров НаноТрейзен."
+	desc = "Эксклюзивная сумка для офицеров НаноТрейзен."
 	icon_state = "satchel-ntr"
 	item_state = "satchel-ntr"
 
 /obj/item/storage/backpack/satchel/detective
 	name = "detective satchel"
-	desc = "Это очень прочный рюкзак. Пахнет сигаретами и нуаром"
+	desc = "Это очень прочная сумка. Пахнет сигаретами и нуаром"
 	icon_state = "satchel-detective"
 	item_state = "satchel-detective"
 
@@ -391,7 +391,7 @@
 
 /obj/item/storage/backpack/duffelbag/detective
 	name = "detective duffel bag"
-	desc = "Большая прочная спортивная сумка для хранения дополнительных вещей... ну, ну, детективных вещей."
+	desc = "Большая прочная спортивная сумка для дополнительных вещей... ну, знаете, детективных штучек."
 	icon_state = "duffel_detective"
 	item_state = "duffel_detective"
 
@@ -578,7 +578,7 @@
 
 /obj/item/storage/backpack/duffelbag/med/leather
 	name = "Surgery Bag"
-	desc = "Кожаная сумка для хирургических инструментов. Довольно маленький, чтобы поместить его в сумку, но не хватает места для всех инструментов."
+	desc = "Кожаная сумочка для хирургических инструментов. Достаточно мала, чтобы убрать её в другую сумку, но все инструменты в неё не помещаются."
 	icon_state = "surgery_bag"
 	item_state = "firstaid"
 	w_class = WEIGHT_CLASS_SMALL
@@ -635,13 +635,13 @@
 
 /obj/item/storage/backpack/duffelbag/sec
 	name = "security duffel bag"
-	desc = "Большая спортивная сумка для хранения дополнительных средств безопасности и боеприпасов."
+	desc = "Большая спортивная сумка для дополнительного снаряжения службы безопасности и боеприпасов."
 	icon_state = "duffel-sec"
 	item_state = "duffel-sec"
 
 /obj/item/storage/backpack/duffelbag/sec/surgery
 	name = "surgical duffel bag"
-	desc = "Большая спортивная сумка для хранения дополнительных принадлежностей. В ней имеется материальная вставка с местом для различных острых инструментов."
+	desc = "Большая спортивная сумка для дополнительных принадлежностей. Внутри — тканевая вставка с местами для различных острых на вид инструментов."
 
 /obj/item/storage/backpack/duffelbag/sec/surgery/PopulateContents()
 	new /obj/item/scalpel/upgraded_t2(src)
@@ -674,7 +674,7 @@
 
 /obj/item/storage/backpack/duffelbag/durathread
 	name = "durathread duffel bag"
-	desc = "Легкая спортивная сумка из дюратрида."
+	desc = "Лёгкая спортивная сумка из дюраткани."
 	icon_state = "duffel-durathread"
 	item_state = "duffel-durathread"
 	resistance_flags = FIRE_PROOF
@@ -723,7 +723,7 @@
 
 /obj/item/storage/backpack/duffelbag/syndie/backpack
 	name = "Syndicate Backpack"
-	desc = "Военный рюкзак для хранения дополнительных тактических принадлежностей вместе с Fashion!."
+	desc = "Военный рюкзак для стильной переноски дополнительного тактического снаряжения!"
 	icon_state = "syndi_backpack"
 	item_state = "duffel-syndieammo"
 
@@ -733,7 +733,7 @@
 /obj/item/storage/backpack/duffelbag/syndie/backpack/eng
 	icon_state = "syndi_eng_backpack"
 	resistance_flags = FIRE_PROOF
-	desc = "Военный рюкзак для хранения дополнительных тактических принадлежностей. Имеет дополнительный сплав, который предотвращает горение"
+	desc = "Военный рюкзак для дополнительного тактического снаряжения. Укреплён сплавом, предотвращающим возгорание"
 
 /obj/item/storage/backpack/duffelbag/syndie/backpack/cargo
 	icon_state = "syndi_cargo_backpack"
@@ -746,7 +746,7 @@
 	resistance_flags = FIRE_PROOF
 
 /obj/item/storage/backpack/duffelbag/syndie/hitman
-	desc = "Большая спортивная сумка для хранения дополнительных вещей. На спине логотип НаноТрейзен."
+	desc = "Большая спортивная сумка для дополнительных вещей. Сзади — логотип НаноТрейзен."
 	icon_state = "duffel-syndieammo"
 	item_state = "duffel-syndieammo"
 
@@ -808,7 +808,7 @@
 
 /obj/item/storage/backpack/duffelbag/syndie/ammo
 	name = "ammunition duffel bag"
-	desc = "Большая спортивная сумка для хранения дополнительных боеприпасов и расходных материалов для оружия."
+	desc = "Большая спортивная сумка для дополнительных боеприпасов к оружию и других припасов."
 	icon_state = "duffel-syndieammo"
 	item_state = "duffel-syndieammo"
 
@@ -826,7 +826,7 @@
 	new /obj/item/ammo_box/magazine/m12g/dragon(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/ammo/smg
-	desc = "Большая спортивная сумка, до краев набитая магазинами С-20р."
+	desc = "Большая спортивная сумка, до краёв набитая магазинами для C-20r."
 
 /obj/item/storage/backpack/duffelbag/syndie/ammo/smg/PopulateContents()
 	for(var/i in 1 to 9)
@@ -867,7 +867,7 @@
 	new /obj/item/suppressor/specialoffer(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/bulldogbundle
-	desc = "Большая спортивная сумка с бульдогом, несколькими барабанами и парой тепловизионных очков."
+	desc = "Большая спортивная сумка с дробовиком Bulldog, несколькими барабанными магазинами и тепловизионными очками."
 
 /obj/item/storage/backpack/duffelbag/syndie/bulldogbundle/PopulateContents()
 	new /obj/item/ammo_box/magazine/m12g(src)
@@ -876,7 +876,7 @@
 	new /obj/item/clothing/glasses/thermal/syndi(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/med/medicalbundle
-	desc = "Большая спортивная сумка, в которой лежала тактическая аптечка, пулемет «Донксофт», большая коробка с дротиками для массовых беспорядков и пара поддельных ботинок."
+	desc = "Большая спортивная сумка с тактической аптечкой, пулемётом Donksoft, огромной коробкой дротиков для подавления беспорядков и парой неоригинальных магнитных ботинок."
 
 /obj/item/storage/backpack/duffelbag/syndie/med/medicalbundle/PopulateContents()
 	new /obj/item/clothing/shoes/magboots/syndie(src)
@@ -885,7 +885,7 @@
 	new /obj/item/ammo_box/foambox/riot(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/med/bioterrorbundle
-	desc = "Большая спортивная сумка со смертоносными химикатами, ручной химический распылитель, пенная граната «Биотеррор», штурмовая винтовка «Донксофт», коробка с дротиками для массовых беспорядков, пистолет с дротиками и коробка со шприцами."
+	desc = "Большая спортивная сумка со смертоносными химикатами, ручным химическим распылителем, пенной гранатой «Биотеррор», штурмовой винтовкой Donksoft, коробкой дротиков для подавления беспорядков, дротиковым пистолетом и коробкой шприцев."
 
 /obj/item/storage/backpack/duffelbag/syndie/med/bioterrorbundle/PopulateContents()
 	new /obj/item/reagent_containers/spray/chemsprayer/bioterror(src)
@@ -907,7 +907,7 @@
 		new /obj/item/grenade/plastic/x4(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/firestarter
-	desc = "Большая спортивная сумка, в которой находится рюкзак-распылитель «Новый русский», скафандр «Элит», пистолет Стечкина АПС, мини-бомба, патроны и другое снаряжение."
+	desc = "Большая спортивная сумка с новорусским ранцевым огненным распылителем, элитным скафандром, пистолетом Стечкина АПС, мини-бомбой, патронами и другим снаряжением."
 
 /obj/item/storage/backpack/duffelbag/syndie/firestarter/PopulateContents()
 	new /obj/item/clothing/under/syndicate/soviet(src)
@@ -936,7 +936,7 @@
 	new /obj/item/implanter/sad_trombone(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/shredderbundle
-	desc = "Большая спортивная сумка, в которой лежат два шредера CX, несколько журналов, элитный скафандр и сундук."
+	desc = "Большая спортивная сумка с двумя CX Shredder, несколькими магазинами, элитным скафандром и нагрудной разгрузкой."
 
 /obj/item/storage/backpack/duffelbag/syndie/shredderbundle/PopulateContents()
 	new /obj/item/ammo_box/magazine/flechette/shredder(src)
@@ -956,7 +956,7 @@
 
 /obj/item/storage/backpack/henchmen
 	name = "wings"
-	desc = "Вручается приспешникам, которые этого заслуживают. Вас сюда, вероятно, не касается."
+	desc = "Вручается заслужившим её приспешникам. Вы, скорее всего, не из их числа."
 	icon_state = "henchmen"
 	item_state = "henchmen"
 

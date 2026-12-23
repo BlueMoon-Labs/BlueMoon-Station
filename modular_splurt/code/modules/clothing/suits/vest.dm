@@ -121,7 +121,7 @@
 
 /obj/item/clothing/suit/armor/vest/warden/peacekeeper
 	name = "warden's peacekeeper armored trench coat"
-	desc = "Тяжелый плащ с вшитым в него бронежилетом. Используется миролюбивым надзирателем"
+	desc = "Тяжелый плащ с вшитым в него бронежилетом. Используется миролюбивым смотрителем"
 	icon_state = "peacekeeper_trench_warden"
 	item_state = "peacekeeper_trench_warden"
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'

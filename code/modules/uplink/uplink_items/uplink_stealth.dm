@@ -155,7 +155,7 @@
 
 /datum/uplink_item/stealthy_weapons/taeclowndo_shoes
 	name = "Tae-clown-do Shoes"
-	desc = "Пара обуви для самых элитных агентов Родины. Пока их носят, они позволяют освоить тэклоундо с некоторыми движениями хонк-фу."
+	desc = "Пара туфель для лучших агентов Хонк-Родины. Пока вы их носите, они даруют мастерство таэ-клоун-до и несколько приёмов хонк-фу."
 	cost = 6
 	item = /obj/item/clothing/shoes/clown_shoes/taeclowndo
 	purchasable_from = UPLINK_CLOWN_OPS

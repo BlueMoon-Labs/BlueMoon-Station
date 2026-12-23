@@ -21,7 +21,7 @@
 
 /obj/item/clothing/head/hats/warden/syndicate
 	name = "Master At Arms' Police Hat"
-	desc = "Модная полицейская фуражка с золотым значком, выдаваемая мастеру оружия. Защищает голову от ударов."
+	desc = "Модная полицейская фуражка с золотым значком, выдаваемая оружейному мастеру. Защищает голову от ударов."
 	icon = 'icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/head.dmi'
 	icon_state = "policehelm_syndie"
@@ -78,7 +78,7 @@
 
 /obj/item/clothing/gloves/krav_maga/combatglovesplus/maa
 	name = "master at arms' combat gloves"
-	desc = "Набор боевых перчаток с красными костяшками пальцев, демонстрирующими преданность делу и скрывающими остатки крови после использования."
+	desc = "Пара боевых перчаток с красными накладками на костяшках, подчёркивающими преданность ремеслу и скрывающими кровь, оставшуюся после использования."
 	icon_state = "maagloves"
 
 /obj/item/storage/belt/security/webbing/ds
@@ -137,14 +137,14 @@
 
 /obj/item/clothing/head/maid/syndicate
 	name = "Tactical Maid Headband"
-	desc = "Тактично-миленько."
+	desc = "Тактически миленько."
 	icon_state = "syndimaid_headband"
 	icon = 'icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/head.dmi'
 
 /obj/item/clothing/gloves/combat/maid
 	name = "Combat Maid Sleeves"
-	desc = "Эти «тактические» перчатки и нарукавники пожаробезопасны и электрически изолированы. Тепло в придачу."
+	desc = "Эти «тактические» перчатки и нарукавники огнеупорны и защищают от электричества. А ещё они тёплые."
 	icon_state = "syndimaid_arms"
 
 /obj/item/clothing/under/syndicate/maid
@@ -191,7 +191,7 @@
 
 /obj/item/clothing/suit/hooded/wintercoat/syndicate
 	name = "syndicate winter coat"
-	desc = "Зловещее чёрное пальто с красными вставками и причудливой мантией — кажется, оно выдержит удар. Язычок молнии похож на жуткую трёхголовую змею в форме буквы S."
+	desc = "Зловещее чёрное пальто с красными вставками и нарядной пелериной — кажется, оно выдержит удар. Язычок молнии похож на жуткую трёхголовую змею в форме буквы S."
 	icon = 'icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/suit.dmi'
 	icon_state = "coatsyndie"

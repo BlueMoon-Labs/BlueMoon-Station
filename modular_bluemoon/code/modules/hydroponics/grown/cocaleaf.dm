@@ -1,6 +1,6 @@
 /obj/item/seeds/cocaleaf
 	name = "coca leaf seed pack"
-	desc = "Из этих семян вырастают кусты коки. Они заставляют вас чувствовать себя энергичным, просто глядя на них..."
+	desc = "Из этих семян вырастают кусты коки. Уже от одного взгляда на них чувствуешь прилив сил..."
 	icon = 'modular_bluemoon/icons/obj/hydroponics/cocoleaf.dmi'
 	growing_icon = 'modular_bluemoon/icons/obj/hydroponics/cocoleaf.dmi'
 	icon_state = "seed-cocoleaf"

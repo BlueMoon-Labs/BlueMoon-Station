@@ -10,7 +10,7 @@
 
 /datum/design/manipulator_task_disk
 	name = "Machine Design (Manipulator Task Disk)"
-	desc = "Дискета для хранения больших программ задач манипулятора."
+	desc = "Дискета для хранения программ заданий большого манипулятора."
 	id = "manipulator_task_disk"
 	build_type = PROTOLATHE | IMPRINTER
 	materials = list(/datum/material/glass = 500, /datum/material/iron = 200)

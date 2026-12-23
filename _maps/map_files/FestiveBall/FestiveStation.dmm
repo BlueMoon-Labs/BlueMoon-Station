@@ -5371,14 +5371,14 @@
 	req_access_txt = "24"
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления для безопасного хранения.";
+	desc = "Пульт дистанционного управления защищённым хранилищем.";
 	id = "Secure Storage";
 	name = "Engineering Secure Storage";
 	pixel_x = -24;
 	req_access_txt = "11"
 	},
 /obj/machinery/button/door{
-	desc = "Дистанционное управление-выключатель инженерных защитных дверей.";
+	desc = "Пульт дистанционного управления защитными дверями инженерного отдела.";
 	id = "Engineering";
 	name = "Engineering Lockdown";
 	pixel_x = -24;
@@ -18346,7 +18346,7 @@
 "aSD" = (
 /obj/structure/table/wood,
 /obj/machinery/microwave{
-	desc = "Как-то готовит и варит что-нибудь.";
+	desc = "Готовит и кипятит всякое — каким-то образом.";
 	pixel_x = -3;
 	pixel_y = 5
 	},
@@ -22232,7 +22232,7 @@
 "bcW" = (
 /obj/structure/table/reinforced,
 /obj/machinery/computer/security/telescreen{
-	desc = "Используется для наблюдения за головорезами РД из безопасного кабинета.";
+	desc = "Используется для наблюдения за головорезами директора исследований из его безопасного кабинета.";
 	dir = 4;
 	name = "Research Monitor";
 	network = list("rd");
@@ -25161,7 +25161,7 @@
 	},
 /obj/structure/table/wood,
 /obj/machinery/microwave{
-	desc = "Как-то готовит и варит что-нибудь.";
+	desc = "Готовит и кипятит всякое — каким-то образом.";
 	pixel_x = -3;
 	pixel_y = 5
 	},
@@ -28411,7 +28411,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/effect/turf_decal/stripes/yellow/line{
@@ -28623,7 +28623,7 @@
 	},
 /obj/structure/table/wood,
 /obj/machinery/microwave{
-	desc = "Как-то готовит и варит что-нибудь.";
+	desc = "Готовит и кипятит всякое — каким-то образом.";
 	pixel_x = -3;
 	pixel_y = 5
 	},
@@ -28759,7 +28759,7 @@
 "btu" = (
 /obj/structure/table/reinforced,
 /obj/machinery/microwave{
-	desc = "Как-то готовит и варит что-нибудь.";
+	desc = "Готовит и кипятит всякое — каким-то образом.";
 	pixel_y = 8
 	},
 /turf/open/floor/plasteel/checker,
@@ -33571,7 +33571,7 @@
 /area/medical/genetics/cloning)
 "bDW" = (
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления генетическими дверями.";
+	desc = "Пульт дистанционного управления дверями отдела генетики.";
 	id = "GeneticsDoor";
 	name = "Genetics Exit Button";
 	normaldoorcontrol = 1;
@@ -44508,7 +44508,7 @@
 /obj/structure/table,
 /obj/item/reagent_containers/rag/towel,
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_x = -5;
 	pixel_y = 5
 	},
@@ -48815,23 +48815,23 @@
 "clQ" = (
 /obj/effect/turf_decal/bot/yellow,
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/tank/internals/emergency_oxygen/double{
@@ -53428,7 +53428,7 @@
 "cyP" = (
 /obj/structure/table/reinforced,
 /obj/machinery/microwave{
-	desc = "Как-то готовит и варит что-нибудь.";
+	desc = "Готовит и кипятит всякое — каким-то образом.";
 	pixel_y = 8
 	},
 /obj/machinery/power/apc/auto_name{
@@ -56632,22 +56632,22 @@
 	name = "Large Flour Sack"
 	},
 /obj/item/reagent_containers/food/condiment/rice{
-	desc = "Огромный мешок риса. Вероятно, для ресторанов, которые на самом деле легко справляются с таким огромным объемом, а не для домашнего повара.";
+	desc = "Огромный мешок риса, скорее всего для ресторанов, где такой объём действительно быстро расходуется, а не для домашней кухни.";
 	list_reagents = list(/datum/reagent/consumable/rice=90);
 	name = "Large Rice Sack"
 	},
 /obj/item/reagent_containers/food/condiment/rice{
-	desc = "Огромный мешок риса. Вероятно, для ресторанов, которые на самом деле легко справляются с таким огромным объемом, а не для домашнего повара.";
+	desc = "Огромный мешок риса, скорее всего для ресторанов, где такой объём действительно быстро расходуется, а не для домашней кухни.";
 	list_reagents = list(/datum/reagent/consumable/rice=90);
 	name = "Large Rice Sack"
 	},
 /obj/item/reagent_containers/food/condiment/rice{
-	desc = "Огромный мешок риса. Вероятно, для ресторанов, которые на самом деле легко справляются с таким огромным объемом, а не для домашнего повара.";
+	desc = "Огромный мешок риса, скорее всего для ресторанов, где такой объём действительно быстро расходуется, а не для домашней кухни.";
 	list_reagents = list(/datum/reagent/consumable/rice=90);
 	name = "Large Rice Sack"
 	},
 /obj/item/reagent_containers/food/condiment/rice{
-	desc = "Огромный мешок риса. Вероятно, для ресторанов, которые на самом деле легко справляются с таким огромным объемом, а не для домашнего повара.";
+	desc = "Огромный мешок риса, скорее всего для ресторанов, где такой объём действительно быстро расходуется, а не для домашней кухни.";
 	list_reagents = list(/datum/reagent/consumable/rice=90);
 	name = "Large Rice Sack"
 	},
@@ -57350,7 +57350,7 @@
 "iOS" = (
 /obj/structure/table,
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_x = -5;
 	pixel_y = 5
 	},
@@ -64863,7 +64863,7 @@
 	},
 /obj/item/clothing/head/centhat{
 	armor = list("melee"=0,"bullet"=0,"laser"=0,"energy"=0,"bomb"=0,"bio"=0,"rad"=0);
-	desc = "Копия шляпы мундира командующего. На нем есть небольшая бирка с надписью: «Хорошо быть императором».";
+	desc = "Копия шляпы из формы командующего ЦентКома. На ней небольшая бирка: «Хорошо быть императором».";
 	name = "Replica CentCom hat"
 	},
 /turf/open/floor/wood,
@@ -64895,7 +64895,7 @@
 "xQh" = (
 /obj/structure/table,
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_x = -5;
 	pixel_y = 5
 	},

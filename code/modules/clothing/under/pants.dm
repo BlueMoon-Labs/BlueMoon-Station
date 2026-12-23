@@ -7,7 +7,7 @@
 
 /obj/item/clothing/under/pants/classicjeans
 	name = "classic jeans"
-	desc = "Ты уже чувствуешь себя прохладнее."
+	desc = "Вы уже чувствуете себя круче."
 	icon_state = "jeansclassic"
 
 /obj/item/clothing/under/pants/mustangjeans

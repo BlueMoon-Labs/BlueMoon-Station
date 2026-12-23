@@ -43,7 +43,7 @@
 	icon_state = "gbriefcase"
 	lefthand_file = 'icons/mob/inhands/equipment/briefcase_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/briefcase_righthand.dmi'
-	desc = "Старый портфель с золотой отделкой. Понятно, что они уже не делают их такими хорошими, как раньше. В комплект входит дополнительный зажим для ремня!"
+	desc = "Старый портфель с золотой отделкой. Сразу видно: теперь таких качественных уже не делают. В комплекте дополнительное крепление на пояс!"
 	slot_flags = ITEM_SLOT_BELT
 
 /obj/item/storage/briefcase/lawyer/family/ComponentInitialize()
@@ -77,7 +77,7 @@
 	..()
 
 /obj/item/storage/briefcase/sniperbundle
-	desc = "На этикетке написано \"Натуральная закаленная кожа Captain\", но, что подозрительно, на ней нет других бирок или фирменных знаков. Пахнет L'Air du Temps."
+	desc = "На этикетке написано \"Натуральная дублёная кожа капитана\", но других бирок или фирменных знаков подозрительно нет. Пахнет L'Air du Temps."
 	force = 10
 /obj/item/storage/briefcase/sniperbundle/PopulateContents()
 	..() // in case you need any paperwork done after your rampage
@@ -90,7 +90,7 @@
 
 
 /obj/item/storage/briefcase/modularbundle
-	desc = "На этикетке написано \"Натуральная закаленная кожа Captain\", но, что подозрительно, на ней нет других бирок или фирменных знаков."
+	desc = "На этикетке написано \"Натуральная дублёная кожа капитана\", но других бирок или фирменных знаков подозрительно нет."
 	force = 10
 
 /obj/item/storage/briefcase/modularbundle/PopulateContents()

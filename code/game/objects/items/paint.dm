@@ -4,7 +4,7 @@
 /obj/item/paint
 	gender= PLURAL
 	name = "paint"
-	desc = "Используется для перекрашивания полов и стен. Может быть удален дворником."
+	desc = "Используется для перекрашивания полов и стен. Уборщик может её смыть."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "paint_neutral"
 	var/paint_color = "FFFFFF"

@@ -42,7 +42,7 @@
 /area/mafia)
 "j" = (
 /turf/closed/wall/mineral/wood{
-	desc = "Дверь, которая ведет в никуда. Как в кафкианском стиле.";
+	desc = "Дверь, ведущая в никуда. Как по-кафкиански.";
 	icon = 'icons/obj/doors/mineral_doors.dmi';
 	icon_state = "paperframe";
 	name = "Door"
@@ -102,7 +102,7 @@
 "B" = (
 /obj/structure/showcase{
 	density = 0;
-	desc = "Упс, только один способ восстановить свою честь.";
+	desc = "Ну что ж, есть только один способ восстановить свою честь.";
 	icon = 'icons/obj/items_and_weapons.dmi';
 	icon_state = "katana";
 	name = "seppuku katana"

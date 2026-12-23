@@ -272,7 +272,7 @@
 "Lz" = (
 /obj/structure/table/abductor,
 /obj/item/melee/baton/abductor{
-	desc = "Даже инопланетяне могут увидеть использование старой доброй палки для битья.";
+	desc = "Даже инопланетяне понимают, чем полезна старая добрая дубинка.";
 	pixel_x = 6;
 	pixel_y = -5
 	},
@@ -365,7 +365,7 @@
 "Us" = (
 /obj/structure/table/abductor,
 /obj/item/abductor/mind_device{
-	desc = "Просто держи это, и у тебя болит голова.";
+	desc = "Стоит просто подержать это в руках — и голова начинает болеть.";
 	pixel_x = 3
 	},
 /turf/open/floor/plating/abductor,

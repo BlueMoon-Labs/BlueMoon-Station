@@ -34,7 +34,7 @@
 
 /obj/item/ammo_casing/buckshot23
 	name = "23 buckshot shell"
-	desc = "Картечь 23-го калибра."
+	desc = "Патрон 23-го калибра с картечью."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "23buckshot"
 	caliber = "23"

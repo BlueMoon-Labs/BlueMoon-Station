@@ -4,7 +4,7 @@
 	ru_name_v = "голове"
 	ru_name_y = "голову"
 	ru_name_capital = "Голова"
-	desc = "Не имело смысла не жить ради удовольствия, мозг умнеет, а голова тупеет."
+	desc = "Какой смысл жить без веселья? Мозг умнеет, а голова тупеет."
 	icon = 'icons/mob/human_parts.dmi'
 	icon_state = "default_human_head"
 	max_damage = 200

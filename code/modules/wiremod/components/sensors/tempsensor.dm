@@ -5,7 +5,7 @@
  */
 /obj/item/circuit_component/tempsensor
 	display_name = "Temperature Sensor"
-	desc = "Выводит текущую температуру плитки"
+	desc = "Выводит текущую температуру на клетке."
 
 	circuit_flags = CIRCUIT_FLAG_INPUT_SIGNAL|CIRCUIT_FLAG_OUTPUT_SIGNAL
 

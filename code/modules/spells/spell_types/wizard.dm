@@ -88,7 +88,7 @@
 
 /obj/effect/proc_holder/spell/targeted/emplosion/disable_tech
 	name = "Disable Tech"
-	desc = "Это заклинание отключает все оружие, камеры и большинство других технологий в радиусе действия."
+	desc = "Это заклинание отключает всё оружие, камеры и большинство прочей техники в радиусе действия."
 	charge_max = 400
 	invocation = "NEC CANTIO"
 	invocation_type = "shout"

@@ -206,7 +206,7 @@
 
 /turf/closed/wall/mineral/bronze
 	name = "clockwork wall"
-	desc = "Огромный кусок бронзы, украшенный шестеренками и винтиками."
+	desc = "Огромный кусок бронзы с узором из шестерёнок и зубчатых колёс."
 	icon = 'icons/turf/walls/clockwork_wall.dmi'
 	icon_state = "clockwork_wall"
 	sheet_type = /obj/item/stack/sheet/bronze

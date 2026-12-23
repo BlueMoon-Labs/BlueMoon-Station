@@ -34,7 +34,7 @@
 /obj/effect/decal/cleanable/cobweb,
 /obj/effect/turf_decal/bot/yellow,
 /obj/structure/sink/kitchen{
-	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},

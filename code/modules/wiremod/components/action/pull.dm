@@ -5,7 +5,7 @@
  */
 /obj/item/circuit_component/pull
 	display_name = "Start Pulling"
-	desc = "Компонент, который может заставить оболочку извлекать объекты. Работает только для снарядов дронов."
+	desc = "Компонент, позволяющий оболочке тащить объекты. Работает только с оболочками дронов."
 
 	/// Frequency input
 	var/datum/port/input/target

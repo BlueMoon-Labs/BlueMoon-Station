@@ -250,7 +250,7 @@
 
 /obj/structure/statue/sandstone/assistant
 	name = "statue of an assistant"
-	desc = "Дешевая статуя из песчаника для серой рубашки."
+	desc = "Дешевая статуя из песчаника для серого ассистента."
 	icon_state = "assist"
 
 

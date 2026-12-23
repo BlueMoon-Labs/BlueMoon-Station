@@ -315,7 +315,7 @@
 
 /obj/item/shield/riot/energy_proof
 	name = "energy resistant shield"
-	desc = "Абляционный щит, предназначенный для поглощения и рассеивания энергетических атак. Это достигается за счет его способности противостоять баллистике и кинетике и легко разрушаться."
+	desc = "Абляционный щит для поглощения и рассеивания энергетических атак. За это приходится платить низкой стойкостью к пулям и кинетическим ударам, от которых он легко разрушается."
 	armor_type = /datum/armor/energy_proof
 	icon_state = "riot_laser"
 	item_state = "riot_laser"
@@ -339,7 +339,7 @@
 
 /obj/item/shield/riot/roman
 	name = "\improper Roman shield"
-	desc = "Внутри имеется надпись: <i>\"Римляне, идите домой\"</i>."
+	desc = "С внутренней стороны надпись: <i>\"Римляне идти дом\"</i>."
 	icon_state = "roman_shield"
 	item_state = "roman_shield"
 	lefthand_file = 'icons/mob/inhands/equipment/shields_lefthand.dmi'
@@ -349,7 +349,7 @@
 	max_integrity = 250
 
 /obj/item/shield/riot/roman/fake
-	desc = "Внутри имеется надпись: <i>\"Римляне, идите домой\"</i>. Кажется, он немного хлипкий."
+	desc = "С внутренней стороны надпись: <i>\"Римляне идти дом\"</i>. Кажется немного хлипким."
 	armor_type = /datum/armor/none
 	shield_flags = SHIELD_ENERGY_WEAK | SHIELD_KINETIC_WEAK | SHIELD_NO_RANGED
 	max_integrity = 40
@@ -495,7 +495,7 @@
 
 /obj/item/shield/makeshift
 	name = "Metal Shield"
-	desc = "Большой щит из проволочных и сваренных листов металла. Рукоять сделана из ткани и кожи, что делает ее громоздкой."
+	desc = "Большой щит из металлических листов, соединённых проволокой и сваркой. Из-за рукояти из ткани и кожи с ним неудобно обращаться."
 	armor_type = /datum/armor/makeshift
 	lefthand_file = 'icons/mob/inhands/equipment/shields_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/shields_righthand.dmi'
@@ -534,7 +534,7 @@
 
 /obj/item/shield/riot/implant
 	name = "hardlight shield implant"
-	desc = "Силовая плоскость жесткого света, проецируемая из имплантата. Хотя он способен выдерживать огромное количество злоупотреблений, в конечном итоге он перегружается от длительных воздействий, особенно от энергетических атак. Перезаряжается во время втягивания."
+	desc = "Силовой барьер из твёрдого света, проецируемый имплантом. Выдерживает колоссальную нагрузку, но от продолжительных ударов, особенно энергетических атак, в конце концов перегружается. Перезаряжается в убранном состоянии."
 	item_state = "holoshield"
 	icon_state = "holoshield"
 	slowdown = 1
@@ -578,7 +578,7 @@
 
 /obj/item/shield/energy
 	name = "energy combat shield"
-	desc = "Щит, отражающий почти все энергетические снаряды, но бесполезный против физических атак. Его можно складывать, расширять и хранить где угодно."
+	desc = "Щит, отражающий почти все энергетические снаряды, но бесполезный против физических атак. Его можно складывать, раскладывать и хранить где угодно."
 	lefthand_file = 'icons/mob/inhands/equipment/shields_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/shields_righthand.dmi'
 	w_class = WEIGHT_CLASS_TINY

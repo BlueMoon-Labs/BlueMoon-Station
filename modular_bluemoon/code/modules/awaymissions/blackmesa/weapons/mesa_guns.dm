@@ -1185,7 +1185,7 @@
 
 /obj/item/ammo_box/magazine/p90
 	name = "p90 magazine"
-	desc = "Стандартный магазин для р90."
+	desc = "Стандартный магазин для p90."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "p90"
 	ammo_type = /obj/item/ammo_casing/mm57
@@ -1495,7 +1495,7 @@
 
 /obj/item/ammo_casing/hlrsh12
 	name = "RS-12 bullet casing"
-	desc = "Гильза патрона РС-12."
+	desc = "Гильза патрона RS-12."
 	caliber = "rs12"
 	projectile_type = /obj/item/projectile/bullet/hlrsh12
 
@@ -1509,7 +1509,7 @@
 
 /obj/item/ammo_box/hlrsh12
 	name = "speedloader (RS-12)"
-	desc = "Спидлоадер для револьверов РС-12. Быстро перезаряжается заранее заряженными боеприпасами."
+	desc = "Спидлоадер для револьверов RS-12. Позволяет быстро перезарядить револьвер заранее подготовленными патронами."
 	icon_state = "357"
 	ammo_type = /obj/item/ammo_casing/hlrsh12
 	caliber = "rs12"

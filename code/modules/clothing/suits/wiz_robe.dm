@@ -160,7 +160,7 @@
 
 /obj/item/clothing/suit/wizrobe/paper
 	name = "papier-mache robe" // no non-latin characters!
-	desc = "Мантия, скрепленная различными кусочками прозрачной ленты и клея."
+	desc = "Мантия, скреплённая кусочками прозрачного скотча и клеем."
 	icon_state = "wizard-paper"
 	item_state = "wizard-paper"
 	var/robe_charge = TRUE

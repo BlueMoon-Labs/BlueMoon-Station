@@ -175,7 +175,7 @@
 
 /mob/living/simple_animal/hostile/blackmesa/blackops
 	name = "black operative"
-	desc = "Почему нам всегда приходится убирать беспорядок, с которым солдаты не могут справиться?"
+	desc = "Почему нам всегда приходится разгребать бардак, с которым пехота не справляется?"
 	icon = 'modular_bluemoon/icons/mob/mesa_mobs.dmi'
 	icon_state = "blackops"
 	icon_living = "blackops"

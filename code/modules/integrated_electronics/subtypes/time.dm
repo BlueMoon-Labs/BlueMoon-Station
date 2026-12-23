@@ -9,7 +9,7 @@
 /obj/item/integrated_circuit/time/delay
 	name = "two-sec delay circuit"
 	desc = "При этом импульсный сигнал отправляется после задержки, что имеет решающее значение для обеспечения правильного потока управления в сложной машине.  \
-	Эта схема настроена на отправку импульса с задержкой в ​​две секунды."
+	Эта схема настроена на отправку импульса с задержкой в две секунды."
 	icon_state = "delay-20"
 	var/delay = 20
 	activators = list("incoming"= IC_PINTYPE_PULSE_IN,"outgoing" = IC_PINTYPE_PULSE_OUT)
@@ -22,7 +22,7 @@
 /obj/item/integrated_circuit/time/delay/five_sec
 	name = "five-sec delay circuit"
 	desc = "При этом импульсный сигнал отправляется после задержки, что имеет решающее значение для обеспечения правильного потока управления в сложной машине.  \
-	Эта схема настроена на отправку импульса с задержкой в ​​пять секунд."
+	Эта схема настроена на отправку импульса с задержкой в пять секунд."
 	icon_state = "delay-50"
 	delay = 50
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
@@ -30,7 +30,7 @@
 /obj/item/integrated_circuit/time/delay/one_sec
 	name = "one-sec delay circuit"
 	desc = "При этом импульсный сигнал отправляется после задержки, что имеет решающее значение для обеспечения правильного потока управления в сложной машине.  \
-	Эта схема настроена на отправку импульса с задержкой в ​​одну секунду."
+	Эта схема настроена на отправку импульса с задержкой в одну секунду."
 	icon_state = "delay-10"
 	delay = 10
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
@@ -38,7 +38,7 @@
 /obj/item/integrated_circuit/time/delay/half_sec
 	name = "half-sec delay circuit"
 	desc = "При этом импульсный сигнал отправляется после задержки, что имеет решающее значение для обеспечения правильного потока управления в сложной машине.  \
-	Эта схема настроена на отправку импульса с задержкой в ​​полсекунды."
+	Эта схема настроена на отправку импульса с задержкой в полсекунды."
 	icon_state = "delay-5"
 	delay = 5
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH

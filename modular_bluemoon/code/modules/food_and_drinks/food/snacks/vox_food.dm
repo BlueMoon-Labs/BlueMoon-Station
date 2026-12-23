@@ -36,7 +36,7 @@
 
 /obj/item/reagent_containers/food/snacks/pie/meatpie/vox // Bluemoon ADD
 	name = "vox meat pie"
-	desc = "Золотой пирог с мясом и печенью воксов."
+	desc = "Золотистый пирог с мясом и печенью воксов."
 	icon = 'modular_bluemoon/icons/obj/food/vox_food.dmi'
 	item_state = "pie"
 	list_reagents = list(

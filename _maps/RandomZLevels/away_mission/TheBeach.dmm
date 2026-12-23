@@ -107,13 +107,13 @@
 /obj/item/clothing/glasses/cover/eyepatch,
 /obj/item/clothing/suit/pirate,
 /obj/item/melee/sabre{
-	desc = "Это нереально, однако это может заставить кого-то думать, что у вас есть что-то реальное.";
+	desc = "Это ненастоящее, но кто-то может принять его за подлинник.";
 	force = 0;
 	name = "foam pirate's sabre";
 	throwforce = 0
 	},
 /obj/item/melee/sabre{
-	desc = "Это нереально, однако это может заставить кого-то думать, что у вас есть что-то реальное.";
+	desc = "Это ненастоящее, но кто-то может принять его за подлинник.";
 	force = 0;
 	name = "foam pirate's sabre";
 	throwforce = 0
@@ -1839,7 +1839,7 @@
 /area/awaymission/beach)
 "jq" = (
 /obj/structure{
-	desc = "Бар и пляж на юге, общежития на востоке.";
+	desc = "Бар и пляж на юге, спальные каюты на востоке.";
 	icon = 'icons/obj/stationobjs.dmi';
 	icon_state = "signpost";
 	name = "directions signpost"
@@ -3147,7 +3147,7 @@
 	dir = 8
 	},
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer"
 	},

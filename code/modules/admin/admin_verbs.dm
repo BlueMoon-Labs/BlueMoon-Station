@@ -493,7 +493,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/invisimin()
 	set name = "Invisimin"
 	set category = "Admin.Game"
-	set desc = "Включает призрачную невидимость (не злоупотребляйте этим)"
+	set desc = "Включает или отключает невидимость, как у призраков (не злоупотребляйте этим)"
 	if(holder && mob)
 		if(mob.invisibility == INVISIBILITY_OBSERVER)
 			mob.invisibility = initial(mob.invisibility)

@@ -337,7 +337,7 @@
 /area/shuttle/escape)
 "ba" = (
 /obj/structure/destructible/cult/forge{
-	desc = "Двигатель, используемый в приводе шаттла.";
+	desc = "Двигатель, снабжающий шаттл энергией.";
 	name = "magma engine"
 	},
 /obj/effect/turf_decal/tile/yellow{
@@ -386,7 +386,7 @@
 /area/shuttle/escape)
 "bd" = (
 /obj/structure/destructible/cult/forge{
-	desc = "Двигатель, используемый в приводе шаттла.";
+	desc = "Двигатель, снабжающий шаттл энергией.";
 	name = "magma engine"
 	},
 /obj/effect/turf_decal/tile/red{

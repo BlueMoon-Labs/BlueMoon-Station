@@ -48,7 +48,7 @@
 	gender = NEUTER
 	mob_biotypes = MOB_ROBOTIC
 	blood_volume = 0
-	desc = "Это роботизированная модель Cybersun MiniVix, одетая в микрокостюм синдиката MOD и в милой маленькой кепке. Довольно красиво."
+	desc = "Это роботизированная модель Cybersun MiniVix, одетая в микрокостюм MOD Синдиката и милую маленькую кепку. Довольно симпатичная."
 	icon = 'modular_bluemoon/icons/mob/smiley_pets.dmi'
 	icon_state = "syndifox"
 	icon_living = "syndifox"

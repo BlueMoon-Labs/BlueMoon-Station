@@ -259,7 +259,7 @@ INITIALIZE_IMMEDIATE(/turf/closed/indestructible/splashscreen)
 
 /turf/closed/indestructible/riveted/hierophant
 	name = "wall"
-	desc = "Стена из странного металла. Квадраты на нем пульсируют по предсказуемому шаблону."
+	desc = "Стена из странного металла. Квадраты на ней пульсируют по предсказуемому шаблону."
 	icon = 'icons/turf/walls/hierophant_wall.dmi'
 	icon_state = "wall"
 

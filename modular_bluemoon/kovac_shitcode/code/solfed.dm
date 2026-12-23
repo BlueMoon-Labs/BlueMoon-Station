@@ -30,7 +30,7 @@
 
 /obj/item/clothing/under/rank/captain/sol
 	name = "solfed captain uniform"
-	desc = "Очень элегантная форма капитана Солнечной системы для тех, кто думает, что командует линкором."
+	desc = "Очень элегантная форма капитана Солнечной Федерации для тех, кто думает, что командует линкором."
 	icon_state = "solgov_captain"
 	item_state = "solgov_captain"
 	can_adjust = FALSE
@@ -78,7 +78,7 @@
 // Cloaks
 /obj/item/clothing/neck/cloak/cape
 	name = "solar federation cape"
-	desc = "Носят слуги Сола."
+	desc = "Носят служащие Солнечной Федерации."
 	icon_state = "solgov_weibel"
 	item_state = "solgov_weibel"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/solfed/obj_sol.dmi'

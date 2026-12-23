@@ -67,7 +67,7 @@
  */
 /obj/item/clothing/head/bomb_hood
 	name = "bomb hood"
-	desc = "Используйте в случае взрыва бомбы."
+	desc = "Используйте при угрозе взрыва бомбы."
 	icon_state = "bombsuit"
 	clothing_flags = THICKMATERIAL
 	armor_type = /datum/armor/bomb_suit

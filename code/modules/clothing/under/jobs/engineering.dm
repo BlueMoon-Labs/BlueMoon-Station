@@ -50,7 +50,7 @@
 
 /obj/item/clothing/under/rank/engineering/engineer/mechanic
 	name = "mechanic's jumpsuit"
-	desc = "комбинезон старого механика"
+	desc = "старый комбинезон механика"
 	icon_state = "mechanic"
 	item_state = "mechanic"
 	can_adjust = FALSE

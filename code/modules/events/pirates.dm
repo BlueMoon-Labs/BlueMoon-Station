@@ -298,7 +298,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/syndicate/pirate
 	name = "Pirate Shuttle Navigation Computer"
-	desc = "Используется для обозначения точного места транзита пиратского шаттла."
+	desc = "Используется для точного выбора места прибытия пиратского шаттла."
 	shuttleId = "pirateship"
 	lock_override = CAMERA_LOCK_STATION
 	shuttlePortId = "pirateship_custom"
@@ -725,7 +725,7 @@
 
 /obj/item/clothing/head/helmet/space/pirate/eva
 	name = "Modified EVA helmet"
-	desc = "Модифицированный шлем, позволяющий космическим пиратам запугивать своих клиентов, оставаясь при этом в безопасности от пустоты. Имеет дополнительную защиту."
+	desc = "Модифицированный шлем, позволяющий космическим пиратам запугивать клиентов, оставаясь защищёнными от космического вакуума. Обеспечивает дополнительную защиту."
 	icon_state = "spacepirate"
 	item_state = "space_pirate_helmet"
 	armor_type = /datum/armor/pirate_spacesuit_eva

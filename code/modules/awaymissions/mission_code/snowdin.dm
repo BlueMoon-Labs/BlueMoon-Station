@@ -227,7 +227,7 @@
 
 /obj/vehicle/ridden/lavaboat/plasma
 	name = "plasma boat"
-	desc = "Лодка, используемая для пересечения потоков плазмы, не превращаясь в кубик льда."
+	desc = "Лодка, позволяющая пересекать потоки плазмы, не превращаясь в кубик льда."
 	icon_state = "goliath_boat"
 	icon = 'icons/obj/lavaland/dragonboat.dmi'
 	resistance_flags = FREEZE_PROOF

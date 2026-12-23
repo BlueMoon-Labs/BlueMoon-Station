@@ -235,7 +235,7 @@
  */
 /obj/item/janicart_upgrade
 	name = "base upgrade"
-	desc = "Абстрактное обновление мобильных джаникартов."
+	desc = "Базовое улучшение для самоходных уборочных тележек."
 	icon = 'icons/obj/service/janicart_upgrade.dmi'
 	icon_state = "janicart_upgrade"
 	var/janicart_overlay
@@ -264,14 +264,14 @@
 
 /obj/item/janicart_upgrade/buffer
 	name = "floor buffer upgrade"
-	desc = "Обновление для мобильных тележек, добавляющее функцию напольного буфера."
+	desc = "Улучшение для самоходных уборочных тележек, добавляющее функцию полотёра."
 	icon_state = "/obj/item/janicart_upgrade/buffer"
 	janicart_overlay = "buffer_upgrade"
 	cleaning = TRUE
 
 /obj/item/janicart_upgrade/vacuum
 	name = "vacuum upgrade"
-	desc = "Обновление для мобильных тележек, добавляющее функцию вакуума."
+	desc = "Улучшение для самоходных уборочных тележек, добавляющее функцию пылесоса."
 	icon_state = "/obj/item/janicart_upgrade/vacuum"
 	janicart_overlay = "vacuum_upgrade"
 	vacuum = TRUE
@@ -279,7 +279,7 @@
 // омни улучшение, комбинация предыдущих двух
 /obj/item/janicart_upgrade/omni
 	name = "omni upgrade"
-	desc = "Обновление для мобильных тележек, добавляющее функции вакуума и обновления напольного буфера."
+	desc = "Улучшение для самоходных уборочных тележек, совмещающее функции пылесоса и полотёра."
 	icon_state = "/obj/item/janicart_upgrade/omni"
 	janicart_overlay = "omni_upgrade"
 	cleaning = TRUE

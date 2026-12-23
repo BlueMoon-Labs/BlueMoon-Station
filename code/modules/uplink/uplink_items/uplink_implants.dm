@@ -183,7 +183,7 @@
 
 /datum/uplink_item/implants/mantis_blade
 	name = "Gorlex Mantis Blade Implant"
-	desc = "Имплантат с интегрированным лезвием, предназначенный для установки в руку человека. Стильный и смертоносный; Хотя если вас поймают с этим без надлежащего разрешения, это наверняка привлечет нежелательное внимание."
+	desc = "Имплантат со встроенным клинком для установки в руку человека. Стильный и смертоносный, но его обнаружение без соответствующих разрешений наверняка привлечёт нежелательное внимание."
 	item = /obj/item/autosurgeon/syndicate/inteq/mantis_blade
 	cost = 8
 	purchasable_from = (UPLINK_TRAITORS | UPLINK_NUKE_OPS)
@@ -194,7 +194,7 @@
 
 /datum/uplink_item/implants/hand_canon
 	name = "Gorlex hand canon"
-	desc = "Компактный взрывной гранатомет, встроенный в руку. Никакого видимого ствола, пока он не развернут."
+	desc = "Компактный встроенный в руку гранатомёт. Ствол не виден, пока оружие не выдвинуто."
 	cost = 6
 	purchasable_from = (UPLINK_TRAITORS | UPLINK_NUKE_OPS)
 	item = /obj/item/autosurgeon/syndicate/inteq/hand_canon
@@ -235,7 +235,7 @@
 /datum/uplink_item/implants/blood_pump
 	name = "Cybersun blood pump"
 	cost = 8
-	desc = "Экстренная помпа, вводящая в кровоток регенерирующие соединения при критических ранениях."
+	desc = "Экстренная кровяная помпа, вводящая в кровоток регенерирующие соединения при критических ранениях."
 	purchasable_from = (UPLINK_TRAITORS | UPLINK_NUKE_OPS)
 	item = /obj/item/autosurgeon/syndicate/inteq/blood_pump
 
@@ -287,14 +287,14 @@
 
 /datum/uplink_item/implants/lynx_paws
 	name = "Lynx Paws Implant"
-	desc = "Звукопоглощающие подушечки и искусственные нервы для обеих ног делают шаги абсолютно бесшумными."
+	desc = "Звукопоглощающие подушечки и искусственные нервы для обеих стоп делают шаги совершенно бесшумными."
 	item = /obj/item/autosurgeon/syndicate/lynx_paws
 	cost = 2
 	purchasable_from = UPLINK_SYNDICATE | UPLINK_NUKE_OPS | UPLINK_TRAITORS
 
 /datum/uplink_item/implants/militech_optics
 	name = "Militech Optical Suite"
-	desc = "Высокоточный оптический имплантат с защитой от вспышки и зумом, напоминающим снайперский прицел."
+	desc = "Высокоточный оптический имплантат с защитой от вспышек и увеличением как у снайперского прицела."
 	item = /obj/item/autosurgeon/syndicate/militech_optics
 	cost = 2
 	purchasable_from = UPLINK_SYNDICATE | UPLINK_NUKE_OPS | UPLINK_TRAITORS

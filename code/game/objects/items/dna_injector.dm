@@ -1,6 +1,6 @@
 /obj/item/dnainjector
 	name = "\improper DNA injector"
-	desc = "Это вводит человеку ДНК."
+	desc = "Вводит человеку ДНК."
 	icon = 'icons/obj/syringe.dmi'
 	icon_state = "dnainjector"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
@@ -130,7 +130,7 @@
 
 /obj/item/dnainjector/antixray
 	name = "\improper DNA injector (Anti-X-ray)"
-	desc = "Это заставит вас видеть лучше."
+	desc = "С ним видеть станет труднее."
 	remove_mutations = list(XRAY)
 
 /////////////////////////////////////

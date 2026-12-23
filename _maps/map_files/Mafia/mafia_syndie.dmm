@@ -4,7 +4,7 @@
 /area/mafia)
 "b" = (
 /obj/structure/closet/syndicate{
-	desc = "Склад для оперативников синдиката по разрешению конфликтов.";
+	desc = "Шкаф для снаряжения оперативников Синдиката по урегулированию конфликтов.";
 	name = "red closet"
 	},
 /obj/item/clothing/under/syndicate/tacticool,
@@ -56,7 +56,7 @@
 /area/mafia)
 "l" = (
 /obj/structure/closet/syndicate{
-	desc = "Склад для оперативников синдиката по разрешению конфликтов.";
+	desc = "Шкаф для снаряжения оперативников Синдиката по урегулированию конфликтов.";
 	name = "red closet"
 	},
 /obj/item/clothing/under/syndicate/tacticool,
@@ -75,7 +75,7 @@
 /area/mafia)
 "m" = (
 /obj/structure/closet/syndicate{
-	desc = "Склад для оперативников синдиката по разрешению конфликтов.";
+	desc = "Шкаф для снаряжения оперативников Синдиката по урегулированию конфликтов.";
 	name = "red closet"
 	},
 /obj/item/clothing/under/syndicate/tacticool,
@@ -251,7 +251,7 @@
 	dir = 1
 	},
 /obj/structure/closet/syndicate{
-	desc = "Склад для оперативников синдиката по разрешению конфликтов.";
+	desc = "Шкаф для снаряжения оперативников Синдиката по урегулированию конфликтов.";
 	name = "red closet"
 	},
 /obj/item/clothing/under/syndicate/tacticool,
@@ -271,7 +271,7 @@
 	},
 /obj/item/clothing/under/syndicate/tacticool,
 /obj/structure/closet/syndicate{
-	desc = "Склад для оперативников синдиката по разрешению конфликтов.";
+	desc = "Шкаф для снаряжения оперативников Синдиката по урегулированию конфликтов.";
 	name = "red closet"
 	},
 /obj/item/clothing/under/syndicate/tacticool/skirt,

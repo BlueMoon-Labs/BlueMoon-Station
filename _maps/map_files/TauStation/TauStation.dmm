@@ -6829,7 +6829,7 @@
 	},
 /obj/effect/landmark/start/medical_doctor,
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Doors Control";
 	normaldoorcontrol = 1;
@@ -7919,7 +7919,7 @@
 "cMd" = (
 /obj/structure/table,
 /obj/item/lighter/gold{
-	desc = "Блестящая и относительно дорогая зажигалка Zippo, хотя эта выглядит как плохая копия. Внизу выгравирован небольшой стих: «МАТЬ РОССИЯ ВООРУЖАЕТ МОЛФУ».";
+	desc = "Блестящая и довольно дорогая зажигалка Zippo, хотя этот экземпляр похож на плохую копию. На дне выгравирована строка: «МАТУШКА-РОССИЯ ВООРУЖАЕТ МАФИЮ».";
 	name = "Comrade Lighter"
 	},
 /turf/open/floor/plating/rust,
@@ -8064,7 +8064,7 @@
 "cOP" = (
 /obj/machinery/vending/dinnerware{
 	contraband = list(/obj/item/reagent_containers/food/condiment/flour=4);
-	desc = "У этого продавца полно приправ для еды.";
+	desc = "Этот торговый автомат полон приправ для еды.";
 	name = "\improper Condiments Vendor";
 	products = list(/obj/item/storage/bag/tray=8,/obj/item/reagent_containers/food/drinks/drinkingglass=10,/obj/item/storage/box/cups=5,/obj/item/reagent_containers/food/condiment/pack/ketchup=20,/obj/item/reagent_containers/food/condiment/pack/mustard=20,/obj/item/reagent_containers/food/condiment/pack/hotsauce=20,/obj/item/reagent_containers/food/condiment/pack/astrotame=20,/obj/item/reagent_containers/food/condiment/saltshaker=20,/obj/item/reagent_containers/food/condiment/peppermill=20)
 	},
@@ -10246,7 +10246,7 @@
 /area/engineering/supermatter)
 "dAb" = (
 /obj/structure/statue/sandstone/venus{
-	desc = "Ух, это всего лишь уродливая дилетантская копия другой статуи! На основании нацарапаны буквы RIPGOAT.";
+	desc = "Фу, это всего лишь уродливая любительская копия другой статуи! На основании нацарапано RIPGOAT.";
 	dir = 8
 	},
 /turf/open/floor/plasteel/dark/textured,
@@ -12572,7 +12572,7 @@
 /area/commons/fitness/recreation)
 "eoK" = (
 /obj/machinery/computer/security/telescreen{
-	desc = "Используется для наблюдения за головорезами РД из безопасного кабинета.";
+	desc = "Используется для наблюдения за головорезами директора исследований из его безопасного кабинета.";
 	dir = 8;
 	name = "Research Monitor";
 	network = list("rd");
@@ -13033,7 +13033,7 @@
 	},
 /obj/item/assembly/igniter,
 /obj/structure/sign/poster/contraband/grey_tide{
-	desc = "Плакат, пропагандирующий возвращение помощников к обезьяноподобному интеллекту, предполагающий, что они ломают, грабят и убивают столько, что покраснеет даже пещерный человек.";
+	desc = "Плакат призывает ассистентов вернуться к обезьяноподобному интеллекту: ломать, грабить и убивать столько, чтобы покраснел даже пещерный человек.";
 	pixel_x = -32;
 	poster_item_desc = "Nanotrasen does not condone such messages. Please don't regress to ape-level intelligence as this poster suggests."
 	},
@@ -13098,7 +13098,7 @@
 	dir = 8
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Doors Control";
 	normaldoorcontrol = 1;
@@ -14203,7 +14203,7 @@
 	pixel_x = 28
 	},
 /obj/item/phone{
-	desc = "Предположительно прямая линия с Центральным Командованием НаноТрейзен. Он даже не подключен.";
+	desc = "Предположительно прямая линия связи с Центральным командованием NanoTrasen. Даже не подключена.";
 	pixel_x = -3;
 	pixel_y = 3
 	},
@@ -15405,7 +15405,7 @@
 	dir = 1
 	},
 /mob/living/simple_animal/pet/gondola{
-	desc = "Коммандола — бесшумный ходок. Не имея рук, он воплощает даосский принцип у-вэй (недействие), а его улыбающееся выражение лица показывает его полное и полное принятие мира таким, какой он есть. Его шкура чрезвычайно смертельна.";
+	desc = "Коммандола — бесшумный ходок. Не имея рук, он воплощает даосский принцип у-вэй (недеяние), а его улыбка показывает полное принятие мира таким, каков он есть. Его шкура чрезвычайно смертоносна.";
 	health = 1750;
 	maxHealth = 1750;
 	melee_damage_lower = 2;
@@ -17997,7 +17997,7 @@
 	location = "Command"
 	},
 /mob/living/simple_animal/bot/secbot/beepsky{
-	desc = "Это офицер Бипски! Он оснащен картошкой и порцией виски, а также имеет более прочное усиленное шасси. ";
+	desc = "Это офицер Бипски! Работает на картошке и рюмке виски, да ещё и оснащён усиленным шасси.";
 	health = 45;
 	maxHealth = 45;
 	name = "Officer Beepsky";
@@ -25517,7 +25517,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/button/door{
-	desc = "Дистанционное управление-выключатель инженерных защитных дверей.";
+	desc = "Пульт дистанционного управления защитными дверями инженерного отдела.";
 	id = "Engineering";
 	name = "Engineering Lockdown";
 	pixel_x = -24;
@@ -28182,7 +28182,7 @@
 /area/command/heads_quarters/hos)
 "jLA" = (
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления для безопасного хранения.";
+	desc = "Пульт дистанционного управления защищённым хранилищем.";
 	id = "Secure Storage";
 	name = "Engineering Secure Storage";
 	pixel_y = 24;
@@ -29013,7 +29013,7 @@
 /area/engineering/atmos)
 "kdh" = (
 /obj/machinery/door/airlock{
-	desc = "Небольшая ванная комната с раковиной, туалетом и душем.";
+	desc = "Небольшая ванная комната с раковиной, унитазом и душем.";
 	id_tag = "CBath1";
 	name = "Bathroom"
 	},
@@ -29535,7 +29535,7 @@
 /area/commons/fitness)
 "kpl" = (
 /obj/structure/sink/kitchen{
-	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -30356,7 +30356,7 @@
 /area/hallway/primary/port)
 "kBO" = (
 /obj/machinery/door/airlock{
-	desc = "Небольшая ванная комната с раковиной, туалетом и душем.";
+	desc = "Небольшая ванная комната с раковиной, унитазом и душем.";
 	id_tag = "CBath2";
 	name = "Bathroom"
 	},
@@ -32914,7 +32914,7 @@
 	pixel_y = -4
 	},
 /obj/item/reagent_containers/food/drinks/britcup{
-	desc = "Персональный кубок Кингстона.";
+	desc = "Личная кружка Кингстона.";
 	pixel_x = -7;
 	pixel_y = 7
 	},
@@ -33265,7 +33265,7 @@
 "lzW" = (
 /obj/structure/table/glass,
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/item/radio/intercom{
@@ -37133,7 +37133,7 @@
 /obj/structure/table/plasmaglass,
 /obj/effect/spawner/lootdrop/minor/kittyears_or_rabbitears,
 /obj/item/clothing/glasses/night{
-	desc = "Настолько эстетично, что все кажется освещенным паровой волной.";
+	desc = "Настолько эстетично, будто всё освещено в стиле vaporwave.";
 	glass_colour_type = /datum/client_colour/glass_colour/gray;
 	icon_state = "bigsunglasses";
 	name = "Vaporvision 690"
@@ -40051,7 +40051,7 @@
 /area/maintenance/fore)
 "nNj" = (
 /obj/machinery/jukebox{
-	desc = "Эстетический музыкальный проигрыватель.";
+	desc = "Эстетичный музыкальный проигрыватель.";
 	name = "vaporwaver";
 	req_one_access = null
 	},
@@ -51360,7 +51360,7 @@
 	dir = 10
 	},
 /obj/structure/sink/kitchen{
-	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "sink";
 	pixel_y = 28
 	},
@@ -53649,7 +53649,7 @@
 	req_access_txt = "24"
 	},
 /obj/machinery/button/door{
-	desc = "Дистанционное управление-выключатель инженерных защитных дверей.";
+	desc = "Пульт дистанционного управления защитными дверями инженерного отдела.";
 	id = "Engineering";
 	name = "Engineering Lockdown";
 	pixel_x = -24;
@@ -57099,7 +57099,7 @@
 /area/hallway/primary/port)
 "tLr" = (
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "outerbrig";
 	name = "Brig Exterior Doors Control";
 	normaldoorcontrol = 1;
@@ -57108,7 +57108,7 @@
 	req_access_txt = "63"
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "innerbrig";
 	name = "Brig Interior Doors Control";
 	normaldoorcontrol = 1;
@@ -57358,7 +57358,7 @@
 /obj/structure/table/reinforced,
 /obj/machinery/door/firedoor,
 /obj/structure/noticeboard{
-	desc = "Здесь будут размещаться билеты на заказы на еду. Шеф-повар должен сделать заказ и передать его официанту, официантке или просто позволить бармену его обслужить.";
+	desc = "Здесь оставляют талоны с заказами на еду. Шеф-повар должен приготовить заказ и передать его официанту, официантке или бармену для подачи.";
 	name = "Food Orders";
 	pixel_y = 26
 	},
@@ -60935,7 +60935,7 @@
 /area/science/storage)
 "vat" = (
 /obj/structure/sink/kitchen{
-	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -61202,7 +61202,7 @@
 "vfq" = (
 /obj/structure/bed/dogbed,
 /mob/living/simple_animal/pet/dog/pug{
-	desc = "Это Пагли IV, очаровательный клон мопса из исследовательского отдела. Надеюсь, с этим ничего не случится – в четвертый раз повезло!";
+	desc = "Это Пагли IV, очаровательный клон мопса из научного отдела. Надеюсь, с этим ничего не случится — на четвёртый раз уж повезёт!";
 	name = "Pugley IV";
 	real_name = "Pugley IV"
 	},
@@ -64284,7 +64284,7 @@
 "wec" = (
 /obj/structure/table,
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/item/lighter,

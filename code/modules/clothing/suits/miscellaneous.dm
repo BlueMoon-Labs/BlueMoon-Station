@@ -271,7 +271,7 @@
 
 /obj/item/clothing/suit/whitedress
 	name = "white dress"
-	desc = "Необычное белое платье."
+	desc = "Изысканное белое платье."
 	icon_state = "white_dress"
 	item_state = "w_suit"
 	body_parts_covered = CHEST|GROIN|LEGS|FEET
@@ -826,7 +826,7 @@
 
 /obj/item/clothing/suit/hooded/wintercoat/hos
 	name = "head of security's winter coat"
-	desc = "Красное зимнее пальто с броней, тщательно сотканное с кевларовой прокладкой и усиленное полуабляционными полимерами и наполнителем из азида серебра. Застежка-молния выглядит как крошечная копия Beepsky."
+	desc = "Красное зимнее пальто с бронеподкладкой, заботливо сотканное с кевларовой прослойкой и усиленное полуабляционными полимерами и наполнителем из азида серебра. Язычок молнии выглядит как крошечная копия Бипски."
 	icon_state = "coathos"
 	item_state = "coathos"
 	armor_type = /datum/armor/hos
@@ -916,12 +916,12 @@
 	hoodtype = /obj/item/clothing/head/hooded/winterhood/science
 
 /obj/item/clothing/head/hooded/winterhood/science
-	desc = "Капюшон белого зимнего пальто. Это согреет ваш мозг. Примерно столько же, сколько и остальные, правда."
+	desc = "Капюшон белого зимнего пальто. Согреет ваш мозг. Хотя на самом деле греет примерно так же, как и остальные."
 	icon_state = "hood_science"
 
 /obj/item/clothing/suit/hooded/wintercoat/robotics
 	name = "robotics winter coat"
-	desc = "Черное зимнее пальто с крутым пылающим черепом робота на молнии. У него ярко-красный дизайн и несколько бесполезных кнопок."
+	desc = "Чёрное зимнее пальто с язычком молнии в виде крутого пылающего черепа робота. Украшено ярко-красными узорами и несколькими бесполезными пуговицами."
 	icon_state = "coatrobotics"
 	item_state = "coatrobotics"
 	allowed = list(/obj/item/analyzer, /obj/item/stack/medical, /obj/item/dnainjector, /obj/item/reagent_containers/dropper, /obj/item/reagent_containers/syringe, /obj/item/reagent_containers/hypospray, /obj/item/healthanalyzer, /obj/item/melee/classic_baton/telescopic, /obj/item/toy, /obj/item/storage/fancy/cigarettes, /obj/item/lighter, /obj/item/tank/internals/emergency_oxygen, /obj/item/tank/internals/plasmaman, /obj/item/screwdriver, /obj/item/crowbar, /obj/item/wrench, /obj/item/stack/cable_coil, /obj/item/weldingtool, /obj/item/multitool)
@@ -934,7 +934,7 @@
 
 /obj/item/clothing/suit/hooded/wintercoat/genetics
 	name = "genetics winter coat"
-	desc = "Белое зимнее пальто со спиралью ДНК на молнии. "
+	desc = "Белое зимнее пальто с язычком молнии в форме спирали ДНК. "
 	icon_state = "coatgenetics"
 	item_state = "coatgenetics"
 	allowed = list(/obj/item/analyzer, /obj/item/stack/medical, /obj/item/dnainjector, /obj/item/reagent_containers/dropper, /obj/item/reagent_containers/syringe, /obj/item/reagent_containers/hypospray, /obj/item/healthanalyzer, /obj/item/flashlight/pen, /obj/item/reagent_containers/glass/bottle, /obj/item/reagent_containers/glass/beaker, /obj/item/reagent_containers/pill, /obj/item/storage/pill_bottle, /obj/item/paper, /obj/item/melee/classic_baton/telescopic, /obj/item/toy, /obj/item/storage/fancy/cigarettes, /obj/item/lighter, /obj/item/tank/internals/emergency_oxygen, /obj/item/tank/internals/plasmaman)
@@ -972,7 +972,7 @@
 
 /obj/item/clothing/suit/hooded/wintercoat/engineering
 	name = "engineering winter coat"
-	desc = "Удивительно тяжелое зимнее пальто желтого цвета со светоотражающими оранжевыми полосками. У него есть небольшой ключ для застежки-молнии, а внутренний слой покрыт радиационно-стойкой смесью серебра и нейлона. Потому что ты того стоишь."
+	desc = "Удивительно тяжёлое жёлтое зимнее пальто со светоотражающими оранжевыми полосами. Язычок молнии выполнен в виде небольшого гаечного ключа, а внутренний слой покрыт радиационно-стойкой смесью серебра и нейлона. Ведь вы этого достойны."
 	icon_state = "coatengineer"
 	item_state = "coatengineer"
 	armor_type = /datum/armor/rad20_fire30_acid45
@@ -1078,7 +1078,7 @@
 
 /obj/item/clothing/suit/hooded/wintercoat/miner
 	name = "mining winter coat"
-	desc = "Пыльное зимнее пальто на пуговицах. Застежка-молния выглядит как крошечная кирка."
+	desc = "Пыльное зимнее пальто на пуговицах. Язычок молнии выглядит как крошечная кирка."
 	icon_state = "coatminer"
 	item_state = "coatminer"
 	allowed = list(/obj/item/pickaxe, /obj/item/flashlight, /obj/item/tank/internals, /obj/item/resonator, /obj/item/mining_scanner, /obj/item/t_scanner/adv_mining_scanner, /obj/item/gun/energy/kinetic_accelerator, /obj/item/toy, /obj/item/storage/fancy/cigarettes, /obj/item/lighter)
@@ -1160,7 +1160,7 @@
 /obj/item/clothing/suit/hooded/wintercoat/narsie/fake
 	armor_type = /datum/armor/none
 	name = "runed winter coat"
-	desc = "Пыльное зимнее пальто на пуговицах в тонах забвения и пепла. Застежка-молния выглядит как капля крови."
+	desc = "Пыльное зимнее пальто на пуговицах в тонах забвения и пепла. Язычок молнии выглядит как капля крови."
 	icon_state = "coatnarsie"
 	item_state = "coatnarsie"
 	allowed = list(/obj/item/flashlight, /obj/item/tank/internals/emergency_oxygen, /obj/item/tank/internals/plasmaman, /obj/item/toy, /obj/item/storage/fancy/cigarettes, /obj/item/lighter)
@@ -1323,7 +1323,7 @@
 
 /obj/item/clothing/suit/striped_sweater
 	name = "striped sweater"
-	desc = "Напоминает кого-то, но ты просто не можешь этого понять..."
+	desc = "Напоминает кого-то, но вы никак не можете вспомнить кого..."
 	icon_state = "waldo_shirt"
 	item_state = "waldo_shirt"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
@@ -1360,7 +1360,7 @@
 
 /obj/item/clothing/suit/tmc
 	name = "\improper Lost M.C. cut"
-	desc = "Убедиться, что все знают, что ты в лучшей байкерской банде на этой стороне Олдерни."
+	desc = "Даёт всем понять, что вы состоите в лучшей байкерской банде по эту сторону Олдерни."
 	icon_state = "tmc_suit"
 	item_state = "tmc_suit"
 	body_parts_covered = CHEST|GROIN|LEGS|ARMS
@@ -1392,7 +1392,7 @@
 
 /obj/item/clothing/suit/saints
 	name = "Third Street Saints fur coat"
-	desc = "Оценка 10 из 10 по версии Cosmo как лучший бренд пальто."
+	desc = "Бренд этого пальто получил от Cosmo оценку 10 из 10 как лучший производитель пальто."
 	icon_state = "saints_suit"
 	item_state = "saints_suit"
 	body_parts_covered = CHEST|GROIN|LEGS|ARMS
@@ -1408,7 +1408,7 @@
 
 /obj/item/clothing/suit/allies
 	name = "allies body armor"
-	desc = "Как насчет действий!? При поддержке DonkSoft Co. историческая реконструкция Третьей мировой войны!"
+	desc = "Как насчёт заварушки!? Предоставлено DonkSoft Co. для исторической реконструкции Третьей мировой войны!"
 	icon_state = "allies_armor"
 	item_state = "allies_armor"
 	body_parts_covered = CHEST|GROIN
@@ -1520,7 +1520,7 @@
 
 /obj/item/clothing/head/hooded/occult
 	name = "Occult hood"
-	desc = "Конечно, заставляет вас выглядеть более зловеще."
+	desc = "Определённо придаёт вам более зловещий вид."
 	icon_state = "occulthood"
 	body_parts_covered = HEAD
 	flags_inv = HIDEHAIR|HIDEEARS

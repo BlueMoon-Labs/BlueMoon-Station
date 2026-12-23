@@ -733,7 +733,7 @@
 
 /obj/item/toy/talking/codex_gigas
 	name = "Toy Codex Gigas"
-	desc = "Инструмент, который поможет вам написать вымышленных дьяволов!"
+	desc = "Инструмент, который поможет вам придумывать вымышленных дьяволов!"
 	icon = 'icons/obj/library.dmi'
 	icon_state = "demonomicon"
 	lefthand_file = 'icons/mob/inhands/misc/books_lefthand.dmi'
@@ -875,7 +875,7 @@
 
 /obj/item/toy/snowball
 	name = "snowball"
-	desc = "Компактный снежный комок. Хорошо бросаться в людей."
+	desc = "Плотный снежок. Отлично подходит, чтобы бросаться им в людей."
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "snowball"
 	throwforce = 12 //pelt your enemies to death with lumps of snow

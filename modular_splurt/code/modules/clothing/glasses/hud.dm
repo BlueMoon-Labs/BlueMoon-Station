@@ -83,7 +83,7 @@
 
 /obj/item/clothing/glasses/hud/health/sunglasses/aviators
 	name = "medical HUDS aviators"
-	desc = "Авиаторы с медицинским HUD."
+	desc = "Очки-авиаторы с медицинским HUD."
 	icon = 'modular_splurt/icons/obj/clothing/glasses.dmi'
 	icon_state = "aviator_med"
 	mob_overlay_icon = 'modular_splurt/icons/mobs/eyes.dmi'
@@ -124,12 +124,12 @@
 
 /obj/item/clothing/glasses/hud/diagnostic/sunglasses/aviators
 	name = "diagnostic HUD aviators"
-	desc = "авиаторы с диагностическим HUD."
+	desc = "очки-авиаторы с диагностическим HUD."
 	icon = 'modular_splurt/icons/obj/clothing/glasses.dmi'
 	icon_state = "aviator_diag"
 	mob_overlay_icon = 'modular_splurt/icons/mobs/eyes.dmi'
 
 /obj/item/clothing/glasses/hud/diagnostic/sunglasses/aviators/prescription
 	name = "prescription diagnostic HUD aviators"
-	desc = "авиаторы с диагностическим HUD и линзами по рецепту."
+	desc = "очки-авиаторы с диагностическим HUD и линзами по рецепту."
 	vision_correction = 1

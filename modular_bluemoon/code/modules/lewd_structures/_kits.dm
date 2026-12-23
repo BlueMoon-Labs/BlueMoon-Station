@@ -21,7 +21,7 @@
 // Shibari stand
 /obj/item/storage/box/shibari_stand
 	name = "DIY shibari stand kit"
-	desc = "Содержит все необходимое, чтобы построить собственную подставку для шибари!"
+	desc = "Содержит всё необходимое для сборки собственного стенда для шибари!"
 
 /obj/item/storage/box/shibari_stand/PopulateContents()
 	var/static/items_inside = list(

@@ -361,7 +361,7 @@
 
 /obj/item/circular_saw/augment
 	name = "oscillating saw"
-	desc = "Маленькая, но очень быстро вращающаяся пила. Края притуплены, чтобы предотвратить случайный порез внутри хирурга."
+	desc = "Маленькая, но очень быстро вращающаяся пила. Края затуплены, чтобы случайно не порезать хирурга изнутри."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "saw_t2"
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/equipment/tools_lefthand.dmi'
@@ -390,7 +390,7 @@
 
 /obj/item/surgical_drapes
 	name = "surgical drapes"
-	desc = "Хирургические простыни марки НаноТрейзен обеспечивают оптимальную безопасность и инфекционный контроль."
+	desc = "Хирургические простыни марки НаноТрейзен обеспечивают оптимальную безопасность и защиту от инфекций."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "surgical_drapes"
 	w_class = WEIGHT_CLASS_TINY

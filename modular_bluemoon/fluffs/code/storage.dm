@@ -108,7 +108,7 @@
 
 /obj/item/storage/backpack/satchel/hahun_bag
 	name = "unloading bag"
-	desc = "Тактическая и удобная поясная сумка с большим количеством свободного места и карманами, украшена эмблемой отряда Эйдолон."
+	desc = "Тактическая и удобная набедренная сумка с большим количеством свободного места и карманами, украшена эмблемой отряда Эйдолон."
 	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/storage.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/storage_lefthand.dmi'

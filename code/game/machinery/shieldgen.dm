@@ -1,6 +1,6 @@
 /obj/structure/emergency_shield
 	name = "emergency energy shield"
-	desc = "Энергетический щит, используемый для сдерживания пробоин в корпусе."
+	desc = "Энергетический щит для перекрытия пробоин в корпусе."
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "shield-old"
 	density = TRUE

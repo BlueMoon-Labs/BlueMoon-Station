@@ -67,7 +67,7 @@
 
 /obj/item/gun/ballistic/shotgun/toy
 	name = "foam force shotgun"
-	desc = "Игрушечный дробовик с деревянной фурнитурой и подствольным магазином на четыре патрона. Для детей от 8 лет."
+	desc = "Игрушечный дробовик с деревянной ложей и подствольным магазином на четыре патрона. Для детей от 8 лет."
 	icon = 'icons/obj/guns/toy.dmi'
 	force = 0
 	throwforce = 0
@@ -156,7 +156,7 @@
 
 /obj/item/gun/ballistic/shotgun/toy/mag
 	name = "foam force magpistol"
-	desc = "Причудливая игрушка, продаваемая вместе со светящимися дротиками из пенопласта. Возраст от 8 лет и старше."
+	desc = "Затейливая игрушка, продаваемая вместе со светящимися дротиками из пеноматериала. Для детей от 8 лет."
 	icon_state = "toymag"
 	item_state = "gun"
 	mag_type = /obj/item/ammo_box/magazine/internal/shot/toy/mag

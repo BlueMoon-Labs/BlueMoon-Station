@@ -102,7 +102,7 @@
 
 /obj/item/modkit/hardlight_gloves_kit
 	name = "Fingerless hardlight gloves Kit"
-	desc = "Модкомплект для превращения перчаток-грипперов в перчатки Hardlight без пальцев."
+	desc = "Модкомплект для превращения перчаток для захватов в беспалые перчатки с защитой из твёрдого света."
 	icon_state = "gloves_kit"
 	product = /obj/item/clothing/gloves/tackler/hardlight_gloves
 	fromitem = list(/obj/item/clothing/gloves/tackler)
@@ -118,11 +118,11 @@
 		return
 	switch(select_type)
 		if("Gripper gloves")
-			desc = "Модкомплект для превращения перчаток-грипперов в перчатки Hardlight без пальцев."
+			desc = "Модкомплект для превращения перчаток для захватов в беспалые перчатки с защитой из твёрдого света."
 			product = /obj/item/clothing/gloves/tackler/hardlight_gloves
 			fromitem = list(/obj/item/clothing/gloves/tackler)
 		if("Guerrilla Gloves")
-			desc = "Модкомплект для превращения партизанских перчаток в перчатки без пальцев с жестким освещением."
+			desc = "Модкомплект для превращения партизанских перчаток в беспалые перчатки с защитой из твёрдого света."
 			product = /obj/item/clothing/gloves/tackler/combat/insulated/hardlight_gloves
 			fromitem = list(/obj/item/clothing/gloves/tackler/combat/insulated)
 

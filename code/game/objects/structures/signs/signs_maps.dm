@@ -58,7 +58,7 @@
 
 /obj/structure/sign/directions/rooms
 	name = "room"
-	desc = "Номера комнат, помогает другим найти вас!"
+	desc = "Номера комнат помогают другим найти вас!"
 	icon_state = "roomnum"
 
 /obj/structure/sign/directions/dorms
@@ -69,6 +69,6 @@
 
 /obj/structure/sign/directions/cells
 	name = "room"
-	desc = "Так что менее удачливые из нас знают, где они остановятся."
+	desc = "Чтобы менее удачливые из нас знали, где им предстоит остановиться."
 	icon = 'icons/obj/decals.dmi'
 	icon_state = "cellnum"

@@ -147,7 +147,7 @@
 /obj/item/clothing/underwear/shirt/transparent_top
 	slot_flags = ITEM_SLOT_TOP
 	name = "transparent top"
-	desc = "Прозрачный топ, созданный для наложниц и танцовщиц живота!"
+	desc = "Прозрачный топ для наложниц и исполнительниц танца живота!"
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "transparent_top"
@@ -203,7 +203,7 @@
 /obj/item/clothing/underwear/shirt/poly_mesh
 	slot_flags = ITEM_SLOT_TOP
 	name = "polychromic mesh top"
-	desc = "Прозрачный полихромный топ для тех, кто любит стильно обнажать грудь. С колготками отлично!"
+	desc = "Прозрачный полихромный топ для тех, кто любит стильно обнажать грудь. Отлично сочетается с колготками!"
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "poly_mesh"

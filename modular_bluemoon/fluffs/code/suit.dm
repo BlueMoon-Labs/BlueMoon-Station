@@ -228,7 +228,7 @@
 
 /obj/item/clothing/suit/donator/bm/mark40k_armor
 	name = "Mark40k Chest Armored Plates"
-	desc = "Быстросъемные бронеплиты"
+	desc = "Быстрокрепящиеся бронеплиты"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/suit.dmi'
 	icon_state = "mark40k_armor"
@@ -241,7 +241,7 @@
 
 /obj/item/clothing/suit/donator/bm/mark50k_armor
 	name = "Mark50k Chest Armored Plates"
-	desc = "Быстросъемные бронеплиты"
+	desc = "Быстрокрепящиеся бронеплиты"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/suit.dmi'
 	icon_state = "mark50k_armor"
@@ -308,7 +308,7 @@
 
 /obj/item/clothing/head/helmet/sec/renegat
 	name = "Peacekeeper Officer's Helmet Renegat"
-	desc = "Шлем адлерских миротворцев. Есть несколько нашивок с указанием звания, похоже, это форма командиров. Его производит одноименный Адлерский военно-промышленный комплекс. Похоже, его могут носить только высокопоставленные чиновники, похоже, в него встроен специальный интерфейс идентификации свой-чужой."
+	desc = "Шлем адлерских миротворцев. Есть несколько нашивок с указанием звания, похоже, это форма командиров. Его производит одноименный Адлерский военно-промышленный комплекс. Похоже, его могут носить только высшие чины, похоже, в него встроен специальный интерфейс идентификации свой-чужой."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/head.dmi'
 	icon_state = "renegat"
@@ -1222,7 +1222,7 @@
 
 /obj/item/modkit/light_plate_carrier
 	name = "Light plate carrier Armor Kit"
-	desc = "Модкомплект для превращения бронежилета в лёгкую пластинчатую броню."
+	desc = "Модкомплект для превращения бронежилета в лёгкий плитоносец."
 	product = /obj/item/clothing/suit/armor/vest/light_plate_carrier
 	fromitem = list(/obj/item/clothing/suit/armor/vest/peacekeeper, /obj/item/clothing/suit/armor/vest/alt)
 
@@ -1377,7 +1377,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/suit/armor/hos/platecarrier/lapkee
 
 /obj/item/clothing/suit/armor/vest/alt/tau
 	name = "Jaeger Combat Exoskeleton MK.1"
-	desc = "Боевой экзоскелет Jaeger MK.1. Предназначен для размещения различных модульных компонентов брони и систем поддержки. Эта модель оснащена наплечниками EOD, туловищем Мьёльнира и наколенниками Hell Diver. Модуль освещения и хранения, похоже, сломан, а бронеплиты сильно повреждены, что обеспечивает меньшую защиту по сравнению с их исходным состоянием. В броне также имеется пустой слот для модуля брони, совместимого со всеми модулями брони TerraGov."
+	desc = "Боевой экзоскелет Jaeger MK.1. Предназначен для размещения различных модульных компонентов брони и систем поддержки. Эта модель оснащена наплечниками EOD, нагрудником Mjolnir и наколенниками Hell Diver. Модуль освещения и хранения, похоже, сломан, а бронеплиты сильно повреждены, что обеспечивает меньшую защиту по сравнению с их исходным состоянием. В броне также имеется пустой слот для модуля брони, совместимого со всеми модулями брони TerraGov."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/suit.dmi'
 	icon_state = "tau"

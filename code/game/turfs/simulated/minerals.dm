@@ -644,7 +644,7 @@ GLOBAL_LIST_INIT(closed_turf_smooth_targets, list(/turf/closed))
 
 /turf/closed/mineral/strong
 	name = "Very strong rock"
-	desc = "Кажется, прочнее других камней в этом районе. Разрушить это мог только мастер горного дела."
+	desc = "Кажется, прочнее других камней в этом районе. Разрушить это сможет только мастер горного дела."
 	turf_type = /turf/open/floor/plating/asteroid/basalt/lava_land_surface
 	baseturfs = /turf/open/floor/plating/asteroid/basalt/lava_land_surface
 	initial_gas_mix = LAVALAND_DEFAULT_ATMOS

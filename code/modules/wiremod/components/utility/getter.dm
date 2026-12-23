@@ -5,7 +5,7 @@
  */
 /obj/item/circuit_component/getter
 	display_name = "Variable Getter"
-	desc = "Компонент, который получает глобальную переменную в схеме."
+	desc = "Компонент, считывающий значение переменной, общей для всей схемы."
 
 	/// Variable name
 	var/datum/port/input/option/variable_name

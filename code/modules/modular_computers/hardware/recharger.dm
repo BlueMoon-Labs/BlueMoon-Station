@@ -89,7 +89,7 @@
 // This is not intended to be obtainable in-game. Intended for adminbus and debugging purposes.
 /obj/item/computer_hardware/recharger/lambda
 	name = "lambda coil"
-	desc = "Очень сложное устройство, черпающее энергию из собственного блуспейс-измерения."
+	desc = "Очень сложное устройство, черпающее энергию из собственного блюспейс-измерения."
 	icon_state = "charger_lambda"
 	w_class = WEIGHT_CLASS_TINY
 	charge_rate = 100000

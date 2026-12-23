@@ -125,7 +125,7 @@
 
 /obj/structure/fluff/paper
 	name = "dense lining of papers"
-	desc = "Подложка бумаги разбросана по нижней части стены."
+	desc = "Слой бумаги, разбросанной вдоль основания стены."
 	icon = 'icons/obj/fluff.dmi'
 	icon_state = "paper"
 	deconstructible = FALSE
@@ -147,7 +147,7 @@
 
 /obj/structure/fluff/divine/nexus
 	name = "nexus"
-	desc = "Оно привязывает божество к этому миру. Он излучает необычную ауру. Он выглядит хорошо защищенным от взрывного удара."
+	desc = "Привязывает божество к этому миру и излучает необычную ауру. Выглядит хорошо защищённым от взрывной волны."
 	icon_state = "nexus"
 
 /obj/structure/fluff/divine/conduit
@@ -170,7 +170,7 @@
 
 /obj/structure/fluff/divine/defensepylon
 	name = "defense pylon"
-	desc = "Пилон, которому дано благословение выдерживать множество ударов и стрелять мощными стрелами в неверующих. Бог может переключить его."
+	desc = "Благословлённый пилон, способный выдерживать множество ударов и стрелять мощными зарядами в неверующих. Божество может включать и выключать его."
 	icon_state = "defensepylon"
 
 /obj/structure/fluff/divine/shrine
@@ -194,7 +194,7 @@
 
 /obj/structure/fluff/big_chain
 	name = "giant chain"
-	desc = "Высокое звено цепей, ведущее к потолку."
+	desc = "Огромная цепь, уходящая к потолку."
 	icon = 'icons/effects/32x96.dmi'
 	icon_state = "chain"
 	layer = ABOVE_OBJ_LAYER

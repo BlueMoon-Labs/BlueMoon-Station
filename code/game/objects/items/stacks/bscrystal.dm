@@ -1,7 +1,7 @@
 //Bluespace crystals, used in telescience and when crushed it will blink you to a random turf.
 /obj/item/stack/ore/bluespace_crystal
 	name = "bluespace crystal"
-	desc = "Светящиеся блюспейс-кристаллы, о том, как они работают, известно немного. Это выглядит очень деликатно."
+	desc = "Светящийся блюспейс-кристалл. Об их работе известно немного. Выглядит очень хрупким."
 	icon = 'icons/obj/telescience.dmi'
 	icon_state = "bluespace_crystal"
 	singular_name = "bluespace crystal"
@@ -55,7 +55,7 @@
 //Artificial bluespace crystal, doesn't give you much research.
 /obj/item/stack/ore/bluespace_crystal/artificial
 	name = "artificial bluespace crystal"
-	desc = "Искусственно изготовленный блюспейс кристалл, выглядит нежно."
+	desc = "Искусственно созданный блюспейс-кристалл. Выглядит хрупким."
 	custom_materials = list(/datum/material/bluespace=MINERAL_MATERIAL_AMOUNT*0.5)
 	blink_range = 2 // Not as good as the organic stuff!
 	points = 0 //nice try
@@ -70,7 +70,7 @@
 	icon_state = "polycrystal"
 	item_state = "sheet-polycrystal"
 	singular_name = "bluespace polycrystal"
-	desc = "Стабильный поликристалл, состоящий из сросшихся между собой блюспейс кристаллов. Вероятно, вы могли бы сломать один."
+	desc = "Стабильный поликристалл из сплавленных блюспейс-кристаллов. Наверняка можно отколоть один."
 	custom_materials = list(/datum/material/bluespace=MINERAL_MATERIAL_AMOUNT)
 	attack_verb = list("bluespace polybashed", "bluespace polybattered", "bluespace polybludgeoned", "bluespace polythrashed", "bluespace polysmashed")
 	novariants = TRUE

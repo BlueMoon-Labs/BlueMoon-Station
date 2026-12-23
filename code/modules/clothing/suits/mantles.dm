@@ -43,7 +43,7 @@
 
 /obj/item/clothing/neck/mantle/head_of_security
 	name = "head of security's mantle"
-	desc = "Плащ начальника службы безопасности. Осмелитесь ли вы принять его мантию?"
+	desc = "Накидка начальника службы безопасности. Осмелитесь ли вы примерить его мантию и взять на себя его обязанности?"
 	icon_state = "hosmantle"
 
 /obj/item/clothing/neck/mantle/head_of_personnel

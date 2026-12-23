@@ -1,7 +1,7 @@
 
 /obj/vehicle/ridden/secway
 	name = "secway"
-	desc = "Отважный киборг-охранник отдал свою жизнь, чтобы помочь вам выглядеть полноценным инструментом."
+	desc = "Отважный охранный киборг отдал жизнь, чтобы вы могли выглядеть полным придурком."
 	icon_state = "secway"
 	key_type = /obj/item/key/security
 	var/chargemax = 150

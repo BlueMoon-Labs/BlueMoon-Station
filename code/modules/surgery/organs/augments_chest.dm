@@ -310,7 +310,7 @@
 
 /obj/item/organ/cyberimp/chest/blood_pump
 	name = "Blood pump implant"
-	desc = "Экстренная помпа, вводящая в кровоток регенерирующие соединения при критических ранениях."
+	desc = "Экстренная кровяная помпа, вводящая в кровоток регенерирующие соединения при критических ранениях."
 	slot = INTERNAL_ORGAN_CHEM_IMPLANT
 	w_class = WEIGHT_CLASS_TINY
 	icon = 'icons/obj/surgery.dmi'
@@ -375,7 +375,7 @@
 
 /obj/item/organ/cyberimp/chest/blood_pump/antag
 	name = "Millitech Blood pump implant"
-	desc = "Экстренная помпа, вводящая в кровоток усовершенствованные регенерирующие соединения при критических ранениях."
+	desc = "Экстренная кровяная помпа, вводящая в кровоток усовершенствованные регенерирующие соединения при критических ранениях."
 	icon_state = "blood_pump"
 	charge_capacity = 3
 	charge = 3

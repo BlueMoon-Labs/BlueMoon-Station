@@ -120,7 +120,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/shielded/goldenpa
 	name = "Nanotrasen Power Helmet"
-	desc = "Усовершенствованный бронешлем со встроенной энергетической защитой, разработанный НаноТрейзен неизвестными способами. Он принадлежит лишь нескольким исключительным членам корпорации."
+	desc = "Усовершенствованный бронешлем со встроенной энергетической защитой, разработанный НаноТрейзен неизвестными способами. Он принадлежит лишь нескольким избранным сотрудникам корпорации."
 	icon = 'modular_splurt/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/head_muzzled.dmi'

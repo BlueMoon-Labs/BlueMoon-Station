@@ -37,7 +37,7 @@
 
 /obj/item/clothing/shoes/jackboots/toeless
 	name = "toe-less jackboots"
-	desc = "Модифицированная пара ботфортов, особенно дружественная к тем видам, у которых на пальцах ног имеются когти."
+	desc = "Модифицированная пара сапог, особенно удобная для тех видов, у которых на пальцах ног имеются когти."
 	icon = 'modular_splurt/icons/obj/clothing/shoes.dmi'
 	icon_state = "jackboots-toeless"
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/shoes.dmi'

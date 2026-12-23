@@ -147,7 +147,7 @@
 
 /datum/design/microfusion/cell_attachment/selfcharging
 	name = "Self-Charging Microfusion Cell Attachment"
-	desc = "Содержит небольшое количество бесконечно разлагающегося ядерного материала, что делает реакцию термоядерного синтеза самоподдерживающейся. ВНИМАНИЕ: Если не стабилизировать, может вызвать радиационные ожоги."
+	desc = "Содержит небольшое количество бесконечно распадающегося ядерного материала, что делает термоядерную реакцию самоподдерживающейся. ВНИМАНИЕ: Без стабилизации может вызвать радиационные ожоги."
 	id = "microfusion_cell_attachment_selfcharging"
 	materials = list(
 		/datum/material/iron = MICROFUSION_HALF_SHEET,
@@ -211,7 +211,7 @@
 
 /datum/design/microfusion/attachment/underbarrel/heatsink
 	name = "Phase Emitter Heatsink"
-	desc = "Насадка-радиатор для вашего микрофузионного оружия. Значительно увеличивает охлаждающий потенциал."
+	desc = "Насадка-радиатор для вашего микрофузионного оружия. Значительно повышает эффективность охлаждения."
 	id = "microfusion_gun_attachment_heatsink"
 	materials = list(
 		/datum/material/iron = MICROFUSION_HALF_SHEET,

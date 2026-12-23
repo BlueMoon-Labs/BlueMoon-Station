@@ -1,6 +1,6 @@
 /obj/item/key/latex
 	name = "Latex Adjustment Override"
-	desc = "Это странное устройство, которое гарантирует, что ваши «подарки» будут доставлены навсегда."
+	desc = "Это странное устройство гарантирует, что ваши «подарки» останутся у получателя навсегда."
 	icon = 'modular_splurt/icons/obj/lewd_items/lewd_items.dmi'
 	icon_state = "lustwish_discount"
 

@@ -18,7 +18,7 @@
 // Шлем
 /obj/item/clothing/head/rabbit_helmet //No armor since the ego-gears do it's job.
 	name = "\improper rabbit team command helmet"
-	desc = "Боевой шлем, который носят наемники R-Corporation в полевых условиях, выглядит довольно уникально."
+	desc = "Боевой шлем, который наёмники корпорации R носят в полевых условиях. Этот выглядит весьма необычно."
 	armor_type = /datum/armor/rabbit_gear
 	icon_state = "rabbit"
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
@@ -29,7 +29,7 @@
 
 /obj/item/clothing/head/rabbit_helmet/grunt
 	name = "\improper rabbit team helmet"
-	desc = "Боевой шлем, который носят наемники R-Corporation в полевых условиях."
+	desc = "Боевой шлем, который наёмники корпорации R носят в полевых условиях."
 	armor_type = /datum/armor/rabbit_gear
 	icon_state = "rabbit"
 

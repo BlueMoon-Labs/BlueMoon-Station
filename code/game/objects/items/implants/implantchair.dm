@@ -1,6 +1,6 @@
 /obj/machinery/implantchair
 	name = "mindshield implanter"
-	desc = "Используется для имплантации пассажирам имплантатов разумного щита."
+	desc = "Используется для установки сидящим в нём имплантов защиты разума."
 	icon = 'icons/obj/machines/implantchair.dmi'
 	icon_state = "implantchair"
 	density = TRUE

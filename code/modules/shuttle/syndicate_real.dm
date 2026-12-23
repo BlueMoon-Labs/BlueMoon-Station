@@ -61,7 +61,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/syndicate/real_syndicate
 	name = "Syndicate Shuttle Navigation Computer"
-	desc = "Используется для обозначения точного места транзита шаттла синдиката."
+	desc = "Используется для задания точной точки прибытия шаттла Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "real_syndicate"

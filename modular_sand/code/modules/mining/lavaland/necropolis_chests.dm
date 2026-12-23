@@ -1081,7 +1081,7 @@
 /datum/action/item_action/hands_free/necklace_of_the_forsaken
 	check_flags = NONE
 	name = "Necklace of the Forsaken"
-	desc = "Привяжите к себе уголек ожерелья, чтобы при следующей активации он воскресил или полностью исцелил вас, даже если вы мертвы или без сознания. (Остерегайтесь расчленения)"
+	desc = "Привяжите к себе уголек ожерелья, чтобы при следующей активации он воскресил или полностью исцелил вас, даже если вы мертвы или без сознания. (Остерегайтесь разрыва тела на куски)"
 
 //What happens when the user clicks on datum
 /datum/action/item_action/hands_free/necklace_of_the_forsaken/Trigger()

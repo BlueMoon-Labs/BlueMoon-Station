@@ -59,7 +59,7 @@
 
 /datum/action/innate/beastchange
 	name = "Change Appearance"
-	desc = "Измените свой дикий внешний вид."
+	desc = "Изменить внешность звериной формы."
 	icon_icon = 'modular_bluemoon/icons/mob/actions/traits_actions.dmi'
 	button_icon_state = "change"
 	var/beastskin = ""
@@ -102,7 +102,7 @@
 
 /datum/action/innate/beastsex
 	name = "Toggle Aroused"
-	desc = "Переключайтесь между возбужденным и невозбужденным."
+	desc = "Переключить состояние возбуждения."
 	icon_icon = 'modular_bluemoon/icons/mob/actions/traits_actions.dmi'
 	button_icon_state = "sex"
 
@@ -175,7 +175,7 @@
 
 /obj/effect/proc_holder/spell/targeted/shapeshift/beast
 	name = "Beast Form"
-	desc = "Трансформируйтесь в свою дикую форму или из нее."
+	desc = "Принять звериную форму или вернуться из неё."
 	invocation_type = "none"
 	charge_max = 50
 	cooldown_min = 50

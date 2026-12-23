@@ -171,7 +171,7 @@
 
 /obj/item/clothing/suit/armor/vest/warden
 	name = "Warden's Jacket"
-	desc = "Тёмно-синяя бронированная куртка с синими знаками различия на плечах и надписью «/Warden/», вышитой на одном из нагрудных карманов."
+	desc = "Тёмно-синяя бронированная куртка с синими знаками различия на плечах и надписью «/Смотритель/», вышитой на одном из нагрудных карманов."
 	icon_state = "warden_alt"
 	item_state = "armor"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -208,7 +208,7 @@
 
 /obj/item/clothing/suit/armor/vest/leather
 	name = "security overcoat"
-	desc = "Легкобронированная кожаная шинель, предназначенная для повседневной одежды высокопоставленных офицеров. Имеет герб НаноТрейзен Секьюрити."
+	desc = "Легкобронированная кожаная шинель для повседневного ношения высокопоставленными офицерами. Украшена гербом службы безопасности НаноТрейзен."
 	icon_state = "leathercoat-sec"
 	item_state = "hostrench"
 	body_parts_covered = CHEST|GROIN|ARMS|LEGS
@@ -258,7 +258,7 @@
 
 /obj/item/clothing/suit/toggle/captains_parade/centcom_formal
 	name = "\improper CentCom formal coat"
-	desc = "Стильное пальто, подаренное командирам ЦентКома. Идеально подходит для стильной отправки ERT на самоубийственные миссии!"
+	desc = "Стильное пальто, выдаваемое командирам ЦентКома. Идеально подходит, чтобы стильно отправлять ОБР на самоубийственные миссии!"
 	icon_state = "centcom_formal"
 	item_state = "centcom"
 

@@ -54,7 +54,7 @@
 
 /obj/item/clothing/gloves/tackler/combat/insulated/nano
 	name = "nanosuit gorilla gloves"
-	desc = "Встроенные в нанокостюм перчатки CryNet для партизанских таранных атак. Огнеупорные, ударопрочные и рассчитанные на сокрушительные рывки."
+	desc = "Встроенные в нанокостюм перчатки CryNet для партизанских силовых захватов. Огнеупорные, защищают от ударов током и рассчитаны на сокрушительные рывки."
 	resistance_flags = INDESTRUCTIBLE | FIRE_PROOF | ACID_PROOF | FREEZE_PROOF
 	gas_transfer_coefficient = 0.01
 	armor_type = /datum/armor/bio100
@@ -102,7 +102,7 @@
 
 /obj/item/clothing/glasses/nano_goggles
 	name = "nanosuit goggles"
-	desc = "Очки, созданные для нанокостюма. Собственность CryNet Systems. Включает комбинированный HUD, тепловизионное и ночное видение."
+	desc = "Очки для нанокостюма. Собственность CryNet Systems. Оснащены комбинированным HUD, тепловизором и прибором ночного видения."
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/nanosuit/nanosuit_mob.dmi'
 	icon = 'modular_bluemoon/icons/mob/nanosuit/nanosuit.dmi'
 	icon_state = "nvgmesonnano"

@@ -10,7 +10,7 @@ GLOBAL_LIST_EMPTY_TYPED(integrated_circuits, /obj/item/integrated_circuit)
  */
 /obj/item/integrated_circuit
 	name = "integrated circuit"
-	desc = "Вставляя сюда компоненты и ячейку, соединяя их и помещая в оболочку, любой может притвориться программистом."
+	desc = "Вставьте сюда компоненты и аккумулятор, соедините их проводами и поместите схему в оболочку — и сможете притвориться программистом."
 	icon = 'icons/obj/module.dmi'
 	icon_state = "integrated_circuit"
 	item_state = "electronic"

@@ -82,7 +82,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/dragon_ramen
 	name = "\improper Dragon Style ramen"
-	desc = "Для любителей рамэна, которые ненавидят свои вкусовые рецепторы и пищеварительный тракт. Традиционно готовится из семи разных перцев чили, хотя после двух или около того смысл как бы теряется."
+	desc = "Для любителей рамена, которые ненавидят свои вкусовые рецепторы и пищеварительный тракт. Традиционно готовится с семью сортами перца чили, хотя уже после двух разницу почти не заметить."
 	icon = 'modular_bluemoon/icons/obj/food/soupsalad.dmi'
 	icon_state = "gyuramen"
 	tastes = list("meat" = 1, "liquid hot magma" = 1, "noodles" = 1)

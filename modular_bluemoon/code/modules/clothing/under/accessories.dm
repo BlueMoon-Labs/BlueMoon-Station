@@ -22,7 +22,7 @@
 
 /obj/item/clothing/accessory/armband/hcaarmband
 	name = "HCA armband"
-	desc = "Чёрно-белая повязка с двумя мечами, скрещёнными вокруг фасции и окружёнными венками процветания. Символ политической партии «Человеческое содружество»."
+	desc = "Чёрно-белая повязка с двумя мечами, скрещёнными вокруг фасций в обрамлении венков, символизирующих процветание. Символ политической партии «Человеческое содружество»."
 	icon_state = "hcaarmbanditem"
 	item_state = "hcaarmbanditem"
 	icon = 'modular_bluemoon/icons/obj/clothing/accessories.dmi'

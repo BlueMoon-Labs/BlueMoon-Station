@@ -133,7 +133,7 @@
 
 /obj/structure/reagent_dispensers/watertank/holy
 	name = "BIG HOLY FLASK"
-	desc = "ОЧЕНЬ большая и ОЧЕНЬ святая колба, чистая святая вода!"
+	desc = "ОЧЕНЬ большая и ОЧЕНЬ святая фляга. Святая вода в чистом виде!"
 	icon_state = "holyflask"
 	reagent_id = /datum/reagent/water/holywater
 	layer = ABOVE_ALL_MOB_LAYER // Big sprite
@@ -150,7 +150,7 @@
 
 /obj/structure/reagent_dispensers/foamtank
 	name = "firefighting foam tank"
-	desc = "Бак полный огнегасящей пены."
+	desc = "Бак, полный огнетушащей пены."
 	icon_state = "foam"
 	reagent_id = /datum/reagent/firefighting_foam
 	tank_volume = 500
@@ -159,7 +159,7 @@
 
 /obj/structure/reagent_dispensers/water_cooler
 	name = "liquid cooler"
-	desc = "Машина, которая дозирует жидкость для питья."
+	desc = "Аппарат для разлива питьевой жидкости."
 	icon = 'icons/obj/vending.dmi'
 	icon_state = "water_cooler"
 	anchored = TRUE
@@ -191,7 +191,7 @@
 	name = "stationairy water tank"
 	anchored = TRUE
 	icon_state = "water_stationairy"
-	desc = "Стационарный водопроводный резервуар для воды."
+	desc = "Стационарный резервуар для воды, подключённый к водопроводу."
 
 /obj/structure/reagent_dispensers/plumbed/wrench_act(mob/living/user, obj/item/I)
 	default_unfasten_wrench(user, I)
@@ -232,7 +232,7 @@
 
 /obj/structure/reagent_dispensers/fueltank
 	name = "fuel tank"
-	desc = "Бак, полный промышленного сварочного топлива. Не потребляйте."
+	desc = "Бак, полный промышленного сварочного топлива. Не употреблять внутрь."
 	icon_state = "fuel"
 	reagent_id = /datum/reagent/fuel
 	openable = TRUE
@@ -241,7 +241,7 @@
 
 /obj/structure/reagent_dispensers/fueltank/high
 	name = "high-capacity fuel tank"
-	desc = "Теперь нелегальный резервуар, полный промышленного сварочного топлива под высоким давлением. Не потребляйте и не держите открытое пламя рядом с резервуаром."
+	desc = "Ныне запрещённый бак с промышленным сварочным топливом под высоким давлением. Не употреблять внутрь и не подносить открытый огонь."
 	icon_state = "fuel_high"
 	tank_volume = 5000
 
@@ -477,7 +477,7 @@
 
 /obj/structure/reagent_dispensers/keg/gargle
 	name = "keg of pan galactic gargleblaster"
-	desc = "Бочонок... ух ты, какое длинное имя."
+	desc = "Бочонок... ого, какое длинное название."
 	icon_state = "bluekeg"
 	reagent_id = /datum/reagent/consumable/ethanol/gargle_blaster
 	tank_volume = 100
@@ -493,7 +493,7 @@
 
 /obj/structure/reagent_dispensers/keg/narsour
 	name = "keg of narsour"
-	desc = "Бочка жутких ужасов."
+	desc = "Бочонок потусторонних ужасов."
 	icon_state = "redkeg"
 	reagent_id = /datum/reagent/consumable/ethanol/narsour
 	tank_volume = 250

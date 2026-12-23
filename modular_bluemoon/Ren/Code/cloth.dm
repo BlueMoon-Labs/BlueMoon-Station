@@ -404,7 +404,7 @@
 
 /obj/item/clothing/head/soft/inteq/baseball
 	name = "Baseball cap"
-	desc = "Мягкий, уютный, мрачный."
+	desc = "Мягкая, уютная, мрачная."
 	icon_state = "baseballsoft"
 	soft_type = "baseball"
 	item_state = "baseballsoft"

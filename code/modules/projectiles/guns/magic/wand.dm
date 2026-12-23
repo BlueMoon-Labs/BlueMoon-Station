@@ -59,7 +59,7 @@
 
 /obj/item/gun/magic/wand/death
 	name = "wand of death"
-	desc = "Эта смертоносная палочка наполняет тело жертвы чистой энергией, безошибочно убивая ее."
+	desc = "Эта смертоносная палочка переполняет тело жертвы чистой энергией, неизбежно убивая её."
 	fire_sound = 'sound/magic/wandodeath.ogg'
 	ammo_type = /obj/item/ammo_casing/magic/death
 	icon_state = "deathwand"
@@ -111,7 +111,7 @@
 
 /obj/item/gun/magic/wand/resurrection
 	name = "wand of healing"
-	desc = "Эта палочка использует целебную магию для исцеления и возрождения. По какой-то причине они редко используются в Федерации Волшебников."
+	desc = "Эта палочка использует целебную магию для лечения и воскрешения. По какой-то причине такие палочки редко применяются в Федерации Волшебников."
 	ammo_type = /obj/item/ammo_casing/magic/heal
 	fire_sound = 'sound/magic/staff_healing.ogg'
 	icon_state = "revivewand"
@@ -157,7 +157,7 @@
 
 /obj/item/gun/magic/wand/teleport
 	name = "wand of teleportation"
-	desc = "Эта палочка будет перемещать цели сквозь пространство и время, чтобы переместить их куда-то еще."
+	desc = "Эта палочка вырывает цели из пространства и времени, перенося их в другое место."
 	ammo_type = /obj/item/ammo_casing/magic/teleport
 	fire_sound = 'sound/magic/wand_teleport.ogg'
 	icon_state = "telewand"
@@ -178,7 +178,7 @@
 
 /obj/item/gun/magic/wand/door
 	name = "wand of door creation"
-	desc = "Эта особая палочка может создать двери в любой стене для недобросовестного волшебника, избегающего магии телепортации."
+	desc = "Эта особая палочка создаёт двери в любой стене для беспринципного волшебника, который гнушается магией телепортации."
 	ammo_type = /obj/item/ammo_casing/magic/door
 	icon_state = "doorwand"
 	fire_sound = 'sound/magic/staff_door.ogg'

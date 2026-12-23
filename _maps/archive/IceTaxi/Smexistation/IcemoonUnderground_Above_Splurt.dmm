@@ -185,7 +185,7 @@
 	},
 /mob/living/simple_animal/bot/medbot{
 	auto_patrol = 1;
-	desc = "Маленький медицинский робот, официально входящий в состав медицинской инспекции НаноТрейзен. Он выглядит несколько расстроенным.";
+	desc = "Маленький медицинский робот, официально входящий в медицинскую инспекцию NanoTrasen. Похоже, он не впечатлён.";
 	name = "Experimentor Lab Medibot"
 	},
 /turf/open/floor/plasteel/dark,
@@ -3735,7 +3735,7 @@
 "rj" = (
 /obj/item/bikehorn{
 	color = "#000";
-	desc = "Звуковой сигнал от велосипеда. Этот прогорел до чертиков и обратно, но почему-то все еще сигналит.";
+	desc = "Велосипедный гудок. Он обуглился до чертей, но каким-то образом всё ещё гудит.";
 	name = "charred bike horn"
 	},
 /turf/closed/mineral/random/snow,
@@ -4727,7 +4727,7 @@
 /area/icemoon/surface/outdoors)
 "vt" = (
 /obj/structure/sink/kitchen{
-	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -7738,7 +7738,7 @@
 "Ib" = (
 /obj/structure/table/glass,
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/item/stack/sheet/mineral/plasma{
@@ -8060,7 +8060,7 @@
 /area/icemoon/surface/outdoors)
 "Ji" = (
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/structure/table,
@@ -11538,7 +11538,7 @@
 /area/mine/living_quarters)
 "YQ" = (
 /obj/structure/sign/warning/securearea{
-	desc = "Предупреждающий знак с надписью «ПОЛИГОН БОМБ».";
+	desc = "Предупреждающий знак с надписью «ПОЛИГОН ДЛЯ ИСПЫТАНИЯ БОМБ».";
 	name = "BOMB RANGE"
 	},
 /turf/closed/wall,

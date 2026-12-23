@@ -223,7 +223,7 @@
 			"key" = circuit_weapon,
 			"action" = ITEM_DELETE,
 			"back_key" = TOOL_SCREWDRIVER,
-			"desc" = "Модуль управления периферийными устройствами защищен."
+			"desc" = "Модуль управления периферийными устройствами закреплён."
 		),
 		list(
 			"key" = TOOL_SCREWDRIVER,
@@ -304,7 +304,7 @@
 		list(
 			"key" = TOOL_WELDER,
 			"back_key" = TOOL_WRENCH,
-			"desc" = "Внутренняя обшивка порвана."
+			"desc" = "Внутренняя обшивка закреплена болтами."
 		)
 	)
 
@@ -318,7 +318,7 @@
 				"key" = outer_plating,
 				"amount" = outer_plating_amount,
 				"back_key" = TOOL_WELDER,
-				"desc" = "Внутренняя обшивка сварная."
+				"desc" = "Внутренняя обшивка приварена."
 			)
 		)
 	else
@@ -327,7 +327,7 @@
 				"key" = outer_plating,
 				"action" = ITEM_DELETE,
 				"back_key" = TOOL_WELDER,
-				"desc" = "Внутренняя обшивка сварная."
+				"desc" = "Внутренняя обшивка приварена."
 			)
 		)
 
@@ -340,7 +340,7 @@
 		list(
 			"key" = TOOL_WELDER,
 			"back_key" = TOOL_WRENCH,
-			"desc" = "Внешняя броня порвана."
+			"desc" = "Внешняя броня закреплена болтами."
 		)
 	)
 
@@ -817,7 +817,7 @@
 			"key" = /obj/item/stack/sheet/plasteel,
 			"amount" = 10,
 			"back_key" = TOOL_WELDER,
-			"desc" = "Внешняя обшивка сварная."
+			"desc" = "Внешняя обшивка приварена."
 		),
 		list(
 			"key" = TOOL_WELDER,
@@ -1245,18 +1245,18 @@
 			"key" = /obj/item/stack/cable_coil,
 			"amount" = 5,
 			"back_key" = TOOL_CROWBAR,
-			"desc" = "Установлен блюспейс кристалл."
+			"desc" = "Блюспейс-кристалл установлен."
 		),
 		list(
 			"key" = TOOL_SCREWDRIVER,
 			"back_key" = TOOL_WIRECUTTER,
-			"desc" = "Кристалл блюспейс подключен."
+			"desc" = "Блюспейс-кристалл подключён."
 		),
 		list(
 			"key" = /obj/item/stock_parts/cell,
 			"action" = ITEM_MOVE_INSIDE,
 			"back_key" = TOOL_SCREWDRIVER,
-			"desc" = "Задействуется кристалл блюспейс."
+			"desc" = "Блюспейс-кристалл активирован."
 		),
 		list(
 			"key" = TOOL_SCREWDRIVER,
@@ -1274,7 +1274,7 @@
 			"amount" = 1,
 			"action" = ITEM_DELETE,
 			"back_key" = TOOL_WELDER,
-			"desc" = "Внутренняя броня сварная."
+			"desc" = "Внутренняя броня приварена."
 		),
 		list(
 			"key" = TOOL_WRENCH,
@@ -1284,13 +1284,13 @@
 		list(
 			"key" = TOOL_WELDER,
 			"back_key" = TOOL_WRENCH,
-			"desc" = "Внешняя броня порвана."
+			"desc" = "Внешняя броня закреплена болтами."
 		),
 		list(
 			"key" = /obj/item/assembly/signaler/anomaly/bluespace,
 			"action" = ITEM_DELETE,
 			"back_key" = TOOL_WELDER,
-			"desc" = "блуспейс аномалия, гнездо ядра открыто.",
+			"desc" = "Гнездо ядра блюспейс-аномалии открыто.",
 			"icon_state" = "phazon24"
 		)
 	)

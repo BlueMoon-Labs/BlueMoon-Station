@@ -236,7 +236,7 @@
 
 /datum/blackmarket_item/syndi/weapon/c20rmag
 	name = "C-20r magazines"
-	desc = "Магазины для С-20р"
+	desc = "Магазины для C-20r"
 	item = /obj/item/ammo_box/magazine/smgm45
 	price_min = 20000
 	price_max = 30000
@@ -393,7 +393,7 @@
 
 /datum/blackmarket_item/syndi/weapon/l6saw
 	name = "L6 SAW"
-	desc = "Сильно модифицированный ручной пулемет калибра 1,95x129 мм, получивший обозначение L6 SAW. На ствольной коробке под обозначением выгравировано «Aussec Armory - 2531»."
+	desc = "Сильно модифицированный ручной пулемет калибра 1,95x129 мм, получивший обозначение L6 SAW. На ствольной коробке под обозначением выгравировано «Aussec Armoury - 2531»."
 	item = /obj/item/gun/ballistic/automatic/l6_saw/unrestricted
 	price_min = 900000
 	price_max = 1000000

@@ -25,7 +25,7 @@
 
 /obj/item/gun/ballistic/automatic/mk60
 	name = "\improper Mk. 60 Enforcer (.45)"
-	desc = "Версия Mk60 добавляет к версии Mk59 предустановленный коллиматорный прицел, который помогает в быстром прицеливании, а также более простой спусковой механизм."
+	desc = "Версия Mk60 отличается от Mk59 предустановленным коллиматорным прицелом для быстрого наведения и облегчённым спуском."
 	icon = 'modular_bluemoon/icons/obj/guns/projectile48x32.dmi'
 	icon_state = "mk60"
 	w_class = WEIGHT_CLASS_BULKY

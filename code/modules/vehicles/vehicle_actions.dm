@@ -165,7 +165,7 @@
 
 /datum/action/vehicle/sealed/cannon
 	name = "Toggle Siege Mode"
-	desc = "Уничтожьте их их же кормом!"
+	desc = "Уничтожьте их их же пушечным мясом!"
 	button_icon_state = "car_cannon"
 
 /datum/action/vehicle/sealed/cannon/Trigger()
@@ -199,7 +199,7 @@
 
 /datum/action/vehicle/ridden/scooter/skateboard/ollie
 	name = "Ollie"
-	desc = "Подышите воздухом! Приземлитесь на стол, чтобы выполнить корявую шлифовку."
+	desc = "Взмойте в воздух! Приземлитесь на стол, чтобы выполнить крутой грайнд."
 	button_icon_state = "skateboard_ollie"
 	///Cooldown to next jump
 	var/next_ollie

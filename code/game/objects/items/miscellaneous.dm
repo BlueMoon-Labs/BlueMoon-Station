@@ -68,7 +68,7 @@
 
 /obj/item/choice_beacon/ingredients
 	name = "ingredient box delivery beacon"
-	desc = "Вызовите коробку ингредиентов из широкого выбора!"
+	desc = "Призовите коробку с ингредиентами на выбор из широкого ассортимента!"
 	icon_state = "gangtool-red"
 
 /obj/item/choice_beacon/ingredients/generate_display_names()
@@ -125,7 +125,7 @@
 
 /obj/item/choice_beacon/hosgun
 	name = "personal weapon beacon"
-	desc = "Используйте это, чтобы вызвать свое личное огнестрельное оружие, выданное Blueshield!"
+	desc = "Используйте, чтобы призвать личное огнестрельное оружие, выданное «Синему щиту»!"
 
 /obj/item/choice_beacon/hosgun/generate_display_names()
 	var/static/list/hos_gun_list
@@ -139,7 +139,7 @@
 
 /obj/item/choice_beacon/augments
 	name = "augment beacon"
-	desc = "Вызывает улучшения."
+	desc = "Призывает аугментации."
 
 /obj/item/choice_beacon/augments/generate_display_names()
 	var/static/list/augment_list
@@ -232,7 +232,7 @@
 
 /obj/item/choice_beacon/box/carpet //donator carpet beacon
 	name = "choice box (carpet)"
-	desc = "Внутри 50 выбранных ковров!"
+	desc = "Содержит 50 плиток выбранного коврового покрытия!"
 	radial_menu = TRUE
 	var/static/list/carpet_list = list(
 		"Black Carpet" = /obj/item/stack/tile/carpet/black/fifty,
@@ -253,7 +253,7 @@
 
 /obj/item/choice_beacon/box/plushie
 	name = "choice box (plushie)"
-	desc = "Используя силу квантовой запутанности, эта коробочка содержит каждый плюш до момента ее открытия!"
+	desc = "Благодаря квантовой запутанности эта коробка содержит все плюшевые игрушки разом — до самого момента открытия!"
 	icon = 'icons/obj/plushes.dmi'
 	lefthand_file = 'icons/mob/inhands/misc/plushes-lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/misc/plushes-right.dmi'
@@ -326,7 +326,7 @@
 
 /obj/item/choice_beacon/box/desk
 	name = "choice box office toys"
-	desc = "Содержит настольные игрушки, просто!"
+	desc = "Содержит настольные игрушки. Всё просто!"
 	var/static/list/toy_desk = list("Office toy" = /obj/item/toy/desk/officetoy,
 		"Dipping bird toy" = /obj/item/toy/desk/dippingbird,
 		"Newton's cradle" = /obj/item/toy/desk/newtoncradle,

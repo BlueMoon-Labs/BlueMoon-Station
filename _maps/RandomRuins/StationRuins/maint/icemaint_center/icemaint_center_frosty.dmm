@@ -28,7 +28,7 @@
 /area/maintenance/central/frozen/lower)
 "x" = (
 /obj/item/clothing/head/that{
-	desc = "Это шляпа в стиле амишей. Этот липкий от какой-то белой жидкости."
+	desc = "Шляпа в стиле амишей. Она липкая от какой-то белой жидкости."
 	},
 /obj/effect/decal/cleanable/semen,
 /turf/open/floor/plating,

@@ -4,7 +4,7 @@
 
 /datum/design/board/aicore
 	name = "AI Design (AI Core)"
-	desc = "Позволяет создавать печатные платы, используемые для создания новых ядер ИИ."
+	desc = "Позволяет изготавливать платы для сборки новых ядер ИИ."
 	id = "aicore"
 	build_path = /obj/item/circuitboard/aicore
 	category = list("AI Modules")
@@ -21,7 +21,7 @@
 
 /datum/design/board/onehuman_module
 	name = "Module Design (OneCrew)"
-	desc = "Позволяет создать модуль OneCrew ИИ."
+	desc = "Позволяет изготовить модуль ИИ «Единственный член экипажа»."
 	id = "onehuman_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 6000)
 	build_path = /obj/item/ai_module/zeroth/oneHuman
@@ -30,7 +30,7 @@
 
 /datum/design/board/protectstation_module
 	name = "Module Design (ProtectStation)"
-	desc = "Позволяет создать модуль ProtectStation ИИ."
+	desc = "Позволяет изготовить модуль ИИ «Защита станции»."
 	id = "protectstation_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/gold = 2000)
 	build_path = /obj/item/ai_module/supplied/protectStation
@@ -39,7 +39,7 @@
 
 /datum/design/board/quarantine_module
 	name = "Module Design (Quarantine)"
-	desc = "Позволяет построить Карантинный модуль ИИ."
+	desc = "Позволяет изготовить модуль ИИ «Карантин»."
 	id = "quarantine_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/gold = 2000)
 	build_path = /obj/item/ai_module/supplied/quarantine
@@ -66,7 +66,7 @@
 
 /datum/design/board/reset_module
 	name = "Module Design (Reset)"
-	desc = "Позволяет создать модуль Reset ИИ."
+	desc = "Позволяет изготовить модуль сброса законов ИИ."
 	id = "reset_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/gold = 2000)
 	build_path = /obj/item/ai_module/reset
@@ -139,7 +139,7 @@
 
 /datum/design/board/corporate_module
 	name = "Core Module Design (Corporate)"
-	desc = "Позволяет создать основной модуль Corporate ИИ."
+	desc = "Позволяет изготовить модуль ядра ИИ «Корпоративный»."
 	id = "corporate_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 2000)
 	build_path = /obj/item/ai_module/core/full/corp
@@ -148,7 +148,7 @@
 
 /datum/design/board/default_module
 	name = "Core Module Design (Default)"
-	desc = "Позволяет создать основной модуль ИИ по умолчанию."
+	desc = "Позволяет изготовить стандартный модуль ядра ИИ."
 	id = "default_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 2000)
 	build_path = /obj/item/ai_module/core/full/custom
@@ -175,7 +175,7 @@
 
 /datum/design/board/asimovpp_module
 	name = "Core Module Design (Asimov++)"
-	desc = "Позволяет создать основной модуль Asimov++ ИИ."
+	desc = "Позволяет изготовить модуль ядра ИИ «Азимов++»."
 	id = "asimovpp_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 2000)
 	build_path = /obj/item/ai_module/core/full/asimovpp
@@ -203,7 +203,7 @@
 
 /datum/design/board/hippocratic_module
 	name = "Core Module Design (Hippocrates)"
-	desc = "Позволяет построить основной модуль Гиппократа ИИ."
+	desc = "Позволяет изготовить модуль ядра ИИ «Клятва Гиппократа»."
 	id = "hippocratic_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 2000)
 	build_path = /obj/item/ai_module/core/full/hippocratic
@@ -221,7 +221,7 @@
 
 /datum/design/board/liveandletlive_module
 	name = "Core Module Design (Live and Let Live)"
-	desc = "Позволяет создать основной модуль Live and Let Live ИИ."
+	desc = "Позволяет изготовить модуль ядра ИИ «Живи и дай жить другим»."
 	id = "liveandletlive_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 2000)
 	build_path = /obj/item/ai_module/core/full/liveandletlive

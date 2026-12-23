@@ -10,7 +10,7 @@
 /obj/item/stack/tile/mineral/uranium
 	name = "uranium tile"
 	singular_name = "uranium floor tile"
-	desc = "Плитка из урана. Вы чувствуете себя немного одурманенным."
+	desc = "Плитка из урана. У вас слегка кружится голова."
 	icon_state = "tile_uranium"
 	turf_type = /turf/open/floor/mineral/uranium
 	mineralType = "uranium"
@@ -19,7 +19,7 @@
 /obj/item/stack/tile/mineral/gold
 	name = "gold tile"
 	singular_name = "gold floor tile"
-	desc = "Плитка из золота, хабар здесь кажется крепким."
+	desc = "Плитка из золота. Уровень понтов здесь зашкаливает."
 	icon_state = "tile_gold"
 	turf_type = /turf/open/floor/mineral/gold
 	mineralType = "gold"
@@ -46,7 +46,7 @@
 /obj/item/stack/tile/mineral/bananium
 	name = "bananium tile"
 	singular_name = "bananium floor tile"
-	desc = "Плитка из банана, УУУУУУУУ!"
+	desc = "Плитка из бананиума, ХООООООООНК!"
 	icon_state = "tile_bananium"
 	turf_type = /turf/open/floor/mineral/bananium
 	mineralType = "bananium"

@@ -32,7 +32,7 @@
 
 /obj/item/lighter/qm_engraved/banished
 	name = "Tarnished zippo lighter"
-	desc = "Немного потускнела зажигалка Zippo. По каким-то неизвестным причинам вы чувствуете уверенность, что зло было очищено от этих земель, по крайней мере, на данный момент."
+	desc = "Слегка потускневшая зажигалка Zippo. По непонятной причине вы уверены, что эти земли очищены от зла. По крайней мере, пока."
 
 /mob/living/simple_animal/hostile/mannequin/bloodlust //Evil version of mannequin. Hunts people.
 	name = "mannequin?"
@@ -70,7 +70,7 @@
 
 /mob/living/simple_animal/hostile/mannequin/abomination //You are fucked. Run.
 	name = "mannequin?"
-	desc = "Странный деревянный манекен. Почему- ПОЧЕМУ НА СЕБЕ ЕСТЬ КОЖА?!"
+	desc = "Странный деревянный манекен. Почему... ПОЧЕМУ ОН ПОКРЫТ КОЖЕЙ?!"
 	gold_core_spawnable = NO_SPAWN
 	turns_per_move = 8
 	maxHealth = 1000

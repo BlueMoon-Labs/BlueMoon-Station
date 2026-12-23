@@ -32,7 +32,7 @@ GLOBAL_LIST_INIT(glass_recipes, list ( \
 
 /obj/item/stack/sheet/glass
 	name = "glass"
-	desc = "СВЯТОЙ ЛИСТ! Это много стекла."
+	desc = "ЁЛКИ-ЛИСТЫ! Сколько стекла."
 	singular_name = "glass sheet"
 	icon_state = "sheet-glass"
 	item_state = "sheet-glass"
@@ -221,7 +221,7 @@ GLOBAL_LIST_INIT(prglass_recipes, list ( \
 
 /obj/item/stack/sheet/plasmarglass
 	name = "reinforced plasma glass"
-	desc = "Лист стекла из плазмосиликатного сплава и стержневой матрицы. Он выглядит безнадежно прочным и почти пожаробезопасным!"
+	desc = "Лист стекла из плазмосиликатного сплава с решёткой из стержней. Выглядит непробиваемым и почти огнеупорным!"
 	singular_name = "reinforced plasma glass sheet"
 	icon_state = "sheet-prglass"
 	item_state = "sheet-prglass"
@@ -335,7 +335,7 @@ GLOBAL_LIST_INIT(plastitaniumglass_recipes, list(
 
 /obj/item/shard/titanium
 	name = "bright shard"
-	desc = "Ужасно выглядящий осколок стекла, наполненного титаном."
+	desc = "Угрожающий на вид осколок стекла с добавлением титана."
 	throwforce = 12
 	icon_state = "titaniumlarge"
 	item_state = "shard-titanium"
@@ -347,7 +347,7 @@ GLOBAL_LIST_INIT(plastitaniumglass_recipes, list(
 
 /obj/item/shard/plastitanium
 	name = "dark shard"
-	desc = "Ужасно выглядящий осколок плазменного стекла, наполненного титаном."
+	desc = "Угрожающий на вид осколок плазменного стекла с добавлением титана."
 	force = 7
 	throwforce = 12
 	icon_state = "plastitaniumlarge"

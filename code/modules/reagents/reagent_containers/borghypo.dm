@@ -168,7 +168,7 @@ Borg Hypospray
 
 /obj/item/reagent_containers/borghypo/clown/hacked
 	name = "laughter injector"
-	desc = "Делает команду такой счастливой, что они не работают!"
+	desc = "Делает членов экипажа такими счастливыми, что они перестают работать!"
 	reagent_ids = list(/datum/reagent/consumable/superlaughter)
 	accepts_reagent_upgrades = FALSE
 
@@ -256,7 +256,7 @@ Borg Shaker
 	accepts_reagent_upgrades = FALSE
 
 /obj/item/reagent_containers/borghypo/peace/hacked
-	desc = "В смерти все мирно!"
+	desc = "В смерти всё обретает покой!"
 	icon_state = "borghypo_s"
 	reagent_ids = list(/datum/reagent/peaceborg_confuse, /datum/reagent/peaceborg_tire, /datum/reagent/pax/peaceborg,
 					/datum/reagent/toxin/staminatoxin,/datum/reagent/toxin/sulfonal,/datum/reagent/toxin/sodium_thiopental,
@@ -265,6 +265,6 @@ Borg Shaker
 
 /obj/item/reagent_containers/borghypo/epi
 	name = "Stabilizer injector"
-	desc = "Усовершенствованный химический синтезатор и система инъекций, предназначенная для стабилизации пациентов."
+	desc = "Усовершенствованный химический синтезатор с системой инъекций для стабилизации состояния пациентов."
 	reagent_ids = list(/datum/reagent/medicine/epinephrine, /datum/reagent/medicine/insulin, /datum/reagent/medicine/potass_iodide)
 	accepts_reagent_upgrades = FALSE

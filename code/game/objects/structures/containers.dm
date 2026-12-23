@@ -16,12 +16,12 @@
 
 /obj/structure/shipping_container/deforest
 	name = "\improper DeForest Medical Corp. shipping container"
-	desc = "Транспортный контейнер стандартных размеров для перевозки грузов навалом. Этот из ДеФореста и, вероятно, несет медикаменты."
+	desc = "Транспортный контейнер стандартных размеров для перевозки больших партий груза. Этот от ДеФореста и, вероятно, содержит медицинские принадлежности."
 	icon_state = "deforest"
 
 /obj/structure/shipping_container/kahraman
 	name = "\improper Kahraman Heavy Industry shipping container"
-	desc = "Транспортный контейнер стандартных размеров для перевозки грузов навалом. Этот из Кахрамана, он усилен для перевозки руды."
+	desc = "Транспортный контейнер стандартных размеров для перевозки больших партий груза. Этот от Кахрамана, он усилен для перевозки руды."
 	icon_state = "kahraman"
 
 /obj/structure/shipping_container/kahraman/alt
@@ -29,17 +29,17 @@
 
 /obj/structure/shipping_container/kosmologistika
 	name = "\improper Kosmologistika shipping container"
-	desc = "Транспортный контейнер стандартных размеров для перевозки грузов навалом. Это от «Космологистики», логистической компании, принадлежащей и управляемой SSC."
+	desc = "Транспортный контейнер стандартных размеров для перевозки больших партий груза. Этот от «Космологистики», логистической компании во владении и под управлением SSC."
 	icon_state = "kosmologistika"
 
 /obj/structure/shipping_container/interdyne
 	name = "\improper Interdyne shipping container"
-	desc = "Транспортный контейнер стандартных размеров для перевозки грузов навалом. Это от Interdyne, частной фармацевтической компании. Вероятно, перевозил медицинские или исследовательские принадлежности."
+	desc = "Транспортный контейнер стандартных размеров для перевозки больших партий груза. Этот от Interdyne, частной фармацевтической компании. Вероятно, содержит медицинские или исследовательские принадлежности. Наверное."
 	icon_state = "interdyne"
 
 /obj/structure/shipping_container/nakamura
 	name = "\improper Nakamura Engineering shipping container"
-	desc = "Транспортный контейнер стандартных размеров для перевозки грузов навалом. Этот из Накамуры, предположительно для перевозки инструментов или тяжелого промышленного оборудования."
+	desc = "Транспортный контейнер стандартных размеров для перевозки больших партий груза. Этот от Накамуры, предположительно для перевозки инструментов или тяжелого промышленного оборудования."
 	icon_state = "nakamura"
 
 /obj/structure/shipping_container/nanotrasen
@@ -48,12 +48,12 @@
 	icon_state = "nanotrasen"
 /obj/structure/shipping_container/nthi
 	name = "\improper Nanotrasen Heavy Industries shipping container"
-	desc = "Транспортный контейнер стандартных размеров для перевозки грузов навалом. Это из НТХИ: горнодобывающего и перерабатывающего подразделения НаноТрейзена."
+	desc = "Транспортный контейнер стандартных размеров для перевозки больших партий груза. Этот от НТХИ: горнодобывающего и перерабатывающего подразделения НаноТрейзена."
 	icon_state = "nthi"
 
 /obj/structure/shipping_container/vitezstvi
 	name = "\improper Vítězství Arms shipping container"
-	desc = "Транспортный контейнер стандартных размеров для перевозки грузов навалом. Это из компании Vítězství Arms, которая с гордостью заявляет, что Vítězství Arms означает победу."
+	desc = "Транспортный контейнер стандартных размеров для перевозки больших партий груза. Этот от Vítězství Arms и гордо провозглашает, что оружие Vítězství означает победу."
 	icon_state = "vitezstvi"
 
 //Syndies

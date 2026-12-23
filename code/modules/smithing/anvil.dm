@@ -248,19 +248,19 @@
 					finisheditem.quality = min(currentquality, itemqualitymax)
 			switch(finisheditem.quality)
 				if(-1000 to -8)
-					finisheditem.desc =  "Кажется, это самый ужасно сделанный объект, который вы когда-либо видели."
+					finisheditem.desc =  "Пожалуй, это самая скверно сделанная вещь из всех, что вы когда-либо видели."
 				if(-8)
-					finisheditem.desc =  "Похоже, это второй самый ужасно сделанный объект, который вы когда-либо видели."
+					finisheditem.desc =  "Пожалуй, по скверности изготовления эта вещь уступает лишь одной из всех, что вы когда-либо видели."
 				if(-8 to 0)
-					finisheditem.desc =  "Это выглядит едва сносно, как... то, за что оно пытается сойти."
+					finisheditem.desc =  "С трудом сойдёт за... то, чем эта вещь пытается быть."
 				if(0)
-					finisheditem.desc =  "Выглядит совершенно средне."
+					finisheditem.desc =  "На вид совершенно заурядная работа."
 				if(0 to 5)
-					finisheditem.desc =  "Выглядит лучше, чем в среднем."
+					finisheditem.desc =  "На вид работа выше среднего качества."
 				if(6 to 8)
 					finisheditem.desc =  "Похоже, это шедевр."
 				if(9 to INFINITY)
-					finisheditem.desc =  "Это просто сияющая, легендарная вещь."
+					finisheditem.desc =  "Поистине блистательная работа, легендарное изделие."
 			var/stepexperience = currentsteps + finisheditem.quality
 			var/finalexperience = (150 *(stepexperience + finisheditem.quality))/5 //A total of 16x the amount of EXP at MAX, with a minimum gain of 150, Keep in mind that this is of course only possible with a max-tier anvil and an already insanely high level. Just makes earlier levels faster.
 			if(user.mind.skill_holder)

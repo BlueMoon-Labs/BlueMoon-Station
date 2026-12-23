@@ -13,12 +13,12 @@
 
 /obj/item/clothing/head/helmet/goner/fake
 	name = "trencher helmet replica"
-	desc = "Пластиковый шлем, покрытый фиолетовой краской. Защищает не хуже картонной коробки с надписью «Бомбоубежище»."
+	desc = "Пластиковый шлем, покрытый фиолетовой краской. Защищает не лучше картонной коробки с надписью «Бомбоубежище»."
 	armor_type = /datum/armor/none
 
 /obj/item/clothing/head/helmet/goner/fake/poly
 	name = "polychromic trencher helmet"
-	desc = "Пластиковый шлем с полихромным пятном. Защищает не хуже картонной коробки с надписью «Бомбоубежище»."
+	desc = "Пластиковый шлем с полихромным пятном. Защищает не лучше картонной коробки с надписью «Бомбоубежище»."
 	var/list/poly_colors = list("#D9D9D9")
 
 /obj/item/clothing/head/helmet/goner/fake/poly/ComponentInitialize()

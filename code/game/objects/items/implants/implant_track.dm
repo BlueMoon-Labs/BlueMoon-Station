@@ -1,13 +1,13 @@
 /obj/item/implant/tracking
 	name = "tracking implant"
-	desc = "Следите за этим."
+	desc = "Служит для отслеживания."
 	activated = FALSE
 	var/lifespan_postmortem = 10 MINUTES //for how many deciseconds after user death will the implant work?
 	var/allow_teleport = FALSE //will people implanted with this act as teleporter beacons?
 
 /obj/item/implant/tracking/c38
 	name = "TRAC implant"
-	desc = "Меньший следящий имплант, который подает питание всего на несколько минут."
+	desc = "Уменьшенный следящий имплант, заряда которого хватает лишь на несколько минут."
 	var/lifespan = 5 MINUTES //how many deciseconds does the implant last?
 	allow_teleport = TRUE
 
@@ -76,5 +76,5 @@
 
 /obj/item/implantcase/track
 	name = "implant case - 'Tracking'"
-	desc = "Стеклянный ящик с трекинговым имплантатом."
+	desc = "Стеклянный футляр со следящим имплантом."
 	imp_type = /obj/item/implant/tracking

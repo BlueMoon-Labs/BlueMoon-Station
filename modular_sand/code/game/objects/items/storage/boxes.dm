@@ -4,7 +4,7 @@
 
 /obj/item/storage/box/stockparts/alien
 	name = "box of alien stock parts"
-	desc = "Содержит множество деталей инопланетян."
+	desc = "Содержит разнообразные стандартные инопланетные детали."
 	icon_state = "alienbox"
 
 /obj/item/storage/box/stockparts/alien/PopulateContents()

@@ -20,7 +20,7 @@
 
 /datum/design/board/cargorequest
 	name = "Computer Design (Supply Request Console)"
-	desc = "Позволяет создавать печатные платы, используемые для создания консоли запросов на поставку."
+	desc = "Позволяет изготавливать платы для сборки консоли запросов на снабжение."
 	id = "cargorequest"
 	build_path = /obj/item/circuitboard/computer/cargo/request
 	category = list("Computer Boards")
@@ -36,7 +36,7 @@
 
 /datum/design/board/mining
 	name = "Computer Design (Outpost Status Display)"
-	desc = "Позволяет создавать печатные платы, используемые для создания консоли отображения статуса аванпоста."
+	desc = "Позволяет изготавливать платы для сборки консоли состояния аванпоста."
 	id = "mining"
 	build_path = /obj/item/circuitboard/computer/mining
 	category = list("Computer Boards")

@@ -1,6 +1,6 @@
 /obj/item/toy/plush
 	name = "plush"
-	desc = "Это специальный плюш-кодер, не укради."
+	desc = "Это особая плюшевая игрушка программиста. Не красть."
 	icon = 'icons/obj/plushes.dmi'
 	lefthand_file = 'icons/mob/inhands/misc/plushes-lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/misc/plushes-right.dmi'
@@ -545,7 +545,7 @@ GLOBAL_LIST_INIT(valid_plushie_paths, valid_plushie_paths())
 
 /obj/item/toy/plush/random
 	name = "Illegal plushie"
-	desc = "Что-то пиздец"
+	desc = "Какая-то пиздецовая хрень"
 	can_random_spawn = FALSE
 
 /obj/item/toy/plush/random/Initialize(mapload)
@@ -578,7 +578,7 @@ GLOBAL_LIST_INIT(valid_plushie_paths, valid_plushie_paths())
 
 /obj/item/toy/plush/plushvar
 	name = "ratvar plushie"
-	desc = "Очаровательная игрушка самого заводного юстициара с новым улучшенным пружинным механизмом."
+	desc = "Очаровательная плюшевая игрушка самого шестерёнчатого юстициара с новым улучшенным пружинным механизмом рук."
 	icon_state = "plushvar"
 	var/obj/item/toy/plush/narplush/clash_target
 	gender = MALE	//he's a boy, right?
@@ -664,7 +664,7 @@ GLOBAL_LIST_INIT(valid_plushie_paths, valid_plushie_paths())
 
 /obj/item/toy/plush/narplush
 	name = "\improper Nar'Sie plushie"
-	desc = "Маленькая мягкая кукла старшей богини Нар'Си. Кто подумал, что это хорошая детская игрушка?"
+	desc = "Маленькая мягкая кукла древней богини Нар'Си. Кто решил, что это хорошая детская игрушка?"
 	icon_state = "narplush"
 	var/clashing
 	var/is_invoker = TRUE
@@ -677,12 +677,12 @@ GLOBAL_LIST_INIT(valid_plushie_paths, valid_plushie_paths())
 		P.clash_of_the_plushies(src)
 
 /obj/item/toy/plush/narplush/hugbox
-	desc = "Маленькая мягкая кукла старшей богини Нар'Си. Кто подумал, что это хорошая детская игрушка? <b>Выглядит грустно.</b>"
+	desc = "Маленькая мягкая кукла древней богини Нар'Си. Кто решил, что это хорошая детская игрушка? <b>Выглядит грустной.</b>"
 	is_invoker = FALSE
 
 /obj/item/toy/plush/lizardplushie
 	name = "lizard plushie"
-	desc = "Очаровательная мягкая игрушка, напоминающая ящерицу."
+	desc = "Очаровательная мягкая игрушка в виде ящеролюда."
 	icon_state = "plushie_lizard"
 	attack_verb = list("clawed", "hissed", "tail slapped")
 	squeak_override = list('sound/weapons/slash.ogg' = 1)
@@ -699,20 +699,20 @@ GLOBAL_LIST_INIT(valid_plushie_paths, valid_plushie_paths())
 
 /obj/item/toy/plush/nukeplushie
 	name = "Operative Plushie"
-	desc = "Мягкая игрушка, напоминающая оперативника ядерного синдиката. Тег утверждает, что оперативники являются чисто вымышленными."
+	desc = "Мягкая игрушка в виде ядерного оперативника Синдиката. На бирке утверждается, что оперативники — чистый вымысел."
 	icon_state = "plushie_nuke"
 	attack_verb = list("shot", "nuked", "detonated")
 	squeak_override = list('sound/effects/hit_punch.ogg' = 1)
 
 /obj/item/toy/plush/nukeplushie/susplushie
 	name = "Suspect Plushie"
-	desc = "Мягкая игрушка, напоминающая сотрудника красной космической станции. На этикетке утверждается, что красный сотрудник — вымышленный человек."
+	desc = "Мягкая игрушка в виде красного сотрудника космической станции. На бирке утверждается, что красные сотрудники — чистый вымысел."
 	icon_state = "plushie_sus"
 	attack_verb = list("shot", "eat", "killed")
 
 /obj/item/toy/plush/nukeplushie/minisusplushie
 	name = "Mini Suspect Plushie"
-	desc = "Мягкая игрушка, напоминающая мини-сотрудника красной космической станции. На этикетке утверждается, что красный сотрудник — вымышленный человек."
+	desc = "Мягкая игрушка в виде маленького красного сотрудника космической станции. На бирке утверждается, что красные сотрудники — чистый вымысел."
 	icon_state = "plushie_minisus"
 	attack_verb = list("mini-shot", "mini-eat", "mini-killed")
 
@@ -795,7 +795,7 @@ GLOBAL_LIST_INIT(valid_plushie_paths, valid_plushie_paths())
 
 /obj/item/toy/plush/slimeplushie
 	name = "slime plushie"
-	desc = "Очаровательная мягкая игрушка, напоминающая слайм. Практически это просто хаки-мешок."
+	desc = "Очаровательная мягкая игрушка в виде слайма. По сути, просто мячик для сокса."
 	icon_state = "plushie_slime"
 	attack_verb = list("blorbled", "slimed", "absorbed", "glomped")
 	squeak_override = list('sound/effects/blobattack.ogg' = 1)
@@ -956,7 +956,7 @@ GLOBAL_LIST_INIT(valid_plushie_paths, valid_plushie_paths())
 
 /obj/item/toy/plush/drake
 	name = "drake plushie"
-	desc = "Огромный зверь из Лавалэнда превратился в ходовую плюшевую игрушку!"
+	desc = "Огромный зверь из Лаваленда, превращённый в плюшевую игрушку на продажу!"
 	icon_state = "drake"
 	attack_verb = list("bit", "devoured", "burned")
 
@@ -968,25 +968,25 @@ GLOBAL_LIST_INIT(valid_plushie_paths, valid_plushie_paths())
 
 /obj/item/toy/plush/box
 	name = "cardboard plushie"
-	desc = "Плюшевая коробка для игрушек, в ней хранится хлопок. Только злодей мог заложить бомбу в почтовую систему..."
+	desc = "Плюшевая игрушка-коробка с хлопковой набивкой. Только злодей станет отправлять бомбу по почте..."
 	icon_state = "box"
 	attack_verb = list("open", "closed", "packed", "hidden", "rigged", "bombed", "sent", "gave")
 
 /obj/item/toy/plush/slaggy
 	name = "slag plushie"
-	desc = "Кусок шлака с выпученными глазами и подтянутым ртом."
+	desc = "Кусок шлака с наклеенными бегающими глазками и нарисованным ртом."
 	icon_state = "slaggy"
 	attack_verb = list("melted", "refined", "stared")
 
 /obj/item/toy/plush/mr_buckety
 	name = "bucket plushie"
-	desc = "Ведро без ручки, с выпученными глазами и поджатым ртом."
+	desc = "Ведро без ручки, с наклеенными бегающими глазками и нарисованным ртом."
 	icon_state = "mr_buckety"
 	attack_verb = list("filled", "dumped", "stared")
 
 /obj/item/toy/plush/dr_scanny
 	name = "scanner plushie"
-	desc = "Старый устаревший сканер, модифицированный так, чтобы у него были выпученные глаза, рассвет на рту и сердце."
+	desc = "Старый устаревший сканер с наклеенными бегающими глазками, нарисованным ртом и сердечком."
 	icon_state = "dr_scanny"
 	attack_verb = list("scanned", "beeped", "stared")
 
@@ -1011,14 +1011,14 @@ GLOBAL_LIST_INIT(valid_plushie_paths, valid_plushie_paths())
 
 /obj/item/toy/plush/aiplush
 	name = "AI plushie"
-	desc = "Немного плюшевое игрушечное ядро ИИ... похоже оно неисправно."
+	desc = "Маленькое плюшевое ядро ИИ... похоже, оно неисправно."
 	icon_state = "malfai"
 	attack_verb = list("hacked", "detonated", "overloaded")
 	squeak_override = list('sound/machines/beep.ogg' = 9, 'sound/machines/buzz-two.ogg' = 1)
 
 /obj/item/toy/plush/snakeplushie
 	name = "snake plushie"
-	desc = "Очаровательная мягкая игрушка, напоминающая змею. Не путать с настоящим."
+	desc = "Очаровательная мягкая игрушка в виде змеи. Не путать с настоящей."
 	icon_state = "plushie_snake"
 	attack_verb = list("bitten", "hissed", "tail slapped")
 	squeak_override = list('modular_citadel/sound/voice/hiss.ogg' = 1)
@@ -1048,7 +1048,7 @@ GLOBAL_LIST_INIT(valid_plushie_paths, valid_plushie_paths())
 /obj/item/toy/plush/mammal/dog/fcorgi
 	name = "corgi plushie"
 	icon_state = "girlycorgi"
-	desc = "Очаровательная мягкая игрушка, напоминающая собачку. Этот носит розовую ленточку."
+	desc = "Очаровательная мягкая игрушка в виде собачки. Эта украшена розовой ленточкой."
 
 /obj/item/toy/plush/mammal/dog/borgi
 	name = "borgi plushie"
@@ -1064,7 +1064,7 @@ GLOBAL_LIST_INIT(valid_plushie_paths, valid_plushie_paths())
 
 /obj/item/toy/plush/bird
 	name = "bird plushie"
-	desc = "Очаровательный плюшевый мишка, напоминающий птичку."
+	desc = "Очаровательная плюшевая игрушка в виде авиана."
 	icon_state = "bird"
 	attack_verb = list("peeped", "beeped", "poofed")
 	squeak_override = list('modular_citadel/sound/voice/peep.ogg' = 1)
@@ -1072,7 +1072,7 @@ GLOBAL_LIST_INIT(valid_plushie_paths, valid_plushie_paths())
 
 /obj/item/toy/plush/sergal
 	name = "sergal plushie"
-	desc = "Очаровательный плюшевый мишка, напоминающий сагару."
+	desc = "Очаровательная плюшевая игрушка в виде сагару."
 	icon_state = "sergal"
 	squeak_override = list('modular_citadel/sound/voice/merp.ogg' = 1)
 	can_random_spawn = FALSE
@@ -1087,7 +1087,7 @@ GLOBAL_LIST_INIT(valid_plushie_paths, valid_plushie_paths())
 
 /obj/item/toy/plush/catgirl/fermis
 	name = "medcat plushie"
-	desc = "Ласковая мягкая игрушка, напоминающая некоего медицинского кота, в комплекте с виляющим хвостом на батарейках! Создается впечатление, что она подбадривает вас обрести счастье и быть добрым к людям."
+	desc = "Ласковая мягкая игрушка в виде одной знакомой медкошки, с виляющим хвостом на батарейках!! Кажется, она призывает вас искать счастье и быть добрее к людям."
 	icon_state = "fermis"
 	attack_verb = list("cuddled", "petpatted", "wigglepurred")
 	squeak_override = list('modular_citadel/sound/voice/merowr.ogg' = 1)
@@ -1183,10 +1183,10 @@ GLOBAL_LIST_INIT(valid_plushie_paths, valid_plushie_paths())
 	visible_message("<span class='warning'>[src] gruesomely mutilliates [victim], leaving nothing more than dust!</span>")
 	if(victim.snowflake_id) //Snowflake code for snowflake plushies.
 		set_snowflake_from_config(victim.snowflake_id)
-		desc += " Подожди, оно только что пошевелилось..?"
+		desc += " Постойте, это только что пошевелилось..?"
 	else
 		name = victim.name
-		desc = victim.desc + " Подожди, оно только что пошевелилось..?"
+		desc = victim.desc + " Постойте, это только что пошевелилось..?"
 		icon_state = victim.icon_state
 		item_state = victim.item_state
 		squeak_override = victim.squeak_override
@@ -1215,7 +1215,7 @@ GLOBAL_LIST_INIT(valid_plushie_paths, valid_plushie_paths())
 	..()
 	var/therapy_color = pick("green","blue","red", "orange", "purple", "yellow")
 	if(therapy_color)
-		desc += " Это [therapy_color]."
+		desc += " Её цвет — [therapy_color]."
 		icon_state = "therapy[therapy_color]"
 
 /obj/item/toy/plush/therapy/attack_self(mob/user)
@@ -1228,7 +1228,7 @@ GLOBAL_LIST_INIT(valid_plushie_paths, valid_plushie_paths())
 /// cube guy thing. beware, very silly
 /obj/item/toy/plush/cube
 	name = "Cubical plushie"
-	desc = "Это один странный плюшевый мишка."
+	desc = "Довольно странная на вид плюшевая игрушка."
 	icon = 'modular_sand/icons/obj/plushes.dmi'
 	icon_state = "cube"
 	lefthand_file = 'modular_sand/icons/mob/inhands/misc/plushes_lefthand.dmi'

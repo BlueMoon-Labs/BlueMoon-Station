@@ -146,7 +146,7 @@
 
 /obj/structure/trap/cult
 	name = "unholy trap"
-	desc = "Ловушка, наполненная нечестивой энергией. Думаешь, ты слышишь... щебетание?"
+	desc = "Ловушка, гудящая от нечестивой энергии. Кажется, вы слышите... стрекот?"
 	icon_state = "trap-cult"
 
 /obj/structure/trap/cult/trap_effect(mob/living/L)

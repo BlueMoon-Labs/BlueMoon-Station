@@ -5,7 +5,7 @@
  */
 /obj/item/circuit_component/mmi
 	display_name = "Man-Machine Interface"
-	desc = "Компонент, который позволяет MMI входить в оболочки для отправки выходных сигналов."
+	desc = "Компонент, позволяющий установить MMI в оболочку для отправки выходных сигналов."
 
 	/// The message to send to the MMI in the shell.
 	var/datum/port/input/message

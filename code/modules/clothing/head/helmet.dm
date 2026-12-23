@@ -349,7 +349,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/old
 	name = "degrading Helmet"
-	desc = "Стандартный защитный шлем. Из-за износа козырек шлема мешает пользователю видеть на большие расстояния."
+	desc = "Стандартный шлем СБ. Из-за износа визор шлема мешает пользователю видеть на большие расстояния."
 	tint = 2
 	dynamic_hair_suffix = ""
 	dynamic_fhair_suffix = ""
@@ -471,7 +471,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/swat
 	name = "\improper SWAT Helmet"
-	desc = "Чрезвычайно прочный, достойный космоса шлем с гнусным узором в красно-черные полосы."
+	desc = "Чрезвычайно прочный шлем, пригодный для работы в космосе, со зловещим узором в красно-чёрные полосы."
 	icon_state = "swatsyndie"
 	item_state = "swatsyndie"
 	can_flashlight = TRUE

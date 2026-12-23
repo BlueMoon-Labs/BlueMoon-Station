@@ -151,7 +151,7 @@
 "M" = (
 /obj/effect/mob_spawn/human/nanotrasensoldier,
 /obj/item/gun/ballistic/automatic/pistol/m1911{
-	desc = "Классический пистолет .45 с небольшим магазином, на нем выгравировано название «Саманта».";
+	desc = "Классический пистолет калибра .45 с небольшим магазином; на этом экземпляре выгравировано имя «Samantha».";
 	name = "Samantha"
 	},
 /obj/effect/decal/cleanable/blood,

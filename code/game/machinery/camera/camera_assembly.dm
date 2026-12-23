@@ -1,6 +1,6 @@
 /obj/item/wallframe/camera
 	name = "camera assembly"
-	desc = "Базовая конструкция камер НаноТрейзен-Always-Watching-You."
+	desc = "Базовая конструкция камер НаноТрейзен-Всегда-Следит-за-Тобой."
 	icon = 'icons/obj/machines/camera.dmi'
 	icon_state = "cameracase"
 	custom_materials = list(/datum/material/iron=400, /datum/material/glass=250)
@@ -9,7 +9,7 @@
 
 /obj/structure/camera_assembly
 	name = "camera assembly"
-	desc = "Базовая конструкция камер НаноТрейзен-Always-Watching-You."
+	desc = "Базовая конструкция камер НаноТрейзен-Всегда-Следит-за-Тобой."
 	icon = 'icons/obj/machines/camera.dmi'
 	icon_state = "camera1"
 	max_integrity = 150

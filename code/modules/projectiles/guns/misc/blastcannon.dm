@@ -1,6 +1,6 @@
 /obj/item/gun/blastcannon
 	name = "pipe gun"
-	desc = "Труба, приваренная к ложе орудия, с механическим спусковым крючком. В трубе есть отверстие вверху, и кажется, что в отверстии находится подпружиненное колесо."
+	desc = "Труба, приваренная к ружейной ложе, с механическим спусковым крючком. В отверстии в верхней части трубы, похоже, находится подпружиненное колёсико."
 	icon_state = "empty_blastcannon"
 	var/icon_state_loaded = "loaded_blastcannon"
 	item_state = "blastcannon_empty"
@@ -64,7 +64,7 @@
 		user.visible_message("<span class='warning'>[user] attaches [T] to [src]!</span>")
 		bomb = T
 		name = "blast cannon"
-		desc = "Самодельное устройство, используемое для концентрации энергии взрыва бомбы в узкой волне."
+		desc = "Самодельное устройство, направляющее энергию взрыва бомбы узким фронтом."
 		update_icon()
 		return TRUE
 	return ..()

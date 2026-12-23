@@ -440,15 +440,15 @@
 /obj/item/reagent_containers/food/drinks/sillycup,
 /obj/item/reagent_containers/food/drinks/sillycup,
 /obj/item/reagent_containers/food/drinks/beer{
-	desc = "Пиво рекламировалось как лучшее в космосе.";
+	desc = "Пиво, которое рекламируют как лучшее в космосе.";
 	name = "Masterbrand Beer"
 	},
 /obj/item/reagent_containers/food/drinks/beer{
-	desc = "Пиво рекламировалось как лучшее в космосе.";
+	desc = "Пиво, которое рекламируют как лучшее в космосе.";
 	name = "Masterbrand Beer"
 	},
 /obj/item/reagent_containers/food/drinks/beer{
-	desc = "Пиво рекламировалось как лучшее в космосе.";
+	desc = "Пиво, которое рекламируют как лучшее в космосе.";
 	name = "Masterbrand Beer"
 	},
 /obj/item/reagent_containers/food/drinks/beer/light,
@@ -507,7 +507,7 @@
 /area/virtual_domain/fullbright)
 "yi" = (
 /obj/structure/sink/kitchen/directional/west{
-	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink"
 	},
 /turf/open/floor/wood,
@@ -896,7 +896,7 @@
 /area/virtual_domain/fullbright)
 "OW" = (
 /obj/structure/sink/kitchen/directional/east{
-	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink"
 	},
 /turf/open/floor/pod/light,

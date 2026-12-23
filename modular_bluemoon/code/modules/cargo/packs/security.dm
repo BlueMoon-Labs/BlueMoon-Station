@@ -23,7 +23,7 @@
 
 /datum/supply_pack/security/helmets/special
 	name = "Special Helmet Crate"
-	desc = "Содержит три ящика для специальных шлемов с устройствами ПНВ. Для открытия требуется доступ безопасности."
+	desc = "Содержит три специальных шлема с ПНВ. Для открытия требуется доступ службы безопасности."
 	cost = 4000
 	contains = list(/obj/item/clothing/head/helmet/nvg,
 					/obj/item/clothing/head/helmet/nvg,

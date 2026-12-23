@@ -76,7 +76,7 @@
 		icon_state = "terror_princess1"
 		icon_living = "terror_princess1"
 		icon_dead = "terror_princess1_dead"
-	desc = "Огромный паук. Он выглядит на удивление милым и пушистым, а большую часть его тела покрывает мягкая розовая шерсть."
+		desc = "Огромный паук. Он выглядит на удивление милым и пушистым, а большую часть его тела покрывает мягкая розовая шерсть."
 	else if(brood_count < (spider_max_children /2))
 		icon_state = "terror_princess2"
 		icon_living = "terror_princess2"

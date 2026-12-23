@@ -42,7 +42,7 @@
 
 /datum/blackmarket_item/weapon/smoke_grenade
 	name = "Smoke Grenade"
-	desc = "Используется для затемнения большой площади густым дымом."
+	desc = "Используется, чтобы скрыть большую область за густым дымом."
 	item = /obj/item/grenade/smokebomb
 	price_min = 100
 	price_max = 300

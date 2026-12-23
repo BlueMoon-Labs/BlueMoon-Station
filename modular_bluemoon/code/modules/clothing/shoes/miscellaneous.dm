@@ -78,7 +78,7 @@
 
 /obj/item/clothing/shoes/yun_sneakers
 	name = "Strange Sneakers"
-	desc = "средние кроссовки. Или нет"
+	desc = "Обычные кроссовки. Или нет."
 	icon = 'modular_bluemoon/icons/obj/clothing/shoes.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/shoes.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/shoes_digi.dmi'

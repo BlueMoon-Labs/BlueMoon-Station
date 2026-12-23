@@ -5,7 +5,7 @@
  */
 /obj/item/shell
 	name = "assembly"
-	desc = "Сборка корпуса, которую можно выполнить, закрутив ее."
+	desc = "Заготовка оболочки. Сборку можно завершить отвёрткой."
 	icon = 'icons/obj/wiremod.dmi'
 	var/shell_to_spawn
 	var/screw_delay = 3 SECONDS

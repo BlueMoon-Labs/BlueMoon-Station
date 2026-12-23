@@ -66,7 +66,7 @@
 
 /obj/structure/spawner/mining/basilisk
 	name = "basilisk den"
-	desc = "В логово, где гнездо василисков, принесите шубу."
+	desc = "Логово с гнездом василисков. Захватите пальто."
 	mob_types = list(/mob/living/simple_animal/hostile/asteroid/basilisk)
 
 /obj/structure/spawner/mining/wumborian

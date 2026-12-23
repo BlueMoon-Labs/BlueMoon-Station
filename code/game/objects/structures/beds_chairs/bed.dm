@@ -266,7 +266,7 @@
 
 /obj/structure/bed/alien
 	name = "resting contraption"
-	desc = "Это похоже на изобретения с Земли. Могут ли инопланетяне украсть наши технологии?"
+	desc = "Это похоже на изобретения с Земли. Неужели инопланетяне воруют наши технологии?"
 	icon_state = "abed"
 
 //Double Beds, for luxurious sleeping, i.e. the captain and maybe heads- Do use this for ERP

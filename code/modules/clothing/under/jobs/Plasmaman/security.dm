@@ -1,6 +1,6 @@
 /obj/item/clothing/under/plasmaman/security
 	name = "security plasma envirosuit"
-	desc = "Костюм сдерживания плазмамена, предназначенный для сотрудников службы безопасности и обеспечивающий ограниченную дополнительную защиту."
+	desc = "Герметичный костюм для плазмаменов — сотрудников службы безопасности, обеспечивающий небольшую дополнительную защиту."
 	icon_state = "security_envirosuit"
 	item_state = "security_envirosuit"
 	armor_type = /datum/armor/under_security
@@ -9,7 +9,7 @@
 
 /obj/item/clothing/under/plasmaman/security/warden
 	name = "warden plasma envirosuit"
-	desc = "Защитный костюм плазмамена, предназначенный для надзирателя, с добавлением белых полос, чтобы отличать его от других сотрудников службы безопасности."
+	desc = "Герметичный костюм для плазмамена-смотрителя. Белые полосы позволяют отличить его от других сотрудников службы безопасности."
 	icon_state = "warden_envirosuit"
 	item_state = "warden_envirosuit"
 

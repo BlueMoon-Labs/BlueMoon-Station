@@ -13,7 +13,7 @@
 	righthand_file = 'icons/mob/inhands/misc/devices_righthand.dmi'
 	icon = 'icons/obj/device.dmi'
 	name = "control wand"
-	desc = "Пульт для управления набором шлюзов."
+	desc = "Пульт для управления группой шлюзов."
 	w_class = WEIGHT_CLASS_TINY
 	drop_sound = 'sound/items/door_remote/door_remote_drop1.ogg'
 	pickup_sound = 'sound/items/door_remote/door_remote_pick_up1.ogg'
@@ -202,14 +202,14 @@
 
 /obj/item/door_remote/omni
 	name = "omni door remote"
-	desc = "Эта управляющая палочка может получить доступ к любой двери на станции."
+	desc = "Этот пульт может управлять любой дверью на станции."
 	department = "omni"
 	region_access = 0
 	our_domain = list(/area)
 
 /obj/item/door_remote/captain
 	name = "command door remote"
-	desc = "Пульт для управления командными шлюзами."
+	desc = "Пульт для управления шлюзами командования."
 	department = "command"
 	region_access = 7
 	our_domain = list(/area/command)
@@ -234,7 +234,7 @@
 
 /obj/item/door_remote/head_of_security
 	name = "security door remote"
-	desc = "Пульт для управления охранными шлюзами."
+	desc = "Пульт для управления шлюзами службы безопасности."
 	department = "security"
 	region_access = 2
 	extra_access = list(ACCESS_HOS)
@@ -256,7 +256,7 @@
 
 /obj/item/door_remote/head_of_personnel
 	name = "service door remote"
-	desc = "Пульт для управления сервисными шлюзами."
+	desc = "Пульт для управления шлюзами сервисного отдела."
 	department = "civilian"
 	region_access = 1
 	extra_access = list(ACCESS_HOP)

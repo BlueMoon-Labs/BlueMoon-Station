@@ -46,7 +46,7 @@
 
 /obj/item/clothing/mask/gas/atmos/lfwb
 	name = "gas mask"
-	desc = "Маска, закрывающая лицо, которую можно подключить к источнику воздуха. фильтрует вредные газы из воздуха."
+	desc = "Маска, закрывающая лицо, которую можно подключить к источнику воздуха. Отфильтровывает вредные газы из воздуха."
 	icon = 'modular_bluemoon/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/masks.dmi'
 	mutantrace_variation = STYLE_MUZZLE|STYLE_NO_ANTHRO_ICON

@@ -6308,7 +6308,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "Знак, предупреждающий об опасных частицах или газах в воздухе и предписывающий носить внутренние средства.";
+	desc = "Знак предупреждает об опасных частицах или газах в воздухе и предписывает пользоваться автономной системой дыхания.";
 	pixel_x = -32
 	},
 /obj/effect/turf_decal/stripes/yellow/line{
@@ -6346,7 +6346,7 @@
 "brb" = (
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/dark,
 /area/service/kitchen/coldroom)
@@ -7314,7 +7314,7 @@
 "bAx" = (
 /obj/vehicle/sealed/mecha/working/ripley{
 	name = "APLU Big Bess";
-	desc = "Больной, старый, перепрофилированный грузовой самосвал."
+	desc = "Старый разваливающийся грузовой транспорт, переделанный под новые задачи."
 	},
 /obj/effect/decal/cleanable/wrapping,
 /obj/machinery/light/small/directional/east,
@@ -7825,7 +7825,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /obj/structure/fans/tiny,
 /turf/open/floor/plasteel/textured,
@@ -8942,7 +8942,7 @@
 	dir = 8
 	},
 /obj/machinery/vending/medical/syndicate_access/cybersun{
-	desc = "Передовой поставщик медицинских препаратов, как рекреационных, так и медицинских. Говорят, что его спасли от старого списанного Cybersun Cruiser.";
+	desc = "Продвинутый торговый автомат, выдающий медицинские препараты — как рекреационные, так и лечебные. Говорят, его сняли со старого списанного крейсера Cybersun.";
 	name = "\improper SyndiMed ++"
 	},
 /turf/open/floor/plasteel/white,
@@ -9542,7 +9542,7 @@
 	pixel_y = -32;
 	icon_state = "psychology";
 	name = "Psychology sign";
-	desc = "Табличка, обозначающая место, где работает психолог. Вероятно, они помогут вам разобраться в голове."
+	desc = "Табличка у кабинета психолога. Возможно, там помогут привести мысли в порядок."
 	},
 /obj/effect/turf_decal/trimline/blue/filled/line{
 	dir = 10
@@ -10062,7 +10062,7 @@
 /obj/structure/closet/crate/engineering{
 	welded = 1;
 	name = "nakamura engineering crate";
-	desc = "Ящик от Nakamura Engineering, скорее всего, содержащий инженерные материалы или мод-ядра."
+	desc = "Ящик от Nakamura Engineering, скорее всего, с инженерными припасами или ядрами МОД-костюмов."
 	},
 /obj/effect/spawner/lootdrop/maintenance/three,
 /obj/machinery/light/small/directional/south,
@@ -14526,7 +14526,7 @@
 "cWG" = (
 /obj/structure/sign/departments/science{
 	name = "Genetics sign";
-	desc = "Знак, обозначающий область, где исследуются области генетики.";
+	desc = "Знак, обозначающий зону, где изучают генетику.";
 	pixel_y = 32
 	},
 /obj/structure/chair/stool/directional/west,
@@ -15696,7 +15696,7 @@
 /obj/machinery/computer/secure_data,
 /obj/machinery/computer/security/telescreen{
 	name = "security camera monitor";
-	desc = "Телекран, который подключается к сети камер станции.";
+	desc = "Телеэкран, подключённый к сети камер станции.";
 	network = list("ss13");
 	pixel_y = 32
 	},
@@ -15848,7 +15848,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
+	desc = "Старомодный настенный календарь. С современными технологиями он, может, и устарел, но офис всё ещё трудно представить без него.";
 	pixel_y = 32
 	},
 /turf/open/floor/carpet/green,
@@ -16612,7 +16612,7 @@
 "dqp" = (
 /obj/structure/closet/crate/freezer{
 	name = "Donk Co. fridge";
-	desc = "Холодильник марки Donk Co. сохранит свежесть ваших карманов и пенопластовых боеприпасов!"
+	desc = "Холодильник марки Donk Co.; сохраняет свежесть донкпокетов и пенопластовых боеприпасов!"
 	},
 /obj/item/storage/box/donkpockets,
 /obj/item/reagent_containers/food/snacks/pizza/donkpocket,
@@ -19176,7 +19176,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
+	desc = "Старомодный настенный календарь. С современными технологиями он, может, и устарел, но офис всё ещё трудно представить без него.";
 	pixel_y = 32
 	},
 /obj/structure/table/wood,
@@ -19781,7 +19781,7 @@
 /obj/structure/sign/basic{
 	icon_state = "telecomms";
 	name = "Telecommunications sign";
-	desc = "Знак, обозначающий место, где хранятся радиостанции и серверы NTnet.";
+	desc = "Табличка обозначает зону, где расположены серверы станционной радиосвязи и NTnet.";
 	pixel_x = -32
 	},
 /turf/open/floor/plasteel,
@@ -24737,7 +24737,7 @@
 /area/engineering/atmos/mix)
 "eTv" = (
 /obj/structure/mecha_wreckage/durand{
-	desc = "Остатки того, что когда-то было Дюраном, созданным Синдикатом. Название «Китайский молоток» написано на корпусе маркером.";
+	desc = "Остатки изготовленного Синдикатом Дюранда. На корпусе маркером написано имя «china mauler».";
 	name = "old mech wreckage"
 	},
 /turf/open/floor/plating/asteroid/snow/icemoon,
@@ -25033,7 +25033,7 @@
 /area/security/eva)
 "eXz" = (
 /obj/item/stack/sheet/animalhide/lizard{
-	desc = "Земля-оползень, земля-оползень...";
+	desc = "Оползззни, оползззни...";
 	name = "Tanks-The-Floor"
 	},
 /turf/open/floor/plating,
@@ -25047,7 +25047,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
+	desc = "Старомодный настенный календарь. С современными технологиями он, может, и устарел, но офис всё ещё трудно представить без него.";
 	pixel_y = 32
 	},
 /obj/machinery/camera{
@@ -25316,7 +25316,7 @@
 "fak" = (
 /obj/machinery/light_switch/directional/west,
 /obj/machinery/disposal/bin{
-	desc = "Пневматическая установка для утилизации отходов. Этот ведет в морг.";
+	desc = "Пневматическая установка утилизации отходов. Эта ведёт в морг.";
 	name = "corpse disposal"
 	},
 /obj/structure/disposalpipe/trunk,
@@ -28399,7 +28399,7 @@
 "fFj" = (
 /obj/structure/disposalpipe/trunk,
 /obj/structure/disposaloutlet{
-	desc = "Выход для пневматической системы утилизации. Кажется, этот предназначен для быстрого уничтожения трупов.";
+	desc = "Выход пневматической системы утилизации. Этот, похоже, предназначен для быстрой утилизации трупов.";
 	dir = 1;
 	name = "rapid corpse mover 9000"
 	},
@@ -30212,7 +30212,7 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/dark,
 /area/tcommsat/computer)
@@ -31792,7 +31792,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
+	desc = "Обычные настенные часы. Идеально подходят, чтобы смотреть на них вместо работы.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel,
@@ -32408,7 +32408,7 @@
 /area/science/robotics/lab)
 "gxC" = (
 /obj/machinery/disposal/bin{
-	desc = "Пневматическая установка для утилизации отходов. Этот ведет к замерзшей поверхности Луны.";
+	desc = "Пневматическая установка утилизации отходов. Эта ведёт на замёрзшую поверхность луны.";
 	name = "deathsposal unit"
 	},
 /obj/structure/disposalpipe/trunk{
@@ -33078,7 +33078,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "Знак, предупреждающий об опасных частицах или газах в воздухе и предписывающий носить внутренние средства.";
+	desc = "Знак предупреждает об опасных частицах или газах в воздухе и предписывает пользоваться автономной системой дыхания.";
 	pixel_x = -32
 	},
 /obj/item/clothing/suit/hooded/wintercoat,
@@ -33804,7 +33804,7 @@
 /area/command/heads_quarters/rd)
 "gLE" = (
 /obj/machinery/vending/games{
-	desc = "Продает вещи, с которыми Командующему, вероятно, не понравится, если вы возитесь с ними вместо своей работы...";
+	desc = "Продаёт вещи, возню с которыми вместо работы командир вряд ли оценит...";
 	onstation = 0
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -34584,7 +34584,7 @@
 	pixel_y = 32;
 	icon_state = "bodysposal";
 	name = "DISPOSAL: LEADS TO MORGUE sign";
-	desc = "Предупреждающий знак с надписью «УТИЛИЗАЦИЯ: ВЕДЕТ В МОРГ»."
+	desc = "Предупреждающий знак с надписью «УТИЛИЗАЦИЯ: ВЕДЁТ В МОРГ»."
 	},
 /turf/open/floor/plasteel/white,
 /area/medical/surgery)
@@ -36118,7 +36118,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
+	desc = "Обычные настенные часы. Идеально подходят, чтобы смотреть на них вместо работы.";
 	pixel_y = 32
 	},
 /turf/open/floor/wood,
@@ -38227,7 +38227,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
+	desc = "Старомодный настенный календарь. С современными технологиями он, может, и устарел, но офис всё ещё трудно представить без него.";
 	pixel_y = 32
 	},
 /turf/open/floor/wood,
@@ -43283,7 +43283,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /obj/structure/fans/tiny,
 /turf/open/floor/plasteel/textured,
@@ -44075,7 +44075,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "Знак, предупреждающий об опасных частицах или газах в воздухе и предписывающий носить внутренние средства.";
+	desc = "Знак предупреждает об опасных частицах или газах в воздухе и предписывает пользоваться автономной системой дыхания.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/white,
@@ -44187,7 +44187,7 @@
 	pixel_y = 32;
 	dir = 1;
 	name = "Conway's The Game Of Life plaque";
-	desc = "Мемориальная доска, подробно рассказывающая об историческом значении «Игры жизни» в области информатики и о том, что фреска под ногами представляет собой изображение игры в действии."
+	desc = "Табличка подробно рассказывает об историческом значении игры «Жизнь» для информатики и поясняет, что изображение под ногами показывает эту игру в действии."
 	},
 /turf/open/floor/plasteel,
 /area/command/heads_quarters/rd)
@@ -44495,7 +44495,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "Знак, предупреждающий об опасных частицах или газах в воздухе и предписывающий носить внутренние средства.";
+	desc = "Знак предупреждает об опасных частицах или газах в воздухе и предписывает пользоваться автономной системой дыхания.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -45311,7 +45311,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plating,
 /area/service/kitchen/coldroom)
@@ -51618,7 +51618,7 @@
 /obj/structure/table,
 /obj/machinery/computer/security/telescreen{
 	name = "research telescreen";
-	desc = "Телекран с доступом к сети камер исследовательского отдела.";
+	desc = "Телеэкран с доступом к сети камер исследовательского отдела.";
 	network = list("rd")
 	},
 /obj/effect/turf_decal/tile/red/half/contrasted{
@@ -52255,7 +52255,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
+	desc = "Обычные настенные часы. Идеально подходят, чтобы смотреть на них вместо работы.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel,
@@ -52434,7 +52434,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
+	desc = "Обычные настенные часы. Идеально подходят, чтобы смотреть на них вместо работы.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel,
@@ -53703,7 +53703,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/science/xenobio,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/freezer,
 /area/science/xenobiology)
@@ -55378,7 +55378,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
+	desc = "Обычные настенные часы. Идеально подходят, чтобы смотреть на них вместо работы.";
 	pixel_x = 32
 	},
 /turf/open/floor/plasteel,
@@ -55757,7 +55757,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
+	desc = "Старомодный настенный календарь. С современными технологиями он, может, и устарел, но офис всё ещё трудно представить без него.";
 	pixel_y = 32
 	},
 /obj/machinery/cryopod/tele,
@@ -57957,7 +57957,7 @@
 	pixel_y = -32;
 	icon_state = "bodysposal";
 	name = "DISPOSAL: LEADS TO MORGUE sign";
-	desc = "Предупреждающий знак с надписью «УТИЛИЗАЦИЯ: ВЕДЕТ В МОРГ»."
+	desc = "Предупреждающий знак с надписью «УТИЛИЗАЦИЯ: ВЕДЁТ В МОРГ»."
 	},
 /turf/open/floor/plasteel/white,
 /area/medical/surgery/room_b)
@@ -67511,7 +67511,7 @@
 	pixel_y = 32;
 	dir = 1;
 	name = "Devil's Tooth Plaque";
-	desc = "Мемориальная доска в память о падших душах, которым пришлось умереть, прокладывая туннель в этом сегменте замерзшей ледяной планеты, который его окружает. Он назван «Зуб Дьявола», потому что те, кто отдал здесь свою жизнь, наверняка думали, что попали в ад."
+	desc = "Мемориальная доска в память о погибших при прокладке этого участка тоннеля в окружающей ледяной толще замёрзшей планеты. Он назван «Зуб Дьявола», потому что отдавшие здесь жизнь наверняка думали, что попали в ад."
 	},
 /turf/open/floor/plating/asteroid/snow/icemoon,
 /area/icemoon/underground/explored)
@@ -69154,7 +69154,7 @@
 /obj/machinery/door/airlock/freezer,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/freezer/coldroom,
 /area/security/prison/mess)
@@ -70063,7 +70063,7 @@
 /obj/structure/table,
 /obj/machinery/computer/security/telescreen{
 	name = "isolation cell monitor";
-	desc = "Телеэкран, подключаемый к сети камер изоляционных камер.";
+	desc = "Телеэкран, подключённый к сети видеокамер изоляторов.";
 	network = list("isolation");
 	pixel_y = -32
 	},
@@ -74687,7 +74687,7 @@
 "oSd" = (
 /obj/effect/spawner/structure/window/plastitanium,
 /obj/machinery/door/firedoor/window{
-	desc = "Второе окно, которое выдвигается, когда исходное окно разбито, и предназначено для защиты от повреждений корпуса. Поистине гениальная работа инженеров Cybersun."
+	desc = "Второе окно, которое выдвигается, если первое разбито, защищая от разгерметизации корпуса. Поистине гениальная работа инженеров Cybersun."
 	},
 /turf/open/floor/plating,
 /area/ruin/icemoon/unpowered/glacier/outsidestorage)
@@ -74900,7 +74900,7 @@
 	dir = 4
 	},
 /obj/machinery/vending/medical/syndicate_access/cybersun{
-	desc = "Передовой поставщик медицинских препаратов, как рекреационных, так и медицинских. Говорят, что его спасли от старого списанного Cybersun Cruiser.";
+	desc = "Продвинутый торговый автомат, выдающий медицинские препараты — как рекреационные, так и лечебные. Говорят, его сняли со старого списанного крейсера Cybersun.";
 	name = "\improper SyndiMed ++"
 	},
 /turf/open/floor/plasteel/white,
@@ -78398,7 +78398,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "Знак, предупреждающий об опасных частицах или газах в воздухе и предписывающий носить внутренние средства.";
+	desc = "Знак предупреждает об опасных частицах или газах в воздухе и предписывает пользоваться автономной системой дыхания.";
 	pixel_x = -32
 	},
 /turf/open/floor/plating,
@@ -80039,7 +80039,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
+	desc = "Обычные настенные часы. Идеально подходят, чтобы смотреть на них вместо работы.";
 	pixel_y = 32
 	},
 /obj/effect/turf_decal/box,
@@ -80780,7 +80780,7 @@
 	pixel_x = -32;
 	icon_state = "lawyer";
 	name = "Legal Department sign";
-	desc = "Знак, обозначающий место, где работают юристы, подайте заявку здесь на урегулирование хлыстовой травмы при прилете."
+	desc = "Табличка у кабинета юристов. Здесь можно подать заявление на компенсацию хлыстовой травмы от шаттла прибытия."
 	},
 /turf/open/floor/plasteel,
 /area/hallway/primary/central/fore)
@@ -81063,7 +81063,7 @@
 "qeI" = (
 /obj/structure/table/wood,
 /obj/item/reagent_containers/food/drinks/mug/coco{
-	desc = "Все еще жарко!";
+	desc = "Всё ещё горячее!";
 	pixel_x = -4;
 	pixel_y = 4
 	},
@@ -81125,7 +81125,7 @@
 	pixel_x = 2;
 	pixel_y = 3;
 	name = "Internal Affairs records";
-	desc = "Плотно составленная стопка документов внутренних дел, документирующих различные расследования, проверки и дисциплинарные разбирательства, тщательно отредактированных под руководством Центрального командования."
+	desc = "Плотная стопка документов внутренних дел: расследования, проверки и дисциплинарные разбирательства, тщательно вымаранные по распоряжению Центрального командования."
 	},
 /obj/item/flashlight/lamp{
 	pixel_x = -6;
@@ -82360,7 +82360,7 @@
 "qrQ" = (
 /obj/structure/table/glass,
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/structure/window/reinforced{
@@ -86946,7 +86946,7 @@
 	dir = 1
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления генетическими дверями.";
+	desc = "Пульт дистанционного управления дверями отдела генетики.";
 	id = "GeneticsDoor";
 	name = "Genetics Exit Button";
 	normaldoorcontrol = 1;
@@ -95275,7 +95275,7 @@
 /mob/living/simple_animal/pet/dog/pug{
 	name = "McGriff";
 	real_name = "McGriff";
-	desc = "Эта собака может сказать, что здесь что-то пахнет, и это ПРЕСТУПЛЕНИЕ!"
+	desc = "Этот пёс чует, что здесь чем-то пахнет, и это ПРЕСТУПЛЕНИЕ!"
 	},
 /turf/open/floor/plasteel/showroomfloor,
 /area/security/warden)
@@ -96023,7 +96023,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/science/rd,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/dark,
 /area/science/server)
@@ -96705,7 +96705,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "Знак, предупреждающий об опасных частицах или газах в воздухе и предписывающий носить внутренние средства.";
+	desc = "Знак предупреждает об опасных частицах или газах в воздухе и предписывает пользоваться автономной системой дыхания.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/rivets,
@@ -97082,7 +97082,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
+	desc = "Старомодный настенный календарь. С современными технологиями он, может, и устарел, но офис всё ещё трудно представить без него.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel,
@@ -99840,7 +99840,7 @@
 	icon = 'icons/obj/stationobjs.dmi';
 	icon_state = "minibar";
 	name = "skeletal minibar";
-	desc = "Погремите меня, выпивка!"
+	desc = "Разрази мою выпивку!"
 	},
 /turf/open/floor/plasteel/grimy,
 /area/service/chapel/office)
@@ -102813,7 +102813,7 @@
 /area/engineering/atmos)
 "uuP" = (
 /obj/machinery/disposal/bin{
-	desc = "Пневматическая установка для утилизации отходов. Этот ведет в морг.";
+	desc = "Пневматическая установка утилизации отходов. Эта ведёт в морг.";
 	name = "corpse disposal"
 	},
 /obj/structure/disposalpipe/trunk{
@@ -103867,7 +103867,7 @@
 /obj/item/storage/box/rndboards{
 	pixel_y = 4;
 	name = "machine board set box";
-	desc = "Коробка, содержащая набор различных машинных плат среднего размера."
+	desc = "Коробка с набором среднего размера из различных плат для машин."
 	},
 /obj/effect/turf_decal/bot/white,
 /obj/effect/turf_decal/trimline/purple/filled/line{
@@ -105088,7 +105088,7 @@
 /area/command/heads_quarters/ntr)
 "uSB" = (
 /obj/machinery/chem_master/condimaster{
-	desc = "Выглядит как подделка химика. Возможно, пригодится для разделения жидкостей при точном смешивании напитков. Также дозирует приправы.";
+	desc = "Похоже на подделку химмастера. Может пригодиться для точного смешивания напитков и разделения жидкостей. Также выдаёт приправы.";
 	name = "HoochMaster Deluxe"
 	},
 /obj/effect/turf_decal/tile/neutral/fourcorners,
@@ -107885,7 +107885,7 @@
 /obj/structure/sign/warning{
 	icon_state = "yessmoking";
 	name = "YES SMOKING sign";
-	desc = "Предупреждающий знак с надписью «ДА КУРИТЬ».";
+	desc = "Предупреждающий знак с надписью «ДА, КУРИТЬ».";
 	pixel_x = -32;
 	pixel_y = -16
 	},
@@ -109729,7 +109729,7 @@
 	dir = 8
 	},
 /obj/machinery/chem_master/condimaster{
-	desc = "Используется для отделения жидкостей – полезен для очистки растительных экстрактов. Также дозирует приправы.";
+	desc = "Используется для разделения жидкостей — полезно при очистке растительных экстрактов. Также выдаёт приправы.";
 	name = "SapMaster XP"
 	},
 /turf/open/floor/plasteel,
@@ -110469,7 +110469,7 @@
 /obj/structure/sign/departments{
 	icon_state = "aiupload";
 	name = "AI Upload sign";
-	desc = "Знак, обозначающий зону, где в ИИ станции загружаются законы и киборги.";
+	desc = "Знак обозначает зону, где законы загружаются в ИИ станции и киборгов.";
 	pixel_y = -32
 	},
 /obj/effect/turf_decal/tile/blue/half/contrasted,
@@ -110844,7 +110844,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plating,
 /area/service/kitchen/coldroom)
@@ -113995,7 +113995,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "Это настенный календарь старой школы. Конечно, современные технологии могут устареть, но офис без них по-прежнему трудно представить.";
+	desc = "Старомодный настенный календарь. С современными технологиями он, может, и устарел, но офис всё ещё трудно представить без него.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel,
@@ -117382,7 +117382,7 @@
 /area/maintenance/starboard/fore)
 "xmF" = (
 /mob/living/simple_animal/hostile/retaliate/goat{
-	desc = "Не известны своим приятным нравом. Этот кажется немного более выносливым к холоду.";
+	desc = "Не отличается покладистым нравом. Этот экземпляр чуть лучше переносит холод.";
 	name = "Snowy Pete";
 	minbodytemp = 150;
 	atmos_requirements = list("min_oxy" = 1, "max_oxy" = 0, "min_tox" = 0, "max_tox" = 1, "min_co2" = 0, "max_co2" = 5, "min_n2" = 0, "max_n2" = 0)
@@ -120860,7 +120860,7 @@
 	icon_state = "rail"
 	},
 /obj/structure/closet/crate/miningcar{
-	desc = "Используется для быстрой транспортировки свежих продуктов на кухню. Просто дайте этому толчок.";
+	desc = "Используется для быстрой доставки свежих продуктов на кухню. Просто толкни.";
 	name = "delivery cart"
 	},
 /obj/item/storage/bag/plants,
@@ -121724,7 +121724,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "Знак, предупреждающий об опасных газах в воздухе и предписывающий носить внутренние средства.";
+	desc = "Знак предупреждает об опасных газах в воздухе и предписывает пользоваться автономной системой дыхания.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -121878,7 +121878,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "Это обычные настенные часы. Идеально подходит для просмотра вместо работы.";
+	desc = "Обычные настенные часы. Идеально подходят, чтобы смотреть на них вместо работы.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/cafeteria,

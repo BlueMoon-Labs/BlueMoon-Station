@@ -3612,7 +3612,7 @@
 /area/awaymission/snowdin/cave/cavern)
 "in" = (
 /mob/living/simple_animal/hostile/netherworld/blankbody{
-	desc = "Это Калеб Рид, но их плоть имеет пепельный оттенок, а на лице нет черт, если не считать жуткой улыбки.";
+	desc = "Это Калеб Рид, но его плоть по фактуре напоминает пепел, а лицо лишено черт, кроме жуткой улыбки.";
 	name = "Caleb Reed"
 	},
 /turf/open/floor/engine/cult{
@@ -4429,7 +4429,7 @@
 /area/awaymission/snowdin/outside)
 "jO" = (
 /mob/living/simple_animal/hostile/netherworld/blankbody{
-	desc = "Это Джейкоб Ульман, но их плоть имеет пепельный оттенок, а на лице нет черт, если не считать жуткой улыбки.";
+	desc = "Это Джейкоб Ульман, но его плоть по фактуре напоминает пепел, а лицо лишено черт, кроме жуткой улыбки.";
 	name = "Jacob Ullman"
 	},
 /turf/open/floor/engine/cult{
@@ -8815,7 +8815,7 @@
 /area/awaymission/snowdin/cave)
 "ty" = (
 /mob/living/simple_animal/hostile/netherworld/blankbody{
-	desc = "Это Калеб Рид, но их плоть имеет пепельный оттенок, а на лице нет черт, если не считать жуткой улыбки.";
+	desc = "Это Калеб Рид, но его плоть по фактуре напоминает пепел, а лицо лишено черт, кроме жуткой улыбки.";
 	name = "Caleb Reed"
 	},
 /turf/open/floor/plating/ice/smooth,
@@ -9789,7 +9789,7 @@
 /area/awaymission/snowdin/cave)
 "wm" = (
 /obj/machinery/porta_turret/centcom_shuttle/weak{
-	desc = "Башня построена из некачественных деталей и с возрастом изнашивается.";
+	desc = "Турель собрана из некачественных деталей и ещё сильнее изношена временем.";
 	dir = 9;
 	faction = list("pirate")
 	},
@@ -12204,14 +12204,14 @@
 /area/awaymission/snowdin/cave)
 "CK" = (
 /obj/structure/closet/syndicate{
-	desc = "Это склад для абордажной группы Синдиката."
+	desc = "Шкаф для снаряжения абордажной группы Синдиката."
 	},
 /obj/effect/turf_decal/bot/white,
 /turf/open/floor/plasteel/dark,
 /area/awaymission/snowdin/cave)
 "CL" = (
 /obj/structure/closet/syndicate{
-	desc = "Это склад для абордажной группы Синдиката."
+	desc = "Шкаф для снаряжения абордажной группы Синдиката."
 	},
 /obj/effect/turf_decal/bot/white,
 /obj/effect/turf_decal/tile/neutral,

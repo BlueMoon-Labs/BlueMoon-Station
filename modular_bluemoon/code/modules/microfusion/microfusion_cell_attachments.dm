@@ -28,7 +28,7 @@
 
 /obj/item/microfusion_cell_attachment/stabiliser
 	name = "stabilising microfusion cell attachment"
-	desc = "Дополнительные защитные катушки предотвращают искры и утечки радиации из самозаряжающихся элементов."
+	desc = "Дополнительные удерживающие катушки предотвращают искрение и утечки радиации из самозаряжающихся энергоячеек."
 	icon_state = "attachment_stabiliser"
 	overlay_state = "microfusion_stabiliser"
 

@@ -1,6 +1,6 @@
 /obj/item/broadcast_camera
 	name = "broadcast camera"
-	desc = "Большая камера, которая транслирует прямую трансляцию и звук на развлекательные мониторы по всей станции, позволяя всем смотреть трансляцию."
+	desc = "Большая камера, передающая изображение и звук в прямом эфире на развлекательные мониторы по всей станции, чтобы каждый мог смотреть трансляцию."
 	icon = 'modular_bluemoon/icons/obj/service/broadcast.dmi'
 	icon_state = "broadcast_cam0"
 	base_icon_state = "broadcast_cam"

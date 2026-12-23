@@ -62,7 +62,7 @@
 
 /obj/item/clothing/mask/gas/cluwne/happy_cluwne
 	name = "Happy Cluwne Mask"
-	desc = "Маска бедного клуна, очищенного от проклятия подразделением сверхъестественных махинаций НаноТрейзен. Гарантировано отсутствие проклятий на 99% и отсутствие привидений на 99,9%. "
+	desc = "Маска бедного клувня, очищенная от проклятия подразделением сверхъестественных махинаций НаноТрейзен. Гарантировано отсутствие проклятий на 99% и отсутствие привидений на 99,9%. "
 	item_flags = ABSTRACT
 	var/can_cluwne = FALSE
 	var/is_cursed = FALSE //i don't care that this is *slightly* memory wasteful, it's just one more byte and it's not like some madman is going to spawn thousands of these

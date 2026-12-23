@@ -214,7 +214,7 @@
 
 /obj/item/clothing/glasses/material
 	name = "optical material scanner"
-	desc = "Очень запутанные очки."
+	desc = "Очки, которые сильно сбивают с толку."
 	icon_state = "material"
 	item_state = "glasses"
 	vision_flags = SEE_OBJS

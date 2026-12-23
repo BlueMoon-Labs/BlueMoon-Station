@@ -5,7 +5,7 @@
  */
 /obj/item/circuit_component/health
 	display_name = "Get Health"
-	desc = "Компонент, возвращающий здоровье организму."
+	desc = "Компонент, возвращающий значение здоровья организма."
 
 	/// The input port
 	var/datum/port/input/input_port

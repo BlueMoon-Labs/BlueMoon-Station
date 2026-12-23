@@ -96,7 +96,7 @@
 /obj/item/organ/stomach/plasmaman
 	name = "digestive crystal"
 	icon_state = "stomach-p"
-	desc = "Странный кристалл, отвечающий за метаболизм невидимой энергетической силы, питающей плазмамены."
+	desc = "Странный кристалл, отвечающий за усвоение невидимой энергии, питающей плазмаменов."
 
 /obj/item/organ/stomach/cybernetic
 	name = "basic cybernetic stomach"

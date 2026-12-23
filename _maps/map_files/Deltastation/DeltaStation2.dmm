@@ -1931,7 +1931,7 @@
 /area/maintenance/starboard/fore)
 "akt" = (
 /obj/structure/sink/kitchen{
-	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -1953,7 +1953,7 @@
 /area/maintenance/starboard/fore)
 "akv" = (
 /obj/structure/sink/kitchen{
-	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -2185,7 +2185,7 @@
 "alO" = (
 /obj/structure/table,
 /obj/machinery/microwave{
-	desc = "Как-то готовит и варит что-нибудь.";
+	desc = "Готовит и кипятит всякое — каким-то образом.";
 	pixel_x = -3;
 	pixel_y = 5
 	},
@@ -5501,7 +5501,7 @@
 	},
 /obj/structure/table/glass,
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/effect/turf_decal/bot/yellow,
@@ -12733,7 +12733,7 @@
 "bSD" = (
 /obj/structure/table/wood,
 /obj/machinery/microwave{
-	desc = "Как-то готовит и варит что-нибудь.";
+	desc = "Готовит и кипятит всякое — каким-то образом.";
 	pixel_x = -3;
 	pixel_y = 5
 	},
@@ -12779,7 +12779,7 @@
 	pixel_y = -26
 	},
 /obj/item/phone{
-	desc = "Предположительно прямая линия с Центральным Командованием НаноТрейзен. Он даже не подключен.";
+	desc = "Предположительно прямая линия связи с Центральным командованием NanoTrasen. Даже не подключена.";
 	pixel_x = -3;
 	pixel_y = 3
 	},
@@ -20643,7 +20643,7 @@
 "cQZ" = (
 /obj/item/kirbyplants/random,
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Doors Control";
 	normaldoorcontrol = 1;
@@ -22779,7 +22779,7 @@
 /area/maintenance/port)
 "dam" = (
 /obj/structure/sink/kitchen{
-	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -24990,7 +24990,7 @@
 /obj/item/multitool,
 /obj/item/screwdriver,
 /obj/machinery/computer/security/telescreen{
-	desc = "Используется для наблюдения за головорезами РД из безопасного кабинета.";
+	desc = "Используется для наблюдения за головорезами директора исследований из его безопасного кабинета.";
 	dir = 4;
 	name = "Research Monitor";
 	network = list("rd");
@@ -26376,7 +26376,7 @@
 /obj/item/multitool,
 /obj/item/screwdriver,
 /obj/machinery/computer/security/telescreen{
-	desc = "Используется для наблюдения за головорезами РД из безопасного кабинета.";
+	desc = "Используется для наблюдения за головорезами директора исследований из его безопасного кабинета.";
 	dir = 4;
 	name = "Research Monitor";
 	network = list("rd");
@@ -28383,7 +28383,7 @@
 "dBo" = (
 /obj/structure/table/wood,
 /obj/machinery/microwave{
-	desc = "Как-то готовит и варит что-нибудь.";
+	desc = "Готовит и кипятит всякое — каким-то образом.";
 	pixel_x = -3;
 	pixel_y = 5
 	},
@@ -29837,12 +29837,12 @@
 "dGP" = (
 /obj/structure/closet/secure_closet/personal/cabinet,
 /obj/item/clothing/suit/jacket{
-	desc = "Полный класс плаща без защитных волокон.";
+	desc = "Весь шик тренчкота, но без защитных волокон.";
 	icon_state = "greydet";
 	name = "trenchcoat"
 	},
 /obj/item/clothing/suit/jacket{
-	desc = "Полный класс плаща без защитных волокон.";
+	desc = "Весь шик тренчкота, но без защитных волокон.";
 	icon_state = "detective";
 	name = "trenchcoat"
 	},
@@ -30577,7 +30577,7 @@
 /obj/item/target/alien,
 /obj/item/target/clown,
 /obj/structure/closet/crate/secure{
-	desc = "Безопасный ящик, содержащий различные материалы для создания индивидуального испытательного полигона.";
+	desc = "Защищённый ящик с различными материалами для обустройства собственного испытательного полигона.";
 	name = "Test Site Materials Crate";
 	req_access_txt = "8"
 	},
@@ -31187,7 +31187,7 @@
 "dMc" = (
 /obj/structure/table/wood,
 /obj/machinery/microwave{
-	desc = "Как-то готовит и варит что-нибудь.";
+	desc = "Готовит и кипятит всякое — каким-то образом.";
 	pixel_x = -3;
 	pixel_y = 5
 	},
@@ -33127,7 +33127,7 @@
 	pixel_y = -22
 	},
 /obj/machinery/microwave{
-	desc = "Как-то готовит и варит что-нибудь.";
+	desc = "Готовит и кипятит всякое — каким-то образом.";
 	pixel_x = -3;
 	pixel_y = 5
 	},
@@ -33670,7 +33670,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/effect/turf_decal/stripes/yellow/line{
@@ -35118,23 +35118,23 @@
 /area/maintenance/port/aft)
 "edg" = (
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/mask/breath{
@@ -35221,23 +35221,23 @@
 /area/maintenance/port/aft)
 "edk" = (
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/mask/breath{
@@ -44695,7 +44695,7 @@
 	dir = 4
 	},
 /obj/machinery/microwave{
-	desc = "Как-то готовит и варит что-нибудь.";
+	desc = "Готовит и кипятит всякое — каким-то образом.";
 	pixel_x = -3;
 	pixel_y = 5
 	},
@@ -49623,7 +49623,7 @@
 "hhe" = (
 /obj/structure/table/wood,
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /turf/open/floor/plasteel/dark,
@@ -51375,7 +51375,7 @@
 "hAs" = (
 /obj/structure/table/reinforced,
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/effect/turf_decal/bot/yellow,
@@ -52070,23 +52070,23 @@
 /area/security/prison/upper)
 "hIn" = (
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/mask/breath{
@@ -53126,7 +53126,7 @@
 "hUn" = (
 /obj/structure/table/reinforced,
 /obj/machinery/microwave{
-	desc = "Как-то готовит и варит что-нибудь.";
+	desc = "Готовит и кипятит всякое — каким-то образом.";
 	pixel_x = -3;
 	pixel_y = 5
 	},
@@ -57159,7 +57159,7 @@
 /area/engineering/break_room)
 "iKF" = (
 /obj/structure/sink/kitchen{
-	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "sink";
 	pixel_y = 28
 	},
@@ -57566,23 +57566,23 @@
 /area/hallway/secondary/entry)
 "iOa" = (
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/mask/breath{
@@ -59137,7 +59137,7 @@
 	pixel_y = -1
 	},
 /obj/item/phone{
-	desc = "Предположительно прямая линия с Центральным Командованием НаноТрейзен. Он даже не подключен.";
+	desc = "Предположительно прямая линия связи с Центральным командованием NanoTrasen. Даже не подключена.";
 	pixel_x = -4;
 	pixel_y = -3
 	},
@@ -62855,7 +62855,7 @@
 	req_access_txt = "24"
 	},
 /obj/machinery/computer/security/telescreen{
-	desc = "Используется для просмотра двигателя.";
+	desc = "Используется для наблюдения за двигателем.";
 	dir = 4;
 	layer = 4;
 	name = "Engine Monitor";
@@ -70847,7 +70847,7 @@
 "lDb" = (
 /obj/structure/table/reinforced,
 /obj/machinery/computer/security/telescreen{
-	desc = "Используется для наблюдения за головорезами РД и спутником ИИ из безопасного офиса.";
+	desc = "Используется для наблюдения за головорезами директора исследований и спутником ИИ из его безопасного кабинета.";
 	name = "Research Monitor";
 	network = list("rd","minisat");
 	pixel_y = 2
@@ -76523,7 +76523,7 @@
 	pixel_x = -23
 	},
 /obj/structure/closet/crate/secure{
-	desc = "Безопасный ящик, содержащий различные материалы для создания индивидуального испытательного полигона.";
+	desc = "Защищённый ящик с различными материалами для обустройства собственного испытательного полигона.";
 	name = "Test Site Materials Crate";
 	req_access = list(1)
 	},
@@ -77408,7 +77408,7 @@
 "mUx" = (
 /obj/structure/closet/secure_closet/personal/cabinet,
 /obj/item/clothing/suit/jacket{
-	desc = "Полный класс плаща без защитных волокон.";
+	desc = "Весь шик тренчкота, но без защитных волокон.";
 	icon_state = "detective";
 	name = "trenchcoat"
 	},
@@ -92530,7 +92530,7 @@
 	dir = 1
 	},
 /obj/item/phone{
-	desc = "Предположительно прямая линия с Центральным Командованием НаноТрейзен. Он даже не подключен.";
+	desc = "Предположительно прямая линия связи с Центральным командованием NanoTrasen. Даже не подключена.";
 	pixel_x = -3;
 	pixel_y = 3
 	},
@@ -93590,12 +93590,12 @@
 	},
 /obj/item/folder/blue,
 /obj/item/clothing/under/rank/centcom/commander{
-	desc = "Копия комбинезона, который носят высшие командиры под центральным командованием НаноТрейзена.";
+	desc = "Копия комбинезона высших офицеров Центрального командования НаноТрейзен.";
 	name = "Replica CentCom officer's jumpsuit"
 	},
 /obj/item/clothing/head/centhat{
 	armor = list("melee"=0,"bullet"=0,"laser"=0,"energy"=0,"bomb"=0,"bio"=0,"rad"=0);
-	desc = "Копия шляпы мундира командующего. На нем есть небольшая бирка с надписью: «Хорошо быть императором».";
+	desc = "Копия шляпы из формы командующего ЦентКома. На ней небольшая бирка: «Хорошо быть императором».";
 	name = "Replica CentCom hat"
 	},
 /obj/machinery/computer/security/telescreen/entertainment{
@@ -93638,7 +93638,7 @@
 /area/tcommsat/server)
 "qpc" = (
 /obj/structure/sink/kitchen{
-	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "sink";
 	pixel_y = 28
 	},
@@ -102691,11 +102691,11 @@
 "slC" = (
 /obj/structure/bonfire,
 /obj/item/reagent_containers/food/drinks/bottle/orangejuice{
-	desc = "Для утомленных космонавтов, пытающихся разжечь первый плазменный огонь.";
+	desc = "Для утомлённых космонавтов, стремящихся вновь разжечь первое плазменное пламя.";
 	name = "Carton of Estus"
 	},
 /obj/item/nullrod/claymore/glowing{
-	desc = "Однако никому не говорите, что вы вкладываете очки в ловкость.";
+	desc = "Только никому не говори, что вложил очки в ловкость.";
 	force = 10;
 	name = "moonlight greatsword"
 	},
@@ -109967,7 +109967,7 @@
 	pixel_x = 4.5
 	},
 /obj/item/phone{
-	desc = "Предположительно прямая линия с Центральным Командованием НаноТрейзен. Он даже не подключен.";
+	desc = "Предположительно прямая линия связи с Центральным командованием NanoTrasen. Даже не подключена.";
 	pixel_x = -3;
 	pixel_y = 3
 	},
@@ -111722,7 +111722,7 @@
 /obj/machinery/computer/security,
 /obj/machinery/computer/crew,
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Doors Control";
 	normaldoorcontrol = 1;
@@ -117722,7 +117722,7 @@
 	pixel_x = 7
 	},
 /obj/item/phone{
-	desc = "Предположительно прямая линия с Центральным Командованием НаноТрейзен. Он даже не подключен.";
+	desc = "Предположительно прямая линия связи с Центральным командованием NanoTrasen. Даже не подключена.";
 	pixel_x = -3;
 	pixel_y = 3
 	},
@@ -117818,7 +117818,7 @@
 	pixel_x = -25
 	},
 /obj/item/phone{
-	desc = "Предположительно прямая линия с Центральным Командованием НаноТрейзен. Он даже не подключен.";
+	desc = "Предположительно прямая линия связи с Центральным командованием NanoTrasen. Даже не подключена.";
 	pixel_x = -3;
 	pixel_y = 3
 	},
@@ -122873,7 +122873,7 @@
 /area/command/heads_quarters/ce)
 "wtG" = (
 /obj/structure/sink/kitchen{
-	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "sink";
 	pixel_y = 28
 	},
@@ -124213,7 +124213,7 @@
 "wIi" = (
 /obj/structure/closet/secure_closet/personal/cabinet,
 /obj/item/clothing/suit/jacket{
-	desc = "Полный класс плаща без защитных волокон.";
+	desc = "Весь шик тренчкота, но без защитных волокон.";
 	icon_state = "detective";
 	name = "trenchcoat"
 	},
@@ -124576,7 +124576,7 @@
 "wOI" = (
 /obj/structure/table,
 /obj/machinery/microwave{
-	desc = "Как-то готовит и варит что-нибудь.";
+	desc = "Готовит и кипятит всякое — каким-то образом.";
 	pixel_y = 10
 	},
 /obj/effect/turf_decal/trimline/brown/filled/line{
@@ -130402,7 +130402,7 @@
 /obj/structure/closet/secure_closet/personal/cabinet,
 /obj/machinery/light,
 /obj/item/clothing/suit/jacket{
-	desc = "Полный класс плаща без защитных волокон.";
+	desc = "Весь шик тренчкота, но без защитных волокон.";
 	icon_state = "greydet";
 	name = "trenchcoat"
 	},

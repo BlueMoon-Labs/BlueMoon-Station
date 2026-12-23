@@ -84,7 +84,7 @@
 
 /obj/item/reagent_containers/pill/tox
 	name = "toxins pill"
-	desc = "Высокотоксичный."
+	desc = "Крайне токсично."
 	icon_state = "pill5"
 	list_reagents = list(/datum/reagent/toxin = 50)
 	roundstart = TRUE
@@ -105,7 +105,7 @@
 
 /obj/item/reagent_containers/pill/morphine
 	name = "morphine pill"
-	desc = "Обычно используется для лечения бессонницы. Также известен как хорошее обезболивающее." // BLUEMOON EDIT - добавил упоминание эффекта обезболивания
+	desc = "Обычно используется для лечения бессонницы. Также служит хорошим обезболивающим." // BLUEMOON EDIT - добавил упоминание эффекта обезболивания
 	icon_state = "pill8"
 	list_reagents = list(/datum/reagent/medicine/morphine = 20) // BLUEMOON EDIT - было 30, стало 20. Какой конченный сделал таблетк с передозом и немедленным эффектом зависимости?
 	roundstart = TRUE
@@ -237,7 +237,7 @@
 
 /obj/item/reagent_containers/pill/happiness
 	name = "happiness pill"
-	desc = "На нем жутко улыбающееся лицо."
+	desc = "На ней изображено жутко улыбающееся лицо."
 	icon_state = "pill_happy"
 	list_reagents = list(/datum/reagent/drug/happiness = 10)
 

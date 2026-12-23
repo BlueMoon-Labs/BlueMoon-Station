@@ -50,7 +50,7 @@
 ///////////////////////////
 /obj/item/mining_scanner/prospector
 	name = "prospector's pickaxe"
-	desc = "Кирка, которая может прощупывать камни, чтобы найти залежи полезных ископаемых и остановить взрывы гибтонита."
+	desc = "Кирка, позволяющая простукивать породу для поиска залежей полезных ископаемых и предотвращать детонацию гибтонита."
 	material_flags = MATERIAL_COLOR | MATERIAL_AFFECT_STATISTICS
 	icon = 'icons/obj/smith.dmi'
 	icon_state = "minipick" //todo:sprite

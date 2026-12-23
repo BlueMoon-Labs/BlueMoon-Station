@@ -549,7 +549,7 @@
 
 /obj/item/reagent_containers/food/snacks/poppypretzel
 	name = "poppy pretzel"
-	desc = "Всё перепутано!"
+	desc = "Весь закручен!"
 	icon_state = "poppypretzel"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 2)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 5)
@@ -695,7 +695,7 @@
 
 /obj/item/reagent_containers/food/snacks/honeybun
 	name = "honey bun"
-	desc = "Булочка из липкого теста, глазированная медом."
+	desc = "Липкая булочка, глазированная медом."
 	icon_state = "honeybun"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/honey = 1)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/honey = 5)

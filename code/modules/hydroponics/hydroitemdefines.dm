@@ -1,7 +1,7 @@
 // Plant analyzer
 /obj/item/plant_analyzer
 	name = "plant analyzer"
-	desc = "Сканер, используемый для оценки различных областей роста и генетических особенностей растения."
+	desc = "Сканер для оценки различных показателей роста и генетических особенностей растения."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "hydro"
 	item_state = "analyzer"
@@ -148,7 +148,7 @@
 
 /obj/item/reagent_containers/glass/bottle/nutrient/l4z
 	name = "bottle of Left 4 Zed"
-	desc = "Содержит удобрение, которое ограничивает урожайность растений до одного и вызывает значительные мутации в растениях."
+	desc = "Содержит удобрение, которое ограничивает урожайность одним плодом и вызывает значительные мутации у растений."
 	list_reagents = list(/datum/reagent/plantnutriment/left4zednutriment = 50)
 
 /obj/item/reagent_containers/glass/bottle/nutrient/rh

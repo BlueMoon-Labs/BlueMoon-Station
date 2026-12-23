@@ -5,7 +5,7 @@
 
 /obj/machinery/computer/secure_data
 	name = "security records console"
-	desc = "Используется для просмотра и редактирования записей безопасности персонала."
+	desc = "Используется для просмотра и редактирования досье сотрудников в базе службы безопасности."
 	icon_screen = "security"
 	icon_keyboard = "security_key"
 	req_one_access = list(ACCESS_SECURITY, ACCESS_FORENSICS_LOCKERS)
@@ -29,7 +29,7 @@
 
 /obj/machinery/computer/secure_data/laptop
 	name = "security laptop"
-	desc = "Дешёвый ноутбук службы безопасности НаноТрейзен, работающий как консоль учёта правонарушений. Прикручен к столу."
+	desc = "Дешёвый ноутбук службы безопасности НаноТрейзен, работающий как консоль досье сотрудников. Прикручен к столу."
 	icon_state = "laptop"
 	icon_screen = "seclaptop"
 	icon_keyboard = "laptop_key"

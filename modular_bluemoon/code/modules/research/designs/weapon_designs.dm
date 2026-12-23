@@ -24,7 +24,7 @@
 
 /datum/design/ammo_bulldog_slug
 	name = "shotgun magazine (12g slugs)"
-	desc = "Барабанный журнал. Теперь со слизняками"
+	desc = "Барабанный магазин. Теперь с пулевыми патронами."
 	id = "ammo_bulldog_slug"
 	build_type = AUTOLATHE
 	materials = list(/datum/material/iron = 25000)
@@ -46,7 +46,7 @@
 
 /datum/design/ammo_m90
 	name = "toploader magazine (5.56mm)"
-	desc = "Магазин с верхней загрузкой, вмещающий 30 выстрелов патроном 5,56."
+	desc = "Магазин с верхней загрузкой, вмещающий 30 патронов калибра 5,56."
 	id = "ammo_m90"
 	build_type = AUTOLATHE
 	materials = list(/datum/material/iron = 25000)
@@ -58,7 +58,7 @@
 
 /datum/design/mag_acr5
 	name = "ACR-5 Rifle Magazine (5.8mm)"
-	desc = "Стандартный магазин на 26 патронов для винтовки АЦР-5м26 калибра 5,8 мм, заряженный."
+	desc = "Снаряжённый стандартный магазин на 26 патронов для винтовки ACR-5m26 калибра 5,8 мм."
 	id = "mag_acr5"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 20000, /datum/material/titanium = 500)
@@ -69,7 +69,7 @@
 
 /datum/design/mag_acr5/empty
 	name = "ACR-5 Rifle Magazine (Empty)"
-	desc = "Стандартный магазин на 26 патронов для винтовки АКР-5м26 калибра 5,8 мм."
+	desc = "Стандартный магазин на 26 патронов для винтовки ACR-5m26 калибра 5,8 мм."
 	id = "mag_acr5_empty"
 	materials = list(/datum/material/iron = 6500)
 	build_path = /obj/item/ammo_box/magazine/acr5m30/empty
@@ -78,7 +78,7 @@
 
 /datum/design/box_acr5/ap
 	name = "Ammo Box (5.8x40mm Armour Piercing)"
-	desc = "Коробка с бронебойными титановыми пулями 5,8х40 мм. Всего 30 картриджей."
+	desc = "Коробка патронов калибра 5,8х40 мм с титановыми бронебойными пулями. Всего 30 патронов."
 	id = "box_acr5_ap"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 35000, /datum/material/titanium = 1750, /datum/material/silver = 500)
@@ -88,7 +88,7 @@
 
 /datum/design/box_acr5/hp
 	name = "Ammo Box (5.8x40mm Hollow Pointed)"
-	desc = "Коробка с экспансивными полыми остроконечными патронами 5,8х40 мм. Всего 30 картриджей."
+	desc = "Коробка патронов калибра 5,8х40 мм с экспансивными пулями. Всего 30 патронов."
 	id = "box_acr5_hp"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 24000, /datum/material/silver = 1500)
@@ -98,7 +98,7 @@
 
 /datum/design/box_acr5/hs
 	name = "Ammo Box (5.8x40mm HOTSHOT)"
-	desc = "Ящик с зажигательными плазменно-фосфорными патронами 5,8х40 мм. Всего 30 картриджей."
+	desc = "Коробка зажигательных плазменно-фосфорных патронов калибра 5,8х40 мм. Всего 30 патронов."
 	id = "box_acr5_hs"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 20000, /datum/material/plasma = 1500)
@@ -183,7 +183,7 @@
 
 /datum/design/e45_drum
 	name = "Drum Enforcer magazine (.45 Rubber)"
-	desc = "Барабанный магазин из резины .45 для Mk. 58 Инфорсер"
+	desc = "Барабанный магазин для Mk. 58 Enforcer с патронами калибра .45 с резиновыми пулями."
 	id = "e45_drum"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 35000)
@@ -201,14 +201,14 @@
 
 /datum/design/e45_drum/lethal
 	name = "Drum Enforcer magazine (.45 Lethal)"
-	desc = "Барабанный магазин калибра .45 Lethal для Mk. 58 Инфорсер"
+	desc = "Барабанный магазин для Mk. 58 Enforcer с боевыми патронами калибра .45."
 	id = "e45_drum_lethal"
 	materials = list(/datum/material/iron = 45000)
 	build_path = /obj/item/ammo_box/magazine/e45/e45_drum/lethal
 
 /datum/design/e45_drum/taser
 	name = "Drum Enforcer magazine (.45 Taser)"
-	desc = "Барабанный магазин .45 Taser для Mk. 58 Инфорсер"
+	desc = "Барабанный магазин для Mk. 58 Enforcer с электрошоковыми патронами калибра .45."
 	id = "e45_drum_taser"
 	materials = list(/datum/material/iron = 35000, /datum/material/silver = 1650)
 	build_path = /obj/item/ammo_box/magazine/e45/e45_drum/taser
@@ -223,35 +223,35 @@
 
 /datum/design/e45_drum/hotshot
 	name = "Drum Enforcer magazine (.45 Hotshot)"
-	desc = "Барабанный магазин .45 Hotshot для Mk. 58 Инфорсер"
+	desc = "Барабанный магазин для Mk. 58 Enforcer с патронами Hotshot калибра .45."
 	id = "e45_drum_hot"
 	materials = list(/datum/material/iron = 35000, /datum/material/plasma = 1650)
 	build_path = /obj/item/ammo_box/magazine/e45/e45_drum/hotshot
 
 /datum/design/e45_drum/hydra
 	name = "Drum Enforcer magazine (.45 Hydra)"
-	desc = "Барабанный магазин .45 Hydra-Shock для Mk. 58 Инфорсер"
+	desc = "Барабанный магазин для Mk. 58 Enforcer с патронами Hydra-Shock калибра .45."
 	id = "e45_drum_hydra"
 	materials = list(/datum/material/iron = 43000)
 	build_path = /obj/item/ammo_box/magazine/e45/e45_drum/hydra
 
 /datum/design/e45_drum/ion
 	name = "Drum Enforcer magazine (.45 Ion)"
-	desc = "Барабанный магазин калибра .45 Ion для Mk. 58 Инфорсер"
+	desc = "Барабанный магазин для Mk. 58 Enforcer с ионными патронами калибра .45."
 	id = "e45_drum_ion"
 	materials = list(/datum/material/iron = 35000, /datum/material/uranium = 1650)
 	build_path = /obj/item/ammo_box/magazine/e45/e45_drum/ion
 
 /datum/design/e45_drum/e45stun
 	name = "Drum Enforcer magazine (.45 Stun)"
-	desc = "Барабанный магазин .45 Stun для Mk. 58 Инфорсер"
+	desc = "Барабанный магазин для Mk. 58 Enforcer с оглушающими патронами калибра .45."
 	id = "e45_drum_stun"
 	materials = list(/datum/material/iron = 35000, /datum/material/uranium = 1650)
 	build_path = /obj/item/ammo_box/magazine/e45/e45_drum/stun
 
 /datum/design/e45_drum/laser
 	name = "Drum Enforcer magazine (.45 Laser)"
-	desc = "Барабанный магазин .45 Laser для Mk. 58 Инфорсер"
+	desc = "Барабанный магазин для Mk. 58 Enforcer с лазерными патронами калибра .45."
 	id = "e45_drum_laser"
 	materials = list(/datum/material/iron = 35000, /datum/material/uranium = 1650)
 	build_path = /obj/item/ammo_box/magazine/e45/e45_drum/laser
@@ -259,7 +259,7 @@
 
 /datum/design/m10mm_large/rubber
 	name = "enlarged pistol magazine (10mm rubber)"
-	desc = "Дополнительный магазин для боеприпасов. Заряжен патронами, которые пробивают кишки мимо цели."
+	desc = "Запасной оружейный магазин. Снаряжён патронами, которые вышибают из цели кишки."
 	id = "enlarged_rubber"
 	materials = list(/datum/material/iron = 5000, /datum/material/glass=1500)
 	build_path = /obj/item/ammo_box/magazine/m10mm_large/rubber

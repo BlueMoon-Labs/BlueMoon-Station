@@ -369,7 +369,7 @@
 
 /datum/uplink_item/dangerous/cowboy
 	name = "The Man Without A Name Kit"
-	desc = "В комплекте ремень и два револьвера, которые можно моментально перезарядить с помощью ремня с патронами, настоятельно рекомендуется стрелять обеими руками."
+	desc = "В комплекте пояс с патронами и два револьвера, которые можно мгновенно перезаряжать с его помощью. Настоятельно рекомендуется стрелять с двух рук."
 	item = /obj/item/storage/box/inteq_kit/cowboy_kit
 	cost = 10
 	purchasable_from = UPLINK_NUKE_OPS | UPLINK_CLOWN_OPS | UPLINK_SYNDICATE | UPLINK_TRAITORS

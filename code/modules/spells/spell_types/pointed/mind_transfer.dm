@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/pointed/mind_transfer
 	name = "Mind Transfer"
-	desc = "Это заклинание позволяет пользователю менять тела с целью рядом с ним."
+	desc = "Это заклинание позволяет пользователю обменяться телами с находящейся рядом целью."
 	school = "transmutation"
 	charge_max = 600
 	clothes_req = FALSE

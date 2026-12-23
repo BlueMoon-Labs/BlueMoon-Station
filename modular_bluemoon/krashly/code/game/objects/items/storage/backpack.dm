@@ -223,7 +223,7 @@
 		new /obj/item/grenade/plastic/x4(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/firestarter
-	desc = "Большая спортивная сумка, в которой находятся ранцевый огнемёт «Новый русский», элитный скафандр, автоматический пистолет Стечкина, мини-бомба, патроны и другое снаряжение."
+	desc = "Большая спортивная сумка, в которой находятся новорусский ранцевый зажигательный распылитель, элитный скафандр, автоматический пистолет Стечкина, мини-бомба, патроны и другое снаряжение."
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/firestarter/PopulateContents()
 	new /obj/item/clothing/under/syndicate/soviet(src)

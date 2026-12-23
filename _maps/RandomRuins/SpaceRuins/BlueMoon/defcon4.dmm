@@ -1445,7 +1445,7 @@
 /area/ruin/space/has_grav/bluemoon/port_tarkon/mining)
 "gW" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	name = "Broken Computer"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
@@ -1598,7 +1598,7 @@
 /area/ruin/space/has_grav/bluemoon/port_tarkon)
 "hL" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 1;
 	name = "Broken Computer"
 	},
@@ -2712,7 +2712,7 @@
 /area/ruin/space/has_grav/bluemoon/port_tarkon/storage)
 "mK" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 1;
 	name = "Broken Computer"
 	},
@@ -5854,7 +5854,7 @@
 /area/ruin/space/has_grav/bluemoon/port_tarkon/developement)
 "DP" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer"
 	},
@@ -6313,7 +6313,7 @@
 "Gd" = (
 /obj/structure/table/reinforced,
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/machinery/light/small/directional/west,
@@ -6941,7 +6941,7 @@
 "Ju" = (
 /obj/structure/table/reinforced,
 /obj/machinery/microwave{
-	desc = "Как-то готовит и варит что-нибудь.";
+	desc = "Готовит и кипятит всякое — каким-то образом.";
 	pixel_x = -3;
 	pixel_y = 5
 	},
@@ -9268,7 +9268,7 @@
 /area/ruin/space/has_grav/bluemoon/port_tarkon/atmos)
 "We" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 4;
 	name = "Broken Computer"
 	},

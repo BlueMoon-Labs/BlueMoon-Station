@@ -47,7 +47,7 @@
 //Dr. K's Mask
 /obj/item/clothing/mask/gas/tscmask
 	name = "TSC mask"
-	desc = "Старая маска из потерянного времени. Не гарантирует защиту от трансформации."
+	desc = "Старая маска из потерянного времени. Не гарантирует защиту от трансфурмации."
 	icon = 'modular_splurt/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/mask.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/mask_muzzle.dmi'

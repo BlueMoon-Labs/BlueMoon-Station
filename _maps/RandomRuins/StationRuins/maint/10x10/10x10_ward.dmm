@@ -126,7 +126,7 @@
 /area/template_noop)
 "pn" = (
 /obj/structure/closet{
-	desc = "Это хранилище для биологического оборудования 3-го уровня.";
+	desc = "Хранилище снаряжения для работы с биологической опасностью 3-го уровня.";
 	icon_state = "bio_viro";
 	name = "level 3 biohazard gear closet"
 	},

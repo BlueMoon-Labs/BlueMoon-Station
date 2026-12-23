@@ -1,6 +1,6 @@
 /obj/item/stack/telecrystal
 	name = "Telecrystal"
-	desc = "Красный блюспейс кристаллы..? Нет... красные кристаллы... что?"
+	desc = "Красные блюспейс-кристаллы..? Нет... красные кристаллы... что?"
 	singular_name = "telecrystal"
 	icon_state = "telecrystal"
 	icon = 'icons/obj/telescience.dmi'

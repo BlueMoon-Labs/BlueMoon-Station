@@ -67,7 +67,7 @@
 
 /obj/item/ammo_casing/shotgun/frag12
 	name = "FRAG-12 slug"
-	desc = "Фугасный пробивной патрон для дробовика 12-го калибра."
+	desc = "Фугасный патрон для дробовика 12-го калибра, предназначенный для пробивания преград."
 	icon_state = "heshell"
 	projectile_type = /obj/item/projectile/bullet/shotgun_frag12
 

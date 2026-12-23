@@ -17,7 +17,7 @@
 
 /obj/item/clothing/under/trek/engsec
 	name = "operations uniform"
-	desc = "Униформа, которую носили оперативные офицеры середины 2260-х годов. Ты чувствуешь себя странно уязвимым, просто видя это..."
+	desc = "Униформа офицеров оперативной службы середины 2260-х годов. Один её вид вызывает странное чувство уязвимости..."
 	icon_state = "trek_engsec"
 	item_state = "r_suit"
 	strip_delay = 50
@@ -32,12 +32,12 @@
 
 //TNG
 /obj/item/clothing/under/trek/command/next
-	desc = "Униформа командиров. Это из середины 2360-х годов."
+	desc = "Униформа командиров. Эта — из середины 2360-х годов."
 	icon_state = "trek_next_command"
 	item_state = "r_suit"
 
 /obj/item/clothing/under/trek/engsec/next
-	desc = "Униформа оперативников. Это из середины 2360-х годов."
+	desc = "Униформа офицеров оперативной службы. Эта — из середины 2360-х годов."
 	icon_state = "trek_next_engsec"
 	item_state = "y_suit"
 
@@ -54,7 +54,7 @@
 	item_state = "bl_suit"
 
 /obj/item/clothing/under/trek/engsec/ent
-	desc = "Униформа оперативников 2140-х годов."
+	desc = "Униформа офицеров оперативной службы 2140-х годов."
 	icon_state = "trek_ent_engsec"
 	item_state = "bl_suit"
 
@@ -71,7 +71,7 @@
 	item_state = "r_suit"
 
 /obj/item/clothing/under/trek/engsec/voy
-	desc = "Униформа оперативников 2370-х годов."
+	desc = "Униформа офицеров оперативной службы 2370-х годов."
 	icon_state = "trek_voy_engsec"
 	item_state = "y_suit"
 
@@ -88,7 +88,7 @@
 	item_state = "r_suit"
 
 /obj/item/clothing/under/trek/engsec/ds9
-	desc = "Униформа оперативников 2380-х годов."
+	desc = "Униформа офицеров оперативной службы 2380-х годов."
 	icon_state = "trek_ds9_engsec"
 	item_state = "y_suit"
 
@@ -103,7 +103,7 @@
 	icon_state = "orv_com"
 
 /obj/item/clothing/under/trek/eng/orv
-	desc = "Униформа, которую носят оперативные офицеры с 2420-х годов."
+	desc = "Униформа офицеров оперативной службы с 2420-х годов."
 	icon_state = "orv_eng"
 
 /obj/item/clothing/under/trek/sec/orv

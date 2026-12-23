@@ -10,7 +10,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/builder
 	name = "Drone of Terror"
-	desc = "Зловещий на вид паук, несмотря на размер, он кажется тяжелым."
+	desc = "Зловещего вида паук. Несмотря на размеры, кажется тяжёлым."
 	gender = MALE
 	ai_target_method = TS_DAMAGE_BRUTE
 	icon_state = "terror_drone"

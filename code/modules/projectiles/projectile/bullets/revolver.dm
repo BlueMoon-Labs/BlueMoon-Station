@@ -271,7 +271,7 @@
 
 /obj/item/ammo_casing/cal41/magnum
 	name= ".41 Remington Magnum casing"
-	desc = ".41 Ремингтон Магнум"
+	desc = "Патрон .41 Remington Magnum."
 	caliber = ".41cal"
 	projectile_type = /obj/item/projectile/bullet/cal41/magnum
 	can_be_printed = TRUE

@@ -1,6 +1,6 @@
 /obj/item/melee/powerfist
 	name = "power-fist"
-	desc = "Металлическая перчатка с поршневым цилиндром наверху для дополнительной «омфы» вашего удара."
+	desc = "Металлическая перчатка с поршневым тараном сверху, придающим удару дополнительную мощь."
 	icon_state = "powerfist"
 	item_state = "powerfist"
 	lefthand_file = 'icons/mob/inhands/weapons/melee_lefthand.dmi'

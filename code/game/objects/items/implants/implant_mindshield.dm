@@ -73,5 +73,5 @@
 
 /obj/item/implantcase/mindshield
 	name = "implant case - 'Mindshield'"
-	desc = "Стеклянный ящик с имплантатом мысленного щита."
+	desc = "Стеклянный футляр с имплантом защиты разума."
 	imp_type = /obj/item/implant/mindshield

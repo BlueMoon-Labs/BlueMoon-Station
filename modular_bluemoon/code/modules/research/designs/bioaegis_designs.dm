@@ -73,19 +73,19 @@
 /datum/design/bioaegis/organs/t1/heart
 	name = "improved heart"
 	id = "hearttier1"
-	desc = "Дизайн биологического органа." //Nobody *even* looks at it, and i will take a shortcut.
+	desc = "Проект биологического органа." //Nobody *even* looks at it, and i will take a shortcut.
 	build_path = /obj/item/organ/heart/bioaegis/t1
 
 /datum/design/bioaegis/organs/t1/liver
 	name = "improved liver"
 	id = "livertier1"
-	desc = "Дизайн биологического органа."
+	desc = "Проект биологического органа."
 	build_path = /obj/item/organ/liver/bioaegis/t1
 
 /datum/design/bioaegis/organs/t1/lungs
 	name = "improved lungs"
 	id = "lungstier1"
-	desc = "Дизайн биологического органа."
+	desc = "Проект биологического органа."
 	build_path = /obj/item/organ/lungs/bioaegis/t1
 
 //TIER2
@@ -95,19 +95,19 @@
 /datum/design/bioaegis/organs/t2/heart
 	name = "changed heart"
 	id = "hearttier2"
-	desc = "Дизайн биологического органа."
+	desc = "Проект биологического органа."
 	build_path = /obj/item/organ/heart/bioaegis/t2
 
 /datum/design/bioaegis/organs/t2/liver
 	name = "changed liver"
 	id = "livertier2"
-	desc = "Дизайн биологического органа."
+	desc = "Проект биологического органа."
 	build_path = /obj/item/organ/liver/bioaegis/t2
 
 /datum/design/bioaegis/organs/t2/lungs
 	name = "changed lungs"
 	id = "lungstier2"
-	desc = "Дизайн биологического органа."
+	desc = "Проект биологического органа."
 	build_path = /obj/item/organ/lungs/bioaegis/t2
 
 //TIER3
@@ -119,19 +119,19 @@
 /datum/design/bioaegis/organs/t3/heart
 	name = "exalted heart"
 	id = "hearttier3"
-	desc = "Дизайн биологического органа."
+	desc = "Проект биологического органа."
 	build_path = /obj/item/organ/heart/bioaegis/t3
 
 /datum/design/bioaegis/organs/t3/liver
 	name = "exalted liver"
 	id = "livertier3"
-	desc = "Дизайн биологического органа."
+	desc = "Проект биологического органа."
 	build_path = /obj/item/organ/liver/bioaegis/t3
 
 /datum/design/bioaegis/organs/t3/lungs
 	name = "exalted lungs"
 	id = "lungstier3"
-	desc = "Дизайн биологического органа."
+	desc = "Проект биологического органа."
 	build_path = /obj/item/organ/lungs/bioaegis/t3
 
 //SPECIALIZED
@@ -143,32 +143,32 @@
 /datum/design/bioaegis/organs/misc/darkveil
 	name = "Darkveil ossmodula"
 	id = "darkveilorgan"
-	desc = "Дизайн биологического органа."
+	desc = "Проект биологического органа."
 	build_path = /obj/item/organ/darkveil
 
 /datum/design/bioaegis/organs/misc/optisia
 	name = "Optisia ossmodula"
 	id = "optisiaorgan"
-	desc = "Дизайн биологического органа."
+	desc = "Проект биологического органа."
 	build_path = /obj/item/organ/optisia
 
 /datum/design/bioaegis/organs/misc/vocalbabylon
 	name = "Babylon's Vocal Cords"
 	id = "babyloncords"
-	desc = "Дизайн биологического органа."
+	desc = "Проект биологического органа."
 	build_path = /obj/item/organ/vocal_cords/babyloncords
 
 /datum/design/bioaegis/organs/misc/adaptiveeyes
 	name = "Adaptive eyes"
 	id = "adaptiveeyes"
-	desc = "Дизайн биологического органа."
+	desc = "Проект биологического органа."
 	build_path = /obj/item/organ/eyes/night_vision/aegis
 	reagents_list = list(/datum/reagent/consumable/organicprecursor/bionanites = 150)
 
 /datum/design/bioaegis/organs/misc/thermalaegiseyes
 	name = "Thermographic eyes"
 	id = "thermalaegiseyes"
-	desc = "Дизайн биологического органа."
+	desc = "Проект биологического органа."
 	build_path = /obj/item/organ/eyes/thermalaegis
 	reagents_list = list(/datum/reagent/consumable/organicprecursor/advbionanites = 150)
 	min_security_level = SEC_LEVEL_RED
@@ -182,12 +182,12 @@
 /datum/design/bioaegis/organs/misc/dangerous/bodyoverload
 	name = "Optimia ossmodula"
 	id = "bodyoverload"
-	desc = "Дизайн биологического органа."
+	desc = "Проект биологического органа."
 	build_path = /obj/item/organ/bodyoverload
 
 /datum/design/bioaegis/organs/misc/dangerous/neuralderanger
 	name = "Nemedia ossmodula"
 	id = "neuralderanger"
-	desc = "Дизайн биологического органа."
+	desc = "Проект биологического органа."
 	build_path = /obj/item/organ/neuralderanger
 

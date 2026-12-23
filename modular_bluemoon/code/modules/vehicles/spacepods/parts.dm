@@ -91,7 +91,7 @@
 /obj/item/pod_parts/pod_frame/fore_port
 	name = "fore port pod frame"
 	icon_state = "pod_fp"
-	desc = "Компонент каркаса космической капсулы. Это компонент переднего порта."
+	desc = "Деталь каркаса космической капсулы. Носовая секция левого борта."
 	link_to = /obj/item/pod_parts/pod_frame/fore_starboard
 	link_angle = 90
 
@@ -105,7 +105,7 @@
 /obj/item/pod_parts/pod_frame/aft_port
 	name = "aft port pod frame"
 	icon_state = "pod_ap"
-	desc = "Компонент каркаса космической капсулы. Это кормовой компонент порта."
+	desc = "Деталь каркаса космической капсулы. Кормовая секция левого борта."
 	link_to = /obj/item/pod_parts/pod_frame/fore_port
 	link_angle = 0
 

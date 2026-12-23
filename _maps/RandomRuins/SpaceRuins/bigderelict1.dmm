@@ -159,7 +159,7 @@
 "aD" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/mineral/titanium/yellow,
@@ -221,7 +221,7 @@
 /area/ruin/space/has_grav/derelictoutpost/cargobay)
 "aO" = (
 /mob/living/simple_animal/hostile/netherworld{
-	desc = "Ох, это так ах-О БОЖЕ, ЧТО ЗА ХЕРТЬ.";
+	desc = "Ой, оно такое ма-О БОЖЕ, КАКОГО ХРЕНА.";
 	health = 25;
 	maxHealth = 25;
 	name = "hatchling";
@@ -245,7 +245,7 @@
 /obj/item/paper/crumpled/ruins/bigderelict1/manifest,
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/turf_decal/stripes/yellow/line,
@@ -318,7 +318,7 @@
 "be" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/mineral/titanium/blue,
@@ -330,7 +330,7 @@
 "bg" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/glowshroom/single,
@@ -344,7 +344,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/mineral/titanium/blue,
@@ -353,7 +353,7 @@
 /obj/effect/decal/cleanable/cobweb,
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/spawner/lootdrop/salvage,
@@ -371,7 +371,7 @@
 "bl" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/plasteel,
@@ -426,7 +426,7 @@
 /obj/effect/decal/cleanable/blood/old,
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/mineral/titanium/blue,
@@ -434,7 +434,7 @@
 "bx" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/plasteel,
@@ -473,7 +473,7 @@
 "bA" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/turf_decal/tile/red{
@@ -525,7 +525,7 @@
 "bF" = (
 /obj/structure/alien/resin/wall{
 	color = "#8EC127";
-	desc = "Плотный материал в форме стены. Ух.";
+	desc = "Толстый слой вещества в форме стены. Фу.";
 	icon_state = "smooth";
 	name = "gelatinous wall"
 	},
@@ -534,7 +534,7 @@
 "bH" = (
 /obj/item/ammo_casing/c45{
 	caliber = null;
-	desc = "Гильза от пули .45. Этот потрачен.";
+	desc = "Стреляная гильза от патрона калибра .45.";
 	icon_state = "s-casing";
 	name = "spent bullet casing"
 	},
@@ -574,7 +574,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/mineral/titanium/blue,
@@ -583,7 +583,7 @@
 /obj/item/shard,
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/mineral/titanium/blue,
@@ -592,7 +592,7 @@
 /obj/effect/gibspawner/human,
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/plasteel,
@@ -618,7 +618,7 @@
 /obj/item/shard,
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/turf_decal/tile/red{
@@ -637,7 +637,7 @@
 /obj/item/chair,
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/turf_decal/tile/red{
@@ -661,7 +661,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/turf_decal/tile/red{
@@ -706,7 +706,7 @@
 "ce" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/cable{
@@ -740,7 +740,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/table_frame,
@@ -767,7 +767,7 @@
 "ci" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/glowshroom/single,
@@ -782,7 +782,7 @@
 "cm" = (
 /obj/structure/alien/resin/wall{
 	color = "#8EC127";
-	desc = "Плотный материал в форме стены. Ух.";
+	desc = "Толстый слой вещества в форме стены. Фу.";
 	icon_state = "smooth";
 	name = "gelatinous wall"
 	},
@@ -845,7 +845,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/plating,
@@ -853,7 +853,7 @@
 "cv" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/plating,
@@ -861,7 +861,7 @@
 "cw" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/cable{
@@ -875,7 +875,7 @@
 "cx" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/cable{
@@ -904,7 +904,7 @@
 "cA" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/cable{
@@ -921,11 +921,11 @@
 "cC" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /mob/living/simple_animal/hostile/netherworld{
-	desc = "Ох, это так ах-О БОЖЕ, ЧТО ЗА ХЕРТЬ.";
+	desc = "Ой, оно такое ма-О БОЖЕ, КАКОГО ХРЕНА.";
 	health = 25;
 	maxHealth = 25;
 	name = "hatchling";
@@ -959,7 +959,7 @@
 "cJ" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/cable{
@@ -971,7 +971,7 @@
 "cM" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/glowshroom/single,
@@ -983,7 +983,7 @@
 "cN" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/cable{
@@ -1012,7 +1012,7 @@
 "cR" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/plating/asteroid,
@@ -1020,7 +1020,7 @@
 "cT" = (
 /obj/item/ammo_casing/c45{
 	caliber = null;
-	desc = "Гильза от пули .45. Этот потрачен.";
+	desc = "Стреляная гильза от патрона калибра .45.";
 	icon_state = "s-casing";
 	name = "spent bullet casing"
 	},
@@ -1042,7 +1042,7 @@
 /obj/structure/grille/broken,
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/plating,
@@ -1050,7 +1050,7 @@
 "da" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/glowshroom/single,
@@ -1060,13 +1060,13 @@
 "db" = (
 /obj/item/ammo_casing/c45{
 	caliber = null;
-	desc = "Гильза от пули .45. Этот потрачен.";
+	desc = "Стреляная гильза от патрона калибра .45.";
 	icon_state = "s-casing";
 	name = "spent bullet casing"
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/plasteel,
@@ -1074,7 +1074,7 @@
 "dc" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/machinery/light,
@@ -1083,7 +1083,7 @@
 "dj" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/item/shard,
@@ -1092,7 +1092,7 @@
 "dk" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/decal/cleanable/blood/old,
@@ -1101,7 +1101,7 @@
 "dl" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /mob/living/simple_animal/hostile/netherworld{
@@ -1112,7 +1112,7 @@
 "dm" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/decal/cleanable/blood/old,
@@ -1129,7 +1129,7 @@
 /obj/effect/decal/cleanable/blood/splatter/xeno,
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/plasteel,
@@ -1141,7 +1141,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/cable{
@@ -1155,7 +1155,7 @@
 "dt" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/glowshroom/single,
@@ -1164,7 +1164,7 @@
 "du" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/item/gun/ballistic/automatic/pistol/m1911{
@@ -1176,7 +1176,7 @@
 "dC" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/decal/cleanable/blood/old{
@@ -1188,7 +1188,7 @@
 "dD" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/decal/cleanable/blood/old,
@@ -1197,12 +1197,12 @@
 "dE" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/plating/asteroid,
@@ -1210,7 +1210,7 @@
 "dI" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/cable{
@@ -1224,7 +1224,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/decal/cleanable/blood/old,
@@ -1246,7 +1246,7 @@
 /obj/item/ammo_box/magazine/m45,
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/decal/cleanable/blood/old{
@@ -1360,11 +1360,11 @@
 "eg" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /mob/living/simple_animal/hostile/netherworld{
-	desc = "Ох, это так ах-О БОЖЕ, ЧТО ЗА ХЕРТЬ.";
+	desc = "Ой, оно такое ма-О БОЖЕ, КАКОГО ХРЕНА.";
 	health = 25;
 	maxHealth = 25;
 	name = "hatchling";
@@ -1404,7 +1404,7 @@
 "en" = (
 /obj/structure/alien/resin/wall{
 	color = "#8EC127";
-	desc = "Плотный материал в форме стены. Ух.";
+	desc = "Толстый слой вещества в форме стены. Фу.";
 	icon_state = "smooth";
 	name = "gelatinous wall"
 	},
@@ -1458,7 +1458,7 @@
 "ev" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/alien/gelpod,
@@ -1535,7 +1535,7 @@
 "fF" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/decal/cleanable/blood/old{
@@ -1551,7 +1551,7 @@
 "gK" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/decal/cleanable/blood/old{
@@ -1577,7 +1577,7 @@
 /area/ruin/space/has_grav/derelictoutpost/cargostorage)
 "hw" = (
 /mob/living/simple_animal/hostile/netherworld{
-	desc = "Ох, это так ах-О БОЖЕ, ЧТО ЗА ХЕРТЬ.";
+	desc = "Ой, оно такое ма-О БОЖЕ, КАКОГО ХРЕНА.";
 	health = 25;
 	maxHealth = 25;
 	name = "hatchling";
@@ -1588,7 +1588,7 @@
 "hU" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/decal/cleanable/blood/old{
@@ -1606,7 +1606,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/plating/asteroid,
@@ -1639,7 +1639,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/plating/asteroid,
@@ -1660,7 +1660,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/cable{
@@ -1671,14 +1671,14 @@
 "nT" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
 /mob/living/simple_animal/hostile/netherworld{
-	desc = "Ох, это так ах-О БОЖЕ, ЧТО ЗА ХЕРТЬ.";
+	desc = "Ой, оно такое ма-О БОЖЕ, КАКОГО ХРЕНА.";
 	health = 25;
 	maxHealth = 25;
 	name = "hatchling";
@@ -1689,7 +1689,7 @@
 "os" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/decal/cleanable/blood/old{
@@ -1702,7 +1702,7 @@
 "pl" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/item/ammo_box/magazine/m45,
@@ -1715,7 +1715,7 @@
 "qY" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/decal/cleanable/blood/old{
@@ -1749,12 +1749,12 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/door_assembly/door_assembly_mai{
 	density = 0;
-	desc = "Открытый шлюз. Царапины отмечают боковые стороны двери.";
+	desc = "Вскрытый шлюз. По бокам двери видны царапины.";
 	name = "pried-open airlock"
 	},
 /obj/structure/cable{
@@ -1803,7 +1803,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/cable{
@@ -1819,7 +1819,7 @@
 "vK" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/decal/cleanable/blood/old{
@@ -1828,7 +1828,7 @@
 	name = "dried blood trail"
 	},
 /mob/living/simple_animal/hostile/netherworld{
-	desc = "Ох, это так ах-О БОЖЕ, ЧТО ЗА ХЕРТЬ.";
+	desc = "Ой, оно такое ма-О БОЖЕ, КАКОГО ХРЕНА.";
 	health = 25;
 	maxHealth = 25;
 	name = "hatchling";
@@ -1850,7 +1850,7 @@
 "xN" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/glowshroom/single,
@@ -1876,7 +1876,7 @@
 "ym" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/glowshroom/single,
@@ -1898,7 +1898,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/glowshroom/single,
@@ -1912,7 +1912,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/spawner/lootdrop/salvage,
@@ -1926,7 +1926,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/cable{
@@ -1937,7 +1937,7 @@
 "AW" = (
 /obj/structure/door_assembly/door_assembly_mai{
 	density = 0;
-	desc = "Открытый шлюз. Царапины отмечают боковые стороны двери.";
+	desc = "Вскрытый шлюз. По бокам двери видны царапины.";
 	name = "pried-open airlock"
 	},
 /obj/effect/decal/cleanable/blood/old{
@@ -1962,7 +1962,7 @@
 "Bt" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/decal/cleanable/blood/old{
@@ -1975,7 +1975,7 @@
 "BV" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/item/ammo_box/magazine/m45,
@@ -1988,7 +1988,7 @@
 "CH" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/decal/cleanable/blood/old{
@@ -2001,7 +2001,7 @@
 "De" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/decal/cleanable/blood/old{
@@ -2022,7 +2022,7 @@
 /area/ruin/space/has_grav/derelictoutpost/cargobay)
 "Eg" = (
 /mob/living/simple_animal/hostile/netherworld{
-	desc = "Ох, это так ах-О БОЖЕ, ЧТО ЗА ХЕРТЬ.";
+	desc = "Ой, оно такое ма-О БОЖЕ, КАКОГО ХРЕНА.";
 	health = 25;
 	maxHealth = 25;
 	name = "hatchling";
@@ -2038,7 +2038,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/plasteel,
@@ -2070,7 +2070,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/cable{
@@ -2086,7 +2086,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/mineral/titanium/yellow,
@@ -2106,7 +2106,7 @@
 /obj/item/geiger_counter,
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/mineral/titanium/yellow,
@@ -2114,7 +2114,7 @@
 "Jh" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/spawner/lootdrop/salvage,
@@ -2123,13 +2123,13 @@
 "Jv" = (
 /obj/item/ammo_casing/c45{
 	caliber = null;
-	desc = "Гильза от пули .45. Этот потрачен.";
+	desc = "Стреляная гильза от патрона калибра .45.";
 	icon_state = "s-casing";
 	name = "spent bullet casing"
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/decal/cleanable/blood/old{
@@ -2142,7 +2142,7 @@
 "Ko" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/spawner/lootdrop/salvage,
@@ -2156,7 +2156,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/plating/asteroid,
@@ -2164,7 +2164,7 @@
 "KK" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/item/ammo_box/magazine/pistolm9mm,
@@ -2173,7 +2173,7 @@
 "KL" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/decal/cleanable/blood/old{
@@ -2191,7 +2191,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/plating/asteroid,
@@ -2226,7 +2226,7 @@
 "Ml" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/decal/cleanable/blood/old{
@@ -2242,7 +2242,7 @@
 "NJ" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/decal/cleanable/blood/old,
@@ -2268,7 +2268,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/cable{
@@ -2297,7 +2297,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/machinery/light,
@@ -2311,7 +2311,7 @@
 	icon_state = "1-2"
 	},
 /mob/living/simple_animal/hostile/netherworld{
-	desc = "Ох, это так ах-О БОЖЕ, ЧТО ЗА ХЕРТЬ.";
+	desc = "Ой, оно такое ма-О БОЖЕ, КАКОГО ХРЕНА.";
 	health = 25;
 	maxHealth = 25;
 	name = "hatchling";
@@ -2327,12 +2327,12 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/plating/asteroid,
@@ -2345,7 +2345,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/plating/asteroid,
@@ -2353,7 +2353,7 @@
 "Tu" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/glowshroom/single,
@@ -2378,7 +2378,7 @@
 "Ud" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/decal/cleanable/blood/old,
@@ -2392,7 +2392,7 @@
 "US" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/effect/decal/cleanable/blood/old{
@@ -2422,7 +2422,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/plating/asteroid,
@@ -2435,7 +2435,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/mineral/titanium/blue,

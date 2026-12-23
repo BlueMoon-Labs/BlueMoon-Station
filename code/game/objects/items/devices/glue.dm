@@ -24,7 +24,7 @@
 				return
 			uses -= 1
 			ADD_TRAIT(I, TRAIT_NODROP, GLUED_ITEM_TRAIT)
-			I.desc += " Он выглядит липким."
+			I.desc += " Поверхность выглядит липкой."
 			to_chat(user, "<span class='notice'>You smear the [I] with glue, making it incredibly sticky!</span>")
 			if(uses == 0)
 				icon_state = "glue_used"

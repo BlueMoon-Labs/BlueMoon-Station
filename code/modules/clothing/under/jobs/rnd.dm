@@ -17,7 +17,7 @@
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/rank/rnd/research_director/alt
-	desc = "Может быть, когда-нибудь вы создадите своего собственного получеловека-полусвинью. Его ткань обеспечивает незначительную защиту от биологических загрязнений."
+	desc = "Может быть, когда-нибудь вы создадите собственного получеловека-полусвинью. Ткань этого наряда обеспечивает небольшую защиту от биологических загрязнений."
 	name = "research director's tan suit"
 	icon_state = "rdwhimsy"
 	item_state = "rdwhimsy"
@@ -27,7 +27,7 @@
 
 /obj/item/clothing/under/rank/rnd/research_director/alt/skirt
 	name = "research director's tan suitskirt"
-	desc = "Может быть, когда-нибудь вы создадите своего собственного получеловека-полусвинью. Его ткань обеспечивает незначительную защиту от биологических загрязнений."
+	desc = "Может быть, когда-нибудь вы создадите собственного получеловека-полусвинью. Ткань этого наряда обеспечивает небольшую защиту от биологических загрязнений."
 	icon_state = "rdwhimsy_skirt"
 	item_state = "rdwhimsy"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -57,7 +57,7 @@
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/rank/rnd/scientist
-	desc = "Он изготовлен из специального волокна, обеспечивающего незначительную защиту от взрывчатых веществ. На нем есть маркировка, обозначающая владельца как ученого."
+	desc = "Ткань из специального волокна обеспечивает небольшую защиту от взрывов. Знаки различия указывают, что владелец — учёный."
 	name = "scientist's jumpsuit"
 	icon_state = "toxins"
 	item_state = "w_suit"
@@ -78,7 +78,7 @@
 
 /obj/item/clothing/under/rank/rnd/scientist/skirt
 	name = "scientist's jumpskirt"
-	desc = "Он изготовлен из специального волокна, обеспечивающего незначительную защиту от взрывчатых веществ. На нем есть маркировка, обозначающая владельца как ученого."
+	desc = "Ткань из специального волокна обеспечивает небольшую защиту от взрывов. Знаки различия указывают, что владелец — учёный."
 	icon_state = "toxins_skirt"
 	item_state = "w_suit"
 	body_parts_covered = CHEST|GROIN|ARMS

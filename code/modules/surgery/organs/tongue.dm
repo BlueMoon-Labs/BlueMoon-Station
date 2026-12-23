@@ -217,7 +217,7 @@
 
 /obj/item/organ/tongue/zombie
 	name = "rotting tongue"
-	desc = "Учитывая разложение и тот факт, что он просто лежит там, вы сомневаетесь, что язык когда-либо казался менее сексуальным."
+	desc = "Разлагается и просто валяется здесь. Вряд ли язык когда-либо выглядел менее сексуально."
 	icon_state = "tonguezombie"
 	say_mod = "moans"
 	say_mod_ru = "мычит"
@@ -313,7 +313,7 @@
 
 /obj/item/organ/tongue/bone/plasmaman
 	name = "plasma bone \"tongue\""
-	desc = "Подобно ожившим скелетам, плазмамены вибрируют зубами, чтобы произнести речь."
+	desc = "Подобно ожившим скелетам, плазмамены говорят, вибрируя зубами."
 	icon_state = "tongueplasma"
 
 /obj/item/organ/tongue/robot

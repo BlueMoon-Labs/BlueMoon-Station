@@ -317,7 +317,7 @@
 
 /obj/item/dildo_machine_kit
 	name = "dildo machine construction kit"
-	desc = "Для сборки потребуется отвертка. Сначала положи его на землю!"
+	desc = "Для сборки потребуется отвёртка. Сначала положите на пол!"
 	icon = 'modular_bluemoon/icons/obj/structures/lewd_devices.dmi'
 	icon_state = "kit"
 	throwforce = 0

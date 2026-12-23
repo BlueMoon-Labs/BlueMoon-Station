@@ -495,7 +495,7 @@ GLOBAL_DATUM_INIT(pillow_piles, /datum/pillow_pile_helper, new)
 
 /obj/structure/bed/pillow_large
 	name = "large pillow pile"
-	desc = "Большая куча подушек. Прыгай на это!"
+	desc = "Большая куча подушек. Прыгайте на неё!"
 	icon = 'modular_bluemoon/icons/obj/pillows.dmi'
 	icon_state = "pillowpile_large_pink"
 	base_icon_state = "pillowpile_large"

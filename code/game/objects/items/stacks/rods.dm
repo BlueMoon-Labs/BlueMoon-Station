@@ -17,7 +17,7 @@ GLOBAL_LIST_INIT(rod_recipes, list ( \
 
 /obj/item/stack/rods
 	name = "metal rod"
-	desc = "Некоторые стержни. Можно использовать для строительства или чего-то еще."
+	desc = "Какие-то стержни. Можно использовать для строительства или чего-то ещё."
 	singular_name = "metal rod"
 	icon_state = "rods"
 	item_state = "rods"

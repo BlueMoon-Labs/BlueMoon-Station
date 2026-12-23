@@ -4,7 +4,7 @@
 ///This is a loom. It's usually made out of wood and used to weave fabric like durathread or cotton into their respective cloth types.
 /obj/structure/loom
 	name = "loom"
-	desc = "Простое устройство, используемое для переплетения ткани и других нитей в пригодный для использования материал."
+	desc = "Простое устройство для сплетения нитей в ткань и другие пригодные для использования материалы."
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	icon_state = "loom"
 	density = TRUE

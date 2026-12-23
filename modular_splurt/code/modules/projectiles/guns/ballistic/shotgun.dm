@@ -165,12 +165,12 @@
 
 /obj/item/gunpart/rifle308sotck
 	name = "hunting rifle stock"
-	desc = "приклад охотничьего ружья"
+	desc = "приклад охотничьей винтовки"
 	icon_state = "308stock"
 
 /obj/item/gunpart/rifle308barrel
 	name = "hunting rifle barrel assmebly"
-	desc = "ствол и затвор охотничьего ружья"
+	desc = "ствол и затвор охотничьей винтовки"
 	icon_state = "308barrel"
 
 /obj/item/gunpart/riflevarmintsotck
@@ -214,7 +214,7 @@
 
 /obj/item/gunpart/shotgunhutningbarrel
 	name = "hunting shotgun assembly"
-	desc = "ствол охотничьего ружья и узел управления огнем"
+	desc = "ствол охотничьего ружья и ударно-спусковой механизм"
 	icon_state = "huntingframe"
 
 /datum/crafting_recipe/riflehuntingassemble

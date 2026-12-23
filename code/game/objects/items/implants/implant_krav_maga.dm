@@ -32,6 +32,6 @@
 
 /obj/item/implantcase/krav_maga
 	name = "implant case - 'Krav Maga'"
-	desc = "Стеклянный ящик с имплантатом, который может научить пользователя искусству крав-мага."
+	desc = "Стеклянный футляр с имплантом, обучающим носителя искусству крав-мага."
 	imp_type = /obj/item/implant/krav_maga
 

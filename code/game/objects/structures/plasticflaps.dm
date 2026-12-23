@@ -1,6 +1,6 @@
 /obj/structure/plasticflaps
 	name = "airtight plastic flaps"
-	desc = "Прочные, воздухонепроницаемые пластиковые клапаны. Мимо них точно пройти невозможно. Ни за что."
+	desc = "Прочные, воздухонепроницаемые пластиковые шторки. Сквозь них точно пройти невозможно. Ни за что."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "plasticflaps"
 	// Soft plastic strips — airtight, not a mech bunker. Walls fall in ~2 punches; these should too.

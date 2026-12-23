@@ -1,6 +1,6 @@
 /obj/item/projectile/bullet/reusable/arrow
 	name = "wooden arrow"
-	desc = "Ух!"
+	desc = "Вжух!"
 	damage = 15
 	armour_penetration = BULLET_BR0   // BLUEMOON ADD: дерево = BR0
 	icon_state = "arrow"

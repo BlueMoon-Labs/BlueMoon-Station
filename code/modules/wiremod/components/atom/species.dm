@@ -5,7 +5,7 @@
  */
 /obj/item/circuit_component/species
 	display_name = "Get Species"
-	desc = "Компонент, который возвращает тип входных данных."
+	desc = "Компонент, возвращающий биологический вид переданного на вход существа."
 
 	/// The input port
 	var/datum/port/input/input_port

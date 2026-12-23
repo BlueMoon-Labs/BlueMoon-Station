@@ -117,7 +117,7 @@
 
 /obj/item/clothing/underwear/socks/poly_pantyhose_thick
 	name = "thick polychromic pantyhose"
-	desc = "Толстые колготки."
+	desc = "Плотные колготки."
 	body_parts_covered = FEET | LEGS | GROIN
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
@@ -253,7 +253,7 @@
 
 /obj/item/clothing/underwear/socks/poly_pantyhose_faux
 	name = "faux polychromic pantyhose"
-	desc = "Искусственные колготки."
+	desc = "Имитация колготок."
 	body_parts_covered = FEET | LEGS | GROIN
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'

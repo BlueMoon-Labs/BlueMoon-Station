@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/crack
 	name = "crack"
-	desc = "Камень свободного кокаина, также известный как крэк."
+	desc = "Кусочек кокаина в форме свободного основания, также известного как крэк."
 	icon = 'modular_bluemoon/icons/obj/drugs.dmi'
 	icon_state = "crack"
 	volume = 10
@@ -67,7 +67,7 @@
 
 /obj/item/reagent_containers/cocainebrick
 	name = "cocaine brick"
-	desc = "Кирпич кокаина. Хорошо для транспорта!"
+	desc = "Брикет кокаина. Удобно перевозить!"
 	icon = 'modular_bluemoon/icons/obj/drugs.dmi'
 	icon_state = "cocainebrick"
 	volume = 25

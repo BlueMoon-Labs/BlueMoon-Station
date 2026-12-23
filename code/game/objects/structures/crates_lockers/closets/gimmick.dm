@@ -32,7 +32,7 @@
 
 /obj/structure/closet/gimmick/tacticool
 	name = "tacticool gear closet"
-	desc = "Это хранилище для снаряжения Tacticool."
+	desc = "Это хранилище для тактикульного снаряжения."
 
 /obj/structure/closet/gimmick/tacticool/PopulateContents()
 	..()

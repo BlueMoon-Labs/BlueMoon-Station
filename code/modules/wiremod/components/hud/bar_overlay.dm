@@ -10,7 +10,7 @@
 
 /obj/item/circuit_component/object_overlay/bar
 	display_name = "Bar Overlay"
-	desc = "Требуется оболочка BCI. Компонент, который отображает наложение панели поверх объекта в диапазоне от 0 до 100."
+	desc = "Требуется оболочка BCI. Компонент отображает над объектом шкалу со значениями от 0 до 100."
 
 	var/datum/port/input/option/bar_overlay_options
 	var/datum/port/input/bar_number

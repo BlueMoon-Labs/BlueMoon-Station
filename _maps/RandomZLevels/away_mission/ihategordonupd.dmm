@@ -4266,7 +4266,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "bjL" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 4;
 	name = "Broken Computer";
 	pixel_x = -6;
@@ -4289,7 +4289,7 @@
 	dir = 4
 	},
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer"
 	},
@@ -9344,7 +9344,7 @@
 /area/awaymission/ihategordon/big_offices)
 "cDS" = (
 /obj/machinery/porta_turret/centcom_shuttle/weak{
-	desc = "Башня построена из некачественных деталей и с возрастом изнашивается.";
+	desc = "Турель собрана из некачественных деталей и ещё сильнее изношена временем.";
 	dir = 9;
 	faction = list("pirate");
 	pixel_x = 27;
@@ -10733,7 +10733,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "cXK" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 2;
 	name = "Broken Computer"
 	},
@@ -12665,7 +12665,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "dxT" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer";
 	pixel_x = 1;
@@ -14239,7 +14239,7 @@
 /area/awaymission/ihategordon/science_tunnel)
 "dTC" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer"
 	},
@@ -16373,7 +16373,7 @@
 /area/awaymission/ihategordon/outsideofmesa/bombardment)
 "eyi" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer"
 	},
@@ -16667,7 +16667,7 @@
 /area/awaymission/ihategordon/rocks)
 "eDF" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 4;
 	name = "Broken Computer"
 	},
@@ -17714,7 +17714,7 @@
 /area/awaymission/ihategordon/rocks)
 "eRy" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 2;
 	name = "Broken Computer"
 	},
@@ -22239,7 +22239,7 @@
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "gcd" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer"
 	},
@@ -25474,7 +25474,7 @@
 /area/awaymission/ihategordon/big_offices)
 "gXs" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 2;
 	name = "Broken Computer"
 	},
@@ -29398,7 +29398,7 @@
 /area/awaymission/ihategordon/rocks)
 "icV" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 2;
 	name = "Broken Computer"
 	},
@@ -29634,7 +29634,7 @@
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "igp" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 2;
 	name = "Broken Computer"
 	},
@@ -30469,7 +30469,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "itg" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 2;
 	name = "Broken Computer"
 	},
@@ -36208,7 +36208,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "jWR" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 4;
 	name = "Broken Computer"
 	},
@@ -37372,7 +37372,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "kmS" = (
 /obj/machinery/porta_turret/centcom_shuttle/weak{
-	desc = "Башня построена из некачественных деталей и с возрастом изнашивается.";
+	desc = "Турель собрана из некачественных деталей и ещё сильнее изношена временем.";
 	dir = 6;
 	faction = list("pirate");
 	pixel_x = -3;
@@ -37819,7 +37819,7 @@
 /area/awaymission/ihategordon/big_offices)
 "ktM" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer";
 	pixel_x = 1;
@@ -38536,7 +38536,7 @@
 	},
 /obj/structure/urbanism_generator/button/safe{
 	name = "generator";
-	desc = "Генератор, открывающий взрывную дверь при активации.";
+	desc = "Генератор, открывающий гермозатвор при активации.";
 	blastdoor_id = "stillalive"
 	},
 /turf/open/floor/plasteel/white,
@@ -39332,7 +39332,7 @@
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "kQk" = (
 /obj/machinery/porta_turret/centcom_shuttle/weak{
-	desc = "Башня построена из некачественных деталей и с возрастом изнашивается.";
+	desc = "Турель собрана из некачественных деталей и ещё сильнее изношена временем.";
 	dir = 10;
 	faction = list("pirate");
 	pixel_x = 30;
@@ -43301,7 +43301,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "lYT" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer"
 	},
@@ -50318,7 +50318,7 @@
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "nRp" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 4;
 	name = "Broken Computer"
 	},
@@ -50439,7 +50439,7 @@
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "nTf" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer";
 	pixel_x = 1;
@@ -51259,7 +51259,7 @@
 	dir = 4
 	},
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer"
 	},
@@ -54160,7 +54160,7 @@
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "oWH" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 2;
 	name = "Broken Computer"
 	},
@@ -59823,7 +59823,7 @@
 "qCX" = (
 /obj/structure/window/reinforced/spawner,
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 1;
 	name = "Broken Computer"
 	},
@@ -59932,7 +59932,7 @@
 /area/awaymission/ihategordon/big_offices)
 "qEH" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 1;
 	name = "Broken Computer"
 	},
@@ -62890,7 +62890,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "ryZ" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 2;
 	name = "Broken Computer"
 	},
@@ -72355,7 +72355,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "uhU" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer";
 	pixel_x = 1;
@@ -73558,7 +73558,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "uBy" = (
 /obj/machinery/porta_turret/centcom_shuttle/weak{
-	desc = "Башня построена из некачественных деталей и с возрастом изнашивается.";
+	desc = "Турель собрана из некачественных деталей и ещё сильнее изношена временем.";
 	dir = 10;
 	faction = list("pirate");
 	pixel_x = 1;
@@ -76997,7 +76997,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "vDO" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 4;
 	name = "Broken Computer"
 	},
@@ -84340,7 +84340,7 @@
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "xIm" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 4;
 	name = "Broken Computer"
 	},
@@ -85015,7 +85015,7 @@
 	dir = 4
 	},
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer";
 	pixel_x = 1;
@@ -85763,7 +85763,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "yeF" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer";
 	pixel_x = 1;

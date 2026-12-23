@@ -855,7 +855,7 @@
 
 /obj/machinery/mecha_part_fabricator/emagged
 	name = "hacked exosuit fabricator"
-	desc = "Взломанный производитель экзокостюмов без каких-либо требований к доступу."
+	desc = "Взломанный фабрикатор экзокостюмов без ограничений доступа."
 	obj_flags = CAN_BE_HIT | EMAGGED
 	req_access = list()
 	req_one_access = list()

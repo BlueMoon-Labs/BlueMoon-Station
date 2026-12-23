@@ -101,7 +101,7 @@
 
 /obj/item/banner/science
 	name = "sciencia banner"
-	desc = "Знамя Sciencia, смелых и отважных чародеев и исследователей, идущих менее проторенным путем."
+	desc = "Знамя Сциенции — смелых и дерзких тауматургов и исследователей, выбирающих нехоженые пути."
 	icon_state = "banner_science"
 	job_loyalties = list("Scientist", "Roboticist", "Geneticist", "Research Director")
 	warcry = "For Cuban Pete!"
@@ -124,7 +124,7 @@
 
 /obj/item/banner/engineering
 	name = "engitopia banner"
-	desc = "Знамя Энгитопии, обладателей безграничной власти."
+	desc = "Знамя Энгитопии, обладателей безграничной энергии."
 	icon_state = "banner_engineering"
 	job_loyalties = list("Station Engineer", "Atmospheric Technician", "Chief Engineer")
 	warcry = "All hail lord Singuloth!!"
@@ -162,7 +162,7 @@
 
 /obj/item/storage/backpack/bannerpack
 	name = "nanotrasen banner backpack"
-	desc = "Это рюкзак с большим количеством дополнительного места.  Прилагается баннер с логотипом НаноТрейзен, который невозможно удалить."
+	desc = "Рюкзак с большим запасом свободного места.  К нему намертво прикреплено знамя с логотипом НаноТрейзен."
 	icon_state = "bannerpack"
 
 /obj/item/storage/backpack/bannerpack/Initialize(mapload)
@@ -172,12 +172,12 @@
 
 /obj/item/storage/backpack/bannerpack/red
 	name = "red banner backpack"
-	desc = "Это рюкзак с большим количеством дополнительного места.  Прикреплено красное знамя, которое невозможно снять."
+	desc = "Рюкзак с большим запасом свободного места.  К нему намертво прикреплено красное знамя."
 	icon_state = "bannerpack-red"
 
 /obj/item/storage/backpack/bannerpack/blue
 	name = "blue banner backpack"
-	desc = "Это рюкзак с большим количеством дополнительного места.  Прилагается синий баннер, который невозможно удалить."
+	desc = "Рюкзак с большим запасом свободного места.  К нему намертво прикреплено синее знамя."
 	icon_state = "bannerpack-blue"
 
 //this is all part of one item set
@@ -293,7 +293,7 @@
 
 /obj/item/storage/box/itemset/crusader
 	name = "Crusader's Armour Set" //i can't into ck2 references
-	desc = "Говорят, что эта броня основана на доспехах королей другого мира, существовавших тысячи лет назад, которые имели склонность убивать, строить заговоры и заговоры против каждого, кто пытался сделать с ними то же самое.  Некоторые вещи никогда не меняются."
+	desc = "Говорят, эти доспехи созданы по образцу брони королей, живших в другом мире тысячи лет назад. Те любили подсылать убийц, плести интриги и строить козни против всех, кто пытался проделать то же самое с ними.  Некоторые вещи никогда не меняются."
 
 /obj/item/storage/box/itemset/crusader/blue/PopulateContents()
 	new /obj/item/clothing/suit/armor/plate/crusader/blue(src)
@@ -313,7 +313,7 @@
 	armour_penetration = MELEE_AP_COMBAT
 
 /obj/item/claymore/weak/ceremonial
-	desc = "Ржавый клеймор, когда-то находившийся в сердце могущественного шотландского клана, побежденного и угнетаемого тиранами, теперь передается из поколения в поколение как символ неповиновения."
+	desc = "Ржавый клеймор, некогда бывший сердцем могущественного шотландского клана, разгромленного и угнетённого тиранами. Он передаётся сквозь века как символ неповиновения."
 	force = 15
 	block_chance = 30
 	armour_penetration = MELEE_AP_CIVILIAN

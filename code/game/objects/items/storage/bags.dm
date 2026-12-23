@@ -32,7 +32,7 @@
 // -----------------------------
 /obj/item/storage/bag/trash
 	name = "trash bag"
-	desc = "Это прочный черный полимер. Пора выносить мусор!"
+	desc = "Прочный чёрный полимерный мешок. Пора выносить мусор!"
 	icon = 'icons/obj/janitor.dmi'
 	icon_state = "trashbag"
 	item_state = "trashbag"
@@ -87,7 +87,7 @@
 
 /obj/item/storage/bag/trash/bluespace
 	name = "trash bag of holding"
-	desc = "Новейший и самый удобный в хранении мешок для мусора, способный вместить огромное количество мусора."
+	desc = "Последнее слово в удобстве уборки — мешок, вмещающий огромное количество мусора."
 	icon_state = "bluetrashbag"
 	item_state = "bluetrashbag"
 	item_flags = NO_MAT_REDEMPTION
@@ -110,7 +110,7 @@
 
 /obj/item/storage/bag/ore
 	name = "mining satchel"
-	desc = "Этот маленький педераст можно использовать для хранения и транспортировки руды."
+	desc = "Эту мелкую штуковину можно использовать для хранения и переноски руды."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "satchel"
 	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_POCKETS
@@ -212,7 +212,7 @@
 
 /obj/item/storage/bag/ore/large
 	name = "large mining satchel"
-	desc = "Эта сумка вмещает в три раза больше руды во многих маленьких карманах. Удивительно складной и компактный для своего объема."
+	desc = "Эта сумка вмещает втрое больше руды во множестве маленьких карманов. Удивительно легко складывается и компактна при такой вместимости."
 
 /obj/item/storage/bag/ore/large/ComponentInitialize()
 	. = ..()
@@ -225,7 +225,7 @@
 
 /obj/item/storage/bag/ore/holding //miners, your messiah has arrived
 	name = "mining satchel of holding"
-	desc = "Революция в удобстве: эта сумка позволяет хранить огромные объемы руды. Он оснащен средствами защиты от сбоев."
+	desc = "Революция в удобстве: эта сумка вмещает огромные объёмы руды. Оснащена средствами защиты от сбоев."
 	icon_state = "satchel_bspace"
 
 /obj/item/storage/bag/ore/holding/ComponentInitialize()
@@ -260,7 +260,7 @@
 
 /obj/item/storage/bag/plants/portaseeder
 	name = "portable seed extractor"
-	desc = "Для предприимчивого ботаника. Менее эффективная, чем стационарная модель, она создает одно семя на растение."
+	desc = "Для предприимчивого ботаника в пути. Менее эффективна, чем стационарная модель: создаёт одно семя из каждого растения."
 	icon_state = "portaseeder"
 
 /obj/item/storage/bag/plants/portaseeder/verb/dissolve_contents()
@@ -281,7 +281,7 @@
 
 /obj/item/storage/bag/sheetsnatcher
 	name = "sheet snatcher"
-	desc = "Запатентованная система хранения НаноТрейзен, предназначенная для любого вида минерального листа."
+	desc = "Запатентованная система хранения НаноТрейзен для листов любых минеральных материалов."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "sheetsnatcher"
 
@@ -496,7 +496,7 @@ Bag for holding materials
 */
 /obj/item/storage/bag/material
 	name = "material pouch"
-	desc = "Сумка для листов и боеприпасов УЗО, которую можно повесить там, где вы обычно кладете вещи в карман."
+	desc = "Подсумок для листов материалов и зарядов РСУ, который можно носить вместо обычных карманных вещей."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "materialpouch"
 	slot_flags = ITEM_SLOT_POCKETS

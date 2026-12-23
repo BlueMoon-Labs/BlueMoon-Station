@@ -23,7 +23,7 @@
 
 /obj/item/raw_anomaly_core/vortex
 	name = "raw vortex core"
-	desc = "Необработанное ядро вихревой аномалии. На ощупь кажется тяжелым."
+	desc = "Необработанное ядро вихревой аномалии. В руках кажется тяжёлым."
 	anomaly_type = /obj/item/assembly/signaler/anomaly/vortex
 	icon_state = "rawcore_vortex"
 
@@ -41,7 +41,7 @@
 
 /obj/item/raw_anomaly_core/flux
 	name = "raw flux core"
-	desc = "Необработанное ядро аномалии потока, слабо потрескивающее от энергии."
+	desc = "Необработанное ядро потоковой аномалии, слабо потрескивающее от энергии."
 	anomaly_type = /obj/item/assembly/signaler/anomaly/flux
 	icon_state = "rawcore_flux"
 

@@ -146,7 +146,7 @@
 
 /obj/item/ammo_casing/p50/inteqsniper
 	name = "cheap .50 bullet casing"
-	desc = "Дешевая гильза для пули .50."
+	desc = "Дешёвый патрон калибра .50."
 	projectile_type = /obj/item/projectile/bullet/p50/inteqsniper
 
 /obj/item/projectile/bullet/p50/inteqsniper
@@ -216,7 +216,7 @@
 	name = "Space Mosquito"
 	real_name = "Space Mosquito"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/animals.dmi'
-	desc = "Эксперт боя и выживания в экстремальных условиях."
+	desc = "Специалист по ведению боя и выживанию в экстремальных условиях."
 	icon_state = "komar"
 	icon_living = "komar"
 	icon_dead = "syndicate_dead"

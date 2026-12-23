@@ -289,7 +289,7 @@
 
 /obj/item/storage/fancy/cigarettes/dromedaryco
 	name = "\improper DromedaryCo packet"
-	desc = "Упаковка из шести импортных раковых палочек DromedaryCo. Этикетка на упаковке гласит: \" Разве медленная смерть не изменит ситуацию? \""
+	desc = "Пачка из шести импортных раковых палочек DromedaryCo. Надпись на упаковке гласит: \"Как насчёт медленной смерти для разнообразия?\""
 	icon_state = "dromedary"
 	spawn_type = /obj/item/clothing/mask/cigarette/dromedary
 
@@ -301,13 +301,13 @@
 
 /obj/item/storage/fancy/cigarettes/cigpack_robust
 	name = "\improper Robust packet"
-	desc = "Копченый крепкий."
+	desc = "Их курят крутые."
 	icon_state = "robust"
 	spawn_type = /obj/item/clothing/mask/cigarette/robust
 
 /obj/item/storage/fancy/cigarettes/cigpack_robustgold
 	name = "\improper Robust Gold packet"
-	desc = "Курят по-настоящему крепкие."
+	desc = "Их курят по-настоящему крутые."
 	icon_state = "robustg"
 	spawn_type = /obj/item/clothing/mask/cigarette/robustgold
 
@@ -331,7 +331,7 @@
 
 /obj/item/storage/fancy/cigarettes/cigpack_shadyjims
 	name = "\improper Shady Jim's Super Slims packet"
-	desc = "Ваш вес замедляет вас? Возникли проблемы с бегством от гравитационных сингулярностей? Не можешь перестать набивать рот? Выкурите Super Slims от Shady Jim и наблюдайте, как сгорает весь жир. Гарантированный результат!"
+	desc = "Лишний вес замедляет вас? Трудно убегать от гравитационных сингулярностей? Не можете перестать набивать рот? Курите Shady Jim's Super Slims и наблюдайте, как сгорает весь жир. Результат гарантирован!"
 	icon_state = "shadyjim"
 	spawn_type = /obj/item/clothing/mask/cigarette/shadyjims
 
@@ -349,13 +349,13 @@
 
 /obj/item/storage/fancy/cigarettes/cigpack_mindbreaker
 	name = "\improper Leary's Delight packet"
-	desc = "Запрещен в более чем 36 галактиках."
+	desc = "Запрещены более чем в 36 галактиках."
 	icon_state = "shadyjim"
 	spawn_type = /obj/item/clothing/mask/cigarette/rollie/mindbreaker
 
 /obj/item/storage/fancy/rollingpapers
 	name = "rolling paper pack"
-	desc = "Пачка рулонной бумаги марки НаноТрейзен."
+	desc = "Пачка бумаги для самокруток марки НаноТрейзен."
 	w_class = WEIGHT_CLASS_TINY
 	icon = 'icons/obj/cigarettes.dmi'
 	icon_state = "cig_paper_pack"
@@ -382,7 +382,7 @@
 //Derringer "Cigarettes"//
 /obj/item/storage/fancy/cigarettes/derringer
 	name = "\improper Robust packet"
-	desc = "Копченый крепкий."
+	desc = "Их курят крутые."
 	icon_state = "robust"
 	spawn_type = /obj/item/gun/ballistic/derringer/traitor
 
@@ -416,7 +416,7 @@
 //For traitors with luck/class
 /obj/item/storage/fancy/cigarettes/derringer/gold
 	name = "\improper Robust Gold packet"
-	desc = "Курят по-настоящему крепкие."
+	desc = "Их курят по-настоящему крутые."
 	icon_state = "robustg"
 	spawn_type = /obj/item/gun/ballistic/derringer/gold
 
@@ -439,7 +439,7 @@
 //For Cargomen, looking for a good deal on arms, with no quarrels as to where they're from.
 /obj/item/storage/fancy/cigarettes/derringer/smuggled
 	name = "\improper Shady Jim's Super Slims packet"
-	desc = "Если тебя поймают на этом, мы тебя не узнаем, капиш?"
+	desc = "Если тебя поймают с этим, мы тебя не знаем, усёк?"
 	icon_state = "shadyjim"
 	spawn_type = /obj/item/gun/ballistic/derringer
 
@@ -522,7 +522,7 @@
 
 /obj/item/storage/fancy/nugget_box
 	name = "nugget box"
-	desc = "Картонная коробка, в которой хранятся куриные наггисы."
+	desc = "Картонная коробка для куриных наггетсов."
 	icon = 'icons/obj/food/containers.dmi'
 	icon_state = "nuggetbox"
 	icon_type = "nugget"
@@ -550,7 +550,7 @@
 
 /obj/item/storage/fancy/cracker_pack
 	name = "cracker pack"
-	desc = "Пачка вкусных крекеров. Держитесь подальше от попугаев!"
+	desc = "Пачка вкусных крекеров. Беречь от попугаев!"
 	icon = 'icons/obj/food/containers.dmi'
 	icon_state = "crackerbox"
 	icon_type = "cracker"

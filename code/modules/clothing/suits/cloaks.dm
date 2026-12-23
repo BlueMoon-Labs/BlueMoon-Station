@@ -193,13 +193,13 @@
 
 /obj/item/clothing/neck/cloak/alt
 	name = "cloak"
-	desc = "Порванный белый плащ. Это напоминает вам место недалеко отсюда."
+	desc = "Рваный белый плащ. Напоминает вам об одном месте неподалёку."
 	icon_state = "cloak"
 	item_state = "cloak"
 
 /obj/item/clothing/neck/cloak/alt/polychromic
 	name = "polychromic cloak"
-	desc = "Рваный плащ. Это напоминает вам место недалеко отсюда."
+	desc = "Рваный плащ. Напоминает вам об одном месте неподалёку."
 	icon_state = "cloak"
 	item_state = "cloak"
 	var/list/poly_colors = list("#FFFFFF", "#676767", "#4C4C4C")

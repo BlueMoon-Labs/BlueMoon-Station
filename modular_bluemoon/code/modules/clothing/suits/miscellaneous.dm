@@ -26,7 +26,7 @@
 
 /obj/item/clothing/suit/bm/suit_corset
 	name = "Corset"
-	desc = "Поддерживающая одежда, которую обычно носят для удержания и придания туловищу желаемой формы (традиционно с меньшей талией или большим низом) в эстетических или медицинских целях или для поддержки груди."
+	desc = "Поддерживающая одежда для придания туловищу желаемой формы — обычно более узкой талии или более объёмных ягодиц — и её закрепления в эстетических или медицинских целях, а также для поддержки груди."
 	icon = 'modular_bluemoon/icons/obj/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/suit.dmi'
 	mutantrace_variation = STYLE_DIGITIGRADE | STYLE_NO_ANTHRO_ICON

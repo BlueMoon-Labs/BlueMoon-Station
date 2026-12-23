@@ -901,7 +901,7 @@
 /area/awaymission)
 "arm" = (
 /obj/structure/sign/warning/securearea{
-	desc = "Предупреждающий знак с надписью «ПОЛИГОН БОМБ».";
+	desc = "Предупреждающий знак с надписью «ПОЛИГОН ДЛЯ ИСПЫТАНИЯ БОМБ».";
 	name = "BOMB RANGE"
 	},
 /turf/closed/wall/r_wall/rust,
@@ -5038,7 +5038,7 @@
 /area/tcommsat/server)
 "bPY" = (
 /obj/machinery/disposal/deliveryChute{
-	desc = "На желобе выгравировано следующее: СУДЬБА ХУЖЕ СМЕРТИ ЛЕЖИТ ВНУТРИ.";
+	desc = "На желобе выгравировано: «ВНУТРИ ВАС ЖДЁТ УЧАСТЬ ХУЖЕ СМЕРТИ».";
 	dir = 1;
 	name = "THE TRIAL OF HONKITUDE"
 	},
@@ -12716,7 +12716,7 @@
 /obj/item/target/alien,
 /obj/item/target/clown,
 /obj/structure/closet/crate/secure{
-	desc = "Безопасный ящик, содержащий различные материалы для создания индивидуального испытательного полигона.";
+	desc = "Защищённый ящик с различными материалами для обустройства собственного испытательного полигона.";
 	name = "Test Site Materials Crate";
 	req_access_txt = "8"
 	},
@@ -20911,7 +20911,7 @@
 	name = "Rustbucket"
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления для безопасного хранения.";
+	desc = "Пульт дистанционного управления защищённым хранилищем.";
 	id = "outpost";
 	name = "Закрыть/Открыть аванпост";
 	pixel_x = -24;
@@ -24223,7 +24223,7 @@
 	},
 /mob/living/simple_animal/hostile/carp/cayenne{
 	color = "";
-	desc = "Неудачный эксперимент НаноТрейзен по созданию технологии вооружения карпа. Этот менее чем устрашающий карп теперь служит домашним любимцем авторитетного деятеля.";
+	desc = "Неудачный эксперимент НаноТрейзен по превращению карпов в оружие. Этот совсем не устрашающий карп теперь живёт у одного из руководителей.";
 	health = 200;
 	icon_dead = "magicarp_dead";
 	icon_gib = "magicarp_gib";
@@ -24302,7 +24302,7 @@
 "iMw" = (
 /obj/effect/mob_spawn/human/nanotrasensoldier,
 /obj/item/gun/ballistic/automatic/pistol/m1911{
-	desc = "Классический пистолет .45 с небольшим магазином, на нем выгравировано название «Саманта».";
+	desc = "Классический пистолет калибра .45 с небольшим магазином; на этом экземпляре выгравировано имя «Samantha».";
 	name = "Samantha"
 	},
 /obj/effect/decal/cleanable/blood,
@@ -47750,7 +47750,7 @@
 "rjn" = (
 /obj/structure/table/reinforced,
 /obj/item/reagent_containers/food/drinks/britcup{
-	desc = "Персональный кубок Кингстона."
+	desc = "Личная кружка Кингстона."
 	},
 /obj/machinery/door/window/northleft{
 	name = "Reception Desk";
@@ -56983,7 +56983,7 @@
 /area/ruin/lavaland/powered)
 "uue" = (
 /obj/machinery/chem_master/condimaster{
-	desc = "Используется для отделения жидкостей – полезен для очистки растительных экстрактов. Также дозирует приправы.";
+	desc = "Используется для разделения жидкостей — полезно при очистке растительных экстрактов. Также выдаёт приправы.";
 	name = "BrewMaster 2199";
 	pixel_x = -4
 	},

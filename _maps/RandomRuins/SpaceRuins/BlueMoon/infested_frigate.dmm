@@ -296,7 +296,7 @@
 "ef" = (
 /obj/structure/kitchenspike{
 	icon_state = "spikebloodymonkey";
-	desc = "Ну, если это не самое худшее."
+	desc = "Ну и мерзость."
 	},
 /obj/effect/decal/cleanable/blood/gibs/old,
 /turf/open/floor/plasteel/freezer,
@@ -369,7 +369,7 @@
 /obj/item/paper/crumpled/muddy/fluff/elephant_graveyard/rnd_notes{
 	default_raw_text = "<b>STERILIZATION ORDERS</b> <BR><BR><i>Detailed findings:</i><BR><BR>A biological research lab within the HD-10180 system has suffered from a complete containment failure. The SYN-C Brutus is to deliver a nuclear payload via strike team. Everything inside and outside the facility is to be killed on sight, including any research staff. Nuclear authentication codes have been sent via red phone, as have other detailed orders.<BR><BR><b>The rest of the documents are maps and mundane information regarding the crew's destination.</b>";
 	name = "STERILIZATION ORDERS";
-	desc = "Они особенно скучны из-за того, что они влекут за собой."
+	desc = "На удивление скучные бумаги, учитывая, о чём в них говорится."
 	},
 /obj/effect/spawner/lootdrop/trader/hardsuit{
 	lootcount = 1
@@ -535,7 +535,7 @@
 "hX" = (
 /obj/machinery/airalarm/directional/north,
 /obj/machinery/icecream_vat{
-	desc = "Вафельная компания. на самом деле приказал этим парням украсть одно из них, просто на всякий случай."
+	desc = "Waffle Co. действительно приказала этим ребятам украсть один — просто на всякий случай."
 	},
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/powered/infestedship)
@@ -667,12 +667,12 @@
 	},
 /obj/effect/turf_decal/tile/bar,
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	dir = 8;
 	icon_state = "ltrails_2"
 	},
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	icon_state = "ltrails_1";
 	dir = 6
 	},
@@ -777,7 +777,7 @@
 /obj/structure/alien/resin{
 	max_integrity = 2000;
 	name = "viscous resin";
-	desc = "Смола густая и продолжает разрушаться сама по себе."
+	desc = "Смола густая и постоянно оседает под собственным весом."
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/space/has_grav/powered/infestedship)
@@ -873,7 +873,7 @@
 /obj/structure/alien/resin{
 	max_integrity = 2000;
 	name = "viscous resin";
-	desc = "Смола густая и продолжает разрушаться сама по себе."
+	desc = "Смола густая и постоянно оседает под собственным весом."
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/space/has_grav/powered/infestedship)
@@ -2365,7 +2365,7 @@
 /obj/structure/alien/resin{
 	max_integrity = 2000;
 	name = "viscous resin";
-	desc = "Смола густая и продолжает разрушаться сама по себе."
+	desc = "Смола густая и постоянно оседает под собственным весом."
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/space/has_grav/powered/infestedship)
@@ -2694,7 +2694,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	dir = 8;
 	icon_state = "ltrails_1"
 	},
@@ -3003,7 +3003,7 @@
 /obj/structure/table/reinforced,
 /obj/structure/showcase/machinery/microwave{
 	icon_state = "mwbloodyo";
-	desc = "Продукт настолько хорош, что у ваших врагов он до сих пор есть. Тусклый кровавый свет дополняет телевизор.";
+	desc = "Продукт настолько хорош, что даже у ваших врагов он до сих пор есть. Тусклый кроваво-красный свет дополняет свечение телевизора.";
 	name = "Nanotrasen brand microwave";
 	pixel_y = 7
 	},
@@ -3106,7 +3106,7 @@
 /area/ruin/space/has_grav/powered/infestedship)
 "Vt" = (
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	icon_state = "ltrails_1";
 	dir = 10
 	},

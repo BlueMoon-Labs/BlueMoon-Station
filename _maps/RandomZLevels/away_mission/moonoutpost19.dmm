@@ -264,7 +264,7 @@
 "aT" = (
 /obj/structure/alien/weeds,
 /mob/living/simple_animal/hostile/alien/queen/large{
-	desc = "Гигантский инопланетянин, отвечающий за улей и всех его верных слуг.";
+	desc = "Гигантская инопланетная королева, правящая ульем и всеми его верными слугами.";
 	name = "alien queen";
 	plants_off = 1
 	},
@@ -1705,7 +1705,7 @@
 /area/awaymission/moonoutpost19/syndicate)
 "dr" = (
 /obj/structure/closet/secure_closet{
-	desc = "Это безопасный шкафчик для персонала. Первая сдвинутая карта получает контроль.";
+	desc = "Защищённый шкафчик для персонала. Контроль получает владелец первой проведённой карты.";
 	icon_state = "cabinet";
 	name = "personal closet";
 	req_access_txt = "150"
@@ -1732,7 +1732,7 @@
 /area/awaymission/moonoutpost19/syndicate)
 "dt" = (
 /obj/structure/closet/secure_closet{
-	desc = "Это безопасный шкафчик для персонала. Первая сдвинутая карта получает контроль.";
+	desc = "Защищённый шкафчик для персонала. Контроль получает владелец первой проведённой карты.";
 	icon_state = "cabinet";
 	locked = 0;
 	name = "personal closet";
@@ -1825,7 +1825,7 @@
 /area/awaymission/moonoutpost19/main)
 "dB" = (
 /obj/structure/sign/warning/vacuum{
-	desc = "Предупреждающий знак с надписью «ВПЕРЕД ВРАЖДЕБНАЯ АТМОСФЕРА».";
+	desc = "Предупреждающий знак с надписью «ВПЕРЕДИ ОПАСНАЯ АТМОСФЕРА».";
 	name = "\improper HOSTILE ATMOSPHERE AHEAD";
 	pixel_y = -32
 	},
@@ -1861,7 +1861,7 @@
 /area/awaymission/moonoutpost19/syndicate)
 "dE" = (
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	dir = 8;
 	icon_state = "ltrails_1"
 	},
@@ -1872,7 +1872,7 @@
 /area/awaymission/moonoutpost19/main)
 "dF" = (
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	dir = 8;
 	icon_state = "ltrails_2"
 	},
@@ -1883,7 +1883,7 @@
 /area/awaymission/moonoutpost19/main)
 "dG" = (
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	dir = 8;
 	icon_state = "ltrails_1"
 	},
@@ -2027,12 +2027,12 @@
 /area/awaymission/moonoutpost19/research)
 "eb" = (
 /obj/machinery/door/poddoor/preopen{
-	desc = "Прочная противовзрывная дверь, открывающаяся механически. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Прочный гермозатвор с механическим приводом. На него нанесено кислотостойкое покрытие.";
 	id = "Awaybiohazard";
 	name = "Acid-Proof biohazard containment door"
 	},
 /obj/machinery/door/poddoor{
-	desc = "Прочная противовзрывная дверь, открывающаяся механически. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Прочный гермозатвор с механическим приводом. На него нанесено кислотостойкое покрытие.";
 	id = "Awaybiohazard";
 	layer = 2.9;
 	name = "Acid-Proof biohazard containment door"
@@ -2157,7 +2157,7 @@
 /area/awaymission/moonoutpost19/research)
 "ep" = (
 /obj/machinery/sparker{
-	desc = "Настенное устройство зажигания. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Настенный воспламенитель. На него нанесено кислотостойкое покрытие.";
 	id = "awayxenobio";
 	name = "Acid-Proof mounted igniter";
 	pixel_y = 25
@@ -2213,7 +2213,7 @@
 /obj/structure/table/reinforced,
 /obj/structure/alien/weeds,
 /obj/machinery/computer/security/telescreen{
-	desc = "Используется для наблюдения за содержимым загона содержания ксенобиологов.";
+	desc = "Используется для наблюдения за содержимым загона ксенобиологии.";
 	dir = 8;
 	name = "xenobiology monitor";
 	network = list("mo19x")
@@ -2230,7 +2230,7 @@
 	icon_state = "0-2"
 	},
 /obj/machinery/door/poddoor/preopen{
-	desc = "Прочная противовзрывная дверь, открывающаяся механически. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Прочный гермозатвор с механическим приводом. На него нанесено кислотостойкое покрытие.";
 	id = "Awaylab";
 	name = "Acid-Proof containment chamber blast door"
 	},
@@ -2429,7 +2429,7 @@
 	icon_state = "4-8"
 	},
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	dir = 8;
 	icon_state = "ltrails_1"
 	},
@@ -2453,7 +2453,7 @@
 	req_access_txt = "201"
 	},
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	dir = 8;
 	icon_state = "ltrails_1"
 	},
@@ -2466,7 +2466,7 @@
 	icon_state = "4-8"
 	},
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	dir = 5;
 	icon_state = "ltrails_1"
 	},
@@ -2579,7 +2579,7 @@
 	icon_state = "0-2"
 	},
 /obj/machinery/door/poddoor/preopen{
-	desc = "Прочная противовзрывная дверь, открывающаяся механически. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Прочный гермозатвор с механическим приводом. На него нанесено кислотостойкое покрытие.";
 	id = "Awaylab";
 	name = "Acid-Proof containment chamber blast door"
 	},
@@ -2646,7 +2646,7 @@
 	pixel_x = -26
 	},
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	icon_state = "ltrails_2"
 	},
 /obj/structure/alien/weeds,
@@ -2735,7 +2735,7 @@
 /area/awaymission/moonoutpost19/research)
 "fD" = (
 /obj/machinery/atmospherics/pipe/simple/general/visible{
-	desc = "Отрезок трубы длиной один метр. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Отрезок трубы длиной один метр. На него нанесено кислотостойкое покрытие.";
 	dir = 4;
 	name = "Acid-Proof Pipe"
 	},
@@ -2755,12 +2755,12 @@
 /area/awaymission/moonoutpost19/research)
 "fE" = (
 /obj/machinery/door/poddoor/preopen{
-	desc = "Прочная противовзрывная дверь, открывающаяся механически. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Прочный гермозатвор с механическим приводом. На него нанесено кислотостойкое покрытие.";
 	id = "Awaylab";
 	name = "Acid-Proof containment chamber blast door"
 	},
 /obj/machinery/atmospherics/pipe/simple/general/visible{
-	desc = "Отрезок трубы длиной один метр. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Отрезок трубы длиной один метр. На него нанесено кислотостойкое покрытие.";
 	dir = 4;
 	name = "Acid-Proof Pipe"
 	},
@@ -2778,7 +2778,7 @@
 /area/awaymission/moonoutpost19/research)
 "fF" = (
 /obj/machinery/atmospherics/pipe/simple/general/visible{
-	desc = "Отрезок трубы длиной один метр. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Отрезок трубы длиной один метр. На него нанесено кислотостойкое покрытие.";
 	dir = 4;
 	name = "Acid-Proof Pipe"
 	},
@@ -2787,7 +2787,7 @@
 /area/awaymission/moonoutpost19/research)
 "fG" = (
 /obj/machinery/atmospherics/pipe/simple/general/visible{
-	desc = "Отрезок трубы длиной один метр. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Отрезок трубы длиной один метр. На него нанесено кислотостойкое покрытие.";
 	dir = 4;
 	name = "Acid-Proof Pipe"
 	},
@@ -2797,7 +2797,7 @@
 /area/awaymission/moonoutpost19/research)
 "fH" = (
 /obj/machinery/atmospherics/pipe/simple/general/visible{
-	desc = "Отрезок трубы длиной один метр. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Отрезок трубы длиной один метр. На него нанесено кислотостойкое покрытие.";
 	dir = 4;
 	name = "Acid-Proof Pipe"
 	},
@@ -2807,7 +2807,7 @@
 /area/awaymission/moonoutpost19/research)
 "fJ" = (
 /obj/machinery/atmospherics/components/unary/outlet_injector/on{
-	desc = "К нему прикреплен клапан и насос. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "К нему подсоединены клапан и насос. На него нанесено кислотостойкое покрытие.";
 	dir = 8;
 	name = "Acid-Proof Air Injector"
 	},
@@ -3006,7 +3006,7 @@
 	},
 /obj/structure/grille,
 /obj/machinery/door/poddoor/preopen{
-	desc = "Прочная противовзрывная дверь, открывающаяся механически. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Прочный гермозатвор с механическим приводом. На него нанесено кислотостойкое покрытие.";
 	id = "Awaylab";
 	name = "Acid-Proof containment chamber blast door"
 	},
@@ -3081,7 +3081,7 @@
 /area/awaymission/moonoutpost19/research)
 "gl" = (
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	icon_state = "ltrails_1"
 	},
 /obj/effect/turf_decal/tile/purple{
@@ -3163,7 +3163,7 @@
 "gs" = (
 /obj/machinery/disposal/bin,
 /obj/structure/disposalpipe/trunk{
-	desc = "Канализационная труба под полом. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Труба системы утилизации под полом. На неё нанесено кислотостойкое покрытие.";
 	dir = 4;
 	name = "Acid-Proof disposal pipe"
 	},
@@ -3180,12 +3180,12 @@
 	icon_state = "0-2"
 	},
 /obj/structure/disposalpipe/segment{
-	desc = "Канализационная труба под полом. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Труба системы утилизации под полом. На неё нанесено кислотостойкое покрытие.";
 	dir = 4;
 	name = "Acid-Proof disposal pipe"
 	},
 /obj/machinery/door/poddoor/preopen{
-	desc = "Прочная противовзрывная дверь, открывающаяся механически. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Прочный гермозатвор с механическим приводом. На него нанесено кислотостойкое покрытие.";
 	id = "Awaylab";
 	name = "Acid-Proof containment chamber blast door"
 	},
@@ -3197,7 +3197,7 @@
 /area/awaymission/moonoutpost19/research)
 "gu" = (
 /obj/structure/disposalpipe/segment{
-	desc = "Канализационная труба под полом. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Труба системы утилизации под полом. На неё нанесено кислотостойкое покрытие.";
 	dir = 4;
 	name = "Acid-Proof disposal pipe"
 	},
@@ -3207,7 +3207,7 @@
 /area/awaymission/moonoutpost19/research)
 "gv" = (
 /obj/structure/disposalpipe/segment{
-	desc = "Канализационная труба под полом. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Труба системы утилизации под полом. На неё нанесено кислотостойкое покрытие.";
 	dir = 10;
 	name = "Acid-Proof disposal pipe"
 	},
@@ -3284,7 +3284,7 @@
 	icon_state = "small"
 	},
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	dir = 8;
 	icon_state = "ltrails_1"
 	},
@@ -3307,7 +3307,7 @@
 /area/awaymission/moonoutpost19/research)
 "gF" = (
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	dir = 6;
 	icon_state = "ltrails_1"
 	},
@@ -3387,7 +3387,7 @@
 "gL" = (
 /obj/structure/cable,
 /obj/machinery/door/poddoor/preopen{
-	desc = "Прочная противовзрывная дверь, открывающаяся механически. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Прочный гермозатвор с механическим приводом. На него нанесено кислотостойкое покрытие.";
 	id = "Awaylab";
 	name = "Acid-Proof containment chamber blast door"
 	},
@@ -3401,7 +3401,7 @@
 /area/awaymission/moonoutpost19/research)
 "gM" = (
 /obj/structure/disposalpipe/segment{
-	desc = "Канализационная труба под полом. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Труба системы утилизации под полом. На неё нанесено кислотостойкое покрытие.";
 	name = "Acid-Proof disposal pipe"
 	},
 /obj/structure/alien/weeds,
@@ -3550,12 +3550,12 @@
 /area/awaymission/moonoutpost19/research)
 "ha" = (
 /obj/structure/disposaloutlet{
-	desc = "Выход для пневматической системы утилизации. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Выход пневматической системы утилизации. На него нанесено кислотостойкое покрытие.";
 	dir = 1;
 	name = "Acid-Proof disposal outlet"
 	},
 /obj/structure/disposalpipe/trunk{
-	desc = "Канализационная труба под полом. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Труба системы утилизации под полом. На неё нанесено кислотостойкое покрытие.";
 	dir = 1;
 	name = "Acid-Proof disposal pipe"
 	},
@@ -3578,7 +3578,7 @@
 /area/awaymission/moonoutpost19/research)
 "hc" = (
 /obj/machinery/sparker{
-	desc = "Настенное устройство зажигания. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Настенный воспламенитель. На него нанесено кислотостойкое покрытие.";
 	id = "awayxenobio";
 	name = "Acid-Proof mounted igniter";
 	pixel_y = -25
@@ -3949,7 +3949,7 @@
 "hN" = (
 /obj/machinery/door/firedoor,
 /obj/machinery/door/poddoor{
-	desc = "Прочная противовзрывная дверь, открывающаяся механически. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Прочный гермозатвор с механическим приводом. На него нанесено кислотостойкое покрытие.";
 	id = "Awaybiohazard";
 	layer = 2.9;
 	name = "Acid-Proof biohazard containment door"
@@ -4270,7 +4270,7 @@
 /area/awaymission/moonoutpost19/research)
 "is" = (
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	dir = 8;
 	icon_state = "ltrails_1"
 	},
@@ -4751,7 +4751,7 @@
 /area/awaymission/moonoutpost19/research)
 "jq" = (
 /obj/item/kirbyplants{
-	desc = "Растение в пластиковом горшке.";
+	desc = "Пластиковое растение в горшке.";
 	pixel_y = 3
 	},
 /turf/open/floor/plasteel{
@@ -5456,7 +5456,7 @@
 "kL" = (
 /obj/effect/decal/cleanable/blood/xeno,
 /obj/effect/decal/remains/xeno{
-	desc = "Они похожи на останки чего-то... инопланетного. Передняя часть черепа, по-видимому, полностью стерта."
+	desc = "Похоже на останки чего-то... инопланетного. Передняя часть черепа, по-видимому, полностью раздроблена."
 	},
 /obj/effect/turf_decal/tile/bar,
 /obj/effect/turf_decal/tile/bar{
@@ -5549,7 +5549,7 @@
 /area/awaymission/moonoutpost19/arrivals)
 "kU" = (
 /obj/structure/closet/secure_closet{
-	desc = "Это безопасный шкафчик для персонала. Первая сдвинутая карта получает контроль.";
+	desc = "Защищённый шкафчик для персонала. Контроль получает владелец первой проведённой карты.";
 	icon_state = "cabinet";
 	locked = 0;
 	name = "personal closet";
@@ -5828,7 +5828,7 @@
 /area/awaymission/moonoutpost19/arrivals)
 "lw" = (
 /obj/structure/sink/kitchen{
-	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -5984,7 +5984,7 @@
 	dir = 4
 	},
 /obj/effect/decal/remains/human{
-	desc = "Они похожи на человеческие останки. Скелет сидит прямо, поджав ноги и держась руками за руки."
+	desc = "Похоже на человеческие останки. Скелет сидит прямо, поджав ноги и обхватив себя руками."
 	},
 /obj/item/gun/ballistic/shotgun/sc_pump,
 /turf/open/floor/plasteel/showroomfloor{
@@ -6185,7 +6185,7 @@
 /area/awaymission/moonoutpost19/arrivals)
 "mv" = (
 /obj/structure/sign/warning/vacuum{
-	desc = "Предупреждающий знак с надписью «ВПЕРЕД ВРАЖДЕБНАЯ АТМОСФЕРА».";
+	desc = "Предупреждающий знак с надписью «ВПЕРЕДИ ОПАСНАЯ АТМОСФЕРА».";
 	name = "\improper HOSTILE ATMOSPHERE AHEAD"
 	},
 /obj/effect/spawner/structure/window/reinforced,
@@ -6362,7 +6362,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	dir = 9;
 	icon_state = "ltrails_1"
 	},
@@ -6377,7 +6377,7 @@
 /area/awaymission/moonoutpost19/arrivals)
 "mQ" = (
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	dir = 8;
 	icon_state = "ltrails_1"
 	},
@@ -6395,7 +6395,7 @@
 	name = "Dorm 2"
 	},
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	dir = 8;
 	icon_state = "ltrails_1"
 	},
@@ -6405,7 +6405,7 @@
 /area/awaymission/moonoutpost19/arrivals)
 "mS" = (
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	dir = 5;
 	icon_state = "ltrails_1"
 	},
@@ -6454,7 +6454,7 @@
 /area/awaymission/moonoutpost19/arrivals)
 "mZ" = (
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	icon_state = "ltrails_1"
 	},
 /obj/effect/turf_decal/tile/neutral{
@@ -6476,7 +6476,7 @@
 /area/awaymission/moonoutpost19/arrivals)
 "nb" = (
 /obj/structure/closet/secure_closet{
-	desc = "Это безопасный шкафчик для персонала. Первая сдвинутая карта получает контроль.";
+	desc = "Защищённый шкафчик для персонала. Контроль получает владелец первой проведённой карты.";
 	icon_state = "cabinet";
 	locked = 0;
 	name = "personal closet";
@@ -6550,7 +6550,7 @@
 /area/awaymission/moonoutpost19/arrivals)
 "nm" = (
 /obj/structure/sign/warning/vacuum{
-	desc = "Предупреждающий знак с надписью «ВПЕРЕД ВРАЖДЕБНАЯ АТМОСФЕРА».";
+	desc = "Предупреждающий знак с надписью «ВПЕРЕДИ ОПАСНАЯ АТМОСФЕРА».";
 	name = "\improper HOSTILE ATMOSPHERE AHEAD";
 	pixel_y = 32
 	},
@@ -6578,7 +6578,7 @@
 /area/awaymission/moonoutpost19/arrivals)
 "nq" = (
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	icon_state = "ltrails_2"
 	},
 /obj/machinery/camera{
@@ -6692,7 +6692,7 @@
 	icon_state = "small"
 	},
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	dir = 9;
 	icon_state = "ltrails_1"
 	},
@@ -6706,7 +6706,7 @@
 /obj/item/stack/rods,
 /obj/item/shard,
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	dir = 8;
 	icon_state = "ltrails_2"
 	},
@@ -6719,7 +6719,7 @@
 /area/awaymission/moonoutpost19/arrivals)
 "nE" = (
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	dir = 8;
 	icon_state = "ltrails_2"
 	},
@@ -6732,7 +6732,7 @@
 /area/awaymission/moonoutpost19/arrivals)
 "nF" = (
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	dir = 8;
 	icon_state = "ltrails_1"
 	},
@@ -6745,7 +6745,7 @@
 /area/awaymission/moonoutpost19/arrivals)
 "nG" = (
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Ваши инстинкты говорят, что вам не следует им следовать.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	dir = 6;
 	icon_state = "ltrails_1"
 	},
@@ -6790,7 +6790,7 @@
 /area/awaymission/moonoutpost19/arrivals)
 "nK" = (
 /obj/structure/sign/warning/vacuum{
-	desc = "Предупреждающий знак с надписью «ВПЕРЕД ВРАЖДЕБНАЯ АТМОСФЕРА».";
+	desc = "Предупреждающий знак с надписью «ВПЕРЕДИ ОПАСНАЯ АТМОСФЕРА».";
 	name = "\improper HOSTILE ATMOSPHERE AHEAD";
 	pixel_x = -32
 	},
@@ -6875,7 +6875,7 @@
 /area/awaymission/moonoutpost19/arrivals)
 "nT" = (
 /obj/structure/closet/secure_closet{
-	desc = "Это безопасный шкафчик для персонала. Первая сдвинутая карта получает контроль.";
+	desc = "Защищённый шкафчик для персонала. Контроль получает владелец первой проведённой карты.";
 	icon_state = "cabinet";
 	locked = 0;
 	name = "personal closet";
@@ -6941,7 +6941,7 @@
 /area/awaymission/moonoutpost19/arrivals)
 "ob" = (
 /obj/item/kirbyplants{
-	desc = "Растение в пластиковом горшке.";
+	desc = "Пластиковое растение в горшке.";
 	pixel_y = 3
 	},
 /obj/effect/turf_decal/tile/neutral,

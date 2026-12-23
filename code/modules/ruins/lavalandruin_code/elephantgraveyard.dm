@@ -213,7 +213,7 @@
 
 /obj/item/book/granter/crafting_recipe/boneyard_notes
 	name = "The Complete Works of Lavaland Bone Architecture"
-	desc = "Вырванное из холодных мертвых рук ведущего археолога, оно, похоже, объясняет, как давным-давно была возведена древняя костяная архитектура."
+	desc = "Эта книга, вырванная из холодных мёртвых рук ведущего археолога, похоже, объясняет, как в древности возводили сооружения из костей."
 	crafting_recipe_types = list(/datum/crafting_recipe/rib, /datum/crafting_recipe/boneshovel, /datum/crafting_recipe/halfskull, /datum/crafting_recipe/skull)
 	icon = 'icons/obj/library.dmi'
 	icon_state = "boneworking_learing"

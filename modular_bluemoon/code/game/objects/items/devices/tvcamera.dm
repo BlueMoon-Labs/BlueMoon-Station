@@ -1,6 +1,6 @@
 /obj/item/tvcamera
 	name = "press camera drone"
-	desc = "Дрон с камерой для прямой трансляции прессы Ward-Takahashi EyeBuddy. Оружие, которое предпочитают военные корреспонденты и операторы реалити-шоу. Похоже, у него нет внутренней памяти."
+	desc = "Репортёрский дрон с камерой для прямых трансляций Ward-Takahashi EyeBuddy. Излюбленное оружие военных корреспондентов и операторов реалити-шоу. Похоже, встроенного хранилища памяти у него нет."
 	icon = 'modular_bluemoon/icons/obj/items_and_weapons.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/belt.dmi'
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/items/items_lefthand.dmi'

@@ -241,7 +241,7 @@
 
 /obj/item/pneumatic_cannon/ghetto //Obtainable by improvised methods; more gas per use, less capacity, but smaller
 	name = "improvised pneumatic cannon"
-	desc = "Газовая пушка для стрельбы по объектам, сделанная из обычных частей."
+	desc = "Пневматическая пушка из обычных деталей, стреляющая предметами."
 	force = 5
 	w_class = WEIGHT_CLASS_NORMAL
 	maxWeightClass = 7

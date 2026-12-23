@@ -126,7 +126,7 @@
 
 /obj/item/drone_shell/syndrone
 	name = "Syndicate Drone Shell"
-	desc = "Оболочка синдрона, модифицированного обслуживающего дрона, предназначенного для проникновения и уничтожения."
+	desc = "Корпус синдрона — модифицированного технического дрона, предназначенного для проникновения и уничтожения."
 	icon_state = "syndrone_item"
 	drone_type = /mob/living/simple_animal/drone/syndrone
 
@@ -136,7 +136,7 @@
 
 /obj/item/drone_shell/syndrone/badass/inteqdrone
 	name = "InteQ Drone Shell"
-	desc = "Оболочка дрона InteQ, модифицированного обслуживающего дрона, предназначенного для проникновения и уничтожения."
+	desc = "Корпус дрона InteQ — модифицированного технического дрона, предназначенного для проникновения и уничтожения."
 	icon_state = "inteqdrone_item"
 	drone_type = /mob/living/simple_animal/drone/syndrone/badass/inteq
 
@@ -146,7 +146,7 @@
 
 /obj/item/drone_shell/snowflake
 	name = "snowflake drone shell"
-	desc = "Оболочка дрона-снежинки, обслуживающего дрона со встроенным голографическим проектором для показа шапок и масок."
+	desc = "Корпус особого технического дрона со встроенным голографическим проектором для отображения шляп и масок."
 	drone_type = /mob/living/simple_animal/drone/snowflake
 
 /mob/living/simple_animal/drone/polymorphed

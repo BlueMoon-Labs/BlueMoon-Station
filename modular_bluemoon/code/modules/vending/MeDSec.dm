@@ -1,6 +1,6 @@
 /obj/machinery/vending/brigdoc_vendomat
 	name = "\improper MeDSec"
-	desc = "Оставайтесь в живых до конца. Раздает вещи бригадным врачам."
+	desc = "Оставайтесь в живых до конца. Выдаёт принадлежности для врачей брига."
 	icon = 'modular_bluemoon/icons/obj/vending.dmi'
 	icon_state = "brigdoc"
 	product_slogans = "А вы знаете, что такое Женевская конвенция?;Террористы ведь не будут стрелять в офицеров с красным крестом, правда?;Иди и спаси чью-то жизнь!"

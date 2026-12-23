@@ -13,7 +13,7 @@
 	armor_type = /datum/armor/glove_nuclear_sanitation
 
 /obj/item/clothing/shoes/jackboots/nuclear_sanitation
-	desc = "Пара ботфортов, сшитых из специального материала, защищающего от радиации."
+	desc = "Пара сапог, сшитых из специального материала, защищающего от радиации."
 	armor_type = /datum/armor/shoe_nuclear_sanitation
 
 /obj/item/clothing/suit/space/hardsuit/rd/hev/no_sound/nuclear_sanitation

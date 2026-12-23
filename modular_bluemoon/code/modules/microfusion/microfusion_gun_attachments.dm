@@ -33,7 +33,7 @@
 
 /obj/item/microfusion_gun_attachment/barrel/disabler
 	name = "microfusion disabler module"
-	desc = "Модуль ствола, преобразующий лазер микрофузионной винтовки в несмертельный дизейблерный луч."
+	desc = "Ствольный модуль, преобразующий лазер микрофузионной винтовки в нелетальный дизейблерный луч."
 	icon_state = "attachment_disabler"
 	overlay_state = "attachment_disabler"
 	delay_to_add = 0.3 SECONDS
@@ -51,7 +51,7 @@
 
 /obj/item/microfusion_gun_attachment/barrel/scatter/max
 	name = "crystalline diffuser microfusion lens upgrade"
-	desc = "Экспериментальная линза, разделяющая луч на семь частей, с увеличенной отдачей и потребляемой мощностью."
+	desc = "Экспериментальная линза, разделяющая один луч на семь. Увеличивает отдачу и энергопотребление."
 	icon_state = "attachment_scattermax"
 	overlay_state = "attachment_scattermax"
 	projectile_override = /obj/item/projectile/beam/laser/microfusion/scatter/max
@@ -72,7 +72,7 @@
 
 /obj/item/microfusion_gun_attachment/barrel/hellfire
 	name = "hellfire emitter upgrade"
-	desc = "Насадка для ствола, выпускающая быстрые стрелы адского огня, способные нанести более серьезные раны."
+	desc = "Насадка для ствола, выпускающая быстрые заряды адского пламени, способные наносить более тяжёлые раны."
 	icon_state = "attachment_hellfire"
 	overlay_state = "attachment_hellfire"
 	heat_addition = 50
@@ -102,7 +102,7 @@
 
 /obj/item/microfusion_gun_attachment/barrel/xray
 	name = "quantum phase inverter array"
-	desc = "Смещает луч в рентгеновские лучи, которые проходят через твердое вещество. Энергоемок и склонен к перегреву."
+	desc = "Переводит излучение в рентгеновский диапазон, позволяя лучу проходить сквозь твёрдые объекты. Потребляет много энергии и склонен к перегреву."
 	icon_state = "attachment_xray"
 	overlay_state = "attachment_xray"
 	heat_addition = 90
@@ -157,7 +157,7 @@
 
 /obj/item/microfusion_gun_attachment/barrel/pulse
 	name = "pulse induction carriage"
-	desc = "Экспериментальный блюспейс-конденсатор и линза, стреляющая очередями импульсными снарядами военного уровня."
+	desc = "Экспериментальный блюспейс-конденсатор с линзой для стрельбы очередями боевых импульсных зарядов."
 	icon_state = "attachment_pulse"
 	overlay_state = "attachment_pulse"
 	heat_addition = 150
@@ -177,7 +177,7 @@
 
 /obj/item/microfusion_gun_attachment/heatsink
 	name = "phase emitter heatsink"
-	desc = "Подствольный радиатор, значительно увеличивающий скорость охлаждения фазового эмиттера."
+	desc = "Подствольный радиатор, значительно увеличивающий скорость охлаждения фазового излучателя."
 	icon_state = "attachment_heatsink"
 	overlay_state = "attachment_heatsink"
 	slot = "underbarrel"
@@ -220,7 +220,7 @@
 
 /obj/item/microfusion_gun_attachment/scope
 	name = "scope attachment"
-	desc = "Телескопический прицел для дальнего прицеливания."
+	desc = "Оптический прицел для стрельбы на дальние дистанции."
 	icon_state = "attachment_scope"
 	overlay_state = "attachment_scope"
 	slot = "rail"
@@ -241,7 +241,7 @@
 
 /obj/item/microfusion_gun_attachment/camo
 	name = "black camo microfusion frame"
-	desc = "Модификация рамки, меняющая цвет MCR-01 на черный."
+	desc = "Модификация корпуса, меняющая цвет MCR-01 на чёрный."
 	icon_state = "attachment_black"
 	overlay_state = "attachment_black"
 	slot = "camo"
@@ -254,12 +254,12 @@
 
 /obj/item/microfusion_gun_attachment/camo/syndicate
 	name = "blood red camo microfusion frame"
-	desc = "Модификация рамы, меняющая цвет MCR-01 на кроваво-красный."
+	desc = "Модификация корпуса, меняющая цвет MCR-01 на кроваво-красный."
 	icon_state = "attachment_syndi_camo"
 	overlay_state = "attachment_syndi_camo"
 
 /obj/item/microfusion_gun_attachment/camo/nanotrasen
 	name = "\improper Nanotrasen brand microfusion frame"
-	desc = "Модификация рамки, меняющая цвет MCR-01 на синий НаноТрейзен."
+	desc = "Модификация корпуса, меняющая цвет MCR-01 на фирменный синий НаноТрейзен."
 	icon_state = "attachment_nt_camo"
 	overlay_state = "attachment_nt_camo"

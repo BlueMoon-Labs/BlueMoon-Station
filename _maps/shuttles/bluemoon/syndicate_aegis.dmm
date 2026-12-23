@@ -195,7 +195,7 @@
 /obj/item/clothing/under/syndicate/skirt,
 /obj/item/storage/fancy/cigarettes/cigpack_syndicate,
 /obj/structure/closet/syndicate{
-	desc = "Это базовая единица хранения.";
+	desc = "Обычный шкаф для хранения вещей.";
 	name = "uniform closet"
 	},
 /obj/item/clothing/gloves/combat,
@@ -753,7 +753,7 @@
 /obj/item/clothing/under/syndicate/skirt,
 /obj/item/storage/fancy/cigarettes/cigpack_syndicate,
 /obj/structure/closet/syndicate{
-	desc = "Это базовая единица хранения.";
+	desc = "Обычный шкаф для хранения вещей.";
 	name = "uniform closet"
 	},
 /obj/item/clothing/gloves/combat,
@@ -1341,7 +1341,7 @@
 /obj/item/clothing/under/syndicate/skirt,
 /obj/item/storage/fancy/cigarettes/cigpack_syndicate,
 /obj/structure/closet/syndicate{
-	desc = "Это базовая единица хранения.";
+	desc = "Обычный шкаф для хранения вещей.";
 	name = "uniform closet"
 	},
 /obj/item/clothing/gloves/combat,
@@ -1575,7 +1575,7 @@
 /obj/structure/bed/dogbed,
 /obj/machinery/light/directional/south,
 /mob/living/simple_animal/pet/cat/Runtime{
-	desc = "Капитаны ценили кота, он кажется очень дружелюбным!";
+	desc = "Любимый кот капитана, кажется очень дружелюбным!";
 	name = "Cheri"
 	},
 /obj/item/toy/cattoy,
@@ -1845,7 +1845,7 @@
 	dir = 1
 	},
 /obj/structure/closet/syndicate{
-	desc = "Это базовая единица хранения.";
+	desc = "Обычный шкаф для хранения вещей.";
 	name = "uniform closet"
 	},
 /obj/item/gun_voucher/syndicate,
@@ -2019,7 +2019,7 @@
 	dir = 1
 	},
 /obj/structure/closet/syndicate{
-	desc = "Это базовая единица хранения.";
+	desc = "Обычный шкаф для хранения вещей.";
 	name = "uniform closet"
 	},
 /obj/item/gun_voucher/syndicate,

@@ -38,5 +38,5 @@
 
 /obj/item/implantcase/spell
 	name = "implant case - 'Wizardry'"
-	desc = "Стеклянный ящик с имплантатом, который может научить пользователя искусству волшебства."
+	desc = "Стеклянный футляр с имплантом, обучающим носителя искусству волшебства."
 	imp_type = /obj/item/implant/spell

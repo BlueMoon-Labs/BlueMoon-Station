@@ -46,7 +46,7 @@
 
 /obj/item/reagent_containers/food/snacks/cheese_curds
 	name = "cheese curds"
-	desc = "Не путать с творожным сыром. Вкусно прожаренный во фритюре."
+	desc = "Не путать с творожным сыром. Особенно вкусны во фритюре."
 	icon_state = "cheese_curds"
 	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 3, /datum/reagent/consumable/cream = 1)
 	tastes = list("cream" = 1, "cheese" = 1)
@@ -771,7 +771,7 @@
 
 /obj/item/reagent_containers/food/snacks/crab_rangoon
 	name = "Crab Rangoon"
-	desc = "У него много названий, например, крабовые слойки, сырные вонтоны, крабовые пельмени? Как бы вы их ни называли, это невероятная порция краба со сливками и сыром."
+	desc = "У него много названий, например, крабовые слойки, сырные вонтоны, крабовые пельмени? Как бы вы их ни называли, это невероятная порция краба со сливочным сыром."
 	icon_state = "crabrangoon"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 10, /datum/reagent/consumable/nutriment/vitamin = 5)
 	filling_color = "#f2efdc"

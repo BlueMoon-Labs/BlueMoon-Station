@@ -164,7 +164,7 @@
 
 /obj/item/storage/lockbox/medal/sec
 	name = "security medal box"
-	desc = "Запертый ящик, в котором хранились медали для вручения сотрудникам службы безопасности."
+	desc = "Запертый ящик для хранения медалей, вручаемых сотрудникам службы безопасности."
 	req_access = list(ACCESS_HOS)
 
 /obj/item/storage/lockbox/medal/sec/PopulateContents()
@@ -181,7 +181,7 @@
 
 /obj/item/storage/lockbox/medal/sci
 	name = "science medal box"
-	desc = "Запертый ящик, в котором хранились медали, которые вручались сотрудникам научного факультета."
+	desc = "Запертый ящик для хранения медалей, вручаемых сотрудникам научного отдела."
 	req_access = list(ACCESS_RD)
 
 /obj/item/storage/lockbox/medal/sci/PopulateContents()
@@ -190,7 +190,7 @@
 
 /obj/item/storage/lockbox/medal/engineering
 	name = "engineering medal box"
-	desc = "Запертый ящик, в котором хранились медали для вручения членам инженерного отдела."
+	desc = "Запертый ящик для хранения медалей, вручаемых сотрудникам инженерного отдела."
 	req_access = list(ACCESS_CE)
 
 /obj/item/storage/lockbox/medal/engineering/PopulateContents()
@@ -199,7 +199,7 @@
 
 /obj/item/storage/lockbox/medal/medical
 	name = "medical medal box"
-	desc = "Запертый ящик, в котором хранились медали для вручения медицинским работникам."
+	desc = "Запертый ящик для хранения медалей, вручаемых сотрудникам медицинского отдела."
 	req_access = list(ACCESS_CMO)
 
 /obj/item/storage/lockbox/medal/medical/PopulateContents()

@@ -30,7 +30,7 @@
 	if(sign.desc)
 		desc = sign.desc
 	else
-		desc = "Он отображает \"[name]\"."
+		desc = "На вывеске написано \"[name]\"."
 
 /obj/structure/sign/barsign/obj_break(damage_flag)
 	if(!broken && !(flags_1 & NODECONSTRUCT_1))

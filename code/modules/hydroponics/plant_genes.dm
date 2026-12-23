@@ -422,7 +422,7 @@
 				pocell.maxcharge *= CG.rate*100
 			pocell.charge = pocell.maxcharge
 			pocell.name = "[G.name] battery"
-			pocell.desc = "Перезаряжаемый растительный аккумулятор. У этого есть рейтинг [DisplayEnergy(pocell.maxcharge)], и вам не следует его проглатывать."
+			pocell.desc = "Перезаряжаемый растительный аккумулятор ёмкостью [DisplayEnergy(pocell.maxcharge)]. Не глотать."
 
 			if(G.reagents.has_reagent(/datum/reagent/toxin/plasma, 2))
 				pocell.rigged = TRUE

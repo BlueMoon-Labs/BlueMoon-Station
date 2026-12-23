@@ -249,7 +249,7 @@
 /obj/structure/urbanismmachines/hecucamp
 
 	name = "abandoned camp"
-	desc = "заброшенный лагерь хеку"
+	desc = "Заброшенный лагерь HECU."
 	icon = 'modular_bluemoon/icons/obj/urbanism/camps.dmi'
 	icon_state = "camp"
 	anchored = TRUE
@@ -1062,7 +1062,7 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 
 /obj/structure/urbanism_generator/reward
 	name = "supply generator"
-	desc = "Генератор, который распределяет припасы при активации."
+	desc = "Генератор, выдающий припасы при активации."
 	reward_type = /obj/item/storage/firstaid/regular
 	spawn_mobs = TRUE
 	mob_types = list(

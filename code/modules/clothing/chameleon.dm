@@ -334,7 +334,7 @@ CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/under/chameleon)
 
 /obj/item/clothing/under/chameleon/ratvar
 	name = "ratvarian engineer's jumpsuit"
-	desc = "Прочный комбинезон, сплетенный из легированных нитей. Он может принимать вид других комбинезонов."
+	desc = "Прочный комбинезон, сплетённый из нитей металлического сплава. Он может принимать вид других комбинезонов."
 	icon_state = "engine"
 	item_state = "engi_suit"
 
@@ -388,7 +388,7 @@ CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/suit/chameleon)
 
 CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/glasses/chameleon)
 	name = "Optical Meson Scanner"
-	desc = "Используется инженерами и горнодобывающими специалистами для просмотра основных структурных планов и рельефа местности через стены, независимо от условий освещения."
+	desc = "Используется инженерами и шахтёрами для просмотра общих очертаний конструкций и рельефа сквозь стены независимо от освещения."
 	icon_state = "meson"
 	item_state = "meson"
 	resistance_flags = NONE

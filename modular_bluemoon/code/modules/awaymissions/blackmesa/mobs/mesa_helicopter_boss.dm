@@ -149,7 +149,7 @@
 
 /mob/living/simple_animal/hostile/megafauna/helicopter
 	name = "Apache"
-	desc = "Авиационное подразделение кружит над сектором. Его автопушки и ракетные установки не прощают ошибок."
+	desc = "Боевая машина, кружащая над сектором. Её автоматическая пушка и блоки ракет не прощают ошибок."
 	icon = 'modular_bluemoon/icons/mob/helicopter.dmi'
 	icon_state = "apache"
 	pixel_x = -69

@@ -151,14 +151,14 @@
 
 /obj/item/clothing/under/rank/civilian/head_of_personnel/suit
 	name = "head of personnel's suit"
-	desc = "Бирюзовый костюм и желтый галстук. Авторитетный, но безвкусный ансамбль."
+	desc = "Бирюзовый костюм и жёлтый галстук. Внушительный, но безвкусный ансамбль."
 	icon_state = "teal_suit"
 	item_state = "g_suit"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/rank/civilian/head_of_personnel/suit/skirt
 	name = "teal suitskirt"
-	desc = "Бирюзовая костюмная юбка и желтый галстук. Авторитетный, но безвкусный ансамбль."
+	desc = "Бирюзовый костюм с юбкой и жёлтым галстуком. Внушительный, но безвкусный ансамбль."
 	icon_state = "teal_suit_skirt"
 	item_state = "g_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -237,7 +237,7 @@
 
 /obj/item/clothing/under/rank/civilian/lawyer/black/alt
 	name = "lawyer black suit"
-	desc = "Профессиональный черный костюм. НаноТрейзен Бюро Расследований одобрило!"
+	desc = "Деловой чёрный костюм. Одобрено Бюро расследований НаноТрейзен!"
 	icon_state = "blacksuit"
 	item_state = "bar_suit"
 	can_adjust = TRUE
@@ -317,7 +317,7 @@
 
 /obj/item/clothing/under/rank/civilian/lawyer/bluesuit
 	name = "blue suit"
-	desc = "Классный костюм и галстук."
+	desc = "Элегантный костюм с галстуком."
 	icon_state = "bluesuit"
 	item_state = "b_suit"
 	can_adjust = TRUE
@@ -325,7 +325,7 @@
 
 /obj/item/clothing/under/rank/civilian/lawyer/bluesuit/skirt
 	name = "blue suitskirt"
-	desc = "Классная костюмная юбка и галстук."
+	desc = "Элегантный костюм с юбкой и галстуком."
 	icon_state = "bluesuit_skirt"
 	item_state = "b_suit"
 	body_parts_covered = CHEST|GROIN|ARMS

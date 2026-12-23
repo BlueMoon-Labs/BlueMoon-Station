@@ -1072,7 +1072,7 @@
 
 //pirate ship windows
 /obj/structure/window/plastitanium/pirate
-	desc = "Да, это окно взрывобезопасное!"
+	desc = "Йарр, этому окну взрывы нипочём!"
 	explosion_block = 30
 
 /obj/structure/window/plastitanium/pirate/unanchored
@@ -1230,7 +1230,7 @@
 
 /obj/structure/window/bronze
 	name = "brass window"
-	desc = "Панель толщиной с бумагу из полупрозрачной, но усиленной латуни. Ничего, это всего лишь слабая бронза!"
+	desc = "Панель толщиной с бумагу из полупрозрачной, но усиленной латуни. А нет, это всего лишь непрочная бронза!"
 	icon = 'icons/obj/smooth_structures/clockwork_window.dmi'
 	icon_state = "clockwork_window_single"
 	glass_type = /obj/item/stack/tile/bronze

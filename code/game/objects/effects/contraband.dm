@@ -441,7 +441,7 @@
 
 /obj/structure/sign/poster/contraband/pwr_game
 	name = "Pwr Game"
-	desc = "СИЛА, которую жаждут геймеры! В партнерстве с Салатом Влада."
+	desc = "СИЛА, которой жаждут геймеры! В партнерстве с Салатом Влада."
 	icon_state = "poster_pwr"
 
 /obj/structure/sign/poster/contraband/starkist
@@ -835,7 +835,7 @@
 
 /obj/structure/sign/poster/official/medical_green_cross
 	name = "Medical"
-	desc = "Зеленый крест, один из межпланетных символов здоровья и помощи. Вверху есть куча общих языков с переводами." // Didn't the American Heart Foundation trademark red crosses? I'm playing it safe with green, not that they'll notice spacegame13 poster.
+	desc = "Зеленый крест, один из межпланетных символов здоровья и помощи. Вверху есть надписи на нескольких распространённых языках с переводами." // Didn't the American Heart Foundation trademark red crosses? I'm playing it safe with green, not that they'll notice spacegame13 poster.
 	icon_state = "poster_medical"
 
 /obj/structure/sign/poster/official/nt_storm_officer
@@ -860,7 +860,7 @@
 
 /obj/structure/sign/poster/official/mothsmokey
 	name = "Safety Moth - Smokey?"
-	desc = "В этом информационном плакате используется Safety Moth(TM) для пропаганды безопасного обращения с плазмой или для привлечения экипажа к борьбе с плазменными пожарами. Мы не можем сказать."
+	desc = "В этом информационном плакате используется Safety Moth(TM) для пропаганды безопасного обращения с плазмой или для привлечения экипажа к борьбе с плазменными пожарами. Точно не разберёшь."
 	icon_state = "poster_mothsmokey"
 
 /obj/structure/sign/poster/official/mothsupermatter
@@ -880,7 +880,7 @@
 
 /obj/structure/sign/poster/official/mothmethethamphetamine
 	name = "Safety Moth - Methamphetamine"
-	desc = "В этом информационном плакате используется Safety Moth(TM), чтобы убедить зрителя получить одобрение CMO, прежде чем готовить метамфетамин. Тебе даже не следует этого делать."
+	desc = "В этом информационном плакате используется Safety Moth(TM), чтобы убедить зрителя получить одобрение главного врача, прежде чем готовить метамфетамин. Тебе даже не следует этого делать."
 	icon_state = "poster_mothmethamphetamine"
 
 /obj/structure/sign/poster/official/mothepinephrine

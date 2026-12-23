@@ -267,7 +267,7 @@
 /datum/admins/proc/change_laws()
 	set category = "Admin.Player Interaction"
 	set name = "Change Silicon Laws"
-	set desc = "Изменить законы силиконов"
+	set desc = "Изменить законы кремниевых форм жизни"
 
 	if(!check_rights(R_ADMIN))
 		return

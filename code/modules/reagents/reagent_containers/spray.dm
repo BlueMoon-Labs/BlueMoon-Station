@@ -177,7 +177,7 @@
 /obj/item/reagent_containers/spray/spraytan
 	name = "spray tan"
 	volume = 50
-	desc = "Спрей для загара марки Gyaro. Не распыляйте вблизи глаз или других отверстий."
+	desc = "Спрей-автозагар марки Gyaro. Не распыляйте вблизи глаз или других отверстий тела."
 	list_reagents = list(/datum/reagent/spraytan = 50)
 
 
@@ -228,7 +228,7 @@
 ///Subtype used for the lavaland clown ruin.
 /obj/item/reagent_containers/spray/waterflower/superlube
 	name = "clown flower"
-	desc = "Восхитительный дьявольский цветок... ты чувствуешь, к чему все идет."
+	desc = "Восхитительно дьявольский цветок... Вы догадываетесь, к чему всё идёт."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "clownflower"
 	volume = 30

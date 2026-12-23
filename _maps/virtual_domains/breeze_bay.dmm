@@ -142,15 +142,15 @@
 /obj/item/reagent_containers/food/drinks/sillycup,
 /obj/item/reagent_containers/food/drinks/sillycup,
 /obj/item/reagent_containers/food/drinks/beer{
-	desc = "Пиво рекламировалось как лучшее в космосе.";
+	desc = "Пиво, которое рекламируют как лучшее в космосе.";
 	name = "Masterbrand Beer"
 	},
 /obj/item/reagent_containers/food/drinks/beer{
-	desc = "Пиво рекламировалось как лучшее в космосе.";
+	desc = "Пиво, которое рекламируют как лучшее в космосе.";
 	name = "Masterbrand Beer"
 	},
 /obj/item/reagent_containers/food/drinks/beer{
-	desc = "Пиво рекламировалось как лучшее в космосе.";
+	desc = "Пиво, которое рекламируют как лучшее в космосе.";
 	name = "Masterbrand Beer"
 	},
 /obj/item/reagent_containers/food/drinks/beer/light,

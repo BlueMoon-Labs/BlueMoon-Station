@@ -1115,7 +1115,7 @@
 /area/ruin/space/has_grav/bluemoon/listeningstation)
 "mc" = (
 /obj/machinery/vending/medical/syndicate_access/cybersun{
-	desc = "Передовой поставщик медицинских препаратов, как рекреационных, так и медицинских. Говорят, что его спасли от старого списанного Cybersun Cruiser.";
+	desc = "Продвинутый торговый автомат, выдающий медицинские препараты — как рекреационные, так и лечебные. Говорят, его сняли со старого списанного крейсера Cybersun.";
 	name = "\improper SyndiMed ++"
 	},
 /obj/effect/turf_decal/bot,

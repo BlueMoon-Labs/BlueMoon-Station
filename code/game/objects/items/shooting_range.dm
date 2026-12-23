@@ -1,6 +1,6 @@
 /obj/item/target
 	name = "shooting target"
-	desc = "Стрельба по мишени."
+	desc = "Мишень для стрельбы."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "target_h"
 	density = FALSE
@@ -38,12 +38,12 @@
 
 /obj/item/target/syndicate
 	icon_state = "target_s"
-	desc = "Стреляющая мишень, похожая на отбросов синдиката."
+	desc = "Мишень для стрельбы в виде синдикатского отребья."
 	hp = 2600
 
 /obj/item/target/alien
 	icon_state = "target_q"
-	desc = "Стреляющая мишень, похожая на ксеноморфного пришельца."
+	desc = "Мишень для стрельбы в виде пришельца-ксеноморфа."
 	hp = 2350
 
 /obj/item/target/alien/anchored
@@ -51,7 +51,7 @@
 
 /obj/item/target/clown
 	icon_state = "target_c"
-	desc = "Стреляющая мишень, похожая на бесполезного клоуна."
+	desc = "Мишень для стрельбы в виде бесполезного клоуна."
 	hp = 2000
 
 #define DECALTYPE_SCORCH 1

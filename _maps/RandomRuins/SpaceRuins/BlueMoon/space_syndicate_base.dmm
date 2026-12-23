@@ -139,7 +139,7 @@
 	},
 /obj/structure/table/reinforced,
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/machinery/light/dim/directional/south,
@@ -455,7 +455,7 @@
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/security/prison)
 "by" = (
 /obj/machinery/vending/security{
-	desc = "Поставщик оборудования для миротворцев. Заставляет задуматься, почему до сих пор нет поставщика оборудования Gorlex.";
+	desc = "Торговый автомат с экипировкой службы безопасности для миротворцев. Интересно, почему до сих пор нет торгового автомата с экипировкой Gorlex.";
 	name = "\improper Stolen Security Equipment Vendor"
 	},
 /turf/open/floor/mineral/plastitanium,
@@ -1007,7 +1007,7 @@
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/bridge)
 "dF" = (
 /obj/machinery/button/door/directional/north{
-	desc = "Держитесь подальше от сброда.";
+	desc = "Чтобы не пускать сброд.";
 	id = "sadmiral";
 	name = "Admiral's room bolt";
 	normaldoorcontrol = 1;
@@ -1190,7 +1190,7 @@
 	dir = 6
 	},
 /obj/machinery/button/door/directional/south{
-	desc = "Берегите палящее тепло.";
+	desc = "Не пропускает палящий жар внутрь.";
 	id = "DS2incineratorHatch";
 	name = "Incinerator Hatch Bolt";
 	normaldoorcontrol = 1;
@@ -2511,7 +2511,7 @@
 "jp" = (
 /obj/machinery/light/dim/directional/north,
 /obj/machinery/computer{
-	desc = "Консоль, предназначенная для изменения идентификаторов. Внутри застрял идентификатор хамелеона, и никто не смог его вытащить...";
+	desc = "Консоль для изменения удостоверений личности. Внутри застряло хамелеоновое удостоверение, и вытащить его до сих пор никто не смог...";
 	icon_keyboard = "syndie_key";
 	icon_screen = "explosive";
 	name = "syndicate access change console"
@@ -2561,7 +2561,7 @@
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/service/dorms)
 "jB" = (
 /obj/machinery/button/door{
-	desc = "Держите документы подальше.";
+	desc = "Не пропускает бумажную работу внутрь.";
 	id = "ds2admiral";
 	name = "Shutters control";
 	pixel_x = 32;
@@ -2785,7 +2785,7 @@
 	has_sensor = 0
 	},
 /obj/item/clothing/under/syndicate/maid_revealing{
-	desc = "«Тактическая» водолазка с юбкой, выполненная по подобию наряда горничной. Почему у Синдиката они есть, вы никогда не узнаете. Этот выглядит так, будто им пользовался какой-то мужчина-адмирал, из-за слегка порванных бедер и сильного мужского запаха."
+	desc = "«Тактическая» водолазка с юбкой, стилизованная под наряд горничной. Зачем Синдикату такое, вы никогда не узнаете. Слегка порванная на бёдрах ткань и сильный мужской запах наводят на мысль, что этот наряд носил какой-то адмирал-мужчина."
 	},
 /turf/open/floor/carpet/blackred,
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/service/dorms)
@@ -2829,7 +2829,7 @@
 	dir = 1
 	},
 /obj/machinery/vending/medical/syndicate_access/cybersun{
-	desc = "Передовой поставщик медицинских препаратов, как рекреационных, так и медицинских. Говорят, что его спасли от старого списанного Cybersun Cruiser.";
+	desc = "Продвинутый торговый автомат, выдающий медицинские препараты — как рекреационные, так и лечебные. Говорят, его сняли со старого списанного крейсера Cybersun.";
 	name = "\improper SyndiMed ++"
 	},
 /turf/open/floor/plasteel/white/smooth/diagonal,
@@ -3655,18 +3655,18 @@
 /obj/item/clothing/under/rank/security/officer/util/syndicate,
 /obj/item/clothing/head/beret/sec/navywarden/syndicate,
 /obj/item/clothing/suit/armor/hos/trenchcoat{
-	desc = "Тренч, усиленный специальным легким кевларом. На наплечных значках вышиты небольшие логотипы Syndicate, а под ними — буквы «MAA».";
+	desc = "Тренчкот, усиленный специальным лёгким кевларом. На наплечных нашивках вышиты небольшие логотипы Синдиката, а под ними — буквы «MAA».";
 	name = "Master at arms' armored trenchcoat"
 	},
 /obj/item/clothing/suit/armor/hos{
-	desc = "Шинель, усиленная специальным сплавом для дополнительной защиты и стиля для тех, у кого есть вероятность подвергнуться издевательствам за пределами гауптвахты.";
+	desc = "Шинель, усиленная специальным сплавом для дополнительной защиты и стиля тех, кому грозят издевательства за пределами брига.";
 	name = "Master at arms' armored greatcoat"
 	},
 /obj/item/gun/energy/disabler,
 /obj/item/clothing/head/HoS/beret/syndicate,
 /obj/item/clothing/mask/gas/sechailer/syndicate,
 /obj/item/clothing/accessory/medal/silver{
-	desc = "Словарь Сотранского Синдиката определяет превосходство как \" — способность раздавить NT-отбросов своим ботинком\". Этой наградой награждаются те редкие оперативники, которые подходят под это определение.";
+	desc = "Словарь Сотранского Синдиката определяет превосходство как «способность раздавить отбросов НТ своим сапогом». Этой медалью награждают редких оперативников, соответствующих этому определению.";
 	name = "Military Excellence Medal"
 	},
 /obj/item/gun/ballistic/revolver/mateba,
@@ -3987,7 +3987,7 @@
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/halls)
 "pu" = (
 /obj/structure/disposalpipe/segment{
-	desc = "Канализационная труба под полом. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Труба системы утилизации под полом. На неё нанесено кислотостойкое покрытие.";
 	dir = 4;
 	name = "Acid-Proof disposal pipe"
 	},
@@ -5888,7 +5888,7 @@
 "xy" = (
 /obj/machinery/light/dim/directional/north,
 /obj/machinery/button/door/directional/south{
-	desc = "Держитесь подальше от Истины.";
+	desc = "Не пропускает Истину внутрь.";
 	id = "ds2detective";
 	name = "Interrogation Room shutters control";
 	req_access_txt = "150";
@@ -6007,7 +6007,7 @@
 /obj/effect/turf_decal/stripes/red/corner,
 /obj/structure/bed/dogbed,
 /mob/living/simple_animal/pet/cat/kitten{
-	desc = "Представляет собой одноклеточный организм с выраженным низким уровнем интеллекта.";
+	desc = "Похоже на одноклеточный организм с явно низким уровнем интеллекта.";
 	name = "Murder-Mittens"
 	},
 /obj/effect/turf_decal/siding/dark{
@@ -6018,14 +6018,14 @@
 	pixel_y = 0
 	},
 /obj/machinery/button/door/directional/south{
-	desc = "Держите офицеров подальше.";
+	desc = "Чтобы не пускать офицеров.";
 	id = "smasteratarms";
 	name = "Master at Arms' shutters control";
 	pixel_x = -6;
 	req_access_txt = "151"
 	},
 /obj/machinery/button/door/directional/south{
-	desc = "Держите офицеров подальше.";
+	desc = "Чтобы не пускать офицеров.";
 	id = "smasteratarms";
 	name = "Master at Arms' room bolt";
 	normaldoorcontrol = 1;
@@ -7507,7 +7507,7 @@
 /obj/item/reagent_containers/rag/towel/syndicate,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
 /obj/item/clothing/gloves/combat/fake{
-	desc = "Эти тактические перчатки огнестойкие и ударопрочные. Ой, подождите, это ПОДДЕЛКА! Ты правда думал, что найдешь их просто так, ласковая ласка?"
+	desc = "Эти тактические перчатки огнестойкие и защищают от электрических разрядов. Ой, погодите, это ПОДДЕЛКА! Ты правда думал, что найдёшь их просто так, жадный хорёк?"
 	},
 /turf/open/floor/plasteel/dark/smooth/small,
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/security/prison)
@@ -7749,7 +7749,7 @@
 	id = "DS2lab"
 	},
 /obj/structure/disposalpipe/segment{
-	desc = "Канализационная труба под полом. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Труба системы утилизации под полом. На неё нанесено кислотостойкое покрытие.";
 	dir = 4;
 	name = "Acid-Proof disposal pipe"
 	},
@@ -7829,7 +7829,7 @@
 "FD" = (
 /obj/effect/turf_decal/siding/wood,
 /obj/machinery/button/door/directional/north{
-	desc = "Держите документы подальше.";
+	desc = "Не пропускает бумажную работу внутрь.";
 	id = "scorpliaison";
 	name = "Corporate Liaison's room bolt";
 	normaldoorcontrol = 1;
@@ -8012,7 +8012,7 @@
 /obj/effect/turf_decal/siding/dark,
 /obj/structure/table,
 /obj/item/clothing/accessory/armband/hydro{
-	desc = "Повязка, которую носят оперативники FOB, чтобы указать, к какому отделу они приписаны.";
+	desc = "Нарукавная повязка, которую носят оперативники передовой оперативной базы, чтобы показать, к какому отделу они приписаны.";
 	name = "service armband"
 	},
 /obj/item/reagent_containers/food/condiment/enzyme{
@@ -8038,7 +8038,7 @@
 	dir = 8
 	},
 /obj/structure/disposalpipe/segment{
-	desc = "Канализационная труба под полом. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Труба системы утилизации под полом. На неё нанесено кислотостойкое покрытие.";
 	dir = 4;
 	name = "Acid-Proof disposal pipe"
 	},
@@ -8357,7 +8357,7 @@
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/halls)
 "HI" = (
 /obj/structure/disposalpipe/segment{
-	desc = "Канализационная труба под полом. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Труба системы утилизации под полом. На неё нанесено кислотостойкое покрытие.";
 	dir = 4;
 	name = "Acid-Proof disposal pipe"
 	},
@@ -8640,7 +8640,7 @@
 	dir = 4
 	},
 /obj/structure/disposalpipe/segment{
-	desc = "Канализационная труба под полом. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Труба системы утилизации под полом. На неё нанесено кислотостойкое покрытие.";
 	dir = 4;
 	name = "Acid-Proof disposal pipe"
 	},
@@ -8790,7 +8790,7 @@
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/medbay)
 "JS" = (
 /obj/machinery/button/door/directional/east{
-	desc = "Чтобы сохранить пустоту.";
+	desc = "Чтобы не подпускать пустоту.";
 	id = "ds2bridge";
 	name = "Bridge Blast Door Control";
 	pixel_y = 32;
@@ -9499,7 +9499,7 @@
 "MG" = (
 /obj/structure/table/reinforced/titaniumglass,
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/effect/turf_decal/siding/white{
@@ -10055,7 +10055,7 @@
 /obj/machinery/button/door/directional/north{
 	req_access_txt = "150";
 	name = "Dorms Blast Door Control";
-	desc = "Чтобы ваши сонные головы не касались карпа.";
+	desc = "Чтобы спящие были подальше от карпов.";
 	id = "dorms-view";
 	pixel_x = 6;
 	pixel_y = 30
@@ -10528,7 +10528,7 @@
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/cargo)
 "QB" = (
 /obj/machinery/button/door/directional/east{
-	desc = "Чтобы сохранить еду подальше от карпа.";
+	desc = "Чтобы уберечь еду от карпов.";
 	id = "diner-view";
 	name = "Diner Blast Door Control";
 	pixel_y = -24;
@@ -10835,7 +10835,7 @@
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/engineering)
 "RH" = (
 /obj/structure/disposalpipe/segment{
-	desc = "Канализационная труба под полом. На этот слой нанесено кислотостойкое покрытие.";
+	desc = "Труба системы утилизации под полом. На неё нанесено кислотостойкое покрытие.";
 	dir = 4;
 	name = "Acid-Proof disposal pipe"
 	},
@@ -10900,7 +10900,7 @@
 	dir = 4
 	},
 /obj/machinery/button/door{
-	desc = "Держите документы подальше.";
+	desc = "Не пропускает бумажную работу внутрь.";
 	id = "ds2corpliaison";
 	name = "Shutters control";
 	pixel_x = -32;
@@ -11387,7 +11387,7 @@
 	pixel_y = 2
 	},
 /obj/item/clothing/accessory/armband/hydro{
-	desc = "Повязка, которую носят оперативники FOB, чтобы указать, к какому отделу они приписаны.";
+	desc = "Нарукавная повязка, которую носят оперативники передовой оперативной базы, чтобы показать, к какому отделу они приписаны.";
 	name = "service armband";
 	pixel_x = 36;
 	pixel_y = 4
@@ -11461,11 +11461,11 @@
 	req_access_txt = "150"
 	},
 /obj/item/clothing/accessory/armband/engine{
-	desc = "Повязка, которую носят оперативники FOB, чтобы указать, к какому отделу они приписаны.";
+	desc = "Нарукавная повязка, которую носят оперативники передовой оперативной базы, чтобы показать, к какому отделу они приписаны.";
 	name = "engine technician armband"
 	},
 /obj/item/clothing/accessory/armband/engine{
-	desc = "Повязка, которую носят оперативники FOB, чтобы указать, к какому отделу они приписаны.";
+	desc = "Нарукавная повязка, которую носят оперативники передовой оперативной базы, чтобы показать, к какому отделу они приписаны.";
 	name = "engine technician armband"
 	},
 /obj/item/clothing/glasses/meson/night,
@@ -12196,7 +12196,7 @@
 /obj/item/storage/belt/security/webbing/ds,
 /obj/item/clothing/head/beret/sec/syndicate,
 /obj/item/clothing/accessory/armband{
-	desc = "Повязка, которую носят оперативники FOB, чтобы указать, к какому отделу они приписаны.";
+	desc = "Нарукавная повязка, которую носят оперативники передовой оперативной базы, чтобы показать, к какому отделу они приписаны.";
 	name = "brig officer armband"
 	},
 /obj/structure/closet/secure_closet{
@@ -12871,7 +12871,7 @@
 /obj/item/gun/ballistic/revolver/mateba,
 /obj/item/clothing/suit/toggle/captains_parade/syndicate/winter,
 /obj/item/clothing/accessory/medal/gold{
-	desc = "Золотая медаль, вручаемая исключительно лицам, получившим звание капитана. Это означает четко определенные обязанности адмирала Сотранского синдиката и его неоспоримую власть над командой.";
+	desc = "Золотая медаль, вручаемая исключительно тем, кто получил звание капитана. Она символизирует закреплённые обязанности адмирала перед Сотранским Синдикатом и его неоспоримую власть над своим экипажем.";
 	name = "medal of admiralty"
 	},
 /obj/item/clothing/glasses/sunglasses,
@@ -12905,7 +12905,7 @@
 /obj/item/storage/belt/security/webbing/ds,
 /obj/item/clothing/head/beret/sec/syndicate,
 /obj/item/clothing/accessory/armband{
-	desc = "Повязка, которую носят оперативники FOB, чтобы указать, к какому отделу они приписаны.";
+	desc = "Нарукавная повязка, которую носят оперативники передовой оперативной базы, чтобы показать, к какому отделу они приписаны.";
 	name = "brig officer armband"
 	},
 /obj/structure/closet/secure_closet{

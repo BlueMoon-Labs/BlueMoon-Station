@@ -379,7 +379,7 @@
 /obj/item/reagent_containers/food/drinks/mug/tea/forest
 	name = "Royal Forest tea"
 	icon_state = "tea_cup_forest"
-	desc = "Чай подойдет любому сладкоежке, например Royal Forest."
+	desc = "Чай для всех сладкоежек вроде Ройал Форест."
 	list_reagents = list(/datum/reagent/consumable/tea/forest = 30)
 
 /obj/item/reagent_containers/food/drinks/mug/tea/mush
@@ -484,7 +484,7 @@
 			if("grapejuice")
 				icon_state = "grapebox"
 				name = "grape juice box"
-				desc = "Вкусный виноградный сок в забавной маленькой баночке. Безалкогольный!"
+				desc = "Вкусный виноградный сок в забавной маленькой упаковке. Безалкогольный!"
 				foodtype = FRUIT | BREAKFAST
 			if(/datum/reagent/consumable/pineapplejuice)
 				icon_state = "pineapplebox"
@@ -663,7 +663,7 @@
 
 /obj/item/reagent_containers/food/drinks/soda_cans/pwr_game
 	name = "Pwr Game"
-	desc = "Единственный напиток с PWR, которого жаждут настоящие геймеры."
+	desc = "Единственный напиток с той самой мощью PWR, которой жаждут настоящие геймеры."
 	icon_state = "purple_can"
 	list_reagents = list(/datum/reagent/consumable/pwr_game = 30)
 
@@ -703,7 +703,7 @@
 
 /obj/item/reagent_containers/food/drinks/dwarf_mug //dwarf family heirloom (just a cup that always has the manly dorf icon!)
 	name = "ale mug"
-	desc = "Старая испачканная кружка, используемая для наполнения дварфийским элем."
+	desc = "Старая испачканная кружка для дварфийского эля."
 	icon_state = "manlydorfglass"
 	isGlass = FALSE //it's a wooden mug!
 

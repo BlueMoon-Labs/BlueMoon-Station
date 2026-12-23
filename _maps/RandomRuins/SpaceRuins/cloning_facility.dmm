@@ -310,7 +310,7 @@
 /obj/structure/table/glass,
 /obj/item/storage/firstaid/regular,
 /obj/item/healthanalyzer{
-	desc = "Прототип ручного сканера тела, способный различать жизненно важные признаки субъекта.";
+	desc = "Прототип ручного сканера тела, способного определять жизненные показатели субъекта.";
 	name = "prototype health analyzer"
 	},
 /turf/open/floor/plasteel/white,

@@ -234,7 +234,7 @@
 
 /obj/item/nullrod/holydildo
 	name = "Holy dildo"
-	desc = "Золотой фаллоимитатор со священными чертами."
+	desc = "Золотой фаллоимитатор со святыми свойствами."
 	icon_state = "holy_dildo"
 	item_state = "holy_dildo"
 	icon = 'modular_bluemoon/icons/obj/items_and_weapons.dmi'

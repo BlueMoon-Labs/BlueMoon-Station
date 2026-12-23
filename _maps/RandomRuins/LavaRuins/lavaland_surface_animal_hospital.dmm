@@ -331,7 +331,7 @@
 /obj/item/ammo_casing/shotgun/dart,
 /obj/item/ammo_casing/shotgun/dart,
 /obj/item/gun/ballistic/revolver/doublebarrel{
-	desc = "За то, что выгнали тварей на пастбище."
+	desc = "Чтобы отправлять зверушек на покой."
 	},
 /obj/item/ammo_casing/shotgun/buckshot,
 /obj/item/storage/box/bodybags,
@@ -798,7 +798,7 @@
 "ci" = (
 /obj/structure/fans/tiny/invisible,
 /obj/machinery/door/airlock/shuttle{
-	desc = "Там вставлена нечеткая записка, в которой говорится что-то о доставке пиццы.";
+	desc = "В нём зажата записка с размазанными чернилами: что-то о доставке пиццы.";
 	name = "Staff Entrance"
 	},
 /turf/open/floor/plating,
@@ -950,7 +950,7 @@
 /area/lavaland/surface/outdoors)
 "cG" = (
 /obj/machinery/door/airlock/shuttle{
-	desc = "Там вставлена нечеткая записка, в которой говорится что-то о доставке пиццы.";
+	desc = "В нём зажата записка с размазанными чернилами: что-то о доставке пиццы.";
 	name = "Staff Entrance"
 	},
 /obj/effect/turf_decal/tile/blue{

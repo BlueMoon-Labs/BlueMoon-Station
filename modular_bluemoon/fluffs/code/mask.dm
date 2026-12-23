@@ -11,7 +11,7 @@
 
 /obj/item/clothing/mask/magickitsune
 	name = "Magical Kitsune Mask"
-	desc = "Фарфоровая маска в восточном стиле, бело-красная. Вы можете почувствовать, как от него исходит древняя сила!"
+	desc = "Бело-красная фарфоровая маска в восточном стиле. Вы чувствуете исходящую от неё древнюю силу!"
 	icon_state = "magickitsunemask"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/mask.dmi'
@@ -104,7 +104,7 @@
 
 /obj/item/clothing/mask/gas/srt_mask
 	name = "SRT Balaclava with Eye patch"
-	desc = "Обычная Балаклава с необычной повязкой на глазу. Это оптоэлектронное устройство, изобретенное компанией Unknown Syndicate. Устройство выглядело как пластиковая повязка на глазу, с текстом названия устройства и серийным номером, напечатанным спереди, и небольшим объективом камеры, расположенным ниже. Он может определять температуру тела, частоту сердечных сокращений и выделение пота, чтобы рассчитать физическое и эмоциональное состояние субъекта. "
+	desc = "Обычная балаклава с необычной повязкой на глаз. Это оптоэлектронное устройство неизвестной компании Синдиката. Оно выглядит как пластиковая повязка с названием и серийным номером спереди и небольшим объективом камеры под ними. По температуре тела, частоте сердцебиения и потоотделению устройство определяет физическое и эмоциональное состояние обследуемого. "
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/mask.dmi'
 	icon_state = "srt_mask"
@@ -112,8 +112,8 @@
 
 /obj/item/clothing/mask/gas/syndicate/hahun_mask/eo95_mask
 	name = "EO-95 mask"
-	desc = "Маска с дизайном ariral излучает вокруг себя странные фиолетовые частицы, позволяя пользователю дышать более чистым воздухом, \
-			, что будет безопаснее для ее владельца из-за анатомии ariral."
+	desc = "Маска ариральского дизайна испускает странные фиолетовые частицы и позволяет дышать более чистым воздухом, \
+			что безопаснее для владельца с учётом анатомии ариралов."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/mask.dmi'
 	icon_state = "eo-95_mask"
@@ -204,7 +204,7 @@
 
 /obj/item/clothing/mask/gas/half_mask_skull
     name = "Skull Gaiter"
-    desc = "Гетры изготовлены из высококачественных материалов. Внутри имеется этикетка: Harr."
+    desc = "Маска-гейтер из высококачественных материалов. На внутренней стороне есть бирка: Harr."
     actions_types = list(/datum/action/item_action/adjust)
     icon_state = "half_mask_skull"
     item_state = "half_mask_skull"

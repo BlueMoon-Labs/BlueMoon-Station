@@ -692,7 +692,7 @@
 	name = "snake bed"
 	},
 /mob/living/simple_animal/hostile/retaliate/poison/snake{
-	desc = "Любимая змея директора по маркетингу. Вопрос о том, к какому виду он на самом деле принадлежит, остается загадкой на века.";
+	desc = "Любимая змея главного врача. Вопрос о том, к какому виду она относится, остаётся вечной загадкой.";
 	name = "\proper Magnum"
 	},
 /turf/open/floor/plasteel/dark,

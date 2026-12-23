@@ -42,7 +42,7 @@
 
 /mob/living/simple_animal/wendigo/verb/switch_gender()
 	set name = "Switch Gender"
-	set desc = "Позволяет вам установить свой пол."
+	set desc = "Позволяет выбрать свой пол."
 	set category = "Wendigo"
 
 	if(stat != CONSCIOUS)

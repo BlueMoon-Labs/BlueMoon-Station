@@ -930,7 +930,7 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 			qdel(src)
 			user.put_in_active_hand(R)
 			to_chat(user, "<span class='notice'>You roll the [target.name] into a rolling paper.</span>")
-			R.desc = "Высушенный [target.name] свернут в тонкий лист бумаги."
+			R.desc = "В тонкую бумагу завёрнуто высушенное растительное сырьё: [target.name]."
 		else
 			to_chat(user, "<span class='warning'>You need to dry this first!</span>")
 

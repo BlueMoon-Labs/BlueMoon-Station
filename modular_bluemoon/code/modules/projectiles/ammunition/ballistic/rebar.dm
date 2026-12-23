@@ -38,7 +38,7 @@
 
 /obj/item/ammo_casing/rebar/n2o
 	name = "N2O crystal bolt"
-	desc = "Стержень с наконечником кристаллизованной закиси азота. Один хороший удар, и они увидят звезды."
+	desc = "Стержень с наконечником из кристаллизованной закиси азота. Одно хорошее попадание — и из глаз посыплются искры."
 	icon_state = "N2O crystal bolt"
 	projectile_type = /obj/item/projectile/bullet/rebar/n2o
 	custom_materials = null

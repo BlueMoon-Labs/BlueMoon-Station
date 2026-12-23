@@ -152,7 +152,7 @@
 
 /obj/item/small_delivery
 	name = "parcel"
-	desc = "Посылка из коричневой бумаги."
+	desc = "Посылка, завёрнутая в коричневую бумагу."
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "deliverypackage3"
 	var/giftwrapped = 0
@@ -307,7 +307,7 @@
 
 /obj/item/dest_tagger/borg
 	name = "cyborg destination tagger"
-	desc = "Используется, чтобы обмануть почтовую сеть утилизации, заставив ее думать, что вы безобидная посылка. На самом деле работает и как обычный тегировщик пунктов назначения."
+	desc = "Обманывает почтовую сеть системы утилизации, выдавая вас за безобидную посылку. Работает и как обычное устройство маркировки пунктов назначения."
 
 /obj/item/dest_tagger/suicide_act(mob/living/user)
 	user.visible_message("<span class='suicide'>[user] begins tagging [user.p_their()] final destination!  It looks like [user.p_theyre()] trying to commit suicide!</span>")

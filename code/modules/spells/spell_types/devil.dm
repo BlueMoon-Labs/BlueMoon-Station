@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/targeted/conjure_item/summon_pitchfork
 	name = "Summon Pitchfork"
-	desc = "Излюбленное оружие дьявола.  Используйте это, чтобы вызвать/отменить вызов вил."
+	desc = "Излюбленное оружие дьявола. Призывает или убирает ваши вилы."
 	invocation_type = "none"
 	include_user = 1
 	range = -1
@@ -32,7 +32,7 @@
 
 /obj/effect/proc_holder/spell/targeted/conjure_item/summon_contract_holder
 	name = "Summon Contract Holder"
-	desc = "Призовите или изгоните адский сосуд для хранения ваших адских контрактов. Содержит доказательства в порядке."
+	desc = "Призовите или уберите адское вместилище для своих инфернальных контрактов. Держит улики в порядке."
 	item_type = /obj/item/storage/box/contract_infernal
 	action_icon = 'icons/mob/actions/actions_cult.dmi'
 	action_icon_state = "artificer"

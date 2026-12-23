@@ -9024,7 +9024,7 @@
 /area/commons/fitness)
 "azL" = (
 /obj/machinery/door/airlock{
-	desc = "Небольшая ванная комната с раковиной, туалетом и душем.";
+	desc = "Небольшая ванная комната с раковиной, унитазом и душем.";
 	id_tag = "Bath1";
 	name = "Bathroom"
 	},
@@ -13703,7 +13703,7 @@
 	alpha = 150
 	},
 /obj/machinery/computer/security/telescreen{
-	desc = "Используется для просмотра двигателя.";
+	desc = "Используется для наблюдения за двигателем.";
 	layer = 4;
 	name = "Engine Monitor";
 	network = list("engine");
@@ -14193,7 +14193,7 @@
 /area/service/chapel/office)
 "aLB" = (
 /obj/machinery/door/airlock{
-	desc = "Небольшая ванная комната с раковиной, туалетом и душем.";
+	desc = "Небольшая ванная комната с раковиной, унитазом и душем.";
 	id_tag = "Bath2";
 	name = "Bathroom"
 	},
@@ -20880,7 +20880,7 @@
 	},
 /obj/structure/rack,
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления для безопасного хранения.";
+	desc = "Пульт дистанционного управления защищённым хранилищем.";
 	id = "Secure Storage";
 	name = "Engineering Secure Storage";
 	pixel_x = -24;
@@ -20917,7 +20917,7 @@
 /obj/machinery/cell_charger,
 /obj/item/stock_parts/cell/high/plus,
 /obj/machinery/computer/security/telescreen{
-	desc = "Используется для просмотра двигателя.";
+	desc = "Используется для наблюдения за двигателем.";
 	layer = 4;
 	name = "Engine Monitor";
 	network = list("engine");
@@ -26428,7 +26428,7 @@
 	alpha = 150
 	},
 /obj/structure/sign/poster/contraband/power{
-	desc = "Лорд Сингулот должен питаться. К сожалению, людям очень легко саботировать условия содержания и позволить Лорду Сингулоту съесть всю станцию. По этой причине НаноТрейзен предпочитает реакторы суперматерии.";
+	desc = "Лорд Сингулот должен питаться. К сожалению, людям очень легко саботировать систему сдерживания и позволить ему съесть всю станцию... Поэтому НаноТрейзен предпочитает реакторы суперматерии.";
 	pixel_x = -32;
 	poster_item_desc = "This poster depicts Lord Singuloth. Nanotrasen doesn't approve. Nanotrasen wants Supermatter over Singularities, as they are usually much safer."
 	},
@@ -48118,7 +48118,7 @@
 /obj/structure/table/reinforced,
 /obj/structure/window/reinforced/spawner/north,
 /obj/item/reagent_containers/food/drinks/britcup{
-	desc = "Персональный кубок Кингстона."
+	desc = "Личная кружка Кингстона."
 	},
 /turf/open/floor/plating,
 /area/medical/medbay/central)
@@ -51632,7 +51632,7 @@
 "dwk" = (
 /obj/effect/turf_decal/delivery,
 /obj/structure/closet/secure_closet/personal{
-	desc = "Это безопасный шкафчик для хранения улик.";
+	desc = "Защищённый шкафчик для хранения улик.";
 	name = "Secure Evidence Closet"
 	},
 /turf/open/floor/plasteel,
@@ -53029,7 +53029,7 @@
 /obj/item/storage/box/bodybags,
 /obj/item/pen,
 /obj/item/toy/plush/borgplushie{
-	desc = "Ужасная мерзость перед Богом в плюшевой форме. Легенды говорят, что его используют для пыток заключенных, неоднократно бья их им по голове... ..Оно кажется тяжелым.";
+	desc = "Ужасная богохульная мерзость в виде плюшевой игрушки. Легенды гласят, что ею пытают заключённых, многократно ударяя по голове... Она кажется довольно тяжёлой.";
 	force = 1;
 	name = "dogborg plushie";
 	throwforce = 1
@@ -62984,7 +62984,7 @@
 	},
 /mob/living/simple_animal/pet/cat/space{
 	name = "Captain Jones";
-	desc = "Это он, капитан Джонс, космический кот капитана."
+	desc = "Это он — капитан Джонс, космический кот капитана."
 	},
 /turf/open/floor/wood,
 /area/command/heads_quarters/captain)
@@ -73045,7 +73045,7 @@
 	pixel_y = 4;
 	pixel_x = -3;
 	name = "NSS Michael Trasen";
-	desc = "Крошечный корабль внутри бутылки. Назван в честь соавтора NanoTreyzen Corp. вместе с Джонатаном Нексусом из Nanotech Industries."
+	desc = "Крошечный корабль в бутылке. Назван в честь одного из основателей корпорации НаноТрейзен, создавшего её вместе с Джонатаном Нексусом из Nanotech Industries."
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -80656,7 +80656,7 @@
 /area/hallway/primary/aft)
 "oaj" = (
 /obj/structure/closet/crate/secure/weapon{
-	desc = "Надежный ящик для одежды.";
+	desc = "Защищённый ящик для одежды.";
 	name = "formal uniform crate";
 	req_access_txt = "3"
 	},
@@ -82191,7 +82191,7 @@
 "oDA" = (
 /obj/structure/window/reinforced/spawner/north,
 /obj/machinery/shower{
-	desc = "ХС-451. Стандартная конструкция НаноТрейзен Отдела Гигиены, хотя похоже, что этот был установлен совсем недавно.";
+	desc = "HS-451. Стандартная конструкция отдела гигиены NanoTrasen, хотя этот экземпляр, похоже, установили совсем недавно.";
 	dir = 8;
 	name = "emergency shower";
 	pixel_y = -4
@@ -90009,7 +90009,7 @@
 	icon_state = "floor5"
 	},
 /mob/living/simple_animal/bot/secbot/beepsky{
-	desc = "Это офицер Бипски! Он оснащен картошкой и порцией виски, а также имеет более прочное усиленное шасси. ";
+	desc = "Это офицер Бипски! Работает на картошке и рюмке виски, да ещё и оснащён усиленным шасси.";
 	health = 45;
 	maxHealth = 45;
 	name = "Officer Beepsky"
@@ -93421,7 +93421,7 @@
 "sLq" = (
 /obj/structure/disposalpipe/segment,
 /mob/living/simple_animal/chicken{
-	desc = "По крайней мере, это не придворный кенгуру.";
+	desc = "По крайней мере, это не судебный кенгуру.";
 	name = "amusing cluck";
 	real_name = "amusing cluck"
 	},
@@ -96969,7 +96969,7 @@
 	alpha = 150
 	},
 /obj/structure/sign/poster/contraband/smoke{
-	desc = "Этот плакат напоминает нам всем, что детектив — паразит. Год за годом им приходится получать замену легких из-за зависимости. ";
+	desc = "Этот плакат напоминает, что детектив — паразит. Из-за своей зависимости ему год за годом приходится получать новые лёгкие.";
 	pixel_y = -32
 	},
 /turf/open/floor/plasteel,
@@ -102053,7 +102053,7 @@
 	},
 /mob/living/simple_animal/pet/bumbles{
 	name = "Heisenbee";
-	desc = "Heisenbee, очень сонная пчела."
+	desc = "Гейзенби, очень сонная пчела."
 	},
 /turf/open/floor/carpet/purple,
 /area/command/heads_quarters/rd)
@@ -103087,7 +103087,7 @@
 	pixel_y = 9;
 	pixel_x = 9;
 	name = "washing machine electronics";
-	desc = "Схема стиральной машины. Выдерживает температуру до 40 градусов Цельсия. Не предназначен для водонепроницаемости."
+	desc = "Плата стиральной машины. Выдерживает температуру до 40 градусов Цельсия. Не защищена от воды."
 	},
 /obj/item/screwdriver{
 	pixel_x = 1;

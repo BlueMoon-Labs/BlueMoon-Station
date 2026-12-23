@@ -1,6 +1,6 @@
 /obj/item/gun/energy/ionrifle
 	name = "ion rifle"
-	desc = "Переносное противотанковое оружие, предназначенное для устранения механических угроз на расстоянии."
+	desc = "Переносное оружие против бронированных целей, предназначенное для выведения из строя механических противников на расстоянии."
 	icon_state = "ionrifle"
 	item_state = null	//so the human update icon uses the icon_state instead.
 	can_flashlight = 1

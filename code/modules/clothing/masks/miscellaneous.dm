@@ -397,32 +397,32 @@
 
 /obj/item/clothing/mask/bandana/red
 	name = "red bandana"
-	desc = "Тонкая красная бандана с подкладкой из нанотехнологий."
+	desc = "Тонкая красная бандана с нанотехнологической подкладкой."
 	icon_state = "bandred"
 
 /obj/item/clothing/mask/bandana/blue
 	name = "blue bandana"
-	desc = "Тонкая синяя бандана с подкладкой из нанотехнологий."
+	desc = "Тонкая синяя бандана с нанотехнологической подкладкой."
 	icon_state = "bandblue"
 
 /obj/item/clothing/mask/bandana/green
 	name = "green bandana"
-	desc = "Прекрасная зеленая бандана с подкладкой из нанотехнологий."
+	desc = "Прекрасная зеленая бандана с нанотехнологической подкладкой."
 	icon_state = "bandgreen"
 
 /obj/item/clothing/mask/bandana/gold
 	name = "gold bandana"
-	desc = "Изысканная золотая бандана с подкладкой из нанотехнологий."
+	desc = "Изысканная золотая бандана с нанотехнологической подкладкой."
 	icon_state = "bandgold"
 
 /obj/item/clothing/mask/bandana/black
 	name = "black bandana"
-	desc = "Тонкая черная бандана с подкладкой из нанотехнологий."
+	desc = "Тонкая черная бандана с нанотехнологической подкладкой."
 	icon_state = "bandblack"
 
 /obj/item/clothing/mask/bandana/skull
 	name = "skull bandana"
-	desc = "Прекрасная черная бандана с подкладкой из нанотехнологий и эмблемой в виде черепа."
+	desc = "Прекрасная черная бандана с нанотехнологической подкладкой и эмблемой в виде черепа."
 	icon_state = "bandskull"
 
 /obj/item/clothing/mask/mummy

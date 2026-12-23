@@ -95,7 +95,7 @@
 
 /obj/item/mjollnir
 	name = "Mjolnir"
-	desc = "Оружие, достойное бога, способное поразить силой молнии. Он потрескивает от едва сдерживаемой энергии."
+	desc = "Оружие, достойное бога, способное бить с силой молнии. Потрескивает от едва сдерживаемой энергии."
 	icon_state = "mjollnir0"
 	lefthand_file = 'icons/mob/inhands/weapons/hammers_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/hammers_righthand.dmi'

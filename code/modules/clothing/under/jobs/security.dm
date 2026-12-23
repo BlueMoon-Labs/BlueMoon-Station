@@ -220,7 +220,7 @@
 
 /obj/item/clothing/under/rank/security/detective/grey/skirt
 	name = "noir suitskirt"
-	desc = "Серая костюмная юбка крутого частного детектива с зажимом для галстука."
+	desc = "Серый юбочный костюм крутого частного детектива с зажимом для галстука."
 	icon_state = "greydet_skirt"
 	item_state = "greydet"
 	body_parts_covered = CHEST|GROIN|ARMS

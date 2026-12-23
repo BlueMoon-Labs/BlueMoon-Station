@@ -291,7 +291,7 @@
 /obj/item/stack/tile/basalt
 	name = "basalt tile"
 	singular_name = "basalt floor tile"
-	desc = "Искусственно созданная зольная почва, посвященная враждебной среде."
+	desc = "Искусственная пепельная почва, имитирующая враждебную среду."
 	icon_state = "tile_basalt"
 	turf_type = /turf/open/floor/grass/fakebasalt
 
@@ -555,7 +555,7 @@
 /obj/item/stack/tile/fakepit
 	name = "fake pits"
 	singular_name = "fake pit"
-	desc = "Кусок ковра с иллюзией ямы в принудительной перспективе. Ни в коем случае это не может никого обмануть!"
+	desc = "Кусок ковра с рисунком ямы, создающим иллюзию глубины за счёт перспективы. Уж это-то точно никого не обманет!"
 	icon_state = "tile_pit"
 	turf_type = /turf/open/floor/fakepit
 	resistance_flags = FLAMMABLE
@@ -565,7 +565,7 @@
 	amount = 30
 
 /turf/open/floor/fakeice
-	desc = "Это мрамор, отполированный до зеркального блеска? Или просто очень, очень цепкий лед?"
+	desc = "Это мрамор, отполированный до зеркального блеска? Или просто очень, очень нескользкий лёд?"
 	icon = 'icons/turf/floors/ice_turf.dmi'
 	icon_state = "ice_turf-0"
 	base_icon_state = "ice_turf-0"
@@ -581,7 +581,7 @@
 /obj/item/stack/tile/noslip
 	name = "high-traction floor tile"
 	singular_name = "high-traction floor tile"
-	desc = "Напольная плитка с высоким сцеплением. В руке он кажется резиновым."
+	desc = "Напольная плитка с высоким сцеплением. На ощупь напоминает резину."
 	icon_state = "tile_noslip"
 	turf_type = /turf/open/floor/noslip
 	merge_type = /obj/item/stack/tile/noslip
@@ -593,14 +593,14 @@
 /obj/item/stack/tile/circuit
 	name = "blue circuit tile"
 	singular_name = "blue circuit tile"
-	desc = "Синяя плитка схемы."
+	desc = "Синяя плитка с электронной схемой."
 	icon_state = "tile_bcircuit"
 	turf_type = /turf/open/floor/circuit
 
 /obj/item/stack/tile/circuit/green
 	name = "green circuit tile"
 	singular_name = "green circuit tile"
-	desc = "Зеленая плитка схемы."
+	desc = "Зелёная плитка с электронной схемой."
 	icon_state = "tile_gcircuit"
 	turf_type = /turf/open/floor/circuit/green
 
@@ -610,7 +610,7 @@
 /obj/item/stack/tile/circuit/red
 	name = "red circuit tile"
 	singular_name = "red circuit tile"
-	desc = "Красная плитка схемы."
+	desc = "Красная плитка с электронной схемой."
 	icon_state = "tile_rcircuit"
 	turf_type = /turf/open/floor/circuit/red
 
@@ -682,7 +682,7 @@
 /obj/item/stack/tile/catwalk_tile //This is our base type, sprited to look maintenance-styled
 	name = "catwalk plating"
 	singular_name = "catwalk plating tile"
-	desc = "Пол, на котором видно его содержимое. Инженерам это нравится!"
+	desc = "Напольное покрытие, сквозь которое видно всё под ним. Инженеры его обожают!"
 	icon_state = "maint_catwalk"
 	mats_per_unit = list(/datum/material/iron=SMALL_MATERIAL_AMOUNT)
 	turf_type = /turf/open/floor/catwalk_floor

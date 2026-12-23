@@ -330,7 +330,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/item/reagent_containers/glass/bowl,
 /obj/item/reagent_containers/food/snacks/meat/slab/synthmeat{
-	desc = "Кусок кошачьего мяса. На вкус как меховой комок.";
+	desc = "Кусок кошачьего мяса. На вкус как комок шерсти.";
 	name = "cat meat"
 	},
 /obj/machinery/light/small{
@@ -733,7 +733,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/item/reagent_containers/food/snacks/meat/slab/synthmeat{
-	desc = "Кусок кошачьего мяса. На вкус как меховой комок.";
+	desc = "Кусок кошачьего мяса. На вкус как комок шерсти.";
 	name = "cat meat"
 	},
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -905,35 +905,35 @@
 	name = "cat meat"
 	},
 /obj/item/reagent_containers/food/snacks/meat/slab/synthmeat{
-	desc = "Кусок кошачьего мяса. На вкус как меховой комок.";
+	desc = "Кусок кошачьего мяса. На вкус как комок шерсти.";
 	name = "cat meat"
 	},
 /obj/item/reagent_containers/food/snacks/meat/slab/synthmeat{
-	desc = "Кусок кошачьего мяса. На вкус как меховой комок.";
+	desc = "Кусок кошачьего мяса. На вкус как комок шерсти.";
 	name = "cat meat"
 	},
 /obj/item/reagent_containers/food/snacks/meat/slab/synthmeat{
-	desc = "Кусок кошачьего мяса. На вкус как меховой комок.";
+	desc = "Кусок кошачьего мяса. На вкус как комок шерсти.";
 	name = "cat meat"
 	},
 /obj/item/reagent_containers/food/snacks/meat/slab/synthmeat{
-	desc = "Кусок кошачьего мяса. На вкус как меховой комок.";
+	desc = "Кусок кошачьего мяса. На вкус как комок шерсти.";
 	name = "cat meat"
 	},
 /obj/item/reagent_containers/food/snacks/meat/slab/synthmeat{
-	desc = "Кусок кошачьего мяса. На вкус как меховой комок.";
+	desc = "Кусок кошачьего мяса. На вкус как комок шерсти.";
 	name = "cat meat"
 	},
 /obj/item/reagent_containers/food/snacks/meat/slab/synthmeat{
-	desc = "Кусок кошачьего мяса. На вкус как меховой комок.";
+	desc = "Кусок кошачьего мяса. На вкус как комок шерсти.";
 	name = "cat meat"
 	},
 /obj/item/reagent_containers/food/snacks/meat/slab/synthmeat{
-	desc = "Кусок кошачьего мяса. На вкус как меховой комок.";
+	desc = "Кусок кошачьего мяса. На вкус как комок шерсти.";
 	name = "cat meat"
 	},
 /obj/item/reagent_containers/food/snacks/meat/slab/synthmeat{
-	desc = "Кусок кошачьего мяса. На вкус как меховой комок.";
+	desc = "Кусок кошачьего мяса. На вкус как комок шерсти.";
 	name = "cat meat"
 	},
 /turf/open/floor/plasteel/freezer,

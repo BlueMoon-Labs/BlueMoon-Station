@@ -42,7 +42,7 @@
 //Captain: This is no longer space-worthy
 /obj/item/clothing/head/caphat/parade
 	name = "captain's parade cap"
-	desc = "Носят только капитаны высокого класса."
+	desc = "Носят только капитаны с безупречным чувством стиля."
 	icon_state = "cap_parade"
 
 	dog_fashion = null
@@ -197,7 +197,7 @@
 
 /obj/item/clothing/head/warden/campaignhat
 	name = "sheriff department's campaign hat"
-	desc = "Формальная широкополая шляпа местного шерифа с красующимися на ней знаками отличия. Обычно носят шериф и его подчиненные."
+	desc = "Парадная широкополая шляпа местного управления шерифа с его знаками различия. Обычно её носят шериф и его подчинённые."
 	icon_state = "campaignhat"
 	item_state = "campaignhat"
 	dog_fashion = null
@@ -263,7 +263,7 @@
 
 /obj/item/clothing/head/beret/sec
 	name = "security beret"
-	desc = "Прочный берет с вышитыми на нем знаками безопасности. Использует армированную ткань для обеспечения достаточной защиты."
+	desc = "Прочный берет со знаками различия СБ. Усиленная ткань обеспечивает достаточную защиту."
 	icon_state = "beret_badge"
 	armor_type = /datum/armor/beret_sec_and_brigdoc_and_helmet
 	strip_delay = 60
@@ -321,7 +321,7 @@
 
 /obj/item/clothing/head/beret/medical
 	name = "medical beret"
-	desc = "Берет с медицинским вкусом для врача внутри вас!"
+	desc = "Берет в медицинском стиле для вашего внутреннего доктора!"
 	icon_state = "beret_med"
 
 /obj/item/clothing/head/beret/medical/paramedic
@@ -332,7 +332,7 @@
 
 /obj/item/clothing/head/beret/chem
 	name = "chemist's beret"
-	desc = "Модный берет с оранжевым стаканчиком, не уверен, стоит ли его нюхать."
+	desc = "Модный берет с оранжевой мензуркой. Вы не уверены, стоит ли его нюхать."
 	icon_state = "beret_chem"
 
 /obj/item/clothing/head/beret/viro
@@ -364,12 +364,12 @@
 //Chief Engineer
 /obj/item/clothing/head/beret/ce
 	name = "chief engineer's beret"
-	desc = "Берет, в котором вы наверняка будете выглядеть намного круче, чем каска, хотя цена — отсутствие защиты."
+	desc = "Берет, в котором вы наверняка будете выглядеть намного круче, чем в каске, хотя цена — отсутствие защиты."
 	icon_state = "ceberet"
 
 /obj/item/clothing/head/beret/ce/white
 	name = "chief engineer's white beret"
-	desc = "Берет, в котором вы наверняка будете выглядеть намного круче, чем каска, хотя цена — отсутствие защиты."
+	desc = "Берет, в котором вы наверняка будете выглядеть намного круче, чем в каске, хотя цена — отсутствие защиты."
 	icon_state = "beret_ce_white"
 
 //Atmos

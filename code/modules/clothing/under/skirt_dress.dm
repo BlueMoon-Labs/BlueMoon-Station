@@ -4,7 +4,7 @@
 
 /obj/item/clothing/under/dress/skirt
 	name = "black skirt"
-	desc = "Черная юбка, очень нарядно!"
+	desc = "Чёрная юбка, очень нарядная!"
 	icon_state = "blackskirt"
 	body_parts_covered = CHEST|GROIN|ARMS
 	fitted = FEMALE_UNIFORM_TOP
@@ -101,7 +101,7 @@
 
 /obj/item/clothing/under/dress/sailor
 	name = "sailor dress"
-	desc = "Торжественный наряд для ведущей леди."
+	desc = "Парадный наряд для примадонны."
 	icon_state = "sailor_dress"
 	item_state = "sailordress"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -222,7 +222,7 @@
 
 /obj/item/clothing/under/dress/skirt/polychromic
 	name = "polychromic skirt"
-	desc = "Роскошная юбка, выполненная полихромными нитками."
+	desc = "Роскошная юбка, сшитая из полихромных нитей."
 	icon_state = "polyskirt"
 	item_state = "rainbow"
 	var/list/poly_colors = list("#FFFFFF", "#F08080", "#808080")

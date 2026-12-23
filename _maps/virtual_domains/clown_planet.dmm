@@ -582,7 +582,7 @@
 /area/lavaland/surface/outdoors/virtual_domain)
 "NL" = (
 /obj/machinery/disposal/deliveryChute{
-	desc = "На желобе выгравировано следующее: СУДЬБА ХУЖЕ СМЕРТИ ЛЕЖИТ ВНУТРИ.";
+	desc = "На желобе выгравировано: «ВНУТРИ ВАС ЖДЁТ УЧАСТЬ ХУЖЕ СМЕРТИ».";
 	dir = 1;
 	name = "THE TRIAL OF HONKITUDE"
 	},

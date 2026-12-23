@@ -57,7 +57,7 @@
 // Kinkmate listing for condom box
 /obj/item/storage/box/bulk_condoms
 	name = "surplus condom box"
-	desc = "Большая коллекция презервативов, подходящих для самых безопасных шлюх!"
+	desc = "Большая коллекция презервативов, подходящих для самых осторожных шлюх!"
 	icon = 'modular_sand/icons/obj/fleshlight.dmi'
 	icon_state = "box"
 	custom_price = PRICE_BELOW_NORMAL // 20% discount from buying individually

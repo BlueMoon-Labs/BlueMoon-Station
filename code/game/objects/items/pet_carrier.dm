@@ -4,7 +4,7 @@
 //Comes with a handy lock to prevent them from running off.
 /obj/item/pet_carrier
 	name = "pet carrier"
-	desc = "Большая бело-синяя переноска для домашних животных. Подходит для того, чтобы принести <s>мясо шеф-повару</s> милым животным."
+	desc = "Большая бело-синяя переноска для домашних животных. Подходит для переноски <s>мяса к повару</s> милых зверюшек."
 	icon = 'icons/obj/pet_carrier.dmi'
 	icon_state = "pet_carrier_open"
 	item_state = "pet_carrier"
@@ -395,7 +395,7 @@
 		name = "[initial(name)] ([target])"
 
 /obj/item/pet_carrier/bluespace/single_use
-	desc = "Банка, которая кажется больше внутри, каким-то образом позволяет формам жизни проходить через ее узкое отверстие. Этот выглядит исключительно хрупким."
+	desc = "Банка, которая кажется больше изнутри, каким-то образом позволяющая живым существам протискиваться через узкое горлышко. Эта выглядит особенно хрупкой."
 
 /obj/item/pet_carrier/bluespace/single_use/remove_occupant(mob/living/occupant)
 	. = ..()

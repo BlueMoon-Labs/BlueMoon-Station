@@ -3,7 +3,7 @@
 
 /obj/item/reagent_containers/food/snacks/chocolateegg
 	name = "chocolate egg"
-	desc = "Такая сладкая, жирная еда."
+	desc = "Такая сладкая еда, от которой толстеют."
 	icon_state = "chocolateegg"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/sugar = 2, /datum/reagent/consumable/coco = 2)

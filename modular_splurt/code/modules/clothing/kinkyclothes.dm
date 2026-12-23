@@ -72,7 +72,7 @@
 
 /obj/item/clothing/under/centcomdress
 	name = "CentCom Dress Uniform"
-	desc = "Стильная, но откровенная парадная форма экстравагантного черного и золотого цветов, достойная тех, кто весь день сидит и смотрит в камеры в офисе."
+	desc = "Стильная, но откровенная парадная форма экстравагантного черного и золотого цветов, достойная тех, кто весь день сидит в офисе и наблюдает по камерам."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	icon_state = "ccdress"
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'

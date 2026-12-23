@@ -35,7 +35,7 @@
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/energyaxe_lefthand.dmi'
 	righthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/energyaxe_righthand.dmi'
 	name = "energy fire axe"
-	desc = "Вы не совсем уверены, можно ли это считать пожарным топором, но это определенно причудливо! На нем висит бирка с надписью: «собственно мародеры Горлекса»."
+	desc = "Вы не уверены, можно ли ещё считать это пожарным топором, но выглядит он шикарно! На нём висит бирка: «собственность Мародёров Горлекса»."
 	armour_penetration = MELEE_AP_EXCLUSIVE
 
 /obj/item/fireaxe/energy/ComponentInitialize()

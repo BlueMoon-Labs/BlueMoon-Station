@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/rag
 	name = "damp rag"
-	desc = "Вы думаете, для того, чтобы навести порядок."
+	desc = "Наверное, чтобы вытирать грязь."
 	w_class = WEIGHT_CLASS_TINY
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "rag"

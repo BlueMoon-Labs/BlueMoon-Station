@@ -1,7 +1,7 @@
 //CREATOR'S NOTE: DO NOT FUCKING GIVE THIS TO BOTANY!
 /obj/item/hot_potato
 	name = "hot potato"
-	desc = "На этикетке сбоку этого картофеля написано \"Продукт сервисного крыла DonkCo. Активируйте вдали от населенных пунктов. Устройство прикрепляется только к разумным существам.\" <span class='boldnotice'>Вы можете атаковать с его помощью кого угодно, а не себя!</span>"
+	desc = "На этикетке сбоку картофелины написано: \"Продукт сервисного подразделения DonkCo. Активируйте вдали от населённых мест. Устройство прикрепляется только к разумным существам.\" <span class='boldnotice'>Ударьте ею кого-нибудь, чтобы насильно прикрепить её к нему, а не к себе!</span>"
 	icon = 'icons/obj/hydroponics/harvest.dmi'
 	icon_state = "potato"
 	item_flags = NOBLUDGEON
@@ -165,7 +165,7 @@
 	detonate_explosion = FALSE
 
 /obj/item/hot_potato/harmless/toy
-	desc = "Этикетка на боковой стороне этой картофелины гласит: \"Продукт отдела игрушек и отдыха DonkCo.\" <span class='boldnotice'>Вы можете атаковать ею любого, чтобы положить ее на него, если у него есть свободная рука, чтобы взять ее!</span>"
+	desc = "Этикетка сбоку картофелины гласит: \"Продукт отдела игрушек и отдыха DonkCo.\" <span class='boldnotice'>Ударьте ею кого-нибудь, чтобы вместо себя вручить её ему, если у него есть свободная рука!</span>"
 	sticky = FALSE
 	reusable = TRUE
 	forceful_attachment = FALSE

@@ -11,7 +11,7 @@
 "d" = (
 /obj/structure/alien/resin/wall{
 	color = "#8EC127";
-	desc = "Плотный материал в форме стены. Ух.";
+	desc = "Толстый слой вещества в форме стены. Фу.";
 	icon_state = "smooth";
 	name = "gelatinous wall"
 	},
@@ -85,7 +85,7 @@
 "o" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/grille/broken,
@@ -98,7 +98,7 @@
 "p" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/grille,
@@ -110,7 +110,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "Толстая студенистая поверхность покрывает пол.  Кто-нибудь, возьмите клыки.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/mineral/titanium/white/airless,

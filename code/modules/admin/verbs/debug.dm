@@ -919,7 +919,7 @@
 /client/proc/toggle_medal_disable()
 	set category = "Debug.6) Tweak"
 	set name = "Toggle Medal Disable"
-	set desc = "Включает блокировку безопасности при попытке связаться с центром медалей."
+	set desc = "Включает или отключает блокировку обращений к серверу медалей."
 
 	if(!check_rights(R_DEBUG))
 		return

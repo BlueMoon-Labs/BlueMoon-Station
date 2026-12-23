@@ -115,7 +115,7 @@
 
 /obj/item/processed/wood/stoolcloth
 	name = "cloth-cushioned stool"
-	desc = "Необычный табурет с тканевой подушкой."
+	desc = "Табурет на заказ с тканевой подушкой."
 	icon_state = "stoolcloth"
 	force = 10
 	w_class = WEIGHT_CLASS_BULKY

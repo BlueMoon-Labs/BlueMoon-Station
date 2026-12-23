@@ -1080,7 +1080,7 @@
 "gw" = (
 /obj/structure/table/reinforced,
 /obj/machinery/computer/security/telescreen/interrogation{
-	desc = "Телеэкран, подключаемый к сети камер синдиката.";
+	desc = "Телеэкран, подключённый к сети камер Синдиката.";
 	name = "Cameras monitor";
 	network = list("fsci");
 	req_one_access_txt = "152";
@@ -1973,7 +1973,7 @@
 /area/ruin/space/has_grav/bluemoon/solfed_ship/atmos)
 "lm" = (
 /obj/machinery/chem_master/condimaster{
-	desc = "Выглядит как подделка химика. Возможно, пригодится для разделения жидкостей при точном смешивании напитков. Также дозирует приправы.";
+	desc = "Похоже на подделку химмастера. Может пригодиться для точного смешивания напитков и разделения жидкостей. Также выдаёт приправы.";
 	name = "HoochMaster Deluxe"
 	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
@@ -4769,7 +4769,7 @@
 /obj/item/clothing/shoes/combat,
 /obj/item/storage/belt/military/assault,
 /obj/item/clothing/head/warden/drill{
-	desc = "Специальная бронированная фуражка с эмблемой IRMG. Использует армированную ткань для обеспечения достаточной защиты.";
+	desc = "Специальная бронированная армейская шляпа с эмблемой IRMG. Усиленная ткань обеспечивает достаточную защиту.";
 	name = "master at arms' campaign hat"
 	},
 /obj/item/megaphone/sec,

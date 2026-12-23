@@ -112,7 +112,7 @@
 
 /obj/item/microfusion_phase_emitter/advanced
 	name = "advanced microfusion phase emitter"
-	desc = "Фазовый излучатель третьего поколения, изготовленный из прочных материалов для большей теплоемкости и охлаждения."
+	desc = "Фазовый излучатель третьего поколения, изготовленный из прочных материалов для повышения теплоёмкости и улучшения охлаждения."
 	max_heat = 3000
 	throttle_percentage = 90
 	heat_dissipation = 50

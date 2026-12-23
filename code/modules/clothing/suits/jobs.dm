@@ -201,7 +201,7 @@
 //Curator
 /obj/item/clothing/suit/curator
 	name = "treasure hunter's coat"
-	desc = "Эта модная и легкая бронированная куртка пользуется популярностью у охотников за сокровищами по всей галактике."
+	desc = "Эта модная легкобронированная куртка пользуется популярностью у охотников за сокровищами по всей галактике."
 	icon_state = "curator"
 	item_state = "curator"
 	blood_overlay_type = "coat"

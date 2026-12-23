@@ -493,7 +493,7 @@
 /area/ruin/lavaland/powered/beach)
 "fY" = (
 /obj/effect/spawner/structure/window/reinforced/indestructable{
-	desc = "Эти окна кажутся защищенными радикальной энергией."
+	desc = "Похоже, эти окна защищены отпадной энергией."
 	},
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "beach";

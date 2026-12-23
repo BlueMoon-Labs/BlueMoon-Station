@@ -1,5 +1,5 @@
 /obj/item/clothing/under/color
-	desc = "Стандартный цветной комбинезон. Разнообразие – это пряность жизни!"
+	desc = "Стандартный цветной комбинезон. Разнообразие придаёт жизни вкус!"
 	dying_key = DYE_REGISTRY_UNDER
 
 /obj/item/clothing/under/color/jumpskirt
@@ -184,7 +184,7 @@
 	item_state = "p_suit"
 
 /obj/item/clothing/under/color/lightpurple/trackless
-	desc = "Комбинезон волшебного цвета. Датчики не подключены!"
+	desc = "Комбинезон волшебного цвета. Датчики отсутствуют!"
 	has_sensor = NO_SENSORS
 
 /obj/item/clothing/under/color/jumpskirt/lightpurple

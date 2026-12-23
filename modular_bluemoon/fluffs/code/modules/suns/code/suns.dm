@@ -425,7 +425,7 @@
 
 /obj/item/clothing/gloves/color/latex/nitrile/suns
 	name = "SUNS white nitrile gloves"
-	desc = "Толстые стерильные белые перчатки длиной до локтей. Наночипы, передающие базовые фельдшерские знания, отключаются на время выпускных экзаменов."
+	desc = "Толстые стерильные белые перчатки длиной до локтей. Наночипы, передающие базовые фельдшерские знания, отключаются на время итоговых экзаменов."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/hands.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/hands.dmi'
 	icon_state = "suns_latexgloves"
@@ -433,7 +433,7 @@
 
 /obj/item/clothing/gloves/color/latex/nitrile/hsc/suns
 	name = "SUNS white nitrile gloves"
-	desc = "Толстые стерильные белые перчатки длиной до локтей. Наночипы, передающие базовые фельдшерские знания, отключаются на время выпускных экзаменов."
+	desc = "Толстые стерильные белые перчатки длиной до локтей. Наночипы, передающие базовые фельдшерские знания, отключаются на время итоговых экзаменов."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/hands.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/hands.dmi'
 	icon_state = "suns_latexgloves"
@@ -441,7 +441,7 @@
 
 /obj/item/clothing/gloves/tackler/dolphin/suns
 	name = "SUNS peacekeeper tackle gloves"
-	desc = "Изящные перчатки для захватов в прыжке, позволяющие лететь по воздуху. Главная причина несчастных случаев во время выпускных экзаменов."
+	desc = "Изящные перчатки для захватов в прыжке, позволяющие лететь по воздуху. Главная причина несчастных случаев во время итоговых экзаменов."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/hands.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/hands.dmi'
 	icon_state = "suns_longglovesblack"

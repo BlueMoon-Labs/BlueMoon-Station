@@ -1,5 +1,5 @@
 /obj/item/choice_beacon/hosgun
-    desc = "Используйте это, чтобы вызвать личное оружие, выданное главой службы безопасности!"
+    desc = "Используйте это, чтобы вызвать личное оружие, положенное главе службы безопасности!"
 
 /obj/item/choice_beacon/copgun
 	name = "personal weapon beacon"

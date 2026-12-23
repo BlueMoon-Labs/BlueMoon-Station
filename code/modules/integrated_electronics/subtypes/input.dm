@@ -482,8 +482,8 @@
 
 /obj/item/integrated_circuit/input/adjacent_locator
 	name = "adjacent locator"
-	desc = "Это необходимо для некоторых устройств, которым требуется ссылка на цель для воздействия. Этот тип обнаруживает только объект \
-	, находящийся на расстоянии до метра от машины."
+	desc = "Это необходимо для некоторых устройств, которым требуется ссылка на цель для воздействия. Этот тип обнаруживает только объект, \
+	находящийся на расстоянии до метра от машины."
 	extended_desc = "The first pin requires a ref to the kind of object that you want the locator to acquire. This means that it will \
 	give refs to nearby objects that are similar. If more than one valid object is found nearby, it will choose one of them at \
 	random."
@@ -522,8 +522,8 @@
 /obj/item/integrated_circuit/input/advanced_locator_list
 	complexity = 6
 	name = "list advanced locator"
-	desc = "Это необходимо для некоторых устройств, которым требуется список имен для цели, на которую можно воздействовать. Этот тип обнаруживает нечто \
-	, находящееся в заданном радиусе до 8 метров. Вывод неассоциативный. Если входной список ассоциативный, учитываются только его ключи."
+	desc = "Это необходимо для некоторых устройств, которым требуется список имен для цели, на которую можно воздействовать. Этот тип обнаруживает нечто, \
+	находящееся в заданном радиусе до 8 метров. Вывод неассоциативный. Если входной список ассоциативный, учитываются только его ключи."
 	extended_desc = "The first pin requires a list of the kinds of objects that you want the locator to acquire. It will locate nearby objects by name and description, \
 	and will then provide a list of all found objects which are similar. \
 	The second pin is a radius."
@@ -583,8 +583,8 @@
 /obj/item/integrated_circuit/input/advanced_locator
 	complexity = 6
 	name = "advanced locator"
-	desc = "Это необходимо для некоторых устройств, которым требуется ссылка на цель для воздействия. Этот тип обнаруживает нечто \
-	, находящееся в заданном радиусе до 8 метров."
+	desc = "Это необходимо для некоторых устройств, которым требуется ссылка на цель для воздействия. Этот тип обнаруживает нечто, \
+	находящееся в заданном радиусе до 8 метров."
 	extended_desc = "The first pin requires a ref to the kind of object that you want the locator to acquire. This means that it will \
 	give refs to nearby objects which are similar. If this pin is a string, the locator will search for an \
 	item matching the desired text in its name and description. If more than one valid object is found nearby, it will choose one of them at \

@@ -6,7 +6,7 @@
 
 /obj/item/paper/crumpled/bloody/ruins/syndicate_derelict_station/lore1
 	name = "Unfinished Paper Scrap"
-	desc = "Судя по всему, оно было написано в спешке. К сожалению, пятно крови не дает четкого представления о тексте."
+	desc = "Судя по всему, написано в спешке. К сожалению, пятно крови мешает разобрать текст."
 	default_raw_text = "##### -- there's no way this fucking happened...<br><br>whoever sees this, please, let them kno-- ###-_"
 
 /obj/item/paper/crumpled/bloody/ruins/syndicate_derelict_station/lore2

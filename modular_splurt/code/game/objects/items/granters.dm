@@ -1,6 +1,6 @@
 /obj/item/book/granter/crafting_recipe/trash_cannon
 	name = "diary of a demoted engineer"
-	desc = "Потерянный дневник. Инженер, похоже, очень расстроен своим понижением в должности."
+	desc = "Потерянный дневник. Инженер, похоже, обезумел из-за своего понижения в должности."
 	crafting_recipe_types = list(
 		/datum/crafting_recipe/trash_cannon,
 		/datum/crafting_recipe/trashball,

@@ -7,7 +7,7 @@
 
 /obj/item/stack/sheet/animalhide/human
 	name = "human skin"
-	desc = "Побочный продукт человеческого земледелия."
+	desc = "Побочный продукт разведения людей."
 	singular_name = "human skin piece"
 	novariants = FALSE
 
@@ -42,7 +42,7 @@ GLOBAL_LIST_INIT(gondola_recipes, list ( \
 
 /obj/item/stack/sheet/animalhide/gondola
 	name = "gondola hide"
-	desc = "Чрезвычайно ценный продукт гондольной охоты."
+	desc = "Чрезвычайно ценный продукт охоты на гондол."
 	singular_name = "gondola hide piece"
 	icon_state = "sheet-gondola"
 	item_state = "sheet-gondola"
@@ -84,7 +84,7 @@ GLOBAL_LIST_INIT(monkey_recipes, list ( \
 
 /obj/item/stack/sheet/animalhide/lizard
 	name = "lizard skin"
-	desc = "Тсссссс..."
+	desc = "Ссссссс..."
 	singular_name = "lizard skin piece"
 	icon_state = "sheet-lizard"
 	item_state = "sheet-lizard"
@@ -128,7 +128,7 @@ GLOBAL_LIST_INIT(xeno_recipes, list ( \
 
 /obj/item/stack/sheet/hairlesshide
 	name = "hairless hide"
-	desc = "С этой шкуры содрали волосы, но она все еще нуждается в стирке и дублении."
+	desc = "С этой шкуры удалена шерсть, но её ещё нужно промыть и продубить."
 	singular_name = "hairless hide piece"
 	icon_state = "sheet-hairlesshide"
 	item_state = "sheet-hairlesshide"
@@ -183,14 +183,14 @@ GLOBAL_LIST_INIT(leather_recipes, list ( \
 /obj/item/stack/sheet/sinew
 	name = "watcher sinew"
 	icon = 'icons/obj/mining.dmi'
-	desc = "Длинные волокнистые нити, предположительно выходящие из крыльев наблюдателя."
+	desc = "Длинные волокнистые нити, предположительно добытые из крыльев наблюдателя."
 	singular_name = "watcher sinew"
 	icon_state = "sinew"
 	novariants = TRUE
 
 /obj/item/stack/sheet/sinew/wolf
 	name = "wolf sinew"
-	desc = "Длинные волокнистые нити, выходящие из внутренностей волка."
+	desc = "Длинные волокнистые нити из внутренностей волка."
 	singular_name = "wolf sinew"
 
 
@@ -225,7 +225,7 @@ GLOBAL_LIST_INIT(sinew_recipes, list ( \
 
 /obj/item/stack/sheet/animalhide/ashdrake
 	name = "ash drake hide"
-	desc = "Крепкая чешуйчатая шкура пепельного селезня."
+	desc = "Прочная чешуйчатая шкура пепельного дракона."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "dragon_hide"
 	singular_name = "drake plate"

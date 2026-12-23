@@ -42,7 +42,7 @@
 
 /obj/item/integrated_circuit/reagent/injector
 	name = "integrated hypo-injector"
-	desc = "Эта устрашающе выглядящая штука способна закачивать или высасывать жидкость, куда бы она ни была направлена."
+	desc = "Эта устрашающе выглядящая штука способна закачивать жидкость в цель, на которую направлена, или откачивать её оттуда."
 	icon_state = "injector"
 	extended_desc = "This autoinjector can push up to 30 units of reagents into another container or someone else outside of the machine. The target \
 	must be adjacent to the machine, and if it is a person, they cannot be wearing thick clothing. Negative given amounts makes the injector suck out reagents instead."

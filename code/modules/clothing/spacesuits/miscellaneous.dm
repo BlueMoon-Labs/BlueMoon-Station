@@ -708,7 +708,7 @@ Contains:
 
 /obj/item/clothing/suit/space/hardsuit/ert/paranormal/beserker/old
 	rig_bulwark = FALSE
-	desc = "Голоса эхом доносятся из скафандра, сводя пользователя с ума. Этот изрядно потрепан в боях, но все равно внушает страх. Его потрепанная рама до сих пор помогает перевозить тяжелые грузы."
+	desc = "Голоса эхом доносятся из скафандра, сводя владельца с ума. Этот изрядно потрёпан в боях, но всё равно внушает страх. Его потрёпанный каркас по-прежнему помогает переносить тяжёлые грузы."
 	armor_type = /datum/armor/paranormal_damaged
 	brc_mitigation_bonus = 15  // BLUEMOON ADD
 	slowdown = 0.5

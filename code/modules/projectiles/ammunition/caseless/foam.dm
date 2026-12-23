@@ -12,12 +12,12 @@
 /obj/item/ammo_casing/caseless/foam_dart/update_icon_state()
 	if (modified)
 		icon_state = "foamdart_empty"
-	desc = "Либо «Нерф», либо ничего! ...Хотя этот выглядит не слишком безопасным."
+		desc = "Либо «Нерф», либо ничего! ...Хотя этот выглядит не слишком безопасным."
 		if(BB)
 			BB.icon_state = "foamdart_empty"
 	else
 		icon_state = initial(icon_state)
-	desc = "Либо «Нерф», либо ничего! Для детей от 8 лет."
+		desc = "Либо «Нерф», либо ничего! Для детей от 8 лет."
 		if(BB)
 			BB.icon_state = initial(BB.icon_state)
 
@@ -65,7 +65,7 @@
 
 /obj/item/ammo_casing/caseless/foam_dart/mag
 	name = "magfoam dart"
-	desc = "Пенопластовый дротик с забавными светящимися снарядами, приводимыми в действие магнитами!"
+	desc = "Дротик из пеноматериала с забавными светящимися снарядами на магнитной тяге!"
 	projectile_type = /obj/item/projectile/bullet/reusable/foam_dart/mag
 
 /obj/item/ammo_casing/caseless/foam_dart/sniper
@@ -80,7 +80,7 @@
 	..()
 	if(modified)
 		icon_state = "foamdartsniper_empty"
-	desc = "Либо «Нерф», либо ничего! ...Хотя этот выглядит не слишком безопасным."
+		desc = "Либо «Нерф», либо ничего! ...Хотя этот выглядит не слишком безопасным."
 		if(BB)
 			BB.icon_state = "foamdartsniper_empty"
 	else

@@ -21,7 +21,7 @@
 
 /obj/item/clothing/under/rank/prisoner
 	name = "prison jumpsuit"
-	desc = "Это стандартизированная одежда заключенного НаноТрейзен. Датчики его костюма застряли в положении \"Fully On\"."
+	desc = "Стандартная одежда заключённых НаноТрейзен. Датчики костюма зафиксированы в режиме \"Полностью включены\"."
 	icon_state = "prisoner"
 	item_state = "prisoner"
 	sensor_mode = SENSOR_COORDS
@@ -29,7 +29,7 @@
 
 /obj/item/clothing/under/rank/prisoner/skirt
 	name = "prison jumpskirt"
-	desc = "Это стандартизированная одежда заключенного НаноТрейзен. Датчики его костюма застряли в положении \"Fully On\"."
+	desc = "Стандартная одежда заключённых НаноТрейзен. Датчики костюма зафиксированы в режиме \"Полностью включены\"."
 	icon_state = "prisoner_skirt"
 	item_state = "prisoner_skirt"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -46,7 +46,7 @@
 
 /obj/item/clothing/under/rank/prisoner/skirt/syndicate
 	name = "syndicate prisoner jumpskirt"
-	desc = "Малиново-красная юбка-комбинезон, которую носят пленники синдиката. Его датчики закорочены."
+	desc = "Малиново-красная юбка-комбинезон, которую носят пленники Синдиката. Её датчики закорочены."
 	color = "#992300"
 	has_sensor = FALSE
 	alternate_worn_layer = DRESS_LAYER
@@ -96,21 +96,21 @@
 
 /obj/item/clothing/under/misc/overalls
 	name = "laborer's overalls"
-	desc = "Комплект прочного комбинезона для выполнения работы."
+	desc = "Прочный рабочий комбинезон, в котором можно взяться за дело."
 	icon_state = "overalls"
 	item_state = "lb_suit"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/misc/assistantformal
 	name = "assistant's formal uniform"
-	desc = "Формальная одежда ассистента. Зачем ассистенту формальная одежда, пока неизвестно."
+	desc = "Парадная одежда ассистента. Зачем ассистенту парадная одежда, до сих пор неизвестно."
 	icon_state = "assistant_formal"
 	item_state = "gy_suit"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/misc/staffassistant
 	name = "staff assistant's jumpsuit"
-	desc = "Это обычный серый комбинезон. Во всяком случае, примерно столько стоят помощники."
+	desc = "Обычный серый комбинезон. Большего ассистенты, впрочем, и не заслуживают."
 	icon = 'goon/icons/obj/item_js_rank.dmi'
 	mob_overlay_icon = 'goon/icons/mob/worn_js_rank.dmi'
 	icon_state = "assistant"
@@ -127,7 +127,7 @@
 
 /obj/item/clothing/under/plasmaman
 	name = "plasma envirosuit"
-	desc = "Специальный защитный костюм, который позволяет плазменным формам жизни безопасно существовать в насыщенной кислородом среде и автоматически тушит их в случае кризиса. Несмотря на герметичность, он не пригоден для размещения в космосе."
+	desc = "Специальный защитный костюм, позволяющий плазменным формам жизни безопасно существовать в кислородной среде и автоматически тушащий их при возгорании. Несмотря на герметичность, не пригоден для выхода в открытый космос."
 	icon_state = "plasmaman"
 	item_state = "plasmaman"
 	armor_type = /datum/armor/under_plasmaman
@@ -172,7 +172,7 @@
 
 /obj/item/extinguisher_refill
 	name = "envirosuit extinguisher cartridge"
-	desc = "Картридж со сжатой огнетушащей смесью, используемый для заправки автоматического огнетушителя в плазменных костюмах."
+	desc = "Картридж со сжатой огнетушащей смесью для заправки автоматического огнетушителя в герметичных костюмах плазмаменов."
 	icon_state = "plasmarefill"
 	icon = 'icons/obj/device.dmi'
 
@@ -269,7 +269,7 @@
 
 /obj/item/clothing/under/misc/corporateuniform
 	name = "corporate uniform"
-	desc = "Удобный, плотно прилегающий комбинезон из материалов премиум-класса. Не космический."
+	desc = "Удобный облегающий комбинезон из материалов премиум-класса. Не пригоден для открытого космоса."
 	icon_state = "tssuit"
 	item_state = "r_suit"
 	can_adjust = FALSE
@@ -277,7 +277,7 @@
 
 /obj/item/clothing/under/misc/poly_shirt
 	name = "polychromic button-up shirt"
-	desc = "Модная рубашка на пуговицах, выполненная полихромными нитками."
+	desc = "Нарядная рубашка на пуговицах, сшитая из полихромных нитей."
 	icon_state = "polysuit"
 	item_state = "sl_suit"
 	mutantrace_variation = NONE
@@ -300,7 +300,7 @@
 
 /obj/item/clothing/under/misc/polyjumpsuit
 	name = "polychromic tri-tone jumpsuit"
-	desc = "Оригинальный комбинезон, выполненный полихромными нитками."
+	desc = "Нарядный комбинезон, сшитый из полихромных нитей."
 	icon_state = "polyjump"
 	item_state = "rainbow"
 	can_adjust = FALSE

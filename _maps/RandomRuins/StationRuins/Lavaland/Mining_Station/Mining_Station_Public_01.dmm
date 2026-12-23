@@ -518,7 +518,7 @@
 "ja" = (
 /obj/item/bikehorn{
 	color = "#000";
-	desc = "Звуковой сигнал от велосипеда. Этот прогорел до чертиков и обратно, но почему-то все еще сигналит.";
+	desc = "Велосипедный гудок. Он обуглился до чертей, но каким-то образом всё ещё гудит.";
 	name = "charred bike horn"
 	},
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
@@ -1323,7 +1323,7 @@
 "uJ" = (
 /obj/item/bikehorn{
 	color = "#000";
-	desc = "Звуковой сигнал от велосипеда. Этот прогорел до чертиков и обратно, но почему-то все еще сигналит.";
+	desc = "Велосипедный гудок. Он обуглился до чертей, но каким-то образом всё ещё гудит.";
 	name = "charred bike horn"
 	},
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
@@ -3077,7 +3077,7 @@
 	icon_state = "1-2"
 	},
 /mob/living/simple_animal/bot/secbot/beepsky{
-	desc = "Создано слезами и потом рабочих.";
+	desc = "Работает от слёз и пота рабочих.";
 	name = "Prison Ofitser"
 	},
 /turf/open/floor/plasteel,

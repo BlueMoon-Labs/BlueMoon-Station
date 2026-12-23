@@ -254,7 +254,7 @@
 	icon = 'icons/turf/space.dmi';
 	icon_state = "0";
 	name = "space";
-	desc = "пространство"
+	desc = "космос"
 	},
 /area/hilbertshotel)
 "rc" = (

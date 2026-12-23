@@ -4502,7 +4502,7 @@
 	},
 /obj/item/pen,
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "MedbayFoyer2";
 	name = "Medbay Doors Control";
 	normaldoorcontrol = 1;
@@ -15132,7 +15132,7 @@
 "coU" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "cargoshut3";
 	name = "Mailroom Shutter Controls";
 	pixel_y = 26
@@ -16813,7 +16813,7 @@
 "cBR" = (
 /obj/structure/table/reinforced,
 /obj/item/reagent_containers/food/drinks/britcup{
-	desc = "Персональный кубок Кингстона."
+	desc = "Личная кружка Кингстона."
 	},
 /obj/machinery/door/window/northleft{
 	name = "Reception Desk";
@@ -22012,7 +22012,7 @@
 /area/commons/fitness)
 "dnp" = (
 /obj/machinery/computer{
-	desc = "Пульт, используемый для мониторинга запасов топлива для шаттлов, пришвартовавшихся здесь. Кажется, он обледенел и нефункционален.";
+	desc = "Пульт для контроля запасов топлива шаттлов, пристыкованных здесь. Похоже, он обледенел и не работает.";
 	name = "Fuel Monitoring Console 2"
 	},
 /obj/effect/turf_decal/stripes/yellow/line{
@@ -23020,7 +23020,7 @@
 /area/medical/medbay/central)
 "dve" = (
 /obj/machinery/computer{
-	desc = "Пульт, используемый для мониторинга запасов топлива для шаттлов, пришвартовавшихся здесь. Кажется, он обледенел и нефункционален.";
+	desc = "Пульт для контроля запасов топлива шаттлов, пристыкованных здесь. Похоже, он обледенел и не работает.";
 	name = "Fuel Monitoring Console 3"
 	},
 /obj/effect/turf_decal/stripes/yellow/line{
@@ -23727,23 +23727,23 @@
 "dzR" = (
 /obj/structure/closet/crate/internals,
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/flashlight,
@@ -27842,7 +27842,7 @@
 /area/service/hydroponics/garden)
 "eeW" = (
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "outerbrig";
 	name = "Brig Exterior Doors Control";
 	normaldoorcontrol = 1;
@@ -27851,7 +27851,7 @@
 	req_access_txt = "63"
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "innerbrig";
 	name = "Brig Interior Doors Control";
 	normaldoorcontrol = 1;
@@ -28751,7 +28751,7 @@
 	pixel_y = 2
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "storageA";
 	name = "Storage Office A Shutter Controls";
 	pixel_y = 26
@@ -30100,7 +30100,7 @@
 /area/medical/virology)
 "euY" = (
 /obj/structure/sign/warning/securearea{
-	desc = "Предупреждающий знак с надписью «ПОЛИГОН БОМБ».";
+	desc = "Предупреждающий знак с надписью «ПОЛИГОН ДЛЯ ИСПЫТАНИЯ БОМБ».";
 	name = "BOMB RANGE"
 	},
 /turf/closed/indestructible{
@@ -30653,7 +30653,7 @@
 /area/security/brig)
 "eyM" = (
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Exit Button";
 	normaldoorcontrol = 1;
@@ -32695,7 +32695,7 @@
 	volume_rate = 200
 	},
 /mob/living/carbon/monkey{
-	desc = "Когда свеча зажжена, вы знаете, что ожог хороший.";
+	desc = "Если свеча горит, значит, огонь что надо.";
 	name = "Candle"
 	},
 /turf/open/floor/engine/vacuum,
@@ -33942,7 +33942,7 @@
 /area/service/library)
 "eZj" = (
 /obj/machinery/computer{
-	desc = "Пульт, используемый для мониторинга запасов топлива для шаттлов, пришвартовавшихся здесь. Кажется, он обледенел и нефункционален.";
+	desc = "Пульт для контроля запасов топлива шаттлов, пристыкованных здесь. Похоже, он обледенел и не работает.";
 	name = "Fuel Monitoring Console 1"
 	},
 /obj/effect/turf_decal/stripes/yellow/line{
@@ -48552,7 +48552,7 @@
 	dir = 1
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Doors Control";
 	normaldoorcontrol = 1;
@@ -49796,7 +49796,7 @@
 /area/maintenance/aft)
 "hst" = (
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "storageB";
 	name = "Storage Office B Shutter Controls";
 	pixel_x = 24
@@ -70368,7 +70368,7 @@
 	pixel_y = 24
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления генетическими дверями.";
+	desc = "Пульт дистанционного управления дверями отдела генетики.";
 	id = "GeneticsDoor";
 	name = "Genetics Exit Button";
 	normaldoorcontrol = 1;
@@ -85404,7 +85404,7 @@
 	dir = 8
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "serviceshut";
 	layer = 4;
 	name = "Service Shutter Controls";
@@ -86957,7 +86957,7 @@
 	name = "drain"
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "cargoshut3";
 	name = "Mailroom Shutter Controls";
 	pixel_y = -22
@@ -117996,7 +117996,7 @@
 	name = "pet bed"
 	},
 /mob/living/simple_animal/hostile/retaliate/bat/secbat{
-	desc = "Очаровательная фруктовая летучая мышь в милой маленькой шляпке может иметь, а может и не иметь репутацию человека, выкусывающего глазные яблоки, или, по крайней мере, так вам скажет HoS.";
+	desc = "Очаровательная фруктовая летучая мышь в милой шляпке. Говорят, она может выкусывать глазные яблоки — по крайней мере, так утверждает Глава службы безопасности.";
 	name = "Colonel Chomps"
 	},
 /turf/open/floor/plasteel/dark,
@@ -132114,7 +132114,7 @@
 /area/commons/fitness)
 "tjE" = (
 /obj/machinery/button/door{
-	desc = "Дистанционное управление-выключатель инженерных защитных дверей.";
+	desc = "Пульт дистанционного управления защитными дверями инженерного отдела.";
 	id = "Engineering";
 	name = "Engineering Lockdown";
 	pixel_x = -11;
@@ -132122,7 +132122,7 @@
 	req_access_txt = "10"
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления для безопасного хранения.";
+	desc = "Пульт дистанционного управления защищённым хранилищем.";
 	id = "Secure Storage";
 	name = "Engineering Secure Storage";
 	pixel_y = 26;
@@ -133312,7 +133312,7 @@
 /area/security/prison)
 "trB" = (
 /obj/machinery/computer{
-	desc = "Пульт, используемый для мониторинга запасов топлива для шаттлов, пришвартовавшихся здесь. Кажется, он обледенел и нефункционален.";
+	desc = "Пульт для контроля запасов топлива шаттлов, пристыкованных здесь. Похоже, он обледенел и не работает.";
 	name = "Fuel Monitoring Console 4"
 	},
 /obj/effect/turf_decal/stripes/yellow/line{

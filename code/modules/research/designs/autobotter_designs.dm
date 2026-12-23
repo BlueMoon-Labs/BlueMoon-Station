@@ -4,7 +4,7 @@
 
 /datum/design/board/autobottler
 	name = "Machine Design (AutoBottler)"
-	desc = "Позволяет создавать печатные платы, используемые для сборки автоботтлера."
+	desc = "Позволяет изготавливать платы для сборки автоматической линии розлива."
 	id = "autobottler"
 	materials = list(/datum/material/glass = 2000)
 	build_path = /obj/item/circuitboard/machine/autobottler
@@ -60,13 +60,13 @@
 
 /datum/design/bottle/kahlua
 	name = "Bottle Design (Kahlua)"
-	desc = "Позволяет выдувать бутылки Калуа."
+	desc = "Позволяет выдувать бутылки для ликёра Калуа."
 	id = "kahlua"
 	build_path = /obj/item/reagent_containers/food/drinks/bottle/kahlua/empty
 
 /datum/design/bottle/sake
 	name = "Bottle Design (Sake)"
-	desc = "Позволяет выдувать бутылки сакэ."
+	desc = "Позволяет выдувать бутылки для сакэ."
 	id = "sake"
 	build_path = /obj/item/reagent_containers/food/drinks/bottle/sake/empty
 
@@ -78,7 +78,7 @@
 
 /datum/design/bottle/goldschlager
 	name = "Bottle Design (Goldschlager)"
-	desc = "Позволяет выдувать бутылки Гольдшлагера."
+	desc = "Позволяет выдувать бутылки для ликёра Goldschlager."
 	id = "goldschlager"
 	build_path = /obj/item/reagent_containers/food/drinks/bottle/goldschlager/empty
 
@@ -108,7 +108,7 @@
 
 /datum/design/bottle/fernet
 	name = "Bottle Design (Fernet)"
-	desc = "Позволяет выдувать бутылки Ферне."
+	desc = "Позволяет выдувать бутылки для фернета."
 	id = "fernet"
 	build_path = /obj/item/reagent_containers/food/drinks/bottle/fernet/empty
 
@@ -120,7 +120,7 @@
 
 /datum/design/bottle/champagne
 	name = "Bottle Design (Champagne)"
-	desc = "Позволяет выдувать бутылки шампанского."
+	desc = "Позволяет выдувать бутылки для шампанского."
 	id = "champagne"
 	build_path = /obj/item/reagent_containers/food/drinks/bottle/champagne/empty
 
@@ -132,7 +132,7 @@
 
 /datum/design/bottle/trappist
 	name = "Bottle Design (Trappist)"
-	desc = "Позволяет выдувать траппистские бутылки."
+	desc = "Позволяет выдувать бутылки для траппистского пива."
 	id = "trappist"
 	build_path = /obj/item/reagent_containers/food/drinks/bottle/trappist/empty
 

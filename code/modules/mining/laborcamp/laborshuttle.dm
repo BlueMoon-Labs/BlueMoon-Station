@@ -8,7 +8,7 @@
 
 /obj/machinery/computer/shuttle/labor/one_way
 	name = "prisoner shuttle console"
-	desc = "Консоль шаттла с односторонним движением, используемая для вызова шаттла в трудовой лагерь."
+	desc = "Консоль одностороннего управления шаттлом: позволяет вызвать его в трудовой лагерь."
 	possible_destinations = "laborcamp_away"
 	circuit = /obj/item/circuitboard/computer/labor_shuttle/one_way
 	req_access = list( )

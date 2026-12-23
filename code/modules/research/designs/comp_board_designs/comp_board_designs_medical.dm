@@ -12,7 +12,7 @@
 
 /datum/design/board/operating
 	name = "Computer Design (Operating Computer)"
-	desc = "Позволяет создавать печатные платы, используемые для сборки операционной компьютерной консоли."
+	desc = "Позволяет изготавливать платы для сборки компьютера операционной."
 	id = "operating"
 	build_path = /obj/item/circuitboard/computer/operating
 	category = list("Computer Boards")
@@ -20,7 +20,7 @@
 
 /datum/design/board/scan_console
 	name = "Computer Design (DNA Machine)"
-	desc = "Позволяет создавать печатные платы, используемые для создания новой консоли сканирования ДНК."
+	desc = "Позволяет изготавливать платы для сборки новой консоли сканирования ДНК."
 	id = "scan_console"
 	build_path = /obj/item/circuitboard/computer/scan_consolenew
 	category = list("Computer Boards")
@@ -36,7 +36,7 @@
 
 /datum/design/board/med_data
 	name = "Computer Design (Medical Records)"
-	desc = "Позволяет создавать печатные платы, используемые для создания консоли медицинских записей."
+	desc = "Позволяет изготавливать платы для сборки консоли медицинских записей."
 	id = "med_data"
 	build_path = /obj/item/circuitboard/computer/med_data
 	category = list("Computer Boards")

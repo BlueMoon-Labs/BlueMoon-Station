@@ -254,7 +254,7 @@
 
 /obj/item/storage/belt/security
 	name = "security belt"
-	desc = "Может держать защитное снаряжение, такое как наручники и вспышки."
+	desc = "Вмещает снаряжение службы безопасности, например наручники и вспышки."
 	icon_state = "securitybelt"
 	item_state = "security"//Could likely use a better one.
 	content_overlays = TRUE
@@ -313,7 +313,7 @@
 
 /obj/item/storage/belt/mining
 	name = "explorer's webbing"
-	desc = "Универсальное нагрудное снаряжение, полюбившееся как шахтерам, так и охотникам."
+	desc = "Универсальная нагрудная разгрузка, полюбившаяся и шахтёрам, и охотникам."
 	icon_state = "explorer1"
 	item_state = "explorer1"
 	w_class = WEIGHT_CLASS_BULKY
@@ -407,7 +407,7 @@
 
 /obj/item/storage/belt/champion
 	name = "championship belt"
-	desc = "Докажите всему миру, что вы сильнейший!"
+	desc = "Доказывает всему миру, что вы сильнейший!"
 	icon_state = "championbelt"
 	item_state = "champion"
 	custom_materials = list(/datum/material/gold=400)
@@ -422,7 +422,7 @@
 
 /obj/item/storage/belt/military
 	name = "chest rig"
-	desc = "Комплект тактических лямок, которые носят абордажные отряды Синдиката."
+	desc = "Тактическая разгрузка абордажных отрядов Синдиката."
 	icon_state = "militarywebbing"
 	item_state = "militarywebbing"
 	rad_flags = RAD_PROTECT_CONTENTS | RAD_NO_CONTAMINATE
@@ -447,7 +447,7 @@
 /obj/item/storage/belt/military/snack/Initialize(mapload)
 	. = ..()
 	var/sponsor = pick("DonkCo", "Waffle Co.", "Roffle Co.", "Gorlax Marauders", "Tiger Cooperative")
-	desc = "Комплект закусочных лямок, которые носят спортсмены спортивного подразделения [sponsor] VR."
+	desc = "Закусочно-тактическая разгрузка спортсменов VR-подразделения [sponsor]."
 
 /obj/item/storage/belt/military/snack/ComponentInitialize()
 	. = ..()
@@ -525,7 +525,7 @@
 
 /obj/item/storage/belt/durathread
 	name = "durathread toolbelt"
-	desc = "Ремень для инструментов, изготовленный из дюрантеда, кажется достаточно прочным, чтобы вместить более крупные инструменты, такие как УЗО или РПД, с достаточным количеством карманов, чтобы вместить больше снаряжения, чем обычный ремень."
+	desc = "Пояс для инструментов из дюраткани. Достаточно прочен для крупных инструментов вроде РСУ и РПД, а многочисленные подсумки вмещают больше снаряжения, чем обычный пояс."
 	icon_state = "webbing-durathread"
 	item_state = "webbing-durathread"
 	resistance_flags = FIRE_PROOF
@@ -650,7 +650,7 @@
 
 /obj/item/storage/belt/janitor
 	name = "janibelt"
-	desc = "Ремень, используемый для хранения большинства предметов домашнего обихода."
+	desc = "Пояс для большинства уборочных принадлежностей."
 	icon_state = "janibelt"
 	item_state = "janibelt"
 
@@ -715,7 +715,7 @@
 
 /obj/item/storage/belt/bandolier/durathread
 	name = "durathread bandolier"
-	desc = "Двойной патронташ из дюратрида."
+	desc = "Двухрядный патронташ из дюраткани."
 	icon_state = "bandolier-durathread"
 	item_state = "bandolier-durathread"
 	resistance_flags = FIRE_PROOF
@@ -747,7 +747,7 @@
 
 /obj/item/storage/belt/medolier
 	name = "medolier"
-	desc = "Медицинский патронташ для стрельбы из смарт-дротиков."
+	desc = "Медицинский патронташ для хранения смарт-дротиков."
 	icon_state = "medolier"
 	item_state = "medolier"
 
@@ -788,7 +788,7 @@
 
 /obj/item/storage/belt/holster
 	name = "shoulder holster"
-	desc = "Кобура для ношения пистолета и патронов. ВНИМАНИЕ: только задиры."
+	desc = "Кобура для пистолета и патронов. ВНИМАНИЕ: только для крутых."
 	icon_state = "holster"
 	item_state = "holster"
 	alternate_worn_layer = UNDER_SUIT_LAYER
@@ -837,7 +837,7 @@
 
 /obj/item/storage/belt/holster/energy
 	name = "energy shoulder holsters"
-	desc = "Довольно простая пара наплечных кобур с небольшой утепленной подкладкой внутри. Предназначен для хранения энергетического оружия."
+	desc = "Довольно простая пара наплечных кобур с небольшой изолирующей подкладкой внутри. Предназначена для энергетического оружия."
 	icon_state = "holster"
 	item_state = "holster"
 
@@ -852,7 +852,7 @@
 
 /obj/item/storage/belt/holster/energy/thermal
 	name = "thermal shoulder holsters"
-	desc = "Довольно простая пара наплечных кобур с небольшой утепленной подкладкой внутри. Предназначен для размещения сдвоенной пары термопистолетов, но также подходит для нескольких видов энергетических пистолетов."
+	desc = "Довольно простая пара наплечных кобур с небольшой изолирующей подкладкой внутри. Предназначена для пары термопистолетов, но подходит и для нескольких других видов энергетических пистолетов."
 	icon_state = "syndicate_holster"
 	w_class = WEIGHT_CLASS_BULKY
 
@@ -873,7 +873,7 @@
 
 /obj/item/storage/belt/fannypack
 	name = "fannypack"
-	desc = "Необычная поясная сумка для хранения мелких вещей."
+	desc = "Дурацкая поясная сумка для мелочей."
 	icon_state = "fannypack_leather"
 	item_state = "fannypack_leather"
 	dying_key = DYE_REGISTRY_FANNYPACK
@@ -991,7 +991,7 @@
 
 /obj/item/storage/belt/sabre/secbelt
 	name = "security sheath"
-	desc = "Заявление о современной практичной моде; эти гибкие черные ножны крепятся к облегченному ремню безопасности, что позволяет выглядеть модно с электрошокером в форме меча, при этом, конечно, неся меньше вещей."
+	desc = "Воплощение современной практичной моды: гибкие чёрные ножны на облегчённом поясе службы безопасности. Позволяют стильно носить электродубинку в форме меча, разумеется, ценой меньшей вместимости."
 	icon_state = "secsheath"
 	item_state = "secsheath"
 	w_class = WEIGHT_CLASS_BULKY
@@ -1025,7 +1025,7 @@
 
 /obj/item/storage/belt/sabre/twin
 	name = "twin sheath"
-	desc = "Две оболочки. Один способен держать катану (или боккен), а другой - вакидзаси. Если бы вы действительно этого хотели, вы могли бы поставить двух вакидзаси. Теперь вы действительно можете играть роль самурая."
+	desc = "Двое ножен. Одни вмещают катану или боккэн, другие — вакидзаси. При желании можно вложить и два вакидзаси. Теперь вы сможете по-настоящему отыгрывать самурая."
 	icon_state = "2sheath"
 	item_state = "katana" //this'll do.
 	w_class = WEIGHT_CLASS_BULKY

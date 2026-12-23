@@ -24,7 +24,7 @@
 
 /obj/structure/showcase/fakesec
 	name = "\improper CentCom security records"
-	desc = "Используется для просмотра и редактирования записей безопасности персонала."
+	desc = "Используется для просмотра и редактирования досье сотрудников в базе службы безопасности."
 	icon = 'icons/obj/computer.dmi'
 	icon_state = "computer"
 
@@ -41,7 +41,7 @@
 
 /obj/structure/showcase/machinery/oldpod
 	name = "damaged cryogenic pod"
-	desc = "Поврежденная криогенная капсула, давно потерянная во времени, включая ее бывшего обитателя..."
+	desc = "Поврежденная криогенная капсула, давно затерянная во времени вместе со своим бывшим обитателем..."
 	icon = 'icons/obj/machines/sleeper.dmi'
 	icon_state = "sleeper-open"
 
@@ -76,7 +76,7 @@
 
 /obj/structure/showcase/machinery/microwave
 	name = "Nanotrasen-brand microwave"
-	desc = "Знаменитая микроволновая печь марки «НаноТрейзен» — многофункциональный прибор для приготовления пищи, необходимый на каждой станции! Кажется, этот рисунок нарисован на картонной коробке."
+	desc = "Знаменитая микроволновая печь марки «НаноТрейзен» — многофункциональный прибор для приготовления пищи, необходимый на каждой станции! Кажется, эта просто нарисована на картонной коробке."
 	icon = 'icons/obj/kitchen.dmi'
 	icon_state = "map_icon"
 

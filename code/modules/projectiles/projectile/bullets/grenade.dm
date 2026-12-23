@@ -2,7 +2,7 @@
 
 /obj/item/projectile/bullet/a40mm
 	name ="40mm grenade"
-	desc = "ИСПОЛЬЗУЙТЕ ПИСТОЛЕТ"
+	desc = "ВОЗЬМИ НАСТОЯЩЕЕ ОРУЖИЕ"
 	icon_state= "bolter"
 	damage = 60
 	armour_penetration = BULLET_BR6   // BLUEMOON ADD

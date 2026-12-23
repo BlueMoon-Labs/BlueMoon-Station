@@ -1,7 +1,7 @@
 /obj/item/clothing/head/helmet/dragoncora
 	armor_type = /datum/armor/none
 	name = "Agent Headgear"
-	desc = "Похищайте со стилем – остроконечным стилем."
+	desc = "Похищайте со стилем — стилем с шипами."
 	icon_state = "alienhelmet"
 	item_state = "alienhelmet"
 	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE|HIDEHAIR|HIDEFACIALHAIR
@@ -56,7 +56,7 @@
 
 /obj/item/radio/headset/dragoncora
 	name = "Alien Headset"
-	desc = "Усовершенствованная гарнитура пришельцев, предназначенная для наблюдения за связью космических станций человека. Зачем ему микрофон? Никто не знает."
+	desc = "Передовая инопланетная гарнитура для прослушивания переговоров на человеческих космических станциях. Зачем ей микрофон? Никто не знает."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "abductor_headset"
 	item_state = "abductor_headset"

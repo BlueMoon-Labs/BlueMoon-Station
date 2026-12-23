@@ -147,7 +147,7 @@ GLOBAL_LIST_EMPTY(attackby_recipes)
 
 /obj/machinery/power/manufacturing/crafter
 	name = "factorio crafter"
-	desc = "Собирает (создает) набор рецептов до тех пор, пока не закончатся ресурсы. Будут использоваться только ресурсы на нем."
+	desc = "Создаёт предметы по заданному рецепту, пока не закончатся ресурсы. Использует только ресурсы, лежащие на нём."
 	icon_state = "crafter"
 	density = FALSE
 	circuit = /obj/item/circuitboard/machine/manucrafter

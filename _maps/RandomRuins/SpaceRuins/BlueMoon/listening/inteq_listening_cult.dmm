@@ -1032,7 +1032,7 @@
 /area/ruin/space/has_grav/bluemoon/listeningstation)
 "mc" = (
 /obj/machinery/vending/medical/syndicate_access/cybersun{
-	desc = "Передовой поставщик медицинских препаратов, как рекреационных, так и медицинских. Говорят, что его спасли от старого списанного Cybersun Cruiser.";
+	desc = "Продвинутый торговый автомат, выдающий медицинские препараты — как рекреационные, так и лечебные. Говорят, его сняли со старого списанного крейсера Cybersun.";
 	name = "\improper SyndiMed ++"
 	},
 /obj/effect/turf_decal/bot,
@@ -2073,7 +2073,7 @@
 /area/ruin/space/has_grav/bluemoon/listeningstation)
 "yy" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	name = "Broken Computer"
 	},
 /turf/open/floor/mineral/titanium,

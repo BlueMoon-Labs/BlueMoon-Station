@@ -1168,7 +1168,7 @@
 
 /datum/action/item_action/toggle_cool_music
 	name = "Activate AI-assistant"
-	desc = "Активируйте крутого помощника ИИ и пусть он говорит всякие крутые фразы."
+	desc = "Активируйте крутого ИИ-помощника и пусть он говорит всякие крутые фразы."
 	icon_icon = 'icons/mob/actions/actions_items.dmi'
 	button_icon_state = "activate"
 	var/hevsound = 0

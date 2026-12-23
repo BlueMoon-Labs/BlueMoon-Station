@@ -1,6 +1,6 @@
 /obj/item/ashtray
 	name = "ashtray"
-	desc = "Вещь, чтобы держать задницы в себе."
+	desc = "Штука для хранения ваших окурков."
 	icon = 'modular_bluemoon/icons/obj/ashtray.dmi'
 	icon_state = "ashtray"
 	color = "#5c5454"

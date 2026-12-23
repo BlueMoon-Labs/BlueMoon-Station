@@ -18,7 +18,7 @@
 //basic spider mob, these generally guard nests
 /mob/living/simple_animal/hostile/poison/giant_spider
 	name = "giant spider"
-	desc = "Пушистый и черный, он заставляет содрогнуться, глядя на него. У этого темно-красные глаза."
+	desc = "Пушистый и черный, он заставляет содрогнуться от одного взгляда на него. У этого темно-красные глаза."
 	icon_state = "guard"
 	icon_living = "guard"
 	icon_dead = "guard_dead"
@@ -104,7 +104,7 @@
 
 //nursemaids - these create webs and eggs
 /mob/living/simple_animal/hostile/poison/giant_spider/nurse
-	desc = "Пушистый и черный, он заставляет содрогнуться, глядя на него. У этого блестящие зеленые глаза."
+	desc = "Пушистый и черный, он заставляет содрогнуться от одного взгляда на него. У этого блестящие зеленые глаза."
 	icon_state = "nurse"
 	icon_living = "nurse"
 	icon_dead = "nurse_dead"
@@ -139,7 +139,7 @@
 
 //hunters have the most poison and move the fastest, so they can find prey
 /mob/living/simple_animal/hostile/poison/giant_spider/hunter
-	desc = "Пушистый и черный, он заставляет содрогнуться, глядя на него. У этого сверкающие фиолетовые глаза."
+	desc = "Пушистый и черный, он заставляет содрогнуться от одного взгляда на него. У этого сверкающие фиолетовые глаза."
 	icon_state = "hunter"
 	icon_living = "hunter"
 	icon_dead = "hunter_dead"
@@ -170,7 +170,7 @@
 //tarantulas are really tanky, regenerating (maybe), hulky monster but are also extremely slow, so.
 /mob/living/simple_animal/hostile/poison/giant_spider/tarantula
 	name = "tarantula"
-	desc = "Пушистый и черный, он заставляет содрогнуться, глядя на него. У этого бездонно-красные глаза."
+	desc = "Пушистый и черный, он заставляет содрогнуться от одного взгляда на него. У этого бездонно-красные глаза."
 	icon_state = "tarantula"
 	icon_living = "tarantula"
 	icon_dead = "tarantula_dead"
@@ -199,7 +199,7 @@
 //midwives are the queen of the spiders, can send messages to all them and web faster. That rare round where you get a queen spider and turn your 'for honor' players into 'r6siege' players will be a fun one.
 /mob/living/simple_animal/hostile/poison/giant_spider/nurse/midwife
 	name = "midwife"
-	desc = "Пушистый и черный, он заставляет содрогнуться, глядя на него. У этого сверкающие зеленые глаза."
+	desc = "Пушистый и черный, он заставляет содрогнуться от одного взгляда на него. У этого сверкающие зеленые глаза."
 	icon_state = "midwife"
 	icon_living = "midwife"
 	icon_dead = "midwife_dead"

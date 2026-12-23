@@ -969,7 +969,7 @@ GLOBAL_LIST_INIT(hay_recipes, list ( \
 //Shitty bed
 /obj/structure/bed/badhaybed
 	name = "low-quality hay bed"
-	desc = "Похоже, кто-то поспешно собрал это, даже если строитель этого не делал."
+	desc = "Выглядит так, будто это собрали наспех, даже если строитель не торопился."
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/iconfile32.dmi'
 	icon_state = "shitty_hay_bed"
 	anchored = 1

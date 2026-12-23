@@ -1,7 +1,7 @@
 
 /obj/machinery/vending/cola
 	name = "\improper Robust Softdrinks"
-	desc = "Поставщик безалкогольных напитков, предоставленный Robust Industries, LLC."
+	desc = "Автомат с безалкогольными напитками от Robust Industries, LLC."
 	icon_state = "Cola_Machine"
 	//panel_type = "panel2"
 	product_slogans = "Robust Softdrinks: прочнее, чем ящиком с инструментами по голове!;Освежающие!;Надеюсь, вы хотите пить!;Продано более одного миллиона напитков за сутки!;Хотите пить? Почему не кола?;Пожалуйста, выпейте!;Выпейте!;Лучшие напитки в космосе."
@@ -98,7 +98,7 @@
 /obj/machinery/vending/cola/pwr_game
 	icon_state = "pwr_game"
 	name = "\improper Pwr Game Vendor"
-	desc = "Вы этого хотите, мы это получили. Приведено для вас в партнерстве с Салатами Влада."
+	desc = "Вы хотите — у нас есть. Представлено совместно с «Салатами Влада»."
 	product_slogans = "Мощь, которую жаждут геймеры! PWR GAME!!"
 	light_mask = "pwr_game-light-mask"
 	light_color = COLOR_STRONG_VIOLET

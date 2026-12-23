@@ -39,7 +39,7 @@
 
 /obj/item/clothing/under/rank/captain/suit/skirt
 	name = "green suitskirt"
-	desc = "Зеленая костюмная юбка и желтый галстук. Олицетворяет авторитет."
+	desc = "Зелёный костюм с юбкой и жёлтым галстуком. Олицетворение власти."
 	icon_state = "green_suit_skirt"
 	item_state = "dg_suit"
 	body_parts_covered = CHEST|GROIN|ARMS

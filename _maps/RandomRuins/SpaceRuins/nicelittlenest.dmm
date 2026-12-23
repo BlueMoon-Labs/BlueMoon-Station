@@ -227,7 +227,7 @@
 /area/ruin/space/has_grav/powered)
 "pk" = (
 /obj/structure/statue/diamond/captain{
-	desc = "На обороте написано: «Подарок от твоего кузена». Надеюсь, у тебя все хорошо, Джон». Это выглядит очень дорого.";
+	desc = "На обороте написано: «Подарок от твоего кузена. Надеюсь, у тебя всё хорошо, Джон». Выглядит очень дорого.";
 	name = "statue of John Lamario"
 	},
 /turf/open/floor/wood,
@@ -405,7 +405,7 @@
 "BL" = (
 /obj/structure/table/reinforced,
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /turf/open/floor/plasteel/checker,

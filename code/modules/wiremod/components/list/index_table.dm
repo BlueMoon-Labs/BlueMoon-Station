@@ -5,7 +5,7 @@
  */
 /obj/item/circuit_component/index_table
 	display_name = "Index Table"
-	desc = "Получает строку таблицы, используя введенный индекс. Не вернет значения, если индекс недействителен или не возвращена правильная таблица."
+	desc = "Возвращает строку таблицы по заданному индексу. Не возвращает значения, если индекс недопустим или передана некорректная таблица."
 	circuit_flags = CIRCUIT_FLAG_INPUT_SIGNAL|CIRCUIT_FLAG_OUTPUT_SIGNAL
 
 	/// The list to perform the filter on

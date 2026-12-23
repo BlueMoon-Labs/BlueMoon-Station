@@ -1867,12 +1867,12 @@
 "sC" = (
 /obj/structure/closet/secure_closet/personal/cabinet,
 /obj/item/clothing/suit/jacket{
-	desc = "Полный класс плаща без защитных волокон.";
+	desc = "Весь шик тренчкота, но без защитных волокон.";
 	icon_state = "greydet";
 	name = "trenchcoat"
 	},
 /obj/item/clothing/suit/jacket{
-	desc = "Полный класс плаща без защитных волокон.";
+	desc = "Весь шик тренчкота, но без защитных волокон.";
 	icon_state = "detective";
 	name = "trenchcoat"
 	},
@@ -2230,7 +2230,7 @@
 /area/ruin/space/has_grav/austation/xeno)
 "vZ" = (
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Doors Control";
 	normaldoorcontrol = 1;
@@ -3173,7 +3173,7 @@
 /area/ruin/space/has_grav/austation/vault)
 "FF" = (
 /obj/structure/sign/warning{
-	desc = "Беспощадно смещенный предупреждающий знак.";
+	desc = "Предупреждающий знак, раздражающе смещённый от центра.";
 	pixel_x = 30
 	},
 /obj/effect/decal/cleanable/dirt/dust,
@@ -3781,23 +3781,23 @@
 /area/ruin/space/has_grav/austation/med)
 "Kq" = (
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/tank/internals/emergency_oxygen/double{
@@ -4422,7 +4422,7 @@
 /area/ruin/space/has_grav/austation/med)
 "Pu" = (
 /obj/effect/decal/remains/human{
-	desc = "Я ПРОСТО ХОЧУ ГРИЛЬ РАДИ БОГА"
+	desc = "Я ПРОСТО ХОЧУ ГОТОВИТЬ НА ГРИЛЕ, РАДИ БОГА!"
 	},
 /turf/open/floor/plating/asteroid/airless,
 /area/ruin/space/has_grav/austation/station)

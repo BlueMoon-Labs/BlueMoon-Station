@@ -316,7 +316,7 @@
 
 /datum/design/ammo_garand
 	name = "Enbloc clip (.308)."
-	desc = "Обойма для служебной винтовки Mars."
+	desc = "Пачка патронов для служебной винтовки Mars."
 	id = "ammo_garand"
 	build_type = AUTOLATHE
 	materials = list(/datum/material/iron = 28000)
@@ -325,7 +325,7 @@
 
 /datum/design/ammo_garand_rubber
 	name = "Enbloc clip (.308) rubber."
-	desc = "Обойма для служебной винтовки Mars. Теперь не смертельно"
+	desc = "Пачка патронов для служебной винтовки Mars. Теперь с нелетальными боеприпасами."
 	id = "ammo_garand_rubber"
 	build_type = AUTOLATHE
 	materials = list(/datum/material/iron = 28000)
@@ -404,7 +404,7 @@
 
 /datum/design/ammo_makarov_mag/hp
 	name = "pistol magazine (10mm HP)"
-	desc = "Оружейный магазин. Заряжен полыми патронами, чрезвычайно эффективен против небронированных целей, но почти бесполезен против защитной одежды."
+	desc = "Оружейный магазин с экспансивными патронами, чрезвычайно эффективными против небронированных целей, но почти бесполезными против защитной одежды."
 	id = "ammo_makarov_mag_hp"
 	materials = list(/datum/material/iron = 7500, /datum/material/glass = 5000)
 	build_path = /obj/item/ammo_box/magazine/m10mm/hp
@@ -549,7 +549,7 @@
 
 /obj/item/melee/baseball_bat/ablative/inteq
 	name = "Iron will"
-	desc = "Металлическая бита. Очень прочный"
+	desc = "Металлическая бита. Очень прочная."
 	force = 26
 	throwforce = 30
 
@@ -586,14 +586,14 @@
 
 /datum/design/speedloader/dumdum
 	name = "speed loader (.357 DumDum)"
-	desc = "Оружейный магазин. Заряжен полыми патронами, чрезвычайно эффективен против небронированных целей, но почти бесполезен против защитной одежды."
+	desc = "Оружейный магазин с экспансивными патронами, чрезвычайно эффективными против небронированных целей, но почти бесполезными против защитной одежды."
 	id = "speedloader_dumdum"
 	materials = list(/datum/material/iron = 16400)
 	build_path = /obj/item/ammo_box/a357/dumdum
 
 /datum/design/speedloader/match
 	name = "speed loader (.357 Match)"
-	desc = "Предназначен для быстрой перезарядки револьверов. Эти патроны производятся с чрезвычайно жесткими допусками, что позволяет легко демонстрировать трюки."
+	desc = "Предназначен для быстрой перезарядки револьверов. Эти патроны изготовлены с чрезвычайно строгими допусками, что позволяет с лёгкостью демонстрировать трюковые выстрелы."
 	id = "speedloader_match"
 	materials = list(/datum/material/plastic = 3600, /datum/material/iron = 9200)
 	build_path = /obj/item/ammo_box/a357/match

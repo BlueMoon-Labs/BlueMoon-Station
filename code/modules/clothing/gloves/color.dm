@@ -262,7 +262,7 @@
 
 /obj/item/clothing/gloves/color/latex/nitrile/infiltrator
 	name = "insidious combat gloves"
-	desc = "Специализированные боевые перчатки для переноски людей. Передает пользователю тактические знания о похищениях людей с помощью наночипов."
+	desc = "Специализированные боевые перчатки для переноски людей. С помощью наночипов передают владельцу знания о тактических похищениях."
 	icon_state = "infiltrator"
 	item_state = "infiltrator"
 	siemens_coefficient = 0
@@ -271,7 +271,7 @@
 
 /obj/item/clothing/gloves/color/latex/engineering
 	name = "tinker's gloves"
-	desc = "Усовершенствованные инженерные перчатки, в которые включены автоматические строительные подпрограммы, позволяющие быстрее строить во время ношения."
+	desc = "Излишне усложнённые инженерные перчатки со встроенными строительными подпрограммами, позволяющими быстрее строить, пока перчатки надеты."
 	icon = 'icons/obj/clothing/clockwork_garb.dmi'
 	icon_state = "clockwork_gauntlets"
 	item_state = "clockwork_gauntlets"

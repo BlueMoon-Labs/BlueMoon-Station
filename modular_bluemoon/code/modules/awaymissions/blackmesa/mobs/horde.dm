@@ -664,7 +664,7 @@
 
 /mob/living/simple_animal/hostile/infected/hunter
 	name = "hunter infected"
-	desc = "Ужасающее существо, которое бесшумно движется во тьме, охотясь на изолированную добычу смертельными прыжками."
+	desc = "Ужасающее существо, которое бесшумно движется во тьме и смертельным прыжком настигает отбившуюся от остальных добычу."
 	icon = 'modular_bluemoon/icons/mob/gonome.dmi'
 	icon_state = "gonome_fast"
 	icon_living = "gonome_fast"
@@ -950,7 +950,7 @@
 
 /mob/living/simple_animal/hostile/infected/tank
 	name = "tank infected"
-	desc = "Огромное зараженное существо, чьи сильные удары отправляют своих жертв в полет."
+	desc = "Огромное заражённое существо, чьи тяжёлые удары отбрасывают жертв далеко прочь."
 	icon = 'modular_bluemoon/icons/mob/tank.dmi'
 	icon_state = "tank"
 	icon_living = "tank"

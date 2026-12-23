@@ -22,7 +22,7 @@
 
 /obj/item/circuit_component/compact_remote
 	display_name = "Compact Remote"
-	desc = "Используется для получения входных данных от компактной удаленной оболочки. Используйте оболочку в руке, чтобы вызвать выходной сигнал."
+	desc = "Получает входные данные от оболочки компактного пульта. Активируйте оболочку в руке, чтобы выдать выходной сигнал."
 
 	/// Called when attack_self is called on the shell.
 	var/datum/port/output/signal

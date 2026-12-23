@@ -18,5 +18,5 @@
 
 /obj/item/implantcase/exile
 	name = "implant case - 'Exile'"
-	desc = "Стеклянный ящик с изгнанным имплантатом."
+	desc = "Стеклянный футляр с имплантом изгнания."
 	imp_type = /obj/item/implant/exile

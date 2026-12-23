@@ -51,13 +51,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/baton/electric_whip)
 
 /obj/item/modkit/shigu_kit
 	name = "Butcher Knife Kit"
-	desc = "Модкомплект для превращения ножа мясника в нож сигу."
+	desc = "Модкомплект для превращения ножа мясника в нож Shigu."
 	product = /obj/item/kitchen/knife/butcher/shigu_knife
 	fromitem = list(/obj/item/kitchen/knife/butcher)
 
 /obj/item/kitchen/knife/butcher/shigu_knife
 	name = "Shigu Butcher Knife"
-	desc = "Сверхострый нож для мясника. Возможно, его, казалось бы, яркая поверхность может напугать!"
+	desc = "Сверхострый нож мясника. Даже блеск его поверхности способен напугать!"
 	icon_state = "Shigu_Knife"
 DONATE_ITEM_TOOLTIP_PARENT(/obj/item/kitchen/knife/butcher/shigu_knife)
 
@@ -99,7 +99,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/kitchen/knife/combat/kukri)
 
 /obj/item/melee/classic_baton/impactbaton_jitte
 	name = "Impact Baton 1/62-H"
-	desc = "Ударная дубинка модель 1, 62-й год \"Hardlight\". Стандартная карбоновая дубинка Yernela Catcrin правоохранительных органов с мечерезом по технологии Hardlight."
+	desc = "Ударная дубинка модели 1, образца 62-го года, «Твёрдый свет». Стандартная углеволоконная дубинка каткринских правоохранителей Йернелы с клинком-резаком на основе твёрдого света."
 	icon = 'modular_bluemoon/fluffs/icons/obj/melee.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/belt.dmi'
 	icon_state = "impactbaton"
@@ -198,7 +198,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/transforming/energy/sword/saber/dark_
 
 /obj/item/modkit/twilight_spike
 	name = "Twilight Spike"
-	desc = "Модкит для превращения электрошокера в Сумеречного Спайка."
+	desc = "Модкит для превращения электрошоковой дубинки в Twilight Spike."
 	product = /obj/item/melee/baton/twilight_spike
 	fromitem = list(/obj/item/melee/baton, /obj/item/melee/baton/loaded)
 
@@ -260,7 +260,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/transforming/energy/sword/energy_sabr
 	AddElement(/datum/element/sword_point)
 
 /obj/item/melee/transforming/energy/sword/energy_sabre/fluff/syndicate
-	desc = "Элегантное оружие, его концентрированный луч энергии способен прорезать как броню, так и плоть. Этот кажется более тонким и отравлен неизвестным веществом."
+	desc = "Элегантное оружие, сосредоточенный луч энергии которого способен рассекать и броню, и плоть. Этот экземпляр, похоже, тоньше обычного и покрыт неизвестным ядом."
 	force = 10
 	throwforce = 15
 	throw_speed = 2
@@ -303,7 +303,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/transforming/energy/sword/energy_sabr
 			H.Sleeping(180)
 
 /obj/item/melee/transforming/energy/sword/energy_sabre/fluff/captain
-	desc = "Элегантное оружие, его концентрированный луч энергии способен прорезать как броню, так и плоть. Кажется, этот сделан для капитанов станций."
+	desc = "Элегантное оружие, сосредоточенный луч энергии которого способен рассекать и броню, и плоть. Этот экземпляр, похоже, предназначен для капитанов станций."
 	flags_1 = CONDUCT_1
 	force = 10
 	throwforce = 10

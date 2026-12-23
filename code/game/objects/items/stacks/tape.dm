@@ -3,7 +3,7 @@
 /obj/item/stack/sticky_tape
 	name = "sticky tape"
 	singular_name = "sticky tape"
-	desc = "Используется для приклеивания к вещам, для приклеивания указанных вещей к людям."
+	desc = "Приклеивается к вещам, чтобы затем приклеивать эти вещи к людям."
 	icon = 'icons/obj/tapes.dmi'
 	icon_state = "tape_w"
 	var/prefix = "sticky"
@@ -63,7 +63,7 @@
 /obj/item/stack/sticky_tape/super
 	name = "super sticky tape"
 	singular_name = "super sticky tape"
-	desc = "Вполне возможно, самое вредное вещество в галактике. Используйте с крайней неосторожностью."
+	desc = "Вполне возможно, самое шкодливое вещество в галактике. Используйте с крайней неосторожностью."
 	icon_state = "tape_y"
 	prefix = "super sticky"
 	conferred_embed = EMBED_HARMLESS_SUPERIOR
@@ -72,7 +72,7 @@
 /obj/item/stack/sticky_tape/pointy
 	name = "pointy tape"
 	singular_name = "pointy tape"
-	desc = "Используется для приклеивания к вещам, для вклеивания указанных вещей в людей."
+	desc = "Приклеивается к вещам, чтобы затем вклеивать эти вещи внутрь людей."
 	icon_state = "tape_evil"
 	prefix = "pointy"
 	conferred_embed = EMBED_POINTY
@@ -88,7 +88,7 @@
 /obj/item/stack/sticky_tape/surgical
 	name = "surgical tape"
 	singular_name = "surgical tape"
-	desc = "Создан для сшивания сломанных костей вместе с помощью костного геля, а не для розыгрышей."
+	desc = "Предназначена для скрепления сломанных костей вместе с костным гелем, а не для розыгрышей."
 	icon_state = "tape_spikes"
 	prefix = "surgical"
 	conferred_embed = list("embed_chance" = 30, "pain_mult" = 0, "jostle_pain_mult" = 0, "ignore_throwspeed_threshold" = TRUE)

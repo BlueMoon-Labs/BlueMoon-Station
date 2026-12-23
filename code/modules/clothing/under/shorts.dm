@@ -45,7 +45,7 @@
 
 /obj/item/clothing/under/shorts/polychromic/polyworkout
 	name = "polychromatic workout shorts"
-	desc = "Неестественно скудный и вызывающий вид для любого, у кого зад больше, чем у среднестатистического истощенного секретаря станции."
+	desc = "Неестественно короткие и вызывающие шорты для любого, у кого зад больше, чем у среднестатистического недоедающего секретаря станции."
 	icon_state = "workout"
 	item_state = "rainbow"
 	poly_colors = list("#323232", "#FFFFFF")

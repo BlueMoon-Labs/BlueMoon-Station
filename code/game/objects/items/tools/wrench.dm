@@ -168,7 +168,7 @@
 
 	var/obj/item/wrench/medical/W = new /obj/item/wrench/medical(loc)
 	W.add_fingerprint(user)
-	W.desc += " Почему-то это напоминает [user.name]."
+	W.desc += " Почему-то он напоминает вам [user.name]."
 
 	user.dust()
 

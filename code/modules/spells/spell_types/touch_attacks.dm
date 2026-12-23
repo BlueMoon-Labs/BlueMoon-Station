@@ -76,7 +76,7 @@
 
 /obj/effect/proc_holder/spell/targeted/touch/disintegrate
 	name = "Disintegrate"
-	desc = "Это заклинание заряжает вашу руку отвратительной энергией, которую можно использовать для жестокого взрыва жертв."
+	desc = "Это заклинание заряжает вашу руку зловещей энергией, позволяющей взрывать жертв с чудовищной силой."
 	hand_path = /obj/item/melee/touch_attack/disintegrate
 
 	school = "evocation"
@@ -99,7 +99,7 @@
 
 /obj/effect/proc_holder/spell/targeted/touch/flesh_to_stone
 	name = "Flesh to Stone"
-	desc = "Это заклинание заряжает вашу руку силой превращать жертв в инертные статуи на длительный период времени."
+	desc = "Это заклинание наделяет вашу руку силой надолго превращать жертв в неподвижные статуи."
 	hand_path = /obj/item/melee/touch_attack/fleshtostone
 
 	school = "transmutation"

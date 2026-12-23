@@ -183,7 +183,7 @@
 
 /obj/item/melee/transforming/energy/sword/cyborg/saw //Used by medical Syndicate cyborgs
 	name = "energy saw"
-	desc = "Для резки в тяжелых условиях. У него есть лезвие из углеродного волокна, а также регулируемая кромка с жестким светом, позволяющая значительно повысить остроту."
+	desc = "Для тяжёлых режущих работ. Лезвие из углеволокна дополнено отключаемой кромкой из твёрдого света, резко повышающей остроту."
 	force_on = 30
 	force = 18 //About as much as a spear
 	hitsound = 'sound/weapons/circsawhit.ogg'
@@ -313,7 +313,7 @@
 
 /obj/item/melee/transforming/energy/sword/ert_min
 	name = "Low quality energy sword"
-	desc = "Для обслуживания корпорации с низким бюджетом"
+	desc = "Служить корпорации при скромном бюджете"
 	light_color = "#15a7e6"
 	possible_colors = null
 	force_on = 20
@@ -370,7 +370,7 @@
 
 /obj/item/melee/transforming/energy/blade/hardlight
 	name = "hardlight blade"
-	desc = "Чрезвычайно острое лезвие, сделанное из жесткого света. Упаковывает довольно много."
+	desc = "Чрезвычайно острый клинок из твёрдого света. Бьёт весьма ощутимо."
 	icon_state = "lightblade"
 	item_state = "lightblade"
 
@@ -380,7 +380,7 @@
 
 /obj/item/melee/transforming/energy/sword/cx
 	name = "non-eutactic blade"
-	desc = "Неэвтактическое лезвие использует твердое лезвие, которое динамически «ковается» по требованию, чтобы создать смертельно острую кромку, которую невозможно сломать."
+	desc = "Неэвтактический клинок использует лезвие из твёрдого света, которое по мере необходимости «выковывается» на ходу, образуя несокрушимую, смертельно острую кромку."
 	icon_state = "cxsword_hilt"
 	item_state = "cxsword"
 	force = 3
@@ -466,7 +466,7 @@
 //Broken version. Not a toy, but not as strong.
 /obj/item/melee/transforming/energy/sword/cx/broken
 	name = "misaligned non-eutactic blade"
-	desc = "Неэвтактическое лезвие использует твердое лезвие, которое динамически «ковается» по требованию, чтобы создать смертельно острую кромку, которую невозможно сломать. Похоже, у этого ножа повреждена ручка и смещены компоненты, из-за чего лезвие в лучшем случае становится нестабильным."
+	desc = "Неэвтактический клинок использует лезвие из твёрдого света, которое по мере необходимости «выковывается» на ходу, образуя несокрушимую, смертельно острую кромку. У этого экземпляра, похоже, повреждена рукоять и смещены компоненты, отчего лезвие даже в лучшем случае нестабильно."
 	force_on = 15 //As strong a survival knife/bone dagger
 
 /obj/item/melee/transforming/energy/sword/cx/attackby(obj/item/W, mob/living/user, params)
@@ -487,9 +487,9 @@
 ////////		Tatortot NEB		/////////////// (same stats as regular esword)
 /obj/item/melee/transforming/energy/sword/cx/traitor
 	name = "\improper Dragon's Tooth Sword"
-	desc = "Меч Зуб Дракона представляет собой модификацию неэвтактического клинка \
-			на черном рынке, в котором используется лезвие жесткого света, которое динамически «ковается» по требованию, чтобы создать смертоносно острый край, который невозможно сломать. \
-			Похоже, у него деревянная рукоятка и выбритая нижняя защита."
+	desc = "Меч «Зуб дракона» — модификация неэвтактического клинка с чёрного рынка, \
+			использующая лезвие из твёрдого света, которое по мере необходимости «выковывается» на ходу, образуя несокрушимую, смертельно острую кромку. \
+			Похоже, у него деревянная рукоять и обточенная гарда."
 	icon_state = "cxsword_hilt_traitor"
 	force_on = 30
 	armour_penetration = MELEE_AP_ANTAGONIST

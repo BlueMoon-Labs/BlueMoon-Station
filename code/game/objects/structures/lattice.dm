@@ -116,7 +116,7 @@
 
 /obj/structure/lattice/clockwork
 	name = "cog lattice"
-	desc = "Легкая опорная решетка. Они скрепляют станцию ​​юстикара."
+	desc = "Легкая опорная решетка. Такие решётки скрепляют станцию юстикара."
 	icon = 'icons/obj/smooth_structures/lattice_clockwork.dmi'
 
 /obj/structure/lattice/clockwork/Initialize(mapload)
@@ -199,7 +199,7 @@
 
 /obj/structure/lattice/lava
 	name = "heatproof support lattice"
-	desc = "Специальная опорная балка для строительства на лаве. Следи за своим шагом."
+	desc = "Специальная опорная балка для строительства над лавой. Смотри под ноги."
 	icon = 'icons/obj/smooth_structures/catwalk.dmi'
 	icon_state = "catwalk"
 	number_of_rods = 1

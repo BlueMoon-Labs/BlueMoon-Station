@@ -4,7 +4,7 @@
 // с них мясо требуется ввеси целый подмодуль... _fish.dm с ARK
 /obj/item/reagent_containers/food/snacks/dried_fish
 	name = "dried fish fillet"
-	desc = "Технически вяленая рыба?"
+	desc = "По сути, вяленая рыба?"
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "driedfish"
 	list_reagents = list(
@@ -18,7 +18,7 @@
 
 /obj/item/reagent_containers/food/snacks/katsu_fillet
 	name = "katsu fillet"
-	desc = "Мясо в панировке и во фритюре, используется для приготовления различных блюд."
+	desc = "Мясо в панировке, обжаренное во фритюре. Используется для приготовления различных блюд."
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "katsu_fillet"
 	list_reagents = list(
@@ -52,7 +52,7 @@
 
 /obj/item/reagent_containers/food/snacks/meat/shrimp
 	name = "fried shrimp"
-	desc = "Креветки, обжаренные до хрустящей золотистой корочки."
+	desc = "Креветка, обжаренная до хрустящей золотистой корочки."
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "shrimp_cooked"
 	bitesize = 2

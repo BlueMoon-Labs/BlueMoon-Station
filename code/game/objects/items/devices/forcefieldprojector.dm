@@ -78,7 +78,7 @@
 
 /obj/structure/projected_forcefield
 	name = "forcefield"
-	desc = "Светящийся барьер, созданный близлежащим проектором. Он может быть перегружен, если ударить достаточное количество раз."
+	desc = "Светящийся барьер, созданный проектором поблизости. Его можно перегрузить достаточным количеством ударов."
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "forcefield"
 	layer = ABOVE_ALL_MOB_LAYER

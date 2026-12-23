@@ -208,7 +208,7 @@
 /obj/machinery/door/window,
 /obj/effect/decal/cleanable/vomit/old,
 /mob/living/simple_animal/hostile/zombie{
-	desc = "Этот злодей-нежить выглядит сильно разложившимся.";
+	desc = "Этот злой мертвец выглядит сильно разложившимся.";
 	environment_smash = 0;
 	health = 60;
 	melee_damage_lower = 11;
@@ -304,7 +304,7 @@
 /area/ruin/space/has_grav/whiteship/box)
 "uW" = (
 /mob/living/simple_animal/hostile/zombie{
-	desc = "Этот злодей-нежить выглядит сильно разложившимся.";
+	desc = "Этот злой мертвец выглядит сильно разложившимся.";
 	environment_smash = 0;
 	health = 60;
 	melee_damage_lower = 11;
@@ -403,7 +403,7 @@
 /area/ruin/space/has_grav/whiteship/box)
 "yu" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 2;
 	name = "Broken Computer"
 	},
@@ -453,7 +453,7 @@
 "Ar" = (
 /obj/effect/decal/remains/human,
 /mob/living/simple_animal/hostile/zombie{
-	desc = "Этот злодей-нежить выглядит сильно разложившимся.";
+	desc = "Этот злой мертвец выглядит сильно разложившимся.";
 	environment_smash = 0;
 	health = 60;
 	melee_damage_lower = 11;
@@ -588,7 +588,7 @@
 /area/ruin/space/has_grav/whiteship/box)
 "If" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 1;
 	name = "Broken Computer"
 	},
@@ -716,7 +716,7 @@
 "NT" = (
 /obj/structure/light_construct,
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 1;
 	name = "Broken Computer"
 	},
@@ -727,7 +727,7 @@
 /area/ruin/space/has_grav/whiteship/box)
 "OI" = (
 /mob/living/simple_animal/hostile/zombie{
-	desc = "Этот злодей-нежить выглядит сильно разложившимся.";
+	desc = "Этот злой мертвец выглядит сильно разложившимся.";
 	environment_smash = 0;
 	health = 60;
 	melee_damage_lower = 11;
@@ -813,7 +813,7 @@
 /area/ruin/space/has_grav/whiteship/box)
 "SZ" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 1;
 	name = "Broken Computer"
 	},
@@ -899,7 +899,7 @@
 	dir = 1
 	},
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 2;
 	name = "Broken Computer"
 	},

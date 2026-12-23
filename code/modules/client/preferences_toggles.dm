@@ -307,7 +307,7 @@ TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggledigestionnoise)()
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, togglehoundsleeper)()
 	set name = "Toggle Voracious Hound Sleepers"
 	set category = "Preferences.Game"
-	set desc = "Включает или отключает вора-механику медкапсул медхаундов"
+	set desc = "Включает или отключает механику поглощения в медкапсулах MediHound"
 	usr.client.prefs.cit_toggles ^= MEDIHOUND_SLEEPER
 	usr.client.prefs.save_pref_var("cit_toggles")
 	if(usr.client.prefs.cit_toggles & MEDIHOUND_SLEEPER)
@@ -479,7 +479,7 @@ GLOBAL_LIST_INIT(ghost_orbits, list(GHOST_ORBIT_CIRCLE,GHOST_ORBIT_TRIANGLE,GHOS
 /client/proc/toggleannouncelogin()
 	set name = "Do/Don't Announce Login"
 	set category = "Preferences.Admin"
-	set desc = "Включите, если вы хотите, чтобы администраторы получали уведомление при входе в систему во время раунда."
+	set desc = "Включает или отключает уведомление администраторов о вашем входе на сервер во время раунда."
 	if(!holder)
 		return
 	prefs.toggles ^= ANNOUNCE_LOGIN

@@ -389,7 +389,7 @@
 
 /obj/machinery/computer/security/telescreen/turbine
 	name = "turbine monitor"
-	desc = "Телекран, подключаемый к камере турбины."
+	desc = "Телеэкран, подключаемый к камере турбины."
 	network = list("turbine")
 
 /obj/machinery/computer/security/telescreen/interrogation
@@ -404,7 +404,7 @@
 
 /obj/machinery/computer/security/telescreen/auxbase
 	name = "auxiliary base monitor"
-	desc = "Телекран, подключаемый к камере вспомогательной базы."
+	desc = "Телеэкран, подключаемый к камере вспомогательной базы."
 	network = list("auxbase")
 
 /obj/machinery/computer/security/telescreen/minisat

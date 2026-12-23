@@ -127,7 +127,7 @@
 /area/ruin/lavaland/powered)
 "aaF" = (
 /turf/closed/wall/mineral/iron{
-	desc = "Стена с грубым металлическим покрытием. Похоже, чтобы разрезать его сварщиком, понадобится целая вечность.";
+	desc = "Стена с грубой металлической обшивкой. Похоже, сварочным аппаратом её пришлось бы резать целую вечность.";
 	name = "tough metal wall";
 	slicing_duration = 5000
 	},
@@ -665,7 +665,7 @@
 "aQG" = (
 /obj/structure/fans/tiny/invisible,
 /obj/machinery/door/airlock/shuttle{
-	desc = "Там вставлена нечеткая записка, в которой говорится что-то о доставке пиццы.";
+	desc = "В нём зажата записка с размазанными чернилами: что-то о доставке пиццы.";
 	name = "Staff Entrance"
 	},
 /turf/open/floor/plating,
@@ -1184,7 +1184,7 @@
 "bzj" = (
 /obj/machinery/porta_turret/syndicate/energy/raven{
 	armor = list("melee" = 90, "bullet" = 70, "laser" = 70, "energy" = 50, "bomb" = 100, "bio" = 0, "rad" = 0, "fire" = 90, "acid" = 90);
-	desc = "Лазерная турель класса «Ворон», перепрофилированная русскими для защиты своих многочисленных бункеров. Судя по всему, эта башня имеет противовзрывное покрытие.";
+	desc = "Лазерная турель класса «Ворон», перепрофилированная русскими для защиты многочисленных бункеров. Похоже, у турели есть противовзрывная броня.";
 	faction = list("russian");
 	name = "Russian Defense Turret MK-II";
 	dir = 9
@@ -4356,7 +4356,7 @@
 "gkG" = (
 /obj/effect/mob_spawn/human/miner{
 	assignedrole = "null";
-	desc = "Кажется, этот шахтер пытался зачистить арену, используя блюспейс кристаллы. Не получилось хорошо";
+	desc = "Похоже, этот шахтёр пытался обманом пройти арену с помощью блюспейс-кристаллов. Не вышло.";
 	mob_gender = "female";
 	mob_name = "Lyna Lavas";
 	name = "Lyna Lavas"
@@ -5091,7 +5091,7 @@
 "hrG" = (
 /obj/machinery/porta_turret/syndicate/energy/raven{
 	armor = list("melee" = 90, "bullet" = 70, "laser" = 70, "energy" = 50, "bomb" = 100, "bio" = 0, "rad" = 0, "fire" = 90, "acid" = 90);
-	desc = "Лазерная турель класса «Ворон», перепрофилированная русскими для защиты своих многочисленных бункеров. Судя по всему, эта башня имеет противовзрывное покрытие.";
+	desc = "Лазерная турель класса «Ворон», перепрофилированная русскими для защиты многочисленных бункеров. Похоже, у турели есть противовзрывная броня.";
 	faction = list("russian");
 	name = "Russian Defense Turret MK-II";
 	dir = 1
@@ -6695,7 +6695,7 @@
 "jOZ" = (
 /obj/machinery/porta_turret/syndicate/energy/raven{
 	armor = list("melee" = 90, "bullet" = 70, "laser" = 70, "energy" = 50, "bomb" = 100, "bio" = 0, "rad" = 0, "fire" = 90, "acid" = 90);
-	desc = "Лазерная турель класса «Ворон», перепрофилированная русскими для защиты своих многочисленных бункеров. Судя по всему, эта башня имеет противовзрывное покрытие.";
+	desc = "Лазерная турель класса «Ворон», перепрофилированная русскими для защиты многочисленных бункеров. Похоже, у турели есть противовзрывная броня.";
 	faction = list("russian");
 	name = "Russian Defense Turret MK-II";
 	dir = 8
@@ -6903,7 +6903,7 @@
 /area/ruin/space/has_grav)
 "keP" = (
 /obj/machinery/door/airlock/highsecurity{
-	desc = "Ребята, здесь не на что смотреть, просто неприметный шлюз. Теперь уходи!";
+	desc = "Здесь нечего смотреть, граждане, всего лишь неприметный шлюз. А теперь уходите!";
 	name = "Inconspicuous Airlock";
 	req_access_txt = "200"
 	},
@@ -7618,7 +7618,7 @@
 "lwM" = (
 /obj/machinery/porta_turret/syndicate/energy/raven{
 	armor = list("melee" = 90, "bullet" = 70, "laser" = 70, "energy" = 50, "bomb" = 100, "bio" = 0, "rad" = 0, "fire" = 90, "acid" = 90);
-	desc = "Лазерная турель класса «Ворон», перепрофилированная русскими для защиты своих многочисленных бункеров. Судя по всему, эта башня имеет противовзрывное покрытие.";
+	desc = "Лазерная турель класса «Ворон», перепрофилированная русскими для защиты многочисленных бункеров. Похоже, у турели есть противовзрывная броня.";
 	faction = list("russian");
 	name = "Russian Defense Turret MK-II";
 	dir = 10
@@ -7631,7 +7631,7 @@
 /obj/item/ammo_casing/shotgun/dart,
 /obj/item/ammo_casing/shotgun/dart,
 /obj/item/gun/ballistic/revolver/doublebarrel{
-	desc = "За то, что выгнали тварей на пастбище."
+	desc = "Чтобы отправлять зверушек на покой."
 	},
 /obj/item/ammo_casing/shotgun/buckshot,
 /obj/item/storage/box/bodybags,
@@ -7648,7 +7648,7 @@
 /area/ruin/lavaland/unpowered/ash_walkers)
 "lys" = (
 /obj/machinery/door/airlock/highsecurity{
-	desc = "Ребята, здесь не на что смотреть, просто неприметный шлюз. Теперь уходи!";
+	desc = "Здесь нечего смотреть, граждане, всего лишь неприметный шлюз. А теперь уходите!";
 	name = "Inconspicuous Airlock";
 	req_access_txt = "200"
 	},
@@ -9075,7 +9075,7 @@
 	pixel_y = 6
 	},
 /obj/item/weldingtool/hugetank{
-	desc = "Модернизированный сварочный аппарат на базе промышленного сварочного аппарата. Это не бесполезно, но по большей части недооценено."
+	desc = "Улучшенный сварочный аппарат на базе промышленной модели. Он не бесполезен, просто его недооценивают."
 	},
 /turf/open/floor/plasteel,
 /area/ruin/lavaland/powered/animal_hospital)
@@ -9160,7 +9160,7 @@
 "odE" = (
 /obj/structure/closet/cabinet,
 /obj/item/card/id/away{
-	desc = "Специализированный идентификатор, предназначенный для доступа к какой-то конкретной двери.";
+	desc = "Специализированное удостоверение для доступа к определённой двери.";
 	icon_state = "centcom";
 	name = "bunker access ID"
 	},
@@ -9334,7 +9334,7 @@
 /area/ruin/lavaland/powered/animal_hospital)
 "ouc" = (
 /obj/machinery/door/airlock/shuttle{
-	desc = "Там вставлена нечеткая записка, в которой говорится что-то о доставке пиццы.";
+	desc = "В нём зажата записка с размазанными чернилами: что-то о доставке пиццы.";
 	name = "Staff Entrance"
 	},
 /obj/effect/turf_decal/tile/blue{
@@ -9977,7 +9977,7 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/spider/stickyweb,
 /mob/living/simple_animal/hostile/poison/giant_spider{
-	desc = "Ни один здравомыслящий человек никогда не станет иметь такое животное в качестве домашнего животного.";
+	desc = "Ни один здравомыслящий человек не станет держать такое существо в качестве питомца.";
 	maxHealth = 350;
 	name = "enlarged giant spider";
 	poison_type = /datum/reagent/growthserum;
@@ -11847,7 +11847,7 @@
 /obj/structure/table,
 /obj/item/wisp_lantern,
 /obj/structure/sign/warning/securearea{
-	desc = "Под картиной табличка гласит: «Хотя мясорубка, возможно, и не пощадила вас, не бойтесь. Ни одна часть тебя не пропала даром... Ты был восхитителен».";
+	desc = "Под картиной табличка гласит: «Мясорубка, возможно, вас не пощадила, но не бойтесь. Ни одна ваша часть не пропала зря... Вы были восхитительны».";
 	icon_state = "monkey_painting";
 	name = "Mr. Deempisi portrait";
 	pixel_x = 0;

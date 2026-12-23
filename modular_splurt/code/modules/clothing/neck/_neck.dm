@@ -48,7 +48,7 @@
 
 /obj/item/clothing/neck/petcollar/casino
 	name = "Casino Collar"
-	desc = "Необычный ошейник, неоновый оттенок которого плавно меняется со временем. Когда-то, вероятно, использовался для обозначения живых призов, но сейчас это только кажется крутым предметом."
+	desc = "Необычный ошейник, неоновый оттенок которого плавно меняется со временем. Когда-то, вероятно, использовался для обозначения живых призов, но теперь, похоже, это просто крутой аксессуар."
 	icon = 'modular_splurt/icons/obj/clothing/neck/collars.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/neck.dmi'
 	icon_state = "casinoslave"

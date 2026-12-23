@@ -19,5 +19,5 @@
 
 /obj/item/implantcase/sad_trombone
 	name = "implant case - 'Sad Trombone'"
-	desc = "Стеклянный футляр с грустным имплантатом тромбона."
+	desc = "Стеклянный футляр с имплантом грустного тромбона."
 	imp_type = /obj/item/implant/sad_trombone

@@ -76,7 +76,7 @@
 
 /obj/item/wooden_horse_kit
 	name = "wooden horse construction kit"
-	desc = "Для сборки потребуется отвертка. Сначала положи его на землю!"
+	desc = "Для сборки потребуется отвёртка. Сначала положите на пол!"
 	icon = 'modular_bluemoon/icons/obj/structures/lewd_devices.dmi'
 	icon_state = "kit"
 	var/builded = /obj/structure/chair/wooden_horse

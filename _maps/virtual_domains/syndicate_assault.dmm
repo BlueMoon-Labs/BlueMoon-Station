@@ -994,7 +994,7 @@
 	},
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/grunge{
-	desc = "Шлюзовый шлюз, предотвращающий выход воздуха.";
+	desc = "Шлюз хранилища, не позволяющий воздуху выйти наружу.";
 	name = "Syndicate Vault Airlock"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/syndicate/general,

@@ -134,7 +134,7 @@
 
 /obj/item/clothing/gloves/fingerless/pugilist/rapid
 	name = "Bands of the North Star"
-	desc = "Нарукавные повязки смертоносного мастера боевых искусств. Заставляет вас очень сильно хотеть положить конец злу чрезвычайно жестоким способом."
+	desc = "Нарукавные повязки смертоносного мастера боевых искусств. Пробуждают острое желание покончить со злом крайне жестоким способом."
 	icon_state = "rapid"
 	item_state = "rapid"
 	enhancement = 10 //omae wa mou shindeiru
@@ -248,7 +248,7 @@
 
 /obj/item/clothing/gloves/fingerless/pugilist/mauler
 	name = "mauler gauntlets"
-	desc = "Пластитановые рукавицы, покрытые толстым углеродным материалом наноткани и имплантированные нанитовыми инжекторами, которые увеличивают силу владельца в шесть раз."
+	desc = "Пластитановые рукавицы, покрытые толстым углеродным нанотканым материалом и оснащённые встроенными нанитовыми инжекторами, которые увеличивают силу владельца в шесть раз."
 	icon_state = "mauler_gauntlets"
 	item_state = "mauler_gauntlets"
 	transfer_prints = FALSE

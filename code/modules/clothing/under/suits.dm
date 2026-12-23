@@ -8,7 +8,7 @@
 
 /obj/item/clothing/under/suit/white_on_white/skirt
 	name = "white suitskirt"
-	desc = "Белая костюмная юбка подойдет отличной хозяйке."
+	desc = "Белый костюм с юбкой для превосходной хозяйки."
 	icon_state = "white_suit_skirt"
 	item_state = "scratch"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -32,7 +32,7 @@
 
 /obj/item/clothing/under/suit/black
 	name = "black suit"
-	desc = "Черный костюм и красный галстук. Очень формально."
+	desc = "Чёрный костюм и красный галстук. Очень строго."
 	icon_state = "black_suit"
 	item_state = "bl_suit"
 	can_adjust = FALSE
@@ -59,7 +59,7 @@
 
 /obj/item/clothing/under/suit/red
 	name = "red suit"
-	desc = "Красный костюм и синий галстук. Несколько формально."
+	desc = "Красный костюм и синий галстук. Довольно строго."
 	icon_state = "red_suit"
 	item_state = "r_suit"
 
@@ -77,7 +77,7 @@
 
 /obj/item/clothing/under/suit/burgundy
 	name = "burgundy suit"
-	desc = "Бордовый костюм и черный галстук. Несколько формально."
+	desc = "Бордовый костюм и чёрный галстук. Довольно строго."
 	icon_state = "burgundy_suit"
 	item_state = "burgundy_suit"
 
@@ -116,7 +116,7 @@
 
 /obj/item/clothing/under/suit/beige
 	name = "beige suit"
-	desc = "Превосходный светлый костюм, эксперты в этой области подчеркивают, что его не следует путать с некачественным коричневым костюмом."
+	desc = "Превосходный светлый костюм. Знатоки подчёркивают, что его не следует путать с куда менее достойным светло-коричневым костюмом."
 	icon_state = "beige_suit"
 	item_state = "beige_suit"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON

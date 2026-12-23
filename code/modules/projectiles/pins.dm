@@ -121,7 +121,7 @@
 // Implant pin, checks for implant
 /obj/item/firing_pin/implant
 	name = "Implant-Keyed Firing Pin"
-	desc = "Это предохранительный ударник, который авторизует только пользователей, которым имплантировано определенное устройство."
+	desc = "Предохранительный ударник, допускающий к стрельбе только пользователей с определённым имплантом."
 	fail_message = "<span class='warning'>IMPLANT CHECK FAILED.</span>"
 	var/obj/item/implant/req_implant = null
 
@@ -217,7 +217,7 @@
 
 /obj/item/firing_pin/holy
 	name = "blessed pin"
-	desc = "Боек, который реагирует только на тех, кто святее тебя."
+	desc = "Ударник, откликающийся только на тех, кто святее вас."
 
 /obj/item/firing_pin/holy/pin_auth(mob/living/user)
 	if(user.mind.isholy)
@@ -227,7 +227,7 @@
 // Laser tag pins
 /obj/item/firing_pin/tag
 	name = "laser tag firing pin"
-	desc = "Развлекательный ударник, используемый в лазертаг-устройствах, чтобы гарантировать, что пользователи наденут жилеты."
+	desc = "Ударник для игрового лазертаг-оружия, не позволяющий стрелять без надетого жилета."
 	fail_message = "<span class='warning'>SUIT CHECK FAILED.</span>"
 	var/obj/item/clothing/suit/suit_requirement = null
 	var/tagcolor = ""
@@ -275,7 +275,7 @@
 
 /obj/item/firing_pin/security_level
 	name = "security level firing pin"
-	desc = "Сложный ударник, который разрешает работу на основе его настроек и текущего уровня безопасности."
+	desc = "Усовершенствованный ударник, разрешающий стрельбу в зависимости от своих настроек и текущего уровня тревоги."
 	icon_state = "firing_pin_sec_level"
 	var/min_sec_level = SEC_LEVEL_GREEN
 	var/max_sec_level = SEC_LEVEL_DELTA

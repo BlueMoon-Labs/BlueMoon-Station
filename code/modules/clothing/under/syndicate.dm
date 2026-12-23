@@ -39,7 +39,7 @@
 
 /obj/item/clothing/under/syndicate/tacticool
 	name = "tacticool turtleneck"
-	desc = "Просто глядя на него, хочется купить СКС, пойти в лес и -поработать-."
+	desc = "Один взгляд на этот наряд вызывает желание купить СКС, уйти в лес и -проводить операции-."
 	icon_state = "tactifool"
 	item_state = "bl_suit"
 	has_sensor = HAS_SENSORS //BLUEMOON CHANGE красота не должна требовать жертв
@@ -47,7 +47,7 @@
 
 /obj/item/clothing/under/syndicate/tacticool/skirt
 	name = "tacticool skirtleneck"
-	desc = "Просто глядя на него, хочется купить СКС, пойти в лес и -поработать-."
+	desc = "Один взгляд на этот наряд вызывает желание купить СКС, уйти в лес и -проводить операции-."
 	icon_state = "tactifool_skirt"
 	item_state = "bl_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -86,7 +86,7 @@
 
 /obj/item/clothing/under/syndicate/combat
 	name = "combat uniform"
-	desc = "В костюме с таким количеством карманов вы готовы к работе."
+	desc = "В костюме с таким количеством карманов вы готовы проводить операции."
 	icon_state = "syndicate_combat"
 	can_adjust = FALSE
 	mutantrace_variation = STYLE_DIGITIGRADE|USE_SNEK_CLIP_MASK|USE_QUADRUPED_CLIP_MASK

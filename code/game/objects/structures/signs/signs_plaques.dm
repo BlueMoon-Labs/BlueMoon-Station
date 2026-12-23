@@ -44,6 +44,6 @@
 
 /obj/structure/sign/plaques/deempisi
 	name = "Mr. Deempisi portrait"
-	desc = "Под картиной табличка гласит: «Хотя мясорубка, возможно, и не пощадила вас, не бойтесь. Ни одна часть тебя не пропала даром... Ты был восхитителен»."
+	desc = "Под картиной табличка гласит: «Пусть мясорубка вас и не пощадила, не бойтесь. Ни одна ваша частичка не пропала даром... Вы были восхитительны на вкус»."
 	icon_state = "monkey_painting"
 	custom_materials = list(/datum/material/wood = 2000) //The same as /obj/structure/sign/picture_frame

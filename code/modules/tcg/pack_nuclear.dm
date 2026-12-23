@@ -3,7 +3,7 @@
 
 /datum/tcg_card/pack_nuclear/cayenne
 	name = "Cayenne"
-	desc = "Неудачный эксперимент Синдиката по использованию в качестве оружия технологии космического карпа, теперь он служит привлекательным талисманом."
+	desc = "Результат неудачного эксперимента Синдиката по превращению космического карпа в оружие. Теперь служит милым талисманом."
 	rules = "Only playable when there are other Syndicate units on the field."
 	icon_state = "cayenne"
 
@@ -87,7 +87,7 @@
 
 /datum/tcg_card/pack_nuclear/nuke_op_leader
 	name = "Nuclear Team Commander"
-	desc = "Все командиры элитных ядерных отрядов оснащены высокоуровневой экипировкой и вооружением. И, иногда, игровые карты."
+	desc = "Все командиры элитных ядерных отрядов получают первоклассное снаряжение и вооружение. А иногда — игральные карты."
 	rules = "Squad Tactics. Give all Syndicate units on your side +1/0."
 	icon_state = "nuke_op_leader"
 
@@ -197,7 +197,7 @@
 
 /datum/tcg_card/pack_nuclear/bomb
 	name = "Syndicate Bomb"
-	desc = "Большое и угрожающее устройство, украденное у Синдиката. Можно закрутить гаечным ключом."
+	desc = "Большое и угрожающее устройство, украденное у Синдиката. Можно закрепить гаечным ключом."
 	rules = "Deal 6 damage to all units on the field after 2 turns."
 	icon_state = "bomb"
 
@@ -257,7 +257,7 @@
 
 /datum/tcg_card/pack_nuclear/zombie
 	name = "Romerol Zombie"
-	desc = "Ужасная мерзость, похожая на мертвого человека. Имеет зеленую кожу и красные когти. Подождите, из них кровь капает?"
+	desc = "Ужасная мерзость, похожая на мёртвого человека. Зелёная кожа и красные когти. Погодите, с них что, кровь капает?"
 	rules = "After killing an enemy unit, search your deck for a Zombie and summon it for free."
 	icon_state = "zombie"
 
@@ -322,7 +322,7 @@
 
 /datum/tcg_card/pack_nuclear/shielded_hardsuit
 	name = "Shielded Blood-red Hardsuit"
-	desc = "Усовершенствованная версия скафандра Gorlex Maradeurs со встроенной энергетической защитой."
+	desc = "Усовершенствованная версия скафандра Мародёров Горлекса со встроенным энергетическим щитом."
 	rules = "Give equipped unit First Strike."
 	icon_state = "shielded_hardsuit"
 

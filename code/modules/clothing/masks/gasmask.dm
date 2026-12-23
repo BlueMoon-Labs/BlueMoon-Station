@@ -16,7 +16,7 @@
 
 /obj/item/clothing/mask/gas/atmos
 	name = "Atmospheric Gas Mask"
-	desc = "Улучшенный противогаз, используемый специалистами по атмосфере. Он пожаробезопасен!"
+	desc = "Улучшенный противогаз, используемый специалистами по атмосфере. Он огнеупорен!"
 	icon_state = "gas_atmos"
 	item_state = "gas_atmos"
 	armor_type = /datum/armor/mask_atmos
@@ -49,7 +49,7 @@
 
 /obj/item/clothing/mask/gas/welding
 	name = "Welding Mask"
-	desc = "Противогаз со встроенными сварочными очками и защитной маской. Похоже на череп, явно созданный ботаником."
+	desc = "Противогаз со встроенными сварочными очками и защитным щитком. Выглядит как череп — явно спроектирован каким-то задротом."
 	icon_state = "weldingmask"
 	custom_materials = list(/datum/material/iron=4000, /datum/material/glass=2000)
 	flash_protect = 2
@@ -148,7 +148,7 @@
 	mutantrace_variation = STYLE_MUZZLE
 /obj/item/clothing/mask/gas/syndicate/yekitezh_red
 	name = "M1062-B"
-	desc = "Стандартный военный противогаз Екитежской армии, за исключением этого, оптимизированного со светящимися красными линзами и черным покрытием для «тактических» задач."
+	desc = "Стандартный военный противогаз Екитежской армии, но этот вариант доработан для «тактических» задач: светящиеся красные линзы и чёрное покрытие."
 	icon_state = "m1062b"
 	mutantrace_variation = STYLE_MUZZLE
 

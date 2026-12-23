@@ -313,7 +313,7 @@
 /area/shuttle/escape)
 "bc" = (
 /obj/structure/closet/crate/trashcart{
-	desc = "Тяжелая металлическая мусорная тележка на колесах. Смело заходите в любое время!"
+	desc = "Тяжёлая металлическая мусорная тележка на колёсах. Можете запрыгнуть внутрь в любой момент!"
 	},
 /obj/item/toy/sword,
 /turf/open/floor/mineral/bananium,

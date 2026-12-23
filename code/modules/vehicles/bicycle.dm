@@ -27,7 +27,7 @@
 /obj/vehicle/ridden/bicycle/zap_act(zap_str, zap_flags, shocked_targets) // :::^^^)))
 	//This didn't work for 3 years because none ever tested it I hate life
 	name = "fried bicycle"
-	desc = "Хорошо потрачено."
+	desc = "Деньги потрачены не зря."
 	color = rgb(63, 23, 4)
 	can_buckle = FALSE
 	. = ..()

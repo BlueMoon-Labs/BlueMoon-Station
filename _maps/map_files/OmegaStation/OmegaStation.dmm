@@ -4166,7 +4166,7 @@
 /area/cargo/storage)
 "aig" = (
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "secexterior";
 	name = "Security Exterior Doors Control";
 	normaldoorcontrol = 1;
@@ -4174,7 +4174,7 @@
 	pixel_y = 24
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "secinterior";
 	name = "Security Interior Doors Control";
 	normaldoorcontrol = 1;
@@ -8088,7 +8088,7 @@
 	},
 /obj/effect/turf_decal/tile/red,
 /mob/living/simple_animal/bot/secbot/beepsky{
-	desc = "Это офицер Бипски! На основе картофеля и стопки виски.";
+	desc = "Это офицер Бипски! Работает на картошке и рюмке виски.";
 	name = "Officer Beepsky"
 	},
 /turf/open/floor/plasteel,
@@ -9204,7 +9204,7 @@
 /area/security/brig)
 "arN" = (
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "secexterior";
 	name = "Security Exterior Doors Control";
 	normaldoorcontrol = 1;
@@ -9212,7 +9212,7 @@
 	pixel_y = 24
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "secinterior";
 	name = "Security Interior Doors Control";
 	normaldoorcontrol = 1;
@@ -10307,23 +10307,23 @@
 /area/commons/storage/primary)
 "atT" = (
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/mask/breath{
@@ -10526,7 +10526,7 @@
 /area/service/bar/atrium)
 "auk" = (
 /obj/structure/sink/kitchen{
-	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "sink";
 	pixel_y = 28
 	},
@@ -11923,7 +11923,7 @@
 "axb" = (
 /obj/structure/table/wood,
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/machinery/firealarm{
@@ -12287,7 +12287,7 @@
 "axJ" = (
 /obj/structure/closet/secure_closet/personal/cabinet,
 /obj/item/clothing/suit/jacket{
-	desc = "Полный класс плаща без защитных волокон.";
+	desc = "Весь шик тренчкота, но без защитных волокон.";
 	icon_state = "detective";
 	name = "trenchcoat"
 	},
@@ -14958,7 +14958,7 @@
 /area/service/kitchen)
 "aCX" = (
 /obj/structure/sink/kitchen{
-	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "sink";
 	pixel_y = 28
 	},
@@ -14994,7 +14994,7 @@
 "aDa" = (
 /obj/structure/table/reinforced,
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/structure/sign/warning/nosmoking{
@@ -15882,7 +15882,7 @@
 "aEO" = (
 /obj/structure/closet/secure_closet/personal/cabinet,
 /obj/item/clothing/suit/jacket{
-	desc = "Полный класс плаща без защитных волокон.";
+	desc = "Весь шик тренчкота, но без защитных волокон.";
 	icon_state = "detective";
 	name = "trenchcoat"
 	},
@@ -15909,7 +15909,7 @@
 "aEQ" = (
 /obj/structure/closet/secure_closet/personal/cabinet,
 /obj/item/clothing/suit/jacket{
-	desc = "Полный класс плаща без защитных волокон.";
+	desc = "Весь шик тренчкота, но без защитных волокон.";
 	icon_state = "greydet";
 	name = "trenchcoat"
 	},
@@ -16877,7 +16877,7 @@
 /area/maintenance/port/central)
 "aGA" = (
 /obj/structure/sink/kitchen{
-	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -17158,7 +17158,7 @@
 "aGW" = (
 /obj/structure/table/reinforced,
 /obj/machinery/microwave{
-	desc = "Как-то готовит и варит что-нибудь.";
+	desc = "Готовит и кипятит всякое — каким-то образом.";
 	pixel_x = -3;
 	pixel_y = 5
 	},
@@ -18275,7 +18275,7 @@
 /area/service/kitchen)
 "aIU" = (
 /obj/structure/sink/kitchen{
-	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "sink";
 	pixel_y = 28
 	},
@@ -19514,7 +19514,7 @@
 /area/service/hydroponics)
 "aKY" = (
 /obj/machinery/reagentgrinder{
-	desc = "Используется для измельчения продуктов в сырье и жидкости.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/item/reagent_containers/glass/bottle/nutrient/ez{
@@ -20517,7 +20517,7 @@
 "aNd" = (
 /obj/effect/turf_decal/delivery,
 /obj/machinery/computer/security/telescreen{
-	desc = "Используется для просмотра двигателя.";
+	desc = "Используется для наблюдения за двигателем.";
 	dir = 1;
 	name = "Engine Monitor";
 	network = list("engine");
@@ -20649,7 +20649,7 @@
 	pixel_y = -38
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "cloningfoyer";
 	name = "Cloning Doors Control";
 	normaldoorcontrol = 1;
@@ -25538,11 +25538,11 @@
 "aXi" = (
 /obj/structure/bonfire,
 /obj/item/reagent_containers/food/drinks/bottle/orangejuice{
-	desc = "Для утомленных космонавтов, пытающихся разжечь первый плазменный огонь.";
+	desc = "Для утомлённых космонавтов, стремящихся вновь разжечь первое плазменное пламя.";
 	name = "Carton of Estus"
 	},
 /obj/item/nullrod/claymore/glowing{
-	desc = "Однако никому не говорите, что вы вкладываете очки в ловкость.";
+	desc = "Только никому не говори, что вложил очки в ловкость.";
 	force = 10;
 	name = "moonlight greatsword"
 	},
@@ -25652,7 +25652,7 @@
 	icon_state = "plant-21"
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Doors Control";
 	normaldoorcontrol = 1;
@@ -29217,7 +29217,7 @@
 	dir = 8
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Doors Control";
 	normaldoorcontrol = 1;
@@ -30301,7 +30301,7 @@
 /area/hallway/primary/aft)
 "bfM" = (
 /obj/machinery/shower{
-	desc = "Насколько вы понимаете, его поставили сравнительно недавно, но дизайн напоминает 2510-е. Странный.";
+	desc = "Насколько вы понимаете, его установили совсем недавно, но дизайн выглядит прямо из 2510-х. Странно.";
 	dir = 1;
 	name = "Emergency Shower"
 	},
@@ -39423,11 +39423,11 @@
 "sIR" = (
 /obj/structure/table,
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/mask/breath,

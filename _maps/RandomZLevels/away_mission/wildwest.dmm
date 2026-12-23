@@ -31,7 +31,7 @@
 /area/awaymission/wildwest/vault)
 "ah" = (
 /turf/closed/indestructible{
-	desc = "Узоры, выгравированные на стене, кажутся смещающимися, когда вы пытаетесь на них сосредоточиться. Вы чувствуете себя больным.";
+	desc = "Узоры, выгравированные на стене, будто смещаются, когда вы пытаетесь на них сосредоточиться. Вам становится дурно.";
 	icon = 'icons/turf/walls/cult_wall.dmi';
 	icon_state = "cult"
 	},
@@ -42,7 +42,7 @@
 /area/awaymission/wildwest/vault)
 "aj" = (
 /obj/machinery/porta_turret/centcom_shuttle/weak{
-	desc = "Башня построена из некачественных деталей и с возрастом изнашивается.";
+	desc = "Турель собрана из некачественных деталей и ещё сильнее изношена временем.";
 	dir = 5;
 	faction = list("pirate")
 	},
@@ -5736,7 +5736,7 @@
 /area/awaymission/wildwest/mines)
 "vC" = (
 /obj/machinery/porta_turret/centcom_shuttle/weak{
-	desc = "Башня построена из некачественных деталей и с возрастом изнашивается.";
+	desc = "Турель собрана из некачественных деталей и ещё сильнее изношена временем.";
 	dir = 6;
 	faction = list("pirate")
 	},
@@ -7524,7 +7524,7 @@
 "CP" = (
 /obj/effect/decal/cleanable/blood,
 /turf/closed/indestructible{
-	desc = "Узоры, выгравированные на стене, кажутся смещающимися, когда вы пытаетесь на них сосредоточиться. Вы чувствуете себя больным.";
+	desc = "Узоры, выгравированные на стене, будто смещаются, когда вы пытаетесь на них сосредоточиться. Вам становится дурно.";
 	icon = 'icons/turf/walls/cult_wall.dmi';
 	icon_state = "cult"
 	},
@@ -11277,7 +11277,7 @@
 /area/awaymission/wildwest/vault)
 "RX" = (
 /obj/machinery/porta_turret/centcom_shuttle/weak{
-	desc = "Башня построена из некачественных деталей и с возрастом изнашивается.";
+	desc = "Турель собрана из некачественных деталей и ещё сильнее изношена временем.";
 	dir = 10;
 	faction = list("pirate")
 	},
@@ -12016,7 +12016,7 @@
 /area/awaymission/wildwest/mines)
 "UH" = (
 /obj/machinery/porta_turret/centcom_shuttle/weak{
-	desc = "Башня построена из некачественных деталей и с возрастом изнашивается.";
+	desc = "Турель собрана из некачественных деталей и ещё сильнее изношена временем.";
 	dir = 9;
 	faction = list("pirate")
 	},

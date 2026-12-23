@@ -22,7 +22,7 @@
 	item_state = "oar"
 	lefthand_file = 'icons/mob/inhands/misc/lavaland_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/misc/lavaland_righthand.dmi'
-	desc = "Не путать с теми исследованиями, которые вас беспокоят."
+	desc = "Не путать с рудой, которую у вас клянчат учёные."
 	force = 12
 	w_class = WEIGHT_CLASS_NORMAL
 	resistance_flags = LAVA_PROOF | FIRE_PROOF
@@ -58,7 +58,7 @@
 
 /obj/vehicle/ridden/lavaboat/dragon
 	name = "mysterious boat"
-	desc = "Эта лодка движется куда угодно, без весла."
+	desc = "Эта лодка движется по вашей воле, без всякого весла."
 	icon_state = "dragon_boat"
 
 /obj/vehicle/ridden/lavaboat/dragon/Initialize(mapload)

@@ -459,7 +459,7 @@
 	pixel_x = 32;
 	icon_state = "direction_upload";
 	name = "upload sign";
-	desc = "Указатель направления, указывающий, в каком направлении находится загрузка ИИ станции."
+	desc = "Указатель направления к комнате загрузки законов ИИ станции."
 	},
 /obj/structure/sign/directions/medical{
 	pixel_y = 8;
@@ -1885,7 +1885,7 @@
 	pixel_y = -2
 	},
 /obj/item/cigbutt/cigarbutt{
-	desc = "Обшарпанный старый окурок. Агенты Last Edict используют его как своего рода визитную карточку, чтобы отметить своих жертв.";
+	desc = "Старый мерзкий сигарный окурок. Агенты Last Edict используют его как визитную карточку, оставляя на жертвах.";
 	name = "liberation brand cigar";
 	pixel_x = -17;
 	pixel_y = 13
@@ -5232,7 +5232,7 @@
 /mob/living/simple_animal/hostile/carp/pet_carp{
 	name = "Lia";
 	real_name = "Lia";
-	desc = "Неудачный эксперимент НаноТрейзен по созданию технологии вооружения карпа. Этот совсем не устрашающий карп теперь служит любимцем начальника службы безопасности."
+	desc = "Неудачный эксперимент НаноТрейзен по превращению карпов в оружие. Этот не слишком устрашающий карп теперь служит питомцем главы службы безопасности."
 	},
 /turf/open/floor/wood,
 /area/command/heads_quarters/hos)
@@ -5494,7 +5494,7 @@
 	dir = 6
 	},
 /turf/open/floor/mineral/plastitanium{
-	desc = "мягкая защита от резких приземлений";
+	desc = "С мягкой обивкой для защиты от жёстких приземлений.";
 	name = "boxing ring"
 	},
 /area/commons/fitness)
@@ -6767,7 +6767,7 @@
 	dir = 8
 	},
 /turf/open/floor/mineral/plastitanium{
-	desc = "мягкая защита от резких приземлений";
+	desc = "С мягкой обивкой для защиты от жёстких приземлений.";
 	name = "boxing ring"
 	},
 /area/commons/fitness)
@@ -6925,7 +6925,7 @@
 	pixel_x = 32;
 	icon_state = "psychology";
 	name = "Psychology sign";
-	desc = "Табличка, обозначающая место, где работает психолог. Вероятно, они помогут вам разобраться в голове."
+	desc = "Табличка у кабинета психолога. Возможно, там помогут привести мысли в порядок."
 	},
 /turf/open/floor/plasteel/white/side,
 /area/hallway/floor2/fore)
@@ -7811,7 +7811,7 @@
 	dir = 5
 	},
 /turf/open/floor/mineral/plastitanium{
-	desc = "мягкая защита от резких приземлений";
+	desc = "С мягкой обивкой для защиты от жёстких приземлений.";
 	name = "boxing ring"
 	},
 /area/commons/fitness)
@@ -8765,7 +8765,7 @@
 /obj/structure/foamedmetal,
 /obj/structure/grille,
 /obj/effect/decal/cleanable/molten_object/large{
-	desc = "Куча выглядит инертной, но вы все равно слышите слабый гул. Стоя рядом с этим, вы чувствуете себя смешно.";
+	desc = "Куча выглядит неактивной, но вы всё равно слышите слабый гул. Рядом с ней вы чувствуете себя странно.";
 	name = "glob of mess"
 	},
 /turf/open/floor/engine,
@@ -12656,7 +12656,7 @@
 	},
 /obj/effect/decal/cleanable/blood/drip,
 /turf/open/floor/mineral/plastitanium{
-	desc = "мягкая защита от резких приземлений";
+	desc = "С мягкой обивкой для защиты от жёстких приземлений.";
 	name = "boxing ring"
 	},
 /area/commons/fitness)
@@ -14234,7 +14234,7 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/door/airlock/hatch{
-	desc = "Кто-то прикрутил это вручную.";
+	desc = "Кто-то вручную опустил болты этого шлюза.";
 	name = "Damaged Airlock"
 	},
 /obj/effect/mapping_helpers/airlock/locked,
@@ -14256,7 +14256,7 @@
 /obj/item/clothing/suit/armor/riot,
 /obj/item/storage/toolbox/ammo{
 	name = "ammunition case (4.6x30mm magazines)";
-	desc = "В нем находится несколько магазинов размером 4,6х30 мм.";
+	desc = "Внутри несколько магазинов под патроны 4,6×30 мм.";
 	ammotype = /obj/item/ammo_box/magazine/wt550m9
 	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4,
@@ -16539,7 +16539,7 @@
 /area/science/mixing/testlab)
 "dhU" = (
 /obj/machinery/computer{
-	desc = "Похоже, кто-то ударил по клавиатуре, пока она не перестала работать.";
+	desc = "Похоже, кто-то колотил по клавиатуре, пока она не перестала работать.";
 	dir = 8;
 	name = "Shattered Records Console"
 	},
@@ -17818,7 +17818,7 @@
 	},
 /obj/effect/turf_decal/trimline/red,
 /turf/open/floor/mineral/plastitanium{
-	desc = "мягкая защита от резких приземлений";
+	desc = "С мягкой обивкой для защиты от жёстких приземлений.";
 	name = "boxing ring"
 	},
 /area/commons/fitness)
@@ -17848,7 +17848,7 @@
 /area/security/brig)
 "duP" = (
 /obj/structure/alien/weeds{
-	desc = "Это в нашей воде? Валовой!";
+	desc = "Это в нашей воде? Фу!";
 	name = "algae mass";
 	color = "#4BAE56"
 	},
@@ -21052,11 +21052,11 @@
 /obj/structure/closet/secure_closet/ntr,
 /obj/item/clothing/accessory/medal/gold{
 	name = "medal of diplomacy";
-	desc = "Золотая медаль, вручаемая исключительно лицам, получившим звание Консультанта НаноТрейзен. Это означает дипломатические способности указанного человека и его явную преданность НаноТрейзену."
+	desc = "Золотая медаль, вручаемая исключительно тем, кого повысили до Консультанта NanoTrasen. Она отмечает дипломатические способности награждённого и его полную преданность NanoTrasen."
 	},
 /obj/item/clothing/accessory/medal/gold{
 	name = "The OrdoM Memorial Medal For Excellence in Paperwork";
-	desc = "Награждается за выдающиеся достижения в делопроизводстве, администрировании и бюрократии."
+	desc = "Вручается за выдающиеся достижения в делопроизводстве, администрировании и бюрократии."
 	},
 /turf/open/floor/carpet/green,
 /area/command/heads_quarters/ntr)
@@ -22672,7 +22672,7 @@
 	dir = 4
 	},
 /obj/machinery/door/airlock/hatch{
-	desc = "На панели доступа слегка поцарапан щит.";
+	desc = "На панели доступа слабо нацарапано изображение щита.";
 	name = "Abandoned Armory"
 	},
 /obj/effect/mapping_helpers/airlock/access/any/engineering/maintenance,
@@ -23183,7 +23183,7 @@
 	loot = list(/obj/structure/bed/matress = 1, /obj/effect/decal/cleanable/dirt = 1, /obj/effect/spawner/lootdrop/druggie_pill = 1)
 	},
 /obj/item/clothing/neck/necklace/dope{
-	desc = "Сувенир, он принадлежал убитому отцу мужчины.";
+	desc = "Памятная вещь, принадлежавшая убитому отцу одного человека.";
 	name = "significant gold necklace"
 	},
 /obj/structure/sign/poster/contraband/random{
@@ -27487,7 +27487,7 @@
 "fpR" = (
 /obj/item/shovel,
 /obj/effect/decal/cleanable/molten_object/large{
-	desc = "Куча выглядит инертной, но вы все равно слышите слабый гул. Стоя рядом с этим, вы чувствуете себя смешно.";
+	desc = "Куча выглядит неактивной, но вы всё равно слышите слабый гул. Рядом с ней вы чувствуете себя странно.";
 	name = "glob of mess"
 	},
 /turf/open/floor/plating/foam,
@@ -31658,7 +31658,7 @@
 /mob/living/simple_animal/pet/dog/pug{
 	name = "McGriff";
 	real_name = "McGriff";
-	desc = "Эта собака может сказать, что здесь что-то пахнет, и это ПРЕСТУПЛЕНИЕ!"
+	desc = "Этот пёс чует, что здесь чем-то пахнет, и это ПРЕСТУПЛЕНИЕ!"
 	},
 /turf/open/floor/plasteel/dark,
 /area/security/warden)
@@ -32146,7 +32146,7 @@
 	},
 /obj/effect/landmark/start/hangover,
 /turf/open/floor/mineral/plastitanium{
-	desc = "мягкая защита от резких приземлений";
+	desc = "С мягкой обивкой для защиты от жёстких приземлений.";
 	name = "boxing ring"
 	},
 /area/commons/fitness)
@@ -36283,7 +36283,7 @@
 	icon_state = "0-2"
 	},
 /obj/machinery/door/airlock/hatch{
-	desc = "На шлюзе выгравировано: ПРАВА СКВАТТЕРА!";
+	desc = "На шлюзе выгравировано: «ПРАВА СКВАТТЕРОВ!»";
 	name = "Vandalized Hatch"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
@@ -36571,7 +36571,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "Знак, предупреждающий об опасных частицах или газах в воздухе и предписывающий носить внутренние средства.";
+	desc = "Знак предупреждает об опасных частицах или газах в воздухе и предписывает пользоваться автономной системой дыхания.";
 	pixel_x = 32
 	},
 /turf/open/floor/engine,
@@ -37567,7 +37567,7 @@
 	pixel_y = 32;
 	icon_state = "gymmirror-left";
 	name = "Gym Encouragement Sign";
-	desc = "Знак огромного зеленого человечка, призывающего вас «раскрыть своего внутреннего Халка»."
+	desc = "Плакат с огромным зелёным человеком призывает: «Выпусти своего внутреннего Халка»."
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2{
 	dir = 10
@@ -41377,7 +41377,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/rivets/half,
 /area/tcommsat/computer)
@@ -44303,7 +44303,7 @@
 "iBA" = (
 /obj/vehicle/sealed/mecha/working/ripley{
 	name = "APLU Big Bess";
-	desc = "Больной, старый, перепрофилированный грузовой самосвал."
+	desc = "Старый разваливающийся грузовой транспорт, переделанный под новые задачи."
 	},
 /obj/effect/turf_decal/siding/thinplating_new{
 	dir = 4
@@ -50058,7 +50058,7 @@
 	},
 /obj/effect/turf_decal/trimline/red/corner,
 /turf/open/floor/mineral/plastitanium{
-	desc = "мягкая защита от резких приземлений";
+	desc = "С мягкой обивкой для защиты от жёстких приземлений.";
 	name = "boxing ring"
 	},
 /area/commons/fitness)
@@ -52842,7 +52842,7 @@
 	dir = 4
 	},
 /turf/open/floor/mineral/plastitanium{
-	desc = "мягкая защита от резких приземлений";
+	desc = "С мягкой обивкой для защиты от жёстких приземлений.";
 	name = "boxing ring"
 	},
 /area/commons/fitness)
@@ -54987,7 +54987,7 @@
 /obj/structure/sign/basic{
 	icon_state = "telecomms";
 	name = "Telecommunications sign";
-	desc = "Знак, обозначающий место, где хранятся радиостанции и серверы NTnet.";
+	desc = "Табличка обозначает зону, где расположены серверы станционной радиосвязи и NTnet.";
 	pixel_y = -32
 	},
 /turf/open/floor/plasteel/dark/side,
@@ -56648,7 +56648,7 @@
 	name = "Psychology sign";
 	pixel_x = -32;
 	icon_state = "psychology";
-	desc = "Табличка, обозначающая место, где работает психолог. Вероятно, они помогут вам разобраться в голове."
+	desc = "Табличка у кабинета психолога. Возможно, там помогут привести мысли в порядок."
 	},
 /turf/open/floor/plasteel/white,
 /area/medical/medbay/central)
@@ -56991,7 +56991,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/freezer/coldroom,
 /area/service/kitchen/coldroom)
@@ -62898,7 +62898,7 @@
 	},
 /obj/machinery/disposal/deliveryChute{
 	name = "prisoner transport";
-	desc = "Жёлоб, который отправляет людей прямо в камеру содержания. Удобный! Если неэтично."
+	desc = "Жёлоб, отправляющий людей прямо в камеру содержания. Удобно! Если не считать неэтичности."
 	},
 /obj/structure/disposalpipe/trunk{
 	dir = 8
@@ -64089,7 +64089,7 @@
 	name = "Psychology sign";
 	pixel_x = -32;
 	icon_state = "psychology";
-	desc = "Табличка, обозначающая место, где работает психолог. Вероятно, они помогут вам разобраться в голове."
+	desc = "Табличка у кабинета психолога. Возможно, там помогут привести мысли в порядок."
 	},
 /obj/machinery/firealarm/directional/north,
 /turf/open/floor/plasteel/white,
@@ -64810,7 +64810,7 @@
 	dir = 1;
 	icon_state = "direction_upload";
 	name = "upload sign";
-	desc = "Указатель направления, указывающий, в каком направлении находится загрузка ИИ станции."
+	desc = "Указатель направления к комнате загрузки законов ИИ станции."
 	},
 /obj/structure/closet/firecloset/full,
 /turf/open/floor/plasteel/rivets,
@@ -66618,7 +66618,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/mineral/plastitanium{
-	desc = "мягкая защита от резких приземлений";
+	desc = "С мягкой обивкой для защиты от жёстких приземлений.";
 	name = "boxing ring"
 	},
 /area/commons/fitness)
@@ -67034,7 +67034,7 @@
 	dir = 9
 	},
 /turf/open/floor/mineral/plastitanium{
-	desc = "мягкая защита от резких приземлений";
+	desc = "С мягкой обивкой для защиты от жёстких приземлений.";
 	name = "boxing ring"
 	},
 /area/commons/fitness)
@@ -67546,7 +67546,7 @@
 	dir = 4
 	},
 /turf/open/floor/mineral/plastitanium{
-	desc = "мягкая защита от резких приземлений";
+	desc = "С мягкой обивкой для защиты от жёстких приземлений.";
 	name = "boxing ring"
 	},
 /area/commons/fitness)
@@ -72557,7 +72557,7 @@
 /obj/machinery/disposal/deliveryChute{
 	dir = 1;
 	name = "prisoner transport";
-	desc = "Жёлоб, который отправляет людей прямо в камеру содержания. Удобный! Если неэтично."
+	desc = "Жёлоб, отправляющий людей прямо в камеру содержания. Удобно! Если не считать неэтичности."
 	},
 /obj/structure/disposalpipe/trunk{
 	dir = 1
@@ -73167,7 +73167,7 @@
 /obj/structure/sign/warning{
 	icon_state = "yessmoking";
 	name = "YES SMOKING sign";
-	desc = "Предупреждающий знак с надписью «ДА КУРИТЬ».";
+	desc = "Предупреждающий знак с надписью «ДА, КУРИТЬ».";
 	pixel_x = 32
 	},
 /obj/structure/table/reinforced,
@@ -75246,7 +75246,7 @@
 	},
 /mob/living/simple_animal/bot/secbot/beepsky{
 	name = "Officer Beepsky";
-	desc = "Это офицер Бипски! Он оснащен картошкой и порцией виски, а также имеет более прочное усиленное шасси.";
+	desc = "Это офицер Бипски! Работает на картошке и рюмке виски, да ещё и оснащён усиленным шасси.";
 	health = 45;
 	maxHealth = 45
 	},
@@ -76160,7 +76160,7 @@
 /obj/machinery/disposal/deliveryChute{
 	name = "prisoner transport";
 	dir = 8;
-	desc = "Жёлоб, который отправляет людей прямо в камеру содержания. Удобный! Если неэтично."
+	desc = "Жёлоб, отправляющий людей прямо в камеру содержания. Удобно! Если не считать неэтичности."
 	},
 /turf/open/floor/plasteel/dark,
 /area/security/checkpoint/third)
@@ -77228,7 +77228,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/rivets/half,
 /area/tcommsat/server)
@@ -78400,7 +78400,7 @@
 /obj/effect/turf_decal/stripes,
 /obj/structure/emergency_shield{
 	name = "energy shield";
-	desc = "Энергетический щит, используемый для пропуска кораблей, но не допускающий пустоты космоса.";
+	desc = "Энергетический щит пропускает корабли, но не даёт космической пустоте проникнуть внутрь.";
 	max_integrity = 400
 	},
 /turf/open/floor/plating,
@@ -79877,7 +79877,7 @@
 	dir = 8
 	},
 /turf/open/floor/mineral/plastitanium{
-	desc = "мягкая защита от резких приземлений";
+	desc = "С мягкой обивкой для защиты от жёстких приземлений.";
 	name = "boxing ring"
 	},
 /area/commons/fitness)
@@ -81347,7 +81347,7 @@
 	},
 /obj/effect/landmark/start/hangover,
 /turf/open/floor/mineral/plastitanium{
-	desc = "мягкая защита от резких приземлений";
+	desc = "С мягкой обивкой для защиты от жёстких приземлений.";
 	name = "boxing ring"
 	},
 /area/commons/fitness)
@@ -82158,7 +82158,7 @@
 	dir = 1
 	},
 /turf/open/floor/mineral/plastitanium{
-	desc = "мягкая защита от резких приземлений";
+	desc = "С мягкой обивкой для защиты от жёстких приземлений.";
 	name = "boxing ring"
 	},
 /area/commons/fitness)
@@ -83379,7 +83379,7 @@
 	pixel_y = 40;
 	icon_state = "direction_upload";
 	name = "upload sign";
-	desc = "Указатель направления, указывающий, в каком направлении находится загрузка ИИ станции."
+	desc = "Указатель направления к комнате загрузки законов ИИ станции."
 	},
 /turf/closed/wall,
 /area/hallway/floor3/fore)
@@ -84864,7 +84864,7 @@
 	dir = 1
 	},
 /turf/open/floor/mineral/plastitanium{
-	desc = "мягкая защита от резких приземлений";
+	desc = "С мягкой обивкой для защиты от жёстких приземлений.";
 	name = "boxing ring"
 	},
 /area/commons/fitness)
@@ -86694,7 +86694,7 @@
 	dir = 4
 	},
 /turf/open/floor/mineral/plastitanium{
-	desc = "мягкая защита от резких приземлений";
+	desc = "С мягкой обивкой для защиты от жёстких приземлений.";
 	name = "boxing ring"
 	},
 /area/commons/fitness)
@@ -86984,7 +86984,7 @@
 /obj/structure/table/wood/fancy/green,
 /obj/item/toy/plush/lizardplushie{
 	name = "paperwork lizard";
-	desc = "Очаровательная мягкая игрушка, напоминающая ящерицу. Этот помогает с документами."
+	desc = "Очаровательная мягкая игрушка, похожая на ящеролюда. Эта помогает с бумажной работой."
 	},
 /turf/open/floor/carpet/royalblue,
 /area/command/heads_quarters/ntr)
@@ -87277,7 +87277,7 @@
 /obj/structure/sign/basic{
 	icon_state = "telecomms2";
 	name = "Telecommunications sign";
-	desc = "Знак, обозначающий место, где хранятся радиостанции и серверы NTnet.";
+	desc = "Табличка обозначает зону, где расположены серверы станционной радиосвязи и NTnet.";
 	pixel_y = -32
 	},
 /obj/machinery/light/directional/south,
@@ -92013,7 +92013,7 @@
 /area/maintenance/floor3/port)
 "ruQ" = (
 /obj/machinery/computer{
-	desc = "Еле питается, работает плохо.";
+	desc = "Едва получает питание, поэтому плохо работает.";
 	name = "Flickering Nav Console"
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -92847,7 +92847,7 @@
 	},
 /mob/living/simple_animal/bot/secbot/beepsky{
 	name = "Officer Beepsky";
-	desc = "Это офицер Бипски! Он оснащен картошкой и порцией виски, а также имеет более прочное усиленное шасси.";
+	desc = "Это офицер Бипски! Работает на картошке и рюмке виски, да ещё и оснащён усиленным шасси.";
 	health = 45;
 	maxHealth = 45
 	},
@@ -95298,7 +95298,7 @@
 	dir = 10
 	},
 /obj/structure/table/optable{
-	desc = "Холодное и жесткое место для вашего последнего отдыха.";
+	desc = "Холодное и жёсткое место для вашего последнего упокоения.";
 	name = "Morgue Slab"
 	},
 /turf/open/floor/plasteel/dark,
@@ -96024,7 +96024,7 @@
 	dir = 8
 	},
 /turf/open/floor/mineral/plastitanium{
-	desc = "мягкая защита от резких приземлений";
+	desc = "С мягкой обивкой для защиты от жёстких приземлений.";
 	name = "boxing ring"
 	},
 /area/commons/fitness)
@@ -103722,7 +103722,7 @@
 /obj/structure/sign/warning{
 	icon_state = "yessmoking";
 	name = "YES SMOKING sign";
-	desc = "Предупреждающий знак с надписью «ДА КУРИТЬ».";
+	desc = "Предупреждающий знак с надписью «ДА, КУРИТЬ».";
 	pixel_x = -32
 	},
 /turf/open/floor/wood,
@@ -104008,7 +104008,7 @@
 	pixel_y = 32;
 	icon_state = "gymmirror-right";
 	name = "Gym Encouragement Sign";
-	desc = "Знак огромного зеленого человечка, призывающего вас «раскрыть своего внутреннего Халка»."
+	desc = "Плакат с огромным зелёным человеком призывает: «Выпусти своего внутреннего Халка»."
 	},
 /turf/open/floor/plasteel/dark/textured,
 /area/commons/fitness)
@@ -105777,7 +105777,7 @@
 	},
 /obj/effect/turf_decal/trimline/red/arrow_ccw,
 /turf/open/floor/mineral/plastitanium{
-	desc = "мягкая защита от резких приземлений";
+	desc = "С мягкой обивкой для защиты от жёстких приземлений.";
 	name = "boxing ring"
 	},
 /area/commons/fitness)
@@ -106703,7 +106703,7 @@
 	pixel_x = -32;
 	icon_state = "psychology";
 	name = "Psychology sign";
-	desc = "Табличка, обозначающая место, где работает психолог. Вероятно, они помогут вам разобраться в голове."
+	desc = "Табличка у кабинета психолога. Возможно, там помогут привести мысли в порядок."
 	},
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/plasteel/white,
@@ -107198,7 +107198,7 @@
 "uog" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/structure/sign/warning/securearea{
-	desc = "Предупреждающий знак с надписью «ПОЛИГОН БОМБ».";
+	desc = "Предупреждающий знак с надписью «ПОЛИГОН ДЛЯ ИСПЫТАНИЯ БОМБ».";
 	name = "BOMB RANGE"
 	},
 /turf/open/floor/plating/reinforced{
@@ -107665,7 +107665,7 @@
 	dir = 10
 	},
 /turf/open/floor/mineral/plastitanium{
-	desc = "мягкая защита от резких приземлений";
+	desc = "С мягкой обивкой для защиты от жёстких приземлений.";
 	name = "boxing ring"
 	},
 /area/commons/fitness)
@@ -108063,7 +108063,7 @@
 	},
 /obj/structure/emergency_shield{
 	name = "energy shield";
-	desc = "Энергетический щит, используемый для пропуска кораблей, но не допускающий пустоты космоса.";
+	desc = "Энергетический щит пропускает корабли, но не даёт космической пустоте проникнуть внутрь.";
 	max_integrity = 400
 	},
 /turf/open/floor/plating,
@@ -109685,7 +109685,7 @@
 	},
 /obj/effect/turf_decal/trimline/red/arrow_cw,
 /turf/open/floor/mineral/plastitanium{
-	desc = "мягкая защита от резких приземлений";
+	desc = "С мягкой обивкой для защиты от жёстких приземлений.";
 	name = "boxing ring"
 	},
 /area/commons/fitness)
@@ -112110,7 +112110,7 @@
 /area/security/checkpoint/engineering)
 "vnm" = (
 /obj/machinery/chem_master/condimaster{
-	desc = "Используется для отделения жидкостей – полезен для очистки растительных экстрактов. Также дозирует приправы.";
+	desc = "Используется для разделения жидкостей — полезно при очистке растительных экстрактов. Также выдаёт приправы.";
 	name = "SapMaster XP"
 	},
 /turf/open/floor/plasteel/dark,
@@ -112734,7 +112734,7 @@
 	},
 /mob/living/simple_animal/bot/secbot/beepsky{
 	name = "Officer Beepsky";
-	desc = "Это офицер Бипски! Он оснащен картошкой и порцией виски, а также имеет более прочное усиленное шасси.";
+	desc = "Это офицер Бипски! Работает на картошке и рюмке виски, да ещё и оснащён усиленным шасси.";
 	health = 45;
 	maxHealth = 45
 	},
@@ -112991,7 +112991,7 @@
 	},
 /obj/effect/landmark/start/hangover,
 /turf/open/floor/mineral/plastitanium{
-	desc = "мягкая защита от резких приземлений";
+	desc = "С мягкой обивкой для защиты от жёстких приземлений.";
 	name = "boxing ring"
 	},
 /area/commons/fitness)
@@ -114247,7 +114247,7 @@
 /obj/effect/turf_decal/tile/red/half,
 /obj/item/paper{
 	name = "Genpop - Inmate Processing and You";
-	desc = "Красиво сложенный документ, объясняющий, как пользоваться шкафчиком и системой хранения Genpop.";
+	desc = "Аккуратно сложенная инструкция по использованию шкафчика Genpop и системы помещения в бриг.";
 	default_raw_text = "<center><b>INSTRUCTIONAL GUIDE TO PROCESSING NEW INMATES</b></center><br>To process inmates through this genpop system, please see the below described lists to proper processing procedures:<br>1. Swipe new prisoner ID on a genpop locker to link them together. Store the inmate's equipment in this locker.<br>2. Swipe your ID on the prisoner ID and assign a time for their sentencing. Attach ID to inmate.<br>3. Process inmate through the labeled security gate, either willingly or by force. This will activate the timer on their card and start their sentencing.<br>4. Once their sentence is over, their ID will allow them to pass through the gate once again and they will be able to freely collect their belongings.<br>5. Escort the newly ex-inmate out through the front brig doors back out into the station."
 	},
 /obj/structure/table,
@@ -116939,7 +116939,7 @@
 "wia" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/item/toy/plush/lizardplushie{
-	desc = "Мягкая игрушка, напоминающая своенравного эшлендера. Это наполняет вас надеждой на будущее.";
+	desc = "Мягкая игрушка, похожая на своенравного эшлендера. Эта наполняет вас надеждой на будущее.";
 	name = "Bites-The-Wires"
 	},
 /obj/effect/turf_decal/trimline/green/line{
@@ -120262,7 +120262,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/mineral/plastitanium{
-	desc = "мягкая защита от резких приземлений";
+	desc = "С мягкой обивкой для защиты от жёстких приземлений.";
 	name = "boxing ring"
 	},
 /area/commons/fitness)
@@ -127875,7 +127875,7 @@
 /obj/structure/sign/departments{
 	icon_state = "aiupload";
 	name = "AI Upload sign";
-	desc = "Знак, обозначающий зону, где в ИИ станции загружаются законы и киборги.";
+	desc = "Знак обозначает зону, где законы загружаются в ИИ станции и киборгов.";
 	pixel_y = -32
 	},
 /obj/effect/landmark/navigate_destination/aiupload,

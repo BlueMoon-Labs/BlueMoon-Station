@@ -1,7 +1,7 @@
 /obj/item/stack/tile/light
 	name = "light tile"
 	singular_name = "light floor tile"
-	desc = "Напольная плитка, сделанная из стекла. Он производит свет."
+	desc = "Напольная плитка из стекла. Она излучает свет."
 	icon_state = "tile_e"
 	flags_1 = CONDUCT_1
 	attack_verb = list("bashed", "battered", "bludgeoned", "thrashed", "smashed")

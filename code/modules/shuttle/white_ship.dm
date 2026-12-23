@@ -20,7 +20,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/whiteship
 	name = "White Ship Navigation Computer"
-	desc = "Используется для обозначения точного места транзита Белого Корабля."
+	desc = "Используется для задания точной точки прибытия Белого Корабля."
 	shuttleId = "whiteship"
 	lock_override = NONE
 	shuttlePortId = "whiteship_custom"

@@ -1,6 +1,6 @@
 /obj/item/clothing/head/helmet/space/chronos
 	name = "Chronosuit Helmet"
-	desc = "Белый шлем с непрозрачным синим козырьком."
+	desc = "Белый шлем с непрозрачным синим визором."
 	icon_state = "chronohelmet"
 	item_state = "chronohelmet"
 	slowdown = 1

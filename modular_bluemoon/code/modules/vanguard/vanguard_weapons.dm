@@ -8,14 +8,14 @@
 
 /obj/item/gun/energy/e_gun/mini/expeditor
 	name = "expeditor's miniature energy gun"
-	desc = "Модернизированный энергетический пистолет размером с пистолет со встроенным фонариком и расширенной камерой. У него есть две настройки: оглушить и убить."
+	desc = "Модернизированный компактный энергетический пистолет со встроенным фонарём и аккумулятором увеличенной ёмкости. Имеет два режима: оглушение и убийство."
 	w_class = WEIGHT_CLASS_SMALL
 	cell_type = /obj/item/stock_parts/cell{charge = 1200; maxcharge = 1200}
 	pin = /obj/item/firing_pin/explorer
 
 /obj/item/gun/ballistic/automatic/laser/vanguard
 	name = "Vanguard miniature energy gun"
-	desc = "Модернизированная версия стандартного миниатюрного энергетического пистолета со встроенным фонариком и сменным аккумулятором, используемая эскадрильями Авангарда. Похоже, переключатель застрял в режиме уничтожения"
+	desc = "Модернизированная версия стандартного миниатюрного энергетического пистолета со встроенным фонарём и сменным аккумулятором, используемая отрядами Авангарда. Похоже, переключатель застрял в режиме убийства."
 	icon = 'modular_bluemoon/icons/obj/guns/energy.dmi'
 	icon_state = "laspistol"
 	item_state = "gun"
@@ -111,7 +111,7 @@
 
 /obj/item/shield/riot/pointman
 	name = "pointman shield"
-	desc = "Щит для тех, кто хочет броситься с головой в неизведанное! Чертовски громоздко."
+	desc = "Щит для тех, кто хочет броситься с головой в неизведанное! Чертовски громоздкий."
 	icon_state = "riot"
 	icon = 'modular_bluemoon/icons/mob/vanguard/riot.dmi'
 	lefthand_file = 'modular_bluemoon/icons/mob/vanguard/riot_left.dmi'
@@ -131,7 +131,7 @@
 
 /obj/item/pointman_broken
 	name = "broken pointman shield"
-	desc = "Возможно, можно будет отремонтировать с помощью пласталя и сварщика."
+	desc = "Возможно, его удастся починить с помощью пластали и сварочного аппарата."
 	icon_state = "riot_broken"
 	icon = 'modular_bluemoon/icons/mob/vanguard/riot.dmi'
 	w_class = WEIGHT_CLASS_BULKY
@@ -150,7 +150,7 @@
 
 /obj/item/gun/ballistic/revolver/r45l/vanguard
 	name = "Vanguard Service Revolver"
-	desc = "Стандартный револьвер под патрон длинного калибра .45, отмеченный авангардными знаками на цилиндре. "
+	desc = "Стандартный револьвер под патрон .45 Long с символикой Авангарда на барабане. "
 	pin = /obj/item/firing_pin/explorer
 	icon = 'modular_bluemoon/icons/obj/guns/projectile.dmi'
 	icon_state = "45revolvervanguard"
@@ -386,7 +386,7 @@
 
 /obj/item/ammo_casing/c46x30mm/hunting
 	name = "4.6x30mm hunting bullet casing"
-	desc = "Гильза для охотничьей пули 4,6х30 мм."
+	desc = "Охотничий патрон калибра 4,6х30 мм."
 	caliber = "4.6x30mm"
 	projectile_type = /obj/item/projectile/bullet/c46x30mm/hunt
 	can_be_printed = TRUE

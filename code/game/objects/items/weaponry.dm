@@ -52,7 +52,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/claymore
 	name = "claymore"
-	desc = "Зачем ты стоишь и смотришь на это? Приступайте к убийству!"
+	desc = "Зачем ты стоишь и смотришь на это? Приступай к убийству!"
 	icon_state = "claymore"
 	item_state = "claymore"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
@@ -637,7 +637,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/throwing_star
 	name = "throwing star"
-	desc = "Древнее оружие, которое до сих пор используется из-за легкости проникновения в части тела жертвы."
+	desc = "Древнее оружие, которое до сих пор используется, поскольку легко застревает в теле жертвы."
 	icon_state = "throwingstar"
 	item_state = "throwingstar"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
@@ -676,7 +676,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 	icon_state = "switchblade"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
-	desc = "Острый, скрытый, подпружиненный нож."
+	desc = "Острый выкидной нож, который легко спрятать."
 	flags_1 = CONDUCT_1
 	force = 3
 	w_class = WEIGHT_CLASS_SMALL
@@ -913,7 +913,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/melee/skateboard
 	name = "skateboard"
-	desc = "Скейтборд. Его можно поставить на колеса и ездить на нем или использовать в качестве радикального оружия."
+	desc = "Скейтборд. Его можно поставить на колеса и ездить на нем или использовать в качестве крутого оружия."
 	icon_state = "skateboard"
 	item_state = "skateboard"
 	force = 12
@@ -945,7 +945,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/melee/skateboard/hoverboard
 	name = "hoverboard"
-	desc = "Взрыв из прошлого, такой ретро!"
+	desc = "Привет из прошлого, вот это ретро!"
 	icon_state = "hoverboard_red"
 	item_state = "hoverboard_red"
 	board_item_type = /obj/vehicle/ridden/scooter/skateboard/hoverboard

@@ -31,7 +31,7 @@
 
 /datum/design/board/slot_machine
 	name = "Computer Design (Slot Machine)"
-	desc = "Позволяет создавать печатные платы, используемые для создания нового игрового автомата."
+	desc = "Позволяет изготавливать платы для сборки нового азартного игрового автомата."
 	id = "slotmachine"
 	build_path = /obj/item/circuitboard/computer/slot_machine
 	category = list("Computer Boards")
@@ -47,7 +47,7 @@
 
 /datum/design/board/flight_control
 	name = "Computer Design (Shuttle Flight Controls)"
-	desc = "Позволяет создавать печатные платы, используемые для создания консоли, позволяющей летать шаттлом."
+	desc = "Позволяет изготавливать платы для сборки консоли управления полётом шаттла."
 	id = "shuttle_control"
 	build_path = /obj/item/circuitboard/computer/shuttle/flight_control
 	category = list("Computer Boards")

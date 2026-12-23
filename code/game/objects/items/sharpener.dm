@@ -2,7 +2,7 @@
 	name = "whetstone"
 	icon = 'icons/obj/kitchen.dmi'
 	icon_state = "sharpener"
-	desc = "Блок, который делает вещи острыми."
+	desc = "Брусок, который делает вещи острыми."
 	force = 5
 	var/used = 0
 	var/increment = 4
@@ -49,7 +49,7 @@
 
 /obj/item/sharpener/super
 	name = "super whetstone"
-	desc = "Блок, который сделает ваше оружие острее, чем у Эйнштейна на аддероле."
+	desc = "Брусок, который сделает ваше оружие острее ума Эйнштейна на аддералле."
 	increment = 200
 	max = 200
 	prefix = "super-sharpened"

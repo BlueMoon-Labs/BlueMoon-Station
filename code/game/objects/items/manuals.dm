@@ -364,7 +364,7 @@
 
 /obj/item/book/manual/wiki/security_space_law
 	name = "Outdated Space Law" // SPLURT change - makes sure people don't confuse it for our local law
-	desc = "Набор инструкций НаноТрейзен по поддержанию правопорядка на своих космических станциях. Этот экземпляр не издавался с 2660 года." // SPLURT change - makes sure people don't confuse it for our local law
+	desc = "Свод инструкций НаноТрейзен по поддержанию правопорядка на её космических станциях. Это издание не печатается с 2660 года." // SPLURT change - makes sure people don't confuse it for our local law
 	icon_state = "bookSpaceLaw"
 	author = "Nanotrasen"
 	title = "Space Law"

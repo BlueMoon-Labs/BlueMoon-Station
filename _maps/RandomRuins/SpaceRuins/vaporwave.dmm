@@ -130,7 +130,7 @@
 /area/ruin/space)
 "C" = (
 /obj/structure/statue/sandstone/venus{
-	desc = "Ух, это всего лишь уродливая дилетантская копия другой статуи! На основании нацарапаны буквы RIPGOAT.";
+	desc = "Фу, это всего лишь уродливая любительская копия другой статуи! На основании нацарапано RIPGOAT.";
 	dir = 8
 	},
 /obj/effect/turf_decal/weather/sand/plating,

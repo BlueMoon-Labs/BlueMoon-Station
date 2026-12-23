@@ -36,7 +36,7 @@
 "m" = (
 /obj/structure/statue/sandstone/venus{
 	anchored = 1;
-	desc = "Ух, это всего лишь уродливая дилетантская копия другой статуи! На основании нацарапаны буквы RIPGOAT.";
+	desc = "Фу, это всего лишь уродливая любительская копия другой статуи! На основании нацарапано RIPGOAT.";
 	dir = 8
 	},
 /obj/effect/turf_decal/sand/plating,

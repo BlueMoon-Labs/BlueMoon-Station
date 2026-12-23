@@ -200,7 +200,7 @@
 
 /obj/item/organ/eyes/night_vision/nightmare
 	name = "burning red eyes"
-	desc = "Даже без призрачного владельца взгляд в эти глаза вызывает чувство страха."
+	desc = "Даже без своего теневого владельца эти глаза внушают ужас."
 	icon_state = "burning_eyes"
 
 /obj/item/organ/eyes/night_vision/mushroom
@@ -365,7 +365,7 @@
 
 /obj/item/organ/eyes/robotic/toggled/glow
 	name = "High Luminosity Eyes"
-	desc = "Особые светящиеся глаза, которыми пользуются снежинки, желающие быть особенными."
+	desc = "Особые светящиеся глаза для уникумов, желающих выделиться."
 	left_eye_color = "000"
 	right_eye_color = "000"
 	actions_types = list(/datum/action/item_action/organ_action/use, /datum/action/item_action/organ_action/toggle)

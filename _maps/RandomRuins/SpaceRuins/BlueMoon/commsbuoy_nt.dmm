@@ -270,7 +270,7 @@
 "KS" = (
 /mob/living/simple_animal/hostile/syndimouse{
 	name = "Syndicate Chefpretive";
-	desc = "Странная мышь в боевом модкостюме Syndicate, созданном для мышей!";
+	desc = "Странная мышь в боевом МОД-костюме Синдиката, созданном специально для мышей!";
 	faction = list("Syndicate,neutral")
 	},
 /turf/open/floor/mineral/titanium/yellow,
@@ -314,7 +314,7 @@
 "Sy" = (
 /mob/living/simple_animal/hostile/syndimouse{
 	name = "Syndicate Chefpretive";
-	desc = "Странная мышь в боевом модкостюме Syndicate, созданном для мышей!";
+	desc = "Странная мышь в боевом МОД-костюме Синдиката, созданном специально для мышей!";
 	faction = list("Syndicate,neutral")
 	},
 /turf/open/floor/mineral/plastitanium,

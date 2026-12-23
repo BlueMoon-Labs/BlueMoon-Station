@@ -2,27 +2,27 @@
 
 /obj/item/wrench/caravan
 	icon_state = "wrench_caravan"
-	desc = "Прототип гаечного ключа новой конструкции, предположительно, красная цветовая гамма заставляет его работать быстрее."
+	desc = "Прототип гаечного ключа новой конструкции. Якобы красная окраска ускоряет работу."
 	name = "experimental wrench"
 	toolspeed = 0.3
 
 /obj/item/screwdriver/caravan
 	icon_state = "screwdriver_caravan"
-	desc = "Прототип отвертки новой конструкции, якобы красная цветовая гамма заставляет ее работать быстрее."
+	desc = "Прототип отвёртки новой конструкции. Якобы красная окраска ускоряет работу."
 	name = "experimental screwdriver"
 	toolspeed = 0.3
 	random_color = FALSE
 
 /obj/item/wirecutters/caravan
 	icon_state = "cutters_caravan"
-	desc = "Прототип новой конструкции кусачек, предположительно, красная цветовая гамма заставляет его работать быстрее."
+	desc = "Прототип кусачек новой конструкции. Якобы красная окраска ускоряет работу."
 	name = "experimental wirecutters"
 	toolspeed = 0.3
 	random_color = FALSE
 
 /obj/item/crowbar/red/caravan
 	icon_state = "crowbar_caravan"
-	desc = "Прототип новой конструкции лома, предположительно красная цветовая гамма заставляет его двигаться быстрее."
+	desc = "Прототип лома новой конструкции. Якобы красная окраска ускоряет работу."
 	name = "experimental crowbar"
 	toolspeed = 0.3
 
@@ -66,7 +66,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/caravan/trade1
 	name = "Small Freighter Navigation Computer"
-	desc = "Используется для обозначения точного места транзита малого грузового судна."
+	desc = "Используется для задания точной точки прибытия малого грузового судна."
 	shuttleId = "caravantrade1"
 	lock_override = NONE
 	shuttlePortId = "caravantrade1_custom"
@@ -88,7 +88,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/caravan/pirate
 	name = "Pirate Cutter Navigation Computer"
-	desc = "Используется для обозначения точного места транзита пиратского катера."
+	desc = "Используется для задания точной точки прибытия пиратского катера."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "caravanpirate"
@@ -160,7 +160,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/caravan/syndicate3
 	name = "Syndicate Drop Ship Navigation Computer"
-	desc = "Используется для обозначения точного места транзита десантного корабля Синдиката."
+	desc = "Используется для задания точной точки прибытия десантного корабля Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "caravansyndicate3"

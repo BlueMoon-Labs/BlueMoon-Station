@@ -469,7 +469,7 @@
 
 /mob/living/simple_animal/hostile/russian/ranged/officer/remnant //Miniboss Enemy
 	name = "Mercenary Commander"
-	desc = "Лидер отряда наемников, осадивших комплекс, теперь командует тем, что от него осталось."
+	desc = "Лидер отряда наемников, осадивших комплекс, теперь командует остатками отряда."
 	maxHealth = 350
 	health = 350
 	icon = 'modular_splurt/icons/mob/simple_human.dmi'
@@ -975,7 +975,7 @@
 
 /datum/design/clockingot
 	name = "Brass Ingot"
-	desc = "Из-за магических ограничений на использование большинства материалов для часового механизма этот слиток можно получить только с помощью распыления зажженного цинка."
+	desc = "Из-за магических ограничений на использование большинства материалов культа Ратвара этот слиток можно получить только с помощью распыления зажженного цинка."
 	id = "clock_ingot"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/brass=12000)
@@ -1279,7 +1279,7 @@
 
 /obj/item/reagent_containers/food/snacks/cultbolognese
 	name = "arbiter's bolognese"
-	desc = "Говорят, это официальный подарок лейтенанта Заводного механизма Нзкрента тем, кто хорошо послужил им в бою. Этот рецепт-подражатель повторяет любимый метод приготовления Нзкрентра: «Жарка»."
+	desc = "Говорят, это официальный подарок ратварианского лейтенанта Нзкрентра тем, кто хорошо послужил ему в бою. Этот рецепт-подражатель повторяет любимый метод приготовления Нзкрентра: «Жарка»."
 	icon = 'modular_splurt/icons/obj/food/pizzaspaghetti.dmi'
 	icon_state = "cultbolognese"
 	trash = /obj/item/trash/plate

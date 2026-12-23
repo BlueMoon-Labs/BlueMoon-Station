@@ -338,7 +338,7 @@
 
 /atom/movable/screen/alert/status_effect/mesmerized
 	name = "Mesmerized"
-	desc = "Невозможно оторвать взгляд от того, кто перед тобой... их взгляд просто завораживает.."
+	desc = "Невозможно оторвать взгляд от того, кто перед тобой... его взгляд просто завораживает..."
 	icon = 'icons/mob/actions/bloodsucker.dmi'
 	icon_state = "power_mez"
 

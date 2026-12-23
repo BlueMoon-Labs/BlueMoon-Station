@@ -18,7 +18,7 @@
 
 /obj/item/clothing/under/rank/cargo/bitrunner
 	name = "bitrunner's jumpsuit"
-	desc = "Это кожаный комбинезон, который носят битраннеры. Безвкусно, но удобно носить, если долго сидеть."
+	desc = "Кожаный комбинезон битраннера. Безвкусный, зато в нём удобно подолгу сидеть."
 	icon_state = "bitrunner"
 	item_state = "w_suit"
 
@@ -53,7 +53,7 @@
 
 /obj/item/clothing/under/rank/cargo/tech/long
 	name = "cargo technician's jumpsuit (trousers)"
-	desc = "Вариант униформы грузового техника с соответствующими брюками, подходящий для более холодного климата и скромных рабочих."
+	desc = "Вариант униформы грузчика с полноценными брюками для холодного климата и скромных работников."
 	icon_state = "cargo_long"
 	item_state = "lb_suit"
 	alt_covers_chest = TRUE

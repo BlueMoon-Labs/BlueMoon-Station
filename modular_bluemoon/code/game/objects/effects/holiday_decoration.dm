@@ -20,7 +20,7 @@
 // Garland
 /obj/item/decoration/garland
 	name = "garland"
-	desc = "Красивые фонари! Шини!"
+	desc = "Красивые огоньки! Блестят!"
 	icon_state = "garland_on"
 	var/icon_state_off = "garland"
 	var/light_colors = list("#ff0000", "#6111ff", "#ffa500", "#44faff")
@@ -56,13 +56,13 @@
 	update_garland()
 
 /obj/item/decoration/halloween
-	desc = "Все кричат!"
+	desc = "Кричите все!"
 	icon = 'modular_bluemoon/icons/obj/holidays/halloween/decorations.dmi'
 	icon_state = "1"
 
 /obj/item/weapon/carved_pumpkin
 	name = "carved pumpkin"
-	desc = "Всем привет под песню тыквы!"
+	desc = "Славьте все тыквенную песнь!"
 	icon = 'modular_bluemoon/icons/obj/holidays/halloween/decorations.dmi'
 	icon_state = "pumpkin"
 	var/icon_state_off = "pumpkin"
@@ -112,7 +112,7 @@
 
 // Garland
 /obj/item/decoration/garland/halloween
-	desc = "Красивые фонари! Шини!"
+	desc = "Красивые огоньки! Блестят!"
 	icon = 'modular_bluemoon/icons/obj/holidays/halloween/decorations.dmi'
 	icon_state = "garland"
 	light_colors = list("#f8731e", "#ffd401", "#ef0001")
@@ -171,7 +171,7 @@
 
 // Tinsels - hw
 /obj/item/decoration/tinsel/halloween
-	desc = "Все кричат! Все кричат! В нашем городе Хэллоуин!"
+	desc = "Кричите все! Кричите все! В нашем городе Хэллоуин!"
 	icon = 'modular_bluemoon/icons/obj/holidays/halloween/tinsel.dmi'
 	icon_state = "1"
 	variations = 20
@@ -205,7 +205,7 @@
 	. = ..()
 
 /obj/item/decoration/tinsel/new_year
-	desc = "Что это? Что это? Цвет везде!"
+	desc = "Что это? Что это? Вокруг всё пестрит красками!"
 	icon = 'modular_bluemoon/icons/obj/holidays/new_year/tinsel.dmi'
 	variations = 20
 

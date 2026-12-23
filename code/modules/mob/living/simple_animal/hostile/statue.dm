@@ -2,7 +2,7 @@
 
 /mob/living/simple_animal/hostile/statue
 	name = "statue" // matches the name of the statue with the flesh-to-stone spell
-	desc = "Невероятно реалистичная резьба по мрамору. Его глаза, кажется, следуют за вами.." // same as an ordinary statue with the added "eye following you" description
+	desc = "Невероятно реалистичная мраморная скульптура. Её глаза, кажется, следят за вами.." // same as an ordinary statue with the added "eye following you" description
 	icon = 'icons/obj/statue.dmi'
 	icon_state = "human_male"
 	icon_living = "human_male"

@@ -15,7 +15,7 @@
 
 /obj/item/survivalcapsule/luxury/greatest //the biggest of them all.
 	name = "supreme shelter"
-	desc = "«Самый большой мальчик из всех» — эта капсула превыше всего."
+	desc = "«Самый здоровый из всех» — этой капсуле нет равных."
 	template_id = "shelter_greatest"
 
 /*/obj/item/survivalcapsule/luxury/sexdom the sexdom, oh no.

@@ -270,7 +270,7 @@
 "aP" = (
 /obj/structure/table/wood,
 /obj/machinery/chem_dispenser/drinks{
-	desc = "Содержит большой резервуар для безалкогольных напитков, чтобы вы могли снова наполнить чашку. Бесплатно.";
+	desc = "Содержит большой резервуар безалкогольных напитков, чтобы бесплатно наполнить кружку.";
 	name = "free refill dispenser"
 	},
 /turf/open/floor/carpet,
@@ -291,7 +291,7 @@
 /area/awaymission/cabin)
 "aS" = (
 /obj/structure/sink/kitchen{
-	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "sink";
 	pixel_y = 28
 	},
@@ -491,7 +491,7 @@
 /area/awaymission/cabin)
 "bz" = (
 /obj/structure/sink/kitchen{
-	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "sink";
 	pixel_y = 28
 	},
@@ -957,7 +957,7 @@
 	},
 /obj/structure/table/reinforced,
 /obj/item/reagent_containers/food/drinks/bottle/vodka/badminka{
-	desc = "Шикарная бутылка водки. Однако этого имени нет в Galactic Common.";
+	desc = "Шикарная бутылка водки. Только название написано не на галактическом общем.";
 	name = "Porosha Vodka"
 	},
 /turf/open/floor/plating/snowed/temperatre,
@@ -967,7 +967,7 @@
 	dir = 1
 	},
 /obj/structure/chair/comfy/shuttle{
-	desc = "Удобное и безопасное сиденье. Он имеет более прочную на вид систему изгиба, из-за которой его сложнее затащить на ринг.";
+	desc = "Удобное безопасное сиденье. Его более прочная на вид система ремней не даст так легко вытащить вас на ринг.";
 	name = "announcer seat"
 	},
 /turf/open/floor/plating/snowed/temperatre,
@@ -1080,7 +1080,7 @@
 /area/awaymission/cabin)
 "dw" = (
 /mob/living/simple_animal/hostile/bear/snow{
-	desc = "Это белый медведь в космосе, но не в космосе. Это на самом деле находится на планете. Это планета.";
+	desc = "Это белый медведь в космосе, но на самом деле не в космосе. На самом деле он на планете. Это планета.";
 	melee_damage_lower = 10;
 	melee_damage_upper = 20;
 	name = "fat space polar bear";
@@ -1243,7 +1243,7 @@
 	dir = 4
 	},
 /mob/living/simple_animal/hostile/bear/snow{
-	desc = "Это белый медведь в космосе, но не в космосе. Это на самом деле находится на планете. Это планета.";
+	desc = "Это белый медведь в космосе, но на самом деле не в космосе. На самом деле он на планете. Это планета.";
 	melee_damage_lower = 10;
 	melee_damage_upper = 20;
 	name = "fat space polar bear";
@@ -1454,7 +1454,7 @@
 /area/awaymission/cabin/snowforest)
 "eD" = (
 /obj/structure/bonfire/dense{
-	desc = "Несколько бревен наспех брошены в кучу. Давайте сожжем его ради развлечения!.";
+	desc = "Несколько брёвен, наспех сваленных в кучу. Давайте сожжём её ради развлечения!";
 	name = "pile of logs"
 	},
 /turf/open/floor/plating/snowed/temperatre,
@@ -1542,7 +1542,7 @@
 "eQ" = (
 /obj/structure/table/wood,
 /obj/item/phone{
-	desc = "Если я забыл, где шлюз, то я могу просто позвонить на станцию с этого телефона! Подожди, а где телефонные линии?";
+	desc = "Если я забуду, где находятся врата, смогу позвонить на станцию с этого телефона! Стоп, а где телефонные линии?";
 	name = "phone"
 	},
 /turf/open/floor/wood/cold,
@@ -1675,7 +1675,7 @@
 "ff" = (
 /obj/structure/table/wood,
 /obj/item/key{
-	desc = "Маленький серый ключ, предназначенный для размещения внутри автомобиля. Кроме этого в этом ключе вообще нет ничего особенного.";
+	desc = "Небольшой серый ключ от транспортного средства. Больше в этом ключе нет ничего особенного.";
 	name = "ATV key"
 	},
 /turf/open/floor/wood/cold,
@@ -1705,7 +1705,7 @@
 /area/awaymission/cabin/caves/mountain)
 "fk" = (
 /obj/item/reagent_containers/food/snacks/burger/ghost{
-	desc = "Я приготовил для тебя бургер. Надеюсь, вы благодарны, ублюдки.";
+	desc = "Я убил для вас бургер. Надеюсь, вы благодарны, ублюдки.";
 	pixel_x = -2;
 	pixel_y = 4
 	},
@@ -1734,7 +1734,7 @@
 	name = "cheap and fancy table"
 	},
 /obj/structure/showcase/machinery/tv{
-	desc = "Следующим после этой рекламы состоится премьера сезона «Суда призраков».";
+	desc = "Сразу после рекламы — премьера нового сезона «Суда призраков».";
 	icon = 'icons/obj/stationobjs.dmi';
 	icon_state = "wooden_tv";
 	light_range = 8;
@@ -1790,7 +1790,7 @@
 /area/awaymission/cabin/caves/mountain)
 "fu" = (
 /obj/machinery/computer/prisoner{
-	desc = "Используется для управления отслеживающими имплантатами, установленными внутри преступников и тюремных камер.";
+	desc = "Используется для управления имплантатами слежения, установленными преступникам, и тюремными камерами.";
 	dir = 4
 	},
 /obj/effect/turf_decal/tile/blue{
@@ -1814,7 +1814,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "В конце концов, изучение вещей — это хорошая идея.";
+	desc = "Всё-таки осматривать вещи — хорошая идея.";
 	height = 1;
 	id = "TheRealSecretPlace";
 	name = "\improper Tear In The Fabric of Reality"
@@ -2087,7 +2087,7 @@
 /area/awaymission/cabin/caves/mountain)
 "ga" = (
 /mob/living/simple_animal/hostile/bear/snow{
-	desc = "Это белый медведь в космосе, но не в космосе. Это на самом деле находится на планете. Это планета.";
+	desc = "Это белый медведь в космосе, но на самом деле не в космосе. На самом деле он на планете. Это планета.";
 	melee_damage_lower = 10;
 	melee_damage_upper = 20;
 	name = "fat space polar bear";
@@ -2146,7 +2146,7 @@
 "gi" = (
 /obj/item/toy/spinningtoy{
 	anchored = 1;
-	desc = "Он продолжает каким-то образом вырываться благодаря помощи культистов, использующих грузовые перевозки или атмосферный саботаж."
+	desc = "Он раз за разом умудряется сбегать благодаря культистам, использующим грузовые поставки или саботаж атмосферы."
 	},
 /obj/effect/turf_decal/tile/blue,
 /obj/effect/turf_decal/tile/blue{
@@ -2230,7 +2230,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "Пришло время вырваться из этого сустава";
+	desc = "Пора выбираться из этого места.";
 	height = 1;
 	id = "whatkindofnerdusesmapmakertocheattheirwaytoateleportrune";
 	mouse_opacity = 0;
@@ -2289,7 +2289,7 @@
 /area/awaymission/cabin/caves/mountain)
 "gq" = (
 /obj/structure/fluff/empty_sleeper{
-	desc = "Открытое спальное место. Похоже, оно ждало бы другого пациента, если бы не ЗАКРЫТО ЗА РЕШЕТКОЙ!!!";
+	desc = "Открытый медицинский слипер. Он ждал бы другого пациента, если бы не был ЗАПЕРТ ЗА РЕШЁТКОЙ!!!";
 	dir = 4
 	},
 /obj/effect/turf_decal/tile/blue,
@@ -2316,7 +2316,7 @@
 	dir = 4
 	},
 /obj/structure/showcase/mecha/marauder{
-	desc = "Используется линчевателями для борьбы с хулиганами, создающими проблемы в кварталах и на космических станциях.";
+	desc = "Используется народными мстителями для борьбы с хулиганами, создающими проблемы в кварталах и на космических станциях.";
 	icon_state = "seraph";
 	name = "gang warfare seraph"
 	},
@@ -2368,10 +2368,10 @@
 /area/awaymission/cabin/caves/mountain)
 "gy" = (
 /obj/structure/barricade/wooden/crude{
-	desc = "Полировка вещей запрещена законом, поскольку это доставляет удовольствие."
+	desc = "Накачивать мышцы незаконно, потому что это весело."
 	},
 /turf/closed/indestructible/fakedoor{
-	desc = "Комната для полировки вещей.";
+	desc = "Комната для накачивания мышц.";
 	name = "Exercise Room"
 	},
 /area/awaymission/cabin/caves/mountain)
@@ -2393,7 +2393,7 @@
 	},
 /obj/structure/signpost/salvation{
 	density = 0;
-	desc = "Домофон. Кажется, кто-то находится на другом конце. Я должен использовать это.";
+	desc = "Интерком. Похоже, на другом конце кто-то есть. Стоит им воспользоваться.";
 	icon = 'icons/obj/radio.dmi';
 	icon_state = "intercom";
 	max_integrity = 99999;
@@ -2465,7 +2465,7 @@
 	},
 /obj/effect/turf_decal/tile/blue,
 /obj/item/banhammer{
-	desc = "Простите, сэр, но веселые акции незаконны.";
+	desc = "Простите, сэр, но весёлые занятия незаконны.";
 	name = "fun baton"
 	},
 /obj/structure/table,
@@ -2516,7 +2516,7 @@
 /area/awaymission/cabin/caves/mountain)
 "gK" = (
 /obj/item/book_of_babel{
-	desc = "<span class='holoparasite'>Наконец-то, книга, которая кажется чертовски полезной. <br> Я схожу с ума. <br> Зачем я сюда пришел? </span><br><span class='revenminor'> Я уже не свой, не так ли? </span>";
+	desc = "<span class='holoparasite'>Наконец-то книга, которая кажется здесь чертовски полезной.<br> Я схожу с ума.<br> Зачем я сюда пришёл?</span><br><span class='revenminor'>Я больше не я, не так ли?</span>";
 	icon_state = "bookblind";
 	name = "Unknown Tome"
 	},
@@ -2535,27 +2535,27 @@
 /obj/structure/closet,
 /obj/effect/decal/cleanable/dirt,
 /obj/item/key{
-	desc = "Маленький серый ключ, предназначенный для размещения внутри автомобиля. Кроме этого в этом ключе вообще нет ничего особенного.";
+	desc = "Небольшой серый ключ от транспортного средства. Больше в этом ключе нет ничего особенного.";
 	name = "ATV key"
 	},
 /obj/item/key{
-	desc = "Маленький серый ключ, предназначенный для размещения внутри автомобиля. Кроме этого в этом ключе вообще нет ничего особенного.";
+	desc = "Небольшой серый ключ от транспортного средства. Больше в этом ключе нет ничего особенного.";
 	name = "ATV key"
 	},
 /obj/item/key{
-	desc = "Маленький серый ключ, предназначенный для размещения внутри автомобиля. Кроме этого в этом ключе вообще нет ничего особенного.";
+	desc = "Небольшой серый ключ от транспортного средства. Больше в этом ключе нет ничего особенного.";
 	name = "ATV key"
 	},
 /obj/item/key{
-	desc = "Маленький серый ключ, предназначенный для размещения внутри автомобиля. Кроме этого в этом ключе вообще нет ничего особенного.";
+	desc = "Небольшой серый ключ от транспортного средства. Больше в этом ключе нет ничего особенного.";
 	name = "ATV key"
 	},
 /obj/item/key{
-	desc = "Маленький серый ключ, предназначенный для размещения внутри автомобиля. Кроме этого в этом ключе вообще нет ничего особенного.";
+	desc = "Небольшой серый ключ от транспортного средства. Больше в этом ключе нет ничего особенного.";
 	name = "ATV key"
 	},
 /obj/item/key{
-	desc = "Маленький серый ключ, предназначенный для размещения внутри автомобиля. Кроме этого в этом ключе вообще нет ничего особенного.";
+	desc = "Небольшой серый ключ от транспортного средства. Больше в этом ключе нет ничего особенного.";
 	name = "ATV key"
 	},
 /turf/open/floor/plating,
@@ -2600,7 +2600,7 @@
 "gS" = (
 /obj/item/storage/book/bible{
 	deity_name = "THE VOICES IN MY HEAD";
-	desc = "<span class='hypnophrase'>Есть некоторые вещи, которые ты не можешь получить.<br>Я верил в тебя больше, чем это.</span>";
+	desc = "<span class='hypnophrase'>Есть вещи, которые тебе недоступны.<br>Я верил в тебя сильнее.</span>";
 	icon_state = "scrapbook";
 	name = "Insane Tome"
 	},
@@ -2613,7 +2613,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "РАССМОТРЕНИЕ ЭТО БЫЛО ОШИБКОЙ!";
+	desc = "ОСМОТР ЭТОГО БЫЛ ОШИБКОЙ!";
 	icon_state = "7";
 	id = "TheRealSecretPlace";
 	light_range = 10;
@@ -2637,7 +2637,7 @@
 "gV" = (
 /obj/item/storage/book/bible{
 	deity_name = "Cthulhu";
-	desc = "<span class='nicegreen'>Ph'nglui mglw'nafh Ктулху Р'льех wgah'nagl fhtagn.</span>";
+	desc = "<span class='nicegreen'>Пх’нглуи мглв’нафх Ктулху Р’льех вгах’нагл фхтагн.</span>";
 	icon_state = "necronomicon";
 	name = "Elder Tome"
 	},
@@ -2703,11 +2703,11 @@
 "he" = (
 /obj/structure/table/wood,
 /obj/item/reagent_containers/food/drinks/mug/coco{
-	desc = "Все еще жарко!";
+	desc = "Всё ещё горячее!";
 	pixel_y = -2
 	},
 /obj/item/reagent_containers/food/drinks/mug/coco{
-	desc = "Все еще жарко!";
+	desc = "Всё ещё горячее!";
 	pixel_x = 8;
 	pixel_y = 8
 	},
@@ -2904,7 +2904,7 @@
 "hF" = (
 /obj/structure/table/wood,
 /obj/item/reagent_containers/food/drinks/mug/coco{
-	desc = "Все еще жарко!";
+	desc = "Всё ещё горячее!";
 	pixel_y = 2
 	},
 /turf/open/floor/carpet,
@@ -3017,7 +3017,7 @@
 	pixel_y = 7
 	},
 /obj/item/claymore/weak/ceremonial{
-	desc = "Предоставлено вам ребятами, которые занимаются изготовлением реплик игрушек катаны!";
+	desc = "От тех же ребят, что делают игрушечные катаны!";
 	force = 1;
 	layer = 3.01;
 	name = "replica claymore";
@@ -3099,7 +3099,7 @@
 /area/awaymission/cabin/snowforest/sovietsurface)
 "ig" = (
 /obj/item/toy/figure/dsquad{
-	desc = "Мышцы, стоящие за исследовательской командой. Может быть или не быть секретным солдатом, в зависимости от настроения НаноТрейзена, следующего своим собственным знаниям.";
+	desc = "Силовая поддержка исследовательской команды. Может быть тайным солдатом, а может и не быть — зависит от того, захочет ли НаноТрейзен следовать собственному лору.";
 	name = "exploration squad Officer";
 	toysay = "We're top secret until we're not!"
 	},
@@ -3107,7 +3107,7 @@
 /area/awaymission/cabin/caves)
 "ih" = (
 /obj/item/toy/figure/md{
-	desc = "Доктор, который вызвался присоединиться к исследовательской команде.";
+	desc = "Врач, которого «добровольно» отправили в исследовательскую команду.";
 	name = "exploration squad Medic";
 	pixel_x = -8;
 	toysay = "Guess I'll be useless until stuns are involved!"
@@ -3135,7 +3135,7 @@
 /area/awaymission/cabin/caves/sovietcave)
 "il" = (
 /obj/item/toy/prize/deathripley{
-	desc = "Горнодобывающий механизм исследовательской группы.";
+	desc = "Шахтёрский мех исследовательской команды.";
 	name = "exploraton squad Ripley";
 	pixel_y = 15
 	},
@@ -3308,7 +3308,7 @@
 "iR" = (
 /obj/structure/table/wood,
 /obj/item/reagent_containers/food/drinks/mug/coco{
-	desc = "Все еще жарко!";
+	desc = "Всё ещё горячее!";
 	pixel_x = -7;
 	pixel_y = -2
 	},
@@ -3317,7 +3317,7 @@
 "iS" = (
 /obj/structure/table/wood,
 /obj/item/reagent_containers/food/drinks/mug/coco{
-	desc = "Все еще жарко!";
+	desc = "Всё ещё горячее!";
 	pixel_x = 7;
 	pixel_y = 2
 	},
@@ -3326,7 +3326,7 @@
 "iT" = (
 /obj/structure/table/wood,
 /obj/item/reagent_containers/food/drinks/mug/coco{
-	desc = "Все еще жарко!";
+	desc = "Всё ещё горячее!";
 	pixel_x = -4;
 	pixel_y = 4
 	},
@@ -3335,12 +3335,12 @@
 "iU" = (
 /obj/structure/table/wood,
 /obj/item/reagent_containers/food/drinks/mug/coco{
-	desc = "Все еще жарко!";
+	desc = "Всё ещё горячее!";
 	pixel_x = -5;
 	pixel_y = 2
 	},
 /obj/item/reagent_containers/food/drinks/mug/coco{
-	desc = "Все еще жарко!";
+	desc = "Всё ещё горячее!";
 	pixel_x = 7;
 	pixel_y = -2
 	},
@@ -3782,34 +3782,34 @@
 "jR" = (
 /obj/structure/table/wood,
 /obj/item/hatchet{
-	desc = "Приличное лезвие топора на короткой металлической рукоятке. Он имеет долгую историю рубки вещей, но теперь его используют для колки дров.";
+	desc = "Добротное лезвие топора на короткой рукояти из фиброметалла. За свою долгую историю он много чего рубил, а теперь используется для колки дров.";
 	force = 4;
 	name = "weak hatchet";
 	pixel_x = 7;
 	throwforce = 4
 	},
 /obj/item/hatchet{
-	desc = "Приличное лезвие топора на короткой металлической рукоятке. Он имеет долгую историю рубки вещей, но теперь его используют для колки дров.";
+	desc = "Добротное лезвие топора на короткой рукояти из фиброметалла. За свою долгую историю он много чего рубил, а теперь используется для колки дров.";
 	force = 4;
 	name = "weak hatchet";
 	throwforce = 4
 	},
 /obj/item/hatchet{
-	desc = "Приличное лезвие топора на короткой металлической рукоятке. Он имеет долгую историю рубки вещей, но теперь его используют для колки дров.";
+	desc = "Добротное лезвие топора на короткой рукояти из фиброметалла. За свою долгую историю он много чего рубил, а теперь используется для колки дров.";
 	force = 4;
 	name = "weak hatchet";
 	pixel_x = -7;
 	throwforce = 4
 	},
 /obj/item/hatchet{
-	desc = "Приличное лезвие топора на короткой металлической рукоятке. Он имеет долгую историю рубки вещей, но теперь его используют для колки дров.";
+	desc = "Добротное лезвие топора на короткой рукояти из фиброметалла. За свою долгую историю он много чего рубил, а теперь используется для колки дров.";
 	force = 4;
 	name = "weak hatchet";
 	pixel_x = -3;
 	throwforce = 4
 	},
 /obj/item/hatchet{
-	desc = "Приличное лезвие топора на короткой металлической рукоятке. Он имеет долгую историю рубки вещей, но теперь его используют для колки дров.";
+	desc = "Добротное лезвие топора на короткой рукояти из фиброметалла. За свою долгую историю он много чего рубил, а теперь используется для колки дров.";
 	force = 4;
 	name = "weak hatchet";
 	pixel_x = 3;
@@ -4097,34 +4097,34 @@
 "kD" = (
 /obj/structure/table/wood,
 /obj/item/hatchet{
-	desc = "Приличное лезвие топора на короткой металлической рукоятке. Он имеет долгую историю рубки вещей, но теперь его используют для колки дров.";
+	desc = "Добротное лезвие топора на короткой рукояти из фиброметалла. За свою долгую историю он много чего рубил, а теперь используется для колки дров.";
 	force = 4;
 	name = "weak hatchet";
 	pixel_x = 7;
 	throwforce = 4
 	},
 /obj/item/hatchet{
-	desc = "Приличное лезвие топора на короткой металлической рукоятке. Он имеет долгую историю рубки вещей, но теперь его используют для колки дров.";
+	desc = "Добротное лезвие топора на короткой рукояти из фиброметалла. За свою долгую историю он много чего рубил, а теперь используется для колки дров.";
 	force = 4;
 	name = "weak hatchet";
 	throwforce = 4
 	},
 /obj/item/hatchet{
-	desc = "Приличное лезвие топора на короткой металлической рукоятке. Он имеет долгую историю рубки вещей, но теперь его используют для колки дров.";
+	desc = "Добротное лезвие топора на короткой рукояти из фиброметалла. За свою долгую историю он много чего рубил, а теперь используется для колки дров.";
 	force = 4;
 	name = "weak hatchet";
 	pixel_x = -7;
 	throwforce = 4
 	},
 /obj/item/hatchet{
-	desc = "Приличное лезвие топора на короткой металлической рукоятке. Он имеет долгую историю рубки вещей, но теперь его используют для колки дров.";
+	desc = "Добротное лезвие топора на короткой рукояти из фиброметалла. За свою долгую историю он много чего рубил, а теперь используется для колки дров.";
 	force = 4;
 	name = "weak hatchet";
 	pixel_x = -3;
 	throwforce = 4
 	},
 /obj/item/hatchet{
-	desc = "Приличное лезвие топора на короткой металлической рукоятке. Он имеет долгую историю рубки вещей, но теперь его используют для колки дров.";
+	desc = "Добротное лезвие топора на короткой рукояти из фиброметалла. За свою долгую историю он много чего рубил, а теперь используется для колки дров.";
 	force = 4;
 	name = "weak hatchet";
 	pixel_x = 3;
@@ -4331,13 +4331,13 @@
 /area/awaymission/cabin/caves/sovietcave)
 "lc" = (
 /turf/closed/indestructible/fakedoor{
-	desc = "Я не могу пройти мимо этого.";
+	desc = "Я не могу пройти через это.";
 	name = "Reinforced Soviet Hatch"
 	},
 /area/awaymission/cabin/caves/sovietcave)
 "ld" = (
 /obj/effect/decal/cleanable/glitter/blue{
-	desc = "Мне он кажется необычным блеском.";
+	desc = "По-моему, это просто нарядные блёстки.";
 	name = "icy wind"
 	},
 /obj/effect/decal/cleanable/shreds,
@@ -4345,7 +4345,7 @@
 /area/awaymission/cabin/caves)
 "le" = (
 /obj/effect/decal/cleanable/glitter/blue{
-	desc = "Мне он кажется необычным блеском.";
+	desc = "По-моему, это просто нарядные блёстки.";
 	name = "icy wind"
 	},
 /turf/open/floor/plating/asteroid/snow,
@@ -4353,7 +4353,7 @@
 "lf" = (
 /obj/effect/decal/cleanable/blood/old,
 /obj/effect/decal/cleanable/glitter/blue{
-	desc = "Мне он кажется необычным блеском.";
+	desc = "По-моему, это просто нарядные блёстки.";
 	name = "icy wind"
 	},
 /mob/living/simple_animal/hostile/asteroid/hivelord/legion/snow,
@@ -4361,7 +4361,7 @@
 /area/awaymission/cabin/caves)
 "lg" = (
 /obj/effect/decal/cleanable/glitter/blue{
-	desc = "Мне он кажется необычным блеском.";
+	desc = "По-моему, это просто нарядные блёстки.";
 	name = "icy wind"
 	},
 /obj/effect/decal/cleanable/oil,
@@ -4374,7 +4374,7 @@
 /area/awaymission/cabin/caves)
 "li" = (
 /obj/effect/decal/cleanable/glitter/blue{
-	desc = "Мне он кажется необычным блеском.";
+	desc = "По-моему, это просто нарядные блёстки.";
 	name = "icy wind"
 	},
 /obj/effect/decal/cleanable/generic,
@@ -4383,7 +4383,7 @@
 "lj" = (
 /obj/effect/decal/remains/xeno,
 /obj/effect/decal/cleanable/glitter/blue{
-	desc = "Мне он кажется необычным блеском.";
+	desc = "По-моему, это просто нарядные блёстки.";
 	name = "icy wind"
 	},
 /turf/open/floor/plating/asteroid/snow,
@@ -4391,7 +4391,7 @@
 "lk" = (
 /obj/effect/decal/remains/human,
 /obj/effect/decal/cleanable/glitter/blue{
-	desc = "Мне он кажется необычным блеском.";
+	desc = "По-моему, это просто нарядные блёстки.";
 	name = "icy wind"
 	},
 /turf/open/floor/plating/asteroid/snow,
@@ -4404,7 +4404,7 @@
 /obj/effect/decal/cleanable/blood/old,
 /obj/effect/decal/remains/human,
 /obj/effect/decal/cleanable/glitter/blue{
-	desc = "Мне он кажется необычным блеском.";
+	desc = "По-моему, это просто нарядные блёстки.";
 	name = "icy wind"
 	},
 /turf/open/floor/plating/asteroid/snow,
@@ -4412,7 +4412,7 @@
 "ln" = (
 /obj/item/weldingtool/mini,
 /obj/effect/decal/cleanable/glitter/blue{
-	desc = "Мне он кажется необычным блеском.";
+	desc = "По-моему, это просто нарядные блёстки.";
 	name = "icy wind"
 	},
 /turf/open/floor/plating/asteroid/snow,
@@ -4420,7 +4420,7 @@
 "lo" = (
 /obj/effect/decal/cleanable/blood/old,
 /obj/effect/decal/cleanable/glitter/blue{
-	desc = "Мне он кажется необычным блеском.";
+	desc = "По-моему, это просто нарядные блёстки.";
 	name = "icy wind"
 	},
 /turf/open/floor/plating/asteroid/snow,
@@ -4431,7 +4431,7 @@
 /area/awaymission/cabin/caves)
 "lq" = (
 /obj/effect/decal/cleanable/glitter/blue{
-	desc = "Мне он кажется необычным блеском.";
+	desc = "По-моему, это просто нарядные блёстки.";
 	name = "icy wind"
 	},
 /mob/living/simple_animal/hostile/statue{
@@ -4453,7 +4453,7 @@
 /obj/effect/decal/cleanable/blood/old,
 /obj/item/kitchen/knife/shiv/carrot,
 /obj/effect/decal/cleanable/glitter/blue{
-	desc = "Мне он кажется необычным блеском.";
+	desc = "По-моему, это просто нарядные блёстки.";
 	name = "icy wind"
 	},
 /turf/open/floor/plating/asteroid/snow,
@@ -4462,14 +4462,14 @@
 /obj/effect/decal/cleanable/blood/old,
 /obj/item/melee/baseball_bat,
 /obj/effect/decal/cleanable/glitter/blue{
-	desc = "Мне он кажется необычным блеском.";
+	desc = "По-моему, это просто нарядные блёстки.";
 	name = "icy wind"
 	},
 /turf/open/floor/plating/asteroid/snow,
 /area/awaymission/cabin/caves)
 "lt" = (
 /obj/effect/decal/cleanable/glitter/blue{
-	desc = "Мне он кажется необычным блеском.";
+	desc = "По-моему, это просто нарядные блёстки.";
 	name = "icy wind"
 	},
 /mob/living/simple_animal/hostile/asteroid/hivelord/legion/snow,
@@ -4483,7 +4483,7 @@
 /area/awaymission/cabin/caves)
 "lv" = (
 /obj/effect/decal/cleanable/glitter/blue{
-	desc = "Мне он кажется необычным блеском.";
+	desc = "По-моему, это просто нарядные блёстки.";
 	name = "icy wind"
 	},
 /obj/effect/decal/cleanable/molten_object/large,
@@ -4492,19 +4492,19 @@
 "lw" = (
 /obj/effect/decal/cleanable/blood/old,
 /obj/effect/decal/cleanable/glitter/blue{
-	desc = "Мне он кажется необычным блеском.";
+	desc = "По-моему, это просто нарядные блёстки.";
 	name = "icy wind"
 	},
 /obj/item/clothing/head/helmet/skull{
 	armor = list("melee" = 15, "bullet" = 5, "laser" = 5, "energy" = 2, "bomb" = 10, "bio" = 5, "rad" = 20, "fire" = 20, "acid" = 20);
-	desc = "Почему-то не кроваво. О, Боже.";
+	desc = "Почему-то оно не окровавлено. Боже правый.";
 	name = "human skull"
 	},
 /turf/open/floor/plating/asteroid/snow,
 /area/awaymission/cabin/caves)
 "lx" = (
 /obj/effect/decal/cleanable/glitter/blue{
-	desc = "Мне он кажется необычным блеском.";
+	desc = "По-моему, это просто нарядные блёстки.";
 	name = "icy wind"
 	},
 /obj/effect/decal/cleanable/plasma,
@@ -4513,7 +4513,7 @@
 "ly" = (
 /obj/item/chair/stool,
 /obj/effect/decal/cleanable/glitter/blue{
-	desc = "Мне он кажется необычным блеском.";
+	desc = "По-моему, это просто нарядные блёстки.";
 	name = "icy wind"
 	},
 /turf/open/floor/plating/asteroid/snow,
@@ -4526,7 +4526,7 @@
 /area/awaymission/cabin)
 "lA" = (
 /obj/effect/decal/cleanable/glitter/blue{
-	desc = "Мне он кажется необычным блеском.";
+	desc = "По-моему, это просто нарядные блёстки.";
 	name = "icy wind"
 	},
 /obj/effect/decal/remains/xeno/larva,
@@ -4535,7 +4535,7 @@
 "lB" = (
 /obj/structure/statue/snow/snowman{
 	anchored = 1;
-	desc = "Вы ведь не внимательно изучали каждого снеговика, чтобы увидеть, отличается ли их описание, не так ли?"
+	desc = "Ты ведь не стал всерьёз осматривать каждого снеговика, проверяя, отличается ли его описание?"
 	},
 /turf/open/floor/plating/asteroid/snow,
 /area/awaymission/cabin/caves)
@@ -4550,7 +4550,7 @@
 /area/awaymission/cabin/lumbermill)
 "lD" = (
 /obj/structure/ladder/unbreakable/rune{
-	desc = "Я хочу выбраться из этого фестиваля привидений.";
+	desc = "Хочу выбраться из этого царства ужаса.";
 	icon_state = "hierophant";
 	id = "GETMEOUTOFHEREYOUFUCKS";
 	name = "\improper Emergency Escape Rune"
@@ -4642,7 +4642,7 @@
 	},
 /obj/item/clothing/under/rank/security/officer/spacepol{
 	armor = list("melee" = 2, "bullet" = 0, "laser" = 0, "energy" = 0, "bomb" = 0, "bio" = 0, "rad" = 0, "fire" = 10, "acid" = 10);
-	desc = "Любой, кто наслаждается временем, работая в мегакорпорации, планетарном правительстве или банде пиратов, находится под юрисдикцией полиции веселья."
+	desc = "Любой, кому весело во время работы в мегакорпорации, планетарном правительстве или банде пиратов, подпадает под юрисдикцию полиции веселья."
 	},
 /obj/item/clothing/head/helmet/sec,
 /turf/open/floor/plasteel/dark,
@@ -4664,7 +4664,7 @@
 /area/awaymission/cabin/lumbermill)
 "lR" = (
 /obj/structure/closet/crate/wooden{
-	desc = "Надо знать, что ждет внутри! Может ли это быть тайный тайник с сокровищами или смертоносное орудие греха?";
+	desc = "Надо узнать, что ждёт внутри! Тайник с сокровищами или смертоносное орудие греха?";
 	name = "wooden box"
 	},
 /obj/item/paper{
@@ -4682,7 +4682,7 @@
 /area/awaymission/cabin/caves/sovietcave)
 "lT" = (
 /turf/closed/indestructible/fakedoor{
-	desc = "Серьезно, я не могу нарисовать для вас весь советский бункер и новый ландшафт. Вы не можете пройти мимо этого.";
+	desc = "Серьёзно, я не могу нарисовать для вас целый советский бункер и новый ландшафт. Через это не пройти.";
 	name = "Soviet Hatch"
 	},
 /area/awaymission/cabin/caves/sovietcave)
@@ -4788,7 +4788,7 @@
 /area/awaymission/cabin/caves)
 "mg" = (
 /mob/living/simple_animal/hostile/bear/russian{
-	desc = "Он будет держать линию против тебя!";
+	desc = "Он будет держать оборону против тебя!";
 	light_range = 3;
 	melee_damage_upper = 25;
 	name = "Artyom";
@@ -4950,7 +4950,7 @@
 "mx" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/cobweb/cobweb2{
-	desc = "Нет, у паутины нет никаких секретов. Ради бога."
+	desc = "Нет, в паутине нет никаких секретов. Да ёб твою мать."
 	},
 /turf/open/floor/mineral/plastitanium/red{
 	name = "soviet floor"
@@ -4959,7 +4959,7 @@
 "my" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/item/gun/ballistic/automatic/surplus{
-	desc = "Используются боеприпасы калибра 10 мм, а его громоздкая рама предотвращает стрельбу одной рукой. На ложе выгравировано слово CHEKOV.";
+	desc = "Использует патроны калибра 10 мм, а громоздкая конструкция не позволяет стрелять одной рукой. На прикладе выгравировано слово CHEKOV.";
 	name = "chekov's rifle"
 	},
 /turf/open/floor/mineral/plastitanium/red{
@@ -4997,7 +4997,7 @@
 /area/awaymission/cabin/caves)
 "mD" = (
 /obj/structure/closet/crate/wooden{
-	desc = "Надо знать, что ждет внутри! Может ли это быть тайный тайник с сокровищами или смертоносное орудие греха?";
+	desc = "Надо узнать, что ждёт внутри! Тайник с сокровищами или смертоносное орудие греха?";
 	name = "wooden box"
 	},
 /obj/item/fakeartefact,
@@ -5028,7 +5028,7 @@
 /area/awaymission/cabin/caves)
 "mH" = (
 /mob/living/simple_animal/hostile/skeleton/ice{
-	desc = "Оживший скелет, покрытый толстым слоем естественного льда. Очевидно сказать, что они выглядят очень медленными.";
+	desc = "Оживший скелет, покрытый толстым слоем природного льда. Очевидно, что двигается он очень медленно.";
 	maxHealth = 20;
 	melee_damage_lower = 5;
 	melee_damage_upper = 5;
@@ -5051,7 +5051,7 @@
 /area/awaymission/cabin/caves)
 "mK" = (
 /turf/closed/indestructible/fakedoor{
-	desc = "Серьезно, ты не сможешь пройти мимо этого.";
+	desc = "Серьёзно, через это не пройти.";
 	name = "Soviet Hatch"
 	},
 /area/awaymission/cabin/caves/sovietcave)
@@ -5059,7 +5059,7 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "СТО ДЕСЯТЬ ПРОЦЕНТОВ РЕАЛЬНО.";
+	desc = "НА СТО ДЕСЯТЬ ПРОЦЕНТОВ НАСТОЯЩИЙ.";
 	id = "whatkindofnerdusesmapmakertocheattheirwaytoateleportrune";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -5095,7 +5095,7 @@
 /area/awaymission/cabin/caves)
 "mQ" = (
 /obj/structure/closet/crate/wooden{
-	desc = "Надо знать, что ждет внутри! Может ли это быть тайный тайник с сокровищами или смертоносное орудие греха?";
+	desc = "Надо узнать, что ждёт внутри! Тайник с сокровищами или смертоносное орудие греха?";
 	name = "wooden box"
 	},
 /obj/item/fakeartefact,
@@ -5121,7 +5121,7 @@
 /area/awaymission/cabin/caves/sovietcave)
 "mT" = (
 /mob/living/simple_animal/hostile/skeleton/ice{
-	desc = "Оживший скелет, покрытый толстым слоем естественного льда. Очевидно сказать, что они выглядят очень медленными.";
+	desc = "Оживший скелет, покрытый толстым слоем природного льда. Очевидно, что двигается он очень медленно.";
 	maxHealth = 20;
 	melee_damage_lower = 5;
 	melee_damage_upper = 5;
@@ -5155,7 +5155,7 @@
 /area/awaymission/cabin/caves)
 "mZ" = (
 /obj/item/key{
-	desc = "Маленький серый ключ, предназначенный для размещения внутри автомобиля. Кроме этого в этом ключе вообще нет ничего особенного.";
+	desc = "Небольшой серый ключ от транспортного средства. Больше в этом ключе нет ничего особенного.";
 	name = "ATV key"
 	},
 /obj/effect/decal/remains/human{
@@ -5189,7 +5189,7 @@
 /area/awaymission/cabin/caves)
 "nd" = (
 /turf/closed/indestructible/fakedoor{
-	desc = "Я думаю, что домофон может открыть дверь.";
+	desc = "Думаю, интерком может открыть дверь.";
 	name = "Hallway Y8"
 	},
 /area/awaymission/cabin/caves/mountain)
@@ -5204,7 +5204,7 @@
 /area/awaymission/cabin/caves/mountain)
 "ng" = (
 /turf/closed/indestructible/fakedoor{
-	desc = "Эх, я все равно не думаю, что пытаться пройти мимо этого стоит.";
+	desc = "Эх, всё равно не думаю, что стоит пытаться пройти через это.";
 	name = "Flood Gate"
 	},
 /area/awaymission/cabin/caves/mountain)
@@ -5249,7 +5249,7 @@
 "nn" = (
 /turf/open/indestructible/binary{
 	density = 1;
-	desc = "Нет, я не переживу этого.";
+	desc = "Нет, я через это не пойду.";
 	icon = 'icons/misc/beach.dmi';
 	icon_state = "water";
 	name = "dirty water"
@@ -5436,7 +5436,7 @@
 	color = "#5772E0";
 	cultist_desc = "The snowman council will now decide your fate.";
 	cultist_name = "The Snowman Council Rune";
-	desc = "Странная коллекция символов, нарисованных в чем-то похожем на замерзшую воду. Несмотря на причудливую постановку, руна выглядит довольно обыденной, что делает ее недостойной перевода.";
+	desc = "Странный набор символов, нарисованных чем-то похожим на замёрзшую воду. Несмотря на затейливую постановку, руна кажется вполне заурядной и не заслуживает перевода.";
 	icon_state = "2";
 	invocation = "Frosty the Snowman was a jolly happy soul with a corncob pipe and a button nose and his eyes made out of coal!";
 	invoke_damage = 60;
@@ -5679,7 +5679,7 @@
 /area/awaymission/cabin)
 "LJ" = (
 /obj/effect/decal/cleanable/glitter/blue{
-	desc = "Мне он кажется необычным блеском.";
+	desc = "По-моему, это просто нарядные блёстки.";
 	name = "icy wind"
 	},
 /obj/effect/decal/cleanable/shreds,
@@ -5714,7 +5714,7 @@
 /area/awaymission/cabin)
 "TZ" = (
 /obj/structure/closet/crate/wooden{
-	desc = "Надо знать, что ждет внутри! Может ли это быть тайный тайник с сокровищами или смертоносное орудие греха?";
+	desc = "Надо узнать, что ждёт внутри! Тайник с сокровищами или смертоносное орудие греха?";
 	name = "wooden box"
 	},
 /obj/item/fakeartefact,

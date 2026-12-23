@@ -337,7 +337,7 @@
 
 /obj/item/organ/cyberimp/brain/berserker
 	name = "Berserker implant"
-	desc = "Боевой имплант, который наполняет систему пользователя стимуляторами, значительно улучшая рукопашный бой за счет временного отключения использования оружия дальнего боя. Занимает тот же слот, что и Сандевистан, заменяя его."
+	desc = "Боевой имплант, насыщающий организм носителя стимуляторами. Значительно повышает эффективность ближнего боя, временно лишая возможности пользоваться дальнобойным оружием. Занимает тот же слот, что и Сандевистан, заменяя его."
 	slot = ORGAN_SLOT_BRAIN_SANDEVISTAN
 	icon_state = "moore_berserker"
 	actions_types = list(/datum/action/item_action/organ_action/use)
@@ -489,7 +489,7 @@
 
 /obj/item/melee/implantarmblade
 	name = "Mantis blade"
-	desc = "Лезвие, предназначенное для того, чтобы его можно было спрятать под кожей. Мозг напрямую связан с этим плохим парнем, что позволяет ему начать действовать."
+	desc = "Клинок, скрытый прямо под кожей. Эта опасная штука напрямую связана с мозгом и готова прийти в действие по мысленной команде."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	lefthand_file = 'icons/mob/inhands/weapons/melee_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/melee_righthand.dmi'
@@ -526,7 +526,7 @@
 
 /obj/item/melee/implantmonostring
 	name = "Monowire"
-	desc = "Почти невидимая мономолекулярная нить, идеально подходящая для разрезания плоти с хирургической точностью. Можно наброситься на удаленные цели или обернуть вокруг шеи ничего не подозревающей жертвы."
+	desc = "Почти невидимая мономолекулярная нить, идеально подходящая для разрезания плоти с хирургической точностью. Ею можно хлестать по удалённым целям или обвить шею ничего не подозревающей жертвы."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	lefthand_file = 'icons/mob/inhands/weapons/melee_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/melee_righthand.dmi'

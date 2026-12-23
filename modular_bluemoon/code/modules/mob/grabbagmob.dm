@@ -26,7 +26,7 @@
 
 /mob/living/simple_animal/hostile/syndicate/ranged/smg/anthro
 	name = "Syndicate Rapid Gunnder"
-	desc = "Член Синдиката, человек-мотыль, владеющий пистолетом-пулеметом."
+	desc = "Человек-мотылёк из Синдиката, вооружённый пистолетом-пулемётом."
 	icon = 'modular_bluemoon/icons/mob/newmobs.dmi'
 	icon_state = "syndimoth"
 	icon_living = "syndimoth"
@@ -422,7 +422,7 @@
 
 /mob/living/simple_animal/hostile/evilborg/roomba
 	name = "Malfunctioning Roomba Cyborg"
-	desc = "Roomba, взломанная или неисправная – Ой, моя нога!"
+	desc = "Робот-пылесос Roomba, взломанный или неисправный. АЙ, МОЯ НОГА!"
 	icon = 'modular_bluemoon/icons/mob/newmobs.dmi'
 	icon_state = "evilbotroomba"
 	icon_living = "evilbotroomba"

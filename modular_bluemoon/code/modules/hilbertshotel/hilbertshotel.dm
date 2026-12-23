@@ -699,7 +699,7 @@
 //Turfs and Areas
 /turf/closed/indestructible/hotelwall
 	name = "hotel wall"
-	desc = "Стена, предназначенная для защиты безопасности гостей отеля."
+	desc = "Стена, обеспечивающая безопасность гостей отеля."
 	icon_state = "hotelwall"
 	canSmoothWith = list(/turf/closed/indestructible/hotelwall)
 	explosion_block = INFINITY
@@ -842,7 +842,7 @@
 
 /datum/action/peepholeCancel
 	name = "Cancel View"
-	desc = "Хватит смотреть в глазок блюспейса."
+	desc = "Хватит подглядывать в блюспейс-глазок."
 	button_icon_state = "cancel_peephole"
 
 /datum/action/peepholeCancel/Trigger()

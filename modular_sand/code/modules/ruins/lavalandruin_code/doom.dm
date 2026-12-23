@@ -22,7 +22,7 @@
 
 /obj/item/reagent_containers/glass/beaker/synthflesh/healthvial
 	name = "health potion"
-	desc = "+1% здоровья. Можно распылять для лечения физических повреждений и ожогов."
+	desc = "+1% здоровья. Можно вылить на тело для лечения физических повреждений и ожогов."
 	color = "#0000FF"
 	light_power = 1
 	light_range = 2

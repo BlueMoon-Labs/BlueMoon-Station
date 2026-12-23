@@ -6,7 +6,7 @@
 
 /obj/item/clothing/under/plasmaman/bitrunner
 	name = "bitrunner envirosuit"
-	desc = "Энвирокостюм, специально разработанный для плазмаменов с плохой осанкой."
+	desc = "Герметичный костюм, специально разработанный для плазмаменов с плохой осанкой."
 	icon_state = "bitrunner_envirosuit"
 	item_state = "bitrunner_envirosuit"
 
@@ -30,7 +30,7 @@
 
 /obj/item/clothing/under/plasmaman/chaplain
 	name = "chaplain's plasma envirosuit"
-	desc = "Энвирокостюм, специально созданный только для самых набожных из плазмаменов."
+	desc = "Герметичный костюм, специально созданный лишь для самых набожных плазмаменов."
 	icon_state = "chap_envirosuit"
 	item_state = "chap_envirosuit"
 
@@ -48,7 +48,7 @@
 
 /obj/item/clothing/under/plasmaman/botany
 	name = "botany envirosuit"
-	desc = "Зелено-синий экокостюм, предназначенный для защиты плазмаменов от мелких повреждений, связанных с растениями."
+	desc = "Зелёно-синий герметичный костюм для защиты плазмаменов от мелких травм при работе с растениями."
 	icon_state = "botany_envirosuit"
 	item_state = "botany_envirosuit"
 
@@ -69,13 +69,13 @@
 
 /obj/item/clothing/under/plasmaman/mime
 	name = "mime envirosuit"
-	desc = "Это не очень красочно."
+	desc = "Особой красочностью не отличается."
 	icon_state = "mime_envirosuit"
 	item_state = "mime_envirosuit"
 
 /obj/item/clothing/under/plasmaman/clown
 	name = "clown envirosuit"
-	desc = "<i>'ГОНК!'</i>"
+	desc = "<i>'ХОНК!'</i>"
 	icon_state = "clown_envirosuit"
 	item_state = "clown_envirosuit"
 

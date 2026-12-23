@@ -85,7 +85,7 @@
 // Ebi Hosomaki
 /obj/item/reagent_containers/food/snacks/shrimp_sushi
 	name = "Ebi Hosomaki"
-	desc = "Небольшой цилиндр риса и морских водорослей, завернутый вокруг жареных креветок."
+	desc = "Небольшой ролл из риса и водорослей с жареной креветкой внутри."
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "shrimp_sushi"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/protein = 2, /datum/reagent/consumable/nutriment/vitamin = 2)
@@ -98,7 +98,7 @@
 // Shrimp Onigiri
 /obj/item/reagent_containers/food/snacks/shrimp_onigiri
 	name = "Shrimp Onigiri"
-	desc = "Креветки в рисовых шариках с гарниром из морских водорослей."
+	desc = "Креветка в рисовом шарике, украшенном водорослями."
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "shrimp_onigiri"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/protein = 2, /datum/reagent/consumable/nutriment/vitamin = 2)

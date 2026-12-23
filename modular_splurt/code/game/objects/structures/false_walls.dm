@@ -1,6 +1,6 @@
 /obj/structure/falsewall/wood/shadow
 	name = "shadow wall"
-	desc = "Стена с обшивкой из темного дерева."
+	desc = "Стена с обшивкой из теневого дерева."
 	icon = 'modular_splurt/icons/turf/walls/wall_shadow.dmi'
 	icon_state = "shadow"
 	mineral = /obj/item/stack/sheet/mineral/wood/shadow

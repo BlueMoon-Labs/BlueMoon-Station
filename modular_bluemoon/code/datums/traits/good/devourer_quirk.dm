@@ -90,7 +90,7 @@
 
 /datum/action/innate/vomit
 	name = "Vomit"
-	desc = "Выбросьте из организма немного переваренной пищи."
+	desc = "Изрыгнуть немного переваренной пищи."
 	icon_icon = 'icons/mob/actions/actions_xeno.dmi'
 	button_icon_state = "alien_barf"
 

@@ -158,7 +158,7 @@
 
 /obj/item/clothing/shoes/jackboots
 	name = "jackboots"
-	desc = "Сапоги бренда НаноТрейзен для всех ваших потребностей, связанных с ботфортами. От настоящего боя до крутых тактических ролевых игр — удовлетворение гарантировано."
+	desc = "Сапоги бренда НаноТрейзен для всех ваших потребностей, связанных с сапогами. От настоящего боя до крутых тактических ролевых игр — удовлетворение гарантировано."
 	icon_state = "jackboots"
 	lefthand_file = 'icons/mob/inhands/equipment/security_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/security_righthand.dmi'
@@ -296,7 +296,7 @@
 
 /obj/item/clothing/shoes/griffin
 	name = "griffon boots"
-	desc = "Пара костюмированных ботинок, сделанных по мотивам птичьих когтей."
+	desc = "Пара ботинок для маскарадного костюма в форме птичьих лап с когтями."
 	icon_state = "griffinboots"
 	pocket_storage_component_path = /datum/component/storage/concrete/pockets/shoes
 	lace_time = 8 SECONDS
@@ -622,7 +622,7 @@
 
 /obj/item/clothing/shoes/phantom
 	name = "phantom shoes"
-	desc = "Отлично подходит, когда вам нужно сделать крутые яркие сальто."
+	desc = "Отлично подходят, когда вам нужно сделать крутые эффектные сальто."
 	icon_state = "phantom_shoes"
 	item_state = "phantom_shoes"
 	mutantrace_variation = STYLE_DIGITIGRADE

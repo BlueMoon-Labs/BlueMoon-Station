@@ -7,7 +7,7 @@
 
 /obj/structure/closet/cardboard/agent
 	name = "inconspicious box"
-	desc = "Это настолько нормально, что вы не замечали этого раньше."
+	desc = "Это настолько заурядно, что вы раньше даже не замечали."
 	icon_state = "agentbox"
 	max_integrity = 1
 	use_mob_movespeed = TRUE

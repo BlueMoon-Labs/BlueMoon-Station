@@ -70,7 +70,7 @@ GLOBAL_LIST_INIT(uplink_items, subtypesof(/datum/uplink_item))
 		A.category = category_name
 		A.cost = max(round(A.cost * discount),1)
 		A.name += " ([round(((initial(A.cost)-A.cost)/initial(A.cost))*100)]% off!)"
-		A.desc += " Обычно стоит [initial(A.cost)] CR. Все продажи окончательные. [pick(disclaimer)]"
+		A.desc += " Обычная цена: [initial(A.cost)] CR. Возврату и обмену не подлежит. [pick(disclaimer)]"
 		A.item = I.item
 
 		uplink_items[category_name][A.name] = A

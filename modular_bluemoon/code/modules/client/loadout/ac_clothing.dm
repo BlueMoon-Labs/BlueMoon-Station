@@ -30,7 +30,7 @@
 
 /obj/item/clothing/suit/toggle/captains_parade/hos_formal/ac
 	name = "AC Armored Coat"
-	desc = "Пальто для престижного Наёмника в ЧВК Адамас Каттус."
+	desc = "Пальто для уважаемого наёмника ЧВК «Адамас Каттус»."
 	icon = 'modular_bluemoon/icons/obj/clothing/ac_clothing.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/ac_clothing.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/ac_clothing.dmi'
@@ -62,12 +62,12 @@
 
 /obj/item/clothing/under/rank/security/officer/ac/ac_cassuit
 	name = "AC Casual Uniform"
-	desc= "Повседневный костюм для спецопераций для наемников в Адамасе Каттусе."
+	desc= "Повседневный костюм для спецопераций наёмников «Адамас Каттус»."
 	icon_state = "ac_uni"
 
 /obj/item/clothing/under/rank/security/officer/ac/ac_casski
 	name = "AC Casual Skirt"
-	desc= "Повседневная юбка для спецопераций для Наёмников в Адамасе Каттусе."
+	desc= "Повседневная юбка для спецопераций наёмников «Адамас Каттус»."
 	icon_state = "ac_uni_skirt"
 
 /obj/item/clothing/suit/toggle/captains_parade/hos_formal/ac/invisible

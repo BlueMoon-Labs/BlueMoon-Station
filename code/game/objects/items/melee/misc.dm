@@ -61,7 +61,7 @@
 
 /obj/item/melee/chainofcommand
 	name = "Chain Of Command"
-	desc = "Инструмент, используемый великими людьми, чтобы успокоить пенящиеся массы."
+	desc = "Инструмент великих людей для усмирения беснующихся масс."
 	icon_state = "chain"
 	item_state = "chain"
 	lefthand_file = 'icons/mob/inhands/weapons/melee_lefthand.dmi'
@@ -252,7 +252,7 @@
 
 /obj/item/melee/rapier
 	name = "Plastitanium Rapier"
-	desc = "Тонкое лезвие из пластитана с алмазным наконечником. Похоже, он покрыт стойким слоем неизвестного вещества."
+	desc = "Тонкий клинок из пластитана с алмазным остриём. Похоже, он покрыт стойким слоем неизвестного вещества."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "rapier"
 	item_state = "rapier"
@@ -573,7 +573,7 @@
   */
 /obj/item/melee/classic_baton/ntcane
 	name = "Fancy Cane"
-	desc = "Трость со специальной гравировкой. Кажется, он хорошо подходит для отражения нападавших..."
+	desc = "Трость с особой гравировкой. Похоже, она хорошо подходит для отпора нападающим..."
 	icon_state = "cane_nt"
 	item_state = "cane_nt"
 	item_flags = ITEM_CAN_PARRY | NEEDS_PERMIT
@@ -612,7 +612,7 @@
 
 /obj/item/melee/classic_baton/telescopic/contractor_baton
 	name = "contractor baton"
-	desc = "Компактная специализированная дубинка, предназначенная для подрядчиков Синдиката. Наносит легкий электрический шок на цели."
+	desc = "Компактная специализированная дубинка контрактников Синдиката. Поражает цели слабыми электрическими разрядами."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "contractor_baton_0"
 	lefthand_file = 'icons/mob/inhands/weapons/melee_lefthand.dmi'
@@ -647,7 +647,7 @@
 
 /obj/item/melee/supermatter_sword
 	name = "supermatter sword"
-	desc = "На станции, полной плохих идей, это может быть просто худшим."
+	desc = "На станции, полной плохих идей, эта вполне может оказаться худшей."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "supermatter_sword"
 	item_state = "supermatter_sword"
@@ -734,7 +734,7 @@
 
 /obj/item/melee/curator_whip
 	name = "curator's whip"
-	desc = "Несколько эксцентричный и устаревший, он до сих пор адски жалит, когда его ударяют."
+	desc = "Несколько эксцентричный и устаревший, он всё ещё причиняет адскую боль при ударе."
 	icon_state = "whip"
 	item_state = "chain"
 	lefthand_file = 'icons/mob/inhands/weapons/melee_lefthand.dmi'
@@ -862,13 +862,13 @@
 	playsound(src,'sound/items/welder2.ogg',50,1)
 	held_sausage.add_atom_colour(rgb(103,63,24), FIXED_COLOUR_PRIORITY)
 	held_sausage.name = "[target.name]-roasted [held_sausage.name]"
-	held_sausage.desc = "[held_sausage.desc] Он был идеально приготовлен на \a [target]."
+	held_sausage.desc = "[held_sausage.desc] Приготовлено до совершенства на \a [target]."
 	held_sausage.roasted = TRUE
 	update_icon()
 
 /obj/item/melee/cleric_mace
 	name = "cleric mace"
-	desc = "Внук клуба, но дедушка бейсбольной биты. Чаще всего использовался священными орденами в прошлые дни."
+	desc = "Внук дубины и дедушка бейсбольной биты. В былые времена особенно почитался религиозными орденами."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "mace_greyscale"
 	item_state = "mace_greyscale"

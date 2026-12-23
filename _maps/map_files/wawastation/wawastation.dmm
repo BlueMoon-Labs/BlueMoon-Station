@@ -826,7 +826,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/ai_monitored/turret_protected/ai)
@@ -1519,7 +1519,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/freezer/coldroom,
 /area/service/kitchen/coldroom)
@@ -9066,7 +9066,7 @@
 /area/service/hydroponics)
 "cpN" = (
 /obj/machinery/disposal/bin{
-	desc = "Пневматическая установка для утилизации отходов. Этот ведет в космос!";
+	desc = "Пневматическая установка утилизации отходов. Эта ведёт в космос!";
 	name = "deathsposal unit"
 	},
 /obj/effect/turf_decal/stripes/yellow/end,
@@ -14599,7 +14599,7 @@
 /area/maintenance/department/medical/central)
 "dMg" = (
 /obj/structure/showcase/machinery/oldpod{
-	desc = "Старый шпал марки NT, выведенный из эксплуатации после инцидента с ацетатом свинца. Ни одно функциональное оборудование не осталось внутри.";
+	desc = "Старый слипер с логотипом НТ, выведенный из эксплуатации после инцидента с ацетатом свинца. Внутри не осталось рабочего оборудования.";
 	name = "decommissioned sleeper"
 	},
 /obj/effect/decal/cleanable/blood/old,
@@ -15576,7 +15576,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/dark,
 /area/science/server)
@@ -21230,7 +21230,7 @@
 	},
 /obj/item/paper{
 	name = "Genpop - Inmate Processing and You";
-	desc = "Красиво сложенный документ, объясняющий, как пользоваться шкафчиком и системой хранения Genpop.";
+	desc = "Аккуратно сложенная инструкция по использованию шкафчика Genpop и системы помещения в бриг.";
 	default_raw_text = "<center><b>INSTRUCTIONAL GUIDE TO PROCESSING NEW INMATES</b></center><br>To process inmates through this genpop system, please see the below described lists to proper processing procedures:<br>1. Swipe new prisoner ID on a genpop locker to link them together. Store the inmate's equipment in this locker.<br>2. Swipe your ID on the prisoner ID and assign a time for their sentencing. Attach ID to inmate.<br>3. Process inmate through the labeled security gate, either willingly or by force. This will activate the timer on their card and start their sentencing.<br>4. Once their sentence is over, their ID will allow them to pass through the gate once again and they will be able to freely collect their belongings.<br>5. Escort the newly ex-inmate out through the front brig doors back out into the station."
 	},
 /turf/open/floor/plasteel/dark/textured,
@@ -21298,7 +21298,7 @@
 "fzd" = (
 /obj/vehicle/sealed/mecha/working/ripley{
 	name = "APLU Big Bess";
-	desc = "Больной, старый, перепрофилированный грузовой самосвал."
+	desc = "Старый разваливающийся грузовой транспорт, переделанный под новые задачи."
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/siding/brown{
@@ -22366,7 +22366,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "Знак, предупреждающий об опасных частицах или газах в воздухе и предписывающий носить внутренние средства.";
+	desc = "Знак предупреждает об опасных частицах или газах в воздухе и предписывает пользоваться автономной системой дыхания.";
 	pixel_y = -32
 	},
 /turf/open/floor/engine,
@@ -23337,7 +23337,7 @@
 /obj/item/restraints/handcuffs,
 /obj/machinery/computer/security/telescreen{
 	name = "security camera monitor";
-	desc = "Телекран, который подключается к сети камер станции.";
+	desc = "Телеэкран, подключённый к сети камер станции.";
 	network = list("ss13");
 	pixel_x = -32
 	},
@@ -26603,7 +26603,7 @@
 	},
 /obj/structure/window,
 /obj/machinery/elevator_control_panel/directional/east{
-	desc = "Небольшая панель управления, используемая для перемещения кухонного кухонного лифта вверх и вниз.";
+	desc = "Небольшая панель управления, поднимающая и опускающая кухонный подъёмник.";
 	linked_elevator_id = "dumbwaiter_lift";
 	name = "Dumbwaiter Control Panel";
 	preset_destination_names = list("2"="Kitchen","3"="Hydroponics")
@@ -26868,7 +26868,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/science/xenobio,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/glass/reinforced,
 /area/science/xenobiology)
@@ -27575,7 +27575,7 @@
 	pixel_y = 32;
 	icon_state = "psychology";
 	name = "Psychology sign";
-	desc = "Табличка, обозначающая место, где работает психолог. Вероятно, они помогут вам разобраться в голове."
+	desc = "Табличка у кабинета психолога. Возможно, там помогут привести мысли в порядок."
 	},
 /obj/effect/turf_decal/trimline/blue/filled/line{
 	dir = 1
@@ -30116,7 +30116,7 @@
 /area/maintenance/department/science)
 "hRR" = (
 /obj/machinery/elevator_control_panel/directional/east{
-	desc = "Небольшая панель управления, используемая для перемещения кухонного кухонного лифта вверх и вниз.";
+	desc = "Небольшая панель управления, поднимающая и опускающая кухонный подъёмник.";
 	linked_elevator_id = "dumbwaiter_lift";
 	name = "Dumbwaiter Control Panel";
 	preset_destination_names = list("2"="Kitchen","3"="Hydroponics")
@@ -30720,7 +30720,7 @@
 "ibV" = (
 /obj/machinery/pdapainter,
 /obj/item/toy/plush/bm/rouny{
-	desc = "ЭТО ерунда.";
+	desc = "ВОТ это руни.";
 	name = "rouny plushie";
 	pixel_y = 18
 	},
@@ -32611,7 +32611,7 @@
 /mob/living/simple_animal/pet/dog/pug{
 	name = "McGriff";
 	real_name = "McGriff";
-	desc = "Эта собака может сказать, что здесь что-то пахнет, и это ПРЕСТУПЛЕНИЕ!"
+	desc = "Этот пёс чует, что здесь чем-то пахнет, и это ПРЕСТУПЛЕНИЕ!"
 	},
 /obj/machinery/button/flasher{
 	id = "control1";
@@ -33352,7 +33352,7 @@
 "iLa" = (
 /obj/structure/table/wood/fancy/orange,
 /obj/machinery/coffeemaker/impressa{
-	desc = "Кофеварка Impressa Modello 5 промышленного класса из линейки кофеварок премиум-класса Piccionaia Home Appliances. Делает кофе из свежевысушенных цельных зерен. Думаю, сюда уходит весь налог на груз.";
+	desc = "Кофеварка Impressa Modello 5 промышленного класса из премиальной линейки Piccionaia Home Appliances. Варит кофе из свежевысушенных цельных зёрен. Видимо, сюда уходит весь грузовой налог.";
 	pixel_x = 6;
 	pixel_y = 6
 	},
@@ -33371,7 +33371,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/science/xenobio,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel,
 /area/science/xenobiology)
@@ -35442,7 +35442,7 @@
 /area/science/research)
 "jrA" = (
 /obj/machinery/disposal/bin{
-	desc = "Пневматическая установка для утилизации отходов. Этот ведет в космос!";
+	desc = "Пневматическая установка утилизации отходов. Эта ведёт в космос!";
 	name = "deathsposal unit"
 	},
 /obj/effect/turf_decal/tile/green/half/contrasted{
@@ -41074,7 +41074,7 @@
 /area/service/hydroponics/garden)
 "kJM" = (
 /obj/machinery/disposal/bin{
-	desc = "Пневматическая установка для утилизации отходов. Этот ведет в космос!";
+	desc = "Пневматическая установка утилизации отходов. Эта ведёт в космос!";
 	name = "deathsposal unit"
 	},
 /obj/effect/turf_decal/stripes/yellow/end{
@@ -51928,7 +51928,7 @@
 	icon = 'icons/obj/stationobjs.dmi';
 	icon_state = "minibar";
 	name = "skeletal minibar";
-	desc = "Погремите меня, выпивка!"
+	desc = "Разрази мою выпивку!"
 	},
 /obj/item/storage/fancy/candle_box,
 /turf/open/floor/engine/cult,
@@ -57777,7 +57777,7 @@
 /obj/item/target/syndicate,
 /obj/item/target/syndicate,
 /obj/structure/closet/crate/secure{
-	desc = "Безопасный ящик, содержащий различные материалы для создания индивидуального испытательного полигона.";
+	desc = "Защищённый ящик с различными материалами для обустройства собственного испытательного полигона.";
 	name = "Firing Range Gear Crate";
 	req_access_txt = "47"
 	},
@@ -63589,7 +63589,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "Знак, предупреждающий об опасных частицах или газах в воздухе и предписывающий носить внутренние средства.";
+	desc = "Знак предупреждает об опасных частицах или газах в воздухе и предписывает пользоваться автономной системой дыхания.";
 	pixel_y = 32
 	},
 /turf/open/floor/engine,
@@ -64754,7 +64754,7 @@
 /mob/living/simple_animal/hostile/carp/pet_carp{
 	name = "Lia";
 	real_name = "Lia";
-	desc = "Неудачный эксперимент НаноТрейзен по созданию технологии вооружения карпа. Этот совсем не устрашающий карп теперь служит любимцем начальника службы безопасности."
+	desc = "Неудачный эксперимент НаноТрейзен по превращению карпов в оружие. Этот не слишком устрашающий карп теперь служит питомцем главы службы безопасности."
 	},
 /turf/open/floor/carpet/red,
 /area/command/heads_quarters/hos)
@@ -68588,7 +68588,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/dark/telecomms,
 /area/tcommsat/server)
@@ -68648,7 +68648,7 @@
 "sef" = (
 /obj/effect/turf_decal/tile/dark_red/opposingcorners,
 /obj/machinery/chem_master/condimaster{
-	desc = "Выглядит как подделка химика. Возможно, пригодится для разделения жидкостей при точном смешивании напитков. Также дозирует приправы.";
+	desc = "Похоже на подделку химмастера. Может пригодиться для точного смешивания напитков и разделения жидкостей. Также выдаёт приправы.";
 	name = "HoochMaster Deluxe"
 	},
 /obj/machinery/button/door/directional/west{
@@ -71626,7 +71626,7 @@
 /obj/machinery/duct,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/white,
 /area/medical/coldroom)
@@ -73019,7 +73019,7 @@
 /obj/structure/sign/warning{
 	icon_state = "yessmoking";
 	name = "YES SMOKING sign";
-	desc = "Предупреждающий знак с надписью «ДА КУРИТЬ».";
+	desc = "Предупреждающий знак с надписью «ДА, КУРИТЬ».";
 	pixel_x = -32
 	},
 /obj/item/cigbutt,
@@ -75384,7 +75384,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/freezer/coldroom,
 /area/service/kitchen/coldroom)
@@ -76337,7 +76337,7 @@
 	},
 /mob/living/simple_animal/bot/secbot/beepsky{
 	name = "Officer Beepsky";
-	desc = "Это офицер Бипски! Он оснащен картошкой и порцией виски, а также имеет более прочное усиленное шасси.";
+	desc = "Это офицер Бипски! Работает на картошке и рюмке виски, да ещё и оснащён усиленным шасси.";
 	health = 45;
 	maxHealth = 45
 	},
@@ -77608,7 +77608,7 @@
 /area/hallway/primary/central)
 "uvq" = (
 /obj/machinery/chem_master/condimaster{
-	desc = "Используется для отделения жидкостей – полезен для очистки растительных экстрактов. Также дозирует приправы.";
+	desc = "Используется для разделения жидкостей — полезно при очистке растительных экстрактов. Также выдаёт приправы.";
 	name = "SapMaster XP"
 	},
 /obj/effect/turf_decal/tile/blue{
@@ -82249,7 +82249,7 @@
 /area/science/robotics/lab)
 "vJY" = (
 /obj/structure/sign/warning/securearea{
-	desc = "Предупреждающий знак с надписью «ПОЛИГОН БОМБ».";
+	desc = "Предупреждающий знак с надписью «ПОЛИГОН ДЛЯ ИСПЫТАНИЯ БОМБ».";
 	name = "BOMB RANGE"
 	},
 /turf/closed/wall,
@@ -82456,7 +82456,7 @@
 /obj/structure/sign/warning{
 	icon_state = "radshelter";
 	name = "RADSTORM SHELTER sign";
-	desc = "Предупреждающий знак с надписью «RADSTORM SHELTER».";
+	desc = "Предупреждающий знак с надписью «УКРЫТИЕ ОТ РАДИАЦИОННОЙ БУРИ».";
 	pixel_x = -32
 	},
 /obj/effect/turf_decal/trimline/blue/filled/line{
@@ -87433,7 +87433,7 @@
 /obj/machinery/duct,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Легкие и воздухонепроницаемые пластиковые клапаны сохраняют холод в холодном помещении, а тепло в теплом."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plating,
 /area/maintenance/department/medical/central)

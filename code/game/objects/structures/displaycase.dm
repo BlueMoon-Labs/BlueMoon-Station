@@ -565,5 +565,5 @@
 		trigger_alarm() //In case it's given an alarm anyway.
 
 /obj/structure/displaycase/forsale/kitchen
-	desc = "Витрина со сканером ID-карты. Используйте свой идентификатор для покупки содержимого. Предназначен для бармена и шеф-повара."
+	desc = "Витрина со считывателем ID-карт. Используйте свою ID-карту для покупки содержимого. Предназначена для бармена и шеф-повара."
 	req_one_access = list(ACCESS_KITCHEN, ACCESS_BAR)

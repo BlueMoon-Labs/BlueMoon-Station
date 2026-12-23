@@ -3,7 +3,7 @@
 
 /obj/item/access_key
 	name = "access key ring"
-	desc = "Брелок для ключей со звуковым сигналом, позволяющим ключам менять форму в зависимости от того, к какому отделу он имеет доступ."
+	desc = "Кольцо для ключей с пищалкой, позволяющее ключам менять форму в зависимости от того, к какому отделу они дают доступ."
 	icon_state = "access_key"
 	icon = 'icons/obj/janitor.dmi'
 	hitsound = 'sound/items/rattling_keys_attack.ogg'

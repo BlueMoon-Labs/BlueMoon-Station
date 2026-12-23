@@ -202,7 +202,7 @@
 "bD" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	name = "Broken Computer"
 	},
 /obj/item/paper/fluff/ruins/oldstation/report,
@@ -224,7 +224,7 @@
 "bL" = (
 /obj/structure/table/reinforced,
 /obj/item/healthanalyzer{
-	desc = "Прототип ручного сканера тела, способный различать жизненно важные признаки субъекта.";
+	desc = "Прототип ручного сканера тела, способного определять жизненные показатели субъекта.";
 	name = "prototype health analyzer"
 	},
 /turf/open/floor/plasteel/white,
@@ -532,7 +532,7 @@
 "eJ" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 1;
 	name = "Broken Computer"
 	},
@@ -705,7 +705,7 @@
 /area/ruin/space/has_grav/ancientstation/sec)
 "fW" = (
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 4;
 	name = "Broken Computer"
 	},
@@ -790,7 +790,7 @@
 "gP" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer"
 	},
@@ -840,7 +840,7 @@
 "hk" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	name = "Broken Computer"
 	},
 /obj/item/paper/fluff/ruins/oldstation/damagereport,
@@ -1302,7 +1302,7 @@
 "lj" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	name = "Broken Computer"
 	},
 /obj/effect/turf_decal/tile/blue{
@@ -1911,7 +1911,7 @@
 "qm" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	name = "Broken Computer"
 	},
 /obj/effect/turf_decal/tile/yellow{
@@ -2382,7 +2382,7 @@
 "um" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	name = "Broken Computer"
 	},
 /obj/effect/turf_decal/tile/red{
@@ -2749,7 +2749,7 @@
 "ye" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	name = "Broken Computer"
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -3103,7 +3103,7 @@
 "Az" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 1;
 	name = "Broken Computer"
 	},
@@ -3730,7 +3730,7 @@
 "FA" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	name = "Broken Computer"
 	},
 /obj/effect/turf_decal/tile/blue,
@@ -4043,7 +4043,7 @@
 "Is" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer{
-	desc = "Компьютер давно вышел из строя из-за отсутствия обслуживания. Выкидывание сообщений об ошибках.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	name = "Broken Computer"
 	},
 /obj/effect/decal/cleanable/dirt,

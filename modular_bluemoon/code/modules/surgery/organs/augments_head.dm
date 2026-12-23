@@ -1,7 +1,7 @@
 //General idea: set of chips that go into brain and give jobtraits. For a time being sprites will be of head implants, but recoloured.
 /obj/item/organ/cyberimp/brainchip //replica of cyberimp/brain since you can add more. I will also give it some good sprite later on.
 	name = "cybernetic brain chip"
-	desc = "Дополнительные банки памяти для гуманоидных существ для обеспечения дополнительных возможностей обучения."
+	desc = "Дополнительные банки памяти, расширяющие способности гуманоидных существ к обучению."
 	icon_state = "brain_implant"
 	implant_overlay = "brain_implant_overlay"
 	slot = ORGAN_SLOT_BRAIN_ROBOT_RADSHIELDING //The reason for this is simple: They can provide really good benefits, so only one at a time.

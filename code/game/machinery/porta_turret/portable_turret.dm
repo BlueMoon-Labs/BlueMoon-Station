@@ -946,7 +946,7 @@ DEFINE_BITFIELD(turret_flags, list(
 
 /obj/machinery/porta_turret/aux_base
 	name = "perimeter defense turret"
-	desc = "Плазменно-лучевая турель для защиты аванпостов от негуманоидной фауны. Эффективнее работает под открытым небом."
+	desc = "Плазменно-лучевая турель для защиты аванпостов от негуманоидной фауны. Эффективнее работает при непосредственном контакте с окружающей средой."
 	installation = null
 	lethal_projectile = /obj/item/projectile/plasma/turret
 	lethal_projectile_sound = 'sound/weapons/plasma_cutter.ogg'

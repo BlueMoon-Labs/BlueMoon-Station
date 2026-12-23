@@ -3,7 +3,7 @@
 
 /obj/item/conveyor_sorter
 	name = "conveyor sorter lister"
-	desc = "Инструмент, который используется для создания сортировочных меток конвейера и присвоения им сортировочных списков."
+	desc = "Инструмент для нанесения сортировочных меток на конвейер и назначения им списков сортировки."
 	icon = 'icons/obj/recycling.dmi'
 	icon_state = "lister"
 	///the list of conveyor sorters spawned by
@@ -55,7 +55,7 @@
 
 /obj/effect/decal/cleanable/conveyor_sorter
 	name = "conveyor sorter"
-	desc = "Знак, который сортирует предметы в зависимости от того, что они собой представляют."
+	desc = "Метка для сортировки предметов по их типам."
 	icon = 'icons/obj/recycling.dmi'
 	icon_state = "sorter"
 	// Настроенное игроком устройство, а не грязь: кап декалей турфа его не вытесняет.
@@ -137,7 +137,7 @@
 
 /datum/design/conveyor_sorter
 	name = "Conveyor Sorter"
-	desc = "Замечательный предмет, который может устанавливать маркеры и принудительно перемещать предметы в определенном направлении."
+	desc = "Замечательное устройство для установки меток и принудительного перемещения предметов в заданном направлении."
 	id = "conveyor_sorter"
 	build_type = PROTOLATHE
 	build_path = /obj/item/conveyor_sorter

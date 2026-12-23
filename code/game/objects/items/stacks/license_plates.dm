@@ -8,7 +8,7 @@
 
 /obj/item/stack/license_plates/empty
 	name = "empty license plate"
-	desc = "Вместо номерного знака это может содержать цитату типа \"Liveсмех,любовь\"."
+	desc = "Вместо регистрационного номера здесь могла бы быть фраза вроде \"Живи, смейся, люби\"."
 
 /obj/item/stack/license_plates/empty/fifty
 	amount = 50

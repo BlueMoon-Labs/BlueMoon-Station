@@ -81,7 +81,7 @@
 /obj/item/reagent_containers/food/snacks/grown/mushroom/angel
 	seed = /obj/item/seeds/angel
 	name = "destroying angel"
-	desc = "<I>Amanita Virosa</I>: Смертельно ядовитый гриб базидиомицета, наполненный альфа-аматоксинами."
+	desc = "<I>Amanita Virosa</I>: Смертельно ядовитый базидиальный гриб, наполненный альфа-аматоксинами."
 	icon_state = "angel"
 	filling_color = "#C0C0C0"
 	wine_power = 60

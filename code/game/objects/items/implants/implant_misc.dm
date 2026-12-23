@@ -40,7 +40,7 @@
 
 /obj/item/implant/warp
 	name = "warp implant"
-	desc = "Перемещает вас туда, где вы были 10 секунд назад при активации."
+	desc = "При активации перемещает вас туда, где вы были 10 секунд назад."
 	icon_state = "warp"
 	uses = -1
 	var/total_delay = 10 SECONDS

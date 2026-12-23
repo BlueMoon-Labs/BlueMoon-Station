@@ -1,6 +1,6 @@
 /obj/item/clothing/under/plasmaman/engineering
 	name = "engineering plasma envirosuit"
-	desc = "Воздухонепроницаемый костюм, предназначенный для использования плазмаменами, работающими в качестве инженеров, обычные фиолетовые полосы заменены инженерно-оранжевыми. Он защищает пользователя от огня и кислоты."
+	desc = "Герметичный костюм для плазмаменов-инженеров. Обычные фиолетовые полосы заменены оранжевыми, в цвет инженерного отдела. Защищает владельца от огня и кислоты."
 	icon_state = "engineer_envirosuit"
 	item_state = "engineer_envirosuit"
 	armor_type = /datum/armor/under_engineering

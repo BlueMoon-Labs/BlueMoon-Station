@@ -67,7 +67,7 @@
 
 /obj/vehicle/ridden/atv/snowmobile
 	name = "snowmobile"
-	desc = "гусеничная машина, предназначенная для использования по снегу, однако похоже, что ей будет трудно передвигаться в другом месте."
+	desc = "Гусеничная машина для езды по снегу. На другой поверхности ей, похоже, будет трудно передвигаться."
 	icon_state = "snowmobile"
 
 /obj/vehicle/ridden/atv/snowmobile/Moved()
@@ -81,6 +81,6 @@
 
 /obj/vehicle/ridden/atv/snowmobile/snowcurity
 	name = "security snowmobile"
-	desc = "для тех случаев, когда вы хотите выглядеть еще большим инструментом, чем езда на секвее."
+	desc = "На случай, если вам хочется выглядеть ещё большим придурком, чем на секвее."
 	icon_state = "snowcurity"
 	key_type = /obj/item/key/security

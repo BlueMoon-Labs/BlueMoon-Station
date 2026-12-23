@@ -15,7 +15,7 @@
 
 /datum/design/posibrain
 	name = "Positronic Brain"
-	desc = "Новинки в области искусственного интеллекта."
+	desc = "Последнее слово в области искусственного интеллекта."
 	id = "mmi_posi"
 	build_type = PROTOLATHE | MECHFAB
 	materials = list(/datum/material/iron = 1700, /datum/material/glass = 1350, /datum/material/gold = 500) //Gold, because SWAG.

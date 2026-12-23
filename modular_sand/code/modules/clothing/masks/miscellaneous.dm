@@ -1,6 +1,6 @@
 /obj/item/clothing/mask/sand //keep an eye on this boy, i want a it to be a hoodie for a cloak now.
 	name = "Sand mask"
-	desc = "Кажется, что нимб плывет."
+	desc = "Кажется, что нимб парит в воздухе."
 	icon = 'modular_sand/icons/obj/clothing/masks.dmi'
 	icon_state = "sand"
 	item_state = "sand"

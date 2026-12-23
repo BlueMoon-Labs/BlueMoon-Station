@@ -14,5 +14,5 @@
 
 /turf/baseturf_bottom
 	name = "Z-level baseturf placeholder"
-	desc = "Маркер базовой поверхности z-уровня, обычно разрешается в пространство."
+	desc = "Маркер базовой поверхности z-уровня, обычно заменяемый космосом."
 	baseturfs = /turf/baseturf_bottom

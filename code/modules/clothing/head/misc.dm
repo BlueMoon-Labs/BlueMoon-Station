@@ -453,7 +453,7 @@
 
 /obj/item/clothing/head/cowboyhat/sec
 	name = "security cowboy hat"
-	desc = "Ковбойская шляпа безопасности, идеальная для любого настоящего законника."
+	desc = "Ковбойская шляпа службы безопасности, идеальная для любого настоящего законника."
 	icon_state = "cowboyhat_sec"
 	item_state= "cowboyhat_sec"
 	armor_type = /datum/armor/armored_headgear
@@ -499,7 +499,7 @@
 
 /obj/item/clothing/head/kepi/old
 	icon_state = "kepi_old"
-	desc = "Плоская белая круглая кепка с козырьком, требующая уважения от владельца."
+	desc = "Плоская белая круглая фуражка с козырьком, требующая от владельца вести себя с честью."
 
 /obj/item/clothing/head/maid
 	name = "maid headband"

@@ -56,7 +56,7 @@
 
 /datum/uplink_item/badass/syndiecash
 	name = "Briefcase Full of Cash"
-	desc = "Защищенный портфель с 5000 космическими кредитами. Полезно для подкупа персонала или приобретения товаров \
+	desc = "Защищённый портфель с 5000 космических кредитов. Полезен для подкупа персонала или приобретения товаров \
 			и услуг по выгодным ценам. Портфель также несколько увесистее обычного: он \
 			сделан так, чтобы бить посильнее, если клиенту потребуется дополнительное убеждение."
 	item = /obj/item/storage/secure/briefcase/syndie
@@ -68,7 +68,7 @@
 	name = "Syndicate Playing Cards"
 	desc = "Специальная колода игральных карт космического класса с мономолекулярной кромкой и металлическим усилением, \
 			благодаря которому карты немного крепче обычных. \
-			Вы также можете играть с ними в карточные игры или оставлять их своим жертвам."
+			Ими также можно играть в карточные игры или оставлять их на своих жертвах."
 	item = /obj/item/toy/cards/deck/syndicate
 	cost = 1
 	surplus = 40
@@ -76,7 +76,7 @@
 
 /datum/uplink_item/badass/syndiecigs
 	name = "Syndicate Smokes"
-	desc = "Сильный вкус, густой дым, настоянный на омнизине."
+	desc = "Насыщенный вкус, густой дым, пропитка омнизином."
 	item = /obj/item/storage/fancy/cigarettes/cigpack_syndicate
 	cost = 2
 	illegal_tech = FALSE
@@ -101,7 +101,7 @@
 
 /datum/uplink_item/badass/gaming_cardpack
 	name = "TCG Card Operatives Bundle"
-	desc = "Набор вкусностей, необходимых для работы оперативником по картам TCG. Теплая пижама, кружка какао, плюшевая игрушка и две пачки редких карт Базового набора 2560!"
+	desc = "Набор приятных мелочей для карточного оперативника TCG. Тёплая пижама, кружка какао, плюшевая игрушка и две пачки редких карт Базового набора 2560!"
 	item = /obj/item/storage/box/syndie_kit/sleepytime/cardpack
 	cost = 20
 	purchasable_from = UPLINK_NUKE_OPS | UPLINK_CLOWN_OPS | UPLINK_SYNDICATE

@@ -223,7 +223,7 @@
 
 /obj/structure/ladder/unbreakable/binary
 	name = "mysterious ladder"
-	desc = "Куда это идет?"
+	desc = "Куда она ведёт?"
 	reveal_destination = FALSE
 	height = 0
 	id = "lavaland_binary"

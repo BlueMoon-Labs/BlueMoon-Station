@@ -490,7 +490,7 @@
 /area/shuttle/escape)
 "By" = (
 /obj/structure/ai_core{
-	desc = "Структура ядра искусственного интеллекта. Этот получил много повреждений, и его ИИ был удален.";
+	desc = "Каркас ядра искусственного интеллекта. Он сильно повреждён, а его ИИ извлечён.";
 	name = "Decommissioned AI Core"
 	},
 /turf/open/floor/plasteel/dark,

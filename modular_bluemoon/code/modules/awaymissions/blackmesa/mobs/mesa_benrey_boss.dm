@@ -258,7 +258,7 @@
 // следует за целью - собственный свет моба не трогаем.
 /obj/effect/temp_visual/sweetvoice_glow
 	name = "sweet voice glow"
-	desc = "Краткий расцвет усиленного голосового света."
+	desc = "Мимолётная вспышка усиленного голосового света."
 	density = FALSE
 	duration = 1 SECONDS
 	light_range = 2

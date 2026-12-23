@@ -207,7 +207,7 @@
 
 /obj/item/holosign_creator/medical
 	name = "\improper PENLITE barrier projector"
-	desc = "Голографический проектор, создающий голобарьеры PENLITE. Полезно во время карантина, так как останавливает больных вредоносными заболеваниями."
+	desc = "Голографический проектор, создающий голобарьеры PENLITE. Полезен при карантине: останавливает носителей опасных болезней."
 	icon_state = "signmaker_med"
 	holosign_type = /obj/structure/holosign/barrier/medical
 	creation_time = 30

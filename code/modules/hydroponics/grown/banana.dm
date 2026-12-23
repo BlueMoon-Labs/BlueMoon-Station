@@ -91,7 +91,7 @@
 /obj/item/grown/bananapeel/mimanapeel
 	seed = /obj/item/seeds/banana/mime
 	name = "mimana peel"
-	desc = "Кожура мимана."
+	desc = "Кожура миманы."
 	icon_state = "mimana_peel"
 	item_state = "mimana_peel"
 

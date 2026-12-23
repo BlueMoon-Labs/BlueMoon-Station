@@ -1,6 +1,6 @@
 /datum/design/board/pdapainter
 	name = "Machine Design (PDA painter Board)"
-	desc = "Плата для маляра КПК."
+	desc = "Печатная плата устройства для покраски КПК."
 	id = "pdapainter"
 	build_path = /obj/item/circuitboard/machine/pdapainter
 	category = list ("Misc. Machinery")
@@ -26,7 +26,7 @@
 // Дизайн верстака для патрон
 /datum/design/board/ammo_workbench
 	name = "Machine Design (Ammunitions Workbench)"
-	desc = "Станок, чем-то похожий на токарный станок, сделанный специально для изготовления боеприпасов. У него есть слот для контейнеров с боеприпасами, таких как магазины или зажимы для съемников."
+	desc = "Устройство, напоминающее токарный станок и предназначенное специально для производства боеприпасов. Имеет слот для магазинов, обойм и других контейнеров с боеприпасами."
 	id = "ammo_workbench"
 	build_path = /obj/item/circuitboard/machine/ammo_workbench
 	category = list("Misc. Machinery")
@@ -36,7 +36,7 @@
 // Дизайны Авангарда
 /datum/design/board/contrabandpadterminal
 	name = "Computer Design (Contraband exchange terminal)"
-	desc = "Консоль для обмена контрабанды на очки баунти."
+	desc = "Консоль для обмена контрабанды на очки вознаграждения."
 	id = "contrabandpadterminal"
 	build_path = /obj/item/circuitboard/computer/contrabandpad
 	category = list("Misc. Machinery")
@@ -53,7 +53,7 @@
 
 /datum/design/board/boyntyvend
 	name = "Machine Design (Bounty Vend)"
-	desc = "Защищенный терминал для реквизиции специализированного контрабандного оборудования за баллы."
+	desc = "Защищённый терминал для заказа специализированного контрабандного снаряжения за очки вознаграждения."
 	id = "bountyvend"
 	build_path = /obj/item/circuitboard/machine/bountyvend
 	category = list("Misc. Machinery")

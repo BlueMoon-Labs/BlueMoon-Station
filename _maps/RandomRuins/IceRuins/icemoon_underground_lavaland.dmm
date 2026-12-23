@@ -7,7 +7,7 @@
 /area/icemoon/underground/explored)
 "y" = (
 /mob/living/simple_animal/hostile/megafauna/dragon{
-	desc = "Ледяная луна лавовой страны, преследуемая до полного исчезновения, стала последним пристанищем этих существ.";
+	desc = "Истреблённые охотой, эти существа нашли последнее пристанище на ледяной луне Лаваленда.";
 	name = "the last ash drake"
 	},
 /turf/open/floor/mineral/gold,

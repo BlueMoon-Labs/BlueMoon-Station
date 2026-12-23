@@ -32,7 +32,7 @@
 
 /obj/item/clothing/head/blastwave/officer
 	name = "blastwave peaked cap"
-	desc = "Простая милитаристская кепка."
+	desc = "Простая кепка в военном стиле."
 	icon_state = "blastwave_offcap"
 	flags_inv = 0
 	unique_reskin = list(

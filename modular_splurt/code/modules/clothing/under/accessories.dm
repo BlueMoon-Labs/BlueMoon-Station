@@ -18,7 +18,7 @@
 
 /obj/item/clothing/accessory/formalcrop
 	name = "formal crop top"
-	desc = "«Формальный» кроп-топ. Не знаю, как это кого-то обманет."
+	desc = "«Парадный» кроп-топ. Не знаю, как это кого-то обманет."
 	icon = 'modular_splurt/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/accessories.dmi'
 	icon_state = "formalcrop"

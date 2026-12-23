@@ -10,7 +10,7 @@
 // PLEASE BE CAREFUL WITH THIS!!! -Radar
 /obj/item/gun/ballistic/automatic/m2a1
 	name = "\improper M2A1 HMG (.50)"
-	desc = "Любимец стрелков космических кораблей. Этот был сорван с крепления."
+	desc = "Любимец бортовых стрелков космических кораблей. Этот был сорван с крепления."
 	icon_state = "m2a1closed100"
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	item_state = "m2a1closedmag"

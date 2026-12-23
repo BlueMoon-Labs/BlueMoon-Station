@@ -1,6 +1,6 @@
 /obj/structure/cloth_drive
 	name = "cloth drive"
-	desc = "Блюдо-драйв, старший брат. Это просто взгляд на всю эту грязь, которую ты оставляешь после себя."
+	desc = "Старший брат утилизатора посуды. Только посмотрите на всю эту грязь, которую вы оставляете после себя."
 	icon = 'modular_bluemoon/icons/obj/machines/cloth_drive.dmi'
 	icon_state = "cloth_drive"
 	resistance_flags = INDESTRUCTIBLE

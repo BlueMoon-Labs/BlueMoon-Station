@@ -47,7 +47,7 @@
 /area/mafia)
 "l" = (
 /obj/structure/closet{
-	desc = "Это складское помещение. Для добычи полезных ископаемых. Знаешь.";
+	desc = "Это шкаф. Для шахтёрских вещей. Ну, ты понял.";
 	icon_state = "mining";
 	name = "miner equipment locker"
 	},
@@ -73,7 +73,7 @@
 	icon_state = "trimline_end_fill"
 	},
 /obj/structure/closet{
-	desc = "Это складское помещение. Для добычи полезных ископаемых. Знаешь.";
+	desc = "Это шкаф. Для шахтёрских вещей. Ну, ты понял.";
 	icon_state = "mining";
 	name = "miner equipment locker"
 	},
@@ -98,7 +98,7 @@
 	icon_state = "trimline_fill"
 	},
 /obj/structure/closet{
-	desc = "Это складское помещение. Для добычи полезных ископаемых. Знаешь.";
+	desc = "Это шкаф. Для шахтёрских вещей. Ну, ты понял.";
 	icon_state = "mining";
 	name = "miner equipment locker"
 	},
@@ -161,7 +161,7 @@
 	icon_state = "trimline_fill"
 	},
 /obj/structure/closet{
-	desc = "Это складское помещение. Для добычи полезных ископаемых. Знаешь.";
+	desc = "Это шкаф. Для шахтёрских вещей. Ну, ты понял.";
 	icon_state = "mining";
 	name = "miner equipment locker"
 	},
@@ -237,7 +237,7 @@
 	icon_state = "trimline_fill"
 	},
 /obj/structure/closet{
-	desc = "Это складское помещение. Для добычи полезных ископаемых. Знаешь.";
+	desc = "Это шкаф. Для шахтёрских вещей. Ну, ты понял.";
 	icon_state = "mining";
 	name = "miner equipment locker"
 	},
@@ -250,7 +250,7 @@
 	icon_state = "trimline_fill"
 	},
 /obj/structure/closet{
-	desc = "Это складское помещение. Для добычи полезных ископаемых. Знаешь.";
+	desc = "Это шкаф. Для шахтёрских вещей. Ну, ты понял.";
 	icon_state = "mining";
 	name = "miner equipment locker"
 	},
@@ -275,7 +275,7 @@
 	icon_state = "trimline_end_fill"
 	},
 /obj/structure/closet{
-	desc = "Это складское помещение. Для добычи полезных ископаемых. Знаешь.";
+	desc = "Это шкаф. Для шахтёрских вещей. Ну, ты понял.";
 	icon_state = "mining";
 	name = "miner equipment locker"
 	},

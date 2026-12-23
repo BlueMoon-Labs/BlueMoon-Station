@@ -116,13 +116,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/pistol/enforcer/my_
 
 /obj/item/modkit/Kovac_Kit
 	name = "Kovac Gun Kit"
-	desc = "Модкомплект для превращения Enforcer Gun в пистолет Kovac."
+	desc = "Модкомплект для превращения пистолета Enforcer в пистолет Kovac."
 	product = /obj/item/gun/ballistic/automatic/pistol/enforcer/steyr
 	fromitem = list(/obj/item/gun/ballistic/automatic/pistol/enforcer/nomag, /obj/item/gun/ballistic/automatic/pistol/enforcer, /obj/item/gun/ballistic/automatic/pistol/enforcerred, /obj/item/gun/ballistic/automatic/pistol/enforcergold)
 
 /obj/item/gun/ballistic/automatic/pistol/enforcer/steyr
 	name = "\improper Steyr MWS"
-	desc = "Старинный полуавтоматический пистолет, сильно модифицированный оборонной производственной компанией MWS. Благодаря улучшенному боекомплекту и усиленным деталям он прекрасно подходит для решения различных охранных задач. Вы также можете заметить семейный знак Ковача, нарисованный на его рукоятке."
+	desc = "Старинный полуавтоматический пистолет, значительно доработанный оборонной компанией MWS. Благодаря улучшенному патрону и усиленным деталям прекрасно подходит для различных задач по обеспечению безопасности. На рукояти можно заметить фамильный знак Ковача."
 	icon = 'modular_bluemoon/fluffs/icons/obj/guns.dmi'
 	icon_state = "steyr_m1912"
 	can_suppress = TRUE
@@ -132,13 +132,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/pistol/enforcer/ste
 
 /obj/item/modkit/auto9_kit
 	name = "Auto 9 Kit"
-	desc = "Модкомплект для превращения пистолета WT-550 в пистолет Auto 9."
+	desc = "Модкомплект для превращения WT-550 в Auto 9."
 	product = /obj/item/gun/ballistic/automatic/wt550/auto9
 	fromitem = list(/obj/item/gun/ballistic/automatic/wt550)
 
 /obj/item/gun/ballistic/automatic/wt550/auto9
 	name = "\improper Auto 9"
-	desc = "Приходите спокойно, иначе будут проблемы."
+	desc = "Идите спокойно, иначе будут неприятности."
 	icon = 'modular_bluemoon/fluffs/icons/obj/guns.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/guns_left.dmi'
 	righthand_file = 'modular_bluemoon/fluffs/icons/mob/guns_right.dmi'
@@ -185,7 +185,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/wt550/at41)
 
 /obj/item/gun/ballistic/automatic/wt550/wtadler
 	name = "\improper Adler assault rifle"
-	desc = "Автомат производства ВПК Адлер. Изготовлено для использования военизированными службами безопасности правоохранительных органов."
+	desc = "Штурмовая винтовка производства ВПК «Адлер». Предназначена для военизированных охранных и правоохранительных служб."
 	icon = 'modular_bluemoon/fluffs/icons/obj/wtadler.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/guns_left.dmi'
 	righthand_file = 'modular_bluemoon/fluffs/icons/mob/guns_right.dmi'
@@ -228,7 +228,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/wt550/a46)
 
 /obj/item/modkit/ots18
 	name = "OTs-18 Kit"
-	desc = "Модкомплект для переделки пушки ВТ-550 в пушку ОЦ-18 Гроза."
+	desc = "Модкомплект для превращения WT-550 в ОЦ-18 «Гроза»."
 	product = /obj/item/gun/ballistic/automatic/wt550/ots18
 	fromitem = list(/obj/item/gun/ballistic/automatic/wt550)
 
@@ -253,13 +253,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/wt550/ots18)
 
 /obj/item/modkit/rs9
 	name = "RS9 Kit"
-	desc = "Модкомплект для превращения пистолета WT-550 в пистолет RS9."
+	desc = "Модкомплект для превращения WT-550 в RS9."
 	product = /obj/item/gun/ballistic/automatic/wt550/rs9
 	fromitem = list(/obj/item/gun/ballistic/automatic/wt550)
 
 /obj/item/gun/ballistic/automatic/wt550/rs9
 	name = "\improper RS9"
-	desc = "RS9 — штурмовая винтовка, предназначенная для ведения боя на узких улицах. Он имеет байонетное крепление и относительно легкий. В данной модели используется калибр 4,6х30 мм."
+	desc = "RS9 — штурмовая винтовка для боя на узких улицах. Оснащена креплением для штыка и сравнительно легка. Эта модель использует патроны калибра 4,6х30 мм."
 	icon = 'modular_bluemoon/fluffs/icons/obj/acrador_guns.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/guns_left.dmi'
 	righthand_file = 'modular_bluemoon/fluffs/icons/mob/guns_right.dmi'
@@ -344,7 +344,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/energy/e_gun/advtaser/dominator)
 
 /obj/item/gun/ballistic/automatic/pistol/enforcer/nue
 	name = "\improper Araki Arms Nue"
-	desc = "Элегантный, надежный и смертоносный полуавтоматический пистолет двойного действия, стреляющий боеприпасами калибра .45 и подходящий для любой руки. Рукоять украшена эргономичной резиной оранжевого цвета с намордником Вульпканина. Это выглядит знакомо."
+	desc = "Элегантный, надёжный и смертоносный полуавтоматический пистолет с ударно-спусковым механизмом двойного действия, под патрон .45 и удобный для любой руки. Рукоять покрыта эргономичной оранжевой резиной с изображением морды вульпканина. Что-то знакомое."
 	icon = 'modular_bluemoon/fluffs/icons/obj/32x36.dmi'
 	icon_state = "nue"
 	can_suppress = FALSE
@@ -355,19 +355,19 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/pistol/enforcer/nue
 
 /obj/item/modkit/malorian_kit
 	name = "Malorian Kit"
-	desc = "Модкомплект для превращения Инфорсера в Малорианца Араки."
+	desc = "Модкомплект для превращения Enforcer в Araki Malorian."
 	product = /obj/item/gun/ballistic/automatic/pistol/enforcer/malorian
 	fromitem = list(/obj/item/gun/ballistic/automatic/pistol/enforcer/nomag, /obj/item/gun/ballistic/automatic/pistol/enforcer, /obj/item/gun/ballistic/automatic/pistol/enforcerred, /obj/item/gun/ballistic/automatic/pistol/enforcergold)
 
 /obj/item/modkit/malorian_mag_kit
 	name = "Malorian Mag Kit"
-	desc = "Модкомплект для превращения журнала Enforcer в малорианский журнал."
+	desc = "Модкомплект для превращения магазина Enforcer в магазин Malorian."
 	product = /obj/item/ammo_box/magazine/e45/malorian
 	fromitem = list(/obj/item/ammo_box/magazine/e45, /obj/item/ammo_box/magazine/e45/taser, /obj/item/ammo_box/magazine/e45/lethal, /obj/item/ammo_box/magazine/e45/stun, /obj/item/ammo_box/magazine/e45/hydra)
 
 /obj/item/gun/ballistic/automatic/pistol/enforcer/malorian
 	name = "\improper Araki Arms 2563"
-	desc = "Единственный в своем роде, уникальный тяжелый пистолет, созданный специально для Вульпбоя Сиро Араки. Изящный, сексуальный, бунтарский. Оснащен интеллектуальной связью, совместим с различными типами боеприпасов, высочайшего качества и невероятной ценности для коллекционера. "
+	desc = "Единственный в своём роде тяжёлый пистолет, изготовленный специально для вульпбоя Широ Араки. Изящный, сексуальный, бунтарский. Оснащён смартлинком и совместим с разными типами боеприпасов. Качество высочайшее, а коллекционная ценность просто зашкаливает. "
 	icon = 'modular_bluemoon/fluffs/icons/obj/48x32.dmi'
 	icon_state = "arakiarms"
 	can_suppress = FALSE
@@ -379,7 +379,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/pistol/enforcer/mal
 	name = "Araki Arms magazine"
 	icon = 'modular_bluemoon/fluffs/icons/obj/guns.dmi'
 	//icon_state = "mag"
-	desc = "Журнал Araki Arms. Может быть загружен патронами .45."
+	desc = "Магазин Araki Arms. Снаряжается патронами калибра .45."
 
 /obj/item/storage/box/malorian_mag
 	name = "Araki Arms magazine box"
@@ -397,7 +397,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/pistol/enforcer/mal
 
 /obj/item/gun/ballistic/revolver/r45l/rt46
 	name = "\improper RT-46 The Tempest"
-	desc = "«Буря» принадлежит музею как эталон советского дизайна. Красиво ли смотреть? Нет. Удобен в использовании? Нет. Безопасно? Нет. Но эффективно? Чертовски эффективно."
+	desc = "Место Tempest в музее — как эталону советской конструкторской мысли. Красив? Нет. Удобен? Нет. Безопасен? Нет. А эффективен? Чертовски эффективен."
 	icon = 'modular_bluemoon/fluffs/icons/obj/guns.dmi'
 	icon_state = "rt46"
 	item_state = "rt46"
@@ -426,13 +426,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/AM4B/pchelik)
 
 /obj/item/modkit/stunblade_kit
 	name = "Stunblade Kit"
-	desc = "Модкомплект для превращения электрошокера в электрошокер."
+	desc = "Модкомплект для превращения электрошоковой дубинки в электрошоковый клинок."
 	product = /obj/item/melee/baton/stunblade
 	fromitem = list(/obj/item/melee/baton, /obj/item/melee/baton/loaded)
 
 /obj/item/melee/baton/stunblade
 	name = "folding stunblade"
-	desc = "Электрошоковый клинок, состоящий из нескольких сегментов, складывается друг в друга, как подзорная труба, поэтому он может полностью поместиться внутри рукоятки. Эта полезность в сочетании с плотным металлом делает его идеальным для защитных маневров."
+	desc = "Электрошоковый клинок из нескольких сегментов, которые входят друг в друга, как в подзорной трубе, полностью убираясь в рукоять. Эта особенность в сочетании с прочным металлом делает его отличным оружием для защиты."
 	item_state = "stunblade"
 	icon_state = "stunblade"
 	icon = 'modular_bluemoon/fluffs/icons/obj/guns.dmi'
@@ -452,13 +452,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/baton/stunblade)
 
 /obj/item/modkit/razorsong_kit
 	name = "Razorsong MK-III Kit"
-	desc = "Модкомплект для превращения электрошокера в Razorsong MK-III."
+	desc = "Модкомплект для превращения электрошоковой дубинки в Razorsong MK-III."
 	product = /obj/item/melee/baton/razorsong
 	fromitem = list(/obj/item/melee/baton, /obj/item/melee/baton/loaded)
 
 /obj/item/melee/baton/razorsong
 	name = "Razorsong MK-III"
-	desc = "Телескопическая катана из вибрирующей стали. Механизм очень простой, но довольно прочный. В производстве было выпущено около 100 экземпляров, поскольку ограниченный материал не позволял изготовить многие из этих видов холодного оружия. Но данный экземпляр — Razorsong MK-III, более самодельная модифицированная версия, предназначенная для работы в Службе безопасности для несмертельного боя на ближней дистанции."
+	desc = "Телескопическая катана из вибрирующей стали. Механизм очень прост, но весьма прочен. Из-за нехватки материала выпущено лишь около 100 экземпляров этого холодного оружия. Этот экземпляр — Razorsong MK-III, кустарно модифицированная версия для нелетального ближнего боя на службе в СБ."
 	item_state = "razorsong"
 	icon_state = "razorsong"
 	icon = 'modular_bluemoon/fluffs/icons/obj/guns.dmi'
@@ -475,13 +475,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/baton/razorsong)
 
 /obj/item/modkit/stunadler_kit
 	name = "Adler stunsword Kit"
-	desc = "Модкомплект для превращения электрошокера в электрошокер Адлера."
+	desc = "Модкомплект для превращения электрошоковой дубинки в электрошоковый меч Адлера."
 	product = /obj/item/melee/baton/stunadler
 	fromitem = list(/obj/item/melee/baton, /obj/item/melee/baton/loaded)
 
 /obj/item/melee/baton/stunadler
 	name = "Adler Stunsword"
-	desc = "Боевой электрошоковый меч производства ВПК Адлер. Он был создан для быстрой нейтрализации мирного населения и использования войсками миротворцев в деструктивных целях."
+	desc = "Боевой электрошоковый меч производства ВПК «Адлер». Создан для быстрой нейтрализации мирного населения и разрушительного применения миротворческими войсками."
 	item_state = "stunadler"
 	icon_state = "stunadler"
 	icon = 'modular_bluemoon/fluffs/icons/obj/guns.dmi'
@@ -498,13 +498,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/baton/stunadler)
 
 /obj/item/modkit/tonfa_kit
 	name = "Ton-Fa Kit"
-	desc = "Модкит для превращения электрошокера в тон-Фа."
+	desc = "Модкит для превращения электрошоковой дубинки в тонфу."
 	product = /obj/item/melee/baton/tonfa
 	fromitem = list(/obj/item/melee/baton, /obj/item/melee/baton/loaded)
 
 /obj/item/melee/baton/tonfa
 	name = "Stun Ton-Fa"
-	desc = "Нелетальная дубинка для подавления живой силы. Разработан во время беспорядков, когда было подтверждено существование рифтеров."
+	desc = "Нелетальная дубинка для подавления живой силы. Разработана во время беспорядков, когда подтвердилось существование рифтеров."
 	item_state = "tonfa"
 	icon_state = "tonfa"
 	icon = 'modular_bluemoon/fluffs/icons/obj/acrador_guns.dmi'
@@ -562,7 +562,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/baton/stunntcane)
 
 /obj/item/gun/ballistic/automatic/pistol/enforcer/pf940
 	name = "\improper PF940"
-	desc = "Сильно модифицированный пистолет Glock 21 с некоторыми эргономичными деталями и калибром, преобразованным в .45, что позволяет легко найти патроны на станциях Эдем. Твоя команда распалась, остался только ты. Ты-Тебе просто придется это понять."
+	desc = "Значительно доработанный Glock 21 с эргономичными деталями, переделанный под патрон .45, который легко найти на станциях Эдема. Твоя команда полегла, остался только ты. Т-ты уж как-нибудь разберись."
 	icon = 'modular_bluemoon/fluffs/icons/obj/guns.dmi'
 	icon_state = "pf940"
 	can_suppress = FALSE
@@ -571,7 +571,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/pistol/enforcer/pf9
 
 /obj/item/gun/ballistic/automatic/pistol/g22/pf940
 	name = "\improper PF940"
-	desc = "Сильно модифицированный пистолет Glock 21 с некоторыми эргономичными деталями и калибром, преобразованным в .45, что позволяет легко найти патроны на станциях Эдем. Твоя команда распалась, остался только ты. Ты-Тебе просто придется это понять."
+	desc = "Значительно доработанный Glock 21 с эргономичными деталями, переделанный под патрон .45, который легко найти на станциях Эдема. Твоя команда полегла, остался только ты. Т-ты уж как-нибудь разберись."
 	icon = 'modular_bluemoon/fluffs/icons/obj/guns.dmi'
 	icon_state = "pf940"
 	can_suppress = FALSE
@@ -654,13 +654,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/ak12/g36)
 
 /obj/item/modkit/cmg_kit
 	name = "Combat MG Kit"
-	desc = "Модкит для превращения боевого ножа в боевой пулемет."
+	desc = "Модкит для превращения боевого ножа в Combat MG."
 	product = /obj/item/kitchen/knife/combat/cmg
 	fromitem = list(/obj/item/kitchen/knife/combat)
 
 /obj/item/kitchen/knife/combat/cmg
 	name = "Combat MG"
-	desc = "Это прямой меч с лезвием из сплава железа и пластали. Его рукоятка покрыта тканью для лучшего захвата и является своего рода полевой модификацией, под ней выгравирована эмблема Рохая. Он не кажется сбалансированным или достаточно острым, но, по крайней мере, может выглядеть стильно."
+	desc = "Прямой меч с клинком из сплава железа и пластали. Рукоять по-полевому обмотана тканью для лучшего хвата; под ней выгравирована эмблема Рохая. Баланс и заточка оставляют желать лучшего, зато выглядит стильно."
 	item_state = "cmg"
 	icon_state = "cmg"
 	icon = 'modular_bluemoon/fluffs/icons/obj/cmg.dmi'
@@ -870,13 +870,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/energy/e_gun/advtaser/M9tempest)
 
 /obj/item/modkit/dedication_kit
 	name = "Magnetic Pistol Dedication Kit"
-	desc = "Модкомплект для превращения Enforcer в магнитный пистолет Decision."
+	desc = "Модкомплект для превращения Enforcer в магнитный пистолет Dedication."
 	product = /obj/item/gun/ballistic/automatic/pistol/enforcer/dedication
 	fromitem = list(/obj/item/gun/ballistic/automatic/pistol/enforcer/nomag, /obj/item/gun/ballistic/automatic/pistol/enforcer, /obj/item/gun/ballistic/automatic/pistol/enforcerred, /obj/item/gun/ballistic/automatic/pistol/enforcergold)
 
 /obj/item/gun/ballistic/automatic/pistol/enforcer/dedication
 	name = "\improper Magnetic Pistol Dedication"
-	desc = "Магнитный пистолет, используемый во всех подразделениях вооруженных миротворцев Адлера. Он серийно выпускается Адлерским ВПК и уже вышел на рынок космической торговли. Оно включает в себя ряд преимуществ, например, встроенный в рукоятку идентификатор, который передает остаток боеприпасов на интерфейс шлема или очков, что позволяет лучше контролировать оружие, а также встроенный прицел, который, однако, эффективен только на близких дистанциях. Обычно у него есть значок, соответствующий его воинскому званию, но на этом, похоже, нет никаких опознавательных знаков. Чаще всего потому, что владелец принадлежит к иностранным вооруженным формированиям Адлера, не подконтрольным генеральному управлению корпоративных чиновников. Например, его прикрепляют к высокопоставленному офицеру."
+	desc = "Магнитный пистолет, используемый во всех подразделениях вооружённых миротворцев Адлера. Серийно выпускается ВПК «Адлер» и уже вышел на космический рынок. Среди его преимуществ — встроенный в рукоять идентификатор, передающий сведения об остатке боеприпасов на интерфейс шлема или очков для удобства контроля оружия, а также встроенный прицел, эффективный, впрочем, лишь на близких дистанциях. Обычно на пистолете есть знак звания владельца, но на этом экземпляре опознавательных знаков, похоже, нет. Чаще всего это означает принадлежность владельца к зарубежным вооружённым формированиям Адлера, не подчиняющимся главному управлению корпоративных чиновников. Например, владелец может быть прикомандирован к высокопоставленному офицеру."
 	icon = 'modular_bluemoon/fluffs/icons/obj/guns.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/guns_left.dmi'
 	righthand_file = 'modular_bluemoon/fluffs/icons/mob/guns_right.dmi'
@@ -889,13 +889,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/pistol/enforcer/ded
 
 /obj/item/modkit/cleaver_kit
 	name = "Light Officer's Cleaver Kit"
-	desc = "Модкомплект для превращения Инфорсера в Тесак легкого офицера."
+	desc = "Модкомплект для превращения Enforcer в лёгкий офицерский тесак."
 	product = /obj/item/melee/sabre/cleaver
 	fromitem = list(/obj/item/melee/sabre)
 
 /obj/item/melee/sabre/cleaver
 	name = "\improper Light Officer's Cleaver"
-	desc = "Клинок изготовлен из наносплавов, заточен высокоточным лазером, рукоять с обмоткой из специальной синтетической кожи и, конечно же, гравировка на клинке, соответствующая персональному идентификационному коду. Это оружие состава корпоративных чиновников и высокопоставленных военных Адлера, чтобы его заслужить, каждый офицер должен пройти долгий путь в иерархии или заслужить высокое доверие со стороны высших чинов Адлера. Таких мечей выпущено всего 10 000 штук."
+	desc = "Клинок из наносплавов заточен высокоточным лазером, рукоять обмотана специальной синтетической кожей, а на лезвии, конечно же, выгравирован личный идентификационный код. Это оружие корпоративных чиновников и высокопоставленных военных Адлера. Чтобы его заслужить, офицеру нужно пройти долгий путь по иерархии или завоевать особое доверие высших чинов. Выпущено всего 10 000 таких мечей."
 	icon = 'modular_bluemoon/fluffs/icons/obj/guns.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/guns_left.dmi'
 	righthand_file = 'modular_bluemoon/fluffs/icons/mob/guns_right.dmi'
@@ -933,7 +933,7 @@ DONATE_ITEM_TOOLTIP_PARENT_HIGHRISK(/obj/item/gun/energy/e_gun/hos/Anabel)
 
 /obj/item/gun/ballistic/revolver/detective/rsh_future
 	name = "RSH-Future"
-	desc = "Необычный револьвер, явно сделанный на заказ, RuSH to the Future! Легкий корпус изготовлен из материалов, которые не только облегчают обращение, но и поглощают звук выстрела, обеспечивая дальнейшее использование 38-го калибра."
+	desc = "Необычный револьвер, явно изготовленный на заказ: RuSH to the Future! Лёгкий корпус сделан из материалов, которые упрощают обращение с оружием и поглощают звук выстрела, позволяя и дальше использовать патроны 38-го калибра."
 	icon = 'modular_bluemoon/fluffs/icons/obj/guns.dmi'
 	icon_state = "rsh_future"
 	item_state = "rsh_future"
@@ -954,7 +954,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/revolver/detective/rsh_future
 
 /obj/item/gun/ballistic/automatic/wt550/stg56
 	name = "\improper StG-56"
-	desc = "Воссоздан по старым чертежам с использованием новейших материалов и щепотки технологий. Эта винтовка еще хорошо прослужит всю свою жизнь."
+	desc = "Винтовка воссоздана по старым чертежам с применением новейших материалов и щепотки технологий. Она ещё послужит верой и правдой."
 	icon = 'modular_bluemoon/fluffs/icons/obj/48x32.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/guns_left.dmi'
 	righthand_file = 'modular_bluemoon/fluffs/icons/mob/guns_right.dmi'
@@ -977,7 +977,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/wt550/stg56)
 
 /obj/item/modkit/nebular_kit
 	name = "Nebular Gun Kit"
-	desc = "Модкомплект для превращения Enforcer Gun в Nebular .75 (M. P-45)."
+	desc = "Модкомплект для превращения пистолета Enforcer в Nebular .75 (M. P-45)."
 	icon_state = "enforcer_kit"
 	product = /obj/item/gun/ballistic/automatic/pistol/enforcer/nebular
 	fromitem = list(/obj/item/gun/ballistic/automatic/pistol/enforcer/nomag, /obj/item/gun/ballistic/automatic/pistol/enforcer, /obj/item/gun/ballistic/automatic/pistol/enforcerred, /obj/item/gun/ballistic/automatic/pistol/enforcergold)
@@ -1016,7 +1016,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/pistol/enforcer/neb
 
 /obj/item/modkit/p226_syndicate
 	name = "P226 'Syndicate' Kit"
-	desc = "Модкомплект для превращения Enforcer Gun в P226 «Syndicate»."
+	desc = "Модкомплект для превращения пистолета Enforcer в P226 «Syndicate»."
 	product = /obj/item/gun/ballistic/automatic/pistol/enforcer/p226_syndicate
 	fromitem = list(/obj/item/gun/ballistic/automatic/pistol/enforcer/nomag, /obj/item/gun/ballistic/automatic/pistol/enforcer, /obj/item/gun/ballistic/automatic/pistol/enforcerred, /obj/item/gun/ballistic/automatic/pistol/enforcergold)
 
@@ -1140,7 +1140,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/shotgun/automatic/combat/supe
 
 /obj/item/modkit/casull_kit
 	name = "Casull Gun Kit"
-	desc = "Модкомплект для превращения Enforcer Gun в Casull."
+	desc = "Модкомплект для превращения пистолета Enforcer в Casull."
 	product = /obj/item/gun/ballistic/automatic/pistol/enforcer/casull
 	fromitem = list(/obj/item/gun/ballistic/automatic/pistol/enforcer/nomag, /obj/item/gun/ballistic/automatic/pistol/enforcer, /obj/item/gun/ballistic/automatic/pistol/enforcerred, /obj/item/gun/ballistic/automatic/pistol/enforcergold)
 
@@ -1184,7 +1184,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/pistol/enforcer/bwa
 
 /obj/item/gun/energy/laser/captain/rifle
 	name = "Antique Laser Rifle"
-	desc = "Уникальный капитанский лазер, изготовленный на заказ. Он изготовлен из сплава титана и золота с никелевым покрытием. Рукоятка изготовлена ​​из твердого углеродного волокна, обработанного слоем кевлара. Верхний слой рукоятки покрыт черным деревом Trixan, что делает ее еще более премиальной. Это кажется невероятно дорогим."
+	desc = "Уникальное капитанское лазерное оружие, изготовленное на заказ из сплава титана и золота с никелевым покрытием. Рукоять из твёрдого углеволокна защищена слоем кевлара и отделана триксанским эбеновым деревом, придающим ей ещё более роскошный вид. Ощущается невероятно дорогим."
 	icon = 'modular_bluemoon/fluffs/icons/obj/48x32.dmi'
 	icon_state = "captain_rifle"
 	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/guns_left.dmi'
@@ -1224,7 +1224,7 @@ DONATE_ITEM_TOOLTIP_PARENT_HIGHRISK(/obj/item/gun/energy/laser/captain/rifle)
 
 /obj/item/modkit/mpl21
 	name = "MPL-21 Kit"
-	desc = "Комплект модификаций для превращения тилиевого лазкарбина в модальный персональный лазер."
+	desc = "Комплект модификации для превращения лазерного карабина Thilium в модульный персональный лазер."
 	icon = 'modular_bluemoon/icons/obj/guns/gunkit.dmi'
 	icon_state = "kitsuitcase"
 	product = /obj/item/gun/ballistic/automatic/laser/lasgun/mpl_21
@@ -1307,7 +1307,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/laser/lasgun/mpl_21
 
 /obj/item/gun/energy/laser/lcr_29
 	name = "LCR-29"
-	desc = "Лазерная боевая винтовка с несъемным аккумулятором и одним убойным режимом, зарядка которой возможна только от внешнего источника через зарядный порт."
+	desc = "Боевая лазерная винтовка с несъёмным аккумулятором и единственным летальным режимом стрельбы. Заряжается только от внешнего источника через зарядный порт."
 	icon = 'modular_bluemoon/fluffs/icons/obj/48x32.dmi'
 	icon_state = "lcr_29"
 	item_state = null
@@ -1417,7 +1417,7 @@ DONATE_ITEM_TOOLTIP_PARENT_HIGHRISK(/obj/item/gun/ballistic/automatic/pistol/g22
 
 /obj/item/modkit/cz_75
 	name = "CZ-75 kit"
-	desc = "Модкит для создания Mk. 58 Enforcer в пистолет CZ-75."
+	desc = "Модкит для превращения Mk. 58 Enforcer в пистолет CZ-75."
 	icon = 'modular_bluemoon/icons/obj/guns/gunkit.dmi'
 	icon_state = "kitsuitcase"
 	product = /obj/item/gun/ballistic/automatic/pistol/enforcer/cz_75
@@ -1590,7 +1590,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/energy/temperature/spectral)
 		. += "spectral-0"
 /obj/item/modkit/pulsar_kit
 	name = "Pulsar Kit"
-	desc = "Модкомплект для превращения дробовика Riot в Pulsar."
+	desc = "Модкомплект для превращения полицейского дробовика в Pulsar."
 	icon_state = "riot-shotgun_kit"
 	product = /obj/item/gun/ballistic/shotgun/riot/pulsar
 	fromitem = list(/obj/item/gun/ballistic/shotgun/riot)
@@ -1684,7 +1684,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/wt550/warder_9r)
 
 /obj/item/gun/ballistic/automatic/pistol/enforcer/vp78tactic
 	name = "VP78 Tactic (.45)"
-	desc = "Массивный, модифицированный, грозный полуавтоматический пистолет под патроны с плоской головкой калибра 0,45 дюйма. Обычно используется силами ЧВК. Это оружие также проходит ограниченные полевые испытания в рамках программы пистолетов следующего поколения SolFed. На слайде выгравирован логотип, напоминающий вам, кто на самом деле главный."
+	desc = "Массивный, доработанный и грозный полуавтоматический пистолет под патрон калибра 0,45 дюйма с пулей со сминаемой головной частью. Обычно используется бойцами ЧВК. Также проходит ограниченные полевые испытания в рамках программы пистолета нового поколения Солнечной Федерации. На затворе выгравирован логотип, напоминающий, кто здесь действительно главный."
 	icon = 'modular_bluemoon/fluffs/icons/obj/vptactic.dmi'
 	icon_state = "vptactic"
 	flight_x_offset = 19
@@ -1702,7 +1702,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/pistol/enforcer/vp7
 
 /obj/item/gun/ballistic/automatic/pistol/enforcerred/vp78tactic
 	name = "VP78 Tactic (.45)"
-	desc = "Массивный, модифицированный, грозный полностью автоматический пистолет под патроны с плоской головкой калибра 0,45 дюйма. Обычно используется силами ЧВК. Это оружие также проходит ограниченные полевые испытания в рамках программы пистолетов следующего поколения SolFed. На слайде выгравирован логотип, напоминающий вам, кто на самом деле главный."
+	desc = "Массивный, доработанный и грозный полностью автоматический пистолет под патрон калибра 0,45 дюйма с пулей со сминаемой головной частью. Обычно используется бойцами ЧВК. Также проходит ограниченные полевые испытания в рамках программы пистолета нового поколения Солнечной Федерации. На затворе выгравирован логотип, напоминающий, кто здесь действительно главный."
 	icon = 'modular_bluemoon/fluffs/icons/obj/vptactic.dmi'
 	icon_state = "vptactic"
 	flight_x_offset = 19
@@ -1753,7 +1753,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/pistol/enforcer/lar
 
 /obj/item/modkit/winchester1887_kit
 	name = "Winchester 1887 Kit"
-	desc = "Модкомплект для превращения дробовика Riot в Winchester Model 1887."
+	desc = "Модкомплект для превращения полицейского дробовика в Winchester Model 1887."
 	product = /obj/item/gun/ballistic/shotgun/riot/winchester1887
 	fromitem = list(/obj/item/gun/ballistic/shotgun/riot)
 
@@ -1799,7 +1799,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/shotgun/automatic/combat/winc
 
 /obj/item/modkit/m1903_kit
 	name = "M1903 Kit"
-	desc = "Модкомплект для превращения охотничьего ружья в М1903."
+	desc = "Модкомплект для превращения охотничьей винтовки в M1903."
 	product = /obj/item/gun/ballistic/shotgun/huntingrifle/m1903
 	fromitem = list(/obj/item/gun/ballistic/shotgun/boltaction, /obj/item/gun/ballistic/shotgun/huntingrifle)
 
@@ -1816,7 +1816,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/shotgun/automatic/combat/winc
 
 /obj/item/gun/ballistic/shotgun/huntingrifle/m1903
 	name = "PGM Hécate II"
-	desc = "Потрепанная, сильно модифицированная противотанковая винтовка, рассказывающая мрачную историю выживания в пустоши. Первоначально спроектированное как зверь большого калибра, это оружие было радикально изменено, чтобы оно могло продолжать стрелять: его патронник был переоборудован для приема обычных патронов .308, а магазин приварен непосредственно к ствольной коробке, что заставляет вас кропотливо перезаряжать его по одному патрону за раз. Что еще хуже, оптика дальнего действия полностью разрушена, превращая эту некогда точную снайперскую винтовку в тяжелый и жестокий инструмент для боя на средней дистанции."
+	desc = "Потрёпанная, сильно переделанная винтовка для поражения техники, рассказывающая мрачную историю выживания в пустоши. Изначально этот крупнокалиберный зверь был совсем другим, но ради сохранения работоспособности его радикально переделали: патронник приспособлен под распространённый патрон .308, а магазин намертво приварен к ствольной коробке, вынуждая кропотливо заряжать его по одному патрону. Вдобавок оптический прицел полностью разбит, так что некогда точная снайперская винтовка превратилась в тяжёлое, грубое орудие боя на средней дистанции."
 	icon = 'modular_bluemoon/fluffs/icons/obj/big_guns.dmi'
 	icon_state = "308"
 	item_state = "1903"
@@ -1907,7 +1907,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/baton/stuncutlass)
 
 /obj/item/modkit/ice_axe_kit
 	name = "Ice Axe Kit"
-	desc = "Модкомплект для превращения электрошокера в ледоруб."
+	desc = "Модкомплект для превращения электрошоковой дубинки в ледоруб."
 	product = /obj/item/melee/baton/ice_axe
 	fromitem = list(/obj/item/melee/baton, /obj/item/melee/baton/loaded)
 
@@ -1922,7 +1922,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/baton/stuncutlass)
 
 /obj/item/melee/baton/ice_axe
 	name = "Stun Ice Axe"
-	desc = "Античный ледоруб с массивным лезвием, полностью утратившим режущие свойства и из-за своего веса способным наносить только сокрушительные удары. Его грубо модифицировали в электрошоковую дубинку. Токопроводящие шины беспорядочно проложены вдоль позвоночника и плоской части лезвия, а в массивную защитную чашку встроен высоковольтный преобразователь с компактным аккумуляторным отсеком. Гравировка «Харр» на ручке тусклая, но видна."
+	desc = "Старинный ледоруб с массивным лезвием, полностью утратившим режущие свойства и способным лишь наносить дробящие удары за счёт своего веса. Его грубо переделали в электрошоковую дубинку. Вдоль обуха и плоскости лезвия кое-как проложены токопроводящие шины, а в массивную чашку гарды встроен высоковольтный преобразователь с компактным отсеком для батареи. На рукояти ещё можно различить стёртую гравировку «Harr»."
 	item_state = "ice_axe"
 	icon_state = "ice_axe"
 	icon = 'modular_bluemoon/fluffs/icons/obj/melee.dmi'
@@ -1971,7 +1971,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/revolver/doublebarrel/melaton
 
 /obj/item/modkit/melatonin_shotgun_kit
 	name = "Nebula Workshop's 'Original Guilt' Kit"
-	desc = "Модкит для превращения двуствольного ружья в «Оригинальную вину» Nebula Workshop."
+	desc = "Модкит для превращения двуствольного ружья в «Original Guilt» от Nebula Workshop."
 	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
 	icon_state = "melatonin_modkit"
 	product = /obj/item/gun/ballistic/revolver/doublebarrel/melatonin
@@ -2028,7 +2028,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/shotgun/shorty/melatonin)
 
 /obj/item/modkit/melatonin_shotgun_hair_of_dog_kit
 	name = "'Hair of the Dog' Lever-Action Shotgun Kit"
-	desc = "Комплект модификаций для превращения суперкороткого ружья в рычажное ружье «Собачья шерсть»."
+	desc = "Комплект модификации для превращения сверхкороткого дробовика в ружьё с рычажной перезарядкой «Hair of the Dog»."
 	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
 	icon_state = "melatonin_modkit"
 	product = /obj/item/gun/ballistic/shotgun/shorty/melatonin
@@ -2078,7 +2078,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/shotgun/shorty/black_hole)
 
 /obj/item/gun/ballistic/revolver/anathema/old
 	name = "Cowboy revolver"
-	desc = "Старая и почти древняя реликвия прошлого, довольно сложная."
+	desc = "Старая, почти древняя реликвия прошлого. Довольно крепкая."
 	icon_state = "old anathema"
 
 /obj/item/gun/ballistic/revolver/Apostle/snub/old

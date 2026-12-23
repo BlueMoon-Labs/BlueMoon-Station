@@ -27,7 +27,7 @@
 "h" = (
 /obj/effect/mob_spawn/human/miner{
 	assignedrole = "null";
-	desc = "Кажется, этот шахтер пытался зачистить арену, используя блюспейс кристаллы. Не получилось хорошо";
+	desc = "Похоже, этот шахтёр пытался обманом пройти арену с помощью блюспейс-кристаллов. Не вышло.";
 	mob_gender = "female";
 	mob_name = "Lyna Lavas";
 	name = "Lyna Lavas"

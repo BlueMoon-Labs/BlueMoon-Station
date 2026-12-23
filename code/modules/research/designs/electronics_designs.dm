@@ -61,7 +61,7 @@
 ////////////////////////////////////////
 /datum/design/design_disk
 	name = "Design Storage Disk"
-	desc = "Изготовьте дополнительные диски для хранения конструкций устройств."
+	desc = "Позволяет изготавливать дополнительные диски для хранения чертежей устройств."
 	id = "design_disk"
 	build_type = PROTOLATHE | AUTOLATHE
 	materials = list(/datum/material/iron = 300, /datum/material/glass = 100)
@@ -71,7 +71,7 @@
 
 /datum/design/design_disk_adv
 	name = "Advanced Design Storage Disk"
-	desc = "Изготовьте дополнительные диски для хранения конструкций устройств."
+	desc = "Позволяет изготавливать дополнительные диски для хранения чертежей устройств."
 	id = "design_disk_adv"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 300, /datum/material/glass = 100, /datum/material/silver=50)
@@ -81,7 +81,7 @@
 
 /datum/design/tech_disk
 	name = "Technology Data Storage Disk"
-	desc = "Изготовьте дополнительные диски для хранения технологических данных."
+	desc = "Позволяет изготавливать дополнительные диски для хранения технологических данных."
 	id = "tech_disk"
 	build_type = PROTOLATHE | AUTOLATHE
 	materials = list(/datum/material/iron = 300, /datum/material/glass = 100)

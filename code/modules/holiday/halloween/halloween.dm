@@ -365,7 +365,7 @@
 
 /datum/uplink_item/stealthy_weapons/crossbow/candy
 	name = "Candy Corn Crossbow"
-	desc = "Стандартный миниатюрный энергетический арбалет, в котором проектор твёрдого света превращает болты в кукурузные конфеты. Счастливого Хэллоуина!"
+	desc = "Стандартный миниатюрный энергетический арбалет, в котором проектор твёрдого света превращает арбалетные болты в конфеты в форме кукурузных зёрен. Счастливого Хэллоуина!"
 	category = "Holiday"
 	item = /obj/item/gun/energy/kinetic_accelerator/crossbow/halloween
 	surplus = 0

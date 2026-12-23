@@ -254,7 +254,7 @@
 	dir = 8
 	},
 /mob/living/simple_animal/hostile/construct/shade{
-	desc = "Связанный дух, проклятый этим сосудом своим предательством.";
+	desc = "Пленённый дух, проклятый за своё предательство вечно оставаться на этом судне.";
 	name = "Technician Graham"
 	},
 /turf/open/floor/plasteel/dark,
@@ -1828,7 +1828,7 @@
 	dir = 8
 	},
 /mob/living/simple_animal/hostile/construct/shade{
-	desc = "Связанный дух, не желающий покидать свой сосуд.";
+	desc = "Привязанный к судну дух, не желающий его покидать.";
 	name = "Captain Willbond"
 	},
 /turf/open/floor/plasteel/cult,

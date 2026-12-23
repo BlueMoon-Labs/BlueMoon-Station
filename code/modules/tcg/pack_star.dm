@@ -54,7 +54,7 @@
 
 /datum/tcg_card/pack_star/demonic_miner
 	name = "Demonic Miner"
-	desc = "Душа чрезвычайно подготовленного шахтера, сошедшего с ума или одержимого здешними демоническими силами, в любом случае ужасный враг."
+	desc = "Душа превосходно экипированного шахтёра, то ли сошедшего с ума, то ли одержимого здешними демоническими силами. В любом случае — страшный противник."
 	rules = "Each turn: Deal 1 damage to all the creatures on the field."
 	icon_state = "demonic_miner"
 
@@ -105,7 +105,7 @@
 
 /datum/tcg_card/pack_star/ratvar
 	name = "Clockwork Slab"
-	desc = "Связь между механическими слугами и Небесным Реликтом. Он содержит информацию, декламирует Священные Писания и является самым важным инструментом Слуги."
+	desc = "Связующее звено между механическими слугами и Небесным остовом. Хранит сведения, читает священные писания и служит важнейшим инструментом слуги."
 	rules = "Equipped unit gains Clockwork and can't attack units with Holy."
 	icon_state = "ratvar"
 
@@ -173,7 +173,7 @@
 
 /datum/tcg_card/pack_star/spess_pirate
 	name = "Space Pirate"
-	desc = "Космический Пират делает все, что хочет, потому что он свободен. К сожалению, Space Rum не бесплатен."
+	desc = "Космический пират делает всё, что хочет, ведь он вольная птица. Жаль, космический ром даром не наливают."
 	rules = "On summon: Draw 2 cards. If there are no spells, discard them."
 	icon_state = "spess_pirate"
 

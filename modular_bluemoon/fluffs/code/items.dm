@@ -1,6 +1,6 @@
 /obj/item/lighter/donator/bm/militaryzippo
 	name = "military zippo"
-	desc = "Застежка-молния в армейском стиле с гравировкой \"Dmitry Strelnikov\" на обратной стороне. Имеет гораздо более горячее пламя, чем обычно."
+	desc = "Армейская зажигалка Zippo с гравировкой «Dmitry Strelnikov» на обратной стороне. Пламя гораздо горячее обычного."
 	icon = 'modular_bluemoon/fluffs/icons/obj/items.dmi'
 	icon_state = "mzippo"
 	heat = 2000
@@ -117,25 +117,25 @@
 
 /obj/item/sign/flag/marine/ua
 	name = "folded flag of United Americas"
-	desc = "сложенный флаг Соединенных Штатов, сокращенно UA."
+	desc = "Сложенный флаг Объединённых Америк, сокращённо UA."
 	icon_state = "folded_ua"
 	sign_path = /obj/structure/sign/flag/marine/ua
 
 /obj/structure/sign/flag/marine/ua
 	name = "flag of United Americas"
-	desc = "флаг Соединенных Штатов. Зачем им нужно было объединиться?"
+	desc = "Флаг Объединённых Америк. Зачем вообще понадобилось их объединять?"
 	icon_state = "flag_ua"
 	item_flag = /obj/item/sign/flag/marine/ua
 
 /obj/item/sign/flag/marine/uscmc
 	name = "folded USCMC flag"
-	desc = "сложенный флаг Колониальной морской пехоты США. На углу какая-то табличка: \"Delta one love\"."
+	desc = "Сложенный флаг Корпуса колониальной морской пехоты США. В углу есть надпись: «Delta one love»."
 	icon_state = "folded_uscmc"
 	sign_path = /obj/structure/sign/flag/marine/uscmc
 
 /obj/structure/sign/flag/marine/uscmc
 	name = "USCMC flag"
-	desc = "флаг Колониальной морской пехоты США. Обычно известные как «Колониальные морские пехотинцы», это были основные силы \" готовности \" Соединенных Штатов. Они специализировались на проецировании сил и могли действовать независимо вдали от дома в течение длительного времени благодаря своему технологическому мастерству и большому космическому флоту, находящемуся в их распоряжении."
+	desc = "Флаг Корпуса колониальной морской пехоты США. Этот корпус, обычно называемый просто колониальной морской пехотой, был основными силами постоянной готовности Объединённых Америк. Он специализировался на силовом присутствии за пределами своих территорий и мог долго действовать автономно вдали от дома благодаря передовым технологиям и крупному космическому флоту."
 	icon_state = "flag_uscmc"
 	item_flag = /obj/item/sign/flag/marine/uscmc
 
@@ -185,14 +185,14 @@
 
 /obj/item/modkit/energy_sabre/syndicate
 	name = "Syndicate Cybersun Sabre kit"
-	desc = "Модкит для превращения сабли синдиката в энергетическую саблю киберсолнца."
+	desc = "Модкит для превращения сабли Синдиката в энергетическую саблю Cybersun."
 	icon_state = "syn_helmet_kit"
 	product = /obj/item/melee/transforming/energy/sword/energy_sabre/fluff/syndicate
 	fromitem = list(/obj/item/melee/rapier)
 
 /obj/item/modkit/energy_sabre/inteq
 	name = "Cybersun Sabre kit"
-	desc = "Модкит для превращения энергетического меча в энергетический меч CyberSun."
+	desc = "Модкит для превращения энергетической сабли в энергетическую саблю Cybersun."
 	icon_state = "syn_helmet_kit"
 	product = /obj/item/melee/transforming/energy/sword/energy_sabre/fluff
 	fromitem = list(/obj/item/melee/transforming/energy/sword/energy_sabre)
@@ -231,31 +231,31 @@
 
 /obj/item/modkit/kumiko_ncr_riot_helmet
 	name = "NCR riot helmet kit"
-	desc = "Модкит для превращения каски riot в шлем ncr riot."
+	desc = "Модкит для превращения полицейского шлема в полицейский шлем НКР."
 	product = /obj/item/clothing/head/helmet/riot/kumiko_ncr_riot_helmet
 	fromitem = list(/obj/item/clothing/head/helmet/riot)
 
 /obj/item/modkit/kumiko_ncr_bulletproof_helmet
 	name = "NCR plate bulletproof helmet kit"
-	desc = "Модкит для превращения пуленепробиваемого шлема в бронешлем ncr."
+	desc = "Модкит для превращения пуленепробиваемого шлема в пуленепробиваемый шлем НКР."
 	product = /obj/item/clothing/head/helmet/alt/kumiko_ncr_bulletproof_helmet
 	fromitem = list(/obj/item/clothing/head/helmet/alt)
 
 /obj/item/modkit/kumiko_ncr_armor_vest
 	name = "NCR armor vest kit"
-	desc = "Модкит для превращения держателя пластин в тряпку NCR."
+	desc = "Модкит для превращения плитоноски в плащ НКР."
 	product = /obj/item/clothing/suit/armor/vest/alt/kumiko_ncr_ranger
 	fromitem = list(/obj/item/clothing/suit/armor/vest/alt)
 
 /obj/item/modkit/kumiko_ncr_bulletproof
 	name = "NCR ranger bulletproof kit"
-	desc = "Модкит для превращения пуленепробиваемой брони в тряпку рейнджера НКР."
+	desc = "Модкит для превращения пуленепробиваемой брони в плащ рейнджера НКР."
 	product = /obj/item/clothing/suit/armor/bulletproof/kumiko_ncr_custom
 	fromitem = list(/obj/item/clothing/suit/armor/bulletproof)
 
 /obj/item/modkit/kumiko_ncr_riot
 	name = "NCR ranger riot kit"
-	desc = "Модкит для превращения брони в тряпку рейнджера НКР."
+	desc = "Модкит для превращения брони для подавления беспорядков в плащ рейнджера НКР."
 	product = /obj/item/clothing/suit/armor/riot/kumiko_ncr_elite_desert
 	fromitem = list(/obj/item/clothing/suit/armor/riot)
 

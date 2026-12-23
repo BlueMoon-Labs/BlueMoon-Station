@@ -154,7 +154,7 @@ While using this makes the system rely on OnFire, it still gives options for tim
 
 /obj/structure/elite_tumor
 	name = "pulsing tumor"
-	desc = "Странная пульсирующая опухоль, торчащая из земли.  Вы чувствуете необходимость протянуть руку и прикоснуться к нему..."
+	desc = "Странная пульсирующая опухоль, торчащая из земли.  Вы чувствуете необходимость протянуть руку и прикоснуться к ней..."
 	armor_type = /datum/armor/secure_and_special_objects
 	resistance_flags = INDESTRUCTIBLE
 	var/activity = TUMOR_INACTIVE
@@ -271,7 +271,7 @@ While using this makes the system rely on OnFire, it still gives options for tim
 		icon_state = "advanced_tumor"
 		boosted = TRUE
 		light_range = 6
-		desc = "[desc] Кажется, этот светится очень ярко."
+		desc = "[desc] Кажется, эта светится очень ярко."
 		qdel(core)
 		return TRUE
 

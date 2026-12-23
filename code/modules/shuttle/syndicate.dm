@@ -66,7 +66,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/syndicate
 	name = "InteQ Shuttle Navigation Computer"
-	desc = "Используется для обозначения точного места транзита шаттла синдиката."
+	desc = "Используется для задания точной точки прибытия шаттла Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "syndicate"

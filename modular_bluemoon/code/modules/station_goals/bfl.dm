@@ -573,7 +573,7 @@
 
 /obj/item/gps/internal/bfl_crack
 	gpstag = "Deep plasma signal"
-	desc = "Глубокие залежи богатой плазмы были обнаружены дронами-наблюдателями."
+	desc = "Разведывательный дрон обнаружил богатое месторождение плазмы глубоко под землёй."
 
 /obj/singularity/bfl_red
 	name = "BFL"

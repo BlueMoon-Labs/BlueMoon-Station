@@ -33,7 +33,7 @@
 
 /obj/machinery/door/keycard
 	name = "locked door"
-	desc = "Эта дверь открывается только при проведении ключ-карты. Выглядит практически неразрушимым."
+	desc = "Эта дверь открывается только при считывании карты-ключа. Выглядит практически неразрушимой."
 	icon = 'icons/obj/doors/puzzledoor/default.dmi'
 	icon_state = "door_closed"
 	explosion_block = 3
@@ -95,7 +95,7 @@
 //We're working off a subtype of pressureplates, which should work just a BIT better now.
 /obj/structure/holobox
 	name = "holobox"
-	desc = "Ящик с жестким светом, содержащий надежный ключ дешифрования."
+	desc = "Ящик из твёрдого света, содержащий защищённый ключ расшифровки."
 	icon = 'icons/obj/puzzle_small.dmi'
 	icon_state = "laserbox"
 	density = TRUE
@@ -104,7 +104,7 @@
 //Uses the pressure_plate settings for a pretty basic custom pattern that waits for a specific item to trigger. Easy enough to retool for mapping purposes or subtypes.
 /obj/item/pressure_plate/hologrid
 	name = "hologrid"
-	desc = "Мощный электронный входной порт для голобокса, который может разблокировать отсек для хранения голорешетки. Безопасно стоять."
+	desc = "Мощный электронный приёмный порт для голобокса, позволяющий открыть отсек хранения голорешётки. На нём безопасно стоять."
 	icon = 'icons/obj/puzzle_small.dmi'
 	icon_state = "lasergrid"
 	anchored = TRUE

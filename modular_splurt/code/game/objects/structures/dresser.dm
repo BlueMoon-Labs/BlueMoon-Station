@@ -1,5 +1,5 @@
 /obj/structure/dresser/shadow
-	desc = "Красиво выполненный комод из темного дерева."
+	desc = "Красиво выполненный комод из теневого дерева."
 	icon = 'modular_splurt/icons/obj/station_obj.dmi'
 	icon_state = "dresser_shadow"
 

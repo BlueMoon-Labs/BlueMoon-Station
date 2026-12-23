@@ -274,7 +274,7 @@
 
 /obj/item/reagent_containers/food/snacks/shawarma/cheese
 	name = "cheese shawarma"
-	desc = "Сытная шаурма с жареным мясом, свежими овощами, майонезом и плавленым сыром."
+	desc = "Сытная шаурма с жареным мясом, свежими овощами, майонезом и расплавленным сыром."
 	icon_state = "vegetarian_gyro"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 12, /datum/reagent/consumable/mayonnaise = 5)
 	tastes = list("meat" = 2, "cheese" = 2, "vegetables" = 1, "mayonnaise" = 1)

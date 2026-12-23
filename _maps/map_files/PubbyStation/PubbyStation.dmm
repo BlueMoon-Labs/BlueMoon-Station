@@ -7560,23 +7560,23 @@
 	},
 /obj/structure/closet/crate/internals,
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "Спасательный жилет повышенной видимости со свистком и отверстием для кислородных баллонов.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/flashlight,
@@ -12832,7 +12832,7 @@
 "aGK" = (
 /obj/structure/table,
 /obj/item/reagent_containers/food/snacks/cookie{
-	desc = "У него явно жуткий вкус.";
+	desc = "У него отчётливо потусторонний вкус.";
 	name = "grandma's cookie"
 	},
 /obj/item/cigbutt,
@@ -25525,7 +25525,7 @@
 	dir = 1
 	},
 /obj/item/reagent_containers/food/drinks/britcup{
-	desc = "Персональный кубок Кингстона."
+	desc = "Личная кружка Кингстона."
 	},
 /turf/open/floor/plasteel,
 /area/hallway/secondary/entry)
@@ -26101,7 +26101,7 @@
 "bnC" = (
 /obj/structure/table/reinforced,
 /obj/item/reagent_containers/food/drinks/britcup{
-	desc = "Персональный кубок Кингстона."
+	desc = "Личная кружка Кингстона."
 	},
 /obj/effect/turf_decal/tile/blue,
 /obj/effect/turf_decal/tile/blue{
@@ -27870,7 +27870,7 @@
 /area/medical/chemistry)
 "brq" = (
 /obj/structure/sink/kitchen{
-	desc = "Раковина, используемая для мытья рук и лица. Выглядит ржавым и самодельным";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -29022,7 +29022,7 @@
 /obj/item/storage/box/bodybags,
 /obj/item/pen,
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления генетическими дверями.";
+	desc = "Пульт дистанционного управления дверями отдела генетики.";
 	id = "GeneticsDoor";
 	name = "Genetics Exit Button";
 	normaldoorcontrol = 1;
@@ -41998,7 +41998,7 @@
 	dir = 8
 	},
 /obj/machinery/computer/security/telescreen{
-	desc = "Используется для наблюдения за зоной хранения двигателя.";
+	desc = "Используется для наблюдения за зоной сдерживания двигателя.";
 	dir = 4;
 	name = "Engine Monitor";
 	network = list("engine");
@@ -42061,7 +42061,7 @@
 "bWA" = (
 /obj/structure/filingcabinet,
 /obj/machinery/computer/security/telescreen{
-	desc = "Используется для наблюдения за зоной хранения двигателя.";
+	desc = "Используется для наблюдения за зоной сдерживания двигателя.";
 	dir = 4;
 	name = "Engine Monitor";
 	network = list("engine");
@@ -42285,7 +42285,7 @@
 	pixel_x = 25
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления для безопасного хранения.";
+	desc = "Пульт дистанционного управления защищённым хранилищем.";
 	id = "ce_privacy";
 	name = "Privacy Shutters";
 	pixel_x = 24;
@@ -44806,7 +44806,7 @@
 /area/engineering/main)
 "ceU" = (
 /obj/machinery/computer/security/telescreen{
-	desc = "Используется для просмотра телекоммуникаций.";
+	desc = "Используется для наблюдения за телекоммуникационным отсеком.";
 	layer = 4;
 	name = "Telecomms Telescreen";
 	network = list("tcomms");
@@ -45767,7 +45767,7 @@
 /area/asteroid/nearstation/bomb_site)
 "cjw" = (
 /obj/structure/sign/warning/securearea{
-	desc = "Предупреждающий знак с надписью «ПОЛИГОН БОМБ».";
+	desc = "Предупреждающий знак с надписью «ПОЛИГОН ДЛЯ ИСПЫТАНИЯ БОМБ».";
 	name = "BOMB RANGE"
 	},
 /turf/closed/indestructible{
@@ -50774,7 +50774,7 @@
 /area/hallway/secondary/exit/departure_lounge)
 "dvv" = (
 /obj/machinery/button/door{
-	desc = "Дистанционное управление-выключатель инженерных защитных дверей.";
+	desc = "Пульт дистанционного управления защитными дверями инженерного отдела.";
 	id = "Engineering";
 	name = "Engineering Lockdown";
 	pixel_x = -24;
@@ -50782,7 +50782,7 @@
 	req_access_txt = "10"
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления для безопасного хранения.";
+	desc = "Пульт дистанционного управления защищённым хранилищем.";
 	id = "Secure Storage";
 	name = "Engineering Secure Storage";
 	pixel_x = -24;
@@ -58762,7 +58762,7 @@
 "ous" = (
 /obj/effect/turf_decal/stripes/yellow/line,
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления для безопасного хранения.";
+	desc = "Пульт дистанционного управления защищённым хранилищем.";
 	id = "Secure Storage";
 	name = "Engineering Secure Storage";
 	pixel_y = -24;
@@ -60359,7 +60359,7 @@
 "quY" = (
 /obj/machinery/computer/secure_data,
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "innerbrig";
 	name = "Brig Interior Doors Control";
 	normaldoorcontrol = 1;
@@ -60368,7 +60368,7 @@
 	req_access_txt = "63"
 	},
 /obj/machinery/button/door{
-	desc = "Пульт дистанционного управления в холле медотсека.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "outerbrig";
 	name = "Brig Exterior Doors Control";
 	normaldoorcontrol = 1;
@@ -65663,7 +65663,7 @@
 /obj/effect/turf_decal/siding/wood,
 /obj/structure/table/wood,
 /obj/item/phone{
-	desc = "Предположительно прямая линия с Центральным Командованием НаноТрейзен. Он даже не подключен.";
+	desc = "Предположительно прямая линия связи с Центральным командованием NanoTrasen. Даже не подключена.";
 	pixel_x = -3;
 	pixel_y = 3
 	},

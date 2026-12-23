@@ -367,7 +367,7 @@
 /mob/living/simple_animal/hostile/construct/harvester
 	name = "Harvester"
 	real_name = "Harvester"
-	desc = "Длинная и тонкая конструкция, возвещающая о возвышении Нар'Си. Скоро все закончится."
+	desc = "Длинный и тонкий конструкт, возвещающий о возвышении Нар'Си. Скоро все закончится."
 	icon_state = "chosen"
 	icon_living = "chosen"
 	maxHealth = 40

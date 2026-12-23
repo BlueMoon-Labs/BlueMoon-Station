@@ -11,7 +11,7 @@
  */
 /obj/item/storage/firstaid
 	name = "first-aid kit"
-	desc = "Это аптечка для тех серьезных недоумков."
+	desc = "Аптечка экстренной помощи для серьёзных бо-бо."
 	icon_state = "firstaid"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/medical_righthand.dmi'

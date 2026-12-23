@@ -5,7 +5,7 @@
 
 /datum/tcg_card
 	var/name = "Stupid Coder"
-	var/desc = "Кодер, который испортил эту карту. Сообщите, если увидите это."
+	var/desc = "Программист накосячил с этой картой. Сообщите, если увидите это."
 	var/rules = "Tap this card. It will ahelp itself"
 	var/icon_state = "cardback"
 	var/pack = 'icons/obj/tcg/pack_1.dmi'

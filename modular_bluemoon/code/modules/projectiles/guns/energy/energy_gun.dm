@@ -17,7 +17,7 @@
 
 /obj/item/gun/energy/e_gun/rabbit/captain
 	name = "R-Corporation R-4000 'Mark 3'"
-	desc = "Энергетическая пушка, созданная специально для кролика-капитана. Из этого оружия можно стрелять одной рукой."
+	desc = "Энергетическое оружие, созданное специально для капитана Отряда Кроликов. Позволяет стрелять одной рукой."
 	color = COLOR_SILVER
 	weapon_weight = WEAPON_LIGHT
 	pin = /obj/item/firing_pin
@@ -31,7 +31,7 @@
 // Тут я решил переделать чутка ибо дохуя имба когда тебя с нескольких выстрелов ломают пополам
 /obj/item/gun/energy/taser/legax
 	name = "Legax Gravpulser"
-	desc = "Экспериментальная ручная пушка с фиксатором."
+	desc = "Экспериментальная ручная пушка с подвохом."
 	icon = 'modular_bluemoon/icons/obj/guns/energy.dmi'
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/guns_lefthand.dmi'
 	righthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/guns_righthand.dmi'

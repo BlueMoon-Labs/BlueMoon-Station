@@ -29,7 +29,7 @@ GLOBAL_LIST_INIT(bibleitemstates, list("bible", "koran", "scrapbook", "bible",  
 
 /obj/item/storage/book/bible
 	name = "bible"
-	desc = "Нанесите на голову несколько раз."
+	desc = "Многократно прикладывать к голове."
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "bible"
 	item_state = "bible"
@@ -230,7 +230,7 @@ GLOBAL_LIST_INIT(bibleitemstates, list("bible", "koran", "scrapbook", "bible",  
 			qdel(SS)
 
 /obj/item/storage/book/bible/booze
-	desc = "Для многократного нанесения на голову."
+	desc = "Для многократного прикладывания к голове."
 
 /obj/item/storage/book/bible/booze/PopulateContents()
 	//new /obj/item/reagent_containers/food/drinks/bottle/whiskey(src)

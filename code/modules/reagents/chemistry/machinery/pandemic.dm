@@ -375,7 +375,7 @@
 // Upgrade module — insert into built Pandemic to increase tier (faster cooldowns, Tier 4+ unlocks custom virus synthesis).
 /obj/item/pandemic_upgrade
 	name = "Pandemic replication module (Tier 2)"
-	desc = "Модуль, который ускоряет выращивание культур и производство вакцин при установке в PanD.E.M.I.C. 2200. Используйте на машине для установки; ломик, чтобы снять."
+	desc = "Модуль, ускоряющий выращивание культур и производство вакцин в PanD.E.M.I.C. 2200. Для установки примените его к аппарату, а для снятия используйте лом."
 	icon = 'icons/obj/module.dmi'
 	icon_state = "card_mod"
 	w_class = WEIGHT_CLASS_SMALL

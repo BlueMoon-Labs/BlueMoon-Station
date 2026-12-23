@@ -68,7 +68,7 @@
 
 /obj/effect/proc_holder/spell/targeted/forcewall/mime
 	name = "Invisible Blockade"
-	desc = "Создайте невидимую блокаду шириной в три плитки."
+	desc = "Создайте невидимую преграду шириной в три клетки."
 	school = "mime"
 	panel = "Mime"
 	wall_type = /obj/effect/forcefield/mime/advanced
@@ -192,7 +192,7 @@
 	spell = /obj/effect/proc_holder/spell/aimed/finger_guns
 	spellname = "Finger Guns"
 	name = "Guide to Advanced Mimery Vol 2"
-	desc = "Слов не написано..."
+	desc = "Здесь нет ни слова..."
 	icon_state ="bookmime"
 	remarks = list("...")
 

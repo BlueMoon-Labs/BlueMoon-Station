@@ -74,7 +74,7 @@
 "o" = (
 /obj/structure/chair/comfy/black,
 /obj/item/cardboard_cutout{
-	desc = "Картонный вырез горничной-ксеноморфа.";
+	desc = "Картонный макет горничной-ксеноморфа.";
 	icon_state = "cutout_lusty";
 	name = "lusty xenomorph maid"
 	},

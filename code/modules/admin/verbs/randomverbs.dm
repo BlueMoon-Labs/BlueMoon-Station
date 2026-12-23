@@ -293,7 +293,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 /client/proc/respawn_character()
 	set category = "Admin.Game"
 	set name = "Respawn Character"
-	set desc = "Возродить игрока, чьё тело разорвало, обратило в прах или просто убило. Он должен быть призраком и желательно не иметь тела, в которое можно вернуться."
+	set desc = "Возродить игрока, которого разорвало на части, обратило в прах или просто убило. Он должен быть призраком и желательно не иметь тела, в которое можно вернуться."
 	if(!check_rights(R_ADMIN))
 		return
 

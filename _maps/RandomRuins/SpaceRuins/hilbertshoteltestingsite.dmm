@@ -13,7 +13,7 @@
 /area/ruin/space/has_grav/hilbertresearchfacility)
 "e" = (
 /obj/machinery/porta_turret/syndicate{
-	desc = "Баллистический пулемет с автотурелью, стреляющий блуспейсными пулями.";
+	desc = "Автоматическая пулемётная турель, стреляющая блюспейс-пулями.";
 	lethal_projectile = /obj/item/projectile/magic/teleport;
 	name = "displacement turret";
 	stun_projectile = /obj/item/projectile/magic/teleport

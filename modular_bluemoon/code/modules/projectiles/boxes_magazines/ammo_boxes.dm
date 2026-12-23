@@ -29,7 +29,7 @@
 
 /obj/item/ammo_box/a58mm/hp
 	name = "ammo box (Hollow Point 5.8x40mm)"
-	desc = "Коробка, полная экспансивных патронов калибра 5,8 мм с полыми наконечниками."
+	desc = "Коробка патронов калибра 5,8 мм с экспансивными пулями."
 	icon_state = "5.8x40mmbox_hp"
 	ammo_type = /obj/item/ammo_casing/a58mm/hollowpoint
 

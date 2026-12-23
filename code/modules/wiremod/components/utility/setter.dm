@@ -5,7 +5,7 @@
  */
 /obj/item/circuit_component/setter
 	display_name = "Variable Setter"
-	desc = "Компонент, который устанавливает глобальную переменную в схеме."
+	desc = "Компонент, задающий значение переменной, общей для всей схемы."
 
 	circuit_flags = CIRCUIT_FLAG_OUTPUT_SIGNAL
 
