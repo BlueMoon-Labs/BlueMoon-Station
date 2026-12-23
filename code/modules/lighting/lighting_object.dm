@@ -31,7 +31,6 @@
 	// 50 МБ из 4094 потолка, плюс 34 арифметические операции в самом горячем проке света
 	// на КАЖДЫЙ апдейт. См. lighting_object_var_diet.dm.
 
-	/// Общий буфер матрицы: Rust возвращает числовой список, а BYOND копирует его при присвоении color.
 	var/static/list/shared_color_buffer = list(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
 
 	// Fast skip for turfs that stay dark — avoids ALL corner reads, shadow, profile, and matrix work
@@ -222,7 +221,6 @@
 	var/profile_temperature = profile_area ? profile_area.light_temperature : blended_temperature
 	var/profile_ambient = profile_area ? profile_area.ambient_light : blended_ambient
 
-	// Rust применит контактные тени и профиль к этим числовым значениям.
 	var/contact_str = CONTACT_SHADOW_STRENGTH * profile_contact_shadow
 	var/_rsc = red_corner.shadow_sqrt_cache
 	var/_gsc = green_corner.shadow_sqrt_cache
@@ -243,40 +241,130 @@
 
 	affected_turf.cached_lumcount = null
 
-	// Rust получает только числа: ссылки на турф, смена luminosity и анимация остаются в DM.
-	var/list/matrix_request = list(
-		"set_luminosity" = set_luminosity,
-		"red_r" = red_corner.cache_r,
-		"red_g" = red_corner.cache_g,
-		"red_b" = red_corner.cache_b,
-		"green_r" = green_corner.cache_r,
-		"green_g" = green_corner.cache_g,
-		"green_b" = green_corner.cache_b,
-		"blue_r" = blue_corner.cache_r,
-		"blue_g" = blue_corner.cache_g,
-		"blue_b" = blue_corner.cache_b,
-		"alpha_r" = alpha_corner.cache_r,
-		"alpha_g" = alpha_corner.cache_g,
-		"alpha_b" = alpha_corner.cache_b,
-		"red_shadow" = _rsc,
-		"green_shadow" = _gsc,
-		"blue_shadow" = _bsc,
-		"alpha_shadow" = _asc,
-		"contact_strength" = contact_str,
-		"profile_contrast" = profile_contrast,
-		"profile_temperature" = profile_temperature,
-		"profile_ambient" = profile_ambient,
-		"shadow_tint_factor" = SHADOW_TINT_FACTOR,
-		"shadow_tint_threshold" = SHADOW_TINT_THRESHOLD,
-		"matrix_round" = LIGHTING_MATRIX_ROUND_VALUE,
-	)
-	var/list/matrix_response = json_decode(rustg_lighting_matrix(json_encode(matrix_request)))
-	if(!islist(matrix_response) || !islist(matrix_response["matrix"]) || length(matrix_response["matrix"]) != 20)
-		CRASH("Rust lighting returned invalid matrix")
-	var/list/rust_matrix = matrix_response["matrix"]
-	for(var/matrix_index in 1 to 20)
-		shared_color_buffer[matrix_index] = rust_matrix[matrix_index]
-	var/list/new_color = shared_color_buffer
+	var/list/new_color
+	if(rustg_has_bluemoon_extensions())
+		var/list/matrix_request = list(
+			"set_luminosity" = set_luminosity,
+			"red_r" = red_corner.cache_r,
+			"red_g" = red_corner.cache_g,
+			"red_b" = red_corner.cache_b,
+			"green_r" = green_corner.cache_r,
+			"green_g" = green_corner.cache_g,
+			"green_b" = green_corner.cache_b,
+			"blue_r" = blue_corner.cache_r,
+			"blue_g" = blue_corner.cache_g,
+			"blue_b" = blue_corner.cache_b,
+			"alpha_r" = alpha_corner.cache_r,
+			"alpha_g" = alpha_corner.cache_g,
+			"alpha_b" = alpha_corner.cache_b,
+			"red_shadow" = _rsc,
+			"green_shadow" = _gsc,
+			"blue_shadow" = _bsc,
+			"alpha_shadow" = _asc,
+			"contact_strength" = contact_str,
+			"profile_contrast" = profile_contrast,
+			"profile_temperature" = profile_temperature,
+			"profile_ambient" = profile_ambient,
+			"shadow_tint_factor" = SHADOW_TINT_FACTOR,
+			"shadow_tint_threshold" = SHADOW_TINT_THRESHOLD,
+			"matrix_round" = LIGHTING_MATRIX_ROUND_VALUE,
+		)
+		var/list/matrix_response = json_decode(rustg_lighting_matrix(json_encode(matrix_request)))
+		if(islist(matrix_response) && islist(matrix_response["matrix"]) && length(matrix_response["matrix"]) == 20)
+			var/list/rust_matrix = matrix_response["matrix"]
+			for(var/matrix_index in 1 to 20)
+				shared_color_buffer[matrix_index] = rust_matrix[matrix_index]
+			new_color = shared_color_buffer
+	if(!new_color)
+		var/rr = red_corner.cache_r
+		var/rg = red_corner.cache_g
+		var/rb = red_corner.cache_b
+		var/gr = green_corner.cache_r
+		var/gg = green_corner.cache_g
+		var/gb = green_corner.cache_b
+		var/br = blue_corner.cache_r
+		var/bg = blue_corner.cache_g
+		var/bb = blue_corner.cache_b
+		var/ar = alpha_corner.cache_r
+		var/ag = alpha_corner.cache_g
+		var/ab = alpha_corner.cache_b
+		if(contact_str > 0 && (_rsc || _gsc || _bsc || _asc))
+			var/shadow_mul
+			if(_rsc)
+				shadow_mul = max(0, 1 - contact_str * _rsc)
+				rr *= shadow_mul; rg *= shadow_mul; rb *= shadow_mul
+			if(_gsc)
+				shadow_mul = max(0, 1 - contact_str * _gsc)
+				gr *= shadow_mul; gg *= shadow_mul; gb *= shadow_mul
+			if(_bsc)
+				shadow_mul = max(0, 1 - contact_str * _bsc)
+				br *= shadow_mul; bg *= shadow_mul; bb *= shadow_mul
+			if(_asc)
+				shadow_mul = max(0, 1 - contact_str * _asc)
+				ar *= shadow_mul; ag *= shadow_mul; ab *= shadow_mul
+		if(profile_contrast != 1)
+			var/contrast = profile_contrast
+			rr *= contrast; rg *= contrast; rb *= contrast
+			gr *= contrast; gg *= contrast; gb *= contrast
+			br *= contrast; bg *= contrast; bb *= contrast
+			ar *= contrast; ag *= contrast; ab *= contrast
+		if(profile_temperature)
+			var/warm_mul = 1 + profile_temperature
+			var/cool_mul = max(0, 1 - profile_temperature)
+			rr *= warm_mul; gr *= warm_mul; br *= warm_mul; ar *= warm_mul
+			rb *= cool_mul; gb *= cool_mul; bb *= cool_mul; ab *= cool_mul
+			var/shadow_shift = -profile_temperature * SHADOW_TINT_FACTOR
+			var/threshold_3x = SHADOW_TINT_THRESHOLD * 3
+			var/inv_threshold = 1 / SHADOW_TINT_THRESHOLD
+			var/corner_sum
+			var/tint_strength
+			corner_sum = rr + rg + rb
+			if(corner_sum > 0 && corner_sum < threshold_3x)
+				tint_strength = (1 - corner_sum * 0.333333 * inv_threshold) * corner_sum * 0.333333
+				rr += shadow_shift * tint_strength
+				rb -= shadow_shift * tint_strength
+			corner_sum = gr + gg + gb
+			if(corner_sum > 0 && corner_sum < threshold_3x)
+				tint_strength = (1 - corner_sum * 0.333333 * inv_threshold) * corner_sum * 0.333333
+				gr += shadow_shift * tint_strength
+				gb -= shadow_shift * tint_strength
+			corner_sum = br + bg + bb
+			if(corner_sum > 0 && corner_sum < threshold_3x)
+				tint_strength = (1 - corner_sum * 0.333333 * inv_threshold) * corner_sum * 0.333333
+				br += shadow_shift * tint_strength
+				bb -= shadow_shift * tint_strength
+			corner_sum = ar + ag + ab
+			if(corner_sum > 0 && corner_sum < threshold_3x)
+				tint_strength = (1 - corner_sum * 0.333333 * inv_threshold) * corner_sum * 0.333333
+				ar += shadow_shift * tint_strength
+				ab -= shadow_shift * tint_strength
+		if((rr & gr & br & ar) && (rg + gg + bg + ag + rb + gb + bb + ab == 8))
+			new_color = LIGHTING_BASE_MATRIX
+		else if(!set_luminosity)
+			if(profile_ambient > 0)
+				var/amb = profile_ambient
+				var/amb_key = "[round(amb, 0.005)]"
+				var/list/cached = GLOB.lighting_ambient_matrices[amb_key]
+				if(!cached)
+					cached = list(amb, amb, amb, 0, amb, amb, amb, 0, amb, amb, amb, 0, amb, amb, amb, 0, 0, 0, 0, 1)
+					GLOB.lighting_ambient_matrices[amb_key] = cached
+				new_color = cached
+			else
+				new_color = LIGHTING_DARK_MATRIX
+		else
+			shared_color_buffer[1]  = round(rr, LIGHTING_MATRIX_ROUND_VALUE)
+			shared_color_buffer[2]  = round(rg, LIGHTING_MATRIX_ROUND_VALUE)
+			shared_color_buffer[3]  = round(rb, LIGHTING_MATRIX_ROUND_VALUE)
+			shared_color_buffer[5]  = round(gr, LIGHTING_MATRIX_ROUND_VALUE)
+			shared_color_buffer[6]  = round(gg, LIGHTING_MATRIX_ROUND_VALUE)
+			shared_color_buffer[7]  = round(gb, LIGHTING_MATRIX_ROUND_VALUE)
+			shared_color_buffer[9]  = round(br, LIGHTING_MATRIX_ROUND_VALUE)
+			shared_color_buffer[10] = round(bg, LIGHTING_MATRIX_ROUND_VALUE)
+			shared_color_buffer[11] = round(bb, LIGHTING_MATRIX_ROUND_VALUE)
+			shared_color_buffer[13] = round(ar, LIGHTING_MATRIX_ROUND_VALUE)
+			shared_color_buffer[14] = round(ag, LIGHTING_MATRIX_ROUND_VALUE)
+			shared_color_buffer[15] = round(ab, LIGHTING_MATRIX_ROUND_VALUE)
+			new_color = shared_color_buffer
 
 	if(!use_animate || animate_time <= LIGHTING_ANIMATE_TIME_FAST)
 		color = new_color

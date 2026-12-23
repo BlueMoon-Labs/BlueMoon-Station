@@ -322,28 +322,32 @@ GLOBAL_LIST_EMPTY(explosions)
 	var/explosion_tick_batch = 0
 	var/affTurfLen = length(affected_turfs)
 	var/expBlockLen = length(cached_exp_block)
-	var/list/explosion_request_turfs = list()
-	if(reactionary)
-		while(length(cached_exp_block) < length(affected_turfs) && running)
-			stoplag()
-	EX_PREPROCESS_EXIT_CHECK
-	for(var/turf/requested_turf as anything in affected_turfs)
-		explosion_request_turfs += list(list(
-			"x" = requested_turf.x,
-			"y" = requested_turf.y,
-			"block" = reactionary ? cached_exp_block[requested_turf] : 0,
-		))
-	var/list/explosion_request = list(
-		"x" = x0,
-		"y" = y0,
-		"devastation" = devastation_range,
-		"heavy" = heavy_impact_range,
-		"light" = light_impact_range,
-		"flame" = flame_range,
-		"reactionary" = reactionary,
-		"turfs" = explosion_request_turfs,
-	)
-	var/list/rust_explosion_data = json_decode(rustg_explosion_prepare(json_encode(explosion_request)))
+	var/list/rust_explosion_data
+	if(rustg_has_bluemoon_extensions())
+		var/list/explosion_request_turfs = list()
+		if(reactionary)
+			while(length(cached_exp_block) < length(affected_turfs) && running)
+				stoplag()
+		EX_PREPROCESS_EXIT_CHECK
+		for(var/turf/requested_turf as anything in affected_turfs)
+			explosion_request_turfs += list(list(
+				"x" = requested_turf.x,
+				"y" = requested_turf.y,
+				"block" = reactionary ? (isnull(cached_exp_block[requested_turf]) ? 0 : cached_exp_block[requested_turf]) : 0,
+			))
+		var/list/explosion_request = list(
+			"x" = x0,
+			"y" = y0,
+			"devastation" = devastation_range,
+			"heavy" = heavy_impact_range,
+			"light" = light_impact_range,
+			"flame" = flame_range,
+			"reactionary" = reactionary,
+			"turfs" = explosion_request_turfs,
+		)
+		rust_explosion_data = json_decode(rustg_explosion_prepare(json_encode(explosion_request)))
+		if(!islist(rust_explosion_data) || length(rust_explosion_data) != length(explosion_request_turfs))
+			rust_explosion_data = null
 	for(var/TI in affected_turfs)
 		var/turf/T = TI
 		++iteration

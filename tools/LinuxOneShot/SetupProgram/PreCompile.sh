@@ -74,11 +74,14 @@ cd rust-g
 # Previous cargo update commands leave generated changes in this checkout.
 git restore --source=HEAD -- Cargo.lock
 # Check out the pinned commit, not the tag: a moved tag must not change what gets built.
-git checkout --detach "$RUST_G_COMMIT"
+git checkout -f --detach "$RUST_G_COMMIT"
 if [ "$(git rev-parse HEAD)" != "$RUST_G_COMMIT" ]; then
 	echo "rust-g checkout is not the pinned commit $RUST_G_COMMIT, refusing to build"
 	exit 1
 fi
+rm -f src/explosion.rs src/lighting.rs
+git apply --check "$1/tools/rust_g/explosion.patch"
+git apply "$1/tools/rust_g/explosion.patch"
 rustup run "$RUST_G_TOOLCHAIN_VERSION" cargo update --package ammonia --precise 4.2.5
 rustup run "$RUST_G_TOOLCHAIN_VERSION" cargo update --package url --precise 2.5.9
 env PKG_CONFIG_ALLOW_CROSS=1 rustup run "$RUST_G_TOOLCHAIN_VERSION" cargo build --release --target=i686-unknown-linux-gnu

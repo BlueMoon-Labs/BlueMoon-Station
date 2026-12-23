@@ -603,3 +603,9 @@
 // Рассчитывает числовую матрицу освещения для одного объекта.
 #define rustg_lighting_matrix(json) RUSTG_CALL(RUST_G, "rustg_lighting_matrix")(json)
 
+/proc/rustg_has_bluemoon_extensions() // Держу название как расширение
+	var/static/result = null
+	if(isnull(result))
+		result = findtext(rustg_get_version(), "+bluemoon") > 0
+	return result
+
