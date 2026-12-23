@@ -254,7 +254,7 @@
 			L.adjust_fire_stacks(fire_stack_strength)
 			L.IgniteMob()
 
-/obj/structure/bonfire/proc/Cook()
+/obj/structure/bonfire/proc/Cook(delta_time)
 	var/turf/current_location = get_turf(src)
 	for(var/A in current_location)
 		if(A == src)
@@ -263,21 +263,26 @@
 			var/mob/living/L = A
 			L.adjust_fire_stacks(fire_stack_strength)
 			L.IgniteMob()
-		else if(istype(A, /obj/item) && prob(20))
+		else if(istype(A, /obj/item))
 			var/obj/item/O = A
-			O.microwave_act()
-		else if(istype(A, /obj/item/grown/log))
-			qdel(A)
-			new /obj/item/stack/sheet/mineral/coal(loc, 1)
+			O.apply_cooking_heat(COOK_GRIDDLE, delta_time, current_location)
+			if(QDELETED(O))
+				continue
+			// Сохраняем особые реакции на нагрев у предметов, не заменённых при жарке.
+			if(prob(20))
+				O.microwave_act()
+			else if(istype(O, /obj/item/grown/log))
+				qdel(O)
+				new /obj/item/stack/sheet/mineral/coal(loc, 1)
 
-/obj/structure/bonfire/process()
+/obj/structure/bonfire/process(delta_time)
 	if(!CheckOxygen())
 		extinguish()
 		return
 	if(!grill)
 		Burn()
 	else
-		Cook()
+		Cook(delta_time)
 
 /obj/structure/bonfire/extinguish()
 	if(burning)
