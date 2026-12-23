@@ -334,7 +334,7 @@
 	if(!owner_area)
 		return
 	var/list/affected_light_refs = list()
-	for(var/obj/machinery/light/light in GLOB.machines)
+	for(var/obj/machinery/light/light as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/light))
 		if(get_area(light) == owner_area && light.on)
 			affected_light_refs += WEAKREF(light)
 			light.seton(FALSE)

@@ -23,7 +23,7 @@ GLOBAL_DATUM_INIT(renegade_supermatter_cascade, /datum/renegade_supermatter_casc
 	active = TRUE
 	SSsecurity_level.set_level(SEC_LEVEL_DELTA)
 	make_maint_all_access()
-	for(var/obj/machinery/light/light in GLOB.machines)
+	for(var/obj/machinery/light/light as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/light))
 		if(!is_station_level(light.z))
 			continue
 		if(prob(35))
