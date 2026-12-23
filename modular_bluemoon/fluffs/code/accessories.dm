@@ -566,3 +566,17 @@
 	// Ушные слоты по умолчанию используют общий атлас вместо иконки предмета.
 	use_mob_overlay_icon = TRUE
 	return ..()
+
+////////////////////////////
+
+/obj/item/storage/box/husky_kit
+	name = "Husky gift"
+	desc = "Husky outfit set! Perfect for the New Year holidays or for surviving in an icy wasteland!"
+	icon = 'modular_bluemoon/fluffs/icons/obj/accessories.dmi'
+	icon_state = "husky_box"
+
+/obj/item/storage/box/husky_kit/PopulateContents()
+	new /obj/item/clothing/shoes/jackboots/toeless/husky_boots(src)
+	new /obj/item/clothing/neck/cloak/husky_cloak(src)
+	new /obj/item/clothing/head/donator/bm/husky_hat(src)
+	new /obj/item/clothing/mask/gas/syndicate/husky_mask(src)

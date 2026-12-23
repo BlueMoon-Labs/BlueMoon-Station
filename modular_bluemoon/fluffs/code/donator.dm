@@ -1767,6 +1767,12 @@
 	path = /obj/item/storage/box/fall_out_kit
 	ckeywhitelist = list("dimofon", "devildeadspace", "mihana964")
 
+/datum/gear/donator/bm/husky_kit
+	name = "Husky gift"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/storage/box/husky_kit
+	ckeywhitelist = list("shizalrp", "ingvarr3313", "krasler101")
+
 /datum/gear/donator/bm/player_zippo
 	name = "Player Zippo"
 	slot = ITEM_SLOT_BACKPACK
@@ -2844,12 +2850,6 @@
 	slot = ITEM_SLOT_OCLOTHING
 	path = /obj/item/clothing/suit/donator/bm/br_pilotjacket_s5
 	ckeywhitelist = list("hateredsoul", "angelnedemon")
-
-/datum/gear/donator/bm/ataraxia_mask
-	name = "Ataraxia Mask"
-	slot = ITEM_SLOT_MASK
-	path = /obj/item/clothing/mask/gas/syndicate/ataraxia_mask
-	ckeywhitelist = list(DONATE_CKEYS_SHIZA_LRP)
 
 /datum/gear/donator/bm/silver_cuffs
 	name = "Silver Cuffs"

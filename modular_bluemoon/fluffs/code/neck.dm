@@ -282,3 +282,11 @@
 	desc = "Черный плащ из дорогой ткани с распущенными волосами какого-то странного существа на шее."
 	icon_state = "baron"
 	w_class = WEIGHT_CLASS_NORMAL
+
+/obj/item/clothing/neck/cloak/husky_cloak
+	name = "Husky cloak"
+	desc = "A warm, fluffy cloak that practically radiates the scent of warm cookies. Designed for protection against snowstorms."
+	icon_state = "husky_cloak"
+	item_state = "husky_cloak"
+	icon = 'modular_bluemoon/fluffs/icons/mob/clothing/neck.dmi'
+	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/obj/clothing/neck.dmi'

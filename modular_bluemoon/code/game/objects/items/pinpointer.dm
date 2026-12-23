@@ -307,7 +307,7 @@ GLOBAL_LIST_INIT(possible_squad_leader_first_names, list(\
 		var/turf/there = get_turf(candidate)
 		if(!there || is_centcom_level(there.z) || is_away_level(there.z))
 			continue
-		var/dist = get_dist(here, candidate)
+		var/dist = get_dist(here, there)
 		if(there.z == here?.z)
 			if(dist < best_same_dist)
 				best_same_dist = dist

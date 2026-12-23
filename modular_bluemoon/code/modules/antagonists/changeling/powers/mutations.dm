@@ -25,6 +25,8 @@
 	name = "Soft Bone Gauntlets"
 	icon_state = "ling_gauntlets"
 	item_state = "ling_gauntlets"
+	lefthand_file = 'icons/mob/inhands/antag/changeling_lefthand.dmi'
+	righthand_file = 'icons/mob/inhands/antag/changeling_righthand.dmi'
 	desc = "Грубая кость и хитин, пульсирующие мерзостью, которую едва можно назвать «жизнью». Хорошо подходят для избиения людей, но не для обращения с огнестрельным оружием."
 	transfer_prints = TRUE
 	item_flags = DROPDEL // whoops

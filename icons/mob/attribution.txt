@@ -2,3 +2,12 @@ mothroach states in animals_held_lh.dmi and animals_held_rh.dmi:
 Author: kawoppi and /tg/station contributors.
 Source: https://github.com/tgstation/tgstation/commit/21199dc5391
 License: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/).
+
+Muzzle-варианты hardsuit0-white, hardsuit1-white, hardsuit0-engineering и hardsuit1-engineering
+в icons/mob/clothing/head_muzzled.dmi:
+Происхождение: адаптация существующих одноимённых спрайтов BlueMoon Station из
+icons/mob/clothing/head.dmi; выступающий герметичный носовой отсек нарисован в OpenCode.
+Исходные палитры, асимметрия корпуса и фонари сохранены. Лицензия: CC BY-SA 3.0.
+Редактируемый исходник: tools/dmi/hardsuit_muzzles.py.
+Воспроизведение из корня: python -m tools.dmi.hardsuit_muzzles --write.
+Сравнение и примерка без записи DMI: python -m tools.dmi.hardsuit_muzzles --preview tmp/hardsuit-muzzles.

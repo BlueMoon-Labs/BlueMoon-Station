@@ -104,3 +104,13 @@
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/shoes.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/fluffs/icons/mob/clothing/shoes_digi.dmi'
 DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/shoes/jackboots/cbrn/mopp/formal_concord_boots)
+
+/obj/item/clothing/shoes/jackboots/toeless/husky_boots
+	name = "Husky winter boots"
+	desc = "Insulated little boots—soft on the inside, firm on the outside!"
+	icon_state = "husky_boots"
+	item_state = "husky_boots"
+	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/shoes.dmi'
+	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/shoes.dmi'
+	anthro_mob_worn_overlay = 'modular_bluemoon/fluffs/icons/mob/clothing/shoes_digi.dmi'
+	mutantrace_variation = STYLE_DIGITIGRADE
