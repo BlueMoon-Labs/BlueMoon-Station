@@ -22,6 +22,8 @@
 	var/ignore_clothing = FALSE
 	/// The DNA info of the last gibbed mob
 	var/list/blood_dna_info = list()
+	// Удаляет содержимое без мяса, кожи и гибов (для мясорубки гост-кафе)
+	var/dispose_only = FALSE
 
 
 /obj/machinery/gibber/Initialize(mapload)
@@ -169,6 +171,15 @@
 
 	Shake(2, 2, gibtime)
 	var/mob/living/mob_occupant = occupant
+	if(dispose_only)
+		log_combat(user, mob_occupant, "gibbed")
+		mob_occupant.pain_emote(realagony = TRUE)
+		mob_occupant.death(1)
+		mob_occupant.ghostize()
+		qdel(src.occupant)
+		src.occupant = null
+		addtimer(CALLBACK(src, PROC_REF(finish_disposal)), gibtime)
+		return
 	var/sourcename = mob_occupant.real_name
 	var/sourcejob
 	if(ishuman(occupant))
@@ -219,7 +230,15 @@
 	mob_occupant.death(1)
 	mob_occupant.ghostize()
 	qdel(src.occupant)
+	src.occupant = null
 	addtimer(CALLBACK(src, PROC_REF(make_meat), skin, allmeat, meat_produced, gibtype, diseases), gibtime)
+
+/obj/machinery/gibber/proc/finish_disposal()
+	if(QDELETED(src))
+		return
+	playsound(src.loc, 'sound/effects/splat.ogg', 50, 1)
+	operating = FALSE
+	update_icon()
 
 /obj/machinery/gibber/proc/make_meat(obj/item/stack/sheet/animalhide/skin, list/obj/item/reagent_containers/food/snacks/meat/slab/allmeat, meat_produced, gibtype, list/datum/disease/diseases)
 	playsound(src.loc, 'sound/effects/splat.ogg', 50, 1)
@@ -263,3 +282,28 @@
 	dirty = FALSE
 	update_appearance(UPDATE_OVERLAYS)
 	. |= COMPONENT_CLEANED //|COMPONENT_CLEANED_GAIN_XP
+
+// Мясорубка гост-кафе: утилизирует тела и головы без остатков.
+/obj/machinery/gibber/ghost_cafe
+	dispose_only = TRUE
+
+/obj/machinery/gibber/ghost_cafe/attackby(obj/item/P, mob/user, params)
+	if(!istype(P, /obj/item/bodypart/head) && !istype(P, /obj/item/organ/brain))
+		return ..()
+	if(machine_stat & (NOPOWER|BROKEN))
+		return
+	if(operating)
+		to_chat(user, span_danger("Мясорубка закрыта и в процессе работы."))
+		return
+	if(!anchored)
+		to_chat(user, span_notice("[src] нельзя использовать, не прикрутив к поверхности."))
+		return
+	user.visible_message(span_danger("[user] засовывает [P] в мясорубку!"))
+	add_fingerprint(user)
+	if(!do_after(user, gibtime, target = src))
+		return
+	if(QDELETED(P) || QDELETED(user) || QDELETED(src) || !user.is_holding(P) || user.incapacitated() || operating || (machine_stat & (NOPOWER|BROKEN)))
+		return
+	playsound(src.loc, 'sound/machines/juicer.ogg', 50, 1)
+	qdel(P)
+	playsound(src.loc, 'sound/effects/splat.ogg', 50, 1)

@@ -16407,7 +16407,7 @@
 /turf/open/floor/plasteel/dark,
 /area/shuttle/inteq/collosus)
 "hSj" = (
-/obj/machinery/gibber,
+/obj/machinery/gibber/ghost_cafe,
 /obj/machinery/light/directional/north,
 /turf/open/indestructible/hoteltile,
 /area/centcom/holding)
