@@ -34,11 +34,15 @@
 /mob/proc/set_thirst(change)
 	thirst = max(0, change)
 
-/proc/production_staff_below_minimum(list/positions, minimum_staff)
-	if(!islist(positions))
-		if(istext(positions))
-			positions = list(positions)
+/proc/production_staff_below_minimum(positions, minimum_staff)
 	// Смерть и отключение не освобождают должность. Уход в крио освобождает её через SSjob.FreeRole().
+	if(istext(positions))
+		var/datum/job/job = SSjob.GetJob(positions)
+		return (job?.current_positions || 0) < minimum_staff
+
+	if(!islist(positions))
+		return FALSE
+
 	var/staff_count = 0
 	for(var/job_title in positions)
 		var/datum/job/job = SSjob.GetJob(job_title)
