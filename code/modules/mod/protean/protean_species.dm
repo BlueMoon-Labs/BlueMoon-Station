@@ -162,6 +162,12 @@
 	if(istype(stomach))
 		stomach.on_damage(damage, damagetype, sharpness)
 
+/datum/species/protean/spec_updatehealth(mob/living/carbon/human/H)
+	. = ..()
+	// У роя нанитов нет генома: как и у прочих синтетиков, генетический урон не накапливается.
+	if(H.getCloneLoss() > 0)
+		H.setCloneLoss(0)
+
 /datum/species/protean/proc/handle_item(mob/living/carbon/human/target, obj/item/item, mob/living/user)
 	// Себя кормить можно с любым интентом: клик по себе едой — не атака, иначе вместо еды персонаж бьёт сам себя.
 	if(user.a_intent == INTENT_HARM && user != target)

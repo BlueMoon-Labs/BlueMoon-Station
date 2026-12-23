@@ -89,18 +89,23 @@
 	var/obj/item/mod/paint/kit = astype(source, /obj/item/mod/paint)
 	var/obj/item/mod/control/pre_equipped/protean/protean_mod = astype(mod, /obj/item/mod/control/pre_equipped/protean)
 	var/is_inbuilt_editor = paint_module && paint_module.mod == mod && user == protean_mod?.get_protean() && (user.loc == mod || protean_mod.wearer == user)
-	if(user.incapacitated() || (!is_inbuilt_editor && (!kit || !user.is_holding(kit) || !user.CanReach(target))) || mod.is_active() || mod.is_activating())
+	if(is_inbuilt_editor)
+		if(GLOB.protean_internal_state.can_use_topic(mod, user) != UI_INTERACTIVE)
+			return FALSE
+	else if(user.incapacitated() || !kit || !user.is_holding(kit) || !user.CanReach(target))
+		return FALSE
+	if(mod.is_active() || mod.is_activating())
 		return FALSE
 	return target == mod || (target in mod.get_mod_parts(include_cell = FALSE))
 
 /datum/mod_paint_editor/ui_state(mob/user)
 	var/obj/item/mod/control/pre_equipped/protean/protean_mod = astype(get_mod(), /obj/item/mod/control/pre_equipped/protean)
 	if(protean_mod && user == protean_mod.get_protean() && user.loc == protean_mod)
-		return GLOB.contained_state
+		return GLOB.protean_internal_state
 	return GLOB.conscious_state
 
 /datum/mod_paint_editor/ui_status(mob/user, datum/ui_state/state)
-	return can_edit(user) ? state.can_use_topic(src, user) : UI_CLOSE
+	return can_edit(user) ? state.can_use_topic(ui_host(), user) : UI_CLOSE
 
 /datum/mod_paint_editor/ui_host()
 	return get_target()

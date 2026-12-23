@@ -133,6 +133,11 @@
 /datum/action/innate/synth_system/ui_host(mob/user)
 	return owner
 
+/datum/action/innate/synth_system/ui_state(mob/user)
+	if(isprotean(owner))
+		return GLOB.protean_internal_state
+	return ..()
+
 /datum/action/innate/synth_system/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
@@ -467,6 +472,16 @@
 	if(active_program)
 		active_program.kill_program(forced)
 		active_program = null
+
+/obj/item/modular_computer/synth_internal/ui_state(mob/user)
+	if(isprotean(synth_owner))
+		return GLOB.protean_internal_state
+	return ..()
+
+/obj/item/modular_computer/synth_internal/ui_status(mob/user, datum/ui_state/state)
+	if(isprotean(synth_owner))
+		return GLOB.protean_internal_state.can_use_topic(synth_owner, user)
+	return ..()
 
 /// Кард-слот, синхронизированный с картой в слоте ID владельца синтетика.
 /obj/item/computer_hardware/card_slot/synth_internal
