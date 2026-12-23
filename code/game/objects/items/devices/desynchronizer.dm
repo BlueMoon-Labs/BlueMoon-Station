@@ -35,7 +35,7 @@
 /obj/item/desynchronizer/AltClick(mob/living/user)
 	if(!user.canUseTopic(src, BE_CLOSE, NO_DEXTERY, FALSE, !iscyborg(user)))
 		return
-	var/new_duration = input(user, "Установите время работы (5-60) секунд:", "Desynchronizer", duration / 10) as null|num
+	var/new_duration = tgui_input_number(user, "Установите время работы (5–60 секунд):", "Десинхронизатор", duration / 10)
 	if(new_duration)
 		new_duration = new_duration SECONDS
 		new_duration = clamp(new_duration, 50, max_duration)

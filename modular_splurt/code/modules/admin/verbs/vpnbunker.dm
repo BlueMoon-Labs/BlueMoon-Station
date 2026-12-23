@@ -10,10 +10,17 @@
 	SSblackbox.record_feedback("nested tally", "vpn_toggle", 1, list("Toggle VPN Blocker", "[new_vpnbun ? "Enabled" : "Disabled"]"))
 	send2adminchat("VPN Blocker", "[key_name(usr)] has toggled the VPN Bunker, it is now [new_vpnbun ? "enabled" : "disabled"].")
 
-/client/proc/addvpnbypass(ckeytobypass as text)
+/client/proc/addvpnbypass(ckeytobypass = null)
 	set category = "Special Verbs"
 	set name = "Add VPN Bypass"
 	set desc = "Allows a given ckey to connect through the VPN Blocker."
+	if(!check_rights(0))
+		return
+	var/datum/admins/action_holder = holder
+	if(isnull(ckeytobypass))
+		ckeytobypass = tgui_input_text(src, "Укажите ckey для обхода блокировки VPN.", "Разрешение обхода блокировки VPN", trim_input = FALSE)
+	if(!length(ckeytobypass) || !action_holder?.can_continue_admin_action(src, 0))
+		return
 	if(!CONFIG_GET(flag/kick_vpn))
 		to_chat(usr, span_adminnotice("VPN Blocker is currently off!"))
 
@@ -23,10 +30,17 @@
 	message_admins("[key_name_admin(usr)] has added [ckeytobypass] to the current round's VPN bypass list.")
 	send2adminchat("VPN Blocker", "[key_name(usr)] has added [ckeytobypass] to the current round's VPN bypass list.")
 
-/client/proc/revokevpnbypass(ckeytobypass as text)
+/client/proc/revokevpnbypass(ckeytobypass = null)
 	set category = "Special Verbs"
 	set name = "Revoke VPN Bypass"
 	set desc = "Removes a ckey from the VPN Blocker bypass list."
+	if(!check_rights(0))
+		return
+	var/datum/admins/action_holder = holder
+	if(isnull(ckeytobypass))
+		ckeytobypass = tgui_input_text(src, "Укажите ckey, которому нужно запретить обход блокировки VPN.", "Отзыв обхода блокировки VPN", trim_input = FALSE)
+	if(!length(ckeytobypass) || !action_holder?.can_continue_admin_action(src, 0))
+		return
 	if(!CONFIG_GET(flag/kick_vpn))
 		to_chat(usr, span_adminnotice("VPN Blocker is currently off!"))
 

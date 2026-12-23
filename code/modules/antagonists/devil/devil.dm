@@ -133,7 +133,7 @@ GLOBAL_LIST_INIT(devil_suffix, list(" the Red", " the Soulless", " the Master", 
 	log_admin("[key_name_admin(admin)] set [owner.current] devil ascendable to [ascendable])")
 
 /datum/antagonist/devil/admin_add(datum/mind/new_owner,mob/admin)
-	switch(alert(admin,"Может ли этот дьявол возвыситься?",,"Да","Нет","Отмена"))
+	switch(tgui_alert(admin, "Может ли этот дьявол возвыситься?", null, list("Да", "Нет", "Отмена")))
 		if("Да")
 			ascendable = TRUE
 		if("Нет")

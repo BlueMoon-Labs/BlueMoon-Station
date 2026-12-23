@@ -84,7 +84,7 @@ GLOBAL_VAR_INIT(pod_attack_direction, 0)
 
 /obj/item/assault_pod/attack_self(mob/living/user)
 	var/target_area
-	target_area = input("Area to land", "Select a Landing Zone", target_area) as null|anything in GLOB.teleportlocs
+	target_area = tgui_input_list(usr, "Выберите область высадки.", "Зона высадки", GLOB.teleportlocs, target_area)
 	if(!target_area)
 		return
 	var/area/picked_area = GLOB.teleportlocs[target_area]

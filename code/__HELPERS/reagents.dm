@@ -75,11 +75,11 @@
 
 /proc/choose_reagent_id(mob/user)
 	var/chosen_id
-	switch(alert(user, "Choose a method.", "Add Reagents", "Search", "Choose from a list", "I'm feeling lucky"))
-		if("Search")
+	switch(tgui_alert(user, "Выберите способ.", "Добавление реагентов", list("Поиск", "Выбрать из списка", "Мне повезёт")))
+		if("Поиск")
 			var/valid_id
 			while(!valid_id)
-				chosen_id = input(user, "Enter the ID of the reagent you want to add.", "Search reagents") as null|text
+				chosen_id = tgui_input_text(user, "Введите идентификатор реагента, который хотите добавить.", "Поиск реагентов", trim_input = FALSE)
 				if(isnull(chosen_id)) //Get me out of here!
 					break
 				if(!ispath(text2path(chosen_id)))
@@ -91,9 +91,9 @@
 					valid_id = TRUE
 				if(!valid_id)
 					to_chat(user, "<span class='warning'>A reagent with that ID doesn't exist!</span>")
-		if("Choose from a list")
-			chosen_id = input(user, "Choose a reagent to add.", "Choose a reagent.") as null|anything in subtypesof(/datum/reagent)
-		if("I'm feeling lucky")
+		if("Выбрать из списка")
+			chosen_id = tgui_input_list(user, "Выберите реагент для добавления.", "Выбор реагента", subtypesof(/datum/reagent))
+		if("Мне повезёт")
 			chosen_id = pick(subtypesof(/datum/reagent))
 	return chosen_id
 

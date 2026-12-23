@@ -55,7 +55,7 @@
 			break // Don't bother adding ourselves to other reagent ids, it is redundant
 
 /proc/recipe_search(mob/M, list/reaction_list)
-	var/option = input(M, "Enter keyword to return a recipe.")
+	var/option = tgui_input_text(M, "Введите ключевое слово для поиска рецепта.", "Поиск рецепта", trim_input = FALSE)
 	if(option)
 		option = lowertext(option)
 		var/list/reagents_required

@@ -22,7 +22,10 @@
 	valueholder = null
 
 /datum/buildmode_mode/varedit/change_settings(client/c)
-	varholder = input(c, "Enter variable name:" ,"Name", "name")
+	var/variable_name = tgui_input_text(c, "Введите имя переменной:", "Имя переменной", "name", trim_input = FALSE)
+	if(isnull(variable_name) || QDELETED(src) || QDELETED(BM) || !c?.mob)
+		return
+	varholder = variable_name
 	
 	if(!vv_varname_lockcheck(varholder))
 		return

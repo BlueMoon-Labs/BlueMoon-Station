@@ -167,7 +167,7 @@
 /obj/structure/bonfire/attackby(obj/item/W, mob/user, params)
 	if(istype(W, /obj/item/stack/rods) && !can_buckle && !grill)
 		var/obj/item/stack/rods/R = W
-		var/choice = input(user, "What would you like to construct?", "Bonfire") as null|anything in list("Stake","Grill")
+		var/choice = tgui_input_list(user, "Что вы хотите построить?", "Костёр", list("Stake","Grill"), localize = TRUE)
 		switch(choice)
 			if("Stake")
 				R.use(1)

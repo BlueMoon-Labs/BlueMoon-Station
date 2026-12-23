@@ -231,7 +231,9 @@
 									if(R.locked_security_reason)
 										to_chat(usr, span_warning("Эта запись службы безопасности заблокирована навсегда: [R.locked_security_reason]"))
 										return
-									var/setcriminal = input(usr, "Уточните новый статус данной личности.", "СБ-HUD", R.fields["criminal"]) in list(SEC_RECORD_STATUS_NONE, SEC_RECORD_STATUS_ARREST, SEC_RECORD_STATUS_EXECUTE, SEC_RECORD_STATUS_INCARCERATED, SEC_RECORD_STATUS_RELEASED, SEC_RECORD_STATUS_PAROLLED, SEC_RECORD_STATUS_DEMOTE, SEC_RECORD_STATUS_SEARCH, SEC_RECORD_STATUS_MONITOR, SEC_RECORD_STATUS_DISCHARGED, "Отмена")
+									var/setcriminal = tgui_input_list(usr, "Уточните новый статус данной личности.", "СБ-HUD", list(SEC_RECORD_STATUS_NONE, SEC_RECORD_STATUS_ARREST, SEC_RECORD_STATUS_EXECUTE, SEC_RECORD_STATUS_INCARCERATED, SEC_RECORD_STATUS_RELEASED, SEC_RECORD_STATUS_PAROLLED, SEC_RECORD_STATUS_DEMOTE, SEC_RECORD_STATUS_SEARCH, SEC_RECORD_STATUS_MONITOR, SEC_RECORD_STATUS_DISCHARGED, "Отмена"), R.fields["criminal"])
+									if(isnull(setcriminal))
+										return
 									if(setcriminal != "Отмена")
 										if(R)
 											if(H.canUseHUD())
@@ -260,7 +262,7 @@
 										to_chat(usr, examine_box("Записи СБ: [html_encode(R.fields["name"])]", examine_table(sec_rows) + examine_box("Малые правонарушения", examine_entries(minor_entries, "Нет записей."), FALSE) + examine_box("Крупные правонарушения", examine_entries(major_entries, "Нет записей."), FALSE)))
 									return
 								if(href_list["add_crime"])
-									switch(alert("Какое правонарушение будет добавлено?","HUD, СБ","Малое","Крупное","Отмена"))
+									switch(tgui_alert(usr, "Какое правонарушение будет добавлено?", "HUD, СБ", list("Малое", "Крупное", "Отмена")))
 										if("Малое")
 											if(R)
 												var/t1 = stripped_input("Введите номер малого правонарушения:", "HUD, СБ", "", null)
@@ -336,7 +338,9 @@
 				to_chat(usr, span_warning("Невозможно установить профиль данных данной личности."))
 				return
 			var/list/med_choices = GLOB.med_record_status_ph + list("Отменить")
-			var/setmedical = input(usr, "Уточните новый статус пациента", "Мед-HUD", R.fields["p_stat"]) in med_choices
+			var/setmedical = tgui_input_list(usr, "Уточните новый статус пациента", "Мед-HUD", med_choices, R.fields["p_stat"])
+			if(isnull(setmedical))
+				return
 			if(hasHUD(usr, DATA_HUD_MEDICAL_BASIC) && !usr.incapacitated() && setmedical != "Отменить")
 				R.fields["p_stat"] = setmedical
 				sec_hud_set_security_status()
@@ -352,7 +356,9 @@
 				to_chat(usr, span_warning("Невозможно установить профиль данных данной личности."))
 				return
 			var/list/med_choices = GLOB.med_record_status_m + list("Отменить")
-			var/setmental = input(usr, "Уточните псих. статус данной личности.", "Мед-HUD", R.fields["m_stat"]) in med_choices
+			var/setmental = tgui_input_list(usr, "Уточните псих. статус данной личности.", "Мед-HUD", med_choices, R.fields["m_stat"])
+			if(isnull(setmental))
+				return
 			if(has_medical_examine_hud(usr) && !usr.incapacitated() && setmental != "Отменить")
 				R.fields["m_stat"] = setmental
 
@@ -394,7 +400,7 @@
 	if(href_list["medrecordadd"])
 		if(usr.incapacitated() || !hasHUD(usr, DATA_HUD_MEDICAL_BASIC))
 			return
-		var/raw_input = input("Добавить комментарий:", "Медицинские записи", null, null) as message
+		var/raw_input = tgui_input_text(usr, "Добавить комментарий:", "Медицинские записи", null, multiline = TRUE, trim_input = FALSE)
 		var/sanitized = copytext(trim(sanitize(raw_input)), 1, MAX_MESSAGE_LEN)
 		if(!sanitized || usr.stat || usr.restrained() || !hasHUD(usr,  DATA_HUD_MEDICAL_BASIC))
 			return
@@ -1086,31 +1092,31 @@
 	if(href_list[VV_HK_MAKE_MONKEY])
 		if(!check_rights(R_SPAWN))
 			return
-		if(alert("Confirm mob type change?",,"Transform","Cancel") != "Transform")
+		if(tgui_alert(usr, "Подтвердить изменение типа моба?", null, list("Превратить", "Отмена")) != "Превратить")
 			return
 		usr?.client?.holder?.Topic("vv_override", list("monkeyone" = href_list[VV_HK_TARGET], "admin_token" = href_list["admin_token"]))
 	if(href_list[VV_HK_MAKE_CYBORG])
 		if(!check_rights(R_SPAWN))
 			return
-		if(alert("Confirm mob type change?",,"Transform","Cancel") != "Transform")
+		if(tgui_alert(usr, "Подтвердить изменение типа моба?", null, list("Превратить", "Отмена")) != "Превратить")
 			return
 		usr?.client?.holder?.Topic("vv_override", list("makerobot" = href_list[VV_HK_TARGET], "admin_token" = href_list["admin_token"]))
 	if(href_list[VV_HK_MAKE_ALIEN])
 		if(!check_rights(R_SPAWN))
 			return
-		if(alert("Confirm mob type change?",,"Transform","Cancel") != "Transform")
+		if(tgui_alert(usr, "Подтвердить изменение типа моба?", null, list("Превратить", "Отмена")) != "Превратить")
 			return
 		usr?.client?.holder?.Topic("vv_override", list("makealien" = href_list[VV_HK_TARGET], "admin_token" = href_list["admin_token"]))
 	if(href_list[VV_HK_MAKE_SLIME])
 		if(!check_rights(R_SPAWN))
 			return
-		if(alert("Confirm mob type change?",,"Transform","Cancel") != "Transform")
+		if(tgui_alert(usr, "Подтвердить изменение типа моба?", null, list("Превратить", "Отмена")) != "Превратить")
 			return
 		usr?.client?.holder?.Topic("vv_override", list("makeslime" = href_list[VV_HK_TARGET], "admin_token" = href_list["admin_token"]))
 	if(href_list[VV_HK_SET_SPECIES])
 		if(!check_rights(R_SPAWN))
 			return
-		var/result = input(usr, "Please choose a new species","Species") as null|anything in GLOB.species_list
+		var/result = tgui_input_list(usr, "Выберите новый вид.", "Вид", GLOB.species_list)
 		if(result)
 			var/newtype = GLOB.species_list[result]
 			admin_ticket_log("[key_name_admin(usr)] has modified the bodyparts of [src] to [result]")
@@ -1153,11 +1159,11 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 		var/datum/preferences/copying_this_one = client.prefs // turns out that prefs always exist if the client leaves, i'm not checking for client again
 		var/is_this_guy_trolling_the_admin = copying_this_one.default_slot
 
-		if(alert(usr, "Confirm reapply preferences?", "", "I'm sure", "Cancel") != "I'm sure")
+		if(tgui_alert(usr, "Заново применить настройки персонажа?", "Подтверждение", list("Подтвердить", "Отмена")) != "Подтвердить")
 			return
 
 		if(is_this_guy_trolling_the_admin != copying_this_one.default_slot) // why would you do this, broooo
-			if(alert(usr, "The user changed their character slot while you were deciding, are you sure you want to do this? They might change their mind again and i will not protect again this time", "Uh oh", "I'm sure", "They did what?") != "I'm sure")
+			if(tgui_alert(usr, "Пока вы выбирали, игрок сменил слот персонажа. Продолжить? При повторной смене слота нового предупреждения не будет.", "Слот персонажа изменён", list("Подтвердить", "Отмена")) != "Подтвердить")
 				return
 
 		copying_this_one.copy_to(src)

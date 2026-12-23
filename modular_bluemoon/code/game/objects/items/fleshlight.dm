@@ -587,7 +587,7 @@ GLOBAL_LIST_EMPTY(public_portal_panties)
 		to_chat(usr, span_purple("Сначала снимите их!"))
 		return
 
-	var/input = input("Как вы хотите их назвать?") as text
+	var/input = tgui_input_text(usr, "Как вы хотите их назвать?", "", trim_input = FALSE)
 	if(input)
 		name = input
 

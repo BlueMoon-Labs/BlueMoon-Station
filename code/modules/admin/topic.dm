@@ -173,7 +173,7 @@
 					message_admins("[key_name_admin(usr)] tried to create a death squad. Unfortunately, there were not enough candidates available.")
 					log_admin("[key_name(usr)] failed to create a death squad.")
 			if("blob")
-				var/strength = input("Set Blob Resource Gain Rate","Set Resource Rate",1) as num|null
+				var/strength = tgui_input_number(usr, "Задайте скорость получения ресурсов блобом.", "Скорость получения ресурсов", 1)
 				if(!strength)
 					return
 				message_admins("[key_name(usr)] spawned a blob with base resource gain [strength].")
@@ -211,9 +211,12 @@
 					log_admin("[key_name(usr)] failed to create a revenant.")
 			if("massshooter")
 				var/mob/mob_for_role
-				if(alert(usr, "Вы уверены, что собираетесь создать мажорного антагониста \"Массшутер\"?", , "Да.", "Ой, я случайно...") != "Да.")
+				if(tgui_alert(usr, "Вы уверены, что собираетесь создать мажорного антагониста \"Массшутер\"?", null, list("Да.", "Ой, я случайно...")) != "Да.")
 					return
-				if(alert(usr, "Запустить голосование среди призраков или выбрать конкретного?", , "Голосование", "Конкретный") == "Конкретный")
+				var/selection_method = tgui_alert(usr, "Запустить голосование среди призраков или выбрать конкретного?", null, list("Голосование", "Конкретный"))
+				if(isnull(selection_method))
+					return
+				if(selection_method == "Конкретный")
 					var/list/cand = get_all_ghost_role_eligible(TRUE, TRUE)
 					mob_for_role = tgui_input_list(usr, "Кто?", , cand, null)
 					if(QDELETED(mob_for_role) || !isobserver(mob_for_role) || !mob_for_role.client || jobban_isbanned(mob_for_role, "pacifist"))
@@ -483,7 +486,7 @@
 		if(QDELETED(shuttle))
 			return
 		var/shuttle_mode = shuttle.mode
-		var/timer = input("Enter new shuttle duration (seconds):","Edit Shuttle Timeleft", shuttle.timeLeft() ) as num|null
+		var/timer = tgui_input_number(usr, "Введите новое время шаттла в секундах:", "Время шаттла", shuttle.timeLeft())
 		if(!timer)
 			return
 		if(!can_continue_admin_action(action_client, R_SERVER) || QDELETED(shuttle) || SSshuttle.emergency != shuttle || shuttle.mode != shuttle_mode)
@@ -528,7 +531,7 @@
 		if(!check_rights(R_ADMIN))
 			return
 
-		var/timer = input("Enter new maximum time",, CONFIG_GET(number/midround_antag_time_check)) as num|null
+		var/timer = tgui_input_number(usr, "Введите новое максимальное время.", default = CONFIG_GET(number/midround_antag_time_check))
 		if(!timer)
 			return
 		if(!can_continue_admin_action(action_client, R_ADMIN))
@@ -541,7 +544,7 @@
 		if(!check_rights(R_ADMIN))
 			return
 
-		var/ratio = input("Enter new life ratio",, CONFIG_GET(number/midround_antag_life_check) * 100) as num
+		var/ratio = tgui_input_number(usr, "Введите новую долю живых игроков.", default = CONFIG_GET(number/midround_antag_life_check) * 100)
 		if(!ratio)
 			return
 		if(!can_continue_admin_action(action_client, R_ADMIN))
@@ -570,7 +573,7 @@
 		var/delay_revision = SSticker.delay_end_revision
 		var/delay_notice
 		if(!was_delayed)
-			delay_notice = input(usr, "Enter a reason for delaying the round end", "Round Delay Reason") as null|text
+			delay_notice = tgui_input_text(usr, "Укажите причину задержки завершения раунда.", "Причина задержки раунда", trim_input = FALSE)
 			if(isnull(delay_notice))
 				return
 		if(!can_continue_admin_action(action_client, R_SERVER) || !SSticker.round_end_delay_current(was_delayed, delay_revision))
@@ -589,10 +592,10 @@
 			return
 
 		message_admins("<span class='adminnotice'>[key_name_admin(usr)] is considering ending the round.</span>")
-		if(alert(usr, "This will end the round, are you SURE you want to do this?", "Confirmation", "Yes", "No") == "Yes")
+		if(tgui_alert(usr, "Это завершит раунд. Вы УВЕРЕНЫ?", "Подтверждение", list("Yes", "No")) == "Yes")
 			if(!can_continue_admin_action(action_client, R_ADMIN))
 				return
-			if(alert(usr, "Final Confirmation: End the round NOW?", "Confirmation", "Yes", "No") == "Yes")
+			if(tgui_alert(usr, "Окончательное подтверждение: завершить раунд СЕЙЧАС?", "Подтверждение", list("Yes", "No")) == "Yes")
 				if(!can_continue_admin_action(action_client, R_ADMIN))
 					return
 				message_admins("<span class='adminnotice'>[key_name_admin(usr)] has ended the round.</span>")
@@ -613,8 +616,8 @@
 			return
 		var/list/transform_target = list("target" = M, "mind" = M.mind, "client" = M.client, "ckey" = M.ckey, "has_mind" = !!M.mind, "has_client" = !!M.client)
 		var/delmob = 0
-		switch(alert("Delete old mob?","Message","Да","Нет","Отмена"))
-			if("Отмена")
+		switch(tgui_alert(usr, "Удалить прежнего моба?", "Сообщение", list("Да", "Нет", "Отмена")))
+			if(null, "Отмена")
 				return
 			if("Да")
 				delmob = 1
@@ -694,14 +697,14 @@
 		if(!ban_entry)
 			return
 		var/key = ban_entry["key"]
-		if(alert(usr, "Are you sure you want to unban [key]?", "Confirmation", "Yes", "No") == "Yes")
+		if(tgui_alert(usr, "Снять блокировку с [key]?", "Подтверждение", list("Yes", "No")) == "Yes")
 			if(!can_continue_legacy_ban(action_client, banlist, banfolder, ban_entry))
 				return
 			var/removed = RemoveBan(banfolder)
 			if(!can_continue_admin_action(action_client, R_BAN))
 				return
 			if(!removed)
-				alert(usr, "This ban has already been lifted / does not exist.", "Error", "Ok")
+				tgui_alert(usr, "Эта блокировка уже снята или не существует.", "Ошибка", list("Ok"))
 				if(!can_continue_admin_action(action_client, R_BAN))
 					return
 			unbanpanel()
@@ -725,7 +728,7 @@
 
 		var/duration
 
-		var/ban_choice = alert("Temporary Ban for [banned_key]?",,"Да","Нет")
+		var/ban_choice = tgui_alert(usr, "Временно заблокировать [banned_key]?", null, list("Да", "Нет"))
 		if(!can_continue_legacy_ban(action_client, banlist, banfolder, ban_entry))
 			return
 		switch(ban_choice)
@@ -734,7 +737,7 @@
 				var/mins = 0
 				if(minutes > GLOB.CMinutes)
 					mins = minutes - GLOB.CMinutes
-				mins = input(usr,"How long (in minutes)? (Default: 1440)","Ban time",mins ? mins : 1440) as num|null
+				mins = tgui_input_number(usr, "На какой срок в минутах (по умолчанию 1440)?", "Срок блокировки", mins ? mins : 1440)
 				if(!can_continue_legacy_ban(action_client, banlist, banfolder, ban_entry))
 					return
 				if(!IS_FINITE(mins) || mins <= 0)
@@ -742,13 +745,13 @@
 					return
 				minutes = GLOB.CMinutes + mins
 				duration = GetExp(minutes)
-				reason = input(usr,"Please State Reason For Banning [banned_key].","Reason",reason2) as message|null
+				reason = tgui_input_text(usr, "Укажите причину блокировки [banned_key].", "Причина", reason2, multiline = TRUE, trim_input = FALSE)
 				if(!reason)
 					return
 			if("Нет")
 				temp = 0
 				duration = "Perma"
-				reason = input(usr,"Please State Reason For Banning [banned_key].","Reason",reason2) as message|null
+				reason = tgui_input_text(usr, "Укажите причину блокировки [banned_key].", "Причина", reason2, multiline = TRUE, trim_input = FALSE)
 				if(!reason)
 					return
 			else
@@ -788,7 +791,7 @@
 			return
 
 		if(appearance_banned)
-			if(alert("Remove appearance ban?","Please Confirm","Да","Нет") != "Да")
+			if(tgui_alert(usr, "Снять запрет на изменение внешности?", "Подтверждение", list("Да", "Нет")) != "Да")
 				return
 			if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || M.ckey != target_ckey)
 				return
@@ -805,14 +808,14 @@
 			to_chat(target_client, "<span class='boldannounce'><BIG>[actor_key] has removed your appearance ban.</BIG></span>")
 
 		else
-			if(alert("Appearance ban [target_key]?",,"Да","Нет", "Cancel") != "Да")
+			if(tgui_alert(usr, "Запретить [target_key] изменять внешность?", null, list("Да", "Нет", "Cancel")) != "Да")
 				return
 			if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || M.ckey != target_ckey)
 				return
-			var/reason = input(usr,"Please State Reason.","Reason") as message|null
+			var/reason = tgui_input_text(usr, "Укажите причину.", "Причина", multiline = TRUE, trim_input = FALSE)
 			if(!reason || !can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || M.ckey != target_ckey)
 				return
-			var/severity = input("Set the severity of the note/ban.", "Severity", null, null) as null|anything in list("High", "Medium", "Minor", "None")
+			var/severity = tgui_input_list(usr, "Укажите серьёзность заметки или блокировки.", "Серьёзность", list("High", "Medium", "Minor", "None"), localize = TRUE)
 			if(!severity || !can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || M.ckey != target_ckey)
 				return
 			var/actor_name = key_name(usr)
@@ -1292,23 +1295,23 @@
 		//Banning comes first
 		if(notbannedlist.len) //at least 1 unbanned job exists in joblist so we have stuff to ban.
 			var/severity = null
-			var/temp_ban = alert("Temporary Ban for [M.key]?",,"Да","Нет", "Cancel")
+			var/temp_ban = tgui_alert(usr, "Временно заблокировать [M.key]?", null, list("Да", "Нет", "Cancel"))
 			if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
 				return
 			switch(temp_ban)
 				if("Да")
-					var/mins = input(usr,"How long (in minutes)?","Ban time",1440) as num|null
+					var/mins = tgui_input_number(usr, "На какой срок (в минутах)?", "Срок блокировки", 1440)
 					if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
 						return
 					if(mins <= 0)
 						to_chat(usr, "<span class='danger'>[mins] is not a valid duration.</span>")
 						return
-					var/reason = input(usr,"Please State Reason For Banning [M.key].","Reason") as message|null
+					var/reason = tgui_input_text(usr, "Укажите причину блокировки [M.key].", "Причина", multiline = TRUE, trim_input = FALSE)
 					if(!reason)
 						return
 					if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
 						return
-					severity = input("Set the severity of the note/ban.", "Severity", null, null) as null|anything in list("High", "Medium", "Minor", "None")
+					severity = tgui_input_list(usr, "Укажите серьёзность заметки или блокировки.", "Серьёзность", list("High", "Medium", "Minor", "None"), localize = TRUE)
 					if(!severity)
 						return
 					if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
@@ -1339,10 +1342,10 @@
 					href_list["jobban2"] = 1 // lets it fall through and refresh
 					return TRUE
 				if("Нет")
-					var/reason = input(usr,"Please State Reason For Banning [M.key].","Reason") as message|null
+					var/reason = tgui_input_text(usr, "Укажите причину блокировки [M.key].", "Причина", multiline = TRUE, trim_input = FALSE)
 					if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
 						return
-					severity = input("Set the severity of the note/ban.", "Severity", null, null) as null|anything in list("High", "Medium", "Minor", "None")
+					severity = tgui_input_list(usr, "Укажите серьёзность заметки или блокировки.", "Серьёзность", list("High", "Medium", "Minor", "None"), localize = TRUE)
 					if(!severity)
 						return
 					if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
@@ -1388,7 +1391,7 @@
 					return
 				if(!reason)
 					continue //skip if it isn't jobbanned anyway
-				switch(alert("Job: '[job]' Reason: '[reason]' Un-jobban?","Please Confirm","Да","Нет"))
+					switch(tgui_alert(usr, "Должность: '[job]'. Причина: '[reason]'. Снять запрет на должность?", "Подтверждение", list("Да", "Нет")))
 					if("Да")
 						if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
 							return
@@ -1426,7 +1429,7 @@
 			if(!check_if_greater_rights_than(M.client))
 				to_chat(usr, "<span class='danger'>Error: They have more rights than you do.</span>")
 				return
-			if(alert(usr, "Kick [key_name(M)]?", "Confirm", "Yes", "No") != "Yes")
+			if(tgui_alert(usr, "Отключить [key_name(M)]?", "Подтверждение", list("Yes", "No")) != "Yes")
 				return
 			if(!can_continue_admin_action(action_client, R_ADMIN) || QDELETED(M) || !target_client || M.client != target_client)
 				return
@@ -1479,7 +1482,7 @@
 	else if(href_list["deletemessage"])
 		if(!check_rights(R_ADMIN))
 			return
-		var/safety = alert("Delete message/note?",,"Да","Нет");
+		var/safety = tgui_alert(usr, "Удалить сообщение или заметку?", null, list("Да", "Нет"));
 		if(!can_continue_admin_action(action_client, R_ADMIN))
 			return
 		if (safety == "Да")
@@ -1489,7 +1492,7 @@
 	else if(href_list["deletemessageempty"])
 		if(!check_rights(R_ADMIN))
 			return
-		var/safety = alert("Delete message/note?",,"Да","Нет");
+		var/safety = tgui_alert(usr, "Удалить сообщение или заметку?", null, list("Да", "Нет"));
 		if(!can_continue_admin_action(action_client, R_ADMIN))
 			return
 		if (safety == "Да")
@@ -1624,18 +1627,18 @@
 		var/actor_admin = key_name_admin(action_client)
 		var/target_log = key_name(M)
 		var/target_admin = key_name_admin(M)
-		var/ban_type = alert("Temporary Ban for [M.key]?",,"Да","Нет", "Отмена")
+		var/ban_type = tgui_alert(usr, "Временно заблокировать [M.key]?", null, list("Да", "Нет", "Отмена"))
 		if(!can_continue_new_ban(action_client, M, ban_target))
 			return
 		switch(ban_type)
 			if("Да")
-				var/mins = input(usr,"How long (in minutes)?","Ban time",1440) as num|null
+				var/mins = tgui_input_number(usr, "На какой срок (в минутах)?", "Срок блокировки", 1440)
 				if(!can_continue_new_ban(action_client, M, ban_target))
 					return
 				if(mins <= 0)
 					to_chat(usr, "<span class='danger'>[mins] is not a valid duration.</span>")
 					return
-				var/reason = input(usr,"Please State Reason For Banning [M.key].","Reason") as message|null
+				var/reason = tgui_input_text(usr, "Укажите причину блокировки [M.key].", "Причина", multiline = TRUE, trim_input = FALSE)
 				if(!reason || !can_continue_new_ban(action_client, M, ban_target))
 					return
 				if(!persist_new_ban(action_client, M, ban_target, target_computerid, target_ip, reason, mins))
@@ -1658,10 +1661,10 @@
 				if(target_client)
 					qdel(target_client)
 			if("Нет")
-				var/reason = input(usr,"Please State Reason For Banning [M.key].","Reason") as message|null
+				var/reason = tgui_input_text(usr, "Укажите причину блокировки [M.key].", "Причина", multiline = TRUE, trim_input = FALSE)
 				if(!reason || !can_continue_new_ban(action_client, M, ban_target))
 					return
-				var/ip_ban = alert(usr,"IP ban?",,"Да","Нет","Отмена")
+				var/ip_ban = tgui_alert(usr, "Заблокировать IP-адрес?", null, list("Да", "Нет", "Отмена"))
 				if(!(ip_ban in list("Да", "Нет")) || !can_continue_new_ban(action_client, M, ban_target))
 					return
 				if(!persist_new_ban(action_client, M, ban_target, target_computerid, target_ip, reason, -1, permanent = TRUE, record_ip = ip_ban == "Да"))
@@ -1706,7 +1709,7 @@
 		for (var/rule in subtypesof(/datum/dynamic_ruleset/roundstart))
 			var/datum/dynamic_ruleset/roundstart/newrule = new rule()
 			roundstart_rules[newrule.name] = newrule
-		var/added_rule = input(usr,"What ruleset do you want to force? This will bypass threat level and population restrictions.", "Rigging Roundstart", null) as null|anything in sort_list(roundstart_rules)
+		var/added_rule = tgui_input_list(usr, "Какой сценарий назначить принудительно? Ограничения угрозы и онлайна будут проигнорированы.", "Принудительный сценарий начала раунда", sort_list(roundstart_rules))
 		if (added_rule)
 			GLOB.dynamic_forced_roundstart_ruleset += roundstart_rules[added_rule]
 			log_admin("[key_name(usr)] set [added_rule] to be a forced roundstart ruleset.")
@@ -1768,7 +1771,7 @@
 		if(!check_rights(R_ADMIN))
 			return
 
-		var/chosen_type = input("Выберите вариацию динамика","Round Type Choose") as null|anything in list(ROUNDTYPE_DYNAMIC_TEAMBASED, ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_MEDIUM, ROUNDTYPE_DYNAMIC_LIGHT, ROUNDTYPE_EXTENDED)
+		var/chosen_type = tgui_input_list(usr, "Выберите вариант динамического режима.", "Тип раунда", list(ROUNDTYPE_DYNAMIC_TEAMBASED, ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_MEDIUM, ROUNDTYPE_DYNAMIC_LIGHT, ROUNDTYPE_EXTENDED))
 		if(!chosen_type)
 			return
 		GLOB.round_type = chosen_type
@@ -1784,7 +1787,10 @@
 		if(!check_rights(R_ADMIN))
 			return
 
-		GLOB.dynamic_stacking_limit = input(usr,"Change the threat limit at which round-endings rulesets will start to stack.", "Change stacking limit", null) as num
+		var/stacking_limit = tgui_input_number(usr, "Задайте порог угрозы, после которого разрешены одновременные сценарии завершения раунда.", "Порог совмещения сценариев", null)
+		if(isnull(stacking_limit) || !can_continue_admin_action(action_client, R_ADMIN))
+			return
+		GLOB.dynamic_stacking_limit = stacking_limit
 		log_admin("[key_name(usr)] set 'stacking_limit' to [GLOB.dynamic_stacking_limit].")
 		message_admins("[key_name(usr)] set 'stacking_limit' to [GLOB.dynamic_stacking_limit].")
 		dynamic_mode_options(usr)
@@ -1796,7 +1802,9 @@
 		if(SSticker?.mode)
 			return tgui_alert(usr, "The game has already started.")
 
-		var/new_value = input(usr, "Enter the forced threat level for dynamic mode.", "Forced threat level") as num
+		var/new_value = tgui_input_number(usr, "Введите принудительный уровень угрозы для динамического режима.", "Принудительный уровень угрозы")
+		if(isnull(new_value) || !can_continue_admin_action(action_client, R_ADMIN) || SSticker?.mode)
+			return
 		if (new_value > 100)
 			return tgui_alert(usr, "The value must be be under 100.")
 		GLOB.dynamic_forced_threat_level = new_value
@@ -1810,7 +1818,7 @@
 			return
 
 		if (SSticker.HasRoundStarted())
-			return alert(usr, "The game has already started.", null, null, null, null)
+			return tgui_alert(usr, "Игра уже началась.", null, list("Ok"))
 		GLOB.master_mode = href_list["c_mode2"]
 		log_admin("[key_name(usr)] set the mode as [GLOB.master_mode].")
 		message_admins("<span class='adminnotice'>[key_name_admin(usr)] set the mode as [GLOB.master_mode].</span>")
@@ -1824,9 +1832,9 @@
 			return
 
 		if(SSticker.HasRoundStarted())
-			return alert(usr, "The game has already started.", null, null, null, null)
+			return tgui_alert(usr, "Игра уже началась.", null, list("Ok"))
 		if(GLOB.master_mode != "secret")
-			return alert(usr, "The game mode has to be secret!", null, null, null, null)
+			return tgui_alert(usr, "Режим игры должен быть секретным!", null, list("Ok"))
 		GLOB.secret_force_mode = href_list["f_secret2"]
 		log_admin("[key_name(usr)] set the forced secret mode as [GLOB.secret_force_mode].")
 		message_admins("<span class='adminnotice'>[key_name_admin(usr)] set the forced secret mode as [GLOB.secret_force_mode].</span>")
@@ -1881,7 +1889,7 @@
 		if(!ismob(M))
 			to_chat(usr, "this can only be used on instances of type /mob.")
 
-		var/speech = input("What will [key_name(M)] say?", "Force speech", "")// Don't need to sanitize, since it does that in say(), we also trust our admins.
+		var/speech = tgui_input_text(usr, "Что скажет [key_name(M)]?", "Принудительная речь", "", trim_input = FALSE) // Санитизация выполняется в say().
 		if(!speech)
 			return
 		M.say(speech, forced = "admin speech")
@@ -1910,7 +1918,7 @@
 			to_chat(usr, "This cannot be used on instances of type /mob/living/silicon/ai.")
 			return
 
-		if(alert(usr, "Send [key_name(M)] to Prison?", "Message", "Yes", "No") != "Yes")
+		if(tgui_alert(usr, "Отправить [key_name(M)] в тюрьму?", "Сообщение", list("Yes", "No")) != "Yes")
 			return
 
 		M.forceMove(pick(GLOB.prisonwarp))
@@ -1933,7 +1941,7 @@
 			to_chat(usr, "<span class='warning'>[M] doesn't seem to have an active client.</span>")
 			return
 
-		if(alert(usr, "Send [key_name(M)] back to Lobby?", "Message", "Yes", "No") != "Yes")
+		if(tgui_alert(usr, "Вернуть [key_name(M)] в лобби?", "Сообщение", list("Yes", "No")) != "Yes")
 			return
 
 		log_admin("[key_name(usr)] has sent [key_name(M)] back to the Lobby, removing their respawn restrictions if they existed.")
@@ -1950,7 +1958,7 @@
 		if(!check_rights(R_FUN))
 			return
 
-		if(alert(usr, "Confirm?", "Message", "Yes", "No") != "Yes")
+		if(tgui_alert(usr, "Подтвердить?", "Сообщение", list("Yes", "No")) != "Yes")
 			return
 
 		var/mob/M = locate(href_list["tdome1"])
@@ -1977,7 +1985,7 @@
 		if(!check_rights(R_FUN))
 			return
 
-		if(alert(usr, "Confirm?", "Message", "Yes", "No") != "Yes")
+		if(tgui_alert(usr, "Подтвердить?", "Сообщение", list("Yes", "No")) != "Yes")
 			return
 
 		var/mob/M = locate(href_list["tdome2"])
@@ -2004,7 +2012,7 @@
 		if(!check_rights(R_FUN))
 			return
 
-		if(alert(usr, "Confirm?", "Message", "Yes", "No") != "Yes")
+		if(tgui_alert(usr, "Подтвердить?", "Сообщение", list("Yes", "No")) != "Yes")
 			return
 
 		var/mob/M = locate(href_list["tdomeadmin"])
@@ -2028,7 +2036,7 @@
 		if(!check_rights(R_FUN))
 			return
 
-		if(alert(usr, "Confirm?", "Message", "Yes", "No") != "Yes")
+		if(tgui_alert(usr, "Подтвердить?", "Сообщение", list("Yes", "No")) != "Yes")
 			return
 
 		var/mob/M = locate(href_list["tdomeobserve"])
@@ -2273,7 +2281,7 @@
 		for(var/datum/job/job in SSjob.occupations)
 			if(job.title == Add)
 				var/newtime = null
-				newtime = input(usr, "How many jebs do you want?", "Add wanted posters", "[newtime]") as num|null
+				newtime = tgui_input_number(usr, "Сколько должностных мест требуется?", "Добавление мест", text2num("[newtime]"))
 				if(!newtime)
 					to_chat(src.owner, "Setting to amount of positions filled for the job")
 					job.total_positions = job.current_positions
@@ -2360,7 +2368,7 @@
 		if (!check_rights(R_ADMIN))
 			return
 
-		var/message = input(owner, "As well as a popup, they'll also be sent a message to reply to. What do you want that to be?", "Message") as text|null
+		var/message = tgui_input_text(owner, "Вместе со всплывающим окном игрок получит сообщение, на которое сможет ответить. Введите его текст.", "Сообщение", trim_input = FALSE)
 		if (!message)
 			to_chat(owner, span_notice("Popup cancelled."))
 			return
@@ -2433,7 +2441,7 @@
 		if(!check_rights(R_ADMIN))
 			return
 
-		if(alert(usr, "Confirm?", "Message", "Yes", "No") != "Yes")
+		if(tgui_alert(usr, "Подтвердить?", "Сообщение", list("Yes", "No")) != "Yes")
 			return
 		var/mob/M = locate(href_list["getmob"])
 		usr.client.Getmob(M)
@@ -2485,7 +2493,7 @@
 			return
 
 		if(!SSticker.HasRoundStarted())
-			alert("The game hasn't started yet!")
+			tgui_alert(usr, "Игра ещё не началась!", null, list("Ok"))
 			return
 
 		var/mob/M = locate(href_list["traitor"])
@@ -2564,7 +2572,7 @@
 		if(src.admincaster_feed_channel.channel_name == "" || src.admincaster_feed_channel.channel_name == "\[REDACTED\]" || check )
 			src.admincaster_screen=7
 		else
-			var/choice = alert("Please confirm Feed channel creation.","Network Channel Handler","Confirm","Cancel")
+			var/choice = tgui_alert(usr, "Подтвердите создание новостного канала.", "Управление новостными каналами", list("Confirm", "Cancel"))
 			if(choice=="Confirm")
 				GLOB.news_network.CreateFeedChannel(src.admincaster_feed_channel.channel_name, src.admin_signature, src.admincaster_feed_channel.locked, 1)
 				SSblackbox.record_feedback("tally", "newscaster_channels", 1, src.admincaster_feed_channel.channel_name)
@@ -2578,7 +2586,10 @@
 		var/list/available_channels = list()
 		for(var/datum/news/feed_channel/F in GLOB.news_network.network_channels)
 			available_channels += F.channel_name
-		src.admincaster_feed_channel.channel_name = adminscrub(input(usr, "Choose receiving Feed Channel.", "Network Channel Handler") in available_channels )
+		var/channel_name = tgui_input_list(usr, "Выберите новостной канал-получатель.", "Управление новостными каналами", available_channels)
+		if(isnull(channel_name) || !can_continue_admin_action(action_client, R_ADMIN) || QDELETED(src.admincaster_feed_channel))
+			return
+		src.admincaster_feed_channel.channel_name = adminscrub(channel_name)
 		src.access_news_network()
 
 	else if(href_list["ac_set_new_message"])
@@ -2659,7 +2670,7 @@
 		if(src.admincaster_wanted_message.criminal == "" || src.admincaster_wanted_message.body == "")
 			src.admincaster_screen = 16
 		else
-			var/choice = alert("Please confirm Wanted Issue [(input_param==1) ? ("creation.") : ("edit.")]","Network Security Handler","Confirm","Cancel")
+			var/choice = tgui_alert(usr, "Подтвердите [(input_param==1) ? "создание" : "изменение"] объявления о розыске.", "Управление розыском", list("Confirm", "Cancel"))
 			if(choice=="Confirm")
 				if(input_param==1)          //If input_param == 1 we're submitting a new wanted issue. At 2 we're just editing an existing one. See the else below
 					GLOB.news_network.submitWanted(admincaster_wanted_message.criminal, admincaster_wanted_message.body, admin_signature, null, 1, 1)
@@ -2673,7 +2684,7 @@
 	else if(href_list["ac_cancel_wanted"])
 		if(!check_rights(R_ADMIN))
 			return
-		var/choice = alert("Please confirm Wanted Issue removal.","Network Security Handler","Confirm","Cancel")
+		var/choice = tgui_alert(usr, "Подтвердите удаление объявления о розыске.", "Управление розыском", list("Confirm", "Cancel"))
 		if(choice=="Confirm")
 			GLOB.news_network.deleteWanted()
 			src.admincaster_screen=17
@@ -2847,7 +2858,10 @@
 	else if(href_list["ac_set_signature"])
 		if(!check_rights(R_ADMIN))
 			return
-		src.admin_signature = adminscrub(input(usr, "Provide your desired signature.", "Network Identity Handler", ""))
+		var/signature = tgui_input_text(usr, "Укажите желаемую подпись.", "Подпись в сети", "", trim_input = FALSE)
+		if(isnull(signature) || !can_continue_admin_action(action_client, R_ADMIN))
+			return
+		src.admin_signature = adminscrub(signature)
 		src.access_news_network()
 
 	else if(href_list["ac_del_comment"])
@@ -2876,7 +2890,7 @@
 			return
 		if(SSticker.IsRoundInProgress())
 			var/afkonly = text2num(href_list["afkonly"])
-			if(alert("Are you sure you want to kick all [afkonly ? "AFK" : ""] clients from the lobby??","Message","Yes","Cancel") != "Yes")
+			if(tgui_alert(usr, "Отключить всех [afkonly ? "неактивных " : ""]игроков из лобби?", "Сообщение", list("Yes", "Cancel")) != "Yes")
 				to_chat(usr, "Kick clients from lobby aborted")
 				return
 			var/list/listkicked = kick_clients_in_lobby("<span class='danger'>You were kicked from the lobby by [usr.client.holder.fakekey ? "an Administrator" : "[usr.client.key]"].</span>", afkonly)
@@ -2929,16 +2943,16 @@
 		if(!check_rights(R_ADMIN))
 			return
 		var/list/type_choices = typesof(/datum/station_goal)
-		var/picked = input("Choose goal type") in type_choices|null
+		var/picked = tgui_input_list(usr, "Выберите тип цели станции.", items = type_choices)
 		if(!picked)
 			return
 		var/datum/station_goal/G = new picked()
 		if(picked == /datum/station_goal)
-			var/newname = input("Enter goal name:") as text|null
+			var/newname = tgui_input_text(usr, "Введите название цели:", trim_input = FALSE)
 			if(!newname)
 				return
 			G.name = newname
-			var/description = input("Enter CentCom message contents:") as message|null
+			var/description = tgui_input_text(usr, "Введите текст сообщения Центрального командования:", multiline = TRUE, trim_input = FALSE)
 			if(!description)
 				return
 			G.report_message = description
@@ -3112,8 +3126,8 @@
 		var/answer = href_list["slowquery"]
 		if(answer == "yes")
 			log_query_debug("[usr.key] | Reported a server hang")
-			if(alert(usr, "Had you just press any admin buttons?", "Query server hang report", "Yes", "No") == "Yes")
-				var/response = input(usr,"What were you just doing?","Query server hang report") as null|text
+			if(tgui_alert(usr, "Вы только что использовали административные команды?", "Отчёт о зависании сервера", list("Yes", "No")) == "Yes")
+				var/response = tgui_input_text(usr, "Что вы только что делали?", "Отчёт о зависании сервера", trim_input = FALSE)
 				if(response)
 					log_query_debug("[usr.key] | [response]")
 		else if(answer == "no")
@@ -3179,7 +3193,7 @@
 		return
 
 	if(SSticker.HasRoundStarted())
-		return alert(usr, "The game has already started.", null, null, null, null)
+		return tgui_alert(usr, "Игра уже началась.", null, list("Ok"))
 	var/dat = {"<B>What mode do you wish to play?</B><HR>"}
 	for(var/mode in config.modes)
 		dat += {"<A href='?src=[REF(src)];[HrefToken()];c_mode2=[mode]'>[config.mode_names[mode]]</A><br>"}
@@ -3195,9 +3209,9 @@
 		return
 
 	if(SSticker.HasRoundStarted())
-		return alert(usr, "The game has already started.", null, null, null, null)
+		return tgui_alert(usr, "Игра уже началась.", null, list("Ok"))
 	if(GLOB.master_mode != "secret")
-		return alert(usr, "The game mode has to be secret!", null, null, null, null)
+		return tgui_alert(usr, "Режим игры должен быть секретным!", null, list("Ok"))
 	var/dat = {"<B>What game mode do you want to force secret to be? Use this if you want to change the game mode, but want the players to believe it's secret. This will only work if the current game mode is secret.</B><HR>"}
 	for(var/mode in config.modes)
 		dat += {"<A href='?src=[REF(src)];[HrefToken()];f_secret2=[mode]'>[config.mode_names[mode]]</A><br>"}

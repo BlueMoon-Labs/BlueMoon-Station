@@ -41,7 +41,7 @@
 		if(IS_XENO_MAID_ROUND)
 			to_chat(L, "<span class='name'>You are growing into a beautiful alien! It is time to become a Xeno Maid.</span>")
 			to_chat(L, "<span class='info'>On Extended and Dynamic Light, xenomorphs take the form of maids. Maids can maintain the hive and evolve into a Maid Queen if none exists.</span>")
-			var/alien_caste = alert(L, "Пожалуйста, выберите, к какой касте ксеноморфов вы будете принадлежать.",,"Maid-Drone")
+			var/alien_caste = tgui_alert(L, "Пожалуйста, выберите, к какой касте ксеноморфов вы будете принадлежать.", null, list("Maid-Drone"))
 			if(user.incapacitated()) //something happened to us while we were choosing.
 				return
 			if(alien_caste == "Maid-Drone")
@@ -52,7 +52,7 @@
 			to_chat(L, "<span class='name'>Hunters</span> <span class='info'>are the most agile caste, tasked with hunting for hosts. They are faster than a human and can even pounce, but are not much tougher than a drone.</span>")
 			to_chat(L, "<span class='name'>Sentinels</span> <span class='info'>are tasked with protecting the hive. With their ranged spit, invisibility, and high health, they make formidable guardians and acceptable secondhand hunters.</span>")
 			to_chat(L, "<span class='name'>Drones</span> <span class='info'>are the weakest and slowest of the castes, but can grow into a praetorian and then queen if no queen exists, and are vital to maintaining a hive with their resin secretion abilities.</span>")
-			var/alien_caste = alert(L, "Пожалуйста, выберите, к какой касте ксеноморфов вы будете принадлежать.",,"Hunter","Sentinel","Drone")
+			var/alien_caste = tgui_alert(L, "Пожалуйста, выберите, к какой касте ксеноморфов вы будете принадлежать.", null, list("Hunter", "Sentinel", "Drone"))
 			if(user.incapacitated()) //something happened to us while we were choosing.
 				return
 			switch(alien_caste)
