@@ -28,8 +28,8 @@
 		to_chat(user,"You are jobbanned from role of syndicate and/or alien lifeform.")
 		return
 	if(error_on_humanize == "")
-		var/spider_ask = alert(humanize_prompt, "Join as Terror Spider?", "Yes", "No")
-		if(spider_ask == "No" || !src || QDELETED(src))
+		var/spider_ask = tgui_alert(usr, humanize_prompt, "Стать пауком ужаса?", list("Да", "Нет"))
+		if(spider_ask != "Да" || !src || QDELETED(src))
 			return
 	else
 		to_chat(user, "Cannot inhabit spider: [error_on_humanize]")

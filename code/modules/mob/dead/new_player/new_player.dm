@@ -222,7 +222,9 @@
 				var/list/days = list()
 				for(var/number in 1 to total_days_in_player_month)
 					days += number
-				var/player_day = input(src, "What day of the month were you born in.") as anything in days
+				var/player_day = tgui_input_list(src, "Какого числа вы родились?", "Дата рождения", days)
+				if(isnull(player_day))
+					return
 				if(player_day <= current_day)
 					//their birthday has passed
 					age_gate_result = TRUE
@@ -438,11 +440,11 @@
 /mob/dead/new_player/proc/perform_late_spawn(rank, datum/weakref/client_ref)
 	var/error = IsJobUnavailable(rank, latejoin = TRUE)
 	if(error != JOB_AVAILABLE)
-		alert(src, get_job_unavailable_error_message(error, rank))
+		tgui_alert(src, get_job_unavailable_error_message(error, rank), null, list("Ok"))
 		return FALSE
 
 	if(SSticker.late_join_disabled)
-		alert(src, "Администратор отключил поздний вход в раунд.")
+		tgui_alert(src, "Администратор отключил поздний вход в раунд.", null, list("Ok"))
 		return FALSE
 
 	if(!respawn_latejoin_check(notify = TRUE))
@@ -455,7 +457,7 @@
 	if(SSshuttle.arrivals)
 		close_spawn_windows()	//In case we get held up
 		if(SSshuttle.arrivals.damaged && CONFIG_GET(flag/arrivals_shuttle_require_safe_latejoin))
-			src << alert("The arrivals shuttle is currently malfunctioning! You cannot join.")
+			tgui_alert(src, "Шаттл прибытия неисправен! Вход в раунд невозможен.", null, list("ОК"))
 			return FALSE
 
 		if(CONFIG_GET(flag/arrivals_shuttle_require_undocked))
@@ -464,7 +466,7 @@
 				return FALSE
 			error = IsJobUnavailable(rank, latejoin = TRUE)
 			if(error != JOB_AVAILABLE)
-				alert(src, get_job_unavailable_error_message(error, rank))
+				tgui_alert(src, get_job_unavailable_error_message(error, rank), null, list("Ok"))
 				return FALSE
 		arrivals_docked = SSshuttle.arrivals?.mode != SHUTTLE_CALL
 
@@ -578,8 +580,11 @@
 	// BLUEMOON ADD START - предупреждение, если у игрока включены роли
 	if((client.prefs.toggles & MIDROUND_ANTAG) && !(client.prefs.toggles & NO_ANTAG))
 		if(tgui_alert(src, "У вас включена возможность стать антагонистом посреди раунда. Вы уверены, что не хотите выключить её?", "...клянусь, что не сдам роль...", list("Я готов", "Прошу временно отключить")) == "Прошу временно отключить")
-			client.prefs.toggles ^= MIDROUND_ANTAG
-			to_chat(src, "<span class='redtext'>На этот раунд, у вас отключена возможность стать антагонистом посреди раунда (её можно настроить в Параметрах Игры > Антагонисты).</span>")
+			if(QDELETED(src) || !client)
+				return
+			client.prefs.toggles &= ~MIDROUND_ANTAG
+			SStgui.update_uis(client.prefs)
+			to_chat(src, span_warning("На этот раунд у вас отключена возможность стать антагонистом посреди раунда (её можно настроить в Параметрах Игры > Антагонисты)."))
 	// BLUEMOON ADD END
 
 	open_job_menu()

@@ -125,8 +125,9 @@
 		return
 	var/mob/user = usr
 	var/datum/mind/actor = get_syndimatic_actor(user)
-	var/obj/item/modular_computer/pda/device = computer
-	if(!actor || !istype(device) || QDELETED(device) || device.toff || !user.contains_atom(device))
+	var/obj/item/modular_computer/device = computer
+	var/obj/item/modular_computer/pda/pda = device
+	if(!actor || !is_syndimatic_device() || QDELETED(device) || pda?.toff || !user.contains_atom(device))
 		return
 	var/datum/ui_state/state = ui_state(user)
 	if(state.can_use_topic(device, user) != UI_INTERACTIVE || !(src in device.get_all_files()))
@@ -161,7 +162,7 @@
 		current_ui.update_on_ready = TRUE
 
 /datum/computer_file/program/syndimatic/proc/can_view_syndimatic(mob/user)
-	if(!user?.client || !istype(computer, /obj/item/modular_computer/pda) || !computer.enabled || computer.active_program != src)
+	if(!user?.client || !is_syndimatic_device() || !computer.enabled || computer.active_program != src)
 		return FALSE
 	if(IsAdminGhost(user))
 		return TRUE
@@ -169,6 +170,9 @@
 		return FALSE
 	var/datum/ui_state/state = ui_state(user)
 	return state.can_use_topic(computer, user) == UI_INTERACTIVE
+
+/datum/computer_file/program/syndimatic/proc/is_syndimatic_device()
+	return istype(computer, /obj/item/modular_computer/pda) || istype(computer, /obj/item/modular_computer/synth_internal)
 
 /datum/computer_file/program/syndimatic/proc/get_syndimatic_actor(mob/user)
 	var/datum/mind/actor = user?.mind

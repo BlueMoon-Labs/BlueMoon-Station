@@ -143,7 +143,7 @@
 		to_chat(user, "<span class='notice'>\The [src] is malfunctioning.</span>")
 		return
 	var/list/L = list(  )
-	for(var/obj/machinery/computer/teleporter/com in GLOB.machines)
+	for(var/obj/machinery/computer/teleporter/com in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/teleporter))
 		if(com.target)
 			var/area/A = get_area(com.target)
 			if(!A || (A.area_flags & NOTELEPORT))
@@ -164,7 +164,7 @@
 		turfs += T
 	if(turfs.len)
 		L["None (Dangerous)"] = pick(turfs)
-	var/t1 = input(user, "Please select a teleporter to lock in on.", "Hand Teleporter") as null|anything in L
+	var/t1 = tgui_input_list(user, "Выберите телепорт для наведения.", "Ручной телепорт", L)
 	if (!t1 || user.get_active_held_item() != src || user.incapacitated())
 		return
 	if(active_portal_pairs.len >= max_portal_pairs)

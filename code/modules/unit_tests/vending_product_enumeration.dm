@@ -34,10 +34,10 @@
 	requires_full_map = FALSE
 
 /datum/unit_test/vending_enumeration_leaves_no_machines/Run()
-	var/machines_before = length(GLOB.machines)
+	var/machines_before = SSmachines.get_machine_count()
 	collect_vending_product_types()
 
-	TEST_ASSERT_EQUAL(length(GLOB.machines), machines_before, "обход ассортимента оставил после себя машины в нулевом пространстве")
+	TEST_ASSERT_EQUAL(SSmachines.get_machine_count(), machines_before, "обход ассортимента оставил после себя машины в нулевом пространстве")
 
 /// Пропущенный статическим обходом товар всё равно попадает во вход листа.
 /datum/unit_test/vending_sheet_adds_products_missed_by_static_walk
@@ -75,16 +75,16 @@
 	requires_full_map = FALSE
 
 /datum/unit_test/vending_enumeration_stray_sweep_spares_mapped_machines/Run()
-	var/machines_before = length(GLOB.machines)
+	var/machines_before = SSmachines.get_machine_count()
 	var/obj/machinery/vending/mapped = allocate(/obj/machinery/vending/snack, run_loc_floor_bottom_left)
-	TEST_ASSERT(mapped in GLOB.machines, "Sanity: машина на турфе обязана числиться в GLOB.machines")
-	TEST_ASSERT(length(GLOB.machines) > machines_before, "Sanity: хвост GLOB.machines вырос на нашу машину")
+	TEST_ASSERT(mapped in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/vending), "Машина на турфе обязана числиться в индексе SSmachines")
+	TEST_ASSERT(SSmachines.get_machine_count() > machines_before, "Реестр машин не вырос после регистрации")
 
 	qdel_vending_enumeration_strays(machines_before)
 	TEST_ASSERT(!QDELETED(mapped), "свип подменышей удалил машину, стоящую на турфе")
 
 	var/obj/machinery/vending/stray = new /obj/machinery/vending/snack(null)
-	TEST_ASSERT(stray in GLOB.machines, "Sanity: машина в нулевом пространстве числится в GLOB.machines")
+	TEST_ASSERT(stray in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/vending), "Машина в нулевом пространстве не зарегистрирована в SSmachines")
 	qdel_vending_enumeration_strays(machines_before)
 	TEST_ASSERT(QDELETED(stray), "свип подменышей обязан удалить машину без loc")
 	TEST_ASSERT(!QDELETED(mapped), "свип подменышей не должен трогать машину на турфе даже рядом с настоящим подменышем")

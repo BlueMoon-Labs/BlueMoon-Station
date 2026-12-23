@@ -509,15 +509,24 @@
 			if ("string")
 				settings["mainsettings"][setting]["value"] = stripped_input(user, "Enter new value for [settings["mainsettings"][setting]["desc"]]", "Enter new value for [settings["mainsettings"][setting]["desc"]]", settings["mainsettings"][setting]["value"])
 			if ("number")
-				settings["mainsettings"][setting]["value"] = input(user, "Enter new value for [settings["mainsettings"][setting]["desc"]]", "Enter new value for [settings["mainsettings"][setting]["desc"]]") as num
+				var/new_value = tgui_input_number(user, "Введите новое значение: [settings["mainsettings"][setting]["desc"]].", "Новое значение")
+				if(isnull(new_value))
+					return
+				settings["mainsettings"][setting]["value"] = new_value
 			if ("color")
 				var/new_color = tgui_input_color(user, "Enter new value for [settings["mainsettings"][setting]["desc"]]", "Enter new value for [settings["mainsettings"][setting]["desc"]]", settings["mainsettings"][setting]["value"])
 				if(!isnull(new_color))
 					settings["mainsettings"][setting]["value"] = new_color
 			if ("boolean")
-				settings["mainsettings"][setting]["value"] = input(user, "[settings["mainsettings"][setting]["desc"]]?") in list("Yes","No")
+				var/new_value = tgui_input_list(user, "[settings["mainsettings"][setting]["desc"]]?", items = list("Yes", "No"), localize = TRUE)
+				if(isnull(new_value))
+					return
+				settings["mainsettings"][setting]["value"] = new_value
 			if ("ckey")
-				settings["mainsettings"][setting]["value"] = input(user, "[settings["mainsettings"][setting]["desc"]]?") in list("none") + GLOB.directory
+				var/new_value = tgui_input_list(user, "[settings["mainsettings"][setting]["desc"]]?", items = list("none") + GLOB.directory, localize = list("none"))
+				if(isnull(new_value))
+					return
+				settings["mainsettings"][setting]["value"] = new_value
 		if (settings["mainsettings"][setting]["callback"])
 			var/datum/callback/callback = settings["mainsettings"][setting]["callback"]
 			settings = callback.Invoke(settings)

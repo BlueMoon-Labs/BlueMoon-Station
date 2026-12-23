@@ -44,10 +44,14 @@
 	P.attackby(T, user, params)
 
 /turf/open/floor/wood/pry_tile(obj/item/C, mob/user, silent = FALSE)
+	if(in_virtual_safe_zone(src))
+		return
 	C.play_tool_sound(src, 80)
 	return remove_tile(user, silent, (C.tool_behaviour == TOOL_SCREWDRIVER))
 
 /turf/open/floor/wood/remove_tile(mob/user, silent = FALSE, make_tile = TRUE, forced = FALSE)
+	if(in_virtual_safe_zone(src))
+		return
 	if(broken || burnt)
 		broken = FALSE
 		burnt = FALSE

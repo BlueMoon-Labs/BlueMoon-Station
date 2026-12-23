@@ -39,7 +39,7 @@
 	if(!user.canUseTopic(src, BE_CLOSE))
 		return
 
-	var/choice = input(user, "Выберите цвет чернил для татуировки:", "Цвет чернил") as null|anything in GLOB.tattoo_ink_colors
+	var/choice = tgui_input_list(user, "Выберите цвет чернил для татуировки:", "Цвет чернил", GLOB.tattoo_ink_colors)
 	if(!choice || !user.canUseTopic(src, BE_CLOSE))
 		return
 

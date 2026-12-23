@@ -57,7 +57,7 @@
 	return TRUE
 
 /obj/machinery/snow_machine/crowbar_act(mob/user, obj/item/I)
-	if(default_deconstruction_crowbar(user, I))
+	if(default_deconstruction_crowbar(I))
 		return TRUE
 
 /obj/machinery/snow_machine/screwdriver_act(mob/user, obj/item/I)

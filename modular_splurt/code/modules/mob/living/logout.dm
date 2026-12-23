@@ -32,6 +32,9 @@
 		log_game("[src] ignored auto-cryo by being: In a VR sleeper.")
 		return
 
+	if(HAS_TRAIT(src, TRAIT_MIND_TEMPORARILY_GONE) || istype(src.loc, /obj/machinery/netpod))
+		log_game("[src] ignored auto-cryo by being: A bitrunner original body.")
+		return
 	// BLUEMOON ADD
 	// Звериная форма и другие специфичные "пары" с которыми автокрио играет злую шутку
 	if(src.ownedSoullinks || src.sharedSoullinks)

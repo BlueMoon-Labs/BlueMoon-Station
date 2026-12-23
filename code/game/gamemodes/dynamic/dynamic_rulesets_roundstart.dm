@@ -112,6 +112,7 @@
 	required_round_type = list(ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_MEDIUM)
 	requirements = list(101,10,10,10,10,10,10,10,10,10)
 	antag_cap = 1 //BLUEMOON CHANGES
+	blocking_rules = list(/datum/dynamic_ruleset/roundstart/heretics/quintet)
 
 /datum/dynamic_ruleset/roundstart/heretics/max_scaled_times(population)
 	return min(..(), max(0, FLOOR(population / HERETIC_CREW_PER_HERETIC, 1) - 1))
@@ -139,6 +140,31 @@
 		var/datum/antagonist/heretic/new_antag = new antag_datum()
 		cultie.add_antag_datum(new_antag)
 	return TRUE
+
+// Отдельный фиксированный набор для тяжёлых профилей, без лимита обычного масштабирования 1:20.
+// Это пять самостоятельных еретиков, а не команда с общей победой.
+#define HERETIC_QUINTET_COUNT 5
+
+/datum/dynamic_ruleset/roundstart/heretics/quintet
+	name = "Heretic Quintet"
+	required_candidates = HERETIC_QUINTET_COUNT
+	required_round_type = list(ROUNDTYPE_DYNAMIC_TEAMBASED, ROUNDTYPE_DYNAMIC_HARD)
+	min_players = 30
+	weight = 5
+	cost = 30
+	scaling_cost = 0
+	intensity = 75
+	flags = LONE_RULESET
+	antag_cap = HERETIC_QUINTET_COUNT
+	blocking_rules = list(/datum/dynamic_ruleset/roundstart/heretics)
+
+/datum/dynamic_ruleset/roundstart/heretics/quintet/pre_execute(population)
+	// Между жеребьёвкой и назначением другой рулсет мог забрать часть кандидатов.
+	if(!ready(population))
+		return FALSE
+	return ..()
+
+#undef HERETIC_QUINTET_COUNT
 
 
 //////////////////////////////////////////////

@@ -73,7 +73,7 @@
 
 /proc/sanitize_name(t,list/repl_chars = null)
 	if(t == "space" || t == "floor" || t == "wall" || t == "r-wall" || t == "monkey" || t == "unknown" || t == "inactive ai")	//prevents these common metagamey names
-		alert("Invalid name.")
+		tgui_alert(usr, "Недопустимое имя.", "Проверка имени", list("ОК"))
 		return ""
 	return sanitize(t)
 
@@ -204,25 +204,19 @@
 // Used to get a properly sanitized input, of max_length
 // no_trim is self explanatory but it prevents the input from being trimed if you intend to parse newlines or whitespace.
 /proc/stripped_input(mob/user, message = "", title = "", default = "", max_length=MAX_MESSAGE_LEN, no_trim=FALSE)
-	var/mob/prompt_mob = begin_native_prompt(user)
-	var/user_input = input(user, message, title, default) as text|null
-	end_native_prompt(prompt_mob)
+	var/user_input = tgui_input_text_raw(user, message, title, default)
 	return finalize_stripped_input(user_input, max_length, no_trim)
 
 /**
   * stripped_input but reflects to the user instead if it's too big and returns null.
   */
 /proc/stripped_input_or_reflect(mob/user, message = "", title = "", default = "", max_length=MAX_MESSAGE_LEN, no_trim=FALSE)
-	var/mob/prompt_mob = begin_native_prompt(user)
-	var/user_input = input(user, message, title, default) as text|null
-	end_native_prompt(prompt_mob)
+	var/user_input = tgui_input_text_raw(user, message, title, default)
 	return stripped_text_or_reflect(user, user_input, max_length, no_trim)
 
 // Used to get a properly sanitized multiline input, of max_length
 /proc/stripped_multiline_input(mob/user, message = "", title = "", default = "", max_length=MAX_MESSAGE_LEN, no_trim=FALSE)
-	var/mob/prompt_mob = begin_native_prompt(user)
-	var/name = input(user, message, title, default) as message|null
-	end_native_prompt(prompt_mob)
+	var/name = tgui_input_text_raw(user, message, title, default, multiline = TRUE)
 	if(isnull(name)) // Return null if canceled.
 		return null
 	return finalize_stripped_input(name, max_length, no_trim)
@@ -231,9 +225,7 @@
   * stripped_multiline_input but reflects to the user instead if it's too big and returns null.
   */
 /proc/stripped_multiline_input_or_reflect(mob/user, message = "", title = "", default = "", max_length=MAX_MESSAGE_LEN, no_trim=FALSE)
-	var/mob/prompt_mob = begin_native_prompt(user)
-	var/name = input(user, message, title, default) as message|null
-	end_native_prompt(prompt_mob)
+	var/name = tgui_input_text_raw(user, message, title, default, multiline = TRUE)
 	return stripped_text_or_reflect(user, name, max_length, no_trim)
 
 /proc/stripped_text_or_reflect(mob/user, message = "", max_length=MAX_MESSAGE_LEN, no_trim=FALSE)
@@ -267,16 +259,10 @@
 		return null
 	return message
 
-/// raw_text_or_reflect() fed by a native BYOND prompt, for callers that must not encode.
-/// multiline picks `as message` over `as text`, matching stripped_multiline_input().
+// Ввод без HTML-кодирования для обработчиков, которые сами санитизируют сообщение.
+// multiline сохраняет выбор между многострочным и однострочным диалогом.
 /proc/raw_input_or_reflect(mob/user, message = "", title = "", default = "", max_length = MAX_MESSAGE_LEN, multiline = FALSE)
-	var/mob/prompt_mob = begin_native_prompt(user)
-	var/user_input
-	if(multiline)
-		user_input = input(user, message, title, default) as message|null
-	else
-		user_input = input(user, message, title, default) as text|null
-	end_native_prompt(prompt_mob)
+	var/user_input = tgui_input_text_raw(user, message, title, default, multiline)
 	return raw_text_or_reflect(user, user_input, max_length)
 
 #define NO_CHARS_DETECTED 0

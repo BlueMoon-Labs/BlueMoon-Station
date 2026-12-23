@@ -8,6 +8,35 @@
 	. = ..()
 	Master.current_ticklimit = -1
 
+// Следующий атом проверяет освобождение слота до окончания общей инициализации шаблона.
+/obj/effect/atoms_init_probe/snapshot_check
+	var/list/source_list
+	var/previous_released = FALSE
+
+/obj/effect/atoms_init_probe/snapshot_check/Initialize(mapload)
+	. = ..()
+	previous_released = length(source_list) && isnull(source_list[1])
+	source_list = null
+
+/datum/unit_test/atoms_initialize_releases_consumed_snapshot/Run()
+	SSatoms.map_loader_begin()
+	var/obj/effect/turf_decal/decal = new(run_loc_floor_bottom_left)
+	var/obj/effect/atoms_init_probe/snapshot_check/probe = new(run_loc_floor_bottom_left)
+	var/obj/effect/atoms_init_probe/preserved = new(run_loc_floor_bottom_left)
+	SSatoms.map_loader_stop()
+	allocated += list(decal, probe, preserved)
+	var/list/snapshot = list(decal, probe)
+	probe.source_list = snapshot
+	SSatoms.InitializeAtoms(snapshot, release_processed = TRUE)
+	TEST_ASSERT(QDELETED(decal), "Декаль должна удалиться после переноса внешности на турф")
+	TEST_ASSERT(probe.previous_released, "Следующий Initialize() всё ещё видит удалённую декаль в снимке")
+	TEST_ASSERT_NULL(snapshot[1], "Обработанный слот декали не освобождён")
+	TEST_ASSERT_NULL(snapshot[2], "Обработанный слот живого атома не освобождён")
+
+	var/list/borrowed = list(preserved)
+	SSatoms.InitializeAtoms(borrowed)
+	TEST_ASSERT_EQUAL(borrowed[1], preserved, "Обычный вызов изменил список, принадлежащий вызывающему")
+
 /// Две загрузки шаблонов, чьи InitializeAtoms() перекрылись, возвращают обычный режим, и созданная потом машина не застревает в late_loaders.
 /datum/unit_test/atoms_initialize_overlap
 	var/slow_load_done = FALSE

@@ -129,7 +129,10 @@
 /** Обрабатывает питание, аварийный поиск ядра и личные проекты за seconds_per_tick секунд. */
 /mob/living/silicon/ai/proc/process_decentralized_ai(seconds_per_tick)
 	if(!decentralized)
-		return FALSE
+		if(isturf(loc) || istype(loc, /obj/machinery/ai/data_core))
+			initialize_decentralized_ai()
+		if(!decentralized)
+			return FALSE
 	dashboard?.telemetry_log.observe(src)
 	if(istype(loc, /obj/machinery/computer/aifixer))
 		is_dying = FALSE

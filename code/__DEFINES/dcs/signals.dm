@@ -238,6 +238,8 @@
 
 ///from base of turf/ChangeTurf(): (path, list/new_baseturfs, flags, list/transferring_comps)
 #define COMSIG_TURF_CHANGE "turf_change"
+// Запрос снимка декоративных элементов перед заменой покрытия: (list/decals). Без возвращаемых флагов.
+#define COMSIG_TURF_GET_DECALS "turf_get_decals"
 ///from base of atom/has_gravity(): (atom/asker, list/forced_gravities)
 #define COMSIG_TURF_HAS_GRAVITY "turf_has_gravity"
 ///from base of turf/multiz_turf_del(): (turf/source, direction)

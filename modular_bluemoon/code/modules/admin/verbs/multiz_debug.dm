@@ -18,7 +18,7 @@
 		"Прыгнуть на этаж выше",
 		"Прыгнуть на этаж ниже",
 	)
-	var/choice = input(usr, "Что делаем?", "Multi-Z") as null|anything in actions
+	var/choice = tgui_input_list(usr, "Что делаем?", "Multi-Z", actions)
 	switch(choice)
 		if("Дамп плоскостей и мастеров")
 			multiz_dump_planes()
@@ -213,7 +213,7 @@
 	var/turf/origin = get_turf(mob)
 	if(!origin)
 		return
-	if(alert(usr, "Перестроить 5x5 турфов вокруг вас? Всё, что там стоит, будет снесено.", "Multi-Z стенд", "Строить", "Отмена") != "Строить")
+	if(tgui_alert(usr, "Перестроить 5x5 турфов вокруг вас? Всё, что там стоит, будет снесено.", "Multi-Z стенд", list("Строить", "Отмена")) != "Строить")
 		return
 
 	var/turf/below = GET_TURF_BELOW(origin)

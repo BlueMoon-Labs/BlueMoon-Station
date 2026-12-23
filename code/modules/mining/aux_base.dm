@@ -216,7 +216,7 @@ interface with the mining shuttle at the landing site if a mobile beacon is also
 	var/turf/T = get_turf(user)
 	var/obj/machinery/computer/auxillary_base/AB
 
-	for (var/obj/machinery/computer/auxillary_base/A in GLOB.machines)
+	for (var/obj/machinery/computer/auxillary_base/A in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/auxillary_base))
 		if(is_station_level(A.z))
 			AB = A
 			break
@@ -298,7 +298,7 @@ interface with the mining shuttle at the landing site if a mobile beacon is also
 		to_chat(user, "<span class='warning'>This device is only to be used in a mining zone.</span>")
 		return
 	var/obj/machinery/computer/auxillary_base/aux_base_console
-	for(var/obj/machinery/computer/auxillary_base/ABC in GLOB.machines)
+	for(var/obj/machinery/computer/auxillary_base/ABC in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/auxillary_base))
 		if(get_dist(landing_spot, ABC) <= console_range)
 			aux_base_console = ABC
 			break

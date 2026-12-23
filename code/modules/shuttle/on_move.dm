@@ -46,12 +46,14 @@ All ShuttleMove procs go here
 // Called on the old turf to move the turf data
 /turf/proc/onShuttleMove(turf/newT, list/movement_force, move_dir)
 	if(newT == src) // In case of in place shuttle rotation shenanigans.
-		return
+		return TRUE
 	//Destination turf changes
-	//Baseturfs is definitely a list or this proc wouldnt be called
+	// После preflight_check() могли уснуть: разобранный за это время пол уже не летит.
+	if(!islist(baseturfs))
+		return FALSE
 	var/shuttle_boundary = baseturfs.Find(/turf/baseturf_skipover/shuttle)
 	if(!shuttle_boundary)
-		CRASH("A turf queued to move via shuttle somehow had no skipover in baseturfs. [src]([type]):[loc]")
+		return FALSE
 	var/depth = baseturfs.len - shuttle_boundary + 1
 	//LIQUIDS ADD - clear destination liquids, move ours along
 	if(newT.liquids)
@@ -132,7 +134,7 @@ All ShuttleMove procs go here
 	//Dealing with the turf we left behind
 	oldT.TransferComponents(src)
 	SEND_SIGNAL(oldT, COMSIG_TURF_AFTER_SHUTTLE_MOVE, src) //Mostly for decals
-	var/shuttle_boundary = baseturfs.Find(/turf/baseturf_skipover/shuttle)
+	var/shuttle_boundary = islist(baseturfs) ? baseturfs.Find(/turf/baseturf_skipover/shuttle) : 0
 	if(shuttle_boundary)
 		oldT.ScrapeAway(baseturfs.len - shuttle_boundary + 1)
 

@@ -513,20 +513,24 @@
 		flush()
 
 /obj/machinery/disposal/deliveryChute/Bumped(atom/movable/AM) //Go straight into the chute
-	if(!AM.CanEnterDisposals())
+	if(QDELETED(AM) || !AM.CanEnterDisposals())
+		return
+	var/turf/incoming_turf = get_turf(AM)
+	var/turf/chute_turf = get_turf(src)
+	if(QDELETED(AM) || !incoming_turf || !chute_turf)
 		return
 	switch(dir)
 		if(NORTH)
-			if(AM.loc.y != loc.y+1)
+			if(incoming_turf.y != chute_turf.y+1)
 				return
 		if(EAST)
-			if(AM.loc.x != loc.x+1)
+			if(incoming_turf.x != chute_turf.x+1)
 				return
 		if(SOUTH)
-			if(AM.loc.y != loc.y-1)
+			if(incoming_turf.y != chute_turf.y-1)
 				return
 		if(WEST)
-			if(AM.loc.x != loc.x-1)
+			if(incoming_turf.x != chute_turf.x-1)
 				return
 
 	if(isobj(AM))

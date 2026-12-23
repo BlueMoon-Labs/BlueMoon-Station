@@ -118,7 +118,7 @@
 	set desc = "Allows you to exit the physical realm and despawn, freeing up your ghost role slot."
 	set category = "Qareen"
 
-	if(alert("Would you like to relinquish your body and disappear? This action will delete your character and free your role slot.",,"Yes","No")!="Yes")
+	if(tgui_alert(usr, "Покинуть тело и исчезнуть? Это удалит вашего персонажа и освободит место роли.", "Исчезновение", list("Да", "Нет")) != "Да")
 		return
 
     // We only want the slot back when we use the verb, not if we die from other causes

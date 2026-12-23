@@ -3,8 +3,8 @@
 
 /datum/action/changeling/strained_muscles
 	name = "Strained Muscles"
-	desc = "We evolve the ability to reduce the acid buildup in our muscles, allowing us to move much faster."
-	helptext = "The strain will make us tired, and we will rapidly become fatigued. Standard weight restrictions, like hardsuits, still apply. Our chemical generation is drastically slowed while this is active. Cannot be used in lesser form."
+	desc = "Позволяет уменьшить накопление кислоты в мышцах и двигаться значительно быстрее."
+	helptext = "Способность утомляет нас, и усталость быстро накапливается. Обычные ограничения по весу, например от скафандра, сохраняются. Пока способность активна, выработка химикатов резко замедлена. Нельзя использовать в малой форме."
 	button_icon_state = "strained_muscles"
 	dna_cost = 1
 	req_human = TRUE

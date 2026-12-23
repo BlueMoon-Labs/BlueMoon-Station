@@ -22,7 +22,7 @@
 	var/choice = tgui_input_list(src, "Which orientation? Maps are normally facing SOUTH.", "Template Orientation", orientations, "South",)
 	var/orientation = orientations[choice]
 	images += preview
-	if(alert(src,"Confirm location.","Template Confirm","Да","Нет") == "Да")
+	if(tgui_alert(src, "Подтвердите место размещения.", "Размещение шаблона", list("Да", "Нет")) == "Да")
 		if(template.load(T, centered = TRUE, orientation = orientation))
 			message_admins("<span class='adminnotice'>[key_name_admin(src)] has placed a map template ([template.name]) at [ADMIN_COORDJMP(T)]</span>")
 		else
@@ -40,7 +40,7 @@
 		to_chat(src, "<span class='warning'>Filename must end in '.dmm': [map]</span>")
 		return
 	var/datum/map_template/M
-	switch(alert(src, "What kind of map is this?", "Map type", "Normal", "Shuttle", "Cancel"))
+	switch(tgui_alert(src, "Выберите тип карты.", "Тип карты", list("Normal", "Shuttle", "Cancel")))
 		if("Normal")
 			M = new /datum/map_template(map, "[map]", TRUE)
 		if("Shuttle")
@@ -58,11 +58,11 @@
 		report_link = " - <a href='?src=[REF(report)];[HrefToken(TRUE)];show=1'>validation report</a>"
 		to_chat(src, "<span class='warning'>Map template '[map]' <a href='?src=[REF(report)];[HrefToken()];show=1'>failed validation</a>.</span>")
 		if(report.loadable)
-			var/response = alert(src, "The map failed validation, would you like to load it anyways?", "Map Errors", "Cancel", "Upload Anyways")
+			var/response = tgui_alert(src, "Карта не прошла проверку. Всё равно загрузить?", "Ошибки карты", list("Cancel", "Upload Anyways"))
 			if(response != "Upload Anyways")
 				return
 		else
-			alert(src, "The map failed validation and cannot be loaded.", "Map Errors", "Oh Darn")
+			tgui_alert(src, "Карта не прошла проверку и не может быть загружена.", "Ошибки карты", list("Oh Darn"))
 			return
 
 	SSmapping.map_templates[M.name] = M

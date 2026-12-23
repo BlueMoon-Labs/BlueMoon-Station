@@ -518,7 +518,9 @@ GLOBAL_LIST_EMPTY(explosions)
 	set name = "Check Bomb Impact"
 	set category = "Debug.7) Testing"
 
-	var/newmode = alert("Use reactionary explosions?","Check Bomb Impact", "Yes", "No")
+	var/newmode = tgui_alert(usr, "Использовать реактивные взрывы?", "Проверка действия взрыва", list("Yes", "No"))
+	if(isnull(newmode))
+		return
 	var/turf/epicenter = get_turf(mob)
 	if(!epicenter)
 		return
@@ -527,7 +529,7 @@ GLOBAL_LIST_EMPTY(explosions)
 	var/heavy = 0
 	var/light = 0
 	var/list/choices = list("Small Bomb","Medium Bomb","Big Bomb","Custom Bomb")
-	var/choice = input("Bomb Size?") in choices
+	var/choice = tgui_input_list(usr, "Выберите мощность бомбы.", items = choices, localize = TRUE)
 	switch(choice)
 		if(null)
 			return FALSE
@@ -544,9 +546,15 @@ GLOBAL_LIST_EMPTY(explosions)
 			heavy = 5
 			light = 7
 		if("Custom Bomb")
-			dev = tgui_input_number("Devastation range (Tiles):")
-			heavy = tgui_input_number("Heavy impact range (Tiles):")
-			light = tgui_input_number("Light impact range (Tiles):")
+			dev = tgui_input_number(usr, "Радиус полного разрушения (в тайлах):")
+			if(isnull(dev))
+				return FALSE
+			heavy = tgui_input_number(usr, "Радиус тяжёлых повреждений (в тайлах):")
+			if(isnull(heavy))
+				return FALSE
+			light = tgui_input_number(usr, "Радиус лёгких повреждений (в тайлах):")
+			if(isnull(light))
+				return FALSE
 
 	var/max_range = max(dev, heavy, light)
 	var/x0 = epicenter.x

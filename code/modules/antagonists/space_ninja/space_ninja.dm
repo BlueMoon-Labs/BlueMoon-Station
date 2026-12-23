@@ -132,7 +132,7 @@
 	owner.current.mind.special_role = ROLE_NINJA
 	var/mob/living/carbon/human/H = owner.current
 	if(H.client && !is_antag_training_atom(H))
-		var/load_character = alert(H.client, "Желаете загрузить текущего своего выбранного персонажа?", "Играть своим персонажем!", "Да", "Нет")
+		var/load_character = tgui_alert(H.client, "Желаете загрузить текущего своего выбранного персонажа?", "Играть своим персонажем!", list("Да", "Нет"))
 		if(load_character == "Да")
 			H.load_client_appearance(H.client)
 	return ..()
@@ -149,7 +149,7 @@
 	if(!isobserver(ninja))
 		//var/type = tgui_alert(ninja, "Выберите предпочительную экипировку", "Космический ниндзя", list("Путь Ёкая", "Путь Паука", "Путь Мудрости"))
 		var/choices = list("Путь Ёкая", "Путь Паука", "Путь Мудрости")
-		var/choice = input(ninja, "Выберите предпочительную экипировку", "Космический ниндзя") in choices
+		var/choice = tgui_input_list(ninja, "Выберите предпочительную экипировку", "Космический ниндзя", choices)
 		switch(choice)
 			if("Путь Ёкая")
 				give_equipment = TRUE

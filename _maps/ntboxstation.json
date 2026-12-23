@@ -1,0 +1,11 @@
+{
+    "map_name": "NT Box Station",
+    "map_path": "map_files/BoxStations",
+    "map_file": "NTBoxStation.dmm",
+    "shuttles": {
+	    "cargo": "cargo_box",
+	    "ferry": "ferry_fancy",
+	    "whiteship": "whiteship_box",
+	    "emergency": "emergency_box"
+    }
+}

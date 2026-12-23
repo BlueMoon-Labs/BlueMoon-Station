@@ -902,6 +902,16 @@ GLOBAL_LIST_EMPTY(world_distortion_masters)
 	appearance_flags = PLANE_MASTER
 	blend_mode = BLEND_OVERLAY
 
+// Фасад закрывает стены, а предметы и освещение рисуются поверх него.
+/atom/movable/screen/plane_master/projection
+	name = "projection plane master"
+	plane = PROJECTION_PLANE
+	render_target = PROJECTION_RENDER_TARGET
+	render_relay_planes = list(RENDER_PLANE_GAME_WORLD)
+	relay_layer_bias = WALL_PLANE - PROJECTION_PLANE + 0.5
+	appearance_flags = PLANE_MASTER
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+
 ///Рунчат: своя плоскость, чтобы маска поля зрения не прятала реплики; реле ложится на плиту поверх освещения и бликов ламп, чтобы они не гасли в темноте.
 /atom/movable/screen/plane_master/chat_messages
 	name = "runechat plane master"

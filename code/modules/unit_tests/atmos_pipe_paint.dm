@@ -144,7 +144,7 @@
 
 /datum/unit_test/atmos_mapped_pipe_paint_boundaries/Run()
 	var/list/severed = list()
-	for(var/obj/machinery/atmospherics/machine as anything in GLOB.machines)
+	for(var/obj/machinery/atmospherics/machine as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/atmospherics))
 		if(!istype(machine))
 			continue
 		var/turf/here = get_turf(machine)

@@ -37,7 +37,7 @@
 
 	var/obj/machinery/malf_drone_factory/nearest_factory
 	var/nearest_distance = 7
-	for(var/obj/machinery/malf_drone_factory/factory in GLOB.machines)
+	for(var/obj/machinery/malf_drone_factory/factory in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/malf_drone_factory))
 		if(QDELETED(factory) || factory.owner_AI != owner_AI || factory.machine_stat & BROKEN)
 			continue
 		var/turf/candidate_factory_turf = get_turf(factory)
@@ -87,7 +87,7 @@
 /datum/action/innate/ai/place_drone_factory/Activate()
 	if(!owner_AI || !owner_AI.can_place_drone_factory())
 		return
-	if(alert(owner, "Установить фабрику дронов здесь?", "Подтверждение установки", "Да", "Нет") != "Да")
+	if(tgui_alert(owner, "Установить фабрику дронов здесь?", "Подтверждение установки", list("Да", "Нет")) != "Да")
 		return
 	if(!owner_AI || !owner_AI.can_place_drone_factory())
 		return

@@ -31,7 +31,7 @@
 
 		names = sort_list(names)
 
-		variable = input("Which var?", "Var") as null|anything in names
+		variable = tgui_input_list(usr, "Выберите переменную.", "Переменная", names)
 	else
 		variable = var_name
 
@@ -52,7 +52,7 @@
 	if(variable in GLOB.VVpixelmovement)
 		if(!check_rights(R_DEBUG))
 			return
-		var/prompt = alert(src, "Editing this var may irreparably break tile gliding for the rest of the round. THIS CAN'T BE UNDONE", "DANGER", "ABORT ", "Continue", " ABORT")
+		var/prompt = tgui_alert(src, "Изменение этой переменной может необратимо нарушить плавное движение до конца раунда. ЭТО НЕЛЬЗЯ ОТМЕНИТЬ!", "ОПАСНОСТЬ", list("ABORT ", "Continue", " ABORT"))
 		if (prompt != "Continue")
 			return
 
@@ -118,7 +118,9 @@
 			var/pre_processing = new_value
 			var/unique
 			if (varsvars?.len)
-				unique = alert(usr, "Process vars unique to each instance, or same for all?", "Variable Association", "Unique", "Same")
+				unique = tgui_alert(usr, "Обработать переменные отдельно для каждого экземпляра или одинаково для всех?", "Связывание переменных", list("Unique", "Same"))
+				if(isnull(unique))
+					return
 				if(unique == "Unique")
 					unique = TRUE
 				else
@@ -145,8 +147,8 @@
 				CHECK_TICK
 
 		if (VV_NEW_TYPE)
-			var/many = alert(src, "Create only one [value["type"]] and assign each or a new one for each thing", "How Many", "One", "Many", "Cancel")
-			if (many == "Cancel")
+			var/many = tgui_alert(src, "Создать один общий экземпляр [value["type"]] или отдельный для каждого объекта?", "Количество экземпляров", list("One", "Many", "Cancel"))
+			if (isnull(many) || many == "Cancel")
 				return
 			if (many == "Many")
 				many = TRUE

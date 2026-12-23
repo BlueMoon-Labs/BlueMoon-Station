@@ -5,7 +5,7 @@
 //	You do not need to raise this if you are adding new values that have sane defaults.
 //	Only raise this value when changing the meaning/format/name/layout of an existing value
 //	where you would want the updater procs below to run
-#define SAVEFILE_VERSION_MAX	95
+#define SAVEFILE_VERSION_MAX	96
 
 /datum/preferences
 	var/tmp/pending_savefile_version
@@ -202,6 +202,10 @@
 		else
 			sound_toggles &= ~SOUND_TTS
 		toggles &= ~16777216
+
+	if(current_version < 96)
+		// Однократно включаем TTS в существующих профилях; последующее отключение игроком сохраняется.
+		sound_toggles |= SOUND_TTS
 
 /datum/preferences/proc/update_character(current_version, savefile/S)
 	if(current_version < 19)
@@ -1877,7 +1881,8 @@ GLOBAL_VAR(player_save_migration_timer)
 "color_scheme" = OLD_CHARACTER_COLORING,
 "neckfire" = FALSE,
 "neckfire_color" = "ffffff",
-	"puddle_slime_fea" = FALSE
+	"puddle_slime_fea" = FALSE,
+	"slime_independent_hair" = FALSE
 	)
 
 	//Species
@@ -1993,6 +1998,13 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "onelife_death_type", onelife_death_type) // BLUEMOON ADD - форма рассыпания для Одной Жизни
 	READ_PLAYER_SAVE(S, document, "distant_start_enabled", distant_start_enabled)
 	READ_PLAYER_SAVE(S, document, "feature_hardsuit_with_tail", features["hardsuit_with_tail"])
+	var/list/saved_hardlight_layers
+	READ_PLAYER_SAVE(S, document, "rig_hardlight_layers", saved_hardlight_layers)
+	rig_hardlight_layers = list()
+	if(islist(saved_hardlight_layers))
+		for(var/layer_key in GLOB.rig_hardlight_options)
+			if(layer_key in saved_hardlight_layers)
+				rig_hardlight_layers += layer_key
 	READ_PLAYER_SAVE(S, document, "persistent_scars", persistent_scars)
 	READ_PLAYER_SAVE(S, document, "scars1", scars_list["1"])
 	READ_PLAYER_SAVE(S, document, "scars2", scars_list["2"])
@@ -2211,6 +2223,8 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "feature_custom_deathgasp", features["custom_deathgasp"]) // BLUEMOON ADD - пользовательский эмоут смерти
 	READ_PLAYER_SAVE(S, document, "feature_custom_deathsound", features["custom_deathsound"]) // BLUEMOON ADD - пользовательский эмоут смерти
 	READ_PLAYER_SAVE(S, document, "feature_puddle_slime_fea", features["puddle_slime_fea"])
+	READ_PLAYER_SAVE(S, document, "feature_slime_independent_hair", features["slime_independent_hair"])
+	features["slime_independent_hair"] = features["slime_independent_hair"] == TRUE
 	// Barks
 	READ_PLAYER_SAVE(S, document, "bark_id", bark_id)
 	READ_PLAYER_SAVE(S, document, "bark_speed", bark_speed)
@@ -2979,6 +2993,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "onelife_death_type", onelife_death_type) // BLUEMOON ADD
 	WRITE_PLAYER_SAVE(S, document, "distant_start_enabled", distant_start_enabled)
 	WRITE_PLAYER_SAVE(S, document, "feature_hardsuit_with_tail", features["hardsuit_with_tail"])
+	WRITE_PLAYER_SAVE(S, document, "rig_hardlight_layers", rig_hardlight_layers)
 	WRITE_PLAYER_SAVE(S, document, "left_eye_color", left_eye_color)
 	WRITE_PLAYER_SAVE(S, document, "right_eye_color", right_eye_color)
 	WRITE_PLAYER_SAVE(S, document, "blink_enabled", blink_enabled)
@@ -3138,6 +3153,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "feature_neckfire", features["neckfire"])
 	WRITE_PLAYER_SAVE(S, document, "feature_neckfire_color", features["neckfire_color"])
 	WRITE_PLAYER_SAVE(S, document, "feature_puddle_slime_fea", features["puddle_slime_fea"])
+	WRITE_PLAYER_SAVE(S, document, "feature_slime_independent_hair", !!features["slime_independent_hair"])
 
 	WRITE_PLAYER_SAVE(S, document, "alt_titles_preferences", alt_titles_preferences)
 

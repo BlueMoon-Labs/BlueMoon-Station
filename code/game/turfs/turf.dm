@@ -579,6 +579,8 @@ GLOBAL_LIST_EMPTY(station_turfs)
 ////////////////////////////////////////////////////
 
 /turf/singularity_act()
+	if(in_virtual_safe_zone(src))
+		return 0
 	if(turf_flags & TURF_INTACT)
 		for(var/obj/O in contents) //this is for deleting things like wires contained in the turf
 			if(O.level != 1)
@@ -628,6 +630,8 @@ GLOBAL_LIST_EMPTY(station_turfs)
 			CHECK_TICK
 
 /turf/wave_ex_act(power, datum/wave_explosion/explosion, dir)
+	if(in_virtual_safe_zone(src))
+		return power
 	. = ..()
 	var/affecting_level
 	if(is_shielded())
@@ -697,6 +701,8 @@ GLOBAL_LIST_EMPTY(station_turfs)
 	return
 
 /turf/acid_act(acidpwr, acid_volume)
+	if(in_virtual_safe_zone(src))
+		return 0
 	. = 1
 	var/acid_type = /obj/effect/acid
 	if(acidpwr >= 200) //alien acid power

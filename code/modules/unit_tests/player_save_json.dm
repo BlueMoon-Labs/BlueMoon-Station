@@ -246,13 +246,13 @@
 	var/legacy_hash = rustg_hash_file(RUSTG_HASH_MD5, test_path)
 	var/datum/preferences/prefs = new_preferences()
 	TEST_ASSERT(prefs.load_preferences(TRUE), "не прочитаны настройки SAV")
-	TEST_ASSERT_EQUAL(prefs.sound_toggles, SOUND_BUTTONS, "из SAV не загружен звук кнопок")
+	TEST_ASSERT_EQUAL(prefs.sound_toggles, SOUND_BUTTONS | SOUND_TTS, "миграция SAV потеряла звук кнопок или не включила TTS")
 	TEST_ASSERT(prefs.save_preferences(TRUE, TRUE), "настройки не перенесены в JSON")
 	TEST_ASSERT_EQUAL(rustg_hash_file(RUSTG_HASH_MD5, test_path), legacy_hash, "перенос изменил исходный SAV")
 	prefs.player_save_storage = null
 	prefs.sound_toggles = NONE
 	TEST_ASSERT(prefs.load_preferences(TRUE), "не прочитаны настройки JSON")
-	TEST_ASSERT_EQUAL(prefs.sound_toggles, SOUND_BUTTONS, "полная запись JSON потеряла звук кнопок")
+	TEST_ASSERT_EQUAL(prefs.sound_toggles, SOUND_BUTTONS | SOUND_TTS, "полная запись JSON потеряла звуковые настройки после миграции")
 	prefs.sound_toggles = NONE
 	prefs.save_pref_var("sound_toggles")
 	TEST_ASSERT(prefs.flush_single_prefs(), "не записано отключение звука кнопок")
@@ -260,6 +260,30 @@
 	prefs.sound_toggles = SOUND_BUTTONS
 	TEST_ASSERT(prefs.load_preferences(TRUE), "не прочитан JSON после одиночной записи")
 	TEST_ASSERT_EQUAL(prefs.sound_toggles, NONE, "одиночная запись не сохранила отключение звука кнопок")
+
+// Миграция включает TTS один раз, не меняя барки и последующее отключение игроком.
+/datum/unit_test/player_save_json/tts_enabled_once/Run()
+	prepare()
+	var/savefile/legacy = new(test_path)
+	legacy["version"] << 95
+	legacy["sound_toggles"] << SOUND_BUTTONS
+	legacy["sound_volume_bark"] << 37
+	legacy.Flush()
+	legacy = null
+	var/datum/preferences/prefs = new_preferences()
+	TEST_ASSERT(prefs.sound_toggles & SOUND_TTS, "В новом профиле TTS выключен по умолчанию")
+	TEST_ASSERT(prefs.load_preferences(TRUE), "Не прочитан профиль версии 95")
+	TEST_ASSERT_EQUAL(prefs.sound_toggles, SOUND_BUTTONS | SOUND_TTS, "Миграция не включила TTS или изменила другие звуки")
+	TEST_ASSERT_EQUAL(prefs.sound_volume_bark, 37, "Миграция изменила громкость барков")
+	TEST_ASSERT(prefs.save_preferences(TRUE, TRUE), "Не записан обновлённый профиль")
+	prefs.sound_toggles &= ~SOUND_TTS
+	prefs.save_pref_var("sound_toggles")
+	TEST_ASSERT(prefs.flush_single_prefs(), "Не записано отключение TTS")
+	prefs.player_save_storage = null
+	prefs.sound_toggles |= SOUND_TTS
+	TEST_ASSERT(prefs.load_preferences(TRUE), "Не прочитан обновлённый профиль")
+	TEST_ASSERT_EQUAL(prefs.sound_toggles, SOUND_BUTTONS, "Повторная загрузка включила отключённый игроком TTS")
+	TEST_ASSERT_EQUAL(prefs.sound_volume_bark, 37, "Повторная загрузка изменила громкость барков")
 
 /// Громкости звуков еретиков переносятся из SAV и переживают полную и одиночную запись JSON.
 /datum/unit_test/player_save_json/heretic_volumes_roundtrip/Run()

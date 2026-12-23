@@ -6,6 +6,7 @@
 	name = "mutation"
 	var/desc = "A mutation."
 	var/locked
+	var/random_mutation = TRUE
 	var/quality
 	var/get_chance = 100
 	var/lowest_value = 256 * 8

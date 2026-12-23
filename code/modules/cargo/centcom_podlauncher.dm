@@ -309,11 +309,11 @@
 			var/list/expNames = list("Devastation", "Heavy Damage", "Light Damage", "Flame") //Explosions have a range of different types of damage
 			var/list/boomInput = list()
 			for (var/i=1 to expNames.len) //Gather input from the user for the value of each type of damage
-				boomInput.Add(input("Enter the [expNames[i]] range of the explosion. WARNING: This ignores the bomb cap!", "[expNames[i]] Range",  0) as null|num)
+				boomInput.Add(tgui_input_number(usr, "Введите радиус взрыва для категории [expNames[i]]. ВНИМАНИЕ: предел мощности не учитывается!", "Радиус: [expNames[i]]", 0))
 				if (isnull(boomInput[i]))
 					return
 				if (!isnum(boomInput[i])) //If the user doesn't input a number, set that specific explosion value to zero
-					alert(usr, "That wasn't a number! Value set to default (zero) instead.")
+					tgui_alert(usr, "Введено не число! Установлено значение по умолчанию: ноль.", null, list("Ok"))
 					boomInput = 0
 			explosionChoice = 1
 			temp_pod.explosionSize = boomInput
@@ -331,11 +331,11 @@
 				damageChoice = 0
 				temp_pod.damage = 0
 				return
-			var/damageInput = input("Enter the amount of brute damage dealt by getting hit","How much damage to deal",  0) as null|num
+			var/damageInput = tgui_input_number(usr, "Введите величину физического урона при попадании.", "Величина урона", 0)
 			if (isnull(damageInput))
 				return
 			if (!isnum(damageInput)) //Sanitize the input for damage to deal.s
-				alert(usr, "That wasn't a number! Value set to default (zero) instead.")
+				tgui_alert(usr, "Введено не число! Установлено значение по умолчанию: ноль.", null, list("Ok"))
 				damageInput = 0
 			damageChoice = 1
 			temp_pod.damage = damageInput
@@ -355,10 +355,10 @@
 				temp_pod.adminNamed = FALSE
 				temp_pod.setStyle(temp_pod.style) //This resets the name of the pod based on it's current style (see supplypod/setStyle() proc)
 				return
-			var/nameInput= input("Custom name", "Enter a custom name", GLOB.podstyles[temp_pod.style][POD_NAME]) as null|text //Gather input for name and desc
+			var/nameInput = tgui_input_text(usr, "Собственное название", "Введите собственное название", GLOB.podstyles[temp_pod.style][POD_NAME], trim_input = FALSE) // Ввод имени и описания.
 			if (isnull(nameInput))
 				return
-			var/descInput = input("Custom description", "Enter a custom desc", GLOB.podstyles[temp_pod.style][POD_DESC]) as null|text //The GLOB.podstyles is used to get the name, desc, or icon state based on the pod's style
+			var/descInput = tgui_input_text(usr, "Собственное описание", "Введите собственное описание", GLOB.podstyles[temp_pod.style][POD_DESC], trim_input = FALSE) // Исходное описание зависит от стиля капсулы.
 			if (isnull(descInput))
 				return
 			temp_pod.name = nameInput
@@ -369,14 +369,14 @@
 			if (temp_pod.effectShrapnel == TRUE) //If already doing custom damage, set back to default (no shrapnel)
 				temp_pod.effectShrapnel = FALSE
 				return
-			var/shrapnelInput = input("Please enter the type of pellet cloud you'd like to create on landing (Can be any projectile!)", "Projectile Typepath",  0) in sort_list(subtypesof(/obj/item/projectile), GLOBAL_PROC_REF(cmp_typepaths_asc))
+			var/shrapnelInput = tgui_input_list(usr, "Выберите тип снарядов осколочного облака при приземлении.", "Тип снаряда", sort_list(subtypesof(/obj/item/projectile), GLOBAL_PROC_REF(cmp_typepaths_asc)), 0)
 			if (isnull(shrapnelInput))
 				return
-			var/shrapnelMagnitude = input("Enter the magnitude of the pellet cloud. This is usually a value around 1-5. Please note that Ryll-Ryll has asked me to tell you that if you go too crazy with the projectiles you might crash the server. So uh, be gentle!", "Shrapnel Magnitude", 0) as null|num
+			var/shrapnelMagnitude = tgui_input_number(usr, "Введите размер осколочного облака (обычно 1–5). Слишком большое количество снарядов может привести к сбою сервера. Не переусердствуйте!", "Размер осколочного облака", 0)
 			if (isnull(shrapnelMagnitude))
 				return
 			if (!isnum(shrapnelMagnitude))
-				alert(usr, "That wasn't a number! Value set to 3 instead.")
+				tgui_alert(usr, "Введено не число! Установлено значение 3.", null, list("Ok"))
 				shrapnelMagnitude = 3
 			temp_pod.shrapnel_type = shrapnelInput
 			temp_pod.shrapnel_magnitude = shrapnelMagnitude
@@ -428,7 +428,7 @@
 				specificTarget = null
 				return
 			var/list/mobs = getpois()//code stolen from observer.dm
-			var/inputTarget = input("Select a mob! (Smiting does this automatically)", "Target", null, null) as null|anything in mobs
+			var/inputTarget = tgui_input_list(usr, "Выберите моба! При каре цель выбирается автоматически.", "Цель", mobs, null)
 			if (isnull(inputTarget))
 				return
 			var/mob/target = mobs[inputTarget]
@@ -473,11 +473,11 @@
 				if (found.file == tempSound.file)
 					soundLen = found.len
 			if (!soundLen)
-				soundLen =  input(holder, "Couldn't auto-determine sound file length. What is the exact length of the sound file, in seconds. This number will be used to line the sound up so that it finishes right as the pod lands!", "Pick a Sound File", 0.3) as null|num
+				soundLen = tgui_input_number(holder, "Не удалось определить длительность звука. Укажите её в секундах: звук будет синхронизирован с приземлением капсулы.", "Длительность звука", 0.3)
 				if (isnull(soundLen))
 					return
 				if (!isnum(soundLen))
-					alert(usr, "That wasn't a number! Value set to default ([initial(temp_pod.fallingSoundLength)*0.1]) instead.")
+					tgui_alert(usr, "Введено не число! Установлено значение по умолчанию: [initial(temp_pod.fallingSoundLength)*0.1].", null, list("Ok"))
 			temp_pod.fallingSound = soundInput
 			temp_pod.fallingSoundLength = 10 * soundLen
 			. = TRUE
@@ -512,7 +512,7 @@
 			if (temp_pod.soundVolume != initial(temp_pod.soundVolume))
 				temp_pod.soundVolume = initial(temp_pod.soundVolume)
 				return
-			var/soundInput = input(holder, "Please pick a volume. Default is between 1 and 100 with 50 being average, but pick whatever. I'm a notification, not a cop. If you still cant hear your sound, consider turning on the Quiet effect. It will silence all pod sounds except for the custom admin ones set by the previous three buttons.", "Pick Admin Sound Volume") as null|num
+			var/soundInput = tgui_input_number(holder, "Выберите громкость. Обычный диапазон — 1–100, среднее значение — 50, но выбор за вами. Если звук не слышен, включите тихий режим: он заглушит звуки капсулы, кроме административных звуков, заданных тремя предыдущими кнопками.", "Громкость административного звука")
 			if (isnull(soundInput))
 				return
 			temp_pod.soundVolume = soundInput
@@ -548,7 +548,7 @@
 			updateSelector()
 			. = TRUE
 		if("clearBay") //Delete all mobs and objs in the selected bay
-			if(alert(usr, "This will delete all objs and mobs in [bay]. Are you sure?", "Confirmation", "Delete that shit", "No") == "Delete that shit")
+			if(tgui_alert(usr, "Это удалит все объекты и мобов в [bay]. Вы уверены?", "Подтверждение", list("Delete that shit", "No")) == "Delete that shit")
 				clearBay()
 				refreshBay()
 			. = TRUE

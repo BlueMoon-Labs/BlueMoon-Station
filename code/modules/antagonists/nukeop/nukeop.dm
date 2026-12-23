@@ -162,7 +162,7 @@
 
 /datum/antagonist/nukeop/proc/admin_tell_code(mob/admin)
 	var/code
-	for(var/obj/machinery/nuclearbomb/bombue in GLOB.machines)
+	for(var/obj/machinery/nuclearbomb/bombue in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/nuclearbomb))
 		if(!is_antag_training_atom(bombue) && length(bombue.r_code) <= 5 && bombue.r_code != initial(bombue.r_code))
 			code = bombue.r_code
 			break

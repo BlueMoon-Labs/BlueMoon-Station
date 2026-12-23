@@ -61,7 +61,7 @@
 
 	if (isnull(version) || version != 1)
 		if (!silent)
-			alert(user, "Версия сохранения pAI не поддерживается. Исходный файл сохранён.")
+			tgui_alert(user, "Версия сохранения pAI не поддерживается. Исходный файл сохранён.", null, list("Ok"))
 		return FALSE
 
 	F["name"] >> src.name

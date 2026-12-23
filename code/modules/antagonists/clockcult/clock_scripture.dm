@@ -286,7 +286,7 @@ Judgement 80k power or nine converts
 		return
 	var/obj/structure/destructible/clockwork/massive/celestial_gateway/G = GLOB.ark_of_the_clockwork_justiciar
 	if(G && !G.active && combat_construct && is_reebe(invoker.z) && !confirmed) //Putting marauders on the base during the prep phase is a bad idea mmkay
-		if(alert(invoker, "Это боевая конструкция, и вам нелегко доставить ее на станцию. Вы уверены, что хотите сделать ее здесь?", "Предупреждение Создания", "Да", "Отмена") == "Отмена")
+		if(tgui_alert(invoker, "Это боевая конструкция, и вам нелегко доставить ее на станцию. Вы уверены, что хотите сделать ее здесь?", "Предупреждение Создания", list("Да", "Отмена")) != "Да")
 			return
 		if(!is_servant_of_ratvar(invoker) || !invoker.canUseTopic(slab))
 			return

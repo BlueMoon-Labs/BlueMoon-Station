@@ -413,8 +413,6 @@
 /datum/game_mode/proc/get_players_for_role(role)
 	var/list/players = list()
 	var/list/candidates = list()
-	var/list/drafted = list()
-	var/datum/mind/applicant = null
 
 	// Ultimate randomizing code right here
 	for(var/mob/dead/new_player/player in GLOB.player_list)
@@ -439,28 +437,8 @@
 				if(player.assigned_role == job)
 					candidates -= player
 
-	if(!force_antag_preference && candidates.len < recommended_enemies && CONFIG_GET(keyed_list/force_antag_count)[config_tag])
-		for(var/mob/dead/new_player/player in players)
-			if(player.client && player.ready == PLAYER_READY_TO_PLAY)
-				if(!player.client.prefs.antag_preference_enabled_for_stage(role, ANTAG_STAGE_ROUNDSTART)) // We don't have enough people who want to be antagonist, make a separate list of people who don't want to be one
-					if(!jobban_isbanned(player, ROLE_INTEQ) && !QDELETED(player)  && !jobban_isbanned(player, role) && !QDELETED(player) ) //Nodrak/Carn: Antag Job-bans
-						drafted += player.mind
-
-	if(restricted_jobs)
-		for(var/datum/mind/player in drafted)				// Remove people who can't be an antagonist
-			for(var/job in restricted_jobs)
-				if(player.assigned_role == job)
-					drafted -= player
-
-	while(candidates.len < recommended_enemies && length(drafted))				// Pick randomlly just the number of people we need and add them to our list of candidates
-		applicant = pick_n_take(drafted)
-		if(applicant)
-			candidates += applicant
-			candidates[applicant] = 0
-
-	return candidates		// Returns: The number of people who had the antagonist role set to yes, regardless of recomended_enemies, if that number is greater than recommended_enemies
-							//			recommended_enemies if the number of people with that role set to yes is less than recomended_enemies,
-							//			Less if there are not enough valid players in the game entirely to make recommended_enemies.
+	// Недостаток желающих не разрешает выдавать явно отключённую роль.
+	return candidates
 
 
 

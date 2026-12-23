@@ -230,13 +230,13 @@
 	var/doors_found = 0
 	var/doors_opened = 0
 
-	for(var/obj/machinery/door/poddoor/D in GLOB.machines)
+	for(var/obj/machinery/door/poddoor/D in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/door/poddoor))
 		if(D && D.id == blastdoor_id)
 			doors_found++
 			if(D.open())
 				doors_opened++
 
-	for(var/obj/machinery/door/window/brigdoor/W in GLOB.machines)
+	for(var/obj/machinery/door/window/brigdoor/W in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/door/window/brigdoor))
 		if(W && W.id == blastdoor_id)
 			doors_found++
 			if(W.open())

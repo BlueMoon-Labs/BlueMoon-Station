@@ -39,6 +39,11 @@
 	min_val = 0
 	integer = FALSE
 
+/datum/config_entry/number/dynamic_teambased_vote_multiplier
+	default = 1
+	min_val = 0
+	integer = FALSE
+
 /// Length of time before the first autotransfer vote is called (deciseconds, default 2 hours)
 /// Set to 0 to disable the subsystem altogether.
 /datum/config_entry/number/vote_autotransfer_initial

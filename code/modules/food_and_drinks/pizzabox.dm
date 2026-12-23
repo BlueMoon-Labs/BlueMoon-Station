@@ -132,8 +132,10 @@
 				update_icon()
 				return
 			else
-				bomb_timer = input(user, "Set the [bomb] timer from [BOMB_TIMER_MIN] to [BOMB_TIMER_MAX].", bomb, bomb_timer) as num
-				bomb_timer = clamp(CEILING(bomb_timer / 2, 1), BOMB_TIMER_MIN, BOMB_TIMER_MAX)
+				var/new_bomb_timer = tgui_input_number(user, "Установите таймер [bomb] от [BOMB_TIMER_MIN] до [BOMB_TIMER_MAX].", bomb, bomb_timer)
+				if(isnull(new_bomb_timer))
+					return
+				bomb_timer = clamp(CEILING(new_bomb_timer / 2, 1), BOMB_TIMER_MIN, BOMB_TIMER_MAX)
 				bomb_defused = FALSE
 
 				var/message = "[ADMIN_LOOKUPFLW(user)] has trapped a [src] with [bomb] set to [bomb_timer * 2] seconds."

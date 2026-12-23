@@ -96,6 +96,165 @@
 	subcategory = CAT_MISCFOOD
 	cooking_method = COOK_GRIDDLE
 
+/datum/crafting_recipe/food/scaleburn_gumbo
+	name = "Scaleburn gumbo"
+	reqs = list(
+		/obj/item/reagent_containers/glass/bowl = 1,
+		/obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/lizard = 1,
+		/obj/item/reagent_containers/food/snacks/salad/boiledrice = 1,
+		/obj/item/reagent_containers/food/snacks/grown/chili = 1,
+		/obj/item/reagent_containers/food/snacks/grown/peas = 1,
+	)
+	result = /obj/item/reagent_containers/food/snacks/salad/gumbo/scaleburn
+	subcategory = CAT_MEAT
+	cooking_method = COOK_STOVE
+
+/datum/crafting_recipe/food/dionaea_garden_bake
+	name = "Dionaea garden bake"
+	reqs = list(
+		/obj/item/reagent_containers/food/snacks/grown/eggplant = 1,
+		/obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/plant = 1,
+		/obj/item/reagent_containers/food/snacks/cheesewedge = 1,
+		/obj/item/reagent_containers/food/snacks/grown/herbs = 1,
+	)
+	result = /obj/item/reagent_containers/food/snacks/stuffed_eggplant/dionaea_garden
+	subcategory = CAT_MEAT
+	cooking_method = COOK_OVEN
+
+/datum/crafting_recipe/food/mothwing_crunch
+	name = "Mothwing crunch"
+	reqs = list(
+		/obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/insect = 1,
+		/obj/item/reagent_containers/food/snacks/grown/wheat = 1,
+		/datum/reagent/consumable/cooking_oil = 5,
+		/datum/reagent/consumable/blackpepper = 1,
+	)
+	result = /obj/item/reagent_containers/food/snacks/goliathcalamari/moth_crisps
+	subcategory = CAT_MEAT
+	cooking_method = COOK_FRYER
+
+/datum/crafting_recipe/food/ethereal_spark_bowl
+	name = "Ethereal spark bowl"
+	reqs = list(
+		/obj/item/reagent_containers/glass/bowl = 1,
+		/obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/ethereal = 1,
+		/obj/item/reagent_containers/food/snacks/salad/boiledrice = 1,
+		/obj/item/reagent_containers/food/snacks/grown/pineapple = 1,
+	)
+	result = /obj/item/reagent_containers/food/snacks/salad/ethereal_spark_bowl
+	subcategory = CAT_MEAT
+
+/datum/crafting_recipe/food/teshari_moon_pilaf
+	name = "Teshari moon pilaf"
+	reqs = list(
+		/obj/item/reagent_containers/glass/bowl = 1,
+		/obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/teshari = 1,
+		/obj/item/reagent_containers/food/snacks/salad/boiledrice = 1,
+		/obj/item/reagent_containers/food/snacks/grown/mushroom = 1,
+		/obj/item/reagent_containers/food/snacks/grown/onion = 1,
+	)
+	result = /obj/item/reagent_containers/food/snacks/salad/teshari_moon_pilaf
+	subcategory = CAT_MEAT
+	cooking_method = COOK_STOVE
+
+/datum/crafting_recipe/food/teshari_thanksgiving_turkey
+	name = "Teshari thanksgiving turkey"
+	reqs = list(
+		/obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/teshari = 2,
+		/obj/item/reagent_containers/food/snacks/grown/potato = 2,
+		/obj/item/reagent_containers/food/snacks/grown/corn = 1,
+		/obj/item/reagent_containers/food/snacks/grown/herbs = 1,
+		/datum/reagent/consumable/sodiumchloride = 3,
+	)
+	result = /obj/item/reagent_containers/food/snacks/teshari_thanksgiving_turkey
+	subcategory = CAT_MEAT
+	cooking_method = COOK_OVEN
+
+/datum/crafting_recipe/food/crew_hearth_stew
+	name = "Crew hearth stew"
+	reqs = list(
+		/obj/item/reagent_containers/glass/bowl = 1,
+		/obj/item/reagent_containers/food/snacks/meat/slab/human = 1,
+		/obj/item/reagent_containers/food/snacks/grown/potato = 1,
+		/obj/item/reagent_containers/food/snacks/grown/mushroom = 1,
+	)
+	result = /obj/item/reagent_containers/food/snacks/salad/crew_hearth_stew
+	subcategory = CAT_MEAT
+	cooking_method = COOK_STOVE
+
+/datum/crafting_recipe/food/mammal_herb_roast
+	name = "Mammal herb roast"
+	reqs = list(
+		/obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/mammal = 1,
+		/obj/item/reagent_containers/food/snacks/grown/potato = 2,
+		/obj/item/reagent_containers/food/snacks/grown/herbs = 1,
+		/datum/reagent/consumable/sodiumchloride = 2,
+	)
+	result = /obj/item/reagent_containers/food/snacks/mammal_herb_roast
+	subcategory = CAT_MEAT
+	cooking_method = COOK_OVEN
+
+/datum/crafting_recipe/food/shadekin_night_roast
+	name = "Shadekin night roast"
+	reqs = list(
+		/obj/item/reagent_containers/glass/bowl = 1,
+		/obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/shadekin = 1,
+		/obj/item/reagent_containers/food/snacks/grown/mushroom = 2,
+		/obj/item/reagent_containers/food/snacks/grown/herbs = 1,
+	)
+	result = /obj/item/reagent_containers/food/snacks/salad/shadekin_night_roast
+	subcategory = CAT_MEAT
+	cooking_method = COOK_OVEN
+
+/datum/crafting_recipe/food/shadekin_shadow_skewer
+	name = "Shadekin shadow skewer"
+	reqs = list(
+		/obj/item/stack/rods = 1,
+		/obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/shadekin = 1,
+		/obj/item/reagent_containers/food/snacks/grown/mushroom = 1,
+		/obj/item/reagent_containers/food/snacks/grown/chili = 1,
+	)
+	result = /obj/item/reagent_containers/food/snacks/kebab/shadekin
+	subcategory = CAT_MEAT
+	cooking_method = COOK_GRIDDLE
+
+/datum/crafting_recipe/food/vox_aurora_ramen
+	name = "Vox aurora ramen"
+	reqs = list(
+		/obj/item/reagent_containers/glass/bowl = 1,
+		/obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/vox = 1,
+		/obj/item/reagent_containers/food/drinks/dry_ramen = 1,
+		/obj/item/reagent_containers/food/snacks/grown/garlic = 1,
+		/obj/item/reagent_containers/food/snacks/grown/herbs = 1,
+	)
+	result = /obj/item/reagent_containers/food/snacks/soup/vox_aurora_ramen
+	subcategory = CAT_MEAT
+	cooking_method = COOK_STOVE
+
+/datum/crafting_recipe/food/dionaea_sunroot_terrine
+	name = "Dionaea sunroot terrine"
+	reqs = list(
+		/obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/plant = 1,
+		/obj/item/reagent_containers/food/snacks/grown/carrot = 1,
+		/obj/item/reagent_containers/food/snacks/grown/potato = 1,
+		/obj/item/reagent_containers/food/snacks/grown/herbs = 1,
+	)
+	result = /obj/item/reagent_containers/food/snacks/salad/dionaea_sunroot_terrine
+	subcategory = CAT_MEAT
+	cooking_method = COOK_OVEN
+
+/datum/crafting_recipe/food/abductor_plasma_fritter
+	name = "Abductor plasma fritter"
+	reqs = list(
+		/obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/abductor = 1,
+		/obj/item/reagent_containers/food/snacks/grown/corn = 1,
+		/datum/reagent/consumable/cooking_oil = 5,
+		/obj/item/stack/sheet/mineral/plasma = 1,
+	)
+	result = /obj/item/reagent_containers/food/snacks/abductor_plasma_fritter
+	subcategory = CAT_MEAT
+	cooking_method = COOK_FRYER
+
 /datum/crafting_recipe/food/stuffed_eggplant
 	name = "Stuffed eggplant"
 	reqs = list(
