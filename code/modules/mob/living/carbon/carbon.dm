@@ -1207,7 +1207,7 @@
 		return
 	if((getBruteLoss() >= maximum_brute_dam) || (getFireLoss() >= maximum_fire_dam))
 		return
-	if(!ignore_heart && (!heart || (heart.organ_flags & ORGAN_FAILING)))
+	if(!ignore_heart && (!dna?.species || dna.species.mutant_heart) && (!heart || (heart.organ_flags & ORGAN_FAILING)))
 		return
 	var/obj/item/organ/brain/BR = getorgan(/obj/item/organ/brain)
 	if(QDELETED(BR) || BR.brain_death || (BR.organ_flags & ORGAN_FAILING) || suiciding)

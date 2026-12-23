@@ -43,6 +43,8 @@
 	family_heirlooms = list(
 		/obj/item/toy/plush/slimeplushie
 	)
+	/// У стартового вида переливания временно компенсируют нехватку желе.
+	var/use_functional_blood = FALSE
 
 /datum/species/jelly/on_species_loss(mob/living/carbon/C)
 	C.faction -= "slime"
@@ -65,25 +67,32 @@
 	//update blood color to body color
 	exotic_blood_color = "#" + H.dna.features["mcolor"]
 
+#define SLIME_JELLY_REGEN_RATE 1.5
+#define SLIME_JELLY_DEFICIENCY 0.025
+#define SLIME_JELLY_FREE_REGEN_THRESHOLD (BLOOD_VOLUME_NORMAL - 10)
+
 /datum/species/jelly/handle_blood(mob/living/carbon/human/H, delta_time, times_fired)
 	if(H.stat == DEAD) //can't farm slime jelly from a dead slime/jelly person indefinitely
-		return TRUE // we dont handle blood when dead
+		return TRUE
 
 	if(H.blood_volume <= 0)
 		H.blood_volume += 2.5 * delta_time
 		H.adjustBruteLoss(2.5 * delta_time)
-		to_chat(H, span_danger("You feel empty!"))
+		to_chat(H, span_danger("Внутри совсем не осталось желе!"))
 
 	if(H.blood_volume < BLOOD_VOLUME_NORMAL)
 		if(H.nutrition >= NUTRITION_LEVEL_STARVING)
-			H.blood_volume += 1.5 * delta_time
-			H.adjust_nutrition(-1.25 * delta_time)
+			H.blood_volume += SLIME_JELLY_REGEN_RATE * delta_time
+			// Раствор глюкозы и соли оставляет 10 единиц до полного объёма.
+			if(!use_functional_blood || H.blood_volume <= SLIME_JELLY_FREE_REGEN_THRESHOLD)
+				H.adjust_nutrition(-1.25 * delta_time)
 
-	if(H.blood_volume < BLOOD_VOLUME_OKAY)
+	var/available_volume = use_functional_blood ? H.functional_blood() : H.blood_volume
+	if(available_volume < BLOOD_VOLUME_OKAY)
 		if(DT_PROB(2.5, delta_time))
-			to_chat(H, span_danger("You feel drained!"))
+			to_chat(H, span_danger("Вы чувствуете, как иссякает запас желе!"))
 
-	if(H.blood_volume < BLOOD_VOLUME_BAD)
+	if(available_volume < BLOOD_VOLUME_BAD)
 		Cannibalize_Body(H)
 
 	var/datum/action/innate/ability/regrowth = H.ability_actions[INNATE_ABILITY_LIMB_REGROWTH]
@@ -91,6 +100,20 @@
 		regrowth.UpdateButtons()
 
 	return FALSE // to let living/handle_blood know that the species is handling blood instead
+
+/datum/species/jelly/roundstartslime/handle_blood(mob/living/carbon/human/slime, delta_time, times_fired)
+	if(slime.stat == DEAD)
+		return FALSE
+	// Остаток переливания учитывается в functional_blood() до полного усвоения.
+	slime.integrate_blood()
+	// В BlueMoon малокровие не обрабатывается SSquirks. Учитываем его в тике регенерации.
+	if(slime.has_quirk(/datum/quirk/blooddeficiency))
+		slime.blood_volume = max(0, slime.blood_volume - (SLIME_JELLY_REGEN_RATE + SLIME_JELLY_DEFICIENCY) * delta_time)
+	return ..()
+
+#undef SLIME_JELLY_REGEN_RATE
+#undef SLIME_JELLY_DEFICIENCY
+#undef SLIME_JELLY_FREE_REGEN_THRESHOLD
 
 /datum/species/jelly/proc/Cannibalize_Body(mob/living/carbon/human/H)
 	var/list/limbs_to_consume = list(BODY_ZONE_R_ARM, BODY_ZONE_L_ARM, BODY_ZONE_R_LEG, BODY_ZONE_L_LEG)
@@ -434,14 +457,20 @@
 	id = SPECIES_SLIME_HYBRID
 	limbs_id = SPECIES_SLIME
 	default_color = "00FFFF"
-	species_traits = list(MUTCOLORS,EYECOLOR,HAIR,FACEHAIR,HAS_FLESH)
-	inherent_traits = list(TRAIT_TOXINLOVER)
+	species_traits = list(MUTCOLORS,EYECOLOR,HAIR,FACEHAIR,HORNCOLOR,WINGCOLOR,HAS_FLESH)
+	mutant_heart = null
+	mutanttongue = /obj/item/organ/tongue/jelly
+	mutantlungs = /obj/item/organ/lungs/slime/roundstart
+	use_functional_blood = TRUE
+	liked_food = MEAT | FOOD_SILVER_SLIME // Местные блюда из насекомых уже помечены MEAT.
+	disliked_food = GROSS
+	toxic_food = NONE
 	//mutant_bodyparts наследуется от /datum/species/jelly - список там ровно тот же.
 	//Дублировать его здесь нельзя: именно расхождение этих двух списков и стирало
 	//маркинги при смене подвида зелёным экстрактом.
 	say_mod = "says"
 	hair_color = "mutcolor"
-	hair_alpha = 160 //a notch brighter so it blends better.
+	hair_alpha = 255
 	coldmod = 3
 	heatmod = 1
 	burnmod = 1
