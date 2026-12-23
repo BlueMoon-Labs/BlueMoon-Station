@@ -69,7 +69,7 @@
 /obj/item/fireaxe/boneaxe  // Blatant imitation of the fireaxe, but made out of bone.
 	icon_state = "bone_axe0"
 	name = "bone axe"
-	desc = "Большой злобный топор, сделанный из нескольких заточенных костяных пластин и грубо связанных вместе. Сделано из монстров, путем убийства монстров, для убийства монстров."
+	desc = "Большой свирепый топор из нескольких заточенных костяных пластин, грубо связанных вместе. Сделан из монстров, путём убийства монстров, для убийства монстров."
 
 /obj/item/fireaxe/boneaxe/update_icon_state()
 	icon_state = "bone_axe0"
@@ -81,7 +81,7 @@
 /obj/item/fireaxe/boneaxe/ShisHar  //An artifact of the Ashwalker tribe, one of a kind.
 	icon_state = "bonemetal_axe0"
 	name = "ShisHar"
-	desc = "Этот топор, выкованный из глубин Лавалэнда, убивает только разумных существ."
+	desc = "Этот топор, выкованный в глубинах Лаваленда, убивает только разумных существ."
 
 /obj/item/fireaxe/boneaxe/ShisHar/ComponentInitialize()
 	. = ..()
@@ -112,7 +112,7 @@
 	AddComponent(/datum/component/two_handed, force_unwielded=8, force_wielded=38, icon_wielded="metalh2_axe1")
 
 /obj/item/fireaxe/energized
-	desc = "Кто-то, любящий огненные топоры, решил превратить его в мощное энергетическое оружие. Кажется чрезмерным."
+	desc = "Любитель пожарных топоров решил превратить этот экземпляр в мощное энергетическое оружие. Кажется перебором."
 	armour_penetration = MELEE_AP_EXCLUSIVE
 	icon_state = "fireaxe_old0"
 	icon = 'modular_bluemoon/icons/obj/items_and_weapons.dmi'
@@ -154,7 +154,7 @@
 // boarding axe - оружие варлорда пиратов
 /obj/item/fireaxe/boardingaxe
 	name = "boarding axe"
-	desc = "Огромный тесак, который при одном взгляде на него кажется бременем. Кажется, отлично справляется с уменьшением вдвое препятствий, таких как окна, шлюзы, баррикады и люди."
+	desc = "Огромный тесак, от одного взгляда на который ощущается его тяжесть. Кажется, отлично разрубает надвое такие препятствия, как окна, шлюзы, баррикады и люди."
 	icon_state = "boarding_axe0"
 	throwforce = 25
 	armour_penetration = MELEE_AP_EXCLUSIVE

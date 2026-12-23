@@ -57,7 +57,7 @@
 
 /datum/design/mag_magrifle
 	name = "Magrifle Magazine (Lethal)"
-	desc = "Магазин на 24 патрона для Магрифла."
+	desc = "Магазин на 24 патрона для Magrifle."
 	id = "mag_magrifle"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 8000, /datum/material/silver = 1000)
@@ -68,7 +68,7 @@
 
 /datum/design/mag_magrifle/nl
 	name = "Magrifle Magazine (Non-Lethal)"
-	desc = "Нелетальный магазин на 24 патрона для Magrifle."
+	desc = "Магазин на 24 нелетальных патрона для Magrifle."
 	id = "mag_magrifle_nl"
 	materials = list(/datum/material/iron = 6000, /datum/material/silver = 500, /datum/material/titanium = 500)
 	build_path = /obj/item/ammo_box/magazine/mmag
@@ -87,7 +87,7 @@
 
 /datum/design/mag_magpistol/nl
 	name = "Magpistol Magazine (Non-Lethal)"
-	desc = "Нелетальный магазин на 14 патронов для магпистолета."
+	desc = "Магазин на 14 нелетальных патронов для магпистолета."
 	id = "mag_magpistol_nl"
 	materials = list(/datum/material/iron = 3000, /datum/material/silver = 250, /datum/material/titanium = 250)
 	build_path = /obj/item/ammo_box/magazine/mmag/small
@@ -99,7 +99,7 @@
 
 /datum/design/mag_oldsmg
 	name = "WT-550 Semi-Auto SMG Magazine (4.6x30mm)"
-	desc = "Магазин на 32 патрона для устаревшего полуавтоматического пистолета-пулемета WT-550."
+	desc = "Магазин на 32 патрона для устаревшего полуавтоматического пистолета-пулемёта службы безопасности WT-550."
 	id = "mag_oldsmg"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 4000)
@@ -110,7 +110,7 @@
 
 /datum/design/mag_oldsmg/ap_mag
 	name = "WT-550 Semi-Auto SMG Armour Piercing Magazine (4.6x30mm AP)"
-	desc = "Бронебойный магазин на 32 патрона для устаревшего охранного полуавтоматического пистолета-пулемета WT-550."
+	desc = "Магазин на 32 бронебойных патрона для устаревшего полуавтоматического пистолета-пулемёта службы безопасности WT-550."
 	id = "mag_oldsmg_ap"
 	materials = list(/datum/material/iron = 6000, /datum/material/silver = 600)
 	build_path = /obj/item/ammo_box/magazine/wt550m9/wtap
@@ -119,7 +119,7 @@
 
 /datum/design/mag_oldsmg/ic_mag
 	name = "WT-550 Semi-Auto SMG Incendiary Magazine (4.6x30mm IC)"
-	desc = "Бронебойный магазин на 32 патрона для устаревшего охранного полуавтоматического пистолета-пулемета WT-550."
+	desc = "Магазин на 32 бронебойных патрона для устаревшего полуавтоматического пистолета-пулемёта службы безопасности WT-550."
 	id = "mag_oldsmg_ic"
 	materials = list(/datum/material/iron = 6000, /datum/material/silver = 600, /datum/material/glass = 1000)
 	build_path = /obj/item/ammo_box/magazine/wt550m9/wtic
@@ -235,7 +235,7 @@
 
 /datum/design/flechette
 	name = "flechette shell"
-	desc = "Гильза для дробовика, наполненная небольшими металлическими дротиками. Протыкает множество крошечных дырок как в мясе, так и в кевларе. Полезно для превращения чьего-то внутреннего во внешнее."
+	desc = "Патрон для дробовика, снаряжённый небольшими металлическими дротиками. Проделывает множество крошечных отверстий как в плоти, так и в кевларе. Пригодится, чтобы выпустить кому-нибудь кишки наружу."
 	id = "flechette_shell"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 2000, /datum/material/titanium = 1000)
@@ -246,7 +246,7 @@
 
 /datum/design/frangible
 	name = "frangible slug"
-	desc = "Слабый противоматериальный снаряд, предназначенный для выбития шлюза, разрушения баррикад и сооружений. Не эффективен против людей."
+	desc = "Маломощный патрон для поражения материальных целей: выбивания шлюзов, разрушения баррикад и сооружений. Неэффективен против людей."
 	id = "frangible_slug"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 3000, /datum/material/glass = 1000)
@@ -350,7 +350,7 @@
 
 /datum/design/beamrifle
 	name = "Beam Marksman Rifle"
-	desc = "Мощная антиматериальная винтовка дальнего действия, стреляющая лучами заряженных частиц, уничтожающими цели."
+	desc = "Мощная дальнобойная винтовка для поражения техники, стреляющая пучками заряженных частиц и уничтожающая цели."
 	id = "beamrifle"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 10000, /datum/material/glass = 5000, /datum/material/diamond = 5000, /datum/material/uranium = 8000, /datum/material/silver = 4500, /datum/material/gold = 5000)
@@ -404,7 +404,7 @@
 
 /datum/design/temp_gun
 	name = "Temperature Gun"
-	desc = "Пистолет, который стреляет температурными лучами, как снарядами, для изменения температуры."
+	desc = "Оружие, стреляющее лучевыми зарядами, которые изменяют температуру цели."
 	id = "temp_gun"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 5000, /datum/material/glass = 500, /datum/material/silver = 3000)
@@ -438,7 +438,7 @@
 
 /datum/design/ioncarbine
 	name = "Ion Carbine"
-	desc = "Как разобрать киборга : Пистолет."
+	desc = "Как разобрать киборга: версия в виде пушки."
 	id = "ioncarbine"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/silver = 6000, /datum/material/iron = 8000, /datum/material/uranium = 2000)
@@ -489,7 +489,7 @@
 
 /datum/design/magrifle
 	name = "Magrifle"
-	desc = "Усовершенствованный магпистолет в форме винтовки."
+	desc = "Увеличенная версия магпистолета в виде винтовки."
 	id = "magrifle"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 10000, /datum/material/glass = 2000, /datum/material/uranium = 2000, /datum/material/titanium = 10000, /datum/material/silver = 4000, /datum/material/gold = 2000)
@@ -669,7 +669,7 @@
 
 /datum/design/stun_boomerang
 	name = "OZtek Boomerang"
-	desc = "Использует гравитодинамику обратного потока, чтобы вернуть свою собственную гравитацию обратно к метателю в полете. Также действует аналогично электрошоковой дубинке."
+	desc = "Использует гравитодинамику обратного потока, чтобы в полёте направить собственное гравитационное поле к метателю и вернуться к нему. Также работает как электрошоковая дубинка."
 	id = "stun_boomerang"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 10000, /datum/material/glass = 4000, /datum/material/silver = 10000, /datum/material/gold = 2000)

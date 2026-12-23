@@ -36,7 +36,7 @@
 //Clusterbang segment
 //////////////////////
 /obj/item/grenade/clusterbuster/segment
-	desc = "Меньший сегмент кластерного взрыва. Лучше беги."
+	desc = "Небольшой элемент кассетной светошумовой гранаты. Лучше беги."
 	name = "clusterbang segment"
 	icon = 'icons/obj/grenade.dmi'
 	icon_state = "clusterbang_segment"

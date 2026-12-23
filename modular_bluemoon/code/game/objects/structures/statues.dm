@@ -43,7 +43,7 @@
 // LifeWeb Statues integrated in BM
 /obj/item/choice_beacon/box/creepy_statue_kit
 	name = "Creepy statue construction kit"
-	desc = "Для строительства потребуется лом и отвертка. Сначала положи его на землю!"
+	desc = "Для сборки понадобятся лом и отвёртка. Сначала положите на пол!"
 	icon = 'modular_bluemoon/icons/obj/statue.dmi'
 	icon_state = "const_box"
 	throwforce = 0

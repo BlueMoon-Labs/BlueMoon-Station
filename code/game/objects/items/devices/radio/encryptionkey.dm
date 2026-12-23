@@ -123,7 +123,7 @@
 
 /obj/item/encryptionkey/heads/qm
 	name = "\proper The Quartermaster's Encryption Key"
-	desc = "Ключ шифрования для радиогарнитуры.  Каналы следующие: :u – снабжение, :c – управление."
+	desc = "Ключ шифрования для радиогарнитуры.  Каналы следующие: :u – снабжение, :c – командование."
 	icon_state = "hop_cypherkey"
 	channels = list(RADIO_CHANNEL_SUPPLY = 1, RADIO_CHANNEL_COMMAND = 1)
 

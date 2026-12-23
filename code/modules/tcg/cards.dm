@@ -234,7 +234,7 @@
 
 /obj/item/cardpack
 	name = "Trading Card Pack: Coder"
-	desc = "Содержит шесть полных лажей со стороны программистов. Сообщите об этом на github, пожалуйста!"
+	desc = "Содержит шесть полных косяков программистов. Пожалуйста, сообщите об этом на GitHub!"
 	icon = 'icons/obj/tcg/misc.dmi'
 	icon_state = "cardpack"
 	w_class = WEIGHT_CLASS_TINY
@@ -498,7 +498,7 @@
 
 /obj/item/tcgcard_hand
 	name = "Trading Card Hand"
-	desc = "Рука, полная карт TCG."
+	desc = "Карты TCG на руке."
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "nothing"
 	w_class = WEIGHT_CLASS_TINY

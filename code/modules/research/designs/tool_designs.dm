@@ -416,7 +416,7 @@
 
 /datum/design/retractor_adv
 	name = "Advanced Retractor"
-	desc = "Комбинация стержней и шестерен, способная функционировать как хирургический зажим и ретрактор. "
+	desc = "Комбинация стержней и шестерён, способная работать и как хирургический зажим, и как ранорасширитель. "
 	id = "retractor_adv"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 500, /datum/material/silver = 1500, /datum/material/gold = 1000)
@@ -426,7 +426,7 @@
 
 /datum/design/surgicaldrill_adv
 	name = "Surgical Laser Drill"
-	desc = "Он представляет собой мощный лазер, используемый в медицинских целях."
+	desc = "Создаёт мощный лазерный луч для медицинского применения."
 	id = "surgicaldrill_adv"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 2500, /datum/material/glass = 2500, /datum/material/silver = 6000, /datum/material/gold = 5500, /datum/material/diamond = 3500)

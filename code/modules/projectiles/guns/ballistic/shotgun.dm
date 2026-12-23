@@ -114,7 +114,7 @@
 
 /obj/item/gun/ballistic/shotgun/riot/syndicate
 	name = "\improper Peacebreaker shotgun"
-	desc = "Ружье Скарборо для борьбы с беспорядками, оснащенное малиновой отделкой и деревянным тактическим прикладом. Вы клянетесь, что видели эту модель где-то раньше..."
+	desc = "Ружьё Scarborough для подавления беспорядков, с багровой отделкой и деревянным тактическим прикладом. Вы готовы поклясться, что уже где-то видели эту модель..."
 	icon = 'icons/obj/guns/projectile.dmi'
 	icon_state = "riotshotgun_syndie"
 	item_state = "riot_shotgun_syndie"

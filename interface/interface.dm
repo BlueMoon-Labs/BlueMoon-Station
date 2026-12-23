@@ -19,7 +19,7 @@
 
 /client/verb/discord()
 	set name = "discord"
-	set desc = "Присоединяйтесь к раздору."
+	set desc = "Присоединиться к Discord."
 	set hidden = 1
 	var/discordurl = CONFIG_GET(string/discordurl)
 	if(discordurl)
@@ -45,7 +45,7 @@
 
 /client/verb/github()
 	set name = "github"
-	set desc = "Посетите Гитхаб"
+	set desc = "Открыть GitHub."
 	set hidden = 1
 	var/githuburl = CONFIG_GET(string/githuburl)
 	if(githuburl)

@@ -313,7 +313,7 @@
 
 /obj/item/disk/surgery
 	name = "Surgery Procedure Disk"
-	desc = "Диск, содержащий расширенные хирургические процедуры, необходимо загрузить в операционную консоль."
+	desc = "Диск с продвинутыми хирургическими процедурами. Необходимо загрузить в операционную консоль."
 	icon_state = "datadisk1"
 	custom_materials = list(/datum/material/iron=300, /datum/material/glass=100)
 	var/list/surgeries

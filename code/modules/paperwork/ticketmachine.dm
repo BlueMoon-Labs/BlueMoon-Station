@@ -6,7 +6,7 @@
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "ticketmachine"
 	// base_icon_state = "ticketmachine"
-	desc = "Чудо бюрократической инженерии, заключенное в практичный пластиковый корпус. Его можно заправить с помощью рулона заправки ручного этикетировщика и привязать к кнопкам с мультитулом."
+	desc = "Чудо бюрократической инженерии в практичном пластиковом корпусе. Заправляется рулоном бумаги для ручного этикетировщика и связывается с кнопками с помощью мультитула."
 	density = FALSE
 	maptext_height = 26
 	maptext_width = 32
@@ -63,7 +63,7 @@
 
 /obj/machinery/button/ticket_machine
 	name = "increment ticket counter"
-	desc = "Используйте эту кнопку после того, как вы обслужили кого-то, чтобы попросить следующего человека выйти вперед."
+	desc = "Нажмите эту кнопку после обслуживания посетителя, чтобы пригласить следующего."
 	device_type = /obj/item/assembly/control/ticket_machine
 	req_access = list()
 	id = "ticket_machine_default"

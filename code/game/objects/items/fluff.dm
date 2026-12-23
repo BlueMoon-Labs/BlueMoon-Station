@@ -38,7 +38,7 @@
 
 /obj/item/toy/fluff/tennis_poly
 	name = "polychromic tennis ball"
-	desc = "Полихромный теннисный мяч. На полуоторванной бирке написано: ПРЕДУПРЕЖДЕНИЕ! Разумеется, это ничего не значит. Верно?"
+	desc = "Полихромный теннисный мяч. На полуоторванной бирке написано: ОСТОРОЖ-... Наверняка ничего важного. Правда?"
 	throw_range = 14
 	w_class = WEIGHT_CLASS_SMALL
 	poly_states = 2
@@ -102,7 +102,7 @@
 
 /obj/item/toy/fluff/tennis_poly/tri/squeak/rainbow
 	name = "Pseudo-Euclidean Interdimensional Tennis Sphere"
-	desc = "Теннисный мяч из другого плана существования. Действительно классно."
+	desc = "Теннисный мяч из другого плана бытия. По-настоящему клёвый."
 	icon_state = "tennis_rainbow"
 	item_state = "tennis_rainbow"
 	poly_states = 0
@@ -168,7 +168,7 @@
 
 /obj/item/toy/fluff/bone_poly/squeak
 	name = "polychromic bone"
-	desc = "Полихромная жевательная кость. При нажатии издает небольшой скрип."
+	desc = "Полихромная жевательная кость. Тихонько пищит при сжатии."
 
 /obj/item/toy/fluff/bone_poly/squeak/Initialize(mapload)
 	. = ..()

@@ -75,7 +75,7 @@
 ///We can fill beakers in here and everything. we dont inheret from input because it has nothing that we need
 /obj/machinery/plumbing/output
 	name = "output gate"
-	desc = "Ручной вывод для водопроводных систем, для забора реагентов непосредственно в емкости."
+	desc = "Ручной выпускной кран трубопроводной системы для набора реагентов прямо в ёмкости."
 	icon_state = "pipe_output"
 	reagent_flags = TRANSPARENT | DRAINABLE
 	rcd_cost = 5

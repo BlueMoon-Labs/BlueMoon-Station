@@ -278,7 +278,7 @@
 
 /datum/design/subspace_analyzer
 	name = "Subspace Wavelength Analyzer"
-	desc = "Сложный анализатор, способный анализировать загадочные длины волн подпространства."
+	desc = "Сложный анализатор, способный исследовать загадочные подпространственные волны."
 	id = "s-analyzer"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 100, /datum/material/gold = 100)
@@ -288,7 +288,7 @@
 
 /datum/design/subspace_crystal
 	name = "Ansible Crystal"
-	desc = "Сложный анализатор, способный анализировать загадочные длины волн подпространства."
+	desc = "Сложный анализатор, способный исследовать загадочные подпространственные волны."
 	id = "s-crystal"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 800, /datum/material/silver = 100, /datum/material/gold = 100)
@@ -298,7 +298,7 @@
 
 /datum/design/subspace_transmitter
 	name = "Subspace Transmitter"
-	desc = "Большой предмет оборудования, используемый для открытия окна в подпространственное измерение."
+	desc = "Крупное устройство для открытия окна в подпространственное измерение."
 	id = "s-transmitter"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 100, /datum/material/silver = 100, /datum/material/uranium = 100)

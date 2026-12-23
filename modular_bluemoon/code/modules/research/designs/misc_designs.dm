@@ -1,6 +1,6 @@
 /datum/design/roller_normal
 	name = "Roller bed"
-	desc = "Сложенная роликовая кровать, которую можно переносить."
+	desc = "Складная кровать-каталка, которую можно носить с собой."
 	id = "normal_roller_bed"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 4000)
@@ -10,7 +10,7 @@
 
 /datum/design/roller_heavy
 	name = "Heavy roller bed"
-	desc = "Сложенная роликовая кровать, которую можно переносить. Может использоваться для перемещения тяжелых космонавтов и космических вульфов."
+	desc = "Складная кровать-каталка, которую можно носить с собой. Подходит для перевозки тяжёлых космонавтов и космических вульфов."
 	id = "heavy_roller_bed"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 8000)
@@ -20,7 +20,7 @@
 
 /datum/design/roller_stasis
 	name = "Stasis roller bed"
-	desc = "Сложенная роликовая кровать с функцией стазиса, которую можно переносить."
+	desc = "Складная кровать-каталка с функцией стазиса, которую можно носить с собой."
 	id = "stasis_roller_bed"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 4000, /datum/material/glass = 400, /datum/material/silver = 2000)

@@ -202,7 +202,7 @@
 
 /obj/structure/spider/eggcluster/terror_eggcluster
 	name = "terror egg cluster"
-	desc = "Скопление крошечных паучьих яиц. Они пульсируют сильной внутренней жизнью и, кажется, имеют острые шипы по бокам."
+	desc = "Скопление крошечных паучьих яиц. Они пульсируют от бурлящей внутри жизни, а по бокам, похоже, торчат острые шипы."
 	icon_state = "egg"
 	max_integrity = 40
 	var/spider_growinstantly = FALSE

@@ -204,7 +204,7 @@ If you create T5+ please take a pass at gene_modder.dm [L40]. Max_values MUST fi
 
 /obj/item/stock_parts/capacitor
 	name = "capacitor"
-	desc = "Основной конденсатор, используемый в конструкции различных устройств."
+	desc = "Базовый конденсатор, используемый в конструкции различных устройств."
 	icon_state = "capacitor"
 	custom_materials = list(/datum/material/iron=50, /datum/material/glass=50)
 
@@ -310,7 +310,7 @@ If you create T5+ please take a pass at gene_modder.dm [L40]. Max_values MUST fi
 
 /obj/item/stock_parts/capacitor/quadratic
 	name = "quadratic capacitor"
-	desc = "Емкостный конденсатор, используемый в конструкции различных устройств."
+	desc = "Конденсатор, используемый в конструкции различных устройств."
 	icon_state = "quadratic_capacitor"
 	rating = 4
 	custom_materials = list(/datum/material/iron=50, /datum/material/glass=50)
@@ -372,7 +372,7 @@ If you create T5+ please take a pass at gene_modder.dm [L40]. Max_values MUST fi
 /obj/item/stock_parts/subspace/analyzer
 	name = "subspace wavelength analyzer"
 	icon_state = "wavelength_analyzer"
-	desc = "Сложный анализатор, способный анализировать загадочные длины волн подпространства."
+	desc = "Сложный анализатор, способный исследовать загадочные подпространственные волны."
 	custom_materials = list(/datum/material/iron=30, /datum/material/glass=10)
 
 /obj/item/stock_parts/subspace/crystal
@@ -384,7 +384,7 @@ If you create T5+ please take a pass at gene_modder.dm [L40]. Max_values MUST fi
 /obj/item/stock_parts/subspace/transmitter
 	name = "subspace transmitter"
 	icon_state = "subspace_transmitter"
-	desc = "Большой предмет оборудования, используемый для открытия окна в подпространственное измерение."
+	desc = "Крупное устройство для открытия окна в подпространственное измерение."
 	custom_materials = list(/datum/material/iron=50)
 
 /obj/item/research//Makes testing much less of a pain -Sieve

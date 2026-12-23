@@ -26,7 +26,7 @@ To add a crossbreed:
 
 /obj/item/slimecross //The base type for crossbred extracts. Mostly here for posterity, and to set base case things.
 	name = "crossbred slime extract"
-	desc = "Чрезвычайно мощный экстракт слизи, полученный в результате скрещивания."
+	desc = "Чрезвычайно мощный экстракт слайма, полученный в результате скрещивания."
 	icon = 'icons/obj/slimecrossing.dmi'
 	icon_state = "base"
 	var/colour = "null"

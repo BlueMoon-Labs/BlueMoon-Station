@@ -1,7 +1,7 @@
 ///We pump liquids from activated(plungerated) geysers to a plumbing outlet. We don't need to be wired.
 /obj/machinery/plumbing/liquid_pump
 	name = "liquid pump"
-	desc = "Выкачайте эти сладкие жидкости из-под поверхности. Использует тепловую энергию гейзеров для собственного питания." //better than placing 200 cables, because it wasnt fun
+	desc = "Выкачивает вожделенные жидкости из-под земли. Питается тепловой энергией гейзеров." //better than placing 200 cables, because it wasnt fun
 	icon = 'icons/obj/plumbing/plumbers.dmi'
 	icon_state = "pump"
 	anchored = FALSE

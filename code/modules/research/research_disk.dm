@@ -33,7 +33,7 @@
 
 /obj/item/disk/tech_disk/illegal
 	name = "Illegal technology disk"
-	desc = "Технологический диск, содержащий схемы оборудования, вдохновленного синдикатом."
+	desc = "Технологический диск со схемами оборудования, созданного по образцу снаряжения Синдиката."
 	custom_materials = null
 
 /obj/item/disk/tech_disk/illegal/Initialize(mapload)

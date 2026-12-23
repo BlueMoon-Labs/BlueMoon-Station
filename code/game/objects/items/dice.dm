@@ -40,7 +40,7 @@
 
 /obj/item/dice //depreciated d6, use /obj/item/dice/d6 if you actually want a d6
 	name = "die"
-	desc = "Игральная кость с шестью гранями. Базовый и исправный."
+	desc = "Игральная кость с шестью гранями. Простая и практичная."
 	icon = 'icons/obj/dice.dmi'
 	icon_state = "d6"
 	w_class = WEIGHT_CLASS_TINY
@@ -72,13 +72,13 @@
 
 /obj/item/dice/d2
 	name = "d2"
-	desc = "Кубик с двумя сторонами. Монеты недостойны!"
+	desc = "Игральная кость с двумя гранями. Монетки — это несолидно!"
 	icon_state = "d2"
 	sides = 2
 
 /obj/item/dice/d4
 	name = "d4"
-	desc = "Игральная кость с четырьмя гранями. Кальтроп ботаника."
+	desc = "Игральная кость с четырьмя гранями. Противопехотный шип ботаника."
 	icon_state = "d4"
 	sides = 4
 
@@ -91,7 +91,7 @@
 
 /obj/item/dice/d6/space
 	name = "space cube"
-	desc = "Игральная кость с шестью гранями. 6 РАЗ 255 РАЗ 255 ПЛИТКА ОБЩЕГО СУЩЕСТВОВАНИЯ, ПЛОЩАДИ СВОЙ РАЗУМ ОБРАЗОВАННОГО ГЛУПОГО: 2 НЕ СУЩЕСТВУЕТ."
+	desc = "Игральная кость с шестью гранями. 6 УМНОЖИТЬ НА 255 УМНОЖИТЬ НА 255 КЛЕТОК ВСЕГО СУЩЕГО, ВОЗВЕДИ В КВАДРАТ СВОЙ РАЗУМ ОБРАЗОВАННОГО ГЛУПЦА: 2 НЕ СУЩЕСТВУЕТ."
 	icon_state = "spaced6"
 
 /obj/item/dice/d6/space/Initialize(mapload)
@@ -101,44 +101,44 @@
 
 /obj/item/dice/fudge
 	name = "fudge die"
-	desc = "Игральная кость с шестью гранями, но только три результата. Это плюс или минус? В твоем разуме пусто..."
+	desc = "Игральная кость с шестью гранями, но лишь тремя возможными результатами. Это плюс или минус? В голове пусто..."
 	sides = 3 //shhh
 	icon_state = "fudge"
 	special_faces = list("minus","blank","plus")
 
 /obj/item/dice/d8
 	name = "d8"
-	desc = "Игральная кость с восемью гранями. Кажется... повезло."
+	desc = "Игральная кость с восемью гранями. Кажется... счастливой."
 	icon_state = "d8"
 	sides = 8
 
 /obj/item/dice/d10
 	name = "d10"
-	desc = "Игральная кость с десятью гранями. Полезно для процентов."
+	desc = "Игральная кость с десятью гранями. Удобна для процентных бросков."
 	icon_state = "d10"
 	sides = 10
 
 /obj/item/dice/d00
 	name = "d00"
-	desc = "Игральная кость с десятью гранями. Лучше подходит для бросков d100, чем для мяча для гольфа."
+	desc = "Игральная кость с десятью гранями. Подходит для бросков d100 лучше, чем мяч для гольфа."
 	icon_state = "d00"
 	sides = 10
 
 /obj/item/dice/d12
 	name = "d12"
-	desc = "Игральная кость с двенадцатью гранями. В этом чувствуется пренебрежение."
+	desc = "Игральная кость с двенадцатью гранями. Чувствуется, что о ней все забыли."
 	icon_state = "d12"
 	sides = 12
 
 /obj/item/dice/d20
 	name = "d20"
-	desc = "Игральная кость с двадцатью гранями. Предпочтительный кубик для броска Мастеру."
+	desc = "Игральная кость с двадцатью гранями. Самый подходящий кубик, чтобы швырнуть в ведущего."
 	icon_state = "d20"
 	sides = 20
 
 /obj/item/dice/d100
 	name = "d100"
-	desc = "Игральная кость со ста гранями! Наверное, не совсем взвешенный..."
+	desc = "Игральная кость со ста гранями! Вероятно, не вполне сбалансированная..."
 	icon_state = "d100"
 	w_class = WEIGHT_CLASS_SMALL
 	sides = 100
@@ -149,7 +149,7 @@
 
 /obj/item/dice/eightbd20
 	name = "strange d20"
-	desc = "Странная игральная кость с рельефным текстом, напечатанным на гранях. Все белое на белом, поэтому читать – это борьба. Какой убогий дизайн!"
+	desc = "Странная игральная кость с рельефными надписями на гранях. Всё белым по белому, так что прочесть их непросто. Какой убогий дизайн!"
 	icon_state = "8bd20"
 	sides = 20
 	special_faces = list("It is certain","It is decidedly so","Without a doubt","Yes, definitely","You may rely on it","As I see it, yes","Most likely","Outlook good","Yes","Signs point to yes","Reply hazy try again","Ask again later","Better not tell you now","Cannot predict now","Concentrate and ask again","Don't count on it","My reply is no","My sources say no","Outlook not so good","Very doubtful")
@@ -160,7 +160,7 @@
 
 /obj/item/dice/fourdd6
 	name = "4d d6"
-	desc = "Игральная кость, существующая в четырехмерном пространстве. Правильно интерпретировать их можно только с помощью математика, физика и священника."
+	desc = "Игральная кость, существующая в четырёхмерном пространстве. Правильно истолковать результат броска можно лишь с помощью математика, физика и священника."
 	icon_state = "4dd6"
 	sides = 48
 	special_faces = list("Cube-Side: 1-1","Cube-Side: 1-2","Cube-Side: 1-3","Cube-Side: 1-4","Cube-Side: 1-5","Cube-Side: 1-6","Cube-Side: 2-1","Cube-Side: 2-2","Cube-Side: 2-3","Cube-Side: 2-4","Cube-Side: 2-5","Cube-Side: 2-6","Cube-Side: 3-1","Cube-Side: 3-2","Cube-Side: 3-3","Cube-Side: 3-4","Cube-Side: 3-5","Cube-Side: 3-6","Cube-Side: 4-1","Cube-Side: 4-2","Cube-Side: 4-3","Cube-Side: 4-4","Cube-Side: 4-5","Cube-Side: 4-6","Cube-Side: 5-1","Cube-Side: 5-2","Cube-Side: 5-3","Cube-Side: 5-4","Cube-Side: 5-5","Cube-Side: 5-6","Cube-Side: 6-1","Cube-Side: 6-2","Cube-Side: 6-3","Cube-Side: 6-4","Cube-Side: 6-5","Cube-Side: 6-6","Cube-Side: 7-1","Cube-Side: 7-2","Cube-Side: 7-3","Cube-Side: 7-4","Cube-Side: 7-5","Cube-Side: 7-6","Cube-Side: 8-1","Cube-Side: 8-2","Cube-Side: 8-3","Cube-Side: 8-4","Cube-Side: 8-5","Cube-Side: 8-6")

@@ -5,7 +5,7 @@ Consuming extracts:
 */
 /obj/item/slimecross/consuming
 	name = "consuming extract"
-	desc = "Он жаждет... <i>больше</i>." //My slimecross has finally decided to eat... my buffet!
+	desc = "Он голоден... и хочет <i>ещё</i>." //My slimecross has finally decided to eat... my buffet!
 	icon_state = "consuming"
 	effect = "consuming"
 	var/nutriment_eaten = 0
@@ -68,7 +68,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie //While this technically acts like food, it's so removed from it that I made it its' own type.
 	name = "error cookie"
-	desc = "Странное печенье-слизь. Вы не должны этого видеть."
+	desc = "Странное печенье из слизи. Вы не должны этого видеть."
 	icon = 'icons/obj/food/slimecookies.dmi'
 	var/taste = "error"
 	var/nutrition = 5

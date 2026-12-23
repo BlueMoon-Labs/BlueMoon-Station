@@ -4,7 +4,7 @@
 
 /obj/item/gun
 	name = "gun"
-	desc = "Это пистолет. Хотя это довольно ужасно."
+	desc = "Это оружие. Правда, довольно паршивое."
 	icon = 'icons/obj/guns/projectile.dmi'
 	icon_state = "detective"
 	item_state = "gun"

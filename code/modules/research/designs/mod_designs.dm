@@ -32,7 +32,7 @@
 
 /datum/design/mod_gauntlets
 	name = "MOD Gauntlets"
-	desc = "Компания «Накамура Инжиниринг» разработала рукавицы для модульного костюма."
+	desc = "Рукавицы для модульного костюма, разработанные компанией Nakamura Engineering."
 	id = "mod_gauntlets"
 	build_type = MECHFAB
 	materials = list(/datum/material/iron = 5000)
@@ -42,7 +42,7 @@
 
 /datum/design/mod_boots
 	name = "MOD Boots"
-	desc = "Компания «Накамура Инжиниринг» разработала ботинки для модульного костюма."
+	desc = "Ботинки для модульного костюма, разработанные компанией Nakamura Engineering."
 	id = "mod_boots"
 	build_type = MECHFAB
 	materials = list(/datum/material/iron = 5000)

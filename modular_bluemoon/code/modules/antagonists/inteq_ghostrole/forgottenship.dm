@@ -475,7 +475,7 @@ GLOBAL_VAR_INIT(fscpassword, generate_password())
 
 /mob/living/simple_animal/hostile/nanotrasen/ranged/assault
 	name = "Nanotrasen Assault Officer"
-	desc = "НаноТрейзен Штурмовой Офицер. Свяжитесь с ЦентКом, если видели его на своей станции. Приготовьтесь умереть, если вас нашли возле объекта InteQ."
+	desc = "Штурмовой офицер НаноТрейзен. Свяжитесь с ЦентКом, если увидите его на своей станции. Если вас обнаружили возле собственности InteQ, приготовьтесь умереть."
 	icon = 'modular_bluemoon/icons/mob/simple_human.dmi'
 	icon_state = "nanotrasenrangedassault"
 	icon_living = "nanotrasenrangedassault"

@@ -1,7 +1,7 @@
 // ACR-5Mm30
 /obj/item/gun/ballistic/automatic/acr5m30
 	name = "ACR-5m26"
-	desc = "Военная винтовка, разработанная Aussec Armory, устаревшая по современным меркам. Он по-прежнему достаточно прочен для решения поставленных боевых задач."
+	desc = "Армейская винтовка разработки Aussec Armory, устаревшая по современным меркам. Всё ещё достаточно надёжна для выполнения поставленных боевых задач."
 	icon_state = "acr5"
 	item_state = "acr5"
 	icon = 'modular_bluemoon/icons/obj/guns/projectile48x32.dmi'
@@ -37,7 +37,7 @@
 //ACR modification for 7.62
 /obj/item/gun/ballistic/automatic/acrm
 	name = "ACR-M"
-	desc = "Знаменитый штурмовой карабин синдиката для абордажных групп. Переоборудован для использования более распространенного калибра 7,62x39 для действительной службы на границе."
+	desc = "Знаменитый штурмовой карабин Синдиката для абордажных групп. Переделан под более распространённый патрон 7,62x39 для службы в приграничье."
 	icon_state = "acr5"
 	item_state = "acr5"
 	icon = 'modular_bluemoon/icons/obj/guns/projectile48x32.dmi'
@@ -124,7 +124,7 @@
 // AK-47 and variations
 /obj/item/gun/ballistic/automatic/ak47
 	name = "\improper AK-47 rifle"
-	desc = "Вечная человеческая конструкция карабина под патрон 7,62. Оружие настолько простое, что им мог воспользоваться даже ребенок – и они часто так и делали. Пользуется уважением нелегальных наемников."
+	desc = "Проверенный временем карабин человеческой разработки под патрон 7,62. Оружие настолько простое, что с ним справится даже ребёнок — и дети нередко им пользовались. Ценится среди нелегальных наёмников."
 	icon = 'modular_bluemoon/phenyamomota/icon/obj/guns/rifles.dmi'
 	icon_state = "ak47"
 	lefthand_file = 'modular_bluemoon/phenyamomota/icon/mob/inhand/guns_lefthand.dmi'
@@ -152,7 +152,7 @@
 ///
 /obj/item/gun/ballistic/automatic/ak47/akm
 	name = "\improper AKM rifle"
-	desc = "Вечная человеческая конструкция карабина под патрон 7,62. Привезены из далеких приграничных пространств."
+	desc = "Проверенный временем карабин человеческой разработки под патрон 7,62. Привезён из далёкого-далёкого приграничья."
 	icon_state = "akm"
 	item_state = "akm"
 

@@ -306,12 +306,12 @@
 // Power cell for the big rifle
 /obj/item/stock_parts/cell/hyeseong_internal_cell
 	name = "\improper Hyeseong modular laser rifle internal cell"
-	desc = "Знаете, обычно они должны быть внутри пистолета."
+	desc = "Знаете, обычно им положено находиться внутри оружия."
 	maxcharge = 10000
 
 /datum/action/item_action/toggle_personality
 	name = "Toggle Weapon Personality"
-	desc = "Переключает ядро личности оружия. Однако исследования показывают, что их отключение делает их весьма грустными."
+	desc = "Включает и выключает ядро личности оружия. Впрочем, исследования показывают, что ядра очень грустят, когда их отключают."
 
 //Short version of the above modular rifle, has less charge and different modes
 /obj/item/gun/energy/modular_laser_rifle/carbine

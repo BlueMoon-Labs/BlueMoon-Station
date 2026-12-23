@@ -108,7 +108,7 @@
 
 /obj/item/paper/paperslip
 	name = "paper slip"
-	desc = "Небольшой клочок бумаги остался после того, как был отрезан большой кусок. Ого."
+	desc = "Небольшой обрезок, оставшийся после разрезания большого листа бумаги. Ого."
 	icon_state = "paperslip"
 	icon = 'icons/obj/bureaucracy.dmi'
 	resistance_flags = FLAMMABLE
@@ -128,7 +128,7 @@
 
 /obj/item/hatchet/cutterblade
 	name = "paper cutter"
-	desc = "Лезвие ножа для бумаги. Скорее всего снимали для полировки или заточки."
+	desc = "Лезвие бумагорезательной машины. Скорее всего, снято для полировки или заточки."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "cutterblade"
 	item_state = "knife"

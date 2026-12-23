@@ -62,7 +62,7 @@
 
 /obj/structure/closet/crate/coffin/securecoffin
 	name = "secure coffin"
-	desc = "Для тех, кто слишком боится, что их место отдыха будет нарушено."
+	desc = "Для тех, кто слишком боится, что их последнее пристанище потревожат."
 	icon_state = "securecoffin"
 	icon = 'modular_bluemoon/code/modules/antagonists/bloodsucker/bloodsucker_rework/icons/vamp_obj.dmi'
 	open_sound = 'sound/bloodsucker/coffin_open.ogg'

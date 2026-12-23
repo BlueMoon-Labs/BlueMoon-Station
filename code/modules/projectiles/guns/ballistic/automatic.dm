@@ -79,7 +79,7 @@
 
 /obj/item/gun/ballistic/automatic/wt550
 	name = "WT-550 PDW"
-	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6x30 мм и имеет обозначение полуавтоматический пистолет-пулемет WT-550."
+	desc = "Устаревшее оружие персональной обороны. Использует патроны 4,6x30 мм и носит обозначение «полуавтоматический пистолет-пулемёт WT-550»."
 	icon_state = "wt550"
 	item_state = "wt550"
 	fire_sound = "sound/weapons/gunshot_smg_alt.ogg"
@@ -116,7 +116,7 @@
 
 /obj/item/gun/ballistic/automatic/mini_uzi
 	name = "\improper Type U3 Uzi"
-	desc = "Легкий пистолет-пулемет с очередями на случай, если вы действительно хотите кого-то убить. Используются патроны калибра 9 мм."
+	desc = "Лёгкий пистолет-пулемёт, стреляющий очередями, — на случай, если вы действительно хотите кого-то убить. Использует патроны калибра 9 мм."
 	icon_state = "mini-uzi"
 	item_state = "arg"
 	mag_type = /obj/item/ammo_box/magazine/uzim9mm
@@ -252,7 +252,7 @@
 
 /obj/item/gun/ballistic/automatic/l6_saw
 	name = "\improper L6 SAW"
-	desc = "Сильно модифицированный ручной пулемет калибра 7,12x82 мм, получивший обозначение L6 SAW. На ствольной коробке под обозначением выгравировано «Aussec Armory - 2531»."
+	desc = "Сильно модифицированный ручной пулемёт калибра 7,12x82 мм под обозначением L6 SAW. На ствольной коробке под обозначением выгравировано «Aussec Armoury - 2531»."
 	icon_state = "l6closed100"
 	item_state = "l6closedmag"
 	fire_sound = "sound/weapons/lmgshot.ogg"
@@ -353,7 +353,7 @@
 
 /obj/item/gun/ballistic/automatic/sniper_rifle/toy
 	name = "donksoft sniper rifle"
-	desc = "Полуавтоматическая снайперская винтовка Donksoft с приводом от отдачи. Идеально подходит, чтобы рассердить/убить соседского кота! Возраст от 8 лет и старше."
+	desc = "Полуавтоматическая снайперская винтовка Donksoft с автоматикой на основе отдачи. Идеально подходит, чтобы позлить/убить соседского кота! Для детей от 8 лет."
 	icon = 'icons/obj/guns/toy.dmi'
 	fire_sound = 'sound/weapons/gunshot.ogg'
 	can_suppress = FALSE

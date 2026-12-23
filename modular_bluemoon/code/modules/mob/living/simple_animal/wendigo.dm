@@ -2,7 +2,7 @@
 
 /mob/living/simple_animal/wendigo
 	name = "wendigo"
-	desc = "Мифологическое легендарное существо-людоед, вы, вероятно, этого не переживете."
+	desc = "Легендарное существо-людоед из мифов. Вы вряд ли переживёте эту встречу."
 	show_erp_profile = TRUE
 	health = 2500
 	maxHealth = 2500

@@ -20,7 +20,7 @@
 
 /obj/item/retractor/advanced
 	name = "advanced retractor"
-	desc = "Агломерат стержней и шестерен."
+	desc = "Нагромождение стержней и шестерён."
 	icon_state = "adv_retractor"
 	toolspeed = 0.7
 
@@ -325,7 +325,7 @@
 
 /obj/item/circular_saw
 	name = "circular saw"
-	desc = "Для резки в тяжелых условиях."
+	desc = "Для распиливания особо прочных материалов."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "saw"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
@@ -496,7 +496,7 @@
 	I.pixel_y = yy
 	add_overlay(img)
 	add_overlay("evidence")
-	desc = "Контейнер для хранения органов с [I]."
+	desc = "Контейнер для хранения органов. Внутри: [I]."
 	I.forceMove(src)
 	w_class = I.w_class
 
@@ -568,7 +568,7 @@
 
 /obj/item/robotic_processor
 	name = "\improper Robotic Processor"
-	desc = "Устройство для сканирования и инициирования новых синтетических деталей, помогающее устранить неполадки даже неквалифицированному персоналу."
+	desc = "Устройство для сканирования и инициализации новых синтетических деталей, позволяющее устранять неполадки даже неквалифицированному персоналу."
 	icon = 'modular_bluemoon/icons/obj/device.dmi'
 	icon_state = "roboscan"
 	item_flags = NOBLUDGEON | SURGICAL_TOOL

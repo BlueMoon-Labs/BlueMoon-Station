@@ -23,21 +23,21 @@
 	name = "Repair Robotic Limbs (Basic)"
 	replaced_by = /datum/surgery/robot_healing/upgraded
 	healing_step_type = /datum/surgery_step/robot_heal/basic
-	desc = "Хирургическая процедура, обеспечивающая базовый ремонт и техническое обслуживание роботизированных конечностей пациента. Заживляет немного больше, когда пациент серьезно ранен."
+	desc = "Хирургическая процедура для базового ремонта и обслуживания роботизированных конечностей пациента. Устраняет немного больше повреждений, если пациент серьёзно ранен."
 
 /datum/surgery/robot_healing/upgraded
 	name = "Repair Robotic Limbs (Adv.)"
 	requires_tech = TRUE
 	replaced_by = /datum/surgery/robot_healing/upgraded/femto
 	healing_step_type = /datum/surgery_step/robot_heal/upgraded
-	desc = "Хирургическая процедура, обеспечивающая расширенный ремонт и техническое обслуживание роботизированных конечностей пациента. Исцеляет лучше, когда пациент серьезно ранен."
+	desc = "Хирургическая процедура для продвинутого ремонта и обслуживания роботизированных конечностей пациента. Устраняет больше повреждений, если пациент серьёзно ранен."
 
 /datum/surgery/robot_healing/upgraded/femto
 	name = "Repair Robotic Limbs (Exp.)"
 	requires_tech = TRUE
 	replaced_by = null // as good as it gets
 	healing_step_type = /datum/surgery_step/robot_heal/upgraded/femto
-	desc = "Хирургическая процедура, обеспечивающая экспериментальный ремонт и обслуживание роботизированных конечностей пациента. Исцеляет значительно лучше, когда пациент серьезно ранен."
+	desc = "Хирургическая процедура для экспериментального ремонта и обслуживания роботизированных конечностей пациента. Устраняет значительно больше повреждений, если пациент серьёзно ранен."
 
 /datum/surgery/robot_healing/New(surgery_target, surgery_location, surgery_bodypart)
 	..()

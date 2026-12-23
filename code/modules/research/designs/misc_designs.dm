@@ -74,7 +74,7 @@
 
 /datum/design/mesons
 	name = "Optical Meson Scanners"
-	desc = "Используется инженерами и горнодобывающими специалистами для просмотра основных структурных планов и рельефа местности через стены, независимо от условий освещения."
+	desc = "Используется инженерами и шахтёрами, чтобы видеть общие очертания сооружений и рельефа сквозь стены независимо от освещения."
 	id = "mesons"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 500)
@@ -138,7 +138,7 @@
 
 /datum/design/welding_mask
 	name = "Welding Gas Mask"
-	desc = "Противогаз со встроенными сварочными очками и защитной маской. Выглядит как череп, явно созданный ботаником."
+	desc = "Противогаз со встроенными сварочными очками и защитным щитком. Выглядит как череп — явно спроектирован каким-то задротом."
 	id = "weldingmask"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 3000, /datum/material/glass = 1000)
@@ -158,7 +158,7 @@
 
 /datum/design/mauna_mug
 	name = "Mauna Mug"
-	desc = "Эта потрясающая кружка гарантирует, что ваш кофе никогда не остынет!"
+	desc = "С этой потрясающей кружкой ваш кофе не останется холодным!"
 	id = "mauna_mug"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/glass = 100)
@@ -566,7 +566,7 @@
 
 /datum/design/pHmeter
 	name = "Chemical Analyser"
-	desc = "Электрод, прикрепленный к небольшой электрической коробке, которая будет сообщать вам pH раствора."
+	desc = "Электрод, подключённый к небольшому электронному блоку, который показывает pH раствора."
 	id   = "pHmeter"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/silver = 100, /datum/material/plastic = 100)
@@ -672,7 +672,7 @@
 
 /datum/design/evidencebag
 	name = "Evidence Bag"
-	desc = "Пустой мешок для улик."
+	desc = "Пустой пакет для улик."
 	id = "evidencebag"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 100)
@@ -752,7 +752,7 @@
 
 /datum/design/plasma_tank
 	name = "Plasma Tank"
-	desc = "Пустой плазменный резервуар."
+	desc = "Пустой баллон для плазмы."
 	id = "plasma_tank"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 2000)

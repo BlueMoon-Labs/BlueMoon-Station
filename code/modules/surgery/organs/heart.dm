@@ -137,13 +137,13 @@
 
 /obj/item/organ/heart/slime
 	name = "mitochondria"
-	desc = "Электростанция клетки. Или, в данном случае, сердечная органелла слизняка."
+	desc = "Энергетическая станция клетки. Или, в данном случае, сердечная органелла человека-слизня."
 	icon_state = "heart-s-on"
 	icon_base = "heart-s"
 
 /obj/item/organ/heart/cursed
 	name = "cursed heart"
-	desc = "Сердце, которое при установке заставит вас качать его вручную."
+	desc = "Сердце, которое после пересадки придётся качать вручную."
 	icon_state = "cursedheart-off"
 	icon_base = "cursedheart"
 	decay_factor = 0

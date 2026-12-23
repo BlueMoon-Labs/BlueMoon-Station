@@ -7,7 +7,7 @@
 	zone = BODY_ZONE_CHEST
 	slot = ORGAN_SLOT_STOMACH
 	attack_verb = list("gored", "squished", "slapped", "digested")
-	desc = "Онака га сюит имасу."
+	desc = "Я голоден."
 	var/disgust_metabolism = 1
 	var/operated = FALSE	//whether we can still have our damages fixed through surgery
 
@@ -117,7 +117,7 @@
 /obj/item/organ/stomach/cybernetic/tier3
 	name = "upgraded cybernetic stomach"
 	icon_state = "stomach-c-u2"
-	desc = "Усовершенствованная версия кибернетического желудка, созданная для дальнейшего улучшения органических желудков. Отлично справляется с отвратительной едой."
+	desc = "Усовершенствованная кибернетическая версия желудка, ещё больше превосходящая органический. Отлично справляется с отвратительной едой."
 	maxHealth = 2 * STANDARD_ORGAN_THRESHOLD
 	disgust_metabolism = 3
 	emp_vulnerability = 3

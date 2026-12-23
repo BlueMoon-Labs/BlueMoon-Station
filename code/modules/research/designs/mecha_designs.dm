@@ -249,7 +249,7 @@
 
 /datum/design/mech_grenade_launcher
 	name = "Exosuit Weapon (SGL-6 Grenade Launcher)"
-	desc = "Позволяет построить гранатомет СГЛ-6."
+	desc = "Позволяет построить гранатомёт SGL-6."
 	id = "mech_grenade_launcher"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/launcher/flashbang
@@ -260,7 +260,7 @@
 
 /datum/design/mech_grenade_launcher_ammo
 	name = "SGL-6 Grenade Launcher Ammunition"
-	desc = "Боеприпасы для гранатомета СГЛ-6."
+	desc = "Боеприпасы для гранатомёта SGL-6."
 	id = "mech_grenade_launcher_ammo"
 	build_type = PROTOLATHE | MECHFAB
 	build_path = /obj/item/mecha_ammo/flashbang
@@ -272,7 +272,7 @@
 
 /datum/design/mech_missile_rack
 	name = "Exosuit Weapon (BRM-6 Missile Rack)"
-	desc = "Позволяет построить ракетную стойку для прорыва БРМ-6."
+	desc = "Позволяет изготовить ракетную установку BRM-6 для пробивания преград."
 	id = "mech_missile_rack"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/breaching
@@ -283,7 +283,7 @@
 
 /datum/design/mech_missile_rack_ammo
 	name = "BRM-6 Missile Rack Ammunition"
-	desc = "Боекомплект к ракетной стойке БРМ-6."
+	desc = "Боеприпасы для ракетной установки BRM-6."
 	id = "mech_missile_rack_ammo"
 	build_type = PROTOLATHE | MECHFAB
 	build_path = /obj/item/mecha_ammo/missiles_br
@@ -398,7 +398,7 @@
 
 /datum/design/mech_diamond_drill
 	name = "Exosuit Module (Diamond Mining Drill)"
-	desc = "Модернизированная версия стандартной дрели."
+	desc = "Улучшенная версия стандартного бура."
 	id = "mech_diamond_drill"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/drill/diamonddrill
@@ -482,7 +482,7 @@
 
 /datum/design/mech_syringe_gun
 	name = "Exosuit Medical Equipment (Syringe Gun)"
-	desc = "Оборудование для медицинских экзокостюмов. Химический синтезатор со шприцем-пистолетом. Реагенты внутри находятся в стазисе, поэтому никаких реакций не происходит."
+	desc = "Оборудование для медицинских экзокостюмов. Химический синтезатор со шприцемётом. Реагенты внутри находятся в стазисе, поэтому никаких реакций не происходит."
 	id = "mech_syringe_gun"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/medical/syringe_gun

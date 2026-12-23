@@ -163,7 +163,7 @@
 
 /datum/uplink_item/implants/arm_taser
 	name = "Arm-mounted Taser Implant"
-	desc = "Вариант имплантата ручной пушки, стреляющий электродами и дизейблерными выстрелами. Пушка выходит из руки субъекта и остается внутри, когда не используется."
+	desc = "Вариант встроенной в руку пушки, стреляющий электродами и зарядами дизейблера. Пушка выдвигается из руки носителя и скрывается внутри, когда не используется."
 	item = /obj/item/autosurgeon/syndicate/arm_taser
 	cost = 8
 	purchasable_from = UPLINK_SYNDICATE_PACT_CREW

@@ -279,7 +279,7 @@
 //Modkits
 /obj/item/borg/upgrade/modkit
 	name = "kinetic accelerator modification kit"
-	desc = "Модернизация кинетических ускорителей."
+	desc = "Модуль улучшения для кинетических ускорителей."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "modkit"
 	w_class = WEIGHT_CLASS_SMALL
@@ -410,7 +410,7 @@
 //Cooldown
 /obj/item/borg/upgrade/modkit/cooldown
 	name = "cooldown decrease"
-	desc = "Уменьшает время восстановления кинетического ускорителя. Не предназначен для использования майнботами."
+	desc = "Уменьшает время восстановления кинетического ускорителя. Не предназначен для использования шахтёрскими ботами."
 	modifier = 2.5
 	minebot_upgrade = FALSE
 	var/decreased
@@ -560,7 +560,7 @@
 
 /obj/item/borg/upgrade/modkit/bounty
 	name = "death syphon"
-	desc = "Убийство существа или помощь в убийстве существа навсегда увеличивает ваш урон по этому типу существ."
+	desc = "Убийство существа или помощь в его убийстве навсегда увеличивает ваш урон по существам этого типа."
 	denied_type = /obj/item/borg/upgrade/modkit/bounty
 	modifier = 1.25
 	cost = 30
@@ -600,7 +600,7 @@
 //Indoors
 /obj/item/borg/upgrade/modkit/indoors
 	name = "decrease pressure penalty"
-	desc = "Комплект модификации синдиката, увеличивающий урон, наносимый кинетическим ускорителем в условиях высокого давления."
+	desc = "Комплект модификации Синдиката, увеличивающий урон кинетического ускорителя в условиях высокого давления."
 	modifier = 2
 	denied_type = /obj/item/borg/upgrade/modkit/indoors
 	maximum_of_type = 2
@@ -653,7 +653,7 @@
 
 /obj/item/borg/upgrade/modkit/chassis_mod/orange
 	name = "hyper chassis"
-	desc = "Делает ваш KA оранжевым. Всё удовольствие от взрывных выстрелов — без настоящих взрывов."
+	desc = "Делает ваш КА оранжевым. Всё удовольствие от взрывных выстрелов — без настоящих взрывов."
 	chassis_icon = "kineticgun_h"
 	chassis_name = "hyper-kinetic accelerator"
 

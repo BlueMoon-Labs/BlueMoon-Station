@@ -7,7 +7,7 @@
 
 /obj/structure/bed/roller/heavy
 	name = "heavy roller bed"
-	desc = "Сложенная роликовая кровать, которую можно переносить. Может использоваться для перемещения тяжелых космонавтов и космических вульфов."
+	desc = "Сложенная каталка, которую можно переносить. Подходит для перевозки тяжёлых космонавтов и космических волков."
 	icon = 'modular_bluemoon/icons/obj/heavy_rollerbed.dmi'
 	foldabletype = /obj/item/roller/heavy
 	pixel_x = -16
@@ -20,7 +20,7 @@
 
 /obj/item/roller/heavy
 	name = "heavy roller bed"
-	desc = "Сложенная роликовая кровать, которую можно переносить. Может использоваться для перемещения тяжелых космонавтов и космических вульфов."
+	desc = "Сложенная каталка, которую можно переносить. Подходит для перевозки тяжёлых космонавтов и космических волков."
 	icon = 'modular_bluemoon/icons/obj/heavy_rollerbed.dmi'
 	rollertype = /obj/structure/bed/roller/heavy
 	w_class = WEIGHT_CLASS_HUGE
@@ -36,7 +36,7 @@
 
 /obj/structure/bed/roller/stasis
 	name = "stasis roller bed"
-	desc = "Сложенная роликовая кровать с функцией стазиса, которую можно переносить."
+	desc = "Сложенная каталка с функцией стазиса, которую можно переносить."
 	icon = 'modular_bluemoon/icons/obj/rollerbed.dmi'
 	foldabletype = /obj/item/roller/stasis
 	buckle_lying = 90
@@ -176,7 +176,7 @@
 
 /obj/item/roller/stasis
 	name = "Stasis roller bed"
-	desc = "Сложенная роликовая кровать с функцией стазиса, которую можно переносить."
+	desc = "Сложенная каталка с функцией стазиса, которую можно переносить."
 	icon = 'modular_bluemoon/icons/obj/rollerbed.dmi'
 	rollertype = /obj/structure/bed/roller/stasis
 	var/obj/item/stock_parts/cell/cell

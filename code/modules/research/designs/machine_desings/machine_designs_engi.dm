@@ -123,7 +123,7 @@
 
 /datum/design/board/spaceship_navigation_beacon
 	name = "Machine Design (Bluespace Navigation Gigabeacon)"
-	desc = "Печатная плата блюспейс-навигационного гига-маяка."
+	desc = "Печатная плата блюспейс-навигационного гигамаяка."
 	id = "spaceship_navigation_beacon"
 	build_path = /obj/item/circuitboard/machine/spaceship_navigation_beacon
 	category = list ("Teleportation Machinery")

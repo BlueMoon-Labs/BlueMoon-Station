@@ -76,13 +76,13 @@
 
 /obj/structure/sign/flag/humancommonwealth
 	name = "flag of Human Commonwealth Association"
-	desc = "Официальный флаг политической партии Human Commonwealth, который гордо реет над душой каждого человека. Если у вас есть этот флаг, то вы, скорее всего, принадлежите к этой ассоциации."
+	desc = "Официальный флаг политической партии «Человеческое содружество», гордо реющий над душой каждого человека. Если у вас есть этот флаг, то вы, скорее всего, состоите в этом объединении."
 	icon_state = "flag_hca"
 	item_flag = /obj/item/sign/flag/humancommonwealth
 
 /obj/structure/sign/flag/terragov
 	name = "flag of Sol Federation"
-	desc = "Флаг Солнечной Федерации. Это символ человечества, куда бы они ни пошли и как бы им этого не хотелось."
+	desc = "Флаг Солнечной Федерации. Он символизирует человечество, куда бы люди ни отправились и как бы ни желали, чтобы это было не так."
 	icon_state = "flag_solfed"
 	item_flag = /obj/item/sign/flag/terragov
 

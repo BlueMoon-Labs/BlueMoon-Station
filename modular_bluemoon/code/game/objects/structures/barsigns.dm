@@ -80,12 +80,12 @@
 /datum/barsign/oldcockinn
 	name = "The Old Cock Inn"
 	icon = "oldcockinn"
-	desc = "Что-то в этом знаке наполняет вас отчаянием."
+	desc = "Что-то в этой вывеске наполняет вас отчаянием."
 
 /datum/barsign/thewretchedhive
 	name = "The Wretched Hive"
 	icon = "thewretchedhive"
-	desc = "По закону обязаны проинструктировать вас проверять напитки на наличие кислоты перед употреблением."
+	desc = "По закону мы обязаны напоминать вам: перед употреблением проверяйте напитки на наличие кислоты."
 
 /datum/barsign/robustacafe
 	name = "The Robusta Cafe"
@@ -258,7 +258,7 @@
 /datum/barsign/thepranicngpony
 	name = "The Prancing Pony"
 	icon = "thepranicngpony"
-	desc = "Ладно, мы не будем любезны, когда вы, коротышки, шныряете вокруг в поисках какого-нибудь рейнджера."
+	desc = "Слушайте, нам не по нраву, когда вы, коротышки, шныряете тут в поисках какого-нибудь рейнджера-подонка."
 
 /datum/barsign/vault13
 	name = "Vault 13"
@@ -308,12 +308,12 @@
 /datum/barsign/fallout
 	name = "The Booze Bunker"
 	icon = "boozebunker"
-	desc = "Никогда не прячьтесь в укрытие, не выпив!"
+	desc = "Никогда не прячьтесь в укрытие без выпивки!"
 
 /datum/barsign/brokendreams
 	name = "The Cafe of Broken Dreams"
 	icon = "brokendreams"
-	desc = "Попробуйте наши новые слайдеры с собачьим мясом!"
+	desc = "Попробуйте наши новые мини-бургеры с собачьим мясом!"
 
 /datum/barsign/toolboxtavern
 	name = "Toolbox Tavern"
@@ -358,7 +358,7 @@
 /datum/barsign/clown
 	name = "Honking Clown"
 	icon = "clown"
-	desc = "Бананы не включены."
+	desc = "Бананы в комплект не входят."
 
 /datum/barsign/progressive
 	name = "A Modern and Progressive Tavern"
@@ -422,10 +422,10 @@
 /datum/barsign/hiddensigns/syndibarsign
 	name = "Syndi Cat Takeover"
 	icon = "syndibarsign"
-	desc = "Синдикат или умри."
+	desc = "Синдикат или смерть."
 
 /datum/barsign/hiddensigns/signoff
 	name = "Bar Sign"
 	icon = "empty"
-	desc = "Кажется, этот знак не горит."
+	desc = "Кажется, эта вывеска выключена."
 

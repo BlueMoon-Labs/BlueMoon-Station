@@ -369,7 +369,7 @@
 
 /obj/item/tape
 	name = "tape"
-	desc = "Магнитная лента, способная удерживать до десяти минут контента с каждой стороны."
+	desc = "Магнитная лента, вмещающая до десяти минут записи на каждой стороне."
 	icon_state = "tape_white"
 	icon = 'icons/obj/device.dmi'
 	item_state = "analyzer"

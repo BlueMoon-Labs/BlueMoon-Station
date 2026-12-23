@@ -2,7 +2,7 @@
 
 /mob/living/carbon/alien/humanoid/royal/queen/maid
 	name = "alien queen maid"
-	desc = "похотливый, сексуальный"
+	desc = "Похотливая, сексуальная."
 	caste = "qmaid"
 	eggsac = FALSE
 	icon = 'icons/mob/alienqueen.dmi'
@@ -30,7 +30,7 @@
 
 /mob/living/carbon/alien/humanoid/royal/queen/proc/maidify()
 	name = "alien queen maid"
-	desc = "похотливый, сексуальный"
+	desc = "Похотливая, сексуальная."
 	icon = 'icons/mob/alienqueen.dmi'
 	alt_inhands_file = 'icons/mob/alienqueen.dmi'
 	caste = "qmaid"

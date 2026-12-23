@@ -74,7 +74,7 @@
 
 /obj/structure/spider/terrorweb/white
 	name = "infested web"
-	desc = "Эта паутина покрыта сотнями крошечных кусающих пауков и их яиц."
+	desc = "Эта паутина покрыта сотнями крошечных кусачих пауков и их яйцами."
 
 /obj/structure/spider/terrorweb/white/web_special_ability(mob/living/carbon/C)
 	if(istype(C))

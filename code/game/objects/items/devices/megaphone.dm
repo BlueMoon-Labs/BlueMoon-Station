@@ -1,6 +1,6 @@
 /obj/item/megaphone
 	name = "megaphone"
-	desc = "Устройство, используемое для проецирования вашего голоса. Громко."
+	desc = "Устройство для усиления вашего голоса. Очень громкого."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "megaphone"
 	item_state = "radio"

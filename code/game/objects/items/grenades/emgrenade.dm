@@ -1,6 +1,6 @@
 /obj/item/grenade/empgrenade
 	name = "classic EMP grenade"
-	desc = "Он предназначен для того, чтобы нанести ущерб электронным системам."
+	desc = "Предназначена для выведения из строя электронных систем."
 	icon_state = "emp"
 	item_state = "emp"
 

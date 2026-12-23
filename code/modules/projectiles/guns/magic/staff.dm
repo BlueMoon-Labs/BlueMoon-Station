@@ -73,7 +73,7 @@
 
 /obj/item/gun/magic/staff/spellblade
 	name = "spellblade"
-	desc = "Смертоносное сочетание лени и жажды крови, этот клинок позволяет пользователю расчленять своих врагов без тяжелой работы по размахиванию мечом."
+	desc = "Смертоносное сочетание лени и жажды крови: этот клинок позволяет расчленять врагов, не утруждая себя взмахами меча."
 	fire_sound = 'sound/magic/fireball.ogg'
 	ammo_type = /obj/item/ammo_casing/magic/spellblade
 	icon_state = "spellblade"

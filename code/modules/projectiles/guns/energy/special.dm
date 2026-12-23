@@ -28,7 +28,7 @@
 
 /obj/item/gun/energy/decloner
 	name = "biological demolecularisor"
-	desc = "Пистолет, который выпускает большое количество контролируемого излучения, чтобы медленно разбить цель на составные элементы."
+	desc = "Оружие, испускающее мощное управляемое излучение, которое медленно разлагает цель на составляющие её элементы."
 	icon_state = "decloner"
 	ammo_type = list(/obj/item/ammo_casing/energy/declone)
 	pin = null
@@ -81,7 +81,7 @@
 
 /obj/item/gun/energy/kinetic_accelerator/crossbow
 	name = "mini energy crossbow"
-	desc = "Оружие, любимое специалистами синдиката по скрытности."
+	desc = "Любимое оружие специалистов Синдиката по скрытным операциям."
 	icon_state = "crossbow"
 	item_state = "crossbow"
 	w_class = WEIGHT_CLASS_SMALL
@@ -205,7 +205,7 @@
 
 /obj/item/gun/energy/gravity_gun
 	name = "one-point gravitational manipulator"
-	desc = "Экспериментальное многорежимное устройство, стреляющее зарядами энергии нулевой точки, вызывающими локальные искажения гравитации. Для работы требуется ядро ​​аномалии."
+	desc = "Экспериментальное многорежимное устройство, стреляющее зарядами энергии нулевой точки, вызывающими локальные искажения гравитации. Для работы требуется ядро аномалии."
 	ammo_type = list(/obj/item/ammo_casing/energy/gravity/repulse, /obj/item/ammo_casing/energy/gravity/attract, /obj/item/ammo_casing/energy/gravity/chaos)
 	item_state = "gravity_gun"
 	icon_state = "gravity_gun"
@@ -229,7 +229,7 @@
 
 /obj/item/gun/energy/wormhole_projector
 	name = "bluespace wormhole projector"
-	desc = "Проектор, излучающий квантово-связанные блюспейс-лучи высокой плотности. Для работы требуется ядро ​​аномалии."
+	desc = "Проектор, излучающий квантово-связанные блюспейс-лучи высокой плотности. Для работы требуется ядро аномалии."
 	ammo_type = list(/obj/item/ammo_casing/energy/wormhole, /obj/item/ammo_casing/energy/wormhole/orange)
 	item_state = null
 	icon_state = "wormhole_projector"
@@ -348,7 +348,7 @@
 
 /obj/item/gun/energy/temperature/security
 	name = "security temperature gun"
-	desc = "Оружие, которое может использовать в полной мере только тот, кто по-настоящему силен."
+	desc = "Оружие, чей потенциал может полностью раскрыть лишь по-настоящему робастный боец."
 	pin = /obj/item/firing_pin
 
 /obj/item/gun/energy/laser/instakill

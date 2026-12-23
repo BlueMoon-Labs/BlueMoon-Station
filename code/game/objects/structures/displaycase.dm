@@ -377,7 +377,7 @@
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "laserbox"
 	custom_glass_overlay = TRUE
-	desc = "Витрина со сканером ID-карты. Используйте свой идентификатор для покупки содержимого."
+	desc = "Витрина со считывателем ID-карт. Используйте свою ID-карту для покупки содержимого."
 	density = FALSE
 	max_integrity = 100
 	req_access = null

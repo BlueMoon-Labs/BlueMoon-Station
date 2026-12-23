@@ -102,7 +102,7 @@
 	icon_state = "[initial(icon_state)][chambered ? "" : "-e"]"
 
 /obj/item/gun/ballistic/automatic/pistol/deagle/gold
-	desc = "Позолоченный Desert Eagle, сложенный более миллиона раз опытными марсианскими оружейниками. Использует патроны .50 AE."
+	desc = "Позолоченный Desert Eagle, сталь которого непревзойдённые марсианские оружейники сложили при ковке более миллиона раз. Использует патроны .50 AE."
 	icon_state = "deagleg"
 	item_state = "deagleg"
 

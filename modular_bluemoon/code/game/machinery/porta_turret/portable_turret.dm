@@ -14,7 +14,7 @@
 	icon_state = "syndie_off"
 	base_icon_state = "syndie"
 	faction = list(ROLE_INTEQ)
-	desc = "Баллистический пулемет-автотурель."
+	desc = "Автоматическая турель с баллистическим пулемётом."
 
 /obj/machinery/porta_turret/inteq/ComponentInitialize()
 	. = ..()
@@ -42,7 +42,7 @@
 	nonlethal_projectile_sound = 'sound/weapons/taser2.ogg'
 	lethal_projectile = /obj/item/projectile/beam/laser
 	lethal_projectile_sound = 'sound/weapons/laser.ogg'
-	desc = "Энергетический бластер с автоматической турелью."
+	desc = "Автоматическая турель с энергетическим бластером."
 
 /obj/machinery/porta_turret/inteq/energy/heavy
 	icon_state = "standard_stun"
@@ -53,4 +53,4 @@
 	nonlethal_projectile_sound = 'sound/weapons/taser2.ogg'
 	lethal_projectile = /obj/item/projectile/beam/laser/heavylaser
 	lethal_projectile_sound = 'sound/weapons/lasercannonfire.ogg'
-	desc = "Энергетический бластер с автоматической турелью."
+	desc = "Автоматическая турель с энергетическим бластером."

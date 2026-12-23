@@ -47,7 +47,7 @@
 
 /obj/item/storage/box/deviants
 	name = "box of deviant permits"
-	desc = "Имеет так много разных разрешений на девиантность."
+	desc = "Содержит множество различных разрешений на девиантную деятельность."
 	illustration = "id"
 
 /obj/item/storage/box/deviants/PopulateContents()

@@ -276,7 +276,7 @@
 
 /obj/item/organ/cyberimp/chest/chem_implant
 	name = "Chemical sequencer implant"
-	desc = "Этот имплантат может вводить в вашу кровь ограниченный список основных реагентов."
+	desc = "Этот имплантат может вводить в кровь базовые реагенты из ограниченного набора."
 	slot = INTERNAL_ORGAN_CHEM_IMPLANT
 	w_class = WEIGHT_CLASS_TINY
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi' //BLUEMOON ADD респрайт импланта
@@ -299,7 +299,7 @@
 
 /obj/item/organ/cyberimp/chest/chem_implant/plus
 	name = "Chemical Sequencer implant PLUS"
-	desc = "Этот имплантат может вводить в вашу кровь ограниченный список современных реагентов."
+	desc = "Этот имплантат может вводить в кровь продвинутые реагенты из ограниченного набора."
 	icon_state = "chem_implant_plus"
 	implant_level = 1
 
@@ -310,7 +310,7 @@
 
 /obj/item/organ/cyberimp/chest/blood_pump
 	name = "Blood pump implant"
-	desc = "Аварийный насос крови, который вводит регенеративные соединения в кровоток при критических ранениях."
+	desc = "Экстренная помпа, вводящая в кровоток регенерирующие соединения при критических ранениях."
 	slot = INTERNAL_ORGAN_CHEM_IMPLANT
 	w_class = WEIGHT_CLASS_TINY
 	icon = 'icons/obj/surgery.dmi'
@@ -375,7 +375,7 @@
 
 /obj/item/organ/cyberimp/chest/blood_pump/antag
 	name = "Millitech Blood pump implant"
-	desc = "Аварийный кровеносный насос, который впрыскивает в кровоток передовые регенеративные соединения при критических ранениях."
+	desc = "Экстренная помпа, вводящая в кровоток усовершенствованные регенерирующие соединения при критических ранениях."
 	icon_state = "blood_pump"
 	charge_capacity = 3
 	charge = 3

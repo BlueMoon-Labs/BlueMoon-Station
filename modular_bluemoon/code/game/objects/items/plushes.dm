@@ -270,7 +270,7 @@
 
 /obj/item/toy/plush/bm/omega
 	name = "Omega plushie"
-	desc = "У этого плюша действительно пустая голова и ноль мыслей о совершении чего-то особо жестокого."
+	desc = "У этой плюшевой игрушки совершенно пустая голова и ни единой мысли совершить что-нибудь особенно жестокое."
 	icon_state = "omega"
 	attack_verb = list("shot", "nuked", "detonated")
 	squeak_override = list('modular_bluemoon/sound/plush/ooh.ogg' = 1)

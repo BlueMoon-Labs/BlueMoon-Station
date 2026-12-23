@@ -11,7 +11,7 @@
   */
 /obj/item/energy_katana
 	name = "energy katana"
-	desc = "Катана, наделенная сильной энергией."
+	desc = "Катана, наполненная мощной энергией."
 	icon_state = "energy_katana"
 	item_state = "energy_katana"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'

@@ -130,7 +130,7 @@
 // Grenade that releases more shrapnel the more times you use it in hand between priming and detonation (sorta like the 9bang from MW3), for admin goofs
 /obj/item/grenade/primer
 	name = "rotfrag grenade"
-	desc = "Граната, которая генерирует больше шрапнели, чем больше вы вращаете ее в руке после выдергивания чеки. Этот выпускает осколки шрапнели."
+	desc = "Граната, создающая тем больше поражающих элементов, чем дольше вы крутите её в руке после выдёргивания чеки. Эта выпускает металлические осколки."
 	icon_state = "timeg"
 	item_state = "flashbang"
 	lefthand_file = 'icons/mob/inhands/equipment/security_lefthand.dmi'
@@ -155,7 +155,7 @@
 
 /obj/item/grenade/primer/stingbang
 	name = "rotsting"
-	desc = "Граната, которая генерирует больше шрапнели, чем больше вы вращаете ее в руке после выдергивания чеки. Этот выпускает жала."
+	desc = "Граната, создающая тем больше поражающих элементов, чем дольше вы крутите её в руке после выдёргивания чеки. Эта выпускает резиновые шарики."
 	lefthand_file = 'icons/mob/inhands/equipment/security_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/security_righthand.dmi'
 	rots_per_mag = 2

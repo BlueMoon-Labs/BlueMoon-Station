@@ -330,7 +330,7 @@
 /datum/design/neurotoxingland
 	name = "Neurotoxin Gland"
 	id = "neurotoxin"
-	desc = "Дизайн ксенохимерной нейротоксиновой железы."
+	desc = "Проект ксенохимерной нейротоксиновой железы."
 	build_type = PROTOLATHE
 	construction_time = 150
 	reagents_list = list(/datum/reagent/consumable/organicprecursor/xenochimeric = 200)
@@ -343,7 +343,7 @@
 /datum/design/eggsac
 	name = "Egg Sac"
 	id = "eggsac"
-	desc = "Дизайн ксенохимерного яйцевого мешка."
+	desc = "Проект ксенохимерного яйцевого мешка."
 	build_type = PROTOLATHE
 	construction_time = 150
 	reagents_list = list(/datum/reagent/consumable/organicprecursor/xenochimeric = 200)

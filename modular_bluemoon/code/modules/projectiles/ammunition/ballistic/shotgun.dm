@@ -1,7 +1,7 @@
 /obj/item/ammo_casing/shotgun/flechette
 	name = "flechette shell"
-	desc = "Гильза для дробовика, наполненная небольшими металлическими дротиками. Протыкает множество крошечных дырок как в мясе, так и в кевларе. Полезно для превращения внутреннего \
-		во внешнее."
+	desc = "Патрон для дробовика, снаряжённый мелкими металлическими дротиками. Проделывает множество крошечных отверстий как в плоти, так и в кевларе. Отлично подходит, чтобы вывернуть чьи-нибудь внутренности \
+		наружу."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "flechette"
 	projectile_type = /obj/item/projectile/bullet/pellet/shotgun_flechette
@@ -10,7 +10,7 @@
 
 /obj/item/ammo_casing/shotgun/frangible
 	name = "frangible slug"
-	desc = "Слабый противоматериальный снаряд, предназначенный для выбития шлюза, разрушения баррикад и сооружений. Неэффективен против людей."
+	desc = "Маломощный снаряд для поражения материальных целей: выбивания шлюзов, разрушения баррикад и сооружений. Неэффективен против людей."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "breacher"
 	projectile_type = /obj/item/projectile/bullet/frangible_slug
@@ -44,7 +44,7 @@
 
 /obj/item/ammo_casing/rubbershot23
 	name = "23 rubbershot shell"
-	desc = "Резиновая дробовая гильза 23 калибра."
+	desc = "Патрон 23-го калибра с резиновой дробью."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "23rubershot"
 	caliber = "23"

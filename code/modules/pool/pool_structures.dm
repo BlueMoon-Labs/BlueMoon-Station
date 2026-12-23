@@ -79,6 +79,6 @@
 /obj/structure/pool/Lboard
 	name = "JumpBoard"
 	icon_state = "boardleft"
-	desc = "Иди туда, чтобы прыгать!"
+	desc = "Заберитесь сюда, чтобы прыгнуть!"
 	layer = FLY_LAYER
 	dir = WEST

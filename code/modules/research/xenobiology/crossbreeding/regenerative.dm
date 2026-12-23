@@ -5,7 +5,7 @@ Regenerative extracts:
 */
 /obj/item/slimecross/regenerative
 	name = "regenerative extract"
-	desc = "Он наполнен молочным веществом и пульсирует, как сердцебиение."
+	desc = "Он наполнен молочно-белым веществом и пульсирует, словно бьющееся сердце."
 	effect = "regenerative"
 	icon_state = "regenerative"
 

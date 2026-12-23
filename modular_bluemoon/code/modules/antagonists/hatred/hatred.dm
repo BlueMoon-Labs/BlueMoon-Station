@@ -497,7 +497,7 @@
 
 /obj/item/gun/ballistic/automatic/ak47/hatred
 	name = "\improper AK-47 rifle of Hatred"
-	desc = "Царапины на этой винтовке гласят: \"Машина геноцида\"."
+	desc = "На этой винтовке нацарапано: \"Машина геноцида\"."
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	max_integrity = 400 // will be damaged during antag's death implant detonation
 	weapon_weight = WEAPON_HEAVY
@@ -645,7 +645,7 @@
 
 /obj/item/gun/ballistic/automatic/pistol/m1911/hatred // enforcer?
 	name = "\proper M1911 of Hatred"
-	desc = "Царапины на этом пистолете гласят: \"Палач\"."
+	desc = "На этом пистолете нацарапано: \"Палач\"."
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	// AP = 0
 	// DMG 100% = 25

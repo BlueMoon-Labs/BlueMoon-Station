@@ -59,7 +59,7 @@
 
 /datum/tcg_card/pack_nuclear/l6saw
 	name = "L6 Saw LMG"
-	desc = "Сильно модифицированный ручной пулемет калибра 7,12x82 мм, получивший обозначение L6 SAW. На ствольной коробке под обозначением выгравировано «Aussec Armory - 2531»."
+	desc = "Сильно модифицированный ручной пулемёт калибра 7.12x82 мм, получивший обозначение L6 SAW. На ствольной коробке под обозначением выгравировано «Aussec Armoury - 2531»."
 	rules = "After equipped unit dies, this card goes to the bottom of draw deck"
 	icon_state = "l6saw"
 

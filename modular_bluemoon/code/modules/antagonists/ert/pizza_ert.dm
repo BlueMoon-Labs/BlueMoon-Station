@@ -39,7 +39,7 @@
 
 /obj/item/clothing/suit/toggle/jacket/hoodie/pizza
 	name = "Dogginos Hoodie"
-	desc = "Толстовка с капюшоном, которую часто носят курьеры этой межгалактической марки пиццы."
+	desc = "Толстовка с капюшоном, которую часто носят курьеры этой известной по всей галактике марки пиццы."
 
 /obj/item/clothing/under/pizza
 	name = "Dogginos Employee Uniform"

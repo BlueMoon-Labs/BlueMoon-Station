@@ -43,7 +43,7 @@
 /datum/action/cooldown/bloodsucker/New(Target)
 	. = ..()
 	if(bloodcost > 0)
-		desc += "<br><br><b>СТОИМОСТЬ:</b> [bloodcost] Кровь"
+		desc += "<br><br><b>СТОИМОСТЬ:</b> [bloodcost] крови"
 	if(constant_bloodcost > 0)
 		desc += "<br><br><b>ПОСТОЯННАЯ СТОИМОСТЬ: </b><i> [name] расходует [constant_bloodcost] крови на поддержание активности.</i>"
 	if(power_flags & BP_AM_SINGLEUSE)

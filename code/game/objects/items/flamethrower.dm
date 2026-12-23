@@ -3,7 +3,7 @@
 
 /obj/item/flamethrower
 	name = "flamethrower"
-	desc = "Ты зажигательница огня!"
+	desc = "Ты — поджигатель!"
 	icon = 'icons/obj/flamethrower.dmi'
 	icon_state = "flamethrowerbase"
 	item_state = "flamethrower"

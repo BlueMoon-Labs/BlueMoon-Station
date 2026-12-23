@@ -1,6 +1,6 @@
 /obj/item/sensor_device
 	name = "Handheld Crew Monitor" //Thanks to Gun Hog for the name!
-	desc = "Миниатюрная машина, отслеживающая датчики костюма по всей станции."
+	desc = "Миниатюрное устройство, отслеживающее датчики костюмов по всей станции."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "scanner"
 	w_class = WEIGHT_CLASS_SMALL
@@ -12,7 +12,7 @@
 
 /obj/item/sensor_device_security
 	name = "Handheld Security Crew Monitor" //Thanks to Gun Hog for the name!
-	desc = "Миниатюрная машина, отслеживающая датчики костюма по всей станции."
+	desc = "Миниатюрное устройство, отслеживающее датчики костюмов по всей станции."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "s_scanner"
 	w_class = WEIGHT_CLASS_SMALL
@@ -23,7 +23,7 @@
 
 /obj/item/sensor_device_command
 	name = "Handheld Command Crew Monitor" //Thanks to Gun Hog for the name!
-	desc = "Миниатюрная машина, отслеживающая датчики костюма по всей станции."
+	desc = "Миниатюрное устройство, отслеживающее датчики костюмов по всей станции."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "c_scanner"
 	w_class = WEIGHT_CLASS_SMALL

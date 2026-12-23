@@ -146,7 +146,7 @@
 
 /datum/design/hyperaccelerator
 	name = "Kinetic Accelerator Mining AoE Mod"
-	desc = "Комплект модификации кинетических ускорителей, позволяющий им стрелять AoE-взрывами, разрушающими камни."
+	desc = "Комплект модификации кинетических ускорителей, позволяющий им стрелять зарядами, разрушающими породу по площади."
 	id = "hypermod"
 	build_type = PROTOLATHE | MECHFAB
 	materials = list(/datum/material/iron = 8000, /datum/material/glass = 1500, /datum/material/silver = 2000, /datum/material/gold = 2000, /datum/material/diamond = 2000)

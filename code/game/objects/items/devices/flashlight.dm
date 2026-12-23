@@ -249,7 +249,7 @@
 
 /obj/effect/temp_visual/medical_holosign
 	name = "medical holosign"
-	desc = "Небольшое голографическое свечение, указывающее, что к пациенту приедет медик."
+	desc = "Небольшое голографическое свечение, указывающее, что к пациенту идёт медик."
 	icon_state = "medi_holo"
 	duration = 30
 
@@ -520,7 +520,7 @@
 // but not similar enough to make it worth a refactor
 /obj/item/flashlight/glowstick
 	name = "glowstick"
-	desc = "Светящаяся палочка военного уровня."
+	desc = "Светящаяся палочка военного образца."
 	custom_price = PRICE_CHEAP_AS_FREE
 	w_class = WEIGHT_CLASS_SMALL
 	brightness_on = 4

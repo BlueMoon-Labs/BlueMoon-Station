@@ -18,7 +18,7 @@
 
 /obj/item/gun/energy/mmlbuster
 	name = "Buster Cannon"
-	desc = "Старинная ручная пушка-бастер."
+	desc = "Старинная пушка-бастер, крепящаяся на руку."
 	icon = 'modular_citadel/icons/obj/guns/VGguns.dmi'
 	icon_state = "mmlbuster"
 	item_state = "mmlbuster"

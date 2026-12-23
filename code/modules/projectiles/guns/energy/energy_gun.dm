@@ -30,7 +30,7 @@
 
 /obj/item/gun/energy/e_gun/stun
 	name = "Tactical Energy Gun"
-	desc = "Энергетический пистолет военного образца, способный стрелять оглушающими патронами."
+	desc = "Энергетическое оружие военного образца, способное стрелять оглушающими зарядами."
 	icon_state = "energytac"
 	ammo_x_offset = 2
 	cell_type = /obj/item/stock_parts/cell{charge = 3500; maxcharge = 3500}  //bluemoon change
@@ -97,7 +97,7 @@
 
 /obj/item/gun/energy/e_gun/turret
 	name = "Hybrid Turret Gun"
-	desc = "Тяжелая гибридная энергетическая пушка с двумя настройками: оглушить и убить."
+	desc = "Тяжёлая гибридная энергетическая пушка с двумя режимами: оглушение и убийство."
 	icon_state = "turretlaser"
 	item_state = "turretlaser"
 	slot_flags = null

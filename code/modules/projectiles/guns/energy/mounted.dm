@@ -1,6 +1,6 @@
 /obj/item/gun/energy/e_gun/advtaser/mounted
 	name = "mounted taser"
-	desc = "Установленное на руке двухрежимное оружие, стреляющее электродами и дизейблерными выстрелами."
+	desc = "Установленное на руке двухрежимное оружие, стреляющее электродами и лучами дизейблера."
 	icon = 'icons/obj/items_cyborg.dmi'
 	icon_state = "taser"
 	item_state = "armcannonstun4"

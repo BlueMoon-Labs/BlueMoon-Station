@@ -220,7 +220,7 @@
 
 /mob/living/simple_animal/hostile/cult/magic/elite
 	name = "Cult Master"
-	desc = "Культист, обладающий мощной властью над магией крови и, судя по всему, занимающий гораздо более высокий ранг в культе."
+	desc = "Культист, в совершенстве владеющий магией крови и, судя по всему, занимающий гораздо более высокое положение в культе."
 	icon_state = "cultelite"
 	icon_living = "cultelite"
 	maxHealth = 300
@@ -481,7 +481,7 @@
 
 /mob/living/simple_animal/hostile/evilborg/protect
 	name = "Malfunctioning Standard Robot"
-	desc = "Гражданская модель робота, взломанная или неисправная с механическими когтями."
+	desc = "Гражданская модель робота с механическими руками-клешнями, взломанная или неисправная."
 	icon = 'modular_bluemoon/icons/mob/newmobs.dmi'
 	icon_state = "protectbot"
 	icon_living = "protectbot"
@@ -497,7 +497,7 @@
 
 /mob/living/simple_animal/hostile/bigcrab
 	name = "giant crab"
-	desc = "Щелчок-Клак!"
+	desc = "Клац-клац!"
 	icon = 'modular_bluemoon/icons/mob/newmobs.dmi'
 	icon_state = "giantcrab"
 	icon_living = "giantcrab"
@@ -533,7 +533,7 @@
 
 /mob/living/simple_animal/hostile/trog
 	name = "mutated human"
-	desc = "Либо какой-то эксперимент пошел не так, либо результат мутаций от воздействия плазмы."
+	desc = "То ли результат неудачного эксперимента, то ли мутант, появившийся под воздействием плазмы."
 	icon = 'modular_bluemoon/icons/mob/newmobs.dmi'
 	icon_state = "trog"
 	icon_living = "trog"
@@ -827,7 +827,7 @@
 
 /mob/living/simple_animal/hostile/devourdem
 	name = "Devour Lord"
-	desc = "Это существо — сам ужас, проявление грубого голода и алчности смертных."
+	desc = "Это существо — сам ужас, воплощение первобытного голода и алчности смертных."
 	icon = 'modular_bluemoon/icons/mob/newmobs32x64.dmi'
 	icon_state = "devourdemon"
 	icon_living = "devourdemon"

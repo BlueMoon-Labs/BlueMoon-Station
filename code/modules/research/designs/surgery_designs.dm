@@ -87,7 +87,7 @@
 
 /datum/design/surgery/healing/combo_upgrade_2
 	name = "Tend Wounds (Mixture) Upgrade II"
-	desc = "Хирургическая процедура, которая заживляет синяки и ожоги быстрее, чем их отдельные аналоги. Это более эффективно, чем обе отдельные операции."
+	desc = "Хирургическая процедура, которая лечит ушибы и ожоги быстрее и эффективнее, чем отдельные операции для каждого вида повреждений."
 	surgery = /datum/surgery/healing/combo/upgraded/femto
 	id = "surgery_heal_combo_upgrade_femto"
 

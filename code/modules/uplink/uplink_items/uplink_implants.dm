@@ -235,7 +235,7 @@
 /datum/uplink_item/implants/blood_pump
 	name = "Cybersun blood pump"
 	cost = 8
-	desc = "Аварийный насос крови, который вводит регенеративные соединения в кровоток при критических ранениях."
+	desc = "Экстренная помпа, вводящая в кровоток регенерирующие соединения при критических ранениях."
 	purchasable_from = (UPLINK_TRAITORS | UPLINK_NUKE_OPS)
 	item = /obj/item/autosurgeon/syndicate/inteq/blood_pump
 

@@ -75,14 +75,14 @@
 
 /obj/item/gun/ballistic/derringer/gold
 	name = "\improper Golden Derringer"
-	desc = "Золотой блеск в качестве скрытного оружия несколько нелогичен, но выглядит круто. Использует патроны .357."
+	desc = "Золотой блеск не слишком уместен для скрытного оружия, зато выглядит круто. Использует патроны .357."
 	icon_state = "derringer_gold"
 	mag_type = /obj/item/ammo_box/magazine/internal/derringer/a357
 	fire_sound = 'sound/weapons/resonator_blast.ogg'
 
 /obj/item/gun/ballistic/derringer/nukeop
 	name = "\improper Gunslinger's Derringer"
-	desc = "Рукоятка из сандалового дерева, ухоженные серо-голубые стальные стволы и грохот, подобный грому. Использует чрезвычайно редкие 45-70 Govt. боеприпасы"
+	desc = "Рукоятка из сандалового дерева, ухоженные серо-голубые стальные стволы и грохот, подобный грому. Использует чрезвычайно редкие патроны 45-70 Govt."
 	icon_state = "derringer"
 	mag_type = /obj/item/ammo_box/magazine/internal/derringer/g4570
 	fire_sound = 'sound/weapons/gunshotshotgunshot.ogg'

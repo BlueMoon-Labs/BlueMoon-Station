@@ -60,7 +60,7 @@
 
 /obj/structure/sign/picture_frame
 	name = "picture frame"
-	desc = "Каждый раз, когда вы смотрите, вы смеетесь."
+	desc = "Каждый взгляд на неё вызывает смех."
 	icon = 'icons/obj/decals.dmi'
 	icon_state = "frame-empty"
 	custom_materials = list(/datum/material/wood = 2000)

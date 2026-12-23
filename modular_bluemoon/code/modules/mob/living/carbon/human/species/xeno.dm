@@ -26,7 +26,7 @@
 	flash_protect = -3
 
 /obj/effect/proc_holder/alien/resin/hybrids // Ослабленная версия
-	desc = "Выделяют прочную податливую смолу. На постройку уходит время, и все конструкции слабые, но, эй, это бесплатно!"
+	desc = "Позволяет выделять прочную, податливую смолу. Строительство требует времени, а все сооружения непрочны, зато бесплатно!"
 	plasma_cost = 0
 	structures = list(
 		"resin wall" = /obj/structure/alien/resin/wall/weak,
@@ -66,19 +66,19 @@
 
 /obj/structure/alien/resin/wall/weak
 	name = "weak resin wall"
-	desc = "Густая смола затвердела в стену. Выглядит довольно слабо."
+	desc = "Густая смола, затвердевшая в форме стены. Выглядит довольно непрочно."
 	max_integrity = 50
 	canSmoothWith = list(/obj/structure/alien/resin/wall/weak, /obj/structure/alien/resin/membrane/weak)
 
 /obj/structure/alien/resin/membrane/weak
 	name = "weak resin membrane"
-	desc = "Смола достаточно тонкая, чтобы пропускать свет. Выглядит довольно слабо."
+	desc = "Слой смолы, достаточно тонкий, чтобы пропускать свет. Выглядит довольно непрочно."
 	max_integrity = 30
 	canSmoothWith = list(/obj/structure/alien/resin/wall/weak, /obj/structure/alien/resin/membrane/weak)
 
 /obj/structure/bed/nest/weak
 	name = "alien nest"
-	desc = "Это жуткая куча толстой, липкой смолы, имеющая форму гнезда. Выглядит довольно слабо."
+	desc = "Жуткая куча густой липкой смолы в форме гнезда. Выглядит довольно непрочно."
 	weak = TRUE
 	max_integrity = 25
 

@@ -24,7 +24,7 @@
 
 /atom/movable/screen/alert/status_effect/frenzy
 	name = "Frenzy"
-	desc = "Вы в безумии! Вы полностью дикие и, в зависимости от вашего клана, боретесь за свою жизнь!"
+	desc = "Вас охватило безумие! Вы полностью одичали и, в зависимости от вашего клана, боретесь за свою жизнь!"
 	icon = 'modular_bluemoon/code/modules/antagonists/bloodsucker/bloodsucker_rework/icons/actions_bloodsucker.dmi'
 	icon_state = "power_recover"
 	alerttooltipstyle = "cult"

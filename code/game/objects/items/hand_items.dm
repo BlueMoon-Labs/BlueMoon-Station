@@ -238,7 +238,7 @@
 
 /obj/item/hand_item/kisser
 	name = "kiss"
-	desc = "Я хочу, чтобы вы все знали, каждый и каждый, скрепив это поцелуем."
+	desc = "Хочу, чтобы все вы знали, все до единого: скрепите это поцелуем."
 	icon = 'icons/mob/animal.dmi'
 	icon_state = "heart"
 	/// The kind of projectile this version of the kiss blower fires
@@ -297,7 +297,7 @@
 
 /obj/item/hand_item/kisser/honk
 	name = "honking kiss"
-	desc = "ГУДОК!"
+	desc = "ХОНК!"
 	color = "#FFFF00"
 	kiss_type = /obj/item/projectile/kiss/honk
 

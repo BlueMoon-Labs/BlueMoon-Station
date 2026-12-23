@@ -72,7 +72,7 @@
 
 /datum/design/noreactbeaker
 	name = "Cryostasis Beaker"
-	desc = "Криостазный стакан, позволяющий хранить химические вещества без реакций. Вмещает до 50 единиц."
+	desc = "Криостазная мензурка, позволяющая хранить химические вещества без реакций. Вмещает до 50 единиц."
 	id = "splitbeaker"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 3000)
@@ -436,7 +436,7 @@
 
 /datum/design/defib_heal
 	name = "Defibrillator Healing disk"
-	desc = "Улучшение, увеличивающее целебную силу дефибриллятора."
+	desc = "Улучшение, повышающее лечебную эффективность дефибриллятора."
 	id = "defib_heal"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 16000, /datum/material/glass = 18000, /datum/material/gold = 6000, /datum/material/silver = 6000)
@@ -490,7 +490,7 @@
 
 /datum/design/portable_chem_mixer
 	name = "Portable Chemical Mixer"
-	desc = "Портативное устройство, дозирующее и смешивающее химикаты. Реагенты должны поставляться в стаканах."
+	desc = "Портативное устройство для дозирования и смешивания химикатов. Реагенты необходимо загружать с помощью мензурок."
 	id = "portable_chem_mixer"
 	build_type = PROTOLATHE
 	departmental_flags = DEPARTMENTAL_FLAG_MEDICAL

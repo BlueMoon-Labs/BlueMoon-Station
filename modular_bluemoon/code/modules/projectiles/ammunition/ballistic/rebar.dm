@@ -1,6 +1,6 @@
 /obj/item/ammo_casing/rebar
 	name = "sharpened iron rod"
-	desc = "Заостренный железный стержень. Это остро!"
+	desc = "Заострённый железный стержень. Острый!"
 	caliber = "rebar"
 	icon = 'modular_bluemoon/icons/obj/guns/crossbowbolts.dmi'
 	icon_state = "Sharpenedironrod"
@@ -19,7 +19,7 @@
 
 /obj/item/ammo_casing/rebar/zaukerite
 	name = "zaukerite sliver"
-	desc = "Осколок кристалла заукерита. Из-за неровных, зазубренных краев удаление застрявшей пластинки заукерита должно производиться только обученными хирургами."
+	desc = "Осколок кристалла заукерита. Из-за его неровных, зазубренных краёв извлекать застрявший в теле осколок следует только квалифицированным хирургам."
 	icon_state = "Zaukerite sliver"
 	projectile_type = /obj/item/projectile/bullet/rebar/zaukerite
 
@@ -45,7 +45,7 @@
 
 /obj/item/ammo_casing/rebar/hypernoblium
 	name = "hypernoblium crystal bolt"
-	desc = "Жезл, сплавленный с кристаллом гиперноблиума. При ударе впрыскивает защитный газ."
+	desc = "Стержень, сплавленный с кристаллом гиперноблиума. При попадании вводит защитный газ."
 	icon_state = "Hypernoblium crystal bolt"
 	projectile_type = /obj/item/projectile/bullet/rebar/hypernoblium
 	custom_materials = null
@@ -59,14 +59,14 @@
 
 /obj/item/ammo_casing/rebar/proto_nitrate
 	name = "proto nitrate crystal bolt"
-	desc = "Стержень, пронизанный кристаллами протонитрата. Высокая радиоактивность при ударе."
+	desc = "Стержень с вкраплениями кристаллов протонитрата. При попадании вызывает сильное облучение."
 	icon_state = "Proto nitrate crystal bolt"
 	projectile_type = /obj/item/projectile/bullet/rebar/proto_nitrate
 	custom_materials = null
 
 /obj/item/ammo_casing/rebar/supermatter
 	name = "supermatter bolt"
-	desc = "Подождите, как лук способен стрелять из этого, не запылившись?"
+	desc = "Погодите, как лук вообще может этим стрелять, не превращаясь в пыль?"
 	icon_state = "Supermatter bolt"
 	projectile_type = /obj/item/projectile/bullet/rebar/supermatter
 

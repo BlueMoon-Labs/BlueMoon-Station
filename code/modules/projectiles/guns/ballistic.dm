@@ -1,5 +1,5 @@
 /obj/item/gun/ballistic
-	desc = "Теперь выпускается с такими вкусами, как GUN. По какой-то причине использует патроны калибра 10 мм."
+	desc = "Теперь и со вкусом ОРУЖИЯ. По какой-то причине использует патроны калибра 10 мм."
 	name = "projectile gun"
 	icon_state = "pistol"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -272,7 +272,7 @@
 
 /obj/item/suppressor
 	name = "suppressor"
-	desc = "Синдикатный глушитель стрелкового оружия для максимального шпионажа."
+	desc = "Глушитель Синдиката для стрелкового оружия — для самых скрытных шпионов."
 	icon = 'icons/obj/guns/projectile.dmi'
 	icon_state = "suppressor"
 	w_class = WEIGHT_CLASS_TINY

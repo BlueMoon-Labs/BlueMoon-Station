@@ -80,7 +80,7 @@
 
 /obj/item/book/granter/trait/rifleman
 	name = "The Neo-Russian Rifleman\'s Primer"
-	desc = "Книга с пятнами водки и… крови? На оборотной стороне трудно прочитать, но что-то говорит о затворе. Или помповые. Оба, возможно."
+	desc = "Книга с пятнами водки и... крови? Текст на задней обложке трудно разобрать, но там что-то о продольно-скользящих затворах. Или о помповых ружьях. Возможно, и о том и о другом."
 	oneuse = FALSE
 	granted_trait = TRAIT_FAST_PUMP
 	traitname = "riflery"
@@ -114,7 +114,7 @@
 /obj/item/book/granter/action/drink_fling
 	granted_action = /datum/action/innate/drink_fling
 	name = "Tapper: This One's For You"
-	desc = "Основополагающая работа об умирающем искусстве употребления спиртного."
+	desc = "Основополагающий труд об угасающем искусстве пускать выпивку скользить по барной стойке."
 	icon_state = "barbook"
 	actionname = "drink flinging"
 	oneuse = FALSE
@@ -122,7 +122,7 @@
 
 /datum/action/innate/drink_fling
 	name = "Drink Flinging"
-	desc = "Включает вашу способность с удовольствием бросать стаканы, не проливая их."
+	desc = "Включает или отключает способность эффектно бросать стаканы, не проливая содержимое."
 	button_icon_state = "drinkfling_on"
 	active = TRUE
 	check_flags = 0
@@ -140,7 +140,7 @@
 /obj/item/book/granter/action/origami
 	granted_action = /datum/action/innate/origami
 	name = "The Art of Origami"
-	desc = "Подробное и подробное руководство, объясняющее искусство складывания бумаги."
+	desc = "Скрупулёзное и подробное руководство по искусству складывания бумаги."
 	icon_state = "origamibook"
 	actionname = "origami"
 	oneuse = TRUE
@@ -241,7 +241,7 @@
 	spell = /obj/effect/proc_holder/spell/targeted/smoke
 	spellname = "smoke"
 	icon_state ="booksmoke"
-	desc = "Эта книга переполнена мрачным искусством."
+	desc = "Эта книга полна укуренных искусств."
 	remarks = list("Smoke Bomb! Heh...", "Smoke bomb would do just fine too...", "Wait, there's a machine that does the same thing in chemistry?", "This book smells awful...", "Why all these weed jokes? Just tell me how to cast it...", "Wind will ruin the whole spell, good thing we're in space... Right?", "So this is how the spider clan does it...")
 
 /obj/item/book/granter/spell/smoke/lesser //Chaplain smoke book
@@ -303,7 +303,7 @@
 	spell = /obj/effect/proc_holder/spell/targeted/forcewall
 	spellname = "forcewall"
 	icon_state ="bookforcewall"
-	desc = "На обложке этой книги повсюду посвящены мимам."
+	desc = "На внутренней стороне передней обложки — посвящение всем мимам мира."
 	remarks = list("I can go through the wall! Neat.", "Why are there so many mime references...?", "This would cause much grief in a hallway...", "This is some surprisingly strong magic to create a wall nobody can pass through...", "Why the dumb stance? It's just a flick of the hand...", "Why are the pages so hard to turn, is this even paper?", "I can't mo Oh, i'm fine...")
 
 /obj/item/book/granter/spell/forcewall/recoil(mob/living/user)
@@ -316,7 +316,7 @@
 	spell = /obj/effect/proc_holder/spell/aoe_turf/knock
 	spellname = "knock"
 	icon_state ="bookknock"
-	desc = "Эту книгу трудно держать закрытой должным образом."
+	desc = "Эту книгу трудно держать плотно закрытой."
 	remarks = list("Open Sesame!", "So THAT'S the magic password!", "Slow down, book. I still haven't finished this page...", "The book won't stop moving!", "I think this is hurting the spine of the book...", "I can't get to the next page, it's stuck t- I'm good, it just turned to the next page on it's own.", "Yeah, staff of doors does the same thing. Go figure...")
 
 /obj/item/book/granter/spell/knock/recoil(mob/living/user)
@@ -346,7 +346,7 @@
 	spell = /obj/effect/proc_holder/spell/targeted/charge
 	spellname = "charge"
 	icon_state ="bookcharge"
-	desc = "Эта книга на 100% сделана постпотребительским мастером."
+	desc = "Эта книга на 100% изготовлена из переработанного использованного волшебника."
 	remarks = list("I feel ALIVE!", "I CAN TASTE THE MANA!", "What a RUSH!", "I'm FLYING through these pages!", "THIS GENIUS IS MAKING IT!", "This book is ACTION PAcKED!", "HE'S DONE IT", "LETS GOOOOOOOOOOOO", "Just wait faster is all...")
 
 /obj/item/book/granter/spell/charge/recoil(mob/user)
@@ -358,7 +358,7 @@
 	spell = /obj/effect/proc_holder/spell/targeted/summonitem
 	spellname = "instant summons"
 	icon_state ="booksummons"
-	desc = "Книга яркая и яркая, ее сложно не заметить."
+	desc = "Эта книга яркая и аляповатая, её трудно не заметить."
 	remarks = list("I can't look away from the book!", "The words seem to pop around the page...", "I just need to focus on one item...", "Make sure to have a good grip on it when casting...", "Slow down, book. I still haven't finished this page...", "Sounds pretty great with some other magical artifacts...", "Magicians must love this one.")
 
 /obj/item/book/granter/spell/summonitem/recoil(mob/user)
@@ -482,7 +482,7 @@
 	martial = /datum/martial_art/krav_maga
 	name = "parchment scroll"
 	martialname = "krav maga"
-	desc = "Обрывок потертого пергамента, написанный на древнем языке. Каким-то образом еще можно понять уроки!"
+	desc = "Потёртый обрывок пергамента с текстом на древнем языке. Каким-то образом вы всё же понимаете эти уроки!"
 	greet = "<span class='sciradio'>You have learned the ancient martial art of Krav Maga. You have special attacks with which to take down your foes.</span>"
 	icon = 'icons/obj/wizard.dmi'
 	icon_state ="scroll2"
@@ -514,7 +514,7 @@
 
 /obj/item/book/granter/crafting_recipe/threads //Durathread crafting book
 	name = "Credible Threads"
-	desc = "Простая книга о шитье и изготовлении полезной одежды из ткани и ниток."
+	desc = "Простая книга о шитье и изготовлении полезной одежды из ткани и дюраткани."
 	crafting_recipe_types = list(/datum/crafting_recipe/durathread_duffelbag, /datum/crafting_recipe/durathread_toolbelt, /datum/crafting_recipe/durathread_bandolier, /datum/crafting_recipe/durathread_helmet, /datum/crafting_recipe/durathread_vest)
 	icon_state = "tailers_art1"
 	oneuse = FALSE
@@ -522,7 +522,7 @@
 
 /obj/item/book/granter/crafting_recipe/cooking_sweets_101 //We start at 101 for 103 and 105
 	name = "Cooking Desserts 101"
-	desc = "Кулинарная книга, которая научит вас еще нескольким новейшим десертам. Одобрен ИИ и является бестселлером на Honkplanet."
+	desc = "Кулинарная книга, которая научит вас готовить ещё несколько новейших десертов. Одобрена ИИ и стала бестселлером на Хонкпланете."
 	crafting_recipe_types = list(/datum/crafting_recipe/food/mimetart, /datum/crafting_recipe/food/berrytart, /datum/crafting_recipe/food/cocolavatart, /datum/crafting_recipe/food/clowncake, /datum/crafting_recipe/food/vanillacake)
 	icon_state = "cooking_learing_sweets"
 	oneuse = FALSE
@@ -546,7 +546,7 @@
 
 /obj/item/book/granter/crafting_recipe/under_the_oven //Illegal cook book
 	name = "Under The Oven"
-	desc = "Кулинарная книга, которая научит вас множеству запрещенных и забавных сладостей. MALF II одобрен и является бестселлером на черном рынке."
+	desc = "Кулинарная книга, которая научит вас готовить множество запрещённых и забавных сладостей. Одобрена сбойным ИИ и стала бестселлером на чёрном рынке."
 	crafting_recipe_types = list()
 	icon_state = "cooking_learing_illegal"
 	oneuse = FALSE

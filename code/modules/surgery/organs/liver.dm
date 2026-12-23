@@ -86,7 +86,7 @@
 /obj/item/organ/liver/slime
 	name = "viscoplasm" //this is the name that Fermis came up with when working on that organ PR that never got finished - if Fermis ever updates this, this probably will have a lot more functionality.
 	icon_state = "liver-s"
-	desc = "Органелла, напоминающая печень у слизняков."
+	desc = "Органелла человека-слизня, напоминающая печень."
 
 /obj/item/organ/liver/fly
 	name = "insectoid liver"

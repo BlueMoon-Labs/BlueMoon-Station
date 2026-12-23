@@ -131,7 +131,7 @@
 /obj/item/organ/ears/cybernetic/upgraded
 	name = "upgraded cybernetic ears"
 	icon_state = "ears-c-u"
-	desc = "продвинутое кибернетическое ухо, превосходящее по характеристикам органическое ухо"
+	desc = "Усовершенствованное кибернетическое ухо, превосходящее по характеристикам органическое."
 	damage_multiplier = 0.5
 
 /obj/item/organ/ears/cybernetic/emp_act(severity)

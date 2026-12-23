@@ -194,7 +194,7 @@
 
 /datum/design/e45_drum/empty
 	name = "Drum Enforcer magazine (Empty)"
-	desc = "Барабан Мк. Журнал 58, в основном известный своими джемами."
+	desc = "Барабанный магазин для Mk. 58, известный прежде всего частыми заклиниваниями."
 	id = "e45_drum_empty"
 	materials = list(/datum/material/iron = 20000)
 	build_path = /obj/item/ammo_box/magazine/e45/e45_drum/empty
@@ -283,7 +283,7 @@
 
 /datum/design/mk60
 	name = "Enfrocer MK60 upgrade kit"
-	desc = "Набор запчастей для модернизации пистолета Инфорсер до версии МК60. Можно использовать только на пустом пистолете."
+	desc = "Набор запчастей для модернизации пистолета Enforcer до версии MK60. Можно использовать только на разряженном оружии."
 	id = "mk60"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 7500, /datum/material/uranium = 2500, /datum/material/plastic = 1500)
@@ -294,7 +294,7 @@
 
 /datum/design/mk62
 	name = "Enfrocer MK62 upgrade kit"
-	desc = "Комплект запчастей для модернизации пистолета МК60 до версии МК62. Можно использовать только на пустом пистолете."
+	desc = "Комплект запчастей для модернизации пистолета MK60 до версии MK62. Можно использовать только на разряженном оружии."
 	id = "mk62"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 7500, /datum/material/gold = 1500, /datum/material/titanium = 1000 )
@@ -306,7 +306,7 @@
 /datum/design/vector
 
 	name = "Vector SMG convetion kit"
-	desc = "Набор запчастей для модернизации пистолета МК60 до пистолета-пулемета Вектор. Можно использовать только на пустом пистолете."
+	desc = "Набор запчастей для переделки пистолета MK60 в пистолет-пулемёт Vector. Можно использовать только на разряженном оружии."
 	id = "vector"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 7500, /datum/material/silver = 3500, /datum/material/titanium = 2000 )

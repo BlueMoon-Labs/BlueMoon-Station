@@ -796,7 +796,7 @@
 
 /obj/item/slimepotion/enhancer
 	name = "extract enhancer"
-	desc = "Мощная химическая смесь, которая даст экстракту слизи дополнительное применение."
+	desc = "Мощная химическая смесь, добавляющая экстракту слайма ещё одно использование."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potpurple"
 

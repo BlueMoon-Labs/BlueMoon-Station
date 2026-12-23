@@ -179,7 +179,7 @@
 
 /obj/item/sliced_pipe
 	name = "halved pipe"
-	desc = "Две половинные трубы, сделанные из одной."
+	desc = "Две половинки одной трубы."
 	w_class = WEIGHT_CLASS_SMALL
 	icon = 'icons/obj/grenade.dmi'
 	icon_state = "slicedapart"

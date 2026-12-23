@@ -11,7 +11,7 @@
 /datum/action/cooldown/bloodsucker/targeted/tremere/thaumaturgy
 	name = "Level 1: Thaumaturgy"
 	upgraded_power = /datum/action/cooldown/bloodsucker/targeted/tremere/thaumaturgy/two
-	desc = "Выстрелите в врага кровавую стрелу, нанося ожоги."
+	desc = "Выстрелите во врага кровавой стрелой, нанося ожоги."
 	level_current = 1
 	button_icon_state = "power_thaumaturgy"
 	power_explanation = "Thaumaturgy:\n\
@@ -167,7 +167,7 @@
 
 /obj/item/shield/bloodsucker
 	name = "blood shield"
-	desc = "Щит, сделанный из крови, требующий крови для выдерживания ударов."
+	desc = "Щит из крови, расходующий кровь при отражении ударов."
 	item_flags = ABSTRACT | DROPDEL
 	icon = 'modular_bluemoon/code/modules/antagonists/bloodsucker/bloodsucker_rework/icons/vamp_obj.dmi'
 	icon_state = "blood_shield"

@@ -678,7 +678,7 @@
 
 /obj/item/organ/lungs/ashwalker
 	name = "ash lungs"
-	desc = "почерневшие легкие, идентичные образцам, найденным в лавовой стране, и не приспособленные к более высокому давлению воздуха."
+	desc = "Почерневшие лёгкие, идентичные образцам с Лаваленда и не приспособленные к повышенному давлению воздуха."
 	icon_state = "lungs-ll"
 	safe_breath_min = 3 //able to handle much thinner oxygen, something something ash storm adaptation
 	safe_breath_max = 18 // Air standards is 22kPa of O2, LL is 14kPa

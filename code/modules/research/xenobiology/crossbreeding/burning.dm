@@ -379,7 +379,7 @@ Burning extracts:
 
 /obj/item/slimepotion/extract_cloner
 	name = "extract cloning potion"
-	desc = "Более мощная версия зелья усиления экстракта, способная клонировать обычные экстракты слизи."
+	desc = "Более мощная версия зелья усиления экстракта, способная клонировать обычные экстракты слаймов."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potpurple"
 

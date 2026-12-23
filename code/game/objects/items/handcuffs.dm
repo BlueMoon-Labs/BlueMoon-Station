@@ -242,7 +242,7 @@
 	return
 
 /obj/item/restraints/handcuffs/cable/zipties/used
-	desc = "Пара сломанных застежек-молний."
+	desc = "Пара порванных пластиковых стяжек."
 	icon_state = "cuff_used"
 
 /obj/item/restraints/handcuffs/cable/zipties/used/attack()
@@ -453,6 +453,6 @@
 
 /obj/item/restraints/legcuffs/bola/bone //Lavaland variant
 	name = "tribal bola"
-	desc = "Оружие из большеберцовой кости, предназначенное для метания в цель. При соединении с указанной целью он обхватывает их ноги, затрудняя быстрое передвижение."
+	desc = "Племенное метательное оружие из кости. При попадании обвивает ноги цели, мешая ей быстро двигаться."
 	icon_state = "bone_bola"
 

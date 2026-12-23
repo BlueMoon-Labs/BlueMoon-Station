@@ -1,7 +1,7 @@
 // Inflatable barriers and their folded forms, ported from Paradise.
 /obj/item/inflatable
 	name = "inflatable wall"
-	desc = "Складчатая мембрана, которая при активации быстро расширяется до большой кубической формы."
+	desc = "Сложенная мембрана, которая при активации быстро раздувается в большой куб."
 	icon = 'modular_bluemoon/icons/obj/structures/inflatable.dmi'
 	icon_state = "folded_wall"
 	w_class = WEIGHT_CLASS_SMALL
@@ -113,7 +113,7 @@
 
 /obj/item/inflatable/door
 	name = "inflatable door"
-	desc = "Складчатая мембрана, которая при активации быстро расширяется в простую дверь."
+	desc = "Сложенная мембрана, которая при активации быстро раздувается в простую дверь."
 	icon_state = "folded_door"
 	structure_path = /obj/structure/inflatable/door
 
