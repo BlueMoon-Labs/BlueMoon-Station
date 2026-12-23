@@ -4656,7 +4656,6 @@
 /obj/structure/table/reinforced,
 /obj/item/folder/red,
 /obj/item/taperecorder,
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
 /obj/item/fee_terminal{
 	pixel_x = -9
 	},
@@ -20596,18 +20595,6 @@
 	dir = 8
 	},
 /area/science/robotics/lab)
-"bpW" = (
-/obj/machinery/door/poddoor/shutters/preopen{
-	id = "robotics2";
-	name = "robotics lab shutters"
-	},
-/obj/machinery/door/poddoor/shutters/preopen{
-	id = "robotics2";
-	name = "robotics lab shutters"
-	},
-/obj/effect/spawner/structure/window/shuttle,
-/turf/open/floor/plating,
-/area/science/robotics/lab)
 "bpX" = (
 /obj/machinery/firealarm{
 	dir = 8;
@@ -25452,7 +25439,6 @@
 /obj/item/stock_parts/subspace/filter,
 /obj/item/stock_parts/subspace/filter,
 /obj/effect/turf_decal/tile/yellow/full,
-/obj/structure/closet/crate,
 /obj/machinery/light/small{
 	dir = 1
 	},
@@ -32860,9 +32846,7 @@
 	name = "Incinerator Access";
 	req_access_txt = "12"
 	},
-/obj/structure/barricade/wooden{
-	name = "wooden barricade (CLOSED)"
-	},
+/obj/structure/barricade/wooden,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
@@ -34186,9 +34170,7 @@
 /obj/machinery/door/airlock/maintenance/abandoned{
 	req_access_txt = "12"
 	},
-/obj/structure/barricade/wooden{
-	name = "wooden barricade (CLOSED)"
-	},
+/obj/structure/barricade/wooden,
 /obj/effect/mapping_helpers/airlock/unres,
 /turf/open/floor/plating,
 /area/maintenance/aft)
@@ -40435,9 +40417,7 @@
 	name = "abandoned library";
 	req_access_txt = "12"
 	},
-/obj/structure/barricade/wooden{
-	name = "wooden barricade (CLOSED)"
-	},
+/obj/structure/barricade/wooden,
 /obj/effect/mapping_helpers/airlock/unres{
 	dir = 8
 	},
@@ -47629,7 +47609,6 @@
 /area/maintenance/department/medical/morgue)
 "fxb" = (
 /obj/machinery/suit_storage_unit/standard_unit,
-/obj/machinery/suit_storage_unit/standard_unit,
 /obj/effect/turf_decal/bot/yellow,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 1
@@ -50638,9 +50617,7 @@
 /obj/machinery/door/airlock/maintenance/abandoned{
 	req_access_txt = "12"
 	},
-/obj/structure/barricade/wooden{
-	name = "wooden barricade (CLOSED)"
-	},
+/obj/structure/barricade/wooden,
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
@@ -54668,7 +54645,6 @@
 "jdu" = (
 /obj/structure/table/reinforced,
 /obj/machinery/light/floor,
-/obj/machinery/light/floor,
 /obj/item/clothing/glasses/sunglasses/reagent,
 /obj/item/reagent_containers/food/drinks/drinkingglass/shotglass{
 	pixel_x = -5;
@@ -57892,8 +57868,8 @@
 /obj/structure/disposalpipe/segment{
 	dir = 5
 	},
-/obj/item/banner/catcrin{
-	anchored = 1
+/obj/item/toy/plush/mothplushie{
+	pixel_y = -6
 	},
 /turf/open/floor/plating,
 /area/maintenance/disposal)
@@ -81127,12 +81103,6 @@
 /obj/effect/turf_decal/siding/thinplating/dark,
 /turf/open/floor/plasteel/white/textured,
 /area/service/kitchen)
-"wAf" = (
-/obj/structure/barricade/wooden{
-	name = "wooden barricade (CLOSED)"
-	},
-/turf/open/floor/plating,
-/area/maintenance/port/aft)
 "wAj" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 9
@@ -81174,11 +81144,6 @@
 	},
 /turf/open/floor/plasteel/white/textured,
 /area/security/prison)
-"wAS" = (
-/obj/structure/lattice/catwalk,
-/obj/structure/lattice/catwalk,
-/turf/open/space/basic,
-/area/solars/port/aft)
 "wAX" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -101713,7 +101678,7 @@ aoV
 aaa
 bCq
 bCq
-wAf
+nYM
 bCq
 bCq
 cAK
@@ -102243,7 +102208,7 @@ xYW
 xYW
 xYW
 xYW
-wAS
+xYW
 xYW
 aaa
 aaa
@@ -105731,7 +105696,7 @@ pJj
 iXM
 khx
 aaa
-iNX
+gXs
 fqL
 rgu
 fbr
@@ -129954,7 +129919,7 @@ bfV
 bfV
 bfV
 bfV
-bpW
+buj
 brs
 bfV
 bfV

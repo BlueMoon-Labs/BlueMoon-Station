@@ -45,13 +45,13 @@
 	return TRUE
 
 /obj/structure/closet/secure_closet/genpop/proc/handle_edit_sentence(mob/user)
-	prisoner_name = sanitize(input(user, "Please input the name of the prisoner.", "Prisoner Name", registered_id.registered_name) as text|null)
+	prisoner_name = sanitize(tgui_input_text_raw(user, "Введите имя заключённого.", "Имя заключённого", registered_id.registered_name))
 	if(prisoner_name == null | !user.Adjacent(src))
 		return FALSE
-	sentence_length = input(user, "Please input the length of their sentence in minutes (0 for perma).", "Sentence Length", registered_id.sentence) as num|null
+	sentence_length = tgui_input_number(user, "Введите срок заключения в минутах (0 — пожизненно).", "Срок заключения", registered_id.sentence)
 	if(sentence_length == null | !user.Adjacent(src))
 		return FALSE
-	crimes = sanitize(input(user, "Please input their crimes.", "Crimes", registered_id.crime) as text|null)
+	crimes = sanitize(tgui_input_text_raw(user, "Укажите преступления заключённого.", "Преступления", registered_id.crime))
 	if(crimes == null | !user.Adjacent(src))
 		return FALSE
 
@@ -83,7 +83,7 @@
 
 	if(!broken && locked && registered_id != null)
 		var/name = registered_id.registered_name
-		var/result = alert(user, "This locker currently contains [name]'s personal belongings ","Locker In Use","Reset","Amend ID", "Open")
+		var/result = tgui_alert(user, "В шкафчике находятся личные вещи: [name].", "Шкафчик занят", list("Reset", "Amend ID", "Open"))
 		if(!user.Adjacent(src))
 			return
 		if(result == "Reset")

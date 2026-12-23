@@ -187,7 +187,7 @@
 			var/desired = params["amount"] ? floor(text2num(params["amount"])) : null
 
 			if(isnull(desired))
-				desired = input(usr, "Сколько одноимённых предметов выплюнуть?", "Желудок морфа", 1) as num|null
+				desired = tgui_input_number(usr, "Сколько одноимённых предметов выплюнуть?", "Желудок морфа", 1)
 
 			if(isnull(desired))
 				return TRUE

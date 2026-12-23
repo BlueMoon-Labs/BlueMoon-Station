@@ -2,9 +2,16 @@
 /// то есть десятки килобайт текста, так что список держим коротким.
 #define SELECT_EQUIPMENT_PREVIEW_CACHE_MAX 64
 
-/client/proc/cmd_select_equipment(mob/target in GLOB.mob_list)
+/client/proc/cmd_select_equipment(mob/target = null)
 	set category = "Admin.Events"
 	set name = "Select equipment"
+	if(isnull(target))
+		if(!check_rights(0))
+			return
+		var/datum/admins/target_holder = holder
+		target = tgui_input_list(src, "Выберите моба.", "Выбор снаряжения", GLOB.mob_list)
+		if(QDELETED(target) || !target_holder?.can_continue_admin_action(src, 0))
+			return
 
 
 	var/datum/select_equipment/ui = new(usr, target)
@@ -56,7 +63,7 @@
 	user = CLIENT_FROM_VAR(_user)
 
 	if(!ishuman(target) && !isobserver(target))
-		alert("Invalid mob")
+		tgui_alert(usr, "Недопустимый моб.", null, list("Ok"))
 		return
 	target_mob = target
 
@@ -275,7 +282,7 @@
 
 /client/proc/admin_apply_outfit(mob/target, dresscode, delete_pocket, spawn_method, random_char, give_return, apply_quirks = FALSE)
 	if(!ishuman(target) && !isobserver(target))
-		alert("Invalid mob")
+		tgui_alert(usr, "Недопустимый моб.", null, list("Ok"))
 		return
 
 	if(!dresscode)

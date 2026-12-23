@@ -168,9 +168,9 @@
 		return
 	//Full list of exposable genitals created
 	var/obj/item/organ/genital/picked_organ
-	picked_organ = input(src, "Choose which genitalia to expose/hide", "Expose/Hide genitals") as null|anything in (getorganslot(ORGAN_SLOT_ANUS) ? genital_list : genital_list + list("anus"))
+	picked_organ = tgui_input_list(src, "Выберите гениталии, которые нужно обнажить или скрыть.", "Видимость гениталий", (getorganslot(ORGAN_SLOT_ANUS) ? genital_list : genital_list + list("anus")), localize = list("anus"))
 	if(picked_organ && (picked_organ in internal_organs))
-		var/picked_visibility = input(src, "Choose visibility setting", "Expose/Hide genitals") as null|anything in GLOB.genitals_visibility_toggles
+		var/picked_visibility = tgui_input_list(src, "Выберите режим видимости.", "Видимость гениталий", GLOB.genitals_visibility_toggles)
 		if(picked_visibility && picked_organ && (picked_organ in internal_organs))
 			picked_organ.toggle_visibility(picked_visibility)
 
@@ -202,7 +202,7 @@
 	if(!genital_list.len) //There's nothing that can show arousal
 		return
 	var/obj/item/organ/genital/picked_organ
-	picked_organ = input(src, "Choose which genitalia to toggle arousal on", "Set genital arousal", null) in genital_list
+	picked_organ = tgui_input_list(src, "Выберите гениталии для переключения возбуждения.", "Возбуждение гениталий", genital_list, null)
 	if(picked_organ)
 		if(istype(picked_organ, /obj/item/organ/genital/penis))
 			//SPLURT edit

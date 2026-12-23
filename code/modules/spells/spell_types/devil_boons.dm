@@ -43,7 +43,10 @@
 	for(var/mob/C in targets)
 		if(!C.client)
 			continue
-		C.client.view_size.setTo((input("Select view range:", "Range", 4) in ranges) - 7)
+		var/view_range = tgui_input_list(usr, "Выберите дальность обзора:", "Дальность обзора", ranges, 4)
+		if(isnull(view_range) || !C.client)
+			continue
+		C.client.view_size.setTo(view_range - 7)
 
 /obj/effect/proc_holder/spell/targeted/summon_friend
 	name = "Summon Friend"

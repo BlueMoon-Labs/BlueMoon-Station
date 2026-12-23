@@ -297,7 +297,7 @@
 				return FALSE										//BLUEMOON ADD END
 	if(max_rooms > 0 && mob_dorms[user]?.len >= max_rooms && !activeRooms["[room_number]"] && !storedRooms["[room_number]"])
 		to_chat(user, span_warning("Your free trial of Hilbert's Hotel has ended! Please select one of the rooms you've already visited."))
-		room_number = input(user, "Select one of your previous rooms", "Room number") as null|anything in mob_dorms[user]
+		room_number = tgui_input_list(user, "Выберите одну из своих прежних комнат.", "Номер комнаты", mob_dorms[user])
 
 	//SPLURT EDIT END
 	if(!room_number)
@@ -752,7 +752,7 @@
 	if(!parentSphere)
 		to_chat(user, "<span class='warning'>The door seems to be malfunctioning and refuses to operate!</span>")
 		return
-	if(alert(user, "Hilbert's Hotel would like to remind you that while we will do everything we can to protect the belongings you leave behind, we make no guarantees of their safety while you're gone, especially that of the health of any living creatures. With that in mind, are you ready to leave?", "Exit", "Leave", "Stay") == "Leave")
+	if(tgui_alert(user, "Отель Гильберта напоминает: мы постараемся защитить оставленные вещи, но не гарантируем их сохранность во время вашего отсутствия, особенно здоровье живых существ. Вы готовы уйти?", "Выход", list("Уйти", "Остаться")) == "Уйти")
 		if(!CHECK_MOBILITY(user, MOBILITY_MOVE) || (get_dist(get_turf(src), get_turf(user)) > 1)) //no teleporting around if they're dead or moved away during the prompt.
 			return
 		parentSphere.MobTransfer(user, get_turf(parentSphere))

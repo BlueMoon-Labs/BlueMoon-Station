@@ -376,7 +376,7 @@
 		to_chat(usr, "<span class='warning'>Wireless control is disabled!</span>")
 		return
 
-	var/reason = input(src, "What is the nature of your emergency? ([CALL_SHUTTLE_REASON_LENGTH] characters required.)", "Confirm Shuttle Call") as null|text
+	var/reason = tgui_input_text(src, "Опишите причину чрезвычайной ситуации (не менее [CALL_SHUTTLE_REASON_LENGTH] символов).", "Подтверждение вызова шаттла", trim_input = FALSE)
 
 	if(incapacitated())
 		return
@@ -703,7 +703,7 @@
 			for(var/i in C.network)
 				cameralist[i] = i
 	var/old_network = network
-	network = input(U, "Which network would you like to view?") as null|anything in cameralist
+	network = tgui_input_list(U, "Какую сеть вы хотите просмотреть?", "Выбор сети", cameralist)
 
 	if(!U.eyeobj)
 		U.view_core()
@@ -737,7 +737,7 @@
 	if(incapacitated())
 		return
 	var/list/ai_emotions = list("Very Happy", "Happy", "Neutral", "Unsure", "Confused", "Sad", "BSOD", "Blank", "Problems?", "Awesome", "Facepalm", "Thinking", "Friend Computer", "Dorfy", "Blue Glow", "Red Glow")
-	var/n_emote = input("Please, select a status!", "AI Status", null, null) in ai_emotions
+	var/n_emote = tgui_input_list(usr, "Выберите статус!", "Статус ИИ", ai_emotions, null)
 	if(!n_emote)
 		return
 	emote_display = n_emote
@@ -804,7 +804,7 @@
 		available_barks = sort_list(available_barks)
 
 	// Исправленный синтаксис input, чтобы не конфликтовать с типами данных
-	var/selection = input(src, "Выберите новый речевой модуль:", "Голосовая матрица") as null|anything in available_barks
+	var/selection = tgui_input_list(src, "Выберите новый речевой модуль:", "Голосовая матрица", available_barks)
 
 	if(!selection || incapacitated())
 		return
@@ -830,7 +830,9 @@
 	if(incapacitated())
 		return
 	var/input
-	switch(alert("Would you like to select a hologram based on a crew member, an animal, or switch to a unique avatar?",,"Crew Member","Unique","Animal"))
+	switch(tgui_alert(usr, "Выбрать голограмму члена экипажа, животного или уникальный аватар?", null, list("Crew Member", "Unique", "Animal")))
+		if(null)
+			return
 		if("Crew Member")
 			var/list/personnel_list = list()
 
@@ -838,7 +840,7 @@
 				personnel_list["[t.fields["name"]]: [t.fields["rank"]]"] = t//Pull names and rank; сама запись, не картинка.
 
 			if(personnel_list.len)
-				input = input("Select a crew member:") as null|anything in personnel_list
+				input = tgui_input_list(usr, "Выберите члена экипажа:", "Голограмма", personnel_list)
 				// В список кладутся записи, а кадр строится только для выбранной.
 				var/datum/data/record/chosen_record = personnel_list[input]
 				var/icon/character_icon = chosen_record?.get_record_image()
@@ -846,7 +848,7 @@
 					qdel(holo_icon)//Clear old icon so we're not storing it in memory.
 					holo_icon = getHologramIcon(icon(character_icon), FALSE, hologram_color)
 			else
-				alert("No suitable records found. Aborting.")
+				tgui_alert(usr, "Подходящих записей нет. Операция отменена.", null, list("ОК"))
 
 		if("Animal")
 			var/list/icon_list = list(
@@ -865,7 +867,7 @@
 			"spider" = 'icons/mob/animal.dmi'
 			)
 
-			input = input("Please select a hologram:") as null|anything in icon_list
+			input = tgui_input_list(usr, "Выберите голограмму:", "Голограмма", icon_list)
 			if(input)
 				qdel(holo_icon)
 				switch(input)
@@ -889,7 +891,7 @@
 				"custom"
 				)
 
-			input = input("Please select a hologram:") as null|anything in icon_list
+			input = tgui_input_list(usr, "Выберите голограмму:", "Голограмма", icon_list)
 			if(input)
 				qdel(holo_icon)
 				switch(input)
@@ -1216,7 +1218,7 @@
 		if(length(possible) == 1)
 			target = possible[1]
 		else
-			target = input(src, "Какой оболочкой управлять?") as null|anything in possible
+			target = tgui_input_list(src, "Какой оболочкой управлять?", "", possible)
 			if(!target || QDELETED(src) || !mind || deployed_shell || incapacitated() || control_disabled)
 				return
 
@@ -1294,7 +1296,7 @@
 	if(incapacitated())
 		return
 	//SPLURT CHANGES (No longer tells AI it has to ahelp first)
-	switch(alert("Would you like to enter cryo? This will ghost you.",,"Yes.","No."))
+	switch(tgui_alert(usr, "Войти в криосон? Вы станете призраком.", null, list("Yes.", "No.")))
 		if("Yes.")
 			src.ghostize(FALSE, penalize = TRUE)
 			var/announce_rank = "Artificial Intelligence,"

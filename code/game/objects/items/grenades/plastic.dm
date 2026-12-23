@@ -101,7 +101,9 @@
 	if(nadeassembly)
 		nadeassembly.attack_self(user)
 		return
-	var/newtime = input(usr, "Please set the timer.", "Timer", 10) as num
+	var/newtime = tgui_input_number(usr, "Установите таймер.", "Таймер", 10)
+	if(isnull(newtime) || QDELETED(src) || QDELETED(user))
+		return
 	if(user.get_active_held_item() == src)
 		newtime = clamp(newtime, 10, 60000)
 		det_time = newtime

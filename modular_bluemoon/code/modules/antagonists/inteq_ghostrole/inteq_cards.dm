@@ -91,9 +91,9 @@
 
 		var/popup_input
 		if(bank_support == ID_FREE_BANK_ACCOUNT)
-			popup_input = alert(user, "Choose Action", "Agent ID", "Show", "Forge/Reset", "Change Account ID")
+			popup_input = tgui_alert(user, "Выберите действие.", "Карта агента", list("Show", "Forge/Reset", "Change Account ID"))
 		else
-			popup_input = alert(user, "Choose Action", "Agent ID", "Show", "Forge/Reset")
+			popup_input = tgui_alert(user, "Выберите действие.", "Карта агента", list("Show", "Forge/Reset"))
 		if(!user.canUseTopic(src, BE_CLOSE, FALSE))
 			return
 		if(popup_input == "Forge/Reset" && !forged)

@@ -11,7 +11,7 @@
 		return
 	subtler(message)
 
-/mob/living/verb/subtler(message = "" as message)
+/mob/living/verb/subtler(message = "" as message|null)
 	set name = "Subtler Anti-Ghost"
 	set category = "Say"
 	if(GLOB.say_disabled)	//This is here to try to identify lag problems
@@ -62,7 +62,7 @@
 		return
 	subtler_target(message)
 
-/mob/living/verb/subtler_target(message = "" as message)
+/mob/living/verb/subtler_target(message = "" as message|null)
 	set name = "Subtler Target"
 	set category = "Say"
 	if(GLOB.say_disabled)	//This is dumb but it's here because heehoo copypaste, who the FUCK uses this to identify lag?

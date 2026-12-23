@@ -212,7 +212,7 @@
 	if(!forced_holder && !can_continue_admin_action(action_client, R_BAN))
 		return "Not enough rights"
 	if(!seen_before && !guest_key && !forced_holder)
-		if(alert(usr, "[bankey] has not been seen before, are you sure you want to create a ban for them?", "Unknown ckey", "Yes", "No", "Cancel") != "Yes")
+		if(tgui_alert(usr, "Игрок [bankey] ранее не заходил на сервер. Создать блокировку?", "Неизвестный ckey", list("Да", "Нет", "Отмена")) != "Да")
 			return "Canceled"
 	if(!forced_holder && !can_continue_admin_action(action_client, R_BAN))
 		return "Not enough rights"

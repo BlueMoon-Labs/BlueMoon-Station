@@ -389,7 +389,7 @@
 				update_quickbind()
 			else
 				// todo: async this due to ((input)) but its fine for now
-				var/target_index = input("Позиция [initial(path.name)], от 1 до [maximum_quickbound]?", "Ввод")  as num|null
+				var/target_index = tgui_input_number(usr, "Позиция [initial(path.name)], от 1 до [maximum_quickbound]?", "Ввод")
 				if(isnum(target_index) && target_index > 0 && target_index <= maximum_quickbound && !..())
 					var/datum/clockwork_scripture/S
 					if(LAZYLEN(quickbound) >= target_index)

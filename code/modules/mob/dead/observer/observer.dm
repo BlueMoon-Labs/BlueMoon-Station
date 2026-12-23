@@ -672,9 +672,13 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 	else
 		client.view_size.resetToDefault()
 
-/mob/dead/observer/verb/add_view_range(input as num)
+/mob/dead/observer/verb/add_view_range(input = null as num|null)
 	set name = "Add View Range"
 	set hidden = TRUE
+	if(isnull(input))
+		input = tgui_input_number(src, "На сколько изменить дальность обзора?", "Дальность обзора", default = 1)
+		if(QDELETED(src) || !client || isnull(input))
+			return
 	var/max_view = client.prefs.unlock_content ? GHOST_MAX_VIEW_RANGE_MEMBER : GHOST_MAX_VIEW_RANGE_DEFAULT
 	if(input)
 		client.rescale_view(input, 15, (max_view*2)+1)
@@ -699,7 +703,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 	set hidden = 1
 	to_chat(src, "<span class='danger'>You are dead! You have no mind to store memory!</span>")
 
-/mob/dead/observer/add_memory()
+/mob/dead/observer/add_memory(msg = null as message|null)
 	set hidden = 1
 	to_chat(src, "<span class='danger'>You are dead! You have no mind to store memory!</span>")
 

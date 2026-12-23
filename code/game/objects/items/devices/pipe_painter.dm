@@ -26,7 +26,10 @@
 		user.visible_message("<span class='notice'>[user] paints \the [P] [paint_color].</span>","<span class='notice'>You paint \the [P] [paint_color].</span>")
 
 /obj/item/pipe_painter/attack_self(mob/user)
-	paint_color = input("Which colour do you want to use?","Pipe painter") in GLOB.pipe_paint_colors
+	var/new_color = tgui_input_list(usr, "Какой цвет вы хотите использовать?", "Покраска труб", GLOB.pipe_paint_colors)
+	if(isnull(new_color) || QDELETED(src))
+		return
+	paint_color = new_color
 
 /obj/item/pipe_painter/examine(mob/user)
 	. = ..()

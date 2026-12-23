@@ -736,7 +736,10 @@
 		return
 	if((can_flashlight && gun_light) && (can_bayonet && bayonet)) //give them a choice instead of removing both
 		var/list/possible_items = list(gun_light, bayonet)
-		var/obj/item/item_to_remove = input(user, "Выберите, что убрать", "Убрать аксессуар") as null|obj in possible_items
+		var/list/object_choices = list()
+		for(var/obj/object in possible_items)
+			object_choices += object
+		var/obj/item/item_to_remove = tgui_input_list(user, "Выберите, что убрать", "Убрать аксессуар", object_choices)
 		if(!item_to_remove || !user.canUseTopic(src, BE_CLOSE, FALSE, NO_TK))
 			return
 		return remove_gun_attachment(user, I, item_to_remove)

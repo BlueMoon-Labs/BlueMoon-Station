@@ -28,7 +28,7 @@ Self-sustaining extracts:
 	return INITIALIZE_HINT_QDEL
 
 /obj/item/autoslime/attack_self(mob/user)
-	var/reagentselect = input(user, "Choose the reagent the extract will produce.", "Self-sustaining Reaction") as null|anything in extract.activate_reagents
+	var/reagentselect = tgui_input_list(user, "Выберите реагент, который будет производить экстракт.", "Самоподдерживающаяся реакция", extract.activate_reagents)
 	var/amount = 5
 	var/secondary
 

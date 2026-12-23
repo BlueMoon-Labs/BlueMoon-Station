@@ -250,11 +250,11 @@ AI MODULES
 	laws = list("")
 
 /obj/item/ai_module/supplied/freeform/attack_self(mob/user)
-	var/newpos = input("Please enter the priority for your new law. Can only write to law sectors 15 and above.", "Law Priority (15+)", lawpos) as num|null
+	var/newpos = tgui_input_number(usr, "Введите приоритет нового закона. Запись разрешена только в секторы с номером 15 и выше.", "Приоритет закона (15+)", lawpos)
 	if(newpos == null)
 		return
 	if(newpos < 15)
-		var/response = alert("Error: The law priority of [newpos] is invalid,  Law priorities below 14 are reserved for core laws,  Would you like to change that that to 15?", "Invalid law priority", "Change to 15", "Cancel")
+		var/response = tgui_alert(usr, "Недопустимый приоритет закона: [newpos]. Низкие приоритеты зарезервированы для основных законов. Установить значение 15?", "Недопустимый приоритет", list("Change to 15", "Cancel"))
 		if (!response || response == "Cancel")
 			return
 		newpos = 15
@@ -285,7 +285,7 @@ AI MODULES
 	var/lawpos = 1
 
 /obj/item/ai_module/remove/attack_self(mob/user)
-	lawpos = input("Please enter the law you want to delete.", "Law Number", lawpos) as num|null
+	lawpos = tgui_input_number(usr, "Введите номер закона, который нужно удалить.", "Номер закона", lawpos)
 	if(lawpos == null)
 		return
 	if(lawpos <= 0)

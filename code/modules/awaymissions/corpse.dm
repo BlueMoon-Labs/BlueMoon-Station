@@ -777,8 +777,8 @@
 	can_load_appearance = TRUE
 
 /obj/effect/mob_spawn/human/alive/space_bar_patron/on_attack_hand(mob/user, act_intent = user.a_intent, unarmed_attack_flags)
-	var/despawn = alert("Return to cryosleep? (Warning, Your mob will be deleted!)",,"Да","Нет")
-	if(despawn == "Нет" || !loc || !Adjacent(user))
+	var/despawn = tgui_alert(usr, "Вернуться в криосон? Внимание: ваш моб будет удалён!", null, list("Да", "Нет"))
+	if(despawn != "Да" || !loc || !Adjacent(user))
 		return
 	user.visible_message("<span class='notice'>[user.name] climbs back into cryosleep...</span>")
 	qdel(user)

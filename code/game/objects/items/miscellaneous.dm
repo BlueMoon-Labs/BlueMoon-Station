@@ -45,7 +45,10 @@
 	if(!choice || !M.canUseTopic(src, BE_CLOSE, FALSE, NO_TK))
 		return
 
-	spawn_option(stored_options[choice],M)
+	var/option_result = spawn_option(stored_options[choice], M)
+	// Явный FALSE отменяет расход маяка; старые реализации могут успешно вернуть null.
+	if(isnum(option_result) && option_result == FALSE)
+		return
 	qdel(src)
 
 /obj/item/choice_beacon/proc/create_choice_atom(atom/choice, mob/owner)
@@ -198,8 +201,11 @@
 
 /obj/item/choice_beacon/pet/spawn_option(atom/choice,mob/living/M)
 	if(allow_custom_pet_name)
-		pet_name = input(M, "Как бы вы хотели назвать питомца? (оставьте пустым для имени по-умолчанию)", "Кличка Питомца")
-	..()
+		var/new_pet_name = tgui_input_text(M, "Как бы вы хотели назвать питомца? (оставьте пустым для имени по-умолчанию)", "Кличка Питомца", trim_input = FALSE)
+		if(isnull(new_pet_name) || QDELETED(src) || QDELETED(M) || !M.canUseTopic(src, BE_CLOSE, FALSE, NO_TK))
+			return FALSE
+		pet_name = new_pet_name
+	return ..()
 
 //choice boxes (they just open in your hand instead of making a pod)
 /obj/item/choice_beacon/box

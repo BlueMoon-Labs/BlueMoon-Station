@@ -89,7 +89,7 @@
 		if(animation_playing)
 			to_chat(user, "<span class='notice'>\the [src] is recharging.</span>")
 			return
-		var/borg_icon = input(user, "Select an icon!", "Robot Icon", null) as null|anything in engymodels
+		var/borg_icon = tgui_input_list(user, "Выберите спрайт!", "Спрайт киборга", engymodels, null)
 		if(!borg_icon || QDELETED(src) || QDELETED(user) || loc != user || !user.module)
 			return FALSE
 		// Previous wide disguises must not leak their offset into regular models.

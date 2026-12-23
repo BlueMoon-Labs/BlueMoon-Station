@@ -247,7 +247,9 @@
 
 	// Смертельный хит проверяем до снижения передаваемого урона, чтобы
 	// отключение произошло сразу, а не после асинхронного apply_damage.
-	if(damage >= (old_body.health + old_body.maxHealth))
+	// Ядро Protean схлопывает тело уже в полном крите, раньше обычного порога смерти.
+	var/death_threshold = isprotean(old_body) ? HEALTH_THRESHOLD_FULLCRIT : -old_body.maxHealth
+	if(damage >= old_body.health - death_threshold)
 		full_avatar_disconnect(cause_damage = TRUE)
 		return
 

@@ -117,14 +117,14 @@
 			message_admins("[key_name_admin(holder)] has removed the cap on security officers.")
 		//Buttons for helpful stuff. This is where people land in the tgui
 		if("clear_virus")
-			var/choice = input("Are you sure you want to cure all disease?") in list("Да", "Отмена")
+			var/choice = tgui_input_list(usr, "Вылечить все болезни?", items = list("Да", "Отмена"))
 			if(choice == "Да")
 				message_admins("[key_name_admin(holder)] has cured all diseases.")
 				for(var/thing in SSdisease.active_diseases)
 					var/datum/disease/D = thing
 					D.cure(0)
 		if("mass_rejuvenate")
-			var/choice = input("Are you sure you want to rejuvenate all players?") in list("Да", "Отмена")
+			var/choice = tgui_input_list(usr, "Полностью восстановить всех игроков?", items = list("Да", "Отмена"))
 			if(choice == "Да")
 				message_admins("[key_name_admin(holder)] has rejuvenated all players.")
 				for(var/mob/living/M in GLOB.mob_list)
@@ -159,11 +159,11 @@
 			holder.holder.output_ai_laws()//huh, inconvenient var naming, huh?
 		if("showgm")
 			if(!SSticker.HasRoundStarted())
-				alert("The game hasn't started yet!")
+				tgui_alert(usr, "Игра ещё не началась!", null, list("Ok"))
 			else if (SSticker.mode)
-				alert("The game mode is [SSticker.mode.name]")
+				tgui_alert(usr, "Режим игры: [SSticker.mode.name].", null, list("Ok"))
 			else
-				alert("For some reason there's a SSticker, but not a game mode")
+				tgui_alert(usr, "Контроллер раунда существует, но режим игры почему-то отсутствует.", null, list("Ok"))
 		if("manifest")
 			var/dat = "<B>Showing Crew Manifest.</B><HR>"
 			dat += "<table cellspacing=5><tr><th>Name</th><th>Position</th></tr>"
@@ -198,8 +198,8 @@
 		if("ctfbutton")
 			toggle_all_ctf(holder)
 		if("tdomereset")
-			var/delete_mobs = alert("Clear all mobs?","Confirm","Да","Нет","Отмена")
-			if(delete_mobs == "Отмена")
+			var/delete_mobs = tgui_alert(usr, "Удалить всех мобов?", "Подтверждение", list("Да", "Нет", "Отмена"))
+			if(isnull(delete_mobs) || delete_mobs == "Отмена")
 				return
 
 			log_admin("[key_name(holder)] reset the thunderdome to default with delete_mobs==[delete_mobs].", 1)
@@ -216,7 +216,7 @@
 			var/area/template = GLOB.areas_by_type[/area/tdome/arena_source]
 			template.copy_contents_to(thunderdome)
 		if("set_name")
-			var/new_name = input(holder, "Please input a new name for the station.", "What?", "") as text|null
+			var/new_name = tgui_input_text(holder, "Введите новое название станции.", "Название станции", "", trim_input = FALSE)
 			if(!new_name)
 				return
 			set_station_name(new_name)
@@ -230,7 +230,7 @@
 			message_admins("<span class='adminnotice'>[key_name_admin(holder)] reset the station name.</span>")
 			priority_announce("[command_name()] has renamed the station to \"[new_name]\".")
 		if("night_shift_set")
-			var/val = alert(holder, "What do you want to set night shift to? This will override the automatic system until set to automatic again.", "Night Shift", "On", "Off", "Automatic")
+			var/val = tgui_alert(holder, "Выберите режим ночного освещения. Ручной режим действует до возврата к автоматическому.", "Ночное освещение", list("On", "Off", "Automatic"))
 			switch(val)
 				if("Automatic")
 					admin_apply_global_nightshift_mode(holder.mob, "Auto")
@@ -271,14 +271,14 @@
 			if(!check_user_confimation(user_confimation))
 				return
 			SSblackbox.record_feedback("nested tally", "admin_secrets_fun_used", 1, list("Virus Outbreak"))
-			switch(alert("Do you want this to be a random disease or do you have something in mind?",,"Make Your Own","Random","Choose"))
+			switch(tgui_alert(usr, "Создать собственную болезнь, выбрать случайную или указать готовую?", null, list("Make Your Own", "Random", "Choose")))
 				if("Make Your Own")
 					AdminCreateVirus(holder)
 				if("Random")
 					var/datum/round_event_control/disease_outbreak/DC = locate(/datum/round_event_control/disease_outbreak) in SSdirector.event_controls()
 					E = DC.runEvent()
 				if("Choose")
-					var/virus = input("Choose the virus to spread", "BIOHAZARD") as null|anything in sort_list(typesof(/datum/disease), GLOBAL_PROC_REF(cmp_typepaths_asc))
+					var/virus = tgui_input_list(usr, "Выберите вирус для распространения.", "БИОЛОГИЧЕСКАЯ УГРОЗА", sort_list(typesof(/datum/disease), GLOBAL_PROC_REF(cmp_typepaths_asc)))
 					var/datum/round_event_control/disease_outbreak/DC = locate(/datum/round_event_control/disease_outbreak) in SSdirector.event_controls()
 					var/datum/round_event/disease_outbreak/DO = DC.runEvent()
 					DO.virus_type = virus
@@ -286,7 +286,7 @@
 		if("allspecies")
 			if(!is_funmin)
 				return
-			var/result = input(holder, "Please choose a new species","Species") as null|anything in GLOB.species_list
+			var/result = tgui_input_list(holder, "Выберите новый вид.", "Вид", GLOB.species_list)
 			if(result)
 				SSblackbox.record_feedback("nested tally", "admin_secrets_fun_used", 1, list("Mass Species Change", "[result]"))
 				log_admin("[key_name(holder)] turned all humans into [result]", 1)
@@ -332,7 +332,9 @@
 				return
 			if(!is_funmin)
 				return
-			var/response = alert("Delay by 40 seconds?", "There can, in fact, only be one", "Instant!", "40 seconds (crush the hope of a normal shift)")
+			var/response = tgui_alert(usr, "Отложить на 40 секунд?", "Остаться должен только один", list("Instant!", "40 seconds (crush the hope of a normal shift)"))
+			if(isnull(response))
+				return
 			if(response == "Instant!")
 				holder.only_one()
 			else
@@ -346,7 +348,9 @@
 				return
 			SSblackbox.record_feedback("nested tally", "admin_secrets_fun_used", 1, list("Summon Guns"))
 			var/survivor_probability = 0
-			switch(alert("Do you want this to create survivors antagonists?",,"No Antags","Some Antags","All Antags!"))
+			switch(tgui_alert(usr, "Создать антагонистов-выживших?", null, list("No Antags", "Some Antags", "All Antags!")))
+				if(null)
+					return
 				if("Some Antags")
 					survivor_probability = 25
 				if("All Antags!")
@@ -361,7 +365,9 @@
 				return
 			SSblackbox.record_feedback("nested tally", "admin_secrets_fun_used", 1, list("Summon Magic"))
 			var/survivor_probability = 0
-			switch(alert("Do you want this to create magician antagonists?",,"No Antags","Some Antags","All Antags!"))
+			switch(tgui_alert(usr, "Создать антагонистов-волшебников?", null, list("No Antags", "Some Antags", "All Antags!")))
+				if(null)
+					return
 				if("Some Antags")
 					survivor_probability = 25
 				if("All Antags!")
@@ -375,12 +381,12 @@
 			if(!is_funmin)
 				return
 			if(!SSdirector.wizardmode)
-				if(alert("Do you want to toggle summon events on?",,"Да","Нет") == "Да")
+				if(tgui_alert(usr, "Включить призыв событий?", null, list("Да", "Нет")) == "Да")
 					summonevents()
 					SSblackbox.record_feedback("nested tally", "admin_secrets_fun_used", 1, list("Summon Events", "Activate"))
 
 			else
-				switch(alert("What would you like to do?",,"Intensify Summon Events","Turn Off Summon Events","Nothing"))
+				switch(tgui_alert(usr, "Что вы хотите сделать?", null, list("Intensify Summon Events", "Turn Off Summon Events", "Nothing")))
 					if("Intensify Summon Events")
 						summonevents()
 						SSblackbox.record_feedback("nested tally", "admin_secrets_fun_used", 1, list("Summon Events", "Intensify"))
@@ -454,11 +460,13 @@
 				return
 			if(!is_funmin)
 				return
-			var/choice = alert(usr, "Только для станции или для всех?","Подумай дважды","Для всех", "Для станции")
+			var/choice = tgui_alert(usr, "Только для станции или для всех?", "Подумай дважды", list("Для всех", "Для станции"))
+			if(isnull(choice))
+				return
 			var/amount_modified = 0
 			for(var/mob/living/carbon/human/H in GLOB.player_list)
 				if(!GLOB.dna_for_copying || !istype(GLOB.dna_for_copying, /datum/dna))
-					alert(usr, "ERROR: There's nothing to copy!")
+					tgui_alert(usr, "ОШИБКА: нет образца для копирования!", null, list("Ok"))
 					return
 				if(choice == "Для станции" && !is_station_level(H.z))
 					continue
@@ -572,7 +580,7 @@
 				return
 			SSblackbox.record_feedback("nested tally", "admin_secrets_fun_used", 1, list("Bomb Cap"))
 
-			var/newBombCap = input(holder,"What would you like the new bomb cap to be. (entered as the light damage range (the 3rd number in common (1,2,3) notation)) Must be above 4)", "New Bomb Cap", GLOB.MAX_EX_LIGHT_RANGE) as num|null
+			var/newBombCap = tgui_input_number(holder, "Задайте новый предел мощности бомб как радиус лёгких повреждений (третье число в записи 1,2,3). Значение должно быть больше 4.", "Новый предел мощности бомб", GLOB.MAX_EX_LIGHT_RANGE)
 			if (!CONFIG_SET(number/bombcap, newBombCap))
 				return
 
@@ -600,7 +608,7 @@
 			if(!is_funmin)
 				return
 			if(!SSticker.HasRoundStarted())
-				alert("The game hasn't started yet!")
+				tgui_alert(usr, "Игра ещё не началась!", null, list("Ok"))
 				return
 			var/objective = stripped_input(holder, "Enter an objective")
 			if(!objective)
@@ -629,7 +637,7 @@
 			if(!is_funmin)
 				return
 			if(!SSticker.HasRoundStarted())
-				alert("The game hasn't started yet!")
+				tgui_alert(usr, "Игра ещё не началась!", null, list("Ok"))
 				return
 			message_admins("[key_name_admin(holder)] activated AK-47s for Everyone!")
 			holder.ak47s()
@@ -658,11 +666,15 @@
 				return
 			if(!is_funmin)
 				return
-			var/animetype = alert("Would you like to have the clothes be changed?",,"Да","Нет","Отмена")
+			var/animetype = tgui_alert(usr, "Изменить одежду?", null, list("Да", "Нет", "Отмена"))
+			if(isnull(animetype))
+				return
 
 			var/droptype
 			if(animetype =="Да")
-				droptype = alert("Make the uniforms Nodrop?",,"Да","Нет","Отмена")
+				droptype = tgui_alert(usr, "Сделать форму неснимаемой?", null, list("Да", "Нет", "Отмена"))
+				if(isnull(droptype))
+					return
 
 			if(animetype == "Отмена" || droptype == "Отмена")
 				return
@@ -738,10 +750,10 @@
 	if(E)
 		E.processing = FALSE
 		if(E.announce_when>0)
-			switch(alert(holder, "Would you like to alert the crew?", "Alert", "Да", "Нет", "Отмена"))
+			switch(tgui_alert(holder, "Оповестить экипаж?", "Оповещение", list("Да", "Нет", "Отмена")))
 				if("Да")
 					E.announce_chance = 100
-				if("Отмена")
+				if(null, "Отмена")
 					E.kill()
 					return
 				if("Нет")

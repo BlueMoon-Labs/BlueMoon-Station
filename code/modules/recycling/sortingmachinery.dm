@@ -431,7 +431,7 @@
 
 /obj/item/sales_tagger/AltClick(mob/user)
 	. = ..()
-	var/potential_cut = input("How much would you like to pay out to the registered card?","Percentage Profit ([round(cut_min*100)]% - [round(cut_max*100)]%)") as num|null
+	var/potential_cut = tgui_input_number(usr, "Какую долю выплатить на зарегистрированную карту?", "Доля прибыли ([round(cut_min*100)]%–[round(cut_max*100)]%)")
 	if(!potential_cut)
 		cut_multiplier = initial(cut_multiplier)
 	cut_multiplier = clamp(round(potential_cut/100, cut_min), cut_min, cut_max)

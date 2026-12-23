@@ -488,7 +488,7 @@ GLOBAL_LIST_EMPTY(ts_spiderling_list)
 		if(T.spider_awaymission != spider_awaymission || T.training_origin != training_origin)
 			continue
 		targets |= T // we use |= instead of += to avoid adding src to the list twice
-	var/mob/living/L = input("Choose a terror to watch.", "Selection") in targets
+	var/mob/living/L = tgui_input_list(usr, "Выберите паука ужаса для наблюдения.", "Наблюдение", targets)
 	if(istype(L))
 		reset_perspective(L)
 

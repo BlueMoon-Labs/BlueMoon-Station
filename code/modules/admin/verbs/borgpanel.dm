@@ -7,7 +7,7 @@
 		return
 
 	if (!istype(borgo, /mob/living/silicon/robot))
-		borgo = input("Select a borg", "Select a borg", null, null) as null|anything in sortNames(GLOB.silicon_mobs)
+		borgo = tgui_input_list(usr, "Выберите киборга.", "Выбор киборга", sortNames(GLOB.silicon_mobs))
 	if (!istype(borgo, /mob/living/silicon/robot))
 		to_chat(usr, "<span class='warning'>Borg is required for borgpanel</span>", confidential = TRUE)
 
@@ -105,7 +105,7 @@
 		if ("set_charge")
 			if(!borg.cell)
 				return
-			var/newcharge = input("New charge (0-[borg.cell.maxcharge]):", borg.name, borg.cell.charge) as num|null
+			var/newcharge = tgui_input_number(usr, "Новый заряд (0–[borg.cell.maxcharge]):", borg.name, borg.cell.charge)
 			if(isnull(newcharge) || !borg?.cell)
 				return
 			borg.cell.charge = clamp(newcharge, 0, borg.cell.maxcharge)
@@ -271,7 +271,7 @@
 
 	if(!check_rights(R_ADMIN))
 		return
-	var/chosensilicon = input("Select a Silicon", "Select a Silicon", null, null) as null|anything in GLOB.silicon_mobs
+	var/chosensilicon = tgui_input_list(usr, "Выберите синтетика.", "Выбор синтетика", GLOB.silicon_mobs)
 	if (!istype(chosensilicon, /mob/living/silicon))
 		to_chat(usr, "<span class='warning'>Silicon is required for law changes</span>", confidential=TRUE)
 		return

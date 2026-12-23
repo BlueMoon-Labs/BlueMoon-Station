@@ -92,7 +92,7 @@
 	glow_color = (input_color ? input_color : glow_color)
 
 	// Ask user for range input
-	var/input_range = input(action_mob, "How much do you glow? Value may range between 0 to 4. 0 disables glow.", "Select Glow Range", glow_range) as num|null
+	var/input_range = tgui_input_number(action_mob, "Укажите радиус свечения от 0 до 4. Значение 0 отключает свечение.", "Радиус свечения", glow_range)
 
 	// Check if range input was given
 	// Disable glow if input is 0.
@@ -101,7 +101,7 @@
 	glow_range = isnull(input_range) ? glow_range : clamp(input_range, 0, 4) //More customisable, so you know when you're looking at someone with Radfiend (doom) or a normal player.
 
 	// Ask user for intensity input
-	var/input_intensity = input(action_mob, "How intense is your glow? Value may range between 0 to 255. 0 disables glow.", "Select Glow Intensity", hex2num(glow_intensity)) as num|null
+	var/input_intensity = tgui_input_number(action_mob, "Укажите яркость свечения от 0 до 255. Значение 0 отключает свечение.", "Яркость свечения", hex2num(glow_intensity))
 
 	// Check if intensity input was given and clamp it
 	// If no input is given, reset to stored intensity

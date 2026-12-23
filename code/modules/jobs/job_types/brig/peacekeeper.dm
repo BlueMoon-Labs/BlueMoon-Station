@@ -214,7 +214,7 @@ Peacekeeper Hypospray // BlueMoon 16.08 2023 - передано Вардену. 
 	log_combat(user, M, "injected", src, "(CHEMICALS: [english_list(injected)])")
 
 /obj/item/reagent_containers/peacehypo/attack_self(mob/user)
-	var/chosen_reagent = modes[reagent_names[input(user, "What reagent do you want to dispense?") as null|anything in reagent_names]]
+	var/chosen_reagent = modes[reagent_names[tgui_input_list(user, "Какой реагент вы хотите выдать?", "Выбор реагента", reagent_names)]]
 	if(!chosen_reagent)
 		return
 	mode = chosen_reagent

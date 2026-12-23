@@ -5,7 +5,7 @@
 	deltimer(mentorhelptimerid)
 	mentorhelptimerid = 0
 
-/client/verb/mentorhelp(msg as text|null)
+/client/verb/mentorhelp(msg = null as text|null)
 	set category = "Mentor"
 	set name = "Mentorhelp"
 

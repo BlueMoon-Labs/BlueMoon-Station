@@ -104,19 +104,19 @@
 	var/datum/integrated_io/O = outputs[1]
 	if(!user.IsAdvancedToolUser())
 		return
-	var/type_to_use = input("Please choose a type to use.","[src] type setting") as null|anything in list("string","number","ref", "null")
+	var/type_to_use = tgui_input_list(usr, "Выберите тип данных.", "Тип данных: [src]", list("string","number","ref", "null"), localize = TRUE)
 
 	var/new_data = null
 	switch(type_to_use)
 		if("string")
 			accepting_refs = FALSE
-			new_data = input("Now type in a string.","[src] string writing") as null|text
+			new_data = tgui_input_text(usr, "Введите строку.", "Запись строки: [src]", trim_input = FALSE)
 			if(istext(new_data) && user.IsAdvancedToolUser())
 				O.data = new_data
 				to_chat(user, "<span class='notice'>You set \the [src]'s memory to [O.display_data(O.data)].</span>")
 		if("number")
 			accepting_refs = FALSE
-			new_data = input("Now type in a number.","[src] number writing") as null|num
+			new_data = tgui_input_number(usr, "Введите число.", "Запись числа: [src]")
 			if(isnum(new_data) && user.IsAdvancedToolUser())
 				O.data = new_data
 				to_chat(user, "<span class='notice'>You set \the [src]'s memory to [O.display_data(O.data)].</span>")

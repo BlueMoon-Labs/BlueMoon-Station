@@ -44,6 +44,7 @@
 	name = "protean audio fabricator"
 	desc = "Миллионы нанитов гармонично вибрируют, создавая звук, который вы слышите."
 	organ_flags = ORGAN_SYNTHETIC | ORGAN_NANOMACHINE
+	reports_ph = FALSE
 
 /obj/item/organ/tongue/cybernetic/protean/Initialize(mapload)
 	. = ..()

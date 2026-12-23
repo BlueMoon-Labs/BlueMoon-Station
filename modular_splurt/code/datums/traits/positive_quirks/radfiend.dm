@@ -86,7 +86,7 @@
 	glow_color = (input_color ? input_color : glow_color)
 
 	// Ask user for range input
-	var/input_range = input(action_mob, "How much do you glow? Value may range between 1 to 2.", "Select Glow Range", glow_range) as num|null
+	var/input_range = tgui_input_number(action_mob, "Укажите радиус свечения от 1 до 2.", "Радиус свечения", glow_range)
 
 	// Check if range input was given
 	// Reset to stored color when not given input

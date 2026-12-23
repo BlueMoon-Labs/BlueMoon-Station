@@ -115,13 +115,13 @@
 		return
 
 	if(vore_selected.digest_mode == DM_HOLD)
-		var/confirm = alert(usr, "Enabling digestion on [name] will cause it to digest all stomach contents. Using this to break OOC prefs is against the rules. Digestion will disable itself after 20 minutes.", "Enabling [name]'s Digestion", "Enable", "Cancel")
+		var/confirm = tgui_alert(usr, "Включение пищеварения у [name] приведёт к перевариванию всего содержимого желудка. Нарушать этим предпочтения игроков запрещено. Пищеварение отключится автоматически через 20 минут.", "Включение пищеварения: [name]", list("Enable", "Cancel"))
 		if(confirm == "Enable")
 			vore_selected.digest_mode = DM_DIGEST
 			sleep(20 MINUTES)
 			vore_selected.digest_mode = vore_default_mode
 	else
-		var/confirm = alert(usr, "This mob is currently set to digest all stomach contents. Do you want to disable this?", "Disabling [name]'s Digestion", "Disable", "Cancel")
+		var/confirm = tgui_alert(usr, "Этот моб переваривает всё содержимое желудка. Отключить пищеварение?", "Отключение пищеварения: [name]", list("Disable", "Cancel"))
 		if(confirm == "Disable")
 			vore_selected.digest_mode = DM_HOLD
 

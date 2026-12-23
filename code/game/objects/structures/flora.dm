@@ -335,10 +335,14 @@
 			if(TRUE)
 				if(user.a_intent == INTENT_GRAB)
 					var/x_shift = 0
-					x_shift = input(user, "Set x shift (-16 to 16)", "Set shift", 0) as num
+					x_shift = tgui_input_number(user, "Задайте смещение по X (от −16 до 16).", "Смещение", 0)
+					if(isnull(x_shift))
+						return
 					x_shift = clamp(x_shift, -16, 16)
 					var/y_shift = 0
-					y_shift = input(user, "Set y shift (-16 to 16)", "Set shift", 0) as num
+					y_shift = tgui_input_number(user, "Задайте смещение по Y (от −16 до 16).", "Смещение", 0)
+					if(isnull(y_shift))
+						return
 					y_shift = clamp(y_shift, -16, 16)
 					if(anchored && user.CanReach(src))
 						pixel_x = x_shift

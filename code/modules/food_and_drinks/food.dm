@@ -26,6 +26,15 @@
 /obj/item/reagent_containers/food/proc/adjust_food_quality(new_quality)
 	food_quality = clamp(new_quality,0,100)
 
+/// У блюда и компонента edible могут быть разные наборы категорий.
+/proc/add_foodtype(obj/dish, category)
+	var/obj/item/reagent_containers/food/food = dish
+	if(istype(food))
+		food.foodtype |= category
+	var/datum/component/edible/edible = dish.GetComponent(/datum/component/edible)
+	if(edible)
+		edible.foodtypes |= category
+
 /obj/item/reagent_containers/food/proc/checkLiked(var/fraction, mob/M)
 	if(last_check_time + 50 < world.time)
 		if(ishuman(M))
@@ -35,6 +44,10 @@
 					to_chat(H,"<span class='warning'>What the hell was that thing?!</span>")
 					H.adjust_disgust(25 + 30 * fraction)
 					SEND_SIGNAL(H, COMSIG_ADD_MOOD_EVENT, "toxic_food", /datum/mood_event/disgusting_food)
+				else if((foodtype & H.dna.species.liked_food & FOOD_SILVER_SLIME))
+					to_chat(H, span_notice("Блюдо из серебряного экстракта! Настоящий деликатес."))
+					H.adjust_disgust(-5 - 2.5 * fraction)
+					SEND_SIGNAL(H, COMSIG_ADD_MOOD_EVENT, "fav_food", /datum/mood_event/favorite_food)
 				else if((foodtype & H.dna.species.disliked_food) || food_quality <= 30)
 					to_chat(H,"<span class='notice'>That didn't taste very good...</span>")
 					H.adjust_disgust(11 + 15 * fraction)

@@ -312,7 +312,7 @@
 			if (params["sheets"])
 				desired = text2num(params["sheets"])
 			else
-				desired = input("Как много листов?", "Сколько листов вы хотите переплавить?", 1) as null|num
+				desired = tgui_input_number(usr, "Как много листов?", "Сколько листов вы хотите переплавить?", 1)
 
 			var/sheets_to_remove = round(min(desired,50,stored_amount))
 			if(sheets_to_remove <= 0)
@@ -414,7 +414,7 @@
 				if (params["sheets"])
 					desired = text2num(params["sheets"])
 				else
-					desired = input("Как много листов?", "Сколько листов вы хотите переплавить?", 1) as null|num
+					desired = tgui_input_number(usr, "Как много листов?", "Сколько листов вы хотите переплавить?", 1)
 				var/amount = round(min(desired,50,smelt_amount))
 				mat_container.use_materials(alloy.materials, amount)
 				materials.silo_log(src, "released", -amount, "sheets", alloy.materials)

@@ -68,7 +68,7 @@
 /datum/action/innate/beastchange/Activate()
 	. = ..()
 	var/appearances = list("Default", "Black", "White", "Skull", "Aiko", "Werecat", "Panther", "Garfield", "Mouse")
-	var/skin = input(owner, "Pick appearance for your beast", "Change Appearance") as null|anything in appearances
+	var/skin = tgui_input_list(owner, "Выберите внешность своего зверя.", "Изменение внешности", appearances)
 	switch(skin)
 		if("Default")
 			beastskin = ""

@@ -477,7 +477,7 @@
 	if(stat == DEAD)
 		return //won't work if dead
 	if(locked)
-		switch(alert("You cannot lock your cover again, are you sure?\n      (You can still ask for a human to lock it)", "Unlock Own Cover", "Yes", "No"))
+		switch(tgui_alert(usr, "Вы не сможете самостоятельно снова запереть крышку. Вы уверены?\n(Можно попросить человека запереть её.)", "Открыть свою крышку", list("Yes", "No")))
 			if("Yes")
 				locked = FALSE
 				update_icons()

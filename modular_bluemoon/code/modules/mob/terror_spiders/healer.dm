@@ -55,7 +55,7 @@
 		eggtypes += TS_DESC_WIDOW
 	var/eggtype = pick(eggtypes)
 	if(client)
-		eggtype = input("What kind of eggs?") as null|anything in eggtypes
+		eggtype = tgui_input_list(usr, "Выберите тип яиц.", "Тип яиц", eggtypes)
 		if(!(eggtype in eggtypes))
 			to_chat(src, "<span class='danger'>Unrecognized egg type.</span>")
 			return 0

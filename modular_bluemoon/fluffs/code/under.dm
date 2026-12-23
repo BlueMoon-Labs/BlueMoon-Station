@@ -550,7 +550,7 @@
 	if(!T.filter_on_user)
 		return FALSE
 
-	var/alpha = input("Укажите степень искажения от 0 до 255") as num|null
+	var/alpha = tgui_input_number(usr, "Укажите степень искажения от 0 до 255", "", null)
 	if(!alpha)
 		alpha = 120
 

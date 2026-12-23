@@ -13,7 +13,9 @@
 	var/targetselected = FALSE
 	var/returnval
 
-	switch(alert("Proc owned by something?",,"Да","Нет"))
+	switch(tgui_alert(usr, "Процедура принадлежит объекту?", null, list("Да", "Нет")))
+		if(null)
+			return
 		if("Да")
 			targetselected = TRUE
 			var/list/value = vv_get_value(default_class = VV_ATOM_REFERENCE, classes = list(VV_ATOM_REFERENCE, VV_DATUM_REFERENCE, VV_MOB_REFERENCE, VV_CLIENT, VV_MARKED_DATUM, VV_TEXT_LOCATE, VV_PROCCALL_RETVAL))
@@ -27,7 +29,7 @@
 			target = null
 			targetselected = FALSE
 
-	var/procpath = input("Proc path, eg: /proc/fake_blood","Path:", null) as text|null
+	var/procpath = tgui_input_text(usr, "Путь процедуры, например /proc/fake_blood:", "Путь", null, trim_input = FALSE)
 	if(!procpath)
 		return
 
@@ -178,7 +180,7 @@ GLOBAL_PROTECT(LastAdminCalledProc)
 		return
 	var/datum/admins/action_holder = holder
 
-	var/procname = input("Proc name, eg: fake_blood","Proc:", null) as text|null
+	var/procname = tgui_input_text(usr, "Имя процедуры, например fake_blood:", "Процедура", null, trim_input = FALSE)
 	if(!procname)
 		return
 	if(!hascall(A,procname))
@@ -203,14 +205,14 @@ GLOBAL_PROTECT(LastAdminCalledProc)
 		to_chat(usr, ., confidential = TRUE)
 
 /client/proc/get_callproc_args()
-	var/argnum = input("Number of arguments","Number:",0) as num|null
+	var/argnum = tgui_input_number(usr, "Количество аргументов:", "Количество", 0)
 	if(isnull(argnum))
 		return
 
 	. = list()
 	var/list/named_args = list()
 	while(argnum--)
-		var/named_arg = input("Leave blank for positional argument. Positional arguments will be considered as if they were added first.", "Named argument") as text|null
+		var/named_arg = tgui_input_text(usr, "Оставьте поле пустым для позиционного аргумента. Позиционные аргументы обрабатываются перед именованными.", "Именованный аргумент", trim_input = FALSE)
 		var/value = vv_get_value(restricted_classes = list(VV_RESTORE_DEFAULT))
 		if (!value["class"])
 			return

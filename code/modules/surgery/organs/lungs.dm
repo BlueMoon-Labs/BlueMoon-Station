@@ -746,7 +746,20 @@
 			return
 		var/pressure = breath.return_pressure()
 		var/plasma_pp = PP(breath, GAS_PLASMA)
-		owner.adjust_integration_blood(0.2 * plasma_pp) // 10/s when breathing literally nothing but plasma, which will suffocate you.
+		absorb_plasma(0.2 * plasma_pp)
+
+/obj/item/organ/lungs/slime/proc/absorb_plasma(amount)
+	owner.adjust_integration_blood(amount)
+
+/obj/item/organ/lungs/slime/roundstart/populate_gas_info()
+	. = ..()
+	gas_max -= GAS_PLASMA
+
+/obj/item/organ/lungs/slime/roundstart/absorb_plasma(amount)
+	if(!isstartjelly(owner))
+		return ..()
+	if(owner.stat != DEAD && owner.blood_volume < BLOOD_VOLUME_MAXIMUM)
+		owner.blood_volume = min(BLOOD_VOLUME_MAXIMUM, owner.blood_volume + amount)
 
 /obj/item/organ/lungs/yamerol
 	name = "Yamerol lungs"
