@@ -846,7 +846,7 @@
 	var/list/areas = list()
 	for (var/area/a in owner.siliconaccessareas)
 		areas[a.name] = a
-	var/removeAPC = tgui_input_list(usr, "Select an APC to remove:", "Remove APC Control", areas, 1)
+	var/removeAPC = tgui_input_list(usr, "Выберите ЛКП для отключения управления:", "Отключение управления ЛКП", areas, 1)
 	if (!removeAPC)
 		return
 	var/area/area = areas[removeAPC]
@@ -868,7 +868,7 @@
 	var/list/areas = list()
 	for (var/area/a in owner.siliconaccessareas)
 		areas[a.name] = a
-	var/accessAPC = tgui_input_list(usr, "Select an APC to access:", "Access APC Interface", areas, 1)
+	var/accessAPC = tgui_input_list(usr, "Выберите ЛКП для доступа:", "Интерфейс ЛКП", areas, 1)
 	if (!accessAPC)
 		return
 	var/area/area = areas[accessAPC]

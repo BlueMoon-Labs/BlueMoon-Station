@@ -51,7 +51,7 @@
 	if(!SSticker.mode)
 		to_chat(user, "Can't become a banana spider before the game has started.")
 		return
-	var/be_spider = tgui_alert(usr, "Become a banana spider? (Warning, You can no longer be cloned!)", null, list("Да", "Нет"))
+	var/be_spider = tgui_alert(usr, "Стать банановым пауком? Внимание: вас больше нельзя будет клонировать!", null, list("Да", "Нет"))
 	if(be_spider != "Да" || QDELETED(src) || !isobserver(user))
 		return
 	if(key)

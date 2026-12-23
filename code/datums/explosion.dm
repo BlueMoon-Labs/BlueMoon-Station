@@ -518,7 +518,7 @@ GLOBAL_LIST_EMPTY(explosions)
 	set name = "Check Bomb Impact"
 	set category = "Debug.7) Testing"
 
-	var/newmode = tgui_alert(usr, "Use reactionary explosions?", "Check Bomb Impact", list("Yes", "No"))
+	var/newmode = tgui_alert(usr, "Использовать реактивные взрывы?", "Проверка действия взрыва", list("Yes", "No"))
 	if(isnull(newmode))
 		return
 	var/turf/epicenter = get_turf(mob)
@@ -529,7 +529,7 @@ GLOBAL_LIST_EMPTY(explosions)
 	var/heavy = 0
 	var/light = 0
 	var/list/choices = list("Small Bomb","Medium Bomb","Big Bomb","Custom Bomb")
-	var/choice = tgui_input_list(usr, "Bomb Size?", items = choices)
+	var/choice = tgui_input_list(usr, "Выберите мощность бомбы.", items = choices, localize = TRUE)
 	switch(choice)
 		if(null)
 			return FALSE

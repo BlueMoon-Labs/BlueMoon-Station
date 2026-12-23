@@ -132,7 +132,7 @@
 				update_icon()
 				return
 			else
-				var/new_bomb_timer = tgui_input_number(user, "Set the [bomb] timer from [BOMB_TIMER_MIN] to [BOMB_TIMER_MAX].", bomb, bomb_timer)
+				var/new_bomb_timer = tgui_input_number(user, "Установите таймер [bomb] от [BOMB_TIMER_MIN] до [BOMB_TIMER_MAX].", bomb, bomb_timer)
 				if(isnull(new_bomb_timer))
 					return
 				bomb_timer = clamp(CEILING(new_bomb_timer / 2, 1), BOMB_TIMER_MIN, BOMB_TIMER_MAX)

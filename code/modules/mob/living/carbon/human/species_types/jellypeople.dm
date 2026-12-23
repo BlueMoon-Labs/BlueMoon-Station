@@ -722,7 +722,7 @@
 		Remove(H)
 		return
 
-	var/message = sanitize(tgui_input_text(usr, "Message:", "Slime Telepathy", trim_input = FALSE))
+	var/message = sanitize(tgui_input_text(usr, "Сообщение:", "Телепатия слайма", trim_input = FALSE))
 
 	if(!species || !(H in species.linked_mobs))
 		to_chat(H, "<span class='warning'>The link seems to have been severed...</span>")
@@ -767,13 +767,13 @@
 	var/list/mob_options = list()
 	for(var/mob/option in options)
 		mob_options += option
-	var/mob/living/M = tgui_input_list(usr, "Select who to send your message to:", "Send thought to?", mob_options, null)
+	var/mob/living/M = tgui_input_list(usr, "Выберите получателя сообщения:", "Передача мысли", mob_options, null)
 	if(!M)
 		return
 	if(M.anti_magic_check(FALSE, FALSE, TRUE, 0))
 		to_chat(H, "<span class='notice'>As you try to communicate with [M], you're suddenly stopped by a vision of a massive tinfoil wall that streches beyond visible range. It seems you've been foiled.</span>")
 		return
-	var/msg = sanitize(tgui_input_text(usr, "Message:", "Telepathy", trim_input = FALSE))
+	var/msg = sanitize(tgui_input_text(usr, "Сообщение:", "Телепатия", trim_input = FALSE))
 	if(msg)
 		send_thought(H, M, msg)
 

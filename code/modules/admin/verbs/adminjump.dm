@@ -39,14 +39,8 @@
 	if(isnull(T))
 		if(!check_rights(0))
 			return
-		var/datum/admins/target_holder = holder
-		var/list/targets = list()
-		for(var/turf/target in world)
-			targets += target
-			CHECK_TICK
-		T = tgui_input_list(src, "Выберите тайл.", "Переход к тайлу", targets)
-		if(QDELETED(T) || !target_holder?.can_continue_admin_action(src, 0))
-			return
+		// Не отправляем в интерфейс список всех тайлов мира: он может содержать миллионы записей.
+		return jumptocoord()
 	if(!src.holder)
 		to_chat(src, "Only administrators may use this command.", confidential = TRUE)
 		return
@@ -123,7 +117,7 @@
 	var/list/keys = list()
 	for(var/mob/M in GLOB.player_list)
 		keys += M.client
-	var/client/selection = tgui_input_list(usr, "Please, select a player!", "Admin Jumping", sortKey(keys))
+	var/client/selection = tgui_input_list(usr, "Выберите игрока!", "Телепортация администратора", sortKey(keys))
 	if(!selection)
 		to_chat(src, "No keys found.", confidential = TRUE)
 		return
@@ -170,7 +164,7 @@
 	var/list/keys = list()
 	for(var/mob/M in GLOB.player_list)
 		keys += M.client
-	var/client/selection = tgui_input_list(usr, "Please, select a player!", "Admin Jumping", sortKey(keys))
+	var/client/selection = tgui_input_list(usr, "Выберите игрока!", "Телепортация администратора", sortKey(keys))
 	if(!selection)
 		return
 	var/mob/M = selection.mob
@@ -199,7 +193,10 @@
 	if(!src.holder)
 		to_chat(src, "Only administrators may use this command.", confidential = TRUE)
 		return
-	var/area/A = tgui_input_list(usr, "Pick an area.", "Pick an area", GLOB.sortedAreas)
+	var/datum/admins/action_holder = holder
+	var/area/A = tgui_input_list(usr, "Выберите область.", "Выбор области", GLOB.sortedAreas)
+	if(!action_holder?.can_continue_admin_action(src, 0) || QDELETED(M))
+		return
 	if(A && istype(A))
 		var/list/turfs = get_area_turfs(A)
 		if(length(turfs) && M.forceMove(pick(turfs)))

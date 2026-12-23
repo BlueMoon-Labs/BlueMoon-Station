@@ -4,7 +4,7 @@
 	if (!istype(M))
 		return
 
-	var/new_rating = tgui_input_number(usr, "Enter new rating:", "Num")
+	var/new_rating = tgui_input_number(usr, "Введите новый уровень улучшения:", "Уровень улучшения")
 	if(isnull(new_rating) || QDELETED(M))
 		return
 	if(new_rating && M.component_parts)

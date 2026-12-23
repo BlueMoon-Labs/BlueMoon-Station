@@ -65,7 +65,7 @@
 			return
 
 	if(!SSticker.HasRoundStarted())
-		tgui_alert(usr, "Wait until the game starts", null, list("Ok"))
+		tgui_alert(usr, "Дождитесь начала игры.", null, list("Ok"))
 		return
 	if(ishuman(M))
 		log_admin("[key_name(src)] has robotized [M.key].")
@@ -74,7 +74,7 @@
 			H.Robotize()
 
 	else
-		tgui_alert(usr, "Invalid mob", null, list("Ok"))
+		tgui_alert(usr, "Недопустимый моб.", null, list("Ok"))
 
 /client/proc/cmd_admin_blobize(mob/M = null)
 	set category = "Admin.Fun"
@@ -88,14 +88,14 @@
 			return
 
 	if(!SSticker.HasRoundStarted())
-		tgui_alert(usr, "Wait until the game starts", null, list("Ok"))
+		tgui_alert(usr, "Дождитесь начала игры.", null, list("Ok"))
 		return
 	if(ishuman(M))
 		log_admin("[key_name(src)] has blobized [M.key].")
 		var/mob/living/carbon/human/H = M
 		H.become_overmind()
 	else
-		tgui_alert(usr, "Invalid mob", null, list("Ok"))
+		tgui_alert(usr, "Недопустимый моб.", null, list("Ok"))
 
 
 /client/proc/cmd_admin_animalize(mob/M = null)
@@ -110,15 +110,15 @@
 			return
 
 	if(!SSticker.HasRoundStarted())
-		tgui_alert(usr, "Wait until the game starts", null, list("Ok"))
+		tgui_alert(usr, "Дождитесь начала игры.", null, list("Ok"))
 		return
 
 	if(!M)
-		tgui_alert(usr, "That mob doesn't seem to exist, close the panel and try again.", null, list("Ok"))
+		tgui_alert(usr, "Этот моб больше не существует. Закройте панель и попробуйте снова.", null, list("Ok"))
 		return
 
 	if(isnewplayer(M))
-		tgui_alert(usr, "The mob must not be a new_player.", null, list("Ok"))
+		tgui_alert(usr, "Нельзя выбрать моба из лобби (new_player).", null, list("Ok"))
 		return
 
 	log_admin("[key_name(src)] has animalized [M.key].")
@@ -131,19 +131,25 @@
 	set name = "Make pAI"
 	set desc = "Specify a location to spawn a pAI device, then specify a key to play that pAI"
 
+	if(!check_rights(0))
+		return FALSE
+	var/datum/admins/action_holder = holder
 	var/list/available = list()
 	for(var/mob/C in GLOB.mob_list)
 		if(C.key)
 			available.Add(C)
-	var/mob/choice = tgui_input_list(usr, "Choose a player to play the pAI", "Spawn pAI", available)
-	if(!choice)
+	var/mob/choice = tgui_input_list(usr, "Выберите игрока для роли пИИ.", "Создание пИИ", available)
+	if(QDELETED(choice) || !choice.client || !action_holder?.can_continue_admin_action(src, 0))
 		return FALSE
+	var/client/target_client = choice.client
 	if(!isobserver(choice))
-		var/confirm = tgui_input_list(usr, "[choice.key] isn't ghosting right now. Are you sure you want to yank him out of them out of their body and place them in this pAI?", "Spawn pAI Confirmation", list("Yes", "No"), "No")
+		var/confirm = tgui_input_list(usr, "Игрок [choice.key] сейчас не призрак. Извлечь его из текущего тела и поместить в пИИ?", "Подтверждение создания пИИ", list("Yes", "No"), "No", localize = TRUE)
 		if(confirm != "Yes")
 			return FALSE
-	var/pai_name = tgui_input_text(choice, "Enter your pAI name:", "pAI Name", "Personal AI", trim_input = FALSE)
-	if(isnull(pai_name) || QDELETED(choice) || !choice.client || QDELETED(T))
+	if(QDELETED(choice) || choice.client != target_client || !action_holder?.can_continue_admin_action(src, 0))
+		return FALSE
+	var/pai_name = tgui_input_text(choice, "Введите имя своего пИИ:", "Имя пИИ", "Personal AI", trim_input = FALSE)
+	if(isnull(pai_name) || QDELETED(choice) || choice.client != target_client || QDELETED(T) || !action_holder?.can_continue_admin_action(src, 0))
 		return FALSE
 	var/obj/item/paicard/card = new(T)
 	var/mob/living/silicon/pai/pai = new(card)
@@ -168,7 +174,7 @@
 			return
 
 	if(!SSticker.HasRoundStarted())
-		tgui_alert(usr, "Wait until the game starts", null, list("Ok"))
+		tgui_alert(usr, "Дождитесь начала игры.", null, list("Ok"))
 		return
 	if(ishuman(M))
 		INVOKE_ASYNC(M, TYPE_PROC_REF(/mob/living/carbon/human, Alienize))
@@ -176,7 +182,7 @@
 		log_admin("[key_name(usr)] made [key_name(M)] into an alien at [AREACOORD(M)].")
 		message_admins("<span class='adminnotice'>[key_name_admin(usr)] made [ADMIN_LOOKUPFLW(M)] into an alien.</span>")
 	else
-		tgui_alert(usr, "Invalid mob", null, list("Ok"))
+		tgui_alert(usr, "Недопустимый моб.", null, list("Ok"))
 
 /client/proc/cmd_admin_slimeize(mob/M = null)
 	set category = "Admin.Fun"
@@ -190,7 +196,7 @@
 			return
 
 	if(!SSticker.HasRoundStarted())
-		tgui_alert(usr, "Wait until the game starts", null, list("Ok"))
+		tgui_alert(usr, "Дождитесь начала игры.", null, list("Ok"))
 		return
 	if(ishuman(M))
 		INVOKE_ASYNC(M, TYPE_PROC_REF(/mob/living/carbon/human, slimeize))
@@ -198,7 +204,7 @@
 		log_admin("[key_name(usr)] made [key_name(M)] into a slime at [AREACOORD(M)].")
 		message_admins("<span class='adminnotice'>[key_name_admin(usr)] made [ADMIN_LOOKUPFLW(M)] into a slime.</span>")
 	else
-		tgui_alert(usr, "Invalid mob", null, list("Ok"))
+		tgui_alert(usr, "Недопустимый моб.", null, list("Ok"))
 
 //TODO: merge the vievars version into this or something maybe mayhaps
 /client/proc/cmd_debug_del_all(object = null)
@@ -219,7 +225,9 @@
 
 	if(matches.len==0)
 		return
-	var/hsbitem = tgui_input_list(usr, "Choose an object to delete.", "Delete:", matches)
+	var/hsbitem = tgui_input_list(usr, "Выберите объект для удаления.", "Удаление", matches)
+	if(!action_holder?.can_continue_admin_action(src, R_DEBUG | R_SERVER))
+		return
 	if(hsbitem)
 		hsbitem = matches[hsbitem]
 		var/counter = 0
@@ -253,7 +261,7 @@
 			return
 
 	if(!SSticker.HasRoundStarted())
-		tgui_alert(usr, "Wait until the game starts", null, list("Ok"))
+		tgui_alert(usr, "Дождитесь начала игры.", null, list("Ok"))
 		return
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
@@ -285,7 +293,7 @@
 				H.equip_to_slot(id,ITEM_SLOT_ID)
 
 	else
-		tgui_alert(usr, "Invalid mob", null, list("Ok"))
+		tgui_alert(usr, "Недопустимый моб.", null, list("Ok"))
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Grant Full Access") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 	log_admin("[key_name(src)] has granted [M.key] full access.")
 	message_admins("<span class='adminnotice'>[key_name_admin(usr)] has granted [M.key] full access.</span>")
@@ -294,6 +302,10 @@
 	set category = "Admin.Game"
 	set name = "Assume direct control"
 	set desc = "Direct intervention"
+	if(!check_rights(0))
+		return
+	var/datum/admins/action_holder = holder
+	var/mob/action_mob = mob
 	if(isnull(M))
 		if(!check_rights(0))
 			return
@@ -302,12 +314,18 @@
 		if(QDELETED(M) || !target_holder?.can_continue_admin_action(src, 0))
 			return
 
+	if(QDELETED(M))
+		return
+	var/client/target_client = M.client
+	var/datum/mind/target_mind = M.mind
 	if(M.ckey)
-		if(tgui_alert(usr, "This mob is being controlled by [M.key]. Are you sure you wish to assume control of it? [M.key] will be made a ghost.", null, list("Да", "Нет")) != "Да")
+		if(tgui_alert(src, "Этим мобом управляет [M.key]. Забрать управление? Игрок [M.key] станет призраком.", "Получение управления", list("Да", "Нет")) != "Да")
 			return
-		else
-			var/mob/dead/observer/ghost = new/mob/dead/observer(get_turf(M), M)
-			ghost.ckey = M.ckey
+	if(QDELETED(M) || M.client != target_client || M.mind != target_mind || mob != action_mob || !action_holder?.can_continue_admin_action(src, 0))
+		return
+	if(M.ckey)
+		var/mob/dead/observer/ghost = new/mob/dead/observer(get_turf(M), M)
+		ghost.ckey = M.ckey
 	message_admins("<span class='adminnotice'>[key_name_admin(usr)] assumed direct control of [M].</span>")
 	log_admin("[key_name(usr)] assumed direct control of [M].")
 	var/mob/adminmob = src.mob
@@ -319,6 +337,9 @@
 /client/proc/cmd_give_direct_control(mob/M = null)
 	set category = "Admin.Game"
 	set name = "Give direct control"
+	if(!check_rights(0))
+		return
+	var/datum/admins/action_holder = holder
 	if(isnull(M))
 		if(!check_rights(0))
 			return
@@ -327,18 +348,28 @@
 		if(QDELETED(M) || !target_holder?.can_continue_admin_action(src, 0))
 			return
 
-	if(!M)
+	if(QDELETED(M))
 		return
+	var/client/target_client = M.client
+	var/datum/mind/target_mind = M.mind
 	if(M.ckey)
-		if(tgui_alert(usr, "This mob is being controlled by [M.key]. Are you sure you wish to give someone else control of it? [M.key] will be made a ghost.", null, list("Да", "Нет")) != "Да")
+		if(tgui_alert(src, "Этим мобом управляет [M.key]. Передать управление другому игроку? Игрок [M.key] станет призраком.", "Передача управления", list("Да", "Нет")) != "Да")
 			return
-	var/client/newkey = tgui_input_list(src, "Pick the player to put in control.", "New player", sort_list(GLOB.clients))
+	if(QDELETED(M) || M.client != target_client || M.mind != target_mind || !action_holder?.can_continue_admin_action(src, 0))
+		return
+	var/client/newkey = tgui_input_list(src, "Выберите игрока, которому передать управление.", "Новый игрок", sort_list(GLOB.clients))
+	if(!newkey || QDELETED(M) || M.client != target_client || M.mind != target_mind || !action_holder?.can_continue_admin_action(src, 0))
+		return
 	var/mob/oldmob = newkey.mob
-	var/delmob = FALSE
-	if((isobserver(oldmob) || tgui_alert(usr, "Do you want to delete [newkey]'s old mob?", "Delete?", list("Да", "Нет")) == "Да"))
-		delmob = TRUE
-	if(!M || QDELETED(M))
-		to_chat(usr, "<span class='warning'>The target mob no longer exists, aborting.</span>")
+	if(QDELETED(oldmob) || oldmob == M)
+		return
+	var/delmob = isobserver(oldmob)
+	if(!delmob)
+		var/delete_choice = tgui_alert(src, "Удалить прежнего моба игрока [newkey]?", "Удаление прежнего тела", list("Да", "Нет"))
+		if(isnull(delete_choice))
+			return
+		delmob = delete_choice == "Да"
+	if(!newkey || QDELETED(oldmob) || newkey.mob != oldmob || QDELETED(M) || M.client != target_client || M.mind != target_mind || !action_holder?.can_continue_admin_action(src, 0))
 		return
 	if(M.ckey)
 		M.ghostize(FALSE)
@@ -589,7 +620,7 @@
 		var/datum/outfit/O = path //not much to initalize here but whatever
 		outfits[initial(O.name)] = path
 
-	var/dresscode = tgui_input_list(usr, "Select outfit", "Robust quick dress shop", baseoutfits + sort_list(outfits))
+	var/dresscode = tgui_input_list(usr, "Выберите комплект одежды.", "Быстрая экипировка", baseoutfits + sort_list(outfits), localize = baseoutfits)
 	if (isnull(dresscode))
 		return
 
@@ -606,7 +637,7 @@
 			var/datum/outfit/O = path
 			job_outfits[initial(O.name)] = path
 
-		dresscode = tgui_input_list(usr, "Select job equipment", "Robust quick dress shop", sort_list(job_outfits))
+		dresscode = tgui_input_list(usr, "Выберите должностное снаряжение.", "Быстрая экипировка", sort_list(job_outfits))
 		dresscode = job_outfits[dresscode]
 		if(isnull(dresscode))
 			return
@@ -618,7 +649,7 @@
 			var/datum/outfit/O = path
 			plasmaman_outfits[initial(O.name)] = path
 
-		dresscode = tgui_input_list(usr, "Select plasmeme equipment", "Robust quick dress shop", sort_list(plasmaman_outfits))
+		dresscode = tgui_input_list(usr, "Выберите снаряжение плазмамена.", "Быстрая экипировка", sort_list(plasmaman_outfits))
 		dresscode = plasmaman_outfits[dresscode]
 		if(isnull(dresscode))
 			return
@@ -627,7 +658,7 @@
 		var/list/custom_names = list()
 		for(var/datum/outfit/D in GLOB.custom_outfits)
 			custom_names[D.name] = D
-		var/selected_name = tgui_input_list(usr, "Select outfit", "Robust quick dress shop", sort_list(custom_names))
+		var/selected_name = tgui_input_list(usr, "Выберите комплект одежды.", "Быстрая экипировка", sort_list(custom_names))
 		dresscode = custom_names[selected_name]
 		if(isnull(dresscode))
 			return
@@ -654,7 +685,7 @@
 	if(!mob)
 		return
 	if(!istype(M))
-		tgui_alert(usr, "Cannot revive a ghost", null, list("Ok"))
+		tgui_alert(usr, "Нельзя оживить призрака.", null, list("Ok"))
 		return
 	M.revive(full_heal = 1, admin_revive = 1)
 
@@ -670,7 +701,7 @@
 	set name = "Start Singularity"
 	set desc = "Sets up the singularity and all machines to get power flowing through the station"
 
-	if(tgui_alert(usr, "Are you sure? This will start up the engine. Should only be used during debug!", null, list("Да", "Нет")) != "Да")
+	if(tgui_alert(usr, "Это запустит двигатель. Используйте только для отладки! Продолжить?", null, list("Да", "Нет")) != "Да")
 		return
 
 	for(var/obj/machinery/power/emitter/E in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/power/emitter))
@@ -726,7 +757,7 @@
 	set name = "Debug Mob Lists"
 	set desc = "For when you just gotta know"
 
-	switch(tgui_input_list(usr, "Which list?", items = list("Players","Admins","Mobs","Living Mobs","Dead Mobs","Clients","Joined Clients")))
+	switch(tgui_input_list(usr, "Какой список показать?", items = list("Players","Admins","Mobs","Living Mobs","Dead Mobs","Clients","Joined Clients"), localize = TRUE))
 		if("Players")
 			to_chat(usr, jointext(GLOB.player_list,","))
 		if("Admins")
@@ -922,7 +953,7 @@
 
 		names[name] = ruin_landmark
 
-	var/ruinname = tgui_input_list(usr, "Select ruin", "Jump to Ruin", names)
+	var/ruinname = tgui_input_list(usr, "Выберите руины.", "Переход к руинам", names)
 
 
 	var/obj/effect/landmark/ruin/landmark = names[ruinname]
@@ -960,13 +991,13 @@
 	for(var/name in SSmapping.ice_ruins_underground_templates)
 		names[name] = list(SSmapping.ice_ruins_underground_templates[name], ZTRAIT_ICE_RUINS_UNDERGROUND, list(/area/icemoon/underground/unexplored))
 
-	var/ruinname = tgui_input_list(usr, "Select ruin", "Spawn Ruin", names)
+	var/ruinname = tgui_input_list(usr, "Выберите руины.", "Создание руин", names)
 	var/data = names[ruinname]
 	if (!data)
 		return
 	var/datum/map_template/ruin/template = data[1]
 	if (exists[template])
-		var/response = tgui_alert(usr, "There is already a [template] in existence.", "Spawn Ruin", list("Jump", "Place Another", "Cancel"))
+		var/response = tgui_alert(usr, "Экземпляр [template] уже существует.", "Создание руин", list("Jump", "Place Another", "Cancel"))
 		if (response == "Jump")
 			usr.forceMove(get_turf(exists[template]))
 			return
@@ -990,8 +1021,9 @@
 	set desc = "Deallocates all reserved space, restoring it to round start conditions."
 	if(!holder)
 		return
-	var/answer = tgui_alert(usr, "WARNING: THIS WILL WIPE ALL RESERVED SPACE TO A CLEAN SLATE! ANY MOVING SHUTTLES, ELEVATORS, OR IN-PROGRESS PHOTOGRAPHY WILL BE DELETED!", "Really wipe dynamic turfs?", list("YES", "NO"))
-	if(answer != "YES")
+	var/datum/admins/action_holder = holder
+	var/answer = tgui_alert(usr, "ВНИМАНИЕ: ВСЁ ЗАРЕЗЕРВИРОВАННОЕ ПРОСТРАНСТВО БУДЕТ ОЧИЩЕНО! ДВИЖУЩИЕСЯ ШАТТЛЫ, ЛИФТЫ И НЕЗАВЕРШЁННЫЕ ФОТОГРАФИИ БУДУТ УДАЛЕНЫ!", "Очистить динамические тайлы?", list("YES", "NO"))
+	if(answer != "YES" || !action_holder?.can_continue_admin_action(src, 0))
 		return
 	message_admins("<span class='adminnotice'>[key_name_admin(src)] cleared dynamic transit space.</span>")
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Clear Dynamic Transit") // If...
@@ -1081,7 +1113,7 @@
 		"Total Time"	=	GLOBAL_PROC_REF(cmp_profile_time_dsc),
 		"Call Count"	=	GLOBAL_PROC_REF(cmp_profile_count_dsc)
 	)
-	var/sort = tgui_input_list(src, "Sort type?", "Sort Type", sort_list, "Avg time")
+	var/sort = tgui_input_list(src, "Выберите способ сортировки.", "Сортировка", sort_list, "Avg time", localize = TRUE)
 	if (!sort)
 		return
 	sort = sort_list[sort]
@@ -1093,5 +1125,8 @@
 	set desc = "Force config reload to world default"
 	if(!check_rights(R_DEBUG))
 		return
-	if(tgui_alert(usr, "Are you absolutely sure you want to reload the configuration from the default path on the disk, wiping any in-round modificatoins?", "Really reset?", list("No", "Yes")) == "Yes")
+	var/datum/admins/action_holder = holder
+	if(tgui_alert(usr, "Перезагрузить конфигурацию из стандартного файла на диске? Все изменения настроек текущего раунда будут потеряны.", "Сброс конфигурации", list("No", "Yes")) == "Yes")
+		if(!action_holder?.can_continue_admin_action(src, R_DEBUG))
+			return
 		config.admin_reload()

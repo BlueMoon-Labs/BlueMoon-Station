@@ -1,6 +1,9 @@
 /client/proc/manipulate_organs(mob/living/carbon/C = null)
 	set name = "Manipulate Organs"
 	set category = "Debug.9) Debug Verbs"
+	if(!check_rights(0))
+		return
+	var/datum/admins/action_holder = holder
 	if(isnull(C))
 		if(!check_rights(0))
 			return
@@ -11,8 +14,8 @@
 		C = tgui_input_list(src, "Выберите моба.", "Управление органами", targets)
 		if(QDELETED(C) || !target_holder?.can_continue_admin_action(src, 0))
 			return
-	var/operation = tgui_input_list(usr, "Select organ operation.", "Organ Manipulation", list("add organ", "add implant", "drop organ/implant", "remove organ/implant", "cancel"), "cancel")
-	if (!operation)
+	var/operation = tgui_input_list(usr, "Выберите операцию с органами.", "Управление органами", list("add organ", "add implant", "drop organ/implant", "remove organ/implant", "cancel"), "cancel", localize = TRUE)
+	if(!operation || QDELETED(C) || !action_holder?.can_continue_admin_action(src, 0))
 		return
 
 	var/list/organs = list()
@@ -22,8 +25,8 @@
 				var/dat = replacetext("[path]", "/obj/item/organ/", ":")
 				organs[dat] = path
 
-			var/obj/item/organ/organ = tgui_input_list(usr, "Select organ type:", "Organ Manipulation", organs)
-			if(!organ)
+			var/obj/item/organ/organ = tgui_input_list(usr, "Выберите тип органа:", "Управление органами", organs)
+			if(!organ || QDELETED(C) || !action_holder?.can_continue_admin_action(src, 0))
 				return
 			organ = organs[organ]
 			organ = new organ
@@ -36,8 +39,8 @@
 				var/dat = replacetext("[path]", "/obj/item/implant/", ":")
 				organs[dat] = path
 
-			var/obj/item/implant/organ = tgui_input_list(usr, "Select implant type:", "Organ Manipulation", organs)
-			if(!organ)
+			var/obj/item/implant/organ = tgui_input_list(usr, "Выберите тип импланта:", "Управление органами", organs)
+			if(!organ || QDELETED(C) || !action_holder?.can_continue_admin_action(src, 0))
 				return
 			organ = organs[organ]
 			organ = new organ
@@ -54,11 +57,11 @@
 				var/obj/item/implant/I = X
 				organs["[I.name] ([I.type])"] = I
 
-			var/obj/item/organ = tgui_input_list(usr, "Select organ/implant:", "Organ Manipulation", organs)
-			if(!organ)
+			var/obj/item/organ = tgui_input_list(usr, "Выберите орган или имплант:", "Управление органами", organs)
+			if(!organ || QDELETED(C) || !action_holder?.can_continue_admin_action(src, 0))
 				return
 			organ = organs[organ]
-			if(!organ)
+			if(QDELETED(organ) || (!(organ in C.internal_organs) && !(organ in C.implants)))
 				return
 			var/obj/item/organ/O
 			var/obj/item/implant/I

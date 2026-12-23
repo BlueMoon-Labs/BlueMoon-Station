@@ -34,7 +34,7 @@
 	if(..())
 		return
 	var/mob/living/silicon/ai/AI = usr
-	var/target_name = tgui_input_list(AI, "Choose who you want to track", "Tracking", AI.trackable_mobs())
+	var/target_name = tgui_input_list(AI, "Выберите, за кем следить.", "Отслеживание", AI.trackable_mobs())
 	AI.ai_camera_track(target_name)
 
 /atom/movable/screen/ai/camera_light

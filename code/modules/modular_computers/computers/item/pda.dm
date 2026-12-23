@@ -817,7 +817,7 @@
 	for(var/skin in GLOB.pda_reskins)
 		var/list/skin_data = GLOB.pda_reskins[skin]
 		skin_names[skin_data["name"] || skin] = skin
-	var/selected_name = tgui_input_list(user, "Choose a new PDA skin:", "PDA Skin", sort_list(skin_names))
+	var/selected_name = tgui_input_list(user, "Выберите новое оформление ПДА:", "Оформление ПДА", sort_list(skin_names))
 	if(!selected_name)
 		return
 	var/selected_skin = skin_names[selected_name]

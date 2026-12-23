@@ -71,13 +71,13 @@
 	set name = "Run Dynamic Simulations"
 	set category = "Debug"
 
-	var/simulations = tgui_input_number(usr, "Enter number of simulations")
+	var/simulations = tgui_input_number(usr, "Введите количество симуляций.")
 	if(isnull(simulations))
 		return
-	var/roundstart_players = tgui_input_number(usr, "Enter number of round start players")
+	var/roundstart_players = tgui_input_number(usr, "Введите количество игроков на начало раунда.")
 	if(isnull(roundstart_players))
 		return
-	var/forced_threat_level = tgui_input_number(usr, "Enter forced threat level, if you want one")
+	var/forced_threat_level = tgui_input_number(usr, "При необходимости задайте принудительный уровень угрозы.")
 
 	SSticker.mode = new /datum/game_mode/dynamic
 	message_admins("Running dynamic simulations...")

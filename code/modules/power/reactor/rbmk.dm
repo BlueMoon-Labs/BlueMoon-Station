@@ -728,7 +728,7 @@ BLUEMOON REMOVAL END */
 	if(!reactor.fuel_rods.len)
 		to_chat(user, "<span class='warning'>[reactor] does not have any fuel rods loaded.</span>")
 		return FALSE
-	var/atom/movable/fuel_rod = tgui_input_list(usr, "Select a fuel rod to remove", "[src]", reactor.fuel_rods, null)
+	var/atom/movable/fuel_rod = tgui_input_list(usr, "Выберите топливный стержень для извлечения.", "[src]", reactor.fuel_rods, null)
 	if(!fuel_rod)
 		return
 	playsound(src, pick('sound/effects/rbmk/switch.ogg','sound/effects/rbmk/switch2.ogg','sound/effects/rbmk/switch3.ogg'), 100, FALSE)
@@ -759,7 +759,7 @@ BLUEMOON REMOVAL END */
 
 /obj/machinery/computer/reactor/pump/AltClick(mob/user)
 	. = ..()
-	var/newPressure = tgui_input_number(user, "Set new output pressure (kPa)", "Remote pump control", null)
+	var/newPressure = tgui_input_number(user, "Задайте новое выходное давление (кПа).", "Дистанционное управление насосом", null)
 	if(!newPressure)
 		return
 	newPressure = clamp(newPressure, 0, MAX_OUTPUT_PRESSURE) //Number sanitization is not handled in the pumps themselves, only during their ui_act which this doesn't use.
@@ -925,7 +925,7 @@ BLUEMOON REMOVAL END */
 				if(R.z != usr.z)
 					continue
 				choices += R
-			reactor = tgui_input_list(usr, "What reactor do you wish to monitor?", "[src]", choices, null)
+			reactor = tgui_input_list(usr, "За каким реактором вы хотите наблюдать?", "[src]", choices, null)
 			powerData = list()
 			psiData = list()
 			tempInputData = list()

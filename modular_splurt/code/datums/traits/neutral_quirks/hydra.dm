@@ -44,7 +44,7 @@
 /datum/action/innate/hydra/Activate() //I hate this but its needed
 	var/mob/living/carbon/human/hydra = owner
 	var/list/names = splittext(hydra.name_archive,"-")
-	var/selhead = tgui_input_list(usr, "Who would you like to speak as?", "Heads:", names)
+	var/selhead = tgui_input_list(usr, "От чьего лица вы хотите говорить?", "Головы", names)
 	if(isnull(selhead))
 		return
 	hydra.real_name = selhead

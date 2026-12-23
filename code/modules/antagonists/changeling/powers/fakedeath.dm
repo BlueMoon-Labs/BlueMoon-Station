@@ -65,7 +65,7 @@
 		to_chat(user, "<span class='warning'>We are already reviving.</span>")
 		return
 	if(!user.stat && !revive_ready) //Confirmation for living changelings if they want to fake their death
-		switch(tgui_alert(usr, "Are we sure we wish to fake our own death?", null, list("Yes", "No")))
+		switch(tgui_alert(usr, "Мы уверены, что хотим инсценировать свою смерть?", null, list("Yes", "No")))
 			if(null, "No")
 				return
 	return ..()

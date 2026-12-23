@@ -36,7 +36,7 @@
 /obj/effect/fun_balloon/attack_ghost(mob/user)
 	if(!user.client || !user.client.holder || popped)
 		return
-	var/confirmation = tgui_alert(usr, "Pop [src]?", "Fun Balloon", list("Да", "Нет"))
+	var/confirmation = tgui_alert(usr, "Лопнуть [src]?", "Воздушный шар", list("Да", "Нет"))
 	if(confirmation == "Да" && !popped)
 		popped = TRUE
 		effect()

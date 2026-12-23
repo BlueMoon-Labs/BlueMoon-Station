@@ -30,7 +30,7 @@
 				targets["[T.mob.real_name](as [T.mob.name]) - [T]"] = T
 		else
 			targets["(No Mob) - [T]"] = T
-	var/target = tgui_input_list(src, "Кто получит нашу весть?", "Admin PM", sort_list(targets))
+	var/target = tgui_input_list(src, "Кто получит нашу весть?", "Личное сообщение администрации", sort_list(targets))
 	cmd_admin_pm(targets[target],null)
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Admin PM") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 

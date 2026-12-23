@@ -236,7 +236,7 @@
 				if(!istype(O, /obj/structure/spider))
 					choices += O
 		if(choices.len)
-			cocoon_target = tgui_input_list(src, "What do you wish to cocoon?", "", choices)
+			cocoon_target = tgui_input_list(src, "Что вы хотите обернуть коконом?", "Создание кокона", choices)
 		else
 			to_chat(src, "<span class='danger'>There is nothing nearby you can wrap.</span>")
 

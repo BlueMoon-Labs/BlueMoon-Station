@@ -5,7 +5,7 @@
 		return
 
 	var/freq = 1
-	var/vol = tgui_input_number(usr, "What volume would you like the sound to play at?", default = 100)
+	var/vol = tgui_input_number(usr, "С какой громкостью воспроизвести звук?", default = 100)
 	if(!vol)
 		return
 	vol = clamp(vol, 1, 100)
@@ -20,7 +20,7 @@
 	admin_sound.status = SOUND_STREAM
 	admin_sound.volume = vol
 
-	var/res = tgui_alert(usr, "Show the title of this song to the players?", null, list("Да", "Нет", "Cancel"))
+	var/res = tgui_alert(usr, "Показать игрокам название песни?", null, list("Да", "Нет", "Cancel"))
 	if(isnull(res))
 		return
 	switch(res)
@@ -64,7 +64,7 @@
 		to_chat(src, span_boldwarning("yt-dlp was not configured, action unavailable"), confidential = TRUE) //Check config.txt for the INVOKE_YOUTUBEDL value
 		return
 
-	var/web_sound_input = tgui_input_text(usr, "Enter content URL (supported sites only, leave blank to stop playing)", "Play Internet Sound via yt-dlp", trim_input = FALSE)
+	var/web_sound_input = tgui_input_text(usr, "Введите ссылку на поддерживаемый сайт. Пустое поле останавливает воспроизведение.", "Звук из интернета через yt-dlp", trim_input = FALSE)
 	if(istext(web_sound_input))
 		var/web_sound_url = ""
 		var/stop_web_sounds = FALSE
@@ -287,7 +287,7 @@
 	if(!check_rights(R_SOUNDS))
 		return
 
-	var/web_sound_input = tgui_input_text(usr, "Enter content stream URL (must be a direct link)", "Play Internet Sound via direct URL", trim_input = FALSE)
+	var/web_sound_input = tgui_input_text(usr, "Введите прямую ссылку на медиапоток.", "Звук из интернета по прямой ссылке", trim_input = FALSE)
 	if(istext(web_sound_input))
 		if(!length(web_sound_input))
 			log_admin("[key_name(src)] stopped web sound")

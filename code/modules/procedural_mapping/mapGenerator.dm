@@ -147,12 +147,12 @@
 	set category = "Debug.7) Testing"
 
 	var/datum/mapGenerator/nature/N = new()
-	var/startInput = tgui_input_text(usr, "Start turf of Map, (X;Y;Z)", "Map Gen Settings", "1;1;1", trim_input = FALSE)
+	var/startInput = tgui_input_text(usr, "Начальный тайл карты (X;Y;Z):", "Настройки генерации карты", "1;1;1", trim_input = FALSE)
 
 	if (isnull(startInput))
 		return
 
-	var/endInput = tgui_input_text(usr, "End turf of Map (X;Y;Z)", "Map Gen Settings", "[world.maxx];[world.maxy];[mob ? mob.z : 1]", trim_input = FALSE)
+	var/endInput = tgui_input_text(usr, "Конечный тайл карты (X;Y;Z):", "Настройки генерации карты", "[world.maxx];[world.maxy];[mob ? mob.z : 1]", trim_input = FALSE)
 
 	if (isnull(endInput))
 		return
@@ -182,7 +182,7 @@
 	"Same turfs"=CLUSTER_CHECK_SAME_TURFS, "Same atoms"=CLUSTER_CHECK_SAME_ATOMS, "Different turfs"=CLUSTER_CHECK_DIFFERENT_TURFS, \
 	"Different atoms"=CLUSTER_CHECK_DIFFERENT_ATOMS, "All turfs"=CLUSTER_CHECK_ALL_TURFS,"All atoms"=CLUSTER_CHECK_ALL_ATOMS)
 
-	var/moduleClusters = tgui_input_list(usr, "Cluster Flags (Cancel to leave unchanged from defaults)", "Map Gen Settings", clusters)
+	var/moduleClusters = tgui_input_list(usr, "Флаги кластеров. Отмена сохраняет значения по умолчанию.", "Настройки генерации карты", clusters)
 	//null for default
 
 	var/theCluster = 0

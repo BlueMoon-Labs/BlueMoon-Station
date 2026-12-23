@@ -95,13 +95,13 @@
 
 /mob/living/simple_animal/drone/proc/pickVisualAppearence()
 	picked = FALSE
-	var/appearence = tgui_input_list(usr, "Choose your appearance!", "Appearance", list("Maintenance Drone", "Repair Drone", "Scout Drone"), "Maintenance Drone")
+	var/appearence = tgui_input_list(usr, "Выберите свою внешность!", "Внешность", list("Maintenance Drone", "Repair Drone", "Scout Drone"), "Maintenance Drone", localize = TRUE)
 	if(isnull(appearence))
 		return
 	switch(appearence)
 		if("Maintenance Drone")
 			visualAppearence = MAINTDRONE
-			colour = tgui_input_list(usr, "Choose your colour!", "Colour", list("grey", "blue", "red", "green", "pink", "orange"), "grey")
+			colour = tgui_input_list(usr, "Выберите свой цвет!", "Цвет", list("grey", "blue", "red", "green", "pink", "orange"), "grey", localize = TRUE)
 			if(isnull(colour))
 				return
 			icon_state = "[visualAppearence]_[colour]"

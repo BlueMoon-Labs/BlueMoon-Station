@@ -591,8 +591,8 @@
 			list("alter_midround_time_limit", "tgui_input_number(", "CONFIG_SET(number/midround_antag_time_check,", "R_ADMIN"),
 			list("alter_midround_life_limit", "tgui_input_number(", "CONFIG_SET(number/midround_antag_life_check,", "R_ADMIN"),
 			list("delay_round_end", "tgui_input_text(", "SSticker.set_round_end_delay(", "R_SERVER"),
-			list("end_round", legacy ? "if(tgui_alert(usr, \"This will" : "if(tgui_alert(usr, \"Это завершит", legacy ? "if(tgui_alert(usr, \"Final Confirmation" : "if(tgui_alert(usr, \"Окончательное", "R_ADMIN"),
-			list("end_round", legacy ? "if(tgui_alert(usr, \"Final Confirmation" : "if(tgui_alert(usr, \"Окончательное", "SSticker.force_ending =", "R_ADMIN"),
+			list("end_round", "if(tgui_alert(usr, \"Это завершит", "if(tgui_alert(usr, \"Окончательное", "R_ADMIN"),
+			list("end_round", "if(tgui_alert(usr, \"Окончательное", "SSticker.force_ending =", "R_ADMIN"),
 		)
 		for(var/list/test_case in cases)
 			var/action = test_case[1]

@@ -63,7 +63,7 @@
 	user = CLIENT_FROM_VAR(_user)
 
 	if(!ishuman(target) && !isobserver(target))
-		tgui_alert(usr, "Invalid mob", null, list("Ok"))
+		tgui_alert(usr, "Недопустимый моб.", null, list("Ok"))
 		return
 	target_mob = target
 
@@ -282,7 +282,7 @@
 
 /client/proc/admin_apply_outfit(mob/target, dresscode, delete_pocket, spawn_method, random_char, give_return, apply_quirks = FALSE)
 	if(!ishuman(target) && !isobserver(target))
-		tgui_alert(usr, "Invalid mob", null, list("Ok"))
+		tgui_alert(usr, "Недопустимый моб.", null, list("Ok"))
 		return
 
 	if(!dresscode)

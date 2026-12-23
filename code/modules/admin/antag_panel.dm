@@ -92,10 +92,10 @@ GLOBAL_VAR(antag_prototypes)
 
 /datum/mind/proc/traitor_panel()
 	if(!SSticker.HasRoundStarted())
-		tgui_alert(usr, "Not before round-start!", "Alert", list("Ok"))
+		tgui_alert(usr, "Дождитесь начала раунда!", "Внимание", list("ОК"))
 		return
 	if(QDELETED(src))
-		tgui_alert(usr, "This mind doesn't have a mob, or is deleted! For some reason!", "Edit Memory", list("Ok"))
+		tgui_alert(usr, "У этого разума нет моба либо он удалён!", "Редактирование памяти", list("ОК"))
 		return
 
 	if(!tgui_panel)

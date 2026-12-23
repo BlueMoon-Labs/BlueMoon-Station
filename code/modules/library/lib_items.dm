@@ -152,7 +152,7 @@
 		var/list/object_choices = list()
 		for(var/obj/object in sortNames(contents.Copy()))
 			object_choices += object
-		var/obj/item/book/choice = tgui_input_list(user, "Which book would you like to remove from the shelf?", "", object_choices)
+		var/obj/item/book/choice = tgui_input_list(user, "Какую книгу вы хотите взять с полки?", "Выбор книги", object_choices)
 		if(choice)
 			if(!(user.mobility_flags & MOBILITY_USE) || user.stat != CONSCIOUS || !in_range(loc, user))
 				return
@@ -314,7 +314,7 @@
 		if(!literate)
 			to_chat(user, "<span class='notice'>You scribble illegibly on the cover of [src]!</span>")
 			return
-		var/choice = tgui_input_list(usr, "What would you like to change?", "", list("Title", "Contents", "Author", "Cancel"))
+		var/choice = tgui_input_list(usr, "Что вы хотите изменить?", "Редактирование книги", list("Title", "Contents", "Author", "Cancel"), localize = TRUE)
 		if(!user.canUseTopic(src, BE_CLOSE, literate))
 			return
 		switch(choice)

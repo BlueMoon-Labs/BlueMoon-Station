@@ -37,8 +37,8 @@
 	TEST_ASSERT(snapshot && lookup > snapshot, "The target account must be captured before a ban lookup can wait")
 	var/list/cases = list(
 		list("jobban_isbanned(", "if(appearance_banned)"),
-		list("if(tgui_alert(usr, \"Remove appearance ban?", "if(DB_ban_unban("),
-		list("if(tgui_alert(usr, \"Appearance ban ", "var/reason = tgui_input_text("),
+		list("if(tgui_alert(usr, \"Снять запрет на изменение внешности?", "if(DB_ban_unban("),
+		list("if(tgui_alert(usr, \"Запретить ", "var/reason = tgui_input_text("),
 		list("var/reason = tgui_input_text(", "var/severity = tgui_input_list("),
 		list("var/severity = tgui_input_list(", "if(DB_ban_record("),
 	)

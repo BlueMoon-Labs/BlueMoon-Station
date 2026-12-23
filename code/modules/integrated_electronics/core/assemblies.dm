@@ -301,7 +301,7 @@
 
 		// Adjust the position
 		if(href_list["change_pos"])
-			var/new_pos = tgui_input_number(usr, "Write the new number", "New position")
+			var/new_pos = tgui_input_number(usr, "Введите новый номер.", "Новая позиция")
 			if(isnull(new_pos))
 				return
 			new_pos = max(new_pos, 1)
@@ -340,7 +340,7 @@
 	if(!check_interactivity(M))
 		return
 
-	var/input = reject_bad_name(tgui_input_text(usr, "What do you want to name this?", "Rename", src.name, trim_input = FALSE), TRUE)
+	var/input = reject_bad_name(tgui_input_text(usr, "Как вы хотите это назвать?", "Переименование", src.name, trim_input = FALSE), TRUE)
 	if(!check_interactivity(M))
 		return
 	if(src && input)
@@ -502,9 +502,9 @@
 	var/type_to_use
 
 	if(!sealed)
-		type_to_use = tgui_input_list(usr, "What would you like to do?", "[src] type setting", list("repair", "seal"))
+		type_to_use = tgui_input_list(usr, "Что вы хотите сделать?", "Настройка: [src]", list("repair", "seal"), localize = TRUE)
 	else
-		type_to_use = tgui_input_list(usr, "What would you like to do?", "[src] type setting", list("repair", "unseal"))
+		type_to_use = tgui_input_list(usr, "Что вы хотите сделать?", "Настройка: [src]", list("repair", "unseal"), localize = TRUE)
 
 	switch(type_to_use)
 		if("repair")
@@ -614,7 +614,7 @@
 			if(input_selection.len == 1)
 				choice = input_selection[input_selection[1]]
 			else
-				var/selection = tgui_input_list(user, "Where do you want to insert that item?", "Interaction", input_selection)
+				var/selection = tgui_input_list(user, "Куда вставить этот предмет?", "Взаимодействие", input_selection)
 				if(!check_interactivity(user))
 					return ..()
 				if(selection)
@@ -661,7 +661,7 @@
 		if(input_selection.len ==1)
 			choice = input_selection[input_selection[1]]
 		else
-			var/selection = tgui_input_list(user, "What do you want to interact with?", "Interaction", input_selection)
+			var/selection = tgui_input_list(user, "С чем вы хотите взаимодействовать?", "Взаимодействие", input_selection)
 			if(!check_interactivity(user))
 				return
 			if(selection)

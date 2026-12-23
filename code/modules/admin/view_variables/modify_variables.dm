@@ -9,7 +9,7 @@ GLOBAL_PROTECT(VVpixelmovement)
 
 /client/proc/vv_parse_text(O, new_var)
 	if(O && findtext(new_var,"\["))
-		var/process_vars = tgui_alert(usr, "\[] detected in string, process as variables?", "Process Variables?", list("Да", "Нет"))
+		var/process_vars = tgui_alert(usr, "В строке обнаружены \[]. Обработать их как переменные?", "Обработка переменных", list("Да", "Нет"))
 		if(process_vars == "Да")
 			. = string2listofvars(new_var, O)
 
@@ -24,7 +24,7 @@ GLOBAL_PROTECT(VVpixelmovement)
 	if (!subtypes || !subtypes.len)
 		return FALSE
 	if (subtypes?.len)
-		switch(tgui_alert(usr, "Strict object type detection?", "Type detection", list("Strictly this type", "This type and subtypes", "Cancel")))
+		switch(tgui_alert(usr, "Учитывать только точный тип объекта?", "Определение типа", list("Strictly this type", "This type and subtypes", "Cancel")))
 			if("Strictly this type")
 				return FALSE
 			if("This type and subtypes")
@@ -95,7 +95,7 @@ GLOBAL_PROTECT(VVpixelmovement)
 	if (O)
 		L = L.Copy()
 
-	var/associate_value = tgui_alert(usr, "Would you like to associate a value with the list entry?", null, list("Да", "Нет"))
+	var/associate_value = tgui_alert(usr, "Связать значение с элементом списка?", null, list("Да", "Нет"))
 	if(isnull(associate_value))
 		return
 	L += var_value
@@ -123,7 +123,7 @@ GLOBAL_PROTECT(VVpixelmovement)
 		return
 
 	if(L.len > 1000)
-		var/confirm = tgui_alert(src, "The list you're trying to edit is very long, continuing may crash the server.", "Warning", list("Continue", "Abort"))
+		var/confirm = tgui_alert(src, "Этот список очень длинный. Продолжение может привести к сбою сервера.", "Внимание", list("Continue", "Abort"))
 		if(confirm != "Continue")
 			return
 
@@ -138,7 +138,7 @@ GLOBAL_PROTECT(VVpixelmovement)
 			value = "null"
 		names["#[i] [key] = [value]"] = i
 	if (!index)
-		var/variable = tgui_input_list(usr, "Which var?", "Var", names + "(ADD VAR)" + "(CLEAR NULLS)" + "(CLEAR DUPES)" + "(SHUFFLE)")
+		var/variable = tgui_input_list(usr, "Выберите переменную.", "Переменная", names + "(ADD VAR)" + "(CLEAR NULLS)" + "(CLEAR DUPES)" + "(SHUFFLE)", localize = list("(ADD VAR)", "(CLEAR NULLS)", "(CLEAR DUPES)", "(SHUFFLE)"))
 
 		if(variable == null)
 			return
@@ -185,7 +185,7 @@ GLOBAL_PROTECT(VVpixelmovement)
 	if (index == null)
 		return
 	var/assoc = 0
-	var/prompt = tgui_alert(src, "Do you want to edit the key or its assigned value?", "Associated List", list("Key", "Assigned Value", "Cancel"))
+	var/prompt = tgui_alert(src, "Изменить ключ или присвоенное ему значение?", "Ассоциативный список", list("Key", "Assigned Value", "Cancel"))
 	if (isnull(prompt) || prompt == "Cancel")
 		return
 	if (prompt == "Assigned Value")
@@ -315,7 +315,7 @@ GLOBAL_PROTECT(VVpixelmovement)
 
 		names = sort_list(names)
 
-		variable = tgui_input_list(usr, "Which var?", "Var", names)
+		variable = tgui_input_list(usr, "Выберите переменную.", "Переменная", names)
 		if(!variable)
 			return
 

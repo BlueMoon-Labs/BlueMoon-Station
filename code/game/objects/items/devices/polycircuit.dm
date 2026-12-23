@@ -18,7 +18,7 @@
 	else
 		if(zero_amount())
 			return
-		chosen_circuit = tgui_input_list(usr, "What type of circuit would you like to remove?", "Choose a Circuit Type", list("airlock", "firelock", "fire alarm", "air alarm", "APC"), chosen_circuit)
+		chosen_circuit = tgui_input_list(usr, "Схему какого типа вы хотите извлечь?", "Тип схемы", list("airlock", "firelock", "fire alarm", "air alarm", "APC"), chosen_circuit, localize = TRUE)
 		if(zero_amount() || !chosen_circuit || !in_range(src,user))
 			return
 		switch(chosen_circuit)

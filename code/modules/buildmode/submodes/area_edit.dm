@@ -36,12 +36,12 @@
 	to_chat(c, "<span class='notice'>***********************************************************</span>")
 
 /datum/buildmode_mode/area_edit/change_settings(client/c)
-	var/target_path = tgui_input_text(c, "Enter typepath:", "Typepath", "/area", trim_input = FALSE)
+	var/target_path = tgui_input_text(c, "Введите путь типа:", "Путь типа", "/area", trim_input = FALSE)
 	if(isnull(target_path) || QDELETED(src) || QDELETED(BM) || !c?.mob)
 		return
 	var/areatype = text2path(target_path)
 	if(ispath(areatype,/area))
-		var/areaname = tgui_input_text(c, "Enter area name:", "Area name", "Area", trim_input = FALSE)
+		var/areaname = tgui_input_text(c, "Введите название области:", "Название области", "Area", trim_input = FALSE)
 		if(!areaname || !length(areaname) || QDELETED(src) || QDELETED(BM) || !c?.mob)
 			return
 		storedarea = new areatype

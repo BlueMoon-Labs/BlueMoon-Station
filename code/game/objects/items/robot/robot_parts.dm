@@ -538,7 +538,7 @@
 		return
 
 	if(href_list["Name"])
-		var/entered_name = tgui_input_text(usr, "Enter new designation. Set to blank to reset to default.", "Cyborg Debug", src.created_name, trim_input = FALSE)
+		var/entered_name = tgui_input_text(usr, "Введите новое обозначение. Пустое поле восстанавливает значение по умолчанию.", "Отладка киборга", src.created_name, trim_input = FALSE)
 		if(isnull(entered_name))
 			return
 		var/new_name = reject_bad_name(entered_name, 1)

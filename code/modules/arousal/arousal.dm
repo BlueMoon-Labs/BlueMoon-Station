@@ -18,7 +18,7 @@
 	set name = "Toggle undergarments"
 	set category = "IC"
 
-	var/confirm = tgui_input_list(src, "Select what part of your form to alter", "Undergarment Toggling", list("Top", "Bottom", "Socks", "All"))
+	var/confirm = tgui_input_list(src, "Выберите часть одежды для переключения.", "Нижнее бельё", list("Top", "Bottom", "Socks", "All"), localize = TRUE)
 	if(!confirm)
 		return
 	if(confirm == "Top")

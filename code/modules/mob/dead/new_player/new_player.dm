@@ -222,7 +222,7 @@
 				var/list/days = list()
 				for(var/number in 1 to total_days_in_player_month)
 					days += number
-				var/player_day = tgui_input_list(src, "What day of the month were you born in.", "", days)
+				var/player_day = tgui_input_list(src, "Какого числа вы родились?", "Дата рождения", days)
 				if(isnull(player_day))
 					return
 				if(player_day <= current_day)
@@ -457,7 +457,7 @@
 	if(SSshuttle.arrivals)
 		close_spawn_windows()	//In case we get held up
 		if(SSshuttle.arrivals.damaged && CONFIG_GET(flag/arrivals_shuttle_require_safe_latejoin))
-			src << tgui_alert(usr, "The arrivals shuttle is currently malfunctioning! You cannot join.", null, list("Ok"))
+			tgui_alert(src, "Шаттл прибытия неисправен! Вход в раунд невозможен.", null, list("ОК"))
 			return FALSE
 
 		if(CONFIG_GET(flag/arrivals_shuttle_require_undocked))

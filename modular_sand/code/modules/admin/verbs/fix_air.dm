@@ -20,7 +20,7 @@
 		return
 
 	if(check_rights(R_ADMIN, TRUE))
-		var/range = tgui_input_number(usr, "Enter range:", "Num", 2)
+		var/range = tgui_input_number(usr, "Укажите радиус:", "Радиус", 2)
 		if(isnull(range))
 			return
 		message_admins("[key_name_admin(usr)] fixed air with range [range] at [ADMIN_VERBOSEJMP(T)]")

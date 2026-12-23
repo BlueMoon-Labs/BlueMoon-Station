@@ -28,7 +28,7 @@
 	var/A = null
 
 	if(!randomise_selection)
-		A = tgui_input_list(usr, "Area to teleport to", "Teleport", GLOB.teleportlocs, A)
+		A = tgui_input_list(usr, "Выберите область для телепортации.", "Телепортация", GLOB.teleportlocs, A)
 	else
 		A = pick(GLOB.teleportlocs)
 	if(!A)

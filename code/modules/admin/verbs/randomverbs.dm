@@ -22,8 +22,9 @@
 	if(!check_rights(R_ADMIN))
 		return
 
-	var/confirm = tgui_alert(src, "Make [M] drop everything?", "Message", list("Yes", "No"))
-	if(confirm != "Yes")
+	var/datum/admins/action_holder = holder
+	var/confirm = tgui_alert(src, "Заставить [M] сбросить всё снаряжение?", "Сообщение", list("Yes", "No"))
+	if(confirm != "Yes" || QDELETED(M) || !action_holder?.can_continue_admin_action(src, R_ADMIN))
 		return
 
 	for(var/obj/item/W in M)
@@ -70,7 +71,7 @@
 		if(operation == "set")
 			prompt = "Please enter the new reputation value:"
 
-		msg = tgui_input_number(usr, "Message:", prompt)
+		msg = tgui_input_number(usr, "Значение:", prompt)
 
 		if (!msg)
 			return
@@ -104,9 +105,10 @@
 	if(!check_rights(R_ADMIN))
 		return
 
-	var/msg = tgui_input_text(usr, "Message:", text("Enter the text you wish to appear to everyone:"), trim_input = FALSE)
+	var/datum/admins/action_holder = holder
+	var/msg = tgui_input_text(usr, "Сообщение:", "Введите текст для всех игроков", trim_input = FALSE)
 
-	if (!msg)
+	if(!msg || !action_holder?.can_continue_admin_action(src, R_ADMIN))
 		return
 	to_chat(world, "[msg]")
 	log_admin("GlobalNarrate: [key_name(usr)] : [msg]")
@@ -122,14 +124,14 @@
 	var/datum/admins/target_holder = holder
 
 	if(!M)
-		M = tgui_input_list(usr, "Direct narrate to whom?", "Active Players", GLOB.player_list)
+		M = tgui_input_list(usr, "Кому отправить повествование?", "Активные игроки", GLOB.player_list)
 
 	if(QDELETED(M) || !target_holder?.can_continue_admin_action(src, R_ADMIN))
 		return
 
-	var/msg = tgui_input_text(usr, "Message:", text("Enter the text you wish to appear to your target:"), trim_input = FALSE)
+	var/msg = tgui_input_text(usr, "Сообщение:", "Введите текст для выбранной цели", trim_input = FALSE)
 
-	if( !msg )
+	if(!msg || QDELETED(M) || !target_holder?.can_continue_admin_action(src, R_ADMIN))
 		return
 
 	to_chat(M, msg)
@@ -154,11 +156,12 @@
 		return
 	if(!A)
 		return
-	var/range = tgui_input_number(usr, "Range:", "Narrate to mobs within how many tiles:", 7)
+	var/datum/admins/action_holder = holder
+	var/range = tgui_input_number(usr, "Радиус:", "Радиус повествования в тайлах", 7)
 	if(!range)
 		return
-	var/msg = tgui_input_text(usr, "Message:", text("Enter the text you wish to appear to everyone within view:"), trim_input = FALSE)
-	if (!msg)
+	var/msg = tgui_input_text(usr, "Сообщение:", "Введите текст для всех в поле зрения", trim_input = FALSE)
+	if(!msg || QDELETED(A) || !action_holder?.can_continue_admin_action(src, R_ADMIN))
 		return
 	for(var/mob/M in view(range,A))
 		to_chat(M, msg)
@@ -281,13 +284,13 @@
 				continue	//we have a live body we are tied to
 			candidates += M.ckey
 		if(candidates.len)
-			ckey = tgui_input_list(usr, "Pick the player you want to respawn as a xeno.", "Suitable Candidates", candidates)
+			ckey = tgui_input_list(usr, "Выберите игрока для возрождения ксеноморфом.", "Подходящие кандидаты", candidates)
 		else
 			to_chat(usr, "<span class='danger'>Error: create_xeno(): no suitable candidates.</span>")
 	if(!istext(ckey))
 		return FALSE
 
-	var/alien_caste = tgui_input_list(usr, "Please choose which caste to spawn.", "Pick a caste", list("Queen","Praetorian","Hunter","Sentinel","Drone","Larva"))
+	var/alien_caste = tgui_input_list(usr, "Выберите касту для создания.", "Выбор касты", list("Queen","Praetorian","Hunter","Sentinel","Drone","Larva"), localize = TRUE)
 	var/obj/effect/landmark/spawn_here = GLOB.xeno_spawn.len ? pick(GLOB.xeno_spawn) : null
 	var/mob/living/carbon/alien/new_xeno
 	switch(alien_caste)
@@ -326,7 +329,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(!check_rights(R_ADMIN))
 		return
 
-	var/input = ckey(tgui_input_text(src, "Please specify which key will be respawned.", "Key", "", trim_input = FALSE))
+	var/input = ckey(tgui_input_text(src, "Укажите логин игрока для возрождения.", "Логин", "", trim_input = FALSE))
 	if(!input)
 		return
 
@@ -343,7 +346,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(G_found.mind && !G_found.mind.active)	//mind isn't currently in use by someone/something
 		//Check if they were an alien
 		if(G_found.mind.assigned_role == ROLE_ALIEN)
-			if(tgui_alert(usr, "This character appears to have been an alien. Would you like to respawn them as such?", null, list("Да", "Нет"))=="Yes")
+			if(tgui_alert(usr, "Похоже, этот персонаж был ксеноморфом. Возродить его в прежнем виде?", null, list("Да", "Нет")) == "Да")
 				var/turf/T
 				if(GLOB.xeno_spawn.len)
 					T = pick(GLOB.xeno_spawn)
@@ -378,7 +381,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 
 		//check if they were a monkey
 		else if(findtext(G_found.real_name,"monkey"))
-			if(tgui_alert(usr, "This character appears to have been a monkey. Would you like to respawn them as such?", null, list("Да", "Нет"))=="Yes")
+			if(tgui_alert(usr, "Похоже, этот персонаж был обезьяной. Возродить его в прежнем виде?", null, list("Да", "Нет")) == "Да")
 				var/mob/living/carbon/monkey/new_monkey = new
 				SSjob.SendToLateJoin(new_monkey)
 				G_found.mind.transfer_to(new_monkey)	//be careful when doing stuff like this! I've already checked the mind isn't in use
@@ -482,10 +485,10 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(!issilicon(new_character))//If they are not a cyborg/AI.
 		if(!record_found&&new_character.mind.assigned_role!=new_character.mind.special_role)//If there are no records for them. If they have a record, this info is already in there. MODE people are not announced anyway.
 			//Power to the user!
-			if(tgui_alert(new_character, "Warning: No data core entry detected. Would you like to announce the arrival of this character by adding them to various databases, such as medical records?", null, list("No", "Yes"))=="Yes")
+			if(tgui_alert(new_character, "Записи о персонаже не найдены. Объявить о прибытии и добавить персонажа в базы данных, включая медицинские записи?", null, list("No", "Yes"))=="Yes")
 				GLOB.data_core.manifest_inject(new_character)
 
-			if(tgui_alert(new_character, "Would you like an active AI to announce this character?", null, list("No", "Yes"))=="Yes")
+			if(tgui_alert(new_character, "Попросить действующий ИИ объявить о прибытии персонажа?", null, list("No", "Yes"))=="Yes")
 				announce_arrival(new_character, new_character.mind.assigned_role)
 
 	var/msg = "<span class='adminnotice'>[admin] has respawned [player_key] as [new_character.real_name].</span>"
@@ -504,14 +507,14 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(!check_rights(R_ADMIN))
 		return
 
-	var/input = tgui_input_text(usr, "Please enter anything you want the AI to do. Anything. Serious.", "What?", "", trim_input = FALSE)
+	var/input = tgui_input_text(usr, "Введите, что должен делать ИИ. Что угодно. Серьёзно.", "Новый закон", "", trim_input = FALSE)
 	if(!input)
 		return
 
 	log_admin("Admin [key_name(usr)] has added a new AI law - [input]")
 	message_admins("Admin [key_name_admin(usr)] has added a new AI law - [input]")
 
-	var/show_log = tgui_alert(src, "Show ion message?", "Message", list("Yes", "No"))
+	var/show_log = tgui_alert(src, "Показать сообщение об ионной буре?", "Сообщение", list("Yes", "No"))
 	if(isnull(show_log))
 		return
 	var/announce_ion_laws = (show_log == "Yes" ? 100 : 0)
@@ -696,7 +699,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(!check_rights(R_ADMIN))
 		return
 
-	var/input = tgui_input_text(usr, "Please input a new name for Central Command.", "What?", "", trim_input = FALSE)
+	var/input = tgui_input_text(usr, "Введите новое название Центрального командования.", "Название Центрального командования", "", trim_input = FALSE)
 	if(!input)
 		return
 	change_command_name(input)
@@ -727,28 +730,31 @@ Traitors and the like can also be revived with the previous role mostly intact.
 
 	if(!check_rights(R_ADMIN))
 		return
+	var/datum/admins/action_holder = holder
 
-	var/devastation = tgui_input_number(usr, "Range of total devastation. -1 to none", text("Input"))
+	var/devastation = tgui_input_number(usr, "Радиус полного разрушения. −1 — отключить.", "Ввод")
 	if(devastation == null)
 		return
-	var/heavy = tgui_input_number(usr, "Range of heavy impact. -1 to none", text("Input"))
+	var/heavy = tgui_input_number(usr, "Радиус тяжёлых повреждений. −1 — отключить.", "Ввод")
 	if(heavy == null)
 		return
-	var/light = tgui_input_number(usr, "Range of light impact. -1 to none", text("Input"))
+	var/light = tgui_input_number(usr, "Радиус лёгких повреждений. −1 — отключить.", "Ввод")
 	if(light == null)
 		return
-	var/flash = tgui_input_number(usr, "Range of flash. -1 to none", text("Input"))
+	var/flash = tgui_input_number(usr, "Радиус вспышки. −1 — отключить.", "Ввод")
 	if(flash == null)
 		return
-	var/flames = tgui_input_number(usr, "Range of flames. -1 to none", text("Input"))
+	var/flames = tgui_input_number(usr, "Радиус пламени. −1 — отключить.", "Ввод")
 	if(flames == null)
 		return
 
 	if ((devastation != -1) || (heavy != -1) || (light != -1) || (flash != -1) || (flames != -1))
 		if ((devastation > 20) || (heavy > 20) || (light > 20) || (flames > 20))
-			if (tgui_alert(src, "Are you sure you want to do this? It will laaag.", "Confirmation", list("Yes", "No")) != "Yes")
+			if (tgui_alert(src, "Вы уверены? Это вызовет сильные лаги.", "Подтверждение", list("Yes", "No")) != "Yes")
 				return
 
+		if(QDELETED(O) || !action_holder?.can_continue_admin_action(src, R_ADMIN))
+			return
 		explosion(O, devastation, heavy, light, flash, null, null,flames)
 		log_admin("[key_name(usr)] created an explosion ([devastation],[heavy],[light],[flames]) at [AREACOORD(O)]")
 		message_admins("[key_name_admin(usr)] created an explosion ([devastation],[heavy],[light],[flames]) at [AREACOORD(O)]")
@@ -763,9 +769,10 @@ Traitors and the like can also be revived with the previous role mostly intact.
 
 	if(!check_rights(R_ADMIN))
 		return
+	var/datum/admins/action_holder = holder
 
-	var/range = tgui_input_number(usr, "Range.", text("Input"))
-	if(!range)
+	var/range = tgui_input_number(usr, "Радиус:", "Ввод")
+	if(!range || QDELETED(O) || !action_holder?.can_continue_admin_action(src, R_ADMIN))
 		return
 	log_admin("[key_name(usr)] created an EM Pulse - log below") //because we'll just log the empulse itself
 	message_admins("[key_name_admin(usr)] created an EM Pulse at [AREACOORD(O)] with range [range]")
@@ -787,11 +794,12 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(!check_rights(R_ADMIN))
 		return
 
-	var/confirm = tgui_alert(src, "Drop a brain?", "Confirm", list("Yes", "No", "Cancel"))
+	var/datum/admins/action_holder = holder
+	var/confirm = tgui_alert(src, "Оставить мозг?", "Подтверждение", list("Yes", "No", "Cancel"))
 	if(isnull(confirm) || confirm == "Cancel")
 		return
 	//Due to the delay here its easy for something to have happened to the mob
-	if(!M)
+	if(QDELETED(M) || !action_holder?.can_continue_admin_action(src, R_ADMIN))
 		return
 
 	log_admin("[key_name(usr)] has gibbed [key_name(M)]")
@@ -810,7 +818,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	set name = "Gibself"
 	set category = "Admin.Fun"
 
-	var/confirm = tgui_alert(src, "You sure?", "Confirm", list("Yes", "No"))
+	var/confirm = tgui_alert(src, "Вы уверены?", "Подтверждение", list("Yes", "No"))
 	if(confirm == "Yes")
 		log_admin("[key_name(usr)] used gibself.")
 		message_admins("<span class='adminnotice'>[key_name_admin(usr)] used gibself.</span>")
@@ -842,7 +850,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	set desc = "switches between 1x and custom views"
 
 	if(view_size.getView() == view_size.default)
-		var/view_range = tgui_input_list(usr, "Select view range:", "FUCK YE", list(1,2,3,4,5,6,7,8,9,10,11,12,13,14,37) - 7, 7)
+		var/view_range = tgui_input_list(usr, "Выберите дальность обзора:", "ОХУЕННО", list(1,2,3,4,5,6,7,8,9,10,11,12,13,14,37) - 7, 7)
 		if(isnull(view_range))
 			return
 		view_size.setTo(view_range)
@@ -864,7 +872,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(!check_rights(R_ADMIN))
 		return
 
-	var/confirm = tgui_alert(src, "You sure?", "Confirm", list("Yes", "No"))
+	var/confirm = tgui_alert(src, "Вы уверены?", "Подтверждение", list("Yes", "No"))
 	if(confirm != "Yes")
 		return
 
@@ -879,7 +887,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	set name = "Cancel Shuttle"
 	if(!check_rights(0))
 		return
-	if(tgui_alert(src, "You sure?", "Confirm", list("Yes", "No")) != "Yes")
+	if(tgui_alert(src, "Вы уверены?", "Подтверждение", list("Yes", "No")) != "Yes")
 		return
 
 	if(EMERGENCY_AT_LEAST_DOCKED)
@@ -901,7 +909,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(SSshuttle.emergency.mode == SHUTTLE_DISABLED)
 		to_chat(usr, "<span class='warning'>Error, shuttle is already disabled.</span>")
 		return
-	if(tgui_alert(src, "You sure?", "Confirm", list("Yes", "No")) != "Yes")
+	if(tgui_alert(src, "Вы уверены?", "Подтверждение", list("Yes", "No")) != "Yes")
 		return
 	message_admins("<span class='adminnotice'>[key_name_admin(usr)] disabled the shuttle.</span>")
 	SSshuttle.lastMode = SSshuttle.emergency.mode
@@ -921,7 +929,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(SSshuttle.emergency.mode != SHUTTLE_DISABLED)
 		to_chat(usr, "<span class='warning'>Error, shuttle not disabled.</span>")
 		return
-	if(tgui_alert(src, "You sure?", "Confirm", list("Yes", "No")) != "Yes")
+	if(tgui_alert(src, "Вы уверены?", "Подтверждение", list("Yes", "No")) != "Yes")
 		return
 	message_admins("<span class='adminnotice'>[key_name_admin(usr)] enabled the emergency shuttle.</span>")
 	SSshuttle.adminEmergencyNoRecall = FALSE
@@ -951,7 +959,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 		return
 
 
-	var/notifyplayers = tgui_alert(src, "Do you want to notify the players?", "Options", list("Yes", "No", "Cancel"))
+	var/notifyplayers = tgui_alert(src, "Уведомить игроков?", "Настройки", list("Yes", "No", "Cancel"))
 	if(isnull(notifyplayers) || notifyplayers == "Cancel")
 		return
 
@@ -1003,7 +1011,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(!check_rights(R_ADMIN))
 		return
 
-	var/level = tgui_input_list(usr, "Select security level to change to", "Set Security Level", list("green","blue","orange","violet","amber","red","lambda","gamma","epsilon","delta"))
+	var/level = tgui_input_list(usr, "Выберите новый уровень безопасности.", "Уровень безопасности", list("green","blue","orange","violet","amber","red","lambda","gamma","epsilon","delta"), localize = TRUE)
 	if(!level)
 		return
 	var/secret_variant_override = null
@@ -1066,9 +1074,10 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(!check_rights(R_DEBUG))
 		return
 
+	var/datum/admins/action_holder = holder
 	if(!N.timing)
-		var/newtime = tgui_input_number(usr, "Set activation timer.", "Activate Nuke", N.timer_set)
-		if(!newtime)
+		var/newtime = tgui_input_number(usr, "Задайте время до активации.", "Активация ядерной бомбы", N.timer_set)
+		if(!newtime || QDELETED(N) || !action_holder?.can_continue_admin_action(src, R_DEBUG))
 			return
 		N.timer_set = newtime
 	N.set_safety()
@@ -1297,11 +1306,11 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(!holder)
 		return
 
-	var/weather_type = tgui_input_list(usr, "Choose a weather", "Weather", subtypesof(/datum/weather))
+	var/weather_type = tgui_input_list(usr, "Выберите погоду.", "Погода", subtypesof(/datum/weather))
 	if(!weather_type)
 		return
 
-	var/z_level = tgui_input_number(usr, "Z-Level to target? Leave blank to target current Z-Level.", "Z-Level")
+	var/z_level = tgui_input_number(usr, "Укажите Z-уровень. Отмена — использовать текущий.", "Z-уровень")
 	if(!isnum(z_level))
 		if(!src.mob)
 			return
@@ -1322,7 +1331,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(!check_rights(R_ADMIN))
 		return
 
-	var/confirm = tgui_alert(src, "Please confirm you want to add latent zombie organs in all humans?", "Confirm Zombies", list("Yes", "No"))
+	var/confirm = tgui_alert(src, "Добавить скрытые зомби-органы всем людям?", "Подтверждение зомбификации", list("Yes", "No"))
 	if(confirm != "Yes")
 		return
 
@@ -1340,7 +1349,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(!check_rights(R_ADMIN))
 		return
 
-	var/confirm = tgui_alert(src, "Please confirm you want to cure all zombies?", "Confirm Zombie Cure", list("Yes", "No"))
+	var/confirm = tgui_alert(src, "Вылечить всех зомби?", "Подтверждение лечения", list("Yes", "No"))
 	if(confirm != "Yes")
 		return
 
@@ -1359,7 +1368,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(!check_rights(R_ADMIN))
 		return
 
-	var/confirm = tgui_alert(src, "Please confirm you want polymorph all mobs?", "Confirm Polymorph", list("Yes", "No"))
+	var/confirm = tgui_alert(src, "Превратить всех мобов?", "Подтверждение превращения", list("Yes", "No"))
 	if(confirm != "Yes")
 		return
 
@@ -1393,7 +1402,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(!check_rights(R_ADMIN))
 		return
 
-	var/input = tgui_input_text(usr, "Please specify your tip that you want to send to the players.", "Tip", "", multiline = TRUE, trim_input = FALSE)
+	var/input = tgui_input_text(usr, "Введите подсказку для игроков.", "Подсказка", "", multiline = TRUE, trim_input = FALSE)
 	if(!input)
 		return
 
@@ -1514,15 +1523,17 @@ Traitors and the like can also be revived with the previous role mostly intact.
 		return
 
 
-	var/punishment = tgui_input_list(usr, "Choose a punishment", "DIVINE SMITING", GLOB.smites)
+	var/datum/admins/action_holder = holder
+	var/punishment = tgui_input_list(usr, "Выберите кару.", "БОЖЕСТВЕННАЯ КАРА", GLOB.smites)
 
-	if(QDELETED(target) || !punishment)
+	if(QDELETED(target) || !punishment || !action_holder?.can_continue_admin_action(src, R_ADMIN) || !action_holder.can_continue_admin_action(src, R_FUN))
 		return
 
 	var/smite_path = GLOB.smites[punishment]
 	var/datum/smite/smite = new smite_path
 	var/configuration_success = smite.configure(usr)
-	if (configuration_success == FALSE)
+	if(configuration_success == FALSE || QDELETED(target) || !action_holder?.can_continue_admin_action(src, R_ADMIN) || !action_holder.can_continue_admin_action(src, R_FUN))
+		qdel(smite)
 		return
 	smite.effect(src, target)
 
@@ -1570,7 +1581,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(!check_rights(R_ADMIN))
 		return
 	var/message = pick(GLOB.admiral_messages)
-	message = tgui_input_text(usr, "Enter message from the on-call admiral to be put in the recall report.", "Admiral Message", message, trim_input = FALSE)
+	message = tgui_input_text(usr, "Введите сообщение дежурного адмирала для отчёта об отзыве.", "Сообщение адмирала", message, trim_input = FALSE)
 
 	if(!message)
 		return
@@ -1680,7 +1691,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(!D)
 		return
 
-	var/add_or_remove = tgui_input_list(usr, "Remove/Add?", "Trait Remove/Add", list("Add","Remove"))
+	var/add_or_remove = tgui_input_list(usr, "Добавить или удалить?", "Изменение особенностей", list("Add","Remove"), localize = TRUE)
 	if(!add_or_remove)
 		return
 	var/list/availible_traits = list()
@@ -1697,7 +1708,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 				var/name = GLOB.trait_name_map[trait] || trait
 				availible_traits[name] = trait
 
-	var/chosen_trait = tgui_input_list(usr, "Select trait to modify", "Trait", sort_list(availible_traits))
+	var/chosen_trait = tgui_input_list(usr, "Выберите особенность для изменения.", "Особенность", sort_list(availible_traits))
 	if(!chosen_trait)
 		return
 	chosen_trait = availible_traits[chosen_trait]
@@ -1707,14 +1718,14 @@ Traitors and the like can also be revived with the previous role mostly intact.
 		if("Add") //Not doing source choosing here intentionally to make this bit faster to use, you can always vv it.
 			ADD_TRAIT(D,chosen_trait,source)
 		if("Remove")
-			var/specific = tgui_input_list(usr, "All or specific source ?", "Trait Remove/Add", list("All","Specific"))
+			var/specific = tgui_input_list(usr, "Все источники или конкретный?", "Изменение особенностей", list("All","Specific"), localize = TRUE)
 			if(!specific)
 				return
 			switch(specific)
 				if("All")
 					source = null
 				if("Specific")
-					source = tgui_input_list(usr, "Source to be removed", "Trait Remove/Add", sort_list(D.status_traits[chosen_trait]))
+					source = tgui_input_list(usr, "Выберите источник для удаления.", "Изменение особенностей", sort_list(D.status_traits[chosen_trait]))
 					if(!source)
 						return
 			REMOVE_TRAIT(D,chosen_trait,source)
@@ -1729,7 +1740,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 		return
 
 	var/turf/T = get_turf(usr)
-	target = tgui_input_list(usr, "Any specific target in mind? Please note only live, non cluwned, human targets are valid.", "Target", GLOB.player_list, target)
+	target = tgui_input_list(usr, "Выберите цель. Подходят только живые люди, не превращённые в клувней.", "Цель", GLOB.player_list, target)
 
 	if(target)
 		log_admin("[key_name(usr)] spawned floor cluwne, heading for [target].")

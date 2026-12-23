@@ -48,8 +48,8 @@
 	if(istype(target, /obj/structure/elite_tumor))
 		var/obj/structure/elite_tumor/T = target
 		if(T.mychild == src && T.activity == TUMOR_PASSIVE)
-			var/elite_remove = tgui_alert(usr, "Re-enter the tumor?", "Despawn yourself?", list("Yes", "No"))
-			if(elite_remove != "Yes" || !src || QDELETED(src))
+			var/elite_remove = tgui_alert(usr, "Вернуться в опухоль?", "Удалить своего моба?", list("Да", "Нет"))
+			if(elite_remove != "Да" || !src || QDELETED(src))
 				return
 			T.mychild = null
 			T.activity = TUMOR_INACTIVE

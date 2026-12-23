@@ -50,7 +50,7 @@
 				O.on_find(user)
 				organs -= O
 				organs[O.name] = O
-			chosen_organ = tgui_input_list(usr, "Target which organ?", "Surgery", organs, null)
+			chosen_organ = tgui_input_list(usr, "Какой орган выбрать?", "Операция", organs, null)
 			chosen_organ = organs[chosen_organ]
 			if(!chosen_organ)
 				return -1

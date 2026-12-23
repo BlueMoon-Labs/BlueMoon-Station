@@ -519,8 +519,8 @@
 	)
 
 /obj/item/bluecrystal/attack_self(mob/user)
-	var/choice = tgui_input_list(user, "Choose your destiny", "Crystal", choices)
-	var/method = tgui_input_list(user, "Choose your activation method", "Crystal", methods)
+	var/choice = tgui_input_list(user, "Выберите свою судьбу.", "Кристалл", choices, localize = TRUE)
+	var/method = tgui_input_list(user, "Выберите способ активации.", "Кристалл", methods, localize = TRUE)
 	if(!choice || !method)
 		return
 	playsound(user.loc, 'sound/effects/hit_on_shattered_glass.ogg', 100, TRUE)

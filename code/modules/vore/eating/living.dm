@@ -105,12 +105,12 @@
 
 /mob/living/proc/feed_self_to_grabbed(var/mob/living/user, var/mob/living/pred)
 	pred.lazy_init_belly()
-	var/belly = tgui_input_list(usr, "Choose Belly", "", pred.vore_organs)
+	var/belly = tgui_input_list(usr, "Выберите живот.", "Выбор живота", pred.vore_organs)
 	return perform_the_nom(user, user, pred, belly)
 
 /mob/living/proc/feed_grabbed_to_other(var/mob/living/user, var/mob/living/prey, var/mob/living/pred)
 	pred.lazy_init_belly()
-	var/belly = tgui_input_list(usr, "Choose Belly", "", pred.vore_organs)
+	var/belly = tgui_input_list(usr, "Выберите живот.", "Выбор живота", pred.vore_organs)
 	return perform_the_nom(user, prey, pred, belly)
 
 //

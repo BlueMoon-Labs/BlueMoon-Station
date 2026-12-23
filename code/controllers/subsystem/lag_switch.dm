@@ -196,7 +196,7 @@ GLOBAL_LIST_INIT(lag_switch_measure_names, list(
 	if(SSlag_switch.veto_timer_id)
 		options["--- ОТМЕНИТЬ запланированное автовключение"] = "veto"
 
-	var/choice = tgui_input_list(src, "Меры снижения нагрузки. Выбор меры переключает её.", "Lag Switch", options)
+	var/choice = tgui_input_list(src, "Меры снижения нагрузки. Выбор меры переключает её.", "Снижение нагрузки", options)
 	if(isnull(choice) || !check_rights(R_DEBUG))
 		return
 	var/action = options[choice]
@@ -213,12 +213,12 @@ GLOBAL_LIST_INIT(lag_switch_measure_names, list(
 			SSlag_switch.toggle_auto_enable()
 			message_admins("[key_name_admin(src)] переключает автовключение Lag Switch: [SSlag_switch.auto_switch ? "ВКЛ" : "выкл"].")
 		if("pop")
-			var/new_pop = tgui_input_number(src, "Порог онлайна для автовключения мер:", "Lag Switch", SSlag_switch.trigger_pop)
+			var/new_pop = tgui_input_number(src, "Порог онлайна для автовключения мер:", "Снижение нагрузки", SSlag_switch.trigger_pop)
 			if(!isnull(new_pop) && new_pop > 0 && check_rights(R_DEBUG))
 				SSlag_switch.trigger_pop = new_pop
 				message_admins("[key_name_admin(src)] ставит порог автовключения Lag Switch: [new_pop].")
 		if("slowmode")
-			var/new_cd = tgui_input_number(src, "Интервал слоумода в секундах:", "Lag Switch", SSlag_switch.slowmode_cooldown / 10)
+			var/new_cd = tgui_input_number(src, "Интервал слоумода в секундах:", "Снижение нагрузки", SSlag_switch.slowmode_cooldown / 10)
 			if(!isnull(new_cd) && check_rights(R_DEBUG) && SSlag_switch.change_slowmode_cooldown(new_cd))
 				message_admins("[key_name_admin(src)] ставит интервал слоумода: [new_cd] сек.")
 		if("veto")

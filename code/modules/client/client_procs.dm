@@ -698,7 +698,8 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 		// 	log_admin_private("MULTIKEYING: [key_name(src)] has a matching CID+IP with another player and is clearly multikeying. They have been warned to leave the server or risk getting banned.")
 		spawn(0.5 SECONDS) //needs to run during world init, do not convert to add timer
 			to_chat(mob, span_danger(dupe_login_message))
-			tgui_alert(mob, dupe_login_message, null, list("Ok"))
+			// Это обязательное предупреждение при входе должно работать до готовности TGUI.
+			tgui_alert(mob, dupe_login_message, null, list("ОК"), strict_byond = TRUE)
 
 	connection_time = world.time
 	connection_realtime = world.realtime

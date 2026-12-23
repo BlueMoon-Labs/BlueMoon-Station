@@ -524,7 +524,7 @@ GLOBAL_LIST_EMPTY(parasites) //all currently existing/living guardians
 		if(!P.reset)
 			available_guardians += P
 	if(available_guardians.len)
-		var/mob/living/simple_animal/hostile/guardian/G = tgui_input_list(src, "Pick the guardian you wish to reset", "Guardian Reset", available_guardians)
+		var/mob/living/simple_animal/hostile/guardian/G = tgui_input_list(src, "Выберите стража для сброса.", "Сброс стража", available_guardians)
 		if(G)
 			to_chat(src, "<span class='holoparasite'>You attempt to reset <font color=\"[G.guardiancolor]\"><b>[G.real_name]</b></font>'s personality...</span>")
 			var/list/mob/candidates = pollGhostCandidates("Do you want to play as [src.real_name]'s [G.real_name]?", ROLE_PAI, null, FALSE, 100)
@@ -626,7 +626,7 @@ GLOBAL_LIST_EMPTY(parasites) //all currently existing/living guardians
 	if(random)
 		guardiantype = pick(possible_guardians)
 	else
-		guardiantype = tgui_input_list(user, "Pick the type of [mob_name]", "[mob_name] Creation", possible_guardians)
+		guardiantype = tgui_input_list(user, "Выберите тип: [mob_name].", "Создание: [mob_name]", possible_guardians)
 		if(!guardiantype)
 			to_chat(user, "[failure_message]" )
 			used = FALSE

@@ -119,7 +119,7 @@
 	if(!choice)
 		return
 	if(!ispath(choice))
-		tgui_alert(owner, "Invalid item", OUTFIT_EDITOR_NAME, list("oh no"))
+		tgui_alert(owner, "Недопустимый предмет.", OUTFIT_EDITOR_NAME, list("ОК"))
 		return
 	if(initial(choice.icon_state) == null) //hacky check copied from experimentor code
 		var/msg = "Warning: This item's icon_state is null, indicating it is very probably not actually a usable item."

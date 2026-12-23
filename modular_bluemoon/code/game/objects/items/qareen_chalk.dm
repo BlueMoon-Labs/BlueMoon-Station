@@ -36,7 +36,7 @@
 		if("No")
 			return
 		if("Yes")
-			var/mob/living/simple_animal/qareen/target = tgui_input_list(usr, "Please, select a qareen!", "Select", creatures, null)
+			var/mob/living/simple_animal/qareen/target = tgui_input_list(usr, "Выберите карина!", "Выбор цели", creatures, null)
 			if(isnull(target))
 				return
 			else

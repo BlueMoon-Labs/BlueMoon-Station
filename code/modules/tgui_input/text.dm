@@ -17,7 +17,7 @@
  * * button_labels - Optional TGUI labels keyed by "submit" and "cancel".
  */
 // trim_input = FALSE сохраняет крайние пробелы, не отключая лимит и фильтрацию управляющих символов.
-/proc/tgui_input_text(mob/user, message = "", title = "Text Input", default, max_length = INFINITY, multiline = FALSE, encode = FALSE, timeout = 0, prevent_enter = FALSE, hint = null, list/button_labels = null, trim_input = TRUE)
+/proc/tgui_input_text(mob/user, message = "", title = "Ввод текста", default, max_length = INFINITY, multiline = FALSE, encode = FALSE, timeout = 0, prevent_enter = FALSE, hint = null, list/button_labels = null, trim_input = TRUE)
 	if (istext(user))
 		stack_trace("tgui_input_text() received text for user instead of mob")
 		return
@@ -41,8 +41,10 @@
 			if(encode)
 				native_answer = html_encode_readable(native_answer)
 			return max_length ? copytext_char(native_answer, 1, max_length + 1) : native_answer
-		// Прежний режим сохраняет историческую санитизацию нативного fallback.
-		return encode ? finalize_stripped_input(native_answer, max_length, FALSE) : strip_control_chars(native_answer)
+		if(encode)
+			return finalize_stripped_input(native_answer, max_length, FALSE)
+		native_answer = strip_control_chars(native_answer)
+		return trim(max_length ? copytext_char(native_answer, 1, max_length + 1) : native_answer)
 	var/datum/tgui_input_text/text_input = new(user, message, title, default, max_length, multiline, encode, timeout, prevent_enter, hint, trim_input)
 	text_input.button_labels = button_labels
 	text_input.ui_interact(user)
@@ -179,10 +181,12 @@
 
 /datum/tgui_input_text/ui_act(action, list/params)
 	. = ..()
-	if (.)
+	if (. || closed)
 		return
 	switch(action)
 		if("submit")
+			if(!istext(params["entry"]))
+				return
 			// BLUEMOON EDIT - исправление счета по байтам, а не по символам Юникода
 			if(length_char(params["entry"]) > max_length)
 				// Молчаливый return выглядел как "кнопка не работает": окно остаётся открытым,
@@ -191,7 +195,7 @@
 				return
 			// Должно совпадать с кодировщиком set_entry (html_encode_readable), иначе получим ложное "clipped" на одних только кавычках
 			if(encode && (length_char(html_encode_readable(params["entry"])) > max_length))
-				to_chat(usr, span_notice("Your message was clipped due to special character usage."))
+				to_chat(usr, span_notice("Ваше сообщение сокращено из-за использования специальных символов."))
 			set_entry(params["entry"])
 			closed = TRUE
 			SStgui.close_uis(src)
@@ -202,10 +206,9 @@
 			return TRUE
 
 /datum/tgui_input_text/proc/set_entry(entry)
-	if(isnull(entry))
+	if(!istext(entry))
 		return
-	// Strip control characters in both branches: they survive html_encode but break
-	// the DM<->TGUI round-trip and any savefile key built from this text.
+	// Удаляем управляющие символы: HTML-кодирование не защищает от повреждения обмена с TGUI и ключей сохранения.
 	entry = strip_control_chars(entry)
 	var/converted_entry = encode ? html_encode_readable(entry) : entry
 	// trim использует исключающую правую границу copytext_char: сохраняем все max_length символов.

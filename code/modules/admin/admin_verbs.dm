@@ -606,8 +606,13 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 	set name = "Drop Bomb"
 	set desc = "Cause an explosion of varying strength at your location."
 
+	if(!check_rights(0))
+		return
+	var/datum/admins/action_holder = holder
 	var/list/choices = list("Small Bomb (1, 2, 3, 3)", "Medium Bomb (2, 3, 4, 4)", "Big Bomb (3, 5, 7, 5)", "Maxcap", "Custom Bomb")
-	var/choice = tgui_input_list(usr, "What size explosion would you like to produce? NOTE: You can do all this rapidly and in an IC manner (using cruise missiles!) with the Config/Launch Supplypod verb. WARNING: These ignore the maxcap", items = choices)
+	var/choice = tgui_input_list(usr, "Выберите мощность взрыва. Команда Config/Launch Supplypod позволяет сделать это быстрее и в рамках игры, используя крылатые ракеты. ВНИМАНИЕ: предел мощности взрывов не учитывается!", items = choices, localize = TRUE)
+	if(!action_holder?.can_continue_admin_action(src, 0) || QDELETED(mob))
+		return
 	var/turf/epicenter = mob.loc
 
 	switch(choice)
@@ -622,21 +627,23 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 		if("Maxcap")
 			explosion(epicenter, GLOB.MAX_EX_DEVESTATION_RANGE, GLOB.MAX_EX_HEAVY_RANGE, GLOB.MAX_EX_LIGHT_RANGE, GLOB.MAX_EX_FLASH_RANGE)
 		if("Custom Bomb")
-			var/devastation_range = tgui_input_number(usr, "Devastation range (in tiles):")
+			var/devastation_range = tgui_input_number(usr, "Радиус полного разрушения (в тайлах):")
 			if(devastation_range == null)
 				return
-			var/heavy_impact_range = tgui_input_number(usr, "Heavy impact range (in tiles):")
+			var/heavy_impact_range = tgui_input_number(usr, "Радиус тяжёлых повреждений (в тайлах):")
 			if(heavy_impact_range == null)
 				return
-			var/light_impact_range = tgui_input_number(usr, "Light impact range (in tiles):")
+			var/light_impact_range = tgui_input_number(usr, "Радиус лёгких повреждений (в тайлах):")
 			if(light_impact_range == null)
 				return
-			var/flash_range = tgui_input_number(usr, "Flash range (in tiles):")
+			var/flash_range = tgui_input_number(usr, "Радиус вспышки (в тайлах):")
 			if(flash_range == null)
 				return
 			if(devastation_range > GLOB.MAX_EX_DEVESTATION_RANGE || heavy_impact_range > GLOB.MAX_EX_HEAVY_RANGE || light_impact_range > GLOB.MAX_EX_LIGHT_RANGE || flash_range > GLOB.MAX_EX_FLASH_RANGE)
-				if(tgui_alert(usr, "Bomb is bigger than the maxcap. Continue?", null, list("Да", "Нет")) != "Да")
+				if(tgui_alert(usr, "Мощность бомбы превышает установленный предел. Продолжить?", null, list("Да", "Нет")) != "Да")
 					return
+			if(!action_holder?.can_continue_admin_action(src, 0) || QDELETED(mob))
+				return
 			epicenter = mob.loc //We need to reupdate as they may have moved again
 			explosion(epicenter, devastation_range, heavy_impact_range, light_impact_range, flash_range, TRUE, TRUE)
 	message_admins("[ADMIN_LOOKUPFLW(usr)] creating an admin explosion at [epicenter.loc].")
@@ -648,37 +655,42 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 	set name = "Drop Wave Explosion"
 	set desc = "Cause an explosive shockwave at your location."
 
-	var/power = tgui_input_number(src, "Wave initial power", "Power", 50)
+	if(!check_rights(0))
+		return
+	var/datum/admins/action_holder = holder
+	var/power = tgui_input_number(src, "Начальная мощность волны:", "Мощность", 50)
 	if(isnull(power))
 		return
-	var/falloff = tgui_input_number(src, "Wave innate falloff factor", "Falloff", EXPLOSION_DEFAULT_FALLOFF_MULTIPLY)
+	var/falloff = tgui_input_number(src, "Коэффициент затухания волны:", "Затухание", EXPLOSION_DEFAULT_FALLOFF_MULTIPLY)
 	if(isnull(falloff))
 		return
 	falloff = max(0, falloff)
 	if(falloff > 1)
 		to_chat(src, "<span class='danger'>Aborting: Falloff cannot be higher tahn 1.")
 		return
-	var/constant = tgui_input_number(src, "Wave innate falloff constant", "Constant", EXPLOSION_DEFAULT_FALLOFF_SUBTRACT)
+	var/constant = tgui_input_number(src, "Постоянная затухания волны:", "Постоянная затухания", EXPLOSION_DEFAULT_FALLOFF_SUBTRACT)
 	if(isnull(constant))
 		return
 	if(constant < 0)
 		to_chat(src, "<span class='danger'>Aborting: Falloff constant cannot be less than 0.")
 		return
-	var/fire = tgui_input_number(src, "Probability per tile of fire?", "Fire Probability", 0)
+	var/fire = tgui_input_number(src, "Вероятность возгорания каждого тайла:", "Вероятность огня", 0)
 	if(isnull(fire))
 		return
-	var/speed = tgui_input_number(src, "Speed in ticks to wait between cycles? 0 for fast as possible", "Wait", 0)
+	var/speed = tgui_input_number(src, "Задержка между циклами в тиках (0 — без задержки):", "Задержка", 0)
 	if(isnull(speed))
 		return
-	var/block_resistance = tgui_input_number(src, "DANGEROUS: Block resistance? USE 1 IF YOU DO NOT KNOW WHAT YOU ARE DOING.", "Block Negation", 1)
+	var/block_resistance = tgui_input_number(src, "ОПАСНО: сопротивление препятствий. Если не уверены, используйте 1.", "Сопротивление препятствий", 1)
 	if(isnull(block_resistance))
 		return
 	block_resistance = max(0, block_resistance)
 	if(power > 500)
-		var/sure = tgui_alert(src, "Explosion power is extremely high. Are you absolutely sure?", "Uhh...", list("No", "Yes"))
+		var/sure = tgui_alert(src, "Мощность взрыва чрезвычайно высока. Вы уверены?", "Внимание", list("No", "Yes"))
 		if(sure != "Yes")
 			return
-	// point of no return
+	if(!action_holder?.can_continue_admin_action(src, 0) || QDELETED(mob))
+		return
+	// После этой точки выполняется взрыв.
 	var/turf/target = get_turf(mob)
 	if(!target)
 		to_chat(src, "<span class='danger'>Cannot proceed. Not on turf.</span>")
@@ -693,7 +705,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 	set name = "Drop DynEx Bomb"
 	set desc = "Cause an explosion of varying strength at your location."
 
-	var/ex_power = tgui_input_number(usr, "Explosive Power:")
+	var/ex_power = tgui_input_number(usr, "Мощность взрыва:")
 	var/turf/epicenter = mob.loc
 	if(ex_power && epicenter)
 		dyn_explosion(epicenter, ex_power, ignorecap = TRUE)  //BLUEMOON CHANGE нелимитированные взрывы - круто
@@ -706,7 +718,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 	set name = "Get DynEx Range"
 	set desc = "Get the estimated range of a bomb, using explosive power."
 
-	var/ex_power = tgui_input_number(usr, "Explosive Power:")
+	var/ex_power = tgui_input_number(usr, "Мощность взрыва:")
 	if (isnull(ex_power))
 		return
 	var/range = round((2 * ex_power)**GLOB.DYN_EX_SCALE)
@@ -717,7 +729,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 	set name = "Get DynEx Power"
 	set desc = "Get the estimated required power of a bomb, to reach a specific range."
 
-	var/ex_range = tgui_input_number(usr, "Light Explosion Range:")
+	var/ex_range = tgui_input_number(usr, "Радиус лёгких повреждений от взрыва:")
 	if (isnull(ex_range))
 		return
 	var/power = (0.5 * ex_range)**(1/GLOB.DYN_EX_SCALE)
@@ -728,7 +740,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 	set name = "Set DynEx Scale"
 	set desc = "Set the scale multiplier of dynex explosions. The default is 0.5."
 
-	var/ex_scale = tgui_input_number(usr, "New DynEx Scale:")
+	var/ex_scale = tgui_input_number(usr, "Новый коэффициент динамических взрывов:")
 	if(!ex_scale)
 		return
 	GLOB.DYN_EX_SCALE = ex_scale
@@ -850,7 +862,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 	if(!istype(T))
 		to_chat(src, "<span class='notice'>You can only give a disease to a mob of type /mob/living.</span>", confidential = TRUE)
 		return
-	var/datum/disease/D = tgui_input_list(usr, "Choose the disease to give to that guy", "ACHOO", sort_list(SSdisease.diseases, GLOBAL_PROC_REF(cmp_typepaths_asc)))
+	var/datum/disease/D = tgui_input_list(usr, "Выберите болезнь для заражения.", "АПЧХИ!", sort_list(SSdisease.diseases, GLOBAL_PROC_REF(cmp_typepaths_asc)))
 	if(!D)
 		return
 	T.ForceContractDisease(new D, FALSE, TRUE)
@@ -873,8 +885,11 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 		O = tgui_input_list(src, "Выберите объект.", "Речь объекта", targets)
 		if(QDELETED(O) || !target_holder?.can_continue_admin_action(src, 0))
 			return
-	var/message = tgui_input_text(usr, "What do you want the message to be?", "Make Sound", trim_input = FALSE)
-	if(!message)
+	if(!check_rights(0))
+		return
+	var/datum/admins/action_holder = holder
+	var/message = tgui_input_text(usr, "Введите текст сообщения.", "Речь объекта", trim_input = FALSE)
+	if(!message || QDELETED(O) || !action_holder?.can_continue_admin_action(src, 0))
 		return
 	O.say(message)
 	log_admin("[key_name(usr)] made [O] at [AREACOORD(O)] say \"[message]\"")

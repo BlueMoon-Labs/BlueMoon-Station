@@ -94,14 +94,14 @@ INITIALIZE_IMMEDIATE(/mob/dead)
 		if(1)
 			pick = csa[1]
 		else
-			pick = tgui_input_list(src, "Pick a server to jump to", "Server Hop", csa)
+			pick = tgui_input_list(src, "Выберите сервер для перехода.", "Переход на другой сервер", csa)
 
 	if(!pick)
 		return
 
 	var/addr = csa[pick]
 
-	if(tgui_alert(src, "Jump to server [pick] ([addr])?", "Server Hop", list("Yes", "No")) != "Yes")
+	if(tgui_alert(src, "Перейти на сервер [pick] ([addr])?", "Переход на другой сервер", list("Да", "Нет")) != "Да")
 		return
 
 	var/client/hopper = client

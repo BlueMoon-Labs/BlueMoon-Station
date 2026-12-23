@@ -534,7 +534,7 @@ GLOBAL_LIST_EMPTY(cable_cut_ends)
 	cost = 1
 
 /obj/item/stack/cable_coil/cyborg/attack_self(mob/user)
-	var/cable_color = tgui_input_list(user, "Pick a cable color.", "Cable Color", list("red","yellow","green","blue","pink","orange","cyan","white"))
+	var/cable_color = tgui_input_list(user, "Выберите цвет кабеля.", "Цвет кабеля", list("red","yellow","green","blue","pink","orange","cyan","white"), localize = TRUE)
 	if(isnull(cable_color))
 		return
 	color = cable_color

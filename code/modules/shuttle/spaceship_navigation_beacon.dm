@@ -44,7 +44,7 @@
 	if(!I.tool_behaviour == TOOL_MULTITOOL)
 		return
 	if(panel_open)
-		var/beacon_name = tgui_input_text(usr, "Enter the custom name for this beacon", "It be Beacon ..your input..", trim_input = FALSE)
+		var/beacon_name = tgui_input_text(usr, "Введите собственное имя маяка.", "Имя будет иметь вид Beacon_ваш_текст", trim_input = FALSE)
 		if(isnull(beacon_name))
 			return
 		var/new_name = "Beacon_[beacon_name]"

@@ -87,7 +87,7 @@
 	generate_mobtype()
 
 /obj/item/slimecross/stabilized/fetish/gold/attack_self(mob/user)
-	var/choice = tgui_input_list(user, "Which do you want to reset?", "Familiar Adjustment", list("Familiar Location", "Familiar Species", "Familiar Sentience", "Familiar Name"))
+	var/choice = tgui_input_list(user, "Что вы хотите изменить?", "Настройка фамильяра", list("Familiar Location", "Familiar Species", "Familiar Sentience", "Familiar Name"), localize = TRUE)
 	if(!user.canUseTopic(src, BE_CLOSE))
 		return
 	if(isliving(user))

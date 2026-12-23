@@ -15,7 +15,7 @@
 	var/list/mob_options = list()
 	for(var/mob/option in sortNames(oview(ninja)))
 		mob_options += option
-	var/mob/living/net_target = tgui_input_list(usr, "Select who to capture:", "Capture who?", mob_options, null)
+	var/mob/living/net_target = tgui_input_list(usr, "Выберите цель для захвата:", "Захват цели", mob_options, null)
 
 	if(QDELETED(net_target)||!(net_target in oview(ninja)))
 		return

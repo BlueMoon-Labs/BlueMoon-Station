@@ -509,7 +509,7 @@
 			if ("string")
 				settings["mainsettings"][setting]["value"] = stripped_input(user, "Enter new value for [settings["mainsettings"][setting]["desc"]]", "Enter new value for [settings["mainsettings"][setting]["desc"]]", settings["mainsettings"][setting]["value"])
 			if ("number")
-				var/new_value = tgui_input_number(user, "Enter new value for [settings["mainsettings"][setting]["desc"]]", "Enter new value for [settings["mainsettings"][setting]["desc"]]")
+				var/new_value = tgui_input_number(user, "Введите новое значение: [settings["mainsettings"][setting]["desc"]].", "Новое значение")
 				if(isnull(new_value))
 					return
 				settings["mainsettings"][setting]["value"] = new_value
@@ -518,12 +518,12 @@
 				if(!isnull(new_color))
 					settings["mainsettings"][setting]["value"] = new_color
 			if ("boolean")
-				var/new_value = tgui_input_list(user, "[settings["mainsettings"][setting]["desc"]]?", items = list("Yes", "No"))
+				var/new_value = tgui_input_list(user, "[settings["mainsettings"][setting]["desc"]]?", items = list("Yes", "No"), localize = TRUE)
 				if(isnull(new_value))
 					return
 				settings["mainsettings"][setting]["value"] = new_value
 			if ("ckey")
-				var/new_value = tgui_input_list(user, "[settings["mainsettings"][setting]["desc"]]?", items = list("none") + GLOB.directory)
+				var/new_value = tgui_input_list(user, "[settings["mainsettings"][setting]["desc"]]?", items = list("none") + GLOB.directory, localize = list("none"))
 				if(isnull(new_value))
 					return
 				settings["mainsettings"][setting]["value"] = new_value

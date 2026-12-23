@@ -9,7 +9,7 @@
 		return
 
 	if(!new_type)
-		new_type = tgui_input_text(usr, "Mob type path:", "Mob type", trim_input = FALSE)
+		new_type = tgui_input_text(usr, "Путь типа моба:", "Тип моба", trim_input = FALSE)
 
 	if(istext(new_type))
 		new_type = text2path(new_type)

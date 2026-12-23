@@ -554,11 +554,11 @@
 /mob/living/carbon/human/Animalize(mind_transfer = TRUE)
 
 	var/list/mobtypes = typesof(/mob/living/simple_animal)
-	var/mobpath = tgui_input_list(usr, "Which type of mob should [src] turn into?", "Choose a type", mobtypes)
+	var/mobpath = tgui_input_list(usr, "В моба какого типа превратить [src]?", "Выбор типа", mobtypes)
 	if(!mobpath)
 		return
 	if(mind)
-		var/transfer_choice = tgui_alert(usr, "Want to transfer their mind into the new mob", "Mind Transfer", list("Yes", "No"))
+		var/transfer_choice = tgui_alert(usr, "Перенести разум в нового моба?", "Перенос разума", list("Yes", "No"))
 		if(isnull(transfer_choice))
 			return
 		mind_transfer = transfer_choice == "Yes" ? TRUE : FALSE
@@ -592,11 +592,11 @@
 /mob/proc/Animalize(mind_transfer = TRUE)
 
 	var/list/mobtypes = typesof(/mob/living/simple_animal)
-	var/mobpath = tgui_input_list(usr, "Which type of mob should [src] turn into?", "Choose a type", mobtypes)
+	var/mobpath = tgui_input_list(usr, "В моба какого типа превратить [src]?", "Выбор типа", mobtypes)
 	if(!mobpath)
 		return
 	if(mind)
-		var/transfer_choice = tgui_alert(usr, "Want to transfer their mind into the new mob", "Mind Transfer", list("Yes", "No"))
+		var/transfer_choice = tgui_alert(usr, "Перенести разум в нового моба?", "Перенос разума", list("Yes", "No"))
 		if(isnull(transfer_choice))
 			return
 		mind_transfer = transfer_choice == "Yes" ? TRUE : FALSE

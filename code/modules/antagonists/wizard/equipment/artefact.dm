@@ -285,7 +285,7 @@
 
 /obj/item/voodoo/attack_self(mob/user)
 	if(!target && length(possible))
-		target = tgui_input_list(user, "Select your victim!", "Voodoo", possible)
+		target = tgui_input_list(user, "Выберите жертву!", "Вуду", possible)
 		return
 
 	if(user.zone_selected == BODY_ZONE_CHEST)
@@ -300,7 +300,7 @@
 	if(target && cooldown < world.time)
 		switch(user.zone_selected)
 			if(BODY_ZONE_PRECISE_MOUTH)
-				var/wgw = tgui_input_text(user, "What would you like the victim to say", "Voodoo", null, trim_input = FALSE)
+				var/wgw = tgui_input_text(user, "Что должна сказать жертва?", "Вуду", null, trim_input = FALSE)
 				if(isnull(wgw))
 					return
 				wgw = sanitize(wgw)

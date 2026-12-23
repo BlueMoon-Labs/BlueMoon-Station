@@ -399,7 +399,7 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 					var/list/mob_options = list()
 					for(var/mob/option in sortNames(possible_targets))
 						mob_options += option
-					M = tgui_input_list(usr, "Choose the target for the spell.", "Targeting", mob_options)
+					M = tgui_input_list(usr, "Выберите цель заклинания.", "Выбор цели", mob_options)
 				else
 					switch(random_target_priority)
 						if(TARGET_RANDOM)

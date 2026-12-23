@@ -39,7 +39,7 @@
 	if(..())
 		return
 	var/A
-	A = tgui_input_list(usr, "Area to bombard", "Open Fire", GLOB.teleportlocs, A)
+	A = tgui_input_list(usr, "Выберите область обстрела.", "Открыть огонь", GLOB.teleportlocs, A)
 	if(isnull(A))
 		return
 	var/area/thearea = GLOB.teleportlocs[A]

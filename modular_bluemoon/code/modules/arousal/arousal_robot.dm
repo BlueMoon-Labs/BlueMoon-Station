@@ -241,7 +241,7 @@
 			var/mob/living/partner = pick_partner_silicon()
 			if(partner)
 				picked_target = pick_receiving_organ(partner)
-				var/spillage = tgui_input_list(src, "Would your fluids spill outside?", "Choose overflowing option", list("Yes", "No"), "Yes")
+				var/spillage = tgui_input_list(src, "Будут ли ваши жидкости вытекать наружу?", "Выбор перелива", list("Yes", "No"), "Yes", localize = TRUE)
 				if(spillage && in_range(src, partner))
 					mob_climax_partner_silicon(R, partner, spillage == "Yes" ? TRUE : FALSE, Lgen = picked_target)
 		if("Наполнить контейнер половыми жидкостями")

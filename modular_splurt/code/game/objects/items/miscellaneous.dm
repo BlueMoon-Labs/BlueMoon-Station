@@ -73,7 +73,7 @@
 	if(isnull(new_message))
 		return
 	if(!new_message || new_message == "")
-		src.use_message = "Halt! Security!"
+		src.use_message = "Стоять! Служба безопасности!"
 	else
 		src.use_message = capitalize(copytext(sanitize(new_message), 1, MAX_MESSAGE_LEN))
 

@@ -43,7 +43,7 @@
 	for(var/mob/C in targets)
 		if(!C.client)
 			continue
-		var/view_range = tgui_input_list(usr, "Select view range:", "Range", ranges, 4)
+		var/view_range = tgui_input_list(usr, "Выберите дальность обзора:", "Дальность обзора", ranges, 4)
 		if(isnull(view_range) || !C.client)
 			continue
 		C.client.view_size.setTo(view_range - 7)

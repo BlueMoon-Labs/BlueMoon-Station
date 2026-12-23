@@ -194,7 +194,7 @@
 	magic_path = "/obj/item/melee/blood_magic/armor"
 
 /datum/action/innate/cult/blood_spell/equipment/Activate()
-	var/choice = tgui_alert(owner, "Choose your equipment type", null, list("Combat Equipment", "Ritual Dagger", "Cancel"))
+	var/choice = tgui_alert(owner, "Выберите тип снаряжения.", null, list("Combat Equipment", "Ritual Dagger", "Cancel"))
 	if(choice == "Ritual Dagger")
 		var/turf/T = get_turf(owner)
 		owner.visible_message("<span class='warning'>[owner]'s hand glows red for a moment.</span>", \
@@ -516,7 +516,7 @@
 		log_game("Руна телепортации не сработала - пользователь находится за Вратами.")
 		return
 
-	var/input_rune_key = tgui_input_list(user, "Choose a rune to teleport to.", "Rune to Teleport to", potential_runes) // Выбранный ключ руны.
+	var/input_rune_key = tgui_input_list(user, "Выберите руну для телепортации.", "Руна назначения", potential_runes) // Выбранный ключ руны.
 	var/obj/effect/rune/teleport/actual_selected_rune = potential_runes[input_rune_key] //what rune does that key correspond to?
 	if(QDELETED(src) || !user || !user.is_holding(src) || user.incapacitated() || !actual_selected_rune || !proximity)
 		return
@@ -659,7 +659,7 @@
 		candidate.color = "black"
 		if(do_after(user, 90, target = candidate))
 			candidate.emp_act(80)
-			var/construct_class = tgui_alert(user, "Please choose which type of construct you wish to create.", null, list("Juggernaut", "Wraith", "Artificer"))
+			var/construct_class = tgui_alert(user, "Выберите тип создаваемого конструкта.", null, list("Juggernaut", "Wraith", "Artificer"))
 			if(isnull(construct_class))
 				candidate.color = prev_color
 				return
@@ -831,7 +831,7 @@
 /obj/item/melee/blood_magic/manipulator/attack_self(mob/living/user)
 	if(iscultist(user))
 		var/list/options = list("Blood Spear (150)", "Blood Halberd (250)", "Blood Bolt Barrage (300)", "Blood Beam (500)")
-		var/choice = tgui_input_list(user, "Choose a greater blood rite...", "Greater Blood Rites", options)
+		var/choice = tgui_input_list(user, "Выберите великий ритуал крови...", "Великие ритуалы крови", options, localize = TRUE)
 		if(!choice)
 			to_chat(user, "<span class='cultitalic'>You decide against conducting a greater blood rite.</span>")
 			return

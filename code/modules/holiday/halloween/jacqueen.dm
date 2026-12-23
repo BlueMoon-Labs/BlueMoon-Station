@@ -199,7 +199,7 @@
 		progression["[C.real_name]"] = progression["[C.real_name]"] | JACQ_HELLO
 
 	var/choices = list("Trick", "Treat", "How do I get candies?", "Do I know you from somewhere?")
-	var/choice = tgui_input_list(C, "Trick or Treat?", "Trick or Treat?", choices)
+	var/choice = tgui_input_list(C, "Сладость или гадость?", "Сладость или гадость?", choices, localize = TRUE)
 	switch(choice)
 		if("Trick")
 			trick(C)
@@ -223,7 +223,7 @@
 	visible_message("<b>[src]</b> gives off a glowing smile, <span class='spooky'>\"What ken Ah offer ye? I can magic up an object, a potion or a plushie fer ye.\"</span>")
 	jacqrunes("What ken Ah offer ye? I can magic up an object, a potion or a plushie fer ye.", C)
 	var/choices_reward = list("Object - 3 candies", "Potion - 2 candies", "Jacqueline Tracker - 2 candies", "Plushie - 1 candy", "Can I get to know you instead?")
-	var/choice_reward = tgui_input_list(usr, "Trick or Treat?", "Trick or Treat?", choices_reward)
+	var/choice_reward = tgui_input_list(usr, "Сладость или гадость?", "Сладость или гадость?", choices_reward, localize = TRUE)
 
 	//rewards
 	switch(choice_reward)
@@ -324,7 +324,7 @@
 			jacqrunes("A question? Sure, it'll cost you a candy though!", C)
 			choices += "Nevermind"
 			//Candies for chitchats
-			var/choice = tgui_input_list(C, "What do you want to ask?", "What do you want to ask?", choices)
+			var/choice = tgui_input_list(C, "О чём вы хотите спросить?", "Выбор вопроса", choices, localize = TRUE)
 			if(isnull(choice))
 				return
 			if(!take_candies(C, 1))
@@ -484,7 +484,7 @@
 /mob/living/simple_animal/jacq/proc/spawn_cars(mob/living/carbon/C)
 	visible_message("<b>[src]</b> gives off a glowing smile, <span class='spooky'>\"What ken Ah offer ye? I can magic up a vectorcraft in manual or automatic fer ye.\"</span>")
 	var/choices_reward = list("Manual", "Automatic", "How do Automatics work?", "Nothing, thanks")
-	var/choice_reward = tgui_input_list(usr, "Trick or Treat?", "Trick or Treat?", choices_reward)
+	var/choice_reward = tgui_input_list(usr, "Сладость или гадость?", "Сладость или гадость?", choices_reward, localize = TRUE)
 	if(isnull(choice_reward))
 		return
 
@@ -550,7 +550,7 @@
 	jacqrunes("Hallo there user! What ken type o' craft ken Ah offer ye? I can magic up a vectorcraft in manual, automatic or customise it if yer feeling technical.", C)
 
 	var/choices_reward = list("Manual", "Automatic", "Customise", "Are you a computer now Jacq?", "Nothing, thanks")
-	var/choice_reward = tgui_input_list(usr, "Merry Trick_or_Treat.exe initiated!", "Merry Trick_or_Treat.exe initiated!", choices_reward)
+	var/choice_reward = tgui_input_list(usr, "Праздничная программа «Сладость или гадость» запущена!", "Сладость или гадость", choices_reward, localize = TRUE)
 	if(isnull(choice_reward))
 		return
 
@@ -569,7 +569,7 @@
 		if("Customise")
 			visible_message("The <b>[src]</b> pings, <span class='spooky'>\"Arright, Manual or Automatic?\"</span>")
 			var/choices_transm = list("Manual", "Automatic")
-			var/choice_transm = tgui_input_list(usr, "Choose transmission", "Choose transmission", choices_transm)
+			var/choice_transm = tgui_input_list(usr, "Выберите трансмиссию.", "Трансмиссия", choices_transm, localize = TRUE)
 			if(isnull(choice_transm))
 				return
 			var/points = 0
@@ -582,7 +582,7 @@
 					points += 500
 
 			visible_message("The <b>[src]</b> pings, <span class='spooky'>\"Maximum acceleration? (default [VC.max_acceleration], max 10)\"</span>")
-			var/max_accl = tgui_input_text(usr, "Maximum acceleration? (default [VC.max_acceleration], max 10)", "[VC.max_acceleration]", trim_input = FALSE)
+			var/max_accl = tgui_input_text(usr, "Максимальное ускорение (по умолчанию [VC.max_acceleration], предел 10):", "[VC.max_acceleration]", trim_input = FALSE)
 			if(isnull(max_accl))
 				qdel(VC)
 				return
@@ -601,7 +601,7 @@
 			*/
 
 			visible_message("The <b>[src]</b> pings, <span class='spooky'>\"Acceleration? (default [VC.acceleration], max 2)\"</span>")
-			var/accl = tgui_input_text(usr, "Acceleration? (default [VC.acceleration], max 2)", "[VC.acceleration]", trim_input = FALSE)
+			var/accl = tgui_input_text(usr, "Ускорение (по умолчанию [VC.acceleration], предел 2):", "[VC.acceleration]", trim_input = FALSE)
 			if(isnull(accl))
 				qdel(VC)
 				return
@@ -612,7 +612,7 @@
 			points += accl*100
 
 			visible_message("The <b>[src]</b> pings, <span class='spooky'>\"Maximum deceleration? (default [VC.max_deceleration], max 15)\"</span>")
-			var/deaccl = tgui_input_text(usr, "Max_deceleration? (default [VC.max_deceleration], max 15)", "[VC.max_deceleration]", trim_input = FALSE)
+			var/deaccl = tgui_input_text(usr, "Максимальное замедление (по умолчанию [VC.max_deceleration], предел 15):", "[VC.max_deceleration]", trim_input = FALSE)
 			if(isnull(deaccl))
 				qdel(VC)
 				return
@@ -623,7 +623,7 @@
 			points += deaccl*10
 
 			visible_message("The <b>[src]</b> pings, <span class='spooky'>\"Maximum velocity? (default [VC.max_velocity], max 200)\"</span>")
-			var/m_velo = tgui_input_text(usr, "Maximum velocity? (default [VC.max_velocity], max 200)", "[VC.max_velocity]", trim_input = FALSE)
+			var/m_velo = tgui_input_text(usr, "Максимальная скорость (по умолчанию [VC.max_velocity], предел 200):", "[VC.max_velocity]", trim_input = FALSE)
 			if(isnull(m_velo))
 				qdel(VC)
 				return
@@ -633,7 +633,7 @@
 			points += m_velo
 
 			visible_message("The <b>[src]</b> pings, <span class='spooky'>\"Boost power? (default [VC.boost_power], max 200)\"</span>")
-			var/boost = tgui_input_text(usr, "Boost power? (default [VC.boost_power], max 200)", "[VC.boost_power]", trim_input = FALSE)
+			var/boost = tgui_input_text(usr, "Мощность ускорителя (по умолчанию [VC.boost_power], предел 200):", "[VC.boost_power]", trim_input = FALSE)
 			if(isnull(boost))
 				qdel(VC)
 				return
@@ -644,7 +644,7 @@
 			points += boost
 
 			visible_message("The <b>[src]</b> pings, <span class='spooky'>\"Health points? (default [VC.max_integrity], max 1000)\"</span>")
-			var/health = tgui_input_text(usr, "Health points? (default [VC.max_integrity], max 1000)", "[VC.max_integrity]", trim_input = FALSE)
+			var/health = tgui_input_text(usr, "Прочность (по умолчанию [VC.max_integrity], предел 1000):", "[VC.max_integrity]", trim_input = FALSE)
 			if(isnull(health))
 				qdel(VC)
 				return
@@ -655,7 +655,7 @@
 
 			visible_message("The <b>[src]</b> pings, <span class='spooky'>\"Arright, 'ow do ye want it tae look?\"</span>")
 			var/choices_icon = list("Racer", "Truck", "Cyber", "Ambulance", "Pod", "Clown")
-			var/choice_icon = tgui_input_list(usr, "Choose body", "Choose body", choices_icon)
+			var/choice_icon = tgui_input_list(usr, "Выберите корпус.", "Корпус", choices_icon, localize = TRUE)
 			if(isnull(choice_icon))
 				qdel(VC)
 				return
@@ -676,7 +676,7 @@
 					VC.icon_state = "clowncar"
 
 			visible_message("The <b>[src]</b> pings, <span class='spooky'>\"Finally; what name are ye gonna give it?\"</span>")
-			var/choice_name = tgui_input_text(usr, "Pick a name!", "", trim_input = FALSE)
+			var/choice_name = tgui_input_text(usr, "Выберите имя!", "Имя", trim_input = FALSE)
 			if(isnull(choice_name))
 				qdel(VC)
 				return

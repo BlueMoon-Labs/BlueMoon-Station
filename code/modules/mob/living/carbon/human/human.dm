@@ -1092,31 +1092,31 @@
 	if(href_list[VV_HK_MAKE_MONKEY])
 		if(!check_rights(R_SPAWN))
 			return
-		if(tgui_alert(usr, "Confirm mob type change?", null, list("Transform", "Cancel")) != "Transform")
+		if(tgui_alert(usr, "Подтвердить изменение типа моба?", null, list("Превратить", "Отмена")) != "Превратить")
 			return
 		usr?.client?.holder?.Topic("vv_override", list("monkeyone" = href_list[VV_HK_TARGET], "admin_token" = href_list["admin_token"]))
 	if(href_list[VV_HK_MAKE_CYBORG])
 		if(!check_rights(R_SPAWN))
 			return
-		if(tgui_alert(usr, "Confirm mob type change?", null, list("Transform", "Cancel")) != "Transform")
+		if(tgui_alert(usr, "Подтвердить изменение типа моба?", null, list("Превратить", "Отмена")) != "Превратить")
 			return
 		usr?.client?.holder?.Topic("vv_override", list("makerobot" = href_list[VV_HK_TARGET], "admin_token" = href_list["admin_token"]))
 	if(href_list[VV_HK_MAKE_ALIEN])
 		if(!check_rights(R_SPAWN))
 			return
-		if(tgui_alert(usr, "Confirm mob type change?", null, list("Transform", "Cancel")) != "Transform")
+		if(tgui_alert(usr, "Подтвердить изменение типа моба?", null, list("Превратить", "Отмена")) != "Превратить")
 			return
 		usr?.client?.holder?.Topic("vv_override", list("makealien" = href_list[VV_HK_TARGET], "admin_token" = href_list["admin_token"]))
 	if(href_list[VV_HK_MAKE_SLIME])
 		if(!check_rights(R_SPAWN))
 			return
-		if(tgui_alert(usr, "Confirm mob type change?", null, list("Transform", "Cancel")) != "Transform")
+		if(tgui_alert(usr, "Подтвердить изменение типа моба?", null, list("Превратить", "Отмена")) != "Превратить")
 			return
 		usr?.client?.holder?.Topic("vv_override", list("makeslime" = href_list[VV_HK_TARGET], "admin_token" = href_list["admin_token"]))
 	if(href_list[VV_HK_SET_SPECIES])
 		if(!check_rights(R_SPAWN))
 			return
-		var/result = tgui_input_list(usr, "Please choose a new species", "Species", GLOB.species_list)
+		var/result = tgui_input_list(usr, "Выберите новый вид.", "Вид", GLOB.species_list)
 		if(result)
 			var/newtype = GLOB.species_list[result]
 			admin_ticket_log("[key_name_admin(usr)] has modified the bodyparts of [src] to [result]")
@@ -1159,11 +1159,11 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 		var/datum/preferences/copying_this_one = client.prefs // turns out that prefs always exist if the client leaves, i'm not checking for client again
 		var/is_this_guy_trolling_the_admin = copying_this_one.default_slot
 
-		if(tgui_alert(usr, "Confirm reapply preferences?", "", list("I'm sure", "Cancel")) != "I'm sure")
+		if(tgui_alert(usr, "Заново применить настройки персонажа?", "Подтверждение", list("Подтвердить", "Отмена")) != "Подтвердить")
 			return
 
 		if(is_this_guy_trolling_the_admin != copying_this_one.default_slot) // why would you do this, broooo
-			if(tgui_alert(usr, "The user changed their character slot while you were deciding, are you sure you want to do this? They might change their mind again and i will not protect again this time", "Uh oh", list("I'm sure", "They did what?")) != "I'm sure")
+			if(tgui_alert(usr, "Пока вы выбирали, игрок сменил слот персонажа. Продолжить? При повторной смене слота нового предупреждения не будет.", "Слот персонажа изменён", list("Подтвердить", "Отмена")) != "Подтвердить")
 				return
 
 		copying_this_one.copy_to(src)

@@ -530,7 +530,7 @@
 	var/list/options = gps_locators
 	if(area_aim)
 		options += GLOB.teleportlocs
-	var/V = tgui_input_list(user, "Select target", "Select target", options, null)
+	var/V = tgui_input_list(user, "Выберите цель.", "Выбор цели", options, null)
 	target = options[V]
 
 

@@ -12,7 +12,7 @@
 	to_chat(c, "<span class='notice'>***********************************************************</span>")
 
 /datum/buildmode_mode/fill/change_settings(client/c)
-	var/target_path = tgui_input_text(c, "Enter typepath:", "Typepath", "/obj/structure/closet", trim_input = FALSE)
+	var/target_path = tgui_input_text(c, "Введите путь типа:", "Путь типа", "/obj/structure/closet", trim_input = FALSE)
 	if(QDELETED(src) || QDELETED(BM) || !c?.mob || isnull(target_path))
 		return
 	objholder = text2path(target_path)
@@ -21,11 +21,11 @@
 		if(QDELETED(src) || QDELETED(BM) || !c?.mob)
 			return
 		if(!objholder)
-			tgui_alert(usr, "No path has been selected.", null, list("Ok"))
+			tgui_alert(usr, "Путь не выбран.", null, list("ОК"))
 			return
 		else if(ispath(objholder, /area))
 			objholder = null
-			tgui_alert(usr, "Area paths are not supported for this mode, use the area edit mode instead.", null, list("Ok"))
+			tgui_alert(usr, "Этот режим не поддерживает типы областей. Используйте режим редактирования областей.", null, list("ОК"))
 			return
 	deselect_region()
 

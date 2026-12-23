@@ -52,7 +52,7 @@
 	if(!SSticker.mode)
 		to_chat(user, "Can't become a tumor bread before the game has started.")
 		return
-	var/be_bread = tgui_alert(usr, "Become a tumor bread? (Warning, You can no longer be cloned!)", null, list("Да", "Нет"))
+	var/be_bread = tgui_alert(usr, "Стать живым опухолевым хлебом? Внимание: вас больше нельзя будет клонировать!", null, list("Да", "Нет"))
 	if(be_bread != "Да" || QDELETED(src) || !isobserver(user))
 		return
 	if(key)

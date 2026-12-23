@@ -28,7 +28,7 @@
 		"Belladine nectar" = /datum/reagent/fermi/belly_inflator,
 		"Prospacillin" = /datum/reagent/growthchem
 	)
-	var/datum/reagent/chem = tgui_input_list(user, "What chemical do you want to use?", "Lewd Chems", choices + LEWD_BOOK_ALL_REAG_ADD)
+	var/datum/reagent/chem = tgui_input_list(user, "Какое вещество вы хотите использовать?", "Эротические реагенты", choices + LEWD_BOOK_ALL_REAG_ADD)
 	if(!chem)
 		return
 
