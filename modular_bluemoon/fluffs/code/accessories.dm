@@ -580,3 +580,18 @@
 	new /obj/item/clothing/neck/cloak/husky_cloak(src)
 	new /obj/item/clothing/head/donator/bm/husky_hat(src)
 	new /obj/item/clothing/mask/gas/syndicate/husky_mask(src)
+
+/obj/item/clothing/ears/earring/melatonin
+	name = "Два небольших стальных кольца с тусклым металлическим блеском. Ничего особенного — просто украшение, которое неплохо смотрится даже на волчьих ушах."
+	desc = "A small earring containing melatonin, used to promote sleep and relaxation."
+	icon_state = "melatonin_earring" //	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/accessories.dmi' для себя, чтобы потом спрайт не искать
+	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/accessories.dmi'
+
+/obj/item/clothing/wrists/clockwork_watch/melatonin
+	name = "RCM Officer's Mechanical Watch"
+	desc = "Строгие механические часы с чёрным циферблатом и кожаным ремешком. Положены офицерам Ревашольской Гражданской Милиции, начиная с лейтенантского звания. Их механизм исправен, хотя корпус уже успел повидать немало служебных будней. Время идёт, город стоит на месте. По крайней мере, так говорят те, кому ещё есть куда спешить."
+	gender = MALE
+	icon_state = "melatonin_clocks"
+	item_state = "melatonin_clocks"
+	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/accessories.dmi'
+	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/accessories.dmi'
