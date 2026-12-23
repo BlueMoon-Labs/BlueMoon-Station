@@ -202,9 +202,13 @@
 	ability_threshold = 1200
 	ability_kind = "passive"
 
+/datum/action/innate/inteq_renegade_ability/assault/adrenaline
+	var/datum/weakref/boost_ref
+
 /datum/action/innate/inteq_renegade_ability/assault/adrenal_implant
+	parent_type = /datum/action/innate/inteq_renegade_ability/assault/adrenaline
 	name = "Адреналиновый имплант"
-	desc = "Имплант впрыскивает адреналин и восстанавливает выносливость; доступно пять зарядов за раунд. Доступен при репутации 300."
+	desc = "Восстанавливает выносливость и ускоряет движение на 10 секунд. Пять зарядов за раунд. Доступен при репутации 300."
 	icon_icon = 'icons/obj/implants.dmi'
 	button_icon_state = "adrenal"
 	ability_branch = "assault"
@@ -212,8 +216,9 @@
 	ability_cooldown_seconds = 30
 
 /datum/action/innate/inteq_renegade_ability/assault/adrenaline_surge
+	parent_type = /datum/action/innate/inteq_renegade_ability/assault/adrenaline
 	name = "Адреналиновый рывок"
-	desc = "Имплант впрыскивает адреналин и восстанавливает выносливость. Доступен при репутации 600."
+	desc = "Восстанавливает выносливость и ускоряет движение на 10 секунд. Доступен при репутации 600."
 	icon_icon = 'icons/obj/implants.dmi'
 	button_icon_state = "adrenal"
 	ability_branch = "assault"
@@ -238,9 +243,13 @@
 	ability_threshold = 300
 	ability_cooldown_seconds = 120
 
+/datum/action/innate/inteq_renegade_ability/assault/arm_weapon
+	var/list/deployed_refs = list()
+
 /datum/action/innate/inteq_renegade_ability/assault/mantis_blade
+	parent_type = /datum/action/innate/inteq_renegade_ability/assault/arm_weapon
 	name = "Клинок богомола"
-	desc = "Имплант формирует встроенный клинок. Доступен при репутации 900."
+	desc = "Выдвигает по клинку на каждой руке. Освободите обе руки. Повторное нажатие убирает клинки. Доступен при репутации 900."
 	icon_icon = 'icons/obj/items_and_weapons.dmi'
 	button_icon_state = "sword0"
 	ability_branch = "assault"
@@ -248,8 +257,9 @@
 	ability_cooldown_seconds = 120
 
 /datum/action/innate/inteq_renegade_ability/assault/monowire
+	parent_type = /datum/action/innate/inteq_renegade_ability/assault/arm_weapon
 	name = "Мономолекулярная струна"
-	desc = "Имплант формирует встроенную мононить. Доступен при репутации 900."
+	desc = "Выдвигает мононить в свободную руку. Повторное нажатие убирает струну. Доступен при репутации 900."
 	icon_icon = 'icons/obj/items_and_weapons.dmi'
 	button_icon_state = "wiredrod"
 	ability_branch = "assault"
@@ -339,7 +349,7 @@
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
 	if(!owner_mob)
 		return
-	if(toggle_owner_trait(TRAIT_SILENT_FOOTSTEPS))
+	if(toggle_owner_trait(TRAIT_SILENT_STEP))
 		to_chat(owner_mob, span_notice("Шаги стали бесшумными."))
 	else
 		to_chat(owner_mob, span_notice("Шаги снова слышны."))
@@ -383,31 +393,28 @@
 
 /datum/action/innate/inteq_renegade_ability/stealth/stealth_cocoon
 	var/prev_invisibility = 0
-	var/cocoon_active = FALSE
+	var/cocoon_timer
 
 /datum/action/innate/inteq_renegade_ability/stealth/stealth_cocoon/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
 	if(!owner_mob || on_cooldown())
 		return
 	prev_invisibility = owner_mob.invisibility
-	owner_mob.invisibility = 20
-	cocoon_active = TRUE
+	owner_mob.invisibility = max(prev_invisibility, INVISIBILITY_OBSERVER)
 	to_chat(owner_mob, span_notice("Камуфляжный кокон скрыл вас на 10 секунд."))
 	begin_cooldown(90 SECONDS)
-	addtimer(CALLBACK(src, PROC_REF(restore_invisibility)), 10 SECONDS)
+	cocoon_timer = addtimer(CALLBACK(src, PROC_REF(restore_invisibility)), 10 SECONDS, TIMER_STOPPABLE)
 
 /datum/action/innate/inteq_renegade_ability/stealth/stealth_cocoon/proc/restore_invisibility()
-	if(!cocoon_active)
-		return
-	cocoon_active = FALSE
-	var/mob/living/carbon/owner_mob = get_carbon_owner()
-	if(owner_mob && owner_mob.invisibility == 20)
-		owner_mob.invisibility = prev_invisibility
+	cocoon_timer = null
+	if(owner && owner.invisibility == INVISIBILITY_OBSERVER)
+		owner.invisibility = prev_invisibility
 
-/datum/action/innate/inteq_renegade_ability/stealth/stealth_cocoon/cleanup_effects(mob/living/carbon/owner_mob)
-	if(cocoon_active && owner_mob.invisibility == 20)
-		owner_mob.invisibility = prev_invisibility
-	cocoon_active = FALSE
+/datum/action/innate/inteq_renegade_ability/stealth/stealth_cocoon/Remove(mob/remove_from)
+	if(cocoon_timer)
+		deltimer(cocoon_timer)
+		restore_invisibility()
+	return ..()
 
 /datum/action/innate/inteq_renegade_ability/stealth/warp_recall
 	var/turf/recall_turf
@@ -648,6 +655,41 @@
 		active_biomorphed = TRUE
 		to_chat(owner_mob, span_notice("Биоморфные лёгкие включены: кислородное голодание почти не вредит."))
 
+/datum/movespeed_modifier/reagent/stimulants/inteq_adrenaline
+
+/datum/status_effect/inteq_adrenaline
+	id = "inteq_adrenaline"
+	duration = 10 SECONDS
+	tick_interval = -1
+	alert_type = null
+	status_type = STATUS_EFFECT_REPLACE
+
+/datum/status_effect/inteq_adrenaline/on_apply()
+	. = ..()
+	if(.)
+		owner.add_movespeed_modifier(/datum/movespeed_modifier/reagent/stimulants/inteq_adrenaline)
+
+/datum/status_effect/inteq_adrenaline/on_remove()
+	owner.remove_movespeed_modifier(/datum/movespeed_modifier/reagent/stimulants/inteq_adrenaline)
+	return ..()
+
+/datum/action/innate/inteq_renegade_ability/assault/adrenaline/proc/inject_adrenaline(mob/living/carbon/owner_mob, dose)
+	if(!owner_mob.reagents?.add_reagent(/datum/reagent/medicine/epinephrine, dose))
+		to_chat(owner_mob, span_warning("Не удалось впрыснуть адреналин."))
+		return FALSE
+	owner_mob.adjustStaminaLoss(-100)
+	// Повторная инъекция заменяет ускорение, не складывая бонусы двух способностей.
+	boost_ref = WEAKREF(owner_mob.apply_status_effect(/datum/status_effect/inteq_adrenaline))
+	begin_cooldown(ability_cooldown_seconds * (1 SECONDS))
+	return TRUE
+
+/datum/action/innate/inteq_renegade_ability/assault/adrenaline/Remove(mob/remove_from)
+	var/datum/status_effect/inteq_adrenaline/boost = boost_ref?.resolve()
+	if(boost)
+		qdel(boost)
+	boost_ref = null
+	return ..()
+
 /datum/action/innate/inteq_renegade_ability/assault/adrenal_implant/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
 	if(!owner_mob || on_cooldown())
@@ -658,28 +700,17 @@
 	if(system.adrenal_charges <= 0)
 		to_chat(owner_mob, span_warning("Адреналиновый имплант разряжен."))
 		return
-	if(!owner_mob.reagents)
-		to_chat(owner_mob, span_warning("Организм не принимает стимулятор."))
-		return
-	if(!owner_mob.reagents.add_reagent(/datum/reagent/medicine/epinephrine, 10))
-		to_chat(owner_mob, span_warning("Имплант не смог впрыснуть адреналин: организм переполнен."))
+	if(!inject_adrenaline(owner_mob, 10))
 		return
 	system.adrenal_charges--
-	owner_mob.adjustStaminaLoss(-100)
-	to_chat(owner_mob, span_notice("Имплант впрыснул адреналин. Осталось зарядов: [system.adrenal_charges]."))
-	begin_cooldown(ability_cooldown_seconds * (1 SECONDS))
+	to_chat(owner_mob, span_notice("Адреналин ускорил вас на 10 секунд. Осталось зарядов: [system.adrenal_charges]."))
 
 /datum/action/innate/inteq_renegade_ability/assault/adrenaline_surge/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
 	if(!owner_mob || on_cooldown())
 		return
-	if(!owner_mob.reagents)
-		to_chat(owner_mob, span_warning("Организм не принимает стимулятор."))
-		return
-	owner_mob.reagents.add_reagent(/datum/reagent/medicine/epinephrine, 12)
-	owner_mob.adjustStaminaLoss(-100)
-	to_chat(owner_mob, span_notice("Адреналин: силы восстановлены."))
-	begin_cooldown(90 SECONDS)
+	if(inject_adrenaline(owner_mob, 12))
+		to_chat(owner_mob, span_notice("Адреналин восстановил силы и ускорил вас на 10 секунд."))
 
 /datum/action/innate/inteq_renegade_ability/assault/reinforced_jump/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
@@ -724,29 +755,56 @@
 	if(stimulant_ticks > 0)
 		addtimer(CALLBACK(src, PROC_REF(stimulant_tick)), 2 SECONDS)
 
+/datum/action/innate/inteq_renegade_ability/assault/arm_weapon/proc/retract_weapons()
+	var/retracted = FALSE
+	for(var/datum/weakref/weapon_ref as anything in deployed_refs)
+		var/obj/item/weapon = weapon_ref.resolve()
+		if(weapon)
+			qdel(weapon)
+			retracted = TRUE
+	deployed_refs.Cut()
+	return retracted
+
+/datum/action/innate/inteq_renegade_ability/assault/arm_weapon/Remove(mob/remove_from)
+	retract_weapons()
+	return ..()
+
+/datum/action/innate/inteq_renegade_ability/assault/arm_weapon/proc/deploy_weapon(mob/living/carbon/owner_mob, weapon_type, hand_index)
+	var/obj/item/weapon = new weapon_type(owner_mob)
+	ADD_TRAIT(weapon, TRAIT_NODROP, IMPLANT_NODROP)
+	weapon.item_flags |= DROPDEL
+	if(!owner_mob.put_in_hand(weapon, hand_index))
+		qdel(weapon)
+		return FALSE
+	deployed_refs += WEAKREF(weapon)
+	return TRUE
+
 /datum/action/innate/inteq_renegade_ability/assault/mantis_blade/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
-	if(!owner_mob || on_cooldown())
+	if(!owner_mob || retract_weapons() || on_cooldown())
 		return
-	var/obj/item/melee/implantarmblade/syndie/blade = new(get_turf(owner_mob))
-	if(!put_item_in_free_hand(owner_mob, blade))
-		qdel(blade)
-		to_chat(owner_mob, span_warning("Руки заняты, клинок не помещается."))
+	var/left_hand = owner_mob.get_empty_held_index_for_side(BODY_ZONE_L_ARM)
+	var/right_hand = owner_mob.get_empty_held_index_for_side(BODY_ZONE_R_ARM)
+	if(!left_hand || !right_hand)
+		to_chat(owner_mob, span_warning("Для клинков богомола освободите обе руки."))
 		return
-	to_chat(owner_mob, span_notice("Клинок богомола развёрнут."))
-	begin_cooldown(120 SECONDS)
+	if(!deploy_weapon(owner_mob, /obj/item/melee/implantarmblade/syndie, left_hand) || !deploy_weapon(owner_mob, /obj/item/melee/implantarmblade/syndie, right_hand))
+		retract_weapons()
+		to_chat(owner_mob, span_warning("Не удалось выдвинуть оба клинка."))
+		return
+	to_chat(owner_mob, span_notice("Клинки богомола выдвинуты."))
+	begin_cooldown(ability_cooldown_seconds * (1 SECONDS))
 
 /datum/action/innate/inteq_renegade_ability/assault/monowire/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
-	if(!owner_mob || on_cooldown())
+	if(!owner_mob || retract_weapons() || on_cooldown())
 		return
-	var/obj/item/melee/implantmonostring/wire = new(get_turf(owner_mob))
-	if(!put_item_in_free_hand(owner_mob, wire))
-		qdel(wire)
-		to_chat(owner_mob, span_warning("Руки заняты, струна не помещается."))
-		return
-	to_chat(owner_mob, span_notice("Мономолекулярная струна готова."))
-	begin_cooldown(120 SECONDS)
+	for(var/hand_index in owner_mob.get_empty_held_indexes())
+		if(deploy_weapon(owner_mob, /obj/item/melee/implantmonostring, hand_index))
+			to_chat(owner_mob, span_notice("Мономолекулярная струна готова."))
+			begin_cooldown(ability_cooldown_seconds * (1 SECONDS))
+			return
+	to_chat(owner_mob, span_warning("Для струны нужна свободная рука."))
 
 /datum/action/innate/inteq_renegade_ability/assault/berserker
 	var/active_berserk = FALSE
@@ -811,7 +869,7 @@
 
 // Очистка эффектов переключаемых способностей при переносе тела и снятии роли.
 /datum/action/innate/inteq_renegade_ability/stealth/silent_footsteps/cleanup_effects(mob/living/carbon/owner_mob)
-	REMOVE_TRAIT(owner_mob, TRAIT_SILENT_FOOTSTEPS, "inteq_renegade_ability")
+	REMOVE_TRAIT(owner_mob, TRAIT_SILENT_STEP, "inteq_renegade_ability")
 
 /datum/action/innate/inteq_renegade_ability/stealth/xray_vision/cleanup_effects(mob/living/carbon/owner_mob)
 	REMOVE_TRAIT(owner_mob, TRAIT_XRAY_VISION, "inteq_renegade_ability")
@@ -854,7 +912,7 @@
 
 // Пассивные способности работают как постоянные баффы с момента выбора и не занимают кнопку действия.
 /datum/action/innate/inteq_renegade_ability/stealth/silent_footsteps/apply_passive(mob/living/carbon/owner_mob)
-	ADD_TRAIT(owner_mob, TRAIT_SILENT_FOOTSTEPS, "inteq_renegade_ability")
+	ADD_TRAIT(owner_mob, TRAIT_SILENT_STEP, "inteq_renegade_ability")
 
 /datum/action/innate/inteq_renegade_ability/stealth/thermal_vision/apply_passive(mob/living/carbon/owner_mob)
 	if(!active_thermal)
