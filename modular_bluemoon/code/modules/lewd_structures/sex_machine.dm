@@ -11,7 +11,16 @@
 /obj/machinery/vending/sexmachine/_try_interact(mob/living/user)
 	playsound(src, 'sound/weapons/chainsawhit.ogg', 50, TRUE)
 	// Раньше труп навсегда прятался в contents автомата (forceMove(src)): вечная ссылка
-	// на моба игрока без пути наружу, в проде ловилась харддел-сканером. Обычный gib
-	// делает то же самое зрелищнее и не оставляет автомату ничего держать.
-	user.gib()
+	// на моба игрока без пути наружу, в проде ловилась харддел-сканером. Теперь тело
+	// удаляется целиком и без остатков: в гост-кафе после автомата не остаются мясо,
+	// органы, головы и гибы для жуков, а brainmob головы не висит в списке мёртвых.
+	if(HAS_TRAIT(user, TRAIT_ONELIFE))
+		user.gib()
+		return TRUE
+	var/was_lying = user.lying
+	if(user.stat != DEAD)
+		user.death(TRUE)
+	if(!was_lying)
+		user.gib_animation()
+	qdel(user)
 	return TRUE
