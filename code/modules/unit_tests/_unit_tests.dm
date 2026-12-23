@@ -354,6 +354,7 @@
 #include "fishing_throwbonus_windup.dm"
 #include "flamethrower_fuel.dm"
 #include "flat_icon_static.dm"
+#include "floor_replacer.dm"
 #include "foam_performance.dm"
 #include "foam_spread_limits.dm"
 // #include "food_edibility_check.dm"
