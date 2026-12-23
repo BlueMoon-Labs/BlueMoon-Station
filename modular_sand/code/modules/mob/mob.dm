@@ -35,6 +35,9 @@
 	thirst = max(0, change)
 
 /proc/production_staff_below_minimum(list/positions, minimum_staff)
+	if(!islist(positions))
+		if(istext(positions))
+			positions = list(positions)
 	// Смерть и отключение не освобождают должность. Уход в крио освобождает её через SSjob.FreeRole().
 	var/staff_count = 0
 	for(var/job_title in positions)
@@ -59,7 +62,7 @@
 
 	var/obj/machinery/rnd/production/production = machine_target
 	if(!istype(production))
-		return FALSE
+		return istype(machine_target, /obj/machinery/mecha_part_fabricator) && production_staff_below_minimum("Roboticist", minimum_staff = 1)
 	switch(production.allowed_department_flags & ~DEPARTMENTAL_FLAG_ALL)
 		if(DEPARTMENTAL_FLAG_ENGINEERING)
 			return production_staff_below_minimum(GLOB.engineering_positions, minimum_staff)
@@ -69,9 +72,8 @@
 			return production_staff_below_minimum(GLOB.supply_positions, minimum_staff)
 		if(DEPARTMENTAL_FLAG_SCIENCE)
 			// У принтера робототехники тот же отдел, что и у научного принтера.
-			if(istype(machine_target, /obj/machinery/mecha_part_fabricator) || istype(machine_target, /obj/machinery/rnd/production/circuit_imprinter/department/science/robotic))
-				var/static/list/robotics_positions = list("Roboticist")
-				return production_staff_below_minimum(robotics_positions, minimum_staff = 1)
+			if(istype(production, /obj/machinery/rnd/production/circuit_imprinter/department/science/robotic))
+				return production_staff_below_minimum("Roboticist", minimum_staff = 1)
 			return production_staff_below_minimum(GLOB.science_positions, minimum_staff)
 		if(DEPARTMENTAL_FLAG_SECURITY)
 			return production_staff_below_minimum(GLOB.security_positions, minimum_staff)
