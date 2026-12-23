@@ -569,6 +569,7 @@
 	if(datum_flags & DF_ISPROCESSING)
 		STOP_PROCESSING(SSobj, src)
 	var/side_offset = 0
+	var/chassis_icon
 	chassis_state = initial(icon_state)
 	rear_axle_x = initial(rear_axle_x)
 	if(ishuman(M))
@@ -577,16 +578,20 @@
 			var/datum/sprite_accessory/taur/body = GLOB.taur_list[driver.dna.features["taur"]]
 			switch(body?.taur_mode)
 				if(STYLE_SNEK_TAURIC)
+					chassis_icon = 'modular_bluemoon/fluffs/icons/light_cycle/light_cycle_naga.dmi'
 					chassis_state = "light_cycle_naga"
 					side_offset = LIGHT_CYCLE_NAGA_OFFSET
 					if(get_size(driver) >= LIGHT_CYCLE_NAGA_WIDE)
+						chassis_icon = 'modular_bluemoon/fluffs/icons/light_cycle/light_cycle_naga_120.dmi'
 						chassis_state = "light_cycle_naga_120"
 						rear_axle_x = LIGHT_CYCLE_NAGA_AXLE_X
 						side_offset += LIGHT_CYCLE_WIDE_OFFSET
 				if(STYLE_PAW_TAURIC, STYLE_HOOF_TAURIC)
+					chassis_icon = 'modular_bluemoon/fluffs/icons/light_cycle/light_cycle_feline.dmi'
 					chassis_state = "light_cycle_feline"
 					side_offset = LIGHT_CYCLE_FELINE_OFFSET
 					if(get_size(driver) >= LIGHT_CYCLE_FELINE_WIDE)
+						chassis_icon = 'modular_bluemoon/fluffs/icons/light_cycle/light_cycle_feline_140.dmi'
 						chassis_state = "light_cycle_feline_140"
 						rear_axle_x = LIGHT_CYCLE_FELINE_AXLE_X
 						side_offset += LIGHT_CYCLE_WIDE_OFFSET
@@ -601,6 +606,7 @@
 	))
 	ADD_TRAIT(M, TRAIT_ASHSTORM_IMMUNE, REF(src))
 	ADD_TRAIT(M, TRAIT_LAVA_IMMUNE, REF(src))
+	icon = chassis_icon || initial(icon)
 	update_appearance(UPDATE_ICON)
 
 /obj/vehicle/ridden/light_cycle/post_unbuckle_mob(mob/living/M)
