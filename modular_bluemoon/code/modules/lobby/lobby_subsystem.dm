@@ -134,6 +134,7 @@ SUBSYSTEM_DEF(title_bm)
 	RegisterSignal(SSticker, COMSIG_TICKER_ENTER_SETTING_UP, PROC_REF(_on_enter_setting_up))
 
 	_build_static_html()
+	start_new_year_watch()
 
 	return ..()
 
@@ -238,6 +239,9 @@ SUBSYSTEM_DEF(title_bm)
 		_schedule_lobby_work()
 
 /datum/controller/subsystem/title_bm/Destroy()
+	if(new_year_timer)
+		deltimer(new_year_timer)
+		new_year_timer = null
 	UnregisterSignal(SSticker, list(COMSIG_TICKER_ENTER_PREGAME, COMSIG_TICKER_ENTER_SETTING_UP))
 	if(lobby_bg_queue_timer)
 		deltimer(lobby_bg_queue_timer)
@@ -263,6 +267,12 @@ SUBSYSTEM_DEF(title_bm)
 	return ..();
 
 /datum/controller/subsystem/title_bm/Recover()
+	new_year_armed = SStitle_bm.new_year_armed
+	new_year_started = SStitle_bm.new_year_started
+	new_year_content = SStitle_bm.new_year_content
+	new_year_round_count = SStitle_bm.new_year_round_count
+	// В Recover глобальная ссылка ещё указывает на старую подсистему.
+	new_year_timer = addtimer(CALLBACK(src, PROC_REF(check_new_year)), 1 SECONDS, TIMER_STOPPABLE | TIMER_CLIENT_TIME)
 	current_image         = SStitle_bm.current_image
 	loading_image         = SStitle_bm.loading_image
 	current_notice        = SStitle_bm.current_notice

@@ -94,6 +94,16 @@ window "mainwindow"
 		anchor2 = none
 		is-visible = false
 		saved-params = ""
+	elem "bm_new_year_browser"
+		type = BROWSER
+		pos = 0,0
+		size = 640x440
+		anchor1 = 0,0
+		anchor2 = 100,100
+		background-color = #000000
+		is-visible = false
+		is-disabled = true
+		saved-params = ""
 
 window "mapwindow"
 	elem "mapwindow"

@@ -1,0 +1,186 @@
+/* Новогоднее оформление изолировано от остальных браузерных интерфейсов. */
+.bm-ny-screen [hidden] { display: none !important; }
+.bm-ny-screen, .bm-ny-screen * { box-sizing: border-box; }
+.bm-ny-screen {
+  margin: 0; width: 100vw; height: 100vh; overflow: hidden;
+  background: #000; color: #f5eddb; font-family: Georgia, 'Times New Roman', serif;
+}
+.bm-ny-screen button, #bm-ny-skip {
+  font: inherit; color: inherit; cursor: pointer; text-decoration: none;
+  border: 0; background: transparent;
+  padding: 9px 14px; transition: color 180ms;
+}
+.bm-ny-screen button:hover, #bm-ny-skip:hover { color: #f5d798; }
+.bm-ny-screen button:focus-visible, #bm-ny-skip:focus-visible {
+  outline: 2px solid #ffdc99; outline-offset: 4px;
+}
+#bm-ny-start:focus, #bm-ny-card:focus, #bm-ny-greeting:focus { outline: none; }
+#bm-ny-scene {
+  position: fixed; inset: 0; overflow: hidden; background: #000; opacity: 1;
+  transition: opacity 700ms ease; animation: bm-ny-scene-in 700ms ease;
+}
+@keyframes bm-ny-scene-in { from { opacity: 0; } to { opacity: 1; } }
+.bm-ny-leaving #bm-ny-scene { opacity: 0; animation: none; }
+#bm-ny-start-gate { position: absolute; inset: 0; display: grid; place-items: center; z-index: 8; transition: opacity 500ms ease; }
+#bm-ny-start { font-size: clamp(24px, 3vw, 44px); font-weight: normal; letter-spacing: .05em; padding: 18px 32px; }
+.bm-ny-started #bm-ny-start-gate { opacity: 0; pointer-events: none; }
+#bm-ny-tree, #bm-ny-light-rig {
+  position: absolute; left: 74%; transform: translateX(-50%); opacity: 0; pointer-events: none;
+}
+#bm-ny-tree { bottom: 7%; height: 74%; width: min(45vw, 50vh); transition: opacity 1500ms ease; }
+#bm-ny-tree-toy {
+  position: absolute; bottom: 8%; left: 67%; width: 128px; height: 128px; z-index: 3;
+  object-fit: contain; image-rendering: pixelated; opacity: 0; pointer-events: none; transition: opacity 1400ms ease;
+}
+.bm-ny-started #bm-ny-tree-toy { opacity: 1; }
+.bm-ny-tree-sprite { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; image-rendering: pixelated; }
+#bm-ny-light-rig { top: 0; bottom: 6%; width: min(54vw, 66vh); transition: opacity 700ms ease; }
+.bm-ny-cord { position: absolute; width: 2px; height: 10vh; left: calc(50% - 1px); top: 0; background: #514c3b; }
+#bm-ny-bulb {
+  position: absolute; left: 50%; top: 10vh; transform: translateX(-50%) rotate(180deg); width: 20px; height: 30px;
+  image-rendering: pixelated; filter: brightness(2) sepia(.7) drop-shadow(0 0 9px #ffe6a1);
+}
+#bm-ny-beam {
+  position: absolute; top: calc(10vh + 23px); left: 0; width: 100%; height: calc(100% - 10vh - 23px);
+  opacity: .15; filter: sepia(.55); image-rendering: pixelated;
+}
+.bm-ny-started #bm-ny-tree { opacity: 1; transition-delay: 250ms; animation: bm-ny-tree-flicker 6.7s 1.7s infinite; }
+.bm-ny-started #bm-ny-light-rig { opacity: 1; animation: bm-ny-lamp-flicker 6.7s 1.7s infinite; }
+/* Нерегулярное мягкое мерцание без частых стробоскопических вспышек. */
+@keyframes bm-ny-lamp-flicker { 0%, 58%, 72%, 100% { opacity: 1; } 63% { opacity: .38; } 67% { opacity: .7; } }
+@keyframes bm-ny-tree-flicker { 0%, 58%, 72%, 100% { filter: brightness(1); } 63% { filter: brightness(.55); } 67% { filter: brightness(.8); } }
+#bm-ny-garland { position: absolute; inset: 0 0 auto; height: 40px; z-index: 4; pointer-events: none; }
+.bm-ny-ivy, .bm-ny-fairylights { position: absolute; left: 0; top: 0; width: 100%; background-repeat: repeat-x; image-rendering: pixelated; }
+.bm-ny-ivy { height: 36px; background-size: 96px 36px; opacity: .65; }
+.bm-ny-fairylights { top: 5px; height: 24px; background-size: 96px 24px; animation: bm-ny-garland-glow 4s ease-in-out infinite alternate; }
+@keyframes bm-ny-garland-glow { from { filter: brightness(.7) drop-shadow(0 0 1px #dac95866); } to { filter: brightness(1.5) drop-shadow(0 0 4px #f5da6c99); } }
+#bm-ny-snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
+.bm-ny-flake { position: absolute; top: -12px; object-fit: contain; image-rendering: pixelated; animation: bm-ny-fall linear infinite; will-change: transform; }
+@keyframes bm-ny-fall { from { transform: translate3d(0, -12px, 0); } to { transform: translate3d(var(--drift), 105vh, 0); } }
+.bm-ny-header {
+  position: absolute; top: max(82px, 10%); left: 6%; right: 6%; display: flex; justify-content: space-between; gap: 15px;
+  font: 11px/1.5 'Trebuchet MS', Arial, sans-serif; letter-spacing: .22em; color: #dfc994; z-index: 3;
+}
+.bm-ny-copy {
+  position: absolute; left: 6%; top: 18%; width: 43%; max-height: 62%; padding: 6px 12px 12px 4px;
+  overflow-y: auto; scrollbar-width: thin; scrollbar-color: #bda67555 transparent; z-index: 3;
+}
+.bm-ny-reading .bm-ny-copy { animation: bm-ny-copy-in 900ms ease both; }
+@keyframes bm-ny-copy-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.bm-ny-eyebrow { font: 10px/1.6 'Trebuchet MS', Arial, sans-serif; color: #bca777; letter-spacing: .2em; margin: 0 0 22px; }
+#bm-ny-card, #bm-ny-greeting { cursor: pointer; transition: opacity 240ms ease, transform 240ms ease; }
+#bm-ny-card.bm-ny-card-out, #bm-ny-greeting.bm-ny-card-out { opacity: 0; transform: translateY(-8px); }
+#bm-ny-title { font-size: clamp(25px, 4.1vw, 60px); line-height: 1.1; font-weight: normal; margin: 0 0 24px; text-wrap: balance; }
+#bm-ny-text { margin: 0; font-size: clamp(15px, 1.7vw, 24px); line-height: 1.7; color: #d4d0c7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bm-ny-navigation { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 28px; }
+#bm-ny-page { font: 11px Arial, sans-serif; color: #a29c8b; letter-spacing: 3px; }
+.bm-ny-hint { margin-top: 18px; font: 10px/1.5 'Trebuchet MS', Arial, sans-serif; color: #9c9585; }
+/* Поздравления администрации — отдельная сцена, а не четвёртая страница вступления. */
+#bm-ny-admin-scene {
+  position: absolute; z-index: 5; top: max(122px, 18%); left: 6%; right: 17%; bottom: 23%;
+  overflow-y: auto; padding: 8px 12px 12px; scrollbar-width: thin; scrollbar-color: #bda67555 transparent;
+}
+#bm-ny-greeting { display: grid; grid-template-columns: minmax(150px, 28%) 1fr; gap: 28px; align-items: center; padding: 6px; }
+#bm-ny-speaker { margin: 0; text-align: center; align-self: center; min-width: 0; }
+.bm-ny-toy { position: relative; display: grid; place-items: center; min-height: 220px; }
+#bm-ny-item {
+  position: relative; width: 224px; max-width: 100%; aspect-ratio: 1; object-fit: contain; image-rendering: pixelated;
+  filter: drop-shadow(0 0 18px #f0d39444); animation: bm-ny-speak 3s ease-in-out infinite;
+}
+#bm-ny-admin { margin-top: 12px; font: 14px/1.5 BMNewYearPixel, monospace; color: #dfcfa6; overflow-wrap: anywhere; }
+@keyframes bm-ny-speak { 50% { transform: translateY(-6px) rotate(2deg); } }
+#bm-ny-greeting-text { margin: 0; color: #f5eddb; font-size: clamp(22px, 2vw, 30px); line-height: 1.5; text-wrap: balance; white-space: pre-wrap; overflow-wrap: anywhere; }
+[data-style='broadcast'] #bm-ny-greeting-text { color: #c1e2d7; font-family: BMNewYearPixel, monospace; letter-spacing: .03em; }
+[data-style='broadcast'] #bm-ny-item { filter: drop-shadow(0 0 25px #83dab844); }
+[data-style='starlight'] #bm-ny-greeting-text { color: #e2e5f1; }
+.bm-ny-admin-mode #bm-ny-tree, .bm-ny-admin-mode #bm-ny-light-rig { opacity: .22; }
+.bm-ny-admin-mode #bm-ny-tree-toy { opacity: .3; }
+#bm-ny-gifts { position: absolute; bottom: 0; height: 14%; width: 100%; pointer-events: none; z-index: 4; }
+.bm-ny-gift { position: absolute; object-fit: contain; object-position: center bottom; image-rendering: pixelated; }
+.bm-ny-controls {
+  position: absolute; bottom: 12%; left: 6%; right: 6%; z-index: 9;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font: 11px 'Trebuchet MS', Arial, sans-serif;
+}
+#bm-ny-skip { color: #b5ad9e; margin-left: auto; }
+/* До нажатия в центре видны только приглашение и возможность выйти. */
+#bm-ny-garland, #bm-ny-snow, #bm-ny-gifts, .bm-ny-header { opacity: 0; transition: opacity 1600ms ease; }
+.bm-ny-started #bm-ny-garland, .bm-ny-started #bm-ny-snow, .bm-ny-started #bm-ny-gifts, .bm-ny-started .bm-ny-header { opacity: 1; }
+
+/* Рамка таймера лежит над фоном и не перехватывает клики по лобби. */
+#bm-ny-lobby {
+  position: fixed; top: 0; left: 0; right: clamp(200px,28vmin,340px); height: 310px;
+  z-index: 12; pointer-events: none; opacity: 1; transition: opacity 400ms ease;
+  color: #f1dfb4; font: 11px 'Trebuchet MS', Arial, sans-serif;
+}
+#bm-ny-lobby.bm-ny-disabled { opacity: 0; visibility: hidden; }
+.bm-ny-clock-frame {
+  position: absolute; top: 116px; left: 26px; width: 228px; height: 164px; padding: 33px 20px 20px;
+  box-sizing: border-box; text-align: center; background: radial-gradient(ellipse at top, #28352bf2, #0b1412ef 78%);
+  border: 3px double #b29a5c; box-shadow: 0 7px 24px #0008, inset 0 0 0 6px #16251e, inset 0 0 0 7px #877546;
+}
+.bm-ny-frame-edge { position: absolute; height: 18px; background: var(--ny-ivy) repeat-x; background-size: 64px 24px; image-rendering: pixelated; }
+.bm-ny-frame-top { top: -7px; left: 0; width: 100%; }
+.bm-ny-frame-bottom { bottom: -7px; left: 0; width: 100%; transform: rotate(180deg); }
+.bm-ny-frame-left, .bm-ny-frame-right { top: 0; width: 164px; transform-origin: 9px 9px; transform: rotate(90deg); }
+.bm-ny-frame-left { left: -7px; }
+.bm-ny-frame-right { left: calc(100% - 11px); }
+.bm-ny-frame-corner { position: absolute; width: 27px; height: 27px; image-rendering: pixelated; z-index: 1; }
+.bm-ny-corner-0 { top: -13px; left: -13px; transform: rotate(-25deg); }
+.bm-ny-corner-1 { top: -13px; right: -13px; transform: rotate(45deg); }
+.bm-ny-corner-2 { bottom: -13px; right: -13px; transform: rotate(155deg); }
+.bm-ny-corner-3 { bottom: -13px; left: -13px; transform: rotate(225deg); }
+.bm-ny-clock-crest { position: absolute; top: -27px; left: calc(50% - 22px); width: 44px; height: 40px; image-rendering: pixelated; filter: drop-shadow(0 2px 3px #000b); }
+#bm-ny-countdown-title { font: 10px/1.4 'Trebuchet MS', Arial, sans-serif; letter-spacing: .18em; color: #d8c58e; }
+#bm-ny-countdown { font: 58px/1 BMNewYearPixel, monospace; font-variant-numeric: tabular-nums; color: #ffe9b0; text-shadow: 0 2px #705a2c, 0 0 25px #e2bf7544; margin: 5px 0 7px; }
+#bm-ny-countdown-unit { font: 10px/1.5 'Trebuchet MS', Arial, sans-serif; letter-spacing: .08em; color: #b6bfaa; }
+.bm-ny-arrived #bm-ny-countdown { color: #fff1c8; }
+@media (max-width: 600px) {
+  .bm-ny-header { left: 6%; font-size: 9px; }
+  #bm-ny-tree, #bm-ny-light-rig { left: 83%; width: 60%; }
+  .bm-ny-copy { width: 73%; top: 17%; padding-right: 12px; }
+  #bm-ny-title { font-size: 30px; }
+  #bm-ny-text { font-size: 16px; }
+  .bm-ny-eyebrow { font-size: 8px; }
+  .bm-ny-controls { bottom: 12%; gap: 5px; font-size: 10px; }
+  .bm-ny-controls button, #bm-ny-skip { padding: 7px; }
+  #bm-ny-admin-scene { left: 4%; right: 4%; top: 122px; bottom: 23%; padding: 4px 8px 12px; }
+  #bm-ny-greeting { grid-template-columns: 90px minmax(0, 1fr); gap: 12px; }
+  .bm-ny-toy { min-height: 100px; }
+  #bm-ny-item { width: 96px; }
+  #bm-ny-admin { font-size: 11px; }
+  #bm-ny-greeting-text { font-size: 18px; }
+  .bm-ny-clock-frame { left: 18px; transform: scale(.8); transform-origin: top left; }
+}
+@media (max-width: 480px) {
+  #bm-ny-lobby { right: clamp(180px,60vw,260px); }
+  .bm-ny-clock-frame { left: 12px; transform: scale(.6); }
+  #bm-ny-greeting { grid-template-columns: minmax(0, 1fr); }
+  #bm-ny-speaker { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .bm-ny-toy { width: 80px; min-height: 80px; flex-shrink: 0; }
+}
+@media (max-height: 500px) {
+  .bm-ny-copy { top: 98px; max-height: calc(78vh - 98px); }
+  .bm-ny-eyebrow { margin-bottom: 10px; }
+  #bm-ny-title { font-size: 27px; margin-bottom: 12px; }
+  #bm-ny-text { font-size: 14px; line-height: 1.5; }
+  #bm-ny-admin-scene { top: 90px; bottom: 22%; }
+  .bm-ny-toy { min-height: 100px; }
+  #bm-ny-item { width: 128px; }
+  #bm-ny-greeting-text { font-size: 18px; }
+  .bm-ny-header { top: 65px; }
+  .bm-ny-clock-frame { top: 100px; transform: scale(.8); transform-origin: top left; }
+  .bm-ny-navigation { margin-top: 14px; }
+  .bm-ny-gift { max-width: 64px; max-height: 64px; }
+}
+@media (max-height: 500px) and (min-width: 601px) {
+  #bm-ny-greeting { grid-template-columns: 128px minmax(0, 1fr); gap: 18px; }
+}
+@media (max-width: 480px) {
+  .bm-ny-clock-frame { left: 8px; transform: scale(.5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bm-ny-flake { animation: none; display: none; }
+  .bm-ny-fairylights, #bm-ny-item, #bm-ny-scene, .bm-ny-started #bm-ny-tree, .bm-ny-started #bm-ny-light-rig, .bm-ny-reading .bm-ny-copy { animation: none; }
+  #bm-ny-scene, #bm-ny-card, #bm-ny-greeting, #bm-ny-lobby, #bm-ny-tree, #bm-ny-tree-toy, #bm-ny-light-rig, #bm-ny-start-gate { transition-duration: .01ms; transition-delay: 0ms; }
+}

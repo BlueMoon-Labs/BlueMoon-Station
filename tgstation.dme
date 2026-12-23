@@ -5751,6 +5751,7 @@
 #include "modular_bluemoon\code\modules\lobby\lobby_admin_controls.dm"
 #include "modular_bluemoon\code\modules\lobby\lobby_new_player.dm"
 #include "modular_bluemoon\code\modules\lobby\lobby_new_player_hooks.dm"
+#include "modular_bluemoon\code\modules\lobby\lobby_new_year.dm"
 #include "modular_bluemoon\code\modules\lobby\lobby_preferences.dm"
 #include "modular_bluemoon\code\modules\lobby\lobby_subsystem.dm"
 #include "modular_bluemoon\code\modules\mail\mail.dm"
