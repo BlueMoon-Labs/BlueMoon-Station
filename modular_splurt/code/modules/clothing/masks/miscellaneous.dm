@@ -162,7 +162,7 @@
 
 /obj/item/clothing/mask/muzzle/ballgag
 	name = "ball gag"
-	desc = "Чтобы остановить этот ужасный шум, но более непристойный."
+	desc = "Чтобы прекратить этот ужасный шум — но более развратным способом."
 	icon = 'modular_splurt/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/mask.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/mask_muzzle.dmi'
@@ -172,7 +172,7 @@
 
 /obj/item/clothing/mask/ninja_replica
 	name = "Replica Ninja Mask"
-	desc = "Это маска ниндзя! Но этот кажется дышащим."
+	desc = "Это маска ниндзя! Но через эту, кажется, можно дышать."
 	icon_state = "s-ninja"
 	item_state = "s-ninja_mask"
 	flags_inv = HIDEEYES|HIDEFACE|HIDEFACIALHAIR|HIDESNOUT

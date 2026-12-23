@@ -90,7 +90,7 @@
 
 /obj/item/reagent_containers/food/snacks/baconegg
 	name = "bacon and eggs"
-	desc = "Жареное яйцо с беконом. Вкусный!"
+	desc = "Жареное яйцо с беконом. Вкусно!"
 	icon_state = "baconegg"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
 	bitesize = 3
@@ -151,7 +151,7 @@
 
 /obj/item/reagent_containers/food/snacks/scotchegg
 	name = "scotch egg"
-	desc = "Вареное яйцо, завернутое в вкусную фрикадельку с приправами."
+	desc = "Варёное яйцо внутри вкусной фрикадельки с приправами."
 	icon_state = "scotchegg"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/nutriment/vitamin = 2)
 	bitesize = 3

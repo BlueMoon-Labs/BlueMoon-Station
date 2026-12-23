@@ -304,7 +304,7 @@
 
 /obj/item/clothing/neck/link_scryer/loaded/nifsoft
 	name = "NIFLink Holocaller"
-	desc = "Терминал MODlink с жестким освещением, спроектированный с помощью нанитового имплантата."
+	desc = "Терминал MODlink из твёрдого света, спроецированный нанитовым имплантатом."
 	removable_cell = FALSE
 	var/datum/weakref/parent_nifsoft
 

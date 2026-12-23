@@ -7,7 +7,7 @@
 
 /obj/item/clothing/suit/armor/hos/trenchcoat/cloak
 	name = "armored trenchcloak"
-	desc = "Тренч, украшенный специальным легким кевларом. Похоже, этот вариант предназначен для ношения на плечах, а не для обычного ношения."
+	desc = "Тренч, усиленный специальным лёгким кевларом. Похоже, его следует накидывать на плечи, а не надевать обычным образом."
 	mob_overlay_icon = 'modular_citadel/icons/mob/citadel/suit.dmi'
 	icon_state = "hostrench"
 	item_state = "hostrench"

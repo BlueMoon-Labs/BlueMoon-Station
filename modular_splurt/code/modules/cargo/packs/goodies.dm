@@ -5,7 +5,7 @@
 	item_state = "knife"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
-	desc = "Острый складной складной нож. Также известен как веерный нож Балисонга."
+	desc = "Острый складной нож, который легко спрятать. Также известен как балисонг или нож-бабочка."
 	flags_1 = CONDUCT_1
 	force = 3
 	w_class = WEIGHT_CLASS_SMALL
@@ -40,13 +40,13 @@
 
 /datum/supply_pack/goody/switchblade_single
 	name = "Switch blade Single-Pack"
-	desc = "В комплект входит один заточенный выкидной нож. Гарантированно плотно поместится в любой багажник стандарта НаноТрейзен."
+	desc = "В комплект входит один заточенный выкидной нож. Гарантированно удобно помещается в любом стандартном ботинке НаноТрейзен."
 	cost = 600
 	contains = list(/obj/item/switchblade)
 
 /datum/supply_pack/goody/butterfly_single
 	name = "Butterfly Single-Pack"
-	desc = "В комплект входит один заточенный нож-бабочка. Гарантированно плотно поместится в любой багажник стандарта НаноТрейзен."
+	desc = "В комплект входит один заточенный нож-бабочка. Гарантированно удобно помещается в любом стандартном ботинке НаноТрейзен."
 	cost = 600
 	contains = list(/obj/item/switchblade/butterfly)
 
@@ -88,13 +88,13 @@
 
 /datum/supply_pack/goody/pistol9_single
 	name = "9mm Pistol Single-Pack"
-	desc = "Содержит комплект деталей для сборки 9-мм пистолета. В комплекте резина толщиной 9 мм."
+	desc = "Содержит комплект деталей для сборки 9-мм пистолета. В комплекте резиновые патроны калибра 9 мм."
 	cost = 900
 	contains = list(/obj/item/gunpart/pistol9frame, /obj/item/gunpart/pistol9slide, /obj/item/ammo_box/magazine/m9/rubber, /obj/item/ammo_box/magazine/m9/rubber)
 
 /datum/supply_pack/goody/pistol45_single
 	name = ".45 Pistol Single-Pack"
-	desc = "Содержит предварительно собранный патрон M1911 калибра .45. Поставляется с резиной .45."
+	desc = "Содержит уже собранный пистолет M1911 калибра .45. В комплекте резиновые патроны калибра .45."
 	cost = 900
 	contains = list(/obj/item/gun/ballistic/automatic/pistol/m1911/no_mag, /obj/item/ammo_box/magazine/m45/rubber, /obj/item/ammo_box/magazine/m45/rubber, /obj/item/ammo_box/magazine/m45/rubber)
 
@@ -106,13 +106,13 @@
 
 /datum/supply_pack/goody/brushgun2_signle
 	name = ".45 Brush Gun Single-Pack"
-	desc = "Содержит комплект деталей для сборки пистолета с длинной щеткой 45 мм. В комплекте коробка с патронами .45 Long."
+	desc = "Содержит комплект деталей для сборки охотничьей винтовки под патрон 45 Long. В комплекте коробка с патронами .45 Long."
 	cost = 2200 //BLUEMOON REBALANCE 1500 --> 2200
 	contains = list( /obj/item/gunpart/riflebrush2stock, /obj/item/gunpart/riflebrush2barrel, /obj/item/ammo_box/g45l)
 
 /datum/supply_pack/goody/revolver45_single
 	name = ".45 Revolver Single-Pack"
-	desc = "Содержит комплект деталей для сборки револьверного пистолета калибра 45. В комплекте коробка с патронами .45 Long."
+	desc = "Содержит комплект деталей для сборки револьвера калибра 45. В комплекте коробка с патронами .45 Long."
 	cost = 1600 //BLUEMOON REBALANCE 800 --> 1600
 	contraband = TRUE
 	contains = list( /obj/item/gunpart/revolver45cylinder, /obj/item/gunpart/revolver45frame, /obj/item/ammo_box/g45l)

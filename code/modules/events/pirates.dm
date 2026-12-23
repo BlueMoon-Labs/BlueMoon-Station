@@ -739,7 +739,7 @@
 
 /obj/item/clothing/suit/space/pirate/eva
 	name = "Modified EVA suit"
-	desc = "Модифицированный костюм, позволяющий космическим пиратам садиться на шаттлы и станции, избегая при этом чрева пустоты. Поставляется с дополнительной защитой и легче перемещается."
+	desc = "Модифицированный скафандр, позволяющий космическим пиратам брать на абордаж шаттлы и станции, не попадая в пасть пустоты. Даёт дополнительную защиту и меньше стесняет движения."
 	icon_state = "spacepirate"
 	w_class = WEIGHT_CLASS_NORMAL
 	allowed = list(/obj/item/gun, /obj/item/ammo_box, /obj/item/ammo_casing, /obj/item/melee/baton, /obj/item/restraints/handcuffs, /obj/item/tank/internals, /obj/item/melee/transforming/energy/sword/pirate, /obj/item/clothing/glasses/cover/eyepatch, /obj/item/reagent_containers/food/drinks/bottle/rum)

@@ -4,7 +4,7 @@
 
 /datum/design/board/limbgrower
 	name = "Machine Design (Limb Grower Board)"
-	desc = "Печатная плата для выращивания конечностей."
+	desc = "Печатная плата аппарата выращивания конечностей."
 	id = "limbgrower"
 	build_path = /obj/item/circuitboard/machine/limbgrower
 	category = list("Medical Machinery")
@@ -20,7 +20,7 @@
 
 /datum/design/board/sleeper
 	name = "Machine Design (Sleeper Board)"
-	desc = "Плата для спального места."
+	desc = "Печатная плата слипера."
 	id = "sleeper"
 	build_path = /obj/item/circuitboard/machine/sleeper
 	departmental_flags = DEPARTMENTAL_FLAG_MEDICAL | DEPARTMENTAL_FLAG_ENGINEERING
@@ -28,7 +28,7 @@
 
 /datum/design/board/syndiesleeper
 	name = "Machine Design (Syndicate Sleeper Board)"
-	desc = "Печатная плата спящего Синдиката с элементами управления внутри."
+	desc = "Печатная плата слипера Синдиката с управлением изнутри."
 	id = "syndiesleeper"
 	build_path = /obj/item/circuitboard/machine/sleeper/syndie
 	departmental_flags = DEPARTMENTAL_FLAG_MEDICAL | DEPARTMENTAL_FLAG_ENGINEERING
@@ -68,7 +68,7 @@
 
 /datum/design/board/smoke_machine
 	name = "Machine Design (Smoke Machine)"
-	desc = "Схема дымовой машины."
+	desc = "Печатная плата дым-машины."
 	id = "smoke_machine"
 	build_path = /obj/item/circuitboard/machine/smoke_machine
 	category = list ("Medical Machinery")
@@ -108,7 +108,7 @@
 
 /datum/design/board/medipen_refiller
 	name = "Machine Design (Medipen Refiller)"
-	desc = "Печатная плата наполнителя Medipen."
+	desc = "Печатная плата заправщика медипенов."
 	id = "medipen_refiller"
 	build_path = /obj/item/circuitboard/machine/medipen_refiller
 	category = list ("Medical Machinery")

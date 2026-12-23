@@ -23,7 +23,7 @@
 
 /obj/item/ammo_casing/shotgun/beanbag
 	name = "beanbag slug"
-	desc = "Слабая пуля-погремушка для борьбы с беспорядками."
+	desc = "Маломощный травматический снаряд в виде мешочка с дробью для подавления беспорядков."
 	icon_state = "bshell"
 	projectile_type = /obj/item/projectile/bullet/shotgun_beanbag
 	harmful = FALSE
@@ -37,7 +37,7 @@
 
 /obj/item/ammo_casing/shotgun/dragonsbreath
 	name = "dragonsbreath shell"
-	desc = "Патрон для дробовика, стреляющий зажигательными дробями."
+	desc = "Патрон для дробовика, выпускающий сноп зажигательной дроби."
 	icon_state = "ishell2"
 	projectile_type = /obj/item/projectile/bullet/incendiary/shotgun/dragonsbreath
 	pellets = 4
@@ -45,7 +45,7 @@
 
 /obj/item/ammo_casing/shotgun/stunslug
 	name = "taser slug"
-	desc = "Потрясающая пуля-тазер."
+	desc = "Оглушающая электрошоковая пуля."
 	icon_state = "stunshell"
 	projectile_type = /obj/item/projectile/bullet/shotgun_stunslug
 	harmful = FALSE
@@ -59,9 +59,9 @@
 
 /obj/item/ammo_casing/shotgun/pulseslug
 	name = "pulse slug"
-	desc = "Хрупкое устройство, которое можно зарядить в дробовик. Праймер действует как кнопка, которая запускает средство усиления и производит мощный заряд \
-	энергии. Хотя нагрев и расход энергии делают его одноразовым, оно позволяет поражать цели, с которыми баллистические боеприпасы \
-	столкнулись бы с трудностями."
+	desc = "Хрупкое устройство, которое можно зарядить в дробовик. Капсюль служит кнопкой, активирующей усиливающую среду и выпускающей мощный \
+	энергетический импульс. Хотя нагрев и расход энергии делают устройство одноразовым, оно позволяет поражать цели, с которыми обычные боеприпасы \
+	справляются с трудом."
 	icon_state = "pshell"
 	projectile_type = /obj/item/projectile/beam/pulse/shotgun
 
@@ -73,7 +73,7 @@
 
 /obj/item/ammo_casing/shotgun/buckshot
 	name = "buckshot shell"
-	desc = "Картеный патрон 12-го калибра."
+	desc = "Картечный патрон 12-го калибра."
 	icon_state = "gshell"
 	projectile_type = /obj/item/projectile/bullet/pellet/shotgun_buckshot
 	pellets = 6
@@ -81,7 +81,7 @@
 
 /obj/item/ammo_casing/shotgun/rubbershot
 	name = "rubber shot"
-	desc = "Гильза для дробовика, наполненная плотно набитыми резиновыми шариками, используется для выведения из строя толпы на расстоянии."
+	desc = "Патрон для дробовика с плотно уложенными резиновыми шариками для подавления толпы на расстоянии."
 	icon_state = "bshell"
 	projectile_type = /obj/item/projectile/bullet/pellet/shotgun_rubbershot
 	harmful = FALSE
@@ -100,8 +100,8 @@
 
 /obj/item/ammo_casing/shotgun/ion
 	name = "ion shell"
-	desc = "Усовершенствованный снаряд для дробовика, в котором используется подпространственный анзибл-кристалл, обеспечивающий эффект, аналогичный стандартной ионной винтовке. \
-	Уникальные свойства кристалла разделяют импульс на ряд отдельных более слабых болтов."
+	desc = "Усовершенствованный патрон для дробовика, в котором подпространственный анзибл-кристалл создаёт эффект, аналогичный стандартной ионной винтовке. \
+	Уникальные свойства кристалла разделяют импульс на веер более слабых зарядов."
 	icon_state = "ionshell"
 	projectile_type = /obj/item/projectile/ion/weak
 	pellets = 4
@@ -123,7 +123,7 @@
 
 /obj/item/ammo_casing/shotgun/dart
 	name = "shotgun dart"
-	desc = "Дротик для использования в дробовиках. Можно вводить до 30 единиц любого химиката."
+	desc = "Дротик для использования в дробовиках. В него можно ввести до 30 единиц любого химиката."
 	icon_state = "cshell"
 	projectile_type = /obj/item/projectile/bullet/dart
 	var/reagent_amount = 30
@@ -137,7 +137,7 @@
 
 /obj/item/ammo_casing/shotgun/dart/noreact
 	name = "cryostasis shotgun dart"
-	desc = "Дротик для использования в дробовиках. Использует технологию, аналогичную мензуркам для криостаза, чтобы предотвратить реакцию внутренних реагентов. Можно вводить до 10 единиц любого химиката."
+	desc = "Дротик для использования в дробовиках. Технология, аналогичная криостазисным мензуркам, предотвращает реакции между реагентами внутри. В него можно ввести до 10 единиц любого химиката."
 	icon_state = "cnrshell"
 	reagent_amount = 10
 
@@ -146,7 +146,7 @@
 	reagents.reagents_holder_flags |= NO_REACT
 
 /obj/item/ammo_casing/shotgun/dart/bioterror
-	desc = "Дротик из дробовика, наполненный непристойным количеством смертоносных реагентов. Да поможет Бог тому, кого из этого застрелят."
+	desc = "Дротик для дробовика, наполненный неприлично большим количеством смертоносных реагентов. Да поможет Бог тому, в кого он попадёт."
 	projectile_type = /obj/item/projectile/bullet/dart/piercing
 	reagent_amount = 50
 
@@ -162,7 +162,7 @@
 
 /obj/item/ammo_casing/shotgun/incapacitate
 	name = "custom incapacitating shot"
-	desc = "Гильза для дробовика, наполненная... чем-то. используется для выведения из строя целей."
+	desc = "Патрон для дробовика, наполненный... чем-то. Используется для обезвреживания целей."
 	icon_state = "bountyshell"
 	projectile_type = /obj/item/projectile/bullet/pellet/shotgun_incapacitate
 	pellets = 12//double the pellets, but half the stun power of each, which makes this best for just dumping right in someone's face.

@@ -1,6 +1,6 @@
 /obj/item/gun/energy/e_gun
 	name = "Energy Gun"
-	desc = "Базовая гибридная энергетическая пушка с двумя настройками: отключить и убить."
+	desc = "Базовое гибридное энергетическое оружие с двумя режимами: обезвреживание и убийство."
 	icon_state = "energy"
 	item_state = null	//so the human update icon uses the icon_state instead.
 	ammo_type = list(/obj/item/ammo_casing/energy/disabler, /obj/item/ammo_casing/energy/laser)
@@ -13,7 +13,7 @@
 
 /obj/item/gun/energy/e_gun/mini
 	name = "Miniature Energy Gun"
-	desc = "Небольшой энергетический пистолет размером с пистолет со встроенным фонариком. У него есть две настройки: оглушить и убить."
+	desc = "Небольшое энергетическое оружие размером с пистолет, со встроенным фонариком. Два режима: оглушение и убийство."
 	icon_state = "mini"
 	item_state = "gun"
 	w_class = WEIGHT_CLASS_SMALL
@@ -38,7 +38,7 @@
 
 /obj/item/gun/energy/e_gun/old
 	name = "Prototype Energy Gun"
-	desc = "NT-P:01 Прототип энергетической пушки. Ранняя стадия разработки уникальной лазерной винтовки с многогранной энергетической линзой, позволяющей изменять форму снаряда, который он выпускает по команде."
+	desc = "Прототип энергетического оружия NT-P:01. Ранняя разработка уникальной лазерной винтовки с многогранной энергетической линзой, позволяющей по команде менять форму выпускаемого снаряда."
 	icon_state = "protolaser"
 	ammo_x_offset = 2
 	ammo_type = list(/obj/item/ammo_casing/energy/laser, /obj/item/ammo_casing/energy/electrode/old)
@@ -53,7 +53,7 @@
 
 /obj/item/gun/energy/e_gun/hos
 	name = "\improper X-01 MultiPhase Energy Gun"
-	desc = "Это дорогая современная версия старинного лазерного пистолета. Это ружье имеет несколько уникальных режимов огня, но не имеет возможности перезарядки с течением времени в обмен на встроенную усовершенствованную ЭМИ-защиту огнестрельного оружия. <span class='boldnotice'>Щелкните правой кнопкой мыши в боевом режиме или воспользуйтесь меню действий, чтобы произвести выстрел электрошокером с перезарядкой.</span>"
+	desc = "Дорогая современная реплика старинного лазерного пистолета с несколькими уникальными режимами огня. Вместо автоматической подзарядки со временем оснащена усовершенствованной встроенной защитой от ЭМИ. <span class='boldnotice'>Нажмите правую кнопку мыши в боевом режиме или воспользуйтесь меню действий, чтобы сделать электрошоковый выстрел с задержкой между применениями.</span>"
 	icon_state = "hoslaser"
 	cell_type = /obj/item/stock_parts/cell{charge = 1500; maxcharge = 1500}
 	force = 10
@@ -79,7 +79,7 @@
 
 /obj/item/gun/energy/e_gun/dragnet
 	name = "\improper DRAGnet"
-	desc = "Сеть \"Dynamic Rapid-Prehension of Guilty\" — это революция в технологиях правоохранительных органов."
+	desc = "Сеть \"Динамическое оперативное задержание виновных\" — революция в технологиях правоохранительных органов."
 	icon_state = "dragnet"
 	item_state = "dragnet"
 	lefthand_file = 'icons/mob/inhands/weapons/guns_lefthand.dmi'

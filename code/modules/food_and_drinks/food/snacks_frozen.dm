@@ -53,7 +53,7 @@
 /obj/item/reagent_containers/food/snacks/charrie_float
 	name = "Cherry Shake"
 	trash = /obj/item/reagent_containers/food/drinks/drinkingglass
-	desc = "Вишня, смешанная с мороженым, известным своей начинкой."
+	desc = "Вишня с мороженым, известным своим насыщенным вкусом."
 	icon_state = "cherryshake"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/nutriment/vitamin = 1)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/nutriment/vitamin = 2, /datum/reagent/consumable/cherryshake = 15)
@@ -64,7 +64,7 @@
 /obj/item/reagent_containers/food/snacks/bluecharrie_float
 	name = "Blue Cherry Shake"
 	trash = /obj/item/reagent_containers/food/drinks/drinkingglass
-	desc = "Вишня, смешанная с мороженым, известным своим сытным вкусом. Это экзотический синий цвет!"
+	desc = "Вишня с мороженым, известным своим насыщенным вкусом. На этот раз — экзотического синего цвета!"
 	icon_state = "bluecherryshake"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/nutriment/vitamin = 1)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/nutriment/vitamin = 2, /datum/reagent/consumable/bluecherryshake = 10)
@@ -99,7 +99,7 @@
 
 /obj/item/reagent_containers/food/snacks/snowcones/lime
 	name = "lime snowcone"
-	desc = "Сироп лайма сбрызнул снежок в бумажном стаканчике."
+	desc = "Снежок в бумажном стаканчике, политый лаймовым сиропом."
 	icon_state = "lime_sc"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/limejuice = 5)
 	tastes = list("ice" = 1, "water" = 1, "limes" = 5)
@@ -107,7 +107,7 @@
 
 /obj/item/reagent_containers/food/snacks/snowcones/lemon
 	name = "lemon snowcone"
-	desc = "Лимонным сиропом сбрызнули снежок в бумажном стаканчике."
+	desc = "Снежок в бумажном стаканчике, политый лимонным сиропом."
 	icon_state = "lemon_sc"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/lemonjuice = 5)
 	tastes = list("ice" = 1, "water" = 1, "lemons" = 5)
@@ -115,7 +115,7 @@
 
 /obj/item/reagent_containers/food/snacks/snowcones/apple
 	name = "apple snowcone"
-	desc = "Яблочный сироп сбрызнул снежок в бумажном стаканчике."
+	desc = "Снежок в бумажном стаканчике, политый яблочным сиропом."
 	icon_state = "amber_sc"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/applejuice = 5)
 	tastes = list("ice" = 1, "water" = 1, "apples" = 5)
@@ -123,7 +123,7 @@
 
 /obj/item/reagent_containers/food/snacks/snowcones/grape
 	name = "grape snowcone"
-	desc = "Виноградным сиропом сбрызнут снежок в бумажном стаканчике."
+	desc = "Снежок в бумажном стаканчике, политый виноградным сиропом."
 	icon_state = "grape_sc"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/grapejuice = 5)
 	tastes = list("ice" = 1, "water" = 1, "grape" = 5)
@@ -131,7 +131,7 @@
 
 /obj/item/reagent_containers/food/snacks/snowcones/orange
 	name = "orange snowcone"
-	desc = "Апельсиновый сироп сбрызнул снежок в бумажном стаканчике."
+	desc = "Снежок в бумажном стаканчике, политый апельсиновым сиропом."
 	icon_state = "orange_sc"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/orangejuice = 5)
 	tastes = list("ice" = 1, "water" = 1, "orange" = 5)
@@ -139,7 +139,7 @@
 
 /obj/item/reagent_containers/food/snacks/snowcones/blue
 	name = "bluecherry snowcone"
-	desc = "Черничный сироп, сбрызнутый снежком в бумажном стаканчике, какая редкость!"
+	desc = "Снежок в бумажном стаканчике, политый сиропом из синей вишни. Какая редкость!"
 	icon_state = "red_sc"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/bluecherryjelly = 5)
 	tastes = list("ice" = 1, "water" = 1, "blue" = 5, "cherries" = 5)
@@ -147,7 +147,7 @@
 
 /obj/item/reagent_containers/food/snacks/snowcones/red
 	name = "cherry snowcone"
-	desc = "Вишневый сироп сбрызнул снежок в бумажном стаканчике."
+	desc = "Снежок в бумажном стаканчике, политый вишнёвым сиропом."
 	icon_state = "blue_sc"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/cherryjelly = 5)
 	tastes = list("ice" = 1, "water" = 1, "red" = 5, "cherries" = 5)
@@ -179,7 +179,7 @@
 
 /obj/item/reagent_containers/food/snacks/snowcones/berry
 	name = "berry snowcone"
-	desc = "Ягодный сироп сбрызнул снежок в бумажном стаканчике."
+	desc = "Снежок в бумажном стаканчике, политый ягодным сиропом."
 	icon_state = "berry_sc"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/berryjuice = 5)
 	tastes = list("ice" = 1, "water" = 1, "berries" = 5)
@@ -187,7 +187,7 @@
 
 /obj/item/reagent_containers/food/snacks/snowcones/fruitsalad
 	name = "fruit salad snowcone"
-	desc = "Восхитительная смесь цитрусовых сиропов, сбрызнутая снежком в бумажном стаканчике."
+	desc = "Снежок в бумажном стаканчике, политый восхитительной смесью цитрусовых сиропов."
 	icon_state = "fruitsalad_sc"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/lemonjuice = 5, /datum/reagent/consumable/limejuice = 5, /datum/reagent/consumable/orangejuice = 5)
 	tastes = list("ice" = 1, "water" = 1, "oranges" = 5, "limes" = 5, "lemons" = 5, "citrus" = 5, "salad" = 5)
@@ -195,7 +195,7 @@
 
 /obj/item/reagent_containers/food/snacks/snowcones/pineapple
 	name = "pineapple snowcone"
-	desc = "Ананасовый сироп сбрызнул снежок в бумажном стаканчике."
+	desc = "Снежок в бумажном стаканчике, политый ананасовым сиропом."
 	icon_state = "pineapple_sc"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/pineapplejuice = 5)
 	tastes = list("ice" = 1, "water" = 1, "pineapples" = 5)
@@ -210,35 +210,35 @@
 
 /obj/item/reagent_containers/food/snacks/snowcones/clown
 	name = "clown snowcone"
-	desc = "Смех лился над снежком в бумажном стаканчике."
+	desc = "Снежок в бумажном стаканчике, политый смехом."
 	icon_state = "clown_sc"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/laughter = 5)
 	tastes = list("ice" = 1, "water" = 1, "jokes" = 5, "brainfreeze" = 5, "joy" = 5)
 
 /obj/item/reagent_containers/food/snacks/snowcones/soda
 	name = "space cola snowcone"
-	desc = "Космическая кола посыпала снежок в бумажном стаканчике."
+	desc = "Снежок в бумажном стаканчике, политый космической колой."
 	icon_state = "soda_sc"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/space_cola = 5)
 	tastes = list("ice" = 1, "water" = 1, "cola" = 5)
 
 /obj/item/reagent_containers/food/snacks/snowcones/spacemountainwind
 	name = "\improper Space Mountain Wind snowcone"
-	desc = "Космическая гора Ветер моросил над снежком в бумажном стаканчике."
+	desc = "Снежок в бумажном стаканчике, политый газировкой «Космический горный ветер»."
 	icon_state = "kiwi_sc"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/spacemountainwind = 5)
 	tastes = list("ice" = 1, "water" = 1, "mountain wind" = 5)
 
 /obj/item/reagent_containers/food/snacks/snowcones/pwrgame
 	name = "pwrgame snowcone"
-	desc = "Газированная вода Pwrgame сбрызнула снежок в бумажном стаканчике."
+	desc = "Снежок в бумажном стаканчике, политый газировкой Pwrgame."
 	icon_state = "pwrgame_sc"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/pwr_game = 5)
 	tastes = list("ice" = 1, "water" = 1, "valid" = 5, "salt" = 5, "wats" = 5)
 
 /obj/item/reagent_containers/food/snacks/snowcones/honey
 	name = "honey snowcone"
-	desc = "Мед брызнул на снежок в бумажном стаканчике."
+	desc = "Снежок в бумажном стаканчике, политый мёдом."
 	icon_state = "amber_sc"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/honey = 5)
 	tastes = list("ice" = 1, "water" = 1, "flowers" = 5, "sweetness" = 5, "wax" = 1)

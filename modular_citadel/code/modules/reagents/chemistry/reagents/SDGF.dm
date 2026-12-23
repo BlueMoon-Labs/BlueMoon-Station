@@ -383,7 +383,7 @@ IMPORTANT FACTORS TO CONSIDER WHILE BALANCING
 				ZI.damage_coeff = list(BRUTE = ((1 / volume)**0.25) , BURN = ((1 / volume)**0.1), TOX = 1, CLONE = 1, STAMINA = 0, OXY = 1)
 				ZI.real_name = M.real_name//Give your offspring a big old kiss.
 				ZI.name = M.real_name
-				ZI.desc = "Клон [M], пошедший ужасно неправильно."
+				ZI.desc = "Жутко неудавшийся клон [M]."
 				log_reagent("FERMICHEM: [M] ckey: [M.key]'s clone has become a horrifying zombie instead")
 				M.reagents.remove_reagent(type, 20)
 

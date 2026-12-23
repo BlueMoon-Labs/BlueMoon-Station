@@ -33,7 +33,7 @@
 
 /atom/movable/screen/alert/status_effect/void_price
 	name = "Void Price"
-	desc = "Черные щупальца плотно обхватывают вас, вонзаясь в вашу плоть злыми шипами."
+	desc = "Чёрные щупальца туго обвивают вас, вонзая в плоть жестокие шипы."
 	icon_state = "shadow_mend"
 
 /datum/status_effect/void_price/tick()
@@ -52,7 +52,7 @@
 
 /atom/movable/screen/alert/status_effect/vanguard
 	name = "Vanguard"
-	desc = "Вы поглощаете оглушения, а также быстро восстанавливаете выносливость, но будьте осторожны: 50% восстановленной выносливости и 25% поглощенных оглушений повлияют на вас после того, как этот эффект закончится."
+	desc = "Вы поглощаете оглушения и быстро восстанавливаете выносливость, но будьте осторожны: после окончания эффекта вы потеряете 50% восстановленной выносливости и испытаете 25% поглощённого оглушения."
 	icon_state = "vanguard"
 	alerttooltipstyle = "clockcult"
 
@@ -159,7 +159,7 @@
 
 /atom/movable/screen/alert/status_effect/power_regen
 	name = "Power Regeneration"
-	desc = "Вы быстро восстанавливаете силы!"
+	desc = "Ваш заряд быстро восстанавливается!"
 	icon_state = "power_regen"
 
 /datum/status_effect/cyborg_power_regen/tick()
@@ -179,7 +179,7 @@
 
 /atom/movable/screen/alert/status_effect/his_grace
 	name = "His Grace"
-	desc = "Его Милость голоден, и вы должны накормить Его."
+	desc = "Его Милость голодает, и вы должны накормить Его."
 	icon_state = "his_grace"
 	alerttooltipstyle = "hisgrace"
 
@@ -187,8 +187,8 @@
 	desc = initial(desc)
 	var/datum/status_effect/his_grace/HG = attached_effect
 	desc += "<br><font size=3><b>Текущая кровожадность: [HG.bloodlust]</b></font>\
-	<br>Невозможно выбросить в <b>[HIS_GRACE_FAMISHED]</b>\
-	<br>Поглотит вас в <b>[HIS_GRACE_CONSUME_OWNER]</b>"
+	<br>Нельзя выпустить из рук при кровожадности <b>[HIS_GRACE_FAMISHED]</b>\
+	<br>Поглотит вас при кровожадности <b>[HIS_GRACE_CONSUME_OWNER]</b>"
 	..()
 
 /datum/status_effect/his_grace/on_apply()
@@ -285,7 +285,7 @@
 
 /atom/movable/screen/alert/status_effect/blooddrunk
 	name = "Blood-Drunk"
-	desc = "Ты пьян от крови! Пульс гремит в ушах! Ничто не может причинить вам вреда!" //not true, and the item description mentions its actual effect
+	desc = "Вы пьяны от крови! Пульс гремит в ушах! Ничто не может причинить вам вреда!" //not true, and the item description mentions its actual effect
 	icon_state = "blooddrunk"
 
 /datum/status_effect/blooddrunk/on_apply()

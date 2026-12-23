@@ -9,7 +9,7 @@
 	name = "chef's hat"
 	item_state = "chef"
 	icon_state = "chef"
-	desc = "Командир в поварском головном уборе."
+	desc = "Головной убор главнокомандующего кухней."
 	strip_delay = 10
 	equip_delay_other = 10
 	dynamic_hair_suffix = ""
@@ -144,7 +144,7 @@
 	icon_state = "beret_blue"
 
 /obj/item/clothing/head/beret/highlander
-	desc = "Это была белая ткань. <i>Was.</i>"
+	desc = "Это была белая ткань. <i>Была.</i>"
 	dog_fashion = null //THIS IS FOR SLAUGHTER, NOT PUPPIES
 
 /obj/item/clothing/head/beret/highlander/Initialize(mapload)
@@ -155,7 +155,7 @@
 
 /obj/item/clothing/head/HoS
 	name = "head of security cap"
-	desc = "Прочная стандартная фуражка начальника службы безопасности. За то, что показал офицерам, кто здесь главный."
+	desc = "Прочная штатная фуражка начальника службы безопасности. Чтобы показывать офицерам, кто здесь главный."
 	icon_state = "hoscap"
 	armor_type = /datum/armor/command_and_security
 	strip_delay = 80
@@ -181,7 +181,7 @@
 
 /obj/item/clothing/head/warden
 	name = "warden's police hat"
-	desc = "Это специальная бронированная фуражка, выдаваемая начальнику службы безопасности. Защищает голову от ударов."
+	desc = "Специальная бронированная фуражка, выдаваемая смотрителю брига. Защищает голову от ударов."
 	icon_state = "policehelm"
 	armor_type = /datum/armor/warden
 	strip_delay = 60
@@ -189,7 +189,7 @@
 
 /obj/item/clothing/head/warden/drill
 	name = "warden's campaign hat"
-	desc = "Специальная бронированная фуражка с нанесенными на нее знаками безопасности. Использует армированную ткань для обеспечения достаточной защиты. На боковой стороне написаны буквы «FMJ»."
+	desc = "Специальная бронированная шляпа инструктора со знаками различия СБ. Усиленная ткань обеспечивает достаточную защиту. Сбоку вышиты буквы «FMJ»."
 	icon_state = "wardendrill"
 	item_state = "wardendrill"
 	dog_fashion = null
@@ -271,12 +271,12 @@
 
 /obj/item/clothing/head/beret/sec/navyhos
 	name = "head of security's beret"
-	desc = "Специальный берет, на котором красовался знак отличия начальника службы безопасности. Символ совершенства, знак мужества, знак отличия."
+	desc = "Особый берет со знаком различия начальника службы безопасности. Символ мастерства, знак мужества, свидетельство заслуг."
 	icon_state = "hosberet"
 
 /obj/item/clothing/head/beret/sec/navywarden
 	name = "warden's beret"
-	desc = "Особый берет с гербом Стража. Для надзирателей с классом."
+	desc = "Особый берет со знаком различия смотрителя брига. Для смотрителей с чувством стиля."
 	icon_state = "wardenberet"
 
 /obj/item/clothing/head/beret/sec/navywarden/syndicate
@@ -289,11 +289,11 @@
 
 /obj/item/clothing/head/beret/sec/corporatewarden
 	name = "warden's corporate beret"
-	desc = "Особый берет с гербом Стража. Для надзирателей с классом."
+	desc = "Особый берет со знаком различия смотрителя брига. Для смотрителей с чувством стиля."
 	icon_state = "beret_corporate_warden"
 
 /obj/item/clothing/head/beret/sec/navyofficer
-	desc = "Специальный берет с нанесенными на него знаками различия безопасности. Для офицеров с классом."
+	desc = "Особый берет со знаками различия СБ. Для офицеров с чувством стиля."
 	icon_state = "officerberet"
 
 //Curator
@@ -326,7 +326,7 @@
 
 /obj/item/clothing/head/beret/medical/paramedic
 	name = "paramedic beret"
-	desc = "За стильный поиск трупов!"
+	desc = "Для стильного поиска трупов!"
 	icon_state = "beret_paramedic"
 	item_state = "beret_paramedic"
 
@@ -337,7 +337,7 @@
 
 /obj/item/clothing/head/beret/viro
 	name = "virologist's beret"
-	desc = "Модный берет с зеленым оптом, надеюсь, без вирусов!"
+	desc = "Модный берет с зелёным крестом. Надеемся, без вирусов!"
 	icon_state = "beret_viro"
 
 //Research Director
@@ -357,7 +357,7 @@
 //Roboticist
 /obj/item/clothing/head/beret/robo
 	name = "roboticist's beret"
-	desc = "Берет робототехника, масла в нем почти больше, чем в шляпе."
+	desc = "Берет робототехника. Масла в нём едва ли не больше, чем ткани."
 	icon_state = "beret_robot"
 
 
@@ -375,7 +375,7 @@
 //Atmos
 /obj/item/clothing/head/beret/atmos
 	name = "atmospheric technician's beret"
-	desc = "Берет атмосферного техника. Пахнет плазмой."
+	desc = "Берет атмосферного техника. Пахнет плазменным пожаром."
 	icon_state = "beret_atmos"
 
 //Engineer
@@ -392,7 +392,7 @@
 
 /obj/item/clothing/head/beret/durathread
 	name = "durathread beret"
-	desc =  "Берет сделан из дюратрида, его эластичные волокна обеспечивают некоторую защиту владельцу."
+	desc =  "Берет из дюраткани. Его прочные волокна обеспечивают владельцу некоторую защиту."
 	icon_state = "beretdurathread"
 	armor_type = /datum/armor/beret_head_durathread
 

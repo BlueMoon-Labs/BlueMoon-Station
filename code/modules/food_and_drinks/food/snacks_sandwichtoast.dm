@@ -12,7 +12,7 @@
 
 /obj/item/reagent_containers/food/snacks/toastedsandwich
 	name = "toasted sandwich"
-	desc = "Вот если бы у вас был только перец."
+	desc = "Вот бы ещё батончик с перцем."
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "toastedsandwich"
 	trash = /obj/item/trash/plate
@@ -23,7 +23,7 @@
 
 /obj/item/reagent_containers/food/snacks/baconlettucetomato
 	name = "blt sandwich"
-	desc = "Классический сэндвич с беконом и помидорами."
+	desc = "Классический сэндвич с беконом, салатом и помидорами."
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "blt"
 	trash = /obj/item/trash/plate
@@ -156,7 +156,7 @@
 
 /obj/item/reagent_containers/food/snacks/meatballsub
 	name = "meatball sub"
-	desc = "В какой-то момент вам придется стать старшим заместителем."
+	desc = "Рано или поздно придётся стать главным сабом."
 	icon = 'icons/obj/food/food.dmi'
 	icon_state = "meatballsub"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 12, /datum/reagent/consumable/nutriment/vitamin = 4)

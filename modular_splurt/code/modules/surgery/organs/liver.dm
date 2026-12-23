@@ -1,3 +1,3 @@
 /obj/item/organ/liver/ipc
 	name = "IPC reagent processing liver"
-	desc = "Занимается переработкой реагентов в синтетику."
+	desc = "Обеспечивает переработку реагентов в организме синтетиков."

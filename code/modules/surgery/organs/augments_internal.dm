@@ -123,7 +123,7 @@
 
 /obj/item/organ/cyberimp/brain/anti_drop
 	name = "Anti-Drop implant"
-	desc = "Этот кибернетический мозговой имплантат позволит вам заставить мышцы рук сокращаться, предотвращая падение предметов. Подергайте ухо, чтобы переключиться."
+	desc = "Этот кибернетический мозговой имплантат позволяет принудительно сокращать мышцы рук, не давая ронять предметы. Подёргайте ухом, чтобы переключить режим."
 	var/active = 0
 	var/list/stored_items = list()
 	implant_color = "#DE7E00"
@@ -181,7 +181,7 @@
 
 /obj/item/organ/cyberimp/brain/anti_stun
 	name = "CNS Rebooter implant"
-	desc = "Этот имплант автоматически вернет вам контроль над центральной нервной системой, сокращая время простоя при оглушении."
+	desc = "Этот имплант автоматически возвращает контроль над центральной нервной системой, сокращая длительность оглушения."
 	implant_color = "#FFFF00"
 	slot = ORGAN_SLOT_BRAIN_ANTISTUN
 
@@ -250,7 +250,7 @@
 
 /obj/item/organ/cyberimp/brain/sandevistan
 	name = "Sandevistan"
-	desc = "Нейрокибернетический имплант, который временно разгоняет нервную систему пользователя, обеспечивая огромный прирост скорости и времени реакции."
+	desc = "Нейрокибернетический имплант, временно разгоняющий нервную систему пользователя, значительно повышая скорость движения и реакции."
 	icon_state = "qian-ti_sandevistan"
 	implant_overlay = "brain_implant_overlay"
 	zone = BODY_ZONE_HEAD
@@ -486,7 +486,7 @@
 
 /obj/item/organ/cyberimp/brain/sandevistan/military
 	name = "Cybersun Sandevistan"
-	desc = "Имплантат военного уровня для нейронного разгона. Гораздо более мощный, чем гражданские модели, с более длительным сроком службы за счет увеличения нагрузки."
+	desc = "Военный имплантат нейронного разгона. Намного мощнее гражданских моделей; действует дольше ценой повышенной нагрузки."
 	icon_state = "militech_sandevistan"
 	implant_overlay = "brain_implant_overlay"
 	implant_color = "#FF3333"
@@ -506,7 +506,7 @@
 
 /obj/item/organ/cyberimp/brain/sandevistan/sec_level
 	name = "Corporate Sandevistan"
-	desc = "Корпоративный нейронный имплантат для разгона, настроенный для обеспечения безопасности. Обеспечивает сбалансированный прирост скорости с разумным временем восстановления."
+	desc = "Корпоративный имплантат нейронного разгона для службы безопасности. Обеспечивает сбалансированный прирост скорости с разумным временем восстановления."
 	icon_state = "qian-ti_sandevistan"
 	implant_overlay = "brain_implant_overlay"
 	implant_color = "#ab6509"
@@ -521,7 +521,7 @@
 
 /obj/item/organ/cyberimp/mouth/breathing_tube
 	name = "breathing tube implant"
-	desc = "Этот простой имплант добавляет к вашей спине разъем для внутренних органов, что позволяет вам использовать внутренние органы без маски и защищает вас от удушья."
+	desc = "Этот простой имплант добавляет к спине разъём для дыхательного баллона, позволяя пользоваться им без маски и защищая от удушения."
 	icon_state = "implant_mask"
 	aug_overlay = "breathing_tube"
 	slot = ORGAN_SLOT_BREATHING_TUBE

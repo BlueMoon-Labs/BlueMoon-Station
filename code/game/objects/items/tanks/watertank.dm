@@ -1,7 +1,7 @@
 //Hydroponics tank and base code
 /obj/item/watertank
 	name = "backpack water tank"
-	desc = "С.Н.С.Х.И.Н.Е. брендовый рюкзак с резервуаром для воды и насадкой для полива растений."
+	desc = "Ранцевый резервуар для воды марки S.U.N.S.H.I.N.E. с насадкой для полива растений."
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	icon_state = "waterbackpack"
 	item_state = "waterbackpack"
@@ -103,7 +103,7 @@
 // watertank object will likely lead to weird behaviour or runtimes.
 /obj/item/reagent_containers/spray/mister
 	name = "water mister"
-	desc = "Мистерная насадка, прикрепленная к резервуару для воды."
+	desc = "Насадка-распылитель, соединённая с резервуаром для воды."
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	icon_state = "mister"
 	item_state = "mister"
@@ -184,7 +184,7 @@
 
 /obj/item/watertank/atmos
 	name = "backpack firefighter tank"
-	desc = "Охлаждаемый герметичный рюкзак-цистерна с насадкой для огнетушителя, предназначенный для тушения пожаров. Заменяется огнетушителем, устройством для запуска смолы и пеногенератором меньшего размера."
+	desc = "Охлаждаемый ранцевый резервуар под давлением с насадкой для тушения пожаров. Переключается между режимами огнетушителя, смоломёта и распылителя смоляной пены с небольшим радиусом действия."
 	item_state = "waterbackpackatmos"
 	icon_state = "waterbackpackatmos"
 	volume = 200
@@ -448,7 +448,7 @@
 //Operator backpack spray
 /obj/item/watertank/op
 	name = "backpack water tank"
-	desc = "Новый российский рюкзак-спрей для систематического очищения от углеродных форм жизни."
+	desc = "Новорусский ранцевый распылитель для планомерного очищения от углеродных форм жизни."
 	icon_state = "waterbackpackjani"
 	item_state = "waterbackpackjani"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -466,7 +466,7 @@
 	reagents.add_reagent(/datum/reagent/consumable/condensedcapsaicin,500)
 
 /obj/item/reagent_containers/spray/mister/op
-	desc = "Мистерная насадка, прикрепленная к нескольким удлиненным резервуарам для воды. Он подозрительно имеет в системе компрессор и полностью помечен новой кириллицей."
+	desc = "Насадка-распылитель, соединённая с несколькими увеличенными резервуарами для воды. Подозрительно, но в системе есть компрессор, а все надписи выполнены новой кириллицей."
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	icon_state = "misterjani"
 	item_state = "misterjani"

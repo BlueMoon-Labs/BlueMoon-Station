@@ -274,7 +274,7 @@
 
 /obj/item/clothing/gloves/krav_maga/sec//more obviously named, given to sec
 	name = "krav maga gloves"
-	desc = "В этих перчатках можно научить вас исполнять крав-магу с помощью наночипов."
+	desc = "Эти перчатки могут обучить вас приёмам крав-мага с помощью наночипов."
 	icon_state = "fightgloves"
 	item_state = "fightgloves"
 	cold_protection = HANDS
@@ -285,7 +285,7 @@
 
 /obj/item/clothing/gloves/krav_maga/combatglovesplus
 	name = "combat gloves plus"
-	desc = "Эти тактические перчатки огнестойкие и ударопрочные, а с помощью наночипов они обучают вас способностям крав-мага."
+	desc = "Эти тактические перчатки защищают от огня и электрического тока, а с помощью наночипов обучают вас приёмам крав-мага."
 	icon_state = "fightglovesblack"
 	item_state = "fightglovesblack"
 	siemens_coefficient = 0

@@ -115,7 +115,7 @@
 /client/proc/Getkey()
 	set category = "Admin.Game"
 	set name = "Get Key"
-	set desc = "Ключ для телепортации"
+	set desc = "Имя игрока для телепортации"
 
 	if(!src.holder)
 		to_chat(src, "Only administrators may use this command.", confidential = TRUE)
@@ -177,7 +177,7 @@
 
 /client/proc/admin_jump_to()
 	set name = "Admin Jump To"
-	set desc = "Откройте единый переход к интерфейсу"
+	set desc = "Открыть единый интерфейс телепортации"
 	set category = "Admin.Game"
 	if(!src.holder)
 		to_chat(src, "Only administrators may use this command.", confidential = TRUE)

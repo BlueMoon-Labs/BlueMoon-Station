@@ -4,7 +4,7 @@
 
 /obj/machinery/droneDispenser //Most customizable machine 2015
 	name = "drone shell dispenser"
-	desc = "Здоровенная машина, которая при снабжении металлом и стеклом периодически будет создавать снаряд дрона. Не требует ручного управления."
+	desc = "Здоровенная машина, которая при загрузке металла и стекла периодически создаёт корпус дрона. Не требует ручного управления."
 
 	icon = 'icons/obj/machines/droneDispenser.dmi'
 	icon_state = "on"
@@ -60,7 +60,7 @@
 
 /obj/machinery/droneDispenser/syndrone //Please forgive me
 	name = "syndrone shell dispenser"
-	desc = "Подозрительная машина, которая будет создавать дронов-истребителей Синдиката, если она снабжена металлом и стеклом. Отвратительный."
+	desc = "Подозрительная машина, которая создаёт дронов-истребителей Синдиката при загрузке металла и стекла. Отвратительно."
 	dispense_type = /obj/item/drone_shell/syndrone
 	//If we're gonna be a jackass, go the full mile - 10 second recharge timer
 	cooldownTime = 1800
@@ -69,14 +69,14 @@
 
 /obj/machinery/droneDispenser/syndrone/badass //Please forgive me
 	name = "badass syndrone shell dispenser"
-	desc = "Подозрительная машина, которая будет создавать дронов-истребителей Синдиката, если она снабжена металлом и стеклом. Отвратительный. Это кажется зловещим."
+	desc = "Подозрительная машина, которая создаёт дронов-истребителей Синдиката при загрузке металла и стекла. Отвратительно. Эта выглядит особенно зловеще."
 	dispense_type = /obj/item/drone_shell/syndrone/badass
 	end_create_message = "dispenses an ominous suspicious drone shell."
 
 // I don't need your forgiveness, this is awesome.
 /obj/machinery/droneDispenser/snowflake
 	name = "snowflake drone shell dispenser"
-	desc = "Здоровенная машина, которая при снабжении металлом и стеклом будет периодически создавать снаряд дрона-снежинки. Не требует ручного управления."
+	desc = "Здоровенная машина, которая при загрузке металла и стекла периодически создаёт корпус особого дрона. Не требует ручного управления."
 	dispense_type = /obj/item/drone_shell/snowflake
 	end_create_message = "dispenses a snowflake drone shell."
 	// Those holoprojectors aren't cheap

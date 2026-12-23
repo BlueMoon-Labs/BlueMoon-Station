@@ -6,7 +6,7 @@
 // The monitor itself.
 /obj/machinery/computer/message_monitor
 	name = "message monitor console"
-	desc = "Используется для контроля сообщений КПК экипажа, а также запроса сообщений консоли."
+	desc = "Используется для отслеживания сообщений КПК экипажа и консолей запросов."
 	icon_screen = "comm_logs"
 	circuit = /obj/item/circuitboard/computer/message_monitor
 

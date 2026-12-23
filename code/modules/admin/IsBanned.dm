@@ -21,7 +21,7 @@
 			return FALSE
 		log_access("Failed Login (invalid data): [key] [address]-[computer_id]")
 		finish_login_ban_check(key_cache, key, attempt_deadline)
-		return list("reason"="invalid login data", "desc"="Ошибка: не удалось проверить статус бана. Повторите попытку. Сообщение об ошибке: Ваш компьютер предоставил серверу неверную или пустую информацию при подключении (кроме имени пользователя, IP-адреса и идентификатора компьютера). Предоставленная информация для справки: Имя пользователя: «[key]» IP: «[address]» Идентификатор компьютера: «[computer_id]». (Если вы продолжаете получать эту ошибку, перезапустите систему или обратитесь в службу поддержки Byon.)")
+		return list("reason"="invalid login data", "desc"="Ошибка: не удалось проверить статус бана. Повторите попытку. Ваш компьютер передал серверу неверные или пустые данные при подключении (имя пользователя BYOND, IP-адрес или идентификатор компьютера). Переданные данные для справки: Имя пользователя: «[key]» IP: «[address]» Идентификатор компьютера: «[computer_id]». (Если ошибка повторяется, перезапустите BYOND или обратитесь в службу поддержки BYOND.)")
 
 	if (text2num(computer_id) == 2147483647) //this cid causes stickybans to go haywire
 		log_access("Failed Login (invalid cid): [key] [address]-[computer_id]")
@@ -63,7 +63,7 @@
 		if (CONFIG_GET(flag/panic_bunker) && SSdbcore.Connect())
 			log_access("Failed Login: [key] - Guests not allowed during panic bunker")
 			finish_login_ban_check(key_cache, key, attempt_deadline)
-			return list("reason"="guest", "desc"="\nПричина: Извините, но сервер в настоящее время не принимает соединения от никогда ранее не замеченных игроков или гостей. Если вы раньше играли на этом сервере с учетной записью Byond, войдите в учетную запись Byond, с которой вы играли.")
+			return list("reason"="guest", "desc"="\nПричина: Извините, но сейчас сервер не принимает новых игроков и гостей. Если вы уже играли на этом сервере с учётной записью BYOND, войдите в ту же учётную запись BYOND.")
 
 
 	//Population Cap Checking
@@ -130,7 +130,7 @@
 			else
 				expires = " The is a permanent ban."
 
-			var/desc = "\nПричина: Вам или другому пользователю этого компьютера или соединения ([pkey]) запрещено играть здесь. Причина бана: \n[reason]\nЭтот бан (ID бана #[banid]) был применен [akey] к [bantime] во время раунда с идентификатором [ban_round_id], [expires]."
+			var/desc = "\nПричина: Вам или другому пользователю этого компьютера или соединения ([pkey]) запрещено играть здесь. Причина бана:\n[reason]\nЭтот бан (ID бана #[banid]) выдал [akey], дата: [bantime], раунд: [ban_round_id], [expires]"
 
 			. = list("reason"="[bantype]", "desc"="[desc]")
 

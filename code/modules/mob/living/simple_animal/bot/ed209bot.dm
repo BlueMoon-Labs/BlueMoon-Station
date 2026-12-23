@@ -1,6 +1,6 @@
 /mob/living/simple_animal/bot/ed209
 	name = "\improper ED-209 Security Robot"
-	desc = "Робот-охранник.  Он выглядит менее чем взволнованным."
+	desc = "Робот-охранник. Он явно не в восторге."
 	icon = 'icons/mob/aibots.dmi'
 	icon_state = "ed2090"
 	density = TRUE

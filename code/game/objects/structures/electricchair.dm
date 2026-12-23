@@ -1,6 +1,6 @@
 /obj/structure/chair/e_chair
 	name = "electric chair"
-	desc = "Выглядит просто ШОКИРОВАННО!"
+	desc = "Выглядит просто ШОКИРУЮЩЕ!"
 	icon_state = "echair0"
 	var/obj/item/assembly/shock_kit/part = null
 	var/last_time = 1

@@ -18,7 +18,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/slaver
 	name = "Slaver Shuttle Navigation Computer"
-	desc = "Используется для обозначения точного места транзита шаттла-работорговца."
+	desc = "Используется для указания точного места прибытия шаттла работорговцев."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "slaver"

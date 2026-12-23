@@ -83,7 +83,7 @@
 
 /datum/action/cooldown/slam
 	name = "Slaughter Slam"
-	desc = "Запускайте врагов и ломайте кости одним ударом."
+	desc = "Отбрасывайте врагов и ломайте кости одним ударом."
 	icon_icon = 'icons/mob/actions/actions_minor_antag.dmi'
 	background_icon_state = "bg_demon"
 	button_icon_state = "slam"
@@ -174,7 +174,7 @@
 //The loot from killing a slaughter demon - can be consumed to allow the user to blood crawl
 /obj/item/organ/heart/demon
 	name = "demon heart"
-	desc = "Тем не менее он яростно бьется, излучая ауру абсолютной ненависти."
+	desc = "Оно всё ещё яростно бьётся, излучая ауру абсолютной ненависти."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "demon_heart-on"
 	decay_factor = 0

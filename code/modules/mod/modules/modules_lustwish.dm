@@ -17,7 +17,7 @@
 
 /obj/item/mod/module/hypno_visor
 	name = "hypnosis module"
-	desc = "В козырек костюма вставляется модуль, в котором можно обрабатывать команды. Используйте для себя, чтобы установить директивы."
+	desc = "Модуль для установки в визор костюма, способный обрабатывать команды. Активируйте в руке, чтобы задать директивы."
 	icon_state = "module_hypno"
 	module_type = MODULE_TOGGLE
 	startup_with_suit = TRUE

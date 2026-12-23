@@ -13,7 +13,7 @@
 
 /obj/item/gun/energy/plasma/rifle
 	name = "plasma cannon"
-	desc = "Современная пушка, использующая плазму в сердечнике из урана-235 для выработки высокомощных, излучающих заряды энергии."
+	desc = "Передовая пушка, использующая плазму в сердечнике с облицовкой из урана-235 для выпуска мощных радиоактивных энергетических зарядов."
 	icon_state = "alienrifle"
 	item_state = null
 	icon = 'modular_citadel/icons/obj/guns/VGguns.dmi'
@@ -26,7 +26,7 @@
 
 /obj/item/gun/energy/plasma/light
 	name = "plasma rifle"
-	desc = "Современная винтовка, использующая плазму в сердечнике из урана-235 для выдачи излучающих зарядов энергии."
+	desc = "Передовая винтовка, использующая плазму в сердечнике с облицовкой из урана-235 для выпуска радиоактивных энергетических зарядов."
 	icon_state = "lightalienrifle"
 	item_state = null
 	icon = 'modular_citadel/icons/obj/guns/VGguns.dmi'

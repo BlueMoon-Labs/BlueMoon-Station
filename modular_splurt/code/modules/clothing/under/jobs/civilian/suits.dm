@@ -1,6 +1,6 @@
 /obj/item/clothing/under/suit/tuxedo
 	name = "tuxedo"
-	desc = "Формальный черный смокинг. Он излучает классность."
+	desc = "Строгий чёрный смокинг. От него так и веет изысканностью."
 	icon = 'modular_splurt/icons/obj/clothing/under/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/under/suits.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/under/suits_digi.dmi'
@@ -9,7 +9,7 @@
 
 /obj/item/clothing/under/suit/carpskin
 	name = "carpskin suit"
-	desc = "Роскошный костюм, изготовленный только из тончайшей чешуи, идеально подходит для проведения хитрых деловых сделок."
+	desc = "Роскошный костюм из отборной чешуи, идеально подходящий для сомнительных сделок."
 	icon = 'modular_splurt/icons/obj/clothing/under/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/under/suits.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/under/suits_digi.dmi'
@@ -63,7 +63,7 @@
 
 /obj/item/clothing/under/suit/scarface
 	name = "cuban suit"
-	desc = "Шелковый костюм цвета яйо и малиновая рубашка. Ты просто умеешь прятаться, как лгать. Я, у меня нет такой проблемы. Я всегда говорю правду. Даже когда я лгу."
+	desc = "Шёлковый костюм цвета кокаина с малиновой рубашкой. Вы только и умеете, что прятаться и лгать. У меня таких проблем нет. Я всегда говорю правду. Даже когда лгу."
 	icon_state = "scarface"
 	icon = 'modular_splurt/icons/obj/clothing/under/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/under/suits.dmi'

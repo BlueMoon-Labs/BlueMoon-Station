@@ -46,7 +46,7 @@
 */
 /obj/item/clothing/mask/transparent_mask
 	name = "transparent mask"
-	desc = "Прозрачная маска для наложниц и танцовщиц!"
+	desc = "Прозрачная маска для наложниц и исполнительниц танца живота!"
 	icon = 'modular_bluemoon/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/mask.dmi'
 	icon_state = "transparent_mask"
@@ -62,7 +62,7 @@
 
 /obj/item/clothing/mask/muzzle/rag_gag
 	name = "rag gag"
-	desc = "Чтобы остановить этот ужасный шум, но грязный."
+	desc = "Чтобы прекратить этот ужасный шум. Правда, кляп грязный."
 	icon = 'modular_bluemoon/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/mask.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/mask.dmi'

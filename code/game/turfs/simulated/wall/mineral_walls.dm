@@ -9,7 +9,7 @@
 
 /turf/closed/wall/mineral/gold
 	name = "gold wall"
-	desc = "Стена с позолотой. Раскачиваться!"
+	desc = "Стена с позолотой. Шик!"
 	icon = 'icons/turf/walls/gold_wall.dmi'
 	icon_state = "gold"
 	sheet_type = /obj/item/stack/sheet/mineral/gold
@@ -18,7 +18,7 @@
 
 /turf/closed/wall/mineral/silver
 	name = "silver wall"
-	desc = "Стена с серебряным покрытием. Блестящий!"
+	desc = "Стена с серебряным покрытием. Блестит!"
 	icon = 'icons/turf/walls/silver_wall.dmi'
 	icon_state = "silver"
 	sheet_type = /obj/item/stack/sheet/mineral/silver
@@ -36,7 +36,7 @@
 
 /turf/closed/wall/mineral/bananium
 	name = "bananium wall"
-	desc = "Стена с банановой обшивкой. Сигнал!"
+	desc = "Стена с бананиумной обшивкой. Хонк!"
 	icon = 'icons/turf/walls/bananium_wall.dmi'
 	icon_state = "bananium"
 	sheet_type = /obj/item/stack/sheet/mineral/bananium
@@ -44,7 +44,7 @@
 
 /turf/closed/wall/mineral/sandstone
 	name = "sandstone wall"
-	desc = "Стена с обшивкой из песчаника. Грубый."
+	desc = "Стена с обшивкой из песчаника. Шершавая."
 	icon = 'icons/turf/walls/sandstone_wall.dmi'
 	icon_state = "sandstone"
 	sheet_type = /obj/item/stack/sheet/mineral/sandstone
@@ -133,7 +133,7 @@
 
 /turf/closed/wall/mineral/wood
 	name = "wooden wall"
-	desc = "Стена с деревянной обшивкой. Жесткий."
+	desc = "Стена с деревянной обшивкой. Жёсткая."
 	icon = 'icons/turf/walls/wood_wall.dmi'
 	icon_state = "wood"
 	sheet_type = /obj/item/stack/sheet/mineral/wood
@@ -156,7 +156,7 @@
 	return ..()
 
 /turf/closed/wall/mineral/wood/nonmetal
-	desc = "Прочная деревянная стена. Это немного слабее, чем стена из металла."
+	desc = "Цельнодеревянная стена. Немного слабее металлической."
 	girder_type = /obj/structure/barricade/wooden
 	hardness = 50
 	canSmoothWith = list(/turf/closed/wall/mineral/wood, /obj/structure/falsewall/wood, /turf/closed/wall/mineral/wood/nonmetal, /turf/closed/indestructible/wood)

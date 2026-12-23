@@ -1,6 +1,6 @@
 /turf/open/floor/light
 	name = "light floor"
-	desc = "Армированная стеклянная плитка, встроенная в пол."
+	desc = "Стеклянная плитка с проводкой, встроенная в пол."
 	light_range = 5
 	icon_state = "light_on"
 	floor_tile = /obj/item/stack/tile/light

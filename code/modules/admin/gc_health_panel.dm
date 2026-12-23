@@ -44,7 +44,7 @@
 /client/proc/cmd_gc_health_panel()
 	set category = "Debug.1) Logs"
 	set name = "GC Health Panel"
-	set desc = "Живая панель управления подсистемой сбора мусора."
+	set desc = "Панель мониторинга подсистемы сборки мусора в реальном времени."
 
 	if (!check_rights(R_DEBUG))
 		return

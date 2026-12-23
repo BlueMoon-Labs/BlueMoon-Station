@@ -37,13 +37,13 @@
 
 /obj/item/clothing/neck/cloak/cmo
 	name = "chief medical officer's cloak"
-	desc = "Их носят Meditopia, доблестные мужчины и женщины, сдерживающие эпидемию."
+	desc = "Его носят представители Медитопии — доблестные мужчины и женщины, сдерживающие болезни."
 	icon_state = "cmocloak"
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 
 /obj/item/clothing/neck/cloak/ce
 	name = "Chief Engineer's Cloak"
-	desc = "Носят Энгитопии, обладатели неограниченной власти."
+	desc = "Его носят представители Инжитопии, повелевающие безграничной энергией."
 	icon_state = "cecloak"
 	unique_reskin = list(
 		"Basic White" = list(
@@ -59,7 +59,7 @@
 
 /obj/item/clothing/neck/cloak/rd
 	name = "research director's cloak"
-	desc = "Носят Sciencia, чудотворцы и исследователи Вселенной."
+	desc = "Его носят представители Сциенции — чудотворцы и исследователи Вселенной."
 	icon_state = "rdcloak"
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 
@@ -75,13 +75,13 @@
 
 /obj/item/clothing/neck/cloak/nanotrasen_representative
 	name = "NanoTrasen Representative's cloak"
-	desc = "Носит представитель НаноТрейзен. Из-под плаща доносится слабый обличительный шепот."
+	desc = "Его носит представитель НаноТрейзен. Из-под плаща доносится тихий шёпот доносов."
 	icon_state = "ntrcloak"
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 
 /obj/item/clothing/neck/cloak/blueshield
 	name = "Blueshield's cloak"
-	desc = "Носится офицером «Синего щита», который верно защищает свои цели."
+	desc = "Его носит офицер «Синего щита», верно защищающий тех, кого ему поручено охранять."
 	icon_state = "blueshieldcloak"
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 
@@ -118,20 +118,20 @@
 
 /obj/item/clothing/neck/cloak/syndieadm
 	name = "Syndicate Admiral's Cloak"
-	desc = "Темно-красный плащ, который носят только величайшие представители Синдиката. Если вы смотрите на это, вы, вероятно, не будете смотреть на это долго."
+	desc = "Тёмно-красный плащ, который носят лишь величайшие представители Синдиката. Если вы его видите, любоваться им вам, скорее всего, осталось недолго."
 	icon_state = "syndadmiral"
 	item_state = "syndadmiral"
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 
 /obj/item/clothing/neck/cloak/hop
 	name = "head of personnel's cloak"
-	desc = "Носит руководитель отдела кадров. Здесь слегка пахнет бюрократией."
+	desc = "Его носит глава персонала. От плаща слегка пахнет бюрократией."
 	icon_state = "hopcloak"
 
 /obj/item/clothing/suit/hooded/cloak/goliath
 	name = "goliath cloak"
 	icon_state = "goliath_cloak"
-	desc = "Прочная и практичная накидка, сделанная из множества материалов, изготовленных из монстров, пользуется большой популярностью среди изгнанников и отшельников."
+	desc = "Прочная практичная накидка из различных материалов, добытых из чудовищ. Очень ценится изгнанниками и отшельниками."
 	allowed = list(/obj/item/flashlight, /obj/item/tank/internals, /obj/item/pickaxe, /obj/item/spear, /obj/item/spear/bonespear, /obj/item/organ/regenerative_core/legion, /obj/item/kitchen/knife/combat/bone, /obj/item/kitchen/knife/combat/survival)
 	armor_type = /datum/armor/goliath //a fair alternative to bone armor, requiring alternative materials and gaining a suit slot
 	hoodtype = /obj/item/clothing/head/hooded/cloakhood/goliath
@@ -171,7 +171,7 @@
 
 /obj/item/clothing/neck/cloak/polychromic
 	name = "polychromic cloak"
-	desc = "Для тех случаев, когда вы хотите продемонстрировать свои ужасные навыки координации цветов."
+	desc = "Для тех случаев, когда хочется показать своё ужасное умение сочетать цвета."
 	icon_state = "polyce"
 	item_state = "qmcloak"
 	var/list/poly_colors = list("#FFFFFF", "#FFFFFF", "#808080")

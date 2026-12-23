@@ -2,7 +2,7 @@
 	name = "pipe dispenser"
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "pipe_d"
-	desc = "Раздает бесчисленные типы трубок. Очень полезно, если вам нужны трубы."
+	desc = "Выдаёт трубы бесчисленного множества типов. Очень полезно, если вам нужны трубы."
 	density = TRUE
 	interaction_flags_machine = INTERACT_MACHINE_ALLOW_SILICON | INTERACT_MACHINE_OPEN_SILICON | INTERACT_MACHINE_OFFLINE
 	var/wait = 0

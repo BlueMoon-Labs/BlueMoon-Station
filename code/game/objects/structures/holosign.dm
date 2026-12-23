@@ -52,7 +52,7 @@
 
 /obj/structure/holosign/barrier
 	name = "holo barrier"
-	desc = "Короткий голографический барьер, преодолеть который можно только пешком."
+	desc = "Невысокий голографический барьер, через который можно пройти только шагом."
 	icon_state = "holosign_sec"
 	pass_flags_self = PASSTABLE | PASSGRILLE | PASSGLASS | LETPASSTHROW
 	density = TRUE
@@ -151,7 +151,7 @@
 
 /obj/structure/holosign/barrier/medical
 	name = "\improper PENLITE holobarrier"
-	desc = "Голобарьер, который использует биометрию для обнаружения человеческих вирусов. Отрицает передачу персоналу легко обнаруживаемых вредоносных вирусов. Хорошо для карантина."
+	desc = "Голобарьер, использующий биометрию для обнаружения человеческих вирусов. Не пропускает персонал с легко выявляемыми опасными вирусами. Подходит для карантина."
 	icon_state = "holo_medical"
 	alpha = 125 //lazy :)
 	var/force_allaccess = FALSE
@@ -188,7 +188,7 @@
 
 /obj/structure/holosign/barrier/cyborg/hacked
 	name = "Charged Energy Field"
-	desc = "Мощное энергетическое поле, блокирующее движение. Энергия исходит от него."
+	desc = "Мощное энергетическое поле, блокирующее движение. По нему пробегают электрические дуги."
 	max_integrity = 20
 	var/shockcd = 0
 

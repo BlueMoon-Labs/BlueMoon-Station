@@ -2,7 +2,7 @@
 /client/proc/fix_air(turf/open/T in world)
 	set name = "Fix Air"
 	set category = "Admin"
-	set desc = "Фиксирует воздух в указанном радиусе."
+	set desc = "Восстанавливает атмосферу в указанном радиусе."
 
 	if(!holder)
 		to_chat(src, "Only administrators may use this command.", confidential = TRUE)

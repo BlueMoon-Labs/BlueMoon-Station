@@ -167,7 +167,7 @@
 
 /obj/item/integrated_circuit/arithmetic/round
 	name = "round circuit"
-	desc = "Округляет A до ближайшего B, кратного A."
+	desc = "Округляет A до ближайшего числа, кратного B."
 	extended_desc = "If B is not given a number, it will output the floor of A instead."
 	icon_state = "round"
 	inputs = list("A" = IC_PINTYPE_NUMBER, "B" = IC_PINTYPE_NUMBER)
@@ -212,7 +212,7 @@
 
 /obj/item/integrated_circuit/arithmetic/average
 	name = "average circuit"
-	desc = "Эта схема среднего качества. Он вычислит среднее значение чисел, которые вы ему дадите."
+	desc = "Эта схема среднего качества. Она вычислит среднее значение поданных на неё чисел."
 	extended_desc = "Note that null pins are ignored, whereas a pin containing 0 is included in the averaging calculation."
 	icon_state = "average"
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH

@@ -18,7 +18,7 @@
 	new /obj/item/clothing/glasses/night/syndicate(src)
 
 /obj/structure/closet/syndicate/nuclear
-	desc = "Это склад для абордажной группы Синдиката."
+	desc = "Шкаф со снаряжением абордажной группы Синдиката."
 
 /obj/structure/closet/syndicate/nuclear/PopulateContents()
 	for(var/i in 1 to 5)

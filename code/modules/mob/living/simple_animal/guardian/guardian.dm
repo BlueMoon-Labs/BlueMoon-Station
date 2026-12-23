@@ -12,7 +12,7 @@ GLOBAL_LIST_EMPTY(parasites) //all currently existing/living guardians
 /mob/living/simple_animal/hostile/guardian
 	name = "Guardian Spirit"
 	real_name = "Guardian Spirit"
-	desc = "Таинственное существо, которое всегда начеку и всегда начеку."
+	desc = "Таинственное существо, неусыпно охраняющее своего подопечного."
 	speak_emote = list("hisses")
 	rad_flags = RAD_NO_CONTAMINATE | RAD_PROTECT_CONTENTS
 	gender = NEUTER
@@ -139,7 +139,7 @@ GLOBAL_LIST_EMPTY(parasites) //all currently existing/living guardians
 			icon_living = "holocarp"
 			icon_dead = "holocarp"
 			speak_emote = list("gnashes")
-			desc = "Таинственная рыба, которая всегда начеку и всегда бдительна."
+			desc = "Таинственная рыба, неусыпно охраняющая своего подопечного."
 			attack_verb_continuous = "bites"
 			attack_verb_simple = "bite"
 			attack_sound = 'sound/weapons/bite.ogg'
@@ -480,7 +480,7 @@ GLOBAL_LIST_EMPTY(parasites) //all currently existing/living guardians
 /mob/living/proc/guardian_comm()
 	set name = "Communicate"
 	set category = "Guardian"
-	set desc = "Общайтесь телепатически со своим опекуном."
+	set desc = "Общайтесь телепатически со своим стражем."
 	var/input = stripped_input(src, "Please enter a message to tell your guardian.", "Message", "")
 	if(!input)
 		return
@@ -506,7 +506,7 @@ GLOBAL_LIST_EMPTY(parasites) //all currently existing/living guardians
 /mob/living/proc/guardian_recall()
 	set name = "Recall Guardian"
 	set category = "Guardian"
-	set desc = "Насильно отзовите своего опекуна."
+	set desc = "Принудительно отзовите своего стража."
 	var/list/guardians = hasparasites()
 	for(var/para in guardians)
 		var/mob/living/simple_animal/hostile/guardian/G = para
@@ -515,7 +515,7 @@ GLOBAL_LIST_EMPTY(parasites) //all currently existing/living guardians
 /mob/living/proc/guardian_reset()
 	set name = "Reset Guardian Player (One Use)"
 	set category = "Guardian"
-	set desc = "Перебрасывает, какой призрак будет контролировать вашего Стража. Одно использование на каждого Стража."
+	set desc = "Заново выбирает призрака, управляющего вашим стражем. Можно использовать один раз для каждого стража."
 
 	var/list/guardians = hasparasites()
 	var/list/available_guardians = list()

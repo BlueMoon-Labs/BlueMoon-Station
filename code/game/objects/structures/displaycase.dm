@@ -262,7 +262,7 @@
 	req_access = list(ACCESS_RD)
 
 /obj/structure/displaycase/clown
-	desc = "В случае клоуна посигнальте стеклом."
+	desc = "В случае появления клоуна — прохонкайте стекло."
 	alert = TRUE
 	start_showpiece_type = /obj/item/bikehorn
 	req_access = list(ACCESS_CENT_GENERAL)

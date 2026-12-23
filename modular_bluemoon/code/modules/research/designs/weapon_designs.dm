@@ -15,7 +15,7 @@
 
 /datum/design/ammo_bulldog
 	name = "shotgun magazine (12g buckshot)"
-	desc = "Барабанный журнал."
+	desc = "Барабанный магазин."
 	id = "ammo_bulldog"
 	build_type = AUTOLATHE
 	materials = list(/datum/material/iron = 20000)
@@ -317,7 +317,7 @@
 
 /datum/design/jager
 	name = "\improper jager Shotgun conversion kit"
-	desc = "Комплект запчастей для переделки боевого дробовика в дробовик с магазинным питанием «Ягер». Можно использовать только на пустом пистолете."
+	desc = "Комплект запчастей для переделки боевого дробовика в дробовик с магазинным питанием «Ягер». Можно использовать только на разряженном оружии."
 	id = "jager"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 7500, /datum/material/silver = 3500, /datum/material/titanium = 2000 )

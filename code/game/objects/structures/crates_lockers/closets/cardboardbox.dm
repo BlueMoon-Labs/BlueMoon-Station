@@ -189,7 +189,7 @@
 
 /obj/structure/closet/cardboard/metal
 	name = "large metal box"
-	desc = "ТРУСЫ! ДУРАКЫ!"
+	desc = "ТРУСЫ! ДУРАКИ!"
 	icon_state = "metalbox"
 	max_integrity = 500
 	mob_storage_capacity = 5

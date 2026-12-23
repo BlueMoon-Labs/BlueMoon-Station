@@ -100,7 +100,7 @@
 /datum/beepsky_fashion/cat
 	obj_icon_state = "cat"
 	name = "OwOfficer Bweepskwee"
-	desc = "Бипский агрегат с кошачьими ушками. Наука о девушках-кошках зашла слишком далеко."
+	desc = "Бипски с кошачьими ушками. Наука о кошкодевочках зашла слишком далеко."
 	death_emote = "Nya!"
 	capture_one = "BOT is tying CRIMINAL up!!"
 	capture_two = "BOT is tying you up!"
@@ -150,7 +150,7 @@
 /datum/beepsky_fashion/king
 	obj_icon_state = "king"
 	name = "King Beepsky"
-	desc = "Тот, кто взошел, чтобы обнажить права короля, восседает на троне."
+	desc = "На троне восседает тот, кто возвысился и обрёл право быть королём."
 	capture_one = "BOT is calling the guards onto CRIMINAL!"
 	capture_two = "BOT is calling the guards onto you!"
 	infraction = "Treason of level THREAT_LEVEL detected!"
@@ -196,7 +196,7 @@
 /datum/beepsky_fashion/tophat
 	obj_icon_state = "tophat"
 	name = "Fancy Beepsky"
-	desc = "Это секбот в цилиндре! Как причудливо."
+	desc = "Это секбот в цилиндре! Как элегантно."
 
 /datum/beepsky_fashion/fedora
 	obj_icon_state = "fedora"

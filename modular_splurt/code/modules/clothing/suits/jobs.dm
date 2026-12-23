@@ -8,7 +8,7 @@
 
 /obj/item/clothing/suit/toggle/brigdesec
 	name = "bridge officer jacket"
-	desc = "Яркий пиджак."
+	desc = "Щегольской парадный пиджак."
 	icon_state = "suitjacket_bridgesec"
 	item_state = "suitjacket_bridgesec"
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'

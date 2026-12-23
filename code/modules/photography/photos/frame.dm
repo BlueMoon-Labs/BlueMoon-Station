@@ -2,7 +2,7 @@
 
 /obj/item/wallframe/picture
 	name = "picture frame"
-	desc = "Идеальная демонстрация ваших любимых воспоминаний о смертельной ловушке."
+	desc = "Идеальное обрамление для ваших любимых воспоминаний об этой смертельной ловушке."
 	icon = 'icons/obj/decals.dmi'
 	custom_materials = list(/datum/material/wood = 2000)
 	flags_1 = 0

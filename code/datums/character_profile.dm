@@ -22,7 +22,7 @@
 /client/verb/regenerate_cached_character_appearance()
 	set name = "Regenerate Cached Profile Appearance"
 	set category = "OOC"
-	set desc = "Восстанавливает кэшированный внешний вид вашего персонажа в его профиле."
+	set desc = "Обновляет кэшированное изображение вашего персонажа в его профиле."
 
 	if (usr.name in GLOB.cached_previews)
 		GLOB.cached_previews[usr.name] = getFlatIcon(usr)

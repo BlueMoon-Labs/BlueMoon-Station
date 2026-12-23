@@ -53,7 +53,7 @@
 	cleanspeed = 40 //same speed as mop because deluxe -- captain gets one of these
 
 /obj/item/soap/syndie
-	desc = "Ненадежный кусок мыла, изготовленный из сильных химических веществ, которые быстрее растворяют кровь."
+	desc = "Подозрительный кусок мыла из сильнодействующих химикатов, которые быстрее растворяют кровь."
 	icon_state = "soapsyndie"
 	cleanspeed = 10 //much faster than mop so it is useful for traitors who want to clean crime scenes
 
@@ -299,7 +299,7 @@
 //golden bikehorn
 /obj/item/bikehorn/golden
 	name = "golden bike horn"
-	desc = "Золотой? Очевидно, он сделан из банана! Сигнал!"
+	desc = "Золотой? Очевидно, он сделан из бананиума! Хонк!"
 	icon_state = "gold_horn"
 	item_state = "gold_horn"
 	var/flip_cooldown = 0
@@ -326,13 +326,13 @@
 
 /obj/item/bikehorn/silver
 	name = "silver bike horn"
-	desc = "Блестящий велосипедный рожок, изготовленный вручную в ремесленных мастерских Марса, с превосходной резиновой колбой, армированной кевларом, прикрепленной к полированному пластиковому язычковому рожку."
+	desc = "Блестящий велосипедный рожок ручной работы из ремесленных мастерских Марса: превосходная резиновая груша, армированная кевларом, прикреплена к полированному пласталевому язычковому рожку."
 	attack_verb = list("elegantly HONKED")
 	icon_state = "silverhorn"
 
 /obj/item/bikehorn/bluespacehonker
 	name = "bluespace bike horn"
-	desc = "Обычный велосипедный гудок синего цвета с блюспейсовой пылью, удерживаемой в язычковом рожке, что позволяет глупо гудеть сквозь пространство и время, в вашем детстве."
+	desc = "Обычный синий велосипедный гудок с блюспейс-пылью в язычковом рожке, позволяющей дурацким гудкам проникать сквозь пространство и время прямо в ваше детство."
 	attack_verb = list("HONKED in bluespace", "HONKED", "quantumly HONKED")
 	icon_state = "bluespacehonker"
 	moodlet = "bshonk"

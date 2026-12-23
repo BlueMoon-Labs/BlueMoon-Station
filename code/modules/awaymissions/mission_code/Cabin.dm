@@ -37,7 +37,7 @@
 
 /obj/structure/firepit
 	name = "firepit"
-	desc = "Теплый и поджаренный."
+	desc = "Тепло и уютно."
 	icon = 'icons/obj/fireplace.dmi'
 	icon_state = "firepit-active"
 	density = FALSE

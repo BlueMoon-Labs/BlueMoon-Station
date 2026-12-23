@@ -34,7 +34,7 @@
 
 /obj/structure/closet/masks
 	name = "mask closet"
-	desc = "ЭТО МОДУЛЬ ДЛЯ ХРАНЕНИЯ БОЕВЫХ МАСОК ОЛЕ!"
+	desc = "ЭТО ШКАФ ДЛЯ МАСОК ЛУЧАДОРОВ, ОЛЕ!"
 
 /obj/structure/closet/masks/PopulateContents()
 	..()

@@ -1,6 +1,6 @@
 /obj/item/assembly/signaler
 	name = "remote signaling device"
-	desc = "Используется для удаленной активации устройств. Позволяет синхронизироваться при использовании защищенного сигнализатора на другом."
+	desc = "Используется для удалённой активации устройств. Два закреплённых передатчика можно синхронизировать, применив один к другому."
 	icon_state = "signaller"
 	item_state = "signaler"
 	lefthand_file = 'icons/mob/inhands/misc/devices_lefthand.dmi'

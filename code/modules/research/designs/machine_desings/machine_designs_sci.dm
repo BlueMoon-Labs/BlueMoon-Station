@@ -28,7 +28,7 @@
 
 /datum/design/board/launchpad
 	name = "Machine Design (Bluespace Launchpad Board)"
-	desc = "Плата для блюспейса Launchpad."
+	desc = "Печатная плата блюспейс-платформы."
 	id = "launchpad"
 	build_path = /obj/item/circuitboard/machine/launchpad
 	category = list ("Teleportation Machinery")
@@ -36,7 +36,7 @@
 
 /datum/design/board/launchpad_console
 	name = "Machine Design (Bluespace Launchpad Console Board)"
-	desc = "Печатная плата блюспейс Launchpad Console."
+	desc = "Печатная плата консоли блюспейс-платформы."
 	id = "launchpad_console"
 	build_path = /obj/item/circuitboard/computer/launchpad_console
 	category = list ("Teleportation Machinery")
@@ -100,7 +100,7 @@
 
 /datum/design/board/mechfab
 	name = "Machine Design (Exosuit Fabricator Board)"
-	desc = "Печатная плата для производителя экзокостюмов."
+	desc = "Печатная плата фабрикатора экзокостюмов."
 	id = "mechfab"
 	build_path = /obj/item/circuitboard/machine/mechfab
 	category = list("Production Machinery")
@@ -108,7 +108,7 @@
 
 /datum/design/board/cyborgrecharger
 	name = "Machine Design (Cyborg Recharger Board)"
-	desc = "Печатная плата зарядного устройства Cyborg."
+	desc = "Печатная плата зарядной станции киборгов."
 	id = "cyborgrecharger"
 	build_path = /obj/item/circuitboard/machine/cyborgrecharger
 	category = list("Research Machinery")
@@ -116,7 +116,7 @@
 
 /datum/design/board/mech_recharger
 	name = "Machine Design (Mechbay Recharger Board)"
-	desc = "Печатная плата зарядного устройства Mechbay."
+	desc = "Печатная плата зарядной станции мехов."
 	id = "mech_recharger"
 	build_path = /obj/item/circuitboard/machine/mech_recharger
 	category = list("Research Machinery")
@@ -156,7 +156,7 @@
 
 /datum/design/board/circuit_imprinter_science
 	name = "Machine Design (Science Circuit Imprinter Board)"
-	desc = "Печатная плата для впечатывающего устройства научного отдела."
+	desc = "Печатная плата принтера схем научного отдела."
 	id = "circuit_imprinter_science"
 	build_path = /obj/item/circuitboard/machine/circuit_imprinter/department/science
 	category = list("Production Machinery")
@@ -164,7 +164,7 @@
 
 /datum/design/board/circuit_imprinter_robotic
 	name = "Machine Design (Robotic Circuit Imprinter Board)"
-	desc = "Печатная плата впечатывающего устройства корпуса робототехники."
+	desc = "Печатная плата принтера схем отдела робототехники."
 	id = "circuit_imprinter_robotic"
 	build_path = /obj/item/circuitboard/machine/circuit_imprinter/department/science/robotic
 	category = list("Production Machinery")
@@ -172,7 +172,7 @@
 
 /datum/design/board/synth_constructor
 	name = "Machine Design (Synthetic Constructor Board)"
-	desc = "Плата для синтетического конструктора."
+	desc = "Печатная плата сборщика синтетиков."
 	id = "synth_constructor"
 	build_path = /obj/item/circuitboard/machine/synth_constructor
 	category = list("Research Machinery")
@@ -180,7 +180,7 @@
 
 /datum/design/board/explosive_compressor
 	name = "Explosive Compressor (Machine Board)"
-	desc = "Печатная плата взрывного компрессора, используемая для сжатия исходного материала в готовые ядра аномалии."
+	desc = "Печатная плата взрывного компрессора, сжимающего сырые ядра аномалий до готового состояния."
 	id = "explosive_compressor"
 	build_path = /obj/item/circuitboard/machine/explosive_compressor
 	category = list("Research Machinery")

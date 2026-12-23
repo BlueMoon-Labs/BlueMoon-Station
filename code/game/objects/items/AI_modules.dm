@@ -557,7 +557,7 @@ AI MODULES
 
 /obj/item/ai_module/syndicate // This one doesn't inherit from ion boards because it doesn't call ..() in transmitInstructions. ~Miauw
 	name = "Hacked AI Module"
-	desc = "Модуль ИИ для взлома дополнительных законов в ИИ."
+	desc = "Модуль для внедрения дополнительных законов в ИИ путём взлома."
 	laws = list("")
 
 /obj/item/ai_module/syndicate/attack_self(mob/user)
@@ -586,7 +586,7 @@ AI MODULES
 
 /obj/item/ai_module/toyAI // -- Incoming //No actual reason to inherit from ion boards here, either. *sigh* ~Miauw
 	name = "toy AI"
-	desc = "Маленькая игрушечная модель ИИ ядра с реальным законом загрузки!" //Note: subtle tell
+	desc = "Маленькая игрушечная модель ядра ИИ с настоящей функцией загрузки законов!" //Note: subtle tell
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "AI"
 	laws = list("")

@@ -2,7 +2,7 @@
 
 /obj/structure/pole
 	name = "stripper pole"
-	desc = "Столб, прикрепленный к потолку и полу, используется для демонстрации товаров компании."
+	desc = "Пилон, закреплённый между полом и потолком, чтобы демонстрировать окружающим свои прелести."
 	icon = 'modular_splurt/icons/obj/pole.dmi'
 	icon_state = "pole"
 	density = TRUE

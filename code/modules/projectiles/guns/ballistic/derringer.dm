@@ -69,7 +69,7 @@
 
 /obj/item/gun/ballistic/derringer/traitor
 	name = "\improper .357 Syndicate Derringer"
-	desc = "Легко скрываемый дерригер, если бы не ярко-красный и черный цвета. Использует патроны .357."
+	desc = "Дерринджер, который было бы легко скрыть, если бы не ярко-красная и чёрная расцветка. Использует патроны .357."
 	icon_state = "derringer_syndie"
 	mag_type = /obj/item/ammo_box/magazine/internal/derringer/a357
 

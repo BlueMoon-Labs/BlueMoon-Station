@@ -61,7 +61,7 @@
 
 /obj/item/clothing/head/hasturhood
 	name = "hastur's hood"
-	desc = "Это <i> невыразимо стильный </i>."
+	desc = "Это <i>невыразимо</i> стильно."
 	icon_state = "hasturhood"
 	flags_inv = HIDEHAIR
 	flags_cover = HEADCOVERSEYES
@@ -85,7 +85,7 @@
 
 /obj/item/clothing/head/cueball
 	name = "cueball helmet"
-	desc = "Большой безликий белый шар, предназначенный для ношения на голове. Как ты вообще видишь эту штуку?"
+	desc = "Большой гладкий белый шар для ношения на голове. Как в этой штуке вообще можно что-то видеть?"
 	icon_state = "cueball"
 	item_state="cueball"
 	flags_cover = HEADCOVERSEYES|HEADCOVERSMOUTH
@@ -127,7 +127,7 @@
 
 /obj/item/clothing/head/rabbitears
 	name = "rabbit ears"
-	desc = "В них вы будете выглядеть бесполезным и пойдет только на пользу вашей сексуальной привлекательности."
+	desc = "В них вы будете выглядеть так, будто ни на что не годитесь, кроме соблазнения окружающих."
 	icon_state = "bunny"
 	dynamic_hair_suffix = ""
 	dog_fashion = /datum/dog_fashion/head/rabbit
@@ -196,7 +196,7 @@
 
 /obj/item/clothing/head/bearpelt
 	name = "bear pelt hat"
-	desc = "Нечеткий."
+	desc = "Пушистая."
 	alternate_screams = RUSSIAN_SCREAMS
 	icon_state = "bearpelt"
 	item_state = "bearpelt"
@@ -232,7 +232,7 @@
 	name = "sombrero"
 	icon_state = "sombrero"
 	item_state = "sombrero"
-	desc = "Вы можете практически попробовать фиесту."
+	desc = "Праздник почти можно ощутить на вкус."
 	flags_inv = HIDEEARS
 
 	dog_fashion = /datum/dog_fashion/head/sombrero
@@ -251,7 +251,7 @@
 	name = "shamebrero"
 	icon_state = "shamebrero"
 	item_state = "shamebrero"
-	desc = "Если он включен, он никогда не отключается."
+	desc = "Раз наденешь — больше не снимешь."
 
 	dog_fashion = null
 
@@ -409,7 +409,7 @@
 
 /obj/item/clothing/head/hotel
 	name = "Telegram cap"
-	desc = "Ярко-красная кепка предупреждает персонал отеля. Или люди, которые хотят быть поющими телеграммами"
+	desc = "Ярко-красная шапочка персонала отеля. Или тех, кто хочет доставлять поющие телеграммы."
 	icon_state = "telegram"
 	dog_fashion = /datum/dog_fashion/head/telegram
 
@@ -441,13 +441,13 @@
 
 /obj/item/clothing/head/cowboyhat/white
 	name = "white cowboy hat"
-	desc = "Белая ковбойская шляпа, идеально подходящая для повседневного владельца ранчо."
+	desc = "Белая ковбойская шляпа, идеально подходящая обычному владельцу ранчо."
 	icon_state = "cowboyhat_white"
 	item_state= "cowboyhat_white"
 
 /obj/item/clothing/head/cowboyhat/pink
 	name = "pink cowboy hat"
-	desc = "Розовый ковбой? больше похоже на ковбойскую шляпу, только не будь кроликом с пряжкой."
+	desc = "Розовая ковбойская шляпа? Скорее для ковбойши. Только не превращайся в охотницу за звёздами родео."
 	icon_state = "cowboyhat_pink"
 	item_state= "cowboyhat_pink"
 
@@ -474,7 +474,7 @@
 	icon_state = "squatter_hat"
 	item_state = "squatter_hat"
 	alternate_screams = RUSSIAN_SCREAMS
-	desc = "Цика блять."
+	desc = "Сука блядь."
 
 /obj/item/clothing/head/russobluecamohat
 	name = "russian blue camo beret"
@@ -503,7 +503,7 @@
 
 /obj/item/clothing/head/maid
 	name = "maid headband"
-	desc = "Горничная в Китае."
+	desc = "Сделано горничной в Китае."
 	icon_state = "maid"
 	item_state = "maid"
 	dynamic_hair_suffix = ""

@@ -36,7 +36,7 @@ Difficulty: Normal
 
 /mob/living/simple_animal/hostile/megafauna/hierophant
 	name = "hierophant"
-	desc = "Массивная металлическая дубинка, которая висит в воздухе, словно ожидая. Он заставит вас танцевать в его такт."
+	desc = "Массивная металлическая дубина, зависшая в воздухе, словно в ожидании. Она заставит вас плясать под свой ритм."
 	health = 3000
 	maxHealth = 3000
 	attack_verb_continuous = "clubs"

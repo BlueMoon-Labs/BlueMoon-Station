@@ -1,11 +1,11 @@
 /obj/item/reagent_containers/food/drinks/bottle/blank/vampire_bottle
 	name = "Vampire Delight"
-	desc = "Чтобы насытить клыкастых господ и джентльменов."
+	desc = "Чтобы насытить клыкастых дам и господ."
 	list_reagents = list(/datum/reagent/blood/fancy = 90)
 
 /obj/item/reagent_containers/food/drinks/bottle/blank/syrup_bottle
 	name = "Syrup Bottle"
-	desc = "В кулинарии сироп представляет собой приправу, которая представляет собой густую вязкую жидкость, состоящую в основном из раствора сахара в воде, содержащую большое количество растворенных сахаров, но имеющую небольшую склонность к отложению кристаллов."
+	desc = "В кулинарии сироп — густая вязкая добавка, состоящая преимущественно из раствора сахара в воде. Несмотря на высокое содержание сахаров, они почти не кристаллизуются."
 	icon = 'modular_bluemoon/icons/obj/drinks.dmi'
 	icon_state = "common_syrop_b"
 	volume = 40
@@ -60,7 +60,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/blank/syrup_bottle/semen
 	name = "Semen Syrup Bottle"
-	desc = "Сперма превратилась в сироп. Суккубы их любят!"
+	desc = "Сперма, превращённая в сироп. Суккубы его обожают!"
 	icon_state = "cum_syrop_b"
 	list_reagents = list(/datum/reagent/consumable/semen/syrup = 40)
 
@@ -72,37 +72,37 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/blank/syrup_bottle/cactus
 	name = "Cactus Syrup Bottle"
-	desc = "Сироп кактуса мастерски воссоздает волнующий вкус этого всемирно известного растения. Этот сироп с цветочным ароматом и ароматом станет прекрасным дополнением к коктейлям, безалкогольным напиткам, газированным напиткам и многому другому. Будьте смелыми и попробуйте!"
+	desc = "Кактусовый сироп мастерски воссоздаёт волнующий вкус этого всемирно известного растения. Его цветочные вкус и аромат прекрасно дополнят обычные и безалкогольные коктейли, газировку и многое другое. Осмельтесь попробовать!"
 	icon_state = "cactus_syrop_b"
 	list_reagents = list(/datum/reagent/consumable/sugar/syrup/cactus = 40)
 
 /obj/item/reagent_containers/food/drinks/bottle/blank/syrup_bottle/mint
 	name = "Mint Syrup Bottle"
-	desc = "Этот простой мятный сироп сделан из листьев свежей мяты, сахара и воды, чтобы создать мятный свежий сладкий сироп, который придаст освежающую нотку коктейлям, коктейлям, глазури для выпечки и замороженным десертам."
+	desc = "Этот простой сладкий сироп готовят из свежих листьев мяты, сахара и воды. Он придаёт освежающую мятную нотку обычным и безалкогольным коктейлям, глазури для выпечки и замороженным десертам."
 	icon_state = "mint_syrop_b"
 	list_reagents = list(/datum/reagent/consumable/sugar/syrup/mint = 40)
 
 /obj/item/reagent_containers/food/drinks/bottle/blank/syrup_bottle/orange
 	name = "Orange Syrup Bottle"
-	desc = "На вкус этот апельсиновый сироп точно такой же, как и звучит – сладкий, шелковистый апельсиновый сироп – идеальное количество цитрусовых, идеальное количество сахара и идеальный поцелуй масла."
+	desc = "Вкус этого апельсинового сиропа точно соответствует названию: сладкий, шелковистый, с идеальным количеством цитрусовых, сахара и лёгкой ноткой сливочного масла."
 	icon_state = "orange_syrop_b"
 	list_reagents = list(/datum/reagent/consumable/sugar/syrup/orange = 40)
 
 /obj/item/reagent_containers/food/drinks/bottle/blank/syrup_bottle/saltcaramel
 	name = "Saltcaramel Syrup Bottle"
-	desc = "Декаданс карамели в сочетании с добавлением соли создает удивительное вкусовое сочетание. Соленая карамель придает вкусную соленую сладость фирменным коктейлям, горячим и холодным латте, капучино и кофейным напиткам."
+	desc = "Роскошная карамель с добавлением соли создаёт удивительное сочетание вкусов. Солёная карамель придаёт восхитительную солоноватую сладость фирменным коктейлям, горячим и холодным латте, капучино и другим кофейным напиткам."
 	icon_state = "saltcaramel_syrop_b"
 	list_reagents = list(/datum/reagent/consumable/sugar/syrup/saltcaramel = 40)
 
 /obj/item/reagent_containers/food/drinks/bottle/blank/syrup_bottle/vanilla
 	name = "Vanilla Syrup Bottle"
-	desc = "Ничто не сравнится с оригиналом. Вдохновленный премиальным ванильным вкусом, он чистый, чистый и кремовый. И это получается вкусно каждый раз, когда вы его добавляете."
+	desc = "Ничто не сравнится с оригиналом. Вдохновлённый первоклассной ванилью, этот сироп обладает чистым, нежным сливочным вкусом. Куда ни добавь — всегда вкусно."
 	icon_state = "vanila_syrop_b"
 	list_reagents = list(/datum/reagent/consumable/sugar/syrup/vanilla = 40)
 
 /obj/item/reagent_containers/food/drinks/bottle/blank/syrup_bottle/watermelon
 	name = "Watermelon Syrup Bottle"
-	desc = "Сочный и сладкий арбуз — любимое блюдо для летнего пикника, которое теперь доступно круглый год. Используйте наш арбузный сироп, чтобы освежить газированные напитки, напитки, чай и экзотические коктейли."
+	desc = "Сочный и сладкий арбуз — любимое лакомство на летнем пикнике, теперь доступное круглый год. Наш арбузный сироп освежит газировку, напитки с ледяной крошкой, чай и экзотические коктейли."
 	icon_state = "watermelon_syrop_b"
 	list_reagents = list(/datum/reagent/consumable/sugar/syrup/watermelon = 40)
 

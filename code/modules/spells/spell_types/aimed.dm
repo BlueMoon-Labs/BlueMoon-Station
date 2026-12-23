@@ -128,7 +128,7 @@
 
 /obj/effect/proc_holder/spell/aimed/spell_cards
 	name = "Spell Cards"
-	desc = "Горячие карты скорострельного самонаведения. Изгоните своих врагов своей мистической силой!"
+	desc = "Скорострельный поток раскалённых самонаводящихся карт. Сразите врагов их мистической силой!"
 	school = "evocation"
 	charge_max = 50
 	clothes_req = NONE

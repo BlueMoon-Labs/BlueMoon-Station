@@ -659,7 +659,7 @@
 
 /obj/item/clothing/head/hardhat/pumpkinhead/jaqc
 	name = "Jacq o' latern"
-	desc = "Жаклин, фонарь! Кажется, ты не можешь от этого избавиться."
+	desc = "Жаклин-о'-Латерн! Похоже, от неё не избавиться."
 	icon_state = "hardhat0_pumpkin_j"
 	item_state = "hardhat0_pumpkin_j"
 	hat_type = "pumpkin_j"
@@ -716,7 +716,7 @@
 	name = "potion"
 	icon = 'icons/obj/halloween_items.dmi'
 	icon_state = "jacq_potion"
-	desc = "Зелье со странной смесью внутри. Будьте осторожны, ведь если его бросить, он взрывается облаком дыма, как Жаклин."
+	desc = "Зелье со странной смесью внутри. Осторожно: если бросить его, оно взорвётся облаком дыма, как Жаклин."
 
 /obj/item/reagent_containers/potion_container/Initialize(mapload)
 	.=..()

@@ -157,7 +157,7 @@
 	update_icon()
 
 /obj/structure/closet/crate/internals
-	desc = "Ящик для внутренних дел."
+	desc = "Ящик с дыхательным оборудованием."
 	name = "internals crate"
 	icon_state = "o2crate"
 
@@ -275,7 +275,7 @@
 	icon_state = "engi_e_crate"
 
 /obj/structure/closet/crate/rcd
-	desc = "Ящик для хранения УЗО."
+	desc = "Ящик для хранения РСУ."
 	name = "\improper RCD crate"
 	icon_state = "engi_crate"
 

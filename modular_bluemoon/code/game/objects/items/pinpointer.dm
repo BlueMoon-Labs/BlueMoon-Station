@@ -6,7 +6,7 @@ GLOBAL_LIST_INIT(possible_squad_leader_first_names, list(\
 
 /obj/item/pinpointer/squad
 	name = "squad tracker"
-	desc = "Портативное устройство слежения, которое определяет местонахождение лидера. <b>SQUAD, НА МЕНЯ!</b>"
+	desc = "Портативное устройство слежения, которое определяет местонахождение лидера. <b>ОТРЯД, КО МНЕ!</b>"
 	icon_state = "pinpointer_syndicate"
 	item_state = "pinpointer_black"
 	var/leader = null
@@ -98,7 +98,7 @@ GLOBAL_LIST_INIT(possible_squad_leader_first_names, list(\
 
 /datum/design/squad_tracker
 	name = "Squad Tracker"
-	desc = "Портативное устройство слежения, которое определяет местонахождение лидера. <b>SQUAD, НА МЕНЯ!</b>"
+	desc = "Портативное устройство слежения, которое определяет местонахождение лидера. <b>ОТРЯД, КО МНЕ!</b>"
 	id = "squad_tracker"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 3000, /datum/material/glass = 1500, /datum/material/gold = 200)

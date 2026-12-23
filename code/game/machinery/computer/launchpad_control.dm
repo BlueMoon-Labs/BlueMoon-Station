@@ -1,6 +1,6 @@
 /obj/machinery/computer/launchpad
 	name = "launchpad control console"
-	desc = "Используется для телепортации объектов на стартовую площадку и обратно."
+	desc = "Используется для телепортации объектов на телепортационную платформу и обратно."
 	icon_screen = "teleport"
 	icon_keyboard = "teleport_key"
 	circuit = /obj/item/circuitboard/computer/launchpad_console

@@ -1,7 +1,7 @@
 //ifak base nahui
 /obj/item/storage/ifak
 	name = "\improper Security First-Aid Kit"
-	desc = "Индивидуальная травматологическая аптечка, содержащая необходимое жизненно необходимое средство. Предназначен для солдат и сотрудников службы безопасности."
+	desc = "Индивидуальная травматологическая аптечка с жизненно необходимыми средствами первой помощи. Предназначена для солдат и сотрудников службы безопасности."
 	icon_state = "ifak"
 	item_state = "ifak"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'

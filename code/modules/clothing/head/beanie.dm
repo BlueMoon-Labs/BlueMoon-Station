@@ -70,7 +70,7 @@
 
 /obj/item/clothing/head/beanie/durathread
 	name = "durathread beanie"
-	desc = "Шапка изготовлена из дюратрида, ее эластичные волокна обеспечивают некоторую защиту владельцу."
+	desc = "Шапка из дюраткани. Её прочные волокна обеспечивают владельцу некоторую защиту."
 	icon_state = "beaniedurathread"
 	armor_type = /datum/armor/durathread_headwear
 

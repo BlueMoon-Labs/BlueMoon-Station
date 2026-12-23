@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/aoe_turf/conjure/mime_wall
 	name = "Invisible Wall"
-	desc = "Представление мима трансмутирует в физическую реальность."
+	desc = "Представление мима воплощается в физической реальности."
 	school = "mime"
 	panel = "Mime"
 	summon_type = list(/obj/effect/forcefield/mime)
@@ -132,7 +132,7 @@
 
 /obj/effect/proc_holder/spell/targeted/touch/mimerope
 	name = "Invisible Rope"
-	desc = "Сформируйте невидимую веревку, чтобы связать людей или сбить с толку людей."
+	desc = "Создайте невидимую верёвку, чтобы связывать людей или ставить им подножки."
 	school = "mime"
 	panel = "Mime"
 	invocation_type = "emote"

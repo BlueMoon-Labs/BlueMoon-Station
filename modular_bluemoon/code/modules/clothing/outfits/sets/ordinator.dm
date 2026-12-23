@@ -1,7 +1,7 @@
 // Тут содержатся все вещи Ординаторов Трибунала
 /obj/item/clothing/under/syndicate/ordinator
 	name = "tribunal enlisted uniform"
-	desc = "Стандартная униформа Трибунала Ординатора НаноТрейзен."
+	desc = "Стандартная униформа ординаторов Трибунала НаноТрейзен."
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniforms.dmi'
 	mutantrace_variation = STYLE_DIGITIGRADE|USE_TAUR_CLIP_MASK|STYLE_NO_ANTHRO_ICON
@@ -12,7 +12,7 @@
 
 /obj/item/clothing/under/syndicate/ordinator/leader
 	name = "tribunal officer uniform"
-	desc = "Стандартная униформа Трибунала Ординатора НаноТрейзен. Этот весь покрыт золотыми полосками."
+	desc = "Стандартная униформа ординаторов Трибунала НаноТрейзен. Эта вся покрыта золотыми полосками."
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniforms.dmi'
 	icon_state = "ordinatorLT"
@@ -63,7 +63,7 @@
 
 /obj/item/clothing/head/helmet/knight/ordinator
 	name = "tribunal ordinator helmet"
-	desc = "Стандартный шлем, который носят координаторы Трибунала. Кража оборудования Трибунала карается смертной казнью."
+	desc = "Стандартный шлем ординаторов Трибунала. Кража снаряжения Трибунала карается смертью."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
 	mutantrace_variation = STYLE_MUZZLE|STYLE_NO_ANTHRO_ICON

@@ -20,7 +20,7 @@
 
 /datum/design/board/holopad
 	name = "Machine Design (AI Holopad Board)"
-	desc = "Плата для голопада."
+	desc = "Плата голографической площадки."
 	id = "holopad"
 	build_path = /obj/item/circuitboard/machine/holopad
 	category = list ("Misc. Machinery")
@@ -46,7 +46,7 @@
 
 /datum/design/board/recharger
 	name = "Machine Design (Weapon Recharger Board)"
-	desc = "Схема зарядного устройства для оружия."
+	desc = "Печатная плата зарядного устройства для оружия."
 	id = "recharger"
 	materials = list(/datum/material/glass = 1000, /datum/material/gold = 2000)
 	build_path = /obj/item/circuitboard/machine/recharger
@@ -63,7 +63,7 @@
 
 /datum/design/board/donksofttoyvendor
 	name = "Machine Design (Donksoft Toy Vendor Board)"
-	desc = "Печатная плата для продавца игрушек Donksoft."
+	desc = "Печатная плата торгового автомата с игрушками Donksoft."
 	id = "donksofttoyvendor"
 	build_path = /obj/item/circuitboard/machine/vending/donksofttoyvendor
 	category = list ("Misc. Machinery")
@@ -87,7 +87,7 @@
 
 /datum/design/board/reagentgrinder
 	name = "Machine Design (All-In-One Grinder)"
-	desc = "Печатная плата универсальной шлифовальной машины."
+	desc = "Печатная плата универсального измельчителя."
 	id = "reagentgrinder"
 	build_path = /obj/item/circuitboard/machine/reagentgrinder
 	category = list ("Medical Machinery")
@@ -111,7 +111,7 @@
 
 /datum/design/board/cell_charger
 	name = "Machine Design (Cell Charger Board)"
-	desc = "Печатная плата зарядного устройства."
+	desc = "Печатная плата зарядного устройства для аккумуляторов."
 	id = "cell_charger"
 	build_path = /obj/item/circuitboard/machine/cell_charger
 	category = list ("Engineering Machinery")
@@ -119,7 +119,7 @@
 
 /datum/design/board/cell_charger_multi
 	name = "Machine Design (Multi-Cell Charger Board)"
-	desc = "Печатная плата многоэлементного зарядного устройства."
+	desc = "Печатная плата зарядного устройства для нескольких аккумуляторов."
 	id = "multi_cell_charger"
 	build_path = /obj/item/circuitboard/machine/cell_charger_multi
 	category = list ("Engineering Machinery")
@@ -127,7 +127,7 @@
 
 /datum/design/board/vr_sleeper
 	name = "Machine Design (VR Sleeper Board)"
-	desc = "Печатная плата для спального места VR."
+	desc = "Печатная плата капсулы виртуальной реальности."
 	id = "vr_sleeper"
 	build_path = /obj/item/circuitboard/machine/vr_sleeper
 	departmental_flags = DEPARTMENTAL_FLAG_ALL
@@ -143,7 +143,7 @@
 
 /datum/design/board/vendatray
 	name = "Machine Design (Vend-A-Tray)"
-	desc = "Витрина со сканером ID-карты. Используйте свой идентификатор для покупки содержимого."
+	desc = "Витрина со считывателем ID-карт. Используйте свою ID-карту для покупки содержимого."
 	id = "vendatray"
 	build_path = /obj/item/circuitboard/machine/vendatray
 	category = list ("Misc. Machinery")
@@ -151,7 +151,7 @@
 
 /datum/design/board/autoylathe
 	name = "Machine Design (Autoylathe)"
-	desc = "Плата для автолата."
+	desc = "Плата автолата для изготовления игрушек."
 	id = "autoylathe"
 	build_path = /obj/item/circuitboard/machine/autolathe/toy
 	departmental_flags = DEPARTMENTAL_FLAG_ALL

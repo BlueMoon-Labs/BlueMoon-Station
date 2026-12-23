@@ -238,7 +238,7 @@
 
 /obj/structure/fermenting_barrel/black_powder
 	name = "gunpowder barrel"
-	desc = "Большая деревянная бочка для хранения пороха. Вам понадобится что-то из этого, чтобы зарядить пушки."
+	desc = "Большая деревянная бочка с порохом. Возьмите отсюда порох для заряжания пушек."
 	var/mob/living/last_attacker
 
 /obj/structure/fermenting_barrel/black_powder/Initialize(mapload)
@@ -349,7 +349,7 @@
 
 /obj/item/storage/belt/iron_tasset
 	name = "tasseted iron belt"
-	desc = "Тонкий кожаный ремень, украшенный множеством железных сегментов и дополнительно укрепленный кисточками рифленой кирасы."
+	desc = "Добротный кожаный пояс, обшитый железными сегментами и дополнительно усиленный набедренными щитками рифлёной кирасы."
 	icon_state = "irontasset"
 	item_state = "irontasset"
 	mob_overlay_icon = 'icons/mob/clothing/belt.dmi'
@@ -369,7 +369,7 @@
 
 /obj/item/storage/belt/gold_tasset
 	name = "tasseted gold belt"
-	desc = "Тонкий кожаный ремень, украшенный множеством стальных сегментов и дополнительно укрепленный кисточками рифленой кирасы."
+	desc = "Добротный кожаный пояс, обшитый стальными сегментами и дополнительно усиленный набедренными щитками рифлёной кирасы."
 	icon_state = "goldtasset"
 	item_state = "goldtasset"
 	mob_overlay_icon = 'icons/mob/clothing/belt.dmi'

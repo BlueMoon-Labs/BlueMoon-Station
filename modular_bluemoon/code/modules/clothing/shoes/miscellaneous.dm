@@ -16,7 +16,7 @@
 
 /obj/item/clothing/shoes/polyflats
 	name = "Polychromic flat shoes"
-	desc = "Квартиры."
+	desc = "Туфли на плоской подошве."
 	icon = 'modular_bluemoon/icons/obj/clothing/shoes.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/shoes.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/shoes_digi.dmi'

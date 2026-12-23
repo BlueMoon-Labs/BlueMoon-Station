@@ -9,7 +9,7 @@
 /obj/machinery/telecomms/receiver
 	name = "subspace receiver"
 	icon_state = "broadcast receiver"
-	desc = "Эта машина имеет тарелкообразную форму и зеленую подсветку. Он предназначен для обнаружения и обработки подкосмической радиоактивности."
+	desc = "Машина в форме тарелки с зелёными индикаторами. Предназначена для обнаружения и обработки подпространственных радиосигналов."
 	density = TRUE
 	use_power = IDLE_POWER_USE
 	idle_power_usage = 30

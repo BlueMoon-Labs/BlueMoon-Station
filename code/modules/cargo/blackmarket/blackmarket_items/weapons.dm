@@ -3,7 +3,7 @@
 
 /datum/blackmarket_item/weapon/bear_trap
 	name = "Bear Trap"
-	desc = "Верните уборщика в его собственную игру с помощью этого доступного набора для розыгрышей."
+	desc = "Отомстите уборщику его же методами с помощью этого недорогого набора для розыгрышей."
 	item = /obj/item/restraints/legcuffs/beartrap
 	price_min = 300
 	price_max = 550
@@ -13,7 +13,7 @@
 /datum/blackmarket_item/weapon/shotgun_dart
 	name = "Shotgun Dart"
 	desc = "Эти удобные дротики можно наполнить любым химикатом и стрелять из дробовика! \
-	Разыграйте своих друзей, застрелив их смехом! \
+	Разыграйте друзей, выстрелив в них порцией смеха! \
 	Не рекомендуется для коммерческого использования."
 	item = /obj/item/ammo_casing/shotgun/dart
 	price_min = 10
@@ -24,7 +24,7 @@
 
 /datum/blackmarket_item/weapon/bone_spear
 	name = "Bone Spear"
-	desc = "Настоящее племенное копье, сделанное из настоящих костей! Кража любой ценой, особенно если ты пещерный человек."
+	desc = "Подлинное племенное копьё из настоящих костей! Выгодная покупка за любые деньги, особенно если ты пещерный человек."
 	item = /obj/item/spear/bonespear
 	price_min = 200
 	price_max = 300
@@ -51,7 +51,7 @@
 
 /datum/blackmarket_item/weapon/derringer
 	name = ".38 Derringer"
-	desc = "Компактная безопасность! Теперь премиум!"
+	desc = "Компактная защита! Теперь по завышенной цене!"
 	item = /obj/item/gun/ballistic/derringer
 	price_min = 500
 	price_max = 1500

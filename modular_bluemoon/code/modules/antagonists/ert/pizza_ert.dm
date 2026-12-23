@@ -43,12 +43,12 @@
 
 /obj/item/clothing/under/pizza
 	name = "Dogginos Employee Uniform"
-	desc = "Стандартный выпуск знаменитой пиццерии Dogginos, основанной собаками."
+	desc = "Стандартная униформа знаменитой сети пиццерий Dogginos, основанной собаками."
 	icon_state = "dominos"
 
 /obj/item/clothing/head/pizza
 	name = "Dogginos Manager Hat"
-	desc = "Похоже на то, что носил бы генерал Солнца."
+	desc = "Похоже на то, что носил бы генерал Солнечной Федерации."
 	icon_state = "dominosleader"
 
 /datum/outfit/ert/pizza_ert //da pizza for you and me

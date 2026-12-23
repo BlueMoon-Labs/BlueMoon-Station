@@ -230,7 +230,7 @@
 
 /obj/item/restraints/handcuffs/milker
 	name = "chair cuffs"
-	desc = "Толстая металлическая манжета для фиксации рук."
+	desc = "Массивный металлический наруч для фиксации рук."
 	lefthand_file = null
 	righthand_file = null
 	breakouttime = 45 SECONDS

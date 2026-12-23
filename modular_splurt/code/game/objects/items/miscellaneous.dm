@@ -153,12 +153,12 @@
 
 /obj/item/clothing/accessory/badge/holo
 	name = "security holo badge"
-	desc = "Более футуристический значок с жестким светом."
+	desc = "Более футуристичный значок из твёрдого света."
 	icon_state = "security_badge_holo"
 
 /obj/item/clothing/accessory/badge/deputy
 	name = "security deputy badge"
-	desc = "Блестящий серебряный значок для депутатов Сил безопасности."
+	desc = "Блестящий серебряный значок для помощников службы безопасности."
 	icon_state = "security_badge_deputy"
 
 /datum/design/sec_badge
@@ -173,7 +173,7 @@
 
 /datum/design/dep_badge
 	name = "Deputy Badge"
-	desc = "Блестящий значок для сотрудников Сил безопасности."
+	desc = "Блестящий значок для помощников службы безопасности."
 	id = "dep_badge"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 200, /datum/material/silver = 100)
@@ -221,7 +221,7 @@
 
 /obj/item/choice_beacon/box/plushie/deluxe
 	name = "Deluxe choice box (plushie)"
-	desc =  "Используя силу квантовой запутанности, эта коробка содержит пять раз каждый плюш, пока ее не откроют!"
+	desc =  "Благодаря квантовой запутанности эта коробка содержит по пять экземпляров каждой плюшевой игрушки — до тех пор, пока её не откроют!"
 	var/uses = 5
 
 /obj/item/choice_beacon/box/plushie/deluxe/examine(mob/user)

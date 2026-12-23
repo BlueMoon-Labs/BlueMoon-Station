@@ -232,7 +232,7 @@
 
 /obj/item/disk/holodisk
 	name = "holorecord disk"
-	desc = "Сохраняет рекордер голокаллов."
+	desc = "Хранит записи голографических звонков."
 	icon_state = "holodisk"
 	obj_flags = UNIQUE_RENAME
 	custom_materials = list(/datum/material/iron = 100, /datum/material/glass = 100)
@@ -386,7 +386,7 @@
 
 /obj/item/disk/holodisk/donutstation/whiteship
 	name = "Blackbox Print-out #DS024"
-	desc = "Голодиск, содержащий последнюю жизнеспособную запись черного ящика DS024."
+	desc = "Голодиск с последней читаемой записью чёрного ящика DS024."
 	preset_image_type = /datum/preset_holoimage/engineer/ce
 	preset_record_text = {"
 	NAME Geysr Shorthalt

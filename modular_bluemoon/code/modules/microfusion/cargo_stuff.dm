@@ -90,7 +90,7 @@
 
 /obj/item/storage/box/microfusion_cells
 	name = "microfusion cell container"
-	desc = "Ящик для запасных микрофузионных клеток."
+	desc = "Ящик для запасных микрофузионных энергоячеек."
 	icon = 'modular_bluemoon/code/modules/microfusion/icons/microfusion_cells.dmi'
 	icon_state = "microfusion_box"
 	illustration = null

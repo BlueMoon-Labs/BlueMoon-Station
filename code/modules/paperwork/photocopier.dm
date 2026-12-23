@@ -673,14 +673,14 @@ GLOBAL_LIST_INIT(paper_blanks, init_paper_blanks())
 
 /// Subtype of photocopier that is free to use.
 /obj/machinery/photocopier/gratis
-	desc = "Делает те же важные документы, но его можно использовать бесплатно! Лучший вид бесплатного."
+	desc = "Выполняет ту же важную бумажную работу, но пользоваться им можно бесплатно! Лучшая разновидность халявы."
 
 /*
  * Toner cartridge
  */
 /obj/item/toner
 	name = "toner cartridge"
-	desc = "Небольшой и легкий картридж с тонером НаноТрейзен ValueBrand. Подходит как для копировальных аппаратов, так и для автомаляров."
+	desc = "Небольшой лёгкий картридж с тонером НаноТрейзен ValueBrand. Подходит для копировальных аппаратов и автоматических покрасочных устройств."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "tonercartridge"
 	grind_results = list(/datum/reagent/iodine = 40, /datum/reagent/iron = 10)
@@ -693,14 +693,14 @@ GLOBAL_LIST_INIT(paper_blanks, init_paper_blanks())
 
 /obj/item/toner/large
 	name = "large toner cartridge"
-	desc = "Здоровенный картридж тонера НаноТрейзен ValueBrand. Подходит как для копировальных аппаратов, так и для автомаляров."
+	desc = "Увесистый картридж с тонером НаноТрейзен ValueBrand. Подходит для копировальных аппаратов и автоматических покрасочных устройств."
 	grind_results = list(/datum/reagent/iodine = 90, /datum/reagent/iron = 10)
 	charges = 25
 	max_charges = 25
 
 /obj/item/toner/extreme
 	name = "extremely large toner cartridge"
-	desc = "Зачем КОМУ-ТО ТАКОЕ МНОГО ТОНЕРА?"
+	desc = "Зачем КОМУ-ТО СТОЛЬКО ТОНЕРА?"
 	charges = 200
 	max_charges = 200
 

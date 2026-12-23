@@ -47,7 +47,7 @@
 
 /obj/structure/curtain/goliath
 	name = "goliath curtain"
-	desc = "Потому что племенам тоже нужна конфиденциальность."
+	desc = "Потому что дикарям тоже нужно уединение."
 	icon = 'modular_splurt/icons/obj/structures/bathroom.dmi'
 	icon_state = "goliath_curtain_open"
 	color = null //Default color, didn't bother hardcoding other colors, mappers can and should easily change it.

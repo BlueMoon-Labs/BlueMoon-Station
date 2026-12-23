@@ -164,7 +164,7 @@
 
 /obj/item/integrated_circuit/input/slime_scanner
 	name = "slime_scanner"
-	desc = "Очень маленькая версия ксенобиоанализатора. Это позволяет машине знать все необходимые свойства слизи. Выходной список мутаций неассоциативен."
+	desc = "Миниатюрный ксенобиологический анализатор. Позволяет устройству узнать все необходимые свойства слайма. Выходной список мутаций неассоциативный."
 	icon_state = "medscan_adv"
 	complexity = 12
 	inputs = list("target" = IC_PINTYPE_REF)
@@ -271,7 +271,7 @@
 
 /obj/item/integrated_circuit/input/gene_scanner
 	name = "gene scanner"
-	desc = "Эта схема будет сканировать целевое растение на наличие признаков и генов-реагентов. Вывод неассоциативен."
+	desc = "Эта схема сканирует признаки и гены выработки реагентов у выбранного растения. Выходной список неассоциативный."
 	extended_desc = "This allows the machine to scan plants in trays for reagent and trait genes. \
 			It can only scan plants, not seeds or fruits."
 	inputs = list(
@@ -309,8 +309,8 @@
 
 /obj/item/integrated_circuit/input/examiner
 	name = "examiner"
-	desc = "Это небольшая система машинного зрения. Он может возвращать имя, описание, расстояние, относительные координаты \
-	, общее количество реагентов, максимальное количество реагентов, плотность и непрозрачность объекта, на который ссылаются."
+	desc = "Небольшая система машинного зрения. Возвращает имя, описание, расстояние, \
+	относительные координаты, общее и максимально возможное количество реагентов, плотность и непрозрачность объекта по ссылке."
 	icon_state = "video_camera"
 	complexity = 6
 	inputs = list(
@@ -410,7 +410,7 @@
 
 /obj/item/integrated_circuit/input/turfscan
 	name = "tile analyzer"
-	desc = "Эта схема может анализировать содержимое отсканированного газона и читать буквы на газоне."
+	desc = "Эта схема анализирует содержимое отсканированной клетки и читает надписи на ней."
 	icon_state = "video_camera"
 	complexity = 5
 	inputs = list(
@@ -458,8 +458,8 @@
 
 /obj/item/integrated_circuit/input/local_locator
 	name = "local locator"
-	desc = "Это необходимо для некоторых устройств, которым требуется ссылка на цель для воздействия. Этот тип находит только что-то \
-	, на котором находится машина, содержащая это."
+	desc = "Нужно устройствам, которым требуется ссылка на цель для воздействия. Эта версия находит только того, \
+	кто держит сборку с этой схемой."
 	inputs = list()
 	outputs = list("located ref"		= IC_PINTYPE_REF,
 					"is ground"			= IC_PINTYPE_BOOLEAN,
@@ -523,7 +523,7 @@
 	complexity = 6
 	name = "list advanced locator"
 	desc = "Это необходимо для некоторых устройств, которым требуется список имен для цели, на которую можно воздействовать. Этот тип обнаруживает нечто \
-	, находящееся в заданном радиусе до 8 метров. Вывод неассоциативен. Ввод будет учитывать только ассоциативные ключи."
+	, находящееся в заданном радиусе до 8 метров. Вывод неассоциативный. Если входной список ассоциативный, учитываются только его ключи."
 	extended_desc = "The first pin requires a list of the kinds of objects that you want the locator to acquire. It will locate nearby objects by name and description, \
 	and will then provide a list of all found objects which are similar. \
 	The second pin is a radius."
@@ -795,7 +795,7 @@
 
 /obj/item/integrated_circuit/input/ntnet_advanced
 	name = "Low level NTNet transreceiver"
-	desc = "Позволяет отправлять и получать сообщения через NTNet по протоколу пакетной передачи данных. Обеспечивает расширенный контроль над содержимым сообщений и сигнализацией. Необходимо использовать ассоциативные списки. Выводит ассоциативный список. Имеет более низкую скорость передачи, чем обычные каналы NTNet, из-за повышенной сложности обработки данных."
+	desc = "Позволяет отправлять и получать сообщения через NTNet по протоколу пакетной передачи данных. Обеспечивает расширенный контроль над содержимым сообщений и сигналами. Необходимо использовать ассоциативные списки. Выводит ассоциативный список. Передаёт данные медленнее обычных схем NTNet из-за более сложной обработки данных."
 	extended_desc = "Data can be sent or received using the second pin on each side, \
 	When a message is received, the second activation pin will pulse whatever is connected to it. \
 	Pulsing the first activation pin will send a message; when the send succeeds, the third activation pin pulses. \
@@ -973,7 +973,7 @@
 
 /obj/item/integrated_circuit/input/obj_scanner
 	name = "scanner"
-	desc = "Сканирует и получает ссылки на любые объекты, используемые в сборке."
+	desc = "Сканирует и получает ссылки на любые предметы, которыми воздействуют на сборку."
 	extended_desc = "If the 'put down' pin is set to true, the assembly will take the scanned object from your hands to its location. \
 	Useful for interaction with the grabber. The scanner only works using the help intent."
 	icon_state = "recorder"
@@ -1386,7 +1386,7 @@
 
 /obj/item/integrated_circuit/input/anomaly_scanner
 	name = "anomaly scanner"
-	desc = "Небольшой анализатор аномалий, достаточно точно выдает частоту, но может ошибиться с кодом. Оно будет равно случайному числу в радиусе 10 цифр от искомого числа."
+	desc = "Небольшой анализатор аномалий. Точно определяет частоту, но может ошибиться с кодом: выдаёт случайное число, отличающееся от правильного не более чем на 10."
 	complexity = 12
 	inputs = list("target" = IC_PINTYPE_REF)
 	outputs = list(

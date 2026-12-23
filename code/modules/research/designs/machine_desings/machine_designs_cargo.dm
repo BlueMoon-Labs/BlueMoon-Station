@@ -27,7 +27,7 @@
 
 /datum/design/board/bitrunning_rewards_vendor
 	name = "Machine Design (Bitrunning Supplies Console)"
-	desc = "Печатная плата консоли управления побитовыми источниками питания."
+	desc = "Печатная плата консоли снабжения битраннеров."
 	id = "bitrunning_rewards_vendor"
 	build_path = /obj/item/circuitboard/computer/order_console/bitrunning
 	category = list("Cargo Machinery")
@@ -43,7 +43,7 @@
 
 /datum/design/board/mining_equipment_vendor
 	name = "Machine Design (Mining Rewards Vender Board)"
-	desc = "Печатная плата для продавца вознаграждений за добычу полезных ископаемых."
+	desc = "Печатная плата автомата шахтёрских наград."
 	id = "mining_equipment_vendor"
 	build_path = /obj/item/circuitboard/machine/mining_equipment_vendor
 	category = list ("Cargo Machinery")
@@ -67,7 +67,7 @@
 
 /datum/design/board/ore_redemption
 	name = "Machine Design (Ore Redemption Board)"
-	desc = "Печатная плата машины по выкупу руды."
+	desc = "Печатная плата приёмника руды."
 	id = "ore_redemption"
 	build_path = /obj/item/circuitboard/machine/ore_redemption
 	category = list ("Cargo Machinery")

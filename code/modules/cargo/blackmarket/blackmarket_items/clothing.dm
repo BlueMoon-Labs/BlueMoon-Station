@@ -3,7 +3,7 @@
 
 /datum/blackmarket_item/clothing/ninja_mask
 	name = "Space Ninja Mask"
-	desc = "Помимо того, что он кислотный, лавовый, огнеупорный и его трудно сбить с кого-то, сам по себе он не делает ничего особенного."
+	desc = "Не боится кислоты, лавы и огня, и её трудно снять с владельца. Сама по себе больше ничем особенным не примечательна."
 	item = /obj/item/clothing/mask/gas/space_ninja
 	price_min = 200
 	price_max = 500
@@ -12,7 +12,7 @@
 
 /datum/blackmarket_item/clothing/durathread_vest
 	name = "Durathread Vest"
-	desc = "Не позволяйте им говорить вам, что это \", как асбест \" или \". Убрано с рынка по соображениям безопасности. \". В этом может быть разница между усилением и возмездием."
+	desc = "Не верьте тем, кто говорит, что это \"вроде асбеста\" или что его \"сняли с продажи из соображений безопасности\". С ним вы сможете дать сдачи, вместо того чтобы быть избитым."
 	item = /obj/item/clothing/suit/armor/vest/durathread
 	price_min = 200
 	price_max = 400
@@ -30,7 +30,7 @@
 
 /datum/blackmarket_item/clothing/full_spacesuit_set
 	name = "Nanotrasen Branded Spacesuit Box"
-	desc = "Несколько коробок скафандров \"Old Style\" упали с кузова космического грузовика."
+	desc = "Несколько коробок со скафандрами \"старого образца\" случайно выпали из космического грузовика."
 	item = /obj/item/storage/box
 	price_min = 1500
 	price_max = 4000
@@ -57,7 +57,7 @@
 
 /datum/blackmarket_item/clothing/earmuffs
 	name = "Earmuffs"
-	desc = "Защитите свои драгоценные уши от светошумовых гранат с помощью этого удобного устройства."
+	desc = "Защитите свои драгоценные уши от светошумовых гранат СБ с помощью этого удобного устройства."
 	item = /obj/item/clothing/ears/earmuffs
 	price_min = 100
 	price_max = 200

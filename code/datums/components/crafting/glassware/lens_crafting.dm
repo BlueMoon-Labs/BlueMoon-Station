@@ -2,7 +2,7 @@
 
 /obj/item/glasswork/glass_base/lens
 	name = "optical lens"
-	desc = "Стеклянная линза. Бесполезно само по себе, но может оказаться полезным при создании чего-то целенаправленного."
+	desc = "Стеклянная линза. Сама по себе бесполезна, но пригодится при изготовлении чего-нибудь, требующего фокусировки."
 	icon = 'icons/obj/glass_ware.dmi'
 	icon_state = "glass_optics"
 
@@ -37,7 +37,7 @@
 
 /obj/item/glasswork/glass_base/laserpointer_shell_2
 	name = "near-complete laser pointer assembly"
-	desc = "Корпус лазерной указки с конденсатором и линзой внутри. Его нужно скрутить вместе."
+	desc = "Корпус лазерной указки с конденсатором и линзой внутри. Осталось закрепить всё винтами."
 	icon_state = "laser_wire"
 	icon_state = "laser_case"
 	next_step = /obj/item/laser_pointer/blue/handmade
@@ -68,7 +68,7 @@
 
 /obj/item/glasswork/glass_base/glasses_frame_1
 	name = "glasses frame"
-	desc = "Пара плохо собранных очков только с одной линзой. Хотя вы, вероятно, могли бы добавить второй самостоятельно."
+	desc = "Небрежно собранные очки с одной линзой. Впрочем, вторую вы наверняка сможете вставить самостоятельно."
 	icon = 'icons/obj/glass_ware.dmi'
 	icon_state = "frames_1"
 	next_step = /obj/item/glasswork/glass_base/glasses_frame_2
@@ -83,7 +83,7 @@
 
 /obj/item/glasswork/glass_base/glasses_frame_2
 	name = "glasses frame"
-	desc = "Пара наспех собранных неприспособленных очков с целыми обеими линзами. Используйте отвертку, чтобы установить их."
+	desc = "Наспех собранные, ещё не подогнанные очки с двумя целыми линзами. Подгоните их отвёрткой."
 	icon = 'icons/obj/glass_ware.dmi'
 	icon_state = "frames_2"
 	next_step = /obj/item/glasswork/glasses
@@ -97,6 +97,6 @@
 
 /obj/item/glasswork/glasses
 	name = "handmade glasses"
-	desc = "Пара плохо собранных очков, явно изготовленных кем-то, не имеющим квалификации в изготовлении очков. Они размазаны, некрасивы и даже вам не подходят. Хотя, возможно, они стоят денег."
+	desc = "Плохо собранные очки, явно изготовленные кем-то без малейшего опыта. Заляпанные, уродливые и даже не подходят вам по размеру. Впрочем, возможно, за них что-нибудь дадут."
 	icon = 'icons/obj/glass_ware.dmi'
 	icon_state = "frames_2"

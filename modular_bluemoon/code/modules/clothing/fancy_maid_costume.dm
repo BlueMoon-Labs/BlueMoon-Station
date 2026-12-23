@@ -1,6 +1,6 @@
 /obj/item/clothing/under/costume/fancy_maid
 	name = "fancy maid costume"
-	desc = "Горничная в Китае."
+	desc = "Сделано в Китае. Горничная — тоже."
 	icon = 'modular_bluemoon/icons/obj/clothing/fancy_maid_costume.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/fancy_maid_costume_worn.dmi'
 	icon_state = "fancy_maid_costume"
@@ -15,7 +15,7 @@
 
 /obj/item/clothing/gloves/fancy_maid_arm_covers
 	name = "fancy maid arm covers"
-	desc = "Разноцветные перчатки горничной!"
+	desc = "Перчатки горничной с настраиваемой расцветкой!"
 	icon = 'modular_bluemoon/icons/obj/clothing/fancy_maid_costume.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/fancy_maid_costume_worn.dmi'
 	icon_state = "fancy_maid_arm_covers"
@@ -28,7 +28,7 @@
 
 /obj/item/clothing/neck/fancy_maid_neck_cover
 	name = "fancy maid neck cover"
-	desc = "Шейка для костюма горничной, от нее слегка пахнет разочарованием."
+	desc = "Воротничок для костюма горничной, от него слегка пахнет разочарованием."
 	icon = 'modular_bluemoon/icons/obj/clothing/fancy_maid_costume.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/fancy_maid_costume_worn.dmi'
 	icon_state = "fancy_maid_neck_cover"

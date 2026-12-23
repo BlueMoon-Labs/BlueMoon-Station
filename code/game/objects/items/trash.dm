@@ -3,7 +3,7 @@
 	icon = 'icons/obj/janitor.dmi'
 	lefthand_file = 'icons/mob/inhands/misc/food_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/misc/food_righthand.dmi'
-	desc = "Это чушь."
+	desc = "Это мусор."
 	w_class = WEIGHT_CLASS_TINY
 	resistance_flags = FLAMMABLE
 
@@ -73,7 +73,7 @@
 	resistance_flags = NONE
 
 /obj/item/trash/plate/alt
-	desc = "Еще немного провала осталось. К сожалению, до сих пор просто мусор..."
+	desc = "На дне ещё осталось немного соуса. К сожалению, это всё равно просто мусор..."
 	icon_state = "plate1"
 
 /obj/item/trash/pistachios

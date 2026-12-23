@@ -21,7 +21,7 @@
 /obj/item/reagent_containers/food/snacks/grown/berries
 	seed = /obj/item/seeds/berry
 	name = "bunch of berries"
-	desc = "Питательный!"
+	desc = "Питательно!"
 	icon_state = "berrypile"
 	gender = PLURAL
 	filling_color = "#FF00FF"
@@ -98,7 +98,7 @@
 /obj/item/reagent_containers/food/snacks/grown/berries/glow
 	seed = /obj/item/seeds/berry/glow
 	name = "bunch of glow-berries"
-	desc = "Питательный!"
+	desc = "Питательно!"
 	icon_state = "glowberrypile"
 	filling_color = "#7CFC00"
 	foodtype = FRUIT
@@ -109,7 +109,7 @@
 // Cherries
 /obj/item/seeds/cherry
 	name = "pack of cherry pits"
-	desc = "Осторожно, чтобы не сломать один зуб... Это будут ямки."
+	desc = "Осторожно, не сломайте зуб о косточку... Вот уж косточка преткновения."
 	icon_state = "seed-cherry"
 	species = "cherry"
 	plantname = "Cherry Tree"
@@ -167,7 +167,7 @@
 //Cherry Bulbs
 /obj/item/seeds/cherry/bulb
 	name = "pack of cherry bulb pits"
-	desc = "Блестящая вишня."
+	desc = "Светящийся сорт вишни."
 	icon_state = "seed-cherrybulb"
 	species = "cherrybulb"
 	plantname = "Cherry Bulb Tree"
@@ -213,7 +213,7 @@
 /obj/item/reagent_containers/food/snacks/grown/grapes
 	seed = /obj/item/seeds/grape
 	name = "bunch of grapes"
-	desc = "Питательный!"
+	desc = "Питательно!"
 	icon_state = "grapes"
 	filling_color = "#FF1493"
 	bitesize_mod = 2
@@ -228,7 +228,7 @@
 // Green Grapes
 /obj/item/seeds/grape/green
 	name = "pack of green grape seeds"
-	desc = "Из этих семян вырастают зеленые виноградные лозы."
+	desc = "Из этих семян вырастают лозы зелёного винограда."
 	icon_state = "seed-greengrapes"
 	species = "greengrape"
 	plantname = "Green-Grape Vine"
@@ -248,7 +248,7 @@
 // Strawberry
 /obj/item/seeds/strawberry
 	name = "pack of strawberry seeds"
-	desc = "Из этих семян вырастают клубничные лозы."
+	desc = "Из этих семян вырастают кустики клубники."
 	icon_state = "seed-strawberry"
 	species = "strawberry"
 	plantname = "Strawberry Vine"

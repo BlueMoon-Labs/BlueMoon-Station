@@ -80,7 +80,7 @@
 
 /obj/item/integrated_circuit/converter/ref2text
 	name = "reference to string"
-	desc = "Эта схема может преобразовать ссылку на что-то другое в строку, в частности, имя этой ссылки."
+	desc = "Эта схема преобразует ссылку на объект в строку с именем этого объекта."
 	icon_state = "ref-string"
 	inputs = list("input" = IC_PINTYPE_REF)
 	outputs = list("output" = IC_PINTYPE_STRING)
@@ -118,7 +118,7 @@
 
 /obj/item/integrated_circuit/converter/refdecode
 	name = "reference decoder"
-	desc = "Эта схема может преобразовать закодированное задание в фактическое задание."
+	desc = "Эта схема преобразует закодированную ссылку в настоящую ссылку."
 	icon_state = "ref-string"
 	inputs = list("input" = IC_PINTYPE_STRING)
 	outputs = list("output" = IC_PINTYPE_REF)
@@ -153,7 +153,7 @@
 
 /obj/item/integrated_circuit/converter/uppercase
 	name = "uppercase string converter"
-	desc = "ЭТО ПРИВЕДЕТ К ВЫВОДУ СТРОКИ В ПРОПИСНЫХ РЕГИСТРАХ."
+	desc = "ПРЕОБРАЗУЕТ ВСЕ БУКВЫ СТРОКИ В ПРОПИСНЫЕ."
 	icon_state = "uppercase"
 	inputs = list("input" = IC_PINTYPE_STRING)
 	outputs = list("output" = IC_PINTYPE_STRING)
@@ -504,7 +504,7 @@
 
 /obj/item/integrated_circuit/converter/hsv2hex
 	name = "hsv to hexadecimal"
-	desc = "Эта схема может преобразовывать цвет HSV (оттенок, насыщенность и значение) в шестнадцатеричный цвет RGB."
+	desc = "Эта схема преобразует цвет HSV (оттенок, насыщенность, яркость) в шестнадцатеричный цвет RGB."
 	extended_desc = "The first pin controls tint (0-359), the second pin controls how intense the tint is (0-255), and the third controls how bright the tint is (0 for black, 127 for normal, 255 for white)."
 	icon_state = "hsv-hex"
 	inputs = list(

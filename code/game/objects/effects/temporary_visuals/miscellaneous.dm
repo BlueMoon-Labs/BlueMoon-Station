@@ -142,7 +142,7 @@
 
 /obj/effect/temp_visual/bsa_splash
 	name = "\improper Bluespace energy wave"
-	desc = "Массивная, пульсирующая волна энергии синего пространства, быстро истощающая себя в тот момент, когда она покидает концентрированный луч света."
+	desc = "Массивная колышущаяся волна блюспейс-энергии, стремительно рассеивающаяся за пределами сосредоточенного луча света."
 	icon = 'icons/effects/beam_splash.dmi'
 	icon_state = "beam_splash_l"
 	layer = ABOVE_ALL_MOB_LAYER

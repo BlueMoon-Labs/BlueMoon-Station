@@ -11,7 +11,7 @@
 
 /datum/design/spraycan_bluespace
 	name = "Bluespace Spray Can"
-	desc= "Баллончик с технологией блюспейс, который также способен изменять цвет естественного светового излучения распыляемого объекта."
+	desc= "Баллончик с блюспейс-технологией, способный также менять цвет собственного свечения окрашиваемого объекта."
 	id = "spraycan_bluespace"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 2250, /datum/material/glass = 2250, /datum/material/bluespace = 500)

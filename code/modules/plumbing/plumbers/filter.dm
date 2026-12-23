@@ -1,7 +1,7 @@
 ///chemical plumbing filter. If it's not filtered by left and right, it goes straight.
 /obj/machinery/plumbing/filter
 	name = "chemical filter"
-	desc = "Химический фильтр для фильтрации химикатов. Левый и правый выходы выглядят с точки зрения входного порта."
+	desc = "Химический фильтр для фильтрации химикатов. Левый и правый выходы, судя по всему, указаны при взгляде со стороны входного порта."
 	icon_state = "filter"
 	density = FALSE
 

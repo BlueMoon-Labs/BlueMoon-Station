@@ -36,7 +36,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/carrot
 	name = "carrot cake"
-	desc = "Любимая пустыня одного болвана-ваббита. Не ложь."
+	desc = "Любимый десерт одного известного к'олика-п'оказника. Не ложь."
 	icon_state = "carrotcake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/carrot
 	slices_num = 5
@@ -56,7 +56,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/brain
 	name = "brain cake"
-	desc = "Мягкая штука для торта."
+	desc = "Мягкая штуковина, похожая на торт."
 	icon_state = "braincake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/brain
 	slices_num = 5
@@ -77,7 +77,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/cheese
 	name = "cheese cake"
-	desc = "ОПАСНО дрянной."
+	desc = "ОПАСНО сырный."
 	icon_state = "cheesecake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/cheese
 	slices_num = 5
@@ -101,7 +101,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/cheese
 	name = "cheese cake slice"
-	desc = "Кусочек чистого веселья."
+	desc = "Кусочек чистого сыронаслаждения."
 	icon_state = "cheesecake_slice"
 	filling_color = "#FFFACD"
 	tastes = list("cake" = 4, "cream cheese" = 3)
@@ -241,7 +241,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/slimecake
 	name = "slime cake slice"
-	desc = "Кусочек торта-слизи."
+	desc = "Кусочек слаймового торта."
 	icon_state = "slimecake_slice"
 	filling_color = "#00FFFF"
 	tastes = list("cake" = 5, "sweetness" = 1, "slime" = 1)
@@ -317,7 +317,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/pound_cake
 	name = "pound cake"
-	desc = "Сгущенный торт, созданный для быстрого насыщения людей."
+	desc = "Плотный торт, созданный для быстрого насыщения."
 	icon_state = "pound_cake"
 	slices_num = 7 //Its meant to feed the party
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/pound_cake_slice
@@ -327,7 +327,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/pound_cake_slice
 	name = "pound cake slice"
-	desc = "Кусочек сгущенного торта, созданный для того, чтобы быстро насытить людей."
+	desc = "Кусочек плотного торта, созданного для быстрого насыщения."
 	icon_state = "pound_cake_slice"
 	filling_color = "#00FFFF"
 	tastes = list("cake" = 5, "sweetness" = 5, "batter" = 1)
@@ -335,7 +335,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/hardware_cake
 	name = "hardware cake"
-	desc = "Торт, сделанный из электронных досок, из которого просачивается кислота..."
+	desc = "Торт из электронных плат, из которого сочится кислота..."
 	icon_state = "hardware_cake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/hardware_cake_slice
 	bonus_reagents = list(/datum/reagent/toxin/acid = 15, /datum/reagent/oil = 15)
@@ -352,7 +352,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/vanilla_cake
 	name = "vanilla cake"
-	desc = "Ванильный торт с глазурью."
+	desc = "Торт с ванильной глазурью."
 	icon_state = "vanillacake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/vanilla_slice
 	bonus_reagents = list(/datum/reagent/consumable/sugar = 15, /datum/reagent/consumable/vanilla = 15)
@@ -361,7 +361,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/vanilla_slice
 	name = "vanilla cake slice"
-	desc = "Кусочек ванильного торта."
+	desc = "Кусочек торта с ванильной глазурью."
 	icon_state = "vanillacake_slice"
 	filling_color = "#00FFFF"
 	tastes = list("cake" = 1, "sugar" = 1, "vanilla" = 10)
@@ -403,7 +403,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/cake/trumpet
 	name = "spaceman's cake"
-	desc = "Матовый торт «Труба космонавта»."
+	desc = "Торт с глазурью из «трубы космонавта»."
 	icon_state = "trumpetcake"
 	slice_path = /obj/item/reagent_containers/food/snacks/cakeslice/trumpet
 	bonus_reagents = list(/datum/reagent/medicine/polypyr = 15, /datum/reagent/consumable/cream = 5, /datum/reagent/consumable/nutriment/vitamin = 5, /datum/reagent/consumable/berryjuice = 5)
@@ -413,7 +413,7 @@
 
 /obj/item/reagent_containers/food/snacks/cakeslice/trumpet
 	name = "spaceman's cake"
-	desc = "Матовый торт «Труба космонавта»."
+	desc = "Торт с глазурью из «трубы космонавта»."
 	icon_state = "trumpetcakeslice"
 	filling_color = "#7A3D80"
 	tastes = list("cake" = 4, "violets" = 2, "jam" = 2)

@@ -111,7 +111,7 @@
 
 /obj/structure/shuttle/engine/propulsion/burst
 	name = "burst engine"
-	desc = "Двигатель, который выпускает большой взрыв блюспейса, приводит его в движение."
+	desc = "Двигатель, выпускающий мощный блюспейс-всплеск для создания тяги."
 
 /obj/structure/shuttle/engine/propulsion/burst/cargo
 	state = ENGINE_UNWRENCHED
@@ -128,7 +128,7 @@
 /obj/structure/shuttle/engine/router
 	name = "engine router"
 	icon_state = "router"
-	desc = "Перенаправляется вокруг заряженных частиц в конструкциях двигателя."
+	desc = "Перенаправляет потоки заряженных частиц внутри конструкции двигателя."
 
 /obj/structure/shuttle/engine/large
 	name = "engine"

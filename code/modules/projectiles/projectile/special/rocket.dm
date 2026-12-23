@@ -83,7 +83,7 @@ among other potential differences. This granularity is helpful for things like t
 
 /obj/item/broken_missile
 	name = "\improper broken missile"
-	desc = "Ракета, которая не взорвалась. Хвост сломался, и его больше нельзя использовать."
+	desc = "Неразорвавшаяся ракета. Хвостовая часть сломана, повторное использование совершенно невозможно."
 	icon = 'icons/obj/projectiles.dmi'
 	icon_state = "missile_broken"
 	w_class = WEIGHT_CLASS_TINY

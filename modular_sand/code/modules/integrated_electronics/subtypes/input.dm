@@ -137,7 +137,7 @@
 
 /obj/item/integrated_circuit/input/quick_button
 	name = "quick button"
-	desc = "Кнопка, с помощью которой можно быстро активировать пин-код."
+	desc = "Кнопка, с помощью которой можно быстро активировать контакт схемы."
 	extended_desc = "This circuit adds a button to the assembly that can be easily accessed while the machine is being held. \
 		<br>\"grant access to\" can be used to grant access to this button to internal pAIs or MMIs."
 	can_be_asked_input = FALSE // Does not summon an input box.

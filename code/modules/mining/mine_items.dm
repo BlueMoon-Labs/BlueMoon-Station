@@ -96,7 +96,7 @@
 
 /obj/machinery/computer/shuttle/mining
 	name = "Mining Shuttle Console"
-	desc = "Раньше вызывал и отправлял шахтерский шаттл."
+	desc = "Используется для вызова и отправки шахтёрского шаттла."
 	req_access = list(ACCESS_MINING)
 	circuit = /obj/item/circuitboard/computer/mining_shuttle
 	shuttleId = "mining"
@@ -106,7 +106,7 @@
 
 /obj/machinery/computer/shuttle/mining/common
 	name = "Lavaland Shuttle Console"
-	desc = "Раньше вызывал и отправлял шаттл в Лавалэнд."
+	desc = "Используется для вызова и отправки шаттла Лаваленда."
 	req_access = list()
 	circuit = /obj/item/circuitboard/computer/mining_shuttle/common
 	shuttleId = "mining_shuttle_common"
@@ -123,6 +123,6 @@
 /**********************Mining car (Crate like thing, not the rail car)**************************/
 
 /obj/structure/closet/crate/miningcar
-	desc = "Шахтерская машина. Этот не работает на рельсах, его нужно тащить."
+	desc = "Шахтёрская вагонетка. Она не ездит по рельсам, её нужно тащить."
 	name = "Mining car (not for rails)"
 	icon_state = "miningcar"

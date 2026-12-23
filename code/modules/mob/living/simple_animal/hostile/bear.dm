@@ -53,7 +53,7 @@
 /mob/living/simple_animal/hostile/bear/Hudson
 	name = "Hudson"
 	gender = MALE
-	desc = "Напуганный преступник, этот парень несет плохие новости." //I'm sorry...
+	desc = "Грозный преступник. С этим медведем шутки плохи." //I'm sorry...
 
 /mob/living/simple_animal/hostile/bear/snow
 	name = "space polar bear"
@@ -65,7 +65,7 @@
 
 /mob/living/simple_animal/hostile/bear/russian
 	name = "combat bear"
-	desc = "Свирепый бурый медведь, украшенный броней, красная звезда с желтым контуром украшает наплечник."
+	desc = "Свирепый бурый медведь, закованный в броню. Его наплечник украшает красная звезда с жёлтым контуром."
 	icon_state = "combatbear"
 	icon_living = "combatbear"
 	icon_dead = "combatbear_dead"
@@ -86,8 +86,8 @@
 
 /obj/item/bear_armor
 	name = "pile of bear armor"
-	desc = "Разбросанная куча частей доспехов разной формы, подходящих для медведя, немного клейкой ленты и пилочки для ногтей. Сырая инструкция \
-		a написана на обратной стороне одной из пластинок на русском языке. Это кажется ужасной идеей."
+	desc = "Куча бронепластин разной формы, подогнанных под медведя, немного клейкой ленты и пилочка для ногтей. Кое-как составленная инструкция \
+		написана по-русски на обратной стороне одной из пластин. Затея кажется ужасной."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "bear_armor_upgrade"
 

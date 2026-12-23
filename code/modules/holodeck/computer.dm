@@ -21,7 +21,7 @@
 /obj/machinery/computer/holodeck
 	name = "holodeck control console"
 	idle_sleeps = FALSE // own periodic work in process(); must not doze off via the parent typing-indicator path
-	desc = "Компьютер, используемый для управления ближайшей голодекой."
+	desc = "Компьютер для управления ближайшим голодеком."
 	icon_screen = "holocontrol"
 	idle_power_usage = 10
 	active_power_usage = 50

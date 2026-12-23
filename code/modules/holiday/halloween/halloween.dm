@@ -365,7 +365,7 @@
 
 /datum/uplink_item/stealthy_weapons/crossbow/candy
 	name = "Candy Corn Crossbow"
-	desc = "Стандартный миниатюрный энергетический арбалет, в котором с помощью проектора жесткого света преобразуются болты в сладкую кукурузу. Счастливого Хэллоуина!"
+	desc = "Стандартный миниатюрный энергетический арбалет, в котором проектор твёрдого света превращает болты в кукурузные конфеты. Счастливого Хэллоуина!"
 	category = "Holiday"
 	item = /obj/item/gun/energy/kinetic_accelerator/crossbow/halloween
 	surplus = 0
@@ -373,7 +373,7 @@
 
 /datum/uplink_item/device_tools/emag/hack_o_lantern
 	name = "Hack-o'-Lantern"
-	desc = "Электронная почта, созданная в честь сезона Хэллоуина. Свеча в комплект не входит."
+	desc = "Эмаг, созданный к Хэллоуину. Свеча в комплект не входит."
 	category = "Holiday"
 	item = /obj/item/card/emag/halloween
 	surplus = 0
@@ -386,7 +386,7 @@
 
 /obj/item/wisp_lantern/pumpkin
 	name = "Pumpkin lantern"
-	desc = "Этот фонарь не дает света, но в нем живет дружелюбный Жак О'Латерн."
+	desc = "Этот фонарь не даёт света, но в нём живёт дружелюбный Жак-о'-Латерн."
 	icon_state = "lantern-on"
 	var/obj/effect/wisp/pumpkin/wisp2
 
@@ -399,7 +399,7 @@
 
 /obj/effect/wisp/pumpkin
 	name = "Friendly pumpkin"
-	desc = "Рад спугнуть вас."
+	desc = "С удовольствием вас напугает."
 	icon = 'icons/obj/clothing/hats.dmi'
 	icon_state = "hardhat1_pumpkin_j"
 	light_range = 5

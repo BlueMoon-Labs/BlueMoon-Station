@@ -1,8 +1,8 @@
 #define CANDLE_LUMINOSITY	2
 /obj/item/candle
 	name = "candle"
-	desc = "В греческом мифе Прометей украл огонь у богов и передал его человечеству \
-		. Драгоценности он оставил себе."
+	desc = "Согласно греческому мифу, Прометей украл огонь у богов и отдал его \
+		человечеству. Драгоценности он оставил себе."
 	icon = 'icons/obj/candle.dmi'
 	icon_state = "candle1"
 	item_state = "candle1"

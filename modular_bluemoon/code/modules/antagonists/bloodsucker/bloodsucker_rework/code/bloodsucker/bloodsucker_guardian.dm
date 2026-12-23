@@ -42,7 +42,7 @@
 /datum/action/cooldown/spell/timestop/guardian
 	name = "Guardian Timestop"
 	desc = "Это заклинание останавливает время для всех, кроме вас и вашего хозяина, \
-		, позволяя вам свободно передвигаться, пока ваши враги и даже снаряды заморожены."
+		позволяя вам свободно передвигаться, пока ваши враги и даже снаряды застыли на месте."
 	cooldown_time = 60 SECONDS
 	spell_requirements = NONE
 	invocation_type = INVOCATION_NONE

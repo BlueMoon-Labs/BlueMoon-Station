@@ -78,7 +78,7 @@
 
 /obj/effect/mob_spawn/human/raider
 	name = "InteQ Raider Sleeper"
-	desc = "Крио-спящий. Выглядит немного измененным. <i>Похоже, его можно уничтожить правильными инструментами...</i>"
+	desc = "Криокапсула. Выглядит немного модифицированной. <i>Похоже, её можно уничтожить подходящими инструментами...</i>"
 	job_description = "InteQ Raider"
 	random = TRUE
 	icon = 'icons/obj/machines/sleeper.dmi'

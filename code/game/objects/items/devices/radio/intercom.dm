@@ -1,6 +1,6 @@
 /obj/item/radio/intercom
 	name = "station intercom"
-	desc = "Поговорите об этом."
+	desc = "Говорите через него."
 	icon_state = "intercom"
 	var/icon_off = "intercom-p"
 	plane = ABOVE_WALL_PLANE
@@ -31,14 +31,14 @@
 
 /obj/item/radio/intercom/prison
 	name = "receive-only intercom"
-	desc = "Станционный интерком. Похоже, его изменили, чтобы он не транслировался."
+	desc = "Станционный интерком. Похоже, его модифицировали, отключив передачу."
 	icon_state = "intercom_prison"
 	icon_off = "intercom_prison-p"
 	prison_radio = TRUE
 
 /obj/item/radio/intercom/syndicate
 	name = "syndicate intercom"
-	desc = "Поговорите об этом."
+	desc = "Поливайте всех грязью через него."
 	icon_state = "intercom_syndicate"
 	icon_off = "intercom_syndicate-p"
 	syndie = TRUE
@@ -208,7 +208,7 @@
 //Created through the autolathe or through deconstructing intercoms. Can be applied to wall to make a new intercom on it!
 /obj/item/wallframe/intercom
 	name = "intercom frame"
-	desc = "Готовый домофон. Просто прижмите его к стене и прикрутите!"
+	desc = "Готовый к установке интерком. Просто приложите его к стене и прикрутите!"
 	icon_state = "intercom"
 	result_path = /obj/item/radio/intercom/unscrewed
 	pixel_shift = 29

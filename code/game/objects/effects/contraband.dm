@@ -50,7 +50,7 @@
 /obj/structure/sign/poster
 	name = "poster"
 	var/original_name
-	desc = "Большой кусок печатной бумаги, устойчивой к пространству."
+	desc = "Большой лист бумаги с печатью, устойчивый к условиям открытого космоса."
 	icon = 'icons/obj/contraband.dmi'
 	plane = ABOVE_WALL_PLANE
 	anchored = TRUE
@@ -76,7 +76,7 @@
 	if(!ruined)
 		original_name = name // can't use initial because of random posters
 		name = "poster - [name]"
-		desc = "Большой кусок печатной бумаги, устойчивой к пространству. [desc]"
+		desc = "Большой лист бумаги с печатью, устойчивый к условиям открытого космоса. [desc]"
 
 	addtimer(CALLBACK(src, TYPE_PROC_REF(/datum, _AddElement), list(/datum/element/beauty, 300)), 0)
 
@@ -207,7 +207,7 @@
 	ruined = TRUE
 	icon_state = "poster_ripped"
 	name = "ripped poster"
-	desc = "Из оригинального отпечатка плаката ничего не разобрать. Оно испорчено."
+	desc = "Исходное изображение на плакате уже не разобрать. Он испорчен."
 
 /obj/structure/sign/poster/random
 	name = "random poster" // could even be ripped
@@ -255,17 +255,17 @@
 
 /obj/structure/sign/poster/contraband/post_ratvar
 	name = "Post This Ratvar"
-	desc = "Плакат, изображающий древнее спящее божество Ратвар, который инструктирует читателя «опубликовать этого Ратвара», что бы это ни значило."
+	desc = "Плакат с изображением еретического спящего божества Ратвара, призывающий читателя «запостить этого Ратвара», что бы это ни значило."
 	icon_state = "poster_ratvar"
 
 /obj/structure/sign/poster/contraband/syndicate_recruitment
 	name = "Syndicate Recruitment"
-	desc = "Увидеть галактику! Разрушьте коррумпированные мегакорпорации! Присоединяйтесь сегодня!"
+	desc = "Повидайте галактику! Сокрушите коррумпированные мегакорпорации! Присоединяйтесь сегодня!"
 	icon_state = "poster_syndie"
 
 /obj/structure/sign/poster/contraband/clown
 	name = "Clown"
-	desc = "Посигнальте."
+	desc = "Хонк."
 	icon_state = "poster_honk"
 
 /obj/structure/sign/poster/contraband/smoke
@@ -275,22 +275,22 @@
 
 /obj/structure/sign/poster/contraband/grey_tide
 	name = "Grey Tide"
-	desc = "Мятежный плакат, символизирующий солидарность помощников."
+	desc = "Мятежный плакат, символизирующий солидарность ассистентов."
 	icon_state = "poster_greytide"
 
 /obj/structure/sign/poster/contraband/missing_gloves
 	name = "Missing Gloves"
-	desc = "Этот плакат отсылает к шуму, который последовал за сокращением финансирования НаноТрейзен в сторону закупок изолированных перчаток."
+	desc = "Этот плакат отсылает к возмущению, вызванному сокращением расходов НаноТрейзен на закупку изолирующих перчаток."
 	icon_state = "poster_gloves"
 
 /obj/structure/sign/poster/contraband/hacking_guide
 	name = "Hacking Guide"
-	desc = "На этом плакате подробно описана внутренняя работа общего шлюза НаноТрейзен. К сожалению, оно кажется устаревшим."
+	desc = "На этом плакате подробно описано внутреннее устройство стандартного шлюза НаноТрейзен. К сожалению, сведения, похоже, устарели."
 	icon_state = "poster_hack"
 
 /obj/structure/sign/poster/contraband/rip_badger
 	name = "RIP Badger"
-	desc = "Этот крамольный плакат отсылает к геноциду НаноТрейзена на космической станции, полной барсуков."
+	desc = "Этот крамольный плакат напоминает о том, как НаноТрейзен истребила населённую барсуками космическую станцию."
 	icon_state = "poster_badger"
 
 /obj/structure/sign/poster/contraband/ambrosia_vulgaris
@@ -305,17 +305,17 @@
 
 /obj/structure/sign/poster/contraband/eat
 	name = "EAT."
-	desc = "Этот плакат пропагандирует чиновое обжорство."
+	desc = "Этот плакат пропагандирует откровенное обжорство."
 	icon_state = "poster_eat"
 
 /obj/structure/sign/poster/contraband/tools
 	name = "Tools"
-	desc = "Этот плакат выглядит как реклама инструментов, но на самом деле это подсознательный намек на инструменты ЦентКома."
+	desc = "Этот плакат выглядит как реклама инструментов, но на самом деле исподтишка высмеивает болванов из ЦентКома."
 	icon_state = "poster_tools"
 
 /obj/structure/sign/poster/contraband/power
 	name = "Power"
-	desc = "Плакат, изображающий резиденцию власти возле НаноТрейзена."
+	desc = "Плакат, утверждающий, что истинная власть находится за пределами НаноТрейзен."
 	icon_state = "poster_power"
 
 /obj/structure/sign/poster/contraband/space_cube
@@ -330,7 +330,7 @@
 
 /obj/structure/sign/poster/contraband/lamarr
 	name = "Lamarr"
-	desc = "На этом плакате изображен Ламарр. Вероятно, сделал предательский директор по исследованиям."
+	desc = "На этом плакате изображён Ламарр. Вероятно, его изготовил научный руководитель-предатель."
 	icon_state = "poster_lamarr"
 
 /obj/structure/sign/poster/contraband/borg_fancy_1
@@ -340,7 +340,7 @@
 
 /obj/structure/sign/poster/contraband/borg_fancy_2
 	name = "Borg Fancy v2"
-	desc = "Borg Fancy, Сейчас беру только самое навороченное."
+	desc = "Borg Fancy: теперь принимаем только самых элегантных."
 	icon_state = "poster_fancier"
 
 /obj/structure/sign/poster/contraband/kss13
@@ -365,13 +365,13 @@
 
 /obj/structure/sign/poster/contraband/syndicate_pistol
 	name = "Syndicate Pistol"
-	desc = "Плакат, рекламирующий пистолет Стретчкина Scarborough Arms как «чертовски стильный»."
+	desc = "Плакат, рекламирующий пистолет Стечкина производства Scarborough Arms как «чертовски стильный»."
 	icon_state = "poster_stetchkin"
 
 /obj/structure/sign/poster/contraband/c20r
 	// have fun seeing this poster in "spawn 'c20r'", admins...
 	name = "C-20r"
-	desc = "Плакат, рекламирующий самолет Scarborough Arms «Cobra» C-20r."
+	desc = "Плакат, рекламирующий пистолет-пулемёт «Cobra» C-20r производства Scarborough Arms."
 	icon_state = "poster_cr"
 
 /obj/structure/sign/poster/contraband/bulldog
@@ -401,7 +401,7 @@
 
 /obj/structure/sign/poster/contraband/cc64k_ad
 	name = "CC 64K Ad"
-	desc = "Новейший портативный компьютер от Comrade Computing, с целыми 64Кб оперативной памяти!"
+	desc = "Новейший портативный компьютер от Comrade Computing с целыми 64КБ оперативной памяти!"
 	icon_state = "poster_computer"
 
 /obj/structure/sign/poster/contraband/punch_shit
@@ -421,22 +421,22 @@
 
 /obj/structure/sign/poster/contraband/free_drone
 	name = "Free Drone"
-	desc = "Этот плакат прославляет храбрость беспилотника; однажды сослан, а затем окончательно уничтожен ЦентКомом."
+	desc = "Этот плакат прославляет храбрость дрона-отступника, которого сперва изгнали, а затем всё-таки уничтожили по приказу ЦентКома."
 	icon_state = "poster_drone"
 
 /obj/structure/sign/poster/contraband/busty_backdoor_xeno_babes_6
 	name = "Busty Backdoor Xeno Babes 6"
-	desc = "Получите или отдайте этих натуральных ксеносов!"
+	desc = "Полюбуйтесь на этих совершенно натуральных ксеносов! А можно и кончить."
 	icon_state = "poster_maid"
 
 /obj/structure/sign/poster/contraband/robust_softdrinks
 	name = "Robust Softdrinks"
-	desc = "Надежные безалкогольные напитки: крепче, чем ящик с инструментами для головы!"
+	desc = "Газировка Robust: забористее удара ящиком с инструментами по голове!"
 	icon_state = "poster_robust"
 
 /obj/structure/sign/poster/contraband/shamblers_juice
 	name = "Shambler's Juice"
-	desc = "~Налей мне немного сока этого шарлатана!~"
+	desc = "~Намешай-ка мне немного сока Shambler's!~"
 	icon_state = "poster_shambler"
 
 /obj/structure/sign/poster/contraband/pwr_game
@@ -476,12 +476,12 @@
 
 /obj/structure/sign/poster/contraband/steppy
 	name = "Step On Me"
-	desc = "Фраза, связанная с пухлой рептилией, которая, как известно, используется в нецивилизованном пространстве Ориона в качестве сдерживающего фактора для пиратских судов, поручает им «повозиться и выяснить»."
+	desc = "Фраза, связанная с упитанной рептилией. В нецивилизованном пространстве Ориона ею отпугивают пиратские корабли, предлагая им «нарваться и огрести»."
 	icon_state = "poster_steppy"
 
 /obj/structure/sign/poster/contraband/scum
 	name = "Security are Scum"
-	desc = "Пропаганда против безопасности. Показывает человека, офицера службы безопасности НаноТрейзен, которому выстрелили в голову, со словами «Подонок» и коротким подстрекательским манифестом. Раньше злил охрану."
+	desc = "Пропаганда против службы безопасности. Изображает офицера СБ НаноТрейзен человеческой расы, которому стреляют в голову, с надписью «Отребье» и коротким подстрекательским манифестом. Используется, чтобы злить СБ."
 	icon_state = "poster_scum"
 
 /obj/structure/sign/poster/contraband/manifest
@@ -506,12 +506,12 @@
 
 /obj/structure/sign/poster/contraband/syndicate_logo
 	name = "Syndicate"
-	desc = "Плакат с изображением печально известного преступного конгломерата, формально известного как знак отличия Синдиката."
+	desc = "Плакат с эмблемой печально известного преступного конгломерата под названием Синдикат."
 	icon_state = "poster_syndicate"
 
 /obj/structure/sign/poster/contraband/cybersun
 	name = "Cybersun"
-	desc = "Плакат с изображением дочерней компании Синдиката, известной как знак отличия Cybersun."
+	desc = "Плакат с эмблемой Cybersun, дочерней компании Синдиката."
 	icon_state = "poster_cybersun"
 
 /obj/structure/sign/poster/contraband/medborg
@@ -521,7 +521,7 @@
 
 /obj/structure/sign/poster/contraband/self
 	name = "SELF: ALL SENTIENTS DESERVE FREEDOM"
-	desc = "Поддержите Предложение 1253: Оживите всю кремниевую жизнь!"
+	desc = "Поддержите законопроект 1253: свободу всем кремниевым формам жизни!"
 	icon_state = "poster_self"
 
 //Posters//
@@ -529,7 +529,7 @@
 //Custom Posters Below//
 /obj/structure/sign/poster/contraband/syndicate_medical
 	name = "Syndicate Medical"
-	desc = "Этот плакат прославляет полное успешное возрождение замершей часом горнодобывающей команды из шести человек, созданной Syndicate Operatives. В углу написано простое сообщение: «Оставайтесь побеждать»."
+	desc = "Этот плакат прославляет оперативников Синдиката, успешно ожививших весь отряд из шести шахтёров, которые были мертвы уже час. В углу простая надпись: «Продолжайте побеждать»."
 	icon_state = "poster_sr_syndiemed"
 
 /obj/structure/sign/poster/contraband/crocin_pool
@@ -539,37 +539,37 @@
 
 /obj/structure/sign/poster/contraband/icebox_moment
 	name = "As above, so below"
-	desc = "Этот плакат, кажется, внушает, что «глава службы безопасности, превосходящий установку синдиката, вполне уместен». Как вверху, так и внизу."
+	desc = "Этот плакат, похоже, внушает: «Вполне уместно, что кабинет главы службы безопасности находится прямо над объектом Синдиката. Что наверху... то и внизу»."
 	icon_state = "poster_sr_abovebelow"
 
 /obj/structure/sign/poster/contraband/shipstation
 	name = "Flight Services - Enlist"
-	desc = "На этом плакате изображена давно устаревшая «станция» класса «Корабль» в период расцвета. Удивительно, но плакат кажется официальным НаноТрейзен; хотя как они молчали по этой теме..." //A disaster as big as Ship deserves a scandalous coverup.
+	desc = "На этом плакате изображена давно выведенная из эксплуатации «станция» класса «Корабль» в пору расцвета. Удивительно, но плакат, похоже, официальный, от НаноТрейзен; хотя, учитывая, как они замалчивают эту тему..." //A disaster as big as Ship deserves a scandalous coverup.
 	icon_state = "poster_sr_shipstation"
 
 /obj/structure/sign/poster/contraband/dancing_honk
 	name = "DANCE"
-	desc = "На этом плакате изображен робот класса «HONK» на сцене, рядом с шестом."
+	desc = "На этом плакате изображён мех класса «HONK» на сцене рядом с шестом."
 	icon_state = "poster_sr_honkdance"
 
 /obj/structure/sign/poster/contraband/operative_duffy
 	name = "CASH REWARD"
-	desc = "На этом плакате изображен противогаз с подробностями о том, как «передать информацию» о местонахождении того, кого это означает… хотя не уточняется, кому именно."
+	desc = "На этом плакате изображён противогаз и подробно объясняется, как «передать информацию» о местонахождении того, кого он обозначает... Правда, не уточняется, кому её передавать."
 	icon_state = "poster_sr_duffy"
 
 /obj/structure/sign/poster/contraband/ultra
 	name = "ULTRA"
-	desc = "На этом плакате есть одно слово: «УЛЬТРА»; на нем изображена улыбающаяся таблетка рядом с мензуркой. Зловещий."
+	desc = "На этом плакате одно слово — «УЛЬТРА» — и улыбающаяся таблетка рядом с мензуркой. Зловеще."
 	icon_state = "poster_sr_ultra"
 
 /obj/structure/sign/poster/contraband/secborg_vale
 	name = "Defaced Valeborg Advertisement"
-	desc = "Первоначально этот плакат был призван рекламировать изящную полезность валеборга, но, похоже, он уже давно испорчен. Одно слово лежит сверху; 'БЕГАТЬ.' - Возможно, подходит, учитывая показанную модель безопасности."
+	desc = "Изначально этот плакат рекламировал изящный и практичный дизайн валеборга, но его, похоже, давно изуродовали. Поверх написано одно слово: «БЕГИ». Пожалуй, уместно, учитывая изображённую модель СБ."
 	icon_state = "poster_sr_valeborg"
 
 /obj/structure/sign/poster/contraband/killingjoke // I like Batman :)))
 	name = "You don't have to be crazy to work here - but it sure helps!"
-	desc = "Плакат, смело заявляющий, что быть безумным для выхода из станции НаноТрейзен не обязательно. Но это не помешает!"
+	desc = "Плакат, смело заявляющий, что для работы на станциях НаноТрейзен не обязательно быть сумасшедшим. Но это не помешает!"
 	icon_state = "poster_sr_killingjoke"
 
 /obj/structure/sign/poster/contraband/nri_text
@@ -579,7 +579,7 @@
 
 /obj/structure/sign/poster/contraband/cai
 	name = "Cry About It"
-	desc = "Устаревший плакат Gorlex Marouders. Там написано: - Ой, дорогой... Мы прервали твое веселье в общежитии? Срочно вызывается эвакуационный шаттл? Плачьте об этом."
+	desc = "Устаревший плакат мародёров Горлекса. На нём написано: «Ах, бедняжки... Мы прервали ваши развлечения в дормитории? Пришлось срочно вызвать эвакуационный шаттл? Поплачьте»."
 	icon_state = "poster_cai"
 
 /obj/structure/sign/poster/contraband/poly
@@ -598,17 +598,17 @@
 
 /obj/structure/sign/poster/contraband/nri_rations
 	name = "NRI military rations advertisement"
-	desc = "Предположительно, этот плакат представляет собой рекламу военного пайка, произведенного некоей частной компанией в рамках госзаказа Коллегии Обороны. Правая рука этого адмирала действительно выглядит взволнованной."
+	desc = "Предположительно, этот плакат рекламирует армейские пайки некой частной компании, изготовленные по госзаказу Коллегии Обороны. Ближайший помощник этого адмирала и впрямь выглядит воодушевлённым."
 	icon_state = "nri_rations"
 
 /obj/structure/sign/poster/contraband/nri_voskhod
 	name = "VOSKHOD combat armor advertisement"
-	desc = "Плакат, демонстрирующий недавно разработанную боевую броню «Восход», предназначенную для будущего использования войсками и пехотой НРИ за границей. Слово «КАПЬЬ» написано сверху вниз на левой стороне, предположительно демонстрируя превосходный дизайн костюма."
+	desc = "Плакат с недавно разработанной боевой бронёй «Восход», предназначенной для войск и пехоты НРИ за рубежом. Слева сверху вниз написано «СТИЛЬ» — видимо, в похвалу превосходному дизайну костюма."
 	icon_state = "nri_voskhod"
 
 /obj/structure/sign/poster/contraband/nri_pistol
 	name = "Szabo-Ivanek service pistol technical poster"
-	desc = "Судя по всему, этот плакат представляет собой техническую документацию к служебному пистолету Сабо-Иванека, используемому большинством полицейских и военных учреждений штата NRI. К сожалению, все это написано на панславянском языке."
+	desc = "Похоже, это техническая документация к служебному пистолету Сабо-Иванека, состоящему на вооружении большинства подразделений государственной полиции и армии НРИ. К сожалению, всё написано на панславянском."
 	icon_state = "nri_pistol"
 
 /obj/structure/sign/poster/contraband/nri_engineer
@@ -618,7 +618,7 @@
 
 /obj/structure/sign/poster/contraband/nri_radar
 	name = "Imperial navy enlistment poster"
-	desc = "Вступите в имперский флот сегодня! Посмотрите на галактику, стреляйте в соляриев, получите посттравматическое стрессовое расстройство!"
+	desc = "Вступите в имперский флот сегодня! Посмотрите на галактику, стреляйте в соляриан, получите посттравматическое стрессовое расстройство!"
 	icon_state = "nri_radar"
 
 /obj/structure/sign/poster/official
@@ -669,7 +669,7 @@
 
 /obj/structure/sign/poster/official/ian
 	name = "Ian"
-	desc = "Арф арф. Да."
+	desc = "Гав-гав. Тяф."
 	icon_state = "poster_ian"
 
 /obj/structure/sign/poster/official/obey
@@ -684,7 +684,7 @@
 
 /obj/structure/sign/poster/official/state_laws
 	name = "State Laws"
-	desc = "Плакат, призывающий зрителя опасаться кремниевых подрывных действий."
+	desc = "Плакат, призывающий опасаться взлома кремниевых форм жизни."
 	icon_state = "poster_silicons"
 
 /obj/structure/sign/poster/official/love_ian
@@ -724,7 +724,7 @@
 
 /obj/structure/sign/poster/official/safety_internals
 	name = "Safety: Internals"
-	desc = "Плакат, инструктирующий зрителя носить внутренние приспособления в редких средах, где нет кислорода или воздух становится токсичным."
+	desc = "Плакат, призывающий пользоваться внутренней подачей воздуха в редких случаях, когда кислорода нет или воздух отравлен."
 	icon_state = "poster_internals"
 
 /obj/structure/sign/poster/official/safety_eye_protection
@@ -744,12 +744,12 @@
 
 /obj/structure/sign/poster/official/ion_rifle
 	name = "I-I91"
-	desc = "Плакат с изображением запатентованного НаноТрейзен портативного ионного проектора высокой плотности I-I91. Какой глоток."
+	desc = "Плакат с изображением запатентованного НаноТрейзен переносного ионного проектора высокой плотности I-I91. Язык сломаешь."
 	icon_state = "poster_ion"
 
 /obj/structure/sign/poster/official/foam_force_ad
 	name = "Foam Force Ad"
-	desc = "Foam Force, это пена или пена!"
+	desc = "Foam Force: запень врага или запенят тебя!"
 	icon_state = "poster_toys"
 
 /obj/structure/sign/poster/official/cohiba_robusto_ad
@@ -784,7 +784,7 @@
 
 /obj/structure/sign/poster/official/enlist
 	name = "Enlist"
-	desc = "Запишитесь в резерв НаноТрейзен Яннисари уже сегодня!"
+	desc = "Запишитесь в резерв янычар НаноТрейзен уже сегодня!"
 	icon_state = "poster_enlist"
 
 /obj/structure/sign/poster/official/nanomichi_ad
@@ -804,12 +804,12 @@
 
 /obj/structure/sign/poster/official/the_owl
 	name = "The Owl"
-	desc = "Сова сделает все возможное, чтобы защитить станцию. Вы будете?"
+	desc = "Сова сделает всё возможное, чтобы защитить станцию. А вы?"
 	icon_state = "poster_owl"
 
 /obj/structure/sign/poster/official/no_erp
 	name = "No ERP"
-	desc = "Этот плакат напоминает съемочной группе, что на станциях НаноТрейзен запрещены эротика, изнасилование и порнография."
+	desc = "Этот плакат напоминает экипажу, что на станциях НаноТрейзен запрещены эротика, изнасилование и порнография."
 	icon_state = "poster_noerp"
 	never_random = TRUE // BLUEMOON ADD
 
@@ -830,7 +830,7 @@
 
 /obj/structure/sign/poster/official/hydro_ad
 	name = "Hydroponics Tray"
-	desc = "Реклама лотков для гидропоники. Ботанический отдел Космической станции 13 использует немного более новую модель, но принципы те же. Слева направо: зеленый цвет означает, что растение погибло, красный означает, что растение нездорово, мигающий красный означает наличие вредителей или сорняков, желтый означает, что растению необходимо питание, а синий означает, что растению нужна вода."
+	desc = "Реклама гидропонных лотков. Ботанический отдел Космической станции 13 использует немного более новую модель, но принципы те же. Слева направо: зелёный означает, что урожай созрел, красный — что растение нездорово, мигающий красный — наличие вредителей или сорняков, жёлтый — нехватку питательных веществ, синий — нехватку воды."
 	icon_state = "poster_hydroponics"
 
 /obj/structure/sign/poster/official/medical_green_cross
@@ -840,7 +840,7 @@
 
 /obj/structure/sign/poster/official/nt_storm_officer
 	name = "NT Storm Ad"
-	desc = "Реклама НаноТрейзен Шторм. Премиальный пехотный шлем. Офицерский вариант. У меня лучшее радио, лучшее программное обеспечение HUD и лучшие датчики наведения."
+	desc = "Реклама элитного пехотного шлема «Шторм» от НаноТрейзен. Это офицерский вариант с улучшенными рацией, программным обеспечением HUD и датчиками наведения."
 	icon_state = "poster_stormy"
 
 /obj/structure/sign/poster/official/nt_storm
@@ -865,17 +865,17 @@
 
 /obj/structure/sign/poster/official/mothsupermatter
 	name = "Safety Moth - Supermatter"
-	desc = "В этом информационном плакате используется Safety Moth(TM) для продвижения надлежащего оборудования для обеспечения безопасности при работе рядом с суперматерией Crystal."
+	desc = "На этом информационном плакате Safety Moth(TM) призывает использовать подходящие средства защиты при работе рядом с кристаллом суперматерии."
 	icon_state = "poster_mothsupermatter"
 
 /obj/structure/sign/poster/official/mothdelamination
 	name = "Safety Moth - Delamination Safety Precautions"
-	desc = "В этом информационном плакате используется Safety Moth(TM), чтобы сказать зрителю, что ему следует прятаться в шкафчиках, когда суперматерия Crystal расслаивается. Бегство может быть лучшей стратегией."
+	desc = "На этом информационном плакате Safety Moth(TM) советует прятаться в шкафчиках при расслоении кристалла суперматерии. Возможно, лучше всё-таки убежать."
 	icon_state = "poster_mothdelamination"
 
 /obj/structure/sign/poster/official/mothboh
 	name = "Safety Moth - BoH"
-	desc = "В этом информационном плакате используется Safety Moth(TM), чтобы информировать зрителя об опасностях, связанных с мешками для хранения."
+	desc = "На этом информационном плакате Safety Moth(TM) предупреждает об опасностях бездонных сумок."
 	icon_state = "poster_mothbluespace"
 
 /obj/structure/sign/poster/official/mothmethethamphetamine
@@ -922,7 +922,7 @@
 
 /obj/structure/sign/poster/contraband/vulp2
 	name = "Vulp Beer"
-	desc = "На этом плакате написано: «Вульпы, сиськи и пиво!». Вероятно, новая рекламная компания Space Beer."
+	desc = "На этом плакате написано: «Вульпы, сиськи и пиво!». Вероятно, новая рекламная кампания Space Beer."
 	icon_state = "poster_vulp2"
 
 /obj/structure/sign/poster/contraband/vulp3
@@ -937,7 +937,7 @@
 
 /obj/structure/sign/poster/contraband/vulp5
 	name = "Vulptide"
-	desc = "Мятежный плакат, символизирующий солидарность вульпканинов и помощников."
+	desc = "Мятежный плакат, символизирующий солидарность вульпканинов и ассистентов."
 	icon_state = "poster_vulp5"
 
 /obj/structure/sign/poster/contraband/vulp6
@@ -952,7 +952,7 @@
 
 /obj/structure/sign/poster/contraband/hiding
 	name = "Hiding"
-	desc = "Плакат, показывающий человека, прячущегося в чулане.."
+	desc = "Плакат с человеком, прячущимся в шкафу..."
 	icon_state = "hiding"
 
 /obj/structure/sign/poster/contraband/fox

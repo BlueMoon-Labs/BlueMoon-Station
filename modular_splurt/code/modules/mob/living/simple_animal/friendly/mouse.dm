@@ -107,7 +107,7 @@
 
 /mob/living/simple_animal/hostile/mouse/mentor
 	name = "mentor mouse"
-	desc = "Полезная розовая мышка! Если оно вас заинтересовало, вам стоит его взять."
+	desc = "Услужливая розовая мышка! Если она проявляет к вам интерес, стоит взять её в руки."
 	icon = 'modular_splurt/icons/mob/animal.dmi'
 	icon_state = "mouse_mentor"
 	icon_living = "mouse_mentor"
@@ -149,7 +149,7 @@
 
 /mob/living/simple_animal/hostile/mouse/admin
 	name = "Admin mouse"
-	desc = "Странная красная мышь. Если оно вас заинтересовало, вам стоит его взять."
+	desc = "Странная красная мышь. Если она проявляет к вам интерес, стоит взять её в руки."
 	icon = 'modular_splurt/icons/mob/animal.dmi'
 	icon_state = "mouse_admin"
 	icon_living = "mouse_admin"

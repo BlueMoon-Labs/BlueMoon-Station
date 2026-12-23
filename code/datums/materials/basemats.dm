@@ -1,7 +1,7 @@
 ///Has no special properties.
 /datum/material/iron
 	name = "iron"
-	desc = "Обычная железная руда часто встречается в осадочных и магматических слоях земной коры."
+	desc = "Обычная железная руда, часто встречающаяся в осадочных и магматических слоях коры."
 	color = "#878687"
 	categories = list(MAT_CATEGORY_ORE = TRUE, MAT_CATEGORY_RIGID = TRUE, MAT_CATEGORY_BASE_RECIPES = TRUE)
 	sheet_type = /obj/item/stack/sheet/metal
@@ -10,7 +10,7 @@
 ///Breaks extremely easily but is transparent.
 /datum/material/glass
 	name = "glass"
-	desc = "Стекло, выкованное плавлением песка."
+	desc = "Стекло, полученное плавлением песка."
 	color = "#88cdf1"
 	alpha = 150
 	categories = list(MAT_CATEGORY_RIGID = TRUE, MAT_CATEGORY_BASE_RECIPES = TRUE)
@@ -62,7 +62,7 @@ Unless you know what you're doing, only use the first three numbers. They're in 
 ///Small force increase, for diamond swords
 /datum/material/diamond
 	name = "diamond"
-	desc = "Карбон под высоким давлением"
+	desc = "Углерод, сжатый под высоким давлением"
 	color = list(48/255, 272/255, 301/255,0, 0,0,0,0, 0,0,0,0, 0,0,0,1, 0,0,0,0)
 	strength_modifier = 1.2
 	alpha = 132
@@ -95,7 +95,7 @@ Unless you know what you're doing, only use the first three numbers. They're in 
 ///Adds firestacks on hit (Still needs support to turn into gas on destruction)
 /datum/material/plasma
 	name = "plasma"
-	desc = "Разве плазма не является состоянием материи? Ох, что угодно."
+	desc = "Разве плазма — не состояние вещества? А, неважно."
 	color = list(298/255, 46/255, 352/255,0, 0,0,0,0, 0,0,0,0, 0,0,0,1, 0,0,0,0)
 	strength_modifier = 0.7
 	categories = list(MAT_CATEGORY_ORE = TRUE, MAT_CATEGORY_RIGID = TRUE, MAT_CATEGORY_BASE_RECIPES = TRUE)
@@ -249,7 +249,7 @@ Unless you know what you're doing, only use the first three numbers. They're in 
 ///Stronk force increase
 /datum/material/adamantine
 	name = "adamantine"
-	desc = "Мощный материал, созданный с помощью магии, я имею в виду науку!"
+	desc = "Мощный материал, созданный с помощью магии... то есть науки!"
 	color = "#6d7e8e"
 	strength_modifier = 1.3
 	categories = list(MAT_CATEGORY_RIGID = TRUE, MAT_CATEGORY_BASE_RECIPES = TRUE)
@@ -344,7 +344,7 @@ Unless you know what you're doing, only use the first three numbers. They're in 
 
 /datum/material/bronze
 	name = "bronze"
-	desc = "Культ часов? Никогда об этом не слышал."
+	desc = "Культ Часового Механизма? Никогда о таком не слышал."
 	color = "#92661A"
 	strength_modifier = 1.1
 	categories = list(MAT_CATEGORY_RIGID = TRUE, MAT_CATEGORY_BASE_RECIPES = TRUE)
@@ -403,7 +403,7 @@ Unless you know what you're doing, only use the first three numbers. They're in 
 
 /datum/material/bone
 	name = "bone"
-	desc = "Чувак, построив это, ты станешь самым крутым пещерным человеком в округе."
+	desc = "Чувак, если будешь строить из этого, станешь самым крутым пещерным человеком в округе."
 	color = "#e3dac9"
 	categories = list(MAT_CATEGORY_RIGID = TRUE, MAT_CATEGORY_BASE_RECIPES = TRUE)
 	sheet_type = /obj/item/stack/sheet/bone

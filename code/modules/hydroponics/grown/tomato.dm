@@ -18,7 +18,7 @@
 /obj/item/reagent_containers/food/snacks/grown/tomato
 	seed = /obj/item/seeds/tomato
 	name = "tomato"
-	desc = "Я говорю том-ма-то, ты говоришь том-ма-то."
+	desc = "Я говорю «то-ма-то», ты говоришь «то-мэй-то»."
 	icon_state = "tomato"
 	splat_type = /obj/effect/decal/cleanable/tomato_smudge
 	filling_color = "#FF6347"
@@ -69,7 +69,7 @@
 /obj/item/reagent_containers/food/snacks/grown/tomato/blue
 	seed = /obj/item/seeds/tomato/blue
 	name = "blue-tomato"
-	desc = "Я говорю «блю-ма-то», ты говоришь «си-ма-то»."
+	desc = "Я говорю «блю-ма-то», ты говоришь «блю-мэй-то»."
 	icon_state = "bluetomato"
 	splat_type = /obj/effect/decal/cleanable/oil
 	filling_color = "#0000FF"
@@ -100,7 +100,7 @@
 // Killer Tomato
 /obj/item/seeds/tomato/killer
 	name = "pack of killer-tomato seeds"
-	desc = "Из этих семян вырастают растения-убийцы."
+	desc = "Из этих семян вырастают помидоры-убийцы."
 	icon_state = "seed-killertomato"
 	species = "killertomato"
 	plantname = "Killer-Tomato Plants"
@@ -117,7 +117,7 @@
 /obj/item/reagent_containers/food/snacks/grown/tomato/killer
 	seed = /obj/item/seeds/tomato/killer
 	name = "killer-tomato"
-	desc = "Я говорю том-ма-то, ты говоришь том-мэй-то... О БОЖЕ, ОНО ЕДЕТ МОИ НОГИ!!"
+	desc = "Я говорю «то-ма-то», ты говоришь «то-мэй-то»... О БОЖЕ, ОНО ЕСТ МОИ НОГИ!!"
 	icon_state = "killertomato"
 	var/awakening = 0
 	filling_color = "#FF0000"

@@ -453,7 +453,7 @@
  */
 /atom/movable/screen/alert/give/proc/setup(mob/living/carbon/taker, mob/living/carbon/offerer, obj/item/receiving)
 	name = "[offerer] is offering [receiving]"
-	desc = "[offerer] предлагает [receiving]. Нажмите на это предупреждение, чтобы принять его."
+	desc = "[offerer] предлагает [receiving]. Нажмите на это оповещение, чтобы взять предмет."
 	icon_state = "template"
 	cut_overlays()
 	add_overlay(receiving)
@@ -842,7 +842,7 @@
 
 /atom/movable/screen/alert/low_mech_integrity
 	name = "Mech Damaged"
-	desc = "Целостность механизма низкая."
+	desc = "Целостность меха низкая."
 	icon_state = "low_mech_integrity"
 
 
@@ -1076,7 +1076,7 @@
 
 /atom/movable/screen/alert/buckled
 	name = "Buckled"
-	desc = "Вас к чему-то привязали. Нажмите на предупреждение, чтобы отстегнуть пряжку, если на вас нет наручников."
+	desc = "Вы к чему-то пристёгнуты. Нажмите на оповещение, чтобы отстегнуться, если на вас нет наручников."
 	icon_state = "buckled"
 	clickable_glow = TRUE
 

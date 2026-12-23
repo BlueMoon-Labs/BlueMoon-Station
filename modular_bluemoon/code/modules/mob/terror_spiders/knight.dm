@@ -11,7 +11,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/knight
 	name = "Knight of Terror"
-	desc = "Зловещий на вид красный паук, у него восемь красных глаз-бусинок и ужасные, большие, заостренные клыки! Похоже, у него порочная полоса шириной в милю."
+	desc = "Зловещий на вид красный паук, у него восемь красных глаз-бусинок и жуткие, огромные, острые клыки! Похоже, жестокости ему не занимать."
 	ai_target_method = TS_DAMAGE_BRUTE
 	icon_state = "terror_red"
 	icon_living = "terror_red"

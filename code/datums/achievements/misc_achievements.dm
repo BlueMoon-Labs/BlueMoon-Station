@@ -28,7 +28,7 @@
 
 /datum/award/achievement/misc/round_and_full
 	name = "Round and Full"
-	desc = "Ну, по крайней мере, ты не внизу по реке, я слышал, там едят людей."
+	desc = "Ну, по крайней мере, ты не ниже по течению. Говорят, там едят людей."
 	database_id = MEDAL_CLOWNCARKING
 	icon = "clownking"
 
@@ -40,7 +40,7 @@
 
 /datum/award/achievement/misc/helbitaljanken
 	name = "Helbitaljanken"
-	desc = "Ты сильно дернул"
+	desc = "Вот это ты выдал"
 	database_id = MEDAL_HELBITALJANKEN
 	icon = "helbital"
 
@@ -51,42 +51,42 @@
 
 /datum/award/achievement/misc/rocket_holdup
 	name = "Disk, Please!"
-	desc = "Неужели человек, который сейчас направляет заряженную ракетную установку вам в голову в упор, настолько глуп, чтобы нажать на курок? Вы действительно хотите это узнать?"
+	desc = "Неужели человек, который сейчас целится вам в голову в упор из заряженного ракетомёта, настолько глуп, чтобы нажать на спусковой крючок? Вы действительно хотите это узнать?"
 	database_id = MEDAL_DISKPLEASE
 
 /datum/award/achievement/misc/gamer
 	name = "My Watchlist Status is Not Important"
-	desc = "У вас может сложиться впечатление, что жестокие видеоигры — это безобидное времяпрепровождение, но сотрудники службы безопасности и медицинский персонал, наводняющие вас дубинками и нокаутирующим газом, похоже, не согласны с этим."
+	desc = "Вам может казаться, что жестокие видеоигры — безобидное развлечение, но сбежавшиеся к вам сотрудники службы безопасности и медики с дубинками и усыпляющим газом, похоже, не согласны."
 	database_id = MEDAL_GAMER
 
 /datum/award/achievement/misc/vendor_squish
 	name = "I Was a Teenage Anarchist"
-	desc = "Вы отлично справились с внедрением этого в систему, пока торговый автомат не решил дать отпор."
+	desc = "Вы отлично шли против системы, пока торговый автомат не решил дать отпор."
 	database_id = MEDAL_VENDORSQUISH
 
 /datum/award/achievement/misc/swirlie
 	name = "A Bowl-d New World"
-	desc = "На Вращающейся Периферии есть много ужасных способов покончить с этим, но утонуть насмерть в туалете, вероятно, не было тем, что вы имели в виду. Вероятно."
+	desc = "На Вращающейся Периферии есть много жутких способов умереть, но вы вряд ли собирались утонуть в унитазе. Вряд ли."
 	database_id = MEDAL_SWIRLIE
 
 /datum/award/achievement/misc/selfouch
 	name = "How Do I Switch Hands???"
-	desc = "Если бы вы увидели, как кто-то небрежно бьет себя по голове ящиком с инструментами где-нибудь в галактике, кроме этой, вы, вероятно, очень за него забеспокоились."
+	desc = "Если бы в любом другом уголке галактики вы увидели, как кто-то непринуждённо лупит себя по голове ящиком с инструментами, вы бы наверняка за него забеспокоились."
 	database_id = MEDAL_SELFOUCH
 
 /datum/award/achievement/misc/sandman
 	name = "Mister Sandman"
-	desc = "С механической точки зрения, нет никакой реальной пользы в том, чтобы оставаться без сознания во время операции. Странно, насколько настойчиво этот доктор настаивает на использовании N2O, а?"
+	desc = "С точки зрения игровой механики от потери сознания во время операции нет особой пользы. Странно, что этот доктор всё равно так настаивает на N2O, да?"
 	database_id = MEDAL_SANDMAN
 
 /datum/award/achievement/misc/cleanboss
 	name = "One Lean, Mean, Cleaning Machine"
-	desc = "Каково это осознавать, что на твоем рабочем месте ведро для швабры на колесах ценят больше, чем ты?" // i can do better than this give me time
+	desc = "Каково это — осознавать, что на работе ведро со шваброй на колёсах ценят больше, чем тебя?" // i can do better than this give me time
 	database_id = MEDAL_CLEANBOSS
 
 /datum/award/achievement/misc/rule8
 	name = "Rule 8"
-	desc = "Позвоните администратору, это НЕЗАКОННО!!!"
+	desc = "Зовите администратора, это НЕЗАКОННО!!!"
 	database_id = MEDAL_RULE8
 	icon = "rule8"
 
@@ -104,12 +104,12 @@
 
 /datum/award/achievement/misc/lookoutsir
 	name = "Look Out, Sir!"
-	desc = "Либо присуждается за то, что вы принесли максимальную жертву ради своих товарищей, либо за действительно глупую попытку прыжка с гранатой."
+	desc = "Выдаётся либо за жизнь, отданную ради товарищей, либо за очень глупую попытку гранатного прыжка."
 	database_id = MEDAL_LOOKOUTSIR
 
 /datum/award/achievement/misc/gottem
 	name = "HA, GOTTEM"
-	desc = "Заставил тебя выглядеть!"
+	desc = "Ха, заставил тебя посмотреть!"
 	database_id = MEDAL_GOTTEM
 
 /datum/award/achievement/misc/ascension
@@ -120,19 +120,19 @@
 
 /datum/award/achievement/misc/frenching
 	name = "Frenching"
-	desc = "Просто вкус к науке!"
+	desc = "Всего лишь попробовать, ради науки!"
 	database_id = MEDAL_FRENCHING
 	icon = "frenching"
 
 /datum/award/achievement/misc/ash_ascension
 	name = "Nightwatcher's Eyes"
-	desc = "Ты поднялся над пламенем, стал единым целым с пеплом. Вы переродились как одно целое с Ночным Дозорным."
+	desc = "Вы вознеслись над пламенем и слились с пеплом. Вы переродились, став единым целым с Ночным Дозорным."
 	database_id = MEDAL_ASH_ASCENSION
 	icon = "ashascend"
 
 /datum/award/achievement/misc/flesh_ascension
 	name = "Vortex of Arms"
-	desc = "Вы стали чем-то большим, чем-то большим. Частичка императора живет внутри вас, а вы — внутри него."
+	desc = "Вы стали чем-то большим, чем-то более великим. Частичка императора живёт в вас, а вы — в нём."
 	database_id = MEDAL_FLESH_ASCENSION
 	icon = "fleshascend"
 
@@ -144,13 +144,13 @@
 
 /datum/award/achievement/misc/void_ascension
 	name = "All that perish"
-	desc = "Место другого существа, другое время. На этом все заканчивается... но, может быть, это только начало?"
+	desc = "Место иного бытия, иного времени. Там всё заканчивается... но, может быть, это лишь начало?"
 	database_id = MEDAL_VOID_ASCENSION
 	icon = "voidascend"
 
 /datum/award/achievement/misc/toolbox_soul
 	name = "SOUL'd Out"
-	desc = "Моя вечная душа была уничтожена, чтобы ящик с инструментами выглядел забавно, и все, что я получил, это это достижение..."
+	desc = "Мою вечную душу уничтожили, чтобы ящик с инструментами выглядел забавно, а взамен я получил лишь это достижение..."
 	database_id = MEDAL_TOOLBOX_SOUL
 	icon = "toolbox_soul"
 
@@ -180,7 +180,7 @@
 
 /datum/award/achievement/misc/crow_necro
 	name = "Who Lurks Under Necropolis"
-	desc = "Он может видеть каждое ваше движение, взять в руки лом и попытаться найти"
+	desc = "Он видит каждое ваше движение, возьмите лом и попытайтесь найти"
 	database_id = MEDAL_CROW_NECRO
 	icon = "crow_necro"
 

@@ -522,7 +522,7 @@
 /// Ground Slam: same as Alt-click wing gust, but 2x faster (windup and endlag).
 /obj/effect/proc_holder/spell/aoe_turf/space_dragon_slam
 	name = "Ground Slam"
-	desc = "Тот же порыв крыла, что и при нажатии Alt, но в два раза быстрее."
+	desc = "Тот же порыв ветра от крыльев, что и при Alt-клике, но в два раза быстрее."
 	base_action = /datum/action/spell_action/space_dragon
 	action_icon = 'icons/mob/actions/actions_spells.dmi'
 	action_icon_state = "slam"

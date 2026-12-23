@@ -67,20 +67,20 @@
 		attack_self(L)
 
 /obj/item/clothing/shoes/magboots/paramedic
-	desc = "Пара магических ботинок, раскрашенных в цвета, соответствующие экипировке техника скорой медицинской помощи."
+	desc = "Пара магнитных ботинок в цветах снаряжения фельдшера."
 	name = "paramedic magboots"
 	icon_state = "para_magboots0"
 	magboot_state = "para_magboots"
 
 /obj/item/clothing/shoes/magboots/syndie
-	desc = "Магнитные ботинки реверс-инжиниринга с сильным магнитным притяжением. Собственность Горлекс Мародеров."
+	desc = "Воссозданные по чужому образцу магнитные ботинки с сильным притяжением. Собственность Мародёров Горлекса."
 	name = "blood-red magboots"
 	icon_state = "syndiemag0"
 	magboot_state = "syndiemag"
 	slowdown_active = 1
 
 /obj/item/clothing/shoes/magboots/syndie/advance //For the Syndicate Strike Team and Nuclear operative
-	desc = "Магнитные ботинки, созданные методом реверс-инжиниринга, которые кажутся основанными на усовершенствованной модели, поскольку имеют меньшее магнитное притяжение. Собственность Горлекс Мародеров."
+	desc = "Магнитные ботинки, воссозданные по чужому образцу. Судя по меньшему магнитному притяжению, за основу взята усовершенствованная модель. Собственность Мародёров Горлекса."
 	name = "advanced blood-red magboots"
 	icon_state = "advsyndiemag0"
 	magboot_state = "advsyndiemag"

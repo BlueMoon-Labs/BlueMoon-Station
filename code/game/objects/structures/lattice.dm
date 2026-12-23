@@ -139,7 +139,7 @@
 
 /obj/structure/lattice/catwalk
 	name = "catwalk"
-	desc = "Подиум для облегчения маневрирования в открытом космосе и прокладки кабеля."
+	desc = "Решётчатый настил для удобного передвижения в открытом космосе и прокладки кабеля."
 	icon = 'icons/obj/smooth_structures/catwalk.dmi'
 	icon_state = "catwalk"
 	number_of_rods = 2

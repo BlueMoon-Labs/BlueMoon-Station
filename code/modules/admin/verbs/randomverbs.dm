@@ -293,7 +293,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 /client/proc/respawn_character()
 	set category = "Admin.Game"
 	set name = "Respawn Character"
-	set desc = "Возродите человека, которого избили/зачистили/убили. Чтобы это сработало, они должны быть призраками и желательно не иметь тела, в которое можно вернуться."
+	set desc = "Возродить игрока, чьё тело разорвало, обратило в прах или просто убило. Он должен быть призраком и желательно не иметь тела, в которое можно вернуться."
 	if(!check_rights(R_ADMIN))
 		return
 
@@ -791,7 +791,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 /client/proc/toggle_view_range()
 	set category = "Admin.Game"
 	set name = "Change View Range"
-	set desc = "переключается между 1x и пользовательскими представлениями"
+	set desc = "Переключает масштаб обзора между 1x и настраиваемым значением"
 
 	if(view_size.getView() == view_size.default)
 		view_size.setTo(input("Select view range:", "FUCK YE", 7) in list(1,2,3,4,5,6,7,8,9,10,11,12,13,14,37) - 7)
@@ -919,7 +919,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 /client/proc/toggle_random_events()
 	set category = "Server"
 	set name = "Toggle random events on/off"
-	set desc = "Включает/выключает случайные события, такие как метеоры, черные дыры, капли (но не космическую пыль)."
+	set desc = "Включает и выключает случайные события, такие как метеоры, чёрные дыры и блоб (но не космическую пыль)."
 	var/new_are = !CONFIG_GET(flag/allow_random_events)
 	CONFIG_SET(flag/allow_random_events, new_are)
 	if(new_are)
@@ -933,7 +933,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 /client/proc/admin_enable_disk_inactive_msg()
 	set category = "Server"
 	set name = "Toggle nuke disk stationary admin logging"
-	set desc = "Переключает журналы администрирования стационарного диска nuke для всех администраторов."
+	set desc = "Включает и выключает для всех администраторов журналирование неподвижности диска ядерной аутентификации."
 	var/current_state = !CONFIG_GET(flag/admin_disk_inactive_msg)
 	CONFIG_SET(flag/admin_disk_inactive_msg, current_state)
 	if(current_state)
@@ -1258,8 +1258,8 @@ Traitors and the like can also be revived with the previous role mostly intact.
 /client/proc/mass_zombie_infection()
 	set category = "Admin.Fun"
 	set name = "Mass Zombie Infection"
-	set desc = "Заражает всех людей скрытым органом, который после смерти зомбирует их \
-		."
+	set desc = "Заражает всех людей скрытым органом, который \
+		превратит их в зомби после смерти."
 
 	if(!check_rights(R_ADMIN))
 		return
@@ -1296,7 +1296,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 /client/proc/polymorph_all()
 	set category = "Admin.Fun"
 	set name = "Polymorph All"
-	set desc = "Применяет эффекты молнии к каждому мобу."
+	set desc = "Применяет эффект луча превращения к каждому мобу."
 
 	if(!check_rights(R_ADMIN))
 		return
@@ -1330,7 +1330,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	set category = "Admin.Events"
 	set name = "Show Tip"
 	set desc = "Отправляет подсказку (указанную вами) всем игрокам. В конце концов, \
-		, ты здесь опытный игрок."
+		опытный игрок здесь — вы."
 
 	if(!check_rights(R_ADMIN))
 		return
@@ -1654,7 +1654,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 /client/proc/spawn_floor_cluwne()
 	set name = "Unleash Floor Cluwne"
 	set category = "Admin.Fun"
-	set desc = "Выберите конкретную цель или просто позвольте ей выбирать случайным образом и создайте на станции моба-клуна. Будьте осторожны: появление более одного может вызвать проблемы!"
+	set desc = "Выберите конкретную цель или доверьте выбор случаю, чтобы создать на станции напольного клувня. Внимание: создание нескольких может вызвать проблемы!"
 	var/target
 
 	if(!check_rights(R_FUN))

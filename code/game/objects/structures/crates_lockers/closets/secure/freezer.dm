@@ -110,7 +110,7 @@
 
 /obj/structure/closet/secure_closet/freezer/cream_pie
 	name = "cream pie closet"
-	desc = "Там пироги с начинкой из сливок и/или заварного крема, идиоты."
+	desc = "Содержит пироги со взбитыми сливками и/или заварным кремом, извращенцы."
 	req_access = list(ACCESS_THEATRE)
 
 /obj/structure/closet/secure_closet/freezer/cream_pie/PopulateContents()

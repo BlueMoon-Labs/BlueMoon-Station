@@ -12,7 +12,7 @@
 /client/proc/generate_wikichem_list()
 	set name = "Generate Wikichems"
 	set category = "Debug.8) Misc"
-	set desc = "Создайте огромный список всех химикатов. Не нажимайте, если не хотите задержки."
+	set desc = "Создать в журнале огромный список всех химикатов. Не нажимайте, если не хотите лагов."
 
 
 

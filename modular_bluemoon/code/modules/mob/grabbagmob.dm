@@ -2,7 +2,7 @@
 
 /mob/living/simple_animal/hostile/syndicate/melee/anthro
 	name = "Syndicate Shanker"
-	desc = "Антроморфная красная панда, член Синдиката, с ножом."
+	desc = "Антропоморфная красная панда, член Синдиката, с ножом."
 	icon = 'modular_bluemoon/icons/mob/newmobs.dmi'
 	icon_state = "syndiredpan"
 	icon_living = "syndiredpan"
@@ -10,7 +10,7 @@
 
 /mob/living/simple_animal/hostile/syndicate/melee/sword/anthro
 	name = "Syndicate Sword Beast"
-	desc = "Антроморфный фенек, член Синдиката, владеющий энергетическим мечом и щитом."
+	desc = "Антропоморфный фенек, член Синдиката, вооружённый энергетическим мечом и щитом."
 	icon = 'modular_bluemoon/icons/mob/newmobs.dmi'
 	icon_state = "syndifennec"
 	icon_living = "syndifennec"
@@ -18,7 +18,7 @@
 
 /mob/living/simple_animal/hostile/syndicate/ranged/anthro
 	name = "Syndicate Pistoleer"
-	desc = "Антроморфный член Синдиката, владеющий пистолетом."
+	desc = "Антропоморфный член Синдиката, вооружённый пистолетом."
 	icon = 'modular_bluemoon/icons/mob/newmobs.dmi'
 	icon_state = "syndisquirrel"
 	icon_living = "syndisquirrel"
@@ -45,7 +45,7 @@
 	icon_state = "syndicat"
 	icon_living = "syndicat"
 	name = "Syndicate Commando Feline"
-	desc = "Антроморфный кошачий член Синдиката."
+	desc = "Антропоморфный представитель кошачьих, состоящий в Синдикате."
 	faction = list("neutral", ROLE_SYNDICATE)
 
 /mob/living/simple_animal/hostile/syndicate/ranged/shotgun/space/stormtrooper/anthro/fox
@@ -53,7 +53,7 @@
 	icon_state = "syndifox"
 	icon_living = "syndifox"
 	name = "Syndicate Stormtrooper Fox"
-	desc = "Антроморфный лис, член Синдиката."
+	desc = "Антропоморфный лис, член Синдиката."
 	faction = list("neutral", ROLE_SYNDICATE)
 
 /obj/effect/spawner/lootdrop/hostile/inteq
@@ -131,7 +131,7 @@
 
 /mob/living/simple_animal/hostile/cult/horror
 	name = "Malformed Cultist"
-	desc = "Последователь Кровавой Матери, либо экспериментировавший, либо просто достаточно набожный, чтобы превратиться в монстра."
+	desc = "Последователь Кровавой Матери, превращённый в монстра то ли экспериментами, то ли собственной безграничной преданностью."
 	icon_state = "culthorror"
 	icon_living = "culthorror"
 	maxHealth = 250
@@ -232,7 +232,7 @@
 // Looters
 /mob/living/simple_animal/hostile/looter
 	name = "Looter"
-	desc = "Один из многих случайных грабителей или бандитов на границах. Этот несёт трубку."
+	desc = "Один из множества грабителей и бандитов приграничья. Этот вооружён трубой."
 	icon = 'modular_bluemoon/icons/mob/newmobs.dmi'
 	icon_state = "scavpipe"
 	icon_living = "scavpipe"
@@ -256,7 +256,7 @@
 
 /mob/living/simple_animal/hostile/looter/big
 	name = "Big Looter"
-	desc = "Один из многих случайных грабителей границ. Этот парень большой, толстый и злой."
+	desc = "Один из множества грабителей приграничья. Этот парень большой, толстый и злой."
 	icon = 'modular_bluemoon/icons/mob/newmobs.dmi'
 	icon_state = "fatscav"
 	icon_living = "fatscav"
@@ -271,7 +271,7 @@
 
 /mob/living/simple_animal/hostile/looter/crusher
 	name = "Looter Heavy"
-	desc = "Один из многих случайных грабителей или бандитов на границах. Этот несет ПКС."
+	desc = "Один из множества грабителей и бандитов приграничья. Этот вооружён ПКС."
 	icon_state = "scavcrush"
 	icon_living = "scavcrush"
 	loot = list(/obj/effect/spawner/lootdrop/maintenance/three)
@@ -319,7 +319,7 @@
 
 /mob/living/simple_animal/hostile/looter/ranged/space/laser
 	name = "Looter Heavy"
-	desc = "Мусорщик с корабля-разрушителя с лазерной пушкой."
+	desc = "Сборщик утиля, разбирающий корабли на лом, с лазерным оружием."
 	icon_state = "scavlaser"
 	icon_living = "scavlaser"
 	projectilesound = 'sound/weapons/laser3.ogg'
@@ -331,7 +331,7 @@
 
 /mob/living/simple_animal/hostile/evilborg
 	name = "Malfunctioning Cyborg"
-	desc = "Небольшой киборг, взломанный или неисправный. Скорее всего, это враждебно."
+	desc = "Небольшой киборг, взломанный или неисправный. Скорее всего, он враждебен."
 	icon = 'modular_bluemoon/icons/mob/newmobs.dmi'
 	icon_state = "evilbotold"
 	icon_living = "evilbotold"
@@ -390,7 +390,7 @@
 
 /mob/living/simple_animal/hostile/evilborg/engi
 	name = "Malfunctioning Engineering Cyborg"
-	desc = "Инженерный киборг, взломанный или неисправный. Ох, это же плазменный бар."
+	desc = "Инженерный киборг, взломанный или неисправный. Вот дерьмо, это же плазменный резак."
 	icon = 'modular_bluemoon/icons/mob/newmobs.dmi'
 	icon_state = "evilbotengi"
 	icon_living = "evilbotengi"
@@ -436,7 +436,7 @@
 
 /mob/living/simple_animal/hostile/evilborg/dog
 	name = "Malfunctioning Canine Cyborg"
-	desc = "Собачий борг, взломанный или неисправный. Похоже, это вариант для майнинга."
+	desc = "Собачий борг, взломанный или неисправный. Похоже, это шахтёрская модель."
 	icon = 'modular_bluemoon/icons/mob/newmobs64x32.dmi'
 	icon_state = "evilbotmine"
 	icon_living = "evilbotmine"
@@ -450,7 +450,7 @@
 
 /mob/living/simple_animal/hostile/evilborg/dogstrong
 	name = "Corrupt Hound"
-	desc = "Собачий борг, взломанный или неисправный. Этот большой, внушительный и может нанести большой удар."
+	desc = "Собачий борг, взломанный или неисправный. Этот здоровяк выглядит внушительно и способен здорово врезать."
 	icon = 'modular_bluemoon/icons/mob/newmobs64x32.dmi'
 	icon_state = "evilbotelite" // ported from VORE
 	icon_living = "evilbotelite"
@@ -464,7 +464,7 @@
 
 /mob/living/simple_animal/hostile/evilborg/bigguy
 	name = "Malfunctioning Military robot"
-	desc = "Военный робот, взломанный или неисправный. Этот выглядит очень жестко.."
+	desc = "Военный робот, взломанный или неисправный. Этот выглядит очень крепким."
 	icon = 'modular_bluemoon/icons/mob/newmobs.dmi'
 	icon_state = "sentrybot"
 	icon_living = "sentrybot"
@@ -572,7 +572,7 @@
 
 /mob/living/simple_animal/hostile/plantmutant
 	name = "plant mutant"
-	desc = "Какой-то гуманоид, мутировавший растениями или спорами грибов в ужасающего монстра."
+	desc = "Какой-то гуманоид, превращённый растениями или грибковыми спорами в ужасающего монстра."
 	icon = 'modular_bluemoon/icons/mob/newmobs.dmi'
 	icon_state = "plantmonster"
 	icon_living = "plantmonster"
@@ -615,7 +615,7 @@
 
 /mob/living/simple_animal/hostile/cazador
 	name = "cazador"
-	desc = "Ты чувствуешь себя немного сумасшедшим..."
+	desc = "У вас слегка кружится голова..."
 	icon = 'modular_bluemoon/icons/mob/newmobs.dmi'
 	icon_state = "cazador"
 	icon_living = "cazador"
@@ -689,7 +689,7 @@
 
 /mob/living/simple_animal/hostile/scorpion
 	name = "big scorpion"
-	desc = "Необычно большой скорпион. Берегите это жало!"
+	desc = "Необычно большой скорпион. Берегитесь жала!"
 	icon = 'modular_bluemoon/icons/mob/newmobs.dmi'
 	icon_state = "scorpion"
 	icon_living = "scorpion"
@@ -721,7 +721,7 @@
 
 /mob/living/simple_animal/hostile/syndimouse
 	name = "Syndicate Mousepretive"
-	desc = "Мышь в боевом модкостюме Syndicate, созданном для мышей!"
+	desc = "Мышь в боевом модкостюме Синдиката, созданном для мышей!"
 	icon = 'modular_bluemoon/icons/mob/newmobs.dmi'
 	icon_state = "mouse_operative"
 	icon_living = "mouse_operative"
@@ -864,7 +864,7 @@
 
 /mob/living/simple_animal/hostile/vox
 	name = "Vox Raider"
-	desc = "Vox обычно представляет собой одно из двух. Теневые торговцы или враждебные рейдеры. Кажется, этот человек настроен довольно враждебно."
+	desc = "Воксы обычно бывают либо мутными торговцами, либо враждебными налётчиками. Этот, похоже, настроен весьма враждебно."
 	icon = 'modular_bluemoon/icons/mob/newmobs.dmi'
 	icon_state = "vox"
 	icon_living = "vox"
@@ -952,7 +952,7 @@
 
 /mob/living/simple_animal/hostile/vox/ranged/space/laser
 	name = "Vox Helmsman"
-	desc = "Космический рейдер Vox, вооруженный лазерной винтовкой и одетый в модкостюм."
+	desc = "Космический налётчик-вокс, вооружённый лазерной винтовкой и одетый в модкостюм."
 	icon_state = "voxspacelaser"
 	icon_living = "voxspacelaser"
 	icon_dead = "voxspacedead"

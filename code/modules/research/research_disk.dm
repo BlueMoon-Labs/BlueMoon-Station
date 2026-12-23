@@ -42,7 +42,7 @@
 
 /obj/item/disk/tech_disk/abductor
 	name = "Gray technology disk"
-	desc = "Вы чувствуете, что это не серый цвет из-за его цвета."
+	desc = "Кажется, он называется «Серым» вовсе не из-за своего цвета."
 	custom_materials = null
 
 /obj/item/disk/tech_disk/abductor/Initialize(mapload)

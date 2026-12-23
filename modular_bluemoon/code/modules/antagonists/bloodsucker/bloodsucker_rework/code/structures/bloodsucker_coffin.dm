@@ -84,7 +84,7 @@
 
 /obj/structure/closet/crate/coffin/meatcoffin
 	name = "meat coffin"
-	desc = "Когда вы будете готовы нарезать мясо своему создателю, стейки никогда не будут слишком высокими."
+	desc = "Когда пора предстать перед создателем, ставки высоки, а стейки — ещё выше."
 	icon_state = "meatcoffin"
 	icon = 'modular_bluemoon/code/modules/antagonists/bloodsucker/bloodsucker_rework/icons/vamp_obj.dmi'
 	resistance_flags = FIRE_PROOF

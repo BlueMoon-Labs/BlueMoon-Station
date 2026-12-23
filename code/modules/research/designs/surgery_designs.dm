@@ -117,28 +117,28 @@
 
 /datum/design/surgery/brainwashing
 	name = "Brainwashing"
-	desc = "Хирургическая процедура, которая непосредственно вживляет директиву в мозг пациента, что делает ее абсолютным приоритетом. Его можно очистить с помощью имплантата ментального щита."
+	desc = "Хирургическая процедура, внедряющая директиву прямо в мозг пациента и делающая её абсолютным приоритетом. Директиву можно устранить имплантом защиты разума."
 	id = "surgery_brainwashing"
 	surgery = /datum/surgery/advanced/brainwashing
 	research_icon_state = "surgery_head"
 
 /datum/design/surgery/robo_brainwashing
 	name = "Reprogramming"
-	desc = "Хирургическая процедура, которая жестко запрограммирует директиву в логических подпрограммах пациента, что делает ее абсолютным приоритетом. Его можно очистить с помощью имплантата ментального щита."
+	desc = "Хирургическая процедура, жёстко встраивающая директиву в логические подпрограммы пациента и делающая её абсолютным приоритетом. Директиву можно удалить имплантом защиты разума."
 	id = "surgery_robot_brainwashing"
 	surgery = /datum/surgery/advanced/robot_brainwashing
 	research_icon_state = "surgery_head"
 
 /datum/design/surgery/nerve_splicing
 	name = "Nerve Splicing"
-	desc = "Хирургическая процедура, при которой нервы пациента сращиваются, что делает их более устойчивыми к оглушению."
+	desc = "Хирургическая процедура сращивания нервов, повышающая устойчивость пациента к оглушению."
 	id = "surgery_nerve_splice"
 	surgery = /datum/surgery/advanced/bioware/nerve_splicing
 	research_icon_state = "surgery_chest"
 
 /datum/design/surgery/nerve_grounding
 	name = "Nerve Grounding"
-	desc = "Хирургическая процедура, при которой нервы пациента действуют как заземляющие стержни, защищая их от поражения электрическим током."
+	desc = "Хирургическая процедура, заставляющая нервы пациента работать как заземляющие стержни и защищать его от поражения электрическим током."
 	id = "surgery_nerve_ground"
 	surgery = /datum/surgery/advanced/bioware/nerve_grounding
 	research_icon_state = "surgery_chest"
@@ -159,7 +159,7 @@
 
 /datum/design/surgery/ligament_hook
 	name = "Ligament Hook"
-	desc = "Хирургическая процедура, которая изменяет форму соединений между туловищем и конечностями, благодаря чему конечности можно прикрепить вручную в случае разрыва. \
+	desc = "Хирургическая процедура, изменяющая форму соединений между туловищем и конечностями, благодаря чему отсечённые конечности можно прикрепить вручную. \
 	Однако это ослабляет соединение, и их также легче отсоединить."
 	id = "surgery_ligament_hook"
 	surgery = /datum/surgery/advanced/bioware/ligament_hook
@@ -167,7 +167,7 @@
 
 /datum/design/surgery/ligament_reinforcement
 	name = "Ligament Reinforcement"
-	desc = "Хирургическая процедура, которая добавляет защитную ткань и костную клетку вокруг соединений между туловищем и конечностями, предотвращая расчленение. \
+	desc = "Хирургическая процедура, создающая защитную оболочку из тканей и костный каркас вокруг соединений туловища с конечностями, предотвращая их отсечение. \
 	Однако нервные связи в результате легче прерываются, что позволяет легче вывести из строя конечности при повреждении."
 	id = "surgery_ligament_reinforcement"
 	surgery = /datum/surgery/advanced/bioware/ligament_reinforcement

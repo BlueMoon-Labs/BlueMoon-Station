@@ -18,7 +18,7 @@
 
 /datum/design/board/savannah_ivanov_targ
 	name = "\"Savannah-Ivanov\" Weapons & Targeting Control module"
-	desc = "Позволяет построить модуль \"Саванна-Иванов\" Управление оружием и наведением."
+	desc = "Позволяет создать модуль управления оружием и наведением для \"Саванна-Иванов\"."
 	id = "savannah_ivanov_targ"
 	build_path = /obj/item/circuitboard/mecha/savannah_ivanov/targeting
 	category = list("Exosuit Modules")

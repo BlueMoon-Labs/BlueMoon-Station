@@ -241,7 +241,7 @@
 
 /obj/structure/closet/body_bag/containment/prisoner
 	name = "prisoner transport bag"
-	desc = "Эта защитная сумка, предназначенная для перевозки заключенных в опасных условиях, снабжена ремнями, обеспечивающими безопасность находящегося в ней человека."
+	desc = "Защитный мешок для перевозки заключённых в опасных условиях. Снабжён ремнями, надёжно удерживающими того, кто находится внутри."
 	icon = 'icons/obj/bodybag.dmi'
 	icon_state = "prisonerenvirobag"
 	foldedbag_path = /obj/item/bodybag/containment/prisoner
@@ -351,7 +351,7 @@
 
 /obj/structure/closet/body_bag/containment/prisoner/syndicate
 	name = "syndicate prisoner transport bag"
-	desc = "Модификация защитной сумки НаноТрейзена, которая использовалась при нескольких громких похищениях. Предназначен для сохранения пострадавшего без сознания, живым и безопасным во время транспортировки."
+	desc = "Модифицированный защитный мешок НаноТрейзен, использовавшийся в нескольких громких похищениях. Удерживает жертву без сознания, живой и надёжно связанной во время перевозки."
 	icon = 'icons/obj/bodybag.dmi'
 	icon_state = "syndieenvirobag"
 	foldedbag_path = /obj/item/bodybag/containment/prisoner/syndicate

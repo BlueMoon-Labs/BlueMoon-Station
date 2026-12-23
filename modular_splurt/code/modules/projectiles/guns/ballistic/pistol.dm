@@ -105,7 +105,7 @@
 
 /obj/item/gun/ballistic/automatic/pistol/m22pistol
 	name = "\improper Cheap .22 Handgun"
-	desc = "Чрезвычайно дешевый пистолет калибра .22, произведенный производителем оружия Martain. Отлично подходит для охоты на мышей, не более того."
+	desc = "Чрезвычайно дешёвый пистолет калибра .22 от марсианского производителя оружия. Отлично подходит для охоты на мышей, но не более того."
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	icon_state = "silenced22"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -162,7 +162,7 @@
 	item_state = "assembly"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
-	desc = "Общая часть пистолета является общей."
+	desc = "Обычная деталь оружия — ничего особенного."
 	force = 3
 	w_class = WEIGHT_CLASS_NORMAL
 	throwforce = 5
@@ -174,7 +174,7 @@
 
 /obj/item/gunpart/pistol22frame
 	name = ".22 pistol frame"
-	desc = "корпус пистолета .22"
+	desc = "рамка пистолета .22"
 	icon_state = "silenced22frame"
 
 /obj/item/gunpart/pistol22barrel
@@ -184,7 +184,7 @@
 
 /obj/item/gunpart/pistol22bolt
 	name = ".22 pistol bolt"
-	desc = "пистолетный болт .22"
+	desc = "затвор пистолета .22"
 	icon_state = "silenced22bolt"
 
 /obj/item/gunpart/pistol9frame

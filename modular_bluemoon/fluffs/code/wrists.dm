@@ -4,7 +4,7 @@
 
 /obj/item/clothing/wrists/donator/bm/modern_watch
 	name = "modern watch"
-	desc = "Оригинальные часы «Дельта-часы XL». Сделано в Сол-3."
+	desc = "Оригинальные часы «Delta-watch XL». Сделаны на Сол-3."
 	gender = MALE
 	icon_state = "e_watchdog"
 	item_state = "e_watchdog"
@@ -21,5 +21,5 @@
 
 /obj/item/clothing/wrists/donator/bm/savannah_tailbow
     name = "tailbow"
-    desc = "Причудливый хвост для вашего сахарного кота."
+    desc = "Нарядный бант на хвост для вашего сладкого котика."
     icon_state = "tailbow"

@@ -53,7 +53,7 @@
 
 /atom/movable/screen/alert/status_effect/in_love
 	name = "In Love"
-	desc = "Ты так чудесно чувствуешь себя влюбленным!"
+	desc = "Как же прекрасно быть влюблённым!"
 	icon_state = "in_love"
 
 /datum/status_effect/in_love

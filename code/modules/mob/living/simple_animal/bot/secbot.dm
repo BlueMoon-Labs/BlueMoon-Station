@@ -1,6 +1,6 @@
 /mob/living/simple_animal/bot/secbot
 	name = "\improper Securitron"
-	desc = "Маленький робот-охранник.  Он выглядит менее чем взволнованным."
+	desc = "Маленький робот-охранник. Он явно не в восторге."
 	icon = 'icons/mob/aibots.dmi'
 	icon_state = "secbot"
 	density = FALSE
@@ -49,7 +49,7 @@
 
 /mob/living/simple_animal/bot/secbot/beepsky
 	name = "Officer Beep O'sky"
-	desc = "Это офицер Бип О'ски! На основе картофеля и стопки виски."
+	desc = "Это офицер Бип О'ски! Работает на картофелине и стопке виски."
 	idcheck = FALSE
 	weaponscheck = FALSE
 	auto_patrol = TRUE
@@ -171,7 +171,7 @@
 
 /mob/living/simple_animal/bot/secbot/pingsky
 	name = "Officer Pingsky"
-	desc = "Это офицер Пингски! Направлен на охрану спутника за укрывательство античеловеческих настроений."
+	desc = "Это офицер Пингски! Сослан охранять спутник за античеловеческие настроения."
 	radio_channel = RADIO_CHANNEL_AI_PRIVATE
 
 /mob/living/simple_animal/bot/secbot/Initialize(mapload)

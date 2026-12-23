@@ -225,7 +225,7 @@
 //Crystalline Tendrils, which spawn crystalline monsters
 /obj/structure/spawner/crystalline
 	name = "crystalline tendril"
-	desc = "Мерзкий щупальце порчи, берущее начало бог знает откуда. Из него вылезают ужасные монстры."
+	desc = "Мерзкое щупальце скверны, взявшееся боги знают откуда. Из него вырываются ужасные монстры."
 	icon = 'icons/mob/nest.dmi'
 	icon_state = "tendril"
 	faction = list("mining")
@@ -275,7 +275,7 @@
 
 /obj/effect/cloud_collapse
 	name = "collapsing crystalline tendril"
-	desc = "Получите ясность!"
+	desc = "Отойдите подальше!"
 	layer = TABLE_LAYER
 	icon = 'icons/mob/nest.dmi'
 	icon_state = "tendril"

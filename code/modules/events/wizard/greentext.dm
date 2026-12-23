@@ -22,7 +22,7 @@
 
 /obj/item/greentext
 	name = "greentext"
-	desc = "Никто не знает, что делает этот огромный фолиант, но кажется, что он <i><font color='green'>желательный</font></i>..."
+	desc = "Никто не знает, что делает этот огромный фолиант, но он всё равно кажется <i><font color='green'>желанным</font></i>..."
 	w_class = WEIGHT_CLASS_BULKY
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "greentext"

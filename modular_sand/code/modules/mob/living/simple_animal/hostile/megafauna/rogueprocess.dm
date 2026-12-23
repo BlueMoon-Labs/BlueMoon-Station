@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/megafauna/rogueprocess
 	name = "Rogue Process"
-	desc = "Когда-то это был экспериментальный механизм с продвинутым горнодобывающим ИИ, а теперь он жаждет крови."
+	desc = "Когда-то это был экспериментальный мех с продвинутым горнодобывающим ИИ, а теперь он жаждет крови."
 	health = 2500
 	maxHealth = 2500
 	movement_type = GROUND

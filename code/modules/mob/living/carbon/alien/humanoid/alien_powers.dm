@@ -66,7 +66,7 @@ Doesn't work on other aliens/AI.*/
 
 /obj/effect/proc_holder/alien/plant
 	name = "Plant Weeds"
-	desc = "Растения инопланетных сорняков, распространяющих смолу, исцеляющую любого инопланетянина. Эти сорняки также быстрее восстанавливают плазму. Стоит 50 Плазмы."
+	desc = "Высаживает сорняки чужих, распространяющие смолу, которая исцеляет любого чужого. Эти сорняки также ускоряют восстановление плазмы. Стоит 50 плазмы."
 	plasma_cost = 50
 	check_turf = TRUE
 	action_icon_state = "alien_plant"
@@ -305,7 +305,7 @@ Doesn't work on other aliens/AI.*/
 
 /obj/effect/proc_holder/alien/resin
 	name = "Secrete Resin"
-	desc = "Выделяют прочную податливую смолу. Стоит 55 Плазмы."
+	desc = "Выделяет прочную податливую смолу. Стоит 55 плазмы."
 	plasma_cost = 55
 	check_turf = TRUE
 	var/list/structures = list(

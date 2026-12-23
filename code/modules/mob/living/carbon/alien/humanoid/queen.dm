@@ -83,7 +83,7 @@
 //Queen verbs
 /obj/effect/proc_holder/alien/lay_egg
 	name = "Lay Egg"
-	desc = "Отложите яйцо, чтобы образовались обниматели, которыми можно оплодотворить добычу. Стоит 75 Плазмы."
+	desc = "Отложите яйцо с лицехватом, способным оплодотворить добычу. Стоит 75 плазмы."
 	plasma_cost = 75
 	check_turf = TRUE
 	action_icon_state = "alien_egg"
@@ -132,7 +132,7 @@
 
 /obj/item/queenpromote
 	name = "\improper royal parasite"
-	desc = "Введите это в одну из ваших взрослых детей, чтобы повысить ее до преторианца!"
+	desc = "Введите это одной из своих взрослых дочерей, чтобы сделать её преторианцем!"
 	icon_state = "alien_medal"
 	item_flags = ABSTRACT | DROPDEL
 	icon = 'icons/mob/alien.dmi'

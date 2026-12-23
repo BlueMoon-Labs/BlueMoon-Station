@@ -132,7 +132,7 @@ Difficulty: Insanely Hard
 
 /mob/living/simple_animal/hostile/retaliate/goat/guard/master
 	name = "master of the guard"
-	desc = "Очень красивый и благородный зверь – самый доверенный из всех людей короля."
+	desc = "Очень красивый и благородный зверь — самый доверенный из всех подданных короля."
 	icon_state = "goat_guard_m"
 	icon_living = "goat_guard_m"
 	icon_dead = "goat_guard_m_dead"
@@ -145,7 +145,7 @@ Difficulty: Insanely Hard
 
 /mob/living/simple_animal/hostile/retaliate/goat/guard/pope
 	name = "Goat Pope"
-	desc = "Ибо что такое Бог без папы, который распространял бы свои святые слова?"
+	desc = "Ибо что такое Бог без папы, который распространял бы его священные слова?"
 	icon_state = "goat_pope"
 	icon_living = "goat_pope"
 	icon_dead = "goat_pope_dead"

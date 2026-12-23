@@ -123,7 +123,7 @@
 /obj/structure/decorative/fluff/ai_node //Budding AI's way of interfacing with stuff it couldn't normally do so with. Needed to be placed by a willing human, before borgs were created. Used in any ruins regarding pre-bluespace, self-aware AIs
 	icon = 'modular_bluemoon/icons/turf/mapping/obj/fluff.dmi'
 	name = "ai node"
-	desc = "Таинственное мигающее устройство, прикрепленное прямо к поверхности. Эта функция вам не по силам."
+	desc = "Таинственное мигающее устройство, прикреплённое прямо к поверхности. Его назначение вам непонятно."
 	icon_state = "ai_node"	//credit to @Hay#7679 on the SR Discord
 
 	max_integrity = 100

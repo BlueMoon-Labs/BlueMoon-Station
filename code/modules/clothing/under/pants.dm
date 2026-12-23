@@ -18,7 +18,7 @@
 
 /obj/item/clothing/under/pants/blackjeans
 	name = "black jeans"
-	desc = "Только для тех, кто сможет это осуществить."
+	desc = "Только для тех, кто умеет такое носить."
 	icon_state = "jeansblack"
 
 /obj/item/clothing/under/pants/youngfolksjeans
@@ -28,12 +28,12 @@
 
 /obj/item/clothing/under/pants/white
 	name = "white pants"
-	desc = "Обычные белые брюки. Скучный."
+	desc = "Обычные белые брюки. Скучно."
 	icon_state = "whitepants"
 
 /obj/item/clothing/under/pants/red
 	name = "red pants"
-	desc = "Ярко-красные брюки. Переполненный индивидуальностью."
+	desc = "Ярко-красные брюки. Индивидуальность бьёт через край."
 	icon_state = "redpants"
 
 /obj/item/clothing/under/pants/black
@@ -43,7 +43,7 @@
 
 /obj/item/clothing/under/pants/tan
 	name = "tan pants"
-	desc = "Немного коричневых брюк. В этом ты выглядишь как белый воротничок."
+	desc = "Светло-коричневые брюки. В них ты выглядишь как белый воротничок."
 	icon_state = "tanpants"
 
 /obj/item/clothing/under/pants/tactical
@@ -54,7 +54,7 @@
 
 /obj/item/clothing/under/pants/polypants
 	name = "polychromic pants"
-	desc = "Несколько стильных брюк из полихрома."
+	desc = "Стильные брюки из полихрома."
 	icon_state = "polypants"
 	item_state = "polypants"
 	var/list/poly_colors = list("#75634F", "#3D3D3D", "#575757")
@@ -75,7 +75,7 @@
 
 /obj/item/clothing/under/pants/khaki
 	name = "khaki pants"
-	desc = "Пара брюк пыльно-бежевого цвета цвета хаки."
+	desc = "Брюки хаки пыльно-бежевого цвета."
 	icon_state = "khaki"
 
 /obj/item/clothing/under/pants/camo
@@ -95,7 +95,7 @@
 
 /obj/item/clothing/under/pants/denimskirt
 	name = "denim skirt"
-	desc = "На самом деле это просто дырка от джинсовой штанины, вырезанная из пары."
+	desc = "На самом деле это просто кусок джинсовой штанины, отрезанный от джинсов."
 	icon_state = "denim_skirt"
 	alternate_worn_layer = DRESS_LAYER
 
@@ -107,5 +107,5 @@
 
 /obj/item/clothing/under/pants/yoga
 	name = "yoga pants"
-	desc = "Удобный!"
+	desc = "Удобно!"
 	icon_state = "yoga_pants"

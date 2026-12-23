@@ -1,6 +1,6 @@
 /mob/living/simple_animal/banana_spider
 	name = "banana spider"
-	desc = "Что это за мерзость?"
+	desc = "Что это, блядь, за мерзость?"
 	icon_state = "bananaspider"
 	icon_dead = "bananaspider_peel"
 	health = 1

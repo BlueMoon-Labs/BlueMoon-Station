@@ -20,7 +20,7 @@ GLOBAL_LIST(gang_tags)
 
 	if(e_name)
 		name = e_name
-	desc = "[name] разрушает станцию."
+	desc = "[name] — чей-то акт вандализма на станции."
 	if(alt_icon)
 		icon = alt_icon
 	if(type)
@@ -71,7 +71,7 @@ GLOBAL_LIST(gang_tags)
 
 /obj/effect/decal/cleanable/crayon/gang
 	name = "Leet Like Jeff K gang tag"
-	desc = "Похоже, кто-то заявил права на эту территорию для Лита вроде Джеффа К."
+	desc = "Похоже, кто-то объявил эту территорию владениями Leet Like Jeff K."
 	icon = 'icons/obj/gang/tags.dmi'
 	layer = BELOW_MOB_LAYER
 	var/datum/team/gang/my_gang

@@ -6,7 +6,7 @@
 
 /obj/machinery/spaceship_navigation_beacon
 	name = "Bluespace Navigation Gigabeacon"
-	desc = "Устройство, создающее блюспейс-якорь, позволяющий кораблям подпрыгивать рядом с ним."
+	desc = "Устройство, создающее блюспейс-якорь, к которому корабли могут совершать прыжки."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "core"
 	use_power = IDLE_POWER_USE

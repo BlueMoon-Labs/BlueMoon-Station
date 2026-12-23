@@ -117,7 +117,7 @@
 	icon = 'modular_bluemoon/phenyamomota/icon/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_bluemoon/phenyamomota/icon/mob/clothing/suits.dmi'
 	name = "expeditionary armor vest"
-	desc = "Базовый бронежилет предназначен для рядовых экспедиторов. С прохладной быстрой фиолетовой вертикальной линией."
+	desc = "Базовый бронежилет для рядовых экспедиторов. С крутой стремительной фиолетовой вертикальной полосой."
 	icon_state = "vest_exp"
 	item_state = "vest_exp"
 	armor_type = /datum/armor/exp

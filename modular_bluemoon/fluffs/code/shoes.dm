@@ -1,13 +1,13 @@
 /obj/item/clothing/shoes/archangel_boots
 	name = "Archangel Group boots"
-	desc = "Пара модных ботинок ГК «Архангельск»."
+	desc = "Пара модных ботинок Archangel Group."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/shoes.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/shoes.dmi'
 	icon_state = "archangel_boots"
 
 /obj/item/clothing/shoes/jackboots/sec/white
 	name = "white jackboots"
-	desc = "Сапоги защитные белого цвета."
+	desc = "Белые сапоги службы безопасности."
 	icon_state = "jackboots_sec_white"
 	item_state = "jackboots_sec_white"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/shoes.dmi'

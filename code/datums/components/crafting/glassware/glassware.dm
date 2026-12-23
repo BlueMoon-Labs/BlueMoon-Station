@@ -2,7 +2,7 @@
 
 /obj/item/glasswork
 	name = "this is a bug!"
-	desc = "Ой-ой, программисты натворили чертовски плохо! Свяжитесь с местной кодовой обезьяной и расскажите им об этом!"
+	desc = "Ой-ой, программисты знатно накосячили! Свяжитесь с местной кодовой обезьяной и расскажите ей об этом!"
 	icon = 'icons/obj/glassworks.dmi'
 	w_class = WEIGHT_CLASS_SMALL
 	force = 1
@@ -12,7 +12,7 @@
 
 /obj/item/glasswork/glasskit
 	name = "glasswork tools"
-	desc = "Набор большинства инструментов, которые вам понадобятся для придания стеклу более сложных форм, придания ему формы и придания ему более совершенных форм."
+	desc = "Набор основных инструментов для формования, отливки и доводки стекла до более сложных форм."
 	icon_state = "glass_tools"
 	tool_behaviour = TOOL_GLASS_CUT //Cutting takes 20 ticks
 
@@ -31,7 +31,7 @@
 
 /obj/item/tea_plate
 	name = "tea saucer"
-	desc = "Полированная тарелка для чайной чашки. Как причудливо!"
+	desc = "Полированное блюдце для чайной чашки. Как изысканно!"
 	icon = 'icons/obj/glass_ware.dmi'
 	icon_state = "tea_plate"
 
@@ -61,7 +61,7 @@
 
 /obj/item/glasswork/glass_base/dish_part1
 	name = "half glass fodder sheet (dish)"
-	desc = "Лист стекла, разрезанный пополам. Похоже, его еще нужно сократить."
+	desc = "Лист стекла, разрезанный пополам. Похоже, его нужно обрезать ещё немного."
 	icon_state = "glass_base_half"
 	next_step = /obj/item/reagent_containers/glass/beaker/glass_dish
 
@@ -105,7 +105,7 @@
 
 /obj/item/glasswork/glass_base/glass_lens_part2
 	name = "heated half glass fodder sheet (lens)"
-	desc = "Хрустальное стекло, которое уже однажды было нагрето и готово к повторному нагреву."
+	desc = "Обрезанное стекло, которое уже нагрели один раз и которое готово к повторному нагреву."
 	icon_state = "glass_base_heat"
 	next_step = /obj/item/glasswork/glass_base/glass_lens_part3
 
@@ -146,7 +146,7 @@
 
 /obj/item/glasswork/glass_base/glass_lens_part5
 	name = "unpolished glass (lens)"
-	desc = "Неполированная стеклянная линза. Его необходимо отполировать сухой тканью."
+	desc = "Неполированная стеклянная линза. Её необходимо отполировать сухой тканью."
 	icon = 'icons/obj/glass_ware.dmi'
 	icon_state = "glass_optics"
 	next_step = /obj/item/glasswork/glass_base/glass_lens_part6
@@ -160,7 +160,7 @@
 
 /obj/item/glasswork/glass_base/glass_lens_part6
 	name = "unrefined glass (lens)"
-	desc = "Полированная стеклянная линза. Его необходимо отшлифовать песчаником."
+	desc = "Полированная стеклянная линза. Её необходимо довести до нужной формы песчаником."
 	icon = 'icons/obj/glass_ware.dmi'
 	icon_state = "glass_optics"
 	next_step = /obj/item/glasswork/glass_base/lens
@@ -330,7 +330,7 @@
 
 /obj/item/glasswork/glass_base/tea_plate
 	name = "glass fodder sheet (tea saucer)"
-	desc = "Набор стеклянных листов, предназначенных для обработки стекла. Это идеальное блюдце для чая. Его нужно нагреть чем-нибудь очень горячим."
+	desc = "Набор стеклянных листов для стекольных работ. Идеально подходит для изготовления чайного блюдца. Его нужно нагреть чем-нибудь очень горячим."
 	next_step = /obj/item/glasswork/glass_base/tea_plate1
 
 /obj/item/glasswork/glass_base/tea_plate/attackby(obj/item/I, mob/user, params)
@@ -389,7 +389,7 @@
 
 /obj/item/glasswork/glass_base/tea_cup
 	name = "glass fodder sheet (tea cup)"
-	desc = "Набор стеклянных листов, предназначенных для обработки стекла. Этот вариант идеален для чашки чая. Его нужно нагреть чем-нибудь очень горячим."
+	desc = "Набор стеклянных листов для стекольных работ. Идеально подходит для изготовления чайной чашки. Его нужно нагреть чем-нибудь очень горячим."
 	next_step = /obj/item/glasswork/glass_base/tea_cup1
 
 /obj/item/glasswork/glass_base/tea_cup/attackby(obj/item/I, mob/user, params)
@@ -429,7 +429,7 @@
 
 /obj/item/glasswork/glass_base/tea_cup3
 	name = "unpolished glass cup (tea cup)"
-	desc = "Неполированная стеклянная чашка. Его необходимо отполировать сухой тканью."
+	desc = "Неполированная стеклянная чашка. Её необходимо отполировать сухой тканью."
 	icon_state = "glass_base_half"
 	next_step = /obj/item/glasswork/glass_base/tea_cup4
 

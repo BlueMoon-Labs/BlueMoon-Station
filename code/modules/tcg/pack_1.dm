@@ -5,7 +5,7 @@
 
 /datum/tcg_card/pack_1/captain
 	name = "Captain"
-	desc = "НаноТрейзен нанимает капитана на каждую станцию. Однако большую часть времени они просто пьют ключ желания и защищают диск."
+	desc = "НаноТрейзен нанимает капитана на каждую станцию. Однако большую часть времени капитаны просто пьют виски и охраняют диск."
 	rules = "Human. Tap this card for 1 mana: inflict -1/-1 to an opposing creature card."
 	icon_state = "captain"
 
@@ -19,7 +19,7 @@
 
 /datum/tcg_card/pack_1/captain_hardsuit
 	name = "Apadyne Technologies Mk.2 R.I.O.T. Suit (Captain's Version)"
-	desc = "Сильно модифицированный Apadyne Technologies Mk.2 R.I.O.T. Костюм, перестроенный и переоборудованный в соответствии с высочайшими стандартами НаноТрейзен для передачи капитанам станций."
+	desc = "Сильно модифицированный костюм Apadyne Technologies Mk.2 R.I.O.T., переделанный и переоборудованный по высочайшим стандартам НаноТрейзен для капитанов станций."
 	rules = "On equip: Equipped unit gains +1/+1 for one turn"
 	icon_state = "captain_hardsuit"
 
@@ -61,7 +61,7 @@
 
 /datum/tcg_card/pack_1/cmo
 	name = "Chief Medical Officer"
-	desc = "Ожидается, что директор медицинского отдела, директор по маркетингу, будет поддерживать стандарты своих подчиненных."
+	desc = "Главный врач руководит медицинским отделом и должен поддерживать высокий уровень работы подчинённых."
 	rules = "Human. Whenever a Medical unit gains power, it gains +1 more."
 	icon_state = "cmo"
 
@@ -89,7 +89,7 @@
 
 /datum/tcg_card/pack_1/hos
 	name = "Head of Security"
-	desc = "НаноТрейзен нанимает большинство руководителей персонала на основании их дружелюбности, умения разрешать конфликты, способности справляться с ситуациями с высокими ставками, человечности и желания учиться. Руководителям службы безопасности нужно только высшее образование."
+	desc = "НаноТрейзен нанимает большинство глав отделов за дружелюбие, умение разрешать конфликты, справляться с ответственными ситуациями, человечность и желание учиться. Главам службы безопасности достаточно окончить среднюю школу."
 	rules = "Human. All opponent's cards cost 1 more until Head Of Security is removed from the battlefield."
 	icon_state = "hos"
 
@@ -159,7 +159,7 @@
 
 /datum/tcg_card/pack_1/rd_suit
 	name = "Nakamura Engineering B.O.M.B.Suit"
-	desc = "Костюм B.O.M.B.Nakamura Engineering представляет собой инновационную комбинацию костюма R.I.G.Suit и костюма-бомбы, идеально подходящую для исследования токсинов."
+	desc = "Костюм B.O.M.B.Suit от Nakamura Engineering — инновационное сочетание R.I.G.Suit и взрывозащитного костюма, идеально подходящее для исследований в отделе токсинов."
 	rules = "Reduces all incoming damage for 1. Does not work if damage is lethal."
 	icon_state = "rd_hardsuit"
 
@@ -248,7 +248,7 @@
 
 /datum/tcg_card/pack_1/cyborg_sec
 	name = "Cyborg (Security Shell)"
-	desc = "После инцидента в 2554 году Security Cyborg Shell был в одностороннем порядке прекращен и заменен Миротворцем. Тем не менее, многие подразделения остаются на вооружении различных других организаций, таких как частные вооруженные силы."
+	desc = "После инцидента в 2554 году охранные корпуса киборгов в одностороннем порядке вывели из эксплуатации и заменили миротворческими. Тем не менее многие экземпляры остаются на службе у других организаций, например частных военных компаний."
 	rules = "Asimov. Can attack humans, but deals only 1 damage."
 	icon_state = "borg_sec"
 
@@ -262,7 +262,7 @@
 
 /datum/tcg_card/pack_1/cyborg_sec
 	name = "Cyborg (Peacekeeper Shell)"
-	desc = "После одностороннего прекращения использования Security Shell в 2554 году после массовых сообщений о насилии киборгов над людьми, Peacekeeper Shell был введен в качестве временного решения до тех пор, пока проблемы не будут решены."
+	desc = "После массовых сообщений о насилии киборгов над людьми охранные корпуса в 2554 году в одностороннем порядке вывели из эксплуатации. Миротворческий корпус ввели как временное решение до устранения проблем."
 	rules = "Asimov. Tap this card: Restore 2 health for a friendly creature."
 	icon_state = "borg_peace"
 
@@ -304,7 +304,7 @@
 
 /datum/tcg_card/pack_1/cyborg_janitor
 	name = "Cyborg (Custodial Shell)"
-	desc = "Мощная и мощная чистящая машина. Они существуют для того, чтобы удалять пятна, мусор и навсегда заменять светильники. По закону Союз дворников обязан заявить, что эти машины не являются заменой дворника из плоти и крови."
+	desc = "Мощная уборочная машина по последнему слову техники. Создана, чтобы вечно выводить пятна, собирать мусор и менять лампы. По требованию профсоюза уборщиков мы обязаны заявить, что эти машины не заменяют уборщика из плоти и крови."
 	rules = "Asimov. After tapping this card, tap an opponent's Human card as well."
 	icon_state = "borg_janitor"
 
@@ -336,7 +336,7 @@
 
 /datum/tcg_card/pack_1/assistant
 	name = "Assistant"
-	desc = "Самая низкая лестница на лестнице занятости НаноТрейзен. Помощники нанимаются для помощи в выполнении задач, которые считаются «слишком черными для роботов»."
+	desc = "Низшая ступень карьерной лестницы НаноТрейзен: ассистентов нанимают помогать с работой, которая считается «слишком черновой даже для роботов»."
 	rules = "Greytide."
 	icon_state = "assistant"
 
@@ -350,7 +350,7 @@
 
 /datum/tcg_card/pack_1/greytider
 	name = "Greytider"
-	desc = "Самая низкая лестница на лестнице занятости НаноТрейзен. Помощники нанимаются для помощи в выполнении задач, которые считаются «слишком черными для роботов»."
+	desc = "Низшая ступень карьерной лестницы НаноТрейзен: ассистентов нанимают помогать с работой, которая считается «слишком черновой даже для роботов»."
 	rules = "Greytide. Instead of getting +1/+1 on the first turn, get it permanently."
 	icon_state = "greytider"
 
@@ -420,7 +420,7 @@
 
 /datum/tcg_card/pack_1/inquisitor
 	name = "Inquisitor's Hardsuit"
-	desc = "НаноТрейзен официально не верит в магию призраков или во что-то, что нельзя решить с помощью науки. Когда вы увидите, что кто-то появляется в одном из них, пусть это напомнит вам об этом факте."
+	desc = "НаноТрейзен официально не верит в призраков, магию и всё, с чем нельзя справиться при помощи науки. Когда увидите кого-нибудь в таком одеянии, вспомните об этом."
 	rules = "Holy. First Strike."
 	icon_state = "inquisitor"
 
@@ -448,7 +448,7 @@
 
 /datum/tcg_card/pack_1/lawyer
 	name = "Internal Affairs Agent"
-	desc = "НаноТрейзен знает цену хорошему юристу. Вот почему они все усердно работают в наших домашних офисах, защищая нас от легкомысленных трудовых исков со стороны ленивых и нехороших сотрудников, которым следует усердно работать, а не бездельничать, читая коллекционные карточки."
+	desc = "НаноТрейзен знает цену хорошему юристу. Поэтому все они трудятся в наших головных офисах, защищая нас от необоснованных трудовых исков ленивых никчёмных сотрудников, которым следовало бы работать, а не бездельничать за чтением коллекционных карт."
 	rules = "When an opponent attacks with a creature with 3 or more power this card gains Taunt."
 	icon_state = "lawyer"
 
@@ -490,7 +490,7 @@
 
 /datum/tcg_card/pack_1/mime
 	name = "Mime"
-	desc = "Если вы обратите внимание на мима, который вы можете совершить, чтобы совершить турне без молчания на фасаде. Это трагическое зрелище."
+	desc = "Если внимательно взглянуть миму в глаза, за его безмолвной маской можно увидеть бесконечные мучения. Это поистине трагично."
 	rules = "Tap this card: Pick an opponent's card and nullify it's effect until it leaves play."
 	icon_state = "mime"
 
@@ -504,7 +504,7 @@
 
 /datum/tcg_card/pack_1/cook
 	name = "Cook"
-	desc = "Каждый шеф-повар НаноТрейзен при приеме на работу обучается трём кухням по своему выбору, а также тщательно охраняемому секрету приготовления пищи в закрытых помещениях."
+	desc = "При приёме на работу каждый повар НаноТрейзен осваивает три кухни на выбор, а также тщательно охраняемое искусство ближнего кулинарного боя."
 	rules = "First Strike. When attacked, gain +1/0."
 	icon_state = "cook"
 
@@ -624,7 +624,7 @@
 
 /datum/tcg_card/pack_1/scientist_moth
 	name = "Scientist(Moth)"
-	desc = "Мотыльки — обычное явление в исследовательских отделах НаноТрейзен, выступая в качестве неотъемлемых идей для новых дизайнов одежды и инноваций в освещении."
+	desc = "Мотыльки часто встречаются в исследовательских отделах НаноТрейзен, где служат незаменимыми генераторами идей для новой одежды и инновационного освещения."
 	rules = ""
 	icon_state = "scientist_moth"
 
@@ -638,7 +638,7 @@
 
 /datum/tcg_card/pack_1/roboticist
 	name = "Roboticist"
-	desc = "Работа робототехника настолько близка, насколько НаноТрейзен юридически позволяет своим сотрудникам приходить к некромантии."
+	desc = "Работа робототехника — самое близкое к некромантии занятие, которое НаноТрейзен официально разрешает сотрудникам."
 	rules = "If a Asimov card on your side of the field is destroyed you may pay 2 mana and tap this card: Return that card to your hand."
 	icon_state = "roboticist"
 
@@ -712,7 +712,7 @@
 
 /datum/tcg_card/pack_1/runtime
 	name = "Runtime"
-	desc = "Рантайм — личный кошачий компаньон директора по маркетингу, известный своей ленью. Говорят, если открыть банку с тунцом где-нибудь на станции, она сбежит."
+	desc = "Рантайм — личная кошка главного врача, известная своей ленью. Говорят, стоит открыть банку тунца в любой точке станции, и она тут же прибежит."
 	rules = "You may sacrifice this card: reduce the cost of summoning a Medical card this turn by 2 mana."
 	icon_state = "runtime"
 
@@ -772,7 +772,7 @@
 
 /datum/tcg_card/pack_1/engineer
 	name = "Station Engineer"
-	desc = "Инженеры станции обслуживают сложную и деликатную сеть механизмов, которая поддерживает жизнь вам и всем остальным на вашей станции. Тогда никакого давления."
+	desc = "Инженеры станции обслуживают сложную и хрупкую сеть механизмов, поддерживающую жизнь вам и всем остальным на станции. Никакого давления, конечно."
 	rules = "Tap this card: Reduce the first hit taken by an ally to zero."
 	icon_state = "engineer"
 
@@ -846,7 +846,7 @@
 
 /datum/tcg_card/pack_1/cargo_tech
 	name = "Cargo Technician"
-	desc = "Рычание Карго. Любые сообщения о том, что грузовых техников часто одолевает революционный пыл, преувеличены."
+	desc = "Рядовые работники отдела снабжения. Любые сообщения о том, что грузчиков часто охватывает революционный пыл, преувеличены."
 	rules = "Once per turn: Give this card -1/0 and gain 1 mana."
 	icon_state = "cargo_tech"
 
@@ -860,7 +860,7 @@
 
 /datum/tcg_card/pack_1/shaft_miner
 	name = "Shaft Miner"
-	desc = "Когда станции нужны материалы, именно эти ребята рискуют своей жизнью, смело расчищая пустоши Нерасшифрованных, чтобы доставить их."
+	desc = "Когда станции нужны материалы, эти ребята рискуют жизнью, отважно осваивая пустоши Индешифрес, чтобы их добыть."
 	rules = "Tap this card: Draw one card. If it's not a spell, discard it."
 	icon_state = "miner"
 
@@ -990,7 +990,7 @@
 
 /datum/tcg_card/pack_1/deathsquad
 	name = "Deathsquad Officer"
-	desc = "Ходили слухи о станции смерти «Отряда смерти», где произошло что-то ужасное, но напоминаем, что это всего лишь ложь."
+	desc = "Ходят слухи об «эскадронах смерти», зачищающих станции, где случилось что-то ужасное. Напоминаем: всё это ложь."
 	rules = "Taunt. First Strike."
 	icon_state = "deathsquad"
 
@@ -1022,7 +1022,7 @@
 
 /datum/tcg_card/pack_1/chrono_legionare
 	name = "Chrono Legionare"
-	desc = "Ожидается, что в настоящее время проект Chrono Legionnaire, находящийся на самых ранних стадиях разработки, станет оружием самого времени."
+	desc = "Проект Chrono Legionnaire пока находится на самых ранних стадиях разработки; ожидается, что он превратит само время в оружие."
 	rules = "If this card is destroyed or discarded flip 3 coins. If the result has 2 or more heads add this card back to your hand. Otherwise send it to your graveyard."
 	icon_state = "chrono_legionare"
 
@@ -1050,7 +1050,7 @@
 
 /datum/tcg_card/pack_1/wizard
 	name = "Wizard"
-	desc = "Странные люди (или големы) в синих одеждах. По какой-то причине он выглядит полным занудой."
+	desc = "Странный человек (или голем) в синих одеждах. Почему-то выглядит полным задротом."
 	rules = "Flip a coin every turn. If tails, deal 2 damage to any enemy unit except Holy ones. If heads, deal 2 damage to self."
 	icon_state = "wizard"
 
@@ -1064,7 +1064,7 @@
 
 /datum/tcg_card/pack_1/abductor_armor
 	name = "Wizard Federation Standard Issue Hardsuit"
-	desc = "Знаменитый скафандр Федерации волшебников, по-видимому, созданный на основе захваченных инженеров скафандров, представляет собой впечатляющее сочетание технологии и магии."
+	desc = "Знаменитый скафандр Федерации волшебников, судя по всему скопированный с захваченных инженерных скафандров, представляет собой впечатляющее сочетание технологий и магии."
 	rules = "On Equip: The equipped creature cannot attack targets with Holy."
 	icon_state = "wizard_hardsuit"
 
@@ -1106,7 +1106,7 @@
 
 /datum/tcg_card/pack_1/nukie
 	name = "Nuclear Operative"
-	desc = "Рядовые солдаты ядерной армии синдиката, как правило, хорошо обучены и экипированы для выполнения своих мрачных обязанностей."
+	desc = "Ядерные оперативники — передовые бойцы армии Синдиката, обычно хорошо обученные и экипированные для своей мрачной работы."
 	rules = "Squad Tactics."
 	icon_state = "nukie"
 
@@ -1162,7 +1162,7 @@
 
 /datum/tcg_card/pack_1/angry_slime
 	name = "Crazy Slime"
-	desc = "Агрессивная слизь, жаждущая крови. Вы должны полностью потушить его."
+	desc = "Агрессивный слайм, жаждущий крови. Его определённо стоит потушить."
 	rules = "When attacking, search your deck for Crazy Slime and add it to your hand. Shuffle your deck afterwards."
 	icon_state = "angry_slime"
 
@@ -1228,7 +1228,7 @@
 
 /datum/tcg_card/pack_1/bag_of_holding
 	name = "Bag Of Greed"
-	desc = "СУМКА ЖАДНОСТИ ПОЗВОЛЯЕТ МНЕ ВЫБРАТЬ ЕЩЕ ДВЕ КАРТЫ. Я НАчну свой ход с игры в мешок жадности, который позволяет мне вытянуть еще две карты. Я БУДУ ИГРАТЬ В СУМКУ ДЛЯ КАРТ СОБЫТИЙ ЖАДНОСТИ, КОТОРАЯ ПОЗВОЛЯЕТ МНЕ ВЫБРАТЬ ДВЕ НОВЫЕ КАРТЫ."
+	desc = "МЕШОК ЖАДНОСТИ ПОЗВОЛЯЕТ МНЕ ВЗЯТЬ ЕЩЁ ДВЕ КАРТЫ. Я НАЧНУ ХОД С МЕШКА ЖАДНОСТИ, КОТОРЫЙ ПОЗВОЛЯЕТ МНЕ ВЗЯТЬ ЕЩЁ ДВЕ КАРТЫ. Я РАЗЫГРАЮ КАРТУ СОБЫТИЯ МЕШОК ЖАДНОСТИ, КОТОРАЯ ПОЗВОЛЯЕТ МНЕ ВЗЯТЬ ДВЕ НОВЫЕ КАРТЫ."
 	rules = "Draw 2 cards from your deck."
 	icon_state = "bag_of_holding"
 
@@ -1300,7 +1300,7 @@
 
 /datum/tcg_card/pack_1/economy_crash
 	name = "Economy Crash"
-	desc = "Итак, груз продал 20 канистр миазм, и теперь галактическая экономика переживает так называемый «катастрофический коллапс»."
+	desc = "Итак, карго продало 20 канистр миазм, и теперь галактическая экономика переживает так называемый «катастрофический коллапс»."
 	rules = "All cards cost 1 more mana to play."
 	icon_state = "economy_crash"
 
@@ -1348,7 +1348,7 @@
 
 /datum/tcg_card/pack_1/just_losses
 	name = "Justifiable Casualties"
-	desc = "Бит адский. Офицеры умирают. Сильнейшие из них живут."
+	desc = "Патруль — это ад. Офицеры гибнут. Выживают сильнейшие."
 	rules = "Sacrifice two friendly creatures from the battlefield then summon a creature from your hand at no mana cost."
 	icon_state = "just_losses"
 
@@ -1384,7 +1384,7 @@
 
 /datum/tcg_card/pack_1/nuclear_explosion
 	name = "Nuclear Explosion"
-	desc = "Мародеры Горлекса хорошо известны своим ядерным оружием и своей ядерной политикой в отношении его первого, второго, третьего и четвертого применения."
+	desc = "Мародёры Горлекса известны своим ядерным оружием и принципом: сначала ядерный удар, потом второй, третий и четвёртый."
 	rules = "Kill all units on the battlefield."
 	icon_state = "nuclear_explosion"
 

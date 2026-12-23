@@ -19,7 +19,7 @@
 
 /obj/item/clothing/head/bridgeofficer
 	name = "bridge officer cap"
-	desc = "Обычная синяя фуражка для наземного офицера."
+	desc = "Обычная синяя фуражка офицера, остающегося на заднем плане."
 	icon_state = "bridgeseccap"
 	item_state = "bridgeseccap"
 	icon = 'modular_splurt/icons/obj/clothing/head.dmi'
@@ -31,7 +31,7 @@
 
 /obj/item/clothing/head/bridgeofficer/beret
 	name = "bridge officer beret"
-	desc = "Обычный синий берет для наземного офицера."
+	desc = "Обычный синий берет офицера, остающегося на заднем плане."
 	icon_state = "beret_bridgesec"
 	item_state = "beret_bridgesec"
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi'
@@ -164,7 +164,7 @@
 
 /obj/item/clothing/head/hoodcowl
 	name = "Hood cowl"
-	desc = "Грязная, потертая тряпка с грубо вырезанными глазницами, которую едва ли можно назвать одеждой."
+	desc = "Грязная, потёртая тряпка с грубо вырезанными прорезями для глаз, которую едва ли можно назвать одеждой."
 	icon = 'modular_splurt/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi'
 	icon_state = "hoodcowl"

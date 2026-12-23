@@ -42,7 +42,7 @@
 
 /datum/design/c38_iceblox
 	name = "Speed Loader (.38 Iceblox)"
-	desc = "Предназначен для быстрой перезарядки револьверов. Пули Iceblox содержат криогенную полезную нагрузку."
+	desc = "Предназначен для быстрой перезарядки револьверов. Пули Iceblox содержат криогенный заряд."
 	id = "c38_iceblox"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 20000, /datum/material/plasma = 5000)
@@ -128,7 +128,7 @@
 
 /datum/design/mag_oldsmg/tx_mag
 	name = "WT-550 Semi-Auto SMG Uranium Magazine (4.6x30mm TX)"
-	desc = "Магазин на 32 патрона с урановым наконечником для устаревшего полуавтоматического пистолета-пулемета WT-550."
+	desc = "Магазин на 32 патрона с пулями с урановыми наконечниками для устаревшего полуавтоматического пистолета-пулемёта службы безопасности WT-550."
 	id = "mag_oldsmg_tx"
 	materials = list(/datum/material/iron = 6000, /datum/material/silver = 600, /datum/material/uranium = 2000)
 	build_path = /obj/item/ammo_box/magazine/wt550m9/wttx
@@ -137,7 +137,7 @@
 
 /datum/design/mag_oldsmg/rubber_mag
 	name = "WT-550 Semi-Auto SMG rubberbullets Magazine (4.6x30mm rubber)"
-	desc = "Магазин на 32 резиновых выстрела для устаревшего охранного полуавтоматического пистолета-пулемета WT-550."
+	desc = "Магазин на 32 патрона с резиновыми пулями для устаревшего полуавтоматического пистолета-пулемёта службы безопасности WT-550."
 	id = "mag_oldsmg_rubber"
 	materials = list(/datum/material/iron = 6000)
 	build_path = /obj/item/ammo_box/magazine/wt550m9/wtrubber
@@ -202,7 +202,7 @@
 
 /datum/design/stunshell
 	name = "Stun Shell"
-	desc = "Потрясающий патрон для дробовика."
+	desc = "Оглушающий патрон для дробовика."
 	id = "stunshell"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 200)
@@ -224,7 +224,7 @@
 
 /datum/design/cryostatis_shotgun_dart
 	name = "Cryostasis Shotgun Dart"
-	desc = "Дротик-дробовик, внутреннее устройство которого аналогично криостатному стакану, что позволяет реагентам не вступать в реакцию, находясь внутри."
+	desc = "Дротик для дробовика, устроенный подобно криостазной мензурке: реагенты внутри не вступают в реакции."
 	id = "shotgundartcryostatis"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 3500)
@@ -272,7 +272,7 @@
 
 /datum/design/pin_mindshield
 	name = "Mindshield Firing Pin"
-	desc = "Это предохранительный ударник, который разрешает доступ только пользователям, которым имплантирован мысленный щит."
+	desc = "Ударник службы безопасности, позволяющий стрелять только пользователям с имплантом защиты разума."
 	id = "pin_loyalty"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/silver = 600, /datum/material/diamond = 600, /datum/material/uranium = 200)
@@ -283,7 +283,7 @@
 
 /datum/design/pin_explorer
 	name = "Outback Firing Pin"
-	desc = "Этот ударник стреляет только тогда, когда тебя нет на месте, чувак!"
+	desc = "С этим ударником можно стрелять только вне станции, честное слово, приятель!"
 	id = "pin_explorer"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/silver = 1000, /datum/material/gold = 1000, /datum/material/iron = 500)
@@ -316,7 +316,7 @@
 
 /datum/design/stunrevolver
 	name = "Tesla Revolver"
-	desc = "Высокотехнологичный револьвер, стреляющий внутренними многоразовыми ударными патронами во вращающемся цилиндре. Картриджи можно перезаряжать с помощью обычных зарядных устройств."
+	desc = "Высокотехнологичный револьвер со встроенными многоразовыми электрошоковыми патронами во вращающемся барабане. Патроны можно заряжать в обычных зарядных устройствах."
 	id = "stunrevolver"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 10000, /datum/material/glass = 10000, /datum/material/silver = 10000)
@@ -367,7 +367,7 @@
 
 /datum/design/decloner
 	name = "Decloner"
-	desc = "Ваш противник превратится в беспорядочную кучу дерьма."
+	desc = "Ваш противник запузырится и превратится в бесформенную кучу жижи."
 	id = "decloner"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/gold = 5000,/datum/material/uranium = 10000)
@@ -455,7 +455,7 @@
 
 /datum/design/largecrossbow
 	name = "Energy Crossbow"
-	desc = "Энергетический арбалет, созданный методом реверс-инжиниринга, любимый диверсантами синдикатов и охотниками на карпов."
+	desc = "Воссозданный методом обратной разработки энергетический арбалет, излюбленное оружие диверсионных групп Синдиката и охотников на карпов."
 	id = "largecrossbow"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 5000, /datum/material/glass = 1500, /datum/material/uranium = 1500, /datum/material/silver = 1500)
@@ -516,7 +516,7 @@
 
 /datum/design/gravitygun
 	name = "One-point Bluespace-gravitational Manipulator"
-	desc = "Многорежимное устройство, взрывающее одноточечные блюспейс-гравитационные болты, локально искажающие гравитацию."
+	desc = "Многорежимное устройство, стреляющее точечными блюспейс-гравитационными зарядами, которые локально искажают гравитацию."
 	id = "gravitygun"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/silver = 8000, /datum/material/uranium = 8000, /datum/material/glass = 12000, /datum/material/iron = 12000, /datum/material/diamond = 3000, /datum/material/bluespace = 3000)
@@ -617,7 +617,7 @@
 
 /datum/design/jaeger_mag
 	name = "Jager magazine"
-	desc = "Довольно увесистый магазин весом 12 г на 5 выстрелов."
+	desc = "Довольно увесистый магазин 12-го калибра на 5 выстрелов."
 	id = "jaeger_mag"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 4000)
@@ -649,7 +649,7 @@
 
 /datum/design/suppressor
 	name = "Suppressor"
-	desc = "Глушитель переработанной конструкции, который подходит для большинства стрелкового оружия с резьбовым стволом."
+	desc = "Глушитель, воссозданный методом обратной разработки. Подходит к большинству образцов стрелкового оружия с резьбой на стволе."
 	id = "suppressor"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 2000, /datum/material/silver = 500)
@@ -660,7 +660,7 @@
 
 /datum/design/cleric_mace
 	name = "Cleric Mace"
-	desc = "Булава, достойная священнослужителя. Полезно для обхода пластинчатой ​​брони, но слишком громоздко для чего-то еще."
+	desc = "Булава, достойная священнослужителя. Эффективна против латных доспехов, но слишком громоздка для чего-либо ещё."
 	id = "cleric_mace"
 	build_type = AUTOLATHE
 	materials = list(MAT_CATEGORY_RIGID = 12000)
@@ -864,7 +864,7 @@
 
 /datum/design/cal41_liturgy
 	name = "Apostle to Liturgy upgrade kit"
-	desc = "Набор запчастей для модернизации Апостола. Можно использовать только на пустом пистолете."
+	desc = "Набор деталей для модернизации «Апостола». Применяется только к разряженному оружию."
 	id = "liturgy"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 7500, /datum/material/uranium = 2500, /datum/material/plastic = 1500)
@@ -875,7 +875,7 @@
 
 /datum/design/cal41_dies_irae
 	name = "Apostle to Dies Irae upgrade kit"
-	desc = "Набор запчастей для модернизации Апостола. Можно использовать только на пустом пистолете."
+	desc = "Набор деталей для модернизации «Апостола». Применяется только к разряженному оружию."
 	id = "dies_irae"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 7500, /datum/material/gold = 1500, /datum/material/titanium = 1000 )
@@ -886,7 +886,7 @@
 
 /datum/design/cal41_anathema
 	name = "Apostle to Anathema upgrade kit"
-	desc = "Набор запчастей для модернизации Апостола. Можно использовать только на пустом пистолете."
+	desc = "Набор деталей для модернизации «Апостола». Применяется только к разряженному оружию."
 	id = "anathema"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 7500, /datum/material/titanium = 1000 )
@@ -897,7 +897,7 @@
 
 /datum/design/cal41_Mea_culpa
 	name = "Apostle to Mea_culpa upgrade kit"
-	desc = "Набор запчастей для модернизации Апостола. Можно использовать только на пустом пистолете."
+	desc = "Набор деталей для модернизации «Апостола». Применяется только к разряженному оружию."
 	id = "Mea_culpa"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 7500, /datum/material/titanium = 1000 )
@@ -908,7 +908,7 @@
 
 /datum/design/cal41_Misericordia 
 	name = "Exorcist to Misericordia  upgrade kit"
-	desc = "Набор запчастей для модернизации Апостола. Можно использовать только на пустом пистолете."
+	desc = "Набор деталей для модернизации «Апостола». Применяется только к разряженному оружию."
 	id = "Misericordia"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 7500, /datum/material/titanium = 1000 )

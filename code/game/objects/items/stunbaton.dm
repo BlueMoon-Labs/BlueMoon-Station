@@ -3,7 +3,7 @@
 
 /obj/item/melee/baton
 	name = "stunbaton"
-	desc = "Электрошоковая дубинка для вывода из строя людей."
+	desc = "Электрошоковая дубинка для обездвиживания людей."
 	icon_state = "stunbaton"
 	item_state = "baton"
 	lefthand_file = 'icons/mob/inhands/equipment/security_lefthand.dmi'
@@ -302,7 +302,7 @@
 
 /obj/item/melee/baton/stunsword
 	name = "stunsword"
-	desc = "Не совсем острый, этот меч функционально идентичен своему аналогу-дубинке."
+	desc = "Этот меч на самом деле не заточен и по своим функциям ничем не отличается от электрошоковой дубинки."
 	icon_state = "stunsword"
 	item_state = "sword"
 
@@ -328,7 +328,7 @@
 
 /obj/item/ssword_kit
 	name = "stunsword kit"
-	desc = "модкит для превращения электрошокера в электрошокер"
+	desc = "Набор модификации для превращения электрошоковой дубинки в электрошоковый меч."
 	icon = 'icons/obj/vending_restock.dmi'
 	icon_state = "refill_donksoft"
 	var/product = /obj/item/melee/baton/stunsword //what it makes
@@ -381,7 +381,7 @@
 
 /obj/item/melee/baton/boomerang
 	name = "\improper OZtek Boomerang"
-	desc = "Эти высокотехнологичные бумеранги, изобретенные в 2486 году для великой войны космических эму Австралийской конфедерацией, также исключительно хорошо действуют на оглушающих членов экипажа. Только будьте осторожны, чтобы не поймать его, когда его бросят!"
+	desc = "Эти высокотехнологичные бумеранги, изобретённые конфедерацией Австраликус в 2486 году для Великой войны с космическими эму, также отлично оглушают членов экипажа. Только не забудьте поймать бумеранг после броска!"
 	throw_speed = 1.5
 	icon_state = "boomerang"
 	item_state = "boomerang"

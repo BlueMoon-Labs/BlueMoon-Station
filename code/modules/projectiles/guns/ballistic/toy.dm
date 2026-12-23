@@ -1,6 +1,6 @@
 /obj/item/gun/ballistic/automatic/toy
 	name = "foam force SMG"
-	desc = "Прототип игрушечного пистолета-пулемета с трехзарядной очередью. Возраст от 8 лет и старше."
+	desc = "Прототип игрушечного пистолета-пулемёта, стреляющего очередями по три выстрела. Для детей от 8 лет."
 	icon = 'icons/obj/guns/toy.dmi'
 	icon_state = "saber"
 	item_state = "gun"
@@ -48,7 +48,7 @@
 
 /obj/item/gun/ballistic/automatic/toy/pistol/enforcer
 	name = "foam enforcer"
-	desc = "Версия Enforcer для стрельбы пеной, предназначенная для обучения новых кадетов, которым нельзя доверять резиновые пули."
+	desc = "Версия Enforcer, стреляющая поролоновыми снарядами, для обучения новых кадетов, которым нельзя доверить резиновые пули."
 	icon_state = "enforcer"
 	mag_type = /obj/item/ammo_box/magazine/toy/enforcer
 	can_flashlight = TRUE
@@ -67,7 +67,7 @@
 
 /obj/item/gun/ballistic/shotgun/toy
 	name = "foam force shotgun"
-	desc = "Игрушечный дробовик с деревянной фурнитурой и емкостью на четыре патрона под ней. Возраст от 8 лет и старше."
+	desc = "Игрушечный дробовик с деревянной фурнитурой и подствольным магазином на четыре патрона. Для детей от 8 лет."
 	icon = 'icons/obj/guns/toy.dmi'
 	force = 0
 	throwforce = 0
@@ -101,7 +101,7 @@
 
 /obj/item/gun/ballistic/automatic/c20r/toy //This is the syndicate variant with syndicate firing pin and riot darts.
 	name = "donksoft SMG"
-	desc = "Игрушечный пистолет-пулемет с двухзарядной очередью в стиле булл-пап, получивший обозначение C-20r. Возраст от 8 лет и старше."
+	desc = "Игрушечный пистолет-пулемёт C-20r по схеме булл-пап, стреляющий очередями по два выстрела. Для детей от 8 лет."
 	icon = 'icons/obj/guns/toy.dmi'
 	can_suppress = TRUE
 	item_flags = NONE
@@ -137,7 +137,7 @@
 
 /obj/item/gun/ballistic/automatic/toy/magrifle
 	name = "foamag rifle"
-	desc = "Пенопластовая магнитная винтовка. Возраст от 8 лет и старше."
+	desc = "Магнитная винтовка, стреляющая поролоновыми снарядами. Для детей от 8 лет."
 	icon_state = "foamagrifle"
 	obj_flags = NONE
 	mag_type = /obj/item/ammo_box/magazine/toy/foamag

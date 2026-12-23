@@ -3,7 +3,7 @@
 
 /obj/item/clothing/mask/gas/radmask
 	name = "radiation mask"
-	desc = "Маска, которая в некоторой степени защищает пользователя от радиации. Не так эффективно, как радиационный капюшон, но лучше, чем ничего."
+	desc = "Маска, которая отчасти защищает владельца от радиации. Не так эффективна, как противорадиационный капюшон, но лучше, чем ничего."
 	icon = 'modular_splurt/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/mask.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/mask_muzzle.dmi'
@@ -23,7 +23,7 @@
 // GWTB-inspired thing wooo
 /obj/item/clothing/mask/gas/goner
 	name = "operative trencher gas mask"
-	desc = "Защитная маска, закрывающая голову. Эту модель противогаза сделали дураки и романтически-апокалиптические люди. У него даже есть соответствующий фильтр!"
+	desc = "Защитная маска, закрывающая голову. Эту модель противогаза создали безликие солдаты и романтики апокалипсиса. На ней даже установлен настоящий фильтр!"
 	icon = 'modular_splurt/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/mask.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/mask_muzzle.dmi'
@@ -33,7 +33,7 @@
 
 /obj/item/clothing/mask/gas/goner/basic
 	name = "trencher gas mask"
-	desc = "Маска, закрывающая голову. Эту модель противогаза сделали дураки и романтически-апокалиптические люди. Все еще не подходит для блокировки потока газа."
+	desc = "Маска, закрывающая голову. Эту модель противогаза создали безликие солдаты и романтики апокалипсиса. От газа она по-прежнему не защищает."
 	armor_type = /datum/armor/none
 
 // Cosmetic gas mask for Bane Syndrome (masked_mook)

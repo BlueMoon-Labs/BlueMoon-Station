@@ -39,7 +39,7 @@
 /obj/item/reagent_containers/food/snacks/grown/tobacco/space
 	seed = /obj/item/seeds/tobacco/space
 	name = "space tobacco leaves"
-	desc = "Высушите их, чтобы получить космический дым."
+	desc = "Высушите их, чтобы сделать космические сигареты."
 	icon_state = "stobacco_leaves"
 	distill_reagent = null
 	wine_power = 50

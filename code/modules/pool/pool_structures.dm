@@ -28,7 +28,7 @@
 
 /obj/item/pool_ladder
 	name = "Pool Ladder"
-	desc = "Лестница для бассейна. Поместите его на краю бассейна, стоя в воде, чтобы безопасно выбраться."
+	desc = "Лестница для бассейна. Установите её на краю бассейна, стоя в воде, чтобы безопасно выбраться."
 	icon = 'icons/obj/machines/pool.dmi'
 	icon_state = "ladder"
 	w_class = WEIGHT_CLASS_SMALL

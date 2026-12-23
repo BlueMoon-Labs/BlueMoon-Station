@@ -13,7 +13,7 @@
 
 /obj/structure/sign/directions/science
 	name = "science department"
-	desc = "Указатель направления, указывающий, в какой стороне находится факультет науки."
+	desc = "Указатель направления к научному отделу."
 	icon_state = "direction_sci"
 
 /obj/structure/sign/directions/engineering
@@ -63,7 +63,7 @@
 
 /obj/structure/sign/directions/dorms
 	name = "dorm"
-	desc = "Номера общежитий, помогите другим найти вас, или вы найдете других."
+	desc = "Номера спален помогают другим найти вас, а вам — найти других."
 	icon = 'icons/obj/decals.dmi'
 	icon_state = "dormnum"
 

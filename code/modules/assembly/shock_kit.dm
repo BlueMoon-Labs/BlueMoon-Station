@@ -1,6 +1,6 @@
 /obj/item/assembly/shock_kit
 	name = "electrohelmet assembly"
-	desc = "Судя по всему, он сделан как из электропакета, так и из шлема."
+	desc = "Судя по всему, он собран из электроранца и шлема."
 	icon = 'icons/obj/assemblies.dmi'
 	icon_state = "shock_kit"
 	var/obj/item/clothing/head/helmet/part1 = null

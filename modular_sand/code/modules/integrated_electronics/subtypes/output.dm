@@ -5,7 +5,7 @@
 //Frequency: what channel to output in. This is a STRING, not a number, due to how comms work. It has to be the frequency without the dot, aka for common you need to put "1459"
 /obj/item/integrated_circuit/output/text_to_radio
 	name = "text-to-radio circuit"
-	desc = "Принимает любую строку в качестве входных данных и заставляет устройство выводить ее в радиоприемник с частотой, выбранной в качестве входной."
+	desc = "Принимает на вход любую строку и передаёт её по радио на частоте, указанной на другом входе."
 	extended_desc = "Similar to the text-to-speech circuit, except the fact that the text is converted into a subspace signal and broadcasted to the desired frequency, or 1459 as default.\
 					The frequency is a number, and doesn't need the dot. Example: Common frequency is 145.9, so the result is 1459 as a number."
 	icon_state = "speaker"
@@ -91,7 +91,7 @@
 //sandstorm original - pointer
 /obj/item/integrated_circuit/output/pointer
 	name = "pointer circuit"
-	desc = "Берет ссылку и указывает на нее при активации."
+	desc = "Принимает ссылку и при активации указывает на соответствующий объект."
 	extended_desc = "This machine points at something for everyone to see."
 	icon_state = "pull_claw"
 	complexity = 2

@@ -23,7 +23,7 @@
 
 /obj/item/organ/cyberimp/arm/monostring
 	name = "Monowire implant"
-	desc = "Тонкая мономолекулярная нить, спрятанная в предплечье, предназначена для использования в качестве гарроты из колючей проволоки. При установке занимает оба кронштейна."
+	desc = "Тонкая мономолекулярная нить, скрытая в предплечье и разворачиваемая в удавку с режущей кромкой. При установке занимает обе руки."
 	contents = newlist(/obj/item/melee/implantmonostring)
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "implant_mono_wire_sec"
@@ -45,7 +45,7 @@
 
 /obj/item/organ/cyberimp/arm/gorilla
 	name = "Gorilla arms implant"
-	desc = "Усиленные миомерные приводы интегрированы в обе руки. Пассивно увеличивает урон от удара, позволяет открыть шлюзы нажатием клавиши Alt и стабилизирует ваши руки, чтобы полностью компенсировать отдачу оружия. При установке занимает оба кронштейна."
+	desc = "Усиленные миомерные приводы, встроенные в обе руки. Пассивно увеличивают урон от ударов кулаками, позволяют силой открывать шлюзы щелчком с зажатой клавишей Alt и стабилизируют руки, полностью компенсируя отдачу оружия. При установке занимают обе руки."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "implant_gorilla_arms_sec"
 	occupies_both_arms = TRUE
@@ -244,7 +244,7 @@
 
 /obj/item/organ/cyberimp/arm/handgun
 	name = "Integrated hand cannon implant"
-	desc = "Компактный взрывной гранатомет, встроенный в руку. Ствол выдвигается из цевья и убирается, когда он не используется."
+	desc = "Компактный гранатомёт, встроенный в руку. Ствол выдвигается из предплечья и убирается, когда не используется."
 	contents = newlist(/obj/item/gun/energy/implanthandgun)
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "implant_projectile_launcher_sec"
@@ -650,7 +650,7 @@
 
 /obj/item/gun/energy/implanthandgun
 	name = "Integrated hand cannon"
-	desc = "Компактный взрывной гранатомет, встроенный в руку. Никакого видимого ствола, пока он не развернут."
+	desc = "Компактный гранатомёт, встроенный в руку. Ствол не виден, пока оружие не развёрнуто."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "implant_projectile_launcher_sec_laser"
 	item_state = "projectile_launcher"

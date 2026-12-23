@@ -5,7 +5,7 @@
 	armor_type = /datum/armor/electronic_assembly
 	name = "electronic assembly"
 	obj_flags = CAN_BE_HIT | UNIQUE_RENAME
-	desc = "Это чехол для сборки небольшой электроники."
+	desc = "Корпус для сборки небольшой электроники."
 	w_class = WEIGHT_CLASS_SMALL
 	icon = 'icons/obj/assemblies/electronic_setups.dmi'
 	icon_state = "setup_small"
@@ -738,38 +738,38 @@
 /obj/item/electronic_assembly/calc
 	name = "type-b electronic assembly"
 	icon_state = "setup_small_calc"
-	desc = "Это чехол для сборки небольшой электроники. Этот напоминает карманный калькулятор."
+	desc = "Корпус для сборки небольшой электроники. Напоминает карманный калькулятор."
 
 /obj/item/electronic_assembly/clam
 	name = "type-c electronic assembly"
 	icon_state = "setup_small_clam"
-	desc = "Это чехол для сборки небольшой электроники. Этот имеет конструкцию раскладушки."
+	desc = "Корпус для сборки небольшой электроники. Выполнен в виде раскладушки."
 
 /obj/item/electronic_assembly/simple
 	name = "type-d electronic assembly"
 	icon_state = "setup_small_simple"
-	desc = "Это чехол для сборки небольшой электроники. У этого простой дизайн."
+	desc = "Корпус для сборки небольшой электроники. Простой дизайн."
 
 /obj/item/electronic_assembly/hook
 	name = "type-e electronic assembly"
 	icon_state = "setup_small_hook"
-	desc = "Это чехол для сборки небольшой электроники. Похоже, у него есть зажим для ремня, но он чисто декоративный."
+	desc = "Корпус для сборки небольшой электроники. Похоже, у него есть зажим для ремня, но он чисто декоративный."
 
 /obj/item/electronic_assembly/pda
 	name = "type-f electronic assembly"
 	icon_state = "setup_small_pda"
-	desc = "Это чехол для сборки небольшой электроники. Этот похож на КПК."
+	desc = "Корпус для сборки небольшой электроники. Похож на КПК."
 	slot_flags = ITEM_SLOT_ID | ITEM_SLOT_BELT
 
 /obj/item/electronic_assembly/dildo
 	name = "type-g electronic assembly"
 	icon_state = "setup_dildo_medium"
-	desc = "Это чехол для сборки небольшой электроники. У этого есть фаллический дизайн."
+	desc = "Корпус для сборки небольшой электроники. Имеет фаллическую форму."
 
 /obj/item/electronic_assembly/small
 	name = "electronic device"
 	icon_state = "setup_device"
-	desc = "Это случай для создания миниатюрной электроники."
+	desc = "Корпус для сборки миниатюрной электроники."
 	w_class = WEIGHT_CLASS_TINY
 	max_components = IC_MAX_SIZE_BASE / 2
 	max_complexity = IC_COMPLEXITY_BASE / 2
@@ -780,32 +780,32 @@
 /obj/item/electronic_assembly/small/cylinder
 	name = "type-b electronic device"
 	icon_state = "setup_device_cylinder"
-	desc = "Это случай для создания миниатюрной электроники. Этот имеет цилиндрическую форму."
+	desc = "Корпус для сборки миниатюрной электроники. Имеет цилиндрическую форму."
 
 /obj/item/electronic_assembly/small/scanner
 	name = "type-c electronic device"
 	icon_state = "setup_device_scanner"
-	desc = "Это случай для создания миниатюрной электроники. Этот имеет дизайн, похожий на сканер."
+	desc = "Корпус для сборки миниатюрной электроники. По форме напоминает сканер."
 
 /obj/item/electronic_assembly/small/hook
 	name = "type-d electronic device"
 	icon_state = "setup_device_hook"
-	desc = "Это случай для создания миниатюрной электроники. Похоже, у него есть зажим для ремня, но он чисто декоративный."
+	desc = "Корпус для сборки миниатюрной электроники. Похоже, у него есть зажим для ремня, но он чисто декоративный."
 
 /obj/item/electronic_assembly/small/box
 	name = "type-e electronic device"
 	icon_state = "setup_device_box"
-	desc = "Это случай для создания миниатюрной электроники. У этого есть квадратный дизайн."
+	desc = "Корпус для сборки миниатюрной электроники. Имеет форму коробки."
 
 /obj/item/electronic_assembly/small/dildo
 	name = "type-f electronic device"
 	icon_state = "setup_dildo_small"
-	desc = "Это случай для создания миниатюрной электроники. У этого есть фаллический дизайн."
+	desc = "Корпус для сборки миниатюрной электроники. Имеет фаллическую форму."
 
 /obj/item/electronic_assembly/medium
 	name = "electronic mechanism"
 	icon_state = "setup_medium"
-	desc = "Это случай для создания электроники среднего размера."
+	desc = "Корпус для сборки электроники среднего размера."
 	w_class = WEIGHT_CLASS_NORMAL
 	max_components = IC_MAX_SIZE_BASE * 2
 	max_complexity = IC_COMPLEXITY_BASE * 2
@@ -816,23 +816,23 @@
 /obj/item/electronic_assembly/medium/box
 	name = "type-b electronic mechanism"
 	icon_state = "setup_medium_box"
-	desc = "Это случай для создания электроники среднего размера. У этого есть квадратный дизайн."
+	desc = "Корпус для сборки электроники среднего размера. Имеет форму коробки."
 
 /obj/item/electronic_assembly/medium/clam
 	name = "type-c electronic mechanism"
 	icon_state = "setup_medium_clam"
-	desc = "Это случай для создания электроники среднего размера. Этот имеет конструкцию раскладушки."
+	desc = "Корпус для сборки электроники среднего размера. Выполнен в виде раскладушки."
 
 /obj/item/electronic_assembly/medium/medical
 	name = "type-d electronic mechanism"
 	icon_state = "setup_medium_med"
-	desc = "Это случай для создания электроники среднего размера. Этот напоминает какой-то медицинский аппарат."
+	desc = "Корпус для сборки электроники среднего размера. Напоминает какой-то медицинский аппарат."
 
 /obj/item/electronic_assembly/medium/gun
 	name = "type-e electronic mechanism"
 	icon_state = "setup_medium_gun"
 	item_state = "circuitgun"
-	desc = "Это случай для создания электроники среднего размера. Этот напоминает пистолет или какой-то инструмент, если вы настроены оптимистично. Он может стрелять из оружия и бросать предметы, пока пользователь держит его."
+	desc = "Корпус для сборки электроники среднего размера. Напоминает пистолет — или, если вы оптимист, какой-то инструмент. Позволяет стрелять из оружия и бросать предметы, пока пользователь держит его в руке."
 	lefthand_file = 'icons/mob/inhands/weapons/guns_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/guns_righthand.dmi'
 	can_fire_equipped = TRUE
@@ -840,18 +840,18 @@
 /obj/item/electronic_assembly/medium/radio
 	name = "type-f electronic mechanism"
 	icon_state = "setup_medium_radio"
-	desc = "Это случай для создания электроники среднего размера. Этот напоминает старое радио."
+	desc = "Корпус для сборки электроники среднего размера. Напоминает старый радиоприёмник."
 
 /obj/item/electronic_assembly/medium/dildo
 	name = "type-g electronic mechanism"
 	icon_state = "setup_dildo_large"
-	desc = "Это случай для создания электроники среднего размера. У этого есть фаллический дизайн."
+	desc = "Корпус для сборки электроники среднего размера. Имеет фаллическую форму."
 
 
 /obj/item/electronic_assembly/large
 	name = "electronic machine"
 	icon_state = "setup_large"
-	desc = "Это случай для создания крупной электроники."
+	desc = "Корпус для сборки крупной электроники."
 	w_class = WEIGHT_CLASS_BULKY
 	max_components = IC_MAX_SIZE_BASE * 4
 	max_complexity = IC_COMPLEXITY_BASE * 4
@@ -862,32 +862,32 @@
 /obj/item/electronic_assembly/large/scope
 	name = "type-b electronic machine"
 	icon_state = "setup_large_scope"
-	desc = "Это случай для создания крупной электроники. Это похоже на осциллограф."
+	desc = "Корпус для сборки крупной электроники. Напоминает осциллограф."
 
 /obj/item/electronic_assembly/large/terminal
 	name = "type-c electronic machine"
 	icon_state = "setup_large_terminal"
-	desc = "Это случай для создания крупной электроники. Этот напоминает компьютерный терминал."
+	desc = "Корпус для сборки крупной электроники. Напоминает компьютерный терминал."
 
 /obj/item/electronic_assembly/large/arm
 	name = "type-d electronic machine"
 	icon_state = "setup_large_arm"
-	desc = "Это случай для создания крупной электроники. Этот напоминает роботизированную руку."
+	desc = "Корпус для сборки крупной электроники. Напоминает роботизированную руку."
 
 /obj/item/electronic_assembly/large/tall
 	name = "type-e electronic machine"
 	icon_state = "setup_large_tall"
-	desc = "Это случай для создания крупной электроники. У этого высокая конструкция."
+	desc = "Корпус для сборки крупной электроники. Имеет вытянутую вверх форму."
 
 /obj/item/electronic_assembly/large/industrial
 	name = "type-f electronic machine"
 	icon_state = "setup_large_industrial"
-	desc = "Это случай для создания крупной электроники. Это напоминает какое-то промышленное оборудование."
+	desc = "Корпус для сборки крупной электроники. Напоминает какое-то промышленное оборудование."
 
 /obj/item/electronic_assembly/drone
 	name = "electronic drone"
 	icon_state = "setup_drone"
-	desc = "Это случай для создания мобильной электроники."
+	desc = "Корпус для сборки передвижной электроники."
 	w_class = WEIGHT_CLASS_NORMAL
 	max_components = IC_MAX_SIZE_BASE * 3
 	max_complexity = IC_COMPLEXITY_BASE * 3
@@ -903,32 +903,32 @@
 /obj/item/electronic_assembly/drone/arms
 	name = "type-b electronic drone"
 	icon_state = "setup_drone_arms"
-	desc = "Это случай для создания мобильной электроники. Этот вооружен и опасен."
+	desc = "Корпус для сборки передвижной электроники. Вооружён и опасен."
 
 /obj/item/electronic_assembly/drone/secbot
 	name = "type-c electronic drone"
 	icon_state = "setup_drone_secbot"
-	desc = "Это случай для создания мобильной электроники. Этот похож на секьюритрон."
+	desc = "Корпус для сборки передвижной электроники. Похож на секьюритрона."
 
 /obj/item/electronic_assembly/drone/medbot
 	name = "type-d electronic drone"
 	icon_state = "setup_drone_medbot"
-	desc = "Это случай для создания мобильной электроники. Этот напоминает Medibot."
+	desc = "Корпус для сборки передвижной электроники. Напоминает медбота."
 
 /obj/item/electronic_assembly/drone/genbot
 	name = "type-e electronic drone"
 	icon_state = "setup_drone_genbot"
-	desc = "Это случай для создания мобильной электроники. У этого есть общий дизайн бота."
+	desc = "Корпус для сборки передвижной электроники. Выглядит как обычный бот."
 
 /obj/item/electronic_assembly/drone/android
 	name = "type-f electronic drone"
 	icon_state = "setup_drone_android"
-	desc = "Это случай для создания мобильной электроники. Этот имеет гуманоидный дизайн."
+	desc = "Корпус для сборки передвижной электроники. Имеет человекоподобную форму."
 
 /obj/item/electronic_assembly/wallmount
 	name = "wall-mounted electronic assembly"
 	icon_state = "setup_wallmount_medium"
-	desc = "Это случай для создания электроники среднего размера. Он имеет намагниченную основу, позволяющую ему прилипать к стенам, но вам все равно придется закручивать крепежные болты, чтобы он оставался на месте."
+	desc = "Корпус для сборки электроники среднего размера. Намагниченная задняя панель позволяет ему держаться на стенах, но для надёжного крепления всё равно нужно затянуть болты гаечным ключом."
 	w_class = WEIGHT_CLASS_NORMAL
 	max_components = IC_MAX_SIZE_BASE * 2
 	max_complexity = IC_COMPLEXITY_BASE * 2
@@ -936,7 +936,7 @@
 /obj/item/electronic_assembly/wallmount/heavy
 	name = "heavy wall-mounted electronic assembly"
 	icon_state = "setup_wallmount_large"
-	desc = "Это случай для создания крупной электроники. Он имеет намагниченную основу, позволяющую ему прилипать к стенам, но вам все равно придется закручивать крепежные болты, чтобы он оставался на месте."
+	desc = "Корпус для сборки крупной электроники. Намагниченная задняя панель позволяет ему держаться на стенах, но для надёжного крепления всё равно нужно затянуть болты гаечным ключом."
 	w_class = WEIGHT_CLASS_BULKY
 	max_components = IC_MAX_SIZE_BASE * 4
 	max_complexity = IC_COMPLEXITY_BASE * 4
@@ -944,7 +944,7 @@
 /obj/item/electronic_assembly/wallmount/light
 	name = "light wall-mounted electronic assembly"
 	icon_state = "setup_wallmount_small"
-	desc = "Это чехол для сборки небольшой электроники. Он имеет намагниченную основу, позволяющую ему прилипать к стенам, но вам все равно придется закручивать крепежные болты, чтобы он оставался на месте."
+	desc = "Корпус для сборки небольшой электроники. Намагниченная задняя панель позволяет ему держаться на стенах, но для надёжного крепления всё равно нужно затянуть болты гаечным ключом."
 	w_class = WEIGHT_CLASS_SMALL
 	max_components = IC_MAX_SIZE_BASE
 	max_complexity = IC_COMPLEXITY_BASE
@@ -952,7 +952,7 @@
 /obj/item/electronic_assembly/wallmount/tiny
 	name = "tiny wall-mounted electronic assembly"
 	icon_state = "setup_wallmount_tiny"
-	desc = "Это случай для создания крошечной электроники. Он имеет намагниченную основу, позволяющую ему прилипать к стенам, но вам все равно придется закручивать крепежные болты, чтобы он оставался на месте."
+	desc = "Корпус для сборки миниатюрной электроники. Намагниченная задняя панель позволяет ему держаться на стенах, но для надёжного крепления всё равно нужно затянуть болты гаечным ключом."
 	w_class = WEIGHT_CLASS_TINY
 	max_components = IC_MAX_SIZE_BASE / 2
 	max_complexity = IC_COMPLEXITY_BASE / 2

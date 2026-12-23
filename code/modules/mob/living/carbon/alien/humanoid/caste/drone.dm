@@ -38,7 +38,7 @@
 
 /obj/effect/proc_holder/alien/evolve/maid
 	name = "Evolve to Maid Queen"
-	desc = "Станьте королевой-служанкой улья. Одновременно может существовать только одна королева. Королевы-девицы не умеют нести яйца. Стоит 450 Плазмы."
+	desc = "Станьте королевой-горничной улья. Одновременно может существовать только одна королева. Королевы-горничные не могут откладывать яйца. Стоит 450 плазмы."
 	action_icon_state = "alien_evolve_drone"
 
 /obj/effect/proc_holder/alien/evolve/fire(mob/living/carbon/alien/humanoid/user)

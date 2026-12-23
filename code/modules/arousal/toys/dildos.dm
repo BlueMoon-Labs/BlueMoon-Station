@@ -3,7 +3,7 @@
 //////////
 /obj/item/dildo
 	name 				= "dildo"
-	desc 				= "Флоппи!"
+	desc 				= "Гибкий!"
 	icon 				= 'icons/obj/genitals/dildo.dmi'
 	force 				= 0
 	hitsound			= 'sound/weapons/tap.ogg'

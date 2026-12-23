@@ -14,7 +14,7 @@ GLOBAL_LIST_EMPTY(custom_shuttle_machines)		//Machines that require updating (He
 	icon_state = "rsd"
 	lefthand_file = 'icons/mob/inhands/equipment/tools_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/tools_righthand.dmi'
-	desc = "Устройство, используемое для определения площади, необходимой для нестандартных кораблей. Использует кристаллы блюспейс для создания кораблей, способных блюспейс."
+	desc = "Устройство для разметки области самодельных кораблей. Использует блюспейс-кристаллы, чтобы корабли могли совершать блюспейс-переходы."
 	density = FALSE
 	anchored = FALSE
 	flags_1 = CONDUCT_1

@@ -15,7 +15,7 @@
 //Survival Capsule
 /obj/item/survivalcapsule
 	name = "bluespace shelter capsule"
-	desc = "Временное убежище, хранящееся в кармане блюспейса."
+	desc = "Аварийное убежище, хранящееся в кармане блюспейса."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "capsule"
 	w_class = WEIGHT_CLASS_TINY
@@ -87,7 +87,7 @@
 
 /obj/item/survivalcapsule/luxury/empty
 	name = "large empty capsule"
-	desc = "Чрезвычайно большая капсула, требующая энергии. Полезно для проектов во всем."
+	desc = "Чрезвычайно большая капсула, требующая электропитания. Пригодится для самых разных проектов."
 	template_id = "shelter_delta"
 
 /obj/item/survivalcapsule/luxury/penthouse
@@ -228,7 +228,7 @@
 //Survival Storage Unit
 /obj/machinery/smartfridge/survival_pod
 	name = "survival pod storage"
-	desc = "Отапливаемый складской комплекс."
+	desc = "Шкаф для хранения с подогревом."
 	icon_state = "donkvendor"
 	icon = 'icons/obj/lavaland/donkvendor.dmi'
 	light_range = 5
@@ -262,7 +262,7 @@
 
 /obj/machinery/smartfridge/survival_pod/empty
 	name = "dusty survival pod storage"
-	desc = "Отапливаемый складской комплекс. Этот видел лучшие дни."
+	desc = "Шкаф для хранения с подогревом. Он знавал лучшие времена."
 	empty = TRUE
 
 //Fans
@@ -345,7 +345,7 @@
 //Signs
 /obj/structure/sign/mining
 	name = "nanotrasen mining corps sign"
-	desc = "Знак облегчения для уставших шахтеров и предупреждение для потенциальных конкурентов заявлений НаноТрейзена о добыче полезных ископаемых."
+	desc = "Знак, дарящий облегчение уставшим шахтёрам и предостерегающий тех, кто намерен оспорить права НаноТрейзен на месторождения."
 	icon = 'icons/turf/walls/survival_pod_walls.dmi'
 	icon_state = "ntpod"
 	buildable_sign = FALSE

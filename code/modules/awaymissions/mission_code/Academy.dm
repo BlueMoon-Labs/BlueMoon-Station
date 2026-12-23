@@ -164,7 +164,7 @@
 
 /obj/item/dice/d20/fate
 	name = "Die of Fate"
-	desc = "Игральная кость с двадцатью гранями. Вы можете почувствовать исходящие от него неземные энергии. Использование этого может быть ОЧЕНЬ рискованным."
+	desc = "Игральная кость с двадцатью гранями. От неё исходит неземная энергия. Использовать её может быть ОЧЕНЬ рискованно."
 	icon_state = "d20"
 	sides = 20
 	can_be_rigged = FALSE
@@ -366,7 +366,7 @@
 
 /obj/structure/ladder/unbreakable/rune
 	name = "\improper Teleportation Rune"
-	desc = "Мог вести куда угодно."
+	desc = "Может вести куда угодно."
 	icon = 'icons/obj/rune.dmi'
 	icon_state = "1"
 	color = rgb(0,0,255)

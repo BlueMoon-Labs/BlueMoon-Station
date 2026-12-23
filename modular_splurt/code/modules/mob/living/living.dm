@@ -95,6 +95,6 @@
 /mob/living/verb/switch_scaling()
 	set name = "Switch scaling mode"
 	set category = "IC"
-	set desc = "Переключите резкое/нечеткое масштабирование для текущего моба."
+	set desc = "Переключает масштабирование текущего моба между чётким и сглаженным."
 	appearance_flags ^= PIXEL_SCALE
 	fuzzy = !fuzzy

@@ -1,7 +1,7 @@
 ///A single machine that produces a single chem. Can be placed in unison with others through plumbing to create chemical factories
 /obj/machinery/plumbing/synthesizer
 	name = "chemical synthesizer"
-	desc = "Производит одно химическое вещество в заданном объеме. Должен быть водопровод. Наиболее эффективен при работе в унисон с другими химическими синтезаторами, нагревателями и фильтрами."
+	desc = "Производит заданный объём одного химического вещества. Требует подключения к трубопроводу. Наиболее эффективен при совместной работе с другими химическими синтезаторами, нагревателями и фильтрами."
 
 	icon_state = "synthesizer"
 	icon = 'icons/obj/plumbing/plumbers.dmi'

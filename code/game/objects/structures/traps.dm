@@ -82,7 +82,7 @@
 
 /obj/structure/trap/stun
 	name = "shock trap"
-	desc = "Ловушка, которая шокирует и обездвижит вас. Вам лучше избегать этого."
+	desc = "Ловушка, которая ударит током и обездвижит вас. Лучше её избегать."
 	icon_state = "trap-shock"
 	var/stun_time = 100
 
@@ -92,7 +92,7 @@
 
 /obj/structure/trap/fire
 	name = "flame trap"
-	desc = "Ловушка, которая вас подожжет. Вам лучше избегать этого."
+	desc = "Ловушка, которая подожжёт вас. Лучше её избегать."
 	icon_state = "trap-fire"
 
 /obj/structure/trap/fire/trap_effect(mob/living/L)
@@ -106,7 +106,7 @@
 
 /obj/structure/trap/chill
 	name = "frost trap"
-	desc = "Ловушка, которая проморозит вас до костей. Вам лучше избегать этого."
+	desc = "Ловушка, которая проберёт вас до костей холодом. Лучше её избегать."
 	icon_state = "trap-frost"
 
 /obj/structure/trap/chill/trap_effect(mob/living/L)
@@ -118,7 +118,7 @@
 
 /obj/structure/trap/damage
 	name = "earth trap"
-	desc = "Ловушка, которая вызовет небольшое землетрясение специально для вас. Вам лучше избегать этого."
+	desc = "Ловушка, которая вызовет персональное небольшое землетрясение. Лучше её избегать."
 	icon_state = "trap-earth"
 
 
@@ -160,7 +160,7 @@
 //fugitive traps
 /obj/structure/trap/stun/hunter
 	name = "bounty trap"
-	desc = "Ловушка, которая срабатывает только тогда, когда на нее наступает беглец, объявляя местоположение и оглушая цель. Вам лучше избегать этого."
+	desc = "Ловушка срабатывает только под ногами беглеца, объявляет его местоположение и оглушает цель. Лучше её избегать."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "bounty_trap_on"
 	stun_time = 200
@@ -200,7 +200,7 @@
 
 /obj/item/bountytrap
 	name = "bounty trap"
-	desc = "Ловушка, которая срабатывает только тогда, когда на нее наступает беглец, объявляя местоположение и оглушая цель. В настоящее время он неактивен."
+	desc = "Ловушка срабатывает только под ногами беглеца, объявляет его местоположение и оглушает цель. Сейчас неактивна."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "bounty_trap_off"
 	var/obj/structure/trap/stun/hunter/stored_trap

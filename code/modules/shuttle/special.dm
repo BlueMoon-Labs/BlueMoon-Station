@@ -125,7 +125,7 @@
 		sleeper.ghostize(TRUE, voluntary = TRUE)
 
 /obj/structure/table/abductor/wabbajack/left
-	desc = "Ты спишь, чтобы оно могло проснуться."
+	desc = "Вы спите, чтобы оно могло проснуться."
 
 /obj/structure/table/abductor/wabbajack/right
 	desc = "Оно просыпается, чтобы вы могли поспать."
@@ -275,7 +275,7 @@
 
 /obj/effect/decal/hammerandsickle
 	name = "hammer and sickle"
-	desc = "Мощная сила коммунизма."
+	desc = "Коммунизм — могучая сила."
 	icon = 'icons/effects/96x96.dmi'
 	icon_state = "communist"
 	layer = ABOVE_OPEN_TURF_LAYER

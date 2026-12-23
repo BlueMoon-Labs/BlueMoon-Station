@@ -99,13 +99,13 @@
 
 /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/golem/adamantine
 	icon_state = "agolemmeat"
-	desc = "От ручки для слизи до руны и кухни — наука."
+	desc = "Из загона для слаймов — к руне, а затем на кухню. Наука."
 	filling_color = "#66CDAA"
 	foodtype = MEAT | RAW | GROSS
 
 /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/lizard
 	icon_state = "lizardmeat"
-	desc = "Вкусный урон от динозавров."
+	desc = "Вкусные последствия расправы над динозавром."
 	filling_color = "#6B8E23"
 	tastes = list("meat" = 4, "scales" = 1)
 	foodtype = MEAT | RAW
@@ -119,21 +119,21 @@
 
 /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/shadow
 	icon_state = "shadowmeat"
-	desc = "Ой, край."
+	desc = "Ой, какая мрачность."
 	filling_color = "#202020"
 	tastes = list("darkness" = 1, "meat" = 1)
 	foodtype = MEAT | RAW
 
 /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/fly
 	icon_state = "flymeat"
-	desc = "Ничто так не говорит о вкусе, как плоть радиоактивного мутанта, наполненная личинками."
+	desc = "Ничто так не возбуждает аппетит, как кишащая опарышами плоть радиоактивного мутанта."
 	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/uranium = 3)
 	tastes = list("maggots" = 1, "the inside of a reactor" = 1)
 	foodtype = MEAT | RAW | GROSS
 
 /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/insect
 	icon_state = "mothmeat"
-	desc = "Неприятно пудровый и сухой. Хотя довольно красиво."
+	desc = "Неприятно мучнистое и сухое. Хотя довольно красивое."
 	filling_color = "#BF896B"
 	tastes = list("dust" = 1, "powder" = 1, "meat" = 2)
 	foodtype = MEAT | RAW
@@ -157,7 +157,7 @@
 
 /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/ethereal
 	icon_state = "etherealmeat"
-	desc = "Настолько блестящий, что хочется проглотить, возможно, ты тоже засияешь"
+	desc = "Так сияет, что кажется: съешь — и тоже засияешь"
 	filling_color = "#97ee63"
 	list_reagents = list(/datum/reagent/consumable/liquidelectricity = 3)
 	tastes = list("pure electricity" = 2, "meat" = 1)
@@ -174,13 +174,13 @@
 	tastes = list("metal" = 1)
 
 /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/avian
-	desc = "На вкус как курица, вот потому что так оно и есть!"
+	desc = "На вкус как курица — потому что это она и есть!"
 	icon_state = "birdmeat"
 	filling_color = "#BF896B"
 	tastes = list("chicken" = 1)
 
 /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/mammal
-	desc = "На вкус сладкий... отдаленно напоминает курицу."
+	desc = "На вкус сладкое... отдалённо напоминает курицу."
 	filling_color = "#6B8E23"
 	tastes = list("brains" = 1, "meat" = 1)
 
@@ -196,7 +196,7 @@
 
 /obj/item/reagent_containers/food/snacks/meat/slab/meatproduct
 	name = "meat product"
-	desc = "Плита станции вторичного и химически обработанного мясного продукта."
+	desc = "Кусок мясного продукта из станционного вторсырья, прошедшего химическую обработку."
 	foodtype = RAW | MEAT
 
 /obj/item/reagent_containers/food/snacks/meat/slab/monkey
@@ -275,7 +275,7 @@
 
 /obj/item/reagent_containers/food/snacks/meat/slab/dragon
 	name = "ash drake meat"
-	desc = "Мясо ясеневого селезня. Вероятно, не стоит есть это сырым."
+	desc = "Мясо пепельного дракона. Вероятно, не стоит есть его сырым."
 	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/toxin = 5, /datum/reagent/consumable/cooking_oil = 3)
 	icon_state = "goliathmeat"
 	tastes = list("meat" = 1)
@@ -508,7 +508,7 @@
 
 /obj/item/reagent_containers/food/snacks/meat/cutlet
 	name = "cutlet"
-	desc = "Вареная мясная котлета."
+	desc = "Приготовленная мясная котлета."
 	icon_state = "cutlet"
 	bitesize = 2
 	list_reagents = list(/datum/reagent/consumable/nutriment = 2)

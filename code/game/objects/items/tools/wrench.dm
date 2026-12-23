@@ -38,7 +38,7 @@
 
 /obj/item/wrench/combat
 	name = "combat wrench"
-	desc = "Это как обычный гаечный ключ, но более острый. Можно найти на поле боя."
+	desc = "Как обычный гаечный ключ, только брутальнее. Можно найти на поле боя."
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "wrench_combat"
 	item_state = "wrench_combat"
@@ -103,7 +103,7 @@
 
 /obj/item/wrench/abductor
 	name = "alien wrench"
-	desc = "Поляризованный гаечный ключ. Это заставляет все, что находится между челюстями, вращаться."
+	desc = "Поляризованный гаечный ключ. Заставляет вращаться всё, что попадает между его губками."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "wrench"
 	usesound = 'sound/effects/empulse.ogg'
@@ -111,7 +111,7 @@
 
 /obj/item/wrench/power
 	name = "hand drill"
-	desc = "Простая ручная дрель. Он оснащен болтовой насадкой."
+	desc = "Простая ручная электродрель с насадкой для болтов."
 	icon_state = "drill_bolt"
 	item_state = "drill"
 	lefthand_file = 'modular_sand/icons/mob/inhands/equipment/tools_lefthand.dmi'
@@ -176,7 +176,7 @@
 
 /obj/item/wrench/bolter
 	name = "bolter wrench"
-	desc = "Гаечный ключ, предназначенный для захвата системы болтов шлюза и поднятия его независимо от состояния питания шлюза."
+	desc = "Гаечный ключ, позволяющий захватить запорный механизм шлюза и поднять засовы независимо от наличия питания."
 	icon = 'modular_bluemoon/icons/obj/tools_bolter.dmi'
 	icon_state = "bolter_wrench"
 	item_state = "bolter_wrench"
@@ -184,7 +184,7 @@
 
 /obj/item/wrench/advanced
 	name = "advanced wrench"
-	desc = "Гаечный ключ, в котором используется та же магнитная технология, что и в инструментах-похитителях, но немного более неэффективно."
+	desc = "Гаечный ключ, использующий ту же магнитную технологию, что и инструменты похитителей, но с несколько меньшей эффективностью."
 	icon = 'icons/obj/advancedtools.dmi'
 	icon_state = "adv_wrench"
 	usesound = 'sound/effects/empulse.ogg'

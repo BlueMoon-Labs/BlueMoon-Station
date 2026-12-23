@@ -96,7 +96,7 @@
  */
 /obj/item/hand_tele
 	name = "hand tele"
-	desc = "Портативный предмет, использующий технологию синего космоса."
+	desc = "Портативное устройство, использующее блюспейс-технологию."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "hand_tele"
 	item_state = "electronic"

@@ -1,6 +1,6 @@
 /obj/item/modular_computer/laptop
 	name = "laptop"
-	desc = "Портативный портативный компьютер."
+	desc = "Портативный компьютер-ноутбук."
 
 	icon = 'icons/obj/modular_laptop.dmi'
 	icon_state = "laptop-closed"

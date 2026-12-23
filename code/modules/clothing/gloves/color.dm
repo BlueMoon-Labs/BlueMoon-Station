@@ -87,7 +87,7 @@
 	siemens_coefficient = pick(0,0.5,0.5,0.5,0.5,0.75,1.5)
 
 /obj/item/clothing/gloves/color/fyellow/old
-	desc = "Старые и изношенные утепленные перчатки, надеюсь, они еще работают."
+	desc = "Старые изношенные диэлектрические перчатки. Будем надеяться, они ещё работают."
 	name = "worn out insulated gloves"
 
 /obj/item/clothing/gloves/color/fyellow/old/Initialize(mapload)
@@ -159,13 +159,13 @@
 
 /obj/item/clothing/gloves/color/orange
 	name = "orange gloves"
-	desc = "Пара перчаток, они ничем особенным не выглядят."
+	desc = "Ничем не примечательная пара перчаток."
 	icon_state = "orange"
 	item_state = "orangegloves"
 
 /obj/item/clothing/gloves/color/red
 	name = "red gloves"
-	desc = "Пара перчаток, они ничем особенным не выглядят."
+	desc = "Ничем не примечательная пара перчаток."
 	icon_state = "red"
 	item_state = "redgloves"
 
@@ -178,48 +178,48 @@
 
 /obj/item/clothing/gloves/color/rainbow
 	name = "rainbow gloves"
-	desc = "Пара перчаток, они ничем особенным не выглядят."
+	desc = "Ничем не примечательная пара перчаток."
 	icon_state = "rainbow"
 	item_state = "rainbowgloves"
 
 /obj/item/clothing/gloves/color/blue
 	name = "blue gloves"
-	desc = "Пара перчаток, они ничем особенным не выглядят."
+	desc = "Ничем не примечательная пара перчаток."
 	icon_state = "blue"
 	item_state = "bluegloves"
 
 /obj/item/clothing/gloves/color/purple
 	name = "purple gloves"
-	desc = "Пара перчаток, они ничем особенным не выглядят."
+	desc = "Ничем не примечательная пара перчаток."
 	icon_state = "purple"
 	item_state = "purplegloves"
 
 /obj/item/clothing/gloves/color/green
 	name = "green gloves"
-	desc = "Пара перчаток, они ничем особенным не выглядят."
+	desc = "Ничем не примечательная пара перчаток."
 	icon_state = "green"
 	item_state = "greengloves"
 
 /obj/item/clothing/gloves/color/grey
 	name = "grey gloves"
-	desc = "Пара перчаток, они ничем особенным не выглядят."
+	desc = "Ничем не примечательная пара перчаток."
 	icon_state = "gray"
 	item_state = "graygloves"
 
 /obj/item/clothing/gloves/color/light_brown
 	name = "light brown gloves"
-	desc = "Пара перчаток, они ничем особенным не выглядят."
+	desc = "Ничем не примечательная пара перчаток."
 	icon_state = "lightbrown"
 	item_state = "lightbrowngloves"
 
 /obj/item/clothing/gloves/color/brown
 	name = "brown gloves"
-	desc = "Пара перчаток, они ничем особенным не выглядят."
+	desc = "Ничем не примечательная пара перчаток."
 	icon_state = "brown"
 	item_state = "browngloves"
 
 /obj/item/clothing/gloves/color/captain
-	desc = "Королевские синие перчатки с красивой золотой отделкой, алмазным противоударным покрытием и встроенным термобарьером. Шикарный."
+	desc = "Королевские синие перчатки с красивой золотой отделкой, алмазным диэлектрическим покрытием и встроенным термобарьером. Шикарно."
 	name = "captain's gloves"
 	icon_state = "captain"
 	item_state = "egloves"

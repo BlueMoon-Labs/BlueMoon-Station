@@ -16,7 +16,7 @@
 /obj/item/bdsm_whip/ridingcrop
 	name = "riding crop"
 	icon = 'modular_splurt/icons/obj/items_and_weapons.dmi'
-	desc = "Для более компактного проведения урока."
+	desc = "Чтобы проучить кого-нибудь, не занимая много места."
 	icon_state = "ridingcrop"
 	force = 30
 

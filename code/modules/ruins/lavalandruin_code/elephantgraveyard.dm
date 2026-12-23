@@ -10,7 +10,7 @@
 
 /obj/structure/statue/bone/rib
 	name = "collosal rib"
-	desc = "Потрясающе думать, что нечто такое большое могло выжить, не говоря уже о том, чтобы умереть."
+	desc = "Поразительно, что нечто столь огромное вообще могло жить, не говоря уже о том, чтобы умереть."
 	custom_materials = list(/datum/material/bone=MINERAL_MATERIAL_AMOUNT*4)
 	icon = 'icons/obj/statuelarge.dmi'
 	icon_state = "rib"
@@ -23,7 +23,7 @@
 	icon_state = "skull"
 
 /obj/structure/statue/bone/skull/half
-	desc = "Разинутая пасть мертвого титанического монстра. Этот треснул пополам."
+	desc = "Разинутая пасть мёртвого титанического монстра. Расколота пополам."
 	custom_materials = list(/datum/material/bone=MINERAL_MATERIAL_AMOUNT*6)
 	icon = 'icons/obj/statuelarge.dmi'
 	icon_state = "skull-half"
@@ -197,7 +197,7 @@
 
 /obj/structure/closet/crate/grave/lead_researcher
 	name = "ominous burial mound"
-	desc = "Даже в месте, доверху заполненном могилами, этот уровень подготовки и планирования наполняет вас страхом."
+	desc = "Даже среди бесчисленных могил эта выделяется столь тщательной подготовкой и продуманностью, что вам становится жутко."
 	icon = 'icons/obj/crates.dmi'
 	icon_state = "grave_lead"
 	lead_tomb = TRUE
@@ -224,7 +224,7 @@
 //***Fluff items for lore/intrigue
 /obj/item/paper/crumpled/muddy/fluff/elephant_graveyard
 	name = "posted warning"
-	desc = "Кажется, он испачкан грязью и... маслом?"
+	desc = "Кажется, он испачкан грязью и... нефтью?"
 	default_raw_text = "<B>TO WHOM IT MAY CONCERN</B><BR><BR>This area is property of the Nanotrasen Mining Division.<BR><BR>Trespassing in this area is illegal, highly dangerous, and subject to several NDAs.<br><br>Please turn back now, under intergalactic law section 48-R."
 
 /obj/item/paper/crumpled/muddy/fluff/elephant_graveyard/rnd_notes

@@ -1452,7 +1452,7 @@ GENETICS SCANNER
 
 /obj/item/slime_scanner
 	name = "slime scanner"
-	desc = "Устройство, которое анализирует внутренний состав слизи и измеряет его характеристики."
+	desc = "Устройство, которое анализирует внутренний состав слайма и измеряет его характеристики."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "adv_spectrometer"
 	item_state = "analyzer"

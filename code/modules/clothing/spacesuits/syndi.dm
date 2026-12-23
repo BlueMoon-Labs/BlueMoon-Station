@@ -95,14 +95,14 @@
 //Black-red syndicate contract varient
 /obj/item/clothing/head/helmet/space/syndicate/contract
 	name = "contractor helmet"
-	desc = "Специализированный черно-золотой шлем, более компактный, чем его стандартный аналог Syndicate. Может быть сверхкомпрессирован даже в самом ограниченном пространстве."
+	desc = "Особый чёрно-золотой шлем, более компактный, чем стандартный аналог Синдиката. Его можно сжать настолько, что он поместится даже в самых тесных местах."
 	w_class = WEIGHT_CLASS_SMALL
 	icon_state = "syndicate-contract-helm"
 	item_state = "syndicate-contract-helm"
 
 /obj/item/clothing/suit/space/syndicate/contract
 	name = "contractor space suit"
-	desc = "Специализированный черно-золотой скафандр, более быстрый и компактный, чем его стандартный аналог Syndicate. Может быть сверхкомпрессирован даже в самом ограниченном пространстве."
+	desc = "Особый чёрно-золотой скафандр, позволяющий двигаться быстрее и более компактный, чем стандартный аналог Синдиката. Его можно сжать настолько, что он поместится даже в самых тесных местах."
 	slowdown = 0.55
 	w_class = WEIGHT_CLASS_SMALL
 	icon_state = "syndicate-contract"

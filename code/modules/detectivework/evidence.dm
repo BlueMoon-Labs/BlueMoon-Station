@@ -82,7 +82,7 @@
 
 /obj/item/storage/box/evidence
 	name = "evidence bag box"
-	desc = "Коробка, в которой якобы лежат пакеты с вещественными доказательствами."
+	desc = "Коробка, в которой, если верить надписи, лежат пакеты для улик."
 
 /obj/item/storage/box/evidence/New()
 	new /obj/item/evidencebag(src)

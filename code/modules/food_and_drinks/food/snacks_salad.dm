@@ -137,7 +137,7 @@
 
 /obj/item/reagent_containers/food/snacks/salad/gumbo
 	name = "black eyed gumbo"
-	desc = "Пикантное и пикантное блюдо из мяса и риса."
+	desc = "Пряное и ароматное блюдо из мяса и риса."
 	icon_state = "gumbo"
 	trash = /obj/item/reagent_containers/glass/bowl
 	list_reagents = list(/datum/reagent/consumable/capsaicin = 2, /datum/reagent/consumable/nutriment/vitamin = 3, /datum/reagent/consumable/nutriment = 5)

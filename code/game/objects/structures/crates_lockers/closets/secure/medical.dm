@@ -23,7 +23,7 @@
 
 /obj/structure/closet/secure_closet/medical2
 	name = "anesthetic closet"
-	desc = "Используется для выбивания людей из строя."
+	desc = "Используется, чтобы лишать людей сознания."
 	req_access = list(ACCESS_SURGERY)
 
 /obj/structure/closet/secure_closet/medical2/PopulateContents()

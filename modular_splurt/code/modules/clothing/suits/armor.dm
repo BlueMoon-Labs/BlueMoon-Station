@@ -1,6 +1,6 @@
 /obj/item/clothing/suit/armor/vest/stripper
 	name = "stripper armor"
-	desc = "Разговор о легком весе."
+	desc = "Вот это я понимаю — лёгкая броня."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi' //null I know you're reading this, you couldn't even edit the right file you absolute buffoon
 	mutantrace_variation = NONE

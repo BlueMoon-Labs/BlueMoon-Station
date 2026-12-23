@@ -107,7 +107,7 @@ GLOBAL_VAR_INIT(fscpassword, generate_password())
 
 /obj/item/clothing/neck/cloak/cybersun
 	name = "Cybersun Cloak"
-	desc = "Киберсолнце, которое носят высокопоставленные сотрудники Киберсолнца, взойдет!"
+	desc = "Это носят высокопоставленные сотрудники Киберсолнца. Киберсолнце взойдёт!"
 	icon_state = "cybersuncloak"
 	icon = 'modular_splurt/icons/obj/clothing/neck.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/neck.dmi'
@@ -518,7 +518,7 @@ GLOBAL_VAR_INIT(fscpassword, generate_password())
 
 /mob/living/simple_animal/hostile/nanotrasen/elite/akins
 	name = "Nanotrasen Elite Assault Officer Akins"
-	desc = "НаноТрейзен никогда не падет, теперь умри InteQ-отбросы!"
+	desc = "НаноТрейзен никогда не падёт! А теперь сдохните, отбросы InteQ!"
 	icon = 'modular_bluemoon/icons/mob/simple_human.dmi'
 	icon_state = "nanotrasen_ert"
 	icon_living = "nanotrasen_ert"

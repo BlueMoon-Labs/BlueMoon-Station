@@ -185,7 +185,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/whiskey
 	name = "Uncle Git's Special Reserve"
-	desc = "Односолодовый виски премиум-класса, бережно выдержанный в туннелях ядерного убежища. ПРАВИЛА ТУННЕЛЬНОГО ВИСКИ."
+	desc = "Односолодовый виски премиум-класса, бережно выдержанный в туннелях ядерного убежища. ТУННЕЛЬНЫЙ ВИСКИ РУЛИТ."
 	icon_state = "whiskeybottle"
 	list_reagents = list(/datum/reagent/consumable/ethanol/whiskey = 100)
 
@@ -194,7 +194,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/vodka
 	name = "Tunguska Triple Distilled"
-	desc = "Ааа, водка. Лучший выбор напитков и топлива россиянами по всему миру."
+	desc = "А-а-а, водка. Любимый напиток И топливо русских по всему миру."
 	icon_state = "vodkabottle"
 	list_reagents = list(/datum/reagent/consumable/ethanol/vodka = 100)
 
@@ -203,12 +203,12 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/vodka/badminka
 	name = "Badminka Vodka"
-	desc = "Этикетка написана кириллицей. Все, что вы можете разобрать, это имя и слово, отдаленно напоминающее «Водка»."
+	desc = "Этикетка написана кириллицей. Всё, что вы можете разобрать, — это название и слово, отдалённо напоминающее «Водка»."
 	icon_state = "badminka"
 
 /obj/item/reagent_containers/food/drinks/bottle/tequila
 	name = "Caccavo Guaranteed Quality Tequila"
-	desc = "Изготовлен из нефтяных дистиллятов премиум-класса, чистого талидомида и других ингредиентов высочайшего качества!"
+	desc = "Изготовлена из нефтяных дистиллятов премиум-класса, чистого талидомида и других ингредиентов высочайшего качества!"
 	icon_state = "tequilabottle"
 	list_reagents = list(/datum/reagent/consumable/ethanol/tequila = 100)
 
@@ -227,7 +227,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/patron
 	name = "Wrapp Artiste Patron"
-	desc = "Текила с серебряными нотками, которую подают в космических ночных клубах по всей галактике."
+	desc = "Текила с добавлением серебра, которую подают в космических ночных клубах по всей галактике."
 	icon_state = "patronbottle"
 	list_reagents = list(/datum/reagent/consumable/ethanol/patron = 100)
 
@@ -289,7 +289,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/goldschlager
 	name = "College Girl goldschlager"
-	desc = "Потому что они единственные, кто выпьет 100 крепких шнапсов с корицей."
+	desc = "Потому что только студентки станут пить коричный шнапс крепостью 100 пруф."
 	icon_state = "goldschlagerbottle"
 	list_reagents = list(/datum/reagent/consumable/ethanol/goldschlager = 100)
 
@@ -298,7 +298,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/cognac
 	name = "Chateau de Baton premium cognac"
-	desc = "Сладкий и сильноалкогольный напиток, изготовленный после многочисленных дистилляций и многолетних выдержек. На этот раз ты мог бы не кричать «ДЕРЬМО»."
+	desc = "Сладкий и крепкий алкогольный напиток, полученный путём многократной перегонки и многолетней выдержки. На этот раз можно и не кричать «ЩИТКЮРИТИ»."
 	icon_state = "cognacbottle"
 	list_reagents = list(/datum/reagent/consumable/ethanol/cognac = 100)
 
@@ -307,7 +307,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/wine
 	name = "Doublebeard's bearded special wine"
-	desc = "Бутылку окружает слабая аура беспокойства и беспокойства."
+	desc = "Бутылку окружает слабая аура тревоги и жопоболи."
 	icon_state = "winebottle"
 	list_reagents = list(/datum/reagent/consumable/ethanol/wine = 100)
 	foodtype = FRUIT | ALCOHOL
@@ -317,7 +317,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/absinthe
 	name = "Extra-Strong Absinthe"
-	desc = "Крепкий алкогольный напиток, сваренный и распространяемый"
+	desc = "Крепкий алкогольный напиток, произведённый и распространяемый компанией"
 	icon_state = "absinthebottle"
 	list_reagents = list(/datum/reagent/consumable/ethanol/absinthe = 100)
 
@@ -371,7 +371,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/lizardwine
 	name = "Bottle of Lizard Wine"
-	desc = "Алкогольный напиток из Космического Китая, изготовленный путем настаивания хвостов ящерицы в этаноле. Необъяснимая популярность среди командного состава."
+	desc = "Алкогольный напиток из Космического Китая, изготовленный путём настаивания ящеричьих хвостов в этаноле. Необъяснимо популярен среди командного состава."
 	icon_state = "lizardwine"
 	list_reagents = list(/datum/reagent/consumable/ethanol/lizardwine = 100)
 	foodtype = FRUIT | ALCOHOL
@@ -406,7 +406,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/sake
 	name = "Ryo's traditional sake"
-	desc = "Сладкий, насколько это возможно, и обжигает, как угасающий огонь."
+	desc = "Невероятно сладкий, а когда пьёшь — обжигает огнём."
 	icon_state = "sakebottle"
 	list_reagents = list(/datum/reagent/consumable/ethanol/sake = 100)
 
@@ -417,7 +417,7 @@
 	. = ..()
 	if(prob(10))
 		name = "Fluffy Tail Sake"
-		desc += " На бутылке изображен кицунэ с девятью осязаемыми хвостами."
+		desc += " На бутылке изображена кицунэ с девятью хвостами, которые так и хочется потрогать."
 		icon_state = "sakebottle_k"
 	else if(prob(10))
 		name = "Inubashiri's Home Brew"
@@ -435,7 +435,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/applejack
 	name = "Buckin' Bronco's Applejack"
-	desc = "Лыгается как лошадь, на вкус как яблоко!"
+	desc = "Лягается как лошадь, на вкус как яблоко!"
 	custom_price = PRICE_CHEAP
 	icon_state = "applejack_bottle"
 	list_reagents = list(/datum/reagent/consumable/ethanol/applejack = 100)
@@ -446,7 +446,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/champagne
 	name = "Eau d' Dandy Brut Champagne"
-	desc = "Изготовлено только из самых претенциозных французских виноградников."
+	desc = "Изготовлено из отборного винограда лишь с самых претенциозных французских виноградников."
 	icon_state = "champagne_bottle"
 	list_reagents = list(/datum/reagent/consumable/ethanol/champagne = 100)
 
@@ -464,7 +464,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/trappist
 	name = "Mont de Requin Trappistes Bleu"
-	desc = "Сварено в космосе-Бельгия. Изысканный!"
+	desc = "Сварено в Космической Бельгии. Изысканно!"
 	custom_premium_price = PRICE_ABOVE_NORMAL
 	icon_state = "trappistbottle"
 	volume = 50
@@ -500,7 +500,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/cream
 	name = "Milk Cream"
-	desc = "Это крем. Изготовлено из молока. Что еще, по вашему мнению, вы там найдете?"
+	desc = "Это сливки. Сделаны из молока. А что ещё вы ожидали здесь найти?"
 	custom_price = PRICE_CHEAP
 	icon_state = "cream"
 	item_state = "carton"
@@ -512,7 +512,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/tomatojuice
 	name = "Tomato Juice"
-	desc = "Ну, по крайней мере, это ВЫГЛЯДИТ как томатный сок. Ничего не скажешь со всей этой краснотой."
+	desc = "Ну, по крайней мере, это ВЫГЛЯДИТ как томатный сок. За всей этой краснотой не разберёшь."
 	custom_price = PRICE_CHEAP
 	icon_state = "tomatojuice"
 	item_state = "carton"
@@ -547,7 +547,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/strawberryjuice
 	name = "Strawberry Juice"
-	desc = "Слизистый, красноватый сок."
+	desc = "Густой красноватый сок с мякотью."
 	icon_state = "strawberryjuice"
 	item_state = "carton"
 	lefthand_file = 'icons/mob/inhands/equipment/kitchen_lefthand.dmi'
@@ -558,7 +558,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/menthol
 	name = "Menthol"
-	desc = "На вкус натуральный мятный, вызывает очень легкое ощущение онемения."
+	desc = "Обладает естественным мятным вкусом и вызывает очень лёгкое онемение."
 	custom_price = PRICE_CHEAP
 	icon_state = "mentholbox"
 	item_state = "carton"
@@ -581,7 +581,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/blank //Don't let players print these from a lathe, bottles should be obtained in mass from the bar only.
 	name = "Glass Bottle"
-	desc = "Эта пустая бутылка абсолютно анонимна и не дает никаких подсказок о ее содержимом."
+	desc = "Эта бутылка без этикетки упорно хранит тайну своего содержимого."
 	icon_state = "glassbottle"
 	volume = 90
 	spillable = TRUE
@@ -645,7 +645,7 @@
 ////////////////////////// MOLOTOV ///////////////////////
 /obj/item/reagent_containers/food/drinks/bottle/molotov
 	name = "Molotov Cocktail"
-	desc = "Метательное оружие, используемое для поджигания предметов, обычно наполненное ускорителем. Высоко рекомендуется бунтовщиками и революционерами. Зажгите и бросьте."
+	desc = "Метательное оружие для поджога, обычно наполненное горючей смесью. Настоятельно рекомендуется бунтовщиками и революционерами. Подожгите и бросьте."
 	icon_state = "vodkabottle"
 	list_reagents = list()
 	var/list/accelerants = list(	/datum/reagent/consumable/ethanol, /datum/reagent/fuel, /datum/reagent/clf3, /datum/reagent/phlogiston,
@@ -827,12 +827,12 @@
 /obj/item/export/bottle/blooddrop
 	icon_state = "champagne_selling_bottle"
 	name = "Blood Drop"
-	desc = "Большая красная бутылка, наполненная смесью вина и других известных брендов."
+	desc = "Большая красная бутылка со смесью вина и напитков других известных марок."
 
 /obj/item/export/bottle/slim_gold
 	name = "Slim Gold "
 	icon_state = "selling_bottle_alt"
-	desc = "Желтый флакон золотого цвета, в котором представлены ароматы разных брендов."
+	desc = "Жёлтая бутылка под золото со смесью напитков разных известных марок."
 
 /obj/item/export/bottle/white_bloodmoon
 	name = "White Bloodmoon"
@@ -842,4 +842,4 @@
 /obj/item/export/bottle/greenroad
 	name = "Green Road"
 	icon_state = "selling_bottle"
-	desc = "Ироничное название, поскольку используемые плоды происходят от ясеня."
+	desc = "Ироничное название, ведь для напитка использованы плоды пепельных растений."

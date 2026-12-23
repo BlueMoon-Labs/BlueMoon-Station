@@ -31,7 +31,7 @@
 // Action for toggling backpack
 /datum/action/item_action/hide_backpack
 	name = "Conceal Backwear"
-	desc = "Включите слабый психический сигнал, скрывающий наличие снаряжения, оснащенного спиной."
+	desc = "Включите или отключите слабый псионический сигнал, скрывающий снаряжение, надетое на спину."
 	icon_icon = 'modular_splurt/icons/obj/storage.dmi'
 	button_icon_state = "backpack_faded"
 	background_icon_state = "bg_tech"
@@ -153,5 +153,5 @@
 // Implant case item
 /obj/item/implantcase/hide_backpack
 	name = "implant case - 'Storage Concealment'"
-	desc = "Стеклянный ящик с имплантатом скрытия хранения."
+	desc = "Стеклянный футляр с имплантатом сокрытия снаряжения."
 	imp_type = /obj/item/implant/hide_backpack

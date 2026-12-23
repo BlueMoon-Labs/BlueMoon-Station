@@ -112,6 +112,6 @@
 /obj/item/reagent_containers/food/snacks/grown/coffee/robusta
 	seed = /obj/item/seeds/coffee/robusta
 	name = "coffee robusta beans"
-	desc = "Увеличивает надежность на 37 процентов!"
+	desc = "Повышает робастность на 37 процентов!"
 	icon_state = "coffee_robusta"
 	grind_results = list(/datum/reagent/toxin/coffeepowder = 0, /datum/reagent/medicine/morphine = 0)

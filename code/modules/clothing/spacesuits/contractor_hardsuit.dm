@@ -2,7 +2,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/contractor
 	name = "Contractor Hardsuit Helmet"
-	desc = "Первоклассный шлем синдиката, любимец полевых подрядчиков синдиката. Собственность Мародеров Горлекса, созданная при поддержке Cybersun Industries."
+	desc = "Первоклассный шлем Синдиката, любимый полевыми подрядчиками. Собственность Мародёров Горлекса, создан при поддержке Cybersun Industries."
 	icon_state = "hardsuit0-contractor"
 	item_state = "contractor_helm"
 	hardsuit_type = "contractor"
@@ -11,7 +11,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/contractor
 	name = "Contractor Hardsuit"
-	desc = "Скафандр синдиката высшего уровня, любимец полевых подрядчиков Синдиката. Собственность Мародеров Горлекса, созданная при поддержке Cybersun Industries."
+	desc = "Первоклассный скафандр Синдиката, любимый полевыми подрядчиками. Собственность Мародёров Горлекса, создан при поддержке Cybersun Industries."
 	icon_state = "hardsuit-contractor"
 	item_state = "contractor_hardsuit"
 	armor_type = /datum/armor/hardsuit_syndi
@@ -57,7 +57,7 @@
 */
 /datum/action/item_action/advanced/hook_upgrade
 	name = "Hardsuit SCORPION hook module"
-	desc = "Модуль, установленный на запястье вашего скафандра, этот крайне незаконный модуль использует крюк жесткого света, чтобы силой притягивать цель к себе на высокой скорости, сбивая ее с ног и частично истощая."
+	desc = "Этот строго запрещённый модуль на запястье скафандра использует крюк из твёрдого света, чтобы на высокой скорости притягивать цель к владельцу, сбивая её с ног и частично изматывая."
 	charge_type = ADV_ACTION_TYPE_TOGGLE_RECHARGE
 	charge_max = 6 SECONDS
 	icon_icon = 'icons/mob/actions/actions.dmi'
@@ -96,7 +96,7 @@
 
 /obj/item/gun/magic/contractor_hook
 	name = "SCORPION hook"
-	desc = "Крюк с жестким светом, используемый для несмертельного притягивания цели намного ближе к пользователю. Вы сможете вытащить даже самую тяжелую добычу, когда она активна." // BLUEMOON ADD - добавлено про возможность тащить тяжёлую добычу
+	desc = "Крюк из твёрдого света для нелетального притягивания целей вплотную к владельцу. Пока крюк активен, вы можете тащить даже самую тяжёлую добычу." // BLUEMOON ADD - добавлено про возможность тащить тяжёлую добычу
 	ammo_type = /obj/item/ammo_casing/magic/contractor_hook
 	icon = 'icons/obj/guns/energy.dmi'
 	icon_state = "hook_weapon"
@@ -139,7 +139,7 @@
 
 /obj/item/ammo_casing/magic/contractor_hook
 	name = "Hardlight hook"
-	desc = "жесткий крючок."
+	desc = "Крюк из твёрдого света."
 	projectile_type = /obj/item/projectile/contractor_hook
 	caliber = "hardlight_hook"
 	icon_state = "hard_hook"

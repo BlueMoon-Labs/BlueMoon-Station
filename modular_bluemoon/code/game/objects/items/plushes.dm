@@ -40,7 +40,7 @@
 
 /obj/item/toy/plush/bm/shark
 	name = "Shark Plushie"
-	desc = "Мягкая плюшевая акула для мягких мужчин. В основном известен как «Блахай», но некоторые называют его «Акулой ИКЕА»."
+	desc = "Мягкая плюшевая акула для нежных мужчин. Обычно известна как «Блохэй», но некоторые называют её «акулой из ИКЕА»."
 	icon_state = "blahaj"
 	attack_verb = list("gnawed", "gnashed", "chewed")
 	squeak_override = list('modular_bluemoon/sound/voice/rawr.ogg' = 1)
@@ -94,7 +94,7 @@
 
 /obj/item/toy/plush/bm/rouny
 	name = "Rouny Plushie"
-	desc = "Плюшевый мишка с изображением бегуна-ксеноморфа, созданный в честь столетия битвы при LV-426. Гораздо приятнее настоящего."
+	desc = "Плюшевая игрушка в виде бегуна-ксеноморфа, созданная в честь столетия битвы при LV-426. Обнимать её куда приятнее, чем настоящего."
 	icon_state = "rouny"
 	attack_verb = list("slashed", "bit", "charged")
 
@@ -113,7 +113,7 @@
 
 /obj/item/toy/plush/bm/emma
 	name = "Emma plushie"
-	desc = "Очаровательная мягкая игрушка в виде гусеницы."
+	desc = "Очаровательная мягкая игрушка в виде вульпканина."
 	icon_state = "emma"
 	can_random_spawn = FALSE
 	attack_verb = list("yipped", "geckered", "yapped")
@@ -162,7 +162,7 @@
 
 /obj/item/toy/plush/bm/tiamat
 	name = "Tiamat plushie"
-	desc = "Какой-то кошачий плюшевый мишка. О, его глаза сияют!"
+	desc = "Какая-то плюшевая игрушка, похожая на кота. О, его глаза светятся!"
 	icon_state = "tiamat"
 	can_random_spawn = FALSE
 	squeak_override = list(
@@ -177,7 +177,7 @@
 
 /obj/item/toy/plush/bm/manul
 	name = "Medic Ma'Nu"
-	desc = "На плюшевой одежде таджарана пришита этикетка с надписью: «Ограниченная серия NPC из медицинского отдела». Игрушка пахнет соснами. Именно под соснами находится его хозяин." //Rest In Peace, dear friend Manul.
+	desc = "На этикетке, пришитой к одежде плюшевого таярана, написано: «Ограниченная серия NPC из медицинского отдела». Игрушка пахнет соснами. Именно под соснами покоится её хозяин." //Rest In Peace, dear friend Manul.
 	icon_state = "manul"
 	item_state = "manul"
 	icon = 'modular_bluemoon/icons/obj/toys/plushes.dmi'
@@ -247,13 +247,13 @@
 
 /obj/item/toy/plush/bm/qm
 	name = "supply chief plushie"
-	desc = "Мягкая игрушка, напоминающая вождя Каргонии. Похоже на падение экономики."
+	desc = "Мягкая игрушка, напоминающая главу Каргонии. Выглядит как рухнувшая экономика."
 	icon_state = "qm"
 	attack_verb = list("bleated", "rammed", "kicked")
 
 /obj/item/toy/plush/bm/judas
 	name = "yellow shark plushie"
-	desc = "Очаровательный плюшевый мишка, напоминающий желтую акулу-охранницу."
+	desc = "Очаровательная плюшевая игрушка в виде жёлтой акулы-охранницы."
 	icon_state = "judas"
 	squeak_override = list('modular_splurt/sound/voice/barks/undertale/voice_alphys.ogg' = 1)
 	can_random_spawn = FALSE
@@ -1094,7 +1094,7 @@ GLOBAL_VAR_INIT(plush_reijo_mickie_active, 0)
 
 /obj/item/toy/plush/bm/surstruming
 	name = "Surstruming Plush"
-	desc = "ОТВОРИТЕЛЬНО!!! КТО ДАЖЕ СОЗДАЛ ЭТО ДЕРЬМО!?"
+	desc = "ОТВРАТИТЕЛЬНО!!! КТО ВООБЩЕ СОЗДАЛ ЭТО ДЕРЬМО!?"
 	icon_state = "surstromming"
 	squeak_override = list('modular_bluemoon/sound/plush/surstromming1.ogg' = 20, 'modular_bluemoon/sound/plush/surstromming2.ogg' = 20, 'modular_bluemoon/sound/plush/surstromming3.ogg' = 20, 'modular_bluemoon/sound/plush/surstromming4.ogg' = 20, 'modular_bluemoon/sound/plush/surstromming5.ogg' = 20)
 

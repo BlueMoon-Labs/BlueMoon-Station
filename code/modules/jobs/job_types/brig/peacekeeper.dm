@@ -286,7 +286,7 @@ Peacekeeper Hypospray // BlueMoon 16.08 2023 - передано Вардену. 
 
 /obj/item/storage/secure/briefcase/pkbaton/detbaton
 	name = "\improper Nightstick box"
-	desc = "Чехол для хранения дубинки. Классика бит-копов."
+	desc = "Чехол для хранения дубинки. Классика патрульных полицейских."
 
 /obj/item/storage/secure/briefcase/pkbaton/detbaton/PopulateContents()
 	new /obj/item/melee/classic_baton(src)

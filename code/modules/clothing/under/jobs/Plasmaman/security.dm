@@ -15,12 +15,12 @@
 
 /obj/item/clothing/under/plasmaman/security/hos
 	name = "security plasma envirosuit"
-	desc = "Гладкий черно-красный костюм для сдерживания плазмаменов, предназначенный для главы службы безопасности, также называемой ЗАКОН."
+	desc = "Стильный чёрно-красный герметичный костюм для плазмамена — главы службы безопасности, также известного как ЗАКОН."
 	icon_state = "hos_envirosuit"
 	item_state = "hos_envirosuit"
 
 /obj/item/clothing/under/plasmaman/prisoner
 	name = "prisoner envirosuit"
-	desc = "Оранжевый скафандр, идентифицирующий и защищающий преступного плазмамена."
+	desc = "Оранжевый герметичный костюм, защищающий плазмамена и обозначающий его как преступника."
 	icon_state = "prisoner_envirosuit"
 	item_state = "prisoner_envirosuit"

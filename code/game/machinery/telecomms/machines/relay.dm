@@ -79,7 +79,7 @@
 
 /obj/machinery/telecomms/relay/preset/reebe
 	name = "hierophant relay"
-	desc = "Тайное телекоммуникационное реле, которое гениально сочетает в себе технологию блюспейс с сетью Hierophant для отправки и получения сообщений Рибе и обратно."
+	desc = "Магический телекоммуникационный ретранслятор, искусно сочетающий блюспейс-технологии с сетью иерофанта для обмена сообщениями с Рибе."
 	id = "Hierophant Relay"
 	icon = 'icons/obj/clockwork_objects.dmi'
 	hide = TRUE

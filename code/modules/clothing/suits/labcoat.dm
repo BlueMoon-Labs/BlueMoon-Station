@@ -35,7 +35,7 @@
 
 /obj/item/clothing/suit/toggle/labcoat/doctor_tailcoat
 	name = "medical tailcoat"
-	desc = "Стерильный бело-синий халат, который носят врачи в стиле кроликов. Отлично защищает от крови."
+	desc = "Стерильный бело-синий халат для врачей в кроличьем стиле. Отлично защищает от крови."
 	icon_state = "doctor"
 	item_state = "doctor"
 
@@ -69,7 +69,7 @@
 
 /obj/item/clothing/suit/toggle/labcoat/chemist/doctor_tailcoat
 	name = "chemist's tailcoat"
-	desc = "Стерильное бело-оранжевое пальто, которое носят химики с кроликами. Открытый сундук не лучший вариант при работе с опасными веществами."
+	desc = "Стерильный бело-оранжевый халат для химиков в кроличьем стиле. Открытая грудь — не лучший вариант при работе с опасными веществами."
 	icon_state = "chem"
 	item_state = "chem"
 

@@ -2,7 +2,7 @@
 #define CHRONO_FRAME_COUNT 22
 /obj/item/chrono_eraser //Gandalf was here!
 	name = "Timestream Eradication Device"
-	desc = "Результат запрещенных исследований времени-блюспейса: это устройство способно стирать существо из потока времени. Их никогда нет, их никогда не было и никогда не будет."
+	desc = "Результат запрещённых исследований времени и блюспейса: это устройство способно стереть существо из потока времени. Оно не существует, никогда не существовало и никогда не будет существовать."
 	icon = 'icons/obj/chronos.dmi'
 	icon_state = "chronobackpack"
 	item_state = "backpack"
@@ -164,7 +164,7 @@
 
 /obj/structure/chrono_field
 	name = "eradication field"
-	desc = "Аура времени-блюспейс энергии."
+	desc = "Аура хроно-блюспейсной энергии."
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "chronofield"
 	density = FALSE
@@ -198,7 +198,7 @@
 		mob_underlay = mutable_appearance(cached_icon, "frame1")
 		update_icon()
 
-		desc = initial(desc) + "<br><span class='info'>Похоже, что он содержит [target.name].</span>"
+		desc = initial(desc) + "<br><span class='info'>Похоже, внутри находится [target.name].</span>"
 	START_PROCESSING(SSobj, src)
 	return ..()
 

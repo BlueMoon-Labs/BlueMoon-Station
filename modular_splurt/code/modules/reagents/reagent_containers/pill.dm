@@ -28,25 +28,25 @@
 
 /obj/item/reagent_containers/pill/anal_allure
 	name = "anal allure pill"
-	desc = "Значительно увеличивает усиление возбуждения от стимуляции ануса пользователя."
+	desc = "Значительно усиливает возбуждение от стимуляции ануса."
 	list_reagents = list(/datum/reagent/drug/genital_stimulator/anal_allure = 5)
 	icon_state = "pill15"
 
 /obj/item/reagent_containers/pill/breast_buzzer
 	name = "breast buzzer pill"
-	desc = "Значительно увеличивает усиление возбуждения от стимуляции груди пользователя."
+	desc = "Значительно усиливает возбуждение от стимуляции груди."
 	list_reagents = list(/datum/reagent/drug/genital_stimulator/breast_buzzer = 5)
 	icon_state = "pill15"
 
 /obj/item/reagent_containers/pill/vaginal_vigour
 	name = "vaginal vigour pill"
-	desc = "Значительно увеличивает усиление возбуждения от стимуляции влагалища пользователя."
+	desc = "Значительно усиливает возбуждение от стимуляции влагалища."
 	list_reagents = list(/datum/reagent/drug/genital_stimulator/vaginal_vigour = 5)
 	icon_state = "pill15"
 
 /obj/item/reagent_containers/pill/peen_pop
 	name = "peen pop pill"
-	desc = "Значительно увеличивает усиление возбуждения от стимуляции пениса пользователя."
+	desc = "Значительно усиливает возбуждение от стимуляции пениса."
 	list_reagents = list(/datum/reagent/drug/genital_stimulator/peen_pop = 5)
 	icon_state = "pill15"
 

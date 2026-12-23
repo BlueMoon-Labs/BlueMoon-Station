@@ -1,7 +1,7 @@
 /// A deck of unum cards. Classic.
 /obj/item/toy/cards/deck/unum
 	name = "\improper UNUM deck"
-	desc = "Колода карт Унум. Правила дома, о которых можно спорить, не включены."
+	desc = "Колода карт Унум. Домашние правила для бесконечных споров в комплект не входят."
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "deck_unum_full"
 	deckstyle = "unum"

@@ -447,7 +447,7 @@
 	if(H.mind) //BLUEMOON FIX
 		H.mind.transfer_to(catto) //BLUEMOON FIX END
 	catto.name = H.name
-	catto.desc = "Милый котик! Чем-то они напоминают вам [H]."
+	catto.desc = "Милый котик! Чем-то он напоминает вам [H]."
 	catto.color = "#[H.dna.features["mcolor"]]"
 	catto.pseudo_death = TRUE
 	H.forceMove(catto)

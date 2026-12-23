@@ -1,6 +1,6 @@
 /obj/item/clothing/suit/brigdoc
 	name = "Brig Physician Armored Vest"
-	desc = "Бронежилет, предназначенный для бригадных врачей."
+	desc = "Пуленепробиваемый жилет для врачей брига."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mobs/suits.dmi'
 	icon_state = "brigphysicianvest"
@@ -28,7 +28,7 @@
 
 /obj/item/clothing/suit/armor/brigdoc
 	name = "Brig Physician Armored Coat"
-	desc = "Темно-красный лабораторный халат с бронежилетом для бригадных врачей. Используется для агрессивных рабочих сред."
+	desc = "Тёмно-красный лабораторный халат с бронежилетом для врачей брига. Для работы в опасных условиях."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mobs/suits.dmi'
 	icon_state = "secmed_armor"
@@ -41,7 +41,7 @@
 
 /obj/item/clothing/suit/armor/brigdoc/labcoat
 	name = "Brig Physician Lab Coat"
-	desc = "Темно-красный лабораторный халат для бригадных врачей."
+	desc = "Тёмно-красный лабораторный халат для врачей брига."
 	icon_state = "secmed_labcoat"
 	item_state = "secmed_labcoat"
 	unique_reskin = list(
@@ -82,7 +82,7 @@
 
 /obj/item/clothing/suit/fakearmor/press
 	name = "press armored vest"
-	desc = "Легкий жилет для сообщения последних новостей. Это заставляет вас чувствовать себя защищенным."
+	desc = "Лёгкий жилет для репортажей о последних событиях. Даёт чувство защищённости."
 	icon_state = "press_armor"
 	item_state = "press_armor"
 	armor_type = /datum/armor/brigdoc_and_fakearmor_press
@@ -91,7 +91,7 @@
 
 /obj/item/clothing/suit/armor/vest/command
 	name = "command staff armored vest"
-	desc = "Бронежилет I типа, обеспечивающий достойную защиту от большинства типов повреждений. Этот используется командиром"
+	desc = "Бронежилет I типа, обеспечивающий достойную защиту от большинства типов повреждений. Предназначен для офицера командования."
 	icon_state = "press_armor"
 	item_state = "press_armor"
 	dog_fashion = null
@@ -106,13 +106,13 @@
 			"icon_state" = "bluepeacekeeper",
 			"item_state" = "bluepeacekeeper",
 			"name" = "peacekeeper's blue armored vest",
-			"desc" = "Бронежилет I типа, обеспечивающий достойную защиту от большинства типов повреждений. Этот используется обычными миротворческими силами, о которых вы только могли подумать.")
+			"desc" = "Бронежилет I типа, обеспечивающий достойную защиту от большинства типов повреждений. Такие используют самые обычные миротворческие силы.")
 	)
 	dog_fashion = null
 
 /obj/item/clothing/suit/armor/vest/metrocop
 	name = "Civil Protection Armored Vest"
-	desc = "Вы чувствуете, что это не может остановить ученого, вооруженного только ломом."
+	desc = "Вам кажется, что он может не остановить учёного, вооружённого одним лишь ломом."
 	icon_state = "metrocop_armor"
 	item_state = "metrocop_armor"
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
@@ -138,7 +138,7 @@
 
 /obj/item/clothing/suit/sling
 	name = "rifle sling"
-	desc = "Ремень с универсальными зажимами для крепления различного длинного оружия или даже внутренних частей танков."
+	desc = "Ремень с универсальными креплениями для различного длинноствольного оружия и даже дыхательных баллонов."
 	icon = 'icons/obj/clothing/belts.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/belt.dmi'
 	icon_state = "bandolier"

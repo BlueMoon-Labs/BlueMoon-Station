@@ -25,7 +25,7 @@
 
 /obj/item/ammo_casing/rebar/hydrogen
 	name = "metallic hydrogen bolt"
-	desc = "Сверхострый стержень из чистого металлического водорода. Брони может и не быть."
+	desc = "Сверхострый стержень из чистого металлического водорода. Броня для него словно не существует."
 	icon_state = "Metallic hydrogen bolt"
 	projectile_type = /obj/item/projectile/bullet/rebar/hydrogen
 

@@ -68,7 +68,7 @@
 /obj/item/gun/energy/laser/sizeray
 	name = "size ray"
 	icon_state = "bluetag"
-	desc = "Отладка манипулятора размера. Вероятно, вам не следует этого делать!"
+	desc = "Отладочный манипулятор размера. Вероятно, у вас его быть не должно!"
 	item_state = null
 	ammo_type = list(/obj/item/ammo_casing/energy/laser/shrinkray, /obj/item/ammo_casing/energy/laser/growthray)
 	selfcharge = EGUN_SELFCHARGE

@@ -121,7 +121,7 @@
 
 /datum/supply_pack/science/protean_organs
 	name = "Protean Organs"
-	desc = "Два рефабрика и два модуля оркестратора для членов экипажа Протеана."
+	desc = "Два рефактори и два модуля-оркестратора для членов экипажа-протеанов."
 	cost = CARGO_CRATE_VALUE * 6
 	contains = list(/obj/item/organ/stomach/protean, /obj/item/organ/stomach/protean, /obj/item/organ/heart/protean, /obj/item/organ/heart/protean)
 	crate_name = "protean organs"
@@ -155,7 +155,7 @@
 
 /datum/supply_pack/science/protean_vessel
 	name = "Protean Vessel"
-	desc = "Пустое тело Protean, готовое принять ядро и модуль оркестратора."
+	desc = "Пустое тело протеана, готовое принять ядро и модуль-оркестратор."
 	cost = CARGO_CRATE_VALUE * 5
 	contains = list(/mob/living/carbon/human/protean/empty)
 	crate_name = "protean vessel"

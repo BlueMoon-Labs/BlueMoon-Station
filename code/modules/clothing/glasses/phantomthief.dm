@@ -1,6 +1,6 @@
 /obj/item/clothing/glasses/phantomthief
 	name = "suspicious paper mask"
-	desc = "Дешевая бумажная маска для лица марки Syndicate. Они никогда этого не увидят."
+	desc = "Дешёвая бумажная маска для лица марки «Синдикат». Они и не поймут, откуда прилетело."
 	mob_overlay_icon = 'icons/mob/clothing/mask.dmi'
 	icon = 'icons/obj/clothing/masks.dmi'
 	icon_state = "ninjaOLD"

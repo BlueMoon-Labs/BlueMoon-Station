@@ -40,7 +40,7 @@
 
 /obj/item/clothing/shoes/combat/coldres/nano
 	name = "nanosuit boots"
-	desc = "Сапоги — часть нанокостюма. Устойчив к скольжению. Собственность CryNet Systems."
+	desc = "Сапоги нанокостюма. Не скользят. Собственность CryNet Systems."
 	clothing_flags = NOSLIP
 	gas_transfer_coefficient = 0.01
 	armor_type = /datum/armor/bio100
@@ -54,7 +54,7 @@
 
 /obj/item/clothing/gloves/tackler/combat/insulated/nano
 	name = "nanosuit gorilla gloves"
-	desc = "Перчатки для партизанских действий CryNet, встроенные в нанокостюм. Огнеупорный, ударопрочный и настроенный на разрушительные рывки."
+	desc = "Встроенные в нанокостюм перчатки CryNet для партизанских таранных атак. Огнеупорные, ударопрочные и рассчитанные на сокрушительные рывки."
 	resistance_flags = INDESTRUCTIBLE | FIRE_PROOF | ACID_PROOF | FREEZE_PROOF
 	gas_transfer_coefficient = 0.01
 	armor_type = /datum/armor/bio100
@@ -589,7 +589,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/nano
 	name = "nanosuit helmet"
-	desc = "Вишня сверху. Собственность CryNet Systems."
+	desc = "Вишенка на торте. Собственность CryNet Systems."
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/nanosuit/nanosuit_mob.dmi'
 	icon = 'modular_bluemoon/icons/mob/nanosuit/nanosuit.dmi'
 	icon_state = "nanohelmet"

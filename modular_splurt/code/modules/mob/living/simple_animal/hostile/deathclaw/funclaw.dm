@@ -14,7 +14,7 @@
 		mob_weight = MOB_WEIGHT_HEAVY_SUPER
 
 /mob/living/simple_animal/hostile/deathclaw/funclaw/gentle
-	desc = "Массивное существо, напоминающее рептилию, с мощными мускулами, острыми как бритва когтями и соответствующей агрессией. У этого глаза спальни.."
+	desc = "Массивное существо, напоминающее рептилию, с мощными мускулами, острыми как бритва когтями и соответствующей агрессией. У этого томный, соблазняющий взгляд..."
 	deathclaw_mode = "gentle"
 
 /mob/living/simple_animal/hostile/deathclaw/funclaw/abomination

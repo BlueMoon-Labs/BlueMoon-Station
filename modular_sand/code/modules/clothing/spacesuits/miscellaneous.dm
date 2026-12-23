@@ -11,7 +11,7 @@
 		),
 		"Hazard" = list(
 			"name" = "Hazard Helmet",
-			"desc" = "Шлем, дополняющий защитный костюм, хватит на это смотреть и принесет компании прибыль.",
+			"desc" = "Шлем, дополняющий защитный костюм. Хватит на него смотреть, идите приносить компании прибыль.",
 			"icon" = 'modular_sand/icons/obj/clothing/hats.dmi',
 			"icon_state" = "lethalhelmet",
 			"mob_overlay_icon" = 'modular_sand/icons/mob/clothing/head.dmi',

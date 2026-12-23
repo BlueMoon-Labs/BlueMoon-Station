@@ -12,7 +12,7 @@
 
 /datum/blackmarket_item/misc/clear_pda
 	name = "Clear PDA"
-	desc = "Продемонстрируйте свой стиль с этим прозрачным КПК!, выпущенным ограниченным тиражом."
+	desc = "Продемонстрируйте свой стиль с этим прозрачным КПК, выпущенным ограниченным тиражом!"
 	item = /obj/item/modular_computer/pda/clear
 	price_min = 250
 	price_max = 600
@@ -54,7 +54,7 @@
 
 /datum/blackmarket_item/misc/smugglers_satchel
 	name = "Smuggler's Satchel"
-	desc = "Эта легко скрываемая сумка может стать универсальным инструментом для любого, кто желает спрятать определенные предметы от глаз и мыслей."
+	desc = "Эта легко скрываемая сумка станет универсальным инструментом для тех, кто хочет убрать некоторые вещи с глаз долой, чтобы о них никто не вспоминал."
 	item = /obj/item/storage/backpack/satchel/flat/with_tools
 	price_min = 750
 	price_max = 1000
@@ -63,7 +63,7 @@
 
 /datum/blackmarket_item/misc/internals_box
 	name = "Internals Box"
-	desc = "Тот самый, который дает вам НаноТрейзен перед началом смены. Совершенно не украдено у мертвого космонавта, плавающего в космосе."
+	desc = "Тот самый набор, который выдаёт вам НаноТрейзен перед началом смены. Совершенно точно не украден у мёртвого космонавта, дрейфующего в космосе."
 	item = /obj/item/storage/box/survival
 	price_min = 250
 	price_max = 350

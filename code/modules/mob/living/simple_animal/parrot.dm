@@ -989,7 +989,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 /mob/living/simple_animal/parrot/proc/toggle_mode()
 	set name = "Toggle mode"
 	set category = "Parrot"
-	set desc = "Пора вынести эти когти!"
+	set desc = "Пора выпустить когти!"
 
 	if(stat || !client)
 		return
@@ -1008,7 +1008,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
  */
 /mob/living/simple_animal/parrot/Polly
 	name = "Polly"
-	desc = "Попугай Полли. Эксперт по теории квантового взлома."
+	desc = "Попугай Полли. Эксперт по теории квантовых крекеров."
 	gold_core_spawnable = NO_SPAWN
 	speak_chance = 20
 	spawns_with_headset = TRUE
@@ -1383,7 +1383,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 
 /mob/living/simple_animal/parrot/Polly/ghost
 	name = "The Ghost of Polly"
-	desc = "Обречен пронзать Землю."
+	desc = "Обречён скитаться по Земле с криками."
 	color = "#FFFFFF"
 	alpha = 77
 	speak_chance = 20
@@ -1433,7 +1433,7 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 
 /mob/living/simple_animal/parrot/clock_hawk
 	name = "clock hawk"
-	desc = "Cbyl jnaan penpxre! Фднннкс!"
+	desc = "Cbyl jnaan penpxre! Fdhnnnjx!"
 	icon_state = "clock_hawk_fly"
 	icon_living = "clock_hawk_fly"
 	icon_sit = "clock_hawk_sit"

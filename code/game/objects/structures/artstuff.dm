@@ -340,7 +340,7 @@
 
 /obj/item/canvas/twentyfour_twentyfour
 	name = "Ai Universal Standard Canvas"
-	desc = "Помимо того, что они очень большие, ИИ может принимать их в качестве отображения из своей внутренней базы данных после того, как вы их повесили."
+	desc = "Не только очень большой холст: если повесить его на стену, ИИ сможет выбрать изображение с него в своей внутренней базе данных и использовать для своего экрана."
 	icon_state = "24x24"
 	width = 24
 	height = 24
@@ -407,7 +407,7 @@
 
 /obj/structure/sign/painting
 	name = "Painting"
-	desc = "Арт или \"Art\"? Вы решаете."
+	desc = "Искусство или \"искусство\"? Решать вам."
 	icon = 'icons/obj/decals.dmi'
 	icon_state = "frame-empty"
 	// base_icon_state = "frame"
@@ -638,13 +638,13 @@
 
 /obj/structure/sign/painting/library_secure
 	name = "\improper Curated Painting Exhibit mounting"
-	desc = "За шедевры, отобранные куратором."
+	desc = "Для шедевров, отобранных куратором."
 	desc_with_canvas = "A masterpiece hand-picked by the curator, supposedly."
 	persistence_id = "library_secure"
 
 /obj/structure/sign/painting/library_private // keep your smut away from prying eyes, or non-librarians at least
 	name = "\improper Private Painting Exhibit mounting"
-	desc = "Для произведений искусства, которые считаются слишком подрывными или слишком незаконными, чтобы их можно было распространять за пределами кураторов."
+	desc = "Для произведений искусства, слишком крамольных или незаконных, чтобы показывать их кому-либо, кроме кураторов."
 	desc_with_canvas = "A painting hung away from lesser minds."
 	persistence_id = "library_private"
 

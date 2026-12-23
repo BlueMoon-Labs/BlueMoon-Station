@@ -25,7 +25,7 @@
 
 /obj/item/feather
 	name = "feather"
-	desc = "Темное, увядающее перо. Кажется, это старо, как время."
+	desc = "Тёмное, увядающее перо. Кажется, оно старо как само время."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "feather"
 	force = 0

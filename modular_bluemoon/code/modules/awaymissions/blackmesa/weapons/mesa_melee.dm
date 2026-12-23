@@ -13,7 +13,7 @@
 
 /obj/item/crowbar/freeman/ultimate
 	name = "\improper Freeman's crowbar"
-	desc = "Оружие, принадлежащее древнему физику, сквозь этот железный прут и злобу сочится кровь сотен людей."
+	desc = "Оружие древнего физика. Этот прут из железа и злобы пропитан кровью сотен людей."
 	force = 45
 
 /obj/item/crowbar/freeman/ultimate/Initialize(mapload)

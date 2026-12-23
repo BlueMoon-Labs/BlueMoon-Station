@@ -69,7 +69,7 @@
 	name = "Level 5: Auspex"
 	upgraded_power = null
 	level_current = 5
-	desc = "Спрячьтесь под покровом тьмы, нажмите на область, чтобы телепортироваться, оставив ближайших людей истекать кровью и спать."
+	desc = "Укройтесь покровом тьмы и нажмите на область, чтобы телепортироваться, вызвав у находящихся рядом людей кровотечение и сон."
 	power_explanation = "Level 5: Auspex:\n\
 		When Activated, you will be hidden in a Cloak of Darkness.\n\
 		Click any area up to teleport there, ending the Power and causing people at your end location to fall over in pain."

@@ -8,7 +8,7 @@
 
 /obj/item/projectile/bullet/reusable/arrow/ash
 	name = "ashen arrow"
-	desc = "Огненная закаленная стрела."
+	desc = "Стрела, закалённая огнём."
 	damage = 25
 	armour_penetration = BULLET_BR0   // BLUEMOON ADD
 	ammo_type = /obj/item/ammo_casing/caseless/arrow/ash

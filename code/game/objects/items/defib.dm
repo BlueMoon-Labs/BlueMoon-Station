@@ -3,7 +3,7 @@
 
 /obj/item/defibrillator
 	name = "defibrillator"
-	desc = "Устройство, которое наносит мощные удары по съемным электродам, которые реанимируют недееспособных пациентов."
+	desc = "Устройство, подающее мощные электрические разряды на съёмные электроды для реанимации пациентов без сознания."
 	icon = 'icons/obj/defibrillators.dmi'
 	icon_state = "defibunit"
 	item_state = "defibunit"
@@ -255,7 +255,7 @@
 
 /obj/item/defibrillator/compact
 	name = "compact defibrillator"
-	desc = "Дефибриллятор с поясом, который можно быстро развернуть."
+	desc = "Дефибриллятор с поясным креплением, который можно быстро привести в готовность."
 	icon_state = "defibcompact"
 	item_state = "defibcompact"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -289,7 +289,7 @@
 
 /obj/item/defibrillator/compact/combat
 	name = "combat defibrillator"
-	desc = "Кроваво-красный дефибриллятор с поясом, который можно быстро активировать. Не имеет ограничений и безопасности обычных дефибрилляторов и может оживать через скафандры."
+	desc = "Кроваво-красный дефибриллятор с поясным креплением, который можно быстро привести в готовность. Лишён ограничений и защитных механизмов обычных дефибрилляторов и позволяет реанимировать даже через скафандр."
 	icon_state = "defibcombat" //needs defib inhand sprites
 	item_state = "defibcombat"
 	combat = TRUE
@@ -307,7 +307,7 @@
 
 /obj/item/shockpaddles/syndicate
 	name = "syndicate defibrillator paddles"
-	desc = "Пара лопаток, используемых для оживления умерших оперативников. Он обладает как способностью пробивать броню, так и наносить мощные удары в атаке."
+	desc = "Пара электродов для реанимации погибших оперативников. Позволяет подавать разряд сквозь броню и наносить мощные электрические удары при атаке."
 	combat = TRUE
 	icon = 'icons/obj/defibrillators.dmi'
 	icon_state = "syndiepaddles0"
@@ -318,7 +318,7 @@
 
 /obj/item/shockpaddles
 	name = "defibrillator paddles"
-	desc = "Пара лопаток с пластиковыми ручками и плоскими металлическими поверхностями, которые используются для нанесения мощных ударов электрическим током."
+	desc = "Пара электродов с пластиковыми ручками и плоскими металлическими поверхностями для подачи мощных электрических разрядов."
 	icon = 'icons/obj/defibrillators.dmi'
 	icon_state = "defibpaddles0"
 	item_state = "defibpaddles0"
@@ -853,7 +853,7 @@
 
 /obj/item/shockpaddles/syndicate
 	name = "syndicate defibrillator paddles"
-	desc = "Пара лопаток, используемых для оживления умерших оперативников. Он обладает как способностью пробивать броню, так и наносить мощные удары в атаке."
+	desc = "Пара электродов для реанимации погибших оперативников. Позволяет подавать разряд сквозь броню и наносить мощные электрические удары при атаке."
 	combat = TRUE
 	icon = 'icons/obj/defibrillators.dmi'
 	icon_state = "syndiepaddles0"
@@ -882,13 +882,13 @@
 
 /obj/item/disk/medical/defib_shock
 	name = "Defibrillator Anti-Shock Disk"
-	desc = "Повышение безопасности, гарантирующее, что шок получит только пациент."
+	desc = "Защитное улучшение, гарантирующее, что электрический разряд получит только пациент."
 	icon_state = "zap_disk"
 	custom_materials = list(/datum/material/iron=16000, /datum/material/glass = 18000, /datum/material/gold = 6000, /datum/material/silver = 6000)
 
 /obj/item/disk/medical/defib_decay
 	name = "Defibrillator Body-Decay Extender Disk"
-	desc = "Обновление, позволяющее дефибриллятору работать с телами, которые еще больше разложились."
+	desc = "Улучшение, позволяющее дефибриллятору работать с телами на более поздних стадиях разложения."
 	icon_state = "body_disk"
 	custom_materials = list(/datum/material/iron=16000, /datum/material/glass = 18000, /datum/material/gold = 16000, /datum/material/silver = 6000, /datum/material/titanium = 2000)
 

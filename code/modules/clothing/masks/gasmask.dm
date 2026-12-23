@@ -1,6 +1,6 @@
 /obj/item/clothing/mask/gas
 	name = "Gas Mask"
-	desc = "Маска, закрывающая лицо, которую можно подключить к источнику воздуха. Хотя он хорош для сокрытия вашей личности, он не годится для блокирования потока газа." //More accurate
+	desc = "Закрывающая лицо маска, которую можно подключить к источнику воздуха. Хорошо скрывает личность, но не защищает от проникновения газа." //More accurate
 	icon_state = "gas_alt"
 	clothing_flags = BLOCK_GAS_SMOKE_EFFECT | ALLOWINTERNALS
 	flags_inv = HIDEEYES|HIDEFACE|HIDEFACIALHAIR|HIDESNOUT
@@ -24,7 +24,7 @@
 
 /obj/item/clothing/mask/gas/atmos/captain
 	name = "Captain's Gas Mask"
-	desc = "НаноТрейзен срезал углы и перекрасил запасной атмосферный противогаз, но никому не говорите."
+	desc = "НаноТрейзен сэкономила и просто перекрасила запасной противогаз атмосферного техника. Только никому не говорите."
 	icon_state = "gas_cap"
 	item_state = "gasmask_captain"
 	resistance_flags = FIRE_PROOF | ACID_PROOF
@@ -37,7 +37,7 @@
 
 /obj/item/clothing/mask/gas/glass
 	name = "Glass Gas Mask"
-	desc = "Маска, закрывающая лицо, которую можно подключить к источнику воздуха. Однако это не закроет ваше лицо." //More accurate
+	desc = "Закрывающая лицо маска, которую можно подключить к источнику воздуха. Впрочем, черты лица она не скрывает." //More accurate
 	icon_state = "gas_clear"
 	flags_inv = 0
 
@@ -215,14 +215,14 @@
 
 /obj/item/clothing/mask/gas/clown_hat/sexy
 	name = "sexy-clown wig and mask"
-	desc = "Женственная маска клоуна для любителей трансвеститов или артисток."
+	desc = "Женственная клоунская маска для начинающих кроссдрессеров или артисток."
 	icon_state = "sexyclown"
 	item_state = "sexyclown"
 	actions_types = list()
 
 /obj/item/clothing/mask/gas/mime
 	name = "mime mask"
-	desc = "Традиционная маска мима. У него жуткая поза лица."
+	desc = "Традиционная маска мима с жутковатым выражением лица."
 	clothing_flags = ALLOWINTERNALS
 	icon_state = "mime"
 	item_state = "mime"
@@ -305,7 +305,7 @@
 
 /obj/item/clothing/mask/gas/owl_mask
 	name = "owl mask"
-	desc = "Дваооо!"
+	desc = "У-у-ух!"
 	icon = 'icons/obj/clothing/masks/animal.dmi'
 	icon_state = "owl"
 	clothing_flags = ALLOWINTERNALS
@@ -342,7 +342,7 @@
 
 /obj/item/clothing/mask/gas/hunter
 	name = "bounty hunting mask"
-	desc = "Добавлена специальная тактическая маска с декалями."
+	desc = "Тактическая маска с индивидуальным оформлением и наклейками."
 	icon_state = "hunter"
 	item_state = "hunter"
 	resistance_flags = FIRE_PROOF | ACID_PROOF

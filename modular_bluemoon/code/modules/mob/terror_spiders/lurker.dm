@@ -71,7 +71,7 @@
 /obj/structure/spider/terrorweb/gray
 	alpha = 80
 	name = "transparent web"
-	desc = "Эта паутина частично прозрачна, поэтому ее труднее увидеть и легче поймать."
+	desc = "Эта паутина полупрозрачна, поэтому её труднее заметить и легче в неё попасть."
 
 /obj/structure/spider/terrorweb/gray/web_special_ability(mob/living/carbon/C) //super deadly web
 	if(istype(C))

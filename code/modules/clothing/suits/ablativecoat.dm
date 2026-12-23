@@ -1,6 +1,6 @@
 /obj/item/clothing/head/hooded/ablative
     name = "ablative hood"
-    desc = "Капюшон, возможно, принадлежит абляционному плащу. В комплект входит козырек для лучшего обзора."
+    desc = "Капюшон — будем надеяться, от абляционного плаща. Оснащён визором для круто-обзора."
     icon_state = "ablativehood"
     flags_inv = HIDEHAIR|HIDEEARS
     strip_delay = 30

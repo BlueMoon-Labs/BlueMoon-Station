@@ -4,7 +4,7 @@
 
 /datum/design/board/pandemic
 	name = "Computer Design (PanD.E.M.I.C. 2200)"
-	desc = "Позволяет создавать печатные платы, используемые для сборки PanD.E.M.I.C. консоль 2200."
+	desc = "Позволяет изготавливать платы для сборки консоли PanD.E.M.I.C. 2200."
 	id = "pandemic"
 	build_path = /obj/item/circuitboard/computer/pandemic
 	category = list("Computer Boards")

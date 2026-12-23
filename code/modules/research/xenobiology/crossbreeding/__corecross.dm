@@ -112,7 +112,7 @@ To add a crossbreed:
 
 /obj/item/slimecrossbeaker/bloodpack //Pack of 50u blood. Deletes on empty.
 	name = "blood extract"
-	desc = "Сфера жидкой крови, каким-то образом умудренная оставаться вместе."
+	desc = "Сфера жидкой крови, каким-то образом сохраняющая целостность."
 	color = "#FF0000"
 	list_reagents = list(/datum/reagent/blood = 50)
 
@@ -166,13 +166,13 @@ To add a crossbreed:
 	self_use_only = TRUE
 	ignore_flags = TRUE
 	name = "slime jelly bubble"
-	desc = "Сфера желе слизи. Кажется, что он прилипает к коже, но избегает других поверхностей."
+	desc = "Сфера слаймового желе. Кажется, она прилипает к коже, но избегает других поверхностей."
 	color = "#00FF00"
 	list_reagents = list(/datum/reagent/toxin/slimejelly = 50)
 
 /obj/item/slimecrossbeaker/autoinjector/peaceandlove
 	name = "peaceful distillation"
-	desc = "Светло-розовая липкая сфера. Простое прикосновение к нему вызывает легкое головокружение."
+	desc = "Светло-розовая липкая сфера. Простое прикосновение к ней вызывает лёгкое головокружение."
 	color = "#DDAAAA"
 	list_reagents = list(/datum/reagent/pax/peaceborg = 10, /datum/reagent/drug/space_drugs = 15) //Peace, dudes
 
@@ -182,6 +182,6 @@ To add a crossbreed:
 
 /obj/item/slimecrossbeaker/autoinjector/slimestimulant
 	name = "invigorating gel"
-	desc = "Пузырящая фиолетовая смесь, предназначенная для лечения и улучшения движения."
+	desc = "Пузырящаяся фиолетовая смесь для лечения и повышения скорости передвижения."
 	color = "#FF00FF"
 	list_reagents = list(/datum/reagent/medicine/regen_jelly = 30, /datum/reagent/drug/methamphetamine = 9)

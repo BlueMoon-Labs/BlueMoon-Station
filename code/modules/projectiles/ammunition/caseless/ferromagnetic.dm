@@ -10,7 +10,7 @@
 	projectile_type = /obj/item/projectile/bullet/magnetic
 
 /obj/item/ammo_casing/caseless/magnetic/disabler
-	desc = "Большая специализированная ферромагнитная пуля с менее чем смертоносной полезной нагрузкой."
+	desc = "Большая специализированная ферромагнитная пуля с зарядом пониженной летальности."
 	projectile_type = /obj/item/projectile/bullet/magnetic/disabler
 
 /obj/item/ammo_casing/caseless/magnetic/weak
@@ -19,7 +19,7 @@
 	energy_cost = 125
 
 /obj/item/ammo_casing/caseless/magnetic/weak/disabler
-	desc = "Специализированная ферромагнитная пуля с менее чем смертоносной полезной нагрузкой."
+	desc = "Специализированная ферромагнитная пуля с зарядом пониженной летальности."
 	projectile_type = /obj/item/projectile/bullet/magnetic/weak/disabler
 	energy_cost = 125
 

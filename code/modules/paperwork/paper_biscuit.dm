@@ -1,6 +1,6 @@
 /obj/item/folder/biscuit
 	name = "Biscuit card"
-	desc = "Бисквитная карта. На оборотной стороне крупными буквами напечатано <b>DO NOT DIGEST</b>."
+	desc = "Карточка-«бисквит». На оборотной стороне крупными буквами напечатано <b>НЕ ЕСТЬ</b>."
 	icon_state = "paperbiscuit"
 	bg_color = "#ffffff"
 	w_class = WEIGHT_CLASS_TINY
@@ -104,8 +104,8 @@
 //Corporate "confidential" biscuit cards
 /obj/item/folder/biscuit/confidential
 	name = "Confidential biscuit card"
-	desc = "Конфиденциальная бисквитная карточка. Изысканный синий цвет и логотип NT на передней панели делают его немного похожим на плитку шоколада. \
-		На оборотной стороне крупными буквами напечатано <b>DO NOT DIGEST</b>."
+	desc = "Секретная карточка-«бисквит». Изысканный синий цвет и логотип NT на лицевой стороне делают её немного похожей на плитку шоколада. \
+		На оборотной стороне крупными буквами напечатано <b>НЕ ЕСТЬ</b>."
 	icon_state = "paperbiscuit_secret"
 	bg_color = "#355e9f"
 
@@ -116,7 +116,7 @@
 //Biscuits which start open. Used for crafting, printing, and such
 /obj/item/folder/biscuit/unsealed
 	name = "Biscuit card"
-	desc = "Бисквитная карта. На оборотной стороне крупными буквами напечатано <b>DO NOT DIGEST</b>."
+	desc = "Карточка-«бисквит». На оборотной стороне крупными буквами напечатано <b>НЕ ЕСТЬ</b>."
 	icon_state = "paperbiscuit_cracked"
 	contents_hidden = FALSE
 	cracked = TRUE
@@ -147,7 +147,7 @@
 
 /obj/item/folder/biscuit/unsealed/confidential
 	name = "Confidential biscuit card"
-	desc = "Конфиденциальная бисквитная карточка. Изысканный синий цвет и логотип NT на передней панели делают его немного похожим на плитку шоколада. На оборотной стороне крупными буквами напечатано <b>DO NOT DIGEST</b>."
+	desc = "Секретная карточка-«бисквит». Изысканный синий цвет и логотип NT на лицевой стороне делают её немного похожей на плитку шоколада. На оборотной стороне крупными буквами напечатано <b>НЕ ЕСТЬ</b>."
 	icon_state = "paperbiscuit_secret_cracked"
 	bg_color = "#355e9f"
 	sealed_icon = "paperbiscuit_secret"

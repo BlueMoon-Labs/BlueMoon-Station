@@ -149,7 +149,7 @@
 
 /obj/effect/proc_holder/spell/targeted/touch/shock
 	name = "Shock Touch"
-	desc = "Направьте электричество в свою руку, чтобы шокировать людей."
+	desc = "Направьте электричество в руку, чтобы бить людей током."
 	drawmessage = "You channel electricity into your hand."
 	dropmessage = "You let the electricity from your hand dissipate."
 	hand_path = /obj/item/melee/touch_attack/shock
@@ -160,7 +160,7 @@
 
 /obj/item/melee/touch_attack/shock
 	name = "\improper shock touch"
-	desc = "Это похоже на то, как вы потираете ноги о ворсистый коврик, чтобы прикончить своих друзей, только гораздо менее безопасно."
+	desc = "Это как потереть ноги о ворсистый ковёр, чтобы ударить друзей статическим электричеством, только гораздо опаснее."
 	catchphrase = null
 	on_use_sound = 'sound/weapons/zapbang.ogg'
 	icon_state = "zapper"
@@ -379,7 +379,7 @@
 
 /obj/effect/proc_holder/spell/self/tongue_spike
 	name = "Launch spike"
-	desc = "Высуньте язык в том направлении, куда вы смотрите, вонзая его и нанося урон, пока его не удалят."
+	desc = "Выстрелите языком в направлении взгляда: он вонзится в цель и будет наносить урон, пока его не извлекут."
 	clothes_req = NONE
 	antimagic_allowed = TRUE
 	charge_max = 100
@@ -457,7 +457,7 @@
 
 /obj/effect/proc_holder/spell/self/tongue_spike/chem
 	name = "Launch chem spike"
-	desc = "Высуньте язык в направлении взгляда, вонзив его в цель, чтобы нанести очень небольшой урон. Пока у другого человека есть шип, вы можете передать ему свои химикаты."
+	desc = "Выстрелите языком в направлении взгляда: он вонзится в цель, нанося совсем небольшой урон. Пока шип остаётся в теле цели, вы можете передавать ей свои реагенты."
 	action_icon_state = "spikechem"
 	spike_path = /obj/item/hardened_spike/chem
 
@@ -494,7 +494,7 @@
 	check_flags = AB_CHECK_CONSCIOUS
 	button_icon_state = "spikechemswap"
 	name = "Transfer Chemicals"
-	desc = "Отправьте все свои реагенты тому, в кого встроен химический шип. Одно использование."
+	desc = "Передайте все свои реагенты тому, в кого вонзился химический шип. Одно использование."
 	var/obj/item/hardened_spike/chem/spikey
 	var/datum/weakref/transfered
 

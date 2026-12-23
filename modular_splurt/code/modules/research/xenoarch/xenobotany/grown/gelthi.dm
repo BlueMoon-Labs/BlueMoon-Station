@@ -18,7 +18,7 @@
 /obj/item/reagent_containers/food/snacks/grown/gelthi
 	seed = /obj/item/seeds/gelthi
 	name = "gelthi"
-	desc = "Это маленький кусочек гельти."
+	desc = "Это маленький кусочек гелти."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/harvests.dmi'
 	icon_state = "gelthi"
 	filling_color = "#FF4500"

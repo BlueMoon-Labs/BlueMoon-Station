@@ -3,7 +3,7 @@
 
 /obj/item/reagent_containers/spray/plushmium
 	name = "\improper Love to Life spray bottle"
-	desc = "Игрушечный распылитель с логотипом Donk Co. Stuffing For Spessmen. Необходимо наносить непосредственно на плюшевую игрушку, и его должно быть достаточно для одного."
+	desc = "Игрушечный распылитель с логотипом Donk Co. Stuffing For Spessmen. Наносить прямо на плюшевую игрушку. Содержимого хватит только на одну."
 	icon_state = "cleaner_drying"
 	// Single use item!
 	volume = 5
@@ -26,7 +26,7 @@
 
 /obj/item/reagent_containers/spray/ultimate
 	name = "ultimate spray bottle"
-	desc = "Бутылка, чтобы распылять над ними всеми."
+	desc = "Один распылитель, чтобы превзойти их всех."
 	volume = 900
 	amount_per_transfer_from_this = 2
 	current_range = 5

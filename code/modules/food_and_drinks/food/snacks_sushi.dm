@@ -10,7 +10,7 @@
 
 /obj/item/reagent_containers/food/snacks/sea_weed
 	name = "Sea Weed Sheet"
-	desc = "Тонкий, легкий соляной слой растительного вещества. Его часто используют в рецептах суши."
+	desc = "Тонкий, слегка подсоленный лист растительного происхождения. Часто используется в рецептах суши."
 	icon_state = "sea_weed"
 	list_reagents = list(/datum/reagent/consumable/sodiumchloride = 2)
 	tastes = list("plants" = 2, "salt" = 1)
@@ -39,7 +39,7 @@
 
 /obj/item/reagent_containers/food/snacks/sushie_adv
 	name = "Funa Nigiri"
-	desc = "Кусочек карпа слегка положите на рис."
+	desc = "Кусочек карпа, аккуратно уложенный на рис."
 	icon_state = "sushie_adv"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 2)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 2)
@@ -70,7 +70,7 @@
 
 /obj/item/reagent_containers/food/snacks/riceball
 	name = "Onigiri"
-	desc = "Шарик риса с небольшим количеством соли и обертка из кожи кудзу."
+	desc = "Слегка подсоленный рисовый шарик в оболочке из кудзу."
 	icon_state = "riceball"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/sodiumchloride = 2)
 	tastes = list("rice" = 4, "salt" = 1)

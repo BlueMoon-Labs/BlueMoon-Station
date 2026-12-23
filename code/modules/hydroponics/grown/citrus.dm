@@ -56,7 +56,7 @@
 /obj/item/reagent_containers/food/snacks/grown/citrus/orange
 	seed = /obj/item/seeds/orange
 	name = "orange"
-	desc = "Это острый фрукт."
+	desc = "Это фрукт с ярким кисловатым вкусом."
 	icon_state = "orange"
 	filling_color = "#FFA500"
 	juice_results = list(/datum/reagent/consumable/orangejuice = 0)
@@ -128,7 +128,7 @@
 // Combustible lemon
 /obj/item/seeds/firelemon //combustible lemon is too long so firelemon
 	name = "pack of combustible lemon seeds"
-	desc = "Когда жизнь преподносит вам лимоны, не делайте лимонад. Заставь жизнь вернуть лимоны! Разозлись! Мне не нужны твои проклятые лимоны!"
+	desc = "Когда жизнь преподносит вам лимоны, не делайте лимонад. Заставьте жизнь забрать лимоны обратно! Разозлитесь! Мне не нужны твои проклятые лимоны!"
 	icon_state = "seed-firelemon"
 	species = "firelemon"
 	plantname = "Combustible Lemon Tree"

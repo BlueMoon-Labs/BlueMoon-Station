@@ -19,14 +19,14 @@
 		"mainsettings" = list(
 			"name" = list("desc" = "Имя", "type" = "string", "value" = "Bob"),
 			"maxhealth" = list("desc" = "Макс. здоровье", "type" = "number", "value" = 100),
-			"access" = list("desc" = "Идентификатор доступа", "type" = "datum", "path" = "/obj/item/card/id", "value" = "Default"),
+			"access" = list("desc" = "ID-карта для доступа", "type" = "datum", "path" = "/obj/item/card/id", "value" = "Default"),
 			"objtype" = list("desc" = "Базовый тип объекта", "type" = "datum", "path" = "/obj", "value" = "[chosen]"),
 			"googlyeyes" = list("desc" = "Выпуклые глаза", "type" = "boolean", "value" = "No"),
 			"disableai" = list("desc" = "Отключить ИИ", "type" = "boolean", "value" = "Yes"),
-			"idledamage" = list("desc" = "Повреждён во время простоя", "type" = "boolean", "value" = "No"),
+			"idledamage" = list("desc" = "Получать урон в бездействии", "type" = "boolean", "value" = "No"),
 			"dropitem" = list("desc" = "Выбросить объект после смерти", "type" = "boolean", "value" = "Yes"),
 			"mobtype" = list("desc" = "Базовый тип моба", "type" = "datum", "path" = "/mob/living/simple_animal/hostile/mimic/copy", "value" = "/mob/living/simple_animal/hostile/mimic/copy"),
-			"ckey" = list("desc" = "ключи", "type" = "ckey", "value" = "none"),
+			"ckey" = list("desc" = "ckey игрока", "type" = "ckey", "value" = "none"),
 	)
 	)
 

@@ -41,7 +41,7 @@
 /obj/item/clothing/glasses/proc/prescribe()
 	vision_correction = TRUE
 	name = "prescription [name]"
-	desc += " Они оснащены устройством наложения рецепта и, таким образом, исправляют некоторые недостатки зрения."
+	desc += " На них установлена корректирующая накладка, которая компенсирует некоторые нарушения зрения."
 
 /obj/item/clothing/glasses/visor_toggling()
 	..()
@@ -119,7 +119,7 @@
 	name = "gar mesons"
 	icon_state = "garm"
 	item_state = "garm"
-	desc = "Совершите невозможное, увидите невидимое!"
+	desc = "Совершите невозможное, узрите невидимое!"
 	force = 10
 	throwforce = 10
 	throw_speed = 4
@@ -231,7 +231,7 @@
 	name = "gar material scanner"
 	icon_state = "garm"
 	item_state = "garm"
-	desc = "Совершите невозможное, увидите невидимое!"
+	desc = "Совершите невозможное, узрите невидимое!"
 	force = 10
 	throwforce = 20
 	throw_speed = 4
@@ -243,7 +243,7 @@
 
 /obj/item/clothing/glasses/regular
 	name = "prescription glasses"
-	desc = "Сделано Nerd. Ко."
+	desc = "Производство Nerd. Co."
 	icon_state = "glasses"
 	item_state = "glasses"
 	vision_correction = 1 //corrects nearsightedness
@@ -256,7 +256,7 @@
 
 /obj/item/clothing/glasses/regular/hipster
 	name = "prescription glasses"
-	desc = "Сделано Uncool. Ко."
+	desc = "Производство Uncool. Co."
 	icon_state = "hipster_glasses"
 	item_state = "hipster_glasses"
 
@@ -268,7 +268,7 @@
 
 /obj/item/clothing/glasses/regular/modern
 	name = "modern glasses"
-	desc = "Придурок. Обновление и/или доработка Nerd. Классические очки по рецепту компании Co. с менее непрозрачными линзами."
+	desc = "Обновлённая и/или доработанная компанией Dork. Co. версия классических корректирующих очков Nerd. Co. с более прозрачными линзами."
 	icon_state = "glasses_alt"
 	item_state = "glasses_alt"
 
@@ -317,7 +317,7 @@
 
 /obj/item/clothing/glasses/sunglasses/gar
 	name = "gar glasses"
-	desc = "Кто, черт возьми, ты меня считаешь?!"
+	desc = "За кого ты меня, чёрт возьми, принимаешь?!"
 	icon_state = "gar"
 	item_state = "gar"
 	force = 10
@@ -330,7 +330,7 @@
 
 /obj/item/clothing/glasses/sunglasses/gar/supergar
 	name = "giga gar glasses"
-	desc = "Мы эволюционируем за пределы того человека, которым были минуту назад. Постепенно мы продвигаемся с каждым поворотом. Вот как работает дрель!"
+	desc = "Мы становимся лучше тех, кем были минуту назад. С каждым оборотом понемногу движемся вперёд. Так работает бур!"
 	icon_state = "supergar"
 	item_state = "gar"
 	force = 12
@@ -339,7 +339,7 @@
 
 /obj/item/clothing/glasses/sunglasses/stunglasses
 	name = "stunglasses"
-	desc = "Солнцезащитные очки со встроенной вспышкой. Создан для тех, кто предпочитает ходить стильно и кому все равно нужны неуклюжие вспышки?"
+	desc = "Солнцезащитные очки со встроенными вспышками. Для тех, кто предпочитает выглядеть стильно: кому вообще нужны эти громоздкие ручные вспышки?"
 	actions_types = list(/datum/action/item_action/flash)
 	var/obj/item/assembly/flash/installed
 
@@ -369,7 +369,7 @@
 
 /obj/item/clothing/glasses/welding
 	name = "welding goggles"
-	desc = "Защищает глаза от сварщиков; одобрено ассоциацией безумных учёных."
+	desc = "Защищает глаза при сварке; одобрено ассоциацией безумных учёных."
 	icon_state = "welding-g"
 	item_state = "welding-g"
 	actions_types = list(/datum/action/item_action/toggle)
@@ -454,13 +454,13 @@
 		. += M
 
 /obj/item/clothing/glasses/sunglasses/big
-	desc = "Странно древняя технология, используемая для обеспечения элементарного прикрытия глаз. Мигают блоки усиленной защиты большего размера, чем обычно."
+	desc = "Удивительно древняя технология для простейшей защиты глаз. Увеличенные защитные экраны блокируют вспышки."
 	icon_state = "bigsunglasses"
 	item_state = "bigsunglasses"
 
 /obj/item/clothing/glasses/thermal
 	name = "optical thermal scanner"
-	desc = "Термобелье в форме очков."
+	desc = "Тепловизор в форме очков."
 	icon_state = "thermal"
 	item_state = "glasses"
 	vision_flags = SEE_MOBS
@@ -531,7 +531,7 @@
 
 /obj/item/clothing/glasses/orange
 	name = "orange glasses"
-	desc = "Нежная пара оранжевых оттенков."
+	desc = "Клёвые оранжевые солнцезащитные очки."
 	icon_state = "orangeglasses"
 	item_state = "orangeglasses"
 	glass_colour_type = /datum/client_colour/glass_colour/lightorange
@@ -606,7 +606,7 @@
 
 /obj/item/clothing/glasses/debug
 	name = "debug glasses"
-	desc = "Медицинский, охранно-диагностический худ. Щелкните Alt, чтобы переключить рентгеновский снимок."
+	desc = "Медицинский, охранный и диагностический HUD. Alt-клик включает или отключает рентгеновское зрение."
 	icon_state = "nvgmeson"
 	item_state = "nvgmeson"
 	flags_cover = GLASSESCOVERSEYES

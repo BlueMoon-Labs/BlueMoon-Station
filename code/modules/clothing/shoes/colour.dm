@@ -53,7 +53,7 @@
 
 /obj/item/clothing/shoes/sneakers/rainbow
 	name = "rainbow shoes"
-	desc = "Очень веселые туфли."
+	desc = "Очень гейские туфли."
 	icon_state = "rain_bow"
 
 /obj/item/clothing/shoes/sneakers/poly/polychromic

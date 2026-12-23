@@ -21,7 +21,7 @@
 
 /obj/item/aicard/aispook
 	name = "intelliLantern"
-	desc = "Удивительное обновление для intelliCard."
+	desc = "Жу-у-уткое улучшение для intelliCard."
 	icon_state = "aispook"
 
 /obj/item/aicard/suicide_act(mob/living/user)

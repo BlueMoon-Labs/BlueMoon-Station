@@ -6,7 +6,7 @@
 
 /obj/structure/sign/flag/nanotrasen
 	name = "flag of Nanotrasen"
-	desc = "Официальный корпоративный флаг НаноТрейзен. В основном летают как церемониальный элемент или для обозначения земли на новой границе."
+	desc = "Официальный корпоративный флаг НаноТрейзен. Обычно его поднимают на церемониях или для обозначения владений на вновь осваиваемых территориях."
 	icon_state = "flag_nt"
 
 /obj/structure/sign/flag/ssc
@@ -26,7 +26,7 @@
 
 /obj/structure/sign/flag/mothic
 	name = "flag of the Grand Nomad Fleet"
-	desc = "Флаг Великого кочевнического флота Мотика. Классический военно-морской флаг, его использование заменило старый национальный флаг, который можно увидеть в его кантоне."
+	desc = "Флаг Великого кочевого флота молей. Классический военно-морской флаг, вытеснивший старый национальный флаг, который теперь можно увидеть в его верхнем углу у древка."
 	icon_state = "flag_mothic"
 
 /obj/structure/sign/flag/mars
@@ -36,10 +36,10 @@
 
 /obj/structure/sign/flag/mars_sol
 	name = "flag of the Martian Republic"
-	desc = "Флаг Марса под управлением SolFed."
+	desc = "Флаг Марса под управлением Солнечной Федерации."
 	icon_state = "flag_mars_sol"
 
 /obj/structure/sign/flag/ger_sol
 	name = "flag of the Fegeral Republic of Germany"
-	desc = "Флаг Германской Республики под властью SolFed."
+	desc = "Флаг Германской Республики под властью Солнечной Федерации."
 	icon_state = "flag_ger_sol"

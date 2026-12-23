@@ -45,7 +45,7 @@
 
 /obj/item/clothing/underwear/shirt/shoulderless_shirt
 	name = "shoulderless shirt"
-	desc = "Действительно рубашка без плеч."
+	desc = "Рубашка с действительно открытыми плечами."
 	icon = 'modular_bluemoon/icons/obj/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "shoulderless_shirt"
@@ -102,7 +102,7 @@
 
 /obj/item/clothing/underwear/shirt/formalshirt
 	name = "formal shirt"
-	desc = "Формальная рубашка."
+	desc = "Строгая рубашка."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "formalshirt"
@@ -170,7 +170,7 @@
 
 /obj/item/clothing/underwear/shirt/revealing_shirt
 	name = "revealing shirt"
-	desc = "Сексуальная офисная униформа с низкой укороченной передней частью, позволяющей продемонстрировать грудь или бюстгальтер."
+	desc = "Сексуальная офисная униформа с глубоким вырезом спереди, открывающим грудь или бюстгальтер."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "revealing_shirt"
@@ -266,7 +266,7 @@
 
 /obj/item/clothing/underwear/shirt/poly_sweater_shoulderless
 	name = "shoulderless polychromic sweater"
-	desc = "Полихромный свитер создан для девушек, которые любят блистать плечами."
+	desc = "Полихромный свитер для девушек, которые любят оголять плечи."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "poly_sweater_shoulderless"
@@ -315,7 +315,7 @@
 
 /obj/item/clothing/underwear/shirt/poly_sweater_shoulderlessalt
 	name = "shoulderless polychromic sweater alt"
-	desc = "Полихромный свитер создан для девушек, которые любят блистать плечами."
+	desc = "Полихромный свитер для девушек, которые любят оголять плечи."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "poly_sweater_shoulderlessalt"

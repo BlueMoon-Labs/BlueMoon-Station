@@ -108,7 +108,7 @@
 /client/proc/makepAI(turf/T in GLOB.mob_list)
 	set category = "Admin.Fun"
 	set name = "Make pAI"
-	set desc = "Укажите место для создания устройства ПИИ, затем укажите ключ для воспроизведения этого ПИИ."
+	set desc = "Укажите место для создания устройства пИИ, затем имя игрока, который будет им управлять."
 
 	var/list/available = list()
 	for(var/mob/C in GLOB.mob_list)
@@ -813,7 +813,7 @@
 /client/proc/debug_huds(i as num)
 	set category = "Debug.4) VV"
 	set name = "Debug HUDs"
-	set desc = "Отладка данных или антагирование HUD"
+	set desc = "Отладка информационных HUD или HUD антагонистов"
 
 	if(!holder)
 		return
@@ -957,7 +957,7 @@
 /client/proc/pump_random_event()
 	set category = "Debug.5) Spawn"
 	set name = "Pump Random Event"
-	set desc = "Планирует, чтобы директор выполнил этап события/набора правил при следующем пожаре. Некоторые события могут запускаться без уведомления."
+	set desc = "Планирует запуск этапа события или набора правил при следующем срабатывании подсистемы режиссёра. Некоторые события могут запускаться без уведомления."
 	if(!holder)
 		return
 
@@ -1008,7 +1008,7 @@
 /client/proc/reload_configuration()
 	set category = "Debug.3) Fixing"
 	set name = "Reload Configuration"
-	set desc = "Принудительно перезагрузить конфигурацию до мирового значения по умолчанию"
+	set desc = "Принудительно перезагрузить конфигурацию, вернув настройки мира по умолчанию"
 	if(!check_rights(R_DEBUG))
 		return
 	if(alert(usr, "Are you absolutely sure you want to reload the configuration from the default path on the disk, wiping any in-round modificatoins?", "Really reset?", "No", "Yes") == "Yes")

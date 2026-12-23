@@ -134,7 +134,7 @@
 // - MMI Tank - //
 /obj/item/integrated_circuit/input/mmi_tank
 	name = "man-machine interface tank"
-	desc = "Этот контур представляет собой просто банку, наполненную искусственной жидкостью, имитирующей спинномозговую жидкость."
+	desc = "Эта схема — всего лишь банка с искусственным аналогом спинномозговой жидкости."
 	extended_desc = "This jar can hold 1 man-machine interface and let it take control of some basic functions of the assembly."
 	complexity = 60
 	inputs = list("laws" = IC_PINTYPE_LIST)

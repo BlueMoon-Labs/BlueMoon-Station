@@ -29,7 +29,7 @@
 
 /obj/item/disk/design_disk/plant_disk
 	name = "Plant Disk Blueprints"
-	desc = "Диск, который необходимо загрузить в автолатен для получения дополнительных заводских дисков."
+	desc = "Диск для загрузки в автолат, позволяющий печатать дополнительные диски с генами растений."
 	icon_state = "datadisk1"
 	max_blueprints = 1
 
@@ -53,7 +53,7 @@
 
 /datum/design/golem_shell
 	name = "Golem Shell Construction"
-	desc = "Позволяет построить панцирь голема."
+	desc = "Позволяет создать оболочку голема."
 	id = "golem"
 	build_type = AUTOLATHE
 	materials = list(/datum/material/iron = 40000)

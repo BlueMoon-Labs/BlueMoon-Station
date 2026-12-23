@@ -1,6 +1,6 @@
 /obj/item/computer_hardware/ai_slot
 	name = "intelliCard interface slot"
-	desc = "Модуль, позволяющий этому компьютеру взаимодействовать с наиболее распространенными модулями IntelliCard. Это необходимо для корректной работы некоторых программ."
+	desc = "Модуль, позволяющий этому компьютеру взаимодействовать с наиболее распространёнными модулями intelliCard. Необходим для корректной работы некоторых программ."
 	power_usage = 100 //W
 	icon_state = "card_mini"
 	w_class = WEIGHT_CLASS_SMALL

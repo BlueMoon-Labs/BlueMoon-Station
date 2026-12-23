@@ -1,7 +1,7 @@
 // Chili
 /obj/item/seeds/chili
 	name = "pack of chili seeds"
-	desc = "Из этих семян вырастают растения чили. ГОРЯЧИЙ! ГОРЯЧИЙ! ГОРЯЧИЙ!"
+	desc = "Из этих семян вырастают растения чили. ГОРЯЧО! ГОРЯЧО! ГОРЯЧО!"
 	icon_state = "seed-chili"
 	species = "chili"
 	plantname = "Chili Plants"

@@ -17,7 +17,7 @@
 
 /obj/item/raw_anomaly_core/bluespace
 	name = "raw bluespace core"
-	desc = "Необработанное ядро блуспейс-аномалии, светящееся и полное потенциала."
+	desc = "Необработанное ядро блюспейс-аномалии, светящееся и полное потенциала."
 	anomaly_type = /obj/item/assembly/signaler/anomaly/bluespace
 	icon_state = "rawcore_bluespace"
 
@@ -34,7 +34,7 @@
 	icon_state = "rawcore_grav"
 
 /obj/item/raw_anomaly_core/pyro
-	desc = "Необработанное ядро пироаномалии. Он теплый на ощупь."
+	desc = "Необработанное ядро пироаномалии. Тёплое на ощупь."
 	name = "raw pyro core"
 	anomaly_type = /obj/item/assembly/signaler/anomaly/pyro
 	icon_state = "rawcore_pyro"

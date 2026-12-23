@@ -21,32 +21,32 @@
 /datum/design/bioaegis/xeno/plasmavessel
 	name = "Plasma Vessel"
 	id = "plasmavessel_alt"
-	desc = "Проект сосуда с ксенохимерной плазмой."
+	desc = "Проект ксенохимерного плазменного сосуда."
 	build_path = /obj/item/organ/alien/plasmavessel/large/queen
 
 /datum/design/bioaegis/xeno/resinspinner
 	name = "Resin Spinner"
 	id = "resinspinner_alt"
-	desc = "Дизайн спиннера из ксенохимерной смолы."
+	desc = "Проект ксенохимерной смоляной железы."
 	build_path = /obj/item/organ/alien/resinspinner
 
 /datum/design/bioaegis/xeno/acidgland
 	name = "Acid Gland"
 	id = "acidgland_alt"
-	desc = "Дизайн ксенохимерной кислой железы."
+	desc = "Проект ксенохимерной кислотной железы."
 	build_path = /obj/item/organ/alien/acid
 
 /datum/design/bioaegis/xeno/neurotoxingland
 	name = "Neurotoxin Gland"
 	id = "neurotoxin_alt"
-	desc = "Дизайн ксенохимерной нейротоксиновой железы."
+	desc = "Проект ксенохимерной нейротоксиновой железы."
 	build_path = /obj/item/organ/alien/neurotoxin
 	reagents_list = list(/datum/reagent/consumable/organicprecursor/xenochimeric = 125)
 
 /datum/design/bioaegis/xeno/eggsac
 	name = "Egg Sac"
 	id = "eggsac_alt"
-	desc = "Дизайн ксенохимерного яйцевого мешка."
+	desc = "Проект ксенохимерного яйцевого мешка."
 	build_path = /obj/item/organ/alien/eggsac
 
 /datum/design/bioaegis/xeno/hivenode
@@ -58,7 +58,7 @@
 /datum/design/bioaegis/xeno/alientongue
 	name = "Alien Tongue"
 	id = "alientongue_alt"
-	desc = "Дизайн ксенохимерного инопланетного языка."
+	desc = "Проект ксенохимерного языка ксеноморфа."
 	build_path = /obj/item/organ/tongue/alien
 
 //THEY ARE SORTED WITHIN NODES, OTHERWISE I SHIT HARD//

@@ -59,7 +59,7 @@
 /obj/machinery/modular_computer/console/preset/command
 	console_department = "Command"
 	name = "command console"
-	desc = "Стационарный компьютер. Он поставляется с предустановленными командными программами."
+	desc = "Стационарный компьютер с предустановленными программами для командования."
 	_has_second_id_slot = TRUE
 	_has_printer = TRUE
 
@@ -74,7 +74,7 @@
 /obj/machinery/modular_computer/console/preset/id
 	console_department = "Identification"
 	name = "identification console"
-	desc = "Стационарный компьютер. Он поставляется с предустановленными программами модификации идентификации."
+	desc = "Стационарный компьютер с предустановленными программами редактирования ID-карт."
 	_has_second_id_slot = TRUE
 	_has_printer = TRUE
 
@@ -86,7 +86,7 @@
 	hard_drive.store_file(new/datum/computer_file/program/crew_manifest())
 
 /obj/machinery/modular_computer/console/preset/id/centcom
-	desc = "Стационарный компьютер. Он поставляется с предустановленными программами модификации идентификации ЦентКом."
+	desc = "Стационарный компьютер с предустановленными программами редактирования ID-карт ЦентКом."
 
 /obj/machinery/modular_computer/console/preset/id/centcom/install_programs()
 	var/obj/item/computer_hardware/hard_drive/hard_drive = cpu.all_components[MC_HDD]

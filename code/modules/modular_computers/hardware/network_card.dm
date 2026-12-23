@@ -68,7 +68,7 @@
 
 /obj/item/computer_hardware/network_card/advanced
 	name = "advanced network card"
-	desc = "Усовершенствованная сетевая карта для использования со стандартными частотами NTNet. Его передатчик достаточно мощный, чтобы обеспечить связь даже за пределами станции."
+	desc = "Усовершенствованная сетевая карта для работы на стандартных частотах NTNet. Её передатчик достаточно мощный, чтобы обеспечить связь даже за пределами станции."
 	long_range = 1
 	power_usage = 100 // Better range but higher power usage.
 	icon_state = "radio"
@@ -78,7 +78,7 @@
 
 /obj/item/computer_hardware/network_card/wired
 	name = "wired network card"
-	desc = "Усовершенствованная сетевая карта для использования со стандартными частотами NTNet. Этот также поддерживает проводное соединение."
+	desc = "Усовершенствованная сетевая карта для работы на стандартных частотах NTNet. Также поддерживает проводное соединение."
 	ethernet = 1
 	power_usage = 100 // Better range but higher power usage.
 	icon_state = "net_wired"

@@ -101,7 +101,7 @@
 
 /obj/machinery/computer/shuttle/caravan/syndicate1
 	name = "Syndicate Fighter Shuttle Console"
-	desc = "Используется для управления бойцом Синдиката."
+	desc = "Используется для управления истребителем Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	light_color = LIGHT_COLOR_RED
@@ -112,7 +112,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/caravan/syndicate1
 	name = "Syndicate Fighter Navigation Computer"
-	desc = "Используется для обозначения точного места транзита бойца Синдиката."
+	desc = "Используется для обозначения точной точки прибытия истребителя Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "caravansyndicate1"
@@ -125,7 +125,7 @@
 
 /obj/machinery/computer/shuttle/caravan/syndicate2
 	name = "Syndicate Fighter Shuttle Console"
-	desc = "Используется для управления бойцом Синдиката."
+	desc = "Используется для управления истребителем Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	req_access = list(ACCESS_SYNDICATE)
@@ -136,7 +136,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/caravan/syndicate2
 	name = "Syndicate Fighter Navigation Computer"
-	desc = "Используется для обозначения точного места транзита бойца Синдиката."
+	desc = "Используется для обозначения точной точки прибытия истребителя Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "caravansyndicate2"

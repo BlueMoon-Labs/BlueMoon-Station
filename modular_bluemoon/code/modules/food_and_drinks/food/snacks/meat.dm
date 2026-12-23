@@ -66,7 +66,7 @@
 
 /obj/item/reagent_containers/food/snacks/surstromming
 	name = "Surstromming"
-	desc = "О нет... это так плохо... Как Майкл Джексон Плохо, так что, возможно, это очень хорошо."
+	desc = "О нет... это так плохо... Как «Bad» Майкла Джексона, так что, возможно, это даже хорошо."
 	icon = 'modular_bluemoon/icons/obj/toys/plushes.dmi'
 	icon_state = "surstromming"
 	list_reagents = list(

@@ -18,7 +18,7 @@
 /obj/item/stack/tile/plasteel/white
 	name = "white floor tile"
 	singular_name = "white floor tile"
-	desc = "На полу белая металлическая плитка."
+	desc = "Белая металлическая напольная плитка."
 	turf_type = /turf/open/floor/plasteel/white
 //	icon = 'modular_sand/icons/obj/tiles.dmi'
 	icon_state = "tile_white"
@@ -26,7 +26,7 @@
 /obj/item/stack/tile/plasteel/dark
 	name = "dark floor tile"
 	singular_name = "dark floor tile"
-	desc = "На полу темная металлическая плитка."
+	desc = "Тёмная металлическая напольная плитка."
 	turf_type = /turf/open/floor/plasteel/dark
 //	icon = 'modular_sand/icons/obj/tiles.dmi'
 	icon_state = "tile_dark"
@@ -50,7 +50,7 @@
 /obj/item/stack/tile/plasteel/cafeteria //BLUEMOON EDIT cafeteria чтобы сходилось с полом
 	name = "kitchen floor tile"
 	singular_name = "kitchen floor tile"
-	desc = "Клетчатый узор пластальной плитки."
+	desc = "Пласталевая плитка с шахматным узором."
 	turf_type = /turf/open/floor/plasteel/cafeteria
 //	icon = 'modular_sand/icons/obj/tiles.dmi'
 	icon_state = "tile_kitchen"

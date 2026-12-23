@@ -79,7 +79,7 @@
 //Parent of all our outside turfs. Both the inside and outside should be on a parent like this.
 /turf/open/floor/spooktime //But for now, we just handle what is outside, for light control etc.
 	name = "You fucked up pal"
-	desc = "Не используйте этот газон, он является родителем и просто держателем."
+	desc = "Не используйте этот тайл: это лишь родительский тип-заглушка."
 	planetary_atmos = 1 //REVERT TO INITIAL AIR GASMIX OVER TIME WITH LINDA. AKA SUPERSCRUBBER
 	light_range = 3 //MIDNIGHT BLUE
 	light_power = 0.15 //NOT PITCH BLACK, JUST REALLY DARK
@@ -162,7 +162,7 @@
 //Grass with no flora generation on it.
 /turf/open/floor/spooktime/nonspooktimegrass
 	name = "grass patch"
-	desc = "Непонятно, настоящая ли это трава... Ах, да кого вы шутите, это совершенно настоящая трава."
+	desc = "Непонятно, настоящая ли это трава... Хотя кого вы обманываете, это самая настоящая трава."
 	icon_state = "grass_1" //Grass of the varied variety.
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/iconfile32.dmi'
 	baseturfs = /turf/open/floor/plating/spookbase/dirtattachmentpoint
@@ -189,7 +189,7 @@
 //Dirt patches with no lighting.
 /turf/open/floor/spooktime/dirtpatch
 	name = "clearly dirt"
-	desc = "Это грязь, это нормально"
+	desc = "Да, это точно земля."
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/iconfile32.dmi'
 	icon_state = "smoothdarkdirt"
 	light_range = 0 //We set the lights to nothing on the CLEARLY DIRT
@@ -677,7 +677,7 @@ GLOBAL_LIST_EMPTY(rain_sounds)
 //Technically we could also randomize the pixel_x, pixel_y placement of these guys for more dynamic thickets.
 /obj/structure/flora/grass/spookytime
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/iconfile32.dmi' //32x32 iconfile
-	desc = "Причиной его падения стала сухая, практически мертвая трава, а на этот раз не пустырь."
+	desc = "Сухая, почти мёртвая трава: на этот раз здесь просто осень, а не пустошь."
 	icon_state = "tall_grass_1"
 
 /obj/structure/flora/grass/spookytime/New()
@@ -753,7 +753,7 @@ GLOBAL_LIST_EMPTY(rain_sounds)
 
 /obj/structure/flora/spookyrock
 	name = "rock"
-	desc = "Это рок-мужчина. Чертовски тяжело и для тебя совершенно невыносимо."
+	desc = "Это камень, чувак. Твёрдый как чёрт, и тебе его точно не пройти насквозь."
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/iconfile32.dmi'
 	icon_state = "rock_1"
 	density = 1
@@ -863,7 +863,7 @@ GLOBAL_LIST_EMPTY(rain_sounds)
 
 /turf/open/indestructible/spooknecropolis
 	name = "necropolis floor"
-	desc = "Это относится к вам подозрительно."
+	desc = "Он подозрительно на вас смотрит."
 	icon = 'icons/turf/floors.dmi'
 	icon_state = "necro1"
 	baseturfs = /turf/open/indestructible/necropolis
@@ -877,7 +877,7 @@ GLOBAL_LIST_EMPTY(rain_sounds)
 
 /obj/item/umbrella
     name = "umbrella"
-    desc = "Чтобы дождь не сбил тебя с толку. Используйте с осторожностью в ветреные дни."
+    desc = "Чтобы не промокнуть под дождём. Используйте с осторожностью в ветреные дни."
     icon = 'icons/obj/items_and_weapons.dmi'
     lefthand_file = 'icons/mob/inhands/items_lefthand.dmi'
     righthand_file = 'icons/mob/inhands/items_righthand.dmi'
@@ -905,7 +905,7 @@ GLOBAL_LIST_EMPTY(rain_sounds)
 //Keep the mechs out of the mech arena
 /obj/structure/trap/ctf/nomech
 	name = "anti-mech barrier"
-	desc = "попытки перенести мехов в обычное пространство шара могут привести к спонтанному крабификации"
+	desc = "Попытки вывести мехов в обычную зону игры с мячом могут привести к спонтанной крабификации."
 
 /obj/structure/trap/ctf/nomech/Crossed(atom/movable/AM)
 	if(is_type_in_typecache(AM, ignore_typecache))
@@ -926,7 +926,7 @@ GLOBAL_LIST_INIT(hay_recipes, list ( \
 //Thanks Gomble
 /obj/item/stack/sheet/hay
 	name = "hay"
-	desc = "Ствол сена. Еда для скота и полезна для ткачества. Приветствую Плетеного человека."
+	desc = "Вязанка сена. Корм для скота и материал для плетения. Слава Плетёному человеку."
 	singular_name = "hay stalk"
 	icon = 'modular_citadel/code/modules/eventmaps/Spookystation/iconfile32.dmi'
 	icon_state = "hay"

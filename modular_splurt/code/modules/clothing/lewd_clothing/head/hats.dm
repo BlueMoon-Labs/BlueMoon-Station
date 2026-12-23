@@ -29,7 +29,7 @@
 
 /obj/item/clothing/head/brigdoc
 	name = "brig physician beret"
-	desc = "Прочный берет бригадного врача. Спереди синий крест. Не навреди."
+	desc = "Прочный берет врача брига. Спереди синий крест. Не навреди."
 	icon_state = "beret_brigdoc"
 	item_state = "beret_brigdoc"
 	icon = 'modular_splurt/icons/obj/clothing/head.dmi'
@@ -49,7 +49,7 @@
 
 /obj/item/clothing/head/helmet/sec/blueshield
 	name = "blueshield helmet"
-	desc = "Усиленное снаряжение Blueshield Security. Защищает голову от ударов. Ты здесь, потому что ты скучный."
+	desc = "Усиленное защитное снаряжение Синего Щита. Защищает голову от ударов. Вы носите его, потому что вы скучный."
 	icon_state = "barney_helm"
 	item_state = "barney_helm"
 	armor_type = /datum/armor/command_and_security

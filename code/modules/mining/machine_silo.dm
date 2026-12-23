@@ -3,7 +3,7 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 
 /obj/machinery/ore_silo
 	name = "ore silo"
-	desc = "Универсальная система хранения и транспортировки блюспейсов для нужд станции по распределению полезных ископаемых."
+	desc = "Универсальная блюспейс-система хранения и передачи минералов для их распределения по станции."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "silo"
 	density = TRUE

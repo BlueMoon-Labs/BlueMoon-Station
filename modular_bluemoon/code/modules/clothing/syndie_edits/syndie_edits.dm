@@ -10,7 +10,7 @@
 
 /obj/item/clothing/suit/toggle/captains_parade/syndicate/winter
 	name = "syndicate captain's winter vest"
-	desc = "Зловещий, но удобный на вид жилет из усовершенствованной брони, надеваемый поверх черно-красной огнестойкой куртки. Говорят, что этот мех достался волкам на ледяной луне."
+	desc = "Зловещий, но удобный на вид жилет из усовершенствованной брони поверх чёрно-красной огнестойкой куртки. Говорят, что мех взят у волков с ледяной луны."
 	icon = 'modular_bluemoon/icons/obj/clothing/syndie_edits/obj.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/obj/clothing/syndie_edits/worn.dmi'
 	icon_state = "syndievest_winter"
@@ -29,7 +29,7 @@
 
 /obj/item/clothing/head/helmet/swat/ds
 	name = "SWAT helmet"
-	desc = "Прочный и удобный шлем с небольшим крестом и надписью «IP» на наушнике."
+	desc = "Прочный шлем, пригодный для открытого космоса, с небольшим крестом и надписью «IP» на наушнике."
 	icon = 'icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/head.dmi'
 	icon_state = "swat_ds"
@@ -41,13 +41,13 @@
 
 /obj/item/clothing/mask/gas/syndicate/ds
 	name = "balaclava"
-	desc = "Модная балаклава не заглушает голос, но пожаробезопасна и имеет миниатюрный ребризер для внутренних органов. Удобная загрузка!"
+	desc = "Модная балаклава: не заглушает голос, зато огнеупорна и оснащена миниатюрным ребризером для дыхания из баллона. Вдобавок удобная!"
 	icon_state = "balaclava_ds"
 	flags_inv = HIDEHAIR|HIDEFACE|HIDEEARS|HIDEFACIALHAIR
 
 /obj/item/clothing/mask/gas/sechailer/syndicate
 	name = "Neck Gaiter"
-	desc = "Для агента, желающего вести себя сдержанно, скрывая при этом свою личность. Имеет небольшой респиратор для использования с внутренними органами."
+	desc = "Для агента, желающего не привлекать внимания и скрывать свою личность. Оснащена небольшим респиратором для дыхания из баллона."
 	actions_types = list(/datum/action/item_action/adjust)
 	icon_state = "half_mask"
 	flags_inv = HIDEFACE|HIDEFACIALHAIR
@@ -122,13 +122,13 @@
 
 /obj/item/clothing/under/syndicate/overalls
 	name = "Utility Overalls Turtleneck"
-	desc = "Пара элегантных комбинезонов с водолазкой под ними, пригодится как для инженерных, так и для ботанических работ."
+	desc = "Щегольской комбинезон с водолазкой под ним, пригодный как для инженерных, так и для ботанических работ."
 	icon_state = "syndicate_overalls"
 	can_adjust = TRUE
 
 /obj/item/clothing/under/syndicate/overalls/skirt
 	name = "Utility Overalls Skirtleneck"
-	desc = "Пара элегантных комбинезонов с водолазкой под ними, на этот раз юбка, воздушная."
+	desc = "Щегольской комбинезон с водолазкой под ним, но вместо брюк здесь юбка. Продувает."
 	icon_state = "syndicate_overallskirt"
 	dying_key = DYE_REGISTRY_JUMPSKIRT
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
@@ -137,7 +137,7 @@
 
 /obj/item/clothing/head/maid/syndicate
 	name = "Tactical Maid Headband"
-	desc = "Тактика."
+	desc = "Тактично-миленько."
 	icon_state = "syndimaid_headband"
 	icon = 'icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/head.dmi'
@@ -176,14 +176,14 @@
 
 /obj/item/clothing/accessory/maidcorset/syndicate
 	name = "Syndicate Maid Apron"
-	desc = "Практичный? Нет. Тактический? Тоже нет. Милый? Определенно да."
+	desc = "Практично? Нет. Тактически полезно? Тоже нет. Миленько? Определённо да."
 	icon = 'icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/accessories.dmi'
 	icon_state = "syndimaid_corset"
 
 /obj/item/clothing/head/soft/sec/syndicate
 	name = "engine tech utility cover"
-	desc = "Чехол для механика по двигателям, есть бирка с надписью «IP-DS-2»."
+	desc = "Полевая кепка для техника по двигателям с биркой «IP-DS-2»."
 	icon = 'icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/head.dmi'
 	icon_state = "dssoft"
@@ -191,7 +191,7 @@
 
 /obj/item/clothing/suit/hooded/wintercoat/syndicate
 	name = "syndicate winter coat"
-	desc = "Зловещее черное пальто с красными вставками и причудливая мантия, кажется, способны выдержать удар. Застежка-молния выглядит как трехглавая змея в форме буквы S, жуткая."
+	desc = "Зловещее чёрное пальто с красными вставками и причудливой мантией — кажется, оно выдержит удар. Язычок молнии похож на жуткую трёхголовую змею в форме буквы S."
 	icon = 'icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/suit.dmi'
 	icon_state = "coatsyndie"
@@ -216,7 +216,7 @@
 	allowed = syndicate_wintercoat_allowed
 
 /obj/item/clothing/head/hooded/winterhood/syndicate
-	desc = "Зловещий черный капюшон с броней."
+	desc = "Зловещий чёрный капюшон с броневыми вставками."
 	icon = 'icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/head.dmi'
 	icon_state = "hood_syndie"
@@ -224,14 +224,14 @@
 
 /obj/item/clothing/suit/armor/vest/infiltrator/gorlex_harness
 	name = "Engine Technician Harness"
-	desc = "Кроваво-красная упряжь инженера-техника. Кажется, вы не можете найти ему применение, но кажется, что в некоторых местах он запечатывается магнитом."
+	desc = "Кроваво-красная страховочная система для инженера. Непонятно, для чего она нужна, но в некоторых местах застёгивается на магниты."
 	icon = 'icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/suit.dmi'
 	icon_state = "gorlexharness"
 
 /obj/item/storage/box/firingpins/syndicate
 	name = "box of syndicate firing pins"
-	desc = "Коробка, полная специальных ударников синдиката, которые позволяют использовать оружие с этими ударниками только оперативникам синдиката."
+	desc = "Коробка со специальными ударниками Синдиката, позволяющими использовать установленное с ними оружие только оперативникам Синдиката."
 
 /obj/item/storage/box/firingpins/syndicate/PopulateContents()
 	for(var/i in 1 to 5)

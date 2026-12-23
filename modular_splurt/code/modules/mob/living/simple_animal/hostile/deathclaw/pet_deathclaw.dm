@@ -61,7 +61,7 @@
 
 /mob/living/simple_animal/hostile/deathclaw/funclaw/femclaw/pet_femclaw/pet_mommyclaw
 	icon_state = "mommyclaw"
-	desc = "Машина, которая превращает таз жертвы в таз."
+	desc = "Машина, которая оставляет от таза жертвы лишь воспоминания."
 	name = "Mommy Funclaw"
 
 /mob/living/simple_animal/hostile/deathclaw/funclaw/gentle/newclaw/pet_deathclaw

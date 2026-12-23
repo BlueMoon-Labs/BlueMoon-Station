@@ -15,7 +15,7 @@
 
 /obj/item/clothing/gloves/fingerless/pugilist
 	name = "armwraps"
-	desc = "Серия нарукавников. Вам очень хочется начать бить людей."
+	desc = "Обмотки для рук. Так и хочется начать бить людей."
 	icon_state = "armwraps"
 	item_state = "armwraps"
 	body_parts_covered = ARMS
@@ -95,7 +95,7 @@
 
 /obj/item/clothing/gloves/fingerless/pugilist/chaplain
 	name = "armwraps of unyielding resolve"
-	desc = "Ряд повязок, смоченных святой водой. Заставляет вас сильно хотеть поразить пользователей злой магии."
+	desc = "Обмотки для рук, пропитанные святой водой. Так и хочется покарать злых колдунов."
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	enhancement = 2 //It is not magic that makes you punch harder, but force of will. Trust me.
 	// Чужая магия не проходит, свои молитвы священник читает.
@@ -108,13 +108,13 @@
 
 /obj/item/clothing/gloves/fingerless/pugilist/magic
 	name = "Armwraps of Mighty Fists"
-	desc = "Серия нарукавников. Заставляет вас отправиться в путешествие и побить драконов."
+	desc = "Обмотки для рук. Так и хочется отправиться на поиски приключений и надавать драконам тумаков."
 	resistance_flags = FIRE_PROOF | ACID_PROOF //magic items are harder to damage with energy this is a dnd joke okay?
 	enhancement = 1 //They're +1!
 
 /obj/item/clothing/gloves/fingerless/pugilist/hungryghost
 	name = "armwraps of the hungry ghost"
-	desc = "Серия почерневших, окровавленных повязок, вышитых странными геометрическими символами. Заставляет вас совершать ужасные действия против живых посредством кровавой бойни."
+	desc = "Почерневшие окровавленные обмотки для рук, вышитые странными геометрическими символами. Так и хочется учинить кровавую бойню и творить ужасные вещи с живыми."
 	icon_state = "narsiearmwraps"
 	item_state = "narsiearmwraps"
 	resistance_flags = FIRE_PROOF | ACID_PROOF
@@ -124,7 +124,7 @@
 
 /obj/item/clothing/gloves/fingerless/pugilist/brassmountain
 	name = "armbands of the brass mountain"
-	desc = "Серия горячих латунных нарукавных повязок. Вызывает сильное желание принести свет непросвещенным посредством явного насилия."
+	desc = "Обжигающе горячие латунные наручи. Так и хочется нести свет непросвещённым посредством безудержного насилия."
 	icon_state = "ratvararmwraps"
 	item_state = "ratvararmwraps"
 	resistance_flags = FIRE_PROOF | ACID_PROOF
@@ -187,7 +187,7 @@
 
 /obj/item/clothing/gloves/fingerless/ablative
 	name = "ablative armwraps"
-	desc = "Нарукавники изготовлены из очень прочного светоотражающего металла. Имеет побочный эффект поглощения ударов."
+	desc = "Обмотки для рук из очень прочного отражающего металла. Заодно защищают от ударов током."
 	siemens_coefficient = 0
 	icon_state = "ablative_armwraps"
 	item_state = "ablative_armwraps"
@@ -344,7 +344,7 @@
 
 /obj/item/clothing/gloves/combat
 	name = "combat gloves"
-	desc = "Эти тактические перчатки огнестойкие и ударопрочные."
+	desc = "Эти тактические перчатки огнестойкие и защищают от ударов током."
 	icon_state = "combat"
 	item_state = "blackgloves"
 	siemens_coefficient = 0
@@ -360,7 +360,7 @@
 
 /obj/item/clothing/gloves/combat/centcom
 	name = "CentCom gloves"
-	desc = "Экзотические зеленые перчатки с красивой золотой отделкой, изумрудным противоударным покрытием и встроенным термобарьером. Шикарный. Вручается командирам ЦентКома."
+	desc = "Экзотические зелёные перчатки с красивой золотой отделкой, изумрудным диэлектрическим покрытием и встроенным термобарьером. Шикарно. Вручаются командирам ЦентКома."
 	icon_state = "centcom"
 	item_state = "centcom"
 
@@ -381,7 +381,7 @@
 
 /obj/item/clothing/gloves/thief
 	name = "black gloves"
-	desc = "Перчатки изготовлены из не подвергающейся трению изоляционной ткани, которую легче украсть у людей."
+	desc = "Перчатки из совершенно скользкой диэлектрической ткани, с которыми легче обкрадывать людей."
 	icon_state = "thief"
 	item_state = "sprayon"
 	siemens_coefficient = 0
@@ -393,7 +393,7 @@
 
 /obj/item/clothing/gloves/evening
 	name = "evening gloves"
-	desc = "Тонкие красивые перчатки, предназначенные для использования в царственном женском наряде. Бирка на подоле гласит, что они были «горничными» в Космическом Китае. Вероятно, они предназначались для использования в каком-то фетише горничных."
+	desc = "Тонкие красивые перчатки для царственного женского наряда. На бирке у края вместо «сделано в Космическом Китае» написано «сделано горничной в Космическом Китае». Вероятно, они предназначались для любителей фетиша горничных."
 	icon_state = "evening"
 	item_state = "evening"
 	transfer_prints = TRUE
@@ -411,7 +411,7 @@
 
 /obj/item/clothing/gloves/polymaid
 	name = "polychromic maid gloves"
-	desc = "Разноцветные перчатки горничной!"
+	desc = "Перчатки горничной с настраиваемым цветом!"
 	icon_state = "maid_arms"
 	unique_reskin = list(
 		"Purple" = list("icon_state" = "maid_arms_p")

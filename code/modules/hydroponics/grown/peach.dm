@@ -18,7 +18,7 @@
 /obj/item/reagent_containers/food/snacks/grown/peach
 	seed = /obj/item/seeds/peach
 	name = "peach"
-	desc = "Это нечетко!"
+	desc = "Он пушистый!"
 	icon_state = "peach"
 	filling_color = "#FF4500"
 	bitesize = 25

@@ -7,6 +7,6 @@
 
 /obj/item/clothing/under/costume/gamberson/military
 	name = "swordsman's gambeson"
-	desc = "Средневековый гамбезон с мягкой подкладкой. Имеет достаточно слоев шерсти, чтобы заглушить удар любого стрелкового оружия."
+	desc = "Средневековый стёганый гамбезон. Достаточно слоёв шерсти, чтобы смягчить удар любого небольшого оружия."
 	armor_type = /datum/armor/light_duty
 	has_sensor = NO_SENSORS

@@ -321,7 +321,7 @@
 
 /obj/item/organ/heart/freedom
 	name = "heart of freedom"
-	desc = "Это сердце бьется от страсти дать... что-то свободу."
+	desc = "Это сердце бьётся от страстного желания даровать свободу... чему-то."
 	organ_flags = ORGAN_SYNTHETIC //the power of freedom prevents heart attacks
 	var/min_next_adrenaline = 0
 

@@ -156,7 +156,7 @@
 		if("servicianism", "partying")
 			B.name = "The Tenets of Servicia"
 			B.deity_name = pick("Servicia", "Space Bacchus", "Space Dionysus")
-			B.desc = "Счастливого, Полного, Чистого. Живи этим и отдавай это."
+			B.desc = "Счастье, сытость, чистота. Живи так сам и дари это другим."
 		if("subgenius")
 			B.name = "Book of the SubGenius"
 		if("toolboxia","greytide")

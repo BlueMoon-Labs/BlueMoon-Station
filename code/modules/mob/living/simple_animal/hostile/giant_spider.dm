@@ -153,7 +153,7 @@
 //vipers are the rare variant of the hunter, no IMMEDIATE damage but so much poison medical care will be needed fast.
 /mob/living/simple_animal/hostile/poison/giant_spider/hunter/viper
 	name = "viper"
-	desc = "Пушистый и черный, он заставляет содрогнуться, глядя на него. У этого шипучие фиолетовые глаза."
+	desc = "Мохнатый и чёрный, он заставляет содрогнуться от одного взгляда на него. У этого искрящиеся фиолетовые глаза."
 	icon_state = "viper"
 	icon_living = "viper"
 	icon_dead = "viper_dead"

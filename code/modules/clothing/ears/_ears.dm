@@ -24,7 +24,7 @@
 
 /obj/item/clothing/ears/earmuffs/kink
 	name = "kinky earmuffs"
-	desc = "Защищает ваш слух как от громких, так и от тихих звуков. Также лишает слуха в зависимости от постановки."
+	desc = "Защищает ваш слух как от громких, так и от тихих звуков. В зависимости от настройки может полностью заглушать звуки."
 	var/deprive_percent = 50
 
 /obj/item/clothing/ears/earmuffs/kink/equipped(mob/user, slot)

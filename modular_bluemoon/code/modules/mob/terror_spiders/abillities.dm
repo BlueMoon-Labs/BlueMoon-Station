@@ -219,7 +219,7 @@
 // 	new wall_type(get_turf(user),user)
 
 /obj/effect/forcefield/terror
-	desc = "Толстая защитная мембрана производства Стражей Ужаса."
+	desc = "Толстая защитная мембрана, созданная Стражами Ужаса."
 	name = "Guardian shield"
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "terror_shield"

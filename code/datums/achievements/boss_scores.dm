@@ -1,6 +1,6 @@
 /datum/award/score/tendril_score
 	name = "Tendril Score"
-	desc = "Следи за своим шагом"
+	desc = "Смотри под ноги"
 	database_id = TENDRIL_CLEAR_SCORE
 
 /datum/award/score/boss_score

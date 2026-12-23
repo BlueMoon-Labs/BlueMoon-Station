@@ -1,7 +1,7 @@
 //heels
 /obj/item/clothing/shoes/latexheels
 	name = "latex heels"
-	desc = "У тебя болят ноги, просто глядя на них."
+	desc = "От одного взгляда на них начинают болеть ноги."
 	icon_state = "latexheels"
 	item_state = "latexheels"
 	icon = 'modular_splurt/icons/obj/clothing/lewd_clothes/foot/lewd_shoes.dmi'

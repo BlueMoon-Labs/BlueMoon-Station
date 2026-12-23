@@ -1,6 +1,6 @@
 /obj/item/magicwand
 	name = "white magic wand"
-	desc = "Хотя он не произносит заклинаний."
+	desc = "Правда, колдовать она не умеет."
 	icon = 'modular_bluemoon/icons/obj/lewd_items/lewd_items.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/items/items_lefthand.dmi'

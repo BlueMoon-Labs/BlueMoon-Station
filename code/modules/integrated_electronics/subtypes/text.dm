@@ -7,7 +7,7 @@
 // - Text Replacer - //
 /obj/item/integrated_circuit/text/text_replacer
 	name = "find-replace circuit"
-	desc = "Заменяет весь один бит текста другим"
+	desc = "Заменяет все вхождения одного фрагмента текста другим"
 	extended_desc = "Takes a string(haystack) and puts out the string while having a certain word(needle) replaced with another."
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
 	inputs = list(

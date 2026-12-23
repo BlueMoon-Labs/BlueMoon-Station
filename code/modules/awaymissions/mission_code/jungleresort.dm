@@ -14,7 +14,7 @@
 
 /obj/item/melee/chainofcommand/jungle
 	name = "treasure hunter's whip"
-	desc = "Инструмент павшего охотника за сокровищами, старый и устаревший, он до сих пор адски жалит, когда его ударяют."
+	desc = "Старое, устаревшее орудие погибшего охотника за сокровищами. Получить им удар всё ещё адски больно."
 	hitsound = 'sound/weapons/whip.ogg'
 	icon_state = "whip"
 
@@ -23,7 +23,7 @@
 
 /obj/item/clothing/head/rice_hat/cursed // this was a stupid idea lmao
 	name = "cursed rice hat"
-	desc = "Добро пожаловать на рисовые поля, ублюдок. Этот конкретный экземпляр, кажется, заставляет вас задуматься о его ношении."
+	desc = "Добро пожаловать на рисовые поля, ублюдок. При виде этого экземпляра вы сомневаетесь, стоит ли его надевать."
 
 /obj/item/clothing/head/rice_hat/cursed/equipped(mob/M, slot)
     . = ..()

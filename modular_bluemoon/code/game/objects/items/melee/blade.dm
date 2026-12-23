@@ -1,6 +1,6 @@
 /obj/item/melee/rabbit_blade
 	name = "high-frequency combat blade"
-	desc = "Высокочастотный боевой клинок, созданный для борьбы с аномалиями и другими угрозами в корпорации «Лоботомия» и на ее окраинах."
+	desc = "Высокочастотный боевой клинок, созданный для борьбы с аномалиями и другими угрозами в корпорации «Лоботомия» и на Окраинах."
 	icon_state = "rabbitblade"
 	icon = 'modular_bluemoon/icons/obj/items_and_weapons.dmi'
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/weapons_lefthand.dmi'
@@ -13,6 +13,6 @@
 
 /obj/item/melee/rabbit_blade/command
 	name = "R-corp command sabre"
-	desc = "Более прочный клинок для наземного командира."
+	desc = "Более прочный клинок корпорации R, созданный для командира наземных сил."
 	icon_state = "rcorp_sabre"
 	force = 50

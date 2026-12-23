@@ -1,6 +1,6 @@
 /obj/item/stack/sheet/animalhide/goliath_hide/vest
 	name = "green armor vest"
-	desc = "100% подбор брони. Можно использовать для улучшения некоторых видов брони."
+	desc = "Бонус брони на 100%. Можно использовать для улучшения некоторых видов брони."
 	icon = 'icons/obj/clothing/suits.dmi'
 	icon_state = "armoralt"
 	item_state = "armoralt"
@@ -11,7 +11,7 @@
 
 /obj/item/stack/sheet/animalhide/goliath_hide/vest/blue
 	name = "mega armor vest"
-	desc = "200% подбор брони. Можно использовать для улучшения некоторых видов брони."
+	desc = "Бонус брони на 200%. Можно использовать для улучшения некоторых видов брони."
 	icon = 'icons/obj/clothing/suits.dmi'
 	icon_state = "armoralt"
 	item_state = "armoralt"
@@ -53,7 +53,7 @@
 
 /turf/open/floor/carpet/blue/doomed
 	name = "marine base carpet"
-	desc = "Ковер, чтобы босоногие демоны могли немного успокоиться."
+	desc = "Ковёр для удобства босоногих демонов."
 	floor_tile = null
 	initial_gas_mix = LAVALAND_DEFAULT_ATMOS
 
@@ -64,7 +64,7 @@
 
 /obj/machinery/door/airlock/titanium/doomed
 	name = "marine base airlock"
-	desc = "По колено в мертвеце."
+	desc = "По колено в мертвецах."
 
 /obj/machinery/door/airlock/titanium/doomed/locked
 	name = "jammed airlock"
@@ -94,7 +94,7 @@
 
 /obj/item/gun/ballistic/shotgun/doomed
 	name = "classic pump-action shotgun"
-	desc = "Дробовики могут нанести сильный удар с близкого расстояния и мощный удар с расстояния. Не такой мощный, как его супервариант."
+	desc = "Дробовики наносят мощный урон вблизи и щедро осыпают дробью издалека. Этот далеко не так мощен, как его суперверсия."
 	icon = 'modular_sand/icons/obj/doom.dmi'
 	icon_state = "pumpshotgun"
 	w_class = WEIGHT_CLASS_NORMAL

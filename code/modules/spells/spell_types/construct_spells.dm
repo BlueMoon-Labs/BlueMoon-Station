@@ -33,7 +33,7 @@
 
 /obj/effect/proc_holder/spell/aoe_turf/conjure/floor
 	name = "Summon Cult Floor"
-	desc = "Это заклинание создает культовый этаж."
+	desc = "Это заклинание создаёт пол культа."
 
 	school = "conjuration"
 	charge_max = 20
@@ -102,7 +102,7 @@
 
 /obj/effect/proc_holder/spell/targeted/forcewall/cult
 	name = "Shield"
-	desc = "Это заклинание создает временное силовое поле, защищающее вас и союзников от входящего огня."
+	desc = "Это заклинание создаёт временное силовое поле, защищающее вас и союзников от обстрела."
 	school = "transmutation"
 	charge_max = 400
 	clothes_req = NONE
@@ -223,7 +223,7 @@
 
 /obj/effect/proc_holder/spell/targeted/dominate
 	name = "Dominate"
-	desc = "Это заклинание подчиняет разум меньшего существа воле Нар'Си, объединяя его только с ее прямыми последователями."
+	desc = "Это заклинание подчиняет разум низшего существа воле Нар'Си, делая его союзником лишь её непосредственных последователей."
 
 	charge_max = 600
 	range = 7

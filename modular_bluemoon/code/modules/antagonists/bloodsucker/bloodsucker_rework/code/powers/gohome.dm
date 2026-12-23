@@ -10,7 +10,7 @@
  */
 /datum/action/cooldown/bloodsucker/gohome
 	name = "Vanishing Act"
-	desc = "С приближением рассвета рассейтесь в тумане и вернитесь прямо в свое Логово. <br><b>ПРЕДУПРЕЖДЕНИЕ: </b> Вы уроните <b>ALL</b> из своего имущества, если его заметят смертные."
+	desc = "С приближением рассвета обратитесь в туман и вернитесь прямо в своё логово. <br><b>ПРЕДУПРЕЖДЕНИЕ: </b> Вы уроните <b>ВСЕ</b> свои вещи, если за вами наблюдают смертные."
 	button_icon_state = "power_gohome"
 	active_background_icon_state = "vamp_power_off_oneshot"
 	base_background_icon_state = "vamp_power_off_oneshot"

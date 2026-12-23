@@ -2,7 +2,7 @@
 
 /client/proc/secrets() //Creates a verb for admins to open up the ui
 	set name = "Secrets"
-	set desc = "Злоупотреблять сильнее, чем когда-либо прежде, с этим удобным меню для денди-полуразных вещей"
+	set desc = "Злоупотребляйте полномочиями как никогда раньше с этим удобным меню всякой всячины"
 	set category = "Admin.Game"
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Secrets Panel") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 	var/datum/secrets_menu/tgui  = new(usr)//create the datum
@@ -503,11 +503,11 @@
 
 			var/list/settings = list(
 				"mainsettings" = list(
-					"typepath" = list("desc" = "Путь к появлению", "type" = "datum", "path" = "/mob/living", "subtypesonly" = TRUE, "value" = /mob/living/simple_animal/hostile/poison/bees),
+					"typepath" = list("desc" = "Путь создаваемого типа", "type" = "datum", "path" = "/mob/living", "subtypesonly" = TRUE, "value" = /mob/living/simple_animal/hostile/poison/bees),
 					"humanoutfit" = list("desc" = "Наряд, если человек", "type" = "datum", "path" = "/datum/outfit", "subtypesonly" = TRUE, "value" = /datum/outfit),
 					"amount" = list("desc" = "Количество на портал", "type" = "number", "value" = 1),
 					"portalnum" = list("desc" = "Общее количество порталов", "type" = "number", "value" = 10),
-					"offerghosts" = list("desc" = "Заставьте призраков играть в мобов", "type" = "boolean", "value" = "No"),
+					"offerghosts" = list("desc" = "Предложить призракам управление мобами", "type" = "boolean", "value" = "No"),
 					"minplayers" = list("desc" = "Минимальное количество призраков", "type" = "number", "value" = 1),
 					"playersonly" = list("desc" = "Создавать только мобов, контролируемых призраками.", "type" = "boolean", "value" = "No"),
 					"ghostpoll" = list("desc" = "Вопрос для опроса призраков", "type" = "string", "value" = "Do you want to play as %TYPE% portal invader?"),

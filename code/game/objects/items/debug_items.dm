@@ -2,7 +2,7 @@
 
 /obj/item/debug/human_spawner
 	name = "human spawner"
-	desc = "Создайте человека, нацелившись на газон и щелкнув. Используйте в руке, чтобы изменить тип."
+	desc = "Создайте человека, нацелившись на клетку и щёлкнув. Используйте в руке, чтобы изменить тип."
 	icon = 'icons/obj/guns/magic.dmi'
 	icon_state = "nothingwand"
 	item_state = "wand"

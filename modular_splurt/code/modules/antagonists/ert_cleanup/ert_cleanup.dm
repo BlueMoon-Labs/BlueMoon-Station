@@ -18,7 +18,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/rd/hev/no_sound/nuclear_sanitation
 	name = "improved radiation suit"
-	desc = "Радиационный костюм, созданный для скафандров. Обеспечивает полную защиту от радиации и биологических загрязнений."
+	desc = "Противорадиационный костюм, выполненный в виде скафандра. Обеспечивает полную защиту от радиации и биологических загрязнений."
 	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/rd/hev/no_scanner/nuclear_sanitation
 	slowdown = 0.25		//removes 30% of the slowness. This is actually a considerable amount
 

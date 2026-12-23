@@ -5,7 +5,7 @@
 
 /obj/structure/cannon
 	name = "cannon"
-	desc = "Holemaker Deluxe: спортивная модель с хорошим тормозным усилием. Ожидается, что любой энтузиаст пушек начнет здесь."
+	desc = "Holemaker Deluxe: спортивная модель с хорошим останавливающим действием. С неё стоит начать любому любителю пушек."
 	density = TRUE
 	anchored = TRUE
 	icon = 'modular_splurt/icons/obj/structures/cannons.dmi'

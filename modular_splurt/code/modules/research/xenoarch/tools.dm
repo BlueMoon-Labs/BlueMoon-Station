@@ -1,11 +1,11 @@
 /obj/item/xenoarch
 	name = "Parent Xenoarch"
-	desc = "Отладка. Родительская чистота"
+	desc = "Для отладки. Базовый тип инструмента очистки."
 	icon = 'modular_splurt/code/modules/research/xenoarch/tools.dmi'
 
 /obj/item/xenoarch/clean/hammer
 	name = "Parent hammer"
-	desc = "Отладка. Родительский Молот."
+	desc = "Для отладки. Базовый тип молотка."
 	var/cleandepth = 15
 	var/cleanspeed = 15
 	usesound = list('sound/effects/picaxe1.ogg', 'sound/effects/picaxe2.ogg', 'sound/effects/picaxe3.ogg')
@@ -61,7 +61,7 @@
 
 /obj/item/xenoarch/clean/hammer/advanced
 	name = "advanced hammer"
-	desc = "Удаляет заданное количество мусора."
+	desc = "Удаляет слой породы заданной толщины."
 	icon_state = "advpick"
 	cleandepth = 30
 	cleanspeed = 30
@@ -72,13 +72,13 @@
 	if(depthchoice && (depthchoice > 0 && depthchoice <= 30))
 		cleandepth = depthchoice
 		cleanspeed = depthchoice
-		desc = "Удаляет заданное количество мусора. Он выкопает [cleandepth] сантиметров."
+		desc = "Удаляет слой породы заданной толщины. Глубина выемки: [cleandepth] сантиметров."
 		to_chat(user, "<span class='notice'>You set the dig depth of the hammer to [cleandepth] centimeters.</span>")
 //
 
 /obj/item/xenoarch/clean/brush
 	name = "mining brush"
-	desc = "очищает от остатков мусора."
+	desc = "счищает оставшуюся каменную крошку."
 	icon_state = "pick_brush"
 	var/brushspeed = 100
 	usesound = 'sound/items/towelwipe.ogg'
@@ -95,19 +95,19 @@
 
 /obj/item/xenoarch/help/scanner
 	name = "mining scanner"
-	desc = "Неточное сканирование глубины скалы."
+	desc = "Сканирует толщу камня с низкой точностью."
 	icon_state = "scanner"
 	usesound = 'sound/machines/chime.ogg'
 
 /obj/item/xenoarch/help/scanneradv
 	name = "advanced mining scanner"
-	desc = "Точно сканирует глубину камня."
+	desc = "Сканирует толщу камня с высокой точностью."
 	icon_state = "adv_scanner"
 	usesound = 'sound/machines/chime.ogg'
 
 /obj/item/xenoarch/help/measuring
 	name = "measuring tape"
-	desc = "Измеряет глубину вкопания камня."
+	desc = "Измеряет глубину выемки в камне."
 	icon_state = "measuring"
 	usesound = 'sound/items/poster_ripped.ogg'
 
@@ -491,7 +491,7 @@
 
 /datum/design/hammercm1
 	name = "Hammer cm1"
-	desc = "Молоток, разрушающий 1 см мусора."
+	desc = "Молоток, разрушающий слой породы толщиной 1 см."
 	id = "hammercm1"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 500)
@@ -501,7 +501,7 @@
 
 /datum/design/hammercm2
 	name = "Hammer cm2"
-	desc = "Молоток, который разрушает 2 см мусора."
+	desc = "Молоток, разрушающий слой породы толщиной 2 см."
 	id = "hammercm2"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 500)
@@ -511,7 +511,7 @@
 
 /datum/design/hammercm3
 	name = "Hammer cm3"
-	desc = "Молоток, разрушающий 3 см мусора."
+	desc = "Молоток, разрушающий слой породы толщиной 3 см."
 	id = "hammercm3"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 500)
@@ -521,7 +521,7 @@
 
 /datum/design/hammercm4
 	name = "Hammer cm4"
-	desc = "Молоток, который разрушает 4 см мусора."
+	desc = "Молоток, разрушающий слой породы толщиной 4 см."
 	id = "hammercm4"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 500)
@@ -531,7 +531,7 @@
 
 /datum/design/hammercm5
 	name = "Hammer cm5"
-	desc = "Молоток, разрушающий 5 см мусора."
+	desc = "Молоток, разрушающий слой породы толщиной 5 см."
 	id = "hammercm5"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 500)
@@ -541,7 +541,7 @@
 
 /datum/design/hammercm6
 	name = "Hammer cm6"
-	desc = "Молоток, разрушающий 6 см мусора."
+	desc = "Молоток, разрушающий слой породы толщиной 6 см."
 	id = "hammercm6"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 500)
@@ -551,7 +551,7 @@
 
 /datum/design/hammercm15
 	name = "Hammer cm15"
-	desc = "Молоток, который разрушает 15 см мусора."
+	desc = "Молоток, разрушающий слой породы толщиной 15 см."
 	id = "hammercm15"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 500)
@@ -561,7 +561,7 @@
 
 /datum/design/hammercmadv
 	name = "Advanced Hammer"
-	desc = "Молот, разрушающий до 30 см мусора."
+	desc = "Молоток, разрушающий слой породы толщиной до 30 см."
 	id = "hammercmadv"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 1500)
@@ -571,7 +571,7 @@
 
 /datum/design/cleanbrush
 	name = "Brush"
-	desc = "Щетка, которая очищает мусор."
+	desc = "Щётка для удаления каменной крошки."
 	id = "hammerbrush"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 500)
@@ -581,7 +581,7 @@
 
 /datum/design/cleanbrushadv
 	name = "Advanced Brush"
-	desc = "Щетка, которая очищает мусор."
+	desc = "Щётка для удаления каменной крошки."
 	id = "hammerbrushadv"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 1500)
@@ -613,7 +613,7 @@
 
 /datum/design/xenomeasure
 	name = "Measuring Tape"
-	desc = "Инструмент для измерения глубины выкапывания камней."
+	desc = "Инструмент для измерения глубины выемки в камне."
 	id = "xenomeasure"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 500)
@@ -663,7 +663,7 @@
 
 /datum/design/xenorockback
 	name = "Xenoarchaeology Strange Rock Bag"
-	desc = "Сумка, в которой хранилось 10 странных камней."
+	desc = "Сумка для хранения 10 странных камней."
 	id = "xenorockback"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 2000)
@@ -673,7 +673,7 @@
 
 /datum/design/xenorockbackadv
 	name = "Xenoarchaeology Bluespace Strange Rock Bag"
-	desc = "В сумке блюспейс хранилось 50 странных камней."
+	desc = "Блюспейс-сумка для хранения 50 странных камней."
 	id = "xenorockbackadv"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 2000, /datum/material/bluespace = 1000)

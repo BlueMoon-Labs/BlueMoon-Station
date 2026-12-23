@@ -168,7 +168,7 @@ GLOBAL_LIST_EMPTY(dirty_vars)
 /client/proc/cmd_show_at_list()
 	set category = "Mapping"
 	set name = "Show roundstart AT list"
-	set desc = "Отображает список координат активных территорий в начале раунда."
+	set desc = "Показывает координаты тайлов, активных в начале раунда."
 
 	var/dat = {"<b>Coordinate list of Active Turfs at Roundstart</b>
 	 <br>Real-time Active Turfs list you can see in Air Subsystem at active_turfs var<br>"}
@@ -187,7 +187,7 @@ GLOBAL_LIST_EMPTY(dirty_vars)
 /client/proc/cmd_show_at_markers()
 	set category = "Mapping"
 	set name = "Show roundstart AT markers"
-	set desc = "Размещает маркер на всех активных в начале раунда территориях."
+	set desc = "Ставит маркер на всех тайлах, активных в начале раунда."
 
 	var/count = 0
 	for(var/obj/effect/abstract/marker/at/AT in GLOB.all_abstract_markers)

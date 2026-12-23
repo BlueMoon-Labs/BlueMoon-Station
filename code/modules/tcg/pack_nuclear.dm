@@ -17,7 +17,7 @@
 
 /datum/tcg_card/pack_nuclear/esword
 	name = "Energy Sword"
-	desc = "Жесткий легкий меч, не оставляющий ожогов. Не задавайте вопросы."
+	desc = "Меч из твёрдого света, не оставляющий ожогов. Не задавайте вопросов."
 	rules = ""
 	icon_state = "esword"
 
@@ -45,7 +45,7 @@
 
 /datum/tcg_card/pack_nuclear/c20r
 	name = "C-20R SMG"
-	desc = "Пистолет-пулемет .45 калибра .45 с двухзарядной очередью булл-пап, обозначенный как C-20r. Имеет на прикладе штамп «Герб Скарборо — Per falcis, per pravitas»."
+	desc = "Пистолет-пулемёт калибра .45 компоновки булл-пап, стреляющий очередями по два патрона, под обозначением C-20r. На прикладе клеймо «Scarborough Arms — Per falcis, per pravitas»."
 	rules = "After attack, flip a coin. If heads, leave the weapon. If tails, unequip this card."
 	icon_state = "c20r"
 
@@ -73,7 +73,7 @@
 
 /datum/tcg_card/pack_nuclear/bulldog
 	name = "Bulldog Shotgun"
-	desc = "Полуавтоматическое ружье с магнитным питанием для боя в узких коридорах, прозванное абордажами «Бульдогом». Совместим только со специализированными барабанными магазинами на 8 патронов."
+	desc = "Полуавтоматическое ружьё с магазинным питанием для боя в узких коридорах, прозванное абордажными отрядами «Бульдогом». Совместимо только со специальными барабанными магазинами на 8 патронов."
 	rules = "After attack, deal 1 damage to enemy units next to the attacked one."
 	icon_state = "bulldog"
 
@@ -209,7 +209,7 @@
 
 /datum/tcg_card/pack_nuclear/honkbomb
 	name = "H.O.N.K. Bomb"
-	desc = "Бомба, доверху наполненная бананом и обезвоженными клоунами!"
+	desc = "Бомба, доверху наполненная бананиумом и обезвоженными клоунами!"
 	rules = "Search your deck for up to 3 Clowns. Play them for free. Shuffle the deck afterwards."
 	icon_state = "honkbomb"
 
@@ -221,7 +221,7 @@
 
 /datum/tcg_card/pack_nuclear/assault_pod
 	name = "Assault Pod"
-	desc = "Стальной дождь. Ничего личного, просто дискуссионный."
+	desc = "Стальной дождь. Ничего личного, просто диск."
 	rules = "Summon up to 3 units from your hand with 4 mana discount each."
 	icon_state = "assault_pod"
 
@@ -271,7 +271,7 @@
 
 /datum/tcg_card/pack_nuclear/north_star
 	name = "North Star Armbands"
-	desc = "Нарукавные повязки смертоносного мастера боевых искусств. Заставляет вас очень сильно хотеть положить конец злу чрезвычайно жестоким способом."
+	desc = "Нарукавные повязки смертоносного мастера боевых искусств. Вызывают острое желание покончить со злом крайне жестоким способом."
 	rules = "Equipped unit can attack twice per turn."
 	icon_state = "north_star"
 
@@ -283,7 +283,7 @@
 
 /datum/tcg_card/pack_nuclear/fastdetonation
 	name = "Big-Ass Red Button"
-	desc = "Угрожающая красная кнопка. Что оно могло сделать?"
+	desc = "Угрожающая красная кнопка. Что же она делает?"
 	rules = "Activate all spells that require several turns to occur."
 	icon_state = "fastdetonation"
 
@@ -295,7 +295,7 @@
 
 /datum/tcg_card/pack_nuclear/rpg
 	name = "PML-9 Rocket Launcher"
-	desc = "Многоразовый реактивный гранатомет. Рядом с стволом написаны слова \"NT вот так \" и стрелка."
+	desc = "Многоразовый реактивный гранатомёт. Возле ствола нарисована стрелка и написано \"НТ в той стороне\"."
 	rules = "When equipped unit attacks enemy units, flip a coin. If heads, destroy the unit. If tails, deal 1/2 damage instead of the full blow."
 	icon_state = "rpg"
 
@@ -308,7 +308,7 @@
 
 /datum/tcg_card/pack_nuclear/darkhonk
 	name = "Dark H.O.N.K. Mech"
-	desc = "Этот экзокостюм, созданный \"Tyranny of Honk, INC\", спроектирован как тяжелая клоунская опора. Этот был покрашен в черный цвет, чтобы максимально ГУДОВИТЬ!"
+	desc = "Экзокостюм производства \"Tyranny of Honk, INC\" для тяжёлой поддержки клоунов. Этот выкрашен в чёрный для максимального ХОНКА!"
 	rules = "Taunt. Squad Tactics. Blocker."
 	icon_state = "darkhonk"
 
@@ -350,7 +350,7 @@
 
 /datum/tcg_card/pack_nuclear/buzzkill
 	name = "Buzzkill grenade"
-	desc = "Целый рой разъяренных пчел, наполненных смертельными токсинами. Противный!"
+	desc = "Целый рой разъярённых пчёл со смертельными токсинами. Гадость!"
 	rules = "Hivemind."
 	icon_state = "buzzkill"
 
@@ -364,7 +364,7 @@
 
 /datum/tcg_card/pack_nuclear/syndicate_minibomb
 	name = "Syndicate Minibomb"
-	desc = "Синдикат изготовил взрывчатку, используемую для сеяния разрушения и хаоса."
+	desc = "Взрывчатка производства Синдиката для сеяния разрушений и хаоса."
 	rules = "Deal 3 damage to an enemy unit and units adjacent to it."
 	icon_state = "syndicate_minibomb"
 
@@ -390,7 +390,7 @@
 
 /datum/tcg_card/pack_nuclear/cqc
 	name = "CQC Manual"
-	desc = "Руководство, обучающее одного пользователя тактическому бою в ближнем бою перед самоуничтожением."
+	desc = "Руководство, обучающее одного пользователя тактическому ближнему бою, после чего самоуничтожается."
 	rules = "Give equipped unit Deadeye and First Strike."
 	icon_state = "cqc"
 
@@ -404,7 +404,7 @@
 
 /datum/tcg_card/pack_nuclear/holoparasite
 	name = "Holoparasite"
-	desc = "Таинственное существо, которое всегда начеку и всегда начеку."
+	desc = "Таинственное существо, неусыпно охраняющее своего подопечного."
 	rules = "On summon: \"Link\" this unit to another unit. Whenever this unit takes damage, instead, transfer all damage to the linked unit."
 	icon_state = "holoparasite"
 
@@ -432,7 +432,7 @@
 
 /datum/tcg_card/pack_nuclear/sniper
 	name = "Sniper Rifle"
-	desc = "Оружие дальнего боя, наносящее значительный урон. Нет, вы не можете использовать быстрый обзор."
+	desc = "Дальнобойное оружие, наносящее значительный урон. Нет, стрелять навскидку через прицел не выйдет."
 	rules = "Give equipped unit Deadeye."
 	icon_state = "sniper"
 
@@ -472,7 +472,7 @@
 
 /datum/tcg_card/pack_nuclear/taeclowndo
 	name = "Tae-Clown-Do"
-	desc = "Пара клоунских туфель, настоянных на банане. Ходят слухи, что они могут научить своего владельца искусству таэ-клоун-до."
+	desc = "Пара клоунских туфель, пропитанных бананиумом. По слухам, они обучают владельца искусству таэ-клоун-до."
 	rules = "Flip a coin. If heads, your enemy skips a turn. If tails, you skip a turn instead."
 	icon_state = "taeclowndo"
 

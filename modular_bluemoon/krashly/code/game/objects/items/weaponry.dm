@@ -46,7 +46,7 @@
 
 /obj/item/claymore/cerberus/bardiche
 	name = "bardiche"
-	desc = "Огромная палка с лезвием на конце. Скажите, это называется топором? В любом случае, это хорошо режет людей."
+	desc = "Огромная палка с лезвием на конце. Говорите, это называется топором? В любом случае, людей рубит хорошо."
 	icon = 'modular_bluemoon/krashly/icons/obj/weapons/weapons.dmi'
 	icon_state = "bardiche"
 	item_state = "bardiche"
@@ -74,7 +74,7 @@
 
 /obj/item/gun/energy/taser/bolestrel
 	name = "sparq"
-	desc = "Оружие, в котором используются маленькие дротики, которые заставляют вашего противника погрязнуть в агонии."
+	desc = "Оружие, стреляющее маленькими дротиками, от которых противник корчится в агонии."
 	icon = 'modular_bluemoon/krashly/icons/obj/weapons/weapons.dmi'
 	lefthand_file = 'modular_bluemoon/krashly/icons/mob/inhands/weapons/lefthand.dmi'
 	righthand_file = 'modular_bluemoon/krashly/icons/mob/inhands/weapons/righthand.dmi'

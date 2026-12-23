@@ -176,7 +176,7 @@
 	else
 		B.force = 0
 		B.throwforce = 0
-		B.desc = "Коробка с нижней половиной лопнула. Могу подарить тебе вырезку из бумаги."
+		B.desc = "Картонный пакет с разорванной нижней половиной. Можно порезаться о бумагу."
 	transfer_fingerprints_to(B)
 	qdel(src)
 
@@ -328,7 +328,7 @@
 //Used by MREs
 /obj/item/reagent_containers/food/drinks/coffee/type2
 	name = "\improper Coffee, instant (type 2)"
-	desc = "Кофе, высушенный феном в гранулированный порошок. В этот пакет входит самонагревающаяся вода для вашего питательного удовольствия."
+	desc = "Кофе, высушенный горячим воздухом до гранулированного порошка. В пакет входит самонагревающаяся вода — всё для вашего удовольствия от напитка."
 	icon = 'icons/obj/food/containers.dmi'
 	icon_state = "condi_cornoil"
 
@@ -367,13 +367,13 @@
 /obj/item/reagent_containers/food/drinks/mug/tea/red
 	name = "Dutchess Red tea"
 	icon_state = "tea_cup_red"
-	desc = "Персональная смесь листьев красного чая и горячей воды от Duchess Red. Прекрасное дополнение к любому блюду."
+	desc = "Личная смесь листьев красного чая и горячей воды от Красной Герцогини. Прекрасное дополнение к любому блюду."
 	list_reagents = list(/datum/reagent/consumable/tea/red = 30)
 
 /obj/item/reagent_containers/food/drinks/mug/tea/green
 	name = "Prince Green tea"
 	icon_state = "tea_cup_green"
-	desc = "Заварка чая принца Грина. Время от времени смесь может меняться, но принц Грин ее придерживается!"
+	desc = "Чай Зелёного Принца. Смесь время от времени меняется, но Зелёный Принц неизменно её нахваливает!"
 	list_reagents = list(/datum/reagent/consumable/tea/green = 30)
 
 /obj/item/reagent_containers/food/drinks/mug/tea/forest
@@ -391,7 +391,7 @@
 
 /obj/item/reagent_containers/food/drinks/mug/coco
 	name = "Dutch hot coco"
-	desc = "Сделано в космосе, Южная Америка."
+	desc = "Сделано в Космической Южной Америке."
 	icon_state = "coco"
 	list_reagents = list(/datum/reagent/consumable/hot_coco = 30, /datum/reagent/consumable/sugar = 5)
 	foodtype = SUGAR
@@ -436,7 +436,7 @@
 
 /obj/item/reagent_containers/food/drinks/ale
 	name = "Magm-Ale"
-	desc = "Настоящий напиток Дорфа."
+	desc = "Любимый напиток настоящего дварфа."
 	icon_state = "alebottle"
 	item_state = "beer"
 	list_reagents = list(/datum/reagent/consumable/ethanol/ale = 30)
@@ -524,7 +524,7 @@
 
 /obj/item/reagent_containers/food/drinks/flask
 	name = "flask"
-	desc = "Каждый хороший космонавт знает, что куда бы они ни пошли, полезно взять с собой пару пинт виски."
+	desc = "Каждый толковый космонавт знает: куда бы он ни направлялся, стоит прихватить пару пинт виски."
 	icon_state = "flask"
 	custom_materials = list(/datum/material/iron=250)
 	volume = 60
@@ -533,7 +533,7 @@
 
 /obj/item/reagent_containers/food/drinks/flask/gold
 	name = "captain's flask"
-	desc = "Золотая фляжка, принадлежавшая капитану."
+	desc = "Золотая фляжка капитана."
 	icon_state = "flask_gold"
 	custom_materials = list(/datum/material/gold=500)
 
@@ -610,7 +610,7 @@
 
 /obj/item/reagent_containers/food/drinks/soda_cans/lemon_lime
 	name = "orange soda"
-	desc = "Вы хотели ОРАНЖЕВЫЙ. Это дало вам Лимонно-лаймовый."
+	desc = "Вы хотели АПЕЛЬСИН. А получили лимон-лайм."
 	icon_state = "lemon-lime"
 	list_reagents = list(/datum/reagent/consumable/lemon_lime = 30)
 	foodtype = FRUIT
@@ -649,7 +649,7 @@
 
 /obj/item/reagent_containers/food/drinks/soda_cans/thirteenloko
 	name = "Thirteen Loko"
-	desc = "Директор по маркетингу сообщил членам экипажа, что употребление «Тринадцати Локо» может привести к судорогам, слепоте, опьянению или даже смерти. Пожалуйста, пейте ответственно."
+	desc = "Главный врач предупредил экипаж, что употребление «Тринадцати Локо» может привести к судорогам, слепоте, опьянению или даже смерти. Пожалуйста, пейте ответственно."
 	icon_state = "thirteen_loko"
 	list_reagents = list(/datum/reagent/consumable/ethanol/thirteenloko = 30)
 	foodtype = SUGAR | JUNKFOOD
@@ -669,14 +669,14 @@
 
 /obj/item/reagent_containers/food/drinks/soda_cans/shamblers
 	name = "Shambler's juice"
-	desc = "~Налей мне немного сока этого шарлатана!~"
+	desc = "~Взболтай-ка мне соку Шамблера!~"
 	icon_state = "shamblers"
 	list_reagents = list(/datum/reagent/consumable/shamblers = 30)
 	foodtype = SUGAR | JUNKFOOD
 
 /obj/item/reagent_containers/food/drinks/soda_cans/buzz_fuzz
 	name = "Buzz Fuzz"
-	desc = "Родственный напиток сока Шамблера! В нем используется настоящий мед, что делает его напитком мечты сладкоежек. Слоган гласит: «Улей вкуса», а также есть надпись о том, насколько он вызывает привыкание."
+	desc = "Собрат сока Шамблера! Содержит настоящий мёд, что делает его мечтой сладкоежки. Слоган гласит: «Улей вкуса». Также есть надпись о том, что он вызывает привыкание."
 	icon_state = "honeysoda_can"
 	list_reagents = list(/datum/reagent/consumable/buzz_fuzz = 30)
 	foodtype = SUGAR | JUNKFOOD
@@ -696,7 +696,7 @@
 
 /obj/item/reagent_containers/food/drinks/soda_cans/monkey_energy
 	name = "Monkey Energy"
-	desc = "Развяжите обезьяну!"
+	desc = "Дай волю обезьяне!"
 	icon_state = "monkey_energy"
 	list_reagents = list(/datum/reagent/consumable/monkey_energy = 50)
 	foodtype = SUGAR | JUNKFOOD

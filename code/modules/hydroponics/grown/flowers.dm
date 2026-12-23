@@ -49,7 +49,7 @@
 
 /obj/item/seeds/poppy/lily/trumpet
 	name = "pack of spaceman's trumpet seeds"
-	desc = "Растение, созданное с помощью обширной генной инженерии. Говорят, что труба космонавта не имеет никакого сходства со своими дикими предками. В кругах NT AgriSci он более известен как NTPW-0372."
+	desc = "Растение, созданное с помощью масштабной генной инженерии. Говорят, что «труба космонавта» совсем не похожа на своих диких предков. В кругах NT AgriSci оно больше известно как NTPW-0372."
 	icon_state = "seed-trumpet"
 	species = "spacemanstrumpet"
 	plantname = "Spaceman's Trumpet Plant"
@@ -125,7 +125,7 @@
 /obj/item/reagent_containers/food/snacks/grown/harebell
 	seed = /obj/item/seeds/harebell
 	name = "harebell"
-	desc = "\"Я подслащу твою печальную могилу: ты не будешь лишен цветка, подобного твоему лицу, бледной примулы, ни лазурного заячьего колокольчика, подобного твоим венам; нет, ни лист шиповника, на которого нельзя клеветать, не подсластит твое дыхание. \""
+	desc = "\"Я украшу цветами твою печальную могилу: на ней будет и бледная примула, подобная твоему лицу, и лазурный колокольчик, подобный твоим венам, и лист шиповника, который, не в обиду ему будь сказано, не превосходил благоуханием твоё дыхание.\""
 	icon_state = "harebell"
 	tastes = list("salt" = 1)
 	slot_flags = ITEM_SLOT_HEAD
@@ -202,7 +202,7 @@
 // Novaflower
 /obj/item/seeds/sunflower/novaflower
 	name = "pack of novaflower seeds"
-	desc = "Из этих семян вырастают новые цветы."
+	desc = "Из этих семян вырастают новоцветы."
 	icon_state = "seed-novaflower"
 	species = "novaflower"
 	plantname = "Novaflowers"
@@ -264,7 +264,7 @@
 // Beebalm
 /obj/item/seeds/bee_balm
 	name = "pack of Bee Balm seeds"
-	desc = "Из этих семян получаются пчелиные бальзамы."
+	desc = "Из этих семян вырастает монарда."
 	icon_state = "seed-bee_balm"
 	species = "bee_balm"
 	plantname = "Bee Balm Buds"
@@ -293,7 +293,7 @@
 // Beebalm
 /obj/item/seeds/bee_balm/honey_balm
 	name = "pack of Honey Balm seeds"
-	desc = "Из этих семян получаются медовые бальзамы."
+	desc = "Из этих семян вырастает медовая монарда."
 	icon_state = "seed-honey_balm"
 	species = "honey_balm"
 	plantname = "Honey Balm Pods"

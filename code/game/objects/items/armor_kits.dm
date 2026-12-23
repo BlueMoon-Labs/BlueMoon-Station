@@ -2,7 +2,7 @@
 
 /obj/item/armorkit
 	name = "debug armor kit"
-	desc = "Базовый тип комплектов брони. Отправьте сообщение своим горячим местным администраторам, если вы им не являетесь."
+	desc = "Базовый тип комплектов брони. Сообщите своим горячим местным администраторам, если сами не администратор."
 	icon = 'icons/obj/clothing/reinf_kits.dmi'
 	w_class = WEIGHT_CLASS_SMALL
 	icon_state = "durathread_kit" // shoutout to my guy Toriate for being good at sprites tho

@@ -1,6 +1,6 @@
 /obj/item/gun/magic/wand/book
 	name = "blank spellbook"
-	desc = "Это не просто книга, это ЗАКЛИНАНИЕ!"
+	desc = "Это не просто книга, это КНИГА ЗАКЛИНАНИЙ!"
 	ammo_type = /obj/item/ammo_casing/magic
 	icon = 'icons/obj/library.dmi'
 	icon_state = "book"
@@ -31,7 +31,7 @@
 
 /obj/item/gun/magic/wand/book/spark
 	name = "Spell Book of Spark"
-	desc = "Книга заклинаний, которая сжигает страницы, чтобы поджечь цель!"
+	desc = "Книга заклинаний, стреляющая горящими страницами, чтобы поджечь цель!"
 	ammo_type = /obj/item/ammo_casing/magic/book/spark
 	icon_state = "spellbook_spark"
 
@@ -61,6 +61,6 @@
 
 /obj/item/gun/magic/wand/book/healing
 	name = "Spell Book of Mending"
-	desc = "Книга заклинаний, страницы которой исцеляют и восстанавливают цель! В конце книги указано, над чем он работает, и кажется, что он состоит только из плоти и металлических существ..."
+	desc = "Книга заклинаний, страницы которой исцеляют и восстанавливают цель! На задней обложке перечислено, на кого она действует: похоже, только на существ из плоти и металла..."
 	ammo_type = /obj/item/ammo_casing/magic/book/heal
 	icon_state = "spellbook_healing"

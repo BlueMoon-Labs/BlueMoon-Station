@@ -226,7 +226,7 @@
 	cures = list(/datum/reagent/consumable/frostoil, /datum/reagent/medicine/mutadone)
 	cure_chance = 80
 	agent = "Advanced Mutation Toxin"
-	desc = "Этот высококонцентрированный экстракт превращает что угодно в нечто большее."
+	desc = "Этот высококонцентрированный экстракт превращает всё в новые порции самого себя."
 	severity = DISEASE_SEVERITY_BIOHAZARD
 	visibility_flags = 0
 	stage1	= list("You don't feel very well.")

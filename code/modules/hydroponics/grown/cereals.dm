@@ -17,7 +17,7 @@
 /obj/item/reagent_containers/food/snacks/grown/wheat
 	seed = /obj/item/seeds/wheat
 	name = "wheat"
-	desc = "Эх... пшеница... зерно?"
+	desc = "Эх... пшеница... опять то же зерно?"
 	gender = PLURAL
 	icon_state = "wheat"
 	filling_color = "#F0E68C"
@@ -65,7 +65,7 @@
 /obj/item/reagent_containers/food/snacks/grown/rice
 	seed = /obj/item/seeds/wheat/rice
 	name = "rice"
-	desc = "Рис для встречи."
+	desc = "Рис вас видеть."
 	gender = PLURAL
 	icon_state = "rice"
 	filling_color = "#FAFAD2"

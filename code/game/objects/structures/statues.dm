@@ -1,6 +1,6 @@
 /obj/structure/statue
 	name = "statue"
-	desc = "Заполнитель. Кричите на Firecage, если КАКИМ-ТО увидите это."
+	desc = "Заглушка. Накричите на Firecage, если КАКИМ-ТО ОБРАЗОМ увидите это."
 	icon = 'icons/obj/statue.dmi'
 	icon_state = ""
 	density = TRUE
@@ -73,7 +73,7 @@
 
 /obj/structure/statue/uranium/nuke
 	name = "statue of a nuclear fission explosive"
-	desc = "Это грандиозная статуя ядерной взрывчатки. Имеет отвратительный зеленый цвет."
+	desc = "Величественная статуя ядерной бомбы. Тошнотворно-зелёного цвета."
 	icon_state = "nuke"
 
 /obj/structure/statue/uranium/eng
@@ -231,7 +231,7 @@
 
 /obj/structure/statue/bananium
 	max_integrity = 300
-	desc = "Статуя из банана с небольшой гравировкой: «УУУУУУ»."
+	desc = "Статуя из бананиума с небольшой гравировкой: «ХООООООНК»."
 	impressiveness = 65
 	custom_materials = list(/datum/material/bananium=MINERAL_MATERIAL_AMOUNT*5)
 	abstract_type = /obj/structure/statue/bananium
@@ -285,7 +285,7 @@
 
 /obj/structure/statue/bronze/marx
 	name = "\improper Karl Marx bust"
-	desc = "Бюст, изображающий некоего экономиста XIX века. У вас такое ощущение, что станцию ​​бродит призрак."
+	desc = "Бюст некоего экономиста XIX века. Кажется, по станции бродит призрак."
 	icon_state = "marx"
 	art_type = /datum/element/art/rev
 

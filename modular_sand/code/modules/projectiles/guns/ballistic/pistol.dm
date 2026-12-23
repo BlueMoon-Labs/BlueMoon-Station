@@ -1,7 +1,7 @@
 /obj/item/gun/ballistic/automatic/pistol/luger
 	name = "Luger P08"
 	desc = "Трудно скрываемый пистолет, модифицированный для использования 10-мм пуль. Агенты с этим пытаются выпендриваться и, вероятно, умрут. \
-			\nНевозможно подавить!"
+			\nНельзя установить глушитель!"
 	icon_state = "luger"
 	item_state = "luger"
 	w_class = WEIGHT_CLASS_NORMAL

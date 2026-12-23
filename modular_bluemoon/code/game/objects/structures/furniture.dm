@@ -22,7 +22,7 @@
 	icon_state = "shelf_3"
 
 /obj/structure/decorative/shelf/soda
-	desc = "Прочная деревянная полка с кучей безалкогольных напитков. Эта планетарная версия кока-колы?"
+	desc = "Прочная деревянная полка с кучей безалкогольных напитков. Местный аналог кока-колы?"
 	icon_state = "shelf_4"
 
 /obj/structure/decorative/shelf/soda_multipacks
@@ -30,7 +30,7 @@
 	icon_state = "shelf_5"
 
 /obj/structure/decorative/shelf/crates1
-	desc = "Крепкая деревянная полка с кучей ящиков на ней. Как... общий?"
+	desc = "Крепкая деревянная полка с кучей ящиков на ней. Как... обыденно?"
 	icon_state = "shelf_6"
 
 /obj/structure/decorative/shelf/soda_milk
@@ -38,7 +38,7 @@
 	icon_state = "shelf_7"
 
 /obj/structure/decorative/shelf/milk
-	desc = "Прочная деревянная полка с множеством маленьких пакетов из-под молока. Отличный вариант для тех, кто живет один!"
+	desc = "Прочная деревянная полка с множеством маленьких пакетов молока. Отличный вариант для тех, кто живёт один!"
 	icon_state = "shelf_8"
 
 /obj/structure/decorative/shelf/milk_big

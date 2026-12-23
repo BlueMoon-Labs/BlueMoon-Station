@@ -166,7 +166,7 @@
 ///Winter Coat
 /obj/item/clothing/suit/hooded/wintercoat/syndicate/inteq
 	name = "InteQ winter coat"
-	desc = "Зловещее коричневое пальто с черными вставками и причудливая мантия, кажется, способны выдержать удар."
+	desc = "Зловещее коричневое пальто с чёрными вставками и нарядной пелериной. Кажется, оно способно выдержать удар."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/suits.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/suits.dmi'
@@ -188,7 +188,7 @@
 //Helmet_ELITE
 /obj/item/clothing/head/helmet/space/hardsuit/syndi/elite/inteq
 	name = "InteQ elite hardsuit helmet"
-	desc = "Шлем скафандр элитного штурмовика InteQ."
+	desc = "Шлем скафандра элитного штурмовика InteQ."
 	icon_state = "hardsuit0-inteqe"
 	item_state = "hardsuit0-inteqe"
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
@@ -198,7 +198,7 @@
 //Suit_ELITE
 /obj/item/clothing/suit/space/hardsuit/syndi/elite/inteq
 	name = "InteQ elite hardsuit"
-	desc = "InteQ элитный штурмовик скафандр."
+	desc = "Скафандр элитного штурмовика InteQ."
 	icon_state = "hardsuit0-inteqe"
 	item_state = "hardsuit0-inteqe"
 	tail_state = "inteq-elite"
@@ -224,7 +224,7 @@
 //Helmet_STANDART
 /obj/item/clothing/head/helmet/space/hardsuit/syndi/inteq
 	name = "InteQ hardsuit helmet"
-	desc = "Шлем штурмовика-скафандр InteQ."
+	desc = "Шлем скафандра штурмовика InteQ."
 	icon_state = "hardsuit0-inteq"
 	item_state = "hardsuit0-inteq"
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
@@ -234,7 +234,7 @@
 //Suit_STANDART
 /obj/item/clothing/suit/space/hardsuit/syndi/inteq
 	name = "InteQ hardsuit"
-	desc = "InteQ штурмовик скафандр."
+	desc = "Скафандр штурмовика InteQ."
 	icon_state = "hardsuit0-inteq"
 	item_state = "hardsuit0-inteq"
 	tail_state = "inteq"
@@ -249,7 +249,7 @@
 //Helmet_ALLIANCE
 /obj/item/clothing/head/helmet/space/hardsuit/syndi/elite/alliance
 	name = "OTA Hardsuit Helmet"
-	desc = "Шлем штурмовика ОТА скафандр."
+	desc = "Шлем скафандра штурмовика ОТА."
 	icon_state = "hardsuit0-alliance"
 	item_state = "hardsuit0-alliance"
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
@@ -259,7 +259,7 @@
 //Suit_ALLIANCE
 /obj/item/clothing/suit/space/hardsuit/syndi/elite/alliance
 	name = "OTA Hardsuit"
-	desc = "ОТА Штурмовик скафандр."
+	desc = "Скафандр штурмовика ОТА."
 	icon_state = "hardsuit-alliance"
 	item_state = "hardsuit-alliance"
 	tail_state = "hardsuit-winter"
@@ -272,7 +272,7 @@
 //Helmet_SHIELDED
 /obj/item/clothing/head/helmet/space/hardsuit/shielded/syndi/inteq
 	name = "InteQ shielded hardsuit helmet"
-	desc = "Экранированный шлем штурмовика InteQ."
+	desc = "Шлем скафандра штурмовика InteQ с энергетическим щитом."
 	icon_state = "hardsuit0-inteq"
 	item_state = "hardsuit0-inteq"
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
@@ -282,7 +282,7 @@
 //Suit_SHIELDED
 /obj/item/clothing/suit/space/hardsuit/shielded/syndi/inteq
 	name = "InteQ shielded hardsuit"
-	desc = "Скафандр-штурмовик с защитой InteQ."
+	desc = "Скафандр штурмовика InteQ с энергетическим щитом."
 	icon_state = "hardsuit0-inteq"
 	item_state = "hardsuit0-inteq"
 	tail_state = "inteq"

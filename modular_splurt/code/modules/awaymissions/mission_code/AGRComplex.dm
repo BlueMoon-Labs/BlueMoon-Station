@@ -379,7 +379,7 @@
 
 /mob/living/simple_animal/hostile/cultist_remnant/commander
 	name = "Cultist Commander"
-	desc = "Спокойный командир местных культовых сил. Хотя их поведение явно враждебно, их поведение к вам на удивление нейтрально."
+	desc = "Хладнокровный командир местных сил культа. Несмотря на явную враждебность, держится с вами на удивление нейтрально."
 	maxHealth = 200
 	health = 200
 	melee_damage_lower = 30
@@ -400,7 +400,7 @@
 
 /mob/living/simple_animal/hostile/russian/remnant
 	name = "Nanotrasen Defector"
-	desc = "Выживший сотрудник комплекса обращается к роте, чтобы выжить вместе с остатками наемников, напавших на них."
+	desc = "Выживший сотрудник комплекса, выступивший против компании ради выживания вместе с остатками напавшего на комплекс отряда наёмников."
 	icon = 'modular_splurt/icons/mob/simple_human.dmi'
 	icon_state = "defectormelee"
 	icon_living = "defectormelee"
@@ -420,7 +420,7 @@
 
 /mob/living/simple_animal/hostile/russian/ranged/remnant
 	name = "Nanotrasen Defector"
-	desc = "Выживший сотрудник комплекса обращается к роте, чтобы выжить вместе с остатками наемников, напавших на них. Этот нашел пистолет!"
+	desc = "Выживший сотрудник комплекса, выступивший против компании ради выживания вместе с остатками напавшего на комплекс отряда наёмников. Этот нашёл оружие!"
 	icon = 'modular_splurt/icons/mob/simple_human.dmi'
 	icon_state = "defectorranged"
 	icon_living = "defectorranged"
@@ -497,7 +497,7 @@
 
 /mob/living/simple_animal/hostile/nanotrasen/survivor
 	name = "Nanotrasen Survivor"
-	desc = "Выживший сотрудник комплекса, возможно, они будут рады встрече с вами."
+	desc = "Выживший сотрудник комплекса, который, возможно, будет рад встрече с вами."
 	icon = 'modular_splurt/icons/mob/simple_human.dmi'
 	icon_state = "nanotrasensurvivor"
 	icon_living = "nanotrasensurvivor"
@@ -515,7 +515,7 @@
 
 /mob/living/simple_animal/friendly/nanotrasen
 	name = "Nanotrasen Scout"
-	desc = "Работник этой заставы. Кажется, они не заинтересованы в вас."
+	desc = "Работник этого аванпоста. Похоже, вы его не интересуете."
 	icon = 'modular_splurt/icons/mob/simple_human.dmi'
 	icon_state = "nanotrasenscout"
 	icon_living = "nanotrasenscout"
@@ -654,7 +654,7 @@
 
 /obj/item/disk/tech_disk/narsie
 	name = "Occult Designs disk"
-	desc = "Диск, содержащий остатки экспериментальных исследований Нарсиана."
+	desc = "Диск, содержащий уцелевшие данные экспериментальных исследований нарсийцев."
 	custom_materials = null
 
 /obj/item/disk/tech_disk/narsie/Initialize(mapload)
@@ -710,7 +710,7 @@
 
 /datum/design/replicantmatterbin
 	name = "Replicant Matter Bin"
-	desc = "Передовое устройство, способное превращать материю в чистую энергию, занимая невероятное пространство для хранения."
+	desc = "Передовое устройство, способное превращать материю в чистую энергию ради невероятной вместимости."
 	id = "replicant_matterbin"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 250, /datum/material/diamond = 130, /datum/material/bluespace = 150)
@@ -775,7 +775,7 @@
 
 /obj/item/stock_parts/matter_bin/replicantmatter
 	name = "replicant matter bin"
-	desc = "Передовое устройство, способное превращать материю в чистую энергию, занимая невероятное пространство для хранения."
+	desc = "Передовое устройство, способное превращать материю в чистую энергию ради невероятной вместимости."
 	icon = 'modular_splurt/icons/obj/stock_parts.dmi'
 	icon_state = "replicant_matter_bin"
 	rating = 6
@@ -792,7 +792,7 @@
 
 /obj/item/borg/upgrade/clockwork
 	name = "clockwork armaments module"
-	desc = "«слегка» изменяет внутренние органы киборга, чтобы получить выгоду от оккультных технологий."
+	desc = "«Слегка» изменяет внутренние системы киборга, позволяя ему пользоваться оккультными технологиями."
 	icon_state = "cyborg_upgrade3"
 	require_module = 1
 
@@ -876,7 +876,7 @@
 
 /datum/design/sentinel_stim // Item version of the Sentinel's Compromise spell.
 	name = "Sentinel Stimulant"
-	desc = "Медицинское устройство, использующее ратварианскую технологию для эффективного преобразования физических повреждений в токсины."
+	desc = "Медицинское устройство, использующее ратварианскую технологию для эффективного преобразования физических повреждений в токсический урон."
 	id = "sentinel_stim"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 6000, /datum/material/gold = 3500, /datum/material/silver = 1000, /datum/material/glass = 80)
@@ -887,7 +887,7 @@
 
 /obj/item/sentinelstim
 	name = "sentinel stimulant"
-	desc = "Устройство, похожее на инжектор, способное превращать физический урон в токсин с помощью ратварианской магии."
+	desc = "Устройство, похожее на инжектор, способное превращать физический урон в токсический с помощью ратварианской магии."
 	icon = 'modular_splurt/icons/obj/syringe.dmi'
 	icon_state = "sentinelstim"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
@@ -943,7 +943,7 @@
 /obj/item/clothing/suit/space/hardsuit/gearsuit
 	rig_superheavy_pull_slowdown = 0.75
 	name = "G.E.A.R hardsuit"
-	desc = "Костюм раскаятеля, дополненный Эйдолдоном, представлял собой прототип верхней одежды, созданный Культом Заводного механизма для ремонта Рибе из его пустоты. Теперь достижения в области гибридных технологий позволяют ему выполнять двойную инженерно-боевую задачу: усиленные сервоприводы позволяют перемещать тяжелые раненые."
+	desc = "Gearbox Eidoldon-Augmented Repentor Suit — прототип скафандра, созданный культом Ратвара для ремонта Риби из окружающей его пустоты. Теперь достижения в области гибридных технологий позволяют совмещать инженерное и боевое назначение, а усиленные сервоприводы помогают переносить тяжёлых раненых."
 	icon = 'modular_splurt/icons/mob/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/suit_digi.dmi'
@@ -1000,7 +1000,7 @@
 
 /datum/design/runedmetal
 	name = "Runed Metal"
-	desc = "Листы холодного металла с скользящими надписями. Теперь можно распечатать!"
+	desc = "Листы холодного металла с меняющимися надписями. Теперь можно распечатать!"
 	id = "runed_metal"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 2000)
@@ -1010,7 +1010,7 @@
 
 /datum/design/constructshell
 	name = "Construct Shell"
-	desc = "Пустая оболочка конструкции, в которую могут быть заселены тени для различных, в основном боевых, целей."
+	desc = "Пустая оболочка конструкта, в которую могут вселиться тени для выполнения различных, преимущественно боевых, задач."
 	id = "construct_shell"
 	build_type = MECHFAB
 	materials = list(/datum/material/iron = 12000, /datum/material/glass = 350, /datum/material/titanium = 6000, /datum/material/diamond= 4000)
@@ -1032,7 +1032,7 @@
 
 /datum/design/eldritchconstructor // Cult RCD, would've given it to Clockies but thought they had enough with the T6 Parts.
 	name = "Eldritch Constructor"
-	desc = "Оккультные модификации базовой платформы УЗО позволяют создать высокоэффективное устройство. Однако Нар'си ненавидела бы что-то столь мирное."
+	desc = "Оккультные модификации базовой платформы РСУ позволяют создать высокоэффективное устройство. Однако Нар'си ненавидела бы что-то столь мирное."
 	id = "eldritch_constructor"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 36000, /datum/material/diamond= 2000, /datum/material/silver = 1500)
@@ -1043,7 +1043,7 @@
 
 /obj/item/construction/rcd/eldritch
 	name = "eldritch constructor"
-	desc = "Оккультное обновление уже модернизированных боевых RCD, по-видимому, созданное специально для того, чтобы оскорбить Нар'си, поскольку конструкция больше принадлежит Рат'вару. Высокая эффективность."
+	desc = "Оккультное усовершенствование уже улучшенного боевого РСУ, словно созданное специально в оскорбление Нар'си, ведь строительство — скорее удел Ратвара. Очень эффективно."
 	icon = 'modular_splurt/icons/obj/tools.dmi'
 	icon_state = "ercd"
 	item_state = "ercd"
@@ -1067,7 +1067,7 @@
 
 /obj/item/clothing/suit/hooded/cultrobes/flagellantcuirass
 	name = "flagellants cuirass"
-	desc = "Багровые мантии с добавленными вставками для брони. Его reddefault_raw_textrcement ослабил его магию, но он по-прежнему позволяет пользователю быстро перемещаться."
+	desc = "Багровая мантия с дополнительными броневставками. Усиление ослабило её магию, но она по-прежнему позволяет владельцу быстро передвигаться."
 	icon = 'modular_splurt/icons/mob/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/suit_digi.dmi'
@@ -1081,7 +1081,7 @@
 
 /obj/item/clothing/head/hooded/flagellantcuirass
 	name = "flagellants hood"
-	desc = "Завуалированный шлем в стиле бунта, пришитый к кирасе для дополнительной защиты."
+	desc = "Противоударный шлем с вуалью, пришитый к кирасе для дополнительной защиты."
 	icon = 'modular_splurt/icons/mob/clothing/head.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/head_muzzled.dmi'
@@ -1093,7 +1093,7 @@
 
 /datum/design/crystalwire // Beartrap that causes wounds on top of damage.
 	name = "Crystalline Wire"
-	desc = "Чувствительная к давлению бритвенная проволока, изготовленная из смеси углеродного волокна и кристаллизованной крови."
+	desc = "Ловушка из режущей проволоки, срабатывающая при нажатии и изготовленная из смеси углеродного волокна и кристаллизованной крови."
 	id = "crystal_wire"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 5000, /datum/material/titanium = 1500, /datum/material/gold = 2000, /datum/material/silver = 1000)
@@ -1108,7 +1108,7 @@
 	throw_range = 1
 	icon = 'modular_splurt/icons/obj/items_and_weapons.dmi'
 	icon_state = "crystalwire"
-	desc = "Давящая ловушка, сделанная из кристаллизованной крови, опутывающая жертву кучей болезненной колючей проволоки."
+	desc = "Нажимная ловушка из кристаллизованной крови, опутывающая жертву клубком болезненно острой режущей проволоки."
 	armed = FALSE
 	trap_damage = 40
 
@@ -1159,7 +1159,7 @@
 
 /obj/item/seeds/matrigrass
 	name = "matrigrass slivers"
-	desc = "Небольшие полоски матрикса. Будучи скорее механическим, чем биологическим, он технически способен распространяться вокруг себя. Однако этот процесс настолько неэффективен, что без посторонней помощи он был бы невозможен. Исследованию это может понравиться..."
+	desc = "Небольшие фрагменты матриграсса. Это скорее механизм, чем живое растение, но он способен разрастаться вокруг себя. Однако процесс настолько неэффективен, что без помощи извне был бы невозможен. Учёным это может понравиться..."
 	icon = 'modular_splurt/icons/obj/hydroponics/seeds.dmi'
 	icon_state = "mycelium-matrigrass"
 	species = "matrigrass"
@@ -1195,7 +1195,7 @@
 
 /obj/item/seeds/sanguintare
 	name = "pack of sanguintare seeds"
-	desc = "Пакетик древнего оккультного растения. Технически это два набора семян: один для самого сорняка, а другой для специально созданного растения, которым он питается. Исследованию это может понравиться..."
+	desc = "Пакетик семян древнего оккультного растения. На самом деле здесь два набора семян: самого сорняка и специально созданного растения, которым он питается. Учёным это может понравиться..."
 	icon = 'modular_splurt/icons/obj/hydroponics/seeds.dmi'
 	icon_state = "seed-sanguintare"
 	species = "sanguintare"
@@ -1218,7 +1218,7 @@
 /obj/item/grown/sanguintare
 	seed = /obj/item/seeds/sanguintare
 	name = "sanguintare vines"
-	desc = "Свободная ветвь виноградной лозы и луковиц, когда-то сжимавшая растение-хозяин. Лозы все еще пульсируют от мерзкой крови внутри..."
+	desc = "Отделённая плеть вьющихся стеблей и луковиц, некогда душившая растение-хозяина. Стебли всё ещё пульсируют от мерзкой крови внутри..."
 	icon = 'modular_splurt/icons/obj/hydroponics/harvest.dmi'
 	icon_state = "sanguintare"
 	force = 5
@@ -1305,7 +1305,7 @@
 
 /obj/item/reagent_containers/food/snacks/salad/candlesalad
 	name = "cogwheel candle salad"
-	desc = "Декадентская металлическая десертная тарелка с ванильным кремом, матриграссом и ананасом."
+	desc = "Роскошный десерт с металлическим привкусом из ванильного крема, матриграсса и ананаса."
 	icon = 'modular_splurt/icons/obj/food/soupsalad.dmi'
 	icon_state = "candlesalad"
 	trash = /obj/item/trash/plate
@@ -1422,7 +1422,7 @@
 
 /obj/effect/mob_spawn/human/clockremnant
 	name = "Frozen Cryogenics Pod"
-	desc = "Гудящая криокапсула. Под слоем льда едва можно узнать пассажира. Машина пытается их разбудить."
+	desc = "Гудящая криокапсула. Под наросшим льдом едва можно разглядеть находящегося внутри человека. Устройство пытается его разбудить."
 	mob_name = "a clockwork cultist"
 	icon = 'icons/obj/machines/sleeper.dmi'
 	icon_state = "sleeper"
@@ -1459,7 +1459,7 @@
 
 /obj/effect/mob_spawn/human/bloodremnant
 	name = "Frozen Cryogenics Pod"
-	desc = "Гудящая криокапсула. Под слоем льда едва можно узнать пассажира. Машина пытается их разбудить."
+	desc = "Гудящая криокапсула. Под наросшим льдом едва можно разглядеть находящегося внутри человека. Устройство пытается его разбудить."
 	mob_name = "a blood cultist"
 	icon = 'icons/obj/machines/sleeper.dmi'
 	icon_state = "sleeper"

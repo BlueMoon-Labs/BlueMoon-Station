@@ -86,7 +86,7 @@
 
 /obj/item/reagent_containers/food/snacks/beefnoodle
 	name = "beef noodle"
-	desc = "Питательный, мясистый и лапша."
+	desc = "Питательно, с мясом и лапшой."
 	icon = 'icons/obj/food/pizzaspaghetti.dmi'
 	icon_state = "beefnoodle"
 	trash = /obj/item/reagent_containers/glass/bowl

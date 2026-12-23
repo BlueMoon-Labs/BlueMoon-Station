@@ -2,7 +2,7 @@
 // CHAINSAW
 /obj/item/chainsaw
 	name = "chainsaw"
-	desc = "Универсальный электроинструмент. Полезно для обрезки сучьев деревьев и людей."
+	desc = "Универсальный электроинструмент. Годится для отпиливания ветвей у деревьев и конечностей у людей."
 	icon_state = "chainsaw_off"
 	lefthand_file = 'icons/mob/inhands/weapons/chainsaw_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/chainsaw_righthand.dmi'

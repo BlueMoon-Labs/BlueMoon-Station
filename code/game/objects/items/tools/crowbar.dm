@@ -56,13 +56,13 @@
 
 /obj/item/crowbar/bronze
 	name = "bronze plated crowbar"
-	desc = "Бронзовый лом."
+	desc = "Лом с бронзовым покрытием."
 	icon_state = "crowbar_brass"
 	toolspeed = 0.95
 
 /obj/item/crowbar/abductor
 	name = "alien crowbar"
-	desc = "Лом с жестким светом. Кажется, что он поддевается сам по себе, без каких-либо усилий."
+	desc = "Лом из твёрдого света. Кажется, он сам всё поддевает, не требуя никаких усилий."
 	icon = 'icons/obj/abductor.dmi'
 	usesound = 'sound/weapons/sonic_jackhammer.ogg'
 	icon_state = "crowbar"
@@ -91,7 +91,7 @@
 
 /obj/item/crowbar/cyborg
 	name = "hydraulic crowbar"
-	desc = "Гидравлический инструмент для извлечения, компактный, но мощный. Предназначен для замены лома в строительных киборгах."
+	desc = "Компактный, но мощный гидравлический инструмент для взлома. Заменяет лом у строительных киборгов."
 	icon = 'icons/obj/items_cyborg.dmi'
 	icon_state = "crowbar_cyborg"
 	usesound = 'sound/items/jaws_pry.ogg'
@@ -100,7 +100,7 @@
 
 /obj/item/crowbar/power
 	name = "jaws of life"
-	desc = "Челюсти жизни, сжатые магией науки. Он оснащен съемной головкой."
+	desc = "Спасательный гидравлический инструмент, уменьшенный с помощью магии науки. Оснащён насадкой для взлома."
 	icon_state = "jaws_pry"
 	item_state = "jawsoflife"
 	lefthand_file = 'modular_sand/icons/mob/inhands/equipment/tools_lefthand.dmi'
@@ -116,7 +116,7 @@
 
 /obj/item/crowbar/power/syndicate
 	name = "Syndicate jaws of life"
-	desc = "Карманная переработанная копия стандартных челюстей жизни НаноТрейзена. Может использоваться для принудительного открытия шлюзов в своей конфигурации «лома»."
+	desc = "Переработанная карманная копия стандартного спасательного гидравлического инструмента НаноТрейзен. В режиме лома позволяет силой открывать шлюзы."
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "jaws_syndie_pry"
 	item_state = "jawsoflife_syndi"
@@ -147,7 +147,7 @@
 
 /obj/item/crowbar/advanced
 	name = "advanced crowbar"
-	desc = "Почти успешная копия учёным лома похитителя. Он использует ту же технологию в сочетании с ручкой, которая не может его удержать."
+	desc = "Почти удавшаяся попытка учёных воспроизвести лом похитителей. Использует ту же технологию, но рукоятка не вполне справляется с нагрузкой."
 	icon = 'icons/obj/advancedtools.dmi'
 	usesound = 'sound/weapons/sonic_jackhammer.ogg'
 	icon_state = "adv_crowbar"

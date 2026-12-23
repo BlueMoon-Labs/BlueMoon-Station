@@ -56,7 +56,7 @@
 
 /atom/movable/screen/alert/status_effect/limp
 	name = "Limping"
-	desc = "Одна или несколько ваших ног ранены, поэтому вы замедляете шаги этой ногой! Почините его или хотя бы наложите шину!"
+	desc = "Одна или несколько ваших ног ранены, и шаги ранеными ногами замедлены! Вылечите их или хотя бы наложите шины!"
 
 /datum/status_effect/limp/proc/check_step(mob/whocares, OldLoc, Dir, forced)
 	if(!owner.client || !(owner.mobility_flags & MOBILITY_STAND) || !owner.has_gravity() || (owner.movement_type & FLYING) || forced)

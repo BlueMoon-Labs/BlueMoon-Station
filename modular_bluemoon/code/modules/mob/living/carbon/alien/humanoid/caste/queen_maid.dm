@@ -11,7 +11,7 @@
 
 /datum/action/maid
 	name = "Maidify"
-	desc = "Постоянно принимать девственный вид. Это невозможно отменить."
+	desc = "Навсегда принять облик горничной. Это невозможно отменить."
 	button_icon_state = "alien_queen_maidify"
 	check_flags = AB_CHECK_RESTRAINED|AB_CHECK_STUN|AB_CHECK_LYING|AB_CHECK_CONSCIOUS
 	background_icon_state = "bg_alien"

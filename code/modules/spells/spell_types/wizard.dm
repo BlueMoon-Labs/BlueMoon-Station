@@ -52,7 +52,7 @@
 
 /obj/effect/proc_holder/spell/targeted/smoke
 	name = "Smoke"
-	desc = "Это заклинание создает облако удушающего дыма в вашем месте и не требует облачения волшебника."
+	desc = "Это заклинание создаёт облако удушающего дыма там, где вы стоите, и не требует облачения волшебника."
 
 	school = "conjuration"
 	charge_max = 120
@@ -71,7 +71,7 @@
 
 /obj/effect/proc_holder/spell/targeted/smoke/lesser //Chaplain smoke book
 	name = "Smoke"
-	desc = "Это заклинание создает небольшое облако удушающего дыма в вашем месте."
+	desc = "Это заклинание создаёт небольшое облако удушающего дыма там, где вы стоите."
 
 	school = "conjuration"
 	charge_max = 360
@@ -176,7 +176,7 @@
 
 /obj/effect/proc_holder/spell/aoe_turf/conjure/construct
 	name = "Artificer"
-	desc = "Это заклинание создает конструкцию, которой могут управлять Тени."
+	desc = "Это заклинание создаёт конструкт, которым могут управлять тени."
 
 	school = "conjuration"
 	charge_max = 600
@@ -296,7 +296,7 @@
 
 /obj/effect/proc_holder/spell/targeted/sacred_flame
 	name = "Sacred Flame"
-	desc = "Делает всех вокруг более воспламеняемыми и поджигает себя."
+	desc = "Делает всех вокруг вас более воспламеняемыми и поджигает вас."
 	charge_max = 60
 	clothes_req = NONE
 	invocation = "FI'RAN DADISKO"
@@ -320,7 +320,7 @@
 
 /obj/effect/proc_holder/spell/targeted/conjure_item/spellpacket
 	name = "Thrown Lightning"
-	desc = "Выкованный из древнейших энергий, в вашей руке появится пакет чистой силы, известный как пакет заклинаний, который при броске оглушит цель."
+	desc = "В вашей руке появляется сотканный из потусторонней энергии сгусток чистой силы — пакет заклинания. При броске в цель он оглушает её."
 	clothes_req = SPELL_WIZARD_GARB
 	item_type = /obj/item/spellpacket/lightningbolt
 	charge_max = 10

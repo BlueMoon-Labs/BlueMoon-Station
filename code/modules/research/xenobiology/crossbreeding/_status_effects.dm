@@ -31,7 +31,7 @@
 
 /atom/movable/screen/alert/status_effect/slimeskin
 	name = "Adamantine Slimeskin"
-	desc = "Вы покрыты толстым ненейтоновым гелем."
+	desc = "Вы покрыты толстым слоем неньютоновского геля."
 	icon_state = "slime_stoneskin"
 
 /datum/status_effect/slimeskin
@@ -182,7 +182,7 @@
 
 /atom/movable/screen/alert/status_effect/clone_decay
 	name = "Clone Decay"
-	desc = "Вы просто конструкция и не можете поддерживать эту форму вечно. Если вы упадете, вы вернетесь в свое первоначальное тело."
+	desc = "Вы лишь конструкт и не можете поддерживать эту форму вечно. Если вы погибнете, то вернётесь в своё первоначальное тело."
 	icon_state = "slime_clonedecay"
 
 /datum/status_effect/slime_clone_decay
@@ -246,7 +246,7 @@
 
 /atom/movable/screen/alert/status_effect/bonechill
 	name = "Bonechilled"
-	desc = "Вы чувствуете дрожь в спине, услышав навязчивый шум костей. Вы будете двигаться медленнее и на некоторое время получите обморожение!"
+	desc = "Услышав зловещий стук костей, вы чувствуете, как по спине пробегает дрожь. Некоторое время вы будете двигаться медленнее и страдать от обморожения!"
 	icon_state = "bloodchill"
 
 /datum/status_effect/rebreathing
@@ -716,7 +716,7 @@
 		linked_alert.icon_state = "slime_bluespace_off"
 		return ..()
 	else
-		linked_alert.desc = "Стабилизированный экстракт блюспейса постарается перенаправить вас от вреда!"
+		linked_alert.desc = "Стабилизированный блюспейс-экстракт постарается переместить вас подальше от опасности!"
 		linked_alert.icon_state = "slime_bluespace_on"
 
 	if(healthcheck && (healthcheck - owner.health) > 5)

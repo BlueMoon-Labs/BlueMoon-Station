@@ -310,7 +310,7 @@
 
 /obj/machinery/button/door
 	name = "door button"
-	desc = "Дверной дистанционный выключатель."
+	desc = "Выключатель дистанционного управления дверью."
 	var/normaldoorcontrol = FALSE
 	var/specialfunctions = OPEN // Bitflag, see assembly file
 	/// Should linked blast doors toggle together based on the first door's state
@@ -371,7 +371,7 @@
 
 /obj/machinery/button/massdriver
 	name = "mass driver button"
-	desc = "Дистанционный переключатель управления для массового водителя."
+	desc = "Дистанционный переключатель управления электромагнитной катапультой."
 	icon_state = "launcher"
 	skin = "launcher"
 	device_type = /obj/item/assembly/control/massdriver
@@ -398,7 +398,7 @@
 
 /obj/machinery/button/flasher
 	name = "flasher button"
-	desc = "Дистанционный переключатель для навесного фонаря."
+	desc = "Дистанционный переключатель стационарной ослепляющей вспышки."
 	icon_state = "launcher"
 	skin = "launcher"
 	device_type = /obj/item/assembly/control/flasher
@@ -414,7 +414,7 @@
 
 /obj/machinery/button/electrochromatic
 	name = "smart glass control"
-	desc = "Органы управления связаны электрохроматическими окнами, оконными дверями и шлюзами со стеклянными панелями."
+	desc = "Управляет подключёнными электрохромными окнами, стеклянными дверями и шлюзами со стеклянными панелями."
 	device_type = /obj/item/assembly/control/electrochromatic
 
 /obj/item/wallframe/button

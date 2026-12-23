@@ -2,7 +2,7 @@
 /obj/structure/spider
 	name = "web"
 	icon = 'icons/effects/effects.dmi'
-	desc = "Он вязкий и липкий."
+	desc = "Волокнистая и липкая паутина."
 	anchored = TRUE
 	density = FALSE
 	max_integrity = 15

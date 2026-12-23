@@ -1,5 +1,5 @@
 /obj/structure/closet/crate/secure
-	desc = "Надежный ящик."
+	desc = "Запираемый ящик."
 	name = "secure crate"
 	icon_state = "securecrate"
 	secure = TRUE
@@ -42,17 +42,17 @@
 	qdel(src)
 
 /obj/structure/closet/crate/secure/weapon
-	desc = "Надежный ящик для оружия."
+	desc = "Запираемый ящик для оружия."
 	name = "weapons crate"
 	icon_state = "weaponcrate"
 
 /obj/structure/closet/crate/secure/plasma
-	desc = "Безопасный плазменный ящик."
+	desc = "Запираемый ящик для плазмы."
 	name = "plasma crate"
 	icon_state = "plasmacrate"
 
 /obj/structure/closet/crate/secure/gear
-	desc = "Надежный ящик для снаряжения."
+	desc = "Запираемый ящик для снаряжения."
 	name = "gear crate"
 	icon_state = "secgearcrate"
 
@@ -62,22 +62,22 @@
 	icon_state = "sovietcrate"
 
 /obj/structure/closet/crate/secure/hydroponics
-	desc = "Ящик с замком, нарисованный по схеме ботаников станции."
+	desc = "Запираемый ящик, окрашенный в цвета ботаников станции."
 	name = "secure hydroponics crate"
 	icon_state = "hydrosecurecrate"
 
 /obj/structure/closet/crate/secure/engineering
-	desc = "Ящик с замком, нарисованный по схеме инженеров станции."
+	desc = "Запираемый ящик, окрашенный в цвета инженеров станции."
 	name = "secure engineering crate"
 	icon_state = "engi_secure_crate"
 
 /obj/structure/closet/crate/secure/science
 	name = "secure science crate"
-	desc = "Ящик с замком, нарисованный по схеме ученых станции."
+	desc = "Запираемый ящик, окрашенный в цвета учёных станции."
 	icon_state = "scisecurecrate"
 
 /obj/structure/closet/crate/secure/medical
-	desc = "Надежный медицинский ящик."
+	desc = "Запираемый медицинский ящик."
 	name = "medical crate"
 	icon_state = "medical_secure_crate"
 

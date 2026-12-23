@@ -1,7 +1,7 @@
 ///it splits the reagents however you want. So you can "every 60 units, 45 goes left and 15 goes straight". The side direction is EAST, you can change this in the component
 /obj/machinery/plumbing/splitter
 	name = "Chemical Splitter"
-	desc = "Химический сплиттер для умной химической факторизации. Ожидает, пока не будет выполнен набор условий, а затем останавливает весь ввод и разделяет буфер равномерно или поровну на два канала."
+	desc = "Химический разделитель для продуманного распределения реагентов. Ожидает выполнения заданных условий, затем перекрывает подачу и распределяет содержимое буфера между двумя трубами поровну или в заданном соотношении."
 	icon_state = "splitter"
 	buffer = 100
 	density = FALSE

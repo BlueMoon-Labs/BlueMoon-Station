@@ -1,6 +1,6 @@
 /obj/structure/headpike
 	name = "spooky head on a spear"
-	desc = "Когда вы действительно хотите отправить сообщение."
+	desc = "Когда нужно, чтобы ваш намёк точно поняли."
 	icon = 'icons/obj/structures.dmi'
 	icon_state = "headpike"
 	density = FALSE

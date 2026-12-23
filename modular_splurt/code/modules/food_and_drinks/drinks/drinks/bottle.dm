@@ -23,7 +23,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/cum_rum
 	name = "NT Femboy Navy Cum Rum"
-	desc = "Не может быть женщин-партнеров на флоте! Получено с фембойских ферм NT."
+	desc = "На флоте не место женщинам! Произведено на фермах NT по сбору спермы фембоев."
 	icon = 'modular_splurt/icons/obj/drinks.dmi'
 	icon_state = "cum_rum"
 	volume = 100

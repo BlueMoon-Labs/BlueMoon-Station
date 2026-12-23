@@ -2,12 +2,12 @@
 
 /obj/structure/sign/departments/examroom
 	name = "\improper EXAM ROOM"
-	desc = "Указательный знак с надписью «ЭКЗАМЕННЫЙ КОМНАТ»."
+	desc = "Указатель с надписью «СМОТРОВОЙ КАБИНЕТ»."
 	icon_state = "examroom"
 
 /obj/structure/sign/departments/science			//These 3 have multiple types, just var-edit the icon_state to whatever one you want on the map
 	name = "\improper SCIENCE"
-	desc = "Знак, обозначающий территорию, где проводятся исследования и наука."
+	desc = "Табличка, обозначающая место проведения научных исследований."
 	icon_state = "science1"
 	is_editable = TRUE
 	sign_change_name = "Science"
@@ -40,7 +40,7 @@
 
 /obj/structure/sign/departments/custodian
 	name = "\improper CUSTODIAN"
-	desc = "Знак, обозначающий место, где работает сторож."
+	desc = "Табличка, обозначающая рабочее место уборщика."
 	icon_state = "custodian"
 
 /obj/structure/sign/departments/engineering

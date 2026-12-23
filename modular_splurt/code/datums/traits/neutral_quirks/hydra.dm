@@ -31,7 +31,7 @@
 
 /datum/action/innate/hydrareset
 	name = "Reset speech"
-	desc = "Вернитесь к разговору в целом."
+	desc = "Снова говорите от лица всех голов сразу."
 	icon_icon = 'icons/mob/actions/actions_minor_antag.dmi'
 	button_icon_state = "art_summon"
 

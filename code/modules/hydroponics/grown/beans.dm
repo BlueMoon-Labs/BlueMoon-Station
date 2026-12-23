@@ -20,7 +20,7 @@
 /obj/item/reagent_containers/food/snacks/grown/soybeans
 	seed = /obj/item/seeds/soya
 	name = "soybeans"
-	desc = "Это довольно банально, но ох, какие возможности..."
+	desc = "Довольно пресно, но ох, какие возможности..."
 	gender = PLURAL
 	icon_state = "soybeans"
 	filling_color = "#F0E68C"

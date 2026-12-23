@@ -444,7 +444,7 @@ GLOBAL_LIST_INIT(strippable_corgi_items, create_strippable_list(list(
 		icon_state = "old_corgi"
 		icon_living = "old_corgi"
 		icon_dead = "old_corgi_dead"
-		desc = "В преклонном возрасте [record_age] Йен уже не такой проворный, как раньше, но он всегда будет любимым корги HoP." //RIP
+		desc = "В преклонном возрасте [record_age] Ян уже не такой проворный, как раньше, но он всегда будет любимым корги главы персонала." //RIP
 		turns_per_move = 20
 		RemoveElement(/datum/element/mob_holder, held_icon)
 		AddElement(/datum/element/mob_holder, "old_corgi", inv_slots = mob_size <= MOB_SIZE_SMALL ? (ITEM_SLOT_HEAD | ITEM_SLOT_NECK) : NONE)
@@ -575,7 +575,7 @@ GLOBAL_LIST_INIT(strippable_corgi_items, create_strippable_list(list(
 
 /mob/living/simple_animal/pet/dog/corgi/narsie
 	name = "Nars-Ian"
-	desc = "Йа! Я!"
+	desc = "Йа! Йа!"
 	icon_state = "narsian"
 	icon_living = "narsian"
 	icon_dead = "narsian_dead"
@@ -682,7 +682,7 @@ GLOBAL_LIST_INIT(strippable_corgi_items, create_strippable_list(list(
 /mob/living/simple_animal/pet/dog/corgi/puppy/void		//Tribute to the corgis born in nullspace
 	name = "\improper void puppy"
 	real_name = "voidy"
-	desc = "Щенок корги, наделенный энергией глубокого космоса. Оно смотрит назад..."
+	desc = "Щенок корги, наделённый энергией глубокого космоса. Он смотрит на вас в ответ..."
 	icon_state = "void_puppy"
 	icon_living = "void_puppy"
 	icon_dead = "void_puppy_dead"

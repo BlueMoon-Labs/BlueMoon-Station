@@ -11,7 +11,7 @@ GLOBAL_LIST_EMPTY(ai_cores)
 	name = "\improper AI core"
 	icon = 'icons/mob/AI.dmi'
 	icon_state = "0"
-	desc = "Структура ядра искусственного интеллекта."
+	desc = "Каркас ядра искусственного интеллекта."
 	max_integrity = 500
 	var/state = 0
 	var/datum/ai_laws/laws

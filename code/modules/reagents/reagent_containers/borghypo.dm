@@ -10,7 +10,7 @@ Borg Hypospray
 */
 /obj/item/reagent_containers/borghypo
 	name = "cyborg hypospray"
-	desc = "Усовершенствованный химический синтезатор и система впрыска, предназначенная для тяжелого медицинского оборудования."
+	desc = "Усовершенствованный химический синтезатор с системой инъекций для мощного медицинского оборудования."
 	icon = 'icons/obj/syringe.dmi'
 	item_state = "hypo"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
@@ -174,7 +174,7 @@ Borg Hypospray
 
 /obj/item/reagent_containers/borghypo/syndicate
 	name = "syndicate cyborg hypospray"
-	desc = "Экспериментальная часть технологии Синдиката, используемая для производства мощных восстанавливающих нанитов, используемых для очень быстрого восстановления травм всех типов. Также метаболизирует йодид калия при радиационном отравлении и морфин при отравлении."
+	desc = "Экспериментальное устройство Синдиката, производящее мощные восстановительные наниты для быстрого лечения любых травм. Также синтезирует йодид калия против лучевой болезни и морфин для нападения."
 	icon_state = "borghypo_s"
 	charge_cost = 20
 	recharge_time = 2
@@ -187,7 +187,7 @@ Borg Shaker
 */
 /obj/item/reagent_containers/borghypo/borgshaker
 	name = "cyborg shaker"
-	desc = "Усовершенствованный синтезатор и микшер напитков."
+	desc = "Усовершенствованный синтезатор и смеситель напитков."
 	icon = 'icons/obj/drinks.dmi'
 	icon_state = "shaker"
 	possible_transfer_amounts = list(5,10,20)
@@ -240,7 +240,7 @@ Borg Shaker
 
 /obj/item/reagent_containers/borghypo/borgshaker/hacked
 	name = "cyborg shaker"
-	desc = "Будут смешивать напитки, которые сбивают их с толку."
+	desc = "Смешивает напитки, которые сразят наповал."
 	icon = 'icons/obj/drinks.dmi'
 	icon_state = "threemileislandglass"
 	possible_transfer_amounts = list(5,10,20)

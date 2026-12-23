@@ -4,7 +4,7 @@
 
 /obj/structure/table_frame/mushwood
 	name = "mushroom table frame"
-	desc = "Четыре деревянные ножки с четырьмя деревянными стержнями для деревянного стола. Вы могли бы легко пройти через это."
+	desc = "Четыре деревянные ножки и четыре перекладины, образующие каркас деревянного стола. Через него легко можно пройти."
 	icon = 'modular_splurt/icons/obj/structures.dmi'
 	icon_state = "table_frame_mushwood"
 	framestack = /obj/item/stack/sheet/mineral/wood/mushroom
@@ -36,7 +36,7 @@
 
 /obj/structure/table_frame/shadow_wood
 	name = "shadow wood frame"
-	desc = "Четыре деревянные ножки с четырьмя деревянными стержнями для деревянного стола. Вы могли бы легко пройти через это."
+	desc = "Четыре деревянные ножки и четыре перекладины, образующие каркас деревянного стола. Через него легко можно пройти."
 	icon = 'modular_splurt/icons/obj/structures.dmi'
 	icon_state = "table_frame_shadow"
 	framestack = /obj/item/stack/sheet/mineral/wood/shadow

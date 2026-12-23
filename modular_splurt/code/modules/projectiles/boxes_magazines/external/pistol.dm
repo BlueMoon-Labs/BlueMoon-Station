@@ -138,7 +138,7 @@
 
 /datum/design/e45/e45rubber
 	name = "Enforcer magazine (.45 Rubber)"
-	desc = "Магазин калибра .45 Rubber для Mk. 58 Инфорсер"
+	desc = "Магазин патронов .45 с резиновыми пулями для Mk. 58 Enforcer."
 	id = "e45_rubber"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1200)
@@ -146,7 +146,7 @@
 
 /datum/design/e45/e45lethal
 	name = "Enforcer magazine (.45 Lethal)"
-	desc = "Магазин калибра .45 Lethal для Mk. 58 Инфорсер"
+	desc = "Магазин боевых патронов .45 для Mk. 58 Enforcer."
 	id = "e45_lethal"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1600)
@@ -154,7 +154,7 @@
 
 /datum/design/e45/e45taser
 	name = "Enforcer magazine (.45 Taser)"
-	desc = "Магазин .45 Taser для Mk. 58 Инфорсер"
+	desc = "Магазин электрошоковых патронов .45 для Mk. 58 Enforcer."
 	id = "e45_taser"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1200, /datum/material/silver = 50)
@@ -172,7 +172,7 @@
 
 /datum/design/e45/hotshot
 	name = "Enforcer magazine (.45 Hotshot)"
-	desc = "Магазин калибра .45 Hotshot для Mk. 58 Инфорсер"
+	desc = "Магазин патронов .45 Hotshot для Mk. 58 Enforcer."
 	id = "e45_hot"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1200, /datum/material/plasma = 50)
@@ -180,7 +180,7 @@
 
 /datum/design/e45/hydra
 	name = "Enforcer magazine (.45 Hydra)"
-	desc = "Магазин .45 Hydra-Shock для Mk. 58 Инфорсер"
+	desc = "Магазин патронов .45 Hydra-Shock для Mk. 58 Enforcer."
 	id = "e45_hydra"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1500)
@@ -188,7 +188,7 @@
 
 /datum/design/e45/e45ion
 	name = "Enforcer magazine (.45 Ion)"
-	desc = "Магазин калибра .45 Ion для Mk. 58 Инфорсер"
+	desc = "Магазин ионных патронов .45 для Mk. 58 Enforcer."
 	id = "e45_ion"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1200, /datum/material/uranium = 50)
@@ -196,7 +196,7 @@
 
 /datum/design/e45/e45stun
 	name = "Enforcer magazine (.45 Stun)"
-	desc = "Магазин калибра .45 Stun для Mk. 58 Инфорсер"
+	desc = "Магазин оглушающих патронов .45 для Mk. 58 Enforcer."
 	id = "e45_stun"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1200, /datum/material/uranium = 50)
@@ -204,7 +204,7 @@
 
 /datum/design/e45/e45laser
 	name = "Enforcer magazine (.45 Laser)"
-	desc = "Магазин калибра .45 Laser для Mk. 58 Инфорсер"
+	desc = "Магазин лазерных патронов .45 для Mk. 58 Enforcer."
 	id = "e45_laser"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1200, /datum/material/uranium = 50, /datum/material/plasma = 50)

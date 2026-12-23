@@ -2,7 +2,7 @@
 
 /obj/structure/noticeboard
 	name = "notice board"
-	desc = "Доска для размещения важных объявлений. Он изготовлен из лучшей испанской пробки."
+	desc = "Доска для важных объявлений из лучшей испанской пробки."
 	icon = 'icons/obj/wallmounts.dmi'
 	icon_state = "noticeboard"
 	density = FALSE
@@ -131,7 +131,7 @@
 
 /obj/item/wallframe/noticeboard
 	name = "notice board"
-	desc = "Сейчас это скорее буфер обмена. Прикрепите к стене для использования."
+	desc = "Пока это скорее планшет для бумаг. Для использования прикрепите к стене."
 	icon = 'icons/obj/wallframe.dmi'
 	icon_state = "noticeboard"
 	pixel_shift = -32
@@ -165,12 +165,12 @@
 
 /obj/structure/noticeboard/hop
 	name = "Head of Personnel's Notice Board"
-	desc = "Важные уведомления от руководителя отдела кадров."
+	desc = "Важные объявления от главы персонала."
 	req_access = list(ACCESS_HOP)
 
 /obj/structure/noticeboard/ce
 	name = "Chief Engineer's Notice Board"
-	desc = "Важные замечания от главного инженера."
+	desc = "Важные объявления от старшего инженера."
 	req_access = list(ACCESS_CE)
 
 /obj/structure/noticeboard/hos
@@ -185,7 +185,7 @@
 
 /obj/structure/noticeboard/rd
 	name = "Research Director's Notice Board"
-	desc = "Важные замечания от директора по исследованиям."
+	desc = "Важные объявления от научного руководителя."
 	req_access = list(ACCESS_RD)
 
 /obj/structure/noticeboard/qm
@@ -195,7 +195,7 @@
 
 /obj/structure/noticeboard/staff
 	name = "Staff Notice Board"
-	desc = "Важные уведомления от руководителей персонала."
+	desc = "Важные объявления от глав отделов."
 	req_access = list(ACCESS_HEADS)
 
 #undef MAX_NOTICES

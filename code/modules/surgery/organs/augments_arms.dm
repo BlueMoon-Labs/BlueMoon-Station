@@ -1,6 +1,6 @@
 /obj/item/organ/cyberimp/arm
 	name = "arm-mounted implant"
-	desc = "Вы не должны этого видеть! Помогите администратору и сообщите об этом как о проблеме на github!"
+	desc = "Вы не должны этого видеть! Обратитесь к администратору и сообщите об ошибке на GitHub!"
 	zone = BODY_ZONE_R_ARM
 	organ_flags = ORGAN_SYNTHETIC
 	icon_state = "implant-toolkit"

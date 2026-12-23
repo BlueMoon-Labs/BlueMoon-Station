@@ -7,7 +7,7 @@
 
 /datum/action/cooldown/bloodsucker/targeted/tremere
 	name = "Tremere Gift"
-	desc = "Эксклюзивный подарок Тремеров."
+	desc = "Дар, доступный только Тремерам."
 	button_icon_state = "power_auspex"
 	background_icon_state = "tremere_power_off"
 	active_background_icon_state = "tremere_power_on"

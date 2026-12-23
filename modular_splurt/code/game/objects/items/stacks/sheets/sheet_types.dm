@@ -30,7 +30,7 @@ GLOBAL_LIST_INIT(micro_bricks_recipes, list( \
 
 /obj/item/stack/sheet/micro_bricks
 	name = "Micro Bricks"
-	desc = "нешипованная версия культовых кубиков для отдыха на станции с большими членами экипажа "
+	desc = "Версия культовых строительных кубиков без выступов, предназначенная для развлечения крупных членов экипажа станции. "
 	singular_name = "Micro Brick"
 	icon = 'modular_splurt/icons/obj/stack_objects.dmi'
 	icon_state = "SmallBucket"

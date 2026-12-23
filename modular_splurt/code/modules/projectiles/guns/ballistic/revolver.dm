@@ -18,7 +18,7 @@
 /obj/item/gun/ballistic/revolver/r22lr
 	name = "\improper .22 Revolver"
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
-	desc = "Дешевый револьвер .22LR. Молитесь, чтобы время соблюдалось."
+	desc = "Дешёвый револьвер .22LR. Молитесь, чтобы барабан и дальше вовремя совмещался со стволом."
 	icon_state = "22revolver"
 	mag_type = /obj/item/ammo_box/magazine/internal/cylinder/rev22lr
 	fire_sound = "sound/weapons/revolvershot2.ogg"
@@ -26,7 +26,7 @@
 /obj/item/gun/ballistic/revolver/r45l
 	name = "\improper .45 Long Revolver"
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
-	desc = "Дешевый длинный револьвер .45. Молитесь, чтобы время соблюдалось."
+	desc = "Дешёвый револьвер под патрон .45 Long. Молитесь, чтобы барабан и дальше вовремя совмещался со стволом."
 	icon_state = "45revolver"
 	mag_type = /obj/item/ammo_box/magazine/internal/cylinder/rev45l
 	obj_flags = UNIQUE_RENAME
@@ -44,7 +44,7 @@
 
 /obj/item/gunpart/revolver22cylinder
 	name = ".22 revolver cylinder"
-	desc = "цилиндр револьвера .22"
+	desc = "барабан револьвера .22"
 	icon_state = "22revolvercylinder"
 
 /datum/crafting_recipe/revolver22assemble
@@ -64,7 +64,7 @@
 
 /obj/item/gunpart/revolver45cylinder
 	name = ".45 revolver cylinder"
-	desc = "цилиндр револьвера .45"
+	desc = "барабан револьвера .45"
 	icon_state = "45revolvercylinder"
 
 /datum/crafting_recipe/revolver45assemble

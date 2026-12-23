@@ -7,7 +7,7 @@
 
 /obj/item/clothing/shoes/combat //basic syndicate combat boots for nuke ops and mob corpses
 	name = "Combat Boots"
-	desc = "Высокоскоростные боевые ботинки с низким сопротивлением."
+	desc = "Лёгкие и удобные боевые ботинки."
 	icon_state = "combat"
 	item_state = "jackboots"
 	lefthand_file = 'icons/mob/inhands/equipment/security_lefthand.dmi'
@@ -38,7 +38,7 @@
 
 /obj/item/clothing/shoes/combat/swat //overpowered boots for death squads
 	name = "\improper SWAT boots"
-	desc = "Высокоскоростные боевые ботинки без сопротивления."
+	desc = "Лёгкие боевые ботинки, совсем не стесняющие движений."
 	permeability_coefficient = 0.01
 	clothing_flags = NOSLIP | NOSLIP_ICE
 	armor_type = /datum/armor/shoe_swat
@@ -86,7 +86,7 @@
 
 /obj/item/clothing/shoes/galoshes/dry
 	name = "absorbent galoshes"
-	desc = "Пара оранжевых резиновых сапог, предназначенных для предотвращения скольжения на мокрой поверхности и одновременного ее сушки."
+	desc = "Пара оранжевых резиновых сапог, которые не дают поскользнуться на мокрой поверхности и заодно высушивают её."
 	icon_state = "galoshes_dry"
 
 /obj/item/clothing/shoes/sneakers/noslip
@@ -104,7 +104,7 @@
 	SEND_SIGNAL(t_loc, COMSIG_TURF_MAKE_DRY, TURF_WET_WATER, TRUE, INFINITY)
 
 /obj/item/clothing/shoes/clown_shoes
-	desc = "Стандартные клоунские туфли шутника. Блин, они огромные! Удерживая клавишу Ctrl, щелкните, чтобы переключить демпферы."
+	desc = "Стандартные клоунские туфли шутника. Блин, они огромные! Ctrl-клик включает или отключает подавление походки вразвалку."
 	name = "clown shoes"
 	icon_state = "clown_shoes"
 	slowdown = SHOES_SLOWDOWN+1
@@ -175,13 +175,13 @@
 
 /obj/item/clothing/shoes/jackboots/sec
 	name = "Security Jackboots"
-	desc = "НаноТрейзен-выпуск Боевые ботинки безопасности для боевых сценариев или боевых ситуаций. Все боевые действия, все время."
+	desc = "Штатные боевые ботинки СБ производства НаноТрейзен для боевых сценариев или боевых ситуаций. Сплошные боевые действия, без перерыва."
 	icon_state = "jackboots_sec"
 	armor_type = /datum/armor/shoe_sec// BLUEMOON ADD no armor = applying bare wound bonus. These boots now are between CBRN and MOPP
 
 /obj/item/clothing/shoes/jackboots/black
 	name = "dark jackboots"
-	desc = "НаноТрейзен-выпуск Боевые ботинки безопасности для боевых сценариев или боевых ситуаций. Они полностью черные."
+	desc = "Штатные боевые ботинки СБ производства НаноТрейзен для боевых сценариев или боевых ситуаций. Полностью чёрные."
 	icon_state = "blackjack"
 
 /obj/item/clothing/shoes/jackboots/alliance
@@ -210,7 +210,7 @@
 
 /obj/item/clothing/shoes/winterboots/ice_boots
 	name = "ice hiking boots"
-	desc = "Пара зимних ботинок со специальными ручками внизу, предназначенными для предотвращения скольжения на мерзлой поверхности."
+	desc = "Пара зимних ботинок со специальными зацепами на подошвах, не дающими поскользнуться на обледенелой поверхности."
 	icon_state = "iceboots"
 	item_state = "iceboots"
 	clothing_flags = NOSLIP_ICE
@@ -232,7 +232,7 @@
 
 /obj/item/clothing/shoes/workboots
 	name = "work boots"
-	desc = "НаноТрейзен-выпуск Инженерные рабочие ботинки на шнуровке для особо «синих воротничков»."
+	desc = "Штатные рабочие ботинки инженеров НаноТрейзен на шнуровке для настоящих работяг."
 	icon_state = "workboots"
 	lefthand_file = 'icons/mob/inhands/equipment/security_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/security_righthand.dmi'
@@ -244,7 +244,7 @@
 
 /obj/item/clothing/shoes/workboots/mining
 	name = "mining boots"
-	desc = "Горнодобывающие ботинки со стальным носком для горных работ в опасных условиях. Очень хорошо сохраняет пальцы ног неповрежденными."
+	desc = "Шахтёрские ботинки со стальными подносками для работы в опасных условиях. Отлично защищают пальцы ног от раздавливания."
 	icon_state = "explorer"
 	cold_protection = FEET|LEGS
 	min_cold_protection_temperature = SHOES_MIN_TEMP_PROTECT
@@ -452,24 +452,24 @@
 // kevin is into feet
 /obj/item/clothing/shoes/wraps
 	name = "gilded leg wraps"
-	desc = "Покрытия на лодыжки. У этих есть золотой дизайн."
+	desc = "Обмотки на лодыжки с золотым узором."
 	icon_state = "gildedcuffs"
 	body_parts_covered = FALSE
 	can_be_tied = FALSE
 
 /obj/item/clothing/shoes/wraps/silver
 	name = "silver leg wraps"
-	desc = "Покрытия на лодыжке. Изготовлен не из настоящего серебра."
+	desc = "Обмотки на лодыжки. Сделаны не из настоящего серебра."
 	icon_state = "silvergildedcuffs"
 
 /obj/item/clothing/shoes/wraps/red
 	name = "red leg wraps"
-	desc = "Покрытия на лодыжки. Покажите свой стиль с этими блестящими красными вещами!"
+	desc = "Обмотки на лодыжки. Продемонстрируйте свой стиль с этой блестящей красной парой!"
 	icon_state = "redcuffs"
 
 /obj/item/clothing/shoes/wraps/blue
 	name = "blue leg wraps"
-	desc = "Покрытия на лодыжки. Повесь десять, брат."
+	desc = "Обмотки на лодыжки. Лови волну, брат."
 	icon_state = "bluecuffs"
 
 /obj/item/clothing/shoes/cowboyboots
@@ -588,7 +588,7 @@
 
 /obj/item/bluespacerecharge
 	name = "bluespace crystal recharging device"
-	desc = "В него лениво воткнули маленькую ячейку с двумя зубцами. Похоже сделано для замены кристаллов в блюспейс устройствах."
+	desc = "Маленький энергоэлемент с кое-как воткнутыми в него двумя штырьками. Похоже, предназначен для замены кристаллов в блюспейс-устройствах."
 	icon = 'icons/obj/module.dmi'
 	icon_state = "bluespace_charge"
 	item_flags = NOBLUDGEON
@@ -616,7 +616,7 @@
 
 /obj/item/clothing/shoes/swagshoes
 	name = "swag shoes"
-	desc = "Они купили меня за мои пенки!"
+	desc = "Меня ограбили ради моих кроссовок!"
 	icon_state = "SwagShoes"
 	item_state = "SwagShoes"
 
@@ -670,7 +670,7 @@
 
 /obj/item/clothing/shoes/yakuza
 	name = "tojo clan shoes"
-	desc = "Стальной носок и устрашающий."
+	desc = "Устрашающие туфли со стальными подносками."
 	icon_state = "MajimaShoes"
 	item_state = "MajimaShoes_worn"
 	mutantrace_variation = STYLE_DIGITIGRADE
@@ -678,7 +678,7 @@
 
 /obj/item/clothing/shoes/jackbros
 	name = "frosty boots"
-	desc = "Когда ты подходишь к тарелке."
+	desc = "Когда пора выйти на биту и принять вызов."
 	icon_state = "JackFrostShoes"
 	item_state = "JackFrostShoes_worn"
 	mutantrace_variation = STYLE_DIGITIGRADE

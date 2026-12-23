@@ -4,7 +4,7 @@
 
 /obj/item/organ/cyberimp/arm/toolset/advanced
 	name = "advanced integrated toolset implant"
-	desc = "Очень продвинутая версия обычного имплантата с набором инструментов, содержит инопланетные вещи!"
+	desc = "Очень продвинутая версия обычного имплантата с набором инструментов. Внутри есть инопланетные инструменты!"
 // 	BLUEMOON COMMENTING OUT using own list of tools below
 //	contents = newlist(/obj/item/screwdriver/abductor,
 //						/obj/item/wrench/abductor,
@@ -35,7 +35,7 @@
 
 /obj/item/organ/cyberimp/arm/surgery/advanced
 	name = "advanced integrated surgical implant"
-	desc = "Очень продвинутая версия обычного хирургического имплантата, в которой есть инопланетные вещества!"
+	desc = "Очень продвинутая версия обычного хирургического имплантата. Внутри есть инопланетные инструменты!"
 	contents = newlist(/obj/item/surgical_drapes/advanced,
 						/obj/item/scalpel/alien,
 						/obj/item/hemostat/alien,

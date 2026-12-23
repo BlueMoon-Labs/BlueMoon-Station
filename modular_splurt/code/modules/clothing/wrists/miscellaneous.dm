@@ -1,7 +1,7 @@
 // Sprites by Keila
 /obj/item/clothing/wrists/armwarmer
 	name = "Arm Warmers"
-	desc = "Пара грелок для рук."
+	desc = "Пара тёплых нарукавников."
 	icon = 'modular_splurt/icons/obj/clothing/wrists.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/wrists.dmi'
 	icon_state = "armwarmer"
@@ -10,7 +10,7 @@
 
 /obj/item/clothing/wrists/armwarmer/long
 	name = "Long Arm Warmers"
-	desc = "Пара длинных грелок для рук."
+	desc = "Пара длинных тёплых нарукавников."
 	icon = 'modular_splurt/icons/obj/clothing/wrists.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/wrists.dmi'
 	icon_state = "armwarmer_long"
@@ -19,7 +19,7 @@
 
 /obj/item/clothing/wrists/armwarmer_striped
 	name = "Striped Arm Warmers"
-	desc = "Пара полосатых гетр."
+	desc = "Пара полосатых тёплых нарукавников."
 	icon = 'modular_splurt/icons/obj/clothing/wrists.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/wrists.dmi'
 	icon_state = "armwarmer_striped"
@@ -29,7 +29,7 @@
 
 /obj/item/clothing/wrists/armwarmer_striped/long
 	name = "Long Striped Arm Warmers"
-	desc = "Пара гетр в длинную полоску."
+	desc = "Пара длинных полосатых тёплых нарукавников."
 	icon = 'modular_splurt/icons/obj/clothing/wrists.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/wrists.dmi'
 	icon_state = "armwarmer_striped_long"

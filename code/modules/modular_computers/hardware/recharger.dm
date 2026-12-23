@@ -25,7 +25,7 @@
 
 /obj/item/computer_hardware/recharger/apc_recharger
 	name = "area power connector"
-	desc = "Устройство, которое заряжает по беспроводной сети подключенное устройство от ближайшей ЛКП."
+	desc = "Модуль беспроводной зарядки подключённого устройства от ближайшего ЛКП."
 	icon_state = "charger_APC"
 	w_class = WEIGHT_CLASS_SMALL // Can't be installed into tablets/PDAs
 

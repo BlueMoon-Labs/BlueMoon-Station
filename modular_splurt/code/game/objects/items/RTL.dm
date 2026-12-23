@@ -1,6 +1,6 @@
 /obj/item/rtl
 	name = "rapid tile layer"
-	desc = "Устройство, используемое для быстрого развертывания плиток."
+	desc = "Устройство для быстрой укладки напольной плитки."
 	icon = 'modular_splurt/icons/obj/tools.dmi'
 	icon_state = "rtl"
 	item_state = "rtl"

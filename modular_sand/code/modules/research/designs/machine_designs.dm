@@ -16,7 +16,7 @@
 
 /datum/design/mclunky_electronics
 	name = "Machine Design (McLunky Circuit Board)"
-	desc = "Теперь просто отдайте детали ботанику, и, возможно, они смогут создать для вас энергию!"
+	desc = "Теперь просто отдайте детали ботанику, и, возможно, он сможет вырабатывать для вас энергию!"
 	id = "mclunky_circuit_board"
 	build_type = AUTOLATHE | PROTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/glass = 2000)
@@ -52,7 +52,7 @@
 //BS miner
 /datum/design/board/bluespace_miner
 	name = "Machine Design (Bluespace Miner)"
-	desc = "Плата для блюспейса Miner."
+	desc = "Печатная плата блюспейс-добытчика."
 	id = "bluespace_miner"
 	build_path = /obj/item/circuitboard/machine/bluespace_miner
 	category = list("Production Machinery")

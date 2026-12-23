@@ -1,5 +1,5 @@
 /obj/item/gun/ballistic/automatic/sniper_rifle/sleepy
-	desc = "Подержанная снайперская винтовка калибра .50. Этот, похоже, способен стрелять только снотворными патронами."
+	desc = "Подержанная снайперская винтовка калибра .50. Похоже, она может стрелять только снотворными патронами."
 	mag_type = /obj/item/ammo_box/magazine/sniper_rounds/soporific
 
 /obj/item/gun/ballistic/automatic/wt550/wtrubber
@@ -123,7 +123,7 @@
 
 /obj/item/gun/ballistic/automatic/fal //Insert Ahoy qoute here
 	name = "Old FTU Rifle (.308)"
-	desc = "Правая рука Свободного профсоюза. "
+	desc = "Правая рука Союза свободной торговли. "
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	icon_state = "fnfal"
 	item_state = "fnfal"
@@ -184,7 +184,7 @@
 
 /obj/item/gun/ballistic/automatic/caelus
 	name = "AOD Caelus System"
-	desc = "Ручной пулемет «Область отрицания» Caelus — это ручной пулемет, разработанный Парадеусом в начале 2400-х годов, он до сих пор доказывает свою эффективность."
+	desc = "Ручной пулемёт подавления Caelus, разработанный Paradeus в начале 2400-х годов. Эффективен и по сей день."
 	icon = 'modular_splurt/icons/obj/guns/vhariik.dmi'
 	icon_state = "caelus"
 	item_state = "cael"
@@ -205,7 +205,7 @@
 
 /obj/item/gun/ballistic/automatic/kaijukill
 	name = "Kaiju SMG"
-	desc = "Пистолет-пулемет Кайдзю предназначен для убийства крупных существ и могущественных существ, таких как селезни."
+	desc = "Пистолет-пулемёт Kaiju предназначен для уничтожения крупных и могущественных существ, таких как драконы."
 	icon = 'modular_splurt/icons/obj/guns/vhariik4032.dmi'
 	icon_state = "kaiju"
 	item_state = "kaiju"
@@ -247,7 +247,7 @@
 
 /obj/item/gun/ballistic/automatic/smg22 //SWARM OF FUCKING BEES!
 	name = "Old FTU SMG (.22)"
-	desc = "Левое крыло Свободного профсоюза "
+	desc = "Левая рука Союза свободной торговли. "
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	icon_state = "smg22"
 	item_state = "shotgun"

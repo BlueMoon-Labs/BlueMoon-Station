@@ -107,7 +107,7 @@
 
 /obj/item/storage/belt/cowboy_holster
 	name = "Cowboy holster"
-	desc = "Кобура для ношения спидлоадеров и револьверов. ВНИМАНИЕ: только задиры."
+	desc = "Кобура для спидлоадеров и револьверов. ВНИМАНИЕ: только для крутых."
 	icon = 'modular_bluemoon/icons/obj/clothing/belts.dmi'
 	icon_state = "cowboy"
 	item_state = "utility"

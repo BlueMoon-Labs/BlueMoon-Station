@@ -14,7 +14,7 @@
 //Own stuff
 /obj/item/clothing/head/helmet/space/hardsuit/rd/hev
 	name = "HEV Suit helmet"
-	desc = "Шлем для опасной окружающей среды. Он плотно прилегает к костюму и имеет проекционный дисплей для исследователей. Фонарик кажется сломанным, что весьма кстати, учитывая, что он был сделан до начала тысячелетия."
+	desc = "Шлем для работы в опасной среде. Плотно прилегает к костюму и оснащён проекционным дисплеем для исследователей. Фонарик, похоже, сломан, что неудивительно: шлем изготовлен ещё до начала тысячелетия."
 	icon = 'modular_splurt/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/head_muzzled.dmi'
@@ -30,7 +30,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/rd/hev
 	name = "HEV Suit"
-	desc = "Опасный костюм. Он был разработан для защиты ученых от тупых травм, радиации и энергетических разрядов, которые могут вызвать или повлечь за собой опасные материалы. Подходит вам как перчатка. Автоматическая медицинская система, кажется, сломана... Они ждут тебя, Гордон. В испытательной камере."
+	desc = "Защитный костюм для опасной среды. Разработан для защиты учёных от тупых травм, радиации и энергетических разрядов, связанных с опасными материалами. Сидит как влитой. Автоматическая медицинская система, кажется, сломана... Тебя ждут, Гордон. В испытательной камере."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/suit_digi.dmi'
@@ -96,7 +96,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/shielded/goldenpa
 	name = "Nanotrasen Power Armor"
-	desc = "Усовершенствованная броня со встроенным энергетическим щитом, разработанная НаноТрейзен неизвестным способом. Он принадлежит лишь нескольким исключительным членам корпорации."
+	desc = "Усовершенствованная броня со встроенным энергетическим щитом, разработанная НаноТрейзен неизвестным способом. Принадлежит лишь немногим избранным сотрудникам корпорации."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/suit_digi.dmi'
@@ -212,7 +212,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/advancedpa
 	name = "Advanced Power Armor"
-	desc = "Усовершенствованная силовая броня. Вы уверены, что сюда практически невозможно проникнуть в ближнем бою."
+	desc = "Усовершенствованная силовая броня. Вы уверены, что её практически невозможно пробить в ближнем бою."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/suit_digi.dmi'
@@ -236,7 +236,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/advancedpahelmet
 	name = "Advanced Power Armor Helmet"
-	desc = "Усовершенствованная силовая броня. Вы уверены, что это практически непроницаемо в ближнем бою."
+	desc = "Усовершенствованная силовая броня. Вы уверены, что её практически невозможно пробить в ближнем бою."
 	icon = 'modular_splurt/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/head_muzzled.dmi'
@@ -251,7 +251,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/corpus
 	name = "Corpus Ranger Helmet"
-	desc = "В шлеме скафандра Корпуса рейнджеров есть фонарик!."
+	desc = "Шлем скафандра рейнджера Корпуса. Есть фонарик!"
 	icon = 'modular_splurt/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi'
 	icon_state = "hardsuit0-corpus"
@@ -264,7 +264,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/corpus
 	name = "Corpus Ranger Hardsuit"
-	desc = "Специально разработанный скафандр Корпуса, защищающий от космоса. Имеет энергетическую защиту, хотя с возрастом устройство немного пошатнулось."
+	desc = "Специально разработанный скафандр Корпуса для защиты в космосе. Оснащён энергетическим щитом, хотя с годами устройство стало работать немного хуже."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi'
 	icon_state = "hardsuit-corpus"

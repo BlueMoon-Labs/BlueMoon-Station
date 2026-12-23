@@ -62,12 +62,12 @@
 	throw_speed = 4 // red ones go faster (in this case, fast enough to embed!)
 
 /obj/item/pen/invisible
-	desc = "Это невидимый маркер."
+	desc = "Это маркер с невидимыми чернилами."
 	icon_state = "pen"
 	colour = "white"
 
 /obj/item/pen/fourcolor
-	desc = "Это модная четырехцветная ручка с черными чернилами."
+	desc = "Это модная четырёхцветная ручка. Выбран чёрный цвет."
 	name = "four-color pen"
 	colour = "black"
 
@@ -84,10 +84,10 @@
 		else
 			colour = "black"
 	to_chat(user, "<span class='notice'>\The [src] will now write in [colour].</span>")
-	desc = "Это необычная ручка с четырьмя чернилами, установленная на [colour]."
+	desc = "Это модная четырёхцветная ручка. Выбран цвет: [colour]."
 
 /obj/item/pen/fourcolor/ntr
-	desc = "Загон для настоящих бюрократических крыс. Оно стоит столько же, сколько крыло самолета, а выглядит роскошно."
+	desc = "Ручка для настоящих бюрократических крыс. Стоит как крыло самолёта и выглядит роскошно."
 	name = "luxurious Pen"
 	icon_state = "pen-fountain-ntr"
 	sharpness = SHARP_EDGED
@@ -110,7 +110,7 @@
 			colour = "black"
 			icon_state = "pen-fountain-ntr"
 	to_chat(user, "<span class='notice'>\The [src] will now write in [colour].</span>")
-	desc = "Загон для настоящих бюрократических крыс. Оно стоит столько же, сколько крыло самолета, и выглядит роскошно, установленное на [colour]."
+	desc = "Ручка для настоящих бюрократических крыс. Стоит как крыло самолёта и выглядит роскошно. Выбран цвет: [colour]."
 	embedding = list("embed_chance" = 75)
 
 /obj/item/pen/fourcolor/ntr/Initialize(mapload)
@@ -125,7 +125,7 @@
 
 /obj/item/pen/charcoal
 	name = "charcoal stylus"
-	desc = "Это просто деревянная палочка с спрессованным пеплом на конце. По крайней мере, он может писать."
+	desc = "Это просто деревянная палочка со спрессованным пеплом на конце. По крайней мере, ею можно писать."
 	icon_state = "pen-charcoal"
 	colour = "dimgray"
 	font = CHARCOAL_FONT
@@ -337,7 +337,7 @@
 
 /obj/item/pen/survival
 	name = "survival pen"
-	desc = "Эта ручка — новейшая портативная технология выживания. Она представляет собой миниатюрную алмазную кирку. Наблюдатели находят их очень желанными из-за их ромбовидной внешности."
+	desc = "Последнее слово в портативных технологиях выживания: ручка в виде миниатюрной алмазной кирки. Наблюдатели очень ценят такие ручки за их алмазную отделку."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "digging_pen"
 	item_state = "pen"

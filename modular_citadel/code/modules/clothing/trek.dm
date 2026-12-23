@@ -45,7 +45,7 @@
 
 /obj/item/clothing/suit/storage/trek/ds9/admiral // Only for adminuz
 	name = "Admiral Overcoat"
-	desc = "Специальное пальто Admirality, обеспечивающее модность и защиту флагманов."
+	desc = "Специальное пальто адмиралтейства, позволяющее высшим флотским офицерам выглядеть модно и оставаться защищёнными."
 	icon_state = "trek_ds9_coat_adm"
 	item_state = "trek_ds9_coat_adm"
 	permeability_coefficient = 0.01
@@ -57,7 +57,7 @@
 //For general use
 /obj/item/clothing/suit/storage/fluff/fedcoat
 	name = "Federation Uniform Jacket"
-	desc = "Форменная куртка из США. Установите фазеры на потрясающий уровень."
+	desc = "Форменная куртка Объединённой Федерации. Установить фазеры на сногсшибательность."
 	icon = 'modular_citadel/icons/obj/clothing/trek_item_icon.dmi'
 	mob_overlay_icon = 'modular_citadel/icons/mob/clothing/trek_mob_icon.dmi'
 	icon_state = "fedcoat"
@@ -140,7 +140,7 @@
 
 /obj/item/clothing/suit/storage/fluff/modernfedcoat
 	name = "Modern Federation Uniform Jacket"
-	desc = "Современный форменный пиджак из США."
+	desc = "Современный форменный пиджак Объединённой Федерации."
 	icon = 'modular_citadel/icons/obj/clothing/trek_item_icon.dmi'
 	mob_overlay_icon = 'modular_citadel/icons/mob/clothing/trek_mob_icon.dmi'
 	icon_state = "fedmodern"

@@ -1,6 +1,6 @@
 /obj/item/electropack
 	name = "electropack"
-	desc = "Танцуйте, мои обезьянки! ТАНЦУЙ!!!"
+	desc = "Танцуйте, мои обезьянки! ТАНЦУЙТЕ!!!"
 	icon = 'icons/obj/radio.dmi'
 	icon_state = "electropack0"
 	item_state = "electropack"
@@ -133,7 +133,7 @@
 
 /obj/item/electropack/shockcollar
 	name = "shock collar"
-	desc = "Усиленный металлический воротник. Кажется, спереди есть какая-то проводка. Странно.."
+	desc = "Усиленный металлический ошейник. Кажется, спереди есть какая-то проводка. Странно.."
 	icon = 'modular_citadel/icons/obj/clothing/cit_neck.dmi'
 	mob_overlay_icon = 'modular_citadel/icons/mob/citadel/neck.dmi'
 	icon_state = "shockcollar"

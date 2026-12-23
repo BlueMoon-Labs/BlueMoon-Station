@@ -21,7 +21,7 @@
 	status = ORGAN_ROBOTIC
 	filterToxins = FALSE
 	custom_materials = list(/datum/material/iron = HALF_SHEET_MATERIAL_AMOUNT, /datum/material/glass = HALF_SHEET_MATERIAL_AMOUNT)
-	desc = "Сборщик нанитов, который обрабатывает химические вещества и распределяет их среди нанитового роя."
+	desc = "Нанитовый сборщик, перерабатывающий химические вещества и распределяющий их по нанитовому рою."
 	organ_flags = ORGAN_SYNTHETIC | ORGAN_NANOMACHINE | ORGAN_UNREMOVABLE
 
 /obj/item/organ/liver/protean/Initialize(mapload)
@@ -51,7 +51,7 @@
 
 /obj/item/organ/stomach/protean
 	name = "refactory"
-	desc = "Чрезвычайно хрупкая фабрика, используемая для переработки материалов и создания большего количества нанитовой массы. Необходим для ремонта рухнувшего Протеана; его можно установить через панель обслуживания костюма или как орган."
+	desc = "Чрезвычайно хрупкая фабрика для переработки материалов и наращивания нанитовой массы. Необходима для восстановления коллапсировавшего протеана; её можно установить через панель обслуживания костюма или в качестве органа."
 	icon = PROTEAN_ORGAN_SPRITE
 	icon_state = "refactory"
 	status = ORGAN_ROBOTIC

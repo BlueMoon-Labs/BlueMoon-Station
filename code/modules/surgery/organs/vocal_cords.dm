@@ -626,7 +626,7 @@
 //Heavily modified voice of god code
 /obj/item/organ/vocal_cords/velvet
 	name = "Velvet chords"
-	desc = "Голос, раздаваемый из них, просто вызывает желание уйти в себя, заснуть и повиноваться."
+	desc = "Этот голос вызывает желание задремать, заснуть и повиноваться."
 	icon_state = "velvet_chords"
 	actions_types = list(/datum/action/item_action/organ_action/velvet)
 	spans = list("velvet")

@@ -13,7 +13,7 @@
 
 /obj/item/gun/ballistic/automatic/proto
 	name = "\improper Nanotrasen Saber SMG"
-	desc = "Прототип 9-мм пистолета-пулемета с трехзарядной очередью, получивший обозначение SABR. Имеет ствол с резьбой для глушителей."
+	desc = "Прототип 9-мм пистолета-пулемёта под обозначением SABR, стреляющий очередями по три патрона. Имеет ствол с резьбой для глушителей."
 	icon_state = "saber"
 	fire_sound = "sound/weapons/gunshot_smg_alt.ogg"
 	mag_type = /obj/item/ammo_box/magazine/smgm9mm

@@ -6,7 +6,7 @@
 
 /obj/item/gun/magic/staff/change
 	name = "staff of change"
-	desc = "Артефакт, выплескивающий заряды сверкающей энергии, заставляющие саму форму цели изменять свою форму."
+	desc = "Артефакт, извергающий заряды сверкающей энергии, которые преображают сам облик цели."
 	fire_sound = 'sound/magic/staff_change.ogg'
 	ammo_type = /obj/item/ammo_casing/magic/change
 	icon_state = "staffofchange"
@@ -14,7 +14,7 @@
 
 /obj/item/gun/magic/staff/animate
 	name = "staff of animation"
-	desc = "Артефакт, выплевывающий заряды жизненной силы, заставляющие объекты, на которые он попадает, оживляться и оживать! Эта магия не действует на машины."
+	desc = "Артефакт, извергающий заряды жизненной силы, которые одушевляют и оживляют поражённые предметы! Эта магия не действует на машины."
 	fire_sound = 'sound/magic/staff_animation.ogg'
 	ammo_type = /obj/item/ammo_casing/magic/animate
 	icon_state = "staffofanimation"
@@ -63,7 +63,7 @@
 
 /obj/item/gun/magic/staff/honk
 	name = "staff of the honkmother"
-	desc = "Посигнальте."
+	desc = "Хонк."
 	fire_sound = 'sound/items/airhorn.ogg'
 	ammo_type = /obj/item/ammo_casing/magic/honk
 	icon_state = "honker"
@@ -105,7 +105,7 @@
 
 /obj/item/gun/magic/staff/locker
 	name = "staff of the locker"
-	desc = "Артефакт, выпускающий изолирующие болты, выводящие из строя вашего врага."
+	desc = "Артефакт, выпускающий заряды, которые заключают врага в оболочку и обезвреживают его."
 	fire_sound = 'sound/magic/staff_change.ogg'
 	ammo_type = /obj/item/ammo_casing/magic/locker
 	icon_state = "locker"

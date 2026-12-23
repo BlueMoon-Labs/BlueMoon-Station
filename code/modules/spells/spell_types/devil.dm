@@ -22,7 +22,7 @@
 
 /obj/effect/proc_holder/spell/targeted/conjure_item/violin
 	item_type = /obj/item/instrument/violin/golden
-	desc = "Орудие дьявола.  Используйте это, чтобы вызвать/отменить призыв своей золотой скрипки."
+	desc = "Любимый музыкальный инструмент дьявола.  Призывает или убирает вашу золотую скрипку."
 	invocation_type = "whisper"
 	invocation = "I aint have this much fun since Georgia."
 	action_icon_state = "golden_violin"
@@ -40,7 +40,7 @@
 
 /obj/effect/proc_holder/spell/targeted/summon_contract
 	name = "Summon infernal contract"
-	desc = "Не заключайте контракт вручную, просто сделайте это с помощью волшебства."
+	desc = "Не составляйте контракт вручную — просто создайте его магией."
 	invocation_type = "whisper"
 	invocation = "Just sign on the dotted line."
 	include_user = 0
@@ -83,7 +83,7 @@
 
 /obj/effect/proc_holder/spell/targeted/recall_contract
 	name = "Recall Contract"
-	desc = "Верните неподписанный контракт в пустоту или призовите в руку уже созданный. Предотвращает засорение бумаги из-за отказов."
+	desc = "Верните неподписанный контракт в пустоту или призовите в руку уже созданный. Избавляет от бумажного мусора после отказов."
 	invocation_type = "whisper"
 	invocation = "Return to me..."
 	include_user = 1
@@ -146,7 +146,7 @@
 
 /obj/effect/proc_holder/spell/targeted/infernal_jaunt
 	name = "Infernal Jaunt"
-	desc = "Используйте адский огонь, чтобы прекратить существование."
+	desc = "Используйте адский огонь, чтобы покинуть материальный мир."
 	charge_max = 200
 	clothes_req = NONE
 	selection_type = "range"

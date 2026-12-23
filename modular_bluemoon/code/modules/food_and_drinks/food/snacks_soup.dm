@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/food/snacks/soup/satsuma_black
 	name = "Satsuma Black Soup"
-	desc = "Насыщенный, насыщенный суп из морепродуктов и лапши с Марса, в котором используются чернила кальмара, придающие сильный вкус моря."
+	desc = "Наваристый сытный суп из морепродуктов и лапши с Марса. Чернила кальмара придают ему выраженный морской вкус."
 	icon = 'modular_bluemoon/icons/obj/food/soupsalad.dmi'
 	icon_state = "satsuma_black"
 	// bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 11) - незнаю что сюда добавлять
@@ -96,7 +96,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/foxs_prize_soup
 	name = "fox's prize soup"
-	desc = "Первоначально основанный на классическом китайском супе из яичных капель, суп-приз лисы повторяет эту концепцию, добавляя абурааге и даси, создавая блюдо, которое действительно понравится любой голодной лисе."
+	desc = "Суп «Лисья награда» развивает идею классического китайского супа с яичными хлопьями: абурааге и даси превращают его в блюдо, которое порадует любую голодную лису."
 	icon = 'modular_bluemoon/icons/obj/food/soupsalad.dmi'
 	icon_state = "foxs_prize_soup"
 	tastes = list("egg" = 1, "chicken" = 1, "fried tofu" = 1, "umami broth" = 1)

@@ -115,7 +115,7 @@
 
 /obj/structure/bullsquidshot
 	name = "Ball of ooze"
-	desc = "Плавающий пузырь, содержащий яд прыгунов. Содержание находится под удивительным давлением."
+	desc = "Парящий пузырь с ядом прыгунов. Содержимое находится под на удивление высоким давлением."
 	icon = 'icons/obj/projectiles.dmi'
 	icon_state = "declone"
 	max_integrity = 10

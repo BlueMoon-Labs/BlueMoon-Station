@@ -92,7 +92,7 @@
 	if(icon_state == "pocketwatch")
 		icon_state = "pocketwatch_closed"
 		item_state = "pocketwatch_closed"
-		desc = "Изысканные карманные часы с очаровательной золотой гравировкой. Однако он закрыт, и вы не можете видеть его лицо."
+		desc = "Изысканные карманные часы с завораживающей золотой гравировкой. Однако крышка закрыта и циферблата не видно."
 		closed = TRUE
 		return
 	//Open it

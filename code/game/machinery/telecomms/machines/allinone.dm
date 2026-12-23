@@ -6,7 +6,7 @@
 /obj/machinery/telecomms/allinone
 	name = "telecommunications mainframe"
 	icon_state = "comm_server"
-	desc = "Компактная машина, используемая для обработки портативных подкосмических телекоммуникаций."
+	desc = "Компактная переносная машина для обработки подпространственной телекоммуникационной связи."
 	density = TRUE
 	use_power = NO_POWER_USE
 	idle_power_usage = 0

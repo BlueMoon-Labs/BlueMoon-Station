@@ -79,7 +79,7 @@
 /obj/item/reagent_containers/food/snacks/grown/whitebeet
 	seed = /obj/item/seeds/whitebeet
 	name = "white-beet"
-	desc = "Вы не можете победить белую свеклу."
+	desc = "Белой свёкле нет равных."
 	icon_state = "whitebeet"
 	filling_color = "#F4A460"
 	bitesize_mod = 2
@@ -105,7 +105,7 @@
 /obj/item/reagent_containers/food/snacks/grown/redbeet
 	seed = /obj/item/seeds/redbeet
 	name = "red beet"
-	desc = "Вы не можете победить красную свеклу."
+	desc = "Красной свёкле нет равных."
 	icon_state = "redbeet"
 	bitesize_mod = 2
 	foodtype = VEGETABLES

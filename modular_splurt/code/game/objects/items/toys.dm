@@ -5,7 +5,7 @@
 	name = "toy Savannah-Ivanov"
 	icon = 'modular_splurt/icons/obj/toy.dmi'
 	icon_state = "savannahivanovtoy"
-	desc = "Фигурка мини-механика! Соберите их все! 13/12."
+	desc = "Фигурка мини-меха! Соберите их все! 13/12."
 
 /obj/item/toy/figure/assistant/imaginary_friend
 	name = "imaginary friend action figure"
@@ -41,7 +41,7 @@
 
 	// Set flavor text
 	name = "generic action figure"
-	desc = "It\'s просто нормальная игрушка."
+	desc = "Это просто обычная игрушка."
 
 /obj/item/toy/beach_ball
 	var/obj/item/vibrator

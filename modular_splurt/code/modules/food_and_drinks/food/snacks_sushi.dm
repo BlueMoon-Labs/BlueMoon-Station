@@ -27,7 +27,7 @@
 
 /obj/item/reagent_containers/food/snacks/meat_poke
 	name = "meat poke"
-	desc = "Простой поке, рис внизу, овощи и мясо сверху. Перед едой следует перемешать."
+	desc = "Простое поке: рис снизу, овощи и мясо сверху. Перед едой следует перемешать."
 	icon = 'modular_splurt/icons/obj/food/soupsalad.dmi'
 	icon_state = "pokemeat"
 	list_reagents = list(
@@ -41,7 +41,7 @@
 
 /obj/item/reagent_containers/food/snacks/fish_poke
 	name = "fish poke"
-	desc = "Простой тычок, рис внизу, овощи и рыба сверху. Перед едой следует перемешать."
+	desc = "Простое поке: рис снизу, овощи и рыба сверху. Перед едой следует перемешать."
 	icon = 'modular_splurt/icons/obj/food/soupsalad.dmi'
 	icon_state = "pokefish"
 	list_reagents = list(
@@ -55,7 +55,7 @@
 
 /obj/item/reagent_containers/food/snacks/sushi_feline
 	name = "neko roll"
-	desc = "Милый суши-ролл в форме кошачьей мордочки. Почти слишком восхитительно, чтобы есть."
+	desc = "Милый суши-ролл в форме кошачьей мордочки. Такой очаровательный, что даже жалко есть."
 	icon = 'modular_splurt/icons/obj/food/sushi.dmi'
 	icon_state = "nekoroll"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 2)
@@ -69,7 +69,7 @@
 
 /obj/item/reagent_containers/food/snacks/sushi_feline/nekobara
 	name = "nekobara roll"
-	desc = "Горсть риса с грубой кошачьей мордой. Еще у него рыбный запах."
+	desc = "Горсть риса с неумело изображённой кошачьей мордочкой. Ещё и пахнет рыбой."
 	icon_state = "bignekoroll"
 	list_reagents = list(
 		/datum/reagent/consumable/nutriment = 5,

@@ -54,7 +54,7 @@ Contains:
 //NEW SWAT suit
 /obj/item/clothing/suit/space/swat
 	name = "MK.I SWAT Suit"
-	desc = "Тактический скафандр, впервые разработанный совместными усилиями несуществующей IS-ERI и НаноТрейзен в 20XX году для военных космических операций. Это проверенная и верная рабочая лошадка, с ней очень сложно передвигаться, но она обеспечивает надежную защиту от всех угроз!"
+	desc = "Тактический скафандр, впервые разработанный совместными усилиями ныне не существующей IS-ERI и НаноТрейзен в 20XX году для военных операций в космосе. Проверенная рабочая лошадка: в нём очень сложно передвигаться, зато он обеспечивает надёжную защиту от всех угроз!"
 	icon_state = "heavy"
 	item_state = "swat_suit"
 	tail_state = "atmos"
@@ -80,7 +80,7 @@ Contains:
 //Commander
 /obj/item/clothing/suit/space/swat/command
 	name = "Emergency Response Team commander Armor"
-	desc = "Комплект брони командира отряда экстренного реагирования НаноТрейзен. Имеет синие блики."
+	desc = "Комплект брони командира отряда экстренного реагирования НаноТрейзен. С синими вставками."
 	icon_state = "ertarmor_cmd"
 	item_state = "armor"
 	slowdown = 0
@@ -90,7 +90,7 @@ Contains:
 //Security
 /obj/item/clothing/suit/space/swat/security
 	name = "Emergency Response Team security Armor"
-	desc = "Комплект брони сотрудников службы экстренного реагирования НаноТрейзен. Имеет красные блики."
+	desc = "Комплект брони бойцов службы безопасности отряда экстренного реагирования НаноТрейзен. С красными вставками."
 	icon_state = "ertarmor_sec"
 	slowdown = 0
 	flags_inv = HIDEGLOVES|HIDESHOES|HIDETAIL
@@ -99,7 +99,7 @@ Contains:
 //Engineer
 /obj/item/clothing/suit/space/swat/engineer
 	name = "Emergency Response Team engineer Armor"
-	desc = "Комплект брони инженеров отряда экстренного реагирования НаноТрейзен. Имеет оранжевые блики."
+	desc = "Комплект брони инженеров отряда экстренного реагирования НаноТрейзен. С оранжевыми вставками."
 	icon_state = "ertarmor_eng"
 	slowdown = 0
 	flags_inv = HIDEGLOVES|HIDESHOES|HIDETAIL
@@ -108,7 +108,7 @@ Contains:
 //Medical
 /obj/item/clothing/suit/space/swat/medical
 	name = "Emergency Response Team medical Armor"
-	desc = "Комплект брони, который носят медики бригады экстренного реагирования НаноТрейзен. Имеет красные и белые блики."
+	desc = "Комплект брони медиков отряда экстренного реагирования НаноТрейзен. С красными и белыми вставками."
 	icon_state = "ertarmor_med"
 	slowdown = 0
 	flags_inv = HIDEGLOVES|HIDESHOES|HIDETAIL
@@ -118,7 +118,7 @@ Contains:
 //Janitorial
 /obj/item/clothing/suit/space/swat/janitor
 	name = "Emergency Response Team janitor Armor"
-	desc = "Комплект брони, который носят санитары отряда экстренного реагирования НаноТрейзен. Имеет красные и белые блики."
+	desc = "Комплект брони уборщиков отряда экстренного реагирования НаноТрейзен. С красными и белыми вставками."
 	icon_state = "ertarmor_jan"
 	slowdown = 0
 	flags_inv = HIDEGLOVES|HIDESHOES|HIDETAIL
@@ -139,7 +139,7 @@ Contains:
 
 /obj/item/clothing/suit/space/officer
 	name = "officer's jacket"
-	desc = "Бронированная непромокаемая куртка, используемая в специальных операциях."
+	desc = "Бронированная куртка для специальных операций, пригодная для открытого космоса."
 	icon_state = "greydet"
 	item_state = "greydet"
 	blood_overlay_type = "coat"
@@ -185,7 +185,7 @@ Contains:
 
 /obj/item/clothing/head/helmet/space/nasavoid/old
 	name = "Engineering Void Helmet"
-	desc = "Инженерный темно-красный шлем скафандра «ЦентКом». Несмотря на то, что он старый и пыльный, он все равно выполняет свою работу."
+	desc = "Тёмно-красный шлем инженерного скафандра ЦентКома. Старый и пыльный, но всё ещё справляется со своей задачей."
 	icon_state = "void"
 	item_state = "void"
 
@@ -194,7 +194,7 @@ Contains:
 	icon_state = "void"
 	item_state = "void"
 	tail_state = "ert-security"
-	desc = "Инженерный темно-красный скафандр «ЦентКом». Возраст ухудшил качество костюма, в котором трудно передвигаться."
+	desc = "Тёмно-красный инженерный скафандр ЦентКома. От старости пришёл в негодность настолько, что в нём трудно передвигаться."
 	slowdown = 4
 	allowed = list(/obj/item/flashlight, /obj/item/tank/internals, /obj/item/multitool)
 
@@ -221,7 +221,7 @@ Contains:
 	//Space pirate outfit
 /obj/item/clothing/head/helmet/space/pirate
 	name = "royal tricorne"
-	desc = "Толстый, защищенный от космоса треуголка от королевской космической королевы. Он покрыт слоем светоотражающего кевлара."
+	desc = "Плотная треуголка Космической Королевы, пригодная для открытого космоса. Подбита слоем отражающего кевлара."
 	icon_state = "pirate"
 	item_state = "pirate"
 	armor_type = /datum/armor/pirate
@@ -233,14 +233,14 @@ Contains:
 
 /obj/item/clothing/head/helmet/space/pirate/bandana
 	name = "royal bandana"
-	desc = "Непроницаемая бандана из светоотражающего кевлара."
+	desc = "Пригодная для открытого космоса бандана из отражающего кевлара."
 	icon_state = "bandana"
 	item_state = "bandana"
 	mutantrace_variation = NONE
 
 /obj/item/clothing/suit/space/pirate
 	name = "royal waistcoat "
-	desc = "Королевский непромокаемый жилет. Внутри он покрыт светоотражающим кевларом."
+	desc = "Королевский жилет, пригодный для открытого космоса. Подбит отражающим кевларом."
 	icon_state = "pirate"
 	item_state = "pirate"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -269,7 +269,7 @@ Contains:
 	//Emergency Response Team suits
 /obj/item/clothing/head/helmet/space/hardsuit/ert
 	name = "Emergency Response Unit Helmet"
-	desc = "Стандартный командный шлем для ERT."
+	desc = "Штатный командирский шлем ОБР."
 	icon_state = "hardsuit0-ert_commander"
 	item_state = "hardsuit0-ert_commander"
 	hardsuit_type = "ert_commander"
@@ -288,7 +288,7 @@ Contains:
 /obj/item/clothing/suit/space/hardsuit/ert
 	rig_superheavy_pull_slowdown = 0.75
 	name = "Emergency Response Team suit"
-	desc = "Стандартный командный костюм для ERT. Усиленная рама помогает перемещать тяжелые раненые и оборудование."
+	desc = "Штатный командирский скафандр ОБР. Усиленный каркас помогает переносить тяжёлых раненых и оборудование."
 	icon_state = "ert_command"
 	item_state = "ert_command"
 	tail_state = "ert-commander"
@@ -306,7 +306,7 @@ Contains:
 
 	//ERT Security
 /obj/item/clothing/head/helmet/space/hardsuit/ert/sec
-	desc = "Стандартный защитный шлем для ERT."
+	desc = "Штатный шлем бойца службы безопасности ОБР."
 	icon_state = "hardsuit0-ert_security"
 	item_state = "hardsuit0-ert_security"
 	hardsuit_type = "ert_security"
@@ -314,7 +314,7 @@ Contains:
 /obj/item/clothing/suit/space/hardsuit/ert/sec
 	rig_superheavy_pull_slowdown = 1.5
 	rig_bulwark = TRUE
-	desc = "Стандартный охранный костюм для ERT. Стабилизирующая рама удерживает владельца во время физических столкновений и помогает перемещать тяжелых задержанных."
+	desc = "Штатный скафандр бойца службы безопасности ОБР. Стабилизирующий каркас помогает владельцу сохранять устойчивость в рукопашных схватках и перемещать тяжёлых задержанных."
 	icon_state = "ert_security"
 	item_state = "ert_security"
 	tail_state = "ert-security"
@@ -322,7 +322,7 @@ Contains:
 
 	//ERT Engineering
 /obj/item/clothing/head/helmet/space/hardsuit/ert/engi
-	desc = "Стандартный шлем инженера для ERT."
+	desc = "Штатный шлем инженера ОБР."
 	icon_state = "hardsuit0-ert_engineer"
 	item_state = "hardsuit0-ert_engineer"
 	hardsuit_type = "ert_engineer"
@@ -331,7 +331,7 @@ Contains:
 /obj/item/clothing/suit/space/hardsuit/ert/engi
 	rig_water_grip = TRUE
 	rig_superheavy_pull_slowdown = 0.75
-	desc = "Стандартный костюм инженера для ERT. Усиленные шарниры, захватывающие подошвы и крепления для инструментов помогают при экстренном ремонте."
+	desc = "Штатный скафандр инженера ОБР. Усиленные шарниры, цепкие подошвы и крепления для инструментов помогают при экстренном ремонте."
 	icon_state = "ert_engineer"
 	item_state = "ert_engineer"
 	tail_state = "ert-engineer"
@@ -343,7 +343,7 @@ Contains:
 	//ERT Medical
 /obj/item/clothing/head/helmet/space/hardsuit/ert/med
 	equip_delay_other = 30
-	desc = "Стандартный медицинский шлем для скорой медицинской помощи."
+	desc = "Штатный шлем медика ОБР."
 	icon_state = "hardsuit0-ert_medical"
 	item_state = "hardsuit0-ert_medical"
 	hardsuit_type = "ert_medical"
@@ -352,7 +352,7 @@ Contains:
 	equip_delay_other = 30
 	rig_patient_transport = TRUE
 	rig_superheavy_pull_slowdown = 0
-	desc = "Стандартный медицинский костюм для скорой медицинской помощи. Несущие нагрузку сервоприводы и быстроразъемные фитинги облегчают эвакуацию пострадавших."
+	desc = "Штатный скафандр медика ОБР. Принимающие нагрузку сервоприводы и быстроразъёмные крепления облегчают эвакуацию пострадавших."
 	icon_state = "ert_medical"
 	item_state = "ert_medical"
 	tail_state = "ert-medical"
@@ -377,7 +377,7 @@ Contains:
 
 /obj/item/clothing/head/helmet/space/hardsuit/ert/alert
 	name = "Emergency Response Unit Helmet"
-	desc = "Командирский шлем красного цвета для ERT. Этот более бронирован, чем его стандартная версия."
+	desc = "Командирский шлем ОБР для красного уровня угрозы. Бронирован лучше стандартной версии."
 	icon_state = "hardsuit0-ert_commander-alert"
 	item_state = "hardsuit0-ert_commander-alert"
 	hardsuit_type = "ert_commander-alert"
@@ -391,7 +391,7 @@ Contains:
 /obj/item/clothing/suit/space/hardsuit/ert/alert
 	rig_superheavy_pull_slowdown = 0.75
 	name = "Emergency Response Team suit"
-	desc = "Командный костюм красного цвета для ERT. Этот более бронирован, чем его стандартная версия. Усиленная рама помогает перемещать тяжелые раненые и оборудование."
+	desc = "Командирский скафандр ОБР для красного уровня угрозы. Бронирован лучше стандартной версии. Усиленный каркас помогает переносить тяжёлых раненых и оборудование."
 	icon_state = "ert_command-alert"
 	item_state = "ert_command-alert"
 	tail_state = "ert-alert"
@@ -406,7 +406,7 @@ Contains:
 
 	//ERT Security
 /obj/item/clothing/head/helmet/space/hardsuit/ert/alert/sec
-	desc = "Шлем безопасности Red Alert для ERT. Этот более бронирован, чем его стандартная версия."
+	desc = "Шлем бойца службы безопасности ОБР для красного уровня угрозы. Бронирован лучше стандартной версии."
 	icon_state = "hardsuit0-ert_security-alert"
 	item_state = "hardsuit0-ert_security-alert"
 	hardsuit_type = "ert_security-alert"
@@ -414,7 +414,7 @@ Contains:
 /obj/item/clothing/suit/space/hardsuit/ert/alert/sec
 	rig_superheavy_pull_slowdown = 0.75
 	rig_bulwark = TRUE
-	desc = "Костюм безопасности Red Alert для ERT. Этот более бронирован, чем его стандартная версия. Стабилизирующая рама удерживает владельца во время физических столкновений и помогает перемещать тяжелых задержанных."
+	desc = "Скафандр бойца службы безопасности ОБР для красного уровня угрозы. Бронирован лучше стандартной версии. Стабилизирующий каркас помогает владельцу сохранять устойчивость в рукопашных схватках и перемещать тяжёлых задержанных."
 	icon_state = "ert_security-alert"
 	item_state = "ert_security-alert"
 	tail_state = "ert-alert"
@@ -422,7 +422,7 @@ Contains:
 
 	//ERT Engineering
 /obj/item/clothing/head/helmet/space/hardsuit/ert/alert/engi
-	desc = "Шлем инженера Red Alert для ERT. Этот более бронирован, чем его стандартная версия."
+	desc = "Шлем инженера ОБР для красного уровня угрозы. Бронирован лучше стандартной версии."
 	icon_state = "hardsuit0-ert_engineer-alert"
 	item_state = "hardsuit0-ert_engineer-alert"
 	hardsuit_type = "ert_engineer-alert"
@@ -430,7 +430,7 @@ Contains:
 /obj/item/clothing/suit/space/hardsuit/ert/alert/engi
 	rig_water_grip = TRUE
 	rig_superheavy_pull_slowdown = 0.75
-	desc = "Костюм инженера красного цвета для ERT. Этот более бронирован, чем его стандартная версия. Усиленные шарниры, захватывающие подошвы и крепления для инструментов помогают при экстренном ремонте."
+	desc = "Скафандр инженера ОБР для красного уровня угрозы. Бронирован лучше стандартной версии. Усиленные шарниры, цепкие подошвы и крепления для инструментов помогают при экстренном ремонте."
 	icon_state = "ert_engineer-alert"
 	item_state = "ert_engineer-alert"
 	tail_state = "ert-alert"
@@ -440,7 +440,7 @@ Contains:
 	//ERT Medical
 /obj/item/clothing/head/helmet/space/hardsuit/ert/alert/med
 	equip_delay_other = 30
-	desc = "Медицинский шлем Red Alert для скорой помощи. Этот более бронирован, чем его стандартная версия."
+	desc = "Шлем медика ОБР для красного уровня угрозы. Бронирован лучше стандартной версии."
 	icon_state = "hardsuit0-ert_medical-alert"
 	item_state = "hardsuit0-ert_medical-alert"
 	hardsuit_type = "ert_medical-alert"
@@ -449,7 +449,7 @@ Contains:
 	equip_delay_other = 30
 	rig_patient_transport = TRUE
 	rig_superheavy_pull_slowdown = 0
-	desc = "Медицинский костюм Red Alert для скорой помощи. Этот более бронирован, чем его стандартная версия. Несущие нагрузку сервоприводы и быстроразъемные фитинги облегчают эвакуацию пострадавших."
+	desc = "Скафандр медика ОБР для красного уровня угрозы. Бронирован лучше стандартной версии. Принимающие нагрузку сервоприводы и быстроразъёмные крепления облегчают эвакуацию пострадавших."
 	icon_state = "ert_medical-alert"
 	item_state = "ert_medical-alert"
 	tail_state = "ert-alert"
@@ -475,7 +475,7 @@ Contains:
 //Radiation
 /obj/item/clothing/head/helmet/space/rad
 	name = "radiation voidsuit helmet"
-	desc = "Специальный шлем, защищающий от радиации и космоса. Больше ничего, к сожалению."
+	desc = "Специальный шлем, защищающий от радиации и открытого космоса. К сожалению, от остального почти не защищает."
 	icon_state = "cespace_helmet"
 	item_state = "nothing"
 	armor_type = /datum/armor/rad
@@ -485,7 +485,7 @@ Contains:
 
 /obj/item/clothing/suit/space/rad
 	name = "radiation voidsuit"
-	desc = "Специальный костюм, защищающий от радиации и космоса. Больше ничего, к сожалению."
+	desc = "Специальный костюм, защищающий от радиации и открытого космоса. К сожалению, от остального почти не защищает."
 	icon_state = "hardsuit-rad"
 	item_state = "nothing"
 	tail_state = "ert-engineer"
@@ -586,7 +586,7 @@ Contains:
 
 /obj/item/clothing/suit/space/hardsuit/carp
 	name = "carp space suit"
-	desc = "Утончающий образец сомнительной космической карповой технологии. Магия карпа позволяет вам свободно перемещаться в пустоте."
+	desc = "Стройнящее изделие сомнительных технологий космических карпов. Карпья магия позволяет свободно ходить в пустоте."
 	icon_state = "carp_suit"
 	item_state = "space_suit_syndicate"
 	tail_state = "carp"
@@ -693,7 +693,7 @@ Contains:
 	rig_bulwark = TRUE
 	rig_superheavy_pull_slowdown = 1.5
 	name = "champion's hardsuit"
-	desc = "Голоса эхом доносятся из скафандра, сводя пользователя с ума. Жесткий зачарованный каркас удерживает владельца и придает силы при переноске тяжелых грузов."
+	desc = "Голоса эхом доносятся из скафандра, сводя владельца с ума. Жёсткий зачарованный каркас придаёт ему устойчивость и силы для переноски тяжёлых грузов."
 	icon_state = "hardsuit-beserker"
 	item_state = "hardsuit-beserker"
 	tail_state = "syndicate-blood"
@@ -702,7 +702,7 @@ Contains:
 
 /obj/item/clothing/head/helmet/space/hardsuit/ert/paranormal/beserker
 	name = "champion's helmet"
-	desc = "Достаточно взглянуть в глаза шлема, чтобы запечатлеть проклятие."
+	desc = "Достаточно взглянуть в глаза шлема, чтобы обречь себя на вечные муки."
 	icon_state = "hardsuit0-beserker"
 	item_state = "hardsuit0-beserker"
 
@@ -716,13 +716,13 @@ Contains:
 	charges = 6
 
 /obj/item/clothing/head/helmet/space/hardsuit/ert/paranormal/beserker/old
-	desc = "Достаточно взглянуть в глаза шлема, чтобы запечатлеть проклятие. Этот изрядно потрепан в боях, но все равно внушает страх."
+	desc = "Достаточно взглянуть в глаза шлема, чтобы обречь себя на вечные муки. Этот изрядно потрёпан в боях, но всё равно внушает страх."
 	armor_type = /datum/armor/paranormal_damaged
 	charges = 6
 
 /obj/item/clothing/head/helmet/space/fragile
 	name = "emergency space helmet"
-	desc = "Громоздкий воздухонепроницаемый шлем, предназначенный для защиты пользователя в чрезвычайных ситуациях. Выглядит не очень долговечно."
+	desc = "Громоздкий герметичный шлем для защиты владельца в чрезвычайных ситуациях. Выглядит не очень прочным."
 	icon_state = "syndicate-helm-orange"
 	item_state = "syndicate-helm-orange"
 	armor_type = /datum/armor/fragile
@@ -730,7 +730,7 @@ Contains:
 
 /obj/item/clothing/suit/space/fragile
 	name = "emergency space suit"
-	desc = "Громоздкий воздухонепроницаемый костюм, предназначенный для защиты пользователя в чрезвычайных ситуациях. Выглядит не очень долговечно."
+	desc = "Громоздкий герметичный костюм для защиты владельца в чрезвычайных ситуациях. Выглядит не очень прочным."
 	var/torn = FALSE
 	icon_state = "syndicate-orange"
 	item_state = "syndicate-orange"
@@ -745,7 +745,7 @@ Contains:
 		to_chat(owner, "<span class='warning'>[src] tears from the damage, breaking the air-tight seal!</span>")
 		clothing_flags &= ~STOPSPRESSUREDAMAGE
 		name = "torn [src]."
-		desc = "Громоздкий костюм, предназначенный для защиты пользователя в чрезвычайных ситуациях, по крайней мере, до тех пор, пока кто-то не проделает дыру в костюме."
+		desc = "Громоздкий костюм, предназначенный для защиты владельца в чрезвычайных ситуациях. По крайней мере, так было, пока кто-то не проделал в нём дыру."
 		torn = TRUE
 		playsound(loc, 'sound/weapons/slashmiss.ogg', 50, 1)
 		playsound(loc, 'sound/effects/refill.ogg', 50, 1)
@@ -755,7 +755,7 @@ Contains:
 	icon_state = "paramedic-eva"
 	item_state = "paramedic-eva"
 	tail_state = "paramed"
-	desc = "Темно-синий скафандр, украшенный медицинскими знаками, обозначающими, что его владелец является обученным персоналом скорой медицинской помощи."
+	desc = "Тёмно-синий скафандр с медицинскими знаками, указывающими, что его владелец обучен оказанию экстренной медицинской помощи."
 	allowed = list(/obj/item/flashlight, /obj/item/tank/internals, /obj/item/roller, /obj/item/gun/medbeam, /obj/item/healthanalyzer, /obj/item/stack/medical, /obj/item/storage/firstaid)
 
 /obj/item/clothing/head/helmet/space/eva/paramedic
@@ -766,7 +766,7 @@ Contains:
 
 /obj/item/clothing/suit/space/hunter
 	name = "bounty hunting suit"
-	desc = "Специальная версия костюма SWAT MK.II, модифицированная так, чтобы выглядеть прочной и прочной. Работает как скафандр, если удастся найти шлем."
+	desc = "Особая версия костюма SWAT MK.II, модифицированная для сурового и брутального вида. Работает как скафандр, если удастся найти шлем."
 	icon_state = "hunter"
 	item_state = "swat_suit"
 	tail_state = "contractor"

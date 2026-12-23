@@ -1,7 +1,7 @@
 // Cocoa Pod
 /obj/item/seeds/cocoapod
 	name = "pack of cocoa pod seeds"
-	desc = "Из этих семян вырастают деревья какао. Они выглядят толстыми." //SIC: cocoa is the seeds. The trees are spelled cacao.
+	desc = "Из этих семян вырастают деревья какао. Похоже, от них можно растолстеть." //SIC: cocoa is the seeds. The trees are spelled cacao.
 	icon_state = "seed-cocoapod"
 	species = "cocoapod"
 	plantname = "Cocao Tree"
@@ -22,7 +22,7 @@
 /obj/item/reagent_containers/food/snacks/grown/cocoapod
 	seed = /obj/item/seeds/cocoapod
 	name = "cocoa pod"
-	desc = "Полнеет... Ммммм... посмеиваюсь."
+	desc = "От этого толстеют... М-м-м... шокола-а-ад."
 	icon_state = "cocoapod"
 	filling_color = "#FFD700"
 	bitesize_mod = 2
@@ -33,7 +33,7 @@
 // Vanilla Pod
 /obj/item/seeds/cocoapod/vanillapod
 	name = "pack of vanilla pod seeds"
-	desc = "Из этих семян вырастают ванильные деревья. Они выглядят толстыми."
+	desc = "Из этих семян вырастают ванильные деревья. Похоже, от них можно растолстеть."
 	icon_state = "seed-vanillapod"
 	species = "vanillapod"
 	plantname = "Vanilla Tree"
@@ -45,7 +45,7 @@
 /obj/item/reagent_containers/food/snacks/grown/vanillapod
 	seed = /obj/item/seeds/cocoapod/vanillapod
 	name = "vanilla pod"
-	desc = "Полнеет... Ммммм... ваниль."
+	desc = "От этого толстеют... М-м-м... ваниль."
 	icon_state = "vanillapod"
 	filling_color = "#FFD700"
 	foodtype = FRUIT
@@ -54,7 +54,7 @@
 
 /obj/item/seeds/cocoapod/bungotree
 	name = "pack of bungo tree seeds"
-	desc = "Из этих семян вырастают деревья банго. Они кажутся тяжелыми и почти идеально сферическими."
+	desc = "Из этих семян вырастают деревья бунго. Семена кажутся тяжёлыми и почти идеально круглыми."
 	icon_state = "seed-bungotree"
 	species = "bungotree"
 	plantname = "Bungo Tree"
@@ -75,7 +75,7 @@
 /obj/item/reagent_containers/food/snacks/grown/bungofruit
 	seed = /obj/item/seeds/cocoapod/bungotree
 	name = "bungo fruit"
-	desc = "Странный фрукт, жесткая кожистая кожица защищает его сочную мякоть и крупные ядовитые семена."
+	desc = "Странный фрукт: жёсткая кожистая кожура защищает сочную мякоть и крупное ядовитое семя."
 	icon_state = "bungo"
 	trash = /obj/item/reagent_containers/food/snacks/grown/bungopit
 	filling_color = "#E8C22F"

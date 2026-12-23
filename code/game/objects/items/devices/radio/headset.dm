@@ -23,7 +23,7 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 
 /obj/item/radio/headset
 	name = "radio headset"
-	desc = "Обновленный модульный домофон, который крепится через голову. Берет ключи шифрования."
+	desc = "Современное модульное переговорное устройство, надеваемое на голову. Поддерживает установку ключей шифрования."
 	icon_state = "headset"
 	item_state = "headset"
 	custom_materials = list(/datum/material/iron=75)
@@ -196,7 +196,7 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 
 /obj/item/radio/headset/headset_prisoner
 	name = "prison radio headset"
-	desc = "Обновленный модульный домофон, который крепится через голову. Берет ключи шифрования. Похоже, его изменили, чтобы он не транслировался."
+	desc = "Современное модульное переговорное устройство, надеваемое на голову. Поддерживает установку ключей шифрования. Похоже, его модифицировали, отключив передачу."
 	icon_state = "prisoner_headset"
 	prison_radio = TRUE
 
@@ -216,7 +216,7 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 
 /obj/item/radio/headset/headset_law
 	name = "law radio headset"
-	desc = "Этим пользуется ваш местный юрист по бюджету."
+	desc = "Этим пользуется ваш местный дешёвый адвокат."
 	icon = 'modular_bluemoon/icons/obj/radio.dmi'
 	icon_state = "law_headset"
 	keyslot = new /obj/item/encryptionkey/headset_law
@@ -344,7 +344,7 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 
 /obj/item/radio/headset/heads/hop
 	name = "\proper the head of personnel's headset"
-	desc = "Наушники парня, который однажды станет капитаном."
+	desc = "Гарнитура парня, который однажды станет капитаном."
 	icon_state = "com_headset"
 	keyslot = new /obj/item/encryptionkey/heads/hop
 
@@ -363,7 +363,7 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 
 /obj/item/radio/headset/headset_cargo
 	name = "supply radio headset"
-	desc = "Гарнитура, используемая QM и его рабами."
+	desc = "Гарнитура, используемая квартирмейстером и его рабами."
 	icon_state = "cargo_headset"
 	keyslot = new /obj/item/encryptionkey/headset_cargo
 
@@ -375,13 +375,13 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 
 /obj/item/radio/headset/headset_srv
 	name = "service radio headset"
-	desc = "Гарнитура, используемая обслуживающим персоналом, которому поручено поддерживать станцию заполненной, счастливой и чистой."
+	desc = "Гарнитура обслуживающего персонала, которому поручено поддерживать станцию сытой, счастливой и чистой."
 	icon_state = "srv_headset"
 	keyslot = new /obj/item/encryptionkey/headset_service
 
 /obj/item/radio/headset/headset_clown
 	name = "clown's headset"
-	desc = "Гарнитура для клоуна. Окончательно. Мегафон, который не отнимешь."
+	desc = "Гарнитура для клоуна. Наконец-то. Мегафон, который не отнимешь."
 	icon_state = "srv_headset"
 	keyslot = new /obj/item/encryptionkey/headset_service
 	command = TRUE

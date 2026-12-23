@@ -242,7 +242,7 @@
 
 /obj/item/reagent_containers/food/condiment/rice
 	name = "rice sack"
-	desc = "Большой мешок риса. Хорошо готовить!"
+	desc = "Большой мешок риса. Отлично подходит для готовки!"
 	icon_state = "rice"
 	item_state = "flour"
 	list_reagents = list(/datum/reagent/consumable/rice = 30)
@@ -250,7 +250,7 @@
 
 /obj/item/reagent_containers/food/condiment/soysauce
 	name = "soy sauce"
-	desc = "Соленый ароматизатор на основе сои."
+	desc = "Солёная приправа на основе сои."
 	icon_state = "soysauce"
 	list_reagents = list(/datum/reagent/consumable/soysauce = 50)
 	possible_states = list()

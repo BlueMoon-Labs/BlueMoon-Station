@@ -3,7 +3,7 @@
 ///////////////////
 /datum/design/board/smes
 	name = "Machine Design (SMES Board)"
-	desc = "Плата для СМС."
+	desc = "Плата для СМЭС."
 	id = "smes"
 	build_path = /obj/item/circuitboard/machine/smes
 	category = list ("Engineering Machinery")
@@ -59,7 +59,7 @@
 
 /datum/design/board/tesla_coil
 	name = "Machine Design (Tesla Coil Board)"
-	desc = "Печатная плата катушки Тесла."
+	desc = "Печатная плата катушки Теслы."
 	id = "tesla_coil"
 	build_path = /obj/item/circuitboard/machine/tesla_coil
 	category = list ("Engineering Machinery")
@@ -67,7 +67,7 @@
 
 /datum/design/board/rad_collector
 	name = "Machine Design (Radiation Collector Board)"
-	desc = "Печатная плата массива коллекторов излучения."
+	desc = "Печатная плата радиационного коллектора."
 	id = "rad_collector"
 	build_path = /obj/item/circuitboard/machine/rad_collector
 	category = list ("Engineering Machinery")
@@ -123,7 +123,7 @@
 
 /datum/design/board/spaceship_navigation_beacon
 	name = "Machine Design (Bluespace Navigation Gigabeacon)"
-	desc = "Печатная плата блюспейса Navigation Gigabeacon."
+	desc = "Печатная плата блюспейс-навигационного гига-маяка."
 	id = "spaceship_navigation_beacon"
 	build_path = /obj/item/circuitboard/machine/spaceship_navigation_beacon
 	category = list ("Teleportation Machinery")
@@ -147,7 +147,7 @@
 
 /datum/design/board/circuit_imprinter
 	name = "Machine Design (Circuit Imprinter Board)"
-	desc = "Печатная плата для впечатывающего устройства."
+	desc = "Печатная плата принтера схем."
 	id = "circuit_imprinter"
 	build_path = /obj/item/circuitboard/machine/circuit_imprinter
 	category = list("Production Machinery")

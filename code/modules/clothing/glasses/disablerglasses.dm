@@ -1,6 +1,6 @@
 /obj/item/clothing/glasses/hud/security/sunglasses/disablers
 	name = "true stunglasses"
-	desc = "Создано только для лучшего из дерьма. Носите их так, будто вы защитите всех этих ублюдков."
+	desc = "Созданы только для лучших из говноСБ. Носите их так, будто собираетесь отметелить всех этих ублюдков."
 	var/beamtype = /obj/item/projectile/beam/disabler //change for adminbus
 
 /obj/item/clothing/glasses/hud/security/sunglasses/disablers/ranged_attack(mob/living/carbon/human/user,atom/A, params)

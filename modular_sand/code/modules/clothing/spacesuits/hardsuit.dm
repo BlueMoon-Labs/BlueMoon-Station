@@ -145,7 +145,7 @@
 		),
 		"Conscript" = list(
 			"name" = "Conscript suit",
-			"desc" = "<span style=\"font-family:Lucida Console;font-size:85%\">..и вот он ушел с новыми заказами и новыми вопросами.</span>",
+			"desc" = "<span style=\"font-family:Lucida Console;font-size:85%\">..и вот он ушёл с новыми приказами и новыми вопросами.</span>",
 			"icon" = 'modular_sand/icons/obj/clothing/suits.dmi',
 			"icon_state" = "commando-armor",
 			"mob_overlay_icon" = 'modular_sand/icons/mob/clothing/suit.dmi',

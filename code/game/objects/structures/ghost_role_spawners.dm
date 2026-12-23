@@ -39,7 +39,7 @@ GLOBAL_LIST_EMPTY(ashwalker_spawns)
 //Preserved terrarium/seed vault: Spawns in seed vault structures in lavaland. Ghosts become plantpeople and are advised to begin growing plants in the room near them.
 /obj/effect/mob_spawn/human/seed_vault
 	name = "preserved terrarium"
-	desc = "Древняя машина, которая, судя по всему, использовалась для хранения растительных веществ. Стекло загорожено виноградной лозой."
+	desc = "Древняя машина, судя по всему, для хранения растительного материала. Стекло закрыто плотным ковром вьющихся растений."
 	mob_name = "a lifebringer"
 	job_description = "Lifebringer"
 	icon = 'icons/obj/lavaland/spawners.dmi'
@@ -331,7 +331,7 @@ GLOBAL_LIST_EMPTY(ashwalker_spawns)
 //Malfunctioning cryostasis sleepers: Spawns in makeshift shelters in lavaland. Ghosts become hermits with knowledge of how they got to where they are now.
 /obj/effect/mob_spawn/human/hermit
 	name = "malfunctioning cryostasis sleeper"
-	desc = "Жужжащий спальный вагон с силуэтом пассажира внутри. Его стазисная функция нарушена, и его, скорее всего, используют как кровать."
+	desc = "Гудящая капсула с силуэтом человека внутри. Функция стазиса сломана, так что её, вероятно, используют как кровать."
 	mob_name = "a stranded hermit"
 	job_description = "Lavaland Hermit"
 	icon = 'icons/obj/lavaland/spawners.dmi'
@@ -403,7 +403,7 @@ GLOBAL_LIST_EMPTY(ashwalker_spawns)
 //Broken rejuvenation pod: Spawns in animal hospitals in lavaland. Ghosts become disoriented interns and are advised to search for help.
 /obj/effect/mob_spawn/human/doctor/alive/lavaland
 	name = "Broken Rejuvenation Pod"
-	desc = "Маленькая шпала обычно используется для мгновенного заживления небольших ран. Этот кажется сломанным, а его обитатель в коме."
+	desc = "Небольшая медицинская капсула, обычно мгновенно залечивающая лёгкие раны. Эта, похоже, сломана, а её обитатель в коме."
 	job_description = "Lavaland Veterinarian"
 	mob_name = "a translocated vet"
 	short_desc = "Вы - врач-животновод, только что проснувшийся в Лаваланде."
@@ -423,7 +423,7 @@ GLOBAL_LIST_EMPTY(ashwalker_spawns)
 //Prisoner containment sleeper: Spawns in crashed prison ships in lavaland. Ghosts become escaped prisoners and are advised to find a way out of the mess they've gotten themselves into.
 /obj/effect/mob_spawn/human/prisoner_transport
 	name = "prisoner containment sleeper"
-	desc = "Спальное место, предназначенное для введения его пассажира в глубокую кому, которую невозможно вывести из строя, пока спящее не выключится. У этого стекло треснуло, и вы можете видеть бледное, спящее лицо, смотрящее наружу."
+	desc = "Капсула, погружающая человека в глубокую кому, из которой невозможно выйти до её отключения. Стекло этой капсулы треснуло, и сквозь него видно бледное лицо спящего."
 	mob_name = "an escaped prisoner"
 	job_description = "Escaped Prisoner"
 	icon = 'icons/obj/machines/sleeper.dmi'
@@ -464,7 +464,7 @@ GLOBAL_LIST_EMPTY(ashwalker_spawns)
 //Space Hotel Staff
 /obj/effect/mob_spawn/human/hotel_staff //not free antag u little shits
 	name = "staff sleeper"
-	desc = "Спальное место, предназначенное для длительного стаза между визитами гостей."
+	desc = "Капсула для длительного стазиса между визитами гостей."
 	mob_name = "hotel staff member"
 	job_description = "Hotel Staff"
 	icon = 'icons/obj/machines/sleeper.dmi'
@@ -536,7 +536,7 @@ GLOBAL_LIST_EMPTY(ashwalker_spawns)
 
 /obj/effect/mob_spawn/human/demonic_friend
 	name = "Essence of friendship"
-	desc = "Ох, мальчик! Ох, мальчик! Друг!"
+	desc = "Ух ты! Ух ты! Друг!"
 	mob_name = "Demonic friend"
 	job_description = "Demonic Friend"
 	icon = 'icons/obj/cardboard_cutout.dmi'
@@ -815,7 +815,7 @@ GLOBAL_LIST_EMPTY(ashwalker_spawns)
 
 /obj/effect/mob_spawn/human/pirate
 	name = "Space Pirate Sleeper"
-	desc = "Криоспящий, слегка пахнущий ромом. Спящий выглядит неустойчивым. <i>Возможно, пирата внутри можно убить правильными инструментами... </i>"
+	desc = "Криокапсула, слегка пахнущая ромом. Выглядит ненадёжной. <i>Возможно, пирата внутри можно убить подходящими инструментами...</i>"
 	job_description = "Space Pirate"
 	random = TRUE
 	icon = 'icons/obj/machines/sleeper.dmi'
@@ -1253,15 +1253,15 @@ GLOBAL_LIST_EMPTY(ashwalker_spawns)
 
 /obj/item/card/id/away/tarkoff/med
 	name = "P-T trauma medic's access card"
-	desc = "Карта доступа, предназначенная для \"Medical Staff\". Вы предоставляете медицинские сумки."
+	desc = "Карта доступа для \"Медицинского персонала\". Вы обеспечиваете всех аптечками."
 
 /obj/item/card/id/away/tarkoff/sec
 	name = "P-T resident deputy's access card"
-	desc = "Карта доступа, предназначенная для \"Security Members\". Всем нужно твое оружие, партнер. Угу."
+	desc = "Карта доступа для \"Сотрудников службы безопасности\". Все хотят заполучить твои пушки, партнёр. Йи-ха!"
 
 /obj/item/card/id/away/tarkoff/cargo
 	name = "P-T cargo hauler's access card"
-	desc = "Карта доступа, предназначенная для \"Cargo's Finest\". Вы также подрабатываете космическим шахтером, когда в Каргонии тихо."
+	desc = "Карта доступа для \"Лучших в карго\". Когда в Каргонии тихо, вы подрабатываете космическим шахтёром."
 
 
 /obj/item/card/id/away/tarkoff/engi
@@ -1270,7 +1270,7 @@ GLOBAL_LIST_EMPTY(ashwalker_spawns)
 
 /obj/item/card/id/away/tarkoff/ensign
 	name = "Tarkov Ensign's Access Card"
-	desc = "Карта доступа, предназначенная для \"Tarkov Ensign\". Никто не обязан тебя слушать... но ты здесь самый близкий к командованию."
+	desc = "Карта доступа для \"Мичмана Таркова\". Никто не обязан вас слушать... но на командира вы здесь похожи больше остальных."
 
 // CENTCOM
 

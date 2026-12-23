@@ -1252,14 +1252,14 @@
 
 /obj/effect/portal/mesa_rift
 	name = "Black Mesa rift"
-	desc = "Хрустящая слеза в реальности, оставленная разрушенным боевым кораблем."
+	desc = "Потрескивающий разрыв реальности, оставшийся после уничтожения штурмовика."
 	force_teleport = TRUE
 	mech_sized = TRUE
 	anchored = TRUE
 
 /obj/machinery/negotiations_radio/helicopter
 	name = "distress radio"
-	desc = "Треск полевого радио. Кто-то умоляет о помощи на другом конце провода."
+	desc = "Потрескивающая полевая рация. На другом конце кто-то умоляет о помощи."
 	icon_state = "radiohecu"
 	detection_range = 12
 

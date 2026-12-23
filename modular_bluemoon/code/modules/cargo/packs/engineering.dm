@@ -65,7 +65,7 @@
 
 /datum/supply_pack/engineering/cyborg_advexting
 	name = "Cyborg Upgrade Module (Advanced Fire Extinguisher)"
-	desc = "Атмосферный огнетушитель технического уровня для использования киборгами. Может превзойти самое опасное пламя. Для заправки требуется специальный резервуар для пены."
+	desc = "Огнетушитель уровня атмосферного техника для киборгов. Способен потушить самое опасное пламя. Для заправки требуется специальный резервуар с пеной."
 	cost = 12000
 	contains = list(/obj/item/borg/upgrade/extinguisher_adv)
 	crate_name = "Cyborg Upgrade Module"

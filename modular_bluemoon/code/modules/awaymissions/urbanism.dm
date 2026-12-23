@@ -176,7 +176,7 @@
 
 /obj/structure/urbanismbigcrate
 	name = "Big boxes"
-	desc = "Одна большая коробка и еще одна поменьше. Честно говоря, они пусты."
+	desc = "Одна большая коробка, а на ней — другая, поменьше. По правде говоря, они пусты."
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi'
 	icon_state = "crate"
 	anchored = TRUE
@@ -329,7 +329,7 @@
 
 /obj/structure/deadmesa
 	name = "Damaged body"
-	desc = "Ужасающие последствия Резонансного Каскада."
+	desc = "Ужасающие последствия каскадного резонанса."
 	icon = 'modular_bluemoon/icons/obj/urbanism/deadhuman.dmi'
 	icon_state = "deadhecu"
 	anchored = TRUE
@@ -454,7 +454,7 @@
 
 /obj/structure/microwaveexplosive
 	name = "suspicious microwave"
-	desc = "Эта микроволновка выглядит... выключенной. Лучше не трогайте."
+	desc = "С этой микроволновкой что-то... не так. Лучше не трогать."
 	icon = 'icons/obj/kitchen.dmi'
 	icon_state = "mw"
 	density = TRUE
@@ -486,7 +486,7 @@
 
 /obj/structure/barricade/wooden/reinforced
 	name = "reinforced wooden barricade"
-	desc = "Сильно укрепленная деревянная баррикада. Кажется, он невосприимчив к обычным повреждениям."
+	desc = "Сильно укреплённая деревянная баррикада. Похоже, обычными средствами её не повредить."
 	icon = 'modular_bluemoon/icons/obj/barricade.dmi'
 	icon_state = "wooden"
 	max_integrity = 500
@@ -520,7 +520,7 @@
 
 /obj/structure/barricade/wooden/crude/reinforced
 	name = "reinforced crude wooden barricade"
-	desc = "Сильно укрепленная грубая деревянная баррикада. Кажется, он невосприимчив к обычным повреждениям."
+	desc = "Сильно укреплённая грубая деревянная баррикада. Похоже, обычными средствами её не повредить."
 	max_integrity = 400
 	armor = list(MELEE = 100, BULLET = 100, LASER = 100, ENERGY = 100, BOMB = 0, BIO = 100, RAD = 100, FIRE = 100, ACID = 100)
 	resistance_flags = FIRE_PROOF | ACID_PROOF | UNACIDABLE
@@ -571,7 +571,7 @@
 
 /obj/structure/fence/nocut
 	name = "reinforced fence"
-	desc = "Забор из звеньев цепи усилен для предотвращения порезов."
+	desc = "Забор из сетки-рабицы, укреплённый так, чтобы его нельзя было разрезать."
 	cuttable = FALSE
 	pass_flags_self = PASSFENCE // Allow mobs with PASSFENCE to pass through
 
@@ -1081,7 +1081,7 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 
 /obj/structure/urbanism_generator/button
 	name = "door generator"
-	desc = "Генератор, открывающий взрывную дверь при активации."
+	desc = "Генератор, открывающий гермозатвор при активации."
 	blastdoor_id = "urbanism_door_1"
 	reward_type = null
 	spawn_mobs = TRUE
@@ -1106,7 +1106,7 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 
 /obj/structure/urbanism_generator/button/safe
 	name = "safe door generator"
-	desc = "Генератор, который при активации открывает взрывную дверь, не порождая мобов."
+	desc = "Генератор, который при активации открывает гермозатвор, не создавая мобов."
 	blastdoor_id = "urbanism_door_1"
 	reward_type = null
 	spawn_mobs = FALSE
@@ -1293,7 +1293,7 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 
 /obj/machinery/light/urbanism_tube
 	name = "tube lamp"
-	desc = "Лампа-лампочка с постоянным горением."
+	desc = "Светильник с трубчатой лампой, дающей ровный свет."
 	bulb_colour = "#5E747F"
 
 /obj/machinery/light/urbanism_flicker
@@ -1409,7 +1409,7 @@ GLOBAL_VAR_INIT(urbanism_generators, list())
 
 /obj/structure/urbanismmachines/sign
 	name = "road sign"
-	desc = "Средний дорожный знак... Да ладно! У тебя нет машины"
+	desc = "Обычный дорожный знак... Впрочем, у тебя всё равно нет машины!"
 	icon = 'modular_bluemoon/icons/obj/urbanism/roadsign.dmi'
 	icon_state = "roadsign1"
 

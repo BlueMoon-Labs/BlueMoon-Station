@@ -28,7 +28,7 @@
 
 /obj/item/clothing/mask/balaclava/breath/redscarf
 	name = "Red facescarf"
-	desc = "тактично круто"
+	desc = "тактикульно"
 	icon_state = "red"
 	item_state = "red"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/obj/clothing/misc.dmi'
@@ -61,7 +61,7 @@
 
 /obj/item/clothing/mask/gas/syndicate/ds/wide
 	name = "wide shape balaclava"
-	desc = "За организацию ваших хитрых тайных операций. Оснащен дополнительными волокнами, позволяющими пользователю нормально дышать."
+	desc = "Для ваших хитроумных тайных операций. Оснащена дополнительными волокнами, позволяющими владельцу нормально дышать."
 	icon = 'modular_bluemoon/kovac_shitcode/icons/obj/clothing/misc.dmi'
 	mob_overlay_icon = 'modular_bluemoon/kovac_shitcode/icons/mob/clothing/misc.dmi'
 	icon_state = "balaclava_wide"
@@ -91,7 +91,7 @@
 
 /obj/item/clothing/under/rank/security/officer/urban_camo
 	name = "urban camouflage uniform"
-	desc = "городской раскрашенный военный костюм, разработанный Bibis&Co. Обычно ассоциируется с CEHU и ЧВК LonoMith."
+	desc = "Военный костюм в городском камуфляже, разработанный Bibis&Co. Обычно ассоциируется с ЧВК CEHU и LonoMith."
 	icon_state = "urban_camo"
 	item_state = "urban_camo"
 	unique_reskin = list(

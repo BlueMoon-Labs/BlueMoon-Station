@@ -1,6 +1,6 @@
 /obj/item/clothing/suit/jacket/duster
 	name = "Oilskin duster"
-	desc = "Длинное пальто Duster со знаменитой накидкой на плечах, которое ковбои обычно используют в дождливые и засушливые дни."
+	desc = "Длинный плащ-пыльник с характерной наплечной пелериной. Ковбои обычно носят такие в дождливые дни и в сухую пыльную погоду."
 	icon = 'modular_sand/icons/obj/clothing/suits.dmi'
 	icon_state = "duster"
 	item_state = "duster"

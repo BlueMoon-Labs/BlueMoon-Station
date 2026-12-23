@@ -283,7 +283,7 @@ Charged extracts:
 
 /obj/item/slimepotion/slime/chargedstabilizer
 	name = "slime omnistabilizer"
-	desc = "Чрезвычайно мощная химическая смесь, которая предотвращает полную мутацию слизи."
+	desc = "Чрезвычайно мощная химическая смесь, полностью предотвращающая мутации слайма."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potcyan"
 
@@ -335,7 +335,7 @@ Charged extracts:
 
 /obj/item/slimepotion/enhancer/max
 	name = "extract maximizer"
-	desc = "Чрезвычайно мощная химическая смесь, которая максимально увеличивает эффективность использования экстракта слизи."
+	desc = "Чрезвычайно мощная химическая смесь, увеличивающая число использований экстракта слайма до максимума."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potpurple"
 
@@ -400,7 +400,7 @@ Charged extracts:
 
 /obj/item/slimepotion/peacepotion
 	name = "pacification potion"
-	desc = "Светло-розовый раствор химикатов, пахнущий жидким миром. И соли ртути."
+	desc = "Светло-розовый раствор химикатов, пахнущий жидким умиротворением. И солями ртути."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potlightpink"
 

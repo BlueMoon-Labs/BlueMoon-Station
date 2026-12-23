@@ -2,7 +2,7 @@
 
 /obj/effect/decal/cleanable/robot_debris
 	name = "robot debris"
-	desc = "Это бесполезная куча хлама... <i> или это? </i>"
+	desc = "Это бесполезная куча хлама... <i>или нет?</i>"
 	icon = 'icons/mob/robots.dmi'
 	icon_state = "gib1"
 	layer = LOW_OBJ_LAYER
@@ -51,7 +51,7 @@
 
 /obj/effect/decal/cleanable/oil
 	name = "motor oil"
-	desc = "Он черный и жирный. Похоже, Бипски устроил очередной беспорядок."
+	desc = "Что-то чёрное и маслянистое. Похоже, Бипски снова намусорил."
 	icon = 'icons/mob/robots.dmi'
 	icon_state = "floor1"
 	random_icon_states = list("floor1", "floor2", "floor3", "floor4", "floor5", "floor6", "floor7")

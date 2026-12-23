@@ -4,7 +4,7 @@
 
 /obj/machinery/camera
 	name = "security camera"
-	desc = "Он используется для наблюдения за помещениями."
+	desc = "Используется для наблюдения за помещениями."
 	icon = 'icons/obj/machines/camera.dmi'
 	icon_state = "camera"
 	light_color = "#CDDDFF"
@@ -57,7 +57,7 @@
 
 /obj/machinery/camera/preset/toxins //Bomb test site in space
 	name = "Hardened Bomb-Test Camera"
-	desc = "Специально усиленная камера с долговечной батареей, используемая для наблюдения за местом испытания бомбы. Сверху крепится внешний свет."
+	desc = "Особо укреплённая камера с ёмким аккумулятором для наблюдения за полигоном испытания бомб. Сверху установлен фонарь."
 	c_tag = "Bomb Testing Site"
 	network = list("rd","toxins")
 	use_power = NO_POWER_USE //Test site is an unpowered area

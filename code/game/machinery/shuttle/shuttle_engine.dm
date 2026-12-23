@@ -37,7 +37,7 @@
 
 /obj/machinery/shuttle/engine/void
 	name = "void thruster"
-	desc = "Двигатель, использующий технологию выхода из пустотного пространства для движения."
+	desc = "Двигатель, создающий разрывы в пространстве пустоты для получения тяги."
 	icon_state = "burst_void"
 	icon_state_off = "burst_void"
 	icon_state_closed = "burst_void"

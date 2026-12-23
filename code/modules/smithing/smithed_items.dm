@@ -84,7 +84,7 @@
 
 /obj/item/ingot/ratvar
 	custom_materials = list(/datum/material/brass=12000)
-	desc = "При ближайшем рассмотрении то, что кажется совершенно непригодной для кузнечного дела латунью, на самом деле представляет собой в первую очередь репликантный сплав. Незбер, должно быть, переключил его, пока ты не смотрел."
+	desc = "При ближайшем рассмотрении то, что казалось совершенно непригодной для ковки латунью, на самом деле в основном состоит из репликантного сплава. Незбер, должно быть, подменил его, пока вы не видели."
 
 /obj/item/smithing/examine(mob/user)
 	. = ..()
@@ -128,7 +128,7 @@
 		dwarfyartifact(finalitem, mat)
 	else
 		finalitem.name = "[qualname] [mat] [initial(finalitem.name)]"
-		finalitem.desc = "А [qualname] [initial(finalitem.name)]. Его качество [quality]."
+		finalitem.desc = "[qualname] [initial(finalitem.name)]. Качество: [quality]."
 	finalitem.forceMove(get_turf(src))
 	qdel(src)
 
@@ -420,6 +420,6 @@
 
 /obj/item/swordhandle
 	name = "sword handle"
-	desc = "Это деревянная рукоять меча в форме колыбели."
+	desc = "Грубо вырезанная деревянная рукоять меча."
 	icon = 'icons/obj/smith.dmi'
 	icon_state = "shorthilt"

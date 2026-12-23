@@ -1,6 +1,6 @@
 /obj/machinery/rnd/production
 	name = "technology fabricator"
-	desc = "Создает исследованные и прототипированные предметы с использованием материалов и энергии."
+	desc = "Создаёт изученные предметы и прототипы, расходуя материалы и энергию."
 	layer = BELOW_OBJ_LAYER
 	wires_type = /datum/wires/rnd/production
 	var/consoleless_interface = TRUE			//Whether it can be used without a console.

@@ -24,7 +24,7 @@
 
 /obj/item/clothing/under/trek/medsci
 	name = "medsci uniform"
-	desc = "Униформа, которую носили офицеры-медики в середине 2260-х годов."
+	desc = "Униформа офицеров медицинской и научной служб середины 2260-х годов."
 	icon_state = "trek_medsci"
 	item_state = "b_suit"
 	permeability_coefficient = 0.50
@@ -42,7 +42,7 @@
 	item_state = "y_suit"
 
 /obj/item/clothing/under/trek/medsci/next
-	desc = "Униформа, которую носят офицеры-медики. Это из середины 2360-х годов."
+	desc = "Униформа офицеров медицинской и научной служб. Эта — из середины 2360-х годов."
 	icon_state = "trek_next_medsci"
 	item_state = "b_suit"
 
@@ -59,7 +59,7 @@
 	item_state = "bl_suit"
 
 /obj/item/clothing/under/trek/medsci/ent
-	desc = "Униформа, которую носили офицеры-медики 2140-х годов."
+	desc = "Униформа офицеров медицинской и научной служб 2140-х годов."
 	icon_state = "trek_ent_medsci"
 	item_state = "bl_suit"
 
@@ -76,7 +76,7 @@
 	item_state = "y_suit"
 
 /obj/item/clothing/under/trek/medsci/voy
-	desc = "Униформа, которую носили офицеры-медики 2370-х годов."
+	desc = "Униформа офицеров медицинской и научной служб 2370-х годов."
 	icon_state = "trek_voy_medsci"
 	item_state = "b_suit"
 
@@ -93,7 +93,7 @@
 	item_state = "y_suit"
 
 /obj/item/clothing/under/trek/medsci/ds9
-	desc = "Униформа-майка, которую носили офицеры-медики 2380-х годов."
+	desc = "Форменная нижняя рубашка офицеров медицинской и научной служб 2380-х годов."
 	icon_state = "trek_ds9_medsci"
 	item_state = "b_suit"
 
@@ -112,7 +112,7 @@
 	icon_state = "orv_sec"
 
 /obj/item/clothing/under/trek/medsci/orv
-	desc = "Униформа, которую носят офицеры-медики с 2420-х годов."
+	desc = "Униформа офицеров медицинской и научной служб с 2420-х годов."
 	icon_state = "orv_medsci"
 
 //Orvilike Extra (Ditto, but expands it for Civilian department with SS13 colors and gives specified command uniform)
@@ -136,7 +136,7 @@
 
 /obj/item/clothing/under/trek/command/orv/medsci
 	name = "medsci command uniform"
-	desc = "Униформа, которую носят офицеры-медики с 2550-х годов."
+	desc = "Униформа командного состава медицинской и научной служб с 2550-х годов."
 	icon_state = "orv_com_medsci"
 
 /obj/item/clothing/under/trek/orv
@@ -146,24 +146,24 @@
 
 /obj/item/clothing/under/trek/orv/service
 	name = "service uniform"
-	desc = "Униформа, которую носят офицеры службы с 2550-х годов."
+	desc = "Униформа офицеров обслуживающей службы с 2550-х годов."
 	icon_state = "orv_srv"
 
 //The Motion Picture
 /obj/item/clothing/under/trek/fedutil
 	name = "federation utility uniform"
-	desc = "Униформа, которую носили члены экипажа Объединенной Федерации в 2285-х годах."
+	desc = "Униформа рядового состава Объединённой Федерации образца 2285 года."
 	icon_state = "trek_tmp_enlist"
 	item_state = "r_suit"
 
 /obj/item/clothing/under/trek/fedutil/trainee
 	name = "federation trainee utility uniform"
-	desc = "Униформа, которую носили стажеры Объединенной Федерации в 2285 году."
+	desc = "Униформа стажёров рядового состава Объединённой Федерации образца 2285 года."
 	icon_state = "trek_tmp_trainee"
 
 /obj/item/clothing/under/trek/fedutil/service
 	name = "federation service uniform"
-	desc = "Униформа, которую носит Объединенная Федерация, поступает на военную службу в 2285 году."
+	desc = "Униформа рядового состава Объединённой Федерации для обслуживающих работ, образца 2285 года."
 	icon_state = "trek_tmp_service"
 
 //Q

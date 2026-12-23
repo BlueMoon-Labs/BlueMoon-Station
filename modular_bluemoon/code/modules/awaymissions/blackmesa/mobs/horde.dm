@@ -18,7 +18,7 @@
 
 /obj/effect/decal/cleanable/acid_ooze
 	name = "acid ooze"
-	desc = "Пузырящаяся лужа кислой грязи, которая горит при контакте."
+	desc = "Пузырящаяся лужа кислотной жижи, обжигающая при соприкосновении."
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "greenglow"
 	color = "#32CD32"
@@ -382,7 +382,7 @@
 
 /mob/living/simple_animal/hostile/infected/runner
 	name = "runner infected"
-	desc = "Быстро движущееся зараженное существо. Он движется с ужасающей скоростью."
+	desc = "Проворное заражённое существо. Оно движется с ужасающей скоростью."
 	icon = 'modular_bluemoon/icons/mob/mesa_mobs.dmi'
 	icon_state = "hecu_zombie"
 	icon_living = "hecu_zombie"
@@ -397,7 +397,7 @@
 
 /mob/living/simple_animal/hostile/infected/bruiser
 	name = "bruiser infected"
-	desc = "Заражённое существо тяжелого телосложения с толстой мышечной массой. Это может повлечь за собой большое наказание."
+	desc = "Массивное заражённое существо с мощной мускулатурой. Способно выдержать множество ударов."
 	icon = 'modular_bluemoon/icons/mob/gonome.dmi'
 	icon_state = "former_gonome"
 	icon_living = "former_gonome"
@@ -434,7 +434,7 @@
 
 /mob/living/simple_animal/hostile/infected/acid_spitter
 	name = "acid spitter infected"
-	desc = "Заражённое существо тяжелого телосложения с раздутыми кислотными железами. Он может плеваться едкой кислотой и взрывается, образуя токсичную лужу, когда его убивают."
+	desc = "Массивное заражённое существо с раздутыми кислотными железами. Плюётся едкой кислотой, а при гибели взрывается, образуя ядовитую лужу."
 	icon = 'modular_bluemoon/icons/mob/gonome.dmi'
 	icon_state = "boomer"
 	icon_living = "boomer"
@@ -505,7 +505,7 @@
 
 /mob/living/simple_animal/hostile/infected/charger
 	name = "charger infected"
-	desc = "Мускулистое зараженное существо, созданное для скорости. Он заряжается с высокой скоростью, чтобы поразить цель."
+	desc = "Мускулистое заражённое существо, созданное для скорости. С разгона таранит свои цели."
 	icon = 'modular_bluemoon/icons/mob/gonome.dmi'
 	icon_state = "charger"
 	icon_living = "charger"

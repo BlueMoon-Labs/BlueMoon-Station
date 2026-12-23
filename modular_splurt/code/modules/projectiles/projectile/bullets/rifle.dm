@@ -16,7 +16,7 @@
 
 /obj/item/ammo_casing/a308/sleepy
 	name = ".308 bullet casing (Soporific)"
-	desc = "Снотворная оболочка для пули .308."
+	desc = "Патрон .308 со снотворной пулей."
 	projectile_type = /obj/item/projectile/bullet/a308/sleepy
 	can_be_printed = FALSE
 
@@ -99,7 +99,7 @@
 
 /obj/item/ammo_casing/g45l
 	name= ".45 Long bullet casing (Rubber)"
-	desc = "Длинная гильза калибра .45."
+	desc = "Патрон .45 Long."
 	caliber = ".45l"
 	projectile_type = /obj/item/projectile/bullet/g45l
 	harmful = FALSE

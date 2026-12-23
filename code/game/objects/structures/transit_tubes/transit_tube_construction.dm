@@ -5,7 +5,7 @@
 	name = "unattached transit tube"
 	icon = 'icons/obj/atmospherics/pipes/transit_tube.dmi'
 	icon_state = "straight"
-	desc = "Неприсоединенный сегмент транзитной трубки."
+	desc = "Неприсоединённый сегмент транспортной трубы."
 	density = FALSE
 	layer = LOW_ITEM_LAYER //same as the built tube
 	anchored = FALSE

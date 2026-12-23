@@ -1,13 +1,13 @@
 
 /obj/item/clothing/under/rank/cargo/qm
 	name = "quartermaster's jumpsuit"
-	desc = "Это комбинезон, который носит интендант. Он специально разработан для предотвращения травм спины, вызванных толканием бумаги."
+	desc = "Комбинезон квартирмейстера. Специально разработан для предотвращения травм спины при перекладывании бумажек."
 	icon_state = "qm"
 	item_state = "lb_suit"
 
 /obj/item/clothing/under/rank/cargo/qm/skirt
 	name = "quartermaster's jumpskirt"
-	desc = "Это юбка-комбинезон интенданта. Он специально разработан для предотвращения травм спины, вызванных толканием бумаги."
+	desc = "Юбка-комбинезон квартирмейстера. Специально разработана для предотвращения травм спины при перекладывании бумажек."
 	icon_state = "qm_skirt"
 	item_state = "lb_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -24,7 +24,7 @@
 
 /obj/item/clothing/under/rank/cargo/tech
 	name = "cargo technician's jumpsuit"
-	desc = "Шоооортс! Они удобны и их легко носить!"
+	desc = "Шоооорты! Удобные и легко носятся!"
 	icon_state = "cargo"
 	item_state = "lb_suit"
 	alt_covers_chest = TRUE
@@ -42,7 +42,7 @@
 
 /obj/item/clothing/under/rank/cargo/tech/skirt
 	name = "cargo technician's jumpskirt"
-	desc = "Скиииииртс! Они удобны и их легко носить"
+	desc = "Ююююбки! Удобные и легко носятся!"
 	icon_state = "cargo_skirt"
 	item_state = "lb_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -60,7 +60,7 @@
 
 /obj/item/clothing/under/rank/cargo/miner
 	name = "shaft miner's jumpsuit"
-	desc = "Это удобный комбинезон с прочным комплектом комбинезона. Это очень грязно."
+	desc = "Щегольской комбинезон с прочной рабочей спецовкой. Очень грязный."
 	armor_type = /datum/armor/miner
 	icon_state = "miner"
 	item_state = "miner"

@@ -1,6 +1,6 @@
 /datum/action/cooldown/bloodsucker
 	name = "Vampiric Gift"
-	desc = "Вампирический подарок."
+	desc = "Вампирический дар."
 	background_icon = 'modular_bluemoon/code/modules/antagonists/bloodsucker/bloodsucker_rework/icons/actions_bloodsucker.dmi'
 	background_icon_state = "vamp_power_off"
 	button_icon = 'modular_bluemoon/code/modules/antagonists/bloodsucker/bloodsucker_rework/icons/actions_bloodsucker.dmi'
@@ -45,7 +45,7 @@
 	if(bloodcost > 0)
 		desc += "<br><br><b>СТОИМОСТЬ:</b> [bloodcost] Кровь"
 	if(constant_bloodcost > 0)
-		desc += "<br><br><b>ПОСТОЯННАЯ СТОИМОСТЬ: </b><i> [name] стоит [constant_bloodcost] Поддержание крови активным.</i>"
+		desc += "<br><br><b>ПОСТОЯННАЯ СТОИМОСТЬ: </b><i> [name] расходует [constant_bloodcost] крови на поддержание активности.</i>"
 	if(power_flags & BP_AM_SINGLEUSE)
 		desc += "<br><br><b>ОДНОРАЗОВОЕ ИСПОЛЬЗОВАНИЕ:</br><i> [name] можно использовать только один раз за ночь.</i>"
 

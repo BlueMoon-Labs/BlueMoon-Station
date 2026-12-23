@@ -1,6 +1,6 @@
 /obj/item/organ/lungs/ipc
 	name = "IPC cooling system"
-	desc = "Помогает регулировать температуру тела синтетических существ. Полезный!"
+	desc = "Помогает регулировать температуру тела синтетических существ. Полезно!"
 
 // /obj/item/organ/lungs/vox
 // 	name = "vox lungs"

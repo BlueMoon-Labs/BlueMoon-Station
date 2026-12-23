@@ -235,7 +235,7 @@
 	name = "book"
 	icon = 'icons/obj/library.dmi'
 	icon_state ="book"
-	desc = "Откройте ее, вдохните мускус ее страниц и узнайте что-то новое."
+	desc = "Раскройте её, вдохните запах страниц и узнайте что-то новое."
 	throw_speed = 1
 	throw_range = 5
 	w_class = WEIGHT_CLASS_NORMAL	 //upped to three because books are, y'know, pretty big. (and you could hide them inside eachother recursively forever)

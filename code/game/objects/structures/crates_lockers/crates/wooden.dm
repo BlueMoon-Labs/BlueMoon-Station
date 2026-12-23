@@ -7,7 +7,7 @@
 
 /obj/structure/closet/crate/wooden/toy
 	name = "toy box"
-	desc = "Под ним маркером написаны слова \"Clown + Mime\"."
+	desc = "На дне маркером написано \"Клоун + Мим\"."
 
 /obj/structure/closet/crate/wooden/toy/PopulateContents()
 	. = ..()

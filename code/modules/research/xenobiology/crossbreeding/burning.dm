@@ -406,7 +406,7 @@ Burning extracts:
 
 /obj/item/melee/arm_blade/slime
 	name = "slimy boneblade"
-	desc = "То, что осталось от костей в твоей руке. Невероятно остро и болезненно как для вас, так и для ваших противников."
+	desc = "То, что осталось от костей вашей руки. Невероятно остро и болезненно как для вас, так и для ваших противников."
 	force = 15
 	force_string = "painful"
 
@@ -498,7 +498,7 @@ Burning extracts:
 
 /obj/effect/proc_holder/spell/targeted/shapeshift/slimeform
 	name = "Slime Transformation"
-	desc = "Превратитесь из человека в слизь или обратно!"
+	desc = "Превратитесь из человека в слайма или обратно!"
 	action_icon_state = "transformslime"
 	cooldown_min = 0
 	charge_max = 0

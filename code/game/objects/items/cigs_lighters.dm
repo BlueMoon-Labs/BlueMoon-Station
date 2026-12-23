@@ -53,7 +53,7 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 
 /obj/item/match
 	name = "match"
-	desc = "Простая спичка, используемая для зажигания хороших курительных сигарет."
+	desc = "Простая спичка для прикуривания хорошего курева."
 	icon = 'icons/obj/cigarettes.dmi'
 	icon_state = "match_unlit"
 	var/lit = FALSE
@@ -86,7 +86,7 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 		hitsound = 'sound/items/welder.ogg'
 		item_state = "cigon"
 		name = "lit match"
-		desc = "Матч. Этот горит."
+		desc = "Спичка. Эта горит."
 		attack_verb = list("burnt","singed")
 		START_PROCESSING(SSobj, src)
 		update_icon()
@@ -100,7 +100,7 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 		icon_state = "match_burnt"
 		item_state = "cigoff"
 		name = "burnt match"
-		desc = "Матч. Этот видел лучшие дни."
+		desc = "Спичка. Эта знавала лучшие времена."
 		attack_verb = list("flicked")
 		STOP_PROCESSING(SSobj, src)
 
@@ -138,7 +138,7 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 //////////////////
 /obj/item/clothing/mask/cigarette
 	name = "cigarette"
-	desc = "Рулон табака и никотина."
+	desc = "Свёрток табака и никотина."
 	icon = 'icons/obj/clothing/masks/cig.dmi'
 	icon_state = "cigoff"
 	throw_speed = 0.5
@@ -334,21 +334,21 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 	desc = "Сигарета марки Space Cigarette."
 
 /obj/item/clothing/mask/cigarette/dromedary
-	desc = "Сигареты марки DromedaryCo."
+	desc = "Сигарета марки DromedaryCo."
 
 /obj/item/clothing/mask/cigarette/uplift
-	desc = "Сигареты марки Uplift Smooth."
+	desc = "Сигарета марки Uplift Smooth."
 	list_reagents = list(/datum/reagent/drug/nicotine = 7.5, /datum/reagent/consumable/menthol = 7.5)
 
 /obj/item/clothing/mask/cigarette/robust
-	desc = "Сигареты марки Robust."
+	desc = "Сигарета марки Robust."
 
 /obj/item/clothing/mask/cigarette/robustgold
-	desc = "Сигареты марки Robust Gold."
+	desc = "Сигарета марки Robust Gold."
 	list_reagents = list(/datum/reagent/drug/nicotine = 15, /datum/reagent/gold = 1)
 
 /obj/item/clothing/mask/cigarette/carp
-	desc = "Сигареты марки Carp Classic."
+	desc = "Сигарета марки Carp Classic."
 
 /obj/item/clothing/mask/cigarette/syndicate
 	desc = "Сигарета неизвестной марки."
@@ -364,7 +364,7 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 
 /obj/item/clothing/mask/cigarette/dart
 	name = "fat dart"
-	desc = "Отбрось этот толстый дротик"
+	desc = "Затянись этой здоровенной сигаретой"
 	icon_state = "bigoff"
 	icon_on = "bigon"
 	icon_off = "bigoff"
@@ -377,7 +377,7 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 
 /obj/item/clothing/mask/cigarette/rollie
 	name = "rollie"
-	desc = "Рулон сушеных растений, завернутый в тонкую бумагу."
+	desc = "Свёрток высушенного растительного сырья в тонкой бумаге."
 	icon_state = "spliffoff"
 	icon_on = "spliffon"
 	icon_off = "spliffoff"
@@ -408,7 +408,7 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 
 /obj/item/cigbutt/roach
 	name = "roach"
-	desc = "Старая вонючая плотва или, для тех, кто не любит камни, использованная самокрутка."
+	desc = "Старый вонючий косячок, а для тех, кто не в теме, — окурок самокрутки."
 	icon_state = "roach"
 
 /obj/item/cigbutt/roach/New()
@@ -434,7 +434,7 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 
 /obj/item/clothing/mask/cigarette/cigar/cohiba
 	name = "\improper Cohiba Robusto Cigar"
-	desc = "От сигары мало что можно желать."
+	desc = "От сигары трудно желать большего."
 	icon_state = "cigar2off"
 	icon_on = "cigar2on"
 	icon_off = "cigar2off"
@@ -466,7 +466,7 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 
 /obj/item/cigbutt/cigarbutt
 	name = "cigar butt"
-	desc = "Обшарпанный старый окурок."
+	desc = "Старый вонючий окурок сигары."
 	icon_state = "cigarbutt"
 
 /////////////////
@@ -474,7 +474,7 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 /////////////////
 /obj/item/clothing/mask/cigarette/pipe
 	name = "smoking pipe"
-	desc = "Трубка, для курения. Вероятно, из пенки или чего-то еще."
+	desc = "Курительная трубка. Вероятно, из морской пенки или чего-то подобного."
 	icon_state = "pipeoff"
 	item_state = "pipeoff"
 	icon_on = "pipeon"  //Note - these are in masks.dmi
@@ -564,7 +564,7 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 
 /obj/item/clothing/mask/cigarette/pipe/cobpipe
 	name = "corn cob pipe"
-	desc = "Система доставки никотина, популяризированная простыми жителями глубинки и сохраняющая популярность в современную эпоху и за ее пределами благодаря космическим хипстерам. Может быть загружен объектами."
+	desc = "Система доставки никотина, вошедшая в моду благодаря простым жителям глубинки и сохраняющая популярность ныне и в будущем благодаря космическим хипстерам. В неё можно загружать предметы."
 	icon_state = "cobpipeoff"
 	item_state = "cobpipeoff"
 	icon_on = "cobpipeon"  //Note - these are in masks.dmi
@@ -718,7 +718,7 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 
 /obj/item/lighter/greyscale
 	name = "Cheap Lighter"
-	desc = "Дешевая зажигалка."
+	desc = "Практически дармовая зажигалка."
 	icon_state = "lighter"
 	fancy = FALSE
 	custom_price = PRICE_CHEAP_AS_FREE
@@ -769,7 +769,7 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 
 /obj/item/lighter/slime
 	name = "Slime Zippo"
-	desc = "Особый зиппо, сделанный из слаймов и промышленности. Имеет гораздо более горячее пламя, чем обычно."
+	desc = "Особая зажигалка Zippo, созданная из слаймов при помощи промышленных технологий. Её пламя гораздо горячее обычного."
 	icon_state = "slighter"
 	heat = 3000 //Blue flame!
 	light_color = LIGHT_COLOR_CYAN
@@ -793,7 +793,7 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 
 /obj/item/lighter/purple
 	name = "Purple Engraved Zippo"
-	desc = "Все космические изделия высочайшего качества. Он инкрустирован изысканными плазменными листами. На предмете изображение гнома и слова «Ударь Землю!». выгравировано на боковой стороне."
+	desc = "Работа космического мастера высочайшего качества. Предмет инкрустирован листами очищенной плазмы. На его боку выгравированы изображение дворфа и слова «Копай землю!»."
 	icon_state = "lighter_overlay_purple_zippo"
 	overlay_state = "purple_zippo"
 	item_state = "rubysfluffzippo"
@@ -807,63 +807,63 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 
 /obj/item/lighter/engraved
 	name = "Engraved Zippo Lighter"
-	desc = "Зажигалка Zippo с сложной гравировкой."
+	desc = "Зажигалка Zippo со сложной гравировкой."
 	icon_state = "lighter_overlay_engravedzippo"
 	overlay_state = "engravedzippo"
 	item_state = "engravedzippo"
 
 /obj/item/lighter/qm_engraved
 	name = "QM Engraved Zippo Lighter"
-	desc = "Зажигалка Zippo с сложной гравировкой."
+	desc = "Зажигалка Zippo со сложной гравировкой."
 	icon_state = "lighter_overlay_engravedzippo"
 	overlay_state = "zippo_qm"
 	item_state = "zippo_qm"
 
 /obj/item/lighter/gonzofist
 	name = "Gonzo Fist Zippo"
-	desc = "Зажигалка Zippo со знаменитым кулаком Gonzo Fist на матовой черной отделке."
+	desc = "Зажигалка Zippo со знаменитым символом «Кулак Гонзо» на матовом чёрном покрытии."
 	icon_state = "lighter_overlay_gonzozippo"
 	overlay_state = "gonzozippo"
 	item_state = "gonzozippo"
 
 /obj/item/lighter/cap
 	name = "Captain's Zippo"
-	desc = "Ограниченная серия Zippo в золотом цвете, специально для NT Captains. Выглядит очень дорого."
+	desc = "Золотая зажигалка Zippo ограниченной серии специально для капитанов НаноТрейзен. Выглядит очень дорого."
 	icon_state = "lighter_overlay_zippo_cap"
 	overlay_state = "zippo_cap"
 	item_state = "capzippo"
 
 /obj/item/lighter/hop
 	name = "Head of Personnel Zippo"
-	desc = "Ограниченная серия Zippo для NT Heads. Старается изо всех сил выглядеть капитаном."
+	desc = "Зажигалка Zippo ограниченной серии для глав отделов НаноТрейзен. Изо всех сил старается походить на капитанскую."
 	icon_state = "lighter_overlay_zippo_hop"
 	overlay_state = "zippo_hop"
 	item_state = "hopzippo"
 
 /obj/item/lighter/hos
 	name = "Head of Security Zippo"
-	desc = "Ограниченная серия Zippo для NT Heads. Подпитывайте его слезами клоуна."
+	desc = "Зажигалка Zippo ограниченной серии для глав отделов НаноТрейзен. Заправляйте слезами клоуна."
 	icon_state = "lighter_overlay_zippo_hos"
 	overlay_state = "zippo_hos"
 	item_state = "hoszippo"
 
 /obj/item/lighter/cmo
 	name = "Chief Medical Officer Zippo"
-	desc = "Ограниченная серия Zippo для NT Heads. Изготовлен из гипоаллергенной стали."
+	desc = "Зажигалка Zippo ограниченной серии для глав отделов НаноТрейзен. Изготовлена из гипоаллергенной стали."
 	icon_state = "lighter_overlay_zippo_cmo"
 	overlay_state = "zippo_cmo"
 	item_state = "bluezippo"
 
 /obj/item/lighter/ce
 	name = "Chief Engineer Zippo"
-	desc = "Ограниченная серия Zippo для NT Heads. Кто-то пытался починить крышку синей лентой."
+	desc = "Зажигалка Zippo ограниченной серии для глав отделов НаноТрейзен. Кто-то пытался починить крышку синей изолентой."
 	icon_state = "lighter_overlay_zippo_ce"
 	overlay_state = "zippo_ce"
 	item_state = "cezippo"
 
 /obj/item/lighter/rd
 	name = "Research Director Zippo"
-	desc = "Ограниченная серия Zippo для NT Heads. Использует передовые технологии для получения огня из плазмы."
+	desc = "Зажигалка Zippo ограниченной серии для глав отделов НаноТрейзен. Использует передовые технологии для получения огня из плазмы."
 	icon_state = "lighter_overlay_zippo_rd"
 	overlay_state = "zippo_rd"
 	item_state = "rdzippo"
@@ -871,7 +871,7 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 //Ninja-Zippo//
 /obj/item/lighter/ninja
 	name = "\"Shinobi on a rice field\" Zippo"
-	desc = "Zippo, изготовленная на заказ. Выглядит почти как пакет с лапшой. На нем пятно крови и пахнет горелым рисом..."
+	desc = "Zippo, изготовленная на заказ. Выглядит почти как пакет с лапшой. На ней пятно крови, и она пахнет горелым рисом..."
 	icon = 'icons/obj/ninjaobjects.dmi'
 	lefthand_file = 'icons/mob/inhands/antag/ninja_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/antag/ninja_righthand.dmi'
@@ -881,7 +881,7 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 
 /obj/item/lighter/gold
 	name = "\improper Engraved Zippo"
-	desc = "Блестящая и относительно дорогая зажигалка Zippo. Внизу выгравирован небольшой стих: «Нет богов, нет мастеров, только человек»."
+	desc = "Блестящая и относительно дорогая зажигалка Zippo. На дне выгравирована короткая строка: «Ни богов, ни господ — только человек»."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "gold_zippo"
 	item_state = "gold_zippo"
@@ -894,7 +894,7 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 
 /obj/item/lighter/contractor
 	name = "Contractor Zippo Lighter"
-	desc = "Уникальная черно-золотая застежка-молния, которую обычно носят элитные агенты Синдиката."
+	desc = "Уникальная чёрно-золотая зажигалка Zippo, которую обычно носят элитные агенты Синдиката."
 	icon_state = "lighter_overlay_contractorzippo"
 	overlay_state = "contractorzippo"
 	item_state = "contractorzippo"
@@ -902,7 +902,7 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 //Bluemoon Edit
 /obj/item/lighter/plighter
 	name = "\improper Player's lighter"
-	desc = "Изношенная зажигалка с неизвестным механизмом. На спине видна вмятина..."
+	desc = "Изношенная зажигалка с неизвестным механизмом. На обратной стороне видна вмятина..."
 	icon_state = "lighter_overlay_zippo_player"
 	overlay_state = "playerzippo"
 	item_state = "playerzippo"
@@ -912,7 +912,7 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 ///////////
 /obj/item/rollingpaper
 	name = "Rolling Paper"
-	desc = "Тонкий лист бумаги, используемый для изготовления хороших курительных сигарет."
+	desc = "Тонкий лист бумаги для изготовления хороших самокруток."
 	icon = 'icons/obj/cigarettes.dmi'
 	icon_state = "cig_paper"
 	w_class = WEIGHT_CLASS_TINY
@@ -939,7 +939,7 @@ GLOBAL_LIST_INIT(smoke_flavor_emotes, list(
 ///////////////
 /obj/item/clothing/mask/vape
 	name = "\improper E-Cigarette"
-	desc = "Стильная и высокотехнологичная электронная сигарета для стильных и достойных джентльменов. Предупреждающая этикетка гласит: \"Предупреждение: Не заполняйте легковоспламеняющиеся материалы.\""//<<< i'd vape to that.
+	desc = "Стильная и высокотехнологичная электронная сигарета для стильных и достойных джентльменов. Предупреждающая этикетка гласит: \"Предупреждение: Не заправляйте легковоспламеняющимися веществами.\""//<<< i'd vape to that.
 	icon = 'icons/obj/clothing/masks/vape.dmi'
 	icon_state = "black_vape"
 	item_state = "black_vape"

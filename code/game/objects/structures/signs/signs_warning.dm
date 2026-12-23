@@ -5,13 +5,13 @@
 
 /obj/structure/sign/warning/securearea
 	name = "\improper SECURE AREA"
-	desc = "Предупреждающий знак с надписью «БЕЗОПАСНАЯ ЗОНА»."
+	desc = "Предупреждающий знак с надписью «ОХРАНЯЕМАЯ ЗОНА»."
 	is_editable = TRUE
 	sign_change_name = "Secure Area"
 
 /obj/structure/sign/warning/docking
 	name = "\improper KEEP CLEAR: DOCKING AREA"
-	desc = "Предупреждающий знак с надписью «ДЕРЖИТЕСЬ В стороне от зоны швартовки»."
+	desc = "Предупреждающий знак с надписью «НЕ ПРИБЛИЖАТЬСЯ К ЗОНЕ СТЫКОВКИ»."
 
 /obj/structure/sign/warning/biohazard
 	name = "\improper BIOHAZARD"
@@ -29,14 +29,14 @@
 
 /obj/structure/sign/warning/vacuum
 	name = "\improper HARD VACUUM AHEAD"
-	desc = "Предупреждающий знак с надписью «ЖЕСТКИЙ ВАКУУМ ВПЕРЕДИ»."
+	desc = "Предупреждающий знак с надписью «ВПЕРЕДИ ГЛУБОКИЙ ВАКУУМ»."
 	icon_state = "space"
 	is_editable = TRUE
 	sign_change_name = "Hard Vacuum Ahead"
 
 /obj/structure/sign/warning/vacuum/external
 	name = "\improper EXTERNAL AIRLOCK"
-	desc = "Предупреждающий знак с надписью «ВНЕШНИЙ шлюз»."
+	desc = "Предупреждающий знак с надписью «ВНЕШНИЙ ШЛЮЗ»."
 	layer = MOB_LAYER
 	is_editable = FALSE //имя досталось бы от родителя и затёрло бы его запись в реестре
 

@@ -72,7 +72,7 @@
 
 /obj/item/clothing/suit/chaplain/clownpriest
 	name = "honkmother garb"
-	desc = "Этот наряд заставит вас гордиться тем, что вы приятель-клоун."
+	desc = "В этом наряде ты будешь гордиться тем, что ты клоун, приятель."
 	icon_state = "clownpriest"
 	item_state = "clownpriest"
 	body_parts_covered = CHEST|GROIN|LEGS|ARMS
@@ -88,14 +88,14 @@
 
 /obj/item/clothing/head/clownmitre
 	name = "clown mitre"
-	desc = "Митра, которую носят служители религии Хонкмать."
+	desc = "Митра, которую носят служители Хонкоматери."
 	icon_state = "clownmitre"
 	item_state = "clownmitre"
 	flags_inv = HIDEHAIR
 
 /obj/item/clothing/mask/gas/nri
 	name = "NRI Gas Mask"
-	desc = "Дополнительная часть шлема 6б79, снабженная широким прозрачным козырьком и простой системой дыхания."
+	desc = "Дополнительная часть шлема 6б79 с широким прозрачным забралом и простой дыхательной системой."
 	alternate_screams = RUSSIAN_SCREAMS
 	icon_state = "nri_gas"
 	item_state = "nri_gas"
@@ -447,7 +447,7 @@
 
 /obj/item/gun/energy/kinetic_accelerator/spikethrower
 	name = "spike thrower"
-	desc = "Жестокое инопланетное метательное оружие. Части его студенисто дрожат, как будто это существо насекомое и живое."
+	desc = "Смертоносное инопланетное стрелковое оружие. Его части студенисто подрагивают, словно это живое насекомое."
 	w_class = WEIGHT_CLASS_NORMAL
 	suppressed = FALSE
 	ammo_type = list(/obj/item/ammo_casing/energy/bolt/spike)
@@ -575,7 +575,7 @@
 
 /mob/living/simple_animal/pet/cat/alta/dar
 	name = "Dar Jr"
-	desc = "Маленький котёнок с классной сумочкой и кепкой! Он очень старается принести вам ваш порядок и счастье!"
+	desc = "Маленький котёнок с классной сумочкой и кепкой! Он очень старается принести вам ваш заказ и счастье!"
 	icon_state = "dar"
 	icon_living = "dar"
 	icon_dead = "dar_dead"

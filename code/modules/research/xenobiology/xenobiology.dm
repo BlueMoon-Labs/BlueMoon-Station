@@ -2,7 +2,7 @@
 
 /obj/item/slime_extract
 	name = "slime extract"
-	desc = "Гу, извлеченная из слизи. Легенды утверждают, что они обладают магическими способностями \"\"."
+	desc = "Слизь, извлечённая из слайма. Легенды гласят, что она обладает \"магическими свойствами\"."
 	icon = 'icons/mob/slimes.dmi'
 	icon_state = "grey slime extract"
 	force = 0
@@ -618,7 +618,7 @@
 
 /obj/item/slimepotion
 	name = "slime potion"
-	desc = "Твердая, но желатиновая капсула, выделяемая слизью, содержащая загадочные вещества."
+	desc = "Твёрдая, но желеобразная капсула, выделяемая слаймом и содержащая загадочные вещества."
 	w_class = WEIGHT_CLASS_TINY
 
 /obj/item/slimepotion/afterattack(obj/item/reagent_containers/target, mob/user , proximity)
@@ -710,7 +710,7 @@
 
 /obj/item/slimepotion/slime/sentience/nuclear
 	name = "syndicate intelligence potion"
-	desc = "Чудесная химическая смесь, наделяющая живые существа интеллектом, подобным человеческому. Он был модифицирован с помощью технологии Syndicate, позволяющей также предоставить цели внутренний радиоимплант и аутентифицироваться с помощью систем идентификации."
+	desc = "Чудесная химическая смесь, наделяющая живых существ человеческим интеллектом. Модифицирована по технологии Синдиката: также снабжает цель встроенным радиоимплантом и позволяет ей проходить проверку систем идентификации."
 
 /obj/item/slimepotion/slime/sentience/nuclear/after_success(mob/living/user, mob/living/simple_animal/SM)
 	if(SM.can_be_implanted())
@@ -722,7 +722,7 @@
 
 /obj/item/slimepotion/transference
 	name = "consciousness transference potion"
-	desc = "Странное химическое вещество на основе слизи, которое при использовании позволяет пользователю передавать свое сознание меньшему существу."
+	desc = "Странное вещество на основе слизи, позволяющее пользователю перенести своё сознание в низшее существо."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potorange"
 	var/prompted = 0
@@ -772,7 +772,7 @@
 
 /obj/item/slimepotion/slime/steroid
 	name = "slime steroid"
-	desc = "Мощная химическая смесь, которая заставит детскую слизь производить больше экстракта."
+	desc = "Мощная химическая смесь, заставляющая детёныша слайма производить больше экстракта."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potred"
 
@@ -802,7 +802,7 @@
 
 /obj/item/slimepotion/slime/stabilizer
 	name = "slime stabilizer"
-	desc = "Мощная химическая смесь, которая уменьшит вероятность мутации слизи."
+	desc = "Мощная химическая смесь, уменьшающая вероятность мутации слайма."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potcyan"
 
@@ -823,7 +823,7 @@
 
 /obj/item/slimepotion/slime/mutator
 	name = "slime mutator"
-	desc = "Мощная химическая смесь, повышающая вероятность мутации слизи."
+	desc = "Мощная химическая смесь, повышающая вероятность мутации слайма."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potgreen"
 
@@ -962,7 +962,7 @@
 
 /obj/item/slimepotion/slime/slimeradio
 	name = "bluespace radio potion"
-	desc = "Странное химическое вещество, которое дает тем, кто его глотает, возможность транслировать и принимать подземные радиоволны."
+	desc = "Странное химическое вещество, дающее проглотившему его способность передавать и принимать подпространственные радиоволны."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potbluespace"
 
@@ -1018,7 +1018,7 @@
 
 /obj/item/areaeditor/blueprints/slime
 	name = "cerulean prints"
-	desc = "Одноразовые чертежи, сделанные из желеобразного органического материала. Расширяет возможности консоли управления."
+	desc = "Одноразовый набор чертежей из желеобразного органического материала. Увеличивает радиус действия консоли управления."
 	color = "#2956B2"
 
 /obj/item/areaeditor/blueprints/slime/edit_area()

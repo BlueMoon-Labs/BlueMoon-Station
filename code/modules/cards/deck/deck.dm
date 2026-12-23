@@ -1,6 +1,6 @@
 /obj/item/toy/cards/deck
 	name = "deck of cards"
-	desc = "Колода игральных карт космического уровня."
+	desc = "Колода игральных карт для использования в космосе."
 	icon = 'icons/obj/toys/toy.dmi'
 	deckstyle = "nanotrasen"
 	icon_state = "deck_nanotrasen_full"
@@ -166,7 +166,7 @@
 
 /obj/item/toy/cards/deck/syndicate
 	name = "suspicious looking deck of cards"
-	desc = "Колода игральных карт космического уровня. Они кажутся необычайно жесткими."
+	desc = "Колода игральных карт для использования в космосе. Они кажутся необычайно жёсткими."
 	icon_state = "deck_syndicate_full"
 	deckstyle = "syndicate"
 	card_hitsound = 'sound/weapons/bladeslice.ogg'

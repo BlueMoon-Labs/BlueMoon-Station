@@ -1,6 +1,6 @@
 /obj/item/storage/backpack/blueshield
 	name = "blueshield backpack"
-	desc = "Это очень прочный рюкзак для охраны."
+	desc = "Очень прочный рюкзак для охраны командования."
 	icon_state = "bspack"
 	item_state = "bspack"
 

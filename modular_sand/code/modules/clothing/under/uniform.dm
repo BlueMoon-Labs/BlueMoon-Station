@@ -9,7 +9,7 @@
 
 /obj/item/clothing/under/misc/cog/jumpskirt
 	name = "bronze jumpskirt"
-	desc = "юбка-комбинезон, покрытая латунью."
+	desc = "Юбка-комбинезон, покрытая латунью."
 	icon = 'modular_sand/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_sand/icons/mob/clothing/uniform.dmi'
 	anthro_mob_worn_overlay = 'modular_sand/icons/mob/clothing/uniform_digi.dmi'

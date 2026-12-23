@@ -6,7 +6,7 @@ RSF
 /obj/item/rsf
 	armor_type = /datum/armor/none
 	name = "\improper Rapid-Service-Fabricator"
-	desc = "Устройство, используемое для быстрого развертывания элементов обслуживания."
+	desc = "Устройство для быстрого создания предметов для обслуживающего персонала."
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "rsf"
 	lefthand_file = 'icons/mob/inhands/equipment/tools_lefthand.dmi'

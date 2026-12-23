@@ -76,7 +76,7 @@
 
 /obj/item/clothing/under/color/grey/glorf
 	name = "ancient jumpsuit"
-	desc = "Ужасно оборванный и потертый серый комбинезон. Похоже, его не мыли более десяти лет."
+	desc = "Ужасно рваный и потёртый серый комбинезон. Похоже, его не стирали больше десяти лет."
 	armor_type = /datum/armor/tactical
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 

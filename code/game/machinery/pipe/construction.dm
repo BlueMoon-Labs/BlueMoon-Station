@@ -225,7 +225,7 @@ Buildable meters
 
 /obj/item/pipe_meter
 	name = "meter"
-	desc = "Счетчик, который можно проложить на трубах."
+	desc = "Измерительный прибор, устанавливаемый на трубы."
 	icon = 'icons/obj/atmospherics/pipes/pipe_item.dmi'
 	icon_state = "meter"
 	item_state = "buildpipe"

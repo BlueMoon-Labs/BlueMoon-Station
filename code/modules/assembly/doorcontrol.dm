@@ -101,7 +101,7 @@
 
 /obj/item/assembly/control/massdriver
 	name = "mass driver controller"
-	desc = "Небольшое электронное устройство, способное управлять массовым драйвером."
+	desc = "Небольшое электронное устройство, способное управлять масс-драйвером."
 
 /obj/item/assembly/control/massdriver/activate()
 	cooldown = TRUE
@@ -144,7 +144,7 @@
 
 /obj/item/assembly/control/flasher
 	name = "flasher controller"
-	desc = "Пульт дистанционного управления для навесной мигалки."
+	desc = "Пульт дистанционного управления стационарной вспышкой."
 
 /obj/item/assembly/control/flasher/activate()
 	cooldown = TRUE
@@ -168,7 +168,7 @@
 
 /obj/item/assembly/control/electrochromatic
 	name = "electrochromatic glazing controller"
-	desc = "Переключатели связывали электрохроматические окна, оконные двери и шлюзы со стеклянными панелями."
+	desc = "Переключает прозрачность подключённых электрохромных окон, стеклянных дверей и шлюзов со стеклянными панелями."
 	can_change_id = TRUE
 	/// Stores our status to prevent windows from desyncing.
 	var/on = FALSE

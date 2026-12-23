@@ -4,7 +4,7 @@
 	ru_name = "анус"
 	ru_name_v = "анусе"
 	ru_name_capital = "Анус"
-	desc = "Вы видите, как их мягкие пончики раздвигают задницы."
+	desc = "Между ягодицами виднеется мягкое сморщенное колечко ануса."
 	icon_state = "anus"
 	zone = BODY_ZONE_PRECISE_GROIN
 	slot = ORGAN_SLOT_ANUS

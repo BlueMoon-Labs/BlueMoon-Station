@@ -113,7 +113,7 @@
 
 /obj/item/clothing/under/officesexy
 	name = "Revealing office uniform"
-	desc = "Сексуальная офисная униформа с низкой укороченной передней частью, позволяющей продемонстрировать грудь или бюстгальтер. И высокое платье, прикрывающее живот, в комплекте с набором пуговиц."
+	desc = "Сексуальная офисная форма с глубоким вырезом спереди, открывающим грудь или бюстгальтер, и юбкой с высокой талией, прикрывающей живот и украшенной рядом пуговиц."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	icon_state = "office_revealing"
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
@@ -168,7 +168,7 @@
 
 /obj/item/clothing/suit/toggle/tunnelfox
 	name = "tunnel fox jacket"
-	desc = "Правило туннельных лисиц!"
+	desc = "Туннельные лисы рулят!"
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	icon_state = "tunnelfox"
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi'

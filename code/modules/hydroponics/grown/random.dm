@@ -2,7 +2,7 @@
 
 /obj/item/seeds/random
 	name = "pack of strange seeds"
-	desc = "Таинственные семена, столь же странные, как следует из их названия. Жуткий."
+	desc = "Таинственные семена, столь же странные, как следует из их названия. Жутко."
 	icon_state = "seed-x"
 	species = "?????"
 	plantname = "strange plant"

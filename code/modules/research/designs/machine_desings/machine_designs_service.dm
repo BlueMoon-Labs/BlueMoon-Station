@@ -11,7 +11,7 @@
 
 /datum/design/board/seed_extractor
 	name = "Machine Design (Seed Extractor Board)"
-	desc = "Схема семяотделителя."
+	desc = "Печатная плата экстрактора семян."
 	id = "seed_extractor"
 	build_path = /obj/item/circuitboard/machine/seed_extractor
 	category = list ("Hydroponics Machinery")
@@ -35,7 +35,7 @@
 
 /datum/design/board/plantgenes
 	name = "Machine Design (Plant DNA Manipulator Board)"
-	desc = "Схема манипулятора растительной ДНК."
+	desc = "Печатная плата манипулятора ДНК растений."
 	id = "plantgenes"
 	build_path = /obj/item/circuitboard/machine/plantgenes
 	category = list ("Hydroponics Machinery")
@@ -43,7 +43,7 @@
 
 /datum/design/board/ayyplantgenes
 	name = "Machine Design (Alien Plant DNA Manipulator Board)"
-	desc = "Печатная плата современного манипулятора ДНК растений, использующего инопланетные технологии."
+	desc = "Печатная плата усовершенствованного манипулятора ДНК растений, использующего инопланетные технологии."
 	id = "ayyplantgenes"
 	build_path = /obj/item/circuitboard/machine/plantgenes/vault
 	category = list ("Hydroponics Machinery")
@@ -59,7 +59,7 @@
 
 /datum/design/board/dish_drive
 	name = "Machine Design (Dish Drive)"
-	desc = "Плата привода тарелки."
+	desc = "Печатная плата устройства сбора посуды."
 	id = "dish_drive"
 	build_path = /obj/item/circuitboard/machine/dish_drive
 	category = list ("Culinary Machinery")
@@ -91,7 +91,7 @@
 
 /datum/design/board/monkey_recycler
 	name = "Machine Design (Monkey Recycler Board)"
-	desc = "Печатная плата обезьяньего переработчика."
+	desc = "Печатная плата переработчика обезьян."
 	id = "monkey_recycler"
 	build_path = /obj/item/circuitboard/machine/monkey_recycler
 	category = list ("Misc. Machinery")
@@ -99,7 +99,7 @@
 
 /datum/design/board/processor
 	name = "Machine Design (Food/Slime Processor Board)"
-	desc = "Печатная плата процессорного блока. Отверткой отвертите схему, чтобы переключиться между едой (по умолчанию) или обработкой слизи."
+	desc = "Печатная плата перерабатывающего устройства. Используйте отвёртку на плате, чтобы переключиться между переработкой еды (по умолчанию) и слаймов."
 	id = "processor"
 	build_path = /obj/item/circuitboard/machine/processor
 	category = list ("Culinary Machinery")
@@ -107,7 +107,7 @@
 
 /datum/design/board/griddle
 	name = "Machine Design (Griddle Board)"
-	desc = "Плата для сковородки."
+	desc = "Печатная плата жарочной поверхности."
 	id = "griddle"
 	build_path = /obj/item/circuitboard/machine/griddle
 	category = list("Culinary Machinery")
@@ -115,7 +115,7 @@
 
 /datum/design/board/cooking_range
 	name = "Machine Design (Cooking Range Board)"
-	desc = "Схема комбинированной духовки и плиты."
+	desc = "Печатная плата комбинированной духовки и плиты."
 	id = "cooking_range"
 	build_path = /obj/item/circuitboard/machine/oven/range
 	category = list("Culinary Machinery")

@@ -14,7 +14,7 @@ They deal 35 brute (armor is considered).
 */
 /mob/living/simple_animal/hostile/megafauna/gladiator
 	name = "\proper The Gladiator"
-	desc = "Бессмертный пепельный ходок, чьи силы дарован самим некрополем."
+	desc = "Бессмертный пепельный ходок, чьи силы дарованы самим некрополем."
 	icon = 'modular_sand/icons/mob/lavaland/lavaland_monsters.dmi'
 	icon_state = "gladiator1"
 	icon_dead = "gladiator_dying"

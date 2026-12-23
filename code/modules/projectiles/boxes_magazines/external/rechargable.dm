@@ -35,7 +35,7 @@
 // MWS Magazine //
 /obj/item/ammo_box/magazine/mws_mag
 	name = "microbattery magazine"
-	desc = "Держатель микробатарейки для «Большого утюга»."
+	desc = "Держатель микробатареи для «Big Iron»."
 
 	icon = 'icons/obj/ammo.dmi'
 	icon_state = "mws_mag"

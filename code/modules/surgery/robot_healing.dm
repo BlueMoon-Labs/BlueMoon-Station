@@ -2,7 +2,7 @@
 
 /datum/surgery/robot_healing
 	name = "Repair Robotic Limbs"
-	desc = "Хирургическая процедура, обеспечивающая ремонт и техническое обслуживание роботизированных конечностей. Немного более эффективен, когда пациент серьезно поврежден."
+	desc = "Хирургическая процедура для ремонта и обслуживания роботизированных конечностей. Немного эффективнее при серьёзных повреждениях пациента."
 	replaced_by = /datum/surgery
 	steps = list(/datum/surgery_step/mechanic_open,
 				/datum/surgery_step/pry_off_plating,

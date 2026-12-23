@@ -26,7 +26,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/bread/plain
 	name = "bread"
-	desc = "Немного простого земляного хлеба."
+	desc = "Обычный старый добрый земной хлеб."
 	icon_state = "bread"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 7)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 10)
@@ -44,7 +44,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/bread/meat
 	name = "meatbread loaf"
-	desc = "Кулинарная база каждого уважающего себя красноречия/тг/энтльмена."
+	desc = "Основа рациона каждого уважающего себя красноречивого /tg/ентльмена."
 	icon_state = "meatbread"
 	slice_path = /obj/item/reagent_containers/food/snacks/breadslice/meat
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/nutriment/vitamin = 10)
@@ -60,7 +60,7 @@
 
 /obj/item/reagent_containers/food/snacks/store/bread/xenomeat
 	name = "xenomeatbread loaf"
-	desc = "Кулинарная база каждого уважающего себя красноречия/тг/энтльмена. Экстра-еретик."
+	desc = "Основа рациона каждого уважающего себя красноречивого /tg/ентльмена. Особенно еретический."
 	icon_state = "xenomeatbread"
 	slice_path = /obj/item/reagent_containers/food/snacks/breadslice/xenomeat
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/nutriment/vitamin = 10)
@@ -70,7 +70,7 @@
 
 /obj/item/reagent_containers/food/snacks/breadslice/xenomeat
 	name = "xenomeatbread slice"
-	desc = "Кусочек вкусного мясного хлеба. Экстра-еретик."
+	desc = "Кусочек вкусного мясного хлеба. Особенно еретический."
 	icon_state = "xenobreadslice"
 	filling_color = "#32CD32"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/consumable/nutriment/vitamin = 1)
@@ -292,7 +292,7 @@
 
 /obj/item/reagent_containers/food/snacks/butteredtoast
 	name = "buttered toast"
-	desc = "Слегка намажьте сливочным маслом кусок тоста."
+	desc = "Тост, слегка намазанный сливочным маслом."
 	icon = 'icons/obj/food/food.dmi'
 	icon_state = "butteredtoast"
 	bitesize = 3
@@ -304,7 +304,7 @@
 
 /obj/item/reagent_containers/food/snacks/butterbiscuit
 	name = "butter biscuit"
-	desc = "Ну смажь мой бисквит маслом!"
+	desc = "Вот это да, чтоб мне булочку маслом намазали!"
 	icon = 'icons/obj/food/food.dmi'
 	icon_state = "butterbiscuit"
 	filling_color = "#F0E68C"

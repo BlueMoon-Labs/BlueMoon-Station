@@ -29,7 +29,7 @@
 	. = ..()
 	holdingitems = list()
 	beaker = new /obj/item/reagent_containers/glass/beaker/large(src)
-	beaker.desc += " Может содержать смешанную пыль. Не вдыхайте это!"
+	beaker.desc += " Может содержать пыль от перемолотых предметов. Не вдыхать!"
 
 /obj/machinery/reagentgrinder/constructed/Initialize(mapload)
 	. = ..()

@@ -5,7 +5,7 @@
 
 /obj/structure/spider/spiderling/terror_spiderling
 	name = "spiderling"
-	desc = "Быстро движущийся крошечный паук, склонный издавать агрессивные шипящие звуки. Надеюсь, оно не вырастет."
+	desc = "Быстрый крошечный паук, то и дело агрессивно шипящий. Будем надеяться, он не вырастет."
 	icon_state = "spiderling"
 	anchored = 0
 	layer = 2.75

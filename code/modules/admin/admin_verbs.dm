@@ -704,7 +704,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/get_dynex_range()
 	set category = "Debug.2) Info"
 	set name = "Get DynEx Range"
-	set desc = "Получите расчетную дальность полета бомбы, используя взрывную силу."
+	set desc = "Оценить радиус взрыва бомбы по её мощности."
 
 	var/ex_power = input("Explosive Power:") as null|num
 	if (isnull(ex_power))
@@ -715,7 +715,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/get_dynex_power()
 	set category = "Debug.2) Info"
 	set name = "Get DynEx Power"
-	set desc = "Получите расчетную необходимую мощность бомбы для достижения определенной дальности."
+	set desc = "Оценить мощность бомбы, необходимую для заданного радиуса взрыва."
 
 	var/ex_range = input("Light Explosion Range:") as null|num
 	if (isnull(ex_range))
@@ -726,7 +726,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/set_dynex_scale()
 	set category = "Debug.6) Tweak"
 	set name = "Set DynEx Scale"
-	set desc = "Установите множитель масштаба взрывов динекса. По умолчанию — 0,5."
+	set desc = "Установить масштабный множитель динамических взрывов. По умолчанию — 0.5."
 
 	var/ex_scale = input("New DynEx Scale:") as null|num
 	if(!ex_scale)
@@ -943,7 +943,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/toggle_AI_interact()
 	set name = "Toggle Admin AI Interact"
 	set category = "Admin.Game"
-	set desc = "Позволяет вам взаимодействовать с большинством машин, как ИИ в роли призрака."
+	set desc = "Позволяет призраку взаимодействовать с большинством машин, как это делает ИИ."
 
 	AI_Interact = !AI_Interact
 	if(mob && IsAdminGhost(mob))

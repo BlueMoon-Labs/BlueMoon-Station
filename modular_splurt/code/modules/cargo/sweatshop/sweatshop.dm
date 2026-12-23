@@ -59,7 +59,7 @@
 
 /obj/item/nails
 	name = "metal nails"
-	desc = "Связка гвоздей, которыми забивают предметы."
+	desc = "Кучка гвоздей для вбивания в разные предметы."
 	icon = 'modular_splurt/icons/obj/cargo/sweatshop/sweatshop.dmi'
 	icon_state = "nails"
 	force = 0
@@ -70,7 +70,7 @@
 
 /obj/item/cushion
 	name = "Basic Cushion"
-	desc = "Бьется сидя на полу."
+	desc = "Лучше, чем сидеть на полу."
 	icon = 'modular_splurt/icons/obj/cargo/sweatshop/cloth.dmi'
 	icon_state = "clothcushion"
 	force = 0

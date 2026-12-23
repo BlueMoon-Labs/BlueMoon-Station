@@ -226,7 +226,7 @@
 
 /mob/living/simple_animal/chick
 	name = "\improper chick"
-	desc = "Очаровательны! Хотя они устраивают такой рэкет."
+	desc = "Очаровательны! Только вот уж очень шумные."
 	icon_state = "chick"
 	icon_living = "chick"
 	icon_dead = "chick_dead"
@@ -481,7 +481,7 @@
 
 /mob/living/simple_animal/babyKiwi
 	name = "baby space kiwi"
-	desc = "Такой обнимающийся."
+	desc = "Так и хочется обнять."
 	icon_state = "babykiwi"
 	icon_living = "babykiwi"
 	icon_dead = "babykiwi_dead"

@@ -7,6 +7,6 @@
 
 /atom/movable/screen/alert/status_effect/argent
 	name = "Argent Energized"
-	desc = "Энергия серебра проносится через ваше тело! Вы получите только 10% урона во время прилива энергии!"
+	desc = "Аргент-энергия проносится через ваше тело! Пока длится её прилив, вы получаете лишь 10% урона!"
 	icon = 'modular_sand/icons/hud/screen_alert.dmi'
 	icon_state = "argent"

@@ -62,7 +62,7 @@
 
 /obj/item/storage/box/service_permits
 	name = "box of service permits"
-	desc = "Имеет разрешения на прием новых сотрудников службы."
+	desc = "Содержит разрешения для новых сотрудников сервисного отдела."
 	illustration = "id"
 
 /obj/item/storage/box/service_permits/PopulateContents()

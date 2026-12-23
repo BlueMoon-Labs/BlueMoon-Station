@@ -4,7 +4,7 @@
 
 /obj/machinery/computer/telescience
 	name = "\improper Telepad Control Console"
-	desc = "Используется для телепортации объектов на теленаучную телепад и обратно."
+	desc = "Используется для телепортации объектов на теленаучный телепад и обратно."
 	icon_screen = "teleport"
 	icon_keyboard = "teleport_key"
 	circuit = /obj/item/circuitboard/computer/telesci_console

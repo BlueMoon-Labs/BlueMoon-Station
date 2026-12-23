@@ -124,7 +124,7 @@ Slimecrossing Armor
 
 /obj/item/clothing/head/peaceflower
 	name = "heroine bud"
-	desc = "Чрезвычайно захватывающий цветок, полный мирной магии."
+	desc = "Цветок, вызывающий сильнейшую зависимость и наполненный магией умиротворения."
 	icon = 'icons/obj/slimecrossing.dmi'
 	icon_state = "peaceflower"
 	item_state = "peaceflower"

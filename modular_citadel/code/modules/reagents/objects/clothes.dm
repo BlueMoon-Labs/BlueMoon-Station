@@ -6,7 +6,7 @@
 	name = "Synthetic hat"
 	icon = 'icons/obj/clothing/hats.dmi'
 	icon_state = "cowboy"
-	desc = "Синтезированная шляпа. Вы чувствуете необходимость держать его включенным всегда."
+	desc = "Синтезированная шляпа. Вы чувствуете непреодолимое желание никогда её не снимать."
 	//item_flags = NODROP //Tips their hat!
 
 /obj/item/clothing/head/hattip/on_attack_hand(mob/user, act_intent = user.a_intent, unarmed_attack_flags)

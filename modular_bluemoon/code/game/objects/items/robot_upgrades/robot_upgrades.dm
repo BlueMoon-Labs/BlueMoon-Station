@@ -87,7 +87,7 @@
 
 /obj/item/borg/upgrade/rcdsyndi
 	name = "cyborg industrial RCD"
-	desc = "Замена базового модуля УЗО на энергоэффективную версию Syndicate-класса."
+	desc = "Замена базового модуля РСУ на энергоэффективную версию производства Синдиката."
 	icon_state = "cyborg_upgrade2"
 	require_module = TRUE
 	module_type = list(/obj/item/robot_module/engineering)
@@ -174,7 +174,7 @@
 
 /obj/item/borg/upgrade/extinguisher_adv
 	name = "cyborg advanced fire extinguisher"
-	desc = "Атмосферный огнетушитель технического класса для наиболее опасного пламени."
+	desc = "Огнетушитель уровня атмосферного техника для борьбы с самым опасным пламенем."
 	icon_state = "cyborg_upgrade3"
 	require_module = TRUE
 	module_type = list(/obj/item/robot_module/engineering)
@@ -207,7 +207,7 @@
 
 /obj/item/borg/upgrade/gasanalyzer_advanced
 	name = "cyborg long ranged gas analyzer"
-	desc = "Газоанализатор атмосферного технического уровня для сканирования свойств газа на расстоянии."
+	desc = "Газоанализатор уровня атмосферного техника для определения свойств газа на расстоянии."
 	require_module = TRUE
 	module_type = list(/obj/item/robot_module/engineering)
 	module_flags = BORG_MODULE_ENGINEERING

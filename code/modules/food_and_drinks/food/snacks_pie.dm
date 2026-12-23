@@ -20,7 +20,7 @@
 
 /obj/item/reagent_containers/food/snacks/pie/cream
 	name = "banana cream pie"
-	desc = "Как дома, на планете клоунов! ГУДОК!"
+	desc = "Как дома, на планете клоунов! ХОНК!"
 	icon_state = "pie"
 	trash = /obj/item/trash/plate
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/nutriment/vitamin = 2)
@@ -158,7 +158,7 @@
 
 /obj/item/reagent_containers/food/snacks/pie/plump_pie
 	name = "plump pie"
-	desc = "Могу поспорить, вам нравятся вещи, сделанные из пухлых шлемов!"
+	desc = "Могу поспорить, вам нравятся блюда из толстошлемников!"
 	icon_state = "plump_pie"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 4)
 	tastes = list("pie" = 1, "mushroom" = 1)
@@ -170,7 +170,7 @@
 	var/fey = prob(10)
 	if(fey)
 		name = "exceptional plump pie"
-		desc = "Микроволновка захватывает феерическое настроение! Он приготовил исключительный пухлый пирог!"
+		desc = "Микроволновку охватило странное вдохновение! Она приготовила исключительный пирог из толстошлемника!"
 		bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/medicine/omnizine = 5, /datum/reagent/consumable/nutriment/vitamin = 4)
 		foodtype += ANTITOXIC
 	if(fey)
@@ -181,7 +181,7 @@
 /obj/item/reagent_containers/food/snacks/pie/xemeatpie
 	name = "xeno-pie"
 	icon_state = "xenomeatpie"
-	desc = "Вкусный мясной пирог. Вероятно, еретик."
+	desc = "Вкусный мясной пирог. Вероятно, еретический."
 	trash = /obj/item/trash/plate
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 5)
 	tastes = list("pie" = 1, "meat" = 1, "acid" = 1)
@@ -255,7 +255,7 @@
 
 /obj/item/reagent_containers/food/snacks/pie/berrytart
 	name = "berry tart"
-	desc = "Вкусный десерт из множества разных маленьких пирожков на тонкой корочке."
+	desc = "Вкусный десерт из множества разных мелких ягод на тонком корже."
 	icon_state = "berrytart"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 4)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/nutriment/vitamin = 5)
@@ -273,7 +273,7 @@
 
 /obj/item/reagent_containers/food/snacks/pie/blumpkinpie
 	name = "blumpkin pie"
-	desc = "Странный синий пирог, приготовленный из ядовитого болвана."
+	desc = "Странный синий пирог из ядовитой синей тыквы."
 	icon_state = "blumpkinpie"
 	slice_path = /obj/item/reagent_containers/food/snacks/blumpkinpieslice
 	slices_num = 5
@@ -283,7 +283,7 @@
 
 /obj/item/reagent_containers/food/snacks/blumpkinpieslice
 	name = "blumpkin pie slice"
-	desc = "Кусочек пирога со взбитыми сливками сверху. Это съедобно?"
+	desc = "Кусочек пирога из синей тыквы со взбитыми сливками сверху. Это съедобно?"
 	icon = 'icons/obj/food/piecake.dmi'
 	icon_state = "blumpkinpieslice"
 	trash = /obj/item/trash/plate
@@ -323,7 +323,7 @@
 
 /obj/item/reagent_containers/food/snacks/pie/baklava
 	name = "baklava"
-	desc = "Восхитительная полезная змейка из ореховых слоёв с тонким хлебом."
+	desc = "Восхитительное полезное лакомство из слоёв орехов и тонкого теста."
 	icon_state = "baklava"
 	slice_path = /obj/item/reagent_containers/food/snacks/baklavaslice
 	slices_num = 6
@@ -333,7 +333,7 @@
 
 /obj/item/reagent_containers/food/snacks/baklavaslice
 	name = "baklava dish"
-	desc = "Порция восхитительной полезной змейки из ореховых слоёв с тонким хлебом"
+	desc = "Порция восхитительного полезного лакомства из слоёв орехов и тонкого теста"
 	icon = 'icons/obj/food/piecake.dmi'
 	icon_state = "baklavaslice"
 	trash = /obj/item/trash/plate

@@ -115,7 +115,7 @@
 
 /obj/item/clothing/accessory/bear_patch
 	name = "BEAR Patch"
-	desc = "МЕДВЕДЬ — символика 446-й специальной разведывательной группы отряда КМП США «Чарли»."
+	desc = "BEAR — символика 446-й специальной разведывательной группы отряда КМП США «Чарли»."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/patch.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/patch.dmi'
 	icon_state = "bear_patch"
@@ -123,7 +123,7 @@
 
 /obj/item/clothing/accessory/usec_patch
 	name = "USEC Patch"
-	desc = "USEC - Стандартная символика солдат-контрактников PCCMG. Как говорится: Всегда на страже. Всегда под наблюдением."
+	desc = "USEC - Стандартная символика солдат-контрактников PCCMG. Как говорится: Всегда на страже. Всегда ведём наблюдение."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/patch.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/patch.dmi'
 	icon_state = "usec_patch"

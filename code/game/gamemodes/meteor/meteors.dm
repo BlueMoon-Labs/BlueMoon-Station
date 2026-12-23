@@ -339,7 +339,7 @@ GLOBAL_LIST_INIT(meteorsC, list(/obj/effect/meteor/dust)) //for space dust event
 /obj/effect/meteor/tunguska
 	name = "tunguska meteor"
 	icon_state = "flaming"
-	desc = "Ваша жизнь ненадолго проносится перед вашими глазами в тот момент, когда вы кладете их на это чудовище."
+	desc = "Вся жизнь проносится перед вашими глазами, едва вы замечаете это чудовище."
 	hits = 30
 	hitpwr = EXPLODE_DEVASTATE
 	heavy = TRUE
@@ -369,7 +369,7 @@ GLOBAL_LIST_INIT(meteorsSPOOKY, list(/obj/effect/meteor/pumpkin))
 
 /obj/effect/meteor/pumpkin
 	name = "PUMPKING"
-	desc = "ОТКАЧКА ПРИХОДИТ!"
+	desc = "ТЫКВЕННЫЙ КОРОЛЬ ГРЯДЁТ!"
 	icon = 'icons/obj/meteor_spooky.dmi'
 	icon_state = "pumpkin"
 	hits = 10

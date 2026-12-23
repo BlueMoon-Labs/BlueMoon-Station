@@ -41,7 +41,7 @@
 
 /obj/item/clothing/shoes/dragoncora
 	name = "Combat Boots"
-	desc = "Высокоскоростные боевые ботинки с низким сопротивлением."
+	desc = "Боевые ботинки для тех, кто действует быстро и без лишней возни."
 	icon_state = "combat"
 	item_state = "jackboots"
 	lefthand_file = 'icons/mob/inhands/equipment/security_lefthand.dmi'

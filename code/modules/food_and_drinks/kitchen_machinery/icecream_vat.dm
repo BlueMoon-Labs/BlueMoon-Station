@@ -288,7 +288,7 @@
 	name = "[flavour_name] icecream"
 	switch (flavour_name) // adding the actual reagents advertised in the ingredient list
 		if ("vanilla")
-			desc = "Вкусный рожок [cone_type] с начинкой из ванильного мороженого. Все остальные виды мороженого берут оттуда контент."
+			desc = "Вкусный рожок [cone_type] с ванильным мороженым. Все остальные виды мороженого берут основу отсюда."
 			reagents.add_reagent(/datum/reagent/consumable/vanilla, 3)
 			filling_color = "#ECE1C1"
 		if ("chocolate")
@@ -296,15 +296,15 @@
 			reagents.add_reagent(/datum/reagent/consumable/coco, 3)
 			filling_color = "#93673B"
 		if ("strawberry")
-			desc = "Вкусный рожок [cone_type] с клубничным мороженым. Определенно не из настоящей клубники."
+			desc = "Вкусный рожок [cone_type] с клубничным мороженым. Точно не из настоящей клубники."
 			reagents.add_reagent(/datum/reagent/consumable/berryjuice, 3)
 			filling_color = "#EFB4B4"
 		if ("peach")
-			desc = "Вкусный рожок [cone_type] с начинкой из персикового мороженого. Обязательно из настоящих персиков!"
+			desc = "Вкусный рожок [cone_type] с начинкой из персикового мороженого. Точно из настоящих персиков!"
 			reagents.add_reagent(/datum/reagent/consumable/peachjuice, 3)
 			filling_color = "#E78108"
 		if ("grape")
-			desc = "Вкусный рожок [cone_type] с начинкой из виноградного мороженого. Удивительно, но он сделан из настоящего розового винограда, а не из настоящего сахарного тростника."
+			desc = "Вкусный рожок [cone_type] с виноградным мороженым. Удивительно, но оно сделано из настоящего розового винограда. А вот сахарный тростник, вероятно, ненастоящий."
 			reagents.add_reagent(/datum/reagent/consumable/grapejuice, 3)
 			filling_color = "#FF1493"
 		if ("blue")
@@ -325,12 +325,12 @@
 					tastes = list("[custom_taste]" = 1)
 					reagents.force_alt_taste = TRUE
 				name = "[master.name] icecream"
-				desc = "Вкусный рожок [cone_type] с начинкой домашнего мороженого. Сделано из настоящего [master.name]. Разве это не что-то?"
+				desc = "Вкусный рожок [cone_type] с начинкой из авторского мороженого. Из настоящего [master.name]. Вот это да."
 				R.trans_to(src, 4)
 				add_overlay(flavoring)
 			else
 				name = "bland icecream"
-				desc = "Вкусный рожок [cone_type], наполненный анемичным, безвкусным мороженым. Вы задаетесь вопросом, почему его вообще взяли."
+				desc = "Вкусный рожок [cone_type] с бледным безвкусным мороженым. Интересно, зачем его вообще набирали..."
 				add_overlay("icecream_custom")
 	if(flavour_name != "custom")
 		src.add_overlay("icecream_[flavour_name]")

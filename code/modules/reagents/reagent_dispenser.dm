@@ -355,7 +355,7 @@
 
 /obj/structure/reagent_dispensers/virusfood
 	name = "virus food dispenser"
-	desc = "Дозатор низкоактивного мутагенного вируса."
+	desc = "Дозатор слабого мутагена для вирусов."
 	icon_state = "virus_food"
 	plane = ABOVE_WALL_PLANE
 	anchored = TRUE
@@ -521,7 +521,7 @@
 
 /obj/structure/reagent_dispensers/keg/catnip
 	name = "keg of catnip"
-	desc = "Бочонок счастья для вашей кошки или кошачьего."
+	desc = "Бочонок счастья для вашей кошки или фелинида."
 	icon_state = "greenkeg"
 	reagent_id = /datum/reagent/pax/catnip
 	tank_volume = 250

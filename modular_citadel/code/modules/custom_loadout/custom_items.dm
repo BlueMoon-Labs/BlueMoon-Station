@@ -15,7 +15,7 @@
 
 /obj/item/clothing/neck/petcollar/inferno
 	name = "Kiara's Collar"
-	desc = "Мягкий черный воротник, который, кажется, растягивается и подходит любому, кто его носит."
+	desc = "Мягкий чёрный ошейник, который, кажется, растягивается, подстраиваясь под любого владельца."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "infcollar"
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
@@ -71,7 +71,7 @@
 	name = "A special scarf"
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "zombscarf"
-	desc = "Модный воротник"
+	desc = "Модный ошейник"
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
 	dog_fashion = /datum/dog_fashion/head
 
@@ -127,7 +127,7 @@
 
 /obj/item/toy/plush/tree
 	name = "christmass tree plushie"
-	desc = "Праздничный плюш, который скрипит, когда его сжимаешь!"
+	desc = "Праздничная плюшевая игрушка, которая пищит, когда её сжимаешь!"
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "pine_c"
 	w_class = WEIGHT_CLASS_SMALL
@@ -221,7 +221,7 @@
 
 /obj/item/clothing/mask/gas/military
 	name = "Military Gas Mask"
-	desc = "Редкий противогаз ЧВК, один из очень дорогих. Внутри выглядит комфортно носить какое-то время. Однако кроваво-красные глаза, кажется, смотрят на тебя. Противный."
+	desc = "Редкий противогаз ЧВК из числа очень дорогих. Судя по внутренней отделке, его можно долго носить с комфортом. Однако кроваво-красные глаза словно смотрят на вас в ответ. Жутко."
 	icon = 'icons/obj/custom.dmi'
 	anthro_mob_worn_overlay = 'icons/mob/clothing/mask_muzzled.dmi'
 	item_state = "mgas"
@@ -231,14 +231,14 @@
 
 /obj/item/reagent_containers/food/drinks/flask/steel
 	name = "The End"
-	desc = "Простая стальная колба, запечатанная замком и ключом. На лицевой стороне надпись «Конец»."
+	desc = "Простая стальная фляжка, запертая на ключ. На лицевой стороне надпись «Конец»."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "steelflask"
 	volume = 60
 
 /obj/item/clothing/neck/petcollar/stripe //don't really wear this though please c'mon seriously guys
 	name = "collar"
-	desc = "Это воротник..."
+	desc = "Это ошейник..."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "petcollar-stripe"
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
@@ -298,7 +298,7 @@
 
 /obj/item/clothing/neck/petcollar/naomi
 	name = "worn pet collar"
-	desc = "Ошейник для домашних животных, который выглядит хорошо использованным."
+	desc = "Ошейник для питомца со следами долгого использования."
 
 /obj/item/clothing/neck/cloak/green
 	name = "Generic Green Cloak"
@@ -329,7 +329,7 @@
 
 /obj/item/custom/leechjar
 	name = "Jar of Leeches"
-	desc = "Сомнительное панацея. Пробка, кажется, запечатана довольно хорошо, и стекло невозможно разбить."
+	desc = "Сомнительная панацея. Пробка, кажется, закупорена довольно плотно, а стекло невозможно разбить."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "leechjar"
 	item_state = "leechjar"
@@ -377,7 +377,7 @@
 	name = "Leon's Skimpy Outfit"
 	icon = 'icons/obj/custom.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
-	desc =  "Довольно скудный наряд."
+	desc =  "Довольно откровенный наряд."
 	item_state = "shark_cloth"
 	icon_state = "shark_cloth"
 	mutantrace_variation = NONE
@@ -405,7 +405,7 @@
 
 /obj/item/clothing/head/hooded/cloakhood/zuliecloak
 	name = "NT Special Issue"
-	desc = "Эта шляпа, несомненно, лучшая из всех, передаваемых синим цветом в CentComm и обратно. Пахнет рыбой и чаем с оттенком антагонизма."
+	desc = "Эта шляпа, несомненно, лучшая из всех. Её пересылают на ЦентКом и обратно через блюспейс. Пахнет рыбой и чаем с ноткой антагонизма."
 	icon_state = "zuliecap"
 	item_state = "zuliecap"
 	icon = 'icons/obj/custom.dmi'
@@ -435,7 +435,7 @@
 
 /obj/item/clothing/suit/commjacket
 	name = "Dusty Commisar's Cloak"
-	desc = "Пальто имперского комиссара, прямо с передовой, полное грязи, пулевых отверстий и десятков маленьких карманов. Рядом с любопытным беркутом, сидящим на левой груди, на внутренней части пальто отчетливо видна надпись «200th Venoland». Однако он, безусловно, обладает впечатляющим талантом."
+	desc = "Пальто имперского комиссара прямо с передовой: грязь, пулевые отверстия и десятки маленьких карманов. Слева на груди — необычный золотой орёл, а на подкладке отчётливо видна надпись «200th Venoland». И всё же выглядит оно весьма внушительно."
 	icon_state = "commjacket"
 	item_state = "commjacket"
 	icon = 'icons/obj/custom.dmi'
@@ -473,7 +473,7 @@
 
 /obj/item/clothing/head/blueberet
 	name = "Atmos Beret"
-	desc = "Приталенный берет, разработанный для ношения компанией Atmos Techs."
+	desc = "Плотно сидящий берет для атмосферных техников."
 	icon_state = "blueberet"
 	item_state = "blueberet"
 	icon = 'icons/obj/custom.dmi'
@@ -561,7 +561,7 @@
 
 /obj/item/clothing/under/custom/customskirt
 	name = "unzipped atmos skirt"
-	desc = "Юбка-комбинезон атмосферного техника, верхняя половина которой застёгнута и обёрнута вокруг талии."
+	desc = "Юбка-комбинезон атмосферного техника с расстёгнутой и обёрнутой вокруг талии верхней половиной."
 	icon_state = "atmos_skirt"
 	item_state = "atmos_skirt"
 	icon = 'icons/obj/custom.dmi'
@@ -579,7 +579,7 @@
 
 /obj/item/clothing/under/custom/vest
 	name = "vest"
-	desc = "Жилет с подчеркивающей его рубашкой."
+	desc = "Жилет с рубашкой под ним."
 	icon_state = "vest"
 	item_state = "vest"
 	icon = 'icons/obj/custom.dmi'
@@ -588,7 +588,7 @@
 
 /obj/item/clothing/suit/custom/exo
 	name = "Full ExoFrame"
-	desc = "Костюм, специально разработанный для тех, кто живет и дышит оборудованием со специально оснащенными роботами-манипуляторами для точной работы даже на самых опасных работах."
+	desc = "Костюм для тех, кто живёт техникой. Оснащён специально изготовленными роботизированными манипуляторами для точной работы даже в самых опасных условиях."
 	icon_state = "frame"
 	item_state = "frame"
 	icon = 'icons/obj/custom.dmi'

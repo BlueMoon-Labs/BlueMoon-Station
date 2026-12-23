@@ -1,7 +1,7 @@
 /client/proc/admin_end_shift()
 	set category = "Admin.Shuttles"
 	set name = "End shift"
-	set desc = "Вызывает шаттл, как если бы раунд голосования прошел."
+	set desc = "Вызывает шаттл так, словно голосование за завершение раунда прошло успешно."
 
 	if(EMERGENCY_AT_LEAST_DOCKED)
 		return

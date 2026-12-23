@@ -1,6 +1,6 @@
 /turf/closed/wall/material
 	name = "wall"
-	desc = "Огромный кусок материала использовался для разделения комнат."
+	desc = "Огромный кусок материала, разделяющий помещения."
 	icon = 'icons/turf/walls/materialwall.dmi'
 	icon_state = "wall"
 	canSmoothWith = list(/turf/closed/wall/material)
@@ -19,4 +19,4 @@
 		new M.sheet_type(src, FLOOR(custom_materials[M] / MINERAL_MATERIAL_AMOUNT, 1))
 
 /turf/closed/wall/material/mat_update_desc(mat)
-	desc = "Огромный кусок [mat] использовался для разделения комнат."
+	desc = "Огромный кусок [mat], разделяющий помещения."

@@ -1,6 +1,6 @@
 /obj/machinery/computer/shuttle/labor
 	name = "labor shuttle console"
-	desc = "Раньше звонил и отправлял шаттл из трудового лагеря."
+	desc = "Используется для вызова и отправки шаттла трудового лагеря."
 	circuit = /obj/item/circuitboard/computer/labor_shuttle
 	shuttleId = "laborcamp"
 	possible_destinations = "laborcamp_home;laborcamp_away"

@@ -35,7 +35,7 @@
 
 /obj/item/gun/energy/goatgun
 	name = "goat gun"
-	desc = "В кого бы ты ни выстрелил, его ждет офигенный сюрприз." //ha ha I am funny man please laugh HAHAHAHAHAHAHAHA
+	desc = "В кого бы ты ни выстрелил, его ждёт бе-е-е-зобразный сюрприз." //ha ha I am funny man please laugh HAHAHAHAHAHAHAHA
 	icon = 'modular_sand/icons/obj/guns/goatgun.dmi'
 	icon_state = "goat_gun"
 	item_state = "c20r"

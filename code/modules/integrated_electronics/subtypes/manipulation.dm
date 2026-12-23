@@ -43,7 +43,7 @@
 
 /obj/item/integrated_circuit/manipulation/plant_module
 	name = "plant manipulation module"
-	desc = "Используется для выкорчевывания сорняков и сбора урожая/посадки лотков."
+	desc = "Используется для удаления сорняков, сбора урожая и посадки растений в лотки."
 	icon_state = "plant_m"
 	extended_desc = "The circuit accepts a reference to a hydroponic tray or an item on an adjacent tile. \
 	Mode input (0-harvest, 1-uproot weeds, 2-uproot plant, 3-plant seed) determines action. \
@@ -285,7 +285,7 @@
 
 /obj/item/integrated_circuit/manipulation/thrower
 	name = "thrower"
-	desc = "Компактная пусковая установка, позволяющая бросать предметы изнутри или рядом с плитками с достаточно низкой скоростью, чтобы не причинить кому-либо вреда."
+	desc = "Компактная пусковая установка для бросания предметов из сборки или с соседних клеток. Скорость достаточно мала, чтобы никому не навредить."
 	extended_desc = "The first and second inputs need to be numbers which correspond to the coordinates to throw objects at relative to the machine itself. \
 	The 'fire' activator will cause the mechanism to attempt to throw objects at the coordinates, if possible. Note that the \
 	projectile needs to be inside the machine, or on an adjacent tile, and must be medium sized or smaller. The assembly \
@@ -671,7 +671,7 @@
 // - repainting circuit - //
 /obj/item/integrated_circuit/manipulation/repaint
 	name = "auto-repainter"
-	desc = "Прямо внутри этого контура установлено странно большое количество аэрозольных баллончиков."
+	desc = "Внутри этой схемы установлено подозрительно много аэрозольных баллончиков."
 	extended_desc = "Takes a value in hexadecimal and uses it to repaint the assembly it is in."
 	cooldown_per_use = 10
 	complexity = 3

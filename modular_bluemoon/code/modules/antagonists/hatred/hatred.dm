@@ -549,7 +549,7 @@
 // 	max_ammo = 7 // 7+1 = 2 clips
 /obj/item/gun/ballistic/automatic/shotgun/aa12/hatred //заменил человеку без имени комбатку на АА-12
 	name = "\improper Automatic shotgun of Hatred"
-	desc = "Царапины на этом дробовике гласят: \"The Bringer of Doom\"."
+	desc = "На этом дробовике нацарапано: \"Несущий погибель\"."
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	max_integrity = 400 // will be damaged during antag's death implant detonation
 	fire_delay = 4
@@ -583,7 +583,7 @@
 // Частичный копипаст из обоих объектов.
 /obj/item/gun/ballistic/automatic/shotgun/doublebarrel_hatred
 	name = "\proper The \"Plan B\""
-	desc = "Царапины на этом обрезе двустволки гласят: \"Plan B\"."
+	desc = "На этом обрезе двустволки нацарапано: \"План Б\"."
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	icon_state = "shotgun"
 	item_state = "shotgun"
@@ -856,7 +856,7 @@
 
 /obj/item/clothing/head/invisihat/hatred
 	name = "Veil of Hatred"
-	desc = "Как только вы почувствовали <b><i>, что </i></b> побуждение совершить беспощадный геноцид мирного населения, вы ясно поняли, что были прокляты... благословлены... и... защищены невидимой Завесой Ненависти."
+	desc = "Почувствовав <b><i>тот самый</i></b> позыв к беспощадному истреблению мирных жителей, вы ясно осознали, что прокляты... благословлены... и... защищены невидимой Завесой Ненависти."
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	// clueless armor stats.
 	armor_type = /datum/armor/hatred_gear

@@ -4,7 +4,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/goose
 	name = "goose"
-	desc = "Это свободно"
+	desc = "Он на свободе"
 	icon_state = "goose" // sprites by cogwerks from goonstation, used with permission
 	icon_living = "goose"
 	icon_dead = "goose_dead"
@@ -301,7 +301,7 @@
 
 /datum/action/cooldown/goose_vomit
 	name = "Vomit"
-	desc = "Опорожните желудок по полу. Художественный."
+	desc = "Опорожните желудок прямо на пол. Настоящее искусство."
 	check_flags = AB_CHECK_CONSCIOUS
 	required_mobility_flags = NONE
 	icon_icon = 'icons/mob/animal.dmi'

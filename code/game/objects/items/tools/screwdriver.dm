@@ -125,7 +125,7 @@
 
 /obj/item/screwdriver/power
 	name = "hand drill"
-	desc = "Простая ручная дрель. Он оснащен винтовой насадкой."
+	desc = "Простая ручная электродрель с отвёрточной битой."
 	icon_state = "drill_screw"
 	item_state = "drill"
 	slot_flags = ITEM_SLOT_BELT

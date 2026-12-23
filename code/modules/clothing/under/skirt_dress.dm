@@ -68,7 +68,7 @@
 
 /obj/item/clothing/under/dress/blacktango
 	name = "black tango dress"
-	desc = "Наполненный латинским огнем."
+	desc = "Пылает латиноамериканской страстью."
 	icon_state = "black_tango"
 	item_state = "wcoat"
 	fitted = FEMALE_UNIFORM_TOP
@@ -76,7 +76,7 @@
 
 /obj/item/clothing/under/dress/westernbustle
 	name = "western bustle dress"
-	desc = "Наполненный западным огнем."
+	desc = "Пылает страстью Дикого Запада."
 	icon_state = "western_bustle"
 	item_state = "wcoat"
 	fitted = FEMALE_UNIFORM_TOP
@@ -84,7 +84,7 @@
 
 /obj/item/clothing/under/dress/flamenco
 	name = "flamenco dress"
-	desc = "Наполненный латинским огнем."
+	desc = "Пылает латиноамериканской страстью."
 	icon_state = "flamenco"
 	item_state = "wcoat"
 	fitted = FEMALE_UNIFORM_TOP
@@ -119,7 +119,7 @@
 
 /obj/item/clothing/under/dress/skirt/swept
 	name = "swept skirt"
-	desc = "Формальная юбка."
+	desc = "Строгая юбка."
 	icon_state = "skirt_swept"
 	body_parts_covered = GROIN
 	fitted = FEMALE_UNIFORM_TOP
@@ -135,7 +135,7 @@
 
 /obj/item/clothing/under/dress/redeveninggown
 	name = "red evening gown"
-	desc = "Маскарадный костюм для певцов космического бара."
+	desc = "Нарядное платье для певиц космического бара."
 	icon_state = "red_evening_gown"
 	item_state = "redeveninggown"
 	fitted = FEMALE_UNIFORM_TOP

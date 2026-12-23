@@ -2,7 +2,7 @@
 #define CHRONO_FRAME_COUNT 22
 /obj/item/chrono_eraser
 	name = "Timestream Eradication Device"
-	desc = "Результат запрещенных исследований времени-блюспейса: это устройство способно стирать существо из потока времени. Их никогда нет, их никогда не было и никогда не будет."
+	desc = "Результат запрещённых пространственно-временных исследований блюспейса. Это устройство стирает существо из временного потока. Оно не существует, никогда не существовало и никогда не будет существовать."
 	icon = 'icons/obj/chronos.dmi'
 	icon_state = "chronobackpack"
 	item_state = "backpack"
@@ -161,7 +161,7 @@
 
 /obj/effect/chrono_field
 	name = "eradication field"
-	desc = "Аура времени-блюспейс энергии."
+	desc = "Аура пространственно-временной блюспейс-энергии."
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "chronofield"
 	density = FALSE

@@ -1,5 +1,5 @@
 /obj/item/clothing/under/rank/captain
-	desc = "Это синий комбинезон с золотыми отметинами, обозначающими звание \"Captain\"."
+	desc = "Синий комбинезон с золотыми знаками различия, обозначающими звание \"Капитан\"."
 	name = "captain's jumpsuit"
 	icon_state = "captain"
 	item_state = "b_suit"
@@ -21,7 +21,7 @@
 
 /obj/item/clothing/under/rank/captain/skirt
 	name = "captain's jumpskirt"
-	desc = "Это синяя юбка-комбинезон с золотыми отметинами, обозначающими звание \"Captain\"."
+	desc = "Синяя юбка-комбинезон с золотыми знаками различия, обозначающими звание \"Капитан\"."
 	icon_state = "captain_skirt"
 	item_state = "b_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -57,7 +57,7 @@
 
 /obj/item/clothing/under/rank/captain/femformal
 	name = "captain's female formal outfit"
-	desc = "По иронии судьбы откровенное синее платье с золотыми отметинами, обозначающими звание \"Captain\"."
+	desc = "Иронично откровенное синее платье с золотыми знаками различия, обозначающими звание \"Капитан\"."
 	icon_state = "lewdcap"
 	item_state = "lewdcap"
 	alt_covers_chest = TRUE
@@ -87,6 +87,6 @@
 
 /obj/item/clothing/under/rank/bridgeofficer/formal
 	name = "bridge officer formal outfit"
-	desc = "Форма офицера мостика. Это формальный вариант."
+	desc = "Парадный вариант формы офицера мостика."
 	icon_state = "bridgesecformal"
 	item_state = "bridgesecformal"

@@ -425,7 +425,7 @@
 
 /obj/item/clothing/glasses/hud/spacecop
 	name = "police aviators"
-	desc = "За то, что ты думаешь, что выглядишь круто, жестоко обращаясь с протестующими и меньшинствами."
+	desc = "Чтобы казаться себе крутым, избивая протестующих и представителей меньшинств."
 	icon_state = "bigsunglasses"
 	hud_type = ANTAG_HUD_GANGSTER
 

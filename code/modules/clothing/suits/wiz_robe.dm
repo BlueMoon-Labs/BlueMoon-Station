@@ -31,13 +31,13 @@
 
 /obj/item/clothing/head/wizard/black
 	name = "black wizard hat"
-	desc = "Странная на вид черная шляпа, наверняка принадлежащая настоящему скелету. Жуткий."
+	desc = "Странная на вид чёрная шляпа, наверняка принадлежащая настоящему скелету. Жуть."
 	icon_state = "blackwizard"
 	dog_fashion = null
 
 /obj/item/clothing/head/wizard/fake
 	name = "wizard hat"
-	desc = "На нем блестками написано WIZZARD. В комплекте крутая борода."
+	desc = "На ней блёстками написано WIZZARD. В комплекте крутая борода."
 	icon_state = "wizard-fake"
 	gas_transfer_coefficient = 1
 	permeability_coefficient = 1
@@ -47,7 +47,7 @@
 
 /obj/item/clothing/head/wizard/marisa
 	name = "witch hat"
-	desc = "Странный вид шляпы. Вызывает желание метать огненные шары."
+	desc = "Шляпа странного вида. Вызывает желание метать огненные шары."
 	icon_state = "marisa"
 	dog_fashion = null
 
@@ -299,7 +299,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/shielded/wizard
 	name = "battlemage armour"
-	desc = "Не все волшебники боятся близкого знакомства. Зачарованные застежки позволяют держать под рукой книгу заклинаний или палочку."
+	desc = "Не все волшебники боятся ближнего боя. Зачарованные застёжки позволяют держать под рукой книгу заклинаний или палочку."
 	icon_state = "battlemage"
 	item_state = "battlemage"
 	tail_state = "wizard_battle"

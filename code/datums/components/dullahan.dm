@@ -70,7 +70,7 @@
 	var/mob/living/carbon/human/H = parent
 	if(length(H.name))
 		dullahan_head.name = "[H.name]'s head"
-		dullahan_head.desc = "обезглавленная голова [H.name]"
+		dullahan_head.desc = "отрубленная голова [H.name]"
 		return TRUE
 	addtimer(CALLBACK(src, PROC_REF(update_name), retries + 1), 2 SECONDS)
 
@@ -158,7 +158,7 @@
 
 /datum/action/item_action/organ_action/dullahan
 	name = "Toggle Perspective"
-	desc = "Переключайтесь между обычным видением головы или слепым наблюдением тела."
+	desc = "Переключайтесь между обычным зрением из головы и слепым восприятием из тела."
 
 /datum/action/item_action/organ_action/dullahan/Trigger()
 	. = ..()

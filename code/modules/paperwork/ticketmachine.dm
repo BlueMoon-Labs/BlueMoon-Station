@@ -88,7 +88,7 @@
 
 /obj/item/assembly/control/ticket_machine
 	name = "ticket machine controller"
-	desc = "Пульт дистанционного управления для билетного автомата HoP."
+	desc = "Пульт дистанционного управления автоматом электронной очереди главы персонала."
 	var/datum/weakref/linked //To whom are we linked?
 
 /obj/item/assembly/control/ticket_machine/Initialize(mapload)
@@ -198,7 +198,7 @@
 
 /obj/item/ticket_machine_ticket
 	name = "Ticket"
-	desc = "Билет, подтверждающий ваше место в очереди к руководителю отдела кадров. Изготовлен из запатентованной НаноТрейзен NanoPaper®. Несмотря на то, что его форма твердая, кажется, что она слегка мерцает. Ощущается (и горит) как настоящая вещь."
+	desc = "Талон с вашим номером в очереди к главе персонала. Изготовлен из запатентованной НаноТрейзен NanoPaper®. Хотя он вполне осязаем, его очертания слегка мерцают. На ощупь (и при горении) — как настоящая бумага."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "ticket"
 	maptext_x = 7

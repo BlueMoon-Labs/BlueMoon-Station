@@ -45,7 +45,7 @@
 
 /obj/effect/landmark/awaystart
 	name = "away mission spawn"
-	desc = "Случайно выбранные точки появления миссий."
+	desc = "Случайно выбираемые точки появления в выездных миссиях."
 	var/id
 	var/delay = TRUE // If the generated destination should be delayed by configured gateway delay
 

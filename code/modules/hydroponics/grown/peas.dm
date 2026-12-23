@@ -35,7 +35,7 @@
 // Laughin' Peas
 /obj/item/seeds/peas/laugh
 	name = "pack of laughin' peas"
-	desc = "Эти семена излучают очень мягкий фиолетовый свет. Из них должен вырасти Laughin' Peas."
+	desc = "Эти семена излучают очень мягкий фиолетовый свет. Из них должен вырасти смешливый горох."
 	icon_state = "seed-laughpeas"
 	species = "laughpeas"
 	plantname = "Laughin' Peas"
@@ -93,7 +93,7 @@
 /obj/item/reagent_containers/food/snacks/grown/peace
 	seed = /obj/item/seeds/peas/laugh/peace
 	name = "cluster of world peas"
-	desc = "Растение, открытое в результате обширной генной инженерии и многократной работы по прививке. Ходят слухи, что он принесет мир любому, кто его съест. В более широком сообществе AgSci он получил прозвище «Pax Mundi»." //at last... world peas. I'm not sorry.
+	desc = "Растение, полученное путём масштабной генной инженерии и многократных прививок. По слухам, оно приносит покой каждому, кто его съест. В сообществе AgSci оно получило прозвище «Pax Mundi»." //at last... world peas. I'm not sorry.
 	icon_state = "worldpeas"
 	filling_color = "#0099CC"
 	bitesize_mod = 4

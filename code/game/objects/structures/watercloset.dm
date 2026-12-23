@@ -1,6 +1,6 @@
 /obj/structure/toilet
 	name = "toilet"
-	desc = "HT-451, устройство для удаления мелких отходов с вращающимся моментом. Этот кажется удивительно чистым."
+	desc = "HT-451 — устройство для удаления мелких отходов с вращательным приводом. Это выглядит на удивление чистым."
 	icon = 'icons/obj/watercloset.dmi'
 	icon_state = "toilet00"
 	density = FALSE
@@ -188,7 +188,7 @@
 
 /obj/structure/urinal
 	name = "urinal"
-	desc = "HU-452, экспериментальный писсуар. В комплект входит экспериментальный торт-писсуар."
+	desc = "HU-452, экспериментальный писсуар. В комплекте экспериментальная писсуарная таблетка."
 	icon = 'icons/obj/watercloset.dmi'
 	icon_state = "urinal"
 	density = FALSE
@@ -265,7 +265,7 @@
 
 /obj/item/reagent_containers/food/urinalcake
 	name = "urinal cake"
-	desc = "Благородный торт-писсуар, защищающий трубы станции от станционной мочи. Не ешьте."
+	desc = "Благородная писсуарная таблетка, защищающая трубы станции от мочи. Не есть."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "urinalcake"
 	w_class = WEIGHT_CLASS_TINY
@@ -278,7 +278,7 @@
 
 /obj/machinery/shower
 	name = "shower"
-	desc = "ХС-451. Установлен в 2550-х годах Отделом гигиены НаноТрейзен."
+	desc = "HS-451. Установлен в 2550-х годах Отделом гигиены НаноТрейзен."
 	icon = 'icons/obj/watercloset.dmi'
 	icon_state = "shower"
 	density = FALSE
@@ -959,13 +959,13 @@
 
 /obj/structure/sink/well
 	name = "well"
-	desc = "Колодец, используемый для получения воды из подземного резервуара."
+	desc = "Колодец для добычи воды из подземного источника."
 	icon_state = "well"
 
 //The making of the well
 /obj/structure/well_foundation
 	name = "well foundation"
-	desc = "Небольшой участок земли, готовый для того, чтобы над ним сделать колодец. Просто используйте лопату!"
+	desc = "Небольшой участок земли, на котором можно выкопать колодец. Просто возьмите лопату!"
 	icon = 'icons/obj/watercloset.dmi'
 	icon_state = "well_1"
 	density = FALSE
@@ -977,13 +977,13 @@
 	if(steps == 0 && S.tool_behaviour == TOOL_SHOVEL)
 		S.use_tool(src, user, 80, volume=100)
 		steps = 1
-		desc = "Глубокий участок земли, готовый для того, чтобы над ним прорыли колодец. Просто добавьте немного песчаника!"
+		desc = "Глубокая яма, из которой получится колодец. Просто добавьте немного песчаника!"
 		icon_state = "well_1"
 		return TRUE
 	if(steps == 1 && istype(S, /obj/item/stack/sheet/mineral/sandstone))
 		if(S.use(15))
 			steps = 2
-			desc = "Клочок грязи и кирпичей. Просто добавьте еще немного песчаника!"
+			desc = "Участок земли и кирпичей. Просто добавьте ещё немного песчаника!"
 			icon_state = "well_2"
 			return TRUE
 		else
@@ -992,7 +992,7 @@
 	if(steps == 2 && istype(S, /obj/item/stack/sheet/mineral/sandstone))
 		if(S.use(25))
 			steps = 3
-			desc = "Большой колодец, готовый к выкапыванию. Просто используйте лопату!"
+			desc = "Большое основание колодца, готовое к выкапыванию. Просто возьмите лопату!"
 			icon_state = "well_3"
 			return TRUE
 		else
@@ -1001,13 +1001,13 @@
 	if(steps == 3 && S.tool_behaviour == TOOL_SHOVEL)
 		S.use_tool(src, user, 80, volume=100)
 		steps = 4
-		desc = "Глубокий участок земли, нужно что-нибудь, чтобы держать ведро и веревку. Просто добавьте несколько деревянных досок!"
+		desc = "Глубокая яма: нужно что-то, чтобы держать ведро и верёвку. Просто добавьте несколько деревянных досок!"
 		icon_state = "well_3"
 		return TRUE
 	if(steps == 4 && istype(S, /obj/item/stack/sheet/mineral/wood))
 		if(S.use(3))
 			steps = 5
-			desc = "Колодец выкопанный, Колодец выкопанный без веревки. Просто добавьте немного ткани!"
+			desc = "Выкопанный колодец без верёвки. Просто добавьте немного ткани!"
 			icon_state = "well_4"
 			return TRUE
 		else
@@ -1016,7 +1016,7 @@
 	if(steps == 5 && istype(S, /obj/item/stack/sheet/cloth))
 		if(S.use(2))
 			steps = 6
-			desc = "Выкопанный колодец с веревкой. Просто добавьте деревянное ведро!"
+			desc = "Выкопанный колодец с верёвкой. Просто добавьте деревянное ведро!"
 			icon_state = "well_5"
 			return TRUE
 		else

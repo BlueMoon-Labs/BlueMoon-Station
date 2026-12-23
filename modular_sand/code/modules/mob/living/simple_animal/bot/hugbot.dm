@@ -14,7 +14,7 @@
 
 /mob/living/simple_animal/bot/hugbot
 	name = "\improper Hugbot"
-	desc = "Маленький приятный робот. Он выглядит взволнованным."
+	desc = "Маленький робот, которого так и хочется обнять. Он выглядит взволнованным."
 	icon = 'modular_sand/icons/mob/aibots.dmi'
 	icon_state = "hugbot1"
 	density = FALSE

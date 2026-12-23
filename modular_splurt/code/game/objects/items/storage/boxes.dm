@@ -1,7 +1,7 @@
 /obj/item/storage/box/medipens/lewd
 	name = "Lewd medipen box"
 	icon = 'modular_splurt/icons/obj/storage.dmi'
-	desc = "Коробка, полная медикаментов, призванных оказывать на людей интересное воздействие. Ни один из них не имеет близкого к медицинскому применению."
+	desc = "Коробка медипенов, оказывающих на людей интересные эффекты. Ни один из них даже отдалённо не предназначен для медицинского применения."
 	illustration = "syringe_lewd"
 
 /obj/item/storage/box/medipens/lewd/PopulateContents()

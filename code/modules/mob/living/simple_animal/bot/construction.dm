@@ -403,7 +403,7 @@
 //Secbot Assembly
 /obj/item/bot_assembly/secbot
 	name = "incomplete securitron assembly"
-	desc = "Какая-то причудливая сборка из датчика приближения, шлема и сигнальщика."
+	desc = "Какая-то причудливая сборка из датчика приближения, шлема и передатчика сигналов."
 	icon_state = "helmet_signaler"
 	item_state = "helmet"
 	created_name = "Securitron" //To preserve the name if it's a unique securitron I guess
@@ -539,7 +539,7 @@
 //Firebot Assembly
 /obj/item/bot_assembly/firebot
 	name = "incomplete firebot assembly"
-	desc = "Огнетушитель с прикрепленной к нему рукояткой."
+	desc = "Огнетушитель с прикреплённой к нему рукой."
 	icon_state = "firebot_arm"
 	created_name = "Firebot"
 

@@ -39,7 +39,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/syndicate/hunter
 	name = "Shuttle Navigation Computer"
-	desc = "Используется для обозначения точного транзитного места для поездки."
+	desc = "Используется для точного указания места назначения."
 	shuttleId = "huntership"
 	lock_override = CAMERA_LOCK_STATION
 	shuttlePortId = "huntership_custom"

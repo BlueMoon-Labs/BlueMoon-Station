@@ -214,7 +214,7 @@ GLOBAL_LIST_INIT(fluid_duct_recipes, list(
 // SKYRAT CHANGE: Made BSRPD into a subtype of RPD, additionally made it work at range.
 /obj/item/pipe_dispenser
 	name = "Rapid Piping Device (RPD)"
-	desc = "Устройство, используемое для быстрой передачи вещей."
+	desc = "Устройство для быстрой прокладки труб."
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "rpd"
 	lefthand_file = 'icons/mob/inhands/equipment/tools_lefthand.dmi'

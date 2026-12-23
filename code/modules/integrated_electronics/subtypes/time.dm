@@ -172,14 +172,14 @@
 
 /obj/item/integrated_circuit/time/clock/station
 	name = "integrated clock (Station Time)"
-	desc = "Сообщает вам время в терминах и с поправкой на вашу местную станцию или планету."
+	desc = "Показывает местное время вашей станции или планеты."
 
 /obj/item/integrated_circuit/time/clock/station/get_time()
 	return STATION_TIME(FALSE, world.time)
 
 /obj/item/integrated_circuit/time/clock/bluespace
 	name = "integrated clock (Bluespace Absolute Time)"
-	desc = "Сообщает вам, какое время в блюспейсе «Абсолютное время», независимо от местного замедления времени или других явлений."
+	desc = "Показывает абсолютное блюспейс-время, не зависящее от местного замедления времени и других явлений."
 
 /obj/item/integrated_circuit/time/clock/bluespace/get_time()
 	return REALTIMEOFDAY

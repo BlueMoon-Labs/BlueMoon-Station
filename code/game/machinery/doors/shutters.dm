@@ -1,7 +1,7 @@
 /obj/machinery/door/poddoor/shutters
 	gender = PLURAL
 	name = "shutters"
-	desc = "Механические металлические ставни, управляемые кнопкой с магнитным уплотнением, сохраняют герметичность."
+	desc = "Механические металлические ставни с кнопочным управлением и магнитным уплотнением, обеспечивающим герметичность."
 	icon = 'icons/obj/doors/shutters.dmi'
 	layer = SHUTTER_LAYER
 	closingLayer = SHUTTER_LAYER
@@ -37,7 +37,7 @@
 
 /obj/machinery/door/poddoor/shutters/radiation
 	name = "radiation shutters"
-	desc = "Облицованные свинцом ставни, выкрашенные в желтый цвет, с символом радиоактивной опасности. Блокирует большую часть радиации"
+	desc = "Облицованные свинцом ставни, выкрашенные в жёлтый цвет, со знаком радиационной опасности. Блокируют большую часть радиации"
 	icon = 'icons/obj/doors/shutters_radiation.dmi'
 	icon_state = "closed"
 	rad_insulation = 0.2

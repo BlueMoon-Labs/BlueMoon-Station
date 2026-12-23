@@ -66,7 +66,7 @@
 //Galaxy Thistle
 /obj/item/seeds/galaxythistle
 	name = "pack of galaxythistle seeds"
-	desc = "Впечатляющий вид сорняков, который, как полагают, произошел от простого расторопши. Содержит флаволигнаны, которые могут помочь восстановить поврежденную печень."
+	desc = "Впечатляющий вид сорняков, который, как полагают, произошёл от обычной расторопши. Содержит флаволигнаны, способствующие восстановлению повреждённой печени."
 	icon_state = "seed-galaxythistle"
 	species = "galaxythistle"
 	plantname = "Galaxythistle"
@@ -217,7 +217,7 @@
 
 /obj/item/reagent_containers/food/snacks/grown/cherry_bomb
 	name = "cherry bombs"
-	desc = "Вам кажется, что вы слышите шипение крошечного предохранителя."
+	desc = "Вам кажется, что вы слышите шипение крошечного фитиля."
 	icon_state = "cherry_bomb"
 	filling_color = rgb(20, 20, 20)
 	seed = /obj/item/seeds/cherry/bomb
@@ -359,7 +359,7 @@
 			W.use(1)
 			fused = TRUE
 			icon_state = "coconut_grenade"
-			desc = "Самодельная бомба из кокоса. По вашим оценкам, предохранителя хватит на 5 секунд."
+			desc = "Самодельная бомба из кокоса. По вашим оценкам, фитиль прогорит за 5 секунд."
 			name = "coconut bomb"
 			return
 	//ADDING STRAW LOGIC
@@ -543,7 +543,7 @@
 /obj/item/reagent_containers/food/snacks/grown/aloe
 	seed = /obj/item/seeds/aloe
 	name = "aloe"
-	desc = "Срежьте листья с растения алоэ."
+	desc = "Срезанные листья алоэ."
 	icon_state = "aloe"
 	filling_color = "#90EE90"
 	bitesize_mod = 5

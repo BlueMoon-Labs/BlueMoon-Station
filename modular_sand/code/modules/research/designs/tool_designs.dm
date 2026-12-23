@@ -10,7 +10,7 @@
 
 /datum/design/computermath
 	name = "Problem Computer"
-	desc = "Решайте математические задачи. Сделайте их правильными, получите кредиты."
+	desc = "Решайте математические задачи. За правильные ответы получайте кредиты."
 	id = "computermath"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 250, /datum/material/glass = 250, /datum/material/plastic = 250)

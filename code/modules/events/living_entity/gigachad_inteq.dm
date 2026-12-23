@@ -252,7 +252,7 @@
 	return
 /mob/living/simple_animal/hostile/malf_drone/experimental
 	name = "Experimental drone"
-	desc = "Вы видите необычный дрон, загрунтованный, но не покрашенный. Передняя часть усеяна датчиками, а под днищем виден крупнокалиберный пулемет и ротовая часть ракетницы."
+	desc = "Вы видите необычный дрон, загрунтованный, но не покрашенный. Передняя часть усеяна датчиками, а под днищем видны крупнокалиберный пулемёт и раструб ракетной установки."
 	projectiletype = /obj/item/projectile/bullet/a308
 	projectilesound = 'modular_bluemoon/sound/weapons/carcannon1.ogg'
 	var/alt_projectilesound = 'modular_bluemoon/sound/weapons/rocketlaunch.ogg'

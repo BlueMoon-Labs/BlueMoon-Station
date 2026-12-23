@@ -133,7 +133,7 @@
 /obj/item/clothing/head/radiation
 	name = "radiation hood"
 	icon_state = "rad"
-	desc = "Капюшон с радиационно-защитными свойствами. На этикетке написано: «Сделано из свинца. Пожалуйста, не расходуйте изоляцию»."
+	desc = "Капюшон, защищающий от радиации. На этикетке написано: «Изготовлено со свинцом. Пожалуйста, не ешьте изоляцию»."
 	clothing_flags = THICKMATERIAL
 	flags_inv = HIDEMASK|HIDEEARS|HIDEFACE|HIDEEYES|HIDEHAIR|HIDEFACIALHAIR|HIDESNOUT
 	armor_type = /datum/armor/radiation
@@ -147,7 +147,7 @@
 
 /obj/item/clothing/suit/radiation
 	name = "radiation suit"
-	desc = "Костюм, защищающий от радиации. На этикетке написано: «Сделано из свинца. Пожалуйста, не расходуйте изоляцию»."
+	desc = "Костюм, защищающий от радиации. На этикетке написано: «Изготовлено со свинцом. Пожалуйста, не ешьте изоляцию»."
 	icon_state = "rad"
 	item_state = "rad_suit"
 	tail_state = "ert-engineer"

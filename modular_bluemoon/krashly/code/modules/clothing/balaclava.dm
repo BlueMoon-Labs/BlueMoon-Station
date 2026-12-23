@@ -9,7 +9,7 @@
 
 /obj/item/clothing/mask/surgical/plaguedoc_new
 	name = "plague doctor mask"
-	desc = "Клюв ворона и два грязных стакана."
+	desc = "Вороний клюв и два грязных стёклышка."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/mask.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/mask.dmi'
 	icon_state = "plaguedoc_mask"

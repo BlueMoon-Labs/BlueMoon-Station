@@ -145,7 +145,7 @@ GLOBAL_LIST_EMPTY(mobs_with_editable_flavor_text) //et tu, hacky code
 // BLUEMOON EDIT START - заменил систему ингейм смены флаворов на более простую и релевантную
 /mob/proc/manage_flavor_tests()
 	set name = "Manage Flavor"
-	set desc = "Используется для управления различными вкусами."
+	set desc = "Позволяет управлять различными описаниями персонажа."
 	set category = "IC"
 
 	if(!isliving(src))
@@ -287,7 +287,7 @@ GLOBAL_LIST_EMPTY(mobs_with_editable_flavor_text) //et tu, hacky code
 
 /mob/proc/set_pose()
 	set name = "Set Pose"
-	set desc = "Устанавливает временный текст вкуса"
+	set desc = "Задаёт временное описание персонажа"
 	set category = "Say"
 	// BLUEMOON EDIT START - перенос темпфлавора на хардкод
 	var/mob/living/our_mob = src

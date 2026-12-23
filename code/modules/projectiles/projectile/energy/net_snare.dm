@@ -23,7 +23,7 @@
 
 /obj/effect/nettingportal
 	name = "DRAGnet teleportation field"
-	desc = "Поле блюспейс-энергии, телепортирующее цель."
+	desc = "Поле блюспейс-энергии, захватывающее цель для телепортации."
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "dragnetfield"
 	light_range = 3

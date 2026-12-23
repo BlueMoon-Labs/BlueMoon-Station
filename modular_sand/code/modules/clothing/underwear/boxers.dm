@@ -1,6 +1,6 @@
 /obj/item/clothing/underwear/briefs
 	name = "briefs"
-	desc = "Не буду коммандос."
+	desc = "Без белья не останетесь."
 	icon_state = "briefs"
 	under_type = /obj/item/clothing/underwear/briefs
 	body_parts_covered = GROIN
@@ -51,12 +51,12 @@
 
 /obj/item/clothing/underwear/briefs/boxers/uk
 	name = "uk boxers"
-	desc = "У тебя есть лицензия на этого донга?"
+	desc = "У тебя есть лицензия на этот член?"
 	icon_state = "boxers_uk"
 
 /obj/item/clothing/underwear/briefs/boxers/usa
 	name = "usa boxers"
-	desc = "Не так свободно, как коммандос."
+	desc = "Не так свободно, как без трусов."
 	icon_state = "boxers_assblastusa"
 
 /obj/item/clothing/underwear/briefs/jockstrap
@@ -65,7 +65,7 @@
 
 /obj/item/clothing/underwear/briefs/mankini
 	name = "mankini"
-	desc = "Странный."
+	desc = "Развратно."
 	icon_state = "mankini"
 
 /obj/item/clothing/underwear/briefs/panties
@@ -137,5 +137,5 @@
 
 /obj/item/clothing/underwear/briefs/panties/usa
 	name = "usa panties"
-	desc = "Не так бесплатно, как отсутствие одежды."
+	desc = "Далеко не так свободно, как совсем без трусиков."
 	icon_state = "panties_assblastusa"

@@ -138,7 +138,7 @@
 
 /turf/open/indestructible/necropolis
 	name = "necropolis floor"
-	desc = "Это относится к вам подозрительно."
+	desc = "Оно подозрительно на вас поглядывает."
 	icon = 'icons/turf/floors.dmi'
 	icon_state = "necro1"
 	baseturfs = /turf/open/indestructible/necropolis

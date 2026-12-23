@@ -1,7 +1,7 @@
 /obj/item/toy/carvingstone
 	var/stone_sound = 'modular_splurt/sound/carvings/hello.ogg'
 	name = "Hello Carving Stone"
-	desc = "У этого камня лицо, которое выглядит счастливым, увидев, что вы вырезаны на нем."
+	desc = "На этом камне высечено лицо, которое словно радуется встрече с вами."
 	attack_verb = list("bonked", "bapped")
 	icon = 'modular_splurt/icons/obj/carvingstones/carving_stones.dmi'
 	icon_state = "hello"
@@ -19,7 +19,7 @@
 /obj/item/toy/carvingstone/verygood
 	stone_sound = 'modular_splurt/sound/carvings/very_good.ogg'
 	name = "Very Good Carving Stone"
-	desc = "Лицо этого резного камня выглядит так, словно его забавляют."
+	desc = "На этом камне высечено довольное лицо."
 	icon_state = "very_good"
 
 /obj/item/toy/carvingstone/imsorry
@@ -60,7 +60,7 @@
 
 /datum/supply_pack/costumes_toys/carvingstones
 	name = "Carving Stones Crate"
-	desc = "Расскажите своим друзьям и врагам, что вы о них думаете, посредством общения с глазу на глаз!"
+	desc = "Покажите друзьям и врагам, что вы о них думаете, с помощью общения по принципу «камнем в лицо»!"
 	cost = 600
 	contains = list(/obj/item/toy/carvingstone,
 	/obj/item/toy/carvingstone,

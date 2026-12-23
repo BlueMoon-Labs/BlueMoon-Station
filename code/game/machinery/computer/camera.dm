@@ -277,7 +277,7 @@
 
 /obj/machinery/computer/security/research
 	name = "research camera console"
-	desc = "Используется для доступа к различным камерам в науке."
+	desc = "Используется для доступа к различным камерам научного отдела."
 	network = list("rd")
 	circuit = /obj/item/circuitboard/computer/research
 
@@ -295,7 +295,7 @@
 
 /obj/machinery/computer/security/qm
 	name = "\improper Quartermaster's camera console"
-	desc = "Консоль с доступом к сетям камер добычи полезных ископаемых, вспомогательной базы и хранилища."
+	desc = "Консоль с доступом к сетям камер шахты, вспомогательной базы и хранилища."
 	network = list("mine", "auxbase", "vault")
 	circuit = null
 
@@ -321,7 +321,7 @@
 
 /obj/machinery/computer/security/telescreen/entertainment
 	name = "entertainment monitor"
-	desc = "Блин, лучше бы у них на Луне ТВ показывали такие вещи.."
+	desc = "Блин, надеюсь, эти штуки ловят Лунное ТВ..."
 	icon = 'icons/obj/status_display.dmi'
 	icon_state = "entertainment_blank"
 	network = list("thunder")
@@ -354,12 +354,12 @@
 
 /obj/machinery/computer/security/telescreen/rd
 	name = "\improper Research Director's telescreen"
-	desc = "Используется для наблюдения за головорезами ИИ и РД из безопасного кабинета."
+	desc = "Позволяет научному руководителю наблюдать за ИИ и своими подручными, не покидая безопасного кабинета."
 	network = list("rd", "aicore", "aiupload", "minisat", "xeno", "test")
 
 /obj/machinery/computer/security/telescreen/circuitry
 	name = "research telescreen"
-	desc = "Телекран с доступом к сети камер исследовательского отдела."
+	desc = "Телеэкран с доступом к сети камер исследовательского отдела."
 	network = list("rd")
 
 /obj/machinery/computer/security/telescreen/ce
@@ -414,7 +414,7 @@
 
 /obj/machinery/computer/security/telescreen/aiupload
 	name = "\improper AI upload monitor"
-	desc = "Телеэкран, который подключается к сети камер загрузки ИИ."
+	desc = "Телеэкран, подключённый к сети камер комнаты загрузки законов ИИ."
 	network = list("aiupload")
 
 // Subtype that connects to shuttles.

@@ -13,7 +13,7 @@
 // Ambrosia Vulgaris
 /obj/item/seeds/ambrosia
 	name = "pack of ambrosia vulgaris seeds"
-	desc = "Из этих семян вырастает амброзия обыкновенная, растение, выращиваемое в медицине."
+	desc = "Из этих семян вырастает амброзия обыкновенная — растение, выращенное медициной и из лекарств."
 	icon_state = "seed-ambrosiavulgaris"
 	species = "ambrosiavulgaris"
 	plantname = "Ambrosia Vulgaris"
@@ -37,7 +37,7 @@
 // Ambrosia Deus
 /obj/item/seeds/ambrosia/deus
 	name = "pack of ambrosia deus seeds"
-	desc = "Из этих семян вырастает амброзия божественная. Может ли это быть пища богов?..?"
+	desc = "Из этих семян вырастает амброзия божественная. Неужели это пища богов?.."
 	icon_state = "seed-ambrosiadeus"
 	species = "ambrosiadeus"
 	plantname = "Ambrosia Deus"
@@ -72,7 +72,7 @@
 
 /obj/item/reagent_containers/food/snacks/grown/ambrosia/gaia
 	name = "ambrosia gaia branch"
-	desc = "Съев этот <i>, вы сделаете </i> бессмертным."
+	desc = "Съев это, вы <i>станете</i> бессмертным."
 	icon_state = "ambrosia_gaia"
 	filling_color = rgb(255, 175, 0)
 	light_range = 3

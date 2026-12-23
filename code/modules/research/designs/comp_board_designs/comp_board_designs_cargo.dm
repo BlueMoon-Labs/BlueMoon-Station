@@ -12,7 +12,7 @@
 
 /datum/design/board/cargo
 	name = "Computer Design (Supply Console)"
-	desc = "Позволяет создавать печатные платы, используемые для сборки консоли питания."
+	desc = "Позволяет изготавливать платы для сборки консоли снабжения."
 	id = "cargo"
 	build_path = /obj/item/circuitboard/computer/cargo
 	category = list("Computer Boards")

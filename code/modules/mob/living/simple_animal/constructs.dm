@@ -142,7 +142,7 @@
 /mob/living/simple_animal/hostile/construct/armored
 	name = "Juggernaut"
 	real_name = "Juggernaut"
-	desc = "Массивная бронированная конструкция, созданная для того, чтобы возглавить атаки и поглотить вражеский огонь."
+	desc = "Массивный бронированный конструкт, созданный возглавлять атаки и принимать на себя вражеский огонь."
 	icon_state = "behemoth"
 	icon_living = "behemoth"
 	maxHealth = 150
@@ -298,7 +298,7 @@
 /mob/living/simple_animal/hostile/construct/builder
 	name = "Artificer"
 	real_name = "Artificer"
-	desc = "Луковичная конструкция, предназначенная для создания и поддержания армий Культа Нар'Си."
+	desc = "Раздутый конструкт, предназначенный для создания и поддержания армий культа Нар'Си."
 	icon_state = "artificer"
 	icon_living = "artificer"
 	maxHealth = 50
@@ -433,7 +433,7 @@
 
 /datum/action/innate/seek_master
 	name = "Seek your Master"
-	desc = "Вы и ваш хозяин разделяете душевную связь, которая сообщает вам об их местонахождении."
+	desc = "Ваши души с хозяином связаны, что позволяет вам узнавать его местоположение."
 	background_icon_state = "bg_demon"
 	buttontooltipstyle = "cult"
 	button_icon_state = "cult_mark"

@@ -145,8 +145,8 @@
 	desc = "Когда-то эта технология была обычным явлением, но, к сожалению, вышла из моды в более безопасных регионах космоса; \
 		и обрела новую жизнь в исследовательских сетях Периферии. Это устройство \
 		крепится к позвоночнику костюма и способно собирать и отображать все возможные биометрические данные владельца; сон, питание, фитнес, отпечатки пальцев, \
-		и даже полезная информация, такая как общее состояние здоровья и самочувствие. Монитор жизненно важных показателей также оснащен динамиком, достаточно громким \
-		, чтобы предупредить любого, кто находится поблизости, о том, что кто-то действительно умер."
+		и даже полезные сведения, такие как общее состояние здоровья и самочувствие. Монитор жизненных показателей также оснащён достаточно громким динамиком, \
+		чтобы оповестить всех поблизости о том, что кто-то действительно умер."
 	icon = 'icons/obj/clothing/modsuit/mod_modules_whitemoon.dmi'
 	icon_state = "status"
 	mod_module_flags = MOD_MODULE_GENERAL
@@ -318,7 +318,7 @@
 
 /obj/item/mod/module/quick_cuff
 	name = "MOD restraint assist module"
-	desc = "Усовершенствованные подушечки на перчатках помогают пользователю быстрее накладывать ограничения."
+	desc = "Улучшенные противоскользящие накладки на перчатках помогают владельцу быстрее надевать наручники и другие средства сдерживания."
 	complexity = 0
 	required_modpart_index = MOD_PART_GLOVES
 	incompatible_modules = list(/obj/item/mod/module/quick_cuff)
@@ -524,7 +524,7 @@
 
 /obj/item/mod/module/scorpion_hook
 	name = "MOD SCORPION hook module"
-	desc = "Крепящийся на запястье крюк жесткого света притягивает цель ближе и утомляет ее."
+	desc = "Крюк из твёрдого света с креплением на запястье притягивает цель ближе и изматывает её."
 	icon = 'icons/obj/clothing/modsuit/contractor_modules.dmi'
 	icon_state = "hook"
 	module_type = MODULE_ACTIVE
@@ -540,7 +540,7 @@
 
 /obj/item/gun/magic/hook/contractor
 	name = "SCORPION hook"
-	desc = "Жёсткий крюк, используемый для несмертельного притягивания цели ближе."
+	desc = "Крюк из твёрдого света для нелетального притягивания целей."
 	icon = 'icons/obj/clothing/modsuit/contractor_hook.dmi'
 	icon_state = "hook_weapon"
 	item_state = ""
@@ -740,7 +740,7 @@
 /obj/item/mod/module/auto_doc
 	parent_type = /obj/item/mod/module/adrenaline_boost
 	name = "MOD automatic paramedical module"
-	desc = "Вводит специальные медицинские соединения, коагулянты и обезболивающие. Залейте криптобиолин. Повторные курсы лечения могут привести к передозировке."
+	desc = "Вводит лекарства, подобранные под тип повреждений, коагулянты и обезболивающие. Заправляется криптобиолином. Повторное лечение может привести к передозировке."
 	module_type = MODULE_TOGGLE
 	removable = TRUE
 	allowed_incapacitated = FALSE
@@ -845,7 +845,7 @@
 
 /obj/item/mod/module/recycler
 	name = "MOD recycler module"
-	desc = "Перерабатывает сыпучий мусор в сырье. Выберите ближайший этаж или контейнер для разгрузки. Возможна переработка боевых патронов."
+	desc = "Перерабатывает валяющийся мусор в сырьё. Для выгрузки выберите участок пола или контейнер поблизости. Может переработать боевые патроны."
 	icon = 'icons/obj/clothing/modsuit/mod_modules_whitemoon.dmi'
 	icon_state = "recycler"
 	module_type = MODULE_ACTIVE
@@ -945,7 +945,7 @@
 
 /obj/item/mod/module/recycler/donk
 	name = "MOD riot foam dart recycler module"
-	desc = "Перерабатывает мусор и использованные дротики в коробки половинного размера для дротиков из пенопласта."
+	desc = "Перерабатывает мусор и использованные дротики в коробки половинного размера с травматическими пенными дротиками."
 	icon_state = "donk_recycler"
 	efficiency = 0.7
 	accepted_materials = list(/datum/material/iron)
@@ -982,7 +982,7 @@
 
 /obj/item/mod/module/energy_net
 	name = "MOD energy net module"
-	desc = "Устройство для запуска жесткой сети, которое обездвиживает цель до тех пор, пока сеть не будет уничтожена или пока не отключится костюм."
+	desc = "Сетемёт, выпускающий сеть из твёрдого света. Она обездвиживает цель, пока сеть не уничтожат или костюм не отключится."
 	icon = 'icons/obj/clothing/modsuit/mod_modules_whitemoon.dmi'
 	icon_state = "energy_net"
 	module_type = MODULE_ACTIVE

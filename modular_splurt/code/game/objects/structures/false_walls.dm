@@ -10,7 +10,7 @@
 
 /obj/structure/falsewall/wood/mushroom
 	name = "mushroom wall"
-	desc = "Стена с грибовидной обшивкой."
+	desc = "Стена с обшивкой из грибного материала."
 	icon = 'modular_splurt/icons/turf/walls/wall_mushwood.dmi'
 	icon_state = "mushwood"
 	mineral = /obj/item/stack/sheet/mineral/wood/mushroom

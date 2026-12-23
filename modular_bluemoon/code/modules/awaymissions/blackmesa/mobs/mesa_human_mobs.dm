@@ -4,7 +4,7 @@
 
 /mob/living/simple_animal/hostile/blackmesa/hecu
 	name = "HECU Grunt"
-	desc = "Я не подписывался на это дерьмо. Монстры, конечно, но гражданские? Кто вообще заказал эту операцию?"
+	desc = "Я на это дерьмо не подписывался. Монстры — ещё ладно, но мирные жители? Кто вообще отдал приказ об этой операции?"
 	icon = 'modular_bluemoon/icons/mob/mesa_mobs.dmi'
 	icon_state = "hecu_melee"
 	icon_living = "hecu_melee"

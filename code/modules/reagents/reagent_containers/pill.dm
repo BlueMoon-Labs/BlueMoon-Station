@@ -112,7 +112,7 @@
 
 /obj/item/reagent_containers/pill/stimulant
 	name = "stimulant pill"
-	desc = "Часто принимают перегруженные работой сотрудники, спортсмены и пьяные люди. Вы сразу привлечете внимание!"
+	desc = "Часто принимается переутомлёнными сотрудниками, спортсменами и выпившими. Вы мигом взбодритесь!"
 	icon_state = "pill19"
 	list_reagents = list(/datum/reagent/medicine/ephedrine = 10, /datum/reagent/medicine/antihol = 10, /datum/reagent/consumable/coffee = 30)
 	roundstart = TRUE
@@ -182,7 +182,7 @@
 
 /obj/item/reagent_containers/pill/antirad
 	name = "potassium iodide pill"
-	desc = "Используется для лечения радиации, используемой для борьбы с радиационным отравлением."
+	desc = "Используется для лечения лучевой болезни."
 	icon_state = "pill18"
 	list_reagents = list(/datum/reagent/medicine/potass_iodide = 50)
 	roundstart = TRUE
@@ -243,7 +243,7 @@
 
 /obj/item/reagent_containers/pill/floorpill
 	name = "floorpill"
-	desc = "В недрах технического обслуживания нашли странную таблетку"
+	desc = "Странная таблетка, найденная в глубинах технических тоннелей."
 	icon_state = "pill21"
 	var/static/list/names = list("maintenance pill","floorpill","mystery pill","suspicious pill","strange pill")
 	var/static/list/descs = list("Your feeling is telling you no, but...","Drugs are expensive, you can't afford not to eat any pills that you find."\

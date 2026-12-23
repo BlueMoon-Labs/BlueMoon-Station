@@ -54,7 +54,7 @@
 // copypaste from /obj/item/clothing/gloves/combat/maid/civil
 /obj/item/clothing/gloves/toggled/hug/combat_maid_civil
 	name = "Combat Maid Sleeves"
-	desc = "Эти «тактические» перчатки и нарукавники пожаробезопасны и электрически изолированы. Тепло в придачу."
+	desc = "Эти «тактические» перчатки и нарукавники огнеупорны и электроизолированы. А ещё в них тепло."
 	icon_state = "syndimaid_arms"
 	item_state = "blackgloves"
 	strip_delay = 80

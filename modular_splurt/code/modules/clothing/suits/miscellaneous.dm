@@ -95,7 +95,7 @@
 
 /obj/item/clothing/suit/baroness/ladyballat
 	name = "Green Ball Dress"
-	desc = "Это платье немного похоже на то, которое носила бывшая тётя."
+	desc = "Это платье похоже на то, которое могла бы носить тётя, с которой вы давно не общаетесь."
 	icon_state = "ladyballat"
 	item_state = "ladyballat"
 	//BLUEMOON ADD Рескин с рукавами
@@ -113,7 +113,7 @@
 
 /obj/item/clothing/suit/flatwoods
 	name = "Flatwoods Dress"
-	desc = "Несмотря на довольно простой и уютный вид, кажется, что он создан для человека ростом не менее 10 футов."
+	desc = "Несмотря на довольно простой и уютный вид, это платье, похоже, сшито для кого-то ростом не менее 10 футов."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi'
 	icon_state = "flatwoods"
@@ -145,7 +145,7 @@
  */
 /obj/item/clothing/suit/hooded/corpus
 	name = "Standard Voidsuit"
-	desc = "Стандартный выпуск пустотного костюма на имя Грофита!"
+	desc = "Стандартный космический костюм во имя Грофита!"
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi'
 	icon_state = "corpus"
@@ -171,7 +171,7 @@
 
 /obj/item/clothing/suit/hooded/corpus/s //sec
 	name = "Enforcer Voidsuit"
-	desc = "Бронированный пустотный костюм класса люкс. Пусть средний класс наслаждается вашей прибылью!"
+	desc = "Бронированный космический костюм класса люкс. Пусть средний класс купается в лучах вашего Грофита!"
 	icon_state = "corpuss"
 	armor_type = /datum/armor/s
 	brc_mitigation_bonus = BRC_MITIGATION_10  // BLUEMOON ADD
@@ -183,7 +183,7 @@
 
 /obj/item/clothing/suit/hooded/corpus/c //command
 	name = "Commander Voidsuit"
-	desc = "Одежда исправительного работника премиум-класса. Смажьте шестерни производства."
+	desc = "Одежда сотрудника исправительного учреждения премиум-класса. Смажьте шестерёнки производства."
 	icon_state = "corpusc"
 	hoodtype = /obj/item/clothing/head/hooded/corpus/c
 
@@ -259,7 +259,7 @@
 
 /obj/item/clothing/suit/goner/fake/poly
 	name = "polychromic trencher coat"
-	desc = "Классический тренч серо-оливкового цвета с полихромными пятнами."
+	desc = "Обычный плащ тускло-оливкового цвета с полихромными вставками."
 	var/list/poly_colors = list("#E6E6E6", "#D6D6D6", "#D6D6D6")
 
 /obj/item/clothing/suit/goner/fake/poly/ComponentInitialize()
@@ -269,7 +269,7 @@
 /obj/item/clothing/suit/goner/fake/poly/classic
 	name = "classic trencher coat"
 	icon_state = "goner_suit_classic"
-	desc = "Обычная серая шерсть с полихромными пятнами."
+	desc = "Обычное серое пальто с полихромными вставками."
 
 /obj/item/clothing/suit/goner/red
 	name = "red trencher coat"
@@ -293,7 +293,7 @@
 
 /obj/item/clothing/suit/hooded/corpus/jp //It's him! John Prodman!
 	name = "Strange Voidsuit"
-	desc = "Странный костюм Бездны, который выглядит до странности знакомым. На нем написано имя «Джон». Экранирующий модуль тоже цел!"
+	desc = "Необычный космический костюм, который выглядит до странности знакомым. На нём по трафарету нанесено имя «Джон». Модуль щита тоже цел!"
 	icon_state = "corpus_jp"
 	armor_type = /datum/armor/jp
 	brc_mitigation_bonus = 15  // BLUEMOON ADD

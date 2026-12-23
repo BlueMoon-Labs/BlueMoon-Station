@@ -3,7 +3,7 @@
 
 /obj/item/genital_equipment/condom //TODO: fucking fix whatever the shit this it
 	name 				= "condom"
-	desc 				= "Не глупи, прикрой свою волю!"
+	desc 				= "Не глупи, свой член прикрой!"
 	icon 				= 'modular_splurt/icons/obj/condom.dmi'
 	throwforce			= 0
 	icon_state 			= "b_condom_wrapped"

@@ -14,7 +14,7 @@
 
 /obj/item/clothing/shoes/clown_shoes/clussy_heels
 	name = "Clussy heels"
-	desc = "Самый глупый дрочка ногами всех времен."
+	desc = "Самая нелепая дрочка ногами всех времён."
 	icon = 'modular_splurt/icons/obj/clothing/shoes.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/shoes.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/shoes_digi.dmi'
@@ -45,7 +45,7 @@
 
 /obj/item/clothing/shoes/jackboots/tall
 	name = "tall heels jackboots"
-	desc = "Пара ботфортов до колена на каблуке. Любой стиль, всегда."
+	desc = "Пара сапог до колена на каблуках. Стильно всегда и везде."
 	icon = 'modular_splurt/icons/obj/clothing/shoes.dmi'
 	icon_state = "jackboots-heels-tall"
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/shoes.dmi'
@@ -57,7 +57,7 @@
 
 /obj/item/clothing/shoes/jackboots/tall_default
 	name = "tall jackboots"
-	desc = "Пара ботфортов до колена. Любой стиль, всегда."
+	desc = "Пара сапог до колена. Стильно всегда и везде."
 	icon = 'modular_splurt/icons/obj/clothing/shoes.dmi'
 	icon_state = "jackboots-tall"
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/shoes.dmi'
@@ -65,7 +65,7 @@
 
 /obj/item/clothing/shoes/workboots/toeless
 	name = "toe-less workboots"
-	desc = "Пара рабочих ботинок без носков, предназначенных для использования в промышленных условиях. Модифицировано для видов, у которых на пальцах ног есть когти."
+	desc = "Пара рабочих ботинок с открытым носком для промышленных условий. Модифицированы для видов с когтями на пальцах ног."
 	icon = 'modular_splurt/icons/obj/clothing/shoes.dmi'
 	icon_state = "workboots-toeless"
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/shoes.dmi'

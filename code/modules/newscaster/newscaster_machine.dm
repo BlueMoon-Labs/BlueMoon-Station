@@ -2,7 +2,7 @@ GLOBAL_LIST_EMPTY(allCasters)
 
 /obj/item/wallframe/newscaster
 	name = "newscaster frame"
-	desc = "Используется для создания дикторов новостей, просто крепится к стене."
+	desc = "Используется для сборки новостников: просто закрепите на стене."
 	icon_state = "newscaster"
 	custom_materials = list(/datum/material/iron=14000, /datum/material/glass=8000)
 	result_path = /obj/machinery/newscaster

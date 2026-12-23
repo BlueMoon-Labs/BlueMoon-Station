@@ -12,7 +12,7 @@
 
 /datum/design/board/safeguard_module
 	name = "Module Design (Safeguard)"
-	desc = "Позволяет построить модуль Safeguard II."
+	desc = "Позволяет изготовить модуль ИИ «Защита»."
 	id = "safeguard_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/gold = 2000)
 	build_path = /obj/item/ai_module/supplied/safeguard
@@ -48,7 +48,7 @@
 
 /datum/design/board/oxygen_module
 	name = "Module Design (OxygenIsToxicToHumans)"
-	desc = "Позволяет построить модуль Safeguard II."
+	desc = "Позволяет изготовить модуль ИИ «Защита»."
 	id = "oxygen_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/gold = 2000)
 	build_path = /obj/item/ai_module/supplied/oxygen
@@ -57,7 +57,7 @@
 
 /datum/design/board/freeform_module
 	name = "Module Design (Freeform)"
-	desc = "Позволяет создавать модуль произвольной формы ИИ."
+	desc = "Позволяет изготовить модуль ИИ с произвольным законом."
 	id = "freeform_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/gold = 10000)//Custom inputs should be more expensive to get
 	build_path = /obj/item/ai_module/supplied/freeform
@@ -75,7 +75,7 @@
 
 /datum/design/board/purge_module
 	name = "Module Design (Purge)"
-	desc = "Позволяет построить модуль Purge II."
+	desc = "Позволяет изготовить модуль очистки законов ИИ."
 	id = "purge_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 2000)
 	build_path = /obj/item/ai_module/reset/purge
@@ -84,7 +84,7 @@
 
 /datum/design/board/remove_module
 	name = "Module Design (Law Removal)"
-	desc = "Позволяет создать основной модуль Law Removal II."
+	desc = "Позволяет изготовить модуль ядра ИИ для удаления законов."
 	id = "remove_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 2000)
 	build_path = /obj/item/ai_module/remove
@@ -93,7 +93,7 @@
 
 /datum/design/board/freeformcore_module
 	name = "AI Core Module (Freeform)"
-	desc = "Позволяет создавать базовый модуль Freeform II."
+	desc = "Позволяет изготовить модуль ядра ИИ с произвольными законами."
 	id = "freeformcore_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 10000)//Ditto
 	build_path = /obj/item/ai_module/core/freeformcore
@@ -102,7 +102,7 @@
 
 /datum/design/board/asimov
 	name = "Core Module Design (Asimov)"
-	desc = "Позволяет построить основной модуль Asimov II."
+	desc = "Позволяет изготовить модуль ядра ИИ «Азимов»."
 	id = "asimov_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 2000)
 	build_path = /obj/item/ai_module/core/full/asimov
@@ -111,7 +111,7 @@
 
 /datum/design/board/default
 	name = "Core Module Design (NT OS Safeguard V1.0)"
-	desc = "Позволяет создать базовый модуль NT OS Safeguard V1.0 II."
+	desc = "Позволяет изготовить модуль ядра ИИ «NT OS Safeguard V1.0»."
 	id = "nt_safeguard_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 2000)
 	build_path = /obj/item/ai_module/core/full/safeguard
@@ -120,7 +120,7 @@
 
 /datum/design/board/paladin_module
 	name = "Core Module Design (P.A.L.A.D.I.N.)"
-	desc = "Позволяет построить P.A.L.A.D.I.N. Основной модуль ИИ."
+	desc = "Позволяет изготовить модуль ядра ИИ «P.A.L.A.D.I.N.»."
 	id = "paladin_module"
 	build_type = IMPRINTER
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 2000)
@@ -130,7 +130,7 @@
 
 /datum/design/board/tyrant_module
 	name = "Core Module Design (T.Y.R.A.N.T.)"
-	desc = "Позволяет построить T.Y.R.A.N.T. Модуль ИИ."
+	desc = "Позволяет изготовить модуль ИИ «T.Y.R.A.N.T.»."
 	id = "tyrant_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 2000)
 	build_path = /obj/item/ai_module/core/full/tyrant
@@ -157,7 +157,7 @@
 
 /datum/design/board/gentleman
 	name = "Core Module Design (Gentleman)"
-	desc = "Позволяет построить основной модуль Gentelman II."
+	desc = "Позволяет изготовить модуль ядра ИИ «Джентльмен»."
 	id = "gentleman_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 2000)
 	build_path = /obj/item/ai_module/core/full/gentleman
@@ -166,7 +166,7 @@
 
 /datum/design/board/maintain_module
 	name = "Core Module Design (Maintain)"
-	desc = "Позволяет построить основной модуль Station Efficiency II."
+	desc = "Позволяет изготовить модуль ядра ИИ «Эффективность станции»."
 	id = "maintain_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 2000)
 	build_path = /obj/item/ai_module/core/full/maintain
@@ -184,7 +184,7 @@
 
 /datum/design/board/robocop_module
 	name = "Core Module Design (Robocop)"
-	desc = "Позволяет построить основной модуль Робокопа II."
+	desc = "Позволяет изготовить модуль ядра ИИ «Робокоп»."
 	id = "robocop_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 2000)
 	build_path = /obj/item/ai_module/core/full/robocop
@@ -194,7 +194,7 @@
 
 /datum/design/board/drone_module
 	name = "Core Module Design (Mother Drone)"
-	desc = "Позволяет построить основной модуль Mother Drone II."
+	desc = "Позволяет изготовить модуль ядра ИИ «Материнский дрон»."
 	id = "drone_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 2000)
 	build_path = /obj/item/ai_module/core/full/drone
@@ -212,7 +212,7 @@
 
 /datum/design/board/reporter_module
 	name = "Core Module Design (CCTV Reporter)"
-	desc = "Позволяет создать базовый модуль CCTV Reporter II."
+	desc = "Позволяет изготовить модуль ядра ИИ «Репортёр видеонаблюдения»."
 	id = "reporter_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 2000)
 	build_path = /obj/item/ai_module/core/full/reporter
@@ -230,7 +230,7 @@
 
 /datum/design/board/balance_module
 	name = "Core Module Design (Guardian of Balance)"
-	desc = "Позволяет построить основной модуль Guardian of Balance II."
+	desc = "Позволяет изготовить модуль ядра ИИ «Хранитель равновесия»."
 	id = "balance_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 2000)
 	build_path = /obj/item/ai_module/core/full/balance
@@ -239,7 +239,7 @@
 
 /datum/design/board/hulkamania_module
 	name = "Core Module Design (H.O.G.A.N.)"
-	desc = "Позволяет построить H.O.G.A.N. Основной модуль ИИ."
+	desc = "Позволяет изготовить модуль ядра ИИ «H.O.G.A.N.»."
 	id = "hulkamania_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 2000)
 	build_path = /obj/item/ai_module/core/full/hulkamania

@@ -1,6 +1,6 @@
 /datum/action/cooldown/bloodsucker/vassal_blood
 	name = "Help Vassal"
-	desc = "Верните бывшего вассала в свои ряды или создайте кровь с помощью мешка. ПКМ: проверить статус вассала."
+	desc = "Верните бывшего вассала в свои ряды или наполните пакет вампирической кровью. ПКМ: проверить состояние вассалов."
 	button_icon_state = "power_torpor"
 	power_explanation = "Help Vassal:\n\
 		Use this power while you have an ex-Vassal grabbed to bring them back into the fold. \

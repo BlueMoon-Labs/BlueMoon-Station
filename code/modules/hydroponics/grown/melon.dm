@@ -25,7 +25,7 @@
 /obj/item/reagent_containers/food/snacks/grown/watermelon
 	seed = /obj/item/seeds/watermelon
 	name = "watermelon"
-	desc = "Он полон водянистой доброты."
+	desc = "Он полон освежающей сочной мякоти."
 	icon_state = "watermelon"
 	slice_path = /obj/item/reagent_containers/food/snacks/watermelonslice
 	slices_num = 5
@@ -42,7 +42,7 @@
 // Holymelon
 /obj/item/seeds/watermelon/holy
 	name = "pack of holymelon seeds"
-	desc = "Из этих семян вырастают растения дыни."
+	desc = "Из этих семян вырастают святые арбузы."
 	icon_state = "seed-holymelon"
 	species = "holymelon"
 	plantname = "Holy Melon Vines"
@@ -55,7 +55,7 @@
 /obj/item/reagent_containers/food/snacks/grown/holymelon
 	seed = /obj/item/seeds/watermelon/holy
 	name = "holymelon"
-	desc = "Вода в этой дыне была благословлена каким-то божеством, которое особенно любит арбуз."
+	desc = "Вода в этом арбузе благословлена каким-то божеством, особенно любящим арбузы."
 	icon_state = "holymelon"
 	filling_color = "#FFD700"
 	wine_power = 70 //Water to wine, baby.
@@ -119,7 +119,7 @@
 /obj/item/reagent_containers/food/snacks/grown/melon
 	seed = /obj/item/seeds/melon
 	name = "melon"
-	desc = "Он полон водянистой доброты."
+	desc = "Он полон освежающей сочной мякоти."
 	icon_state = "melon-1"
 	slice_path = /obj/item/reagent_containers/food/snacks/melonslice
 	slices_num = 5

@@ -307,7 +307,7 @@
 
 /obj/item/integrated_circuit/reagent/storage/grinder
 	name = "reagent grinder"
-	desc = "Это реагентная мельница. Он принимает ссылку на что-то и перерабатывает ее в реагенты. Он может хранить до 100u."
+	desc = "Измельчитель реагентов. Принимает ссылку на предмет и перерабатывает сам предмет в реагенты. Вмещает до 100u."
 	icon_state = "blender"
 	extended_desc = ""
 	inputs = list(
@@ -354,7 +354,7 @@
 
 /obj/item/integrated_circuit/reagent/storage/juicer
 	name = "reagent juicer"
-	desc = "Это реагентная соковыжималка. Он принимает ссылку на что-то и перерабатывает ее в реагенты. Он может хранить до 100u."
+	desc = "Соковыжималка для реагентов. Принимает ссылку на предмет и перерабатывает сам предмет в реагенты. Вмещает до 100u."
 	icon_state = "blender"
 	extended_desc = ""
 	inputs = list(
@@ -605,7 +605,7 @@
 // - Integrated extinguisher - //
 /obj/item/integrated_circuit/reagent/extinguisher
 	name = "integrated extinguisher"
-	desc = "Этот контур распыляет все свое содержимое, как огнетушитель."
+	desc = "Эта схема распыляет своё содержимое, как огнетушитель."
 	icon_state = "injector"
 	extended_desc = "This circuit can hold up to 30 units of any given chemicals. On each use, it sprays these reagents like a fire extinguisher. Requires at least 10 units of reagents to work."
 

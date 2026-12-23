@@ -39,7 +39,7 @@
 
 /datum/blackmarket_item/tool/binoculars
 	name = "Binoculars"
-	desc = "Увеличьте свое зрение на 150% с помощью этого удобного инструмента!"
+	desc = "Увеличьте дальность обзора на 150% с помощью этого удобного инструмента!"
 	item = /obj/item/binoculars
 	stock = 1
 	price_min = 400
@@ -48,7 +48,7 @@
 
 /datum/blackmarket_item/tool/riot_shield
 	name = "Riot Shield"
-	desc = "Защитите себя от неожиданного беспорядка в местном отделении полиции!"
+	desc = "Защититесь от внезапного бунта в местном отделении полиции!"
 	item = /obj/item/shield/riot
 	price_min = 450
 	price_max = 650

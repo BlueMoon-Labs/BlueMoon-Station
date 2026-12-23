@@ -396,21 +396,21 @@
 
 /obj/item/mining_voucher
 	name = "mining voucher"
-	desc = "Токен для выкупа части оборудования. Используйте его на продавце горнодобывающего оборудования."
+	desc = "Жетон, который можно обменять на предмет снаряжения. Используйте его на автомате шахтёрского снаряжения."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "mining_voucher"
 	w_class = WEIGHT_CLASS_TINY
 
 /obj/item/suit_voucher
 	name = "suit voucher"
-	desc = "Жетон на приобретение нового костюма. Используйте его на продавце горнодобывающего оборудования."
+	desc = "Жетон на получение нового костюма. Используйте его на автомате шахтёрского снаряжения."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "mining_voucher"
 	w_class = WEIGHT_CLASS_TINY
 
 /obj/item/premium_crusher_voucher
 	name = "premium crusher voucher"
-	desc = "Жетон, который можно обменять на премиальное протокинетическое оружие ближнего боя. Используйте его на продавце горнодобывающего оборудования."
+	desc = "Жетон, который можно обменять на премиальное протокинетическое оружие ближнего боя. Используйте его на автомате шахтёрского снаряжения."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "mining_voucher"
 	w_class = WEIGHT_CLASS_TINY
@@ -421,7 +421,7 @@
 //TODO add in cr = Credits for cargo
 /obj/item/card/mining_point_card
 	name = "mining points card"
-	desc = "Маленькая карта для перевода очков добычи. Проведите по нему удостоверением личности, чтобы начать процесс."
+	desc = "Маленькая карточка для перевода шахтёрских очков. Проведите по ней ID-картой, чтобы начать процесс."
 	icon_state = "data_1"
 	var/points = 500
 
@@ -469,7 +469,7 @@
 ///Conscript kit
 /obj/item/card/mining_access_card
 	name = "mining access card"
-	desc = "Небольшая карта, которая при использовании с любым идентификатором добавит доступ к майнингу."
+	desc = "Небольшая карточка, которая при использовании на любой ID-карте добавляет шахтёрский доступ."
 	icon_state = "data_1"
 
 /obj/item/card/mining_access_card/afterattack(atom/movable/AM, mob/user, proximity)
@@ -486,7 +486,7 @@
 
 /obj/item/storage/backpack/duffelbag/mining/conscript
 	name = "mining conscription kit"
-	desc = "Комплект, содержащий все необходимое члену бригады для поддержки шахтного комбайна в полевых условиях."
+	desc = "Комплект со всем необходимым, чтобы член экипажа мог помогать шахтёру в полевых условиях."
 
 /obj/item/storage/backpack/duffelbag/mining/conscript/PopulateContents()
 	new /obj/item/pickaxe/mini(src)
@@ -505,7 +505,7 @@
 
 /obj/item/storage/backpack/duffelbag/mining/cloned
 	name = "mining replacement kit"
-	desc = "Большая сумка с современными инструментами, а также запасным комбинезоном, ботинками и перчатками, чтобы только что клонированный шахтер мог вернуться в поле. Даже имеет новое удостоверение личности!"
+	desc = "Большая сумка с продвинутыми инструментами, запасным комбинезоном, ботинками и перчатками, чтобы только что клонированный шахтёр мог вернуться к работе. Внутри есть даже новая ID-карта!"
 
 /obj/item/storage/backpack/duffelbag/mining/cloned/PopulateContents()
 	new /obj/item/pickaxe/mini(src)

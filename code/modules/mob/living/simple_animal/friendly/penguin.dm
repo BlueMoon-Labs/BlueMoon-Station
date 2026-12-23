@@ -23,7 +23,7 @@
 /mob/living/simple_animal/pet/penguin/emperor
 	name = "Emperor penguin"
 	real_name = "penguin"
-	desc = "Император всего, что они рассматривают."
+	desc = "Император всего, что видит вокруг."
 	icon_state = "penguin"
 	icon_living = "penguin"
 	icon_dead = "penguin_dead"
@@ -32,7 +32,7 @@
 
 /mob/living/simple_animal/pet/penguin/emperor/shamebrero
 	name = "Shamebrero penguin"
-	desc = "Позорно из всего, что он обозревает."
+	desc = "Позор всего, что видит вокруг."
 	icon_state = "penguin_shamebrero"
 	icon_living = "penguin_shamebrero"
 	gold_core_spawnable = NO_SPAWN

@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/self/mantra
 	name = "Inner Mantra"
-	desc = "Управляйте своей внутренней мантрой, получая за определенную плату силу и долговечность."
+	desc = "Управляйте своей внутренней мантрой, обретая силу и стойкость определённой ценой."
 	clothes_req = NONE
 	mobs_whitelist = list(/mob/living/carbon/human)
 	charge_max = 100

@@ -1,7 +1,7 @@
 
 /obj/item/integrated_circuit/passive/power
 	name = "power thingy"
-	desc = "Делает силовые вещи."
+	desc = "Занимается электропитанием."
 	complexity = 5
 	category_text = "Power - Passive"
 
@@ -51,7 +51,7 @@
 // For fat machines that need fat power, like drones.
 /obj/item/integrated_circuit/passive/power/relay
 	name = "tesla power relay"
-	desc = "На первый взгляд загадочное устройство, которое подключается по беспроводной сети к ближайшим ЛКП и получает от них энергию."
+	desc = "На первый взгляд загадочное устройство, которое подключается по беспроводной связи к ближайшим ЛКП и получает от них энергию."
 	w_class = WEIGHT_CLASS_SMALL
 	extended_desc = "The siphon drains 50 W of power from an APC in the same room as it as long as it has charge remaining. It will always drain \
 	from the 'equipment' power channel."

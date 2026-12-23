@@ -19,7 +19,7 @@
 
 /obj/machinery/flasher/portable //Portable version of the flasher. Only flashes when anchored
 	name = "portable flasher"
-	desc = "Портативное мигающее устройство. Ключ для активации и деактивации. Невозможно обнаружить медленные движения."
+	desc = "Переносная ослепляющая вспышка. Активируется и отключается гаечным ключом. Не обнаруживает медленные движения."
 	icon_state = "pflash1-p"
 	plane = GAME_PLANE
 	strength = 80
@@ -195,7 +195,7 @@
 
 /obj/item/wallframe/flasher
 	name = "mounted flash frame"
-	desc = "Используется для изготовления настенных мигалок."
+	desc = "Используется для изготовления настенных ослепляющих вспышек."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "mflash_frame"
 	result_path = /obj/machinery/flasher

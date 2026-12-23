@@ -178,7 +178,7 @@ If you create T5+ please take a pass at gene_modder.dm [L40]. Max_values MUST fi
 	icon_state = "borgrped"
 
 /obj/item/storage/part_replacer/bluespace/cyborg
-	desc = "Версия RPED, которая позволяет заменять детали и сканировать на расстоянии, а также обеспечивает большую емкость деталей. Определенно не просто БСРПЕД, окрашенный в оранжевый цвет."
+	desc = "Версия RPED для дистанционного сканирования и замены деталей с увеличенной вместимостью. Определённо не просто BSRPED, покрашенный в оранжевый цвет."
 	icon_state = "borg_BS_RPED"
 
 /proc/cmp_rped_sort(obj/item/A, obj/item/B)

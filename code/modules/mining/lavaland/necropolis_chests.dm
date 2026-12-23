@@ -3,13 +3,13 @@
 
 /obj/structure/closet/crate/necropolis
 	name = "necropolis chest"
-	desc = "Оно внимательно следит за вами."
+	desc = "Он внимательно следит за вами."
 	icon_state = "necrocrate"
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 
 /obj/structure/closet/crate/necropolis/tendril/random
 	name = "necropolis crate"
-	desc = "Грудь за грудь, голова за голову."
+	desc = "Сундук за грудь, голова за голову."
 
 /obj/structure/closet/crate/necropolis/tendril/random/PopulateContents()
 	var/loot = rand(1,3)
@@ -211,14 +211,14 @@
 
 /datum/design/unique_modkit/offensive_turf_aoe
 	name = "Kinetic Accelerator Offensive Mining Explosion Mod"
-	desc = "Устройство, которое заставляет кинетические ускорители стрелять AoE-взрывами, разрушающими камни и наносящими урон существам."
+	desc = "Устройство, позволяющее кинетическим ускорителям стрелять зарядами с уроном по площади, разрушающими камни и ранящими существ."
 	id = "hyperaoemod"
 	materials = list(/datum/material/iron = 7000, /datum/material/glass = 3000, /datum/material/silver = 3000, /datum/material/gold = 3000, /datum/material/diamond = 4000)
 	build_path = /obj/item/borg/upgrade/modkit/aoe/turfs/andmobs
 
 /datum/design/unique_modkit/rapid_repeater
 	name = "Kinetic Accelerator Rapid Repeater Mod"
-	desc = "Устройство, которое значительно сокращает время восстановления кинетического ускорителя при ударе по живой цели или камню, но значительно увеличивает его базовое время восстановления."
+	desc = "Устройство, которое значительно сокращает время восстановления кинетического ускорителя при попадании в живую цель или камень, но значительно увеличивает его базовое время восстановления."
 	id = "repeatermod"
 	materials = list(/datum/material/iron = 5000, /datum/material/glass = 5000, /datum/material/uranium = 8000, /datum/material/bluespace = 2000)
 	build_path = /obj/item/borg/upgrade/modkit/cooldown/repeater
@@ -232,7 +232,7 @@
 
 /datum/design/unique_modkit/bounty
 	name = "Kinetic Accelerator Death Syphon Mod"
-	desc = "Устройство, которое заставляет кинетические ускорители постоянно наносить урон существам, убитым с его помощью."
+	desc = "Устройство, благодаря которому кинетические ускорители навсегда получают прибавку к урону против тех видов существ, которых ими убили."
 	id = "bountymod"
 	materials = list(/datum/material/iron = 4000, /datum/material/silver = 4000, /datum/material/gold = 4000, /datum/material/bluespace = 4000)
 	reagents_list = list(/datum/reagent/blood = 40)
@@ -292,14 +292,14 @@
 /obj/item/rod_of_asclepius/proc/activated()
 	item_flags = DROPDEL
 	ADD_TRAIT(src, TRAIT_NODROP, CURSED_ITEM_TRAIT)
-	desc = "Короткий деревянный стержень с мистической змеей, неразрывно сжимающей себя и стержень на вашем предплечье. Он течет с целительной энергией, которая рассеивается между вами и окружающими. "
+	desc = "Короткий деревянный жезл с мистической змеёй, неразрывно примотавшей себя и жезл к вашему предплечью. Его наполняет целительная энергия, которая распределяется между вами и окружающими. "
 	icon_state = "asclepius_active"
 	activated = TRUE
 
 //Memento Mori
 /obj/item/clothing/neck/necklace/memento_mori
 	name = "Memento Mori"
-	desc = "Таинственный кулон. Надпись на нем гласит: \"Уверенная смерть завтра означает верную жизнь сегодня.\""
+	desc = "Таинственный кулон. Надпись на нём гласит: \"Верная смерть завтра означает верную жизнь сегодня.\""
 	icon = 'icons/obj/lavaland/artefacts.dmi'
 	icon_state = "memento_mori"
 	actions_types = list(/datum/action/item_action/hands_free/memento_mori)
@@ -514,7 +514,7 @@
 //Meat Hook
 /obj/item/gun/magic/hook
 	name = "meat hook"
-	desc = "Мид или подача."
+	desc = "Мид или фид."
 	ammo_type = /obj/item/ammo_casing/magic/hook
 	icon_state = "hook"
 	item_state = "chain"
@@ -766,7 +766,7 @@
 
 /obj/item/melee/transforming/cleaving_saw
 	name = "cleaving saw"
-	desc = "Эта пила, эффективно высасывающая кровь зверей, превращается в длинный тесак, использующий центробежную силу."
+	desc = "Эта пила, отлично пускающая кровь зверям, превращается в длинный тесак, использующий центробежную силу."
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	force = 12
 	force_on = 20 //force when active
@@ -1191,7 +1191,7 @@
 
 /obj/item/mayhem
 	name = "mayhem in a bottle"
-	desc = "Магически наполненная бутылка с кровью, запах которой приведет любого, кто находится поблизости, в убийственное безумие."
+	desc = "Бутылка с кровью, пропитанной магией: её запах приводит всех поблизости в убийственное неистовство."
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "vial"
 
@@ -1210,7 +1210,7 @@
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "scroll2"
 	color = "#FF0000"
-	desc = "Отметьте свою цель для смерти."
+	desc = "Обреките цель на смерть."
 	var/used = FALSE
 
 /obj/item/blood_contract/attack_self(mob/user)
@@ -1289,7 +1289,7 @@
 //Hierophant
 /obj/item/hierophant_club
 	name = "hierophant club"
-	desc = "Странная технология этой большой дубинки позволяет совершать почти магические подвиги. Раньше он тебя бил, но теперь ты можешь задавать ритм."
+	desc = "Странная технология этой большой дубины позволяет творить почти магические чудеса. Раньше она отбивала вам бока, но теперь ритм задаёте вы."
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	icon_state = "hierophant_club_ready_beacon"
 	item_state = "hierophant_club_ready_beacon"

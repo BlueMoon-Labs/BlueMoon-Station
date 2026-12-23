@@ -1,7 +1,7 @@
 /obj/structure/spider/stickyweb/arachnid
     name = "large web"
     icon = 'icons/effects/effects.dmi'
-    desc = "Он тягучий и липкий, но нити крупнее, чем могут создать паучки."
+    desc = "Волокнистая и липкая паутина, но нити толще, чем могут сплести маленькие пауки."
     anchored = TRUE
     density = FALSE
     max_integrity = 20

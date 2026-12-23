@@ -3,7 +3,7 @@ GLOBAL_LIST_EMPTY(plague_rats)
 
 /mob/living/simple_animal/hostile/plaguerat
 	name = "plague rat"
-	desc = "Большая разлагающаяся крыса.  Он распространяет свою грязь и испускает гнилостный запах, создавая еще больше себе подобных."
+	desc = "Большая разлагающаяся крыса. Она разносит грязь и источает гнилостный запах, создавая ещё больше себе подобных."
 	icon_state = "plaguerat"
 	icon_living = "plaguerat"
 	icon_dead = "plaguerat_dead"

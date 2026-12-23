@@ -194,7 +194,7 @@ GLOBAL_LIST_EMPTY(gateway_destinations)
 
 /obj/item/key/gateway
 	name = "global recall key"
-	desc = "Обратитесь к Глобальному шлюзу."
+	desc = "Вернуться к глобальному порталу."
 	icon = 'modular_bluemoon/icons/obj/abductorkey.dmi'
 	icon_state = "gateway_key"
 	resistance_flags = INDESTRUCTIBLE

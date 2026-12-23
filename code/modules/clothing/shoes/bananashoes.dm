@@ -2,7 +2,7 @@
 
 /obj/item/clothing/shoes/clown_shoes/banana_shoes
 	name = "mk-honk prototype shoes"
-	desc = "Утерян прототип передовой клоунской технологии. Эти туфли, созданные на основе банана, оставляют за собой след хаоса."
+	desc = "Утерянный прототип передовой клоунской технологии. Эти туфли работают на бананиуме и оставляют за собой след хаоса."
 	icon_state = "clown_prototype_off"
 	actions_types = list(/datum/action/item_action/toggle)
 	var/on = FALSE

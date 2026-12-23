@@ -12,7 +12,7 @@
 
 /obj/structure/fence
 	name = "fence"
-	desc = "Забор из звеньев цепи. Не так эффективно, как стена, но в целом она удерживает людей."
+	desc = "Забор из сетки-рабицы. Не так надёжен, как стена, но обычно не даёт людям пройти."
 	density = TRUE
 	anchored = TRUE
 	pass_flags_self = PASSFENCE // Allow mobs with PASSFENCE to pass through

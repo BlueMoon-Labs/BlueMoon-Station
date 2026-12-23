@@ -21,7 +21,7 @@
 
 /datum/design/m10mm/hp
 	name = "pistol magazine (10mm HP)"
-	desc = "Оружейный магазин. Заряжен полыми патронами, чрезвычайно эффективен против небронированных целей, но почти бесполезен против защитной одежды."
+	desc = "Оружейный магазин. Заряжен патронами с экспансивными пулями, чрезвычайно эффективными против небронированных целей, но почти бесполезными против защитной одежды."
 	id = "10mmhp"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 7500, /datum/material/glass = 5000)
@@ -41,7 +41,7 @@
 
 /datum/design/bolt_clip
 	name = "Surplus Rifle Clip"
-	desc = "Зажим для съемника, используемый для быстрого заряжания винтовок с продольно-скользящим затвором. Содержит 5 раундов."
+	desc = "Обойма для быстрого заряжания винтовок с продольно-скользящим затвором. Содержит 5 патронов."
 	id = "bolt_clip"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 8000)
@@ -102,7 +102,7 @@
 
 /datum/design/m10apbox
 	name = "ammo box (10mm Armour Piercing)"
-	desc = "Коробка с боеприпасами, содержащая 20 патронов, предназначенных для пробития брони за счет чистого урона."
+	desc = "Коробка с 20 патронами, пробивающими броню ценой сниженного прямого урона."
 	id = "m10apbox"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 30000, /datum/material/titanium = 6000)
@@ -112,7 +112,7 @@
 
 /datum/design/m10firebox
 	name = "ammo box (10mm Incendiary)"
-	desc = "Коробка с боеприпасами, содержащая 20 патронов, предназначенных для поджога людей за счет нанесения прямого ущерба."
+	desc = "Коробка с 20 патронами, поджигающими людей ценой сниженного прямого урона."
 	id = "m10firebox"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 30000, /datum/material/plasma = 6000)
@@ -122,7 +122,7 @@
 
 /datum/design/m10hpbox
 	name = "ammo box (10mm Hollowpoint)"
-	desc = "Коробка с боеприпасами, содержащая 20 патронов, предназначенных для прорыва небронированных противников, но совершенно неэффективных против брони."
+	desc = "Коробка с 20 патронами, разрывающими небронированных противников, но совершенно неэффективными против брони."
 	id = "m10hpbox"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 30000, /datum/material/glass = 6000)

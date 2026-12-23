@@ -88,7 +88,7 @@
 
 /datum/blackmarket_item/weapon/armag
 	name = "5.56 magazine"
-	desc = "5.56 Магазины для автоматов"
+	desc = "Магазины калибра 5.56 для штурмовых винтовок."
 	item = /obj/item/ammo_box/magazine/m556
 	price_min = 25000
 	price_max = 45000
@@ -98,7 +98,7 @@
 
 /datum/blackmarket_item/weapon/oldshotgun
 	name = "Pump action shotgun'"
-	desc = "Традиционное ружье с деревянной фурнитурой и четырехзарядным ящиком под ним."
+	desc = "Традиционное ружьё с деревянными ложей и цевьём и подствольным магазином на четыре патрона."
 	item = /obj/item/gun/ballistic/shotgun
 	price_min = 30000
 	price_max = 40000
@@ -152,7 +152,7 @@
 
 /datum/blackmarket_item/syndi/weapon/deaglemags
 	name = "Desert Eagle Magazine (50AE)"
-	desc = "Журнал для Desert Eagles (50AE)"
+	desc = "Магазин для Desert Eagle (50AE)."
 	item = /obj/item/ammo_box/magazine/m50
 	price_min = 25000
 	price_max = 40000
@@ -192,7 +192,7 @@
 
 /datum/blackmarket_item/syndi/weapon/deagle2mags
 	name = "Desert Eagle Magazine (.357)"
-	desc = "Журнал для Desert Eagles (357)"
+	desc = "Магазин для Desert Eagle (357)."
 	item = /obj/item/ammo_box/magazine/m357
 	price_min = 25000
 	price_max = 35000
@@ -226,7 +226,7 @@
 
 /datum/blackmarket_item/syndi/weapon/c20r
 	name = "Scarborough Arms C-20r SMG"
-	desc = "Двухзарядный пистолет-пулемет .45 булл-пап."
+	desc = "Пистолет-пулемёт калибра .45 компоновки булл-пап, стреляющий очередями по два выстрела."
 	item = /obj/item/gun/ballistic/automatic/c20r/unrestricted
 	price_min = 40000
 	price_max = 60000
@@ -256,7 +256,7 @@
 
 /datum/blackmarket_item/syndi/weapon/tommygunmag
 	name = "Tommy gun drum magazine"
-	desc = "Барабанные магазины для пистолета Томми"
+	desc = "Барабанные магазины для пистолета-пулемёта Томпсона."
 	item = /obj/item/ammo_box/magazine/tommygunm45
 	price_min = 27500
 	price_max = 37500
@@ -266,7 +266,7 @@
 
 /datum/blackmarket_item/syndi/weapon/tommygunmag30
 	name = "Tommy gun stick magazine"
-	desc = "Магазины для автомата Томми"
+	desc = "Коробчатые магазины для пистолета-пулемёта Томпсона."
 	item = /obj/item/ammo_box/magazine/tommygunm45/r30
 	price_min = 20250
 	price_max = 30250
@@ -276,7 +276,7 @@
 
 /datum/blackmarket_item/syndi/weapon/smg22
 	name = "Old FTU SMG"
-	desc = "Левое крыло ФТУ"
+	desc = "Левая рука Свободного торгового объединения."
 	item = /obj/item/gun/ballistic/automatic/smg22
 	price_min = 35000
 	price_max = 45000
@@ -286,7 +286,7 @@
 
 /datum/blackmarket_item/syndi/weapon/smg22mag
 	name = "Old FTU SMG drum magazine"
-	desc = "Журналы для ФТУ СМГ"
+	desc = "Магазины для пистолета-пулемёта Свободного торгового объединения."
 	item = /obj/item/ammo_box/magazine/smg22
 	price_min = 15000
 	price_max = 20000
@@ -318,7 +318,7 @@
 
 /datum/blackmarket_item/weapon/m90 //Shares mags with the NT-ARG
 	name = "M-90gl Carbine"
-	desc = "Карабин с трехзарядной очередью калибра 5,56 с верхним заряжанием, получивший обозначение М-90гл. Имеет прикрепленный подствольный гранатомет, который можно включать и выключать."
+	desc = "Карабин калибра 5,56 с верхней подачей патронов, стреляющий очередями по три выстрела и обозначаемый M-90gl. Оснащён подствольным гранатомётом, на который можно переключаться."
 	item = /obj/item/gun/ballistic/automatic/m90
 	price_min = 50000
 	price_max = 65000
@@ -328,7 +328,7 @@
 
 /datum/blackmarket_item/weapon/fal
 	name = "Old FTU Rifle"
-	desc = "Правая рука Свободного профсоюза. "
+	desc = "Правая рука Свободного торгового объединения. "
 	item = /obj/item/gun/ballistic/automatic/fal
 	price_min = 65000
 	price_max = 70000
@@ -371,7 +371,7 @@
 
 /datum/blackmarket_item/syndi/weapon/bulldog
 	name = "bulldog shotgun"
-	desc = "Полуавтоматическое ружье с магнитным питанием для боя в узких коридорах, прозванное абордажами «Бульдогом». Совместим только со специализированными барабанными магазинами на 8 патронов."
+	desc = "Полуавтоматическое ружье с магазинным питанием для боя в узких коридорах, прозванное абордажными группами «Бульдогом». Совместимо только со специализированными барабанными магазинами на 8 патронов."
 	item = /obj/item/gun/ballistic/automatic/shotgun/bulldog/unrestricted
 	price_min = 855000
 	price_max = 955000
@@ -403,7 +403,7 @@
 
 /datum/blackmarket_item/syndi/weapon/l6sawmag
 	name = "L6 belts"
-	desc = "Ремень на 50 патронов 1,95х129мм для пилы L6."
+	desc = "Лента на 50 патронов 1,95х129мм для L6 SAW."
 	item = /obj/item/ammo_casing/mm712x82
 	price_min = 450000
 	price_max = 650000
@@ -413,7 +413,7 @@
 
 /datum/blackmarket_item/syndi/weapon/pml9
 	name = "PML-9"
-	desc = "Многоразовый реактивный гранатомет. Рядом с стволом написаны слова \"NT вот так \" и стрелка."
+	desc = "Многоразовый реактивный гранатомет. Рядом со стволом написано \"НТ в той стороне\" и нарисована стрелка."
 	item = /obj/item/gun/ballistic/rocketlauncher/unrestricted
 	price_min = 1000000
 	price_max = 1500000

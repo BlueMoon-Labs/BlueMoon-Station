@@ -36,7 +36,7 @@
 
 /mob/living/simple_animal/chicken/rabbit
 	name = "\improper rabbit"
-	desc = "Самый хиппи-хоп."
+	desc = "Самый хипповый зайчик."
 	icon = 'icons/mob/Easter.dmi'
 	icon_state = "rabbit_white"
 	icon_living = "rabbit_white"

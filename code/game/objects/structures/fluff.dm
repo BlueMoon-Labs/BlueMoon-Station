@@ -24,21 +24,21 @@
 
 /obj/structure/fluff/empty_terrarium //Empty terrariums are created when a preserved terrarium in a lavaland seed vault is activated.
 	name = "empty terrarium"
-	desc = "Древняя машина, которая, судя по всему, использовалась для хранения растительных веществ. Его люк приоткрыт."
+	desc = "Древняя машина, судя по всему, для хранения растительного материала. Её люк приоткрыт."
 	icon = 'icons/obj/lavaland/spawners.dmi'
 	icon_state = "terrarium_open"
 	density = TRUE
 
 /obj/structure/fluff/empty_sleeper //Empty sleepers are created by a good few ghost roles in lavaland.
 	name = "empty sleeper"
-	desc = "Открытое спальное место. Похоже, он ждал бы другого пациента, если бы не сломался."
+	desc = "Открытая медицинская капсула. Кажется, она ждала бы следующего пациента, если бы не была сломана."
 	icon = 'icons/obj/machines/sleeper.dmi'
 	icon_state = "sleeper-open"
 
 /obj/structure/fluff/empty_sleeper/nanotrasen
 	name = "broken hypersleep chamber"
 	desc = "Камера гиперсна НаноТрейзен — эта выглядит сломанной. \
-		Имеются открытые болты, которые можно легко разобрать с помощью гаечного ключа."
+		Открытые болты позволяют легко разобрать её гаечным ключом."
 	icon_state = "sleeper-o"
 
 /obj/structure/fluff/empty_sleeper/syndicate
@@ -58,7 +58,7 @@
 
 /obj/structure/fluff/drake_statue //Ash drake status spawn on either side of the necropolis gate in lavaland.
 	name = "drake statue"
-	desc = "Высокая базальтовая скульптура гордого и царственного селезня. Его глаза — шесть светящихся драгоценных камней."
+	desc = "Высокая базальтовая скульптура гордого величественного дракона. Его глаза — шесть светящихся драгоценных камней."
 	icon = 'icons/effects/64x64.dmi'
 	icon_state = "drake_statue"
 	pixel_x = -16
@@ -69,7 +69,7 @@
 	layer = EDGED_TURF_LAYER
 
 /obj/structure/fluff/drake_statue/falling //A variety of statue in disrepair; parts are broken off and a gemstone is missing
-	desc = "Высокая базальтовая скульптура селезня. По его поверхности побежали трещины, и некоторые его части отвалились."
+	desc = "Высокая базальтовая скульптура дракона. Её поверхность покрыта трещинами, местами откололись куски."
 	icon_state = "drake_statue_falling"
 
 /obj/structure/fluff/lightpost
@@ -89,7 +89,7 @@
 
 /obj/structure/fluff/bus
 	name = "bus"
-	desc = "ИДИ В ШКОЛУ. ПРОЧИТАЙТЕ КНИГУ."
+	desc = "ИДИ В ШКОЛУ. ПРОЧИТАЙ КНИГУ."
 	icon = 'icons/obj/bus.dmi'
 	density = TRUE
 	anchored = TRUE
@@ -152,7 +152,7 @@
 
 /obj/structure/fluff/divine/conduit
 	name = "conduit"
-	desc = "Это позволяет божеству расширить свое влияние.  Их силы столь же мощны как вблизи трубопровода, так и в связке."
+	desc = "Позволяет божеству расширить своё влияние. Вблизи проводника его силы столь же могущественны, как и рядом с нексусом."
 	icon_state = "conduit"
 
 /obj/structure/fluff/divine/convertaltar
@@ -180,7 +180,7 @@
 
 /obj/structure/fluff/fokoff_sign
 	name = "crude sign"
-	desc = "Грубо сделанная вывеска со словами «фок оф», написанными какой-то красной краской."
+	desc = "Грубая табличка со словами «атвали нах», написанными какой-то красной краской."
 	icon = 'icons/obj/fluff.dmi'
 	icon_state = "fokof"
 

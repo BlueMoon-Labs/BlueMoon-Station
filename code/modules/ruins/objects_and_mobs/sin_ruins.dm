@@ -47,7 +47,7 @@
 
 /obj/structure/cursed_money
 	name = "bag of money"
-	desc = "БОГАТЫЙ! ДА! ВЫ ЗНАЛИ, ЧТО ЭТО СТОИТ! ТЫ БОГАТЫЙ! БОГАТЫЙ! БОГАТЫЙ!"
+	desc = "БОГАТСТВО! ДА! ВЫ ЗНАЛИ, ЧТО ОНО ТОГО СТОИТ! ВЫ БОГАТЫ! БОГАТЫ! БОГАТЫ!"
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "moneybag"
 	anchored = FALSE
@@ -79,7 +79,7 @@
 
 /obj/effect/gluttony //Gluttony's wall: Used in the Gluttony ruin. Only lets the overweight through.
 	name = "gluttony's wall"
-	desc = "Только те, кто действительно балуется, могут пройти."
+	desc = "Пройти могут лишь те, кто по-настоящему предаётся чревоугодию."
 	anchored = TRUE
 	density = TRUE
 	icon_state = "blob"
@@ -100,7 +100,7 @@
 
 /obj/structure/mirror/magic/pride //Pride's mirror: Used in the Pride ruin.
 	name = "pride's mirror"
-	desc = "Гордость предшествует..."
+	desc = "Гордыня предшествует..."
 	icon_state = "magic_mirror"
 
 /obj/structure/mirror/magic/pride/curse(mob/user)

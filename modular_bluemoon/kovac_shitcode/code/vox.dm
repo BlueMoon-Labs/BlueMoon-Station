@@ -20,7 +20,7 @@
 
 /obj/item/organ/tongue/vox
 	name = "vox tongue"
-	desc = "Общий язык Vox."
+	desc = "Обычный язык вокса."
 	icon_state = "vox_tongue"
 	vox_origin = TRUE // Bluemoon ADD
 	say_mod = "shrieks"
@@ -195,7 +195,7 @@
  */
 /obj/item/tank/internals/emergency_nitrogen
 	name = "nitrogen tank"
-	desc = "Немного увеличенный резервуар для видов, дышащих азотом."
+	desc = "Баллон немного увеличенной ёмкости для видов, дышащих азотом."
 	icon_state = "nitrogen"
 	flags_1 = CONDUCT_1
 	slot_flags = ITEM_SLOT_BELT
@@ -217,7 +217,7 @@
 
 /obj/item/tank/internals/emergency_nitrogen/double
 	name = "double nitrogen tank"
-	desc = "Два комбинированных красных резервуара для видов, дышащих азотом."
+	desc = "Два соединённых красных баллона для видов, дышащих азотом."
 	icon_state = "nitrogen_double"
 	force = 6
 	volume = 7

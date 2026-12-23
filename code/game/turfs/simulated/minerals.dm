@@ -557,7 +557,7 @@ GLOBAL_LIST_INIT(closed_turf_smooth_targets, list(/turf/closed))
 		activated_overlay = mutable_appearance('icons/turf/smoothrocks.dmi', "rock_Gibtonite_inactive", ON_EDGED_TURF_LAYER) //shows in gaps between pulses if there are any
 		add_overlay(activated_overlay)
 		name = "gibtonite deposit"
-		desc = "Активный запас гибтонита. Бегать!"
+		desc = "Активированная залежь гибтонита. Бегите!"
 		stage = GIBTONITE_ACTIVE
 		visible_message("<span class='danger'>There's gibtonite inside! It's going to explode!</span>")
 
@@ -589,7 +589,7 @@ GLOBAL_LIST_INIT(closed_turf_smooth_targets, list(/turf/closed))
 		cut_overlay(activated_overlay)
 		activated_overlay.icon_state = "rock_Gibtonite_inactive"
 		add_overlay(activated_overlay)
-		desc = "Неактивный запас гибтонита. Руду можно добывать."
+		desc = "Неактивная залежь гибтонита. Руду можно извлечь."
 		stage = GIBTONITE_STABLE
 		if(det_time < 0)
 			det_time = 0

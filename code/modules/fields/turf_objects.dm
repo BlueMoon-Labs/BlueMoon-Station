@@ -50,7 +50,7 @@
 
 /obj/effect/abstract/proximity_checker/advanced/field_edge
 	name = "energy field edge"
-	desc = "Пикантное описание здесь."
+	desc = "Здесь должно быть мрачно-пафосное описание."
 
 /obj/effect/abstract/proximity_checker/advanced/field_edge/CanAllowThrough(atom/movable/AM, turf/target)
 	. = ..()

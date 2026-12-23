@@ -22,7 +22,7 @@
 
 /datum/blackmarket_item/consumable/suspicious_pills
 	name = "Bottle of Suspicious Pills"
-	desc = "Случайный коктейль из роскошных наркотиков, который обязательно вызовет улыбку на вашем лице!"
+	desc = "Случайный коктейль из элитных наркотиков, который обязательно вызовет улыбку на вашем лице!"
 	item = /obj/item/storage/pill_bottle
 	stock_min = 2
 	stock_max = 3
@@ -59,7 +59,7 @@
 
 /datum/blackmarket_item/consumable/stray_drink
 	name = "A random drink"
-	desc = "Неожиданный напиток прямо с прилавка. Возврат денег невозможен, если стекло разобьется."	// it will always break if it's launched at the station
+	desc = "Напиток-сюрприз прямо с барной стойки. Если стакан разобьётся, деньги не возвращаются."	// it will always break if it's launched at the station
 	item = /obj/item/reagent_containers/food/drinks/drinkingglass
 	stock_min = 10
 	stock_max = 15

@@ -119,8 +119,8 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/military
 	name = "Hounskull With Aventail"
-	desc = "Стальной бацинет в форме черепа с толстой кольчужной бармицей, закрепленной внутри. Точно так же, как лягушка подобает рыцарю на турнирах, бацинет с хвостом \
-	подобает рыцарю на поле боя; не имеет себе равных по покрытию, долговечности и весу."
+	desc = "Стальной бацинет «хундсгугель» с толстой кольчужной бармицей, закреплённой изнутри. Как «жабья голова» подобает рыцарю на турнире, так \
+	бацинет с бармицей подобает рыцарю на поле боя: не имеет себе равных по площади защиты, прочности и весу."
 	icon_state = "visaventail"
 	item_state = "visaventail"
 	flags_inv = HIDEEARS|HIDEEYES|HIDEFACE|HIDESNOUT
@@ -314,7 +314,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/alt
 	name = "bulletproof Helmet"
-	desc = "Пуленепробиваемый боевой шлем, который в незначительной степени превосходно защищает владельца от традиционного метательного оружия и взрывчатых веществ."
+	desc = "Пуленепробиваемый боевой шлем, превосходно защищающий владельца от обычного огнестрельного оружия и в меньшей степени — от взрывов."
 	icon_state = "helmetalt"
 	armor_type = /datum/armor/bulletproof
 	can_flashlight = TRUE
@@ -537,35 +537,35 @@ GLOBAL_PROTECT(aventail_pride_colors)
 //Commander
 /obj/item/clothing/head/helmet/swat/command
 	name = "\improper Emergency Response Team commander Helmet"
-	desc = "Атмосферный шлем командира группы экстренного реагирования НаноТрейзен. Имеет синие блики."
+	desc = "Шлем для работы в атмосфере, который носит командир отряда быстрого реагирования НаноТрейзен. Имеет синие вставки."
 	icon_state = "erthelmet_cmd"
 	mutantrace_variation = STYLE_MUZZLE
 
 //Security
 /obj/item/clothing/head/helmet/swat/security
 	name = "\improper Emergency Response Team security Helmet"
-	desc = "Шлем для работы в атмосфере, который носят сотрудники службы безопасности отряда реагирования на чрезвычайные ситуации НаноТрейзен. Имеет красные блики."
+	desc = "Шлем для работы в атмосфере, который носят бойцы службы безопасности отряда быстрого реагирования НаноТрейзен. Имеет красные вставки."
 	icon_state = "erthelmet_sec"
 	mutantrace_variation = STYLE_MUZZLE
 
 //Engineer
 /obj/item/clothing/head/helmet/swat/engineer
 	name = "\improper Emergency Response Team engineer Helmet"
-	desc = "Шлем для работы в атмосфере, который носят инженеры группы реагирования на чрезвычайные ситуации НаноТрейзен. Имеет оранжевые блики."
+	desc = "Шлем для работы в атмосфере, который носят инженеры отряда быстрого реагирования НаноТрейзен. Имеет оранжевые вставки."
 	icon_state = "erthelmet_eng"
 	mutantrace_variation = STYLE_MUZZLE
 
 //Medical
 /obj/item/clothing/head/helmet/swat/medical
 	name = "\improper Emergency Response Team medical Helmet"
-	desc = "Комплект брони, который носят медики бригады экстренного реагирования НаноТрейзен. Имеет красные и белые блики."
+	desc = "Комплект брони медиков отряда быстрого реагирования НаноТрейзен. Имеет красные и белые вставки."
 	icon_state = "erthelmet_med"
 	mutantrace_variation = STYLE_MUZZLE
 
 //Janitorial
 /obj/item/clothing/head/helmet/swat/janitor
 	name = "\improper Emergency Response Team janitor Helmet"
-	desc = "Комплект брони, который носят санитары отряда экстренного реагирования НаноТрейзен. Имеет красные и белые блики."
+	desc = "Комплект брони уборщиков отряда быстрого реагирования НаноТрейзен. Имеет красные и белые вставки."
 	icon_state = "erthelmet_jan"
 
 /obj/item/clothing/head/helmet/thunderdome
@@ -809,7 +809,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 
 /obj/item/clothing/head/helmet/durathread
 	name = "makeshift Helmet"
-	desc = "Каска с полосками кожи и прочной нитью для дополнительной защиты от тупого оружия."
+	desc = "Каска с полосами кожи и дюраткани для дополнительной защиты от тупых ударов."
 	icon_state = "durathread"
 	item_state = "durathread"
 	armor_type = /datum/armor/durathread_headwear

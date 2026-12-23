@@ -47,7 +47,7 @@
 
 /obj/item/seeds/cannabis/white
 	name = "pack of lifeweed seeds"
-	desc = "Я дам тому, кто ест источник жажды жизни, бесплатно."
+	desc = "Страждущему от жора дам даром от источника тяги к жизни."
 	icon_state = "seed-whitecannabis"
 	species = "whitecannabis"
 	plantname = "Lifeweed"
@@ -61,7 +61,7 @@
 
 /obj/item/seeds/cannabis/ultimate
 	name = "pack of omega weed seeds"
-	desc = "Эти семена вырастают в омега-сорняки."
+	desc = "Из этих семян вырастает омега-травка."
 	icon_state = "seed-ocannabis"
 	species = "ocannabis"
 	plantname = "Omega Weed"

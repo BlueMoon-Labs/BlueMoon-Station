@@ -47,7 +47,7 @@
 
 /obj/item/clothing/head/helmet/goner/officer
 	name = "trencher officer cap"
-	desc = "Армейская офицерская фуражка с фиолетовой булавкой."
+	desc = "Армейская офицерская фуражка с фиолетовым значком."
 	icon_state = "goner_offcap"
 	dynamic_hair_suffix = ""
 	flags_inv = 0
@@ -59,7 +59,7 @@
 
 /obj/item/clothing/head/helmet/goner/officer/fake/poly
 	name = "polychromic trencher officer cap"
-	desc = "Дешевая офицерская фуражка с полихромной булавкой."
+	desc = "Дешёвая офицерская фуражка с полихромным значком."
 	var/list/poly_colors = list("#F2F2F2")
 
 /obj/item/clothing/head/helmet/goner/officer/fake/poly/classic
@@ -72,20 +72,20 @@
 
 /obj/item/clothing/head/helmet/goner/officer/red
 	name = "red trencher officer cap"
-	desc = "Армейская офицерская фуражка с красной булавкой."
+	desc = "Армейская офицерская фуражка с красным значком."
 	icon_state = "goner_offcap_r"
 
 /obj/item/clothing/head/helmet/goner/officer/green
 	name = "green trencher officer cap"
-	desc = "Армейская офицерская фуражка с зеленой булавкой."
+	desc = "Армейская офицерская фуражка с зелёным значком."
 	icon_state = "goner_offcap_g"
 
 /obj/item/clothing/head/helmet/goner/officer/blue
 	name = "blue trencher officer cap"
-	desc = "Армейская офицерская фуражка с синей булавкой."
+	desc = "Армейская офицерская фуражка с синим значком."
 	icon_state = "goner_offcap_b"
 
 /obj/item/clothing/head/helmet/goner/officer/yellow
 	name = "yellow trencher officer cap"
-	desc = "Армейская офицерская фуражка с желтой булавкой."
+	desc = "Армейская офицерская фуражка с жёлтым значком."
 	icon_state = "goner_offcap_y"

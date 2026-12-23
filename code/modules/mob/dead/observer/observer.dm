@@ -8,7 +8,7 @@ GLOBAL_VAR_INIT(observer_default_invisibility, INVISIBILITY_OBSERVER)
 
 /mob/dead/observer
 	name = "ghost"
-	desc = "Это о-о-о-ооооо!" //jinkies!
+	desc = "Это п-п-п-п-призра-а-а-ак!" //jinkies!
 	icon = 'icons/mob/mob.dmi'
 	icon_state = "ghost"
 	layer = GHOST_LAYER
@@ -582,7 +582,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 /mob/dead/observer/verb/follow()
 	set category = "Ghost"
 	set name = "Orbit" // "Haunt"
-	set desc = "Следуйте и вращайтесь вокруг толпы."
+	set desc = "Следовать за мобом и кружить вокруг него."
 
 	if(!orbit_menu)
 		orbit_menu = new(src)
@@ -705,7 +705,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 
 /mob/dead/observer/verb/toggle_ghostsee()
 	set name = "Toggle Ghost Vision"
-	set desc = "Включает вашу способность видеть то, что могут видеть только призраки, как и другие призраки."
+	set desc = "Переключает видимость того, что могут видеть только призраки, например других призраков."
 	set category = "Ghost"
 	ghostvision = !(ghostvision)
 	update_sight()
@@ -955,8 +955,8 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 
 /mob/dead/observer/verb/restore_ghost_appearance()
 	set name = "Restore Ghost Character"
-	set desc = "Устанавливает имя мертвого чата и внешний вид призрака для вашего персонажа \
-		в начале раунда."
+	set desc = "Меняет ваше имя в чате мёртвых и облик призрака на имя и облик персонажа \
+		на начало раунда."
 	set category = "Ghost"
 
 	set_ghost_appearance()
@@ -1141,7 +1141,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 
 /mob/dead/observer/proc/open_spawners_menu()
 	set name = "Ghost Role Spawners"
-	set desc = "Посмотреть все доступные на данный момент роли-призраки"
+	set desc = "Посмотреть все доступные на данный момент роли для призраков"
 	set category = "Ghost"
 	if(QDELETED(spawners_menu))
 		spawners_menu = new /datum/job_menu/ghost(client?.prefs)

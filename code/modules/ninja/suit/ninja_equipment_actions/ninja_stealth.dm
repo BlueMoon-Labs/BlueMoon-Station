@@ -76,7 +76,7 @@
 /////////////////////////////////////////////////////
 /datum/action/item_action/ninja_resonance
 	name = "Resonance (35E)"
-	desc = "Издайте потрясающий роботизированный визг, выводя из строя все ближайшие формы углерода и кремния."
+	desc = "Издайте оглушающий роботизированный визг, выводящий из строя всех ближайших углеродных и кремниевых существ."
 	button_icon_state = "resonance"
 	icon_icon = 'icons/mob/actions/actions_ninja.dmi'
 	background_icon_state = "background_green"

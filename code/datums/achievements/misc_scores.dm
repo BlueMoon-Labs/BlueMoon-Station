@@ -1,7 +1,7 @@
 ///How many times did we survive being a cripple?
 /datum/award/score/hardcore_random
 	name = "Hardcore random points"
-	desc = "Ну, может, я и слепой, глухой, калека, но, по крайней мере, я жив."
+	desc = "Ну, может, я и слепой глухой калека, но, по крайней мере, я жив."
 	database_id = HARDCORE_RANDOM_SCORE
 
 ///How many maintenance pills did you eat?

@@ -51,7 +51,7 @@
 
 /obj/item/clothing/mask/infiltrator
 	name = "Insidious Balaclava"
-	desc = "Невероятно подозрительная балаклава, сделанная из нановолокон Syndicate, которые слегка поглощают удары и затемняют голос и лицо с помощью искаженного вокодера."
+	desc = "Невероятно подозрительная балаклава из нановолокон Синдиката, слегка смягчающих удары. Скрывает лицо и искажает голос встроенным вокодером."
 	icon_state = "syndicate_balaclava"
 	item_state = "syndicate_balaclava"
 	clothing_flags = ALLOWINTERNALS

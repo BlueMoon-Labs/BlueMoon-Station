@@ -44,7 +44,7 @@
 
 /datum/design/plasmacutter
 	name = "Plasma Cutter"
-	desc = "С его помощью можно отрезать конечности ксеносам! Или, знаете, мои вещи."
+	desc = "С его помощью можно отрезать конечности ксеносам! Или, знаете ли, добывать руду."
 	id = "plasmacutter"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1500, /datum/material/glass = 500, /datum/material/plasma = 400, /datum/material/gold = 500)
@@ -64,7 +64,7 @@
 
 /datum/design/plasteel_pick
 	name = "plasteel-tipped pickaxe"
-	desc = "Кирка с пластиковой головкой. Менее надежен при разрушении каменных стен и раскапывании земли, чем титановая кирка, но лучше раскалывает черепа."
+	desc = "Кирка с пласталевой головкой. Хуже титановой кирки разбивает каменные стены и копает землю, зато лучше раскалывает черепа."
 	id = "plasteel_pick"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron=2000, /datum/material/plasma=2000)
@@ -74,7 +74,7 @@
 
 /datum/design/titanium_pick
 	name = "titanium-tipped pickaxe"
-	desc = "Кирка с титановой головкой. Чрезвычайно прочен при разрушении каменных стен и раскапывании земли, но хуже, чем пластальная кирка, при раскалывании черепов."
+	desc = "Кирка с титановой головкой. Превосходно разбивает каменные стены и копает землю, но уступает пласталевой кирке в раскалывании черепов."
 	id = "titanium_pick"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/titanium = 4000)

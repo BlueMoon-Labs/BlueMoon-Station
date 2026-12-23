@@ -16,14 +16,14 @@ SLEEPER CODE IS IN game/objects/items/devices/dogborg_sleeper.dm !
 
 /obj/item/dogborg/jaws/big
 	name = "combat jaws"
-	desc = "Челюсти закона. Очень острый."
+	desc = "Челюсти закона. Очень острые."
 	icon_state = "jaws_2"
 	force = 10 //Lowered to match secborg. No reason it should be more than a secborg's baton.
 	attack_verb = list("chomped", "bit", "ripped", "mauled", "enforced")
 
 /obj/item/dogborg/jaws/small
 	name = "puppy jaws"
-	desc = "Прорезиненные зубы предназначены для защиты от случайных повреждений. Однако достаточно острый для специализированных задач."
+	desc = "Прорезиненные зубы, защищающие от случайных травм. Впрочем, для специальных задач они достаточно острые."
 	icon_state = "jaws_2"
 	force = 6
 	attack_verb = list("nibbled", "bit", "gnawed", "chomped", "nommed")
@@ -262,7 +262,7 @@ SLEEPER CODE IS IN game/objects/items/devices/dogborg_sleeper.dm !
 
 /obj/item/trash/rkibble
 	name = "robo kibble"
-	desc = "Новинка, состоящая из различных побочных продуктов производителей мехов. Насмешливо скормите это второй собаке, чтобы она перезарядилась."
+	desc = "Забавная миска с ассорти из отходов фабрикатора мехов. В насмешку скормите это псу службы безопасности, чтобы помочь ему подзарядиться."
 	icon = 'modular_sand/icons/mob/dogborg.dmi'
 	icon_state= "kibble"
 
@@ -270,7 +270,7 @@ SLEEPER CODE IS IN game/objects/items/devices/dogborg_sleeper.dm !
 
 /obj/item/shockpaddles/cyborg/hound
 	name = "Paws of Life"
-	desc = "Специальные ударные лапы MediHound."
+	desc = "Электрошоковые лапы специально для MediHound."
 	icon = 'modular_sand/icons/mob/dogborg.dmi'
 	icon_state = "defibpaddles0"
 	item_state = "defibpaddles0"

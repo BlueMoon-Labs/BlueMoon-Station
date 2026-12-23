@@ -50,9 +50,9 @@
 		if(bomb)
 			desc = "[desc] Подожди, что?! Внутри находится \a [bomb]!"
 			if(bomb_defused)
-				desc = "[desc] Бомба кажется инертной. Используйте другую руку, чтобы активировать его."
+				desc = "[desc] Бомба кажется инертной. Используйте другую руку, чтобы активировать её."
 			if(bomb_active)
-				desc = "[desc] Похоже, он вот-вот взорвется!"
+				desc = "[desc] Похоже, она вот-вот взорвётся!"
 	else
 		var/obj/item/pizzabox/box = boxes.len ? boxes[boxes.len] : src
 		if(boxes.len)

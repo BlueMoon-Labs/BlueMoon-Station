@@ -22,7 +22,7 @@
 // Tailbags
 /obj/item/storage/wallet/tailbag
 	name = "tailbag"
-	desc = "Сумка для хранения мелких вещей. Он крепится вокруг основания хвоста."
+	desc = "Сумка для хранения мелких вещей. Крепится вокруг основания хвоста."
 	icon = 'modular_splurt/icons/obj/storage.dmi'
 	icon_state = "tailbag"
 

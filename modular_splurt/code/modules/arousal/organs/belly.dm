@@ -3,7 +3,7 @@
 	ru_name 				= "живот"
 	ru_name_v 				= "животе"
 	ru_name_capital 		= "Живот"
-	desc 					= "Вы видите живот в их средней части."
+	desc 					= "Посреди туловища виднеется живот."
 	icon_state 				= "belly"
 	icon 					= 'icons/obj/genitals/breasts.dmi' // I have no idea why it's set up like this on hyper
 	zone 					= BODY_ZONE_CHEST

@@ -58,7 +58,7 @@
 
 /obj/item/clothing/under/syndicate/sniper
 	name = "Tactical suit"
-	desc = "Тактическая униформа с двойными швами, замаскированная под гражданский шелковый костюм. Предназначен для самого формального оператора. Ошейник действительно острый."
+	desc = "Тактическая форма с двойными швами, замаскированная под гражданский шёлковый костюм. Для самого представительного оперативника. Воротник действительно острый."
 	icon_state = "really_black_suit"
 	item_state = "bl_suit"
 	can_adjust = FALSE
@@ -77,7 +77,7 @@
 
 /obj/item/clothing/under/syndicate/soviet
 	name = "Ratnik 5 tracksuit"
-	desc = "Плохо переведенные этикетки советуют чистить это водкой. Отлично подходит для приседаний."
+	desc = "Плохо переведённые ярлыки советуют стирать это в водке. Отлично подходит, чтобы сидеть на корточках."
 	alternate_screams = RUSSIAN_SCREAMS
 	icon_state = "trackpants"
 	can_adjust = FALSE
@@ -96,7 +96,7 @@
 
 /obj/item/clothing/under/syndicate/rus_army
 	name = "Military Tracksuit"
-	desc = "Спортивные костюмы военного образца для приседаний на передовой."
+	desc = "Спортивные костюмы военного образца для сидения на корточках на передовой."
 	alternate_screams = RUSSIAN_SCREAMS
 	icon_state = "rus_under"
 	can_adjust = FALSE
@@ -106,7 +106,7 @@
 
 /obj/item/clothing/under/syndicate/rus_army_alt
 	name = "Advanced Military Tracksuit"
-	desc = "Усовершенствованные спортивные костюмы военного уровня для приседаний на передовой."
+	desc = "Усовершенствованные спортивные костюмы военного образца для сидения на корточках на передовой."
 	alternate_screams = RUSSIAN_SCREAMS
 	icon_state = "rus_under_alt"
 	can_adjust = FALSE
@@ -122,7 +122,7 @@
 
 /obj/item/clothing/under/syndicate/enclave
 	name = "neo american sergeant uniform"
-	desc = "По звездам распространяются слухи о сумасшедших учёных и разгневанном сержанте-инструкторе, о существах в чёрных как ночь доспехах, возглавляемых мужчинами или женщинами в этой форме, их объединяет одно — глубокое натоналистическое рвение к мечте об Америке."
+	desc = "Среди звёзд ходят слухи о безумных учёных и злобных сержантах-инструкторах, о существах в чёрных как ночь доспехах под командованием мужчин и женщин в этой форме. Их объединяет одно — глубокая националистическая преданность мечте об Америке."
 	icon_state = "enclave"
 	armor_type = /datum/armor/enclave_and_russian_army
 	resistance_flags = NONE
@@ -130,7 +130,7 @@
 
 /obj/item/clothing/under/syndicate/enclave_alt
 	name = "neo american officer uniform"
-	desc = "По звездам распространяются слухи о сумасшедших учёных и разгневанном сержанте-инструкторе, о существах в чёрных как ночь доспехах, возглавляемых мужчинами или женщинами в этой форме, их объединяет одно — глубокое натоналистическое рвение к мечте об Америке."
+	desc = "Среди звёзд ходят слухи о безумных учёных и злобных сержантах-инструкторах, о существах в чёрных как ночь доспехах под командованием мужчин и женщин в этой форме. Их объединяет одно — глубокая националистическая преданность мечте об Америке."
 	icon_state = "enclaveo"
 	armor_type = /datum/armor/enclave_and_russian_army
 	resistance_flags = NONE
@@ -148,7 +148,7 @@
 
 /obj/item/clothing/under/syndicate/scrubs
 	name = "tactical scrubs"
-	desc = "Набор халатов темно-бордового цвета, созданный тактически по тактическим соображениям."
+	desc = "Тёмно-бордовый хирургический костюм, тактически изготовленный по тактическим соображениям."
 	icon = 'icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/uniform.dmi'
 	anthro_mob_worn_overlay = 'icons/mob/clothing/uniform_digi.dmi'

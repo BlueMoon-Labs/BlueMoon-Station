@@ -1,6 +1,6 @@
 /obj/item/clothing/under/radkini
 	name = "radkini"
-	desc = "Бикини, защищающее от радиации. Он удивительно эффективен благодаря блюспейсовой ткани, однако его все же рекомендуется носить с радиационным костюмом."
+	desc = "Бикини, защищающее от радиации. Оно на удивление эффективно благодаря блюспейс-ткани, но его всё же рекомендуется носить вместе с противорадиационным костюмом."
 	icon = 'modular_splurt/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/uniform.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/uniform_digi.dmi'

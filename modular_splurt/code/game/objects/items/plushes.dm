@@ -1,6 +1,6 @@
 /obj/item/toy/plush/chaotic_toaster
 	name = "Chaotic toaster"
-	desc = "Вы не уверены, хочет ли этот плюшевый мишка обнять вас или извлечь ваши органы, или и то, и другое."
+	desc = "Вы не уверены, хочет ли эта плюшевая игрушка обнять вас, извлечь ваши органы или и то и другое."
 	icon = 'modular_splurt/icons/obj/plushes.dmi'
 	icon_state = "chaotic_toaster"
 	item_state = "chaotic_toaster"
@@ -9,14 +9,14 @@
 
 /obj/item/toy/plush/Synth
 	name = "Synth plushie"
-	desc = "Очаровательная мягкая игрушка, напоминающая очень счастливый синтезатор."
+	desc = "Очаровательная мягкая игрушка, напоминающая очень счастливого синтетика."
 	icon = 'modular_splurt/icons/obj/plushes.dmi'
 	icon_state = "plushie_synth"
 	item_state = "plushie_synth"
 
 /obj/item/toy/plush/mal0
 	name = "Mal0 plushie"
-	desc = "Очаровательная мягкая игрушка, напоминающая ту, которую вы загружаете на свой КПК."
+	desc = "Очаровательная мягкая игрушка, напоминающая что-то, что можно скачать на свой КПК."
 	icon = 'modular_splurt/icons/obj/plushes.dmi'
 	icon_state = "plushie_mal0"
 	item_state = "plushie_mal0"
@@ -39,7 +39,7 @@
 
 /obj/item/toy/plush/braixen
 	name = "Braixen Plushie"
-	desc = "Плюшевый мишка, напоминающий причудливое короткое желтое существо."
+	desc = "Плюшевая игрушка, напоминающая причудливое низенькое жёлтое существо."
 	icon = 'modular_splurt/icons/obj/plushes.dmi'
 	icon_state = "braixen"
 	item_state = "braixen"
@@ -54,7 +54,7 @@
 
 /obj/item/toy/plush/thomas_plush
 	name = "Thomas The Tank Engine Plushie"
-	desc = "Плюшевый мишка, напоминающий Томаса, антропоморфизированный паровоз."
+	desc = "Плюшевая игрушка в виде Томаса — очеловеченного паровоза."
 	icon = 'modular_splurt/icons/obj/plushes.dmi'
 	icon_state = "thomas_plush"
 	item_state	= "thomas_plush"

@@ -135,7 +135,7 @@
 	item_state = "sec-case"
 	lefthand_file = 'icons/mob/inhands/equipment/briefcase_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/briefcase_righthand.dmi'
-	desc = "Большой портфель с цифровой системой замка."
+	desc = "Большой портфель с цифровым замком."
 	force = 8
 	hitsound = "swing_hit"
 	throw_speed = 2
@@ -254,7 +254,7 @@
 
 /obj/item/storage/lockbox/departmental_lathe/security
 	name = "Spare techfab (Security) circuit"
-	desc = "Запасная схема techfab кейса для хранения"
+	desc = "Кейс для хранения запасной платы техфаба."
 	armor_type = /datum/armor/bomb30_fire100_acid100
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | ACID_PROOF //на случай если какой то гений захочет заманчить платы
 	req_access = list(ACCESS_HOS)
@@ -264,7 +264,7 @@
 
 /obj/item/storage/lockbox/departmental_lathe/engineering
 	name = "Spare techfab (Engineering) circuit"
-	desc = "Запасная схема techfab кейса для хранения"
+	desc = "Кейс для хранения запасной платы техфаба."
 	armor_type = /datum/armor/bomb30_fire100_acid100
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	req_access = list(ACCESS_CE)
@@ -274,7 +274,7 @@
 
 /obj/item/storage/lockbox/departmental_lathe/medical
 	name = "Spare techfab (Medical) circuit"
-	desc = "Запасная схема techfab кейса для хранения"
+	desc = "Кейс для хранения запасной платы техфаба."
 	armor_type = /datum/armor/bomb30_fire100_acid100
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	req_access = list(ACCESS_CMO)
@@ -284,7 +284,7 @@
 
 /obj/item/storage/lockbox/departmental_lathe/cargo
 	name = "Spare techfab (Cargo) circuit"
-	desc = "Запасная схема techfab кейса для хранения"
+	desc = "Кейс для хранения запасной платы техфаба."
 	armor_type = /datum/armor/bomb30_fire100_acid100
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	req_access = list(ACCESS_QM)
@@ -294,7 +294,7 @@
 
 /obj/item/storage/lockbox/departmental_lathe/service
 	name = "Spare techfab (Service) circuit"
-	desc = "Запасная схема techfab кейса для хранения"
+	desc = "Кейс для хранения запасной платы техфаба."
 	armor_type = /datum/armor/bomb30_fire100_acid100
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	req_access = list(ACCESS_HOP)
@@ -304,7 +304,7 @@
 
 /obj/item/storage/lockbox/departmental_lathe/science
 	name = "Spare techfab (Science) circuit"
-	desc = "Запасная схема techfab кейса для хранения"
+	desc = "Кейс для хранения запасной платы техфаба."
 	armor_type = /datum/armor/bomb30_fire100_acid100
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	req_access = list(ACCESS_RD)

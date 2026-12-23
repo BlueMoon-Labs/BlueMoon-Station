@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/hypospray/medipen/crocin
 	name = "Emergency aphrodisiac shot"
-	desc = "Медикамент, созданный для лечения людей, страдающих низким либидо, ужасной болезнью, которую никто не должен терпеть."
+	desc = "Медицинский автоинъектор для лечения низкого либидо — ужасного недуга, от которого никто не должен страдать."
 	icon = 'modular_splurt/icons/obj/syringe.dmi'
 	lefthand_file = 'modular_splurt/icons/mob/inhands/equipment/medical_lefthand.dmi'
 	righthand_file = 'modular_splurt/icons/mob/inhands/equipment/medical_righthand.dmi'
@@ -34,7 +34,7 @@
 
 /obj/item/reagent_containers/hypospray/medipen/penisgrowth
 	name = "Incubus draft autoinjector"
-	desc = "Медицинская ручка, используемая для помощи в неотложных случаях \"маленького петуха\"."
+	desc = "Медицинский автоинъектор для экстренной помощи при \"маленьком члене\"."
 	icon = 'modular_splurt/icons/obj/syringe.dmi'
 	lefthand_file = 'modular_splurt/icons/mob/inhands/equipment/medical_lefthand.dmi'
 	righthand_file = 'modular_splurt/icons/mob/inhands/equipment/medical_righthand.dmi'
@@ -46,7 +46,7 @@
 
 /obj/item/reagent_containers/hypospray/medipen/buttgrowth
 	name = "Denbu Tincture autoinjector"
-	desc = "Также известен как \"Аварийный раскладчик уютных погремушек \"."
+	desc = "Также известен как \"Экстренный создатель уютных кресел-мешков\"."
 	icon = 'modular_splurt/icons/obj/syringe.dmi'
 	lefthand_file = 'modular_splurt/icons/mob/inhands/equipment/medical_lefthand.dmi'
 	righthand_file = 'modular_splurt/icons/mob/inhands/equipment/medical_righthand.dmi'
@@ -58,7 +58,7 @@
 
 /obj/item/reagent_containers/hypospray/medipen/bellygrowth
 	name = "Belladine nectar autoinjector"
-	desc = "В просторечии известный как \"Экстренная обратная липосакция\" или \"Желудочная ветровая бомба\"."
+	desc = "В просторечии известен как \"Экстренная обратная липосакция\" или \"Желудочная газовая бомба\"."
 	icon = 'modular_splurt/icons/obj/syringe.dmi'
 	lefthand_file = 'modular_splurt/icons/mob/inhands/equipment/medical_lefthand.dmi'
 	righthand_file = 'modular_splurt/icons/mob/inhands/equipment/medical_righthand.dmi'
@@ -83,11 +83,11 @@
 /obj/item/reagent_containers/hypospray/medipen/prospacillin/Initialize(mapload, vol)
 	. = ..()
 	if(prob(50))
-		desc = "Злейший враг ненавистников макросов"
+		desc = "Злейший враг тех, кто ненавидит гигантов"
 
 /obj/item/reagent_containers/hypospray/medipen/lewdbomb
 	name = "La Coom Bomb"
-	desc = "Кто-то забыл, какой реагент должен был быть в этом, поэтому просто смешали в него все самое смешное... О боже..."
+	desc = "Кто-то забыл, какой реагент сюда полагалось залить, и просто смешал внутри все самые забавные... О боже..."
 	icon = 'modular_splurt/icons/obj/syringe.dmi'
 	lefthand_file = 'modular_splurt/icons/mob/inhands/equipment/medical_lefthand.dmi'
 	righthand_file = 'modular_splurt/icons/mob/inhands/equipment/medical_righthand.dmi'
@@ -106,7 +106,7 @@
 
 /obj/item/reagent_containers/hypospray/medipen/bimbo
 	name = "Bimbofication Injector"
-	desc = "Медручка, усиливающая женственность и похоть, превращающая пользователя в проститутку. Он содержит смесь сильных афродизиаков и реагентов, увеличивающих тело."
+	desc = "Медицинский автоинъектор, усиливающий женственность и похоть и превращающий пользователя в бимбо. Содержит смесь мощных афродизиаков и реагентов для увеличения частей тела."
 	icon = 'modular_splurt/icons/obj/syringe.dmi'
 	lefthand_file = 'modular_splurt/icons/mob/inhands/equipment/medical_lefthand.dmi'
 	righthand_file = 'modular_splurt/icons/mob/inhands/equipment/medical_righthand.dmi'

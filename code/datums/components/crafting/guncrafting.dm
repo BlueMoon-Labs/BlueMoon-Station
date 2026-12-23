@@ -4,7 +4,7 @@
 
 /obj/item/weaponcrafting/receiver
 	name = "modular receiver"
-	desc = "Прототип модульной ствольной коробки и спускового крючка для огнестрельного оружия."
+	desc = "Прототип модульной ствольной коробки со спусковым механизмом для огнестрельного оружия."
 	icon = 'icons/obj/improvised.dmi'
 	icon_state = "receiver"
 

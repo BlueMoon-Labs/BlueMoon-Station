@@ -3,7 +3,7 @@
 	ru_name = "уши"
 	ru_name_capital = "Уши"
 	icon_state = "ears"
-	desc = "Ухо состоит из трех частей. Внутренний, средний и внешний. Только одна из этих частей должна быть нормально видна."
+	desc = "Ухо состоит из трёх частей: внутренней, средней и наружной. В норме видна только одна из них."
 	zone = BODY_ZONE_HEAD
 	slot = ORGAN_SLOT_EARS
 	gender = PLURAL
@@ -124,7 +124,7 @@
 /obj/item/organ/ears/cybernetic
 	name = "cybernetic ears"
 	icon_state = "ears-c"
-	desc = "базовая кибернетика, предназначенная для имитации работы ушей."
+	desc = "Простой кибернетический орган, имитирующий работу ушей."
 	damage_multiplier = 0.9
 	organ_flags = ORGAN_SYNTHETIC
 

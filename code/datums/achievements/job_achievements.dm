@@ -7,7 +7,7 @@
 
 /datum/award/achievement/jobs/chemistry_tut
 	name = "Perfect chemistry blossom"
-	desc = "Урок химии прошел с идеальной чистотой!"
+	desc = "Вы прошли обучение химии, добившись идеальной чистоты!"
 	database_id = MEDAL_CHEM_TUT
 	icon = "chem_tut"
 

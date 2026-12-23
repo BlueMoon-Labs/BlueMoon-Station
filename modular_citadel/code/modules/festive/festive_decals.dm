@@ -24,7 +24,7 @@
 
 /obj/effect/decal/festive/christmas_reef
 	name = "Christmas reef"
-	desc = "Кольцевой риф праздничных растений."
+	desc = "Круглый венок из праздничных растений."
 	icon_state = "christmas_reef"
 
 /obj/effect/decal/festive/green_stockings

@@ -483,7 +483,7 @@
 
 /obj/machinery/door/window/brigdoor/security/cell
 	name = "cell door"
-	desc = "За содержание в криминальных отбросах."
+	desc = "Чтобы держать преступное отребье взаперти."
 	req_access = list(ACCESS_BRIG)
 
 /obj/machinery/door/window/brigdoor/security/holding

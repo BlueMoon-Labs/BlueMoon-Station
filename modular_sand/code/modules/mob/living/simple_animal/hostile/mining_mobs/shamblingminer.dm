@@ -1,7 +1,7 @@
 //A slow, melee, crazy miner.
 /mob/living/simple_animal/hostile/asteroid/miner
 	name = "shambling miner"
-	desc = "Поглощенная пепельной бурей, эта человеческая оболочка стремится только навредить тем, кого он когда-то называл коллегами."
+	desc = "Поглощённый пепельной бурей, этот человек превратился в пустую оболочку и стремится лишь навредить тем, кого когда-то называл коллегами."
 	icon = 'modular_sand/icons/mob/lavaland/lavaland_monsters.dmi'
 	icon_state = "miner"
 	icon_living = "miner"

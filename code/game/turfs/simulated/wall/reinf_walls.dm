@@ -276,7 +276,7 @@
 
 /turf/closed/wall/r_wall/r_plastitanium
 	name = "reinforced plastitanium wall"
-	desc = "Огромный кусок армированного металла и пластитана использовался для разделения комнат."
+	desc = "Огромный кусок армированного металла и пластитана, разделяющий помещения."
 	icon = 'icons/turf/walls/reinforced_plastitanium_wall.dmi'
 	icon_state = "map-shuttle"
 	explosion_block = 4

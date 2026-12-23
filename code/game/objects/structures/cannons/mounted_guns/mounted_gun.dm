@@ -3,7 +3,7 @@
 
 /obj/structure/mounted_gun
 	name = "Mounted Gun"
-	desc = "Установленный по умолчанию пистолет для наследования."
+	desc = "Базовый тип стационарного орудия для наследования."
 	density = TRUE
 	anchored = FALSE
 	icon = 'modular_splurt/icons/obj/structures/cannons.dmi'
@@ -122,7 +122,7 @@
 
 /obj/item/ammo_casing/canister_shot
 	name = "Canister Shot"
-	desc = "Гигантская... ну, канистра с канистровой дробью. Используется для перезарядки канистры Гатлинга."
+	desc = "Гигантская... ну, канистра с картечью. Используется для перезарядки картечницы Гатлинга."
 	icon_state = "canister_shot"
 	flags_1 = CONDUCT_1
 	throwforce = 0

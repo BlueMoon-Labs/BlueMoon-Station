@@ -130,7 +130,7 @@
 
 /obj/item/clothing/underwear/socks/thigh/commie
 	name = "commie thigh high socks"
-	desc = "Что-то-то СССР."
+	desc = "Что-то там про СССР."
 	icon_state = "socks_thigh_commie"
 
 /obj/item/clothing/underwear/socks/thigh/rainbow

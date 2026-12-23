@@ -5,7 +5,7 @@
 
 /datum/design/intellicard
 	name = "Intellicard AI Transportation System"
-	desc = "Позволяет построить интеллектуальную карту."
+	desc = "Позволяет изготовить карту для хранения ИИ."
 	id = "intellicard"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 1000, /datum/material/gold = 200)
@@ -111,7 +111,7 @@
 
 /datum/design/IC_printer_upgrade_advanced
 	name = "Integrated circuit printer upgrade: Advanced Designs"
-	desc = "Этот диск позволяет принтерам с интегральными схемами печатать усовершенствованные схемы."
+	desc = "Этот диск позволяет принтерам интегральных схем печатать усовершенствованные схемы."
 	id = "icupgadv"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 10000, /datum/material/iron = 10000)
@@ -121,7 +121,7 @@
 
 /datum/design/IC_printer_upgrade_clone
 	name = "Integrated circuit printer upgrade: Instant Cloning"
-	desc = "Этот диск позволяет принтерам на интегральных схемах мгновенно клонировать проекты."
+	desc = "Этот диск позволяет принтерам интегральных схем мгновенно копировать схемы."
 	id = "icupgclo"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 10000, /datum/material/iron = 10000)

@@ -68,8 +68,8 @@
 
 /obj/structure/furnace/infinite/ratvar
 	name = "brass furnace"
-	desc = "Латунная печь. Работает от... чего-то, но в остальном кажется безопасным." //todo:sprites they're safe for noncultists because you're just putting ingots in them. also there';s a reason to steal them ig
+	desc = "Латунная печь. Работает от... чего-то, но в остальном кажется безопасной." //todo:sprites they're safe for noncultists because you're just putting ingots in them. also there';s a reason to steal them ig
 
 /obj/structure/furnace/infinite/narsie
 	name = "rune furnace"
-	desc = "Руническая печь. Работает от... чего-то, но в остальном кажется безопасным."
+	desc = "Руническая печь. Работает от... чего-то, но в остальном кажется безопасной."

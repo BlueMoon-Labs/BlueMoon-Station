@@ -1,7 +1,7 @@
 //Cat
 /mob/living/simple_animal/pet/cat
 	name = "cat"
-	desc = "Китти!!"
+	desc = "Котик!!"
 	icon = 'icons/mob/pets.dmi'
 	icon_state = "cat2"
 	icon_living = "cat2"
@@ -86,7 +86,7 @@
 /mob/living/simple_animal/pet/cat/kitten
 	held_icon = "kitten"
 	name = "kitten"
-	desc = "Даааааа."
+	desc = "Ми-и-и-ило."
 	icon_state = "kitten"
 	icon_living = "kitten"
 	icon_dead = "kitten_dead"

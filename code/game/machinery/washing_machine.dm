@@ -134,7 +134,7 @@ GLOBAL_LIST_INIT(dye_registry, list(
 
 /obj/machinery/washing_machine
 	name = "washing machine"
-	desc = "Избавьтесь от надоедливых пятен крови или верните свои деньги!"
+	desc = "Избавляет от надоедливых пятен крови, иначе вернём деньги!"
 	icon = 'icons/obj/machines/washing_machine.dmi'
 	icon_state = "wm_1_0"
 	density = TRUE

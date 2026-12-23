@@ -22,7 +22,7 @@
 
 /obj/item/clothing/accessory/armband/hcaarmband
 	name = "HCA armband"
-	desc = "Черно-белая повязка с изображением двух мечей, скрещенных вокруг фасции внутри венков, символизирует процветание. Этот флаг относится к политической партии Человеческого Содружества."
+	desc = "Чёрно-белая повязка с двумя мечами, скрещёнными вокруг фасции и окружёнными венками процветания. Символ политической партии «Человеческое содружество»."
 	icon_state = "hcaarmbanditem"
 	item_state = "hcaarmbanditem"
 	icon = 'modular_bluemoon/icons/obj/clothing/accessories.dmi'
@@ -39,7 +39,7 @@
 
 /obj/item/clothing/accessory/waistcoat_color
 	name = "waistcoat"
-	desc = "Для классного, убийственного развлечения."
+	desc = "Для изысканных, убийственных развлечений."
 	icon = 'modular_bluemoon/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/accessories.dmi'
 	icon_state = "waistcoat_color"
@@ -92,7 +92,7 @@
 
 /obj/item/clothing/accessory/poly_sweater_shoulderless
 	name = "shoulderless polychromic sweater"
-	desc = "Полихромный свитер создан для девушек, которые любят блистать плечами."
+	desc = "Полихромный свитер для девушек, которые любят оголять плечи."
 	icon = 'modular_bluemoon/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/accessories.dmi'
 	icon_state = "poly_sweater_shoulderless"
@@ -136,7 +136,7 @@
 
 /obj/item/clothing/accessory/poly_sweater_shoulderlessalt
 	name = "shoulderless polychromic sweater alt"
-	desc = "Полихромный свитер создан для девушек, которые любят блистать плечами."
+	desc = "Полихромный свитер для девушек, которые любят оголять плечи."
 	icon = 'modular_bluemoon/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/accessories.dmi'
 	icon_state = "poly_sweater_shoulderlessalt"

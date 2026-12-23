@@ -2,7 +2,7 @@
 //Put handheld rocket launchers here if someone ever decides to make something so hilarious ~Paprika
 
 /obj/item/gun/ballistic/revolver/grenadelauncher//this is only used for underbarrel grenade launchers at the moment, but admins can still spawn it if they feel like being assholes
-	desc = "Гранатомет с тормозным механизмом."
+	desc = "Гранатомёт с переломным стволом."
 	name = "grenade launcher"
 	icon_state = "dshotgun-sawn"
 	item_state = "gun"
@@ -55,7 +55,7 @@
 
 /obj/item/gun/ballistic/automatic/gyropistol
 	name = "gyrojet pistol"
-	desc = "Прототип пистолета, предназначенный для стрельбы самоходными ракетами."
+	desc = "Прототип пистолета для стрельбы реактивными снарядами."
 	icon_state = "gyropistol"
 	fire_sound = 'sound/weapons/rocketlaunch.ogg'
 	mag_type = /obj/item/ammo_box/magazine/m75
@@ -101,7 +101,7 @@
 
 /obj/item/gun/ballistic/rocketlauncher
 	name = "\improper PML-9"
-	desc = "Многоразовый реактивный гранатомет. Рядом с стволом написаны слова \"NT вот так \" и стрелка."
+	desc = "Многоразовый реактивный гранатомёт. Возле ствола нарисована стрелка и написано \"НаноТрейзен в той стороне\"."
 	icon_state = "rocketlauncher"
 	item_state = "rocketlauncher"
 	mag_type = /obj/item/ammo_box/magazine/internal/rocketlauncher

@@ -1,6 +1,6 @@
 /obj/item/hierophant_club/coolbird
 	icon = 'modular_splurt/icons/obj/hierobird/hierophant_bird_club.dmi'
-	desc = "Странная технология этой большой дубинки позволяет совершать почти магические подвиги. Запах Байморидта; исходит от крутой птицы."
+	desc = "Странная технология этой большой дубинки позволяет совершать почти магические трюки. Пахнет Байморидтом; досталась от крутой птицы."
 	lefthand_file = 'modular_splurt/icons/obj/hierobird/hierophant_bird_club_inhand_left.dmi'
 	righthand_file = 'modular_splurt/icons/obj/hierobird/hierophant_bird_club_inhand_right.dmi'
 

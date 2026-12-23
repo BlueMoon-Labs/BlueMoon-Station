@@ -349,7 +349,7 @@
 
 /obj/item/coin/thunderdome
 	name = "Thunderdome Flipper"
-	desc = "Флиппер Thunderdome TCG, позволяющий решать, кто будет ходить первым. Также удобно выступает в роли стойки, для различных целей."
+	desc = "Жетон Thunderdome TCG для определения первого хода подбрасыванием. Также служит удобным счётчиком для разных целей."
 	icon = 'icons/obj/tcg/misc.dmi'
 	icon_state = "coin_nanotrasen"
 	custom_materials = list(/datum/material/plastic = 400)

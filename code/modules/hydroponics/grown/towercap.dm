@@ -1,6 +1,6 @@
 /obj/item/seeds/tower
 	name = "pack of tower-cap mycelium"
-	desc = "Этот мицелий вырастает в шляпочные грибы."
+	desc = "Из этого мицелия вырастают грибы-башнекаппы."
 	icon_state = "mycelium-tower"
 	species = "towercap"
 	plantname = "Tower Caps"
@@ -84,7 +84,7 @@
 /obj/item/grown/log/tree
 	seed = null
 	name = "wood log"
-	desc = "ТИММММ-БЕРРРРРРРРРРР!"
+	desc = "ПОБЕРЕГИ-И-ИСЬ!"
 
 /obj/item/grown/log/steel
 	seed = /obj/item/seeds/tower/steel
@@ -99,7 +99,7 @@
 
 /obj/item/seeds/bamboo
 	name = "pack of bamboo seeds"
-	desc = "Завод, известный своими гибкими и прочными бревнами."
+	desc = "Растение, известное своими гибкими и прочными стволами."
 	icon_state = "seed-bamboo"
 	species = "bamboo"
 	plantname = "Bamboo"

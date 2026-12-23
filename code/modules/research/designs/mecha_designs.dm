@@ -159,7 +159,7 @@
 
 /datum/design/mech_seedscatter
 	name = "Exosuit Weapon (Melon Seed \"Scattershot\")"
-	desc = "Позволяет изготовить Scattershot из семян дыни."
+	desc = "Позволяет изготовить дробовик «Дынное семечко»."
 	id = "mech_seedscatter"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/seedscatter
@@ -170,7 +170,7 @@
 
 /datum/design/mech_scattershot_ammo
 	name = "Scattershot Ammunition"
-	desc = "Боеприпасы для LBX AC 10 и экзокостюма «Семя дыни»."
+	desc = "Боеприпасы для вооружения экзокостюмов LBX AC 10 и «Дынное семечко»."
 	id = "mech_scattershot_ammo"
 	build_type = PROTOLATHE | MECHFAB
 	build_path = /obj/item/mecha_ammo/scattershot
@@ -328,7 +328,7 @@
 
 /datum/design/mech_teleporter
 	name = "Exosuit Module (Teleporter Module)"
-	desc = "Модуль экзокостюма, позволяющий экзокостюму телепортироваться в любую точку обзора."
+	desc = "Модуль экзокостюма, позволяющий телепортироваться в любую точку в поле зрения."
 	id = "mech_teleporter"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/teleporter
@@ -358,7 +358,7 @@
 
 /datum/design/mech_repair_droid
 	name = "Exosuit Module (Repair Droid Module)"
-	desc = "Автоматический ремонтный дроид. ЗВУКОВОЙ СИГНАЛ БУП"
+	desc = "Автоматический ремонтный дроид. БИП-БУП"
 	id = "mech_repair_droid"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/repair_droid
@@ -472,7 +472,7 @@
 
 /datum/design/mech_sleeper
 	name = "Exosuit Medical Equipment (Mounted Sleeper)"
-	desc = "Оборудование для медицинских экзокостюмов. Установленное спальное место, которое стабилизирует пациентов и может вводить реагенты в резервы экзокостюма."
+	desc = "Оборудование для медицинских экзокостюмов. Навесной слипер, стабилизирующий пациентов и вводящий им реагенты из запасов экзокостюма."
 	id = "mech_sleeper"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/medical/sleeper
@@ -512,7 +512,7 @@
 
 /datum/design/ripleyupgrade
 	name = "Ripley MK-II Conversion Kit"
-	desc = "Комплект крепления герметичного купола для автономного силового погрузчика \"Ripley\" меха MK-I, позволяющий превратить его в более медленную, но пригодную для использования в космосе конструкцию MK-II. Этот комплект нельзя снять после применения."
+	desc = "Комплект установки герметичной кабины на автономный силовой погрузчик \"Ripley\" MK-I, превращающий его в более медленную, но пригодную для работы в космосе модель MK-II. После установки комплект нельзя снять."
 	id = "ripley_mk2_kit"
 	build_type = MECHFAB
 	build_path = /obj/item/mecha_parts/mecha_equipment/ripleyupgrade
@@ -522,7 +522,7 @@
 
 /datum/design/combat_mech_beacon
 	name = "Combat Mech Beacon"
-	desc = "Боевой механический маяк."
+	desc = "Маяк вызова боевого меха."
 	id = "combat_mech_beacon"
 	build_type = PROTOLATHE
 	build_path = /obj/item/choice_beacon/vehicle/pact/mech/combat
@@ -534,7 +534,7 @@
 
 /datum/design/combat_mech_beacon/medical
 	name = "Medical Mech Beacon"
-	desc = "Медицинский механический маяк."
+	desc = "Маяк вызова медицинского меха."
 	id = "medical_mech_beacon"
 	build_path = /obj/item/choice_beacon/vehicle/pact/mech/medical
 	materials = list(/datum/material/iron=175100, /datum/material/glass=36670, /datum/material/gold=8000, /datum/material/diamond=22000, /datum/material/titanium=10000, /datum/material/plasma=3000)
@@ -544,7 +544,7 @@
 
 /datum/design/combat_mech_beacon/cargo
 	name = "Cargo Mech Beacon"
-	desc = "Грузовой механический маяк."
+	desc = "Маяк вызова грузового меха."
 	id = "cargo_mech_beacon"
 	build_path = /obj/item/choice_beacon/vehicle/pact/mech/cargo
 	materials = list(/datum/material/iron=180100, /datum/material/glass=15670, /datum/material/gold=2000, /datum/material/silver=23000, /datum/material/plasma=25000, /datum/material/diamond=6500, /datum/material/titanium=15000)
@@ -554,7 +554,7 @@
 
 /datum/design/combat_mech_beacon/engineer
 	name = "Engineer Mech Beacon"
-	desc = "Инженер Механический Маяк."
+	desc = "Маяк вызова инженерного меха."
 	id = "engineer_mech_beacon"
 	build_path = /obj/item/choice_beacon/vehicle/pact/mech/engineer
 	materials = list(/datum/material/iron=180100, /datum/material/glass=12170, /datum/material/gold=22000, /datum/material/silver=23000, /datum/material/plasma=25000, /datum/material/diamond=6500)

@@ -1,7 +1,7 @@
 #define WELDER_FUEL_BURN_INTERVAL 13
 /obj/item/weldingtool
 	name = "welding tool"
-	desc = "Сварщик стандартной версии, предоставленный НаноТрейзен."
+	desc = "Стандартный сварочный аппарат производства НаноТрейзен."
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "welder"
 	item_state = "welder"
@@ -387,7 +387,7 @@
 
 /obj/item/weldingtool/largetank
 	name = "industrial welding tool"
-	desc = "Сварщик немного большего размера с баком большего размера."
+	desc = "Слегка увеличенный сварочный аппарат с более вместительным баком."
 	icon_state = "indwelder"
 	item_state = "upindwelder"
 	max_fuel = 40
@@ -428,7 +428,7 @@
 
 /obj/item/weldingtool/bronze
 	name = "bronze plated welding tool"
-	desc = "Сварщик с бронзовым покрытием."
+	desc = "Сварочный аппарат с бронзовым покрытием."
 	max_fuel = 21
 	toolspeed = 0.95
 	icon_state = "brasswelder"
@@ -438,7 +438,7 @@
 
 /obj/item/weldingtool/experimental
 	name = "experimental welding tool"
-	desc = "Экспериментальный сварщик, способный самостоятельно генерировать топливо и менее вредный для глаз."
+	desc = "Экспериментальный сварочный аппарат, способный самостоятельно вырабатывать топливо и менее вредный для глаз."
 	icon_state = "exwelder"
 	item_state = "exwelder"
 	max_fuel = 40
@@ -451,7 +451,7 @@
 
 /obj/item/weldingtool/experimental/brass
 	name = "brass welding tool"
-	desc = "Сварщик латуни, который, кажется, постоянно дозаправляется. На ощупь он слегка теплый."
+	desc = "Латунный сварочный аппарат, который, похоже, постоянно заправляет сам себя. На ощупь он слегка тёплый."
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	refueling_interval = 5
 	icon_state = "clockwelder"
@@ -482,7 +482,7 @@
 
 /obj/item/weldingtool/advanced
 	name = "advanced welding tool"
-	desc = "Современный сварочный инструмент в сочетании со сварочным инструментом инопланетян, он почти никогда не заканчивает топливо и работает почти так же быстро."
+	desc = "Современный сварочный аппарат, совмещённый с инопланетным. Топливо в нём почти никогда не заканчивается, а работает он почти так же быстро, как инопланетный."
 	icon = 'icons/obj/advancedtools.dmi'
 	icon_state = "adv_welder"
 	item_state = "alienwelder"

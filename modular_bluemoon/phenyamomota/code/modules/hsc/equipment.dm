@@ -80,7 +80,7 @@
 
 /obj/item/clothing/gloves/color/latex/nitrile/hsc
 	name = "HSC nitrile gloves"
-	desc = "Дорогие стерильные перчатки, прочнее кевлара. Передаёт владельцу передовые парамедицинские знания с помощью наночипов."
+	desc = "Дорогие стерильные перчатки, прочнее кевлара. Передают владельцу углублённые знания парамедика с помощью наночипов."
 	mob_overlay_icon = 'modular_bluemoon/phenyamomota/icon/mob/clothing/gloves.dmi'
 	icon = 'modular_bluemoon/phenyamomota/icon/obj/clothing/gloves.dmi'
 	icon_state = "hsc_gloves_med"
@@ -90,7 +90,7 @@
 
 /obj/item/storage/belt/military/hsc
 	name = "HSC belt"
-	desc = "Набор тактических лямок, которые носят группы контроля безопасности здравоохранения."
+	desc = "Тактическая разгрузка бойцов Health Safety Control."
 	mob_overlay_icon = 'modular_bluemoon/phenyamomota/icon/mob/clothing/belt.dmi'
 	icon = 'modular_bluemoon/phenyamomota/icon/obj/clothing/belt.dmi'
 	icon_state = "hsc_belt"

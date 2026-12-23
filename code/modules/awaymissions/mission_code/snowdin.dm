@@ -161,7 +161,7 @@
 
 /turf/open/lava/plasma
 	name = "liquid plasma"
-	desc = "Текущая струя охлажденной жидкой плазмы. Наверное, тебе не стоит входить."
+	desc = "Поток охлаждённой жидкой плазмы. Пожалуй, не стоит в него заходить."
 	icon_state = "liquidplasma"
 	initial_gas_mix = "n2=82;plasma=24;TEMP=120"
 	baseturfs = /turf/open/lava/plasma
@@ -513,7 +513,7 @@
 
 /obj/item/clothing/shoes/combat/coldres
 	name = "insulated combat boots"
-	desc = "Высокоскоростные боевые ботинки с низким сопротивлением, теперь с дополнительным слоем изоляции."
+	desc = "Лёгкие и удобные боевые ботинки, теперь с дополнительным слоем теплоизоляции."
 	min_cold_protection_temperature = FIRE_SUIT_MIN_TEMP_PROTECT
 
 /obj/item/gun/magic/wand/fireball/inert

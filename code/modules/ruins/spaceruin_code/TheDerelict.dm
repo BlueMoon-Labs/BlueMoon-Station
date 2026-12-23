@@ -14,7 +14,7 @@
 
 /obj/item/paper/crumpled/bloody/ruins/thederelict/unfinished
 	name = "unfinished paper scrap"
-	desc = "Похоже, кто-то начал трясущимся образом писать завещание в космосе, но его прервало что-то кровавое..."
+	desc = "Похоже, кто-то дрожащей рукой начал писать завещание на общегалактическом языке, но его прервало нечто кровавое..."
 	default_raw_text = "__Objectives #1__: Find out what is hidden in Kosmicheskaya Stantsiya 13s Vault"
 
 /// Vault controller for use on the derelict/KS13.
@@ -149,7 +149,7 @@
 // So drones can teach borgs and AI dronespeak. For best effect, combine with mother drone lawset.
 /obj/item/dronespeak_manual
 	name = "dronespeak manual"
-	desc = "На обложке книги написано: \"Понимание дронспика — бесполезное упражнение.\""
+	desc = "На обложке книги написано: \"Понять язык дронов — напрасный труд.\""
 	icon = 'icons/obj/library.dmi'
 	icon_state = "book2"
 

@@ -96,7 +96,7 @@
 //Characters in this role could have been conscious for a long time, surviving on the planet. They may also know Draconic language by contacting with ashwalkers.
 /obj/effect/mob_spawn/human/wandering_hermit
 	name = "Portable Dangerous-Environment Sleeper"
-	desc = "Стекло слегка треснуло, но внутри еще есть воздух. Вы можете увидеть кого-то внутри. Кажется, они крепко спят."
+	desc = "Стекло слегка треснуло, но внутри ещё есть воздух. За стеклом виден кто-то, погружённый в глубокий сон."
 	job_description = "Wandering Hermit"
 	icon = 'icons/obj/lavaland/spawners.dmi'
 	icon_state = "cryostasis_sleeper"

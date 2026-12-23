@@ -181,7 +181,7 @@
 	to_chat(owner, span_notice("Ложный анонс отправлен. Законов никому не меняло."))
 	adjust_uses(-1)
 	if(src && uses)
-	desc = "[initial(desc)] Осталось применений: [uses]."
+		desc = "[initial(desc)] Осталось применений: [uses]."
 		UpdateButtons()
 
 // ================= APC STEALTH  =================

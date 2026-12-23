@@ -25,12 +25,12 @@
 
 /obj/item/clothing/neck/bm/oldcross
 	name = "old cross"
-	desc = "Старый потертый крест. Почему-то это не похоже на христианство..."
+	desc = "Старый потёртый крест. Почему-то не похож на христианский..."
 	icon_state = "oldcross"
 	w_class = WEIGHT_CLASS_TINY
 
 /obj/item/clothing/neck/bm/epitrachelion
 	name = "epitrachelion"
-	desc = "Епитрахиль — единственное необходимое облачение, когда священник совершает православное богослужение; без этого он не сможет выполнить услугу."
+	desc = "Епитрахиль — обязательная часть облачения православного священника: без неё он не может совершать богослужение."
 	icon_state = "epitrachelion"
 	w_class = WEIGHT_CLASS_NORMAL

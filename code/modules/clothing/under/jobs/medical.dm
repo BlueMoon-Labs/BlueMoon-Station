@@ -1,5 +1,5 @@
 /obj/item/clothing/under/rank/medical/chief_medical_officer
-	desc = "Это комбинезон, который носят те, кто имеет опыт работы на должности \"главного врача \". Обеспечивает незначительную биологическую защиту."
+	desc = "Комбинезон для тех, кому хватает опыта стать \"главным врачом\". Даёт небольшую защиту от биологических угроз."
 	name = "chief medical officer's jumpsuit"
 	icon_state = "cmo"
 	item_state = "w_suit"
@@ -8,7 +8,7 @@
 
 /obj/item/clothing/under/rank/medical/chief_medical_officer/skirt
 	name = "chief medical officer's jumpskirt"
-	desc = "Это юбка-комбинезон, которую носят те, кто имеет опыт работы на должности \"главного врача \". Обеспечивает незначительную биологическую защиту."
+	desc = "Юбка-комбинезон для тех, кому хватает опыта стать \"главным врачом\". Даёт небольшую защиту от биологических угроз."
 	icon_state = "cmo_skirt"
 	item_state = "w_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -18,7 +18,7 @@
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/rank/medical/chief_medical_officer/turtleneck
-	desc = "Эту водолазку носят те, кто имеет опыт работы на должности \"главного врача \". Он обеспечивает незначительную биологическую защиту для офицера с превосходным чувством стиля и практичности."
+	desc = "Водолазка для тех, кому хватает опыта стать \"главным врачом\". Даёт небольшую защиту от биологических угроз — для руководителя с превосходным чувством стиля и практичности."
 	name = "chief medical officer's turtleneck"
 	icon_state = "cmoturtle"
 	item_state = "w_suit"
@@ -45,7 +45,7 @@
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/rank/medical/chemist
-	desc = "Он изготовлен из специального волокна, обеспечивающего особую защиту от биологических опасностей. На нем имеется нашивка с званием химика."
+	desc = "Изготовлено из специального волокна, обеспечивающего особую защиту от биологических угроз. Нашивка указывает на должность химика."
 	name = "chemist's jumpsuit"
 	icon_state = "chemistry"
 	item_state = "w_suit"
@@ -54,7 +54,7 @@
 
 /obj/item/clothing/under/rank/medical/chemist/skirt
 	name = "chemist's jumpskirt"
-	desc = "Он изготовлен из специального волокна, обеспечивающего особую защиту от биологических опасностей. На нем имеется нашивка с званием химика."
+	desc = "Изготовлено из специального волокна, обеспечивающего особую защиту от биологических угроз. Нашивка указывает на должность химика."
 	icon_state = "chemistry_skirt"
 	item_state = "w_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -126,7 +126,7 @@
 
 /obj/item/clothing/under/rank/medical/doctor/util
 	name = "medical utility uniform"
-	desc = "Комбинезон универсальный для медицинского персонала"
+	desc = "Рабочий комбинезон для медицинского персонала"
 	icon_state = "utilmed"
 	item_state = "utilmed"
 	can_adjust = FALSE

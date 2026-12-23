@@ -107,7 +107,7 @@
 	item_state = "deagleg"
 
 /obj/item/gun/ballistic/automatic/pistol/deagle/camo
-	desc = "Бренд Deagle Deagle для операторов, работающих в оперативном режиме. Использует патроны .50 AE."
+	desc = "Deagle марки Deagle для оперативников, оперативно проводящих операции. Использует патроны .50 AE."
 	icon_state = "deaglecamo"
 	item_state = "deagleg"
 
@@ -142,7 +142,7 @@
 
 /obj/item/gun/ballistic/automatic/pistol/antitank
 	name = "Anti Tank Pistol"
-	desc = "Совершенно непрактичное и глупое чудовище в виде пистолета, стреляющего патронами 50-го калибра. Отдача может привести к вывиху запястья."
+	desc = "Совершенно непрактичное и нелепое чудовище в виде пистолета, стреляющего патронами калибра .50. Отдача может вывихнуть запястье."
 	icon = 'modular_citadel/icons/obj/guns/cit_guns.dmi'
 	icon_state = "atp"
 	item_state = "pistol"
@@ -167,5 +167,5 @@
 
 /obj/item/gun/ballistic/automatic/pistol/antitank/syndicate
 	name = "Syndicate Anti Tank Pistol"
-	desc = "Совершенно непрактичное и глупое чудовище в виде пистолета, стреляющего патронами 50-го калибра. Без надлежащей фиксации отдача может привести к вывиху различных суставов."
+	desc = "Совершенно непрактичное и нелепое чудовище в виде пистолета, стреляющего патронами калибра .50. Без надлежащего упора отдача может вывихнуть сразу несколько суставов."
 	pin = /obj/item/firing_pin/implant/pindicate

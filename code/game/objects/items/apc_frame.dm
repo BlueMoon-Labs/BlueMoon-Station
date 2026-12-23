@@ -126,7 +126,7 @@
 
 
 /obj/item/electronics
-	desc = "Похоже на цепь. Вероятно, так и есть."
+	desc = "Похоже на плату. Вероятно, так и есть."
 	icon = 'icons/obj/module.dmi'
 	icon_state = "door_electronics"
 	item_state = "electronic"

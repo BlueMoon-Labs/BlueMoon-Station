@@ -145,7 +145,7 @@
 
 /datum/mafia_role/detective
 	name = "Detective"
-	desc = "Каждую ночь вы можете исследовать одного человека, чтобы узнать его команду."
+	desc = "Каждую ночь вы можете проверить одного человека, чтобы узнать его команду."
 	revealed_outfit = /datum/outfit/mafia/detective
 	role_type = TOWN_INVEST
 	winner_award = /datum/award/achievement/mafia/detective
@@ -348,7 +348,7 @@
 
 /datum/mafia_role/officer
 	name = "Security Officer"
-	desc = "Каждую ночь вы можете защищать одного человека. Если на них нападут, вы ответите, убив себя и нападавшего."
+	desc = "Каждую ночь вы можете защищать одного человека. Если на него нападут, вы дадите отпор, погибнув вместе с нападавшим."
 	revealed_outfit = /datum/outfit/mafia/security
 	revealed_icon = "securityofficer"
 	hud_icon = "hudsecurityofficer"
@@ -414,7 +414,7 @@
 
 /datum/mafia_role/lawyer
 	name = "Internal Affairs Agent"
-	desc = "Вы можете выбрать человека в течение дня, чтобы предоставить ему обширную юридическую консультацию в ночное время, предотвращая ночные действия."
+	desc = "Днём вы можете выбрать человека, которому ночью дадите обстоятельную юридическую консультацию, не позволяя ему совершать ночные действия."
 	revealed_outfit = /datum/outfit/mafia/lawyer
 	role_type = TOWN_SUPPORT
 	hud_icon = "hudlawyer"
@@ -473,7 +473,7 @@
 
 /datum/mafia_role/hop
 	name = "Head of Personnel"
-	desc = "Вы можете раскрыть себя один раз за игру, утроив силу своего голоса, но потеряв защиту!"
+	desc = "Вы можете раскрыть себя один раз за игру, утроив силу своего голоса, но после этого вас нельзя будет защитить!"
 	role_type = TOWN_SUPPORT
 	role_flags = ROLE_UNIQUE
 	hud_icon = "hudheadofpersonnel"
@@ -497,7 +497,7 @@
 
 /datum/mafia_role/hos
 	name = "Head of Security"
-	desc = "Вы можете казнить ночью, посетив кого-то, кто убивает, и раскрыть его. Если они невиновны, ты умрешь в начале следующей ночи."
+	desc = "Ночью вы можете посетить человека, казнить его и раскрыть его роль. Если он невиновен, вы умрёте в начале следующей ночи."
 	role_type = TOWN_KILLING
 	role_flags = ROLE_CAN_KILL | ROLE_UNIQUE
 	revealed_outfit = /datum/outfit/mafia/hos
@@ -555,7 +555,7 @@
 
 /datum/mafia_role/warden
 	name = "Warden"
-	desc = "Вы можете один раз заблокировать его ночью, убивая всех посетителей. ВНИМАНИЕ: это убивает и других жителей города!"
+	desc = "Один раз за игру вы можете ночью забаррикадироваться, убивая всех посетителей. ВНИМАНИЕ: это убивает и других мирных жителей!"
 
 	role_type = TOWN_KILLING
 	role_flags = ROLE_CAN_KILL
@@ -619,7 +619,7 @@
 
 /datum/mafia_role/mafia
 	name = "Changeling"
-	desc = "Вы член улья генокрад. Используйте префикс разговора «:j», чтобы разговаривать с другими людьми."
+	desc = "Вы член улья генокрадов. Используйте префикс «:j», чтобы общаться с другими генокрадами."
 	team = MAFIA_TEAM_MAFIA
 	role_type = MAFIA_REGULAR
 	hud_icon = "hudchangeling"
@@ -642,7 +642,7 @@
 //better detective for mafia
 /datum/mafia_role/mafia/thoughtfeeder
 	name = "Thoughtfeeder"
-	desc = "Ты вариант генокрада, питающийся воспоминаниями других. Используйте префикс разговора «:j», чтобы разговаривать с вашими собратьями, и посещайте людей по ночам, чтобы узнать их роль."
+	desc = "Вы разновидность генокрада, питающаяся чужими воспоминаниями. Используйте префикс «:j», чтобы общаться с другими генокрадами, и посещайте людей по ночам, чтобы узнать их роль."
 	role_type = MAFIA_SPECIAL
 	hud_icon = "hudthoughtfeeder"
 	revealed_icon = "thoughtfeeder"
@@ -684,7 +684,7 @@
 
 /datum/mafia_role/traitor
 	name = "Traitor"
-	desc = "Ты предатель-одиночка. Вы невосприимчивы к ночным убийствам, можете убивать каждую ночь и побеждаете, превосходя всех остальных по численности."
+	desc = "Вы предатель-одиночка. Вы невосприимчивы к ночным убийствам, можете убивать каждую ночь и побеждаете, когда численно превосходите всех остальных."
 	win_condition = "kill everyone."
 	team = MAFIA_TEAM_SOLO
 	role_type = NEUTRAL_KILL
@@ -745,7 +745,7 @@
 
 /datum/mafia_role/nightmare
 	name = "Nightmare"
-	desc = "Вы монстр-одиночка, которого невозможно обнаружить в роли детектива. Вы можете каждую ночь мерцать светом в другой комнате, становясь невосприимчивым к атакам этих ролей. Вместо этого вы можете решить поохотиться, убивая всех в мерцающей комнате. Убейте всех, чтобы победить."
+	desc = "Вы монстр-одиночка, которого не могут обнаружить расследующие роли. Каждую ночь вы можете заставить свет в ещё одной комнате мерцать, становясь невосприимчивым к атакам её обитателя. Вместо этого вы можете выйти на охоту, убивая всех, в чьих комнатах мерцает свет. Убейте всех, чтобы победить."
 	win_condition = "kill everyone."
 	revealed_outfit = /datum/outfit/mafia/nightmare
 	role_flags = ROLE_UNDETECTABLE | ROLE_CAN_KILL
@@ -833,7 +833,7 @@
 
 /datum/mafia_role/fugitive
 	name = "Fugitive"
-	desc = "Ты в бегах. Вы можете стать невосприимчивым к ночным убийствам ровно дважды, и выиграете, если доживете до конца игры с кем угодно."
+	desc = "Вы в бегах. Вы можете стать невосприимчивым к ночным убийствам ровно дважды и выиграете, если доживёте до конца игры с кем угодно."
 	win_condition = "survive to the end of the game, with anyone"
 	revealed_outfit = /datum/outfit/mafia/fugitive
 	team = MAFIA_TEAM_SOLO
@@ -902,7 +902,7 @@
 
 /datum/mafia_role/obsessed
 	name = "Obsessed"
-	desc = "Вы полностью потерялись в своем уме. Вы выиграете, линчевав свою одержимость, прежде чем вас убьют в этом беспорядке. Одержимость назначена в первую ночь!"
+	desc = "Вы окончательно потеряли рассудок. Вы победите, если добьётесь линчевания объекта своей одержимости, прежде чем вас убьют в этой суматохе. Объект одержимости назначается в первую ночь!"
 	win_condition = "lynch their obsession."
 	revealed_outfit = /datum/outfit/mafia/obsessed
 	team = MAFIA_TEAM_SOLO
@@ -951,7 +951,7 @@
 
 /datum/mafia_role/clown
 	name = "Clown"
-	desc = "Если вас линчевали, вы заберете с собой одного из своих избирателей (виновных или воздержавшихся) и победите. ГУДОК!"
+	desc = "Если вас линчуют, вы заберёте с собой одного из голосовавших на вашем суде (за признание виновным или воздержавшихся) и победите. ХОНК!"
 	win_condition = "get themselves lynched!"
 	revealed_outfit = /datum/outfit/mafia/clown
 	team = MAFIA_TEAM_SOLO

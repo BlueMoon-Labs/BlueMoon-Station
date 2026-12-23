@@ -708,11 +708,11 @@
 
 /obj/item/pickaxe/emergency
 	name = "emergency disembarkation tool"
-	desc = "Для того, чтобы выбраться из грубого приземления."
+	desc = "Чтобы выбраться после жёсткой посадки."
 
 /obj/item/storage/pod
 	name = "emergency space suits"
-	desc = "Настенный сейф со скафандрами. Откроют только в экстренных случаях."
+	desc = "Настенный сейф со скафандрами. Открывается только в экстренных случаях."
 	anchored = TRUE
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "safe"
@@ -735,7 +735,7 @@
 
 /obj/item/storage/pod_luxury
 	name = "luxury space suits"
-	desc = "Настенный сейф со скафандрами. Откроют только в экстренных случаях."
+	desc = "Настенный сейф со скафандрами. Открывается только в экстренных случаях."
 	anchored = TRUE
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "safe"

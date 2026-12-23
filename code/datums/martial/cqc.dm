@@ -220,7 +220,7 @@
 
 /mob/living/carbon/human/proc/CQC_help()
 	set name = "Remember The Basics"
-	set desc = "Вы пытаетесь запомнить некоторые основы CQC."
+	set desc = "Вы пытаетесь вспомнить основы CQC."
 	set category = "CQC"
 	to_chat(usr, "<b><i>You try to remember some of the basics of CQC.</i></b>")
 

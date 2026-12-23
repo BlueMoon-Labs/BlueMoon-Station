@@ -167,7 +167,7 @@
 //The goliath's children.  Pretty weak, simple mobs which are able to put a single tentacle under their target when at range.
 /mob/living/simple_animal/hostile/asteroid/elite/broodmother_child
 	name = "baby goliath"
-	desc = "Молодой голиаф, недавно родившийся от своей матери.  Пока они вылупляются из яиц, эти яйца инкубируются в матери до тех пор, пока они не будут готовы к рождению."
+	desc = "Молодой голиаф, недавно появившийся на свет. Хотя голиафы вылупляются из яиц, эти яйца развиваются внутри матери, пока детёныши не будут готовы родиться."
 	icon = 'icons/mob/lavaland/lavaland_monsters.dmi'
 	icon_state = "goliath_baby"
 	icon_living = "goliath_baby"
@@ -248,7 +248,7 @@
 // Broodmother's loot: Broodmother Tongue
 /obj/item/crusher_trophy/broodmother_tongue
 	name = "broodmother tongue"
-	desc = "Язык выводковой матери.  Если прикрепить определенным образом, получится подходящий трофей-крушитель."
+	desc = "Язык матки голиафов. Если закрепить его определённым образом, он послужит трофеем для кинетического сокрушителя."
 	icon = 'icons/obj/lavaland/elite_trophies.dmi'
 	icon_state = "broodmother_tongue"
 	denied_type = /obj/item/crusher_trophy/broodmother_tongue

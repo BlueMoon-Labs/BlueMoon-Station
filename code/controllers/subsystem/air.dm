@@ -460,13 +460,13 @@ SUBSYSTEM_DEF(air)
 
 /datum/admins/proc/fixcorruption()
 	set category = "Debug.3) Fixing"
-	set desc="Исправляет воздух со странными NaN (-1.#IND и тому подобное). С надеждой."
+	set desc="Исправляет воздух со странными NaN (-1.#IND и тому подобное). Будем надеяться."
 	set name="Fix Infinite Air"
 	fix_corrupted_atmos()
 
 /datum/admins/proc/atmos_active_report()
 	set category = "Debug.3) Fixing"
-	set desc = "Разбивка активных территорий SSair по z-уровню и площади для поиска оттока атмосферы."
+	set desc = "Разбивка активных тайлов SSair по z-уровням и зонам для поиска причин непрерывных перерасчётов атмосферы."
 	set name = "Atmos Active Turfs Report"
 
 	var/list/z_counts = list()

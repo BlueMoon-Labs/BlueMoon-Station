@@ -3,7 +3,7 @@
 
 /obj/item/clipboard/cyborg
 	name = "\improper integrated clipboard"
-	desc = "Буфер обмена со встроенным синтезатором бумаги."
+	desc = "Планшет для бумаг со встроенным синтезатором бумаги."
 	integrated_pen = TRUE
 	/// When was the last time the printer was used?
 	COOLDOWN_DECLARE(printer_cooldown)

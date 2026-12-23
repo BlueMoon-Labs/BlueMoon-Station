@@ -174,7 +174,7 @@
 
 /obj/item/melee/touch_attack/fleshtostone
 	name = "\improper petrifying touch"
-	desc = "В этом суть, потому что так сказала плоть камню!"
+	desc = "И на этом точка, потому что так велит «Плоть в камень»!"
 	catchphrase = "STAUN EI!!"
 	on_use_sound = 'sound/magic/fleshtostone.ogg'
 	icon_state = "fleshtostone"
@@ -194,7 +194,7 @@
 
 /obj/item/melee/touch_attack/nuclearfist
 	name = "\improper PURE MANLINESS"
-	desc = "ПОКАЖИТЕ ИМ НЕОБЫЧНУЮ СИЛУ"
+	desc = "ПОКАЖИТЕ ИМ НЕОБУЗДАННУЮ МОЩЬ"
 	catchphrase = "I CAST FIST!"
 	on_use_sound = 'sound/weapons/nuclear_fist.ogg'
 	icon_state = "disintegrate"
@@ -226,7 +226,7 @@
 
 /obj/item/melee/touch_attack/megahonk
 	name = "\improper honkmother's blessing"
-	desc = "Такое ощущение, что после этого они не будут смеяться. Хок-хок."
+	desc = "Чувствуете, что после этого им будет не до смеха. Хонк-хонк."
 	catchphrase = "HONKDOOOOUKEN!"
 	on_use_sound = 'sound/items/airhorn.ogg'
 	icon = 'icons/mecha/mecha_equipment.dmi'

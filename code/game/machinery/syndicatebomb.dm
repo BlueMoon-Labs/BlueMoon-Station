@@ -5,7 +5,7 @@
 	icon = 'icons/obj/assemblies.dmi'
 	name = "syndicate bomb"
 	icon_state = "syndicate-bomb"
-	desc = "Огромное и грозное устройство. Можно закрутить гаечным ключом."
+	desc = "Большое и угрожающее устройство. Можно прикрутить к полу гаечным ключом."
 
 	anchored = FALSE
 	density = FALSE
@@ -223,7 +223,7 @@
 /obj/machinery/syndicatebomb/training
 	name = "training bomb"
 	icon_state = "training-bomb"
-	desc = "Утилизированное устройство синдиката, из которого выпотрошили взрывчатку, будет использоваться в качестве учебного пособия для начинающих обезвреживателей бомб."
+	desc = "Трофейное устройство Синдиката, из которого извлекли взрывчатку, чтобы использовать как учебное пособие для начинающих сапёров."
 	payload = /obj/item/bombcore/training
 
 /obj/machinery/syndicatebomb/badmin
@@ -234,14 +234,14 @@
 /obj/machinery/syndicatebomb/badmin/clown
 	name = "clown bomb"
 	icon_state = "clown-bomb"
-	desc = "ГУДОК."
+	desc = "ХОНК."
 	payload = /obj/item/bombcore/badmin/summon/clown
 	beepsound = 'sound/items/bikehorn.ogg'
 
 /obj/machinery/syndicatebomb/empty
 	name = "bomb"
 	icon_state = "base-bomb"
-	desc = "Зловещее на вид устройство, предназначенное для подрыва взрывчатого груза. Можно закрутить с помощью гаечного ключа."
+	desc = "Зловещее устройство для подрыва взрывного заряда. Можно прикрутить к полу гаечным ключом."
 	payload = null
 	open_panel = TRUE
 	timer_set = 120
@@ -300,7 +300,7 @@
 
 /obj/item/bombcore/training
 	name = "dummy payload"
-	desc = "Точная копия НаноТрейзен полезной нагрузки синдиката. Он предназначен не для взрыва, а для того, чтобы объявить, что он БЫЛ взорван, а затем перемонтировать себя, чтобы обеспечить дополнительную тренировку."
+	desc = "Копия заряда Синдиката производства НаноТрейзен. Вместо взрыва сообщает, что СЕЙЧАС БЫ взорвалась, а затем меняет разводку проводов для дальнейших тренировок."
 	var/defusals = 0
 	var/attempts = 0
 
@@ -397,7 +397,7 @@
 
 /obj/item/bombcore/chemical
 	name = "chemical payload"
-	desc = "Взрывчатая полезная нагрузка, предназначенная для распространения химикатов, опасных или иных, на большой территории. Свойства сердечника могут различаться в зависимости от типа корпуса гранаты, и перед использованием его необходимо зарядить."
+	desc = "Взрывной заряд для распространения химикатов, опасных и не очень, по большой площади. Свойства заряда зависят от типа корпуса гранаты. Перед использованием его необходимо снарядить."
 	icon_state = "chemcore"
 	var/list/beakers = list()
 	var/max_beakers = 1 // Read on about grenade casing properties below

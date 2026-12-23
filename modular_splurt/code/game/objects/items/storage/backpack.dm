@@ -1,5 +1,5 @@
 /obj/item/storage/backpack/duffelbag/syndie/med/sleeperbundle
-	desc = "Большая спортивная сумка, содержащая различные оглушающие химикаты, ручной химический распылитель, гранату со слезоточивым газом, штурмовую винтовку Donksoft, коробку дротиков для массовых беспорядков, пистолет-дротик и коробку шприцов."
+	desc = "Большая спортивная сумка с различными усыпляющими химикатами, ручным химическим распылителем, гранатой со слезоточивым газом, штурмовой винтовкой Donksoft, коробкой дротиков для подавления беспорядков, дротиковым пистолетом и коробкой шприцов."
 
 /obj/item/storage/backpack/duffelbag/syndie/med/sleeperbundle/PopulateContents()
 	new /obj/item/reagent_containers/spray/chemsprayer/sleeper(src)

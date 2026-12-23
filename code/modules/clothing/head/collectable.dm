@@ -115,7 +115,7 @@
 
 /obj/item/clothing/head/collectable/rabbitears
 	name = "collectable rabbit ears"
-	desc = "Не так повезло, как ногам!"
+	desc = "Не такие удачливые, как лапки!"
 	icon_state = "bunny"
 	item_state = "bunny"
 	dynamic_hair_suffix = ""
@@ -132,7 +132,7 @@
 
 /obj/item/clothing/head/collectable/hardhat
 	name = "collectable hard hat"
-	desc = "ВНИМАНИЕ! Никакой реальной защиты или яркости не дает, но, черт возьми, это фантастика!"
+	desc = "ВНИМАНИЕ! Не защищает и не светит, но, чёрт возьми, как стильно выглядит!"
 	icon_state = "hardhat0_yellow"
 	item_state = "hardhat0_yellow"
 
@@ -152,7 +152,7 @@
 
 /obj/item/clothing/head/collectable/thunderdome
 	name = "collectable Thunderdome helmet"
-	desc = "Стань красным! Я имею в виду Зелёного! Я имею в виду Красного! Нет Зеленого!"
+	desc = "Вперёд, красные! То есть зелёные! То есть красные! Нет, зелёные!"
 	icon_state = "thunderdome"
 	item_state = "thunderdome"
 	resistance_flags = NONE

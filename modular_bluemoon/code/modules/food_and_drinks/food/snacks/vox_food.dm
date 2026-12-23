@@ -19,7 +19,7 @@
 
 /obj/item/reagent_containers/food/snacks/meat/steak/vox // Bluemoon ADD
 	name = "vox meat steak"
-	desc = "Приправленный стейк Vox подается с картофелем фри из сладкого картофеля."
+	desc = "Приправленный стейк из вокса с гарниром из батата фри."
 	icon = 'modular_bluemoon/icons/obj/food/vox_food.dmi'
 	icon_state = "meatstake_vox"
 	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 3)

@@ -131,7 +131,7 @@
 /mob/living/simple_animal/proc/animal_nom()
 	set name = "Animal Nom (pull target)"
 	set category = "Vore"
-	set desc = "Раз схватить нельзя, получается глагол!"
+	set desc = "Раз вы не можете хватать, получите отдельную команду!"
 
 	if(stat != CONSCIOUS)
 		return

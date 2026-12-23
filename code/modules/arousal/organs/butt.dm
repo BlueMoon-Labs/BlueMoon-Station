@@ -3,7 +3,7 @@
 	ru_name				 	= "попа" // BLUEMOON ADD
 	ru_name_v 				= "попе" // BLUEMOON ADD
 	ru_name_capital 		= "Попа" // BLUEMOON ADD
-	desc 					= "Вы видите пару задниц."
+	desc 					= "Вы видите пару ягодиц."
 	icon_state 				= "butt"
 	icon 					= 'icons/obj/genitals/butt.dmi'
 	zone 					= BODY_ZONE_PRECISE_GROIN

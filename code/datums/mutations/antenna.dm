@@ -11,7 +11,7 @@
 
 /obj/item/implant/radio/antenna
 	name = "internal antenna organ"
-	desc = "Внутренняя органная часть антенны. Наука еще не дала ему доброго имени."
+	desc = "Внутренняя часть органа-антенны. Наука ещё не придумала ей подходящего названия."
 	icon = 'icons/obj/radio.dmi'//maybe make a unique sprite later. not important
 	icon_state = "walkietalkie"
 

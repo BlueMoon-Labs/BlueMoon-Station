@@ -124,7 +124,7 @@
 
 /obj/structure/ship_hold
 	name = "the ship's hold"
-	desc = "Неразрушимое хранилище, открывающее локальный карман BluePace. В него можно вместить столько же, сколько bluepace-сумку."
+	desc = "Неразрушимое хранилище, открывающее локальный блюспейс-карман. Вмещает столько же, сколько блюспейс-сумка."
 	icon = 'icons/obj/hellgate/ship_hold.dmi'
 	icon_state = "ship_hold"
 	density = FALSE

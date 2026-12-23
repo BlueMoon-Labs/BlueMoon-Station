@@ -8,7 +8,7 @@
 
 /obj/item/clothing/head/HoS/pmc_leader_cap
 	name = "armored admiral cap"
-	desc = "Прочная адмиральская фуражка. Более защитная, чем кажется. Пожалуйста, не бросай это ради шлема, как панк."
+	desc = "Прочная адмиральская фуражка. Защищает лучше, чем кажется. Пожалуйста, не меняйте её на шлем, как какой-нибудь сопляк."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	icon_state = "officercap"
@@ -26,7 +26,7 @@
 	//centcom//
 /obj/item/clothing/head/helmet/space/plasmaman/captain/centcom
 	name = "central command plasma envirosuit helmet"
-	desc = "Тем не менее, зелено-золотой шлем, предназначенный для стажеров ЦентКома. Изготовлены из превосходных материалов для защиты от опасностей на станции и многого другого."
+	desc = "Зелёно-золотой гермошлем, предназначенный, как ни странно, для стажёров ЦентКома. Изготовлен из превосходных материалов для защиты от опасностей станции и не только."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	icon_state = "centcom_envirohelm"
@@ -77,7 +77,7 @@
 
 /obj/item/clothing/head/helmet/swat/inteq
 	name = "InteQ SWAT helmet"
-	desc = "Черный шлем с козырьком."
+	desc = "Чёрный шлем с забралом."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	icon_state = "inteq_swat"
@@ -86,7 +86,7 @@
 
 /obj/item/clothing/head/helmet/inteq
 	name = "InteQ helmet"
-	desc = "Черный шлем с козырьком. (К нему можно прикрепить фонарик)."
+	desc = "Чёрный шлем с забралом. (К нему можно прикрепить фонарик)."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	icon_state = "inteq_helmet"

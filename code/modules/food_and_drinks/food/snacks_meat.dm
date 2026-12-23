@@ -5,7 +5,7 @@
 
 /obj/item/reagent_containers/food/snacks/cubancarp
 	name = "\improper Cuban carp"
-	desc = "Грязный бутерброд, который обжигает язык, а затем онемеет!"
+	desc = "Гриферский бутерброд, от которого язык сначала горит, а затем немеет!"
 	icon_state = "cubancarp"
 	trash = /obj/item/trash/plate
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 4)
@@ -17,7 +17,7 @@
 
 /obj/item/reagent_containers/food/snacks/carpmeat
 	name = "carp fillet"
-	desc = "Филе мяса карпа-спесс."
+	desc = "Филе космокарпа."
 	icon = 'modular_bluemoon/fishing/icons/obj/food.dmi'
 	icon_state = "fishfillet_carp"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/toxin/carpotoxin = 2, /datum/reagent/consumable/nutriment/vitamin = 2)
@@ -34,13 +34,13 @@
 /obj/item/reagent_containers/food/snacks/carpmeat/imitation
 	icon_state = "fishfillet_imitation"
 	name = "imitation carp fillet"
-	desc = "Почти как настоящая вещь."
+	desc = "Почти как настоящее. Вроде бы."
 	foodtype = MEAT | SEAFOOD
 
 /obj/item/reagent_containers/food/snacks/fishfingers
 	icon = 'modular_bluemoon/fishing/icons/obj/food.dmi'
 	name = "fish fingers"
-	desc = "Палец рыбы."
+	desc = "Рыбная палочка."
 	icon_state = "fishfingers"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 2)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4)
@@ -52,7 +52,7 @@
 /obj/item/reagent_containers/food/snacks/fishandchips
 	icon = 'modular_bluemoon/fishing/icons/obj/food.dmi'
 	name = "fish and chips"
-	desc = "Я сам так говорю, парень."
+	desc = "Осмелюсь так сказать, дружище."
 	icon_state = "fishandchips"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 2)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6)
@@ -83,7 +83,7 @@
 
 /obj/item/reagent_containers/food/snacks/sushi_adv
 	name = "funa nigiri"
-	desc = "Кусочек карпа, слегка положенный на рис."
+	desc = "Кусочек карпа, аккуратно уложенный на рис."
 	icon_state = "sushie_adv"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 2)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6)
@@ -157,7 +157,7 @@
 
 /obj/item/reagent_containers/food/snacks/meatball
 	name = "meatball"
-	desc = "МАМА МИА ДАС ПРЯНЫЙ"
+	desc = "МАММА МИА, НУ И ОСТРОТА"
 	icon_state = "meatball"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/nutriment/vitamin = 1)
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
@@ -332,7 +332,7 @@
 
 /obj/item/reagent_containers/food/snacks/boiledspiderleg
 	name = "boiled spider leg"
-	desc = "Нога гигантского паука, которая все еще дергается после приготовления. Валовой!"
+	desc = "Нога гигантского паука, которая всё ещё дёргается после приготовления. Гадость!"
 	icon_state = "spiderlegcooked"
 	trash = /obj/item/trash/plate
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/capsaicin = 2, /datum/reagent/consumable/nutriment/vitamin = 2)
@@ -398,7 +398,7 @@
 
 /obj/item/reagent_containers/food/snacks/corndog
 	name = "corndog plate"
-	desc = "Тарелка с двумя маленькими корн-догами, с двумя ямочками кетчупа и горчицей, чтобы их обмакнуть."
+	desc = "Тарелка с двумя маленькими корн-догами и двумя углублениями с кетчупом и горчицей, куда их можно макать."
 	icon_state = "corndog"
 	trash = /obj/item/trash/plate/alt
 	tastes = list("hotdog" = 2, "mustard and ketchup" = 1, "fryed bread" = 1)
@@ -438,7 +438,7 @@
 
 /obj/item/reagent_containers/food/snacks/goliathcalamari
 	name = "goliath calamari"
-	desc = "ОТВЕТСТВЕННО, ребята, это не кальмары!"
+	desc = "ВАЩЕТА, ребята, это не кальмары!"
 	icon_state = "goliathcalamari"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 3, /datum/reagent/consumable/capsaicin = 1)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/nutriment/vitamin = 5, /datum/reagent/consumable/capsaicin = 2)
@@ -522,7 +522,7 @@
 
 /obj/item/reagent_containers/food/snacks/cube/chicken
 	name = "chicken cube"
-	desc = "Новая классика НаноТрейзен — куриный кубик. На вкус нравится все!"
+	desc = "Новая классика НаноТрейзен — куриный кубик. По вкусу напоминает всё на свете!"
 	list_reagents = list(/datum/reagent/consumable/eggyolk = 30, /datum/reagent/medicine/strange_reagent = 1)
 	tastes = list("chicken" = 1, "the country" = 1, "chicken bouillon" = 1)
 	dried_being = /mob/living/simple_animal/chicken

@@ -12,7 +12,7 @@
 /obj/item/integrated_circuit/output/screen
 	name = "screen"
 	extended_desc = " use &lt;br&gt; to start a new line"
-	desc = "Принимает любой тип данных в качестве входных данных и отображает его пользователю после проверки."
+	desc = "Принимает данные любого типа и показывает их пользователю при осмотре."
 	icon_state = "screen"
 	inputs = list("displayed data" = IC_PINTYPE_STRING)
 	outputs = list()
@@ -76,7 +76,7 @@
 
 /obj/item/integrated_circuit/output/screen/large
 	name = "medium screen"
-	desc = "Принимает строковый тип данных в качестве входных данных и отображает его пользователю при изучении, а также всем близлежащим существам в небольшой области при импульсном режиме."
+	desc = "Принимает строку и показывает её пользователю при осмотре, а при подаче импульса — всем существам в небольшом радиусе."
 	icon_state = "screen_medium"
 	power_draw_per_use = 20
 
@@ -93,7 +93,7 @@
 
 /obj/item/integrated_circuit/output/screen/extralarge // the subtype is called "extralarge" because tg brought back medium screens and they named the subtype /screen/large
 	name = "large screen"
-	desc = "Принимает строковый тип данных в качестве входных данных и отображает его пользователю при изучении, а также всем близлежащим существам при импульсном режиме."
+	desc = "Принимает строку и показывает её пользователю при осмотре, а при подаче импульса — всем существам поблизости."
 	icon_state = "screen_large"
 	power_draw_per_use = 40
 	cooldown_per_use = 10
@@ -111,7 +111,7 @@
 
 /obj/item/integrated_circuit/output/light
 	name = "light"
-	desc = "Базовый свет, который можно включать/выключать при импульсном режиме."
+	desc = "Простой светильник, который включается и выключается при подаче импульса."
 	icon_state = "light"
 	complexity = 4
 	inputs = list()
@@ -147,7 +147,7 @@
 
 /obj/item/integrated_circuit/output/light/advanced
 	name = "advanced light"
-	desc = "Свет, который принимает шестнадцатеричное значение цвета и значение яркости, и его можно включать и выключать, пульсируя."
+	desc = "Светильник, принимающий цвет в шестнадцатеричном виде и значение яркости. Включается и выключается при подаче импульса."
 	icon_state = "light_adv"
 	complexity = 8
 	inputs = list(
@@ -214,7 +214,7 @@
 
 /obj/item/integrated_circuit/output/sound/beeper
 	name = "beeper circuit"
-	desc = "Принимает название звука в качестве входных данных и будет воспроизводить указанный звук при его пульсации. Эта схема имеет множество звуковых сигналов, гудков и гудков на выбор."
+	desc = "Принимает название звука и воспроизводит его при подаче импульса. На выбор доступны различные писки, гудки и жужжание."
 	sounds = list(
 		"beep"			= 'sound/machines/twobeep.ogg',
 		"chime"			= 'sound/machines/chime.ogg',
@@ -229,7 +229,7 @@
 
 /obj/item/integrated_circuit/output/sound/beepsky
 	name = "securitron sound circuit"
-	desc = "Принимает название звука в качестве входных данных и будет воспроизводить указанный звук при его пульсации. Эта схема аналогична тем, которые используются в секьюритронах."
+	desc = "Принимает название звука и воспроизводит его при подаче импульса. Подобные схемы используются в секьюритронах."
 	sounds = list(
 		"creep"			= 'sound/voice/beepsky/creep.ogg',
 		"criminal"		= 'sound/voice/beepsky/criminal.ogg',
@@ -244,7 +244,7 @@
 
 /obj/item/integrated_circuit/output/sound/medbot
 	name = "medbot sound circuit"
-	desc = "Принимает название звука в качестве входных данных и будет воспроизводить указанный звук при его пульсации. Эту схему часто можно встретить в медицинских роботах."
+	desc = "Принимает название звука и воспроизводит его при подаче импульса. Часто встречается в медицинских роботах."
 	sounds = list(
 		"surgeon"		= 'sound/voice/medbot/surgeon.ogg',
 		"radar"			= 'sound/voice/medbot/radar.ogg',
@@ -266,7 +266,7 @@
 
 /obj/item/integrated_circuit/output/sound/vox
 	name = "Female ai vox sound circuit"
-	desc = "Принимает название звука в качестве входных данных и будет воспроизводить указанный звук при его пульсации. Эта схема часто встречается в системах оповещения ИИ."
+	desc = "Принимает название звука и воспроизводит его при подаче импульса. Часто встречается в системах оповещения ИИ."
 	spawn_flags = IC_SPAWN_RESEARCH
 	var/voice_type = "Female"
 
@@ -277,13 +277,13 @@
 
 /obj/item/integrated_circuit/output/sound/vox/male
 	name = "Male ai vox sound circuit"
-	desc = "Принимает название звука в качестве входных данных и будет воспроизводить указанный звук при его пульсации. Эта схема часто встречается в системах оповещения ИИ."
+	desc = "Принимает название звука и воспроизводит его при подаче импульса. Часто встречается в системах оповещения ИИ."
 	spawn_flags = IC_SPAWN_RESEARCH
 	voice_type = "Male"
 
 /obj/item/integrated_circuit/output/sound/vox/military
 	name = "Military ai vox sound circuit"
-	desc = "Принимает название звука в качестве входных данных и будет воспроизводить указанный звук при его пульсации. Эта схема часто встречается в системах оповещения ИИ."
+	desc = "Принимает название звука и воспроизводит его при подаче импульса. Часто встречается в системах оповещения ИИ."
 	spawn_flags = IC_SPAWN_RESEARCH
 	voice_type = "Military"
 
@@ -313,7 +313,7 @@
 
 /obj/item/integrated_circuit/output/video_camera
 	name = "video camera circuit"
-	desc = "Принимает строку в качестве имени и логическое значение, чтобы определить, включена ли она, и использует ее как камеру, связанную со списком выбранных вами сетей."
+	desc = "Камера, подключённая к выбранным вами сетям. Принимает строку с именем и логическое значение, определяющее, включена ли камера."
 	extended_desc = "The camera is linked to a list of camera networks of your choosing. Common choices are 'rd' for the research network, 'ss13' for the main station network (visible to AI), 'mine' for the mining network, and 'thunder' for the thunderdome network (viewable from bar)."
 	icon_state = "video_camera"
 	w_class = WEIGHT_CLASS_TINY

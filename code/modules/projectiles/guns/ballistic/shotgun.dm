@@ -126,7 +126,7 @@
 
 /obj/item/gun/ballistic/shotgun/boltaction
 	name = "\improper Mosin Nagant"
-	desc = "Этот кусок мусора выглядит так, будто его использовали 700 лет назад. Ощущение слегка влажное."
+	desc = "Эта рухлядь выглядит так, будто ей могли пользоваться 700 лет назад. На ощупь слегка влажная."
 	icon_state = "moistnugget"
 	item_state = "moistnugget"
 	slot_flags = 0 //no ITEM_SLOT_BACK sprite, alas
@@ -192,7 +192,7 @@
 
 /obj/item/gun/ballistic/shotgun/boltaction/enchanted/arcane_barrage
 	name = "Arcane Barrage"
-	desc = "Пью! Тьфу-тьфу!!"
+	desc = "Пиу! Пиу-пиу!!"
 	fire_sound = 'sound/weapons/emitter.ogg'
 	pin = /obj/item/firing_pin/magic
 	icon_state = "arcane_barrage"
@@ -342,7 +342,7 @@
 
 /obj/item/gun/ballistic/shotgun/doublebarrel/hook
 	name = "Hook Modified Sawn-Off Shotgun"
-	desc = "Расстояние не является проблемой, если вы можете привести жертву к себе."
+	desc = "Расстояние не проблема, если можно притянуть жертву к себе."
 	icon_state = "hookshotgun"
 	item_state = "shotgun"
 	mag_type = /obj/item/ammo_box/magazine/internal/shot/bounty
@@ -360,8 +360,8 @@
 
 /obj/item/gun/ballistic/shotgun/leveraction
 	name = "Lever-Action Rifle"
-	desc = "Хотя рычажные механизмы ужасно устарели уже сотни лет, \
-	, сообщающая о потенциальной универсальности .38 Special, заслуживает внимания."
+	desc = "Хотя оружие с рычажной перезарядкой безнадёжно устарело ещё сотни лет назад, \
+	заявленная универсальность патрона .38 Special заслуживает внимания."
 	fire_sound = "sound/weapons/revolvershot2.ogg"
 	mag_type = /obj/item/ammo_box/magazine/internal/shot/levergun
 	icon_state = "levercarabine"
@@ -379,8 +379,8 @@
 
 /obj/item/gun/ballistic/shotgun/brush
 	name = "Brush Gun"
-	desc = "В то время как рычажные механизмы ужасно устарели уже сотни лет, \
-	, пробивающий дыру хорошего размера в мишени размером с человека с помощью патрона .45-70, остался относительно вечным."
+	desc = "Хотя оружие с рычажной перезарядкой безнадёжно устарело ещё сотни лет назад, \
+	возможность проделать приличную дыру в цели размером с человека патроном .45-70 остаётся почти вневременной ценностью."
 	icon_state = "brushgun"
 	item_state = "leveraction"
 	mag_type = /obj/item/ammo_box/magazine/internal/shot/levergun/brush

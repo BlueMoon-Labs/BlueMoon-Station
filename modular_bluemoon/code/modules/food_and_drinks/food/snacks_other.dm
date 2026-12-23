@@ -51,7 +51,7 @@
 
 /obj/item/reagent_containers/food/snacks/shrimpwrap
 	name = "shrimp wrap"
-	desc = "Мягкая лепешка, обернутая жареными креветками, сыром и нашинкованной капустой."
+	desc = "Мягкая тортилья, в которую завёрнуты жареные креветки, сыр и нашинкованная капуста."
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "shrimp_wrap"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/protein = 3, /datum/reagent/consumable/nutriment/vitamin = 2)
@@ -75,7 +75,7 @@
 
 /obj/item/reagent_containers/food/snacks/pizzaslice/shrimp
 	name = "shrimp pizza slice"
-	desc = "Пикантная пицца с креветками."
+	desc = "Пикантный кусочек пиццы с креветками."
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "shrimppizzaslice"
 	filling_color = "#F0D8A0"

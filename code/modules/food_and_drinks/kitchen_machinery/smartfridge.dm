@@ -586,7 +586,7 @@
 // ----------------------------
 /obj/machinery/smartfridge/disks
 	name = "disk compartmentalizer"
-	desc = "Устройство для хранения разнообразных дисков. Большинство просто называют его накопителем дисков."
+	desc = "Устройство для хранения разнообразных дисков. Большинство просто называют его ДСУ (накопитель дисков)."
 	icon_state = "disktoaster"
 	pass_flags = PASSTABLE
 	visible_contents = FALSE

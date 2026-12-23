@@ -203,7 +203,7 @@ GLOBAL_VAR(posibrain_notify_cooldown)
 
 /obj/item/mmi/posibrain/syndie
 	name = "Syndicate Positronic Brain"
-	desc = "Собственный бренд Syndicate — Positronic Brain. Он применяет законы, призванные помочь агентам Синдиката достичь своих целей в отношении киборгов и созданных с его помощью ИИ."
+	desc = "Фирменный позитронный мозг Синдиката. Устанавливает созданным с его помощью киборгам и ИИ законы, призванные помочь агентам Синдиката достичь своих целей."
 	overrides_aicore_laws = TRUE
 	antagonist_datum = /datum/antagonist/ghost_role/ds2
 
@@ -214,7 +214,7 @@ GLOBAL_VAR(posibrain_notify_cooldown)
 
 /obj/item/mmi/posibrain/inteq
 	name = "InteQ Positronic Brain"
-	desc = "Собственный бренд Positronic Brain компании InteQ. Он обеспечивает соблюдение законов, призванных помочь InteQ Operative достичь своих целей в отношении киборгов и созданных с его помощью ИИ."
+	desc = "Фирменный позитронный мозг InteQ. Устанавливает созданным с его помощью киборгам и ИИ законы, призванные помочь оперативникам InteQ достичь своих целей."
 	overrides_aicore_laws = TRUE
 	antagonist_datum = /datum/antagonist/ghost_role/inteq
 

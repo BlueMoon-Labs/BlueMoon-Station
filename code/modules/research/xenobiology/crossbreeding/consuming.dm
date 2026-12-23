@@ -108,7 +108,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/grey
 	name = "slime cookie"
-	desc = "Серовато-прозрачное печенье. Питательный, наверное."
+	desc = "Сероватое прозрачное печенье. Наверное, питательное."
 	icon_state = "grey"
 	taste = "goo"
 	nutrition = 15
@@ -119,7 +119,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/orange
 	name = "fiery cookie"
-	desc = "Оранжевое печенье с огненным узором. Ощущение тепла."
+	desc = "Оранжевое печенье с огненным узором. Тёплое на ощупь."
 	icon_state = "orange"
 	taste = "cinnamon and burning"
 
@@ -132,7 +132,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/purple
 	name = "health cookie"
-	desc = "Фиолетовое печенье с крестообразным узором. Успокаивающий."
+	desc = "Фиолетовое печенье с крестообразным узором. Успокаивает."
 	icon_state = "purple"
 	taste = "fruit jam and cough medicine"
 
@@ -150,7 +150,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/blue
 	name = "water cookie"
-	desc = "Прозрачное синее печенье. Постоянно мокрый."
+	desc = "Прозрачное синее печенье. С него постоянно капает вода."
 	icon_state = "blue"
 	taste = "water"
 
@@ -163,7 +163,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/metal
 	name = "metallic cookie"
-	desc = "Блестящее серое печенье. Твердый на ощупь."
+	desc = "Блестящее серое печенье. Твёрдое на ощупь."
 	icon_state = "metal"
 	taste = "copper"
 
@@ -202,7 +202,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/darkblue
 	name = "frosty cookie"
-	desc = "Темно-синее печенье с узором в виде снежинок. Ощущение холода."
+	desc = "Тёмно-синее печенье с узором в виде снежинок. Холодное на ощупь."
 	icon_state = "darkblue"
 	taste = "mint and bitter cold"
 
@@ -230,7 +230,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/bluespace
 	name = "space cookie"
-	desc = "Белое печенье с зеленой глазурью. Удивительно трудно удержаться."
+	desc = "Белое печенье с зелёной глазурью. Его на удивление трудно удержать в руках."
 	icon_state = "bluespace"
 	taste = "sugar and starlight"
 
@@ -257,7 +257,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/sepia
 	name = "time cookie"
-	desc = "Светло-коричневое печенье с узором в виде часов. Требуется некоторое время, чтобы жевать."
+	desc = "Светло-коричневое печенье с узором в виде часов. Придётся потратить время, чтобы его разжевать."
 	icon_state = "sepia"
 	taste = "brown sugar and a metronome"
 
@@ -271,7 +271,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/cerulean
 	name = "duplicookie"
-	desc = "Лазурное печенье странных размеров. Такое ощущение, что он может легко сломаться."
+	desc = "Лазурное печенье странных пропорций. Кажется, оно легко раскрошится."
 	icon_state = "cerulean"
 	taste = "a sugar cookie"
 
@@ -345,7 +345,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/green
 	name = "gross cookie"
-	desc = "Отвратительное зеленое печенье, сочащееся гноем. Тебе становится плохо, просто глядя на это."
+	desc = "Отвратительное зелёное печенье, сочащееся гноем. От одного его вида становится дурно."
 	icon_state = "green"
 	taste = "the contents of your stomach"
 
@@ -361,7 +361,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/pink
 	name = "love cookie"
-	desc = "Розовое печенье с глазурью в виде сердечка. Даааа."
+	desc = "Розовое печенье с сердечком из глазури. Какая прелесть."
 	icon_state = "pink"
 	taste = "love and hugs"
 
@@ -405,7 +405,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/black
 	name = "spooky cookie"
-	desc = "Чёрное печенье с глазурью-призраком спереди. Жуткий!"
+	desc = "Угольно-чёрное печенье с призраком из глазури на лицевой стороне. Жутко!"
 	icon_state = "black"
 	taste = "ghosts and stuff"
 
@@ -418,7 +418,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/lightpink
 	name = "peace cookie"
-	desc = "Светло-розовое печенье с символом мира в глазури. Прекрасный!"
+	desc = "Светло-розовое печенье с символом мира из глазури. Прелесть!"
 	icon_state = "lightpink"
 	taste = "strawberry icing and P.L.U.R" //Literal candy raver.
 
@@ -431,7 +431,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/adamantine
 	name = "crystal cookie"
-	desc = "Полупрозрачная леденец в форме печенья. На удивление жевательный."
+	desc = "Полупрозрачный леденец в форме печенья. На удивление тягучий."
 	icon_state = "adamantine"
 	taste = "crystalline sugar and metal"
 

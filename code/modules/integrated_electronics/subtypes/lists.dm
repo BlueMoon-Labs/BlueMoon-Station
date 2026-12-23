@@ -349,7 +349,7 @@
 
 /obj/item/integrated_circuit/lists/constructor
 	name = "large list constructor"
-	desc = "Эта схема построит список из шестнадцати входных значений."
+	desc = "Эта схема построит список не более чем из шестнадцати входных значений."
 	icon_state = "constr8"
 	inputs = list()
 	outputs = list(
@@ -381,13 +381,13 @@
 
 /obj/item/integrated_circuit/lists/constructor/small
 	name = "list constructor"
-	desc = "Эта схема построит список из четырех входных значений."
+	desc = "Эта схема построит список не более чем из четырёх входных значений."
 	icon_state = "constr"
 	number_of_pins = 4
 
 /obj/item/integrated_circuit/lists/constructor/medium
 	name = "medium list constructor"
-	desc = "Эта схема построит список из восьми входных значений."
+	desc = "Эта схема построит список не более чем из восьми входных значений."
 	icon_state = "constr8"
 	number_of_pins = 8
 

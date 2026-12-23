@@ -7,7 +7,7 @@
 /obj/item/storage/box/shockcollar
 	name = "Shock Collar & Signaler"
 	icon = 'modular_sand/icons/obj/fleshlight.dmi'
-	desc = "Компания Silver Love Co. не несет ответственности за то, что пользователи застряли на себе ошейником."
+	desc = "Компания Silver Love Co. не несёт ответственности, если пользователь не сможет снять с себя ошейник."
 	illustration = null
 
 // portal fleshlight box

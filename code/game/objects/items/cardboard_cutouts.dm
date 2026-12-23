@@ -1,7 +1,7 @@
 //Cardboard cutouts! They're man-shaped and can be colored with a crayon to look like a human in a certain outfit, although it's limited, discolored, and obvious to more than a cursory glance.
 /obj/item/cardboard_cutout
 	name = "cardboard cutout"
-	desc = "Картонная фигура, напоминающая гуманоида. Это совершенно пусто."
+	desc = "Картонная фигура, отдалённо напоминающая гуманоида. На ней ничего не нарисовано."
 	icon = 'icons/obj/cardboard_cutout.dmi'
 	icon_state = "cutout_basic"
 	w_class = WEIGHT_CLASS_BULKY
@@ -54,7 +54,7 @@
 
 /obj/item/cardboard_cutout/proc/push_over()
 	name = initial(name)
-	desc = "[initial(desc)] Его сдвинули."
+	desc = "[initial(desc)] Фигура опрокинута."
 	icon = initial(icon)
 	icon_state = "cutout_pushed_over"
 	remove_atom_colour(FIXED_COLOUR_PRIORITY)
@@ -126,11 +126,11 @@
 	switch(new_appearance)
 		if("Assistant")
 			name = "[pick(GLOB.first_names_male)] [pick(GLOB.last_names)]"
-			desc = "Картонный кораблик с изображением помощника."
+			desc = "Картонная фигура ассистента."
 			icon_state = "cutout_greytide"
 		if("Clown")
 			name = pick(GLOB.clown_names)
-			desc = "Картонный вырез клоуна. Возникает ощущение, что оно должно быть в углу."
+			desc = "Картонная фигура клоуна. Кажется, ей самое место в углу."
 			icon_state = "cutout_clown"
 		if("Mime")
 			name = pick(GLOB.mime_names)
@@ -138,83 +138,83 @@
 			icon_state = "cutout_mime"
 		if("Traitor")
 			name = "[pick("Unknown","Bridge Officer", "Captain")]"
-			desc = "Картонный вырез предателя."
+			desc = "Картонная фигура предателя."
 			icon_state = "cutout_traitor"
 		if("Nuke Op")
 			name = "[pick("Unknown", "COMMS", "Telecomms", "AI", "stealthy op", "STEALTH", "sneakybeaky", "MEDIC", "Medic")]"
-			desc = "Картонный вырез сотрудника атомной станции."
+			desc = "Картонная фигура ядерного оперативника."
 			icon_state = "cutout_fluke"
 		if("Cultist")
 			name = "Unknown"
-			desc = "Картонный вырез культиста."
+			desc = "Картонная фигура культиста."
 			icon_state = "cutout_cultist"
 		if("Brass Cultist")
 			name = "[pick(GLOB.first_names_male)] [pick(GLOB.last_names)]"
-			desc = "Картонный вырез \"слуги\" Ратвара."
+			desc = "Картонная фигура \"слуги\" Ратвара."
 			icon_state = "cutout_servant"
 		if("Clockwork Cultist")
 			name = "[pick(GLOB.first_names_male)] [pick(GLOB.last_names)]"
-			desc = "Картонный вырез слуги Ратвара."
+			desc = "Картонная фигура слуги Ратвара."
 			icon_state = "cutout_new_servant"
 		if("Revolutionary")
 			name = "Unknown"
-			desc = "Картонный вырез революционера."
+			desc = "Картонная фигура революционера."
 			icon_state = "cutout_viva"
 		if("Wizard")
 			name = "[pick(GLOB.wizard_first)], [pick(GLOB.wizard_second)]"
-			desc = "Картонный вырез волшебника."
+			desc = "Картонная фигура волшебника."
 			icon_state = "cutout_wizard"
 		if("Shadowling")
 			name = "Unknown"
-			desc = "Картонный вырез тени."
+			desc = "Картонная фигура теневика."
 			icon_state = "cutout_shadowling"
 		if("Xenomorph")
 			name = "alien hunter ([rand(1, 999)])"
-			desc = "Картонный вырез ксеноморфа."
+			desc = "Картонная фигура ксеноморфа."
 			icon_state = "cutout_fukken_xeno"
 			if(prob(25))
 				alpha = 75 //Spooky sneaking!
 		if("Xenomorph Maid")
 			name = "lusty xenomorph maid ([rand(1, 999)])"
-			desc = "Картонный вырез горничной-ксеноморфа."
+			desc = "Картонная фигура горничной-ксеноморфа."
 			icon_state = "cutout_lusty"
 		if("Swarmer")
 			name = "Swarmer ([rand(1, 999)])"
-			desc = "Картонный вырез свормера."
+			desc = "Картонная фигура свормера."
 			icon_state = "cutout_swarmer"
 		if("Ash Walker")
 			name = lizard_name(pick(MALE, FEMALE))
-			desc = "Картонный вырез пепельного ходока."
+			desc = "Картонная фигура пепельного ходока."
 			icon_state = "cutout_free_antag"
 		if("Deathsquad Officer")
 			name = pick(GLOB.commando_names)
-			desc = "Картонный вырез коммандос смерти."
+			desc = "Картонная фигура бойца эскадрона смерти."
 			icon_state = "cutout_deathsquad"
 		if("Ian")
 			name = "Ian"
-			desc = "Картонный вырез любимого корги ХоП."
+			desc = "Картонная фигура любимого корги главы персонала."
 			icon_state = "cutout_ian"
 		if("Slaughter Demon")
 			name = "slaughter demon"
-			desc = "Картонный вырез демона-убийцы."
+			desc = "Картонная фигура демона резни."
 			icon = 'icons/mob/mob.dmi'
 			icon_state = "daemon"
 		if("Laughter Demon")
 			name = "laughter demon"
-			desc = "Картонный вырез демона смеха."
+			desc = "Картонная фигура демона смеха."
 			icon = 'icons/mob/mob.dmi'
 			icon_state = "bowmon"
 		if("Private Security Officer")
 			name = "Private Security Officer"
-			desc = "Картонный вырез сотрудника частной охраны."
+			desc = "Картонная фигура сотрудника частной охраны."
 			icon_state = "cutout_ntsec"
 		if("Securitron")
 			name = "[pick("Officer", "Oftiser", "Sergeant", "General")][pick(" Genesky", " Pingsky", " Beepsky", " Pipsqueak", "-at-Armsky")]"
-			desc = "Картонный вырез секьюритрона."
+			desc = "Картонная фигура секьюритрона."
 			icon_state = "cutout_law"
 		if("Gondola")
 			name = "gondola"
-			desc = "Картонный вырез гондолы."
+			desc = "Картонная фигура гондолы."
 			icon_state = "cutout_gondola"
 		if("Monkey")
 			name = "monkey ([rand(1, 999)])"

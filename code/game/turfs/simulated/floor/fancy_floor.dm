@@ -293,7 +293,7 @@
 
 /turf/open/floor/carpet
 	name = "carpet"
-	desc = "Мягкое бархатное ковровое покрытие. Хорошо себя чувствует между пальцами ног."
+	desc = "Мягкий бархатный ковёр. Приятно щекочет пальцы ног."
 	icon = 'icons/turf/floors/carpet.dmi'
 	icon_state = "carpet"
 	floor_tile = /obj/item/stack/tile/carpet
@@ -430,7 +430,7 @@
 
 /turf/open/floor/eighties
 	name = "retro floor"
-	desc = "Этот вернет вас обратно."
+	desc = "Навевает воспоминания о былом."
 	icon_state = "eighties"
 	floor_tile = /obj/item/stack/tile/eighties
 
@@ -487,7 +487,7 @@
 
 /turf/open/floor/eighties
 	name = "retro floor"
-	desc = "Этот вернет вас обратно."
+	desc = "Навевает воспоминания о былом."
 	icon_state = "eighties"
 	broken_states = list("eighties_damaged")
 	floor_tile = /obj/item/stack/tile/eighties

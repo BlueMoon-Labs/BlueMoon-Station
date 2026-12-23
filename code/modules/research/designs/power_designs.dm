@@ -70,7 +70,7 @@
 
 /datum/design/vortex_cell
 	name = "Vortex Power Cell"
-	desc = "Аккумулятор, который содержит 60 МДж энергии и медленно перезаряжается."
+	desc = "Аккумулятор, вмещающий 60 МДж энергии и медленно заряжающийся самостоятельно."
 	id = "vortex_cell"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 800, /datum/material/gold = 120, /datum/material/glass = 160, /datum/material/diamond = 160, /datum/material/titanium = 300, /datum/material/bluespace = 300)
@@ -82,7 +82,7 @@
 
 /datum/design/inducer
 	name = "Engineer Inducer"
-	desc = "Электромагнитный индуктор мощности NT-75 может индуцировать электрический заряд в объекте по беспроводной сети, что позволяет заряжать аккумуляторы, не снимая их."
+	desc = "Электромагнитный индуктор питания NT-75 передаёт электрический заряд без проводов, позволяя заряжать аккумуляторы, не извлекая их из устройств."
 	id = "inducer"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 6000, /datum/material/glass = 3000)
@@ -92,7 +92,7 @@
 
 /datum/design/inducer/sci
 	name = "Science Inducer"
-	desc = "Электромагнитный индуктор мощности NT-75 может индуцировать электрический заряд в объекте по беспроводной сети, что позволяет заряжать аккумуляторы, не снимая их."
+	desc = "Электромагнитный индуктор питания NT-75 передаёт электрический заряд без проводов, позволяя заряжать аккумуляторы, не извлекая их из устройств."
 	id = "inducer_sci"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 3000, /datum/material/glass = 1000)
@@ -102,7 +102,7 @@
 
 /datum/design/inducer/syndie
 	name = "Syndie Inducer"
-	desc = "Электромагнитный индуктор мощности Gorlex-7051 может индуцировать электрический заряд в объекте по беспроводной сети, позволяя заряжать аккумуляторы без необходимости их снятия быстрее, чем стандартные индукторы NT."
+	desc = "Электромагнитный индуктор питания Gorlex-7051 передаёт электрический заряд без проводов, позволяя заряжать аккумуляторы без извлечения из устройств быстрее стандартных индукторов NT."
 	id = "inducer_syn"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 10000, /datum/material/glass = 8000, /datum/material/silver = 1500)
@@ -112,7 +112,7 @@
 
 /datum/design/inducercombat
 	name = "Combat Ready Inducer"
-	desc = "Усовершенствованный электромагнитный индуктор мощности NT-8475 был РАЗРАБОТАН для использования в бою. Он по-прежнему напечатан НАУЧНЫМИ цветами!"
+	desc = "Усовершенствованный электромагнитный индуктор питания NT-8475 был доработан силой НАУКИ для применения в бою. По-прежнему печатается в НАУЧНОЙ расцветке!"
 	id = "combatinducer"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 13000, /datum/material/glass = 10000,  /datum/material/silver = 1500,  /datum/material/gold = 1250, /datum/material/diamond = 500, /datum/material/titanium = 1200)

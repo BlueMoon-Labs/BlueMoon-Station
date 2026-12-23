@@ -3,7 +3,7 @@
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hands.dmi'
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_lefthand.dmi'
 	righthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_righthand.dmi'
-	desc = "Пара перчаток, они ничем особенным не выглядят."
+	desc = "Пара перчаток, с виду ничем не примечательных."
 
 /obj/item/clothing/gloves/bm/sergal_red
 	name = "Sergal red gloves"

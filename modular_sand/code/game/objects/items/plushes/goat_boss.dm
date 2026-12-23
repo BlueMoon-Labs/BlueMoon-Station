@@ -61,13 +61,13 @@
 /obj/item/toy/plush/realgoat
 	name = "goat plushie"
 	icon = 'modular_sand/icons/obj/plushes.dmi'
-	desc = "Несмотря на свой приятный внешний вид и плюшевый характер, он все равно вас побьет... или, по крайней мере, так бы и сделал, если бы это не был обычный плюшевый мишка."
+	desc = "Несмотря на милую внешность и плюшевую природу, он всё равно вас побьёт... или побил бы, не будь он обычной плюшевой игрушкой."
 	icon_state = "realgoat"
 	squeak_override = list('modular_sand/sound/items/goatsound.ogg'=1)
 
 /obj/item/toy/plush/goatplushie/angry/kinggoat
 	name = "King Goat Plushie"
-	desc = "Плюшевый мишка с изображением короля всех коз."
+	desc = "Плюшевая игрушка, изображающая короля всех коз."
 	icon = 'modular_sand/icons/obj/plushes.dmi'
 	icon_state = "kinggoat"
 	throwforce = 8
@@ -120,14 +120,14 @@
 
 /obj/item/toy/plush/goatplushie/angry/guardgoat
 	name = "guard goat plushie"
-	desc = "Плюшевый мишка с изображением одного из стражников Короля Козла, которому поручено защищать короля любой ценой."
+	desc = "Плюшевая игрушка, изображающая одного из стражников Короля Козла, которому поручено защищать короля любой ценой."
 	icon = 'modular_sand/icons/obj/plushes.dmi'
 	icon_state = "guardgoat"
 	throwforce = 6
 
 /obj/item/toy/plush/goatplushie/angry/guardgoat/masterguardgoat
 	name = "royal guard goat plushie"
-	desc = "Плюшевый плюшевый мишка с изображением одного из стражей королевского короля Козла, которому поручено защищать короля любой ценой и обучать новых козлиных охранников."
+	desc = "Плюшевая игрушка, изображающая одного из королевских стражников Короля Козла, которому поручено защищать короля любой ценой и обучать новых козлиных стражников."
 	icon = 'modular_sand/icons/obj/plushes.dmi'
 	icon_state = "royalguardgoat"
 	throwforce = 7

@@ -281,7 +281,7 @@
 
 /obj/item/suppressor/specialoffer
 	name = "cheap suppressor"
-	desc = "Иностранный глушитель-подделка, он кажется хрупким, дешевым и хрупким. Все еще подходит для некоторого оружия."
+	desc = "Заграничная подделка глушителя — хлипкая, дешёвая и ломкая. Всё же подходит к некоторым видам оружия."
 
 
 /obj/item/gun/ballistic/proc/swarmer_unload(mob/living/victim)

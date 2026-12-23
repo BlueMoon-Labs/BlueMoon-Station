@@ -1,5 +1,5 @@
 /obj/item/clothing/under/rank/rnd/research_director
-	desc = "Этот костюм носят те, кто знает, как достичь должности \"директора по исследованиям\". Его ткань обеспечивает незначительную защиту от биологических загрязнений."
+	desc = "Костюм для тех, чьих знаний хватает для должности \"научного руководителя\". Его ткань даёт небольшую защиту от биологических загрязнений."
 	name = "research director's vest suit"
 	icon_state = "director"
 	item_state = "lb_suit"
@@ -8,7 +8,7 @@
 
 /obj/item/clothing/under/rank/rnd/research_director/skirt
 	name = "research director's vest suitskirt"
-	desc = "Это костюмная юбка, которую носят те, кто знает, как достичь должности \"Директора по исследованиям\". Его ткань обеспечивает незначительную защиту от биологических загрязнений."
+	desc = "Костюм с юбкой для тех, чьих знаний хватает для должности \"научного руководителя\". Его ткань даёт небольшую защиту от биологических загрязнений."
 	icon_state = "director_skirt"
 	item_state = "lb_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -37,7 +37,7 @@
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/rank/rnd/research_director/turtleneck
-	desc = "Темно-фиолетовая водолазка и светло-коричневые брюки цвета хаки — для режиссера с превосходным чувством стиля."
+	desc = "Тёмно-фиолетовая водолазка и светло-коричневые брюки хаки — для научного руководителя с превосходным чувством стиля."
 	name = "research director's turtleneck"
 	icon_state = "rdturtle"
 	item_state = "p_suit"
@@ -47,7 +47,7 @@
 
 /obj/item/clothing/under/rank/rnd/research_director/turtleneck/skirt
 	name = "research director's turtleneck skirt"
-	desc = "Темно-фиолетовая водолазка и светло-коричневая юбка цвета хаки — идеальный вариант для режиссера с превосходным чувством стиля."
+	desc = "Тёмно-фиолетовая водолазка и светло-коричневая юбка хаки — для научного руководителя с превосходным чувством стиля."
 	icon_state = "rdturtle_skirt"
 	item_state = "p_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -88,7 +88,7 @@
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/rank/rnd/roboticist
-	desc = "Это утягивающее черное платье с усиленными швами; отлично подходит для промышленных работ."
+	desc = "Стройнящий чёрный наряд с усиленными швами. Отлично подходит для промышленных работ."
 	name = "roboticist's jumpsuit"
 	icon_state = "robotics"
 	item_state = "robotics"
@@ -102,7 +102,7 @@
 
 /obj/item/clothing/under/rank/rnd/roboticist/skirt
 	name = "roboticist's jumpskirt"
-	desc = "Это утягивающее черное платье с усиленными швами; отлично подходит для промышленных работ."
+	desc = "Стройнящий чёрный наряд с усиленными швами. Отлично подходит для промышленных работ."
 	icon_state = "robotics_skirt"
 	item_state = "robotics"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -112,7 +112,7 @@
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/rank/rnd/geneticist
-	desc = "Он изготовлен из специального волокна, обеспечивающего особую защиту от биологических опасностей. На нем есть полоса генетического ранга."
+	desc = "Изготовлено из специального волокна, обеспечивающего особую защиту от биологических угроз. Нашивка указывает на должность генетика."
 	name = "geneticist's jumpsuit"
 	icon_state = "genetics"
 	item_state = "w_suit"
@@ -121,7 +121,7 @@
 
 /obj/item/clothing/under/rank/rnd/geneticist/skirt
 	name = "geneticist's jumpskirt"
-	desc = "Он изготовлен из специального волокна, обеспечивающего особую защиту от биологических опасностей. На нем есть полоса генетического ранга."
+	desc = "Изготовлено из специального волокна, обеспечивающего особую защиту от биологических угроз. Нашивка указывает на должность генетика."
 	icon_state = "genetics_skirt"
 	item_state = "w_suit"
 	body_parts_covered = CHEST|GROIN|ARMS

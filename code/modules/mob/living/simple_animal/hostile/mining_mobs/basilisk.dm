@@ -125,7 +125,7 @@
 
 /mob/living/simple_animal/hostile/asteroid/basilisk/watcher/magmawing
 	name = "magmawing watcher"
-	desc = "Когда их поднимают очень близко к лаве, некоторые наблюдатели приспосабливаются к сильной жаре и используют лаву как оружие и крылья."
+	desc = "Вырастая в непосредственной близости от лавы, некоторые наблюдатели приспосабливаются к сильному жару и используют лаву и как оружие, и как крылья."
 	icon_state = "watcher_magmawing"
 	icon_living = "watcher_magmawing"
 	icon_aggro = "watcher_magmawing"

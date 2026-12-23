@@ -47,7 +47,7 @@
 
 /obj/vehicle/ridden/lavaboat/dragon/gladiator
 	name = "\proper Gladiator's surfboard"
-	desc = "Эту штуку можно использовать для пересечения лавовых рек... Я думаю. Нажмите Alt, чтобы снова превратиться в щит."
+	desc = "Эту штуку можно использовать для пересечения лавовых рек... Наверное. Щёлкните по ней с зажатым Alt, чтобы снова превратить её в щит."
 	icon = 'modular_sand/icons/obj/shields.dmi'
 	icon_state = "raft"
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
@@ -196,7 +196,7 @@
 //crucible
 /obj/item/crucible
 	name = "Crucible Sword"
-	desc = "Созданный из чистой энергии серебра, этот меч может прорезать плоть, как масло."
+	desc = "Созданный из чистой аргент-энергии, этот меч режет плоть как масло."
 	icon = 'modular_sand/icons/obj/1x2.dmi'
 	icon_state = "crucible0"
 	var/icon_state_on = "crucible1"
@@ -348,7 +348,7 @@
 //praetor suit and helmet
 /obj/item/clothing/suit/space/hardsuit/deathsquad/praetor
 	name = "Praetor Suit"
-	desc = "И те, кто вкусил укус его меча, назвали его... Убийцей Рока."
+	desc = "И те, кто испытал на себе его клинок, назвали его... Палачом Рока."
 	armor_type = /datum/armor/praetor
 	brc_mitigation_bonus = 15  // BLUEMOON ADD
 	strip_delay = 130
@@ -621,7 +621,7 @@
 
 /obj/item/clothing/accessory/fireresist
 	name = "fire resistance medal"
-	desc = "Золотая медаль. Способен сделать любой комбинезон устойчивым к огню."
+	desc = "Золотая медаль. Способна сделать любой комбинезон огнеупорным."
 	icon_state = "gold"
 	var/stored_name = ""
 	var/stored_desc = ""
@@ -637,7 +637,7 @@
 	stored_max_heat_protection_temperature = cloth.max_heat_protection_temperature
 	stored_heat_protection = cloth.heat_protection
 	cloth.name = "fireproofed " + cloth.name
-	cloth.desc += " Он имеет противопожарную защиту [src]."
+	cloth.desc += " Он сделан огнеупорным с помощью [src]."
 	cloth.max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT
 	cloth.heat_protection = FULL_BODY
 	cloth.resistance_flags |= FIRE_PROOF
@@ -652,7 +652,7 @@
 
 /obj/item/clothing/accessory/lavawalk
 	name = "lava walking medal"
-	desc = "Золотая медаль. Способен на короткое время сделать любой комбинезон полностью лавонепроницаемым."
+	desc = "Золотая медаль. Способна на короткое время сделать любой комбинезон полностью устойчивым к лаве."
 	icon_state = "gold"
 	var/datum/action/cooldown/lavawalk/lavawalk
 	var/effectduration = 10 SECONDS
@@ -1034,7 +1034,7 @@
 */
 /obj/item/clothing/neck/necklace/necklace_of_the_forsaken
 	name = "Necklace of the Forsaken"
-	desc = "Ожерелье из розового золота с небольшим статическим угольком, который горит внутри черного драгоценного камня, делая его теплым на ощупь."
+	desc = "Ожерелье из розового золота с маленьким неподвижным угольком, который горит внутри чёрного драгоценного камня, делая его тёплым на ощупь."
 	icon = 'modular_sand/icons/obj/lavaland/sif.dmi'
 	icon_state = "necklace_forsaken_active"
 	actions_types = list(/datum/action/item_action/hands_free/necklace_of_the_forsaken)
@@ -1081,7 +1081,7 @@
 /datum/action/item_action/hands_free/necklace_of_the_forsaken
 	check_flags = NONE
 	name = "Necklace of the Forsaken"
-	desc = "Привяжите к себе уголек ожерелья, чтобы в следующий раз, когда вы его активируете, он оживил или полностью исцелил вас, мертвого или потерявшего сознание. (Остерегайтесь насмешек)"
+	desc = "Привяжите к себе уголек ожерелья, чтобы при следующей активации он воскресил или полностью исцелил вас, даже если вы мертвы или без сознания. (Остерегайтесь расчленения)"
 
 //What happens when the user clicks on datum
 /datum/action/item_action/hands_free/necklace_of_the_forsaken/Trigger()
@@ -1091,7 +1091,7 @@
 	if(!MM.active_owner)//apply bind if there is no active owner
 		if(iscarbon(owner))
 			MM.temp_buff(owner)
-		src.desc = "Оживите или полностью исцелите себя, но сделать это можно только один раз! Можно использовать, когда он нокаутирован или мертв."
+		src.desc = "Воскресните или полностью исцелите себя, но сделать это можно только один раз! Можно использовать без сознания или после смерти."
 		to_chat(MM.active_owner, "<span class='userdanger'>You have binded the ember to yourself! The next time you use the necklace it will heal you!</span>")
 	else if(MM.numUses >= 1 && MM.active_owner)//revive / heal then remove usage
 		MM.second_chance()

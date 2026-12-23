@@ -36,7 +36,7 @@
 
 /obj/effect/decal/cleanable/glass
 	name = "tiny shards"
-	desc = "Вернемся к песку."
+	desc = "Снова в песок."
 	icon = 'icons/obj/shards.dmi'
 	icon_state = "tiny"
 	beauty = -100
@@ -111,7 +111,7 @@
 
 /obj/effect/decal/cleanable/flour
 	name = "flour"
-	desc = "Это все еще хорошо. Правило четырех секунд!"
+	desc = "Это ещё можно есть. Правило четырёх секунд!"
 	icon_state = "flour"
 
 /obj/effect/decal/cleanable/dirt/dust
@@ -215,7 +215,7 @@
 
 /obj/effect/decal/cleanable/tomato_smudge
 	name = "tomato smudge"
-	desc = "Это красный."
+	desc = "Что-то красное."
 	gender = NEUTER
 	icon = 'icons/effects/tomatodecal.dmi'
 	random_icon_states = list("tomato_floor1", "tomato_floor2", "tomato_floor3")
@@ -242,7 +242,7 @@
 
 /obj/effect/decal/cleanable/pie_smudge //honk
 	name = "smashed pie"
-	desc = "Это крем для пирога с кремом."
+	desc = "Крем из кремового пирога."
 	gender = NEUTER
 	icon = 'icons/effects/tomatodecal.dmi'
 	random_icon_states = list("smashed_pie")
@@ -251,7 +251,7 @@
 
 /obj/effect/decal/cleanable/chem_pile
 	name = "chemical pile"
-	desc = "Куча химикатов. Вы не можете точно сказать, что у него внутри."
+	desc = "Куча химикатов. Вы не можете точно сказать, что в ней."
 	gender = NEUTER
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "ash"

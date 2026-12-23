@@ -2,7 +2,7 @@ GLOBAL_VAR_INIT(nt_fax_department, pick("NT HR Department", "NT Legal Department
 
 /obj/machinery/fax
 	name = "Fax Machine"
-	desc = "блюспейс технологии по применению бюрократии."
+	desc = "Блюспейс-технологии на службе бюрократии."
 	icon = 'icons/obj/machines/fax.dmi'
 	icon_state = "fax"
 	density = TRUE

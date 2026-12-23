@@ -184,7 +184,7 @@
 //pepperspray
 /obj/item/reagent_containers/spray/pepper
 	name = "pepperspray"
-	desc = "Производитель UhangInc. Сжатая формула капсаицина: ослепляет, кратковременно парализует и вызывает тяжелую дезориентацию. Эффективное нелетальное средство."
+	desc = "Производитель — UhangInc. Концентрированный капсаицин: ослепляет, ненадолго парализует и вызывает сильную дезориентацию. Эффективное нелетальное средство."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "pepperspray"
 	item_state = "pepperspray"
@@ -277,7 +277,7 @@
 //chemsprayer
 /obj/item/reagent_containers/spray/chemsprayer
 	name = "chem sprayer"
-	desc = "Утилита, используемая для распыления большого количества реагентов на определенной площади."
+	desc = "Устройство для распыления большого количества реагентов по заданной площади."
 	icon = 'icons/obj/guns/projectile.dmi'
 	icon_state = "chemsprayer"
 	item_state = "chemsprayer"

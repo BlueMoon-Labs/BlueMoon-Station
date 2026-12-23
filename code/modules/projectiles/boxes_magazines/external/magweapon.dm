@@ -32,4 +32,4 @@
 /obj/item/ammo_box/magazine/mhyper/inferno
 	name = "hyper-burst rifle magazine (inferno)"
 	ammo_type = /obj/item/ammo_casing/caseless/magnetic/hyper/inferno
-	desc = "Магазин для винтовки Hyper-Burst. Оборудован специальной пулей, которая бурно реагирует на любую поверхность, на которую попадает, генерируя огромное количество тепла и света."
+	desc = "Магазин для винтовки Hyper-Burst. Снаряжён специальной пулей, которая бурно реагирует с любой поражённой поверхностью, выделяя огромное количество тепла и света."

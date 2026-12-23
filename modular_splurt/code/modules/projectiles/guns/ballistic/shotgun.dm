@@ -4,7 +4,7 @@
 /obj/item/gun/ballistic/shotgun/shorty //for spawn in the armory
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	name = "super shorty shotgun"
-	desc = "Прочное ружье с коротким магазином, компактное и портативное за счет большого количества боеприпасов."
+	desc = "Прочное ружьё с коротким магазином: компактность и удобство переноски достигнуты за счёт уменьшенной вместимости магазина."
 	icon_state = "shortshotgun"
 	fire_delay = 5
 	mag_type = /obj/item/ammo_box/magazine/internal/shot/supershort
@@ -65,7 +65,7 @@
 
 /obj/item/gun/ballistic/shotgun/varmintrifle
 	name = "cheap varmint rifle (.22)"
-	desc = "Дешевая винтовка Varmint под патрон .22 Long. Имеет несъемный магазин."
+	desc = "Дешёвая винтовка для охоты на мелких вредителей под патрон .22 Long Rifle. Имеет несъёмный магазин."
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	icon_state = "varmint_rifle"
 	item_state = "varmintrifle"
@@ -96,8 +96,8 @@
 
 /obj/item/gun/ballistic/shotgun/brush2
 	name = "brush gun (.45 Long)"
-	desc = "В то время как рычажные механизмы ужасно устарели уже сотни лет, \
-	, пробивающий приличного размера дыру в мишени размером с человека с помощью патрона .45 Long, остался относительно вечным."
+	desc = "Хотя ружья с рычажным затвором безнадёжно устарели ещё сотни лет назад, \
+	возможность проделать приличную дыру в мишени размером с человека пулей .45 Long остаётся актуальной во все времена."
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	icon_state = "brushgun"
 	item_state = "leveraction"
@@ -120,7 +120,7 @@
 
 /obj/item/gun/ballistic/automatic/rrcshotgun
 	name = "RRC Shotgun"
-	desc = "Боевой дробовик быстрого реагирования — идеальный ответ на старую дилемму «сколько человек можно убить в коридоре одной очередью», ps. ракушки носят только косметический характер."
+	desc = "Боевой дробовик быстрого реагирования — идеальный ответ на извечный вопрос: «Сколько человек можно убить в коридоре одной очередью?» P.S. Патроны на корпусе — лишь украшение."
 	icon = 'modular_splurt/icons/obj/guns/vhariik.dmi'
 	icon_state = "eshotgunr"
 	item_state = "eshotgr"
@@ -175,12 +175,12 @@
 
 /obj/item/gunpart/riflevarmintsotck
 	name = "varmint rifle stock"
-	desc = "приклад винтовки Вармит"
+	desc = "приклад винтовки для охоты на мелких вредителей"
 	icon_state = "varmint_riflestock"
 
 /obj/item/gunpart/riflevarmintbarrel
 	name = "varmint rifle barrel assebmly"
-	desc = "ствол винтовки Варминт и затвор"
+	desc = "ствол и затвор винтовки для охоты на мелких вредителей"
 	icon_state = "308barrel"
 
 /obj/item/gunpart/shotgunstock
@@ -194,17 +194,17 @@
 
 /obj/item/gunpart/shotgunbarrelsawn
 	name = "sawn double barrel shotgun assembly"
-	desc = "предварительно распиленное двуствольное ружье в сборе"
+	desc = "заготовка обреза двуствольного ружья"
 	icon_state = "sawnshotbarrel"
 
 /obj/item/gunpart/riflebrush2stock
 	name = "brush gun furniture"
-	desc = "ложа и цевье кисти"
+	desc = "приклад и цевьё рычажного ружья"
 	icon_state = "brushgunstock"
 
 /obj/item/gunpart/riflebrush2barrel
 	name = "brush gun assembly"
-	desc = "щеточный ствол пистолета и узел управления огнем"
+	desc = "ствол и ударно-спусковой механизм рычажного ружья"
 	icon_state = "brushgunframe"
 
 /obj/item/gunpart/shotgunhutningstock

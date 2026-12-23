@@ -45,7 +45,7 @@
 
 /datum/design/integratedjpack
 	name = "Hardsuit Jetpack Upgrade"
-	desc = "Модульное обновление для любого скафандра, дающее ему встроенный реактивный ранец."
+	desc = "Модуль улучшения, добавляющий любому скафандру встроенный реактивный ранец."
 	id = "hardsuitjpack"
 	build_type = PROTOLATHE
 	build_path = /obj/item/tank/jetpack/suit

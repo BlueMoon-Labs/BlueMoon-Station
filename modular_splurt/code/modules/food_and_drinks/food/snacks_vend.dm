@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/food/snacks/jellybean
 	name = "jelly bean"
-	desc = "Довольно крупные, красочные бобы, наполненные сахаром."
+	desc = "Довольно крупный разноцветный боб, полный сахара."
 	icon_state = "bean_template"
 	icon = 'modular_splurt/icons/obj/food/food.dmi'
 	bitesize = 4
@@ -94,7 +94,7 @@
 	filling_color = possible_colors[chosen_color]
 
 /obj/item/reagent_containers/food/snacks/jellybean/lewd
-	desc = "Довольно крупная, красочная фасоль, полная сахара... или нет...?"
+	desc = "Довольно крупный разноцветный боб, полный сахара... или нет...?"
 
 /obj/item/reagent_containers/food/snacks/jellybean/lewd/Initialize(mapload)
 	if(!prob(50))
@@ -214,7 +214,7 @@
 	name = "\improper Old Glory sunflower seeds"
 	icon_state = "sfseeds"
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
-	desc = "Семена подсолнечника, выращенные в стране свободной."
+	desc = "Семечки подсолнечника, выращенного в стране свободных."
 	trash = /obj/item/trash/sfseeds
 	list_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/sodiumchloride = 3)
 	junkiness = 20

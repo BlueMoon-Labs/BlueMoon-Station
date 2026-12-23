@@ -1,6 +1,6 @@
 /obj/item/seeds/vaporsac
 	name = "pack of vaporsac seeds"
-	desc = "Из этих семян вырастают растения из парового мешка."
+	desc = "Из этих семян вырастают растения вапорсак."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/seeds.dmi'
 	icon_state = "vaporsac"
 	species = "vaporsac"

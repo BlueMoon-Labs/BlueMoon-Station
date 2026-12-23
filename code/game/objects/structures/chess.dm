@@ -4,7 +4,7 @@
 	icon = 'icons/obj/chess.dmi'
 	icon_state = "singularity_s1"
 	name = "Singularity"
-	desc = "Вас только что разыграл гроссмейстер Синдиката шахмат! Сообщите об этом в ЦентКом."
+	desc = "Вас только что разыграл шахматный гроссмейстер Синдиката! Сообщите об этом в ЦентКом."
 	max_integrity = 100
 
 /obj/structure/chess/wrench_act(mob/user, obj/item/tool)
@@ -17,62 +17,62 @@
 
 /obj/structure/chess/whitepawn
 	name = "\improper White Pawn"
-	desc = "Шахматная фигура белой пешки. Вас обвинят в мошенничестве при казни больного Эн Пассана."
+	desc = "Белая пешка. Выполните эффектное взятие на проходе и выслушайте обвинения в жульничестве."
 	icon_state = "white_pawn"
 
 /obj/structure/chess/whiterook
 	name = "\improper White Rook"
-	desc = "Шахматная фигура с белой ладьей. Также известен как замок. Можно перемещать любое количество плиток по прямой. У него есть особый прием, называемый рокировкой."
+	desc = "Белая ладья, также известная как тура. Ходит на любое количество клеток по прямой. Участвует в особом ходе — рокировке."
 	icon_state = "white_rook"
 
 /obj/structure/chess/whiteknight
 	name = "\improper White Knight"
-	desc = "Шахматная фигура белого коня. Ха. Он может прыгать через другие фигуры, двигаясь по буквам L."
+	desc = "Белый конь. Ха. Может перепрыгивать через другие фигуры, двигаясь буквой Г."
 	icon_state = "white_knight"
 
 /obj/structure/chess/whitebishop
 	name = "\improper White Bishop"
-	desc = "Шахматная фигура белого слона. Он может перемещать любое количество плиток по диагонали."
+	desc = "Белый слон. Ходит на любое количество клеток по диагонали."
 	icon_state = "white_bishop"
 
 /obj/structure/chess/whitequeen
 	name = "\improper White Queen"
-	desc = "Шахматная фигура белого ферзя. Он может перемещать любое количество плиток по диагонали и прямым линиям."
+	desc = "Белый ферзь. Ходит на любое количество клеток по прямой или диагонали."
 	icon_state = "white_queen"
 
 /obj/structure/chess/whiteking
 	name = "\improper White King"
-	desc = "Шахматная фигура белого короля. Он может перемещать любую плитку в одном направлении."
+	desc = "Белый король. Ходит на одну клетку в любом направлении."
 	icon_state = "white_king"
 
 /obj/structure/chess/blackpawn
 	name = "\improper Black Pawn"
-	desc = "Шахматная фигура черной пешки. Вас обвинят в мошенничестве при казни больного Эн Пассана."
+	desc = "Чёрная пешка. Выполните эффектное взятие на проходе и выслушайте обвинения в жульничестве."
 	icon_state = "black_pawn"
 
 /obj/structure/chess/blackrook
 	name = "\improper Black Rook"
-	desc = "Шахматная фигура с черной ладьей. Также известен как замок. Можно перемещать любое количество плиток по прямой. У него есть особый прием, называемый рокировкой."
+	desc = "Чёрная ладья, также известная как тура. Ходит на любое количество клеток по прямой. Участвует в особом ходе — рокировке."
 	icon_state = "black_rook"
 
 /obj/structure/chess/blackknight
 	name = "\improper Black Knight"
-	desc = "Шахматная фигура черного коня. Он может прыгать через другие фигуры, двигаясь по буквам L."
+	desc = "Чёрный конь. Может перепрыгивать через другие фигуры, двигаясь буквой Г."
 	icon_state = "black_knight"
 
 /obj/structure/chess/blackbishop
 	name = "\improper Black Bishop"
-	desc = "Шахматная фигура черного слона. Он может перемещать любое количество плиток по диагонали."
+	desc = "Чёрный слон. Ходит на любое количество клеток по диагонали."
 	icon_state = "black_bishop"
 
 /obj/structure/chess/blackqueen
 	name = "\improper Black Queen"
-	desc = "Шахматная фигура чёрного ферзя. Он может перемещать любое количество плиток по диагонали и прямым линиям."
+	desc = "Чёрный ферзь. Ходит на любое количество клеток по прямой или диагонали."
 	icon_state = "black_queen"
 
 /obj/structure/chess/blackking
 	name = "\improper Black King"
-	desc = "Шахматная фигура черного короля. Он может перемещать одну плитку в любом направлении."
+	desc = "Чёрный король. Ходит на одну клетку в любом направлении."
 	icon_state = "black_king"
 
 /obj/structure/chess/checker
@@ -87,7 +87,7 @@
 
 /obj/structure/chess/checker/whiteking
 	name = "\improper White Checker King"
-	desc = "Белая шашка. Он сложен!"
+	desc = "Белая шашка. Сложена в стопку — дамка!"
 	icon_state = "white_checker_king"
 
 /obj/structure/chess/checker/blackman
@@ -97,5 +97,5 @@
 
 /obj/structure/chess/checker/blackking
 	name = "\improper Black Checker King"
-	desc = "Черная шашка. Он сложен!"
+	desc = "Чёрная шашка. Сложена в стопку — дамка!"
 	icon_state = "black_checker_king"

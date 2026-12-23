@@ -5,7 +5,7 @@
 //Its eyes will turn red to signal an imminent attack!
 /mob/living/simple_animal/hostile/jungle/leaper
 	name = "leaper"
-	desc = "Геронская жаба, которую обычно называют «прыгуном», представляет собой массивного зверя, который выплевывает пузырьки под высоким давлением, содержащие уникальный токсин, сбивая добычу с ног, а затем раздавливая ее своим обхватом."
+	desc = "Геронская жаба, обычно называемая «прыгуном», — массивный зверь, выплёвывающий под высоким давлением пузыри с уникальным токсином. Они сбивают добычу с ног, после чего жаба раздавливает её своим весом."
 	icon = 'icons/mob/jungle/leaper.dmi'
 	icon_state = "leaper"
 	icon_living = "leaper"
@@ -72,7 +72,7 @@
 
 /obj/structure/leaper_bubble
 	name = "leaper bubble"
-	desc = "Плавающий пузырь, содержащий яд прыгунов. Содержание находится под удивительным давлением."
+	desc = "Парящий пузырь с ядом прыгуна. Его содержимое находится под удивительно высоким давлением."
 	icon = 'icons/obj/projectiles.dmi'
 	icon_state = "leaper"
 	max_integrity = 10
@@ -118,7 +118,7 @@
 
 /obj/effect/temp_visual/leaper_crush
 	name = "grim tidings"
-	desc = "Входящий прыгун!"
+	desc = "Прыгун летит сюда!"
 	icon = 'icons/effects/96x96.dmi'
 	icon_state = "lily_pad"
 	layer = BELOW_MOB_LAYER

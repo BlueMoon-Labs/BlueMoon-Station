@@ -8,7 +8,7 @@
 //They'll attempt to leap at their target from afar using their hatchets.
 /mob/living/simple_animal/hostile/jungle/mook
 	name = "wanderer"
-	desc = "Этот нездорового на вид примитив держит в руках примитивный топор и размахивает им с дикой энергией. Один из них не представляет особой угрозы, но по численности они могут быстро сокрушить превосходящего противника."
+	desc = "Этот болезненный на вид дикарь размахивает простейшим топориком с диким азартом. Поодиночке они не слишком опасны, но толпой способны быстро одолеть более сильного противника."
 	icon = 'icons/mob/jungle/mook.dmi'
 	icon_state = "mook"
 	icon_living = "mook"
@@ -41,7 +41,7 @@
 			return TRUE
 
 /mob/living/simple_animal/hostile/jungle/mook/death()
-	desc = "Умерший примитив. При ближайшем рассмотрении выяснилось, что он страдает от серьезной клеточной дегенерации, а его одежда изготовлена машинным способом..."//Can you guess the twist
+	desc = "Мёртвый дикарь. При ближайшем рассмотрении видно, что он страдал от тяжёлой клеточной дегенерации, а его одежда изготовлена машинным способом..."//Can you guess the twist
 	return ..()
 
 /mob/living/simple_animal/hostile/jungle/mook/AttackingTarget()

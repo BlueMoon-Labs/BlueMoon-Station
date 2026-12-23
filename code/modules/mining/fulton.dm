@@ -2,7 +2,7 @@ GLOBAL_LIST_EMPTY(total_extraction_beacons)
 
 /obj/item/extraction_pack
 	name = "fulton extraction pack"
-	desc = "Воздушный шар, который можно использовать для доставки оборудования или персонала на аварийный маяк Фултона. Все, что не закреплено болтами, можно переместить. Свяжите колоду с маяком, используя колоду в руке."
+	desc = "Воздушный шар для эвакуации оборудования или персонала к эвакуационному маяку «Фултон». Можно переместить всё, что не закреплено болтами. Чтобы привязать комплект к маяку, активируйте комплект в руке."
 	icon = 'icons/obj/fulton.dmi'
 	icon_state = "extraction_pack"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -152,7 +152,7 @@ GLOBAL_LIST_EMPTY(total_extraction_beacons)
 
 /obj/item/fulton_core
 	name = "extraction beacon signaller"
-	desc = "Издает сигнал, который могут зафиксировать устройства восстановления Фултона. Активируйте в руке, чтобы создать маяк."
+	desc = "Излучает сигнал, на который могут наводиться эвакуационные устройства «Фултон». Активируйте в руке, чтобы установить маяк."
 	icon = 'icons/obj/stock_parts.dmi'
 	icon_state = "subspace_amplifier"
 
@@ -163,7 +163,7 @@ GLOBAL_LIST_EMPTY(total_extraction_beacons)
 
 /obj/structure/extraction_point
 	name = "fulton recovery beacon"
-	desc = "Маяк для системы восстановления Фултона. Активируйте пакет в руке, чтобы связать его с маяком."
+	desc = "Маяк для эвакуационной системы «Фултон». Активируйте комплект в руке, чтобы привязать его к маяку."
 	icon = 'icons/obj/fulton.dmi'
 	icon_state = "extraction_point"
 	anchored = TRUE

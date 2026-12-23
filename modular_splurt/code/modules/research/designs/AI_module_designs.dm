@@ -1,6 +1,6 @@
 /datum/design/board/slut_module
 	name = "Core Module Design (SlutOS 6.9)"
-	desc = "Позволяет создать основной модуль SlutOS 6.9 II."
+	desc = "Позволяет создать модуль ядра ИИ SlutOS 6.9."
 	id = "slut_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 2000)
 	build_path = /obj/item/ai_module/core/full/slut
@@ -9,7 +9,7 @@
 
 /datum/design/board/shebang
 	name = "Core Module Design (SHE-B.A.N.G.)"
-	desc = "Позволяет построить SHE-B.A.N.G. Основной модуль ИИ."
+	desc = "Позволяет создать модуль ядра ИИ SHE-B.A.N.G."
 	id = "shebang_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 2000)
 	build_path = /obj/item/ai_module/core/full/shebang
@@ -18,7 +18,7 @@
 
 /datum/design/board/milker
 	name = "Core Module Design (MILK)"
-	desc = "Позволяет построить основной модуль MILK II."
+	desc = "Позволяет создать модуль ядра ИИ MILK."
 	id = "milker_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 2000)
 	build_path = /obj/item/ai_module/core/full/milker
@@ -27,7 +27,7 @@
 
 /datum/design/board/vore_pred
 	name = "Core Module Design (V0RACIOUS)"
-	desc = "Позволяет построить основной модуль V0RACIOUS II."
+	desc = "Позволяет создать модуль ядра ИИ V0RACIOUS."
 	id = "vore_pred_module"
 	materials = list(/datum/material/glass = 1000, /datum/material/diamond = 2000)
 	build_path = /obj/item/ai_module/core/full/vore_pred

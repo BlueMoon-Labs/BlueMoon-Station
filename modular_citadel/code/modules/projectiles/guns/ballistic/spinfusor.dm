@@ -13,7 +13,7 @@
 
 /obj/item/ammo_casing/caseless/spinfusor
 	name = "spinfusor disk"
-	desc = "Магнитный диск, разработанный специально для магнитной пушки «Грозовой Молот». Упаковывает удар."
+	desc = "Магнитный диск, разработанный специально для магнитной пушки «Грозовой Молот». Бьёт что надо."
 	projectile_type = /obj/item/projectile/bullet/spinfusor
 	caliber = "spinfusor"
 	icon = 'modular_citadel/icons/obj/guns/cit_guns.dmi'

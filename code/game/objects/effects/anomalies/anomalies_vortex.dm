@@ -2,7 +2,7 @@
 /obj/effect/anomaly/bhole
 	name = "vortex anomaly"
 	icon_state = "vortex"
-	desc = "Какая у вас хорошая станция. Было бы обидно, если бы с ним что-то случилось."
+	desc = "Какая у вас хорошая станция. Было бы обидно, если бы с ней что-то случилось."
 	aSignal = /obj/item/assembly/signaler/anomaly/vortex
 	raw_core = /obj/item/raw_anomaly_core/vortex
 

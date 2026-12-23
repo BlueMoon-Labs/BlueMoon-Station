@@ -281,7 +281,7 @@
 
 /obj/structure/anvil/debugsuper
 	name = "super ultra epic anvil of debugging."
-	desc = "ВАУ. ОТЛАДОЧНАЯ СТРУКТУРА <del>ITEM</DEL>. ЭПИК."
+	desc = "ВАУ. ОТЛАДОЧНЫЙ <del>ПРЕДМЕТ</DEL> ОБЪЕКТ. ЭПИЧНО."
 	icon_state = "anvil"
 	anvilquality = 10
 	itemqualitymax = 9001
@@ -328,7 +328,7 @@
 
 /obj/structure/anvil/obtainable/basalt
 	name = "basalt brick anvil"
-	desc = "Большая глыба базальта. Можно использовать как наковальню, лучше, чем песчаник. Огненный!"
+	desc = "Большая глыба базальта. Можно использовать как наковальню, лучше песчаниковой. Магматическая!"
 	icon_state = "sandvilnoir"
 	anvilquality = -0.5
 	itemqualitymax = 4
@@ -341,14 +341,14 @@
 
 /obj/structure/anvil/obtainable/bone
 	name = "bone anvil"
-	desc = "Наковальня. Он сделан из костей и шкуры голиафа и скреплен сухожилиями наблюдателя."
+	desc = "Наковальня из костей и шкуры голиафа, скреплённых сухожилиями наблюдателя."
 	icon_state = "bonevil"
 	anvilquality = 0
 	itemqualitymax = 6
 
 /obj/structure/anvil/obtainable/ratvar
 	name = "brass anvil"
-	desc = "Большой кусок чего-то похожего на латунь. Можно использовать как наковальню, если вам позволяет то, что скрепляет медь."
+	desc = "Большой блок чего-то похожего на латунь. Можно использовать как наковальню, если то, что удерживает латунь вместе, позволит."
 	custom_materials = list(/datum/material/bronze=8000)
 	icon_state = "ratvaranvil"
 	anvilquality = 1

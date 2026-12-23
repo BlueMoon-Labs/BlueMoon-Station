@@ -137,7 +137,7 @@
 //Clockwork floor: Slowly heals toxin damage on nearby servants.
 /turf/open/floor/clockwork
 	name = "clockwork floor"
-	desc = "Плотно спрессованные латунные плитки. Они излучают минутную вибрацию."
+	desc = "Плотно спрессованные латунные плитки. От них исходит едва заметная вибрация."
 	icon_state = "plating"
 	baseturfs = /turf/open/floor/clockwork
 	footstep = FOOTSTEP_PLATING
@@ -234,7 +234,7 @@
 
 /turf/open/floor/clockwork/reebe
 	name = "cogplate"
-	desc = "Теплое латунное покрытие. Вы можете почувствовать, как он слегка вибрирует, как будто машина находится на другой стороне."
+	desc = "Тёплое латунное покрытие. Чувствуется, как оно слегка вибрирует, словно с другой стороны работают механизмы."
 	icon_state = "reebe"
 	baseturfs = /turf/open/floor/clockwork/reebe
 	uses_overlay = FALSE
@@ -274,7 +274,7 @@
 
 /turf/open/floor/padded
 	name = "padded floor"
-	desc = "Удерживает сумасшедших от причинения себе вреда. Он мягкий, плюшевый, и его очень приятно толкать."
+	desc = "Не даёт сумасшедшим навредить себе. Мягкое плюшевое покрытие, на которое очень приятно оказаться брошенным."
 	icon = 'icons/turf/floors.dmi'
 	icon_state = "floor_padded"
 	floor_tile = /obj/item/stack/tile/padded

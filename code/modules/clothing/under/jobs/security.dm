@@ -40,7 +40,7 @@
 
 /obj/item/clothing/under/rank/security/officer/grey
 	name = "grey security jumpsuit"
-	desc = "Тактический пережиток прошлых лет, когда НаноТрейзен не решил, что дешевле покрасить костюмы в красный цвет, чем смывать кровь."
+	desc = "Тактический пережиток времён, когда НаноТрейзен ещё не решила, что дешевле красить костюмы в красный, чем отстирывать кровь."
 	icon_state = "security"
 	item_state = "gy_suit"
 	alt_covers_chest = FALSE
@@ -91,7 +91,7 @@
 
 /obj/item/clothing/under/rank/security/officer/blueshirt/seccorp
 	name = "corporate security uniform"
-	desc = "Как позитивно душно."
+	desc = "Какая же чопорность."
 	icon_state = "seccorp"
 	item_state = "seccorp"
 	can_adjust = FALSE
@@ -108,7 +108,7 @@
 
 /obj/item/clothing/under/rank/security/officer/blueshirt/seccorp/deputysheriff
 	name = "deputy sheriff's uniform"
-	desc = "Пара черных брюк и темно-бежевая рубашка на пуговицах с черным галстуком; стандартная униформа для заместителей шерифа и их начальства, характерная для более урбанизированных колоний и напоминающая униформу, которую носят более традиционные полицейские силы на Земле."
+	desc = "Чёрные брюки и тёмно-бежевая рубашка на пуговицах с чёрным галстуком. Стандартная форма помощников шерифа и их начальства в более урбанизированных колониях, напоминающая традиционную полицейскую форму Земли."
 	icon_state = "deputysheriff"
 	item_state = "deputysheriff"
 	can_adjust = TRUE
@@ -116,7 +116,7 @@
 
 /obj/item/clothing/under/rank/security/officer/blueshirt/seccorp/undersheriff
 	name = "undersheriff's uniform"
-	desc = "Пара черных брюк и темно-бежевая рубашка на пуговицах с черным галстуком; стандартная униформа для заместителей шерифа и их начальства, характерная для более урбанизированных колоний и напоминающая униформу, которую носят более традиционные полицейские силы на Земле. На каждой стороне воротника имеется по одной золотой звезде, указывающей на то, что владелец является заместителем командира шерифа."
+	desc = "Чёрные брюки и тёмно-бежевая рубашка на пуговицах с чёрным галстуком. Стандартная форма помощников шерифа и их начальства в более урбанизированных колониях, напоминающая традиционную полицейскую форму Земли. По одной золотой звезде с каждой стороны воротника указывают, что владелец — заместитель шерифа."
 	icon_state = "undersheriff"
 	item_state = "undersheriff"
 	can_adjust = TRUE
@@ -124,7 +124,7 @@
 
 /obj/item/clothing/under/rank/security/officer/blueshirt/seccorp/sheriff
 	name = "sheriff's uniform"
-	desc = "Пара черных брюк и темно-бежевая рубашка на пуговицах с черным галстуком; стандартная униформа для заместителей шерифа и их начальства, характерная для более урбанизированных колоний и напоминающая униформу, которую носят более традиционные полицейские силы на Земле. На каждой стороне воротника есть две золотые звезды, обозначающие, что владелец — настоящий и единственный шериф на участке."
+	desc = "Чёрные брюки и тёмно-бежевая рубашка на пуговицах с чёрным галстуком. Стандартная форма помощников шерифа и их начальства в более урбанизированных колониях, напоминающая традиционную полицейскую форму Земли. По две золотые звезды с каждой стороны воротника указывают, что владелец — настоящий и единственный шериф на станции."
 	icon_state = "sheriff"
 	item_state = "sheriff"
 	can_adjust = TRUE
@@ -148,7 +148,7 @@
 
 /obj/item/clothing/under/rank/security/warden
 	name = "security suit"
-	desc = "Официальный охранный костюм для офицеров в комплекте с пряжкой ремня НаноТрейзен."
+	desc = "Парадный костюм офицера службы безопасности с пряжкой ремня НаноТрейзен."
 	icon_state = "rwarden"
 	item_state = "r_suit"
 	armor_type = /datum/armor/light_duty
@@ -156,14 +156,14 @@
 
 /obj/item/clothing/under/rank/security/warden/grey
 	name = "grey security suit"
-	desc = "Формальный пережиток прошлых лет, когда НаноТрейзен не решил, что дешевле покрасить костюмы в красный цвет, чем смывать кровь."
+	desc = "Парадный пережиток времён, когда НаноТрейзен ещё не решила, что дешевле красить костюмы в красный, чем отстирывать кровь."
 	icon_state = "warden"
 	item_state = "gy_suit"
 	alt_covers_chest = FALSE
 
 /obj/item/clothing/under/rank/security/warden/skirt
 	name = "warden's suitskirt"
-	desc = "Юбка формального охранного костюма для офицеров с пряжкой ремня НаноТрейзен."
+	desc = "Парадный костюм с юбкой для офицера службы безопасности, с пряжкой ремня НаноТрейзен."
 	icon_state = "rwarden_skirt"
 	item_state = "r_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -186,7 +186,7 @@
 
 /obj/item/clothing/under/rank/security/detective
 	name = "hard-worn suit"
-	desc = "Тот, кто носит это, означает бизнес."
+	desc = "Владелец этого наряда настроен серьёзно."
 	icon_state = "detective"
 	item_state = "det"
 	armor_type = /datum/armor/light_duty
@@ -203,7 +203,7 @@
 
 /obj/item/clothing/under/rank/security/detective/skirt
 	name = "detective's suitskirt"
-	desc = "Тот, кто носит это, означает бизнес."
+	desc = "Владелец этого наряда настроен серьёзно."
 	icon_state = "detective_skirt"
 	item_state = "det"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -238,7 +238,7 @@
 
 /obj/item/clothing/under/rank/security/head_of_security
 	name = "head of security's jumpsuit"
-	desc = "Охранный комбинезон, предназначенный для тех немногих, кто стремится достичь должности начальника службы безопасности."
+	desc = "Комбинезон службы безопасности со знаками различия для тех немногих, чьего упорства хватило, чтобы стать главой службы безопасности."
 	icon_state = "rhos"
 	item_state = "r_suit"
 	armor_type = /datum/armor/hos_and_orville_security
@@ -247,7 +247,7 @@
 
 /obj/item/clothing/under/rank/security/head_of_security/skirt
 	name = "head of security's jumpskirt"
-	desc = "Охранная юбка-комбинезон, предназначенная для тех немногих, кто стремится достичь должности начальника службы безопасности."
+	desc = "Юбка-комбинезон службы безопасности со знаками различия для тех немногих, чьего упорства хватило, чтобы стать главой службы безопасности."
 	icon_state = "rhos_skirt"
 	item_state = "r_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -272,7 +272,7 @@
 
 /obj/item/clothing/under/rank/security/head_of_security/alt/skirt
 	name = "head of security's turtleneck skirt"
-	desc = "Стильная альтернатива обычному головному охранному комбинезону в комплекте с тактической юбкой."
+	desc = "Стильная альтернатива обычному комбинезону главы службы безопасности, в комплекте с тактической юбкой."
 	icon_state = "hosalt_skirt"
 	item_state = "bl_suit"
 	body_parts_covered = CHEST|GROIN|ARMS

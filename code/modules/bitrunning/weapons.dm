@@ -41,13 +41,13 @@
 /obj/item/gun/ballistic/revolver/c38
 	parent_type = /obj/item/gun/ballistic/revolver/detective
 	name = "\improper .38 revolver"
-	desc = "Классическое, если не устаревшее, смертоносное огнестрельное оружие. Использует специальные патроны калибра .38."
+	desc = "Классическое, если не устаревшее, смертоносное огнестрельное оружие. Использует патроны .38 Special."
 	icon_state = "detective"
 	mag_type = /obj/item/ammo_box/magazine/internal/cylinder/rev38/lethal
 
 /obj/item/ammo_box/speedloader
 	name = "speed loader"
-	desc = "Скоростной погрузчик."
+	desc = "Ускоритель заряжания."
 	icon_state = "38"
 	multiple_sprites = 1
 	speedloader = TRUE
@@ -63,7 +63,7 @@
 // Использованные гильзы для декора карт.
 /obj/item/ammo_casing/shotgun/buckshot/spent
 	name = "spent buckshot shell"
-	desc = "Травленая картечь 12 калибра."
+	desc = "Стреляная гильза картечного патрона 12 калибра."
 	projectile_type = null
 	caliber = "spent"
 	BB = null
@@ -81,7 +81,7 @@
 /obj/item/gun/ballistic/rifle/boltaction/surplus
 	parent_type = /obj/item/gun/ballistic/rifle/boltaction
 	name = "\improper surplus bolt-action rifle"
-	desc = "Поношенная винтовка с продольно-скользящим затвором. Используются патроны калибра 7,62 мм."
+	desc = "Потёртая винтовка с продольно-скользящим затвором. Используются патроны калибра 7,62 мм."
 
 /obj/item/melee/baton/security/loaded
 	parent_type = /obj/item/melee/baton/loaded

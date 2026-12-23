@@ -171,7 +171,7 @@
 
 /obj/item/stock_parts/cell/microfusion/makeshift
 	name = "makeshift microfusion cell"
-	desc = "Пустая банка с гражданскими батарейками. Он чем-то напоминает микрофузионный элемент и может работать неправильно даже в совместимой винтовке."
+	desc = "Пустая банка, набитая бытовыми батарейками. Отдалённо напоминает микрофузионную энергоячейку и может сбоить даже в совместимой винтовке."
 	icon_state = "microfusion_makeshift"
 	maxcharge = 600
 	max_attachments = 0
@@ -179,27 +179,27 @@
 
 /obj/item/stock_parts/cell/microfusion/enhanced
 	name = "enhanced microfusion cell"
-	desc = "Микрофузионная ячейка второго поколения с большей производительностью, чем стандартная модель."
+	desc = "Микрофузионная энергоячейка второго поколения с большей ёмкостью, чем у стандартной модели."
 	icon_state = "microfusion_enhanced"
 	maxcharge = 1500
 
 /obj/item/stock_parts/cell/microfusion/advanced
 	name = "advanced microfusion cell"
-	desc = "Микрофузионная ячейка третьего поколения с большей емкостью и местом для трех насадок."
+	desc = "Микрофузионная энергоячейка третьего поколения с увеличенной ёмкостью и местом для трёх модулей."
 	icon_state = "microfusion_advanced"
 	maxcharge = 1700
 	max_attachments = 3
 
 /obj/item/stock_parts/cell/microfusion/bluespace
 	name = "bluespace microfusion cell"
-	desc = "Микрофузионная ячейка четвертого поколения с отсеком для хранения блюспейсов и местом для четырех насадок."
+	desc = "Микрофузионная энергоячейка четвёртого поколения с блюспейс-хранилищем и местом для четырёх модулей."
 	icon_state = "microfusion_bluespace"
 	maxcharge = 2000
 	max_attachments = 4
 
 /obj/item/stock_parts/cell/microfusion/nanocarbon
 	name = "nanocarbon fusion cell"
-	desc = "Экспериментальная микросварочная ячейка большой мощности, созданная для НаноТрейзен Asset Protection."
+	desc = "Экспериментальная микрофузионная энергоячейка большой ёмкости, созданная для службы защиты активов НаноТрейзен."
 	icon_state = "microfusion_nanocarbon"
 	maxcharge = 30000
 	max_attachments = 420

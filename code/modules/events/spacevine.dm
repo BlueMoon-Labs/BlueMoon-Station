@@ -386,7 +386,7 @@
 // SPACE VINES (Note that this code is very similar to Biomass code)
 /obj/structure/spacevine
 	name = "space vines"
-	desc = "Чрезвычайно экспансионистский вид виноградной лозы."
+	desc = "Чрезвычайно быстро разрастающийся вид лианы."
 	icon = 'icons/effects/spacevines.dmi'
 	icon_state = "Light1"
 	anchored = TRUE

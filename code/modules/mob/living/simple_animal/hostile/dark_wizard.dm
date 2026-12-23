@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/dark_wizard
 	name = "Dark Wizard"
-	desc = "Убийство любителей с незапамятных времен."
+	desc = "Убивает дилетантов с незапамятных времён."
 	icon = 'icons/mob/simple_human.dmi'
 	icon_state = "dark_wizard"
 	icon_living = "dark_wizard"

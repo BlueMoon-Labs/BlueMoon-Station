@@ -1,6 +1,6 @@
 /obj/item/clothing/wrists/armwarmer/transparent
 	name = "Transparent Arm Warmers"
-	desc = "Пара прозрачных грелок для рук."
+	desc = "Пара прозрачных митенок."
 	icon = 'modular_bluemoon/icons/obj/clothing/wrists.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/wrists.dmi'
 	icon_state = "armwarmer_transparent"
@@ -9,7 +9,7 @@
 
 /obj/item/clothing/wrists/armwarmer/transparent_long
 	name = "Long Transparent Arm Warmers"
-	desc = "Пара длинных прозрачных грелок для рук."
+	desc = "Пара длинных прозрачных митенок."
 	icon = 'modular_bluemoon/icons/obj/clothing/wrists.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/wrists.dmi'
 	icon_state = "armwarmer_transparent_long"

@@ -118,7 +118,7 @@
 
 /obj/item/storage/backpack/case/medical/hahun
 	name = "Irellian rescue compartment case"
-	desc = "Чемодан, полный медицинской одежды и оборудования, связанных с акрадором. В комплекте медвест, перчатки и экзокостюм."
+	desc = "Чемодан с медицинской одеждой и снаряжением акрадора. Содержит медицинский жилет, перчатки и экзокостюм."
 	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
 	icon_state = "hahun_case"
 	item_state = "hahun_case"
@@ -134,7 +134,7 @@
 
 /obj/item/storage/backpack/satchel/dilivery_bag
 	name = "Delivery Bag"
-	desc = "Рюкзак для службы доставки еды с алюминиевой фольгой внутри, устойчивой к теплу. Странно пахнет жареной курицей."
+	desc = "Рюкзак службы доставки еды с внутренним слоем алюминиевой фольги, сохраняющим тепло. Странно пахнет жареной курицей."
 	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/storage.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/storage_lefthand.dmi'
@@ -192,7 +192,7 @@
 
 /obj/item/storage/backpack/case/dm_staff
 	name = "military uniform compartment case"
-	desc = "Чемодан для одежды с готовой униформой для нужд в лесных тонах. Вы можете увидеть этикетку \"DM Arms\". Содержит пехотный комбинезон, куртку и шлем."
+	desc = "Чемодан с готовым комплектом униформы в лесном камуфляже. Видна этикетка \"DM Arms\". Содержит пехотный комбинезон, куртку и шлем."
 	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
 	icon_state = "dm_case"
 	item_state = "dm_case"
@@ -303,7 +303,7 @@
 
 /obj/item/modkit/white_belt_kit
 	name = "White security belt Kit"
-	desc = "Модкомплект для изготовления лямки бригадного офицера в ремень безопасности Белого цвета."
+	desc = "Модкомплект для превращения разгрузки офицера брига в белый пояс службы безопасности."
 	icon_state = "belt_kit"
 	product = /obj/item/storage/belt/security/webbing/ds/lapkee_belt
 	fromitem = list(/obj/item/storage/belt/security/webbing/ds)
@@ -400,7 +400,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/storage/belt/security/webbing/ds/melatonin_
 
 /obj/item/modkit/melatonin_belt_kit
 	name = "Lycanthrope's Heavy Tactical Belt Kit"
-	desc = "Модкомплект для изготовления лямки бригадного офицера в тяжелом тактическом поясе Ликантропа."
+	desc = "Модкомплект для превращения разгрузки офицера брига в тяжёлый тактический пояс Ликантропа."
 	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
 	icon_state = "melatonin_modkit"
 	product = /obj/item/storage/belt/security/webbing/ds/melatonin_belt

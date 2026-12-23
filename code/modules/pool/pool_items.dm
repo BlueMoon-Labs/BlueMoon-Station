@@ -41,7 +41,7 @@
 	lefthand_file = 'icons/mob/inhands/weapons/melee_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/melee_righthand.dmi'
 	name = "pool noodle"
-	desc = "Длинная лапша из пенопласта. Помогаем плавать тем, кто боится плавания, с 1980-х годов."
+	desc = "Длинная палка для плавания из вспененного материала. С 1980-х годов помогает плавать тем, кто боится воды."
 	var/suiciding = FALSE
 
 /obj/item/pool/pool_noodle/attack(mob/target, mob/living/carbon/human/user)

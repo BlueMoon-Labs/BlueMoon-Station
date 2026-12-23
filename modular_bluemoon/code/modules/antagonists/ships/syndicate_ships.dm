@@ -6,7 +6,7 @@
 
 /obj/machinery/computer/shuttle/syndicate/fighter
 	name = "Syndicate Fighter Console"
-	desc = "Используется для управления бойцом Синдиката."
+	desc = "Используется для управления истребителем Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	req_access = list(ACCESS_SYNDICATE)
@@ -17,7 +17,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/syndicate/fighter
 	name = "Syndicate Fighter Computer"
-	desc = "Используется для обозначения точного места транзита бойца Синдиката."
+	desc = "Используется для точного указания точки перемещения истребителя Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "syndicate_fighter"

@@ -77,7 +77,7 @@
 	name = "stacking machine"
 	icon = 'icons/obj/machines/mining_machines.dmi'
 	icon_state = "stacker"
-	desc = "Машина, автоматически укладывающая приобретенные материалы. Управляется с ближайшей консоли."
+	desc = "Машина, автоматически складывающая поступающие материалы в стопки. Управляется с ближайшей консоли."
 	density = TRUE
 	circuit = /obj/item/circuitboard/machine/stacking_machine
 	input_dir = EAST

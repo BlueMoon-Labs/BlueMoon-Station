@@ -145,7 +145,7 @@
 
 /obj/item/energy_naginata
 	name = "energy naginata"
-	desc = "Оружие, напоминающее нагинату, наполненное сильной энергетикой."
+	desc = "Оружие, напоминающее нагинату и наполненное мощной энергией."
 	icon_state = "energy_naginata0"
 	icon = 'modular_bluemoon/icons/obj/items_and_weapons.dmi'
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/items/items_lefthand.dmi'

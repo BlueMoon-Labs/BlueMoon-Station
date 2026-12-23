@@ -92,7 +92,7 @@
 // Custom casing for hl9mm
 /obj/item/ammo_casing/c9mm/mesa
 	name = "9mm bullet casing (Black Mesa)"
-	desc = "Гильза от пули 9 мм."
+	desc = "Гильза патрона калибра 9 мм."
 	caliber = "9mm"
 	projectile_type = /obj/item/projectile/bullet/c9mm/mesa
 
@@ -322,7 +322,7 @@
 
 /obj/item/ammo_box/magazine/mp5
 	name = "MP5 magazine (5.7mm)"
-	desc = "Магазины под патроны калибра 5,7 мм; он подходит для MP5."
+	desc = "Магазин под патроны калибра 5,7 мм; подходит для MP5."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "mp5"
 	ammo_type = /obj/item/ammo_casing/mm57
@@ -417,7 +417,7 @@
 
 /obj/item/ammo_box/magazine/m12g/pancor
 	name = "Pancor Jackhammer magazine (12g buckshot)"
-	desc = "Магазин на 10 патронов для отбойного молотка Pancor. Пустой магазин можно использовать как мину."
+	desc = "Магазин на 10 патронов для Pancor Jackhammer. Пустой магазин можно использовать как мину."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	max_ammo = 10
 	ammo_type = /obj/item/ammo_casing/shotgun/buckshot/pancor
@@ -534,7 +534,7 @@
 // (все дочерние зоны - xen, stillalive, opposing и т.д. - наследуют её).
 /obj/item/firing_pin/mesa
 	name = "Sector H firing pin"
-	desc = "Боек, жестко прикрепленный к комплексу сектора H. Он разрешает выстрелы только тогда, когда стрелок находится внутри объекта."
+	desc = "Боёк с жёсткой привязкой к комплексу сектора H. Разрешает стрельбу, только пока стрелок находится внутри комплекса."
 	fail_message = "<span class='warning'>Оружие заметно поржавело. Кажется что стрелять с такого больше не безопасно</span>"
 	permanent = TRUE
 
@@ -1007,7 +1007,7 @@
 
 /obj/item/ammo_casing/a556hl
 	name = "5.56mm bullet casing"
-	desc = "Гильза от пули 5,56 мм."
+	desc = "Гильза патрона калибра 5,56 мм."
 	caliber = "a556"
 	projectile_type = /obj/item/projectile/bullet/a556hl
 
@@ -1064,7 +1064,7 @@
 
 /obj/item/ammo_box/magazine/mp7
 	name = "MP7 magazine"
-	desc = "Стандартный журнал для mp7."
+	desc = "Стандартный магазин для mp7."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "mp7"
 	ammo_type = /obj/item/ammo_casing/mm46
@@ -1080,7 +1080,7 @@
 
 /obj/item/ammo_casing/mm46
 	name = "4.6mm bullet casing"
-	desc = "Гильза от пули 4,6 мм."
+	desc = "Гильза патрона калибра 4,6 мм."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "5.8x40mm"
 	caliber = "4.6mm"
@@ -1146,7 +1146,7 @@
 
 /obj/item/ammo_casing/mm762
 	name = "7.62mm bullet casing"
-	desc = "Гильза от пули 7,62 мм."
+	desc = "Гильза патрона калибра 7,62 мм."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "5.8x40mm"
 	caliber = "7.62mm"
@@ -1201,7 +1201,7 @@
 
 /obj/item/ammo_casing/mm57
 	name = "5.7mm bullet casing"
-	desc = "Гильза от пули 5,7 мм."
+	desc = "Гильза патрона калибра 5,7 мм."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "5.8x40mm"
 	caliber = "5.7mm"
@@ -1495,7 +1495,7 @@
 
 /obj/item/ammo_casing/hlrsh12
 	name = "RS-12 bullet casing"
-	desc = "Гильза от пули РС-12."
+	desc = "Гильза патрона РС-12."
 	caliber = "rs12"
 	projectile_type = /obj/item/projectile/bullet/hlrsh12
 
@@ -1548,7 +1548,7 @@
 	mag_type = /obj/item/ammo_box/magazine/internal/cylinder/rev357
 /obj/item/ammo_box/magazine/internal/cylinder/rev357
 	name = "revolver cylinder (.357)"
-	desc = "Цилиндр револьвера под патроны .357 Magnum."
+	desc = "Барабан револьвера под патроны .357 Magnum."
 	caliber = list("357")
 	ammo_type = /obj/item/ammo_casing/a357
 	max_ammo = 6

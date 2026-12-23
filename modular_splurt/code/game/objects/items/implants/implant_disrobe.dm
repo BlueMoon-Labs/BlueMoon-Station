@@ -63,5 +63,5 @@
 // Implant case item
 /obj/item/implantcase/disrobe
 	name = "implant case - 'rapid disrobe'"
-	desc = "Стеклянный футляр с имплантатом для быстрого снятия."
+	desc = "Стеклянный футляр с имплантатом для быстрого раздевания."
 	imp_type = /obj/item/implant/disrobe

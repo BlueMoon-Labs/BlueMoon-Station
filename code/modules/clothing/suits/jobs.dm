@@ -46,14 +46,14 @@
 
 /obj/item/clothing/suit/chaplain/studentuni
 	name = "student robe"
-	desc = "Форма ушедшего учебного заведения."
+	desc = "Форма давно закрывшегося учебного заведения."
 	icon_state = "studentuni"
 	item_state = "studentuni"
 	body_parts_covered = ARMS|CHEST
 
 /obj/item/clothing/suit/chaplain/witchhunter
 	name = "witchunter garb"
-	desc = "Этот изношенный наряд в свое время нашел широкое применение."
+	desc = "Этот поношенный наряд в своё время повидал немало."
 	icon_state = "witchhunter"
 	item_state = "witchhunter"
 	body_parts_covered = CHEST|GROIN|LEGS|ARMS
@@ -103,7 +103,7 @@
 //Detective
 /obj/item/clothing/suit/det_suit
 	name = "trenchcoat"
-	desc = "Универсальный плащ XVIII века. Тот, кто носит это, означает серьезное дело."
+	desc = "Универсальный плащ XVIII века. Его владелец настроен серьёзно."
 	icon_state = "detective"
 	item_state = "det_suit"
 	blood_overlay_type = "coat"
@@ -157,7 +157,7 @@
 //Lawyer
 /obj/item/clothing/suit/toggle/lawyer
 	name = "blue suit jacket"
-	desc = "Яркий пиджак."
+	desc = "Щегольской парадный пиджак."
 	icon_state = "suitjacket_blue"
 	item_state = "suitjacket_blue"
 	blood_overlay_type = "coat"
@@ -167,24 +167,24 @@
 
 /obj/item/clothing/suit/toggle/lawyer/purple
 	name = "purple suit jacket"
-	desc = "Пиджачный пиджак."
+	desc = "Щегольской пиджак."
 	icon_state = "suitjacket_purp"
 	item_state = "suitjacket_purp"
 
 /obj/item/clothing/suit/toggle/lawyer/black
 	name = "black suit jacket"
-	desc = "Профессиональный пиджак."
+	desc = "Деловой пиджак."
 	icon_state = "suitjacket_black"
 	item_state = "ro_suit"
 
 /obj/item/clothing/suit/toggle/lawyer/black/syndie
-	desc = "Яркий пиджак. Подозрительно не имеет тегов и фирменного оформления."
+	desc = "Щегольской пиджак. Подозрительно без ярлыков и логотипов."
 	armor_type = /datum/armor/syndie
 
 //Mime
 /obj/item/clothing/suit/suspenders
 	name = "suspenders"
-	desc = "Они приостанавливают иллюзию игры мимова."
+	desc = "Они поддерживают иллюзию мимской игры."
 	icon = 'icons/obj/clothing/belts.dmi'
 	icon_state = "suspenders"
 	blood_overlay_type = "armor" //it's the less thing that I can put here
@@ -226,7 +226,7 @@
 
 /obj/item/clothing/head/hooded/techpriest
 	name = "techpriest's hood"
-	desc = "Вытяжка для тех, кто ДЕЙСТВИТЕЛЬНО любит свои тостеры."
+	desc = "Капюшон для тех, кто ДЕЙСТВИТЕЛЬНО любит свои тостеры."
 	icon_state = "techpriesthood"
 	item_state = "techpriesthood"
 	body_parts_covered = HEAD

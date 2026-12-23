@@ -46,7 +46,7 @@
 // Cloaks
 /obj/item/clothing/neck/cloak/nri_cape
 	name = "new russian empire cape"
-	desc = "Носили слуги НРИ."
+	desc = "Носят служащие НРИ."
 	icon_state = "nri_cape"
 	item_state = "nri_cape"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/rus/obj_rus.dmi'
@@ -54,7 +54,7 @@
 
 /obj/item/clothing/neck/cloak/nri_cloak
 	name = "new russian empire cloak"
-	desc = "Принадлежит к личному составу и командирам российской дипломатии."
+	desc = "Принадлежит российским дипломатам и командирам."
 	icon_state = "nri_cloak"
 	item_state = "nri_cloak"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/rus/obj_rus.dmi'
@@ -100,12 +100,12 @@
 
 /obj/item/radio/headset/nri/command
 	name = "NRI Command Headset"
-	desc = "Командирская гарнитура, позволяющая громко заткнуться."
+	desc = "Командирская гарнитура, чтобы громко приказывать всем заткнуться."
 	command = TRUE
 
 /obj/item/radio/headset/nri/bowman
 	name = "NRI Bowman Headset"
-	desc = "Усовершенствованная гарнитура зеленого цвета, используемая NRI Military. Защищает ваши уши от светошумовых гранат."
+	desc = "Усовершенствованная зелёная гарнитура военных НРИ. Защищает уши от светошумовых гранат."
 	icon_state = "rus_headset_alt"
 	item_state = "rus_headset_alt"
 	bowman = TRUE
@@ -119,7 +119,7 @@
 // NRI Hardsuit
 /obj/item/clothing/head/helmet/space/hardsuit/ert/alert/nri
 	name = "Ratnik-4 hardsuit helmet"
-	desc = "Останься со мной, Цика!"
+	desc = "Оставайся со мной, сука!"
 	icon_state = "hardsuit0-russian"
 	item_state = "hardsuit0-russian"
 	hardsuit_type = "russiansuit"
@@ -194,7 +194,7 @@
 
 // green webbing
 /obj/item/storage/belt/military/russianweb
-	desc = "Комплект тактических лямок, которые носят бойцы спецназа НРИ."
+	desc = "Тактическая разгрузка бойцов спецназа НРИ."
 	icon_state = "russianweb"
 	item_state = "russianweb"
 

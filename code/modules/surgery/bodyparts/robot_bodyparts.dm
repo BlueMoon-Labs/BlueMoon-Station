@@ -104,7 +104,7 @@
 
 /obj/item/bodypart/chest/robot
 	name = "cyborg torso"
-	desc = "Сильно усиленный корпус, содержащий материнские платы киборгов и место для стандартного аккумулятора."
+	desc = "Сильно укреплённый корпус с логическими платами киборга и местом для стандартного аккумулятора."
 	item_state = "buildpipe"
 	icon = 'icons/mob/augmentation/augments.dmi'
 	flags_1 = CONDUCT_1
@@ -291,7 +291,7 @@
 // Surplus lims
 /obj/item/bodypart/l_arm/robot/surplus
 	name = "surplus prosthetic left arm"
-	desc = "Скелетная роботизированная конечность. Устарело и хрупко, но это все равно лучше, чем ничего."
+	desc = "Скелетная роботизированная конечность. Устаревшая и хрупкая, но всё же лучше, чем ничего."
 	icon = 'icons/mob/augmentation/surplus_augments.dmi'
 	brute_reduction = 0
 	burn_reduction = 0
@@ -301,7 +301,7 @@
 
 /obj/item/bodypart/r_arm/robot/surplus
 	name = "surplus prosthetic right arm"
-	desc = "Скелетная роботизированная конечность. Устарело и хрупко, но это все равно лучше, чем ничего."
+	desc = "Скелетная роботизированная конечность. Устаревшая и хрупкая, но всё же лучше, чем ничего."
 	icon = 'icons/mob/augmentation/surplus_augments.dmi'
 	brute_reduction = 0
 	burn_reduction = 0
@@ -311,7 +311,7 @@
 
 /obj/item/bodypart/l_leg/robot/surplus
 	name = "surplus prosthetic left leg"
-	desc = "Скелетная роботизированная конечность. Устарело и хрупко, но это все равно лучше, чем ничего."
+	desc = "Скелетная роботизированная конечность. Устаревшая и хрупкая, но всё же лучше, чем ничего."
 	icon = 'icons/mob/augmentation/surplus_augments.dmi'
 	brute_reduction = 0
 	burn_reduction = 0
@@ -321,7 +321,7 @@
 
 /obj/item/bodypart/r_leg/robot/surplus
 	name = "surplus prosthetic right leg"
-	desc = "Скелетная роботизированная конечность. Устарело и хрупко, но это все равно лучше, чем ничего."
+	desc = "Скелетная роботизированная конечность. Устаревшая и хрупкая, но всё же лучше, чем ничего."
 	icon = 'icons/mob/augmentation/surplus_augments.dmi'
 	brute_reduction = 0
 	burn_reduction = 0
@@ -332,7 +332,7 @@
 // Upgraded Surplus lims - Better then robotic limbs
 /obj/item/bodypart/l_arm/robot/surplus_upgraded
 	name = "reinforced surplus prosthetic left arm"
-	desc = "Скелетная роботизированная конечность. Этот усилен для обеспечения лучшей защиты и состоит из деталей с большей устойчивостью к внутренним повреждениям."
+	desc = "Скелетная роботизированная конечность. Усилена для лучшей защиты; её детали имеют дополнительные резервы на случай внутренних повреждений."
 	icon = 'icons/mob/augmentation/surplus_augments.dmi'
 	brute_reduction = 3
 	burn_reduction = 2
@@ -342,7 +342,7 @@
 
 /obj/item/bodypart/r_arm/robot/surplus_upgraded
 	name = "reinforced surplus prosthetic right arm"
-	desc = "Скелетная роботизированная конечность. Этот усилен для обеспечения лучшей защиты и состоит из деталей с большей устойчивостью к внутренним повреждениям."
+	desc = "Скелетная роботизированная конечность. Усилена для лучшей защиты; её детали имеют дополнительные резервы на случай внутренних повреждений."
 	icon = 'icons/mob/augmentation/surplus_augments.dmi'
 	brute_reduction = 3
 	burn_reduction = 2
@@ -352,7 +352,7 @@
 
 /obj/item/bodypart/l_leg/robot/surplus_upgraded
 	name = "reinforced surplus prosthetic left leg"
-	desc = "Скелетная роботизированная конечность. Этот усилен для обеспечения лучшей защиты и состоит из деталей с большей устойчивостью к внутренним повреждениям."
+	desc = "Скелетная роботизированная конечность. Усилена для лучшей защиты; её детали имеют дополнительные резервы на случай внутренних повреждений."
 	icon = 'icons/mob/augmentation/surplus_augments.dmi'
 	brute_reduction = 3
 	burn_reduction = 2
@@ -362,7 +362,7 @@
 
 /obj/item/bodypart/r_leg/robot/surplus_upgraded
 	name = "reinforced surplus prosthetic right leg"
-	desc = "Скелетная роботизированная конечность. Этот усилен для обеспечения лучшей защиты и состоит из деталей с большей устойчивостью к внутренним повреждениям."
+	desc = "Скелетная роботизированная конечность. Усилена для лучшей защиты; её детали имеют дополнительные резервы на случай внутренних повреждений."
 	icon = 'icons/mob/augmentation/surplus_augments.dmi'
 	brute_reduction = 3
 	burn_reduction = 2

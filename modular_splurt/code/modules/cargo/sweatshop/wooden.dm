@@ -13,7 +13,7 @@
 
 /obj/item/processed/wood/plank
 	name = "processable wooden plank"
-	desc = "Несколько прочная изысканная доска. Это можно использовать в различных приложениях."
+	desc = "Довольно прочная обработанная доска. Пригодится для самых разных целей."
 	icon_state = "plank"
 	force = 3
 	w_class = WEIGHT_CLASS_HUGE
@@ -30,7 +30,7 @@
 
 /obj/item/processed/wood/block
 	name = "wood block"
-	desc = "Рубленую платформу в деревянный брусок. Его можно использовать для шлифовки на колышках или использовать как самостоятельную основу."
+	desc = "Деревянный брусок, вырубленный из заготовки. Его можно обточить до колышка или использовать как самостоятельную основу."
 	icon_state = "block"
 	force = 2
 	w_class = WEIGHT_CLASS_SMALL
@@ -50,7 +50,7 @@
 
 /obj/item/processed/wood/gluepeg
 	name = "glued wood peg"
-	desc = "Деревянный колышек. Для фиксации использовалась связка клея."
+	desc = "Деревянный колышек, щедро покрытый клеем для крепления."
 	icon_state = "gluepeg"
 	force = 1
 	w_class = WEIGHT_CLASS_TINY
@@ -58,7 +58,7 @@
 
 /obj/item/processed/wood/glueblock
 	name = "glued wood block"
-	desc = "Деревянный блок. Для фиксации использовалась связка клея."
+	desc = "Деревянный брусок, щедро покрытый клеем для крепления."
 	icon_state = "glueblock"
 	force = 2
 	w_class = WEIGHT_CLASS_SMALL
@@ -67,7 +67,7 @@
 //seat
 /obj/item/processed/wood/seat
 	name = "wood seat"
-	desc = "Базовая линия для изготовления сидений. Не так уж и удобно сидеть..."
+	desc = "Основа для изготовления сидений. Сидеть на ней не слишком удобно..."
 	icon_state = "seat"
 	force = 2
 	w_class = WEIGHT_CLASS_SMALL
@@ -98,7 +98,7 @@
 
 /obj/item/processed/wood/stool4
 	name = "bland stool"
-	desc = "Довольно мягкий стул."
+	desc = "Довольно невзрачный табурет."
 	icon_state = "stool4"
 	force = 4
 	w_class = WEIGHT_CLASS_BULKY

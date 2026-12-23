@@ -58,7 +58,7 @@
 
 /obj/item/integrated_circuit/logic/binary/jklatch
 	name = "JK latch"
-	desc = "Эти ворота представляют собой синхронизированную защелку JK."
+	desc = "Этот логический элемент — синхронный JK-триггер."
 	icon_state = "jklatch"
 	inputs = list("J" = IC_PINTYPE_ANY,"K" = IC_PINTYPE_ANY)
 	outputs = list("Q" = IC_PINTYPE_BOOLEAN,"!Q" = IC_PINTYPE_BOOLEAN)
@@ -89,7 +89,7 @@
 
 /obj/item/integrated_circuit/logic/binary/rslatch
 	name = "RS latch"
-	desc = "Этот вентиль представляет собой синхронизированную защелку RS. Если оба R и S верны, его состояние не изменится."
+	desc = "Этот логический элемент — синхронный RS-триггер. Если и R, и S истинны, его состояние не изменится."
 	icon_state = "sr_nor"
 	inputs = list("S" = IC_PINTYPE_ANY,"R" = IC_PINTYPE_ANY)
 	outputs = list("Q" = IC_PINTYPE_BOOLEAN,"!Q" = IC_PINTYPE_BOOLEAN)
@@ -118,7 +118,7 @@
 
 /obj/item/integrated_circuit/logic/binary/gdlatch
 	name = "gated D latch"
-	desc = "Эти ворота представляют собой синхронизированную запираемую D-защелку."
+	desc = "Этот логический элемент — синхронный управляемый D-триггер."
 	icon_state = "gated_d"
 	inputs = list("D" = IC_PINTYPE_ANY,"E" = IC_PINTYPE_ANY)
 	outputs = list("Q" = IC_PINTYPE_BOOLEAN,"!Q" = IC_PINTYPE_BOOLEAN)
@@ -223,7 +223,7 @@
 
 /obj/item/integrated_circuit/logic/unary/not
 	name = "not gate"
-	desc = "Эти ворота инвертируют то, что в них подается."
+	desc = "Этот логический элемент инвертирует входное значение."
 	icon_state = "not"
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
 	activators = list("invert" = IC_PINTYPE_PULSE_IN, "on inverted" = IC_PINTYPE_PULSE_OUT)

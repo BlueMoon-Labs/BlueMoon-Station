@@ -44,7 +44,7 @@
 
 /obj/item/ammo_casing/c46x30mm/rubber
 	name = "4.6x30mm rubberbullet casing"
-	desc = "Резиновая гильза от пули размером 4,6х30 мм."
+	desc = "Патрон 4,6х30 мм с резиновой пулей."
 	caliber = "4.6x30mm"
 	projectile_type = /obj/item/projectile/bullet/c46x30mm/rubber
 	harmful = FALSE
@@ -117,7 +117,7 @@
 
 /obj/item/ammo_casing/caseless/flechettes
 	name = "flechette (serrated)"
-	desc = "Зазубренное стрело, изготовленное из специального сплава, способное резко деформироваться при проникновении в человеческую плоть."
+	desc = "Зазубренная игла из специального сплава, рассчитанного на сильную деформацию при проникновении в человеческую плоть."
 	projectile_type = /obj/item/projectile/bullet/cflechettes
 	caliber = "flechette"
 	throwforce = 2
@@ -143,7 +143,7 @@
 
 /obj/item/gun/ballistic/automatic/flechette
 	name = "\improper CX Flechette Launcher"
-	desc = "Пистолет-пулемет с иглой и нетрадиционной рамкой булл-пап."
+	desc = "Пистолет-пулемёт, стреляющий иглами, с необычной компоновкой булл-пап."
 	icon = 'modular_citadel/icons/obj/guns/cit_guns.dmi'
 	icon_state = "flechettegun"
 	item_state = "gun"
@@ -183,7 +183,7 @@
 
 /obj/item/ammo_casing/caseless/flechetteshredder
 	name = "flechette (shredder)"
-	desc = "Зубчатое лезвие из специального сплава, образующее монофильную кромку."
+	desc = "Зазубренная игла из специального сплава, образующего мономолекулярную кромку."
 	projectile_type = /obj/item/projectile/bullet/cflechetteshredder
 
 /obj/item/ammo_box/magazine/flechette/shredder
@@ -193,7 +193,7 @@
 
 /obj/item/gun/ballistic/automatic/flechette/shredder
 	name = "\improper CX Shredder"
-	desc = "Пистолет-пулемет с иглами, изготовленный из сверхлегкого углепластика, оптимизированный для стрельбы зазубренными мононитями."
+	desc = "Пистолет-пулемёт из сверхлёгкого углепластика, оптимизированный для стрельбы зазубренными иглами с мономолекулярной кромкой."
 	w_class = WEIGHT_CLASS_SMALL
 	spread = 15
 	recoil = 0.1

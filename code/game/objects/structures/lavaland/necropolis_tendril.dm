@@ -1,7 +1,7 @@
 //Necropolis Tendrils, which spawn lavaland monsters and break into a chasm when killed
 /obj/structure/spawner/lavaland
 	name = "necropolis tendril"
-	desc = "Мерзкий завиток коррупции, берущий свое начало глубоко под землей. Из него вылезают ужасные монстры."
+	desc = "Мерзкий отросток скверны, уходящий глубоко под землю. Из него потоком лезут ужасные чудовища."
 
 	icon = 'icons/mob/nest.dmi'
 	icon_state = "tendril"
@@ -70,7 +70,7 @@ GLOBAL_LIST_INIT(tendrils, list())
 
 /obj/effect/collapse
 	name = "collapsing necropolis tendril"
-	desc = "Получите ясность!"
+	desc = "Прочь с дороги!"
 	layer = TABLE_LAYER
 	icon = 'icons/mob/nest.dmi'
 	icon_state = "tendril"

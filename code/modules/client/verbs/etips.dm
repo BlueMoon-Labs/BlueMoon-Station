@@ -1,6 +1,6 @@
 /client/verb/toggle_tips()
 	set name = "Toggle examine tooltips"
-	set desc = "Переключает проверку всплывающих подсказок при наведении курсора мыши"
+	set desc = "Включает или отключает подсказки с описанием при наведении курсора"
 	set category = "Preferences.Game"
 
 	prefs.enable_tips = !prefs.enable_tips
@@ -9,7 +9,7 @@
 
 /client/verb/change_tip_delay()
 	set name = "Set examine tooltip delay"
-	set desc = "Устанавливает задержку в миллисекундах перед появлением всплывающих подсказок проверки."
+	set desc = "Задаёт задержку в миллисекундах перед появлением подсказок с описанием."
 	set category = "Preferences.Game"
 
 	var/indelay = stripped_input(usr, "Enter the tooltip delay in milliseconds (default: 500)", "Enter tooltip delay", "", 10)

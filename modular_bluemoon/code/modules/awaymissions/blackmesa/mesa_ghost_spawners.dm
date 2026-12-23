@@ -120,7 +120,7 @@
 /obj/item/card/id/away/mesasci
 	name = "Black mesa scientist"
 	assignment = "Black mesa scientist"
-	desc = "Карта доступа, предназначенная для \", научной группы \". О вас практически сразу забывают, когда дело доходит до лаборатории."
+	desc = "Карта доступа для \"научной группы\". Когда речь заходит о лаборатории, о вас почти сразу забывают."
 	access = list(ACCESS_ROBOTICS, ACCESS_AWAY_GENERAL, ACCESS_WEAPONS)
 
 //охрана
@@ -150,7 +150,7 @@
 /obj/item/card/id/away/mesasec
 	name = "Black mesa security id card"
 	assignment = "Black mesa security guard"
-	desc = "Карта доступа, предназначенная для членов службы безопасности \"\". Всем нужно твое оружие, партнер. Угу."
+	desc = "Карта доступа для \"сотрудников службы безопасности\". Всем нужны твои пушки, напарник. Йи-ха!"
 	access = list(ACCESS_AWAY_GENERAL, ACCESS_BRIG, ACCESS_WEAPONS, ACCESS_SEC_DOORS, ACCESS_SECURITY)
 
 //одежда?
@@ -211,7 +211,7 @@
 /obj/item/card/id/away/mesadirector
 	name = "Black mesa sector H director id card"
 	assignment = "Black mesa sector H director"
-	desc = "Карта доступа, предназначенная для \", директора сектора H \". Весь объект отвечает за вас. Или, по крайней мере, так оно и было."
+	desc = "Карта доступа для \"директора сектора H\". Весь комплекс подчиняется вам. Или, по крайней мере, подчинялся."
 	access = list(ACCESS_AWAY_GENERAL, ACCESS_SEC_DOORS, ACCESS_SECURITY, ACCESS_BRIG, ACCESS_ROBOTICS, ACCESS_AWAY_GENERAL, ACCESS_WEAPONS, ACCESS_RD)
 
 

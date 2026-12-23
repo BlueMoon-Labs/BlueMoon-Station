@@ -79,7 +79,7 @@ GLOBAL_LIST_EMPTY_TYPED(transmitters, /obj/structure/transmitter)
 	name = "rotary telephone"
 	icon = 'modular_bluemoon/icons/obj/structures/phone.dmi'
 	icon_state = "rotary_phone"
-	desc = "Пластина для пальцев немного жестковата."
+	desc = "Диск набора номера немного туговат."
 	anchored = TRUE
 	layer = OBJ_LAYER + 0.01
 	pass_flags = PASSTABLE

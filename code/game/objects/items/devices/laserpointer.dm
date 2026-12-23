@@ -1,6 +1,6 @@
 /obj/item/laser_pointer
 	name = "laser pointer"
-	desc = "Не свети ему в глаза!"
+	desc = "Не светите себе в глаза!"
 	icon = 'icons/obj/device.dmi'
 	icon_state = "pointer"
 	item_state = "pen"

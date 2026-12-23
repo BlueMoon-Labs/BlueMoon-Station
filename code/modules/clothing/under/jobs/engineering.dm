@@ -28,7 +28,7 @@
 
 /obj/item/clothing/under/rank/engineering/atmospheric_technician/skirt
 	name = "atmospheric technician's jumpskirt"
-	desc = "Это юбка-комбинезон, который носят атмосферники."
+	desc = "Юбка-комбинезон, которую носят атмосферники."
 	icon_state = "atmos_skirt"
 	item_state = "atmos_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -57,7 +57,7 @@
 
 /obj/item/clothing/under/rank/engineering/engineer/util
 	name = "engineering utility uniform"
-	desc = "коммунальный комбинезон для инженерного персонала"
+	desc = "рабочий комбинезон для инженерного персонала"
 	icon_state = "utileng"
 	item_state = "utileng"
 	can_adjust = FALSE

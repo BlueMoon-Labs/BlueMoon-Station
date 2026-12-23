@@ -12,7 +12,7 @@
 
 /obj/item/microfusion_cell_attachment/overcapacity
 	name = "overcapacity microfusion cell attachment"
-	desc = "Вспомогательный конденсатор, увеличивающий емкость микроячейки на 20%."
+	desc = "Вспомогательный конденсатор, увеличивающий ёмкость микрофузионной энергоячейки на 20%."
 	icon_state = "attachment_overcapacity"
 	overlay_state = "microfusion_overcapacity"
 	var/added_capacity = 0
@@ -40,7 +40,7 @@
 
 /obj/item/microfusion_cell_attachment/selfcharging
 	name = "self-charging microfusion cell attachment"
-	desc = "Обеспечивает струйный заряд, пока аккумулятор установлен в винтовке. Без стабилизатора возможна утечка радиации."
+	desc = "Обеспечивает медленную подзарядку, пока энергоячейка установлена в винтовке. Без стабилизатора возможна утечка радиации."
 	icon_state = "attachment_selfcharge"
 	overlay_state = "microfusion_selfcharge"
 

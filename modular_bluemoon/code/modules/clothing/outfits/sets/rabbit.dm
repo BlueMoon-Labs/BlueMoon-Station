@@ -3,7 +3,7 @@
 // Униформа
 /obj/item/clothing/under/suit/lobotomy/rabbit
 	name = "\improper r-corp uniform"
-	desc = "Черная униформа с оранжевой полосой, которую носят наемники корпуса R."
+	desc = "Чёрная униформа с оранжевой полосой, которую носят наёмники корпорации R."
 	armor_type = /datum/armor/rabbit
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniforms.dmi'
@@ -12,7 +12,7 @@
 
 /obj/item/clothing/under/suit/lobotomy/rabbit/officer
 	name = "\improper officer's uniform"
-	desc = "Черная униформа с оранжевой полосой, которую носят лейтенанты корпуса Р. Таблички рангов здесь бронзовые."
+	desc = "Чёрная униформа с оранжевой полосой, которую носят лейтенанты корпорации R. Знаки различия на ней бронзовые."
 	icon_state = "rabbitofficer"
 
 // Шлем
@@ -37,7 +37,7 @@
 	. = ..()
 	icon_state = pick("rabbit_grunt", "rabbit_grunt_one", "rabbit_grunt_two", "rabbit_grunt_three")
 	if(prob(1))
-		desc = "Я весь внимание, честно."
+		desc = "Я слушаю во все уши, честно."
 		mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/large-worn-icons/32x64/head.dmi'
 		icon_state = "rabbit_grunt_four"
 
@@ -45,7 +45,7 @@
 // Верхняя одежда
 /obj/item/clothing/suit/armor/ego_gear/rabbit
 	name = "\improper rabbit team command suit"
-	desc = "Бронированный боевой костюм, который носят командиры 4-го ранга пехоты R-Corporation. Оранжевый плащ обозначает звание «капитан» и является маяком для пехоты."
+	desc = "Бронированный боевой костюм командиров пехоты 4-й стаи корпорации R. Оранжевый плащ обозначает звание «капитан» и служит ориентиром для пехоты."
 	icon = 'modular_bluemoon/icons/obj/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/suit.dmi'
 	icon_state = "rabbit"
@@ -54,6 +54,6 @@
 
 /obj/item/clothing/suit/armor/ego_gear/rabbit/grunts
 	name = "\improper rabbit suppressive suit"
-	desc = "Бронированный боевой костюм, который носят ударники легкой пехоты R-Corporation. Накидка длинная, но материал хорошо улавливает шрапнель."
+	desc = "Бронированный боевой костюм штурмовиков лёгкой пехоты корпорации R. Плащ длинный, зато его материал хорошо задерживает осколки."
 	icon_state = "rabbit_grunt"
 	armor_type = /datum/armor/rabbit_gear

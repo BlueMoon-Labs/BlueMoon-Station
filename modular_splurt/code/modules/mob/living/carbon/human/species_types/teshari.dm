@@ -145,7 +145,7 @@
 
 /mob/living/carbon/human/proc/hide()
 	set name = "Hide"
-	set desc = "Позволяет скрываться под столами или определенными элементами. Включено или выключено."
+	set desc = "Позволяет прятаться под столами или некоторыми предметами. Повторное нажатие отключает скрытность."
 	set category = "Abilities"
 
 	if(stat == DEAD || restrained() || buckled|| has_buckled_mobs())

@@ -175,7 +175,7 @@
 
 /obj/item/organ/heart/decayed_heart
 	name = "rotten heart"
-	desc = "Гниющая масса извращенных внутренностей."
+	desc = "Гниющая масса перекрученных внутренностей."
 	organ_flags = ORGAN_EXTERNAL
 
 	low_threshold_passed = "<span class='info'>Something forgotten weakens within your chest.</span>"

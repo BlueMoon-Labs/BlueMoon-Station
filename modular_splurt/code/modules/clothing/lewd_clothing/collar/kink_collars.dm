@@ -28,7 +28,7 @@
 //Collar stuff
 /obj/item/clothing/neck/mind_collar
 	name = "mind collar"
-	desc = "Плотный воротник. По бокам у него есть странные высокотехнологичные излучатели."
+	desc = "Тугой ошейник. По бокам у него странные высокотехнологичные излучатели."
 	icon = 'modular_splurt/icons/obj/clothing/lewd_clothes/neck/lewd_neck.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/lewd_clothing/neck/lewd_neck.dmi'
 	icon_state = "mindcollar"

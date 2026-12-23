@@ -525,7 +525,7 @@ GLOBAL_LIST_INIT(sand_recipes, list(\
 
 /obj/item/coin/antagtoken
 	name = "antag token"
-	desc = "Новинка, которая помогает сердцу узнать то, что не могут доказать веские доказательства."
+	desc = "Сувенирная монета, помогающая сердцу узнать то, чего не доказать даже самыми вескими уликами."
 	icon_state = "coin_valid"
 	custom_materials = list(/datum/material/plastic = 400)
 	sideslist = list("valid", "salad")
@@ -541,7 +541,7 @@ GLOBAL_LIST_INIT(sand_recipes, list(\
 
 /obj/item/coin/gold/debug
 	custom_materials = list(/datum/material/gold = 400)
-	desc = "Если вы каким-то образом получили это, знайте, что это запылит вас. Почти наверняка."
+	desc = "Если вы каким-то образом это раздобыли, учтите: эта монета обратит вас в прах. Почти наверняка."
 
 /obj/item/coin/gold/debug/after_coin_flip_success(mob/user)
 	SSeconomy.fire()

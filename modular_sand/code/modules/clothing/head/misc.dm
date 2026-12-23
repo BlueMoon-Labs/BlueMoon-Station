@@ -1,6 +1,6 @@
 /obj/item/clothing/head/slouch_hat
 	name = "Slouch hat"
-	desc = "Кепка австралийских военных с поднятой одной стороной... Слегка пахнет кенгуру."
+	desc = "Широкополая шляпа австралийских военных с одной загнутой стороной... Слегка пахнет кенгуру."
 	icon = 'modular_sand/icons/obj/clothing/hats.dmi'
 	icon_state = "slouch"
 	item_state = "slouch"
@@ -9,7 +9,7 @@
 
 /obj/item/clothing/head/lawdog
 	name = "Law dog"
-	desc = "Шляпа носителей закона Старого Запада, таких как Басс Ривз и Уятт Эрп."
+	desc = "Шляпа служителей закона Дикого Запада, таких как Басс Ривз и Уайетт Эрп."
 	icon = 'modular_sand/icons/obj/clothing/hats.dmi'
 	icon_state = "lawdog"
 	item_state = "lawdog"
@@ -18,7 +18,7 @@
 
 /obj/item/clothing/head/gunfighter
 	name = "Gun fighter"
-	desc = "Один чертов ублюдок носит эту шляпу на голове... с лентой на шляпе, сделанной из гильз, люди могут сказать вам, что это серьезный бизнес."
+	desc = "Эту шляпу носит тот ещё ублюдок... По ленте из патронных гильз сразу ясно: с вами шутки плохи."
 	icon = 'modular_sand/icons/obj/clothing/hats.dmi'
 	icon_state = "gunfighter"
 	item_state = "gunfighter"

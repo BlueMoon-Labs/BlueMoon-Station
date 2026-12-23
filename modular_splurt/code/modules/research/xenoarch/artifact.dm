@@ -40,7 +40,7 @@
 
 /obj/item/ancientartifact/faunafossil
 	name = "fauna fossil"
-	desc = "Это окаменелость животного... кажется мертвым."
+	desc = "Окаменелость животного... похоже, оно мертво."
 
 /obj/item/ancientartifact/faunafossil/Initialize()
 	icon_state = pick(list("bone1","bone2","bone3","bone4","bone5","bone6"))
@@ -59,7 +59,7 @@
 
 /obj/item/ancientartifact/florafossil
 	name = "flora fossil"
-	desc = "Это окаменелость растения... кажется мертвым."
+	desc = "Окаменелость растения... похоже, оно мертво."
 
 /obj/item/ancientartifact/florafossil/Initialize()
 	icon_state = pick(list("plant1","plant2","plant3","plant4","plant5","plant6"))

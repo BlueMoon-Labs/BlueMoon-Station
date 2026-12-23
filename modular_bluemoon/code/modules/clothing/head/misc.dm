@@ -100,7 +100,7 @@
 
 /obj/item/clothing/head/lily_crown
 	name = "lily crown"
-	desc = "Листовая цветочная крона с гроздью крупных белых лилий спереди."
+	desc = "Венок из листьев с пучком крупных белых лилий спереди."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
 	icon_state = "lily_crown"
@@ -108,7 +108,7 @@
 
 /obj/item/clothing/head/geranium_crown
 	name = "geranium crown"
-	desc = "Цветочная корона из массива насыщенно-фиолетовой герани."
+	desc = "Цветочный венок из множества гераней насыщенного фиолетового цвета."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
 	icon_state = "geranium_crown"

@@ -18,7 +18,7 @@
 /obj/item/reagent_containers/food/snacks/grown/shand
 	seed = /obj/item/seeds/shand
 	name = "shand"
-	desc = "Это маленький кусочек руки."
+	desc = "Это маленький кусочек шенда."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/harvests.dmi'
 	icon_state = "shand"
 	filling_color = "#FF4500"

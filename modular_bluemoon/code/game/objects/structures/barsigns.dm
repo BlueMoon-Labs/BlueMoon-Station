@@ -10,32 +10,32 @@
 /datum/barsign/thebark
 	name = "The Bark"
 	icon = "thebark"
-	desc = "Бар по выбору Йена."
+	desc = "Любимый бар Иана."
 
 /datum/barsign/harmbaton
 	name = "The Harmbaton"
 	icon = "theharmbaton"
-	desc = "Отличный обед как для сотрудников службы безопасности, так и для помощников."
+	desc = "Отличное место для обеда как для сотрудников службы безопасности, так и для ассистентов."
 
 /datum/barsign/thesingulo
 	name = "The Singulo"
 	icon = "thesingulo"
-	desc = "Куда идут люди, которых предпочли бы не называть по имени."
+	desc = "Сюда приходят те, кто предпочитает, чтобы их не называли по имени."
 
 /datum/barsign/thedrunkcarp
 	name = "The Drunk Carp"
 	icon = "thedrunkcarp"
-	desc = "Не пейте и не плавайте."
+	desc = "Не плавайте пьяными."
 
 /datum/barsign/scotchservinwill
 	name = "Scotch Servin Willy's"
 	icon = "scotchservinwill"
-	desc = "Вилли определенно поднялся в мире от клоуна до бармена."
+	desc = "Вилли определённо пошёл в гору: из клоуна — в бармены."
 
 /datum/barsign/officerbeersky
 	name = "Officer Beersky's"
 	icon = "officerbeersky"
-	desc = "Мужик, съешь донг, эти напитки великолепны."
+	desc = "Мужик, да хуй сожри, эти напитки великолепны."
 
 /datum/barsign/thecavern
 	name = "The Cavern"
@@ -55,12 +55,12 @@
 /datum/barsign/thegreytide
 	name = "The Grey Tide"
 	icon = "thegreytide"
-	desc = "Откажитесь от инструментов и наслаждайтесь ленивым пивом!"
+	desc = "Хватит колотить всех ящиком для инструментов — расслабьтесь с кружкой пива!"
 
 /datum/barsign/honkednloaded
 	name = "Honked 'n' Loaded"
 	icon = "honkednloaded"
-	desc = "Посигнальте."
+	desc = "Хонк."
 
 /datum/barsign/thenest
 	name = "The Nest"
@@ -75,7 +75,7 @@
 /datum/barsign/theadminbus
 	name = "The Adminbus"
 	icon = "theadminbus"
-	desc = "Заведение, которое посещают преимущественно космические судьи. Его не бомбят так сильно, как судебные слушания."
+	desc = "Заведение, которое посещают преимущественно космические судьи. Его взрывают куда реже, чем судебные заседания."
 
 /datum/barsign/oldcockinn
 	name = "The Old Cock Inn"
@@ -90,42 +90,42 @@
 /datum/barsign/robustacafe
 	name = "The Robusta Cafe"
 	icon = "robustacafe"
-	desc = "Обладатель рекорда «Самые смертоносные бои в барах» в течение 5 лет без каких-либо сомнений."
+	desc = "Обладатель рекорда «Самые смертоносные барные драки», который уже 5 лет никто не может побить."
 
 /datum/barsign/emergencyrumparty
 	name = "The Emergency Rum Party"
 	icon = "emergencyrumparty"
-	desc = "Недавно получила повторную лицензию после длительного закрытия."
+	desc = "Недавно вновь получило лицензию после длительного закрытия."
 
 /datum/barsign/combocafe
 	name = "The Combo Cafe"
 	icon = "combocafe"
-	desc = "Известные во всей системе своими совершенно некреативными сочетаниями напитков."
+	desc = "Известно во всей системе своими совершенно неоригинальными сочетаниями напитков."
 
 /datum/barsign/vladssaladbar
 	name = "Vlad's Salad Bar"
 	icon = "vladssaladbar"
-	desc = "Под новым руководством. Влад всегда был слишком доволен этим дробовиком."
+	desc = "Под новым руководством. Влад всегда слишком охотно пускал в ход свой дробовик."
 
 /datum/barsign/theshaken
 	name = "The Shaken"
 	icon = "theshaken"
-	desc = "В этом заведении не подают смешанные напитки."
+	desc = "В этом заведении напитки взбалтывают, а не размешивают."
 
 /datum/barsign/thealenath
 	name = "The Ale' Nath"
 	icon = "thealenath"
-	desc = "Хорошо, приятель. Я думаю, у вас был ЭИ НАТХ. Пора брать такси."
+	desc = "Всё, приятель. Думаю, тебе уже ЭЙ НАТХватит. Пора вызывать такси."
 
 /datum/barsign/thealohasnackbar
 	name = "The Aloha Snackbar"
 	icon = "alohasnackbar"
-	desc = "Со вкусом, безобидная вывеска тики-бара."
+	desc = "Безобидная вывеска тики-бара, выполненная со вкусом."
 
 /datum/barsign/thenet
 	name = "The Net"
 	icon = "thenet"
-	desc = "Кажется, ты просто увлекся этим на несколько часов."
+	desc = "В этой сети можно зависнуть на несколько часов."
 
 /datum/barsign/maidcafe
 	name = "Maid Cafe"
@@ -166,7 +166,7 @@
 /datum/barsign/limbo
 	name = "The Limbo"
 	icon = "limbo"
-	desc = "Популярное прибежище заблудших душ. Подсветка настроения просто убийственная!"
+	desc = "Популярное прибежище заблудших душ. Атмосферная подсветка просто убийственная!"
 
 /datum/barsign/meadbay
 	name = "Meadbay"
@@ -179,7 +179,7 @@
 /datum/barsign/theclownshead
 	name = "The Clown's Head"
 	icon = "theclownshead"
-	desc = "Дом Хедди, сигналящей головы клоуна!"
+	desc = "Дом Хедди, хонкающей клоунской головы!"
 
 /datum/barsign/theorchard
 	name = "The Orchard"
@@ -188,12 +188,12 @@
 /datum/barsign/thesaucyclown
 	name = "The Saucy Clown"
 	icon = "thesaucyclown"
-	desc = "Известное место сбора ежегодных ритуалов ухаживания клоунов."
+	desc = "Известное место проведения ежегодных брачных ритуалов клоунов."
 
 /datum/barsign/thedamnwall
 	name = "The Damn Wall"
 	icon = "thedamnwall"
-	desc = "Когда вы стоите у стены, лучше всего, чтобы рядом с вами были крепкие друзья и крепкая выпивка."
+	desc = "Когда вас прижали к стенке, лучше всего иметь рядом крепких друзей и крепкую выпивку."
 
 /datum/barsign/whiskeyimplant
 	name = "Whiskey Implant"
@@ -214,7 +214,7 @@
 /datum/barsign/maltesefalconmk2
 	name = "Maltese Falcon MK2"
 	icon = "maltesefalconmk2"
-	desc = "«Мальтийский сокол» второй отметки, теперь сваренный вкрутую."
+	desc = "«Мальтийский сокол», версия вторая — теперь ещё круче сварен."
 
 /datum/barsign/thecavernmk2
 	name = "The Cavern MK2"
@@ -273,7 +273,7 @@
 /datum/barsign/the_hive
 	name = "The Hive"
 	icon = "thehive"
-	desc = "Заходите за сладкими напитками! Не известен тем, что подает сочные напитки."
+	desc = "Залетайте за сладкими напитками! Приторных коктейлей здесь не подают."
 
 /datum/barsign/cantina
 	name = "Chalmun's Cantina"
@@ -288,17 +288,17 @@
 /datum/barsign/timeofeve
 	name = "The Time of Eve"
 	icon = "thetimeofeve"
-	desc = "Винтажные напитки от 2453!."
+	desc = "Винтажные напитки из 2453 года!"
 
 /datum/barsign/spaceasshole
 	name = "Space Asshole"
 	icon = "spaceasshole"
-	desc = "Открыт с 2125 года. С тех пор мало что изменилось; инженеры до сих пор выпускают сингуло, а проклятые шахтеры по-прежнему с большей вероятностью уткнутся лицом в то, что доставляют руду."
+	desc = "Открыт с 2125 года. С тех пор мало что изменилось: инженеры всё так же выпускают сингуло, а чёртовы шахтёры скорее проломят вам лицо, чем доставят руду."
 
 /datum/barsign/birdcage
 	name = "The Bird Cage"
 	icon = "birdcage"
-	desc = "Каркать."
+	desc = "Кар."
 
 /datum/barsign/narsie
 	name = "Narsie Bistro"
@@ -318,7 +318,7 @@
 /datum/barsign/toolboxtavern
 	name = "Toolbox Tavern"
 	icon = "toolboxtavern"
-	desc = "Бесплатное проживание за каждую купленную отвертку!"
+	desc = "Бесплатный ночлег за каждую купленную «Отвёртку»!"
 
 /datum/barsign/blueoyster
 	name = "The Blue Oyster"
@@ -328,7 +328,7 @@
 /datum/barsign/foreign
 	name = "Foreign Food Sign"
 	icon = "foreign"
-	desc = "Вывеска, написанная на каком-то мертвом языке, рекламирующая какую-то неописуемую иностранную еду."
+	desc = "Вывеска на каком-то мёртвом языке, рекламирующая какую-то непримечательную иностранную еду."
 
 /datum/barsign/commie
 	name = "Prole's Preferred"
@@ -343,7 +343,7 @@
 /datum/barsign/sociallubricator
 	name = "The Social Lubricator"
 	icon = "sociallubricator"
-	desc = "Идеальная вещь, которая поможет вам понравиться людям, которых вы ненавидите."
+	desc = "Идеальный способ проникнуться симпатией к людям, которых вы ненавидите."
 
 /datum/barsign/chemlab
 	name = "The Chem Lab"
@@ -353,7 +353,7 @@
 /datum/barsign/mime
 	name = "Moonshine Mime"
 	icon = "mime"
-	desc = "Тихо, не шевелится."
+	desc = "Бесшумно, не размешивая."
 
 /datum/barsign/clown
 	name = "Honking Clown"

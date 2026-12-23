@@ -23,25 +23,25 @@
 /obj/item/mecha_parts/part/savannah_ivanov_left_arm
 	icon = 'modular_splurt/icons/mecha/mech_construct.dmi'
 	name="\improper Savannah-Ivanov left arm"
-	desc="Левая рука Саванны-Иванова. Скрытая конструкция ракеты на запястьях."
+	desc="Левая рука Саванны-Иванова. В запястье скрыт фабрикатор ракет."
 	icon_state = "savannah_ivanov_l_arm"
 
 /obj/item/mecha_parts/part/savannah_ivanov_right_arm
 	icon = 'modular_splurt/icons/mecha/mech_construct.dmi'
 	name="\improper Savannah-Ivanov right arm"
-	desc="Левая рука Саванны-Иванова. Скрытая конструкция ракеты на запястьях."
+	desc="Правая рука Саванны-Иванова. В запястье скрыт фабрикатор ракет."
 	icon_state = "savannah_ivanov_r_arm"
 
 /obj/item/mecha_parts/part/savannah_ivanov_left_leg
 	icon = 'modular_splurt/icons/mecha/mech_construct.dmi'
 	name="\improper Savannah-Ivanov left leg"
-	desc="Левая нога Саванны-Иванова. При производстве они были рассчитаны на перевозку более двух пассажиров, поэтому была добавлена ​​функция прыжка, чтобы не тратить зря потенциал."
+	desc="Левая нога Саванны-Иванова. Изначально эти ноги рассчитывались на перевозку более двух пассажиров, поэтому их запас мощности решили использовать для прыжков."
 	icon_state = "savannah_ivanov_l_leg"
 
 /obj/item/mecha_parts/part/savannah_ivanov_right_leg
 	icon = 'modular_splurt/icons/mecha/mech_construct.dmi'
 	name="\improper Savannah-Ivanov right leg"
-	desc="Левая нога Саванны-Иванова. При производстве они были рассчитаны на перевозку более двух пассажиров, поэтому была добавлена ​​функция прыжка, чтобы не тратить зря потенциал."
+	desc="Правая нога Саванны-Иванова. Изначально эти ноги рассчитывались на перевозку более двух пассажиров, поэтому их запас мощности решили использовать для прыжков."
 	icon_state = "savannah_ivanov_r_leg"
 
 /obj/item/mecha_parts/part/savannah_ivanov_armor

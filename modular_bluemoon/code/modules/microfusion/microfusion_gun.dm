@@ -1,7 +1,7 @@
 // MCR-01 and its assets are ported from NovaSector before PR #561.
 /obj/item/gun/microfusion
 	name = "microfusion rifle"
-	desc = "Модульная энергетическая винтовка от Micron Control Systems. Сменный фазовый излучатель и микроячейка питают лазерные болты."
+	desc = "Модульная энергетическая винтовка от Micron Control Systems. Сменный фазовый излучатель и микрофузионная энергоячейка обеспечивают стрельбу лазерными импульсами."
 	icon = 'modular_bluemoon/code/modules/microfusion/icons/microfusion_gun40x32.dmi'
 	icon_state = "mcr01"
 	item_state = "mcr01"
@@ -27,7 +27,7 @@
 
 /obj/item/gun/microfusion/mcr01
 	name = "MCR-01"
-	desc = "Передовое модульное энергетическое оружие производства Micron Control Systems. Он стреляет отдельными болтами, а не непрерывным лучом, и его можно настроить с помощью взаимозаменяемых деталей."
+	desc = "Передовое модульное энергетическое оружие производства Micron Control Systems. Стреляет отдельными импульсами, а не непрерывным лучом, и настраивается с помощью сменных деталей."
 
 /obj/item/gun/microfusion/mcr01/nanotrasen
 	name = "MCR-01 (Nanotrasen)"
@@ -39,7 +39,7 @@
 
 /obj/item/gun/microfusion/mcr01/disabler
 	name = "MCR-01 Disabler"
-	desc = "Бриговая медицинская служебная винтовка со встроенным дизейблерным модулем. Его фазовый регулятор допускает только нелетальные конфигурации."
+	desc = "Табельная винтовка врача брига с установленным дизейблерным модулем. Её фазовый контроллер допускает только нелетальные конфигурации."
 	starting_attachments = list(/obj/item/microfusion_gun_attachment/barrel/disabler)
 
 /obj/item/gun/microfusion/mcr01/disabler/can_shoot()
@@ -58,7 +58,7 @@
 
 /obj/item/gun/microfusion/mcr01/advanced/vanguard_sniper
 	name = "Vanguard MCR-01 Lance"
-	desc = "Стрелковый вариант MCR-01 для экспедиций «Авангард». Его лафет Lance и оптический прицел подходят для ведения боя на дальних дистанциях за счет более высокого энергопотребления и меньшей скорострельности."
+	desc = "Марксманский вариант MCR-01 для экспедиций «Авангард». Модуль Lance и оптический прицел подходят для дальнего боя ценой повышенного энергопотребления и пониженной скорострельности."
 	pin = /obj/item/firing_pin/explorer
 	starting_attachments = list(
 		/obj/item/microfusion_gun_attachment/barrel/lance,

@@ -55,7 +55,7 @@
 
 /obj/item/ammo_casing/a556
 	name = "5.56mm bullet casing"
-	desc = "Гильза от пули 5,56 мм."
+	desc = "Патрон калибра 5,56 мм."
 	caliber = "a556"
 	projectile_type = /obj/item/projectile/bullet/a556
 	can_be_printed = TRUE

@@ -92,7 +92,7 @@
 
 /obj/item/ammo_box/magazine/rrcmag
 	name = "RRC Shotgun 8-shells Magazine"
-	desc = "Магазин для дробовика RRC, почему бы просто не сделать внутренний, как у других дробовиков? 'Потому что нет."
+	desc = "Магазин для дробовика RRC. Почему бы не сделать несъёмный, как у других дробовиков? Да потому."
 	icon = 'modular_splurt/icons/obj/ammo.dmi'
 	icon_state = "rrcmag"
 	ammo_type = /obj/item/ammo_casing/shotgun/buckshot
@@ -165,7 +165,7 @@
 
 /obj/item/ammo_box/magazine/smg22
 	name = "FTU SMG magazine (.22)"
-	desc = "Магазин для ФТУ-ПП."
+	desc = "Магазин для пистолета-пулемёта FTU."
 	icon = 'modular_splurt/icons/obj/ammo.dmi'
 	icon_state = "smg22"
 	ammo_type = /obj/item/ammo_casing/c22lr

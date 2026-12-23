@@ -42,7 +42,7 @@
 //Station blueprints!!!
 /obj/item/areaeditor/blueprints
 	name = "station blueprints"
-	desc = "Чертежи станции. На нем есть штамп \"Classified\" и несколько пятен кофе."
+	desc = "Чертежи станции. На них штамп \"Секретно\" и несколько кофейных пятен."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "blueprints"
 	fluffnotice = "Property of Nanotrasen. For heads of staff only. Store in high-secure storage."

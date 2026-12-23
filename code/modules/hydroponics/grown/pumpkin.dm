@@ -19,7 +19,7 @@
 /obj/item/reagent_containers/food/snacks/grown/pumpkin
 	seed = /obj/item/seeds/pumpkin
 	name = "pumpkin"
-	desc = "Он большой и страшный."
+	desc = "Она большая и страшная."
 	icon_state = "pumpkin"
 	filling_color = "#FFA500"
 	bitesize_mod = 2
@@ -39,7 +39,7 @@
 // Blumpkin
 /obj/item/seeds/pumpkin/blumpkin
 	name = "pack of blumpkin seeds"
-	desc = "Из этих семян вырастают лозы."
+	desc = "Из этих семян вырастают лозы синей тыквы."
 	icon_state = "seed-blumpkin"
 	species = "blumpkin"
 	plantname = "Blumpkin Vines"

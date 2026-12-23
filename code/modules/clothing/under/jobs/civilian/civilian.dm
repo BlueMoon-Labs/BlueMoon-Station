@@ -1,12 +1,12 @@
 /obj/item/clothing/under/rank/civilian/bartender
-	desc = "Похоже, ему не помешало бы больше чутья."
+	desc = "Кажется, ему не помешало бы больше украшений."
 	name = "bartender's uniform"
 	icon_state = "barman"
 	item_state = "bar_suit"
 	alt_covers_chest = TRUE
 
 /obj/item/clothing/under/rank/civilian/bartender/purple
-	desc = "Похоже, у него много таланта!"
+	desc = "Кажется, на нём полно украшений!"
 	name = "purple bartender's uniform"
 	icon_state = "purplebartender"
 	item_state = "purplebartender"
@@ -16,7 +16,7 @@
 
 /obj/item/clothing/under/rank/civilian/bartender/skirt
 	name = "bartender's skirt"
-	desc = "Похоже, ему не помешало бы больше чутья."
+	desc = "Кажется, ему не помешало бы больше украшений."
 	icon_state = "barman_skirt"
 	item_state = "bar_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -186,14 +186,14 @@
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/rank/civilian/janitor
-	desc = "Это официальная форма дворника станции. Имеет незначительную защиту от биологических опасностей."
+	desc = "Официальная форма уборщика станции. Даёт небольшую защиту от биологических угроз."
 	name = "janitor's jumpsuit"
 	icon_state = "janitor"
 	armor_type = /datum/armor/bio10_wound5
 
 /obj/item/clothing/under/rank/civilian/janitor/skirt
 	name = "janitor's jumpskirt"
-	desc = "Это официальная юбка смотрителя станции. Имеет незначительную защиту от биологических опасностей."
+	desc = "Официальная юбка уборщика станции. Даёт небольшую защиту от биологических угроз."
 	icon_state = "janitor_skirt"
 	body_parts_covered = CHEST|GROIN|ARMS
 	can_adjust = FALSE
@@ -226,7 +226,7 @@
 	AddElement(/datum/element/polychromic, poly_colors, 2)
 
 /obj/item/clothing/under/rank/civilian/lawyer
-	desc = "Гладкие нитки."
+	desc = "Шикарный прикид."
 	name = "Lawyer suit"
 	can_adjust = FALSE
 
@@ -253,13 +253,13 @@
 
 /obj/item/clothing/under/rank/civilian/lawyer/really_black
 	name = "executive suit"
-	desc = "Формальный черный костюм и красный галстук, предназначенный для лучших представителей радиостанции."
+	desc = "Строгий чёрный костюм с красным галстуком, предназначенный для лучших сотрудников станции."
 	icon_state = "really_black_suit"
 	item_state = "bl_suit"
 
 /obj/item/clothing/under/rank/civilian/lawyer/really_black/skirt
 	name = "executive suitskirt"
-	desc = "Формальная черная костюмная юбка и красный галстук, предназначенные для лучших на радиостанции."
+	desc = "Строгий чёрный костюм с юбкой и красным галстуком, предназначенный для лучших сотрудников станции."
 	icon_state = "really_black_suit_skirt"
 	item_state = "bl_suit"
 	body_parts_covered = CHEST|GROIN|ARMS

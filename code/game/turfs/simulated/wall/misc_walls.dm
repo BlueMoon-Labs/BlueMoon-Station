@@ -1,6 +1,6 @@
 /turf/closed/wall/mineral/cult
 	name = "runed metal wall"
-	desc = "Холодная металлическая стена, украшенная неразборчивыми символами. От их изучения у вас начинает кружиться голова."
+	desc = "Холодная металлическая стена с выгравированными непонятными символами. От их изучения раскалывается голова."
 	icon = 'icons/turf/walls/cult_wall.dmi'
 	icon_state = "cult"
 	canSmoothWith = null
@@ -37,7 +37,7 @@
 
 /turf/closed/wall/mineral/cult/artificer
 	name = "runed stone wall"
-	desc = "Холодная каменная стена, украшенная неразборчивыми символами. От их изучения у вас начинает кружиться голова."
+	desc = "Холодная каменная стена с выгравированными непонятными символами. От их изучения раскалывается голова."
 
 /turf/closed/wall/mineral/cult/artificer/break_wall()
 	new /obj/effect/temp_visual/cult/turf(get_turf(src))
@@ -215,7 +215,7 @@
 
 /turf/closed/wall/rock
 	name = "reinforced rock"
-	desc = "У него есть металлические стойки, которые необходимо приварить, прежде чем его можно будет добыть."
+	desc = "Прежде чем добывать эту породу, нужно срезать сваркой металлические распорки."
 	icon = 'modular_citadel/code/modules/festive/red_brick_wall.dmi'
 	icon_state = "red_brick"
 	base_icon_state = "red_brick"
@@ -225,7 +225,7 @@
 
 /turf/closed/wall/rock/porous
 	name = "reinforced porous rock"
-	desc = "Эта скала наполнена карманами пригодного для дыхания воздуха. Он имеет металлические стойки для защиты от мин."
+	desc = "В этой породе есть полости с пригодным для дыхания воздухом. Металлические распорки защищают её от добычи."
 
 //yoo RED ROCK RED ROCK
 

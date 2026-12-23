@@ -10,7 +10,7 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	zone = BODY_ZONE_CHEST
 	slot = ORGAN_SLOT_LIVER
-	desc = "Рекомендуемое сочетание: кьянти и фасоль."
+	desc = "Рекомендуемое сочетание: кьянти и бобы."
 
 	maxHealth = STANDARD_ORGAN_THRESHOLD
 	healing_factor = STANDARD_ORGAN_HEALING
@@ -91,7 +91,7 @@
 /obj/item/organ/liver/fly
 	name = "insectoid liver"
 	icon_state = "liver-x" //xenomorph liver? It's just a black liver so it fits.
-	desc = "Мутантная печень, созданная для того, чтобы адаптироваться к уникальной диете летающего человека."
+	desc = "Мутантная печень, приспособленная к уникальному рациону мухочеловека."
 	alcohol_tolerance = 0.007 //flies eat vomit, so a lower alcohol tolerance is perfect!
 
 /obj/item/organ/liver/plasmaman
@@ -141,7 +141,7 @@
 /obj/item/organ/liver/cybernetic/tier3
 	name = "upgraded cybernetic liver"
 	icon_state = "liver-c-u2"
-	desc = "Модернизированная версия кибернетической печени, предназначенная для дальнейшего улучшения органической печени. Он устойчив к отравлению алкоголем и очень хорошо фильтрует токсины."
+	desc = "Усовершенствованная кибернетическая печень, ещё больше превосходящая органическую. Устойчива к отравлению алкоголем и отлично фильтрует токсины."
 	alcohol_tolerance = 0.001
 	maxHealth = 2 * STANDARD_ORGAN_THRESHOLD
 	toxTolerance = 5 * LIVER_DEFAULT_TOX_TOLERANCE //15 units of toxin purging

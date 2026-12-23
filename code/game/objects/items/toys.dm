@@ -157,7 +157,7 @@
  */
 /obj/item/toy/gun
 	name = "cap gun"
-	desc = "Выглядит почти как настоящий! Возраст от 8 лет и старше. Пожалуйста, переработайте на токарном станке, когда у вас закончатся крышки."
+	desc = "Выглядит почти как настоящий! Для детей от 8 лет. Когда пистоны закончатся, сдайте на переработку в автолат."
 	icon = 'icons/obj/guns/projectile.dmi'
 	icon_state = "revolver"
 	item_state = "gun"
@@ -216,7 +216,7 @@
 
 /obj/item/toy/ammo/gun
 	name = "capgun ammo"
-	desc = "Обязательно переработайте коробку на токарном станке, когда она опустеет."
+	desc = "Когда коробка опустеет, обязательно сдайте её на переработку в автолат."
 	icon = 'icons/obj/ammo.dmi'
 	icon_state = "357OLD-7"
 	w_class = WEIGHT_CLASS_TINY
@@ -397,7 +397,7 @@
  */
 /obj/item/toy/foamblade
 	name = "foam armblade"
-	desc = "На нем написано \"Sternside Changs #1 fan\"."
+	desc = "На нём написано \"Фанат №1 Sternside Changs\"."
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "foamblade"
 	item_state = "arm_blade"
@@ -512,7 +512,7 @@
 
 /obj/item/toy/katana
 	name = "replica katana"
-	desc = "Ужасно недостаточная мощность в D20."
+	desc = "До обидного слаб в D20."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "katana"
 	item_state = "katana"
@@ -613,67 +613,67 @@
 
 /obj/item/toy/prize/ripley
 	name = "toy Ripley"
-	desc = "Фигурка мини-механика! Соберите их все! 1/12."
+	desc = "Мини-фигурка меха! Соберите их все! 1/12."
 
 /obj/item/toy/prize/fireripley
 	name = "toy firefighting Ripley"
-	desc = "Фигурка мини-механика! Соберите их все! 2/12."
+	desc = "Мини-фигурка меха! Соберите их все! 2/12."
 	icon_state = "fireripleytoy"
 
 /obj/item/toy/prize/deathripley
 	name = "toy deathsquad Ripley"
-	desc = "Фигурка мини-механика! Соберите их все! 3/12."
+	desc = "Мини-фигурка меха! Соберите их все! 3/12."
 	icon_state = "deathripleytoy"
 
 /obj/item/toy/prize/gygax
 	name = "toy Gygax"
-	desc = "Фигурка мини-механика! Соберите их все! 4/12."
+	desc = "Мини-фигурка меха! Соберите их все! 4/12."
 	icon_state = "gygaxtoy"
 
 /obj/item/toy/prize/durand
 	name = "toy Durand"
-	desc = "Фигурка мини-механика! Соберите их все! 5/12."
+	desc = "Мини-фигурка меха! Соберите их все! 5/12."
 	icon_state = "durandprize"
 
 /obj/item/toy/prize/honk
 	name = "toy H.O.N.K."
-	desc = "Фигурка мини-механика! Соберите их все! 6/12."
+	desc = "Мини-фигурка меха! Соберите их все! 6/12."
 	icon_state = "honkprize"
 
 /obj/item/toy/prize/marauder
 	name = "toy Marauder"
-	desc = "Фигурка мини-механика! Соберите их все! 7/12."
+	desc = "Мини-фигурка меха! Соберите их все! 7/12."
 	icon_state = "marauderprize"
 
 /obj/item/toy/prize/seraph
 	name = "toy Seraph"
-	desc = "Фигурка мини-механика! Соберите их все! 8/12."
+	desc = "Мини-фигурка меха! Соберите их все! 8/12."
 	icon_state = "seraphprize"
 
 /obj/item/toy/prize/mauler
 	name = "toy Mauler"
-	desc = "Фигурка мини-механика! Соберите их все! 9/12."
+	desc = "Мини-фигурка меха! Соберите их все! 9/12."
 	icon_state = "maulerprize"
 
 /obj/item/toy/prize/odysseus
 	name = "toy Odysseus"
-	desc = "Фигурка мини-механика! Соберите их все! 10/12."
+	desc = "Мини-фигурка меха! Соберите их все! 10/12."
 	icon_state = "odysseusprize"
 
 /obj/item/toy/prize/phazon
 	name = "toy Phazon"
-	desc = "Фигурка мини-механика! Соберите их все! 11/12."
+	desc = "Мини-фигурка меха! Соберите их все! 11/12."
 	icon_state = "phazonprize"
 
 /obj/item/toy/prize/reticence
 	name = "toy Reticence"
-	desc = "Фигурка мини-механика! Соберите их все! 12/12."
+	desc = "Мини-фигурка меха! Соберите их все! 12/12."
 	icon_state = "reticenceprize"
 	quiet = 1
 
 /obj/item/toy/talking
 	name = "talking action figure"
-	desc = "Обычная фигурка, созданная по образцу ничего особенного."
+	desc = "Обычная фигурка, не изображающая никого конкретного."
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "owlprize"
 	w_class = WEIGHT_CLASS_SMALL
@@ -725,7 +725,7 @@
  */
 /obj/item/toy/talking/AI
 	name = "toy AI"
-	desc = "Маленькая игрушечная модель ИИ ядра с настоящим законом, объявляющим действие!"
+	desc = "Маленькая игрушечная модель ядра ИИ, которая и вправду зачитывает законы!"
 	icon_state = "AI"
 
 /obj/item/toy/talking/AI/generate_messages()
@@ -779,7 +779,7 @@
 
 /obj/item/toy/nuke
 	name = "\improper Nuclear Fission Explosive toy"
-	desc = "Пластиковая модель взрывчатки ядерного деления."
+	desc = "Пластиковая модель ядерной бомбы."
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "nuketoyidle"
 	w_class = WEIGHT_CLASS_SMALL
@@ -823,7 +823,7 @@
 
 /obj/item/toy/minimeteor
 	name = "\improper Mini-Meteor"
-	desc = "Оживите волнение метеоритного дождя! SweetMeat-или. Co не несет ответственности за любые травмы, головные боли или потерю слуха, вызванные Mini-Meteor."
+	desc = "Вновь испытайте восторг от метеоритного дождя! SweetMeat-eor. Co не несёт ответственности за травмы, головные боли и потерю слуха, вызванные мини-метеором."
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "minimeteor"
 	w_class = WEIGHT_CLASS_SMALL
@@ -850,7 +850,7 @@
  */
 /obj/item/toy/redbutton
 	name = "big red button"
-	desc = "Большая пластиковая красная кнопка. Читает «От шуток HonkCo?» на спине."
+	desc = "Большая пластиковая красная кнопка. На обратной стороне написано: «От HonkCo Pranks?»"
 	icon = 'icons/obj/assemblies.dmi'
 	icon_state = "bigred"
 	w_class = WEIGHT_CLASS_SMALL
@@ -1215,7 +1215,7 @@
 
 /obj/item/toy/dummy
 	name = "ventriloquist dummy"
-	desc = "Это манекен, манекен."
+	desc = "Это манекен, тупица."
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "assistant"
 	item_state = "doll"
@@ -1326,7 +1326,7 @@
 
 /obj/item/gobbler
 	name = "Coin Gobbler"
-	desc = "Накормите его кредитами и активируйте его, получив шанс выплюнуть ДВОЙНУЮ сумму!"
+	desc = "Загрузите в него кредиты и активируйте: есть шанс, что он выдаст ВДВОЕ больше!"
 	icon = 'icons/obj/plushes.dmi'
 	icon_state = "debug"
 	var/money = 0
@@ -1428,12 +1428,12 @@
 
 /obj/item/toy/desk/officetoy
 	name = "office toy"
-	desc = "Обычная настольная игрушка на базе микрофузии. Генерирует только магнетизм и скуку."
+	desc = "Обычная настольная игрушка с микротермоядерным питанием. Генерирует только магнетизм и скуку."
 	icon_state = "desktoy"
 
 /obj/item/toy/desk/dippingbird
 	name = "dipping bird toy"
-	desc = "Древний человек-птица-идол, которому поклонялись клерки и конторские жокеи."
+	desc = "Древний человеческий идол в виде птицы, которому поклоняются клерки и офисные работники."
 	icon_state = "dippybird"
 
 /obj/item/toy/desk/newtoncradle

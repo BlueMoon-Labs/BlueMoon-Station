@@ -9,7 +9,7 @@
  */
 /obj/structure/bed
 	name = "bed"
-	desc = "Его используют, чтобы лежать, спать или пристегивать."
+	desc = "Здесь можно лежать, спать или пристегнуться."
 	icon_state = "bed"
 	icon = 'icons/obj/objects.dmi'
 	anchored = TRUE
@@ -153,7 +153,7 @@
 
 /obj/item/roller
 	name = "Roller bed"
-	desc = "Сложенная роликовая кровать, которую можно переносить."
+	desc = "Сложенная каталка, которую можно переносить."
 	icon = 'icons/obj/rollerbed.dmi'
 	icon_state = "folded"
 	w_class = WEIGHT_CLASS_NORMAL // No more excuses, stop getting blood everywhere
@@ -196,7 +196,7 @@
 
 /obj/item/roller/robo/New()
 	loaded = new /obj/structure/bed/roller(src)
-	desc = "Сложенная роликовая кровать, которую можно выдвинуть для экстренного использования. Необходимо собрать или заменить после использования."
+	desc = "Сложенная каталка, которую можно извлечь для экстренного использования. После использования её нужно забрать или заменить."
 	..()
 
 /obj/item/roller/robo/examine(mob/user)
@@ -235,7 +235,7 @@
 	anchored = TRUE
 
 /obj/structure/bed/dogbed/renault
-	desc = "Кровать Рено! Выглядит удобно. Лисому человеку нужен лисий питомец."
+	desc = "Лежанка Рено! Выглядит уютно. Хитрому лису нужен такой же питомец."
 	name = "Renault's bed"
 	anchored = TRUE
 

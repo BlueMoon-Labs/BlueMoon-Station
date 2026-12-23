@@ -83,7 +83,7 @@
 
 /obj/item/clothing/mask/surgical/aesthetic
 	name = "aesthetic sterile mask"
-	desc = "Стерильная маска, предназначенная для предотвращения распространения заболеваний. Почему-то кажется, что этот не так уж и много делает."
+	desc = "Стерильная маска для предотвращения распространения заболеваний. Правда, от этой почему-то, похоже, мало толку."
 	flags_inv = null
 	flags_cover = null
 	visor_flags_inv = null
@@ -127,7 +127,7 @@
 
 /obj/item/clothing/mask/joy
 	name = "Emotional Mask"
-	desc = "Выразите свое счастье или скройте свои печали с помощью этого модульного выреза."
+	desc = "Выразите радость или скройте печаль с помощью этой сменной накладки."
 	icon_state = "joy"
 	clothing_flags = ALLOWINTERNALS
 	mutantrace_variation = STYLE_MUZZLE
@@ -293,7 +293,7 @@
 
 /obj/item/clothing/mask/horsehead/cursed
 	name = "horse face"
-	desc = "Первоначально оно выглядит как маска, но сливается с лицом бедняка."
+	desc = "На первый взгляд это маска, но на самом деле она срослась с лицом бедняги."
 	clothing_flags = NONE
 	flags_inv = HIDEFACIALHAIR
 
@@ -384,7 +384,7 @@
 		if(user.is_holding(src))
 			var/obj/item/clothing/neck/neckerchief/nk = new(src)
 			nk.name = "[name] neckerchief"
-			nk.desc = "[desc] Он завязан как шейный платок."
+			nk.desc = "[desc] Она повязана как шейный платок."
 			nk.icon_state = icon_state
 			nk.sourceBandanaType = src.type
 			var/currentHandIndex = user.get_held_index_of_item(src)
@@ -465,7 +465,7 @@
 
 /obj/item/clothing/mask/bandana/durathread
 	name = "durathread bandana"
-	desc =  "Бандана из дюрнита, хотелось бы, чтобы она обеспечивала некоторую защиту своему владельцу, но она слишком тонкая..."
+	desc =  "Бандана из дюраткани. Хотелось бы, чтобы она хоть немного защищала владельца, но она слишком тонкая..."
 	icon_state = "banddurathread"
 
 /obj/item/clothing/mask/paper

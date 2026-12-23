@@ -1,6 +1,6 @@
 /obj/structure/shipping_container
 	name = "shipping container"
-	desc = "Транспортный контейнер стандартных размеров для перевозки грузов навалом. Этот пуст и не дает никаких сведений о его содержании."
+	desc = "Транспортный контейнер стандартных размеров для перевозки больших партий груза. Этот без маркировки, так что ничто не указывает на его содержимое."
 	icon = 'icons/obj/containers.dmi'
 	icon_state = "container_blank"
 	max_integrity = 1000
@@ -11,7 +11,7 @@
 
 /obj/structure/shipping_container/conarex
 	name = "\improper Conarex Aeronautics shipping container"
-	desc = "Транспортный контейнер стандартных размеров для перевозки грузов навалом. Этот от Conarex Aeronautics и, вероятно, перевозит детали космических кораблей (или в результате это скандал со взяточничеством)."
+	desc = "Транспортный контейнер стандартных размеров для перевозки больших партий груза. Этот от Conarex Aeronautics, так что внутри, вероятно, детали космических кораблей (или коррупционный скандал)."
 	icon_state = "conarex"
 
 /obj/structure/shipping_container/deforest
@@ -44,7 +44,7 @@
 
 /obj/structure/shipping_container/nanotrasen
 	name = "\improper Nanotrasen shipping container"
-	desc = "Транспортный контейнер стандартных размеров для перевозки грузов навалом. На этом заметно виден логотип НаноТрейзен, поэтому, по-видимому, он может нести что угодно."
+	desc = "Транспортный контейнер стандартных размеров для массовой перевозки грузов. На нём хорошо заметен логотип НаноТрейзен, так что внутри может быть что угодно."
 	icon_state = "nanotrasen"
 /obj/structure/shipping_container/nthi
 	name = "\improper Nanotrasen Heavy Industries shipping container"
@@ -59,17 +59,17 @@
 //Syndies
 /obj/structure/shipping_container/cybersun
 	name = "\improper Cybersun Industries shipping container"
-	desc = "Транспортный контейнер стандартных размеров для перевозки грузов навалом. На этом заметно выделяется логотип Cybersun, и поэтому, по-видимому, он может перевозить практически все, что угодно."
+	desc = "Транспортный контейнер стандартных размеров для массовой перевозки грузов. На нём хорошо заметен логотип Cybersun, так что внутри может быть практически что угодно."
 	icon_state = "cybersun"
 
 /obj/structure/shipping_container/donk_co
 	name = "\improper Donk Co. shipping container"
-	desc = "Транспортный контейнер стандартных размеров для перевозки грузов навалом. Этот от Donk Co., поэтому в нем может быть что угодно, хотя, вероятно, это Donk Pockets."
+	desc = "Транспортный контейнер стандартных размеров для массовой перевозки грузов. Этот от Donk Co., так что внутри может быть что угодно — хотя, скорее всего, это донк-покеты."
 	icon_state = "donk_co"
 
 /obj/structure/shipping_container/gorlex
 	name = "\improper Gorlex Securities shipping container"
-	desc = "Транспортный контейнер стандартных размеров для перевозки грузов навалом. Это письмо от Gorlex Securities, и, вероятно, оно занимается основным экспортным товаром: военными преступлениями."
+	desc = "Транспортный контейнер стандартных размеров для перевозки больших партий груза. Этот от Gorlex Securities и, вероятно, содержит их главный экспортный товар: военные преступления."
 	icon_state = "gorlex"
 
 /obj/structure/shipping_container/gorlex/red

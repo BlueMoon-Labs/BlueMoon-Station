@@ -323,7 +323,7 @@ CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/under/chameleon)
 	name = "black jumpsuit"
 	icon_state = "black"
 	item_state = "bl_suit"
-	desc = "Это обычный комбинезон. На запястье имеется небольшой циферблат."
+	desc = "Обычный комбинезон с небольшим регулятором на запястье."
 	sensor_mode = SENSOR_OFF //Hey who's this guy on the Syndicate Shuttle??
 	sensor_flags = NONE
 	resistance_flags = NONE
@@ -491,7 +491,7 @@ CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/head/chameleon)
 
 CHAMELEON_CLOTHING_DEFINE(/obj/item/clothing/mask/chameleon)
 	name = "gas mask"
-	desc = "Маска, закрывающая лицо, которую можно подключить к источнику воздуха. Хотя он хорош для сокрытия вашей личности, он не годится для блокирования потока газа." //More accurate
+	desc = "Закрывающая лицо маска, которую можно подключить к источнику воздуха. Хорошо скрывает личность, но не защищает от проникновения газа." //More accurate
 	icon_state = "gas_alt"
 	item_state = "gas_alt"
 	resistance_flags = NONE
@@ -604,7 +604,7 @@ CHAMELEON_CLOTHING_DEFINE(/obj/item/storage/backpack/chameleon)
 
 CHAMELEON_CLOTHING_DEFINE(/obj/item/storage/belt/chameleon)
 	name = "toolbelt"
-	desc = "Держит инструменты."
+	desc = "Вмещает инструменты."
 	var/datum/action/item_action/chameleon/change/chameleon_action
 
 /obj/item/storage/belt/chameleon/Initialize(mapload)

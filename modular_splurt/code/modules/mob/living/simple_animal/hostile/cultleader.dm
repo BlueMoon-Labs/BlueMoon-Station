@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/cultleader
 	name = "Cult Leader"
-	desc = "Лидер из всех, у него встревоженное выражение лица."
+	desc = "Предводитель всей этой компании, с обеспокоенным выражением лица."
 	icon = 'modular_splurt/icons/mobs/vharmob.dmi'
 	icon_state = "cultistangery"
 	icon_living = "cultistangery"

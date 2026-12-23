@@ -4,7 +4,7 @@
 
 /datum/award/achievement/boss/tendril_exterminator
 	name = "Tendril Exterminator"
-	desc = "Следи за своим шагом"
+	desc = "Смотри под ноги"
 	database_id = BOSS_MEDAL_TENDRIL
 	icon = "tendril"
 
@@ -16,13 +16,13 @@
 
 /datum/award/achievement/boss/blood_miner_kill
 	name = "Blood-Drunk Miner Killer"
-	desc = "Думаю, он не смог так хорошо справиться со своим напитком."
+	desc = "Похоже, выпивку он переносил неважно."
 	database_id = BOSS_MEDAL_MINER
 	icon = "miner"
 
 /datum/award/achievement/boss/demonic_miner_kill
 	name = "Demonic-Frost Miner Killer"
-	desc = "Определенно сложнее, чем Кровавый Шахтер."
+	desc = "Определённо сложнее, чем опьянённый кровью шахтёр."
 	database_id = BOSS_MEDAL_FROSTMINER
 
 /datum/award/achievement/boss/bubblegum_kill
@@ -39,7 +39,7 @@
 
 /datum/award/achievement/boss/drake_kill
 	name = "Drake Killer"
-	desc = "Теперь я могу носить рунические латные тела!"
+	desc = "Теперь я могу носить рунические кирасы!"
 	database_id = BOSS_MEDAL_DRAKE
 	icon = "drake"
 
@@ -63,18 +63,18 @@
 
 /datum/award/achievement/boss/wendigo_kill
 	name = "Wendigo Killer"
-	desc = "Вы разрушили годы мифического повествования."
+	desc = "Вы только что пустили насмарку годы сочинения мифов."
 	database_id = BOSS_MEDAL_WENDIGO
 
 /datum/award/achievement/boss/blood_miner_crusher
 	name = "Blood-Drunk Miner Crusher"
-	desc = "Думаю, он не смог так хорошо справиться со своим напитком."
+	desc = "Похоже, выпивку он переносил неважно."
 	database_id = BOSS_MEDAL_MINER_CRUSHER
 	icon = "miner"
 
 /datum/award/achievement/boss/demonic_miner_crusher
 	name = "Demonic-Frost Miner Crusher"
-	desc = "Определенно сложнее, чем Кровавый Шахтер."
+	desc = "Определённо сложнее, чем опьянённый кровью шахтёр."
 	database_id = BOSS_MEDAL_FROSTMINER_CRUSHER
 
 /datum/award/achievement/boss/bubblegum_crusher
@@ -91,7 +91,7 @@
 
 /datum/award/achievement/boss/drake_crusher
 	name = "Drake Crusher"
-	desc = "Теперь я могу носить рунические латные тела!"
+	desc = "Теперь я могу носить рунические кирасы!"
 	database_id = BOSS_MEDAL_DRAKE_CRUSHER
 	icon = "drake"
 
@@ -113,7 +113,7 @@
 
 /datum/award/achievement/boss/wendigo_crusher
 	name = "Wendigo Crusher"
-	desc = "Вы разрушили годы мифического повествования."
+	desc = "Вы только что пустили насмарку годы сочинения мифов."
 	database_id = BOSS_MEDAL_WENDIGO_CRUSHER
 
 //should be removed soon

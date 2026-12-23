@@ -308,7 +308,7 @@
 
 /obj/item/storage/belt/cummerbund/slaver
 	name = "ammo cummerbund"
-	desc = "Плиссированный пояс, на котором можно хранить необычные боеприпасы."
+	desc = "Плиссированный пояс для развратных боеприпасов."
 
 /obj/item/storage/belt/cummerbund/slaver/PopulateContents()
 	new /obj/item/ammo_box/magazine/sniper_rounds/soporific/lewd(src)

@@ -809,9 +809,9 @@
 		"teamsize" = list("desc" = "Размер команды", "type" = "number", "value" = GLOB.payed_ert[id]["teamsize"]),
 		"mission" = list("desc" = "Миссия", "type" = "string", "value" = GLOB.payed_ert[id]["mission"]),
 		"polldesc" = list("desc" = "Описание опроса призраков", "type" = "string", "value" = ertemplate.polldesc),
-		"ertphrase" = list("desc" = "ERT отправляет звук", "type" = "string", "value" = ertemplate.ertphrase),
-		"enforce_human" = list("desc" = "Укрепляйте человеческий авторитет", "type" = "boolean", "value" = "[(CONFIG_GET(flag/enforce_human_authority) ? "Yes" : "No")]"),
-		"open_armory" = list("desc" = "Открытые двери оружейной", "type" = "boolean", "value" = "[(ertemplate.opendoors ? "Yes" : "No")]"),
+		"ertphrase" = list("desc" = "Звук объявления об отправке ОБР", "type" = "string", "value" = ertemplate.ertphrase),
+		"enforce_human" = list("desc" = "Разрешить в составе отряда только людей", "type" = "boolean", "value" = "[(CONFIG_GET(flag/enforce_human_authority) ? "Yes" : "No")]"),
+		"open_armory" = list("desc" = "Открыть двери оружейной", "type" = "boolean", "value" = "[(ertemplate.opendoors ? "Yes" : "No")]"),
 		)
 	)
 

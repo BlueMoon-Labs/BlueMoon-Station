@@ -5,7 +5,7 @@
 /// implant is installed as a pair and occupies both leg slots at once.
 /obj/item/organ/cyberimp/leg
 	name = "leg-mounted implant"
-	desc = "Вы не должны этого видеть! Помогите администратору и сообщите об этом как о проблеме на github!"
+	desc = "Вы не должны этого видеть! Обратитесь к администратору и сообщите об ошибке на GitHub!"
 	zone = BODY_ZONE_R_LEG
 	organ_flags = ORGAN_SYNTHETIC
 	icon_state = "implant-toolkit"
@@ -176,7 +176,7 @@
 ///////////////
 /obj/item/organ/cyberimp/leg/ankles
 	name = "fortified ankles implant"
-	desc = "Гидравлические поршни вживлены в обе лодыжки. Они дают встроенный импульсный импульс, который позволяет пользователю броситься вперед в том направлении, в котором он смотрит."
+	desc = "Гидравлические поршни, вживлённые в обе лодыжки. Создают импульс, позволяющий совершить рывок вперёд в направлении взгляда."
 	icon_state = "jenkins_tendons"
 	actions_types = list(/datum/action/item_action/organ_action/use)
 	var/recharging_time = 0

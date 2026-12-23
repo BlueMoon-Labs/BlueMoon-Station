@@ -13,7 +13,7 @@
 
 /obj/item/clothing/suit/armor/vest/darkcarapace/debug
 	name = "Bluespace Tech"
-	desc = "Изящный доспех, предназначенный для блуспейс-агентов."
+	desc = "Изящный доспех для блюспейс-агентов."
 	icon = 'icons/obj/custom.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
 	icon_state = "darkcarapace"
@@ -37,7 +37,7 @@
 
 /obj/item/storage/backpack/holding/duffel/debug
 	name = "Special Duffel Bag of Holding"
-	desc = "Специальная спортивная сумка, которая открывается в локальный карман Blue Space."
+	desc = "Специальная спортивная сумка, открывающаяся в локальный блюспейс-карман."
 	icon_state = "holdingduffel"
 	item_state = "holdingduffel"
 

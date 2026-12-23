@@ -583,7 +583,7 @@
 
 /datum/action/innate/use_extract
 	name = "Extract Minor Activation"
-	desc = "Смешайте экстракт слизи с энергичным желе, чтобы активировать его."
+	desc = "Пошлите в экстракт слайма импульс заряженного желе, чтобы активировать его."
 	check_flags = AB_CHECK_CONSCIOUS
 	button_icon_state = "slimeuse1"
 	icon_icon = 'icons/mob/actions/actions_slime.dmi'
@@ -624,7 +624,7 @@
 
 /datum/action/innate/use_extract/major
 	name = "Extract Major Activation"
-	desc = "Смешайте экстракт слизи с плазменным желе, чтобы активировать его."
+	desc = "Пошлите в экстракт слайма импульс плазменного желе, чтобы активировать его."
 	button_icon_state = "slimeuse2"
 	activation_type = SLIME_ACTIVATE_MAJOR
 
@@ -701,7 +701,7 @@
 
 /datum/action/innate/linked_speech
 	name = "Slimelink"
-	desc = "Отправьте экстрасенсорное сообщение всем, кто подключен к вашей ссылке на слайм."
+	desc = "Отправьте телепатическое сообщение всем, кто подключён к вашей связи слаймов."
 	button_icon_state = "link_speech"
 	icon_icon = 'icons/mob/actions/actions_slime.dmi'
 	background_icon_state = "bg_alien"
@@ -790,7 +790,7 @@
 
 /datum/action/innate/link_minds
 	name = "Link Minds"
-	desc = "Свяжите чей-то разум со своим Slime Link, что позволит ему телепатически общаться с другими связанными разумами."
+	desc = "Подключите чей-нибудь разум к своей связи слаймов, позволив ему телепатически общаться с другими подключёнными."
 	button_icon_state = "mindlink"
 	icon_icon = 'icons/mob/actions/actions_slime.dmi'
 	background_icon_state = "bg_alien"

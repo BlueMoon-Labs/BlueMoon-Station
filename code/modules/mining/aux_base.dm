@@ -196,7 +196,7 @@
 	item_state = "electronic"
 	lefthand_file = 'icons/mob/inhands/misc/devices_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/misc/devices_righthand.dmi'
-	desc = "Развертывание для обозначения зоны высадки вспомогательной базы."
+	desc = "Разверните, чтобы обозначить место высадки вспомогательной базы."
 	w_class = WEIGHT_CLASS_SMALL
 	shuttle_id = "colony_drop"
 	var/setting = FALSE

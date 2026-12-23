@@ -58,7 +58,7 @@
 
 /datum/design/board/mechapower
 	name = "Computer Design (Mech Bay Power Control Console)"
-	desc = "Позволяет создавать печатные платы, используемые для сборки консоли управления питанием механического отсека."
+	desc = "Позволяет изготавливать платы для сборки консоли управления питанием отсека мехов."
 	id = "mechapower"
 	build_path = /obj/item/circuitboard/computer/mech_bay_power_console
 	category = list("Computer Boards")

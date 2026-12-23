@@ -43,7 +43,7 @@
 //Ration pack - Chilling Silver
 /obj/item/reagent_containers/food/snacks/rationpack
 	name = "ration pack"
-	desc = "Квадратная плитка, которая, к сожалению, <i> выглядит как </i> как шоколад, упакованная в невзрачную серую обертку. Раньше спасал жизни солдат – обычно останавливая пули."
+	desc = "Квадратная плитка, которая, увы, лишь <i>выглядит</i> как шоколад, в невзрачной серой обёртке. Уже спасала солдатам жизни — обычно останавливая пули."
 	icon_state = "rationpack"
 	bitesize = 3
 	junkiness = 15
@@ -86,7 +86,7 @@
 //Gold capture device - Chilling Gold
 /obj/item/capturedevice
 	name = "gold capture device"
-	desc = "Технология блюспейса, упакованная в устройство примерно яйцеобразной формы, используемое для хранения нечеловеческих существ. Однако всех их не уловишь — подойдет только один."
+	desc = "Блюспейс-технология в устройстве яйцеобразной формы для хранения нечеловеческих существ. Всех, правда, не поймаешь — вмещается только одно."
 	w_class = WEIGHT_CLASS_SMALL
 	icon = 'icons/obj/slimecrossing.dmi'
 	icon_state = "capturedevice"

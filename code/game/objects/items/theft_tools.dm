@@ -52,7 +52,7 @@
 //nuke core box, for carrying the core
 /obj/item/nuke_core_container
 	name = "nuke core container"
-	desc = "Твердый контейнер для радиоактивных предметов."
+	desc = "Прочный контейнер для радиоактивных предметов."
 	icon = 'icons/obj/nuke_tools.dmi'
 	icon_state = "core_container_empty"
 	item_state = "tile"
@@ -156,7 +156,7 @@
 
 /obj/item/nuke_core/supermatter_sliver
 	name = "supermatter sliver"
-	desc = "Крошечный, очень летучий осколок кристалла суперматерии. Не обращаться без защиты!"
+	desc = "Крошечный, крайне нестабильный осколок кристалла суперматерии. Не трогать без защиты!"
 	icon_state = "supermatter_sliver"
 	item_state = "supermattersliver"
 	pulseicon = "supermatter_sliver_pulse"
@@ -248,7 +248,7 @@
 
 /obj/item/hemostat/supermatter
 	name = "supermatter extraction tongs"
-	desc = "Пара щипцов, сделанных из конденсированного гиперноблиевого газа, обжигающе холодного на ощупь, способного безопасно схватить кусочек суперматерии."
+	desc = "Щипцы из конденсированного гиперноблиума, обжигающе холодные на ощупь. Ими можно безопасно захватить осколок суперматерии."
 	icon = 'icons/obj/nuke_tools.dmi'
 	icon_state = "supermatter_tongs"
 	toolspeed = 0.75

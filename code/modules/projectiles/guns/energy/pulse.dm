@@ -37,7 +37,7 @@
 
 /obj/item/gun/energy/pulse/carbine
 	name = "\improper Pulse Carbine"
-	desc = "Компактный вариант импульсной винтовки с меньшей огневой мощью, но более удобным для хранения."
+	desc = "Компактный вариант импульсной винтовки с меньшей огневой мощью, зато более удобный для хранения."
 	w_class = WEIGHT_CLASS_NORMAL
 	slot_flags = ITEM_SLOT_BELT
 	icon_state = "pulse_carbine"
@@ -52,7 +52,7 @@
 
 /obj/item/gun/energy/pulse/pistol
 	name = "\improper Pulse Pistol"
-	desc = "Импульсная винтовка в легко скрываемом пистолетном корпусе небольшой мощности."
+	desc = "Импульсная винтовка в легко скрываемом пистолетном корпусе с малым боезапасом."
 	w_class = WEIGHT_CLASS_SMALL
 	slot_flags = ITEM_SLOT_BELT
 	icon_state = "pulse_pistol"
@@ -73,7 +73,7 @@
 
 /obj/item/gun/energy/pulse/destroyer/annihilator
 	name = "\improper Pulse ANNIHILATOR"
-	desc = "Когда ситуация требует чего-то большего, чем просто уничтожитель импульсов."
+	desc = "Когда ситуация требует чего-то большего, чем импульсный уничтожитель."
 	ammo_type = list(/obj/item/ammo_casing/energy/laser/scatter/pulse)
 
 /obj/item/gun/energy/pulse/pistol/m1911

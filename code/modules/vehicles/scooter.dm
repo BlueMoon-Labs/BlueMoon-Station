@@ -163,7 +163,7 @@
 
 /obj/vehicle/ridden/scooter/skateboard/hoverboard
 	name = "hoverboard"
-	desc = "Взрыв из прошлого, такой ретро!"
+	desc = "Привет из прошлого, такое ретро!"
 	board_item_type = /obj/item/melee/skateboard/hoverboard
 	instability = 3
 	icon_state = "hoverboard_red"
@@ -180,7 +180,7 @@
 
 /obj/vehicle/ridden/scooter/skateboard/hoverboard/admin
 	name = "\improper Board Of Directors"
-	desc = "Инженерная сложность космического корабля сосредоточена внутри борта. Столь же дорого."
+	desc = "Вся инженерная сложность космического корабля заключена в одной доске. И стоит она столько же."
 	board_item_type = /obj/item/melee/skateboard/hoverboard/admin
 	instability = -6
 	icon_state = "hoverboard_nt"

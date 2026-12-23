@@ -1,7 +1,7 @@
 /client/proc/override_sm_delam()
 	set category = "Admin.Fun"
 	set name = "Toggle SM delam"
-	set desc = "Переключает режим отключения SM в этом раунде."
+	set desc = "Переключает режим расслоения суперматерии в этом раунде."
 
 	switch(GLOB.delam_override)
 		if(TRUE)

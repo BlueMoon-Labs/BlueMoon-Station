@@ -17,14 +17,14 @@
 
 /obj/item/hemostat/plague
 	name = "plague doctor's hemostat"
-	desc = "Медный кровоостанавливающий препарат, столь же эффективный, как и обычный."
+	desc = "Медный кровоостанавливающий зажим, столь же эффективный, как и обычный."
 	icon = 'modular_splurt/icons/obj/plaguedoc.dmi'
 	icon_state = "hemostat_plague"
 	toolspeed = 1
 
 /obj/item/cautery/plague
 	name = "plague doctor's cautery"
-	desc = "Чуть больше, чем кусок раскаленной стали. Так же эффективно, как и обычное прижигание."
+	desc = "Не более чем кусок раскалённой стали. Столь же эффективен, как и обычный прижигатель."
 	icon = 'modular_splurt/icons/obj/plaguedoc.dmi'
 	icon_state = "cautery_plague"
 	toolspeed = 1

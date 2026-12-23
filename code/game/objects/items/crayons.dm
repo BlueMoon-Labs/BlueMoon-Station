@@ -18,7 +18,7 @@
 
 /obj/item/toy/crayon
 	name = "crayon"
-	desc = "Красочный карандаш. Выглядит вкусно. Мммм..."
+	desc = "Цветной восковой мелок. Выглядит вкусно. Мммм..."
 	icon = 'icons/obj/crayons.dmi'
 	icon_state = "crayonred"
 
@@ -632,7 +632,7 @@
 
 /obj/item/toy/crayon/mime
 	icon_state = "crayonmime"
-	desc = "Очень грустный карандаш."
+	desc = "Очень грустный на вид восковой мелок."
 	paint_color = "#FFFFFF"
 	crayon_color = "mime"
 	reagent_contents = list(/datum/reagent/consumable/nutriment = 0.1, /datum/reagent/colorful_reagent/crayonpowder/invisible = 0.9)
@@ -727,7 +727,7 @@
 	item_state = "spraycan"
 	lefthand_file = 'icons/mob/inhands/equipment/hydroponics_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/hydroponics_righthand.dmi'
-	desc = "Металлический контейнер с вкусной краской."
+	desc = "Металлический баллончик со вкусной краской."
 
 	instant = TRUE
 	edible = FALSE
@@ -952,7 +952,7 @@
 /obj/item/toy/crayon/spraycan/infinite
 	name = "Infinite Spraycan"
 	charges = -1
-	desc = "Теперь на 30 % больше технологии блюспейс."
+	desc = "Теперь на 30 % больше блюспейс-технологий."
 
 #undef RANDOM_GRAFFITI
 #undef RANDOM_LETTER

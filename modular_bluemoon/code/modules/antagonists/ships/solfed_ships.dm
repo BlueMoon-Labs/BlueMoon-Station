@@ -33,7 +33,7 @@
 
 /obj/machinery/computer/shuttle/solfed/destroyer
 	name = "Solar Federation Destroyer Console"
-	desc = "Используется для управления Разрушителем Солнечной Федерации."
+	desc = "Используется для управления эсминцем Солнечной Федерации."
 	req_access = list(ACCESS_SYNDICATE)
 	light_color = LIGHT_COLOR_RED
 	circuit = /obj/item/circuitboard/computer/solfed/destroyer
@@ -42,7 +42,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/solfed/destroyer
 	name = "Solar Federation Destroyer Computer"
-	desc = "Используется для обозначения точного места транзита Разрушителя Солнечной Федерации."
+	desc = "Используется для точного указания точки перемещения эсминца Солнечной Федерации."
 	shuttleId = "solfed_destroyer"
 	lock_override = NONE
 	shuttlePortId = "solfed_destroyer_custom"

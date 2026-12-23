@@ -1,6 +1,6 @@
 /obj/machinery/aug_manipulator
 	name = "\improper augment manipulator"
-	desc = "Машина для индивидуальной подгонки аугментаций со встроенным распылителем."
+	desc = "Машина для индивидуальной подгонки аугментаций со встроенным краскораспылителем."
 	icon = 'icons/obj/pda.dmi'
 	icon_state = "pdapainter"
 	density = TRUE

@@ -99,14 +99,14 @@
 
 /obj/item/gun/energy/kinetic_accelerator/crossbow/halloween
 	name = "candy corn crossbow"
-	desc = "Оружие, любимое любителями сладостей Синдиката."
+	desc = "Любимое оружие тех, кто ходит от Синдиката за сладостями на Хэллоуин."
 	icon_state = "crossbow_halloween"
 	item_state = "crossbow"
 	ammo_type = list(/obj/item/ammo_casing/energy/bolt/halloween)
 
 /obj/item/gun/energy/kinetic_accelerator/crossbow/large
 	name = "energy crossbow"
-	desc = "Оружие, созданное методом реверс-инжиниринга с использованием технологии синдиката. Эта штука кажется невероятно громоздкой и, похоже, использует внутренние устройства, аналогичные протокинетическому ускорителю. Это может сыграть нехорошо, если рядом окажется подобное оружие."
+	desc = "Оружие, воссозданное по технологиям Синдиката. Невероятно громоздкая штука с механизмами, похожими на протокинетический ускоритель. Может плохо реагировать на близость другого подобного оружия."
 	icon_state = "crossbowlarge"
 	w_class = WEIGHT_CLASS_BULKY
 	custom_materials = list(/datum/material/iron=4000)
@@ -322,7 +322,7 @@
 
 /obj/item/gun/energy/printer
 	name = "cyborg lmg"
-	desc = "Ручной пулемет, стреляющий стрелами, напечатанными на 3D-принтере. Они медленно пополняются за счет внутреннего источника энергии киборга."
+	desc = "Ручной пулемёт, стреляющий напечатанными на 3D-принтере стреловидными снарядами. Боезапас медленно пополняется за счёт внутреннего источника питания киборга."
 	icon_state = "l6closed0"
 	icon = 'icons/obj/guns/projectile.dmi'
 	cell_type = /obj/item/stock_parts/cell/secborg
@@ -355,19 +355,19 @@
 	name = "instakill rifle"
 	icon_state = "instagib"
 	item_state = "instagib"
-	desc = "Специализированная лазерная винтовка ASMD, способная уничтожить большинство целей одним ударом."
+	desc = "Специализированная лазерная винтовка ASMD, способная полностью дезинтегрировать большинство целей одним попаданием."
 	ammo_type = list(/obj/item/ammo_casing/energy/instakill)
 	force = 60
 	automatic_charge_overlays = FALSE // This has no charge overlays.
 
 /obj/item/gun/energy/laser/instakill/red
-	desc = "Специализированная лазерная винтовка ASMD, способная уничтожить большинство целей одним ударом. У этого есть красный дизайн."
+	desc = "Специализированная лазерная винтовка ASMD, способная полностью дезинтегрировать большинство целей одним попаданием. Эта модель красная."
 	icon_state = "instagibred"
 	item_state = "instagibred"
 	ammo_type = list(/obj/item/ammo_casing/energy/instakill/red)
 
 /obj/item/gun/energy/laser/instakill/blue
-	desc = "Специализированная лазерная винтовка ASMD, способная уничтожить большинство целей одним ударом. У этого есть синий дизайн."
+	desc = "Специализированная лазерная винтовка ASMD, способная полностью дезинтегрировать большинство целей одним попаданием. Эта модель синяя."
 	icon_state = "instagibblue"
 	item_state = "instagibblue"
 	ammo_type = list(/obj/item/ammo_casing/energy/instakill/blue)
@@ -379,7 +379,7 @@
 
 /obj/item/gun/energy/emitter
 	name = "Emitter Carbine"
-	desc = "Небольшой излучатель, помещенный в корпус пистолета, соответствует ограничениям по размеру и безопасности: при полной зарядке он может выстрелить только около десяти раз."
+	desc = "Небольшой излучатель в пистолетном корпусе. Из-за ограничений по размеру и требований безопасности полного заряда хватает лишь примерно на десять выстрелов."
 	icon_state = "emitter_carbine"
 	force = 12
 	w_class = WEIGHT_CLASS_SMALL

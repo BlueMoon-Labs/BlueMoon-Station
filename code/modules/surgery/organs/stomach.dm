@@ -86,12 +86,12 @@
 /obj/item/organ/stomach/slime
 	name = "macrolysosome" //an original cell has multiple lysosomes, but in this case a slimeperson only really has one... a big one? probably give it "macro" in the name.
 	icon_state = "stomach-s"
-	desc = "Органелла слизняка, напоминающая желудок. Он расщепляет или переваривает макромолекулы. Или еда и напитки."
+	desc = "Органелла человека-слизня, напоминающая желудок. Расщепляет, то есть переваривает, макромолекулы. Или еду и напитки."
 
 /obj/item/organ/stomach/fly
 	name = "insectoid stomach"
 	icon_state = "stomach-x" //xenomorph liver? It's just a black liver so it fits.
-	desc = "Мутантный желудок, приспособленный к уникальной диете летающего человека."
+	desc = "Мутантный желудок, приспособленный к уникальному рациону мухочеловека."
 
 /obj/item/organ/stomach/plasmaman
 	name = "digestive crystal"

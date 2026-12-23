@@ -60,7 +60,7 @@
 
 /obj/item/chromosome/synchronizer
 	name = "synchronizer chromosome"
-	desc = "Хромосома, которая уменьшает отбрасывание мутаций и негативные последствия на 50%."
+	desc = "Хромосома, которая на 50% уменьшает отбрасывание и негативные эффекты мутаций."
 	icon_state = "synchronizer"
 	synchronizer_coeff = 0.5
 
@@ -72,6 +72,6 @@
 
 /obj/item/chromosome/energy
 	name = "energetic chromosome"
-	desc = "Хромосома, которая сокращает время восстановления мутаций, основанных на действиях, на 50%."
+	desc = "Хромосома, которая сокращает время восстановления активируемых мутаций на 50%."
 	icon_state = "energy"
 	energy_coeff = 0.5

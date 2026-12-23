@@ -1,6 +1,6 @@
 /datum/design/bluespacespray
 	name = "Bluespace Spray"
-	desc = "Блюспейс-распылитель в некоторых местах может быть запрещен законом из-за звуковых сигналов."
+	desc = "Блюспейс-распылитель; кое-где он может быть вне закона из-за клоунов."
 	id = "bluespacespray"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 2250, /datum/material/plasma = 2250, /datum/material/diamond = 185, /datum/material/bluespace = 185)
@@ -10,7 +10,7 @@
 
 /datum/design/dropper
 	name = "Dropper"
-	desc = "Капельница. Вмещает до 5 единиц."
+	desc = "Пипетка. Вмещает до 5 единиц."
 	id = "dropper"
 	build_type = PROTOLATHE | AUTOLATHE
 	materials = list(/datum/material/plastic = 500)

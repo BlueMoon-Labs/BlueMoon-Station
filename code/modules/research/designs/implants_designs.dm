@@ -13,7 +13,7 @@
 
 /datum/design/cyberimp_breather
 	name = "Breathing Tube Implant"
-	desc = "Этот простой имплант добавляет к вашей спине разъем для внутренних органов, что позволяет вам использовать внутренние органы без маски и защищает вас от удушья."
+	desc = "Этот простой имплант добавляет на спину разъём для подключения дыхательного баллона, позволяя дышать из него без маски и защищая от удушения."
 	id = "ci-breather"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 35
@@ -57,7 +57,7 @@
 
 /datum/design/cyberimp_surgical_advanced
 	name = "Advanced Surgical Arm Implant"
-	desc = "Очень продвинутая версия обычного хирургического имплантата, в которой есть инопланетные вещества!"
+	desc = "Очень продвинутая версия обычного хирургического имплантата с инопланетными инструментами!"
 	id = "ci-surgery-adv"
 	build_type = PROTOLATHE | MECHFAB
 	materials = list (/datum/material/iron = 7500, /datum/material/glass = 4500, /datum/material/silver = 4500)
@@ -68,7 +68,7 @@
 
 /datum/design/cyberimp_toolset_advanced
 	name = "Advanced Toolset Arm Implant"
-	desc = "Очень продвинутая версия обычного имплантата с набором инструментов, содержит инопланетные вещи!"
+	desc = "Очень продвинутая версия обычного имплантата с набором инструментов, включающая инопланетные инструменты!"
 	id = "ci-toolset-adv"
 	build_type = PROTOLATHE | MECHFAB
 	materials = list (/datum/material/iron = 7500, /datum/material/glass = 4500, /datum/material/silver = 4500)
@@ -167,7 +167,7 @@
 
 /datum/design/cyberimp_medical_hud
 	name = "Medical HUD Implant"
-	desc = "Эти кибернетические глаза будут отображать медицинский HUD поверх всего, что вы видите. Шевелите глазами, чтобы контролировать."
+	desc = "Эти кибернетические глаза будут отображать медицинский HUD поверх всего, что вы видите. Для управления шевелите глазами."
 	id = "ci-medhud"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 50
@@ -178,7 +178,7 @@
 
 /datum/design/cyberimp_security_hud
 	name = "Security HUD Implant"
-	desc = "Эти кибернетические глаза будут отображать HUD безопасности поверх всего, что вы видите. Шевелите глазами, чтобы контролировать."
+	desc = "Эти кибернетические глаза будут отображать HUD службы безопасности поверх всего, что вы видите. Для управления шевелите глазами."
 	id = "ci-sechud"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 50
@@ -189,7 +189,7 @@
 
 /datum/design/cyberimp_diagnostic_hud
 	name = "Diagnostic HUD Implant"
-	desc = "Эти кибернетические глаза будут отображать диагностический HUD поверх всего, что вы видите. Шевелите глазами, чтобы контролировать."
+	desc = "Эти кибернетические глаза будут отображать диагностический HUD поверх всего, что вы видите. Для управления шевелите глазами."
 	id = "ci-diaghud"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 50
@@ -200,7 +200,7 @@
 
 /datum/design/cyberimp_antidrop
 	name = "Corporate Anti-Drop Implant"
-	desc = "Этот кибернетический мозговой имплантат позволит вам заставить мышцы рук сокращаться, предотвращая падение предметов. Подергайте ухо, чтобы переключиться."
+	desc = "Этот кибернетический мозговой имплантат заставляет мышцы рук сокращаться, не давая выпустить предметы. Для включения и выключения дёрните ухом."
 	id = "ci-antidrop"
 	build_type = PROTOLATHE
 	construction_time = 60
@@ -218,7 +218,7 @@
 
 /datum/design/cyberimp_antistun
 	name = "Corporate CNS Rebooter Implant"
-	desc = "Этот имплант автоматически вернет вам контроль над центральной нервной системой, сокращая время простоя при оглушении."
+	desc = "Этот имплант автоматически вернёт вам контроль над центральной нервной системой, сокращая длительность оглушения."
 	id = "ci-antistun"
 	build_type = PROTOLATHE
 	construction_time = 60
@@ -269,7 +269,7 @@
 
 /datum/design/cyberimp_reviver
 	name = "Corporate Reviver Implant"
-	desc = "Этот имплант попытается оживить вас, если вы потеряете сознание. Для слабонервных!"
+	desc = "Этот имплант попытается привести вас в чувство при потере сознания. Для слабонервных!"
 	id = "ci-reviver"
 	build_type = PROTOLATHE
 	construction_time = 60
@@ -287,7 +287,7 @@
 
 /datum/design/cyberimp_thrusters
 	name = "Thrusters Set Implant"
-	desc = "Этот имплантат позволит вам использовать газ из окружающей среды или ваших внутренних органов для движения в зонах невесомости."
+	desc = "Этот имплантат позволит вам использовать газ из окружающей среды или дыхательного баллона для движения в невесомости."
 	id = "ci-thrusters"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 80
@@ -309,7 +309,7 @@
 
 /datum/design/cyberimp_leg_ankles
 	name = "Fortified Ankles Implant"
-	desc = "Гидравлические поршни для обеих лодыжек позволяют пользователю совершать мощный рывок вперед."
+	desc = "Гидравлические поршни для обеих лодыжек, позволяющие пользователю накопить усилие и совершить мощный прыжок вперёд."
 	id = "ci-leg-ankles"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 150
@@ -331,7 +331,7 @@
 
 /datum/design/cyberimp_sandevistan_corp
 	name = "Corporate Sandevistan"
-	desc = "Корпоративный нейронный имплантат для разгона, настроенный для обеспечения безопасности. Обеспечивает сбалансированный прирост скорости с разумным временем восстановления."
+	desc = "Корпоративный нейронный имплантат для разгона, настроенный для службы безопасности. Обеспечивает сбалансированный кратковременный прирост скорости с разумным временем восстановления."
 	id = "ci-sandevistan-corp"
 	build_type = PROTOLATHE
 	construction_time = 120
@@ -349,7 +349,7 @@
 
 /datum/design/cyberimp_berserker_corp
 	name = "Corporate Berserker"
-	desc = "Боевой имплант, который наполняет систему пользователя стимуляторами, значительно улучшая рукопашный бой за счет временного отключения использования оружия дальнего боя. Взаимоисключается с Сандвистаном."
+	desc = "Боевой имплант, насыщающий организм пользователя стимуляторами и значительно повышающий эффективность ближнего боя ценой временной невозможности стрелять. Несовместим с сандевистаном."
 	id = "ci-berserker-corp"
 	build_type = PROTOLATHE
 	construction_time = 100
@@ -400,7 +400,7 @@
 
 /datum/design/cyberimp_monostring
 	name = "Corporate Monowire Implant"
-	desc = "Тонкая мономолекулярная нить, спрятанная в предплечье, предназначена для использования в качестве гарроты из колючей проволоки. При установке занимает оба кронштейна."
+	desc = "Тонкая мономолекулярная нить, спрятанная в предплечье и разворачивающаяся в острую как бритва гарроту. При установке занимает обе руки."
 	id = "ci-monostring"
 	build_type = PROTOLATHE
 	construction_time = 120
@@ -418,7 +418,7 @@
 
 /datum/design/cyberimp_gorilla_arms
 	name = "Corporate Gorilla Arms Implant"
-	desc = "Усиленные миомерные приводы интегрированы в обе руки. Пассивно увеличивает урон от удара, позволяет открыть шлюзы нажатием клавиши Alt и стабилизирует ваши руки, чтобы полностью компенсировать отдачу оружия. При установке занимает оба кронштейна."
+	desc = "Усиленные миомерные приводы, встроенные в обе руки. Пассивно увеличивают урон от ударов кулаками, позволяют силой открывать шлюзы щелчком с зажатой клавишей Alt и стабилизируют руки, полностью компенсируя отдачу оружия. При установке занимают обе руки."
 	id = "ci-gorilla-arms"
 	build_type = PROTOLATHE
 	construction_time = 150
@@ -436,7 +436,7 @@
 
 /datum/design/cyberimp_handcannon
 	name = "Corporate Integrated Hand Cannon Implant"
-	desc = "Компактный взрывной гранатомет, встроенный в руку. Ствол выдвигается из цевья и убирается, когда он не используется."
+	desc = "Компактный гранатомёт, встроенный в руку. Ствол выдвигается из предплечья и убирается, когда не используется."
 	id = "ci-handcannon"
 	build_type = PROTOLATHE
 	construction_time = 120
@@ -477,7 +477,7 @@
 
 /datum/design/cyberimp_mantis
 	name = "Corporate Mantis Blade Implant"
-	desc = "Длинное, острое, похожее на богомола лезвие, установленное в предплечье, действующее как смертоносное оружие самообороны."
+	desc = "Длинный острый клинок, напоминающий переднюю конечность богомола, встроенный в предплечье и служащий смертоносным оружием самообороны."
 	id = "ci-mantis"
 	build_type = PROTOLATHE
 	materials = list (/datum/material/iron = 3500, /datum/material/glass = 1500, /datum/material/silver = 1500)
@@ -495,7 +495,7 @@
 
 /datum/design/cyberimp_scanner
 	name = "Internal Medical Analyzer"
-	desc = "Этот имплантат взаимодействует с телом хозяина, отправляя подробные данные о состоянии сосуда по команде через разум."
+	desc = "Этот имплантат взаимодействует с организмом носителя, предоставляя подробные данные о состоянии тела по мысленной команде."
 	id = "ci-scanner"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 40
@@ -506,7 +506,7 @@
 
 /datum/design/cyberimphealerext
 	name = "External Healing Implant"
-	desc = "Этот имплантат будет медленно устранять локализованные повреждения, которые он сможет обнаружить. Эта версия лечит только грубые и огненные раны!"
+	desc = "Этот имплантат медленно устраняет обнаруженные локальные повреждения. Эта версия лечит только механические повреждения и ожоги!"
 	id = "ci-healerext"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 40
@@ -517,7 +517,7 @@
 
 /datum/design/cyberimphealerint
 	name = "Internal Healing Implant"
-	desc = "Этот имплантат будет медленно устранять локализованные повреждения, которые он сможет обнаружить. Эта версия отфильтровывает токсины, а также учитывает недостаток кислорода в крови! "
+	desc = "Этот имплантат медленно устраняет обнаруженные локальные повреждения. Эта версия отфильтровывает токсины и восполняет недостаток кислорода в крови! "
 	id = "ci-healerint"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 40
@@ -528,7 +528,7 @@
 
 /datum/design/cyberimphealercortex
 	name = "Revitalizing Cortex Implant"
-	desc = "Этот прикрепляемый к коре туловища оптимизирует процессы организма, чтобы сохранить тело. Обеспечивает общий базовый ремонт."
+	desc = "Этот устанавливаемый в торс управляющий модуль оптимизирует процессы организма для сохранения тела. Обеспечивает базовое общее лечение."
 	id = "ci-cortex"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 40
@@ -539,7 +539,7 @@
 
 /datum/design/cyberimp_nutrimentpumpextreme
 	name = "Nutriment pump implant EXTREME"
-	desc = "Этот имплант будет синтезировать и перекачивать в ваш кровоток небольшое количество питательных веществ, когда вы голодны. Эта версия насоса также обеспечивает правильную подачу воды."
+	desc = "Этот имплант синтезирует и вводит в кровоток небольшое количество питательных веществ, когда вы голодны. Эта версия насоса также обеспечивает организм водой."
 	id = "ci-pumpextreme"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 40
@@ -551,7 +551,7 @@
 //DATA CHIP. Expensive stuff for good chips.
 /datum/design/medicalbrainchip
 	name = "Advanced Medical Data Chip"
-	desc = "Специальный имплантат, который был разработан, чтобы помочь полевым операторам оказывать медицинскую помощь своим павшим собратьям. Позволяет проводить сложные хирургические процедуры вне стерильных условий."
+	desc = "Специальный имплантат для помощи полевым оперативникам в лечении раненых товарищей. Позволяет проводить сложные хирургические операции вне стерильных условий."
 	id = "chip-medical"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 100
@@ -618,7 +618,7 @@
 
 /datum/design/implant_chem
 	name = "Chemical Implant Case"
-	desc = "Стеклянный ящик с имплантатом."
+	desc = "Стеклянный футляр с имплантатом."
 	id = "implant_chem"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 700)
@@ -628,7 +628,7 @@
 
 /datum/design/implant_tracking
 	name = "Tracking Implant Case"
-	desc = "Стеклянный ящик с имплантатом."
+	desc = "Стеклянный футляр с имплантатом."
 	id = "implant_tracking"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 500)
@@ -638,7 +638,7 @@
 
 /datum/design/implant_slave
 	name = "Slave Implant Case"
-	desc = "Стеклянный ящик с имплантатом."
+	desc = "Стеклянный футляр с имплантатом."
 	id = "implant_slave"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 500)
@@ -648,7 +648,7 @@
 
 /datum/design/implant_gfluid
 	name = "Genital Fluid Implant Case"
-	desc = "Стеклянный ящик с имплантатом"
+	desc = "Стеклянный футляр с имплантатом"
 	id = "implant_gfluid"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 500)
@@ -658,7 +658,7 @@
 
 /datum/design/implant_hide_backpack
 	name = "Storage Concealment Implant Case"
-	desc = "Стеклянный ящик с имплантатом"
+	desc = "Стеклянный футляр с имплантатом"
 	id = "implant_hide_backpack"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 500)
@@ -668,7 +668,7 @@
 
 /datum/design/board/implantradio
 	name = "Radio Implant Case"
-	desc = "Стеклянный ящик с имплантатом"
+	desc = "Стеклянный футляр с имплантатом"
 	id = "impant_radio"
 	build_path = /obj/item/implantcase/radio
 	category = list("Implants")
@@ -696,7 +696,7 @@
 
 /datum/design/cyberimp_power_cord
 	name = "IPC power cord"
-	desc = "Имплантат для роботов, предназначенный для перекачивания энергии из ЛКП для подзарядки собственной ячейки."
+	desc = "Имплантат для роботов, предназначенный для забора энергии из ЛКП для подзарядки собственного аккумулятора."
 	id = "ci-power-cord"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 75

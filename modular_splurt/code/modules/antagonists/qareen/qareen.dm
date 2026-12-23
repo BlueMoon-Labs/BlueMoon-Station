@@ -11,7 +11,7 @@
 
 /mob/living/simple_animal/qareen
 	name = "Qareen"
-	desc = "Роговой дух."
+	desc = "Похотливый дух."
 	icon = 'modular_bluemoon/icons/mob/qareen.dmi'	//It looks pretty tho! - Gardelin0
 	icon_state = "qareen_none_idle"
 	var/icon_idle = "qareen_none_idle"
@@ -365,7 +365,7 @@
 //reforming
 /obj/item/ectoplasm/qareen
 	name = "glimmering residue"
-	desc = "Куча мелкой синей пыли. Вокруг него кружатся маленькие завитки фиолетового тумана."
+	desc = "Кучка мелкой синей пыли. Вокруг неё кружатся тонкие завитки фиолетового тумана."
 	icon = 'modular_splurt/icons/effects/effects.dmi'
 	icon_state = "qareenEctoplasm"
 	w_class = WEIGHT_CLASS_SMALL

@@ -1,6 +1,6 @@
 /obj/structure/flora/tree/shadow
 	name = "shadow tree"
-	desc = "Местное дерево лавовой земли удивительного фиолетового цвета."
+	desc = "Местное дерево Лаваленда удивительного фиолетового цвета."
 	icon = 'modular_splurt/icons/obj/flora/lavaland.dmi'
 	icon_state = "shadowtree_1"
 	spawned_wood = /obj/item/grown/log/tree/shadow
@@ -37,7 +37,7 @@
 
 /obj/structure/flora/stump/mushroom
 	name = "giant mushroom stump"
-	desc = "Оно вырастет снова. Может быть. Один день."
+	desc = "Он вырастет снова. Может быть. Когда-нибудь."
 	icon = 'modular_splurt/icons/obj/flora/lavaland.dmi'
 	icon_state = "gmushroom_stump"
 

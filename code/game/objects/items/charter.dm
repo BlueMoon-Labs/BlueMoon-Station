@@ -147,7 +147,7 @@
 	minor_announce("[ureal_name] переименовал планету: [station_name()]", "Captain's Banner", 0)
 	log_game("[ukey] has renamed the planet as [station_name()].")
 	name = "banner of [station_name()]"
-	desc = "На баннере изображен официальный герб НаноТрейзен, что означает, что [station_name()] заявлен капитаном [uname] от имени компании."
+	desc = "На знамени изображён официальный герб НаноТрейзен, подтверждающий права на [station_name()], заявленные капитаном [uname] от имени компании."
 	SSblackbox.record_feedback("text", "station_renames", 1, "[station_name()]")
 	if(!unlimited_uses)
 		used = TRUE

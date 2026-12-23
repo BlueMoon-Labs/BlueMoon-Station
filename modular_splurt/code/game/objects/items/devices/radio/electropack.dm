@@ -49,7 +49,7 @@
 
 /obj/item/electropack/shockcollar/slave
 	name = "slave collar"
-	desc = "Усиленный металлический воротник. В этом установлен ударный элемент и трекер."
+	desc = "Усиленный металлический ошейник со встроенным электрошокером и маячком слежения."
 
 	var/price // The ransom amount
 	var/bought = FALSE // Has the station paid the ransom

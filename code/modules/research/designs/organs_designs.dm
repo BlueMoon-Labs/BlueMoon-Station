@@ -3,7 +3,7 @@
 /////////////////////////////////////////
 /datum/design/cyberimp_welding
 	name = "Welding Shield Eyes"
-	desc = "Эти реактивные микрощиты защитят вас от сварщиков и вспышек, не закрывая обзор."
+	desc = "Эти реагирующие на свет микрощитки защитят вас от сварки и вспышек, не закрывая обзор."
 	id = "ci-welding"
 	build_type = PROTOLATHE | MECHFAB
 	construction_time = 40
@@ -291,7 +291,7 @@
 /datum/design/plasmavessel
 	name = "Plasma Vessel"
 	id = "plasmavessel"
-	desc = "Проект сосуда с ксенохимерной плазмой."
+	desc = "Проект ксенохимерного плазменного сосуда."
 	build_type = PROTOLATHE
 	construction_time = 150
 	reagents_list = list(/datum/reagent/consumable/organicprecursor/xenochimeric = 200)
@@ -304,7 +304,7 @@
 /datum/design/resinspinner
 	name = "Resin Spinner"
 	id = "resinspinner"
-	desc = "Дизайн спиннера из ксенохимерной смолы."
+	desc = "Проект ксенохимерной железы, вырабатывающей смолу."
 	build_type = PROTOLATHE
 	construction_time = 150
 	reagents_list = list(/datum/reagent/consumable/organicprecursor/xenochimeric = 200)
@@ -317,7 +317,7 @@
 /datum/design/acidgland
 	name = "Acid Gland"
 	id = "acidgland"
-	desc = "Дизайн ксенохимерной кислой железы."
+	desc = "Проект ксенохимерной кислотной железы."
 	build_type = PROTOLATHE
 	construction_time = 150
 	reagents_list = list(/datum/reagent/consumable/organicprecursor/xenochimeric = 200)
@@ -369,7 +369,7 @@
 /datum/design/alientongue
 	name = "Alien Tongue"
 	id = "alientongue"
-	desc = "Дизайн ксенохимерного инопланетного языка."
+	desc = "Проект ксенохимерного языка ксеноморфа."
 	build_type = PROTOLATHE
 	construction_time = 150
 	reagents_list = list(/datum/reagent/consumable/organicprecursor/xenochimeric = 200)

@@ -4,7 +4,7 @@
 
 /datum/design/rcd_upgrade/frames
 	name = "RCD advanced upgrade: frames"
-	desc = "Он содержит дизайн корпусов машин, корпусов компьютеров и деконструкцию."
+	desc = "Содержит схемы каркасов машин и компьютеров, а также их демонтажа."
 	id = "rcd_upgrade_frames"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 5000, /datum/material/glass = 2500, /datum/material/silver = 1500, /datum/material/titanium = 2000)
@@ -14,7 +14,7 @@
 
 /datum/design/rcd_upgrade/simple_circuits
 	name = "RCD advanced upgrade: simple circuits"
-	desc = "Добавляет простые цепи в УЗО."
+	desc = "Добавляет в РЦД схемы простой электроники."
 	id = "rcd_upgrade_simple_circuits"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 5000, /datum/material/glass = 2500, /datum/material/silver = 1500, /datum/material/titanium = 2000)
@@ -24,7 +24,7 @@
 
 /datum/design/rcd_upgrade/anti_interrupt
 	name = "RCD advanced upgrade: anti disruption"
-	desc = "Он содержит обновления, необходимые для предотвращения прерывания строительства и демонтажа УЗО."
+	desc = "Содержит улучшения, предотвращающие прерывание строительства и демонтажа с помощью РЦД."
 	id = "rcd_upgrade_anti_interrupt"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 5000, /datum/material/glass = 2500, /datum/material/silver = 1500, /datum/material/titanium = 2000)
@@ -34,7 +34,7 @@
 
 /datum/design/rcd_upgrade/cooling
 	name = "RCD advanced upgrade: enhanced cooling"
-	desc = "Он содержит обновления, необходимые для более частого использования УЗО."
+	desc = "Содержит улучшения, позволяющие чаще использовать РЦД."
 	id = "rcd_upgrade_cooling"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 5000, /datum/material/glass = 2500, /datum/material/silver = 1500, /datum/material/titanium = 2000)
@@ -74,7 +74,7 @@
 
 /datum/design/handdrill
 	name = "Hand Drill"
-	desc = "Небольшая ручная электрическая дрель со сменной отверткой и битой."
+	desc = "Небольшая ручная электродрель со сменными насадками для винтов и болтов."
 	id = "handdrill"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 3500, /datum/material/silver = 1500, /datum/material/titanium = 2500)
@@ -84,7 +84,7 @@
 
 /datum/design/jawsoflife
 	name = "Jaws of Life"
-	desc = "Небольшие компактные челюсти жизни со сменными съемниками и режущими губками."
+	desc = "Компактный гидравлический спасательный инструмент со сменными разжимными и режущими губками."
 	id = "jawsoflife" // added one more requirment since the Jaws of Life are a bit OP
 	build_path = /obj/item/crowbar/power
 	build_type = PROTOLATHE
@@ -94,7 +94,7 @@
 
 /datum/design/bolter_wrench
 	name = "Bolter Wrench"
-	desc = "Ключ, который может открутить шлюзы независимо от статуса питания."
+	desc = "Ключ, позволяющий поднимать болты шлюзов независимо от наличия питания."
 	id = "bolter_wrench"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 5000)
@@ -105,7 +105,7 @@
 //BLUEMOON ADD START - переношу с ТГ Т2 инструменты для учёных
 /datum/design/handdrillsci
 	name = "Science Hand Drill"
-	desc = "Этот имеет изящную научную раскраску, но в остальном он нормальный."
+	desc = "Эта электроотвёртка щеголяет стильной научной раскраской, но в остальном ничем не отличается от обычной модели."
 	id = "handdrillsci"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 2000, /datum/material/silver = 1000, /datum/material/titanium = 1500)
@@ -115,7 +115,7 @@
 
 /datum/design/jawsoflifesci
 	name = "Hybrid cutters"
-	desc = "Этот инструмент, очень похожий на челюсти жизни, сочетает в себе функциональность лома и набора кусачек без гидравлической силы, необходимой для открытия дверей."
+	desc = "Этот инструмент похож на гидравлические спасательные ножницы и сочетает функции лома и кусачек, но не имеет гидравлического привода для силового вскрытия дверей."
 	id = "jawsoflifesci"
 	build_path = /obj/item/crowbar/power/science
 	build_type = PROTOLATHE
@@ -126,7 +126,7 @@
 
 /datum/design/exwelder
 	name = "Experimental Welding Tool"
-	desc = "Экспериментальный сварщик, способный самостоятельно производить топливо."
+	desc = "Экспериментальный сварочный аппарат, способный самостоятельно производить топливо."
 	id = "exwelder"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 1000, /datum/material/glass = 500, /datum/material/plasma = 1500, /datum/material/uranium = 200)
@@ -146,7 +146,7 @@
 
 /datum/design/rld_mini
 	name = "Mini Rapid Light Device (MRLD)"
-	desc = "Инструмент, который можно использовать как переносные, так и стоячие осветительные шары и светящиеся палочки."
+	desc = "Инструмент для создания переносных и стационарных световых сфер, а также светящихся палочек."
 	id = "rld_mini"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 20000, /datum/material/glass = 10000, /datum/material/plastic = 8000, /datum/material/gold = 2000)
@@ -224,7 +224,7 @@
 
 /datum/design/advancedwrench
 	name = "Advanced Wrench"
-	desc = "Усовершенствованный гаечный ключ, полученный с помощью технологии Abductor."
+	desc = "Усовершенствованный гаечный ключ, созданный по технологии похитителей."
 	id = "alien_wrench"
 	build_path = /obj/item/wrench/advanced
 	build_type = PROTOLATHE
@@ -234,7 +234,7 @@
 
 /datum/design/advancedwirecutters
 	name = "Advanced Wirecutters"
-	desc = "Усовершенствованные кусачки, полученные с помощью технологии Abductor."
+	desc = "Усовершенствованные кусачки, созданные по технологии похитителей."
 	id = "alien_wirecutters"
 	build_path = /obj/item/wirecutters/advanced
 	build_type = PROTOLATHE
@@ -244,7 +244,7 @@
 
 /datum/design/advancedscrewdriver
 	name = "Advanced Screwdriver"
-	desc = "Усовершенствованная отвертка, полученная с помощью технологии Abductor."
+	desc = "Усовершенствованная отвёртка, созданная по технологии похитителей."
 	id = "alien_screwdriver"
 	build_path = /obj/item/screwdriver/advanced
 	build_type = PROTOLATHE
@@ -254,7 +254,7 @@
 
 /datum/design/advancedcrowbar
 	name = "Advanced Crowbar"
-	desc = "Усовершенствованный лом, полученный с помощью технологии «Похититель»."
+	desc = "Усовершенствованный лом, созданный по технологии похитителей."
 	id = "alien_crowbar"
 	build_path = /obj/item/crowbar/advanced
 	build_type = PROTOLATHE
@@ -264,7 +264,7 @@
 
 /datum/design/advancedwelder
 	name = "Advanced Welding Tool"
-	desc = "Усовершенствованный сварочный инструмент, полученный с помощью технологии Abductor."
+	desc = "Усовершенствованный сварочный аппарат, созданный по технологии похитителей."
 	id = "alien_welder"
 	build_path = /obj/item/weldingtool/advanced
 	build_type = PROTOLATHE
@@ -274,7 +274,7 @@
 
 /datum/design/advancedmultitool
 	name = "Advanced Multitool"
-	desc = "Усовершенствованный мультитул, полученный с помощью технологии Abductor."
+	desc = "Усовершенствованный мультитул, созданный по технологии похитителей."
 	id = "alien_multitool"
 	build_path = /obj/item/multitool/advanced
 	build_type = PROTOLATHE
@@ -298,7 +298,7 @@
 
 /datum/design/alienscalpel
 	name = "Alien Scalpel"
-	desc = "Усовершенствованный скальпель, полученный с помощью технологии Abductor."
+	desc = "Усовершенствованный скальпель, созданный по технологии похитителей."
 	id = "alien_scalpel"
 	build_path = /obj/item/scalpel/alien
 	build_type = PROTOLATHE
@@ -308,7 +308,7 @@
 
 /datum/design/alienhemostat
 	name = "Alien Hemostat"
-	desc = "Усовершенствованный гемостат, полученный с помощью технологии Abductor."
+	desc = "Усовершенствованный кровоостанавливающий зажим, созданный по технологии похитителей."
 	id = "alien_hemostat"
 	build_path = /obj/item/hemostat/alien
 	build_type = PROTOLATHE
@@ -318,7 +318,7 @@
 
 /datum/design/alienretractor
 	name = "Alien Retractor"
-	desc = "Усовершенствованный ретрактор, полученный с помощью технологии Abductor."
+	desc = "Усовершенствованный ранорасширитель, созданный по технологии похитителей."
 	id = "alien_retractor"
 	build_path = /obj/item/retractor/alien
 	build_type = PROTOLATHE
@@ -328,7 +328,7 @@
 
 /datum/design/aliensaw
 	name = "Alien Circular Saw"
-	desc = "Усовершенствованная хирургическая пила, полученная с помощью технологии Abductor."
+	desc = "Усовершенствованная хирургическая пила, созданная по технологии похитителей."
 	id = "alien_saw"
 	build_path = /obj/item/circular_saw/alien
 	build_type = PROTOLATHE
@@ -338,7 +338,7 @@
 
 /datum/design/aliendrill
 	name = "Alien Drill"
-	desc = "Усовершенствованное сверло, полученное с помощью технологии Abductor."
+	desc = "Усовершенствованная хирургическая дрель, созданная по технологии похитителей."
 	id = "alien_drill"
 	build_path = /obj/item/surgicaldrill/alien
 	build_type = PROTOLATHE
@@ -348,7 +348,7 @@
 
 /datum/design/aliencautery
 	name = "Alien Cautery"
-	desc = "Передовое прижигание, полученное с помощью технологии Abductor."
+	desc = "Усовершенствованный прижигатель, созданный по технологии похитителей."
 	id = "alien_cautery"
 	build_path = /obj/item/cautery/alien
 	build_type = PROTOLATHE
@@ -362,7 +362,7 @@
 
 /datum/design/alien_combi_scalpel
 	name = "Alien Combi Scalpel"
-	desc = "Усовершенствованный комбинированный скальпель и пила, полученный с помощью технологии Abductor."
+	desc = "Усовершенствованный комбинированный скальпель с пилой, созданный по технологии похитителей."
 	id = "alien_combi_scalpel"
 	build_path = /obj/item/scalpel/advanced/alien
 	build_type = PROTOLATHE
@@ -372,7 +372,7 @@
 
 /datum/design/alien_combi_retractor
 	name = "Alien Combi Retractor"
-	desc = "Усовершенствованный комбинированный ретрактор и кровоостанавливающий зажим, полученный с помощью технологии Abductor."
+	desc = "Усовершенствованный ранорасширитель с кровоостанавливающим зажимом, созданный по технологии похитителей."
 	id = "alien_combi_retractor"
 	build_path = /obj/item/retractor/advanced/alien
 	build_type = PROTOLATHE
@@ -382,7 +382,7 @@
 
 /datum/design/alien_combi_drill
 	name = "Alien Combi Drill"
-	desc = "Усовершенствованное комбинированное сверло и прижигание, полученное с помощью технологии Abductor."
+	desc = "Усовершенствованная хирургическая дрель с прижигателем, созданная по технологии похитителей."
 	id = "alien_combi_drill"
 	build_path = /obj/item/surgicaldrill/advanced/alien
 	build_type = PROTOLATHE
@@ -406,7 +406,7 @@
 
 /datum/design/drapes_adv
 	name = "Smart Surgical Drapes"
-	desc = "Умный набор покрывал, синхронизированный с исследовательской сетью станции, позволяет проводить сложные операции без работающего компьютера."
+	desc = "Умные хирургические простыни, синхронизированные с исследовательской сетью станции, позволяют проводить сложные операции без операционного компьютера."
 	id = "drapes_adv"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 15000, /datum/material/silver = 2000, /datum/material/gold = 2000, /datum/material/diamond = 1000, /datum/material/bluespace = 1000)
@@ -446,7 +446,7 @@
 
 /datum/design/robotic_processor
 	name = "Robotic Processor"
-	desc = "Устройство для сканирования и инициирования новых синтетических деталей, помогающее устранять проблемы даже неквалифицированному персоналу."
+	desc = "Устройство для сканирования и инициализации новых синтетических деталей, позволяющее даже неквалифицированному персоналу устранять неисправности."
 	id = "robotic_pr"
 	build_type = PROTOLATHE
 	build_path = /obj/item/robotic_processor

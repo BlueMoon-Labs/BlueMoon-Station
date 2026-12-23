@@ -105,7 +105,7 @@
 
 /obj/item/reagent_containers/food/snacks/donut/caramel
 	name = "caramel donut"
-	desc = "Прекрасно сочетается с кружкой горячего кокоса."
+	desc = "Прекрасно сочетается с кружкой горячего какао."
 	icon_state = "donut_beige"
 	bonus_reagents = list(/datum/reagent/consumable/caramel = 3, /datum/reagent/consumable/sprinkles = 1)
 	tastes = list("donut" = 3, "buttery sweetness" = 1)
@@ -123,7 +123,7 @@
 
 /obj/item/reagent_containers/food/snacks/donut/blumpkin
 	name = "blumpkin donut"
-	desc = "Отлично сочетается с кружкой успокаивающего пьяного болвана."
+	desc = "Отлично сочетается с кружкой успокаивающего коктейля «Пьяный блампкин»."
 	icon_state = "donut_blue"
 	bonus_reagents = list(/datum/reagent/consumable/blumpkinjuice = 3, /datum/reagent/consumable/sprinkles = 1)
 	tastes = list("donut" = 2, "blumpkin" = 1)
@@ -132,7 +132,7 @@
 
 /obj/item/reagent_containers/food/snacks/donut/bungo
 	name = "bungo donut"
-	desc = "Отлично сочетается с каменной банкой восторга хиппи."
+	desc = "Отлично сочетается со стеклянной банкой коктейля «Восторг хиппи»."
 	icon_state = "donut_yellow"
 	bonus_reagents = list(/datum/reagent/consumable/bungojuice = 3, /datum/reagent/consumable/sprinkles = 1)
 	tastes = list("donut" = 3, "tropical sweetness" = 1)
@@ -161,7 +161,7 @@
 
 /obj/item/reagent_containers/food/snacks/donut/jelly
 	name = "jelly donut"
-	desc = "Ты желе?"
+	desc = "Что, завидно?"
 	icon_state = "jelly"
 	decorated_icon = "jelly_homer"
 	bonus_reagents = list(/datum/reagent/consumable/sugar = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
@@ -208,7 +208,7 @@
 
 /obj/item/reagent_containers/food/snacks/donut/jelly/caramel
 	name = "caramel jelly donut"
-	desc = "Прекрасно сочетается с кружкой горячего кокоса."
+	desc = "Прекрасно сочетается с кружкой горячего какао."
 	icon_state = "jelly_beige"
 	bonus_reagents = list(/datum/reagent/consumable/caramel = 3, /datum/reagent/consumable/sprinkles = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
 	tastes = list("jelly" = 1, "donut" = 3, "buttery sweetness" = 1)
@@ -226,7 +226,7 @@
 
 /obj/item/reagent_containers/food/snacks/donut/jelly/blumpkin
 	name = "blumpkin jelly donut"
-	desc = "Отлично сочетается с кружкой успокаивающего пьяного болвана."
+	desc = "Отлично сочетается с кружкой успокаивающего коктейля «Пьяный блампкин»."
 	icon_state = "jelly_blue"
 	bonus_reagents = list(/datum/reagent/consumable/blumpkinjuice = 3, /datum/reagent/consumable/sprinkles = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
 	tastes = list("jelly" = 1, "donut" = 2, "blumpkin" = 1)
@@ -235,7 +235,7 @@
 
 /obj/item/reagent_containers/food/snacks/donut/jelly/bungo
 	name = "bungo jelly donut"
-	desc = "Отлично сочетается с каменной банкой восторга хиппи."
+	desc = "Отлично сочетается со стеклянной банкой коктейля «Восторг хиппи»."
 	icon_state = "jelly_yellow"
 	bonus_reagents = list(/datum/reagent/consumable/bungojuice = 3, /datum/reagent/consumable/sprinkles = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
 	tastes = list("jelly" = 1, "donut" = 3, "tropical sweetness" = 1)
@@ -264,7 +264,7 @@
 
 /obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly
 	name = "jelly donut"
-	desc = "Ты желе?"
+	desc = "Что, завидно?"
 	icon_state = "jelly"
 	extra_reagent = /datum/reagent/toxin/slimejelly
 	foodtype = JUNKFOOD | GRAIN | FRIED | TOXIC | SUGAR | BREAKFAST
@@ -298,7 +298,7 @@
 
 /obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly/caramel
 	name = "caramel jelly donut"
-	desc = "Прекрасно сочетается с кружкой горячего кокоса."
+	desc = "Прекрасно сочетается с кружкой горячего какао."
 	icon_state = "jelly_beige"
 	bonus_reagents = list(/datum/reagent/consumable/caramel = 3, /datum/reagent/consumable/sprinkles = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
 	tastes = list("jelly" = 1, "donut" = 3, "buttery sweetness" = 1)
@@ -316,7 +316,7 @@
 
 /obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly/blumpkin
 	name = "blumpkin jelly donut"
-	desc = "Отлично сочетается с кружкой успокаивающего пьяного болвана."
+	desc = "Отлично сочетается с кружкой успокаивающего коктейля «Пьяный блампкин»."
 	icon_state = "jelly_blue"
 	bonus_reagents = list(/datum/reagent/consumable/blumpkinjuice = 3, /datum/reagent/consumable/sprinkles = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
 	tastes = list("jelly" = 1, "donut" = 2, "blumpkin" = 1)
@@ -325,7 +325,7 @@
 
 /obj/item/reagent_containers/food/snacks/donut/jelly/slimejelly/bungo
 	name = "bungo jelly donut"
-	desc = "Отлично сочетается с каменной банкой восторга хиппи."
+	desc = "Отлично сочетается со стеклянной банкой коктейля «Восторг хиппи»."
 	icon_state = "jelly_yellow"
 	bonus_reagents = list(/datum/reagent/consumable/bungojuice = 3, /datum/reagent/consumable/sprinkles = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
 	tastes = list("jelly" = 1, "donut" = 3, "tropical sweetness" = 1)
@@ -397,7 +397,7 @@
 
 /obj/item/reagent_containers/food/snacks/chawanmushi
 	name = "chawanmushi"
-	desc = "Легендарный яичный заварной крем, который делает врагов друзьями. Вероятно, слишком жарко, чтобы кошка могла есть."
+	desc = "Легендарный яичный заварной крем, который превращает врагов в друзей. Наверное, слишком горячий для кошки."
 	icon_state = "chawanmushi"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 1)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 5)
@@ -420,7 +420,7 @@
 
 /obj/item/reagent_containers/food/snacks/soylentgreen
 	name = "\improper Soylent Green"
-	desc = "Не сделан из людей. Честный." //Totally people.
+	desc = "Не из людей. Честно." //Totally people.
 	icon_state = "soylent_green"
 	trash = /obj/item/trash/waffles
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 1)
@@ -431,7 +431,7 @@
 
 /obj/item/reagent_containers/food/snacks/soylenviridians
 	name = "\improper Soylent Virdians"
-	desc = "Не сделан из людей. Честный." //Actually honest for once.
+	desc = "Не из людей. Честно." //Actually honest for once.
 	icon_state = "soylent_yellow"
 	trash = /obj/item/trash/waffles
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 1)
@@ -456,7 +456,7 @@
 
 /obj/item/reagent_containers/food/snacks/cookie
 	name = "cookie"
-	desc = "КУКИ!!!"
+	desc = "ПЕЧЕНЬЕ!!!"
 	icon_state = "COOKIE!!!"
 	bitesize = 1
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1)
@@ -468,7 +468,7 @@
 
 /obj/item/reagent_containers/food/snacks/dogtreat
 	name = "dog treat"
-	desc = "Это закуска-скуби. Верно?"
+	desc = "Это Скуби-снэк. Верно?"
 	icon_state = "dogtreat"
 	bitesize = 1
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1)
@@ -559,7 +559,7 @@
 
 /obj/item/reagent_containers/food/snacks/plumphelmetbiscuit
 	name = "plump helmet biscuit"
-	desc = "Это тонко приготовленный пухлый бисквит-шлемник. Ингредиенты — пухлый шлем исключительного измельчения и хорошо измельченная дварфийская пшеничная мука."
+	desc = "Это превосходно приготовленное печенье из толстошлемника. В состав входят исключительно мелко нарезанный толстошлемник и хорошо смолотая мука из дварфийской пшеницы."
 	icon_state = "phelmbiscuit"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 5)
@@ -571,7 +571,7 @@
 	var/fey = prob(10)
 	if(fey)
 		name = "exceptional plump helmet biscuit"
-		desc = "Микроволновка захватывает феерическое настроение! Он приготовил исключительный пухлый шлемный бисквит!"
+		desc = "Микроволновку охватило странное вдохновение! Она приготовила исключительное печенье из толстошлемника!"
 		bonus_reagents = list(/datum/reagent/medicine/omnizine = 5, /datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
 		foodtype += ANTITOXIC
 	. = ..()
@@ -592,7 +592,7 @@
 
 /obj/item/reagent_containers/food/snacks/hotdog
 	name = "hotdog"
-	desc = "Свежий, готовый идти дальше."
+	desc = "Свежий длиннющий хот-дог, который так и просится в рот."
 	icon_state = "hotdog"
 	bitesize = 3
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 3)
@@ -707,7 +707,7 @@
 
 /obj/item/reagent_containers/food/snacks/pancakes
 	name = "pancake"
-	desc = "Пушистый блин. Более мягкий и превосходный родственник вафель."
+	desc = "Пышный блинчик. Более мягкий и во всём лучший родственник вафли."
 	icon_state = "pancakes_1"
 	item_state = "pancakes"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 1)
@@ -753,7 +753,7 @@
 		if(0)
 			desc = initial(desc)
 		if(1 to 2)
-			desc = "Стопка пушистых блинов."
+			desc = "Стопка пышных блинов."
 		if(3 to 6)
 			desc = "Толстая стопка пышных блинов!"
 		if(7 to 9)

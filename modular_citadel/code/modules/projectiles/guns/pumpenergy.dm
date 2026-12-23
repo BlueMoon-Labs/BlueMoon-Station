@@ -5,7 +5,7 @@
 /obj/item/gun/energy/pumpaction		//parent object with all procs defined under. Useless in-game, but VERY important codewise
 	icon_state = "blaster"
 	name = "pump-action particle blaster"
-	desc = "Энергетическая пушка помпового действия, требующая ручной перестановки для зарядки суперконденсаторов."
+	desc = "Помповое энергетическое ружьё, требующее ручного передёргивания цевья для зарядки суперконденсаторов."
 	icon = 'modular_citadel/icons/obj/guns/pumpactionblaster.dmi'
 	cell_type = /obj/item/stock_parts/cell/pumpaction
 	var/recentpump = 0 // to prevent spammage
@@ -114,7 +114,7 @@
 /obj/item/gun/energy/pumpaction/blaster
 	icon_state = "blaster"
 	name = "pump-action particle blaster"
-	desc = "Нелетальный помповый бластер с ускоренным режимом стрельбы. Требуется ручная перестановка после каждого выстрела для зарядки встроенной батареи суперконденсаторов."
+	desc = "Нелетальный помповый бластер частиц с форсированным режимом стрельбы. После каждого выстрела необходимо вручную передёрнуть цевьё для зарядки встроенной батареи суперконденсаторов."
 	item_state = "particleblaster"
 	lefthand_file = 'modular_citadel/icons/mob/inhands/guns_lefthand.dmi'
 	righthand_file = 'modular_citadel/icons/mob/inhands/guns_righthand.dmi'
@@ -127,7 +127,7 @@
 /obj/item/gun/energy/pumpaction/defender
 	icon_state = "defender"
 	name = "particle defender"
-	desc = "Помповый бластер частиц с уникальной камерой фокусировки частиц, оптимизированной для решительной деэскалации. Требуется ручная перестановка после каждого выстрела для зарядки встроенной батареи суперконденсаторов."
+	desc = "Помповый бластер частиц с уникальной фокусирующей камерой, оптимизированной для решительной деэскалации. После каждого выстрела необходимо вручную передёрнуть цевьё для зарядки встроенной батареи суперконденсаторов."
 	item_state = "particleblaster"
 	lefthand_file = 'modular_citadel/icons/mob/inhands/guns_lefthand.dmi'
 	righthand_file = 'modular_citadel/icons/mob/inhands/guns_righthand.dmi'

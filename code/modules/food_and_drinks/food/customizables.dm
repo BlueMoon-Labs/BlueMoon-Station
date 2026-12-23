@@ -200,7 +200,7 @@
 
 /obj/item/reagent_containers/food/snacks/customizable/pasta
 	name = "spaghetti"
-	desc = "Лапша. С вещами. Вкусный."
+	desc = "Лапша. С чем-то. Вкусно."
 	ingredients_placement = INGREDIENTS_SCATTER
 	ingMax = 6
 	icon = 'icons/obj/food/pizzaspaghetti.dmi'
@@ -218,7 +218,7 @@
 
 /obj/item/reagent_containers/food/snacks/customizable/pizza
 	name = "pizza"
-	desc = "Персонализированная пицца на сковороде, рассчитанная только на одного человека."
+	desc = "Пицца на сковороде с начинкой на ваш вкус, рассчитанная на одного человека."
 	ingredients_placement = INGREDIENTS_SCATTER
 	ingMax = 8
 	slice_path = /obj/item/reagent_containers/food/snacks/pizzaslice/custom

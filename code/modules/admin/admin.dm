@@ -349,7 +349,7 @@
 /datum/admins/proc/end_round()
 	set category = "Server"
 	set name = "End Round"
-	set desc = "Пытается создать окончательный отчет, а затем органически перезапустить сервер."
+	set desc = "Пытается сформировать отчёт о конце раунда, а затем штатно перезапустить сервер."
 
 	if (!usr.client.holder)
 		return
@@ -433,7 +433,7 @@
 
 /datum/admins/proc/toggleaooc()
 	set category = "Server"
-	set desc="Переключиться на сука"
+	set desc="Переключить эту хрень"
 	set name="Toggle Antag OOC"
 	toggle_aooc()
 	log_admin("[key_name(usr)] toggled Antagonist OOC.")
@@ -504,7 +504,7 @@
 
 /datum/admins/proc/toggleMulticam()
 	set category = "Server"
-	set desc="Включает и выключает мутликам."
+	set desc="Включает и выключает просмотр нескольких камер."
 	set name="Toggle Multicam"
 	var/almcam = CONFIG_GET(flag/allow_ai_multicam)
 	CONFIG_SET(flag/allow_ai_multicam, !almcam)
@@ -520,7 +520,7 @@
 
 /datum/admins/proc/toggleaban()
 	set category = "Server"
-	set desc="Респаун в основном"
+	set desc="По сути, возрождение"
 	set name="Toggle Respawn"
 	var/new_nores = CONFIG_GET(flag/respawns_enabled)
 	CONFIG_SET(flag/respawns_enabled, !new_nores)

@@ -166,7 +166,7 @@
 
 /turf/open/floor/holofloor/ice
 	name = "ice sheet"
-	desc = "Лист твёрдого льда. Выглядит скользко."
+	desc = "Пласт твёрдого льда. Выглядит скользко."
 	icon = 'icons/turf/floors/ice_turf.dmi'
 	icon_state = "unsmooth"
 	baseturfs = /turf/open/floor/holofloor/ice

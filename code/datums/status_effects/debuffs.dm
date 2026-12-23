@@ -224,7 +224,7 @@
 
 /atom/movable/screen/alert/status_effect/asleep
 	name = "Asleep"
-	desc = "Вы заснули. Подождите немного, и вы должны проснуться. Если только ты этого не сделаешь, учитывая, насколько ты беспомощен."
+	desc = "Вы заснули. Подождите немного, и вы должны проснуться. Если вообще проснётесь: сейчас вы совершенно беспомощны."
 	icon_state = "asleep"
 
 /datum/status_effect/staggered
@@ -409,7 +409,7 @@
 
 /atom/movable/screen/alert/status_effect/his_wrath
 	name = "His Wrath"
-	desc = "Ты сбежал от Его Благодати вместо того, чтобы накормить Его, и теперь страдаешь."
+	desc = "Вы сбежали от Его Милости, вместо того чтобы накормить Его, и теперь страдаете."
 	icon_state = "his_grace"
 	alerttooltipstyle = "hisgrace"
 
@@ -1195,7 +1195,7 @@
 
 /atom/movable/screen/alert/status_effect/ichorial_stain
 	name = "Ichorial Stain"
-	desc = "Твое тело покрыто синим сукровицей! Вас невозможно оживить с помощью матриц жизненной силы."
+	desc = "Ваше тело покрыто синей сукровицей! Вас невозможно оживить с помощью матриц жизненной силы."
 	icon_state = "ichorial_stain"
 	alerttooltipstyle = "clockcult"
 
@@ -1231,7 +1231,7 @@
 
 /atom/movable/screen/alert/status_effect/strandling
 	name = "Choking strand"
-	desc = "Волшебная нить Durathread обвивает вашу шею, не давая вам дышать! Нажмите на этот значок, чтобы удалить прядь."
+	desc = "Волшебная нить дюраткани обвивает вашу шею, не давая дышать! Нажмите на этот значок, чтобы снять нить."
 	icon_state = "his_grace"
 	alerttooltipstyle = "hisgrace"
 	clickable_glow = TRUE
@@ -1416,7 +1416,7 @@
 
 /atom/movable/screen/alert/status_effect/dna_melt
 	name = "Genetic Breakdown"
-	desc = "Я не чувствую себя так хорошо. Ваше тело не может справиться с мутациями! У вас есть одна минута, чтобы устранить мутации, иначе вас постигнет ужасная судьба."
+	desc = "Что-то мне нехорошо. Ваше тело не справляется с мутациями! У вас есть одна минута, чтобы избавиться от них, иначе вас постигнет ужасная судьба."
 	icon_state = "dna_melt"
 
 /datum/status_effect/fake_virus

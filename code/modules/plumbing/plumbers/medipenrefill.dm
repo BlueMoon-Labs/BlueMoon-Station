@@ -3,7 +3,7 @@
 
 /obj/machinery/medipen_refiller
 	name = "Medipen Refiller"
-	desc = "Машина, которая наполняет использованные аптечки химикатами."
+	desc = "Устройство для повторной заправки использованных медипенов химикатами."
 	icon = 'icons/obj/machines/medipen_refiller.dmi'
 	icon_state = "medipen_refiller"
 	density = TRUE

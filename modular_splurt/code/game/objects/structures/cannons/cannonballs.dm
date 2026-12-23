@@ -25,7 +25,7 @@
 /obj/item/stack/cannonball/shellball
 	name = "explosive shellballs"
 	singular_name = "explosive shellball"
-	desc = "Взрывоопасный антиматериальный и противобатарейный снаряд-пушечное ядро. Отлично справляется с любой стеной, обеспечивая легкий вход."
+	desc = "Разрывное пушечное ядро для поражения техники и контрбатарейной стрельбы. Отлично разносит стены, позволяя легко попасть внутрь."
 	color = "#FF0000"
 	merge_type = /obj/item/stack/cannonball/shellball
 	projectile_type = /obj/item/projectile/bullet/cannonball/explosive
@@ -40,7 +40,7 @@
 	name = "malfunction shots"
 	singular_name = "malfunction shot"
 	icon_state = "emp_cannonballs"
-	desc = "Выстрел, наполненный двумя камерами, которые при ударе объединяются, создавая химическое ЭМИ. Что все это значит? Кто знает. Современное пиратство действительно потеряло душу от этих новомодных вещей."
+	desc = "Снаряд с двумя камерами, содержимое которых смешивается при ударе, создавая химический ЭМИ. Что всё это значит? Кто знает. С этими новомодными штуками современное пиратство совсем потеряло душу."
 	max_amount = 4
 	merge_type = /obj/item/stack/cannonball/emp
 	projectile_type = /obj/item/projectile/bullet/cannonball/emp
@@ -48,7 +48,7 @@
 /obj/item/stack/cannonball/the_big_one
 	name = "\"The Biggest Ones\""
 	singular_name = "\"The Biggest One\""
-	desc = "Безумное количество взрывчатки застряло в массивном пушечном ядре. Последнее пушечное ядро, которое вы когда-либо выстрелите в бою, главным образом потому, что после этого стрелять будет не во что."
+	desc = "Безумное количество взрывчатки, запихнутое в массивное пушечное ядро. Последнее ядро, которым вы выстрелите в бою, главным образом потому, что после этого стрелять будет не во что."
 	max_amount = 5
 	icon_state = "biggest_cannonballs"
 	merge_type = /obj/item/stack/cannonball/the_big_one

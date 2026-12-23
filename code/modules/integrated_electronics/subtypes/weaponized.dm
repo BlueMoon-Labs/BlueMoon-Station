@@ -224,7 +224,7 @@
 /obj/item/integrated_circuit/weaponized/grenade/proc/attach_grenade(var/obj/item/grenade/G)
 	attached_grenade = G
 	G.forceMove(src)
-	desc += " К нему прилагается \An [attached_grenade]!"
+	desc += " К схеме прикреплена \An [attached_grenade]!"
 
 /obj/item/integrated_circuit/weaponized/grenade/proc/detach_grenade()
 	if(!attached_grenade)
@@ -235,7 +235,7 @@
 
 /obj/item/integrated_circuit/weaponized/air_cannon
 	name = "pneumatic cannon"
-	desc = "Компактная пневматическая пушка, позволяющая бросать предметы изнутри или рядом с плитками с достаточно высокой скоростью, чтобы нанести урон. Для воспламенения требуется воздух из баллона."
+	desc = "Компактная пневматическая пушка, запускающая предметы из сборки или с соседних клеток с достаточной для нанесения урона скоростью. Для выстрела нужен воздух из баллона."
 	extended_desc = "The first and second inputs need to be numbers which correspond to the coordinates to throw objects at relative to the machine itself. \
 	The 'fire' activator will cause the mechanism to attempt to launch objects at the coordinates, if possible. Note that the \
 	projectile needs to be inside the machine, or on an adjacent tile, and must be medium sized or smaller. The assembly \

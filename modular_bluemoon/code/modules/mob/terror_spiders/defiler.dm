@@ -9,7 +9,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/defiler
 	name = "Defiler of Terror"
-	desc = "Зловещий на вид белый паук, его призрачные глаза и злобные клыки – кошмары."
+	desc = "Зловещий на вид белый паук. Его призрачные глаза и жуткие клыки словно сошли из ночных кошмаров."
 	ai_target_method = TS_DAMAGE_POISON
 	icon_state = "terror_white"
 	icon_living = "terror_white"

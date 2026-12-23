@@ -190,7 +190,7 @@
 
 /obj/effect/temp_visual/paperwiz_dying
 	name = "craft portal"
-	desc = "Червоточина, затягивающая волшебника в пустоту. Аккуратный."
+	desc = "Червоточина, затягивающая волшебника в пустоту. Здорово."
 	layer = ABOVE_OPEN_TURF_LAYER
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "paperwiz_poof"

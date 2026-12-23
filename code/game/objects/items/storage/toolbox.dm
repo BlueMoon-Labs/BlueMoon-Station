@@ -104,7 +104,7 @@ GLOBAL_LIST_EMPTY(rubber_toolbox_icons)
 
 /obj/item/storage/toolbox/mechanical/old/heirloom
 	name = "old, robust toolbox" //this will be named "X family toolbox"
-	desc = "Видели лучшие дни."
+	desc = "Знавал лучшие времена."
 	slot_flags = ITEM_SLOT_BELT
 	//Citadel change buffed to base levels
 	total_mass = 2
@@ -292,7 +292,7 @@ GLOBAL_LIST_EMPTY(rubber_toolbox_icons)
 
 /obj/item/storage/toolbox/ammo
 	name = "ammunition case (7.62mm stripper clips)"
-	desc = "Он содержит несколько стриптизерш формата 7.62."
+	desc = "Содержит несколько обойм калибра 7.62."
 	icon_state = "ammobox"
 	item_state = "ammobox"
 	var/ammotype = /obj/item/ammo_box/a762 // make sure this is a typepath thanks
@@ -311,7 +311,7 @@ GLOBAL_LIST_EMPTY(rubber_toolbox_icons)
 
 /obj/item/storage/toolbox/infiltrator
 	name = "insidious case"
-	desc = "В этом кейсе, на котором изображена эмблема Синдиката, находится полный стелс-костюм лазутчика, в нем достаточно места для размещения оружия, если это необходимо, и в то же время он является довольно тяжелым орудием для дробления в трудной ситуации."
+	desc = "Кейс с эмблемой Синдиката содержит полный комплект стелс-костюма лазутчика. При необходимости в нём хватит места и для оружия, а в крайнем случае сам тяжёлый кейс сойдёт за дубину."
 	icon_state = "infiltrator_case"
 	item_state = "infiltrator_case"
 	lefthand_file = 'icons/mob/inhands/equipment/case_lefthand.dmi'
@@ -410,7 +410,7 @@ GLOBAL_LIST_EMPTY(rubber_toolbox_icons)
 
 /obj/item/storage/toolbox/rubber
 	name = "rubber toolbox"
-	desc = "Надувной. Очень безопасно."
+	desc = "Прыгучий. Очень безопасный."
 	flags_1 = null
 	custom_materials = null
 	damtype = STAMINA

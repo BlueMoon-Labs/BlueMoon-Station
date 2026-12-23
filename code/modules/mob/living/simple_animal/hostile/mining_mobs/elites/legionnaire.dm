@@ -232,7 +232,7 @@
 //The legionnaire's head.  Basically the same as any legion head, but we have to tell our creator when we die so they can generate another head.
 /mob/living/simple_animal/hostile/asteroid/elite/legionnairehead
 	name = "legionnaire head"
-	desc = "Голова легионера плывет сама по себе.  Не следует подходить слишком близко, хотя, как только он вас увидит, у вас действительно не останется выбора."
+	desc = "Голова легионера парит сама по себе. Не стоит подходить слишком близко, хотя, когда она вас заметит, выбора у вас уже не останется."
 	icon_state = "legionnaire_head"
 	icon_living = "legionnaire_head"
 	icon_aggro = "legionnaire_head"

@@ -1,7 +1,7 @@
 // Potato
 /obj/item/seeds/potato
 	name = "pack of potato seeds"
-	desc = "Сварите их! Разомните их! Засунь их в тушеное мясо!"
+	desc = "Сварить! Размять! Да в рагу добавить!"
 	icon_state = "seed-potato"
 	species = "potato"
 	plantname = "Potato Plants"
@@ -21,7 +21,7 @@
 /obj/item/reagent_containers/food/snacks/grown/potato
 	seed = /obj/item/seeds/potato
 	name = "potato"
-	desc = "Сварите их! Разомните их! Засунь их в тушеное мясо!"
+	desc = "Сварить! Размять! Да в рагу добавить!"
 	icon_state = "potato"
 	filling_color = "#E9967A"
 	bitesize = 100
@@ -62,6 +62,6 @@
 /obj/item/reagent_containers/food/snacks/grown/potato/sweet
 	seed = /obj/item/seeds/potato/sweet
 	name = "sweet potato"
-	desc = "Это мило."
+	desc = "Он сладкий."
 	icon_state = "sweetpotato"
 	distill_reagent = /datum/reagent/consumable/ethanol/sbiten

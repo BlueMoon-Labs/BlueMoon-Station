@@ -1,5 +1,5 @@
 /obj/item/ammo_casing/caseless
-	desc = "Безгильзовая гильза."
+	desc = "Безгильзовый патрон."
 	firing_effect_type = null
 	heavy_metal = FALSE
 

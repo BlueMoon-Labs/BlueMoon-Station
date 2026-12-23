@@ -74,7 +74,7 @@
 	charges--
 
 /obj/item/gun/magic/wand/death/debug
-	desc = "В некоторых темных кругах это известно как «друг тестировщика-клонирования»."
+	desc = "В некоторых малоизвестных кругах её называют «другом испытателя клонирования»."
 	max_charges = 500
 	variable_charges = FALSE
 	can_charge = TRUE

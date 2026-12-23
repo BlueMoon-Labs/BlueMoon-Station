@@ -80,7 +80,7 @@
 	name = "Necromorph"
 	real_name = "Necromorph"
 	icon = 'modular_bluemoon/icons/mob/necros.dmi'
-	desc = "Эй, внизу, обнимаю!"
+	desc = "Эй, там, внизу, давай обнимемся!"
 	icon_state = "alien_s"
 	icon_living = "alien_s"
 	maxHealth = 100

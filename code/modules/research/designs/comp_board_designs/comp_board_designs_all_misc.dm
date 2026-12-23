@@ -1,7 +1,7 @@
 ///////////////////Computer Boards///////////////////////////////////
 /datum/design/board
 	name = "Computer Design ( NULL ENTRY )"
-	desc = "Пустая компьютерная доска!"
+	desc = "Пустая компьютерная плата!"
 	build_type = IMPRINTER
 	materials = list(/datum/material/glass = 1000)
 
@@ -15,7 +15,7 @@
 
 /datum/design/board/orion_trail
 	name = "Computer Design (Orion Trail Arcade Machine)"
-	desc = "Позволяет создавать печатные платы, используемые для сборки новой машины Orion Trail."
+	desc = "Позволяет изготавливать платы для сборки нового игрового автомата Orion Trail."
 	id = "arcade_orion"
 	build_path = /obj/item/circuitboard/computer/arcade/orion_trail
 	category = list("Computer Boards")
@@ -55,7 +55,7 @@
 
 /datum/design/board/shuttle_docker
 	name = "Computer Design (Private Navigation Computer)"
-	desc = "Позволяет создавать печатные платы, используемые для создания консоли, позволяющей нацеливаться на индивидуальные места полета."
+	desc = "Позволяет изготавливать платы для консоли выбора произвольных пунктов назначения полёта."
 	id = "shuttle_docker"
 	build_path = /obj/item/circuitboard/computer/shuttle/docker
 	category = list("Computer Boards")

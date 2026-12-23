@@ -45,14 +45,14 @@
 /obj/item/clothing/neck/eidolon_cape
 	name = "Eidolon officer cape"
 	desc = "Накидка оперативников МИ13, зарекомендовавших себя в корпорации Эйдолон, \
-			, наделенная фиолетовой энергией, выглядит очень стильно и даже не сковывает движений."
+			наделённая фиолетовой энергией, она выглядит очень стильно и даже не сковывает движений."
 	icon_state = "eidolon_cape"
 	item_state = "eidolon_cape"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/neck.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/neck.dmi'
 
 /obj/item/clothing/neck/cloak/cybersun/civil
-	desc = "Сувенирная версия без защитного плаща, которую носят высокопоставленные сотрудники Киберсолнца, Киберсолнце взойдет!"
+	desc = "Не обладающая защитными свойствами сувенирная версия плаща высших сотрудников Cybersun. Киберсолнце взойдёт!"
 	armor_type = /datum/armor/none
 
 /datum/action/item_action/polychromic/circuit/cloak
@@ -189,7 +189,7 @@
 
 /obj/item/clothing/neck/cloak/wintercape
 	name = "Winter Cape"
-	desc = "Накидка изготовлена из достаточно плотной ткани и отделана золотом. Сама накидка выполнена в зимнем стиле, с ледяными акцентами и заметными золотыми бретелями."
+	desc = "Накидка изготовлена из достаточно плотной ткани и отделана золотом. Сама накидка выполнена в зимнем стиле, с ледяными акцентами и заметными золотыми погонами."
 	icon_state = "wintercape"
 	item_state = "wintercape"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/neck.dmi'
@@ -279,7 +279,7 @@
 
 /obj/item/clothing/neck/donator/bm/baron
 	name = "terrifying cloak"
-	desc = "Черный плащ из дорогой ткани с распущенными волосами какого-то странного существа на шее."
+	desc = "Чёрный плащ из дорогой ткани с воротником из длинной шерсти какого-то странного существа."
 	icon_state = "baron"
 	w_class = WEIGHT_CLASS_NORMAL
 

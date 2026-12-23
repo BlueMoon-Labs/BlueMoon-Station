@@ -49,7 +49,7 @@
 
 /obj/effect/proc_holder/spell/aoe_turf/conjure/summonEdSwarm //test purposes - Also a lot of fun
 	name = "Dispense Wizard Justice"
-	desc = "Это заклинание вершит правосудие среди волшебников."
+	desc = "Это заклинание вершит правосудие волшебника."
 
 	summon_type = list(/mob/living/simple_animal/bot/ed209)
 	summon_amt = 10

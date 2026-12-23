@@ -12,7 +12,7 @@
 
 /mob/living/simple_animal/hostile/poison/bees
 	name = "bee"
-	desc = "Жужжащая пчелка, скупая сти- Ой!"
+	desc = "Жуж-жуж, пчёлка, жаль-жаль... Ай!"
 	icon_state = ""
 	icon_living = ""
 	icon = 'icons/mob/bees.dmi'
@@ -265,7 +265,7 @@
 
 /mob/living/simple_animal/hostile/poison/bees/space
 	name = "killer space bee"
-	desc = "Я имею в виду, что убийца - это «В» имени..."
+	desc = "Ну, слово «убийца» есть прямо в названии..."
 	atmos_requirements = list("min_oxy" = 0, "max_oxy" = 0, "min_tox" = 0, "max_tox" = 0, "min_co2" = 0, "max_co2" = 0, "min_n2" = 0, "max_n2" = 0)
 	minbodytemp = 0
 	maxbodytemp = 1500

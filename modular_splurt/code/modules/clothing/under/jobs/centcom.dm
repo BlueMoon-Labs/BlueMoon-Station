@@ -1,6 +1,6 @@
 /obj/item/clothing/under/rank/centcom
 	name = "centcom base uniform"
-	desc = "Не стоит это видеть, и не только потому, что это CC!"
+	desc = "Вам не следовало это видеть, и не только потому, что это принадлежит ЦентКому!"
 	icon = 'modular_splurt/icons/obj/clothing/centcom.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/centcom.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/centcom_digi.dmi'
@@ -26,14 +26,14 @@
 
 /obj/item/clothing/under/rank/centcom/officer
 	name = "centcom officer jumpsuit"
-	desc = "Бережливый, Зеленый и Подлый. Запах собственной важности."
+	desc = "Подтянутый, зелёный и злой. Так и пахнет самомнением."
 	icon_state = "official"
 	item_state = "official"
 	can_adjust = TRUE
 
 /obj/item/clothing/under/rank/centcom/officer/turtleneck
 	name = "CentCom official's turtleneck"
-	desc = "Формальный костюм с удобной и теплой водолазкой, которую носят торговцы бумагами ЦентКома, — обычная униформа, обычно используемая инспекторами. Серебряная пряжка пояса легко указывает на их ранг."
+	desc = "Строгий костюм с удобной тёплой водолазкой, который носят бумагомараки ЦентКома. Такая форма обычно встречается у инспекторов. Серебряная пряжка ремня позволяет легко определить их ранг."
 	icon_state = "official_turtleneck"// Sprites by Ebin-Halcyon
 
 /obj/item/clothing/under/rank/centcom/sweater
@@ -80,7 +80,7 @@
 
 /obj/item/clothing/under/rank/centcom/tacticalengi
 	name = "tactical engie centcom uniform"
-	desc = "\"I решают практические задачи.\""
+	desc = "\"Я решаю практические проблемы.\""
 	icon_state = "military_eng"
 	item_state = "military_eng"
 	can_adjust = FALSE
@@ -92,13 +92,13 @@
 
 /obj/item/clothing/under/rank/centcom/consultant
 	name = "CentCom representative's suit"
-	desc = "Элегантная униформа сотрудников станции ЦентКом, удобные брюки и серебряная маркировка, обозначающая звание \"Представитель\"."
+	desc = "Элегантная униформа представителей ЦентКома на станции: удобные брюки и серебряные знаки различия, обозначающие ранг \"Представитель\"."
 	icon_state = "rep"
 	item_state = "rep"
 
 /obj/item/clothing/under/rank/centcom/consultant/skirt
 	name = "CentCom representative's suitskirt"
-	desc = "Элегантная униформа сотрудников станции ЦентКом, удобная юбка и серебряная маркировка, обозначающая звание \"Представитель\"."
+	desc = "Элегантная униформа представителей ЦентКома на станции: удобная юбка и серебряные знаки различия, обозначающие ранг \"Представитель\"."
 	icon_state = "rep_skirt"
 	item_state = "rep_skirt"
 	alternate_worn_layer = DRESS_LAYER

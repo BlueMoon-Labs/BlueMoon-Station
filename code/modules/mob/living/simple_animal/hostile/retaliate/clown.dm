@@ -78,7 +78,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/clown/lube
 	name = "Living Lube"
-	desc = "Лужа смазки, ожившая хонкмать."
+	desc = "Лужа смазки, оживлённая Хонкматерью."
 	icon_state = "lube"
 	icon_living = "lube"
 	turns_per_move = 1
@@ -257,7 +257,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/clown/clownhulk/destroyer
 	name = "The Destroyer"
-	desc = "Древнее существо, рожденное тайным сигналом."
+	desc = "Древнее существо, рождённое колдовским хонканьем."
 	icon_state = "destroyer"
 	icon_living = "destroyer"
 	response_disarm_continuous = "bounces off of"
@@ -308,7 +308,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/clown/mutant/blob
 	name = "Something that was once a clown"
-	desc = "Гротескная выпуклая фигура, далекая от своего первоначального состояния мутировавшая."
+	desc = "Гротескная раздувшаяся фигура, до неузнаваемости искажённая мутациями."
 	icon_state = "blob"
 	icon_living = "blob"
 	speak = list("hey, buddy", "HONK!!!", "H-h-h-H-HOOOOONK!!!!", "HONKHONKHONK!!!", "HEY, BUCKO, GET BACK HERE!!!", "HOOOOOOOONK!!!")
@@ -324,7 +324,7 @@
 /mob/living/simple_animal/hostile/retaliate/clown/mutant/goblin
 	icon = 'icons/mob/animal.dmi'
 	name = "clown goblin"
-	desc = "Крошечная маска для ходьбы и клоунские туфли. Вы хотите посигналить ему носом!"
+	desc = "Крошечная ходячая маска в клоунских туфлях. Так и хочется нажать на его нос, чтобы он хонкнул!"
 	playable_by_ghost = TRUE
 	ghost_possess_title = "Клоун-гоблин"
 	ghost_possess_question = "Стать клоун-гоблином?"

@@ -4,7 +4,7 @@
 
 /obj/item/gun/energy/e_gun/cx
 	name = "\improper CX Model D Energy Gun"
-	desc = "Дорогой гибридный энергетический пистолет с двумя настройками: отключить и убить. Производитель CX Armories. Имеет полихромное покрытие."
+	desc = "Неоправданно дорогой гибридный энергетический пистолет с двумя режимами: обезвреживание и убийство. Производитель CX Armories. Имеет полихромное покрытие."
 	icon = 'modular_citadel/icons/obj/guns/cit_guns.dmi'
 	icon_state = "cxe"
 	lefthand_file = 'modular_citadel/icons/mob/citadel/guns_lefthand.dmi'

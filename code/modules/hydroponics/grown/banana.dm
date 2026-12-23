@@ -1,7 +1,7 @@
 // Banana
 /obj/item/seeds/banana
 	name = "pack of banana seeds"
-	desc = "Это семена, из которых вырастают банановые деревья. Когда вырастет, держитесь подальше от клоуна."
+	desc = "Семена банановых деревьев. Держите урожай подальше от клоуна."
 	icon_state = "seed-banana"
 	species = "banana"
 	plantname = "Banana Tree"
@@ -69,7 +69,7 @@
 // Mimana - invisible sprites are totally a feature!
 /obj/item/seeds/banana/mime
 	name = "pack of mimana seeds"
-	desc = "Это семена, из которых вырастают деревья мимана. Когда вырастет, держитесь подальше от мимов."
+	desc = "Семена мимановых деревьев. Держите урожай подальше от мима."
 	icon_state = "seed-mimana"
 	species = "mimana"
 	plantname = "Mimana Tree"
@@ -91,14 +91,14 @@
 /obj/item/grown/bananapeel/mimanapeel
 	seed = /obj/item/seeds/banana/mime
 	name = "mimana peel"
-	desc = "Мимановый пилинг."
+	desc = "Кожура мимана."
 	icon_state = "mimana_peel"
 	item_state = "mimana_peel"
 
 // Bluespace Banana
 /obj/item/seeds/banana/bluespace
 	name = "pack of bluespace banana seeds"
-	desc = "Это семена, из которых вырастают блюспейс банановые деревья. Когда вырастет, держитесь подальше от блюспейс-клоуна."
+	desc = "Семена блюспейс-банановых деревьев. Держите урожай подальше от блюспейс-клоуна."
 	icon_state = "seed-banana-blue"
 	species = "bluespacebanana"
 	icon_grow = "banana-grow"

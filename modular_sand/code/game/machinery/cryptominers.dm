@@ -303,7 +303,7 @@
 
 /obj/machinery/cryptominer/syndie
 	name = "syndicate cryptocurrency miner"
-	desc = "Эта удобная машина будет производить кредиты для вашего личного удовольствия. Этот не донесет на тебя Карго."
+	desc = "Эта удобная машина будет производить кредиты для вашего личного удовольствия. Она не выдаст вас отделу снабжения."
 	icon_state = "off_syndie"
 	density = TRUE
 	use_power = IDLE_POWER_USE

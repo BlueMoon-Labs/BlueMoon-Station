@@ -989,7 +989,7 @@
 
 /datum/action/innate/bonechill
 	name = "Bone Chill"
-	desc = "Сотрясайте кости и вселяйте страх в своих врагов!"
+	desc = "Загремите костями и вселите страх во врагов!"
 	check_flags = AB_CHECK_CONSCIOUS
 	icon_icon = 'icons/mob/actions/actions_spells.dmi'
 	button_icon_state = "bonechill"

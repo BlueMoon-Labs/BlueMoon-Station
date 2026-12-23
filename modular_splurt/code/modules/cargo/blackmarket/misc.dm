@@ -1,7 +1,7 @@
 //Normal
 /datum/blackmarket_item/consumable/radbgone
 	name = "radiation treatment kit"
-	desc = "Используется для лечения незначительного токсичного содержимого крови и серьезного радиационного отравления."
+	desc = "Используется для выведения небольшого количества токсинов из крови и лечения сильного радиационного отравления."
 	item = /obj/item/storage/firstaid/radbgone
 	stock_min = 2
 	stock_max = 20

@@ -16,7 +16,7 @@
 	if(message_to_display)
 		to_chat(src, message_to_display)
 
-/mob/living/proc/pick_receiving_organ(mob/living/carbon/L, flag = CAN_CUM_INTO, title = "Climax", desc = "в какой дырке?")
+/mob/living/proc/pick_receiving_organ(mob/living/carbon/L, flag = CAN_CUM_INTO, title = "Climax", desc = "в какое отверстие?")
 	if (!istype(L))
 		return
 	var/list/receivers_list

@@ -345,7 +345,7 @@
 
 /obj/item/circuitboard/machine/thermomachine
 	name = "Thermomachine (Machine Board)"
-	desc = "Для переключения трубоукладчика можно использовать мультитул."
+	desc = "Для переключения слоя труб можно использовать мультитул."
 	build_path = /obj/machinery/atmospherics/components/unary/thermomachine
 	var/pipe_layer = PIPING_LAYER_DEFAULT
 	req_components = list(
@@ -796,7 +796,7 @@
 	name = "ChemMaster 3000 (Machine Board)"
 	icon_state = "medical"
 	build_path = /obj/machinery/chem_master
-	desc = "Повернуть диск выбора режима \"\" можно с помощью отвертки."
+	desc = "Повернуть регулятор \"выбора режима\" можно с помощью отвёртки."
 	req_components = list(
 		/obj/item/reagent_containers/glass/beaker = 2,
 		/obj/item/stock_parts/manipulator = 1,
@@ -1053,7 +1053,7 @@
 
 /obj/item/circuitboard/machine/mechfab/emagged
 	name = "Hacked Exosuit Fabricator (Machine Board)"
-	desc = "Печатная плата для взломанного производителя экзокостюмов без каких-либо требований к доступу."
+	desc = "Печатная плата для взломанного фабрикатора экзокостюмов без ограничений доступа."
 	icon_state = "science"
 	build_path = /obj/machinery/mecha_part_fabricator/emagged
 	req_components = list(

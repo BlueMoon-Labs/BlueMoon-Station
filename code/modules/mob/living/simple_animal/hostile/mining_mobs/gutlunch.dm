@@ -1,7 +1,7 @@
 //Gutlunches, passive mods that devour blood and gibs
 /mob/living/simple_animal/hostile/asteroid/gutlunch
 	name = "gutlunch"
-	desc = "Мусорщик, питающийся сырым мясом, часто встречающийся рядом с пеплоходами. Производит густое питательное молоко."
+	desc = "Падальщик, питающийся сырым мясом и часто встречающийся рядом с пеплоходами. Даёт густое питательное молоко."
 	icon = 'icons/mob/lavaland/lavaland_monsters.dmi'
 	icon_state = "gutlunch"
 	icon_living = "gutlunch"

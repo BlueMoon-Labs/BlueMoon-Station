@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/targeted/genetic
 	name = "Genetic"
-	desc = "Это заклинание вызывает у цели ряд мутаций и инвалидностей."
+	desc = "Это заклинание вызывает у цели ряд мутаций и нарушений функций организма."
 
 	var/list/active_on = list()
 	var/list/traits = list() //disabilities

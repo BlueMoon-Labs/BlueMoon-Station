@@ -426,7 +426,7 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 /client/verb/fix_ui_layout()
 	set name = "Fix UI Layout"
 	set category = "OOC"
-	set desc = "Сбросьте разделители и макет панели для обеспечения безопасности при высоком разрешении."
+	set desc = "Сбрасывает разделители и расположение панелей для корректного отображения при высоком DPI."
 
 	acquire_dpi()
 	normalize_ui_layout()

@@ -25,7 +25,7 @@
 
 /obj/item/clothing/under/donator/bm/utilgen
 	name = "GG-66"
-	desc = "Арамид сделал униформу развивающейся частной оборонной компании с фиолетовой планетой (?) на спине и цифрами 6 на плечах."
+	desc = "Униформа из арамида растущей частной оборонной компании, с фиолетовой планетой (?) на спине и цифрами 6 на плечах."
 	icon_state = "utilgen"
 	item_state = "utilgen"
 	mutantrace_variation = STYLE_DIGITIGRADE | STYLE_NO_ANTHRO_ICON
@@ -33,14 +33,14 @@
 
 /obj/item/clothing/under/donator/bm/multicam
 	name = "multicam combat uniform"
-	desc = "Камуфляжный рисунок, предназначенный для использования в широком диапазоне сред и условий, был специально разработан и производится компанией Crye Precision, основанной SCG."
+	desc = "Камуфляжный рисунок для самых разных сред и условий, разработанный и выпускаемый компанией Crye Precision, происходящей из SCG."
 	icon_state = "multicam"
 	item_state = "multicam"
 	can_adjust = TRUE
 
 /obj/item/clothing/under/plasmaman/security/reaper
 	name = "Security Plasma Envirosuit"
-	desc = "плазмамен Энвирокостюм, дооборудованный для боевого воздействия. Сзади — фиолетовая планета, в которой течет энергия."
+	desc = "Защитный костюм плазмамена, дооборудованный для боевых условий. На спине изображена фиолетовая планета с текущей внутри энергией."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/under.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/under.dmi'
 	icon_state = "gg_envirosuit"
@@ -155,7 +155,7 @@
 
 /obj/item/clothing/under/donator/bm/aki_camo
 	name = "Old Guard NRI uniform"
-	desc = "Образец старой формы пограничного спецназа-войск Гвардии НРИ. Этот адаптирован для антропоморфов."
+	desc = "Образец старой формы пограничного спецназа Гвардии НРИ. Эта форма адаптирована для антропоморфов."
 	icon_state = "adlercamo"
 	item_state = "adlercamo"
 	can_adjust = FALSE
@@ -169,14 +169,14 @@
 
 /obj/item/clothing/under/donator/bm/aki_seu
 	name = "Corporate S.E.U."
-	desc = "Корпоративная стандартизированная инженерная униформа. Униформа инженеров, которую используют несколько крупных корпораций на Тайваре. Он оснащен дополнительными прокладками для снижения риска травмирования и специальными знаками, обозначающими инженерный уровень доступа."
+	desc = "Корпоративная стандартизированная инженерная униформа. Её используют несколько крупных корпораций на Тайваре. Оснащена дополнительными защитными вставками для снижения риска травм и знаками, обозначающими инженерный уровень доступа."
 	icon_state = "seu"
 	item_state = "seu"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/donator/bm/laskaskirt
 	name = "HoS cosplay skirt"
-	desc = "Юбка, похожая на HoS, но без брони."
+	desc = "Юбка, похожая на юбку главы службы безопасности, но без брони."
 	icon_state = "laskaskirt"
 	item_state = "laskaskirt"
 	can_adjust = TRUE
@@ -232,7 +232,7 @@
 
 /obj/item/clothing/underwear/shirt/toggle/savannah_sleepwear
 	name = "sleepwear"
-	desc = "Рубашка для сна. Изысканный?"
+	desc = "Рубашка для сна. Изысканно?"
 	icon_state = "savannah_sleepwear"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/underwear.dmi'
@@ -241,14 +241,14 @@
 
 /obj/item/clothing/under/donator/bm/urban_misteran
 	name = "urban camouflage uniform"
-	desc = "городской раскрашенный военный костюм, разработанный Bibis&Co. Обычно ассоциируется с CEHU и ЧВК LonoMith."
+	desc = "Военный костюм в городском камуфляже, разработанный Bibis&Co. Обычно ассоциируется с ЧВК CEHU и LonoMith."
 	icon_state = "urban_misteran"
 	item_state = "urban_misteran"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/donator/bm/archangel_turtleneck
 	name = "Archangel Group turtleneck"
-	desc = "Групповая водолазка Архангела для особых миссий. Черный и стильный."
+	desc = "Водолазка Archangel Group для особых миссий. Чёрная и стильная."
 	mutantrace_variation = STYLE_DIGITIGRADE | STYLE_NO_ANTHRO_ICON
 	icon_state = "arch_group_turtleneck"
 	item_state = "arch_group_turtleneck"
@@ -294,7 +294,7 @@
 
 /obj/item/clothing/under/donator/bm/srt_suit
 	name = "SRT combat uniform"
-	desc = "Униформа сил специального реагирования отличается сдержанным и минималистским дизайном, в котором функциональность отдается предпочтение перед кричащей эстетике. Такой подход позволяет владельцу незаметно сливаться с окружающей средой и сохранять сдержанность во время секретных операций. Униформа SRT отражает пристальное внимание к деталям и непоколебимую приверженность, которые характеризуют эту грозную силу."
+	desc = "Униформа сил специального реагирования отличается сдержанным минималистичным дизайном, в котором функциональности отдано предпочтение перед броской эстетикой. Это позволяет владельцу сливаться с окружением и не привлекать внимания во время тайных операций. Униформа SRT отражает тщательное внимание к деталям и непоколебимую преданность делу, отличающие эту грозную силу."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/under.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/under.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/fluffs/icons/mob/clothing/under_digi.dmi'
@@ -825,7 +825,7 @@
 
 /obj/item/clothing/under/poly_maniac
 	name = "Total Pants"
-	desc = "Принесено Госеем, слишком ленивым для цифровой версии, отсосите Catcrins!"
+	desc = "Предоставлено Госеем. Версию для пальцеходящих делать лень, сосите, Catcrins!"
 	icon_state = "poly_maniac"
 	item_state = "poly_maniac"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/under.dmi'
@@ -865,7 +865,7 @@
 
 /obj/item/clothing/under/poly_unia
 	name = "Poly Pants"
-	desc = "Принесено Госеем, слишком ленивым для цифровой версии, отсосите Catcrins!"
+	desc = "Предоставлено Госеем. Версию для пальцеходящих делать лень, сосите, Catcrins!"
 	icon_state = "poly_unia"
 	item_state = "poly_unia"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/under.dmi'
@@ -879,7 +879,7 @@
 
 /obj/item/clothing/under/poly_cargo
 	name = "Poly Cargo"
-	desc = "Принесено Госеем, слишком ленивым для цифровой версии, отсосите Catcrins!"
+	desc = "Предоставлено Госеем. Версию для пальцеходящих делать лень, сосите, Catcrins!"
 	icon_state = "poly_cargo"
 	item_state = "poly_cargo"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/under.dmi'
@@ -1234,7 +1234,7 @@
 
 /obj/item/clothing/under/donator/bm/skeleton_suit
 	name = "Skeleton suit"
-	desc = "Плотный черный костюм с рисунком в виде кости"
+	desc = "Облегающий чёрный костюм с рисунком костей"
 	icon_state = "skeleton_suit"
 	item_state = "skeleton_suit"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/under.dmi'
@@ -1255,7 +1255,7 @@
 
 /obj/item/clothing/under/donator/bm/crimson_dress
 	name = "Crimson Dress"
-	desc = "В комплекте малиновое платье с черными рукавами и корсет. При ближайшем рассмотрении можно сказать, что одежда была сшита на заказ из дорогих и качественных материалов. Он несет в себе аромат роз, который напоминает его цвет."
+	desc = "Малиновое платье с чёрными рукавами и корсетом в комплекте. При ближайшем рассмотрении видно, что оно сшито на заказ из дорогих качественных материалов. От него исходит аромат роз, о которых напоминает и его цвет."
 	icon_state = "crimson_dress"
 	item_state = "crimson_dress"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/under.dmi'

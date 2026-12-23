@@ -12,7 +12,7 @@
 
 /datum/action/cooldown/bloodsucker/masquerade
 	name = "Masquerade"
-	desc = "Симулируйте жизненные признаки смертного и избегайте как случайного, так и медицинского внимания, будучи монстром, которым вы на самом деле являетесь."
+	desc = "Имитируйте жизненные показатели смертного, чтобы ни обычный взгляд, ни медицинский осмотр не выдали в вас чудовище."
 	button_icon_state = "power_human"
 	power_explanation = "Masquerade:\n\
 		Activating Masquerade will forge your identity to be practically identical to that of a human;\n\

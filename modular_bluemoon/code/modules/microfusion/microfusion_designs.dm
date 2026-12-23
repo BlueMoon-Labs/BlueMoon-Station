@@ -22,7 +22,7 @@
 
 /datum/design/microfusion/phase_emitter/enhanced
 	name = "Enhanced Microfusion Phase Emitter"
-	desc = "Ядро проекционного оружия микротермоядерного синтеза производит лазер."
+	desc = "Ядро микрофузионного лучевого оружия, создающее лазерный луч."
 	id = "enhanced_microfusion_phase_emitter"
 	materials = list(
 		/datum/material/iron = MICROFUSION_HALF_SHEET,
@@ -62,7 +62,7 @@
 
 /datum/design/microfusion/cell/basic
 	name = "Basic Microfusion Cell"
-	desc = "Базовая микросварочная ячейка емкостью 1200 МП и 1 точкой крепления."
+	desc = "Базовая микрофузионная энергоячейка ёмкостью 1200 MF и 1 точкой крепления."
 	id = "basic_microfusion_cell"
 	build_type = PROTOLATHE | AUTOLATHE
 	materials = list(
@@ -78,7 +78,7 @@
 
 /datum/design/microfusion/cell/enhanced
 	name = "Enhanced Microfusion Cell"
-	desc = "Усовершенствованная микрофузионная ячейка емкостью 1500 МП и 1 точкой крепления."
+	desc = "Улучшенная микрофузионная энергоячейка ёмкостью 1500 MF и 1 точкой крепления."
 	id = "enhanced_microfusion_cell"
 	materials = list(
 		/datum/material/iron = MICROFUSION_HALF_SHEET,
@@ -89,7 +89,7 @@
 
 /datum/design/microfusion/cell/advanced
 	name = "Advanced Microfusion Cell"
-	desc = "Усовершенствованная микрофузионная ячейка емкостью 1700 МП и 3 точками крепления."
+	desc = "Усовершенствованная микрофузионная энергоячейка ёмкостью 1700 MF и 3 точками крепления."
 	id = "advanced_microfusion_cell"
 	materials = list(
 		/datum/material/iron = MICROFUSION_HALF_SHEET,
@@ -102,7 +102,7 @@
 
 /datum/design/microfusion/cell/bluespace
 	name = "Bluespace Microfusion Cell"
-	desc = "Микросварочная ячейка блюспейс емкостью 2000 МП и 4 точками крепления."
+	desc = "Блюспейс-микрофузионная энергоячейка ёмкостью 2000 MF и 4 точками крепления."
 	id = "bluespace_microfusion_cell"
 	materials = list(
 		/datum/material/iron = MICROFUSION_HALF_SHEET,
@@ -123,7 +123,7 @@
 
 /datum/design/microfusion/cell_attachment/stabilising
 	name = "Stabilising Microfusion Cell Attachment"
-	desc = "Стабилизирует внутреннюю реакцию плавления микроячейок, предотвращая возникновение искр во время зажигания и случайных импульсов излучения при использовании в тандеме с самозарядной насадкой."
+	desc = "Стабилизирует термоядерную реакцию внутри микрофузионных энергоячеек, предотвращая искрение при стрельбе и случайные выбросы радиации при совместном использовании с модулем самозарядки."
 	id = "microfusion_cell_attachment_stabiliser"
 	materials = list(
 		/datum/material/iron = MICROFUSION_HALF_SHEET,
@@ -135,7 +135,7 @@
 
 /datum/design/microfusion/cell_attachment/overcapacity
 	name = "Overcapacity Microfusion Cell Attachment"
-	desc = "Насадка для микрослитых ячеек, увеличивающая емкость МФ."
+	desc = "Модуль для микрофузионных энергоячеек, увеличивающий их ёмкость MF."
 	id = "microfusion_cell_attachment_overcapacity"
 	materials = list(
 		/datum/material/iron = MICROFUSION_HALF_SHEET,
@@ -171,7 +171,7 @@
 
 /datum/design/microfusion/attachment/rail_slot/rail
 	name = "Microfusion Weapon Rail"
-	desc = "Ручка для переноски/система направляющих для любых дополнительных приспособлений, таких как секлайт и/или байонет."
+	desc = "Ручка для переноски с монтажной планкой для дополнительных приспособлений, например фонарика СБ и/или штыка."
 	id = "microfusion_gun_attachment_rail"
 	materials = list(
 		/datum/material/iron = MICROFUSION_HALF_SHEET,
@@ -183,7 +183,7 @@
 
 /datum/design/microfusion/attachment/rail_slot/scope
 	name = "Microfusion Weapon Scope"
-	desc = "Область применения. Вероятно, для микрофузионных оружейных платформ."
+	desc = "Прицел. Вероятно, для микрофузионных оружейных платформ."
 	id = "microfusion_gun_attachment_scope"
 	materials = list(
 		/datum/material/iron = MICROFUSION_HALF_SHEET,
@@ -200,7 +200,7 @@
 
 /datum/design/microfusion/attachment/underbarrel/grip
 	name = "Microfusion Weapon Grip"
-	desc = "Захват. Якобы для микротермальных оружейных платформ."
+	desc = "Рукоятка. По всей видимости, для микрофузионных оружейных платформ."
 	id = "microfusion_gun_attachment_grip"
 	materials = list(
 		/datum/material/iron = MICROFUSION_HALF_SHEET,
@@ -251,7 +251,7 @@
 
 /datum/design/microfusion/attachment/barrel/honk
 	name = "Bananium Phase Emitter \"Upgrade\""
-	desc = "Превратит ваши лазеры в величайший инструмент для клоунады, когда-либо созданный. ГУДОК!"
+	desc = "Превращает ваши лазеры в величайший инструмент для клоунады, когда-либо созданный. ХОНК!"
 	id = "microfusion_gun_attachment_honk"
 	materials = list(
 		/datum/material/iron = MICROFUSION_HALF_SHEET,
@@ -262,7 +262,7 @@
 
 /datum/design/microfusion/attachment/barrel/lance
 	name = "Lance Induction Carriage"
-	desc = "Превращает пистолет в специальную стрелковую винтовку."
+	desc = "Превращает оружие в марксманскую винтовку."
 	id = "microfusion_gun_attachment_lance"
 	materials = list(
 		/datum/material/iron = MICROFUSION_HALF_SHEET,
@@ -325,7 +325,7 @@
 
 /datum/design/microfusion/attachment/barrel/repeater
 	name = "Repeating Phase Emitter Upgrade"
-	desc = "Улучшает эмиттер центральной фазы, чтобы он повторялся дважды."
+	desc = "Улучшает центральный фазовый излучатель, позволяя выпускать два луча подряд."
 	id = "microfusion_gun_attachment_repeater"
 	materials = list(
 		/datum/material/iron = MICROFUSION_HALF_SHEET,
@@ -337,7 +337,7 @@
 
 /datum/design/microfusion/attachment/barrel/repeater/penetrator
 	name = "Focused Repeating Phase Emitter Upgrade"
-	desc = "Улучшает центральный фазовый излучатель, чтобы он повторялся дважды и пробивал броню."
+	desc = "Улучшает центральный фазовый излучатель, позволяя выпускать два бронебойных луча подряд."
 	id = "microfusion_gun_attachment_penetrator"
 	materials = list(
 		/datum/material/iron = MICROFUSION_HALF_SHEET,
@@ -349,7 +349,7 @@
 
 /datum/design/microfusion/attachment/barrel/xray
 	name = "Phase Inverter Emitter Array"
-	desc = "Экспериментальная технология, которая инвертирует центральную фазу излучателя, заставляя частоту волны смещаться в рентгеновские лучи, которые пронизывают твердые объекты. ВНИМАНИЕ: Фазовый излучатель очень быстро нагревается."
+	desc = "Экспериментальная технология инверсии центрального фазового излучателя, смещающая частоту волн в рентгеновский диапазон для прохождения сквозь твёрдые объекты. ВНИМАНИЕ: Фазовый излучатель очень быстро нагревается."
 	id = "microfusion_gun_attachment_xray"
 	materials = list(
 		/datum/material/iron = MICROFUSION_HALF_SHEET,
@@ -368,7 +368,7 @@
 
 /datum/design/microfusion/attachment/unique/rgb
 	name = "Phase Emitter Spectrograph"
-	desc = "К фазовому эмиттеру подсоединяется приспособление, позволяющее пользователю регулировать цвет выходного луча. Это широко использовалось различными фракциями, способными заполучить микротермическое оружие, будь то в качестве визитной карточки или просто для развлечения."
+	desc = "Модуль для фазового излучателя, позволяющий регулировать цвет луча. Широко используется фракциями, сумевшими заполучить микрофузионное оружие, как визитная карточка или просто ради развлечения."
 	id = "microfusion_gun_attachment_rgb"
 	materials = list(
 		/datum/material/iron = MICROFUSION_HALF_SHEET,
@@ -380,7 +380,7 @@
 
 /datum/design/microfusion/attachment/unique/camo_black
 	name = "Black Camo Microfusion Frame"
-	desc = "Модификация рамки для MCR-01, меняющая цвет пистолета на черный."
+	desc = "Модификация корпуса MCR-01, меняющая цвет оружия на чёрный."
 	id = "microfusion_gun_attachment_black_camo"
 	materials = list(
 		/datum/material/iron = MICROFUSION_HALF_SHEET,
@@ -391,7 +391,7 @@
 
 /datum/design/microfusion/attachment/unique/camo_nanotrasen
 	name = "Nanotrasen Camo Microfusion Frame"
-	desc = "Модификация рамки для MCR-01, меняющая цвет пистолета на синий."
+	desc = "Модификация корпуса MCR-01, меняющая цвет оружия на синий."
 	id = "microfusion_gun_attachment_nt_camo"
 	materials = list(
 		/datum/material/iron = MICROFUSION_HALF_SHEET,
@@ -402,7 +402,7 @@
 
 /datum/design/microfusion/attachment/unique/camo_syndicate
 	name = "Blood Red Camo Microfusion Frame"
-	desc = "Модификация рамы для MCR-01, меняющая цвет пистолета на кроваво-красный."
+	desc = "Модификация корпуса MCR-01, меняющая цвет оружия на эффектный кроваво-красный."
 	id = "microfusion_gun_attachment_syndi_camo"
 	materials = list(
 		/datum/material/iron = MICROFUSION_HALF_SHEET,
@@ -413,7 +413,7 @@
 
 /datum/design/microfusion/attachment/unique/camo_bananium
 	name = "Bananium Microfusion Frame"
-	desc = "Модификация рамы MCR-01, покрытая бананом."
+	desc = "Модификация корпуса MCR-01, покрывающая оружие бананиумом."
 	id = "microfusion_gun_attachment_honk_camo"
 	materials = list(
 		/datum/material/iron = MICROFUSION_HALF_SHEET,

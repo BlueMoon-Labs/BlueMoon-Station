@@ -20,7 +20,7 @@
 
 /obj/item/ammo_box/a357/dumdum
 	name = "speed loader (.357 DumDum)"
-	desc = "Предназначен для быстрой перезарядки револьверов. Применение этих патронов может считаться военным преступлением в вашем регионе."
+	desc = "Предназначен для быстрой перезарядки револьверов. Применение этих патронов будет считаться военным преступлением в вашем регионе."
 	ammo_type = /obj/item/ammo_casing/a357/dumdum
 
 /obj/item/ammo_box/a357/requiem
@@ -180,7 +180,7 @@
 //Shotgun clips
 /obj/item/ammo_box/shotgun
 	name = "stripper clip (shotgun shells)"
-	desc = "Зажим для съемника, предназначенный для ускорения заряжания дробовика."
+	desc = "Обойма, позволяющая немного ускорить заряжание дробовика."
 	icon = 'icons/obj/ammo.dmi'
 	icon_state = "shotgunclip"
 	caliber = "shotgun" // slapped in to allow shell mix n match

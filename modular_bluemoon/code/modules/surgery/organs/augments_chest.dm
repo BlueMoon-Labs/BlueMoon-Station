@@ -29,7 +29,7 @@
 //Custom Content. New N-pump, and 3 'rehealer' augments
 /obj/item/organ/cyberimp/chest/nutrimentextreme
 	name = "Nutriment pump implant EXTREME"
-	desc = "Этот имплант будет синтезировать и перекачивать в ваш кровоток небольшое количество питательных веществ, когда вы голодны. Эта версия насоса также обеспечивает правильную подачу воды."
+	desc = "Этот имплант синтезирует и вводит в кровоток небольшое количество питательных веществ, когда вы голодны. Эта версия насоса также обеспечивает организм водой."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "pumpextreme"
 	slot = ORGAN_SLOT_STOMACH_AID
@@ -97,7 +97,7 @@
 
 /obj/item/organ/cyberimp/chest/healer/bruteburn
 	name = "Healer-BB implant"
-	desc = "Этот имплантат будет медленно устранять локализованные повреждения, которые он сможет обнаружить. Эта версия лечит только грубые и огненные раны!"
+	desc = "Этот имплантат медленно устраняет обнаруженные локальные повреждения. Эта версия лечит только механические повреждения и ожоги!"
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "healerbrute"
 	brute_heal = HEALER_IMPLANT_HEAL_AMOUNT
@@ -115,7 +115,7 @@
 //Ultimate version of healer
 /obj/item/organ/cyberimp/chest/healer/revitilzer
 	name = "Revitalizing Cortex"
-	desc = "Этот прикрепляемый к коре туловища оптимизирует процессы организма, чтобы сохранить тело. Обеспечивает общий базовый ремонт."
+	desc = "Этот модуль, устанавливаемый в торс, оптимизирует процессы организма для поддержания жизнедеятельности. Обеспечивает базовое восстановление всего организма."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "revitilizer"
 	slot = ORGAN_SLOT_HEART_AID

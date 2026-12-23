@@ -1,7 +1,7 @@
 
 /obj/item/melee/smith
 	name = "base class obj/item/melee/smith" //tin. handles overlay and quality and shit.
-	desc = "съеживаться"
+	desc = "кринж"
 	icon = 'icons/obj/smith.dmi'
 	icon_state = "claymore"
 	item_state = "claymore"
@@ -280,7 +280,7 @@
 //unique hammers
 /obj/item/melee/smith/hammer/toolbox
 	name = "toolbox hammer"
-	desc = "Металлический ящик для инструментов на палке. Можно использовать как действительно дерьмовый молоток."
+	desc = "Ящик для инструментов, набитый металлом и насаженный на палку. Можно использовать как очень дерьмовый молоток."
 	w_class = WEIGHT_CLASS_BULKY
 	icon_state = "toolbox"
 	overlay_state = "hammerhandle"
@@ -309,7 +309,7 @@
 /obj/item/melee/smith/hammer/ratvar
 	name = "brass hammer"
 	custom_materials = list(/datum/material/bronze = 12000)
-	desc = "Медный молоток с... надписью? Вы не можете это прочитать."
+	desc = "Латунный молот с... письменами? Вы не можете их прочитать."
 	qualitymod = 1
 
 /obj/item/melee/smith/hammer/ratvar/attack(mob/living/target, mob/living/carbon/human/user)

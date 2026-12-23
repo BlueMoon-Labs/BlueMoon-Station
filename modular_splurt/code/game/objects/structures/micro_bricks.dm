@@ -44,7 +44,7 @@
 
 /obj/structure/micro_brick/road_fourway
 	name = "Road fourway"
-	desc = "круговые движения лучше!"
+	desc = "Перекрёстки с круговым движением лучше!"
 	icon_state = "roadfourway"
 	resistance_flags = FLAMMABLE
 	max_integrity = 100
@@ -90,7 +90,7 @@
 
 /obj/structure/micro_brick/small_business
 	name = "Small business"
-	desc = "Место, где не так много девяток и сколько пятерок."
+	desc = "Место для немногих, кто работает с девяти до пяти."
 	icon_state = "smallbusiness"
 	var/rotation_flags = TRUE
 	resistance_flags = FLAMMABLE

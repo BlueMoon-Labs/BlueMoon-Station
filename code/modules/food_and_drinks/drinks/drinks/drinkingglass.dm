@@ -63,7 +63,7 @@
 	if (reagents.reagent_list.len > 0)
 		var/datum/reagent/largest_reagent = reagents.get_master_reagent()
 		name = "filled shot glass"
-		desc = "Задача не в том, чтобы взять как можно больше, а в том, чтобы угадать, что это такое, прежде чем потерять сознание."
+		desc = "Задача не в том, чтобы выпить как можно больше, а в том, чтобы угадать, что это такое, прежде чем потерять сознание."
 
 		largest_reagent.shot_glass_icon ? (icon = largest_reagent.shot_glass_icon) : (icon = initial(icon))
 		if(largest_reagent.shot_glass_icon_state)

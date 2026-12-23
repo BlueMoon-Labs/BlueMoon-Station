@@ -1,7 +1,7 @@
 // Boatcloaks
 /obj/item/clothing/neck/cloak/alt/boatcloak
 	name = "boatcloak"
-	desc = "Простой короткий плащ-лодочка."
+	desc = "Простой коротковатый морской плащ."
 	icon = 'modular_splurt/icons/obj/clothing/neck.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/neck.dmi'
 	icon_state = "boatcloak"
@@ -9,13 +9,13 @@
 
 /obj/item/clothing/neck/cloak/alt/boatcloak/command
 	name = "command boatcloak"
-	desc = "Плащ-лодочка с золотой лентой."
+	desc = "Морской плащ с золотой лентой."
 	icon_state = "boatcloak_com"
 	body_parts_covered = CHEST|LEGS|ARMS
 
 /obj/item/clothing/neck/cloak/alt/boatcloak/polychromic
 	name = "polychromic boatcloak"
-	desc = "Полихромный короткий плащ-лодочка."
+	desc = "Полихромный коротковатый морской плащ."
 	icon_state = "boatcloak"
 	var/list/poly_colors = list("#FCFCFC", "#454F5C", "#CCCEE2")
 
@@ -156,7 +156,7 @@
 
 /obj/item/clothing/neck/cloak/teshari/standard/cleanercloak
 	name = "cleanercloak"
-	desc = "За самые чистые тешари на станции"
+	desc = "Для самых чистоплотных тешари на станции."
 	icon_state = "cleanercloak"
 
 /obj/item/clothing/neck/cloak/teshari/standard/fishingcloak
@@ -171,7 +171,7 @@
 
 /obj/item/clothing/neck/cloak/teshari/standard/minercloak
 	name = "minercloak"
-	desc = "Для большинства тешари Бадда, которые не боятся убивать Мегафауну."
+	desc = "Для самых крутых тешари, не боящихся убивать мегафауну."
 	icon_state = "minercloak"
 
 /obj/item/clothing/neck/cloak/teshari/standard/smithingcloak
@@ -186,7 +186,7 @@
 
 /obj/item/clothing/neck/cloak/teshari/standard/playercloak
 	name = "playercloak"
-	desc = "Для самых стильных тшари и тех, кто хочет попробовать радугу"
+	desc = "Для самых стильных тешари и тех, кто хочет попробовать радугу."
 	icon_state = "playercloak"
 
 /obj/item/clothing/neck/cloak/teshari/standard/black_glow
@@ -214,14 +214,14 @@
 
 /obj/item/clothing/neck/cloak/teshari/jobs/mining
 	name = "mining cloak"
-	desc = "Мягкий плащ Тешари, созданный для горнодобывающей промышленности."
+	desc = "Мягкий плащ тешари для шахтёров."
 	icon_state = "tesh_cloak_mine"
 
 //Engineering
 
 /obj/item/clothing/neck/cloak/teshari/jobs/ce
 	name = "cheif engineer cloak"
-	desc = "Мягкий плащ Тешари сшил Главный инженер"
+	desc = "Мягкий плащ тешари для старшего инженера."
 	icon_state = "tesh_cloak_ce"
 
 /obj/item/clothing/neck/cloak/teshari/jobs/engineer
@@ -238,12 +238,12 @@
 
 /obj/item/clothing/neck/cloak/teshari/jobs/cmo
 	name = "chief medical officer cloak"
-	desc = "Мягкий плащ Тешари сшил главный врач"
+	desc = "Мягкий плащ тешари для главного врача."
 	icon_state = "tesh_cloak_cmo"
 
 /obj/item/clothing/neck/cloak/teshari/jobs/medical
 	name = "medical cloak"
-	desc = "Мягкий плащ Тешари для медицинского факультета."
+	desc = "Мягкий плащ тешари для медицинского отдела."
 	icon_state = "tesh_cloak_doc"
 
 /obj/item/clothing/neck/cloak/teshari/jobs/chemistry
@@ -275,7 +275,7 @@
 
 /obj/item/clothing/neck/cloak/teshari/jobs/sci
 	name = "scientist cloak"
-	desc = "Мягкий плащ Тешари, сделанный для факультета науки."
+	desc = "Мягкий плащ тешари для научного отдела."
 	icon_state = "tesh_cloak_sci"
 
 /obj/item/clothing/neck/cloak/teshari/jobs/robo
@@ -304,12 +304,12 @@
 
 /obj/item/clothing/neck/cloak/teshari/jobs/hop
 	name = "head of personnel cloak"
-	desc = "Мягкий плащ Тешари для начальника штаба."
+	desc = "Мягкий плащ тешари для главы персонала."
 	icon_state = "tesh_cloak_hop"
 
 /obj/item/clothing/neck/cloak/teshari/jobs/service
 	name = "service cloak"
-	desc = "Мягкий плащ Тешари для Службы."
+	desc = "Мягкий плащ тешари для сервисного отдела."
 	icon_state = "tesh_cloak_serv"
 
 //Misc
@@ -352,7 +352,7 @@
 
 /obj/item/clothing/head/hooded/tesh_hood
 	name = "Cloak Hood"
-	desc = "Капюшон, прикрепленный к плащу тшари."
+	desc = "Капюшон, прикреплённый к плащу тешари."
 	icon = 'modular_splurt/icons/mob/clothing/species/teshari/tesh_items.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/species/teshari/suit.dmi'
 	icon_state = "tesh_hood_bo"
@@ -720,7 +720,7 @@
 
 /obj/item/clothing/suit/hooded/teshari/beltcloak/jobs/mining
 	name = "mining belted cloak"
-	desc = "Утепленный плащ Тешари, созданный для горнодобывающей промышленности."
+	desc = "Плащ тешари с защитной подкладкой для шахтёров."
 	icon_state = "tesh_beltcloak_mine"
 	allowed = list(/obj/item/pickaxe, /obj/item/flashlight, /obj/item/tank/internals, /obj/item/resonator, /obj/item/mining_scanner, /obj/item/t_scanner/adv_mining_scanner, /obj/item/gun/energy/kinetic_accelerator, /obj/item/toy, /obj/item/storage/fancy/cigarettes, /obj/item/lighter)
 	armor_type = /datum/armor/suit_mining
@@ -735,33 +735,33 @@
 
 /obj/item/clothing/suit/hooded/teshari/beltcloak/jobs/ce
 	name = "chief engineer belted cloak"
-	desc = "Мягкий плащ Тешари, изготовленный Главным Инженером из специального рад-огненного сплава."
+	desc = "Мягкий плащ тешари для старшего инженера со специальным сплавом для защиты от радиации и огня."
 	icon_state = "tesh_beltcloak_ce"
 	armor_type = /datum/armor/ce_coats
 	allowed = list(/obj/item/flashlight, /obj/item/tank/internals/emergency_oxygen, /obj/item/tank/internals/plasmaman, /obj/item/t_scanner, /obj/item/construction/rcd, /obj/item/pipe_dispenser, /obj/item/toy, /obj/item/storage/fancy/cigarettes, /obj/item/lighter, /obj/item/melee/baton)
 
 /obj/item/clothing/suit/hooded/teshari/beltcloak/jobs/engineer
 	name = "engineering belted cloak"
-	desc = "Мягкий плащ Тешари, сделанный для инженерного отдела из стандартного радиационного и огненного сплава."
+	desc = "Мягкий плащ тешари для инженерного отдела со стандартным сплавом для защиты от радиации и огня."
 	icon_state = "tesh_beltcloak_engie"
 	armor_type = /datum/armor/rad20_fire30_acid45
 	allowed = list(/obj/item/flashlight, /obj/item/tank/internals/emergency_oxygen, /obj/item/tank/internals/plasmaman, /obj/item/t_scanner, /obj/item/construction/rcd, /obj/item/pipe_dispenser, /obj/item/toy, /obj/item/storage/fancy/cigarettes, /obj/item/lighter)
 
 /obj/item/clothing/suit/hooded/teshari/beltcloak/jobs/engineer/atmos
 	name = "atmospherics belted cloak"
-	desc = "Мягкий плащ Тешари, сделанный для Атмосферного техника из стандартного радиационного и огненного сплава."
+	desc = "Мягкий плащ тешари для атмосферного техника со стандартным сплавом для защиты от радиации и огня."
 	icon_state = "tesh_beltcloak_atmos"
 
 /obj/item/clothing/suit/hooded/teshari/beltcloak/jobs/cmo
 	name = "chief medical officer belted  cloak"
-	desc = "Мягкий плащ Тешари сшил Главному медику"
+	desc = "Мягкий плащ тешари для главного врача."
 	icon_state = "tesh_beltcloak_cmo"
 	armor_type = /datum/armor/medical_coats
 	allowed = list(/obj/item/analyzer, /obj/item/stack/medical, /obj/item/dnainjector, /obj/item/melee/baton, /obj/item/reagent_containers/dropper, /obj/item/reagent_containers/syringe, /obj/item/reagent_containers/hypospray, /obj/item/hypospray/mkii, /obj/item/healthanalyzer, /obj/item/flashlight/pen, /obj/item/reagent_containers/glass/bottle, /obj/item/reagent_containers/glass/beaker, /obj/item/reagent_containers/pill, /obj/item/storage/pill_bottle, /obj/item/paper, /obj/item/melee/classic_baton/telescopic, /obj/item/soap, /obj/item/sensor_device, /obj/item/tank/internals/emergency_oxygen, /obj/item/tank/internals/plasmaman, /obj/item/gun/medbeam)
 
 /obj/item/clothing/suit/hooded/teshari/beltcloak/jobs/medical
 	name = "medical belted cloak"
-	desc = "Мягкий плащ Тешари для медицинского факультета."
+	desc = "Мягкий плащ тешари для медицинского отдела."
 	icon_state = "tesh_beltcloak_doc"
 	armor_type = /datum/armor/medical_coats
 	allowed = list(/obj/item/analyzer, /obj/item/stack/medical, /obj/item/dnainjector, /obj/item/reagent_containers/dropper, /obj/item/reagent_containers/syringe, /obj/item/reagent_containers/hypospray, /obj/item/hypospray/mkii, /obj/item/healthanalyzer, /obj/item/flashlight/pen, /obj/item/reagent_containers/glass/bottle, /obj/item/reagent_containers/glass/beaker, /obj/item/reagent_containers/pill, /obj/item/storage/pill_bottle, /obj/item/paper, /obj/item/melee/classic_baton/telescopic, /obj/item/soap, /obj/item/sensor_device, /obj/item/tank/internals/emergency_oxygen, /obj/item/tank/internals/plasmaman, /obj/item/gun/medbeam)
@@ -783,7 +783,7 @@
 
 /obj/item/clothing/suit/hooded/teshari/beltcloak/jobs/medical/sci
 	name = "scientist belted cloak"
-	desc = "Мягкий плащ Тешари, сделанный для факультета науки."
+	desc = "Мягкий плащ тешари для научного отдела."
 	icon_state = "tesh_beltcloak_sci"
 
 /obj/item/clothing/suit/hooded/teshari/beltcloak/jobs/medical/robo
@@ -807,7 +807,7 @@
 /obj/item/clothing/suit/hooded/teshari/beltcloak/jobs/service
 	armor_type = /datum/armor/service_coats
 	name = "service belted cloak"
-	desc = "Мягкий плащ Тешари для Службы."
+	desc = "Мягкий плащ тешари для сервисного отдела."
 	icon_state = "tesh_beltcloak_serv"
 	allowed = list(/obj/item/toy, /obj/item/tank/internals/emergency_oxygen, /obj/item/tank/internals/plasmaman, /obj/item/storage/fancy/cigarettes, /obj/item/lighter,/obj/item/grenade/chem_grenade,/obj/item/lightreplacer,/obj/item/flashlight,/obj/item/reagent_containers/glass/beaker,/obj/item/reagent_containers/glass/bottle,/obj/item/reagent_containers/spray,/obj/item/soap,/obj/item/holosign_creator,/obj/item/key/janitor,/obj/item/melee/flyswatter,/obj/item/paint/paint_remover,/obj/item/storage/bag/trash,/obj/item/reagent_containers/glass/bucket,/obj/item/t_scanner/dirt_scanner)
 
@@ -818,7 +818,7 @@
 
 /obj/item/clothing/suit/hooded/teshari/beltcloak/jobs/sec/wrdn
 	name = "warden belted cloak"
-	desc = "Подбитый доспехами плащ Тешари, сделанный для Стража."
+	desc = "Плащ тешари с бронеподкладкой для смотрителя."
 	icon_state = "tesh_beltcloak_wrdn"
 
 /obj/item/clothing/suit/hooded/teshari/beltcloak/jobs/hos
@@ -831,6 +831,6 @@
 
 /obj/item/clothing/suit/hooded/teshari/beltcloak/jobs/service/jani
 	name = "janitor belted cloak"
-	desc = "Мягкий плащ Тешари для Дворника."
+	desc = "Мягкий плащ тешари для уборщика."
 	icon_state = "tesh_beltcloak_jani"
 

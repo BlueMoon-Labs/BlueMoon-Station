@@ -86,7 +86,7 @@
 
 /datum/supply_pack/security/plate_carriers
 	name = "Plate Carrier Crate"
-	desc = "Содержит три стандартных классных носителя пластин. Для открытия требуется доступ безопасности." // Я не знаю как это перевести
+	desc = "Содержит три классных штатных плитоносца. Для открытия требуется доступ СБ." // Я не знаю как это перевести
 	cost = 2000
 	contains = list(/obj/item/clothing/suit/armor/hos/platecarrier,
 					/obj/item/clothing/suit/armor/hos/platecarrier,

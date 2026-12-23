@@ -118,7 +118,7 @@
 
 /atom/movable/screen/alert/status_effect/dripping_cum
 	name = "Dripping Cum"
-	desc = "Твои последние дела оставили тебя капать чьим-то семенем."
+	desc = "После недавних похождений из вас вытекает чьё-то семя."
 	icon = 'modular_sand/icons/hud/screen_alert.dmi'
 	icon_state = "dripping_cum"
 
@@ -127,10 +127,10 @@
 	var/datum/status_effect/dripping_cum/DC = attached_effect
 	if(DC)
 		var/total_cum = DC.cum_in_anus + DC.cum_in_vagina
-		desc += "<br>Вы чувствуете, что внутри вас находится около единиц [round(total_cum, 0.1)]. Или даже больше..."
+		desc += "<br>Вы чувствуете, что внутри вас около [round(total_cum, 0.1)] единиц. Или даже больше..."
 		if(!DC.can_drip())
-			desc += "<br>Похоже, с тебя больше не капает — может, ты прикрылась?"
+			desc += "<br>Похоже, из вас больше не капает — может, дело в одежде?"
 	else
-		desc += "<br>Что-то не так... ты чувствуешь себя опустошенным."
+		desc += "<br>Что-то не так... вы чувствуете пустоту внутри."
 	..()
 

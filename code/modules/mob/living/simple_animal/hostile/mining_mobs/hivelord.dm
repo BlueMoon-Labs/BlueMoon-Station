@@ -66,7 +66,7 @@
 //A fragile but rapidly produced creature
 /mob/living/simple_animal/hostile/asteroid/hivelordbrood
 	name = "hivelord brood"
-	desc = "Фрагмент оригинального Hivelord, сплотившийся вокруг своего оригинала. Он не представляет особой угрозы, но..."
+	desc = "Частица хозяина улья, сражающаяся на стороне породившего её существа. Одна не представляет особой угрозы, но..."
 	icon = 'icons/mob/lavaland/lavaland_monsters.dmi'
 	icon_state = "Hivelordbrood"
 	icon_living = "Hivelordbrood"
@@ -116,7 +116,7 @@
 //Legion
 /mob/living/simple_animal/hostile/asteroid/hivelord/legion
 	name = "legion"
-	desc = "Под меняющейся массой коррупции все еще можно увидеть то, что когда-то было человеком."
+	desc = "Под колышущейся массой скверны всё ещё виднеется то, что когда-то было человеком."
 	icon = 'icons/mob/lavaland/lavaland_monsters.dmi'
 	icon_state = "legion"
 	icon_living = "legion"
@@ -158,7 +158,7 @@
 
 /mob/living/simple_animal/hostile/asteroid/hivelord/legion/dwarf
 	name = "dwarf legion"
-	desc = "Вы все еще можете увидеть то, что когда-то было довольно маленьким человеком под меняющейся массой коррупции."
+	desc = "Под колышущейся массой скверны всё ещё виднеется то, что когда-то было довольно маленьким человеком."
 	icon_state = "dwarf_legion"
 	icon_living = "dwarf_legion"
 	icon_aggro = "dwarf_legion"

@@ -487,7 +487,7 @@ GLOBAL_LIST_INIT(palette_removed_matrix, list(1.4,0,0,0, 0.7,0.4,0,0, 0.4,0,0.6,
 
 /atom/movable/screen/palette_scroll/down
 	name = "Scroll Down"
-	desc = "<b>Нажмите </b>, чтобы прокрутить действия, указанные выше, вниз."
+	desc = "<b>Нажмите</b>, чтобы прокрутить расположенные выше действия вниз."
 	icon_state = "scroll_down"
 	scroll_direction = 1
 
@@ -500,7 +500,7 @@ GLOBAL_LIST_INIT(palette_removed_matrix, list(1.4,0,0,0, 0.7,0.4,0,0, 0.4,0,0.6,
 
 /atom/movable/screen/palette_scroll/up
 	name = "Scroll Up"
-	desc = "<b>Нажмите </b>, чтобы прокрутить действия выше."
+	desc = "<b>Нажмите</b>, чтобы прокрутить расположенные выше действия вверх."
 	icon_state = "scroll_up"
 	scroll_direction = -1
 
@@ -514,7 +514,7 @@ GLOBAL_LIST_INIT(palette_removed_matrix, list(1.4,0,0,0, 0.7,0.4,0,0, 0.4,0,0.6,
 /// Exists so you have a place to put your buttons when you move them around
 /atom/movable/screen/action_landing
 	name = "Button Space"
-	desc = "<b>Перетащите </b> кнопку в это место<br>, чтобы добавить ее в группу"
+	desc = "<b>Перетащите</b> кнопку в это место,<br>чтобы добавить её в группу"
 	icon = 'icons/mob/screen_gen.dmi'
 	icon_state = "reserved"
 	// We want our whole 32x32 space to be clickable, so dropping's forgiving

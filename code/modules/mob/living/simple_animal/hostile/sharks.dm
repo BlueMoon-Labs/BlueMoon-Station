@@ -2,7 +2,7 @@
 
 /mob/living/simple_animal/hostile/shark
 	name = "Space Shark"
-	desc = "Лучший ужас морей, рядом с кракеном."
+	desc = "Главная гроза морей, не считая кракена."
 	icon_state = "shark"
 	icon_living = "shark"
 	icon = 'icons/mob/sharks.dmi'
@@ -49,7 +49,7 @@
 
 /mob/living/simple_animal/hostile/shark/laser
 	name = "Laser-Shark"
-	desc = "СЕЙЧАС мы прыгнули на акулу."
+	desc = "Вот ТЕПЕРЬ мы точно перегнули палку с акулами."
 	icon_state = "lasershark"
 	icon_living = "lasershark"
 	icon_dead = "lasershark_dead"

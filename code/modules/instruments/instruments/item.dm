@@ -92,7 +92,7 @@
 
 /obj/item/instrument/violin
 	name = "space violin"
-	desc = "Деревянный музыкальный инструмент с четырьмя струнами и смычком. \"Дьявол спустился в космос, он искал помощника горю.\""
+	desc = "Деревянный музыкальный инструмент с четырьмя струнами и смычком. \"Дьявол спустился в космос — искал ассистента, над которым погриферить.\""
 	icon_state = "violin"
 	item_state = "violin"
 	hitsound = "swing_hit"
@@ -101,7 +101,7 @@
 
 /obj/item/instrument/violin/golden
 	name = "golden violin"
-	desc = "Золотой музыкальный инструмент с четырьмя струнами и смычком. \"Дьявол спустился в космос, он искал помощника горю.\""
+	desc = "Золотой музыкальный инструмент с четырьмя струнами и смычком. \"Дьявол спустился в космос — искал ассистента, над которым погриферить.\""
 	icon_state = "golden_violin"
 	item_state = "golden_violin"
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | ACID_PROOF
@@ -129,7 +129,7 @@
 
 /obj/item/instrument/eguitar
 	name = "electric guitar"
-	desc = "Делает возможным все ваши потребности в измельчении."
+	desc = "Позволяет исполнить любое виртуозное соло."
 	icon_state = "eguitar"
 	item_state = "eguitar"
 	force = 12
@@ -148,7 +148,7 @@
 
 /obj/item/instrument/accordion
 	name = "accordion"
-	desc = "Пун-Пун не включен."
+	desc = "Пун-Пун в комплект не входит."
 	icon_state = "accordion"
 	item_state = "accordion"
 	allowed_instrument_ids = "accordion"
@@ -188,7 +188,7 @@
 
 /obj/item/instrument/saxophone/spectral
 	name = "spectral saxophone"
-	desc = "Этот жуткий звук наверняка оставит смертных в костях."
+	desc = "От этого жуткого звука от смертных наверняка останутся одни кости."
 	icon_state = "saxophone"
 	item_state = "saxophone"
 	force = 0
@@ -228,7 +228,7 @@
 
 /obj/item/instrument/recorder
 	name = "recorder"
-	desc = "Точно так же, как в школе, игровые способности и все такое."
+	desc = "Всё как в школе, включая умение играть."
 	force = 5
 	icon_state = "recorder"
 	item_state = "recorder"
@@ -237,7 +237,7 @@
 
 /obj/item/instrument/harmonica
 	name = "harmonica"
-	desc = "На тот случай, если у вас тяжелый случай космического блюза."
+	desc = "На случай тяжёлого приступа космической хандры."
 	icon_state = "harmonica"
 	item_state = "harmonica"
 	allowed_instrument_ids = "harmonica"
@@ -288,7 +288,7 @@
 
 /obj/item/musicaltuner
 	name = "musical tuner"
-	desc = "Устройство для настройки музыкальных инструментов как ручное, так и электронное."
+	desc = "Устройство для настройки как акустических, так и электронных музыкальных инструментов."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "musicaltuner"
 	slot_flags = ITEM_SLOT_BELT

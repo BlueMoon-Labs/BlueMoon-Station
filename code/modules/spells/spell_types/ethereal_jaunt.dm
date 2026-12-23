@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/targeted/ethereal_jaunt
 	name = "Ethereal Jaunt"
-	desc = "Это заклинание создает вашу эфирную форму, временно делая вас невидимым и позволяющим проходить сквозь стены."
+	desc = "Это заклинание придаёт вам эфирную форму, временно делая невидимым и позволяя проходить сквозь стены."
 
 	school = "transmutation"
 	charge_max = 300

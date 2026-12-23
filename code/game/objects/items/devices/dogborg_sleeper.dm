@@ -2,7 +2,7 @@
 
 /obj/item/dogborg/sleeper
 	name = "Hound Sleeper"
-	desc = "Оборудование для подразделения Medihound. Подвесное спальное место с медицинским сканером и химическими инжекторами."
+	desc = "Оборудование для киборга Medihound. Закреплённая снизу медицинская капсула со сканером и инжекторами реагентов."
 	icon = 'icons/mob/robot_items.dmi'
 	icon_state = "sleeper"
 	w_class = WEIGHT_CLASS_TINY
@@ -516,7 +516,7 @@
 
 /obj/item/dogborg/sleeper/K9 //The K9 portabrig
 	name = "Mobile Brig"
-	desc = "Оборудование для установки К9. Переносной бриг, в котором содержатся преступники."
+	desc = "Оборудование для киборга K9. Закреплённая переносная камера для содержания преступников."
 	icon_state = "sleeperb"
 	inject_amount = 0
 	min_health = -100

@@ -202,7 +202,7 @@ new /datum/disease_ability/symptom/powerful/youth
 	name = "Sneeze"
 	icon_icon = 'icons/mob/actions/actions_minor_antag.dmi'
 	button_icon_state = "sneeze"
-	desc = "Заставьте хоста, за которым вы следуете, чихнуть с большей силой, распространяя инфекцию среди всех жертв в 4-метровом конусе перед вашим хостом, даже если ваша заразность низкая.<br>Перезарядка: 20 секунд."
+	desc = "Заставьте носителя, за которым вы следуете, чихнуть с большей силой, распространяя инфекцию среди всех жертв в 4-метровом конусе перед ним, даже если ваша заразность низкая.<br>Перезарядка: 20 секунд."
 	cooldown_time = 200
 
 /datum/action/cooldown/disease_sneeze/Activate()

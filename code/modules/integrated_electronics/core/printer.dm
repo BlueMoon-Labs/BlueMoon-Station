@@ -402,7 +402,7 @@
 // FUKKEN UPGRADE DISKS
 /obj/item/disk/integrated_circuit/upgrade
 	name = "integrated circuit printer upgrade disk"
-	desc = "Установите это в свой принтер с интегральной схемой, чтобы улучшить его."
+	desc = "Установите это в принтер интегральных схем, чтобы улучшить его."
 	icon = 'icons/obj/assemblies/electronic_tools.dmi'
 	icon_state = "upgrade_disk"
 	item_state = "card-id"
@@ -410,11 +410,11 @@
 
 /obj/item/disk/integrated_circuit/upgrade/advanced
 	name = "integrated circuit printer upgrade disk - advanced designs"
-	desc = "Установите это в свой принтер с интегральной схемой, чтобы улучшить его.  Этот добавляет в принтер новые, усовершенствованные конструкции."
+	desc = "Установите это в принтер интегральных схем, чтобы улучшить его.  Добавляет в принтер новые продвинутые проекты."
 
 /obj/item/disk/integrated_circuit/upgrade/clone
 	name = "integrated circuit printer upgrade disk - instant cloner"
-	desc = "Установите это в свой принтер с интегральной схемой, чтобы улучшить его.  Это позволяет принтеру мгновенно дублировать сборки."
+	desc = "Установите это в принтер интегральных схем, чтобы улучшить его.  Позволяет принтеру мгновенно дублировать сборки."
 	icon_state = "upgrade_disk_clone"
 
 #undef ADVANCED

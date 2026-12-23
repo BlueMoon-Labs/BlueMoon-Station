@@ -35,7 +35,7 @@
 //Cargo Sloth
 /mob/living/simple_animal/sloth/paperwork
 	name = "Paperwork"
-	desc = "Любимый ленивец Карго. Примерно так же полезно, как и остальные технологии."
+	desc = "Домашний ленивец отдела снабжения. Примерно так же полезен, как и остальные грузчики."
 	gold_core_spawnable = NO_SPAWN
 
 //Cargo Sloth 2

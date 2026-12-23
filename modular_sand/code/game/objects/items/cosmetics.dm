@@ -49,7 +49,7 @@
 	name = "straight razor"
 	icon = 'modular_sand/icons/obj/items_and_weapons.dmi'
 	icon_state = "straightrazor"
-	desc = "Невероятно острая бритва, которой брили подбородки, делали хирургические разрезы и перерезали глотки неплатежеспособным клиентам."
+	desc = "Невероятно острая бритва для бритья подбородков, хирургических разрезов и перерезания глоток клиентам, которые не платят."
 	flags_1 = CONDUCT_1
 	force = 3
 	w_class = WEIGHT_CLASS_TINY

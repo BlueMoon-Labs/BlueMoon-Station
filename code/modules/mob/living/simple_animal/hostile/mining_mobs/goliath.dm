@@ -6,7 +6,7 @@
 //A slow but strong beast that tries to stun using its tentacles
 /mob/living/simple_animal/hostile/asteroid/goliath
 	name = "goliath"
-	desc = "Массивному зверю, использующему длинные щупальца, чтобы заманить добычу в ловушку и угрожать ей, не рекомендуется ни при каких условиях."
+	desc = "Массивный зверь, опутывающий добычу длинными щупальцами. Угрожать ему не рекомендуется ни при каких обстоятельствах."
 	icon = 'icons/mob/lavaland/lavaland_monsters.dmi'
 	icon_state = "Goliath"
 	icon_living = "Goliath"
@@ -123,7 +123,7 @@
 //Lavaland Goliath
 /mob/living/simple_animal/hostile/asteroid/goliath/beast
 	name = "goliath"
-	desc = "Огромный, бронированный зверь с длинными усами, извивающимися из его спины."
+	desc = "Огромный бронированный зверь с длинными щупальцами, дугой выгибающимися из спины."
 	icon = 'icons/mob/lavaland/lavaland_monsters.dmi'
 	icon_state = "goliath"
 	icon_living = "goliath"

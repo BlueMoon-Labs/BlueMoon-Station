@@ -301,7 +301,7 @@
 
 /obj/item/organ/eyes/robotic/toggled/w_shield
 	name = "shielded robotic eyes"
-	desc = "Эти реактивные микрощиты защитят вас от сварщиков и вспышек, не закрывая обзор."
+	desc = "Эти автоматически срабатывающие микрощитки защитят вас от сварки и вспышек, не закрывая обзор."
 	icon_state = "shielded_eyes" //BLUEMOON ADD респрайты киберглаз
 	to_activate_text = "welding shields"
 	flash_protect = 2
@@ -562,7 +562,7 @@
 
 /obj/item/organ/eyes/ipc
 	name = "optical sensor array"
-	desc = "Пакет парных оптических датчиков, созданный для шасси IPC."
+	desc = "Парный комплект оптических датчиков для шасси IPC."
 	icon_state = "cybernetic_eyeballs"
 	organ_flags = ORGAN_SYNTHETIC // BLUEMOON ADD - органы синтетиков не должны гнить и должны быть подвержены ЭМИ
 

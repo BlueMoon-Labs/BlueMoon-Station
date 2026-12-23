@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/targeted/emplosion
 	name = "Emplosion"
-	desc = "Это заклинание взрывает область."
+	desc = "Это заклинание создаёт электромагнитный импульс в области."
 	charge_max	= 250
 	cooldown_min = 50
 	var/emp_range = 4 //same as a 50/50 reaction of uranium and iron

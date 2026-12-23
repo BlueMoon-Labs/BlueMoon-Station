@@ -17,7 +17,7 @@
 
 /obj/item/clothing/under/rank/security/officer/solfed_military
 	name = "solfed military uniform"
-	desc = "Менее тактично, но все равно уютно."
+	desc = "Менее тактическая, но всё равно уютная."
 	icon_state = "solfed"
 	item_state = "solfed"
 	can_adjust = FALSE
@@ -53,7 +53,7 @@
 
 /obj/item/clothing/suit/armor/vest/warden/sol_robe
 	name = "solfed robe"
-	desc = "Синяя мантия с золотыми точками и бронированными волокнами."
+	desc = "Синяя мантия с золотыми знаками различия и броневолокнами."
 	icon_state = "solgov_robe"
 	item_state = "solgov_robe"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
@@ -173,7 +173,7 @@
 /obj/item/clothing/suit/space/hardsuit/ert/alert/sol
 	rig_superheavy_pull_slowdown = -1
 	name = "FCS SolFed hardsuit"
-	desc = "Морской скафандр Future Combat Systems Solar по умолчанию. Оснащен специальными волокнами и броневыми пластинами."
+	desc = "Стандартный скафандр морской пехоты Солнечной Федерации серии Future Combat Systems. Оснащён специальными волокнами и бронеплитами."
 	icon_state = "hardsuit0-solfed"
 	item_state = "hardsuit0-solfed"
 	hardsuit_type = "solfed"
@@ -199,7 +199,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/ert/alert/sol/adv
 	name = "FCS-B SolFed hardsuit"
-	desc = "Усиленный морской скафандр Future Combat Systems Solar. Оснащен специальными волокнами и броневыми пластинами."
+	desc = "Усиленный скафандр морской пехоты Солнечной Федерации серии Future Combat Systems. Оснащён специальными волокнами и бронеплитами."
 	icon_state = "hardsuit0-solfeds"
 	item_state = "hardsuit0-solfeds"
 	hardsuit_type = "solfeds"

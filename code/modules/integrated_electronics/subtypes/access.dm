@@ -1,6 +1,6 @@
 /obj/item/integrated_circuit/input/card_reader
 	name = "ID card reader" //To differentiate it from the data card reader
-	desc = "Схема, которая может считывать зарегистрированное имя, назначение и строку PassKey с удостоверения личности."
+	desc = "Схема, считывающая зарегистрированное имя, должность и строку PassKey с ID-карты."
 	icon_state = "card_reader"
 
 	complexity = 4

@@ -82,7 +82,7 @@
 
 /obj/item/microfusion_gun_attachment/barrel/repeater
 	name = "repeating phase emitter upgrade"
-	desc = "Выпускает два луча подряд за счет тепла и отдачи."
+	desc = "Выпускает два луча подряд ценой повышенного нагрева и отдачи."
 	icon_state = "attachment_repeater"
 	overlay_state = "attachment_repeater"
 	heat_addition = 40
@@ -112,7 +112,7 @@
 
 /obj/item/microfusion_gun_attachment/barrel/suppressor
 	name = "laser suppressor"
-	desc = "Насадка для ствола, которая глушит сигнал излучателя."
+	desc = "Насадка для ствола, приглушающая звук выстрела излучателя."
 	icon_state = "attachment_suppressor"
 	overlay_state = "attachment_suppressor"
 	new_fire_sound = 'sound/weapons/heavy_shot_suppressed.ogg'
@@ -135,7 +135,7 @@
 
 /obj/item/microfusion_gun_attachment/barrel/honk
 	name = "bananium phase emitter upgrade"
-	desc = "Гудящая экспериментальная насадка для ствола, которая сделает ваши лазеры веселее."
+	desc = "Хонкспериментальная насадка для ствола, делающая ваши лазеры веселее."
 	icon_state = "attachment_honk"
 	overlay_state = "attachment_honk"
 	delay_to_add = 2 SECONDS
@@ -144,7 +144,7 @@
 
 /obj/item/microfusion_gun_attachment/barrel/lance
 	name = "lance induction carriage"
-	desc = "Превращает MCR-01 в стрелковую винтовку с более быстрыми и тяжелыми лучами, выделяющими много тепла."
+	desc = "Превращает MCR-01 в марксманскую винтовку с более быстрыми и мощными лучами, выделяющими много тепла."
 	icon = 'modular_bluemoon/icons/obj/guns/gunkit.dmi'
 	icon_state = "kitsuitcase"
 	overlay_state = "attachment_lance"
@@ -200,7 +200,7 @@
 
 /obj/item/microfusion_gun_attachment/rail
 	name = "gun rail attachment"
-	desc = "Планка, позволяющая установить на винтовку секлит и штык."
+	desc = "Планка, позволяющая установить на винтовку фонарик СБ и штык."
 	icon_state = "attachment_rail"
 	overlay_state = "attachment_rail"
 	slot = "rail"
@@ -248,7 +248,7 @@
 
 /obj/item/microfusion_gun_attachment/camo/honk
 	name = "bananium microfusion frame"
-	desc = "Модификация рамы, которая покрывает MCR-01 банановым цветом."
+	desc = "Модификация корпуса, покрывающая MCR-01 бананиумом."
 	icon_state = "attachment_honk_camo"
 	overlay_state = "attachment_honk_camo"
 

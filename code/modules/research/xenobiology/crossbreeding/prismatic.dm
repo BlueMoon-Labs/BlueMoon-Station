@@ -19,7 +19,7 @@ Prismatic extracts:
 
 /obj/item/slimecross/prismatic/grey/
 	colour = "grey"
-	desc = "Он постоянно пропитан резким запахом прозрачного химиката."
+	desc = "Он постоянно пропитан прозрачным химикатом с резким запахом."
 
 /obj/item/slimecross/prismatic/grey/afterattack(turf/target, mob/user, proximity)
 	. = ..()

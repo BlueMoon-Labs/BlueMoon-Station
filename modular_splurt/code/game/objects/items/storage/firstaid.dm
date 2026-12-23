@@ -49,7 +49,7 @@
 
 /obj/item/storage/pill_bottle/paxpsych
 	name = "pacification pill bottle"
-	desc = "Содержит таблетки, используемые для временного успокоения пациентов, которые считаются вредными для них самих или других."
+	desc = "Содержит таблетки для временного успокоения пациентов, представляющих опасность для себя или окружающих."
 
 /obj/item/storage/pill_bottle/paxpsych/PopulateContents()
 	for(var/i in 1 to 5)

@@ -1,7 +1,7 @@
 // Grass
 /obj/item/seeds/grass
 	name = "pack of grass seeds"
-	desc = "Эти семена вырастают в траву. Вкусный!"
+	desc = "Из этих семян вырастает трава. Вкусно!"
 	icon_state = "seed-grass"
 	species = "grass"
 	plantname = "Grass"
@@ -22,7 +22,7 @@
 /obj/item/reagent_containers/food/snacks/grown/grass
 	seed = /obj/item/seeds/grass
 	name = "grass"
-	desc = "Зеленый и пышный."
+	desc = "Зелёная и пышная."
 	icon_state = "grassclump"
 	filling_color = "#32CD32"
 	bitesize_mod = 2

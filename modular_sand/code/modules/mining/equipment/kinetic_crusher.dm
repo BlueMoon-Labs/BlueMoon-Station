@@ -4,7 +4,7 @@
 	lefthand_file = 'modular_sand/icons/mob/inhands/weapons/hammerspc_lefthand.dmi'
 	righthand_file = 'modular_sand/icons/mob/inhands/weapons/hammerspc_righthand.dmi'
 	name = "Kinetic Destroyer"
-	desc = "Эта конструкция дробилки, переработанная и усовершенствованная опытными горняками, была улучшена практически во всех отношениях. Обладая легким композитным корпусом и головкой из закаленного пластитана, это оружие превосходно удаляет жизнь из большинства вещей."
+	desc = "Переработанная и доведённая до ума опытными шахтёрами конструкция дробилки улучшена практически во всех отношениях. Благодаря лёгкому композитному корпусу и бойку из закалённого пластитана это оружие превосходно вышибает жизнь из большинства существ."
 	hitsound = 'sound/weapons/bladeslice.ogg'
 	armour_penetration = MELEE_AP_CIVILIAN
 	detonation_damage = 60
@@ -101,7 +101,7 @@
 //shambling miner
 /obj/item/crusher_trophy/blaster_tubes/mask
 	name = "mask of a shambling miner"
-	desc = "Такое ощущение, что его действительно нельзя носить. Подходит в качестве трофея-дробилки."
+	desc = "Похоже, её и правда нельзя надеть. Подходит в качестве трофея для кинетической дробилки."
 	icon = 'modular_sand/icons/obj/lavaland/artefacts.dmi'
 	icon_state = "miner_mask"
 	bonus_value = 5 //SPLURT edit, Original: 10
@@ -150,7 +150,7 @@
 //lava imp
 /obj/item/crusher_trophy/blaster_tubes/impskull
 	name = "imp skull"
-	desc = "Кто-то убил славу. Подходит в качестве трофея."
+	desc = "Кому-то устроили зверское добивание. Подходит в качестве трофея."
 	icon = 'modular_sand/icons/obj/lavaland/artefacts.dmi'
 	icon_state = "impskull"
 	bonus_value = 5
@@ -188,8 +188,8 @@
 	..()
 
 /obj/item/kinetic_crusher/harm
-	desc = "Ранняя конструкция протокинетического ускорителя, представляющая собой не что иное, как комбинацию различных горнодобывающих инструментов, собранных вместе, образующих клуб высоких технологий. \
-	Хотя это эффективный инструмент для добычи полезных ископаемых, он мало что помогает кому-либо, кроме самых опытных и/или склонных к суициду шахтеров против местной фауны. Однако что-то в этом очень странное..."
+	desc = "Ранний прототип протокинетического ускорителя: не более чем кое-как собранные воедино горнодобывающие инструменты, образующие высокотехнологичную дубину. \
+	Хотя это эффективный инструмент для добычи полезных ископаемых, против местной фауны он был полезен лишь самым опытным и/или склонным к самоубийству шахтерам. Однако с этим экземпляром что-то очень странное..."
 
 /obj/item/kinetic_crusher/harm/afterattack(atom/target, mob/living/user, proximity_flag, clickparams)
 	if(istype(target, /obj/item/crusher_trophy))
@@ -293,7 +293,7 @@
 //gladiator
 /obj/item/crusher_trophy/gladiator
 	name = "gladiator's horn"
-	desc = "Оставшийся рог гладиатора. Подходит в качестве трофея-дробилки."
+	desc = "Оставшийся рог гладиатора. Подходит в качестве трофея для кинетической дробилки."
 	icon = 'modular_sand/icons/obj/lavaland/artefacts.dmi'
 	icon_state = "horn"
 	bonus_value = 15
@@ -442,7 +442,7 @@
 //great brown wolf sif
 /obj/item/crusher_trophy/dark_energy
 	name = "dark energy"
-	desc = "Черный энергетический шар, образовавшийся после чудесного взрыва Сиф. Подходит в качестве трофея для кинетической дробилки."
+	desc = "Черный энергетический шар, образовавшийся, когда Сиф чудесным образом схлопнулась. Подходит в качестве трофея для кинетической дробилки."
 	icon = 'modular_sand/icons/obj/lavaland/sif.dmi'
 	icon_state = "sif_energy"
 	denied_type = /obj/item/crusher_trophy/dark_energy

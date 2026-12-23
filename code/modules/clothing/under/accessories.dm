@@ -310,7 +310,7 @@
 
 /obj/item/clothing/accessory/turtleneck
 	name = "black turtleneck"
-	desc = "Очень круто. Дополнительный дурак."
+	desc = "Вдвойне круто. Вдвойне глупо."
 	icon_state = "turtleneck"
 	item_state = "turtleneck"
 	minimize_when_attached = FALSE
@@ -327,7 +327,7 @@
 
 /obj/item/clothing/accessory/turtleneck/tactifool
 	name = "black sweaterneck"
-	desc = "Дополнительный дурак. Очень круто."
+	desc = "Вдвойне глупо. Вдвойне круто."
 	icon_state = "tactifool"
 	item_state = "tactifool"
 
@@ -500,12 +500,12 @@
 
 /obj/item/clothing/accessory/medal/conduct
 	name = MARINE_CONDUCT_MEDAL
-	desc = "Бронзовая медаль за отличное поведение. Это большая честь, но это самая основная награда, вручаемая НаноТрейзен. Его часто вручает капитан члену своей команды."
+	desc = "Бронзовая медаль за образцовую службу. Хотя это большая честь, она является самой простой наградой НаноТрейзен. Капитаны часто вручают её членам экипажа."
 	icon_state = "bronze_b"
 
 /obj/item/clothing/accessory/medal/bronze_heart
 	name = MARINE_BRONZE_HEART_MEDAL
-	desc = "Бронзовая медаль в форме сердца, вручаемая за жертвоприношение. Его часто присуждают посмертно или за тяжелую травму при исполнении служебных обязанностей."
+	desc = "Бронзовая медаль в форме сердца, вручаемая за самопожертвование. Её часто присуждают посмертно или за тяжёлые ранения при исполнении служебных обязанностей."
 	icon_state = "bronze_heart"
 
 /obj/item/clothing/accessory/medal/engineer
@@ -515,7 +515,7 @@
 
 /obj/item/clothing/accessory/medal/greytide
 	name = "\"Greytider of the shift\" award"
-	desc = "Награда только для самых надоедливых помощников.  Запертые двери для вас ничего не значат, а поведение не в вашем словаре."
+	desc = "Награда только для самых надоедливых ассистентов.  Запертые двери для вас ничего не значат, а слова «дисциплина» нет в вашем словаре."
 	icon_state = "greytide"
 
 /obj/item/clothing/accessory/medal/delta
@@ -570,7 +570,7 @@
 
 /obj/item/clothing/accessory/medal/gold/captain/family
 	name = "old medal of captaincy"
-	desc = "Деревенский значок из чистого золота, судя по всему, прошел через ад и обратно, судя по всему, синдикат гонялся за ними в течение нескольких поколений..."
+	desc = "Простоватый значок из чистого золота. Судя по виду, он прошёл через ад и вернулся обратно. Похоже, Синдикат охотится за такими уже не одно поколение..."
 	armor_type = /datum/armor/family
 	custom_materials = list(/datum/material/gold=2000)
 	icon_state = "gold_c"
@@ -616,41 +616,41 @@
 
 /obj/item/clothing/accessory/armband/deputy
 	name = "Security Deputy Armband"
-	desc = "Повязка, которую носят сотрудники, уполномоченные выполнять функции заместителя службы безопасности станции."
+	desc = "Нарукавная повязка для сотрудников, уполномоченных помогать службе безопасности станции в качестве внештатных помощников."
 
 /obj/item/clothing/accessory/armband/cargo
 	name = "Cargo Bay Guard Armband"
-	desc = "Повязка, которую носят сотрудники службы безопасности станции, чтобы указать, к какому отделу они приписаны. Этот коричневый."
+	desc = "Повязка, которую носят сотрудники службы безопасности станции, чтобы указать, к какому отделу они приписаны. Эта — коричневая."
 	icon_state = "cargoband"
 
 /obj/item/clothing/accessory/armband/engine
 	name = "Engineering Guard Armband"
-	desc = "Повязка, которую носят сотрудники службы безопасности станции, чтобы указать, к какому отделу они приписаны. Этот оранжевый со светоотражающей полосой!"
+	desc = "Повязка, которую носят сотрудники службы безопасности станции, чтобы указать, к какому отделу они приписаны. Эта — оранжевая, со светоотражающей полосой!"
 	icon_state = "engieband"
 
 /obj/item/clothing/accessory/armband/science
 	name = "Science Guard Armband"
-	desc = "Повязка, которую носят сотрудники службы безопасности станции, чтобы указать, к какому отделу они приписаны. Этот фиолетовый."
+	desc = "Повязка, которую носят сотрудники службы безопасности станции, чтобы указать, к какому отделу они приписаны. Эта — фиолетовая."
 	icon_state = "rndband"
 
 /obj/item/clothing/accessory/armband/hydro
 	name = "Hydroponics Guard Armband"
-	desc = "Повязка, которую носят сотрудники службы безопасности станции, чтобы указать, к какому отделу они приписаны. Этот зеленый и синий."
+	desc = "Повязка, которую носят сотрудники службы безопасности станции, чтобы указать, к какому отделу они приписаны. Эта — зелёно-синяя."
 	icon_state = "hydroband"
 
 /obj/item/clothing/accessory/armband/med
 	name = "Medical Guard Armband"
-	desc = "Повязка, которую носят сотрудники службы безопасности станции, чтобы указать, к какому отделу они приписаны. Этот белый."
+	desc = "Повязка, которую носят сотрудники службы безопасности станции, чтобы указать, к какому отделу они приписаны. Эта — белая."
 	icon_state = "medband"
 
 /obj/item/clothing/accessory/armband/medblue
 	name = "Medical Guard Armband"
-	desc = "Повязка, которую носят сотрудники службы безопасности станции, чтобы указать, к какому отделу они приписаны. Этот бело-синий."
+	desc = "Повязка, которую носят сотрудники службы безопасности станции, чтобы указать, к какому отделу они приписаны. Эта — бело-синяя."
 	icon_state = "medblueband"
 
 /obj/item/clothing/accessory/armband/sfparmband
 	name = "SFP Department Armpatch"
-	desc = "Повязка одного из превосходящих сил Федеральных Агентств на территории СолГов. Этот принадлежит Агенту."
+	desc = "Нарукавная нашивка одного из элитных подразделений федеральных агентств на территории СолГов. Эта принадлежит агенту."
 	icon_state = "sfp_patch"
 	item_state = "sfp_patch"
 	icon = 'modular_bluemoon/icons/obj/sfp_armpatch_obj.dmi'

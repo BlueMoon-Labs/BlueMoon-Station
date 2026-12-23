@@ -1,7 +1,7 @@
 /obj/item/wallframe/status_display/vitals
 	name = "vitals display frame"
 	desc = "Используется для создания дисплеев жизненно важных показателей. Закрепите на стене рядом со стазисной кроватью, операционным столом, \
-		или другой машиной, в которой можно хранить пациентов, например криокамеры или спальные места."
+		или другим устройством для размещения пациентов, например криокамерой или слипером."
 	custom_materials = list(
 		/datum/material/iron = SHEET_MATERIAL_AMOUNT * 4,
 		/datum/material/glass = SHEET_MATERIAL_AMOUNT * 2,

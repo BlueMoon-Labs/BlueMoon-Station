@@ -15,7 +15,7 @@
  */
 /obj/item/clothing/head/welding
 	name = "Welding Helmet"
-	desc = "Крепящаяся на голову маска для лица, предназначенная для полной защиты владельца от глаз космической дуги."
+	desc = "Крепящийся на голову лицевой щиток, полностью защищающий глаза владельца от излучения космической сварочной дуги."
 	icon_state = "welding"
 	item_state = "welding"
 	can_toggle = TRUE
@@ -147,7 +147,7 @@
 
 /obj/item/clothing/head/ushanka/soviet
 	name = "soviet ushanka"
-	desc = "За профсоюз!"
+	desc = "За Союз!"
 	flags_inv = HIDEEARS
 	icon_state = "sovietushankadown"
 	item_state = "sovietushankadown"
@@ -156,7 +156,7 @@
 
 /obj/item/clothing/head/ushanka/black
 	name = "Soviet Black Ushanka"
-	desc = "За профсоюз!"
+	desc = "За Союз!"
 	flags_inv = HIDEEARS
 	icon_state = "blackushankadown"
 	item_state = "blackushankadown"
@@ -203,7 +203,7 @@
 		add_atom_colour("#[user.hair_color]", FIXED_COLOUR_PRIORITY)
 
 /obj/item/clothing/head/kitty/genuine
-	desc = "Пара кошачьих ушей. На бирке внутри написано \"Сделано из настоящих кошек.\""
+	desc = "Пара кошачьих ушей. На бирке внутри написано \"Сделано вручную из настоящих кошек.\""
 
 
 /obj/item/clothing/head/hardhat/reindeer
@@ -286,7 +286,7 @@
 
 /obj/item/clothing/head/bronze
 	name = "bronze hat"
-	desc = "Грубый шлем из бронзовых пластин. Он предлагает очень мало средств защиты."
+	desc = "Грубо сделанный шлем из бронзовых пластин. Почти не защищает."
 	icon = 'icons/obj/clothing/clockwork_garb.dmi'
 	icon_state = "clockwork_helmet_old"
 	flags_inv = HIDEEARS|HIDEHAIR
@@ -337,7 +337,7 @@
 
 /obj/item/clothing/head/foilhat/proc/warp_up()
 	name = "scorched tinfoil hat"
-	desc = "Сильно помятая шляпа. Совершенно маловероятно, что это по-прежнему будет работать против какой-либо из вымышленных и современных опасностей, которые были раньше."
+	desc = "Сильно помятая шляпа. Вряд ли она ещё защищает от тех вымышленных и современных угроз, от которых защищала раньше."
 	warped = TRUE
 	if(!isliving(loc) || !paranoia)
 		return

@@ -1,6 +1,6 @@
 /obj/item/microfusion_phase_emitter
 	name = "basic microfusion phase emitter"
-	desc = "Фазовый излучатель первого поколения, ядро микротермальной винтовки и источник ее лазерного луча."
+	desc = "Фазовый излучатель первого поколения, ядро микрофузионной винтовки и источник её лазерного луча."
 	icon = 'modular_bluemoon/code/modules/microfusion/icons/microfusion_gun_attachments.dmi'
 	icon_state = "phase_emitter"
 	base_icon_state = "phase_emitter"

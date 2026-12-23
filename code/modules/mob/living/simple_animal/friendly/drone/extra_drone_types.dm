@@ -62,7 +62,7 @@
 
 /mob/living/simple_animal/drone/syndrone
 	name = "Syndrone"
-	desc = "Модифицированный дрон технического обслуживания. Это приносит с собой чувство ужаса."
+	desc = "Модифицированный технический дрон. От него веет ужасом."
 	icon_state = "drone_synd"
 	icon_living = "drone_synd"
 	picked = TRUE //the appearence of syndrones is static, you don't get to change it.
@@ -122,7 +122,7 @@
 
 /mob/living/simple_animal/drone/snowflake/Initialize(mapload)
 	. = ..()
-	desc += " Похоже, что на «голове» этого дрона встроен сложный голопроектор."
+	desc += " Похоже, в «голову» этого дрона встроен сложный голопроектор."
 
 /obj/item/drone_shell/syndrone
 	name = "Syndicate Drone Shell"
@@ -169,7 +169,7 @@
 
 /obj/item/drone_shell/dusty
 	name = "derelict drone shell"
-	desc = "Давно забытый снаряд для дрона. Похоже на... Космический русский."
+	desc = "Давно забытый корпус дрона. В нём есть что-то... косморусское."
 	drone_type = /mob/living/simple_animal/drone/derelict
 
 /mob/living/simple_animal/drone/derelict

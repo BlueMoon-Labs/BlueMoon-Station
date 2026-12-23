@@ -215,7 +215,7 @@
 
 /obj/structure/festive/greybrick/windowdoorweend1
 	name = "grey window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/grey_brick_window.dmi'
 	icon_state = "grey_brick_window_we_doorend_1"
 	density = TRUE
@@ -223,7 +223,7 @@
 
 /obj/structure/festive/greybrick/windowdoorweend2
 	name = "grey window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/grey_brick_window.dmi'
 	icon_state = "grey_brick_window_we_doorend_2"
 	density = TRUE
@@ -231,7 +231,7 @@
 
 /obj/structure/festive/greybrick/windowdoornsend1
 	name = "grey window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/grey_brick_window.dmi'
 	icon_state = "grey_brick_window_ns_doorend_1"
 	density = TRUE
@@ -239,7 +239,7 @@
 
 /obj/structure/festive/greybrick/windowdoornsend2
 	name = "grey window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/grey_brick_window.dmi'
 	icon_state = "grey_brick_window_ns_doorend_2"
 	density = TRUE
@@ -247,7 +247,7 @@
 
 /obj/structure/festive/greybrick/windowWE
 	name = "grey window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/grey_brick_window.dmi'
 	icon_state = "grey_brick_window_we"
 	density = TRUE
@@ -255,7 +255,7 @@
 
 /obj/structure/festive/greybrick/windowWERight
 	name = "grey window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/grey_brick_window.dmi'
 	icon_state = "grey_brick_window_we_right"
 	density = TRUE
@@ -263,7 +263,7 @@
 
 /obj/structure/festive/greybrick/windowWERightEnd
 	name = "grey window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/grey_brick_window.dmi'
 	icon_state = "grey_brick_window_we_right_end"
 	canSmoothWith = list(/turf/closed/festive/greybrick)
@@ -272,7 +272,7 @@
 
 /obj/structure/festive/greybrick/windowWEMiddle
 	name = "grey window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/grey_brick_window.dmi'
 	icon_state = "grey_brick_window_we_middle"
 	density = TRUE
@@ -280,7 +280,7 @@
 
 /obj/structure/festive/greybrick/windowWELeft
 	name = "grey window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/grey_brick_window.dmi'
 	icon_state = "grey_brick_window_we_left"
 	density = TRUE
@@ -288,7 +288,7 @@
 
 /obj/structure/festive/greybrick/windowWELeftEnd
 	name = "grey window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/grey_brick_window.dmi'
 	icon_state = "grey_brick_window_we_left_end"
 	canSmoothWith = list(/turf/closed/festive/greybrick)
@@ -297,7 +297,7 @@
 
 /obj/structure/festive/greybrick/windowNS
 	name = "grey window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/grey_brick_window.dmi'
 	icon_state = "grey_brick_window_ns"
 	density = TRUE
@@ -305,7 +305,7 @@
 
 /obj/structure/festive/greybrick/windowNSRight
 	name = "grey window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/grey_brick_window.dmi'
 	icon_state = "grey_brick_window_ns_right"
 	density = TRUE
@@ -313,7 +313,7 @@
 
 /obj/structure/festive/greybrick/windowNSRightEnd
 	name = "grey window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/grey_brick_window.dmi'
 	icon_state = "grey_brick_window_ns_right_end"
 	canSmoothWith = list(/turf/closed/festive/greybrick)
@@ -322,7 +322,7 @@
 
 /obj/structure/festive/greybrick/windowNSMiddle
 	name = "grey window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/grey_brick_window.dmi'
 	icon_state = "grey_brick_window_ns_middle"
 	density = TRUE
@@ -330,7 +330,7 @@
 
 /obj/structure/festive/greybrick/windowNSLeft
 	name = "grey window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/grey_brick_window.dmi'
 	icon_state = "grey_brick_window_ns_left"
 	density = TRUE
@@ -338,7 +338,7 @@
 
 /obj/structure/festive/greybrick/windowNSLeftEnd
 	name = "grey window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/grey_brick_window.dmi'
 	icon_state = "grey_brick_window_ns_left_end"
 	canSmoothWith = list(/turf/closed/festive/greybrick)
@@ -431,7 +431,7 @@
 
 /obj/structure/festive/redbrick/windowdoorweend1
 	name = "red window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/red_brick_window.dmi'
 	icon_state = "red_brick_window_we_doorend_1"
 	density = TRUE
@@ -439,7 +439,7 @@
 
 /obj/structure/festive/redbrick/windowdoorweend2
 	name = "red window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/red_brick_window.dmi'
 	icon_state = "red_brick_window_we_doorend_2"
 	density = TRUE
@@ -447,7 +447,7 @@
 
 /obj/structure/festive/redbrick/windowdoornsend1
 	name = "red window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/red_brick_window.dmi'
 	icon_state = "red_brick_window_ns_doorend_1"
 	density = TRUE
@@ -455,7 +455,7 @@
 
 /obj/structure/festive/redbrick/windowdoornsend2
 	name = "red window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/red_brick_window.dmi'
 	icon_state = "red_brick_window_ns_doorend_2"
 	density = TRUE
@@ -463,7 +463,7 @@
 
 /obj/structure/festive/redbrick/windowWE
 	name = "red window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/red_brick_window.dmi'
 	icon_state = "red_brick_window_we"
 	density = TRUE
@@ -471,7 +471,7 @@
 
 /obj/structure/festive/redbrick/windowWERight
 	name = "red window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/red_brick_window.dmi'
 	icon_state = "red_brick_window_we_right"
 	density = TRUE
@@ -479,7 +479,7 @@
 
 /obj/structure/festive/redbrick/windowWERightEnd
 	name = "red window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/red_brick_window.dmi'
 	icon_state = "red_brick_window_we_right_end"
 	canSmoothWith = list(/turf/closed/festive/redbrick)
@@ -488,7 +488,7 @@
 
 /obj/structure/festive/redbrick/windowWEMiddle
 	name = "red window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/red_brick_window.dmi'
 	icon_state = "red_brick_window_we_middle"
 	density = TRUE
@@ -496,7 +496,7 @@
 
 /obj/structure/festive/redbrick/windowWELeft
 	name = "red window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/red_brick_window.dmi'
 	icon_state = "red_brick_window_we_left"
 	density = TRUE
@@ -504,7 +504,7 @@
 
 /obj/structure/festive/redbrick/windowWELeftEnd
 	name = "red window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/red_brick_window.dmi'
 	icon_state = "red_brick_window_we_left_end"
 	canSmoothWith = list(/turf/closed/festive/redbrick)
@@ -513,7 +513,7 @@
 
 /obj/structure/festive/redbrick/windowNS
 	name = "red window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/red_brick_window.dmi'
 	icon_state = "red_brick_window_ns"
 	density = TRUE
@@ -521,7 +521,7 @@
 
 /obj/structure/festive/redbrick/windowNSRight
 	name = "red window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/red_brick_window.dmi'
 	icon_state = "red_brick_window_ns_right"
 	density = TRUE
@@ -529,7 +529,7 @@
 
 /obj/structure/festive/redbrick/windowNSRightEnd
 	name = "red window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/red_brick_window.dmi'
 	icon_state = "red_brick_window_ns_right_end"
 	canSmoothWith = list(/turf/closed/festive/redbrick)
@@ -538,7 +538,7 @@
 
 /obj/structure/festive/redbrick/windowNSMiddle
 	name = "red window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/red_brick_window.dmi'
 	icon_state = "red_brick_window_ns_middle"
 	density = TRUE
@@ -546,7 +546,7 @@
 
 /obj/structure/festive/redbrick/windowNSLeft
 	name = "red window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/red_brick_window.dmi'
 	icon_state = "red_brick_window_ns_left"
 	density = TRUE
@@ -554,7 +554,7 @@
 
 /obj/structure/festive/redbrick/windowNSLeftEnd
 	name = "red window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/red_brick_window.dmi'
 	icon_state = "red_brick_window_ns_left_end"
 	canSmoothWith = list(/turf/closed/festive/redbrick)
@@ -647,7 +647,7 @@
 
 /obj/structure/festive/whitebrick/windowdoorweend1
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_we_doorend_1"
 	density = TRUE
@@ -655,7 +655,7 @@
 
 /obj/structure/festive/whitebrick/windowdoorweend2
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_we_doorend_2"
 	density = TRUE
@@ -663,7 +663,7 @@
 
 /obj/structure/festive/whitebrick/windowdoornsend1
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_ns_doorend_1"
 	density = TRUE
@@ -671,7 +671,7 @@
 
 /obj/structure/festive/whitebrick/windowdoornsend2
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_ns_doorend_2"
 	density = TRUE
@@ -679,7 +679,7 @@
 
 /obj/structure/festive/whitebrick/windowWE
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_we"
 	density = TRUE
@@ -687,7 +687,7 @@
 
 /obj/structure/festive/whitebrick/windowWERight
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_we_right"
 	density = TRUE
@@ -695,7 +695,7 @@
 
 /obj/structure/festive/whitebrick/windowWERightEnd
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_we_right_end"
 	canSmoothWith = list(/turf/closed/festive/whitebrick)
@@ -704,7 +704,7 @@
 
 /obj/structure/festive/whitebrick/windowWEMiddle
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_we_middle"
 	density = TRUE
@@ -712,7 +712,7 @@
 
 /obj/structure/festive/whitebrick/windowWELeft
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_we_left"
 	density = TRUE
@@ -720,7 +720,7 @@
 
 /obj/structure/festive/whitebrick/windowWELeftEnd
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_we_left_end"
 	canSmoothWith = list(/turf/closed/festive/whitebrick)
@@ -729,7 +729,7 @@
 
 /obj/structure/festive/whitebrick/windowNS
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_ns"
 	density = TRUE
@@ -737,7 +737,7 @@
 
 /obj/structure/festive/whitebrick/windowNSRight
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_ns_right"
 	density = TRUE
@@ -745,7 +745,7 @@
 
 /obj/structure/festive/whitebrick/windowNSRightEnd
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_ns_right_end"
 	canSmoothWith = list(/turf/closed/festive/whitebrick)
@@ -754,7 +754,7 @@
 
 /obj/structure/festive/whitebrick/windowNSMiddle
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_ns_middle"
 	density = TRUE
@@ -762,7 +762,7 @@
 
 /obj/structure/festive/whitebrick/windowNSLeft
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_ns_left"
 	density = TRUE
@@ -770,7 +770,7 @@
 
 /obj/structure/festive/whitebrick/windowNSLeftEnd
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_ns_left_end"
 	canSmoothWith = list(/turf/closed/festive/whitebrick)
@@ -861,7 +861,7 @@
 
 /obj/structure/festive/creambrick/windowdoorweend1
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_we_doorend_1"
 	density = TRUE
@@ -872,7 +872,7 @@
 
 /obj/structure/festive/creambrick/windowdoorweend2
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_we_doorend_2"
 	density = TRUE
@@ -880,7 +880,7 @@
 
 /obj/structure/festive/creambrick/windowdoornsend1
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_ns_doorend_1"
 	density = TRUE
@@ -888,7 +888,7 @@
 
 /obj/structure/festive/creambrick/windowdoornsend2
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_ns_doorend_2"
 	density = TRUE
@@ -896,7 +896,7 @@
 
 /obj/structure/festive/creambrick/windowWE
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_we"
 	density = TRUE
@@ -904,7 +904,7 @@
 
 /obj/structure/festive/creambrick/windowWERight
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_we_right"
 	density = TRUE
@@ -912,7 +912,7 @@
 
 /obj/structure/festive/creambrick/windowWERightEnd
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_we_right_end"
 	canSmoothWith = list(/turf/closed/festive/creambrick)
@@ -921,7 +921,7 @@
 
 /obj/structure/festive/creambrick/windowWEMiddle
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_we_middle"
 	density = TRUE
@@ -929,7 +929,7 @@
 
 /obj/structure/festive/creambrick/windowWELeft
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_we_left"
 	density = TRUE
@@ -937,7 +937,7 @@
 
 /obj/structure/festive/creambrick/windowWELeftEnd
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_we_left_end"
 	canSmoothWith = list(/turf/closed/festive/creambrick)
@@ -946,7 +946,7 @@
 
 /obj/structure/festive/creambrick/windowNS
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_ns"
 	density = TRUE
@@ -954,7 +954,7 @@
 
 /obj/structure/festive/creambrick/windowNSRight
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_ns_right"
 	density = TRUE
@@ -962,7 +962,7 @@
 
 /obj/structure/festive/creambrick/windowNSRightEnd
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_ns_right_end"
 	canSmoothWith = list(/turf/closed/festive/creambrick)
@@ -971,7 +971,7 @@
 
 /obj/structure/festive/creambrick/windowNSMiddle
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_ns_middle"
 	density = TRUE
@@ -979,7 +979,7 @@
 
 /obj/structure/festive/creambrick/windowNSLeft
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_ns_left"
 	density = TRUE
@@ -987,7 +987,7 @@
 
 /obj/structure/festive/creambrick/windowNSLeftEnd
 	name = "white window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/white_brick_window.dmi'
 	icon_state = "white_brick_window_ns_left_end"
 	canSmoothWith = list(/turf/closed/festive/creambrick)
@@ -1078,7 +1078,7 @@
 
 /obj/structure/festive/bluebrick/windowdoorweend1
 	name = "blue window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/blue_brick_window.dmi'
 	icon_state = "blue_brick_window_we_doorend_1"
 	density = TRUE
@@ -1086,7 +1086,7 @@
 
 /obj/structure/festive/bluebrick/windowdoorweend2
 	name = "blue window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/blue_brick_window.dmi'
 	icon_state = "blue_brick_window_we_doorend_2"
 	density = TRUE
@@ -1094,7 +1094,7 @@
 
 /obj/structure/festive/bluebrick/windowdoornsend1
 	name = "blue window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/blue_brick_window.dmi'
 	icon_state = "blue_brick_window_ns_doorend_1"
 	density = TRUE
@@ -1102,7 +1102,7 @@
 
 /obj/structure/festive/bluebrick/windowdoornsend2
 	name = "blue window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/blue_brick_window.dmi'
 	icon_state = "blue_brick_window_ns_doorend_2"
 	density = TRUE
@@ -1110,7 +1110,7 @@
 
 /obj/structure/festive/bluebrick/windowWE
 	name = "blue window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/blue_brick_window.dmi'
 	icon_state = "blue_brick_window_we"
 	density = TRUE
@@ -1118,7 +1118,7 @@
 
 /obj/structure/festive/bluebrick/windowWERight
 	name = "blue window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/blue_brick_window.dmi'
 	icon_state = "blue_brick_window_we_right"
 	density = TRUE
@@ -1126,7 +1126,7 @@
 
 /obj/structure/festive/bluebrick/windowWERightEnd
 	name = "blue window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/blue_brick_window.dmi'
 	icon_state = "blue_brick_window_we_right_end"
 	canSmoothWith = list(/turf/closed/festive/bluebrick)
@@ -1135,7 +1135,7 @@
 
 /obj/structure/festive/bluebrick/windowWEMiddle
 	name = "blue window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/blue_brick_window.dmi'
 	icon_state = "blue_brick_window_we_middle"
 	density = TRUE
@@ -1143,7 +1143,7 @@
 
 /obj/structure/festive/bluebrick/windowWELeft
 	name = "blue window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/blue_brick_window.dmi'
 	icon_state = "blue_brick_window_we_left"
 	density = TRUE
@@ -1151,7 +1151,7 @@
 
 /obj/structure/festive/bluebrick/windowWELeftEnd
 	name = "blue window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/blue_brick_window.dmi'
 	icon_state = "blue_brick_window_we_left_end"
 	canSmoothWith = list(/turf/closed/festive/bluebrick)
@@ -1160,7 +1160,7 @@
 
 /obj/structure/festive/bluebrick/windowNS
 	name = "blue window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/blue_brick_window.dmi'
 	icon_state = "blue_brick_window_ns"
 	density = TRUE
@@ -1168,7 +1168,7 @@
 
 /obj/structure/festive/bluebrick/windowNSRight
 	name = "blue window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/blue_brick_window.dmi'
 	icon_state = "blue_brick_window_ns_right"
 	density = TRUE
@@ -1176,7 +1176,7 @@
 
 /obj/structure/festive/bluebrick/windowNSRightEnd
 	name = "blue window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/blue_brick_window.dmi'
 	icon_state = "blue_brick_window_ns_right_end"
 	canSmoothWith = list(/turf/closed/festive/bluebrick)
@@ -1185,7 +1185,7 @@
 
 /obj/structure/festive/bluebrick/windowNSMiddle
 	name = "blue window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/blue_brick_window.dmi'
 	icon_state = "blue_brick_window_ns_middle"
 	density = TRUE
@@ -1193,7 +1193,7 @@
 
 /obj/structure/festive/bluebrick/windowNSLeft
 	name = "blue window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/blue_brick_window.dmi'
 	icon_state = "blue_brick_window_ns_left"
 	density = TRUE
@@ -1201,7 +1201,7 @@
 
 /obj/structure/festive/bluebrick/windowNSLeftEnd
 	name = "blue window"
-	desc = "Кирпичная стена, сложной конструкции. В номере есть окно."
+	desc = "Кирпичная стена с замысловатой кладкой и окном."
 	icon = 'modular_citadel/code/modules/festive/blue_brick_window.dmi'
 	icon_state = "blue_brick_window_ns_left_end"
 	canSmoothWith = list(/turf/closed/festive/bluebrick)

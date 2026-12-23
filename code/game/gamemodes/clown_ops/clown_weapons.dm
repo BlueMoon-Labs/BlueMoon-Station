@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/spray/waterflower/lube
 	name = "water flower"
-	desc = "На первый взгляд невинный подсолнух... с изюминкой. <i>скользкий</i> поворот."
+	desc = "На первый взгляд безобидный подсолнух... с подвохом. <i>Скользким</i> подвохом."
 	icon = 'icons/obj/hydroponics/harvest.dmi'
 	icon_state = "sunflower"
 	item_state = "sunflower"
@@ -14,7 +14,7 @@
 //Clown shoes with combat stats and noslip. Of course they still squeak.
 /obj/item/clothing/shoes/clown_shoes/combat
 	name = "combat clown shoes"
-	desc = "продвинутые клоунские туфли, которые защищают владельца и делают его почти невосприимчивым к скольжению по собственной шкуре. Они тоже пищат на 100% мощности."
+	desc = "Усовершенствованные клоунские туфли, защищающие владельца и почти не позволяющие ему поскользнуться на собственной банановой кожуре. Ещё они пищат на 100% мощности."
 	clothing_flags = NOSLIP
 	slowdown = SHOES_SLOWDOWN
 	armor_type = /datum/armor/shoe_combat
@@ -26,7 +26,7 @@
 //The super annoying version
 /obj/item/clothing/shoes/clown_shoes/banana_shoes/combat
 	name = "mk-honk combat shoes"
-	desc = "Эти туфли, ставшие кульминацией многолетних исследований борьбы с клоунами, оставляют за собой след хаоса. Со временем они будут медленно перезаряжаться, или их можно вручную заряжать бананом."
+	desc = "Вершина многолетних исследований клоунских боевых искусств, эти туфли оставляют за собой след хаоса. Они медленно перезаряжаются со временем, а также могут быть заряжены вручную бананиумом."
 	slowdown = SHOES_SLOWDOWN
 	armor_type = /datum/armor/shoe_combat
 	strip_delay = 70
@@ -116,7 +116,7 @@
 
 /obj/item/shield/energy/bananium
 	name = "bananium energy shield"
-	desc = "Щит, который останавливает большинство атак ближнего боя, защищает пользователя почти от всех энергетических снарядов и может быть брошен, чтобы ускользнуть от противников."
+	desc = "Щит, блокирующий большинство атак ближнего боя и почти все энергетические снаряды. Его можно бросить, чтобы противники поскользнулись."
 	throw_speed = 1
 	clumsy_check = 0
 	base_icon_state = "bananaeshield"
@@ -169,7 +169,7 @@
 	list_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 1)
 
 /obj/item/grown/bananapeel/bombanana
-	desc = "Кожура от банана. Почему он пищит?"
+	desc = "Кожура от банана. Почему она пищит?"
 	seed = null
 	var/det_time = 50
 	var/obj/item/grenade/syndieminibomb/bomb

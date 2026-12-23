@@ -178,7 +178,7 @@
 
 /obj/item/clothing/under/misc/gear_harness
 	name = "Gear Harness"
-	desc = "Простая, незаметная замена шлейки комбинезона."
+	desc = "Простая неприметная портупея для ношения вместо комбинезона."
 	limb_integrity = 180
 	icon_state = "gear_harness"
 	item_state = "gear_harness"
@@ -200,7 +200,7 @@
 
 /obj/item/clothing/under/misc/durathread
 	name = "durathread jumpsuit"
-	desc = "Комбинезон изготовлен из дюратрида, его эластичные волокна обеспечивают некоторую защиту пользователю."
+	desc = "Комбинезон из дюраткани. Его прочные волокна обеспечивают владельцу некоторую защиту."
 	icon_state = "durathread"
 	item_state = "durathread"
 	can_adjust = FALSE
@@ -208,7 +208,7 @@
 
 /obj/item/clothing/under/misc/durathread/skirt
 	name = "durathread jumpskirt"
-	desc = "Комбинезон изготовлен из дюратрида, его эластичные волокна обеспечивают некоторую защиту пользователю. Будучи короткой юбкой, она, естественно, не защищает ноги."
+	desc = "Юбка-комбинезон из дюраткани. Её прочные волокна обеспечивают владельцу некоторую защиту. Короткая юбка, естественно, не защищает ноги."
 	icon_state = "duraskirt"
 	item_state = "duraskirt"
 	can_adjust = FALSE
@@ -219,7 +219,7 @@
 
 /obj/item/clothing/under/misc/squatter
 	name = "Slav Squatter Tracksuit"
-	desc = "Цика блять."
+	desc = "Сука блядь."
 	icon_state = "squatteroutfit"
 	item_state = "squatteroutfit"
 	alternate_screams = RUSSIAN_SCREAMS
@@ -234,7 +234,7 @@
 
 /obj/item/clothing/under/misc/blue_camo
 	name = "Russian Blue Camo"
-	desc = "Брось и дай мне двадцатат!"
+	desc = "Упор лёжа принять! Отжаться двадцать раз!"
 	icon_state = "russobluecamo"
 	item_state = "russobluecamo"
 	alternate_screams = RUSSIAN_SCREAMS

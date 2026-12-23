@@ -64,7 +64,7 @@
 	icon_state = "dpickaxe"
 	item_state = "dpickaxe"
 	toolspeed = 0.3
-	desc = "Кирка с алмазной головкой. Чрезвычайно прочный при разрушении каменных стен и раскапывании грязи."
+	desc = "Кирка с алмазной головкой. Чрезвычайно эффективна при разрушении каменных стен и раскапывании земли."
 	force = 19
 	custom_materials = list(/datum/material/diamond=4000)
 
@@ -73,7 +73,7 @@
 	icon_state = "rgpickaxe"
 	item_state = "rgpickaxe"
 	toolspeed = 0.1
-	desc = "Кирка со светло-розовой головкой и красными светящимися рунами. Чрезвычайно прочный при разрушении каменных стен и раскапывании грязи."
+	desc = "Кирка с головкой из светлого розового золота и красными светящимися рунами. Чрезвычайно эффективна при разрушении каменных стен и раскапывании земли."
 	force = 19
 	custom_materials = list(/datum/material/gold=4000)
 	digrange = 3
@@ -82,7 +82,7 @@
 	name = "plasteel-tipped pickaxe"
 	icon_state = "titaxe"
 	toolspeed = 0.5
-	desc = "Кирка с пластиковой головкой. Менее надежен при разрушении каменных стен и раскапывании земли, чем титановая кирка, но лучше раскалывает черепа."
+	desc = "Кирка с головкой из пластали. Менее эффективна при разрушении каменных стен и раскапывании земли, чем титановая кирка, но лучше раскалывает черепа."
 	force = 19
 	custom_materials = list(/datum/material/iron=2000, /datum/material/plasma=2000)
 
@@ -90,7 +90,7 @@
 	name = "titanium-tipped pickaxe"
 	icon_state = "psteelaxe"
 	toolspeed = 0.3
-	desc = "Кирка с титановой головкой. Чрезвычайно прочен при разрушении каменных стен и раскапывании земли, но хуже, чем пластальная кирка, при раскалывании черепов."
+	desc = "Кирка с титановой головкой. Чрезвычайно эффективна при разрушении каменных стен и раскапывании земли, но уступает пласталевой кирке в раскалывании черепов."
 	force = 17
 	custom_materials = list(/datum/material/titanium=4000)
 
@@ -102,7 +102,7 @@
 	toolspeed = 0.6 //available from roundstart, faster than a pickaxe.
 	usesound = 'sound/weapons/drill.ogg'
 	hitsound = 'sound/weapons/drill.ogg'
-	desc = "Электрический горный бур для особо худых."
+	desc = "Электрический шахтёрский бур для особо тщедушных."
 	var/diamonded = FALSE
 
 /obj/item/pickaxe/drill/examine(mob/user)
@@ -161,7 +161,7 @@
 
 /obj/item/shovel
 	name = "shovel"
-	desc = "Большой инструмент для копания и перемещения грязи."
+	desc = "Большой инструмент для копания и перемещения земли."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "shovel"
 	lefthand_file = 'icons/mob/inhands/equipment/mining_lefthand.dmi'
@@ -192,7 +192,7 @@
 
 /obj/item/shovel/spade
 	name = "spade"
-	desc = "Небольшой инструмент для копания и перемещения грязи."
+	desc = "Небольшой инструмент для копания и перемещения земли."
 	icon_state = "spade"
 	item_state = "spade"
 	lefthand_file = 'icons/mob/inhands/equipment/hydroponics_lefthand.dmi'

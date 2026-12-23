@@ -21,7 +21,7 @@
 
 /obj/structure/closet/gimmick/russian
 	name = "\improper Russian surplus closet"
-	desc = "Это хранилище для излишков российского стандарта."
+	desc = "Шкаф для списанного русского армейского снаряжения."
 
 /obj/structure/closet/gimmick/russian/PopulateContents()
 	..()

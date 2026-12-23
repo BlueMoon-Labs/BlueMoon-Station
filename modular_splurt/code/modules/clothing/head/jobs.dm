@@ -1,12 +1,12 @@
 /obj/item/clothing/head/beret/sec/peacekeeper/cap
 	name = "peacekeeper cap"
-	desc = "Прочная фуражка офицера, ориентированного на мир."
+	desc = "Прочная фуражка офицера, предпочитающего мирное решение конфликтов."
 	icon_state = "policecadetcap"
 	item_state = "policecadetcap"
 
 /obj/item/clothing/head/warden/peacekeeper
 	name = "warden's peacekeeper cap"
-	desc = "Прочная кепка стража мира, ориентированного на мир."
+	desc = "Прочная фуражка смотрителя, предпочитающего мирное решение конфликтов."
 	icon_state = "policewardencap"
 	item_state = "policewardencap"
 	icon = 'modular_splurt/icons/obj/clothing/head.dmi'
@@ -15,7 +15,7 @@
 
 /obj/item/clothing/head/blueshield/formal
 	name = "blueshield formal beret"
-	desc = "Прочный берет для Синего Щита. Формальный вариант стандартного берета."
+	desc = "Прочный берет Синего Щита. Парадный вариант стандартного берета."
 	icon_state = "blueshield"
 	item_state = "blueshield"
 	icon = 'modular_splurt/icons/obj/clothing/head.dmi'
@@ -23,7 +23,7 @@
 
 /obj/item/clothing/head/HoS/peacekeeper
 	name = "head of security's peacekeeper cap"
-	desc = "Надежная шапка главы службы безопасности, ориентированная на мир."
+	desc = "Надёжная фуражка главы службы безопасности, предпочитающего мирное решение конфликтов."
 	icon_state = "policechiefcap"
 	item_state = "policechiefcap"
 	icon = 'modular_splurt/icons/obj/clothing/head.dmi'

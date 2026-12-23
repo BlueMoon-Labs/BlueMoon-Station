@@ -82,7 +82,7 @@
 
 /obj/item/wirecutters/brass
 	name = "brass wirecutters"
-	desc = "Пара эффектных кусачек из латуни. Ручка на ощупь холодная."
+	desc = "Изящные латунные кусачки. Рукоятка на ощупь ледяная."
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	icon_state = "cutters_clock"
 	random_color = FALSE
@@ -124,7 +124,7 @@
 
 /obj/item/wirecutters/power
 	name = "jaws of life"
-	desc = "Челюсти жизни, сжатые магией науки. Он оснащен режущей головкой."
+	desc = "Спасательный гидравлический инструмент, уменьшенный с помощью магии науки. Оснащён режущей насадкой."
 	icon_state = "jaws_cutter"
 	item_state = "jawsoflife"
 	lefthand_file = 'modular_sand/icons/mob/inhands/equipment/tools_lefthand.dmi'
@@ -139,7 +139,7 @@
 
 /obj/item/wirecutters/power/syndicate
 	name = "Syndicate jaws of life"
-	desc = "Карманная переработанная копия стандартных челюстей жизни НаноТрейзена. Может использоваться для принудительного открытия шлюзов в своей конфигурации «лома»."
+	desc = "Переработанная карманная копия стандартного спасательного гидравлического инструмента НаноТрейзен. В режиме лома позволяет силой открывать шлюзы."
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "jaws_syndie_cutter"
 	item_state = "jawsoflife"
@@ -192,7 +192,7 @@
 
 /obj/item/wirecutters/advanced
 	name = "advanced wirecutters"
-	desc = "Набор репродукций кусачек инопланетян, у них серебряная ручка с чрезвычайно острым лезвием."
+	desc = "Копия инопланетных кусачек с серебряной рукояткой и чрезвычайно острым лезвием."
 	icon = 'icons/obj/advancedtools.dmi'
 	icon_state = "adv_cutters"
 	toolspeed = 0.2
@@ -209,5 +209,5 @@
 
 /obj/item/wirecutters/advanced/reskin_obj(mob/user)
 	if(current_skin == "Carbonized")
-		desc = "Набор репродукций кусачек инопланетян, у них карбоновая рукоятка с чрезвычайно острым лезвием."
+		desc = "Копия инопланетных кусачек с карбоновой рукояткой и чрезвычайно острым лезвием."
 // BLUEMOON ADD END

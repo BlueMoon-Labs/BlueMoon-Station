@@ -89,7 +89,7 @@
 // Liberty Cap
 /obj/item/seeds/liberty
 	name = "pack of liberty-cap mycelium"
-	desc = "Этот мицелий вырастает в шляпочные грибы."
+	desc = "Из этого мицелия вырастают псилоцибе полуланцетовидные."
 	icon_state = "mycelium-liberty"
 	species = "liberty"
 	plantname = "Liberty-Caps"
@@ -241,7 +241,7 @@
 // Glowshroom
 /obj/item/seeds/glowshroom
 	name = "pack of glowshroom mycelium"
-	desc = "Этот мицелий светится- превращаясь в грибы!"
+	desc = "Из этого мицелия вырастают грибы — и светятся!"
 	icon_state = "mycelium-glowshroom"
 	species = "glowshroom"
 	plantname = "Glowshrooms"
@@ -295,7 +295,7 @@
 // Glowcap
 /obj/item/seeds/glowshroom/glowcap
 	name = "pack of glowcap mycelium"
-	desc = "Этот мицелий превращается в грибы!"
+	desc = "Этот мицелий даёт грибам энергию!"
 	icon_state = "mycelium-glowcap"
 	species = "glowcap"
 	icon_harvest = "glowcap-harvest"
@@ -319,7 +319,7 @@
 //Shadowshroom
 /obj/item/seeds/glowshroom/shadowshroom
 	name = "pack of shadowshroom mycelium"
-	desc = "Этот мицелий вырастет во что-то призрачное."
+	desc = "Из этого мицелия вырастет нечто теневое."
 	icon_state = "mycelium-shadowshroom"
 	species = "shadowshroom"
 	icon_grow = "shadowshroom-grow"

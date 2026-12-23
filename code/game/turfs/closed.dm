@@ -48,7 +48,7 @@
 
 /turf/closed/indestructible/wall
 	name = "Wall"
-	desc = "Стена с металлическим покрытием. Жесткий."
+	desc = "Стена с металлическим покрытием. Прочная."
 	icon = 'icons/turf/walls/wall.dmi'
 	icon_state = "wall"
 	baseturfs = /turf/closed/indestructible/wall
@@ -62,7 +62,7 @@
 
 /turf/closed/indestructible/sandstone
 	name = "sandstone wall"
-	desc = "Стена с обшивкой из песчаника. Грубый."
+	desc = "Стена с обшивкой из песчаника. Шершавая."
 	icon = 'icons/turf/walls/sandstone_wall.dmi'
 	icon_state = "sandstone"
 	baseturfs = /turf/closed/indestructible/sandstone
@@ -70,7 +70,7 @@
 
 /turf/closed/indestructible/wood
 	name = "wooden wall"
-	desc = "Стена с деревянной обшивкой. Жесткий."
+	desc = "Стена с деревянной обшивкой. Жёсткая."
 	icon = 'icons/turf/walls/wood_wall.dmi'
 	icon_state = "wood"
 	baseturfs = /turf/closed/indestructible/wood

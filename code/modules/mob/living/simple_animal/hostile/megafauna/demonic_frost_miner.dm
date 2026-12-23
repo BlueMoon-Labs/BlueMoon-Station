@@ -4,7 +4,7 @@ Difficulty: Extremely Hard
 
 /mob/living/simple_animal/hostile/megafauna/demonic_frost_miner
 	name = "demonic-frost miner"
-	desc = "Чрезвычайно подготовленный шахтер, сошедший с ума или одержимый демоническими силами, в любом случае ужасный враг."
+	desc = "Превосходно экипированный шахтёр, сведённый с ума местными демоническими силами или одержимый ими. В любом случае — устрашающий враг."
 	health = 1900
 	maxHealth = 1900
 	icon_state = "demonic_miner"
@@ -348,7 +348,7 @@ Difficulty: Extremely Hard
 
 /obj/item/pickaxe/drill/jackhammer/demonic
 	name = "demonic jackhammer"
-	desc = "Трещины раскачиваются с нечеловеческой скоростью, а также совершенствуются для боевых целей."
+	desc = "Разбивает камни с нечеловеческой скоростью, а также усилен для применения в бою."
 	toolspeed = 0
 
 /obj/item/pickaxe/drill/jackhammer/demonic/Initialize(mapload)

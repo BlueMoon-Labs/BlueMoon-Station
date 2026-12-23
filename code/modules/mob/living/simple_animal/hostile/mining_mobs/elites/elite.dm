@@ -5,7 +5,7 @@
 //Elite mining mobs
 /mob/living/simple_animal/hostile/asteroid/elite
 	name = "elite"
-	desc = "Элитный монстр, найденный в одной из странных опухолей в стране лавы."
+	desc = "Элитный монстр из одной из странных опухолей на Лаваленде."
 	icon = 'icons/mob/lavaland/lavaland_elites.dmi'
 	faction = list("boss")
 	robust_searching = TRUE
@@ -178,7 +178,7 @@ While using this makes the system rely on OnFire, it still gives options for tim
 /obj/item/gps/internal/elite
 	icon_state = null
 	gpstag = "Menacing Signal"
-	desc = "Вы не совсем понимаете, почему сигнал может быть опасным."
+	desc = "Вы не совсем понимаете, как сигнал может быть зловещим."
 	invisibility = 100
 
 /obj/structure/elite_tumor/on_attack_hand(mob/user, act_intent = user.a_intent, unarmed_attack_flags)
@@ -352,7 +352,7 @@ While using this makes the system rely on OnFire, it still gives options for tim
 
 /obj/item/tumor_shard
 	name = "tumor shard"
-	desc = "Странный острый осколок кристалла странной опухоли в Лавалэнде.  Удар этим ножом по трупу элиты лавовых земель оживит их, если предположить, что их душа все еще жива.  У возрожденной элиты лавовых земель только половина максимального здоровья, но они полностью преданы своему возродителю."
+	desc = "Странный острый осколок кристалла из необычной опухоли на Лаваленде. Если вонзить его в труп элитного монстра Лаваленда, тот воскреснет, если его душа ещё не ушла. У воскрешённых элитных монстров лишь половина максимального здоровья, зато они полностью преданы своему воскресителю."
 	icon = 'icons/obj/lavaland/artefacts.dmi'
 	icon_state = "crevice_shard"
 	lefthand_file = 'icons/mob/inhands/equipment/tools_lefthand.dmi'

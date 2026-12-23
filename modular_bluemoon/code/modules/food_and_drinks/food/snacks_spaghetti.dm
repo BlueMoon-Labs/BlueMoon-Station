@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/food/snacks/spaghetti/boilednoodles
 	name = "cooked noodles"
-	desc = "Приготовлено свежее на заказ."
+	desc = "Приготовлено только что, специально по заказу."
 	icon = 'modular_bluemoon/icons/obj/food/food_ingredients.dmi'
 	icon_state = "cooked_noodles"
 	trash = /obj/item/reagent_containers/glass/bowl

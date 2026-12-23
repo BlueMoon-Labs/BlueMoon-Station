@@ -326,7 +326,7 @@ GLOBAL_LIST_EMPTY(conveyors_by_id)
 
 /obj/machinery/conveyor_switch/oneway
 	icon_state = "conveyor_switch_oneway"
-	desc = "Переключатель управления конвейером. Кажется, что оно идет только в одном направлении."
+	desc = "Переключатель управления конвейером. Похоже, позволяет запускать его только в одном направлении."
 	oneway = TRUE
 
 /obj/machinery/conveyor_switch/oneway/Initialize(mapload)

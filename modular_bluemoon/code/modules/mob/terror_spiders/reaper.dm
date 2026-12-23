@@ -1,7 +1,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/reaper
 	name = "Reaper of Terror"
-	desc = "Ужасного вида паук, у нее острые когти и челюсти, а ее тело покрыто опухолями. В ее светящихся глазах можно увидеть агонию и жажду крови.."
+	desc = "Ужасного вида паучиха с острыми когтями и челюстями, её тело покрыто опухолями. В её светящихся глазах видны мучение и жажда крови."
 	ai_target_method = TS_DAMAGE_BRUTE
 	icon_state = "terror_reaper"
 	icon_living = "terror_reaper"

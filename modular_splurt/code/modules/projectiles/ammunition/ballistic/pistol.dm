@@ -25,7 +25,7 @@
 
 /obj/item/ammo_casing/a357/rubber
 	name = ".357 Rubber bullet casing"
-	desc = "Резиновая оболочка пули калибра .357."
+	desc = "Патрон калибра .357 с резиновой пулей."
 	caliber = "357"
 	projectile_type = /obj/item/projectile/bullet/a357/rubber
 	harmful = FALSE

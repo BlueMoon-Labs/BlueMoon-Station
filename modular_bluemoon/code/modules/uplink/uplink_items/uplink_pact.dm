@@ -133,7 +133,7 @@
 
 /datum/uplink_item/implants/nutriment_pump
 	name = "Extreme Nutriment Pump"
-	desc = "Этот имплант будет синтезировать и перекачивать в ваш кровоток небольшое количество питательных веществ, когда вы голодны. Эта версия насоса также обеспечивает правильную подачу воды."
+	desc = "Этот имплант синтезирует и вводит в кровоток небольшое количество питательных веществ, когда вы голодны. Эта версия насоса также обеспечивает организм водой."
 	item = /obj/item/autosurgeon/syndicate/nutriment_pump
 	cost = 2
 	purchasable_from = UPLINK_SYNDICATE_PACT_CREW
@@ -203,7 +203,7 @@
 
 /datum/uplink_item/implants/sandevistan_corp
 	name = "Corporate Sandevistan"
-	desc = "Корпоративный нейронный имплантат для разгона, настроенный для обеспечения безопасности. Обеспечивает сбалансированный прирост скорости с разумным временем восстановления."
+	desc = "Корпоративный имплантат нейронного разгона, настроенный для нужд службы безопасности. Обеспечивает сбалансированный кратковременный прирост скорости с умеренным временем восстановления."
 	item = /obj/item/autosurgeon/syndicate/sandevistan_corp
 	cost = 10
 	purchasable_from = UPLINK_SYNDICATE_PACT_CREW

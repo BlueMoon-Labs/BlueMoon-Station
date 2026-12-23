@@ -90,7 +90,7 @@
 /obj/structure/flora/ash/cap_shroom
 	icon_state = "r_mushroom"
 	name = "tall mushrooms"
-	desc = "Несколько грибов, более крупный из которых имеет кольцо из шишек в середине ножки."
+	desc = "Несколько грибов; у более крупных ножки посередине окружены кольцом трутовиков."
 	harvested_name = "small mushrooms"
 	harvested_desc = "Several small mushrooms near the stumps of what likely were larger mushrooms."
 	harvest = /obj/item/reagent_containers/food/snacks/grown/ash_flora/mushroom_cap
@@ -178,7 +178,7 @@
 
 /obj/item/reagent_containers/food/snacks/grown/ash_flora/mushroom_stem
 	name = "mushroom stem"
-	desc = "Длинная ножка гриба. Он слегка светится."
+	desc = "Длинная ножка гриба. Она слегка светится."
 	list_reagents = list(/datum/reagent/consumable/tinlux = 2, /datum/reagent/consumable/nutriment/vitamin = 1, /datum/reagent/drug/space_drugs = 1)
 	icon_state = "mushroom_stem"
 	seed = /obj/item/seeds/lavaland/ember
@@ -254,7 +254,7 @@
 
 /obj/item/seeds/lavaland/polypore
 	name = "pack of polypore mycelium"
-	desc = "Этот мицелий разрастается в грибы-скребки, также известные как полипоры. Древесные и крепкие шахтеры часто используют их для поделок."
+	desc = "Из этого мицелия вырастают трутовики, также известные как полипоры. Твёрдые и деревянистые, они часто используются шахтёрами для самодельных изделий."
 	icon_state = "mycelium-polypore"
 	species = "polypore"
 	plantname = "Polypore Mushrooms"
@@ -265,7 +265,7 @@
 
 /obj/item/seeds/lavaland/porcini
 	name = "pack of porcini mycelium"
-	desc = "Этот мицелий вырастает в Boletus edulus, также известный как белые грибы. Уроженец поздней Земли, но обнаружен в Лавалэнде. Обладает кулинарным, лечебным и расслабляющим действием."
+	desc = "Из этого мицелия вырастает Boletus edulus, также известный как белый гриб. Родом с ныне погибшей Земли, но обнаружен на Лаваленде. Используется в кулинарии, обладает лечебным и расслабляющим действием."
 	icon_state = "mycelium-porcini"
 	species = "porcini"
 	plantname = "Porcini Mushrooms"

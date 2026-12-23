@@ -207,7 +207,7 @@
 
 /obj/structure/falsewall/gold
 	name = "gold wall"
-	desc = "Стена с позолотой. Раскачиваться!"
+	desc = "Стена с позолотой. Шик!"
 	icon = 'icons/turf/walls/gold_wall.dmi'
 	icon_state = "gold"
 	mineral = /obj/item/stack/sheet/mineral/gold
@@ -216,7 +216,7 @@
 
 /obj/structure/falsewall/silver
 	name = "silver wall"
-	desc = "Стена с серебряным покрытием. Блестящий."
+	desc = "Стена с серебряным покрытием. Блестит."
 	icon = 'icons/turf/walls/silver_wall.dmi'
 	icon_state = "silver"
 	mineral = /obj/item/stack/sheet/mineral/silver
@@ -272,7 +272,7 @@
 
 /obj/structure/falsewall/bananium
 	name = "bananium wall"
-	desc = "Стена с банановой обшивкой. Сигнал!"
+	desc = "Стена с бананиумной обшивкой. Хонк!"
 	icon = 'icons/turf/walls/bananium_wall.dmi'
 	icon_state = "bananium"
 	mineral = /obj/item/stack/sheet/mineral/bananium
@@ -282,7 +282,7 @@
 
 /obj/structure/falsewall/sandstone
 	name = "sandstone wall"
-	desc = "Стена с обшивкой из песчаника. Грубый."
+	desc = "Стена с обшивкой из песчаника. Шершавая."
 	icon = 'icons/turf/walls/sandstone_wall.dmi'
 	icon_state = "sandstone"
 	mineral = /obj/item/stack/sheet/mineral/sandstone
@@ -291,7 +291,7 @@
 
 /obj/structure/falsewall/wood
 	name = "wooden wall"
-	desc = "Стена с деревянной обшивкой. Жесткий."
+	desc = "Стена с деревянной обшивкой. Жёсткая."
 	icon = 'icons/turf/walls/wood_wall.dmi'
 	icon_state = "wood"
 	mineral = /obj/item/stack/sheet/mineral/wood

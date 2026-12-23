@@ -1,6 +1,6 @@
 /obj/item/storage/bag/rebar_quiver
 	name = "rebar quiver"
-	desc = "Разрезанный пополам кислородный баллон, в котором держались заостренные стержни для арматурного арбалета."
+	desc = "Разрезанный пополам кислородный баллон для хранения заострённых прутьев для арматурного арбалета."
 	icon = 'modular_bluemoon/icons/obj/guns/quivers.dmi'
 	icon_state = "rebar_quiver"
 	item_state = "rebar_quiver"

@@ -1,6 +1,6 @@
 /obj/item/ammo_casing/energy
 	name = "energy weapon lens"
-	desc = "Часть пистолета, которая заставляет лазер издавать звуки."
+	desc = "Та часть оружия, благодаря которой лазер делает «пиу»."
 	caliber = ENERGY
 	projectile_type = /obj/item/projectile/energy
 	var/e_cost = 100 //The amount of energy a cell needs to expend to create this shot.

@@ -24,31 +24,31 @@
 
 /datum/design/bottle/rum
 	name = "Bottle Design (Rum)"
-	desc = "Позволяет выдувать бутылки из-под рома."
+	desc = "Позволяет выдувать бутылки для рома."
 	id = "rum"
 	build_path = /obj/item/reagent_containers/food/drinks/bottle/rum/empty
 
 /datum/design/bottle/gin
 	name = "Bottle Design (Gin)"
-	desc = "Позволяет выдувать бутылки с джином."
+	desc = "Позволяет выдувать бутылки для джина."
 	id = "gin"
 	build_path = /obj/item/reagent_containers/food/drinks/bottle/gin/empty
 
 /datum/design/bottle/whiskey
 	name = "Bottle Design (Whiskey)"
-	desc = "Позволяет выдувать бутылки виски."
+	desc = "Позволяет выдувать бутылки для виски."
 	id = "whiskey"
 	build_path = /obj/item/reagent_containers/food/drinks/bottle/whiskey/empty
 
 /datum/design/bottle/vodka
 	name = "Bottle Design (Vodka)"
-	desc = "Позволяет выдувать бутылки с водкой."
+	desc = "Позволяет выдувать бутылки для водки."
 	id = "vodka"
 	build_path = /obj/item/reagent_containers/food/drinks/bottle/vodka/empty
 
 /datum/design/bottle/tequila
 	name = "Bottle Design (Tequila)"
-	desc = "Позволяет выдувать бутылки с текилой."
+	desc = "Позволяет выдувать бутылки для текилы."
 	id = "tequila"
 	build_path = /obj/item/reagent_containers/food/drinks/bottle/tequila/empty
 
@@ -72,7 +72,7 @@
 
 /datum/design/bottle/vermouth
 	name = "Bottle Design (Vermouth)"
-	desc = "Позволяет выдувать бутылки с вермутом."
+	desc = "Позволяет выдувать бутылки для вермута."
 	id = "vermouth"
 	build_path = /obj/item/reagent_containers/food/drinks/bottle/vermouth/empty
 
@@ -84,25 +84,25 @@
 
 /datum/design/bottle/hcider
 	name = "Bottle Design (Cider)"
-	desc = "Позволяет выдувать бутылки с сидром."
+	desc = "Позволяет выдувать бутылки для сидра."
 	id = "hcider"
 	build_path = /obj/item/reagent_containers/food/drinks/bottle/hcider/empty
 
 /datum/design/bottle/cognac
 	name = "Bottle Design (Cognac)"
-	desc = "Позволяет выдувать бутылки коньяка."
+	desc = "Позволяет выдувать бутылки для коньяка."
 	id = "cognac"
 	build_path = /obj/item/reagent_containers/food/drinks/bottle/cognac/empty
 
 /datum/design/bottle/absinthe
 	name = "Bottle Design (Absinthe)"
-	desc = "Позволяет выдувать бутылки с абсентом."
+	desc = "Позволяет выдувать бутылки для абсента."
 	id = "absinthe"
 	build_path = /obj/item/reagent_containers/food/drinks/bottle/absinthe/empty
 
 /datum/design/bottle/grappa
 	name = "Bottle Design (Grappa)"
-	desc = "Позволяет выдувать бутылки граппы."
+	desc = "Позволяет выдувать бутылки для граппы."
 	id = "grappa"
 	build_path = /obj/item/reagent_containers/food/drinks/bottle/grappa/empty
 
@@ -138,7 +138,7 @@
 
 /datum/design/bottle/grenadine
 	name = "Bottle Design (Grenadine)"
-	desc = "Позволяет выдувать бутылки с гренадином."
+	desc = "Позволяет выдувать бутылки для гренадина."
 	id = "grenadine"
 	build_path = /obj/item/reagent_containers/food/drinks/bottle/grenadine/empty
 
@@ -149,154 +149,154 @@
 
 /datum/design/bottle/export/wine
 	name = "Export Design (Wine)"
-	desc = "Позволяет выдувать и разливать винные бутылки."
+	desc = "Позволяет выдувать бутылки и наполнять их вином."
 	id = "wine_export"
 	reagents_list = list(/datum/reagent/consumable/ethanol/wine = 50)
 	build_path = /obj/item/export/bottle/wine
 
 /datum/design/bottle/export/rum
 	name = "Export Design (Rum)"
-	desc = "Позволяет выдувать и разливать бутылки с ромом."
+	desc = "Позволяет выдувать бутылки и наполнять их ромом."
 	id = "rum_export"
 	reagents_list = list(/datum/reagent/consumable/ethanol/rum = 50)
 	build_path = /obj/item/export/bottle/rum
 
 /datum/design/bottle/export/gin
 	name = "Export Design (Gin)"
-	desc = "Позволяет выдувать и разливать бутылки с джином."
+	desc = "Позволяет выдувать бутылки и наполнять их джином."
 	id = "gin_export"
 	reagents_list = list(/datum/reagent/consumable/ethanol/gin = 50)
 	build_path = /obj/item/export/bottle/gin
 
 /datum/design/bottle/export/whiskey
 	name = "Export Design (Whiskey)"
-	desc = "Позволяет выдувать и разливать бутылки виски."
+	desc = "Позволяет выдувать бутылки и наполнять их виски."
 	id = "whiskey_export"
 	reagents_list = list(/datum/reagent/consumable/ethanol/whiskey = 50)
 	build_path = /obj/item/export/bottle/whiskey
 
 /datum/design/bottle/export/vodka
 	name = "Export Design (Vodka)"
-	desc = "Позволяет выдувать и разливать бутылки с водкой крепостью 99%."
+	desc = "Позволяет выдувать бутылки и наполнять их водкой крепостью 99%."
 	id = "vodka_export"
 	reagents_list = list(/datum/reagent/consumable/ethanol/vodka = 45, /datum/reagent/water = 1)
 	build_path = /obj/item/export/bottle/vodka
 
 /datum/design/bottle/export/tequila
 	name = "Export Design (Tequila)"
-	desc = "Позволяет выдувать и разливать в бутылки текилу."
+	desc = "Позволяет выдувать бутылки и наполнять их текилой."
 	id = "tequila_export"
 	reagents_list = list(/datum/reagent/consumable/ethanol/tequila = 40, /datum/reagent/consumable/lemonjuice = 10)
 	build_path = /obj/item/export/bottle/tequila
 
 /datum/design/bottle/export/patron
 	name = "Export Design (Patron)"
-	desc = "Позволяет выдувать и разливать бутылки Patron."
+	desc = "Позволяет выдувать бутылки и наполнять их текилой Patron."
 	id = "patron_export"
 	reagents_list = list(/datum/reagent/consumable/ethanol/patron = 50)
 	build_path = /obj/item/export/bottle/patron
 
 /datum/design/bottle/export/kahlua
 	name = "Export Design (Kahlua)"
-	desc = "Позволяет выдувать и разливать бутылки Калуа."
+	desc = "Позволяет выдувать бутылки и наполнять их ликёром Калуа."
 	id = "kahlua_export"
 	reagents_list = list(/datum/reagent/consumable/ethanol/kahlua = 50)
 	build_path = /obj/item/export/bottle/kahlua
 
 /datum/design/bottle/export/sake
 	name = "Export Design (Sake)"
-	desc = "Позволяет выдувать и разливать бутылки саке."
+	desc = "Позволяет выдувать бутылки и наполнять их сакэ."
 	id = "sake_export"
 	reagents_list = list(/datum/reagent/consumable/ethanol/sake = 40, /datum/reagent/consumable/rice = 10, /datum/reagent/consumable/sugar = 10)
 	build_path = /obj/item/export/bottle/sake
 
 /datum/design/bottle/export/vermouth
 	name = "Export Design (Vermouth)"
-	desc = "Позволяет выдувать и разливать вермут в бутылки."
+	desc = "Позволяет выдувать бутылки и наполнять их вермутом."
 	id = "vermouth_export"
 	reagents_list = list(/datum/reagent/consumable/ethanol/vermouth = 50)
 	build_path = /obj/item/export/bottle/vermouth
 
 /datum/design/bottle/export/goldschlager
 	name = "Export Design (Goldschlager)"
-	desc = "Позволяет выдувать и разливать бутылки Goldschlager."
+	desc = "Позволяет выдувать бутылки и наполнять их ликёром Goldschlager."
 	id = "goldschlager_export"
 	reagents_list = list(/datum/reagent/consumable/ethanol/goldschlager = 50)
 	build_path = /obj/item/export/bottle/goldschlager
 
 /datum/design/bottle/export/hcider
 	name = "Export Design (Cider)"
-	desc = "Позволяет выдувать и разливать бутылки с сидром."
+	desc = "Позволяет выдувать бутылки и наполнять их сидром."
 	id = "hcider_export"
 	reagents_list = list(/datum/reagent/consumable/ethanol/hcider = 30, /datum/reagent/water = 20)
 	build_path = /obj/item/export/bottle/hcider
 
 /datum/design/bottle/export/cognac
 	name = "Export Design (Cognac)"
-	desc = "Позволяет выдувать и разливать коньячные бутылки."
+	desc = "Позволяет выдувать бутылки и наполнять их коньяком."
 	id = "cognac_export"
 	reagents_list = list(/datum/reagent/consumable/ethanol/cognac = 50)
 	build_path = /obj/item/export/bottle/cognac
 
 /datum/design/bottle/export/absinthe
 	name = "Export Design (Absinthe)"
-	desc = "Позволяет выдувать и разливать бутылки с абсентом."
+	desc = "Позволяет выдувать бутылки и наполнять их абсентом."
 	reagents_list = list(/datum/reagent/consumable/ethanol/absinthe = 50)
 	id = "absinthe_export"
 	build_path = /obj/item/export/bottle/absinthe
 
 /datum/design/bottle/export/grappa
 	name = "Export Design (Grappa)"
-	desc = "Позволяет выдувать и разливать бутылки граппы."
+	desc = "Позволяет выдувать бутылки и наполнять их граппой."
 	id = "grappa_export"
 	reagents_list = list(/datum/reagent/consumable/ethanol/grappa = 50)
 	build_path = /obj/item/export/bottle/grappa
 
 /datum/design/bottle/export/fernet
 	name = "Export Design (Fernet)"
-	desc = "Позволяет выдувать и разливать бутылки Fernet."
+	desc = "Позволяет выдувать бутылки и наполнять их ликёром Fernet."
 	id = "fernet_export"
 	reagents_list = list(/datum/reagent/consumable/ethanol/fernet = 50)
 	build_path = /obj/item/export/bottle/fernet
 
 /datum/design/bottle/export/applejack
 	name = "Export Design (Applejack)"
-	desc = "Позволяет выдувать и разливать бутылки Applejack."
+	desc = "Позволяет выдувать бутылки и наполнять их напитком Applejack."
 	id = "applejack_export"
 	reagents_list = list(/datum/reagent/consumable/ethanol/applejack = 35, /datum/reagent/consumable/ethanol/gin = 10)
 	build_path = /obj/item/export/bottle/applejack
 
 /datum/design/bottle/export/champagne
 	name = "Export Design (Champagne)"
-	desc = "Позволяет выдувать и разливать бутылки шампанского."
+	desc = "Позволяет выдувать бутылки и наполнять их шампанским."
 	id = "champagne_export"
 	reagents_list = list(/datum/reagent/consumable/ethanol/champagne = 30, /datum/reagent/carbondioxide = 10)
 	build_path = /obj/item/export/bottle/champagne
 
 /datum/design/bottle/export/blazaam
 	name = "Export Design (Blazaam)"
-	desc = "Позволяет выдувать и разливать бутылки Blazaam."
+	desc = "Позволяет выдувать бутылки и наполнять их напитком Blazaam."
 	id = "blazaam_export"
 	reagents_list = list(/datum/reagent/consumable/ethanol/blazaam = 40, /datum/reagent/water/holywater = 20)
 	build_path = /obj/item/export/bottle/blazaam
 
 /datum/design/bottle/export/trappist
 	name = "Export Design (Trappist)"
-	desc = "Позволяет выдувать и разливать траппистские бутылки."
+	desc = "Позволяет выдувать бутылки и наполнять их траппистским пивом."
 	id = "trappist_export"
 	reagents_list = list(/datum/reagent/consumable/ethanol/trappist = 50)
 	build_path = /obj/item/export/bottle/trappist
 
 /datum/design/bottle/export/grenadine
 	name = "Export Design (Grenadine)"
-	desc = "Позволяет выдувать и разливать бутылки с Гренадином."
+	desc = "Позволяет выдувать бутылки и наполнять их гренадином."
 	id = "grenadine_export"
 	reagents_list = list(/datum/reagent/consumable/grenadine = 50)
 	build_path = /obj/item/export/bottle/grenadine
 
 /datum/design/bottle/export/minikeg
 	name = "Export Design (Minikeg)"
-	desc = "Позволяет изготавливать и разливать крафтовое пиво Minikeg."
+	desc = "Позволяет изготавливать мини-кеги и наполнять их крафтовым пивом."
 	id = "minikeg"
 	category = list("Beers")
 	reagents_list = list(/datum/reagent/consumable/ethanol/beer/light = 50)
@@ -304,7 +304,7 @@
 
 /datum/design/bottle/export/blooddrop
 	name = "Export Design (Blooddrop)"
-	desc = "Позволяет выдувать и разливать бутылки Blooddrop."
+	desc = "Позволяет выдувать бутылки и наполнять их напитком Blooddrop."
 	id = "blooddrop"
 	category = list("Wines")
 	reagents_list = list(/datum/reagent/consumable/ethanol/champagne = 30, /datum/reagent/carbondioxide = 30, /datum/reagent/consumable/ethanol/wine = 10, /datum/reagent/consumable/grapejuice = 30)
@@ -312,7 +312,7 @@
 
 /datum/design/bottle/export/slim_gold
 	name = "Export Design (Slim Gold)"
-	desc = "Позволяет выдувать и разливать бутылки Slim Gold."
+	desc = "Позволяет выдувать бутылки и наполнять их напитком Slim Gold."
 	id = "slim_gold"
 	category = list("Beers")
 	reagents_list = list(/datum/reagent/gold = 10, /datum/reagent/carbondioxide = 10, /datum/reagent/consumable/ethanol/rum = 15, /datum/reagent/consumable/ethanol/beer = 20)
@@ -320,7 +320,7 @@
 
 /datum/design/bottle/export/white_bloodmoon
 	name = "Export Design (White Bloodmoon)"
-	desc = "Позволяет выдувать и разливать бутылки Белой Кровавой Луны."
+	desc = "Позволяет выдувать бутылки и наполнять их напитком «Белая Кровавая Луна»."
 	id = "white_bloodmoon"
 	category = list("Wines")
 	reagents_list = list(/datum/reagent/medicine/synthflesh = 20, /datum/reagent/blood = 30, /datum/reagent/liquidgibs = 10)
@@ -328,7 +328,7 @@
 
 /datum/design/bottle/export/greenroad
 	name = "Export Design (Greenroad)"
-	desc = "Позволяет выдувать и разливать бутылки Greenroad."
+	desc = "Позволяет выдувать бутылки и наполнять их напитком Greenroad."
 	id = "greenroad"
 	reagents_list = list(/datum/reagent/consumable/vitfro = 50, /datum/reagent/consumable/ethanol/rum = 30, /datum/reagent/ash = 10)
 	category = list("Beers")

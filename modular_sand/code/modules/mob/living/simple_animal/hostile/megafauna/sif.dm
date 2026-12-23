@@ -45,7 +45,7 @@ Difficulty: Medium
 
 /mob/living/simple_animal/hostile/megafauna/sif
 	name = "Great Brown Wolf Sif"
-	desc = "Страж бездны. Похоже, ты очень расстроен тем, что ты здесь."
+	desc = "Страж бездны. Похоже, он очень зол на то, что вы здесь."
 	health = 2400
 	maxHealth = 2400
 	movement_type = GROUND
@@ -106,7 +106,7 @@ Difficulty: Medium
 //Sword structure, used to summon sif.
 /obj/structure/sword/sif
 	name = "Massive Glowing Sword"
-	desc = "Мило! Бесплатный меч!"
+	desc = "Здорово! Бесплатный меч!"
 	max_integrity = 10000
 	anchored = TRUE
 	icon = 'modular_sand/icons/mob/lavaland/sif_sword.dmi'

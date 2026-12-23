@@ -17,13 +17,13 @@
 
 /obj/item/storage/backpack/case/security
 	name = "secure compartment case"
-	desc = "Это дело для людей, которые хотят причинить людям вред."
+	desc = "Кейс для людей, которые хотят причинять другим боль."
 	icon_state = "infiltrator_case_security"
 	item_state = "infiltrator_case_security"
 
 /obj/item/storage/backpack/case/command
 	name = "command compartment case"
-	desc = "Это особый случай, созданный специально для офицеров НаноТрейзен."
+	desc = "Особый кейс, изготовленный исключительно для офицеров НаноТрейзен."
 	icon_state = "infiltrator_case_command"
 	item_state = "infiltrator_case_command"
 
@@ -79,6 +79,6 @@
 
 /obj/item/storage/backpack/case/cosmos
 	name = "cosmos compartment case"
-	desc = "Большой кейс для хранения большого количества вещей. \n Этот чехол выглядит просторным и аккуратным."
+	desc = "Большой кейс с отделениями для множества вещей.\nЭтот украшен космическим рисунком. Здорово."
 	icon_state = "infiltrator_case_cosmos"
 	item_state = "infiltrator_case_cosmos"

@@ -1,7 +1,7 @@
 //BDM pka
 /obj/item/gun/energy/kinetic_accelerator/premiumka/bdminer
 	name = "bloody accelerator"
-	desc = "Модифицированный кинетический ускоритель премиум-класса с увеличенной емкостью мода и меньшим временем восстановления."
+	desc = "Модифицированный кинетический ускоритель премиум-класса с увеличенной вместимостью модификаторов и сокращённым временем перезарядки."
 	icon = 'modular_sand/icons/obj/guns/energy.dmi'
 	icon_state = "bdpka"
 	item_state = "kineticgun"
@@ -118,7 +118,7 @@
 //Heavy KA
 /obj/item/gun/energy/kinetic_accelerator/premiumka/heavy
 	name = "Heavy accelerator"
-	desc = "Довольно громоздкий кинетический ускоритель, способный раскалывать большие группы камней и причинять вред тем, кто находится рядом с ним."
+	desc = "Довольно громоздкий кинетический ускоритель, способный раскалывать большие скопления породы и ранить тех, кто находится рядом с местом попадания."
 	icon = 'modular_sand/icons/obj/guns/energy.dmi'
 	icon_state = "heavyka"
 	item_state = "kineticgun"
@@ -149,7 +149,7 @@
 //Precise KA
 /obj/item/gun/energy/kinetic_accelerator/premiumka/precise
 	name = "Precise accelerator"
-	desc = "Модифицированный ускоритель. Этот пистолет был пристрелян с заглушенным стволом, чтобы обеспечить большую дальность стрельбы."
+	desc = "Модифицированный ускоритель. Он пристрелян и оснащён суженным стволом для увеличения дальности стрельбы."
 	icon = 'modular_sand/icons/obj/guns/energy.dmi'
 	icon_state = "preciseka"
 	item_state = "kineticgun"
@@ -175,7 +175,7 @@
 //Modular KA
 /obj/item/gun/energy/kinetic_accelerator/premiumka/modular
 	name = "Modular accelerator"
-	desc = "Довольно простой кинетический ускоритель, способный формироваться по своему усмотрению."
+	desc = "Кинетический ускоритель в минимальной комплектации, который можно настроить под свои предпочтения."
 	icon = 'modular_sand/icons/obj/guns/energy.dmi'
 	icon_state = "modularka"
 	item_state = "kineticgun"
@@ -277,7 +277,7 @@
 //drake
 /obj/item/borg/upgrade/modkit/knockback
 	name = "knockback modification kit"
-	desc = "Заставляет ваши выстрелы отбрасывать вас."
+	desc = "Ваши выстрелы отбрасывают цели."
 	cost = 25
 	modifier = 1
 	var/burndam = 5
@@ -299,7 +299,7 @@
 
 /obj/item/borg/upgrade/modkit/wall
 	name = "wall modification kit"
-	desc = "Создает стену при воздействии на живое существо."
+	desc = "Создаёт стену при попадании в живое существо."
 	cost = 40
 	var/cooldown = 0
 	var/cdmultiplier = 2.25
@@ -434,7 +434,7 @@
 //king goat
 /obj/item/borg/upgrade/modkit/cooldown/cooler
 	name = "cooler modification kit"
-	desc = "Заставляет ваш кинетический ускоритель стрелять намного быстрее за счет 10 урона."
+	desc = "Позволяет вашему кинетическому ускорителю стрелять намного быстрее, но уменьшает урон на 10."
 	modifier = 5
 	cost = 35
 
@@ -570,7 +570,7 @@
 	unique_reskin = list(
 		"Default" = list(
 			"name" = "premium accelerator",
-			"desc" = "Премиальный кинетический ускоритель с удлиненным стволом и баком повышенного давления.",
+			"desc" = "Премиальный кинетический ускоритель с удлинённым стволом и увеличенным резервуаром давления.",
 			"icon" = 'icons/obj/guns/energy.dmi',
 			"icon_state" = "premiumgun",
 			"item_state" = "premiumgun",

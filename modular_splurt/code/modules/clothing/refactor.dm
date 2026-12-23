@@ -10,7 +10,7 @@
 
 /obj/item/clothing/head/hooded/techpriest
 	name = "techpriest's hood"
-	desc = "Вытяжка для тех, кто ДЕЙСТВИТЕЛЬНО любит свои тостеры."
+	desc = "Капюшон для тех, кто ДЕЙСТВИТЕЛЬНО любит свои тостеры."
 	icon_state = "techpriesthood"
 	item_state = "techpriesthood"
 	body_parts_covered = HEAD

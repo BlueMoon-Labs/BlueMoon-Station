@@ -29,7 +29,7 @@
 
 /obj/machinery/computer/secure_data/laptop
 	name = "security laptop"
-	desc = "Дешевый ноутбук для обеспечения безопасности НаноТрейзен, он функционирует как консоль записи охранных записей. Он прикручен к столу."
+	desc = "Дешёвый ноутбук службы безопасности НаноТрейзен, работающий как консоль учёта правонарушений. Прикручен к столу."
 	icon_state = "laptop"
 	icon_screen = "seclaptop"
 	icon_keyboard = "laptop_key"
@@ -816,7 +816,7 @@
 	printing = TRUE
 	sleep(20)
 	var/obj/item/photo/P = new/obj/item/photo(drop_location())
-	var/datum/picture/toEmbed = new(name = person_name, desc = "Фотография в файле для [person_name].", image = temp)
+	var/datum/picture/toEmbed = new(name = person_name, desc = "Фотография из личного дела [person_name].", image = temp)
 	P.set_picture(toEmbed, TRUE, TRUE)
 	P.pixel_x = rand(-10, 10)
 	P.pixel_y = rand(-10, 10)

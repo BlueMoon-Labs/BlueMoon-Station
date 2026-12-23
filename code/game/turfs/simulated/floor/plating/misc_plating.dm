@@ -130,7 +130,7 @@
 /turf/open/floor/plating/beach/sand
 	gender = PLURAL
 	name = "sand"
-	desc = "Серфинг готов."
+	desc = "Лови волну!"
 	icon_state = "sand"
 	base_icon_state = "sand"
 	icon = 'modular_bluemoon/icons/turf/floors/sand.dmi'
@@ -281,7 +281,7 @@
 
 /turf/open/floor/plating/snowed
 	name = "snowed-over plating"
-	desc = "Секция подогрева покрытия помогает предотвратить скопление снега слишком высоко."
+	desc = "Участок обшивки с подогревом, не позволяющим снегу скапливаться слишком высоко."
 	icon = 'icons/turf/snow.dmi'
 	icon_state = "snowplating"
 	base_icon_state = "snowplating"

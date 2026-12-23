@@ -16,14 +16,14 @@
 
 /obj/item/weldingtool/mini/cyborg
 	name = "cyborg low-capacity welding tool"
-	desc = "Миниатюрная версия продвинутого сварщика, вмещающая гораздо меньше топлива."
+	desc = "Миниатюрная версия усовершенствованного сварочного аппарата с гораздо меньшим запасом топлива."
 	icon = 'modular_bluemoon/icons/obj/items_cyborg.dmi'
 	icon_state = "miniwelder_cyborg"
 	toolspeed = 0.8
 
 /obj/item/weldingtool/experimental/cyborg
 	name = "integrated experimental welding tool"
-	desc = "Самовосстанавливающийся сварочный аппарат для роботизированных систем. Экспериментальные исследования плазмы позволили забыть о пресловутых топливных баках."
+	desc = "Самозаправляющийся сварочный аппарат для роботизированных систем. Экспериментальные исследования плазмы позволили забыть о пресловутых топливных баках."
 	icon = 'modular_bluemoon/icons/obj/items_cyborg.dmi'
 	icon_state = "expwelder_cyborg"
 

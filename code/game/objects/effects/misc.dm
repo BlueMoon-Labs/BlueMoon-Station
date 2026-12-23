@@ -32,7 +32,7 @@
 
 /obj/effect/overlay/thermite
 	name = "thermite"
-	desc = "Выглядит жарко."
+	desc = "Выглядит горячим."
 	icon = 'icons/effects/fire.dmi'
 	icon_state = "2" //what?
 	anchored = TRUE

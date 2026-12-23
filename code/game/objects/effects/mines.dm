@@ -209,7 +209,7 @@
 
 /obj/item/minespawner
 	name = "landmine deployment device"
-	desc = "При активации активирует мину через 3 секунды."
+	desc = "Через 3 секунды после активации устанавливает мину."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "beacon"
 	item_state = "beacon"

@@ -18,7 +18,7 @@
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/suit/sl
-	desc = "Это очень амивовидный костюм."
+	desc = "Костюм, очень похожий на одежду амишей."
 	name = "amish suit"
 	icon_state = "sl_suit"
 	can_adjust = FALSE
@@ -39,20 +39,20 @@
 
 /obj/item/clothing/under/suit/black_really
 	name = "executive suit"
-	desc = "Формальный черный костюм и красный галстук, предназначенный для лучших представителей радиостанции."
+	desc = "Строгий чёрный костюм с красным галстуком, предназначенный для лучших сотрудников станции."
 	icon_state = "really_black_suit"
 	item_state = "bl_suit"
 
 /obj/item/clothing/under/suit/black/skirt
 	name = "executive suit"
-	desc = "Официальный брючный костюм для женщин, предназначенный для лучших представителей радиостанции."
+	desc = "Строгий женский брючный костюм для лучших сотрудников станции."
 	icon_state = "black_suit_fem"
 	item_state = "black_suit_fem"
 	body_parts_covered = CHEST|GROIN|ARMS
 
 /obj/item/clothing/under/suit/green
 	name = "green suit"
-	desc = "Зеленый костюм и желтый галстук. Баллер."
+	desc = "Зелёный костюм и жёлтый галстук. Шикарно."
 	icon_state = "green_suit"
 	item_state = "dg_suit"
 	can_adjust = FALSE
@@ -89,13 +89,13 @@
 
 /obj/item/clothing/under/suit/tan
 	name = "tan suit"
-	desc = "Светло-коричневый костюм с желтым галстуком. Умный, но случайный."
+	desc = "Светло-коричневый костюм с жёлтым галстуком. Элегантный, но повседневный."
 	icon_state = "tan_suit"
 	item_state = "tan_suit"
 
 /obj/item/clothing/under/suit/charismatic_suit
 	name = "charismatic suit"
-	desc = "Удача сопутствует неудачникам, детка."
+	desc = "Удача — для неудачников, детка."
 	icon_state = "charismatic_suit"
 	item_state = "charismatic_suit"
 
@@ -107,7 +107,7 @@
 
 /obj/item/clothing/under/suit/telegram
 	name = "telegram suit"
-	desc = "Яркий и красный, его трудно не заметить. В основном предупреждают сотрудники отеля или поют телеграммы."
+	desc = "Ярко-красный, трудно не заметить. Обычно его носят работники отелей и исполнители поющих телеграмм."
 	icon_state = "telegram"
 	item_state = "telegram"
 	body_parts_covered = CHEST|GROIN
@@ -123,7 +123,7 @@
 
 /obj/item/clothing/under/suit/henchmen
 	name = "henchmen jumpsuit"
-	desc = "Очень яркий комбинезон для настоящего Хенчмена. Правила гильдии, как вы понимаете."
+	desc = "Очень броский комбинезон для настоящего Приспешника. Правила Гильдии, сами понимаете."
 	icon = 'icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/uniform.dmi'
 	icon_state = "henchmen"
@@ -135,7 +135,7 @@
 
 /obj/item/clothing/under/suit/polychromic	//enables all three overlays to reduce copypasta and defines basic stuff
 	name = "polychromic suit"
-	desc = "Для тех случаев, когда вы хотите продемонстрировать свои ужасные навыки координации цветов."
+	desc = "Для тех случаев, когда хочется показать своё ужасное умение сочетать цвета."
 	icon_state = "polysuit"
 	item_state = "sl_suit"
 	can_adjust = FALSE

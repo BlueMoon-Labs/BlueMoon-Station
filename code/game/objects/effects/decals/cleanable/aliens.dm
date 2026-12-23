@@ -1,7 +1,7 @@
 
 /obj/effect/decal/cleanable/blood/xeno
 	name = "xeno blood"
-	desc = "Он зеленый и кислый. Похоже на... <i>кровь?</i>"
+	desc = "Зелёная едкая жидкость. Похоже на... <i>кровь?</i>"
 	color = BLOOD_COLOR_XENO
 	beauty = -250
 

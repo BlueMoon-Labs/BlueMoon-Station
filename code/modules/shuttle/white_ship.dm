@@ -7,14 +7,14 @@
 
 /obj/machinery/computer/shuttle/white_ship/pod
 	name = "Salvage Pod Console"
-	desc = "Используется для управления спасательной капсулой."
+	desc = "Используется для управления капсулой сбора трофеев."
 	circuit = /obj/item/circuitboard/computer/white_ship/pod
 	shuttleId = "whiteship_pod"
 	possible_destinations = "whiteship_pod_home;whiteship_pod_custom"
 
 /obj/machinery/computer/shuttle/white_ship/pod/recall
 	name = "Salvage Pod Recall Console"
-	desc = "Используется для отзыва спасательной капсулы."
+	desc = "Используется для возврата капсулы сбора трофеев."
 	circuit = /obj/item/circuitboard/computer/white_ship/pod/recall
 	possible_destinations = "whiteship_pod_home"
 
@@ -32,7 +32,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/whiteship/pod
 	name = "Salvage Pod Navigation Computer"
-	desc = "Используется для обозначения точного места транспортировки спасательной капсулы."
+	desc = "Используется для обозначения точной точки прибытия капсулы сбора трофеев."
 	shuttleId = "whiteship_pod"
 	shuttlePortId = "whiteship_pod_custom"
 	jump_to_ports = list("whiteship_pod_home" = 1)

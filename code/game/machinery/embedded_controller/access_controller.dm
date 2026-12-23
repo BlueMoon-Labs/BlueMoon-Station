@@ -45,7 +45,7 @@
 	icon = 'icons/obj/airlock_machines.dmi'
 	icon_state = "access_button_standby"
 	name = "access button"
-	desc = "Кнопка, используемая явно с целью открытия шлюза."
+	desc = "Кнопка, предназначенная исключительно для открытия шлюза."
 	var/idDoor
 	var/obj/machinery/door/airlock/door
 	var/obj/machinery/doorButtons/airlock_controller/controller
@@ -109,7 +109,7 @@
 	icon = 'icons/obj/airlock_machines.dmi'
 	icon_state = "access_control_standby"
 	name = "access console"
-	desc = "Небольшая консоль, которая может циклически открываться между двумя шлюзами."
+	desc = "Небольшая консоль для поочерёдного открытия двух шлюзов."
 	var/obj/machinery/door/airlock/interiorAirlock
 	var/obj/machinery/door/airlock/exteriorAirlock
 	var/idInterior

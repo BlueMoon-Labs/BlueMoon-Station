@@ -28,7 +28,7 @@
  */
 /datum/material/alloy/plasteel
 	name = "plasteel"
-	desc = "Тяжелый результат наполнения железа плазмой."
+	desc = "Сверхпрочный результат насыщения железа плазмой."
 	color = "#706374"
 	value_per_unit = 0.135
 	strength_modifier = 1.25
@@ -104,7 +104,7 @@
  */
 /datum/material/alloy/titaniumglass
 	name = "titanium glass"
-	desc = "Специализированный силикатно-титановый сплав, который обычно используется в челночных окнах."
+	desc = "Специализированный силикатно-титановый сплав, обычно используемый в окнах шаттлов."
 	color = "#cfbee0"
 	alpha = 150
 	armor_modifiers = list(MELEE = 1.2, BULLET = 1.2, LASER = 0.8, ENERGY = 0.8, BOMB = 0.5, BIO = 1.2, FIRE = 0.8, ACID = 2)

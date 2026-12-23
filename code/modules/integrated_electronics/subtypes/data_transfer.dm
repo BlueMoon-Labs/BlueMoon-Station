@@ -4,7 +4,7 @@
 
 /obj/item/integrated_circuit/transfer/multiplexer
 	name = "two multiplexer"
-	desc = "Это то, что специалисты в бизнесе обычно называют «мультиплексором» или селектором данных. Он перемещает данные с одного из выбранных входов на выход."
+	desc = "Специалисты называют это «мультиплексором» или селектором данных. Переносит данные с выбранного входа на выход."
 	extended_desc = "The first input pin is used to select which of the other input pins which has its data moved to the output. \
 	If the input selection is outside the valid range then no output is given."
 	complexity = 2
@@ -22,7 +22,7 @@
 
 	complexity = number_of_pins
 	. = ..()
-	desc += " Он имеет входные контакты [number_of_pins]."
+	desc += " Количество входных контактов: [number_of_pins]."
 	extended_desc += " This multiplexer has a range from 1 to [inputs.len - 1]."
 
 /obj/item/integrated_circuit/transfer/multiplexer/do_work()
@@ -52,7 +52,7 @@
 
 /obj/item/integrated_circuit/transfer/demultiplexer
 	name = "two demultiplexer"
-	desc = "Это то, что в бизнесе обычно называют «демультиплексором». Он перемещает данные со входа на один из выбранных выходов."
+	desc = "Специалисты называют это «демультиплексором». Переносит данные со входа на выбранный выход."
 	extended_desc = "The first input pin is used to select which of the output pins is given the data from the second input pin. \
 	If the output selection is outside the valid range then no output is given."
 	complexity = 2
@@ -70,7 +70,7 @@
 	complexity = number_of_pins
 
 	. = ..()
-	desc += " Он имеет выходные контакты [number_of_pins]."
+	desc += " Количество выходных контактов: [number_of_pins]."
 	extended_desc += " This demultiplexer has a range from 1 to [outputs.len]."
 
 /obj/item/integrated_circuit/transfer/demultiplexer/do_work()
@@ -119,7 +119,7 @@
 	complexity = number_of_pins
 
 	. = ..()
-	desc += " Он имеет выходные контакты [number_of_pins]."
+	desc += " Количество выходных контактов: [number_of_pins]."
 	extended_desc += " This pulse demultiplexer has a range from 1 to [activators.len - 1]."
 
 /obj/item/integrated_circuit/transfer/pulsedemultiplexer/do_work()
@@ -147,7 +147,7 @@
 
 /obj/item/integrated_circuit/transfer/pulsemultiplexer
 	name = "two pulse multiplexer"
-	desc = "Нажмите на контакты, чтобы выбрать значение контакта для отправки."
+	desc = "Подайте импульс на контакт, чтобы выбрать, значение какого входа отправить."
 	extended_desc = "The input pulses are used to select which of the input pins has its data moved to the output."
 	complexity = 2
 	icon_state = "dmux2"
@@ -166,7 +166,7 @@
 	complexity = number_of_pins
 
 	. = ..()
-	desc += " Он имеет импульсы [number_of_pins] на контактах и выходные контакты [number_of_pins]."
+	desc += " Входных импульсных контактов: [number_of_pins], выходных контактов: [number_of_pins]."
 	extended_desc += " This pulse multiplexer has a range from 1 to [activators.len - 1]."
 
 /obj/item/integrated_circuit/transfer/pulsemultiplexer/do_work(ord)
@@ -196,7 +196,7 @@
 
 /obj/item/integrated_circuit/transfer/wire_node
 	name = "wire node"
-	desc = "Просто узел провода, чтобы упростить проводку. Переносит импульс изнутри наружу."
+	desc = "Простой соединительный узел для удобства разводки. Передаёт импульс со входа на выход."
 	icon_state = "wire_node"
 	activators = list("pulse in" = IC_PINTYPE_PULSE_IN, "pulse out" = IC_PINTYPE_PULSE_OUT)
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH

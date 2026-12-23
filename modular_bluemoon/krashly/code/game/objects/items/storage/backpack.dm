@@ -142,7 +142,7 @@
 	new /obj/item/ammo_box/magazine/m12g/dragon(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/ammo/smg
-	desc = "Большая спортивная сумка, до краев набитая магазинами С-20р."
+	desc = "Большая спортивная сумка, до краев набитая магазинами C-20r."
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/ammo/smg/PopulateContents()
 	for(var/i in 1 to 9)
@@ -183,7 +183,7 @@
 	new /obj/item/suppressor/specialoffer(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/bulldogbundle
-	desc = "Большая спортивная сумка с бульдогом, несколькими барабанами и парой тепловизионных очков."
+	desc = "Большая спортивная сумка с дробовиком Bulldog, несколькими барабанными магазинами и тепловизионными очками."
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/bulldogbundle/PopulateContents()
 	new /obj/item/ammo_box/magazine/m12g(src)
@@ -192,7 +192,7 @@
 	new /obj/item/clothing/glasses/thermal/syndi(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/med/medicalbundle
-	desc = "Большая спортивная сумка, в которой лежала тактическая аптечка, пулемет «Донксофт», большая коробка с дротиками для массовых беспорядков и пара поддельных ботинок."
+	desc = "Большая спортивная сумка, в которой лежат тактическая аптечка, пулемёт Donksoft, огромная коробка дротиков для подавления беспорядков и пара поддельных магнитных ботинок."
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/med/medicalbundle/PopulateContents()
 	new /obj/item/clothing/shoes/magboots/syndie(src)
@@ -201,7 +201,7 @@
 	new /obj/item/ammo_box/foambox/riot(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/med/bioterrorbundle
-	desc = "Большая спортивная сумка со смертоносными химикатами, ручной химический распылитель, пенная граната «Биотеррор», штурмовая винтовка «Донксофт», коробка с дротиками для массовых беспорядков, пистолет с дротиками и коробка со шприцами."
+	desc = "Большая спортивная сумка со смертоносными химикатами, ручным химическим распылителем, пенной гранатой «Биотеррор», штурмовой винтовкой Donksoft, коробкой дротиков для подавления беспорядков, дротиковым пистолетом и коробкой шприцев."
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/med/bioterrorbundle/PopulateContents()
 	new /obj/item/reagent_containers/spray/chemsprayer/bioterror(src)
@@ -223,7 +223,7 @@
 		new /obj/item/grenade/plastic/x4(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/firestarter
-	desc = "Большая спортивная сумка, в которой находится рюкзак-распылитель «Новый русский», скафандр «Элит», пистолет Стечкина АПС, мини-бомба, патроны и другое снаряжение."
+	desc = "Большая спортивная сумка, в которой находятся ранцевый огнемёт «Новый русский», элитный скафандр, автоматический пистолет Стечкина, мини-бомба, патроны и другое снаряжение."
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/firestarter/PopulateContents()
 	new /obj/item/clothing/under/syndicate/soviet(src)
@@ -237,7 +237,7 @@
 	new /obj/item/grenade/syndieminibomb(src)
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/shredderbundle
-	desc = "Большая спортивная сумка, в которой лежат два шредера CX, несколько журналов, элитный скафандр и сундук."
+	desc = "Большая спортивная сумка, в которой лежат два CX Shredder, несколько магазинов, элитный скафандр и нагрудная разгрузка."
 
 /obj/item/storage/backpack/duffelbag/syndie/inteq/shredderbundle/PopulateContents()
 	new /obj/item/ammo_box/magazine/flechette/shredder(src)

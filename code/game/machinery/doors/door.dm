@@ -1,6 +1,6 @@
 /obj/machinery/door
 	name = "door"
-	desc = "Он открывается и закрывается."
+	desc = "Открывается и закрывается."
 	icon = 'icons/obj/doors/doorint.dmi'
 	icon_state = "door1"
 	opacity = 1

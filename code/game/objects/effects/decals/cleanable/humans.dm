@@ -1,6 +1,6 @@
 /obj/effect/decal/cleanable/blood
 	name = "blood"
-	desc = "Это липко. Возможно, это готовит шеф-повар?"
+	desc = "Что-то липкое. Может, стряпня шеф-повара?"
 	icon = 'icons/effects/blood.dmi'
 	icon_state = "floor1"
 	blend_mode = BLEND_MULTIPLY

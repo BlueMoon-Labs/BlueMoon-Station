@@ -232,7 +232,7 @@
 
 /obj/machinery/door/airlock/plasma
 	name = "plasma airlock"
-	desc = "Ни в коем случае это не может плохо кончиться."
+	desc = "Это уж точно не может плохо кончиться."
 	icon = 'icons/obj/doors/airlocks/station/plasma.dmi'
 	assemblytype = /obj/structure/door_assembly/door_assembly_plasma
 
@@ -545,7 +545,7 @@
 	icon = 'icons/obj/doors/airlocks/station/maintenance.dmi'
 	overlays_file = 'icons/obj/doors/airlocks/station/overlays.dmi'
 	name = "airlock"
-	desc = "Он открывается и закрывается."
+	desc = "Открывается и закрывается."
 	stealthy = TRUE
 	update_icon()
 

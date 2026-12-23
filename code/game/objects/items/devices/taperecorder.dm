@@ -1,6 +1,6 @@
 /obj/item/taperecorder
 	name = "universal recorder"
-	desc = "Устройство, способное записывать на кассеты и воспроизводить их. Он автоматически переводит воспроизводимый контент."
+	desc = "Устройство для записи и воспроизведения кассет. Автоматически переводит содержимое при воспроизведении."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "taperecorder_empty"
 	item_state = "analyzer"

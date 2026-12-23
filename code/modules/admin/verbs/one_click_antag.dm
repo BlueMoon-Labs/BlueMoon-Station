@@ -444,11 +444,11 @@
 		"maxteamsize" = list("desc" = "Макс. кол-во бойцов", "type" = "number", "value" = ertemplate.maxteamsize),
 		"mission" = list("desc" = "Миссия", "type" = "string", "value" = ertemplate.mission),
 		"polldesc" = list("desc" = "Описание опроса призраков", "type" = "string", "value" = ertemplate.polldesc),
-		"ertphrase" = list("desc" = "ERT отправляет звук", "type" = "string", "value" = ertemplate.ertphrase),
-		"enforce_human" = list("desc" = "Укрепляйте человеческий авторитет", "type" = "boolean", "value" = "[(CONFIG_GET(flag/enforce_human_authority) ? "Yes" : "No")]"),
-		"open_armory" = list("desc" = "Открытые двери оружейной", "type" = "boolean", "value" = "[(ertemplate.opendoors ? "Yes" : "No")]"),
-		"notify_players" = list("desc" = "Сообщите игрокам, что вы отправили ERT", "type" = "boolean", "value" = "[(ertemplate.notify_players ? "Yes" : "No")]"),
-		"spawn_admin" = list("desc" = "Создайте себя в качестве офицера-инструктора", "type" = "boolean", "value" = "[(ertemplate.spawn_admin ? "Yes" : "No")]"),
+		"ertphrase" = list("desc" = "Звук объявления об отправке ОБР", "type" = "string", "value" = ertemplate.ertphrase),
+		"enforce_human" = list("desc" = "Разрешить в составе отряда только людей", "type" = "boolean", "value" = "[(CONFIG_GET(flag/enforce_human_authority) ? "Yes" : "No")]"),
+		"open_armory" = list("desc" = "Открыть двери оружейной", "type" = "boolean", "value" = "[(ertemplate.opendoors ? "Yes" : "No")]"),
+		"notify_players" = list("desc" = "Сообщить игрокам об отправке ОБР", "type" = "boolean", "value" = "[(ertemplate.notify_players ? "Yes" : "No")]"),
+		"spawn_admin" = list("desc" = "Создать себя в роли офицера инструктажа", "type" = "boolean", "value" = "[(ertemplate.spawn_admin ? "Yes" : "No")]"),
 		)
 	)
 

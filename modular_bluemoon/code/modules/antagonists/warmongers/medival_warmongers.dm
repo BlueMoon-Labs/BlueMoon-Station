@@ -73,7 +73,7 @@
 
 /obj/machinery/computer/shuttle/medieval/drop_pod
 	name = "Medieval assault pod control"
-	desc = "Управляет системой запуска средневекового шаттла. Раньше врезался в станцию."
+	desc = "Управляет системой запуска средневекового шаттла. Используется для тарана станции."
 	icon_keyboard = null
 	light_color = LIGHT_COLOR_BLUE
 	shuttleId = "medieval"

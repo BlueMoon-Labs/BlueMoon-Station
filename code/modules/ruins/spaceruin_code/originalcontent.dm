@@ -1,7 +1,7 @@
 ///////////	originalcontent items
 
 /obj/item/paper/crumpled/ruins/originalcontent
-	desc = "_На бумаге лежат различные нацарапанные рисунки и наброски, видимо, эти рисунки его не особо интересовали._"
+	desc = "_На бумаге нацарапаны разные рисунки и наброски; видимо, автор не особо ими дорожил._"
 
 /obj/item/paper/pamphlet/ruin/originalcontent
 	icon = 'icons/obj/fluff.dmi'

@@ -120,14 +120,14 @@
 /obj/effect/ctf/flag_reset/red
 	name = "red flag landmark"
 	icon_state = "banner-red"
-	desc = "Именно здесь должно было находиться красное знамя, используемое для игры в захват флага \
-		."
+	desc = "Здесь устанавливается красное знамя для игры \
+		в захват флага."
 
 /obj/effect/ctf/flag_reset/blue
 	name = "blue flag landmark"
 	icon_state = "banner-blue"
-	desc = "Здесь будет синий баннер, используемый для игры в захват флага \
-		."
+	desc = "Здесь устанавливается синее знамя для игры \
+		в захват флага."
 
 /proc/toggle_all_ctf(mob/user)
 	var/ctf_enabled = FALSE
@@ -624,7 +624,7 @@
 
 /obj/structure/barricade/security/ctf
 	name = "barrier"
-	desc = "Барьер. Обеспечивает прикрытие при пожаре."
+	desc = "Барьер. Обеспечивает укрытие при перестрелках."
 	deploy_time = 0
 	deploy_message = 0
 
@@ -644,8 +644,8 @@
 
 /obj/effect/ctf/ammo
 	name = "ammo pickup"
-	desc = "Ты любишь месть, да? Все любят месть! Ну, \
-		, пойдем, возьмем немного!"
+	desc = "Ты любишь мстить, да? Все любят мстить! Ну что, \
+		пойдём отомстим!"
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "at_shield1"
 	layer = ABOVE_MOB_LAYER
@@ -707,7 +707,7 @@
 
 /obj/machinery/control_point
 	name = "control point"
-	desc = "Вы должны это запечатлеть."
+	desc = "Вам нужно это захватить."
 	icon = 'icons/obj/machines/dominator.dmi'
 	icon_state = "dominator"
 	resistance_flags = INDESTRUCTIBLE

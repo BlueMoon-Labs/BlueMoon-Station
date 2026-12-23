@@ -32,7 +32,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/meatball
 	name = "meatball soup"
-	desc = "У тебя есть яйца, малыш, ЯИЦЫ!"
+	desc = "У тебя есть яйца, малыш, ЯЙЦА!"
 	icon_state = "meatballsoup"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 5)
 	tastes = list("meat" = 1)
@@ -58,7 +58,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/wingfangchu
 	name = "wing fang chu"
-	desc = "Пикантное блюдо из крыльев инопланетян в соевом соусе."
+	desc = "Пикантное блюдо из инопланетного члена в соевом соусе."
 	icon_state = "wingfangchu"
 	trash = /obj/item/reagent_containers/glass/bowl
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 2)
@@ -110,7 +110,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/hotchili
 	name = "hot chili"
-	desc = "Пятикратный техасский перец чили!"
+	desc = "Техасский чили пятой степени остроты!"
 	icon_state = "hotchili"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/tomatojuice = 2, /datum/reagent/consumable/nutriment/vitamin = 2)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/capsaicin = 1, /datum/reagent/consumable/tomatojuice = 2, /datum/reagent/consumable/nutriment/vitamin = 2)
@@ -119,7 +119,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/coldchili
 	name = "cold chili"
-	desc = "Эта слякоть почти жидкая!"
+	desc = "Эту густую жижу едва можно назвать жидкостью!"
 	icon_state = "coldchili"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/tomatojuice = 2, /datum/reagent/consumable/nutriment/vitamin = 2)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/frostoil = 1, /datum/reagent/consumable/tomatojuice = 2, /datum/reagent/consumable/nutriment/vitamin = 2)
@@ -128,7 +128,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/bearchili
 	name = "bear chili"
-	desc = "Невероятно приправленное медвежье мясо, нарезанное кубиками и перцем."
+	desc = "Великолепно приправленное медвежье мясо, нарезанное кубиками, с перцем."
 	icon_state = "bearchili"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 2, /datum/reagent/consumable/capsaicin = 1)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 10, /datum/reagent/medicine/morphine = 5, /datum/reagent/consumable/nutriment/vitamin = 2, /datum/reagent/consumable/capsaicin = 5)
@@ -146,7 +146,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/tomato
 	name = "tomato soup"
-	desc = "Выпивая это, чувствуешь себя вампиром! Томатный вампир..."
+	desc = "Выпивая это, чувствуешь себя вампиром! Томатным вампиром..."
 	icon_state = "tomatosoup"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/tomatojuice = 10, /datum/reagent/consumable/nutriment/vitamin = 3)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/tomatojuice = 10, /datum/reagent/consumable/nutriment/vitamin = 3)
@@ -213,7 +213,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/stew
 	name = "stew"
-	desc = "Вкусное и теплое рагу. Здоровый и сильный."
+	desc = "Вкусное тёплое рагу. Полезное и наваристое."
 	icon_state = "stew"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/tomatojuice = 5, /datum/reagent/consumable/nutriment/vitamin = 5)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 10, /datum/reagent/medicine/oculine = 5, /datum/reagent/consumable/tomatojuice = 5, /datum/reagent/consumable/nutriment/vitamin = 5)
@@ -232,7 +232,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/beet/red
 	name = "red beet soup"
-	desc = "Довольно деликатес."
+	desc = "Настоящий деликатес."
 	icon_state = "redbeetsoup"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/nutriment/vitamin = 6)
 	tastes = list("beet" = 1)
@@ -256,7 +256,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/electron
 	name = "electron soup"
-	desc = "Гастрономическая диковинка неземного происхождения. Он славится миниатюрной погодной системой, образующейся над правильно приготовленным супом."
+	desc = "Гастрономическая диковинка эфирного происхождения. Славится миниатюрной погодной системой, образующейся над правильно приготовленным супом."
 	icon_state = "electronsoup"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/liquidelectricity = 5)
 	tastes = list("mushroom" = 1, "electrons" = 4, "shockingly good" = 1)
@@ -275,7 +275,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/bungocurry
 	name = "bungo curry"
-	desc = "Пряное овощное карри, приготовленное из скромных фруктов бунго, Exotic!"
+	desc = "Пряное овощное карри из непритязательных плодов бунго. Экзотично!"
 	icon_state = "bungocurry"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 11)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/consumable/capsaicin = 5)

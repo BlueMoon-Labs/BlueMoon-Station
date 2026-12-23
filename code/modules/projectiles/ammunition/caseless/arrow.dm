@@ -1,6 +1,6 @@
 /obj/item/ammo_casing/caseless/arrow
 	name = "arrow of questionable material"
-	desc = "Вы не должны видеть эту стрелку."
+	desc = "Вы не должны видеть эту стрелу."
 	projectile_type = /obj/item/projectile/bullet/reusable/arrow
 	caliber = "arrow"
 	icon_state = "arrow"
@@ -9,7 +9,7 @@
 
 /obj/item/ammo_casing/caseless/arrow/wood
 	name = "wooden arrow"
-	desc = "Стрела из дерева, обычно выпущенная из лука."
+	desc = "Деревянная стрела, обычно используемая для стрельбы из лука."
 
 /obj/item/ammo_casing/caseless/arrow/ash
 	name = "ashen arrow"

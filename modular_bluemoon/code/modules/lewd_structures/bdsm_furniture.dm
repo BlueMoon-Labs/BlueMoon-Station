@@ -75,7 +75,7 @@
 
 /obj/structure/chair/x_stand
 	name = "x stand"
-	desc = "Стенд для сгибания людей в форме буквы Х."
+	desc = "Стенд для фиксации людей в позе буквы Х."
 	icon = 'modular_bluemoon/icons/obj/structures/bdsm_furniture.dmi'
 	icon_state = "xstand_open"
 	base_icon_state = "xstand"
@@ -273,7 +273,7 @@
 //cuffs - replacement for /obj/item/restraints/handcuffs/milker
 /obj/item/restraints/handcuffs/stand
 	name = "chair cuffs"
-	desc = "Толстая металлическая манжета для фиксации рук."
+	desc = "Массивный металлический наруч для фиксации рук."
 	lefthand_file = null
 	righthand_file = null
 	breakouttime = 45 SECONDS
