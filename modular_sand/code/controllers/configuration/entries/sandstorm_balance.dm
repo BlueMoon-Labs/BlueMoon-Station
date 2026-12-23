@@ -107,8 +107,13 @@
 	min_val = 1
 
 /// R&D Machinery ///
-// Should production machinery be restricted for skeleton crews?
+// Запретить автоматическое открытие производства при нехватке сотрудников.
 /datum/config_entry/flag/protolock_during_lowpop
+
+// В старых конфигурациях без порога сохраняется проверка общего режима доступа.
+/datum/config_entry/number/protolock_min_staff
+	default = null
+	min_val = 0
 
 // Should production machinery be available in code red and above?
 /datum/config_entry/flag/protolock_during_codered
