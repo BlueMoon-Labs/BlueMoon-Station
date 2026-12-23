@@ -3,6 +3,18 @@
 	floor_break_prob = 8
 	structure_damage_prob = 6
 	signal_name = "Окультный сигнал"
+	expedition_enemy_tiers = list(
+		list(/mob/living/simple_animal/hostile/clockcultistmelee = 1),
+		list(/mob/living/simple_animal/hostile/clockcultistranged = 1),
+		list(/mob/living/simple_animal/hostile/clockwork/marauder = 2, /mob/living/simple_animal/hostile/clockwork/clocktank = 1),
+		list(/mob/living/simple_animal/hostile/boss/clockcultistboss = 1),
+	)
+	expedition_excluded_trash = list(
+		/obj/effect/clockwork/sigil/transgression,
+		/obj/structure/destructible/clockwork/ocular_warden,
+		/obj/structure/destructible/clockwork/powered/mania_motor,
+		/obj/structure/destructible/clockwork/heralds_beacon,
+	)
 
 /datum/generator_settings/ratvar/get_floortrash()
 	. = list(

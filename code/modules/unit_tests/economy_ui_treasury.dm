@@ -431,79 +431,94 @@
 	abstract_type = /datum/unit_test/economy_ui_treasury/orbital
 	var/datum/orbital_objective/saved_objective
 	var/saved_cargo_points
-	var/saved_cargo_mult
-	var/saved_shift_cap
-	var/saved_orbital_paid
-	var/saved_overcap_share
+	var/saved_completions
+	var/list/saved_rewards
+	var/list/saved_offers
+	var/list/saved_bonus_chances = list()
 
 /datum/unit_test/economy_ui_treasury/orbital/New()
 	. = ..()
 	saved_objective = SSorbits.current_objective
 	saved_cargo_points = GLOB.cargo_objective_points
-	saved_cargo_mult = SSeconomy.settings.orbital_cargo_mult
-	saved_shift_cap = SSeconomy.settings.orbital_shift_cap
-	saved_orbital_paid = SSeconomy.orbital_paid
-	saved_overcap_share = SSeconomy.settings.orbital_overcap_share
-	SSeconomy.orbital_paid = 0
-	SSeconomy.settings.orbital_shift_cap = 0
+	saved_completions = SSorbits.expedition_completions
+	saved_rewards = SSorbits.pending_expedition_rewards
+	saved_offers = SSorbits.possible_objectives
+	SSorbits.current_objective = null
+	SSorbits.expedition_completions = 0
+	SSorbits.pending_expedition_rewards = list()
+	SSorbits.possible_objectives = list()
+	for(var/datum/expedition_difficulty/difficulty as anything in SSorbits.expedition_difficulties)
+		saved_bonus_chances += difficulty.bonus_chance
+		difficulty.bonus_chance = 0
 
 /datum/unit_test/economy_ui_treasury/orbital/Destroy()
+	QDEL_NULL(SSorbits.current_objective)
+	QDEL_LIST(SSorbits.possible_objectives)
+	QDEL_LIST(SSorbits.pending_expedition_rewards)
 	SSorbits.current_objective = saved_objective
 	GLOB.cargo_objective_points = saved_cargo_points
-	SSeconomy.settings.orbital_cargo_mult = saved_cargo_mult
-	SSeconomy.settings.orbital_shift_cap = saved_shift_cap
-	SSeconomy.orbital_paid = saved_orbital_paid
-	SSeconomy.settings.orbital_overcap_share = saved_overcap_share
+	SSorbits.expedition_completions = saved_completions
+	SSorbits.pending_expedition_rewards = saved_rewards
+	SSorbits.possible_objectives = saved_offers
+	for(var/datum/expedition_difficulty/difficulty as anything in SSorbits.expedition_difficulties)
+		difficulty.bonus_chance = saved_bonus_chances[difficulty.level]
 	return ..()
 
-/// Мягкий потолок: пока задания смены вместе с долей снабжения выпустили меньше orbital_shift_cap, задание платит полную награду (и то, что потолок перешагнёт), дальше - orbital_overcap_share процентов; консоль заданий показывает остаток и сколько оплатится.
-/datum/unit_test/economy_ui_treasury/orbital/shift_cap/Run()
+// Победа выдаёт ровно один основной груз, но не деньги и не очки.
+/datum/unit_test/economy_ui_treasury/orbital/no_cash/Run()
 	var/mob/living/carbon/human/hop = make_person(ACCOUNT_SRV, job_type = /datum/job/hop)
+	var/mob/living/carbon/human/vanguard = make_person(ACCOUNT_SCI, job_type = /datum/job/expeditor)
+	var/obj/item/card/id/card = vanguard.get_idcard(TRUE)
+	var/points_before = card.contraband_points
+	var/datum/bank_account/ranger = econ_account_of(vanguard)
+	var/ranger_before = ranger.account_balance
 	var/datum/bank_account/crew = econ_account_of(hop)
 	var/datum/bank_account/cargo = SSeconomy.get_dep_account(ACCOUNT_CAR)
 	var/obj/machinery/computer/objective/computer = allocate(/obj/machinery/computer/objective)
 	SSeconomy.tax_rate = 0
-	SSeconomy.settings.orbital_cargo_mult = 0.5
-	SSeconomy.settings.orbital_shift_cap = 2250
-	SSeconomy.settings.orbital_overcap_share = 50
-	// Третье задание закрыто после потолка, четвёртое - при доле 0
-	var/list/expected_cargo = list(500, 500, 250, 0)
-	var/list/expected_payable = list(1000, 1000, 500, 0)
-	for(var/number in 1 to 4)
-		if(number == 4)
-			SSeconomy.settings.orbital_overcap_share = 0
-		var/cargo_before = cargo.account_balance
-		var/crew_before = crew.account_balance
-		var/datum/orbital_objective/objective = new
-		objective.payout = 1000
-		SSorbits.current_objective = objective
-		TEST_ASSERT_EQUAL(computer.ui_data(hop)["payable"]["[objective.id]"], expected_payable[number], "Консоль заданий: сколько оплатится за задание [number]")
-		objective.complete_objective()
-		TEST_ASSERT_EQUAL(cargo.account_balance - cargo_before, expected_cargo[number], "Снабжению за задание [number]")
-		if(number < 4)
-			TEST_ASSERT(crew.account_balance > crew_before, "Экипажу доля за задание [number]")
-		else
-			TEST_ASSERT_EQUAL(crew.account_balance, crew_before, "При доле 0 сверх потолка экипажу заплатили")
-	TEST_ASSERT_EQUAL(SSeconomy.orbital_paid, 3750, "Выпущено за смену вместе с долей снабжения")
-	TEST_ASSERT_EQUAL(computer.ui_data(hop)["shift_left"], 0, "Консоль заданий не показывает пройденный потолок")
-
-/// Одно задание дороже всего потолка (охота за головами) платит полную награду, если до него потолок не пройден.
-/datum/unit_test/economy_ui_treasury/orbital/shift_cap_single/Run()
-	var/obj/machinery/computer/objective/computer = allocate(/obj/machinery/computer/objective)
-	var/mob/living/carbon/human/hop = make_person(ACCOUNT_SRV, job_type = /datum/job/hop)
-	var/datum/bank_account/cargo = SSeconomy.get_dep_account(ACCOUNT_CAR)
-	SSeconomy.settings.orbital_cargo_mult = 0.5
-	SSeconomy.settings.orbital_shift_cap = 2250
-	SSeconomy.settings.orbital_overcap_share = 50
-	var/datum/orbital_objective/objective = new
-	objective.payout = 5000
-	SSorbits.current_objective = objective
-	TEST_ASSERT_EQUAL(computer.ui_data(hop)["payable"]["[objective.id]"], 5000, "Первое задание дороже потолка оплатится полностью")
 	var/cargo_before = cargo.account_balance
-	objective.complete_objective()
-	TEST_ASSERT_EQUAL(cargo.account_balance - cargo_before, 2500, "Снабжению доля полной награды")
+	var/crew_before = crew.account_balance
+	for(var/number in 1 to 4)
+		var/datum/orbital_objective/objective = new
+		objective.difficulty_level = number
+		SSorbits.current_objective = objective
+		objective.complete_objective()
+		TEST_ASSERT_EQUAL(length(SSorbits.pending_expedition_rewards), number, "Одна основная награда за победу")
+	TEST_ASSERT_EQUAL(cargo.account_balance, cargo_before, "Карго не получает деньги за миссии")
+	TEST_ASSERT_EQUAL(crew.account_balance, crew_before, "Экипаж не получает деньги за миссии")
+	TEST_ASSERT_EQUAL(ranger.account_balance, ranger_before, "Авангард не получает деньги за миссии")
+	TEST_ASSERT_EQUAL(card.contraband_points, points_before, "Авангард не получает очки за миссии")
+	TEST_ASSERT_EQUAL(GLOB.cargo_objective_points, saved_cargo_points, "Карго не получает очки за миссии")
+	TEST_ASSERT_EQUAL(computer.ui_data(hop)["completions"], 4, "Консоль показывает успехи")
+	TEST_ASSERT_EQUAL(computer.ui_data(hop)["pending_rewards"], 4, "Консоль показывает очередь наград")
 
-/// Орбитальная доля, эмиссионная раздача всем счетам, не достаётся пустому счёту, открытому из казны.
+// Заблокированную сложность нельзя принять подменой параметров TGUI.
+/datum/unit_test/economy_ui_treasury/orbital/progression/Run()
+	var/obj/machinery/computer/objective/computer = allocate(/obj/machinery/computer/objective)
+	var/datum/orbital_objective/objective = new
+	SSorbits.possible_objectives += objective
+	for(var/invalid_level in list(0, 1.5, 5, "4"))
+		SSorbits.assign_objective(computer, objective, invalid_level)
+		TEST_ASSERT_NULL(SSorbits.current_objective, "Неверный уровень отвергнут")
+	for(var/datum/expedition_difficulty/difficulty as anything in SSorbits.expedition_difficulties)
+		if(difficulty.required_completions)
+			SSorbits.expedition_completions = difficulty.required_completions - 1
+			SSorbits.assign_objective(computer, objective, difficulty.level)
+			TEST_ASSERT_NULL(SSorbits.current_objective, "Недостаточно побед для сложности [difficulty.level]")
+		SSorbits.expedition_completions = difficulty.required_completions
+		SSorbits.assign_objective(computer, objective, difficulty.level)
+		TEST_ASSERT_EQUAL(SSorbits.current_objective, objective, "Сложность [difficulty.level] открыта на пороге")
+		TEST_ASSERT_EQUAL(objective.difficulty_level, difficulty.level, "Выбранная сложность сохранена внутри миссии")
+		QDEL_NULL(objective.linked_beacon)
+		SSorbits.current_objective = null
+		SSorbits.possible_objectives += objective
+	SSorbits.possible_objectives -= objective
+	SSorbits.current_objective = objective
+	objective.remove_objective()
+	TEST_ASSERT_EQUAL(SSorbits.expedition_completions, 9, "Отмена не добавляет победу")
+	TEST_ASSERT_EQUAL(length(SSorbits.pending_expedition_rewards), 0, "За отмену нет награды")
+
+// Ни действующие, ни пустые счета не получают эмиссию; повторное завершение безопасно.
 /datum/unit_test/economy_ui_treasury/orbital/needs_owner/Run()
 	var/obj/machinery/computer/account_database/console = allocate(/obj/machinery/computer/account_database)
 	var/mob/living/carbon/human/hop = make_person(ACCOUNT_SRV, job_type = /datum/job/hop)
@@ -518,35 +533,229 @@
 		qdel(notice)
 	var/crew_before = crew.account_balance
 	var/datum/orbital_objective/objective = new
-	objective.payout = 1000
 	SSorbits.current_objective = objective
 	objective.complete_objective()
-	TEST_ASSERT_EQUAL(empty.account_balance, 0, "Пустой счёт без орбитальной доли")
-	TEST_ASSERT(crew.account_balance > crew_before, "Член экипажа получил орбитальную долю")
+	TEST_ASSERT_EQUAL(empty.account_balance, 0, "Пустой счёт без эмиссии")
+	TEST_ASSERT_EQUAL(crew.account_balance, crew_before, "Действующий счёт тоже без эмиссии")
+	var/datum/orbital_objective/next_objective = new
+	SSorbits.current_objective = next_objective
+	objective.complete_objective()
+	TEST_ASSERT_EQUAL(SSorbits.current_objective, next_objective, "Старая цель не удаляет новый контракт")
+	TEST_ASSERT_EQUAL(length(SSorbits.pending_expedition_rewards), 1, "Повтор не дублирует награду")
 
-/// Доля экипажа в орбитальном задании облагается налогом и пишется своей причиной, снабжение получает долю награды из настроек.
-/datum/unit_test/economy_ui_treasury/orbital/taxed/Run()
+// Налог не порождается; награда четвёртой сложности — отдельный ящик вне каталогов.
+/datum/unit_test/economy_ui_treasury/orbital/elite_reward/Run()
 	var/mob/living/carbon/human/hop = make_person(ACCOUNT_SRV, job_type = /datum/job/hop)
 	var/datum/bank_account/crew = econ_account_of(hop)
 	var/datum/bank_account/cargo = SSeconomy.get_dep_account(ACCOUNT_CAR)
 	SSeconomy.tax_rate = 10
-	SSeconomy.settings.orbital_cargo_mult = 0.5
 	var/cargo_before = cargo.account_balance
 	var/list/history = crew.transaction_history.Copy()
 	var/datum/orbital_objective/objective = new
-	objective.payout = 100000
+	objective.difficulty_level = 4
 	SSorbits.current_objective = objective
 	objective.complete_objective()
-	TEST_ASSERT_EQUAL(cargo.account_balance - cargo_before, 50000, "Снабжению доля награды из orbital_cargo_mult")
-	var/paid = 0
-	var/taxed = FALSE
-	for(var/datum/transaction/entry as anything in crew.transaction_history - history)
-		if(entry.reason == ECON_ORBITAL)
-			paid += entry.amount
-		if(entry.reason == ECON_TAX || entry.reason == ECON_TAX_NT)
-			taxed = TRUE
-	TEST_ASSERT(paid > 0, "Доля экипажа записана причиной орбитального задания")
-	TEST_ASSERT(taxed, "С доли экипажа удержан налог")
+	TEST_ASSERT_EQUAL(cargo.account_balance, cargo_before, "Бесплатная награда не меняет бюджет")
+	TEST_ASSERT_EQUAL(length(crew.transaction_history - history), 0, "Выплаты и налога нет")
+	var/datum/expedition_reward/reward = SSorbits.pending_expedition_rewards[1]
+	TEST_ASSERT_NULL(reward.pack_type, "Уникальная награда не является закупаемым набором")
+	TEST_ASSERT(ispath(reward.crate_type, /obj/structure/closet/crate/secure/expedition_elite), "Выбран уникальный шаблон")
+	var/obj/structure/closet/crate/blocker = allocate(/obj/structure/closet/crate, run_loc_floor_bottom_left)
+	TEST_ASSERT(!reward.deliver(run_loc_floor_bottom_left), "Нельзя выдать ящик на занятую клетку")
+	qdel(blocker)
+	TEST_ASSERT(reward.deliver(run_loc_floor_bottom_left), "Ящик выдан после освобождения места")
+	var/obj/structure/closet/crate/secure/expedition_elite/crate = locate() in run_loc_floor_bottom_left
+	TEST_ASSERT_NOTNULL(crate, "Уникальный ящик создан")
+	TEST_ASSERT_EQUAL(length(crate.reward_contents), 0, "Шаблон пока без снаряжения")
+	QDEL_LIST(crate.contents)
+	qdel(crate)
+
+// Шаттл сохраняет невместившиеся награды и доставляет их без заказа и оплаты.
+/datum/unit_test/economy_ui_treasury/orbital/cargo_queue/Run()
+	var/obj/docking_port/mobile/supply/saved_supply = SSshuttle.supply
+	var/obj/docking_port/mobile/supply/shuttle = allocate(/obj/docking_port/mobile/supply, run_loc_floor_top_right)
+	shuttle.shuttle_id = "unit_test_expedition_supply_[REF(src)]"
+	shuttle.register()
+	SSshuttle.assoc_mobile -= shuttle.shuttle_id
+	allocated_force_qdel += shuttle
+	// Тестовый порт не должен подменять настоящий шаттл в подсистеме.
+	SSshuttle.supply = saved_supply
+	shuttle.shuttle_areas = list()
+	var/datum/orbital_objective/objective = allocate(/datum/orbital_objective)
+	objective.difficulty_level = 4
+	SSorbits.pending_expedition_rewards += new /datum/expedition_reward(objective)
+	var/datum/bank_account/cargo = SSeconomy.get_dep_account(ACCOUNT_CAR)
+	var/cargo_before = cargo.account_balance
+	shuttle.load_expedition_rewards()
+	TEST_ASSERT_EQUAL(length(SSorbits.pending_expedition_rewards), 1, "Нет грузовых клеток: награда остаётся в очереди")
+	var/area/test_area = get_area(run_loc_floor_bottom_left)
+	shuttle.shuttle_areas = list(test_area)
+	shuttle.load_expedition_rewards()
+	var/list/delivered = list()
+	for(var/obj/structure/closet/crate/secure/expedition_elite/crate in test_area)
+		delivered += crate
+		QDEL_LIST(crate.contents)
+		qdel(crate)
+	TEST_ASSERT_EQUAL(length(SSorbits.pending_expedition_rewards), 0, "Свободное место: очередь отгружена")
+	TEST_ASSERT_EQUAL(length(delivered), 1, "Ящик доставлен один раз")
+	TEST_ASSERT_EQUAL(cargo.account_balance, cargo_before, "Доставка не списала деньги")
+	shuttle.load_expedition_rewards()
+	TEST_ASSERT_EQUAL(length(SSorbits.pending_expedition_rewards), 0, "Повторная загрузка не дублирует награду")
+
+// Проверяем настоящий спавн на клетках, а не повторяем расчёт генератора в тесте.
+/datum/unit_test/economy_ui_treasury/orbital/enemy_budget/Run()
+	var/datum/expedition_difficulty/difficulty = allocate(/datum/expedition_difficulty)
+	difficulty.enemy_counts = list(3, 2, 1, 1)
+	var/datum/generator_settings/settings = allocate(/datum/generator_settings)
+	settings.expedition_diverse_enemies = TRUE
+	settings.expedition_enemy_tiers = list(
+		list(/mob/living/simple_animal/expedition_unit_test = 1, /mob/living/simple_animal/expedition_unit_test/two = 1),
+		list(/mob/living/simple_animal/expedition_unit_test/two = 1),
+		list(/mob/living/simple_animal/expedition_unit_test/three = 1),
+		list(/mob/living/simple_animal/expedition_unit_test/four = 1),
+	)
+	var/list/floors = list()
+	for(var/turf/open/floor/floor in block(run_loc_floor_bottom_left, run_loc_floor_top_right))
+		floors += floor
+	var/datum/orbital_objective/objective = allocate(/datum/orbital_objective)
+	TEST_ASSERT(!difficulty.spawn_enemies(settings, list(floors[1]), objective), "Недостаточно клеток: весь спавн отклоняется")
+	TEST_ASSERT_NULL(objective.spawned_enemy_counts, "Частичный состав не записывается как полный")
+	var/list/first_roll = objective.planned_enemy_counts
+	TEST_ASSERT(difficulty.spawn_enemies(settings, floors, objective), "Настраиваемый состав размещён")
+	TEST_ASSERT_EQUAL(objective.planned_enemy_counts, first_roll, "После отказа состав не перебрасывается")
+	var/list/actual_counts = list(0, 0, 0, 0)
+	var/list/enemies = list()
+	var/list/tier_one_types = list()
+	for(var/turf/open/floor/floor as anything in floors)
+		for(var/mob/living/simple_animal/expedition_unit_test/enemy in floor)
+			enemies += enemy
+			allocated += enemy
+			var/datum/component/expedition_unit_tier/marker = enemy.GetComponent(/datum/component/expedition_unit_tier)
+			if(marker)
+				actual_counts[marker.tier]++
+				if(marker.tier == 1)
+					tier_one_types |= enemy.type
+	TEST_ASSERT_EQUAL(length(enemies), 7, "Размещено ровно семь юнитов")
+	TEST_ASSERT_EQUAL(length(tier_one_types), 2, "Внутри T1 гарантированно представлены оба вида")
+	TEST_ASSERT(!difficulty.spawn_enemies(settings, floors, objective), "Повторная генерация не дублирует отряд")
+	for(var/tier in 1 to 4)
+		TEST_ASSERT_EQUAL(actual_counts[tier], difficulty.enemy_counts[tier], "Точное число T[tier]")
+		TEST_ASSERT_EQUAL(objective.spawned_enemy_counts[tier], actual_counts[tier], "В UI передаётся фактический состав T[tier]")
+	for(var/datum/generator_settings/theme as anything in get_generator_settings_weighted_list())
+		TEST_ASSERT_EQUAL(length(theme.expedition_enemy_tiers), 4, "Тема [theme.type] содержит четыре тира")
+		for(var/list/tier_pool as anything in theme.expedition_enemy_tiers)
+			TEST_ASSERT(length(tier_pool), "Тема [theme.type]: тир не пуст")
+			for(var/enemy_type in tier_pool)
+				TEST_ASSERT(ispath(enemy_type, /mob/living), "Тема [theme.type]: в тире только живые мобы")
+
+// Шипящий сигнал содержит все взрослые касты, кроме императрицы, в родных тирах.
+/datum/unit_test/economy_ui_treasury/orbital/terror_roster/Run()
+	var/datum/generator_settings/abandoned/settings = allocate(/datum/generator_settings/abandoned)
+	var/list/represented_types = list()
+	for(var/tier in 1 to length(settings.expedition_enemy_tiers))
+		var/list/pool = settings.expedition_enemy_tiers[tier]
+		for(var/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/spider_type as anything in pool)
+			TEST_ASSERT_EQUAL(initial(spider_type.spider_tier), tier, "[spider_type]: родной тир")
+			TEST_ASSERT(initial(spider_type.expedition_noghost), "[spider_type]: установлен наследуемый запрет вселения")
+			TEST_ASSERT(!initial(spider_type.ai_playercontrol_allowtype), "[spider_type]: нет гостевого управления")
+			TEST_ASSERT(!ispath(spider_type, /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/queen/empress), "Императрица исключена")
+			var/base_type = text2path(copytext("[spider_type]", 1, -length("/mission_noghost")))
+			represented_types |= base_type
+	for(var/spider_type in subtypesof(/mob/living/simple_animal/hostile/retaliate/poison/terror_spider))
+		if(findtext("[spider_type]", "/mission_noghost") || ispath(spider_type, /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/queen/empress))
+			continue
+		TEST_ASSERT(spider_type in represented_types, "В экспедиции есть [spider_type]")
+	TEST_ASSERT_EQUAL(length(represented_types), 14, "Тринадцать каст и усиленный лекарь")
+	for(var/datum/expedition_difficulty/difficulty as anything in SSorbits.expedition_difficulties)
+		var/list/profile = settings.expedition_compositions[difficulty.level]
+		var/list/chances = profile["chance"]
+		var/list/minimum = profile["min"]
+		var/list/maximum = profile["max"]
+		// Крайние вероятности проверяют обе ветки без зависимости от случайного броска.
+		profile["chance"] = list(0, 0, 0, 0)
+		var/list/none = settings.roll_expedition_composition(difficulty)
+		profile["chance"] = list(100, 100, 100, 100)
+		var/list/full = settings.roll_expedition_composition(difficulty)
+		profile["chance"] = chances
+		for(var/tier in 1 to 4)
+			TEST_ASSERT_EQUAL(none[tier], 0, "Вероятность 0 не создаёт T[tier]")
+			TEST_ASSERT(full[tier] >= minimum[tier] && full[tier] <= maximum[tier], "Численность T[tier] в заданном диапазоне")
+		TEST_ASSERT_EQUAL(chances[4], difficulty.level == 4 ? 5 : 100, "Королева — редкий бросок только на IV")
+		if(difficulty.level < 4)
+			TEST_ASSERT_EQUAL(maximum[4], 0, "На I–III королев нет")
+
+// Запрет сохраняется через кладку и заражение, не зависит от живой матери и текущего z.
+/datum/unit_test/economy_ui_treasury/orbital/terror_noghost
+	var/list/saved_spider_counters
+
+/datum/unit_test/economy_ui_treasury/orbital/terror_noghost/New()
+	. = ..()
+	saved_spider_counters = list(GLOB.ts_count_dead, GLOB.ts_death_last, GLOB.ts_count_alive_station, GLOB.ts_count_alive_awaymission)
+
+/datum/unit_test/economy_ui_treasury/orbital/terror_noghost/Destroy()
+	. = ..()
+	GLOB.ts_count_dead = saved_spider_counters[1]
+	GLOB.ts_death_last = saved_spider_counters[2]
+	GLOB.ts_count_alive_station = saved_spider_counters[3]
+	GLOB.ts_count_alive_awaymission = saved_spider_counters[4]
+	saved_spider_counters = null
+
+/datum/unit_test/economy_ui_treasury/orbital/terror_noghost/Run()
+	var/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/healer/mother = allocate(/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/healer/mission_noghost)
+	var/mob/dead/observer/observer = allocate(/mob/dead/observer)
+	mother.attack_ghost(observer)
+	TEST_ASSERT_NULL(mother.key, "Призрак не занимает стартового паука")
+	mother.DoLayTerrorEggs(/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/knight, 1)
+	var/obj/structure/spider/eggcluster/terror_eggcluster/cluster = locate() in get_turf(mother)
+	TEST_ASSERT_NOTNULL(cluster, "Создана настоящая кладка")
+	allocated += cluster
+	TEST_ASSERT(cluster.expedition_noghost, "Кладка наследует запрет")
+	qdel(mother)
+	cluster.amount_grown = 139
+	cluster.process()
+	var/obj/structure/spider/spiderling/terror_spiderling/spiderling = locate() in run_loc_floor_bottom_left
+	TEST_ASSERT_NOTNULL(spiderling, "Из кладки вылупился паучонок")
+	allocated += spiderling
+	TEST_ASSERT(spiderling.expedition_noghost, "Паучонок наследует запрет без живой матери")
+	spiderling.process()
+	var/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/knight/offspring = locate() in run_loc_floor_bottom_left
+	TEST_ASSERT_NOTNULL(offspring, "Вырос взрослый паук")
+	allocated += offspring
+	TEST_ASSERT(offspring.expedition_noghost && !offspring.ai_playercontrol_allowtype, "Взрослое потомство недоступно призракам")
+	offspring.spider_awaymission = FALSE
+	offspring.attack_ghost(observer)
+	TEST_ASSERT_NULL(offspring.key, "Запрет не зависит от признака гейтвэя")
+	var/mob/living/carbon/human/host = allocate(/mob/living/carbon/human, run_loc_floor_top_right)
+	var/list/defilers_before = offspring.CountSpidersDetailed(FALSE, list(/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/defiler))
+	var/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/defiler/defiler = allocate(/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/defiler/mission_noghost)
+	var/list/defilers_after = offspring.CountSpidersDetailed(FALSE, list(/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/defiler))
+	TEST_ASSERT_EQUAL(defilers_after[/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/defiler], defilers_before[/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/defiler] + 1, "Подтип без гостевого управления учитывается как родная каста")
+	var/datum/ai_behavior/terror_spin_web/web_behavior = allocate(/datum/ai_behavior/terror_spin_web)
+	web_behavior.perform(1, defiler.ai_controller)
+	var/obj/structure/spider/terrorweb/white/web = locate() in get_turf(defiler)
+	TEST_ASSERT_NOTNULL(web, "ИИ осквернителя создал заражающую паутину")
+	allocated += web
+	TEST_ASSERT(web.expedition_noghost, "Паутина ИИ наследует запрет")
+	var/obj/item/organ/body_egg/terror_eggs/infection = new(host)
+	infection.mark_infector(web)
+	TEST_ASSERT(infection.expedition_noghost, "Яйца от паутины наследуют запрет")
+	infection.hatch_egg()
+	var/obj/structure/spider/spiderling/terror_spiderling/infected_spiderling = locate() in get_turf(host)
+	TEST_ASSERT_NOTNULL(infected_spiderling, "Из заражённого вылупился паучонок")
+	allocated += infected_spiderling
+	TEST_ASSERT(infected_spiderling.expedition_noghost, "Заражённое потомство недоступно призракам")
+	infection.mark_infector(offspring)
+	TEST_ASSERT(infection.expedition_noghost, "Укус тоже наследует запрет")
+
+/mob/living/simple_animal/expedition_unit_test
+	wander = FALSE
+	stop_automated_movement = TRUE
+
+/mob/living/simple_animal/expedition_unit_test/two
+
+/mob/living/simple_animal/expedition_unit_test/three
+
+/mob/living/simple_animal/expedition_unit_test/four
 
 /// Казна держит не больше treasury_unowned_accounts_max счетов без владельца; отрицательный лимит в настройках отвергается.
 /datum/unit_test/economy_ui_treasury/unowned_limit

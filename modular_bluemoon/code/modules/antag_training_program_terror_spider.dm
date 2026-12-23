@@ -177,6 +177,13 @@
 
 /// Паучата заражённого носителя достаются сеансу паука, который его заразил.
 /obj/item/organ/body_egg/terror_eggs/proc/mark_infector(atom/movable/infector)
+	// Наследуем запрет вселения и при укусе, и при заражении паутиной экспедиции.
+	if(isterrorspider(infector))
+		var/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/spider = infector
+		expedition_noghost = spider.expedition_noghost
+	else if(istype(infector, /obj/structure/spider/terrorweb))
+		var/obj/structure/spider/terrorweb/web = infector
+		expedition_noghost = web.expedition_noghost
 	var/datum/antag_training_session/session = antag_training_terror_session(infector)
 	if(session)
 		training_infector = WEAKREF(session)

@@ -53,10 +53,20 @@ PROCESSING_SUBSYSTEM_DEF(orbits)
 
 	//Ruin level count
 	var/ruin_levels = 0
+	// Прогресс общий для Авангарда и сбрасывается с началом новой смены.
+	var/expedition_completions = 0
+	var/list/datum/expedition_difficulty/expedition_difficulties = list()
+	var/list/datum/expedition_reward/pending_expedition_rewards = list()
 
 /datum/controller/subsystem/processing/orbits/Initialize(start_timeofday)
 	. = ..()
 	setup_event_list()
+	expedition_difficulties = list(
+		new /datum/expedition_difficulty(),
+		new /datum/expedition_difficulty/medium(),
+		new /datum/expedition_difficulty/hard(),
+		new /datum/expedition_difficulty/extreme(),
+	)
 	//Create the main orbital map.
 	orbital_maps[PRIMARY_ORBITAL_MAP] = new /datum/orbital_map()
 
@@ -111,6 +121,7 @@ PROCESSING_SUBSYSTEM_DEF(orbits)
 	if(current_objective)
 		if(current_objective.check_failed())
 			QDEL_NULL(current_objective)
+			update_objective_computers()
 		else if(!QDELETED(current_objective))
 			//WHITE-STEEL PORT: авто-возврат экспедиционного шаттла с миссии, если вся команда
 			//на руине мертва (обобщено на все типы заданий).
@@ -163,27 +174,40 @@ PROCESSING_SUBSYSTEM_DEF(orbits)
 	if(!chosen)
 		return
 	var/datum/orbital_objective/objective = new chosen()
-	objective.generate_payout()
+	objective.planned_generator = pick_generator_settings()
 	possible_objectives += objective
 	update_objective_computers()
 
-/datum/controller/subsystem/processing/orbits/proc/assign_objective(objective_computer, datum/orbital_objective/objective)
-	if(!possible_objectives.Find(objective))
+/datum/controller/subsystem/processing/orbits/proc/assign_objective(objective_computer, datum/orbital_objective/objective, difficulty_level = 1)
+	if(QDELETED(objective) || !possible_objectives.Find(objective))
 		return "Задание недоступно."
 	if(current_objective)
 		return "Задание уже выбрано и должно быть выполнено."
+	if(!isnum(difficulty_level) || difficulty_level != round(difficulty_level) || difficulty_level < 1 || difficulty_level > length(expedition_difficulties))
+		return "Неизвестная сложность задания."
+	var/datum/expedition_difficulty/difficulty = expedition_difficulties[difficulty_level]
+	if(expedition_completions < difficulty.required_completions)
+		return "Эта сложность ещё не открыта. Требуется успешных экспедиций: [difficulty.required_completions]."
+	objective.difficulty_level = difficulty_level
+	current_objective = objective
+	possible_objectives.Remove(objective)
 	objective.snapshot_expedition_crew()
 	objective.on_assign(objective_computer)
 	objective.generate_attached_beacon()
-	current_objective = objective
-	possible_objectives.Remove(objective)
 	update_objective_computers()
 	return "Задание выбрано, успехов."
 
+/datum/controller/subsystem/processing/orbits/proc/record_expedition_success(datum/orbital_objective/objective)
+	var/datum/expedition_difficulty/difficulty = expedition_difficulties[objective.difficulty_level]
+	pending_expedition_rewards += new /datum/expedition_reward(objective)
+	if(prob(difficulty.bonus_chance))
+		pending_expedition_rewards += new /datum/expedition_reward(objective, TRUE)
+	expedition_completions++
+	priority_announce("Экспедиция «[objective.name]» (сложность [difficulty.title]) успешно завершена. Награда поставлена в очередь бесплатной доставки ближайшим шаттлом снабжения. Успешных экспедиций за смену: [expedition_completions].", "Координационный центр экспедиций")
+
 /datum/controller/subsystem/processing/orbits/proc/update_objective_computers()
 	for(var/obj/machinery/computer/objective/computer as() in GLOB.objective_computers)
-		for(var/M in computer.viewing_mobs)
-			computer.update_static_data(M)
+		computer.update_static_data_for_all_viewers()
 
 /*
  * Returns the base data of what is required for

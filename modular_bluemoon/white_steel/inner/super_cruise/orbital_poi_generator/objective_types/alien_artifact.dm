@@ -1,10 +1,10 @@
 /datum/orbital_objective/artifact
 	name = "Экстракция Артефакта"
+	mission_type = "Извлечение артефакта"
+	target_description = "Найти артефакт и доставить на станцию"
 	var/generated = FALSE
 	//The blackbox required to recover.
 	var/obj/item/alienartifact/objective/linked_artifact
-	min_payout = 35 * CARGO_CRATE_VALUE
-	max_payout = 75 * CARGO_CRATE_VALUE
 
 /datum/orbital_objective/artifact/generate_objective_stuff(turf/chosen_turf)
 	generated = TRUE
@@ -26,7 +26,7 @@
 
 /datum/orbital_objective/artifact/get_text()
 	. = "Аванпост [station_name] - наша исследовательская станция, на которой сейчас находится невероятно мощный артефакт. \
-		Найдите и верните артефакт для получения награды в размере [payout] кредитов."
+		Найдите и верните артефакт на станцию. Награда — ящик снабжения, доставляемый шаттлом карго."
 	if(linked_beacon)
 		. += " Станция находится у маяка [linked_beacon.name]. Вперёд!"
 

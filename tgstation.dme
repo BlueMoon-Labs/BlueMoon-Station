@@ -6272,6 +6272,8 @@
 #include "modular_bluemoon\white_steel\inner\super_cruise\orbital_map_components\orbital_objects\star.dm"
 #include "modular_bluemoon\white_steel\inner\super_cruise\orbital_map_components\orbital_objects\z_linked.dm"
 #include "modular_bluemoon\white_steel\inner\super_cruise\orbital_poi_generator\_orbital_objective.dm"
+#include "modular_bluemoon\white_steel\inner\super_cruise\orbital_poi_generator\expedition_difficulty.dm"
+#include "modular_bluemoon\white_steel\inner\super_cruise\orbital_poi_generator\expedition_rewards.dm"
 #include "modular_bluemoon\white_steel\inner\super_cruise\orbital_poi_generator\objective_computer.dm"
 #include "modular_bluemoon\white_steel\inner\super_cruise\orbital_poi_generator\objective_pinpointer.dm"
 #include "modular_bluemoon\white_steel\inner\super_cruise\orbital_poi_generator\loot\alien_artifact.dm"

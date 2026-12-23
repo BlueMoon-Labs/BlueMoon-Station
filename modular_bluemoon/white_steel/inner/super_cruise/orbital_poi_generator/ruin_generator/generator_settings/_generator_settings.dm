@@ -8,6 +8,38 @@
 	var/structure_damage_prob = 0
 	//WHITE-STEEL PORT: как руина этого генератора подписана как «сигнал» в консоли шаттла.
 	var/signal_name = "Неопознанный сигнал"
+	// Четыре взвешенных списка типов: T1, T2, T3, T4. Вес выбирает вид, но не число юнитов.
+	var/list/expedition_enemy_tiers = list(list(), list(), list(), list())
+	// Источники дополнительных врагов и старые ловушки не должны обходить бюджет миссии.
+	var/list/expedition_excluded_trash = list()
+	// Необязательные составы по сложности: min/max/chance — списки количеств и шансов для T1–T4.
+	var/list/expedition_compositions
+	// Чередовать виды внутри тира, чтобы сначала появились все доступные разновидности.
+	var/expedition_diverse_enemies = FALSE
+
+// Бросок делается один раз при генерации, а фактические количества сохраняет задание.
+/datum/generator_settings/proc/roll_expedition_composition(datum/expedition_difficulty/difficulty)
+	if(!expedition_compositions)
+		return difficulty.enemy_counts.Copy()
+	if(difficulty.level < 1 || difficulty.level > length(expedition_compositions))
+		return null
+	var/list/profile = expedition_compositions[difficulty.level]
+	var/list/minimum = profile["min"]
+	var/list/maximum = profile["max"]
+	var/list/chances = profile["chance"]
+	if(length(minimum) != length(expedition_enemy_tiers) || length(maximum) != length(minimum) || length(chances) != length(minimum))
+		return null
+	var/list/counts = list()
+	for(var/tier in 1 to length(minimum))
+		var/low = minimum[tier]
+		var/high = maximum[tier]
+		var/chance = chances[tier]
+		if(!isnum(low) || !isnum(high) || low < 0 || high < low || low != round(low) || high != round(high))
+			return null
+		if(!isnum(chance) || chance < 0 || chance > 100)
+			return null
+		counts += prob(chance) ? rand(low, high) : 0
+	return counts
 
 //Gets shit to place on floors
 /datum/generator_settings/proc/get_floortrash()

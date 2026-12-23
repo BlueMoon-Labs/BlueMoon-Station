@@ -77,6 +77,10 @@
 	var/sanity = 1000
 
 	var/list/valid_ruin_parts = generator_settings.get_valid_rooms(allowed_flags)
+	if(linked_objective)
+		for(var/datum/map_template/ruin_part/part as anything in valid_ruin_parts.Copy())
+			if(part.has_baked_enemies)
+				valid_ruin_parts -= part
 
 	ruin_event?.pre_spawn(center_z)
 
@@ -305,6 +309,11 @@
 	//Fill with shit
 	var/list/floortrash = generator_settings.get_floortrash()
 	generator_settings.add_rare_salvage(floortrash)
+	var/datum/expedition_difficulty/difficulty
+	var/list/mission_trash
+	if(linked_objective)
+		difficulty = SSorbits.expedition_difficulties[linked_objective.difficulty_level]
+		mission_trash = difficulty.filter_floor_trash(floortrash, generator_settings.expedition_excluded_trash)
 	var/list/directional_walltrash = generator_settings.get_directional_walltrash()
 	var/list/nondirectional_walltrash = generator_settings.get_non_directional_walltrash()
 	var/structure_damage_prob = generator_settings.structure_damage_prob
@@ -327,10 +336,15 @@
 			continue
 		if(prob(floor_break_prob) && istype(T, /turf/open/floor/plasteel))
 			T = T.ScrapeAway()
-		//Spawn floortrash.
-		var/new_floortrash = pickweight(floortrash)
-		if(ispath(new_floortrash))
-			new new_floortrash(T)
+		// У миссий мусор не содержит мобов: точный состав отряда создаётся отдельно.
+		if(difficulty)
+			if(length(mission_trash) && prob(difficulty.trash_spawn_chance))
+				var/trash_type = pickweight(mission_trash)
+				new trash_type(T)
+		else
+			var/new_floortrash = pickweight(floortrash)
+			if(ispath(new_floortrash))
+				new new_floortrash(T)
 		//Check for walls and spawn walltrash
 		for(var/direction in GLOB.cardinals)
 			var/turf/T1 = get_step(T, direction)
@@ -381,6 +395,19 @@
 			var/split_loc = splittext(objective_turf, "_")
 			var/turf/T = locate(text2num(split_loc[1]), text2num(split_loc[2]), center_z)
 			linked_objective.generate_objective_stuff(T)
+
+	if(difficulty)
+		var/list/enemy_turfs = list()
+		for(var/place in floor_turfs)
+			CHECK_TICK
+			var/list/coordinates = splittext(place, "_")
+			var/turf/open/floor/floor = locate(text2num(coordinates[1]), text2num(coordinates[2]), center_z)
+			if(istype(floor) && !isnogenerationturf(floor))
+				enemy_turfs += floor
+		if(!difficulty.spawn_enemies(generator_settings, enemy_turfs, linked_objective))
+			message_admins("Экспедиция #[linked_objective.id]: не удалось разместить заданный состав противников. Контракт отменён без награды.")
+			log_mapping("Ошибка размещения противников экспедиции #[linked_objective.id] на z=[center_z].")
+			linked_objective.remove_objective()
 
 	if(RUIN_PART_DEFAULT & allowed_flags)
 		//Generate research disks

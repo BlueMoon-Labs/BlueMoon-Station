@@ -55,6 +55,7 @@
 	var/eggs_hatched = 0 // num of hatch events completed
 	var/awaymission_checked = FALSE
 	var/awaymission_infection = FALSE // TRUE if infection occurred inside gateway
+	var/expedition_noghost = FALSE
 
 
 /obj/item/organ/body_egg/terror_eggs/on_life()
@@ -98,6 +99,7 @@
 /obj/item/organ/body_egg/terror_eggs/proc/hatch_egg()
 	var/infection_completed = FALSE
 	var/obj/structure/spider/spiderling/terror_spiderling/S = new(get_turf(owner))
+	S.expedition_noghost = expedition_noghost
 	if(!antag_training_terror_claim(owner, S, FALSE, training_infector?.resolve()))
 		return
 	switch(eggs_hatched)

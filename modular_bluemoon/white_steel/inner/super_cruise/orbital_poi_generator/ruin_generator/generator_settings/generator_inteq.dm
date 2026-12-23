@@ -3,6 +3,12 @@
 	floor_break_prob = 8
 	structure_damage_prob = 10
 	signal_name = "Вражеский сигнал"
+	expedition_enemy_tiers = list(
+		list(/mob/living/simple_animal/hostile/inteq/melee = 2, /mob/living/simple_animal/hostile/inteq/melee/sword = 1),
+		list(/mob/living/simple_animal/hostile/inteq/ranged/smg = 2, /mob/living/simple_animal/hostile/inteq/ranged/shotgun = 1),
+		list(/mob/living/simple_animal/hostile/inteq/melee/space = 1, /mob/living/simple_animal/hostile/inteq/ranged/smg/space = 1, /mob/living/simple_animal/hostile/inteq/ranged/shotgun/space = 1),
+		list(/mob/living/simple_animal/hostile/inteq/melee/space/stormtrooper = 1, /mob/living/simple_animal/hostile/inteq/ranged/smg/space/stormtrooper = 1, /mob/living/simple_animal/hostile/inteq/ranged/shotgun/space/stormtrooper = 1),
+	)
 
 /datum/generator_settings/inteq/get_floortrash()
 	. = list(

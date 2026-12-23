@@ -21,6 +21,7 @@
 	var/frustration = 0
 	var/debug_ai_choices = FALSE
 	var/movement_disabled = FALSE
+	var/expedition_noghost = FALSE
 
 /obj/structure/spider/spiderling/terror_spiderling/Initialize(mapload)
 	. = ..()
@@ -89,6 +90,9 @@
 		if(!grow_as)
 			grow_as = pick(/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/knight, /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/lurker, /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/healer, /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/reaper, /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/builder)
 		var/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/S = new grow_as(T)
+		if(expedition_noghost)
+			S.expedition_noghost = TRUE
+			S.ai_playercontrol_allowtype = 0
 		if(!antag_training_terror_claim(src, S, TRUE))
 			qdel(src)
 			return
@@ -191,6 +195,7 @@
 	C.spiderling_number = lay_number
 	C.spider_myqueen = spider_myqueen
 	C.spider_mymother = src
+	C.expedition_noghost = expedition_noghost
 	for(var/atom/movable/the_enemy as anything in enemies)
 		var/datum/weakref/grudge = WEAKREF(the_enemy)
 		if(grudge)
@@ -211,6 +216,7 @@
 	var/spiderling_type = null
 	var/spiderling_number = 1
 	var/list/enemies = list()
+	var/expedition_noghost = FALSE
 
 /obj/structure/spider/eggcluster/terror_eggcluster/Initialize(mapload, lay_type)
 	. = ..()
@@ -258,6 +264,7 @@
 		playsound(src, 'sound/creatures/terrorspiders/eggburst.ogg', 100)
 		for(var/i=0, i<num, i++)
 			var/obj/structure/spider/spiderling/terror_spiderling/S = new /obj/structure/spider/spiderling/terror_spiderling(get_turf(src))
+			S.expedition_noghost = expedition_noghost
 			if(!antag_training_terror_claim(src, S, TRUE))
 				lost++
 				continue

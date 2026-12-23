@@ -1,11 +1,10 @@
 /datum/orbital_objective/recover_blackbox
 	name = "Спасение чёрного ящика"
+	mission_type = "Поиск и доставка"
+	target_description = "Найти чёрный ящик и сдать через терминал контрабанды на станции"
 	var/generated = FALSE
 	//The blackbox required to recover.
 	var/obj/item/blackbox/objective/linked_blackbox
-	//Relatively easy mission.
-	min_payout = 25 * CARGO_CRATE_VALUE
-	max_payout = 85 * CARGO_CRATE_VALUE
 
 /datum/orbital_objective/recover_blackbox/generate_objective_stuff(turf/chosen_turf)
 	generated = TRUE
@@ -13,7 +12,7 @@
 	linked_blackbox.setup_recover(src)
 
 /datum/orbital_objective/recover_blackbox/get_text()
-	. = "Аванпост [station_name] недавно погрузился во тьму и больше оттуда не поступало сигналов. Отправьтесь туда и найдите чёрный ящик, вознаграждение в [payout] кредитов окупит затраты."
+	. = "Аванпост [station_name] недавно погрузился во тьму и больше не выходит на связь. Найдите чёрный ящик и сдайте его через терминал контрабанды на станции. Награда — ящик снабжения, доставляемый шаттлом карго."
 	if(linked_beacon)
 		. += " Станция находится в точке [linked_beacon.name]. Успехов."
 
@@ -82,8 +81,7 @@
 	if(linked_obj)
 		linked_obj.complete_objective()
 	else
-		parentobj.say("Малоприоритетный предмен обнаружен, выдаём награду в размере 200 кредитов.")
-		new /obj/item/stack/spacecash/c100(get_turf(parent), 2)
+		parentobj.say("Предмет принят. Он не относится к действующему контракту: награда не полагается.")
 	//Fly away
 	var/mutable_appearance/balloon
 	var/mutable_appearance/balloon2

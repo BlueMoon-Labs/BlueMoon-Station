@@ -3,6 +3,19 @@
 	floor_break_prob = 4
 	structure_damage_prob = 20
 	signal_name = "Сигнал улья"
+	expedition_enemy_tiers = list(
+		list(/mob/living/simple_animal/hostile/alien/drone/vanguard = 1),
+		list(/mob/living/simple_animal/hostile/alien/vanguard = 1),
+		list(/mob/living/simple_animal/hostile/alien/sentinel/vanguard = 1),
+		list(/mob/living/simple_animal/hostile/alien/queen/expedition = 1),
+	)
+	expedition_excluded_trash = list(/obj/structure/alien/egg)
+
+/mob/living/simple_animal/hostile/alien/queen/expedition
+	desc = "Бесплодная королева, защищающая остатки улья."
+	loot = list(/obj/effect/gibspawner/xeno)
+	sterile = TRUE
+	plants_off = TRUE
 
 /datum/generator_settings/xeno/get_floortrash()
 	. = list(

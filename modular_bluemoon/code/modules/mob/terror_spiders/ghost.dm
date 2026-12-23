@@ -9,6 +9,11 @@
 	humanize_spider(user)
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/proc/humanize_spider(mob/user)
+	if(QDELETED(user) || !isobserver(user))
+		return
+	if(expedition_noghost)
+		to_chat(user, span_warning("Пауки экспедиции и их потомство недоступны для вселения."))
+		return
 	if(key)//Someone is in it
 		return
 	var/error_on_humanize = ""
@@ -29,10 +34,13 @@
 		return
 	if(error_on_humanize == "")
 		var/spider_ask = alert(humanize_prompt, "Join as Terror Spider?", "Yes", "No")
-		if(spider_ask == "No" || !src || QDELETED(src))
+		if(spider_ask != "Yes" || QDELETED(src))
 			return
 	else
 		to_chat(user, "Cannot inhabit spider: [error_on_humanize]")
+		return
+	// Пока открыто подтверждение, паук мог стать недоступен или наблюдатель сменить тело.
+	if(QDELETED(user) || !isobserver(user) || expedition_noghost || spider_awaymission || !ai_playercontrol_allowtype || degenerate || stat == DEAD)
 		return
 	if(key)
 		to_chat(user, "<span class='notice'>Someone else already took this spider.</span>")

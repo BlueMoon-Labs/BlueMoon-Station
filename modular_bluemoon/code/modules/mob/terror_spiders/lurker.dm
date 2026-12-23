@@ -66,7 +66,8 @@
 			if(T.density == 0)
 				var/obj/structure/spider/terrorweb/W = locate() in T
 				if(!W)
-					new web_type(T)
+					W = new web_type(T)
+					W.expedition_noghost = expedition_noghost
 
 /obj/structure/spider/terrorweb/gray
 	alpha = 80

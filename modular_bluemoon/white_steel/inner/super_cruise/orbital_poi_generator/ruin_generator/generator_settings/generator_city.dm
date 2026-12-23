@@ -3,6 +3,12 @@
 	floor_break_prob = 12
 	structure_damage_prob = 6
 	signal_name = "Сигнал заражения"
+	expedition_enemy_tiers = list(
+		list(/mob/living/simple_animal/hostile/grunt = 1),
+		list(/mob/living/simple_animal/hostile/spider = 1),
+		list(/mob/living/simple_animal/hostile/brute/leaper = 2, /mob/living/simple_animal/hostile/brute = 1),
+		list(/mob/living/simple_animal/hostile/brute/uber = 1),
+	)
 
 /datum/generator_settings/city/get_floortrash()
 	. = list(

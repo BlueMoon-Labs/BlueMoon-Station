@@ -1,12 +1,11 @@
 /datum/orbital_objective/nuclear_bomb
 	name = "Ядерное Правосудие"
+	mission_type = "Уничтожение объекта"
+	target_description = "Добыть диск и уничтожить аванпост выданной боеголовкой"
 	var/generated = FALSE
 	//The blackbox required to recover.
 	var/obj/machinery/nuclearbomb/decomission/nuclear_bomb
 	var/obj/item/disk/nuclear/decommission/nuclear_disk
-	//Relatively easy mission.
-	min_payout = 75 * CARGO_CRATE_VALUE
-	max_payout = 125 * CARGO_CRATE_VALUE
 
 /datum/orbital_objective/nuclear_bomb/generate_objective_stuff(turf/chosen_turf)
 	generated = TRUE

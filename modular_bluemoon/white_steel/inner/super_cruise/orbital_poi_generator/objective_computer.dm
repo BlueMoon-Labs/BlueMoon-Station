@@ -5,7 +5,6 @@
 	icon_keyboard = "tech_key"
 	light_color = LIGHT_COLOR_ORANGE
 	req_access = list( )
-	var/list/viewing_mobs = list()
 
 /obj/machinery/computer/objective/Initialize(mapload, obj/item/circuitboard/C)
 	. = ..()
@@ -23,58 +22,67 @@
 	if(!ui)
 		ui = new(user, src, "Objective")
 		ui.open()
-	viewing_mobs += user
 
-/obj/machinery/computer/objective/ui_close(mob/user, datum/tgui/tgui)
-	viewing_mobs -= user
-
-/// Сколько NT ещё потратит на орбитальные задания в эту смену и сколько оплатит за каждое из них.
 /obj/machinery/computer/objective/ui_data(mob/user)
-	var/list/payable = list()
-	for(var/datum/orbital_objective/objective as anything in SSorbits.possible_objectives + SSorbits.current_objective)
-		if(objective)
-			payable["[objective.id]"] = SSeconomy.orbital_payable(objective.payout)
 	return list(
-		"shift_cap" = SSeconomy.settings.orbital_shift_cap,
-		"shift_left" = SSeconomy.orbital_payout_left(),
-		"overcap_share" = SSeconomy.settings.orbital_overcap_share,
-		"payable" = payable,
+		"completions" = SSorbits.expedition_completions,
+		"pending_rewards" = length(SSorbits.pending_expedition_rewards),
 	)
 
 /obj/machinery/computer/objective/ui_static_data(mob/user)
 	var/list/data = list()
-	data["possible_objectives"] = list()
-	for(var/datum/orbital_objective/objective in SSorbits.possible_objectives)
-		data["possible_objectives"] += list(list(
-			"name" = objective.name,
-			"id" = objective.id,
-			"payout" = objective.payout,
-			"description" = objective.get_text()
+	data["difficulties"] = list()
+	for(var/datum/expedition_difficulty/difficulty as anything in SSorbits.expedition_difficulties)
+		data["difficulties"] += list(list(
+			"level" = difficulty.level,
+			"title" = difficulty.title,
+			"required_completions" = difficulty.required_completions,
+			"enemy_counts" = difficulty.enemy_counts,
+			"reward" = difficulty.reward_description,
+			"bonus_chance" = difficulty.bonus_chance,
 		))
+	data["possible_objectives"] = list()
+	for(var/datum/orbital_objective/objective as anything in SSorbits.possible_objectives)
+		data["possible_objectives"] += list(objective.ui_details())
 	data["selected_objective"] = null
 	if(SSorbits.current_objective)
-		data["selected_objective"] = list(
-			"name" = SSorbits.current_objective.name,
-			"id" = SSorbits.current_objective.id,
-			"payout" = SSorbits.current_objective.payout,
-			"description" = SSorbits.current_objective.get_text()
-		)
+		data["selected_objective"] = SSorbits.current_objective.ui_details()
 	return data
+
+/datum/orbital_objective/proc/ui_details()
+	return list(
+		"name" = name,
+		"id" = id,
+		"mission_type" = mission_type,
+		"difficulty_level" = difficulty_level,
+		"signal_type" = planned_generator?.signal_name || "Неопознанный сигнал",
+		"target_count" = target_count,
+		"target_description" = target_description,
+		"description" = get_text(),
+		"spawned_enemy_counts" = spawned_enemy_counts,
+		"enemy_profiles" = planned_generator?.expedition_compositions,
+	)
 
 /obj/machinery/computer/objective/ui_act(action, params)
 	. = ..()
 	if(.)
 		return
+	if(!allowed(usr))
+		to_chat(usr, span_warning("Доступ запрещён."))
+		return
 	switch(action)
 		if("assign")
 			var/obj_id = params["id"]
-			for(var/datum/orbital_objective/objective in SSorbits.possible_objectives)
+			var/difficulty_level = params["difficulty"]
+			if(!isnum(obj_id) || !isnum(difficulty_level))
+				return
+			for(var/datum/orbital_objective/objective as anything in SSorbits.possible_objectives)
 				if(objective.id == obj_id)
-					say(SSorbits.assign_objective(src, objective))
-					return
+					say(SSorbits.assign_objective(src, objective, difficulty_level))
+					return TRUE
 		if("remove")
 			if(SSorbits.current_objective)
 				SSorbits.current_objective.remove_objective()
-			return
+			return TRUE
 		else
 			return
