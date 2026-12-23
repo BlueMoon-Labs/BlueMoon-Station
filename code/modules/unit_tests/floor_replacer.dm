@@ -69,6 +69,63 @@
 	target = target.ChangeTurf(/turf/open/floor/engine)
 	TEST_ASSERT(!replacer.replace_floor(target, user), "Усиленный пол нельзя снимать укладчиком")
 	TEST_ASSERT_EQUAL(tiles.get_amount(), 14, "Отказ не должен расходовать плитку")
+	target = target.ChangeTurf(/turf/open/floor/plating/dirt)
+	TEST_ASSERT(replacer.replace_floor(target, user), "Укладка на обычный грунт должна работать")
+	TEST_ASSERT_EQUAL(tiles.get_amount(), 12, "Обшивка и покрытие на обычном грунте стоят две плитки")
+	target = locate(target_x, target_y, target_z)
+	TEST_ASSERT(istype(target, /turf/open/floor/plasteel/dark), "На обычном грунте должен появиться выбранный пол")
+	TEST_ASSERT(!replacer.replace_floor(target, user), "Повторная укладка на покрытый грунт не должна тратить плитку")
+	TEST_ASSERT_EQUAL(tiles.get_amount(), 12, "Совпадающий пол на грунте не должен расходовать плитку")
+
+/datum/unit_test/floor_replacer_color
+	var/tile_type = /obj/item/stack/tile/plasteel
+	var/stock_color
+	var/expected_color
+
+/datum/unit_test/floor_replacer_color/Run()
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	var/obj/item/storage/floor_replacer/replacer = allocate(/obj/item/storage/floor_replacer, run_loc_floor_bottom_left)
+	TEST_ASSERT(user.put_in_active_hand(replacer, forced = TRUE), "Не удалось выдать укладчик")
+	var/obj/item/stack/tile/tiles = allocate(tile_type, null, 10)
+	if(stock_color)
+		tiles.add_atom_colour(stock_color, WASHABLE_COLOUR_PRIORITY)
+	TEST_ASSERT(SEND_SIGNAL(replacer, COMSIG_TRY_STORAGE_INSERT, tiles, null, TRUE), "Не удалось загрузить плитку")
+	var/turf/target = get_step(run_loc_floor_bottom_left, EAST)
+	var/target_x = target.x
+	var/target_y = target.y
+	var/target_z = target.z
+	target = target.ChangeTurf(/turf/open/floor/plating)
+	TEST_ASSERT(replacer.replace_floor(target, user), "Укладка с исходным цветом должна работать")
+	target = locate(target_x, target_y, target_z)
+	TEST_ASSERT_EQUAL(target.atom_colours?[FIXED_COLOUR_PRIORITY], expected_color, "Пол должен получать исходный цвет покрытия")
+	TEST_ASSERT(!replacer.replace_floor(target, user), "Совпадающий исходный цвет не должен вызывать замену пола")
+	TEST_ASSERT_EQUAL(tiles.get_amount(), 9, "Совпадающее покрытие не должно расходовать плитку")
+	replacer.tile_color = "#52B4E9"
+	TEST_ASSERT(replacer.replace_floor(target, user), "Пользовательский цвет должен применяться к покрытию")
+	target = locate(target_x, target_y, target_z)
+	TEST_ASSERT_EQUAL(target.atom_colours?[FIXED_COLOUR_PRIORITY], "#52B4E9", "Пол должен получать пользовательский цвет")
+	TEST_ASSERT(!replacer.replace_floor(target, user), "Совпадающий пользовательский цвет не должен вызывать замену пола")
+	TEST_ASSERT_EQUAL(tiles.get_amount(), 8, "Окрашивание должно расходовать ровно одну плитку")
+	var/datum/tgui/ui = allocate(/datum/tgui, user, replacer, "FloorReplacer")
+	ui.status = UI_INTERACTIVE
+	usr = user
+	var/reset = replacer.ui_act("reset_color", list(), ui)
+	usr = null
+	TEST_ASSERT(reset, "Действие сброса цвета должно выполняться")
+	TEST_ASSERT_NULL(replacer.tile_color, "Сброс должен убирать пользовательский цвет")
+	TEST_ASSERT(replacer.replace_floor(target, user), "После сброса окрашенный пол должен заменяться")
+	target = locate(target_x, target_y, target_z)
+	TEST_ASSERT_EQUAL(target.atom_colours?[FIXED_COLOUR_PRIORITY], expected_color, "После сброса должен восстанавливаться исходный цвет покрытия")
+	TEST_ASSERT(!replacer.replace_floor(target, user), "Повторная укладка после сброса не должна менять пол")
+	TEST_ASSERT_EQUAL(tiles.get_amount(), 7, "Восстановление исходного цвета должно расходовать ровно одну плитку")
+
+/datum/unit_test/floor_replacer_color/painted_stock
+	stock_color = "#EFB341"
+	expected_color = "#EFB341"
+
+/datum/unit_test/floor_replacer_color/colored_type
+	tile_type = /obj/item/stack/tile/fairygrass/red
+	expected_color = "#FF3333"
 
 /datum/unit_test/floor_replacer_decals/Run()
 	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)

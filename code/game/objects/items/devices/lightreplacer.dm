@@ -656,6 +656,8 @@
 	var/turf/new_floor_type = initial(style.turf_type)
 	if(initial(style.is_cyborg) || !ispath(new_floor_type, /turf/open/floor) || initial(new_floor_type.turf_height) <= -TURF_HEIGHT_BLOCK_THRESHOLD)
 		return FALSE
+	// Штатная укладка переносит краску плитки, иначе сохраняет исходный цвет типа пола.
+	var/expected_color = tile_color || tiles.atom_colours?[WASHABLE_COLOUR_PRIORITY] || initial(new_floor_type.color)
 	var/target_x = target.x
 	var/target_y = target.y
 	var/target_z = target.z
@@ -670,7 +672,7 @@
 			return FALSE
 		needs_plating = TRUE
 	else if(istype(floor))
-		if(floor.type == new_floor_type && !floor.broken && !floor.burnt && floor.dir == lay_direction && (!tile_color || floor.atom_colours?[FIXED_COLOUR_PRIORITY] == tile_color))
+		if(floor.type == new_floor_type && !floor.broken && !floor.burnt && floor.dir == lay_direction && floor.atom_colours?[FIXED_COLOUR_PRIORITY] == expected_color)
 			if(selected_decal == "none")
 				return FALSE
 			var/list/existing_decals = list()
@@ -679,7 +681,7 @@
 				if(decal[2] == 'icons/turf/decals.dmi' && decal[3] == selected_decal && decal[4] == lay_direction && decal[6] == decal_color)
 					return FALSE
 		var/base_floor_type = islist(floor.baseturfs) ? floor.baseturfs[length(floor.baseturfs)] : floor.baseturfs
-		if(istype(floor, /turf/open/floor/plating/asteroid) || (istype(floor, /turf/open/floor/grass) && !ispath(base_floor_type, /turf/open/floor/plating)))
+		if(istype(floor, /turf/open/floor/plating/asteroid) || istype(floor, /turf/open/floor/plating/dirt) || (istype(floor, /turf/open/floor/grass) && !ispath(base_floor_type, /turf/open/floor/plating)))
 			needs_plating = TRUE
 		else if(istype(floor, /turf/open/floor/plating))
 			plating = floor
