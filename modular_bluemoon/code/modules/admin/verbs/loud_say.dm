@@ -11,7 +11,7 @@
 		if(prefs.tgui_input_verbs)
 			message = tgui_input_text(src, "", "Loud Asay", "", MAX_MESSAGE_LEN, encode = TRUE)
 		else
-			message = stripped_input(mob, "", "Loud Asay")
+			message = stripped_input(mob, "", "Loud Asay", strict_byond = TRUE)
 	if(!message)
 		return
 	if(!action_holder?.can_continue_admin_action(src, 0) || !mob)

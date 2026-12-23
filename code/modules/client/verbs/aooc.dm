@@ -24,7 +24,7 @@ GLOBAL_VAR_INIT(normal_aooc_colour, "#ce254f")
 	if(prefs.tgui_input_verbs)
 		message = tgui_input_text(src, "", "AOOC", "", MAX_MESSAGE_LEN, encode = TRUE)
 	else
-		message = stripped_input(mob, "", "AOOC")
+		message = stripped_input(mob, "", "AOOC", strict_byond = TRUE)
 
 	if(QDELETED(src) || !length(message))
 		return
