@@ -22,5 +22,14 @@
 		user.death(TRUE)
 	if(!was_lying)
 		user.gib_animation()
+	// qdel удаляет всё содержимое моба, поэтому до удаления выпускаем проглоченных
+	// и выбрасываем предметы из рук, как это делал прежний gib().
+	var/mob/living/carbon/carbon_user = astype(user, /mob/living/carbon)
+	if(carbon_user)
+		var/atom/drop_target = carbon_user.drop_location()
+		for(var/atom/movable/swallowed as anything in carbon_user.stomach_contents.Copy())
+			carbon_user.remove_from_stomach(swallowed)
+			swallowed.forceMove(drop_target)
+	user.drop_all_held_items()
 	qdel(user)
 	return TRUE
