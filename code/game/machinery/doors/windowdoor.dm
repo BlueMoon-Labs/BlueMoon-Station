@@ -418,13 +418,28 @@
 	try_to_activate_door(user)
 
 /obj/machinery/door/window/try_to_crowbar(obj/item/I, mob/user)
+	if(operating)
+		return
 	if(!hasPower())
 		if(density)
 			open(2)
 		else
 			close(2)
-	else
-		to_chat(user, "<span class='warning'>The door's motors resist your efforts to force it!</span>")
+		return
+	if(!I?.can_force_powered || I.tool_behaviour != TOOL_CROWBAR)
+		to_chat(user, span_warning("Моторы двери не дают вам сдвинуть её с места!"))
+		return
+	if(!density || !user || (src in user.do_afters))
+		return
+	to_chat(user, span_notice("Вы начинаете вскрывать [src] с помощью [I]..."))
+	playsound(src, 'sound/machines/airlock_alien_prying.ogg', 100, TRUE)
+	if(!do_after(user, 5 SECONDS, target = src))
+		return
+	if(QDELETED(src) || QDELETED(I) || operating || !density)
+		return
+	if(I.tool_behaviour != TOOL_CROWBAR || !I.can_force_powered)
+		return
+	open(2)
 
 /obj/machinery/door/window/do_animate(animation, from_bump = FALSE)
 	switch(animation)
