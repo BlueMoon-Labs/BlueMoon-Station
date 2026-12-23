@@ -431,13 +431,22 @@
 		return
 	if(!density || !user || (src in user.do_afters))
 		return
+	var/datum/callback/extra_checks
+	if(istype(I, /obj/item/mecha_parts/mecha_equipment/medical/rescue_jaw))
+		var/obj/item/mecha_parts/mecha_equipment/medical/rescue_jaw/jaws = I
+		// Пилот не меняет loc при движении меха, поэтому отслеживаем шасси и захват.
+		extra_checks = CALLBACK(jaws, TYPE_PROC_REF(/obj/item/mecha_parts/mecha_equipment/medical/rescue_jaw, rescue_checks), user, src, get_turf(jaws.chassis))
+		if(!extra_checks.Invoke())
+			return
 	to_chat(user, span_notice("Вы начинаете вскрывать [src] с помощью [I]..."))
 	playsound(src, 'sound/machines/airlock_alien_prying.ogg', 100, TRUE)
-	if(!do_after(user, 5 SECONDS, target = src))
+	if(!do_after(user, 5 SECONDS, target = src, extra_checks = extra_checks))
 		return
 	if(QDELETED(src) || QDELETED(I) || operating || !density)
 		return
 	if(I.tool_behaviour != TOOL_CROWBAR || !I.can_force_powered)
+		return
+	if(extra_checks && !extra_checks.Invoke())
 		return
 	open(2)
 
