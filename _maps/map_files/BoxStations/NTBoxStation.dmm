@@ -57892,8 +57892,8 @@
 /obj/structure/disposalpipe/segment{
 	dir = 5
 	},
-/obj/item/banner/catcrin{
-	anchored = 1
+/obj/item/toy/plush/mothplushie{
+	pixel_y = -6
 	},
 /turf/open/floor/plating,
 /area/maintenance/disposal)
