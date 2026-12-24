@@ -322,29 +322,60 @@ GLOBAL_LIST_EMPTY(explosions)
 	var/explosion_tick_batch = 0
 	var/affTurfLen = length(affected_turfs)
 	var/expBlockLen = length(cached_exp_block)
+	var/list/rust_explosion_data
+	if(rustg_has_bluemoon_extensions())
+		var/list/explosion_request_turfs = list()
+		if(reactionary)
+			while(length(cached_exp_block) < length(affected_turfs) && running)
+				stoplag()
+		EX_PREPROCESS_EXIT_CHECK
+		for(var/turf/requested_turf as anything in affected_turfs)
+			explosion_request_turfs += list(list(
+				"x" = requested_turf.x,
+				"y" = requested_turf.y,
+				"block" = reactionary ? (isnull(cached_exp_block[requested_turf]) ? 0 : cached_exp_block[requested_turf]) : 0,
+			))
+		var/list/explosion_request = list(
+			"x" = x0,
+			"y" = y0,
+			"devastation" = devastation_range,
+			"heavy" = heavy_impact_range,
+			"light" = light_impact_range,
+			"flame" = flame_range,
+			"reactionary" = reactionary,
+			"turfs" = explosion_request_turfs,
+		)
+		rust_explosion_data = json_decode(rustg_explosion_prepare(json_encode(explosion_request)))
+		if(!islist(rust_explosion_data) || length(rust_explosion_data) != length(explosion_request_turfs))
+			rust_explosion_data = null
 	for(var/TI in affected_turfs)
 		var/turf/T = TI
 		++iteration
-		var/init_dist = cheap_hypotenuse(T.x, T.y, x0, y0)
-		var/dist = init_dist
-
-		if(reactionary)
-			var/turf/Trajectory = T
-			while(Trajectory != epicenter)
-				Trajectory = get_step_towards(Trajectory, epicenter)
-				dist += cached_exp_block[Trajectory]
-
-		var/flame_dist = dist < flame_range
-		var/throw_dist = dist
-
-		if(dist < devastation_range)
-			dist = EXPLODE_DEVASTATE
-		else if(dist < heavy_impact_range)
-			dist = EXPLODE_HEAVY
-		else if(dist < light_impact_range)
-			dist = EXPLODE_LIGHT
+		var/list/calculated_explosion = rust_explosion_data?[iteration]
+		var/dist
+		var/flame_dist
+		var/throw_dist
+		if(calculated_explosion)
+			dist = calculated_explosion["level"]
+			flame_dist = calculated_explosion["flame"]
+			throw_dist = calculated_explosion["distance"]
 		else
-			dist = EXPLODE_NONE
+			var/init_dist = cheap_hypotenuse(T.x, T.y, x0, y0)
+			throw_dist = init_dist
+			if(reactionary)
+				var/turf/trajectory = T
+				while(trajectory != epicenter)
+					trajectory = get_step_towards(trajectory, epicenter)
+					throw_dist += cached_exp_block[trajectory]
+			flame_dist = throw_dist < flame_range
+			if(throw_dist < devastation_range)
+				dist = EXPLODE_DEVASTATE
+			else if(throw_dist < heavy_impact_range)
+				dist = EXPLODE_HEAVY
+			else if(throw_dist < light_impact_range)
+				dist = EXPLODE_LIGHT
+			else
+				dist = EXPLODE_NONE
 
 		//------- EX_ACT AND TURF FIRES -------
 
@@ -430,7 +461,7 @@ GLOBAL_LIST_EMPTY(explosions)
 				affTurfLen = length(affected_turfs)
 				expBlockLen = length(cached_exp_block)
 
-			var/circumference = (PI * (init_dist + 4) * 2) //+4 to radius to prevent shit gaps
+			var/circumference = (PI * (cheap_hypotenuse(T.x, T.y, x0, y0) + 4) * 2) //+4 to radius to prevent shit gaps
 			if(exploded_this_tick.len > circumference)	//only do this every revolution
 				for(var/Unexplode in exploded_this_tick)
 					var/turf/UnexplodeT = Unexplode

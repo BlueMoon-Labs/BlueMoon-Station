@@ -3,6 +3,7 @@ set -euo pipefail
 
 source dependencies.sh
 
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 mkdir -p ~/.byond/bin
 build_dir="$(mktemp -d)"
 trap 'rm -rf "$build_dir"' EXIT
@@ -17,6 +18,8 @@ if [[ "$actual_commit" != "$RUST_G_COMMIT" ]]; then
 	echo "::error::rust-g $RUST_G_VERSION points to $actual_commit, expected $RUST_G_COMMIT (dependencies.sh)."
 	exit 1
 fi
+git -C "$build_dir/rust-g" apply --check "$repo_root/tools/rust_g/explosion.patch"
+git -C "$build_dir/rust-g" apply "$repo_root/tools/rust_g/explosion.patch"
 rustup toolchain install "$RUST_G_TOOLCHAIN_VERSION" --profile minimal
 rustup target add i686-unknown-linux-gnu --toolchain "$RUST_G_TOOLCHAIN_VERSION"
 cd "$build_dir/rust-g"
