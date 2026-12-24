@@ -1,6 +1,25 @@
 GLOBAL_VAR_INIT(AOOC_COLOR, null)//If this is null, use the CSS for OOC. Otherwise, use a custom colour.
 GLOBAL_VAR_INIT(normal_aooc_colour, "#ce254f")
 
+/// Клиенты с доступом к AOOC: реальные антагонисты, админы и наблюдатели; мягкие гост-роли исключены.
+/proc/get_aooc_clients()
+	var/list/antaglisting = list()
+
+	for(var/datum/mind/M in get_antag_minds(/datum/antagonist))
+		if(!M.check_antag_is_antagonist())
+			continue
+		if(!M.current || !M.current.client || isnewplayer(M.current))
+			continue
+		antaglisting |= M.current.client
+
+	for(var/mob/M in GLOB.player_list)
+		if(!M.client || istype(M, /mob/dead/new_player))
+			continue
+		if(M.client.holder || (M.stat == DEAD && !M.mind?.is_ghost_role()))
+			antaglisting |= M.client
+
+	return antaglisting
+
 /client/verb/aooc()
 	set name = "AOOC"
 	set desc = "An OOC channel exclusive to antagonists."
@@ -36,8 +55,10 @@ GLOBAL_VAR_INIT(normal_aooc_colour, "#ce254f")
 		if(prefs.muted & MUTE_OOC)
 			to_chat(src, "<span class='danger'>You cannot use AOOC (muted).</span>")
 			return
-		if(!is_special_character(mob))
-			to_chat(usr, "<span class='danger'>You aren't an antagonist!</span>")
+		// Мягкие гост-роли (госткафе, отель и т.п.) не считаются антагонистами и не должны писать в AOOC
+		if(!is_special_character(mob) || !mob.mind?.check_antag_is_antagonist())
+			to_chat(usr, span_danger("Вы не являетесь антагонистом!"))
+			return
 		if(handle_spam_prevention(message,MUTE_OOC))
 			return
 		if(findtext(message, "byond://"))
@@ -75,18 +96,7 @@ GLOBAL_VAR_INIT(normal_aooc_colour, "#ce254f")
 			keyname = "<font color='[prefs.aooccolor && (prefs.custom_colors & CUSTOM_AOOC) ? prefs.aooccolor : GLOB.normal_aooc_colour]'>[sheet?.icon_tag("member-aooc")][keyname]</font>"
 	//The linkify span classes and linkify=TRUE below make ooc text get clickable chat href links if you pass in something resembling a url
 
-	var/antaglisting = list()
-
-	for(var/datum/mind/M in get_antag_minds(/datum/antagonist))
-		if(!M.current || !M.current.client || isnewplayer(M.current))
-			continue
-		antaglisting |= M.current.client
-
-	for(var/mob/M in GLOB.player_list)
-		if(M.client && (M.stat == DEAD || M.client.holder) && !istype(M, /mob/dead/new_player))
-			antaglisting |= M.client
-
-	for(var/client/C in antaglisting)
+	for(var/client/C in get_aooc_clients())
 		if(!C || !istype(C))
 			continue
 		if(holder)
@@ -130,18 +140,8 @@ GLOBAL_VAR_INIT(normal_aooc_colour, "#ce254f")
 	else //otherwise just toggle it
 		GLOB.aooc_allowed = !GLOB.aooc_allowed
 
-	var/antaglisting = list()	//Only those who have access to AOOC need to know if it's enabled or not.
-
-	for(var/datum/mind/M in get_antag_minds(/datum/antagonist))
-		if(!M.current || !M.current.client || isnewplayer(M.current))
-			continue
-		antaglisting |= M.current.client
-
-	for(var/mob/M in GLOB.player_list)
-		if(M.client && (M.stat == DEAD || M.client.holder || is_special_character(M)))
-			antaglisting |= M.client
-
-	for(var/client/C in antaglisting)
+	// Только клиенты с доступом к AOOC узнают о включении или отключении канала
+	for(var/client/C in get_aooc_clients())
 		if(!C || !istype(C))
 			continue
 		to_chat(C, "<B>The Antagonist OOC channel has been [GLOB.aooc_allowed ? "enabled. If you're an antagonist, you can access it through the \"AOOC\" verb." : "disabled"].</B>")
