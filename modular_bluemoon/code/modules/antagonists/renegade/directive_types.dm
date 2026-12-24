@@ -614,10 +614,9 @@ GLOBAL_LIST_EMPTY(renegade_retrieval_directives)
 
 /datum/priority_directive/item_retrieval/proc/pick_template(datum/component/uplink/renegade/uplink)
 	var/rep = uplink ? uplink.reputation : 0
+	// Высокий и критический риски (тиры 300 и 600) открываются только с 600 репутации.
 	var/tier_min = 600
 	if(rep < 600)
-		tier_min = 300
-	if(rep < 300)
 		tier_min = 150
 	if(rep < 150)
 		tier_min = 0
@@ -658,11 +657,10 @@ GLOBAL_LIST_EMPTY(renegade_retrieval_directives)
 	var/datum/component/uplink/renegade/first_uplink = uplinks[1]
 	target_owner_mind = first_uplink.resolve_mind()
 	// Один случайный шаблон мог отсутствовать на этой карте: перебираем все доступные по репутации.
+	// Высокий и критический риски (тиры 300 и 600) открываются только с 600 репутации.
 	var/rep = first_uplink ? first_uplink.reputation : 0
 	var/tier_min = 600
 	if(rep < 600)
-		tier_min = 300
-	if(rep < 300)
 		tier_min = 150
 	if(rep < 150)
 		tier_min = 0
