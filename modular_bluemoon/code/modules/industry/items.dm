@@ -1046,6 +1046,10 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 	armor = list(MELEE = 20, BULLET = 20, LASER = 20, ENERGY = 15, BOMB = 10, BIO = 10, RAD = 10, FIRE = 15, ACID = 20)
 	siemens_coefficient = 0.2
 	resistance_flags = FIRE_PROOF
+	cold_protection = HANDS
+	heat_protection = HANDS
+	min_cold_protection_temperature = GLOVES_MIN_TEMP_PROTECT
+	max_heat_protection_temperature = GLOVES_MAX_TEMP_PROTECT
 	var/forge_base_name = "monolithic gloves"
 	var/tackler_enabled = FALSE
 	var/tackle_stam_cost = 25
@@ -1125,7 +1129,7 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 	forge_base_name = "crusader gauntlets"
 	icon = 'icons/obj/clothing/gloves.dmi'
 	icon_state = "crusader"
-	item_state = "epaulettes"
+	item_state = "crusader"
 	mob_overlay_icon = 'icons/mob/clothing/hands.dmi'
 	armor = list(MELEE = 30, BULLET = 30, LASER = 25, ENERGY = 20, BOMB = 20, BIO = 10, RAD = 10, FIRE = 30, ACID = 30)
 	resistance_flags = FIRE_PROOF
@@ -1136,7 +1140,7 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 	forge_base_name = "knight gauntlets"
 	icon = 'modular_bluemoon/icons/obj/clothing/gloves.dmi'
 	icon_state = "knight_gloves"
-	item_state = "epaulettes"
+	item_state = "knight_gloves"
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hands.dmi'
 	armor = list(MELEE = 25, BULLET = 25, LASER = 20, ENERGY = 15, BOMB = 15, BIO = 10, RAD = 10, FIRE = 20, ACID = 20)
 
@@ -1149,6 +1153,11 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/forge_armor_worn.dmi'
 	armor = list(MELEE = 20, BULLET = 20, LASER = 20, ENERGY = 15, BOMB = 10, BIO = 10, RAD = 10, FIRE = 15, ACID = 20)
 	resistance_flags = FIRE_PROOF
+	clothing_flags = NOSLIP
+	cold_protection = FEET
+	heat_protection = FEET
+	min_cold_protection_temperature = SHOES_MIN_TEMP_PROTECT
+	max_heat_protection_temperature = SHOES_MAX_TEMP_PROTECT
 	slowdown = SHOES_SLOWDOWN + 0.2
 	var/forge_base_name = "monolithic boots"
 	var/bhop_enabled = FALSE
@@ -1198,7 +1207,7 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 	forge_base_name = "crusader sabatons"
 	icon = 'icons/obj/clothing/shoes.dmi'
 	icon_state = "crusader"
-	item_state = "shoes"
+	item_state = "crusader"
 	mob_overlay_icon = 'icons/mob/clothing/feet.dmi'
 	armor = list(MELEE = 30, BULLET = 30, LASER = 25, ENERGY = 20, BOMB = 20, BIO = 10, RAD = 10, FIRE = 30, ACID = 30)
 	resistance_flags = FIRE_PROOF
@@ -1210,7 +1219,7 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 	forge_base_name = "knight sabatons"
 	icon = 'icons/obj/clothing/shoes.dmi'
 	icon_state = "crusader"
-	item_state = "shoes"
+	item_state = "crusader"
 	mob_overlay_icon = 'icons/mob/clothing/feet.dmi'
 	armor = list(MELEE = 25, BULLET = 25, LASER = 20, ENERGY = 15, BOMB = 15, BIO = 10, RAD = 10, FIRE = 20, ACID = 20)
 	slowdown = SHOES_SLOWDOWN + 0.2
