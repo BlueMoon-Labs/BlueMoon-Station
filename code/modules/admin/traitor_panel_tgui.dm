@@ -225,6 +225,9 @@
 			var/new_role = tgui_input_list(usr, "Select new role", "Assigned role", get_all_jobs())
 			if(new_role)
 				target_mind.assigned_role = new_role
+				target_mind.dismissed_role = null
+				target_mind.dismissed_role_rehire_blocked = FALSE
+				target_mind.employment_version++
 
 		if("give_uplink")
 			if(!target_mind.equip_traitor())
