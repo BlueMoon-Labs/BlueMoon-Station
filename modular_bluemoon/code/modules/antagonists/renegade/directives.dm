@@ -324,6 +324,21 @@ SUBSYSTEM_DEF(directives)
 			player_minds += player_mind
 	return player_minds
 
+/datum/controller/subsystem/directives/proc/give_personal_batch(datum/component/uplink/renegade/uplink, amount)
+	if(QDELETED(uplink) || !(uplink.directive_flags & DIRECTIVE_FLAG_PERSONAL))
+		return 0
+	var/datum/mind/agent = uplink.resolve_mind()
+	if(!agent?.current || agent.current.stat == DEAD || !agent.has_antag_datum(/datum/antagonist/renegade))
+		return 0
+	var/available = min(amount, RENEGADE_MAX_ACTIVE_DIRECTIVES - count_active_directives_for_uplink(uplink))
+	if(available <= 0)
+		return 0
+	var/list/player_minds = get_station_minds()
+	var/granted = 0
+	while(granted < available && give_personal_objective(player_minds, uplink))
+		granted++
+	return granted
+
 /// Выдача персональных директив готовым аплинкам.
 /datum/controller/subsystem/directives/proc/check_personal_directives(list/player_minds = null)
 	for(var/datum/component/uplink/renegade/uplink in GLOB.uplinks)

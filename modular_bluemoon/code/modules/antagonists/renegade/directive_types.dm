@@ -657,11 +657,27 @@ GLOBAL_LIST_EMPTY(renegade_retrieval_directives)
 		return
 	var/datum/component/uplink/renegade/first_uplink = uplinks[1]
 	target_owner_mind = first_uplink.resolve_mind()
-	var/list/template = pick_template(first_uplink)
-	if(!template)
-		reject()
-		return
-	var/obj/item/target = find_item_instance(first_uplink, template["item"])
+	// Один случайный шаблон мог отсутствовать на этой карте: перебираем все доступные по репутации.
+	var/rep = first_uplink ? first_uplink.reputation : 0
+	var/tier_min = 600
+	if(rep < 600)
+		tier_min = 300
+	if(rep < 300)
+		tier_min = 150
+	if(rep < 150)
+		tier_min = 0
+	var/list/candidates = list()
+	for(var/list/template as anything in retrieval_templates)
+		if((template["min_rep"] || 0) <= tier_min)
+			candidates += list(template)
+	shuffle_inplace(candidates)
+	var/list/template
+	var/obj/item/target
+	while(length(candidates))
+		template = pick_n_take(candidates)
+		target = find_item_instance(first_uplink, template["item"])
+		if(target)
+			break
 	if(!target)
 		reject()
 		return

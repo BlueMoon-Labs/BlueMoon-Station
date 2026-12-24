@@ -51,6 +51,8 @@
 	forge_renegade_objectives()
 	equip_renegade(silent)
 	uplink = get_renegade_uplink_for_mind(owner)
+	if(uplink && !uplink.has_received_first_directive)
+		SSdirectives.give_personal_batch(uplink, rand(1, RENEGADE_MAX_ACTIVE_DIRECTIVES))
 	check_ability_unlocks()
 	if(SSticker.mode)
 		SSticker.mode.traitors += owner
