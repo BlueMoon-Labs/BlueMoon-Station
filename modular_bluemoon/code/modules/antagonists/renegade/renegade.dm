@@ -293,6 +293,14 @@
 	var/mob/living/mob = mob_override || owner.current
 	if(!mob)
 		return
+	// Антага могли выдать разуму без человеческого тела (админская выдача призраку):
+	// тогда equip_renegade в on_gain молча вышел. Довыдаём имплант на первом живом теле.
+	if(!uplink || QDELETED(uplink))
+		uplink = get_renegade_uplink_for_mind(owner)
+	if(!uplink && ishuman(mob))
+		equip_renegade(silent)
+		if(uplink && !uplink.has_received_first_directive)
+			SSdirectives.give_personal_batch(uplink, rand(1, RENEGADE_MAX_ACTIVE_DIRECTIVES))
 	var/datum/atom_hud/antag/traitorhud = GLOB.huds[ANTAG_HUD_TRAITOR]
 	if(traitorhud)
 		traitorhud.join_hud(mob)
