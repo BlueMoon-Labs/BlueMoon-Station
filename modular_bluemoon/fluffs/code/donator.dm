@@ -2757,7 +2757,7 @@
 
 /datum/gear/donator/bm/melatonin_earrings
 	name = "Silver’s Steel Hoop Earrings."
-	slot = ITEM_SLOT_ACCESSORY
+	slot = ITEM_SLOT_EARS_RIGHT
 	path = /obj/item/clothing/ears/earring/melatonin
 	ckeywhitelist = list("melatonin1")
 
