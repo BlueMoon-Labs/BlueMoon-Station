@@ -160,12 +160,14 @@ GLOBAL_LIST_INIT(forge_recipes, init_forge_recipes())
 		. += "Очистка слитков: [purity_needed]/[FORGE_PURITY_MAX]"
 	cached_requirements = .
 
-/datum/forge_recipe/proc/tech_unlocked()
+/datum/forge_recipe/proc/tech_unlocked(datum/techweb/techweb)
 	if(!tech_required)
 		return TRUE
-	if(!SSresearch?.science_tech)
+	if(!techweb)
+		techweb = SSresearch?.science_tech
+	if(!techweb)
 		return FALSE
-	return SSresearch.science_tech.isNodeResearchedID(tech_required)
+	return techweb.isNodeResearchedID(tech_required)
 
 /datum/forge_recipe/proc/get_purity_required()
 	if(purity_required)

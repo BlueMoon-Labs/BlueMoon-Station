@@ -31,7 +31,7 @@
 				scanner.range = 2
 				scanner.cooldown = 50
 		scanner.name = "[forge_quality_item_name(q)] [material.item_prefix] prospector's pickaxe"
-		scanner.desc = "Кованый шахтёрский инструмент из [material.genitive]. Качество: [forge_quality_name(q)]. Радиус сканирования: [scanner.range], задержка: [round(scanner.cooldown / 10, 0.1)] с."
+		scanner.desc = "Кованый инструмент из [material.genitive]. Качество: [forge_quality_name(q)]. Радиус: [scanner.range], задержка: [round(scanner.cooldown / 10, 0.1)] с."
 		return TRUE
 
 	if(istype(product, /obj/item/melee/baton/stunsword/smithed))
@@ -49,7 +49,7 @@
 		sheath.set_custom_materials(forge_materials)
 		sheath.add_atom_colour(material.color, FIXED_COLOUR_PRIORITY)
 		sheath.name = "[forge_quality_item_name(q)] [material.item_prefix] sword sheath"
-		sheath.desc = "Универсальные ножны из [material.genitive] для мечей. Качество: [forge_quality_name(q)]."
+		sheath.desc = "Универсальные ножны из [material.genitive]. Качество: [forge_quality_name(q)]."
 		return TRUE
 
 	if(istype(product, /obj/item/smithing/coiled_sword))

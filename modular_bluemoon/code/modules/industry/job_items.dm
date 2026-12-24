@@ -13,7 +13,8 @@
 	desc = "Длинный рабочий комбинезон кузнеца. Плотная ткань и прочные брюки защищают ноги от жара и искр."
 	icon_state = "blacksmith"
 	item_state = "lb_suit"
-	can_adjust = FALSE
+	mob_overlay_icon = 'icons/mob/clothing/uniform.dmi'
+	anthro_mob_worn_overlay = 'icons/mob/clothing/uniform_digi.dmi'
 
 /obj/item/clothing/suit/apron/blacksmith
 	name = "blacksmith's leather apron"

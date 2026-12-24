@@ -35,6 +35,12 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 		return "rapier"
 	if(istype(I, /obj/item/melee/baton/stunsword))
 		return "stunsword"
+	if(istype(I, /obj/item/melee/forge/katana) || istype(I, /obj/item/melee/smith/twohand/katana) || istype(I, /obj/item/katana) || istype(I, /obj/item/melee/forge/nodachi))
+		return "katana"
+	if(istype(I, /obj/item/melee/forge/wakizashi) || istype(I, /obj/item/melee/smith/wakizashi))
+		return "katana-s"
+	if(istype(I, /obj/item/melee/bokken))
+		return "bokken"
 	return "sabre"
 
 /datum/forge_material/proc/apply_to_weapon(obj/item/melee/forge/weapon, quality)
@@ -70,11 +76,10 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 
 	if(weapon.unique_item)
 		weapon.name = weapon.base_name
-		var/original_desc = initial(weapon.desc)
-		weapon.desc = "[original_desc ? original_desc : weapon.base_name] Материал: [name]. Качество: [forge_quality_name(quality)]."
 	else
 		weapon.name = "[forge_quality_item_name(quality)] [item_prefix] [weapon.base_name]"
-		weapon.desc = "Он сделан из [genitive]. Его качество вы оцениваете как [forge_quality_name(quality)]."
+	var/original_desc = initial(weapon.desc)
+	weapon.desc = original_desc ? original_desc : weapon.base_name
 
 	weapon.update_appearance()
 
@@ -219,26 +224,24 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 	var/ap = max(0, round(weapon.armour_penetration))
 	. = "Урон: <b>[one_hand]</b>"
 	if(two_hand && two_hand != one_hand)
-		. += " одной рукой, <b>[two_hand]</b> двумя"
-	. += ". Пробитие брони: <b>[ap]%</b>."
+		. += "/<b>[two_hand]</b> (двумя)"
+	. += ", пробитие: <b>[ap]%</b>"
 	if(weapon.throwforce > 0)
-		. += " Бросок: <b>[max(1, round(weapon.throwforce))]</b>."
+		. += ", бросок: <b>[max(1, round(weapon.throwforce))]</b>"
+	. += "."
 
 /obj/item/melee/forge/examine(mob/user)
 	. = ..()
 	. += span_notice(forge_weapon_damage_text(src))
 	if(!forge_material)
 		return
-	. += span_notice("Материал: <b>[forge_material.name]</b> (тир [forge_material.tier_label]).")
-	. += span_notice("Качество: <b>[forge_quality_name(quality)]</b>.")
+	. += span_notice("Материал: <b>[forge_material.name]</b> (тир [forge_material.tier_label]), качество: <b>[forge_quality_name(quality)]</b>.")
 	if(forge_affix)
-		. += span_notice("Руна: <b>[forge_affix.name]</b>. [forge_affix.desc]")
-	if(forge_material.desc)
-		. += span_notice(forge_material.desc)
+		. += span_notice("Руна: <b>[forge_affix.name]</b> — [forge_affix.desc]")
 	var/skill = user?.mind ? user.mind.get_skill_level(FORGE_SKILL) : 0
 	var/professional = skill >= 5 || (user?.mind?.assigned_role in list("Captain", "Warden", "Blacksmith"))
 	if(professional)
-		. += span_notice("Проф. оценка: бонус к травмам <b>+[wound_bonus]</b>, без брони <b>+[bare_wound_bonus]</b>.")
+		. += span_notice("Проф. оценка: травмы <b>+[wound_bonus]</b>, без брони <b>+[bare_wound_bonus]</b>.")
 
 /obj/item/melee/forge/Initialize(mapload)
 	. = ..()
@@ -300,9 +303,9 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 	if(material)
 		material.apply_to_weapon(src, clamp(new_quality, FORGE_QUALITY_MIN, FORGE_QUALITY_MAX))
 
-// В виде спереди ножны и клинок за спиной остаются за телом персонажа.
+// Спереди и сбоку ножны и клинок за спиной остаются за телом персонажа.
 /obj/item/melee/forge/get_s_store_overlay_layer(mob/living/carbon/human/wearer)
-	if(wearer?.dir == SOUTH)
+	if(wearer && wearer.dir != NORTH)
 		return BODY_BEHIND_LAYER
 	return ..()
 
@@ -329,7 +332,10 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 /obj/item/melee/forge/get_worn_belt_overlay(icon_file)
 	if(!is_type_in_typecache(src, GLOB.forge_sword_sheath_types))
 		return ..()
-	return mutable_appearance(icon_file, "-[forge_sword_sheath_overlay_state(src)]")
+	var/overlay_state = forge_sword_sheath_overlay_state(src)
+	if(!icon_exists(icon_file, "-[overlay_state]"))
+		overlay_state = "sabre"
+	return mutable_appearance(icon_file, "-[overlay_state]")
 
 
 /proc/forge_is_occult_target(mob/living/victim)
@@ -375,7 +381,7 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 /obj/item/melee/forge/telescopic_spear
 	name = "folded telescopic spear"
 	base_name = "telescopic spear"
-	desc = "Складное копьё с телескопическим древком. Активируйте в руке, чтобы развернуть."
+	desc = "Складное копьё с телескопическим древком."
 	icon = 'modular_bluemoon/icons/obj/smith/forge_weapons.dmi'
 	icon_state = "folded_spear_b"
 	force = 10
@@ -397,7 +403,7 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 
 /obj/item/melee/forge/telescopic_spear/examine(mob/user)
 	. = ..()
-	. += span_notice(extended ? "Развёрнуто: удар по живым целям достаёт на две клетки." : "Сложено. Активируйте в руке, чтобы развернуть.")
+	. += span_notice(extended ? "Развёрнуто: дальность 2 клетки." : "Сложено: используйте в руке, чтобы развернуть.")
 
 /obj/item/melee/forge/telescopic_spear/ranged_attack_chain(mob/user, atom/target, params)
 	if(extended && user && isliving(target) && target.z == user.z && CheckToolReach(user, target, 2))
@@ -446,7 +452,7 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 /obj/item/melee/forge/hammer_axe
 	name = "hammer-axe"
 	base_name = "hammer-axe"
-	icon = 'modular_bluemoon/icons/obj/smith/redmoon_weapons32.dmi'
+	icon = 'modular_bluemoon/icons/obj/smith/forge_weapons48.dmi'
 	icon_state = "axe_b"
 	legacy_state = "legacy_hammer_axe"
 	legacy_icon = 'modular_bluemoon/icons/obj/smith/forge_weapons48.dmi'
@@ -491,11 +497,8 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 
 /obj/item/melee/forge/hammer_axe/examine(mob/user)
 	. = ..()
-	. += span_notice("Скорость инструмента: <b>x[toolspeed]</b> (меньше — быстрее).")
-	if(wielded)
-		. += span_notice("В двух руках: сильный удар, вскрывает шлюзы и ломает окна с решётками.")
-	else
-		. += span_notice("В одной руке бьёт слабо и не вскрывает двери. Возьмите в две руки.")
+	. += span_notice("Скорость: <b>x[toolspeed]</b>.")
+	. += span_notice(wielded ? "В двух руках: ломает шлюзы, окна и решётки." : "В одной руке слаб. Возьмите в две руки.")
 
 /obj/item/melee/forge/hammer_axe/on_melee_impact(datum/source, atom/target, mob/living/user)
 	. = ..()
@@ -524,7 +527,7 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 /obj/item/melee/forge/katana
 	name = "forged katana"
 	base_name = "katana"
-	desc = "Изогнутый кованый клинок с длинной рукоятью. Быстрый и хорошо пробивает броню."
+	desc = "Изогнутый кованый клинок. Быстрый, хорошо пробивает броню."
 	icon = 'modular_bluemoon/icons/obj/smith/redmoon_weapons32.dmi'
 	icon_state = "katana"
 	legacy_state = "legacy_forge_katana"
@@ -565,7 +568,7 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 /obj/item/melee/forge/rapier
 	name = "forged rapier"
 	base_name = "rapier"
-	desc = "Тонкий кованый клинок для точных уколов. Почти не встречает брони."
+	desc = "Тонкий кованый клинок с высоким пробитием."
 	icon = 'modular_bluemoon/icons/obj/smith/redmoon_weapons32.dmi'
 	icon_state = "rapier"
 	legacy_state = "legacy_forge_rapier"
@@ -614,7 +617,7 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 /obj/item/melee/forge/scythe
 	name = "forged war scythe"
 	base_name = "war scythe"
-	desc = "Длинная коса с усиленным лезвием. В двух руках оставляет глубокие раны."
+	desc = "Кованая коса с усиленным лезвием."
 	icon = 'modular_bluemoon/icons/obj/weapons/scythe.dmi'
 	icon_state = "scythe_t1"
 	force = 12
@@ -842,7 +845,7 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 /obj/item/melee/forge/molot_maul
 	name = "Molot gravity maul"
 	base_name = "Molot gravity maul"
-	desc = "Кузнечный шедевр: кувалда с осколком суперматерии в сердечнике. Пространство вокруг головы слегка прогибается."
+	desc = "Кувалда с осколком суперматерии; пространство у головы прогибается."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "singularity_hammer0"
 	force = 20
@@ -1239,9 +1242,9 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 
 /obj/item/storage/belt/sabre/forge
 	name = "forged sword sheath"
-	desc = "Универсальные ножны, сшитые и окованные под клинковое оружие. Вмещают мечи вплоть до двуручных; крупное оружие помещается в слот хранения снаряжения."
-	icon_state = "sheath"
-	item_state = "sheath"
+	desc = "Универсальные ножны под клинковое оружие. Вмещают мечи вплоть до двуручных; крупное оружие крепится в слоте хранения брони."
+	icon_state = "rsheath"
+	item_state = "rsheath"
 	w_class = WEIGHT_CLASS_BULKY
 	content_overlays = FALSE
 	onmob_overlays = FALSE
@@ -1267,4 +1270,7 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 /obj/item/storage/belt/sabre/forge/worn_overlays(isinhands, icon_file, used_state, style_flags = NONE)
 	. = ..()
 	if(!isinhands && icon_file && length(contents))
-		. += mutable_appearance(icon_file, "-[forge_sword_sheath_overlay_state(contents[1])]")
+		var/overlay_state = forge_sword_sheath_overlay_state(contents[1])
+		if(!icon_exists(icon_file, "-[overlay_state]"))
+			overlay_state = "sabre"
+		. += mutable_appearance(icon_file, "-[overlay_state]")

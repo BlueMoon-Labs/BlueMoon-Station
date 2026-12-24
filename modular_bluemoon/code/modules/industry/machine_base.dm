@@ -28,6 +28,8 @@
 	var/forge_upgrade_count = 0
 	var/max_forge_upgrades = 3
 	var/next_power_bill = 0
+	var/uses_research_network = FALSE
+	var/datum/techweb/linked_techweb
 
 /obj/machinery/forge_machine/proc/is_forge_busy()
 	return FALSE
@@ -148,6 +150,22 @@
 	last_ui_update = world.time
 	RefreshParts()
 
+/obj/machinery/forge_machine/LateInitialize()
+	. = ..()
+	if(!uses_research_network)
+		return
+	AddComponent(/datum/component/techweb_holder)
+	RegisterSignal(src, COMSIG_ATOM_TECHWEB_CHANGED, PROC_REF(on_techweb_changed))
+	SEND_SIGNAL(src, COMSIG_ATOM_SET_TECHWEB, SSresearch.get_rnd_network_for(src, RND_NETWORK_AUTO))
+
+/obj/machinery/forge_machine/proc/on_techweb_changed(datum/source, datum/techweb/new_web)
+	SIGNAL_HANDLER
+	linked_techweb = new_web
+	SStgui?.update_uis(src)
+
+/obj/machinery/forge_machine/proc/get_forge_techweb()
+	return linked_techweb
+
 /obj/machinery/forge_machine/RefreshParts()
 	. = ..()
 	var/manipulator_rating = 1
@@ -186,6 +204,8 @@
 	QDEL_NULL(gas_contents)
 	stored_stacks.Cut()
 	stored_components.Cut()
+	UnregisterSignal(src, COMSIG_ATOM_TECHWEB_CHANGED)
+	linked_techweb = null
 	return ..()
 
 /obj/machinery/forge_machine/proc/is_component_item(obj/item/I)
@@ -200,6 +220,11 @@
 
 /obj/machinery/forge_machine/examine(mob/user)
 	. = ..()
+	if(uses_research_network)
+		if(linked_techweb)
+			. += span_notice("Исследовательская сеть: <b>[linked_techweb.organization]</b>.")
+		else
+			. += span_warning("Не подключено к исследовательской сети. Подключите мультитулом.")
 	if(forge_upgrade_count)
 		. += span_notice("Кузнечные модули: <b>[forge_upgrade_count]/[max_forge_upgrades]</b>.")
 		. += span_notice("Привод: <b>[upgrade_speed]</b> · Стабилизатор: <b>[upgrade_precision]</b> · Резервуар: <b>[upgrade_capacity]</b> · Нагрев: <b>[upgrade_heating]</b>.")

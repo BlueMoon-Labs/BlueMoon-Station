@@ -66,7 +66,7 @@
 		human_owner.update_inv_hands()
 
 /obj/item/melee/smith/get_s_store_overlay_layer(mob/living/carbon/human/wearer)
-	if(wearer?.dir == SOUTH)
+	if(wearer && wearer.dir != NORTH)
 		return BODY_BEHIND_LAYER
 	return ..()
 
@@ -76,7 +76,7 @@
 /obj/item/melee/smith/Initialize(mapload)
 	. = ..()
 	if(desc == "cringe")
-		desc = "A handmade [name]."
+		desc = "Ручная работа: [name]."
 	if(force < 0)
 		force = 0
 	update_appearance(UPDATE_OVERLAYS)
@@ -91,6 +91,19 @@
 /obj/item/melee/smith/examine(mob/user)
 	. = ..()
 	. += span_notice(forge_weapon_damage_text(src))
+
+/obj/item/melee/smith/get_belt_overlay()
+	if(!is_type_in_typecache(src, GLOB.forge_sword_sheath_types))
+		return ..()
+	return mutable_appearance('icons/obj/clothing/belt_overlays.dmi', forge_sword_sheath_overlay_state(src))
+
+/obj/item/melee/smith/get_worn_belt_overlay(icon_file)
+	if(!is_type_in_typecache(src, GLOB.forge_sword_sheath_types))
+		return ..()
+	var/overlay_state = forge_sword_sheath_overlay_state(src)
+	if(!icon_exists(icon_file, "-[overlay_state]"))
+		overlay_state = "sabre"
+	return mutable_appearance(icon_file, "-[overlay_state]")
 
 
 /obj/item/melee/smith/twohand

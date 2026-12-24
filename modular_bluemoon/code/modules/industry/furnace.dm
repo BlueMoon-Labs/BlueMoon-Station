@@ -4,6 +4,7 @@
 	icon = 'modular_bluemoon/icons/obj/machines/forge_furnace_layers.dmi'
 	icon_state = "off"
 	circuit = /obj/item/circuitboard/machine/forge_furnace
+	uses_research_network = TRUE
 
 	var/selected_recipe_id
 	var/active = FALSE
@@ -234,9 +235,9 @@
 		if(announce)
 			to_chat(user, span_warning("Недостаточно навыка кузнечного дела. Требуется уровень [recipe.skill_required]."))
 		return FALSE
-	if(!recipe.tech_unlocked())
+	if(!recipe.tech_unlocked(get_forge_techweb()))
 		if(announce)
-			to_chat(user, span_warning("РНД ещё не исследовало технологию: [recipe.tech_label || recipe.tech_required]."))
+			to_chat(user, span_warning("Технология ещё не исследована в сети: [recipe.tech_label || recipe.tech_required]."))
 		return FALSE
 
 	for(var/stack_path in recipe.stacks)
@@ -270,8 +271,8 @@
 		return "Машина занята."
 	if(get_forge_user_skill(user) < recipe.skill_required)
 		return "Нужен навык [recipe.skill_required]."
-	if(!recipe.tech_unlocked())
-		return "Нужно исследование РНД: [recipe.tech_label || recipe.tech_required]."
+	if(!recipe.tech_unlocked(get_forge_techweb()))
+		return "Нужно исследование сети: [recipe.tech_label || recipe.tech_required]."
 	for(var/stack_path in recipe.stacks)
 		if(get_stack_amount(stack_path) < recipe.stacks[stack_path])
 			return "Не хватает: [forge_stack_name(stack_path)]."
@@ -638,7 +639,7 @@
 			"available" = recipe_available,
 			"blocked" = recipe_available ? "" : get_blocked_reason(recipe, user),
 			"tech" = recipe.tech_label,
-			"tech_ready" = recipe.tech_unlocked(),
+			"tech_ready" = recipe.tech_unlocked(get_forge_techweb()),
 		))
 	return .
 

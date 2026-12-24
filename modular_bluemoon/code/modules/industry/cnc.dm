@@ -5,6 +5,7 @@
 	icon_state = "Off"
 	bound_width = 64
 	circuit = /obj/item/circuitboard/machine/universal_forge
+	uses_research_network = TRUE
 
 	var/list/loaded_ingots = list()
 	var/max_ingots = 3
@@ -227,10 +228,9 @@
 	var/blueprint_count = 0
 	if(codex)
 		blueprint_count = length(codex.blueprints)
-	var/tech_count = 0
-	if(SSresearch?.science_tech)
-		tech_count = length(SSresearch.science_tech.researched_nodes)
-	var/list/parts = list(user_key, "[blueprint_count]", "[get_forge_user_skill(user)]", "[is_operational()]", "[is_forge_busy()]", "[tech_count]", "[reagents?.total_volume || 0]")
+	var/datum/techweb/forge_web = get_forge_techweb()
+	var/tech_key = forge_web ? "[REF(forge_web)]:[length(forge_web.researched_nodes)]" : "none"
+	var/list/parts = list(user_key, "[blueprint_count]", "[get_forge_user_skill(user)]", "[is_operational()]", "[is_forge_busy()]", tech_key, "[reagents?.total_volume || 0]")
 	if(gas_contents)
 		// Рецепты проверяют моли конкретного газа, поэтому одной суммы молей мало.
 		for(var/gas_id in gas_contents.get_gases())
@@ -247,7 +247,7 @@
 	return parts.Join("|")
 
 /obj/machinery/forge_machine/universal_forge/proc/get_recipe_ui_status(datum/forge_recipe/recipe, datum/forge_codex/codex, skill, operational, busy)
-	var/tech_ready = recipe.tech_unlocked()
+	var/tech_ready = recipe.tech_unlocked(get_forge_techweb())
 	var/valid_product = ispath(recipe.product_type, /obj/item)
 	var/blueprint_ok = TRUE
 	if(recipe.blueprint_required)
@@ -297,7 +297,7 @@
 	else if(skill < recipe.skill_required)
 		blocked = "Нужен навык [recipe.skill_required]."
 	else if(!tech_ready)
-		blocked = "Нужно исследование РНД: [recipe.tech_label || recipe.tech_required]."
+		blocked = "Нужно исследование сети: [recipe.tech_label || recipe.tech_required]."
 	else if(!blueprint_ok)
 		blocked = "Нужен чертёж мастера."
 	else if(loaded_ingots.len < recipe.ingot_cost)
@@ -501,9 +501,9 @@
 		if(announce)
 			to_chat(user, span_warning("Недостаточно навыка кузнечного дела. Требуется уровень [recipe.skill_required]."))
 		return FALSE
-	if(!recipe.tech_unlocked())
+	if(!recipe.tech_unlocked(get_forge_techweb()))
 		if(announce)
-			to_chat(user, span_warning("РНД ещё не исследовало технологию: [recipe.tech_label || recipe.tech_required]."))
+			to_chat(user, span_warning("Технология ещё не исследована в сети: [recipe.tech_label || recipe.tech_required]."))
 		return FALSE
 	if(recipe.blueprint_required)
 		var/datum/forge_codex/codex = get_forge_codex(user)
@@ -545,8 +545,8 @@
 		return "Станок занят."
 	if(get_forge_user_skill(user) < recipe.skill_required)
 		return "Нужен навык [recipe.skill_required]."
-	if(!recipe.tech_unlocked())
-		return "Нужно исследование РНД: [recipe.tech_label || recipe.tech_required]."
+	if(!recipe.tech_unlocked(get_forge_techweb()))
+		return "Нужно исследование сети: [recipe.tech_label || recipe.tech_required]."
 	if(recipe.blueprint_required)
 		var/datum/forge_codex/codex = get_forge_codex(user)
 		if(!codex || !codex.knows_blueprint(recipe.id))
@@ -582,7 +582,7 @@
 	if(recipe.tech_required)
 		. += list(list(
 			"text" = "Исследование: [recipe.tech_label || recipe.tech_required]",
-			"missing" = !recipe.tech_unlocked(),
+			"missing" = !recipe.tech_unlocked(get_forge_techweb()),
 		))
 	if(recipe.blueprint_required)
 		var/datum/forge_codex/codex = get_forge_codex(user)

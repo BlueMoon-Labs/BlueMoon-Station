@@ -73,7 +73,7 @@
 
 /obj/item/melee/smith/coiled_sword/examine(mob/user)
 	. = ..()
-	. += "Вонзи этот томно тлеющий витой меч в горстку вулканического пепла, чтобы пробудить его [span_engradio("<i>особенность</i>")]."
+	. += "Вонзите в вулканический пепел, чтобы пробудить его [span_engradio("<i>особенность</i>")]."
 
 /obj/item/melee/smith/coiled_sword/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
 	. = ..()
