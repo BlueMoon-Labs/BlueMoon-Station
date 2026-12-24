@@ -334,9 +334,10 @@
 		// всё равно доезжает до receive_damage() уже существующих ран. Именно на этом
 		// кровохарканье вылезало у трупов, которым лечат раны: гейт по живости обязан стоять
 		// внутри самих /datum/wound/*/receive_damage(), а не полагаться на wound_bonus.
-		for(var/i in wounds)
-			var/datum/wound/iter_wound = i
-			iter_wound.receive_damage(wounding_type, wounding_dmg, wound_bonus)
+		if(!owner || !HAS_TRAIT(owner, TRAIT_NEVER_WOUNDED))
+			for(var/i in wounds)
+				var/datum/wound/iter_wound = i
+				iter_wound.receive_damage(wounding_type, wounding_dmg, wound_bonus)
 
 	//back to our regularly scheduled program, we now actually apply damage if there's room below limb damage cap
 
@@ -382,7 +383,7 @@
 
 /// Allows us to roll for and apply a wound without actually dealing damage. Used for aggregate wounding power with pellet clouds
 /obj/item/bodypart/proc/painless_wound_roll(wounding_type, phantom_wounding_dmg, wound_bonus, bare_wound_bonus, sharpness=SHARP_NONE, can_dismember = TRUE)
-	if(!owner || phantom_wounding_dmg <= WOUND_MINIMUM_DAMAGE || wound_bonus == CANT_WOUND)
+	if(!owner || HAS_TRAIT(owner, TRAIT_NEVER_WOUNDED) || phantom_wounding_dmg <= WOUND_MINIMUM_DAMAGE || wound_bonus == CANT_WOUND)
 		return
 
 	var/mangled_state = get_mangled_state()
@@ -437,6 +438,8 @@
   * * bare_wound_bonus- The bare_wound_bonus of an attack
   */
 /obj/item/bodypart/proc/check_wounding(woundtype, damage, wound_bonus, bare_wound_bonus)
+	if(!owner || HAS_TRAIT(owner, TRAIT_NEVER_WOUNDED))
+		return
 	// actually roll wounds if applicable
 	if(HAS_TRAIT(owner, TRAIT_EASYLIMBDISABLE))
 		damage *= 1.5
@@ -483,6 +486,8 @@
 
 // try forcing a specific wound, but only if there isn't already a wound of that severity or greater for that type on this bodypart
 /obj/item/bodypart/proc/force_wound_upwards(specific_woundtype, smited = FALSE)
+	if(owner && HAS_TRAIT(owner, TRAIT_NEVER_WOUNDED))
+		return
 	var/datum/wound/potential_wound = specific_woundtype
 	for(var/i in wounds)
 		var/datum/wound/existing_wound = i

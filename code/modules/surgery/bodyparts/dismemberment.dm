@@ -207,6 +207,8 @@
   */
 /obj/item/bodypart/proc/try_dismember(wounding_type, wounding_dmg, wound_bonus, bare_wound_bonus)
 	. = FALSE
+	if(owner && HAS_TRAIT(owner, TRAIT_NEVER_WOUNDED))
+		return
 	if(wounding_dmg < DISMEMBER_MINIMUM_DAMAGE)
 		return
 
