@@ -9,6 +9,7 @@
 		"admiral-cybersun" = list("#5c6068", "#e6ba78"),
 		"advanced" = list("#a7adb5", "#e67c35"),
 		"anom_arch" = list("#3f7777", "#4de6e6"),
+		"anom_arch_humanoid" = list("#3f7777", "#4de6e6"),
 		"apocryphal" = list("#3f4356", "#e62e2e"),
 		"armolex" = list("#3d4148", "#b624e6"),
 		"armolex_so" = list("#46536b", "#6bc7e6"),

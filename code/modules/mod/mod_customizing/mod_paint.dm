@@ -48,6 +48,8 @@
 	target_ref = WEAKREF(target)
 	user_ref = WEAKREF(user)
 	skins = mod.theme.skins.Copy()
+	if(mod.theme.paint_only_skins)
+		skins |= mod.theme.paint_only_skins
 	skins[mod.get_visual_skin()] = TRUE
 	if(istype(target, /obj/item/clothing/mod_part))
 		var/obj/item/clothing/mod_part/part = target
@@ -129,9 +131,15 @@
 /datum/mod_paint_editor/ui_static_data(mob/user)
 	var/obj/item/target = get_target()
 	var/obj/item/mod/control/mod = get_mod()
+	var/static/list/default_skin_names = list(
+		"standard" = "Стандартный",
+		"civilian" = "Гражданский",
+		"lustwish" = "LustWish",
+	)
 	var/list/options = list()
 	for(var/skin in skins)
-		options += list(list("id" = skin))
+		var/label = LAZYACCESS(mod.theme.paint_only_skins, skin) || default_skin_names[skin] || skin
+		options += list(list("id" = skin, "label" = label))
 	var/obj/item/clothing/mod_part/part = target
 	var/current_skin = istype(part) ? part.get_visual_skin() : mod.get_visual_skin()
 	var/current_color = target.atom_colours ? target.atom_colours[FIXED_COLOUR_PRIORITY] : null

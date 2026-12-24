@@ -65,6 +65,11 @@
 		"civilian" = MOD_PRESET_DEFAULT,
 		"lustwish" = MOD_PRESET_DEFAULT,
 		)
+	// Идентификаторы дополнительных скинов и их подписи в редакторе покраски.
+	var/list/paint_only_skins
+
+/datum/mod_theme/proc/resolve_worn_state(obj/item/clothing/mod_part/part, worn_state)
+	return worn_state
 
 /datum/mod_theme/proc/apply_theme_stats(obj/item/mod/control/modsuit, new_skin)
 	for(var/obj/item/piece in modsuit.get_mod_parts(include_cell = FALSE, include_mod = TRUE))

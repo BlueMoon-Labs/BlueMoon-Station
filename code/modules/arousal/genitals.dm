@@ -426,6 +426,7 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 	var/list/gen_index[GENITAL_LAYER_INDEX_LENGTH]
 	var/list/genitals_to_add
 	var/list/fully_exposed
+	var/obj/item/clothing/under/uniform = (wear_suit?.flags_inv & HIDEJUMPSUIT) ? null : astype(w_uniform, /obj/item/clothing/under)
 	for(var/obj/item/organ/genital/G in internal_organs)
 		//SPLURT edit
 		if(CHECK_BITFIELD(G.genital_flags, GENITAL_CHASTENED)) //Checks if the genital's chastened
@@ -517,7 +518,12 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 			if(do_center)
 				genital_overlay = center_image(genital_overlay, dim_x, dim_y)
 
-			if(dna.species.use_skintones && dna.features["genitals_use_skintone"])
+			// Редактор всегда получает исходный спрайт, независимо от надетой формы.
+			var/icon/uniform_mask = G != edit_organ ? uniform?.get_genital_mask(G.slot, accessory_icon, overlay_state) : null
+			if(uniform_mask)
+				genital_overlay.icon = uniform_mask
+				genital_overlay.icon_state = ""
+			else if(dna.species.use_skintones && dna.features["genitals_use_skintone"])
 				genital_overlay.color = SKINTONE2HEX(skin_tone)
 			else
 				switch(S.color_src)
@@ -538,7 +544,7 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 
 			// BLUEMOON ADD
 			var/mutable_appearance/nipples_overlay
-			if(istype(G, /obj/item/organ/genital/breasts) \
+			if(!uniform_mask && istype(G, /obj/item/organ/genital/breasts) \
 				&& dna.features["breasts_nipples"] \
 				&& dna.features["breasts_sprite_variant"] != "Old" \
 				&& S.icon_state == "pair" \
@@ -557,7 +563,7 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 				if(nipples_overlay && icon_exists(accessory_icon, nipples_overlay.icon_state))
 					editable += nipples_overlay
 				continue
-			if(length(paintings))
+			if(!uniform_mask && length(paintings))
 				var/list/paint = paintings[genital_paint_key(G.slot, aroused_state)]
 				if(paint && appearance_paint_matches(paint, src, G.shape))
 					apply_genital_paint(genital_overlay, nipples_overlay, paint)
@@ -604,7 +610,8 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 					if(has_emissive_part(dna.features, G.slot))
 						LAZYADD(fully_exposed, emissive_copy(nipples_overlay, offset_spokesman = src))
 			else
-				genital_overlay.layer = -layers_num[layer]
+				// Передняя часть покрытия лежит поверх формы, задняя остаётся за руками.
+				genital_overlay.layer = (uniform_mask && layers_num[layer] == GENITALS_FRONT_LAYER) ? -DRESS_LAYER : -layers_num[layer]
 				standing += genital_overlay
 				if(has_emissive_part(dna.features, G.slot))
 					var/mutable_appearance/genital_emissive = emissive_copy(genital_overlay, offset_spokesman = src)

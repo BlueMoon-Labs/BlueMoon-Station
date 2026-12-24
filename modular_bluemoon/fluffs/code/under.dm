@@ -329,11 +329,12 @@
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	always_reskinnable = TRUE
 	repairable_by = /obj/item/stack/sheet/metal
-	species_restricted = list("I.P.C.", "Synthetic Lizardperson", "Synthetic", "Military Synth", "Synthetic Anthropomorph")
+	species_restricted = list("I.P.C.", "Synthetic Lizardperson", "Synthetic", "Military Synth", "Synthetic Anthropomorph", "Protean")
 	unique_reskin = list(
 		"Roselia" = list("icon_state" = "InlaidDataDress_default", "skin" = "default", "active_echo" = TRUE),
 		"Rose-1" = list("icon_state" = "InlaidDataDress_battle", "skin" = "battle", "active_echo" = FALSE),
 		"Rose-4" = list("icon_state" = "InlaidDataDress_lust", "skin" = "lust", "can_adjust" = FALSE, "body_parts_covered" = NONE, "active_echo" = FALSE),
+		"Protean" = list("icon_state" = "InlaidDataDress_protean", "skin" = "protean", "can_adjust" = TRUE),
 	)
 	max_integrity = 380
 	limb_integrity = 60
@@ -360,22 +361,23 @@
 
 	echo = new(src)
 	echo.plane = GAME_PLANE
+	// Отделяем проекцию от KEEP_TOGETHER носителя, чей render_target она читает.
+	echo.appearance_flags = KEEP_APART | RESET_COLOR | PIXEL_SCALE
+	echo.layer = ABOVE_MOB_LAYER
+	echo.color = list(0.25,0,0,0, 0,0.65,0,0, 0,0,0.7,0, 0,0,0,1, 0,0.35,0.4,0)
+	echo.alpha = 0
+	echo.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
 	filter_on_user = new(src)
 	particle_effect_holder = new(src)
 	net = LoadComponent(/datum/component/ntnet_interface)
 
-	LAZYADD(vis_contents, filter_on_user)
 	LAZYADD(vis_contents, particle_effect_holder)
 
-	START_PROCESSING(SSfastprocess, src)
 	ADD_TRAIT(src, TRAIT_NODROP, CLOTHING_TRAIT)
 
 /obj/item/clothing/under/donator/bm/inlaid_data_dress/Destroy()
 
-	STOP_PROCESSING(SSfastprocess, src)
-
-	LAZYREMOVE(vis_contents, filter_on_user)
 	LAZYREMOVE(vis_contents, particle_effect_holder)
 
 	QDEL_NULL(echo)
@@ -415,8 +417,10 @@
 	LAZYADD(user.vis_contents, particle_effect_holder)
 	LAZYADD(user.vis_contents, echo)
 
-	user.render_target = user.render_target || ref(user);
+	user.render_target = user.render_target || ref(user)
 	echo.render_source = user.render_target
+	update_echo()
+	update_distortion()
 	var/list/monitors = list(
 			/datum/neural_monitor/nt_net = list(src),
 			/datum/neural_monitor/shock,
@@ -448,6 +452,8 @@
 	LAZYREMOVE(user.vis_contents, echo)
 
 	echo?.render_source = null
+	update_echo()
+	update_distortion()
 
 	if(neural_interface)
 		var/datum/component/neural_interface/old_interface = neural_interface
@@ -461,34 +467,71 @@
 	SIGNAL_HANDLER
 	neural_interface = null
 
+/obj/item/clothing/under/donator/bm/inlaid_data_dress/reskin_obj(mob/user)
+	. = ..()
+	// У протея контур уже подогнан под женскую фигуру, маска срезает панели в профиль.
+	fitted = skin == "protean" ? NO_FEMALE_UNIFORM : initial(fitted)
+	if(skin != "lust")
+		can_adjust = initial(can_adjust)
+		body_parts_covered = initial(body_parts_covered)
+	item_state = icon_state
+	update_echo()
+	var/mob/living/carbon/human/wearer = loc
+	if(istype(wearer) && wearer.w_uniform == src)
+		wearer.update_genitals()
+
+/obj/item/clothing/under/donator/bm/inlaid_data_dress/get_genital_mask(organ_slot, source_icon, source_state)
+	if(skin != "lust" || (organ_slot != ORGAN_SLOT_BREASTS && organ_slot != ORGAN_SLOT_BUTT))
+		return null
+	if(!icon_exists(source_icon, source_state))
+		return null
+
+	// Ключ включает размер, вариант и слой. В одном стейте уже есть все направления.
+	var/static/list/coatings = list()
+	var/cache_key = "[source_icon]:[source_state]"
+	if(coatings[cache_key])
+		return coatings[cache_key]
+
+	// Сохраняем светотень исходного спрайта под тёмным бирюзовым покрытием.
+	var/icon/shape = icon(source_icon, source_state)
+	var/icon/coating = icon(shape)
+	coating.MapColors(
+		0.36, 0, 0, 0,
+		0, 1.04, 0, 0,
+		0, 0, 0.97, 0,
+		0, 0, 0, 1,
+		-0.23, -0.635, -0.495, 0
+	)
+	// Инверсия сдвинутой альфы оставляет блик толщиной в пиксель по верхней кромке.
+	var/icon/highlight = icon(shape)
+	highlight.Shift(SOUTH, 1)
+	highlight.MapColors(
+		0, 0, 0, 0,
+		0, 0, 0, 0,
+		0, 0, 0, 0,
+		0, 0, 0, -1,
+		0.23, 0.7, 0.71, 1
+	)
+	coating.Blend(highlight, ICON_OVERLAY)
+	coating.UseAlphaMask(shape)
+	coating.ChangeOpacity(0.8)
+	coatings[cache_key] = coating
+	return coating
+
 /obj/item/clothing/under/donator/bm/inlaid_data_dress/toggle_jumpsuit_adjust()
 	toggle_open_body(body_parts_covered)
 	return TRUE
 
 /obj/item/clothing/under/donator/bm/inlaid_data_dress/add_atom_colour(coloration, colour_priority)
 	. = ..()
-	if(filter_on_user)
-		filter_on_user.add_atom_colour(coloration, colour_priority)
-
+	// Цвет карты смещения кодирует направление сдвига, окрашиваем только видимые частицы.
 	if(particle_effect_holder)
 		particle_effect_holder.add_atom_colour(coloration, colour_priority)
 
 /obj/item/clothing/under/donator/bm/inlaid_data_dress/remove_atom_colour(colour_priority, coloration)
 	. = ..()
-	if(filter_on_user)
-		filter_on_user.remove_atom_colour(coloration, colour_priority)
-
 	if(particle_effect_holder)
-		particle_effect_holder.remove_atom_colour(coloration, colour_priority)
-
-/obj/item/clothing/under/donator/bm/inlaid_data_dress/process(delta_time)
-	if(!equipped_slot)
-		return
-
-	distortion_transform()
-
-	if(active_echo)
-		echo_animation()
+		particle_effect_holder.remove_atom_colour(colour_priority, coloration)
 
 /obj/item/clothing/under/donator/bm/inlaid_data_dress/proc/toggle_open_body(open)
 	if(!can_adjust)
@@ -506,29 +549,33 @@
 		body_parts_covered = CHEST|GROIN|LEGS|ARMS
 	return TRUE
 
-/obj/item/clothing/under/donator/bm/inlaid_data_dress/proc/echo_animation()
-	var/matrix/m = matrix()
-	m.Translate(rand(-4, 4), rand(-2, 2))
+// Клиент проигрывает цикл целиком. Между импульсами силуэт остаётся чётким.
+/obj/item/clothing/under/donator/bm/inlaid_data_dress/proc/update_echo()
+	if(QDELETED(echo))
+		return
+	animate(echo, pixel_x = 0, alpha = 0, time = 0, flags = ANIMATION_END_NOW)
+	if(!equipped_slot || !active_echo)
+		return
+	animate(echo, pixel_x = 3, alpha = 64, time = 0.3 SECONDS, easing = SINE_EASING, loop = -1)
+	animate(pixel_x = 5, alpha = 24, time = 0.5 SECONDS, easing = SINE_EASING)
+	animate(pixel_x = -3, alpha = 56, time = 0.2 SECONDS, easing = SINE_EASING)
+	animate(pixel_x = -2, alpha = 28, time = 0.6 SECONDS, easing = SINE_EASING)
 
-	animate(echo, transform = m, alpha = 48, time = 2, loop=0, flags=ANIMATION_END_NOW)
-	animate(transform = m.Invert(), alpha = 0, time = 2)
-
-/obj/item/clothing/under/donator/bm/inlaid_data_dress/proc/distortion_transform()
-	var/matrix/m = matrix()
-	m.Turn(rand(1, 360))
-	var/x = rand(1,200)/100
-	var/y = rand(1,200)/100
-	m.Scale(x, y)
-	m.Translate(rand(-10, 10), rand(-10,10))
-
-	filter_on_user.transform = m
+/obj/item/clothing/under/donator/bm/inlaid_data_dress/proc/update_distortion()
+	if(QDELETED(filter_on_user))
+		return
+	// Поле захватывает весь силуэт и соседние тайлы. Период расширения отличается от цикла помех.
+	var/matrix/rest = matrix().Scale(1.625, 1.375)
+	animate(filter_on_user, transform = rest, time = 0, flags = ANIMATION_END_NOW)
+	if(!equipped_slot || !filter_on_user.alpha)
+		return
+	animate(filter_on_user, transform = matrix().Scale(2, 1.75), time = 2.3 SECONDS, easing = SINE_EASING, loop = -1)
+	animate(transform = rest, time = 2.3 SECONDS, easing = SINE_EASING)
 
 /obj/effect/distortion_effect
 	icon = 'modular_bluemoon/fluffs/icons/effects/32x32.dmi'
-	icon_state = "distortion_a"
-	pixel_x = 0
-	pixel_y = 0
-	alpha = 60
+	icon_state = "dress_interference"
+	alpha = 128
 	plane = GRAVITY_PULSE_PLANE
 	appearance_flags = PIXEL_SCALE
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
@@ -550,11 +597,13 @@
 	if(!T.filter_on_user)
 		return FALSE
 
-	var/alpha = tgui_input_number(usr, "Укажите степень искажения от 0 до 255", "", null)
-	if(!alpha)
-		alpha = 120
-
-	T.filter_on_user.alpha = alpha
+	var/mob/user = owner
+	var/intensity = tgui_input_number(user, "Сила искажения корпуса и пространства вокруг него. Введите 0, чтобы отключить эффект.", "Искажение", T.filter_on_user.alpha, max_value = 255, min_value = 0, round_value = TRUE)
+	if(isnull(intensity) || QDELETED(src) || QDELETED(T) || QDELETED(T.filter_on_user) || target != T || owner != user || !IsAvailable())
+		return FALSE
+	T.filter_on_user.alpha = intensity
+	T.update_distortion()
+	return TRUE
 
 /datum/action/item_action/toggle_echo_effect_dress
 	name = "Toggle Echo"
@@ -570,6 +619,8 @@
 		return FALSE
 
 	T.active_echo = !T.active_echo
+	T.update_echo()
+	return TRUE
 
 /datum/action/item_action/toggle_particle_effect_dress
 	name = "Toggle Particle"
@@ -587,14 +638,12 @@
 	if(!T.particle_effect_holder)
 		return FALSE
 
-	if(T.particle_effect_holder.alpha == 150)
-		T.particle_effect_holder.alpha = 0
-	else
-		T.particle_effect_holder.alpha = 150
+	T.particle_effect_holder.alpha = T.particle_effect_holder.alpha ? 0 : initial(T.particle_effect_holder.alpha)
+	return TRUE
 
 /obj/effect/dress_particle_holder
-	pixel_y = -8
-	alpha = 150
+	pixel_y = -10
+	alpha = 120
 	plane = GAME_PLANE
 	appearance_flags = PIXEL_SCALE
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
@@ -609,13 +658,13 @@
 	icon_state = "dress_particle"
 	width = 96
 	height = 96
-	count = 40
+	count = 35
 	spawning = 8
 	lifespan = 4
 	scale = list(0.75, 0.75)
-	position = generator("circle", 0, 10)
-	velocity = generator("circle", 0.3, 1)
-	fade = 1
+	position = generator("box", list(-8, -2, 0), list(8, 2, 0))
+	velocity = generator("box", list(-0.2, 0.2, 0), list(0.2, 0.65, 0))
+	fade = 2
 
 /datum/action/item_action/dress_summon_pod
 	name = "Summon Pod"

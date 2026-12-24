@@ -470,6 +470,8 @@ GLOBAL_LIST_INIT(possible_modsuit_slot, list(ITEM_SLOT_BACK, ITEM_SLOT_BELT))
 
 /obj/item/mod/control/proc/update_flags()
 	var/list/used_skin = theme.skins[skin]
+	// Установка платы и создание костюма обходят set_mod_skin(). При смене темы возвращаем штатный слой.
+	alternate_worn_layer = LAZYACCESS(used_skin, CONTROL_LAYER) || initial(alternate_worn_layer)
 	for(var/obj/item/clothing/mod_part/part in get_mod_parts(include_cell = FALSE))
 		part.update_flags(used_skin)
 
@@ -524,9 +526,6 @@ GLOBAL_LIST_INIT(possible_modsuit_slot, list(ITEM_SLOT_BACK, ITEM_SLOT_BELT))
 	clear_part_skins()
 	visual_skin = null
 	skin = new_skin
-	var/list/used_skin = theme.skins[new_skin]
-	if(used_skin[CONTROL_LAYER])
-		alternate_worn_layer = used_skin[CONTROL_LAYER]
 	var/list/skin_updating = mod_parts.Copy()
 	for(var/index in skin_updating)
 		if(index == MOD_PART_CELL)

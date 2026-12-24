@@ -211,6 +211,9 @@
 	theme = new_theme
 	visual_skin = null // косметический скин профессии не должен перекрывать новую тему
 	theme.setup_theme(src, new_skin)
+	// Применяем флаги новой темы, чтобы нагрудник не наследовал скрытие формы от старой.
+	update_flags()
+	update_control_overlay()
 	resistance_flags |= INDESTRUCTIBLE // смена темы снова перезаписала флаги частей
 	for(var/obj/item/mod/module/armor/plate in armor_modules)
 		if(theme.compatible_with_armor_modules)
