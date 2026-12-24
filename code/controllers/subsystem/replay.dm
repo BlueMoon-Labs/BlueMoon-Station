@@ -127,11 +127,16 @@ SUBSYSTEM_DEF(replay)
 		report_creation_failure("не удалось защитить ключ раунда")
 		return ..()
 	var/wrapped_json = length(wrapped) ? json_encode(wrapped) : "{}"
-	var/signature = crypto_tag("BMRSEC02/[crypto_id]/[crypto_server]/[wrapped_json]", "header")
-	if(!valid_crypto_hex(signature, 32))
+	var/signature
+	try
+		signature = crypto_tag("BMRSEC02/[crypto_id]/[crypto_server]/[wrapped_json]", "header")
+		if(valid_crypto_hex(signature, 32))
+			crypto_previous = rustg_hash_string(RUSTG_HASH_SHA256, signature)
+	catch
+		signature = null
+	if(!valid_crypto_hex(signature, 32) || !valid_crypto_hex(crypto_previous, 64))
 		report_creation_failure("не удалось сформировать подпись заголовка")
 		return ..()
-	crypto_previous = rustg_hash_string(RUSTG_HASH_SHA256, signature)
 	if(!text2file(json_encode(list("BMRSEC02", crypto_id, crypto_server, wrapped_json, signature)), output_path))
 		report_creation_failure("не удалось создать файл [output_path]")
 		return ..()
@@ -139,11 +144,21 @@ SUBSYSTEM_DEF(replay)
 	// Начальный снимок выполняется до запуска игры. Время снимка всегда нулевое.
 	log_game("Начат начальный снимок реплея: [output_path] (раунд [GLOB.round_id]).")
 	recording = TRUE
-	for(var/atom/entry in world)
+	// Копия списка: capture и уступки тика могут создавать и удалять атомы.
+	var/list/start_atoms = world.contents.Copy()
+	var/captured_count = 0
+	for(var/atom/entry in start_atoms)
 		if(!recording)
 			return ..()
-		capture(entry)
-		drain_crypto()
+		try
+			capture(entry)
+			drain_crypto()
+		catch(var/exception/problem)
+			stop_recording("ошибка начального снимка: [problem]")
+			return ..()
+		captured_count++
+		if(captured_count % 50000 == 0)
+			log_game("Начальный снимок реплея: обработано [captured_count] из [length(start_atoms)] объектов (раунд [GLOB.round_id]).")
 		CHECK_TICK
 	if(!recording)
 		return ..()
@@ -219,6 +234,11 @@ SUBSYSTEM_DEF(replay)
 	if(copytext(raw, 1, length(bom) + 1) == bom)
 		raw = copytext(raw, length(bom) + 1)
 	raw = trim(raw)
+	if(length(raw) && copytext(raw, 1, 2) != root_character)
+		// Служебный префикс (например, BOM в иной кодировке): корень обязан быть первым символом.
+		var/root_position = findtext(raw, root_character)
+		if(root_position > 1)
+			raw = trim(copytext(raw, root_position))
 	if(!length(raw) || copytext(raw, 1, 2) != root_character || !rustg_json_is_valid(raw))
 		log_game("Конфигурация реплея [path]: ожидается корректный JSON UTF-8, начинающийся с [root_character]. Проверьте кодировку, кавычки и отсутствие комментариев")
 		return null
@@ -232,9 +252,13 @@ SUBSYSTEM_DEF(replay)
 /datum/controller/subsystem/replay/proc/valid_crypto_hex(value, size)
 	if(!istext(value) || length(value) != size)
 		return FALSE
-	for(var/index in 1 to size)
-		if(!findtext("0123456789abcdef", copytext(value, index, index + 1)))
-			return FALSE
+	// Блоками: copytext на длинной строке сканирует от начала, цикл посимвольно квадратичен.
+	for(var/block_start = 1; block_start <= size; block_start += 256)
+		var/block_size = min(256, size - block_start + 1)
+		var/block = copytext(value, block_start, block_start + block_size)
+		for(var/index in 1 to block_size)
+			if(!findtext("0123456789abcdef", copytext(block, index, index + 1)))
+				return FALSE
 	return TRUE
 
 /datum/controller/subsystem/replay/proc/crypt_text(data, seed)
@@ -242,8 +266,13 @@ SUBSYSTEM_DEF(replay)
 	if(!valid_crypto_hex(stream, length(data) * 2))
 		CRASH("Не удалось получить поток шифрования реплея")
 	var/list/result = list()
-	for(var/index in 1 to length(data))
-		result += num2hex(text2ascii(data, index) ^ hex2num(copytext(stream, index * 2 - 1, index * 2 + 1)), 2)
+	// Блоками по 256 байт: copytext/text2ascii на длинных строках сканируют от начала.
+	for(var/block_start = 1; block_start <= length(data); block_start += 256)
+		var/block_size = min(256, length(data) - block_start + 1)
+		var/data_block = copytext(data, block_start, block_start + block_size)
+		var/stream_block = copytext(stream, (block_start - 1) * 2 + 1, (block_start - 1) * 2 + block_size * 2 + 1)
+		for(var/index in 1 to block_size)
+			result += num2hex(text2ascii(data_block, index) ^ hex2num(copytext(stream_block, index * 2 - 1, index * 2 + 1)), 2)
 	return lowertext(result.Join())
 
 /datum/controller/subsystem/replay/proc/crypto_tag(message, sequence)
@@ -503,8 +532,10 @@ SUBSYSTEM_DEF(replay)
 		log_game("Ошибка спрайта реплея [cached[1]]: [failure] (повторы исчерпаны)")
 	var/matrix/pose = snapshot.transform
 	var/list/transform_values = pose ? list(pose.a, pose.b, pose.c, pose.d, pose.e, pose.f) : null
+	var/offset_x = isnum(offsets["x"]) ? offsets["x"] : 0
+	var/offset_y = isnum(offsets["y"]) ? offsets["y"] : 0
 	write_record(list("s", cached[1], istext(png) ? png : "", snapshot.plane, snapshot.layer, \
-		snapshot.pixel_x + snapshot.pixel_w - offsets["x"], snapshot.pixel_y + snapshot.pixel_z - offsets["y"], \
+		snapshot.pixel_x + snapshot.pixel_w - offset_x, snapshot.pixel_y + snapshot.pixel_z - offset_y, \
 		snapshot.dir, snapshot.invisibility, transform_values))
 
 /datum/controller/subsystem/replay/fire(resumed = FALSE)
