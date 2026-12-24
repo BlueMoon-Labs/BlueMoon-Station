@@ -36,7 +36,7 @@
 	if(client?.prefs.tgui_input_verbs)
 		message = tgui_input_text(src, "", "Say (Indicator)", null, MAX_MESSAGE_LEN, encode = FALSE)
 	else
-		message = raw_input_or_reflect(src, "", "Say (Indicator)")
+		message = raw_input_or_reflect(src, "", "Say (Indicator)", strict_byond = TRUE)
 
 	clear_typing_indicator()		// clear it immediately!
 	if(QDELETED(src))	//окно ввода переживает своего моба: гост-кафе успевает его удалить
@@ -69,7 +69,7 @@
 		if(client?.prefs.tgui_input_verbs)
 			message = tgui_input_text(usr, "", "Say", null, MAX_MESSAGE_LEN, encode = FALSE)
 		else
-			message = raw_input_or_reflect(usr, "", "Say")
+			message = raw_input_or_reflect(usr, "", "Say", strict_byond = TRUE)
 
 	//апстрим убрал отсюда clear_typing_indicator: верб теперь зовут и с готовым
 	//текстом, без блокирующего ввода. Гард нужен по-прежнему - ветка else всё ещё спит
@@ -110,7 +110,7 @@
 	if(client?.prefs.tgui_input_verbs)
 		message = tgui_input_text(usr, "", "Me (Indicator)", null, MAX_MESSAGE_LEN, TRUE, TRUE)
 	else
-		message = stripped_multiline_input_or_reflect(usr, "", "Me (Indicator)")
+		message = stripped_multiline_input_or_reflect(usr, "", "Me (Indicator)", strict_byond = TRUE)
 
 	clear_typing_indicator()		// clear it immediately!
 
@@ -145,7 +145,7 @@
 		if(client?.prefs.tgui_input_verbs)
 			message = tgui_input_text(usr, "", "Me", null, MAX_MESSAGE_LEN, TRUE, TRUE)
 		else
-			message = stripped_multiline_input_or_reflect(usr, "", "Me")
+			message = stripped_multiline_input_or_reflect(usr, "", "Me", strict_byond = TRUE)
 
 	if(QDELETED(src))	//окно ввода переживает своего моба: гост-кафе успевает его удалить
 		return
@@ -233,7 +233,7 @@
 		if(client?.prefs.tgui_input_verbs)
 			message = tgui_input_text(usr, "", "Whisper", null, MAX_MESSAGE_LEN, encode = FALSE)
 		else
-			message = raw_input_or_reflect(usr, "", "Whisper")
+			message = raw_input_or_reflect(usr, "", "Whisper", strict_byond = TRUE)
 
 	if(QDELETED(src))	//окно ввода переживает своего моба: гост-кафе успевает его удалить
 		return
@@ -254,7 +254,7 @@
 	if(client?.prefs.tgui_input_verbs)
 		message = tgui_input_text(src, "", "Whisper (Indicator)", null, MAX_MESSAGE_LEN, encode = FALSE)
 	else
-		message = raw_input_or_reflect(src, "", "Whisper (Indicator)")
+		message = raw_input_or_reflect(src, "", "Whisper (Indicator)", strict_byond = TRUE)
 
 	clear_typing_indicator()
 	if(QDELETED(src))	//окно ввода переживает своего моба: гост-кафе успевает его удалить
