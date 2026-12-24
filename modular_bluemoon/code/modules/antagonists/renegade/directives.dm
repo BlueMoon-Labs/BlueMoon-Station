@@ -254,6 +254,9 @@ SUBSYSTEM_DEF(directives)
 			else
 				active_directive.grant_timeout_punishment()
 			active_directive.finish()
+	// Личные директивы проверяем по собственному таймеру аплинка,
+	// чтобы общий цикл командных директив не пропускал готовые аплинки.
+	check_personal_directives()
 	// Время следующего цикла выдачи директив.
 	if(world.time < next_directive_time)
 		return
@@ -314,8 +317,15 @@ SUBSYSTEM_DEF(directives)
 	for(var/datum/directive_team/team in teams)
 		team.grant_punishment(reputation_loss)
 
+/datum/controller/subsystem/directives/proc/get_station_minds()
+	var/list/player_minds = list()
+	for(var/datum/mind/player_mind in SSticker.minds)
+		if(ishuman(player_mind.current) && is_station_level(player_mind.current.z))
+			player_minds += player_mind
+	return player_minds
+
 /// Выдача персональных директив готовым аплинкам.
-/datum/controller/subsystem/directives/proc/check_personal_directives(list/player_minds)
+/datum/controller/subsystem/directives/proc/check_personal_directives(list/player_minds = null)
 	for(var/datum/component/uplink/renegade/uplink in GLOB.uplinks)
 		if(QDELETED(uplink))
 			continue
@@ -324,11 +334,12 @@ SUBSYSTEM_DEF(directives)
 		if(uplink.next_personal_objective_time > world.time)
 			continue
 		if(count_active_directives_for_uplink(uplink) >= RENEGADE_MAX_ACTIVE_DIRECTIVES)
-			uplink.next_personal_objective_time = world.time + get_random_directive_delay()
 			continue
 		var/datum/mind/owner_mind = uplink.resolve_mind()
 		if(!owner_mind?.current || owner_mind.current.stat == DEAD || !owner_mind.has_antag_datum(/datum/antagonist/renegade))
 			continue
+		if(isnull(player_minds))
+			player_minds = get_station_minds()
 		give_personal_objective(player_minds, uplink)
 
 /datum/controller/subsystem/directives/proc/give_personal_objective(list/player_minds, datum/component/uplink/renegade/uplink)
@@ -347,7 +358,7 @@ SUBSYSTEM_DEF(directives)
 		valid_directives += instance
 	if(!length(valid_directives))
 		if(!uplink.has_received_first_directive)
-			uplink.next_personal_objective_time = world.time + 10 SECONDS
+			uplink.next_personal_objective_time = world.time + 1 MINUTES
 		else
 			uplink.next_personal_objective_time = world.time + get_random_directive_delay()
 		return null
