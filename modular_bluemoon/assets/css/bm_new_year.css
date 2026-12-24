@@ -72,6 +72,27 @@
 #bm-ny-card.bm-ny-card-out, #bm-ny-greeting.bm-ny-card-out { opacity: 0; transform: translateY(-8px); }
 #bm-ny-title { font-size: clamp(25px, 4.1vw, 60px); line-height: 1.1; font-weight: normal; margin: 0 0 24px; text-wrap: balance; }
 #bm-ny-text { margin: 0; font-size: clamp(15px, 1.7vw, 24px); line-height: 1.7; color: #d4d0c7; white-space: pre-wrap; overflow-wrap: anywhere; }
+#bm-ny-stats {
+  margin-top: 20px; padding-top: 14px; border-top: 1px solid #bda67544;
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+}
+.bm-ny-stat-total { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; }
+.bm-ny-stat-total-value {
+  font: 38px/1 BMNewYearPixel, monospace; color: #ffe9b0;
+  text-shadow: 0 2px #705a2c, 0 0 22px #e2bf7533;
+}
+.bm-ny-stat-total-label { font-size: 11px; line-height: 1.4; letter-spacing: .18em; text-transform: uppercase; color: #bca777; }
+.bm-ny-stat-breakdown { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 12px; line-height: 1.5; color: #a29c8b; }
+.bm-ny-stat-roles { margin-top: 14px; }
+.bm-ny-stat-heading { margin-bottom: 4px; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #bca777; }
+.bm-ny-stat-role {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  padding: 6px 0; border-bottom: 1px solid #bda6752e; font-size: 14px; line-height: 1.4; color: #d4d0c7;
+}
+.bm-ny-stat-role:last-child { border-bottom: 0; }
+.bm-ny-stat-role-name { overflow-wrap: anywhere; }
+.bm-ny-stat-role-time { flex-shrink: 0; color: #e7d9b5; font-variant-numeric: tabular-nums; }
+.bm-ny-stat-note { margin: 0; font-size: 12px; line-height: 1.6; color: #a29c8b; }
 .bm-ny-navigation { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 28px; }
 #bm-ny-page { font: 11px Arial, sans-serif; color: #a29c8b; letter-spacing: 3px; }
 .bm-ny-hint { margin-top: 18px; font: 10px/1.5 'Trebuchet MS', Arial, sans-serif; color: #9c9585; }
@@ -141,6 +162,8 @@
   .bm-ny-copy { width: 73%; top: 17%; padding-right: 12px; }
   #bm-ny-title { font-size: 30px; }
   #bm-ny-text { font-size: 16px; }
+  .bm-ny-stat-total-value { font-size: 30px; }
+  .bm-ny-stat-role { font-size: 12px; }
   .bm-ny-eyebrow { font-size: 8px; }
   .bm-ny-controls { bottom: 12%; gap: 5px; font-size: 10px; }
   .bm-ny-controls button, #bm-ny-skip { padding: 7px; }
@@ -164,6 +187,9 @@
   .bm-ny-eyebrow { margin-bottom: 10px; }
   #bm-ny-title { font-size: 27px; margin-bottom: 12px; }
   #bm-ny-text { font-size: 14px; line-height: 1.5; }
+  #bm-ny-stats { margin-top: 14px; padding-top: 12px; }
+  .bm-ny-stat-total-value { font-size: 28px; }
+  .bm-ny-stat-roles { margin-top: 12px; }
   #bm-ny-admin-scene { top: 90px; bottom: 22%; }
   .bm-ny-toy { min-height: 100px; }
   #bm-ny-item { width: 128px; }
