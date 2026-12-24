@@ -275,6 +275,8 @@
  * в каждом турфе мира.
  */
 /atom/Destroy()
+	if(SSreplay?.recording)
+		SSreplay.forget(src)
 	if(reagents)
 		QDEL_NULL(reagents)
 
@@ -642,6 +644,8 @@
  * - updates: A set of bitflags dictating what should be updated. Defaults to [ALL]
  */
 /atom/proc/update_appearance(updates=ALL)
+	if(SSreplay?.recording)
+		SSreplay.mark(src)
 	//SHOULD_NOT_SLEEP(TRUE)
 	//SHOULD_CALL_PARENT(TRUE)
 
@@ -667,6 +671,8 @@
 /// Updates the icon of the atom
 /atom/proc/update_icon(updates=ALL)
 	SIGNAL_HANDLER
+	if(SSreplay?.recording)
+		SSreplay.mark(src)
 	//SHOULD_CALL_PARENT(TRUE)
 
 	. = NONE
@@ -743,6 +749,8 @@
 
 /// Updates the icon state of the atom
 /atom/proc/update_icon_state()
+	if(SSreplay?.recording)
+		SSreplay.mark(src)
 	//SHOULD_CALL_PARENT(TRUE)
 	return SEND_SIGNAL(src, COMSIG_ATOM_UPDATE_ICON_STATE)
 
@@ -1142,6 +1150,11 @@
 /atom/proc/setDir(newdir, ismousemovement=FALSE)
 	SEND_SIGNAL(src, COMSIG_ATOM_DIR_CHANGE, dir, newdir)
 	dir = newdir
+	if(SSreplay?.recording)
+		if(ismob(src))
+			SSreplay.capture(src, defer_sprite = TRUE)
+		else
+			SSreplay.mark(src)
 
 //If a mob logouts/logins in side of an object you can use this proc
 /atom/proc/on_log(login)
@@ -1193,6 +1206,8 @@
 */
 /// Матрица в color хранит прозрачность в себе и при смене сбрасывает её, поэтому alpha возвращается вручную.
 /atom/proc/update_atom_colour()
+	if(SSreplay?.recording)
+		SSreplay.mark(src)
 	if(!atom_colours)
 		atom_colours = list()
 		atom_colours.len = COLOUR_PRIORITY_AMOUNT //four priority levels currently.
@@ -1348,6 +1363,10 @@
 		return
 
 	var/log_text = "[key_name(src)] [message] [loc_name(src)]"
+	if(SSreplay?.recording)
+		switch(message_type)
+			if(LOG_ATTACK, LOG_SAY, LOG_WHISPER, LOG_EMOTE, LOG_SUBTLER, LOG_TELECOMMS, LOG_PDA, LOG_CHAT, LOG_COMMENT, LOG_MECHA, LOG_SHUTTLE, LOG_OWNERSHIP)
+				SSreplay.event(src, log_type_to_name(message_type), message, target)
 	switch(message_type)
 		if(LOG_ATTACK)
 			log_attack(log_text)

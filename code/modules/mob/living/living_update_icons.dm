@@ -34,6 +34,8 @@
 	if(gravity_inverted)
 		ntransform.Scale(1, -1)
 	if(changed)
+		if(SSreplay?.recording)
+			SSreplay.mark(src)
 		if(do_animate)
 			animate(src, transform = ntransform, time = 2, pixel_y = final_pixel_y, easing = EASE_IN|EASE_OUT, flags = ANIMATION_PARALLEL)
 		else
@@ -47,6 +49,8 @@
 	if(gravity_inverted == inverted)
 		return
 	gravity_inverted = inverted
+	if(SSreplay?.recording)
+		SSreplay.mark(src)
 	var/matrix/flipped = matrix(transform)
 	if(is_tilted)
 		flipped.Turn(-is_tilted)

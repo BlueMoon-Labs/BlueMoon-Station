@@ -538,6 +538,8 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 /// Called when a mob drops an item.
 /obj/item/proc/dropped(mob/user, silent = FALSE)
 	SHOULD_CALL_PARENT(TRUE)
+	if(SSreplay?.recording && user && (item_flags & IN_INVENTORY))
+		SSreplay.event(user, "Drop", "Убрано из экипировки: [name]", src)
 	for(var/X in actions)
 		var/datum/action/A = X
 		A.Remove(user)
@@ -545,6 +547,8 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 		qdel(src)
 	item_flags &= ~(IN_INVENTORY)
 	item_flags &= ~(IN_STORAGE)
+	if(SSreplay?.recording)
+		SSreplay.capture(src, defer_sprite = TRUE)
 	SEND_SIGNAL(src, COMSIG_ITEM_DROPPED,user)
 	if(!silent)
 		playsound(src, drop_sound, DROP_SOUND_VOLUME, ignore_walls = FALSE)
@@ -640,6 +644,12 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 			if(item_action_slot_check(slot, user, A)) //some items only give their actions buttons when in a specific slot.
 				A.Grant(user)
 	item_flags |= IN_INVENTORY
+	if(SSreplay?.recording)
+		SSreplay.capture(src, defer_sprite = TRUE)
+		if(user && !initial)
+			SSreplay.event(user, "Equip", slot == ITEM_SLOT_HANDS ? "В руках: [name]" : "Экипировано: [name]", src)
+		else
+			SSreplay.mark(user)
 	if((item_flags & IN_STORAGE)) // Left storage item but somehow has the bitfield active still.
 		item_flags &= ~(IN_STORAGE)
 	if(!initial)
@@ -973,6 +983,8 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 		if(ATTACK_ANIMATION_BLUNT)
 			attack.pixel_x = 14 * x_sign
 			attack.pixel_y = 12 * y_sign
+			if(SSreplay?.recording)
+				SSreplay.record_effect(attacked_atom, attack_image, animation_type, list(attack.pixel_x, attack.pixel_y, 4 * x_sign, 3 * y_sign))
 			animate(attack, alpha = 175, transform = copy_transform.Scale(0.75), pixel_x = 4 * x_sign, pixel_y = 3 * y_sign, time = 0.2 SECONDS)
 			animate(time = 0.1 SECONDS)
 			animate(alpha = 0, time = 0.1 SECONDS, easing = CIRCULAR_EASING|EASE_OUT)
@@ -987,6 +999,11 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 			attack.pixel_y = 18 * y_sign * angle_mult
 			attack.transform = attack.transform.Turn(anim_angle)
 			copy_transform = copy_transform.Turn(anim_angle)
+			if(SSreplay?.recording)
+				SSreplay.record_effect(attacked_atom, attack_image, animation_type, list(attack.pixel_x, attack.pixel_y, \
+					(22 * x_sign - 12 * sin(attack_angle)) * angle_mult, (18 * y_sign - 8 * cos(attack_angle)) * angle_mult, \
+					(22 * x_sign + 26 * sin(attack_angle)) * angle_mult, (18 * y_sign + 22 * cos(attack_angle)) * angle_mult, \
+					3 * (x_sign + sin(attack_angle)), 2 * (y_sign + cos(attack_angle)), anim_angle))
 			animate(
 				attack,
 				pixel_x = (22 * x_sign - 12 * sin(attack_angle)) * angle_mult,
@@ -1067,6 +1084,9 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 					x_return = 18 * x_sign
 					y_return = 6 * y_sign
 
+			if(SSreplay?.recording)
+				SSreplay.record_effect(attacked_atom, attack_image, animation_type, list(attack.pixel_x, attack.pixel_y, \
+					4 * x_sign * angle_mult, 3 * y_sign * angle_mult, x_return, y_return, anim_angle - 45 * anim_dir, anim_angle + 45 * anim_dir))
 			animate(attack, pixel_x = 4 * x_sign * angle_mult, time = 0.2 SECONDS, easing = CIRCULAR_EASING | EASE_IN, flags = ANIMATION_PARALLEL)
 			animate(pixel_x = x_return, time = 0.2 SECONDS, easing = CIRCULAR_EASING | EASE_OUT)
 
