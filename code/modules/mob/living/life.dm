@@ -307,7 +307,9 @@
 	if(eye_blind)			//blindness, heals slowly over time
 		if(!stat && !(HAS_TRAIT(src, TRAIT_BLIND)))
 			eye_blind = max(eye_blind-1,0)
-			if(client && !eye_blind)
+			if(!eye_blind)
+				// Очищаем оверлей и без клиента: иначе у пустой оболочки,
+				// оживлённой до входа ИИ, слепота всплывёт при подключении клиента.
 				clear_alert("blind")
 				clear_fullscreen("blind")
 		else
