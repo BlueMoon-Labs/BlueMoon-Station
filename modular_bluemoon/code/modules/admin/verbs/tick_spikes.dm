@@ -31,7 +31,7 @@
 		message_admins("[key_name_admin(usr)] выключил захват тик-спайков.")
 		return
 
-	var/duration_minutes = input(usr, "Длительность захвата в минутах. Профайлер будет включён на всё время захвата (небольшой оверхед).", "Захват тик-спайков", 10) as num|null
+	var/duration_minutes = tgui_input_number(usr, "Длительность захвата в минутах. Профайлер будет включён на всё время захвата (небольшой оверхед).", "Захват тик-спайков", 10)
 	if(isnull(duration_minutes) || duration_minutes <= 0)
 		return
 	duration_minutes = min(duration_minutes, 120)
@@ -48,7 +48,7 @@
 	if(!check_rights(R_DEBUG))
 		return
 
-	var/freeze_ms = input(usr, "Длительность фриза в мс (50-[TICK_SPIKE_SIM_MAX_MS]). Сервер реально замрёт на это время!", "Симуляция тик-спайка", 250) as num|null
+	var/freeze_ms = tgui_input_number(usr, "Длительность фриза в мс (50-[TICK_SPIKE_SIM_MAX_MS]). Сервер реально замрёт на это время!", "Симуляция тик-спайка", 250)
 	if(isnull(freeze_ms))
 		return
 	freeze_ms = clamp(freeze_ms, 50, TICK_SPIKE_SIM_MAX_MS)

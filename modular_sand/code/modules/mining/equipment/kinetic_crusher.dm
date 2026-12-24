@@ -42,7 +42,7 @@
 	else
 		user.is_holding_item_of_type(/obj/item/melee/zweihander)
 	if(ishuman(target) && (target.stat == DEAD) && (is_wielded) && user.a_intent == INTENT_GRAB)
-		var/confirm = input("Are you sure you want to turn [target] into a friendly legion?", "Legionification") in list("Yes", "No")
+		var/confirm = tgui_input_list(usr, "Превратить [target] в дружественного легиона?", "Превращение в легиона", list("Yes", "No"), localize = TRUE)
 		if(confirm == "Yes")
 			var/mob/living/carbon/human/H = target
 			var/mob/living/simple_animal/hostile/asteroid/hivelord/legion/L = new /mob/living/simple_animal/hostile/asteroid/hivelord/legion(H.loc)

@@ -105,6 +105,43 @@
 	anthro_mob_worn_overlay = 'modular_bluemoon/fluffs/icons/mob/clothing/shoes_digi.dmi'
 DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/shoes/jackboots/cbrn/mopp/formal_concord_boots)
 
+/obj/effect/decal/cleanable/husky_footprint
+	name = "snowy footprints"
+	desc = "Frosty little boot prints left in the snow."
+	icon = 'modular_bluemoon/fluffs/icons/effects/husky_footprints.dmi'
+	icon_state = "husky_step_left"
+	alpha = 210
+	mergeable_decal = FALSE
+	var/lifetime = 3 SECONDS
+	var/fade_time = 1 SECONDS
+
+/obj/effect/decal/cleanable/husky_footprint/Initialize(mapload, step_dir, step_state)
+	. = ..()
+	if(step_dir)
+		setDir(step_dir)
+	if(step_state)
+		icon_state = step_state
+	addtimer(CALLBACK(src, PROC_REF(melt)), lifetime - fade_time)
+
+/obj/effect/decal/cleanable/husky_footprint/proc/melt()
+	if(QDELETED(src))
+		return
+	animate(src, alpha = 0, time = fade_time)
+	QDEL_IN(src, fade_time)
+
+/datum/action/item_action/toggle_husky_footprints
+	name = "Husky Footprints"
+	desc = "Toggle the snowy pawprints left by your Husky winter boots."
+	icon_icon = 'modular_bluemoon/fluffs/icons/mob/actions/husky_boots_toggle.dmi'
+	button_icon_state = "husky_boots_on"
+
+/datum/action/item_action/toggle_husky_footprints/UpdateButton(atom/movable/screen/movable/action_button/button, status_only = FALSE, force = FALSE)
+	var/obj/item/clothing/shoes/jackboots/toeless/husky_boots/boots = target
+	if(istype(boots))
+		button_icon_state = boots.footprints_enabled ? "husky_boots_on" : "husky_boots_off"
+		desc = boots.footprints_enabled ? "Snowy footprints are on. Click to turn them off." : "Snowy footprints are off. Click to turn them on."
+	return ..()
+
 /obj/item/clothing/shoes/jackboots/toeless/husky_boots
 	name = "Husky winter boots"
 	desc = "Insulated little boots—soft on the inside, firm on the outside!"
@@ -114,3 +151,39 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/shoes/jackboots/cbrn/mopp/formal_c
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/shoes.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/fluffs/icons/mob/clothing/shoes_digi.dmi'
 	mutantrace_variation = STYLE_DIGITIGRADE
+	actions_types = list(/datum/action/item_action/toggle_husky_footprints)
+	var/next_step_state = "husky_step_left"
+	var/footprints_enabled = TRUE
+
+/obj/item/clothing/shoes/jackboots/toeless/husky_boots/ui_action_click(mob/user, actiontype)
+	if(istype(actiontype, /datum/action/item_action/toggle_husky_footprints))
+		toggle_footprints(user)
+		return TRUE
+	return ..()
+
+/obj/item/clothing/shoes/jackboots/toeless/husky_boots/proc/toggle_footprints(mob/user)
+	footprints_enabled = !footprints_enabled
+	if(!footprints_enabled)
+		next_step_state = "husky_step_left"
+	if(user)
+		to_chat(user, span_notice("You [footprints_enabled ? "enable" : "disable"] the snowy footprints of \the [src]."))
+		user.balloon_alert(user, "footprints [footprints_enabled ? "on" : "off"]")
+	for(var/datum/action/item_action/toggle_husky_footprints/action in actions)
+		action.UpdateButtons()
+	return footprints_enabled
+
+/obj/item/clothing/shoes/jackboots/toeless/husky_boots/step_action()
+	. = ..()
+	if(!footprints_enabled)
+		return
+	var/mob/living/carbon/human/wearer = loc
+	if(!istype(wearer) || wearer.lying || wearer.buckled)
+		return
+	var/turf/open/floor/floor = get_turf(wearer)
+	if(!istype(floor) || !wearer.has_gravity(floor))
+		return
+	var/step_dir = wearer.dir
+	if(!(step_dir in list(SOUTH, NORTH, EAST, WEST)))
+		step_dir = SOUTH
+	new /obj/effect/decal/cleanable/husky_footprint(floor, step_dir, next_step_state)
+	next_step_state = next_step_state == "husky_step_left" ? "husky_step_right" : "husky_step_left"

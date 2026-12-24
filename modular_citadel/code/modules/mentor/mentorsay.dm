@@ -9,7 +9,7 @@
 	if(prefs.tgui_input_verbs)
 		message = tgui_input_text(src, "", "msay \"text\"", "", MAX_MESSAGE_LEN, encode = TRUE)
 	else
-		message = stripped_input(mob, "", "msay \"text\"")
+		message = stripped_input(mob, "", "msay \"text\"", strict_byond = TRUE)
 	if(!message)
 		return
 

@@ -36,7 +36,7 @@
 	change_fluid_amount()
 
 /mob/living/silicon/robot/proc/change_fluid_amount() //Изменение текущего количества вещества
-	var/amount = input("Какое количество жидкости Вы хотите установить?") as num
+	var/amount = tgui_input_number(usr, "Какое количество жидкости Вы хотите установить?", "", null)
 	if(!amount || !isnum(amount))
 		return
 	if(amount > 300)
@@ -144,10 +144,10 @@
 		if(!silent)
 			to_chat(src, "<span class='warning'>Вы не можете сделать это в одиночку.</span>")
 		return
-	var/mob/living/target = input(src, "С кем?", "Партнёр по Совокуплению", null) as null|anything in partners
+	var/mob/living/target = tgui_input_list(src, "С кем?", "Партнёр по Совокуплению", partners, null)
 	if(target && in_range(src, target))
 		to_chat(src,"<span class='notice'>Ожидание согласия...</span>")
-		var/consenting = input(target, "Вы хотите, чтобы [src] кончил совместно с вами?","Механика Кульминации","Нет") in list("Да","Нет")
+		var/consenting = tgui_input_list(target, "Вы хотите, чтобы [src] кончил совместно с вами?", "Механика Кульминации", list("Да", "Нет"), "Нет")
 		if(consenting == "Да")
 			return target
 		else
@@ -163,7 +163,7 @@
 		if((C.is_open_container() || istype(C, /obj/item/reagent_containers/food/snacks)) && CanReach(C))
 			containers_list += C
 	if(containers_list.len)
-		var/obj/item/reagent_containers/SC = input(src, "В или на что? (Отмена, если никуда)", null)  as null|obj in containers_list
+		var/obj/item/reagent_containers/SC = tgui_input_list(src, "В или на что? (Отмена, если никуда)", null, containers_list)
 		if(SC && CanReach(SC))
 			return SC
 	else if(!silent)
@@ -229,7 +229,7 @@
 		to_chat(src, "<span class='warning'>Вы не должны быть оглушены, чтобы сделать это!</span>")
 		return
 
-	var/choice = input(src, "Выбор Сексуальной Активности", "Сексуальная Активность:") as null|anything in list("Оргазмировать в одиночестве","Оргазмировать совместно с кем-то", "Оргазмировать на кого-то (CTRL+ЛКМ)", "Наполнить контейнер половыми жидкостями")
+	var/choice = tgui_input_list(src, "Выбор Сексуальной Активности", "Сексуальная Активность:", list("Оргазмировать в одиночестве","Оргазмировать совместно с кем-то", "Оргазмировать на кого-то (CTRL+ЛКМ)", "Наполнить контейнер половыми жидкостями"))
 	if(!choice)
 		return
 
@@ -241,7 +241,7 @@
 			var/mob/living/partner = pick_partner_silicon()
 			if(partner)
 				picked_target = pick_receiving_organ(partner)
-				var/spillage = input(src, "Would your fluids spill outside?", "Choose overflowing option", "Yes") as null|anything in list("Yes", "No")
+				var/spillage = tgui_input_list(src, "Будут ли ваши жидкости вытекать наружу?", "Выбор перелива", list("Yes", "No"), "Yes", localize = TRUE)
 				if(spillage && in_range(src, partner))
 					mob_climax_partner_silicon(R, partner, spillage == "Yes" ? TRUE : FALSE, Lgen = picked_target)
 		if("Наполнить контейнер половыми жидкостями")

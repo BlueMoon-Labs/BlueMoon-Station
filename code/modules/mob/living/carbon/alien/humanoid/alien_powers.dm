@@ -59,7 +59,7 @@ Doesn't work on other aliens/AI.*/
 /obj/effect/proc_holder/alien/proc/check_vent_block(mob/living/user)
 	var/obj/machinery/atmospherics/components/unary/atmos_thing = locate() in user.loc
 	if(atmos_thing)
-		var/rusure = alert(user, "Laying eggs and shaping resin here would block access to [atmos_thing]. Do you want to continue?", "Blocking Atmospheric Component", "Yes", "No")
+		var/rusure = tgui_alert(user, "Яйца и смоляные постройки здесь перекроют доступ к [atmos_thing]. Продолжить?", "Перекрытие атмосферного оборудования", list("Yes", "No"))
 		if(rusure != "Yes")
 			return FALSE
 	return TRUE
@@ -89,13 +89,16 @@ Doesn't work on other aliens/AI.*/
 	var/list/options = list()
 	for(var/mob/living/Ms in oview(user))
 		options += Ms
-	var/mob/living/M = input("Select who to whisper to:","Whisper to?",null) as null|mob in options
+	var/list/mob_options = list()
+	for(var/mob/option in options)
+		mob_options += option
+	var/mob/living/M = tgui_input_list(usr, "Выберите, кому шепнуть:", "Получатель шёпота", mob_options, null)
 	if(!M)
 		return FALSE
 	if(M.anti_magic_check(FALSE, FALSE, TRUE, 0))
 		to_chat(user, "<span class='noticealien'>As you try to communicate with [M], you're suddenly stopped by a vision of a massive tinfoil wall that streches beyond visible range. It seems you've been foiled.</span>")
 		return FALSE
-	var/msg = sanitize(input("Message:", "Alien Whisper") as text|null)
+	var/msg = sanitize(tgui_input_text(usr, "Сообщение:", "Шёпот ксеноморфа", trim_input = FALSE))
 	if(msg)
 		if(M.anti_magic_check(FALSE, FALSE, TRUE, 0))
 			to_chat(user, "<span class='notice'>As you try to communicate with [M], you're suddenly stopped by a vision of a massive tinfoil wall that streches beyond visible range. It seems you've been foiled.</span>")
@@ -124,10 +127,13 @@ Doesn't work on other aliens/AI.*/
 	for(var/mob/living/carbon/A  in oview(user))
 		if(A.getorgan(/obj/item/organ/alien/plasmavessel))
 			aliens_around.Add(A)
-	var/mob/living/carbon/M = input("Select who to transfer to:","Transfer plasma to?",null) as mob in aliens_around
+	var/list/mob_options = list()
+	for(var/mob/option in aliens_around)
+		mob_options += option
+	var/mob/living/carbon/M = tgui_input_list(usr, "Выберите получателя плазмы:", "Передача плазмы", mob_options, null)
 	if(!M)
 		return FALSE
-	var/amount = input("Amount:", "Transfer Plasma to [M]") as num
+	var/amount = tgui_input_number(usr, "Количество:", "Передача плазмы: [M]")
 	if (amount)
 		amount = min(abs(round(amount)), user.getPlasma())
 		if (get_dist(user,M) <= 1)
@@ -167,7 +173,11 @@ Doesn't work on other aliens/AI.*/
 
 
 /obj/effect/proc_holder/alien/acid/fire(mob/living/carbon/alien/user)
-	var/O = input("Select what to dissolve:","Dissolve",null) as obj|turf in oview(1,user)
+	var/list/dissolve_options = list()
+	for(var/atom/option in oview(1, user))
+		if(isobj(option) || isturf(option))
+			dissolve_options += option
+	var/O = tgui_input_list(usr, "Выберите, что растворить:", "Растворение", dissolve_options, null)
 	if(!O || user.incapacitated())
 		return FALSE
 	else
@@ -200,7 +210,9 @@ Doesn't work on other aliens/AI.*/
 
 /obj/effect/proc_holder/alien/set_genital/fire(mob/living/carbon/user)
 	if(active)
-		var/genital = input("Выберите тип гениталий","Выбор гениталий") as null|anything in genitals
+		var/genital = tgui_input_list(usr, "Выберите тип гениталий", "Выбор гениталий", genitals)
+		if(isnull(genital))
+			return FALSE
 		var/obj/item/organ/genital/genital_path = genitals[genital]
 		if(!user.internal_organs.Find(genital_path)) //Позволяет убрать генеталии, если они уже есть
 			genital_path.Insert(usr)
@@ -213,13 +225,13 @@ Doesn't work on other aliens/AI.*/
 			if(genital == "Член")
 				var/obj/item/organ/genital/penis/P = user.getorganslot(ORGAN_SLOT_PENIS)
 				P.max_length = 120
-				var/size = input(user, "Введите желаемый размер полового органа в пределах([P.min_length]-[P.max_length])", "Параметры члена") as null|num
+				var/size = tgui_input_number(user, "Введите желаемый размер полового органа в пределах([P.min_length]-[P.max_length])", "Параметры члена")
 				if(size == null)
 					return
 				if(size >= P.max_length)
 					size = P.max_length
 				P.length = size
-				var/diameter = input(user, "Введите желаемый диаметр полового органа в пределах ([COCK_DIAMETER_RATIO_DEF]-2)", "Параметры члена") as null|num
+				var/diameter = tgui_input_number(user, "Введите желаемый диаметр полового органа в пределах ([COCK_DIAMETER_RATIO_DEF]-2)", "Параметры члена")
 				if(diameter == null && diameter <= COCK_DIAMETER_RATIO_DEF)
 					diameter = COCK_DIAMETER_RATIO_DEF
 				if(diameter >= 2)
@@ -323,7 +335,7 @@ Doesn't work on other aliens/AI.*/
 	if(!check_vent_block(user))
 		return FALSE
 
-	var/choice = input("Choose what you wish to shape.","Resin building") as null|anything in structures
+	var/choice = tgui_input_list(usr, "Выберите, что слепить.", "Постройки из смолы", structures)
 	if(!choice)
 		return FALSE
 	if (!cost_check(check_turf,user))

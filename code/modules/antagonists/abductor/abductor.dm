@@ -98,7 +98,7 @@
 	var/list/current_teams = list()
 	for(var/datum/team/abductor_team/T in GLOB.antagonist_teams)
 		current_teams[T.name] = T
-	var/choice = input(admin,"Add to which team ?") as null|anything in (current_teams + "new team")
+	var/choice = tgui_input_list(admin, "В какую команду добавить?", "Команда", (current_teams + "new team"), localize = list("new team"))
 	if (choice == "new team")
 		team = new
 	else if(choice in current_teams)
@@ -118,7 +118,7 @@
 		to_chat(admin, "<span class='warning'>This only works on humans!</span>")
 		return
 	var/mob/living/carbon/human/H = owner.current
-	var/gear = alert(admin,"Agent or Scientist Gear","Gear","Agent","Scientist")
+	var/gear = tgui_alert(admin, "Снаряжение агента или учёного?", "Снаряжение", list("Agent", "Scientist"))
 	if(gear)
 		if(gear=="Agent")
 			H.equipOutfit(/datum/outfit/abductor/agent)

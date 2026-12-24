@@ -346,7 +346,10 @@
 			if(params["prisoner_name"])
 				prisoner_name = params["prisoner_name"]
 			else
-				prisoner_name = input("Prisoner Name:", name, prisoner_name) as text|null
+				var/new_name = tgui_input_text(usr, "Имя заключённого:", name, prisoner_name, trim_input = FALSE)
+				if(isnull(new_name) || QDELETED(src) || !allowed(usr))
+					return FALSE
+				prisoner_name = new_name
 			if(prisoner_name)
 				var/datum/data/record/R = GLOB.data_core.security_by_name[prisoner_name]
 				if(istype(R))
@@ -354,10 +357,15 @@
 				else
 					prisoner_hasrecord = FALSE
 		if("prisoner_charge")
-			prisoner_charge = input("Prisoner Charge:", name, prisoner_charge) as text|null
+			var/new_charge = tgui_input_text(usr, "Обвинение:", name, prisoner_charge, trim_input = FALSE)
+			if(isnull(new_charge) || QDELETED(src) || !allowed(usr))
+				return FALSE
+			prisoner_charge = new_charge
 		if("prisoner_time")
-			prisoner_time = input("Prisoner Time (in minutes):", name, prisoner_time) as num|null
-			prisoner_time = min(max(round(prisoner_time), 0), PERMABRIG_TIME)
+			var/new_time = tgui_input_number(usr, "Срок заключения (в минутах):", name, prisoner_time)
+			if(isnull(new_time) || QDELETED(src) || !allowed(usr))
+				return FALSE
+			prisoner_time = min(max(round(new_time), 0), PERMABRIG_TIME)
 		if("start")
 			if(!prisoner_name || !prisoner_charge || !prisoner_time)
 				return FALSE
@@ -372,12 +380,14 @@
 			update_icon()
 		if("add_timer")
 			if(timing)
-				var/add_reason = sanitize(copytext(input(usr, "Reason:", name, "") as text|null, 1, MAX_MESSAGE_LEN))
+				var/add_reason = sanitize(copytext(tgui_input_text_raw(usr, "Причина:", name, ""), 1, MAX_MESSAGE_LEN))
 				if(!add_reason)
 					to_chat(usr, span_warning("Must specify the reason!"))
 					return FALSE
-				prisoner_time_add = input(usr, "Minutes to add:", name, prisoner_time_add) as num|null
-				prisoner_time_add = min(max(round(prisoner_time_add), 0), PERMABRIG_TIME)
+				var/time_to_add = tgui_input_number(usr, "Сколько минут добавить:", name, prisoner_time_add)
+				if(isnull(time_to_add) || QDELETED(src) || !allowed(usr) || !timing)
+					return FALSE
+				prisoner_time_add = min(max(round(time_to_add), 0), PERMABRIG_TIME)
 				if(!prisoner_time_add)
 					to_chat(usr, span_warning("Must specify the number!"))
 					return FALSE
@@ -398,7 +408,9 @@
 
 		if("restart_timer")
 			if(timing)
-				var/reset_reason = sanitize(copytext(input(usr, "Reason for resetting timer:", name, "") as text|null, 1, MAX_MESSAGE_LEN))
+				var/reset_reason = sanitize(copytext(tgui_input_text_raw(usr, "Причина сброса таймера:", name, ""), 1, MAX_MESSAGE_LEN))
+				if(QDELETED(src) || !allowed(usr) || !timing)
+					return FALSE
 				if(!reset_reason)
 					to_chat(usr, span_warning("Cancelled reset: reason field is required."))
 					return FALSE
@@ -459,8 +471,12 @@
 	overlays += image('icons/obj/status_display.dmi', icon_state=picture_state)
 
 /obj/machinery/door_timer/proc/return_time_input()
-	var/mins = input(usr, "Minutes", "Enter number of minutes", 0) as num
-	var/seconds = input(usr, "Seconds", "Enter number of seconds", 0) as num
+	var/mins = tgui_input_number(usr, "Минуты", "Введите количество минут", 0)
+	if(isnull(mins))
+		return
+	var/seconds = tgui_input_number(usr, "Секунды", "Введите количество секунд", 0)
+	if(isnull(seconds))
+		return
 	var/totaltime = (seconds + (mins * 60))
 	return totaltime
 

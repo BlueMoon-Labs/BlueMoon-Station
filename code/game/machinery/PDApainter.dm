@@ -180,7 +180,7 @@
 		return
 
 	var/obj/item/modular_computer/pda/original_pda = storedpda
-	var/choice = input(user, "Выберите новый цветовую схему.", "Покраска ПДА") as null|anything in sort_list(display_map)
+	var/choice = tgui_input_list(user, "Выберите новую цветовую схему.", "Покраска ПДА", sort_list(display_map))
 	if(!choice || QDELETED(storedpda) || storedpda != original_pda || !in_range(src, user))
 		return
 

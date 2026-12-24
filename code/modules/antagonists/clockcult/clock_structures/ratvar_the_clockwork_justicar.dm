@@ -45,8 +45,8 @@
 
 //ATTACK GHOST IGNORING PARENT RETURN VALUE
 /obj/structure/destructible/clockwork/massive/ratvar/attack_ghost(mob/dead/observer/O)
-	var/alertresult = alert(O, "Принять свет Юстициара? После этого вас больше нельзя будет клонировать!",, "Да", "Нет")
-	if(alertresult == "Нет" || QDELETED(O) || !istype(O) || !O.key)
+	var/alertresult = tgui_alert(O, "Принять свет Юстициара? После этого вас больше нельзя будет клонировать!", null, list("Да", "Нет"))
+	if(alertresult != "Да" || QDELETED(O) || !istype(O) || !O.key)
 		return FALSE
 	var/mob/living/simple_animal/drone/cogscarab/ratvar/R = new/mob/living/simple_animal/drone/cogscarab/ratvar(get_turf(src))
 	R.visible_message("<span class='heavy_brass'>[R] материализуется, и его глаза вспыхивают алым светом!</span>")

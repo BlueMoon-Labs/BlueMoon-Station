@@ -265,6 +265,62 @@
 	TEST_ASSERT(!QDELETED(steak), "Reheating destroyed a finished dish")
 	TEST_ASSERT_EQUAL(steak.reagents.total_volume, expected_volume, "Reheating changed the dish's nutrition")
 
+// Решётка костра жарит мясо и рыбу с учётом времени, а не через обработчик микроволновки.
+/datum/unit_test/kitchen_bonfire_cooking/Run()
+	var/obj/structure/bonfire/bonfire = allocate(/obj/structure/bonfire)
+	var/turf/kitchen = get_turf(bonfire)
+	bonfire.grill = TRUE
+	bonfire.StartBurning()
+	TEST_ASSERT(bonfire.burning, "The test bonfire did not ignite")
+	STOP_PROCESSING(SSobj, bonfire)
+	var/mob/living/carbon/human/chef = allocate(/mob/living/carbon/human, get_step(kitchen, EAST))
+	for(var/raw_type in list(/obj/item/reagent_containers/food/snacks/meat/slab, /obj/item/food/fishmeat))
+		var/obj/item/reagent_containers/food/snacks/raw = allocate(raw_type)
+		var/cooked_type = raw.cooked_type
+		var/expected_volume = raw.reagents.total_volume
+		TEST_ASSERT(chef.put_in_active_hand(raw), "The chef could not hold [raw_type]")
+		bonfire.attackby(raw, chef)
+		TEST_ASSERT_EQUAL(raw.loc, kitchen, "The bonfire did not accept [raw_type] onto its grill")
+		bonfire.process(cooking_seconds_needed(COOK_GRIDDLE) - 1)
+		TEST_ASSERT(!QDELETED(raw), "The bonfire cooked [raw_type] before enough heating time elapsed")
+		bonfire.process(1)
+		TEST_ASSERT(QDELETED(raw), "The bonfire did not cook [raw_type]")
+		var/obj/item/reagent_containers/food/snacks/cooked = locate(cooked_type) in kitchen
+		TEST_ASSERT_NOTNULL(cooked, "The bonfire did not produce [cooked_type]")
+		allocated += cooked
+		TEST_ASSERT(!(cooked.foodtype & RAW), "The bonfire's cooked result is still raw")
+		for(var/reagent_type in cooked.bonus_reagents)
+			expected_volume += cooked.bonus_reagents[reagent_type]
+		TEST_ASSERT_EQUAL(cooked.reagents.total_volume, expected_volume, "The bonfire changed the cooked ingredient's nutrition")
+		qdel(cooked)
+
+// Костёр готовит заготовки для жарки, но не подменяет духовку и варку в кастрюле.
+/datum/unit_test/kitchen_bonfire_heat_methods/Run()
+	var/obj/structure/bonfire/bonfire = allocate(/obj/structure/bonfire)
+	var/turf/kitchen = get_turf(bonfire)
+	bonfire.grill = TRUE
+	bonfire.StartBurning()
+	TEST_ASSERT(bonfire.burning, "The test bonfire did not ignite")
+	STOP_PROCESSING(SSobj, bonfire)
+	var/datum/crafting_recipe/food/kebab/recipe = allocate(/datum/crafting_recipe/food/kebab)
+	TEST_ASSERT_EQUAL(recipe.cooking_method, COOK_GRIDDLE, "The kebab recipe no longer requires grilling")
+	var/obj/item/cooking_preparation/preparation = allocate(/obj/item/cooking_preparation, kitchen, recipe)
+	allocate(/obj/item/stack/rods, preparation, 1, FALSE)
+	for(var/index in 1 to 2)
+		allocate(/obj/item/reagent_containers/food/snacks/meat/steak/plain, preparation)
+	var/obj/item/reagent_containers/food/snacks/egg/egg = allocate(/obj/item/reagent_containers/food/snacks/egg, kitchen)
+	var/obj/item/reagent_containers/food/snacks/dough/dough = allocate(/obj/item/reagent_containers/food/snacks/dough, kitchen)
+	bonfire.process(cooking_seconds_needed(COOK_GRIDDLE))
+	TEST_ASSERT(QDELETED(preparation), "The bonfire did not cook a griddle preparation")
+	var/obj/item/reagent_containers/food/snacks/kebab/monkey/kebab = locate(recipe.result) in kitchen
+	TEST_ASSERT_NOTNULL(kebab, "The bonfire did not produce the prepared kebab")
+	allocated += kebab
+	TEST_ASSERT(kebab.reagents.total_volume > 0, "The bonfire produced an empty kebab")
+	TEST_ASSERT(!QDELETED(egg), "The bonfire boiled an egg without a pot")
+	TEST_ASSERT_EQUAL(egg.seconds_heated, 0, "The bonfire applied stovetop heat to an egg")
+	TEST_ASSERT(!QDELETED(dough), "The bonfire baked dough without an oven")
+	TEST_ASSERT_EQUAL(dough.seconds_heated, 0, "The bonfire applied oven heat to dough")
+
 /// Combining full ingredients must preserve every reagent and leave room for the cooking bonus.
 /datum/unit_test/kitchen_combined_reagent_capacity/Run()
 	var/datum/crafting_recipe/food/kebab/recipe = allocate(/datum/crafting_recipe/food/kebab)

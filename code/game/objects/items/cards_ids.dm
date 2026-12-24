@@ -706,9 +706,9 @@
 
 		var/popup_input
 		if(bank_support == ID_FREE_BANK_ACCOUNT)
-			popup_input = alert(user, "Choose Action", "Agent ID", "Show", "Forge/Reset", "Change Account ID")
+			popup_input = tgui_alert(user, "Выберите действие.", "Карта агента", list("Show", "Forge/Reset", "Change Account ID"))
 		else
-			popup_input = alert(user, "Choose Action", "Agent ID", "Show", "Forge/Reset")
+			popup_input = tgui_alert(user, "Выберите действие.", "Карта агента", list("Show", "Forge/Reset"))
 		if(!user.canUseTopic(src, BE_CLOSE, FALSE))
 			return
 		if(popup_input == "Forge/Reset" && !forged)
@@ -895,7 +895,7 @@
 	if(isliving(user) && user.mind)
 
 		var/popup_input
-		popup_input = alert(user, "Choose Action", "Callsign ID", "Show", "Forge/Reset")
+		popup_input = tgui_alert(user, "Выберите действие.", "Карта позывного", list("Show", "Forge/Reset"))
 		if(!user.canUseTopic(src, BE_CLOSE, FALSE))
 			return
 		if(popup_input == "Forge/Reset" && !forged)
@@ -1384,7 +1384,7 @@
 	if(user.incapacitated() || !istype(user))
 		to_chat(user, "<span class='warning'>You can't do that right now!</span>")
 		return TRUE
-	if(alert("Are you sure you want to recolor your id?", "Confirm Repaint", "Yes", "No") == "Yes")
+	if(tgui_alert(usr, "Перекрасить карту?", "Подтверждение покраски", list("Да", "Нет")) == "Да")
 		var/energy_color_input = tgui_input_color(usr,"","Choose Energy Color",id_color)
 		if(!in_range(src, user) || !energy_color_input)
 			return TRUE

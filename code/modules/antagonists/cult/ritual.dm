@@ -55,7 +55,7 @@ This file contains the cult dagger and rune list code
 
 	if(!check_rune_turf(Turf, user))
 		return
-	entered_rune_name = input(user, "Choose a rite to scribe.", "Sigils of Power") as null|anything in GLOB.rune_types
+	entered_rune_name = tgui_input_list(user, "Выберите ритуал для начертания.", "Печати силы", GLOB.rune_types)
 	if(!src || QDELETED(src) || !Adjacent(user) || user.incapacitated() || !check_rune_turf(Turf, user))
 		return
 	rune_to_scribe = GLOB.rune_types[entered_rune_name]
@@ -103,8 +103,8 @@ This file contains the cult dagger and rune list code
 		if(!(A in summon_objective.summon_spots))
 			to_chat(user, "<span class='cultlarge'>The Geometer can only be summoned where the veil is weak - in [english_list(summon_objective.summon_spots)]!</span>")
 			return
-		var/confirm_final = alert(user, "This is the FINAL step to summon Nar'Sie; it is a long, painful ritual and the crew will be alerted to your presence", "Are you prepared for the final battle?", "My life for Nar'Sie!", "No")
-		if(confirm_final == "No")
+		var/confirm_final = tgui_alert(user, "Это ПОСЛЕДНИЙ шаг призыва Нар'Си. Ритуал долгий и мучительный; экипаж узнает о вашем присутствии.", "Готовы к последней битве?", list("My life for Nar'Sie!", "No"))
+		if(confirm_final != "My life for Nar'Sie!")
 			to_chat(user, "<span class='cult'>You decide to prepare further before scribing the rune.</span>")
 			return
 		Turf = get_turf(user)

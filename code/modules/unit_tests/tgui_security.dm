@@ -194,3 +194,86 @@
 	TEST_ASSERT(length(received) && length(received) < length(assets), "A large inventory must preserve a readable subset instead of being discarded in full")
 	TEST_ASSERT_EQUAL(received["preview-1.png"], hash, "Cached assets in the saved subset still avoid retransmission")
 	TEST_ASSERT_EQUAL(asset_cache_inventory_json(received), saved, "The saved subset must survive repeated logins without losing more entries")
+
+/datum/unit_test/tgui_prompt_untrusted_answers/Run()
+	var/mob/user = allocate(/mob)
+	var/datum/tgui_input_text/text_input = allocate(/datum/tgui_input_text, user, "Текст", "Заголовок", "", 10, FALSE, FALSE, 0)
+	var/datum/tgui/text_ui = new(user, text_input, "TextInputModal")
+	allocated += text_ui
+	text_ui.status = UI_INTERACTIVE
+	for(var/invalid_text in list(null, 123, list("текст")))
+		text_input.ui_act("submit", list("entry" = invalid_text), text_ui)
+		TEST_ASSERT_NULL(text_input.entry, "Ответ другого типа не должен попадать в текстовый диалог")
+		TEST_ASSERT(!text_input.closed, "Некорректный ответ не должен закрывать диалог")
+	text_input.ui_act("submit", list("entry" = "  Текст  "), text_ui)
+	TEST_ASSERT_EQUAL(text_input.entry, "Текст", "Корректный текст проходит штатную санитизацию")
+	text_ui.status = UI_INTERACTIVE
+	text_input.ui_act("submit", list("entry" = "Подмена"), text_ui)
+	TEST_ASSERT_EQUAL(text_input.entry, "Текст", "Повторная отправка не изменяет закрытый диалог")
+
+	var/datum/tgui_input_number/number_input = allocate(/datum/tgui_input_number, user, "Число", "Заголовок", 1, 10, 0, 0, TRUE)
+	var/datum/tgui/number_ui = new(user, number_input, "NumberInputModal")
+	allocated += number_ui
+	number_ui.status = UI_INTERACTIVE
+	for(var/invalid_number in list(null, "1", list(1), -1, 11, INFINITY, -INFINITY))
+		number_input.ui_act("submit", list("entry" = invalid_number), number_ui)
+		TEST_ASSERT_NULL(number_input.entry, "Некорректное число не принимается и не вызывает runtime")
+		TEST_ASSERT(!number_input.closed, "Некорректное число не закрывает диалог")
+	number_input.ui_act("submit", list("entry" = 3.75), number_ui)
+	TEST_ASSERT_EQUAL(number_input.entry, 3, "Клиент не может обойти серверное округление")
+
+	var/datum/tgui_list_input/list_input = allocate(/datum/tgui_list_input, user, "Выбор", "Заголовок", list("первый", "второй"), null, 0)
+	var/datum/tgui/list_ui = new(user, list_input, "ListInputModal")
+	allocated += list_ui
+	list_ui.status = UI_INTERACTIVE
+	for(var/invalid_entry in list(null, 1, list("первый"), "чужой вариант"))
+		list_input.ui_act("submit", list("entry" = invalid_entry), list_ui)
+		TEST_ASSERT_NULL(list_input.choice, "Список отвергает неверный тип и неизвестный пункт")
+	list_input.ui_act("submit", list("entry" = "первый"), list_ui)
+	TEST_ASSERT_EQUAL(list_input.choice, "первый", "Известный пункт списка принимается")
+	list_input.ui_act("submit", list("entry" = "второй"), list_ui)
+	TEST_ASSERT_EQUAL(list_input.choice, "первый", "Закрытый список не принимает повторный выбор")
+
+	var/datum/tgui_alert/alert_input = allocate(/datum/tgui_alert, user, "Текст", "Заголовок", list("Yes", "No"), 0, TRUE)
+	var/datum/tgui/alert_ui = new(user, alert_input, "AlertModal")
+	allocated += alert_ui
+	alert_ui.status = UI_INTERACTIVE
+	for(var/invalid_button in list(null, 1, list("Да"), "Yes", "чужая кнопка"))
+		alert_input.ui_act("choose", list("choice" = invalid_button), alert_ui)
+		TEST_ASSERT_NULL(alert_input.choice, "Подтверждение принимает только показанные подписи кнопок")
+	alert_input.ui_act("choose", list("choice" = "Да"), alert_ui)
+	TEST_ASSERT_EQUAL(alert_input.choice, "Yes", "Русская кнопка возвращает исходное значение")
+	alert_input.ui_act("choose", list("choice" = "Нет"), alert_ui)
+	TEST_ASSERT_EQUAL(alert_input.choice, "Yes", "Повторный ответ не меняет подтверждение")
+
+	var/datum/tgui_checkbox_input/checkbox_input = allocate(/datum/tgui_checkbox_input, user, "Выбор", "Заголовок", list("а", "б"), 1, 2, 0)
+	var/datum/tgui/checkbox_ui = new(user, checkbox_input, "CheckboxInput")
+	allocated += checkbox_ui
+	checkbox_ui.status = UI_INTERACTIVE
+	for(var/invalid_selection in list("а", list("чужой вариант"), list("а", "а")))
+		checkbox_input.ui_act("submit", list("entry" = invalid_selection), checkbox_ui)
+		TEST_ASSERT_NULL(checkbox_input.choices, "Выбор ограничен уникальными пунктами исходного списка")
+		TEST_ASSERT(!checkbox_input.closed, "Поддельный выбор не закрывает диалог")
+	checkbox_input.ui_act("submit", list("entry" = list("а" = "поддельное значение")), checkbox_ui)
+	TEST_ASSERT_EQUAL(length(checkbox_input.choices), 1, "Корректный пункт принимается")
+	TEST_ASSERT_NULL(checkbox_input.choices["а"], "Значения ассоциативного списка клиента не передаются вызывающему")
+
+/datum/unit_test/tgui_prompt_localized_values/Run()
+	var/datum/tgui_list_input/localized = allocate(/datum/tgui_list_input, null, "Выбор", "Заголовок", list("High", "None"), "High", 0, TRUE)
+	TEST_ASSERT_EQUAL(localized.default, "Высокая", "Начальный выбор переводится вместе с подписью")
+	TEST_ASSERT_EQUAL(localized.items_map["Высокая"], "High", "Перевод не меняет значение для базы данных")
+	var/datum/tgui_list_input/names = allocate(/datum/tgui_list_input, null, "Выбор", "Заголовок", list("High", "None"), "High", 0)
+	TEST_ASSERT_EQUAL(names.items[1], "High", "Имена и названия без явного перевода сохраняются")
+	var/datum/tgui_list_input/mixed = allocate(/datum/tgui_list_input, null, "Выбор", "Заголовок", list("none", "High"), "none", 0, list("none"))
+	TEST_ASSERT_EQUAL(mixed.items[1], "нет", "Служебный пункт смешанного списка переводится")
+	TEST_ASSERT_EQUAL(mixed.items[2], "High", "Имя игрока в смешанном списке не переводится")
+	var/datum/tgui_list_input/collisions = allocate(/datum/tgui_list_input, null, "Выбор", "Заголовок", list("Yes", "Да", "Да (2)"), "Yes", 0, TRUE)
+	TEST_ASSERT_EQUAL(length(collisions.items), 3, "Совпавшие подписи не теряют варианты")
+	TEST_ASSERT_NOTEQUAL(collisions.items[1], collisions.items[2], "Совпавшие подписи получают разные ключи")
+	TEST_ASSERT_EQUAL(collisions.items_map[collisions.items[1]], "Yes", "Первый исходный ответ сохранён")
+	TEST_ASSERT_EQUAL(collisions.items_map[collisions.items[2]], "Да", "Второй исходный ответ сохранён")
+	TEST_ASSERT_NOTEQUAL(collisions.items[2], collisions.items[3], "Готовый суффикс дубликата не перезаписывает предыдущий ответ")
+	TEST_ASSERT_EQUAL(collisions.items_map[collisions.items[3]], "Да (2)", "Ответ с готовым суффиксом сохранён")
+	var/datum/tgui_alert/alert = allocate(/datum/tgui_alert, null, "Текст", "Заголовок", list("Yes", "Cancel"), 0, TRUE)
+	TEST_ASSERT_EQUAL(alert.buttons[1], "Да", "Кнопка подтверждения отображается по-русски")
+	TEST_ASSERT_EQUAL(alert.button_values["Да"], "Yes", "Подпись кнопки не меняет контракт ответа")

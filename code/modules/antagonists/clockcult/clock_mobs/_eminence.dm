@@ -133,7 +133,7 @@
 	if(!G.recalls_remaining)
 		to_chat(src, "<span class='warning'>Ковчег больше не может призывать слуг!</span>")
 		return
-	if(alert(src, "Инициировать массовое возвращение?", "Массовое возвращение", "Да", "Нет") != "Да" || QDELETED(src) || QDELETED(G) || !G.obj_integrity)
+	if(tgui_alert(src, "Инициировать массовое возвращение?", "Массовое возвращение", list("Да", "Нет")) != "Да" || QDELETED(src) || QDELETED(G) || !G.obj_integrity)
 		return
 	G.initiate_mass_recall() //wHOOPS LOOKS LIKE A HULK GOT THROUGH
 
@@ -158,7 +158,7 @@
 				commands += "Запитайте эту структуру"
 			if(P.obj_integrity < P.max_integrity)
 				commands += "Почините эту структуру"
-	var/roma_invicta = input(src, "Выбери команду, которую хочешь отдать своему культу!", "Выполнение команд") as null|anything in commands
+	var/roma_invicta = tgui_input_list(src, "Выбери команду, которую хочешь отдать своему культу!", "Выполнение команд", commands)
 	if(!roma_invicta)
 		return
 	var/command_text = ""
@@ -292,7 +292,7 @@
 		to_chat(owner, "<span class='warning'>Нет обелисков, на которые можно было бы телепортироваться!</span>")
 		return
 
-	var/target_key = input(owner, "Выберите обелиск, к которому хотите телепортироваться.", "Телепорт к обелиску") as null|anything in possible_targets
+	var/target_key = tgui_input_list(owner, "Выберите обелиск, к которому хотите телепортироваться.", "Телепорт к обелиску", possible_targets)
 	var/obj/structure/destructible/clockwork/powered/clockwork_obelisk/target = possible_targets[target_key]
 
 	if(!target_key || !owner)
@@ -336,6 +336,6 @@
 /datum/action/innate/eminence/mass_recall/Activate()
 	var/obj/structure/destructible/clockwork/massive/celestial_gateway/G = GLOB.ark_of_the_clockwork_justiciar
 	if(G && !G.recalling && G.recalls_remaining)
-		if(alert(owner, "Инициировать массовый отзыв?", "Массовый отзыв", "Да", "Нет") != "Да" || QDELETED(owner) || QDELETED(G) || !G.obj_integrity)
+		if(tgui_alert(owner, "Инициировать массовый отзыв?", "Массовый отзыв", list("Да", "Нет")) != "Да" || QDELETED(owner) || QDELETED(G) || !G.obj_integrity)
 			return
 		G.initiate_mass_recall()

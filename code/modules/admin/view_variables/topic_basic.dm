@@ -68,7 +68,7 @@
 			if(length(GLOB.refcount_monitors) >= REFCOUNT_MONITOR_MAX)
 				to_chat(usr, "<span class='warning'>Достигнут лимит одновременных мониторов ([REFCOUNT_MONITOR_MAX]). Stop Refcount Monitors для сброса.</span>", confidential = TRUE)
 				return
-			var/duration_minutes = input(usr, "Длительность мониторинга, минут:", "Монитор refcount", 5) as num|null
+			var/duration_minutes = tgui_input_number(usr, "Длительность мониторинга, минут:", "Монитор refcount", 5)
 			if(isnull(duration_minutes) || duration_minutes <= 0 || isnull(target))
 				return
 			new /datum/refcount_monitor(target, usr.client, duration_minutes MINUTES)
@@ -86,7 +86,7 @@
 		names += componentsubtypes
 		names += "---Elements---"
 		names += sort_list(subtypesof(/datum/element), GLOBAL_PROC_REF(cmp_typepaths_asc))
-		var/result = input(usr, "Choose a component/element to add","better know what ur fuckin doin pal") as null|anything in names
+		var/result = tgui_input_list(usr, "Выберите компонент или элемент для добавления.", "Лучше бы тебе знать, что ты, блядь, делаешь", names)
 		if(!usr || !result || result == "---Components---" || result == "---Elements---")
 			return
 		if(QDELETED(src))

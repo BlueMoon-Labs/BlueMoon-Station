@@ -65,17 +65,19 @@
         src.spamcheck = 0
 
 /obj/item/device/hailer/verb/set_message()
-    set name = "Set Hailer Message"
-    set category = "Object"
-    set desc = "Изменить сообщение, которое произнесет ваш hailer."
+	set name = "Set Hailer Message"
+	set category = "Object"
+	set desc = "Изменить сообщение, которое произнесет ваш hailer."
 
-    var/new_message = input(usr, "Введите новое сообщение (оставьте пустым для сброса):") as text
-    if(!new_message || new_message == "")
-        src.use_message = "Halt! Security!"
-    else
-        src.use_message = capitalize(copytext(sanitize(new_message), 1, MAX_MESSAGE_LEN))
+	var/new_message = tgui_input_text(usr, "Введите новое сообщение (оставьте пустым для сброса):", "", trim_input = FALSE)
+	if(isnull(new_message))
+		return
+	if(!new_message || new_message == "")
+		src.use_message = "Стоять! Служба безопасности!"
+	else
+		src.use_message = capitalize(copytext(sanitize(new_message), 1, MAX_MESSAGE_LEN))
 
-    usr << "Вы настроили Hailer на фразу: \"[src.use_message]\"."
+	usr << "Вы настроили Hailer на фразу: \"[src.use_message]\"."
 
 /obj/item/device/hailer/emag_act(remaining_charges, mob/user)
     if(isnull(src.insults))

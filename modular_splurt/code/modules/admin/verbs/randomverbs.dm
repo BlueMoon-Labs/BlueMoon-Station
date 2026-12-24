@@ -11,7 +11,7 @@
 			return
 
 	message_admins("[key_name_admin(src)] has started answering [ADMIN_LOOKUPFLW(M)]'s prayer / faction PM.")
-	var/msg = input("Contents of the message", text("Subtle PM to [M.key]")) as text
+	var/msg = tgui_input_text(usr, "Текст сообщения", text("Скрытое сообщение для [M.key]"), trim_input = FALSE)
 	if (!msg)
 		message_admins("[key_name_admin(src)] decided not to answer [ADMIN_LOOKUPFLW(M)]'s prayer / faction PM.")
 		return

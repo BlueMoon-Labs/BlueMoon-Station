@@ -244,7 +244,7 @@
 
 /obj/machinery/shuttle_scrambler/interact(mob/user)
 	if(!active)
-		if(alert(user, "Включение устройства позволит отследить шаттл с помощью GPS. Вы уверены?", "Scrambler", "Да", "Нет") == "Нет")
+		if(tgui_alert(user, "Включение устройства позволит отследить шаттл с помощью GPS. Вы уверены?", "Глушитель", list("Да", "Нет")) != "Да")
 			return
 		if(active || !user.canUseTopic(src, BE_CLOSE))
 			return

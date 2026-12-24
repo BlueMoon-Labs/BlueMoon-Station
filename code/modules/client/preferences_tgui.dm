@@ -619,11 +619,7 @@
 			var/dirty_var
 			switch(flag)
 				if("no_antag")
-					toggles ^= NO_ANTAG
-					if(toggles & NO_ANTAG)
-						toggles &= ~MIDROUND_ANTAG
-					else
-						toggles |= MIDROUND_ANTAG
+					set_antag_roles_enabled(!!(toggles & NO_ANTAG))
 					dirty_var = "toggles"
 				if("midround_antag")
 					toggles ^= MIDROUND_ANTAG

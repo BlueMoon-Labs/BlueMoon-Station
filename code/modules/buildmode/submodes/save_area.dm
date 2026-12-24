@@ -30,7 +30,7 @@ GLOBAL_VAR_INIT(save_area_executing, FALSE)
 		return
 	//Emergency check
 	if(L.map.len > 1600)
-		var/confirm = alert("Uhm, are you sure, the area is quiet large?", "Run generator", "Yes", "No")
+		var/confirm = tgui_alert(usr, "Вы уверены? Область довольно большая.", "Запуск генератора", list("Yes", "No"))
 		if(confirm != "Yes")
 			return
 
@@ -61,5 +61,5 @@ GLOBAL_VAR_INIT(save_area_executing, FALSE)
 	//Step 4: Remove the file from the server (hopefully we can find a way to avoid step)
 	fdel(filedir)
 	log_game("[L.map.len] turfs have been saved by [ckey(usr)]")
-	alert("Area saved successfully.", "Action Successful!", "Ok")
+	tgui_alert(usr, "Область успешно сохранена.", "Готово", list("ОК"))
 	GLOB.save_area_executing = FALSE
