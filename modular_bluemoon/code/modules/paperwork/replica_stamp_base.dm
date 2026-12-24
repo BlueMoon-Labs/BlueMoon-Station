@@ -82,7 +82,7 @@
 			to_chat(user, "<span class='warning'>You need to hold the [src] in your hands to properly process it!</span>")
 			return
 
-		var/stamp_type = input(usr, "You want to make a...", "Choose the pattern", types[1]) as null | anything in types
+		var/stamp_type = tgui_input_list(usr, "Какую печать вы хотите изготовить?", "Выбор узора", types, types[1])
 		if(stamp_type == null)
 			return
 

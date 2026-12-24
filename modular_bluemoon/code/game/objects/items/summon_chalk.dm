@@ -60,7 +60,7 @@
 	if(!length(candidates))
 		to_chat(M, span_userdanger("Призывать некого!"))
 		return
-	var/target_info = input(M, "Выберите, кого призвать:", "Призыв") as null|anything in candidates
+	var/target_info = tgui_input_list(M, "Выберите, кого призвать:", "Призыв", candidates)
 	if(!target_info)
 		return
 	try_summon(M, candidates[target_info])

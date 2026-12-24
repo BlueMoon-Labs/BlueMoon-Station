@@ -9,12 +9,13 @@
 	var/target_path
 
 /datum/smite/supply_pod_quick/configure(client/user)
-	var/attempted_target_path = input(
+	var/attempted_target_path = tgui_input_text(
 		user,
-		"Enter typepath of an atom you'd like to send with the pod (type \"empty\" to send an empty pod):",
-		"Typepath",
+		"Введите путь типа атома для доставки капсулой (\"empty\" — пустая капсула):",
+		"Путь типа",
 		"/obj/item/reagent_containers/food/snacks/grown/harebell",
-	) as null|text
+		trim_input = FALSE,
+	)
 	if (isnull(attempted_target_path)) //The user pressed "Cancel"
 		return FALSE
 
@@ -27,7 +28,7 @@
 	if(!ispath(delivery))
 		delivery = pick_closest_path(attempted_target_path)
 		if(!delivery)
-			alert(user, "ERROR: Incorrect / improper path given.")
+			tgui_alert(user, "ОШИБКА: указан неверный или неподходящий путь.", null, list("ОК"))
 			return FALSE
 	target_path = delivery
 

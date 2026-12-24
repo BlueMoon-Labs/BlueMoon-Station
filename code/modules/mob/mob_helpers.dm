@@ -386,12 +386,17 @@ It's fairly easy to fix if dealing with single letters but not so much with comp
 
 
 //change a mob's act-intent. Input the intent as a string such as "help" or use "right"/"left
-/mob/verb/a_intent_change(input as text)
+/mob/verb/a_intent_change(input = null as text|null)
 	set name = "a-intent"
 	set hidden = 1
 
 	if(!possible_a_intents || !possible_a_intents.len)
 		return
+
+	if(isnull(input))
+		input = tgui_input_list(src, "Выберите намерение.", "Выбор намерения", possible_a_intents, a_intent)
+		if(QDELETED(src) || !(input in possible_a_intents))
+			return
 
 	if(input in possible_a_intents)
 		a_intent = input

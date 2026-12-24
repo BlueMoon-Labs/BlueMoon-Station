@@ -55,7 +55,7 @@ GLOBAL_LIST_EMPTY(objectives)
 			if(possible_target == target)
 				def_value = choice_name
 
-	var/choice = input(admin, "Цель задания. После имени - согласие быть целью антагонистов, этому заданию нужно не ниже \"[antag_opt_in_level_name(required_opt_in_level)]\".", "Objective target", def_value) as null|anything in possible_targets
+	var/choice = tgui_input_list(admin, "Цель задания. После имени — согласие быть целью антагонистов; этому заданию нужно не ниже \"[antag_opt_in_level_name(required_opt_in_level)]\".", "Цель задания", possible_targets, def_value)
 	if (!choice)
 		return
 
@@ -810,12 +810,12 @@ GLOBAL_LIST_EMPTY(possible_items)
 
 /datum/objective/steal/admin_edit(mob/admin)
 	var/list/possible_items_all = GLOB.possible_items+"custom"
-	var/new_target = input(admin,"Select target:", "Objective target", steal_target) as null|anything in possible_items_all
+	var/new_target = tgui_input_list(admin, "Выберите цель:", "Цель задания", possible_items_all, steal_target)
 	if (!new_target)
 		return
 
 	if (new_target == "custom") //Can set custom items.
-		var/custom_path = input(admin,"Search for target item type:","Type") as null|text
+		var/custom_path = tgui_input_text(admin, "Найдите тип целевого предмета:", "Тип", trim_input = FALSE)
 		if (!custom_path)
 			return
 		var/obj/item/custom_target = pick_closest_path(custom_path, make_types_fancy(subtypesof(/obj/item)))
@@ -932,7 +932,7 @@ GLOBAL_LIST_EMPTY(possible_items_special)
 	return checking.researched_nodes.len >= target_amount
 
 /datum/objective/download/admin_edit(mob/admin)
-	var/count = input(admin,"How many nodes ?","Nodes",target_amount) as num|null
+	var/count = tgui_input_number(admin, "Сколько узлов?", "Узлы", target_amount)
 	if(count)
 		target_amount = count
 	update_explanation_text()
@@ -978,7 +978,7 @@ GLOBAL_LIST_EMPTY(possible_items_special)
 	return captured_amount >= target_amount
 
 /datum/objective/capture/admin_edit(mob/admin)
-	var/count = input(admin,"How many mobs to capture ?","capture",target_amount) as num|null
+	var/count = tgui_input_number(admin, "Сколько мобов захватить?", "Захват", target_amount)
 	if(count)
 		target_amount = count
 	update_explanation_text()
@@ -1028,7 +1028,7 @@ GLOBAL_LIST_EMPTY(possible_items_special)
 	explanation_text = "Extract [target_amount] compatible genome\s."
 
 /datum/objective/absorb/admin_edit(mob/admin)
-	var/count = input(admin,"How many people to absorb?","absorb",target_amount) as num|null
+	var/count = tgui_input_number(admin, "Сколько людей поглотить?", "Поглощение", target_amount)
 	if(count)
 		target_amount = count
 	update_explanation_text()
@@ -1121,7 +1121,7 @@ GLOBAL_LIST_EMPTY(possible_items_special)
 /datum/objective/destroy/admin_edit(mob/admin)
 	var/list/possible_targets = active_ais(1)
 	if(possible_targets.len)
-		var/mob/new_target = input(admin,"Select target:", "Objective target") as null|anything in possible_targets
+		var/mob/new_target = tgui_input_list(admin, "Выберите цель:", "Цель задания", possible_targets)
 		target = new_target.mind
 	else
 		to_chat(admin, "No active AIs with minds")

@@ -446,7 +446,7 @@ GLOBAL_LIST_INIT(bondage_rope_slowdowns, list(
 		return
 
 	if(src && !user.incapacitated() && in_range(user, src))
-		var/target_choice = input(user,"Choose a target for your rope.", "Rope Target") as null|anything in GLOB.bondage_rope_targets
+		var/target_choice = tgui_input_list(user, "Выберите цель для верёвки.", "Цель верёвки", GLOB.bondage_rope_targets)
 		if(src && target_choice && !user.incapacitated() && in_range(user,src))
 			sanitize_inlist(target_choice, GLOB.bondage_rope_targets, "Legs")
 			rope_target = GLOB.bondage_rope_targets[target_choice]

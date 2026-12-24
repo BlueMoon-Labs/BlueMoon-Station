@@ -5833,6 +5833,8 @@
 #include "modular_bluemoon\code\modules\mob\living\carbon\human\self_gulp_size.dm"
 #include "modular_bluemoon\code\modules\mob\living\carbon\human\vox_body_model.dm"
 #include "modular_bluemoon\code\modules\mob\living\carbon\human\vox_emotes.dm"
+#include "modular_bluemoon\code\modules\mob\living\carbon\human\species\roundstart_slime.dm"
+#include "modular_bluemoon\code\modules\mob\living\carbon\human\species\slime_form.dm"
 #include "modular_bluemoon\code\modules\mob\living\carbon\human\species\species.dm"
 #include "modular_bluemoon\code\modules\mob\living\carbon\human\species\xeno.dm"
 #include "modular_bluemoon\code\modules\mob\living\silicon\robot.dm"

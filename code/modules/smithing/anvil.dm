@@ -152,8 +152,14 @@
 	busy = TRUE
 	currentquality += qualitychange
 	var/list/shapingsteps = list("weak hit", "strong hit", "heavy hit", "fold", "draw", "shrink", "bend", "punch", "upset") //weak/strong/heavy hit affect strength. All the other steps shape.
+	var/previous_workpiece_state = workpiece_state
 	workpiece_state = WORKPIECE_INPROGRESS
-	var/stepdone = input(user, "How would you like to work the metal?") in shapingsteps
+	var/stepdone = tgui_input_list(user, "Как вы хотите обработать металл?", "Обработка металла", shapingsteps)
+	if(isnull(stepdone))
+		currentquality -= qualitychange
+		workpiece_state = previous_workpiece_state
+		busy = FALSE
+		return FALSE
 	var/steptime = 50
 	if(user.mind.skill_holder)
 		var/skillmod = user.mind.get_skill_level(/datum/skill/level/dwarfy/blacksmithing)/10 + 1

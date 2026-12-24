@@ -11,7 +11,7 @@
 		return
 
 	if(src && !user.incapacitated() && in_range(user, src))
-		var/N = input("Set rope length (0-2):","Set rope length") as null|num
+		var/N = tgui_input_number(usr, "Укажите длину верёвки (0–2):", "Длина верёвки", null)
 		if(src && isnum(N) && !user.incapacitated() && in_range(user,src))
 			N = floor(N)
 			N = clamp(N, 0, ROPE_MAX_DISTANCE_MASTER)

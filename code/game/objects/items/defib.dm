@@ -663,8 +663,9 @@
 		var/tloss = deathtimer
 		var/total_burn	= 0
 		var/total_brute	= 0
-		var/obj/item/organ/heart = H.getorgan(/obj/item/organ/heart)
 		if(do_after(user, primetimer2, H)) //placed on chest and short delay to shock for dramatic effect, revive time is 5sec total
+			var/obj/item/organ/heart = H.getorgan(/obj/item/organ/heart)
+			var/requires_heart = !H.dna?.species || H.dna.species.mutant_heart
 			for(var/obj/item/carried_item in H.contents)
 				if(istype(carried_item, /obj/item/clothing/suit/space))
 					if((!combat && !req_defib) || (req_defib && !defib.combat))
@@ -696,9 +697,9 @@
 					failed = "<span class='warning'>[defib] жужжит: Устройство работает только в пределах Сектора H. Операция прервана.</span>"
 				else if (!mesa_mode && tplus > tlimit)
 					failed = "<span class='warning'>[req_defib ? "[defib]" : "[src]"] жужжит: Реанимация не удалась - тело слишком долго разлагалось. Дальнейшие попытки бесполезны.</span>"
-				else if (!mesa_mode && !heart)
+				else if (!mesa_mode && requires_heart && !heart)
 					failed = "<span class='warning'>[req_defib ? "[defib]" : "[src]"] жужжит: Реанимация не удалась - у пациента отсутствует сердце.</span>"
-				else if (!mesa_mode && heart.organ_flags & ORGAN_FAILING)
+				else if (!mesa_mode && requires_heart && (heart.organ_flags & ORGAN_FAILING))
 					failed = "<span class='warning'>[req_defib ? "[defib]" : "[src]"] жужжит: Реанимация не удалась - сердце пациента сильно повреждено.</span>"
 				else if(!mesa_mode && (total_burn >= 180 || total_brute >= 180))
 					failed = "<span class='warning'>[req_defib ? "[defib]" : "[src]"] жужжит: Реанимация не удалась - тело пациента слишком сильно повреждено. Дальнейшие попытки бесполезны.</span>"
@@ -778,7 +779,7 @@
 					defib.cooldowncheck(user)
 				else
 					recharge(60)
-			else if (!H.getorgan(/obj/item/organ/heart))
+			else if (requires_heart && !heart)
 				user.visible_message("<span class='warning'>[req_defib ? "[defib]" : "[src]"] buzzes: Patient's heart is missing. Operation aborted.</span>")
 				playsound(src, 'sound/machines/defib_failed.ogg', 50, 0)
 			else if(H.undergoing_cardiac_arrest())

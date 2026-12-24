@@ -645,7 +645,7 @@
 
 	drawing = TRUE
 
-	var/type = pick_list[input(user, "Выберите руну", "Вырезание руны") as null|anything in pick_list]
+	var/type = pick_list[tgui_input_list(user, "Выберите руну", "Вырезание руны", pick_list)]
 	if(!type)
 		drawing = FALSE
 		return

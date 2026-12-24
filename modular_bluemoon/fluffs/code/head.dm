@@ -41,7 +41,7 @@
 			return
 
 		var/phrase
-		phrase = input("Какую фразу вы хотите сказать через преобразователь в шлеме?","") as text
+		phrase = tgui_input_text(usr, "Какую фразу вы хотите сказать через преобразователь в шлеме?", "", trim_input = FALSE)
 
 		if(phrase)
 			user.audible_message("[user] barks, <font color='red' size='4'><b>[phrase]</b></font>")
@@ -700,7 +700,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/head/helmet/riot/concord_riot_helm
 /obj/item/clothing/head/donator/bm/hounskull_with_aventail/attackby(obj/item/W, mob/living/user, params)
 	. = ..()
 	if(istype(W, /obj/item/feather) && !detail_tag)
-		var/choice = input(user, "Choose a color.", "Plume") as anything in GLOB.aventail_detail_colors + GLOB.aventail_pride_colors
+		var/choice = tgui_input_list(user, "Выберите цвет.", "Плюмаж", GLOB.aventail_detail_colors + GLOB.aventail_pride_colors)
 		if(!choice)
 			return
 		detail_color = (choice in GLOB.aventail_pride_colors) ? GLOB.aventail_pride_colors[choice] : GLOB.aventail_detail_colors[choice]
@@ -716,7 +716,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/head/helmet/riot/concord_riot_helm
 		var/obj/item/stack/sheet/cloth/C = W
 		if(C.amount < 1)
 			return
-		var/choicealt = input(user, "Choose a color.", "Orle") as anything in GLOB.aventail_detail_colors + GLOB.aventail_pride_colors
+		var/choicealt = tgui_input_list(user, "Выберите цвет.", "Валик", GLOB.aventail_detail_colors + GLOB.aventail_pride_colors)
 		if(!choicealt)
 			return
 		user.visible_message(span_warning("[user] adds [W] to [src]."))

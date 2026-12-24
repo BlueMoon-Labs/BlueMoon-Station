@@ -36,7 +36,7 @@
 	if(client?.prefs.tgui_input_verbs)
 		message = tgui_input_text(src, "", "Say (Indicator)", null, MAX_MESSAGE_LEN, encode = FALSE)
 	else
-		message = raw_input_or_reflect(src, "", "Say (Indicator)")
+		message = raw_input_or_reflect(src, "", "Say (Indicator)", strict_byond = TRUE)
 
 	clear_typing_indicator()		// clear it immediately!
 	if(QDELETED(src))	//окно ввода переживает своего моба: гост-кафе успевает его удалить
@@ -54,7 +54,7 @@
 		return
 	say_verb(message)
 
-/mob/verb/say_verb(message = "" as text)
+/mob/verb/say_verb(message = "" as text|null)
 	set name = "Say"
 	set category = "Say"
 	if(GLOB.say_disabled)	//This is here to try to identify lag problems
@@ -69,7 +69,7 @@
 		if(client?.prefs.tgui_input_verbs)
 			message = tgui_input_text(usr, "", "Say", null, MAX_MESSAGE_LEN, encode = FALSE)
 		else
-			message = raw_input_or_reflect(usr, "", "Say")
+			message = raw_input_or_reflect(usr, "", "Say", strict_byond = TRUE)
 
 	//апстрим убрал отсюда clear_typing_indicator: верб теперь зовут и с готовым
 	//текстом, без блокирующего ввода. Гард нужен по-прежнему - ветка else всё ещё спит
@@ -81,8 +81,10 @@
 
 	QUEUE_OR_CALL_VERB_FOR(VERB_CALLBACK(src, TYPE_PROC_REF(/atom/movable, say), message), SSspeech_controller)
 
-/mob/verb/speak_verb(message as text) // Специально для "saybutton"
+/mob/verb/speak_verb(message = null as text|null) // Специально для "saybutton".
 	set name = "Speak"
+	if(isnull(message))
+		return say_verb()
 	// say() санитизит сам — отдаём сырой текст, иначе получим двойное экранирование (< -> &lt; -> &amp;lt;)
 	message = raw_text_or_reflect(usr, message)
 	if(!length(message))
@@ -108,7 +110,7 @@
 	if(client?.prefs.tgui_input_verbs)
 		message = tgui_input_text(usr, "", "Me (Indicator)", null, MAX_MESSAGE_LEN, TRUE, TRUE)
 	else
-		message = stripped_multiline_input_or_reflect(usr, "", "Me (Indicator)")
+		message = stripped_multiline_input_or_reflect(usr, "", "Me (Indicator)", strict_byond = TRUE)
 
 	clear_typing_indicator()		// clear it immediately!
 
@@ -128,7 +130,7 @@
 		return
 	me_verb(message)
 
-/mob/verb/me_verb(message = "" as message)
+/mob/verb/me_verb(message = "" as message|null)
 	set name = "Me"
 	set category = "Say"
 	if(GLOB.say_disabled)	//This is here to try to identify lag problems
@@ -143,7 +145,7 @@
 		if(client?.prefs.tgui_input_verbs)
 			message = tgui_input_text(usr, "", "Me", null, MAX_MESSAGE_LEN, TRUE, TRUE)
 		else
-			message = stripped_multiline_input_or_reflect(usr, "", "Me")
+			message = stripped_multiline_input_or_reflect(usr, "", "Me", strict_byond = TRUE)
 
 	if(QDELETED(src))	//окно ввода переживает своего моба: гост-кафе успевает его удалить
 		return
@@ -154,8 +156,10 @@
 
 	QUEUE_OR_CALL_VERB_FOR(VERB_CALLBACK(usr, TYPE_PROC_REF(/mob, emote), "me", 1, message, TRUE), SSspeech_controller)
 
-/mob/verb/emote_verb(message as text) // Специально для "mebutton"
+/mob/verb/emote_verb(message = null as text|null) // Специально для "mebutton".
 	set name = "Emote"
+	if(isnull(message))
+		return me_verb()
 	if(GLOB.say_disabled)	//This is here to try to identify lag problems
 		to_chat(usr, "<span class='danger'>Speech is currently admin-disabled.</span>")
 		return
@@ -214,7 +218,7 @@
 		return
 	whisper_verb(message)
 
-/mob/verb/whisper_verb(message = "" as text)
+/mob/verb/whisper_verb(message = "" as text|null)
 	set name = "Whisper"
 	set category = "Say"
 	if(GLOB.say_disabled)	//This is here to try to identify lag problems
@@ -229,7 +233,7 @@
 		if(client?.prefs.tgui_input_verbs)
 			message = tgui_input_text(usr, "", "Whisper", null, MAX_MESSAGE_LEN, encode = FALSE)
 		else
-			message = raw_input_or_reflect(usr, "", "Whisper")
+			message = raw_input_or_reflect(usr, "", "Whisper", strict_byond = TRUE)
 
 	if(QDELETED(src))	//окно ввода переживает своего моба: гост-кафе успевает его удалить
 		return
@@ -250,7 +254,7 @@
 	if(client?.prefs.tgui_input_verbs)
 		message = tgui_input_text(src, "", "Whisper (Indicator)", null, MAX_MESSAGE_LEN, encode = FALSE)
 	else
-		message = raw_input_or_reflect(src, "", "Whisper (Indicator)")
+		message = raw_input_or_reflect(src, "", "Whisper (Indicator)", strict_byond = TRUE)
 
 	clear_typing_indicator()
 	if(QDELETED(src))	//окно ввода переживает своего моба: гост-кафе успевает его удалить

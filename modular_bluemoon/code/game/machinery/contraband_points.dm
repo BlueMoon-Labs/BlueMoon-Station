@@ -638,9 +638,9 @@
 	if(istype(I, /obj/item/card/id))
 		var/obj/item/card/id/id_card = I
 		to_chat(user, span_info("Вы проводите [id_card] по [src]  и начинаете процесс передачи."))
-		var/choice = alert(user, "Вы желаете перенести очки на или со счёта карты?", "Передача очков награды", "Со счёта карточки", "На счёт карточки", "Отменить")
-		if(choice != "Отменить")
-			var/amount = input(user, "Сколько очков вы желаете перенести? Баланс ID-карты: [id_card.contraband_points], баланс карточки: [points]", "Перенос очков") as num|null
+		var/choice = tgui_alert(user, "Вы желаете перенести очки на или со счёта карты?", "Передача очков награды", list("Со счёта карточки", "На счёт карточки", "Отменить"))
+		if(!isnull(choice) && choice != "Отменить")
+			var/amount = tgui_input_number(user, "Сколько очков вы желаете перенести? Баланс ID-карты: [id_card.contraband_points], баланс карточки: [points]", "Перенос очков", null)
 			if(!amount || amount <= 0)
 				return
 			amount = round(amount, 1)

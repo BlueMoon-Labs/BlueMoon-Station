@@ -1881,7 +1881,8 @@ GLOBAL_VAR(player_save_migration_timer)
 "color_scheme" = OLD_CHARACTER_COLORING,
 "neckfire" = FALSE,
 "neckfire_color" = "ffffff",
-	"puddle_slime_fea" = FALSE
+	"puddle_slime_fea" = FALSE,
+	"slime_independent_hair" = FALSE
 	)
 
 	//Species
@@ -2222,6 +2223,8 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "feature_custom_deathgasp", features["custom_deathgasp"]) // BLUEMOON ADD - пользовательский эмоут смерти
 	READ_PLAYER_SAVE(S, document, "feature_custom_deathsound", features["custom_deathsound"]) // BLUEMOON ADD - пользовательский эмоут смерти
 	READ_PLAYER_SAVE(S, document, "feature_puddle_slime_fea", features["puddle_slime_fea"])
+	READ_PLAYER_SAVE(S, document, "feature_slime_independent_hair", features["slime_independent_hair"])
+	features["slime_independent_hair"] = features["slime_independent_hair"] == TRUE
 	// Barks
 	READ_PLAYER_SAVE(S, document, "bark_id", bark_id)
 	READ_PLAYER_SAVE(S, document, "bark_speed", bark_speed)
@@ -3150,6 +3153,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "feature_neckfire", features["neckfire"])
 	WRITE_PLAYER_SAVE(S, document, "feature_neckfire_color", features["neckfire_color"])
 	WRITE_PLAYER_SAVE(S, document, "feature_puddle_slime_fea", features["puddle_slime_fea"])
+	WRITE_PLAYER_SAVE(S, document, "feature_slime_independent_hair", !!features["slime_independent_hair"])
 
 	WRITE_PLAYER_SAVE(S, document, "alt_titles_preferences", alt_titles_preferences)
 

@@ -69,7 +69,7 @@
 				to_chat(usr, "This can only be done to instances of type /mob/living/carbon/monkey", confidential = TRUE)
 				return
 
-			if(alert("Confirm mob type change?",,"Transform","Cancel") != "Transform")
+			if(tgui_alert(usr, "Подтвердить изменение типа моба?", null, list("Transform", "Cancel")) != "Transform")
 				return
 			if(!Mo)
 				to_chat(usr, "Mob doesn't exist anymore", confidential = TRUE)
@@ -86,7 +86,7 @@
 
 			var/Text = href_list["adjustDamage"]
 
-			var/amount =  input("Deal how much damage to mob? (Negative values here heal)","Adjust [Text]loss",0) as num|null
+			var/amount = tgui_input_number(usr, "Сколько урона нанести мобу? Отрицательное значение лечит.", "Изменение урона: [Text]", 0)
 
 			if (isnull(amount))
 				return

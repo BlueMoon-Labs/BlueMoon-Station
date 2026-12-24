@@ -4656,7 +4656,6 @@
 /obj/structure/table/reinforced,
 /obj/item/folder/red,
 /obj/item/taperecorder,
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
 /obj/item/fee_terminal{
 	pixel_x = -9
 	},
@@ -17646,9 +17645,6 @@
 	dir = 8
 	},
 /obj/machinery/power/apc/auto_name/west,
-/obj/structure/cable{
-	icon_state = "0-4"
-	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 6
 	},
@@ -17656,6 +17652,9 @@
 	dir = 6
 	},
 /obj/effect/turf_decal/trimline/blue/filled/warning,
+/obj/structure/cable{
+	icon_state = "0-4"
+	},
 /turf/open/floor/plasteel/white/textured,
 /area/medical/medbay/zone2)
 "bhi" = (
@@ -20596,18 +20595,6 @@
 	dir = 8
 	},
 /area/science/robotics/lab)
-"bpW" = (
-/obj/machinery/door/poddoor/shutters/preopen{
-	id = "robotics2";
-	name = "robotics lab shutters"
-	},
-/obj/machinery/door/poddoor/shutters/preopen{
-	id = "robotics2";
-	name = "robotics lab shutters"
-	},
-/obj/effect/spawner/structure/window/shuttle,
-/turf/open/floor/plating,
-/area/science/robotics/lab)
 "bpX" = (
 /obj/machinery/firealarm{
 	dir = 8;
@@ -21005,6 +20992,9 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/open/floor/plasteel/white/textured,
 /area/medical/medbay/zone2)
@@ -25452,7 +25442,6 @@
 /obj/item/stock_parts/subspace/filter,
 /obj/item/stock_parts/subspace/filter,
 /obj/effect/turf_decal/tile/yellow/full,
-/obj/structure/closet/crate,
 /obj/machinery/light/small{
 	dir = 1
 	},
@@ -26278,6 +26267,9 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
 	},
+/obj/structure/cable{
+	icon_state = "2-8"
+	},
 /turf/open/floor/plasteel/white/textured,
 /area/medical/medbay/zone2)
 "bFM" = (
@@ -26289,6 +26281,9 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/open/floor/plasteel/white/textured,
 /area/medical/medbay/zone2)
@@ -27095,6 +27090,9 @@
 	req_access_txt = "39";
 	pixel_x = -22
 	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel/white/textured,
 /area/medical/virology)
 "bIb" = (
@@ -27263,11 +27261,14 @@
 /area/medical/medbay/central)
 "bIr" = (
 /obj/structure/cable{
-	icon_state = "1-8"
+	icon_state = "1-4"
 	},
 /obj/effect/turf_decal/trimline/blue/filled/line,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4,
+/obj/structure/cable{
+	icon_state = "1-8"
+	},
 /turf/open/floor/plasteel/white/textured,
 /area/medical/medbay/zone2)
 "bIs" = (
@@ -28139,6 +28140,9 @@
 /obj/effect/turf_decal/trimline/green/filled/corner{
 	dir = 8
 	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel/white/textured,
 /area/medical/medbay/zone2)
 "bKP" = (
@@ -28906,11 +28910,17 @@
 /area/medical/virology)
 "bNh" = (
 /obj/effect/turf_decal/trimline/green/filled/corner,
+/obj/structure/cable{
+	icon_state = "1-8"
+	},
 /turf/open/floor/plasteel/white/textured,
 /area/medical/virology)
 "bNi" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 1
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/open/floor/plasteel/white/textured,
 /area/medical/virology)
@@ -29325,6 +29335,9 @@
 /area/command/gateway)
 "bOp" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel/white/textured,
 /area/medical/virology)
 "bOq" = (
@@ -29713,6 +29726,9 @@
 /obj/machinery/light/small,
 /obj/effect/turf_decal,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel/white/textured,
 /area/medical/virology)
 "bPs" = (
@@ -30150,6 +30166,9 @@
 	req_access_txt = "39"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel/white/textured,
 /area/medical/virology)
 "bQJ" = (
@@ -30895,6 +30914,9 @@
 /area/engineering/atmos)
 "bSQ" = (
 /obj/machinery/holopad,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel/white/textured,
 /area/medical/virology)
 "bSR" = (
@@ -30956,6 +30978,9 @@
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
 	},
 /turf/open/floor/plasteel/white/textured,
 /area/medical/virology)
@@ -32321,6 +32346,9 @@
 /obj/effect/turf_decal/trimline/green/filled/corner{
 	dir = 4
 	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel/white/textured,
 /area/medical/virology)
 "bWX" = (
@@ -32672,7 +32700,10 @@
 "bYa" = (
 /obj/effect/turf_decal/trimline/green/filled/line,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 8
+	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
 	},
 /turf/open/floor/plasteel/white/textured,
 /area/medical/virology)
@@ -32860,9 +32891,7 @@
 	name = "Incinerator Access";
 	req_access_txt = "12"
 	},
-/obj/structure/barricade/wooden{
-	name = "wooden barricade (CLOSED)"
-	},
+/obj/structure/barricade/wooden,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
@@ -33033,10 +33062,16 @@
 "bYX" = (
 /obj/effect/turf_decal/bot/yellow,
 /obj/structure/closet/secure_closet/medical1,
+/obj/structure/cable,
+/obj/machinery/power/apc/auto_name/south{
+	pixel_y = -27
+	},
 /turf/open/floor/plasteel/white/textured,
 /area/medical/virology)
 "bYY" = (
-/obj/structure/disposalpipe/segment,
+/obj/structure/disposalpipe/segment{
+	dir = 2
+	},
 /obj/structure/closet/l3closet/virology,
 /obj/effect/turf_decal/bot/yellow,
 /obj/machinery/atmospherics/pipe/layer_manifold,
@@ -34186,9 +34221,7 @@
 /obj/machinery/door/airlock/maintenance/abandoned{
 	req_access_txt = "12"
 	},
-/obj/structure/barricade/wooden{
-	name = "wooden barricade (CLOSED)"
-	},
+/obj/structure/barricade/wooden,
 /obj/effect/mapping_helpers/airlock/unres,
 /turf/open/floor/plating,
 /area/maintenance/aft)
@@ -40435,9 +40468,7 @@
 	name = "abandoned library";
 	req_access_txt = "12"
 	},
-/obj/structure/barricade/wooden{
-	name = "wooden barricade (CLOSED)"
-	},
+/obj/structure/barricade/wooden,
 /obj/effect/mapping_helpers/airlock/unres{
 	dir = 8
 	},
@@ -46159,6 +46190,9 @@
 	req_access_txt = "39"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel/white/textured,
 /area/medical/virology)
 "eJu" = (
@@ -47628,7 +47662,6 @@
 /turf/open/floor/plating,
 /area/maintenance/department/medical/morgue)
 "fxb" = (
-/obj/machinery/suit_storage_unit/standard_unit,
 /obj/machinery/suit_storage_unit/standard_unit,
 /obj/effect/turf_decal/bot/yellow,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
@@ -49692,6 +49725,9 @@
 /obj/effect/turf_decal/trimline/green/filled/corner{
 	dir = 1
 	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/open/floor/plasteel/white/textured,
 /area/medical/virology)
 "gzV" = (
@@ -50638,9 +50674,7 @@
 /obj/machinery/door/airlock/maintenance/abandoned{
 	req_access_txt = "12"
 	},
-/obj/structure/barricade/wooden{
-	name = "wooden barricade (CLOSED)"
-	},
+/obj/structure/barricade/wooden,
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
@@ -54668,7 +54702,6 @@
 "jdu" = (
 /obj/structure/table/reinforced,
 /obj/machinery/light/floor,
-/obj/machinery/light/floor,
 /obj/item/clothing/glasses/sunglasses/reagent,
 /obj/item/reagent_containers/food/drinks/drinkingglass/shotglass{
 	pixel_x = -5;
@@ -57468,6 +57501,7 @@
 /obj/effect/turf_decal/tile/green/half/contrasted{
 	dir = 1
 	},
+/mob/living/carbon/monkey,
 /turf/open/floor/plasteel/white/textured,
 /area/medical/virology)
 "kxy" = (
@@ -57892,8 +57926,8 @@
 /obj/structure/disposalpipe/segment{
 	dir = 5
 	},
-/obj/item/banner/catcrin{
-	anchored = 1
+/obj/item/toy/plush/mothplushie{
+	pixel_y = -6
 	},
 /turf/open/floor/plating,
 /area/maintenance/disposal)
@@ -59216,6 +59250,9 @@
 "lti" = (
 /obj/effect/turf_decal{
 	dir = 1
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
 	},
 /turf/open/floor/plasteel/white/textured,
 /area/medical/virology)
@@ -65112,6 +65149,7 @@
 /obj/effect/turf_decal/tile/green/anticorner/contrasted{
 	dir = 1
 	},
+/mob/living/carbon/monkey,
 /turf/open/floor/plasteel/white/textured,
 /area/medical/virology)
 "ooH" = (
@@ -65567,6 +65605,7 @@
 /obj/effect/turf_decal/tile/green/anticorner/contrasted{
 	dir = 4
 	},
+/mob/living/carbon/monkey,
 /turf/open/floor/plasteel/white/textured,
 /area/medical/virology)
 "oyN" = (
@@ -66216,6 +66255,15 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plating,
 /area/maintenance/starboard/aft)
+"oNA" = (
+/obj/effect/turf_decal/trimline/green/filled/line{
+	dir = 8
+	},
+/obj/structure/cable{
+	icon_state = "2-4"
+	},
+/turf/open/floor/plasteel/white/textured,
+/area/medical/virology)
 "oNI" = (
 /obj/machinery/newscaster{
 	pixel_y = 32
@@ -75024,6 +75072,12 @@
 	},
 /turf/open/floor/plasteel/white/textured,
 /area/security/execution)
+"txG" = (
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/turf/open/floor/plasteel/white/textured,
+/area/medical/medbay/zone2)
 "txK" = (
 /obj/structure/closet/firecloset,
 /turf/open/floor/plating,
@@ -81127,12 +81181,6 @@
 /obj/effect/turf_decal/siding/thinplating/dark,
 /turf/open/floor/plasteel/white/textured,
 /area/service/kitchen)
-"wAf" = (
-/obj/structure/barricade/wooden{
-	name = "wooden barricade (CLOSED)"
-	},
-/turf/open/floor/plating,
-/area/maintenance/port/aft)
 "wAj" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 9
@@ -81174,11 +81222,6 @@
 	},
 /turf/open/floor/plasteel/white/textured,
 /area/security/prison)
-"wAS" = (
-/obj/structure/lattice/catwalk,
-/obj/structure/lattice/catwalk,
-/turf/open/space/basic,
-/area/solars/port/aft)
 "wAX" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -101713,7 +101756,7 @@ aoV
 aaa
 bCq
 bCq
-wAf
+nYM
 bCq
 bCq
 cAK
@@ -102243,7 +102286,7 @@ xYW
 xYW
 xYW
 xYW
-wAS
+xYW
 xYW
 aaa
 aaa
@@ -105731,7 +105774,7 @@ pJj
 iXM
 khx
 aaa
-iNX
+gXs
 fqL
 rgu
 fbr
@@ -123554,7 +123597,7 @@ bNd
 bNd
 bST
 dOp
-bOj
+oNA
 gzN
 bWW
 bYa
@@ -124058,7 +124101,7 @@ bBw
 bua
 bDI
 bFL
-bBJ
+txG
 bKO
 bHY
 lti
@@ -129954,7 +129997,7 @@ bfV
 bfV
 bfV
 bfV
-bpW
+buj
 brs
 bfV
 bfV

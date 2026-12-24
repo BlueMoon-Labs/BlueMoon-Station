@@ -299,7 +299,7 @@ GLOBAL_LIST_EMPTY(mobs_with_editable_flavor_text) //et tu, hacky code
 	if(our_mob.client?.prefs.tgui_input_verbs)
 		new_text = tgui_input_text(our_mob, "Введите новую позу своего персонажа.\nФорматирование: *курсив* !жирный! -=цвет=-", "Новая поза", our_mob.tempflavor, 1024, TRUE, FALSE)
 	else
-		new_text = stripped_multiline_input_or_reflect(our_mob, "Введите новую позу своего персонажа.", "Новая поза")
+		new_text = stripped_multiline_input_or_reflect(our_mob, "Введите новую позу своего персонажа.", "Новая поза", strict_byond = TRUE)
 	if(!isnull(new_text))
 		new_text = copytext_char(new_text, 1, 1024)
 
