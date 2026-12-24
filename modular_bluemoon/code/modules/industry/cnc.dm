@@ -127,7 +127,7 @@
 	return first.forge_material
 
 /obj/machinery/forge_machine/universal_forge/proc/get_ingot_score(obj/item/ingot/forged/ingot)
-	return ingot.purity * 100 + ingot.quality
+	return ingot.purity + ingot.quality
 
 /obj/machinery/forge_machine/universal_forge/proc/sort_ingots_by_score(list/ingots)
 	var/list/result = ingots.Copy()
