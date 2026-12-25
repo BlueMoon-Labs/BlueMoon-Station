@@ -54,7 +54,7 @@
 		to_chat(user, "<span class='notice'>You can't evolve here!</span>")
 		return FALSE
 	if(!get_alien_type(/mob/living/carbon/alien/humanoid/royal, user))
-		if(istype(user, /mob/living/carbon/alien/humanoid/drone/maid) && IS_XENO_MAID_ROUND)
+		if(istype(user, /mob/living/carbon/alien/humanoid/drone/maid) && ROUNDTYPE_LIGHT_EXTENDED)
 			var/mob/living/carbon/alien/humanoid/royal/queen/maid/new_maid_queen = new (user.loc)
 			user.alien_evolve(new_maid_queen)
 			return TRUE
