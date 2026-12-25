@@ -64,7 +64,7 @@ const initialState = {
   local: {},
   outgoingPayloadQueues: {} as Record<string, OutgoingPayloadQueue>,
   // Start as suspended
-  suspended: Date.now(),
+  suspended: Date.now() as number | false,
   suspending: false,
 };
 
@@ -103,7 +103,7 @@ export const backendReducer = (state = initialState, action) => {
       config,
       data,
       shared,
-      suspended: false,
+      suspended: false as const,
     };
   }
 
@@ -537,7 +537,7 @@ type BackendState<TData> = {
   local: Record<string, any>,
   outgoingPayloadQueues: Record<string, OutgoingPayloadQueue>,
   suspending: boolean,
-  suspended: boolean,
+  suspended: number | false,
 }
 
 /**

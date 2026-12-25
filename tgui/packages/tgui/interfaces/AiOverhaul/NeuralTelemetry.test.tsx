@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+
 import { renderToStaticMarkup } from 'react-dom/server';
+
 import { NeuralTelemetry, type TelemetryHistory } from './NeuralTelemetry';
 
 const sample = (time: number, segment: number) => ({

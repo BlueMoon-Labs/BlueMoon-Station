@@ -57,7 +57,7 @@ download_byond_zip() {
   local user_agent="BlueMoon-Station/1.0 CI Script"
   local -a urls=(
     "https://www.byond.com/download/build/${BYOND_MAJOR}/${BYOND_VERSION}_byond_linux.zip"
-    "https://www.byond.com/download/build/${BYOND_MAJOR}/${BYOND_VERSION}_byond.zip"
+    "https://secure.byond.com/download/build/${BYOND_MAJOR}/${BYOND_VERSION}_byond_linux.zip"
   )
 
   for url in "${urls[@]}"; do
@@ -74,7 +74,10 @@ download_byond_zip() {
       -H "User-Agent: ${user_agent}" \
       "${url}" \
       -o "${output_file}"; then
-      return 0
+      if printf '%s  %s\n' "${BYOND_LINUX_SHA256}" "${output_file}" | sha256sum -c -; then
+        return 0
+      fi
+      echo "BYOND ${BYOND_VERSION}: SHA-256 не совпадает для ${url}" >&2
     fi
   done
 
