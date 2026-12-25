@@ -374,12 +374,12 @@
 /area/hilbertshotel)
 "fS" = (
 /obj/structure/decorative{
-	icon = 'icons\obj\art\artstuff_64x64.dmi';
+	icon = 'icons/obj/art/artstuff_64x64.dmi';
 	icon_state = "36x24frame_diamond";
 	pixel_x = -17
 	},
 /obj/structure/decorative{
-	icon = 'icons\obj\art\artstuff_64x64.dmi';
+	icon = 'icons/obj/art/artstuff_64x64.dmi';
 	icon_state = "36x24_art_2";
 	pixel_x = -3;
 	layer = 2.8;
@@ -1270,13 +1270,13 @@
 /area/hilbertshotel)
 "tW" = (
 /obj/structure/decorative{
-	icon = 'icons\obj\art\artstuff_64x64.dmi';
+	icon = 'icons/obj/art/artstuff_64x64.dmi';
 	icon_state = "36x24frame_gold";
 	pixel_x = -17;
 	layer = 3
 	},
 /obj/structure/decorative{
-	icon = 'icons\obj\art\artstuff_64x64.dmi';
+	icon = 'icons/obj/art/artstuff_64x64.dmi';
 	icon_state = "36x24_art_1";
 	pixel_x = -3;
 	layer = 2.8;
@@ -1322,7 +1322,7 @@
 /obj/structure/fluff/paper/stack,
 /obj/structure/decorative{
 	icon_state = "feather";
-	icon = 'modular_splurt\icons\obj\lewd_items\lewd_items.dmi';
+	icon = 'modular_splurt/icons/obj/lewd_items/lewd_items.dmi';
 	pixel_y = 4;
 	pixel_x = 6;
 	layer = 3;

@@ -234,7 +234,7 @@
 	},
 /obj/structure/decorative{
 	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
-	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	dir = 4;
 	pixel_y = 28;
@@ -486,7 +486,7 @@
 	},
 /obj/structure/decorative{
 	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
-	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	dir = 4;
 	pixel_y = 28;
@@ -499,7 +499,7 @@
 	},
 /obj/structure/decorative{
 	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
-	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	dir = 4;
 	pixel_y = -4;
@@ -578,7 +578,7 @@
 	},
 /obj/structure/decorative{
 	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
-	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	dir = 4;
 	pixel_y = -3;
@@ -639,13 +639,13 @@
 	dir = 1
 	},
 /obj/structure/decorative{
-	icon = 'icons\obj\art\artstuff_64x64.dmi';
+	icon = 'icons/obj/art/artstuff_64x64.dmi';
 	icon_state = "36x24frame_silver";
 	pixel_y = 32;
 	pixel_x = -16
 	},
 /obj/structure/decorative{
-	icon = 'icons\obj\art\artstuff_64x64.dmi';
+	icon = 'icons/obj/art/artstuff_64x64.dmi';
 	icon_state = "36x24_art_3";
 	pixel_x = -2;
 	layer = 2.8;
@@ -761,7 +761,7 @@
 	},
 /obj/structure/decorative{
 	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
-	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	pixel_x = -32;
 	pixel_y = -21;
@@ -859,7 +859,7 @@
 "Fg" = (
 /obj/structure/decorative{
 	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
-	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	dir = 4;
 	pixel_y = -3;
@@ -920,7 +920,7 @@
 	},
 /obj/structure/decorative{
 	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
-	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	pixel_x = -34;
 	pixel_y = -21;
@@ -931,7 +931,7 @@
 	},
 /obj/structure/decorative{
 	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
-	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	pixel_x = -2;
 	pixel_y = -21;
@@ -1089,7 +1089,7 @@
 	},
 /obj/structure/decorative{
 	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
-	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	dir = 4;
 	pixel_y = -3;
@@ -1247,13 +1247,13 @@
 	dir = 1
 	},
 /obj/structure/decorative{
-	icon = 'icons\obj\art\artstuff_64x64.dmi';
+	icon = 'icons/obj/art/artstuff_64x64.dmi';
 	icon_state = "36x24frame_silver";
 	pixel_y = 37;
 	pixel_x = -16
 	},
 /obj/structure/decorative{
-	icon = 'icons\obj\art\artstuff_64x64.dmi';
+	icon = 'icons/obj/art/artstuff_64x64.dmi';
 	icon_state = "36x24_art_4";
 	pixel_x = -2;
 	layer = 2.8;
