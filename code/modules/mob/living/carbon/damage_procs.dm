@@ -37,7 +37,7 @@
 				adjustFireLoss(damage_amount, forced = forced)
 			burn_blood(getFireLoss() - burn_before)
 		if(TOX)
-			adjustToxLoss(damage_amount, forced = forced)
+			return !!adjustToxLoss(damage_amount, forced = forced)
 		if(OXY)
 			adjustOxyLoss(damage_amount, forced = forced)
 		if(CLONE)
@@ -105,17 +105,20 @@
 
 //God save me from spaghettifying this - Syscorrupt damage is not affected by toxlovers.
 /mob/living/carbon/adjustToxLoss(amount, updating_health = TRUE, forced = FALSE, toxins_type = TOX_DEFAULT)
-	if(!forced && HAS_TRAIT(src, TRAIT_TOXINLOVER) && toxins_type != TOX_SYSCORRUPT) //damage becomes healing and healing becomes damage
+	var/invert_toxins = !forced && HAS_TRAIT(src, TRAIT_TOXINLOVER) && toxins_type != TOX_SYSCORRUPT
+	if(invert_toxins)
 		amount = -amount
+	. = ..()
+	if(!isnum(.) || !.)
+		return .
+	if(invert_toxins)
 		// don't allow toxinlover to push blood levels past BLOOD_VOLUME_MAXIMUM, but also don't set it back down to this if it's higher from something else
 		var/blood_cap = blood_volume > BLOOD_VOLUME_MAXIMUM ? blood_volume : BLOOD_VOLUME_MAXIMUM
 		if(amount > 0)
 			blood_volume = min((blood_volume - (3 * amount)), blood_cap)	//5x was too much, this is punishing enough.
 		else
 			blood_volume = min((blood_volume - amount), blood_cap)
-	var/tox_incoming = amount
-	. = ..()
-	if(!isnum(.) || stat == DEAD || tox_incoming <= 0)
+	if(. < 0 || stat == DEAD)
 		return .
 	var/new_tox = getToxLoss(TOX_OMNI)
 	if(world.time < next_tox_vomit)

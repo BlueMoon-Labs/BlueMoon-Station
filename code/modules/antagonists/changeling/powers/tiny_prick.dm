@@ -98,7 +98,7 @@
 /datum/action/changeling/sting/transformation/can_sting(mob/user, mob/living/carbon/target)
 	if(!..())
 		return
-	if((HAS_TRAIT(target, TRAIT_HUSK)) || !iscarbon(target) || (NOTRANSSTING in target.dna.species.species_traits))
+	if(!iscarbon(target) || !target.has_genes() || HAS_TRAIT(target, TRAIT_HUSK) || (NOTRANSSTING in target.dna.species.species_traits))
 		to_chat(user, "<span class='warning'>Our sting appears ineffective against its DNA.</span>")
 		return FALSE
 	return TRUE
@@ -138,7 +138,7 @@
 		return
 	if(isliving(target))
 		var/mob/living/L = target
-		if((HAS_TRAIT(L, TRAIT_HUSK)) || !L.has_dna())
+		if(HAS_TRAIT(L, TRAIT_HUSK) || !L.has_genes())
 			to_chat(user, "<span class='warning'>Our sting appears ineffective against its DNA.</span>")
 			return FALSE
 	return TRUE
