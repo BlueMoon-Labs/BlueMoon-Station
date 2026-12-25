@@ -299,7 +299,7 @@
 
 /datum/reagent/water/on_mob_life(mob/living/carbon/M)
 	. = ..()
-	if(M.blood_volume)
+	if(M.blood_volume && !isjellyperson(M))
 		var/blood_restoration_multiplier = 0.5
 		if(isrobotic(M) && HAS_TRAIT(M, TRAIT_BLUEMOON_COOLANT_GENERATOR))
 			blood_restoration_multiplier *= 5 // ~0.5 юнитов крови в тик
@@ -366,8 +366,14 @@
 	if(!istype(M))
 		return
 	if(method == TOUCH)
+		if(HAS_TRAIT(M, TRAIT_HYDROPHILIC) && !HAS_TRAIT(M, TRAIT_SLIME_HYDROPHOBIA))
+			M.blood_volume = max(M.blood_volume - 30, 0)
+			to_chat(M, span_warning("Вода заставляет вас буквально растекаться!"))
+		M.adjust_wet_stacks(reac_volume * 0.5)
 		M.adjust_fire_stacks(-(reac_volume / 10))
 		M.ExtinguishMob()
+	else if(method == VAPOR)
+		M.adjust_wet_stacks(reac_volume * 0.1)
 	..()
 
 /datum/reagent/water/overdose_start(mob/living/M)

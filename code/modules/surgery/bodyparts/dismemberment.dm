@@ -102,6 +102,11 @@
 		return
 	var/atom/Tsec = owner.drop_location()
 	var/mob/living/carbon/C = owner
+	// Слаймы не оставляют оторванную конечность целой: она брызгает желе и теряет часть массы.
+	if(!special && !voluntary && body_zone != BODY_ZONE_CHEST && isstartjelly(C))
+		to_chat(C, span_warning("Ваша [ru_name || name] разлетается с тошнотворным хлюпаньем!"))
+		playsound(C, 'sound/effects/blobattack.ogg', 60, TRUE)
+		C.blood_volume = max(0, C.blood_volume - 60)
 	if(isvox(C)) // Bluemoon ADD: Record the donor even if this limb uses another species' sprites.
 		vox_origin = TRUE
 	SEND_SIGNAL(C, COMSIG_CARBON_REMOVE_LIMB, src, dismembered)

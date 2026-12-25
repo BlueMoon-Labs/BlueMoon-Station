@@ -794,6 +794,24 @@
 	blocker.appearance_flags = (blocker.appearance_flags & ~KEEP_APART) | KEEP_TOGETHER | TILE_BOUND | PIXEL_SCALE
 	overlays += blocker
 
+/obj/item/organ/eyes/jelly
+	name = "photosensitive eyespots"
+	ru_name = "фотосенсорные глазки"
+	ru_name_capital = "Фотосенсорные глазки"
+	desc = "Светочувствительные глазки слайма. Они расположены в глубине тела и не поддаются удалению."
+	zone = BODY_ZONE_CHEST
+	organ_flags = ORGAN_UNREMOVABLE
+	blink_animation = FALSE
+
+/obj/item/organ/eyes/roundstartslime
+	name = "photosensitive eyespots"
+	ru_name = "фотосенсорные глазки"
+	ru_name_capital = "Фотосенсорные глазки"
+	desc = "Светочувствительные глазки слайма. Они расположены в глубине тела и не поддаются удалению."
+	zone = BODY_ZONE_CHEST
+	organ_flags = ORGAN_UNREMOVABLE
+	blink_animation = FALSE
+
 #undef BASE_BLINKING_DELAY
 #undef RAND_BLINKING_DELAY
 #undef BLINK_DURATION

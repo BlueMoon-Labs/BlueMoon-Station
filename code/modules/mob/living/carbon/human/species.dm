@@ -468,7 +468,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		tail = new mutanttail()
 		tail.Insert(C)
 
-	if(C.get_bodypart(BODY_ZONE_HEAD))
+	if(C.get_bodypart(BODY_ZONE_HEAD) || isjellyperson(C))
 		if(eyes && (replace_current || !should_have_eyes))
 			eyes.Remove(TRUE)
 			QDEL_NULL(eyes)

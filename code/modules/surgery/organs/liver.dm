@@ -84,9 +84,36 @@
 	cachedmoveCalc = value
 
 /obj/item/organ/liver/slime
-	name = "viscoplasm" //this is the name that Fermis came up with when working on that organ PR that never got finished - if Fermis ever updates this, this probably will have a lot more functionality.
+	name = "endoplasmic reticulum"
+	ru_name = "эндоплазматический ретикулум"
+	ru_name_capital = "Эндоплазматический ретикулум"
 	icon_state = "liver-s"
-	desc = "An organelle resembling a liver for slimepeople."
+	desc = "Органоид слайма, перерабатывающий плазму и крайне чувствительный к воде."
+	zone = BODY_ZONE_CHEST
+	organ_flags = ORGAN_UNREMOVABLE
+
+/obj/item/organ/liver/slime/on_life(seconds, times_fired)
+	. = ..()
+	if(!. || !owner || !ishuman(owner))
+		return
+	var/mob/living/carbon/human/H = owner
+	var/plasma_amount = H.reagents.get_reagent_amount(/datum/reagent/toxin/plasma)
+	if(plasma_amount > 0)
+		if(H.all_wounds)
+			for(var/datum/wound/iter_wound as anything in H.all_wounds)
+				iter_wound.on_xadone(4 * REM * seconds)
+		H.reagents.remove_reagent(/datum/reagent/toxin/plasma, min(plasma_amount * 0.22, 10))
+		if(H.blood_volume > BLOOD_VOLUME_SLIME_SPLIT)
+			var/static/list/organs_we_mend = list(ORGAN_SLOT_BRAIN, ORGAN_SLOT_LUNGS, ORGAN_SLOT_LIVER, ORGAN_SLOT_STOMACH, ORGAN_SLOT_EYES, ORGAN_SLOT_EARS)
+			H.adjustOrganLoss(pick(organs_we_mend), -2 * seconds)
+		if(prob(min(100, 5 * seconds)))
+			to_chat(H, span_purple("Ваше тело утоляет жажду плазмы: внутренняя и внешняя мембраны восстанавливаются."))
+	var/water_amount = H.reagents.get_reagent_amount(/datum/reagent/water)
+	if(water_amount > 0 && !HAS_TRAIT(H, TRAIT_SLIME_HYDROPHOBIA))
+		H.blood_volume = max(0, H.blood_volume - 3 * seconds)
+		H.reagents.remove_reagent(/datum/reagent/water, min(water_amount * 0.22, 10))
+		if(prob(min(100, 1 * seconds)))
+			to_chat(H, span_warning("Вода начинает ослаблять и разжижать ваши внутренности!"))
 
 /obj/item/organ/liver/fly
 	name = "insectoid liver"
