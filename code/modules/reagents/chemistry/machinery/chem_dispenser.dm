@@ -1258,6 +1258,20 @@
 		shared_dispenser_recipe_count_caches = list()
 	shared_dispenser_recipe_count_caches[current_hash] = cached_dispenser_recipe_counts
 
+// Находит реагент раздатчика по ключу из интерфейса (ckey имени).
+// Имена реагентов не уникальны: у /datum/reagent/toxin/fakebeer тоже name = "Beer",
+// поэтому глобальный name2reagent указывает на него вместо обычного пива. Ищем
+// только среди реагентов, которые умеет выдавать этот раздатчик.
+/obj/machinery/chem_dispenser/proc/resolve_dispensable_reagent(reagent_key)
+	if(!reagent_key)
+		return null
+	var/normalized_key = ckey(reagent_key)
+	for(var/reagent_type in dispensable_reagents)
+		var/datum/reagent/reagent = GLOB.chemical_reagents_list[reagent_type]
+		if(reagent && ckey(reagent.name) == normalized_key)
+			return reagent_type
+	return null
+
 /obj/machinery/chem_dispenser/ui_act(action, params)
 	if(..())
 		return
@@ -1311,8 +1325,8 @@
 				return
 			var/reagent_name = params["reagent"]
 			if(!recording_recipe)
-				var/reagent = GLOB.name2reagent[reagent_name]
-				if(beaker && dispensable_reagents.Find(reagent))
+				var/reagent = resolve_dispensable_reagent(reagent_name)
+				if(beaker && reagent)
 					var/datum/reagents/R = beaker.reagents
 					var/free = R.maximum_volume - R.total_volume
 					var/actual = min(amount, (cell.charge * powerefficiency)*10, free)
@@ -1382,11 +1396,11 @@
 			var/earlyabort = FALSE
 			var/datum/reagents/BR = !recording_recipe && beaker ? beaker.reagents : null
 			for(var/key in chemicals_to_dispense)
-				var/reagent = GLOB.name2reagent[translate_legacy_chem_id(key)]
+				var/reagent = resolve_dispensable_reagent(translate_legacy_chem_id(key))
 				var/dispense_amount = chemicals_to_dispense[key]
-				logstring += "[reagent] = [dispense_amount]"
-				if(!dispensable_reagents.Find(reagent))
+				if(!reagent)
 					break
+				logstring += "[reagent] = [dispense_amount]"
 				if(!recording_recipe)
 					if(!BR)
 						return
@@ -1702,13 +1716,13 @@
 			if(name && recording_recipe)
 				var/list/logstring = list()
 				for(var/reagent in recording_recipe)
-					var/reagent_id = GLOB.name2reagent[translate_legacy_chem_id(reagent)]
-					logstring += "[reagent_id] = [recording_recipe[reagent]]"
-					if(!dispensable_reagents.Find(reagent_id))
+					var/reagent_id = resolve_dispensable_reagent(translate_legacy_chem_id(reagent))
+					if(!reagent_id)
 						visible_message("<span class='warning'>[src] жужжит.</span>", "<span class='hear'>Вы слышите слабое жужжание.</span>")
 						to_chat(usr, "<span class ='danger'>[src] не может найти <b>[reagent]</b>!</span>")
 						playsound(src, 'sound/machines/buzz-two.ogg', 50, TRUE)
 						return
+					logstring += "[reagent_id] = [recording_recipe[reagent]]"
 				saved_recipes[name] = recording_recipe
 
 				logstring = logstring.Join(", ")
