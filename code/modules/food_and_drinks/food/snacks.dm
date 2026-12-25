@@ -225,7 +225,7 @@ All foods are distributed among various categories. Use common sense.
 				econ_food_eaten(src, M)
 				var/fraction = min(bitesize / reagents.total_volume, 1)
 				reagents.reaction(M, INGEST, fraction)
-				var/amount_eaten = reagents.trans_to(M, bitesize, log = TRUE)
+				reagents.trans_to(M, bitesize, log = TRUE)
 				bitecount++
 				On_Consume(M)
 				checkLiked(fraction, M)
