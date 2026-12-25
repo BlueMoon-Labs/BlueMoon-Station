@@ -80,6 +80,23 @@ There are several things that need to be remembered:
 	if(!HAS_TRAIT(src, TRAIT_HUMAN_NO_RENDER))
 		dna.species.handle_mutant_bodyparts(src, null, block_recursive_calls)
 
+// После реанимации персонаж может какое-то время оставаться без сознания.
+/mob/living/carbon/human/var/blink_after_revive = FALSE
+
+/mob/living/carbon/human/set_stat(new_stat)
+	. = ..()
+	if(isnull(.))
+		return
+	if(. == DEAD)
+		blink_after_revive = TRUE
+	if((. >= UNCONSCIOUS) == (stat >= UNCONSCIOUS))
+		return
+	update_body()
+	if(stat < UNCONSCIOUS && blink_after_revive)
+		blink_after_revive = FALSE
+		var/obj/item/organ/eyes/eyes = getorganslot(ORGAN_SLOT_EYES)
+		eyes?.blink(repetitions = 3, initial_delay = 0.2 SECONDS)
+
 /mob/living/carbon/human/update_body(update_genitals = FALSE, block_recursive_calls = FALSE)
 	if(!HAS_TRAIT(src, TRAIT_HUMAN_NO_RENDER))
 		update_sprite_height()
