@@ -38,7 +38,66 @@
 	. = ..()
 	AddSpell(new /obj/effect/proc_holder/spell/targeted/night_vision/qareen(null))
 	AddSpell(new /obj/effect/proc_holder/spell/targeted/telepathy/qareen(null))
+	AddSpell(new /obj/effect/proc_holder/spell/targeted/smoke/lesser/wendigo(null))
 	START_PROCESSING(SSobj, src)
+
+/obj/effect/proc_holder/spell/targeted/smoke/lesser/wendigo
+	name = "Теневой побег"
+	desc = "Вы отпускаете свою цель, вырываетесь из захвата и окутываете себя безвредным дымом. В течение 3 секунд вы быстрее двигаетесь по земле и вас нельзя схватить. Перезарядка: 45 секунд."
+	action_icon_state = "wendigo_escape"
+	panel = "Способности вендиго"
+	charge_max = 45 SECONDS
+	player_lock = FALSE
+	mobs_whitelist = list(/mob/living/carbon/wendigo, /mob/living/simple_animal/wendigo)
+
+/obj/effect/proc_holder/spell/targeted/smoke/lesser/wendigo/Initialize(mapload)
+	. = ..()
+	still_recharging_msg = span_notice("Теневой побег ещё перезаряжается.")
+
+/obj/effect/proc_holder/spell/targeted/smoke/lesser/wendigo/can_cast(mob/user = usr, skipcharge = FALSE, silent = FALSE)
+	if(!..())
+		return FALSE
+	var/mob/living/caster = user
+	if(!istype(caster) || !isturf(caster.loc) || caster.buckled || caster.incapacitated(ignore_grab = TRUE))
+		if(!silent)
+			to_chat(user, span_warning("Сейчас вы не можете совершить теневой побег."))
+		return FALSE
+	return TRUE
+
+/obj/effect/proc_holder/spell/targeted/smoke/lesser/wendigo/cast(list/targets, mob/living/user = usr)
+	if(user.pulling)
+		user.stop_pulling()
+	user.pulledby?.stop_pulling()
+	user.apply_status_effect(/datum/status_effect/wendigo_escape)
+	to_chat(user, span_notice("Вас окутывает дым. У вас есть 3 секунды, чтобы оторваться от преследователей!"))
+
+/datum/status_effect/wendigo_escape
+	id = "wendigo_escape"
+	duration = 3 SECONDS
+	tick_interval = -1
+	alert_type = null
+	on_remove_on_mob_delete = TRUE
+
+/datum/status_effect/wendigo_escape/on_apply()
+	if(!..())
+		return FALSE
+	ADD_TRAIT(owner, TRAIT_UNPULLABLE, src)
+	owner.add_movespeed_modifier(/datum/movespeed_modifier/wendigo_escape)
+	RegisterSignal(owner, list(COMSIG_MOB_DEATH, COMSIG_MOB_CLIENT_LOGOUT), PROC_REF(end_escape))
+	return TRUE
+
+/datum/status_effect/wendigo_escape/proc/end_escape()
+	SIGNAL_HANDLER
+	qdel(src)
+
+/datum/status_effect/wendigo_escape/on_remove()
+	REMOVE_TRAIT(owner, TRAIT_UNPULLABLE, src)
+	owner.remove_movespeed_modifier(/datum/movespeed_modifier/wendigo_escape)
+	return ..()
+
+/datum/movespeed_modifier/wendigo_escape
+	multiplicative_slowdown = -0.5
+	blacklisted_movetypes = FLYING|FLOATING
 
 /mob/living/simple_animal/wendigo/verb/switch_gender()
 	set name = "Switch Gender"
