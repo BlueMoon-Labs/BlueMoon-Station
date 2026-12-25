@@ -1207,6 +1207,8 @@
 		builtInCamera.c_tag = real_name	//update the camera name too
 	mainframe = AI
 	deployed = TRUE
+	if(AI.decentralized)
+		apply_sensor_huds(AI.sec_hud, AI.med_hud, AI.d_hud)
 	show_shell_connection(TRUE)
 	set_connected_ai(mainframe)
 	mainframe.connected_robots |= src
@@ -1275,6 +1277,8 @@
 	mainframe.redeploy_action.last_used_shell = src
 	mind.transfer_to(mainframe)
 	deployed = FALSE
+	if(mainframe.decentralized)
+		apply_sensor_huds(initial(sec_hud), initial(med_hud), initial(d_hud))
 	show_shell_connection(FALSE)
 	mainframe.deployed_shell = null
 	undeployment_action.Remove(src)

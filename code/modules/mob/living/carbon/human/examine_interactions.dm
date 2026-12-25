@@ -24,6 +24,15 @@
 		return (hudtype in have_hudtypes)
 
 	else if(iscyborg(M) || isAI(M)) //Stand-in/Stopgap to prevent pAIs from freely altering records, pending a more advanced Records system
+		var/mob/living/silicon/silicon = M
+		var/mob/living/silicon/ai/controller = silicon.active_project_ai()
+		if(controller)
+			switch(hudtype)
+				if(DATA_HUD_SECURITY_BASIC, DATA_HUD_SECURITY_ADVANCED)
+					return controller.sec_hud == DATA_HUD_SECURITY_ADVANCED
+				if(DATA_HUD_MEDICAL_ADVANCED)
+					return controller.med_hud == DATA_HUD_MEDICAL_ADVANCED
+			return FALSE
 		return (hudtype in list(DATA_HUD_SECURITY_BASIC, DATA_HUD_SECURITY_ADVANCED, DATA_HUD_MEDICAL_ADVANCED))
 
 	else if(isobserver(M))
