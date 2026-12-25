@@ -56,7 +56,7 @@
 	change_form(alterer)
 
 /datum/action/innate/alter_form/proc/can_alter(mob/living/carbon/human/alterer)
-	return !QDELETED(src) && !QDELETED(alterer) && ishuman(alterer) && owner == alterer && alterer.stat != DEAD && (!slime_restricted || isjellyperson(alterer))
+	return !QDELETED(src) && !QDELETED(alterer) && ishuman(alterer) && owner == alterer && IsAvailable(silent = TRUE) && !iszombie_infectious(alterer) && (!slime_restricted || isjellyperson(alterer))
 
 /datum/action/innate/alter_form/proc/change_form(mob/living/carbon/human/alterer)
 	var/selected = show_radial_menu(
@@ -115,15 +115,17 @@
 	if(CONFIG_GET(flag/character_color_limits) && (color_target == "mcolor" || choice == "Все") && ReadHSV(RGBtoHSV(new_colour))[3] < ReadHSV(MINIMUM_MUTANT_COLOR)[3])
 		to_chat(alterer, span_warning("Цвет недостаточно яркий для тела слайма."))
 		return
-	var/reset_markings = tgui_alert(alterer, "Обновить цвета маркингов под новую палитру?", "Изменение формы", list("Да", "Нет")) == "Да"
-	if(!can_alter(alterer))
+	var/reset_markings_choice = tgui_alert(alterer, "Обновить цвета маркингов под новую палитру?", "Изменение формы", list("Да", "Нет"))
+	if(isnull(reset_markings_choice) || !can_alter(alterer))
 		return
-	var/reset_parts = tgui_alert(alterer, "Обновить цвета частей тела под новую палитру?", "Изменение формы", list("Да", "Нет")) == "Да"
-	if(!can_alter(alterer))
+	var/reset_parts_choice = tgui_alert(alterer, "Обновить цвета частей тела под новую палитру?", "Изменение формы", list("Да", "Нет"))
+	if(isnull(reset_parts_choice) || !can_alter(alterer))
 		return
 	var/hair_choice = tgui_alert(alterer, "Перекрасить волосы и бороду в новый цвет?", "Изменение формы", list("Волосы", "Борода", "Оба", "Нет"))
-	if(!can_alter(alterer) || alterer.dna.features != features)
+	if(isnull(hair_choice) || !can_alter(alterer) || alterer.dna.features != features)
 		return
+	var/reset_markings = reset_markings_choice == "Да"
+	var/reset_parts = reset_parts_choice == "Да"
 	if(choice == "Все")
 		features["mcolor"] = sanitized
 		features["mcolor2"] = sanitized
@@ -451,16 +453,29 @@
 		var/list/catalog = GLOB.mutant_reference_list[key]
 		if(!catalog)
 			return
-		options["Убрать"] = "None"
+		var/naga_anatomy = HAS_TRAIT(alterer, TRAIT_NAGA_ANATOMY)
+		if(key == "mam_tail" && naga_anatomy)
+			to_chat(alterer, span_warning("Опорный хвост нельзя заменить декоративным. Выберите другой вариант тела Naga."))
+			return
+		if(!(key == "taur" && naga_anatomy))
+			options["Убрать"] = "None"
 		for(var/catalog_key in catalog)
 			var/datum/sprite_accessory/accessory = catalog[catalog_key]
-			if(istype(accessory) && !accessory.locked && !accessory.ignore && accessory.is_allowed_for(alterer.ckey))
-				options[accessory.name] = catalog_key
+			if(!istype(accessory) || accessory.locked || accessory.ignore || !accessory.is_allowed_for(alterer.ckey))
+				continue
+			if(key == "taur" && naga_anatomy && !istype(accessory, /datum/sprite_accessory/taur/naga))
+				continue
+			options[accessory.name] = catalog_key
 	var/choice = tgui_input_list(alterer, "Выберите новый вариант:", "Мутантные части", options)
 	if(!choice || !can_alter(alterer) || !(choice in options))
 		return
 	var/list/features = alterer.dna.features
 	var/selected = options[choice]
+	if(HAS_TRAIT(alterer, TRAIT_NAGA_ANATOMY))
+		if(key == "mam_tail")
+			return
+		if(key == "taur" && !istype(GLOB.taur_list[selected], /datum/sprite_accessory/taur/naga))
+			return
 	if(key == "legs")
 		features[key] = selected
 		alterer.dna.species.mutant_bodyparts[key] = selected

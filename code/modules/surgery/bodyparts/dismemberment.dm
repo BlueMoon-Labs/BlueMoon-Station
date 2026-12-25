@@ -24,7 +24,7 @@
 		SEND_SIGNAL(C, COMSIG_ADD_MOOD_EVENT, "dismembered", /datum/mood_event/dismembered)
 	else
 		C.emote("pain")
-	drop_limb()
+	drop_limb(voluntary = harmless)
 	C.update_equipment_speed_mods() // Update in case speed affecting item unequipped by dismemberment
 
 	if(!harmless && !GetComponent(/datum/component/protean_limb)) C.bleed(40) // BLUEMOON EDIT: конечности Protean не теряют гидравлику при разрушении

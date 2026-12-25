@@ -19,7 +19,7 @@
 	//и без этих ключей update_limb() просто переставал собирать body_markings_list,
 	//то есть смена подвида стирала с тела всю кастомизацию.
 	mutant_bodyparts = list("mcolor" = "FFFFFF", "mcolor2" = "FFFFFF", "mcolor3" = "FFFFFF", "mam_tail" = "None", "mam_ears" = "None", "mam_body_markings" = "Plain", "mam_snouts" = "None", "taur" = "None", "deco_wings" = "None", "legs" = "Plantigrade", "horns" = "None", "spines" = "None", "frills" = "None")
-	inherent_traits = list(TRAIT_TOXINLOVER, TRAIT_EASYDISMEMBER)
+	inherent_traits = list(TRAIT_TOXINLOVER, TRAIT_EASYDISMEMBER, TRAIT_HYDROPHILIC)
 	hair_alpha = 160
 	meat = /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/slime
 	gib_types = list(/obj/effect/gibspawner/slime, /obj/effect/gibspawner/slime/bodypartless)
@@ -150,6 +150,13 @@
 
 /datum/species/jelly/spec_life(mob/living/carbon/human/H)
 	. = ..()
+	var/wetness = H.wet_stacks
+	if(H.has_status_effect(/datum/status_effect/shower_wet))
+		wetness = max(wetness, 6)
+	// Влага должна высыхать и во время защиты от воды, и без сознания.
+	if(wetness > 0)
+		H.adjust_wet_stacks(-1)
+
 	if(H.stat != CONSCIOUS)
 		return
 
@@ -157,9 +164,6 @@
 		return
 
 	var/healing = TRUE
-	var/wetness = H.wet_stacks
-	if(H.has_status_effect(/datum/status_effect/shower_wet))
-		wetness = max(wetness, 6)
 	if(wetness > 5)
 		H.blood_volume = max(0, H.blood_volume - 2)
 	if(prob(25) && wetness > 5)
@@ -169,8 +173,6 @@
 		if(prob(1))
 			to_chat(H, span_warning("Вы не можете собрать тело и восстановиться, пока внутри вода!"))
 			H.blood_volume = max(0, H.blood_volume - 1)
-	if(wetness > 0)
-		H.adjust_wet_stacks(-1)
 
 	if(H.blood_volume >= BLOOD_VOLUME_NORMAL && healing)
 		H.heal_overall_damage(brute = 0.25, burn = 0.25)

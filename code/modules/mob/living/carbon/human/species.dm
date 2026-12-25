@@ -468,24 +468,27 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		tail = new mutanttail()
 		tail.Insert(C)
 
-	if(C.get_bodypart(BODY_ZONE_HEAD) || isjellyperson(C))
-		if(eyes && (replace_current || !should_have_eyes))
-			eyes.Remove(TRUE)
-			QDEL_NULL(eyes)
+	var/can_have_head_organs = C.get_bodypart(BODY_ZONE_HEAD) || isjellyperson(C)
+
+	if(eyes && (replace_current || !should_have_eyes))
+		eyes.Remove(TRUE)
+		QDEL_NULL(eyes)
+	if(ears && (replace_current || !should_have_ears))
+		ears.Remove(TRUE)
+		QDEL_NULL(ears)
+	if(tongue && (replace_current || !should_have_tongue))
+		tongue.Remove(TRUE)
+		QDEL_NULL(tongue)
+
+	if(can_have_head_organs)
 		if(should_have_eyes && !eyes)
 			eyes = new mutanteyes
 			eyes.Insert(C, TRUE)
 
-		if(ears && (replace_current || !should_have_ears))
-			ears.Remove(TRUE)
-			QDEL_NULL(ears)
 		if(should_have_ears && !ears)
 			ears = new mutantears
 			ears.Insert(C)
 
-		if(tongue && (replace_current || !should_have_tongue))
-			tongue.Remove(TRUE)
-			QDEL_NULL(tongue)
 		if(should_have_tongue && !tongue)
 			tongue = new mutanttongue
 			tongue.Insert(C)

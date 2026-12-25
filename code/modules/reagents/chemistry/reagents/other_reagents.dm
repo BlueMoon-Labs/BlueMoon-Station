@@ -369,10 +369,11 @@
 		if(HAS_TRAIT(M, TRAIT_HYDROPHILIC) && !HAS_TRAIT(M, TRAIT_SLIME_HYDROPHOBIA))
 			M.blood_volume = max(M.blood_volume - 30, 0)
 			to_chat(M, span_warning("Вода заставляет вас буквально растекаться!"))
-		M.adjust_wet_stacks(reac_volume * 0.5)
+		if(!HAS_TRAIT(M, TRAIT_SLIME_HYDROPHOBIA))
+			M.adjust_wet_stacks(reac_volume * 0.5)
 		M.adjust_fire_stacks(-(reac_volume / 10))
 		M.ExtinguishMob()
-	else if(method == VAPOR)
+	else if(method == VAPOR && !HAS_TRAIT(M, TRAIT_SLIME_HYDROPHOBIA))
 		M.adjust_wet_stacks(reac_volume * 0.1)
 	..()
 

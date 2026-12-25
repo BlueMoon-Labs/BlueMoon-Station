@@ -161,8 +161,8 @@ Behavior that's still missing from this component that original food items had t
 		owner.reagents.reaction(eater, INGEST, fraction)
 		owner.reagents.trans_to(eater, bite_consumption)
 		bitecount++
-		On_Consume(eater)
 		checkLiked(fraction, eater)
+		On_Consume(eater)
 
 		//Invoke our after eat callback if it is valid
 		if(after_eat)

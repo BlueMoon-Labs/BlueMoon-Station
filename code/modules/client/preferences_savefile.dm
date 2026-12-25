@@ -5,7 +5,7 @@
 //	You do not need to raise this if you are adding new values that have sane defaults.
 //	Only raise this value when changing the meaning/format/name/layout of an existing value
 //	where you would want the updater procs below to run
-#define SAVEFILE_VERSION_MAX	96
+#define SAVEFILE_VERSION_MAX	97
 
 /datum/preferences
 	var/tmp/pending_savefile_version
@@ -207,7 +207,7 @@
 		// Однократно включаем TTS в существующих профилях; последующее отключение игроком сохраняется.
 		sound_toggles |= SOUND_TTS
 
-/datum/preferences/proc/update_character(current_version, savefile/S)
+/datum/preferences/proc/update_character(current_version, savefile/S, datum/player_save_document/document)
 	if(current_version < 19)
 		pda_style = "mono"
 	if(current_version < 20)
@@ -593,6 +593,11 @@
 		features -= "tail_human"
 		if(!features["mam_tail"])
 			features["mam_tail"] = "None"
+
+	if(current_version < 97)
+		// Старые слоты без поля получали FALSE; новое значение по умолчанию TRUE только для новых персонажей.
+		if((S || document) && isnull(PLAYER_SAVE_VALUE(S, document, "feature_slime_independent_hair")))
+			features["slime_independent_hair"] = FALSE
 
 /datum/preferences/proc/load_path(ckey,filename="preferences.sav")
 	if(!ckey)
@@ -2392,7 +2397,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	//try to fix any outdated data if necessary
 	//preference updating will handle saving the updated data for us.
 	if(needs_update >= 0)
-		update_character(needs_update, S)		//needs_update == savefile_version if we need an update (positive integer)
+		update_character(needs_update, S, document)		//needs_update == savefile_version if we need an update (positive integer)
 
 	//Sanitize
 

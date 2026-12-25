@@ -114,6 +114,16 @@
 	victim.visible_message(span_warning("Тело [victim] полностью растекается, разваливаясь наружу!"), span_notice("Ваше тело полностью растекается, разваливаясь наружу!"), span_notice("Вы слышите, как что-то растекается."))
 	var/atom/death_loc = victim.drop_location()
 	victim.unequip_everything()
+	// Принудительно выбрасываем оставшиеся предметы, включая TRAIT_NODROP: иначе qdel тела уничтожит их.
+	var/list/remaining_items = victim.get_equipped_items(TRUE)
+	remaining_items |= victim.held_items
+	for(var/entry in remaining_items)
+		if(!istype(entry, /obj/item))
+			continue
+		var/obj/item/remaining = entry
+		if(QDELETED(remaining) || remaining.loc != victim)
+			continue
+		victim.dropItemToGround(remaining, force = TRUE)
 	if(owner == victim)
 		Remove()
 	if(death_loc)
@@ -153,11 +163,6 @@
 	if(!item.reagents || item.reagents.get_reagent_amount(/datum/reagent/toxin/plasma) < 100)
 		to_chat(user, span_warning("В [item] недостаточно плазмы, чтобы восстановить ядро!"))
 		return TRUE
-	user.visible_message(
-		span_notice("[user] выливает содержимое [item] на [src], и оно образует полноценную цитоплазму и внешнюю мембрану."),
-		span_notice("Вы выливаете содержимое [item] на [src], и оно образует полноценную цитоплазму и внешнюю мембрану."),
-	)
-	item.reagents.clear_reagents()
 	if(isnull(brainmob))
 		user.balloon_alert(user, "ядро не годится для восстановления!")
 		return TRUE
@@ -168,6 +173,11 @@
 	if(isnull(brainmob.client))
 		user.balloon_alert(user, "в ядре нет разума!")
 		return TRUE
+	user.visible_message(
+		span_notice("[user] выливает содержимое [item] на [src], и оно образует полноценную цитоплазму и внешнюю мембрану."),
+		span_notice("Вы выливаете содержимое [item] на [src], и оно образует полноценную цитоплазму и внешнюю мембрану."),
+	)
+	item.reagents.clear_reagents()
 	regenerate()
 	return TRUE
 
@@ -208,7 +218,7 @@
 	new_body.blood_volume = min(BLOOD_VOLUME_NORMAL, BLOOD_VOLUME_SAFE + 60)
 	src.Insert(new_body, TRUE, FALSE, FALSE)
 	if(owner_client)
-		SSquirks.AssignQuirks(new_body, owner_client, TRUE, TRUE, null, FALSE, new_body)
+		SSquirks.AssignQuirks(new_body, owner_client, TRUE, TRUE, null, FALSE, new_body, spawn_items = FALSE)
 	for(var/obj/item/bodypart/bodypart as anything in new_body.bodyparts.Copy())
 		if(istype(bodypart, /obj/item/bodypart/chest))
 			continue
