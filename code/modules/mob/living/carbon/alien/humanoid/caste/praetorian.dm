@@ -41,7 +41,7 @@
 		return FALSE
 	if(!get_alien_type(/mob/living/carbon/alien/humanoid/royal/queen, user))
 		var/mob/living/carbon/alien/humanoid/royal/queen/new_xeno
-		if(LIGHT_EXTENDED)
+		if(IS_XENO_MAID_ROUND)
 			new_xeno = new /mob/living/carbon/alien/humanoid/royal/queen/maid(user.loc)
 		else
 			new_xeno = new /mob/living/carbon/alien/humanoid/royal/queen(user.loc)

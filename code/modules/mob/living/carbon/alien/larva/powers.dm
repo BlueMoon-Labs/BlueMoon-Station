@@ -38,7 +38,7 @@
 
 	if(L.amount_grown >= L.max_grown)	//TODO ~Carn
 		var/mob/living/carbon/alien/humanoid/new_xeno
-		if(ROUNDTYPE_LIGHT_EXTENDED)
+		if(IS_XENO_MAID_ROUND)
 			to_chat(L, "<span class='name'>You are growing into a beautiful alien! It is time to become a Xeno Maid.</span>")
 			to_chat(L, "<span class='info'>On Extended and Dynamic Light, xenomorphs take the form of maids. Maids can maintain the hive and evolve into a Maid Queen if none exists.</span>")
 			var/alien_caste = tgui_alert(L, "Пожалуйста, выберите, к какой касте ксеноморфов вы будете принадлежать.", null, list("Maid-Drone"))
