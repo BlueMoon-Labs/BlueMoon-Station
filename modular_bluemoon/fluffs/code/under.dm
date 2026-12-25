@@ -318,6 +318,7 @@
 			На обратной стороне изображен стеклянный цилиндр с синим космическим кристаллом внутри. \
 			В юбку встроен радар внешнего обзора. Иногда происходит пространственное смещение... стоп ЧТО?!"
 	icon_state = "InlaidDataDress_default"
+	alternate_worn_layer = DRESS_LAYER
 	actions_types = list(
 		/datum/action/item_action/degree_distortion_effect,
 		/datum/action/item_action/toggle_echo_effect_dress,
