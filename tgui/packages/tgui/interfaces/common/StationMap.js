@@ -42,6 +42,7 @@ export const StationMap = (props) => {
     currentZoom.current = nextZoom;
     currentOffset.current = nextOffset;
     if (drag.current) {
+      drag.current.click = null;
       drag.current.offset = nextOffset;
       drag.current.x = drag.current.lastX;
       drag.current.y = drag.current.lastY;
@@ -148,6 +149,7 @@ export const StationMap = (props) => {
               const pixelScale = viewport.getBoundingClientRect().width / viewport.clientWidth;
               drag.current = {
                 pointerId: e.pointerId,
+                click: props.onMapClick,
                 x: e.clientX,
                 y: e.clientY,
                 lastX: e.clientX,
@@ -170,13 +172,26 @@ export const StationMap = (props) => {
                 session.offset[0] - (e.clientX - session.x) / session.pixelScale,
                 session.offset[1] - (e.clientY - session.y) / session.pixelScale,
               ];
+              if (session.click && Math.hypot(e.clientX - session.x, e.clientY - session.y) > 3) {
+                session.click = null;
+              }
               session.lastX = e.clientX;
               session.lastY = e.clientY;
               currentOffset.current = nextOffset;
               // Обновляем обе оси вместе; общее состояние TGUI сохраняем только в конце жеста.
               setViewOffset(nextOffset);
             }}
-            onPointerUp={finishDrag}
+            onPointerUp={e => {
+              const session = drag.current;
+              if (!session || session.pointerId !== e.pointerId) {
+                return;
+              }
+              finishDrag();
+              if (session.click && Math.hypot(e.clientX - session.x, e.clientY - session.y) <= 3) {
+                const rect = e.currentTarget.querySelector('.StationMap__map').getBoundingClientRect();
+                session.click(floor, (e.clientX - rect.left) / rect.width, (e.clientY - rect.top) / rect.height);
+              }
+            }}
             onPointerCancel={finishDrag}
             onLostPointerCapture={finishDrag}>
             <div
@@ -196,7 +211,7 @@ export const StationMap = (props) => {
         </Box>
       </Stack.Item>
       <Stack.Item color="label">
-        Колесо мыши — масштаб к курсору; перетаскивание — сдвиг.
+        Колесо мыши - масштаб к курсору; перетаскивание - сдвиг.
         {hint}
       </Stack.Item>
     </Stack>

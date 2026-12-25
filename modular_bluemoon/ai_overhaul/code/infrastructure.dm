@@ -40,6 +40,7 @@
 			new /obj/machinery/ai_floor_cooler(server_turf)
 		if(!start.primary_ai && !(locate(/obj/machinery/ai/data_core) in home))
 			new /obj/machinery/ai/data_core(home)
+		ai_install_coordinator(home, starts)
 	if(!length(starts))
 		return
 	var/list/upload_areas = list(/area/ai_monitored/turret_protected/ai_upload, /area/science/robotics, /area/science/research)
@@ -48,6 +49,25 @@
 	ai_spawn_station_equipment(/obj/machinery/computer/ai_server_console, list(/area/science/robotics, /area/science/research) + upload_areas[1])
 	ai_spawn_station_equipment(/obj/machinery/computer/ai_overclocking, list(/area/science/robotics, /area/science/research))
 	SSai_networks.rebuild()
+
+/proc/ai_install_coordinator(turf/home, list/starts)
+	var/area/room = get_area(home)
+	for(var/obj/machinery/ai/master_subcontroller/existing in room)
+		if(ai_lay_cable_path(home, get_turf(existing)))
+			return
+	var/turf/best
+	var/best_distance = INFINITY
+	for(var/turf/tile in room)
+		if(starts[tile] || !ai_equipment_floor(tile, allow_catwalk = TRUE))
+			continue
+		var/distance = get_dist(home, tile)
+		if(distance < best_distance && length(ai_find_cable_path(home, tile)) > 1)
+			best = tile
+			best_distance = distance
+	if(best && ai_lay_cable_path(home, best))
+		new /obj/machinery/ai/master_subcontroller(best)
+	else
+		log_mapping("Нейросеть ИИ: нет места для координатора у [AREACOORD(home)].")
 
 /proc/ai_equipment_floor(turf/tile, allow_catwalk = FALSE)
 	if(!is_station_level(tile.z) || !(isfloorturf(tile) || (allow_catwalk && ai_cable_supported_turf(tile))))
