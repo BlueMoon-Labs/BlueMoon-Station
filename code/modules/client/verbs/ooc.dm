@@ -40,7 +40,7 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 	if(prefs.tgui_input_verbs)
 		message = tgui_input_text(src, "", "OOC", "", MAX_MESSAGE_LEN, encode = TRUE)
 	else
-		message = stripped_input(mob, "", "OOC")
+		message = stripped_input(mob, "", "OOC", strict_byond = TRUE)
 
 	if(QDELETED(src) || !length(message))
 		return
@@ -52,7 +52,7 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 	message = emoji_parse(message)
 
 	if((message[1] in list(".",";",":","#")) || findtext_char(message, "say", 1, 5))
-		if(tgui_alert(usr, "Сообщение \"[raw_msg]\" похоже на внутриигровую речь. Отправить его в OOC?", "Сообщение для OOC?", list("No", "Yes")) != "Yes")
+		if(tgui_alert(usr, "Сообщение \"[raw_msg]\" похоже на внутриигровую речь. Отправить его в OOC?", "Сообщение для OOC?", list("No", "Yes"), strict_byond = !prefs.tgui_input_verbs) != "Yes")
 			return
 
 	if(!holder)

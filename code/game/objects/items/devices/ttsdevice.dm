@@ -34,7 +34,7 @@
 	if(user.client?.prefs.tgui_input_verbs)
 		str = tgui_input_text(user, "What would you like the device to say?", "Say Text", "", MAX_MESSAGE_LEN, encode = TRUE)
 	else
-		str = stripped_input(user, "What would you like the device to say?", "Say Text")
+		str = stripped_input(user, "What would you like the device to say?", "Say Text", strict_byond = TRUE)
 
 	if(QDELETED(src) || !user.canUseTopic(src))
 		return

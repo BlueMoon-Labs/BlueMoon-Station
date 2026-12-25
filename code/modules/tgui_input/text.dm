@@ -54,7 +54,8 @@
 		qdel(text_input)
 
 // Сохраняет ответ без обрезки и кодирования: ограничения и санитизация остаются у вызывающего.
-/proc/tgui_input_text_raw(mob/user, message = "", title = "", default = "", multiline = FALSE)
+// strict_byond принудительно открывает нативный диалог для вербов с префом tgui_input_verbs.
+/proc/tgui_input_text_raw(mob/user, message = "", title = "", default = "", multiline = FALSE, strict_byond = FALSE)
 	if(!user)
 		user = usr
 	if(istype(user, /client))
@@ -62,7 +63,7 @@
 		user = prompt_client.mob
 	if(!istype(user) || QDELETED(user) || !user.client)
 		return null
-	if(!user.client.prefs?.tgui_input_mode)
+	if(!user.client.prefs?.tgui_input_mode || strict_byond)
 		var/mob/prompt_mob = begin_native_prompt(user)
 		var/native_answer
 		if(multiline)

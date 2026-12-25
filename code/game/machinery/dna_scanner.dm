@@ -128,7 +128,7 @@
 	var/mob/living/mob_occupant = get_mob_or_brainmob(occupant)
 	if(istype(mob_occupant))
 		if(locate_computer(/obj/machinery/computer/cloning))
-			if(!mob_occupant.suiciding && !(HAS_TRAIT(mob_occupant, TRAIT_NOCLONE)) && !mob_occupant.hellbound)
+			if(!mob_occupant.suiciding && !HAS_TRAIT(mob_occupant, TRAIT_NOCLONE) && !HAS_TRAIT(mob_occupant, TRAIT_GENELESS) && !mob_occupant.hellbound)
 				mob_occupant.notify_ghost_cloning("Ваш труп поместили в сканер клонирования. Вернитесь в тело, если хотите быть клонированными!", source = src)
 
 	// DNA manipulators cannot operate on severed heads or brains

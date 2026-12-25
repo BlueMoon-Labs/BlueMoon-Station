@@ -1221,7 +1221,7 @@
 	name = "Jruttie Cat"
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/choice_beacon/pet/jruttie
-	ckeywhitelist = list("scramblescream", "nai1ten", "discord980", "alexsandoor")
+	ckeywhitelist = list("scramblescream", "nai1ten", "discord980", "alexsandoor", "dragon9090")
 
 /datum/gear/donator/bm/pet_wertyan
 	name = "Wertyan Mothroach"
@@ -2757,7 +2757,7 @@
 
 /datum/gear/donator/bm/melatonin_earrings
 	name = "Silver’s Steel Hoop Earrings."
-	slot = ITEM_SLOT_ACCESSORY
+	slot = ITEM_SLOT_EARS_RIGHT
 	path = /obj/item/clothing/ears/earring/melatonin
 	ckeywhitelist = list("melatonin1")
 

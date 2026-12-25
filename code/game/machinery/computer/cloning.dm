@@ -523,7 +523,7 @@
 /obj/machinery/computer/cloning/proc/can_scan(datum/dna/dna, mob/living/mob_occupant, experimental = FALSE, datum/bank_account/account)
 	var/error_message = ""
 	var/error_sound = 'sound/machines/terminal_prompt_deny.ogg'
-	if(!istype(dna))
+	if(!istype(dna) || HAS_TRAIT(mob_occupant, TRAIT_GENELESS))
 		error_message = "Невозможно обнаружить подходящие генетические данные."
 	// Check for DNC Order quirk
 	else if(HAS_TRAIT(mob_occupant, TRAIT_DNC_ORDER))

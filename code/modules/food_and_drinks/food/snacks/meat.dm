@@ -166,6 +166,7 @@
 /obj/item/reagent_containers/food/snacks/carpmeat/aquatic
 	name = "fillet"
 	desc = "Филе одного из местных водных обитателей."
+	parasites = FALSE
 
 /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/ipc
 	icon_state = "ipcmeat"

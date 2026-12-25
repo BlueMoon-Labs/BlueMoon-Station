@@ -411,7 +411,7 @@ GLOBAL_LIST_EMPTY(public_portal_panties)
 		if(user.client?.prefs.tgui_input_verbs)
 			subtle_emote = tgui_input_text(user, "Введите эмоут для отображения.", "[choosen_flesh]", null, MAX_MESSAGE_LEN, TRUE, TRUE)
 		else
-			subtle_emote = stripped_multiline_input_or_reflect(user, "Введите эмоут для отображения.", "[choosen_flesh]")
+			subtle_emote = stripped_multiline_input_or_reflect(user, "Введите эмоут для отображения.", "[choosen_flesh]", strict_byond = TRUE)
 
 		if(subtle_emote && !check_invalid(user, subtle_emote))
 			message = subtle_emote
@@ -587,7 +587,11 @@ GLOBAL_LIST_EMPTY(public_portal_panties)
 		to_chat(usr, span_purple("Сначала снимите их!"))
 		return
 
-	var/input = tgui_input_text(usr, "Как вы хотите их назвать?", "", trim_input = FALSE)
+	var/input
+	if(usr.client?.prefs.tgui_input_verbs)
+		input = tgui_input_text(usr, "Как вы хотите их назвать?", "", trim_input = FALSE)
+	else
+		input = tgui_input_text_raw(usr, "Как вы хотите их назвать?", "", strict_byond = TRUE)
 	if(input)
 		name = input
 
