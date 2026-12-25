@@ -1,21 +1,20 @@
 import { toFixed } from 'common/math';
+import { classes } from 'common/react';
 import type { ComponentType } from 'react';
 import { useState } from 'react';
-import { classes } from 'common/react';
-import { resolveAsset } from '../../assets';
+
 import { useBackend } from '../../backend';
 import {
   Box,
   Button,
   Collapsible,
+  ColorPicker,
   Input,
   LabeledList,
   Section,
   Stack,
   Tabs,
   Tooltip,
-  ColorPicker,
-  Icon,
 } from '../../components';
 import {
   ADDON_RU,
@@ -833,7 +832,7 @@ const VisualsTab = (props: { belly: BellyState; edit: boolean }) => {
               <Stack.Item height="240px" width="240px">
                 <Box
                   className={classes(['vore120x120', 'base-' + active.id])}
-                  name= {active.id}
+                  name={active.id}
                   style={{
                     borderRadius: '4px',
                     opacity: Math.max(alpha / 255, 0.15),
@@ -844,7 +843,7 @@ const VisualsTab = (props: { belly: BellyState; edit: boolean }) => {
                   >
                   <Box
                   className={classes(['vore120x120', 'layer1-' + active.id])}
-                  name= {active.id}
+                  name={active.id}
                   style={{
                     borderRadius: '4px',
                     position: 'absolute',
@@ -852,7 +851,7 @@ const VisualsTab = (props: { belly: BellyState; edit: boolean }) => {
                   />
                   <Box
                   className={classes(['vore120x120', 'layer2-' + active.id])}
-                  name= {active.id}
+                  name={active.id}
                   style={{
                     borderRadius: '4px',
                     position: 'absolute',
@@ -860,7 +859,7 @@ const VisualsTab = (props: { belly: BellyState; edit: boolean }) => {
                   />
                   <Box
                   className={classes(['vore120x120', 'layer3-' + active.id])}
-                  name= {active.id}
+                  name={active.id}
                   style={{
                     borderRadius: '4px',
                     position: 'absolute',

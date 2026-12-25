@@ -1889,7 +1889,6 @@
 	req_access_txt = "150"
 	},
 /obj/machinery/door/firedoor,
-/obj/machinery/door/firedoor,
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "biO" = (
@@ -10229,7 +10228,6 @@
 /area/ruin/lavaland/unpowered/deepspaceone/security)
 "gij" = (
 /obj/effect/spawner/structure/window/plastitanium,
-/obj/structure/hedge,
 /obj/machinery/door/poddoor/shutters/preopen{
 	name = "Bar Shutters";
 	id = "dauntbar_s";
@@ -28892,7 +28890,6 @@
 	id = "dauntbar_s";
 	dir = 8
 	},
-/obj/structure/hedge,
 /obj/effect/spawner/structure/window/plastitanium,
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
@@ -33460,16 +33457,6 @@
 	},
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/lavaland/unpowered/deepspaceone/reactor)
-"ttX" = (
-/obj/structure/hedge,
-/obj/effect/spawner/structure/window/plastitanium,
-/obj/machinery/door/poddoor/shutters/preopen{
-	name = "Bar Shutters";
-	id = "dauntbar_s";
-	dir = 8
-	},
-/turf/open/floor/plasteel/dark,
-/area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "tue" = (
 /obj/effect/turf_decal/trimline/blue/filled/line{
 	dir = 8
@@ -36064,7 +36051,6 @@
 	id = "dauntbar_s"
 	},
 /obj/effect/spawner/structure/window/plastitanium,
-/obj/structure/hedge,
 /turf/open/floor/plasteel/dark,
 /area/ruin/lavaland/unpowered/deepspaceone/dormitories)
 "uTZ" = (
@@ -57388,8 +57374,8 @@ iOv
 aVl
 kKG
 ice
-ttX
-ttX
+gij
+gij
 kKG
 kKG
 rIT

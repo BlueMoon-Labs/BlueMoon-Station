@@ -14524,10 +14524,6 @@
 /obj/structure/cable/yellow{
 	icon_state = "0-8"
 	},
-/obj/machinery/door/poddoor/preopen{
-	id = "ntr";
-	name = "privacy door"
-	},
 /turf/open/floor/wood,
 /area/command/heads_quarters/ntr)
 "dcX" = (
@@ -73430,10 +73426,6 @@
 /obj/structure/cable/yellow{
 	icon_state = "0-8"
 	},
-/obj/machinery/door/poddoor/preopen{
-	id = "ntr";
-	name = "privacy door"
-	},
 /turf/open/floor/wood,
 /area/command/heads_quarters/ntr)
 "pFn" = (
@@ -95255,10 +95247,6 @@
 	},
 /obj/structure/cable/yellow{
 	icon_state = "0-2"
-	},
-/obj/machinery/door/poddoor/preopen{
-	id = "ntr";
-	name = "privacy door"
 	},
 /turf/open/floor/wood,
 /area/command/heads_quarters/ntr)

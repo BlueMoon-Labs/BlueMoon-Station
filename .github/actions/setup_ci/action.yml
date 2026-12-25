@@ -25,6 +25,7 @@ runs:
         source dependencies.sh
         echo "node=$NODE_VERSION_LTS" >> "$GITHUB_OUTPUT"
         echo "byond=$BYOND_MAJOR.$BYOND_MINOR" >> "$GITHUB_OUTPUT"
+        echo "byond_sha256=$BYOND_LINUX_SHA256" >> "$GITHUB_OUTPUT"
         echo "python=$PYTHON_VERSION" >> "$GITHUB_OUTPUT"
 
     - name: Set up Node
@@ -52,7 +53,7 @@ runs:
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/BYOND
-        key: ${{ runner.os }}-byond-${{ steps.versions.outputs.byond }}
+        key: ${{ runner.os }}-byond-${{ steps.versions.outputs.byond }}-${{ steps.versions.outputs.byond_sha256 }}
 
     - name: Install BYOND
       if: inputs.byond == 'true'

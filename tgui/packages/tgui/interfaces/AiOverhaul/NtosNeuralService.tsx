@@ -1,4 +1,7 @@
+import type { BooleanLike } from 'common/react';
 import { useState } from 'react';
+
+import { useBackend } from '../../backend';
 import {
   Box,
   Button,
@@ -9,8 +12,6 @@ import {
   Section,
   Stack,
 } from '../../components';
-import type { BooleanLike } from 'common/react';
-import { useBackend } from '../../backend';
 import { NtosWindow } from '../../layouts';
 import {
   CpuThermalStatus,
@@ -114,7 +115,193 @@ export const NtosNeuralService = () => {
     : ['servers', 'network', 'ais', 'maintenance'].includes(selectedTab)
       ? selectedTab
       : 'servers';
-  const maintenance = (
+  const command = (action: string, host?: string) =>
+    act(action, { network: data.network, host });
+  return (
+    <NtosWindow width={940} height={740}>
+      <NtosWindow.Content fitted className="AiOS">
+        <NeuralShell
+          application={
+            data.benchmark
+              ? 'Тест ресурсов нейросети'
+              : 'Обслуживание нейросети'
+          }
+          telemetry={
+            data.connected
+              ? {
+                  cpuReserved:
+                    data.cpu > 0 && Number.isFinite(data.spare_cpu)
+                      ? 1 - data.spare_cpu / data.cpu
+                      : undefined,
+                  cpuScope: 'network',
+                  memoryUsed:
+                    Number.isFinite(data.ram) && Number.isFinite(data.free_ram)
+                      ? data.ram - data.free_ram
+                      : undefined,
+                  memoryCapacity: data.ram,
+                }
+              : undefined
+          }
+        >
+          <NetworkHeader
+            title={
+              data.benchmark
+                ? 'Тест ресурсов нейросети'
+                : 'Обслуживание нейросети'
+            }
+            signal={
+              data.intrusions?.length
+                ? 'alert'
+                : !data.connected
+                  ? 'degraded'
+                  : 'nominal'
+            }
+            status={
+              !data.connected
+                ? 'НЕТ МЕСТНОЙ СВЯЗИ'
+                : data.intrusions?.length
+                  ? 'ПОСТОРОННЕЕ ПОДКЛЮЧЕНИЕ К СТОЙКЕ ЗАКОНОВ'
+                  : data.benchmark
+                    ? 'МЕСТНЫЙ АНАЛИЗ / ТОЛЬКО ЧТЕНИЕ'
+                    : 'МЕСТНАЯ СВЯЗЬ УСТАНОВЛЕНА'
+            }
+            subtitle={
+              data.benchmark
+                ? 'Анализ ресурсов / рекорды станции'
+                : 'Переносной терминал / местное оборудование'
+            }
+          />
+          {!data.benchmark && !!data.intrusions?.length && (
+            <Section title="Телеметрия безопасности">
+              {data.intrusions.map((session) => (
+                <NoticeBox danger key={session.ref}>
+                  {session.name} / посторонняя загрузка закона ·
+                  источник: {session.source} · обнаружено {session.elapsed}с
+                  назад. Нажмите ПКМ пустой рукой по консоли загрузки законов или
+                  затронутому ядру ИИ, чтобы отключить устройство (10 секунд).{' '}
+                </NoticeBox>
+              ))}
+            </Section>
+          )}
+          {!!data.downloading && tab !== 'maintenance' && !data.benchmark && (
+            <NoticeBox info>
+              {' '}
+              Выполняется перенос ИИ: {data.downloading} ·{' '}
+              {data.download_progress.toFixed(0)}%
+              <Button ml={1} onClick={() => setTab('maintenance')}>
+                {' '}
+                Открыть перенос{' '}
+              </Button>
+            </NoticeBox>
+          )}
+          {!!data.connected && (
+            <CpuThermalStatus nominal={data.nominal_cpu} effective={data.cpu} />
+          )}
+          <NeuralWorkspace
+            navigation={
+              (!data.benchmark || !!data.connected) && (
+                <NeuralNavigation
+                  selected={tab}
+                  onSelect={setTab}
+                  items={
+                    data.benchmark
+                      ? [
+                          {
+                            id: 'compare',
+                            label: 'Сравнение',
+                            icon: 'gauge-high',
+                          },
+                          {
+                            id: 'records',
+                            label: 'Рекорды станции',
+                            icon: 'trophy',
+                          },
+                        ]
+                      : [
+                          {
+                            id: 'servers',
+                            label: 'Серверы',
+                            icon: 'server',
+                            count: data.servers?.length || 0,
+                          },
+                          {
+                            id: 'network',
+                            label: 'Сеть и ретрансляторы',
+                            icon: 'network-wired',
+                          },
+                          {
+                            id: 'maintenance',
+                            label: 'Обслуживание ядра',
+                            icon: 'tools',
+                          },
+                          {
+                            id: 'ais',
+                            label: 'ИИ',
+                            icon: 'brain',
+                            count: data.ais?.length || 0,
+                          },
+                        ]
+                  }
+                />
+              )
+            }
+            instruments={
+              <>
+                <Section title="Подключение">
+                  <Box color="label">
+                    {' '}
+                    МЕСТНАЯ НЕЙРОННАЯ СВЯЗЬ /{' '}
+                    {data.connected ? 'ПОДКЛЮЧЕНО' : 'ОТКЛЮЧЕНО'}
+                  </Box>
+                  {!data.connected ? (
+                    <NoticeBox mt={1}>
+                      {' '}
+                      Вставьте ID-карту с доступом робототехники, РД или
+                      телекоммуникаций. Для подключения нажмите этим устройством
+                      ПКМ по оптоволоконному кабелю, ядру или серверу
+                      поблизости. Оставайтесь рядом с узлом. Компьютер на одном
+                      оптоволоконном кабеле подключается автоматически; на
+                      пересечении нужно выбрать линию.{' '}
+                    </NoticeBox>
+                  ) : (
+                    <Box mt={1}>
+                      {data.name}{' '}
+                      {!data.benchmark && (
+                        <Button
+                          icon="pen"
+                          disabled={!data.can_allocate}
+                          onClick={() => command('rename_network')}
+                        >
+                          {' '}
+                          Переименовать сеть{' '}
+                        </Button>
+                      )}
+                    </Box>
+                  )}
+                </Section>
+                {!!data.connected && (
+                  <NetworkTelemetry
+                    cpu={data.spare_cpu || 0}
+                    ram={data.free_ram || 0}
+                    jobs={data.jobs || 0}
+                    segments={data.segment_count || 0}
+                  />
+                )}
+              </>
+            }
+          >
+            {!data.benchmark && tab === 'maintenance' && <Maintenance />}
+            {!!data.connected && <ConnectedWorkspace tab={tab} />}
+          </NeuralWorkspace>
+        </NeuralShell>
+      </NtosWindow.Content>
+    </NtosWindow>
+  );
+};
+
+function Maintenance() {
+  const { act, data } = useBackend<Data>();
+  return (
     <div className="AiOS__serviceWorkspace">
       {!data.benchmark && (
         <Section
@@ -311,622 +498,447 @@ export const NtosNeuralService = () => {
       )}
     </div>
   );
+}
+
+function ConnectedWorkspace({ tab }: { tab: string }) {
+  const { act, data } = useBackend<Data>();
   const command = (action: string, host?: string) =>
     act(action, { network: data.network, host });
   return (
-    <NtosWindow width={940} height={740}>
-      <NtosWindow.Content fitted className="AiOS">
-        <NeuralShell
-          application={
-            data.benchmark
-              ? 'Тест ресурсов нейросети'
-              : 'Обслуживание нейросети'
+    <>
+      {!data.benchmark && tab === 'network' && (
+        <ResourcePolicy
+          network={data.network}
+          humanOnly={data.human_only || false}
+          revision={data.policy_revision || 0}
+          canChange={data.can_change_policy || false}
+          onChange={(human_only, expected_human_only) =>
+            act('set_human_policy', {
+              network: data.network,
+              human_only,
+              expected_human_only,
+              expected_revision: data.policy_revision,
+            })
           }
-          telemetry={
-            data.connected
-              ? {
-                  cpuReserved:
-                    data.cpu > 0 && Number.isFinite(data.spare_cpu)
-                      ? 1 - data.spare_cpu / data.cpu
-                      : undefined,
-                  cpuScope: 'network',
-                  memoryUsed:
-                    Number.isFinite(data.ram) && Number.isFinite(data.free_ram)
-                      ? data.ram - data.free_ram
-                      : undefined,
-                  memoryCapacity: data.ram,
+        />
+      )}
+      {!data.benchmark && tab === 'network' && (
+        <SubnetPanel
+          key={data.network}
+          subnets={data.subnets || []}
+          available={data.spare_cpu || 0}
+          locked={!data.can_allocate}
+          activityLocked={!data.can_transfer}
+          onActivity={(subnet, category, action, amount) =>
+            act(action, {
+              network: data.network,
+              subnet,
+              category,
+              amount,
+              expected_revision: data.policy_revision,
+            })
+          }
+          onQuota={(subnet, amount) =>
+            act('set_subnet_quota', {
+              network: data.network,
+              subnet,
+              amount,
+            })
+          }
+          onRename={(subnet, name) =>
+            act('rename_subnet', {
+              network: data.network,
+              subnet,
+              name,
+            })
+          }
+        />
+      )}
+      {!data.benchmark &&
+        tab === 'network' &&
+        !!data.bridges?.length && (
+          <Section title="Сетевые ретрансляторы">
+            <NoticeBox>
+              {' '}
+              Отключение ретранслятора может разорвать связь с
+              удалёнными CPU, RAM и ядрами ИИ. Привязка сохраняется.
+              Для включения изолированного ретранслятора подключитесь
+              к нему на месте.{' '}
+            </NoticeBox>
+            {data.bridges.map((bridge) => (
+              <Section key={bridge.ref} title={bridge.area}>
+                <Box mb={1}>{bridge.status}</Box>
+                {bridge.heading !== null && (
+                  <Box color="label" mb={1}>
+                    {' '}
+                    Антенна: {bridge.heading?.toFixed(1)}° по часовой
+                    стрелке от севера{' '}
+                    {bridge.bearing !== null &&
+                      ` · Направление на целевой узел: ${bridge.bearing?.toFixed(1)}°`}{' '}
+                    . Настройте антенну гаечным ключом на месте;
+                    отклонение от цели не должно превышать 20°. После
+                    перемещения узла повторите привязку, чтобы
+                    обновить координаты.{' '}
+                  </Box>
+                )}
+                <Button
+                  icon="power-off"
+                  selected={!!bridge.enabled}
+                  disabled={!data.can_allocate || !bridge.responding}
+                  onClick={() => command('toggle_bridge', bridge.ref)}
+                >
+                  {bridge.enabled
+                    ? 'Отключить ретранслятор'
+                    : 'Включить ретранслятор'}
+                </Button>
+              </Section>
+            ))}
+          </Section>
+        )}
+      {!data.benchmark && tab === 'ais' && (
+        <Section title="Выделение ресурсов ИИ">
+          <Box color="label" mb={1}>
+            {' '}
+            CPU выделяется долей ресурсов этой сети, RAM резервируется
+            в ТБ. Нужен доступ РД или телекоммуникаций. Уменьшение
+            памяти может остановить программы ИИ. «Выделить остаток»
+            выделяет текущие свободные ресурсы; резервы других ИИ
+            сохраняются.{' '}
+          </Box>
+          {(data.ais || []).length === 0 && (
+            <NoticeBox>В этом сегменте нет ИИ.</NoticeBox>
+          )}
+          {(data.ais || []).map((ai) => (
+            <Section
+              key={ai.ref}
+              title={ai.name}
+              buttons={
+                <Button.Confirm
+                  key={`${data.network}:${data.policy_revision}:${ai.ref}:${ai.cpu}:${ai.ram}`}
+                  icon="eraser"
+                  color="bad"
+                  disabled={
+                    !data.can_transfer || (!ai.cpu && !ai.ram)
+                  }
+                  confirmContent="Освободить CPU и RAM?"
+                  onClick={() =>
+                    act('clear_ai_resources', {
+                      network: data.network,
+                      host: ai.ref,
+                      expected_revision: data.policy_revision,
+                      expected_cpu: ai.cpu,
+                      expected_ram: ai.ram,
+                    })
+                  }
+                >
+                  {' '}
+                  Освободить ресурсы{' '}
+                </Button.Confirm>
+              }
+            >
+              <LabeledList>
+                <LabeledList.Item label="Доля CPU">
+                  <NumberInput
+                    value={ai.cpu * 100}
+                    unit="%"
+                    minValue={0}
+                    maxValue={Math.min(
+                      100,
+                      (ai.cpu +
+                        (data.cpu > 0
+                          ? data.spare_cpu / data.cpu
+                          : 0)) *
+                        100,
+                    )}
+                    step={1}
+                    disabled={!data.can_allocate || !data.cpu}
+                    onChange={(_, value) =>
+                      act('set_cpu', {
+                        network: data.network,
+                        host: ai.ref,
+                        amount: value / 100,
+                      })
+                    }
+                  />
+                  <Button
+                    ml={1}
+                    disabled={!data.can_transfer || !data.cpu}
+                    onClick={() =>
+                      act('max_cpu', {
+                        network: data.network,
+                        host: ai.ref,
+                        expected_revision: data.policy_revision,
+                      })
+                    }
+                  >
+                    {' '}
+                    Выделить остаток{' '}
+                  </Button>
+                </LabeledList.Item>
+                <LabeledList.Item label="Зарезервированная RAM">
+                  <NumberInput
+                    value={ai.ram}
+                    unit="ТБ"
+                    minValue={0}
+                    maxValue={ai.ram + data.free_ram}
+                    step={1}
+                    disabled={!data.can_allocate}
+                    onChange={(_, value) =>
+                      act('set_ram', {
+                        network: data.network,
+                        host: ai.ref,
+                        amount: value,
+                      })
+                    }
+                  />
+                  <Button
+                    ml={1}
+                    disabled={!data.can_transfer || data.free_ram < 1}
+                    onClick={() =>
+                      act('add_ram', {
+                        network: data.network,
+                        host: ai.ref,
+                        expected_revision: data.policy_revision,
+                      })
+                    }
+                  >
+                    {' '}
+                    +1 ТБ{' '}
+                  </Button>
+                  <Button
+                    disabled={!data.can_transfer || ai.ram < 1}
+                    onClick={() =>
+                      act('remove_ram', {
+                        network: data.network,
+                        host: ai.ref,
+                        expected_revision: data.policy_revision,
+                      })
+                    }
+                  >
+                    {' '}
+                    −1 ТБ{' '}
+                  </Button>
+                </LabeledList.Item>
+              </LabeledList>
+              <Button.Confirm
+                mt={1}
+                icon="download"
+                disabled={
+                  !data.can_transfer ||
+                  !data.card_present ||
+                  !!data.card_name ||
+                  data.card_busy ||
+                  !!data.downloading ||
+                  !ai.can_download
                 }
-              : undefined
-          }
-        >
-          <NetworkHeader
-            title={
-              data.benchmark
-                ? 'Тест ресурсов нейросети'
-                : 'Обслуживание нейросети'
-            }
-            signal={
-              data.intrusions?.length
-                ? 'alert'
-                : !data.connected
-                  ? 'degraded'
-                  : 'nominal'
-            }
-            status={
-              !data.connected
-                ? 'НЕТ МЕСТНОЙ СВЯЗИ'
-                : data.intrusions?.length
-                  ? 'ПОСТОРОННЕЕ ПОДКЛЮЧЕНИЕ К СТОЙКЕ ЗАКОНОВ'
-                  : data.benchmark
-                    ? 'МЕСТНЫЙ АНАЛИЗ / ТОЛЬКО ЧТЕНИЕ'
-                    : 'МЕСТНАЯ СВЯЗЬ УСТАНОВЛЕНА'
-            }
-            subtitle={
-              data.benchmark
-                ? 'Анализ ресурсов / рекорды станции'
-                : 'Переносной терминал / местное оборудование'
-            }
-          />
-          {!data.benchmark && !!data.intrusions?.length && (
-            <Section title="Телеметрия безопасности">
-              {data.intrusions.map((session) => (
-                <NoticeBox danger key={session.ref}>
-                  {session.name} / посторонняя загрузка закона ·
-                  источник: {session.source} · обнаружено {session.elapsed}с
-                  назад. Нажмите ПКМ пустой рукой по консоли загрузки законов или
-                  затронутому ядру ИИ, чтобы отключить устройство (10 секунд).{' '}
-                </NoticeBox>
+                confirmContent="Начать выгрузку ИИ?"
+                onClick={() => command('start_download', ai.ref)}
+              >
+                {ai.can_download
+                  ? 'Выгрузить на intelliCard'
+                  : 'Выгрузка недоступна'}
+              </Button.Confirm>
+            </Section>
+          ))}
+        </Section>
+      )}
+      {!!data.benchmark && tab === 'records' && (
+        <Section title="Рекорды прошлых смен">
+          <Box color="label" mb={1}>
+            {' '}
+            Лучшие показатели завершённых смен этого сервера. Рекорды
+            CPU и RAM — независимые максимумы одной сети станции.
+            Результаты текущей смены сохраняются после её завершения.{' '}
+          </Box>
+          {(['cpu', 'ram'] as const).map((metric) => (
+            <Section
+              key={metric}
+              title={
+                metric === 'cpu'
+                  ? 'Рекорды CPU · ТГц'
+                  : 'Рекорды RAM · ТБ'
+              }
+            >
+              {(data.records?.[metric] || []).length === 0 && (
+                <Box color="label">
+                  {' '}
+                  Рекордов завершённых смен пока нет.{' '}
+                </Box>
+              )}
+              {(data.records?.[metric] || []).map((record, index) => (
+                <Box key={`${metric}-${index}`}>
+                  {index + 1}.{' '}
+                  {record.value.toFixed(metric === 'cpu' ? 2 : 0)} ·{' '}
+                  {record.date}
+                </Box>
               ))}
             </Section>
-          )}
-          {!!data.downloading && tab !== 'maintenance' && !data.benchmark && (
-            <NoticeBox info>
-              {' '}
-              Выполняется перенос ИИ: {data.downloading} ·{' '}
-              {data.download_progress.toFixed(0)}%
-              <Button ml={1} onClick={() => setTab('maintenance')}>
+          ))}
+        </Section>
+      )}
+      {data.benchmark ? (
+        tab === 'compare' && (
+          <Section
+            title="Сравнение после обслуживания"
+            buttons={
+              <Button
+                icon="camera"
+                onClick={() => command('snapshot')}
+              >
                 {' '}
-                Открыть перенос{' '}
+                Сохранить исходные значения{' '}
               </Button>
-            </NoticeBox>
-          )}
-          {!!data.connected && (
-            <CpuThermalStatus nominal={data.nominal_cpu} effective={data.cpu} />
-          )}
-          <NeuralWorkspace
-            navigation={
-              (!data.benchmark || !!data.connected) && (
-                <NeuralNavigation
-                  selected={tab}
-                  onSelect={setTab}
-                  items={
-                    data.benchmark
-                      ? [
-                          {
-                            id: 'compare',
-                            label: 'Сравнение',
-                            icon: 'gauge-high',
-                          },
-                          {
-                            id: 'records',
-                            label: 'Рекорды станции',
-                            icon: 'trophy',
-                          },
-                        ]
-                      : [
-                          {
-                            id: 'servers',
-                            label: 'Серверы',
-                            icon: 'server',
-                            count: data.servers?.length || 0,
-                          },
-                          {
-                            id: 'network',
-                            label: 'Сеть и ретрансляторы',
-                            icon: 'network-wired',
-                          },
-                          {
-                            id: 'maintenance',
-                            label: 'Обслуживание ядра',
-                            icon: 'tools',
-                          },
-                          {
-                            id: 'ais',
-                            label: 'ИИ',
-                            icon: 'brain',
-                            count: data.ais?.length || 0,
-                          },
-                        ]
-                  }
-                />
-              )
-            }
-            instruments={
-              <>
-                <Section title="Подключение">
-                  <Box color="label">
-                    {' '}
-                    МЕСТНАЯ НЕЙРОННАЯ СВЯЗЬ /{' '}
-                    {data.connected ? 'ПОДКЛЮЧЕНО' : 'ОТКЛЮЧЕНО'}
-                  </Box>
-                  {!data.connected ? (
-                    <NoticeBox mt={1}>
-                      {' '}
-                      Вставьте ID-карту с доступом робототехники, РД или
-                      телекоммуникаций. Для подключения нажмите этим устройством
-                      ПКМ по оптоволоконному кабелю, ядру или серверу
-                      поблизости. Оставайтесь рядом с узлом. Компьютер на одном
-                      оптоволоконном кабеле подключается автоматически; на
-                      пересечении нужно выбрать линию.{' '}
-                    </NoticeBox>
-                  ) : (
-                    <Box mt={1}>
-                      {data.name}{' '}
-                      {!data.benchmark && (
-                        <Button
-                          icon="pen"
-                          disabled={!data.can_allocate}
-                          onClick={() => command('rename_network')}
-                        >
-                          {' '}
-                          Переименовать сеть{' '}
-                        </Button>
-                      )}
-                    </Box>
-                  )}
-                </Section>
-                {!!data.connected && (
-                  <NetworkTelemetry
-                    cpu={data.spare_cpu || 0}
-                    ram={data.free_ram || 0}
-                    jobs={data.jobs || 0}
-                    segments={data.segment_count || 0}
-                  />
-                )}
-              </>
             }
           >
-            {!data.benchmark && tab === 'maintenance' && maintenance}
-            {!!data.connected && (
-              <>
-                {!data.benchmark && tab === 'network' && (
-                  <ResourcePolicy
-                    network={data.network}
-                    humanOnly={data.human_only || false}
-                    revision={data.policy_revision || 0}
-                    canChange={data.can_change_policy || false}
-                    onChange={(human_only, expected_human_only) =>
-                      act('set_human_policy', {
-                        network: data.network,
-                        human_only,
-                        expected_human_only,
-                        expected_revision: data.policy_revision,
-                      })
-                    }
-                  />
-                )}
-                {!data.benchmark && tab === 'network' && (
-                  <SubnetPanel
-                    key={data.network}
-                    subnets={data.subnets || []}
-                    available={data.spare_cpu || 0}
-                    locked={!data.can_allocate}
-                    activityLocked={!data.can_transfer}
-                    onActivity={(subnet, category, action, amount) =>
-                      act(action, {
-                        network: data.network,
-                        subnet,
-                        category,
-                        amount,
-                        expected_revision: data.policy_revision,
-                      })
-                    }
-                    onQuota={(subnet, amount) =>
-                      act('set_subnet_quota', {
-                        network: data.network,
-                        subnet,
-                        amount,
-                      })
-                    }
-                    onRename={(subnet, name) =>
-                      act('rename_subnet', {
-                        network: data.network,
-                        subnet,
-                        name,
-                      })
-                    }
-                  />
-                )}
-                {!data.benchmark &&
-                  tab === 'network' &&
-                  !!data.bridges?.length && (
-                    <Section title="Сетевые ретрансляторы">
-                      <NoticeBox>
-                        {' '}
-                        Отключение ретранслятора может разорвать связь с
-                        удалёнными CPU, RAM и ядрами ИИ. Привязка сохраняется.
-                        Для включения изолированного ретранслятора подключитесь
-                        к нему на месте.{' '}
-                      </NoticeBox>
-                      {data.bridges.map((bridge) => (
-                        <Section key={bridge.ref} title={bridge.area}>
-                          <Box mb={1}>{bridge.status}</Box>
-                          {bridge.heading !== null && (
-                            <Box color="label" mb={1}>
-                              {' '}
-                              Антенна: {bridge.heading?.toFixed(1)}° по часовой
-                              стрелке от севера{' '}
-                              {bridge.bearing !== null &&
-                                ` · Направление на целевой узел: ${bridge.bearing?.toFixed(1)}°`}{' '}
-                              . Настройте антенну гаечным ключом на месте;
-                              отклонение от цели не должно превышать 20°. После
-                              перемещения узла повторите привязку, чтобы
-                              обновить координаты.{' '}
-                            </Box>
-                          )}
-                          <Button
-                            icon="power-off"
-                            selected={!!bridge.enabled}
-                            disabled={!data.can_allocate || !bridge.responding}
-                            onClick={() => command('toggle_bridge', bridge.ref)}
-                          >
-                            {bridge.enabled
-                              ? 'Отключить ретранслятор'
-                              : 'Включить ретранслятор'}
-                          </Button>
-                        </Section>
-                      ))}
-                    </Section>
-                  )}
-                {!data.benchmark && tab === 'ais' && (
-                  <Section title="Выделение ресурсов ИИ">
-                    <Box color="label" mb={1}>
-                      {' '}
-                      CPU выделяется долей ресурсов этой сети, RAM резервируется
-                      в ТБ. Нужен доступ РД или телекоммуникаций. Уменьшение
-                      памяти может остановить программы ИИ. «Выделить остаток»
-                      выделяет текущие свободные ресурсы; резервы других ИИ
-                      сохраняются.{' '}
-                    </Box>
-                    {(data.ais || []).length === 0 && (
-                      <NoticeBox>В этом сегменте нет ИИ.</NoticeBox>
-                    )}
-                    {(data.ais || []).map((ai) => (
-                      <Section
-                        key={ai.ref}
-                        title={ai.name}
-                        buttons={
-                          <Button.Confirm
-                            key={`${data.network}:${data.policy_revision}:${ai.ref}:${ai.cpu}:${ai.ram}`}
-                            icon="eraser"
-                            color="bad"
-                            disabled={
-                              !data.can_transfer || (!ai.cpu && !ai.ram)
-                            }
-                            confirmContent="Освободить CPU и RAM?"
-                            onClick={() =>
-                              act('clear_ai_resources', {
-                                network: data.network,
-                                host: ai.ref,
-                                expected_revision: data.policy_revision,
-                                expected_cpu: ai.cpu,
-                                expected_ram: ai.ram,
-                              })
-                            }
-                          >
-                            {' '}
-                            Освободить ресурсы{' '}
-                          </Button.Confirm>
-                        }
-                      >
-                        <LabeledList>
-                          <LabeledList.Item label="Доля CPU">
-                            <NumberInput
-                              value={ai.cpu * 100}
-                              unit="%"
-                              minValue={0}
-                              maxValue={Math.min(
-                                100,
-                                (ai.cpu +
-                                  (data.cpu > 0
-                                    ? data.spare_cpu / data.cpu
-                                    : 0)) *
-                                  100,
-                              )}
-                              step={1}
-                              disabled={!data.can_allocate || !data.cpu}
-                              onChange={(_, value) =>
-                                act('set_cpu', {
-                                  network: data.network,
-                                  host: ai.ref,
-                                  amount: value / 100,
-                                })
-                              }
-                            />
-                            <Button
-                              ml={1}
-                              disabled={!data.can_transfer || !data.cpu}
-                              onClick={() =>
-                                act('max_cpu', {
-                                  network: data.network,
-                                  host: ai.ref,
-                                  expected_revision: data.policy_revision,
-                                })
-                              }
-                            >
-                              {' '}
-                              Выделить остаток{' '}
-                            </Button>
-                          </LabeledList.Item>
-                          <LabeledList.Item label="Зарезервированная RAM">
-                            <NumberInput
-                              value={ai.ram}
-                              unit="ТБ"
-                              minValue={0}
-                              maxValue={ai.ram + data.free_ram}
-                              step={1}
-                              disabled={!data.can_allocate}
-                              onChange={(_, value) =>
-                                act('set_ram', {
-                                  network: data.network,
-                                  host: ai.ref,
-                                  amount: value,
-                                })
-                              }
-                            />
-                            <Button
-                              ml={1}
-                              disabled={!data.can_transfer || data.free_ram < 1}
-                              onClick={() =>
-                                act('add_ram', {
-                                  network: data.network,
-                                  host: ai.ref,
-                                  expected_revision: data.policy_revision,
-                                })
-                              }
-                            >
-                              {' '}
-                              +1 ТБ{' '}
-                            </Button>
-                            <Button
-                              disabled={!data.can_transfer || ai.ram < 1}
-                              onClick={() =>
-                                act('remove_ram', {
-                                  network: data.network,
-                                  host: ai.ref,
-                                  expected_revision: data.policy_revision,
-                                })
-                              }
-                            >
-                              {' '}
-                              −1 ТБ{' '}
-                            </Button>
-                          </LabeledList.Item>
-                        </LabeledList>
-                        <Button.Confirm
-                          mt={1}
-                          icon="download"
-                          disabled={
-                            !data.can_transfer ||
-                            !data.card_present ||
-                            !!data.card_name ||
-                            data.card_busy ||
-                            !!data.downloading ||
-                            !ai.can_download
-                          }
-                          confirmContent="Начать выгрузку ИИ?"
-                          onClick={() => command('start_download', ai.ref)}
-                        >
-                          {ai.can_download
-                            ? 'Выгрузить на intelliCard'
-                            : 'Выгрузка недоступна'}
-                        </Button.Confirm>
-                      </Section>
-                    ))}
-                  </Section>
-                )}
-                {!!data.benchmark && tab === 'records' && (
-                  <Section title="Рекорды прошлых смен">
-                    <Box color="label" mb={1}>
-                      {' '}
-                      Лучшие показатели завершённых смен этого сервера. Рекорды
-                      CPU и RAM — независимые максимумы одной сети станции.
-                      Результаты текущей смены сохраняются после её завершения.{' '}
-                    </Box>
-                    {(['cpu', 'ram'] as const).map((metric) => (
-                      <Section
-                        key={metric}
-                        title={
-                          metric === 'cpu'
-                            ? 'Рекорды CPU · ТГц'
-                            : 'Рекорды RAM · ТБ'
-                        }
-                      >
-                        {(data.records?.[metric] || []).length === 0 && (
-                          <Box color="label">
-                            {' '}
-                            Рекордов завершённых смен пока нет.{' '}
-                          </Box>
-                        )}
-                        {(data.records?.[metric] || []).map((record, index) => (
-                          <Box key={`${metric}-${index}`}>
-                            {index + 1}.{' '}
-                            {record.value.toFixed(metric === 'cpu' ? 2 : 0)} ·{' '}
-                            {record.date}
-                          </Box>
-                        ))}
-                      </Section>
-                    ))}
-                  </Section>
-                )}
-                {data.benchmark ? (
-                  tab === 'compare' && (
-                    <Section
-                      title="Сравнение после обслуживания"
-                      buttons={
-                        <Button
-                          icon="camera"
-                          onClick={() => command('snapshot')}
-                        >
-                          {' '}
-                          Сохранить исходные значения{' '}
-                        </Button>
-                      }
-                    >
-                      <Box color="label" mb={1}>
-                        {' '}
-                        Только сравнение ресурсов: CPU не резервируется, работа
-                        ИИ не прерывается. Исходные значения сбрасываются при
-                        смене подключения или закрытии программы.{' '}
-                      </Box>
-                      {data.baseline ? (
-                        <LabeledList>
-                          <LabeledList.Item label="CPU до / сейчас">
-                            {data.baseline.cpu.toFixed(2)} /{' '}
-                            {data.cpu.toFixed(2)} ТГц{' '}
-                          </LabeledList.Item>
-                          <LabeledList.Item label="Изменение CPU">
-                            {(data.cpu - data.baseline.cpu).toFixed(2)} ТГц{' '}
-                          </LabeledList.Item>
-                          <LabeledList.Item label="RAM до / сейчас">
-                            {data.baseline.ram} / {data.ram} ТБ{' '}
-                          </LabeledList.Item>
-                          <LabeledList.Item label="Изменение RAM">
-                            {data.ram - data.baseline.ram} ТБ{' '}
-                          </LabeledList.Item>
-                        </LabeledList>
-                      ) : (
-                        <NoticeBox>
-                          {' '}
-                          Сохраните текущие ресурсы, затем замените оборудование
-                          или измените частоту для сравнения результата.{' '}
-                        </NoticeBox>
-                      )}
-                    </Section>
-                  )
-                ) : tab === 'servers' ? (
-                  <Section title="Подключённые серверные шкафы">
-                    {!data.can_manage && (
-                      <NoticeBox>
-                        {' '}
-                        Для управления задачами нужен оператор-человек с
-                        доступом, находящийся рядом с компьютером.{' '}
-                      </NoticeBox>
-                    )}
-                    {data.servers.length === 0 && (
-                      <NoticeBox>
-                        {' '}
-                        В этом сегменте нет серверных шкафов. Проверьте
-                        оптоволоконные кабели.{' '}
-                      </NoticeBox>
-                    )}
-                    {data.servers.map((server) => (
-                      <Section key={server.ref} title={server.area}>
-                        <Box className="AiOS__eyebrow">
-                          {server.subnet || 'МЕСТНЫЙ СЕГМЕНТ'}
-                        </Box>
-                        <TaskSignal
-                          enabled={
-                            !!(
-                              server.research ||
-                              server.science ||
-                              server.mining ||
-                              server.recovering
-                            )
-                          }
-                          ready={!!server.jobs_ready}
-                          cpu={server.job_cpu || 0}
-                        />
-                        <Box color={server.responding ? 'label' : 'bad'} mb={1}>
-                          {server.status}
-                          {server.temperature !== null &&
-                            ` · ${server.temperature.toFixed(1)} К`}
-                        </Box>
-                        {server.effective_cpu !== null &&
-                          server.effective_cpu !== undefined && (
-                            <Box color="label" mb={1}>
-                              CPU: {server.effective_cpu.toFixed(2)} /{' '}
-                              {server.nominal_cpu?.toFixed(2)} ТГц ·{' '}
-                              {server.thermal_status}
-                            </Box>
-                          )}
-                        {server.mining_balance !== null && (
-                          <Box color="label" mb={1}>
-                            {' '}
-                            Баланс майнинга: {server.mining_balance.toFixed(2)}{' '}
-                            кредитов. Целые кредиты можно снять на консоли
-                            ресурсов.{' '}
-                          </Box>
-                        )}
-                        <Stack wrap>
-                          <Stack.Item>
-                            <Button
-                              icon="flask"
-                              selected={!!server.research}
-                              disabled={!data.can_manage || !server.responding}
-                              onClick={() => command('research', server.ref)}
-                            >
-                              {server.research
-                                ? 'Приостановить исследования ИИ'
-                                : 'Включить исследования ИИ'}
-                            </Button>
-                          </Stack.Item>
-                          <Stack.Item>
-                            <Button
-                              icon="microscope"
-                              selected={!!server.science}
-                              disabled={!data.can_manage || !server.responding}
-                              onClick={() => command('science', server.ref)}
-                            >
-                              {server.science
-                                ? 'Приостановить исследования станции'
-                                : 'Включить исследования станции'}
-                            </Button>
-                          </Stack.Item>
-                          <Stack.Item>
-                            <Button
-                              icon="coins"
-                              selected={!!server.mining}
-                              disabled={!data.can_manage || !server.responding}
-                              onClick={() => command('mining', server.ref)}
-                            >
-                              {server.mining
-                                ? 'Приостановить майнинг'
-                                : 'Включить майнинг'}
-                            </Button>
-                          </Stack.Item>
-                          {!!server.archive && (
-                            <Stack.Item>
-                              <Button
-                                icon="file-medical"
-                                selected={!!server.recovering}
-                                disabled={
-                                  !data.can_manage || !server.responding
-                                }
-                                onClick={() => command('archive', server.ref)}
-                              >
-                                {server.recovering
-                                  ? 'Приостановить архив'
-                                  : 'Восстановить архив'}
-                              </Button>
-                            </Stack.Item>
-                          )}
-                        </Stack>
-                      </Section>
-                    ))}
-                    <Box color="label">
-                      {' '}
-                      Активные задачи делят свободный CPU по квотам подсетей и
-                      приоритетам. Выделения ИИ имеют преимущество; задача может
-                      ожидать питание, охлаждение или свободные ресурсы.{' '}
-                    </Box>
-                  </Section>
-                ) : null}
-              </>
+            <Box color="label" mb={1}>
+              {' '}
+              Только сравнение ресурсов: CPU не резервируется, работа
+              ИИ не прерывается. Исходные значения сбрасываются при
+              смене подключения или закрытии программы.{' '}
+            </Box>
+            {data.baseline ? (
+              <LabeledList>
+                <LabeledList.Item label="CPU до / сейчас">
+                  {data.baseline.cpu.toFixed(2)} /{' '}
+                  {data.cpu.toFixed(2)} ТГц{' '}
+                </LabeledList.Item>
+                <LabeledList.Item label="Изменение CPU">
+                  {(data.cpu - data.baseline.cpu).toFixed(2)} ТГц{' '}
+                </LabeledList.Item>
+                <LabeledList.Item label="RAM до / сейчас">
+                  {data.baseline.ram} / {data.ram} ТБ{' '}
+                </LabeledList.Item>
+                <LabeledList.Item label="Изменение RAM">
+                  {data.ram - data.baseline.ram} ТБ{' '}
+                </LabeledList.Item>
+              </LabeledList>
+            ) : (
+              <NoticeBox>
+                {' '}
+                Сохраните текущие ресурсы, затем замените оборудование
+                или измените частоту для сравнения результата.{' '}
+              </NoticeBox>
             )}
-          </NeuralWorkspace>
-        </NeuralShell>
-      </NtosWindow.Content>
-    </NtosWindow>
+          </Section>
+        )
+      ) : tab === 'servers' ? (
+        <Section title="Подключённые серверные шкафы">
+          {!data.can_manage && (
+            <NoticeBox>
+              {' '}
+              Для управления задачами нужен оператор-человек с
+              доступом, находящийся рядом с компьютером.{' '}
+            </NoticeBox>
+          )}
+          {data.servers.length === 0 && (
+            <NoticeBox>
+              {' '}
+              В этом сегменте нет серверных шкафов. Проверьте
+              оптоволоконные кабели.{' '}
+            </NoticeBox>
+          )}
+          {data.servers.map((server) => (
+            <Section key={server.ref} title={server.area}>
+              <Box className="AiOS__eyebrow">
+                {server.subnet || 'МЕСТНЫЙ СЕГМЕНТ'}
+              </Box>
+              <TaskSignal
+                enabled={
+                  !!(
+                    server.research ||
+                    server.science ||
+                    server.mining ||
+                    server.recovering
+                  )
+                }
+                ready={!!server.jobs_ready}
+                cpu={server.job_cpu || 0}
+              />
+              <Box color={server.responding ? 'label' : 'bad'} mb={1}>
+                {server.status}
+                {server.temperature !== null &&
+                  ` · ${server.temperature.toFixed(1)} К`}
+              </Box>
+              {server.effective_cpu !== null &&
+                server.effective_cpu !== undefined && (
+                  <Box color="label" mb={1}>
+                    CPU: {server.effective_cpu.toFixed(2)} /{' '}
+                    {server.nominal_cpu?.toFixed(2)} ТГц ·{' '}
+                    {server.thermal_status}
+                  </Box>
+                )}
+              {server.mining_balance !== null && (
+                <Box color="label" mb={1}>
+                  {' '}
+                  Баланс майнинга: {server.mining_balance.toFixed(2)}{' '}
+                  кредитов. Целые кредиты можно снять на консоли
+                  ресурсов.{' '}
+                </Box>
+              )}
+              <Stack wrap>
+                <Stack.Item>
+                  <Button
+                    icon="flask"
+                    selected={!!server.research}
+                    disabled={!data.can_manage || !server.responding}
+                    onClick={() => command('research', server.ref)}
+                  >
+                    {server.research
+                      ? 'Приостановить исследования ИИ'
+                      : 'Включить исследования ИИ'}
+                  </Button>
+                </Stack.Item>
+                <Stack.Item>
+                  <Button
+                    icon="microscope"
+                    selected={!!server.science}
+                    disabled={!data.can_manage || !server.responding}
+                    onClick={() => command('science', server.ref)}
+                  >
+                    {server.science
+                      ? 'Приостановить исследования станции'
+                      : 'Включить исследования станции'}
+                  </Button>
+                </Stack.Item>
+                <Stack.Item>
+                  <Button
+                    icon="coins"
+                    selected={!!server.mining}
+                    disabled={!data.can_manage || !server.responding}
+                    onClick={() => command('mining', server.ref)}
+                  >
+                    {server.mining
+                      ? 'Приостановить майнинг'
+                      : 'Включить майнинг'}
+                  </Button>
+                </Stack.Item>
+                {!!server.archive && (
+                  <Stack.Item>
+                    <Button
+                      icon="file-medical"
+                      selected={!!server.recovering}
+                      disabled={
+                        !data.can_manage || !server.responding
+                      }
+                      onClick={() => command('archive', server.ref)}
+                    >
+                      {server.recovering
+                        ? 'Приостановить архив'
+                        : 'Восстановить архив'}
+                    </Button>
+                  </Stack.Item>
+                )}
+              </Stack>
+            </Section>
+          ))}
+          <Box color="label">
+            {' '}
+            Активные задачи делят свободный CPU по квотам подсетей и
+            приоритетам. Выделения ИИ имеют преимущество; задача может
+            ожидать питание, охлаждение или свободные ресурсы.{' '}
+          </Box>
+        </Section>
+      ) : null}
+    </>
   );
-};
+}

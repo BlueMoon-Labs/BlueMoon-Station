@@ -815,21 +815,33 @@
 	layer = 3.38;
 	armrest_overlay_enabled = 0
 	},
-/obj/structure/chair/pillow_small{
+/obj/structure/decorative{
+	icon = 'modular_bluemoon/icons/obj/pillows.dmi';
+	anchored = 1;
+	density = 0;
+	mouse_opacity = 0;
 	pixel_x = 9;
 	layer = 4.39;
-	armrest_overlay_enabled = 0
+	icon_state = "pillowpile_small_pink"
 	},
-/obj/structure/chair/pillow_small{
+/obj/structure/decorative{
+	icon = 'modular_bluemoon/icons/obj/pillows.dmi';
+	anchored = 1;
+	density = 0;
+	mouse_opacity = 0;
 	pixel_y = 13;
 	pixel_x = 5;
-	armrest_overlay_enabled = 0
+	icon_state = "pillowpile_small_pink"
 	},
-/obj/structure/chair/pillow_small{
+/obj/structure/decorative{
+	icon = 'modular_bluemoon/icons/obj/pillows.dmi';
+	anchored = 1;
+	density = 0;
+	mouse_opacity = 0;
 	pixel_y = -1;
 	pixel_x = -16;
 	layer = 4.39;
-	armrest_overlay_enabled = 0
+	icon_state = "pillowpile_small_pink"
 	},
 /turf/open/floor/wood/wood_large,
 /area/hilbertshotel)
@@ -1459,16 +1471,24 @@
 	layer = 3.3;
 	armrest_overlay_enabled = 0
 	},
-/obj/structure/chair/pillow_small{
+/obj/structure/decorative{
+	icon = 'modular_bluemoon/icons/obj/pillows.dmi';
+	anchored = 1;
+	density = 0;
+	mouse_opacity = 0;
 	pixel_y = -1;
 	pixel_x = -17;
 	layer = 3.3;
-	armrest_overlay_enabled = 0
+	icon_state = "pillowpile_small_pink"
 	},
-/obj/structure/chair/pillow_small{
+/obj/structure/decorative{
+	icon = 'modular_bluemoon/icons/obj/pillows.dmi';
+	anchored = 1;
+	density = 0;
+	mouse_opacity = 0;
 	pixel_y = -7;
 	pixel_x = 5;
-	armrest_overlay_enabled = 0
+	icon_state = "pillowpile_small_pink"
 	},
 /turf/open/floor/wood/wood_tiled,
 /area/hilbertshotel)

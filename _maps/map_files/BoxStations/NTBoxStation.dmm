@@ -9655,10 +9655,6 @@
 /obj/machinery/disposal/bin,
 /turf/open/floor/wood/wood_large,
 /area/service/chapel/office)
-"aHm" = (
-/obj/structure/lattice,
-/turf/closed/wall/mineral/titanium/nodiagonal,
-/area/service/chapel/main)
 "aHn" = (
 /obj/machinery/mass_driver{
 	dir = 4;
@@ -12870,8 +12866,10 @@
 /turf/open/floor/plasteel/white/textured,
 /area/service/bar)
 "aSJ" = (
-/obj/machinery/smartfridge/food,
-/turf/closed/wall/mineral/titanium/nodiagonal,
+/obj/machinery/smartfridge/food{
+	CanAtmosPass = 0
+	},
+/turf/open/floor/plating,
 /area/service/kitchen)
 "aSK" = (
 /obj/machinery/door/airlock/service{
@@ -12927,8 +12925,10 @@
 /turf/open/floor/plasteel/white/textured,
 /area/service/kitchen)
 "aSP" = (
-/obj/machinery/smartfridge,
-/turf/closed/wall/mineral/titanium/nodiagonal,
+/obj/machinery/smartfridge{
+	CanAtmosPass = 0
+	},
+/turf/open/floor/plating,
 /area/service/kitchen)
 "aSQ" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
@@ -15565,7 +15565,7 @@
 /turf/open/floor/carpet/black,
 /area/service/chapel/main)
 "baD" = (
-/obj/structure/barricade/wooden,
+/obj/structure/barricade/wooden/crude,
 /obj/structure/girder,
 /obj/machinery/door/airlock/maintenance/abandoned{
 	name = "Chemical Storage";
@@ -19903,8 +19903,10 @@
 /turf/open/floor/plasteel/white/textured,
 /area/medical/chemistry)
 "bnD" = (
-/obj/machinery/smartfridge/chemistry/preloaded,
-/turf/closed/wall/mineral/titanium/nodiagonal,
+/obj/machinery/smartfridge/chemistry/preloaded{
+	CanAtmosPass = 0
+	},
+/turf/open/floor/plating,
 /area/medical/chemistry)
 "bnE" = (
 /obj/machinery/door/airlock/mining/glass{
@@ -27713,7 +27715,7 @@
 	name = "Tool Storage Maintenance";
 	req_access_txt = "12"
 	},
-/obj/structure/barricade/wooden,
+/obj/structure/barricade/wooden/crude,
 /obj/effect/mapping_helpers/airlock/unres{
 	dir = 4
 	},
@@ -32891,7 +32893,7 @@
 	name = "Incinerator Access";
 	req_access_txt = "12"
 	},
-/obj/structure/barricade/wooden,
+/obj/structure/barricade/wooden/crude,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
@@ -34221,7 +34223,7 @@
 /obj/machinery/door/airlock/maintenance/abandoned{
 	req_access_txt = "12"
 	},
-/obj/structure/barricade/wooden,
+/obj/structure/barricade/wooden/crude,
 /obj/effect/mapping_helpers/airlock/unres,
 /turf/open/floor/plating,
 /area/maintenance/aft)
@@ -38122,7 +38124,7 @@
 /obj/machinery/door/airlock/abandoned{
 	name = "Observatory Access"
 	},
-/obj/structure/barricade/wooden,
+/obj/structure/barricade/wooden/crude,
 /obj/effect/mapping_helpers/airlock/unres,
 /turf/open/floor/plating,
 /area/maintenance/port/aft)
@@ -40468,7 +40470,7 @@
 	name = "abandoned library";
 	req_access_txt = "12"
 	},
-/obj/structure/barricade/wooden,
+/obj/structure/barricade/wooden/crude,
 /obj/effect/mapping_helpers/airlock/unres{
 	dir = 8
 	},
@@ -45200,10 +45202,6 @@
 /obj/effect/turf_decal/delivery/white,
 /turf/open/floor/plasteel/white/textured,
 /area/security/warden)
-"ehj" = (
-/obj/structure/lattice,
-/turf/closed/wall/mineral/titanium/nodiagonal,
-/area/ai_monitored/command/nuke_storage)
 "ehw" = (
 /obj/structure/table/reinforced,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
@@ -47391,10 +47389,6 @@
 	},
 /turf/open/floor/plasteel/white/textured,
 /area/construction/mining/aux_base)
-"fqL" = (
-/obj/structure/lattice,
-/turf/closed/wall/mineral/titanium/nodiagonal,
-/area/security/execution)
 "fqN" = (
 /obj/machinery/computer/upload/borg,
 /turf/open/floor/circuit,
@@ -50674,7 +50668,7 @@
 /obj/machinery/door/airlock/maintenance/abandoned{
 	req_access_txt = "12"
 	},
-/obj/structure/barricade/wooden,
+/obj/structure/barricade/wooden/crude,
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
@@ -54118,11 +54112,6 @@
 "iNW" = (
 /turf/closed/wall/mineral/titanium/nodiagonal,
 /area/service/hydroponics)
-"iNX" = (
-/obj/structure/lattice,
-/obj/structure/lattice,
-/turf/open/space/basic,
-/area/space/nearstation)
 "iOk" = (
 /obj/effect/turf_decal/tile/green/half{
 	dir = 4
@@ -54590,7 +54579,7 @@
 /area/maintenance/port/aft)
 "jaw" = (
 /obj/machinery/door/airlock/research,
-/obj/structure/barricade/wooden,
+/obj/structure/barricade/wooden/crude,
 /turf/open/floor/plasteel/white/textured,
 /area/maintenance/port/aft)
 "jay" = (
@@ -65804,7 +65793,7 @@
 /turf/open/floor/plasteel/white/textured,
 /area/security/prison)
 "oCd" = (
-/obj/structure/barricade/wooden,
+/obj/structure/barricade/wooden/crude,
 /obj/structure/girder,
 /obj/machinery/door/airlock/maintenance/abandoned{
 	req_access_txt = "12"
@@ -66848,7 +66837,7 @@
 /area/cargo/qm)
 "pfk" = (
 /obj/machinery/door/airlock/research,
-/obj/structure/barricade/wooden,
+/obj/structure/barricade/wooden/crude,
 /turf/open/floor/plating,
 /area/maintenance/port/aft)
 "pfq" = (
@@ -72470,8 +72459,10 @@
 /turf/open/floor/plasteel/white/textured,
 /area/command/gateway)
 "sbV" = (
-/obj/machinery/smartfridge/drinks,
-/turf/closed/wall/mineral/titanium/nodiagonal,
+/obj/machinery/smartfridge/drinks{
+	CanAtmosPass = 0
+	},
+/turf/open/floor/plating,
 /area/service/bar)
 "scX" = (
 /obj/structure/table/reinforced,
@@ -105518,7 +105509,7 @@ leb
 leb
 aaa
 gXs
-fqL
+abc
 abc
 abc
 hJP
@@ -105775,7 +105766,7 @@ iXM
 khx
 aaa
 gXs
-fqL
+abc
 rgu
 fbr
 mCm
@@ -106031,8 +106022,8 @@ rer
 eEX
 grw
 aaa
-fqL
-fqL
+abc
+abc
 tJE
 jHk
 lvh
@@ -106323,7 +106314,7 @@ kYl
 xtP
 kYl
 ktS
-ehj
+lLf
 iSK
 kIG
 hrx
@@ -125418,8 +125409,8 @@ bAw
 cng
 bzs
 bzs
-iNX
-iNX
+gXs
+gXs
 gXs
 gXs
 aaa
@@ -125686,7 +125677,7 @@ gXs
 gXs
 gXs
 gXs
-iNX
+gXs
 gXs
 gXs
 aaa
@@ -133572,7 +133563,7 @@ aaf
 aaa
 aaa
 aaa
-aHm
+aCR
 aEj
 aOd
 aOU

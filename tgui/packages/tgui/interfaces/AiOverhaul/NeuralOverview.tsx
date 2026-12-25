@@ -1,5 +1,6 @@
-import { Button, NoticeBox, ProgressBar, Section } from '../../components';
 import type { BooleanLike } from 'common/react';
+
+import { Button, NoticeBox, ProgressBar, Section } from '../../components';
 import { NeuralGlyph } from './NeuralGlyph';
 import { safeRatio } from './resourceMath';
 

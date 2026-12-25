@@ -15,7 +15,6 @@ import {
   Stack,
   TextArea,
   Tooltip,
-  Icon,
 } from '../../components';
 
 export interface VoreContent {
