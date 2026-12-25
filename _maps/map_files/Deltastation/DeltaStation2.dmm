@@ -55545,6 +55545,9 @@
 /obj/effect/turf_decal/trimline/dark/line{
 	dir = 10
 	},
+/obj/structure/transmitter/mounted{
+	pixel_x = -20
+	},
 /turf/open/floor/plasteel/dark/smooth,
 /area/security/prison/cells)
 "iuQ" = (

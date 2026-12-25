@@ -34,6 +34,8 @@
 	// Пацифицированная фауна не должна сама перемещаться: движение остаётся за седоком.
 	stop_automated_movement = TRUE
 	wander = FALSE
+	// Остановить уже запущенный legacy walk: отключение AI не отменяет его цикл.
+	walk(src, 0)
 	if(ai_controller)
 		ai_controller.set_ai_status(AI_STATUS_OFF)
 

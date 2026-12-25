@@ -139,12 +139,12 @@
 
 /obj/item/mod/control/pre_equipped/protean/ui_status(mob/user, datum/ui_state/state)
 	if(user == get_protean() && user.loc == src)
-		return UI_INTERACTIVE
+		return GLOB.protean_internal_state.can_use_topic(src, user)
 	return ..()
 
 /obj/item/mod/control/pre_equipped/protean/ui_state(mob/user)
 	if(user == get_protean() && user.loc == src)
-		return GLOB.contained_state
+		return GLOB.protean_internal_state
 	return ..()
 
 /obj/item/mod/control/pre_equipped/protean/attackby(obj/item/item, mob/living/user, params)
@@ -380,7 +380,7 @@
 	if(protean != get_protean() || protean.loc != src || is_active() || is_activating())
 		return FALSE
 	if(wearer?.stat == DEAD)
-		if(!do_after(protean, 1 SECOND, src, timed_action_flags = IGNORE_INCAPACITATED, progress_loc = get_turf(src)))
+		if(!do_after(protean, 1 SECONDS, src, timed_action_flags = IGNORE_INCAPACITATED, progress_loc = get_turf(src)))
 			return FALSE
 		if(QDELETED(src) || QDELETED(protean) || get_protean() != protean || protean.loc != src || is_active() || is_activating() || wearer?.stat != DEAD)
 			return FALSE
@@ -401,7 +401,7 @@
 		balloon_alert(protean, "рядом нет подходящего трупа")
 		return FALSE
 	visible_message(span_notice("[src] начинает прикрепляться к [corpse]..."))
-	if(!do_after(protean, 1 SECOND, src, timed_action_flags = IGNORE_INCAPACITATED, progress_loc = get_turf(src)))
+	if(!do_after(protean, 1 SECONDS, src, timed_action_flags = IGNORE_INCAPACITATED, progress_loc = get_turf(src)))
 		return FALSE
 	if(QDELETED(src) || QDELETED(protean) || QDELETED(corpse) || get_protean() != protean || protean.loc != src || wearer || corpse.stat != DEAD || !Adjacent(corpse) || corpse.get_item_by_slot(ITEM_SLOT_BACK))
 		return FALSE
@@ -430,21 +430,33 @@
 /obj/item/modular_computer/pda/protean/use_power(amount = 0)
 	var/obj/item/mod/core/protean/core = loc
 	var/obj/item/mod/control/pre_equipped/protean/suit = astype(core?.mod, /obj/item/mod/control/pre_equipped/protean)
-	return suit?.get_protean()?.stat != DEAD
+	var/mob/living/carbon/human/human = suit?.get_protean()
+	return !QDELETED(human) && human.stat != DEAD
 
 /obj/item/modular_computer/pda/protean/ui_state(mob/user)
-	return GLOB.protean_pda_state
+	return GLOB.protean_internal_state
 
-GLOBAL_DATUM_INIT(protean_pda_state, /datum/ui_state/protean_pda_state, new)
+/obj/item/modular_computer/pda/protean/ui_status(mob/user, datum/ui_state/state)
+	// Встроенный интерфейс не требует свободных рук, в отличие от обычного предмета.
+	return GLOB.protean_internal_state.can_use_topic(src, user)
 
-/datum/ui_state/protean_pda_state/can_use_topic(atom/src_object, mob/user)
-	var/obj/item/modular_computer/pda/protean/pda = src_object
-	var/obj/item/mod/core/protean/core = pda?.loc
-	var/obj/item/mod/control/pre_equipped/protean/suit = astype(core?.mod, /obj/item/mod/control/pre_equipped/protean)
-	if(!suit || suit.integrated_pda != pda || user != suit.get_protean() || user.loc != suit)
+GLOBAL_DATUM_INIT(protean_internal_state, /datum/ui_state/protean_internal_state, new)
+
+/datum/ui_state/protean_internal_state/can_use_topic(atom/src_object, mob/user)
+	if(!isprotean(user))
+		return UI_CLOSE
+	var/mob/living/carbon/human/human = user
+	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(human)
+	if(QDELETED(suit) || suit.get_protean() != human || (human.loc != suit && suit.wearer != human))
+		return UI_CLOSE
+	// Разрешение относится только к собственному корпусу и встроенным устройствам.
+	if(src_object != human && src_object != suit && src_object != suit.integrated_pda)
 		return UI_CLOSE
 	if(!user.client)
 		return UI_CLOSE
-	if(user.stat)
+	var/obj/item/organ/brain/protean/brain = human.getorganslot(ORGAN_SLOT_BRAIN)
+	if(user.stat != CONSCIOUS || !istype(brain) || brain.dead || brain.transform_user || brain.rebuilding)
 		return UI_DISABLED
+	if(user.loc != suit)
+		return user.shared_ui_interaction(src_object)
 	return UI_INTERACTIVE

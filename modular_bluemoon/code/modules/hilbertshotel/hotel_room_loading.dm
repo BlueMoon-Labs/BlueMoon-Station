@@ -68,64 +68,75 @@
 	// Один кэш зон на всю комнату, иначе каждый кусок завёл бы свою зону
 	var/list/area_cache = list()
 	var/list/room_bounds = list(INFINITY, INFINITY, T.z, -INFINITY, -INFINITY, T.z)
+	var/master_loading = FALSE
 	SSair.StartLoadingMap()
-	Master.StartLoadingMap()
-	for(var/datum/grid_set/gridset as anything in parsed.gridSets)
-		if(gridset.zcrd != 1)
-			continue
-		var/placement_y = T.y + gridset.ycrd - 1
-		for(var/line in gridset.gridLines)
-			var/placement_x = T.x + gridset.xcrd - 1
-			for(var/pos = 1 to (length(line) - key_len + 1) step key_len)
-				if(placement_x <= max_x && placement_y >= T.y && placement_y <= max_y)
-					var/list/model = model_cache[copytext(line, pos, pos + key_len)]
-					if(!model)
-						Master.StopLoadingMap()
-						SSair.StopLoadingMap()
-						progress.finish()
-						stack_trace("Hilbert's Hotel: в [mappath] ключ без модели")
-						return FALSE
-					parsed.build_coordinate(area_cache, model, locate(placement_x, placement_y, T.z), no_changeturf, TRUE, 0, FALSE, FALSE, FALSE, FALSE)
-					room_bounds[MAP_MINX] = min(room_bounds[MAP_MINX], placement_x)
-					room_bounds[MAP_MINY] = min(room_bounds[MAP_MINY], placement_y)
-					room_bounds[MAP_MAXX] = max(room_bounds[MAP_MAXX], placement_x)
-					room_bounds[MAP_MAXY] = max(room_bounds[MAP_MAXY], placement_y)
-					progress.check_slice()
-				placement_x++
-			placement_y--
-	if(room_bounds[MAP_MINX] == INFINITY)
+	try
+		Master.StartLoadingMap()
+		master_loading = TRUE
+		for(var/datum/grid_set/gridset as anything in parsed.gridSets)
+			if(gridset.zcrd != 1)
+				continue
+			var/placement_y = T.y + gridset.ycrd - 1
+			for(var/line in gridset.gridLines)
+				var/placement_x = T.x + gridset.xcrd - 1
+				for(var/pos = 1 to (length(line) - key_len + 1) step key_len)
+					if(placement_x <= max_x && placement_y >= T.y && placement_y <= max_y)
+						var/list/model = model_cache[copytext(line, pos, pos + key_len)]
+						if(!model)
+							throw EXCEPTION("Hilbert's Hotel: в [mappath] ключ без модели")
+						parsed.build_coordinate(area_cache, model, locate(placement_x, placement_y, T.z), no_changeturf, TRUE, 0, FALSE, FALSE, FALSE, FALSE)
+						room_bounds[MAP_MINX] = min(room_bounds[MAP_MINX], placement_x)
+						room_bounds[MAP_MINY] = min(room_bounds[MAP_MINY], placement_y)
+						room_bounds[MAP_MAXX] = max(room_bounds[MAP_MAXX], placement_x)
+						room_bounds[MAP_MAXY] = max(room_bounds[MAP_MAXY], placement_y)
+						progress.check_slice()
+					placement_x++
+				placement_y--
+		if(room_bounds[MAP_MINX] == INFINITY)
+			throw EXCEPTION("Hilbert's Hotel: в [mappath] нет клеток комнаты")
+		var/turf/low_corner = locate(room_bounds[MAP_MINX], room_bounds[MAP_MINY], T.z)
+		var/turf/high_corner = locate(room_bounds[MAP_MAXX], room_bounds[MAP_MAXY], T.z)
+		if(!no_changeturf)
+			for(var/turf/room_turf as anything in block(low_corner, high_corner))
+				room_turf.AfterChange(CHANGETURF_IGNORE_AIR)
+				progress.check_slice()
+		master_loading = FALSE
 		Master.StopLoadingMap()
+
+		if(!SSmapping.loading_ruins)
+			repopulate_sorted_areas()
+
+		var/list/mapload_arg = list(TRUE)
+		for(var/turf/room_turf as anything in block(low_corner, high_corner))
+			var/list/turf_atoms = list(room_turf) + room_turf.contents
+			for(var/atom/thing as anything in turf_atoms)
+				if(QDELETED(thing) || (thing.flags_1 & INITIALIZED_1))
+					continue
+				var/previous_state = SSatoms.initialized
+				SSatoms.initialized = INITIALIZATION_INNEW_MAPLOAD
+				try
+					SSatoms.InitAtom(thing, mapload_arg)
+				catch(var/exception/init_error)
+					SSatoms.initialized = previous_state
+					throw init_error
+				SSatoms.initialized = previous_state
+				progress.check_slice()
+
+		// Атомы уже готовы: остаются LateInitialize(), сети и атмос. Границы читаются до первого сна.
+		parsed.bounds = room_bounds
+		parsed.initTemplateBounds()
+	catch(var/exception/load_error)
+		if(master_loading)
+			SSatoms.map_loader_abort()
+			Master.StopLoadingMap()
 		SSair.StopLoadingMap()
 		progress.finish()
+		qdel(progress)
+		stack_trace("Hilbert's Hotel: загрузка [mappath] прервана: [load_error]")
 		return FALSE
-	var/turf/low_corner = locate(room_bounds[MAP_MINX], room_bounds[MAP_MINY], T.z)
-	var/turf/high_corner = locate(room_bounds[MAP_MAXX], room_bounds[MAP_MAXY], T.z)
-	if(!no_changeturf)
-		for(var/turf/room_turf as anything in block(low_corner, high_corner))
-			room_turf.AfterChange(CHANGETURF_IGNORE_AIR)
-			progress.check_slice()
-	Master.StopLoadingMap()
-
-	if(!SSmapping.loading_ruins)
-		repopulate_sorted_areas()
-
-	var/list/mapload_arg = list(TRUE)
-	for(var/turf/room_turf as anything in block(low_corner, high_corner))
-		var/list/turf_atoms = list(room_turf) + room_turf.contents
-		for(var/atom/thing as anything in turf_atoms)
-			if(QDELETED(thing) || (thing.flags_1 & INITIALIZED_1))
-				continue
-			var/previous_state = SSatoms.initialized
-			SSatoms.initialized = INITIALIZATION_INNEW_MAPLOAD
-			SSatoms.InitAtom(thing, mapload_arg)
-			SSatoms.initialized = previous_state
-			progress.check_slice()
-
-	// Атомы уже готовы: остаются LateInitialize(), сети и атмос. Границы читаются до первого сна
-	parsed.bounds = room_bounds
-	parsed.initTemplateBounds()
 	SSair.StopLoadingMap()
 	progress.finish()
+	qdel(progress)
 
 	log_game("[name] loaded at [T.x],[T.y],[T.z]")
 	on_map_loaded(T.z, room_bounds)

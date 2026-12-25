@@ -175,11 +175,11 @@ GLOBAL_LIST_INIT(jobban_panel_data, list(
 
 	switch(tgui_alert(usr, "Job ban type", buttons = list("Temporary", "Permanent", "Cancel")))
 		if("Temporary")
-			var/mins = input(usr,"How long (in minutes)?","Ban time",1440) as num|null
+			var/mins = tgui_input_number(usr, "На какой срок (в минутах)?", "Срок блокировки", 1440)
 			if(mins <= 0)
 				to_chat(usr, "<span class='danger'>[mins] is not a valid duration.</span>")
 				return
-			reason = input(usr,"Please State Reason For Banning [target_key].","Reason") as message|null
+			reason = tgui_input_text(usr, "Укажите причину блокировки [target_key].", "Причина", multiline = TRUE, trim_input = FALSE)
 			if(!reason)
 				return
 			severity = tgui_alert(usr, "Set the severity of the note/ban", buttons = list("High", "Medium", "Minor", "None"))
@@ -208,7 +208,7 @@ GLOBAL_LIST_INIT(jobban_panel_data, list(
 			queue_jobban_bot_event("Блокировка", target_key, usr.key, reason, mins, msg)
 
 		if("Permanent")
-			reason = input(usr,"Please State Reason For Banning [target_key].","Reason") as message|null
+			reason = tgui_input_text(usr, "Укажите причину блокировки [target_key].", "Причина", multiline = TRUE, trim_input = FALSE)
 			if (!reason)
 				return
 			severity = tgui_alert(usr, "Please State Reason For Banning", buttons = list("High", "Medium", "Minor", "None"))

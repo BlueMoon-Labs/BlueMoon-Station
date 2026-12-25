@@ -194,7 +194,7 @@
 	select_color(user, src)
 
 /obj/item/microfusion_gun_attachment/rgb/proc/select_color(mob/user, obj/item/held_item)
-	var/new_color = input(user, "Select a new beam colour.", "Laser colour", beam_color) as null|color
+	var/new_color = tgui_input_color(user, "Выберите новый цвет луча.", "Цвет лазера", beam_color)
 	if(new_color && !QDELETED(src) && user.is_holding(held_item) && (held_item == src || loc == held_item))
 		beam_color = new_color
 

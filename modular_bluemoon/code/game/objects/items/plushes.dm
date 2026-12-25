@@ -16,7 +16,7 @@
 	item_state = "penguin"
 
 /obj/item/toy/plush/bm/snow_leopard
-	name = "Плюшевый ирбис"
+	name = "Irbis"
 	desc = "Мягкий снежный барс с пятнистой шёрсткой, огромными тёмными глазками и пушистым хвостом. Поднятая лапка с чёрными подушечками словно просит об объятиях."
 	icon_state = "snow_leopard"
 	item_state = "snow_leopard"
@@ -686,7 +686,11 @@
 	desc = "Акула с глупой мордой"
 	icon_state = "chellicoll"
 	attack_verb = list("Rawrs")
-	squeak_override = list('modular_bluemoon/sound/voice/rawr.ogg' = 1)
+	squeak_override = list(
+		'modular_bluemoon/sound/voice/rawr.ogg' = 1,
+		'modular_bluemoon/sound/voice/ilove_milf.ogg' = 1,
+		'modular_bluemoon/sound/voice/sweet.ogg' = 1
+	)
 
 /obj/item/toy/plush/bm/fred
 	name = "Fred"

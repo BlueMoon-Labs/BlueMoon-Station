@@ -477,7 +477,7 @@
 	if(stat == DEAD)
 		return //won't work if dead
 	if(locked)
-		switch(alert("You cannot lock your cover again, are you sure?\n      (You can still ask for a human to lock it)", "Unlock Own Cover", "Yes", "No"))
+		switch(tgui_alert(usr, "Вы не сможете самостоятельно снова запереть крышку. Вы уверены?\n(Можно попросить человека запереть её.)", "Открыть свою крышку", list("Yes", "No")))
 			if("Yes")
 				locked = FALSE
 				update_icons()
@@ -1000,8 +1000,15 @@
 
 /mob/living/silicon/robot/revive(full_heal = FALSE, admin_revive = FALSE, excess_healing = 0, post_revive_effects = FALSE, medical_revive = FALSE)
 	if(..()) //successfully ressuscitated from death
-		if(!QDELETED(builtInCamera) && !wires.is_cut(WIRE_CAMERA))
-			builtInCamera.toggle_cam(src,0)
+		// После оживления оболочка не должна оставаться слепой: снимаем временную слепоту
+		// и устаревший оверлей, оставшиеся с момента смерти.
+		set_blindness(0)
+		// Синхронизируем камеру с фактическим состоянием проводки и модулей, а не
+		// переключаем её вслепую: слот камеры мог уже восстановить её при ремонте.
+		if(!QDELETED(builtInCamera))
+			var/camera_should_work = !wires.is_cut(WIRE_CAMERA) && !(disabled_modules & BORG_MODULE_ALL_DISABLED)
+			if(builtInCamera.status != camera_should_work)
+				builtInCamera.toggle_cam(src, 0)
 		if(admin_revive)
 			locked = TRUE
 		notify_ai(NEW_BORG)
@@ -1377,13 +1384,18 @@
 		builtInCamera.toggle_cam(src, 0)
 
 /mob/living/silicon/robot/proc/TryConnectToAI(mob/living/silicon/ai/connect_to)
-	set_connected_ai(connect_to || select_active_ai_with_fewest_borgs(z))
-	if(connected_ai)
-		lawsync()
-		lawupdate = TRUE
-		return TRUE
-	picturesync()
-	return FALSE
+	var/mob/living/silicon/ai/target_ai = connect_to || select_active_ai_with_fewest_borgs(z)
+	if(!target_ai)
+		set_connected_ai(null)
+		picturesync()
+		return FALSE
+	lawupdate = TRUE
+	if(connected_ai == target_ai)
+		lawsync(FALSE)
+		update_law_menu()
+	else
+		set_connected_ai(target_ai)
+	return TRUE
 
 /mob/living/silicon/robot/proc/picturesync()
 	if(connected_ai?.aicamera && aicamera)
@@ -1470,6 +1482,9 @@
 		connected_ai.connected_robots |= src
 		lamp_doom = connected_ai.doomsday_device ? TRUE : FALSE
 	toggle_headlamp(FALSE, TRUE)
+	if(connected_ai && lawupdate)
+		lawsync(FALSE)
+		update_law_menu()
 
 /**
  * Records an IC event log entry in the cyborg's internal tablet.

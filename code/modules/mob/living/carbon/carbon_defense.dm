@@ -412,7 +412,7 @@
 							target_message = "<span class='notice'><b>[M]</b> трясёт тебя в однозначной попытке поднять!</span>")
 
 		else if(M.zone_selected == BODY_ZONE_PRECISE_GROIN) // BLUEMOON ADD — Дергать за хвосты.
-			if(src.dna.features["mam_tail"] != "None")
+			if(dna && dna.features["mam_tail"] != "None")
 				M.visible_message( \
 					"<span class='warning'><b>[M]</b> дёргает хвост <b>[src]</b>!</span>", \
 					"<span class='warning'>Ты дёргаешь <b>[src]</b> за хвост!</span>", target = src,

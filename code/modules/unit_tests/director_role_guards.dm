@@ -18,9 +18,10 @@
 	TEST_ASSERT(!afk_heretic, "Отошедший от клавиатуры не получает пробуждение еретика")
 	TEST_ASSERT(!afk_changeling, "Отошедший от клавиатуры не получает генокрада")
 
-/// Отбор без фильтров клиента: мок-клиент не проходит проверку преференсов, проверяется только отсев по активности.
+// Первичный отбор без фильтров клиента: отдельно проверяем отсев по активности.
 /datum/dynamic_ruleset/midround/test_afk_filter
 	name = "Test Midround AFK Filter"
+	antag_flag_override = ROLE_HERETIC
 	weight = 0
 	cost = 0
 	requirements = list(0,0,0,0,0,0,0,0,0,0)
@@ -37,6 +38,9 @@
 	candidate.mind_initialize()
 	allocated += candidate.mind
 	candidate.mock_client = new /datum/client_interface
+	var/datum/preferences/prefs = allocate(/datum/preferences)
+	prefs.set_antag_preference_for_stage(ROLE_HERETIC, ANTAG_STAGE_MIDROUND, ANTAG_PRIORITY_HIGH)
+	candidate.mock_client.prefs = prefs
 	return candidate
 
 /datum/unit_test/midround_pick_filters_skip_afk/Run()
@@ -60,6 +64,35 @@
 	TEST_ASSERT(active in picked, "Активный игрок проходит отбор бита")
 	TEST_ASSERT_EQUAL(length(pruned), 1, "Проверка перед выдачей оставляет только активного: [length(pruned)]")
 	TEST_ASSERT(active in pruned, "Активный игрок проходит проверку перед выдачей")
+
+// Снятое после отбора согласие должно учитываться до фактической выдачи роли.
+/datum/unit_test/midround_pick_rechecks_preferences/Run()
+	for(var/rule_type in list(/datum/dynamic_ruleset/midround/crew_conversion/heretic, /datum/dynamic_ruleset/midround/crew_conversion/blood_brothers))
+		var/datum/dynamic_ruleset/midround/rule = allocate(rule_type)
+		var/role = DYNAMIC_ANTAG_PREFERENCE(rule)
+		for(var/disabled_setting in list("role", "global", "midround"))
+			var/mob/living/carbon/human/candidate = allocate(/mob/living/carbon/human)
+			candidate.mind_initialize()
+			allocated += candidate.mind
+			candidate.mock_client = new /datum/client_interface
+			var/datum/preferences/prefs = allocate(/datum/preferences)
+			candidate.mock_client.prefs = prefs
+			prefs.set_antag_preference_for_stage(role, ANTAG_STAGE_ROUNDSTART, ANTAG_PRIORITY_HIGH)
+			prefs.set_antag_preference_for_stage(role, ANTAG_STAGE_MIDROUND, ANTAG_PRIORITY_HIGH)
+			rule.living_players = list(candidate)
+			rule.prune_stale_living_players()
+			TEST_ASSERT(candidate in rule.living_players, "[role]: согласный активный кандидат проходит повторную проверку")
+			switch(disabled_setting)
+				if("role")
+					prefs.set_antag_preference_for_stage(role, ANTAG_STAGE_MIDROUND, ANTAG_PRIORITY_DISABLED)
+				if("global")
+					prefs.set_antag_roles_enabled(FALSE)
+				if("midround")
+					prefs.toggles &= ~MIDROUND_ANTAG
+			rule.prune_stale_living_players()
+			candidate.mock_client = null
+			TEST_ASSERT(!length(rule.living_players), "[role]: отключённая настройка [disabled_setting] исключает кандидата перед выдачей роли")
+			TEST_ASSERT(prefs.antag_preference_enabled_for_stage(role, ANTAG_STAGE_ROUNDSTART), "Снятие согласия на мидраунд не меняет карточку старта")
 
 /// Страховка директора ждёт DIRECTOR_ANTAG_LOSS_GRACE: 10775 перевыдача через 14 с и 10776 оживление получали возврат.
 /datum/unit_test/director_antag_loss_grace

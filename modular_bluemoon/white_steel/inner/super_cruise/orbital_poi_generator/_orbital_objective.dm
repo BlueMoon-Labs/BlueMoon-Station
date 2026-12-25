@@ -1,6 +1,7 @@
 //WHITE-STEEL FIX: сколько подряд на руине не должно быть живых игроков, прежде чем
 //экспедиционный шаттл уедет сам. Защита от транзитного сбоя проверки.
 #define MISSION_SHUTTLE_EMPTY_GRACE (30 SECONDS)
+#define ORBITAL_OBJECTIVE_PAYOUT_CAP 10000
 
 /datum/orbital_objective
 	var/name = "Null Objective"
@@ -85,7 +86,7 @@
 	qdel(target)
 
 /datum/orbital_objective/proc/generate_payout()
-	payout = rand(min_payout, max_payout)
+	payout = rand(min(min_payout, ORBITAL_OBJECTIVE_PAYOUT_CAP), min(max_payout, ORBITAL_OBJECTIVE_PAYOUT_CAP))
 
 /datum/orbital_objective/proc/generate_attached_beacon()
 	linked_beacon = new
@@ -339,7 +340,7 @@
 
 //WHITE-STEEL PORT: тайл мостика экспедиционного шаттла (по консоли полёта).
 /datum/orbital_objective/proc/get_exploration_bridge_turf()
-	for(var/obj/machinery/computer/shuttle_flight/exploration/flight_console in GLOB.machines)
+	for(var/obj/machinery/computer/shuttle_flight/exploration/flight_console in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/shuttle_flight/exploration))
 		var/turf/T = get_turf(flight_console)
 		if(T)
 			return T
@@ -364,7 +365,7 @@
 
 //WHITE-STEEL PORT: сообщение в общий канал от консоли шаттла при авто-возврате.
 /datum/orbital_objective/proc/broadcast_auto_return()
-	for(var/obj/machinery/computer/shuttle_flight/exploration/console in GLOB.machines)
+	for(var/obj/machinery/computer/shuttle_flight/exploration/console in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/shuttle_flight/exploration))
 		console.speak_common("Потеряна связь с датчиками экспедиции, возвращаюсь на станцию.")
 		break
 
@@ -529,3 +530,5 @@
 	log_econ("Орбитальное задание \"[name]\" выполнено: награда [payout] кр., оплачено [paid] кр., рейнджерам [length(ranger_accounts)] x [ranger_share], экипажу [length(crew_accounts)] x [crew_share], снабжению [cargo_dep ? cargo_money : 0]")
 	//Delete
 	QDEL_NULL(SSorbits.current_objective)
+
+#undef ORBITAL_OBJECTIVE_PAYOUT_CAP

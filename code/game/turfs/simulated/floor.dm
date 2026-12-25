@@ -52,6 +52,8 @@
 		MakeDirty()
 
 /turf/open/floor/ex_act(severity, target, origin)
+	if(in_virtual_safe_zone(src))
+		return
 	var/shielded = is_shielded()
 	..()
 	if(severity != 1 && shielded && target != src)
@@ -91,6 +93,8 @@
 				src.hotspot_expose(1000,CELL_VOLUME)
 
 /turf/open/floor/wave_ex_act(power, datum/wave_explosion/explosion, dir)
+	if(in_virtual_safe_zone(src))
+		return 0
 	var/shielded = is_shielded()
 	. = ..()
 	if(shielded)
@@ -168,6 +172,8 @@
 	burnt = 1
 
 /turf/open/floor/proc/make_plating()
+	if(in_virtual_safe_zone(src))
+		return
 	for(var/obj/effect/decal/cleanable/C in src)
 		if(C.wiped_by_floor_change)
 			qdel(C)
@@ -185,6 +191,8 @@
 	return W
 
 /turf/open/floor/attackby(obj/item/C, mob/user, params)
+	if(in_virtual_safe_zone(src))
+		return TRUE
 	if(!C || !user)
 		return TRUE
 	if(..())
@@ -208,10 +216,14 @@
 	P.attackby(T, user, params)
 
 /turf/open/floor/proc/pry_tile(obj/item/I, mob/user, silent = FALSE)
+	if(in_virtual_safe_zone(src))
+		return
 	I.play_tool_sound(src, 80)
 	return remove_tile(user, silent)
 
 /turf/open/floor/proc/remove_tile(mob/user, silent = FALSE, make_tile = TRUE, forced = FALSE)
+	if(in_virtual_safe_zone(src))
+		return
 	if(broken || burnt)
 		broken = 0
 		burnt = 0

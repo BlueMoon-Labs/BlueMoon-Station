@@ -7,20 +7,22 @@
 	var/requester = findtext(body, "var/client/requester = user.client")
 	var/list/actions = list(
 		"edit_label" = list("stripped_input(", "maptext = MAPTEXT(new_label)"),
-		"edit_sound_file" = list("input(", "sound_file = new_file"),
-		"edit_volume" = list("input(", "sound_volume = new_volume"),
-		"edit_mode" = list("input(", "motus_operandi = mode_list\[new_mode\]"),
-		"edit_range" = list("input(", "emitter_range = range_list\[new_range\]"),
-		"edit_radius" = list("input(", "play_radius = new_radius"),
+		"edit_sound_file" = list("var/new_file = input(", "sound_file = new_file"),
+		"edit_volume" = list("var/new_volume = tgui_input_number(", "sound_volume = new_volume"),
+		"edit_mode" = list("new_mode = tgui_input_list(", "motus_operandi = mode_list\[new_mode\]"),
+		"edit_range" = list("new_range = tgui_input_list(", "emitter_range = range_list\[new_range\]"),
+		"edit_radius" = list("var/new_radius = tgui_input_number(", "play_radius = new_radius"),
 	)
 	for(var/action in actions)
 		var/list/markers = actions[action]
 		var/action_start = findtext(body, "if(href_list\[\"[action]\"\])")
-		var/dialogue = findtext(body, markers[1], action_start)
-		var/recheck = findtext(body, "!can_edit_emitter(user, requester)", dialogue)
-		var/effect = findtext(body, markers[2], dialogue)
-		var/refusal = findtext(body, "return", recheck)
-		TEST_ASSERT(requester && action_start > requester && dialogue > action_start && recheck > dialogue && effect > recheck && refusal > recheck && refusal < effect, "[action] must revalidate the original editor before changing the emitter")
+		var/action_end = findtext(body, "\n\tif(", action_start + 1)
+		var/branch = copytext(body, action_start, action_end)
+		var/dialogue = findtext(branch, markers[1])
+		var/recheck = findtext(branch, "!can_edit_emitter(user, requester)", dialogue)
+		var/effect = findtext(branch, markers[2], dialogue)
+		var/refusal = findtext(branch, "return", recheck)
+		TEST_ASSERT(requester && action_start > requester && action_end > action_start && dialogue && recheck > dialogue && effect > recheck && refusal > recheck && refusal < effect, "[action]: повторная проверка исходного редактора должна находиться в той же ветке между диалогом и изменением излучателя")
 	var/final_guard = findtext(body, "\n\tif(!can_edit_emitter(user, requester))\n\t\treturn")
 	var/play = findtext(body, "activate(user)")
 	TEST_ASSERT(final_guard && play > final_guard, "Playback must reject a revoked editor after any earlier prompt")

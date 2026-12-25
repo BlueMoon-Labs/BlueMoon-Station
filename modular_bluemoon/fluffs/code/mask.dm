@@ -59,36 +59,40 @@
 	name = "The paper mask"
 	alternate_worn_layer = BACK_LAYER
 
-/obj/item/clothing/mask/gas/catcrin_version/mihana_mask
+/obj/item/clothing/mask/gas/syndicate/cool_version/mihana_mask
 	name = "Andromeda Mask"
 	desc = "A close-fitting tactical mask that can be connected to an air supply."
 	icon_state = "mihana_mask"
 
-/obj/item/clothing/mask/gas/syndicate/ataraxia_mask
-	name = "Ataraxia Mask"
-	desc = "Тактический противогаз закрытого типа, предназначена для защиты органов дыхания и слизистых оболочек от любых газов и спреев. Корпус выполнен из ударопрочного полимера, устойчивого к агрессивным средам. Возможен для присоединения к балонам кислорода."
+/obj/item/clothing/mask/gas/syndicate/husky_mask
+	name = "Husky tactical mask"
+	desc = "A gas mask with an integrated visor that conceals the wearer’s face, designed in chilling colors befitting the birthplace of its creator."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask.dmi'
-	icon_state = "ataraxia_mask"
+	icon_state = "husky_mask"
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/mask.dmi'
+	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_left.dmi'
+	righthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_right.dmi'
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
-	actions_types = list(/datum/action/item_action/maskhalt, /datum/action/item_action/adjust)
+	actions_types = list(/datum/action/item_action/maskhalt)
 	var/static/list/halt_sounds = list(
-		'sound/voice/complionator/justice.ogg',
-		'sound/voice/complionator/halt.ogg',
+		'sound/voice/complionator/hulthusky.ogg',
+		'sound/voice/complionator/hulthusky2.ogg',
+		'sound/voice/complionator/hulthusky3.ogg',
+		'sound/voice/complionator/hulthusky4.ogg',
 	)
 
-/obj/item/clothing/mask/gas/syndicate/ataraxia_mask/ui_action_click(mob/user, action)
+/obj/item/clothing/mask/gas/syndicate/husky_mask/ui_action_click(mob/user, action)
 	if(istype(action, /datum/action/item_action/maskhalt))
 		return use_hailer(user)
 	return ..()
 
-/obj/item/clothing/mask/gas/syndicate/ataraxia_mask/verb/maskhalt()
+/obj/item/clothing/mask/gas/syndicate/husky_mask/verb/maskhalt()
 	set category = "Object"
 	set name = "HALT!"
 	set src in usr
 	use_hailer(usr)
 
-/obj/item/clothing/mask/gas/syndicate/ataraxia_mask/proc/use_hailer(mob/living/user)
+/obj/item/clothing/mask/gas/syndicate/husky_mask/proc/use_hailer(mob/living/user)
 	if(!isliving(user) || !user.client || loc != user || !can_use(user))
 		return
 
@@ -145,7 +149,7 @@
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_lefthand.dmi'
 	righthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_righthand.dmi'
 
-/obj/item/clothing/mask/gas/catcrin_version/winter_mask
+/obj/item/clothing/mask/gas/syndicate/cool_version/winter_mask
 	name = "Ami's Winter Mask"
 	desc = "If you look closely, the owner's name, Ami'Ira Vel'Ssaran, is written on the inside of the mask. On the outside, it's a regular white military-style mask."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/mask.dmi'
@@ -273,7 +277,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/mask/gas/sechailer/melatonin)
 	if(!can_use(usr))
 		return
 
-	var/phrase = input("Какую фразу вы хотите сказать через преобразователь в маске?","") as text
+	var/phrase = tgui_input_text(usr, "Какую фразу вы хотите сказать через преобразователь в маске?", "", trim_input = FALSE)
 	phrase = reject_bad_text(phrase)
 	if(!phrase)
 		return

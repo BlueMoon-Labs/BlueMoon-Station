@@ -40,7 +40,7 @@
 	return ..()
 
 /datum/unit_test/economy_contracts_plates_need_press/Run()
-	for(var/obj/machinery/plate_press/press in GLOB.machines)
+	for(var/obj/machinery/plate_press/press in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/plate_press))
 		if(is_station_level(press.z))
 			hidden_presses[press] = press.loc
 			press.moveToNullspace()

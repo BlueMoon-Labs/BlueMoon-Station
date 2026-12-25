@@ -325,24 +325,24 @@
 
 /datum/spellbook_entry/item/timestop_katana
 	name = "Temporal Katana"
-	desc = "An oddly-weighted katana, reinforced to allow parrying, with a temporal anomaly magically shoved into it. Successful ripostes prove devastating to those unprepared."
+	desc = "Катана с необычным балансом, укреплённая для парирования и наполненная временной аномалией. Успешный ответный удар сокрушителен для неподготовленного противника."
 	item_path = /obj/item/katana/timestop
 
 /datum/spellbook_entry/item/staffchange
 	name = "Staff of Change"
-	desc = "An artefact that spits bolts of coruscating energy which cause the target's very form to reshape itself."
+	desc = "Артефакт, выпускающий сгустки переливчатой энергии, которые меняют саму форму цели."
 	item_path = /obj/item/gun/magic/staff/change
 	dynamic_requirement = 50
 
 /datum/spellbook_entry/item/staffanimation
 	name = "Staff of Animation"
-	desc = "An arcane staff capable of shooting bolts of eldritch energy which cause inanimate objects to come to life. This magic doesn't affect machines."
+	desc = "Магический посох, стреляющий потусторонней энергией и оживляющий неодушевлённые предметы. На машины эта магия не действует."
 	item_path = /obj/item/gun/magic/staff/animate
 	category = SPELL_CATEGORY_ASSIST
 
 /datum/spellbook_entry/item/staffchaos
 	name = "Staff of Chaos"
-	desc = "A caprious tool that can fire all sorts of magic without any rhyme or reason. Using it on people you care about is not recommended."
+	desc = "Капризный инструмент, способный без всякой логики выпускать самые разные заклинания. Не рекомендуется применять его к тем, кто вам дорог."
 	item_path = /obj/item/gun/magic/staff/chaos
 
 /datum/spellbook_entry/item/staffnuclear
@@ -360,38 +360,38 @@
 
 /datum/spellbook_entry/item/spellblade
 	name = "Spellblade"
-	desc = "A sword capable of firing blasts of energy which rip targets limb from limb."
+	desc = "Меч, выпускающий энергетические заряды, отрывающие цели конечности."
 	item_path = /obj/item/gun/magic/staff/spellblade
 
 /datum/spellbook_entry/item/staffdoor
 	name = "Staff of Door Creation"
-	desc = "A particular staff that can mold solid metal into ornate doors. Useful for getting around in the absence of other transportation. Does not work on glass."
+	desc = "Необычный посох, превращающий цельный металл в изящные двери. Поможет перемещаться, если другого транспорта нет. Не действует на стекло."
 	item_path = /obj/item/gun/magic/staff/door
 	cost = 1
 	category = SPELL_CATEGORY_MOBILITY
 
 /datum/spellbook_entry/item/staffhealing
 	name = "Staff of Healing"
-	desc = "An altruistic staff that can heal the lame and raise the dead."
+	desc = "Альтруистичный посох, исцеляющий увечных и поднимающий мёртвых."
 	item_path = /obj/item/gun/magic/staff/healing
 	cost = 1
 	category = SPELL_CATEGORY_DEFEND
 
 /datum/spellbook_entry/item/lockerstaff
 	name = "Staff of the Locker"
-	desc = "A staff that shoots lockers. It eats anyone it hits on its way, leaving a welded locker with your victims behind."
+	desc = "Посох, стреляющий шкафчиками. По пути он поглощает всех, в кого попадёт, оставляя за собой заваренный шкафчик с вашими жертвами."
 	item_path = /obj/item/gun/magic/staff/locker
 	category = SPELL_CATEGORY_DEFEND
 
 /datum/spellbook_entry/item/scryingorb
 	name = "Scrying Orb"
-	desc = "An incandescent orb of crackling energy, using it will allow you to ghost while alive, allowing you to spy upon the station with ease. In addition, buying it will permanently grant you X-ray vision."
+	desc = "Раскалённая сфера потрескивающей энергии. Позволяет покинуть тело при жизни и без труда шпионить за станцией. Покупка также навсегда дарует рентгеновское зрение."
 	item_path = /obj/item/scrying
 	category = SPELL_CATEGORY_DEFEND
 
 /datum/spellbook_entry/item/soulstones
 	name = "Six Soul Stone Shards and the spell Artificer"
-	desc = "Soul Stone Shards are ancient tools capable of capturing and harnessing the spirits of the dead and dying. The spell Artificer allows you to create arcane machines for the captured souls to pilot."
+	desc = "Осколки Камня Душ — древние инструменты для захвата и использования душ умирающих и мёртвых. Заклинание «Артификатор» позволяет создавать магические машины, которыми смогут управлять пойманные души."
 	item_path = /obj/item/storage/belt/soulstone/full
 	category = SPELL_CATEGORY_ASSIST
 
@@ -403,13 +403,13 @@
 
 /datum/spellbook_entry/item/necrostone
 	name = "A Necromantic Stone"
-	desc = "A Necromantic stone is able to resurrect three dead individuals as skeletal thralls for you to command."
+	desc = "Некромантический камень способен воскресить троих умерших в виде скелетов-прислужников, подчиняющихся вашим приказам."
 	item_path = /obj/item/necromantic_stone
 	category = SPELL_CATEGORY_ASSIST
 
 /datum/spellbook_entry/item/wands
 	name = "Wand Assortment"
-	desc = "A collection of wands that allow for a wide variety of utility. Wands have a limited number of charges, so be conservative in use. Comes in a handy belt."
+	desc = "Набор посохов для самых разных задач. Заряды ограничены, расходуйте их бережно. В комплекте удобный пояс."
 	item_path = /obj/item/storage/belt/wands/full
 	category = SPELL_CATEGORY_DEFEND
 	dynamic_requirement = 60
@@ -417,7 +417,7 @@
 
 /datum/spellbook_entry/item/armor
 	name = "Mastercrafted Armor Set"
-	desc = "An artefact suit of armor that allows you to cast spells while providing more protection against attacks and the void of space."
+	desc = "Артефактный доспех, позволяющий колдовать и лучше защищающий от атак и космического вакуума."
 	item_path = /obj/item/clothing/suit/space/hardsuit/wizard
 	category = SPELL_CATEGORY_DEFEND
 
@@ -436,21 +436,21 @@
 
 /datum/spellbook_entry/item/contract
 	name = "Contract of Apprenticeship"
-	desc = "A magical contract binding an apprentice wizard to your service, using it will summon them to your side."
+	desc = "Магический контракт, обязывающий ученика-волшебника служить вам. Используйте его, чтобы призвать ученика к себе."
 	item_path = /obj/item/antag_spawner/contract
 	category = SPELL_CATEGORY_ASSIST
 	dynamic_requirement = 50
 
 /datum/spellbook_entry/item/plasmafist
 	name = "Plasma Fist"
-	desc = "A forbidden martial art designed on the surging power of plasma. Use it to harness the ancient power."
+	desc = "Запретное боевое искусство, основанное на бурлящей силе плазмы. Освойте древнюю мощь."
 	item_path = /obj/item/book/granter/martial/plasma_fist
 	cost = 2
 
 /datum/spellbook_entry/item/guardian
 	name = "Guardian Deck"
-	desc = "A deck of guardian tarot cards, capable of binding a personal guardian to your body. There are multiple types of guardian available, but all of them will transfer some amount of damage to you. \
-	It would be wise to avoid buying these with anything capable of causing you to swap bodies with others."
+	desc = "Колода карт Таро, способная связать с вашим телом личного хранителя. Хранители бывают разных типов, но каждый из них будет перенаправлять на вас часть получаемого урона. \
+	Не стоит покупать колоду, если у вас есть возможность меняться телами с другими."
 	item_path = /obj/item/guardiancreator/choose/wizard
 	category = SPELL_CATEGORY_ASSIST
 
@@ -461,7 +461,7 @@
 
 /datum/spellbook_entry/item/bloodbottle
 	name = "Bottle of Blood"
-	desc = "A bottle of magically infused blood, the smell of which will attract extradimensional beings when broken. Be careful though, the kinds of creatures summoned by blood magic are indiscriminate in their killing, and you yourself may become a victim."
+	desc = "Бутылка крови, наполненной магией. Если разбить её, запах привлечёт существ из других измерений. Будьте осторожны: призванные кровавой магией создания убивают без разбора, и вы сами можете стать жертвой."
 	item_path = /obj/item/antag_spawner/slaughter_demon
 	limit = 2
 	category = SPELL_CATEGORY_ASSIST
@@ -469,13 +469,7 @@
 
 /datum/spellbook_entry/item/hugbottle
 	name = "Bottle of Tickles"
-	desc = "A bottle of magically infused fun, the smell of which will \
-		attract adorable extradimensional beings when broken. These beings \
-		are similar to slaughter demons, but they do not permamently kill \
-		their victims, instead putting them in an extradimensional hugspace, \
-		to be released on the demon's death. Chaotic, but not ultimately \
-		damaging. The crew's reaction to the other hand could be very \
-		destructive."
+	desc = "Бутылка магического веселья. Если разбить её, запах привлечёт очаровательных существ из других измерений. Они похожи на демонов резни, но не убивают жертв навсегда, а помещают их в межпространственное объятие, откуда те освободятся после смерти демона. Хаотично, но в целом безвредно. Хотя реакция экипажа может оказаться весьма разрушительной."
 	item_path = /obj/item/antag_spawner/slaughter_demon/laughter
 	cost = 1 //non-destructive; it's just a jape, sibling!
 	limit = 3
@@ -484,17 +478,17 @@
 
 /datum/spellbook_entry/item/mjolnir
 	name = "Mjolnir"
-	desc = "A mighty hammer on loan from Thor, God of Thunder. It crackles with barely contained power."
+	desc = "Могучий молот, одолженный у Тора, бога грома. Он потрескивает от едва сдерживаемой силы."
 	item_path = /obj/item/mjollnir
 
 /datum/spellbook_entry/item/singularity_hammer
 	name = "Singularity Hammer"
-	desc = "A hammer that creates an intensely powerful field of gravity where it strikes, pulling everything nearby to the point of impact."
+	desc = "Молот, создающий в месте удара невероятно мощное гравитационное поле и притягивающий к точке удара всё вокруг."
 	item_path = /obj/item/singularityhammer
 
 /datum/spellbook_entry/item/battlemage
 	name = "Battlemage Armour"
-	desc = "An ensorceled suit of armour, protected by a powerful shield. The shield can completely negate twenty attacks before being depleted."
+	desc = "Зачарованный доспех, защищённый мощным щитом. Щит полностью поглощает двадцать атак, после чего истощается."
 	item_path = /obj/item/clothing/suit/space/hardsuit/shielded/wizard
 	limit = 1
 	cost = 3
@@ -502,7 +496,7 @@
 
 /datum/spellbook_entry/item/warpwhistle
 	name = "Warp Whistle"
-	desc = "A strange whistle that will transport you to a distant safe place on the station. There is a window of vulnerability at the beginning of every use."
+	desc = "Странный свисток, переносящий вас в безопасное место на станции. В начале каждого применения вы на некоторое время уязвимы."
 	item_path = /obj/item/warpwhistle
 	category = SPELL_CATEGORY_MOBILITY
 	cost = 1
@@ -531,7 +525,7 @@
 
 /datum/spellbook_entry/summon/ghosts
 	name = "Summon Ghosts"
-	desc = "Spook the crew out by making them see dead people. Be warned, ghosts are capricious and occasionally vindicative, and some will use their incredibly minor abilities to frustrate you."
+	desc = "Напугайте экипаж, заставив его увидеть мертвецов. Учтите: призраки капризны и порой злопамятны, а некоторые будут досаждать вам своими весьма скромными способностями."
 	dynamic_requirement = 60
 	cost = 0
 
@@ -551,7 +545,7 @@
 
 /datum/spellbook_entry/summon/guns
 	name = "Summon Guns"
-	desc = "Nothing could possibly go wrong with arming a crew of lunatics just itching for an excuse to kill you. Just be careful not to stand still too long!"
+	desc = "Что может пойти не так, если вооружить команду безумцев, только и ждущих повода вас убить? Главное — не стойте на месте слишком долго!"
 	dynamic_requirement = 60
 	limit = 1
 
@@ -570,7 +564,7 @@
 
 /datum/spellbook_entry/summon/magic
 	name = "Summon Magic"
-	desc = "Share the wonders of magic with the crew and show them why they aren't to be trusted with it at the same time."
+	desc = "Поделитесь с экипажем чудесами магии и заодно покажите, почему ей нельзя доверять."
 	dynamic_requirement = 60
 	limit = 1
 
@@ -589,7 +583,7 @@
 
 /datum/spellbook_entry/summon/events
 	name = "Summon Events"
-	desc = "Give Murphy's law a little push and replace all events with special wizard ones that will confound and confuse everyone. Multiple castings increase the rate of these events."
+	desc = "Немного подтолкните закон Мёрфи и замените все события особыми магическими, которые запутают и озадачат всех. Повторное применение увеличивает частоту таких событий."
 	dynamic_requirement = 60
 	var/times = 0
 
@@ -614,7 +608,7 @@
 
 /datum/spellbook_entry/summon/curse_of_madness
 	name = "Curse of Madness"
-	desc = "Curses the station, warping the minds of everyone inside, causing lasting traumas. Warning: this spell can affect you if not cast from a safe distance."
+	desc = "Проклинает станцию, искажая разум всех находящихся внутри и оставляя длительные травмы. Внимание: заклинание может задеть и вас, если не отойти на безопасное расстояние."
 	cost = 2
 
 /datum/spellbook_entry/summon/curse_of_madness/Buy(mob/living/carbon/human/user, obj/item/spellbook/book)
@@ -635,7 +629,7 @@
 
 /obj/item/spellbook
 	name = "spell book"
-	desc = "An unearthly tome that glows with power."
+	desc = "Потусторонний фолиант, сияющий силой."
 	icon = 'icons/obj/library.dmi'
 	icon_state ="book"
 	throw_speed = 2

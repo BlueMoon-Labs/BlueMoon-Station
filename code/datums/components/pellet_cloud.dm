@@ -42,8 +42,6 @@
 	/// For grenades, tracking people who die covering a grenade for achievement purposes, see [/datum/component/pellet_cloud/proc/handle_martyrs()]
 	var/list/purple_hearts = list()
 
-	/// For grenades, tracking how many pellets are removed due to martyrs and how many pellets are added due to the last person to touch it being on top of it
-	var/pellet_delta = 0
 	/// how many pellets ranged out without hitting anything
 	var/terminated
 	/// how many pellets impacted something
@@ -53,6 +51,10 @@
 
 	/// for if we're an ammo casing being fired
 	var/mob/living/shooter
+	// Попадание возможно прямо внутри fire(): финализация ждёт создания всего облака.
+	var/creating_pellets = FALSE
+	var/blast_started = FALSE
+	var/turf/blast_origin
 
 /datum/component/pellet_cloud/Initialize(projectile_type=/obj/item/shrapnel, magnitude=5)
 	if(!isammocasing(parent) && !isgrenade(parent) && !islandmine(parent) && !issupplypod(parent))
@@ -70,6 +72,8 @@
 		radius = magnitude
 
 /datum/component/pellet_cloud/Destroy(force, silent)
+	shooter = null
+	blast_origin = null
 	purple_hearts = null
 	pellets = null
 	wound_info_by_part = null
@@ -130,20 +134,33 @@
   * Note that grenades have extra handling for someone throwing themselves/being thrown on top of it, while landmines do not (obviously, it's a landmine!). See [/datum/component/pellet_cloud/proc/handle_martyrs()]
   */
 /datum/component/pellet_cloud/proc/create_blast_pellets(obj/O, mob/living/lanced_by)
-	var/atom/A = parent
+	SIGNAL_HANDLER
+	if(blast_started)
+		return
+	blast_started = TRUE
+	blast_origin = get_turf(parent)
+	if(!blast_origin)
+		qdel(src)
+		return
+	creating_pellets = TRUE
+	num_pellets = 0
+	terminated = 0
+	// После подрыва перемещения гранаты, в том числе в nullspace при qdel(), уже не меняют список укрывших её тел.
+	UnregisterSignal(parent, list(COMSIG_GRENADE_ARMED, COMSIG_MOVABLE_MOVED, COMSIG_MOVABLE_UNCROSSED, COMSIG_ITEM_DROPPED))
+	// Обработчик попадания может уснуть; синхронный сигнал не должен ждать всё облако.
+	INVOKE_ASYNC(src, PROC_REF(emit_blast_pellets), lanced_by)
 
+/datum/component/pellet_cloud/proc/emit_blast_pellets(mob/living/lanced_by)
 	if(isgrenade(parent)) // handle_martyrs can reduce the radius and thus the number of pellets we produce if someone dives on top of a frag grenade
 		handle_martyrs(lanced_by) // note that we can modify radius in this proc
 
-	if(radius < 1)
-		return
-
-	var/list/all_the_turfs_were_gonna_lacerate = RANGE_TURFS(radius, A) - RANGE_TURFS(radius-1, A)
-	num_pellets = all_the_turfs_were_gonna_lacerate.len + pellet_delta
-
-	for(var/T in all_the_turfs_were_gonna_lacerate)
-		var/turf/shootat_turf = T
-		pew(shootat_turf)
+	if(radius >= 1)
+		var/list/all_the_turfs_were_gonna_lacerate = RANGE_TURFS(radius, blast_origin) - RANGE_TURFS(radius-1, blast_origin)
+		for(var/turf/shootat_turf as anything in all_the_turfs_were_gonna_lacerate)
+			pew(shootat_turf)
+	creating_pellets = FALSE
+	if(terminated == num_pellets)
+		finalize()
 
 /**
   * handle_martyrs() is used for grenades that shoot shrapnel to check if anyone threw themselves/were thrown on top of the grenade, thus absorbing a good chunk of the shrapnel
@@ -163,13 +180,11 @@
 	if(lanced_by && prob(60))
 		to_chat(lanced_by, "<span class='userdanger'>Your plan to whack someone with a grenade on a stick backfires on you, literally!</span>")
 		self_harm_radius_mult = 1 // we'll still give the guy who got hit some extra shredding, but not 3*radius
-		pellet_delta += radius
 		for(var/i in 1 to radius)
 			pew(lanced_by) // thought you could be tricky and lance someone with no ill effects!!
 
-	for(var/mob/living/body in get_turf(parent))
+	for(var/mob/living/body in blast_origin)
 		if(body == shooter)
-			pellet_delta += radius * self_harm_radius_mult
 			for(var/i in 1 to radius * self_harm_radius_mult)
 				pew(body) // free shrapnel if it goes off in your hand, and it doesn't even count towards the absorbed. fun!
 		else if(!(body in bodies))
@@ -189,7 +204,6 @@
 
 		var/pellets_absorbed = (radius ** 2) - ((radius - magnitude_absorbed - 1) ** 2)
 		radius -= magnitude_absorbed
-		pellet_delta -= round(pellets_absorbed * 0.5)
 
 		if(martyr.stat != DEAD && martyr.client)
 			LAZYADD(purple_hearts, martyr)
@@ -226,7 +240,7 @@
 	if(targets_hit[target] == 1)
 		RegisterSignal(target, COMSIG_PARENT_QDELETING, PROC_REF(on_target_qdel), override=TRUE)
 	UnregisterSignal(P, list(COMSIG_PARENT_QDELETING, COMSIG_PROJECTILE_RANGE_OUT, COMSIG_PROJECTILE_SELF_ON_HIT))
-	if(terminated == num_pellets)
+	if(!creating_pellets && terminated == num_pellets)
 		finalize()
 
 ///One of our pellets disappeared due to hitting their max range (or just somehow got qdel'd), remove it from our list and check if we're done (terminated == num_pellets)
@@ -234,12 +248,14 @@
 	pellets -= P
 	terminated++
 	UnregisterSignal(P, list(COMSIG_PARENT_QDELETING, COMSIG_PROJECTILE_RANGE_OUT, COMSIG_PROJECTILE_SELF_ON_HIT))
-	if(terminated == num_pellets)
+	if(!creating_pellets && terminated == num_pellets)
 		finalize()
 
 /// Minor convenience function for creating each shrapnel piece with circle explosions, mostly stolen from the MIRV component
 /datum/component/pellet_cloud/proc/pew(atom/target, spread=0)
-	var/obj/item/projectile/P = new projectile_type(get_turf(parent))
+	if(!blast_origin || !get_turf(target))
+		return
+	var/obj/item/projectile/P = new projectile_type(blast_origin)
 
 	//Shooting Code:
 	P.spread = spread
@@ -248,10 +264,13 @@
 	P.firer = parent // don't hit ourself that would be really annoying
 	P.impacted = list(parent = TRUE) // don't hit the target we hit already with the flak
 	P.suppressed = SUPPRESSED_VERY // set the projectiles to make no message so we can do our own aggregate message
-	P.preparePixelProjectile(target, parent)
+	P.preparePixelProjectile(target, blast_origin)
+	if(QDELETED(P))
+		return
 	RegisterSignal(P, COMSIG_PROJECTILE_SELF_ON_HIT, PROC_REF(pellet_hit))
 	RegisterSignal(P, list(COMSIG_PROJECTILE_RANGE_OUT, COMSIG_PARENT_QDELETING), PROC_REF(pellet_range))
 	pellets += P
+	num_pellets++
 	P.fire()
 
 ///All of our pellets are accounted for, time to go target by target and tell them how many things they got hit by.

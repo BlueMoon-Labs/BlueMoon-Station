@@ -53,12 +53,19 @@
 	show_air_status_to(T, usr)
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Air Status In Location") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
-/client/proc/cmd_admin_robotize(mob/M in GLOB.mob_list)
+/client/proc/cmd_admin_robotize(mob/M = null)
 	set category = "Admin.Fun"
 	set name = "Make Robot"
+	if(isnull(M))
+		if(!check_rights(0))
+			return
+		var/datum/admins/target_holder = holder
+		M = tgui_input_list(src, "Выберите моба.", "Превращение в киборга", GLOB.mob_list)
+		if(QDELETED(M) || !target_holder?.can_continue_admin_action(src, 0))
+			return
 
 	if(!SSticker.HasRoundStarted())
-		alert("Wait until the game starts")
+		tgui_alert(usr, "Дождитесь начала игры.", null, list("Ok"))
 		return
 	if(ishuman(M))
 		log_admin("[key_name(src)] has robotized [M.key].")
@@ -67,37 +74,51 @@
 			H.Robotize()
 
 	else
-		alert("Invalid mob")
+		tgui_alert(usr, "Недопустимый моб.", null, list("Ok"))
 
-/client/proc/cmd_admin_blobize(mob/M in GLOB.mob_list)
+/client/proc/cmd_admin_blobize(mob/M = null)
 	set category = "Admin.Fun"
 	set name = "Make Blob"
+	if(isnull(M))
+		if(!check_rights(0))
+			return
+		var/datum/admins/target_holder = holder
+		M = tgui_input_list(src, "Выберите моба.", "Превращение в блоба", GLOB.mob_list)
+		if(QDELETED(M) || !target_holder?.can_continue_admin_action(src, 0))
+			return
 
 	if(!SSticker.HasRoundStarted())
-		alert("Wait until the game starts")
+		tgui_alert(usr, "Дождитесь начала игры.", null, list("Ok"))
 		return
 	if(ishuman(M))
 		log_admin("[key_name(src)] has blobized [M.key].")
 		var/mob/living/carbon/human/H = M
 		H.become_overmind()
 	else
-		alert("Invalid mob")
+		tgui_alert(usr, "Недопустимый моб.", null, list("Ok"))
 
 
-/client/proc/cmd_admin_animalize(mob/M in GLOB.mob_list)
+/client/proc/cmd_admin_animalize(mob/M = null)
 	set category = "Admin.Fun"
 	set name = "Make Simple Animal"
+	if(isnull(M))
+		if(!check_rights(0))
+			return
+		var/datum/admins/target_holder = holder
+		M = tgui_input_list(src, "Выберите моба.", "Превращение в животное", GLOB.mob_list)
+		if(QDELETED(M) || !target_holder?.can_continue_admin_action(src, 0))
+			return
 
 	if(!SSticker.HasRoundStarted())
-		alert("Wait until the game starts")
+		tgui_alert(usr, "Дождитесь начала игры.", null, list("Ok"))
 		return
 
 	if(!M)
-		alert("That mob doesn't seem to exist, close the panel and try again.")
+		tgui_alert(usr, "Этот моб больше не существует. Закройте панель и попробуйте снова.", null, list("Ok"))
 		return
 
 	if(isnewplayer(M))
-		alert("The mob must not be a new_player.")
+		tgui_alert(usr, "Нельзя выбрать моба из лобби (new_player).", null, list("Ok"))
 		return
 
 	log_admin("[key_name(src)] has animalized [M.key].")
@@ -110,20 +131,29 @@
 	set name = "Make pAI"
 	set desc = "Specify a location to spawn a pAI device, then specify a key to play that pAI"
 
+	if(!check_rights(0))
+		return FALSE
+	var/datum/admins/action_holder = holder
 	var/list/available = list()
 	for(var/mob/C in GLOB.mob_list)
 		if(C.key)
 			available.Add(C)
-	var/mob/choice = input("Choose a player to play the pAI", "Spawn pAI") in available
-	if(!choice)
+	var/mob/choice = tgui_input_list(usr, "Выберите игрока для роли пИИ.", "Создание пИИ", available)
+	if(QDELETED(choice) || !choice.client || !action_holder?.can_continue_admin_action(src, 0))
 		return FALSE
+	var/client/target_client = choice.client
 	if(!isobserver(choice))
-		var/confirm = input("[choice.key] isn't ghosting right now. Are you sure you want to yank him out of them out of their body and place them in this pAI?", "Spawn pAI Confirmation", "No") in list("Yes", "No")
+		var/confirm = tgui_input_list(usr, "Игрок [choice.key] сейчас не призрак. Извлечь его из текущего тела и поместить в пИИ?", "Подтверждение создания пИИ", list("Yes", "No"), "No", localize = TRUE)
 		if(confirm != "Yes")
 			return FALSE
+	if(QDELETED(choice) || choice.client != target_client || !action_holder?.can_continue_admin_action(src, 0))
+		return FALSE
+	var/pai_name = tgui_input_text(choice, "Введите имя своего пИИ:", "Имя пИИ", "Personal AI", trim_input = FALSE)
+	if(isnull(pai_name) || QDELETED(choice) || choice.client != target_client || QDELETED(T) || !action_holder?.can_continue_admin_action(src, 0))
+		return FALSE
 	var/obj/item/paicard/card = new(T)
 	var/mob/living/silicon/pai/pai = new(card)
-	pai.name = input(choice, "Enter your pAI name:", "pAI Name", "Personal AI") as text
+	pai.name = pai_name
 	pai.real_name = pai.name
 	choice.transfer_ckey(pai)
 	card.setPersonality(pai)
@@ -132,12 +162,19 @@
 			SSpai.candidates.Remove(candidate)
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Make pAI") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
-/client/proc/cmd_admin_alienize(mob/M in GLOB.mob_list)
+/client/proc/cmd_admin_alienize(mob/M = null)
 	set category = "Admin.Fun"
 	set name = "Make Alien"
+	if(isnull(M))
+		if(!check_rights(0))
+			return
+		var/datum/admins/target_holder = holder
+		M = tgui_input_list(src, "Выберите моба.", "Превращение в ксеноморфа", GLOB.mob_list)
+		if(QDELETED(M) || !target_holder?.can_continue_admin_action(src, 0))
+			return
 
 	if(!SSticker.HasRoundStarted())
-		alert("Wait until the game starts")
+		tgui_alert(usr, "Дождитесь начала игры.", null, list("Ok"))
 		return
 	if(ishuman(M))
 		INVOKE_ASYNC(M, TYPE_PROC_REF(/mob/living/carbon/human, Alienize))
@@ -145,14 +182,21 @@
 		log_admin("[key_name(usr)] made [key_name(M)] into an alien at [AREACOORD(M)].")
 		message_admins("<span class='adminnotice'>[key_name_admin(usr)] made [ADMIN_LOOKUPFLW(M)] into an alien.</span>")
 	else
-		alert("Invalid mob")
+		tgui_alert(usr, "Недопустимый моб.", null, list("Ok"))
 
-/client/proc/cmd_admin_slimeize(mob/M in GLOB.mob_list)
+/client/proc/cmd_admin_slimeize(mob/M = null)
 	set category = "Admin.Fun"
 	set name = "Make slime"
+	if(isnull(M))
+		if(!check_rights(0))
+			return
+		var/datum/admins/target_holder = holder
+		M = tgui_input_list(src, "Выберите моба.", "Превращение в слайма", GLOB.mob_list)
+		if(QDELETED(M) || !target_holder?.can_continue_admin_action(src, 0))
+			return
 
 	if(!SSticker.HasRoundStarted())
-		alert("Wait until the game starts")
+		tgui_alert(usr, "Дождитесь начала игры.", null, list("Ok"))
 		return
 	if(ishuman(M))
 		INVOKE_ASYNC(M, TYPE_PROC_REF(/mob/living/carbon/human, slimeize))
@@ -160,12 +204,20 @@
 		log_admin("[key_name(usr)] made [key_name(M)] into a slime at [AREACOORD(M)].")
 		message_admins("<span class='adminnotice'>[key_name_admin(usr)] made [ADMIN_LOOKUPFLW(M)] into a slime.</span>")
 	else
-		alert("Invalid mob")
+		tgui_alert(usr, "Недопустимый моб.", null, list("Ok"))
 
 //TODO: merge the vievars version into this or something maybe mayhaps
-/client/proc/cmd_debug_del_all(object as text)
+/client/proc/cmd_debug_del_all(object = null)
 	set category = "Debug.8) Misc"
 	set name = "Del-All"
+
+	if(!check_rights(R_DEBUG | R_SERVER))
+		return
+	var/datum/admins/action_holder = holder
+	if(isnull(object))
+		object = tgui_input_text(src, "Укажите фильтр типов; пустая строка покажет все типы.", "Удаление всех экземпляров", trim_input = FALSE)
+	if(isnull(object) || !action_holder?.can_continue_admin_action(src, R_DEBUG | R_SERVER))
+		return
 
 	var/list/matches = get_fancy_list_of_atom_types()
 	if (!isnull(object) && object!="")
@@ -173,7 +225,9 @@
 
 	if(matches.len==0)
 		return
-	var/hsbitem = input(usr, "Choose an object to delete.", "Delete:") as null|anything in matches
+	var/hsbitem = tgui_input_list(usr, "Выберите объект для удаления.", "Удаление", matches)
+	if(!action_holder?.can_continue_admin_action(src, R_DEBUG | R_SERVER))
+		return
 	if(hsbitem)
 		hsbitem = matches[hsbitem]
 		var/counter = 0
@@ -195,12 +249,19 @@
 	message_admins("[key_name_admin(src)] has remade the powernets. makepowernets() called.")
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Make Powernets") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
-/client/proc/cmd_admin_grantfullaccess(mob/M in GLOB.mob_list)
+/client/proc/cmd_admin_grantfullaccess(mob/M = null)
 	set category = "Admin.Game"
 	set name = "Grant Full Access"
+	if(isnull(M))
+		if(!check_rights(0))
+			return
+		var/datum/admins/target_holder = holder
+		M = tgui_input_list(src, "Выберите моба.", "Выдача полного доступа", GLOB.mob_list)
+		if(QDELETED(M) || !target_holder?.can_continue_admin_action(src, 0))
+			return
 
 	if(!SSticker.HasRoundStarted())
-		alert("Wait until the game starts")
+		tgui_alert(usr, "Дождитесь начала игры.", null, list("Ok"))
 		return
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
@@ -232,22 +293,39 @@
 				H.equip_to_slot(id,ITEM_SLOT_ID)
 
 	else
-		alert("Invalid mob")
+		tgui_alert(usr, "Недопустимый моб.", null, list("Ok"))
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Grant Full Access") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 	log_admin("[key_name(src)] has granted [M.key] full access.")
 	message_admins("<span class='adminnotice'>[key_name_admin(usr)] has granted [M.key] full access.</span>")
 
-/client/proc/cmd_assume_direct_control(mob/M in GLOB.mob_list)
+/client/proc/cmd_assume_direct_control(mob/M = null)
 	set category = "Admin.Game"
 	set name = "Assume direct control"
 	set desc = "Direct intervention"
-
-	if(M.ckey)
-		if(alert("This mob is being controlled by [M.key]. Are you sure you wish to assume control of it? [M.key] will be made a ghost.",,"Да","Нет") != "Да")
+	if(!check_rights(0))
+		return
+	var/datum/admins/action_holder = holder
+	var/mob/action_mob = mob
+	if(isnull(M))
+		if(!check_rights(0))
 			return
-		else
-			var/mob/dead/observer/ghost = new/mob/dead/observer(get_turf(M), M)
-			ghost.ckey = M.ckey
+		var/datum/admins/target_holder = holder
+		M = tgui_input_list(src, "Выберите моба.", "Получение управления", GLOB.mob_list)
+		if(QDELETED(M) || !target_holder?.can_continue_admin_action(src, 0))
+			return
+
+	if(QDELETED(M))
+		return
+	var/client/target_client = M.client
+	var/datum/mind/target_mind = M.mind
+	if(M.ckey)
+		if(tgui_alert(src, "Этим мобом управляет [M.key]. Забрать управление? Игрок [M.key] станет призраком.", "Получение управления", list("Да", "Нет")) != "Да")
+			return
+	if(QDELETED(M) || M.client != target_client || M.mind != target_mind || mob != action_mob || !action_holder?.can_continue_admin_action(src, 0))
+		return
+	if(M.ckey)
+		var/mob/dead/observer/ghost = new/mob/dead/observer(get_turf(M), M)
+		ghost.ckey = M.ckey
 	message_admins("<span class='adminnotice'>[key_name_admin(usr)] assumed direct control of [M].</span>")
 	log_admin("[key_name(usr)] assumed direct control of [M].")
 	var/mob/adminmob = src.mob
@@ -256,22 +334,42 @@
 		qdel(adminmob)
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Assume Direct Control") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
-/client/proc/cmd_give_direct_control(mob/M in GLOB.mob_list)
+/client/proc/cmd_give_direct_control(mob/M = null)
 	set category = "Admin.Game"
 	set name = "Give direct control"
-
-	if(!M)
+	if(!check_rights(0))
 		return
-	if(M.ckey)
-		if(alert("This mob is being controlled by [M.key]. Are you sure you wish to give someone else control of it? [M.key] will be made a ghost.",,"Да","Нет") != "Да")
+	var/datum/admins/action_holder = holder
+	if(isnull(M))
+		if(!check_rights(0))
 			return
-	var/client/newkey = input(src, "Pick the player to put in control.", "New player") as null|anything in sort_list(GLOB.clients)
+		var/datum/admins/target_holder = holder
+		M = tgui_input_list(src, "Выберите моба.", "Передача управления", GLOB.mob_list)
+		if(QDELETED(M) || !target_holder?.can_continue_admin_action(src, 0))
+			return
+
+	if(QDELETED(M))
+		return
+	var/client/target_client = M.client
+	var/datum/mind/target_mind = M.mind
+	if(M.ckey)
+		if(tgui_alert(src, "Этим мобом управляет [M.key]. Передать управление другому игроку? Игрок [M.key] станет призраком.", "Передача управления", list("Да", "Нет")) != "Да")
+			return
+	if(QDELETED(M) || M.client != target_client || M.mind != target_mind || !action_holder?.can_continue_admin_action(src, 0))
+		return
+	var/client/newkey = tgui_input_list(src, "Выберите игрока, которому передать управление.", "Новый игрок", sort_list(GLOB.clients))
+	if(!newkey || QDELETED(M) || M.client != target_client || M.mind != target_mind || !action_holder?.can_continue_admin_action(src, 0))
+		return
 	var/mob/oldmob = newkey.mob
-	var/delmob = FALSE
-	if((isobserver(oldmob) || alert("Do you want to delete [newkey]'s old mob?","Delete?","Да","Нет") != "Нет"))
-		delmob = TRUE
-	if(!M || QDELETED(M))
-		to_chat(usr, "<span class='warning'>The target mob no longer exists, aborting.</span>")
+	if(QDELETED(oldmob) || oldmob == M)
+		return
+	var/delmob = isobserver(oldmob)
+	if(!delmob)
+		var/delete_choice = tgui_alert(src, "Удалить прежнего моба игрока [newkey]?", "Удаление прежнего тела", list("Да", "Нет"))
+		if(isnull(delete_choice))
+			return
+		delmob = delete_choice == "Да"
+	if(!newkey || QDELETED(oldmob) || newkey.mob != oldmob || QDELETED(M) || M.client != target_client || M.mind != target_mind || !action_holder?.can_continue_admin_action(src, 0))
 		return
 	if(M.ckey)
 		M.ghostize(FALSE)
@@ -376,7 +474,7 @@
 			areas_with_multiple_APCs.Add(A.type)
 		CHECK_TICK
 
-	for(var/obj/machinery/airalarm/AA in GLOB.machines)
+	for(var/obj/machinery/airalarm/AA in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/airalarm))
 		var/area/A = get_base_area(AA)
 		if(!A) //Make sure the target isn't inside an object, which results in runtimes.
 			dat += "Skipped over [AA] in invalid location, [AA.loc].<br>"
@@ -386,7 +484,7 @@
 			areas_with_air_alarm.Add(A.type)
 		CHECK_TICK
 
-	for(var/obj/machinery/requests_console/RC in GLOB.machines)
+	for(var/obj/machinery/requests_console/RC in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/requests_console))
 		var/area/A = get_area(RC)
 		if(!A)
 			dat += "Skipped over [RC] in invalid location, [RC.loc].<br>"
@@ -395,7 +493,7 @@
 			areas_with_RC.Add(A.type)
 		CHECK_TICK
 
-	for(var/obj/machinery/light/L in GLOB.machines)
+	for(var/obj/machinery/light/L in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/light))
 		var/area/A = get_area(L)
 		if(!A)
 			dat += "Skipped over [L] in invalid location, [L.loc].<br>"
@@ -404,7 +502,7 @@
 			areas_with_light.Add(A.type)
 		CHECK_TICK
 
-	for(var/obj/machinery/light_switch/LS in GLOB.machines)
+	for(var/obj/machinery/light_switch/LS in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/light_switch))
 		var/area/A = get_area(LS)
 		if(!A)
 			dat += "Skipped over [LS] in invalid location, [LS.loc].<br>"
@@ -413,7 +511,8 @@
 			areas_with_LS.Add(A.type)
 		CHECK_TICK
 
-	for(var/obj/item/radio/intercom/I in GLOB.machines)
+	// Интеркомы являются предметами, а не машинерией; это разовая диагностика карты.
+	for(var/obj/item/radio/intercom/I in world)
 		var/area/A = get_area(I)
 		if(!A)
 			dat += "Skipped over [I] in invalid location, [I.loc].<br>"
@@ -422,7 +521,7 @@
 			areas_with_intercom.Add(A.type)
 		CHECK_TICK
 
-	for(var/obj/machinery/camera/C in GLOB.machines)
+	for(var/obj/machinery/camera/C in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/camera))
 		var/area/A = get_area(C)
 		if(!A)
 			dat += "Skipped over [C] in invalid location, [C.loc].<br>"
@@ -521,7 +620,7 @@
 		var/datum/outfit/O = path //not much to initalize here but whatever
 		outfits[initial(O.name)] = path
 
-	var/dresscode = input("Select outfit", "Robust quick dress shop") as null|anything in baseoutfits + sort_list(outfits)
+	var/dresscode = tgui_input_list(usr, "Выберите комплект одежды.", "Быстрая экипировка", baseoutfits + sort_list(outfits), localize = baseoutfits)
 	if (isnull(dresscode))
 		return
 
@@ -538,7 +637,7 @@
 			var/datum/outfit/O = path
 			job_outfits[initial(O.name)] = path
 
-		dresscode = input("Select job equipment", "Robust quick dress shop") as null|anything in sort_list(job_outfits)
+		dresscode = tgui_input_list(usr, "Выберите должностное снаряжение.", "Быстрая экипировка", sort_list(job_outfits))
 		dresscode = job_outfits[dresscode]
 		if(isnull(dresscode))
 			return
@@ -550,7 +649,7 @@
 			var/datum/outfit/O = path
 			plasmaman_outfits[initial(O.name)] = path
 
-		dresscode = input("Select plasmeme equipment", "Robust quick dress shop") as null|anything in sort_list(plasmaman_outfits)
+		dresscode = tgui_input_list(usr, "Выберите снаряжение плазмамена.", "Быстрая экипировка", sort_list(plasmaman_outfits))
 		dresscode = plasmaman_outfits[dresscode]
 		if(isnull(dresscode))
 			return
@@ -559,16 +658,26 @@
 		var/list/custom_names = list()
 		for(var/datum/outfit/D in GLOB.custom_outfits)
 			custom_names[D.name] = D
-		var/selected_name = input("Select outfit", "Robust quick dress shop") as null|anything in sort_list(custom_names)
+		var/selected_name = tgui_input_list(usr, "Выберите комплект одежды.", "Быстрая экипировка", sort_list(custom_names))
 		dresscode = custom_names[selected_name]
 		if(isnull(dresscode))
 			return
 
 	return dresscode
 
-/client/proc/cmd_admin_rejuvenate(mob/living/M in GLOB.mob_list)
+/client/proc/cmd_admin_rejuvenate(mob/living/M = null)
 	set category = "Debug.8) Misc"
 	set name = "Rejuvenate"
+	if(isnull(M))
+		if(!check_rights(R_ADMIN))
+			return
+		var/datum/admins/target_holder = holder
+		var/list/targets = list()
+		for(var/mob/living/target in GLOB.mob_list)
+			targets += target
+		M = tgui_input_list(src, "Выберите моба.", "Восстановление моба", targets)
+		if(QDELETED(M) || !target_holder?.can_continue_admin_action(src, R_ADMIN))
+			return
 
 	if(!check_rights(R_ADMIN))
 		return
@@ -576,7 +685,7 @@
 	if(!mob)
 		return
 	if(!istype(M))
-		alert("Cannot revive a ghost")
+		tgui_alert(usr, "Нельзя оживить призрака.", null, list("Ok"))
 		return
 	M.revive(full_heal = 1, admin_revive = 1)
 
@@ -592,14 +701,14 @@
 	set name = "Start Singularity"
 	set desc = "Sets up the singularity and all machines to get power flowing through the station"
 
-	if(alert("Are you sure? This will start up the engine. Should only be used during debug!",,"Да","Нет") != "Да")
+	if(tgui_alert(usr, "Это запустит двигатель. Используйте только для отладки! Продолжить?", null, list("Да", "Нет")) != "Да")
 		return
 
-	for(var/obj/machinery/power/emitter/E in GLOB.machines)
+	for(var/obj/machinery/power/emitter/E in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/power/emitter))
 		if(E.anchored)
 			E.active = 1
 
-	for(var/obj/machinery/field/generator/F in GLOB.machines)
+	for(var/obj/machinery/field/generator/F in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/field/generator))
 		if(F.active == 0)
 			F.active = 1
 			F.state = 2
@@ -610,7 +719,7 @@
 			F.update_icon()
 
 	spawn(30)
-		for(var/obj/machinery/the_singularitygen/G in GLOB.machines)
+		for(var/obj/machinery/the_singularitygen/G in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/the_singularitygen))
 			if(G.anchored)
 				var/obj/singularity/gravitational/S = new /obj/singularity/gravitational (get_turf(G), 50)
 //				qdel(G)
@@ -627,7 +736,7 @@
 				//S.dissipate_track = 0
 				//S.dissipate_strength = 10
 
-	for(var/obj/machinery/power/rad_collector/Rad in GLOB.machines)
+	for(var/obj/machinery/power/rad_collector/Rad in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/power/rad_collector))
 		if(Rad.anchored)
 			if(!Rad.loaded_tank)
 				var/obj/item/tank/internals/plasma/Plasma = new/obj/item/tank/internals/plasma(Rad)
@@ -639,7 +748,7 @@
 			if(!Rad.active)
 				Rad.toggle_power()
 
-	for(var/obj/machinery/power/smes/SMES in GLOB.machines)
+	for(var/obj/machinery/power/smes/SMES in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/power/smes))
 		if(SMES.anchored)
 			SMES.input_attempt = 1
 
@@ -648,7 +757,7 @@
 	set name = "Debug Mob Lists"
 	set desc = "For when you just gotta know"
 
-	switch(input("Which list?") in list("Players","Admins","Mobs","Living Mobs","Dead Mobs","Clients","Joined Clients"))
+	switch(tgui_input_list(usr, "Какой список показать?", items = list("Players","Admins","Mobs","Living Mobs","Dead Mobs","Clients","Joined Clients"), localize = TRUE))
 		if("Players")
 			to_chat(usr, jointext(GLOB.player_list,","))
 		if("Admins")
@@ -809,12 +918,17 @@
 	popup.set_content(replacetext(SSatoms.InitLog(), "\n", "<br>"))
 	popup.open(FALSE)
 
-/client/proc/debug_huds(i as num)
+/client/proc/debug_huds(i = null)
 	set category = "Debug.4) VV"
 	set name = "Debug HUDs"
 	set desc = "Debug the data or antag HUDs"
 
 	if(!holder)
+		return
+	var/datum/admins/action_holder = holder
+	if(isnull(i))
+		i = tgui_input_number(src, "Укажите индекс HUD.", "Отладка HUD", min_value = 1, max_value = length(GLOB.huds), round_value = TRUE)
+	if(!isnum(i) || i < 1 || i > length(GLOB.huds) || !action_holder?.can_continue_admin_action(src, 0))
 		return
 	debug_variables(GLOB.huds[i])
 
@@ -839,7 +953,7 @@
 
 		names[name] = ruin_landmark
 
-	var/ruinname = input("Select ruin", "Jump to Ruin") as null|anything in names
+	var/ruinname = tgui_input_list(usr, "Выберите руины.", "Переход к руинам", names)
 
 
 	var/obj/effect/landmark/ruin/landmark = names[ruinname]
@@ -877,17 +991,17 @@
 	for(var/name in SSmapping.ice_ruins_underground_templates)
 		names[name] = list(SSmapping.ice_ruins_underground_templates[name], ZTRAIT_ICE_RUINS_UNDERGROUND, list(/area/icemoon/underground/unexplored))
 
-	var/ruinname = input("Select ruin", "Spawn Ruin") as null|anything in names
+	var/ruinname = tgui_input_list(usr, "Выберите руины.", "Создание руин", names)
 	var/data = names[ruinname]
 	if (!data)
 		return
 	var/datum/map_template/ruin/template = data[1]
 	if (exists[template])
-		var/response = alert("There is already a [template] in existence.", "Spawn Ruin", "Jump", "Place Another", "Cancel")
+		var/response = tgui_alert(usr, "Экземпляр [template] уже существует.", "Создание руин", list("Jump", "Place Another", "Cancel"))
 		if (response == "Jump")
 			usr.forceMove(get_turf(exists[template]))
 			return
-		else if (response == "Cancel")
+		else if (response != "Place Another")
 			return
 
 	var/len = GLOB.ruin_landmarks.len
@@ -907,8 +1021,9 @@
 	set desc = "Deallocates all reserved space, restoring it to round start conditions."
 	if(!holder)
 		return
-	var/answer = alert("WARNING: THIS WILL WIPE ALL RESERVED SPACE TO A CLEAN SLATE! ANY MOVING SHUTTLES, ELEVATORS, OR IN-PROGRESS PHOTOGRAPHY WILL BE DELETED!", "Really wipe dynamic turfs?", "YES", "NO")
-	if(answer != "YES")
+	var/datum/admins/action_holder = holder
+	var/answer = tgui_alert(usr, "ВНИМАНИЕ: ВСЁ ЗАРЕЗЕРВИРОВАННОЕ ПРОСТРАНСТВО БУДЕТ ОЧИЩЕНО! ДВИЖУЩИЕСЯ ШАТТЛЫ, ЛИФТЫ И НЕЗАВЕРШЁННЫЕ ФОТОГРАФИИ БУДУТ УДАЛЕНЫ!", "Очистить динамические тайлы?", list("YES", "NO"))
+	if(answer != "YES" || !action_holder?.can_continue_admin_action(src, 0))
 		return
 	message_admins("<span class='adminnotice'>[key_name_admin(src)] cleared dynamic transit space.</span>")
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Clear Dynamic Transit") // If...
@@ -998,7 +1113,7 @@
 		"Total Time"	=	GLOBAL_PROC_REF(cmp_profile_time_dsc),
 		"Call Count"	=	GLOBAL_PROC_REF(cmp_profile_count_dsc)
 	)
-	var/sort = input(src, "Sort type?", "Sort Type", "Avg time") as null|anything in sort_list
+	var/sort = tgui_input_list(src, "Выберите способ сортировки.", "Сортировка", sort_list, "Avg time", localize = TRUE)
 	if (!sort)
 		return
 	sort = sort_list[sort]
@@ -1010,5 +1125,8 @@
 	set desc = "Force config reload to world default"
 	if(!check_rights(R_DEBUG))
 		return
-	if(alert(usr, "Are you absolutely sure you want to reload the configuration from the default path on the disk, wiping any in-round modificatoins?", "Really reset?", "No", "Yes") == "Yes")
+	var/datum/admins/action_holder = holder
+	if(tgui_alert(usr, "Перезагрузить конфигурацию из стандартного файла на диске? Все изменения настроек текущего раунда будут потеряны.", "Сброс конфигурации", list("No", "Yes")) == "Yes")
+		if(!action_holder?.can_continue_admin_action(src, R_DEBUG))
+			return
 		config.admin_reload()

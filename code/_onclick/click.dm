@@ -117,6 +117,8 @@
 		return
 
 	var/obj/item/W = get_active_held_item()
+	if(W && HAS_TRAIT(src, TRAIT_HANDS_BLOCKED))
+		return
 
 	if(W == A)
 		W.attack_self(src)
@@ -366,19 +368,21 @@
 		var/turf/T = get_turf(A)
 		if(T)
 			if(I) //drop item at cursor.
+				var/obj/structure/table/table = locate(/obj/structure/table) in T.contents
 				if(T.density) //no, you can't use your funny blue cube or red cube to clip into the fucking wall.
 					return
 				for(var/atom/C in T.contents) //nor can you clip into a window or a door/false wall that's not open.
 					if(C.opacity || (((C.flags_1 & PREVENT_CLICK_UNDER_1) > 0) != (istype(C,/obj/machinery/door) && !C.density))) //XOR operation within because doors always have PREVENT_CLICK_UNDER_1 flag enabled. Dumb, I know.
 						return
-				if(L.transferItemToLoc(I, T))
+				if(L.transferItemToLoc(I, T, animated = FALSE))
 					var/list/click_params = params2list(params)
-					//Center the icon where the user clicked. (shamelessly stole code from tables)
-					if(!click_params || !click_params["icon-x"] || !click_params["icon-y"])
-						return
-					//Clamp it so that the icon never moves more than 16 pixels in either direction
-					I.pixel_x = clamp(text2num(click_params["icon-x"]) - 16, -(world.icon_size/2), world.icon_size/2)
-					I.pixel_y = clamp(text2num(click_params["icon-y"]) - 16, -(world.icon_size/2), world.icon_size/2)
+					// Сохраняем базовое смещение предмета при размещении под курсором.
+					if(click_params && click_params["icon-x"] && click_params["icon-y"])
+						I.pixel_x = I.base_pixel_x + clamp(text2num(click_params["icon-x"]) - 16, -(world.icon_size/2), world.icon_size/2)
+						I.pixel_y = I.base_pixel_y + clamp(text2num(click_params["icon-y"]) - 16, -(world.icon_size/2), world.icon_size/2)
+					if(table)
+						I.layer = max(I.layer, table.layer + 0.01)
+					I.do_drop_animation(L)
 					return TRUE
 			else if(isitem(A) && L.has_active_hand()) //if they have an open hand they'll rotate the item instead.
 				var/obj/item/I2 = A

@@ -78,19 +78,19 @@
 				page_num = clamp(pn, 1, num_pages)
 
 	if(href_list["settitle"])
-		var/newtitle = input("Enter a title to search for:") as text|null
+		var/newtitle = tgui_input_text(usr, "Введите название для поиска:", "Поиск по названию", trim_input = FALSE)
 		if(newtitle)
 			query.title = sanitize(newtitle)
 		else
 			query.title = null
 	if(href_list["setcategory"])
-		var/newcategory = input("Choose a category to search for:") in (list("Any") + GLOB.library_section_names)
+		var/newcategory = tgui_input_list(usr, "Выберите категорию для поиска:", "Поиск по категории", (list("Any") + GLOB.library_section_names), localize = list("Any"))
 		if(newcategory == "Any")
 			query.category = null
 		else if(newcategory)
 			query.category = sanitize(newcategory)
 	if(href_list["setauthor"])
-		var/newauthor = input("Enter an author to search for:") as text|null
+		var/newauthor = tgui_input_text(usr, "Введите автора для поиска:", "Поиск по автору", trim_input = FALSE)
 		if(newauthor)
 			query.author = sanitize(newauthor)
 		else
@@ -114,13 +114,13 @@
 
 	if(href_list["flag"])
 		if(!SSdbcore.IsConnected())
-			alert("Connection to Archive has been severed. Aborting.")
+			tgui_alert(usr, "Соединение с архивом потеряно. Операция отменена.", null, list("ОК"))
 			return
 		var/id = href_list["flag"]
 		if(id)
 			var/datum/cachedbook/B = getBookByID(id)
 			if(B)
-				if((input(usr, "Are you sure you want to flag [B.title] as having inappropriate content?", "Flag Book #[B.id]") in list("Yes", "No")) == "Yes")
+				if(tgui_input_list(usr, "Отметить книгу «[B.title]» как содержащую неподходящий материал?", "Жалоба на книгу №[B.id]", list("Да", "Нет")) == "Да")
 					GLOB.library_catalog.flag_book_by_id(usr, id)
 
 	add_fingerprint(usr)

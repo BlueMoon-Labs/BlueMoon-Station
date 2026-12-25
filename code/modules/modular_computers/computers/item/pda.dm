@@ -817,7 +817,7 @@
 	for(var/skin in GLOB.pda_reskins)
 		var/list/skin_data = GLOB.pda_reskins[skin]
 		skin_names[skin_data["name"] || skin] = skin
-	var/selected_name = input(user, "Choose a new PDA skin:", "PDA Skin") as null|anything in sort_list(skin_names)
+	var/selected_name = tgui_input_list(user, "Выберите новое оформление ПДА:", "Оформление ПДА", sort_list(skin_names))
 	if(!selected_name)
 		return
 	var/selected_skin = skin_names[selected_name]
@@ -1112,13 +1112,13 @@
 			continue
 		plist[avoid_assoc_duplicate_keys(P.owner, namecounts)] = P
 
-	var/c = input(user, "Выберите PDA") as null|anything in sort_list(plist)
+	var/c = tgui_input_list(user, "Выберите PDA", "", sort_list(plist))
 	if(!c)
 		return
 	var/obj/item/modular_computer/pda/selected = plist[c]
 
 	if(aicamera.stored.len)
-		var/add_photo = input(user, "Хотите приложить фото?", "Фотография", "Нет") as null|anything in list("Да", "Нет")
+		var/add_photo = tgui_input_list(user, "Хотите приложить фото?", "Фотография", list("Да", "Нет"), "Нет")
 		if(add_photo == "Да")
 			var/datum/picture/Pic = aicamera.selectpicture(user)
 			aiPDA.picture = Pic
@@ -1200,13 +1200,13 @@
 			continue
 		plist[avoid_assoc_duplicate_keys(P.owner, namecounts)] = P
 
-	var/c = input(user, "Выберите PDA") as null|anything in sort_list(plist)
+	var/c = tgui_input_list(user, "Выберите PDA", "", sort_list(plist))
 	if(!c)
 		return
 	var/obj/item/modular_computer/pda/selected = plist[c]
 
 	if(aicamera.stored.len)
-		var/add_photo = input(user, "Хотите приложить фото?", "Фотография", "Нет") as null|anything in list("Да", "Нет")
+		var/add_photo = tgui_input_list(user, "Хотите приложить фото?", "Фотография", list("Да", "Нет"), "Нет")
 		if(add_photo == "Да")
 			var/datum/picture/Pic = aicamera.selectpicture(user)
 			aiPDA.picture = Pic

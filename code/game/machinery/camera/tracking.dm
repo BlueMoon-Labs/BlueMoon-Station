@@ -17,7 +17,7 @@
 
 /mob/living/silicon/ai/proc/show_camera_list()
 	var/list/cameras = get_camera_list()
-	var/camera = input(src, "Выберите камеру для просмотра", "Список камер") as null|anything in cameras
+	var/camera = tgui_input_list(src, "Выберите камеру для просмотра", "Список камер", cameras)
 	if(camera)
 		switchCamera(cameras[camera])
 

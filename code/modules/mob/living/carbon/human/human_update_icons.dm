@@ -1183,6 +1183,8 @@ use_mob_overlay_icon: if FALSE, it will always use the default_icon_file even if
 //produces a key based on the human's limbs
 /mob/living/carbon/human/generate_icon_render_key(plane_offset = LIMB_PLANE_OFFSET(src))
 	. = "[dna.species.mutant_bodyparts["limbs_id"]]"
+	if(dna.species.override_bp_icon)
+		. += "-override-[dna.species.id]"
 	if(isvox(src)) // Bluemoon ADD: Invalidate the cached limbs when the selected model changes.
 		var/vox_model = resolve_vox_body_model(dna.features["vox_body_model"])
 		if(vox_model != "BlueMoon")

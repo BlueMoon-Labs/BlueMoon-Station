@@ -81,7 +81,7 @@
 			var/obj/item/microfusion_phase_emitter/emitter = phase_emitter
 			if(!emitter?.hacked || emitter.damaged)
 				return FALSE
-			var/throttle = input(user, "Set the thermal throttle threshold (1-300%). Values over 100% may damage the emitter.", "Phase emitter overclock", emitter.throttle_percentage) as null|num
+			var/throttle = tgui_input_number(user, "Задайте порог теплового ограничения (1–300%). Значения выше 100% могут повредить излучатель.", "Разгон фазового излучателя", emitter.throttle_percentage)
 			if(isnull(throttle) || phase_emitter != emitter || emitter.damaged || ui_status(user, state) != UI_INTERACTIVE || !can_modify_parts(user))
 				return FALSE
 			emitter.throttle_percentage = clamp(round(throttle), 1, 300)

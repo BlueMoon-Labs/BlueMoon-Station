@@ -20,7 +20,7 @@
 
 /obj/item/inteq/uplink/AltClick(mob/user)
 	. = ..()
-	var/pred = alert("Сжечь Аплинк?","Аплинк", "Да", "Нет")
+	var/pred = tgui_alert(usr, "Сжечь Аплинк?", "Аплинк", list("Да", "Нет"))
 	if(pred == "Да")
 		to_chat(user, span_warning("Аплинк превращается в пепел на ваших глазах."))
 		new /obj/effect/decal/cleanable/ash(get_turf(user))
@@ -62,7 +62,7 @@
 
 /obj/item/syndicate_uplink/AltClick(mob/user)
 	. = ..()
-	var/pred = alert("Сжечь Аплинк?","Аплинк", "Да", "Нет")
+	var/pred = tgui_alert(usr, "Сжечь Аплинк?", "Аплинк", list("Да", "Нет"))
 	if(pred == "Да")
 		to_chat(user, span_warning("Аплинк превращается в пепел на ваших глазах."))
 		qdel(src)
@@ -114,7 +114,7 @@
 
 /obj/item/syndicate_uplink_high/AltClick(mob/user)
 	. = ..()
-	var/pred = alert("Сжечь Аплинк?","Аплинк", "Да", "Нет")
+	var/pred = tgui_alert(usr, "Сжечь Аплинк?", "Аплинк", list("Да", "Нет"))
 	if(pred == "Да")
 		to_chat(user, span_warning("Аплинк превращается в пепел на ваших глазах."))
 		qdel(src)

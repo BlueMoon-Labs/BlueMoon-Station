@@ -69,7 +69,7 @@
 		..()
 		return
 	if(changelings.len <= (changelingcap - 2) || prob(100 / (csc * 4)))
-		if(character.client.prefs.antag_preference_enabled_for_stage(ROLE_CHANGELING, ANTAG_STAGE_LATEJOIN))
+		if((character.client.prefs.toggles & MIDROUND_ANTAG) && character.client.prefs.has_antag_preference(ROLE_CHANGELING, ANTAG_STAGE_LATEJOIN))
 			if(!jobban_isbanned(character, ROLE_CHANGELING) && !QDELETED(character) && !jobban_isbanned(character, ROLE_INTEQ) && !QDELETED(character))
 				if(age_check(character.client))
 					if(!(character.job in restricted_jobs))

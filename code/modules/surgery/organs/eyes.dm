@@ -422,7 +422,7 @@
 	var/C = tgui_input_color(owner, "Select Color", "Select color", "#ffffff")
 	if(!C || QDELETED(src) || QDELETED(user) || QDELETED(owner) || owner != user)
 		return
-	var/range = input(user, "Enter range (0 - [max_light_beam_distance])", "Range Select", 0) as null|num
+	var/range = tgui_input_number(user, "Введите дальность (0–[max_light_beam_distance]).", "Выбор дальности", 0)
 	if(!isnum(range))
 		return
 
@@ -773,6 +773,8 @@
 /obj/effect/abstract/eyelid_effect
 	name = "eyelid"
 	layer = -1000
+	// Глаза открыты с момента появления, даже если таймер моргания не запустится.
+	alpha = 0
 	vis_flags = VIS_INHERIT_DIR | VIS_INHERIT_PLANE | VIS_INHERIT_ID
 
 /// Блокер свечения на эмиссивной плоскости: наследует прозрачность века,

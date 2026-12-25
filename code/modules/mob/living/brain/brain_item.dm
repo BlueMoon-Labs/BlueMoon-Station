@@ -131,6 +131,8 @@
 		if(!brainmob.stored_dna)
 			brainmob.stored_dna = new /datum/dna/stored(brainmob)
 		C.dna.copy_dna(brainmob.stored_dna)
+		if(HAS_TRAIT(L, TRAIT_GENELESS))
+			ADD_TRAIT(brainmob, TRAIT_GENELESS, ORGAN_TRAIT)
 		if(HAS_TRAIT(L, TRAIT_NOCLONE))
 			LAZYSET(brainmob.status_traits, TRAIT_NOCLONE, L.status_traits[TRAIT_NOCLONE])
 		// Sandstorm edit: DNC Order quirk

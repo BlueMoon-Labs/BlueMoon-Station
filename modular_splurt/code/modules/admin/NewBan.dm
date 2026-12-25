@@ -33,13 +33,13 @@
 		return
 	switch(ban_type)
 		if("Temporary")
-			var/mins = input(usr,"How long (in minutes)?","Ban time",1440) as num|null
+			var/mins = tgui_input_number(usr, "На какой срок (в минутах)?", "Срок блокировки", 1440)
 			if(!can_continue_new_ban(action_client, M, ban_target, TRUE))
 				return
 			if(mins <= 0)
 				to_chat(usr, "<span class='danger'>[mins] is not a valid duration.</span>")
 				return
-			var/reason = input(usr,"Please State Reason For Banning [display_key].","Reason") as message|null
+			var/reason = tgui_input_text(usr, "Укажите причину блокировки [display_key].", "Причина", multiline = TRUE, trim_input = FALSE)
 			if(!reason || !can_continue_new_ban(action_client, M, ban_target, TRUE))
 				return
 			if(!persist_new_ban(action_client, M, ban_target, target_computerid, target_ip, reason, mins, protect_disconnected_admins = TRUE))
@@ -74,11 +74,11 @@
 			if(target_client)
 				qdel(target_client)
 		if("Permanent")
-			var/reason = input(usr,"Please State Reason For Banning [display_key].","Reason") as message|null
+			var/reason = tgui_input_text(usr, "Укажите причину блокировки [display_key].", "Причина", multiline = TRUE, trim_input = FALSE)
 			if(!reason || !can_continue_new_ban(action_client, M, ban_target, TRUE))
 				return
 			var/ip_ban = FALSE
-			var/ip_choice = alert(usr,"IP ban?",,"Да","Нет","Cancel")
+			var/ip_choice = tgui_alert(usr, "Заблокировать IP-адрес?", null, list("Да", "Нет", "Отмена"))
 			if(!can_continue_new_ban(action_client, M, ban_target, TRUE))
 				return
 			switch(ip_choice)

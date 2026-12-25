@@ -1,4 +1,4 @@
-#define TRANSFORM_TRAITS list(TRAIT_RESISTLOWPRESSURE, TRAIT_RESISTHIGHPRESSURE, TRAIT_RESISTHEAT, TRAIT_RESISTCOLD)
+#define TRANSFORM_TRAITS list(TRAIT_RESISTLOWPRESSURE, TRAIT_RESISTHIGHPRESSURE, TRAIT_RESISTHEAT, TRAIT_RESISTCOLD, TRAIT_HANDS_BLOCKED)
 #define SUIT_TRANSFORMATION_DURATION (1.2 SECONDS)
 
 /obj/item/organ/brain/protean
@@ -57,7 +57,6 @@
 	cache_limbs(receiver)
 	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(receiver)
 	if(suit && receiver.loc == suit)
-		receiver.Stun(INFINITY, ignore_canstun = TRUE)
 		set_transform_traits(TRUE)
 		on_owner_moved(receiver)
 
@@ -260,7 +259,6 @@
 	body.ExtinguishMob()
 	body.invisibility = INVISIBILITY_ABSTRACT
 	new /obj/effect/temp_visual/protean_to_suit(body.loc, body.dir)
-	body.Stun(INFINITY, ignore_canstun = TRUE)
 	set_transform_traits(TRUE)
 	body.remove_status_effect(/datum/status_effect/protean_low_power_mode/low_power)
 	suit.retract_parts()
@@ -455,7 +453,7 @@
 	owner.fully_heal()
 
 	if(istype(owner.loc, /obj/item/mod/control/pre_equipped/protean))
-		owner.Stun(INFINITY, ignore_canstun = TRUE)
+		owner.SetStun(0)
 
 /obj/item/organ/brain/protean/proc/revive_timer()
 	if(revive_timer_id || !owner || !dead || !can_repair() || !istype(owner.getorganslot(ORGAN_SLOT_STOMACH), /obj/item/organ/stomach/protean))

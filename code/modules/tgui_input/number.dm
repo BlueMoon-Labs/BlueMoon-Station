@@ -15,7 +15,7 @@
  * * timeout - The timeout of the number input, after which the modal will close and qdel itself. Set to zero for no timeout.
  * * round_value - whether the inputted number is rounded down into an integer.
  */
-/proc/tgui_input_number(mob/user, message, title = "Number Input", default = 0, max_value = INFINITY, min_value = -INFINITY, timeout = 0, round_value = FALSE)
+/proc/tgui_input_number(mob/user, message, title = "Ввод числа", default = 0, max_value = INFINITY, min_value = -INFINITY, timeout = 0, round_value = FALSE)
 	if (!user)
 		user = usr
 	if (!istype(user))
@@ -24,12 +24,14 @@
 			user = client.mob
 		else
 			return
+	if(QDELETED(user) || !user.client)
+		return null
 	// Client does NOT have tgui_input on: Returns regular input
 	if(!user.client.prefs.tgui_input_mode)
 		var/mob/prompt_mob = begin_native_prompt(user)
 		var/input_number = input(user, message, title, default) as null|num
 		end_native_prompt(prompt_mob)
-		if(isnull(input_number))
+		if(!IS_FINITE(input_number))
 			return null
 		return clamp(round_value ? round(input_number) : input_number, min_value, max_value)
 	var/datum/tgui_input_number/number_input = new(user, message, title, default, max_value, min_value, timeout, round_value)
@@ -138,18 +140,15 @@
 
 /datum/tgui_input_number/ui_act(action, list/params)
 	. = ..()
-	if (.)
+	if (. || closed)
 		return
 	switch(action)
 		if("submit")
-			if(!isnum(params["entry"]))
-				CRASH("A non number was input into tgui input number by [usr]")
-			//var/choice = round_value ? round(params["entry"]) : params["entry"]
 			var/choice = params["entry"]
-			if(choice > max_value)
-				CRASH("A number greater than the max value was input into tgui input number by [usr]")
-			if(choice < min_value)
-				CRASH("A number less than the min value was input into tgui input number by [usr]")
+			if(!IS_FINITE(choice) || choice > max_value || choice < min_value)
+				return
+			// Округление обязательно на сервере, а не только в интерфейсе.
+			choice = clamp(round_value ? round(choice) : choice, min_value, max_value)
 			set_entry(choice)
 			closed = TRUE
 			SStgui.close_uis(src)
@@ -187,6 +186,8 @@
 			user = client.mob
 		else
 			return
+	if(QDELETED(user) || !user.client)
+		return null
 	var/datum/tgui_input_number/async/input = new(user, message, title, default, callback, timeout, round_value)
 	input.ui_interact(user)
 

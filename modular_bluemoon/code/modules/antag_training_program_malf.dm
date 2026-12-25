@@ -354,7 +354,7 @@
 	description = "Улучшает прочность и урон турелей ИИ в макете этого полигона. Эффект постоянен."
 
 /datum/AI_Module/large/upgrade_turrets/training/upgrade(mob/living/silicon/ai/AI)
-	for(var/obj/machinery/porta_turret/ai/turret in GLOB.machines)
+	for(var/obj/machinery/porta_turret/ai/turret in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/porta_turret/ai))
 		if(!antag_training_malf_reach(AI, turret))
 			continue
 		turret.obj_integrity += 30
@@ -406,7 +406,7 @@
 	desc = "Отключает термодатчики пожарных тревог макета."
 
 /datum/action/innate/ai/break_fire_alarms/training/Activate()
-	for(var/obj/machinery/firealarm/alarm in GLOB.machines)
+	for(var/obj/machinery/firealarm/alarm in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/firealarm))
 		if(!antag_training_malf_reach(owner_AI, alarm))
 			continue
 		alarm.obj_flags |= EMAGGED
@@ -423,7 +423,7 @@
 	desc = "Открывает режим затопления воздушным контроллерам макета."
 
 /datum/action/innate/ai/break_air_alarms/training/Activate()
-	for(var/obj/machinery/airalarm/alarm in GLOB.machines)
+	for(var/obj/machinery/airalarm/alarm in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/airalarm))
 		if(antag_training_malf_reach(owner_AI, alarm))
 			alarm.obj_flags |= EMAGGED
 	to_chat(owner, span_notice("Ограничения воздушных контроллеров макета сняты: доступен режим затопления."))
@@ -517,7 +517,7 @@
 	desc = "Отключает аварийное освещение макета."
 
 /datum/action/innate/ai/emergency_lights/training/Activate()
-	for(var/obj/machinery/light/lamp in GLOB.machines)
+	for(var/obj/machinery/light/lamp in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/light))
 		if(!antag_training_malf_reach(owner_AI, lamp))
 			continue
 		lamp.no_emergency = TRUE

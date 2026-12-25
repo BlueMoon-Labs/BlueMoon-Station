@@ -106,10 +106,10 @@ GLOBAL_LIST_EMPTY(attackby_recipes)
 	update_printing_overlay()
 
 /obj/machinery/power/manufacturing/screwdriver_act(mob/living/user, obj/item/tool)
-	return default_deconstruction_screwdriver(user, tool)
+	return default_deconstruction_screwdriver(user, icon_state, icon_state, tool)
 
 /obj/machinery/power/manufacturing/crowbar_act(mob/living/user, obj/item/tool)
-	return default_deconstruction_crowbar(user, tool)
+	return default_deconstruction_crowbar(tool)
 
 /obj/machinery/power/manufacturing/proc/receive_resource(atom/movable/receiving, atom/from, receive_dir)
 	CRASH("Unimplemented!")

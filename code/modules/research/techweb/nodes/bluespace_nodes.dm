@@ -23,7 +23,7 @@
 	description = "Использование блюспейса, чтобы делать вещи быстрее и лучше."
 	informing_radio_channels = list(RADIO_CHANNEL_SCIENCE, RADIO_CHANNEL_MEDICAL, RADIO_CHANNEL_ENGINEERING, RADIO_CHANNEL_SUPPLY, RADIO_CHANNEL_SERVICE)
 	prereq_ids = list("bluespace_basic", "engineering")
-	design_ids = list("bs_rped", "bluespace_floor_replacer", "biobag_holding", "minerbag_holding", "bluespacebeaker", "hypovial_bs", "large_hypovial_bs", "bluespacesyringe", "phasic_scanning", "bluespacesmartdart", "bluespace_tray", "m_warp_beacon") // BLUEMOON: заменитель ламп перенесён в /datum/techweb_node/janitor/bspspray.
+	design_ids = list("bs_rped", "bluespace_floor_replacer", "floor_replacer_cooling", "floor_replacer_decals", "floor_replacer_area_3", "floor_replacer_area_6", "biobag_holding", "minerbag_holding", "bluespacebeaker", "hypovial_bs", "large_hypovial_bs", "bluespacesyringe", "phasic_scanning", "bluespacesmartdart", "bluespace_tray", "m_warp_beacon") // BLUEMOON: заменитель ламп перенесён в /datum/techweb_node/janitor/bspspray.
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = 5000)
 
 /datum/techweb_node/adv_bluespace

@@ -16,7 +16,7 @@
 	set category = "Drone"
 	set name = "Drone ping"
 
-	var/alert_s = input(src,"Alert severity level","Drone ping",null) as null|anything in list("Low","Medium","High","Critical")
+	var/alert_s = tgui_input_list(src, "Выберите уровень важности оповещения.", "Сигнал дрона", list("Low","Medium","High","Critical"), null, localize = TRUE)
 
 	var/area/A = get_area(loc)
 

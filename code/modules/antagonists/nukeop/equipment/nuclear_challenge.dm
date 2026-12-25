@@ -13,9 +13,9 @@ GLOBAL_VAR_INIT(war_declared, FALSE)
 	item_state = "radio"
 	lefthand_file = 'icons/mob/inhands/misc/devices_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/misc/devices_righthand.dmi'
-	desc = "Use to send a declaration of hostilities to the target, delaying your shuttle departure for 20 minutes while they prepare for your assault. \
-		Such a brazen move will attract the attention of powerful benefactors within the Syndicate, who will supply your team with a massive amount of bonus telecrystals. \
-		Must be used within five minutes, or your benefactors will lose interest."
+	desc = "Используйте, чтобы объявить цели о начале боевых действий. Отправление шаттла задержится на 20 минут, пока противник готовится к нападению. \
+		Столь дерзкий шаг привлечёт внимание влиятельных покровителей Синдиката: они снабдят вашу команду крупной партией дополнительных телекристаллов. \
+		Применить нужно в течение пяти минут, иначе покровители потеряют интерес."
 	var/declaring_war = FALSE
 	var/uplink_type = /obj/item/inteq/uplink/radio/nuclear
 	var/announcement_sound = 'sound/machines/alarm.ogg'

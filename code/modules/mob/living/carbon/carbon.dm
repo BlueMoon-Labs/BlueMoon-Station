@@ -23,6 +23,17 @@
 	// из /datum/looping_sound/breathing в прямом пути вообще не работают.
 	breathing_loop = new(src, _direct = FALSE)
 
+/mob/living/carbon/ComponentInitialize()
+	. = ..()
+	RegisterSignal(src, SIGNAL_TRAIT(TRAIT_NEVER_WOUNDED), PROC_REF(on_wound_immunity_change))
+
+/mob/living/carbon/proc/on_wound_immunity_change(datum/source, change)
+	SIGNAL_HANDLER
+	if(change != COMPONENT_ADD_TRAIT)
+		return
+	for(var/datum/wound/wound as anything in all_wounds?.Copy())
+		qdel(wound)
+
 /mob/living/carbon/Destroy()
 	//This must be done first, so the mob ghosts correctly before DNA etc is nulled
 	. =  ..()
@@ -1207,7 +1218,7 @@
 		return
 	if((getBruteLoss() >= maximum_brute_dam) || (getFireLoss() >= maximum_fire_dam))
 		return
-	if(!ignore_heart && (!heart || (heart.organ_flags & ORGAN_FAILING)))
+	if(!ignore_heart && (!dna?.species || dna.species.mutant_heart) && (!heart || (heart.organ_flags & ORGAN_FAILING)))
 		return
 	var/obj/item/organ/brain/BR = getorgan(/obj/item/organ/brain)
 	if(QDELETED(BR) || BR.brain_death || (BR.organ_flags & ORGAN_FAILING) || suiciding)
@@ -1372,7 +1383,7 @@
 	if(href_list[VV_HK_MODIFY_BODYPART])
 		if(!check_rights(R_SPAWN))
 			return
-		var/edit_action = input(usr, "What would you like to do?","Modify Body Part") as null|anything in list("add","remove", "augment")
+		var/edit_action = tgui_input_list(usr, "Что вы хотите сделать?", "Изменение части тела", list("add","remove", "augment"), localize = TRUE)
 		if(!edit_action)
 			return
 		var/list/limb_list = list()
@@ -1385,7 +1396,7 @@
 			limb_list = list(BODY_ZONE_HEAD, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
 			for(var/obj/item/bodypart/B in bodyparts)
 				limb_list -= B.body_zone
-		var/result = input(usr, "Please choose which body part to [edit_action]","[capitalize(edit_action)] Body Part") as null|anything in limb_list
+		var/result = tgui_input_list(usr, "Выберите часть тела для операции.", "Изменение части тела", limb_list)
 		if(result)
 			var/obj/item/bodypart/BP = get_bodypart(result)
 			switch(edit_action)
@@ -1412,7 +1423,7 @@
 	if(href_list[VV_HK_MAKE_AI])
 		if(!check_rights(R_SPAWN))
 			return
-		if(alert("Confirm mob type change?",,"Transform","Cancel") != "Transform")
+		if(tgui_alert(usr, "Подтвердить изменение типа моба?", null, list("Превратить", "Отмена")) != "Превратить")
 			return
 		usr?.client?.holder?.Topic("vv_override", list("makeai" = href_list[VV_HK_TARGET], "admin_token" = href_list["admin_token"]))
 	if(href_list[VV_HK_MODIFY_ORGANS])
@@ -1427,7 +1438,7 @@
 		if(!check_rights(NONE))
 			return
 		var/list/traumas = subtypesof(/datum/brain_trauma)
-		var/result = input(usr, "Choose the brain trauma to apply","Traumatize") as null|anything in traumas
+		var/result = tgui_input_list(usr, "Выберите травму мозга.", "Нанесение травмы", traumas)
 		if(!usr)
 			return
 		if(QDELETED(src))
@@ -1449,7 +1460,7 @@
 		if(!check_rights(NONE))
 			return
 		var/list/hallucinations = subtypesof(/datum/hallucination)
-		var/result = input(usr, "Choose the hallucination to apply","Send Hallucination") as null|anything in hallucinations
+		var/result = tgui_input_list(usr, "Выберите галлюцинацию.", "Вызвать галлюцинацию", hallucinations)
 		if(!usr)
 			return
 		if(QDELETED(src))

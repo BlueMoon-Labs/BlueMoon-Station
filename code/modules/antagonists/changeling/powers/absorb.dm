@@ -1,6 +1,6 @@
 /datum/action/changeling/absorbDNA
 	name = "Absorb DNA"
-	desc = "Absorb the DNA of our victim. Requires us to strangle them."
+	desc = "Поглотите ДНК жертвы. Для этого нужно её душить."
 	button_icon_state = "absorb_dna"
 	dna_cost = 0
 	req_human = TRUE
@@ -43,7 +43,7 @@
 
 		if(!is_antag_training_atom(user))
 			SSblackbox.record_feedback("nested tally", "changeling_powers", 1, list("Absorb DNA", "[i]"))
-		if(!do_mob(user, target, 150))
+		if(!do_mob(user, target, 150) || QDELETED(target) || !target.has_genes())
 			to_chat(user, "<span class='warning'>Our absorption of [target] has been interrupted!</span>")
 			changeling.isabsorbing = 0
 			return

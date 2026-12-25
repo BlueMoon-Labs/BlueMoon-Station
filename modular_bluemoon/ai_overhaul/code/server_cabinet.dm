@@ -204,7 +204,7 @@ GLOBAL_LIST_EMPTY(server_cabinets)
 	if(remove_racks(user))
 		tool.play_tool_sound(src, 50)
 		return ITEM_INTERACT_SUCCESS
-	if(default_deconstruction_crowbar(user, tool))
+	if(default_deconstruction_crowbar(tool))
 		return ITEM_INTERACT_SUCCESS
 
 /obj/machinery/ai/server_cabinet/add_context(atom/source, list/context, obj/item/held_item, mob/user)

@@ -40,7 +40,7 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 	if(prefs.tgui_input_verbs)
 		message = tgui_input_text(src, "", "OOC", "", MAX_MESSAGE_LEN, encode = TRUE)
 	else
-		message = stripped_input(mob, "", "OOC")
+		message = stripped_input(mob, "", "OOC", strict_byond = TRUE)
 
 	if(QDELETED(src) || !length(message))
 		return
@@ -52,7 +52,7 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 	message = emoji_parse(message)
 
 	if((message[1] in list(".",";",":","#")) || findtext_char(message, "say", 1, 5))
-		if(alert("Your message \"[raw_msg]\" looks like it was meant for in game communication, say it in OOC?", "Meant for OOC?", "No", "Yes") != "Yes")
+		if(tgui_alert(usr, "Сообщение \"[raw_msg]\" похоже на внутриигровую речь. Отправить его в OOC?", "Сообщение для OOC?", list("No", "Yes"), strict_byond = !prefs.tgui_input_verbs) != "Yes")
 			return
 
 	if(!holder)
@@ -145,7 +145,7 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 	set category = "Admin.Fun"
 	if(IsAdminAdvancedProcCall())
 		return
-	if(alert(usr, "Are you sure you want to reset the OOC color of all players?", "Reset Player OOC Color", "Yes", "No") != "Yes")
+	if(tgui_alert(usr, "Сбросить цвет OOC у всех игроков?", "Сброс цвета OOC", list("Yes", "No")) != "Yes")
 		return
 	if(!check_rights(R_FUN))
 		message_admins("[usr.key] has attempted to use the Reset Player OOC Color verb!")
@@ -251,7 +251,7 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 		else
 			choices[C] = C
 	choices = sort_list(choices)
-	var/selection = input("Please, select a player!", "Ignore", null, null) as null|anything in choices
+	var/selection = tgui_input_list(usr, "Выберите игрока!", "Игнорирование", choices)
 	if(!selection || !(selection in choices))
 		return
 	selection = choices[selection]

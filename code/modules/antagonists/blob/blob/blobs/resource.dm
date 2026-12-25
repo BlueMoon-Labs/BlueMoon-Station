@@ -2,7 +2,7 @@
 	name = "resource blob"
 	icon = 'icons/mob/blob.dmi'
 	icon_state = "blob_resource"
-	desc = "A thin spire of slightly swaying tendrils."
+	desc = "Тонкий шпиль из слегка покачивающихся щупалец."
 	max_integrity = 60
 	point_return = 15
 	armor_type = /datum/armor/resource

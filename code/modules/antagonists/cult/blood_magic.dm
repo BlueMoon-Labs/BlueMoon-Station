@@ -1,7 +1,7 @@
 /datum/action/innate/cult/blood_magic //Blood magic handles the creation of blood spells (formerly talismans)
 	name = "Prepare Blood Magic"
 	button_icon_state = "carve"
-	desc = "Prepare blood magic by carving runes into your flesh. This rite is most effective with an <b>empowering rune</b>"
+	desc = "Подготовьте кровавую магию, вырезав руны на собственной плоти. Обряд особенно эффективен с <b>руной усиления</b>."
 	default_button_position = DEFAULT_BLOODSPELLS
 	var/list/spells = list()
 	var/channeling = FALSE
@@ -92,7 +92,7 @@
 /datum/action/innate/cult/blood_spell //The next generation of talismans, handles storage/creation of blood magic
 	name = "Blood Magic"
 	button_icon_state = "telerune"
-	desc = "Fear the Old Blood."
+	desc = "Убойтесь Древней Крови."
 	var/charges = 1
 	var/magic_path = null
 	var/obj/item/melee/blood_magic/hand_magic
@@ -144,21 +144,21 @@
 //Cult Blood Spells
 /datum/action/innate/cult/blood_spell/stun
 	name = "Stun"
-	desc = "A potent spell that will stun and mute victims upon contact.  When the cult ascends, so does the spell, it burns and throws back the victim!"
+	desc = "Мощное заклинание, оглушающее и лишающее дара речи при контакте. Когда культ возвысится, заклинание тоже усилится: оно будет обжигать и отбрасывать жертву!"
 	button_icon_state = "hand"
 	magic_path = "/obj/item/melee/blood_magic/stun"
 	health_cost = 10
 
 /datum/action/innate/cult/blood_spell/teleport
 	name = "Teleport"
-	desc = "A useful spell that teleport cultists to a chosen destination on contact."
+	desc = "Полезное заклинание, телепортирующее культистов в выбранное место при контакте."
 	button_icon_state = "tele"
 	magic_path = "/obj/item/melee/blood_magic/teleport"
 	health_cost = 7
 
 /datum/action/innate/cult/blood_spell/emp
 	name = "Electromagnetic Pulse"
-	desc = "A large spell that immediately disables all electronics in the area."
+	desc = "Масштабное заклинание, мгновенно выводящее из строя всю электронику поблизости."
 	button_icon_state = "emp"
 	health_cost = 10
 	invocation = "Ta'gh fara'qha fel d'amar det!"
@@ -175,26 +175,26 @@
 
 /datum/action/innate/cult/blood_spell/shackles
 	name = "Shadow Shackles"
-	desc = "A stealthy spell that will handcuff and temporarily silence your victim."
+	desc = "Скрытное заклинание, которое сковывает жертву наручниками и временно лишает её голоса."
 	button_icon_state = "cuff"
 	charges = 4
 	magic_path = "/obj/item/melee/blood_magic/shackles"
 
 /datum/action/innate/cult/blood_spell/construction
 	name = "Twisted Construction"
-	desc = "<u>A sinister spell used to convert:</u><br>Plasteel into runed metal<br>25 metal into a construct shell<br>Cyborgs directly into constructs<br>Cyborg shells into construct shells<br>Airlocks into runed airlocks (harm intent)"
+	desc = "<u>Зловещее заклинание превращения:</u><br>пласталь — в рунический металл<br>25 единиц металла — в оболочку конструкта<br>киборгов — напрямую в конструктов<br>оболочки киборгов — в оболочки конструктов<br>шлюзов — в рунические шлюзы (намерение «Вред»)"
 	button_icon_state = "transmute"
 	magic_path = "/obj/item/melee/blood_magic/construction"
 	health_cost = 12
 
 /datum/action/innate/cult/blood_spell/equipment
 	name = "Summon Equipment"
-	desc = "A crucial spell that enables you to summon either a ritual dagger or combat gear including armored robes, the Nar'Sien bola, and an eldritch longsword."
+	desc = "Важное заклинание, позволяющее призвать ритуальный кинжал или боевое снаряжение: бронированную робу, болу Нар’Си и потусторонний длинный меч."
 	button_icon_state = "equip"
 	magic_path = "/obj/item/melee/blood_magic/armor"
 
 /datum/action/innate/cult/blood_spell/equipment/Activate()
-	var/choice = alert(owner,"Choose your equipment type",,"Combat Equipment","Ritual Dagger","Cancel")
+	var/choice = tgui_alert(owner, "Выберите тип снаряжения.", null, list("Combat Equipment", "Ritual Dagger", "Cancel"))
 	if(choice == "Ritual Dagger")
 		var/turf/T = get_turf(owner)
 		owner.visible_message("<span class='warning'>[owner]'s hand glows red for a moment.</span>", \
@@ -216,7 +216,7 @@
 
 /datum/action/innate/cult/blood_spell/horror
 	name = "Hallucinations"
-	desc = "A <u>ranged yet stealthy</u> spell that will break the mind of the victim with nightmarish hallucinations."
+	desc = "<u>Дальнобойное и скрытное</u> заклинание, ломающее разум жертвы кошмарными галлюцинациями."
 	button_icon_state = "horror"
 	var/obj/effect/proc_holder/horror/PH
 	charges = 4
@@ -291,7 +291,7 @@
 
 /datum/action/innate/cult/blood_spell/veiling
 	name = "Conceal Presence"
-	desc = "A multi-function spell that alternates between hiding and revealing nearby cult runes, structures, turf, and airlocks."
+	desc = "Многофункциональное заклинание, позволяющее скрывать и обнаруживать поблизости руны, сооружения, полы и шлюзы культа."
 	invocation = "Kla'atu barada nikt'o."
 	button_icon_state = "gone"
 	charges = 10
@@ -340,7 +340,7 @@
 
 /datum/action/innate/cult/blood_spell/manipulation
 	name = "Blood Rites"
-	desc = "A complex spell that allows you to gather blood and use it for healing or other powerful spells."
+	desc = "Сложное заклинание, позволяющее собирать кровь и использовать её для лечения или других мощных заклинаний."
 	invocation = "Fel'th Dol Ab'orod."
 	button_icon_state = "manip"
 	charges = 5
@@ -350,7 +350,7 @@
 // The "magic hand" items
 /obj/item/melee/blood_magic
 	name = "\improper magical aura"
-	desc = "Sinister looking aura that distorts the flow of reality around it."
+	desc = "Зловещая аура, искажающая течение реальности вокруг себя."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "disintegrate"
 	item_state = null
@@ -486,7 +486,7 @@
 /obj/item/melee/blood_magic/teleport
 	name = "Shifting Aura"
 	color = RUNE_COLOR_TELEPORT
-	desc = "A potent spell that teleport cultists on contact."
+	desc = "Мощное заклинание, телепортирующее культистов при контакте."
 	invocation = "Sas'so c'arta forbici!"
 
 /obj/item/melee/blood_magic/teleport/afterattack(atom/target, mob/living/carbon/user, proximity)
@@ -516,7 +516,7 @@
 		log_game("Руна телепортации не сработала - пользователь находится за Вратами.")
 		return
 
-	var/input_rune_key = input(user, "Choose a rune to teleport to.", "Rune to Teleport to") as null|anything in potential_runes //we know what key they picked
+	var/input_rune_key = tgui_input_list(user, "Выберите руну для телепортации.", "Руна назначения", potential_runes) // Выбранный ключ руны.
 	var/obj/effect/rune/teleport/actual_selected_rune = potential_runes[input_rune_key] //what rune does that key correspond to?
 	if(QDELETED(src) || !user || !user.is_holding(src) || user.incapacitated() || !actual_selected_rune || !proximity)
 		return
@@ -536,7 +536,7 @@
 //Shackles
 /obj/item/melee/blood_magic/shackles
 	name = "Binding Aura"
-	desc = "Allows you to bind a victim and temporarily silence them."
+	desc = "Позволяет связать жертву и временно лишить её голоса."
 	invocation = "In'totum Lig'abis."
 	color = "#000000" // black
 
@@ -574,7 +574,7 @@
 
 /obj/item/restraints/handcuffs/energy/cult //For the shackling spell
 	name = "shadow shackles"
-	desc = "Shackles that bind the wrists with sinister magic."
+	desc = "Оковы, сковывающие запястья зловещей магией."
 	trashtype = /obj/item/restraints/handcuffs/energy/used
 	item_flags = DROPDEL
 
@@ -587,7 +587,7 @@
 //Construction: Creates a construct shell out of 50 metal sheets, or converts plasteel into runed metal
 /obj/item/melee/blood_magic/construction
 	name = "Corrupting Aura"
-	desc = "Corrupts metal and plasteel into more sinister forms."
+	desc = "Искажает металл и пласталь, придавая им зловещий облик."
 	invocation = "Ethra p'ni dedol."
 	color = "#000000" // black
 
@@ -659,7 +659,10 @@
 		candidate.color = "black"
 		if(do_after(user, 90, target = candidate))
 			candidate.emp_act(80)
-			var/construct_class = alert(user, "Please choose which type of construct you wish to create.",,"Juggernaut","Wraith","Artificer")
+			var/construct_class = tgui_alert(user, "Выберите тип создаваемого конструкта.", null, list("Juggernaut", "Wraith", "Artificer"))
+			if(isnull(construct_class))
+				candidate.color = prev_color
+				return
 			user.visible_message("<span class='danger'>The dark cloud receedes from what was formerly [candidate], revealing a\n [construct_class]!</span>")
 			switch(construct_class)
 				if("Juggernaut")
@@ -683,7 +686,7 @@
 //Armor: Gives the target a basic cultist combat loadout
 /obj/item/melee/blood_magic/armor
 	name = "Bladed Aura"
-	desc = "A spell that will equip the target with cultist equipment if there is a slot to equip it to."
+	desc = "Заклинание экипирует цель снаряжением культиста, если для него найдётся свободный слот."
 	color = "#33cc33" // green
 
 /obj/item/melee/blood_magic/armor/afterattack(atom/target, mob/living/carbon/user, proximity)
@@ -706,7 +709,7 @@
 
 /obj/item/melee/blood_magic/manipulator
 	name = "Ritual Aura"
-	desc = "A spell that will absorb blood from anything you touch.<br>Touching cultists and constructs can heal them.<br><b>Clicking the hand will potentially let you focus the spell into something stronger.</b>"
+	desc = "Заклинание поглощает кровь всего, к чему вы прикоснётесь.<br>Прикосновение к культистам и конструктам может исцелить их.<br><b>Нажмите на руку, чтобы попытаться сконцентрировать заклинание и усилить его.</b>"
 	color = "#7D1717"
 
 /obj/item/melee/blood_magic/manipulator/examine(mob/user)
@@ -828,7 +831,7 @@
 /obj/item/melee/blood_magic/manipulator/attack_self(mob/living/user)
 	if(iscultist(user))
 		var/list/options = list("Blood Spear (150)", "Blood Halberd (250)", "Blood Bolt Barrage (300)", "Blood Beam (500)")
-		var/choice = input(user, "Choose a greater blood rite...", "Greater Blood Rites") as null|anything in options
+		var/choice = tgui_input_list(user, "Выберите великий ритуал крови...", "Великие ритуалы крови", options, localize = TRUE)
 		if(!choice)
 			to_chat(user, "<span class='cultitalic'>You decide against conducting a greater blood rite.</span>")
 			return

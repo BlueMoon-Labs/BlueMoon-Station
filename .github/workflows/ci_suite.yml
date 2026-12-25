@@ -70,6 +70,11 @@ jobs:
       - name: Check interaction privacy
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: python3 tools/ci/check_interaction_privacy.py
+      - name: Check native prompt migration
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: |
+          python3 -m unittest tools.ci.test_native_prompts
+          python3 -m tools.ci.check_native_prompts
       - name: Check JSON and PHP syntax
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: |

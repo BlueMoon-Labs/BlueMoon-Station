@@ -219,6 +219,8 @@
 	return FALSE
 
 /turf/open/floor/plating/foam/ex_act(severity, target, origin)
+	if(in_virtual_safe_zone(src))
+		return
 	..()
 	ScrapeAway(flags = CHANGETURF_INHERIT_AIR)
 

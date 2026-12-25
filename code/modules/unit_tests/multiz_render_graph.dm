@@ -408,6 +408,81 @@
 	var/atom/movable/screen/render_plane_relay/relay = master?.get_relay_to(world_plate)
 	return relay?.layer
 
+/datum/unit_test/pomoyka_projection_order/Run()
+	var/turf/origin = multiz_test_lower_turf() || run_loc_floor_bottom_left
+	var/obj/effect/projector/pomoyka/scenery = allocate(/obj/effect/projector/pomoyka, origin)
+	var/obj/effect/projector/pomoyka/rain/rain_projector = allocate(/obj/effect/projector/pomoyka/rain, origin)
+	var/offset = GET_Z_PLANE_OFFSET(origin.z)
+	TEST_ASSERT_EQUAL(scenery.projection.plane, GET_NEW_PLANE(PROJECTION_PLANE, offset), "Фон должен попасть на плоскость проекций своего этажа")
+	TEST_ASSERT_EQUAL(rain_projector.projection.plane, GET_NEW_PLANE(AREA_PLANE, offset), "Дождь должен освещаться отдельно от маски фасада")
+	var/datum/plane_master_group/main/group = allocate(/datum/plane_master_group/main, RENDER_GRAPH_TEST_KEY)
+	group.ensure_depth(offset)
+	var/world_plane = GET_NEW_PLANE(RENDER_PLANE_GAME_WORLD, offset)
+	// Декорации и фонари перед фасадом, дождь поверх улицы, освещение поверх всей сцены.
+	var/previous_layer = 0
+	for(var/base_plane in list(WALL_PLANE, PROJECTION_PLANE, ABOVE_WALL_PLANE, GAME_PLANE, AREA_PLANE, LIGHTING_PLANE))
+		var/atom/movable/screen/plane_master/master = group.get_plane(GET_NEW_PLANE(base_plane, offset))
+		var/atom/movable/screen/render_plane_relay/relay = master?.get_relay_to(world_plane)
+		TEST_ASSERT_NOTNULL(relay, "У плоскости [base_plane] нет реле на этаж [offset]")
+		TEST_ASSERT(relay.layer > previous_layer, "Нарушен порядок отрисовки улицы на плоскости [base_plane]")
+		previous_layer = relay.layer
+
+/datum/unit_test/projection_mask_viewers/Run()
+	var/mob/living/carbon/human/viewer = allocate(/mob/living/carbon/human)
+	var/datum/hud/hud = new viewer.hud_type(viewer)
+	viewer.set_hud_used(hud)
+	var/datum/client_interface/holder_viewer/recipient = new
+	recipient.prefs = new /datum/preferences()
+	allocated += recipient.prefs
+	recipient.prefs.visibility_fade = VISIBILITY_FADE_MAX
+	recipient.prefs.visibility_transition = VISIBILITY_TRANSITION_MAX
+	viewer.mock_client = recipient
+	var/atom/movable/screen/plane_master/rendering_plate/visibility/mask = hud.get_plane_master(BLACKNESS_PLANE)
+	mask.refresh_backdrop(viewer)
+	var/atom/movable/screen/render_plane_relay/shadow = mask.get_relay_to(RENDER_PLANE_GAME_WORLD)
+	TEST_ASSERT_NULL(shadow.filters["visibility_projection"], "У зрителя без проекций появилась маска")
+	for(var/projector_type in list(/obj/effect/projector, /obj/effect/projector/head, /obj/effect/projector/skyscraper, /obj/effect/projector/skyscraper/height))
+		var/obj/effect/projector/legacy = allocate(projector_type)
+		legacy.AddProjection(viewer)
+		TEST_ASSERT_EQUAL(legacy.projection.plane, EMISSIVE_BLOCKER_PLANE, "Изменилась плоскость [projector_type]")
+		TEST_ASSERT(legacy.projection in recipient.images, "Зритель не получил [projector_type]")
+		TEST_ASSERT_NULL(shadow.filters["visibility_projection"], "Старая проекция [projector_type] включила маску")
+		if(projector_type == /obj/effect/projector)
+			var/initial_x = legacy.projection.pixel_x
+			var/initial_y = legacy.projection.pixel_y
+			legacy.projection_state = "moving"
+			legacy.UpdateProjection()
+			TEST_ASSERT(legacy.projection in recipient.images, "При запуске поезда зритель потерял проекцию")
+			TEST_ASSERT_EQUAL(legacy.projection.icon_state, "grass_moving", "Поезд не сменил состояние фона")
+			TEST_ASSERT(legacy.projection.pixel_x == initial_x && legacy.projection.pixel_y == initial_y, "При запуске поезда сместился фон")
+		legacy.RemoveProjection(viewer)
+
+	var/obj/effect/projector/pomoyka/rain/rain = allocate(/obj/effect/projector/pomoyka/rain)
+	rain.AddProjection(viewer)
+	TEST_ASSERT_NULL(shadow.filters["visibility_projection"], "Дождь включил маску фона")
+	var/obj/effect/projector/pomoyka/first = allocate(/obj/effect/projector/pomoyka)
+	var/obj/effect/projector/second = allocate(/obj/effect/projector)
+	first.AddProjection(viewer)
+	first.AddProjection(viewer)
+	TEST_ASSERT_NOTNULL(shadow.filters["visibility_projection"], "Первый фон не включил маску")
+	second.AddProjection(viewer)
+	TEST_ASSERT_EQUAL(length(recipient.images), 3, "Повторный показ дублирует изображение")
+	second.projection_plane = PROJECTION_PLANE
+	second.UpdateProjection()
+	first.RemoveProjection(viewer)
+	TEST_ASSERT_NOTNULL(shadow.filters["visibility_projection"], "Второй фон остался без маски")
+	second.on_mob_logout(viewer, recipient)
+	TEST_ASSERT_NULL(shadow.filters["visibility_projection"], "После отключения осталась маска")
+	second.on_mob_login(viewer, recipient)
+	TEST_ASSERT_NOTNULL(shadow.filters["visibility_projection"], "При переподключении не восстановилась маска")
+	qdel(second)
+	TEST_ASSERT_NULL(shadow.filters["visibility_projection"], "После удаления последнего фона осталась маска")
+	TEST_ASSERT_NOTNULL(shadow.filters["visibility_step"], "Удаление фона отключило анимацию видимости")
+	rain.RemoveProjection(viewer)
+	TEST_ASSERT_EQUAL(length(recipient.images), 0, "После снятия проекций остались изображения")
+	viewer.mock_client = null
+	qdel(hud)
+
 // Затемнение следует за глазом и полностью снимается при выборе нулевой интенсивности.
 /datum/unit_test/visibility_fade_follows_eye/Run()
 	if(!SSmapping.max_plane_offset)
@@ -416,8 +491,10 @@
 	var/mob/living/carbon/human/viewer = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
 	var/datum/preferences/prefs = new
 	allocated += prefs
-	viewer.mock_client = new /datum/client_interface()
+	viewer.mock_client = new /datum/client_interface/holder_viewer()
 	viewer.mock_client.prefs = prefs
+	var/obj/effect/projector/pomoyka/scenery = allocate(/obj/effect/projector/pomoyka)
+	scenery.AddProjection(viewer)
 	var/atom/movable/screen/plane_master/rendering_plate/visibility/mask = group.get_plane(BLACKNESS_PLANE)
 	TEST_ASSERT_NOTNULL(mask, "У нулевой плоскости BYOND нет мастера черноты")
 	prefs.visibility_fade = VISIBILITY_FADE_MAX
@@ -426,6 +503,8 @@
 	TEST_ASSERT(viewer.sight & SEE_BLACKNESS, "Движок не рисует скрытые тайлы на нулевой плоскости")
 	TEST_ASSERT_NOTNULL(mask.get_filter("visibility_blur"), "На плоскости BYOND нет размытия")
 	TEST_ASSERT_NOTNULL(mask.get_filter("visibility_alpha"), "Не усилена непрозрачность черноты")
+	var/atom/movable/screen/render_plane_relay/static_shadow = mask.get_relay_to(RENDER_PLANE_GAME_WORLD)
+	TEST_ASSERT_NOTNULL(static_shadow.filters["visibility_projection"], "Затемнение без анимации закрывает фасад")
 	viewer.update_sight()
 	TEST_ASSERT(viewer.sight & SEE_BLACKNESS, "Пересчёт зрения сбросил черноту")
 	viewer.sight |= SEE_MOBS
@@ -449,6 +528,12 @@
 		var/atom/movable/screen/plane_master/chat = group.get_plane(GET_NEW_PLANE(CHAT_PLANE, eye_offset))
 		var/atom/movable/screen/render_plane_relay/chat_relay = chat.get_relay_to(world_plane)
 		TEST_ASSERT(shadow.layer < chat_relay.layer, "Тень закрывает реплики")
+		var/atom/movable/screen/plane_master/projection = group.get_plane(GET_NEW_PLANE(PROJECTION_PLANE, eye_offset))
+		var/atom/movable/screen/render_plane_relay/projection_relay = projection?.get_relay_to(world_plane)
+		TEST_ASSERT_NOTNULL(projection_relay, "Проекции не попали на плиту этажа [eye_offset]")
+		TEST_ASSERT_NOTNULL(shadow.filters["visibility_projection"], "Переход закрывает фасад на этаже [eye_offset]")
+		TEST_ASSERT_EQUAL(projection_relay.render_source, OFFSET_RENDER_TARGET(PROJECTION_RENDER_TARGET, eye_offset), "Маска фасада читает другую плоскость на этаже [eye_offset]")
+		TEST_ASSERT_EQUAL(projection_relay.mouse_opacity, MOUSE_OPACITY_TRANSPARENT, "Проекции перехватывают клики")
 		var/list/problems = group.audit_render_graph()
 		TEST_ASSERT(!length(problems), "Ошибка графа при затемнении границ [problems.Join("\n")]")
 
@@ -465,7 +550,8 @@
 	viewer.forceMove(start)
 	viewer.forceMove(finish)
 	SEND_SIGNAL(viewer, COMSIG_MOB_CLIENT_MOVE, null, NORTH, finish, start, 1, 1)
-	var/image/first_mask = mask.step_mask
+	TEST_ASSERT_EQUAL(length(mask.step_masks), 1, "Шаг у стены не создал одну маску")
+	var/image/visibility_step/first_mask = mask.step_masks[1]
 	TEST_ASSERT_NOTNULL(first_mask, "Шаг у стены не вызвал переход")
 	TEST_ASSERT(length(first_mask.overlays), "Маска шага у стены пуста")
 	TEST_ASSERT_EQUAL(first_mask.plane, VISIBILITY_TRANSITION_PLANE, "Маска шага попала на карту")
@@ -474,36 +560,109 @@
 		if(patch.color == COLOR_BLACK)
 			opened += locate(finish.x + patch.pixel_x / PIXELS, finish.y + patch.pixel_y / PIXELS, finish.z)
 	TEST_ASSERT(length(opened), "За углом не открылись новые тайлы")
+	// Разворачиваемся через 100 мс при выбранных 200 мс, без ожидания реальных тиков.
+	first_mask.started -= 0.1 SECONDS
+	finish.reconsider_lights()
+	TEST_ASSERT(!mask.can_reuse_tiles(viewer, finish), "Пересчёт освещения не сбросил кэш перед разворотом")
 	viewer.forceMove(start)
 	SEND_SIGNAL(viewer, COMSIG_MOB_CLIENT_MOVE, null, SOUTH, start, finish, 1, 1)
-	TEST_ASSERT_EQUAL(mask.step_mask, first_mask, "Для каждого шага создаётся новый объект")
-	TEST_ASSERT_EQUAL(mask.step_mask.loc, start, "После возврата осталась маска прошлого шага")
-	for(var/mutable_appearance/patch as anything in mask.step_mask.overlays)
+	TEST_ASSERT_EQUAL(length(mask.step_masks), 1, "Полный разворот создал лишнюю маску")
+	TEST_ASSERT_EQUAL(mask.step_masks[1], first_mask, "Для каждого шага создаётся новый объект")
+	TEST_ASSERT_EQUAL(first_mask.loc, start, "После возврата осталась маска прошлого шага")
+	for(var/mutable_appearance/patch as anything in first_mask.overlays)
 		if(patch.color != COLOR_BLACK)
+			TEST_ASSERT(patch.alpha == 127 || patch.alpha == 128, "Разворот на середине перехода сбросил прозрачность до [patch.alpha]")
 			opened -= locate(start.x + patch.pixel_x / PIXELS, start.y + patch.pixel_y / PIXELS, start.z)
 	TEST_ASSERT(!length(opened), "Обратный шаг не затемнил открывшиеся тайлы")
-	prefs.visibility_transition = 0
-	mask.refresh_backdrop(viewer)
-	TEST_ASSERT_NULL(mask.step_mask, "Не убрана маска движения")
-	TEST_ASSERT_NULL(mask.last_visible, "Отключённый переход удерживает тайлы")
-	TEST_ASSERT_NULL(mask.last_cell_revisions, "Отключённый переход удерживает ячейки обзора")
 	viewer.forceMove(finish)
 	SEND_SIGNAL(viewer, COMSIG_MOB_CLIENT_MOVE, null, NORTH, finish, start, 1, 1)
-	TEST_ASSERT_NULL(mask.step_mask, "Отключённый переход обрабатывает шаги")
+	TEST_ASSERT(length(first_mask.overlays), "При повторном развороте пропала маска")
+	for(var/mutable_appearance/patch as anything in first_mask.overlays)
+		TEST_ASSERT(patch.alpha == 127 || patch.alpha == 128, "Повторный разворот в том же тике вызвал скачок до [patch.alpha]")
+	prefs.visibility_transition = 0
+	mask.refresh_backdrop(viewer)
+	TEST_ASSERT_NULL(mask.step_masks, "Не убраны маски движения")
+	TEST_ASSERT_NULL(mask.last_visible, "Отключённый переход удерживает тайлы")
+	TEST_ASSERT_NULL(mask.last_cell_revisions, "Отключённый переход удерживает ячейки обзора")
+	viewer.forceMove(start)
+	SEND_SIGNAL(viewer, COMSIG_MOB_CLIENT_MOVE, null, SOUTH, start, finish, 1, 1)
+	TEST_ASSERT_NULL(mask.step_masks, "Отключённый переход обрабатывает шаги")
 	viewer.update_sight()
+	scenery.RemoveProjection(viewer)
 	viewer.mock_client = null
 	TEST_ASSERT(!(viewer.sight & SEE_BLACKNESS), "Чернота вернулась после отключения")
 	TEST_ASSERT_NULL(mask.get_filter("visibility_blur"), "При отключении осталось размытие")
 	TEST_ASSERT_EQUAL(length(mask.relays), 0, "После отключения осталось реле тени")
 
+// Время сдвигаем у масок, чтобы два шага в разных тиках не требовали ожидания в тесте.
+/datum/unit_test/visibility_transition_overlap/Run()
+	var/datum/plane_master_group/main/group = allocate(/datum/plane_master_group/main, RENDER_GRAPH_TEST_KEY)
+	var/atom/movable/screen/plane_master/rendering_plate/visibility/mask = group.get_plane(BLACKNESS_PLANE)
+	mask.transition_level = VISIBILITY_TRANSITION_MAX
+	mask.view_radius_x = 4
+	mask.view_radius_y = 4
+	var/turf/start = get_step(run_loc_floor_bottom_left, NORTHEAST)
+	var/turf/finish = get_step(start, NORTH)
+	var/turf/unchanged = get_step(start, EAST)
+	var/turf/reversed = get_step(finish, EAST)
+	var/turf/behind_door = get_step(reversed, EAST)
+	var/list/previous = list()
+	previous[start] = TRUE
+	previous[finish] = TRUE
+	mask.last_visible = previous.Copy()
+	mask.last_visible[unchanged] = TRUE
+	mask.last_visible[reversed] = TRUE
+	mask.last_visible[behind_door] = TRUE
+	mask.update_masks(null, finish, start, previous)
+	TEST_ASSERT_EQUAL(length(mask.step_masks), 1, "Для первого шага нужна одна маска")
+	var/image/visibility_step/first = mask.step_masks[1]
+	first.started -= 0.1 SECONDS
+	var/deadline = first.started + first.duration
+
+	// Дверь закрылась до шага. Сам шаг не меняет видимость ни одного тайла.
+	previous = mask.last_visible.Copy()
+	previous -= behind_door
+	mask.last_visible = previous.Copy()
+	mask.update_masks(null, start, finish, previous)
+	TEST_ASSERT_EQUAL(length(first.overlays), 2, "При пересчёте нужно убрать только тайл за дверью")
+	TEST_ASSERT_NULL(first.tiles[behind_door], "Маска осталась на закрытом дверью тайле")
+	TEST_ASSERT_EQUAL(first.started + first.duration, deadline, "Шаг без новой разницы продлил затухание")
+
+	// На следующем шаге меняется только часть старой границы.
+	previous = mask.last_visible
+	mask.last_visible = previous.Copy()
+	mask.last_visible -= reversed
+	mask.update_masks(null, finish, start, previous)
+	TEST_ASSERT_EQUAL(length(mask.step_masks), 2, "Новый шаг должен затухать отдельно от прежнего")
+	var/image/visibility_step/second = mask.step_masks[2]
+	TEST_ASSERT_EQUAL(length(first.overlays), 1, "Пересечение осталось на старой маске")
+	TEST_ASSERT_EQUAL(first.tiles[unchanged], 255, "Изменена начальная альфа старого края")
+	TEST_ASSERT_EQUAL(first.started + first.duration, deadline, "Новый шаг отложил исчезновение старого края")
+	TEST_ASSERT_EQUAL(length(second.overlays), 1, "Новая маска захватила старый край")
+	TEST_ASSERT(second.tiles[reversed] == -127 || second.tiles[reversed] == -128, "Частичный разворот сбросил прозрачность")
+
+	first.started -= 0.1 SECONDS
+	second.started -= 0.1 SECONDS
+	mask.update_masks(null, start, finish, mask.last_visible)
+	TEST_ASSERT_NULL(first.tiles, "Старый край пережил исходные 200 мс")
+	TEST_ASSERT(length(second.tiles), "Вместе со старым краем исчез новый")
+	mask.clear_transition(null)
+	TEST_ASSERT_NULL(mask.step_masks, "После очистки остались маски")
+
 /datum/unit_test/visibility_transition_cache
 	var/ride_steps = 0
 	var/turf/ride_origin
+	var/turf/redirect_to
 
 /datum/unit_test/visibility_transition_cache/proc/count_ride(mob/passenger, turf/old_loc)
 	SIGNAL_HANDLER
 	ride_steps++
 	ride_origin = old_loc
+
+/datum/unit_test/visibility_transition_cache/proc/interrupt_ride(turf/trigger, atom/movable/mover)
+	SIGNAL_HANDLER
+	if(istype(mover, /obj/vehicle/ridden/wheelchair))
+		mover.forceMove(redirect_to)
 
 /datum/unit_test/visibility_transition_cache/Run()
 	var/datum/plane_master_group/main/group = allocate(/datum/plane_master_group/main, RENDER_GRAPH_TEST_KEY)
@@ -546,7 +705,7 @@
 	step(seat, NORTH)
 	TEST_ASSERT_EQUAL(viewer.loc, finish, "Коляска не увезла пассажира")
 	TEST_ASSERT_EQUAL(mask.last_origin, finish, "Поездка не обновила кэш пассажира")
-	TEST_ASSERT_NOTNULL(mask.step_mask, "У пассажира не появилась маска у стены")
+	TEST_ASSERT(length(mask.step_masks), "У пассажира не появилась маска у стены")
 	TEST_ASSERT(mask.can_reuse_tiles(viewer, finish), "Свежий кэш не переиспользуется")
 
 	var/far_x = finish.x + 2 * SPATIAL_GRID_CELLSIZE
@@ -573,6 +732,26 @@
 	TEST_ASSERT(!reused_after_light, "Смена освещённости не сбросила кэш")
 	step(seat, EAST)
 	TEST_ASSERT(mask.can_reuse_tiles(viewer, viewer.loc), "После пересчёта света кэш не восстановился")
+
+	// Один и тот же турф проезжаем сначала первой, затем второй половиной диагонали.
+	var/turf/trigger = get_step(finish, NORTH)
+	var/turf/east = get_step(finish, EAST)
+	var/before_interrupt = ride_steps
+	redirect_to = east
+	RegisterSignal(trigger, COMSIG_ATOM_ENTERED, PROC_REF(interrupt_ride))
+	step(seat, NORTHEAST)
+	UnregisterSignal(trigger, COMSIG_ATOM_ENTERED)
+	TEST_ASSERT_EQUAL(viewer.loc, east, "Прерывание первой половины диагонали не увезло пассажира")
+	TEST_ASSERT_EQUAL(ride_origin, finish, "Потеряно начало прерванной первой половины диагонали")
+	TEST_ASSERT_EQUAL(ride_steps, before_interrupt + 1, "Неверное число сигналов при прерывании первой половины диагонали")
+	redirect_to = finish
+	RegisterSignal(trigger, COMSIG_ATOM_ENTERED, PROC_REF(interrupt_ride))
+	step(seat, NORTHWEST)
+	UnregisterSignal(trigger, COMSIG_ATOM_ENTERED)
+	TEST_ASSERT_EQUAL(viewer.loc, finish, "Прерывание второй половины диагонали не увезло пассажира")
+	TEST_ASSERT_EQUAL(ride_origin, east, "Сигнал прерванной диагонали пришёл с промежуточного тайла")
+	TEST_ASSERT_EQUAL(ride_steps, before_interrupt + 2, "Неверное число сигналов при прерывании второй половины диагонали")
+	TEST_ASSERT_EQUAL(mask.last_origin, finish, "После прерванной диагонали не обновился кэш пассажира")
 	viewer.see_in_dark = 2
 	SEND_SIGNAL(viewer, COMSIG_MOB_UPDATE_SIGHT)
 	TEST_ASSERT_NULL(mask.last_visible, "Смена дальности зрения оставила старый кэш")

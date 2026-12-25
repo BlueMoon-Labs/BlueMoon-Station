@@ -357,9 +357,10 @@
 	TEST_ASSERT_NOTNULL(style, "RIG must have a Hardlight style action")
 	var/coverage = rig.body_parts_covered
 	var/protection = rig.clothing_flags
-	field.selected_layers = list(BODY_ZONE_L_ARM, BODY_ZONE_HEAD, "tail")
 	TEST_ASSERT(user.equip_to_slot_if_possible(rig, ITEM_SLOT_OCLOTHING), "RIG must equip")
 	TEST_ASSERT_EQUAL(field.owner, user, "Field action must be granted")
+	TEST_ASSERT(!length(field.selected_layers), "Без настроек RIG не должен включать проекции")
+	field.selected_layers += list(BODY_ZONE_L_ARM, BODY_ZONE_HEAD, "tail")
 	TEST_ASSERT(!field.IsAvailable(TRUE) && !style.IsAvailable(TRUE), "Кнопки должны быть недоступны без шлема")
 	TEST_ASSERT(!user.get_bodypart_effect_params(BODY_ZONE_L_ARM), "Unsealed RIG must not project")
 	var/obj/item/clothing/head/helmet/foreign = allocate(/obj/item/clothing/head/helmet)
@@ -375,7 +376,7 @@
 	TEST_ASSERT(field.Trigger(TRIGGER_RIGHT_CLICK), "Hardlight action must toggle fields without toggling helmet")
 	TEST_ASSERT_EQUAL(user.head, native_head, "Hardlight button must never fold the helmet")
 	TEST_ASSERT(!user.get_bodypart_effect_params(BODY_ZONE_L_ARM), "Disabling fields must clear selected layers")
-	field.selected_layers = list(BODY_ZONE_L_ARM, BODY_ZONE_HEAD, "tail")
+	field.selected_layers += list(BODY_ZONE_L_ARM, BODY_ZONE_HEAD, "tail")
 	field.refresh_hardlight()
 	TEST_ASSERT(field.set_hardlight_style("#aabbcc", /datum/overlay_effect/mod_effect), "Style must apply while sealed")
 	TEST_ASSERT_EQUAL(field.hardlight_effect.color, "#aabbcc", "Color must persist")
@@ -397,14 +398,45 @@
 	qdel(rig)
 	TEST_ASSERT(!user.get_bodypart_effect_params(BODY_ZONE_L_ARM), "Deleting RIG must clear field")
 
+/datum/unit_test/rig_hardlight_preferences/Run()
+	var/datum/preferences/prefs = allocate(/datum/preferences)
+	var/datum/character_setup/setup = allocate(/datum/character_setup, prefs)
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	var/datum/tgui/ui = allocate(/datum/tgui, user, setup, "CharacterSetup")
+	ui.status = UI_INTERACTIVE
+	TEST_ASSERT(!length(prefs.rig_hardlight_layers), "У нового персонажа голограммы выключены")
+	setup.ui_act("toggle_rig_hardlight_layer", list("key" = "unknown"), ui)
+	setup.ui_act("toggle_rig_hardlight_layer", list("key" = "ears"), ui)
+	TEST_ASSERT_EQUAL(length(prefs.rig_hardlight_layers), 1, "Редактор должен принимать только известные проекции")
+	TEST_ASSERT("ears" in prefs.rig_hardlight_layers, "Редактор не сохранил выбор ушей")
+
+	var/obj/item/clothing/suit/space/hardsuit/engine/first = allocate(/obj/item/clothing/suit/space/hardsuit/engine)
+	var/obj/item/clothing/suit/space/hardsuit/engine/second = allocate(/obj/item/clothing/suit/space/hardsuit/engine)
+	var/datum/action/item_action/rig_hardlight/field = locate(/datum/action/item_action/rig_hardlight) in first.actions
+	var/datum/action/item_action/rig_hardlight/other_field = locate(/datum/action/item_action/rig_hardlight) in second.actions
+	TEST_ASSERT(user.equip_to_slot_if_possible(first, ITEM_SLOT_OCLOTHING), "Первый RIG должен надеваться")
+	first.ToggleHelmet(FALSE)
+	// Имитируем вход игрока в уже экипированное тело без живого клиента.
+	field.select_wearer_layers(prefs, prefs.rig_hardlight_layers)
+	field.refresh_hardlight()
+	TEST_ASSERT(user.get_bodypart_effect_params("ears"), "Первый RIG должен применить выбор персонажа")
+	TEST_ASSERT(field.Trigger(TRIGGER_RIGHT_CLICK), "ПКМ должен отключить проекции")
+	TEST_ASSERT("ears" in prefs.rig_hardlight_layers, "Настройка костюма не должна менять предпочтения")
+	other_field.select_wearer_layers(prefs, prefs.rig_hardlight_layers)
+	TEST_ASSERT("ears" in other_field.selected_layers, "Второй экземпляр той же модели должен получить исходный выбор")
+	field.select_wearer_layers(user, list())
+	field.select_wearer_layers(prefs, prefs.rig_hardlight_layers)
+	TEST_ASSERT(!length(field.selected_layers), "После смены владельца первый RIG должен помнить отключённое поле")
+
 /datum/unit_test/clothing_hardlight_cbrn_mopp/Run()
 	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
 	for(var/suit_type in list(/obj/item/clothing/suit/hooded/cbrn, /obj/item/clothing/suit/hooded/cbrn/mopp, /obj/item/clothing/suit/hooded/cbrn/mopp/advance))
 		var/obj/item/clothing/suit/hooded/cbrn/suit = allocate(suit_type)
 		var/datum/action/item_action/rig_hardlight/field = locate(/datum/action/item_action/rig_hardlight) in suit.actions
 		TEST_ASSERT_NOTNULL(field, "All CBRN/MOPP variants must get field action")
-		field.selected_layers = list(BODY_ZONE_L_ARM)
 		TEST_ASSERT(user.equip_to_slot_if_possible(suit, ITEM_SLOT_OCLOTHING), "CBRN/MOPP must equip")
+		TEST_ASSERT(!length(field.selected_layers), "Новый CBRN/MOPP должен начинать без проекций")
+		field.selected_layers += BODY_ZONE_L_ARM
 		TEST_ASSERT(!user.get_bodypart_effect_params(BODY_ZONE_L_ARM), "Open CBRN must not project")
 		suit.ToggleHood()
 		TEST_ASSERT_EQUAL(field.get_sealed_wearer(), user, "Native hood must seal")
@@ -424,9 +456,12 @@
 		suit.ToggleHood()
 		TEST_ASSERT_EQUAL(field.owner, next_user, "Field ownership must transfer")
 		TEST_ASSERT(!user.get_bodypart_effect_params(BODY_ZONE_L_ARM), "Previous wearer must not retain fields")
-		TEST_ASSERT(next_user.get_bodypart_effect_params(BODY_ZONE_L_ARM), "New wearer must receive field on seal")
+		TEST_ASSERT(!next_user.get_bodypart_effect_params(BODY_ZONE_L_ARM), "Новый владелец не наследует проекции предыдущего")
+		field.selected_layers += BODY_ZONE_R_ARM
+		field.refresh_hardlight()
+		TEST_ASSERT(next_user.get_bodypart_effect_params(BODY_ZONE_R_ARM), "Новый владелец может настроить своё поле")
 		suit.forceMove(get_turf(next_user))
-		TEST_ASSERT(!next_user.get_bodypart_effect_params(BODY_ZONE_L_ARM), "Forced movement must clear fields")
+		TEST_ASSERT(!next_user.get_bodypart_effect_params(BODY_ZONE_R_ARM), "Принудительное снятие должно очищать поле")
 
 /datum/unit_test/clothing_hardlight_non_target/Run()
 	var/obj/item/clothing/suit/hooded/coat = allocate(/obj/item/clothing/suit/hooded)
@@ -444,12 +479,13 @@
 	var/obj/item/clothing/suit/space/hardsuit/engine/rig = allocate(/obj/item/clothing/suit/space/hardsuit/engine)
 	var/datum/action/item_action/rig_hardlight/field = locate(/datum/action/item_action/rig_hardlight) in rig.actions
 	TEST_ASSERT_NOTNULL(field, "У RIG должна быть кнопка Hardlight")
-	TEST_ASSERT(!("snout" in field.selected_layers), "Морда не должна быть включена по умолчанию")
-	TEST_ASSERT("tail" in field.selected_layers, "Хвост должен остаться выбранным по умолчанию")
+	TEST_ASSERT(!length(field.selected_layers), "У нового RIG все голограммы выключены")
 	var/original_flags = rig.flags_inv
+	user.dna.features["hardsuit_with_tail"] = TRUE
 	TEST_ASSERT(user.equip_to_slot_if_possible(rig, ITEM_SLOT_OCLOTHING), "RIG должен надеваться")
 	TEST_ASSERT(!user.worn_suit_hides_tail(), "Открытый RIG не должен скрывать хвост")
 	TEST_ASSERT(has_tail_sprite(user), "Обычный хвост должен отрисоваться в открытом RIG")
+	TEST_ASSERT(!has_suit_tail(user), "Открытый RIG не должен дублировать хвост персонажа")
 	TEST_ASSERT(!has_tail_projection(user), "Открытый RIG не должен проецировать хвост")
 
 	var/obj/item/clothing/head/helmet/foreign = allocate(/obj/item/clothing/head/helmet)
@@ -464,7 +500,12 @@
 	rig.ToggleHelmet(FALSE)
 	TEST_ASSERT_EQUAL(field.get_sealed_wearer(), user, "Родной шлем должен герметизировать RIG")
 	TEST_ASSERT(user.worn_suit_hides_tail(), "Закрытый RIG должен применять маскировку хвоста")
-	TEST_ASSERT(has_tail_projection(user), "Анимированный хвост должен проецироваться после герметизации")
+	TEST_ASSERT(!has_tail_projection(user), "Герметизация сама по себе не включает голограмму")
+	TEST_ASSERT(has_suit_tail(user), "Закрытый RIG должен показывать выбранный хвост костюма")
+	field.selected_layers += "tail"
+	field.refresh_hardlight()
+	TEST_ASSERT(has_tail_projection(user), "Анимированный хвост должен проецироваться после выбора")
+	TEST_ASSERT(!has_suit_tail(user), "Голограмма должна заменить хвост костюма")
 	TEST_ASSERT(!user.get_bodypart_effect_params("snout"), "Морда не должна проецироваться автоматически")
 	field.selected_layers += "snout"
 	field.refresh_hardlight()
@@ -479,10 +520,14 @@
 	TEST_ASSERT(has_tail_sprite(user), "При открытии шлема должен восстановиться обычный хвост")
 
 	// Даже при пустом выборе переход между открытым и закрытым RIG обновляет хвост.
-	field.selected_layers = list()
+	field.selected_layers.Cut()
 	rig.ToggleHelmet(FALSE)
 	TEST_ASSERT(!has_tail_projection(user), "Отключённое поле не должно проецировать хвост")
 	TEST_ASSERT(!has_tail_sprite(user), "Закрытый RIG без выбранного хвоста должен скрывать его")
+	TEST_ASSERT(has_suit_tail(user), "При отключении поля должен вернуться хвост костюма")
+	user.dna.features["hardsuit_with_tail"] = FALSE
+	user.update_inv_wear_suit()
+	TEST_ASSERT(!has_suit_tail(user), "Отключённая настройка должна убирать хвост костюма")
 	rig.RemoveHelmet(FALSE)
 	TEST_ASSERT(has_tail_sprite(user), "Открытие RIG без поля должно восстановить хвост")
 	TEST_ASSERT_EQUAL(rig.flags_inv, original_flags, "Флаги скрытия одежды не должны изменяться")
@@ -492,6 +537,24 @@
 	TEST_ASSERT(user.equip_to_slot_if_possible(ordinary_suit, ITEM_SLOT_OCLOTHING), "Обычный скафандр должен надеваться")
 	TEST_ASSERT(user.worn_suit_hides_tail(), "Обычный скафандр сохраняет исходное скрытие хвоста")
 	TEST_ASSERT(!has_tail_sprite(user), "Обычный скафандр должен скрывать хвост")
+	user.dna.features["hardsuit_with_tail"] = TRUE
+	user.update_inv_wear_suit()
+	TEST_ASSERT(has_suit_tail(user), "Хвост должен работать и у скафандра без Hardlight")
+
+	user.dna.features["taur"] = /datum/sprite_accessory/taur/naga::name
+	user.dna.species.mutant_bodyparts["taur"] = user.dna.features["taur"]
+	user.update_inv_wear_suit()
+	TEST_ASSERT(!has_suit_tail(user), "Поверх спрайта скафандра для наги не должен появляться отдельный хвост")
+	ordinary_suit.mutantrace_variation = STYLE_DIGITIGRADE
+	user.update_inv_wear_suit()
+	TEST_ASSERT(has_suit_tail(user), "Без спрайта для наги скафандр должен снова показывать выбранный хвост")
+
+/datum/unit_test/rig_hardlight_tail_visibility/proc/has_suit_tail(mob/living/carbon/human/user)
+	var/mutable_appearance/suit = user.overlays_standing[SUIT_LAYER]
+	for(var/mutable_appearance/part as anything in suit.overlays)
+		if(part.icon_state == user.wear_suit.tail_state)
+			return TRUE
+	return FALSE
 
 /datum/unit_test/rig_hardlight_tail_visibility/proc/has_tail_sprite(mob/living/carbon/human/user, animated = FALSE)
 	var/state_fragment = animated ? "_tailwag_cat_" : "_tail_cat_"

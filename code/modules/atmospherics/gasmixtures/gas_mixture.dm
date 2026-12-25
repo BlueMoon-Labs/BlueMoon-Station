@@ -126,7 +126,7 @@ What are the archived variables for?
 	if(!.)
 		return
 	if(href_list[VV_HK_PARSE_GASSTRING])
-		var/gasstring = input(usr, "Input Gas String (WARNING: Advanced. Don't use this unless you know how these work.", "Gas String Parse") as text|null
+		var/gasstring = tgui_input_text(usr, "Введите строку газовой смеси. ВНИМАНИЕ: используйте только если знаете её формат.", "Разбор газовой смеси", trim_input = FALSE)
 		if(!istext(gasstring))
 			return
 		log_admin("[key_name(usr)] modified gas mixture [REF(src)]: Set to gas string [gasstring].")
@@ -140,10 +140,10 @@ What are the archived variables for?
 		var/list/gases = get_gases()
 		for(var/gas in gases)
 			gases[gas] = get_moles(gas)
-		var/gasid = input(usr, "What kind of gas?", "Set Gas") as null|anything in GLOB.gas_data.ids
+		var/gasid = tgui_input_list(usr, "Выберите газ.", "Настройка газа", GLOB.gas_data.ids)
 		if(!gasid)
 			return
-		var/amount = input(usr, "Input amount", "Set Gas", gases[gasid] || 0) as num|null
+		var/amount = tgui_input_number(usr, "Введите количество.", "Настройка газа", gases[gasid] || 0)
 		if(!isnum(amount))
 			return
 		amount = max(0, amount)
@@ -151,7 +151,7 @@ What are the archived variables for?
 		message_admins("[key_name(usr)] modified gas mixture [REF(src)]: Set gas [gasid] to [amount] moles.")
 		set_moles(gasid, amount)
 	if(href_list[VV_HK_SET_TEMPERATURE])
-		var/temp = input(usr, "Set the temperature of this mixture to?", "Set Temperature", return_temperature()) as num|null
+		var/temp = tgui_input_number(usr, "Задайте температуру смеси.", "Температура", return_temperature())
 		if(!isnum(temp))
 			return
 		temp = max(2.7, temp)
@@ -159,7 +159,7 @@ What are the archived variables for?
 		message_admins("[key_name(usr)] modified gas mixture [REF(src)]: Changed temperature to [temp].")
 		set_temperature(temp)
 	if(href_list[VV_HK_SET_VOLUME])
-		var/volume = input(usr, "Set the volume of this mixture to?", "Set Volume", return_volume()) as num|null
+		var/volume = tgui_input_number(usr, "Задайте объём смеси.", "Объём", return_volume())
 		if(!isnum(volume))
 			return
 		volume = max(0, volume)

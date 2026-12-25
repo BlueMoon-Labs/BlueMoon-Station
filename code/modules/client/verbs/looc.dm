@@ -25,7 +25,7 @@ GLOBAL_VAR_INIT(normal_looc_colour, "#6699CC")
 	if(prefs.tgui_input_verbs)
 		message = tgui_input_text(src, "", "LOOC", "", MAX_MESSAGE_LEN, encode = TRUE)
 	else
-		message = stripped_input(mob, "", "LOOC")
+		message = stripped_input(mob, "", "LOOC", strict_byond = TRUE)
 
 	if(QDELETED(src) || !length(message))
 		return
