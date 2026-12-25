@@ -33,7 +33,8 @@
 	eatverb = pick("bite","chew","choke down","gnaw","swallow","chomp")
 
 /obj/item/reagent_containers/food/snacks/carpmeat/attempt_forcefeed(mob/living/M, mob/living/user)
-	if(..() && parasites && prob(50)) // успешно укусили
+	. = ..()
+	if(. && parasites && prob(50)) // успешно укусили
 		M.ForceContractDisease(new /datum/disease/parasite(), make_copy = FALSE, del_on_fail = TRUE)
 
 /obj/item/reagent_containers/food/snacks/carpmeat/imitation
