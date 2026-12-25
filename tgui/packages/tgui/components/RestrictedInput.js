@@ -4,6 +4,7 @@ import { classes } from 'common/react';
 import { Component, createRef } from 'react';
 
 import { Box } from './Box';
+import { focusInputOnMount } from './Input';
 
 const DEFAULT_MIN = 0;
 const DEFAULT_MAX = 10000;
@@ -120,33 +121,13 @@ export class RestrictedInput extends Component {
     }
     if (this.props.autoFocus || this.props.autoSelect) {
       this.setState({ editing: true }, () => {
-        requestAnimationFrame(() => {
-          const input = this.inputRef.current;
-          if (!input) return;
-          input.focus();
-          if (this.props.autoSelect) {
-            input.select();
-            // Re-select when external forces (BYOND window manager) reset selection
-            const reselect = () => {
-              if (document.activeElement === input
-                  && input.selectionStart === input.selectionEnd
-                  && input.value.length > 0) {
-                input.select();
-              }
-            };
-            const cleanup = () => {
-              document.removeEventListener('selectionchange', reselect);
-              input.removeEventListener('mousedown', cleanup);
-              input.removeEventListener('keydown', cleanup);
-            };
-            document.addEventListener('selectionchange', reselect);
-            input.addEventListener('mousedown', cleanup, { once: true });
-            input.addEventListener('keydown', cleanup, { once: true });
-            setTimeout(cleanup, 1000);
-          }
-        });
+        this.cancelFocus = focusInputOnMount(input, this.props.autoSelect);
       });
     }
+  }
+
+  componentWillUnmount() {
+    this.cancelFocus?.();
   }
 
   shouldComponentUpdate(nextProps, nextState) {
