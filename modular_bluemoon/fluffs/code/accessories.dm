@@ -582,10 +582,16 @@
 	new /obj/item/clothing/mask/gas/syndicate/husky_mask(src)
 
 /obj/item/clothing/ears/earring/melatonin
-	name = "Два небольших стальных кольца с тусклым металлическим блеском. Ничего особенного — просто украшение, которое неплохо смотрится даже на волчьих ушах."
-	desc = "A small earring containing melatonin, used to promote sleep and relaxation."
-	icon_state = "melatonin_earring" //	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/accessories.dmi' для себя, чтобы потом спрайт не искать
+	name = "Silver’s Steel Hoop Earrings"
+	desc = "Два небольших стальных кольца с тусклым металлическим блеском. Ничего особенного — просто украшение, которое неплохо смотрится даже на волчьих ушах."
+	icon_state = "melatonin_earring"
+	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/accessories.dmi'
+
+/obj/item/clothing/ears/earring/melatonin/build_worn_icon(default_layer = 0, default_icon_file = null, isinhands = FALSE, femaleuniform = NO_FEMALE_UNIFORM, override_state, style_flags = NONE, use_mob_overlay_icon = TRUE, alpha_mask)
+	// Ушные слоты по умолчанию используют общий атлас вместо иконки предмета.
+	use_mob_overlay_icon = TRUE
+	return ..()
 
 /obj/item/clothing/wrists/clockwork_watch/melatonin
 	name = "RCM Officer's Mechanical Watch"
