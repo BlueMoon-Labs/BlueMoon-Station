@@ -183,7 +183,19 @@
 	fixture_type = "bulb"
 	sheets_refunded = 1
 
-// the standard tube light fixture
+/particles/maintenance_light_dust
+	width = 64
+	height = 64
+	count = 5
+	spawning = 0.1
+	lifespan = 4 SECONDS
+	fadein = 1 SECONDS
+	fade = 1.5 SECONDS
+	color = "#e2d9be66"
+	position = generator("box", list(-16, -5, 0), list(16, 12, 0))
+	velocity = generator("box", list(-0.18, -0.3, 0), list(0.18, -0.08, 0))
+
+// Обычный светильник с лампой-трубкой.
 /obj/machinery/light
 	name = "light fixture"
 	icon = 'icons/obj/lighting.dmi'
@@ -263,6 +275,8 @@
 	var/power_inputs_seen
 	/// Лампа ждёт в GLOB.deferred_light_power_changes: смена питания области застала полный тик.
 	var/area_power_change_deferred = FALSE
+	var/maintenance_timer_id
+	var/maintenance_base_power
 
 /obj/machinery/light/directional/north //Pixel offsets get overwritten on New()
 	dir = NORTH
@@ -395,6 +409,7 @@
 /obj/machinery/light/Destroy()
 	unpark_flicker()
 	stop_damage_flicker()
+	stop_maintenance_effects()
 	stop_power_loss_sequence()
 	var/area/A = get_area(src)
 	if(A)
@@ -419,6 +434,8 @@
 	if(old_area != new_area)
 		mark_apc_light_cache_dirty(old_area)
 		mark_apc_light_cache_dirty(new_area)
+		sync_maintenance_effects(new_area)
+		refresh_visuals(new_area)
 	if(sync_nightshift_from_current_apc(new_area))
 		update(FALSE, TRUE)
 
@@ -479,7 +496,7 @@
 	return "normal"
 
 /obj/machinery/light/proc/get_overlay_alpha_bucket()
-	if(!(on && status == LIGHT_OK))
+	if(!on || status != LIGHT_OK || !isnull(maintenance_base_power))
 		return 0
 	return clamp(round(clamp(light_power * 250, 30, 200), 5), 0, 255)
 
@@ -513,6 +530,52 @@
 		// спрайта лампы не доезжала, а аллокации платились. Ветка icon_changed выше этим
 		// не болела - update_icon() применяет.
 		update_appearance(UPDATE_OVERLAYS)
+
+#define MAINTENANCE_DIM_POWER 0.08
+
+/obj/machinery/light/proc/restore_maintenance_power()
+	if(isnull(maintenance_base_power))
+		return
+	// Если яркость уже изменил другой эффект, оставляем его значение.
+	if(light_power == maintenance_base_power * MAINTENANCE_DIM_POWER)
+		set_light(l_power = maintenance_base_power)
+	maintenance_base_power = null
+
+/obj/machinery/light/proc/stop_maintenance_effects()
+	if(maintenance_timer_id)
+		deltimer(maintenance_timer_id)
+		maintenance_timer_id = null
+	restore_maintenance_power()
+	if(istype(particles, /particles/maintenance_light_dust))
+		particles = null
+
+/obj/machinery/light/proc/sync_maintenance_effects(area/current_area, try_dim = FALSE)
+	if(!istype(current_area, /area/maintenance) || !isturf(loc) || !on || status != LIGHT_OK || !light_range || emergency_mode || power_loss_stage || fire_mode || current_area.fire || hijacked)
+		if(maintenance_timer_id || istype(particles, /particles/maintenance_light_dust))
+			stop_maintenance_effects()
+		return
+	if(!particles)
+		particles = new /particles/maintenance_light_dust
+	if(maintenance_timer_id)
+		return
+	if(try_dim && !damage_flickering && !flickering && has_z_viewers() && has_power())
+		// Приглушаем свет без переключения питания, износа лампы и звука включения.
+		maintenance_base_power = light_power
+		set_light(l_power = maintenance_base_power * MAINTENANCE_DIM_POWER)
+		refresh_visuals(current_area)
+		maintenance_timer_id = addtimer(CALLBACK(src, PROC_REF(maintenance_light_tick), FALSE), rand(0.2 SECONDS, 0.4 SECONDS), TIMER_STOPPABLE)
+	else
+		maintenance_timer_id = addtimer(CALLBACK(src, PROC_REF(maintenance_light_tick), TRUE), rand(35 SECONDS, 95 SECONDS), TIMER_STOPPABLE)
+
+/obj/machinery/light/proc/maintenance_light_tick(try_dim)
+	maintenance_timer_id = null
+	var/area/current_area = get_base_area(src)
+	if(!isnull(maintenance_base_power))
+		restore_maintenance_power()
+		refresh_visuals(current_area)
+	sync_maintenance_effects(current_area, try_dim)
+
+#undef MAINTENANCE_DIM_POWER
 
 /obj/machinery/light/proc/interpolate_light_value(start_value, end_value, t)
 	if(t <= 0)
@@ -558,8 +621,9 @@
 
 /obj/machinery/light/update_overlays()
 	. = ..()
-	if(on && status == LIGHT_OK)
-		var/overlay_alpha = get_overlay_alpha_bucket()
+	// Во время мигания на плафоне остаётся только спрайт выключенной лампы.
+	var/overlay_alpha = get_overlay_alpha_bucket()
+	if(overlay_alpha)
 		var/mutable_appearance/M = mutable_appearance(overlayicon, base_state)
 		M.alpha = overlay_alpha
 		M.color = last_overlay_color || get_overlay_color(get_base_area(src))
@@ -575,6 +639,8 @@
 // update the icon_state and luminosity of the light depending on its state
 // light_stale - свет сейчас не тот, что лампа показывала бы: переключение засчитывается, как после чужого set_light()
 /obj/machinery/light/proc/update(trigger = TRUE, silent = FALSE, light_stale = FALSE)
+	if(!isnull(maintenance_base_power))
+		restore_maintenance_power()
 	var/area/current_area = get_base_area(src)
 	switch(status)
 		if(LIGHT_BROKEN,LIGHT_BURNED,LIGHT_EMPTY)
@@ -632,6 +698,7 @@
 		set_light(0, l_cone_angle = 0)
 	if(fire_mode)
 		set_emergency_lights()
+	sync_maintenance_effects(current_area)
 	refresh_visuals(current_area)
 
 	active_power_usage = (brightness * 10)
@@ -1226,6 +1293,9 @@ GLOBAL_VAR(parked_flicker_watchdog_id)
 /obj/machinery/light/proc/start_damage_flicker()
 	if(damage_flickering)
 		return
+	if(!isnull(maintenance_base_power))
+		restore_maintenance_power()
+		refresh_visuals(get_base_area(src))
 	damage_flickering = TRUE
 	damage_flicker_base_power = light ? light.light_power : bulb_power
 	damage_flicker_tick()
@@ -1306,6 +1376,7 @@ GLOBAL_VAR(parked_flicker_watchdog_id)
 	if(power_loss_stage)
 		return
 	stop_damage_flicker()
+	stop_maintenance_effects()
 	power_loss_stage = 1
 	// Stage 1: Death flicker - rapid dim/off cycling over 0.5s
 	death_flicker_tick(0)
