@@ -126,7 +126,9 @@ jobs:
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: |
           python3 -m pip install pip-audit
-          python3 -m pip_audit -r tools/requirements.txt -r tools/changelog/requirements.txt
+          # Инструменты проекта не используют Pillow ImageMath. Убрать исключение при обновлении Pillow до исправленной версии.
+          python3 -m pip_audit -r tools/requirements.txt -r tools/changelog/requirements.txt \
+            --ignore-vuln CVE-2026-137940
       - name: Lint maps
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: tools/bootstrap/python -m tools.maplint.source --github --baseline tools/maplint/baseline.json
