@@ -1,6 +1,39 @@
 /////////////////////////////////////////
 //////////Cybernetic Implants////////////
 /////////////////////////////////////////
+/datum/design/superheavy_dash
+	name = "Superheavy Dash Implant"
+	desc = "Короткий рывок для сверхтяжёлого тела. Поставляется в имплантере."
+	id = "superheavy_dash"
+	build_type = PROTOLATHE | MECHFAB
+	build_path = /obj/item/implanter/superheavy_dash
+	materials = list(/datum/material/iron = 6000, /datum/material/titanium = 4000, /datum/material/gold = 2000)
+	construction_time = 10 SECONDS
+	category = list("Implants")
+	departmental_flags = DEPARTMENTAL_FLAG_MEDICAL | DEPARTMENTAL_FLAG_SCIENCE
+
+/datum/design/superheavy_defense
+	name = "Superheavy Defense Implant"
+	desc = "Временное усиление защиты сверхтяжёлого тела. Поставляется в имплантере."
+	id = "superheavy_defense"
+	build_type = PROTOLATHE | MECHFAB
+	build_path = /obj/item/implanter/superheavy_defense
+	materials = list(/datum/material/iron = 6000, /datum/material/titanium = 4000, /datum/material/diamond = 2000)
+	construction_time = 10 SECONDS
+	category = list("Implants")
+	departmental_flags = DEPARTMENTAL_FLAG_MEDICAL | DEPARTMENTAL_FLAG_SCIENCE
+
+/datum/design/superheavy_leap
+	name = "Superheavy Leap Implant"
+	desc = "Короткий прыжок с предупреждением для сверхтяжёлого тела. Поставляется в имплантере."
+	id = "superheavy_leap"
+	build_type = PROTOLATHE | MECHFAB
+	build_path = /obj/item/implanter/superheavy_leap
+	materials = list(/datum/material/iron = 8000, /datum/material/titanium = 6000, /datum/material/gold = 3000)
+	construction_time = 15 SECONDS
+	category = list("Implants")
+	departmental_flags = DEPARTMENTAL_FLAG_MEDICAL | DEPARTMENTAL_FLAG_SCIENCE
+
 /datum/design/ai_link_implant
 	name = "Neural AI Link Implant"
 	id = "ai_link_implant"

@@ -231,6 +231,14 @@
 	time = 80
 	category = CAT_CLOTHING
 
+/datum/crafting_recipe/superheavy_armor_kit
+	name = "Superheavy Armor Expansion Kit"
+	result = /obj/item/armorkit/superheavy
+	reqs = list(/obj/item/stack/sheet/durathread = 8, /obj/item/stack/sheet/plasteel = 5)
+	tools = list(TOOL_WIRECUTTER, TOOL_WRENCH)
+	time = 8 SECONDS
+	category = CAT_CLOTHING
+
 /datum/crafting_recipe/durathread_duffelbag
 	name = "Durathread Dufflebag"
 	result = /obj/item/storage/backpack/duffelbag/durathread

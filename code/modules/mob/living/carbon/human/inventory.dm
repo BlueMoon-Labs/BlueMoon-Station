@@ -228,6 +228,11 @@
 	. = ..()
 	for(var/sloties in get_all_slots() - list(l_store, r_store, s_store))
 		var/obj/item/thing = sloties
+		// Масса не отменяет путы, магботы и тяжёлые предметы в руках.
+		if(mob_weight == MOB_WEIGHT_HEAVY_SUPER && thing?.slowdown > 0 && (thing == wear_suit || thing == head) && istype(thing, /obj/item/clothing))
+			var/obj/item/clothing/armor_piece = thing
+			if(armor_piece.armor && (armor_piece.armor.getRating(MELEE) > 0 || armor_piece.armor.getRating(BULLET) > 0 || armor_piece.armor.getRating(LASER) > 0))
+				continue
 		. += thing?.slowdown
 
 /mob/living/carbon/human/doUnEquip(obj/item/I, force, newloc, no_move, invdrop = TRUE, silent = FALSE)

@@ -73,6 +73,31 @@
 	desc = "Полноценный швейный набор, состоящий из листов дюраткани, ниток, и титановой швейной иглы. Эта вариация предназначена для укрепления нательной одежды."
 	kit_prefix = "durathread"
 
+/obj/item/armorkit/superheavy
+	name = "superheavy armor expansion kit"
+	desc = "Одноразовый комплект расширения верхней брони. Даёт сверхтяжёлому носителю защиту, растущую с размером тела, но не более чем на 15 пунктов. Не изменяет герметичность и не подходит для частей МОДа."
+	icon_state = "superheavy_kit"
+
+/obj/item/armorkit/superheavy/afterattack(obj/item/target, mob/user, proximity_flag, click_parameters)
+	if(!proximity_flag || !user.canUseTopic(target, BE_CLOSE))
+		return
+	if(!istype(target, /obj/item/clothing/suit))
+		return
+	var/obj/item/clothing/suit/suit = target
+	if(!suit.can_be_reinforced || suit.superheavy_expanded || suit.damaged_clothes == CLOTHING_SHREDDED)
+		to_chat(user, span_warning("Этот предмет нельзя расширить."))
+		return
+	if(ismob(suit.loc))
+		to_chat(user, span_warning("Перед расширением положите броню на пол."))
+		return
+	if(suit.armor.getRating(MELEE) <= 0 && suit.armor.getRating(BULLET) <= 0 && suit.armor.getRating(LASER) <= 0)
+		to_chat(user, span_warning("Сначала установите на одежду бронепластины."))
+		return
+	suit.superheavy_expanded = TRUE
+	suit.desc += " Установлен комплект расширения: сверхтяжёлый носитель получает дополнительную защиту, зависящую от размера тела."
+	to_chat(user, span_notice("Вы расширяете [suit] для сверхтяжёлого носителя."))
+	qdel(src)
+
 /obj/item/armorkit/durathread/vest
 	name = "durathread armor kit"
 	desc = "Полноценный швейный набор, состоящий из листов дюраткани, ниток, и титановой швейной иглы. Эта вариация предназначена для укрепления верхней одежды."

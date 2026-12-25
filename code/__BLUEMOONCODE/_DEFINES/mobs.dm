@@ -36,6 +36,17 @@
 /// в /client/Move() и выравнивается уже там, вместе со всем остальным.
 #define MOB_WEIGHT_HEAVY_SUPER_FLOOR 3
 
+// Ограничения усиления и модулей сверхтяжей.
+#define SUPERHEAVY_ARMOR_BONUS 10
+#define SUPERHEAVY_ARMOR_MAX_BONUS 15
+#define SUPERHEAVY_ATTACK_SCALE_MAX 3
+#define SUPERHEAVY_MODULE_COOLDOWN (30 SECONDS)
+#define SUPERHEAVY_LEAP_COOLDOWN (45 SECONDS)
+#define SUPERHEAVY_LEAP_CHARGE (2 SECONDS)
+#define SUPERHEAVY_LEAP_RANGE 4
+#define SUPERHEAVY_DEFENSE_DURATION (5 SECONDS)
+#define SUPERHEAVY_DASH_RANGE 3
+
 //#define NAME_WEIGHT_LIGHT_SUPER_DUPER "супердуперлёгкий" //PLACEHOLDER на случай если кто-то чего-то придумает с этим
 //#define NAME_WEIGHT_LIGHT_SUPER "суперлёгкий" //PLACEHOLDER на случай если кто-то чего-то придумает с этим
 #define NAME_WEIGHT_LIGHT "лёгкий"

@@ -1940,6 +1940,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		return TRUE
 
 /datum/species/proc/harm(mob/living/carbon/human/user, mob/living/carbon/human/target, datum/martial_art/attacker_style, attackchain_flags = NONE)
+	if(!(attackchain_flags & ATTACK_IS_PARRY_COUNTERATTACK) && world.time < user.next_superheavy_unarmed)
+		return FALSE
 	if(!attacker_style && HAS_TRAIT(user, TRAIT_PACIFISM))
 		to_chat(user, "<span class='warning'>You don't want to harm [target]!</span>")
 		return FALSE
@@ -1963,6 +1965,12 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	else
 
 		var/datum/species/attacker_species = user.dna.species // Bluemoon ADD: harm() is dispatched through the target's species.
+		// Урон уже масштабируется ростом ниже; размер замедляет и обычные удары.
+		if(user.mob_weight == MOB_WEIGHT_HEAVY_SUPER && !(attackchain_flags & ATTACK_IS_PARRY_COUNTERATTACK))
+			var/attack_scale = clamp(get_size(user), 1, SUPERHEAVY_ATTACK_SCALE_MAX)
+			if(attack_scale > 1)
+				user.next_superheavy_unarmed = world.time + CLICK_CD_MELEE * attack_scale
+				user.DelayNextAction(CLICK_CD_MELEE * attack_scale)
 		var/atk_verb = attacker_species.attack_verb // Bluemoon EDIT
 		var/can_kick = user.get_num_supporting_limbs() > 0
 		if(atk_verb == ATTACK_EFFECT_KICK && !can_kick)
