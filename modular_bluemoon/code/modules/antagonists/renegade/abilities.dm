@@ -362,29 +362,18 @@
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
 	if(!owner_mob)
 		return
-	var/datum/component/uplink/renegade/system = get_reputation_system()
 	if(active_thermal)
-		active_thermal = FALSE
-		if(system)
-			system.refresh_see_infrared(owner_mob)
-		else
-			owner_mob.see_infrared = prev_see_infrared
+		cleanup_effects(owner_mob)
 		to_chat(owner_mob, span_notice("Тепловое зрение выключено."))
 		return
-	if(system)
-		system.capture_see_infrared_baseline(owner_mob)
-	else
-		prev_see_infrared = owner_mob.see_infrared
-	active_thermal = TRUE
-	if(system)
-		system.refresh_see_infrared(owner_mob)
-	else
-		owner_mob.see_infrared = TRUE
+	apply_passive(owner_mob)
 	to_chat(owner_mob, span_notice("Тепловое зрение включено."))
 
 /datum/action/innate/inteq_renegade_ability/stealth/thermal_vision/cleanup_effects(mob/living/carbon/owner_mob)
 	if(active_thermal)
 		active_thermal = FALSE
+		REMOVE_TRAIT(owner_mob, TRAIT_THERMAL_VISION, REF(src))
+		owner_mob.update_sight()
 		var/datum/component/uplink/renegade/system = get_reputation_system()
 		if(system)
 			system.refresh_see_infrared(owner_mob)
@@ -922,6 +911,8 @@
 		else
 			prev_see_infrared = owner_mob.see_infrared
 		active_thermal = TRUE
+		ADD_TRAIT(owner_mob, TRAIT_THERMAL_VISION, REF(src))
+		owner_mob.update_sight()
 		if(system)
 			system.refresh_see_infrared(owner_mob)
 		else
