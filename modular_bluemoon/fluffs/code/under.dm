@@ -334,8 +334,8 @@
 	unique_reskin = list(
 		"Roselia" = list("icon_state" = "InlaidDataDress_default", "skin" = "default", "active_echo" = TRUE),
 		"Rose-1" = list("icon_state" = "InlaidDataDress_battle", "skin" = "battle", "active_echo" = FALSE),
-		"Rose-4" = list("icon_state" = "InlaidDataDress_lust", "skin" = "lust", "can_adjust" = FALSE, "active_echo" = FALSE),
-		"Protean" = list("icon_state" = "InlaidDataDress_protean", "skin" = "protean", "can_adjust" = TRUE),
+		"Rose-4" = list("icon_state" = "InlaidDataDress_lust", "skin" = "lust", "active_echo" = FALSE),
+		"Protean" = list("icon_state" = "InlaidDataDress_protean", "skin" = "protean", "active_echo" = TRUE),
 	)
 	max_integrity = 380
 	limb_integrity = 60
@@ -356,8 +356,8 @@
 		// "COOLING UNIT" = /obj/item/device/cooler
 	)
 	var/processing_summon_pod = FALSE
-	// Покрытие остальных скинов, пока выбран открытый вариант Rose-4.
-	var/coverage_before_lust
+	// null у закрытого платья. У открытого храним уцелевшие зоны, включая пустую маску NONE.
+	var/closed_coverage
 
 /obj/item/clothing/under/donator/bm/inlaid_data_dress/New()
 	. = ..()
@@ -474,26 +474,36 @@
 	. = ..()
 	// У протея контур уже подогнан под женскую фигуру, маска срезает панели в профиль.
 	fitted = skin == "protean" ? NO_FEMALE_UNIFORM : initial(fitted)
-	if(skin == "lust")
-		if(isnull(coverage_before_lust))
-			coverage_before_lust = body_parts_covered
-		body_parts_covered = NONE
-	else
-		can_adjust = initial(can_adjust)
-		if(!isnull(coverage_before_lust))
-			body_parts_covered = damaged_clothes == CLOTHING_SHREDDED ? NONE : coverage_before_lust
-			coverage_before_lust = null
-	item_state = icon_state
+	can_adjust = skin != "lust" && initial(can_adjust)
+	exposed_genital_layer = skin == "lust" ? GENITALS_EXPOSED_LAYER : null
+	toggle_open_body(skin == "lust")
 	update_echo()
-	var/mob/living/carbon/human/wearer = loc
-	if(istype(wearer) && wearer.w_uniform == src)
-		wearer.update_genitals()
+	refresh_worn_coverage()
 
 /obj/item/clothing/under/donator/bm/inlaid_data_dress/repair(mob/user, params)
 	. = ..()
-	if(skin == "lust")
-		coverage_before_lust = body_parts_covered
+	if(!isnull(closed_coverage))
+		// Родитель уже восстановил зоны с учётом усиления.
+		closed_coverage = body_parts_covered
 		body_parts_covered = NONE
+		return
+	refresh_worn_coverage()
+
+/obj/item/clothing/under/donator/bm/inlaid_data_dress/on_reinforcement(kit_flag, reinforced_to)
+	. = ..()
+	if(!.)
+		return
+	if(!isnull(closed_coverage))
+		// Бронепластины добавляют зоны к прежнему покрытию, в том числе у открытого платья.
+		closed_coverage |= body_parts_covered
+		body_parts_covered = NONE
+		return
+	refresh_worn_coverage()
+
+/obj/item/clothing/under/donator/bm/inlaid_data_dress/proc/refresh_worn_coverage()
+	var/mob/living/carbon/human/wearer = loc
+	if(istype(wearer) && wearer.w_uniform == src)
+		wearer.update_genitals()
 
 /obj/item/clothing/under/donator/bm/inlaid_data_dress/get_genital_mask(organ_slot, source_icon, source_state)
 	if(skin != "lust" || (organ_slot != ORGAN_SLOT_BREASTS && organ_slot != ORGAN_SLOT_BUTT))
@@ -534,8 +544,9 @@
 	return coating
 
 /obj/item/clothing/under/donator/bm/inlaid_data_dress/toggle_jumpsuit_adjust()
-	toggle_open_body(body_parts_covered)
-	return TRUE
+	if(!can_adjust)
+		return FALSE
+	return toggle_open_body(isnull(closed_coverage))
 
 /obj/item/clothing/under/donator/bm/inlaid_data_dress/add_atom_colour(coloration, colour_priority)
 	. = ..()
@@ -549,19 +560,20 @@
 		particle_effect_holder.remove_atom_colour(colour_priority, coloration)
 
 /obj/item/clothing/under/donator/bm/inlaid_data_dress/proc/toggle_open_body(open)
-	if(!can_adjust)
+	// Rose-4 открыт постоянно и использует основной спрайт без суффикса.
+	open = open || skin == "lust"
+	icon_state = "InlaidDataDress_[skin][open && skin != "lust" ? "_open" : ""]"
+	item_state = icon_state
+	if(open == !isnull(closed_coverage))
 		return TRUE
-
-	if(neural_interface)
-		SEND_SIGNAL(neural_interface, COMSIG_NEURAL_INTERFACE_WRITE_DATA, "COVERAGE", open ? "OPEN" : "CLOSED", 10 SECONDS)
 	if(open)
-		icon_state = "InlaidDataDress_[skin]_open"
-		item_state = "InlaidDataDress_[skin]_open"
+		closed_coverage = body_parts_covered
 		body_parts_covered = NONE
 	else
-		icon_state = "InlaidDataDress_[skin]"
-		item_state = "InlaidDataDress_[skin]"
-		body_parts_covered = CHEST|GROIN|LEGS|ARMS
+		body_parts_covered = damaged_clothes == CLOTHING_SHREDDED ? NONE : closed_coverage
+		closed_coverage = null
+	if(neural_interface)
+		SEND_SIGNAL(neural_interface, COMSIG_NEURAL_INTERFACE_WRITE_DATA, "COVERAGE", open ? "OPEN" : "CLOSED", 10 SECONDS)
 	return TRUE
 
 // Клиент проигрывает цикл целиком. Между импульсами силуэт остаётся чётким.

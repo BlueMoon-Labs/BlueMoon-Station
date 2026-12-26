@@ -36,7 +36,7 @@
 	if(!isinhands && mod?.theme?.hide_worn_sprites && !mod.visual_skin && !paint_skin)
 		return mutable_appearance('icons/effects/effects.dmi', "nothing", layer = -default_layer)
 	if(!isinhands && mod?.theme)
-		override_state = mod.theme.resolve_worn_state(src, override_state || item_state || icon_state, loc)
+		override_state = mod.theme.resolve_worn_state(mod, override_state || item_state || icon_state)
 	return ..()
 
 /obj/item/clothing/mod_part/worn_overlays(isinhands = FALSE, icon_file, used_state, style_flags = NONE)

@@ -345,12 +345,12 @@
 
 	paint_only_skins = list("anom_arch_humanoid" = "AA-MOD для гуманоида")
 
-/datum/mod_theme/research/anomalous_archeotech/resolve_worn_state(obj/item/clothing/mod_part/part, worn_state, atom/wearer)
-	var/obj/item/mod/control/pre_equipped/protean/suit = part.mod
-	if(!istype(suit) || !ishuman(wearer))
+/datum/mod_theme/research/anomalous_archeotech/resolve_worn_state(obj/item/mod/control/mod, worn_state)
+	var/obj/item/mod/control/pre_equipped/protean/suit = mod
+	if(!istype(suit) || !ishuman(suit.wearer))
 		return worn_state
 	var/mob/living/carbon/human/protean = suit.get_protean()
-	if(!protean || wearer == protean)
+	if(!protean || suit.wearer == protean)
 		return worn_state
 	switch(worn_state)
 		if("anom_arch-chestplate", "anom_arch-chestplate-sealed", "anom_arch-helmet", "anom_arch-helmet-sealed")

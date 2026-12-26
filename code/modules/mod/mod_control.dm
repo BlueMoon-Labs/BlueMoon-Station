@@ -523,6 +523,9 @@ GLOBAL_LIST_INIT(possible_modsuit_slot, list(ITEM_SLOT_BACK, ITEM_SLOT_BELT))
 /obj/item/mod/control/proc/set_mod_skin(new_skin)
 	if(is_active())
 		CRASH("[src] tried to set skin while active!")
+	// Вариант без собственных флагов меняет только внешний вид и сохраняет защиту темы.
+	if(!(new_skin in theme.skins))
+		return set_visual_skin(new_skin)
 	clear_part_skins()
 	visual_skin = null
 	skin = new_skin
