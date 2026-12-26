@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>С Новым годом, BlueMoon!</title>
+  <link rel="stylesheet" href="__BM_CSS__">
+  <style>@font-face{font-family:BMNewYearPixel;src:url('__BM_FONT__') format('truetype');font-weight:400;font-display:swap;}</style>
+</head>
+<body class="bm-ny-screen">
+  <noscript><style>#bm-ny-scene { opacity: 1; } #bm-ny-start-gate { display: none; }</style></noscript>
+  <main id="bm-ny-scene" aria-label="Новогоднее поздравление">
+    <div id="bm-ny-light-rig" aria-hidden="true"><div class="bm-ny-cord"></div><img id="bm-ny-bulb" alt=""><img id="bm-ny-beam" alt=""></div>
+    <div id="bm-ny-tree" aria-hidden="true"></div>
+    <img id="bm-ny-tree-toy" alt="" aria-hidden="true">
+    <div id="bm-ny-snow" aria-hidden="true"></div>
+    <div id="bm-ny-garland" aria-hidden="true"></div>
+    <div id="bm-ny-gifts" aria-hidden="true"></div>
+    <header class="bm-ny-header">НОВЫЙ ГОД!</header>
+    <div id="bm-ny-start-gate"><button id="bm-ny-start" type="button">Новый год?</button></div>
+    <section class="bm-ny-copy" hidden>
+      <p class="bm-ny-eyebrow">ТАМ, ГДЕ МЫ ВМЕСТЕ</p>
+      <article id="bm-ny-card" role="button" tabindex="0" aria-label="Следующее поздравление">
+        <div class="bm-ny-message"><h1 id="bm-ny-title"></h1><p id="bm-ny-text"></p><div id="bm-ny-stats" hidden></div></div>
+      </article>
+      <div class="bm-ny-navigation"><span id="bm-ny-page"></span></div>
+      <p class="bm-ny-hint">Нажмите на поздравление, чтобы продолжить</p>
+    </section>
+    <section id="bm-ny-admin-scene" aria-label="Поздравления администрации" hidden>
+      <article id="bm-ny-greeting" role="button" tabindex="0" aria-label="Следующее поздравление">
+        <figure id="bm-ny-speaker"><div class="bm-ny-toy"><img id="bm-ny-item" alt=""></div><figcaption id="bm-ny-admin"></figcaption></figure>
+        <p id="bm-ny-greeting-text"></p>
+      </article>
+    </section>
+    <footer class="bm-ny-controls"><a id="bm-ny-skip" href="__BM_CLOSE__">Вернуться в игру · Esc</a></footer>
+  </main>
+  <script type="application/json" id="bm-new-year-screen-data">__BM_DATA__</script>
+  <script src="__BM_JS__" defer></script>
+</body>
+</html>

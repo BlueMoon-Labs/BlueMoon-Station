@@ -1,3 +1,11 @@
+/client/proc/bm_admin_preview_new_year()
+	set name = "НОВГОДНЯЯ ЗАСТАВКА"
+	set desc = "Личный предпросмотр новогоднего поздравления, без запуска для остальных игроков."
+	set category = "Admin.Fun"
+	if(!check_rights(R_FUN))
+		return
+	bm_show_new_year(TRUE)
+
 /client/proc/bm_admin_change_lobby_image()
 	set name = "Лобби: Сменить картинку"
 	set desc = "Загрузить или выбрать новое фоновое изображение для лобби."

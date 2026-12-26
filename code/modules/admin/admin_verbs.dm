@@ -150,6 +150,7 @@ GLOBAL_LIST_INIT(admin_verbs_fun, list(
 	/client/proc/bm_admin_set_lobby_notice,		//BLUEMOON LOBBY
 	/client/proc/bm_admin_set_lobby_video,		//BLUEMOON LOBBY
 	/client/proc/bm_admin_reload_lobby_html,	//BLUEMOON LOBBY
+	/client/proc/bm_admin_preview_new_year,
 	))
 GLOBAL_PROTECT(admin_verbs_fun)
 GLOBAL_LIST_INIT(admin_verbs_spawn, list(/datum/admins/proc/spawn_atom, /datum/admins/proc/podspawn_atom, /datum/admins/proc/spawn_cargo, /datum/admins/proc/spawn_objasmob, /client/proc/respawn_character, /client/proc/spawn_panel_verb, /client/proc/portals_panel))
