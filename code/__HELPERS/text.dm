@@ -151,7 +151,10 @@
 /proc/is_browser_web_link(url)
 	if(!istext(url) || findtextEx(url, "\\") || strip_control_chars(url) != url)
 		return FALSE
-	var/static/regex/web_url = regex("^https?://\[^/?#\\s]+\[^\\s]*$", "i")
+	// strip_control_chars сохраняет табуляцию и переводы строк для многострочного текста.
+	if(findtextEx(url, " ") || findtextEx(url, "\t") || findtextEx(url, "\r") || findtextEx(url, "\n"))
+		return FALSE
+	var/static/regex/web_url = regex(@"^https?://[^/?#\s]+[^\s]*$", "i")
 	return web_url.Find(url) == 1 && web_url.match == url
 
 /// Rebuilds a flat associative list with control characters stripped from every

@@ -173,9 +173,11 @@
 
 /datum/unit_test/floor_replacer_area/Run()
 	// Резервация может наследовать основание космоса. Готовим пригодный для укладки настил.
-	for(var/turf/tile in block(run_loc_floor_bottom_left, run_loc_floor_top_right))
+	var/turf/last_tile = locate(run_loc_floor_bottom_left.x + area_dimension - 1, run_loc_floor_bottom_left.y + area_dimension - 1, run_loc_floor_bottom_left.z)
+	for(var/turf/tile in block(run_loc_floor_bottom_left, last_tile))
 		tile.ChangeTurf(/turf/open/floor/plating)
-	var/turf/center = locate(run_loc_floor_bottom_left.x + 2, run_loc_floor_bottom_left.y + 2, run_loc_floor_bottom_left.z)
+	var/offset = round((area_dimension - 1) / 2)
+	var/turf/center = locate(run_loc_floor_bottom_left.x + offset, run_loc_floor_bottom_left.y + offset, run_loc_floor_bottom_left.z)
 	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human, center)
 	user.see_in_dark = 8
 	var/obj/item/storage/floor_replacer/replacer = allocate(/obj/item/storage/floor_replacer, center)

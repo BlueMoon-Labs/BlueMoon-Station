@@ -293,9 +293,12 @@
 	AI_REVIEW_ASSERT(broadcast.free_pad(first) && broadcast.free_pad(second), "Исправные свободные голопады должны принимать экстренное оповещение.")
 	second.secure = TRUE
 	AI_REVIEW_ASSERT(!broadcast.free_pad(second), "Защищённый голопад не должен перехватываться.")
-	first.masters = list(ai = null)
-	AI_REVIEW_ASSERT(!broadcast.free_pad(first), "Занятый голопад не должен перехватываться чужим оповещением.")
+	var/list/previous_masters = first.masters
+	first.masters = list(ai)
+	var/busy_pad_rejected = !broadcast.free_pad(first)
+	first.masters = previous_masters
 	qdel(broadcast)
+	AI_REVIEW_ASSERT(busy_pad_rejected, "Занятый голопад не должен перехватываться чужим оповещением.")
 
 /** Проверяет, что языки и HUD открываются исследованием, а не доступны ИИ сразу. */
 /datum/unit_test/ai_review_default_sensors

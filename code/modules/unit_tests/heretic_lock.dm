@@ -429,7 +429,13 @@
 	var/obj/machinery/door/airlock/same_label = allocate(/obj/machinery/door/airlock, lock_keeper_turf(2, 4))
 	var/obj/machinery/door/airlock/welded = allocate(/obj/machinery/door/airlock, lock_keeper_turf(3, 0))
 	welded.welded = TRUE
+	// Название зоны входит в подпись. На арене после других тестов могут остаться разные зоны.
+	var/turf/label_tile = get_turf(same_label)
+	var/area/old_area = get_area(label_tile)
+	var/area/exit_area = get_area(far_exit)
+	exit_area.contents.Add(label_tile)
 	var/list/destinations = knowledge.keeper_destinations(user)
+	old_area.contents.Add(label_tile)
 	var/list/doors = list()
 	var/list/labels = list()
 	for(var/label in destinations)

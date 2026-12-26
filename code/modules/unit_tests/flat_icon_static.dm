@@ -143,6 +143,7 @@
 	var/erased = painted.GetPixel(1, 32, "", SOUTH)
 	TEST_ASSERT(!erased || copytext(erased, 8) == "00", "Исходный пиксель должен стать прозрачным даже на вторичном слое")
 	TEST_ASSERT_EQUAL(lowertext(copytext(painted.GetPixel(2, 32, "", SOUTH), 1, 8)), "#ff0000", "Соседний пиксель должен сохраниться")
+	TEST_ASSERT_EQUAL(lowertext(copytext(painted.GetPixel(1, 32, "", WEST), 1, 8)), "#ff0000", "Стирание на юге не должно затрагивать западный ракурс")
 
 /datum/unit_test/appearance_paint_ban_expiry/Run()
 	var/player_ckey = "unitappearancepaintban"

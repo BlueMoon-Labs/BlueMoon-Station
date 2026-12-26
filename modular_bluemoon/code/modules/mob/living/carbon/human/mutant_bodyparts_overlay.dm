@@ -189,7 +189,8 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 		var/list/params = get_bodypart_effect_params(part.body_zone)
 		if(!params)
 			continue
-		for(var/image/limb_icon as anything in part.get_limb_icon())
+		// В списке могут быть пустые слои от get_bodypart_overlay_images().
+		for(var/image/limb_icon in part.get_limb_icon())
 			if(!limb_icon.icon)
 				continue
 			var/mutable_appearance/base = new
