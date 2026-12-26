@@ -112,6 +112,7 @@
 	if(!cached || cached[4] != original.icon)
 		try
 			cached = appearance_paint_render(original, paint, add_pixels)
+			cached[1] = fcopy_rsc(cached[1])
 			icon_cache[key] = cached
 			if(length(icon_cache) > APPEARANCE_PAINT_CACHE_LIMIT)
 				icon_cache.Cut(1, APPEARANCE_PAINT_CACHE_LIMIT / 4 + 1)
@@ -177,7 +178,7 @@
 				frame.AddAlphaMask(erase_mask)
 			var/delay = frame_index <= length(delays) ? delays[frame_index] : null
 			result.Insert(frame, "", dir, frame_index, FALSE, delay = delay)
-	return list(fcopy_rsc(result), left, bottom, original.icon)
+	return list(result, left, bottom, original.icon)
 
 /// Include the tile and the actual native sprite sizes, with room around them for new pixels.
 /proc/appearance_paint_canvas(list/layers)

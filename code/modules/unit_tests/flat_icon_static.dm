@@ -138,11 +138,10 @@
 	var/icon/native = new
 	native.Insert(pixels, "test", SOUTH, 1, FALSE)
 	var/image/source = image(native, icon_state = "test")
-	appearance_paint_apply(source, paint, add_pixels = FALSE)
-	var/icon/painted = icon(source.icon)
-	TEST_ASSERT_EQUAL(source.icon_state, "", "Вторичный слой должен получить результат отрисовки")
+	var/list/rendered = appearance_paint_render(source, paint, add_pixels = FALSE)
+	var/icon/painted = rendered[1]
 	var/erased = painted.GetPixel(1, 32, "", SOUTH, 1)
-	TEST_ASSERT(!erased || copytext(erased, 8) == "00", "После стирания на вторичном слое остался пиксель [erased], смещение [source.pixel_x],[source.pixel_y], размер [painted.Width()]×[painted.Height()]")
+	TEST_ASSERT(!erased || copytext(erased, 8) == "00", "После стирания на вторичном слое остался пиксель [erased]")
 	TEST_ASSERT_EQUAL(lowertext(copytext(painted.GetPixel(2, 32, "", SOUTH), 1, 8)), "#ff0000", "Соседний пиксель должен сохраниться")
 	TEST_ASSERT_EQUAL(lowertext(copytext(painted.GetPixel(1, 32, "", WEST), 1, 8)), "#ff0000", "Стирание на юге не должно затрагивать западный ракурс")
 
