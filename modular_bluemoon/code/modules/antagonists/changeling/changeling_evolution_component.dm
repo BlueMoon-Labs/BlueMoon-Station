@@ -88,14 +88,14 @@
 		return
 	var/mob/living/carbon/attacker_carbon = attacker
 	var/held_index = attacker_carbon.get_held_index_of_item(weapon)
-	retaliate(attacker, find_held_bodypart(attacker_carbon, held_index))
+	INVOKE_ASYNC(src, PROC_REF(retaliate), attacker, find_held_bodypart(attacker_carbon, held_index))
 
 /datum/component/changeling_evolution/proc/on_attack_hand(datum/source, mob/user)
 	SIGNAL_HANDLER
 	if(!can_retaliate(user))
 		return
 	var/mob/living/carbon/attacker_carbon = user
-	retaliate(user, attacker_carbon.get_active_hand())
+	INVOKE_ASYNC(src, PROC_REF(retaliate), user, attacker_carbon.get_active_hand())
 
 /datum/component/changeling_evolution/proc/can_retaliate(mob/living/attacker)
 	var/mob/living/carbon/human/host = parent
@@ -128,6 +128,10 @@
 	return null
 
 /datum/component/changeling_evolution/proc/retaliate(mob/living/carbon/human/attacker, obj/item/bodypart/attacking_part)
+	if(QDELETED(src) || QDELETED(attacker) || !can_retaliate(attacker))
+		return
+	if(attacking_part && (QDELETED(attacking_part) || !(attacking_part in attacker.bodyparts)))
+		attacking_part = null
 	var/list/stage_data = get_stage_data()
 	var/mob/living/carbon/human/host = parent
 	if(stage_data["acid_blood"])

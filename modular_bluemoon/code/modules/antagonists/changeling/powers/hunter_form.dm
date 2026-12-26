@@ -429,7 +429,7 @@
 	. = ..()
 	if(stat == DEAD || !heal_per_second || health >= maxHealth)
 		return
-	var/datum/antagonist/changeling/ling = stored_changeling?.mind?.has_antag_datum(/datum/antagonist/changeling)
+	var/datum/antagonist/changeling/ling = mind?.has_antag_datum(/datum/antagonist/changeling)
 	if(ling?.evolution_fire_blocks_healing(src))
 		return
 	adjustBruteLoss(-heal_per_second * seconds)
@@ -482,6 +482,9 @@
 /datum/action/innate/changeling_hunter_revert/Activate()
 	var/mob/living/simple_animal/hostile/changeling_hunter/hunter = owner
 	if(!istype(hunter) || !hunter.stored_changeling)
+		return FALSE
+	if(hunter.stat == DEAD)
+		to_chat(owner, span_warning("Панцирь мёртв. Человеческое тело вырвется само."))
 		return FALSE
 	if(hunter.stored_changeling.stat == DEAD)
 		to_chat(owner, span_warning("Человеческое тело мертво. Нам некуда возвращаться."))
