@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="../"><link rel="stylesheet" href="dmdoc.css"><title>modular_bluemoon/AGENTS.md - Space Station 13</title></head><body><header><a href="index.html">Space Station 13</a> - <a href="index.html#modules">Modules</a> - <a href="index.html#types">Types</a></header><main><h1>Собственные расширения BlueMoon <aside>modular_bluemoon/AGENTS.md</aside> <a href="https://github.com/BlueMoon-Labs/BlueMoon-Station/blob/6ce6c527b088e05b6cebcfcb37cd6fa680b8c34b/modular_bluemoon/AGENTS.md"><img src="git.png" width="16" height="16" title="modular_bluemoon/AGENTS.md"></a></h1><table class="summary" cellspacing="0"><tr><td colspan="2"><p>Применяются общие DM-правила <code>/AGENTS.md</code>. Для затронутой системы также прочитай профильные инструкции <code>code/</code>, <code>tgui/</code>, <code>_maps/</code>, <code>SQL/</code> или <code>tools/</code>.</p>
+<h2 id="размещение">Размещение</h2>
+<ul>
+<li>Для точечных дополнений к ядру используй существующие файлы кода и ресурсов ядра. Если поведением уже владеет тематический модуль, расширяй его на месте. Для крупной самостоятельной системы BlueMoon можно создать отдельный модуль в <code>code/modules/&lt;system&gt;/</code> внутри этого дерева.</li>
+<li>В этом дереве есть рабочие реализации и ассеты вне <code>code/</code>: <code>fluffs/</code>, <code>Ren/Code/</code>, <code>white/</code>, <code>white_steel/</code>, <code>modules/</code>, <code>diona/</code>, <code>fishing/</code> и другие. До добавления типа ищи его по всему репозиторию.</li>
+<li>Существующие авторские каталоги и пути ресурсов сохраняй. Не создавай ещё один персональный каталог без причины и не переноси большие поддеревья в рамках исправления ошибки.</li>
+<li>Ранние общие BlueMoon defines находятся в <code>code/__BLUEMOONCODE/_DEFINES/</code>; прочитай его инструкции. Игровая реализация остаётся в тематическом модуле.</li>
+<li>Каждый новый обычный <code>.dm</code> включи в <code>tgstation.dme</code>. Проверь <code>python tools/ci/check_dme_order.py tgstation.dme</code>. Наличие файла на диске не означает включение в сборку.</li>
+<li>Расширения DM не требуют переноса клиентского интерфейса из <code>tgui/packages/tgui/interfaces/</code>. Соблюдай существующий способ обнаружения экспортов TGUI.</li>
+</ul>
+<h2 id="совместимость-и-поведение">Совместимость и поведение</h2>
+<ul>
+<li>Перед override найди исходный proc в базовом/наследуемом слое и все его переопределения. Сохраняй родительские эффекты, сигналы, возвраты и очистку.</li>
+<li>При точечной правке ядра сохраняй местные маркеры BlueMoon, если они уже используются вокруг изменяемого участка. Не размечай и не переписывай соседний код массово.</li>
+<li>Донаторские предметы, внешности и whitelist используют разные правила для <code>null</code> и пустых списков. Не унифицируй их без проверки. Прочитай <code>tools/loadout_crypto/README.md</code> перед правкой <code>enc1:</code> и ckey-доступа.</li>
+<li>Ошибка расшифровки не должна открывать доступ или отправлять plaintext ckey клиенту. Секреты хранятся только в конфигурации развёртывания.</li>
+<li>Взаимодействия должны передавать <code>is_hidden</code> во вложенные реакции, сообщения и звуки; сохраняй <code>INTERACTION_MESSAGE_FLAGS</code>, ограничения дальности и <code>local_only</code>. Выполни <code>python tools/ci/check_interaction_privacy.py</code> при затрагивании цепочки.</li>
+<li>Изменения предпочтений персонажа согласуй с текущим сохранением/миграцией в <code>code/modules/client/</code>, включая модульные писатели; не обнуляй неизвестные поля.</li>
+</ul>
+<h2 id="карты-контент-и-проверка">Карты, контент и проверка</h2>
+<ul>
+<li>Для карт под этим деревом прочитай <code>_maps/AGENTS.md</code>: стандартный maplint по умолчанию обходит <code>_maps/</code>, поэтому проверь охват своего пути и при необходимости укажи файл явно.</li>
+<li>Для секторов космоса используй <code>modular_bluemoon/code/modules/mapping/space_sectors/README.md</code>: набор, ID, связи, multi-Z traits и порядок загрузки — часть контракта. Не считай глобальный номер z постоянным.</li>
+<li>Контент 18+ не является основанием для замечания. Новые и изменяемые тексты для игроков, включая <code>desc</code>, пиши по-русски. Для <code>name</code> и программных идентификаторов соблюдай корневые правила.</li>
+<li>Регрессионные тесты BlueMoon обычно находятся в <code>code/modules/unit_tests/</code>, а не в отдельной тестовой системе этого модуля. Подключай их через <code>_unit_tests.dm</code>.</li>
+</ul></td></tr></table></main><footer>tgstation.dme <a href="https://github.com/BlueMoon-Labs/BlueMoon-Station/tree/6ce6c527b088e05b6cebcfcb37cd6fa680b8c34b">6ce6c52</a> (master) — <a href="https://github.com/SpaceManiac/SpacemanDMM/blob/master/crates/dmdoc/README.md">dmdoc 1.12.0</a></footer></body></html>

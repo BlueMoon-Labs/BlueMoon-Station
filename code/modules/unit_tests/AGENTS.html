@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="../../../"><link rel="stylesheet" href="dmdoc.css"><title>code/modules/unit_tests/AGENTS.md - Space Station 13</title></head><body><header><a href="index.html">Space Station 13</a> - <a href="index.html#modules">Modules</a> - <a href="index.html#types">Types</a></header><main><h1>DM unit tests <aside>code/modules/unit_tests/AGENTS.md</aside> <a href="https://github.com/BlueMoon-Labs/BlueMoon-Station/blob/6ce6c527b088e05b6cebcfcb37cd6fa680b8c34b/code/modules/unit_tests/AGENTS.md"><img src="git.png" width="16" height="16" title="code/modules/unit_tests/AGENTS.md"></a></h1><table class="summary" cellspacing="0"><tr><td colspan="2"><p>Дополняет <code>/AGENTS.md</code> и <code>/code/AGENTS.md</code>. API описан в <code>README.md</code>, но команды запуска и профили проверяй по <code>tools/build/README.md</code> и <code>tools/build/build.js</code>.</p>
+<ul>
+<li>Тест — <code>/datum/unit_test/&lt;name&gt;/Run()</code>. Используй существующие <code>TEST_ASSERT*</code>, <code>TEST_FAIL</code> и <code>allocate()</code>; выделенные через <code>allocate()</code> объекты убирает framework. Прочие таймеры/регистрации/ресурсы должны корректно освобождаться.</li>
+<li>Новый тестовый <code>.dm</code> подключается в <code>_unit_tests.dm</code> в предусмотренном условном блоке, по алфавиту. Не добавляй второе прямое включение того же файла в DME.</li>
+<li>Тест должен проверять наблюдаемую регрессию: реальный тип и последовательность действий, которая раньше ломалась. Не переписывай алгоритм реализации в тесте и не меняй игровую логику специально ради успешной проверки.</li>
+<li>Запускай подходящие существующие проверки. CI-тесты можно добавлять и изменять, остальные юнит-тесты создавай только по явному запросу пользователя. Исправляй устаревшее ожидание падающего теста, если оно противоречит согласованному поведению. Сохраняй проверку регрессии.</li>
+<li>Не завязывай тест на случайный <code>prob()</code>, порядок типов, живых игроков, сетевой сервис или production-конфигурацию. Изменённые глобальные значения, конфиги и состояние мира восстанавливай.</li>
+<li>Для теста, которому нужна станция с оборудованием/руинами, задай <code>requires_full_map = TRUE</code>. Обычный тест должен работать с профилем <code>hermetic</code> без производственной карты.</li>
+<li>Не сохраняй <code>TEST_FOCUS</code> и включённые локальные debug defines. Для выбора тестов используй <code>--test-list</code> с путями по одному на строку.</li>
+</ul>
+<h2 id="профили-и-запуск">Профили и запуск</h2>
+<p>Для локальной проверки используй <code>dm-test-run --prebuilt</code> только с уже имеющейся актуальной тестовой сборкой нужного профиля и набора defines. Этот флаг пропускает сборку и не проверяет актуальность исходников. Если подходящей сборки нет, проверь регистрацию, типы и сценарий статически и сообщи о пропуске прогона. Не копируй и не переименовывай обычный <code>tgstation.dmb</code>.</p>
+<p>При разрешённом запуске BYOND используй подходящую команду из корня проекта.</p>
+<pre><code class="language-text">tools/build/build dm-test-run --prebuilt --unit-test-profile=hermetic --test-list=&lt;file&gt;
+tools/build/build dm-test-run --prebuilt --unit-test-profile=full-map --maps=metastation
+</code></pre>
+<p>На Windows используй <code>tools\build\build.bat</code> с теми же аргументами.</p>
+<ul>
+<li><code>dm-test</code>, <code>dm-test-build</code> и <code>dm-test-run</code> без <code>--prebuilt</code> могут создавать <code>tgstation.test.*</code>. Не используй их для самостоятельной локальной проверки изменений.</li>
+<li>Не передавай <code>-DLOWMEMORYMODE</code> в тесты или CI. Профиль <code>hermetic</code> сам включает <code>LOWMEMORYMODE</code> и облегчённый CentCom. <code>full-map</code> запускает тесты с требованием реальной карты, профиль по умолчанию <code>all</code> выполняет весь набор на производственной карте.</li>
+<li><code>--shards</code>, <code>--shard-group</code>, <code>--world-timeout</code> и <code>--retry-failed</code> позволяют повторить CI. Прохождение после retry означает нестабильный тест; укажи это в результате.</li>
+<li>Логи находятся в <code>data/logs/ci*</code>; временные test lists и длительности не являются игровыми исходниками.</li>
+</ul></td></tr></table></main><footer>tgstation.dme <a href="https://github.com/BlueMoon-Labs/BlueMoon-Station/tree/6ce6c527b088e05b6cebcfcb37cd6fa680b8c34b">6ce6c52</a> (master) — <a href="https://github.com/SpaceManiac/SpacemanDMM/blob/master/crates/dmdoc/README.md">dmdoc 1.12.0</a></footer></body></html>

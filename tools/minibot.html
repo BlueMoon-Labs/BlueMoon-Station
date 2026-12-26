@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="../"><link rel="stylesheet" href="dmdoc.css"><title>tools/minibot/README.md - Space Station 13</title></head><body><header><a href="index.html">Space Station 13</a> - <a href="index.html#modules">Modules</a> - <a href="index.html#types">Types</a></header><main><h1>Протокол уведомлений Minibot <aside>tools/minibot/README.md</aside> <a href="https://github.com/BlueMoon-Labs/BlueMoon-Station/blob/6ce6c527b088e05b6cebcfcb37cd6fa680b8c34b/tools/minibot/README.md"><img src="git.png" width="16" height="16" title="tools/minibot/README.md"></a></h1><table class="summary" cellspacing="0"><tr><td colspan="2"><p>Обе копии в <code>bot/</code> и <code>tools/minibot/</code> используют одинаковый протокол уведомлений.
+Обновляйте отправителя и бота одновременно: сообщения старого формата <code>pickle</code>
+больше не принимаются.</p>
+<p>Обработчик принимает подключения только на <code>127.0.0.1:45678</code>. Передавайте один
+JSON-объект в UTF-8 с переводом строки в конце. Пример:</p>
+<pre><code class="language-json">{&quot;ip&quot;:&quot;#admin&quot;,&quot;data&quot;:[&quot;Объявление сервера&quot;]}
+</code></pre>
+<p>Размер сообщения ограничен 4096 байтами, время получения — двумя секундами.
+Адресат и текст проверяются для защиты от внедрения IRC-команд. Проверить обе
+копии можно командой <code>python tools/minibot/test_nudge.py</code> из корня репозитория.</p></td></tr></table></main><footer>tgstation.dme <a href="https://github.com/BlueMoon-Labs/BlueMoon-Station/tree/6ce6c527b088e05b6cebcfcb37cd6fa680b8c34b">6ce6c52</a> (master) — <a href="https://github.com/SpaceManiac/SpacemanDMM/blob/master/crates/dmdoc/README.md">dmdoc 1.12.0</a></footer></body></html>

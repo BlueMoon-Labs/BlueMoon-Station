@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="../"><link rel="stylesheet" href="dmdoc.css"><title>tools/WebhookProcessor/README.md - Space Station 13</title></head><body><header><a href="index.html">Space Station 13</a> - <a href="index.html#modules">Modules</a> - <a href="index.html#types">Types</a></header><main><h1>GitHub webhook processor <aside>tools/WebhookProcessor/README.md</aside> <a href="https://github.com/BlueMoon-Labs/BlueMoon-Station/blob/6ce6c527b088e05b6cebcfcb37cd6fa680b8c34b/tools/WebhookProcessor/README.md"><img src="git.png" width="16" height="16" title="tools/WebhookProcessor/README.md"></a></h1><table class="summary" cellspacing="0"><tr><td colspan="2"><p>Configure a unique <code>$hookSecret</code> and a GitHub API token in <code>secret.php</code>. The
+committed values are examples and the handler refuses the example hook secret.
+Keep the deployment's <code>secret.php</code> outside public source distribution.</p>
+<p>Configure GitHub to sign deliveries with <code>X-Hub-Signature-256</code> (HMAC-SHA-256).
+The legacy <code>X-Hub-Signature</code> (HMAC-SHA-1) remains supported for existing hooks
+when the SHA-256 header is absent. An invalid SHA-256 header is always rejected,
+even if a valid legacy header is also present. The handler accepts only POST
+requests, authenticates the raw body, and limits it to GitHub's 25 MiB maximum.
+JSON objects and GitHub's form-encoded <code>payload</code> format are supported.</p>
+<p>The API token is sent only to <code>https://api.github.com</code>, with redirects disabled.
+Diffs are fetched with the configured API token from the validated GitHub API
+endpoint. The entry point contains its security helpers, so legacy self-update
+installs everything it needs alongside the existing <code>secret.php</code>. If live tracking is
+enabled, only a merged PR against <code>$tracked_branch</code> in <code>$repoOwnerAndName</code> can
+trigger an update. All repositories sharing the hook secret are still eligible
+for announcements according to the configured filters.</p>
+<p>Run the security regression checks with:</p>
+<pre><code class="language-sh">php tools/WebhookProcessor/test_security.php
+python3 tools/WebhookProcessor/test_webhook.py
+</code></pre>
+<p>The integration tests start temporary local servers with test credentials and
+never call the GitHub or Discord APIs. Set <code>PHP_EXE</code> if PHP is not on <code>PATH</code>.</p></td></tr></table></main><footer>tgstation.dme <a href="https://github.com/BlueMoon-Labs/BlueMoon-Station/tree/6ce6c527b088e05b6cebcfcb37cd6fa680b8c34b">6ce6c52</a> (master) — <a href="https://github.com/SpaceManiac/SpacemanDMM/blob/master/crates/dmdoc/README.md">dmdoc 1.12.0</a></footer></body></html>

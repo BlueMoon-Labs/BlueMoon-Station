@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="../"><link rel="stylesheet" href="dmdoc.css"><title>tools/LinuxOneShot/README.md - Space Station 13</title></head><body><header><a href="index.html">Space Station 13</a> - <a href="index.html#modules">Modules</a> - <a href="index.html#types">Types</a></header><main><h1>tools/LinuxOneShot/README.md <a href="https://github.com/BlueMoon-Labs/BlueMoon-Station/blob/6ce6c527b088e05b6cebcfcb37cd6fa680b8c34b/tools/LinuxOneShot/README.md"><img src="git.png" width="16" height="16" title="tools/LinuxOneShot/README.md"></a></h1><table class="summary" cellspacing="0"><tr><td colspan="2"><p>This is @Cyberboss rage code</p>
+<p>The goal is a one stop solution for hosting /tg/station on linux via Docker. Will not work with Docker on Windows.</p>
+<p>This requires Docker with the <code>docker-compose</code> command to be installed on your system. See ubuntu instructions <a href="https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository">here</a>. If you fail to find the <code>docker-ce</code> package refer to <a href="https://unix.stackexchange.com/a/363058">this StackOverflow answer</a>.</p>
+<p>Some basic configuration options in <code>docker-compose.yml</code> before starting:</p>
+<ul>
+<li>Change TGS_ADMIN_CKEY to your ckey so you may have initial control over the server.</li>
+<li>TGS_SCHEMA_MAJOR_VERSION and TGS_SCHEMA_MINOR_VERSION are fallback values for
+older schemas without an initial revision row. Current BlueMoon schemas seed
+version 5.14 themselves. Existing databases require their actual migrations.</li>
+<li>Copy <code>.env.example</code> to <code>.env</code> and set <code>MYSQL_ROOT_PASSWORD</code> to a private random
+hexadecimal password (for example, <code>python3 -c &quot;import secrets; print(secrets.token_hex(32))&quot;</code>).
+Compose requires this value and uses it consistently for MariaDB and TGS.
+The <code>.env</code> file is ignored by Git. For an existing database, use its current
+password: changing this environment variable does not rotate stored credentials.</li>
+<li>Set <code>TGS_ADMIN_PASSWORD</code> in <code>.env</code> to a different private password of at least
+15 characters. SetupProgram replaces TGS's factory password before creating
+an instance and uses the configured password on later connections. For an
+existing installation with a factory password, supply a new private password:
+Rebuild the setup image with <code>docker-compose build setup</code> before running
+<code>docker-compose up setup</code>, so SetupProgram replaces the factory password.
+If you already use a custom
+password of at least 15 characters, supply that password. If your custom
+password is shorter, change it through TGS first, then put the new value in <code>.env</code>.</li>
+<li>Change TGS_BYOND to set the initial BYOND version.</li>
+<li>Ports are mapped in the form <code>&lt;external&gt;:&lt;internal&gt;</code> NEVER change the internal port. If you want to prevent a service from being exposed, delete/comment out the entire line.
+<ul>
+<li>The first (3306) is bound to localhost for MariaDB administration.</li>
+<li>The second (1337) is the exposed DreamDaemon port</li>
+<li>The third (5000) is bound to localhost for the TGS API. Use an HTTPS reverse
+proxy if remote administration is required.</li>
+</ul>
+</li>
+<li>Change TGS_REPO to set the repository used. Note, this must be a /tg/ derivative from at least 2019 that implements the latest TGS <a href="https://github.com/tgstation/tgstation-server#integrating">DreamMaker API</a>. Repositories that follow tgstation/tgstation will have this automatically. It also must contain a prefixed SQL schema setup file.</li>
+</ul>
+<p>The TGS service includes <code>SYS_PTRACE</code> so <code>gcore</code> can attach to DreamDaemon for
+watchdog dumps. Existing containers must be recreated to gain the capability:
+<code>docker compose up -d --no-deps --force-recreate tgs</code> (this interrupts the game).
+See <a href="../../docs/server-recovery.md">dump troubleshooting</a> if attachment still fails.</p>
+<p>To launch, change to this directory and run <code>docker-compose up</code>. The initial setup will take a long time. If that fails, Ctrl+C out, run <code>docker-compose down</code>, remove <code>./TGS_Instances</code> and <code>./Database</code>, and try again. Once setup is complete, you can either leave the terminal running, or <code>Ctrl+C</code> out (this will stop DreamDaemon) and run <code>docker-compose -d</code> to run it in the background.</p>
+<p>What it does:</p>
+<ul>
+<li>Starts mariadb with the data files in <code>./Database</code> on localhost port 3306</li>
+<li>Installs and starts Tgs4 (using latest stable docker tag, no HTTPS) on localhost port 5000. Configuration in <code>./TGS_Config</code>, logs in <code>./TGS_Logs</code>.</li>
+<li>Configures a TGS instance for tgstation in <code>./TGS_Instances</code> (SetupProgram)
+<ul>
+<li>The instance is configured to autostart</li>
+<li>Repo is cloned from the origin specified in the <code>docker-compose.yml</code></li>
+<li>BYOND version is set to the latest one specified in the <code>docker-compose.yml</code></li>
+<li>A script will be run to setup dependencies. This does the following every time the game is built:
+<ul>
+<li>Reads dependency information from <code>dependencies.sh</code> in the root of the repository</li>
+<li>Installs the following necessary packages into the TGS image
+<ul>
+<li>Rust/cargo</li>
+<li>git</li>
+<li>cmake</li>
+<li>grep</li>
+<li>g++-6</li>
+<li>g++-6-multilib</li>
+<li>mysql-client</li>
+<li>libmariadb-dev:i386</li>
+<li>libssl-dev:i386</li>
+</ul>
+</li>
+<li>Builds rust-g in <code>./TGS_Instances/main/Configuration/EventScripts/rust-g</code> and copies the artifact to the game directory.</li>
+<li>Builds BSQL in <code>./TGS_Instances/main/Configuration/EventScripts/BSQL</code> and copies the artifact to the game directory.</li>
+<li>Sets up <code>./TGS_Instances/main/Configuration/GameStaticFiles/config</code> with the initial repository config.</li>
+<li>Sets up <code>./TGS_Instances/main/Configuration/GameStaticFiles/data</code>.</li>
+<li>If it doesn't exist, create the <code>ss13_db</code> database on the mariadb server and populate it with the repository's.</li>
+</ul>
+</li>
+<li>Start DreamDaemon and configure it to autostart and keep it running via TGS.</li>
+<li>Updates will be pulled from the default repository branch and deployed every hour</li>
+</ul>
+</li>
+</ul>
+<p>What it DOESN'T do:</p>
+<ul>
+<li>Configure sane MariaDB security</li>
+<li>TGS Test merging</li>
+<li>TGS Chat bots</li>
+<li>Handle updating BYOND versions</li>
+<li>Handle updating the database schema</li>
+<li>Manage additional TGS users or permissions</li>
+<li>Provide HTTPS for TGS</li>
+<li>Expose the DB to the internet UNLESS you have port 3306 forwarded for some ungodly reason</li>
+<li>Port forward or setup firewall rules for DreamDaemon or TGS</li>
+<li>Notify you of TGS errors past initial setup</li>
+<li>Keep MariaDB logs</li>
+<li>Backup ANYTHING</li>
+<li>Pretend like it's a long term solution</li>
+</ul>
+<p>This is enough to host a production level server !!!IN THEORY!!! This script guarantees nothing and comes with no warranty</p>
+<p>You can change the TGS_BYOND and TGS_REPO variables when setting up the first time. But further configuration must be done with TGS itself.</p>
+<p>You can connect to TGS with <a href="https://github.com/tgstation/Tgstation.Server.ControlPanel/releases">Tgstation.Server.ControlPanel</a> (Binaries provided for windows, must be compiled manually on Linux).</p>
+<ul>
+<li>Connect to <code>http://localhost:5000</code>. Use plain HTTP only for this local endpoint,
+log in as <code>admin</code>, and use the <code>TGS_ADMIN_PASSWORD</code> configured in <code>.env</code>.</li>
+</ul>
+<p>You should learn how to manually setup TGS if you truly want control over what your server does.</p>
+<p>You have been warned.</p>
+<p>SetupProgram now targets .NET 10 LTS. Its Docker image uses the corresponding
+supported SDK. Its legacy TGS client uses patched Newtonsoft.Json; the framework
+provides System.Text.Encodings.Web instead of the vulnerable legacy package. Check these
+with <code>dotnet list SetupProgram/SetupProgram.csproj package --vulnerable --include-transitive</code>.
+The precompile script disables command tracing, passes database passwords through
+the MySQL process environment, and restricts the generated database config to its owner.
+For an older deployment, stop builds before replacing the active instance's
+<code>Configuration/EventScripts/PreCompile.sh</code> through TGS configuration management
+with this repository's <code>SetupProgram/PreCompile.sh</code>. Updating the checkout alone
+does not replace the installed event script. Rerunning SetupProgram also leaves
+the script unchanged when an instance already exists. Then rotate any database
+password recorded in previous deployment logs. Check the <code>$include</code> directives in
+the active instance's <code>Configuration/GameStaticFiles/config/config.txt</code> to find
+the database config actually loaded by the game. This repository includes
+<code>entries/dbconfig.txt</code>, so its active path is
+<code>Configuration/GameStaticFiles/config/entries/dbconfig.txt</code>. Before editing that
+file, set its permissions to <code>0600</code> with <code>chmod 600 &lt;path-to-active-dbconfig.txt&gt;</code>.
+In that active <code>entries/dbconfig.txt</code>, uncomment <code>SQL_ENABLED</code> and set
+<code>ADDRESS mariadb</code>, <code>PORT 3306</code>, <code>FEEDBACK_DATABASE ss13_db</code>,
+<code>FEEDBACK_LOGIN root</code>, and <code>FEEDBACK_TABLEPREFIX SS13_</code> for the bundled database.
+Set <code>FEEDBACK_PASSWORD</code> to the rotated <code>MYSQL_ROOT_PASSWORD</code> from <code>.env</code>;
+preserve any other credentials your deployment needs. Use the actual host,
+database, user and table prefix if you customized them. <code>PreCompile.sh</code> writes
+<code>entries/dbconfig.txt</code> for new BlueMoon installations. Older installed copies may
+still write the unused <code>config/dbconfig.txt</code>; copy those settings into the active
+<code>entries/dbconfig.txt</code> and update the installed script.
+Then recreate TGS with <code>docker-compose up -d --force-recreate tgs</code>
+to load the new database credentials from <code>.env</code> before resuming builds. A plain
+container restart does not update its environment.
+After a Release build, run <code>python3 tools/LinuxOneShot/test_security.py</code> from the
+repository root to check credential validation without contacting TGS. Set
+<code>DOTNET_EXE</code> if the .NET executable is not on <code>PATH</code>.</p></td></tr></table></main><footer>tgstation.dme <a href="https://github.com/BlueMoon-Labs/BlueMoon-Station/tree/6ce6c527b088e05b6cebcfcb37cd6fa680b8c34b">6ce6c52</a> (master) — <a href="https://github.com/SpaceManiac/SpacemanDMM/blob/master/crates/dmdoc/README.md">dmdoc 1.12.0</a></footer></body></html>

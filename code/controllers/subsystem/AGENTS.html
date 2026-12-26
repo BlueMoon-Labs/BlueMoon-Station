@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="../../../"><link rel="stylesheet" href="dmdoc.css"><title>code/controllers/subsystem/AGENTS.md - Space Station 13</title></head><body><header><a href="index.html">Space Station 13</a> - <a href="index.html#modules">Modules</a> - <a href="index.html#types">Types</a></header><main><h1>Подсистемы StonedMC <aside>code/controllers/subsystem/AGENTS.md</aside> <a href="https://github.com/BlueMoon-Labs/BlueMoon-Station/blob/6ce6c527b088e05b6cebcfcb37cd6fa680b8c34b/code/controllers/subsystem/AGENTS.md"><img src="git.png" width="16" height="16" title="code/controllers/subsystem/AGENTS.md"></a></h1><table class="summary" cellspacing="0"><tr><td colspan="2"><p>Дополняет <code>/AGENTS.md</code> и <code>/code/AGENTS.md</code>. Эти же принципы применяй к подсистемам, объявленным в модульных каталогах.</p>
+<h2 id="контракт-планировщика">Контракт планировщика</h2>
+<ul>
+<li>Объявляй подсистему через <code>SUBSYSTEM_DEF(name)</code>, опираясь на существующую похожую подсистему. Флаги, приоритеты и init order проверяй в <code>code/__DEFINES/</code> и базовом <code>/datum/controller/subsystem</code>.</li>
+<li>Осознанно выбирай <code>SS_NO_INIT</code>, <code>SS_NO_FIRE</code>, <code>SS_BACKGROUND</code>, <code>SS_KEEP_TIMING</code>, <code>wait</code>, <code>init_order</code> и другие поля. Флаг может менять не только частоту работы, но и порядок готовности зависимостей.</li>
+<li>Длительные проходы в <code>fire()</code> должны уступать бюджет через <code>MC_TICK_CHECK</code>. Сохраняй очередь/позицию между <code>fire(resumed)</code> и следующим вызовом, не начинай весь проход заново после yield.</li>
+<li>При копировании processing-списка делай это только в начале нового прохода. Проверь удаление объекта и изменение исходного списка во время обработки. Пример актуального шаблона — <code>machines.dm</code>.</li>
+<li><code>process(delta_time)</code> должен сохранять скорость механики при изменении частоты вызовов. Проверь единицы параметра у фактического вызывающего кода; не умножай без проверки уже нормализованное значение.</li>
+<li>Не добавляй обход <code>world</code> или всех мобов в каждый тик, если есть индекс, список регистрации, событие или подходящая подсистема.</li>
+<li>Отсутствие полезной работы должно по возможности останавливать обработку до события пробуждения. При оптимизации сна оборудования проверь питание, аварии, пробуждение и удаление.</li>
+</ul>
+<h2 id="ресурсы-и-отказоустойчивость">Ресурсы и отказоустойчивость</h2>
+<ul>
+<li>Участник processing-списка обязан сниматься с него при удалении. Индексы, очереди и кэши не должны удерживать уничтоженные объекты.</li>
+<li>Сохраняй <code>Initialize</code>, <code>Recover</code>, <code>Shutdown</code> и возврат родителя согласно контракту конкретной подсистемы; при восстановлении не дублируй таймеры и регистрации.</li>
+<li>В <code>dbcore</code> сохраняй backoff и сброс состояния после успешного соединения. Не делай синхронную попытку соединения на каждый игровой запрос при отказе БД.</li>
+<li>В <code>garbage</code> не подменяй освобождение ссылки агрессивным hard delete. Изучи замеры, специальные GC hints и тесты; диагностический поиск ссылок может блокировать мир.</li>
+<li>Не сохраняй производственные изменения <code>wait</code>, tick budget или debug/профилировочных флагов как побочный результат локального эксперимента.</li>
+</ul>
+<h2 id="подтверждение">Подтверждение</h2>
+<p>Проверь старт, повторный проход после yield, исчезновение участника, пустую очередь и восстановление. Для изменений производительности сравни один сценарий и одинаковые настройки до/после; не заявляй ускорение только по уменьшению числа строк. Связанные DM-тесты и реальная карта нужны согласно области изменения и доступным разрешениям.</p></td></tr></table></main><footer>tgstation.dme <a href="https://github.com/BlueMoon-Labs/BlueMoon-Station/tree/6ce6c527b088e05b6cebcfcb37cd6fa680b8c34b">6ce6c52</a> (master) — <a href="https://github.com/SpaceManiac/SpacemanDMM/blob/master/crates/dmdoc/README.md">dmdoc 1.12.0</a></footer></body></html>

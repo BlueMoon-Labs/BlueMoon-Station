@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="../"><link rel="stylesheet" href="dmdoc.css"><title>_maps/AGENTS.md - Space Station 13</title></head><body><header><a href="index.html">Space Station 13</a> - <a href="index.html#modules">Modules</a> - <a href="index.html#types">Types</a></header><main><h1>Карты и шаблоны <aside>_maps/AGENTS.md</aside> <a href="https://github.com/BlueMoon-Labs/BlueMoon-Station/blob/6ce6c527b088e05b6cebcfcb37cd6fa680b8c34b/_maps/AGENTS.md"><img src="git.png" width="16" height="16" title="_maps/AGENTS.md"></a></h1><table class="summary" cellspacing="0"><tr><td colspan="2"><p>Дополняет <code>/AGENTS.md</code>. Применяй эти правила также к <code>.dmm</code> в <code>modular_bluemoon/</code> и других деревьях. Прочитай местный README у конкретной карты или системы генерации.</p>
+<h2 id="формат-и-регистрация">Формат и регистрация</h2>
+<ul>
+<li>Предпочтительный редактор — StrongDMM. Новые/изменённые карты сохраняются в TGM-формате с минимальным diff через <code>tools/mapmerge2/</code>.</li>
+<li>Не пересортировывай весь словарь ключей и не исправляй карту глобальной текстовой заменой без проверки геометрии. Ключи, координаты, размеры и число z-уровней должны остаться согласованными.</li>
+<li>Конфигурации станции — <code>_maps/*.json</code>; проверь <code>map_path</code>, <code>map_file</code> (строка или список), traits и реальные пути с учётом регистра. Имя нового корневого JSON должно быть в нижнем регистре.</li>
+<li>У новой руины/шаттла/шаблона проверь datum шаблона, регистрацию, путь DMM, landmarks и области. У модульных карт также проверь TOML в <code>strings/modular_maps/</code>, root/connector и offsets; документация — <code>modular_splurt/code/modules/mapping/modular_map_loader/README.md</code>.</li>
+<li><code>config/modular_maps/</code> — кэш/локальные переопределения; не заполняй его копиями исходных TOML без задачи.</li>
+<li><code>_maps/_basemap.dm</code> управляет compile profiles. <code>_maps/templates.dm</code> и <code>map_files/generic/CentCom_hermetic.dmm</code> создаются сборкой, вручную их не редактируй. Для быстрой разработки передавай <code>-DLOWMEMORYMODE</code>, не сохраняй случайно включённый define.</li>
+<li>Добавление/замена станционной карты имеет процесс согласования с мейнтейнерами в <code>.github/CONTRIBUTING.md</code>. Подготовка локальной правки не означает разрешение на её публикацию или включение в production-ротацию.</li>
+</ul>
+<h2 id="содержимое-тайла">Содержимое тайла</h2>
+<ul>
+<li>Не var-edit-ь <code>/area</code> ради переименования: создай корректный subtype. Не используй голый <code>/turf</code>.</li>
+<li>Не допускай дублированных объектов, стен с предметами внутри, конфликтующих окон/дверей/машин и других сочетаний из <code>tools/maplint/lints/</code>.</li>
+<li>Реагенты задаются через <code>list_reagents</code>, не через var-edit runtime-поля <code>reagents</code>.</li>
+<li>У кабелей не задавай <code>d1</code>/<code>d2</code>; направления определяются <code>icon_state</code> по местным соглашениям. Не порть одинаковые кабели на одном тайле.</li>
+<li>У electrochromatic window spawner проверь <code>electrochromatic_id</code>. У APC — корректный <code>/area/</code> в <code>areastring</code>.</li>
+<li>Сохраняй сети питания, атмосферы, disposals, доступы, направления и markers шаттлов. Изменение внешнего вида не должно незаметно разрывать технические сети.</li>
+<li>Убирай грязные сброшенные var-edits. Поведение, повторяемое на многих тайлах/картах, лучше выразить subtype в DM.</li>
+</ul>
+<h2 id="проверки">Проверки</h2>
+<p>Из корня, с Python и PyYAML либо через <code>tools/bootstrap/python</code> (<code>python.bat</code> на Windows):</p>
+<pre><code class="language-text">python -m tools.maplint.source --baseline tools/maplint/baseline.json _maps/&lt;path&gt;.dmm
+python tools/json_verifier.py _maps/&lt;station&gt;.json
+</code></pre>
+<p>Полная проверка: <code>python -m tools.maplint.source --baseline tools/maplint/baseline.json</code>. Стандартный обход ищет карты под <code>_maps/</code>; карту в другом дереве передай явно. Форматирование/слияние — по <code>tools/mapmerge2/README.md</code>.</p>
+<ul>
+<li>Baseline фиксирует старые нарушения. Не увеличивай его ради зелёного CI. После исправления/удаления нарушения уменьши соответствующие записи через предусмотренный <code>--update-baseline</code>, лучше ограничив путь/правило, и проверь diff.</li>
+<li>Для станционных DMM/JSON обычно нужна цель <code>nanomaps</code>. При изменении внешности DM-типов автоматический кэш не обнаруживает семантическую разницу: может требоваться <code>node tools/nanomaps/render.cjs</code>. Подробности — <code>tools/nanomaps/README.md</code>.</li>
+<li>PNG в <code>icons/_nanomaps/</code> игнорируются Git; обновившийся <code>code/modules/asset_cache/assets/nanomaps.dm</code> отслеживается и должен сопровождать исходные изменения.</li>
+<li>Для проверки загрузки станции и тестов <code>full-map</code> используй актуальную готовую тестовую сборку. При общих изменениях карт и шаблонов учитывай проверки <code>ALL_MAPS</code> и <code>ALL_TEMPLATES</code> в CI. Локальную компиляцию запускай только по <a href="../AGENTS.md#%D0%BA%D0%BE%D0%BC%D0%BF%D0%B8%D0%BB%D1%8F%D1%86%D0%B8%D1%8F-%D0%B8-%D1%82%D0%B5%D1%81%D1%82%D1%8B">общим правилам</a>.</li>
+</ul></td></tr></table></main><footer>tgstation.dme <a href="https://github.com/BlueMoon-Labs/BlueMoon-Station/tree/6ce6c527b088e05b6cebcfcb37cd6fa680b8c34b">6ce6c52</a> (master) — <a href="https://github.com/SpaceManiac/SpacemanDMM/blob/master/crates/dmdoc/README.md">dmdoc 1.12.0</a></footer></body></html>
