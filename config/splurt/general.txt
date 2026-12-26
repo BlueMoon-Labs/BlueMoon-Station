@@ -21,9 +21,9 @@ WEIGHTED_STATION_TRAITS
 # If -1 disables delams indefinitely
 #SM_DELAMINATION_COOLDOWN 0
 
-# Protolathe access
-# Comment to make protolathes and mechfabs use their access locks
-PROTOLOCK_ALL_ACCESS
+# Раскомментируйте, чтобы открыть производство всем независимо от численности отделов.
+# Порог численности задаётся в sandstorm/balance.txt.
+#PROTOLOCK_ALL_ACCESS
 
 # Character color limits
 # Uncomment to disallow players from making characters with colors that are too dark

@@ -104,9 +104,15 @@ TETRIS_TIME_COOLDOWN 600
 ## PROTOLATHE RESTRICTIONS
 ###
 
-## Should production machinery be restricted for skeleton crews?
-## Uncomment this to enable
+## Раскомментируйте, чтобы не открывать производство при нехватке сотрудников.
 #PROTOLOCK_DURING_LOWPOP
+
+## Если в отделе занято меньше указанного числа мест, его производство открыто всем.
+## Для мехфаба и принтера плат робототехники нужен один робототехник. РД его не заменяет.
+## 0 отключает открытие по численности для всех отделов, включая робототехнику.
+## Без параметра действует прежняя проверка JOBS_HAVE_MINIMAL_ACCESS.
+## Для работы ограничений отключите PROTOLOCK_ALL_ACCESS в splurt/general.txt.
+PROTOLOCK_MIN_STAFF 2
 
 ## Should production machinery be available in code red and above?
 ## Uncomment this to enable

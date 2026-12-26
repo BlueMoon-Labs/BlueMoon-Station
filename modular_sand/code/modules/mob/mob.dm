@@ -1,5 +1,4 @@
 // Configuration defines
-#define JOB_MINIMAL_ACCESS CONFIG_GET(flag/jobs_have_minimal_access)
 #define PROTOLOCK_DURING_LOWPOP CONFIG_GET(flag/protolock_during_lowpop)
 #define PROTOLOCK_ALL_ACCESS CONFIG_GET(flag/protolock_all_access)
 #define PROTOLOCK_DURING_CODERED CONFIG_GET(flag/protolock_during_codered)
@@ -35,6 +34,60 @@
 /mob/proc/set_thirst(change)
 	thirst = max(0, change)
 
+/proc/production_staff_below_minimum(positions, minimum_staff)
+	// Смерть и отключение не освобождают должность. Уход в крио освобождает её через SSjob.FreeRole().
+	if(istext(positions))
+		var/datum/job/job = SSjob.GetJob(positions)
+		return (job?.current_positions || 0) < minimum_staff
+
+	if(!islist(positions))
+		return FALSE
+
+	var/staff_count = 0
+	for(var/job_title in positions)
+		var/datum/job/job = SSjob.GetJob(job_title)
+		if(!job)
+			continue
+		staff_count += job.current_positions
+		if(staff_count >= minimum_staff)
+			return FALSE
+	return TRUE
+
+/proc/is_production_understaffed(obj/machinery/machine_target)
+	if(PROTOLOCK_DURING_LOWPOP)
+		return FALSE
+
+	var/minimum_staff = CONFIG_GET(number/protolock_min_staff)
+	if(isnull(minimum_staff))
+		// Совместимость с конфигами до появления порога по отделам.
+		return !CONFIG_GET(flag/jobs_have_minimal_access)
+	if(minimum_staff <= 0)
+		return FALSE
+
+	var/obj/machinery/rnd/production/production = machine_target
+	if(!istype(production))
+		return istype(machine_target, /obj/machinery/mecha_part_fabricator) && production_staff_below_minimum("Roboticist", minimum_staff = 1)
+	switch(production.allowed_department_flags & ~DEPARTMENTAL_FLAG_ALL)
+		if(DEPARTMENTAL_FLAG_ENGINEERING)
+			return production_staff_below_minimum(GLOB.engineering_positions, minimum_staff)
+		if(DEPARTMENTAL_FLAG_MEDICAL)
+			return production_staff_below_minimum(GLOB.medical_positions, minimum_staff)
+		if(DEPARTMENTAL_FLAG_CARGO)
+			return production_staff_below_minimum(GLOB.supply_positions, minimum_staff)
+		if(DEPARTMENTAL_FLAG_SCIENCE)
+			// У принтера робототехники тот же отдел, что и у научного принтера.
+			if(istype(production, /obj/machinery/rnd/production/circuit_imprinter/department/science/robotic))
+				return production_staff_below_minimum("Roboticist", minimum_staff = 1)
+			return production_staff_below_minimum(GLOB.science_positions, minimum_staff)
+		if(DEPARTMENTAL_FLAG_SECURITY)
+			return production_staff_below_minimum(GLOB.security_positions, minimum_staff)
+		if(DEPARTMENTAL_FLAG_SERVICE)
+			// Общий список гражданских включает и тех, кто не работает в сервисе.
+			var/static/list/service_positions
+			service_positions ||= GLOB.civilian_positions - list("Assistant", "Prisoner", "Stowaway")
+			return production_staff_below_minimum(service_positions, minimum_staff)
+	return FALSE
+
 /mob/proc/can_use_production(obj/machinery/machine_target)
 	//Makes the protolocks able to be disabled
 	if(PROTOLOCK_ALL_ACCESS)
@@ -44,15 +97,12 @@
 	if(PROTOLOCK_DURING_CODERED && GLOB.security_level >= SEC_LEVEL_RED && is_station_level(machine_target.z))
 		return PROTOLOCK_ACCESS_CODERED
 
-	// Check if server is NOT using minimal access
-	// This is intended for low populations
-	if((!PROTOLOCK_DURING_LOWPOP) && (!JOB_MINIMAL_ACCESS))
-		// Allow unrestricted use
-		return PROTOLOCK_ACCESS_LOWPOP
-
-	// Check if user has access to this machine
+	// Сотруднику с доступом не нужно пересчитывать состав отдела.
 	if(machine_target.allowed(src))
 		return PROTOLOCK_ACCESS_NORMAL
+
+	if(is_production_understaffed(machine_target))
+		return PROTOLOCK_ACCESS_LOWPOP
 
 	// Define user ID card
 	var/obj/item/card/id/user_id = get_idcard()
@@ -117,7 +167,7 @@
 		return TRUE
 
 	// Define user's access type
-	var/user_access = usr.can_use_production(machine_target)
+	var/user_access = src.can_use_production(machine_target)
 
 	// Switch result based on access type
 	// This currently doesn't do anything special
@@ -152,7 +202,6 @@
 	// Default to false
 	return FALSE
 
-#undef JOB_MINIMAL_ACCESS
 #undef PROTOLOCK_DURING_LOWPOP
 #undef PROTOLOCK_ALL_ACCESS
 #undef PROTOLOCK_DURING_CODERED
