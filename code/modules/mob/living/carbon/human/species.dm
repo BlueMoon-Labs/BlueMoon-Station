@@ -1012,7 +1012,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			if(!length(eyelid_color))
 				eyelid_color = "#ffffff"
 			// Глаза закрыты, когда носитель без сознания или мёртв.
-			var/eyes_closed = eyes_organ?.blink_enabled && eyelid_color && H.stat >= UNCONSCIOUS
+			var/eyes_closed = eyes_organ?.blink_animation && H.stat >= UNCONSCIOUS
 			if(eyes_closed)
 				// Затемнённый цвет кожи читается как опущенное веко.
 				var/list/closed_color = rgb2num(eyelid_color)
@@ -1026,7 +1026,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 				left_eye.pixel_y += offset_features[OFFSET_EYES][2]
 				right_eye.pixel_x += offset_features[OFFSET_EYES][1]
 				right_eye.pixel_y += offset_features[OFFSET_EYES][2]
-			if(!hide_eye_overlay)
+			if(!hide_eye_overlay || (eyes_closed && !eyes_organ.clothing_hides_eyes()))
 				standing += left_eye
 				standing += right_eye
 			if(eyes_organ && !eyes_closed)
@@ -1034,7 +1034,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 				if(LAZYLEN(eyelids))
 					standing += eyelids
 			else if(eyes_organ)
-				eyes_organ.stop_blinking()
+				eyes_organ.clear_eyelids(H)
 			// Свечение глаз — pixel-accurate glow copying the eye's exact icon/state/pixels
 			// via emissive_copy (BlueMoon white emissive convention against the lighting mask)
 			if(!hide_eye_overlay && !eyes_closed && has_emissive_part(H.dna?.features, "eyes"))

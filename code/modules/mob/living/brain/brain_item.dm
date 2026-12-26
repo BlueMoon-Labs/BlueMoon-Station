@@ -287,6 +287,10 @@
 
 /obj/item/organ/brain/check_damage_thresholds(mob/M)
 	. = ..()
+	if(ishuman(owner) && prev_damage < BRAIN_DAMAGE_ASYNC_BLINKING && damage >= BRAIN_DAMAGE_ASYNC_BLINKING)
+		var/obj/item/organ/eyes/eyes = owner.getorganslot(ORGAN_SLOT_EYES)
+		if(eyes && !eyes.blink_enabled)
+			eyes.ensure_blinking(owner)
 	//if we're not more injured than before, return without gambling for a trauma
 	if(damage <= prev_damage)
 		if(damage < prev_damage && owner)

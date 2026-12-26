@@ -40,7 +40,7 @@
 	var/eye_damaged	= FALSE	//indicates that our eyes are undergoing some level of negative effect
 	/// Могут ли эти глаза моргать вообще; отключается только у типов без век.
 	var/blink_animation = TRUE
-	/// Включено ли моргание в настройках персонажа.
+	// Включено ли обычное автоматическое моргание.
 	var/blink_enabled = TRUE
 	/// Стиль моргания (BLINK_STYLE_*).
 	var/blink_style = BLINK_STYLE_NORMAL
@@ -61,6 +61,8 @@
 	var/blink_timer_delay = 0
 	/// Какое веко моргнёт следующим в попеременном стиле.
 	var/alternating_left = TRUE
+	// При выключенном автоматическом моргании создаём веки по запросу.
+	var/blink_requested = FALSE
 
 /obj/item/organ/eyes/Insert(mob/living/carbon/M, special = FALSE, drop_if_replaced = FALSE)
 	. = ..()
@@ -598,6 +600,7 @@
 #define BASE_BLINKING_DELAY 5 SECONDS
 #define RAND_BLINKING_DELAY 1 SECONDS
 #define BLINK_DURATION 0.15 SECONDS
+#define BLINK_BURST_CHANCE 30
 
 /obj/item/organ/eyes/Destroy()
 	clear_eyelids(owner)
@@ -613,16 +616,14 @@
 		parent.vis_contents -= eyelid_right
 	eyelids_visible = FALSE
 
-/// Отменяет запланированное автоматическое моргание.
+// Прерывает также ручное моргание, у которого нет таймера.
 /obj/item/organ/eyes/proc/stop_blinking()
 	if(blink_timer)
 		deltimer(blink_timer)
 		blink_timer = null
-		// Возвращаем веки в открытое положение, чтобы они не застыли полузакрытыми.
-		if(!isnull(eyelid_left))
-			animate(eyelid_left, alpha = 0, time = 0)
-		if(!isnull(eyelid_right))
-			animate(eyelid_right, alpha = 0, time = 0)
+	if(eyelids_visible)
+		animate(eyelid_left, alpha = 0, time = 0)
+		animate(eyelid_right, alpha = 0, time = 0)
 	blink_timer_delay = 0
 
 /// Интервал между автоматическими морганиями с учётом скорости.
@@ -635,27 +636,33 @@
 	var/datum/preferences/prefs = owner?.client?.prefs
 	return isnull(prefs) ? TRUE : !!prefs.blink_display
 
-/// Планирует следующее автоматическое моргание, если оно разрешено.
+/obj/item/organ/eyes/proc/can_auto_blink(mob/living/carbon/human/parent)
+	if(QDELETED(parent) || parent != owner || parent.stat >= UNCONSCIOUS || !blink_animation || !client_allows_blinking() || HAS_TRAIT(parent, TRAIT_PREVENT_BLINK_LOOPS))
+		return FALSE
+	return blink_enabled || parent.getOrganLoss(ORGAN_SLOT_BRAIN) >= BRAIN_DAMAGE_ASYNC_BLINKING
+
 /obj/item/organ/eyes/proc/ensure_blinking(mob/living/carbon/human/parent)
-	if(QDELETED(parent) || parent != owner || !blink_animation || !blink_enabled || !client_allows_blinking() || HAS_TRAIT(parent, TRAIT_PREVENT_BLINK_LOOPS))
-		stop_blinking()
+	if(!can_auto_blink(parent))
+		if(blink_timer)
+			stop_blinking()
 		return
 	var/next_delay = blink_interval()
 	if(blink_timer && blink_timer_delay == next_delay)
 		return
-	stop_blinking()
+	if(blink_timer)
+		stop_blinking()
 	blink_timer_delay = next_delay
 	blink_timer = addtimer(CALLBACK(src, PROC_REF(automatic_blink), parent), next_delay, TIMER_STOPPABLE)
 
 /obj/item/organ/eyes/proc/automatic_blink(mob/living/carbon/human/parent)
 	blink_timer = null
-	if(QDELETED(src) || QDELETED(parent) || QDELETED(owner))
+	if(QDELETED(src) || !can_auto_blink(parent))
 		return
 	blink()
 	ensure_blinking(parent)
 
-/// Анимирует одно веко в выбранном стиле.
-/obj/item/organ/eyes/proc/animate_eyelid_style(obj/effect/abstract/eyelid_effect/eyelid, style, duration = BLINK_DURATION, delay = 0)
+// Повторы идут в одной цепочке анимации, без отдельных таймеров на каждое движение.
+/obj/item/organ/eyes/proc/animate_eyelid_style(obj/effect/abstract/eyelid_effect/eyelid, style, duration = BLINK_DURATION, delay = 0, repetitions = 1)
 	if(isnull(eyelid))
 		return
 	var/base_y = eyelid.pixel_y
@@ -672,15 +679,15 @@
 			for(var/i in 1 to 3)
 				animate(alpha = 200, time = 0)
 				animate(alpha = 0, time = max(1, duration * 0.33))
-		if(BLINK_STYLE_DOUBLE)
-			for(var/i in 1 to 2)
+		else
+			if(style == BLINK_STYLE_DOUBLE)
+				repetitions = 2
+			for(var/i in 1 to repetitions)
+				if(i > 1)
+					animate(time = duration)
 				animate(alpha = 255, time = 0)
 				animate(time = duration)
 				animate(alpha = 0, time = 0)
-		else
-			animate(alpha = 255, time = 0)
-			animate(time = duration)
-			animate(alpha = 0, time = 0)
 
 // Скрывают ли глаза надетые вещи с флагом HIDEEYES (шлем скафандра, маска, костюм с капюшоном).
 // Иначе веко видно прямо на визоре скафандра поверх него.
@@ -696,14 +703,25 @@
 		return TRUE
 	return FALSE
 
-/// Моргает по текущим настройкам стиля.
-/obj/item/organ/eyes/proc/blink(duration = BLINK_DURATION)
-	if(!blink_enabled || !blink_animation || !client_allows_blinking() || clothing_hides_eyes() || isnull(eyelid_left) || isnull(eyelid_right))
+// Серии и непроизвольное моргание задействуют оба глаза независимо от стиля подмигивания.
+/obj/item/organ/eyes/proc/blink(duration = BLINK_DURATION, repetitions = 1, initial_delay = 0)
+	if(QDELETED(owner) || !ishuman(owner) || owner.stat >= UNCONSCIOUS || !blink_animation || !client_allows_blinking() || clothing_hides_eyes())
 		return
-	var/brain_loss = owner?.getOrganLoss(ORGAN_SLOT_BRAIN) || 0
-	var/sync_blinking = synchronized_blinking && (brain_loss < BRAIN_DAMAGE_ASYNC_BLINKING)
-	var/delay = sync_blinking ? 0 : rand(0, RAND_BLINKING_DELAY)
-	var/style = blink_style || BLINK_STYLE_NORMAL
+	// Следующее автоматическое моргание не должно оборвать ручную серию.
+	if(blink_timer)
+		stop_blinking()
+		ensure_blinking(owner)
+	if(!eyelids_visible)
+		blink_requested = TRUE
+		owner.update_body()
+		blink_requested = FALSE
+		if(!eyelids_visible)
+			return
+	var/brain_damage = owner.getOrganLoss(ORGAN_SLOT_BRAIN) >= BRAIN_DAMAGE_ASYNC_BLINKING
+	var/delay = (brain_damage || !synchronized_blinking) ? rand(0.2 SECONDS, RAND_BLINKING_DELAY) : 0
+	if(brain_damage && repetitions == 1 && prob(BLINK_BURST_CHANCE))
+		repetitions = rand(2, 3)
+	var/style = (brain_damage || repetitions > 1) ? BLINK_STYLE_NORMAL : (blink_style || BLINK_STYLE_NORMAL)
 	switch(style)
 		if(BLINK_STYLE_WINK_LEFT)
 			animate_eyelid_style(eyelid_left, BLINK_STYLE_NORMAL, duration)
@@ -716,17 +734,17 @@
 			animate_eyelid_style(alternating_left ? eyelid_left : eyelid_right, BLINK_STYLE_NORMAL, duration)
 			return
 	// При рассинхронизации одно веко запаздывает.
-	if(prob(50))
-		animate_eyelid_style(eyelid_left, style, duration, delay)
-		animate_eyelid_style(eyelid_right, style, duration)
-	else
-		animate_eyelid_style(eyelid_right, style, duration, delay)
-		animate_eyelid_style(eyelid_left, style, duration)
+	var/left_delayed = delay && prob(50)
+	animate_eyelid_style(eyelid_left, style, duration, initial_delay + (left_delayed ? delay : 0), repetitions)
+	animate_eyelid_style(eyelid_right, style, duration, initial_delay + (left_delayed ? 0 : delay), repetitions)
 
 /// Готовит веки под текущий спрайт глаз и возвращает два relay-оверлея для слоя тела.
 /obj/item/organ/eyes/proc/get_eyelid_overlays(mob/living/carbon/human/parent, mutable_appearance/eye_left, mutable_appearance/eye_right, lid_color)
-	if(QDELETED(parent) || isnull(lid_color) || !blink_animation || !blink_enabled)
+	if(QDELETED(parent) || isnull(lid_color) || !blink_animation)
 		clear_eyelids(parent)
+		return
+	if(!blink_enabled && !blink_requested && !parent.blink_after_revive && !eyelids_visible)
+		ensure_blinking(parent)
 		return
 
 	if(isnull(eyelid_left))
@@ -815,3 +833,4 @@
 #undef BASE_BLINKING_DELAY
 #undef RAND_BLINKING_DELAY
 #undef BLINK_DURATION
+#undef BLINK_BURST_CHANCE
