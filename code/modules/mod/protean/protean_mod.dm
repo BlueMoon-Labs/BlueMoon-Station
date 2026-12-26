@@ -210,6 +210,7 @@
 	QDEL_NULL(hardlight_effect)
 	theme = new_theme
 	visual_skin = null // косметический скин профессии не должен перекрывать новую тему
+	clear_part_skins()
 	theme.setup_theme(src, new_skin)
 	// Применяем флаги новой темы, чтобы нагрудник не наследовал скрытие формы от старой.
 	update_flags()

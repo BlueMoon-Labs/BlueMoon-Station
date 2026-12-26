@@ -314,18 +314,22 @@
 			skin = suit_part.get_visual_skin()
 		var/selected = target == mod || target == part
 		var/list/sprites = list()
-		sprites[skin] = get_part_sprite(part, skin)
+		sprites[skin] = get_part_sprite(mod, part, skin)
 		if(selected)
 			for(var/option in skins)
-				sprites[option] = get_part_sprite(part, option)
+				sprites[option] = get_part_sprite(mod, part, option)
 		layers += list(list("skin" = skin, "color" = part.color, "selected" = selected, "sprites" = sprites))
 	return layers
 
-/datum/mod_paint_editor/proc/get_part_sprite(obj/item/part, skin)
+/datum/mod_paint_editor/proc/get_part_sprite(obj/item/mod/control/mod, obj/item/part, skin)
 	var/static/list/cache = list()
-	var/state = "[skin]-[initial(part.icon_state)]-sealed"
+	var/open_state = "[skin]-[initial(part.icon_state)]"
+	var/state = "[open_state]-sealed"
+	var/obj/item/clothing/mod_part/suit_part = part
+	if(istype(suit_part))
+		state = mod.theme.resolve_worn_state(suit_part, state, mod.wearer)
 	if(!(state in cached_icon_states(part.mob_overlay_icon)))
-		state = "[skin]-[initial(part.icon_state)]"
+		state = istype(suit_part) ? mod.theme.resolve_worn_state(suit_part, open_state, mod.wearer) : open_state
 	var/key = "[part.mob_overlay_icon]|[state]"
 	if(!cache[key])
 		cache[key] = icon2base64(icon(part.mob_overlay_icon, state, SOUTH, 1))

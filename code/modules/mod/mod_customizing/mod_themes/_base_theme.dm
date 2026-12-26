@@ -68,7 +68,7 @@
 	// Идентификаторы дополнительных скинов и их подписи в редакторе покраски.
 	var/list/paint_only_skins
 
-/datum/mod_theme/proc/resolve_worn_state(obj/item/clothing/mod_part/part, worn_state)
+/datum/mod_theme/proc/resolve_worn_state(obj/item/clothing/mod_part/part, worn_state, atom/wearer)
 	return worn_state
 
 /datum/mod_theme/proc/apply_theme_stats(obj/item/mod/control/modsuit, new_skin)

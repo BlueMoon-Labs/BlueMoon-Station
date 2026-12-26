@@ -334,7 +334,7 @@
 	unique_reskin = list(
 		"Roselia" = list("icon_state" = "InlaidDataDress_default", "skin" = "default", "active_echo" = TRUE),
 		"Rose-1" = list("icon_state" = "InlaidDataDress_battle", "skin" = "battle", "active_echo" = FALSE),
-		"Rose-4" = list("icon_state" = "InlaidDataDress_lust", "skin" = "lust", "can_adjust" = FALSE, "body_parts_covered" = NONE, "active_echo" = FALSE),
+		"Rose-4" = list("icon_state" = "InlaidDataDress_lust", "skin" = "lust", "can_adjust" = FALSE, "active_echo" = FALSE),
 		"Protean" = list("icon_state" = "InlaidDataDress_protean", "skin" = "protean", "can_adjust" = TRUE),
 	)
 	max_integrity = 380
@@ -356,6 +356,8 @@
 		// "COOLING UNIT" = /obj/item/device/cooler
 	)
 	var/processing_summon_pod = FALSE
+	// Покрытие остальных скинов, пока выбран открытый вариант Rose-4.
+	var/coverage_before_lust
 
 /obj/item/clothing/under/donator/bm/inlaid_data_dress/New()
 	. = ..()
@@ -472,14 +474,26 @@
 	. = ..()
 	// У протея контур уже подогнан под женскую фигуру, маска срезает панели в профиль.
 	fitted = skin == "protean" ? NO_FEMALE_UNIFORM : initial(fitted)
-	if(skin != "lust")
+	if(skin == "lust")
+		if(isnull(coverage_before_lust))
+			coverage_before_lust = body_parts_covered
+		body_parts_covered = NONE
+	else
 		can_adjust = initial(can_adjust)
-		body_parts_covered = initial(body_parts_covered)
+		if(!isnull(coverage_before_lust))
+			body_parts_covered = damaged_clothes == CLOTHING_SHREDDED ? NONE : coverage_before_lust
+			coverage_before_lust = null
 	item_state = icon_state
 	update_echo()
 	var/mob/living/carbon/human/wearer = loc
 	if(istype(wearer) && wearer.w_uniform == src)
 		wearer.update_genitals()
+
+/obj/item/clothing/under/donator/bm/inlaid_data_dress/repair(mob/user, params)
+	. = ..()
+	if(skin == "lust")
+		coverage_before_lust = body_parts_covered
+		body_parts_covered = NONE
 
 /obj/item/clothing/under/donator/bm/inlaid_data_dress/get_genital_mask(organ_slot, source_icon, source_state)
 	if(skin != "lust" || (organ_slot != ORGAN_SLOT_BREASTS && organ_slot != ORGAN_SLOT_BUTT))
