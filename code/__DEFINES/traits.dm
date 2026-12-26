@@ -400,6 +400,7 @@
 #define GHOSTROLE_TRAIT "ghostrole"
 #define APHRO_TRAIT "aphro"
 #define BLOODSUCKER_TRAIT "bloodsucker"
+#define WENDIGO_TRAIT "wendigo"
 #define GLOVE_TRAIT "glove" //inherited by your cool gloves
 #define SHOES_TRAIT "shoes" //inherited from your sweet kicks
 #define BOOK_TRAIT "granter (book)" // knowledge is power

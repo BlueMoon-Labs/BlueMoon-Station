@@ -556,21 +556,29 @@
 		playsound(loc, 'sound/weapons/cablecuff.ogg', 30, 1, -2)
 		C.visible_message("<span class='danger'>[user] begins restraining [C] with dark magic!</span>", \
 								"<span class='userdanger'>[user] begins shaping a dark magic around your wrists!</span>")
-		if(do_mob(user, C, 30))
-			if(!C.handcuffed)
-				C.handcuffed = new /obj/item/restraints/handcuffs/energy/cult/used(C)
-				C.update_handcuffed()
-				C.silent += 5
-				to_chat(user, "<span class='notice'>You shackle [C].</span>")
-				log_combat(user, C, "shackled")
+		if(do_mob(user, C, 3 SECONDS))
+			if(C.apply_shadow_shackles(user))
 				uses--
 			else
-				to_chat(user, "<span class='warning'>[C] is already bound.</span>")
+				to_chat(user, span_warning("Вам не удалось сковать руки [C]."))
 		else
 			to_chat(user, "<span class='warning'>You fail to shackle [C].</span>")
 	else
 		to_chat(user, "<span class='warning'>[C] is already bound.</span>")
 
+#define SHADOW_SHACKLES_SILENCE_TICKS 5
+
+/mob/living/carbon/proc/apply_shadow_shackles(mob/living/user)
+	if(handcuffed || (get_num_arms(FALSE) < 2 && !get_arm_ignore()))
+		return FALSE
+	handcuffed = new /obj/item/restraints/handcuffs/energy/cult/used(src)
+	update_handcuffed()
+	silent += SHADOW_SHACKLES_SILENCE_TICKS
+	to_chat(user, span_notice("Вы сковываете руки [src] теневыми оковами."))
+	log_combat(user, src, "shackled")
+	return TRUE
+
+#undef SHADOW_SHACKLES_SILENCE_TICKS
 
 /obj/item/restraints/handcuffs/energy/cult //For the shackling spell
 	name = "shadow shackles"
@@ -579,8 +587,8 @@
 	item_flags = DROPDEL
 
 /obj/item/restraints/handcuffs/energy/cult/used/dropped(mob/user)
-	user.visible_message("<span class='danger'>[user]'s shackles shatter in a discharge of dark magic!</span>", \
-							"<span class='userdanger'>Your [src] shatters in a discharge of dark magic!</span>")
+	user.visible_message(span_danger("Теневые оковы на руках [user] рассыпаются во вспышке тёмной магии!"), \
+		span_userdanger("Ваши оковы рассыпаются во вспышке тёмной магии!"))
 	. = ..()
 
 

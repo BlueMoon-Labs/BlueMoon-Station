@@ -103,6 +103,8 @@
 	// заклинания Карен, теневая невидимость и панель вора.
 	AddSpell(new /obj/effect/proc_holder/spell/targeted/night_vision/qareen(null))
 	AddSpell(new /obj/effect/proc_holder/spell/targeted/telepathy/qareen(null))
+	if(!istype(src, /mob/living/carbon/wendigo/kitsune))
+		grant_wendigo_abilities()
 	START_PROCESSING(SSobj, src)
 
 // Теневая невидимость, как у простого вендиго
@@ -176,12 +178,3 @@
 	internal_organs += new /obj/item/organ/stomach
 	internal_organs += new /obj/item/organ/ears
 	..()
-
-/mob/living/carbon/wendigo/movement_delay()
-	. = ..()
-	var/adding = 0
-	var/turf/T = get_turf(src)
-	if(T.get_lumcount() < 0.2)
-		adding += 1
-	. += adding
-
