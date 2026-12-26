@@ -61,6 +61,8 @@
 	attacker.do_attack_animation(src, ATTACK_EFFECT_WENDIGO_SHOVE)
 	playsound(src, 'sound/weapons/thudswoosh.ogg', 50, TRUE, -1)
 	DefaultCombatKnockdown(WENDIGO_SHOVE_POWER, knocktofloor = TRUE)
+	if(!resting)
+		return
 	log_combat(attacker, src, "сбил с ног")
 	visible_message(span_danger("[attacker] сбивает [src] с ног!"), span_userdanger("[attacker] сбивает вас с ног!"), \
 		null, COMBAT_MESSAGE_RANGE, null, attacker, span_danger("Вы сбиваете [src] с ног!"))
