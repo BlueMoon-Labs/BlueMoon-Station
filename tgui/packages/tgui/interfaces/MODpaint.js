@@ -6,7 +6,6 @@ import { Window } from '../layouts';
 
 const identity = [1, 0, 0, 0, 1, 0, 0, 0, 1];
 const matrixLabels = ['R → R', 'R → G', 'R → B', 'G → R', 'G → G', 'G → B', 'B → R', 'B → G', 'B → B'];
-const skinNames = { standard: 'Стандартный', civilian: 'Гражданский', lustwish: 'LustWish' };
 
 const rgbMatrix = (color) => {
   if (!Array.isArray(color)) return [...identity];
@@ -195,7 +194,7 @@ export const MODpaint = () => {
                       <Box>
                         <PaintPreview layers={layers} skin={option.id} size={64} thumbnail />
                       </Box>
-                      <Box style={{ whiteSpace: 'normal', overflowWrap: 'anywhere' }}>{skinNames[option.id] || option.id}</Box>
+                      <Box style={{ whiteSpace: 'normal', overflowWrap: 'anywhere' }}>{option.label}</Box>
                     </Button>
                   ))}
                 </Box>

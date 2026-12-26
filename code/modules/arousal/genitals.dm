@@ -406,6 +406,25 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 /mob/living/carbon/human/proc/update_genitals()
 	render_genital_overlays()
 
+// Здесь выбирается только глубина уже видимого спрайта. Бельё может оставить его под собой.
+/mob/living/carbon/human/proc/should_promote_genital(obj/item/organ/genital/organ, forced_by_hardlight)
+	if(organ.genital_flags & GENITAL_THROUGH_CLOTHES)
+		return TRUE
+	if(!forced_by_hardlight && w_uniform && !istype(w_uniform, /obj/item/clothing/under/misc/gear_harness))
+		return FALSE
+	if(!organ.is_exposed())
+		return forced_by_hardlight
+	var/obj/item/clothing/under_check
+	switch(organ.zone)
+		if(BODY_ZONE_PRECISE_GROIN)
+			// Только длинная рубашка перекрывает нижнее бельё в паху.
+			under_check = astype((w_shirt?.body_parts_covered & GROIN) ? w_shirt : w_underwear, /obj/item/clothing)
+		if(BODY_ZONE_CHEST)
+			under_check = astype(w_shirt, /obj/item/clothing)
+			if(!under_check?.keep_genitals_below)
+				under_check = astype(w_top, /obj/item/clothing)
+	return !under_check?.keep_genitals_below
+
 /mob/living/carbon/human/proc/render_genital_overlays(obj/item/organ/genital/edit_organ, list/editable)
 	if(QDELETED(src))
 		return
@@ -426,6 +445,10 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 	var/list/gen_index[GENITAL_LAYER_INDEX_LENGTH]
 	var/list/genitals_to_add
 	var/list/fully_exposed
+	var/obj/item/clothing/under/uniform = (wear_suit?.flags_inv & HIDEJUMPSUIT) ? null : astype(w_uniform, /obj/item/clothing/under)
+	var/obj/item/clothing/outer = astype(wear_suit, /obj/item/clothing)
+	var/obj/item/clothing/handwear = astype(gloves, /obj/item/clothing)
+	var/exposed_layer = outer?.exposed_genital_layer || handwear?.exposed_genital_layer || uniform?.exposed_genital_layer
 	for(var/obj/item/organ/genital/G in internal_organs)
 		//SPLURT edit
 		if(CHECK_BITFIELD(G.genital_flags, GENITAL_CHASTENED)) //Checks if the genital's chastened
@@ -440,7 +463,6 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 	if(!genitals_to_add)
 		return
 	var/mutant_string
-	var/forced_by_hardlight
 	var/list/shapes = genital_sprite_lists()
 	var/list/paintings = dna.features["appearance_paint"]
 	//Now we added all genitals that aren't internal and should be rendered
@@ -456,7 +478,6 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 				//BLUEMOON EDIT START
 				var/datum/sprite_accessory/S = GLOB.cock_shapes_list[GLOB.dildo_shape_to_cock_shape[strapon.attached_dildo.dildo_shape]]
 				mutant_string = S.mutant_part_string
-				forced_by_hardlight = is_genital_forced_visible(mutant_string)
 				var/mutable_appearance/genital_overlay = mutable_appearance(S.icon, layer = -layer)
 				genital_overlay.color = strapon.attached_dildo.color
 				genital_overlay.icon_state = "[ORGAN_SLOT_PENIS]_[S.icon_state]_[strapon.attached_dildo.dildo_size]_[1]_[layertext]"
@@ -489,7 +510,7 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 			// BLUEMOON ADD
 
 			mutant_string = S.mutant_part_string
-			forced_by_hardlight = is_genital_forced_visible(mutant_string)
+			var/should_promote = G != edit_organ && should_promote_genital(G, is_genital_forced_visible(mutant_string))
 			var/aroused_state = G.aroused_state && S.alt_aroused
 			var/accessory_icon = S.icon
 			var/do_center = S.center
@@ -503,6 +524,7 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 				dim_y = S.taur_dimension_y
 
 			var/use_skintone = dna.species.use_skintones && !dna.skin_tone_override
+			var/source_icon = accessory_icon
 			var/overlay_state
 			// Ручной размер может иметь спрайт только для одного варианта окраски или слоя.
 			if(G.type == /obj/item/organ/genital/penis && istext(size))
@@ -511,13 +533,23 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 				if(!overlay_state)
 					continue
 			else
-				overlay_state = "[G.slot]_[S.icon_state]_[suffix][size][use_skintone ? "_s" : ""]_[aroused_state]_[layertext]"
+				var/state_prefix = "[G.slot]_[S.icon_state]_[suffix][size][use_skintone ? "_s" : ""]_[aroused_state]_"
+				overlay_state = "[state_prefix][layertext]"
+				var/raise_profile = should_promote ? exposed_layer : uniform?.exposed_genital_layer
+				if(raise_profile && G != edit_organ && !use_taur && istype(S, /datum/sprite_accessory/butt/pair))
+					var/datum/sprite_accessory/butt/pair/pair = S
+					accessory_icon = pair.raised_profile_icon(state_prefix)
 
 			var/mutable_appearance/genital_overlay = mutable_appearance(accessory_icon, overlay_state, layer = -layers_num[layer])
 			if(do_center)
 				genital_overlay = center_image(genital_overlay, dim_x, dim_y)
 
-			if(dna.species.use_skintones && dna.features["genitals_use_skintone"])
+			// Редактор всегда получает исходный спрайт, независимо от надетой формы.
+			var/icon/uniform_mask = G != edit_organ ? uniform?.get_genital_mask(G.slot, accessory_icon, overlay_state) : null
+			if(uniform_mask)
+				genital_overlay.icon = uniform_mask
+				genital_overlay.icon_state = ""
+			else if(dna.species.use_skintones && dna.features["genitals_use_skintone"])
 				genital_overlay.color = SKINTONE2HEX(skin_tone)
 			else
 				switch(S.color_src)
@@ -538,7 +570,7 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 
 			// BLUEMOON ADD
 			var/mutable_appearance/nipples_overlay
-			if(istype(G, /obj/item/organ/genital/breasts) \
+			if(!uniform_mask && istype(G, /obj/item/organ/genital/breasts) \
 				&& dna.features["breasts_nipples"] \
 				&& dna.features["breasts_sprite_variant"] != "Old" \
 				&& S.icon_state == "pair" \
@@ -557,41 +589,19 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 				if(nipples_overlay && icon_exists(accessory_icon, nipples_overlay.icon_state))
 					editable += nipples_overlay
 				continue
-			if(length(paintings))
+			if(!uniform_mask && length(paintings))
 				var/list/paint = paintings[genital_paint_key(G.slot, aroused_state)]
 				if(paint && appearance_paint_matches(paint, src, G.shape))
-					apply_genital_paint(genital_overlay, nipples_overlay, paint)
+					apply_genital_paint(genital_overlay, nipples_overlay, paint, source_icon)
 			// BLUEMOON ADD
 
-			// Check if the flag is on, or the genitals are exposed with no uniform on (except for gear harness)
-			var/should_promote = (G.genital_flags & GENITAL_THROUGH_CLOTHES) || forced_by_hardlight || (G.is_exposed() && !(w_uniform && !istype(w_uniform, /obj/item/clothing/under/misc/gear_harness)))
-			// Keep the genital rendered but hidden if player is wearing underwear that got a keep_genitals_below flag on a specific genital
-			if(G.is_exposed() && !(G.genital_flags & GENITAL_THROUGH_CLOTHES))
-				var/obj/item/clothing/under_check
-				if(G.zone == BODY_ZONE_PRECISE_GROIN)
-					if(w_shirt && (w_shirt.body_parts_covered | GROIN))	// Makes sure that exposed genitals aren't drawn on top of long shirts, such as sweaters
-						under_check = (istype(w_shirt, /obj/item/clothing) ? w_shirt : null)
-					else
-						under_check = (istype(w_underwear, /obj/item/clothing) ? w_underwear : null)
-				else if(G.zone == BODY_ZONE_CHEST)
-					under_check = (istype(w_shirt, /obj/item/clothing) ? w_shirt : null)
-					if(!under_check?.keep_genitals_below)
-						under_check = astype(w_top, /obj/item/clothing)
-
-				if(under_check && under_check.keep_genitals_below)
-					should_promote = FALSE
-
-			// If a genital is exposed, we give it GENITALS_EXPOSED_LAYER when these conditions are true:
-			// Always GENITAL_THROUGH_CLOTHES flag is on AND/OR worn uniform and related underwear(if any) got the keep_genitals_underneath as FALSE (TRUE by default)
-			// Otherwise we keep it on GENITALS_FRONT_LAYER (below clothes)
-			// This way, if needed, genitals can still be rendered underneath uniform that doesn't cover them
-			// Or underneath underwear that doesn't cover them and got the keep_genitals_below flag on
-			// This makes sure that genitals, when they are TRULY exposed, are not covered by shoes and shit
-			// While still keeping the option to render them underneath the clothing when needed
-			if(layers_num[layer] == GENITALS_FRONT_LAYER && should_promote)
+			// Маска принадлежит форме и должна лежать выше её подола независимо от порядка обновления.
+			if(layers_num[layer] == GENITALS_FRONT_LAYER && (should_promote || uniform_mask))
 				genital_overlay.layer = -GENITALS_EXPOSED_LAYER
+				if(exposed_layer && (G.slot == ORGAN_SLOT_BREASTS || G.slot == ORGAN_SLOT_BUTT))
+					genital_overlay.layer = -exposed_layer
 				if(G.slot == ORGAN_SLOT_BREASTS && show_bra_over_clothes())
-					genital_overlay.layer = -EXPOSED_BREASTS_LAYER
+					genital_overlay.layer = -EXPOSED_OVER_SUIT_LAYER
 				dna.species.update_overlay_by_key(mutant_string, src, genital_overlay)
 				LAZYADD(fully_exposed, genital_overlay)
 				if(has_emissive_part(dna.features, G.slot))
@@ -604,7 +614,6 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 					if(has_emissive_part(dna.features, G.slot))
 						LAZYADD(fully_exposed, emissive_copy(nipples_overlay, offset_spokesman = src))
 			else
-				genital_overlay.layer = -layers_num[layer]
 				standing += genital_overlay
 				if(has_emissive_part(dna.features, G.slot))
 					var/mutable_appearance/genital_emissive = emissive_copy(genital_overlay, offset_spokesman = src)

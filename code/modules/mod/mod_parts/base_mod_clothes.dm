@@ -32,6 +32,13 @@
 	icon_state = "[get_visual_skin()]-[initial(icon_state)][sealed_suffix]"
 	item_state = "[get_visual_skin()]-[initial(item_state)][sealed_suffix]"
 
+/obj/item/clothing/mod_part/build_worn_icon(default_layer = 0, default_icon_file = null, isinhands = FALSE, femaleuniform = NO_FEMALE_UNIFORM, override_state, style_flags = NONE, use_mob_overlay_icon = TRUE, alpha_mask)
+	if(!isinhands && mod?.theme?.hide_worn_sprites && !mod.visual_skin && !paint_skin)
+		return mutable_appearance('icons/effects/effects.dmi', "nothing", layer = -default_layer)
+	if(!isinhands && mod?.theme)
+		override_state = mod.theme.resolve_worn_state(mod, override_state || item_state || icon_state)
+	return ..()
+
 /obj/item/clothing/mod_part/worn_overlays(isinhands = FALSE, icon_file, used_state, style_flags = NONE)
 	. = ..()
 	if(isinhands || !mod || istype(src, /obj/item/clothing/mod_part/head))

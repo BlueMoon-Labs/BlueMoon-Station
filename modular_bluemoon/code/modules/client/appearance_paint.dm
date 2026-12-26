@@ -253,11 +253,12 @@
 /proc/genital_paint_state_prefix(state)
 	return copytext(state, 1, findlasttext(state, "_") + 1)
 
-/proc/apply_genital_paint(image/base, image/nipples, list/paint)
+/proc/apply_genital_paint(image/base, image/nipples, list/paint, source_icon)
 	if(!icon_exists(base.icon, base.icon_state))
 		return
 	var/state_prefix = genital_paint_state_prefix(base.icon_state)
-	if(paint["sprite"] != "[base.icon]|[state_prefix]")
+	// Рисунок привязан к исходному DMI даже при переносе профиля на передний слой.
+	if(paint["sprite"] != "[source_icon]|[state_prefix]")
 		return
 	// Новые пиксели рисуем один раз. У тавров бывает только задний слой.
 	var/add_pixels = base.layer == -GENITALS_FRONT_LAYER || !icon_exists(base.icon, "[state_prefix]FRONT")

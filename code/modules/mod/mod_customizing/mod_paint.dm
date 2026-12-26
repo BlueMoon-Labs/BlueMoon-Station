@@ -39,6 +39,8 @@
 	var/datum/weakref/mod_ref
 	var/datum/weakref/target_ref
 	var/datum/weakref/user_ref
+	var/datum/weakref/wearer_ref
+	var/initial_theme_type
 	var/list/skins
 	var/message
 
@@ -47,11 +49,10 @@
 	mod_ref = WEAKREF(mod)
 	target_ref = WEAKREF(target)
 	user_ref = WEAKREF(user)
-	skins = mod.theme.skins.Copy()
-	skins[mod.get_visual_skin()] = TRUE
-	if(istype(target, /obj/item/clothing/mod_part))
-		var/obj/item/clothing/mod_part/part = target
-		skins[part.get_visual_skin()] = TRUE
+	wearer_ref = WEAKREF(mod.wearer)
+	initial_theme_type = mod.theme.type
+	var/obj/item/clothing/mod_part/part = astype(target, /obj/item/clothing/mod_part)
+	skins = mod.theme.get_paint_skins(mod.get_visual_skin(), part?.get_visual_skin())
 	return ..()
 
 /datum/mod_paint_editor/Destroy()
@@ -68,6 +69,7 @@
 	mod_ref = null
 	target_ref = null
 	user_ref = null
+	wearer_ref = null
 	skins = null
 	return ..()
 
@@ -84,6 +86,9 @@
 	var/obj/item/mod/control/mod = get_mod()
 	var/obj/item/target = get_target()
 	if(!user || user != user_ref?.resolve() || QDELETED(source) || QDELETED(mod) || QDELETED(target))
+		return FALSE
+	// Список скинов и предпросмотр передаются один раз при открытии окна.
+	if(mod.theme?.type != initial_theme_type || WEAKREF(mod.wearer) != wearer_ref)
 		return FALSE
 	var/obj/item/mod/module/protean_paint/paint_module = astype(source, /obj/item/mod/module/protean_paint)
 	var/obj/item/mod/paint/kit = astype(source, /obj/item/mod/paint)
@@ -131,7 +136,7 @@
 	var/obj/item/mod/control/mod = get_mod()
 	var/list/options = list()
 	for(var/skin in skins)
-		options += list(list("id" = skin))
+		options += list(list("id" = skin, "label" = skins[skin]))
 	var/obj/item/clothing/mod_part/part = target
 	var/current_skin = istype(part) ? part.get_visual_skin() : mod.get_visual_skin()
 	var/current_color = target.atom_colours ? target.atom_colours[FIXED_COLOUR_PRIORITY] : null
@@ -306,18 +311,19 @@
 			skin = suit_part.get_visual_skin()
 		var/selected = target == mod || target == part
 		var/list/sprites = list()
-		sprites[skin] = get_part_sprite(part, skin)
+		sprites[skin] = get_part_sprite(mod, part, skin)
 		if(selected)
 			for(var/option in skins)
-				sprites[option] = get_part_sprite(part, option)
+				sprites[option] = get_part_sprite(mod, part, option)
 		layers += list(list("skin" = skin, "color" = part.color, "selected" = selected, "sprites" = sprites))
 	return layers
 
-/datum/mod_paint_editor/proc/get_part_sprite(obj/item/part, skin)
+/datum/mod_paint_editor/proc/get_part_sprite(obj/item/mod/control/mod, obj/item/part, skin)
 	var/static/list/cache = list()
-	var/state = "[skin]-[initial(part.icon_state)]-sealed"
-	if(!(state in cached_icon_states(part.mob_overlay_icon)))
-		state = "[skin]-[initial(part.icon_state)]"
+	var/open_state = "[skin]-[initial(part.icon_state)]"
+	var/state = mod.theme.resolve_worn_state(mod, "[open_state]-sealed")
+	if(!icon_exists(part.mob_overlay_icon, state))
+		state = mod.theme.resolve_worn_state(mod, open_state)
 	var/key = "[part.mob_overlay_icon]|[state]"
 	if(!cache[key])
 		cache[key] = icon2base64(icon(part.mob_overlay_icon, state, SOUTH, 1))

@@ -25,6 +25,10 @@
 	var/alt_covers_chest = FALSE // for adjusted/rolled-down jumpsuits, FALSE = exposes chest and arms, TRUE = exposes arms only
 	var/dummy_thick = FALSE // is able to hold accessories on its item
 
+// Форма может заменить окраску и детали видимого слоя, сохранив его размер и позицию.
+/obj/item/clothing/under/proc/get_genital_mask(organ_slot, source_icon, source_state)
+	return null
+
 /obj/item/clothing/under/worn_overlays(isinhands = FALSE, icon_file, used_state, style_flags = NONE)
 	. = ..()
 	if(isinhands)

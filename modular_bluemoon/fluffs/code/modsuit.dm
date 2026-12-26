@@ -343,6 +343,20 @@
 		),
 	)
 
+	paint_only_skins = list("anom_arch_humanoid" = "AA-MOD для гуманоида")
+
+/datum/mod_theme/research/anomalous_archeotech/resolve_worn_state(obj/item/mod/control/mod, worn_state)
+	var/obj/item/mod/control/pre_equipped/protean/suit = mod
+	if(!istype(suit) || !ishuman(suit.wearer))
+		return worn_state
+	var/mob/living/carbon/human/protean = suit.get_protean()
+	if(!protean || suit.wearer == protean)
+		return worn_state
+	switch(worn_state)
+		if("anom_arch-chestplate", "anom_arch-chestplate-sealed", "anom_arch-helmet", "anom_arch-helmet-sealed")
+			return replacetext(worn_state, "anom_arch-", "anom_arch_humanoid-")
+	return worn_state
+
 //////////////////////////////////////////////////////////
 /obj/item/modsuit_modkit/syndicate_sec
 	name = "Syndicate MODsuit theme Kit"
