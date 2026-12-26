@@ -152,7 +152,7 @@
 	if(!istext(url) || findtextEx(url, "\\") || strip_control_chars(url) != url)
 		return FALSE
 	// strip_control_chars сохраняет табуляцию и переводы строк для многострочного текста.
-	if(findtextEx(url, " ") || findtextEx(url, "\t") || findtextEx(url, "\r") || findtextEx(url, "\n"))
+	if(findtextEx(url, " ") || findtextEx(url, "\t") || findtextEx(url, ascii2text(13)) || findtextEx(url, "\n"))
 		return FALSE
 	var/static/regex/web_url = regex(@"^https?://[^/?#\s]+[^\s]*$", "i")
 	return web_url.Find(url) == 1 && web_url.match == url
