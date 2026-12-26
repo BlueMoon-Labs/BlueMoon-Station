@@ -1638,7 +1638,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 				if(return_warning)
 					return_warning[1] = "You somehow have a suit with no defined allowed items for suit storage, stop that."
 				return FALSE
-			if(I.w_class > WEIGHT_CLASS_BULKY)
+			if(I.w_class > WEIGHT_CLASS_BULKY && !(I.slot_flags & ITEM_SLOT_SUITSTORE))
 				if(return_warning)
 					return_warning[1] = "The [I.name] is too big to attach."
 				return FALSE
@@ -2654,7 +2654,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			H.burn_blood(H.getFireLoss() - burn_before)
 		if(TOX)
 			var/damage_amount = forced ? damage : damage * hit_percent * H.physiology.tox_mod
-			H.adjustToxLoss(damage_amount)
+			return !!H.adjustToxLoss(damage_amount, forced = forced)
 		if(OXY)
 			var/damage_amount = forced ? damage : damage * hit_percent * H.physiology.oxy_mod
 			H.adjustOxyLoss(damage_amount)

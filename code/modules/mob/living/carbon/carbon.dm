@@ -23,6 +23,17 @@
 	// из /datum/looping_sound/breathing в прямом пути вообще не работают.
 	breathing_loop = new(src, _direct = FALSE)
 
+/mob/living/carbon/ComponentInitialize()
+	. = ..()
+	RegisterSignal(src, SIGNAL_TRAIT(TRAIT_NEVER_WOUNDED), PROC_REF(on_wound_immunity_change))
+
+/mob/living/carbon/proc/on_wound_immunity_change(datum/source, change)
+	SIGNAL_HANDLER
+	if(change != COMPONENT_ADD_TRAIT)
+		return
+	for(var/datum/wound/wound as anything in all_wounds?.Copy())
+		qdel(wound)
+
 /mob/living/carbon/Destroy()
 	//This must be done first, so the mob ghosts correctly before DNA etc is nulled
 	. =  ..()

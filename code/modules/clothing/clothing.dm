@@ -100,6 +100,8 @@
 
 /obj/item/clothing/worn_overlays(isinhands, icon_file, used_state, style_flags)
 	. = ..()
+	if(!isinhands && forge_layer_state && forge_material && mob_overlay_icon)
+		. += mutable_appearance(mob_overlay_icon, "[forge_layer_state]-a", color = forge_material.color)
 	if(length(accessory_mob_overlays))
 		. += accessory_mob_overlays
 
@@ -458,6 +460,8 @@ MOVED TO: modular_splurt/code/module/clothing/clothing.dm
 
 /obj/item/clothing/update_overlays()
 	. = ..()
+	if(forge_layer_state && forge_material)
+		. += mutable_appearance(icon, "[forge_layer_state]-a", color = forge_material.color)
 	if(damaged_clothes)
 		var/index = "[REF(initial(icon))]-[initial(icon_state)]"
 		var/static/list/damaged_clothes_icons = list()

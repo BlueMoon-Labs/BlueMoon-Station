@@ -26,16 +26,23 @@
 	cooked_type = /obj/item/reagent_containers/food/snacks/meat/steak/fish
 	tastes = list("fish" = 1)
 	foodtype = MEAT | SEAFOOD | RAW
+	var/parasites = TRUE
 
 /obj/item/reagent_containers/food/snacks/carpmeat/Initialize(mapload)
 	. = ..()
 	eatverb = pick("bite","chew","choke down","gnaw","swallow","chomp")
+
+/obj/item/reagent_containers/food/snacks/carpmeat/attempt_forcefeed(mob/living/M, mob/living/user)
+	. = ..()
+	if(. && parasites && prob(50)) // успешно укусили
+		M.ForceContractDisease(new /datum/disease/parasite(), make_copy = FALSE, del_on_fail = TRUE)
 
 /obj/item/reagent_containers/food/snacks/carpmeat/imitation
 	icon_state = "fishfillet_imitation"
 	name = "imitation carp fillet"
 	desc = "Almost just like the real thing, kinda."
 	foodtype = MEAT | SEAFOOD
+	parasites = FALSE
 
 /obj/item/reagent_containers/food/snacks/fishfingers
 	icon = 'modular_bluemoon/fishing/icons/obj/food.dmi'
@@ -69,40 +76,6 @@
 	filling_color = "#ee7676"
 	tastes = list("fish" = 1, "pan seared vegtables" = 1)
 	foodtype = MEAT | VEGETABLES | FRIED | SEAFOOD
-
-/obj/item/reagent_containers/food/snacks/sushi_basic
-	name = "funa hosomaki"
-	desc = "A small cylindrical kudzu skin, filled with rice and fish."
-	icon_state = "sushie_basic"
-	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 2)
-	list_reagents = list(/datum/reagent/consumable/nutriment = 4)
-	bitesize = 10
-	filling_color = "#F2EEEA" //rgb(242, 238, 234)
-	tastes = list("fish" = 1, "rice" = 2, "salt" = 1)
-	foodtype = MEAT | VEGETABLES | SEAFOOD
-
-/obj/item/reagent_containers/food/snacks/sushi_adv
-	name = "funa nigiri"
-	desc = "A peace  of carp lightly placed on some rice."
-	icon_state = "sushie_adv"
-	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 2)
-	list_reagents = list(/datum/reagent/consumable/nutriment = 6)
-	bitesize = 10
-	filling_color = "#F2EEEA" //rgb(242, 238, 234)
-	tastes = list("fish" = 2, "rice" = 2, "salt" = 1)
-	foodtype = MEAT | VEGETABLES | SEAFOOD
-
-/obj/item/reagent_containers/food/snacks/sushi_pro
-	name = "funa nigiri"
-	desc = "A well prepared peace  of the best of the carp fillet placed on rice. Looks fancy and fresh!"
-	icon_state = "sushie_pro"
-	bonus_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/nutriment/vitamin = 2)
-	list_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/consumable/nutriment/vitamin = 2)
-	bitesize = 10
-	filling_color = "#F2EEEA" //rgb(242, 238, 234)
-	tastes = list("fish" = 3, "rice" = 2, "salt" = 1)
-	foodtype = MEAT | VEGETABLES | SEAFOOD
-
 
 ////////////////////////////////////////////MEATS AND ALIKE////////////////////////////////////////////
 
