@@ -735,6 +735,8 @@ export const TguiTarget = new Juke.Target({
     'tgui/vite.base.config.cjs',
     'tgui/vite.tgui.config.cjs',
     'tgui/vite.tgui-panel.config.cjs',
+    'tgui/scripts/build-lazy.mjs',
+    'tgui/packages/tgui/lazyInterfaces.json',
     'tgui/**/package.json',
     'tgui/packages/**/*.+(js|cjs|ts|tsx|scss)',
   ],
@@ -743,10 +745,12 @@ export const TguiTarget = new Juke.Target({
     'tgui/public/tgui.bundle.js',
     'tgui/public/tgui-panel.bundle.css',
     'tgui/public/tgui-panel.bundle.js',
+    'tgui/public/tgui.lazy.*.bundle.js',
   ],
   executes: async () => {
     await yarn('vite', 'build', '--mode=production', '--config', 'vite.tgui.config.cjs');
     await yarn('vite', 'build', '--mode=production', '--config', 'vite.tgui-panel.config.cjs');
+    await yarn('node', 'scripts/build-lazy.mjs', '--mode', 'production');
   },
 });
 
@@ -793,6 +797,7 @@ export const TguiAnalyzeTarget = new Juke.Target({
   executes: async () => {
     await yarn('vite', 'build', '--mode=production', '--sourcemap', '--config', 'vite.tgui.config.cjs');
     await yarn('vite', 'build', '--mode=production', '--sourcemap', '--config', 'vite.tgui-panel.config.cjs');
+    await yarn('node', 'scripts/build-lazy.mjs', '--mode', 'production', '--sourcemap');
   },
 });
 

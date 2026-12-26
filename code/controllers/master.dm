@@ -193,11 +193,14 @@ GLOBAL_REAL(Master, /datum/controller/master) = new
 			Master = src
 			var/list/subsytem_types = subtypesof(/datum/controller/subsystem)
 			sortTim(subsytem_types, GLOBAL_PROC_REF(cmp_subsystem_init))
-			//Find any abandoned subsystem from the previous master (if there was any)
+			// При первом запуске GLOB создаётся ниже, а global.vars ещё не готов к чтению.
+			// Искать оставшиеся подсистемы нужно только при восстановлении контроллера.
 			var/list/existing_subsystems = list()
-			for(var/global_var in global.vars)
-				if (istype(global.vars[global_var], /datum/controller/subsystem))
-					existing_subsystems += global.vars[global_var]
+			if(GLOB)
+				for(var/global_var in global.vars)
+					var/datum/controller/subsystem/subsystem = global.vars[global_var]
+					if(istype(subsystem))
+						existing_subsystems += subsystem
 			//Either init a new SS or if an existing one was found use that
 			for(var/I in subsytem_types)
 				var/datum/controller/subsystem/existing_subsystem = locate(I) in existing_subsystems

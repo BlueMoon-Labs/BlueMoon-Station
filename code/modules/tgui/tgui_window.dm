@@ -415,6 +415,21 @@
 		send_message("asset/stylesheet", batched_spritesheet.css_filename())
 	send_raw_message(asset.get_serialized_url_mappings())
 
+/datum/tgui_window/proc/send_lazy_interface_asset()
+	if(!client || !locked || !locked_by || locked_by.closing || QDELETED(locked_by) || locked_by.window != src)
+		return FALSE
+	if(!locked_by.user || locked_by.user.client != client)
+		return FALSE
+	var/datum/asset/lazy_asset = get_tgui_lazy_asset(locked_by.interface)
+	if(!lazy_asset)
+		return FALSE
+	if(lazy_asset in sent_assets)
+		// Повтор присылает только сопоставление URL: файл уже в кэше клиента.
+		send_raw_message(lazy_asset.get_serialized_url_mappings())
+	else
+		send_asset(lazy_asset)
+	return TRUE
+
 /**
  * private
  *
@@ -455,6 +470,8 @@
 	// being suspended.
 	if(type == "log" && href_list["fatal"])
 		fatally_errored = TRUE
+	if(type == "lazyInterface")
+		send_lazy_interface_asset()
 	// Mark window as ready since we received this message from somewhere
 	if(status != TGUI_WINDOW_READY)
 		status = TGUI_WINDOW_READY
@@ -629,13 +646,14 @@
 	oversized_payloads -= payload_id
 	send_message("payloadDropped", list("id" = payload_id))
 
-/// Возвращает URL для загрузки tgui-ассета. Если задан dev_server_ip,
-/// бандлы (js/css главного tgui и панели) перенаправляются на dev-сервер
-/// для hot-reload; остальные ассеты возвращаются без изменений.
+// Возвращает URL для загрузки tgui-ассета. Если задан dev_server_ip,
+// бандлы (js/css главного tgui, панели и ленивых интерфейсов) перенаправляются
+// на dev-сервер для hot-reload; остальные ассеты возвращаются без изменений.
 /proc/tgui_resolve_asset_url(name, url, dev_server_ip)
 	if(!length(dev_server_ip))
 		return url
-	if(name == "tgui.bundle.js" || name == "tgui.bundle.css" \
-		|| name == "tgui-panel.bundle.js" || name == "tgui-panel.bundle.css")
+	if(name in list("tgui.bundle.js", "tgui.bundle.css", \
+		"tgui-panel.bundle.js", "tgui-panel.bundle.css") \
+		|| (copytext(name, 1, 11) == "tgui.lazy." && copytext(name, -10) == ".bundle.js"))
 		return "http://[dev_server_ip]:[TGUI_DEV_SERVER_PORT]/[name]"
 	return url

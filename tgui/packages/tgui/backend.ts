@@ -57,18 +57,31 @@ type OutgoingPayloadQueue = {
   acked: number;
 };
 
-const initialState = {
+type BackendReducerState = {
+  config: Record<string, any>,
+  data: Record<string, any>,
+  shared: Record<string, any>,
+  local: Record<string, any>,
+  outgoingPayloadQueues: Record<string, OutgoingPayloadQueue>,
+  suspended: number | false,
+  suspending: boolean,
+};
+
+const initialState: BackendReducerState = {
   config: {},
   data: {},
   shared: {},
   local: {},
-  outgoingPayloadQueues: {} as Record<string, OutgoingPayloadQueue>,
+  outgoingPayloadQueues: {},
   // Start as suspended
-  suspended: Date.now() as number | false,
+  suspended: Date.now(),
   suspending: false,
 };
 
-export const backendReducer = (state = initialState, action) => {
+export const backendReducer = (
+  state: BackendReducerState = initialState,
+  action: { type: string; payload?: any },
+): BackendReducerState => {
   const { type, payload } = action;
 
   if (type === 'backend/update') {
@@ -103,7 +116,7 @@ export const backendReducer = (state = initialState, action) => {
       config,
       data,
       shared,
-      suspended: false as const,
+      suspended: false,
     };
   }
 
@@ -537,7 +550,7 @@ type BackendState<TData> = {
   local: Record<string, any>,
   outgoingPayloadQueues: Record<string, OutgoingPayloadQueue>,
   suspending: boolean,
-  suspended: number | false,
+  suspended: BackendReducerState['suspended'],
 }
 
 /**
