@@ -206,7 +206,31 @@ GLOBAL_LIST_INIT(hidden_interaction_additional, HIDDEN_INTERACTION_ADDITIONAL)
 		target.log_message("[write_log_target] [user]", LOG_VICTIM, log_globally = FALSE)
 	display_interaction(user, target, is_hidden)
 	post_interaction(user, target, apply_cooldown, is_hidden)
+	dirty_nearby_toilets(user, target)
 	return TRUE
+
+/// Возвращает вариант загрязнения унитаза или null, если интеракция не должна его пачкать.
+/datum/interaction/proc/get_toilet_dirt_variant()
+	return null
+
+/// Пачкает унитазы на тайлах участников и на соседних доступных тайлах.
+/datum/interaction/proc/dirty_nearby_toilets(mob/living/user, mob/living/target)
+	var/dirt_variant = get_toilet_dirt_variant()
+	if(!dirt_variant)
+		return
+	var/list/nearby_toilets = list()
+	for(var/mob/living/participant as anything in list(user, target))
+		if(QDELETED(participant))
+			continue
+		var/turf/participant_turf = get_turf(participant)
+		if(!participant_turf)
+			continue
+		for(var/obj/structure/toilet/toilet as anything in range(1, participant_turf))
+			if((toilet in nearby_toilets) || !toilet.Adjacent(participant))
+				continue
+			nearby_toilets += toilet
+	for(var/obj/structure/toilet/toilet as anything in nearby_toilets)
+		toilet.apply_dirt(dirt_variant)
 
 /// Display the message
 /datum/interaction/proc/display_interaction(mob/living/user, mob/living/target, is_hidden = FALSE)

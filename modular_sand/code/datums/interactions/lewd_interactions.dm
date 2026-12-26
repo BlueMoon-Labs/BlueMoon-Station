@@ -15,6 +15,9 @@
 
 	hearts_effect = TRUE
 
+/datum/interaction/lewd/get_toilet_dirt_variant()
+	return pick("sperm_toilet", "urine_toilet")
+
 /datum/interaction/lewd/evaluate_user(mob/living/user, silent = TRUE, apply_cooldown = TRUE)
 	. = ..()
 	if(!.)

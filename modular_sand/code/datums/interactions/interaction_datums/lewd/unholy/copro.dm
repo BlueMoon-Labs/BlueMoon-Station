@@ -13,6 +13,9 @@
 	user.do_faceshit(target, is_hidden)
 	target.apply_external_stink()
 
+/datum/interaction/lewd/unholy/hard/do_faceshit/get_toilet_dirt_variant()
+	return "feces_toilet"
+
 /datum/interaction/lewd/unholy/hard/do_crotchshit/
 	description = "Насрать на промежность."
 	required_from_target_exposed = NONE
@@ -27,6 +30,9 @@
 /datum/interaction/lewd/unholy/hard/do_crotchshit/display_interaction(mob/living/user, mob/living/target, is_hidden)
 	user.do_crotchshit(target, is_hidden)
 	target.apply_external_stink()
+
+/datum/interaction/lewd/unholy/hard/do_crotchshit/get_toilet_dirt_variant()
+	return "feces_toilet"
 
 /datum/interaction/lewd/unholy/hard/do_shitfuck
 	description = "Трахнуть в задницу с говнецом."
@@ -50,6 +56,9 @@
 
 	playlewdinteractionsound(get_turf(target), 'sound/items/bikehorn.ogg', 40, 1, DEFAULT_INTERACTION_SOUND_EXTRARANGE(is_hidden), local_only = is_hidden)
 
+/datum/interaction/lewd/unholy/hard/do_shitfuck/get_toilet_dirt_variant()
+	return "feces_toilet"
+
 /datum/interaction/lewd/unholy/hard/suck_shit
 	description = "Высосать говно из задницы."
 	required_from_target_exposed = INTERACTION_REQUIRE_ANUS
@@ -60,6 +69,9 @@
 	interaction_sound = null
 	write_log_target = "его говно высосал из задницы"
 	write_log_user = "высосал говно из задницы"
+
+/datum/interaction/lewd/unholy/hard/suck_shit/get_toilet_dirt_variant()
+	return "feces_toilet"
 
 /datum/interaction/lewd/unholy/hard/suck_shit/display_interaction(mob/living/user, mob/living/target, is_hidden)
 	user.suck_shit(target, is_hidden)

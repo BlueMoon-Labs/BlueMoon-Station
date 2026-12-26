@@ -1296,6 +1296,14 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 				target.reagents.reaction(user, INGEST, min(5/target.reagents.total_volume, 1))
 				target.reagents.trans_to(user, target.reagents.total_volume, log = TRUE)
 			qdel(target)
+	else if(istype(target, /obj/structure/toilet) && target.base_icon_state != initial(target.base_icon_state))
+		user.visible_message(span_notice("[user] начинает вылизывать унитаз."), span_notice("Вы начинаете слизывать грязь с унитаза..."))
+		if(!do_after(user, cleanspeed, target = target))
+			return
+		if(QDELETED(src) || QDELETED(target) || !user.CanReach(target))
+			return
+		if(SEND_SIGNAL(target, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_MEDIUM) & COMPONENT_CLEANED)
+			to_chat(user, span_notice("Вы вылизали унитаз до блеска."))
 	else if(isobj(target)) //hoo boy. danger zone man
 		if(istype(target,/obj/item/trash))
 			user.visible_message("[user] nibbles away at \the [target.name].", "<span class='warning'>You begin to nibble away at \the [target.name]...</span>")

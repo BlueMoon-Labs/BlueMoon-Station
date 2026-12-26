@@ -18,23 +18,44 @@
 	var/buildstackamount = 1
 	var/flush_cooldown = 150
 	var/next_flush = 0
+	var/static/list/dirty_variants = list(
+		"feces_toilet" = "Унитаз HT-451. Кто-то измазал его калом.",
+		"bloody_toilet" = "Унитаз HT-451. На фарфоре видны брызги и потёки крови.",
+		"filthy_toilet" = "Унитаз HT-451. Среди разводов кала видны пятна крови.",
+		"sperm_toilet" = "Унитаз HT-451. На фарфоре остались густые белёсые следы спермы.",
+		"urine_toilet" = "Унитаз HT-451. Фарфор покрыт жёлтыми потёками мочи.",
+	)
 	attack_hand_speed = CLICK_CD_MELEE
 	attack_hand_is_action = TRUE
 
 /obj/structure/toilet/Initialize(mapload)
 	. = ..()
-	if(mapload && type == /obj/structure/toilet && !color && prob(DIRTY_TOILET_CHANCE))
-		var/static/list/dirty_variants = list(
-			"feces_toilet" = "Унитаз HT-451. Кто-то измазал его калом.",
-			"bloody_toilet" = "Унитаз HT-451. На фарфоре видны брызги и потёки крови.",
-			"filthy_toilet" = "Унитаз HT-451. Среди разводов кала видны пятна крови.",
-		)
-		base_icon_state = pick(dirty_variants)
-		desc = dirty_variants[base_icon_state]
 	open = round(rand(0, 1))
-	update_icon()
+	if(mapload && type == /obj/structure/toilet && !color && prob(DIRTY_TOILET_CHANCE))
+		apply_dirt(pick(dirty_variants))
+	else
+		update_icon()
 
 #undef DIRTY_TOILET_CHANCE
+
+/obj/structure/toilet/proc/apply_dirt(variant)
+	if(type != /obj/structure/toilet || color || !dirty_variants[variant] || base_icon_state != initial(base_icon_state))
+		return FALSE
+	base_icon_state = variant
+	desc = dirty_variants[variant]
+	RegisterSignal(src, COMSIG_COMPONENT_CLEAN_ACT, PROC_REF(on_cleaned))
+	update_appearance(UPDATE_ICON_STATE)
+	return TRUE
+
+/obj/structure/toilet/proc/on_cleaned(datum/source, strength)
+	SIGNAL_HANDLER
+	if(strength < CLEAN_MEDIUM)
+		return NONE
+	UnregisterSignal(src, COMSIG_COMPONENT_CLEAN_ACT)
+	base_icon_state = initial(base_icon_state)
+	desc = initial(desc)
+	update_appearance(UPDATE_ICON_STATE)
+	return COMPONENT_CLEANED
 
 /obj/structure/toilet/Destroy()
 	if(loc)
@@ -113,6 +134,9 @@
 
 /obj/structure/toilet/attackby(obj/item/I, mob/living/user, params)
 	add_fingerprint(user)
+	// Пока унитаз грязный, мыло и язык должны чистить его, а не попадать в открытый бачок.
+	if(base_icon_state != initial(base_icon_state) && istype(I, /obj/item/soap))
+		return ..()
 	if(I.tool_behaviour == TOOL_CROWBAR)
 		to_chat(user, "<span class='notice'>You start to [cistern ? "replace the lid on the cistern" : "lift the lid off the cistern"]...</span>")
 		playsound(loc, 'sound/effects/stonedoor_openclose.ogg', 50, 1)

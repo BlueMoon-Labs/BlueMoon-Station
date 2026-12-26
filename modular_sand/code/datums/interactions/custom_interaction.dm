@@ -190,6 +190,11 @@ GLOBAL_LIST_INIT(custom_interaction_orgasm_targets, list(
 	var/partner_requires_telekinesis = FALSE
 	var/requires_review = FALSE
 
+/datum/interaction/custom/get_toilet_dirt_variant()
+	if(interaction_type == CUSTOM_INTERACTION_TYPE_NORMAL)
+		return null
+	return pick("sperm_toilet", "urine_toilet")
+
 /datum/interaction/custom/proc/get_lust_amount(level = arousal_level)
 	switch(level)
 		if(CUSTOM_AROUSAL_LIGHT)
@@ -567,6 +572,7 @@ GLOBAL_LIST_INIT(custom_interaction_orgasm_targets, list(
 	apply_effect(user, target, arousal_level, self_arousal_organ, self_orgasm, self_orgasm_organ, self_orgasm_target, is_hidden)
 	if(user != target)
 		apply_effect(target, user, partner_arousal_level, partner_arousal_organ, partner_orgasm, partner_orgasm_organ, partner_orgasm_target, is_hidden)
+	dirty_nearby_toilets(user, target)
 	if(apply_cooldown)
 		COOLDOWN_START(user, last_interaction_time, 0.5 SECONDS)
 	if(user != target)

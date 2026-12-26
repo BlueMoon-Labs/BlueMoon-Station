@@ -37,6 +37,8 @@
 	// Куда должен кончить partner
 	var/target_cum_in
 
+/datum/interaction/lewd/unholy/piss/get_toilet_dirt_variant()
+	return "urine_toilet"
 
 /datum/interaction/lewd/unholy/piss/proc/format_message(message, mob/living/user, mob/living/partner)
 	if(!istext(message))
