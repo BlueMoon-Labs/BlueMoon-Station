@@ -170,9 +170,13 @@ GLOBAL_LIST_EMPTY(renegade_recruit_portrait_cache)
 	recruited_agent = invitee_mind.add_antag_datum(recruited_agent)
 	if(!recruited_agent)
 		return
-	var/datum/antagonist/renegade/recruiter_antag = resolve_mind()?.has_antag_datum(/datum/antagonist/renegade)
+	var/datum/antagonist/renegade/recruiter_antag = recruiter_mind?.has_antag_datum(/datum/antagonist/renegade)
 	if(recruiter_antag)
 		recruiter_antag.recruited_agents++
+		// Досье читает сохранённый флаг цели, а не результат проверки в конце раунда.
+		for(var/datum/objective/renegade/recruit_agent/objective in recruiter_antag.objectives)
+			objective.completed = objective.check_completion()
+		SStgui.update_uis(recruiter_antag)
 	if(user && !QDELETED(user))
 		to_chat(user, span_notice("Контакт [target.real_name] принял предложение InteQ."))
 
