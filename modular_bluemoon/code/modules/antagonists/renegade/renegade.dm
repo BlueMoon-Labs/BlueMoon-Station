@@ -103,7 +103,7 @@
 		pending_ability_choices[unlock_key] = list("threshold" = threshold, "candidates" = candidates)
 		to_chat(owner.current, span_notice("Открыт рынок имплантов: выберите одну способность за порог репутации [threshold] в аплинке."))
 		SStgui.update_uis(uplink)
-	if(uplink.reputation >= RENEGADE_REPUTATION_GOAL)
+	if(renegade_round_has_final_goal() && uplink.reputation >= RENEGADE_REPUTATION_GOAL)
 		grant_final_operation()
 
 /datum/antagonist/renegade/proc/grant_final_operation()
@@ -339,10 +339,10 @@
 	data["theme"] = "inteq"
 	data["intro"] = "Вы — оперативник InteQ Renegade. Выполняйте контракты, набирайте репутацию и доведите операцию до финала."
 	data["allies"] = "Другие ренегаты InteQ не являются вашими автоматическими союзниками: у каждого собственные контракты и интересы."
-	data["goal"] = "Достигните 1500 репутации и выполните финальную операцию InteQ."
+	data["goal"] = renegade_round_has_final_goal() ? "Достигните [RENEGADE_REPUTATION_GOAL] репутации и выполните финальную операцию InteQ." : "Достигните [RENEGADE_REPUTATION_MAX_MEDIUM] репутации InteQ. Финальная операция в этом режиме недоступна."
 	data["phrases"] = "Кодовые фразы InteQ выдаются через защищённый канал."
 	data["responses"] = "Кодовые ответы InteQ выдаются через защищённый канал."
-	data["reputation_goal"] = RENEGADE_REPUTATION_GOAL
+	data["reputation_goal"] = renegade_get_reputation_cap()
 	return data
 
 /datum/antagonist/renegade/ui_data(mob/user)
@@ -368,7 +368,7 @@
 	update_explanation_text()
 
 /datum/objective/gain_reputation/update_explanation_text()
-	explanation_text = "Наберите [RENEGADE_REPUTATION_GOAL] репутации InteQ."
+	explanation_text = "Наберите [renegade_get_reputation_cap()] репутации InteQ."
 
 /datum/objective/gain_reputation/check_completion()
 	var/list/datum/mind/owners = get_owners()
@@ -376,7 +376,7 @@
 		return FALSE
 	for(var/datum/mind/M in owners)
 		var/datum/component/uplink/renegade/uplink = get_renegade_uplink_for_mind(M)
-		if(!uplink || uplink.reputation < RENEGADE_REPUTATION_GOAL)
+		if(!uplink || uplink.reputation < renegade_get_reputation_cap())
 			return FALSE
 	return TRUE
 
@@ -535,6 +535,13 @@
 		if(istype(objective, operation_type))
 			return TRUE
 	return FALSE
+
+// Потолок репутации: в Dynamic Medium ренегат не выходит за 1000 и не получает финальную операцию.
+/proc/renegade_get_reputation_cap()
+	return GLOB.round_type == ROUNDTYPE_DYNAMIC_MEDIUM ? RENEGADE_REPUTATION_MAX_MEDIUM : RENEGADE_REPUTATION_MAX
+
+/proc/renegade_round_has_final_goal()
+	return GLOB.round_type != ROUNDTYPE_DYNAMIC_MEDIUM
 
 // Roundstart-рулсет Dynamic для ренегатов: отдельный от трейторов.
 /datum/dynamic_ruleset/roundstart/renegade

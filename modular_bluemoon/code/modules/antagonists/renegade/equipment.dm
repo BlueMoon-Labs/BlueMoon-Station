@@ -24,7 +24,7 @@
 	if(!uplink_flag)
 		src.uplink_flag = UPLINK_TRAITORS
 		update_items()
-	reputation = clamp(reputation, RENEGADE_REPUTATION_EXCOMMUNICATED, RENEGADE_REPUTATION_MAX)
+	reputation = clamp(reputation, RENEGADE_REPUTATION_EXCOMMUNICATED, renegade_get_reputation_cap())
 	next_personal_objective_time = world.time + RENEGADE_FIRST_DIRECTIVE_DELAY
 
 /datum/component/uplink/renegade/Destroy()
@@ -102,7 +102,7 @@
 
 /datum/component/uplink/renegade/proc/add_reputation(amount)
 	var/old_reputation = reputation
-	reputation = clamp(reputation + amount, RENEGADE_REPUTATION_EXCOMMUNICATED, RENEGADE_REPUTATION_MAX)
+	reputation = clamp(reputation + amount, RENEGADE_REPUTATION_EXCOMMUNICATED, renegade_get_reputation_cap())
 	for(var/threshold in list(RENEGADE_REPUTATION_LOW, RENEGADE_REPUTATION_STANDARD, RENEGADE_REPUTATION_GOOD, RENEGADE_REPUTATION_EXCELLENT, RENEGADE_REPUTATION_ELITE, RENEGADE_REPUTATION_MAX))
 		if(old_reputation < threshold && reputation >= threshold && !(threshold in announced_reputation_thresholds))
 			announced_reputation_thresholds += threshold
@@ -279,7 +279,7 @@
 	renegade?.check_ability_unlocks()
 	.["reputation"] = reputation
 	.["reputation_name"] = renegade_reputation_tier(reputation)
-	.["reputation_progress"] = clamp(round(reputation / RENEGADE_REPUTATION_MAX * 100), 0, 100)
+	.["reputation_progress"] = clamp(round(reputation / renegade_get_reputation_cap() * 100), 0, 100)
 	.["completed_directives"] = completed_directive_names
 	// Контракт окна BeeStation Uplink: координаты, время и цели лежат в корне data.
 	var/list/directive_data = SSdirectives.get_uplink_data(src)

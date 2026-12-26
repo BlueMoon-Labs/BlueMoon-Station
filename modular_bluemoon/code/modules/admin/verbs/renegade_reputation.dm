@@ -32,7 +32,7 @@
 	var/datum/mind/selected_mind = selected_uplink.resolve_mind()
 	if(!selected_mind?.current || !selected_mind.has_antag_datum(/datum/antagonist/renegade))
 		return
-	var/amount = tgui_input_number(admin_mob, "Сколько репутации выдать?", "Репутация Renegade", default = 100, max_value = RENEGADE_REPUTATION_MAX, min_value = 1, round_value = TRUE)
+	var/amount = tgui_input_number(admin_mob, "Сколько репутации выдать?", "Репутация Renegade", default = 100, max_value = renegade_get_reputation_cap(), min_value = 1, round_value = TRUE)
 	if(!check_rights(R_ADMIN) || !amount || !isnum(amount) || amount < 1 || QDELETED(selected_uplink))
 		return
 	selected_mind = selected_uplink.resolve_mind()
