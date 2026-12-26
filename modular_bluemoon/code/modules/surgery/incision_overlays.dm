@@ -53,8 +53,16 @@
 /datum/surgery/proc/access_sprite_file()
 	return uses_service_panel() ? 'modular_bluemoon/icons/mob/human/service_panels.dmi' : 'modular_bluemoon/icons/mob/human/incisions.dmi'
 
+// У видов без спрайтов ушибов и ожогов остаётся обычный хирургический доступ.
+/datum/surgery/proc/can_show_access()
+	if(QDELETED(operated_bodypart) || operated_bodypart.owner != target)
+		return FALSE
+	if(istype(operated_bodypart, /obj/item/bodypart/l_leg/naga_tail) || istype(operated_bodypart, /obj/item/bodypart/vox_tail))
+		return FALSE
+	return operated_bodypart.species_id != "husk"
+
 /datum/surgery/proc/access_animation(new_stage)
-	if(new_stage <= incision_stage || !operated_bodypart?.dmg_overlay_type)
+	if(new_stage <= incision_stage || !can_show_access())
 		return
 	switch(new_stage)
 		if(INCISION_SHALLOW)
@@ -65,7 +73,7 @@
 			return "expose"
 
 /datum/surgery/proc/update_incision(new_stage)
-	if(QDELETED(operated_bodypart) || operated_bodypart.owner != target || !operated_bodypart.dmg_overlay_type)
+	if(QDELETED(operated_bodypart) || operated_bodypart.owner != target)
 		return
 	// При работе внутри полости повторный надрез не сужает наружный разрез.
 	if(new_stage && !uses_service_panel())
@@ -86,8 +94,7 @@
 	var/list/blood_tint = wound_color_matrix(get_wound_color())
 	var/list/incisions = list()
 	for(var/datum/surgery/procedure as anything in surgeries)
-		var/obj/item/bodypart/part = procedure.operated_bodypart
-		if(!procedure.incision_stage || QDELETED(part) || part.owner != src || !part.dmg_overlay_type || (part.body_part & hidden_parts))
+		if(!procedure.incision_stage || procedure.target != src || !procedure.can_show_access() || (procedure.operated_bodypart.body_part & hidden_parts))
 			continue
 		var/state = "[procedure.surgery_silhouette()]_[procedure.surgery_site()]_[stages[procedure.incision_stage]]"
 		var/mutable_appearance/incision = mutable_appearance(procedure.access_sprite_file(), state, -LOWER_MEDICINE_LAYER)
