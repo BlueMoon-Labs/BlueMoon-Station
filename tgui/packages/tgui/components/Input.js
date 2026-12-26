@@ -16,6 +16,37 @@ export const toInputValue = value => (
     : String(value)
 );
 
+export const focusInputOnMount = (input, autoSelect) => {
+  let controller;
+  let timeout;
+  const cleanup = () => {
+    cancelAnimationFrame(frame);
+    clearTimeout(timeout);
+    controller?.abort();
+  };
+  const frame = requestAnimationFrame(() => {
+    input.focus();
+    if (!autoSelect || !input.value) {
+      return;
+    }
+    input.select();
+    // BYOND может сбросить выделение при открытии окна. Восстанавливаем
+    // его только до первого действия пользователя или потери фокуса.
+    controller = new AbortController();
+    const { signal } = controller;
+    for (const event of ['mousedown', 'keydown', 'input', 'paste', 'blur']) {
+      input.addEventListener(event, cleanup, { signal });
+    }
+    document.addEventListener('selectionchange', () => {
+      if (document.activeElement === input && input.selectionStart === input.selectionEnd && input.value) {
+        input.select();
+      }
+    }, { signal });
+    timeout = setTimeout(cleanup, 1000);
+  });
+  return cleanup;
+};
+
 export class Input extends Component {
   constructor() {
     super();
@@ -92,33 +123,13 @@ export class Input extends Component {
     }
     if (this.props.autoFocus || this.props.autoSelect) {
       this.setState({ editing: true }, () => {
-        requestAnimationFrame(() => {
-          const input = this.inputRef.current;
-          if (!input) return;
-          input.focus();
-          if (this.props.autoSelect) {
-            input.select();
-            // Re-select when external forces (BYOND window manager) reset selection
-            const reselect = () => {
-              if (document.activeElement === input
-                  && input.selectionStart === input.selectionEnd
-                  && input.value.length > 0) {
-                input.select();
-              }
-            };
-            const cleanup = () => {
-              document.removeEventListener('selectionchange', reselect);
-              input.removeEventListener('mousedown', cleanup);
-              input.removeEventListener('keydown', cleanup);
-            };
-            document.addEventListener('selectionchange', reselect);
-            input.addEventListener('mousedown', cleanup, { once: true });
-            input.addEventListener('keydown', cleanup, { once: true });
-            setTimeout(cleanup, 1000);
-          }
-        });
+        this.cancelFocus = focusInputOnMount(input, this.props.autoSelect);
       });
     }
+  }
+
+  componentWillUnmount() {
+    this.cancelFocus?.();
   }
 
   shouldComponentUpdate(nextProps, nextState) {
