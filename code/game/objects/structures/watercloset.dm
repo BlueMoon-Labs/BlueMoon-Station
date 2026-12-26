@@ -1,8 +1,11 @@
+#define DIRTY_TOILET_CHANCE 15
+
 /obj/structure/toilet
 	name = "toilet"
 	desc = "The HT-451, a torque rotation-based, waste disposal unit for small matter. This one seems remarkably clean."
 	icon = 'icons/obj/watercloset.dmi'
 	icon_state = "toilet00"
+	base_icon_state = "toilet"
 	density = FALSE
 	anchored = TRUE
 	can_buckle = TRUE
@@ -20,8 +23,18 @@
 
 /obj/structure/toilet/Initialize(mapload)
 	. = ..()
+	if(mapload && type == /obj/structure/toilet && !color && prob(DIRTY_TOILET_CHANCE))
+		var/static/list/dirty_variants = list(
+			"feces_toilet" = "Унитаз HT-451. Кто-то измазал его калом.",
+			"bloody_toilet" = "Унитаз HT-451. На фарфоре видны брызги и потёки крови.",
+			"filthy_toilet" = "Унитаз HT-451. Среди разводов кала видны пятна крови.",
+		)
+		base_icon_state = pick(dirty_variants)
+		desc = dirty_variants[base_icon_state]
 	open = round(rand(0, 1))
 	update_icon()
+
+#undef DIRTY_TOILET_CHANCE
 
 /obj/structure/toilet/Destroy()
 	if(loc)
@@ -86,7 +99,7 @@
 		update_icon()
 
 /obj/structure/toilet/update_icon_state()
-	icon_state = "toilet[open][cistern]"
+	icon_state = "[base_icon_state][open][cistern]"
 
 /obj/structure/toilet/deconstruct()
 	if(!(flags_1 & NODECONSTRUCT_1))
