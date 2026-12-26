@@ -327,7 +327,7 @@
 	entry.name = H.name
 	entry.icon = H.icon
 	entry.icon_state = H.icon_state
-	entry.overlays = H.get_overlays_copy(list(HANDS_LAYER, HANDCUFF_LAYER, LEGCUFF_LAYER))
+	entry.overlays = H.get_overlays_copy(list(HANDS_LAYER, HANDS_BEHIND_LAYER, HANDCUFF_LAYER, LEGCUFF_LAYER))
 	prof.profile_snapshot = entry
 
 	for(var/slot in GLOB.slots)

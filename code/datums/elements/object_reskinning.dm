@@ -61,16 +61,27 @@
 	// Get our choices
 	var/list/items = list()
 	for(var/reskin_option in to_reskin.unique_reskin)
-		var/reskin_icon = to_reskin.unique_reskin[reskin_option]["icon"]
-		var/reskin_icon_state = to_reskin.unique_reskin[reskin_option]["icon_state"]
+		var/list/reskin_data = to_reskin.unique_reskin[reskin_option]
+		var/reskin_icon = reskin_data[RESKIN_ICON_STATE_FILE]
+		var/reskin_icon_state = reskin_data[RESKIN_ICON_STATE]
 		var/item_image
 		if(reskin_icon || reskin_icon_state)
-			item_image = image(
-				icon = reskin_icon ? reskin_icon : to_reskin.icon,
-				icon_state = reskin_icon_state ? reskin_icon_state : to_reskin.icon_state,
+			var/preview_icon = reskin_icon ? reskin_icon : to_reskin.icon
+			var/preview_icon_state = reskin_icon_state ? reskin_icon_state : to_reskin.icon_state
+			var/mutable_appearance/preview = mutable_appearance(
+				preview_icon,
+				preview_icon_state,
 				pixel_x = to_reskin.base_pixel_x,
 				pixel_y = to_reskin.base_pixel_y,
 			)
+			if(to_reskin.color)
+				preview.color = to_reskin.color
+			var/reskin_overlay_state = reskin_data["overlay_state"]
+			if(reskin_overlay_state)
+				var/mutable_appearance/overlay_preview = mutable_appearance(preview_icon, reskin_overlay_state)
+				overlay_preview.appearance_flags = RESET_COLOR
+				preview.add_overlay(overlay_preview)
+			item_image = preview
 		else
 			item_image = new /mutable_appearance(to_reskin)
 		items += list("[reskin_option]" = item_image)

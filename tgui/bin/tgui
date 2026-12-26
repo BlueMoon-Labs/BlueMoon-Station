@@ -55,6 +55,7 @@ task-build() {
   cd "${base_dir}"
   yarn run vite build --config vite.tgui.config.cjs "${@}"
   yarn run vite build --config vite.tgui-panel.config.cjs "${@}"
+  node scripts/build-lazy.mjs "${@}"
 }
 
 ## Runs development watchers

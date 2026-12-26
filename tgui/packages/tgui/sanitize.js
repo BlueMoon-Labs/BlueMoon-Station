@@ -52,9 +52,14 @@ const advTag = ['img', 'video', 'source', 'track'];
 // Attributes that are explicitly forbidden (removed even if tag is allowed)
 const defAttr = ['class', 'style'];
 
+/**
+ * @param {string} html
+ * @param {object} [options]
+ * @returns {string}
+ */
 export const sanitizeHtml = (html, options) => {
   if (DOMPurify.isSupported) {
-    return DOMPurify.sanitize(html || '', options);
+    return /** @type {string} */ (DOMPurify.sanitize(html || '', options));
   }
   const text = document.createElement('span');
   text.textContent = html || '';

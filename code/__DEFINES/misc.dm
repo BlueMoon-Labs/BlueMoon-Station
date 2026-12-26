@@ -90,7 +90,9 @@ Will print: "/mob/living/carbon/human/death" (you can optionally embed it in a s
 
 #define BODY_HARDLIGHT_LAYER       50
 #define TOP_LAYER                  51
-#define TOTAL_LAYERS              51
+// Предметы в руках, которые в части направлений должны уходить под тело.
+#define HANDS_BEHIND_LAYER         52
+#define TOTAL_LAYERS              52
 /// Tops have a separate overlay cache, but render just underneath shirts.
 #define TOP_WORN_LAYER (SHIRT_LAYER + 0.1)
 /// При Always visible грудь и регулируемый бюстгальтер образуют пару над верхней одеждой.
