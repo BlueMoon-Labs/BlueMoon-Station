@@ -366,7 +366,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 "neckfire" = FALSE,
 "neckfire_color" = "ffffff",
 "puddle_slime_fea" = FALSE,
-"slime_independent_hair" = FALSE
+"slime_independent_hair" = TRUE
 )
 
 	var/list/custom_emote_panel = list() //user custom emote panel

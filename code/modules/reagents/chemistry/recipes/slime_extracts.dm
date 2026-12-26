@@ -176,7 +176,8 @@
 		var/obj/B = new chosen(T)
 		if(prob(5))//Fry it!
 			B.fry() // actually set the name and colour it
-		add_foodtype(B, FOOD_SILVER_SLIME)
+		if(istype(B, /obj/item/reagent_containers/food))
+			ADD_TRAIT(B, TRAIT_FOOD_SILVER, INNATE_TRAIT)
 		if(prob(50))
 			for(var/j in 1 to rand(1, 3))
 				step(B, pick(NORTH,SOUTH,EAST,WEST))

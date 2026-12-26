@@ -414,3 +414,13 @@
 /obj/item/organ/tongue/arachnid/Initialize(mapload)
 	. = ..()
 	languages_possible = languages_possible_arachnid
+
+/obj/item/organ/tongue/jelly
+	name = "jelly tongue"
+	ru_name = "желейный язык"
+	ru_name_capital = "Желейный язык"
+	desc = "Эластичный язык слайма. Звучит совсем как осенняя космическая птица."
+	zone = BODY_ZONE_CHEST
+	organ_flags = ORGAN_UNREMOVABLE
+	say_mod = "chirps"
+	say_mod_ru = "чирикает"

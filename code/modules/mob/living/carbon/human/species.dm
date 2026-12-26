@@ -398,22 +398,19 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	var/obj/item/organ/stomach/stomach = C.getorganslot(ORGAN_SLOT_STOMACH)
 	var/obj/item/organ/tail/tail = C.getorganslot(ORGAN_SLOT_TAIL)
 
-	var/should_have_brain = !(HAS_TRAIT(C, TRAIT_DULLAHAN)) // do not mess with a dullahans brain
+	var/is_dullahan = HAS_TRAIT(C, TRAIT_DULLAHAN)
 	var/should_have_heart = mutant_heart && !(NOBLOOD in species_traits)
 	var/should_have_lungs = ((TRAIT_AUXILIARY_LUNGS in inherent_traits) || !(TRAIT_NOBREATH in inherent_traits))
 	var/should_have_appendix = !(TRAIT_NOHUNGER in inherent_traits)
-	var/should_have_eyes = !(HAS_TRAIT(C, TRAIT_DULLAHAN)) // .. or their eyes
-	var/should_have_ears = TRUE
-	var/should_have_tongue = TRUE
 	var/should_have_liver = !(NOLIVER in species_traits)
 	var/should_have_stomach = !(NOSTOMACH in species_traits)
 	var/should_have_tail = mutanttail
 
-	if(brain && (replace_current || !should_have_brain))
-		if(!brain.decoy_override)//Just keep it if it's fake
-			brain.Remove(TRUE,TRUE)
-			QDEL_NULL(brain)
-	if(should_have_brain && !brain)
+	// Отделённая голова дуллахана хранит ссылку на его мозг.
+	if(!is_dullahan && brain && replace_current && !brain.decoy_override)
+		brain.Remove(TRUE, TRUE)
+		QDEL_NULL(brain)
+	if(!is_dullahan && !brain)
 		brain = new mutant_brain()
 		brain.Insert(C, TRUE, TRUE)
 
@@ -468,25 +465,31 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		tail = new mutanttail()
 		tail.Insert(C)
 
-	if(C.get_bodypart(BODY_ZONE_HEAD))
-		if(eyes && (replace_current || !should_have_eyes))
+	var/has_head = C.get_bodypart(BODY_ZONE_HEAD)
+	var/is_jelly = isjellyperson(C)
+	if(!is_dullahan && replace_current)
+		// Без головы заменяем только грудные органы слайма, в том числе при потере вида.
+		var/has_jelly_organs = is_jelly || istype(old_species, /datum/species/jelly)
+		if(eyes && (has_head || (has_jelly_organs && eyes.zone == BODY_ZONE_CHEST)))
 			eyes.Remove(TRUE)
 			QDEL_NULL(eyes)
-		if(should_have_eyes && !eyes)
+		if(ears && (has_head || (has_jelly_organs && ears.zone == BODY_ZONE_CHEST)))
+			ears.Remove(TRUE)
+			QDEL_NULL(ears)
+		if(tongue && (has_head || (has_jelly_organs && tongue.zone == BODY_ZONE_CHEST)))
+			tongue.Remove(TRUE)
+			QDEL_NULL(tongue)
+
+	if(!is_dullahan && (has_head || is_jelly))
+		if(!eyes)
 			eyes = new mutanteyes
 			eyes.Insert(C, TRUE)
 
-		if(ears && (replace_current || !should_have_ears))
-			ears.Remove(TRUE)
-			QDEL_NULL(ears)
-		if(should_have_ears && !ears)
+		if(!ears)
 			ears = new mutantears
 			ears.Insert(C)
 
-		if(tongue && (replace_current || !should_have_tongue))
-			tongue.Remove(TRUE)
-			QDEL_NULL(tongue)
-		if(should_have_tongue && !tongue)
+		if(!tongue)
 			tongue = new mutanttongue
 			tongue.Insert(C)
 

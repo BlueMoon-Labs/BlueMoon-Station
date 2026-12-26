@@ -161,8 +161,8 @@ Behavior that's still missing from this component that original food items had t
 		owner.reagents.reaction(eater, INGEST, fraction)
 		owner.reagents.trans_to(eater, bite_consumption)
 		bitecount++
-		On_Consume(eater)
 		checkLiked(fraction, eater)
+		On_Consume(eater)
 
 		//Invoke our after eat callback if it is valid
 		if(after_eat)
@@ -197,11 +197,20 @@ Behavior that's still missing from this component that original food items had t
 		to_chat(H, "<span class='warning'>You don't feel so good...</span>")
 		H.adjust_disgust(25 + 30 * fraction)
 	else
-		if(foodtypes & H.dna.species.toxic_food)
+		if(HAS_TRAIT(parent, TRAIT_FOOD_SILVER))
+			if(!isjellyperson(H))
+				to_chat(H, span_warning("Что за странная на вид еда? От неё становится дурно."))
+				H.adjust_disgust(25 + 30 * fraction)
+				SEND_SIGNAL(H, COMSIG_ADD_MOOD_EVENT, "toxic_food", /datum/mood_event/disgusting_food)
+			else
+				to_chat(H, span_notice("Блюдо из серебряного экстракта! Настоящий деликатес."))
+				H.adjust_disgust(-5 - 2.5 * fraction)
+				SEND_SIGNAL(H, COMSIG_ADD_MOOD_EVENT, "fav_food", /datum/mood_event/favorite_food)
+		else if(foodtypes & H.dna.species.toxic_food)
 			to_chat(H,"<span class='warning'>What the hell was that thing?!</span>")
 			H.adjust_disgust(25 + 30 * fraction)
 			SEND_SIGNAL(H, COMSIG_ADD_MOOD_EVENT, "toxic_food", /datum/mood_event/disgusting_food)
-		else if((foodtypes & H.dna.species.disliked_food) && !(foodtypes & H.dna.species.liked_food & FOOD_SILVER_SLIME))
+		else if(foodtypes & H.dna.species.disliked_food)
 			to_chat(H,"<span class='notice'>That didn't taste very good...</span>")
 			H.adjust_disgust(11 + 15 * fraction)
 			SEND_SIGNAL(H, COMSIG_ADD_MOOD_EVENT, "gross_food", /datum/mood_event/gross_food)

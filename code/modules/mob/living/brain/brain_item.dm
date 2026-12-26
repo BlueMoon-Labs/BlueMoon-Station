@@ -148,11 +148,14 @@
 
 /obj/item/organ/brain/attackby(obj/item/O, mob/user, params)
 	user.DelayNextAction(CLICK_CD_MELEE)
-	if(brainmob)
-		O.attack(brainmob, user) //Oh noooeeeee
-
 	if(istype(O, /obj/item/organ_storage)) //BUG_PROBABLE_CAUSE
 		return //Borg organ bags shouldn't be killing brains
+
+	if(check_for_repair(O, user))
+		return TRUE
+
+	if(brainmob)
+		O.attack(brainmob, user) //Oh noooeeeee
 
 	if((organ_flags & ORGAN_FAILING) && O.is_drainable() && O.reagents.has_reagent(/datum/reagent/medicine/neurine)) //Neurine fixes dead brains
 		. = TRUE //don't do attack animation.
@@ -349,6 +352,9 @@
 	name = "slime nucleus"
 	desc = "A slimey membranous mass from a slimeperson."
 	icon_state = "brain-s"
+
+/obj/item/organ/brain/proc/check_for_repair(obj/item/item, mob/user)
+	return FALSE
 
 
 ////////////////////////////////////TRAUMAS////////////////////////////////////////
