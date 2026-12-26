@@ -58,7 +58,32 @@ GLOBAL_LIST_INIT(emissive_blocked_layers, list(
 		SET_PLANE_EXPLICIT(emissive, EMISSIVE_PLANE, offset_spokesman)
 	emissive.color = GLOB.emissive_color
 	emissive.appearance_flags = (emissive.appearance_flags & ~KEEP_APART) | KEEP_TOGETHER | TILE_BOUND | PIXEL_SCALE
-	return emissive
+	return align_head_emissive(source, emissive)
+
+// У высоких ушей центр кадра выше центра тела. Вращаем и свечение, и блокер
+// вокруг центра тайла, оставляя смещения и локальную трансформацию внутри группы.
+/proc/align_head_emissive(image/source, mutable_appearance/mask)
+	var/mutable_appearance/part = astype(source, /mutable_appearance)
+	if(part?.category != "HEAD" || !part.icon)
+		return mask
+
+	// У раскрашенных в игре иконок размер зависит от рисунка. Кэшируем только размеры DMI.
+	var/icon/frame = part.icon
+	if(istype(frame))
+		if(frame.Width() == world.icon_size && frame.Height() == world.icon_size)
+			return mask
+	else
+		var/list/size = context_menu_icon_size(part.icon)
+		if(size[1] == world.icon_size && size[2] == world.icon_size)
+			return mask
+
+	var/mutable_appearance/group = mutable_appearance('icons/effects/effects.dmi', "nothing", mask.layer, mask.plane, appearance_flags = mask.appearance_flags)
+	group.category = part.category
+	mask.plane = FLOAT_PLANE
+	mask.layer = FLOAT_LAYER
+	mask.appearance_flags = NONE
+	group.overlays = list(mask)
+	return group
 
 // Координаты надетой вещи становятся известны только после центрирования и смещений вида.
 /mutable_appearance/emissive_clothing
@@ -120,4 +145,4 @@ GLOBAL_LIST_INIT(emissive_blocked_layers, list(
 		SET_PLANE_EXPLICIT(blocker, EMISSIVE_PLANE, offset_spokesman)
 	blocker.color = GLOB.em_block_color
 	blocker.appearance_flags = (blocker.appearance_flags & ~KEEP_APART) | KEEP_TOGETHER | TILE_BOUND | PIXEL_SCALE
-	return blocker
+	return align_head_emissive(source, blocker)
