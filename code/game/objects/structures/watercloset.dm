@@ -140,6 +140,13 @@
 
 /obj/structure/toilet/attackby(obj/item/I, mob/living/user, params)
 	add_fingerprint(user)
+	if(base_icon_state != initial(base_icon_state) && istype(I, /obj/item/kitchen/fork))
+		if(SEND_SIGNAL(src, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_MEDIUM) & COMPONENT_CLEANED)
+			user.visible_message(
+				span_notice("[user] соскабливает вилкой грязь с [src]."),
+				span_notice("Вы соскабливаете вилкой грязь с [src]."),
+			)
+		return STOP_ATTACK_PROC_CHAIN
 	// Пока унитаз грязный, мыло и язык должны чистить его, а не попадать в открытый бачок.
 	if(base_icon_state != initial(base_icon_state) && istype(I, /obj/item/soap))
 		return ..()
