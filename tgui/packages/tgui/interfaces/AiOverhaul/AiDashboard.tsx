@@ -1,4 +1,7 @@
+import type { BooleanLike } from 'common/react';
 import { useState } from 'react';
+
+import { useBackend } from '../../backend';
 import {
   Box,
   Button,
@@ -10,8 +13,6 @@ import {
   Section,
   Stack,
 } from '../../components';
-import type { BooleanLike } from 'common/react';
-import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
 import { CpuThermalStatus, NetworkHeader } from './Common';
 import type { DisplayTelemetry } from './displayFeedback';
@@ -107,201 +108,11 @@ export function AiDashboard() {
           application="Нейронная панель"
           telemetry={data.display_telemetry}
         >
-          <NetworkHeader
-            title={data.identity || 'Нейронная среда'}
-            signal={
-              data.intrusion ||
-              (data.temperature_limit > 0 &&
-                data.temperature >= data.temperature_limit)
-                ? 'alert'
-                : data.core_status !== 'Online' ||
-                    data.integrity < 40 ||
-                    !data.current_cpu ||
-                    (data.nominal_cpu || 0) > data.current_cpu + 0.001
-                  ? 'degraded'
-                  : 'nominal'
-            }
-            status={
-              data.intrusion
-                ? 'ПОСТОРОННЕЕ ПОДКЛЮЧЕНИЕ К СТОЙКЕ ЗАКОНОВ'
-                : data.temperature_limit > 0 &&
-                    data.temperature >= data.temperature_limit
-                  ? 'ПРЕВЫШЕН ПРЕДЕЛ ТЕМПЕРАТУРЫ'
-                  : data.core_status !== 'Online'
-                    ? 'НЕТ СВЯЗИ С ЯДРОМ'
-                    : data.integrity < 40
-                      ? 'ЦЕЛОСТНОСТЬ СНИЖЕНА'
-                      : !data.current_cpu
-                        ? 'CPU НЕ ВЫДЕЛЕН'
-                        : (data.nominal_cpu || 0) > data.current_cpu + 0.001
-                          ? 'ТЕПЛОВОЕ ОГРАНИЧЕНИЕ CPU'
-                          : 'ЯДРО В СЕТИ'
-            }
-            subtitle={`${data.network_name || 'Нейронная сеть'} · ${data.core_status_label || 'Неизвестно'} · ${data.location_name || 'Местоположение неизвестно'}`}
-          />
-          <CpuThermalStatus
-            nominal={data.nominal_cpu}
-            effective={data.current_cpu}
-          />
-          <Button icon="scale-balanced" onClick={() => act('show_laws')} mb={1}>
-            Мои законы
-          </Button>
-          {!!data.intrusion && (
-            <NoticeBox danger>
-              {' '}
-              БЕЗОПАСНОСТЬ / Постороннее подключение к стойке законов ·
-              источник: {data.intrusion.source} · обнаружено{' '}
-              {data.intrusion.elapsed}с назад. Попросите экипаж нажать ПКМ
-              пустой рукой по вашему ядру или исходной стойке законов и
-              отключить устройство (10 секунд). Переход в другое ядро также
-              разрывает соединение.{' '}
-            </NoticeBox>
-          )}
-          {!data.current_cpu && (
-            <NoticeBox>
-              {' '}
-              CPU не выделен. Попросите оператора с доступом выделить
-              вычислительные ресурсы.{' '}
-            </NoticeBox>
-          )}
+          <DashboardStatus />
           <NeuralWorkspace
             focus={tab === 'research' || tab === 'programs'}
-            navigation={
-              <NeuralNavigation
-                selected={tab}
-                onSelect={setTab}
-                items={[
-                  { id: 'overview', label: 'Обзор', icon: 'gauge-high' },
-                  {
-                    id: 'research',
-                    label: 'Исследования',
-                    icon: 'flask',
-                    count: data.available_projects?.length || 0,
-                  },
-                  {
-                    id: 'programs',
-                    label: 'Программы',
-                    icon: 'microchip',
-                    count: data.completed_projects?.length || 0,
-                  },
-                  {
-                    id: 'abilities',
-                    label: 'Способности',
-                    icon: 'bolt',
-                    count: data.chargeable_abilities?.length || 0,
-                  },
-                  {
-                    id: 'profiles',
-                    label: 'Профили',
-                    icon: 'sliders',
-                  },
-                  {
-                    id: 'telemetry',
-                    label: 'Телеметрия',
-                    icon: 'chart-line',
-                  },
-                  {
-                    id: 'events',
-                    label: 'Журнал',
-                    icon: 'list',
-                    count: data.events?.length || 0,
-                  },
-                ]}
-              />
-            }
-            instruments={
-              <>
-                <div className="AiOS__railLabel">ТЕЛЕМЕТРИЯ ЯДРА</div>
-                <div className="AiOS__vitals">
-                  <div className="AiOS__vital">
-                    <Box className="AiOS__eyebrow">ВЫЧИСЛЕНИЯ</Box>
-                    <div className="AiOS__vitalValue">
-                      {(data.current_cpu || 0).toFixed(2)} <span>ТГц</span>
-                    </div>
-                    <ProgressBar value={data.used_cpu || 0} color="blue">
-                      {((data.used_cpu || 0) * 100).toFixed(0)}% выделено{' '}
-                    </ProgressBar>
-                  </div>
-                  <div className="AiOS__vital">
-                    <Box className="AiOS__eyebrow">ПАМЯТЬ</Box>
-                    <div className="AiOS__vitalValue">
-                      {data.used_ram || 0} / {data.current_ram || 0}{' '}
-                      <span>ТБ</span>
-                    </div>
-                    <ProgressBar
-                      value={safeRatio(data.used_ram, data.current_ram)}
-                      color="teal"
-                    >
-                      {freeRam} ТБ свободно{' '}
-                    </ProgressBar>
-                  </div>
-                  <div className="AiOS__vital">
-                    <Box className="AiOS__eyebrow">ТЕМПЕРАТУРА</Box>
-                    <div
-                      className="AiOS__vitalValue"
-                      style={{
-                        color:
-                          data.temperature_limit > 0 &&
-                          data.temperature >= data.temperature_limit
-                            ? '#ffada1'
-                            : undefined,
-                      }}
-                    >
-                      {data.temperature?.toFixed(1) || '—'} <span>К</span>
-                    </div>
-                    <Box color="label">
-                      {data.temperature_limit?.toFixed(1) || '—'} К — предел{' '}
-                    </Box>
-                  </div>
-                  <div className="AiOS__vital">
-                    <Box className="AiOS__eyebrow">ЦЕЛОСТНОСТЬ</Box>
-                    <div className="AiOS__vitalValue">
-                      {Math.max(
-                        0,
-                        Math.min(100, (data.integrity + 100) / 2),
-                      ).toFixed(0)}{' '}
-                      <span>%</span>
-                    </div>
-                    <Box color="label">
-                      {data.core_status_label || 'Состояние ядра неизвестно'}
-                    </Box>
-                  </div>
-                </div>
-                <Section fitted className="AiOS__diagnostics">
-                  <Collapsible title="Диагностика связи" icon="network-wired">
-                    <dl className="AiOS__diagnosticRows">
-                      <div>
-                        <dt>Расположение ядра</dt>
-                        <dd>
-                          {data.location_name || 'Местоположение неизвестно'} ·{' '}
-                          {data.location_coords || '—'}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt>Нейронная сеть</dt>
-                        <dd>{data.network_name || 'Нет нейронной сети'}</dd>
-                      </div>
-                      <div>
-                        <dt>Координатор ИИ</dt>
-                        <dd>
-                          {data.subcontroller_connected
-                            ? `Подключён · ${data.subcontroller_areas} зон разрешено этим контроллером`
-                            : 'Нет ответа — совместные команды для помещений недоступны'}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt>Журнал наблюдений</dt>
-                        <dd>
-                          {data.telemetry_recording
-                            ? 'Запись местной телеметрии'
-                            : 'Телеметрия недоступна'}
-                        </dd>
-                      </div>
-                    </dl>
-                  </Collapsible>
-                </Section>
-              </>
-            }
+            navigation={<DashboardNavigation tab={tab} onSelect={setTab} />}
+            instruments={<DashboardInstruments data={data} freeRam={freeRam} />}
           >
             {tab === 'overview' ? (
               <NeuralOverview data={data} onNavigate={setTab} />
@@ -671,5 +482,225 @@ export function AiDashboard() {
         </NeuralShell>
       </Window.Content>
     </Window>
+  );
+}
+
+function DashboardStatus() {
+  const { act, data } = useBackend<Data>();
+  return (
+    <>
+      <NetworkHeader
+        title={data.identity || 'Нейронная среда'}
+        signal={
+          data.intrusion ||
+          (data.temperature_limit > 0 &&
+            data.temperature >= data.temperature_limit)
+            ? 'alert'
+            : data.core_status !== 'Online' ||
+                data.integrity < 40 ||
+                !data.current_cpu ||
+                (data.nominal_cpu || 0) > data.current_cpu + 0.001
+              ? 'degraded'
+              : 'nominal'
+        }
+        status={
+          data.intrusion
+            ? 'ПОСТОРОННЕЕ ПОДКЛЮЧЕНИЕ К СТОЙКЕ ЗАКОНОВ'
+            : data.temperature_limit > 0 &&
+                data.temperature >= data.temperature_limit
+              ? 'ПРЕВЫШЕН ПРЕДЕЛ ТЕМПЕРАТУРЫ'
+              : data.core_status !== 'Online'
+                ? 'НЕТ СВЯЗИ С ЯДРОМ'
+                : data.integrity < 40
+                  ? 'ЦЕЛОСТНОСТЬ СНИЖЕНА'
+                  : !data.current_cpu
+                    ? 'CPU НЕ ВЫДЕЛЕН'
+                    : (data.nominal_cpu || 0) > data.current_cpu + 0.001
+                      ? 'ТЕПЛОВОЕ ОГРАНИЧЕНИЕ CPU'
+                      : 'ЯДРО В СЕТИ'
+        }
+        subtitle={`${data.network_name || 'Нейронная сеть'} · ${data.core_status_label || 'Неизвестно'} · ${data.location_name || 'Местоположение неизвестно'}`}
+      />
+      <CpuThermalStatus
+        nominal={data.nominal_cpu}
+        effective={data.current_cpu}
+      />
+      <Button icon="scale-balanced" onClick={() => act('show_laws')} mb={1}>
+        Мои законы
+      </Button>
+      {!!data.intrusion && (
+        <NoticeBox danger>
+          {' '}
+          БЕЗОПАСНОСТЬ / Постороннее подключение к стойке законов ·
+          источник: {data.intrusion.source} · обнаружено{' '}
+          {data.intrusion.elapsed}с назад. Попросите экипаж нажать ПКМ
+          пустой рукой по вашему ядру или исходной стойке законов и
+          отключить устройство (10 секунд). Переход в другое ядро также
+          разрывает соединение.{' '}
+        </NoticeBox>
+      )}
+      {!data.current_cpu && (
+        <NoticeBox>
+          {' '}
+          CPU не выделен. Попросите оператора с доступом выделить
+          вычислительные ресурсы.{' '}
+        </NoticeBox>
+      )}
+    </>
+  );
+}
+
+function DashboardNavigation({
+  tab,
+  onSelect,
+}: {
+  tab: string;
+  onSelect: (tab: string) => void;
+}) {
+  const { data } = useBackend<Data>();
+  return (
+    <NeuralNavigation
+      selected={tab}
+      onSelect={onSelect}
+      items={[
+        { id: 'overview', label: 'Обзор', icon: 'gauge-high' },
+        {
+          id: 'research',
+          label: 'Исследования',
+          icon: 'flask',
+          count: data.available_projects?.length || 0,
+        },
+        {
+          id: 'programs',
+          label: 'Программы',
+          icon: 'microchip',
+          count: data.completed_projects?.length || 0,
+        },
+        {
+          id: 'abilities',
+          label: 'Способности',
+          icon: 'bolt',
+          count: data.chargeable_abilities?.length || 0,
+        },
+        {
+          id: 'profiles',
+          label: 'Профили',
+          icon: 'sliders',
+        },
+        {
+          id: 'telemetry',
+          label: 'Телеметрия',
+          icon: 'chart-line',
+        },
+        {
+          id: 'events',
+          label: 'Журнал',
+          icon: 'list',
+          count: data.events?.length || 0,
+        },
+      ]}
+    />
+  );
+}
+
+function DashboardInstruments({
+  data,
+  freeRam,
+}: {
+  data: Data;
+  freeRam: number;
+}) {
+  return (
+    <>
+      <div className="AiOS__railLabel">ТЕЛЕМЕТРИЯ ЯДРА</div>
+      <div className="AiOS__vitals">
+        <div className="AiOS__vital">
+          <Box className="AiOS__eyebrow">ВЫЧИСЛЕНИЯ</Box>
+          <div className="AiOS__vitalValue">
+            {(data.current_cpu || 0).toFixed(2)} <span>ТГц</span>
+          </div>
+          <ProgressBar value={data.used_cpu || 0} color="blue">
+            {((data.used_cpu || 0) * 100).toFixed(0)}% выделено{' '}
+          </ProgressBar>
+        </div>
+        <div className="AiOS__vital">
+          <Box className="AiOS__eyebrow">ПАМЯТЬ</Box>
+          <div className="AiOS__vitalValue">
+            {data.used_ram || 0} / {data.current_ram || 0}{' '}
+            <span>ТБ</span>
+          </div>
+          <ProgressBar
+            value={safeRatio(data.used_ram, data.current_ram)}
+            color="teal"
+          >
+            {freeRam} ТБ свободно{' '}
+          </ProgressBar>
+        </div>
+        <div className="AiOS__vital">
+          <Box className="AiOS__eyebrow">ТЕМПЕРАТУРА</Box>
+          <div
+            className="AiOS__vitalValue"
+            style={{
+              color:
+                data.temperature_limit > 0 &&
+                data.temperature >= data.temperature_limit
+                  ? '#ffada1'
+                  : undefined,
+            }}
+          >
+            {data.temperature?.toFixed(1) || '—'} <span>К</span>
+          </div>
+          <Box color="label">
+            {data.temperature_limit?.toFixed(1) || '—'} К — предел{' '}
+          </Box>
+        </div>
+        <div className="AiOS__vital">
+          <Box className="AiOS__eyebrow">ЦЕЛОСТНОСТЬ</Box>
+          <div className="AiOS__vitalValue">
+            {Math.max(
+              0,
+              Math.min(100, (data.integrity + 100) / 2),
+            ).toFixed(0)}{' '}
+            <span>%</span>
+          </div>
+          <Box color="label">
+            {data.core_status_label || 'Состояние ядра неизвестно'}
+          </Box>
+        </div>
+      </div>
+      <Section fitted className="AiOS__diagnostics">
+        <Collapsible title="Диагностика связи" icon="network-wired">
+          <dl className="AiOS__diagnosticRows">
+            <div>
+              <dt>Расположение ядра</dt>
+              <dd>
+                {data.location_name || 'Местоположение неизвестно'} ·{' '}
+                {data.location_coords || '—'}
+              </dd>
+            </div>
+            <div>
+              <dt>Нейронная сеть</dt>
+              <dd>{data.network_name || 'Нет нейронной сети'}</dd>
+            </div>
+            <div>
+              <dt>Координатор ИИ</dt>
+              <dd>
+                {data.subcontroller_connected
+                  ? `Подключён · ${data.subcontroller_areas} зон разрешено этим контроллером`
+                  : 'Нет ответа — совместные команды для помещений недоступны'}
+              </dd>
+            </div>
+            <div>
+              <dt>Журнал наблюдений</dt>
+              <dd>
+                {data.telemetry_recording
+                  ? 'Запись местной телеметрии'
+                  : 'Телеметрия недоступна'}
+              </dd>
+            </div>
+          </dl>
+        </Collapsible>
+      </Section>
+    </>
   );
 }

@@ -19,7 +19,9 @@
 	qdel(playing)
 
 /atom/movable/screen/cinematic
-	icon = 'icons/effects/station_explosion.dmi'
+	// Общий лист содержит станцию, отсчёт и итоги. Остальные сцены проигрываются
+	// через flick по файлу, чтобы клиент загружал только нужные анимации.
+	icon = 'icons/effects/station_endings.dmi'
 	icon_state = "station_intact"
 	plane = SPLASHSCREEN_PLANE
 	layer = SPLASHSCREEN_LAYER
@@ -134,7 +136,7 @@
 /datum/cinematic/nuke_win/content()
 	flick("intro_nuke",screen)
 	sleep(35)
-	flick("station_explode_fade_red",screen)
+	flick('icons/effects/station_explode_fade_red.dmi', screen)
 	cinematic_sound(sound('sound/effects/explosion_distant.ogg'))
 	special()
 	screen.icon_state = "summary_nukewin"
@@ -147,7 +149,7 @@
 	sleep(35)
 	cinematic_sound(sound('sound/effects/explosion_distant.ogg'))
 	special()
-	flick("station_intact_fade_red",screen)
+	flick('icons/effects/station_intact_fade_red.dmi', screen)
 	screen.icon_state = "summary_nukefail"
 
 //Also used for blob
@@ -157,7 +159,7 @@
 /datum/cinematic/nuke_selfdestruct/content()
 	flick("intro_nuke",screen)
 	sleep(35)
-	flick("station_explode_fade_red", screen)
+	flick('icons/effects/station_explode_fade_red.dmi', screen)
 	cinematic_sound(sound('sound/effects/explosion_distant.ogg'))
 	special()
 	screen.icon_state = "summary_selfdes"
@@ -176,9 +178,9 @@
 	id = CINEMATIC_MALF
 
 /datum/cinematic/malf/content()
-	flick("intro_malf",screen)
+	flick('icons/effects/station_intro_malf.dmi', screen)
 	sleep(76)
-	flick("station_explode_fade_red",screen)
+	flick('icons/effects/station_explode_fade_red.dmi', screen)
 	cinematic_sound(sound('sound/effects/explosion_distant.ogg'))
 	special()
 	screen.icon_state = "summary_malf"
@@ -188,13 +190,13 @@
 
 /datum/cinematic/cult/content()
 	screen.icon_state = null
-	flick("intro_cult",screen)
+	flick('icons/effects/station_intro_cult.dmi', screen)
 	sleep(25)
 	cinematic_sound(sound('sound/magic/enter_blood.ogg'))
 	sleep(28)
 	cinematic_sound(sound('sound/machines/terminal_off.ogg'))
 	sleep(20)
-	flick("station_corrupted",screen)
+	flick('icons/effects/station_explosion.dmi', screen)
 	cinematic_sound(sound('sound/effects/ghost.ogg'))
 	sleep(70)
 	special()
@@ -205,7 +207,7 @@
 /datum/cinematic/cult_nuke/content()
 	flick("intro_nuke",screen)
 	sleep(35)
-	flick("station_explode_fade_red",screen)
+	flick('icons/effects/station_explode_fade_red.dmi', screen)
 	cinematic_sound(sound('sound/effects/explosion_distant.ogg'))
 	special()
 	screen.icon_state = "summary_cult"
@@ -230,7 +232,7 @@
 /datum/cinematic/nuke_annihilation/content()
 	flick("intro_nuke",screen)
 	sleep(35)
-	flick("station_explode_fade_red",screen)
+	flick('icons/effects/station_explode_fade_red.dmi', screen)
 	cinematic_sound(sound('sound/effects/explosion_distant.ogg'))
 	special()
 	screen.icon_state = "summary_totala"

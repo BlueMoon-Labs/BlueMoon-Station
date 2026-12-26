@@ -429,7 +429,13 @@
 	var/obj/machinery/door/airlock/same_label = allocate(/obj/machinery/door/airlock, lock_keeper_turf(2, 4))
 	var/obj/machinery/door/airlock/welded = allocate(/obj/machinery/door/airlock, lock_keeper_turf(3, 0))
 	welded.welded = TRUE
+	// Название зоны входит в подпись. На арене после других тестов могут остаться разные зоны.
+	var/turf/label_tile = get_turf(same_label)
+	var/area/old_area = get_area(label_tile)
+	var/area/exit_area = get_area(far_exit)
+	exit_area.contents.Add(label_tile)
 	var/list/destinations = knowledge.keeper_destinations(user)
+	old_area.contents.Add(label_tile)
 	var/list/doors = list()
 	var/list/labels = list()
 	for(var/label in destinations)
@@ -441,7 +447,8 @@
 	TEST_ASSERT(!(welded in doors), "Заваренный шлюз не становится выходом.")
 	TEST_ASSERT(same_label in doors, "Отдельный шлюз с тем же направлением и расстоянием сохраняется.")
 	TEST_ASSERT(findtext(labels[north_exit], "север") && findtext(labels[north_exit], "4 кл."), "Подпись выхода называет направление и расстояние: [labels[north_exit]].")
-	TEST_ASSERT(findtext(labels[same_label], "(2)"), "Совпадающая подпись получает номер: [labels[same_label]].")
+	// Оба диагональных выхода в четырёх клетках. Порядок обхода шлюзов не гарантирован.
+	TEST_ASSERT(labels[same_label] == "[labels[far_exit]] (2)" || labels[far_exit] == "[labels[same_label]] (2)", "Совпадающая подпись получает номер: [labels[same_label]], [labels[far_exit]].")
 	TEST_ASSERT(!(far_exit in knowledge.keeper_destinations(user, 3)), "Шлюз дальше радиуса не предлагается.")
 	var/area/room = get_area(user)
 	var/original_flags = room.area_flags

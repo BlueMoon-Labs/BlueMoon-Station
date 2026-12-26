@@ -6,8 +6,9 @@ on:
   push:
     branches:
       - master
-  pull_request_target:
-    types: [opened, synchronize, reopened, closed]
+  workflow_run:
+    workflows: [CI Suite]
+    types: [requested]
   workflow_dispatch:
 
 permissions:
@@ -16,11 +17,12 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: merge-conflicts
+  group: merge-conflicts-${{ github.event.workflow_run.event || 'pull_request' }}
   cancel-in-progress: true
 
 jobs:
   check:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request'
     name: Check conflicts
     runs-on: ubuntu-24.04
     timeout-minutes: 15

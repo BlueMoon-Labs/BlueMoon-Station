@@ -82,6 +82,8 @@
 	for(var/key in objects_before)
 		TEST_ASSERT(objects_before[key] == objects_after[key], "the lighting object of shuttle turf [key] was recreated instead of flying with the turf")
 
+	// Доводим обновления освободившегося причала до обратной стыковки.
+	settle_lighting()
 	TEST_ASSERT_EQUAL(supply.initiate_docking(home), DOCKING_SUCCESS, "the supply shuttle could not return home")
 	compare(before, shuttle_snapshot(supply), "back home")
 	check_footprint(pick_turfs(supply.return_ordered_turfs(supply.x, supply.y, supply.z, supply.dir), before), "shuttle back home")
@@ -98,6 +100,14 @@
 
 /// Доводит отложенную после стыковки работу света так, как её сделал бы SSlighting: тени, смешение зон, очереди.
 /datum/unit_test/shuttle_dock_state/proc/settle_lighting()
+	// Как в SSlighting, обновляем звёздный свет до теней и расчёта источников.
+	var/list/pending_starlight = GLOB.lighting_starlight_queue.Copy()
+	GLOB.lighting_starlight_queue.Cut()
+	for(var/turf/open/space/space_tile as anything in pending_starlight)
+		if(space_tile)
+			space_tile.lighting_flags &= ~TURF_STARLIGHT_QUEUED
+		if(!QDELETED(space_tile) && istype(space_tile))
+			space_tile.update_starlight()
 	for(var/turf/shadow_turf as anything in GLOB.lighting_deferred_shadow_turfs.Copy())
 		var/old_opaque = shadow_turf.lighting_flags & TURF_HAS_OPAQUE_ATOM
 		shadow_turf.recalc_atom_opacity()

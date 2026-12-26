@@ -676,13 +676,12 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 	//Varies based on power, gas content, and heat
 	removed.adjust_moles(GAS_O2, clamp((device_energy * dynamic_heat_modifier + effective_temperature - T0C) / OXYGEN_RELEASE_MODIFIER, 0, 100))
 
-	// Потолок ограничивает СОБСТВЕННЫЙ выброс тепла кристалла ("lower cap on how
-	// much heat can be released per tick" в комментарии дефайна), а не температуру
-	// газа как таковую. Пока set_temperature стоял снаружи, кристалл каждый фаер
-	// срезал вниз ЧУЖОЕ тепло - пожар в камере, эмиттеры, горячий теплоноситель -
-	// то есть работал холодильником собственной камеры и держал её на 2500 * dhm.
-	if(removed.return_temperature() < max_temp_increase)
+	// У осколков ограничиваем только собственный нагрев, сохраняя внешнее тепло.
+	var/can_heat = removed.return_temperature() < max_temp_increase
+	if(can_heat)
 		removed.adjust_heat(device_energy * dynamic_heat_modifier * THERMAL_RELEASE_MODIFIER)
+	// У основного двигателя предел действует и на горячий теплоноситель в камере.
+	if(can_heat || istype(src, /obj/machinery/power/supermatter_crystal/engine))
 		removed.set_temperature(min(removed.return_temperature(), max_temp_increase))
 
 

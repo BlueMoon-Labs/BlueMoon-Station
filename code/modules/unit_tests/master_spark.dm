@@ -86,7 +86,10 @@
 	var/mob/living/carbon/human/walker = allocate(/mob/living/carbon/human)
 	walker.forceMove(fire_turf)
 	TEST_ASSERT(walker.on_fire, "Вход в пламя не поджёг наземную цель")
+	// Горящий человек сам распространяет огонь при контакте с другим мобом.
+	qdel(walker)
 	var/mob/living/carbon/human/flyer = allocate(/mob/living/carbon/human)
-	flyer.movement_type = FLYING
-	flyer.forceMove(fire_turf)
+	flyer.setMovetype(flyer.movement_type | FLYING)
+	TEST_ASSERT(flyer.movement_type & FLYING, "Перед входом в пламя цель должна лететь")
+	TEST_ASSERT(flyer.forceMove(fire_turf), "Летящая цель должна попасть на клетку с пламенем")
 	TEST_ASSERT(!flyer.on_fire, "Пламя подожгло летящую цель")

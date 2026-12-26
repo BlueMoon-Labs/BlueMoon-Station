@@ -1,3 +1,6 @@
+import type { BooleanLike } from 'common/react';
+
+import { useBackend } from '../../backend';
 import {
   Box,
   Button,
@@ -6,8 +9,6 @@ import {
   ProgressBar,
   Section,
 } from '../../components';
-import type { BooleanLike } from 'common/react';
-import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
 import { NetworkHeader } from './Common';
 import { NeuralShell } from './NeuralOS';

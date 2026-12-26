@@ -383,7 +383,7 @@
 	var/price = round(econ_pack_price(arms))
 	var/max_topup = round(price * settings.surplus_topup_max_share / 100)
 	var/shortfall = max_topup - 1
-	var/cargo_base = cargo.budget_threshold() + cargo.owed_to_staff()
+	var/cargo_base = cargo.budget_threshold() + cargo.owed_to_staff() + cargo.owed + cargo.shielded() + cargo.saving_goal_amount()
 	var/datum/computer_file/program/department_budget/app = allocate(/datum/computer_file/program/department_budget)
 	econ_test_set_balance(security.account, price - max_topup - 1)
 	econ_test_set_balance(cargo.account, cargo_base + price)

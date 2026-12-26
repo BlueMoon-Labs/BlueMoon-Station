@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
 } from 'react';
+
 import { Icon } from '../../components';
 
 const pageSize = 4;

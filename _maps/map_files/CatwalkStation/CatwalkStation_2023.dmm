@@ -8140,9 +8140,7 @@
 	dir = 4
 	},
 /obj/machinery/door/airlock/external{
-	name = "Supply Dock Airlock";
-	req_access_txt = "84";
-	req_access = "84"
+	name = "Supply Dock Airlock"
 	},
 /obj/effect/turf_decal/stripes/yellow/line{
 	dir = 8
@@ -14524,10 +14522,6 @@
 /obj/structure/cable/yellow{
 	icon_state = "0-8"
 	},
-/obj/machinery/door/poddoor/preopen{
-	id = "ntr";
-	name = "privacy door"
-	},
 /turf/open/floor/wood,
 /area/command/heads_quarters/ntr)
 "dcX" = (
@@ -17708,9 +17702,7 @@
 	dir = 8
 	},
 /obj/machinery/door/airlock/external{
-	name = "Supply Dock Airlock";
-	req_access_txt = "84";
-	req_access = "84"
+	name = "Supply Dock Airlock"
 	},
 /obj/effect/turf_decal/stripes/yellow/line{
 	dir = 4
@@ -36892,8 +36884,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/supply/mining,
 /obj/effect/mapping_helpers/airlock/access/all/supply/shipping,
 /obj/machinery/door/airlock/mining{
-	name = "Deliveries";
-	req_access = "84"
+	name = "Deliveries"
 	},
 /turf/open/floor/plasteel,
 /area/cargo/storage)
@@ -51902,9 +51893,7 @@
 	dir = 4
 	},
 /obj/machinery/door/airlock/external{
-	name = "Supply Dock Airlock";
-	req_access_txt = "84";
-	req_access = "84"
+	name = "Supply Dock Airlock"
 	},
 /obj/effect/turf_decal/stripes/yellow/line{
 	dir = 8
@@ -73430,10 +73419,6 @@
 /obj/structure/cable/yellow{
 	icon_state = "0-8"
 	},
-/obj/machinery/door/poddoor/preopen{
-	id = "ntr";
-	name = "privacy door"
-	},
 /turf/open/floor/wood,
 /area/command/heads_quarters/ntr)
 "pFn" = (
@@ -77826,8 +77811,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/supply/mining,
 /obj/effect/mapping_helpers/airlock/access/all/supply/shipping,
 /obj/machinery/door/airlock/mining{
-	name = "Deliveries";
-	req_access = "84"
+	name = "Deliveries"
 	},
 /turf/open/floor/plasteel,
 /area/cargo/storage)
@@ -94700,8 +94684,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/supply/mining,
 /obj/effect/mapping_helpers/airlock/access/all/supply/shipping,
 /obj/machinery/door/airlock/mining{
-	name = "Deliveries";
-	req_access = "84"
+	name = "Deliveries"
 	},
 /turf/open/floor/plasteel,
 /area/cargo/storage)
@@ -95255,10 +95238,6 @@
 	},
 /obj/structure/cable/yellow{
 	icon_state = "0-2"
-	},
-/obj/machinery/door/poddoor/preopen{
-	id = "ntr";
-	name = "privacy door"
 	},
 /turf/open/floor/wood,
 /area/command/heads_quarters/ntr)

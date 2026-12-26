@@ -62,7 +62,7 @@
 	allocated += droid.mind
 	droid.put_in_hands(rifle)
 	TEST_ASSERT(rifle.datum_flags & DF_ISPROCESSING, "Разряженная винтовка в руках HK-47 не встала на подзарядку")
-	droid.set_nutrition(HK_RIFLE_MIN_NUTRITION + HK_RIFLE_NUTRITION_PER_SHOT)
+	set_hk_test_charge(droid, HK_RIFLE_MIN_NUTRITION + HK_RIFLE_NUTRITION_PER_SHOT)
 	var/half_period = HK_RIFLE_RECHARGE_TIME / (2 SECONDS)
 	rifle.process(half_period)
 	TEST_ASSERT_EQUAL(rifle.cell.charge, 0, "Винтовка HK подзарядилась раньше срока")

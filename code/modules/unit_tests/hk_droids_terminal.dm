@@ -15,13 +15,20 @@
 /datum/antagonist/hk47/contract_fixture/upgrade_test/poll_ghost_servant()
 	return test_candidates.Copy()
 
+// Для проверки порогов задаём батарею с линейным соответствием единиц заряда
+// и показаний голода. Иначе первая же трата пересчитает голод от полной батареи.
+/datum/unit_test/proc/set_hk_test_charge(mob/living/carbon/human/droid, amount)
+	droid.synth_battery.maxcharge = NUTRITION_LEVEL_FULL * SYNTH_GQ_PER_NUTRITION
+	droid.synth_battery.charge = amount * SYNTH_GQ_PER_NUTRITION
+	droid.sync_synth_nutrition()
+
 /datum/unit_test/proc/allocate_hk47_droid()
 	var/mob/living/carbon/human/droid = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
 	droid.set_species(/datum/species/ipc/hk/hk47)
 	droid.real_name = HK47_NAME
 	droid.name = HK47_NAME
 	droid.equipOutfit(/datum/outfit/hk47)
-	droid.set_nutrition(NUTRITION_LEVEL_FED)
+	set_hk_test_charge(droid, NUTRITION_LEVEL_FED)
 	droid.mind_initialize()
 	allocated += droid.mind
 	var/datum/antagonist/hk47/contract_fixture/upgrade_test/hunter = new
@@ -195,7 +202,7 @@
 	TEST_ASSERT(hunter.buy_upgrade("thrusters"), "thrusters bought")
 	var/obj/item/organ/cyberimp/chest/thrusters/hk/engine = droid.getorganslot(ORGAN_SLOT_THRUSTERS)
 	TEST_ASSERT(istype(engine), "the thrusters are in the chest")
-	droid.set_nutrition(HK47_UPGRADE_MIN_NUTRITION + HK47_THRUSTER_NUTRITION_PER_TILE)
+	set_hk_test_charge(droid, HK47_UPGRADE_MIN_NUTRITION + HK47_THRUSTER_NUTRITION_PER_TILE)
 	engine.ui_action_click()
 	TEST_ASSERT(engine.on, "the thrusters start with enough charge")
 	TEST_ASSERT(engine.allow_thrust(0.01), "a tile of flight")
@@ -259,9 +266,9 @@
 	TEST_ASSERT(QDELETED(fracture), "the fracture goes first")
 	TEST_ASSERT_EQUAL(length(droid.all_wounds), 1, "one wound left")
 	TEST_ASSERT(abs(nutrition_before - droid.nutrition - WOUND_SEVERITY_SEVERE * HK47_REPAIR_WOUND_NUTRITION) < 0.01, "the repair costs charge per severity")
-	droid.set_nutrition(HK47_UPGRADE_MIN_NUTRITION)
+	set_hk_test_charge(droid, HK47_UPGRADE_MIN_NUTRITION)
 	TEST_ASSERT(!repair.repair_wounds(100), "no repair without charge")
-	droid.set_nutrition(NUTRITION_LEVEL_WELL_FED)
+	set_hk_test_charge(droid, NUTRITION_LEVEL_WELL_FED)
 	TEST_ASSERT(repair.repair_wounds(100), "the dislocation is repaired")
 	TEST_ASSERT(!length(droid.all_wounds), "no wounds left")
 

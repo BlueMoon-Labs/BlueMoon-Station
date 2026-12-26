@@ -167,9 +167,10 @@ GLOBAL_REAL(Failsafe, /datum/controller/failsafe)
 ///Delete all existing SS to basically start over
 /proc/delete_all_SS_and_recreate_master()
 	del(Master)
-	for(var/global_var in global.vars)
-		if (istype(global.vars[global_var], /datum/controller/subsystem))
-			del(global.vars[global_var])
+	var/list/native_globals = native_global_snapshot()
+	for(var/global_var in native_globals)
+		if(istype(native_globals[global_var], /datum/controller/subsystem))
+			del(native_globals[global_var])
 	. = Recreate_MC()
 	if (. == 1) //We were able to create a new master
 		SSticker.Recover(); //Recover the ticket system so the Masters runlevel gets set

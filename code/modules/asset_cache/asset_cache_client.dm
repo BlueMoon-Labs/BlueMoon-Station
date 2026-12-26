@@ -29,13 +29,13 @@
 	if(!islist(preloaded_assets))
 		return null
 	var/list/accepted = list()
-	var/static/regex/md5_pattern = regex("^\[0-9a-f]{32}\\z", "i")
+	var/static/regex/md5_pattern = regex("^\[0-9a-f]{32}$", "i")
 	var/static/list/resend_extensions = list("js", "jsm", "htm", "html")
 	for(var/name in preloaded_assets)
 		if(!istext(name) || !length(name) || length(name) > 255)
 			continue
 		var/hash = preloaded_assets[name]
-		if(!istext(hash) || !md5_pattern.Find(hash))
+		if(!istext(hash) || length(hash) != 32 || !md5_pattern.Find(hash))
 			continue
 		var/extension = lowertext(copytext(name, findlasttext(name, ".") + 1))
 		if(extension in resend_extensions)

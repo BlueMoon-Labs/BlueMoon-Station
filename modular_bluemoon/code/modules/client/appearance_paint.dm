@@ -112,6 +112,7 @@
 	if(!cached || cached[4] != original.icon)
 		try
 			cached = appearance_paint_render(original, paint, add_pixels)
+			cached[1] = fcopy_rsc(cached[1])
 			icon_cache[key] = cached
 			if(length(icon_cache) > APPEARANCE_PAINT_CACHE_LIMIT)
 				icon_cache.Cut(1, APPEARANCE_PAINT_CACHE_LIMIT / 4 + 1)
@@ -148,6 +149,7 @@
 			if(expand)
 				frame.Crop(left - original.pixel_x + 1, bottom - original.pixel_y + 1, right - original.pixel_x, top - original.pixel_y)
 			var/list/rows = frames[direction]
+			var/icon/erase_mask = null
 			for(var/y in 1 to length(rows))
 				var/pixel_y = paint["y"] + paint["height"] - y - bottom + 1
 				if(!ISINRANGE(pixel_y, 1, top - bottom))
@@ -158,7 +160,12 @@
 					var/cell = copytext(row, index, index + 6)
 					if(cell != APPEARANCE_PAINT_EMPTY && ISINRANGE(pixel_x, 1, right - left))
 						if(cell == APPEARANCE_PAINT_ERASED)
-							frame.DrawBox(null, pixel_x, pixel_y)
+							// Белое поле сохраняет исходную альфу, чёрные точки станут отверстиями.
+							if(!erase_mask)
+								erase_mask = icon('icons/blanks/32x32.dmi', "nothing")
+								erase_mask.Crop(1, 1, right - left, top - bottom)
+								erase_mask.DrawBox("#ffffff", 1, 1, right - left, top - bottom)
+							erase_mask.DrawBox("#000000", pixel_x, pixel_y)
 						else
 							var/original_pixel = frame.GetPixel(pixel_x, pixel_y)
 							var/present = original_pixel && copytext(original_pixel, 8) != "00"
@@ -166,9 +173,12 @@
 								var/alpha = present ? (copytext(original_pixel, 8) || "ff") : "ff"
 								frame.DrawBox("#[cell][alpha]", pixel_x, pixel_y)
 					pixel_x++
+			if(erase_mask)
+				erase_mask.SwapColor("#000000", null)
+				frame.AddAlphaMask(erase_mask)
 			var/delay = frame_index <= length(delays) ? delays[frame_index] : null
 			result.Insert(frame, "", dir, frame_index, FALSE, delay = delay)
-	return list(fcopy_rsc(result), left, bottom, original.icon)
+	return list(result, left, bottom, original.icon)
 
 /// Include the tile and the actual native sprite sizes, with room around them for new pixels.
 /proc/appearance_paint_canvas(list/layers)

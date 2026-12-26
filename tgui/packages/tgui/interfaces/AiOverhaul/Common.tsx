@@ -1,5 +1,6 @@
-import { Box, Button, Icon, NoticeBox, Section } from '../../components';
 import type { BooleanLike } from 'common/react';
+
+import { Box, Button, Icon, NoticeBox, Section } from '../../components';
 
 export { NetworkHeader } from './NeuralHeader';
 
@@ -15,8 +16,9 @@ export function CpuThermalStatus({
     !Number.isFinite(nominal) ||
     !Number.isFinite(effective) ||
     effective >= nominal - 0.001
-  )
+  ) {
     return null;
+  }
   return (
     <Box color="average" mb={1}>
       Тепловое ограничение CPU: {effective.toFixed(2)} из {nominal.toFixed(2)}{' '}

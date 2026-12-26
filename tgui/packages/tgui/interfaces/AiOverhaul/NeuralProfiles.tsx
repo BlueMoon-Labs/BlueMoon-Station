@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import { Box, Button, Input, NoticeBox, Section } from '../../components';
 import type { BooleanLike } from 'common/react';
+import { useState } from 'react';
+
+import { Box, Button, Input, NoticeBox, Section } from '../../components';
 
 export type WorkProfile = {
   slot: number;

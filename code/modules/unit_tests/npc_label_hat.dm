@@ -20,7 +20,7 @@
 
 	var/image/above = npc_label_hat_find_copy(wearer.overlays, label_state, ABOVE_LIGHTING_PLANE)
 	TEST_ASSERT(above, "надпись надетой шляпы должна лежать на надсветовой плоскости")
-	TEST_ASSERT_EQUAL(above.color, "#FF0000", "надсветовая копия должна краситься выбранным цветом")
+	TEST_ASSERT_EQUAL(uppertext(above.color), "#FF0000", "надсветовая копия должна краситься выбранным цветом")
 	TEST_ASSERT(above.layer > ABOVE_LIGHTING_LAYER, "надпись должна рисоваться выше свечения объектов на надсветовой плоскости")
 
 	var/image/glow = npc_label_hat_find_copy(wearer.overlays, label_state, EMISSIVE_PLANE)
@@ -29,9 +29,9 @@
 	hat.set_display_color("#00FF00")
 	above = npc_label_hat_find_copy(wearer.overlays, label_state, ABOVE_LIGHTING_PLANE)
 	TEST_ASSERT(above, "надпись должна остаться на надсветовой плоскости после смены цвета")
-	TEST_ASSERT_EQUAL(above.color, "#00FF00", "надсветовая копия должна перекраситься вместе с надписью")
+	TEST_ASSERT_EQUAL(uppertext(above.color), "#00FF00", "надсветовая копия должна перекраситься вместе с надписью")
 
 	TEST_ASSERT(wearer.dropItemToGround(hat), "test premise: шляпа должна сняться с головы")
 	above = npc_label_hat_find_copy(hat.overlays, label_state, ABOVE_LIGHTING_PLANE)
 	TEST_ASSERT(above, "надпись снятой шляпы должна лежать на надсветовой плоскости")
-	TEST_ASSERT_EQUAL(above.color, "#00FF00", "снятая шляпа должна сохранять выбранный цвет надписи")
+	TEST_ASSERT_EQUAL(uppertext(above.color), "#00FF00", "снятая шляпа должна сохранять выбранный цвет надписи")

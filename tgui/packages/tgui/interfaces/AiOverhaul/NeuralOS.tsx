@@ -7,11 +7,12 @@ import {
   useRef,
   useState,
 } from 'react';
-import { addScrollableNode, removeScrollableNode } from '../../events';
+
 import { useBackend } from '../../backend';
+import { addScrollableNode, removeScrollableNode } from '../../events';
 import {
-  type DisplayTelemetry,
   displayFeedback,
+  type DisplayTelemetry,
   type FeedbackLevel,
 } from './displayFeedback';
 import { NeuralGlyph } from './NeuralGlyph';

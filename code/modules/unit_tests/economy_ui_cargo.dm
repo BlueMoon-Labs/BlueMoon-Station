@@ -990,7 +990,8 @@
 	var/datum/supply_order/order = SSshuttle.shoppinglist[length(SSshuttle.shoppinglist)]
 	TEST_ASSERT_EQUAL(order.pack, bundle, "В корзине не та пачка")
 	TEST_ASSERT(findtext(bundle.taken_by, "за бюджет снабжения"), "Не записано, как взяли пачку: [bundle.taken_by]")
-	var/obj/structure/closet/crate/crate = order.generate(run_loc_floor_bottom_left)
+	// Проверяем комплектацию до случайной потери груза при создании накладной.
+	var/obj/structure/closet/crate/crate = order.pack.generate(run_loc_floor_bottom_left, order.delivery_account())
 	allocated += crate
 	TEST_ASSERT(istype(crate, /obj/structure/closet/crate/secure) && !istype(crate, /obj/structure/closet/crate/secure/owned), "Ящик пачки не запертый ящик снабжения: [crate.type]")
 	TEST_ASSERT(crate.locked, "Ящик пачки приехал открытым")

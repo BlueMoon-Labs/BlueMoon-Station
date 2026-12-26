@@ -28,6 +28,7 @@
 	TEST_ASSERT(econ_is_contraband(agent_card), "Агентская карта")
 	TEST_ASSERT(econ_is_contraband(emag), "Емаг")
 	TEST_ASSERT(econ_is_contraband(thermals), "Термальные очки Синдиката")
+	TEST_ASSERT(GLOB.econ_contraband_typecache[/obj/item/storage/box/syndie_kit/chameleon], "Набор Синдиката из тайника в техтоннелях остаётся контрабандой")
 	for(var/subtype in subtypesof(/obj/item/card/id/syndicate) + subtypesof(/obj/item/card/id/inteq))
 		if(ispath(subtype, /obj/item/card/id/syndicate/one_access_copy))
 			TEST_ASSERT(!GLOB.econ_contraband_typecache[subtype], "Гражданскую карту Синдиката дают лоадаут и BountyVend: [subtype]")
@@ -45,7 +46,6 @@
 		/obj/item/suppressor,
 		/obj/item/soap/syndie,
 		/obj/item/clothing/gloves/tackler/combat/insulated,
-		/obj/item/storage/box/syndie_kit/chameleon,
 		/obj/item/book/granter/spell/summon_pie,
 	)
 	for(var/obtainable_type in obtainable)

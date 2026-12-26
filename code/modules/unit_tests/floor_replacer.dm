@@ -125,7 +125,7 @@
 
 /datum/unit_test/floor_replacer_color/colored_type
 	tile_type = /obj/item/stack/tile/fairygrass/red
-	expected_color = "#FF3333"
+	expected_color = "#ff3333"
 
 /datum/unit_test/floor_replacer_decals/Run()
 	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
@@ -172,7 +172,12 @@
 	var/area_dimension = 3
 
 /datum/unit_test/floor_replacer_area/Run()
-	var/turf/center = locate(run_loc_floor_bottom_left.x + 2, run_loc_floor_bottom_left.y + 2, run_loc_floor_bottom_left.z)
+	// Резервация может наследовать основание космоса. Готовим пригодный для укладки настил.
+	var/turf/last_tile = locate(run_loc_floor_bottom_left.x + area_dimension - 1, run_loc_floor_bottom_left.y + area_dimension - 1, run_loc_floor_bottom_left.z)
+	for(var/turf/tile in block(run_loc_floor_bottom_left, last_tile))
+		tile.ChangeTurf(/turf/open/floor/plating)
+	var/offset = round((area_dimension - 1) / 2)
+	var/turf/center = locate(run_loc_floor_bottom_left.x + offset, run_loc_floor_bottom_left.y + offset, run_loc_floor_bottom_left.z)
 	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human, center)
 	user.see_in_dark = 8
 	var/obj/item/storage/floor_replacer/replacer = allocate(/obj/item/storage/floor_replacer, center)
