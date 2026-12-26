@@ -106,6 +106,8 @@
 	var/ranged_telegraph_timer_id
 	var/ranged_pixel_aim = FALSE
 	var/rapid_fire_params
+	// Амплитуда тряски в пикселях при подготовке рывка.
+	var/charge_shake_strength = 15
 
 /mob/living/simple_animal/hostile/Initialize(mapload)
 	. = ..()
@@ -1126,7 +1128,7 @@ GLOBAL_VAR_INIT(ai_move_delay_scale, 1)
 	//кулдаун взводится с началом прелюдии: она длиннее каденса планировщика, и
 	//без этого AI успевал поставить второй таймер и получить двойной бросок
 	COOLDOWN_START(src, charge_cooldown, charge_frequency)
-	Shake(15, 15, 1 SECONDS)
+	Shake(charge_shake_strength, charge_shake_strength, 1 SECONDS)
 	charge_windup_timer = addtimer(CALLBACK(src, PROC_REF(handle_charge_target), target), 1.5 SECONDS, TIMER_STOPPABLE)
 	return TRUE
 
@@ -1152,6 +1154,9 @@ GLOBAL_VAR_INIT(ai_move_delay_scale, 1)
 /mob/living/simple_animal/hostile/proc/charge_end()
 	charge_state = FALSE
 
+/mob/living/simple_animal/hostile/proc/on_charge_hit(mob/living/victim)
+	victim.Knockdown(knockdown_time)
+
 /**
   * Proc that handles the charge impact of the charging mob.
   */
@@ -1172,7 +1177,7 @@ GLOBAL_VAR_INIT(ai_move_delay_scale, 1)
 					blocked = return_list[BLOCK_RETURN_MITIGATION_PERCENT]
 			if(!blocked)
 				L.visible_message("<span class='danger'>[src] charges on [L]!</span>", "<span class='userdanger'>[src] charges into you!</span>")
-				L.Knockdown(knockdown_time)
+				on_charge_hit(L)
 			else
 				Stun((knockdown_time * 2), 1, 1)
 			charge_end()

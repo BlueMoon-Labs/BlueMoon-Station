@@ -195,6 +195,8 @@
 	var/ghost_possess_question = null
 	// Разрешает урон объектам, включая запасной расчёт по урону обычной атаки.
 	var/can_damage_objects = TRUE
+	// Игрок может выбирать зону удара в ближнем бою.
+	var/can_aim_melee = FALSE
 
 /mob/living/simple_animal/Initialize(mapload)
 	. = ..()

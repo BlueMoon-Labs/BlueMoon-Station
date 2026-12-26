@@ -6,6 +6,10 @@ type CellularEmporiumContext = {
   abilities: Ability[];
   can_readapt: boolean;
   genetic_points_remaining: number;
+  evolution_active?: boolean;
+  evolution_biomass?: number;
+  evolution_next_biomass?: number | null;
+  evolution_stage_name?: string | null;
 };
 
 type Ability = {
@@ -20,10 +24,32 @@ type Ability = {
 
 export const CellularEmporium = (props) => {
   const { act, data } = useBackend<CellularEmporiumContext>();
-  const { can_readapt, genetic_points_remaining } = data;
+  const {
+    can_readapt,
+    evolution_active,
+    evolution_biomass,
+    evolution_next_biomass,
+    evolution_stage_name,
+    genetic_points_remaining,
+  } = data;
   return (
     <Window width={900} height={480}>
       <Window.Content>
+        {!!evolution_active && (
+          <Section title={'Эволюция'}>
+            <LabeledList>
+              <LabeledList.Item label="Стадия">
+                {evolution_stage_name || 'Личинка'}
+              </LabeledList.Item>
+              <LabeledList.Item label="Биомасса">
+                {evolution_biomass ?? 0}
+                {evolution_next_biomass !== null &&
+                  evolution_next_biomass !== undefined &&
+                  ` / ${evolution_next_biomass} до следующего уровня`}
+              </LabeledList.Item>
+            </LabeledList>
+          </Section>
+        )}
         <Section
           fill
           scrollable

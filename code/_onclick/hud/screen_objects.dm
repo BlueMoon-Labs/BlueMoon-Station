@@ -479,7 +479,8 @@
 	if(previous_owner)
 		previous_owner.unregister_mousewheel_handler(src)
 	. = ..()
-	if(iscarbon(hud_owner?.mymob))
+	var/mob/living/simple_animal/animal = astype(hud_owner?.mymob, /mob/living/simple_animal)
+	if(iscarbon(hud_owner?.mymob) || animal?.can_aim_melee)
 		hud_owner.mymob.register_mousewheel_handler(src, PROC_REF(on_mousewheel))
 
 /atom/movable/screen/zone_sel/proc/on_mousewheel(mob/user, atom/target, delta_x, delta_y, list/modifiers)
