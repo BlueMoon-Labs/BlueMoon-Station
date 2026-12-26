@@ -116,12 +116,18 @@ GLOBAL_LIST_EMPTY(uplinks)
 /datum/component/uplink/proc/can_access_hijack_uplink_items(mob/user)
 	if(!user?.mind)
 		return FALSE
-	if(user.mind.has_antag_datum(/datum/antagonist/nukeop))
-		return TRUE
-	if(user.mind.has_objective(/datum/objective/hijack))
-		return TRUE
-	if(user.mind.has_objective(/datum/objective/martyr))
-		return TRUE
+	for(var/datum/antagonist/antag as anything in user.mind.antag_datums)
+		if(!istype(antag, /datum/antagonist/renegade))
+			continue
+		for(var/datum/objective/objective as anything in antag.objectives)
+			if(istype(objective, /datum/objective/renegade/final_operation/hijack))
+				return TRUE
+	for(var/datum/antagonist/antag as anything in user.mind.antag_datums)
+		if(istype(antag, /datum/antagonist/nukeop))
+			return TRUE
+		for(var/datum/objective/objective as anything in antag.objectives)
+			if(istype(objective, /datum/objective/hijack) || istype(objective, /datum/objective/martyr))
+				return TRUE
 	return FALSE
 
 /// Те же условия, что и для строки в каталоге (hijack_only, blocked_round_types, роль, вид). Нужен для Random Item и защиты покупки.
