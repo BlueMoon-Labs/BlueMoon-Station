@@ -104,7 +104,7 @@
 	AddSpell(new /obj/effect/proc_holder/spell/targeted/night_vision/qareen(null))
 	AddSpell(new /obj/effect/proc_holder/spell/targeted/telepathy/qareen(null))
 	if(!istype(src, /mob/living/carbon/wendigo/kitsune))
-		AddSpell(new /obj/effect/proc_holder/spell/targeted/smoke/lesser/wendigo(null))
+		grant_wendigo_abilities()
 	START_PROCESSING(SSobj, src)
 
 // Теневая невидимость, как у простого вендиго
