@@ -601,3 +601,19 @@
 	item_state = "melatonin_clocks"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/accessories.dmi'
+
+/obj/item/clothing/neck/tie/special_coat
+	name = "Special Coat"
+	desc = "Тёмное пальто, выполненное из дорогого и приятного на ощупь материала, к которому хочется прикасаться вновь и вновь. Глядя на него, невозможно представить, что его можно носить иначе как внакидку. На левом рукаве красуется белая повязка с причудливой красной эмблемой и надписью «Aliis inserviendo consumor». От этикетки «sawr & hart» исходит тонкий аромат мандарина, вишни и чего-то ещё — тёплого и знакомого лишь владельцам этой вещи."
+	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/accessories.dmi'
+	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/accessories.dmi'
+	icon_state = "special_coat"
+	item_state = "special_coat"
+	unique_reskin = list(
+		"Normal" = list("icon_state" = "special_coat", "item_state" = "special_coat"),
+		"Fluffy" = list("icon_state" = "fluffy_special_coat", "item_state" = "fluffy_special_coat"),
+		"Ass" = list("icon_state" = "special_coat_ass", "item_state" = "special_coat_ass"),
+		"Fluffy White" = list("icon_state" = "fluffywhite_special_coat", "item_state" = "fluffywhite_special_coat"),
+		"Raven" = list("icon_state" = "raven_special_coat", "item_state" = "raven_special_coat"),
+		"Houston" = list("icon_state" = "houston_special_coat", "item_state" = "houston_special_coat"),
+	)
