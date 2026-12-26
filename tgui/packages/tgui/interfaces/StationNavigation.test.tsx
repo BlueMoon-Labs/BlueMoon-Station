@@ -5,9 +5,10 @@ import { backendReducer, backendUpdate } from '../backend';
 import { debugReducer } from '../debug';
 import { StationNavigation } from './StationNavigation';
 
+let mockNow = Date.now();
+
 const setup = () => {
-  let now = Date.now();
-  jest.spyOn(Date, 'now').mockImplementation(() => (now += 100));
+  jest.spyOn(Date, 'now').mockImplementation(() => (mockNow += 100));
   const topic = jest.fn();
   (global as any).Byond = { winset: () => {}, topic };
   const store = createStore(combineReducers({ backend: backendReducer, debug: debugReducer }));

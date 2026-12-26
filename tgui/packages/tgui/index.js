@@ -36,10 +36,13 @@ import { FindBar } from './components/FindBar';
 import { isDragOrResizeActive } from './drag';
 import { setupGlobalEvents } from './events';
 import { setupHotKeys } from './hotkeys';
+import { setupLazyRuntime } from './lazyRuntime';
 import { captureExternalLinks } from './links';
 import { createRenderer } from './renderer';
 import { getRoutedComponent } from './routes';
 import { configureStore } from './store';
+
+setupLazyRuntime();
 
 perf.mark('inception', window.performance?.timing?.navigationStart);
 perf.mark('init');

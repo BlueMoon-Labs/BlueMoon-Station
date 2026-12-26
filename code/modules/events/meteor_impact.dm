@@ -317,11 +317,8 @@
 	Change_Ore(pickweight(meteor_ores))
 	mineralAmt = rand(4, 7)
 
-/turf/closed/mineral/meteor/gets_drilled(user, give_exp = FALSE)
-	. = ..()
-	// The base implementation passes a null scrape amount, which leaves this fork's rock intact.
-	if(istype(src, /turf/closed/mineral/meteor))
-		ScrapeAway(flags = CHANGETURF_INHERIT_AIR)
+/turf/closed/mineral/meteor/get_drill_scrape_flags()
+	return ..() | CHANGETURF_INHERIT_AIR
 
 /datum/round_event/meteor_impact/lavaland/impact()
 	generate_explosion_sounds(impact_turf, 8)
