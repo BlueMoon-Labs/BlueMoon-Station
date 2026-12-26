@@ -400,9 +400,11 @@
 	RegisterSignal(owner.current,COMSIG_LIVING_BIOLOGICAL_LIFE, PROC_REF(regenerate))
 	return
 
-/datum/antagonist/changeling/remove_innate_effects()
-	update_changeling_icons_removed()
-	UnregisterSignal(owner.current,COMSIG_LIVING_BIOLOGICAL_LIFE)
+/datum/antagonist/changeling/remove_innate_effects(mob/living/mob_override)
+	var/mob/living/current_body = mob_override || owner?.current
+	update_changeling_icons_removed(current_body)
+	if(current_body)
+		UnregisterSignal(current_body,COMSIG_LIVING_BIOLOGICAL_LIFE)
 	return
 
 
@@ -565,10 +567,13 @@
 	hud.join_hud(owner.current)
 	set_antag_hud(owner.current, "changeling")
 
-/datum/antagonist/changeling/proc/update_changeling_icons_removed()
+/datum/antagonist/changeling/proc/update_changeling_icons_removed(mob/living/mob_override)
+	var/mob/living/current_body = mob_override || owner?.current
+	if(!current_body)
+		return
 	var/datum/atom_hud/antag/hud = GLOB.huds[ANTAG_HUD_CHANGELING]
-	hud.leave_hud(owner.current)
-	set_antag_hud(owner.current, null)
+	hud.leave_hud(current_body)
+	set_antag_hud(current_body, null)
 
 /datum/antagonist/changeling/admin_add(datum/mind/new_owner,mob/admin)
 	. = ..()

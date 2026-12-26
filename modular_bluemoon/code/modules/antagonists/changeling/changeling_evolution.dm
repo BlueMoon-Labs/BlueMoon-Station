@@ -251,9 +251,9 @@
 	if(evolution_active)
 		refresh_evolution_component()
 
-/datum/antagonist/changeling/remove_innate_effects()
+/datum/antagonist/changeling/remove_innate_effects(mob/living/mob_override)
 	. = ..()
-	var/mob/living/carbon/human/host = owner?.current
+	var/mob/living/carbon/human/host = mob_override || owner?.current
 	if(ishuman(host))
 		var/datum/component/changeling_evolution/component = host.GetComponent(/datum/component/changeling_evolution)
 		if(component)

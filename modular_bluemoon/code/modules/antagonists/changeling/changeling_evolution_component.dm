@@ -1,7 +1,7 @@
 /datum/component/changeling_evolution
 	var/datum/antagonist/changeling/changeling
-	var/saved_damage_resistance = 0
-	var/saved_stun_mod = 1
+	var/applied_damage_resistance = 0
+	var/applied_stun_mod = 1
 	var/acid_damage = 15
 	var/heal_per_second = 0.5
 	var/torso_tear_damage = 25
@@ -11,9 +11,6 @@
 	if(!ishuman(parent) || !changeling_ref)
 		return COMPONENT_INCOMPATIBLE
 	changeling = changeling_ref
-	var/mob/living/carbon/human/host = parent
-	saved_damage_resistance = host.physiology.damage_resistance
-	saved_stun_mod = host.physiology.stun_mod
 	RegisterSignal(parent, COMSIG_CARBON_ATTACKED_BY, PROC_REF(on_attacked_by))
 	RegisterSignal(parent, COMSIG_ATOM_ATTACK_HAND, PROC_REF(on_attack_hand))
 	RegisterSignal(parent, COMSIG_LIVING_BIOLOGICAL_LIFE, PROC_REF(on_life))
@@ -47,8 +44,11 @@
 	var/mob/living/carbon/human/host = parent
 	if(!ishuman(host))
 		return
-	host.physiology.damage_resistance = saved_damage_resistance
-	host.physiology.stun_mod = saved_stun_mod
+	host.physiology.damage_resistance -= applied_damage_resistance
+	if(applied_stun_mod)
+		host.physiology.stun_mod /= applied_stun_mod
+	applied_damage_resistance = 0
+	applied_stun_mod = 1
 
 /datum/component/changeling_evolution/proc/refresh_evolution()
 	var/list/stage_data = get_stage_data()
@@ -56,8 +56,14 @@
 	if(!stage_data || !ishuman(host))
 		return
 	var/resistance = stage_data["resistance"]
-	host.physiology.damage_resistance = saved_damage_resistance + resistance
-	host.physiology.stun_mod = saved_stun_mod * (1 - resistance / 100)
+	var/new_damage_resistance = resistance
+	var/new_stun_mod = 1 - resistance / 100
+	host.physiology.damage_resistance += new_damage_resistance - applied_damage_resistance
+	if(applied_stun_mod)
+		host.physiology.stun_mod /= applied_stun_mod
+	host.physiology.stun_mod *= new_stun_mod
+	applied_damage_resistance = new_damage_resistance
+	applied_stun_mod = new_stun_mod
 
 /datum/component/changeling_evolution/proc/on_life(datum/source, delta_time, times_fired)
 	SIGNAL_HANDLER

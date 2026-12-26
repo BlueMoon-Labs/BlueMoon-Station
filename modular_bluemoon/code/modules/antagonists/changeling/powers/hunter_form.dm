@@ -427,8 +427,28 @@
 
 /mob/living/simple_animal/hostile/changeling_hunter/BiologicalLife(seconds, times_fired)
 	. = ..()
-	if(stat != DEAD && heal_per_second && health < maxHealth)
-		adjustBruteLoss(-heal_per_second * seconds)
+	if(stat == DEAD || !heal_per_second || health >= maxHealth)
+		return
+	var/datum/antagonist/changeling/ling = stored_changeling?.mind?.has_antag_datum(/datum/antagonist/changeling)
+	if(ling?.evolution_fire_blocks_healing(src))
+		return
+	adjustBruteLoss(-heal_per_second * seconds)
+
+/mob/living/simple_animal/hostile/changeling_hunter/proc/release_stored_changeling(apply_penalty)
+	if(QDELETED(stored_changeling) || !mind)
+		return FALSE
+	var/mob/living/carbon/human/host = stored_changeling
+	host.forceMove(get_turf(src))
+	host.status_flags &= ~GODMODE
+	if(apply_penalty)
+		host.adjustBruteLoss(25)
+	mind.transfer_to(host)
+	stored_changeling = null
+	return TRUE
+
+/mob/living/simple_animal/hostile/changeling_hunter/gib(no_brain, no_organs, no_bodyparts, datum/explosion/was_explosion, drop_items = FALSE)
+	release_stored_changeling(TRUE)
+	return ..()
 
 /mob/living/simple_animal/hostile/changeling_hunter/death(gibbed)
 	. = ..()
@@ -438,14 +458,10 @@
 /mob/living/simple_animal/hostile/changeling_hunter/proc/final_burst()
 	if(QDELETED(src))
 		return
-	if(stored_changeling && mind)
-		var/turf/host_turf = get_turf(src)
-		stored_changeling.forceMove(host_turf)
-		stored_changeling.Paralyze(2 SECONDS)
-		stored_changeling.adjustBruteLoss(25)
-		stored_changeling.status_flags &= ~GODMODE
-		mind.transfer_to(stored_changeling)
-		stored_changeling.visible_message(span_warning("Из расколотого панциря вырывается [stored_changeling]!"))
+	var/mob/living/carbon/human/host = stored_changeling
+	if(release_stored_changeling(TRUE))
+		host.Paralyze(2 SECONDS)
+		host.visible_message(span_warning("Из расколотого панциря вырывается [host]!"))
 		spawn_gibs()
 		qdel(src)
 	else
@@ -476,9 +492,8 @@
 		return FALSE
 	hunter.visible_message(span_warning("[hunter] втягивает когти. Хитин лопается и осыпается на пол!"))
 	var/mob/living/carbon/human/host = hunter.stored_changeling
-	host.forceMove(get_turf(hunter))
-	host.status_flags &= ~GODMODE
-	hunter.mind.transfer_to(host)
+	if(!hunter.release_stored_changeling(FALSE))
+		return FALSE
 	host.Stun(10)
 	qdel(hunter)
 	return TRUE

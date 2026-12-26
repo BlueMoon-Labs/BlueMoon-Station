@@ -60,6 +60,11 @@
 
 	if(!is_antag_training_atom(user))
 		SSblackbox.record_feedback("nested tally", "changeling_powers", 1, list("Absorb DNA", "4"))
+	if(changeling.evolution_active && changeling.harvest_uses >= changeling.evolution_harvest_limit && !changeling.has_dna(target.dna))
+		to_chat(user, span_warning("Лимит заборов ДНК исчерпан. Использовано: [changeling.harvest_uses] из [changeling.evolution_harvest_limit]."))
+		changeling.isabsorbing = 0
+		return
+
 	user.visible_message("<span class='danger'>[user] sucks the fluids from [target]!</span>", "<span class='notice'>We have absorbed [target].</span>")
 	to_chat(target, "<span class='userdanger'>You are absorbed by the changeling!</span>")
 
