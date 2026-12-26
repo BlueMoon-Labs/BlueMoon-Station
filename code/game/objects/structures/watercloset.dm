@@ -25,6 +25,12 @@
 		"sperm_toilet" = "Унитаз HT-451. На фарфоре остались густые белёсые следы спермы.",
 		"urine_toilet" = "Унитаз HT-451. Фарфор покрыт жёлтыми потёками мочи.",
 	)
+	// Для случайного загрязнения при загрузке карты используем только три базовых варианта.
+	var/static/list/map_dirty_variants = list(
+		"feces_toilet",
+		"bloody_toilet",
+		"filthy_toilet",
+	)
 	attack_hand_speed = CLICK_CD_MELEE
 	attack_hand_is_action = TRUE
 
@@ -32,7 +38,7 @@
 	. = ..()
 	open = round(rand(0, 1))
 	if(mapload && type == /obj/structure/toilet && !color && prob(DIRTY_TOILET_CHANCE))
-		apply_dirt(pick(dirty_variants))
+		apply_dirt(pick(map_dirty_variants))
 	else
 		update_icon()
 

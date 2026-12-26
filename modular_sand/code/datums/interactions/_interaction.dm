@@ -225,7 +225,7 @@ GLOBAL_LIST_INIT(hidden_interaction_additional, HIDDEN_INTERACTION_ADDITIONAL)
 		var/turf/participant_turf = get_turf(participant)
 		if(!participant_turf)
 			continue
-		for(var/obj/structure/toilet/toilet as anything in range(1, participant_turf))
+		for(var/obj/structure/toilet/toilet in range(1, participant_turf))
 			if((toilet in nearby_toilets) || !toilet.Adjacent(participant))
 				continue
 			nearby_toilets += toilet
