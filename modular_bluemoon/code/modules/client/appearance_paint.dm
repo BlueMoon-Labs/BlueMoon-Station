@@ -158,7 +158,7 @@
 					var/cell = copytext(row, index, index + 6)
 					if(cell != APPEARANCE_PAINT_EMPTY && ISINRANGE(pixel_x, 1, right - left))
 						if(cell == APPEARANCE_PAINT_ERASED)
-							frame.DrawBox(null, pixel_x, pixel_y)
+							frame.DrawBox("#00000000", pixel_x, pixel_y, pixel_x, pixel_y)
 						else
 							var/original_pixel = frame.GetPixel(pixel_x, pixel_y)
 							var/present = original_pixel && copytext(original_pixel, 8) != "00"

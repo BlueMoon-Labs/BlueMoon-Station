@@ -7,11 +7,12 @@
 	mask.DrawBox("#ffffff", 1, 1, 64, 64)
 	effect.pre_build_icon = mask
 	for(var/size in list(32, 96))
-		var/icon/source = new
+		var/icon/source = icon('icons/blanks/32x32.dmi', "nothing")
+		source.Scale(size, size)
 		for(var/direction in GLOB.cardinals)
-			var/icon/frame = icon('icons/effects/effects.dmi', "nothing")
+			var/icon/frame = icon('icons/blanks/32x32.dmi', "nothing")
 			frame.Scale(size, size)
-			frame.DrawBox("#808080", size - 1, size - 1)
+			frame.DrawBox("#808080", size - 1, size - 1, size - 1, size - 1)
 			source.Insert(frame, "", direction, 1, FALSE)
 		var/icon/projection = human.get_overlayed_icon(source, effect)
 		TEST_ASSERT_EQUAL(projection.Width(), size, "Маска изменила ширину части тела [size]x[size]")

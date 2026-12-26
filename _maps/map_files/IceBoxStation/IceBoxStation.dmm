@@ -14279,7 +14279,9 @@
 /obj/structure/flora/junglebush/large{
 	pixel_y = 0
 	},
-/turf/open/floor/plating/dirt/dark/jungle,
+/turf/open/floor/plating/dirt/dark/jungle{
+	planetary_atmos = 0
+	},
 /area/ruin/icemoon/unpowered/glacier/main)
 "cUz" = (
 /obj/effect/turf_decal/tile/red,
@@ -40631,7 +40633,9 @@
 "idw" = (
 /obj/structure/flora/grass/jungle,
 /obj/structure/flora/junglebush/large,
-/turf/open/floor/plating/dirt/dark/jungle,
+/turf/open/floor/plating/dirt/dark/jungle{
+	planetary_atmos = 0
+	},
 /area/ruin/icemoon/unpowered/glacier/cafeteria)
 "idM" = (
 /obj/structure/table,
@@ -79104,7 +79108,9 @@
 	icon_state = "bush2";
 	pixel_y = 3
 	},
-/turf/open/floor/plating/dirt/dark/jungle,
+/turf/open/floor/plating/dirt/dark/jungle{
+	planetary_atmos = 0
+	},
 /area/ruin/icemoon/unpowered/glacier/robo)
 "pKN" = (
 /obj/machinery/atmospherics/pipe/simple/dark/visible,
@@ -93957,7 +93963,9 @@
 	icon_state = "busha1"
 	},
 /obj/structure/flora/biolumi/mine,
-/turf/open/floor/plating/dirt/dark/jungle,
+/turf/open/floor/plating/dirt/dark/jungle{
+	planetary_atmos = 0
+	},
 /area/ruin/icemoon/unpowered/glacier/main)
 "sKc" = (
 /obj/effect/turf_decal/tile/blue{

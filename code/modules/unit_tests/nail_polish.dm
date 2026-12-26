@@ -172,7 +172,7 @@
 	TEST_ASSERT(washed.put_in_hands(shampoo), "test premise: шампунь должен лечь в руку")
 	var/obj/machinery/shower/shower = allocate(/obj/machinery/shower, wash_turf)
 	shower.wash_mob(washed)
-	TEST_ASSERT(locate(/obj/effect/soap_foam) in wash_turf, "душ с шампунем в руке должен покрывать пеной")
+	TEST_ASSERT(washed.has_status_effect(/datum/status_effect/shower_foam), "душ с шампунем в руке должен покрывать пеной")
 	TEST_ASSERT_EQUAL(washed.nail_style, "nails", "душ с шампунем в руке не должен смывать лак как мыло по руке")
 
 	var/obj/item/bath_whisk/whisk = allocate(/obj/item/bath_whisk)

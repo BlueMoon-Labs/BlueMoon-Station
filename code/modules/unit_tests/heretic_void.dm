@@ -479,7 +479,7 @@
 	TEST_ASSERT(user.Adjacent(victim), "Клинок переносит к меченой цели.")
 	TEST_ASSERT_NOTNULL(locate(/obj/effect/temp_visual/voidin) in origin, "На прежнем месте остаётся провал пустоты.")
 	TEST_ASSERT_NOTNULL(locate(/obj/effect/temp_visual/voidout) in get_turf(user), "У цели пустота раскрывается.")
-	TEST_ASSERT(HERETIC_VOID_BLINK_OUT_SFX in ear.heard, "Сдвиг слышен на прежнем месте.")
+	TEST_ASSERT(ear.heard_effect(HERETIC_VOID_BLINK_OUT_SFX), "Сдвиг слышен на прежнем месте.")
 
 /// Притяжение пустоты звучит своим звуком с верхним слоем, а не прежним тихим гулом.
 /datum/unit_test/heretic_void_pull_sound/Run()

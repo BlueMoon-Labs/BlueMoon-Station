@@ -441,7 +441,8 @@
 	TEST_ASSERT(!(welded in doors), "Заваренный шлюз не становится выходом.")
 	TEST_ASSERT(same_label in doors, "Отдельный шлюз с тем же направлением и расстоянием сохраняется.")
 	TEST_ASSERT(findtext(labels[north_exit], "север") && findtext(labels[north_exit], "4 кл."), "Подпись выхода называет направление и расстояние: [labels[north_exit]].")
-	TEST_ASSERT(findtext(labels[same_label], "(2)"), "Совпадающая подпись получает номер: [labels[same_label]].")
+	// Оба диагональных выхода в четырёх клетках. Порядок обхода шлюзов не гарантирован.
+	TEST_ASSERT(labels[same_label] == "[labels[far_exit]] (2)" || labels[far_exit] == "[labels[same_label]] (2)", "Совпадающая подпись получает номер: [labels[same_label]], [labels[far_exit]].")
 	TEST_ASSERT(!(far_exit in knowledge.keeper_destinations(user, 3)), "Шлюз дальше радиуса не предлагается.")
 	var/area/room = get_area(user)
 	var/original_flags = room.area_flags

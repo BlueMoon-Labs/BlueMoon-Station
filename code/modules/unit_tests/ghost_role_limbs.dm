@@ -271,7 +271,6 @@
 	var/list/expected_costs = list(
 		"lynx_paws" = 1,
 		"reinforced_tendons" = 1,
-		"fortified_ankles" = 1,
 		"corp_blood_pump" = 4,
 		"razor_claws" = 3,
 		"subdermal_armor" = 6,
@@ -299,7 +298,7 @@
 	conflict_prefs.pref_species = new /datum/species/human
 	conflict_prefs.implant_mods = list("lynx_paws" = TRUE)
 	TEST_ASSERT("lynx_paws" in conflict_prefs.body_mod_implant_conflicts("reinforced_tendons"), "Leg implants should conflict with each other")
-	TEST_ASSERT("lynx_paws" in conflict_prefs.body_mod_implant_conflicts("fortified_ankles"), "Leg implants should conflict inside their group")
+	TEST_ASSERT_NULL(conflict_prefs.body_mod_implant_option("fortified_ankles"), "Усиленные лодыжки недоступны на старте раунда")
 	TEST_ASSERT_EQUAL(conflict_prefs.body_mod_implant_swap_refund("reinforced_tendons"), 1, "Replacing a leg implant should refund its cost")
 	TEST_ASSERT_EQUAL(conflict_prefs.quirk_balance() - BASE_QUIRK_BALANCE, -1, "A single selected implant should be charged once")
 

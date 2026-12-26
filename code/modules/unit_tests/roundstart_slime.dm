@@ -1,3 +1,6 @@
+/datum/unit_test/roundstart_slime
+	abstract_type = /datum/unit_test/roundstart_slime
+
 /datum/unit_test/roundstart_slime/species_change/Run()
 	var/mob/living/carbon/human/slime = allocate(/mob/living/carbon/human)
 	slime.set_species(/datum/species/jelly/roundstartslime)

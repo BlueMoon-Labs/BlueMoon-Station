@@ -197,8 +197,9 @@ GLOBAL_REAL(Master, /datum/controller/master) = new
 			// Искать оставшиеся подсистемы нужно только при восстановлении контроллера.
 			var/list/existing_subsystems = list()
 			if(GLOB)
-				for(var/global_var in global.vars)
-					var/datum/controller/subsystem/subsystem = global.vars[global_var]
+				var/list/native_globals = native_global_snapshot()
+				for(var/global_var in native_globals)
+					var/datum/controller/subsystem/subsystem = native_globals[global_var]
 					if(istype(subsystem))
 						existing_subsystems += subsystem
 			//Either init a new SS or if an existing one was found use that

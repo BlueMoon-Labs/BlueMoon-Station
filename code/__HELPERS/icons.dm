@@ -1491,16 +1491,9 @@ GLOBAL_LIST_INIT(freon_color_matrix, list("#2E5E69", "#60A2A8", "#A1AFB1", rgb(0
 		alpha += 25
 		obj_flags &= ~FROZEN
 
-/// Save file used in icon2base64. Lazy-initialized on first use rather than at
-/// world-load time so we can pick a unique per-instance path: Windows holds file
-/// locks on `tmp/dummySave.sav` for a brief window after a DD process exits, and
-/// a back-to-back restart (e.g. CI dm-test reruns) would inherit the locked file
-/// and stale `.lk`, causing every icon2base64 call to runtime out for the round.
-/// The unique suffix per instance sidesteps the contention entirely.
+// Безымянный savefile принадлежит одному миру. У параллельных тестов одинаковый seed,
+// поэтому случайный суффикс имени файла не защищает от конфликтов записи.
 GLOBAL_DATUM(dummySave, /savefile)
-/// Path that GLOB.dummySave currently points at. Tracked so the fallback in
-/// icon2base64 can swap to a fresh path on write failures.
-GLOBAL_VAR(dummy_save_path)
 
 
 /// Generate a filename for this asset
@@ -1600,8 +1593,7 @@ GLOBAL_LIST_EMPTY(icon_dmi_path_cache)
 		return FALSE
 
 	if(!GLOB.dummySave)
-		GLOB.dummy_save_path = "tmp/dummySave_[rand(1, 99999999)].sav"
-		GLOB.dummySave = new /savefile(GLOB.dummy_save_path)
+		GLOB.dummySave = new /savefile()
 
 	var/iconData
 
@@ -1609,14 +1601,9 @@ GLOBAL_LIST_EMPTY(icon_dmi_path_cache)
 		WRITE_FILE(GLOB.dummySave["dummy"], icon)
 		iconData = GLOB.dummySave.ExportText("dummy")
 	catch(var/exception/e)
-		// Mid-round failure on a path we picked at random. Pick another and retry
-		// once — if that also fails the savefile subsystem is genuinely broken and
-		// we surface a runtime so it's noticed.
-		var/fallback_path = "tmp/dummySave_[rand(1, 99999999)].sav"
-		stack_trace("icon2base64(): dummy savefile cache failed ([e]). Switching to [fallback_path].")
+		stack_trace("icon2base64(): ошибка временного savefile ([e]). Повторяем с новым файлом.")
 		try
-			GLOB.dummySave = new /savefile(fallback_path)
-			GLOB.dummy_save_path = fallback_path
+			GLOB.dummySave = new /savefile()
 			WRITE_FILE(GLOB.dummySave["dummy"], icon)
 			iconData = GLOB.dummySave.ExportText("dummy")
 		catch(var/exception/retry_error)

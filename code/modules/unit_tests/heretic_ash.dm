@@ -607,6 +607,13 @@
 /mob/living/heretic_sound_listener/playsound_local(turf/turf_source, soundin, vol, vary, frequency, falloff_exponent, channel, pressure_affected, sound/S, max_distance, falloff_distance, distance_multiplier, envwet, envdry, virtual_hearer, source_pressure, list/source_echo, list/excluded_listeners, use_reverb = FALSE, sound_id = null)
 	heard += "[soundin]"
 
+/mob/living/heretic_sound_listener/proc/heard_effect(key)
+	var/datum/sound_effect/effect = GLOB.sfx_datum_by_key[key]
+	for(var/sound_file in effect?.file_paths)
+		if("[sound_file]" in heard)
+			return TRUE
+	return FALSE
+
 /datum/unit_test/proc/allocate_sound_listener(turf/location)
 	var/mob/living/heretic_sound_listener/listener = allocate(/mob/living/heretic_sound_listener, location)
 	listener.enable_client_mobs_in_contents()

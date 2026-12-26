@@ -54,7 +54,7 @@
 		var/datum/sprite_accessory/accessory
 		for(var/style in choices)
 			var/datum/sprite_accessory/candidate = choices[style]
-			if(!length(candidate.relevant_layers) || !candidate.icon_state || lowertext(candidate.icon_state) == "none")
+			if(!istype(candidate) || !length(candidate.relevant_layers) || !candidate.icon_state || lowertext(candidate.icon_state) == "none")
 				continue
 			wearer.dna.features[feature] = style
 			if(candidate.is_not_visible(wearer, FALSE))
