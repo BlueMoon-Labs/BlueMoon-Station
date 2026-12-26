@@ -1,0 +1,5 @@
+author: MrPe4henika
+delete-after: true
+changes:
+  - bugfix: Исправление отображения надрезов и прочих анимаций связанных с хирургией
+      на персонажах.
