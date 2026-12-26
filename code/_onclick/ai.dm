@@ -52,6 +52,12 @@
 		return
 
 	var/list/modifiers = params2list(params)
+	if(ismachinery(A) && (modifiers["ctrl"] || modifiers["alt"] || (modifiers["shift"] && istype(A, /obj/machinery/door/airlock))))
+		if(istype(A, /obj/machinery/ai/master_subcontroller))
+			return
+		var/obj/machinery/ai/master_subcontroller/controller = find_subcontroller(get_area(A), TRUE)
+		if(controller && !wait_for_coordinator(A, controller))
+			return
 	if(modifiers["shift"] && modifiers["ctrl"])
 		CtrlShiftClickOn(A)
 		return
@@ -77,7 +83,7 @@
 		INVOKE_ASYNC(src, PROC_REF(set_waypoint), A)
 		return
 
-	A.attack_ai(src)
+	access_machine(A)
 
 /*
 	AI has no need for the UnarmedAttack() and RangedAttack() procs,
@@ -86,10 +92,10 @@
 	it functions and re-insert it above.
 */
 /mob/living/silicon/ai/UnarmedAttack(atom/A, proximity, intent = a_intent, flags = NONE)
-	A.attack_ai(src)
+	access_machine(A)
 
 /mob/living/silicon/ai/RangedAttack(atom/A)
-	A.attack_ai(src)
+	access_machine(A)
 
 /atom/proc/attack_ai(mob/user)
 	return

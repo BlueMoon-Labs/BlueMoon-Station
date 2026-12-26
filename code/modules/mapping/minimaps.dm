@@ -6,6 +6,8 @@
 	var/icon/meta_icon
 
 	var/list/color_area_names = list()
+	// Одинаковые названия помещений не должны объединять их на интерактивной карте.
+	var/list/color_area_refs = list()
 
 	var/minx
 	var/maxx
@@ -84,6 +86,7 @@
 			meta_color = rgb(meta_x % 255, meta_y % 255, meta_z % 255) //This supports exactly 16,581,374 areas with no conflicts whatsoever before it just gives up
 			area_to_color[A] = meta_color
 			color_area_names[meta_color] = A.name
+			color_area_refs[meta_color] = REF(A)
 		meta_icon.DrawBox(meta_color, img_x, img_y)
 		if(!area_colors)
 			continue
@@ -305,13 +308,14 @@
 	if (!SSassets.cache["minimap-[id]-meta.png"])
 		SSassets.transport.register_asset("minimap-[id]-meta.png", meta_icon)
 
-// Метаданные зон нужны только OOC-миникарте и старой отправке через send().
+// Метаданные зон создаются по запросу карты или координатора ИИ.
 /datum/minimap/proc/ensure_area_metadata()
 	if(meta_icon)
 		return
 	var/datum/minimap/metadata = new(z_level, minx, miny, maxx, maxy, autocrop = FALSE)
 	meta_icon = metadata.meta_icon
 	color_area_names = metadata.color_area_names
+	color_area_refs = metadata.color_area_refs
 	SSassets.transport.register_asset("minimap-[id]-meta.png", meta_icon)
 	qdel(metadata)
 

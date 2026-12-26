@@ -40,6 +40,14 @@
 
 /** Полностью заменяет сенсорные HUD ИИ; null отключает соответствующую категорию. */
 /mob/living/silicon/ai/proc/set_project_sensors(security, medical, diagnostic)
+	apply_sensor_huds(security, medical, diagnostic)
+	if(decentralized && !QDELETED(deployed_shell) && deployed_shell.deployed && deployed_shell.mainframe == src)
+		deployed_shell.apply_sensor_huds(security, medical, diagnostic)
+
+// У каждого тела свой переключатель датчиков. Набор доступных HUD задают программы ИИ.
+/mob/living/silicon/proc/apply_sensor_huds(security, medical, diagnostic)
+	if(sec_hud == security && med_hud == medical && d_hud == diagnostic)
+		return
 	if(sensors_on)
 		remove_sensors()
 	sec_hud = security

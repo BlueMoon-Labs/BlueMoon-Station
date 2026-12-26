@@ -31,17 +31,24 @@
 	/// Цель, которую выбрала программа памяти камер, без захвата ручного отслеживания.
 	var/datum/weakref/camera_memory_tracked_ref
 
+// Statbrowser вызывает команду по ASCII-имени, русская подпись остаётся в AI Commands.
+/mob/living/silicon/ai/verb/ai_camera_target()
+	set name = "AI Camera Target"
+	set hidden = TRUE
+	choose_camera_target()
+
 /mob/living/silicon/ai/proc/choose_camera_target()
 	set name = "Цель наблюдения камер"
 	set desc = "Отслеживать появление человека в поле зрения камер."
 	set category = "AI Commands"
-	if(incapacitated())
+	if(usr != src || !client || incapacitated() || control_disabled)
 		return
 	if(!can_track_camera_target)
 		to_chat(src, span_warning("Сначала запустите программу отслеживания цели камерами."))
 		return
-	var/target_name = tgui_input_text(usr, "Полное имя; оставьте пустым, чтобы снять отслеживание:", "Память камер", camera_memory_target, MAX_NAME_LEN)
-	if(incapacitated() || !can_track_camera_target || isnull(target_name))
+	var/client/operator = client
+	var/target_name = tgui_input_text(src, "Полное имя; оставьте пустым, чтобы снять отслеживание:", "Память камер", camera_memory_target, MAX_NAME_LEN)
+	if(QDELETED(src) || !client || client != operator || incapacitated() || control_disabled || !can_track_camera_target || !istext(target_name) || length_char(target_name) > MAX_NAME_LEN)
 		return
 	set_camera_memory_target(target_name)
 
@@ -57,7 +64,7 @@
 		cameraFollow = null
 		tracking = FALSE
 	if(!try_camera_memory_track())
-		to_chat(src, span_notice("Ожидаю появления «[camera_memory_target]» в поле зрения камер."))
+		to_chat(src, span_notice("Ожидаю появления «[html_encode(camera_memory_target)]» в поле зрения камер."))
 
 /** Снимает только отслеживание, начатое программой памяти камер. */
 /mob/living/silicon/ai/proc/clear_camera_memory_track()
