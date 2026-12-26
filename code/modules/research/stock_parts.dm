@@ -178,7 +178,7 @@ If you create T5+ please take a pass at gene_modder.dm [L40]. Max_values MUST fi
 	icon_state = "borgrped"
 
 /obj/item/storage/part_replacer/bluespace/cyborg
-	desc = "A version of the RPED that allows for replacement of parts and scanning from a distance, along with higher capacity for parts. Definitely not just a BSRPED painted orange."
+	desc = "Версия RPED для дистанционного сканирования и замены деталей с увеличенной вместимостью. Определённо не просто BSRPED, покрашенный в оранжевый цвет."
 	icon_state = "borg_BS_RPED"
 
 /proc/cmp_rped_sort(obj/item/A, obj/item/B)
@@ -186,7 +186,7 @@ If you create T5+ please take a pass at gene_modder.dm [L40]. Max_values MUST fi
 
 /obj/item/stock_parts
 	name = "stock part"
-	desc = "What?"
+	desc = "Что?"
 	icon = 'icons/obj/stock_parts.dmi'
 	w_class = WEIGHT_CLASS_SMALL
 	var/rating = 1
@@ -204,31 +204,31 @@ If you create T5+ please take a pass at gene_modder.dm [L40]. Max_values MUST fi
 
 /obj/item/stock_parts/capacitor
 	name = "capacitor"
-	desc = "A basic capacitor used in the construction of a variety of devices."
+	desc = "Базовый конденсатор, используемый в конструкции различных устройств."
 	icon_state = "capacitor"
 	custom_materials = list(/datum/material/iron=50, /datum/material/glass=50)
 
 /obj/item/stock_parts/scanning_module
 	name = "scanning module"
-	desc = "A compact, high resolution scanning module used in the construction of certain devices."
+	desc = "Компактный модуль сканирования с высоким разрешением, используемый в конструкции некоторых устройств."
 	icon_state = "scan_module"
 	custom_materials = list(/datum/material/iron=50, /datum/material/glass=20)
 
 /obj/item/stock_parts/manipulator
 	name = "micro-manipulator"
-	desc = "A tiny little manipulator used in the construction of certain devices."
+	desc = "Крошечный манипулятор, используемый при изготовлении некоторых устройств."
 	icon_state = "micro_mani"
 	custom_materials = list(/datum/material/iron=30)
 
 /obj/item/stock_parts/micro_laser
 	name = "micro-laser"
-	desc = "A tiny laser used in certain devices."
+	desc = "Крошечный лазер, используемый в некоторых устройствах."
 	icon_state = "micro_laser"
 	custom_materials = list(/datum/material/iron=10, /datum/material/glass=20)
 
 /obj/item/stock_parts/matter_bin
 	name = "matter bin"
-	desc = "A container designed to hold compressed matter awaiting reconstruction."
+	desc = "Контейнер, предназначенный для хранения сжатого вещества, ожидающего восстановления."
 	icon_state = "matter_bin"
 	custom_materials = list(/datum/material/iron=80)
 
@@ -236,35 +236,35 @@ If you create T5+ please take a pass at gene_modder.dm [L40]. Max_values MUST fi
 
 /obj/item/stock_parts/capacitor/adv
 	name = "advanced capacitor"
-	desc = "An advanced capacitor used in the construction of a variety of devices."
+	desc = "Усовершенствованный конденсатор, используемый в конструкции различных устройств."
 	icon_state = "adv_capacitor"
 	rating = 2
 	custom_materials = list(/datum/material/iron=50, /datum/material/glass=50)
 
 /obj/item/stock_parts/scanning_module/adv
 	name = "advanced scanning module"
-	desc = "A compact, high resolution scanning module used in the construction of certain devices."
+	desc = "Компактный модуль сканирования с высоким разрешением, используемый в конструкции некоторых устройств."
 	icon_state = "adv_scan_module"
 	rating = 2
 	custom_materials = list(/datum/material/iron=50, /datum/material/glass=20)
 
 /obj/item/stock_parts/manipulator/nano
 	name = "nano-manipulator"
-	desc = "A tiny little manipulator used in the construction of certain devices."
+	desc = "Крошечный манипулятор, используемый при изготовлении некоторых устройств."
 	icon_state = "nano_mani"
 	rating = 2
 	custom_materials = list(/datum/material/iron=30)
 
 /obj/item/stock_parts/micro_laser/high
 	name = "high-power micro-laser"
-	desc = "A tiny laser used in certain devices."
+	desc = "Крошечный лазер, используемый в некоторых устройствах."
 	icon_state = "high_micro_laser"
 	rating = 2
 	custom_materials = list(/datum/material/iron=10, /datum/material/glass=20)
 
 /obj/item/stock_parts/matter_bin/adv
 	name = "advanced matter bin"
-	desc = "A container designed to hold compressed matter awaiting reconstruction."
+	desc = "Контейнер, предназначенный для хранения сжатого вещества, ожидающего восстановления."
 	icon_state = "advanced_matter_bin"
 	rating = 2
 	custom_materials = list(/datum/material/iron=80)
@@ -273,21 +273,21 @@ If you create T5+ please take a pass at gene_modder.dm [L40]. Max_values MUST fi
 
 /obj/item/stock_parts/capacitor/super
 	name = "super capacitor"
-	desc = "A super-high capacity capacitor used in the construction of a variety of devices."
+	desc = "Конденсатор сверхвысокой емкости, используемый в конструкции различных устройств."
 	icon_state = "super_capacitor"
 	rating = 3
 	custom_materials = list(/datum/material/iron=50, /datum/material/glass=50)
 
 /obj/item/stock_parts/scanning_module/phasic
 	name = "phasic scanning module"
-	desc = "A compact, high resolution phasic scanning module used in the construction of certain devices."
+	desc = "Компактный модуль фазового сканирования высокого разрешения, используемый в конструкции некоторых устройств."
 	icon_state = "super_scan_module"
 	rating = 3
 	custom_materials = list(/datum/material/iron=50, /datum/material/glass=20)
 
 /obj/item/stock_parts/manipulator/pico
 	name = "pico-manipulator"
-	desc = "A tiny little manipulator used in the construction of certain devices."
+	desc = "Крошечный манипулятор, используемый при изготовлении некоторых устройств."
 	icon_state = "pico_mani"
 	rating = 3
 	custom_materials = list(/datum/material/iron=30)
@@ -295,13 +295,13 @@ If you create T5+ please take a pass at gene_modder.dm [L40]. Max_values MUST fi
 /obj/item/stock_parts/micro_laser/ultra
 	name = "ultra-high-power micro-laser"
 	icon_state = "ultra_high_micro_laser"
-	desc = "A tiny laser used in certain devices."
+	desc = "Крошечный лазер, используемый в некоторых устройствах."
 	rating = 3
 	custom_materials = list(/datum/material/iron=10, /datum/material/glass=20)
 
 /obj/item/stock_parts/matter_bin/super
 	name = "super matter bin"
-	desc = "A container designed to hold compressed matter awaiting reconstruction."
+	desc = "Контейнер, предназначенный для хранения сжатого вещества, ожидающего восстановления."
 	icon_state = "super_matter_bin"
 	rating = 3
 	custom_materials = list(/datum/material/iron=80)
@@ -310,21 +310,21 @@ If you create T5+ please take a pass at gene_modder.dm [L40]. Max_values MUST fi
 
 /obj/item/stock_parts/capacitor/quadratic
 	name = "quadratic capacitor"
-	desc = "An capacity capacitor used in the construction of a variety of devices."
+	desc = "Конденсатор, используемый в конструкции различных устройств."
 	icon_state = "quadratic_capacitor"
 	rating = 4
 	custom_materials = list(/datum/material/iron=50, /datum/material/glass=50)
 
 /obj/item/stock_parts/scanning_module/triphasic
 	name = "triphasic scanning module"
-	desc = "A compact, ultra resolution triphasic scanning module used in the construction of certain devices."
+	desc = "Компактный модуль трехфазного сканирования сверхвысокого разрешения, используемый в конструкции некоторых устройств."
 	icon_state = "triphasic_scan_module"
 	rating = 4
 	custom_materials = list(/datum/material/iron=50, /datum/material/glass=20)
 
 /obj/item/stock_parts/manipulator/femto
 	name = "femto-manipulator"
-	desc = "A tiny little manipulator used in the construction of certain devices."
+	desc = "Крошечный манипулятор, используемый при изготовлении некоторых устройств."
 	icon_state = "femto_mani"
 	rating = 4
 	custom_materials = list(/datum/material/iron=30)
@@ -332,13 +332,13 @@ If you create T5+ please take a pass at gene_modder.dm [L40]. Max_values MUST fi
 /obj/item/stock_parts/micro_laser/quadultra
 	name = "quad-ultra micro-laser"
 	icon_state = "quadultra_micro_laser"
-	desc = "A tiny laser used in certain devices."
+	desc = "Крошечный лазер, используемый в некоторых устройствах."
 	rating = 4
 	custom_materials = list(/datum/material/iron=10, /datum/material/glass=20)
 
 /obj/item/stock_parts/matter_bin/bluespace
 	name = "bluespace matter bin"
-	desc = "A container designed to hold compressed matter awaiting reconstruction."
+	desc = "Контейнер, предназначенный для хранения сжатого вещества, ожидающего восстановления."
 	icon_state = "bluespace_matter_bin"
 	rating = 4
 	custom_materials = list(/datum/material/iron=80)
@@ -348,47 +348,47 @@ If you create T5+ please take a pass at gene_modder.dm [L40]. Max_values MUST fi
 /obj/item/stock_parts/subspace/ansible
 	name = "subspace ansible"
 	icon_state = "subspace_ansible"
-	desc = "A compact module capable of sensing extradimensional activity."
+	desc = "Компактный модуль, способный воспринимать внепространственную активность."
 	custom_materials = list(/datum/material/iron=30, /datum/material/glass=10)
 
 /obj/item/stock_parts/subspace/filter
 	name = "hyperwave filter"
 	icon_state = "hyperwave_filter"
-	desc = "A tiny device capable of filtering and converting super-intense radiowaves."
+	desc = "Крошечное устройство, способное фильтровать и преобразовывать сверхинтенсивные радиоволны."
 	custom_materials = list(/datum/material/iron=30, /datum/material/glass=10)
 
 /obj/item/stock_parts/subspace/amplifier
 	name = "subspace amplifier"
 	icon_state = "subspace_amplifier"
-	desc = "A compact micro-machine capable of amplifying weak subspace transmissions."
+	desc = "Компактная микромашина, способная усиливать слабые подпространственные передачи."
 	custom_materials = list(/datum/material/iron=30, /datum/material/glass=10)
 
 /obj/item/stock_parts/subspace/treatment
 	name = "subspace treatment disk"
 	icon_state = "treatment_disk"
-	desc = "A compact micro-machine capable of stretching out hyper-compressed radio waves."
+	desc = "Компактная микромашина, способная растягивать сверхсжатые радиоволны."
 	custom_materials = list(/datum/material/iron=30, /datum/material/glass=10)
 
 /obj/item/stock_parts/subspace/analyzer
 	name = "subspace wavelength analyzer"
 	icon_state = "wavelength_analyzer"
-	desc = "A sophisticated analyzer capable of analyzing cryptic subspace wavelengths."
+	desc = "Сложный анализатор, способный исследовать загадочные подпространственные волны."
 	custom_materials = list(/datum/material/iron=30, /datum/material/glass=10)
 
 /obj/item/stock_parts/subspace/crystal
 	name = "ansible crystal"
 	icon_state = "ansible_crystal"
-	desc = "A crystal made from pure glass used to transmit laser databursts to subspace."
+	desc = "Кристалл из чистого стекла, используемый для передачи лазерных пакетов данных в подпространство."
 	custom_materials = list(/datum/material/glass=50)
 
 /obj/item/stock_parts/subspace/transmitter
 	name = "subspace transmitter"
 	icon_state = "subspace_transmitter"
-	desc = "A large piece of equipment used to open a window into the subspace dimension."
+	desc = "Крупное устройство для открытия окна в подпространственное измерение."
 	custom_materials = list(/datum/material/iron=50)
 
 /obj/item/research//Makes testing much less of a pain -Sieve
 	name = "research"
 	icon = 'icons/obj/stock_parts.dmi'
 	icon_state = "capacitor"
-	desc = "A debug item for research."
+	desc = "Отладочный предмет для исследования."

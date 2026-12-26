@@ -2865,7 +2865,7 @@
 	dir = 8
 	},
 /obj/item/bedsheet/hos{
-	desc = "A fancy red bedsheet.";
+	desc = "Необычная красная простыня.";
 	dir = 1;
 	name = "red bedsheet"
 	},
@@ -3420,7 +3420,7 @@
 /area/centcom/control)
 "aoB" = (
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: BLAST DOORS"
 	},
@@ -3684,7 +3684,7 @@
 	dir = 4
 	},
 /obj/item/bedsheet/hos{
-	desc = "A fancy red bedsheet.";
+	desc = "Необычная красная простыня.";
 	name = "red bedsheet"
 	},
 /obj/effect/landmark/start/slaver,
@@ -3826,7 +3826,7 @@
 /area/wizard_station)
 "asX" = (
 /obj/structure/showcase{
-	desc = "A historical figure of great importance to the wizard federation. He spent his long life learning magic, stealing artifacts, and harassing idiots with swords. May he rest forever, Rodney.";
+	desc = "Историческая фигура, чрезвычайно важная для Федерации волшебников. Он посвятил долгую жизнь изучению магии, краже артефактов и изведению идиотов, вооружённых мечами. Покойся с миром, Родни.";
 	icon = 'icons/mob/mob.dmi';
 	icon_state = "nim";
 	name = "wizard of yendor showcase"
@@ -3962,7 +3962,7 @@
 /area/slavers)
 "aub" = (
 /mob/living/simple_animal/bot/medbot{
-	desc = "A little medical robot, with the NT logo hidden by stickers. You can make out the word \"Stolen!\" written with a pen on its chassis.";
+	desc = "Маленький медицинский робот с логотипом NT, скрытым наклейками. На корпусе ручкой написано \"Украдено!\".";
 	name = "Candybox";
 	radio_key = null;
 	skin = null;
@@ -4190,7 +4190,7 @@
 	dir = 4
 	},
 /obj/item/bedsheet/hos{
-	desc = "A fancy red bedsheet.";
+	desc = "Необычная красная простыня.";
 	name = "red bedsheet"
 	},
 /obj/effect/landmark/start/slaver,
@@ -4650,7 +4650,7 @@
 /area/wizard_station)
 "azO" = (
 /obj/structure/destructible/cult/talisman{
-	desc = "An altar dedicated to the Wizards' Federation"
+	desc = "Алтарь, посвященный Федерации волшебников."
 	},
 /obj/item/kitchen/knife/ritual,
 /turf/open/floor/engine/cult,
@@ -4830,7 +4830,7 @@
 /area/wizard_station)
 "aBg" = (
 /mob/living/simple_animal/bot/medbot/mysterious{
-	desc = "If you don't accidentally blow yourself up from time to time you're not really a wizard anyway.";
+	desc = "Если вы время от времени случайно не взрываете себя, то вы все равно не волшебник.";
 	faction = list("neutral","silicon","creature");
 	name = "Nobody's Perfect"
 	},
@@ -4896,7 +4896,7 @@
 	pixel_y = 2
 	},
 /obj/item/reagent_containers/food/condiment/peppermill{
-	desc = "Often used to flavor food or make people sneeze. Fashionably moved to the left side of the table.";
+	desc = "Часто используется для придания вкуса еде или для того, чтобы заставить людей чихать. Модно перенесено на левую часть стола.";
 	pixel_x = -8;
 	pixel_y = 2
 	},
@@ -4905,7 +4905,7 @@
 	pixel_y = 3
 	},
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /turf/open/floor/plasteel/cafeteria,
@@ -5307,7 +5307,7 @@
 "aEX" = (
 /obj/structure/table/wood,
 /obj/item/gun/magic/wand{
-	desc = "Used in emergencies to reignite magma engines.";
+	desc = "Используется в чрезвычайных ситуациях для повторного зажигания магматических двигателей.";
 	max_charges = 0;
 	name = "wand of emergency engine ignition"
 	},
@@ -5456,7 +5456,7 @@
 /area/centcom/supply)
 "aFT" = (
 /obj/structure/destructible/cult/forge{
-	desc = "An engine used in powering the wizard's ship";
+	desc = "Двигатель, снабжающий корабль волшебника энергией.";
 	name = "magma engine"
 	},
 /turf/open/floor/engine/cult,
@@ -6507,7 +6507,7 @@
 /area/fabric_of_reality)
 "aMD" = (
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'FOURTH WALL'.";
+	desc = "Предупреждающий знак с надписью «ЧЕТВЕРТАЯ СТЕНА».";
 	name = "\improper FOURTH WALL";
 	pixel_x = -32
 	},
@@ -7077,7 +7077,7 @@
 	dir = 4
 	},
 /obj/item/bedsheet/hos{
-	desc = "A fancy red bedsheet.";
+	desc = "Необычная красная простыня.";
 	name = "red bedsheet"
 	},
 /obj/effect/landmark/start/slaver,
@@ -7144,7 +7144,7 @@
 	dir = 5
 	},
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: EXTERNAL AIRLOCK";
 	pixel_y = 30
@@ -7161,7 +7161,7 @@
 	pixel_y = 1
 	},
 /obj/item/storage/toolbox/inteq/cooler{
-	desc = "Neatly padded brown leather toolbox with shield logo on the lock. But on the reverse side, many little stickers saw the word Stolen.";
+	desc = "Аккуратный мягкий ящик для инструментов из коричневой кожи с логотипом щита на замке. На обороте множество маленьких наклеек со словом «Украдено».";
 	pixel_y = 13
 	},
 /turf/open/floor/plasteel/dark,
@@ -8256,7 +8256,7 @@
 /area/slavers)
 "aYp" = (
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'FOURTH WALL'.";
+	desc = "Предупреждающий знак с надписью «ЧЕТВЕРТАЯ СТЕНА».";
 	name = "\improper FOURTH WALL";
 	pixel_x = -32
 	},
@@ -9666,7 +9666,7 @@
 /obj/structure/flora/ausbushes/lavendergrass,
 /mob/living/simple_animal/pet/fox/emma{
 	name = "Annarous";
-	desc = "A small kind of fox that exudes kindness and obedience. It seems that this fox is therapeutic and hugging it or stroking it will make you feel much better than before."
+	desc = "Маленькая лисичка, излучающая доброту и послушание. Похоже, она помогает в терапии: обнимите или погладьте её — и вам станет гораздо лучше."
 	},
 /turf/open/floor/grass,
 /area/centcom/control)
@@ -11202,7 +11202,7 @@
 "dmZ" = (
 /obj/structure/table,
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_x = -5;
 	pixel_y = 5
 	},
@@ -12185,7 +12185,7 @@
 	},
 /obj/structure{
 	name = "gateway";
-	desc = "A mysterious gateway built by unknown hands, it allows for faster than light travel to far-flung locations.";
+	desc = "Таинственные врата, построенные неизвестными руками; позволяют путешествовать быстрее света в отдалённые места.";
 	anchored = 1;
 	icon = 'icons/obj/machines/gateway.dmi';
 	icon_state = "portal_light";
@@ -12195,7 +12195,7 @@
 	},
 /obj/structure{
 	name = "gateway";
-	desc = "A mysterious gateway built by unknown hands, it allows for faster than light travel to far-flung locations.";
+	desc = "Таинственные врата, построенные неизвестными руками; позволяют путешествовать быстрее света в отдалённые места.";
 	anchored = 1;
 	icon = 'icons/obj/machines/gateway.dmi';
 	icon_state = "portal_frame";
@@ -14774,7 +14774,7 @@
 /obj/effect/turf_decal/tile/dark_blue/fourcorners,
 /obj/structure/table/wood,
 /obj/item/syndicatedetonator{
-	desc = "This gaudy button can be used to instantly detonate syndicate bombs that have been activated on the station. It is also fun to press."
+	desc = "Эту яркую кнопку можно использовать для мгновенного взрыва бомб синдиката, активированных на станции. Нажимать тоже интересно."
 	},
 /turf/open/floor/plasteel/dark,
 /area/syndicate_mothership/control)
@@ -16047,7 +16047,7 @@
 /obj/effect/turf_decal/caution/stand_clear,
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/wood/glass{
-	desc = "A strange small bar. It's actually remarkably close to Space Station 13.";
+	desc = "Странный маленький бар. На самом деле он находится удивительно близко к Космической станции 13.";
 	name = "The Snoozy Floofer"
 	},
 /obj/structure/fans/tiny/invisible,
@@ -20200,7 +20200,7 @@
 /area/holodeck/rec_center/chapelcourt)
 "ljw" = (
 /mob/living/simple_animal/bot/medbot{
-	desc = "When engaged in combat, the vanquishing of thine enemy can be the warrior's only concern.";
+	desc = "В бою победа над врагом может быть единственной заботой воина.";
 	name = "Hattori";
 	radio_key = null;
 	stationary_mode = 1
@@ -20634,11 +20634,11 @@
 	dir = 1
 	},
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /mob/living/simple_animal/pet/cat/alta{
-	desc = "The collar says 'Oni's Property'."
+	desc = "На ошейнике написано «Собственность Они»."
 	},
 /turf/open/floor/wood/wood_large,
 /area/centcom/control)
@@ -21996,12 +21996,12 @@
 	name = "Fred Fennsac"
 	},
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /obj/structure/sign/plaques{
 	pixel_y = 32;
-	desc = "This plaque commemorates the infamous field officer of Syndicate - Fred Barsak. Many men and space stations fell from his manly and well-trained hands. Plaque smells like fresh plasma.";
+	desc = "Эта табличка посвящена печально известному полевому офицеру Синдиката Фреду Барсаку. Многие люди и космические станции пали от его мужественных и умелых рук. Табличка пахнет свежей плазмой.";
 	name = "Employee of the Month"
 	},
 /turf/open/floor/plasteel/dark,
@@ -22890,7 +22890,7 @@
 	},
 /obj/structure{
 	name = "gateway";
-	desc = "A mysterious gateway built by unknown hands, it allows for faster than light travel to far-flung locations.";
+	desc = "Таинственные врата, построенные неизвестными руками; позволяют путешествовать быстрее света в отдалённые места.";
 	anchored = 1;
 	icon = 'icons/obj/machines/gateway.dmi';
 	icon_state = "portal_frame";
@@ -22900,7 +22900,7 @@
 	},
 /obj/structure{
 	name = "gateway";
-	desc = "A mysterious gateway built by unknown hands, it allows for faster than light travel to far-flung locations.";
+	desc = "Таинственные врата, построенные неизвестными руками; позволяют путешествовать быстрее света в отдалённые места.";
 	anchored = 1;
 	icon = 'icons/obj/machines/gateway.dmi';
 	icon_state = "portal_light";
@@ -23345,7 +23345,7 @@
 	},
 /obj/item/toy/plush/bm/shark{
 	name = "Izumi plushie";
-	desc = "Izumi's stuffed toy. She smells of vodka and cigarettes, and if you hug her for some reason, you get a strange feeling that someone wants to break your jaw..."
+	desc = "Мягкая игрушка Изуми. Она пахнет водкой и сигаретами, и если ее зачем-то обнять, возникает странное ощущение, что кто-то хочет сломать тебе челюсть..."
 	},
 /turf/open/floor/wood/wood_parquet,
 /area/centcom/control)
@@ -23500,7 +23500,7 @@
 "ovI" = (
 /mob/living/simple_animal/hostile/alien/maid/barmaid{
 	name = "Shestaya";
-	desc = "The collar says 'The Shestaya', a xenomorph that is dressed in a maid costume and behaves as if she is accustomed to serving everyone."
+	desc = "На ошейнике написано «Шестая». Эта самка ксеноморфа одета в костюм горничной и ведёт себя так, будто привыкла всем служить."
 	},
 /turf/open/floor/grass/grass2,
 /area/centcom/control)
@@ -24108,7 +24108,7 @@
 /area/centcom/holding)
 "oTh" = (
 /mob/living/simple_animal/pet/cat/moro{
-	desc = "It's just a big fat cat. He loves beer and licks his balls!"
+	desc = "Это просто большой толстый кот. Он любит пиво и лижет свои яйца!"
 	},
 /obj/structure/flora/ausbushes/fullgrass,
 /turf/open/floor/grass/grass1,
@@ -24197,11 +24197,11 @@
 	name = "beachwear closet"
 	},
 /obj/item/clothing/shoes/sandal{
-	desc = "A very fashionable pair of flip-flops.";
+	desc = "Очень модная пара шлепанцев.";
 	name = "flip-flops"
 	},
 /obj/item/clothing/shoes/sandal{
-	desc = "A very fashionable pair of flip-flops.";
+	desc = "Очень модная пара шлепанцев.";
 	name = "flip-flops"
 	},
 /obj/item/clothing/under/shorts/black,
@@ -24578,7 +24578,7 @@
 /area/syndicate_mothership/control)
 "poW" = (
 /obj/machinery/shower{
-	desc = "Despite their age, they seem clean and capable of providing hot water just as well as their modern counterparts. Hopefully Nanotrasen cleaned the water pipes this well...";
+	desc = "Несмотря на возраст, они выглядят чистыми и по-прежнему способны давать горячую воду не хуже современных аналогов. Надеюсь, NanoTrasen так же хорошо промыл водопроводные трубы...";
 	dir = 4
 	},
 /obj/structure/window/reinforced{
@@ -25060,7 +25060,7 @@
 "pJe" = (
 /obj/structure/table/wood,
 /obj/item/flashlight{
-	desc = "A hand-held not-so-emergency light that's very very bright!";
+	desc = "Ручной неаварийный фонарь, очень-очень яркий!";
 	light_power = 10;
 	name = "Super Light"
 	},
@@ -27701,7 +27701,7 @@
 /obj/structure/table/wood,
 /obj/effect/turf_decal/siding/wood,
 /obj/item/syndicatedetonator{
-	desc = "This gaudy button can be used to instantly detonate syndicate bombs that have been activated on the station. It is also fun to press."
+	desc = "Эту яркую кнопку можно использовать для мгновенного взрыва бомб синдиката, активированных на станции. Нажимать тоже интересно."
 	},
 /turf/open/floor/wood/wood_parquet,
 /area/syndicate_mothership/control)
@@ -29329,7 +29329,7 @@
 /obj/structure/flora/ausbushes/ppflowers,
 /mob/living/simple_animal/pet/fox/fennec{
 	name = "Valach";
-	desc = "A little fennec. She looks very active except for the moments when she approaches the books, at which point you can observe the obvious concentration of this animal, as if she really reads books and treats them carefully."
+	desc = "Маленькая лисичка-фенек. Она очень активна, кроме моментов, когда подходит к книгам: тогда животное явно сосредоточено, словно действительно читает и бережно относится к книгам."
 	},
 /turf/open/floor/grass/grass2,
 /area/centcom/control)
@@ -31419,7 +31419,7 @@
 /obj/effect/turf_decal/weather/sand/floor,
 /obj/structure/closet/crate/bin,
 /obj/item/toy/plush/beeplushie{
-	desc = "A cute toy that resembles an even cuter bee.... They don't smell very good";
+	desc = "Милая игрушка, похожая на ещё более милую пчёлку... Пахнет она не очень приятно.";
 	name = "Bin Bee"
 	},
 /turf/open/floor/plating/beach/sand,
@@ -31932,7 +31932,7 @@
 /obj/effect/turf_decal/caution/stand_clear,
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/wood/glass{
-	desc = "A strange small bar. It's actually remarkably close to Space Station 13.";
+	desc = "Странный маленький бар. На самом деле он находится удивительно близко к Космической станции 13.";
 	name = "Library"
 	},
 /obj/structure/fans/tiny/invisible,
@@ -32654,7 +32654,7 @@
 /area/syndicate_mothership/control)
 "who" = (
 /obj/machinery/door/airlock/wood/glass{
-	desc = "A strange small bar. It's actually remarkably close to Space Station 13.";
+	desc = "Странный маленький бар. На самом деле он находится удивительно близко к Космической станции 13.";
 	name = "Library"
 	},
 /obj/structure/fans/tiny/invisible,
@@ -32894,7 +32894,7 @@
 /area/centcom/evac)
 "wwK" = (
 /obj/item/toy/plush/bm/emma/aiko{
-	desc = "Smiles like :)"
+	desc = "Улыбается как :)"
 	},
 /turf/open/floor/carpet/red,
 /area/centcom/holding)
@@ -33856,7 +33856,7 @@
 /area/centcom/control)
 "xol" = (
 /obj/machinery/shower{
-	desc = "Despite their age, they seem clean and capable of providing hot water just as well as their modern counterparts. Hopefully Nanotrasen cleaned the water pipes this well...";
+	desc = "Несмотря на возраст, они выглядят чистыми и по-прежнему способны давать горячую воду не хуже современных аналогов. Надеюсь, NanoTrasen так же хорошо промыл водопроводные трубы...";
 	dir = 4;
 	pixel_y = 8;
 	pixel_x = -3
@@ -33887,7 +33887,7 @@
 "xoO" = (
 /obj/structure/table/plasmaglass,
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /turf/open/floor/plasteel/white/textured,

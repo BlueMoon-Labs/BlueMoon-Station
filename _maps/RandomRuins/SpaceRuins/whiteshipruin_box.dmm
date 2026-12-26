@@ -105,7 +105,7 @@
 /area/ruin/space/has_grav/whiteship/box)
 "kg" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/bot/yellow,
@@ -174,7 +174,7 @@
 /area/ruin/space/has_grav/whiteship/box)
 "pt" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/table,
@@ -208,7 +208,7 @@
 /obj/machinery/door/window,
 /obj/effect/decal/cleanable/vomit/old,
 /mob/living/simple_animal/hostile/zombie{
-	desc = "This undead fiend looks to be badly decomposed.";
+	desc = "Этот злой мертвец выглядит сильно разложившимся.";
 	environment_smash = 0;
 	health = 60;
 	melee_damage_lower = 11;
@@ -286,7 +286,7 @@
 /area/ruin/space/has_grav/whiteship/box)
 "uu" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/closet/crate/freezer/surplus_limbs,
@@ -304,7 +304,7 @@
 /area/ruin/space/has_grav/whiteship/box)
 "uW" = (
 /mob/living/simple_animal/hostile/zombie{
-	desc = "This undead fiend looks to be badly decomposed.";
+	desc = "Этот злой мертвец выглядит сильно разложившимся.";
 	environment_smash = 0;
 	health = 60;
 	melee_damage_lower = 11;
@@ -357,7 +357,7 @@
 "xc" = (
 /obj/structure/light_construct,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/bot/yellow,
@@ -396,14 +396,14 @@
 /area/ruin/space/has_grav/whiteship/box)
 "yo" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/whiteship/box)
 "yu" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 2;
 	name = "Broken Computer"
 	},
@@ -453,7 +453,7 @@
 "Ar" = (
 /obj/effect/decal/remains/human,
 /mob/living/simple_animal/hostile/zombie{
-	desc = "This undead fiend looks to be badly decomposed.";
+	desc = "Этот злой мертвец выглядит сильно разложившимся.";
 	environment_smash = 0;
 	health = 60;
 	melee_damage_lower = 11;
@@ -532,7 +532,7 @@
 /obj/structure/reagent_dispensers/fueltank,
 /obj/item/weldingtool/experimental,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/bot/yellow,
@@ -579,7 +579,7 @@
 /area/ruin/space/has_grav/whiteship/box)
 "Hr" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/bot/yellow,
@@ -588,7 +588,7 @@
 /area/ruin/space/has_grav/whiteship/box)
 "If" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 1;
 	name = "Broken Computer"
 	},
@@ -618,11 +618,11 @@
 /area/ruin/space/has_grav/whiteship/box)
 "Kc" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/table,
@@ -716,7 +716,7 @@
 "NT" = (
 /obj/structure/light_construct,
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 1;
 	name = "Broken Computer"
 	},
@@ -727,7 +727,7 @@
 /area/ruin/space/has_grav/whiteship/box)
 "OI" = (
 /mob/living/simple_animal/hostile/zombie{
-	desc = "This undead fiend looks to be badly decomposed.";
+	desc = "Этот злой мертвец выглядит сильно разложившимся.";
 	environment_smash = 0;
 	health = 60;
 	melee_damage_lower = 11;
@@ -774,7 +774,7 @@
 /area/ruin/space/has_grav/whiteship/box)
 "Qs" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/reagent_dispensers/watertank,
@@ -813,7 +813,7 @@
 /area/ruin/space/has_grav/whiteship/box)
 "SZ" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 1;
 	name = "Broken Computer"
 	},
@@ -899,7 +899,7 @@
 	dir = 1
 	},
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 2;
 	name = "Broken Computer"
 	},

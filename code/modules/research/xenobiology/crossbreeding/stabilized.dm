@@ -8,7 +8,7 @@ Stabilized extracts:
 
 /obj/item/slimecross/stabilized
 	name = "stabilized extract"
-	desc = "It seems inert, but anything it touches glows softly..."
+	desc = "Он кажется инертным, но все, к чему он прикасается, мягко светится..."
 	effect = "stabilized"
 	icon_state = "stabilized"
 	var/datum/status_effect/linked_effect

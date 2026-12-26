@@ -141,7 +141,7 @@
 
 /obj/item/choice_beacon/box/fetish
 	name = "choice box (fetish)"
-	desc = "Contains 13 of a selected relics inside!"
+	desc = "Содержит 13 избранных реликвий внутри!"
 
 /obj/item/choice_beacon/box/fetish/generate_display_names()
 	var/static/list/fetish_list = list()

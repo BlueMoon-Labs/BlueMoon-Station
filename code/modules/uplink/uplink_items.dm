@@ -70,7 +70,7 @@ GLOBAL_LIST_INIT(uplink_items, subtypesof(/datum/uplink_item))
 		A.category = category_name
 		A.cost = max(round(A.cost * discount),1)
 		A.name += " ([round(((initial(A.cost)-A.cost)/initial(A.cost))*100)]% off!)"
-		A.desc += " Normally costs [initial(A.cost)] CR. All sales final. [pick(disclaimer)]"
+		A.desc += " Обычная цена: [initial(A.cost)] CR. Возврату и обмену не подлежит. [pick(disclaimer)]"
 		A.item = I.item
 
 		uplink_items[category_name][A.name] = A
@@ -84,7 +84,7 @@ GLOBAL_LIST_INIT(uplink_items, subtypesof(/datum/uplink_item))
 /datum/uplink_item
 	var/name = "item name"
 	var/category = "item category"
-	var/desc = "item description"
+	var/desc = "описание предмета"
 	var/item = null // Path to the item to spawn.
 	var/refund_path = null // Alternative path for refunds, in case the item purchased isn't what is actually refunded (ie: holoparasites).
 	var/cost = 0

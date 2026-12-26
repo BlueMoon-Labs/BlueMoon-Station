@@ -1,6 +1,6 @@
 /mob/living/carbon/human/proc/wrestling_help()
 	set name = "Recall Teachings"
-	set desc = "Remember how to wrestle."
+	set desc = "Вспомни, как бороться."
 	set category = "Wrestling"
 
 	to_chat(usr, "<b><i>You flex your muscles and have a revelation...</i></b>")

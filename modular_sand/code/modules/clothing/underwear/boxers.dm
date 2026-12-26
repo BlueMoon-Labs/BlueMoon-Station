@@ -1,6 +1,6 @@
 /obj/item/clothing/underwear/briefs
 	name = "briefs"
-	desc = "Not going commando."
+	desc = "Без белья не останетесь."
 	icon_state = "briefs"
 	under_type = /obj/item/clothing/underwear/briefs
 	body_parts_covered = GROIN
@@ -29,12 +29,12 @@
 
 /obj/item/clothing/underwear/briefs/boxers/bee_shorts
 	name = "bee shorts"
-	desc = "It's hip to..."
+	desc = "Это модно..."
 	icon_state = "bee_shorts"
 
 /obj/item/clothing/underwear/briefs/boxers/commie
 	name = "commie boxers"
-	desc = "Seize the means of reproduction."
+	desc = "Захватить средства воспроизводства."
 	icon_state = "boxers_commie"
 
 /obj/item/clothing/underwear/briefs/boxers/heart
@@ -51,12 +51,12 @@
 
 /obj/item/clothing/underwear/briefs/boxers/uk
 	name = "uk boxers"
-	desc = "You got a loicense for that dong?"
+	desc = "У тебя есть лицензия на этот член?"
 	icon_state = "boxers_uk"
 
 /obj/item/clothing/underwear/briefs/boxers/usa
 	name = "usa boxers"
-	desc = "Not as free as going commando."
+	desc = "Не так свободно, как без трусов."
 	icon_state = "boxers_assblastusa"
 
 /obj/item/clothing/underwear/briefs/jockstrap
@@ -65,12 +65,12 @@
 
 /obj/item/clothing/underwear/briefs/mankini
 	name = "mankini"
-	desc = "Kinky."
+	desc = "Развратно."
 	icon_state = "mankini"
 
 /obj/item/clothing/underwear/briefs/panties
 	name = "panties"
-	desc = "Panties."
+	desc = "Трусики."
 	body_parts_covered = GROIN
 	icon_state = "panties"
 
@@ -84,12 +84,12 @@
 
 /obj/item/clothing/underwear/briefs/panties/commie
 	name = "commie panties"
-	desc = "Seize the means of reproduction."
+	desc = "Захватить средства воспроизводства."
 	icon_state = "panties_commie"
 
 /obj/item/clothing/underwear/briefs/panties/fishnet
 	name = "fishnet panties"
-	desc = "They don't hide much of anything..."
+	desc = "Они особо ничего не скрывают..."
 	icon_state = "panties_fishnet"
 
 /obj/item/clothing/underwear/briefs/panties/kinky
@@ -98,7 +98,7 @@
 
 /obj/item/clothing/underwear/briefs/panties/neko
 	name = "neko panties"
-	desc = "Favored by cat \"girls\"."
+	desc = "В фаворе у кошко-\"девочек\"."
 	icon_state = "panties_neko"
 
 /obj/item/clothing/underwear/briefs/panties/slim
@@ -123,7 +123,7 @@
 
 /obj/item/clothing/underwear/briefs/panties/thong
 	name = "thong"
-	desc = "More revealing than your average panties."
+	desc = "Более откровенно, чем обычные трусики."
 	icon_state = "thong"
 
 /obj/item/clothing/underwear/briefs/panties/thong/babydoll
@@ -132,10 +132,10 @@
 
 /obj/item/clothing/underwear/briefs/panties/uk
 	name = "uk panties"
-	desc = "Insert loicense joke here."
+	desc = "Вставьте сюда шутку о лицензии."
 	icon_state = "panties_uk"
 
 /obj/item/clothing/underwear/briefs/panties/usa
 	name = "usa panties"
-	desc = "Not nearly as free as not wearing any."
+	desc = "Далеко не так свободно, как совсем без трусиков."
 	icon_state = "panties_assblastusa"

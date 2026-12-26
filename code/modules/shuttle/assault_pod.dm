@@ -74,7 +74,7 @@ GLOBAL_VAR_INIT(pod_attack_direction, 0)
 	item_state = "radio"
 	lefthand_file = 'icons/mob/inhands/misc/devices_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/misc/devices_righthand.dmi'
-	desc = "Used to select a landing zone for assault pods."
+	desc = "Используется для выбора зоны приземления штурмовых капсул."
 	var/shuttle_id = "steel_rain"
 	var/dwidth = 3
 	var/dheight = 0

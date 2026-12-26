@@ -123,7 +123,7 @@ Peacekeeper Hypospray // BlueMoon 16.08 2023 - передано Вардену. 
 */
 /obj/item/reagent_containers/peacehypo
 	name = "Security hypospray"
-	desc = "An advanced chemical synthesizer and injection system, designed for heavy-duty medical equipment."
+	desc = "Усовершенствованный химический синтезатор и система впрыска, предназначенная для тяжелого медицинского оборудования."
 	icon = 'icons/obj/syringe.dmi'
 	item_state = "hypo"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
@@ -245,19 +245,19 @@ Peacekeeper Hypospray // BlueMoon 16.08 2023 - передано Вардену. 
 // Peacekeeper Bags
 /obj/item/storage/backpack/security/pk
 	name = "peacekeeper backpack"
-	desc = "It's a very robust backpack in peacekeeper colors."
+	desc = "Это очень прочный рюкзак в цветах миротворцев."
 	icon_state = "pkpack"
 	item_state = "pkpack"
 
 /obj/item/storage/backpack/satchel/sec/pk
 	name = "peacekeeper satchel"
-	desc = "A robust satchel for peacekeeper related needs."
+	desc = "Прочная сумка для нужд миротворцев."
 	icon_state = "satchel-pk"
 	item_state = "satchel-pk"
 
 /obj/item/storage/backpack/duffelbag/sec/pk
 	name = "peacekeeper duffel bag"
-	desc = "A large duffel bag for holding extra peacekeeper supplies."
+	desc = "Большая спортивная сумка для хранения дополнительных принадлежностей миротворцев."
 	icon_state = "duffel-pk"
 	item_state = "duffel-pk"
 
@@ -265,7 +265,7 @@ Peacekeeper Hypospray // BlueMoon 16.08 2023 - передано Вардену. 
 
 /obj/item/choice_beacon/pkbaton
 	name = "personal weapon beacon"
-	desc = "Use this to summon your personal baton!"
+	desc = "Используйте это, чтобы вызвать свою личную дубинку!"
 
 /obj/item/choice_beacon/pkbaton/generate_display_names()
 	var/static/list/pkbaton_list
@@ -279,21 +279,21 @@ Peacekeeper Hypospray // BlueMoon 16.08 2023 - передано Вардену. 
 
 /obj/item/storage/secure/briefcase/pkbaton/stunbaton
 	name = "\improper Stun Baton box"
-	desc = "A storage case for a high-tech Stun baton. Pick up that can."
+	desc = "Кейс для хранения высокотехнологичной электрошоковой дубинки. Возьмите эту банку."
 
 /obj/item/storage/secure/briefcase/pkbaton/stunbaton/PopulateContents()
 	new /obj/item/melee/baton/loaded(src)
 
 /obj/item/storage/secure/briefcase/pkbaton/detbaton
 	name = "\improper Nightstick box"
-	desc = "A storage case for a nightstick. A beat-cop classic."
+	desc = "Чехол для хранения дубинки. Классика патрульных полицейских."
 
 /obj/item/storage/secure/briefcase/pkbaton/detbaton/PopulateContents()
 	new /obj/item/melee/classic_baton(src)
 
 /obj/item/storage/secure/briefcase/pkbaton/prova
 	name = "\improper Prova box"
-	desc = "A storage case for a Prova. Teach them the way of John Prodman."
+	desc = "Кейс для хранения Провы. Научите их пути Джона Продмана."
 
 /obj/item/storage/secure/briefcase/pkbaton/prova/PopulateContents()
 	new /obj/item/melee/baton/prova(src)

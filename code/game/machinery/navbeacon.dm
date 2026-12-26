@@ -6,7 +6,7 @@
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "navbeacon0-f"
 	name = "navigation beacon"
-	desc = "A radio beacon used for bot navigation."
+	desc = "Радиомаяк, используемый для навигации ботов."
 	level = 1		// underfloor
 	layer = WIRE_TERMINAL_LAYER
 	max_integrity = 500

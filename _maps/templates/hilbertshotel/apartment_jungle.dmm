@@ -525,7 +525,7 @@
 /obj/structure/table,
 /obj/item/sharpener{
 	used = 1;
-	desc = "A block that makes things sharp. At least, it used to.";
+	desc = "Брусок, делающий вещи острыми. По крайней мере, раньше делал.";
 	name = "worn out whetstone"
 	},
 /obj/effect/turf_decal/siding/wood/thin{

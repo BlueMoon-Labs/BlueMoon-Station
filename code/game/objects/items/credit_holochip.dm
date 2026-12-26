@@ -1,6 +1,6 @@
 /obj/item/holochip
 	name = "credit holochip"
-	desc = "A hard-light chip encoded with an amount of credits. It is a modern replacement for physical money that can be directly converted to virtual currency and viceversa. Keep away from magnets."
+	desc = "Чип из твёрдого света, на котором закодирована сумма в кредитах. Современная замена наличных денег, которую можно напрямую конвертировать в виртуальную валюту и обратно. Беречь от магнитов."
 	icon = 'icons/obj/economy.dmi'
 	icon_state = "holochip"
 	throwforce = 0

@@ -1,6 +1,6 @@
 /obj/item/implant/hide_backpack
 	name = "storage concealment implant"
-	desc = "Prevents your backpack from being observable by the naked eye."
+	desc = "Предотвращает видимость вашего рюкзака невооруженным глазом."
 	icon = 'modular_splurt/icons/obj/storage.dmi'
 	icon_state = "backpack_faded"
 
@@ -31,7 +31,7 @@
 // Action for toggling backpack
 /datum/action/item_action/hide_backpack
 	name = "Conceal Backwear"
-	desc = "Toggle a weak psychic signal that conceals the presence of back-equipped gear items."
+	desc = "Включите или отключите слабый псионический сигнал, скрывающий снаряжение, надетое на спину."
 	icon_icon = 'modular_splurt/icons/obj/storage.dmi'
 	button_icon_state = "backpack_faded"
 	background_icon_state = "bg_tech"
@@ -153,5 +153,5 @@
 // Implant case item
 /obj/item/implantcase/hide_backpack
 	name = "implant case - 'Storage Concealment'"
-	desc = "A glass case containing a Storage Concealment implant."
+	desc = "Стеклянный футляр с имплантатом сокрытия снаряжения."
 	imp_type = /obj/item/implant/hide_backpack

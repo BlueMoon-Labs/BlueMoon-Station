@@ -1,7 +1,7 @@
 //Fuck it we making underwear actual items
 /obj/item/clothing/underwear
 	name = "Underwear"
-	desc = "If you're reading this, something went wrong."
+	desc = "Если вы это читаете, значит что-то пошло не так."
 	icon = 'modular_sand/icons/mob/clothing/underwear.dmi' //if someone is willing to make proper inventory sprites that'd be very cash money
 	mob_overlay_icon = 'modular_sand/icons/mob/clothing/underwear.dmi'
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_lefthand.dmi'

@@ -3,7 +3,7 @@
 	name = "Brute"
 	real_name = "Brute"
 	icon = 'modular_bluemoon/icons/mob/64x64necros.dmi'
-	desc = "A massive, armored necromorph. Seems that he likes you."
+	desc = "Массивный, бронированный некроморф. Кажется, ты ему нравишься."
 	icon_state = "brute"
 	icon_living = "brute"
 	maxHealth = 500
@@ -36,7 +36,7 @@
 	name = "Leaper"
 	real_name = "Leaper"
 	icon = 'modular_bluemoon/icons/mob/64x64necros.dmi'
-	desc = "Better run through the station."
+	desc = "Лучше бегите через станцию."
 	icon_state = "leaper"
 	icon_living = "leaper"
 	maxHealth = 100
@@ -61,7 +61,7 @@
 	name = "Ubermorph"
 	real_name = "Ubermorph"
 	icon = 'modular_bluemoon/icons/mob/64x64necros.dmi'
-	desc = "Tick-tick-tick."
+	desc = "Тик-тик-тик."
 	icon_state = "ubermorph"
 	icon_living = "ubermorph"
 	maxHealth = 250
@@ -80,7 +80,7 @@
 	name = "Necromorph"
 	real_name = "Necromorph"
 	icon = 'modular_bluemoon/icons/mob/necros.dmi'
-	desc = "Hey down there, hugs!"
+	desc = "Эй, там, внизу, давай обнимемся!"
 	icon_state = "alien_s"
 	icon_living = "alien_s"
 	maxHealth = 100
@@ -112,7 +112,7 @@
 	name = "Necromorph"
 	real_name = "Necromorph"
 	icon = 'modular_bluemoon/icons/mob/necros.dmi'
-	desc = "Fear the arachnids"
+	desc = "Бойтесь паукообразных"
 	icon_state = "aliend_s"
 	icon_living = "aliend_s"
 	maxHealth = 40

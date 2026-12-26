@@ -1,6 +1,6 @@
 /obj/item/lighter/donator/bm/militaryzippo
 	name = "military zippo"
-	desc = "Army styled zippo with graved \"Dmitry Strelnikov\" on backside. Has a much hotter flame than normal."
+	desc = "Армейская зажигалка Zippo с гравировкой «Dmitry Strelnikov» на обратной стороне. Пламя гораздо горячее обычного."
 	icon = 'modular_bluemoon/fluffs/icons/obj/items.dmi'
 	icon_state = "mzippo"
 	heat = 2000
@@ -25,13 +25,13 @@
 
 /obj/item/modkit/hahun_jukebox
 	name = "Irellian jukebox"
-	desc = "A modkit for making a jukebox into an acradorian version."
+	desc = "Модкит для превращения музыкального автомата в акрадорскую версию."
 	product = /obj/item/jukebox/hahun
 	fromitem = list(/obj/item/jukebox)
 
 /obj/item/jukebox/hahun
 	name = "Irellian music player"
-	desc = "An Irellian musical player, resembles a phone with acratorian design, have two little antennas and a port for headphones"
+	desc = "Иреллианский музыкальный проигрыватель, напоминающий телефон акратианского дизайна, имеет две маленькие антенны и порт для наушников."
 	icon = 'modular_bluemoon/fluffs/icons/obj/items.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/items_left.dmi'
 	righthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/items_right.dmi'
@@ -117,25 +117,25 @@
 
 /obj/item/sign/flag/marine/ua
 	name = "folded flag of United Americas"
-	desc = "folded flag of United Americas, abbreviated as the UA."
+	desc = "Сложенный флаг Объединённых Америк, сокращённо UA."
 	icon_state = "folded_ua"
 	sign_path = /obj/structure/sign/flag/marine/ua
 
 /obj/structure/sign/flag/marine/ua
 	name = "flag of United Americas"
-	desc = "flag of United Americas. Why did they need to unite them?"
+	desc = "Флаг Объединённых Америк. Зачем вообще понадобилось их объединять?"
 	icon_state = "flag_ua"
 	item_flag = /obj/item/sign/flag/marine/ua
 
 /obj/item/sign/flag/marine/uscmc
 	name = "folded USCMC flag"
-	desc = "folded flag of United States Colonial Marine Corps. There some sign at corner: \"Delta one love\"."
+	desc = "Сложенный флаг Корпуса колониальной морской пехоты США. В углу есть надпись: «Delta one love»."
 	icon_state = "folded_uscmc"
 	sign_path = /obj/structure/sign/flag/marine/uscmc
 
 /obj/structure/sign/flag/marine/uscmc
 	name = "USCMC flag"
-	desc = "flag of United States Colonial Marine Corps. Commonly known as just the Colonial Marines, was the United Americas' primary \"force-in-readiness\". They specialized in force projection, being able to operate independently in environments far from home for extended periods thanks to their technological prowess and sizeable space fleet at their disposal."
+	desc = "Флаг Корпуса колониальной морской пехоты США. Этот корпус, обычно называемый просто колониальной морской пехотой, был основными силами постоянной готовности Объединённых Америк. Он специализировался на силовом присутствии за пределами своих территорий и мог долго действовать автономно вдали от дома благодаря передовым технологиям и крупному космическому флоту."
 	icon_state = "flag_uscmc"
 	item_flag = /obj/item/sign/flag/marine/uscmc
 
@@ -158,7 +158,7 @@
 
 /obj/item/storage/box/cybersun_kit
 	name = "Cybersun kit"
-	desc = "Military box that contains a full kit of Cybersun equipment."
+	desc = "Военная коробка, содержащая полный комплект оборудования Cybersun."
 	icon = 'modular_bluemoon/krashly/icons/obj/box.dmi'
 	icon_state = "syndiebox"
 
@@ -171,28 +171,28 @@
 
 /obj/item/modkit/esabre_belt
 	name = "Cybersun Sabre Sheath Kit"
-	desc = "A modkit for making most types of sheath into a cybersun sheath."
+	desc = "Модкит для превращения большинства типов ножен в ножны CyberSun."
 	icon_state = "syn_helmet_kit"
 	product = /obj/item/storage/belt/esabre_belt/fluff/real
 	fromitem = list(/obj/item/storage/belt/esabre_belt, /obj/item/storage/belt/sabre, /obj/item/storage/belt/sabre/rapier)
 
 /obj/item/modkit/energy_sabre/captain
 	name = "Captain Cybersun Sabre kit"
-	desc = "A modkit for making a captain's sabre into cybersun energy sabre."
+	desc = "Модкит для превращения капитанской сабли в энергетическую саблю CyberSun."
 	icon_state = "syn_helmet_kit"
 	product = /obj/item/melee/transforming/energy/sword/energy_sabre/fluff/captain
 	fromitem = list(/obj/item/melee/sabre)
 
 /obj/item/modkit/energy_sabre/syndicate
 	name = "Syndicate Cybersun Sabre kit"
-	desc = "A modkit for making a syndicate sabre into cybersun energy sabre."
+	desc = "Модкит для превращения сабли Синдиката в энергетическую саблю Cybersun."
 	icon_state = "syn_helmet_kit"
 	product = /obj/item/melee/transforming/energy/sword/energy_sabre/fluff/syndicate
 	fromitem = list(/obj/item/melee/rapier)
 
 /obj/item/modkit/energy_sabre/inteq
 	name = "Cybersun Sabre kit"
-	desc = "A modkit for making an energy sabre into cybersun energy sabre."
+	desc = "Модкит для превращения энергетической сабли в энергетическую саблю Cybersun."
 	icon_state = "syn_helmet_kit"
 	product = /obj/item/melee/transforming/energy/sword/energy_sabre/fluff
 	fromitem = list(/obj/item/melee/transforming/energy/sword/energy_sabre)
@@ -231,31 +231,31 @@
 
 /obj/item/modkit/kumiko_ncr_riot_helmet
 	name = "NCR riot helmet kit"
-	desc = "A modkit for making a riot helmet into ncr riot helmet."
+	desc = "Модкит для превращения полицейского шлема в полицейский шлем НКР."
 	product = /obj/item/clothing/head/helmet/riot/kumiko_ncr_riot_helmet
 	fromitem = list(/obj/item/clothing/head/helmet/riot)
 
 /obj/item/modkit/kumiko_ncr_bulletproof_helmet
 	name = "NCR plate bulletproof helmet kit"
-	desc = "A modkit for making a bulletproof helmet into ncr bulletproof helmet."
+	desc = "Модкит для превращения пуленепробиваемого шлема в пуленепробиваемый шлем НКР."
 	product = /obj/item/clothing/head/helmet/alt/kumiko_ncr_bulletproof_helmet
 	fromitem = list(/obj/item/clothing/head/helmet/alt)
 
 /obj/item/modkit/kumiko_ncr_armor_vest
 	name = "NCR armor vest kit"
-	desc = "A modkit for making a plate carrier into a ncr duster."
+	desc = "Модкит для превращения плитоноски в плащ НКР."
 	product = /obj/item/clothing/suit/armor/vest/alt/kumiko_ncr_ranger
 	fromitem = list(/obj/item/clothing/suit/armor/vest/alt)
 
 /obj/item/modkit/kumiko_ncr_bulletproof
 	name = "NCR ranger bulletproof kit"
-	desc = "A modkit for making a bulletproof armor into a ncr ranger duster."
+	desc = "Модкит для превращения пуленепробиваемой брони в плащ рейнджера НКР."
 	product = /obj/item/clothing/suit/armor/bulletproof/kumiko_ncr_custom
 	fromitem = list(/obj/item/clothing/suit/armor/bulletproof)
 
 /obj/item/modkit/kumiko_ncr_riot
 	name = "NCR ranger riot kit"
-	desc = "A modkit for making a riot armor into a ncr ranger duster."
+	desc = "Модкит для превращения брони для подавления беспорядков в плащ рейнджера НКР."
 	product = /obj/item/clothing/suit/armor/riot/kumiko_ncr_elite_desert
 	fromitem = list(/obj/item/clothing/suit/armor/riot)
 
@@ -270,25 +270,25 @@
 
 /obj/item/modkit/snub
 	name = "Revolver snub conversion"
-	desc = "A modkit for making an old version."
+	desc = "Модкит для создания старой версии."
 	product = /obj/item/gun/ballistic/revolver/Apostle/snub/old
 	fromitem = list(/obj/item/gun/ballistic/revolver/Apostle/snub)
 
 /obj/item/modkit/anathema
 	name = "Anathema revolver conversion"
-	desc = "A modkit for making a jukebox into an acradorian version."
+	desc = "Модкит для превращения музыкального автомата в акрадорскую версию."
 	product = /obj/item/gun/ballistic/revolver/anathema/old
 	fromitem = list(/obj/item/gun/ballistic/revolver/anathema)
 
 /obj/item/modkit/irae
 	name = "Irae Revolver conversion"
-	desc = "A modkit for making a jukebox into an acradorian version."
+	desc = "Модкит для превращения музыкального автомата в акрадорскую версию."
 	product = /obj/item/gun/ballistic/revolver/Dies_Irae/old
 	fromitem = list(/obj/item/gun/ballistic/revolver/Dies_Irae)
 
 /obj/item/modkit/apostle
 	name = "Revolver conversion"
-	desc = "A modkit for making a jukebox into an acradorian version."
+	desc = "Модкит для превращения музыкального автомата в акрадорскую версию."
 	product = /obj/item/gun/ballistic/revolver/Apostle/old
 	fromitem = list(/obj/item/gun/ballistic/revolver/Apostle)
 

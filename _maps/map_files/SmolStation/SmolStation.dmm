@@ -2053,7 +2053,7 @@
 	},
 /obj/machinery/power/smes/engineering{
 	charge = 2e+006;
-	desc = "A high-capacity superconducting magnetic energy storage (SMES) unit. This one powers up the station."
+	desc = "Сверхпроводящий магнитный накопитель энергии (SMES) большой ёмкости. Этот питает станцию."
 	},
 /turf/open/floor/plasteel,
 /area/engineering/main)
@@ -3993,7 +3993,7 @@
 "cHd" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: EXTERNAL AIRLOCK"
 	},
@@ -5584,7 +5584,7 @@
 "dTs" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: EXTERNAL AIRLOCK"
 	},
@@ -5612,7 +5612,7 @@
 	dir = 8
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch for the engineering security doors.";
+	desc = "Пульт дистанционного управления защитными дверями инженерного отдела.";
 	id = "Engineering";
 	name = "Engineering Lockdown";
 	pixel_x = -10;
@@ -8528,7 +8528,7 @@
 	dir = 1
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch for secure storage.";
+	desc = "Пульт дистанционного управления защищённым хранилищем.";
 	id = "Secure Storage";
 	name = "Engineering Secure Storage";
 	pixel_x = 24;
@@ -8947,7 +8947,7 @@
 	req_access_txt = "19"
 	},
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: PRESSURIZED DOORS";
 	pixel_x = -32
@@ -9710,7 +9710,7 @@
 	},
 /obj/machinery/power/emitter,
 /obj/structure/closet/crate/engineering{
-	desc = "A crate pre-filled with 2 emitters.";
+	desc = "Ящик с двумя излучателями.";
 	name = "emiter crate";
 	should_populate_contents = 0
 	},
@@ -9747,7 +9747,7 @@
 /area/command/heads_quarters/hop)
 "gXN" = (
 /obj/machinery/door/airlock{
-	desc = "A small bathroom with a sink, toilet and shower.";
+	desc = "Небольшая ванная комната с раковиной, унитазом и душем.";
 	id_tag = "Bath2";
 	name = "Bathroom"
 	},
@@ -11526,7 +11526,7 @@
 	req_access_txt = "19"
 	},
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: PRESSURIZED DOORS";
 	pixel_x = 32
@@ -12411,7 +12411,7 @@
 	dir = 8
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch for secure storage.";
+	desc = "Пульт дистанционного управления защищённым хранилищем.";
 	id = "Secure Storage";
 	name = "Engineering Secure Storage";
 	pixel_x = 24;
@@ -12425,7 +12425,7 @@
 "iYp" = (
 /obj/machinery/power/smes/engineering{
 	charge = 2e+006;
-	desc = "A high-capacity superconducting magnetic energy storage (SMES) unit. This one powers up the station."
+	desc = "Сверхпроводящий магнитный накопитель энергии (SMES) большой ёмкости. Этот питает станцию."
 	},
 /obj/effect/turf_decal/tile/yellow{
 	dir = 1
@@ -12600,7 +12600,7 @@
 	name = "Cell 1 Locker"
 	},
 /obj/item/radio/headset{
-	desc = "An updated, modular intercom that fits over the head. Takes encryption keys. It looks like it has been modified to not broadcast.";
+	desc = "Обновлённый модульный интерком, надеваемый на голову. Принимает ключи шифрования. Похоже, его модифицировали так, чтобы он не передавал сигнал.";
 	name = "prisoner headset";
 	prison_radio = 1
 	},
@@ -12763,7 +12763,7 @@
 	name = "Cell 2 Locker"
 	},
 /obj/item/radio/headset{
-	desc = "An updated, modular intercom that fits over the head. Takes encryption keys. It looks like it has been modified to not broadcast.";
+	desc = "Обновлённый модульный интерком, надеваемый на голову. Принимает ключи шифрования. Похоже, его модифицировали так, чтобы он не передавал сигнал.";
 	name = "prisoner headset";
 	prison_radio = 1
 	},
@@ -13017,7 +13017,7 @@
 "jqf" = (
 /obj/machinery/power/smes/engineering{
 	charge = 2e+006;
-	desc = "A high-capacity superconducting magnetic energy storage (SMES) unit. This one powers up the emitters."
+	desc = "Сверхпроводящий магнитный накопитель энергии (SMES) большой ёмкости. Этот питает излучатели."
 	},
 /obj/effect/turf_decal/tile/yellow{
 	dir = 1
@@ -13467,7 +13467,7 @@
 /area/science/xenobiology)
 "jJk" = (
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'BOMB RANGE";
+	desc = "Предупреждающий знак с надписью «ПОЛИГОН ДЛЯ ИСПЫТАНИЯ БОМБ».";
 	name = "BOMB RANGE"
 	},
 /turf/closed/wall,
@@ -14658,7 +14658,7 @@
 /area/science/xenobiology)
 "kCl" = (
 /obj/machinery/door/airlock{
-	desc = "A small bathroom with a sink, toilet and shower.";
+	desc = "Небольшая ванная комната с раковиной, унитазом и душем.";
 	id_tag = "Bath3";
 	name = "Bathroom"
 	},
@@ -15318,7 +15318,7 @@
 	dir = 8
 	},
 /obj/structure/closet/crate/engineering{
-	desc = "A crate filled with extra field generators, there's a tag attached to it, 'If you idiots lose those too, you are fired!'";
+	desc = "Ящик, наполненный дополнительными генераторами поля, к нему прикреплена бирка: «Если вы, идиоты, потеряете и их, вы уволены!»";
 	name = "field generator crate";
 	should_populate_contents = 0
 	},
@@ -17153,7 +17153,7 @@
 /obj/machinery/door/firedoor,
 /obj/item/reagent_containers/food/snacks/pie/cream,
 /obj/structure/noticeboard{
-	desc = "Tickets for food orders will be placed here. The Chef should make the order and hand it to a waiter, waitress or just let the barkeep serve it.";
+	desc = "Здесь оставляют талоны с заказами на еду. Шеф-повар должен приготовить заказ и передать его официанту, официантке или бармену для подачи.";
 	dir = 8;
 	name = "Food Orders";
 	pixel_x = 26
@@ -20123,7 +20123,7 @@
 	name = "Cell 3 Locker"
 	},
 /obj/item/radio/headset{
-	desc = "An updated, modular intercom that fits over the head. Takes encryption keys. It looks like it has been modified to not broadcast.";
+	desc = "Обновлённый модульный интерком, надеваемый на голову. Принимает ключи шифрования. Похоже, его модифицировали так, чтобы он не передавал сигнал.";
 	name = "prisoner headset";
 	prison_radio = 1
 	},
@@ -20160,7 +20160,7 @@
 	},
 /obj/machinery/power/smes/engineering{
 	charge = 2e+006;
-	desc = "A high-capacity superconducting magnetic energy storage (SMES) unit. This one powers up the station."
+	desc = "Сверхпроводящий магнитный накопитель энергии (SMES) большой ёмкости. Этот питает станцию."
 	},
 /turf/open/floor/plasteel,
 /area/engineering/main)
@@ -20748,7 +20748,7 @@
 	},
 /obj/structure/safe,
 /obj/item/book{
-	desc = "An undeniably handy book.";
+	desc = "Бесспорно полезная книга.";
 	icon_state = "bookknock";
 	name = "A Simpleton's Guide to Safe-cracking with Stethoscopes"
 	},
@@ -21113,7 +21113,7 @@
 	pixel_x = -24
 	},
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /obj/structure/cable{
@@ -21126,7 +21126,7 @@
 	icon_state = "0-4"
 	},
 /mob/living/simple_animal/hostile/retaliate/bat/secbat{
-	desc = "An adorable fruit bat with a cute little hat, may or may not have a reputation for biting out eyeballs, or at least that's what the HoS'd tell you.";
+	desc = "Очаровательная фруктовая летучая мышь в милой шляпке. Говорят, она может выкусывать глазные яблоки — по крайней мере, так утверждает Глава службы безопасности.";
 	name = "Colonel Chomps"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
@@ -22314,7 +22314,7 @@
 /area/commons/dorms)
 "qne" = (
 /turf/closed/indestructible{
-	desc = "A wall impregnated with Fixium, able to withstand massive explosions with ease";
+	desc = "Стена, пропитанная Фиксиумом, способная легко выдержать мощные взрывы.";
 	icon_state = "riveted";
 	name = "hyper-reinforced wall"
 	},
@@ -23246,7 +23246,7 @@
 	id = "cargounload"
 	},
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: BLAST DOORS";
 	pixel_y = 32
@@ -23802,7 +23802,7 @@
 	dir = 1
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "cloningfoyer";
 	name = "Cloning Doors Control";
 	normaldoorcontrol = 1;
@@ -27356,7 +27356,7 @@
 	dir = 5
 	},
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching the RD's goons from the safety of his office.";
+	desc = "Используется для наблюдения за головорезами директора исследований из его безопасного кабинета.";
 	dir = 4;
 	name = "Research Monitor";
 	network = list("rd");
@@ -28876,7 +28876,7 @@
 /area/medical/medbay/zone3)
 "vra" = (
 /obj/machinery/door/airlock{
-	desc = "A small bathroom with a sink, toilet and shower.";
+	desc = "Небольшая ванная комната с раковиной, унитазом и душем.";
 	id_tag = "Bath1";
 	name = "Bathroom"
 	},
@@ -31815,7 +31815,7 @@
 	},
 /obj/machinery/shieldgen,
 /obj/structure/closet/crate/engineering{
-	desc = "A crate filled with shield, might be handy, you never know.";
+	desc = "Ящик со щитом. Может пригодиться, кто знает.";
 	name = "shield crate";
 	should_populate_contents = 0
 	},

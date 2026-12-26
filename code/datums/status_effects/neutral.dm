@@ -53,7 +53,7 @@
 
 /atom/movable/screen/alert/status_effect/in_love
 	name = "In Love"
-	desc = "You feel so wonderfully in love!"
+	desc = "Как же прекрасно быть влюблённым!"
 	icon_state = "in_love"
 
 /datum/status_effect/in_love
@@ -67,7 +67,7 @@
 	. = ..()
 	if(!.)
 		return
-	linked_alert.desc = "You're in love with [date.real_name]! How lovely."
+	linked_alert.desc = "Вы влюблены в [date.real_name]! Как мило."
 	hearts = WEAKREF(date.add_alt_appearance(
 		/datum/atom_hud/alternate_appearance/basic/onePerson,
 		"in_love",

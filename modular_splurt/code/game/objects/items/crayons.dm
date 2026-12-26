@@ -1,5 +1,5 @@
 /obj/item/toy/crayon/spraycan/bluespace
 	name = "bluespace spray can"
-	desc = "A spray can infused with bluespace technology, that is also able to change the color of the sprayed object's innate light emissions."
+	desc = "Аэрозольный баллончик на основе блюспейс-технологий, способный также менять цвет собственного свечения окрашиваемого объекта."
 	can_change_light_color = TRUE // Enable the ability to change light color
 	charges = 60

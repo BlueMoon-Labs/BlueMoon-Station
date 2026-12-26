@@ -2,7 +2,7 @@
 
 /obj/structure/fence/handrail
 	name = "handrail"
-	desc = "A waist high handrail, perhaps you could climb over it."
+	desc = "Перила высотой по пояс, возможно, через них можно было бы перелезть."
 	icon = 'modular_splurt/icons/obj/fence.dmi'
 	icon_state = "handrail"
 	cuttable = FALSE

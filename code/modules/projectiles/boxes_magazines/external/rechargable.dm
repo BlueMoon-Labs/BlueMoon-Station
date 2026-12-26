@@ -1,6 +1,6 @@
 /obj/item/ammo_box/magazine/recharge
 	name = "power pack"
-	desc = "A rechargeable, detachable battery that serves as a magazine for laser rifles."
+	desc = "Перезаряжаемая съемная батарея, служащая магазином для лазерных винтовок."
 	icon_state = "oldrifle"
 	ammo_type = /obj/item/ammo_casing/caseless/laser
 	caliber = LASER
@@ -35,7 +35,7 @@
 // MWS Magazine //
 /obj/item/ammo_box/magazine/mws_mag
 	name = "microbattery magazine"
-	desc = "A microbattery holder for the 'Big Iron'"
+	desc = "Держатель микробатареи для «Big Iron»."
 
 	icon = 'icons/obj/ammo.dmi'
 	icon_state = "mws_mag"

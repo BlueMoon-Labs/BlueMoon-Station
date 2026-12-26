@@ -3,7 +3,7 @@
 
 /obj/machinery/computer/pandemic
 	name = "PanD.E.M.I.C 2200"
-	desc = "Used to work with viruses."
+	desc = "Используется для работы с вирусами."
 	density = TRUE
 	icon = 'modular_splurt/icons/obj/chemical.dmi'
 	icon_state = "pandemic0"
@@ -254,7 +254,7 @@
 				
 				var/obj/item/reagent_containers/glass/bottle/B = new(drop_location())
 				B.name = "[D.name] culture bottle"
-				B.desc = "A small bottle. Contains [D.agent] culture in synthblood medium."
+				B.desc = "Маленькая бутылочка. Содержит культуру [D.agent] в среде синтетической крови."
 				var/list/data = list("donor"=null,"viruses"=list(D),"blood_DNA"="SYNTHESIZED", "bloodcolor" = BLOOD_COLOR_SYNTHETIC, "blood_type"="SY","resistances"=null,"trace_chem"=null,"mind"=null,"ckey"=null,"gender"=null,"real_name"=null,"cloneable"=null,"factions"=null)
 				B.reagents.add_reagent(/datum/reagent/blood/synthetics, 10, data)
 				
@@ -301,7 +301,7 @@
 			var/list/data = list("donor"=null,"viruses"=list(A),"blood_DNA"="REPLICATED", "bloodcolor" = BLOOD_COLOR_SYNTHETIC, "blood_type"="SY","resistances"=null,"trace_chem"=null,"mind"=null,"ckey"=null,"gender"=null,"real_name"=null,"cloneable"=null,"factions"=null)
 			var/obj/item/reagent_containers/glass/bottle/B = new(drop_location())
 			B.name = "[A.name] culture bottle"
-			B.desc = "A small bottle. Contains [A.agent] culture in synthblood medium."
+			B.desc = "Маленькая бутылочка. Содержит культуру [A.agent] в среде синтетической крови."
 			B.reagents.add_reagent(/datum/reagent/blood/synthetics, 10, data)
 			wait = TRUE
 			update_icon()
@@ -375,7 +375,7 @@
 // Upgrade module — insert into built Pandemic to increase tier (faster cooldowns, Tier 4+ unlocks custom virus synthesis).
 /obj/item/pandemic_upgrade
 	name = "Pandemic replication module (Tier 2)"
-	desc = "A module that speeds up culture and vaccine production when installed in a PanD.E.M.I.C. 2200. Use on the machine to install; crowbar to remove."
+	desc = "Модуль, ускоряющий выращивание культур и производство вакцин в PanD.E.M.I.C. 2200. Для установки примените его к аппарату, а для снятия используйте лом."
 	icon = 'icons/obj/module.dmi'
 	icon_state = "card_mod"
 	w_class = WEIGHT_CLASS_SMALL

@@ -377,7 +377,7 @@
 
 /obj/machinery/equipment_vendor/golem/Initialize(mapload)
 	. = ..()
-	desc += "\nIt seems a few selections have been added."
+	desc += "\nКажется, было добавлено несколько вариантов."
 	prize_list += list(
 		new /datum/data/mining_equipment("Extra ID",       				/obj/item/card/id/mining, 				                   		250, 	"Liberator"),
 		new /datum/data/mining_equipment("Science Goggles",       		/obj/item/clothing/glasses/science,								250,	"Liberator"),
@@ -396,21 +396,21 @@
 
 /obj/item/mining_voucher
 	name = "mining voucher"
-	desc = "A token to redeem a piece of equipment. Use it on a mining equipment vendor."
+	desc = "Жетон, который можно обменять на предмет снаряжения. Используйте его на автомате шахтёрского снаряжения."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "mining_voucher"
 	w_class = WEIGHT_CLASS_TINY
 
 /obj/item/suit_voucher
 	name = "suit voucher"
-	desc = "A token to redeem a new suit. Use it on a mining equipment vendor."
+	desc = "Жетон на получение нового костюма. Используйте его на автомате шахтёрского снаряжения."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "mining_voucher"
 	w_class = WEIGHT_CLASS_TINY
 
 /obj/item/premium_crusher_voucher
 	name = "premium crusher voucher"
-	desc = "A token to redeem for a premium proto-kinetic melee weapon. Use it on a mining equipment vendor."
+	desc = "Жетон, который можно обменять на премиальное протокинетическое оружие ближнего боя. Используйте его на автомате шахтёрского снаряжения."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "mining_voucher"
 	w_class = WEIGHT_CLASS_TINY
@@ -421,7 +421,7 @@
 //TODO add in cr = Credits for cargo
 /obj/item/card/mining_point_card
 	name = "mining points card"
-	desc = "A small card for transferring mining points. Swipe your ID card over it to start the process."
+	desc = "Маленькая карточка для перевода шахтёрских очков. Проведите по ней ID-картой, чтобы начать процесс."
 	icon_state = "data_1"
 	var/points = 500
 
@@ -469,7 +469,7 @@
 ///Conscript kit
 /obj/item/card/mining_access_card
 	name = "mining access card"
-	desc = "A small card, that when used on any ID, will add mining access."
+	desc = "Небольшая карточка, которая при использовании на любой ID-карте добавляет шахтёрский доступ."
 	icon_state = "data_1"
 
 /obj/item/card/mining_access_card/afterattack(atom/movable/AM, mob/user, proximity)
@@ -486,7 +486,7 @@
 
 /obj/item/storage/backpack/duffelbag/mining/conscript
 	name = "mining conscription kit"
-	desc = "A kit containing everything a crewmember needs to support a shaft miner in the field."
+	desc = "Комплект со всем необходимым, чтобы член экипажа мог помогать шахтёру в полевых условиях."
 
 /obj/item/storage/backpack/duffelbag/mining/conscript/PopulateContents()
 	new /obj/item/pickaxe/mini(src)
@@ -505,7 +505,7 @@
 
 /obj/item/storage/backpack/duffelbag/mining/cloned
 	name = "mining replacement kit"
-	desc = "A large bag that has advanced tools and a spare jumpsuit, boots, and gloves for a newly cloned miner to get back in the field. Even has a new ID!"
+	desc = "Большая сумка с продвинутыми инструментами, запасным комбинезоном, ботинками и перчатками, чтобы только что клонированный шахтёр мог вернуться к работе. Внутри есть даже новая ID-карта!"
 
 /obj/item/storage/backpack/duffelbag/mining/cloned/PopulateContents()
 	new /obj/item/pickaxe/mini(src)

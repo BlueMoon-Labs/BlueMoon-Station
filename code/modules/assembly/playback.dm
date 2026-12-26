@@ -1,6 +1,6 @@
 /obj/item/assembly/playback
 	name = "playback device"
-	desc = "A small electronic device able to record a voice sample, and repeat that sample when it receive a signal."
+	desc = "Небольшое электронное устройство, способное записывать образец голоса и повторять его при получении сигнала."
 	icon_state = "radio"
 	custom_materials = list(/datum/material/iron = 500, /datum/material/glass = 50)
 	flags_1 = HEAR_1

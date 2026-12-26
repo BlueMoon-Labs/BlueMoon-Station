@@ -10,7 +10,7 @@
 	var/last_take_control = 0
 
 /datum/brain_trauma/severe/split_personality/brainwashing
-	desc = "Patient's brain is split into two personalities, which randomly switch control of the body."
+	desc = "Мозг пациента разделен на две личности, которые случайным образом переключают контроль над телом."
 
 /datum/brain_trauma/severe/split_personality/brainwashing/setup_personality_actions()
 	return

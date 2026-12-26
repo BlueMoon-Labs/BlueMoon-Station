@@ -55,7 +55,7 @@
 /area/science/mixing)
 "as" = (
 /turf/closed/indestructible{
-	desc = "A wall impregnated with Fixium, able to withstand massive explosions with ease";
+	desc = "Стена, пропитанная Фиксиумом, способная легко выдержать мощные взрывы.";
 	icon_state = "riveted";
 	name = "hyper-reinforced wall"
 	},
@@ -185,7 +185,7 @@
 	},
 /mob/living/simple_animal/bot/medbot{
 	auto_patrol = 1;
-	desc = "A little medical robot, officially part of the Nanotrasen medical inspectorate. He looks somewhat underwhelmed.";
+	desc = "Маленький медицинский робот, официально входящий в медицинскую инспекцию NanoTrasen. Похоже, он не впечатлён.";
 	name = "Experimentor Lab Medibot"
 	},
 /turf/open/floor/plasteel/dark,
@@ -242,7 +242,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/sign/warning/securearea{
 	pixel_y = 32;
-	desc = "A warning sign which reads 'DANGER AREA'."
+	desc = "Предупреждающий знак с надписью «ОПАСНАЯ ЗОНА»."
 	},
 /turf/open/floor/plating,
 /area/maintenance/department/security)
@@ -2919,7 +2919,7 @@
 /area/icemoon/surface/outdoors)
 "nI" = (
 /mob/living/simple_animal/hostile/asteroid/wolf{
-	desc = "A captive winter hound with bits of flesh sticking from its jaws, that explains all the remains.";
+	desc = "Пленная зимняя гончая, из пасти которой торчат куски мяса, этим и объясняются все останки.";
 	name = "Jäger"
 	},
 /turf/open/floor/plating/snowed/smoothed/icemoon,
@@ -3162,7 +3162,7 @@
 /area/mine/living_quarters)
 "oP" = (
 /mob/living/simple_animal/hostile/asteroid/wolf{
-	desc = "A captive winter hound with bits of flesh sticking from its jaws, that explains all the remains.";
+	desc = "Пленная зимняя гончая, из пасти которой торчат куски мяса, этим и объясняются все останки.";
 	name = "Klondike"
 	},
 /turf/open/floor/plating/snowed/smoothed/icemoon,
@@ -3735,7 +3735,7 @@
 "rj" = (
 /obj/item/bikehorn{
 	color = "#000";
-	desc = "A horn off of a bicycle. This one has been charred to hell and back, yet somehow it still honks.";
+	desc = "Велосипедный гудок. Он обуглился до чертей, но каким-то образом всё ещё гудит.";
 	name = "charred bike horn"
 	},
 /turf/closed/mineral/random/snow,
@@ -4295,7 +4295,7 @@
 "tw" = (
 /obj/structure/sign/warning/securearea{
 	pixel_y = 32;
-	desc = "A warning sign which reads 'DANGER AREA'."
+	desc = "Предупреждающий знак с надписью «ОПАСНАЯ ЗОНА»."
 	},
 /obj/structure/barricade/wooden/crude,
 /obj/structure/barricade/wooden,
@@ -4468,7 +4468,7 @@
 "ut" = (
 /obj/structure/sign/warning/securearea{
 	pixel_y = 32;
-	desc = "A warning sign which reads 'DANGER AREA'."
+	desc = "Предупреждающий знак с надписью «ОПАСНАЯ ЗОНА»."
 	},
 /obj/structure/barricade/wooden,
 /obj/structure/barricade/wooden/crude,
@@ -4678,7 +4678,7 @@
 /area/service/chapel/main/monastery)
 "vi" = (
 /mob/living/simple_animal/hostile/asteroid/wolf{
-	desc = "A captive winter hound with bits of flesh sticking from its jaws, that explains all the remains.";
+	desc = "Пленная зимняя гончая, из пасти которой торчат куски мяса, этим и объясняются все останки.";
 	name = "Reese"
 	},
 /turf/open/floor/plating/snowed/smoothed/icemoon,
@@ -4727,7 +4727,7 @@
 /area/icemoon/surface/outdoors)
 "vt" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -7420,7 +7420,7 @@
 "GN" = (
 /obj/structure/sign/warning/securearea{
 	pixel_y = 32;
-	desc = "A warning sign which reads 'DANGER AREA'."
+	desc = "Предупреждающий знак с надписью «ОПАСНАЯ ЗОНА»."
 	},
 /turf/closed/wall,
 /area/icemoon/surface/outdoors)
@@ -7738,7 +7738,7 @@
 "Ib" = (
 /obj/structure/table/glass,
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/item/stack/sheet/mineral/plasma{
@@ -8060,7 +8060,7 @@
 /area/icemoon/surface/outdoors)
 "Ji" = (
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/structure/table,
@@ -11125,7 +11125,7 @@
 "WS" = (
 /obj/structure/sign/warning/securearea{
 	pixel_y = 32;
-	desc = "A warning sign which reads 'DANGER AREA'."
+	desc = "Предупреждающий знак с надписью «ОПАСНАЯ ЗОНА»."
 	},
 /turf/open/floor/plating,
 /area/icemoon/surface/outdoors)
@@ -11538,7 +11538,7 @@
 /area/mine/living_quarters)
 "YQ" = (
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'BOMB RANGE";
+	desc = "Предупреждающий знак с надписью «ПОЛИГОН ДЛЯ ИСПЫТАНИЯ БОМБ».";
 	name = "BOMB RANGE"
 	},
 /turf/closed/wall,

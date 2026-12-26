@@ -1,7 +1,7 @@
 // Лёхавеб неразрушаемые стенки
 /turf/closed/indestructible/riveted/lfwb
 	name = "wall"
-	desc = "A metal wall."
+	desc = "Металлическая стена."
 	icon = 'modular_bluemoon/icons/turf/walls/metalic_wall.dmi'
 	icon_state = "metalic"
 
@@ -15,14 +15,14 @@
 // Стенки космической станции
 /turf/closed/indestructible/riveted/lfwb/leviathan
 	name = "metal wall"
-	desc = "A wall made of old steel."
+	desc = "Стена из старой стали."
 	icon = 'modular_bluemoon/icons/turf/walls/leviathan_wall.dmi'
 	icon_state = "leviathan"
 
 // Стенки станции душеломов
 /turf/closed/indestructible/riveted/lfwb/soulbreaker
 	name = "hive wall"
-	desc = "A metal wall."
+	desc = "Металлическая стена."
 	icon = 'modular_bluemoon/icons/turf/walls/soulbreaker_wall.dmi'
 	icon_state = "soulbreaker"
 

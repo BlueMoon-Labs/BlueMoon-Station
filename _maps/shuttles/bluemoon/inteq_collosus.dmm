@@ -398,7 +398,7 @@
 /area/shuttle/inteq/collosus)
 "lA" = (
 /mob/living/simple_animal/pet/gondola{
-	desc = "Why InteQ keeps this Gondola around is anybody's guess. Something about its peaceful demeanor still manages to put everybody at ease.";
+	desc = "Почему InteQ держит здесь гондолу, можно только гадать. Что-то в её миролюбивом поведении всё же успокаивает всех.";
 	name = "Solstice";
 	real_name = "Solstice"
 	},

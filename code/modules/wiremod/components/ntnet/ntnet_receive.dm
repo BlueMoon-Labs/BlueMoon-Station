@@ -6,7 +6,7 @@
 
 /obj/item/circuit_component/ntnet_receive
 	display_name = "NTNet Receiver"
-	desc = "Receives data packages through NTNet. If Encryption Key is set then only signals with the same Encryption Key will be received."
+	desc = "Получает пакеты данных через NTNet. Если установлен ключ шифрования, будут приниматься только сигналы с тем же ключом шифрования."
 
 	circuit_flags = CIRCUIT_FLAG_OUTPUT_SIGNAL //trigger_output
 

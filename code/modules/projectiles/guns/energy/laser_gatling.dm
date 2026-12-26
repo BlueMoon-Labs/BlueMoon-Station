@@ -3,7 +3,7 @@
 //The ammo/gun is stored in a back slot item
 /obj/item/minigunpack
 	name = "backpack power source"
-	desc = "The massive external power source for the laser gatling gun."
+	desc = "Массивный внешний источник энергии для лазерной гатлинговой пушки."
 	icon = 'icons/obj/guns/minigun.dmi'
 	icon_state = "holstered"
 	item_state = "backpack"
@@ -95,7 +95,7 @@
 
 /obj/item/gun/energy/minigun
 	name = "laser gatling gun"
-	desc = "An advanced laser cannon with an incredible rate of fire. Requires a bulky backpack power source to use."
+	desc = "Усовершенствованная лазерная пушка с невероятной скорострельностью. Для использования требуется громоздкий ранцевый источник питания."
 	icon = 'icons/obj/guns/minigun.dmi'
 	icon_state = "minigun_spin"
 	item_state = "minigun"

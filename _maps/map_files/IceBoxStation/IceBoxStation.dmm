@@ -1050,7 +1050,7 @@
 /turf/open/floor/plating/beach/sand{
 	initial_gas_mix = "ICEMOON_ATMOS";
 	name = "hay";
-	desc = "For horses and cows like you."
+	desc = "Для лошадей и коров вроде тебя."
 	},
 /area/icemoon/underground/explored)
 "ajZ" = (
@@ -1433,7 +1433,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/dark/side{
@@ -1611,7 +1611,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/cafeteria{
@@ -2196,7 +2196,7 @@
 /obj/effect/landmark/start/depsec/medical,
 /obj/machinery/computer/security/telescreen{
 	name = "medical telescreen";
-	desc = "A telescreen with access to the medbay's camera network.";
+	desc = "Телеэкран с доступом к сети камер медотсека.";
 	network = list("medbay");
 	pixel_x = 32
 	},
@@ -3510,7 +3510,7 @@
 /obj/structure/railing{
 	dir = 4;
 	name = "wooden fence";
-	desc = "A wooden fence meant to keep animals in.";
+	desc = "Деревянный забор, предназначенный для содержания животных.";
 	color = "#9C6B3C"
 	},
 /turf/open/floor/plating/snowed/smoothed/icemoon,
@@ -4710,7 +4710,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_x = -32
 	},
 /obj/effect/turf_decal/stripes/yellow/line,
@@ -5376,7 +5376,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -6308,7 +6308,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "A sign that warns of dangerous particulates or gasses in the air, instructing you to wear internals.";
+	desc = "Знак предупреждает об опасных частицах или газах в воздухе и предписывает пользоваться автономной системой дыхания.";
 	pixel_x = -32
 	},
 /obj/effect/turf_decal/stripes/yellow/line{
@@ -6346,7 +6346,7 @@
 "brb" = (
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/dark,
 /area/service/kitchen/coldroom)
@@ -7175,7 +7175,7 @@
 	pixel_x = -32;
 	icon_state = "pharmacy";
 	name = "Pharmacy sign";
-	desc = "A sign labelling an area containing pharmacy equipment."
+	desc = "Знак, обозначающий зону, где находится аптечное оборудование."
 	},
 /turf/open/openspace,
 /area/medical/medbay/lobby)
@@ -7314,7 +7314,7 @@
 "bAx" = (
 /obj/vehicle/sealed/mecha/working/ripley{
 	name = "APLU Big Bess";
-	desc = "An ailing, old, repurposed cargo hauler."
+	desc = "Старый разваливающийся грузовой транспорт, переделанный под новые задачи."
 	},
 /obj/effect/decal/cleanable/wrapping,
 /obj/machinery/light/small/directional/east,
@@ -7825,7 +7825,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /obj/structure/fans/tiny,
 /turf/open/floor/plasteel/textured,
@@ -8032,7 +8032,7 @@
 /obj/structure/sign/warning{
 	icon_state = "testchamber";
 	name = "TESTING AREA sign";
-	desc = "A sign that warns of high-power testing equipment in the area.";
+	desc = "Знак, предупреждающий о наличии в этом районе мощного испытательного оборудования.";
 	pixel_y = 32
 	},
 /obj/machinery/rnd/bepis,
@@ -8942,7 +8942,7 @@
 	dir = 8
 	},
 /obj/machinery/vending/medical/syndicate_access/cybersun{
-	desc = "An advanced vendor that dispenses medical drugs, both recreational and medicinal. It's said to have been salvaged from an old decomissioned Cybersun Cruiser.";
+	desc = "Продвинутый торговый автомат, выдающий медицинские препараты — как рекреационные, так и лечебные. Говорят, его сняли со старого списанного крейсера Cybersun.";
 	name = "\improper SyndiMed ++"
 	},
 /turf/open/floor/plasteel/white,
@@ -9392,7 +9392,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -9542,7 +9542,7 @@
 	pixel_y = -32;
 	icon_state = "psychology";
 	name = "Psychology sign";
-	desc = "A sign labelling an area where the Psychologist works, they can probably help you get your head straight."
+	desc = "Табличка у кабинета психолога. Возможно, там помогут привести мысли в порядок."
 	},
 /obj/effect/turf_decal/trimline/blue/filled/line{
 	dir = 10
@@ -10062,7 +10062,7 @@
 /obj/structure/closet/crate/engineering{
 	welded = 1;
 	name = "nakamura engineering crate";
-	desc = "Crate from Nakamura Engineering, most likely containing engineering supplies or MODcores."
+	desc = "Ящик от Nakamura Engineering, скорее всего, с инженерными припасами или ядрами МОД-костюмов."
 	},
 /obj/effect/spawner/lootdrop/maintenance/three,
 /obj/machinery/light/small/directional/south,
@@ -10411,7 +10411,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4{
@@ -11205,7 +11205,7 @@
 /obj/structure/sign/departments{
 	icon_state = "mait2";
 	name = "Maintenance Tunnel sign";
-	desc = "A sign labelling an area where the departments of the station are linked together.";
+	desc = "Знак, обозначающий зону, где отделения станции связаны между собой.";
 	pixel_y = 32
 	},
 /turf/open/openspace/icemoon/keep_below,
@@ -11405,7 +11405,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/white/corner{
@@ -13561,7 +13561,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/rivets{
@@ -14030,7 +14030,7 @@
 "cRj" = (
 /obj/machinery/light/small/directional/north,
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'SERVER ROOM'.";
+	desc = "Предупреждающий знак с надписью «СЕРВЕРНАЯ КОМНАТА».";
 	name = "SERVER ROOM";
 	pixel_y = 32
 	},
@@ -14071,7 +14071,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -14526,7 +14526,7 @@
 "cWG" = (
 /obj/structure/sign/departments/science{
 	name = "Genetics sign";
-	desc = "A sign labelling an area where the field of genetics is researched.";
+	desc = "Знак, обозначающий зону, где изучают генетику.";
 	pixel_y = 32
 	},
 /obj/structure/chair/stool/directional/west,
@@ -15696,7 +15696,7 @@
 /obj/machinery/computer/secure_data,
 /obj/machinery/computer/security/telescreen{
 	name = "security camera monitor";
-	desc = "A telescreen that connects to the station's camera network.";
+	desc = "Телеэкран, подключённый к сети камер станции.";
 	network = list("ss13");
 	pixel_y = 32
 	},
@@ -15848,7 +15848,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Старомодный настенный календарь. С современными технологиями он, может, и устарел, но офис всё ещё трудно представить без него.";
 	pixel_y = 32
 	},
 /turf/open/floor/carpet/green,
@@ -16108,7 +16108,7 @@
 /area/ruin/icemoon/unpowered/glacier/engineering)
 "dkz" = (
 /obj/structure/fermenting_barrel{
-	desc = "A dried up barrel of what appeared to once have been full of wine.";
+	desc = "Высохшая бочка, которая, казалось, когда-то была наполнена вином.";
 	name = "cask"
 	},
 /turf/open/floor/plating,
@@ -16327,7 +16327,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -16612,7 +16612,7 @@
 "dqp" = (
 /obj/structure/closet/crate/freezer{
 	name = "Donk Co. fridge";
-	desc = "A Donk Co. brand fridge, keeps your donkpockets and foam ammunition fresh!"
+	desc = "Холодильник марки Donk Co.; сохраняет свежесть донкпокетов и пенопластовых боеприпасов!"
 	},
 /obj/item/storage/box/donkpockets,
 /obj/item/reagent_containers/food/snacks/pizza/donkpocket,
@@ -16706,7 +16706,7 @@
 	pixel_x = -32;
 	icon_state = "court";
 	name = "Courtroom sign";
-	desc = "A sign labelling the courtroom, where the ever sacred Space Law is upheld."
+	desc = "Табличка, обозначающая зал суда, где соблюдается священный Космический Закон."
 	},
 /turf/open/floor/glass/reinforced,
 /area/hallway/primary/fore)
@@ -16807,7 +16807,7 @@
 /obj/structure/sign/warning{
 	icon_state = "chemdiamond";
 	name = "REACTIVE CHEMICALS sign";
-	desc = "A sign that warns of potentially reactive chemicals nearby, be they explosive, flammable, or acidic.";
+	desc = "Знак, предупреждающий о наличии поблизости потенциально реактивных химических веществ, будь то взрывоопасные, легковоспламеняющиеся или кислотные.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/white,
@@ -17532,7 +17532,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -18590,7 +18590,7 @@
 /turf/open/floor/plating/beach/sand{
 	initial_gas_mix = "ICEMOON_ATMOS";
 	name = "hay";
-	desc = "For horses and cows like you."
+	desc = "Для лошадей и коров вроде тебя."
 	},
 /area/icemoon/underground/explored)
 "dKi" = (
@@ -18671,7 +18671,7 @@
 /obj/structure/railing{
 	dir = 8;
 	name = "wooden fence";
-	desc = "A wooden fence meant to keep animals in.";
+	desc = "Деревянный забор, предназначенный для содержания животных.";
 	color = "#9C6B3C"
 	},
 /turf/open/floor/plating/snowed/smoothed/icemoon,
@@ -19176,7 +19176,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Старомодный настенный календарь. С современными технологиями он, может, и устарел, но офис всё ещё трудно представить без него.";
 	pixel_y = 32
 	},
 /obj/structure/table/wood,
@@ -19781,7 +19781,7 @@
 /obj/structure/sign/basic{
 	icon_state = "telecomms";
 	name = "Telecommunications sign";
-	desc = "A sign labelling an area where the station's radio and NTnet servers are stored.";
+	desc = "Табличка обозначает зону, где расположены серверы станционной радиосвязи и NTnet.";
 	pixel_x = -32
 	},
 /turf/open/floor/plasteel,
@@ -19843,7 +19843,7 @@
 /obj/structure/sign/warning{
 	icon_state = "firingrange";
 	name = "FIRING RANGE sign";
-	desc = "A sign reminding you to remain behind the firing line, and to wear ear protection.";
+	desc = "Знак, напоминающий вам оставаться за линией огня и носить наушники.";
 	pixel_x = -32
 	},
 /obj/structure/flora/grass/both,
@@ -20248,7 +20248,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/openspace/icemoon,
@@ -20413,7 +20413,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_x = 32
 	},
 /turf/open/floor/plating,
@@ -21068,7 +21068,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -21904,7 +21904,7 @@
 "epG" = (
 /obj/effect/decal/remains/human,
 /obj/item/reagent_containers/food/drinks/bottle/wine{
-	desc = "A fine bottle of amontillado wine. Yes, for the love of god!";
+	desc = "Прекрасная бутылка вина амонтильядо. Да, ради бога!";
 	name = "bottle of amontillado wine";
 	pixel_x = 8
 	},
@@ -22386,7 +22386,7 @@
 /obj/structure/sign/warning{
 	icon_state = "firingrange";
 	name = "FIRING RANGE sign";
-	desc = "A sign reminding you to remain behind the firing line, and to wear ear protection.";
+	desc = "Знак, напоминающий вам оставаться за линией огня и носить наушники.";
 	pixel_x = 32
 	},
 /turf/open/floor/plating/asteroid/snow/icemoon,
@@ -23366,7 +23366,7 @@
 "eFi" = (
 /obj/structure/railing{
 	name = "wooden fence";
-	desc = "A wooden fence meant to keep animals in.";
+	desc = "Деревянный забор, предназначенный для содержания животных.";
 	color = "#9C6B3C"
 	},
 /obj/item/flashlight/lantern{
@@ -24737,7 +24737,7 @@
 /area/engineering/atmos/mix)
 "eTv" = (
 /obj/structure/mecha_wreckage/durand{
-	desc = "The remains of what was once a Syndicate-made Durand. The name 'china mauler' is written on its chassis with marker.";
+	desc = "Остатки изготовленного Синдикатом Дюранда. На корпусе маркером написано имя «china mauler».";
 	name = "old mech wreckage"
 	},
 /turf/open/floor/plating/asteroid/snow/icemoon,
@@ -25033,7 +25033,7 @@
 /area/security/eva)
 "eXz" = (
 /obj/item/stack/sheet/animalhide/lizard{
-	desc = "Landssslidessss, the landssslidesss...";
+	desc = "Оползззни, оползззни...";
 	name = "Tanks-The-Floor"
 	},
 /turf/open/floor/plating,
@@ -25047,7 +25047,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Старомодный настенный календарь. С современными технологиями он, может, и устарел, но офис всё ещё трудно представить без него.";
 	pixel_y = 32
 	},
 /obj/machinery/camera{
@@ -25168,7 +25168,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -25194,7 +25194,7 @@
 /mob/living/simple_animal/hostile/lizard{
 	name = "Wags-His-Tail";
 	real_name = "Wags-His-Tail";
-	desc = "The janitorial department's trusty pet lizard."
+	desc = "Верная домашняя ящерица отдела уборки."
 	},
 /turf/open/floor/plasteel,
 /area/service/janitor)
@@ -25316,7 +25316,7 @@
 "fak" = (
 /obj/machinery/light_switch/directional/west,
 /obj/machinery/disposal/bin{
-	desc = "A pneumatic waste disposal unit. This one leads to the morgue.";
+	desc = "Пневматическая установка утилизации отходов. Эта ведёт в морг.";
 	name = "corpse disposal"
 	},
 /obj/structure/disposalpipe/trunk,
@@ -25628,7 +25628,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -25829,7 +25829,7 @@
 /obj/structure/sign/departments{
 	icon_state = "mait1";
 	name = "Maintenance Tunnel sign";
-	desc = "A sign labelling an area where the departments of the station are linked together.";
+	desc = "Знак, обозначающий зону, где отделения станции связаны между собой.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -28399,7 +28399,7 @@
 "fFj" = (
 /obj/structure/disposalpipe/trunk,
 /obj/structure/disposaloutlet{
-	desc = "An outlet for the pneumatic disposal system. This one seems designed for rapid corpse disposal.";
+	desc = "Выход пневматической системы утилизации. Этот, похоже, предназначен для быстрой утилизации трупов.";
 	dir = 1;
 	name = "rapid corpse mover 9000"
 	},
@@ -30212,7 +30212,7 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/dark,
 /area/tcommsat/computer)
@@ -30508,7 +30508,7 @@
 /obj/structure/railing{
 	dir = 10;
 	name = "wooden fence";
-	desc = "A wooden fence meant to keep animals in.";
+	desc = "Деревянный забор, предназначенный для содержания животных.";
 	color = "#9C6B3C"
 	},
 /turf/open/floor/plating/snowed/smoothed/icemoon,
@@ -30707,7 +30707,7 @@
 /obj/structure/sign/departments{
 	icon_state = "mait2";
 	name = "Maintenance Tunnel sign";
-	desc = "A sign labelling an area where the departments of the station are linked together.";
+	desc = "Знак, обозначающий зону, где отделения станции связаны между собой.";
 	pixel_y = 32
 	},
 /obj/structure/ladder,
@@ -30854,7 +30854,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -30919,7 +30919,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_x = 32
 	},
 /turf/open/floor/plasteel/rivets,
@@ -31792,7 +31792,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Обычные настенные часы. Идеально подходят, чтобы смотреть на них вместо работы.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel,
@@ -32408,7 +32408,7 @@
 /area/science/robotics/lab)
 "gxC" = (
 /obj/machinery/disposal/bin{
-	desc = "A pneumatic waste disposal unit. This one leads to the frozen exterior of the moon.";
+	desc = "Пневматическая установка утилизации отходов. Эта ведёт на замёрзшую поверхность луны.";
 	name = "deathsposal unit"
 	},
 /obj/structure/disposalpipe/trunk{
@@ -33078,7 +33078,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "A sign that warns of dangerous particulates or gasses in the air, instructing you to wear internals.";
+	desc = "Знак предупреждает об опасных частицах или газах в воздухе и предписывает пользоваться автономной системой дыхания.";
 	pixel_x = -32
 	},
 /obj/item/clothing/suit/hooded/wintercoat,
@@ -33804,7 +33804,7 @@
 /area/command/heads_quarters/rd)
 "gLE" = (
 /obj/machinery/vending/games{
-	desc = "Vends things that the Commander is probably not going to appreciate you fiddling with instead of your job...";
+	desc = "Продаёт вещи, возню с которыми вместо работы командир вряд ли оценит...";
 	onstation = 0
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -34584,7 +34584,7 @@
 	pixel_y = 32;
 	icon_state = "bodysposal";
 	name = "DISPOSAL: LEADS TO MORGUE sign";
-	desc = "A warning sign which reads 'DISPOSAL: LEADS TO MORGUE'."
+	desc = "Предупреждающий знак с надписью «УТИЛИЗАЦИЯ: ВЕДЁТ В МОРГ»."
 	},
 /turf/open/floor/plasteel/white,
 /area/medical/surgery)
@@ -34735,7 +34735,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -36069,7 +36069,7 @@
 /area/hallway/secondary/exit/departure_lounge)
 "hjZ" = (
 /obj/structure/signpost{
-	desc = "Now, where to go from here? That's a timeless question."
+	desc = "Итак, куда идти дальше? Это вечный вопрос."
 	},
 /turf/open/floor/plating/asteroid/snow/icemoon,
 /area/icemoon/underground/explored)
@@ -36118,7 +36118,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Обычные настенные часы. Идеально подходят, чтобы смотреть на них вместо работы.";
 	pixel_y = 32
 	},
 /turf/open/floor/wood,
@@ -37083,7 +37083,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -38227,7 +38227,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Старомодный настенный календарь. С современными технологиями он, может, и устарел, но офис всё ещё трудно представить без него.";
 	pixel_y = 32
 	},
 /turf/open/floor/wood,
@@ -39118,7 +39118,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -39600,14 +39600,14 @@
 "hUf" = (
 /obj/structure/railing{
 	name = "wooden fence";
-	desc = "A wooden fence meant to keep animals in.";
+	desc = "Деревянный забор, предназначенный для содержания животных.";
 	color = "#9C6B3C"
 	},
 /obj/effect/turf_decal/weather/snow/corner,
 /turf/open/floor/plating/beach/sand{
 	initial_gas_mix = "ICEMOON_ATMOS";
 	name = "hay";
-	desc = "For horses and cows like you."
+	desc = "Для лошадей и коров вроде тебя."
 	},
 /area/icemoon/underground/explored)
 "hUj" = (
@@ -40010,7 +40010,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -40654,7 +40654,7 @@
 	pixel_x = -32;
 	icon_state = "pharmacy";
 	name = "Pharmacy sign";
-	desc = "A sign labelling an area containing pharmacy equipment."
+	desc = "Знак, обозначающий зону, где находится аптечное оборудование."
 	},
 /turf/open/floor/plasteel/white,
 /area/medical/medbay/central)
@@ -40663,7 +40663,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_x = -32
 	},
 /turf/open/floor/plating,
@@ -40963,7 +40963,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating/snowed{
@@ -41402,7 +41402,7 @@
 "ilS" = (
 /obj/structure/bed/matress,
 /obj/item/toy/plush/bm/rouny{
-	desc = "What is this? Is this a dog?";
+	desc = "Что это? Это собака?";
 	name = "Therapy Dog"
 	},
 /obj/structure/cable/yellow{
@@ -41722,7 +41722,7 @@
 /obj/item/clothing/under/syndicate/combat,
 /obj/item/clothing/head/HoS/beret/syndicate,
 /obj/item/clothing/head/HoS/syndicate{
-	desc = "A black cap fit for a Syndicate security officer."
+	desc = "Черная кепка, подходящая офицеру службы безопасности Синдиката."
 	},
 /obj/item/kitchen/knife/combat,
 /obj/item/binoculars,
@@ -43283,7 +43283,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /obj/structure/fans/tiny,
 /turf/open/floor/plasteel/textured,
@@ -43430,7 +43430,7 @@
 /mob/living/simple_animal/hostile/bear/snow{
 	name = "Misha";
 	real_name = "Misha";
-	desc = "Tamed and trained by the Head of Security. Only beasts are above deceit.";
+	desc = "Приручен и обучен главой службы безопасности. Только звери выше обмана.";
 	faction = list("neutral");
 	vision_range = 0;
 	aggro_vision_range = 0;
@@ -44075,7 +44075,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "A sign that warns of dangerous particulates or gasses in the air, instructing you to wear internals.";
+	desc = "Знак предупреждает об опасных частицах или газах в воздухе и предписывает пользоваться автономной системой дыхания.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/white,
@@ -44187,7 +44187,7 @@
 	pixel_y = 32;
 	dir = 1;
 	name = "Conway's The Game Of Life plaque";
-	desc = "A plaque detailing the historical significance of The Game Of Life in the field of computer science, and that the mural underfoot is a representation of the game in action."
+	desc = "Табличка подробно рассказывает об историческом значении игры «Жизнь» для информатики и поясняет, что изображение под ногами показывает эту игру в действии."
 	},
 /turf/open/floor/plasteel,
 /area/command/heads_quarters/rd)
@@ -44464,7 +44464,7 @@
 /obj/machinery/button/door/directional/south{
 	pixel_x = -7;
 	name = "right switch";
-	desc = "'So... did I just hear three distinct light switch clicks?'"
+	desc = "— Итак… я только что услышал три отчетливых щелчка выключателя?"
 	},
 /obj/structure/cable{
 	icon_state = "1-8"
@@ -44495,7 +44495,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "A sign that warns of dangerous particulates or gasses in the air, instructing you to wear internals.";
+	desc = "Знак предупреждает об опасных частицах или газах в воздухе и предписывает пользоваться автономной системой дыхания.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -45306,12 +45306,12 @@
 	},
 /obj/effect/mapping_helpers/airlock/access/all/service/kitchen,
 /obj/machinery/door/airlock/freezer{
-	desc = "The freezer where the chef keeps all the stuff that needs to be kept cold. Ice cold.";
+	desc = "Морозильник, в котором шеф-повар хранит все, что нужно хранить в холоде. Ледяной холод.";
 	name = "The Ice Box"
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plating,
 /area/service/kitchen/coldroom)
@@ -45790,7 +45790,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/openspace/icemoon/keep_below,
@@ -45867,7 +45867,7 @@
 "jfZ" = (
 /obj/structure/railing{
 	name = "wooden fence";
-	desc = "A wooden fence meant to keep animals in.";
+	desc = "Деревянный забор, предназначенный для содержания животных.";
 	color = "#9C6B3C"
 	},
 /turf/open/floor/plating/snowed/smoothed/icemoon,
@@ -46900,7 +46900,7 @@
 	},
 /obj/effect/decal/cleanable/generic{
 	name = "plastic shreds";
-	desc = "Bits of torn, broken, worthless plastic.";
+	desc = "Кусочки порванного, сломанного, бесполезного пластика.";
 	color = "#c6f4ff"
 	},
 /turf/open/floor/plating,
@@ -47702,7 +47702,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -48211,7 +48211,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating/snowed{
@@ -49863,7 +49863,7 @@
 /obj/item/clothing/under/syndicate/combat,
 /obj/item/clothing/head/HoS/beret/syndicate,
 /obj/item/clothing/head/HoS/syndicate{
-	desc = "A black cap fit for a Syndicate researcher."
+	desc = "Черная кепка, подходящая для исследователя Синдиката."
 	},
 /obj/item/kitchen/knife/combat/survival,
 /obj/item/binoculars,
@@ -49908,7 +49908,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity."
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях."
 	},
 /turf/closed/wall/r_wall,
 /area/engineering/storage_shared)
@@ -50292,7 +50292,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /obj/structure/cable/yellow{
@@ -50446,7 +50446,7 @@
 /obj/structure/sign/warning{
 	icon_state = "testchamber";
 	name = "TESTING AREA sign";
-	desc = "A sign that warns of high-power testing equipment in the area.";
+	desc = "Знак, предупреждающий о наличии в этом районе мощного испытательного оборудования.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/dark,
@@ -51618,7 +51618,7 @@
 /obj/structure/table,
 /obj/machinery/computer/security/telescreen{
 	name = "research telescreen";
-	desc = "A telescreen with access to the research division's camera network.";
+	desc = "Телеэкран с доступом к сети камер исследовательского отдела.";
 	network = list("rd")
 	},
 /obj/effect/turf_decal/tile/red/half/contrasted{
@@ -51938,7 +51938,7 @@
 /obj/structure/sign/warning{
 	icon_state = "testchamber";
 	name = "TESTING AREA sign";
-	desc = "A sign that warns of high-power testing equipment in the area.";
+	desc = "Знак, предупреждающий о наличии в этом районе мощного испытательного оборудования.";
 	pixel_y = 32
 	},
 /turf/open/floor/glass/reinforced,
@@ -52255,7 +52255,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Обычные настенные часы. Идеально подходят, чтобы смотреть на них вместо работы.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel,
@@ -52434,7 +52434,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Обычные настенные часы. Идеально подходят, чтобы смотреть на них вместо работы.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel,
@@ -53703,7 +53703,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/science/xenobio,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/freezer,
 /area/science/xenobiology)
@@ -54040,13 +54040,13 @@
 /obj/structure/railing{
 	dir = 1;
 	name = "wooden fence";
-	desc = "A wooden fence meant to keep animals in.";
+	desc = "Деревянный забор, предназначенный для содержания животных.";
 	color = "#9C6B3C"
 	},
 /turf/open/floor/plating/beach/sand{
 	initial_gas_mix = "ICEMOON_ATMOS";
 	name = "hay";
-	desc = "For horses and cows like you."
+	desc = "Для лошадей и коров вроде тебя."
 	},
 /area/icemoon/underground/explored)
 "kPH" = (
@@ -54961,7 +54961,7 @@
 /obj/structure/railing{
 	dir = 6;
 	name = "wooden fence";
-	desc = "A wooden fence meant to keep animals in.";
+	desc = "Деревянный забор, предназначенный для содержания животных.";
 	color = "#9C6B3C"
 	},
 /turf/open/floor/plating/snowed/smoothed/icemoon,
@@ -55289,7 +55289,7 @@
 /obj/structure/sign/basic{
 	icon_state = "vault";
 	name = "Vault sign";
-	desc = "A sign labelling a saferoom where the station's resources and self-destruct are secured.";
+	desc = "Знак, обозначающий безопасную комнату, где находятся ресурсы станции и система самоуничтожения.";
 	pixel_y = 32
 	},
 /turf/open/openspace/icemoon/keep_below,
@@ -55378,7 +55378,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Обычные настенные часы. Идеально подходят, чтобы смотреть на них вместо работы.";
 	pixel_x = 32
 	},
 /turf/open/floor/plasteel,
@@ -55757,7 +55757,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Старомодный настенный календарь. С современными технологиями он, может, и устарел, но офис всё ещё трудно представить без него.";
 	pixel_y = 32
 	},
 /obj/machinery/cryopod/tele,
@@ -57288,7 +57288,7 @@
 "lvz" = (
 /obj/structure/table/wood,
 /obj/item/radio{
-	desc = "An old handheld radio. You could use it, if you really wanted to.";
+	desc = "Старое портативное радио. Вы могли бы использовать его, если бы действительно захотели.";
 	icon_state = "radio";
 	name = "old radio";
 	pixel_y = 15
@@ -57396,7 +57396,7 @@
 /turf/open/floor/plating/beach/sand{
 	initial_gas_mix = "ICEMOON_ATMOS";
 	name = "hay";
-	desc = "For horses and cows like you."
+	desc = "Для лошадей и коров вроде тебя."
 	},
 /area/icemoon/underground/explored)
 "lxa" = (
@@ -57588,7 +57588,7 @@
 /obj/structure/sign/basic{
 	icon_state = "aisat";
 	name = "AI Satellite sign";
-	desc = "A sign labelling the AI's heavily-fortified satellite.";
+	desc = "Знак, обозначающий сильно укрепленный спутник ИИ.";
 	pixel_x = 32
 	},
 /turf/open/floor/plasteel/dark/corner,
@@ -57735,7 +57735,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_x = -32
 	},
 /obj/machinery/light/small/dim/directional/north,
@@ -57957,7 +57957,7 @@
 	pixel_y = -32;
 	icon_state = "bodysposal";
 	name = "DISPOSAL: LEADS TO MORGUE sign";
-	desc = "A warning sign which reads 'DISPOSAL: LEADS TO MORGUE'."
+	desc = "Предупреждающий знак с надписью «УТИЛИЗАЦИЯ: ВЕДЁТ В МОРГ»."
 	},
 /turf/open/floor/plasteel/white,
 /area/medical/surgery/room_b)
@@ -57991,7 +57991,7 @@
 /turf/open/floor/plating/beach/sand{
 	initial_gas_mix = "ICEMOON_ATMOS";
 	name = "hay";
-	desc = "For horses and cows like you."
+	desc = "Для лошадей и коров вроде тебя."
 	},
 /area/icemoon/underground/explored)
 "lDU" = (
@@ -58285,7 +58285,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/openspace/icemoon/keep_below,
@@ -58375,7 +58375,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating/snowed{
@@ -61922,7 +61922,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /obj/machinery/door/airlock/external{
@@ -63189,7 +63189,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/visible,
@@ -63359,7 +63359,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/rivets,
@@ -64108,7 +64108,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -64272,7 +64272,7 @@
 	},
 /obj/machinery/door/window/brigdoor/northright{
 	name = "Secure Tech Storage";
-	desc = "Contains the highest security circuitry on the station. Unless you count the AI.";
+	desc = "Содержит схемы высочайшего уровня безопасности на станции. Если не считать ИИ.";
 	req_access_txt = "19";
 	dir = 2
 	},
@@ -66309,7 +66309,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_x = 32
 	},
 /turf/open/floor/plating,
@@ -67047,7 +67047,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
@@ -67511,7 +67511,7 @@
 	pixel_y = 32;
 	dir = 1;
 	name = "Devil's Tooth Plaque";
-	desc = "A plaque commemorating the fallen souls who had to die tunneling out this segment of the frozen ice planet that surrounds it. It's named 'Devil's Tooth' because those who laid down their life here surely thought they were in hell."
+	desc = "Мемориальная доска в память о погибших при прокладке этого участка тоннеля в окружающей ледяной толще замёрзшей планеты. Он назван «Зуб Дьявола», потому что отдавшие здесь жизнь наверняка думали, что попали в ад."
 	},
 /turf/open/floor/plating/asteroid/snow/icemoon,
 /area/icemoon/underground/explored)
@@ -67952,7 +67952,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /obj/machinery/camera{
@@ -68214,7 +68214,7 @@
 /area/ruin/icemoon/unpowered/glacier/dormitories)
 "nCj" = (
 /obj/structure/chair{
-	desc = "Aw geez, I wonder what the chef's cooking up in there!";
+	desc = "О боже, интересно, что там готовит шеф-повар!";
 	dir = 1;
 	name = "The Peanut's Gallery"
 	},
@@ -68368,7 +68368,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_x = -32
 	},
 /turf/open/floor/plasteel,
@@ -68522,7 +68522,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/rivets,
@@ -68918,7 +68918,7 @@
 /area/ruin/icemoon/unpowered/glacier/medbay)
 "nIT" = (
 /mob/living/simple_animal/mouse/white{
-	desc = "This mouse smells faintly of alcohol.";
+	desc = "Эта мышь слабо пахнет алкоголем.";
 	name = "Mik"
 	},
 /turf/open/floor/wood,
@@ -69154,7 +69154,7 @@
 /obj/machinery/door/airlock/freezer,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/freezer/coldroom,
 /area/security/prison/mess)
@@ -69826,7 +69826,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel,
@@ -70063,7 +70063,7 @@
 /obj/structure/table,
 /obj/machinery/computer/security/telescreen{
 	name = "isolation cell monitor";
-	desc = "A telescreen that connects to the isolation cells camera network.";
+	desc = "Телеэкран, подключённый к сети видеокамер изоляторов.";
 	network = list("isolation");
 	pixel_y = -32
 	},
@@ -70740,7 +70740,7 @@
 	},
 /obj/effect/decal/cleanable/generic{
 	name = "plastic shreds";
-	desc = "Bits of torn, broken, worthless plastic.";
+	desc = "Кусочки порванного, сломанного, бесполезного пластика.";
 	color = "#c6f4ff"
 	},
 /obj/structure/sign/warning{
@@ -70914,7 +70914,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating{
@@ -72999,13 +72999,13 @@
 /obj/structure/railing{
 	dir = 9;
 	name = "wooden fence";
-	desc = "A wooden fence meant to keep animals in.";
+	desc = "Деревянный забор, предназначенный для содержания животных.";
 	color = "#9C6B3C"
 	},
 /turf/open/floor/plating/beach/sand{
 	initial_gas_mix = "ICEMOON_ATMOS";
 	name = "hay";
-	desc = "For horses and cows like you."
+	desc = "Для лошадей и коров вроде тебя."
 	},
 /area/icemoon/underground/explored)
 "ozZ" = (
@@ -73029,7 +73029,7 @@
 /area/engineering/supermatter_room)
 "oAk" = (
 /obj/item/pickaxe{
-	desc = "Someone left their pickaxe out here, must not have known about the boulder processing machines inside.";
+	desc = "Кто-то оставил здесь свою кирку и, должно быть, не знал о машинах для обработки валунов внутри.";
 	pixel_x = 12
 	},
 /turf/open/floor/plating/asteroid/snow/icemoon,
@@ -73671,14 +73671,14 @@
 /obj/structure/railing{
 	dir = 6;
 	name = "wooden fence";
-	desc = "A wooden fence meant to keep animals in.";
+	desc = "Деревянный забор, предназначенный для содержания животных.";
 	color = "#9C6B3C"
 	},
 /obj/effect/turf_decal/weather/snow/corner,
 /turf/open/floor/plating/beach/sand{
 	initial_gas_mix = "ICEMOON_ATMOS";
 	name = "hay";
-	desc = "For horses and cows like you."
+	desc = "Для лошадей и коров вроде тебя."
 	},
 /area/icemoon/underground/explored)
 "oIi" = (
@@ -74687,7 +74687,7 @@
 "oSd" = (
 /obj/effect/spawner/structure/window/plastitanium,
 /obj/machinery/door/firedoor/window{
-	desc = "A second window that slides in when the original window is broken, designed to protect against hull breaches. Truly a work of genius by Cybersun engineers."
+	desc = "Второе окно, которое выдвигается, если первое разбито, защищая от разгерметизации корпуса. Поистине гениальная работа инженеров Cybersun."
 	},
 /turf/open/floor/plating,
 /area/ruin/icemoon/unpowered/glacier/outsidestorage)
@@ -74711,7 +74711,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /obj/structure/sign/nanotrasen{
@@ -74900,7 +74900,7 @@
 	dir = 4
 	},
 /obj/machinery/vending/medical/syndicate_access/cybersun{
-	desc = "An advanced vendor that dispenses medical drugs, both recreational and medicinal. It's said to have been salvaged from an old decomissioned Cybersun Cruiser.";
+	desc = "Продвинутый торговый автомат, выдающий медицинские препараты — как рекреационные, так и лечебные. Говорят, его сняли со старого списанного крейсера Cybersun.";
 	name = "\improper SyndiMed ++"
 	},
 /turf/open/floor/plasteel/white,
@@ -75004,7 +75004,7 @@
 /obj/structure/sign/departments{
 	icon_state = "mait1";
 	name = "Maintenance Tunnel sign";
-	desc = "A sign labelling an area where the departments of the station are linked together.";
+	desc = "Знак, обозначающий зону, где отделения станции связаны между собой.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating/asteroid/snow/icemoon,
@@ -75824,7 +75824,7 @@
 	pixel_y = -10;
 	icon_state = "direction_vault";
 	name = "vault sign";
-	desc = "A direction sign, pointing out which way the station's Vault is."
+	desc = "Указатель направления, указывающий, в какой стороне находится хранилище станции."
 	},
 /obj/structure/sign/directions/supply{
 	dir = 8
@@ -75907,7 +75907,7 @@
 /obj/structure/sign/departments{
 	icon_state = "rndserver";
 	name = "R&D Server sign";
-	desc = "A sign labelling an area where scientific data is stored.";
+	desc = "Знак, обозначающий место хранения научных данных.";
 	pixel_y = -32
 	},
 /turf/open/floor/plasteel/white,
@@ -76352,7 +76352,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -78087,7 +78087,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -78398,7 +78398,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "A sign that warns of dangerous particulates or gasses in the air, instructing you to wear internals.";
+	desc = "Знак предупреждает об опасных частицах или газах в воздухе и предписывает пользоваться автономной системой дыхания.";
 	pixel_x = -32
 	},
 /turf/open/floor/plating,
@@ -78662,7 +78662,7 @@
 /obj/item/clothing/under/syndicate/combat,
 /obj/item/clothing/head/HoS/beret/syndicate,
 /obj/item/clothing/head/HoS/syndicate{
-	desc = "A black cap fit for a Syndicate security officer."
+	desc = "Черная кепка, подходящая офицеру службы безопасности Синдиката."
 	},
 /obj/item/kitchen/knife/combat,
 /obj/item/binoculars,
@@ -78837,7 +78837,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating/snowed{
@@ -79243,7 +79243,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/rivets,
@@ -79337,7 +79337,7 @@
 	},
 /obj/effect/decal/cleanable/generic{
 	name = "plastic shreds";
-	desc = "Bits of torn, broken, worthless plastic.";
+	desc = "Кусочки порванного, сломанного, бесполезного пластика.";
 	color = "#c6f4ff"
 	},
 /turf/open/floor/plasteel/white,
@@ -79671,7 +79671,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_x = -32
 	},
 /obj/item/clothing/mask/gas,
@@ -80039,7 +80039,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Обычные настенные часы. Идеально подходят, чтобы смотреть на них вместо работы.";
 	pixel_y = 32
 	},
 /obj/effect/turf_decal/box,
@@ -80780,7 +80780,7 @@
 	pixel_x = -32;
 	icon_state = "lawyer";
 	name = "Legal Department sign";
-	desc = "A sign labelling an area where the Lawyers work, apply here for arrivals shuttle whiplash settlement."
+	desc = "Табличка у кабинета юристов. Здесь можно подать заявление на компенсацию хлыстовой травмы от шаттла прибытия."
 	},
 /turf/open/floor/plasteel,
 /area/hallway/primary/central/fore)
@@ -81063,7 +81063,7 @@
 "qeI" = (
 /obj/structure/table/wood,
 /obj/item/reagent_containers/food/drinks/mug/coco{
-	desc = "Still hot!";
+	desc = "Всё ещё горячее!";
 	pixel_x = -4;
 	pixel_y = 4
 	},
@@ -81125,7 +81125,7 @@
 	pixel_x = 2;
 	pixel_y = 3;
 	name = "Internal Affairs records";
-	desc = "A densely compiled stack of Internal Affairs records, documenting various investigations, audits and disciplinary proceedings, extensively redacted under the authority of Central Command."
+	desc = "Плотная стопка документов внутренних дел: расследования, проверки и дисциплинарные разбирательства, тщательно вымаранные по распоряжению Центрального командования."
 	},
 /obj/item/flashlight/lamp{
 	pixel_x = -6;
@@ -81485,7 +81485,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /obj/structure/rack,
@@ -81979,7 +81979,7 @@
 /turf/open/floor/plating/beach/sand{
 	initial_gas_mix = "ICEMOON_ATMOS";
 	name = "hay";
-	desc = "For horses and cows like you."
+	desc = "Для лошадей и коров вроде тебя."
 	},
 /area/icemoon/underground/explored)
 "qnX" = (
@@ -82360,7 +82360,7 @@
 "qrQ" = (
 /obj/structure/table/glass,
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/structure/window/reinforced{
@@ -84363,7 +84363,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/rivets,
@@ -84825,7 +84825,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_x = -32
 	},
 /turf/open/floor/plating,
@@ -86922,7 +86922,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/dark,
@@ -86946,7 +86946,7 @@
 	dir = 1
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the genetics doors.";
+	desc = "Пульт дистанционного управления дверями отдела генетики.";
 	id = "GeneticsDoor";
 	name = "Genetics Exit Button";
 	normaldoorcontrol = 1;
@@ -87219,7 +87219,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/rivets,
@@ -87975,13 +87975,13 @@
 /obj/structure/railing{
 	dir = 8;
 	name = "wooden fence";
-	desc = "A wooden fence meant to keep animals in.";
+	desc = "Деревянный забор, предназначенный для содержания животных.";
 	color = "#9C6B3C"
 	},
 /turf/open/floor/plating/beach/sand{
 	initial_gas_mix = "ICEMOON_ATMOS";
 	name = "hay";
-	desc = "For horses and cows like you."
+	desc = "Для лошадей и коров вроде тебя."
 	},
 /area/icemoon/underground/explored)
 "rww" = (
@@ -89581,7 +89581,7 @@
 /obj/structure/sign/warning{
 	icon_state = "chemdiamond";
 	name = "REACTIVE CHEMICALS sign";
-	desc = "A sign that warns of potentially reactive chemicals nearby, be they explosive, flammable, or acidic.";
+	desc = "Знак, предупреждающий о наличии поблизости потенциально реактивных химических веществ, будь то взрывоопасные, легковоспламеняющиеся или кислотные.";
 	pixel_y = -32
 	},
 /turf/open/floor/plasteel/white,
@@ -90039,7 +90039,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /obj/structure/closet/emcloset/anchored,
@@ -90327,7 +90327,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
@@ -90488,7 +90488,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/rivets/large,
@@ -91967,7 +91967,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -92630,7 +92630,7 @@
 /obj/effect/decal/cleanable/greenglow,
 /obj/effect/decal/cleanable/generic{
 	name = "plastic shreds";
-	desc = "Bits of torn, broken, worthless plastic.";
+	desc = "Кусочки порванного, сломанного, бесполезного пластика.";
 	color = "#c6f4ff"
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -92673,7 +92673,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -95263,7 +95263,7 @@
 "sWs" = (
 /obj/structure/bed/dogbed{
 	name = "McGriff's bed";
-	desc = "McGriff's bed, because even crimefighters sometimes need a nap."
+	desc = "Кровать МакГриффа, потому что даже борцам с преступностью иногда нужно вздремнуть."
 	},
 /obj/item/reagent_containers/food/snacks/meat/steak/plain,
 /obj/structure/cable/yellow{
@@ -95275,7 +95275,7 @@
 /mob/living/simple_animal/pet/dog/pug{
 	name = "McGriff";
 	real_name = "McGriff";
-	desc = "This dog can tell something smells around here, and that something is CRIME!"
+	desc = "Этот пёс чует, что здесь чем-то пахнет, и это ПРЕСТУПЛЕНИЕ!"
 	},
 /turf/open/floor/plasteel/showroomfloor,
 /area/security/warden)
@@ -95291,7 +95291,7 @@
 	},
 /obj/structure/noticeboard{
 	name = "detective notice board";
-	desc = "A board for linking evidence to crimes.";
+	desc = "Доска для привязки улик к преступлениям.";
 	pixel_x = -32;
 	dir = 4
 	},
@@ -96023,7 +96023,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/science/rd,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/dark,
 /area/science/server)
@@ -96205,7 +96205,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_x = 32
 	},
 /turf/open/openspace,
@@ -96705,7 +96705,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "A sign that warns of dangerous particulates or gasses in the air, instructing you to wear internals.";
+	desc = "Знак предупреждает об опасных частицах или газах в воздухе и предписывает пользоваться автономной системой дыхания.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/rivets,
@@ -97082,7 +97082,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Старомодный настенный календарь. С современными технологиями он, может, и устарел, но офис всё ещё трудно представить без него.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel,
@@ -97756,7 +97756,7 @@
 	req_access = list("syndicate")
 	},
 /obj/item/storage/box/syndie_kit/chameleon/ghostcafe{
-	desc = "It's a box, for storing things.";
+	desc = "Это ящик для хранения вещей.";
 	name = "chameleon kit"
 	},
 /obj/item/clothing/suit/space/hardsuit/syndi/elite,
@@ -99674,7 +99674,7 @@
 	pixel_y = 32;
 	icon_state = "court";
 	name = "Courtroom sign";
-	desc = "A sign labelling the courtroom, where the ever sacred Space Law is upheld."
+	desc = "Табличка, обозначающая зал суда, где соблюдается священный Космический Закон."
 	},
 /turf/open/floor/plasteel,
 /area/hallway/primary/central/fore)
@@ -99840,7 +99840,7 @@
 	icon = 'icons/obj/stationobjs.dmi';
 	icon_state = "minibar";
 	name = "skeletal minibar";
-	desc = "Rattle me boozes!"
+	desc = "Разрази мою выпивку!"
 	},
 /turf/open/floor/plasteel/grimy,
 /area/service/chapel/office)
@@ -100737,7 +100737,7 @@
 /obj/structure/sign/departments{
 	icon_state = "mait1";
 	name = "Maintenance Tunnel sign";
-	desc = "A sign labelling an area where the departments of the station are linked together.";
+	desc = "Знак, обозначающий зону, где отделения станции связаны между собой.";
 	pixel_x = -32
 	},
 /turf/open/floor/plasteel/rivets{
@@ -102140,7 +102140,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /obj/structure/closet/emcloset/anchored,
@@ -102813,7 +102813,7 @@
 /area/engineering/atmos)
 "uuP" = (
 /obj/machinery/disposal/bin{
-	desc = "A pneumatic waste disposal unit. This one leads to the morgue.";
+	desc = "Пневматическая установка утилизации отходов. Эта ведёт в морг.";
 	name = "corpse disposal"
 	},
 /obj/structure/disposalpipe/trunk{
@@ -103757,7 +103757,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/rivets,
@@ -103867,7 +103867,7 @@
 /obj/item/storage/box/rndboards{
 	pixel_y = 4;
 	name = "machine board set box";
-	desc = "A box containing a middle-sized set of different machine boards."
+	desc = "Коробка с набором среднего размера из различных плат для машин."
 	},
 /obj/effect/turf_decal/bot/white,
 /obj/effect/turf_decal/trimline/purple/filled/line{
@@ -105088,7 +105088,7 @@
 /area/command/heads_quarters/ntr)
 "uSB" = (
 /obj/machinery/chem_master/condimaster{
-	desc = "Looks like a knock-off chem-master. Perhaps useful for separating liquids when mixing drinks precisely. Also dispenses condiments.";
+	desc = "Похоже на подделку химмастера. Может пригодиться для точного смешивания напитков и разделения жидкостей. Также выдаёт приправы.";
 	name = "HoochMaster Deluxe"
 	},
 /obj/effect/turf_decal/tile/neutral/fourcorners,
@@ -105767,7 +105767,7 @@
 /obj/item/clothing/under/syndicate/combat,
 /obj/item/clothing/head/HoS/beret/syndicate,
 /obj/item/clothing/head/HoS/syndicate{
-	desc = "A black cap fit for a Syndicate engineer."
+	desc = "Черная кепка инженера Синдиката."
 	},
 /obj/item/storage/toolbox/syndicate,
 /obj/item/kitchen/knife/combat/survival,
@@ -107315,7 +107315,7 @@
 	},
 /obj/machinery/button/door/directional/east{
 	id = "glaciersurgery";
-	desc = "That feeling when knee surgery is tomorrow.";
+	desc = "То чувство, когда завтра операция на колене.";
 	name = "surgery privacy shutters"
 	},
 /turf/open/floor/plasteel/white,
@@ -107885,7 +107885,7 @@
 /obj/structure/sign/warning{
 	icon_state = "yessmoking";
 	name = "YES SMOKING sign";
-	desc = "A warning sign which reads 'YES SMOKING'.";
+	desc = "Предупреждающий знак с надписью «ДА, КУРИТЬ».";
 	pixel_x = -32;
 	pixel_y = -16
 	},
@@ -108086,7 +108086,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -108963,7 +108963,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -109729,7 +109729,7 @@
 	dir = 8
 	},
 /obj/machinery/chem_master/condimaster{
-	desc = "Used to separate out liquids - useful for purifying botanical extracts. Also dispenses condiments.";
+	desc = "Используется для разделения жидкостей — полезно при очистке растительных экстрактов. Также выдаёт приправы.";
 	name = "SapMaster XP"
 	},
 /turf/open/floor/plasteel,
@@ -110156,7 +110156,7 @@
 /obj/structure/railing{
 	dir = 8;
 	name = "wooden fence";
-	desc = "A wooden fence meant to keep animals in.";
+	desc = "Деревянный забор, предназначенный для содержания животных.";
 	color = "#9C6B3C"
 	},
 /turf/open/floor/plating/snowed/smoothed/icemoon,
@@ -110469,7 +110469,7 @@
 /obj/structure/sign/departments{
 	icon_state = "aiupload";
 	name = "AI Upload sign";
-	desc = "A sign labelling an area where laws are uploaded to the station's AI and cyborgs.";
+	desc = "Знак обозначает зону, где законы загружаются в ИИ станции и киборгов.";
 	pixel_y = -32
 	},
 /obj/effect/turf_decal/tile/blue/half/contrasted,
@@ -110832,7 +110832,7 @@
 /area/medical/morgue)
 "vYB" = (
 /obj/machinery/door/airlock/freezer{
-	desc = "The freezer where the chef keeps all the stuff that needs to be kept cold. Ice cold.";
+	desc = "Морозильник, в котором шеф-повар хранит все, что нужно хранить в холоде. Ледяной холод.";
 	name = "The Ice Box"
 	},
 /obj/structure/disposalpipe/segment{
@@ -110844,7 +110844,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plating,
 /area/service/kitchen/coldroom)
@@ -112177,7 +112177,7 @@
 /turf/open/floor/plating/beach/sand{
 	initial_gas_mix = "ICEMOON_ATMOS";
 	name = "hay";
-	desc = "For horses and cows like you."
+	desc = "Для лошадей и коров вроде тебя."
 	},
 /area/icemoon/underground/explored)
 "wlr" = (
@@ -112318,13 +112318,13 @@
 /obj/structure/railing{
 	dir = 5;
 	name = "wooden fence";
-	desc = "A wooden fence meant to keep animals in.";
+	desc = "Деревянный забор, предназначенный для содержания животных.";
 	color = "#9C6B3C"
 	},
 /turf/open/floor/plating/beach/sand{
 	initial_gas_mix = "ICEMOON_ATMOS";
 	name = "hay";
-	desc = "For horses and cows like you."
+	desc = "Для лошадей и коров вроде тебя."
 	},
 /area/icemoon/underground/explored)
 "wnc" = (
@@ -113995,7 +113995,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Старомодный настенный календарь. С современными технологиями он, может, и устарел, но офис всё ещё трудно представить без него.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel,
@@ -115929,14 +115929,14 @@
 /obj/structure/railing{
 	dir = 10;
 	name = "wooden fence";
-	desc = "A wooden fence meant to keep animals in.";
+	desc = "Деревянный забор, предназначенный для содержания животных.";
 	color = "#9C6B3C"
 	},
 /obj/effect/turf_decal/weather/snow/corner,
 /turf/open/floor/plating/beach/sand{
 	initial_gas_mix = "ICEMOON_ATMOS";
 	name = "hay";
-	desc = "For horses and cows like you."
+	desc = "Для лошадей и коров вроде тебя."
 	},
 /area/icemoon/underground/explored)
 "wWn" = (
@@ -116223,7 +116223,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = -32
 	},
 /turf/open/floor/plating,
@@ -116354,7 +116354,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -116780,7 +116780,7 @@
 /obj/structure/statue{
 	dir = 8;
 	name = "goliath";
-	desc = "A lifelike statue of a horrifying monster.";
+	desc = "Реалистичная статуя ужасающего монстра.";
 	icon = 'icons/mob/lavaland/lavaland_monsters.dmi';
 	icon_state = "goliath"
 	},
@@ -117382,7 +117382,7 @@
 /area/maintenance/starboard/fore)
 "xmF" = (
 /mob/living/simple_animal/hostile/retaliate/goat{
-	desc = "Not known for their pleasant disposition. This one seems a bit more hardy to the cold.";
+	desc = "Не отличается покладистым нравом. Этот экземпляр чуть лучше переносит холод.";
 	name = "Snowy Pete";
 	minbodytemp = 150;
 	atmos_requirements = list("min_oxy" = 1, "max_oxy" = 0, "min_tox" = 0, "max_tox" = 1, "min_co2" = 0, "max_co2" = 5, "min_n2" = 0, "max_n2" = 0)
@@ -117492,7 +117492,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel,
@@ -117706,13 +117706,13 @@
 /obj/structure/railing{
 	dir = 4;
 	name = "wooden fence";
-	desc = "A wooden fence meant to keep animals in.";
+	desc = "Деревянный забор, предназначенный для содержания животных.";
 	color = "#9C6B3C"
 	},
 /turf/open/floor/plating/beach/sand{
 	initial_gas_mix = "ICEMOON_ATMOS";
 	name = "hay";
-	desc = "For horses and cows like you."
+	desc = "Для лошадей и коров вроде тебя."
 	},
 /area/icemoon/underground/explored)
 "xpU" = (
@@ -117966,7 +117966,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_x = 32
 	},
 /turf/open/floor/plating,
@@ -118183,7 +118183,7 @@
 /obj/structure/sign/warning{
 	icon_state = "chemdiamond";
 	name = "REACTIVE CHEMICALS sign";
-	desc = "A sign that warns of potentially reactive chemicals nearby, be they explosive, flammable, or acidic.";
+	desc = "Знак, предупреждающий о наличии поблизости потенциально реактивных химических веществ, будь то взрывоопасные, легковоспламеняющиеся или кислотные.";
 	pixel_x = -32
 	},
 /turf/open/floor/plating,
@@ -119520,7 +119520,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /obj/structure/cable/yellow{
@@ -120074,7 +120074,7 @@
 /obj/structure/sign/warning{
 	icon_state = "firingrange";
 	name = "FIRING RANGE sign";
-	desc = "A sign reminding you to remain behind the firing line, and to wear ear protection.";
+	desc = "Знак, напоминающий вам оставаться за линией огня и носить наушники.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/white/corner,
@@ -120860,7 +120860,7 @@
 	icon_state = "rail"
 	},
 /obj/structure/closet/crate/miningcar{
-	desc = "Used for quick transit of fresh produce to the kitchen. Just give it a shove.";
+	desc = "Используется для быстрой доставки свежих продуктов на кухню. Просто толкни.";
 	name = "delivery cart"
 	},
 /obj/item/storage/bag/plants,
@@ -121250,7 +121250,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -121352,7 +121352,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/rivets,
@@ -121724,7 +121724,7 @@
 /obj/structure/sign/warning{
 	icon_state = "gasmask";
 	name = "CONTAMINATED AIR sign";
-	desc = "A sign that warns of dangerous gasses in the air, instructing you to wear internals.";
+	desc = "Знак предупреждает об опасных газах в воздухе и предписывает пользоваться автономной системой дыхания.";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -121878,7 +121878,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Обычные настенные часы. Идеально подходят, чтобы смотреть на них вместо работы.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/cafeteria,
@@ -122523,7 +122523,7 @@
 /area/science/xenobiology)
 "yjE" = (
 /turf/closed/indestructible/riveted{
-	desc = "A wall impregnated with Fixium, able to withstand massive explosions with ease";
+	desc = "Стена, пропитанная Фиксиумом, способная легко выдержать мощные взрывы.";
 	name = "hyper-reinforced wall"
 	},
 /area/science/test_area)

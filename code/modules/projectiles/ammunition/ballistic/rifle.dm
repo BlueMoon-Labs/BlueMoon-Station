@@ -2,7 +2,7 @@
 
 /obj/item/ammo_casing/a762
 	name = "7.62 bullet casing"
-	desc = "A 7.62 bullet casing."
+	desc = "Патрон калибра 7,62."
 	icon_state = "762-casing"
 	caliber = "a762"
 	projectile_type = /obj/item/projectile/bullet/a762
@@ -14,7 +14,7 @@
 
 /obj/item/ammo_casing/a556
 	name = "5.56mm bullet casing"
-	desc = "A 5.56mm bullet casing."
+	desc = "Патрон калибра 5,56 мм."
 	caliber = "a556"
 	projectile_type = /obj/item/projectile/bullet/a556
 
@@ -22,7 +22,7 @@
 
 /obj/item/ammo_casing/a40mm
 	name = "40mm HE shell"
-	desc = "A cased high explosive grenade that can only be activated once fired out of a grenade launcher."
+	desc = "Фугасная граната в гильзе, которую можно активировать только после выстрела из гранатомета."
 	caliber = "40mm"
 	icon_state = "40mmHE"
 	projectile_type = /obj/item/projectile/bullet/a40mm

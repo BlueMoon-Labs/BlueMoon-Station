@@ -2,7 +2,7 @@
 	name = "reflector base"
 	icon = 'icons/obj/structures.dmi'
 	icon_state = "reflector_map"
-	desc = "A base for reflector assemblies."
+	desc = "Основа для рефлекторных сборок."
 	anchored = FALSE
 	density = FALSE
 	var/deflector_icon_state
@@ -187,7 +187,7 @@
 /obj/structure/reflector/single
 	name = "reflector"
 	deflector_icon_state = "reflector"
-	desc = "An angled mirror for reflecting laser beams."
+	desc = "Угловое зеркало для отражения лазерных лучей."
 	density = TRUE
 	finished = TRUE
 	buildstacktype = /obj/item/stack/sheet/glass
@@ -213,7 +213,7 @@
 /obj/structure/reflector/double
 	name = "double sided reflector"
 	deflector_icon_state = "reflector_double"
-	desc = "A double sided angled mirror for reflecting laser beams."
+	desc = "Двустороннее угловое зеркало для отражения лазерных лучей."
 	density = TRUE
 	finished = TRUE
 	buildstacktype = /obj/item/stack/sheet/rglass
@@ -237,7 +237,7 @@
 /obj/structure/reflector/box
 	name = "reflector box"
 	deflector_icon_state = "reflector_box"
-	desc = "A box with an internal set of mirrors that reflects all laser beams in a single direction."
+	desc = "Коробка с внутренним набором зеркал, отражающих все лазерные лучи в одном направлении."
 	density = TRUE
 	finished = TRUE
 	buildstacktype = /obj/item/stack/sheet/mineral/diamond

@@ -1,6 +1,6 @@
 /obj/item/clothing/under/rank/blueshield/formal/pmc_leader_jumpsuit
 	name = "PMC command fatigues"
-	desc = "A white set of fatigues, designed for private security operators. The symbol of the Nanotrasen corporation is emblazed on the suit. This particular suit looks like it belongs to a high-ranking officer."
+	desc = "Белый комплект спецодежды, предназначенный для частных охранников. На костюме красуется символ корпорации «НаноТрейзен». Этот костюм выглядит так, будто принадлежит высокопоставленному офицеру."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/under.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
@@ -9,7 +9,7 @@
 
 /obj/item/clothing/under/aesculapius
 	name = "aesculapius uniform"
-	desc = "Shirt with trousers with suspenders."
+	desc = "Рубашка с брюками на подтяжках."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/under.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
@@ -18,7 +18,7 @@
 
 /obj/item/clothing/under/butler
 	name = "butler uniform"
-	desc = "Bright butler formal wear."
+	desc = "Яркая официальная одежда дворецкого."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/under.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
@@ -27,7 +27,7 @@
 
 /obj/item/clothing/under/common
 	name = "ridiculous clothes"
-	desc = "Looks very old."
+	desc = "Выглядит очень старым."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/under.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
@@ -36,7 +36,7 @@
 
 /obj/item/clothing/under/baron
 	name = "rich clothes"
-	desc = "Decorated with precious stones and chains."
+	desc = "Украшено драгоценными камнями и цепочками."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/under.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
@@ -45,7 +45,7 @@
 
 /obj/item/clothing/under/chaplain/krashly_ver
 	name = "chaplain clothes"
-	desc = "Black uniform with an embroidered cross on it."
+	desc = "Черный мундир с вышитым крестом."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/under.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
@@ -66,7 +66,7 @@
 
 /obj/item/clothing/under/inteq
 	name = "brown combat turtleneck"
-	desc = "It sits comfortably, does not hinder movement, and most importantly, it is very stylish."
+	desc = "Сидит удобно, не сковывает движений, а главное очень стильный."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/under.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/under_digidrated.dmi'
@@ -82,7 +82,7 @@
 
 /obj/item/clothing/under/inteq/honorable_vanguard
 	name = "black combat turtleneck"
-	desc = "It sits comfortably, does not hinder movement, and most importantly, it is very stylish."
+	desc = "Сидит удобно, не сковывает движений, а главное очень стильный."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/under.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/under_digidrated.dmi'
@@ -91,7 +91,7 @@
 
 /obj/item/clothing/under/inteq/skirt
 	name = "brown combat skirtleneck"
-	desc = "It sits comfortably, does not hinder movement, and most importantly, it is very stylish."
+	desc = "Сидит удобно, не сковывает движений, а главное очень стильный."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/under.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
@@ -102,7 +102,7 @@
 
 /obj/item/clothing/under/inteq/eng
 	name = "brown engineering turtleneck"
-	desc = "It sits comfortably, does not hinder movement, and most importantly, it is very stylish."
+	desc = "Сидит удобно, не сковывает движений, а главное очень стильный."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/under.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/under_digidrated.dmi'
@@ -111,7 +111,7 @@
 
 /obj/item/clothing/under/inteq/eng_skirt
 	name = "brown engineering skirtleneck"
-	desc = "It sits comfortably, does not hinder movement, and most importantly, it is very stylish."
+	desc = "Сидит удобно, не сковывает движений, а главное очень стильный."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/under.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
@@ -123,7 +123,7 @@
 
 /obj/item/clothing/under/inteq/maid
 	name = "brown combat maidsuit"
-	desc = "It sits comfortably, does not hinder movement, and most importantly, it is very stylish. Battle maids!"
+	desc = "Сидит удобно, не сковывает движений, а главное очень стильный. Боевые горничные!"
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/under.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
@@ -142,7 +142,7 @@
 
 /obj/item/clothing/accessory/maidapron/inteq
 	name = "InteQ maid apron"
-	desc = "The best part of a maid costume."
+	desc = "Лучшая часть костюма горничной."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/under.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
 	icon_state = "maidapron"
@@ -150,7 +150,7 @@
 
 /obj/item/clothing/under/inteq/med
 	name = "white combat turtleneck"
-	desc = "It sits comfortably, does not hinder movement, and most importantly, it is very stylish. Designed for field medics."
+	desc = "Сидит удобно, не сковывает движений, а главное очень стильный. Предназначен для полевых медиков."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/under.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/under_digidrated.dmi'
@@ -159,7 +159,7 @@
 
 /obj/item/clothing/under/inteq/med_skirt
 	name = "white combat skirtleneck"
-	desc = "It sits comfortably, does not hinder movement, and most importantly, it is very stylish. Designed for field medics."
+	desc = "Сидит удобно, не сковывает движений, а главное очень стильный. Предназначен для полевых медиков."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/under.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/krashly/icons/mob/clothing/under.dmi'

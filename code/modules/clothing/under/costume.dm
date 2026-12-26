@@ -1,6 +1,6 @@
 /obj/item/clothing/under/costume/roman
 	name = "\improper Roman armor"
-	desc = "Ancient Roman armor. Made of metallic and leather straps."
+	desc = "Древнеримские доспехи. Сделаны из металлических полос и кожаных ремней."
 	icon_state = "roman"
 	item_state = "armor"
 	can_adjust = FALSE
@@ -11,26 +11,26 @@
 
 /obj/item/clothing/under/costume/jabroni
 	name = "Jabroni Outfit"
-	desc = "The leather club is two sectors down."
+	desc = "Клуб любителей кожи — двумя секторами ниже."
 	icon_state = "darkholme"
 	item_state = "darkholme"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/costume/owl
 	name = "owl uniform"
-	desc = "A soft brown jumpsuit made of synthetic feathers and strong conviction."
+	desc = "Мягкий коричневый комбинезон из синтетических перьев и твёрдых убеждений."
 	icon_state = "owl"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/costume/griffin
 	name = "griffon uniform"
-	desc = "A soft brown jumpsuit with a white feather collar made of synthetic feathers and a lust for mayhem."
+	desc = "Мягкий коричневый комбинезон с белым перьевым воротником, созданный из синтетических перьев и жажды хаоса."
 	icon_state = "griffin"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/costume/schoolgirl
 	name = "blue schoolgirl uniform"
-	desc = "It's just like one of my Japanese animes!"
+	desc = "Это как одно из моих японских аниме!"
 	icon_state = "schoolgirl"
 	item_state = "schoolgirl"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -56,14 +56,14 @@
 
 /obj/item/clothing/under/costume/pirate
 	name = "Pirate outfit"
-	desc = "Yarr."
+	desc = "Ярр."
 	icon_state = "pirate"
 	item_state = "pirate"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/costume/soviet
 	name = "soviet uniform"
-	desc = "For the Motherland!"
+	desc = "За Родину!"
 	alternate_screams = RUSSIAN_SCREAMS
 	icon_state = "soviet"
 	item_state = "soviet"
@@ -71,14 +71,14 @@
 
 /obj/item/clothing/under/costume/redcoat
 	name = "redcoat uniform"
-	desc = "Looks old."
+	desc = "Выглядит старым."
 	icon_state = "redcoat"
 	item_state = "redcoat"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/costume/kilt
 	name = "kilt"
-	desc = "Includes shoes and plaid."
+	desc = "В комплект входят туфли и плед."
 	icon_state = "kilt"
 	item_state = "kilt"
 	body_parts_covered = CHEST|GROIN|LEGS|FEET
@@ -86,7 +86,7 @@
 	can_adjust = FALSE
 
 /obj/item/clothing/under/costume/kilt/highlander
-	desc = "You're the only one worthy of this kilt."
+	desc = "Ты единственный, кто достоин этого килта."
 
 /obj/item/clothing/under/costume/kilt/highlander/Initialize(mapload)
 	. = ..()
@@ -94,7 +94,7 @@
 
 /obj/item/clothing/under/costume/kilt/polychromic
 	name = "polychromic kilt"
-	desc = "It's not a skirt!"
+	desc = "Это не юбка!"
 	icon_state = "polykilt"
 	body_parts_covered = CHEST|GROIN|ARMS|LEGS
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
@@ -106,7 +106,7 @@
 
 /obj/item/clothing/under/costume/gladiator
 	name = "gladiator uniform"
-	desc = "Are you not entertained? Is that not why you are here?"
+	desc = "Вам не весело? Разве не за этим вы пришли?"
 	icon_state = "gladiator"
 	item_state = "gladiator"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -116,13 +116,13 @@
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 
 /obj/item/clothing/under/costume/gladiator/ash_walker
-	desc = "This gladiator uniform appears to be covered in ash and fairly dated."
+	desc = "Эта форма гладиатора, кажется, покрыта пеплом и довольно устарела."
 	armor_type = /datum/armor/ash_walker
 	has_sensor = NO_SENSORS
 
 /obj/item/clothing/under/costume/maid
 	name = "maid costume"
-	desc = "Maid in China."
+	desc = "Сшито в Китае. Для горничной."
 	icon_state = "maid"
 	item_state = "maid"
 	body_parts_covered = CHEST|GROIN
@@ -137,7 +137,7 @@
 	attach_accessory(A)
 
 /obj/item/clothing/under/costume/singer
-	desc = "Just looking at this makes you want to sing."
+	desc = "Просто глядя на это, хочется петь."
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 	body_parts_covered = CHEST|GROIN|ARMS
 	alternate_worn_layer = DRESS_LAYER
@@ -160,7 +160,7 @@
 
 /obj/item/clothing/under/costume/geisha
 	name = "geisha suit"
-	desc = "Cute space ninja senpai not included."
+	desc = "Милый космический ниндзя-семпай в комплект не входит."
 	icon_state = "geisha"
 	body_parts_covered = CHEST|GROIN|ARMS
 	can_adjust = FALSE
@@ -168,28 +168,28 @@
 
 /obj/item/clothing/under/costume/villain
 	name = "villain suit"
-	desc = "A change of wardrobe is necessary if you ever want to catch a real superhero."
+	desc = "Смена гардероба необходима, если вы когда-нибудь захотите поймать настоящего супергероя."
 	icon_state = "villain"
 	can_adjust = FALSE
 	mutantrace_variation = STYLE_DIGITIGRADE
 
 /obj/item/clothing/under/costume/sailor
 	name = "sailor suit"
-	desc = "Skipper's in the wardroom drinkin gin'."
+	desc = "Шкипер в кают-компании пьет джин."
 	icon_state = "sailor"
 	item_state = "b_suit"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/costume/russian_officer
 	name = "\improper Russian officer's uniform"
-	desc = "The latest in fashionable russian outfits."
+	desc = "Новинки модной русской одежды."
 	alternate_screams = RUSSIAN_SCREAMS
 	icon_state = "hostanclothes"
 	item_state = "hostanclothes"
 
 /obj/item/clothing/under/costume/mummy
 	name = "mummy wrapping"
-	desc = "Return the slab or suffer my stale references."
+	desc = "Верните плиту или страдайте от моих затёртых отсылок."
 	icon_state = "mummy"
 	item_state = "mummy"
 	body_parts_covered = CHEST|ARMS|LEGS
@@ -199,7 +199,7 @@
 
 /obj/item/clothing/under/costume/scarecrow
 	name = "scarecrow clothes"
-	desc = "Perfect camouflage for hiding in botany."
+	desc = "Идеальный камуфляж, чтобы прятаться в ботаническом отделе."
 	icon_state = "scarecrow"
 	item_state = "scarecrow"
 	body_parts_covered = CHEST|GROIN|ARMS|LEGS
@@ -209,7 +209,7 @@
 
 /obj/item/clothing/under/costume/draculass
 	name = "draculass coat"
-	desc = "A dress inspired by the ancient \"Victorian\" era."
+	desc = "Платье в стиле древней \"викторианской\" эпохи."
 	icon_state = "draculass"
 	item_state = "draculass"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -219,7 +219,7 @@
 
 /obj/item/clothing/under/costume/drfreeze
 	name = "doctor freeze's jumpsuit"
-	desc = "A modified scientist jumpsuit to look extra cool."
+	desc = "Модифицированный комбинезон ученого, который выглядит очень круто."
 	icon_state = "drfreeze"
 	item_state = "drfreeze"
 	can_adjust = FALSE
@@ -227,7 +227,7 @@
 
 /obj/item/clothing/under/costume/lobster
 	name = "foam lobster suit"
-	desc = "Who beheaded the college mascot?"
+	desc = "Кто обезглавил талисман колледжа?"
 	icon_state = "lobster"
 	item_state = "lobster"
 	fitted = NO_FEMALE_UNIFORM
@@ -236,14 +236,14 @@
 
 /obj/item/clothing/under/costume/gondola
 	name = "gondola hide suit"
-	desc = "Now you're cooking."
+	desc = "Вот теперь дело пошло."
 	icon_state = "gondola"
 	item_state = "lb_suit"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/costume/skeleton
 	name = "skeleton jumpsuit"
-	desc = "A black jumpsuit with a white bone pattern printed on it. Spooky!"
+	desc = "Чёрный комбинезон с рисунком из белых костей. Жуть!"
 	icon_state = "skeleton"
 	item_state = "skeleton"
 	body_parts_covered = CHEST|ARMS|GROIN|LEGS
@@ -254,7 +254,7 @@
 //Christmas Clothes
 /obj/item/clothing/under/costume/christmas
 	name = "red christmas suit"
-	desc = "A simple red christmas suit that looks close to Santa's!"
+	desc = "Простой красный рождественский костюм, очень похожий на костюм Санты!"
 	icon_state = "christmasmaler"
 	item_state = "christmasmaler"
 	can_adjust = FALSE
@@ -262,13 +262,13 @@
 
 /obj/item/clothing/under/costume/christmas/green
 	name = "green christmas suit"
-	desc = "A simple green christmas suit. Smells minty!"
+	desc = "Простой зеленый рождественский костюм. Пахнет мятой!"
 	icon_state = "christmasmaleg"
 	item_state = "christmasmaleg"
 
 /obj/item/clothing/under/costume/christmas/croptop
 	name = "red croptop christmas suit"
-	desc = "A simple red christmas suit that doesn't quite looks like Mrs Claus'."
+	desc = "Простой красный рождественский костюм, который не совсем похож на костюм миссис Клаус."
 	icon_state = "christmasfemaler"
 	item_state = "christmasfemaler"
 	body_parts_covered = CHEST|GROIN
@@ -276,14 +276,14 @@
 
 /obj/item/clothing/under/costume/christmas/croptop/green
 	name = "green croptop christmas suit"
-	desc = "A simple green christmas suit. Smells minty!"
+	desc = "Простой зеленый рождественский костюм. Пахнет мятой!"
 	icon_state = "christmasfemaleg"
 	item_state = "christmasfemaleg"
 
 // Lunar Clothes
 /obj/item/clothing/under/costume/qipao
 	name = "Black Qipao"
-	desc = "A Qipao, traditionally worn in ancient Earth China by women during social events and lunar new years. This one is black."
+	desc = "Ципао, которое женщины традиционно носили в древнем земном Китае на светских мероприятиях и в лунный Новый год. Это — чёрное."
 	icon_state = "qipao"
 	item_state = "qipao"
 	body_parts_covered = CHEST|GROIN
@@ -295,19 +295,19 @@
 
 /obj/item/clothing/under/costume/qipao/white
 	name = "White Qipao"
-	desc = "A Qipao, traditionally worn in ancient Earth China by women during social events and lunar new years. This one is white."
+	desc = "Ципао, которое женщины традиционно носили в древнем земном Китае на светских мероприятиях и в лунный Новый год. Это — белое."
 	icon_state = "qipao_white"
 	item_state = "qipao_white"
 
 /obj/item/clothing/under/costume/qipao/red
 	name = "Red Qipao"
-	desc = "A Qipao, traditionally worn in ancient Earth China by women during social events and lunar new years. This one is red."
+	desc = "Ципао, которое женщины традиционно носили в древнем земном Китае на светских мероприятиях и в лунный Новый год. Это — красное."
 	icon_state = "qipao_red"
 	item_state = "qipao_red"
 
 /obj/item/clothing/under/costume/cheongsam
 	name = "Black Cheongsam"
-	desc = "A Cheongsam, traditionally worn in ancient Earth China by men during social events and lunar new years. This one is black."
+	desc = "Чхонсам, который в древнем Китае мужчины традиционно носили во время светских мероприятий и лунного нового года. Этот черный."
 	icon_state = "cheong"
 	item_state = "cheong"
 	body_parts_covered = CHEST|GROIN
@@ -316,7 +316,7 @@
 
 /obj/item/clothing/under/costume/cheongsam/white
 	name = "White Cheongsam"
-	desc = "A Cheongsam, traditionally worn in ancient Earth China by men during social events and lunar new years. This one is white."
+	desc = "Чхонсам, который в древнем Китае мужчины традиционно носили во время светских мероприятий и лунного нового года. Этот белый."
 	icon_state = "cheongw"
 	item_state = "cheongw"
 	body_parts_covered = CHEST|GROIN
@@ -325,7 +325,7 @@
 
 /obj/item/clothing/under/costume/cheongsam/red
 	name = "Red Cheongsam"
-	desc = "A Cheongsam, traditionally worn in ancient Earth China by men during social events and lunar new years. This one is red.."
+	desc = "Чхонсам, который в древнем Китае мужчины традиционно носили во время светских мероприятий и лунного нового года. Этот красный.."
 	icon_state = "cheongr"
 	item_state = "cheongr"
 	body_parts_covered = CHEST|GROIN
@@ -333,13 +333,13 @@
 
 /obj/item/clothing/under/costume/cloud
 	name = "cloud"
-	desc = "cloud"
+	desc = "облако"
 	icon_state = "cloud"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/costume/kimono
 	name = "Kimono"
-	desc = "A traditional piece of clothing from Japan."
+	desc = "Традиционный предмет одежды из Японии."
 	icon_state = "kimono"
 	item_state = "kimono"
 	fitted = FEMALE_UNIFORM_TOP
@@ -497,14 +497,14 @@
 
 /obj/item/clothing/under/costume/swagoutfit
 	name = "Swag outfit"
-	desc = "Why don't you go secure some bitches?"
+	desc = "Почему бы тебе не пойти и не прихватить каких-нибудь сучек?"
 	icon_state = "SwagOutfit"
 	item_state = "SwagOutfit"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/costume/jackbros
 	name = "jack bros outfit"
-	desc = "For when it's time to hee some hos."
+	desc = "Когда пора сказать шлюшкам «хи-хо»."
 	icon_state = "JackFrostUniform"
 	item_state = "JackFrostUniform"
 	can_adjust = FALSE
@@ -513,7 +513,7 @@
 
 /obj/item/clothing/under/costume/yakuza
 	name = "tojo clan pants"
-	desc = "For those long nights under the traffic cone."
+	desc = "Для долгих ночей под дорожным конусом."
 	icon_state = "MajimaPants"
 	item_state = "MajimaPants"
 	can_adjust = FALSE
@@ -522,7 +522,7 @@
 
 /obj/item/clothing/under/costume/dutch
 	name = "dutch's suit"
-	desc = "You can feel a <b>god damn plan</b> coming on."
+	desc = "Вы чувствуете, как назревает <b>чёртов план</b>."
 	icon_state = "DutchUniform"
 	item_state = "DutchUniform"
 	can_adjust = FALSE

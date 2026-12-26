@@ -3,7 +3,7 @@
 
 /obj/effect/proc_holder/spell/targeted/projectile
 	name = "Projectile"
-	desc = "This spell summons projectiles which try to hit the targets."
+	desc = "Это заклинание вызывает снаряды, которые пытаются поразить цель."
 
 	var/proj_icon = 'icons/obj/projectiles.dmi'
 	var/proj_icon_state = "spell"

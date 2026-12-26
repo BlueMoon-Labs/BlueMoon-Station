@@ -8,7 +8,7 @@
 
 /obj/item/clothing/under/syndicate/suns
 	name = "SUNS formal suit"
-	desc = "A fancy-looking tailored suit with purple slacks. Worn typically by students in the first half of their academic journey."
+	desc = "Эффектный сшитый на заказ костюм с фиолетовыми брюками. Обычно его носят студенты младших курсов."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/uniforms.dmi'
 	icon_state = "suns_uniform1"
@@ -17,42 +17,42 @@
 
 /obj/item/clothing/under/syndicate/suns/uniform2
 	name = "SUNS senior formal suit"
-	desc = "A uniform typically worn by students in the final years of their academic journey."
+	desc = "Униформа, которую обычно носят студенты в последние годы учебы."
 	icon_state = "suns_uniform2"
 
 /obj/item/clothing/under/syndicate/suns/uniform3
 	name = "SUNS graduate suit"
-	desc = "A suit typically worn by SUNS graduates and SUNS academic staff. You've come a long way, friend."
+	desc = "Костюм, который обычно носят выпускники SUNS и преподаватели SUNS. Ты прошёл долгий путь, друг."
 	icon_state = "suns_uniform3"
 
 /obj/item/clothing/under/syndicate/suns/pkuniform
 	name = "SUNS peacekeeper uniform"
-	desc = "A uniform designed for ease of movement for both the classroom and the frontier."
+	desc = "Униформа, обеспечивающая свободу движений как в аудитории, так и на фронтире."
 	icon_state = "suns_pkuniform"
 
 /obj/item/clothing/under/syndicate/suns/workerjumpsuit
 	name = "SUNS work jumpsuit"
-	desc = "A casual uniform worn by students and staff to protect from blue collar work."
+	desc = "Повседневная униформа, которую студенты и сотрудники носят для защиты при физической работе."
 	icon_state = "suns_workerjumpsuit"
 
 /obj/item/clothing/under/syndicate/suns/captain
 	name = "SUNS captain suit"
-	desc = "An elaborate uniform to set high ranking staff from academia apart from the rest."
+	desc = "Изысканная униформа, выделяющая высших сотрудников академии среди остальных."
 	icon_state = "suns_captain"
 
 /obj/item/clothing/under/syndicate/suns/xo
 	name = "SUNS academic suit"
-	desc = "A style of suit typically worn by academic staff."
+	desc = "Костюм фасона, распространённого среди сотрудников академии."
 	icon_state = "suns_xo"
 
 /obj/item/clothing/under/syndicate/suns/sciencejumpsuit
 	name = "SUNS lab jumpsuit"
-	desc = "A comfortable suit meant to protect the individual from exposure to harmful objects."
+	desc = "Удобный костюм, предназначенный для защиты человека от воздействия вредных предметов."
 	icon_state = "suns_sciencejumpsuit"
 
 /obj/item/clothing/under/syndicate/suns/doctorscrubs
 	name = "SUNS medical scrubs"
-	desc = "Work safe medical scrubs for both the professionals and the trainees."
+	desc = "Медицинская форма для безопасной работы как специалистов, так и стажёров."
 	icon_state = "suns_doctorscrubs"
 
 // //////////////////////////////////////////////////////// hats (loadout, cosmetic only)
@@ -63,41 +63,41 @@
 
 /obj/item/clothing/head/suns/staffberet
 	name = "academic staff beret"
-	desc = "A soft beret sporting a discontinued inkwell quill feather. If only it could hold ink once more."
+	desc = "Мягкий берет с устаревшим писчим пером. Если бы только им можно было снова писать чернилами."
 	icon_state = "suns_xoberet"
 
 /obj/item/clothing/head/suns/workerhelmet
 	name = "SUNS worker helmet"
-	desc = "A piece of headgear used in dangerous working conditions to protect the head."
+	desc = "Головной убор, используемый в опасных условиях труда для защиты головы."
 	icon_state = "suns_workerhelmet"
 	flags_inv = HIDEHAIR
 
 /obj/item/clothing/head/suns/pkcap
 	name = "SUNS peacekeeper cap"
-	desc = "A black cap worn by the more eccentric peacekeepers."
+	desc = "Черная кепка, которую носят наиболее эксцентричные миротворцы."
 	icon_state = "suns_pkcap"
 
 /obj/item/clothing/head/suns/surgerycap
 	name = "SUNS surgery cap"
-	desc = "A surgery cap used by academic students and professionals alike."
+	desc = "Хирургическая шапочка, которую используют как студенты, так и специалисты."
 	icon_state = "suns_doctorcap"
 	flags_inv = HIDEHAIR
 
 /obj/item/clothing/head/suns/captainbicorne
 	name = "SUNS bicorne hat"
-	desc = "A unique bicorne hat given to SUNS Captains to display academic seniority."
+	desc = "Уникальная двурогая шляпа, вручаемая капитанам SUNS в знак академического старшинства."
 	icon_state = "suns_captainbicorne"
 
 /obj/item/clothing/head/suns/doctorhat
 	name = "SUNS medical instructor hat"
-	desc = "A hat worn by the more eccentric medical staff."
+	desc = "Шляпа, которую носят наиболее эксцентричные медработники."
 	icon_state = "suns_doctorhat"
 
 // //////////////////////////////////////////////////////// welding visors (modkit products)
 
 /obj/item/clothing/head/welding/suns_visor
 	name = "SUNS peacekeeper visor"
-	desc = "A head-mounted helmet designed to protect those on the field from bright lights, while also allowing a life support connection. The warnings on this helmet suggest it is not spaceworthy."
+	desc = "Шлем для защиты работающих в полевых условиях от яркого света, также позволяющий подключиться к системе жизнеобеспечения. Судя по предупреждениям на нём, для открытого космоса он не годится."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/head.dmi'
 	icon_state = "sunsvisor"
@@ -105,7 +105,7 @@
 
 /obj/item/clothing/head/welding/suns_visor/hos
 	name = "gilded SUNS peacekeeper visor"
-	desc = "A head-mounted helmet designed to protect those on the field, this one has a gold lining to indicate rank. The warnings on this helmet suggest it is not spaceworthy."
+	desc = "Шлем для защиты работающих в полевых условиях. Золотая отделка указывает на звание. Судя по предупреждениям на нём, для открытого космоса он не годится."
 	icon_state = "sunslpkvisor"
 	item_state = "sunslpkvisor"
 
@@ -113,21 +113,21 @@
 
 /obj/item/clothing/mask/gas/suns
 	name = "SUNS black gas mask"
-	desc = "A black face covering that allows the user to connect to a personal gas supply. Surprisingly not great at preventing gas inhalation."
+	desc = "Черное лицевое покрытие, позволяющее пользователю подключиться к индивидуальному источнику газа. На удивление не очень хорошо предотвращает вдыхание газа."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/mask.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/mask.dmi'
 	icon_state = "suns_gasmask"
 
 /obj/item/clothing/mask/surgical/suns
 	name = "SUNS purple sterile mask"
-	desc = "A sterile mask designed to help prevent the spread of diseases. Now in purple! Pretty!"
+	desc = "Стерильная маска, предназначенная для предотвращения распространения заболеваний. Теперь фиолетовая! Какая прелесть!"
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/mask.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/mask.dmi'
 	icon_state = "suns_sterile"
 
 /obj/item/clothing/mask/breath/suns
 	name = "SUNS half face mask"
-	desc = "A close-fitting mask that covers JUST enough to connect an air supply."
+	desc = "Плотно прилегающая маска, закрывающая ровно столько, сколько необходимо для подключения подачи воздуха."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/mask.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/mask.dmi'
 	icon_state = "suns_captainmask"
@@ -136,19 +136,19 @@
 
 /obj/item/clothing/neck/cloak/suns
 	name = "SUNS short cloak"
-	desc = "Worn by both the young and old alike. You can almost feel the academic pride."
+	desc = "Его носят и молодые, и пожилые люди. Вы почти можете почувствовать академическую гордость."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/neck.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/neck.dmi'
 	icon_state = "suns_shouldercape"
 
 /obj/item/clothing/neck/cloak/suns/xo
 	name = "SUNS academic staff cloak"
-	desc = "Worn by SUNS staff, you can almost smell all of the failing grades this cloak has given."
+	desc = "В этом плаще, который носят сотрудники SUNS, вы почти можете почувствовать запах всех плохих оценок, которые выставил этот плащ."
 	icon_state = "suns_xocape"
 
 /obj/item/clothing/neck/cloak/suns/cap
 	name = "SUNS captain's cloak"
-	desc = "Worn by SUNS captains. This cloak has a very imposing aura to it."
+	desc = "Носят капитаны SUNS. Этот плащ имеет очень внушительную ауру."
 	icon_state = "suns_captaincloak"
 
 // //////////////////////////////////////////////////////// shoes
@@ -159,31 +159,31 @@
 
 /obj/item/clothing/shoes/sneakers/suns/doctorclogs
 	name = "SUNS white clogs"
-	desc = "Comfortable clogs for general use."
+	desc = "Удобные сабо для общего использования."
 	icon_state = "suns_doctorclogs"
 
 /obj/item/clothing/shoes/combat/suns
 	name = "SUNS fancy combat boots"
-	desc = "Decent traction combat boots worn by high ranking academic staff."
+	desc = "Боевые ботинки с хорошим сцеплением с поверхностью, которые носят высокопоставленные сотрудники академии."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/feet.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/feet.dmi'
 	icon_state = "suns_captainboots"
 
 /obj/item/clothing/shoes/jackboots/suns
 	name = "SUNS work safe jackboots"
-	desc = "Academic issued steel toed boots. For those with physically demanding majors."
+	desc = "Академические ботинки со стальным носком. Для тех, у кого физически тяжелые специальности."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/feet.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/feet.dmi'
 	icon_state = "suns_jackboots"
 
 /obj/item/clothing/shoes/jackboots/suns/long
 	name = "SUNS peacekeeper longboots"
-	desc = "Longboots worn by academic security staff and trainees."
+	desc = "Высокие сапоги, которые носят сотрудники службы безопасности академии и стажёры."
 	icon_state = "suns_longboots"
 
 /obj/item/clothing/shoes/laceup/suns
 	name = "SUNS academy laceup shoes"
-	desc = "Standard issue laceups from the syndicates resident academy."
+	desc = "Стандартные туфли на шнуровке из собственной академии Синдиката."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/feet.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/feet.dmi'
 	icon_state = "suns_laceups"
@@ -192,7 +192,7 @@
 
 /obj/item/clothing/accessory/waistcoat/suns
 	name = "SUNS waistcoat"
-	desc = "An academic issued run of the mill waistcoat."
+	desc = "Обычный жилет академического образца."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/accessory.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/accessory.dmi'
 	icon_state = "suns_waistcoat"
@@ -200,24 +200,24 @@
 
 /obj/item/clothing/accessory/waistcoat/suns/ribbon
 	name = "SUNS ribbon"
-	desc = "An academic issued bow, for when you want to feel pretty."
+	desc = "Выдаваемый академией бант для тех, кому хочется выглядеть красиво."
 	icon_state = "suns_ribbon"
 
 /obj/item/clothing/accessory/waistcoat/suns/gembow
 	name = "SUNS gem bow"
-	desc = "An academic issued bow, for when you want to feel REALLY pretty."
+	desc = "Выдаваемый академией бант для тех, кому хочется выглядеть ДЕЙСТВИТЕЛЬНО красиво."
 	icon_state = "suns_gembow"
 
 /obj/item/clothing/accessory/waistcoat/suns/poof
 	name = "SUNS chest poof"
-	desc = "An academic issued bow, for when you want to feel sophisticated."
+	desc = "Выдаваемый академией бант для тех, кому хочется выглядеть утончённо."
 	icon_state = "suns_poof"
 
 // //////////////////////////////////////////////////////// spacesuits & hardsuits (modkit products)
 
 /obj/item/clothing/head/helmet/space/eva/suns
 	name = "SUNS EVA helmet"
-	desc = "An academic standard EVA helmet. Normally reserved for low budget tasks in space."
+	desc = "Шлем академического стандарта EVA. Обычно используется для малобюджетных задач в космосе."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/head.dmi'
 	icon_state = "suns_vachelm"
@@ -225,7 +225,7 @@
 
 /obj/item/clothing/suit/space/eva/suns
 	name = "SUNS EVA suit"
-	desc = "An academic standard EVA suit. Normally reserved for low budget tasks in space."
+	desc = "Костюм академического стандарта для выхода в открытый космос. Обычно используется для малобюджетных задач в космосе."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/suits.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/suits.dmi'
 	icon_state = "suns_vacsuit"
@@ -233,7 +233,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/security/suns
 	name = "SUNS peacekeeper hardsuit helmet"
-	desc = "An academic standard spacesuit helmet, reinforced for peacekeeping duties."
+	desc = "Шлем скафандра академического стандарта, усиленный для миротворческих задач."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/head.dmi'
 	icon_state = "hardsuit0-suns_pk"
@@ -243,7 +243,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/security/suns
 	name = "SUNS peacekeeper hardsuit"
-	desc = "An academic standard spacesuit reinforced for peacekeeping duties on the frontier."
+	desc = "Скафандр академического стандарта, усиленный для миротворческих задач на фронтире."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/suits.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/suits.dmi'
 	icon_state = "suns_pkhardsuit"
@@ -254,7 +254,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/mining/suns
 	name = "SUNS industrial hardsuit helmet"
-	desc = "An academic standard spacesuit helmet, built for industrial work."
+	desc = "Шлем скафандра академического стандарта, созданный для промышленных работ."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/head.dmi'
 	icon_state = "hardsuit0-suns_mining"
@@ -263,7 +263,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/mining/suns
 	name = "SUNS industrial hardsuit"
-	desc = "An academic standard spacesuit built for industrial work and excavation."
+	desc = "Скафандр академического стандарта, созданный для промышленных работ и раскопок."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/suits.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/suits.dmi'
 	icon_state = "suns_miningsuit"
@@ -273,7 +273,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/captain/suns
 	name = "SUNS captain's hardsuit helmet"
-	desc = "An armored spaceproof helmet, the white glass on the side signifies a captain level rank."
+	desc = "Бронированный космический шлем, белое стекло сбоку означает звание капитана."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/head.dmi'
 	icon_state = "hardsuit0-suns_solgov"
@@ -282,7 +282,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/captain/suns
 	name = "SUNS captain's hardsuit"
-	desc = "A well decorated spaceworthy suit. The design was co-created by SolGov and SUNS academics."
+	desc = "Хорошо декорированный космический костюм. Дизайн был разработан совместно SolGov и учеными SUNS."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/suits.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/suits.dmi'
 	icon_state = "suns_commandsuit"
@@ -301,27 +301,27 @@
 
 /obj/item/clothing/suit/armor/vest/suns/pkarmor
 	name = "SUNS peacekeeper plating"
-	desc = "A standard issue set of plate assigned to peacekeepers, both durable and stylish."
+	desc = "Стандартный набор доспехов, предназначенный для миротворцев, прочный и стильный."
 	icon_state = "suns_pkarmor"
 
 /obj/item/clothing/suit/armor/vest/suns/hos
 	name = "gilded SUNS peacekeeper plating"
-	desc = "A set of plate assigned to peacekeepers, both durable and stylish. This one has a gold lining to indicate rank."
+	desc = "Комплект латных доспехов для миротворцев, одновременно прочный и стильный. Золотая отделка указывает на звание."
 	icon_state = "suns_lpkarmor"
 
 /obj/item/clothing/suit/armor/vest/suns/greatcoat
 	name = "SUNS peacekeeper greatcoat"
-	desc = "A funky armored coat worn by eccentric peacekeepers. Closing the coat is socially improper."
+	desc = "Броское бронированное пальто, которое носят эксцентричные миротворцы. Застёгивать его считается дурным тоном."
 	icon_state = "suns_greatcoat"
 
 /obj/item/clothing/suit/armor/vest/suns/captaincoat
 	name = "SUNS decorated academic coat"
-	desc = "An armored coat intended for SUNS captains on the frontier. Go forth, and spread the message of the academy."
+	desc = "Бронированное пальто для капитанов SUNS на фронтире. Вперёд, несите весть академии."
 	icon_state = "suns_captaincoat"
 
 /obj/item/clothing/suit/armor/vest/suns/xojacket
 	name = "SUNS academic staff coat"
-	desc = "A white coat used by SUNS academic staff. It designates the second in command on the ship."
+	desc = "Белый халат, используемый академическим персоналом SUNS. Он обозначает заместителя командира на корабле."
 	icon_state = "suns_xojacket"
 
 // //////////////////////////////////////////////////////// labcoats (modkit products)
@@ -336,19 +336,19 @@
 
 /obj/item/clothing/suit/toggle/labcoat/suns/doctorlabcoat
 	name = "SUNS doctor's labcoat"
-	desc = "A stylized white labcoat frequently worn by SUNS medical staff."
+	desc = "Стилизованный белый лабораторный халат, который часто носят медработники SUNS."
 	icon_state = "suns_doctorlabcoat"
 
 /obj/item/clothing/suit/toggle/labcoat/cmo/suns
 	name = "SUNS medical instructor coat"
-	desc = "A labcoat often worn by the more eccentric medical instructors."
+	desc = "Лабораторный халат, который часто носят наиболее эксцентричные медицинские инструкторы."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/suits.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/suits.dmi'
 	icon_state = "suns_cmocoat"
 
 /obj/item/clothing/head/hooded/winterhood/suns_labcoathood
 	name = "SUNS labcoat hood"
-	desc = "A hood to protect you from chemical spills."
+	desc = "Капюшон защитит вас от разливов химикатов."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/head.dmi'
 	icon_state = "suns_labcoathood"
@@ -356,7 +356,7 @@
 
 /obj/item/clothing/suit/hooded/suns_labcoat
 	name = "SUNS labcoat"
-	desc = "An academic labcoat designed to protect the wearer from chemical and non chemical spills."
+	desc = "Академический лабораторный халат, предназначенный для защиты пользователя от химических и нехимических разливов."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/suits.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/suits.dmi'
 	icon_state = "suns_labcoat"
@@ -393,7 +393,7 @@
 
 /obj/item/clothing/gloves/fingerless/suns
 	name = "SUNS stitched fingerless gloves"
-	desc = "These gloves offer style, purely and plainly."
+	desc = "Эти перчатки нужны исключительно для стиля, и ничего больше."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/hands.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/hands.dmi'
 	icon_state = "suns_glovesfingerless"
@@ -401,7 +401,7 @@
 
 /obj/item/clothing/gloves/color/black/suns
 	name = "SUNS captain's gloves"
-	desc = "Fancy black gloves for trusted SUNS members."
+	desc = "Необычные черные перчатки для доверенных членов SUNS."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/hands.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/hands.dmi'
 	icon_state = "suns_captaingloves"
@@ -409,7 +409,7 @@
 
 /obj/item/clothing/gloves/color/white/suns
 	name = "SUNS academic staff gloves"
-	desc = "White gloves that offer a good grip with writing utensils."
+	desc = "Белые перчатки, обеспечивающие хороший захват письменных принадлежностей."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/hands.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/hands.dmi'
 	icon_state = "suns_xogloves"
@@ -417,7 +417,7 @@
 
 /obj/item/clothing/gloves/color/yellow/suns
 	name = "SUNS insulated gloves"
-	desc = "Padded academic gloves that hopefully keep students out of the nurses office."
+	desc = "Академические перчатки с мягкой подкладкой, которые, мы надеемся, защитят студентов от посещения кабинета медсестры."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/hands.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/hands.dmi'
 	icon_state = "suns_insulated"
@@ -425,7 +425,7 @@
 
 /obj/item/clothing/gloves/color/latex/nitrile/suns
 	name = "SUNS white nitrile gloves"
-	desc = "Thick sterile white gloves that reach up to the elbows. The nanochips that transfer basic paramedic knowledge are disabled during finals week."
+	desc = "Толстые стерильные белые перчатки длиной до локтей. Наночипы, передающие базовые фельдшерские знания, отключаются на время итоговых экзаменов."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/hands.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/hands.dmi'
 	icon_state = "suns_latexgloves"
@@ -433,7 +433,7 @@
 
 /obj/item/clothing/gloves/color/latex/nitrile/hsc/suns
 	name = "SUNS white nitrile gloves"
-	desc = "Thick sterile white gloves that reach up to the elbows. The nanochips that transfer basic paramedic knowledge are disabled during finals week."
+	desc = "Толстые стерильные белые перчатки длиной до локтей. Наночипы, передающие базовые фельдшерские знания, отключаются на время итоговых экзаменов."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/hands.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/hands.dmi'
 	icon_state = "suns_latexgloves"
@@ -441,7 +441,7 @@
 
 /obj/item/clothing/gloves/tackler/dolphin/suns
 	name = "SUNS peacekeeper tackle gloves"
-	desc = "Sleek tackle gloves that allows the user to sail through the air. The main cause of accidents during finals week."
+	desc = "Изящные перчатки для захватов в прыжке, позволяющие лететь по воздуху. Главная причина несчастных случаев во время итоговых экзаменов."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/hands.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/hands.dmi'
 	icon_state = "suns_longglovesblack"
@@ -453,7 +453,7 @@
 
 /obj/item/clothing/glasses/science/suns
 	name = "SUNS eye mask science goggles"
-	desc = "A fancy looking mask to help against chemical spills. This one is fitted with an analyzer for scanning items and reagents."
+	desc = "Причудливая маска для защиты от разливов химических веществ. Оснащена анализатором для сканирования предметов и реагентов."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/eyes.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/eyes.dmi'
 	icon_state = "suns_sciencemask"
@@ -462,7 +462,7 @@
 
 /obj/item/clothing/glasses/hud/health/suns
 	name = "SUNS eye mask health scanner HUD"
-	desc = "A peculiar looking mask commonly seen at academic functions. This one has a health HUD lense in it."
+	desc = "Своеобразная маска, которую часто можно увидеть на мероприятиях академии. В неё встроена линза медицинского HUD."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/eyes.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/eyes.dmi'
 	icon_state = "suns_doctormask"
@@ -471,7 +471,7 @@
 
 /obj/item/clothing/glasses/hud/security/sunglasses/suns
 	name = "SUNS eye mask security HUD"
-	desc = "A peculiar looking mask commonly seen at academic functions. This one gives a heads-up display that scans the humanoids in view and provides accurate data about their ID status and security records."
+	desc = "Своеобразная маска, которую часто можно увидеть на мероприятиях академии. Встроенный HUD сканирует видимых гуманоидов и предоставляет точные данные об их удостоверениях личности и записях службы безопасности."
 	icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/obj/eyes.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/suns/icons/mob/eyes.dmi'
 	icon_state = "suns_pkmask"
@@ -482,151 +482,151 @@
 
 /obj/item/modkit/suns_evasuit_kit
 	name = "SUNS EVA suit Kit"
-	desc = "A modkit for making a civilian EVA suit into a SUNS EVA suit."
+	desc = "Модкомплект для превращения гражданского скафандра для выхода в открытый космос в аналогичный скафандр SUNS."
 	product = /obj/item/clothing/suit/space/eva/suns
 	fromitem = list(/obj/item/clothing/suit/space/eva)
 
 /obj/item/modkit/suns_evahelmet_kit
 	name = "SUNS EVA helmet Kit"
-	desc = "A modkit for making a civilian EVA helmet into a SUNS EVA helmet."
+	desc = "Модкомплект для превращения гражданского шлема EVA в шлем SUNS EVA."
 	product = /obj/item/clothing/head/helmet/space/eva/suns
 	fromitem = list(/obj/item/clothing/head/helmet/space/eva)
 
 /obj/item/modkit/suns_pkhardsuit_kit
 	name = "SUNS peacekeeper hardsuit Kit"
-	desc = "A modkit for making a security hardsuit into a SUNS peacekeeper hardsuit."
+	desc = "Модкит для превращения скафандра охраны в скафандр миротворца SUNS."
 	product = /obj/item/clothing/suit/space/hardsuit/security/suns
 	fromitem = list(/obj/item/clothing/suit/space/hardsuit/security)
 
 /obj/item/modkit/suns_mininghardsuit_kit
 	name = "SUNS industrial hardsuit Kit"
-	desc = "A modkit for making a mining hardsuit into a SUNS industrial hardsuit."
+	desc = "Модкит для превращения горнодобывающего скафандра в промышленный скафандр SUNS."
 	product = /obj/item/clothing/suit/space/hardsuit/mining/suns
 	fromitem = list(/obj/item/clothing/suit/space/hardsuit/mining)
 
 /obj/item/modkit/suns_captainhardsuit_kit
 	name = "SUNS captain's hardsuit Kit"
-	desc = "A modkit for making a captain's SWAT hardsuit into a SUNS captain's hardsuit."
+	desc = "Модкит для превращения капитанского скафандра SWAT в капитанский скафандр SUNS."
 	product = /obj/item/clothing/suit/space/hardsuit/captain/suns
 	fromitem = list(/obj/item/clothing/suit/space/hardsuit/captain)
 
 /obj/item/modkit/suns_visor_kit
 	name = "SUNS peacekeeper visor Kit"
-	desc = "A modkit for making a welding helmet into a SUNS peacekeeper visor."
+	desc = "Модкомплект для превращения сварочного шлема в забрало миротворца SUNS."
 	product = /obj/item/clothing/head/welding/suns_visor
 	fromitem = list(/obj/item/clothing/head/welding)
 
 /obj/item/modkit/suns_visor_hos_kit
 	name = "Gilded SUNS peacekeeper visor Kit"
-	desc = "A modkit for making a welding helmet into a gilded SUNS peacekeeper visor."
+	desc = "Модкомплект для превращения сварочной каски в позолоченное забрало миротворца SUNS."
 	product = /obj/item/clothing/head/welding/suns_visor/hos
 	fromitem = list(/obj/item/clothing/head/welding)
 
 /obj/item/modkit/suns_pkarmor_kit
 	name = "SUNS peacekeeper plating Kit"
-	desc = "A modkit for making an armor vest into SUNS peacekeeper plating."
+	desc = "Модкомплект для превращения бронежилета в латный доспех миротворца SUNS."
 	product = /obj/item/clothing/suit/armor/vest/suns/pkarmor
 	fromitem = list(/obj/item/clothing/suit/armor/vest, /obj/item/clothing/suit/armor/vest/alt, /obj/item/clothing/suit/armor/vest/peacekeeper)
 
 /obj/item/modkit/suns_pkarmor_hos_kit
 	name = "Gilded SUNS peacekeeper plating Kit"
-	desc = "A modkit for making an armor vest into gilded SUNS peacekeeper plating."
+	desc = "Модкомплект для превращения бронежилета в позолоченный латный доспех миротворца SUNS."
 	product = /obj/item/clothing/suit/armor/vest/suns/hos
 	fromitem = list(/obj/item/clothing/suit/armor/vest, /obj/item/clothing/suit/armor/vest/alt, /obj/item/clothing/suit/armor/vest/peacekeeper)
 
 /obj/item/modkit/suns_greatcoat_kit
 	name = "SUNS peacekeeper greatcoat Kit"
-	desc = "A modkit for making an armor vest into a SUNS peacekeeper greatcoat."
+	desc = "Модкомплект для превращения бронежилета в шинель миротворца SUNS."
 	product = /obj/item/clothing/suit/armor/vest/suns/greatcoat
 	fromitem = list(/obj/item/clothing/suit/armor/vest, /obj/item/clothing/suit/armor/vest/alt, /obj/item/clothing/suit/armor/vest/peacekeeper)
 
 /obj/item/modkit/suns_captaincoat_kit
 	name = "SUNS decorated academic coat Kit"
-	desc = "A modkit for making an armor vest into a SUNS decorated academic coat."
+	desc = "Модкомплект для превращения бронежилета в академическую куртку с декором SUNS."
 	product = /obj/item/clothing/suit/armor/vest/suns/captaincoat
 	fromitem = list(/obj/item/clothing/suit/armor/vest, /obj/item/clothing/suit/armor/vest/alt, /obj/item/clothing/suit/armor/vest/peacekeeper)
 
 /obj/item/modkit/suns_xojacket_kit
 	name = "SUNS academic staff coat Kit"
-	desc = "A modkit for making an armor vest into a SUNS academic staff coat."
+	desc = "Модкомплект для превращения бронежилета в пальто академического персонала SUNS."
 	product = /obj/item/clothing/suit/armor/vest/suns/xojacket
 	fromitem = list(/obj/item/clothing/suit/armor/vest, /obj/item/clothing/suit/armor/vest/alt, /obj/item/clothing/suit/armor/vest/peacekeeper)
 
 /obj/item/modkit/suns_doctorlabcoat_kit
 	name = "SUNS doctor's labcoat Kit"
-	desc = "A modkit for making a labcoat into a SUNS doctor's labcoat."
+	desc = "Модкит для превращения лабораторного халата в лабораторный халат врача SUNS."
 	product = /obj/item/clothing/suit/toggle/labcoat/suns/doctorlabcoat
 	fromitem = list(/obj/item/clothing/suit/toggle/labcoat)
 
 /obj/item/modkit/suns_cmolabcoat_kit
 	name = "SUNS medical instructor coat Kit"
-	desc = "A modkit for making a CMO labcoat into a SUNS medical instructor coat."
+	desc = "Комплект модификаций для превращения лабораторного халата главного врача в халат медицинского инструктора SUNS."
 	product = /obj/item/clothing/suit/toggle/labcoat/cmo/suns
 	fromitem = list(/obj/item/clothing/suit/toggle/labcoat/cmo)
 
 /obj/item/modkit/suns_hoodedlabcoat_kit
 	name = "SUNS hooded labcoat Kit"
-	desc = "A modkit for making a labcoat into a SUNS hooded labcoat."
+	desc = "Модкит для превращения лабораторного халата в лабораторный халат с капюшоном SUNS."
 	product = /obj/item/clothing/suit/hooded/suns_labcoat
 	fromitem = list(/obj/item/clothing/suit/toggle/labcoat, /obj/item/clothing/suit/toggle/labcoat/cmo)
 
 /obj/item/modkit/suns_fingerless_kit
 	name = "SUNS fingerless gloves Kit"
-	desc = "A modkit for making fingerless gloves into SUNS stitched fingerless gloves."
+	desc = "Модкит для превращения перчаток без пальцев в сшитые SUNS перчатки без пальцев."
 	product = /obj/item/clothing/gloves/fingerless/suns
 	fromitem = list(/obj/item/clothing/gloves/fingerless)
 
 /obj/item/modkit/suns_blackgloves_kit
 	name = "SUNS captain's gloves Kit"
-	desc = "A modkit for making black gloves into SUNS captain's gloves."
+	desc = "Модкомплект для превращения черных перчаток в капитанские перчатки SUNS."
 	product = /obj/item/clothing/gloves/color/black/suns
 	fromitem = list(/obj/item/clothing/gloves/color/black)
 
 /obj/item/modkit/suns_whitegloves_kit
 	name = "SUNS academic staff gloves Kit"
-	desc = "A modkit for making white gloves into SUNS academic staff gloves."
+	desc = "Модкомплект для превращения белых перчаток в перчатки академического персонала SUNS."
 	product = /obj/item/clothing/gloves/color/white/suns
 	fromitem = list(/obj/item/clothing/gloves/color/white)
 
 /obj/item/modkit/suns_insulated_kit
 	name = "SUNS insulated gloves Kit"
-	desc = "A modkit for making insulated gloves into SUNS insulated gloves."
+	desc = "Модкомплект для превращения изолирующих перчаток в изолирующие перчатки SUNS."
 	product = /obj/item/clothing/gloves/color/yellow/suns
 	fromitem = list(/obj/item/clothing/gloves/color/yellow)
 
 /obj/item/modkit/suns_nitrile_kit
 	name = "SUNS nitrile gloves Kit"
-	desc = "A modkit for making nitrile gloves into SUNS white nitrile gloves."
+	desc = "Модкомплект для превращения нитриловых перчаток в белые нитриловые перчатки SUNS."
 	product = /obj/item/clothing/gloves/color/latex/nitrile/suns
 	fromitem = list(/obj/item/clothing/gloves/color/latex/nitrile)
 
 /obj/item/modkit/suns_nitrile_hsc_kit
 	name = "SUNS HSC nitrile gloves Kit"
-	desc = "A modkit for making HSC nitrile gloves into SUNS white nitrile gloves."
+	desc = "Комплект модификаций для превращения нитриловых перчаток HSC в белые нитриловые перчатки SUNS."
 	product = /obj/item/clothing/gloves/color/latex/nitrile/hsc/suns
 	fromitem = list(/obj/item/clothing/gloves/color/latex/nitrile/hsc)
 
 /obj/item/modkit/suns_tackler_kit
 	name = "SUNS peacekeeper tackle gloves Kit"
-	desc = "A modkit for making dolphin tackle gloves into SUNS peacekeeper tackle gloves."
+	desc = "Модкомплект для превращения перчаток Dolphin для захватов в прыжке в аналогичные перчатки миротворцев SUNS."
 	product = /obj/item/clothing/gloves/tackler/dolphin/suns
 	fromitem = list(/obj/item/clothing/gloves/tackler/dolphin)
 
 /obj/item/modkit/suns_scienceglasses_kit
 	name = "SUNS eye mask science goggles Kit"
-	desc = "A modkit for making science goggles into a SUNS eye mask science goggles."
+	desc = "Модкомплект для превращения научных очков в научные очки с маской для глаз SUNS."
 	product = /obj/item/clothing/glasses/science/suns
 	fromitem = list(/obj/item/clothing/glasses/science)
 
 /obj/item/modkit/suns_healthglasses_kit
 	name = "SUNS eye mask health scanner HUD Kit"
-	desc = "A modkit for making health scanner HUD glasses into a SUNS eye mask health scanner HUD."
+	desc = "Модкит для превращения очков с медицинским HUD в маску для глаз SUNS с медицинским HUD."
 	product = /obj/item/clothing/glasses/hud/health/suns
 	fromitem = list(/obj/item/clothing/glasses/hud/health)
 
 /obj/item/modkit/suns_securityglasses_kit
 	name = "SUNS eye mask security HUD Kit"
-	desc = "A modkit for making security HUD sunglasses into a SUNS eye mask security HUD."
+	desc = "Модкит для превращения солнцезащитных очков с охранным HUD в маску для глаз SUNS с охранным HUD."
 	product = /obj/item/clothing/glasses/hud/security/sunglasses/suns
 	fromitem = list(/obj/item/clothing/glasses/hud/security/sunglasses)
 
@@ -634,7 +634,7 @@
 
 /obj/item/storage/box/suns_kit
 	name = "SUNS kit"
-	desc = "Military box that contains a full kit of SUNS conversion kits."
+	desc = "Военная коробка, содержащая полный набор комплектов для переоборудования SUNS."
 	icon_state = "ammobox"
 
 /obj/item/storage/box/suns_kit/PopulateContents()

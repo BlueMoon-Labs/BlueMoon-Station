@@ -341,7 +341,7 @@
 
 /obj/item/modular_computer/pda/curator
 	name = "curator PDA"
-	desc = "A small experimental microcomputer."
+	desc = "Небольшой экспериментальный микрокомпьютер."
 	icon = 'icons/obj/devices/modular_pda.dmi'
 	icon_state = "pda-library"
 	inserted_item = /obj/item/pen/fountain

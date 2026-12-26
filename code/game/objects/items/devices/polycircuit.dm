@@ -1,6 +1,6 @@
 /obj/item/stack/circuit_stack
 	name = "polycircuit aggregate"
-	desc = "A dense, overdesigned cluster of electronics which attempted to function as a multipurpose circuit electronic. Circuits can be removed from it... if you don't bleed out in the process."
+	desc = "Плотное, переусложнённое скопление электроники, которое пыталось стать многоцелевой электронной схемой. Из него можно извлечь платы... если при этом вы не истечёте кровью."
 	icon_state = "circuit_mess"
 	item_state = "rods"
 	w_class = WEIGHT_CLASS_TINY

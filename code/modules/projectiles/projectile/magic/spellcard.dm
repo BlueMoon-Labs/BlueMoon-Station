@@ -1,6 +1,6 @@
 /obj/item/projectile/spellcard
 	name = "enchanted card"
-	desc = "A piece of paper enchanted to give it extreme durability and stiffness, along with a very hot burn to anyone unfortunate enough to get hit by a charged one."
+	desc = "Лист бумаги, зачарованный для придания исключительной прочности и жёсткости. В заряженном виде сильно обжигает любого, кому не повезёт попасть под удар."
 	icon_state = "spellcard"
 	damage_type = BURN
 	damage = 2
@@ -8,7 +8,7 @@
 /obj/item/projectile/magic/spellcard/book
 	nodamage = FALSE
 	name = "enchanted page"
-	desc = "A piece of paper enchanted to give it extreme durability and stiffness, along with a very hot burn to anyone unfortunate enough to get hit by a charged one."
+	desc = "Лист бумаги, зачарованный для придания исключительной прочности и жёсткости. В заряженном виде сильно обжигает любого, кому не повезёт попасть под удар."
 	icon_state = "spellcard"
 	damage_type = BURN
 	damage = 12

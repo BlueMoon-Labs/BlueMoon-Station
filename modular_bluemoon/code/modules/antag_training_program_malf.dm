@@ -71,7 +71,7 @@
 	for(var/datum/action/innate/ai/power in core.actions)
 		if(initial(power.uses) && power.uses < initial(power.uses))
 			power.uses = initial(power.uses)
-			power.desc = "[initial(power.desc)] It has [power.uses] use\s remaining."
+			power.desc = "[initial(power.desc)] Осталось применений: [power.uses]."
 			power.UpdateButtons()
 	to_chat(core, span_notice("Модули перезаряжены, задержка снята."))
 

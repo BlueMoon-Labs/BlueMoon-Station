@@ -1,7 +1,7 @@
 //Pet Capsule
 /obj/item/pet_capsule
 	name = "pet capsule"
-	desc = "A bluespace capsule used to store pets of the more... dangerous variety"
+	desc = "Капсула блюспейс, используемая для хранения домашних животных более... опасной разновидности."
 	icon = 'modular_splurt/icons/obj/pet_capsule.dmi'
 	icon_state = "pet_capsule_closed"
 	w_class = WEIGHT_CLASS_TINY
@@ -18,7 +18,7 @@
 
 /obj/item/pet_capsule/alpha_capsule
 	name = "alpha pet capsule"
-	desc = "A bluespace capsule used to store pets of the more... dangerous variety. This one seems to have a tighter lock than usual!"
+	desc = "Капсула блюспейс, используемая для хранения домашних животных более... опасной разновидности. Кажется, этот замок крепче, чем обычно!"
 	icon = 'modular_splurt/icons/obj/pet_capsule.dmi'
 	icon_state = "alpha_pet_capsule_closed"
 	open_state = "alpha_pet_capsule_opened"

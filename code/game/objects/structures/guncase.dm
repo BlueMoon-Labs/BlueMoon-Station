@@ -1,7 +1,7 @@
 //GUNCASES//
 /obj/structure/guncase
 	name = "gun locker"
-	desc = "A locker that holds guns."
+	desc = "Шкафчик, в котором хранится оружие."
 	icon = 'icons/obj/closet.dmi'
 	icon_state = "shotguncase"
 	anchored = FALSE
@@ -99,13 +99,13 @@
 
 /obj/structure/guncase/shotgun
 	name = "shotgun locker"
-	desc = "A locker that holds shotguns."
+	desc = "Шкафчик, в котором хранятся дробовики."
 	case_type = "shotgun"
 	gun_category = /obj/item/gun/ballistic/shotgun
 
 /obj/structure/guncase/ecase
 	name = "energy gun locker"
-	desc = "A locker that holds energy guns."
+	desc = "Шкафчик, в котором хранятся энергетические пушки."
 	icon_state = "ecase"
 	case_type = "egun"
 	gun_category = /obj/item/gun/energy/e_gun

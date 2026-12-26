@@ -5,7 +5,7 @@
  */
 /obj/item/circuit_component/pull
 	display_name = "Start Pulling"
-	desc = "A component that can force the shell to pull entities. Only works for drone shells."
+	desc = "Компонент, позволяющий оболочке тащить объекты. Работает только с оболочками дронов."
 
 	/// Frequency input
 	var/datum/port/input/target

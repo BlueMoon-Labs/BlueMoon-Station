@@ -144,12 +144,12 @@
 
 /obj/item/choice_beacon/vehicle/misc_mech
 	name = "Mech Beacon"
-	desc = "To summon your own steel titan."
+	desc = "Чтобы призвать своего стального титана."
 	group_path = /obj/item/choice_beacon/vehicle/misc_mech
 
 /obj/item/choice_beacon/vehicle/misc_mech/ert
 	name = "ERT Mech Beacon"
-	desc = "To summon your own steel titan."
+	desc = "Чтобы призвать своего стального титана."
 	vehicle_list = list(
 		"Marauder" = /obj/vehicle/sealed/mecha/combat/marauder/loaded,
 		"Seraph" = /obj/vehicle/sealed/mecha/combat/marauder/seraph
@@ -157,7 +157,7 @@
 
 /obj/item/choice_beacon/vehicle/misc_mech/nri
 	name = "NRI Mech Beacon"
-	desc = "To summon your own steel titan. For the Emperor!"
+	desc = "Чтобы призвать своего стального титана. За Императора!"
 	vehicle_list = list(
 		"TU-802 Solntsepyok" = /obj/vehicle/sealed/mecha/combat/durand/tu802,
 		"Savannah-Ivanov" = /obj/vehicle/sealed/mecha/combat/savannah_ivanov/loaded
@@ -165,7 +165,7 @@
 
 /obj/item/choice_beacon/vehicle/misc_mech/sol
 	name = "SolFed Mech Beacon"
-	desc = "Feel the power of the tesla. Glory to the Humanity!"
+	desc = "Почувствуйте мощь Теслы. Слава Человечеству!"
 	vehicle_list = list(
 		"ZEUS" = /obj/vehicle/sealed/mecha/combat/durand/zeus
 	)

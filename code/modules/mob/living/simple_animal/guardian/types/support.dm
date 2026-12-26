@@ -66,7 +66,7 @@
 /mob/living/simple_animal/hostile/guardian/healer/verb/Beacon()
 	set name = "Place Bluespace Beacon"
 	set category = "Guardian"
-	set desc = "Mark a floor as your beacon point, allowing you to warp targets to it. Your beacon will not work at extreme distances."
+	set desc = "Отметьте пол как точку маяка, что позволит вам телепортировать к нему цели. Ваш маяк не будет работать на больших расстояниях."
 
 	if(beacon_cooldown >= world.time)
 		to_chat(src, "<span class='danger'><B>Your power is on cooldown. You must wait five minutes between placing beacons.</span></B>")
@@ -89,7 +89,7 @@
 /obj/structure/receiving_pad
 	name = "bluespace receiving pad"
 	icon = 'icons/turf/floors.dmi'
-	desc = "A receiving zone for bluespace teleportations."
+	desc = "Приёмная зона для блюспейс телепортаций."
 	icon_state = "light_on-w"
 	light_range = MINIMUM_USEFUL_LIGHT_RANGE
 	density = FALSE

@@ -1,6 +1,6 @@
 /datum/design/m10mm/fire
 	name = "pistol magazine (10mm incendiary)"
-	desc = "A gun magazine. Loaded with rounds which ignite the target.."
+	desc = "Оружейный магазин. Заряжен патронами, которые поджигают цель.."
 	id = "10mminc"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plasma = 5000, /datum/material/iron = 7500)
@@ -10,7 +10,7 @@
 
 /datum/design/m10mm
 	name = "pistol magazine (10mm)"
-	desc = "A gun magazine."
+	desc = "Оружейный магазин."
 	id = "10mm"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 6000)
@@ -21,7 +21,7 @@
 
 /datum/design/m10mm/hp
 	name = "pistol magazine (10mm HP)"
-	desc = "A gun magazine. Loaded with hollow-point rounds, extremely effective against unarmored targets, but nearly useless against protective clothing."
+	desc = "Оружейный магазин. Заряжен патронами с экспансивными пулями, чрезвычайно эффективными против небронированных целей, но почти бесполезными против защитной одежды."
 	id = "10mmhp"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 7500, /datum/material/glass = 5000)
@@ -31,7 +31,7 @@
 
 /datum/design/m10mm/ap
 	name = "pistol magazine (10mm AP)"
-	desc = "A gun magazine. Loaded with rounds which penetrate armour, but are less effective against normal targets."
+	desc = "Оружейный магазин. Заряжен патронами, которые пробивают броню, но менее эффективны против обычных целей."
 	id = "10mmap"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 7500, /datum/material/titanium = 6500)
@@ -41,7 +41,7 @@
 
 /datum/design/bolt_clip
 	name = "Surplus Rifle Clip"
-	desc = "A stripper clip used to quickly load bolt action rifles. Contains 5 rounds."
+	desc = "Обойма для быстрого заряжания винтовок с продольно-скользящим затвором. Содержит 5 патронов."
 	id = "bolt_clip"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 8000)
@@ -60,7 +60,7 @@
 
 /datum/design/pistolm9mm
 	name = "pistol magazine (9mm)"
-	desc = "A gun magazine."
+	desc = "Оружейный магазин."
 	id = "pistolm9mm"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 7500)
@@ -102,7 +102,7 @@
 
 /datum/design/m10apbox
 	name = "ammo box (10mm Armour Piercing)"
-	desc = "A box of ammo containing 20 rounds designed to penetrate armor, at the cost of raw damage."
+	desc = "Коробка с 20 патронами, пробивающими броню ценой сниженного прямого урона."
 	id = "m10apbox"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 30000, /datum/material/titanium = 6000)
@@ -112,7 +112,7 @@
 
 /datum/design/m10firebox
 	name = "ammo box (10mm Incendiary)"
-	desc = "A box of ammo containing 20 rounds designed to set people ablaze, at the cost of raw damage."
+	desc = "Коробка с 20 патронами, поджигающими людей ценой сниженного прямого урона."
 	id = "m10firebox"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 30000, /datum/material/plasma = 6000)
@@ -122,7 +122,7 @@
 
 /datum/design/m10hpbox
 	name = "ammo box (10mm Hollowpoint)"
-	desc = "A box of ammo containing 20 rounds designed to tear through unarmored opponents, while being completely ineffective against armor."
+	desc = "Коробка с 20 патронами, разрывающими небронированных противников, но совершенно неэффективными против брони."
 	id = "m10hpbox"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 30000, /datum/material/glass = 6000)

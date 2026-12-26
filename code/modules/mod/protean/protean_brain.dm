@@ -3,7 +3,7 @@
 
 /obj/item/organ/brain/protean
 	name = "protean core"
-	desc = "An advanced positronic brain, typically found in the core of a protean."
+	desc = "Усовершенствованный позитронный мозг, обычно находящийся в ядре протеана."
 	icon = PROTEAN_ORGAN_SPRITE
 	icon_state = "posi1"
 	zone = BODY_ZONE_CHEST

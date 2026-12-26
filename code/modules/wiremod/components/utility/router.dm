@@ -5,7 +5,7 @@
  */
 /obj/item/circuit_component/router
 	display_name = "Router"
-	desc = "Copies the input chosen by \"Input Selector\" to the output chosen by \"Output Selector\"."
+	desc = "Копирует вход, выбранный \"Input Selector\", на выход, выбранный \"Output Selector\"."
 	circuit_flags = CIRCUIT_FLAG_INPUT_SIGNAL|CIRCUIT_FLAG_OUTPUT_SIGNAL
 
 	var/datum/port/input/option/router_options
@@ -78,5 +78,5 @@
 
 /obj/item/circuit_component/router/multiplexer
 	display_name = "Multiplexer"
-	desc = "Copies the input chosen by \"Input Selector\" to the output."
+	desc = "Копирует вход, выбранный \"Input Selector\", на выход."
 	output_port_amount = 1

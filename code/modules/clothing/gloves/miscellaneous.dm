@@ -1,6 +1,6 @@
 /obj/item/clothing/gloves/fingerless
 	name = "fingerless gloves"
-	desc = "Plain black gloves without fingertips for the hard working."
+	desc = "Обычные черные перчатки без кончиков пальцев для тяжелой работы."
 	icon_state = "fingerless"
 	item_state = "fingerless"
 	transfer_prints = TRUE
@@ -15,7 +15,7 @@
 
 /obj/item/clothing/gloves/fingerless/pugilist
 	name = "armwraps"
-	desc = "A series of armwraps. Makes you pretty keen to start punching people."
+	desc = "Обмотки для рук. Так и хочется начать бить людей."
 	icon_state = "armwraps"
 	item_state = "armwraps"
 	body_parts_covered = ARMS
@@ -95,7 +95,7 @@
 
 /obj/item/clothing/gloves/fingerless/pugilist/chaplain
 	name = "armwraps of unyielding resolve"
-	desc = "A series of armwraps, soaked in holy water. Makes you pretty keen to smite evil magic users."
+	desc = "Обмотки для рук, пропитанные святой водой. Так и хочется покарать злых колдунов."
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	enhancement = 2 //It is not magic that makes you punch harder, but force of will. Trust me.
 	// Чужая магия не проходит, свои молитвы священник читает.
@@ -108,13 +108,13 @@
 
 /obj/item/clothing/gloves/fingerless/pugilist/magic
 	name = "Armwraps of Mighty Fists"
-	desc = "A series of armwraps. Makes you pretty keen to go adventuring and punch dragons."
+	desc = "Обмотки для рук. Так и хочется отправиться на поиски приключений и надавать драконам тумаков."
 	resistance_flags = FIRE_PROOF | ACID_PROOF //magic items are harder to damage with energy this is a dnd joke okay?
 	enhancement = 1 //They're +1!
 
 /obj/item/clothing/gloves/fingerless/pugilist/hungryghost
 	name = "armwraps of the hungry ghost"
-	desc = "A series of blackened, bloodstained armwraps stitched with strange geometric symbols. Makes you pretty keen to commit horrible acts against the living through bloody carnage."
+	desc = "Почерневшие окровавленные обмотки для рук, вышитые странными геометрическими символами. Так и хочется учинить кровавую бойню и творить ужасные вещи с живыми."
 	icon_state = "narsiearmwraps"
 	item_state = "narsiearmwraps"
 	resistance_flags = FIRE_PROOF | ACID_PROOF
@@ -124,7 +124,7 @@
 
 /obj/item/clothing/gloves/fingerless/pugilist/brassmountain
 	name = "armbands of the brass mountain"
-	desc = "A series of scolding hot brass armbands. Makes you pretty keen to bring the light to the unenlightened through unmitigated violence."
+	desc = "Обжигающе горячие латунные наручи. Так и хочется нести свет непросвещённым посредством безудержного насилия."
 	icon_state = "ratvararmwraps"
 	item_state = "ratvararmwraps"
 	resistance_flags = FIRE_PROOF | ACID_PROOF
@@ -134,7 +134,7 @@
 
 /obj/item/clothing/gloves/fingerless/pugilist/rapid
 	name = "Bands of the North Star"
-	desc = "The armbands of a deadly martial artist. Makes you pretty keen to put an end to evil in an extremely violent manner."
+	desc = "Нарукавные повязки смертоносного мастера боевых искусств. Пробуждают острое желание покончить со злом крайне жестоким способом."
 	icon_state = "rapid"
 	item_state = "rapid"
 	enhancement = 10 //omae wa mou shindeiru
@@ -164,7 +164,7 @@
 
 /obj/item/clothing/gloves/fingerless/pugilist/hug
 	name = "Hugs of the North Star"
-	desc = "The armbands of a humble friend. Makes you pretty keen to go let everyone know how much you appreciate them!"
+	desc = "Повязки скромного друга. Вам очень хочется пойти, чтобы все знали, как сильно вы их цените!"
 	icon_state = "rapid"
 	item_state = "rapid"
 	enhancement = 0
@@ -187,7 +187,7 @@
 
 /obj/item/clothing/gloves/fingerless/ablative
 	name = "ablative armwraps"
-	desc = "Armwraps made out of a highly durable, reflective metal. Has the side effect of absorbing shocks."
+	desc = "Обмотки для рук из очень прочного отражающего металла. Заодно защищают от ударов током."
 	siemens_coefficient = 0
 	icon_state = "ablative_armwraps"
 	item_state = "ablative_armwraps"
@@ -248,7 +248,7 @@
 
 /obj/item/clothing/gloves/fingerless/pugilist/mauler
 	name = "mauler gauntlets"
-	desc = "Plastitanium gauntlets coated in a thick nano-weave carbon material and implanted with nanite injectors that boost the wielder's strength six-fold."
+	desc = "Пластитановые рукавицы, покрытые толстым углеродным нанотканым материалом и оснащённые встроенными нанитовыми инжекторами, которые увеличивают силу владельца в шесть раз."
 	icon_state = "mauler_gauntlets"
 	item_state = "mauler_gauntlets"
 	transfer_prints = FALSE
@@ -330,7 +330,7 @@
 
 /obj/item/clothing/gloves/botanic_leather
 	name = "botanist's leather gloves"
-	desc = "These leather gloves protect against thorns, barbs, prickles, spikes and other harmful objects of floral origin.  They're also quite warm."
+	desc = "Эти кожаные перчатки защищают от шипов, зазубрин, колючек, шипов и других вредных предметов растительного происхождения.  Они также довольно теплые."
 	icon_state = "leather"
 	item_state = "ggloves"
 	permeability_coefficient = 0.9
@@ -344,7 +344,7 @@
 
 /obj/item/clothing/gloves/combat
 	name = "combat gloves"
-	desc = "These tactical gloves are fireproof and shock resistant."
+	desc = "Эти тактические перчатки огнестойкие и защищают от ударов током."
 	icon_state = "combat"
 	item_state = "blackgloves"
 	siemens_coefficient = 0
@@ -360,13 +360,13 @@
 
 /obj/item/clothing/gloves/combat/centcom
 	name = "CentCom gloves"
-	desc = "Exotic green gloves, with a nice gold trim, a emerald anti-shock coating, and an integrated thermal barrier. Swanky. Given to CentCom Commanders."
+	desc = "Экзотические зелёные перчатки с красивой золотой отделкой, изумрудным диэлектрическим покрытием и встроенным термобарьером. Шикарно. Вручаются командирам ЦентКома."
 	icon_state = "centcom"
 	item_state = "centcom"
 
 /obj/item/clothing/gloves/bracer
 	name = "bone bracers"
-	desc = "For when you're expecting to get slapped on the wrist. Offers modest protection to your arms."
+	desc = "Для тех случаев, когда ожидаешь, что тебя ударят по запястью. Обеспечивает скромную защиту ваших рук."
 	icon_state = "bracers"
 	item_state = "bracers"
 	transfer_prints = TRUE
@@ -381,7 +381,7 @@
 
 /obj/item/clothing/gloves/thief
 	name = "black gloves"
-	desc = "Gloves made with completely frictionless, insulated cloth, easier to steal from people with."
+	desc = "Перчатки из совершенно скользкой диэлектрической ткани, с которыми легче обкрадывать людей."
 	icon_state = "thief"
 	item_state = "sprayon"
 	siemens_coefficient = 0
@@ -393,7 +393,7 @@
 
 /obj/item/clothing/gloves/evening
 	name = "evening gloves"
-	desc = "Thin, pretty gloves intended for use in regal feminine attire. A tag on the hem claims they were 'maid' in Space China, these were probably intended for use in some maid fetish."
+	desc = "Тонкие красивые перчатки для царственного женского наряда. На бирке у края вместо «сделано в Космическом Китае» написано «сделано горничной в Космическом Китае». Вероятно, они предназначались для любителей фетиша горничных."
 	icon_state = "evening"
 	item_state = "evening"
 	transfer_prints = TRUE
@@ -405,13 +405,13 @@
 
 /obj/item/clothing/gloves/evening/black
 	name = "midnight gloves"
-	desc = "Thin, pretty gloves intended for use in sexy feminine attire. A tag on the hem claims they pair great with black stockings."
+	desc = "Тонкие красивые перчатки, предназначенные для использования в сексуальном женственном наряде. На бирке на подоле указано, что они отлично сочетаются с черными чулками."
 	icon_state = "eveningblack"
 	item_state = "eveningblack"
 
 /obj/item/clothing/gloves/polymaid
 	name = "polychromic maid gloves"
-	desc = "Colourable maid gloves!"
+	desc = "Перчатки горничной с настраиваемым цветом!"
 	icon_state = "maid_arms"
 	unique_reskin = list(
 		"Purple" = list("icon_state" = "maid_arms_p")

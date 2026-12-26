@@ -294,7 +294,7 @@ GLOBAL_VAR_INIT(all_autodrobe_items, (autodrobe_costumes_items +\
 
 /obj/machinery/vending/autodrobe
 	name = "\improper AutoDrobe"
-	desc = "A vending machine for costumes."
+	desc = "Автомат по продаже костюмов."
 	icon_state = "theater"
 	icon_deny = "theater-deny"
 	req_access = list(ACCESS_THEATRE)
@@ -360,7 +360,7 @@ GLOBAL_VAR_INIT(all_autodrobe_items, (autodrobe_costumes_items +\
 	return (I.type in products)
 
 /obj/machinery/vending/autodrobe/all_access
-	desc = "A vending machine for costumes. This model appears to have no access restrictions."
+	desc = "Автомат по продаже костюмов. Эта модель, похоже, не имеет ограничений доступа."
 	req_access = null
 
 /obj/item/vending_refill/autodrobe

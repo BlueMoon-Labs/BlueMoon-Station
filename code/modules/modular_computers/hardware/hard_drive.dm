@@ -1,6 +1,6 @@
 /obj/item/computer_hardware/hard_drive
 	name = "hard disk drive"
-	desc = "A small HDD, for use in basic computers where power efficiency is desired."
+	desc = "Небольшой жесткий диск для использования в обычных компьютерах, где требуется энергоэффективность."
 	power_usage = 25
 	icon_state = "harddisk_mini"
 	critical = 1
@@ -127,7 +127,7 @@
 
 /obj/item/computer_hardware/hard_drive/advanced
 	name = "advanced hard disk drive"
-	desc = "A hybrid HDD, for use in higher grade computers where balance between power efficiency and capacity is desired."
+	desc = "Гибридный жесткий диск для использования в компьютерах более высокого класса, где желателен баланс между энергоэффективностью и емкостью."
 	max_capacity = 256
 	power_usage = 50 // Hybrid, medium capacity and medium power storage
 	icon_state = "harddisk_mini"
@@ -135,7 +135,7 @@
 
 /obj/item/computer_hardware/hard_drive/super
 	name = "super hard disk drive"
-	desc = "A high capacity HDD, for use in cluster storage solutions where capacity is more important than power efficiency."
+	desc = "Жесткий диск большой емкости для использования в кластерных решениях хранения данных, где емкость важнее энергоэффективности."
 	max_capacity = 512
 	power_usage = 100 // High-capacity but uses lots of power, shortening battery life. Best used with APC link.
 	icon_state = "harddisk_mini"
@@ -143,7 +143,7 @@
 
 /obj/item/computer_hardware/hard_drive/cluster
 	name = "cluster hard disk drive"
-	desc = "A large storage cluster consisting of multiple HDDs for usage in dedicated storage systems."
+	desc = "Большой кластер хранения данных, состоящий из нескольких жестких дисков для использования в выделенных системах хранения."
 	power_usage = 500
 	max_capacity = 2048
 	icon_state = "harddisk"
@@ -152,7 +152,7 @@
 // For tablets, etc. - highly power efficient.
 /obj/item/computer_hardware/hard_drive/small
 	name = "solid state drive"
-	desc = "An efficient SSD for portable devices."
+	desc = "Эффективный SSD для портативных устройств."
 	power_usage = 10
 	max_capacity = 64
 	icon_state = "ssd_mini"
@@ -176,7 +176,7 @@
 
 // Syndicate variant - very slight better
 /obj/item/computer_hardware/hard_drive/small/syndicate
-	desc = "An efficient SSD for portable devices developed by a rival organisation."
+	desc = "Эффективный твердотельный накопитель для портативных устройств, разработанный конкурирующей организацией."
 	power_usage = 8
 	max_capacity = 70
 	var/datum/antagonist/traitor/traitor_data // Syndicate hard drive has the user's data baked directly into it on creation
@@ -194,7 +194,7 @@
 
 /obj/item/computer_hardware/hard_drive/micro
 	name = "micro solid state drive"
-	desc = "A highly efficient SSD chip for portable devices."
+	desc = "Высокоэффективный SSD-чип для портативных устройств."
 	power_usage = 2
 	max_capacity = 32
 	icon_state = "ssd_micro"

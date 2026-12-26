@@ -1,6 +1,6 @@
 /obj/item/clothing/head/HoS/pmc_leader_beret
 	name = "PMC beret"
-	desc = "The pinacle of fashion for any aspiring mercenary leader. Designed to protect the head from light impacts."
+	desc = "Вершина моды для любого начинающего лидера наемников. Предназначен для защиты головы от легких ударов."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	icon_state = "officer_hat"
@@ -8,7 +8,7 @@
 
 /obj/item/clothing/head/HoS/pmc_leader_cap
 	name = "armored admiral cap"
-	desc = "A sturdy admiral's cap. More protective than it seems. Please don't ditch this for a helmet like a punk."
+	desc = "Прочная адмиральская фуражка. Защищает лучше, чем кажется. Пожалуйста, не меняйте её на шлем, как какой-нибудь сопляк."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	icon_state = "officercap"
@@ -16,7 +16,7 @@
 
 /obj/item/clothing/head/HoS/inkvd
 	name = "inquisitor hat"
-	desc = "Black cap with a cross. It seems inexplicably familiar to you."
+	desc = "Черная шапка с крестом. Вам это кажется необъяснимо знакомым."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	icon_state = "inqhat"
@@ -26,7 +26,7 @@
 	//centcom//
 /obj/item/clothing/head/helmet/space/plasmaman/captain/centcom
 	name = "central command plasma envirosuit helmet"
-	desc = "A green and gold envirohelm designed for the CentCom interns, nonetheless. Made of superior materials to protect them from the station hazards and more."
+	desc = "Зелёно-золотой гермошлем, предназначенный, как ни странно, для стажёров ЦентКома. Изготовлен из превосходных материалов для защиты от опасностей станции и не только."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	icon_state = "centcom_envirohelm"
@@ -35,7 +35,7 @@
 //InteQ
 /obj/item/clothing/head/HoS/inteq_honorable_vanguard
 	name = "honorable vanguard beret"
-	desc = "The pinacle of fashion for any aspiring mercenary leader. Designed to protect the head from light impacts."
+	desc = "Вершина моды для любого начинающего лидера наемников. Предназначен для защиты головы от легких ударов."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	icon_state = "inteq_honorable_beret"
@@ -43,7 +43,7 @@
 
 /obj/item/clothing/head/HoS/inteq_vanguard
 	name = "vanguard beret"
-	desc = "The pinacle of fashion for any aspiring mercenary leader. Designed to protect the head from light impacts."
+	desc = "Вершина моды для любого начинающего лидера наемников. Предназначен для защиты головы от легких ударов."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	icon_state = "inteq_beret"
@@ -51,7 +51,7 @@
 
 /obj/item/clothing/head/HoS/inteq_cap
 	name = "vanguard cap"
-	desc = "The pinacle of fashion for any aspiring mercenary leader. Designed to protect the head from light impacts."
+	desc = "Вершина моды для любого начинающего лидера наемников. Предназначен для защиты головы от легких ударов."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	icon_state = "inteq_peaked"
@@ -59,7 +59,7 @@
 
 /obj/item/clothing/head/soft/inteq
 	name = "InteQ softcap"
-	desc = "Brown cap with a badge."
+	desc = "Коричневая кепка со значком."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	icon_state = "inteqsoft"
@@ -68,7 +68,7 @@
 
 /obj/item/clothing/head/soft/inteq_med
 	name = "InteQ medic's softcap"
-	desc = "White cap with a badge."
+	desc = "Белая кепка со значком."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	icon_state = "inteqmedsoft"
@@ -77,7 +77,7 @@
 
 /obj/item/clothing/head/helmet/swat/inteq
 	name = "InteQ SWAT helmet"
-	desc = "Black helmet with visor."
+	desc = "Чёрный шлем с забралом."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	icon_state = "inteq_swat"
@@ -86,7 +86,7 @@
 
 /obj/item/clothing/head/helmet/inteq
 	name = "InteQ helmet"
-	desc = "Black helmet with visor. (You can attach a flashlight to it)."
+	desc = "Чёрный шлем с забралом. (К нему можно прикрепить фонарик)."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	icon_state = "inteq_helmet"
@@ -95,7 +95,7 @@
 
 /obj/item/clothing/head/maid/syndicate/inteq
 	name = "InteQ maid headband"
-	desc = "Battle maids, Holy Fuck."
+	desc = "Боевые горничные, черт возьми."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/head.dmi'
 	icon_state = "inteqheadband"
@@ -103,6 +103,6 @@
 
 /obj/item/clothing/head/maid/syndicate/inteq/white
 	name = "white maid headband"
-	desc = "Battle maids, Holy Fuck."
+	desc = "Боевые горничные, черт возьми."
 	icon_state = "maid_headband"
 	item_state = "maid_headband"

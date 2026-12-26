@@ -2,7 +2,7 @@
 /mob/living/simple_animal/pet/dog/corgi/puppy/slime
 	name = "\improper slime corgi puppy"
 	real_name = "slime corgi puppy"
-	desc = "An unbearably cute pink slime corgi puppy."
+	desc = "Невыносимо милый щенок розового слайм-корги."
 	icon_state = "slime_puppy"
 	icon_living = "slime_puppy"
 	icon_dead = "slime_puppy_dead"

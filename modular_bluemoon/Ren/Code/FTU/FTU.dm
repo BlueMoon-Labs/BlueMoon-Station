@@ -1,6 +1,6 @@
 /obj/effect/mob_spawn/human/ftu_crew
 	name = "Trade ship worker"
-	desc = "A cryo-sleep cell made with unknown materials."
+	desc = "Криокамера для сна, сделанная из неизвестных материалов."
 	anchored = TRUE
 	density = FALSE
 	job_description = "FTU worker"
@@ -129,7 +129,7 @@
 
 /obj/machinery/computer/shuttle/ftu_tradeship
 	name = "Iron Turtle Control"
-	desc = "Used to control the Iron Turtle."
+	desc = "Используется для управления Железной Черепахой."
 	icon_keyboard = "inteq_key"
 	icon_screen = "inteqshuttle"
 	light_color = LIGHT_COLOR_ORANGE
@@ -143,7 +143,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/ftu_tradeship
 	name = "Iron Turtle Computer"
-	desc = "The Navigation console for the Iron Turtle."
+	desc = "Навигационная консоль для Железной Черепахи."
 	icon_keyboard = "inteq_key"
 	icon_screen = "inteqshuttle"
 	light_color = LIGHT_COLOR_ORANGE

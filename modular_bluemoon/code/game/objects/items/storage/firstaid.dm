@@ -1,7 +1,7 @@
 //ifak base nahui
 /obj/item/storage/ifak
 	name = "\improper Security First-Aid Kit"
-	desc = "Individual first-aid trauma kit, containing essential life-saving remedy. Designated to soldiers and security officers."
+	desc = "Индивидуальная травматологическая аптечка с жизненно необходимыми средствами первой помощи. Предназначена для солдат и сотрудников службы безопасности."
 	icon_state = "ifak"
 	item_state = "ifak"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
@@ -34,7 +34,7 @@
 
 /obj/item/storage/pill_bottle/spermatex
 	name = "Spermatex Pills"
-	desc = "Made by Fermichem - the bottle show white drip crossed out with a red cross. It is not a means of contraception!"
+	desc = "Сделано Fermichem: на бутылке изображена белая капля, перечеркнутая красным крестом. Это не средство контрацепции!"
 
 /obj/item/storage/pill_bottle/spermatex/PopulateContents()
 	for(var/i in 1 to 10)

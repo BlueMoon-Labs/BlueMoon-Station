@@ -6,7 +6,7 @@
 
 /obj/vehicle/sealed/vectorcraft
 	name = "all-terrain hovercraft"
-	desc = "An all-terrain vehicle built for traversing rough terrain with ease. One of the few old-Earth technologies that are still relevant on most planet-bound outposts."
+	desc = "Вездеход, созданный для легкого перемещения по пересеченной местности. Одна из немногих технологий старой Земли, которая до сих пор актуальна на большинстве планетарных аванпостов."
 	icon_state = "zoomscoot"
 	movedelay = 5
 	//allow_diagonal_dir = TRUE - find fix for this later

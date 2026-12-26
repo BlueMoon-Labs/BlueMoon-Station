@@ -143,7 +143,7 @@
 
 /obj/machinery/computer/shuttle/snowdin/mining
 	name = "shuttle console"
-	desc = "A shuttle control computer."
+	desc = "Компьютер управления шаттлом."
 	icon_screen = "shuttle"
 	icon_keyboard = "tech_key"
 	light_color = LIGHT_COLOR_CYAN
@@ -161,7 +161,7 @@
 
 /turf/open/lava/plasma
 	name = "liquid plasma"
-	desc = "A flowing stream of chilled liquid plasma. You probably shouldn't get in."
+	desc = "Поток охлаждённой жидкой плазмы. Пожалуй, не стоит в него заходить."
 	icon_state = "liquidplasma"
 	initial_gas_mix = "n2=82;plasma=24;TEMP=120"
 	baseturfs = /turf/open/lava/plasma
@@ -227,7 +227,7 @@
 
 /obj/vehicle/ridden/lavaboat/plasma
 	name = "plasma boat"
-	desc = "A boat used for traversing the streams of plasma without turning into an icecube."
+	desc = "Лодка, позволяющая пересекать потоки плазмы, не превращаясь в кубик льда."
 	icon_state = "goliath_boat"
 	icon = 'icons/obj/lavaland/dragonboat.dmi'
 	resistance_flags = FREEZE_PROOF
@@ -500,30 +500,30 @@
 
 /obj/structure/barricade/wooden/snowed
 	name = "crude plank barricade"
-	desc = "This space is blocked off by a wooden barricade. It seems to be covered in a layer of snow."
+	desc = "Это пространство перегорожено деревянной баррикадой. Кажется, что оно покрыто слоем снега."
 	icon_state = "woodenbarricade-snow"
 	max_integrity = 125
 
 /obj/item/clothing/under/syndicate/coldres
 	name = "insulated tactical turtleneck"
-	desc = "A nondescript and slightly suspicious-looking turtleneck with digital camouflage cargo pants. The interior has been padded with special insulation for both warmth and protection."
+	desc = "Невзрачная и немного подозрительного вида водолазка и брюки-карго с цифровым камуфляжем. Внутренняя часть дополнена специальной изоляцией для тепла и защиты."
 	armor_type = /datum/armor/coldres
 	cold_protection = CHEST|GROIN|ARMS|LEGS
 	min_cold_protection_temperature = FIRE_SUIT_MIN_TEMP_PROTECT
 
 /obj/item/clothing/shoes/combat/coldres
 	name = "insulated combat boots"
-	desc = "High speed, low drag combat boots, now with an added layer of insulation."
+	desc = "Лёгкие и удобные боевые ботинки, теперь с дополнительным слоем теплоизоляции."
 	min_cold_protection_temperature = FIRE_SUIT_MIN_TEMP_PROTECT
 
 /obj/item/gun/magic/wand/fireball/inert
 	name = "weakened wand of fireball"
-	desc = "This wand shoots scorching balls of fire that explode into destructive flames. The years of the cold have weakened the magic inside the wand."
+	desc = "Эта палочка стреляет обжигающими огненными шарами, которые взрываются разрушительным пламенем. Годы холода ослабили магию внутри палочки."
 	max_charges = 4
 
 /obj/item/gun/magic/wand/resurrection/inert
 	name = "weakened wand of healing"
-	desc = "This wand uses healing magics to heal and revive. The years of the cold have weakened the magic inside the wand."
+	desc = "Эта палочка использует целебную магию для исцеления и возрождения. Годы холода ослабили магию внутри палочки."
 	max_charges = 5
 
 /obj/effect/mob_spawn/human/syndicatesoldier/coldres

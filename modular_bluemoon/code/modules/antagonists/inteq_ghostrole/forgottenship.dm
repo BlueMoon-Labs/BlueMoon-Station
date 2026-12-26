@@ -8,7 +8,7 @@ GLOBAL_VAR_INIT(fscpassword, generate_password())
 
 /obj/machinery/door/password/voice/sfc
 	name = "Voice-Activated Vault Door"
-	desc = "You'll need special InteQ passcode to open this one."
+	desc = "Чтобы открыть его, вам понадобится специальный пароль InteQ."
 
 /obj/machinery/door/password/voice/sfc/Initialize(mapload)
 	. = ..()
@@ -92,7 +92,7 @@ GLOBAL_VAR_INIT(fscpassword, generate_password())
 
 /obj/item/disk/surgery/forgottenship
 	name = "Advanced Surgery Disk"
-	desc = "A disk that contains advanced surgery procedures, must be loaded into an Operating Console."
+	desc = "Диск, содержащий расширенные хирургические процедуры, необходимо загрузить в операционную консоль."
 	surgeries = list(/datum/surgery/advanced/lobotomy, /datum/surgery/advanced/bioware/vein_threading, /datum/surgery/advanced/bioware/nerve_splicing)
 
 /obj/structure/fluff/empty_sleeper/syndicate/captain
@@ -107,7 +107,7 @@ GLOBAL_VAR_INIT(fscpassword, generate_password())
 
 /obj/item/clothing/neck/cloak/cybersun
 	name = "Cybersun Cloak"
-	desc = "Worn by High-Ranking Cybersun Personnel, the cybersun shall rise!"
+	desc = "Это носят высокопоставленные сотрудники Киберсолнца. Киберсолнце взойдёт!"
 	icon_state = "cybersuncloak"
 	icon = 'modular_splurt/icons/obj/clothing/neck.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/neck.dmi'
@@ -118,7 +118,7 @@ GLOBAL_VAR_INIT(fscpassword, generate_password())
 
 /obj/item/storage/belt/esabre_belt
 	name = "Energy Sabre Sheath"
-	desc = "An ornate sheath designed to hold an InteQ Officer's Blade."
+	desc = "Изысканные ножны, предназначенные для хранения офицерского клинка InteQ."
 	icon = 'modular_splurt/icons/obj/clothing/belts.dmi'
 	icon_state = "esheath"
 	item_state = "esheath"
@@ -151,7 +151,7 @@ GLOBAL_VAR_INIT(fscpassword, generate_password())
 
 /obj/item/storage/belt/military/assault/inteq_crew
 	name = "InteQ Vanguard Assault Belt"
-	desc = "A tactical assault belt."
+	desc = "Тактический штурмовой пояс."
 	icon_state = "assaultbelt"
 	item_state = "security"
 
@@ -170,7 +170,7 @@ GLOBAL_VAR_INIT(fscpassword, generate_password())
 
 /obj/item/storage/belt/military/assault/inteq_captain
 	name = "InteQ Vanguard Leader Assault Belt"
-	desc = "A tactical assault belt."
+	desc = "Тактический штурмовой пояс."
 	icon_state = "assaultbelt"
 	item_state = "security"
 
@@ -192,7 +192,7 @@ GLOBAL_VAR_INIT(fscpassword, generate_password())
 
 /obj/item/melee/transforming/energy/sword/energy_sabre
 	name = "Energy Sabre"
-	desc = "An elegant weapon, its concentrated beam of energy capable of cutting through armor aand flesh alike."
+	desc = "Элегантное оружие, его концентрированный луч энергии способен прорезать как броню, так и плоть."
 	icon = 'modular_splurt/icons/obj/items_and_weapons.dmi'
 	icon_state = "esabre0"
 	icon_state_on = "esabre1"
@@ -475,7 +475,7 @@ GLOBAL_VAR_INIT(fscpassword, generate_password())
 
 /mob/living/simple_animal/hostile/nanotrasen/ranged/assault
 	name = "Nanotrasen Assault Officer"
-	desc = "Nanotrasen Assault Officer. Contact CentCom if you saw him on your station. Prepare to die, if you've been found near InteQ property."
+	desc = "Штурмовой офицер НаноТрейзен. Свяжитесь с ЦентКом, если увидите его на своей станции. Если вас обнаружили возле собственности InteQ, приготовьтесь умереть."
 	icon = 'modular_bluemoon/icons/mob/simple_human.dmi'
 	icon_state = "nanotrasenrangedassault"
 	icon_living = "nanotrasenrangedassault"
@@ -495,7 +495,7 @@ GLOBAL_VAR_INIT(fscpassword, generate_password())
 
 /mob/living/simple_animal/hostile/nanotrasen/elite
 	name = "Nanotrasen Elite Assault Officer"
-	desc = "Pray for your life, InteQ scum. Run while you can."
+	desc = "Молитесь за свою жизнь, отбросы InteQ. Бегите, пока можете."
 	icon = 'modular_bluemoon/icons/mob/simple_human.dmi'
 	icon_state = "nanotrasen_ert"
 	icon_living = "nanotrasen_ert"
@@ -518,7 +518,7 @@ GLOBAL_VAR_INIT(fscpassword, generate_password())
 
 /mob/living/simple_animal/hostile/nanotrasen/elite/akins
 	name = "Nanotrasen Elite Assault Officer Akins"
-	desc = "Nanotrasen will never fall, now die InteQ scum!"
+	desc = "НаноТрейзен никогда не падёт! А теперь сдохните, отбросы InteQ!"
 	icon = 'modular_bluemoon/icons/mob/simple_human.dmi'
 	icon_state = "nanotrasen_ert"
 	icon_living = "nanotrasen_ert"

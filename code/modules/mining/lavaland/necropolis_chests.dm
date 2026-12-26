@@ -3,13 +3,13 @@
 
 /obj/structure/closet/crate/necropolis
 	name = "necropolis chest"
-	desc = "It's watching you closely."
+	desc = "Он внимательно следит за вами."
 	icon_state = "necrocrate"
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 
 /obj/structure/closet/crate/necropolis/tendril/random
 	name = "necropolis crate"
-	desc = "A chest for a chest, a head for a head."
+	desc = "Сундук за грудь, голова за голову."
 
 /obj/structure/closet/crate/necropolis/tendril/random/PopulateContents()
 	var/loot = rand(1,3)
@@ -22,7 +22,7 @@
 			new /obj/structure/closet/crate/necropolis/tendril/misc(src)
 
 /obj/structure/closet/crate/necropolis/tendril
-	desc = "It's watching you suspiciously."
+	desc = "Он наблюдает за тобой с подозрением."
 
 /obj/structure/closet/crate/necropolis/tendril/magic
 	name = "relic necropolis chest"
@@ -33,7 +33,7 @@
 /obj/structure/closet/crate/necropolis/tendril/misc
 
 /obj/structure/closet/crate/necropolis/tendril/all
-	desc = "It's watching you suspiciously."
+	desc = "Он наблюдает за тобой с подозрением."
 
 /obj/structure/closet/crate/necropolis/tendril/magic/PopulateContents()
 	var/loot = rand(1,10)
@@ -180,7 +180,7 @@
 //KA modkit design discs
 /obj/item/disk/design_disk/modkit_disc
 	name = "KA Mod Disk"
-	desc = "A design disc containing the design for a unique kinetic accelerator modkit. It's compatible with a research console."
+	desc = "Диск с дизайном уникального мод-кита кинетического ускорителя. Он совместим с исследовательской консолью."
 	icon_state = "datadisk1"
 	var/modkit_design = /datum/design/unique_modkit
 
@@ -211,28 +211,28 @@
 
 /datum/design/unique_modkit/offensive_turf_aoe
 	name = "Kinetic Accelerator Offensive Mining Explosion Mod"
-	desc = "A device which causes kinetic accelerators to fire AoE blasts that destroy rock and damage creatures."
+	desc = "Устройство, позволяющее кинетическим ускорителям стрелять зарядами с уроном по площади, разрушающими камни и ранящими существ."
 	id = "hyperaoemod"
 	materials = list(/datum/material/iron = 7000, /datum/material/glass = 3000, /datum/material/silver = 3000, /datum/material/gold = 3000, /datum/material/diamond = 4000)
 	build_path = /obj/item/borg/upgrade/modkit/aoe/turfs/andmobs
 
 /datum/design/unique_modkit/rapid_repeater
 	name = "Kinetic Accelerator Rapid Repeater Mod"
-	desc = "A device which greatly reduces a kinetic accelerator's cooldown on striking a living target or rock, but greatly increases its base cooldown."
+	desc = "Устройство, которое значительно сокращает время восстановления кинетического ускорителя при попадании в живую цель или камень, но значительно увеличивает его базовое время восстановления."
 	id = "repeatermod"
 	materials = list(/datum/material/iron = 5000, /datum/material/glass = 5000, /datum/material/uranium = 8000, /datum/material/bluespace = 2000)
 	build_path = /obj/item/borg/upgrade/modkit/cooldown/repeater
 
 /datum/design/unique_modkit/resonator_blast
 	name = "Kinetic Accelerator Resonator Blast Mod"
-	desc = "A device which causes kinetic accelerators to fire shots that leave and detonate resonator blasts."
+	desc = "Устройство, которое заставляет кинетические ускорители производить выстрелы, которые оставляют и детонируют взрывы резонатора."
 	id = "resonatormod"
 	materials = list(/datum/material/iron = 5000, /datum/material/glass = 5000, /datum/material/silver = 5000, /datum/material/uranium = 5000)
 	build_path = /obj/item/borg/upgrade/modkit/resonator_blasts
 
 /datum/design/unique_modkit/bounty
 	name = "Kinetic Accelerator Death Syphon Mod"
-	desc = "A device which causes kinetic accelerators to permanently gain damage against creature types killed with it."
+	desc = "Устройство, благодаря которому кинетические ускорители навсегда получают прибавку к урону против тех видов существ, которых ими убили."
 	id = "bountymod"
 	materials = list(/datum/material/iron = 4000, /datum/material/silver = 4000, /datum/material/gold = 4000, /datum/material/bluespace = 4000)
 	reagents_list = list(/datum/reagent/blood = 40)
@@ -243,7 +243,7 @@
 //Rod of Asclepius
 /obj/item/rod_of_asclepius
 	name = "\improper Rod of Asclepius"
-	desc = "A wooden rod about the size of your forearm with a snake carved around it, winding it's way up the sides of the rod. Something about it seems to inspire in you the responsibilty and duty to help others."
+	desc = "Деревянный стержень размером с ваше предплечье, вокруг которого вырезана змея, вьющаяся по бокам стержня. Кажется, что-то в этом вселяет в вас ответственность и обязанность помогать другим."
 	icon = 'icons/obj/lavaland/artefacts.dmi'
 	icon_state = "asclepius_dormant"
 	lefthand_file = 'icons/mob/inhands/weapons/staves_lefthand.dmi'
@@ -292,14 +292,14 @@
 /obj/item/rod_of_asclepius/proc/activated()
 	item_flags = DROPDEL
 	ADD_TRAIT(src, TRAIT_NODROP, CURSED_ITEM_TRAIT)
-	desc = "A short wooden rod with a mystical snake inseparably gripping itself and the rod to your forearm. It flows with a healing energy that disperses amongst yourself and those around you. "
+	desc = "Короткий деревянный жезл с мистической змеёй, неразрывно примотавшей себя и жезл к вашему предплечью. Его наполняет целительная энергия, которая распределяется между вами и окружающими. "
 	icon_state = "asclepius_active"
 	activated = TRUE
 
 //Memento Mori
 /obj/item/clothing/neck/necklace/memento_mori
 	name = "Memento Mori"
-	desc = "A mysterious pendant. An inscription on it says: \"Certain death tomorrow means certain life today.\""
+	desc = "Таинственный кулон. Надпись на нём гласит: \"Верная смерть завтра означает верную жизнь сегодня.\""
 	icon = 'icons/obj/lavaland/artefacts.dmi'
 	icon_state = "memento_mori"
 	actions_types = list(/datum/action/item_action/hands_free/memento_mori)
@@ -342,7 +342,7 @@
 /datum/action/item_action/hands_free/memento_mori
 	check_flags = NONE
 	name = "Memento Mori"
-	desc = "Bind your life to the pendant."
+	desc = "Свяжите свою жизнь с кулоном."
 
 /datum/action/item_action/hands_free/memento_mori/Trigger()
 	var/obj/item/clothing/neck/necklace/memento_mori/MM = target
@@ -357,7 +357,7 @@
 // Wisp Lantern
 /obj/item/wisp_lantern
 	name = "spooky lantern"
-	desc = "This lantern gives off no light, but is home to a friendly wisp."
+	desc = "Этот фонарь не излучает света, но является домом для дружелюбного огонька."
 	icon = 'icons/obj/lighting.dmi'
 	icon_state = "lantern-blue-on"
 	item_state = "lantern-blue-on"
@@ -410,7 +410,7 @@
 
 /obj/effect/wisp
 	name = "friendly wisp"
-	desc = "Happy to light your way."
+	desc = "Рад осветить твой путь."
 	icon = 'icons/obj/lighting.dmi'
 	icon_state = "orb"
 	light_range = 6
@@ -439,7 +439,7 @@
 //Red/Blue Cubes
 /obj/item/warp_cube
 	name = "blue cube"
-	desc = "A mysterious blue cube."
+	desc = "Таинственный синий куб."
 	icon = 'icons/obj/lavaland/artefacts.dmi'
 	icon_state = "blue_cube"
 	var/teleport_color = "#3FBAFD"
@@ -487,7 +487,7 @@
 
 /obj/item/warp_cube/red
 	name = "red cube"
-	desc = "A mysterious red cube."
+	desc = "Таинственный красный куб."
 	icon_state = "red_cube"
 	teleport_color = "#FD3F48"
 
@@ -514,7 +514,7 @@
 //Meat Hook
 /obj/item/gun/magic/hook
 	name = "meat hook"
-	desc = "Mid or feed."
+	desc = "Мид или фид."
 	ammo_type = /obj/item/ammo_casing/magic/hook
 	icon_state = "hook"
 	item_state = "chain"
@@ -528,7 +528,7 @@
 
 /obj/item/ammo_casing/magic/hook
 	name = "hook"
-	desc = "A hook."
+	desc = "Крючок."
 	projectile_type = /obj/item/projectile/hook
 	caliber = "hook"
 	icon_state = "hook"
@@ -569,7 +569,7 @@
 //Immortality Talisman
 /obj/item/immortality_talisman
 	name = "\improper Immortality Talisman"
-	desc = "A dread talisman that can render you completely invulnerable."
+	desc = "Ужасающий талисман, способный сделать вас совершенно неуязвимым."
 	icon = 'icons/obj/lavaland/artefacts.dmi'
 	icon_state = "talisman"
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
@@ -593,7 +593,7 @@
 
 /obj/effect/immortality_talisman
 	name = "hole in reality"
-	desc = "It's shaped an awful lot like a person."
+	desc = "По форме он очень похож на человека."
 	icon_state = "blank"
 	icon = 'icons/effects/effects.dmi'
 	var/vanish_description = "vanishes from reality"
@@ -607,7 +607,7 @@
 /obj/effect/immortality_talisman/proc/vanish(mob/user)
 	user.visible_message("<span class='danger'>[user] [vanish_description], leaving a hole in [user.ru_ego()] place!</span>")
 
-	desc = "It's shaped an awful lot like [user.name]."
+	desc = "По форме он очень похож на [user.name]."
 	setDir(user.dir)
 
 	user.forceMove(src)
@@ -650,7 +650,7 @@
 
 /obj/item/shared_storage
 	name = "paradox bag"
-	desc = "Somehow, it's in two places at once."
+	desc = "Почему-то он в двух местах одновременно."
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "cultpack"
 	slot_flags = ITEM_SLOT_BACK
@@ -658,7 +658,7 @@
 
 /obj/item/shared_storage/red
 	name = "paradox bag"
-	desc = "Somehow, it's in two places at once."
+	desc = "Почему-то он в двух местах одновременно."
 
 /obj/item/shared_storage/red/Initialize(mapload)
 	. = ..()
@@ -681,7 +681,7 @@
 
 /obj/item/book_of_babel
 	name = "Book of Babel"
-	desc = "An ancient tome written in countless tongues."
+	desc = "Древний фолиант, написанный на бесчисленных языках."
 	icon = 'icons/obj/library.dmi'
 	icon_state = "book1"
 	w_class = 2
@@ -701,7 +701,7 @@
 
 /obj/item/reagent_containers/glass/bottle/potion/flight
 	name = "strange elixir"
-	desc = "A flask with an almost-holy aura emitting from it. The label on the bottle says: 'erqo'hyy tvi'rf lbh jv'atf'."
+	desc = "Колба, из которой исходит почти святая аура. На этикетке бутылки написано: «erqo'hyy tvi'rf lbh jv'atf»."
 	list_reagents = list(/datum/reagent/flightpotion = 5)
 
 /obj/item/reagent_containers/glass/bottle/potion/update_icon_state()
@@ -738,7 +738,7 @@
 
 /obj/item/jacobs_ladder
 	name = "jacob's ladder"
-	desc = "A celestial ladder that violates the laws of physics."
+	desc = "Небесная лестница, нарушающая законы физики."
 	icon = 'icons/obj/structures.dmi'
 	icon_state = "ladder00"
 
@@ -758,7 +758,7 @@
 // Inherit from unbreakable but don't set ID, to suppress the default Z linkage
 /obj/structure/ladder/unbreakable/jacob
 	name = "jacob's ladder"
-	desc = "An indestructible celestial ladder that violates the laws of physics."
+	desc = "Нерушимая небесная лестница, нарушающая законы физики."
 
 ///Bosses
 
@@ -766,7 +766,7 @@
 
 /obj/item/melee/transforming/cleaving_saw
 	name = "cleaving saw"
-	desc = "This saw, effective at drawing the blood of beasts, transforms into a long cleaver that makes use of centrifugal force."
+	desc = "Эта пила, отлично пускающая кровь зверям, превращается в длинный тесак, использующий центробежную силу."
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	force = 12
 	force_on = 20 //force when active
@@ -938,7 +938,7 @@
 
 /obj/item/melee/ghost_sword
 	name = "\improper spectral blade"
-	desc = "A rusted and dulled blade. It doesn't look like it'd do much damage. It glows weakly."
+	desc = "Ржавое и затупившееся лезвие. Не похоже, что это причинит большой вред. Светится слабо."
 	icon_state = "spectral"
 	item_state = "spectral"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
@@ -1039,7 +1039,7 @@
 
 /obj/item/dragons_blood
 	name = "bottle of dragons blood"
-	desc = "You're not actually going to drink this, are you?"
+	desc = "Ты ведь не собираешься это пить, не так ли?"
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "vial"
 
@@ -1086,7 +1086,7 @@
 	cure_text = "nothing"
 	cures = list("adminordrazine")
 	agent = "dragon's blood"
-	desc = "What do dragons have to do with Space Station 13?"
+	desc = "Какое отношение драконы имеют к Космической станции 13?"
 	stage_prob = 20
 	severity = DISEASE_SEVERITY_BIOHAZARD
 	visibility_flags = 0
@@ -1102,7 +1102,7 @@
 
 /obj/item/lava_staff
 	name = "staff of lava"
-	desc = "The ability to fill the emergency shuttle with lava. What more could you want out of life?"
+	desc = "Возможность заполнить лавой аварийный шаттл. Чего еще можно желать от жизни?"
 	icon_state = "staffofstorms"
 	item_state = "staffofstorms"
 	lefthand_file = 'icons/mob/inhands/weapons/staves_lefthand.dmi'
@@ -1191,7 +1191,7 @@
 
 /obj/item/mayhem
 	name = "mayhem in a bottle"
-	desc = "A magically infused bottle of blood, the scent of which will drive anyone nearby into a murderous frenzy."
+	desc = "Бутылка с кровью, пропитанной магией: её запах приводит всех поблизости в убийственное неистовство."
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "vial"
 
@@ -1210,7 +1210,7 @@
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "scroll2"
 	color = "#FF0000"
-	desc = "Mark your target for death."
+	desc = "Обреките цель на смерть."
 	var/used = FALSE
 
 /obj/item/blood_contract/attack_self(mob/user)
@@ -1251,7 +1251,7 @@
 
 /obj/item/gun/ballistic/revolver/doublebarrel/super
 	name = "super combat shotgun"
-	desc = "From the belly of the beast - or rather, demon. Twice as lethal as a less-than-super shotgun, but a tad bulkier."
+	desc = "Из чрева зверя – вернее, демона. В два раза смертоноснее обычного дробовика, но немного громоздче."
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	icon_state = "heckgun"
 	slot_flags = null
@@ -1265,7 +1265,7 @@
 	spell = /obj/effect/proc_holder/spell/self/asura
 	spellname = "asuras wrath"
 	icon_state = "bookasura"
-	desc = "This crimson novel emanates rage incarnate."
+	desc = "Этот малиновый роман излучает воплощенную ярость."
 	remarks = list("Kaio-What?", "It can only be sustained for a short time...", "It's like a massive upsurge of energy...", "Takes a heavy toll on the user's body...?", "Extra arms not included...", "There's stronger levels? Why aren't they in the book...")
 
 //Colossus
@@ -1289,7 +1289,7 @@
 //Hierophant
 /obj/item/hierophant_club
 	name = "hierophant club"
-	desc = "The strange technology of this large club allows various nigh-magical feats. It used to beat you, but now you can set the beat."
+	desc = "Странная технология этой большой дубины позволяет творить почти магические чудеса. Раньше она отбивала вам бока, но теперь ритм задаёте вы."
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	icon_state = "hierophant_club_ready_beacon"
 	item_state = "hierophant_club_ready_beacon"

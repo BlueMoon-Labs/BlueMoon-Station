@@ -1,7 +1,7 @@
 /datum/action/changeling/sting/sleepy
 	name = "Sleepy Sting"
-	desc = "We silently sting our victim with a cocktail of chemicals that put them to sleep. Costs 15 chemicals."
-	helptext = "We silently sting our victim with a cocktail of chemicals that put them to sleep. Costs 15 chemicals."
+	desc = "Незаметно вводим жертве усыпляющий коктейль. Стоимость: 15 химикатов."
+	helptext = "Незаметно вводим жертве усыпляющий коктейль. Стоимость: 15 химикатов."
 	button_icon_state = "sting_cryo"
 	sting_icon = "sting_cryo"
 	chemical_cost = 15
@@ -27,7 +27,7 @@
 	item_state = "ling_gauntlets"
 	lefthand_file = 'icons/mob/inhands/antag/changeling_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/antag/changeling_righthand.dmi'
-	desc = "Rough bone and chitin, pulsing with an abomination barely called \"life\". Good for punching people, not so much for firearms."
+	desc = "Грубая кость и хитин, пульсирующие мерзостью, которую едва можно назвать «жизнью». Хорошо подходят для избиения людей, но не для обращения с огнестрельным оружием."
 	transfer_prints = TRUE
 	item_flags = DROPDEL // whoops
 	body_parts_covered = ARMS|HANDS

@@ -54,13 +54,13 @@
 
 /obj/structure/signpost/salvation
 	name = "\proper salvation"
-	desc = "In the darkest times, we will find our way home."
+	desc = "В самые темные времена мы найдем дорогу домой."
 	resistance_flags = INDESTRUCTIBLE
 
 /obj/structure/signpost/exit
 	name = "exit"
-	desc = "Make sure to bring all your belongings with you when you \
-		exit the area."
+	desc = "Обязательно возьмите с собой все свои вещи, когда \
+		покидаете территорию."
 	question = "Leave? You might never come back."
 
 /obj/structure/signpost/exit/Initialize(mapload)

@@ -4,7 +4,7 @@
 /datum/action/item_action/ninjaboost
 	check_flags = NONE
 	name = "Adrenaline Boost"
-	desc = "Inject a secret chemical that will counteract all movement-impairing effect."
+	desc = "Введите секретное химическое вещество, которое нейтрализует все эффекты, затрудняющие движение."
 	button_icon_state = "adrenal"
 	icon_icon = 'icons/mob/actions/actions_ninja.dmi'
 	required_mobility_flags = NONE

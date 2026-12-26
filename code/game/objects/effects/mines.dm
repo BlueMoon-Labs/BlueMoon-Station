@@ -1,6 +1,6 @@
 /obj/effect/mine
 	name = "dummy mine"
-	desc = "Better stay away from that thing."
+	desc = "Лучше держись подальше от этой штуки."
 	density = FALSE
 	anchored = TRUE
 	icon = 'icons/obj/items_and_weapons.dmi'
@@ -113,7 +113,7 @@
 
 /obj/effect/mine/pickup
 	name = "pickup"
-	desc = "pick me up"
+	desc = "забери меня"
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "electricity2"
 	density = FALSE
@@ -134,7 +134,7 @@
 
 /obj/effect/mine/pickup/bloodbath
 	name = "Red Orb"
-	desc = "You feel angry just looking at it."
+	desc = "Вы злитесь, просто глядя на это."
 	duration = 1200 //2min
 	color = "#FF0000"
 
@@ -171,7 +171,7 @@
 
 /obj/effect/mine/pickup/healing
 	name = "Blue Orb"
-	desc = "You feel better just looking at it."
+	desc = "Вы чувствуете себя лучше, просто глядя на это."
 	color = "#0000FF"
 
 /obj/effect/mine/pickup/healing/mineEffect(mob/living/carbon/victim)
@@ -182,7 +182,7 @@
 
 /obj/effect/mine/pickup/speed
 	name = "Yellow Orb"
-	desc = "You feel faster just looking at it."
+	desc = "Вы чувствуете себя быстрее, просто глядя на это."
 	color = "#FFFF00"
 	duration = 300
 
@@ -209,7 +209,7 @@
 
 /obj/item/minespawner
 	name = "landmine deployment device"
-	desc = "When activated, will deploy a landmine after 3 seconds."
+	desc = "Через 3 секунды после активации устанавливает мину."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "beacon"
 	item_state = "beacon"

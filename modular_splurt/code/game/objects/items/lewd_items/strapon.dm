@@ -1,6 +1,6 @@
 /obj/item/strapon_strap
 	name = "strapon strap"
-	desc = "A strap used to create strapons. Attach a dildo onto it to create a strapon."
+	desc = "Ремешок, используемый для создания страпонов. Прикрепите к нему фаллоимитатор, чтобы получился страпон."
 	icon = 'modular_splurt/icons/obj/strapon.dmi'
 	icon_state = "strapon_strap"
 	item_state = "strapon_strap"
@@ -30,7 +30,7 @@
 
 /obj/item/clothing/underwear/briefs/strapon
 	name = "strapon"
-	desc = "A dildo on a strap, to be attached around one's waist."
+	desc = "Фаллоимитатор на ремешке для крепления на талии."
 	icon = 'modular_splurt/icons/obj/strapon.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/strapon.dmi'
 	icon_state = "strapon_base"

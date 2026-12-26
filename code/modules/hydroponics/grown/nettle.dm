@@ -1,6 +1,6 @@
 /obj/item/seeds/nettle
 	name = "pack of nettle seeds"
-	desc = "These seeds grow into nettles."
+	desc = "Из этих семян вырастает крапива."
 	icon_state = "seed-nettle"
 	species = "nettle"
 	plantname = "Nettles"
@@ -16,7 +16,7 @@
 
 /obj/item/seeds/nettle/death
 	name = "pack of death-nettle seeds"
-	desc = "These seeds grow into death-nettles."
+	desc = "Эти семена вырастают в смертельную крапиву."
 	icon_state = "seed-deathnettle"
 	species = "deathnettle"
 	plantname = "Death Nettles"
@@ -32,7 +32,7 @@
 /obj/item/reagent_containers/food/snacks/grown/nettle // "snack"
 	seed = /obj/item/seeds/nettle
 	name = "nettle"
-	desc = "It's probably <B>not</B> wise to touch it with bare hands..."
+	desc = "Наверное, <B>не стоит</B> прикасаться к этому голыми руками..."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "nettle"
 	lefthand_file = 'icons/mob/inhands/weapons/plants_lefthand.dmi'
@@ -87,7 +87,7 @@
 /obj/item/reagent_containers/food/snacks/grown/nettle/death
 	seed = /obj/item/seeds/nettle/death
 	name = "deathnettle"
-	desc = "The <span class='danger'>glowing</span> nettle incites <span class='boldannounce'>rage</span> in you just from looking at it!"
+	desc = "Крапива <span class='danger'>светится</span> и вызывает <span class='boldannounce'>ярость</span> от одного взгляда на неё!"
 	icon_state = "deathnettle"
 	force = 30
 	throwforce = 15

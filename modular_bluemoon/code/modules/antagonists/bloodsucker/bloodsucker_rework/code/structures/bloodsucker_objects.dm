@@ -99,7 +99,7 @@
 
 /obj/item/stake
 	name = "wooden stake"
-	desc = "A simple wooden stake carved to a sharp point."
+	desc = "Простой деревянный кол с заостренным концом."
 	icon = 'modular_bluemoon/code/modules/antagonists/bloodsucker/bloodsucker_rework/icons/stakes.dmi'
 	icon_state = "wood"
 	item_state = "wood"
@@ -172,7 +172,7 @@
 /// Created by welding and acid-treating a simple stake.
 /obj/item/stake/hardened
 	name = "hardened stake"
-	desc = "A wooden stake carved to a sharp point and hardened by fire."
+	desc = "Деревянный кол с острым концом, закаленный огнем."
 	icon_state = "hardened"
 	force = 8
 	throwforce = 12
@@ -182,7 +182,7 @@
 
 /obj/item/stake/hardened/silver
 	name = "silver stake"
-	desc = "Polished and sharp at the end. For when some mofo is always trying to iceskate uphill."
+	desc = "Полированный и острый на конце. Для тех случаев, когда какой-нибудь придурок всегда пытается кататься на коньках в гору."
 	icon_state = "silver"
 	item_state = "silver"
 	siemens_coefficient = 1 //flags = CONDUCT // var/siemens_coefficient = 1 // for electrical admittance/conductance (electrocution checks and shit)
@@ -214,7 +214,7 @@
 /obj/item/book/kindred
 	name = "\improper Archive of the Kindred"
 	starting_title = "the Archive of the Kindred"
-	desc = "Cryptic documents explaining hidden truths behind Undead beings. It is said only Curators can decipher what they really mean."
+	desc = "Загадочные документы, объясняющие скрытые истины о нежити. Говорят, что только кураторы могут понять, что они на самом деле означают."
 	icon = 'modular_bluemoon/code/modules/antagonists/bloodsucker/bloodsucker_rework/icons/vamp_obj.dmi'
 	lefthand_file = 'modular_bluemoon/code/modules/antagonists/bloodsucker/bloodsucker_rework/icons/bs_leftinhand.dmi'
 	righthand_file = 'modular_bluemoon/code/modules/antagonists/bloodsucker/bloodsucker_rework/icons/bs_rightinhand.dmi'

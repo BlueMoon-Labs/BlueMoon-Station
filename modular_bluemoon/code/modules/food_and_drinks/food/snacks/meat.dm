@@ -4,7 +4,7 @@
 // с них мясо требуется ввеси целый подмодуль... _fish.dm с ARK
 /obj/item/reagent_containers/food/snacks/dried_fish
 	name = "dried fish fillet"
-	desc = "Technically fish jerky?"
+	desc = "По сути, вяленая рыба?"
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "driedfish"
 	list_reagents = list(
@@ -18,7 +18,7 @@
 
 /obj/item/reagent_containers/food/snacks/katsu_fillet
 	name = "katsu fillet"
-	desc = "Breaded and deep fried meat, used for a variety of dishes."
+	desc = "Мясо в панировке, обжаренное во фритюре. Используется для приготовления различных блюд."
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "katsu_fillet"
 	list_reagents = list(
@@ -32,14 +32,14 @@
 /obj/item/reagent_containers/food/condiment/red_bay // Это тоже под заказ с ЦК
 	name = "\improper Red Bay seasoning"
 	icon = 'modular_bluemoon/icons/obj/food/containers.dmi'
-	desc = "Mars' favourite seasoning."
+	desc = "Любимая приправа Марса."
 	icon_state = "red_bay"
 	list_reagents = list(/datum/reagent/consumable/red_bay = 50,)
 	foodtype = SAUCE
 
 /obj/item/reagent_containers/food/snacks/meat/rawshrimp
 	name = "raw shrimp"
-	desc = "A small, peeled shrimp. Best cooked before eating."
+	desc = "Небольшая очищенная креветка. Лучше всего готовить перед едой."
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "shrimp"
 	bitesize = 2
@@ -52,7 +52,7 @@
 
 /obj/item/reagent_containers/food/snacks/meat/shrimp
 	name = "fried shrimp"
-	desc = "A shrimp fried to a crisp golden brown."
+	desc = "Креветка, обжаренная до хрустящей золотистой корочки."
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "shrimp_cooked"
 	bitesize = 2
@@ -66,7 +66,7 @@
 
 /obj/item/reagent_containers/food/snacks/surstromming
 	name = "Surstromming"
-	desc = "Oh no... this is so bad... Like Michael Jackson Bad, so it's pretty good, maybe."
+	desc = "О нет... это так плохо... Как «Bad» Майкла Джексона, так что, возможно, это даже хорошо."
 	icon = 'modular_bluemoon/icons/obj/toys/plushes.dmi'
 	icon_state = "surstromming"
 	list_reagents = list(

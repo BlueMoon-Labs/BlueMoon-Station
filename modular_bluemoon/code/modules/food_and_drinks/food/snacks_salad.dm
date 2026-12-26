@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/food/snacks/salad/yakisoba_katsu
 	name = "yakisoba katsu"
-	desc = "Breaded and deep fried meat on a bed of fried noodles. Delicious, if unconventional."
+	desc = "Мясо в панировке, обжаренное во фритюре, на подушке из жареной лапши. Вкусно, хоть и необычно."
 	icon = 'modular_bluemoon/icons/obj/food/soupsalad.dmi'
 	icon_state = "yakisoba_katsu"
 	list_reagents = list(
@@ -13,7 +13,7 @@
 
 /obj/item/reagent_containers/food/snacks/salad/bulgogi_noodles
 	name = "bulgogi noodles"
-	desc = "Korean barbecue meat served with noodles! Made with gochujang, for extra spicy flavour."
+	desc = "Мясо барбекю по-корейски с лапшой! Паста кочхуджан придаёт ему особую остроту."
 	icon = 'modular_bluemoon/icons/obj/food/soupsalad.dmi'
 	icon_state = "bulgogi_noodles"
 	list_reagents = list(
@@ -27,7 +27,7 @@
 
 /obj/item/reagent_containers/food/snacks/salad/shrimpcaesar
 	name = "shrimp caesar salad"
-	desc = "Crisp cabbage, tomato and garlic tossed with cheese and fried shrimp."
+	desc = "Хрустящая капуста, помидоры и чеснок с сыром и жареными креветками."
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "shrimp_caesar"
 	list_reagents = list(

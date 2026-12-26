@@ -1,7 +1,7 @@
 /**********************Lazarus Injector**********************/
 /obj/item/lazarus_injector
 	name = "lazarus injector"
-	desc = "An injector with a cocktail of nanomachines and chemicals, this device can seemingly raise animals from the dead, making them become friendly to the user. Unfortunately, the process is useless on higher forms of life and incredibly costly, so these were hidden in storage until an executive thought they'd be great motivation for some of their employees."
+	desc = "Инжектор со смесью наномашин и химикатов, это устройство, по-видимому, может воскрешать животных из мертвых, делая их дружелюбными к пользователю. К сожалению, этот процесс бесполезен для высших форм жизни и невероятно дорог, поэтому они были спрятаны в хранилище до тех пор, пока руководитель не решил, что они станут отличной мотивацией для некоторых из его сотрудников."
 	icon = 'icons/obj/syringe.dmi'
 	icon_state = "lazarus_hypo"
 	item_state = "hypo"

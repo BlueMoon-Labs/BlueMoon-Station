@@ -2,7 +2,7 @@
 
 /obj/item/glasswork
 	name = "this is a bug!"
-	desc = "Uh oh, the coders did a fucky wucky! Contact your local code monkey and tell them about this!"
+	desc = "Ой-ой, программисты знатно накосячили! Свяжитесь с местной кодовой обезьяной и расскажите ей об этом!"
 	icon = 'icons/obj/glassworks.dmi'
 	w_class = WEIGHT_CLASS_SMALL
 	force = 1
@@ -12,32 +12,32 @@
 
 /obj/item/glasswork/glasskit
 	name = "glasswork tools"
-	desc = "A set of most the tools you will need to shape, mold, and refine glass into more advanced shapes."
+	desc = "Набор основных инструментов для формования, отливки и доводки стекла до более сложных форм."
 	icon_state = "glass_tools"
 	tool_behaviour = TOOL_GLASS_CUT //Cutting takes 20 ticks
 
 /obj/item/glasswork/blowing_rod
 	name = "glassblowing rod"
-	desc = "A hollow metal rod made for blowing glass."
+	desc = "Полый металлический стержень, предназначенный для выдувания стекла."
 	icon_state = "blowing_rods_unused"
 	tool_behaviour = TOOL_BLOW //Rods take 5 ticks
 
 /obj/item/glasswork/glass_base //Welding takes 30 ticks
 	name = "glass fodder sheet"
-	desc = "A sheet of glass set aside for glass working."
+	desc = "Лист стекла, отложенный для обработки стекла."
 	icon_state = "glass_base"
 	var/next_step = null
 	var/rod = /obj/item/glasswork/blowing_rod
 
 /obj/item/tea_plate
 	name = "tea saucer"
-	desc = "A polished plate for a tea cup. How fancy!"
+	desc = "Полированное блюдце для чайной чашки. Как изысканно!"
 	icon = 'icons/obj/glass_ware.dmi'
 	icon_state = "tea_plate"
 
 /obj/item/tea_cup
 	name = "tea cup"
-	desc = "A glass cup made for sipping tea!"
+	desc = "Стеклянная чашка для чая!"
 	icon = 'icons/obj/glass_ware.dmi'
 	icon_state = "tea_cup"
 
@@ -49,7 +49,7 @@
 
 /obj/item/glasswork/glass_base/dish
 	name = "glass fodder sheet (dish)"
-	desc = "A set of glass sheets set aside for glass working. This one is ideal for a small glass dish. It needs to be cut with some glassworking tools."
+	desc = "Набор стеклянных листов, предназначенных для обработки стекла. Этот вариант идеально подходит для небольшой стеклянной тарелки. Его необходимо разрезать с помощью инструментов для обработки стекла."
 	next_step = /obj/item/glasswork/glass_base/dish_part1
 
 /obj/item/glasswork/glass_base/dish/attackby(obj/item/I, mob/user, params)
@@ -61,7 +61,7 @@
 
 /obj/item/glasswork/glass_base/dish_part1
 	name = "half glass fodder sheet (dish)"
-	desc = "A sheet of glass cut in half. It looks like it still needs some more cutting down."
+	desc = "Лист стекла, разрезанный пополам. Похоже, его нужно обрезать ещё немного."
 	icon_state = "glass_base_half"
 	next_step = /obj/item/reagent_containers/glass/beaker/glass_dish
 
@@ -80,7 +80,7 @@
 
 /obj/item/glasswork/glass_base/glass_lens
 	name = "glass fodder sheet (lens)"
-	desc = "A set of glass sheets set aside for glass working. This one is ideal for a glass lens. It needs to be cut with some glassworking tools."
+	desc = "Набор стеклянных листов, предназначенных для обработки стекла. Этот идеально подходит для стеклянной линзы. Его необходимо разрезать с помощью инструментов для обработки стекла."
 	next_step = /obj/item/glasswork/glass_base/glass_lens_part1
 
 /obj/item/glasswork/glass_base/glass_lens/attackby(obj/item/I, mob/user, params)
@@ -92,7 +92,7 @@
 
 /obj/item/glasswork/glass_base/glass_lens_part1
 	name = "half glass fodder sheet (lens)"
-	desc = "Cut glass ready to be heated with something very hot."
+	desc = "Разрезанное стекло готово к нагреву чем-то очень горячим."
 	icon_state = "glass_base_half"
 	next_step = /obj/item/glasswork/glass_base/glass_lens_part2
 
@@ -105,7 +105,7 @@
 
 /obj/item/glasswork/glass_base/glass_lens_part2
 	name = "heated half glass fodder sheet (lens)"
-	desc = "Cut glass that has been heated once already and is ready to be heated again."
+	desc = "Обрезанное стекло, которое уже нагрели один раз и которое готово к повторному нагреву."
 	icon_state = "glass_base_heat"
 	next_step = /obj/item/glasswork/glass_base/glass_lens_part3
 
@@ -118,7 +118,7 @@
 
 /obj/item/glasswork/glass_base/glass_lens_part3
 	name = "heated glass blob (lens)"
-	desc = "Cut glass that has been heated into a blob. It needs to be attached to a glassblowing rod."
+	desc = "Разрезанное стекло, нагретое до состояния капли. Его необходимо прикрепить к стеклодувному стержню."
 	icon_state = "glass_base_molding"
 	next_step = /obj/item/glasswork/glass_base/glass_lens_part4
 
@@ -132,7 +132,7 @@
 
 /obj/item/glasswork/glass_base/glass_lens_part4
 	name = "glassblowing rod (lens)"
-	desc = "A hollow metal rod made for blowing glass. There is a blob of shapen glass at the end of it that needs to be cut off with some glassworking tools."
+	desc = "Полый металлический стержень, предназначенный для выдувания стекла. На конце есть капля фигурного стекла, которую нужно отрезать с помощью инструментов для обработки стекла."
 	icon_state = "blowing_rods_inuse"
 	next_step = /obj/item/glasswork/glass_base/glass_lens_part5
 
@@ -146,7 +146,7 @@
 
 /obj/item/glasswork/glass_base/glass_lens_part5
 	name = "unpolished glass (lens)"
-	desc = "An unpolished glass lens. It needs to be polished with some dry cloth."
+	desc = "Неполированная стеклянная линза. Её необходимо отполировать сухой тканью."
 	icon = 'icons/obj/glass_ware.dmi'
 	icon_state = "glass_optics"
 	next_step = /obj/item/glasswork/glass_base/glass_lens_part6
@@ -160,7 +160,7 @@
 
 /obj/item/glasswork/glass_base/glass_lens_part6
 	name = "unrefined glass (lens)"
-	desc = "A polished glass lens. It needs to be refined with some sandstone."
+	desc = "Полированная стеклянная линза. Её необходимо довести до нужной формы песчаником."
 	icon = 'icons/obj/glass_ware.dmi'
 	icon_state = "glass_optics"
 	next_step = /obj/item/glasswork/glass_base/lens
@@ -179,7 +179,7 @@
 
 /obj/item/glasswork/glass_base/spouty
 	name = "Glass fodder sheet (spout)"
-	desc = "A set of glass sheets set aside for glass working. This one is ideal for a spouty flask. It needs to be cut with some glassworking tools."
+	desc = "Набор стеклянных листов, предназначенных для обработки стекла. Этот вариант идеально подходит для колбы с носиком. Его необходимо разрезать с помощью инструментов для обработки стекла."
 	next_step = /obj/item/glasswork/glass_base/spouty_part2
 
 /obj/item/glasswork/glass_base/spouty/attackby(obj/item/I, mob/user, params)
@@ -191,7 +191,7 @@
 
 /obj/item/glasswork/glass_base/spouty_part2
 	name = "glass fodder sheet (spout)"
-	desc = "Cut glass ready to be heated with something very hot."
+	desc = "Разрезанное стекло готово к нагреву чем-то очень горячим."
 	icon_state = "glass_base_half"
 	next_step = /obj/item/glasswork/glass_base/spouty_part3
 
@@ -204,7 +204,7 @@
 
 /obj/item/glasswork/glass_base/spouty_part3
 	name = "heated glass blob (spout)"
-	desc = "Cut glass that has been heated into a blob. It needs to be attached to a glassblowing rod."
+	desc = "Разрезанное стекло, нагретое до состояния капли. Его необходимо прикрепить к стеклодувному стержню."
 	icon_state = "glass_base_molding"
 	next_step = /obj/item/glasswork/glass_base/spouty_part4
 
@@ -218,7 +218,7 @@
 
 /obj/item/glasswork/glass_base/spouty_part4
 	name = "glassblowing rod (spout)"
-	desc = "A hollow metal rod made for blowing glass. There is a blob of shapen glass at the end of it that needs to be cut off with some glassworking tools."
+	desc = "Полый металлический стержень, предназначенный для выдувания стекла. На конце есть капля фигурного стекла, которую нужно отрезать с помощью инструментов для обработки стекла."
 	icon_state = "blowing_rods_inuse"
 	next_step = /obj/item/reagent_containers/glass/beaker/flask/spouty
 
@@ -238,7 +238,7 @@
 
 /obj/item/glasswork/glass_base/flask_small
 	name = "glass fodder sheet (small flask)"
-	desc = "A set of glass sheets set aside for glass working. This one is ideal for a small flask. It needs to heated with something very hot."
+	desc = "Набор стеклянных листов, предназначенных для обработки стекла. Этот идеально подходит для небольшой колбы. Его нужно нагреть чем-нибудь очень горячим."
 	next_step = /obj/item/glasswork/glass_base/flask_small_part1
 
 /obj/item/glasswork/glass_base/flask_small/attackby(obj/item/I, mob/user, params)
@@ -250,7 +250,7 @@
 
 /obj/item/glasswork/glass_base/flask_small_part1
 	name = "heated glass blob (small flask)"
-	desc = "Glass that has been heated into a blob. It needs to be attached to a glassblowing rod."
+	desc = "Стекло, нагретое до состояния капли. Его необходимо прикрепить к стеклодувному стержню."
 	icon_state = "glass_base_molding"
 	next_step = /obj/item/glasswork/glass_base/flask_small_part2
 
@@ -264,7 +264,7 @@
 
 /obj/item/glasswork/glass_base/flask_small_part2
 	name = "glassblowing rod (small flask)"
-	desc = "A hollow metal rod made for blowing glass. There is a blob of shapen glass at the end of it that needs to be cut off with some glassworking tools."
+	desc = "Полый металлический стержень, предназначенный для выдувания стекла. На конце есть капля фигурного стекла, которую нужно отрезать с помощью инструментов для обработки стекла."
 	icon_state = "blowing_rods_inuse"
 	next_step = /obj/item/reagent_containers/glass/beaker/flask
 
@@ -284,7 +284,7 @@
 
 /obj/item/glasswork/glass_base/flask_large
 	name = "glass fodder sheet (large flask)"
-	desc = "A set of glass sheets set aside for glass working. This one is ideal for a large flask. It needs to heated with something very hot."
+	desc = "Набор стеклянных листов, предназначенных для обработки стекла. Этот вариант идеально подходит для большой колбы. Его нужно нагреть чем-нибудь очень горячим."
 	next_step = /obj/item/glasswork/glass_base/flask_large_part1
 
 /obj/item/glasswork/glass_base/flask_large/attackby(obj/item/I, mob/user, params)
@@ -296,7 +296,7 @@
 
 /obj/item/glasswork/glass_base/flask_large_part1
 	name = "heated glass blob (large flask)"
-	desc = "Glass that has been heated into a blob. It needs to be attached to a glassblowing rod."
+	desc = "Стекло, нагретое до состояния капли. Его необходимо прикрепить к стеклодувному стержню."
 	icon_state = "glass_base_molding"
 	next_step = /obj/item/glasswork/glass_base/flask_large_part2
 
@@ -310,7 +310,7 @@
 
 /obj/item/glasswork/glass_base/flask_large_part2
 	name = "glassblowing rod (small flask)"
-	desc = "A hollow metal rod made for blowing glass. There is a blob of shapen glass at the end of it that needs to be cut off with some glassworking tools."
+	desc = "Полый металлический стержень, предназначенный для выдувания стекла. На конце есть капля фигурного стекла, которую нужно отрезать с помощью инструментов для обработки стекла."
 	icon_state = "blowing_rods_inuse"
 	next_step = /obj/item/reagent_containers/glass/beaker/flask/large
 
@@ -330,7 +330,7 @@
 
 /obj/item/glasswork/glass_base/tea_plate
 	name = "glass fodder sheet (tea saucer)"
-	desc = "A set of glass sheets set aside for glass working. This one is ideal for a tea saucer. It needs to heated with something very hot."
+	desc = "Набор стеклянных листов для стекольных работ. Идеально подходит для изготовления чайного блюдца. Его нужно нагреть чем-нибудь очень горячим."
 	next_step = /obj/item/glasswork/glass_base/tea_plate1
 
 /obj/item/glasswork/glass_base/tea_plate/attackby(obj/item/I, mob/user, params)
@@ -342,7 +342,7 @@
 
 /obj/item/glasswork/glass_base/tea_plate1
 	name = "heated glass blob (tea saucer)"
-	desc = "Glass that has been heated into a blob. It needs to be attached to a glassblowing rod."
+	desc = "Стекло, нагретое до состояния капли. Его необходимо прикрепить к стеклодувному стержню."
 	icon_state = "glass_base_molding"
 	next_step = /obj/item/glasswork/glass_base/tea_plate2
 
@@ -356,7 +356,7 @@
 
 /obj/item/glasswork/glass_base/tea_plate2
 	name = "glassblowing rod (tea saucer)"
-	desc = "A hollow metal rod made for blowing glass. There is a blob of shapen glass at the end of it that needs to be cut off with some glassworking tools."
+	desc = "Полый металлический стержень, предназначенный для выдувания стекла. На конце есть капля фигурного стекла, которую нужно отрезать с помощью инструментов для обработки стекла."
 	icon_state = "blowing_rods_inuse"
 	next_step = /obj/item/glasswork/glass_base/tea_plate3
 
@@ -370,7 +370,7 @@
 
 /obj/item/glasswork/glass_base/tea_plate3
 	name = "unpolished glass saucer (tea saucer)"
-	desc = "An unpolished glass saucer. It needs to be polished with some dry cloth."
+	desc = "Неполированное стеклянное блюдце. Его необходимо отполировать сухой тканью."
 	icon_state = "glass_base_half"
 	next_step = /obj/item/tea_plate
 
@@ -389,7 +389,7 @@
 
 /obj/item/glasswork/glass_base/tea_cup
 	name = "glass fodder sheet (tea cup)"
-	desc = "A set of glass sheets set aside for glass working. This one is ideal for a tea cup. It needs to heated with something very hot."
+	desc = "Набор стеклянных листов для стекольных работ. Идеально подходит для изготовления чайной чашки. Его нужно нагреть чем-нибудь очень горячим."
 	next_step = /obj/item/glasswork/glass_base/tea_cup1
 
 /obj/item/glasswork/glass_base/tea_cup/attackby(obj/item/I, mob/user, params)
@@ -401,7 +401,7 @@
 
 /obj/item/glasswork/glass_base/tea_cup1
 	name = "heated glass blob (tea cup)"
-	desc = "Glass that has been heated into a blob. It needs to be attached to a glassblowing rod."
+	desc = "Стекло, нагретое до состояния капли. Его необходимо прикрепить к стеклодувному стержню."
 	icon_state = "glass_base_molding"
 	next_step = /obj/item/glasswork/glass_base/tea_cup2
 
@@ -415,7 +415,7 @@
 
 /obj/item/glasswork/glass_base/tea_cup2
 	name = "glassblowing rod (tea cup)"
-	desc = "A hollow metal rod made for blowing glass. There is a blob of shapen glass at the end of it that needs to be cut off with some glassworking tools."
+	desc = "Полый металлический стержень, предназначенный для выдувания стекла. На конце есть капля фигурного стекла, которую нужно отрезать с помощью инструментов для обработки стекла."
 	icon_state = "blowing_rods_inuse"
 	next_step = /obj/item/glasswork/glass_base/tea_cup3
 
@@ -429,7 +429,7 @@
 
 /obj/item/glasswork/glass_base/tea_cup3
 	name = "unpolished glass cup (tea cup)"
-	desc = "An unpolished glass cup. It needs to be polished with some dry cloth."
+	desc = "Неполированная стеклянная чашка. Её необходимо отполировать сухой тканью."
 	icon_state = "glass_base_half"
 	next_step = /obj/item/glasswork/glass_base/tea_cup4
 
@@ -442,7 +442,7 @@
 
 /obj/item/glasswork/glass_base/tea_cup4
 	name = "polished glass cup (tea cup)"
-	desc = "A polished glass cup. It needs some extra glass to form a handle."
+	desc = "Полированная стеклянная чашка. Для формирования ручки потребуется дополнительное стекло."
 	icon_state = "glass_base_half"
 	next_step = /obj/item/tea_cup
 

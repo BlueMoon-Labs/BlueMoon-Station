@@ -2,7 +2,7 @@
 	dying_key = DYE_REGISTRY_GLOVES
 
 /obj/item/clothing/gloves/color/yellow
-	desc = "These gloves will protect the wearer from electric shock."
+	desc = "Эти перчатки защитят пользователя от поражения электрическим током."
 	name = "Insulated Gloves"
 	icon_state = "yellow"
 	item_state = "ygloves"
@@ -25,7 +25,7 @@
 
 /obj/item/toy/sprayoncan
 	name = "spray-on insulation applicator"
-	desc = "What is the number one problem facing our station today?"
+	desc = "Какая проблема номер один стоит сегодня перед нашей станцией?"
 	icon = 'icons/obj/clothing/gloves.dmi'
 	icon_state = "sprayoncan"
 
@@ -46,7 +46,7 @@
 		qdel(src)
 
 /obj/item/clothing/gloves/color/yellow/sprayon
-	desc = "How're you gonna get 'em off, nerd?"
+	desc = "Как ты собираешься их снять, ботаник?"
 	name = "spray-on insulated gloves"
 	icon_state = "sprayon"
 	item_state = "sprayon"
@@ -73,7 +73,7 @@
 	qdel(src) //loose nodrop items bad
 
 /obj/item/clothing/gloves/color/fyellow                             //Cheap Chinese Crap
-	desc = "These gloves are cheap knockoffs of the coveted ones - no way this can end badly."
+	desc = "Эти перчатки — дешевая подделка заветных перчаток, и это никак не может закончиться плохо."
 	name = "budget insulated gloves"
 	icon_state = "yellow"
 	item_state = "ygloves"
@@ -87,7 +87,7 @@
 	siemens_coefficient = pick(0,0.5,0.5,0.5,0.5,0.75,1.5)
 
 /obj/item/clothing/gloves/color/fyellow/old
-	desc = "Old and worn out insulated gloves, hopefully they still work."
+	desc = "Старые изношенные диэлектрические перчатки. Будем надеяться, они ещё работают."
 	name = "worn out insulated gloves"
 
 /obj/item/clothing/gloves/color/fyellow/old/Initialize(mapload)
@@ -95,7 +95,7 @@
 	siemens_coefficient = pick(0,0,0,0.5,0.5,0.5,0.75)
 
 /obj/item/clothing/gloves/cut
-	desc = "These gloves would protect the wearer from electric shock.. if the fingers were covered."
+	desc = "Эти перчатки защитили бы пользователя от поражения электрическим током... если бы пальцы были закрыты."
 	name = "fingerless insulated gloves"
 	icon_state = "yellowcut"
 	item_state = "yglovescut"
@@ -106,7 +106,7 @@
 	strip_mod = 0.8
 
 /obj/item/clothing/gloves/cut/family
-	desc = "The old gloves your great grandfather stole from Engineering, many moons ago. They've seen some tough times recently."
+	desc = "Старые перчатки, которые ваш прадедушка украл в инженерном отделе много лун назад. В последнее время они пережили трудные времена."
 	name = "fingerless insulated gloves"
 
 /obj/item/clothing/gloves/color/yellow/attackby(obj/item/I, mob/user, params)
@@ -128,7 +128,7 @@
 	..()
 
 /obj/item/clothing/gloves/color/black
-	desc = "These gloves are fire-resistant."
+	desc = "Эти перчатки огнестойкие."
 	name = "black gloves"
 	icon_state = "black"
 	item_state = "blackgloves"
@@ -159,67 +159,67 @@
 
 /obj/item/clothing/gloves/color/orange
 	name = "orange gloves"
-	desc = "A pair of gloves, they don't look special in any way."
+	desc = "Ничем не примечательная пара перчаток."
 	icon_state = "orange"
 	item_state = "orangegloves"
 
 /obj/item/clothing/gloves/color/red
 	name = "red gloves"
-	desc = "A pair of gloves, they don't look special in any way."
+	desc = "Ничем не примечательная пара перчаток."
 	icon_state = "red"
 	item_state = "redgloves"
 
 /obj/item/clothing/gloves/color/red/insulated
 	name = "insulated gloves"
-	desc = "These gloves will protect the wearer from electric shock."
+	desc = "Эти перчатки защитят пользователя от поражения электрическим током."
 	siemens_coefficient = 0
 	permeability_coefficient = 0.05
 	resistance_flags = NONE
 
 /obj/item/clothing/gloves/color/rainbow
 	name = "rainbow gloves"
-	desc = "A pair of gloves, they don't look special in any way."
+	desc = "Ничем не примечательная пара перчаток."
 	icon_state = "rainbow"
 	item_state = "rainbowgloves"
 
 /obj/item/clothing/gloves/color/blue
 	name = "blue gloves"
-	desc = "A pair of gloves, they don't look special in any way."
+	desc = "Ничем не примечательная пара перчаток."
 	icon_state = "blue"
 	item_state = "bluegloves"
 
 /obj/item/clothing/gloves/color/purple
 	name = "purple gloves"
-	desc = "A pair of gloves, they don't look special in any way."
+	desc = "Ничем не примечательная пара перчаток."
 	icon_state = "purple"
 	item_state = "purplegloves"
 
 /obj/item/clothing/gloves/color/green
 	name = "green gloves"
-	desc = "A pair of gloves, they don't look special in any way."
+	desc = "Ничем не примечательная пара перчаток."
 	icon_state = "green"
 	item_state = "greengloves"
 
 /obj/item/clothing/gloves/color/grey
 	name = "grey gloves"
-	desc = "A pair of gloves, they don't look special in any way."
+	desc = "Ничем не примечательная пара перчаток."
 	icon_state = "gray"
 	item_state = "graygloves"
 
 /obj/item/clothing/gloves/color/light_brown
 	name = "light brown gloves"
-	desc = "A pair of gloves, they don't look special in any way."
+	desc = "Ничем не примечательная пара перчаток."
 	icon_state = "lightbrown"
 	item_state = "lightbrowngloves"
 
 /obj/item/clothing/gloves/color/brown
 	name = "brown gloves"
-	desc = "A pair of gloves, they don't look special in any way."
+	desc = "Ничем не примечательная пара перчаток."
 	icon_state = "brown"
 	item_state = "browngloves"
 
 /obj/item/clothing/gloves/color/captain
-	desc = "Regal blue gloves, with a nice gold trim, a diamond anti-shock coating, and an integrated thermal barrier. Swanky."
+	desc = "Королевские синие перчатки с красивой золотой отделкой, алмазным диэлектрическим покрытием и встроенным термобарьером. Шикарно."
 	name = "captain's gloves"
 	icon_state = "captain"
 	item_state = "egloves"
@@ -262,7 +262,7 @@
 
 /obj/item/clothing/gloves/color/latex/nitrile/infiltrator
 	name = "insidious combat gloves"
-	desc = "Specialized combat gloves for carrying people around. Transfers tactical kidnapping knowledge to the user via the use of nanochips."
+	desc = "Специализированные боевые перчатки для переноски людей. С помощью наночипов передают владельцу знания о тактических похищениях."
 	icon_state = "infiltrator"
 	item_state = "infiltrator"
 	siemens_coefficient = 0
@@ -271,7 +271,7 @@
 
 /obj/item/clothing/gloves/color/latex/engineering
 	name = "tinker's gloves"
-	desc = "Overdesigned engineering gloves that have automated construction subrutines dialed in, allowing for faster construction while worn."
+	desc = "Излишне усложнённые инженерные перчатки со встроенными строительными подпрограммами, позволяющими быстрее строить, пока перчатки надеты."
 	icon = 'icons/obj/clothing/clockwork_garb.dmi'
 	icon_state = "clockwork_gauntlets"
 	item_state = "clockwork_gauntlets"
@@ -282,6 +282,6 @@
 
 /obj/item/clothing/gloves/color/white
 	name = "white gloves"
-	desc = "These look pretty fancy."
+	desc = "Они выглядят довольно причудливо."
 	icon_state = "white"
 	item_state = "wgloves"

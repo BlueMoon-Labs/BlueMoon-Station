@@ -7,7 +7,7 @@
 
 /atom/movable/screen/alert/status_effect/agent_pinpointer/vassal_edition
 	name = "Blood Bond"
-	desc = "You always know where your master is."
+	desc = "Вы всегда знаете, где ваш хозяин."
 
 /datum/status_effect/agent_pinpointer/vassal_edition
 	id = "agent_pinpointer"

@@ -1,6 +1,6 @@
 /obj/item/seeds/surik
 	name = "pack of surik seeds"
-	desc = "These seeds grow into surik plants."
+	desc = "Из этих семян вырастают растения сурик."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/seeds.dmi'
 	icon_state = "surik"
 	species = "surik"
@@ -18,7 +18,7 @@
 /obj/item/reagent_containers/food/snacks/grown/surik
 	seed = /obj/item/seeds/surik
 	name = "surik"
-	desc = "It's a little piece of surik."
+	desc = "Это маленький кусочек сурика."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/harvests.dmi'
 	icon_state = "surik"
 	filling_color = "#FF4500"

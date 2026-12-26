@@ -3,7 +3,7 @@
 
 /obj/item/implant/exile
 	name = "exile implant"
-	desc = "Prevents you from returning from away missions."
+	desc = "Не позволяет вам вернуться с выездных миссий."
 	activated = 0
 
 /obj/item/implant/exile/get_data()
@@ -18,5 +18,5 @@
 
 /obj/item/implantcase/exile
 	name = "implant case - 'Exile'"
-	desc = "A glass case containing an exile implant."
+	desc = "Стеклянный футляр с имплантом изгнания."
 	imp_type = /obj/item/implant/exile

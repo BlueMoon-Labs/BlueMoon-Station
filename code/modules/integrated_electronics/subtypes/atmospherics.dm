@@ -46,7 +46,7 @@
 // - gas pump - // **works**
 /obj/item/integrated_circuit/atmospherics/pump
 	name = "gas pump"
-	desc = "Somehow moves gases between two tanks, canisters, and other gas containers."
+	desc = "Каким-то образом перемещает газы между двумя резервуарами, канистрами и другими газовыми контейнерами."
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
 	inputs = list(
 			"source" = IC_PINTYPE_REF,
@@ -144,7 +144,7 @@
 // - volume pump - // **Works**
 /obj/item/integrated_circuit/atmospherics/pump/volume
 	name = "volume pump"
-	desc = "Moves gases between two tanks, canisters, and other gas containers by using their volume, up to 200 L/s."
+	desc = "Перемещает газы между двумя резервуарами, канистрами и другими газовыми контейнерами, используя их объем, со скоростью до 200 л/с."
 	extended_desc = " Use negative volume to move air from target to source. Note that only part of the gas is moved on each transfer. Its maximum pumping volume is capped at 1000kPa."
 
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
@@ -196,7 +196,7 @@
 /obj/item/integrated_circuit/atmospherics/pump/vent
 	name = "gas vent"
 	extended_desc = "Use negative volume to move air from target to environment. Note that only part of the gas is moved on each transfer. Unlike the gas pump, this one keeps pumping even further to pressures of 9000 pKa and it is not advised to use it on tank circuits."
-	desc = "Moves gases between the environment and adjacent gas containers."
+	desc = "Перемещает газы между окружающей средой и соседними газовыми контейнерами."
 	inputs = list(
 			"container" = IC_PINTYPE_REF,
 			"target pressure" = IC_PINTYPE_NUMBER
@@ -233,8 +233,8 @@
 // - integrated connector - // Can connect and disconnect properly
 /obj/item/integrated_circuit/atmospherics/connector
 	name = "integrated connector"
-	desc = "Creates an airtight seal with standard connectors found on the floor, \
-		 	allowing the assembly to exchange gases with a pipe network."
+	desc = "Герметично подключается к стандартным напольным разъёмам, \
+		позволяя обмениваться газом с трубопроводом."
 	extended_desc = "This circuit will automatically attempt to locate and connect to ports on the floor beneath it when activated. \
 					You <b>must</b> set a target before connecting."
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
@@ -300,7 +300,7 @@
 // - gas filter - // **works**
 /obj/item/integrated_circuit/atmospherics/pump/filter
 	name = "gas filter"
-	desc = "Filters one gas out of a mixture."
+	desc = "Отфильтровывает один газ из смеси."
 	complexity = 20
 	size = 8
 	spawn_flags = IC_SPAWN_RESEARCH
@@ -416,7 +416,7 @@
 // - gas mixer - // **works**
 /obj/item/integrated_circuit/atmospherics/pump/mixer
 	name = "gas mixer"
-	desc = "Mixes 2 different types of gases."
+	desc = "Смешивает 2 разных типа газов."
 	complexity = 20
 	size = 8
 	spawn_flags = IC_SPAWN_RESEARCH
@@ -482,7 +482,7 @@
 // - integrated tank - // **works**
 /obj/item/integrated_circuit/atmospherics/tank
 	name = "integrated tank"
-	desc = "A small tank for the storage of gases."
+	desc = "Небольшой резервуар для хранения газов."
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
 	size = 4
 	activators = list(
@@ -534,7 +534,7 @@
 // - large integrated tank - // **works**
 /obj/item/integrated_circuit/atmospherics/tank/large
 	name = "large integrated tank"
-	desc = "A less small tank for the storage of gases."
+	desc = "Менее маленький резервуар для хранения газов."
 	volume = 9
 	size = 12
 	spawn_flags = IC_SPAWN_RESEARCH
@@ -543,7 +543,7 @@
 // - freezer tank - // **works**
 /obj/item/integrated_circuit/atmospherics/tank/freezer
 	name = "freezer tank"
-	desc = "Cools the gas it contains to a preset temperature."
+	desc = "Охлаждает содержащийся в нем газ до заданной температуры."
 	volume = 6
 	size = 8
 	inputs = list(
@@ -577,7 +577,7 @@
 // - heater tank - // **works**
 /obj/item/integrated_circuit/atmospherics/tank/freezer/heater
 	name = "heater tank"
-	desc = "Heats the gas it contains to a preset temperature."
+	desc = "Нагревает содержащийся в нем газ до заданной температуры."
 	volume = 6
 	inputs = list(
 		"target temperature" = IC_PINTYPE_NUMBER,
@@ -607,7 +607,7 @@
 // - atmospheric cooler - // **works**
 /obj/item/integrated_circuit/atmospherics/cooler
 	name = "atmospheric cooler circuit"
-	desc = "Cools the air around it."
+	desc = "Охлаждает воздух вокруг себя."
 	volume = 6
 	size = 13
 	spawn_flags = IC_SPAWN_RESEARCH
@@ -655,7 +655,7 @@
 // - atmospheric heater - // **works**
 /obj/item/integrated_circuit/atmospherics/cooler/heater
 	name = "atmospheric heater circuit"
-	desc = "Heats the air around it."
+	desc = "Нагревает воздух вокруг себя."
 
 /obj/item/integrated_circuit/atmospherics/cooler/heater/on_data_written()
 	temperature = max(293.15,min(323.15,get_pin_data(IC_INPUT, 1)))
@@ -686,7 +686,7 @@
 	category_text = "Atmospherics"
 	cooldown_per_use = 1
 	name = "tank slot"
-	desc = "Lets you add a tank to your assembly and remove it even when the assembly is closed."
+	desc = "Позволяет добавить резервуар в сборку и удалить его, даже если сборка закрыта."
 	extended_desc = "It can help you extract gases easier."
 	complexity = 25
 	size = 30

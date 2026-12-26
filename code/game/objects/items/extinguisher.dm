@@ -1,6 +1,6 @@
 /obj/item/extinguisher
 	name = "fire extinguisher"
-	desc = "A traditional red fire extinguisher."
+	desc = "Традиционный красный огнетушитель."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "fire_extinguisher0"
 	item_state = "fire_extinguisher"
@@ -28,7 +28,7 @@
 
 /obj/item/extinguisher/mini
 	name = "pocket fire extinguisher"
-	desc = "A light and compact fibreglass-framed model fire extinguisher."
+	desc = "Легкая и компактная модель огнетушителя в корпусе из стекловолокна."
 	icon_state = "miniFE0"
 	item_state = "miniFE"
 	hitsound = null	//it is much lighter, after all.
@@ -43,7 +43,7 @@
 
 /obj/item/extinguisher/mini/family
 	name = "pocket fire extinguisher"
-	desc = "A old fashen pocket fire extinguisher that has been modified with a larger water tank, and a small high-power sprayer. It feels cool to the touch and has a small humming to it..."
+	desc = "Старый карманный огнетушитель, в который добавлен резервуар для воды большего размера и небольшой мощный распылитель. На ощупь он прохладный и немного гудит..."
 	icon_state = "miniFE0"
 	item_state = "miniFE"
 	throwforce = 1
@@ -61,7 +61,7 @@
 
 /obj/item/extinguisher/advanced
 	name = "advanced fire extinguisher"
-	desc = "Used to stop thermonuclear fires from spreading inside your engine. Refuel it from specialized foam tank"
+	desc = "Используется для предотвращения распространения термоядерного пожара внутри двигателя. Заправляйте его из специализированного пенобака."
 	icon_state = "foam_extinguisher0"
 	item_state = "foam_extinguisher"
 	dog_fashion = null

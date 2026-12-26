@@ -7,7 +7,7 @@
 /area/icemoon/underground/explored)
 "y" = (
 /mob/living/simple_animal/hostile/megafauna/dragon{
-	desc = "Hunted to extinction, the icey moon of lavaland is the final resting place for these creatures.";
+	desc = "Истреблённые охотой, эти существа нашли последнее пристанище на ледяной луне Лаваленда.";
 	name = "the last ash drake"
 	},
 /turf/open/floor/mineral/gold,

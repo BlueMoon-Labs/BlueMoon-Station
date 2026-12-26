@@ -2,7 +2,7 @@
 
 /obj/item/debug/human_spawner
 	name = "human spawner"
-	desc = "Spawn a human by aiming at a turf and clicking. Use in hand to change type."
+	desc = "Создайте человека, нацелившись на клетку и щёлкнув. Используйте в руке, чтобы изменить тип."
 	icon = 'icons/obj/guns/magic.dmi'
 	icon_state = "nothingwand"
 	item_state = "wand"
@@ -27,7 +27,7 @@
 // Revive this once we purge all the istype checks for tools for tool_behaviour
 /obj/item/debug/omnitool
 	name = "omnitool"
-	desc = "The original hypertool, born before them all. Use it in hand to unleash it's true power."
+	desc = "Оригинальный гиперинструмент, родившийся раньше всех. Используйте его в руках, чтобы раскрыть его истинную силу."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "hypertool"
 	item_state = "hypertool"
@@ -110,7 +110,7 @@
 
 /obj/item/debug/eraser
 	name = "eraser"
-	desc = "Erases things from reality."
+	desc = "Стирает вещи из реальности."
 	icon = 'icons/obj/guns/magic.dmi'
 	icon_state = "arcanewand"
 	item_state = "wand"

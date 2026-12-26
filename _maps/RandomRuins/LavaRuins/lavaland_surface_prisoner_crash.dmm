@@ -87,7 +87,7 @@
 /area/lavaland/surface/outdoors/explored)
 "u" = (
 /obj/structure/closet/crate/internals{
-	desc = "An emergency supply crate with the NT logo attached to it, it has a small reading below which seems to signify that you probably shouldn't open this incase of an emergency. It also says only for security personell"
+	desc = "Ящик с припасами для экстренных случаев с прикрепленным к нему логотипом NT. Ниже есть небольшая надпись, которая, похоже, означает, что вам, вероятно, не следует открывать этот ящик в случае чрезвычайной ситуации. Там также написано, что только для сотрудников службы безопасности."
 	},
 /obj/item/storage/toolbox/mechanical,
 /obj/item/tank/internals/emergency_oxygen,
@@ -151,7 +151,7 @@
 "M" = (
 /obj/effect/mob_spawn/human/nanotrasensoldier,
 /obj/item/gun/ballistic/automatic/pistol/m1911{
-	desc = "A classic .45 handgun with a small magazine capacity, this one has a name engraved on it that reads 'Samantha'";
+	desc = "Классический пистолет калибра .45 с небольшим магазином; на этом экземпляре выгравировано имя «Samantha».";
 	name = "Samantha"
 	},
 /obj/effect/decal/cleanable/blood,
@@ -185,7 +185,7 @@
 /area/ruin/space/has_grav)
 "X" = (
 /obj/structure/closet/wardrobe/red{
-	desc = "The Pilot won't be needing any of this....";
+	desc = "Пилоту ничего из этого не понадобится....";
 	name = "Pilots Belongings"
 	},
 /obj/item/ammo_box/c45,

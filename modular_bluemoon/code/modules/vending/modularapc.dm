@@ -1,6 +1,6 @@
 /obj/machinery/vending/modularpc
 	name = "\improper Deluxe Silicate Solutions"
-	desc = "Your dream PC, just a few credits away!."
+	desc = "Компьютер вашей мечты всего в нескольких кредитах!"
 	icon_state = "modularpc"
 	icon_deny = "modularpc-deny"
 	light_mask = "modular-light-mask"

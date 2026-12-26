@@ -1,6 +1,6 @@
 /obj/structure/hivebot_beacon
 	name = "beacon"
-	desc = "Some odd beacon thing."
+	desc = "Какой-то странный маяк."
 	icon = 'icons/mob/hivebot.dmi'
 	icon_state = "def_radar-off"
 	anchored = TRUE

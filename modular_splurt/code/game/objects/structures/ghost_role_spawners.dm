@@ -96,7 +96,7 @@
 //Characters in this role could have been conscious for a long time, surviving on the planet. They may also know Draconic language by contacting with ashwalkers.
 /obj/effect/mob_spawn/human/wandering_hermit
 	name = "Portable Dangerous-Environment Sleeper"
-	desc = "The glass is slightly cracked, but there is still air inside. You can see somebody inside. They seems to be sleeping deeply."
+	desc = "Стекло слегка треснуло, но внутри ещё есть воздух. За стеклом виден кто-то, погружённый в глубокий сон."
 	job_description = "Wandering Hermit"
 	icon = 'icons/obj/lavaland/spawners.dmi'
 	icon_state = "cryostasis_sleeper"
@@ -133,7 +133,7 @@
 //Splurt-Specific Space Hotel Staff
 /obj/effect/mob_spawn/human/hotel_staff/splurt
 	name = "Staff Sleeper"
-	desc = "A sleeper designed for long-term stasis between guest visits."
+	desc = "Спальное место, предназначенное для длительного стаза между визитами гостей."
 	mob_name = "hotel staff member"
 	job_description = "Hotel Staff"
 	icon = 'icons/obj/machines/sleeper.dmi'

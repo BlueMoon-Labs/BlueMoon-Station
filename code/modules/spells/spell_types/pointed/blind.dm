@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/pointed/trigger/blind
 	name = "Blind"
-	desc = "This spell temporarily blinds a single target."
+	desc = "Это заклинание временно ослепляет одну цель."
 	school = "transmutation"
 	charge_max = 300
 	clothes_req = FALSE

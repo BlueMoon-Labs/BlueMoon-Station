@@ -1,6 +1,6 @@
 /obj/item/gun/ballistic/revolver
 	name = "\improper .357 revolver"
-	desc = "A suspicious revolver. Uses .357 ammo." //usually used by syndicates
+	desc = "Подозрительный револьвер. Использует патроны .357." //usually used by syndicates
 	icon_state = "revolver"
 	mag_type = /obj/item/ammo_box/magazine/internal/cylinder
 	fire_sound = "sound/weapons/revolvershot.ogg"
@@ -66,7 +66,7 @@
 /obj/item/gun/ballistic/revolver/verb/spin()
 	set name = "Spin Chamber"
 	set category = "Object"
-	set desc = "Click to spin your revolver's chamber."
+	set desc = "Нажмите, чтобы прокрутить барабан револьвера."
 
 	var/mob/M = usr
 
@@ -114,7 +114,7 @@
 
 /obj/item/gun/ballistic/revolver/detective
 	name = "\improper .38 Mars Special"
-	desc = "A cheap Martian knock-off of a classic law enforcement firearm. Uses .38-special rounds."
+	desc = "Дешёвая марсианская копия классического полицейского оружия. Использует патроны .38 Special."
 	icon_state = "detective"
 	mag_type = /obj/item/ammo_box/magazine/internal/cylinder/rev38
 	obj_flags = UNIQUE_RENAME
@@ -156,7 +156,7 @@
 				to_chat(user, "<span class='warning'>You can't modify it!</span>")
 				return TRUE
 			magazine.caliber = list("357")
-			desc = "The barrel and chamber assembly seems to have been modified."
+			desc = "Судя по всему, ствол и барабан были модифицированы."
 			to_chat(user, "<span class='notice'>You reinforce the barrel of [src]. Now it will fire .357 rounds.</span>")
 	else
 		to_chat(user, "<span class='notice'>You begin to revert the modifications to [src]...</span>")
@@ -176,7 +176,7 @@
 
 /obj/item/gun/ballistic/revolver/requiem
 	name = "\improper Requiem"
-	desc = "A massive Nanotrasen heavy assault revolver chambered in 12.7x55mm. Issued in tiny numbers to Central Command and asset-protection details. The cylinder only accepts 12.7x55mm cartridges — not .357."
+	desc = "Массивный тяжёлый штурмовой револьвер НаноТрейзен под патрон 12,7x55 мм. В крайне малых количествах выдаётся Центральному командованию и отрядам защиты активов. Барабан принимает только патроны 12,7x55 мм, но не .357."
 	icon = 'modular_bluemoon/icons/obj/guns/requiem_revolver.dmi'
 	icon_state = "revolver"
 	item_state = "revolver"
@@ -209,13 +209,13 @@
 
 /obj/item/gun/ballistic/revolver/mateba
 	name = "\improper Unica 6 auto-revolver"
-	desc = "A retro high-powered autorevolver typically used by officers of the New Russia military. Uses .357 ammo."
+	desc = "Мощный ретро-авторевольвер, обычно используемый офицерами армии Новороссии. Использует патроны .357."
 	icon_state = "mateba" //Поменял стандартную иконку Револьвера Русских.
 	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_POCKETS
 
 /obj/item/gun/ballistic/revolver/golden
 	name = "\improper Golden revolver"
-	desc = "This ain't no game, ain't never been no show, And I'll gladly gun down the oldest lady you know. Uses .357 ammo."
+	desc = "Это не игра и никогда не было шоу. Я с радостью пристрелю самую старую из твоих знакомых старушек. Использует патроны .357."
 	icon_state = "goldrevolver"
 	fire_sound = 'sound/weapons/resonator_blast.ogg'
 	recoil = 8
@@ -224,7 +224,7 @@
 
 /obj/item/gun/ballistic/revolver/nagant
 	name = "\improper Nagant revolver"
-	desc = "An old model of revolver that originated in Russia. Able to be suppressed. Uses 7.62x38mmR ammo."
+	desc = "Старая модель револьвера родом из России. Поддерживает установку глушителя. Использует патроны 7,62x38 ммR."
 	icon_state = "nagant"
 	can_suppress = TRUE
 	fire_sound = "sound/weapons/revolvershot2.ogg"
@@ -237,7 +237,7 @@
 
 /obj/item/gun/ballistic/revolver/russian
 	name = "\improper Russian revolver"
-	desc = "A Russian-made revolver for drinking games. Uses .357 ammo, and has a mechanism requiring you to spin the chamber before each trigger pull."
+	desc = "Револьвер российского производства для застольных игр. Использует патроны .357; механизм требует прокрутить барабан перед каждым нажатием на спусковой крючок."
 	icon_state = "russianrevolver"
 	mag_type = /obj/item/ammo_box/magazine/internal/cylinder/rus357
 	var/spun = FALSE
@@ -320,7 +320,7 @@
 
 /obj/item/gun/ballistic/revolver/russian/soul
 	name = "cursed Russian revolver"
-	desc = "To play with this revolver requires wagering your very soul."
+	desc = "Чтобы сыграть с этим револьвером, нужно поставить на карту всю свою душу."
 
 /obj/item/gun/ballistic/revolver/russian/soul/shoot_self(mob/living/user)
 	..()
@@ -337,7 +337,7 @@
 /obj/item/gun/ballistic/revolver/doublebarrel
 	name = "double-barreled shotgun"
 	icon = 'icons/obj/guns/projectile.dmi'
-	desc = "A true classic."
+	desc = "Настоящая классика."
 	icon_state = "dshotgun"
 	item_state = "dshotgun-wielded"
 	w_class = WEIGHT_CLASS_BULKY
@@ -390,7 +390,7 @@
 
 /obj/item/gun/ballistic/revolver/doublebarrel/improvised
 	name = "improvised shotgun"
-	desc = "A shoddy break-action breechloaded shotgun. Less ammo-efficient than an actual shotgun, but still packs a punch."
+	desc = "Кое-как собранное ружьё с переломным стволом. Менее эффективно расходует боеприпасы, чем полноценный дробовик, но всё ещё бьёт сильно."
 	icon_state = "ishotgun"
 	item_state = "shotgun"
 	w_class = WEIGHT_CLASS_BULKY
@@ -430,7 +430,7 @@
 
 /obj/item/gun/ballistic/revolver/doublebarrel/improvised/sawn
 	name = "sawn-off improvised shotgun"
-	desc = "The barrel and stock have been sawn and filed down; it can fit in backpacks. You wont want to shoot two of these at once if you value your wrists."
+	desc = "Ствол и приклад укорочены, так что ружьё помещается в рюкзак. Если дорожите запястьями, не стреляйте из двух таких одновременно."
 	icon_state = "ishotgun"
 	item_state = "gun"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -454,7 +454,7 @@
 // Вырастает из гатфрута. Барабан намертво запечатан смолой, поэтому перезарядить его нельзя.
 /obj/item/gun/ballistic/revolver/gatfruit
 	name = "\improper .357 gatfruit revolver"
-	desc = "A suspicious revolver grown from a gatfruit. Its cylinder is fused shut by hardened plant resin, making reloading impossible."
+	desc = "Подозрительный револьвер, выросший из гатфрута. Его барабан намертво запечатан затвердевшей растительной смолой, что делает перезарядку невозможной."
 
 /obj/item/gun/ballistic/revolver/gatfruit/attackby(obj/item/A, mob/user, params)
 	if(istype(A, /obj/item/ammo_box) || istype(A, /obj/item/ammo_casing))
@@ -485,7 +485,7 @@
 // ---------- Code originally from VoreStation ----------
 /obj/item/gun/ballistic/revolver/mws
 	name = "MWS-01 'Big Iron'"
-	desc = "Modular Weapon System-01, помещается на вашем бедре."
+	desc = "Модульная оружейная система-01. Помещается в набедренной кобуре."
 	icon = 'icons/obj/guns/projectile.dmi'
 	icon_state = "mws"
 	fire_sound = 'sound/weapons/MWSfire.ogg' //i spent 1 hour making a cool sound but byond just compresses it to shit so have this instead >:(
@@ -597,7 +597,7 @@
 
 /obj/item/gun/ballistic/revolver/Condemnation
 	name = "\improper Condemnation"
-	desc = "A grim harbinger clad in blackened steel and intricate gold engravings. Condemnation does not seek repentance; it seeks an end. It is designed to look into the darkness of the Bayou, weigh the sins of the wicked, and deliver a heavy .45 caliber verdict that sends them straight to the abyss."
+	desc = "Мрачный предвестник, облачённый в чернёную сталь с затейливой золотой гравировкой. «Condemnation» не ищет покаяния — лишь конца. Его предназначение — вглядываться во тьму байу, взвешивать грехи нечестивцев и выносить весомый приговор калибра .45, отправляющий их прямо в бездну."
 	icon = 'modular_bluemoon/icons/obj/guns/revolvers.dmi'
 	fire_sound = "modular_bluemoon/fluffs/sound/weapon/Apostle.ogg"
 	icon_state = "condemnation"
@@ -612,7 +612,7 @@
 
 /obj/item/gun/ballistic/revolver/Salvation
 	name = "\improper Salvation"
-	desc = "The pristine mirror to its darker twin, forged from cold silver and adorned with gold filigree. Salvation represents the final mercy of the Order. It fires not out of malice, but to cleanse the flesh and release the corrupted souls from their earthly torment, granting peace through blood and fire."
+	desc = "Безупречное отражение своего тёмного близнеца, выкованное из холодного серебра и украшенное золотой филигранью. «Salvation» воплощает последнее милосердие Ордена. Оно стреляет не из злобы, а чтобы очистить плоть и освободить осквернённые души от земных мук, даруя покой через кровь и огонь."
 	icon = 'modular_bluemoon/icons/obj/guns/revolvers.dmi'
 	fire_sound = "modular_bluemoon/fluffs/sound/weapon/Apostle.ogg"
 	icon_state = "salvation"
@@ -715,7 +715,7 @@
 
 /obj/item/gun/ballistic/revolver/Apostle //сбухам новый револьвер, урон чуть больше чем енфорсер, меньше, чем у дека, лучше енфорсера разнообразием патрон
 	name = "\improper Apostle"
-	desc = "A precise tool of holy law crafted for the parish enforcers. Its heavy .41 caliber rounds deliver steady, unforgiving judgement, turning every standard patrol into a righteous crusade through the blighted swamps."
+	desc = "Точный инструмент священного закона, созданный для приходских стражей порядка. Его тяжёлые пули калибра .41 неизменно выносят неумолимый приговор, превращая каждое обычное патрулирование в праведный крестовый поход по проклятым болотам."
 	icon = 'modular_bluemoon/icons/obj/guns/revolvers.dmi'
 	fire_sound = "modular_bluemoon/fluffs/sound/weapon/Apostle.ogg"
 	icon_state = "apostle"
@@ -738,7 +738,7 @@
 
 /obj/item/gun/ballistic/revolver/Dies_Irae //сбухам кит на револьвер для переделки под 308, но КРАЙНЕ МЕДЛЕННАЯ стрельба, плюс с двух рук, считай аналог винтовки с карго, но влезает в сумку ценой скорости стрельбы
 	name = "\improper Dies Iraen"
-	desc = "The Day of Wrath made manifest in cold, weathered iron. Re-engineered with an elongated frame to chamber devastating rifle cartridges, this hand-cannon shatters bone and banishes monstrosities with the thunderous roar of the final judgement."
+	desc = "День Гнева, воплощённый в холодном, потрёпанном временем железе. Удлинённая рама этой ручной пушки позволяет использовать сокрушительные винтовочные патроны. Она дробит кости и изгоняет чудовищ под громовой рёв Страшного суда."
 	icon = 'modular_bluemoon/icons/obj/guns/revolvers.dmi'
 	fire_sound = "modular_bluemoon/fluffs/sound/weapon/Dies_Irae.ogg"
 	icon_state = "dies_irae"
@@ -760,7 +760,7 @@
 
 /obj/item/gun/ballistic/revolver/Liturgy //Апгрейд на ревик сбух, чтоб было 18 патрон, енфорсеру всунули 28, ревику можно 18
 	name = "\improper Liturgy"
-	desc = "A mechanical sin born of desperate zealotry. Its massive, cathedral-like cylinder feeds a relentless stream of fire, ensuring the sermon of lead never falters and the final service does not end until the streets are cleansed in blood and ash."
+	desc = "Механический грех, порождённый отчаянным фанатизмом. Его массивный, подобный собору барабан питает непрерывный поток огня, чтобы свинцовая проповедь не смолкала, а последняя служба не завершилась, пока улицы не очистятся кровью и пеплом."
 	icon = 'modular_bluemoon/icons/obj/guns/revolvers.dmi'
 	icon_state = "liturgy"
 	item_state = "apostle"
@@ -781,7 +781,7 @@
 
 /obj/item/gun/ballistic/revolver/Passing_Bell //тупа секвоя из нью вегаса антагам, калибр 45 70 давно в игре, но его нахуй никто не использует
 	name = "\improper Passing Bell"
-	desc = "A five-shot titan forged for the grim task of final rites. Its immense weight stabilizes the violent kick of full-sized rifle ammunition, ensuring that when this bell tolls, its thunderous echo signals the immediate and absolute end of whatever stands in its path."
+	desc = "Пятизарядный титан, созданный для мрачного дела последнего напутствия. Его огромный вес обуздывает жестокую отдачу полноразмерных винтовочных патронов. Когда звонит этот колокол, его громовое эхо возвещает немедленный и окончательный конец всему на его пути."
 	icon = 'modular_bluemoon/icons/obj/guns/revolvers.dmi'
 	icon_state = "passing_bell"
 	item_state = "passing_bell"
@@ -795,7 +795,7 @@
 
 /obj/item/gun/ballistic/revolver/Exorcist  //Сделал тот самый револьвер судья, но для баланса ввел новый калибр, лор аккурейт 410
 	name = "\improper Exorcist"
-	desc = "The ultimate tool of spatial cleansing. Its elongated, heavy cylinder turns the classic revolver silhouette into a monstrous hybrid capable of firing dense clusters of buckshot. No curse can withstand its blast, and no demon can run from the spread of its holy wrath."
+	desc = "Совершенное орудие очищения пространства. Длинный тяжёлый барабан превращает классический револьвер в чудовищный гибрид, стреляющий плотными снопами картечи. Ни одно проклятие не устоит перед его выстрелом, и ни один демон не ускользнёт от разлёта его святого гнева."
 	icon = 'modular_bluemoon/icons/obj/guns/revolvers.dmi'
 	icon_state = "exorcist"
 	item_state = "exorcist"
@@ -868,7 +868,7 @@
 
 /obj/item/gun/ballistic/revolver/judgement
 	name = "\improper Judgement"
-	desc = "The High Explosive .44 Magnum fires kinetic or glycerine rounds useful for close-quarter combat scenarios. It is the only weapon in the SRPA arsenal certified for use with glycerin rounds. Each slug carries a small, explosive charge that can be remote-detonated from a switch near the trigger guard."
+	desc = "High Explosive .44 Magnum стреляет кинетическими или глицериновыми патронами, подходящими для ближнего боя. Это единственное оружие в арсенале SRPA, сертифицированное для использования с глицериновыми патронами. Каждая пуля несёт небольшой заряд взрывчатки, который можно подорвать дистанционно переключателем рядом со спусковой скобой."
 	icon = 'modular_bluemoon/icons/obj/guns/revolvers.dmi'
 	icon_state = "judgement"
 	item_state = "gun"
@@ -912,7 +912,7 @@
 
 /obj/item/gun/ballistic/revolver/anathema
 	name = "Anathema"
-	desc = "A single action baptism of fire. This setup leaves no room for prayer, instantly scarring the flesh of the unholy with a relentless, mechanical crown of thorns. It looks like a single action revolver, but the hammer is too tight to cock with one hand."
+	desc = "Крещение огнём одинарного действия. Эта конструкция не оставляет времени для молитвы, мгновенно терзая плоть нечестивцев безжалостным механическим терновым венцом. Выглядит как револьвер одинарного действия, но курок слишком тугой, чтобы взвести его одной рукой."
 	icon_state = "anathema"
 	w_class = WEIGHT_CLASS_NORMAL
 	weapon_weight = WEAPON_HEAVY
@@ -930,7 +930,7 @@
 
 /obj/item/gun/ballistic/revolver/Apostle/snub
 	name = "\improper Apostle Snub"
-	desc = "A precise tool of holy law crafted for the parish enforcers. Its heavy .41 caliber rounds deliver steady, unforgiving judgement, turning every standard patrol into a righteous crusade through the blighted swamps."
+	desc = "Точный инструмент священного закона, созданный для приходских стражей порядка. Его тяжёлые пули калибра .41 неизменно выносят неумолимый приговор, превращая каждое обычное патрулирование в праведный крестовый поход по проклятым болотам."
 	icon = 'modular_bluemoon/icons/obj/guns/revolvers.dmi'
 	fire_sound = "modular_bluemoon/fluffs/sound/weapon/Apostle.ogg"
 	icon_state = "apostle snub"
@@ -952,7 +952,7 @@
 
 /obj/item/gun/ballistic/revolver/Mea_culpa
 	name = "\improper Mea Culpa"
-	desc = "True penance is a relentless process. This light-framed weapon delivers a swift rain of low-caliber judgements, forcing heretics to confess through rapid retribution. But for the unrepentant, 'Mea Culpa' holds a darker truth. With a flick of a switch, it shifts to its secondary mode—unleashing a single, roaring shotgun blast that tears the ultimate confession straight from the sinner's chest."
+	desc = "Истинное покаяние не знает передышки. Это оружие с лёгкой рамой обрушивает быстрый дождь малокалиберных приговоров, принуждая еретиков к признанию скорым возмездием. Но для нераскаявшихся «Mea Culpa» таит более мрачную истину. Щелчок переключателя включает дополнительный режим — один оглушительный ружейный выстрел, вырывающий последнее признание прямо из груди грешника."
 	icon = 'modular_bluemoon/icons/obj/guns/revolvers.dmi'
 	fire_sound = "modular_bluemoon/fluffs/sound/weapon/Apostle.ogg"
 	icon_state = "Mea_culpa"
@@ -986,7 +986,7 @@
 
 /obj/item/gun/ballistic/revolver/Misericordia
 	name = "\improper Misericordia "
-	desc = "Once a modest .410 gauge implement, this weapon has undergone a violent rebirth to deliver the ultimate act of grace. Now chambered in the crushing power of the 12-gauge, 'Misericordia' is a monstrous, stock-fitted revolver-shotgun designed to grant absolute absolution. It is called mercy not because it spares the wicked, but because it leaves nothing left of them to suffer. The long, heavy barrel directs a roaring blast of holy fire that tears through flesh, bone, and sinew in a single heartbeat. A beautiful, catastrophic end for those who are beyond saving"
+	desc = "Некогда скромное оружие калибра .410 пережило жестокое перерождение ради высшего проявления благодати. Теперь «Misericordia» — чудовищный револьвер-дробовик с прикладом и сокрушительной мощью 12-го калибра, дарующий полное отпущение грехов. Его называют милосердием не потому, что он щадит нечестивцев, а потому, что от них не остаётся ничего, способного страдать. Длинный тяжёлый ствол направляет ревущий поток священного огня, за удар сердца разрывающий плоть, кости и сухожилия. Прекрасный, катастрофический конец для тех, кого уже не спасти."
 	icon = 'modular_bluemoon/icons/obj/guns/revolvers.dmi'
 	icon_state = "Misericordia"
 	item_state = "308"
@@ -1013,13 +1013,13 @@
 
 /obj/item/gun/ballistic/revolver/Misericordia/bobr
 	name = "\improper Bobr 12 GA revolver"
-	desc = "An outdated sidearm rarely seen in use by some members of the CIN. A revolver type design with a five shell cylinder. That's right, shell, this one shoots twelve gauge."
+	desc = "Устаревшее личное оружие, изредка встречающееся у членов CIN. Револьверная конструкция с барабаном на пять ружейных патронов. Да, именно ружейных: эта штука стреляет патронами 12-го калибра."
 	icon = 'modular_bluemoon/icons/bitrunning/guns_32.dmi'
 	icon_state = "bobr"
 
 /obj/item/gun/ballistic/revolver/Sanctum_Officium
 	name = "\improper Sanctum Officium "
-	desc = "The bureaucracy of the Holy Inquisition is vast, cold, and absolute. This long-barreled carbine conversion embodies that very rigidity. Fitted with a heavy, unyielding shoulder stock and an extended, cold-forged barrel, 'Sanctum Officium' turns a simple sidearm into a calculated instrument of long-range execution. It eliminates the chaotic sway of human hands, ensuring that the Bureau's decree is delivered with mathematical, distant precision. When this weapon speaks, it is not a declaration of anger-it is the final, unappealable signature on a heretic's death warrant."
+	desc = "Бюрократия Святой Инквизиции обширна, холодна и непреклонна. Эта переделка в длинноствольный карабин воплощает ту же жёсткость. Тяжёлый негнущийся приклад и удлинённый холоднокованый ствол «Sanctum Officium» превращают обычное личное оружие в расчётливый инструмент казни на расстоянии. Он устраняет хаотичное дрожание рук, донося указ Бюро с математической точностью издалека. Когда говорит это оружие, оно выражает не гнев — оно ставит окончательную, не подлежащую обжалованию подпись под смертным приговором еретику."
 	icon = 'modular_bluemoon/icons/obj/guns/revolvers.dmi'
 	fire_sound = "modular_bluemoon/fluffs/sound/weapon/Dies_Irae.ogg"
 	icon_state = "Sanctum_Officium"
@@ -1036,7 +1036,7 @@
 
 /obj/item/gun/ballistic/revolver/Sanctum_Officium/optic
 	name = "\improper Sanctum Officium sniper"
-	desc = "The bureaucracy of the Holy Inquisition is vast, cold, and absolute. This long-barreled carbine conversion embodies that very rigidity. Fitted with a heavy, unyielding shoulder stock and an extended, cold-forged barrel, 'Sanctum Officium' turns a simple sidearm into a calculated instrument of long-range execution. It eliminates the chaotic sway of human hands, ensuring that the Bureau's decree is delivered with mathematical, distant precision. When this weapon speaks, it is not a declaration of anger-it is the final, unappealable signature on a heretic's death warrant."
+	desc = "Бюрократия Святой Инквизиции обширна, холодна и непреклонна. Эта переделка в длинноствольный карабин воплощает ту же жёсткость. Тяжёлый негнущийся приклад и удлинённый холоднокованый ствол «Sanctum Officium» превращают обычное личное оружие в расчётливый инструмент казни на расстоянии. Он устраняет хаотичное дрожание рук, донося указ Бюро с математической точностью издалека. Когда говорит это оружие, оно выражает не гнев — оно ставит окончательную, не подлежащую обжалованию подпись под смертным приговором еретику."
 	icon = 'modular_bluemoon/icons/obj/guns/revolvers.dmi'
 	fire_sound = "modular_bluemoon/fluffs/sound/weapon/Dies_Irae.ogg"
 	icon_state = "Sanctum_Officium scope"

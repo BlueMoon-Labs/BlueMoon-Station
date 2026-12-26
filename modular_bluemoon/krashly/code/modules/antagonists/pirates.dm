@@ -18,7 +18,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/syndicate/pirate/inteq
 	name = "InteQ Shuttle Navigation Computer"
-	desc = "Used to designate a precise transit location for the InteQ Colossus."
+	desc = "Используется для обозначения точного места транзита InteQ Colossus."
 	shuttleId = "inteqship"
 	lock_override = CAMERA_LOCK_STATION
 	shuttlePortId = "inteqship_custom"

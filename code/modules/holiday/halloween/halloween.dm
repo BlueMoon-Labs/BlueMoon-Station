@@ -219,7 +219,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/clown/insane
 	name = "insane clown"
-	desc = "Some clowns do not manage to be accepted, and go insane. This is one of them."
+	desc = "Некоторым клоунам не удается быть принятыми, и они сходят с ума. Это один из них."
 	icon_state = "scary_clown"
 	icon_living = "scary_clown"
 	icon_dead = "scary_clown"
@@ -365,7 +365,7 @@
 
 /datum/uplink_item/stealthy_weapons/crossbow/candy
 	name = "Candy Corn Crossbow"
-	desc = "A standard miniature energy crossbow that uses a hard-light projector to transform bolts into candy corn. Happy Halloween!"
+	desc = "Стандартный миниатюрный энергетический арбалет, в котором проектор твёрдого света превращает арбалетные болты в конфеты в форме кукурузных зёрен. Счастливого Хэллоуина!"
 	category = "Holiday"
 	item = /obj/item/gun/energy/kinetic_accelerator/crossbow/halloween
 	surplus = 0
@@ -373,7 +373,7 @@
 
 /datum/uplink_item/device_tools/emag/hack_o_lantern
 	name = "Hack-o'-Lantern"
-	desc = "An emag fitted to support the Halloween season. Candle not included."
+	desc = "Эмаг, созданный к Хэллоуину. Свеча в комплект не входит."
 	category = "Holiday"
 	item = /obj/item/card/emag/halloween
 	surplus = 0
@@ -386,7 +386,7 @@
 
 /obj/item/wisp_lantern/pumpkin
 	name = "Pumpkin lantern"
-	desc = "This lantern gives off no light, but is home to a friendly Jacq o' latern."
+	desc = "Этот фонарь не даёт света, но в нём живёт дружелюбный Жак-о'-Латерн."
 	icon_state = "lantern-on"
 	var/obj/effect/wisp/pumpkin/wisp2
 
@@ -399,7 +399,7 @@
 
 /obj/effect/wisp/pumpkin
 	name = "Friendly pumpkin"
-	desc = "Happy to spook your way."
+	desc = "С удовольствием вас напугает."
 	icon = 'icons/obj/clothing/hats.dmi'
 	icon_state = "hardhat1_pumpkin_j"
 	light_range = 5
@@ -409,7 +409,7 @@
 //Damnit LazyBones
 /mob/living/simple_animal/lazy_bones
 	name = "Lazy Bones"
-	desc = "Simply refuses to get out of bed!"
+	desc = "Просто отказывается вставать с кровати!"
 	icon = 'icons/mob/simple_human.dmi'
 	icon_state = "skeleton"
 	icon_living = "skeleton"

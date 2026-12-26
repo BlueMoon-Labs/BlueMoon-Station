@@ -6,7 +6,7 @@
 
 /obj/machinery/computer/shuttle/solfed/corvette
 	name = "Solar Federation Corvette Console"
-	desc = "Used to control the Solar Federation Corvette."
+	desc = "Используется для управления корветом Солнечной Федерации."
 	req_access = list(ACCESS_SYNDICATE)
 	light_color = LIGHT_COLOR_RED
 	circuit = /obj/item/circuitboard/computer/solfed/corvette
@@ -15,7 +15,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/solfed/corvette
 	name = "Solar Federation Corvette Computer"
-	desc = "Used to designate a precise transit location for the Solar Federation Corvette."
+	desc = "Используется для обозначения точного места транзита корвета Солнечной Федерации."
 	shuttleId = "solfed_corvette"
 	lock_override = NONE
 	shuttlePortId = "solfed_corvette_custom"
@@ -33,7 +33,7 @@
 
 /obj/machinery/computer/shuttle/solfed/destroyer
 	name = "Solar Federation Destroyer Console"
-	desc = "Used to control the Solar Federation Destroyer."
+	desc = "Используется для управления эсминцем Солнечной Федерации."
 	req_access = list(ACCESS_SYNDICATE)
 	light_color = LIGHT_COLOR_RED
 	circuit = /obj/item/circuitboard/computer/solfed/destroyer
@@ -42,7 +42,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/solfed/destroyer
 	name = "Solar Federation Destroyer Computer"
-	desc = "Used to designate a precise transit location for the Solar Federation Destroyer."
+	desc = "Используется для точного указания точки перемещения эсминца Солнечной Федерации."
 	shuttleId = "solfed_destroyer"
 	lock_override = NONE
 	shuttlePortId = "solfed_destroyer_custom"
@@ -60,7 +60,7 @@
 
 /obj/machinery/computer/shuttle/solfed/frigate
 	name = "Solar Federation Battle Frigate Console"
-	desc = "Used to control the Solar Federation Battle Frigate."
+	desc = "Используется для управления боевым фрегатом Солнечной Федерации."
 	req_access = list(ACCESS_SYNDICATE)
 	light_color = LIGHT_COLOR_RED
 	circuit = /obj/item/circuitboard/computer/solfed/frigate
@@ -69,7 +69,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/solfed/frigate
 	name = "Solar Federation Battle Frigate Computer"
-	desc = "Used to designate a precise transit location for the Solar Federation Battle Frigate."
+	desc = "Используется для обозначения точного места транзита боевого фрегата Солнечной Федерации."
 	shuttleId = "solfed_frigate"
 	lock_override = NONE
 	shuttlePortId = "solfed_frigate_custom"

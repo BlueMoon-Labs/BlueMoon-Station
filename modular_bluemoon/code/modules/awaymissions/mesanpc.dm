@@ -5,7 +5,7 @@
 
 /obj/machinery/negotiations_radio
 	name = "negotiations radio"
-	desc = "An old radio."
+	desc = "Старое радио."
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism.dmi'
 	icon_state = "radiohecu"
 	resistance_flags = INDESTRUCTIBLE
@@ -278,7 +278,7 @@
 
 /obj/machinery/negotiations_radio/door_control
 	name = "door control radio"
-	desc = "A radio for controlling blast doors."
+	desc = "Радио для управления взрывозащитными дверями."
 	blastdoor_id = "main_entrance"
 
 /obj/machinery/negotiations_radio/door_control/Initialize(mapload)
@@ -319,7 +319,7 @@
 
 /obj/machinery/camera/bombardment
 	name = "bombardment camera"
-	desc = "A military camera for bombardment targeting."
+	desc = "Военная камера для наведения бомбардировок."
 	anchored = TRUE
 	density = FALSE
 	icon_state = "camera"
@@ -342,7 +342,7 @@
 
 /obj/machinery/negotiations_radio/bombardment
 	name = "tactical radio"
-	desc = "A military radio for calling in air support."
+	desc = "Военная радиостанция для вызова поддержки с воздуха."
 	icon_state = "radiohecu"
 	var/console_enabled = FALSE
 	var/obj/machinery/computer/camera_advanced/bombardment/linked_console = null
@@ -424,7 +424,7 @@
 
 	var/obj/structure/closet/supplypod/centcompod/pod = new(null, STYLE_MISSILE)
 	pod.name = "tactical bombardment pod"
-	pod.desc = "A high-explosive tactical bombardment pod."
+	pod.desc = "Осколочно-фугасная тактическая бомбардировочная капсула."
 	pod.explosionSize = list(0, 3, 3, 5)
 	pod.effectMissile = TRUE
 	pod.damage = 100
@@ -485,7 +485,7 @@
 
 /obj/machinery/computer/camera_advanced/bombardment
 	name = "bombardment control console"
-	desc = "A military console for designating airstrike targets."
+	desc = "Военная консоль для обозначения целей авиаудара."
 	icon_screen = "tactical"
 	icon_keyboard = "tech_key"
 	light_color = LIGHT_COLOR_RED
@@ -644,7 +644,7 @@
 
 /obj/machinery/negotiations_radio/truck
 	name = "truck radio"
-	desc = "A military radio for emergency communications."
+	desc = "Военная радиостанция для экстренной связи."
 	icon_state = "radiohecu"
 	var/list/truck_alert_phrases = list(
 		"Приём? У меня тут огромные проблемы.. Помогите!",
@@ -669,7 +669,7 @@
 
 /obj/machinery/negotiations_radio/hecusquad
 	name = "HECU squad radio"
-	desc = "A military radio for HECU squad communications."
+	desc = "Военная радиостанция для связи отделения HECU."
 	icon_state = "radiohecu"
 	var/list/hecusquad_alert_phrases = list(
 		"Отряд браво! Вы на связи?",
@@ -723,7 +723,7 @@
 
 /obj/machinery/negotiations_radio/scisquad
 	name = "science squad radio"
-	desc = "A radio for science squad communications."
+	desc = "Радио для связи научного отряда."
 	icon_state = "radiohecu"
 	var/list/scisquad_alert_phrases = list(
 		"Приём? Меня слышит кто нибудь?...",
@@ -774,7 +774,7 @@
 
 /obj/machinery/negotiations_radio/fuel
 	name = "fuel radio"
-	desc = "A radio for communications with a survivor in the fuel booth."
+	desc = "Радио для связи с выжившим в заправочной будке."
 	icon_state = "radiohecu"
 	can_skip_dialogue = FALSE
 	var/list/fuel_alert_phrases = list(

@@ -1,6 +1,6 @@
 /obj/item/computer_hardware/battery
 	name = "power cell controller"
-	desc = "A charge controller for standard power cells, used in all kinds of modular computers."
+	desc = "Контроллер заряда стандартных аккумуляторов, используемых во всех видах модульных компьютеров."
 	icon_state = "cell_con"
 	critical = 1
 	malfunction_probability = 1
@@ -64,7 +64,7 @@
 
 /obj/item/stock_parts/cell/computer
 	name = "standard battery"
-	desc = "A standard power cell, commonly seen in high-end portable microcomputers or low-end laptops."
+	desc = "Стандартный аккумулятор, обычно встречающийся в портативных микрокомпьютерах высокого класса или ноутбуках бюджетного класса."
 	icon = 'icons/obj/module.dmi'
 	icon_state = "cell_mini"
 	w_class = WEIGHT_CLASS_TINY
@@ -73,26 +73,26 @@
 
 /obj/item/stock_parts/cell/computer/advanced
 	name = "advanced battery"
-	desc = "An advanced power cell, often used in most laptops. It is too large to be fitted into smaller devices."
+	desc = "Усовершенствованный аккумулятор, часто используемый в большинстве ноутбуков. Он слишком велик для установки в устройства меньшего размера."
 	icon_state = "cell"
 	w_class = WEIGHT_CLASS_SMALL
 	maxcharge = 1500
 
 /obj/item/stock_parts/cell/computer/super
 	name = "super battery"
-	desc = "An advanced power cell, often used in high-end laptops."
+	desc = "Усовершенствованный аккумулятор, часто используемый в ноутбуках высокого класса."
 	icon_state = "cell"
 	w_class = WEIGHT_CLASS_SMALL
 	maxcharge = 2000
 
 /obj/item/stock_parts/cell/computer/micro
 	name = "micro battery"
-	desc = "A small power cell, commonly seen in most portable microcomputers."
+	desc = "Небольшой аккумулятор, обычно встречающийся в большинстве портативных микрокомпьютеров."
 	icon_state = "cell_micro"
 	maxcharge = 500
 
 /obj/item/stock_parts/cell/computer/nano
 	name = "nano battery"
-	desc = "A tiny power cell, commonly seen in low-end portable microcomputers."
+	desc = "Крошечный аккумулятор, обычно встречающийся в портативных микрокомпьютерах бюджетного класса."
 	icon_state = "cell_micro"
 	maxcharge = 300

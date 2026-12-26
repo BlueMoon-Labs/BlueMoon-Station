@@ -2,7 +2,7 @@
 
 /obj/item/dogborg/sleeper
 	name = "Hound Sleeper"
-	desc = "Equipment for a Medihound unit. A mounted, underslung sleeper, with a medical scanner and chemical injectors."
+	desc = "Оборудование для киборга Medihound. Закреплённая снизу медицинская капсула со сканером и инжекторами реагентов."
 	icon = 'icons/mob/robot_items.dmi'
 	icon_state = "sleeper"
 	w_class = WEIGHT_CLASS_TINY
@@ -516,7 +516,7 @@
 
 /obj/item/dogborg/sleeper/K9 //The K9 portabrig
 	name = "Mobile Brig"
-	desc = "Equipment for a K9 unit. A mounted portable-brig that holds criminals."
+	desc = "Оборудование для киборга K9. Закреплённая переносная камера для содержания преступников."
 	icon_state = "sleeperb"
 	inject_amount = 0
 	min_health = -100
@@ -536,14 +536,14 @@
 
 /obj/item/dogborg/sleeper/K9/flavour
 	name = "Recreational Sleeper"
-	desc = "A mounted, underslung sleeper, intended for holding willing occupants for leisurely purposes."
+	desc = "Подвесное спальное место, предназначенное для размещения желающих пассажиров в целях отдыха."
 	inject_amount = 0
 	injection_chems = list() //So they don't have all the same chems as the medihound!
 	medical_scanner = FALSE
 
 /obj/item/dogborg/sleeper/compactor //Janihound gut.
 	name = "garbage processor"
-	desc = "A mounted garbage compactor unit with fuel processor."
+	desc = "Навесной агрегат для уплотнения мусора с топливным процессором."
 	icon = 'icons/mob/robot_items.dmi'
 	icon_state = "compactor"
 	inject_amount = 0

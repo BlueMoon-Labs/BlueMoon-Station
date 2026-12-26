@@ -3670,7 +3670,7 @@
 /area/awaymission/snowdin/cave/cavern)
 "in" = (
 /mob/living/simple_animal/hostile/netherworld/blankbody{
-	desc = "It's Caleb Reed, but their flesh has an ashy texture, and their face is featureless save an eerie smile.";
+	desc = "Это Калеб Рид, но его плоть по фактуре напоминает пепел, а лицо лишено черт, кроме жуткой улыбки.";
 	name = "Caleb Reed"
 	},
 /turf/open/floor/engine/cult{
@@ -4471,7 +4471,7 @@
 /area/awaymission/snowdin/outside)
 "jO" = (
 /mob/living/simple_animal/hostile/netherworld/blankbody{
-	desc = "It's Jacob Ullman, but their flesh has an ashy texture, and their face is featureless save an eerie smile.";
+	desc = "Это Джейкоб Ульман, но его плоть по фактуре напоминает пепел, а лицо лишено черт, кроме жуткой улыбки.";
 	name = "Jacob Ullman"
 	},
 /turf/open/floor/engine/cult{
@@ -8610,7 +8610,7 @@
 	dir = 8
 	},
 /obj/machinery/computer{
-	desc = "A console meant for calling and sending a transit ferry. It seems iced-over and non-functional.";
+	desc = "Пульт, предназначенный для вызова и отправки транзитного парома. Кажется, он обледенел и нефункционален.";
 	dir = 4;
 	icon_screen = null;
 	name = "Shuttle Transist Console"
@@ -8801,7 +8801,7 @@
 /area/awaymission/snowdin/cave)
 "ty" = (
 /mob/living/simple_animal/hostile/netherworld/blankbody{
-	desc = "It's Caleb Reed, but their flesh has an ashy texture, and their face is featureless save an eerie smile.";
+	desc = "Это Калеб Рид, но его плоть по фактуре напоминает пепел, а лицо лишено черт, кроме жуткой улыбки.";
 	name = "Caleb Reed"
 	},
 /turf/open/floor/plating/ice/smooth,
@@ -9684,7 +9684,7 @@
 /area/awaymission/snowdin/post/broken_shuttle)
 "wc" = (
 /obj/machinery/computer{
-	desc = "A console meant for calling and sending a transit ferry. It seems iced-over and non-functional.";
+	desc = "Пульт, предназначенный для вызова и отправки транзитного парома. Кажется, он обледенел и нефункционален.";
 	dir = 1;
 	icon_screen = null;
 	name = "Shuttle Transist Console"
@@ -9775,7 +9775,7 @@
 /area/awaymission/snowdin/cave)
 "wm" = (
 /obj/machinery/porta_turret/centcom_shuttle/weak{
-	desc = "A turret built with substandard parts and run down further with age.";
+	desc = "Турель собрана из некачественных деталей и ещё сильнее изношена временем.";
 	dir = 9;
 	faction = list("pirate");
 	icon_state = "syndie_off"
@@ -12189,14 +12189,14 @@
 /area/awaymission/snowdin/cave)
 "CK" = (
 /obj/structure/closet/syndicate{
-	desc = "It's a storage unit for a Syndicate boarding party."
+	desc = "Шкаф для снаряжения абордажной группы Синдиката."
 	},
 /obj/effect/turf_decal/bot/white,
 /turf/open/floor/plasteel/dark,
 /area/awaymission/snowdin/cave)
 "CL" = (
 /obj/structure/closet/syndicate{
-	desc = "It's a storage unit for a Syndicate boarding party."
+	desc = "Шкаф для снаряжения абордажной группы Синдиката."
 	},
 /obj/effect/turf_decal/bot/white,
 /obj/item/gun/ballistic/automatic/pistol,

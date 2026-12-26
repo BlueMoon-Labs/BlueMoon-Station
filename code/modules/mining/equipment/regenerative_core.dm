@@ -3,7 +3,7 @@
 	name = "stabilizing serum"
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle19"
-	desc = "Inject certain types of monster organs with this stabilizer to preserve their healing powers indefinitely."
+	desc = "Вводите этот стабилизатор в определенные типы органов монстров, чтобы сохранить их целебные свойства на неопределенный срок."
 	w_class = WEIGHT_CLASS_TINY
 
 /obj/item/hivelordstabilizer/afterattack(obj/item/organ/M, mob/user)
@@ -20,7 +20,7 @@
 /************************Hivelord core*******************/
 /obj/item/organ/regenerative_core
 	name = "regenerative core"
-	desc = "All that remains of a hivelord. It can be used to heal completely, but it will rapidly decay into uselessness."
+	desc = "Все, что осталось от хозяина улья. Его можно использовать для полного исцеления, но он быстро придет в негодность."
 	icon_state = "roro core 2"
 	item_flags = NOBLUDGEON
 	slot = "hivecore"
@@ -43,7 +43,7 @@
 		inert = FALSE
 	preserved = TRUE
 	update_icon()
-	desc = "All that remains of a hivelord. It is preserved, allowing you to use it to heal completely without danger of decay."
+	desc = "Всё, что осталось от хозяина улья. Законсервировано, что позволяет использовать его для полного исцеления без риска разложения."
 	if(implanted)
 		SSblackbox.record_feedback("nested tally", "hivelord_core", 1, list("[type]", "implanted"))
 	else
@@ -52,7 +52,7 @@
 /obj/item/organ/regenerative_core/proc/go_inert()
 	inert = TRUE
 	name = "decayed regenerative core"
-	desc = "All that remains of a hivelord. It has decayed, and is completely useless."
+	desc = "Все, что осталось от хозяина улья. Он сгнил и совершенно бесполезен."
 	SSblackbox.record_feedback("nested tally", "hivelord_core", 1, list("[type]", "inert"))
 	update_icon()
 
@@ -114,7 +114,7 @@
 
 /*************************Legion core********************/
 /obj/item/organ/regenerative_core/legion
-	desc = "A strange rock that crackles with power. It can be used to heal completely, but it will rapidly decay into uselessness."
+	desc = "Странный камень, потрескивающий от силы. Его можно использовать для полного исцеления, но он быстро придет в негодность."
 	icon_state = "legion_soul"
 
 /obj/item/organ/regenerative_core/legion/Initialize(mapload)
@@ -131,8 +131,8 @@
 
 /obj/item/organ/regenerative_core/legion/go_inert()
 	..()
-	desc = "[src] has become inert. It has decayed, and is completely useless."
+	desc = "[src] стал инертным. Он разрушился и совершенно бесполезен."
 
 /obj/item/organ/regenerative_core/legion/preserved(implanted = 0)
 	..()
-	desc = "[src] has been stabilized. It is preserved, allowing you to use it to heal completely without danger of decay."
+	desc = "[src] стабилизирован. Он законсервирован, что позволяет использовать его для полного исцеления без риска разрушения."

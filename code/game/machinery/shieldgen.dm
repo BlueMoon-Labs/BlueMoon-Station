@@ -1,6 +1,6 @@
 /obj/structure/emergency_shield
 	name = "emergency energy shield"
-	desc = "An energy shield used to contain hull breaches."
+	desc = "Энергетический щит для перекрытия пробоин в корпусе."
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "shield-old"
 	density = TRUE
@@ -44,7 +44,7 @@
 
 /obj/structure/emergency_shield/sanguine
 	name = "sanguine barrier"
-	desc = "A potent shield summoned by cultists to defend their rites."
+	desc = "Мощный щит, призванный культистами для защиты своих обрядов."
 	icon_state = "shield-red"
 	max_integrity = 60
 
@@ -53,7 +53,7 @@
 
 /obj/structure/emergency_shield/invoker
 	name = "Invoker's Shield"
-	desc = "A weak shield summoned by cultists to protect them while they carry out delicate rituals."
+	desc = "Слабый щит, призванный культистами для защиты во время проведения деликатных ритуалов."
 	color = "#FF0000"
 	max_integrity = 20
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
@@ -65,7 +65,7 @@
 
 /obj/machinery/shieldgen
 	name = "anti-breach shielding projector"
-	desc = "Used to seal minor hull breaches."
+	desc = "Используется для герметизации мелких повреждений корпуса."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "shieldoff"
 	density = TRUE
@@ -225,7 +225,7 @@
 #define ACTIVE_HASFIELDS 2
 /obj/machinery/shieldwallgen
 	name = "shield wall generator"
-	desc = "A shield generator."
+	desc = "Генератор щита."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "Shield_Gen"
 	anchored = FALSE
@@ -243,7 +243,7 @@
 
 /obj/machinery/shieldwallgen/xenobiologyaccess		//use in xenobiology containment
 	name = "xenobiology shield wall generator"
-	desc = "A shield generator meant for use in xenobiology."
+	desc = "Генератор щита, предназначенный для использования в ксенобиологии."
 	icon_state = "Shield_Gen"
 	req_access = list(ACCESS_XENOBIOLOGY)
 
@@ -413,7 +413,7 @@
 //////////////Containment Field START
 /obj/machinery/shieldwall
 	name = "shield wall"
-	desc = "An energy shield."
+	desc = "Энергетический щит."
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "shieldwall"
 	density = TRUE

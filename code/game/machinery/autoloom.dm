@@ -1,7 +1,7 @@
 // like a recycler, but for plants only ig
 /obj/machinery/autoloom
 	name = "autoloom"
-	desc = "A large processing machine used to process raw biological matter, like cotton or logs. It also looks like a recycler. There's a display on the side."
+	desc = "Большая машина для переработки биологического сырья, например хлопка или брёвен. Внешне напоминает переработчик. Сбоку есть дисплей."
 	icon = 'icons/obj/recycling.dmi'
 	icon_state = "grinder-o0"
 	layer = ABOVE_ALL_MOB_LAYER // Overhead

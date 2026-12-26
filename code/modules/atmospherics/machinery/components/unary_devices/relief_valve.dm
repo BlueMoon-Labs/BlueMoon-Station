@@ -1,6 +1,6 @@
 /obj/machinery/atmospherics/components/unary/relief_valve
 	name = "pressure relief valve"
-	desc = "A valve that opens to the air at a certain pressure, then closes once it goes below another."
+	desc = "Клапан, выпускающий газ в атмосферу при достижении заданного давления и закрывающийся после его падения ниже другого порога."
 	icon = 'icons/obj/atmospherics/components/relief_valve.dmi'
 	icon_state = "relief_valve-e-map"
 	can_unwrench = TRUE

@@ -2,7 +2,7 @@
 
 /obj/structure/lattice
 	name = "lattice"
-	desc = "A lightweight support lattice. These hold our station together."
+	desc = "Легкая опорная решетка. Они скрепляют нашу станцию."
 	icon = 'icons/obj/smooth_structures/lattice.dmi'
 	icon_state = "lattice"
 	density = FALSE
@@ -116,7 +116,7 @@
 
 /obj/structure/lattice/clockwork
 	name = "cog lattice"
-	desc = "A lightweight support lattice. These hold the Justicar's station together."
+	desc = "Легкая опорная решетка. Такие решётки скрепляют станцию юстикара."
 	icon = 'icons/obj/smooth_structures/lattice_clockwork.dmi'
 
 /obj/structure/lattice/clockwork/Initialize(mapload)
@@ -139,7 +139,7 @@
 
 /obj/structure/lattice/catwalk
 	name = "catwalk"
-	desc = "A catwalk for easier EVA maneuvering and cable placement."
+	desc = "Решётчатый настил для удобного передвижения в открытом космосе и прокладки кабеля."
 	icon = 'icons/obj/smooth_structures/catwalk.dmi'
 	icon_state = "catwalk"
 	number_of_rods = 2
@@ -199,7 +199,7 @@
 
 /obj/structure/lattice/lava
 	name = "heatproof support lattice"
-	desc = "A specialized support beam for building across lava. Watch your step."
+	desc = "Специальная опорная балка для строительства над лавой. Смотри под ноги."
 	icon = 'icons/obj/smooth_structures/catwalk.dmi'
 	icon_state = "catwalk"
 	number_of_rods = 1

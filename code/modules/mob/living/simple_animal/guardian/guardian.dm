@@ -12,7 +12,7 @@ GLOBAL_LIST_EMPTY(parasites) //all currently existing/living guardians
 /mob/living/simple_animal/hostile/guardian
 	name = "Guardian Spirit"
 	real_name = "Guardian Spirit"
-	desc = "A mysterious being that stands by its charge, ever vigilant."
+	desc = "Таинственное существо, неусыпно охраняющее своего подопечного."
 	speak_emote = list("hisses")
 	rad_flags = RAD_NO_CONTAMINATE | RAD_PROTECT_CONTENTS
 	gender = NEUTER
@@ -108,7 +108,7 @@ GLOBAL_LIST_EMPTY(parasites) //all currently existing/living guardians
 
 /mob/living/simple_animal/hostile/guardian/verb/music_interact()
 	set name = "Access Internal Synthesizer"
-	set desc = "Access your internal musical synthesizer"
+	set desc = "Получите доступ к своему внутреннему музыкальному синтезатору"
 	set category = "IC"
 
 	music_datum.ui_interact(src)
@@ -139,7 +139,7 @@ GLOBAL_LIST_EMPTY(parasites) //all currently existing/living guardians
 			icon_living = "holocarp"
 			icon_dead = "holocarp"
 			speak_emote = list("gnashes")
-			desc = "A mysterious fish that stands by its charge, ever vigilant."
+			desc = "Таинственная рыба, неусыпно охраняющая своего подопечного."
 			attack_verb_continuous = "bites"
 			attack_verb_simple = "bite"
 			attack_sound = 'sound/weapons/bite.ogg'
@@ -451,7 +451,7 @@ GLOBAL_LIST_EMPTY(parasites) //all currently existing/living guardians
 /mob/living/simple_animal/hostile/guardian/verb/ShowType()
 	set name = "Check Guardian Type"
 	set category = "Guardian"
-	set desc = "Check what type you are."
+	set desc = "Проверьте, какой вы тип."
 	to_chat(src, playstyle_string)
 
 //COMMUNICATION
@@ -480,7 +480,7 @@ GLOBAL_LIST_EMPTY(parasites) //all currently existing/living guardians
 /mob/living/proc/guardian_comm()
 	set name = "Communicate"
 	set category = "Guardian"
-	set desc = "Communicate telepathically with your guardian."
+	set desc = "Общайтесь телепатически со своим стражем."
 	var/input = stripped_input(src, "Please enter a message to tell your guardian.", "Message", "")
 	if(!input)
 		return
@@ -506,7 +506,7 @@ GLOBAL_LIST_EMPTY(parasites) //all currently existing/living guardians
 /mob/living/proc/guardian_recall()
 	set name = "Recall Guardian"
 	set category = "Guardian"
-	set desc = "Forcibly recall your guardian."
+	set desc = "Принудительно отзовите своего стража."
 	var/list/guardians = hasparasites()
 	for(var/para in guardians)
 		var/mob/living/simple_animal/hostile/guardian/G = para
@@ -515,7 +515,7 @@ GLOBAL_LIST_EMPTY(parasites) //all currently existing/living guardians
 /mob/living/proc/guardian_reset()
 	set name = "Reset Guardian Player (One Use)"
 	set category = "Guardian"
-	set desc = "Re-rolls which ghost will control your Guardian. One use per Guardian."
+	set desc = "Заново выбирает призрака, управляющего вашим стражем. Можно использовать один раз для каждого стража."
 
 	var/list/guardians = hasparasites()
 	var/list/available_guardians = list()
@@ -571,7 +571,7 @@ GLOBAL_LIST_EMPTY(parasites) //all currently existing/living guardians
 
 /obj/item/guardiancreator
 	name = "deck of tarot cards"
-	desc = "An enchanted deck of tarot cards, rumored to be a source of unimaginable power."
+	desc = "Зачарованная колода карт Таро, по слухам, являющаяся источником невообразимой силы."
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "deck_syndicate_full"
 	var/used = FALSE
@@ -706,7 +706,7 @@ GLOBAL_LIST_EMPTY(parasites) //all currently existing/living guardians
 
 /obj/item/guardiancreator/tech
 	name = "holoparasite injector"
-	desc = "It contains an alien nanoswarm of unknown origin. Though capable of near sorcerous feats via use of hardlight holograms and nanomachines, it requires an organic host as a home base and source of fuel."
+	desc = "Он содержит инопланетный нанорой неизвестного происхождения. Несмотря на то, что он способен совершать почти магические подвиги с помощью голограмм жесткого света и наномашин, ему требуется органический хозяин в качестве домашней базы и источника топлива."
 	icon = 'icons/obj/syringe.dmi'
 	icon_state = "combat_hypo"
 	theme = "tech"
@@ -833,7 +833,7 @@ GLOBAL_LIST_EMPTY(parasites) //all currently existing/living guardians
 
 /obj/item/guardiancreator/carp
 	name = "holocarp fishsticks"
-	desc = "Using the power of Carp'sie, you can catch a carp from byond the veil of Carpthulu, and bind it to your fleshy flesh form."
+	desc = "Используя силу Карп'си, вы можете поймать карпа из-за завесы Карптулу и привязать его к своей мясистой плоти."
 	icon = 'icons/obj/food/food.dmi'
 	icon_state = "fishfingers"
 	theme = "carp"

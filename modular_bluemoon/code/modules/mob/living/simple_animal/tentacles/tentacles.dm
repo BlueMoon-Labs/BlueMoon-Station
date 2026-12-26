@@ -3,7 +3,7 @@
 
 /obj/structure/tentacles/node
 	name = "tentacles node"
-	desc = "Looks like their roots."
+	desc = "Похоже на их корни."
 	icon = 'modular_bluemoon/icons/mob/tentacles.dmi'
 	icon_state = "node"
 	max_integrity = 200
@@ -11,7 +11,7 @@
 
 /mob/living/simple_animal/hostile/tentacles
 	name = "Tentacles"
-	desc = "I have seen enough space hentai to know..."
+	desc = "Я видел достаточно космического хентая, чтобы знать..."
 	icon = 'modular_bluemoon/icons/mob/tentacles.dmi'
 	icon_state = "tentacles"
 	icon_living = "tentacles"
@@ -295,13 +295,13 @@
 
 /obj/item/reagent_containers/food/snacks/cube/tentacles
 	name = "tentacles cube"
-	desc = "Instant tentacles! Just add water!"
+	desc = "Мгновенные щупальца! Просто добавьте воды!"
 	tastes = list("pleasure" = 1, "hentai" = 1)
 	dried_being = /mob/living/simple_animal/hostile/tentacles
 
 /obj/item/storage/box/tentaclescubes
 	name = "Instante tentacles box"
-	desc = "Drymate brand tentacles cubes. Just add water!"
+	desc = "Кубики щупалец марки Drymate. Просто добавьте воды!"
 	icon = 'modular_bluemoon/icons/mob/tentacles.dmi'
 	icon_state = "tentaclecubebox"
 	illustration = null

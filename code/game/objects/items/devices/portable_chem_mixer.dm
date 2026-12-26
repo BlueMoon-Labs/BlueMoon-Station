@@ -1,6 +1,6 @@
 /obj/item/storage/portable_chem_mixer
 	name = "Portable Chemical Mixer"
-	desc = "A portable device that dispenses and mixes chemicals. All necessary reagents need to be supplied with beakers. A label indicates that a screwdriver is required to open it for refills. This device can be worn on a belt. The letters 'S&T' are imprinted on the side."
+	desc = "Портативное устройство для дозирования и смешивания химикатов. Все необходимые реагенты нужно загружать в мензурках. На этикетке указано, что для открытия и пополнения запасов требуется отвёртка. Устройство можно носить на поясе. Сбоку выдавлены буквы «S&T»."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "portablechemicalmixer_open"
 	w_class = WEIGHT_CLASS_HUGE

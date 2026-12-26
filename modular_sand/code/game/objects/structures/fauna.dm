@@ -1,12 +1,12 @@
 /obj/item/kirbyplants/brass
 	name = "cog plant" //cog plant my beloved
-	desc = "An odd looking plant that has a spinning gear, does it resemble a sunflower?"
+	desc = "Странное на вид растение с вращающейся шестерней, похоже ли оно на подсолнух?"
 	icon = 'modular_sand/icons/obj/flora/plants.dmi'
 	icon_state = "plant-01"
 
 /obj/item/kirbyplants/plasma
 	name = "plasma plant"
-	desc = "A pretty plant, it seems safe, considering what it's made of."
+	desc = "Красивое растение, кажется безопасным, учитывая, из чего оно сделано."
 	icon = 'modular_sand/icons/obj/flora/plants.dmi'
 	icon_state = "plant-02"
 
@@ -19,13 +19,13 @@
 
 /obj/item/kirbyplants/hedge
 	name = "Hedge"
-	desc = "A large bushy hedge."
+	desc = "Большая кустистая живая изгородь."
 	icon = 'icons/obj/smooth_structures/hedge.dmi'
 	icon_state = "hedge"
 
 /obj/structure/hedge
 	name = "Hedge"
-	desc = "A large bushy hedge."
+	desc = "Большая кустистая живая изгородь."
 	icon = 'icons/obj/smooth_structures/hedge.dmi'
 	icon_state = "hedge"
 	smooth = SMOOTH_TRUE

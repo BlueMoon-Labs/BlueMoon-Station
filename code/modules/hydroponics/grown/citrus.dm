@@ -2,7 +2,7 @@
 /obj/item/reagent_containers/food/snacks/grown/citrus
 	seed = /obj/item/seeds/lime
 	name = "citrus"
-	desc = "It's so sour, your face will twist."
+	desc = "Это так кисло, что твое лицо скривится."
 	icon_state = "lime"
 	bitesize_mod = 2
 	foodtype = FRUIT
@@ -11,7 +11,7 @@
 // Lime
 /obj/item/seeds/lime
 	name = "pack of lime seeds"
-	desc = "These are very sour seeds."
+	desc = "Это очень кислые семена."
 	icon_state = "seed-lime"
 	species = "lime"
 	plantname = "Lime Tree"
@@ -28,7 +28,7 @@
 /obj/item/reagent_containers/food/snacks/grown/citrus/lime
 	seed = /obj/item/seeds/lime
 	name = "lime"
-	desc = "It's so sour, your face will twist."
+	desc = "Это так кисло, что твое лицо скривится."
 	foodtype = FRUIT | ANTITOXIC
 	icon_state = "lime"
 	filling_color = "#00FF00"
@@ -37,7 +37,7 @@
 // Orange
 /obj/item/seeds/orange
 	name = "pack of orange seeds"
-	desc = "Sour seeds."
+	desc = "Кислые семена."
 	icon_state = "seed-orange"
 	species = "orange"
 	plantname = "Orange Tree"
@@ -56,7 +56,7 @@
 /obj/item/reagent_containers/food/snacks/grown/citrus/orange
 	seed = /obj/item/seeds/orange
 	name = "orange"
-	desc = "It's a tangy fruit."
+	desc = "Это фрукт с ярким кисловатым вкусом."
 	icon_state = "orange"
 	filling_color = "#FFA500"
 	juice_results = list(/datum/reagent/consumable/orangejuice = 0)
@@ -66,7 +66,7 @@
 //3D Orange
 /obj/item/seeds/orange_3d
 	name = "pack of extradimensional orange seeds"
-	desc = "Polygonal seeds."
+	desc = "Полигональные семена."
 	icon_state = "seed-orange"
 	species = "orange"
 	plantname = "Extradimensional Orange Tree"
@@ -84,7 +84,7 @@
 /obj/item/reagent_containers/food/snacks/grown/citrus/orange_3d
 	seed = /obj/item/seeds/orange_3d
 	name = "extradminesional orange"
-	desc = "You can hardly wrap your head around this thing."
+	desc = "Вы вряд ли сможете уложить в голове эту штуку."
 	icon_state = "orang"
 	filling_color = "#FFA500"
 	juice_results = list(/datum/reagent/consumable/orangejuice = 0)
@@ -102,7 +102,7 @@
 // Lemon
 /obj/item/seeds/lemon
 	name = "pack of lemon seeds"
-	desc = "These are sour seeds."
+	desc = "Это кислые семена."
 	icon_state = "seed-lemon"
 	species = "lemon"
 	plantname = "Lemon Tree"
@@ -120,7 +120,7 @@
 /obj/item/reagent_containers/food/snacks/grown/citrus/lemon
 	seed = /obj/item/seeds/lemon
 	name = "lemon"
-	desc = "When life gives you lemons, make lemonade."
+	desc = "Когда жизнь дарит вам лимоны, приготовьте лимонад."
 	icon_state = "lemon"
 	filling_color = "#FFD700"
 	juice_results = list(/datum/reagent/consumable/lemonjuice = 0)
@@ -128,7 +128,7 @@
 // Combustible lemon
 /obj/item/seeds/firelemon //combustible lemon is too long so firelemon
 	name = "pack of combustible lemon seeds"
-	desc = "When life gives you lemons, don't make lemonade. Make life take the lemons back! Get mad! I don't want your damn lemons!"
+	desc = "Когда жизнь преподносит вам лимоны, не делайте лимонад. Заставьте жизнь забрать лимоны обратно! Разозлитесь! Мне не нужны твои проклятые лимоны!"
 	icon_state = "seed-firelemon"
 	species = "firelemon"
 	plantname = "Combustible Lemon Tree"
@@ -145,7 +145,7 @@
 /obj/item/reagent_containers/food/snacks/grown/firelemon
 	seed = /obj/item/seeds/firelemon
 	name = "Combustible Lemon"
-	desc = "Made for burning houses down."
+	desc = "Создан для сжигания домов."
 	icon_state = "firelemon"
 	bitesize_mod = 2
 	foodtype = FRUIT

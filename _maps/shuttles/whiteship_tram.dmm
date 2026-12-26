@@ -819,7 +819,7 @@
 /obj/structure/window/reinforced,
 /obj/structure/table/reinforced/plastitaniumglass,
 /obj/item/radio{
-	desc = "An old handheld radio. You could use it, if you really wanted to.";
+	desc = "Старое портативное радио. Вы могли бы использовать его, если бы действительно захотели.";
 	icon_state = "radio";
 	name = "old radio";
 	pixel_x = -4;
@@ -1358,7 +1358,7 @@
 /obj/structure/sign/warning{
 	icon_state = "chemdiamond";
 	name = "REACTIVE CHEMICALS sign";
-	desc = "A sign that warns of potentially reactive chemicals nearby, be they explosive, flammable, or acidic."
+	desc = "Знак, предупреждающий о наличии поблизости потенциально реактивных химических веществ, будь то взрывоопасные, легковоспламеняющиеся или кислотные."
 	},
 /turf/closed/wall/mineral/plastitanium/nodiagonal,
 /area/shuttle/abandoned/cargo)

@@ -1,6 +1,6 @@
 /obj/item/clothing/under/rank/civilian/curator
 	name = "sensible suit"
-	desc = "It's very... sensible."
+	desc = "Весьма... практичный наряд."
 	icon_state = "red_suit"
 	item_state = "red_suit"
 	can_adjust = FALSE
@@ -15,13 +15,13 @@
 
 /obj/item/clothing/under/rank/civilian/curator/treasure_hunter
 	name = "treasure hunter uniform"
-	desc = "A rugged uniform suitable for treasure hunting."
+	desc = "Прочная униформа, подходящая для поиска сокровищ."
 	icon_state = "curator"
 	item_state = "curator"
 
 /obj/item/clothing/under/rank/civilian/curator/nasa
 	name = "\improper NASA jumpsuit"
-	desc = "It has a NASA logo on it and is made of space-proofed materials."
+	desc = "Украшен логотипом НАСА и изготовлен из материалов, пригодных для открытого космоса."
 	icon_state = "black"
 	item_state = "bl_suit"
 	w_class = WEIGHT_CLASS_BULKY

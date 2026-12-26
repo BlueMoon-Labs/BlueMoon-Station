@@ -1,6 +1,6 @@
 /obj/item/ammo_casing/a308
 	name = ".308 bullet casing"
-	desc = "A .308 bullet casing."
+	desc = "Гильза от пули .308."
 	icon_state = "762-casing"
 	caliber = ".308"
 	projectile_type = /obj/item/projectile/bullet/a308
@@ -16,7 +16,7 @@
 
 /obj/item/ammo_casing/a308/sleepy
 	name = ".308 bullet casing (Soporific)"
-	desc = "A .308 bullet soporific casing."
+	desc = "Патрон .308 со снотворной пулей."
 	projectile_type = /obj/item/projectile/bullet/a308/sleepy
 	can_be_printed = FALSE
 
@@ -35,7 +35,7 @@
 
 /obj/item/ammo_casing/a308/rubber
 	name = ".308 bullet casing (Rubber)"
-	desc = "A .308 bullet casing."
+	desc = "Гильза от пули .308."
 	icon_state = "762-casing"
 	caliber = ".308"
 	projectile_type = /obj/item/projectile/bullet/a308/rubber //bluemoon change
@@ -61,7 +61,7 @@
 
 /obj/item/ammo_casing/kaiju
 	name = "8.83 Kaiju bullet casing"
-	desc = "A Kaiju bullet casing."
+	desc = "Гильза от пули Кайдзю."
 	icon_state = "762-casing"
 	caliber = "kaiju"
 	projectile_type = /obj/item/projectile/bullet/kaiju
@@ -75,7 +75,7 @@
 
 /obj/item/ammo_casing/a543
 	name = "5.43mm bullet casing"
-	desc = "A 5.43mm bullet casing."
+	desc = "Гильза от пули 5,43 мм."
 	icon_state = "762-casing"
 	caliber = ".543"
 	projectile_type = /obj/item/projectile/bullet/a543
@@ -91,7 +91,7 @@
 
 /obj/item/ammo_casing/a543/rubber
 	name = "5.43mm bullet casing"
-	desc = "A 5.43mm bullet casing."
+	desc = "Гильза от пули 5,43 мм."
 	icon_state = "762-casing"
 	caliber = ".543"
 	projectile_type = /obj/item/projectile/bullet/a543/rubber
@@ -99,7 +99,7 @@
 
 /obj/item/ammo_casing/g45l
 	name= ".45 Long bullet casing (Rubber)"
-	desc = "An .45 Long bullet casing."
+	desc = "Патрон .45 Long."
 	caliber = ".45l"
 	projectile_type = /obj/item/projectile/bullet/g45l
 	harmful = FALSE

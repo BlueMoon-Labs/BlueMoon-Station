@@ -61,7 +61,7 @@
 
 /obj/structure/sink/puddle/healing
 	name = "healing puddle"
-	desc = "By some otherworldy power, this puddle of water seems to slowly regenerate things!"
+	desc = "Благодаря какой-то потусторонней силе эта лужа воды, кажется, медленно восстанавливает вещи!"
 	color = "#71ffff"
 	light_range = 3
 	light_color = "#71ffff"
@@ -77,7 +77,7 @@
 
 /obj/structure/healstation
 	name = "health station"
-	desc = "wall-mounted devices that give a limited amount of health and power. They are found throughout the Black Mesa Research Facility"
+	desc = "Настенные устройства, восстанавливающие ограниченное количество здоровья и энергии. Встречаются по всему исследовательскому комплексу «Чёрная Меза»."
 	light_range = 3
 	light_color = "#71ffff"
 	var/heal_amount = 5
@@ -116,14 +116,14 @@
 
 /obj/structure/sign/flag/blackmesa
 	name = "black mesa flag"
-	desc = "The Black Mesa Research Facility, or B.M.R.F. for short, and colloquially known as Black Mesa, was a scientific research complex built around an abandoned Cold War ICBM launch silo in the New Mexico desert in the United States"
+	desc = "Исследовательский комплекс «Чёрная Меза», сокращённо B.M.R.F., обычно называемый просто Чёрной Мезой, был построен вокруг заброшенной пусковой шахты межконтинентальной баллистической ракеты времён холодной войны в пустыне Нью-Мексико, США."
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism.dmi'
 	icon_state = "flag_mesa"
 	item_flag = /obj/item/sign/flag
 
 /obj/item/sign/flag/blackmesa
 	name = "folded flag of Black mesa"
-	desc = "The folded flag of Black mesa."
+	desc = "Сложенный флаг Чёрной Мезы."
 	icon_state = "folded_mesa"
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism.dmi'
 	sign_path = /obj/structure/sign/flag/blackmesa
@@ -131,7 +131,7 @@
 
 /obj/structure/xen_pylon
 	name = "shield plant"
-	desc = "It seems to be some kind of force field generator."
+	desc = "Похоже, это какой-то генератор силового поля."
 	icon = 'modular_bluemoon/icons/obj/structures/mesa_plants.dmi'
 	icon_state = "crystal_pylon"
 	max_integrity = 70
@@ -277,13 +277,13 @@
 // радиусом щита, чем обычный щитовой пилон на карте.
 /obj/structure/xen_pylon/nihilanth_add
 	name = "xen spire"
-	desc = "A hardened xen pylon torn from the rift by Nihilanth."
+	desc = "Упрочнённый пилон из Зена, вырванный из разлома Нихилантом."
 	max_integrity = 250
 	shield_range = 8
 
 /obj/item/grenade/xen_crystal
 	name = "xen crystal"
-	desc = "A crystal with anomalous properties."
+	desc = "Кристалл с аномальными свойствами."
 	icon = 'modular_bluemoon/icons/obj/structures/mesa_plants.dmi'
 	icon_state = "crystal_grenade"
 	/// What range do we effect mobs?

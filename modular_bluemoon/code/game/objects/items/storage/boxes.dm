@@ -1,6 +1,6 @@
 /obj/item/storage/box/deviant_kit/lust
 	name = "Sex Worker kit"
-	desc = "Kit with ID and permit for employee of Silver Love Co."
+	desc = "Комплект с удостоверением личности и разрешением для сотрудника компании Silver Love Co."
 	illustration = "id"
 
 /obj/item/storage/box/deviant_kit/lust/PopulateContents()
@@ -18,7 +18,7 @@
 
 /obj/item/storage/box/deviant_kit/agony
 	name = "Ravenheart Resident kit"
-	desc = "Kit with ID and permit for research related to extreme activities whose nature of agony is strictly prohibited by scientific evidence."
+	desc = "Комплект с удостоверением личности и разрешением на исследования, связанные с экстремальными видами деятельности, агонизирующий характер которых строго запрещен научными данными."
 	illustration = "id"
 
 /obj/item/storage/box/deviant_kit/agony/PopulateContents()
@@ -47,7 +47,7 @@
 
 /obj/item/storage/box/deviants
 	name = "box of deviant permits"
-	desc = "Has so many different deviant permits."
+	desc = "Содержит множество различных разрешений на девиантную деятельность."
 	illustration = "id"
 
 /obj/item/storage/box/deviants/PopulateContents()
@@ -62,7 +62,7 @@
 
 /obj/item/storage/box/service_permits
 	name = "box of service permits"
-	desc = "Has permits for new service employees."
+	desc = "Содержит разрешения для новых сотрудников сервисного отдела."
 	illustration = "id"
 
 /obj/item/storage/box/service_permits/PopulateContents()

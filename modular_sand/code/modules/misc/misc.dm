@@ -1,6 +1,6 @@
 /obj/item/misc/potato
 	name = "potato"
-	desc = "It's a potato"
+	desc = "Это картофель"
 	icon_state = "potato"
 	item_state = "potato"
 	icon = 'modular_sand/icons/obj/misc.dmi'

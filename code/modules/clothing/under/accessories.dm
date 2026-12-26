@@ -40,7 +40,7 @@
 
 /obj/item/clothing/accessory //Ties moved to neck slot items, but as there are still things like medals and armbands, this accessory system is being kept as-is
 	name = "Accessory"
-	desc = "Something has gone wrong!"
+	desc = "Что-то пошло не так!"
 	icon = 'icons/obj/clothing/accessories.dmi'
 	//skyrat edit
 	mob_overlay_icon = 'icons/mob/clothing/accessories.dmi'
@@ -187,7 +187,7 @@
 
 /obj/item/clothing/accessory/waistcoat
 	name = "black waistcoat"
-	desc = "For some classy, murderous fun."
+	desc = "Для изысканных смертоносных развлечений."
 	icon_state = "waistcoat"
 	item_state = "waistcoat"
 	minimize_when_attached = FALSE
@@ -228,7 +228,7 @@
 
 /obj/item/clothing/accessory/sweater
 	name = "grey sweater"
-	desc = "Nicely comfy and warm!"
+	desc = "Очень удобно и тепло!"
 	icon_state = "sweater"
 	item_state = "sweater"
 	minimize_when_attached = FALSE
@@ -279,7 +279,7 @@
 
 /obj/item/clothing/accessory/suitjacket
 	name = "tan suit jacket"
-	desc = "For those times when you have to attend a fancy business meeting without wearing your pants."
+	desc = "Для тех случаев, когда нужно прийти на изысканную деловую встречу без штанов."
 	icon_state = "jacket_tan"
 	item_state = "jacket_tan"
 	minimize_when_attached = FALSE
@@ -310,7 +310,7 @@
 
 /obj/item/clothing/accessory/turtleneck
 	name = "black turtleneck"
-	desc = "Extra cool. Extra fool."
+	desc = "Вдвойне круто. Вдвойне глупо."
 	icon_state = "turtleneck"
 	item_state = "turtleneck"
 	minimize_when_attached = FALSE
@@ -327,7 +327,7 @@
 
 /obj/item/clothing/accessory/turtleneck/tactifool
 	name = "black sweaterneck"
-	desc = "Extra fool. Extra cool."
+	desc = "Вдвойне глупо. Вдвойне круто."
 	icon_state = "tactifool"
 	item_state = "tactifool"
 
@@ -352,7 +352,7 @@
 
 /obj/item/clothing/accessory/maidapron
 	name = "maid apron"
-	desc = "The best part of a maid costume."
+	desc = "Лучшая часть костюма горничной."
 	icon_state = "maidapron"
 	item_state = "maidapron"
 	minimize_when_attached = FALSE
@@ -368,7 +368,7 @@
 
 /obj/item/clothing/accessory/sleevecrop
 	name = "one sleeved crop top"
-	desc = "Off the shoulder crop top, for those nights out partying."
+	desc = "Укороченный топ с открытыми плечами для вечеринок."
 	icon_state = "sleevecrop"
 	item_state = "sleevecrop"
 	minimize_when_attached = FALSE
@@ -439,7 +439,7 @@
 
 /obj/item/clothing/accessory/medal
 	name = "bronze medal"
-	desc = "A bronze medal."
+	desc = "Бронзовая медаль."
 	icon_state = "bronze"
 	custom_materials = list(/datum/material/iron=1000)
 	resistance_flags = FIRE_PROOF
@@ -479,7 +479,7 @@
 							if(length(GLOB.commendations) > 500)
 								GLOB.commendations.Cut(1, length(GLOB.commendations) - 300)
 							commended = TRUE
-							desc += "<br>The inscription reads: [input] - [user.real_name]"
+							desc += "<br> Надпись гласит: [input] - [user.real_name]."
 							log_game("<b>[key_name(M)]</b> was given the following commendation by <b>[key_name(user)]</b>: [input]")
 							message_admins("<b>[key_name(M)]</b> was given the following commendation by <b>[key_name(user)]</b>: [input]")
 							SSpersistence.medals += list(list(
@@ -500,89 +500,89 @@
 
 /obj/item/clothing/accessory/medal/conduct
 	name = MARINE_CONDUCT_MEDAL
-	desc = "A bronze medal awarded for distinguished conduct. Whilst a great honor, this is the most basic award given by Nanotrasen. It is often awarded by a captain to a member of his crew."
+	desc = "Бронзовая медаль за образцовую службу. Хотя это большая честь, она является самой простой наградой НаноТрейзен. Капитаны часто вручают её членам экипажа."
 	icon_state = "bronze_b"
 
 /obj/item/clothing/accessory/medal/bronze_heart
 	name = MARINE_BRONZE_HEART_MEDAL
-	desc = "A bronze heart-shaped medal awarded for sacrifice. It is often awarded posthumously or for severe injury in the line of duty."
+	desc = "Бронзовая медаль в форме сердца, вручаемая за самопожертвование. Её часто присуждают посмертно или за тяжёлые ранения при исполнении служебных обязанностей."
 	icon_state = "bronze_heart"
 
 /obj/item/clothing/accessory/medal/engineer
 	name = "\"Shift's Best Electrician\" award"
-	desc = "An award bestowed upon engineers who have excelled at keeping the station running in the best possible condition against all odds."
+	desc = "Награда вручается инженерам, добившимся успеха в поддержании станции в наилучшем состоянии, несмотря ни на что."
 	icon_state = "engineer"
 
 /obj/item/clothing/accessory/medal/greytide
 	name = "\"Greytider of the shift\" award"
-	desc = "An award for only the most annoying of assistants.  Locked doors mean nothing to you and behaving is not in your vocabulary"
+	desc = "Награда только для самых надоедливых ассистентов.  Запертые двери для вас ничего не значат, а слова «дисциплина» нет в вашем словаре."
 	icon_state = "greytide"
 
 /obj/item/clothing/accessory/medal/delta
 	name = MARINE_DELTA_MEDAL
-	desc = "Proof of belonging to the \"Delta Squad\", as well as the strength and leadership in it."
+	desc = "Доказательство принадлежности к \"Delta Squad\", а также силы и лидерства в нем."
 	icon_state = "medal_delta"
 
 /obj/item/clothing/accessory/medal/ribbon
 	name = "ribbon"
-	desc = "A ribbon"
+	desc = "Лента"
 	icon_state = "cargo"
 
 /obj/item/clothing/accessory/medal/ribbon/cargo
 	name = "\"cargo tech of the shift\" award"
-	desc = "An award bestowed only upon those cargotechs who have exhibited devotion to their duty in keeping with the highest traditions of Cargonia."
+	desc = "Награда вручается только тем грузовым техникам, которые проявили преданность своему долгу в соответствии с высшими традициями Каргонии."
 	icon_state = "cargo_b"
 
 /obj/item/clothing/accessory/medal/ribbon/medical_doctor
 	name = "\"doctor of the shift\" award"
-	desc = "An award bestowed only upon the most capable doctors who have upheld the Hippocratic Oath to the best of their ability"
+	desc = "Награда вручается только самым способным врачам, которые соблюдают клятву Гиппократа в меру своих возможностей."
 	icon_state = "medical_doctor"
 
 /obj/item/clothing/accessory/medal/silver
 	name = "silver medal"
-	desc = "A silver medal."
+	desc = "Серебряная медаль."
 	icon_state = "silver"
 	medaltype = "medal-silver"
 	custom_materials = list(/datum/material/silver=1000)
 
 /obj/item/clothing/accessory/medal/silver/valor
 	name = MARINE_VALOR_MEDAL
-	desc = "A silver medal awarded for acts of exceptional valor."
+	desc = "Серебряная медаль за исключительную доблесть."
 	icon_state = "silver_b"
 
 /obj/item/clothing/accessory/medal/silver/security
 	name = "robust security award"
-	desc = "An award for distinguished combat and sacrifice in defence of Nanotrasen's commercial interests. Often awarded to security staff."
+	desc = "Награда за выдающиеся боевые действия и самопожертвование в защиту коммерческих интересов НаноТрейзен. Часто вручается сотрудникам службы безопасности."
 	icon_state = "silver_c"
 
 /obj/item/clothing/accessory/medal/gold
 	name = "gold medal"
-	desc = "A prestigious golden medal."
+	desc = "Престижная золотая медаль."
 	icon_state = "gold"
 	medaltype = "medal-gold"
 	custom_materials = list(/datum/material/gold=1000)
 
 /obj/item/clothing/accessory/medal/gold/captain
 	name = "medal of captaincy"
-	desc = "A golden medal awarded exclusively to those promoted to the rank of captain. It signifies the codified responsibilities of a captain to Nanotrasen, and their undisputable authority over their crew."
+	desc = "Золотая медаль, вручаемая исключительно лицам, получившим звание капитана. Это означает закрепленные обязанности капитана перед НаноТрейзен и его неоспоримую власть над командой."
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	icon_state = "gold_b"
 
 /obj/item/clothing/accessory/medal/gold/captain/family
 	name = "old medal of captaincy"
-	desc = "A rustic badge pure gold, has been through hell and back by the looks, the syndcate have been after these by the looks of it for generations..."
+	desc = "Простоватый значок из чистого золота. Судя по виду, он прошёл через ад и вернулся обратно. Похоже, Синдикат охотится за такими уже не одно поколение..."
 	armor_type = /datum/armor/family
 	custom_materials = list(/datum/material/gold=2000)
 	icon_state = "gold_c"
 
 /obj/item/clothing/accessory/medal/gold/heroism
 	name = MARINE_HEROISM_MEDAL
-	desc = "An extremely rare golden medal awarded only by CentCom. To receive such a medal is the highest honor and as such, very few exist. This medal is almost never awarded to anybody but commanders."
+	desc = "Крайне редкая золотая медаль, присуждаемая только ЦентКомом. Получить такую медаль — высшая честь, поэтому их существует очень мало. Эту медаль почти никогда не вручают никому, кроме командиров."
 	icon_state = "platinum"
 
 /obj/item/clothing/accessory/medal/plasma
 	name = "plasma medal"
-	desc = "An eccentric medal made of plasma."
+	desc = "Эксцентричная медаль из плазмы."
 	icon_state = "plasma"
 	medaltype = "medal-plasma"
 	armor_type = /datum/armor/accessorie_plasma
@@ -596,7 +596,7 @@
 
 /obj/item/clothing/accessory/medal/plasma/nobel_science
 	name = "nobel sciences award"
-	desc = "A plasma medal which represents significant contributions to the field of science or engineering."
+	desc = "Плазменная медаль, символизирующая значительный вклад в область науки или техники."
 	icon_state = "plasma_b"
 
 /obj/item/clothing/accessory/medal/pawlicker
@@ -611,46 +611,46 @@
 
 /obj/item/clothing/accessory/armband
 	name = "Red Armband"
-	desc = "An fancy red armband!"
+	desc = "Шикарная красная повязка!"
 	icon_state = "redband"
 
 /obj/item/clothing/accessory/armband/deputy
 	name = "Security Deputy Armband"
-	desc = "An armband, worn by personnel authorized to act as a deputy of station security."
+	desc = "Нарукавная повязка для сотрудников, уполномоченных помогать службе безопасности станции в качестве внештатных помощников."
 
 /obj/item/clothing/accessory/armband/cargo
 	name = "Cargo Bay Guard Armband"
-	desc = "An armband, worn by the station's security forces to display which department they're assigned to. This one is brown."
+	desc = "Повязка, которую носят сотрудники службы безопасности станции, чтобы указать, к какому отделу они приписаны. Эта — коричневая."
 	icon_state = "cargoband"
 
 /obj/item/clothing/accessory/armband/engine
 	name = "Engineering Guard Armband"
-	desc = "An armband, worn by the station's security forces to display which department they're assigned to. This one is orange with a reflective strip!"
+	desc = "Повязка, которую носят сотрудники службы безопасности станции, чтобы указать, к какому отделу они приписаны. Эта — оранжевая, со светоотражающей полосой!"
 	icon_state = "engieband"
 
 /obj/item/clothing/accessory/armband/science
 	name = "Science Guard Armband"
-	desc = "An armband, worn by the station's security forces to display which department they're assigned to. This one is purple."
+	desc = "Повязка, которую носят сотрудники службы безопасности станции, чтобы указать, к какому отделу они приписаны. Эта — фиолетовая."
 	icon_state = "rndband"
 
 /obj/item/clothing/accessory/armband/hydro
 	name = "Hydroponics Guard Armband"
-	desc = "An armband, worn by the station's security forces to display which department they're assigned to. This one is green and blue."
+	desc = "Повязка, которую носят сотрудники службы безопасности станции, чтобы указать, к какому отделу они приписаны. Эта — зелёно-синяя."
 	icon_state = "hydroband"
 
 /obj/item/clothing/accessory/armband/med
 	name = "Medical Guard Armband"
-	desc = "An armband, worn by the station's security forces to display which department they're assigned to. This one is white."
+	desc = "Повязка, которую носят сотрудники службы безопасности станции, чтобы указать, к какому отделу они приписаны. Эта — белая."
 	icon_state = "medband"
 
 /obj/item/clothing/accessory/armband/medblue
 	name = "Medical Guard Armband"
-	desc = "An armband, worn by the station's security forces to display which department they're assigned to. This one is white and blue."
+	desc = "Повязка, которую носят сотрудники службы безопасности станции, чтобы указать, к какому отделу они приписаны. Эта — бело-синяя."
 	icon_state = "medblueband"
 
 /obj/item/clothing/accessory/armband/sfparmband
 	name = "SFP Department Armpatch"
-	desc = "Armpatch one of superior forces of Federal Agencies on territory of SolGov. This one belongs to Agent."
+	desc = "Нарукавная нашивка одного из элитных подразделений федеральных агентств на территории СолГов. Эта принадлежит агенту."
 	icon_state = "sfp_patch"
 	item_state = "sfp_patch"
 	icon = 'modular_bluemoon/icons/obj/sfp_armpatch_obj.dmi'
@@ -664,7 +664,7 @@
 
 /obj/item/clothing/accessory/lawyers_badge
 	name = "attorney's badge"
-	desc = "Fills you with the conviction of JUSTICE. Lawyers tend to want to show it to everyone they meet."
+	desc = "Наполняет вас убежденностью в СПРАВЕДЛИВОСТИ. Юристы, как правило, хотят показать это каждому, кого они встречают."
 	icon_state = "lawyerbadge"
 
 /obj/item/clothing/accessory/lawyers_badge/attack_self(mob/user)
@@ -688,7 +688,7 @@
 
 /obj/item/clothing/accessory/pocketprotector
 	name = "pocket protector"
-	desc = "Can protect your clothing from ink stains, but you'll look like a nerd if you're using one."
+	desc = "Может защитить вашу одежду от чернильных пятен, но если вы им воспользуетесь, вы будете выглядеть как ботаник."
 	icon_state = "pocketprotector"
 	pocket_storage_component_path = /datum/component/storage/concrete/pockets/pocketprotector
 	max_stack = 3 // BLUEMOON EDIT - изменение аксессуаров
@@ -711,14 +711,14 @@
 
 /obj/item/clothing/accessory/talisman
 	name = "bone talisman"
-	desc = "A hunter's talisman, some say the old gods smile on those who wear it."
+	desc = "Талисман охотника. Некоторые говорят, что древние боги улыбаются тем, кто его носит."
 	icon_state = "talisman"
 	armor_type = /datum/armor/skullcodpiece_and_talisman
 	restricted_accessory = TRUE // BLUEMOON EDIT - изменение аксессуаров
 
 /obj/item/clothing/accessory/skullcodpiece
 	name = "skull codpiece"
-	desc = "A skull shaped ornament, intended to protect the important things in life."
+	desc = "Украшение в форме черепа, предназначенное для защиты важных вещей в жизни."
 	icon_state = "skull"
 	above_suit = TRUE
 	armor_type = /datum/armor/skullcodpiece_and_talisman
@@ -726,7 +726,7 @@
 
 /obj/item/clothing/accessory/skullcodpiece/fake
 	name = "false codpiece"
-	desc = "A plastic ornament, intended to protect the important things in life. It's not very good at it."
+	desc = "Пластиковое украшение, предназначенное для защиты важных вещей в жизни. Это не очень хорошо получается."
 	icon_state = "skull"
 	above_suit = TRUE
 	armor_type = /datum/armor/none
@@ -738,7 +738,7 @@
 
 /obj/item/clothing/accessory/padding
 	name = "protective padding"
-	desc = "A soft padding meant to cushion the wearer from melee harm."
+	desc = "Мягкая подкладка, предназначенная для защиты владельца от повреждений в ближнем бою."
 	icon_state = "padding"
 	armor_type = /datum/armor/padding // BLUEMOON CHANGE нёрф защиты в два раза
 	flags_inv = HIDEACCESSORY //hidden from indiscrete mob examines.
@@ -746,7 +746,7 @@
 
 /obj/item/clothing/accessory/kevlar
 	name = "kevlar padding"
-	desc = "A layered kevlar padding meant to cushion the wearer from ballistic harm."
+	desc = "Многослойная кевларовая подкладка предназначена для защиты пользователя от баллистических повреждений."
 	icon_state = "padding"
 	armor_type = /datum/armor/kevlar // BLUEMOON CHANGE нёрф защиты в два раза
 	flags_inv = HIDEACCESSORY
@@ -754,7 +754,7 @@
 
 /obj/item/clothing/accessory/plastics
 	name = "ablative padding"
-	desc = "A thin ultra-refractory composite padding meant to cushion the wearer from energy lasers harm."
+	desc = "Тонкая сверхогнеупорная композитная подкладка для защиты владельца от лазерных лучей."
 	icon_state = "plastics"
 	armor_type = /datum/armor/plastics // BLUEMOON CHANGE нёрф защиты в два раза
 	flags_inv = HIDEACCESSORY
@@ -763,7 +763,7 @@
 //necklace
 /obj/item/clothing/accessory/necklace
 	name = "necklace"
-	desc = "A necklace."
+	desc = "Ожерелье."
 	icon_state = "locket"
 	obj_flags = UNIQUE_RENAME
 	custom_materials = list(/datum/material/iron=100)
@@ -772,7 +772,7 @@
 
 /obj/item/clothing/accessory/pride
 	name = "pride pin"
-	desc = "A Nanotrasen Diversity & Inclusion Center-sponsored holographic pin to show off your pride of sexuality or gender identity, reminding the crew of their unwavering commitment to equity, diversity, and inclusion!"
+	desc = "Голографический значок, выпущенный при поддержке Центра разнообразия и инклюзивности НаноТрейзен. Позволяет продемонстрировать гордость за свою сексуальную ориентацию или гендерную идентичность, напоминая экипажу о непоколебимой приверженности принципам равноправия, разнообразия и инклюзивности!"
 	icon_state = "pride"
 	above_suit = TRUE
 	obj_flags = UNIQUE_RENAME

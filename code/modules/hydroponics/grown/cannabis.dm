@@ -1,7 +1,7 @@
 // Cannabis
 /obj/item/seeds/cannabis
 	name = "pack of cannabis seeds"
-	desc = "Taxable."
+	desc = "Облагается налогом."
 	icon_state = "seed-cannabis"
 	species = "cannabis"
 	plantname = "Cannabis Plant"
@@ -21,7 +21,7 @@
 
 /obj/item/seeds/cannabis/rainbow
 	name = "pack of rainbow weed seeds"
-	desc = "These seeds grow into rainbow weed. Groovy."
+	desc = "Эти семена вырастают в радужную травку. Круто."
 	icon_state = "seed-megacannabis"
 	species = "megacannabis"
 	plantname = "Rainbow Weed"
@@ -34,7 +34,7 @@
 
 /obj/item/seeds/cannabis/death
 	name = "pack of deathweed seeds"
-	desc = "These seeds grow into deathweed. Not groovy."
+	desc = "Эти семена вырастают в смертоносную траву. Не классно."
 	icon_state = "seed-blackcannabis"
 	species = "blackcannabis"
 	plantname = "Deathweed"
@@ -47,7 +47,7 @@
 
 /obj/item/seeds/cannabis/white
 	name = "pack of lifeweed seeds"
-	desc = "I will give unto him that is munchies of the fountain of the cravings of life, freely."
+	desc = "Страждущему от жора дам даром от источника тяги к жизни."
 	icon_state = "seed-whitecannabis"
 	species = "whitecannabis"
 	plantname = "Lifeweed"
@@ -61,7 +61,7 @@
 
 /obj/item/seeds/cannabis/ultimate
 	name = "pack of omega weed seeds"
-	desc = "These seeds grow into omega weed."
+	desc = "Из этих семян вырастает омега-травка."
 	icon_state = "seed-ocannabis"
 	species = "ocannabis"
 	plantname = "Omega Weed"
@@ -94,7 +94,7 @@
 	seed = /obj/item/seeds/cannabis
 	icon = 'goon/icons/obj/hydroponics.dmi'
 	name = "cannabis leaf"
-	desc = "Recently legalized in most galaxies."
+	desc = "Недавно легализован в большинстве галактик."
 	icon_state = "cannabis"
 	filling_color = "#00FF00"
 	bitesize_mod = 2
@@ -105,14 +105,14 @@
 /obj/item/reagent_containers/food/snacks/grown/cannabis/rainbow
 	seed = /obj/item/seeds/cannabis/rainbow
 	name = "rainbow cannabis leaf"
-	desc = "Is it supposed to be glowing like that...?"
+	desc = "Он должен так светиться...?"
 	icon_state = "megacannabis"
 	wine_power = 60
 
 /obj/item/reagent_containers/food/snacks/grown/cannabis/death
 	seed = /obj/item/seeds/cannabis/death
 	name = "death cannabis leaf"
-	desc = "Looks a bit dark. Oh well."
+	desc = "Выглядит немного мрачновато. Ну что ж."
 	foodtype = VEGETABLES | TOXIC
 	icon_state = "blackcannabis"
 	wine_power = 40
@@ -120,7 +120,7 @@
 /obj/item/reagent_containers/food/snacks/grown/cannabis/white
 	seed = /obj/item/seeds/cannabis/white
 	name = "white cannabis leaf"
-	desc = "It feels smooth and nice to the touch."
+	desc = "Он гладкий и приятный на ощупь."
 	foodtype = VEGETABLES | ANTITOXIC
 	icon_state = "whitecannabis"
 	wine_power = 10
@@ -128,7 +128,7 @@
 /obj/item/reagent_containers/food/snacks/grown/cannabis/ultimate
 	seed = /obj/item/seeds/cannabis/ultimate
 	name = "omega cannabis leaf"
-	desc = "You feel dizzy looking at it. What the fuck?"
+	desc = "Вы чувствуете головокружение, глядя на это. Какого черта?"
 	icon_state = "ocannabis"
 	volume = 420
 	wine_power = 90

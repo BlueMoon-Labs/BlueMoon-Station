@@ -10,7 +10,7 @@
 /area/awaymission/caves/BMP_asteroid/level_three)
 "ad" = (
 /turf/open/lava/smooth{
-	desc = "Looks hot.";
+	desc = "На вид горячая.";
 	initial_gas_mix = "n2=23;o2=14";
 	luminosity = 5
 	},
@@ -34,7 +34,7 @@
 /area/awaymission/caves/BMP_asteroid/level_three)
 "ah" = (
 /turf/open/lava/smooth{
-	desc = "Looks hot.";
+	desc = "На вид горячая.";
 	initial_gas_mix = "n2=23;o2=14";
 	luminosity = 5
 	},
@@ -118,7 +118,7 @@
 /area/awaymission/caves/BMP_asteroid/level_four)
 "av" = (
 /obj/structure/trap/stun{
-	desc = "A rune inscribed in the floor, the air feeling electrified around it.";
+	desc = "Руна, высеченная на полу, воздух вокруг нее наэлектризован.";
 	name = "shock rune"
 	},
 /turf/open/floor/engine/cult{
@@ -142,7 +142,7 @@
 /obj/item/coin/antagtoken,
 /obj/item/veilrender/vealrender{
 	spawn_type = /mob/living/simple_animal/hostile/cult/mannequin;
-	desc = "A wicked curved blade of alien origin, recovered from the ruins"
+	desc = "Зловещий изогнутый клинок инопланетного происхождения, найденный в руинах."
 	},
 /turf/open/floor/engine/cult{
 	initial_gas_mix = "n2=23;o2=14;TEMP=2.7"
@@ -192,7 +192,7 @@
 /area/awaymission/caves/BMP_asteroid/level_four)
 "aF" = (
 /obj/structure/barricade/wooden{
-	desc = "A forcefield meant to block off areas. Time has aged this forcefield into a weakened state, you could probably smash through it.";
+	desc = "Силовое поле перекрывает область. Время ослабило его; вероятно, вы сможете пробиться сквозь него.";
 	icon = 'icons/effects/effects.dmi';
 	icon_state = "m_shield";
 	name = "weak forcefield"
@@ -243,7 +243,7 @@
 /area/awaymission/caves/BMP_asteroid/level_three)
 "aN" = (
 /obj/effect/mine/explosive{
-	desc = "Rusted mines planted out by the miners before, probably to keep the cave monsters at bay.";
+	desc = "Ржавые мины, установленные шахтерами раньше, вероятно, чтобы держать пещерных монстров на расстоянии.";
 	name = "rusted mine"
 	},
 /turf/open/floor/plating/asteroid/basalt{
@@ -299,7 +299,7 @@
 	dir = 4
 	},
 /obj/structure/sign/warning/pods{
-	desc = "A warning sign which warns of potential mech traffic to and from different levels of the mine.";
+	desc = "Предупреждающий знак о возможном движении мехов между уровнями шахты.";
 	name = "\improper MECH TUNNEL PASSAGE B1 TO A2";
 	pixel_x = 32
 	},
@@ -312,7 +312,7 @@
 	timeleft = 0
 	},
 /turf/open/lava/smooth{
-	desc = "Looks hot.";
+	desc = "На вид горячая.";
 	initial_gas_mix = "n2=23;o2=14";
 	luminosity = 5
 	},
@@ -334,7 +334,7 @@
 /area/awaymission/caves/BMP_asteroid/level_three)
 "aY" = (
 /obj/structure/trap/fire{
-	desc = "An old rune inscribed on the floor, giving off an intense amount of heat.";
+	desc = "Старая руна, начертанная на полу и излучающая сильный жар.";
 	name = "flame rune"
 	},
 /turf/open/floor/plating/asteroid/basalt/lava{
@@ -343,7 +343,7 @@
 /area/awaymission/caves/BMP_asteroid/level_four)
 "aZ" = (
 /obj/structure/trap/fire{
-	desc = "An old rune inscribed on the floor, giving off an intense amount of heat.";
+	desc = "Старая руна, начертанная на полу и излучающая сильный жар.";
 	name = "flame rune"
 	},
 /turf/open/floor/engine/cult{
@@ -356,7 +356,7 @@
 /obj/item/clothing/head/crown{
 	color = "green";
 	name = "crown of greed";
-	desc = "it's just a crown of glowing greenish color. But you're too greedy to just leave her here.";
+	desc = "Это всего лишь корона, светящаяся зеленоватым цветом. Но ты слишком жаден, чтобы оставить её здесь.";
 	light_color = "#00ff00";
 	light_range = 1
 	},
@@ -425,7 +425,7 @@
 /area/awaymission/caves/BMP_asteroid/level_four)
 "bs" = (
 /obj/structure/trap/stun{
-	desc = "A rune inscribed in the floor, the air feeling electrified around it.";
+	desc = "Руна, высеченная на полу, воздух вокруг нее наэлектризован.";
 	name = "shock rune"
 	},
 /turf/open/floor/plating/asteroid/basalt/lava{
@@ -564,7 +564,7 @@
 /area/awaymission/caves/BMP_asteroid)
 "bM" = (
 /turf/open/lava/smooth{
-	desc = "Looks hot.";
+	desc = "На вид горячая.";
 	initial_gas_mix = "n2=23;o2=14";
 	luminosity = 5
 	},
@@ -574,14 +574,14 @@
 /area/awaymission/caves/BMP_asteroid/level_two)
 "bO" = (
 /turf/open/lava/smooth{
-	desc = "Looks hot.";
+	desc = "На вид горячая.";
 	initial_gas_mix = "n2=23;o2=14";
 	luminosity = 5
 	},
 /area/awaymission/caves/BMP_asteroid/level_two)
 "bP" = (
 /obj/structure/sign/warning/pods{
-	desc = "A warning sign which warns of potential mech traffic to and from different levels of the mine.";
+	desc = "Предупреждающий знак о возможном движении мехов между уровнями шахты.";
 	name = "\improper MECH TUNNEL PASSAGE A2 TO B1";
 	pixel_x = 32
 	},
@@ -664,7 +664,7 @@
 	},
 /obj/item/pickaxe{
 	attack_verb = list("ineffectively hit");
-	desc = "A pickaxe thats been left to rust.";
+	desc = "Кирка, которую оставили ржаветь.";
 	force = 1;
 	name = "rusty pickaxe";
 	pixel_x = 5;
@@ -682,7 +682,7 @@
 /area/awaymission/caves/BMP_asteroid/level_two)
 "cd" = (
 /obj/effect/mine/explosive{
-	desc = "Rusted mines planted out by the miners before, probably to keep the cave monsters at bay.";
+	desc = "Ржавые мины, установленные шахтерами раньше, вероятно, чтобы держать пещерных монстров на расстоянии.";
 	name = "rusted mine"
 	},
 /turf/open/floor/plating/asteroid/basalt{
@@ -882,7 +882,7 @@
 /area/awaymission/caves/BMP_asteroid/level_two)
 "cK" = (
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'HOLY SHIT DUDE WHAT ARE YOU DOING'.";
+	desc = "Предупреждающий знак с надписью «ЁБ ТВОЮ МАТЬ, ЧУВАК, ЧТО ТЫ ТВОРИШЬ».";
 	name = "\improper HOLY SHIT DUDE WHAT ARE YOU DOING"
 	},
 /turf/closed/wall,
@@ -926,7 +926,7 @@
 "cQ" = (
 /obj/item/pickaxe{
 	attack_verb = list("ineffectively hit");
-	desc = "A pickaxe thats been left to rust.";
+	desc = "Кирка, которую оставили ржаветь.";
 	force = 1;
 	name = "rusty pickaxe";
 	pixel_x = 5;
@@ -965,7 +965,7 @@
 /area/awaymission/caves/research)
 "cU" = (
 /mob/living/simple_animal/hostile/retaliate/bat{
-	desc = "A rare breed of bat which roosts deep in caves.";
+	desc = "Редкая порода летучих мышей, обитающая глубоко в пещерах.";
 	name = "Cave Bat"
 	},
 /turf/open/floor/plating/asteroid/basalt{
@@ -1027,7 +1027,7 @@
 	dir = 8
 	},
 /obj/structure/sign/warning/pods{
-	desc = "A warning sign which warns of potential mech traffic to and from different levels of the mine.";
+	desc = "Предупреждающий знак о возможном движении мехов между уровнями шахты.";
 	name = "\improper MECH TUNNEL PASSAGE A2 TO A1";
 	pixel_x = -32
 	},
@@ -1134,7 +1134,7 @@
 /obj/structure/closet/secure_closet/personal,
 /obj/item/pickaxe{
 	attack_verb = list("ineffectively hit");
-	desc = "A pickaxe thats been left to rust.";
+	desc = "Кирка, которую оставили ржаветь.";
 	force = 1;
 	name = "rusty pickaxe";
 	pixel_x = 5;
@@ -1150,7 +1150,7 @@
 /area/awaymission/caves/northblock)
 "dv" = (
 /obj/machinery/suit_storage_unit/mining{
-	desc = "An industrial unit made to hold space suits. Age has seemed to rust the sliding door mechanisms, making it difficult to open.";
+	desc = "Промышленная установка, предназначенная для хранения скафандров. Кажется, что с возрастом механизмы раздвижных дверей заржавели, и их стало трудно открыть.";
 	name = "rusted suit storage unit"
 	},
 /turf/open/floor/plasteel,
@@ -1246,7 +1246,7 @@
 /area/awaymission/caves/northblock)
 "dO" = (
 /mob/living/simple_animal/hostile/retaliate/bat{
-	desc = "A rare breed of bat which roosts deep in caves.";
+	desc = "Редкая порода летучих мышей, обитающая глубоко в пещерах.";
 	name = "Cave Bat"
 	},
 /turf/open/floor/plasteel,
@@ -1521,7 +1521,7 @@
 /obj/structure/table,
 /obj/item/pickaxe{
 	attack_verb = list("ineffectively hit");
-	desc = "A pickaxe thats been left to rust.";
+	desc = "Кирка, которую оставили ржаветь.";
 	force = 1;
 	name = "rusty pickaxe";
 	pixel_x = 5;
@@ -1529,7 +1529,7 @@
 	},
 /obj/item/pickaxe{
 	attack_verb = list("ineffectively hit");
-	desc = "A pickaxe thats been left to rust.";
+	desc = "Кирка, которую оставили ржаветь.";
 	force = 1;
 	name = "rusty pickaxe";
 	pixel_x = 5;
@@ -1677,7 +1677,7 @@
 /area/awaymission/caves/BMP_asteroid/level_two)
 "fp" = (
 /obj/structure/sign/warning/pods{
-	desc = "A warning sign which warns of potential mech traffic to and from different levels of the mine.";
+	desc = "Предупреждающий знак о возможном движении мехов между уровнями шахты.";
 	name = "\improper MECH TUNNEL PASSAGE A1 TO A2";
 	pixel_x = -32
 	},
@@ -1896,7 +1896,7 @@
 	},
 /obj/item/pickaxe{
 	attack_verb = list("ineffectively hit");
-	desc = "A pickaxe thats been left to rust.";
+	desc = "Кирка, которую оставили ржаветь.";
 	force = 1;
 	name = "rusty pickaxe";
 	pixel_x = 5;
@@ -2203,7 +2203,7 @@
 /area/awaymission/caves/BMP_asteroid)
 "gV" = (
 /obj/effect/mine/explosive{
-	desc = "Rusted mines planted out by the miners before, probably to keep the cave monsters at bay.";
+	desc = "Ржавые мины, установленные шахтерами раньше, вероятно, чтобы держать пещерных монстров на расстоянии.";
 	name = "rusted mine"
 	},
 /turf/open/floor/plating/asteroid/basalt{
@@ -2217,7 +2217,7 @@
 "gY" = (
 /obj/effect/baseturf_helper/lava,
 /turf/open/lava/smooth{
-	desc = "Looks hot.";
+	desc = "На вид горячая.";
 	initial_gas_mix = "n2=23;o2=14";
 	luminosity = 5
 	},
@@ -2309,7 +2309,7 @@
 	loot = list(/obj/item/upgradescroll)
 	},
 /turf/open/lava/smooth{
-	desc = "Looks hot.";
+	desc = "На вид горячая.";
 	initial_gas_mix = "n2=23;o2=14";
 	luminosity = 5
 	},
@@ -2358,7 +2358,7 @@
 /area/awaymission/caves/BMP_asteroid)
 "mT" = (
 /obj/item/katana/timestop{
-	desc = "Delicately balanced, this finely-crafted blade hums with barely-restrained potential. It seems that if you can parry an enemy's blow with this, then he will no longer have a chance against you."
+	desc = "Искусно изготовленный, идеально сбалансированный клинок гудит от едва сдерживаемой мощи. Кажется, стоит парировать им вражеский удар — и у противника больше не будет шансов."
 	},
 /obj/item/desynchronizer,
 /obj/item/clothing/head/yuri{
@@ -2385,7 +2385,7 @@
 /area/awaymission/caves/BMP_asteroid/level_four)
 "oZ" = (
 /obj/structure/trap/fire{
-	desc = "An old rune inscribed on the floor, giving off an intense amount of heat.";
+	desc = "Старая руна, начертанная на полу и излучающая сильный жар.";
 	name = "flame rune"
 	},
 /turf/open/floor/plating/asteroid/basalt{
@@ -2495,7 +2495,7 @@
 	stop_automated_movement = 1
 	},
 /turf/open/lava/smooth{
-	desc = "Looks hot.";
+	desc = "На вид горячая.";
 	initial_gas_mix = "n2=23;o2=14";
 	luminosity = 5
 	},
@@ -2693,7 +2693,7 @@
 "Ip" = (
 /mob/living/simple_animal/hostile/asteroid/imp,
 /turf/open/lava/smooth{
-	desc = "Looks hot.";
+	desc = "На вид горячая.";
 	initial_gas_mix = "n2=23;o2=14";
 	luminosity = 5
 	},
@@ -2855,7 +2855,7 @@
 "Wx" = (
 /obj/structure/destructible/clockwork/ocular_warden,
 /turf/open/lava/smooth{
-	desc = "Looks hot.";
+	desc = "На вид горячая.";
 	initial_gas_mix = "n2=23;o2=14";
 	luminosity = 5
 	},

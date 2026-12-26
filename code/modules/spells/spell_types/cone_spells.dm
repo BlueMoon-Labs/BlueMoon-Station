@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/cone
 	name = "Cone of Nothing"
-	desc = "Does nothing in a cone! Wow!"
+	desc = "Ничего не делает в конусе! Ух ты!"
 	school = "evocation"
 	charge_max = 100
 	clothes_req = FALSE

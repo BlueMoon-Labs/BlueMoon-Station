@@ -10,7 +10,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/guardian
 	name = "Guardian of Terror"
-	desc = "An ominous-looking purple spider. It looks about warily, as if waiting for something."
+	desc = "Зловещего вида фиолетовый паук. Он смотрит по сторонам настороженно, словно чего-то ожидая."
 	ai_target_method = TS_DAMAGE_BRUTE
 	icon_state = "terror_purple"
 	icon_living = "terror_purple"
@@ -128,6 +128,6 @@
 
 /obj/structure/spider/terrorweb/purple
 	name = "thick web"
-	desc = "This web is so thick, most cannot see beyond it."
+	desc = "Эта паутина настолько густая, что большинство существ не может видеть сквозь неё."
 	opacity = 1
 	max_integrity = 40

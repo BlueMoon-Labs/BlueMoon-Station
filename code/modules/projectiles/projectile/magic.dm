@@ -470,7 +470,7 @@
 
 /obj/item/projectile/magic/aoe
 	name = "Area Bolt"
-	desc = "What the fuck does this do?!"
+	desc = "Что, черт возьми, это делает?!"
 	damage = 0
 	var/proxdet = TRUE
 

@@ -26,7 +26,7 @@
 
 /obj/effect/proc_holder/alien/royal/praetorian/evolve
 	name = "Evolve"
-	desc = "Produce an internal egg sac capable of spawning children. Only one queen can exist at a time. Costs 450 Plasma."
+	desc = "Создайте внутренний яичный мешок, способный порождать детей. Одновременно может существовать только одна королева. Стоит 450 Плазмы."
 	plasma_cost = 450
 
 	action_icon_state = "alien_evolve_praetorian"

@@ -7,7 +7,7 @@
 
 /datum/award/achievement/jobs/chemistry_tut
 	name = "Perfect chemistry blossom"
-	desc = "Passed the chemistry tutorial with perfect purity!"
+	desc = "Вы прошли обучение химии, добившись идеальной чистоты!"
 	database_id = MEDAL_CHEM_TUT
 	icon = "chem_tut"
 
@@ -15,19 +15,19 @@
 
 /datum/award/achievement/jobs/service_bad
 	name = "Centcom Grade: Shitty Service"
-	desc = "Well, you at least tried. How about trying harder?"
+	desc = "Ну ты хотя бы попробовал. Как насчет того, чтобы стараться сильнее?"
 	database_id = MEDAL_BAD_SERVICE
 	icon = "chem_tut"
 
 /datum/award/achievement/jobs/service_okay
 	name = "Centcom Grade: Acceptable Service"
-	desc = "Well, it'll do! You and your department did just fine."
+	desc = "Что ж, сойдет! Вы и ваш отдел справились прекрасно."
 	database_id = MEDAL_OKAY_SERVICE
 	icon = "chem_tut"
 
 /datum/award/achievement/jobs/service_good
 	name = "Centcom Grade: Exemplary Service"
-	desc = "Centcom is very impressed with your department!"
+	desc = "ЦентКом очень впечатлен вашим отделом!"
 	database_id = MEDAL_GOOD_SERVICE
 	icon = "chem_tut"
 

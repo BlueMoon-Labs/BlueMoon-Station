@@ -80,7 +80,7 @@
 
 /datum/action/gargoyle/transform
 	name = "Transform"
-	desc = "Transform into a statue, regaining energy in the process. Additionally, you will slowly heal while in statue form."
+	desc = "Превратитесь в статую, восстанавливая при этом энергию. Кроме того, вы будете медленно исцеляться, находясь в форме статуи."
 	icon_icon = 'icons/mob/actions/actions_changeling.dmi'
 	button_icon_state = "ling_camouflage"
 	required_mobility_flags = NONE
@@ -127,7 +127,7 @@
 
 /datum/action/gargoyle/check
 	name = "Check"
-	desc = "Check your current energy levels."
+	desc = "Проверьте свой текущий уровень энергии."
 	icon_icon = 'icons/mob/actions/actions_clockcult.dmi'
 	button_icon_state = "Linked Vanguard"
 
@@ -139,7 +139,7 @@
 
 /datum/action/gargoyle/pause
 	name = "Preserve"
-	desc = "Become near-motionless, thusly conserving your energy until you move from your current tile. Note, you will lose a chunk of energy when you inevitably move from your current position, so you cannot abuse this!"
+	desc = "Станьте почти неподвижным, сохраняя таким образом свою энергию, пока не отойдете от текущей плитки. Обратите внимание: вы потеряете часть энергии, когда неизбежно сдвинетесь с текущей позиции, поэтому злоупотреблять этим нельзя!"
 	icon_icon = 'icons/mob/actions/actions_flightsuit.dmi'
 	button_icon_state = "flightsuit_lock"
 

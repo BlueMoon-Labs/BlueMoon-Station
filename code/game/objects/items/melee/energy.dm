@@ -68,7 +68,7 @@
 
 /obj/item/melee/transforming/energy/axe
 	name = "energy axe"
-	desc = "An energized battle axe."
+	desc = "Заряженный боевой топор."
 	icon_state = "axe0"
 	lefthand_file = 'icons/mob/inhands/weapons/axes_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/axes_righthand.dmi'
@@ -96,7 +96,7 @@
 
 /obj/item/melee/transforming/energy/sword
 	name = "energy sword"
-	desc = "May the force be within you."
+	desc = "Пусть сила будет внутри тебя."
 	icon_state = "sword0"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
@@ -183,7 +183,7 @@
 
 /obj/item/melee/transforming/energy/sword/cyborg/saw //Used by medical Syndicate cyborgs
 	name = "energy saw"
-	desc = "For heavy duty cutting. It has a carbon-fiber blade in addition to a toggleable hard-light edge to dramatically increase sharpness."
+	desc = "Для тяжёлых режущих работ. Лезвие из углеволокна дополнено отключаемой кромкой из твёрдого света, резко повышающей остроту."
 	force_on = 30
 	force = 18 //About as much as a spear
 	hitsound = 'sound/weapons/circsawhit.ogg'
@@ -313,7 +313,7 @@
 
 /obj/item/melee/transforming/energy/sword/ert_min
 	name = "Low quality energy sword"
-	desc = "To serve the corp with low budget"
+	desc = "Служить корпорации при скромном бюджете"
 	light_color = "#15a7e6"
 	possible_colors = null
 	force_on = 20
@@ -322,14 +322,14 @@
 
 /obj/item/melee/transforming/energy/sword/ert_max
 	name = "Standart energy sword"
-	desc = "To serve the corp"
+	desc = "Служить корпорации"
 	light_color = "#2d7ea1"
 	sword_color = "blue"
 	icon_state_on = "swordblue"
 
 /obj/item/melee/transforming/energy/sword/pirate
 	name = "energy cutlass"
-	desc = "Arrrr matey."
+	desc = "Арррр, приятель."
 	icon_state = "cutlass0"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
@@ -340,7 +340,7 @@
 
 /obj/item/melee/transforming/energy/blade
 	name = "energy blade"
-	desc = "A concentrated beam of energy in the shape of a blade. Very stylish... and lethal."
+	desc = "Концентрированный луч энергии в форме лезвия. Очень стильно... и смертоносно."
 	icon_state = "blade"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
@@ -370,7 +370,7 @@
 
 /obj/item/melee/transforming/energy/blade/hardlight
 	name = "hardlight blade"
-	desc = "An extremely sharp blade made out of hard light. Packs quite a punch."
+	desc = "Чрезвычайно острый клинок из твёрдого света. Бьёт весьма ощутимо."
 	icon_state = "lightblade"
 	item_state = "lightblade"
 
@@ -380,7 +380,7 @@
 
 /obj/item/melee/transforming/energy/sword/cx
 	name = "non-eutactic blade"
-	desc = "The Non-Eutactic Blade utilizes a hardlight blade that is dynamically 'forged' on demand to create a deadly sharp edge that is unbreakable."
+	desc = "Неэвтактический клинок использует лезвие из твёрдого света, которое по мере необходимости «выковывается» на ходу, образуя несокрушимую, смертельно острую кромку."
 	icon_state = "cxsword_hilt"
 	item_state = "cxsword"
 	force = 3
@@ -466,7 +466,7 @@
 //Broken version. Not a toy, but not as strong.
 /obj/item/melee/transforming/energy/sword/cx/broken
 	name = "misaligned non-eutactic blade"
-	desc = "The Non-Eutactic Blade utilizes a hardlight blade that is dynamically 'forged' on demand to create a deadly sharp edge that is unbreakable. This one seems to have a damaged handle and misaligned components, causing the blade to be unstable at best"
+	desc = "Неэвтактический клинок использует лезвие из твёрдого света, которое по мере необходимости «выковывается» на ходу, образуя несокрушимую, смертельно острую кромку. У этого экземпляра, похоже, повреждена рукоять и смещены компоненты, отчего лезвие даже в лучшем случае нестабильно."
 	force_on = 15 //As strong a survival knife/bone dagger
 
 /obj/item/melee/transforming/energy/sword/cx/attackby(obj/item/W, mob/living/user, params)
@@ -487,9 +487,9 @@
 ////////		Tatortot NEB		/////////////// (same stats as regular esword)
 /obj/item/melee/transforming/energy/sword/cx/traitor
 	name = "\improper Dragon's Tooth Sword"
-	desc = "The Dragon's Tooth sword is a blackmarket modification of a Non-Eutactic Blade, \
-			which utilizes a hardlight blade that is dynamically 'forged' on demand to create a deadly sharp edge that is unbreakable. \
-			It appears to have a wooden grip and a shaved down guard."
+	desc = "Меч «Зуб дракона» — модификация неэвтактического клинка с чёрного рынка, \
+			использующая лезвие из твёрдого света, которое по мере необходимости «выковывается» на ходу, образуя несокрушимую, смертельно острую кромку. \
+			Похоже, у него деревянная рукоять и обточенная гарда."
 	icon_state = "cxsword_hilt_traitor"
 	force_on = 30
 	armour_penetration = MELEE_AP_ANTAGONIST
@@ -505,5 +505,5 @@
 
 /obj/item/melee/transforming/energy/sword/saber/red/darklord
 	name = "Chosen one"
-	desc = "There were no signs!"
+	desc = "Никаких знаков не было!"
 	throwforce_on = 35

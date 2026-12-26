@@ -1,6 +1,6 @@
 /obj/item/assembly/mousetrap
 	name = "mousetrap"
-	desc = "A handy little spring-loaded trap for catching pesty rodents."
+	desc = "Удобная маленькая подпружиненная ловушка для ловли вредных грызунов."
 	icon_state = "mousetrap"
 	item_state = "mousetrap"
 	custom_materials = list(/datum/material/iron=100)

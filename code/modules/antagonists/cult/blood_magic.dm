@@ -105,9 +105,9 @@
 
 /datum/action/innate/cult/blood_spell/Grant(mob/living/owner, datum/action/innate/cult/blood_magic/BM)
 	if(health_cost)
-		desc += "<br>Deals <u>[health_cost] damage</u> to your arm per use."
+		desc += "<br>Наносит вашей руке <u>[health_cost] ед. урона</u> за одно использование."
 	base_desc = desc
-	desc += "<br><b><u>Has [charges] use\s remaining</u></b>."
+	desc += "<br><b><u>Осталось применений: [charges]</u></b>."
 	all_magic = BM
 	return ..()
 
@@ -208,7 +208,7 @@
 		SEND_SOUND(owner, sound('sound/effects/magic.ogg',0,1,25))
 		charges--
 		desc = base_desc
-		desc += "<br><b><u>Has [charges] use\s remaining</u></b>."
+		desc += "<br><b><u>Осталось применений: [charges]</u></b>."
 		if(charges<=0)
 			qdel(src)
 	else if(choice == "Combat Equipment")
@@ -283,7 +283,7 @@
 		to_chat(ranged_ability_user,"<span class='cult'><b>[H] has been cursed with living nightmares!</b></span>")
 		attached_action.charges--
 		attached_action.desc = attached_action.base_desc
-		attached_action.desc += "<br><b><u>Has [attached_action.charges] use\s remaining</u></b>."
+		attached_action.desc += "<br><b><u>Осталось применений: [attached_action.charges]</u></b>."
 		attached_action.UpdateButtons()
 		if(attached_action.charges <= 0)
 			remove_ranged_ability("<span class='cult'>You have exhausted the spell's power!</span>")
@@ -335,7 +335,7 @@
 	if(charges<= 0)
 		qdel(src)
 	desc = base_desc
-	desc += "<br><b><u>Has [charges] use\s remaining</u></b>."
+	desc += "<br><b><u>Осталось применений: [charges]</u></b>."
 	UpdateButtons()
 
 /datum/action/innate/cult/blood_spell/manipulation
@@ -383,7 +383,7 @@
 			source.hand_magic = null
 			source.charges = uses
 			source.desc = source.base_desc
-			source.desc += "<br><b><u>Has [uses] use\s remaining</u></b>."
+			source.desc += "<br><b><u>Осталось применений: [uses]</u></b>."
 			source.UpdateButtons()
 	return ..()
 
@@ -411,7 +411,7 @@
 		qdel(src)
 	else if(source)
 		source.desc = source.base_desc
-		source.desc += "<br><b><u>Has [uses] use\s remaining</u></b>."
+		source.desc += "<br><b><u>Осталось применений: [uses]</u></b>."
 		source.UpdateButtons()
 
 //Stun

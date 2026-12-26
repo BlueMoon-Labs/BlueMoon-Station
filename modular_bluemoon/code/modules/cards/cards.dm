@@ -59,7 +59,7 @@
 	. = ..()
 	if(!flipped)
 		icon_state = "singlecard_down_[deckstyle]"
-		desc = "A card"
+		desc = "Карта"
 	else
 		icon_state = "sc_[deckstyle][blank ? "_blank" : ""]"
 		desc = cardname

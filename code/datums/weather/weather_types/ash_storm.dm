@@ -307,7 +307,7 @@ GLOBAL_LIST_EMPTY(ash_storm_sounds)
 	parent_type = /datum/weather/particle
 	parallax_profile = "planet_embers_storm"
 	name = "ash storm"
-	desc = "An intense atmospheric storm lifts ash off of the planet's surface and billows it down across the area, dealing intense fire damage to the unprotected."
+	desc = "Сильный атмосферный шторм поднимает пепел с поверхности планеты и разносит его по всей территории, нанося сильный огненный урон незащищенным."
 
 	particle_type = /particles/weather/ash_storm
 	emissive_type = /particles/weather/ash_storm/embers
@@ -455,7 +455,7 @@ GLOBAL_LIST_EMPTY(ash_storm_sounds)
 
 /datum/weather/ash_storm/emberfall
 	name = "emberfall"
-	desc = "A passing ash storm blankets the area in harmless embers."
+	desc = "Проходящая пепельная буря покрывает местность безобидными угольками."
 
 	particle_type = /particles/weather/ash_storm/emberfall
 	emissive_type = /particles/weather/ash_storm/embers/emberfall

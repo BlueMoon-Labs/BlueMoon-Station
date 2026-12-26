@@ -1,6 +1,6 @@
 /datum/wound/loss
 	name = "Dismembered"
-	desc = "oof ouch!!"
+	desc = "ух ой!!"
 	ru_name = "Расчленение"
 	ru_name_r = "расчленения"
 

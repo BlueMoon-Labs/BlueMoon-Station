@@ -1,5 +1,5 @@
 /obj/item/disk/tech_disk/research
-	desc = "A research disk that will unlock a research node when uploaded into a research console."
+	desc = "Исследовательский диск, который откроет исследовательский узел при загрузке в исследовательскую консоль."
 	var/node_id
 
 /obj/item/disk/tech_disk/research/Initialize()

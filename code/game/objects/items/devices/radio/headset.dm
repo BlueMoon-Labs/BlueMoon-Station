@@ -23,7 +23,7 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 
 /obj/item/radio/headset
 	name = "radio headset"
-	desc = "An updated, modular intercom that fits over the head. Takes encryption keys."
+	desc = "Современное модульное переговорное устройство, надеваемое на голову. Поддерживает установку ключей шифрования."
 	icon_state = "headset"
 	item_state = "headset"
 	custom_materials = list(/datum/material/iron=75)
@@ -196,27 +196,27 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 
 /obj/item/radio/headset/headset_prisoner
 	name = "prison radio headset"
-	desc = "An updated, modular intercom that fits over the head. Takes encryption keys. It looks like it has been modified to not broadcast."
+	desc = "Современное модульное переговорное устройство, надеваемое на голову. Поддерживает установку ключей шифрования. Похоже, его модифицировали, отключив передачу."
 	icon_state = "prisoner_headset"
 	prison_radio = TRUE
 
 /obj/item/radio/headset/headset_sec
 	name = "security radio headset"
-	desc = "This is used by your elite security force."
+	desc = "Это используется вашей элитной службой безопасности."
 	icon_state = "sec_headset"
 	keyslot = new /obj/item/encryptionkey/headset_sec
 
 
 /obj/item/radio/headset/headset_sec/alt
 	name = "security bowman headset"
-	desc = "This is used by your elite security force. Protects ears from flashbangs."
+	desc = "Это используется вашей элитной службой безопасности. Защищает уши от светошумовых гранат."
 	icon_state = "sec_headset_alt"
 	item_state = "sec_headset_alt"
 	bowman = TRUE
 
 /obj/item/radio/headset/headset_law
 	name = "law radio headset"
-	desc = "This is used by your local budget lawyer."
+	desc = "Этим пользуется ваш местный дешёвый адвокат."
 	icon = 'modular_bluemoon/icons/obj/radio.dmi'
 	icon_state = "law_headset"
 	keyslot = new /obj/item/encryptionkey/headset_law
@@ -230,31 +230,31 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 
 /obj/item/radio/headset/headset_eng
 	name = "engineering radio headset"
-	desc = "When the engineers wish to chat like girls."
+	desc = "Когда инженеры хотят пообщаться как девчонки."
 	icon_state = "eng_headset"
 	keyslot = new /obj/item/encryptionkey/headset_eng
 
 /obj/item/radio/headset/headset_med
 	name = "medical radio headset"
-	desc = "A headset for the trained staff of the medbay."
+	desc = "Гарнитура для обученного персонала медотсека."
 	icon_state = "med_headset"
 	keyslot = new /obj/item/encryptionkey/headset_med
 
 /obj/item/radio/headset/headset_sci
 	name = "science radio headset"
-	desc = "A sciency headset. Like usual."
+	desc = "Научная гарнитура. Как обычно."
 	icon_state = "sci_headset"
 	keyslot = new /obj/item/encryptionkey/headset_sci
 
 /obj/item/radio/headset/headset_medsci
 	name = "medical research radio headset"
-	desc = "A headset that is a result of the mating between medical and science."
+	desc = "Гарнитура, ставшая результатом слияния медицины и науки."
 	icon_state = "medsci_headset"
 	keyslot = new /obj/item/encryptionkey/headset_medsci
 
 /obj/item/radio/headset/headset_com
 	name = "command radio headset"
-	desc = "A headset with a commanding channel.\nTo access the command channel, use :c."
+	desc = "Гарнитура с командным каналом.\nДля доступа к командному каналу используйте :c."
 	icon_state = "com_headset"
 	keyslot = new /obj/item/encryptionkey/headset_com
 
@@ -263,7 +263,7 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 
 /obj/item/radio/headset/heads/captain
 	name = "\proper the captain's headset"
-	desc = "The headset of the king."
+	desc = "Гарнитура короля."
 	icon_state = "com_headset"
 	keyslot = new /obj/item/encryptionkey/heads/captain
 
@@ -278,14 +278,14 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 
 /obj/item/radio/headset/heads/captain/alt
 	name = "\proper the captain's bowman headset"
-	desc = "The headset of the boss. Protects ears from flashbangs."
+	desc = "Гарнитура босса. Защищает уши от светошумовых гранат."
 	icon_state = "com_headset_alt"
 	item_state = "com_headset_alt"
 	bowman = TRUE
 
 /obj/item/radio/headset/heads/rd
 	name = "\proper the research director's headset"
-	desc = "Headset of the fellow who keeps society marching towards technological singularity."
+	desc = "Гарнитура человека, который заставляет общество двигаться к технологической сингулярности."
 	icon_state = "com_headset"
 	keyslot = new /obj/item/encryptionkey/heads/rd
 
@@ -298,7 +298,7 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 
 /obj/item/radio/headset/heads/hos
 	name = "\proper the head of security's headset"
-	desc = "The headset of the man in charge of keeping order and protecting the station."
+	desc = "Гарнитура человека, отвечающего за порядок и охрану станции."
 	icon_state = "com_headset"
 	keyslot = new /obj/item/encryptionkey/heads/hos
 
@@ -311,14 +311,14 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 
 /obj/item/radio/headset/heads/hos/alt
 	name = "\proper the head of security's bowman headset"
-	desc = "The headset of the man in charge of keeping order and protecting the station. Protects ears from flashbangs."
+	desc = "Гарнитура человека, отвечающего за порядок и охрану станции. Защищает уши от светошумовых гранат."
 	icon_state = "com_headset_alt"
 	item_state = "com_headset_alt"
 	bowman = TRUE
 
 /obj/item/radio/headset/heads/ce
 	name = "\proper the chief engineer's headset"
-	desc = "The headset of the guy in charge of keeping the station powered and undamaged."
+	desc = "Гарнитура парня, отвечающего за поддержание электропитания и исправности станции."
 	icon_state = "com_headset"
 	keyslot = new /obj/item/encryptionkey/heads/ce
 
@@ -331,7 +331,7 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 
 /obj/item/radio/headset/heads/cmo
 	name = "\proper the chief medical officer's headset"
-	desc = "The headset of the highly trained medical chief."
+	desc = "Гарнитура высококвалифицированного главного врача."
 	icon_state = "com_headset"
 	keyslot = new /obj/item/encryptionkey/heads/cmo
 
@@ -344,13 +344,13 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 
 /obj/item/radio/headset/heads/hop
 	name = "\proper the head of personnel's headset"
-	desc = "The headset of the guy who will one day be captain."
+	desc = "Гарнитура парня, который однажды станет капитаном."
 	icon_state = "com_headset"
 	keyslot = new /obj/item/encryptionkey/heads/hop
 
 /obj/item/radio/headset/heads/qm
 	name = "\proper the quartermaster's headset"
-	desc = "The headset of the king (or queen) of paperwork."
+	desc = "Гарнитура короля (или королевы) делопроизводства."
 	icon_state = "com_headset"
 	keyslot = new /obj/item/encryptionkey/heads/qm
 
@@ -363,25 +363,25 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 
 /obj/item/radio/headset/headset_cargo
 	name = "supply radio headset"
-	desc = "A headset used by the QM and his slaves."
+	desc = "Гарнитура, используемая квартирмейстером и его рабами."
 	icon_state = "cargo_headset"
 	keyslot = new /obj/item/encryptionkey/headset_cargo
 
 /obj/item/radio/headset/headset_cargo/mining
 	name = "mining radio headset"
-	desc = "Headset used by shaft miners."
+	desc = "Гарнитура, используемая шахтерами."
 	icon_state = "mine_headset"
 	keyslot = new /obj/item/encryptionkey/headset_mining
 
 /obj/item/radio/headset/headset_srv
 	name = "service radio headset"
-	desc = "Headset used by the service staff, tasked with keeping the station full, happy and clean."
+	desc = "Гарнитура обслуживающего персонала, которому поручено поддерживать станцию сытой, счастливой и чистой."
 	icon_state = "srv_headset"
 	keyslot = new /obj/item/encryptionkey/headset_service
 
 /obj/item/radio/headset/headset_clown
 	name = "clown's headset"
-	desc = "A headset for the clown. Finally. A megaphone you can't take away."
+	desc = "Гарнитура для клоуна. Наконец-то. Мегафон, который не отнимешь."
 	icon_state = "srv_headset"
 	keyslot = new /obj/item/encryptionkey/headset_service
 	command = TRUE
@@ -396,7 +396,7 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 
 /obj/item/radio/headset/headset_cent
 	name = "\improper CentCom headset"
-	desc = "A headset used by the upper echelons of Nanotrasen."
+	desc = "Гарнитура, используемая высшими эшелонами НаноТрейзен."
 	icon_state = "cent_headset"
 	command = TRUE
 	keyslot = new /obj/item/encryptionkey/headset_com
@@ -411,14 +411,14 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 
 /obj/item/radio/headset/headset_cent/alt
 	name = "\improper CentCom bowman headset"
-	desc = "A headset especially for emergency response personnel. Protects ears from flashbangs."
+	desc = "Гарнитура специально для сотрудников служб экстренной помощи. Защищает уши от светошумовых гранат."
 	icon_state = "cent_headset_alt"
 	item_state = "cent_headset_alt"
 	bowman = TRUE
 
 /obj/item/radio/headset/headset_cent/ntr //BLUEMOON add
 	name = "\proper the NanoTrasen Representative headset"
-	desc = "The headset of the lead station's judge."
+	desc = "Гарнитура ведущего судьи станции."
 	icon_state = "ntr_headset"
 	keyslot = new /obj/item/encryptionkey/headset_ntr
 	command = TRUE
@@ -432,7 +432,7 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 
 /obj/item/radio/headset/headset_cent/ntr/alt //BLUEMOON add
 	name = "\improper the NanoTrasen Representative bowman headset"
-	desc = "A headset especially for emergency response personnel. Protects ears from flashbangs."
+	desc = "Гарнитура специально для сотрудников служб экстренной помощи. Защищает уши от светошумовых гранат."
 	icon_state = "ntr_headset_alt"
 	item_state = "ntr_headset_alt"
 	bowman = TRUE
@@ -558,6 +558,6 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 	add_overlay(centercenter)
 	add_overlay(centerpixel)
 	name = replacetext(name,"headset", "bowman headset")
-	desc = "[desc] Protects ears from flashbangs."
+	desc = "[desc] Защищает уши от светошумовых гранат."
 	bowman = TRUE
 	AddComponent(/datum/component/wearertargeting/earprotection, list(ITEM_SLOT_EARS_LEFT, ITEM_SLOT_EARS_RIGHT))

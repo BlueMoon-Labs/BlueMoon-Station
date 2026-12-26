@@ -1,6 +1,6 @@
 /obj/item/seeds/shand
 	name = "pack of shand seeds"
-	desc = "These seeds grow into shand plants."
+	desc = "Из этих семян вырастают растения шенд."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/seeds.dmi'
 	icon_state = "shand"
 	species = "shand"
@@ -18,7 +18,7 @@
 /obj/item/reagent_containers/food/snacks/grown/shand
 	seed = /obj/item/seeds/shand
 	name = "shand"
-	desc = "It's a little piece of shand."
+	desc = "Это маленький кусочек шенда."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/harvests.dmi'
 	icon_state = "shand"
 	filling_color = "#FF4500"

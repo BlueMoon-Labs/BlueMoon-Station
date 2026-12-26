@@ -1,6 +1,6 @@
 /obj/vehicle/ridden/scooter
 	name = "scooter"
-	desc = "A fun way to get around."
+	desc = "Интересный способ передвижения."
 	icon_state = "scooter"
 
 /obj/vehicle/ridden/scooter/Initialize(mapload)
@@ -41,7 +41,7 @@
 
 /obj/vehicle/ridden/scooter/skateboard
 	name = "improvised skateboard"
-	desc = "An unfinished scooter which can only barely be called a skateboard. It's still rideable, but probably unsafe. Looks like you'll need to add a few rods to make handlebars."
+	desc = "Недоделанный самокат, который едва ли можно назвать скейтбордом. На нем все еще можно ездить, но, вероятно, небезопасно. Похоже, вам понадобится добавить несколько стержней, чтобы сделать руль."
 	icon_state = "skateboard"
 	density = FALSE
 	arms_required = 0
@@ -155,7 +155,7 @@
 
 /obj/vehicle/ridden/scooter/skateboard/pro
 	name = "skateboard"
-	desc = "A RaDSTORMz brand professional skateboard. Looks a lot more stable than the average board."
+	desc = "Профессиональный скейтборд бренда RaDSTORMz. Выглядит намного стабильнее, чем обычная доска."
 	icon_state = "skateboard2"
 	board_icon = "skateboard2"
 	board_item_type = /obj/item/melee/skateboard/pro
@@ -163,7 +163,7 @@
 
 /obj/vehicle/ridden/scooter/skateboard/hoverboard
 	name = "hoverboard"
-	desc = "A blast from the past, so retro!"
+	desc = "Привет из прошлого, такое ретро!"
 	board_item_type = /obj/item/melee/skateboard/hoverboard
 	instability = 3
 	icon_state = "hoverboard_red"
@@ -180,7 +180,7 @@
 
 /obj/vehicle/ridden/scooter/skateboard/hoverboard/admin
 	name = "\improper Board Of Directors"
-	desc = "The engineering complexity of a spaceship concentrated inside of a board. Just as expensive, too."
+	desc = "Вся инженерная сложность космического корабля заключена в одной доске. И стоит она столько же."
 	board_item_type = /obj/item/melee/skateboard/hoverboard/admin
 	instability = -6
 	icon_state = "hoverboard_nt"
@@ -302,7 +302,7 @@
 //CONSTRUCTION
 /obj/item/scooter_frame
 	name = "scooter frame"
-	desc = "A metal frame for building a scooter. Looks like you'll need to add some metal to make wheels."
+	desc = "Металлический каркас для сборки самоката. Похоже, вам понадобится добавить немного металла, чтобы сделать колеса."
 	icon = 'icons/obj/vehicles.dmi'
 	icon_state = "scooter_frame"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -362,7 +362,7 @@
 //Wheelys
 /obj/vehicle/ridden/scooter/wheelys
 	name = "Wheely-Heels"
-	desc = "Uses patented retractable wheel technology. Never sacrifice speed for style - not that this provides much of either."
+	desc = "Использует запатентованную технологию выдвижных колес. Никогда не жертвуйте скоростью ради стиля – хотя это не дает и того, и другого."
 	icon = null
 	density = FALSE
 	arms_required = 0

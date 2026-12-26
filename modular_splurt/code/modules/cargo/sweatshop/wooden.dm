@@ -2,7 +2,7 @@
 
 /obj/item/processed/wood
 	name = "Wooden Processed Item"
-	desc = "You shouldn't see this!"
+	desc = "Вы не должны этого видеть!"
 	icon = 'modular_splurt/icons/obj/cargo/sweatshop/wooden.dmi'
 	sharpness = FALSE
 	attack_verb = list("slapped", "thunked")
@@ -13,7 +13,7 @@
 
 /obj/item/processed/wood/plank
 	name = "processable wooden plank"
-	desc = "A somewhat sturdy refined plank. This can be used in various applications."
+	desc = "Довольно прочная обработанная доска. Пригодится для самых разных целей."
 	icon_state = "plank"
 	force = 3
 	w_class = WEIGHT_CLASS_HUGE
@@ -21,7 +21,7 @@
 
 /obj/item/processed/wood/platform
 	name = "wood platform"
-	desc = "A somewhat sturdy cropping of a plank. This one is an alright foundation for chairs and stools."
+	desc = "Несколько крепкий обрез доски. Это хорошая основа для стульев и табуреток."
 	icon_state = "platform"
 	force = 3
 	w_class = WEIGHT_CLASS_NORMAL
@@ -30,7 +30,7 @@
 
 /obj/item/processed/wood/block
 	name = "wood block"
-	desc = "A chopped platform into a wooden block. This one can be used for sanded into pegs, or used as a base on it's own."
+	desc = "Деревянный брусок, вырубленный из заготовки. Его можно обточить до колышка или использовать как самостоятельную основу."
 	icon_state = "block"
 	force = 2
 	w_class = WEIGHT_CLASS_SMALL
@@ -39,7 +39,7 @@
 
 /obj/item/processed/wood/peg
 	name = "wood peg"
-	desc = "A wooden peg. Useful for fitting into holes."
+	desc = "Деревянный колышек. Полезен для установки в отверстия."
 	icon_state = "peg"
 	force = 1
 	w_class = WEIGHT_CLASS_TINY
@@ -50,7 +50,7 @@
 
 /obj/item/processed/wood/gluepeg
 	name = "glued wood peg"
-	desc = "A wooden peg. With a bunch of glue used for securing."
+	desc = "Деревянный колышек, щедро покрытый клеем для крепления."
 	icon_state = "gluepeg"
 	force = 1
 	w_class = WEIGHT_CLASS_TINY
@@ -58,7 +58,7 @@
 
 /obj/item/processed/wood/glueblock
 	name = "glued wood block"
-	desc = "A wooden block. With a bunch of glue used for securing."
+	desc = "Деревянный брусок, щедро покрытый клеем для крепления."
 	icon_state = "glueblock"
 	force = 2
 	w_class = WEIGHT_CLASS_SMALL
@@ -67,7 +67,7 @@
 //seat
 /obj/item/processed/wood/seat
 	name = "wood seat"
-	desc = "A baseline for crafting seats. Not exactly that comfortable to sit on..."
+	desc = "Основа для изготовления сидений. Сидеть на ней не слишком удобно..."
 	icon_state = "seat"
 	force = 2
 	w_class = WEIGHT_CLASS_SMALL
@@ -77,28 +77,28 @@
 //Stool steps. There's probably an easier way to do this, but I cannot be assed rn, I'll refine after PR
 /obj/item/processed/wood/stool1
 	name = "stool base"
-	desc = "A haphazardly made base for a stool. It's not even secured with any nails."
+	desc = "Небрежно сделанная основа для табурета. Он даже не закреплен гвоздями."
 	icon_state = "stool1"
 	force = 4
 	w_class = WEIGHT_CLASS_BULKY
 
 /obj/item/processed/wood/stool2
 	name = "nailed stool base"
-	desc = "Nails are in position"
+	desc = "Гвозди на месте"
 	icon_state = "stool2"
 	force = 4
 	w_class = WEIGHT_CLASS_BULKY
 
 /obj/item/processed/wood/stool3
 	name = "hammered stool base"
-	desc = "A vaguely stool-shaped... Thing. Could use some sandpaper."
+	desc = "Нечто отдаленно напоминающее табуретку... Вещь. Можно использовать наждачную бумагу."
 	icon_state = "stool3"
 	force = 4
 	w_class = WEIGHT_CLASS_BULKY
 
 /obj/item/processed/wood/stool4
 	name = "bland stool"
-	desc = "A rather bland stool."
+	desc = "Довольно невзрачный табурет."
 	icon_state = "stool4"
 	force = 4
 	w_class = WEIGHT_CLASS_BULKY
@@ -106,7 +106,7 @@
 //The finished product
 /obj/item/processed/wood/stool
 	name = "custom stool"
-	desc = "An intricite, custom stool."
+	desc = "Замысловатая табуретка, изготовленная по индивидуальному заказу."
 	icon_state = "stool"
 	force = 10
 	w_class = WEIGHT_CLASS_BULKY
@@ -115,14 +115,14 @@
 
 /obj/item/processed/wood/stoolcloth
 	name = "cloth-cushioned stool"
-	desc = "A custom stool with a cloth cushion."
+	desc = "Табурет на заказ с тканевой подушкой."
 	icon_state = "stoolcloth"
 	force = 10
 	w_class = WEIGHT_CLASS_BULKY
 
 /obj/item/processed/wood/stoolsilk
 	name = "cloth-cushioned stool"
-	desc = "A custom stool with a silk cushion."
+	desc = "Табурет на заказ с шелковой подушкой."
 	icon_state = "stoolsilk"
 	force = 11 //lol
 	w_class = WEIGHT_CLASS_BULKY

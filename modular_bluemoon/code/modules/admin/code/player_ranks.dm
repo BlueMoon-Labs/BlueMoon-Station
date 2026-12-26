@@ -4,7 +4,7 @@
 /client/proc/manage_player_ranks()
 	set category = "Admin.Player Interaction"
 	set name = "Manage Player Ranks"
-	set desc = "Manage who has the special player ranks while the server is running."
+	set desc = "Управляйте тем, кто имеет специальные звания игроков, пока сервер работает."
 
 	if(!check_rights(R_PERMISSIONS))
 		return
@@ -89,7 +89,7 @@
 /client/proc/migrate_player_ranks()
 	set category = "Debug.3) Fixing"
 	set name = "Migrate Player Ranks"
-	set desc = "Individually migrate the various player ranks from their legacy system to the SQL-based one."
+	set desc = "Индивидуально перенесите различные ранги игроков из их устаревшей системы в систему на основе SQL."
 
 	if(!check_rights(R_PERMISSIONS | R_DEBUG | R_SERVER))
 		return

@@ -8,7 +8,7 @@
 	icon = 'modular_splurt/icons/obj/items_and_weapons.dmi'
 	icon_state = "butterflyknife_open"
 	item_state = "knife"
-	desc = "A strange butterfly knife, impeccably sharpened and quite well-maintained. For some reason, you have an irresistible desire to strike someone in the back with it..."
+	desc = "Странный нож-бабочка, безупречно заточенный и довольно ухоженный. Почему-то возникает непреодолимое желание ударить им кого-нибудь в спину..."
 	embedding = list("pain_mult" = 6, "embed_chance" = 50, "fall_chance" = 10, "ignore_throwspeed_threshold" = TRUE)
 	resistance_flags = FIRE_PROOF
 	custom_materials = list(/datum/material/iron=12000, /datum/material/bluespace=4000, /datum/material/titanium=2000)
@@ -310,7 +310,7 @@
 // Супер-стелсовый нож
 /obj/item/kitchen/knife/backstabber/silent
 	name = "Your Eternal Reward"
-	desc  = "It seems to be a REALLY stealthy knife"
+	desc  = "Кажется, это ДЕЙСТВИТЕЛЬНО незаметный нож."
 	icon = 'icons/obj/kitchen.dmi'
 	icon_state = "buckknife"
 	silent_backstab = TRUE
@@ -337,7 +337,7 @@
 // Сосулька (фановое)
 /obj/item/kitchen/knife/backstabber/icicle
 	name = "Strange Icicle"
-	desc = "A very sharp piece of ice. Why this thing looks like you can stab someone in back with it?"
+	desc = "Очень острый кусок льда. Почему эта штука выглядит так, будто ею можно ударить кого-нибудь в спину?"
 	cooldown_icon_state = null
 	cooldown_time = 35 SECONDS
 	icon = 'icons/obj/lollipop.dmi'
@@ -356,7 +356,7 @@
 	var/mutable_appearance/ma = victim
 	new_statue.dir = ma.dir
 	new_statue.name = "ice statue of [ma.name]"
-	new_statue.desc = "A statue depicting [ma.name], made from ice... This thing feels strange..."
+	new_statue.desc = "Статуя, изображающая [ma.name], сделанная изо льда... Эта штука кажется странной..."
 	new_statue.victim = victim
 	victim.forceMove(new_statue) // Прячем в статую жертву
 	victim.death(FALSE)
@@ -403,7 +403,7 @@
 // Вампирический ножик
 /obj/item/kitchen/knife/backstabber/kunai
 	name = "Kunai"
-	desc = "A very sharp kunai, suitable for the finest of ninjas"
+	desc = "Очень острый кунай, подходящий для лучших ниндзя."
 	cooldown_icon_state = null
 	cooldown_time = 1 MINUTES
 	icon = 'icons/obj/kitchen.dmi'
@@ -424,7 +424,7 @@
 // Коробка с ножом, мануалом к ножу и всякими безделушками
 /obj/item/storage/box/backstabber_kit
 	name = "assasination kit"
-	desc = "Suspicious as fuck..."
+	desc = "Чертовски подозрительно..."
 	icon_state = "syndiebox"
 	illustration = null
 

@@ -36,7 +36,7 @@
 // fake_*_size не трогаем: это отдельный RP-кэш из examine/metabolization.
 /mob/living/carbon/wendigo/verb/switch_gender()
 	set name = "Switch Gender"
-	set desc = "Allows you to set your gender."
+	set desc = "Позволяет вам установить свой пол."
 	set category = "Wendigo"
 
 	if(stat != CONSCIOUS)

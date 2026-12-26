@@ -112,7 +112,7 @@
 /area/security/execution/education)
 "aaD" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -1338,7 +1338,7 @@
 /obj/machinery/power/apc/highcap/five_k{
 	areastring = "/area/security/prison/upper";
 	damage_deflection = 21;
-	desc = "A control terminal for the area's electrical systems. It's secured with a durable antitampering plasteel cage.";
+	desc = "Терминал управления электроснабжением зоны. Защищён прочной решёткой из пластали, препятствующей вскрытию.";
 	name = "Armored Prison Wing Cells APC";
 	pixel_y = -23
 	},
@@ -3717,7 +3717,7 @@
 /obj/item/target/syndicate,
 /obj/item/target/syndicate,
 /obj/structure/closet/crate/secure{
-	desc = "A secure crate containing various materials for building a customised test-site.";
+	desc = "Защищённый ящик с различными материалами для обустройства собственного испытательного полигона.";
 	name = "Firing Range Gear Crate";
 	req_access_txt = "1"
 	},
@@ -4444,7 +4444,7 @@
 /obj/structure/closet,
 /obj/effect/decal/cleanable/cobweb/cobweb2,
 /obj/item/reagent_containers/food/drinks/beer{
-	desc = "Takes you to a whole new level of thinking.";
+	desc = "Выводит вас на совершенно новый уровень мышления.";
 	name = "Meta-Cider"
 	},
 /obj/effect/spawner/lootdrop/syndicate_present,
@@ -5003,7 +5003,7 @@
 	dir = 4
 	},
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching Prison Wing holding areas.";
+	desc = "Используется для наблюдения за зонами содержания в тюремном крыле.";
 	name = "Prison Monitor";
 	network = list("prison");
 	pixel_x = -30
@@ -6705,7 +6705,7 @@
 	dir = 4
 	},
 /mob/living/simple_animal/bot/secbot/beepsky{
-	desc = "It's Officer Beepsky! Powered by a potato and a shot of whiskey, and with a sturdier reinforced chassis, too. ";
+	desc = "Это офицер Бипски! Работает на картошке и рюмке виски, да ещё и оснащён усиленным шасси.";
 	health = 45;
 	maxHealth = 45;
 	name = "Officer Beepsky"
@@ -8639,7 +8639,7 @@
 	dir = 1
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "innerbrig";
 	name = "Brig Interior Doors Control";
 	normaldoorcontrol = 1;
@@ -8648,7 +8648,7 @@
 	req_access_txt = "63"
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "outerbrig";
 	name = "Brig Exterior Doors Control";
 	normaldoorcontrol = 1;
@@ -9190,7 +9190,7 @@
 	pixel_y = 2
 	},
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching Prison Wing holding areas.";
+	desc = "Используется для наблюдения за зонами содержания в тюремном крыле.";
 	dir = 1;
 	name = "Prison Monitor";
 	network = list("prison");
@@ -10976,7 +10976,7 @@
 	dir = 8
 	},
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching the AI Upload.";
+	desc = "Используется для наблюдения за комнатой загрузки законов ИИ.";
 	dir = 4;
 	name = "AI Upload Monitor";
 	network = list("aiupload");
@@ -11339,7 +11339,7 @@
 	icon_state = "4-8"
 	},
 /obj/structure/sign/map/left{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-left-MS";
 	pixel_y = 32
 	},
@@ -11356,7 +11356,7 @@
 	icon_state = "4-8"
 	},
 /obj/structure/sign/map/right{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-right-MS";
 	pixel_y = 32
 	},
@@ -11589,7 +11589,7 @@
 /area/hallway/primary/central)
 "aWi" = (
 /obj/structure/sign/map/left{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-left-MS";
 	pixel_y = 32
 	},
@@ -11606,7 +11606,7 @@
 	dir = 1
 	},
 /obj/structure/sign/map/right{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-right-MS";
 	pixel_y = 32
 	},
@@ -12085,7 +12085,7 @@
 	c_tag = "Central Primary Hallway - Fore - AI Upload"
 	},
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'HIGH-POWER TURRETS AHEAD'.";
+	desc = "Предупреждающий знак с надписью «ВПЕРЕДИ МОЩНЫЕ ТУРЕЛИ».";
 	name = "\improper HIGH-POWER TURRETS AHEAD";
 	pixel_y = 32
 	},
@@ -14200,7 +14200,7 @@
 	pixel_y = 28
 	},
 /obj/structure/closet/crate/secure/weapon{
-	desc = "A secure clothing crate.";
+	desc = "Защищённый ящик для одежды.";
 	name = "formal uniform crate";
 	req_access_txt = "3"
 	},
@@ -14441,7 +14441,7 @@
 	dir = 1
 	},
 /obj/structure/sign/map/right{
-	desc = "A framed picture of the station. Clockwise from security in red at the top, you see engineering in yellow, science in purple, escape in checkered red-and-white, medbay in green, arrivals in checkered red-and-blue, and then cargo in brown.";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белая клетка), медотсек (зелёный), прибытие (красно-синяя клетка) и отдел снабжения (коричневый).";
 	icon_state = "map-right-MS";
 	pixel_y = 32
 	},
@@ -15105,7 +15105,7 @@
 "bke" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden,
 /obj/structure/sign/map/left{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-left-MS";
 	pixel_y = 32
 	},
@@ -15126,7 +15126,7 @@
 	dir = 10
 	},
 /obj/structure/sign/map/right{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-right-MS";
 	pixel_y = 32
 	},
@@ -16983,7 +16983,7 @@
 	dir = 5
 	},
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching the RD's goons from the safety of his office.";
+	desc = "Используется для наблюдения за головорезами директора исследований из его безопасного кабинета.";
 	dir = 4;
 	name = "Research Monitor";
 	network = list("rd");
@@ -17905,7 +17905,7 @@
 /area/ai_monitored/turret_protected/ai)
 "bvg" = (
 /obj/structure/sign/map/right{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-right-MS";
 	pixel_y = 32
 	},
@@ -19101,7 +19101,7 @@
 /area/hallway/secondary/entry)
 "bCK" = (
 /obj/structure/sign/map/left{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-left-MS";
 	pixel_y = 32
 	},
@@ -24301,7 +24301,7 @@
 	dir = 4
 	},
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for monitoring medbay to ensure patient safety.";
+	desc = "Используется для мониторинга медотсека для обеспечения безопасности пациентов.";
 	dir = 1;
 	name = "Medbay Monitor";
 	network = list("medbay");
@@ -24321,7 +24321,7 @@
 "cbR" = (
 /obj/structure/chair/office/dark,
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Doors Control";
 	normaldoorcontrol = 1;
@@ -24548,7 +24548,7 @@
 /area/maintenance/disposal/incinerator)
 "ccG" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -24868,7 +24868,7 @@
 	},
 /mob/living/simple_animal/bot/medbot{
 	auto_patrol = 1;
-	desc = "A little medical robot, officially part of the Nanotrasen medical inspectorate. He looks somewhat underwhelmed.";
+	desc = "Маленький медицинский робот, официально входящий в медицинскую инспекцию NanoTrasen. Похоже, он не впечатлён.";
 	name = "Inspector Johnson"
 	},
 /turf/open/floor/plasteel/white,
@@ -25304,7 +25304,7 @@
 	},
 /obj/effect/landmark/start/medical_doctor,
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Doors Control";
 	normaldoorcontrol = 1;
@@ -26550,7 +26550,7 @@
 /area/science/lab)
 "chj" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -26638,7 +26638,7 @@
 /area/command/gateway)
 "chs" = (
 /obj/structure/sign/map/left{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-left-MS";
 	pixel_y = 32
 	},
@@ -26656,7 +26656,7 @@
 /area/command/gateway)
 "cht" = (
 /obj/structure/sign/map/right{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-right-MS";
 	pixel_y = 32
 	},
@@ -26970,7 +26970,7 @@
 /area/medical/medbay/central)
 "cis" = (
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Exit Button";
 	normaldoorcontrol = 1;
@@ -27078,7 +27078,7 @@
 	dir = 4
 	},
 /obj/structure/noticeboard{
-	desc = "A board for pinning important notices upon. Probably helpful for keeping track of requests.";
+	desc = "Доска для размещения важных объявлений. Вероятно, полезно для отслеживания запросов.";
 	name = "requests board";
 	pixel_x = 32
 	},
@@ -27327,7 +27327,7 @@
 /area/maintenance/port/aft)
 "cjq" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -27841,7 +27841,7 @@
 /area/maintenance/starboard/aft)
 "cky" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -29431,7 +29431,7 @@
 	dir = 4
 	},
 /mob/living/simple_animal/pet/dog/pug{
-	desc = "It's Pugley IV, the research department's lovable pug clone. Hopefully nothing happens to this one - fourth time lucky!";
+	desc = "Это Пагли IV, очаровательный клон мопса из научного отдела. Надеюсь, с этим ничего не случится — на четвёртый раз уж повезёт!";
 	name = "Pugley IV";
 	real_name = "Pugley IV"
 	},
@@ -30440,7 +30440,7 @@
 "cqu" = (
 /obj/machinery/chem_master,
 /obj/structure/noticeboard{
-	desc = "A board for pinning important notices upon. Probably helpful for keeping track of requests.";
+	desc = "Доска для размещения важных объявлений. Вероятно, полезно для отслеживания запросов.";
 	dir = 1;
 	name = "requests board";
 	pixel_y = -32
@@ -32395,7 +32395,7 @@
 	name = "Cloning Shower"
 	},
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "sink";
 	pixel_y = 28
 	},
@@ -32622,7 +32622,7 @@
 "cwb" = (
 /obj/item/paper,
 /obj/structure/sign/map/left{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-left-MS";
 	pixel_y = 32
 	},
@@ -33874,7 +33874,7 @@
 /area/medical/medbay/aft)
 "cyV" = (
 /obj/machinery/button/door{
-	desc = "A remote control switch for the cloning door.";
+	desc = "Пульт дистанционного управления дверью отдела клонирования.";
 	id = "CloningDoor";
 	name = "Cloning Exit Button";
 	normaldoorcontrol = 1;
@@ -34215,7 +34215,7 @@
 /obj/item/target/alien,
 /obj/item/target/clown,
 /obj/structure/closet/crate/secure{
-	desc = "A secure crate containing various materials for building a customised test-site.";
+	desc = "Защищённый ящик с различными материалами для обустройства собственного испытательного полигона.";
 	name = "Test Site Materials Crate";
 	req_access_txt = "8"
 	},
@@ -34242,7 +34242,7 @@
 /area/maintenance/disposal/incinerator)
 "czI" = (
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'BOMB RANGE";
+	desc = "Предупреждающий знак с надписью «ПОЛИГОН ДЛЯ ИСПЫТАНИЯ БОМБ».";
 	name = "BOMB RANGE"
 	},
 /turf/closed/wall,
@@ -35226,7 +35226,7 @@
 /area/science/mixing)
 "cBM" = (
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'BOMB RANGE";
+	desc = "Предупреждающий знак с надписью «ПОЛИГОН ДЛЯ ИСПЫТАНИЯ БОМБ».";
 	name = "BOMB RANGE"
 	},
 /turf/closed/wall,
@@ -35595,7 +35595,7 @@
 	},
 /obj/effect/turf_decal/loading_area,
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching the test chamber.";
+	desc = "Используется для наблюдения за испытательной камерой.";
 	dir = 4;
 	layer = 4;
 	name = "Test Chamber Telescreen";
@@ -35654,7 +35654,7 @@
 "cCO" = (
 /obj/machinery/vending/cola/random,
 /obj/structure/sign/map/right{
-	desc = "A framed picture of the station. Clockwise from security in red at the top, you see engineering in yellow, science in purple, escape in checkered red-and-white, medbay in green, arrivals in checkered red-and-blue, and then cargo in brown.";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белая клетка), медотсек (зелёный), прибытие (красно-синяя клетка) и отдел снабжения (коричневый).";
 	icon_state = "map-right-MS";
 	pixel_y = 32
 	},
@@ -35949,7 +35949,7 @@
 /area/science/test_area)
 "cDz" = (
 /turf/closed/indestructible{
-	desc = "A wall impregnated with Fixium, able to withstand massive explosions with ease";
+	desc = "Стена, пропитанная Фиксиумом, способная легко выдержать мощные взрывы.";
 	icon_state = "riveted";
 	name = "hyper-reinforced wall"
 	},
@@ -37996,7 +37996,7 @@
 	dir = 4
 	},
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'SERVER ROOM'.";
+	desc = "Предупреждающий знак с надписью «СЕРВЕРНАЯ КОМНАТА».";
 	name = "SERVER ROOM"
 	},
 /turf/closed/wall/r_wall,
@@ -38322,7 +38322,7 @@
 "cHE" = (
 /obj/machinery/vending/coffee,
 /obj/structure/sign/map/left{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-left-MS";
 	pixel_y = 32
 	},
@@ -38596,7 +38596,7 @@
 "cId" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'SERVER ROOM'.";
+	desc = "Предупреждающий знак с надписью «СЕРВЕРНАЯ КОМНАТА».";
 	name = "SERVER ROOM";
 	pixel_y = 32
 	},
@@ -39404,7 +39404,7 @@
 "cJC" = (
 /obj/machinery/vending/coffee,
 /obj/structure/sign/map/left{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-left-MS";
 	pixel_y = 32
 	},
@@ -39423,7 +39423,7 @@
 "cJD" = (
 /obj/machinery/vending/snack/random,
 /obj/structure/sign/map/right{
-	desc = "A framed picture of the station. Clockwise from security in red at the top, you see engineering in yellow, science in purple, escape in checkered red-and-white, medbay in green, arrivals in checkered red-and-blue, and then cargo in brown.";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белая клетка), медотсек (зелёный), прибытие (красно-синяя клетка) и отдел снабжения (коричневый).";
 	icon_state = "map-right-MS";
 	pixel_y = 32
 	},
@@ -40442,7 +40442,7 @@
 	pixel_y = -36
 	},
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching the turbine vent.";
+	desc = "Используется для наблюдения за вентиляционным отверстием турбины.";
 	dir = 8;
 	name = "turbine vent monitor";
 	network = list("turbine");
@@ -40966,7 +40966,7 @@
 "cNc" = (
 /obj/structure/chair,
 /obj/structure/sign/map/left{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-left-MS";
 	pixel_y = 32
 	},
@@ -40988,7 +40988,7 @@
 	pixel_x = 24
 	},
 /obj/structure/sign/map/right{
-	desc = "A framed picture of the station. Clockwise from security in red at the top, you see engineering in yellow, science in purple, escape in checkered red-and-white, medbay in green, arrivals in checkered red-and-blue, and then cargo in brown.";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белая клетка), медотсек (зелёный), прибытие (красно-синяя клетка) и отдел снабжения (коричневый).";
 	icon_state = "map-right-MS";
 	pixel_y = 32
 	},
@@ -41243,7 +41243,7 @@
 /area/maintenance/aft)
 "cNW" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -43310,7 +43310,7 @@
 /area/construction/mining/aux_base)
 "cXZ" = (
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for monitoring the engine.";
+	desc = "Используется для мониторинга двигателя.";
 	dir = 8;
 	name = "Engine Monitor";
 	network = list("engine");
@@ -43414,7 +43414,7 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for the Auxillary Mining Base.";
+	desc = "Используется для вспомогательной горнодобывающей базы.";
 	dir = 1;
 	name = "Auxillary Base Monitor";
 	network = list("auxbase");
@@ -43479,7 +43479,7 @@
 /area/maintenance/aft)
 "cZe" = (
 /obj/structure/sign/map/right{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-right-MS";
 	pixel_y = -32
 	},
@@ -46364,7 +46364,7 @@
 /obj/effect/spawner/lootdrop/maintenance,
 /obj/item/clothing/gloves/color/fyellow,
 /obj/item/storage/belt{
-	desc = "Can hold quite a lot of stuff.";
+	desc = "Может вместить довольно много вещей.";
 	name = "multi-belt"
 	},
 /turf/open/floor/plating,
@@ -48214,7 +48214,7 @@
 "dSu" = (
 /obj/machinery/computer/atmos_alert,
 /obj/structure/sign/map/left{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-left-MS";
 	pixel_y = 32
 	},
@@ -48266,7 +48266,7 @@
 /area/command/heads_quarters/captain/private)
 "dTa" = (
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for monitoring medbay to ensure patient safety.";
+	desc = "Используется для мониторинга медотсека для обеспечения безопасности пациентов.";
 	dir = 8;
 	name = "Medbay Monitor";
 	network = list("medbay");
@@ -48354,7 +48354,7 @@
 	dir = 1
 	},
 /obj/structure/sign/map/left{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-left-MS";
 	pixel_y = -32
 	},
@@ -48422,7 +48422,7 @@
 	},
 /obj/structure/table/wood,
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching Prison Wing holding areas.";
+	desc = "Используется для наблюдения за зонами содержания в тюремном крыле.";
 	name = "Prison Monitor";
 	network = list("prison");
 	pixel_y = 30
@@ -49209,7 +49209,7 @@
 /area/science/circuit)
 "eqG" = (
 /obj/structure/sign/map/right{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-right-MS";
 	pixel_y = 32
 	},
@@ -49920,7 +49920,7 @@
 /area/cargo/miningoffice)
 "eHw" = (
 /obj/structure/noticeboard{
-	desc = "A memorial wall for pinning up momentos";
+	desc = "Мемориальная стена для размещения памятных вещей.";
 	name = "memorial board";
 	pixel_y = 32
 	},
@@ -50760,7 +50760,7 @@
 /area/maintenance/starboard/aft)
 "eZL" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -51218,7 +51218,7 @@
 	req_access_txt = "1"
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch for the engineering security doors.";
+	desc = "Пульт дистанционного управления защитными дверями инженерного отдела.";
 	id = "Engineering";
 	name = "Engineering Lockdown";
 	pixel_x = 36;
@@ -53089,7 +53089,7 @@
 	dir = 8
 	},
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching Prison Wing holding areas.";
+	desc = "Используется для наблюдения за зонами содержания в тюремном крыле.";
 	name = "Prison Monitor";
 	network = list("prison");
 	pixel_y = 30
@@ -53544,20 +53544,20 @@
 /obj/structure/rack,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden,
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	name = "security PDW";
 	pixel_x = -3;
 	pixel_y = 3;
 	spawnwithmagazine = 0
 	},
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	layer = 3.1;
 	name = "security PDW";
 	spawnwithmagazine = 0
 	},
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	layer = 3.2;
 	name = "security PDW";
 	pixel_x = 3;
@@ -54686,7 +54686,7 @@
 	pixel_y = 4
 	},
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for monitoring the engine.";
+	desc = "Используется для мониторинга двигателя.";
 	dir = 1;
 	name = "Engine Monitor";
 	network = list("engine");
@@ -55894,7 +55894,7 @@
 	dir = 4
 	},
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching output from station security cameras.";
+	desc = "Используется для просмотра данных с камер наблюдения станции.";
 	name = "Security Camera Monitor";
 	pixel_y = 30
 	},
@@ -57788,7 +57788,7 @@
 	dir = 4
 	},
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -59203,7 +59203,7 @@
 "iSE" = (
 /obj/machinery/airalarm/directional/west,
 /obj/machinery/chem_master/condimaster{
-	desc = "Looks like a knock-off chem-master. Perhaps useful for separating liquids when mixing drinks precisely. Also dispenses condiments.";
+	desc = "Похоже на подделку химмастера. Может пригодиться для точного смешивания напитков и разделения жидкостей. Также выдаёт приправы.";
 	name = "HoochMaster Deluxe"
 	},
 /obj/effect/turf_decal/bot/yellow,
@@ -60936,7 +60936,7 @@
 	icon_state = "2-8"
 	},
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -61071,7 +61071,7 @@
 	pixel_x = -7
 	},
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching the RD's goons from the safety of his office.";
+	desc = "Используется для наблюдения за головорезами директора исследований из его безопасного кабинета.";
 	dir = 8;
 	name = "Research Monitor";
 	network = list("rd");
@@ -61580,7 +61580,7 @@
 /obj/machinery/power/apc{
 	areastring = "/area/security/prison/cells";
 	damage_deflection = 21;
-	desc = "A control terminal for the area's electrical systems. It's secured with a durable antitampering plasteel cage.";
+	desc = "Терминал управления электроснабжением зоны. Защищён прочной решёткой из пластали, препятствующей вскрытию.";
 	dir = 8;
 	name = "Armored Upper Prison APC";
 	pixel_x = -25
@@ -62613,7 +62613,7 @@
 /area/maintenance/aft)
 "kuG" = (
 /obj/structure/sign/map/left{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-left-MS";
 	pixel_y = 32
 	},
@@ -63033,7 +63033,7 @@
 	},
 /obj/item/clothing/under/misc/assistantformal,
 /obj/structure/sign/map/left{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-left-MS";
 	pixel_y = 32
 	},
@@ -63217,7 +63217,7 @@
 /area/engineering/main)
 "kFM" = (
 /obj/item/phone{
-	desc = "Supposedly a direct line to Nanotrasen Central Command. It's not even plugged in.";
+	desc = "Предположительно прямая линия связи с Центральным командованием NanoTrasen. Даже не подключена.";
 	pixel_x = -3;
 	pixel_y = 3
 	},
@@ -64169,7 +64169,7 @@
 /obj/structure/table/wood,
 /obj/machinery/computer/library/checkout,
 /obj/structure/noticeboard{
-	desc = "A board for pinning important notices upon. Probably helpful for keeping track of requests.";
+	desc = "Доска для размещения важных объявлений. Вероятно, полезно для отслеживания запросов.";
 	dir = 8;
 	name = "requests board";
 	pixel_x = 32
@@ -67597,7 +67597,7 @@
 /area/engineering/main)
 "mDF" = (
 /obj/structure/sign/map/left{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-left-MS";
 	pixel_y = 32
 	},
@@ -67745,7 +67745,7 @@
 "mGM" = (
 /obj/structure/table/wood,
 /obj/item/radio{
-	desc = "An old handheld radio. You could use it, if you really wanted to.";
+	desc = "Старое портативное радио. Вы могли бы использовать его, если бы действительно захотели.";
 	icon_state = "radio";
 	name = "old radio"
 	},
@@ -67971,7 +67971,7 @@
 /obj/item/gun/energy/e_gun/advtaser,
 /obj/item/clothing/neck/stethoscope,
 /obj/item/book{
-	desc = "An undeniably handy book.";
+	desc = "Бесспорно полезная книга.";
 	icon_state = "bookknock";
 	name = "A Simpleton's Guide to Safe-cracking with Stethoscopes"
 	},
@@ -68000,7 +68000,7 @@
 	pixel_y = 2
 	},
 /obj/item/reagent_containers/food/condiment/peppermill{
-	desc = "Often used to flavor food or make people sneeze. Fashionably moved to the left side of the table.";
+	desc = "Часто используется для придания вкуса еде или для того, чтобы заставить людей чихать. Модно перенесено на левую часть стола.";
 	pixel_x = -8;
 	pixel_y = 2
 	},
@@ -69919,7 +69919,7 @@
 	icon_state = "4-8"
 	},
 /obj/structure/sign/departments/custodian{
-	desc = "A sign labelling an area where the psychologist works.";
+	desc = "Табличка, обозначающая место, где работает психолог.";
 	icon_state = "psychology";
 	name = "\improper PSYCHOLOGY";
 	pixel_y = -32
@@ -70064,7 +70064,7 @@
 	pixel_y = 2
 	},
 /obj/item/reagent_containers/food/condiment/peppermill{
-	desc = "Often used to flavor food or make people sneeze. Fashionably moved to the left side of the table.";
+	desc = "Часто используется для придания вкуса еде или для того, чтобы заставить людей чихать. Модно перенесено на левую часть стола.";
 	pixel_x = -8;
 	pixel_y = 2
 	},
@@ -71494,7 +71494,7 @@
 	c_tag = "Cargo Bay - Fore"
 	},
 /obj/structure/sign/map/right{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-right-MS";
 	pixel_y = 32
 	},
@@ -73370,7 +73370,7 @@
 /area/engineering/storage/tcomms)
 "piB" = (
 /obj/structure/noticeboard{
-	desc = "A board for pinning important notices upon. Probably helpful for keeping track of requests.";
+	desc = "Доска для размещения важных объявлений. Вероятно, полезно для отслеживания запросов.";
 	name = "requests board";
 	pixel_y = 32
 	},
@@ -73455,7 +73455,7 @@
 	},
 /obj/item/folder/blue,
 /obj/item/phone{
-	desc = "Supposedly a direct line to Nanotrasen Central Command. It's not even plugged in.";
+	desc = "Предположительно прямая линия связи с Центральным командованием NanoTrasen. Даже не подключена.";
 	pixel_x = -3;
 	pixel_y = 3
 	},
@@ -74621,7 +74621,7 @@
 /area/engineering/main)
 "pIp" = (
 /obj/structure/sign/map/right{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-right-MS";
 	pixel_y = 32
 	},
@@ -75522,18 +75522,18 @@
 	dir = 1
 	},
 /obj/item/reagent_containers/food/drinks/bottle/orangejuice{
-	desc = "An emerald flask, from the Keeper's soul. High in vitamins!";
+	desc = "Изумрудная фляга из души Хранителя. Высокое содержание витаминов!";
 	name = "estus flask";
 	pixel_x = 4;
 	pixel_y = 4
 	},
 /obj/item/reagent_containers/food/condiment/saltshaker{
-	desc = "Salt. From space oceans, presumably. A staple of modern medicine.";
+	desc = "Соль. Вероятно, из космических океанов. Основа современной медицины.";
 	pixel_x = -8;
 	pixel_y = 12
 	},
 /obj/item/reagent_containers/food/condiment/peppermill{
-	desc = "Often used to flavor food or make people sneeze. Fashionably moved to the left side of the table.";
+	desc = "Часто используется для придания вкуса еде или для того, чтобы заставить людей чихать. Модно перенесено на левую часть стола.";
 	pixel_x = -8;
 	pixel_y = 2
 	},
@@ -76268,7 +76268,7 @@
 /area/medical/medbay/aft)
 "qsq" = (
 /obj/structure/noticeboard{
-	desc = "A board for pinning important notices upon. Probably helpful for keeping track of requests.";
+	desc = "Доска для размещения важных объявлений. Вероятно, полезно для отслеживания запросов.";
 	name = "requests board";
 	pixel_x = 32;
 	pixel_y = 32
@@ -76491,7 +76491,7 @@
 /area/medical/treatment_center)
 "qyf" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -77294,7 +77294,7 @@
 /obj/structure/closet/secure_closet/personal,
 /obj/item/clothing/under/misc/assistantformal,
 /obj/structure/sign/map/right{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-right-MS";
 	pixel_y = 32
 	},
@@ -78347,7 +78347,7 @@
 /obj/structure/table,
 /obj/machinery/photocopier,
 /obj/structure/sign/map/left{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-left-MS";
 	pixel_y = 32
 	},
@@ -79158,7 +79158,7 @@
 	pixel_y = 2
 	},
 /obj/item/reagent_containers/food/condiment/peppermill{
-	desc = "Often used to flavor food or make people sneeze. Fashionably moved to the left side of the table.";
+	desc = "Часто используется для придания вкуса еде или для того, чтобы заставить людей чихать. Модно перенесено на левую часть стола.";
 	pixel_x = -8;
 	pixel_y = 2
 	},
@@ -80404,7 +80404,7 @@
 /area/commons/dorms)
 "sja" = (
 /obj/item/toy/plush/beeplushie{
-	desc = "Maybe hugging this will make you feel better about yourself.";
+	desc = "Возможно, обняв это, вы почувствуете себя лучше.";
 	name = "Therabee"
 	},
 /turf/open/floor/padded,
@@ -80638,7 +80638,7 @@
 	req_access_txt = "24"
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch for secure storage.";
+	desc = "Пульт дистанционного управления защищённым хранилищем.";
 	id = "Secure Storage";
 	name = "Engineering Secure Storage";
 	pixel_x = -24;
@@ -81724,7 +81724,7 @@
 "sPs" = (
 /obj/structure/table,
 /obj/item/clothing/under/suit/sl{
-	desc = "Whoever wears this makes the rules.";
+	desc = "Тот, кто носит это, устанавливает правила.";
 	name = "referee suit"
 	},
 /obj/effect/turf_decal/tile/neutral,
@@ -81844,7 +81844,7 @@
 /area/engineering/main)
 "sSo" = (
 /obj/machinery/button/door{
-	desc = "A remote control-switch for the engineering security doors.";
+	desc = "Пульт дистанционного управления защитными дверями инженерного отдела.";
 	id = "Engineering";
 	name = "Engineering Lockdown";
 	pixel_x = -24;
@@ -82268,7 +82268,7 @@
 /area/engineering/main)
 "taX" = (
 /obj/structure/noticeboard{
-	desc = "A memorial wall for pinning up momentos";
+	desc = "Мемориальная стена для размещения памятных вещей.";
 	name = "memorial board";
 	pixel_y = 32
 	},
@@ -82591,7 +82591,7 @@
 "tij" = (
 /obj/machinery/computer/station_alert,
 /obj/structure/sign/map/right{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-right-MS";
 	pixel_y = 32
 	},
@@ -83852,7 +83852,7 @@
 /area/science/xenobiology)
 "tMl" = (
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching Prison Wing holding areas.";
+	desc = "Используется для наблюдения за зонами содержания в тюремном крыле.";
 	name = "Prison Monitor";
 	network = list("prison");
 	pixel_y = 30
@@ -85993,7 +85993,7 @@
 	},
 /obj/item/pen,
 /obj/structure/sign/map/right{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-right-MS";
 	pixel_y = 32
 	},
@@ -86241,7 +86241,7 @@
 	pixel_y = 2
 	},
 /obj/item/reagent_containers/food/condiment/peppermill{
-	desc = "Often used to flavor food or make people sneeze. Fashionably moved to the left side of the table.";
+	desc = "Часто используется для придания вкуса еде или для того, чтобы заставить людей чихать. Модно перенесено на левую часть стола.";
 	pixel_x = -8;
 	pixel_y = 2
 	},
@@ -86661,7 +86661,7 @@
 	},
 /obj/structure/disposalpipe/segment,
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for monitoring the engine.";
+	desc = "Используется для мониторинга двигателя.";
 	dir = 8;
 	name = "Engine Monitor";
 	network = list("engine");
@@ -88089,7 +88089,7 @@
 "vJE" = (
 /obj/effect/turf_decal/stripes/yellow/line,
 /obj/machinery/chem_master/condimaster{
-	desc = "Used to separate out liquids - useful for purifying botanical extracts. Also dispenses condiments.";
+	desc = "Используется для разделения жидкостей — полезно при очистке растительных экстрактов. Также выдаёт приправы.";
 	name = "BrewMaster 2199";
 	pixel_x = -4
 	},
@@ -88226,7 +88226,7 @@
 "vNx" = (
 /obj/machinery/computer/security,
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching Prison Wing holding areas.";
+	desc = "Используется для наблюдения за зонами содержания в тюремном крыле.";
 	name = "Prison Monitor";
 	network = list("prison");
 	pixel_y = 30
@@ -90169,7 +90169,7 @@
 	dir = 1
 	},
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -91692,7 +91692,7 @@
 	dir = 8
 	},
 /obj/structure/sign/map/left{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-left-MS";
 	pixel_y = -32
 	},
@@ -91902,7 +91902,7 @@
 "xpY" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden,
 /mob/living/simple_animal/hostile/retaliate/bat{
-	desc = "A fierce companion for any person of power, this spider has been carefully trained by Nanotrasen specialists. Its beady, staring eyes send shivers down your spine.";
+	desc = "Яростный спутник любого человека власти, этот паук был тщательно обучен специалистами НаноТрейзен. Его пристальные глаза-бусинки вызывают дрожь по спине.";
 	emote_hear = list("chitters");
 	faction = list("spiders");
 	harm_intent_damage = 3;
@@ -92946,7 +92946,7 @@
 	},
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden,
 /obj/structure/sign/map/right{
-	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+	desc = "Изображение станции в рамке. По часовой стрелке от службы безопасности вверху (красный) видны инженерный отдел (жёлтый), научный отдел (фиолетовый), эвакуация (красно-белый), медотсек (зелёный), прибытие (сине-белый) и, наконец, отдел снабжения (коричневый).";
 	icon_state = "map-right-MS";
 	pixel_y = -32
 	},

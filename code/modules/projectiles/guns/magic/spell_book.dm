@@ -1,6 +1,6 @@
 /obj/item/gun/magic/wand/book
 	name = "blank spellbook"
-	desc = "It's not just a book, it's a SPELL book!"
+	desc = "Это не просто книга, это КНИГА ЗАКЛИНАНИЙ!"
 	ammo_type = /obj/item/ammo_casing/magic
 	icon = 'icons/obj/library.dmi'
 	icon_state = "book"
@@ -31,7 +31,7 @@
 
 /obj/item/gun/magic/wand/book/spark
 	name = "Spell Book of Spark"
-	desc = "A spell book that fires burn pages to set the target ablaze!"
+	desc = "Книга заклинаний, стреляющая горящими страницами, чтобы поджечь цель!"
 	ammo_type = /obj/item/ammo_casing/magic/book/spark
 	icon_state = "spellbook_spark"
 
@@ -41,7 +41,7 @@
 
 /obj/item/gun/magic/wand/book/page
 	name = "Spell Book of Throw"
-	desc = "A spell book that throws pages at its target!"
+	desc = "Книга заклинаний, бросающая страницы в цель!"
 	ammo_type = /obj/item/ammo_casing/magic/book
 	icon_state = "spellbook_page"
 
@@ -51,7 +51,7 @@
 
 /obj/item/gun/magic/wand/book/shock
 	name = "Spell Book of Shock"
-	desc = "A spell book that uses its pages to capture energy in the air and send it in a bolt at its target!"
+	desc = "Книга заклинаний, страницы которой улавливают энергию в воздухе и посылают ее в цель!"
 	ammo_type = /obj/item/ammo_casing/magic/book/shock
 	icon_state = "spellbook_shock"
 
@@ -61,6 +61,6 @@
 
 /obj/item/gun/magic/wand/book/healing
 	name = "Spell Book of Mending"
-	desc = "A spell book that uses its pages to heal and repair the target! The back of the book lists what it works on, and it seems to only be of flesh and of metal beings..."
+	desc = "Книга заклинаний, страницы которой исцеляют и восстанавливают цель! На задней обложке перечислено, на кого она действует: похоже, только на существ из плоти и металла..."
 	ammo_type = /obj/item/ammo_casing/magic/book/heal
 	icon_state = "spellbook_healing"

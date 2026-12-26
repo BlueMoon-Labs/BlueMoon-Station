@@ -1,6 +1,6 @@
 /obj/item/gun/magic
 	name = "staff of nothing"
-	desc = "This staff is boring to watch because even though it came first you've seen everything it can do in other staves for years."
+	desc = "За этим посохом скучно наблюдать: хоть он и появился первым, всё, на что он способен, вы уже много лет видите у других посохов."
 	icon = 'icons/obj/guns/magic.dmi'
 	icon_state = "staffofnothing"
 	item_state = "staff"

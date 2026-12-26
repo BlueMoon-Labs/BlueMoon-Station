@@ -18,7 +18,7 @@
 
 /obj/item/wallframe/light_fixture
 	name = "light fixture frame"
-	desc = "Used for building lights."
+	desc = "Используется для сборки светильников."
 	icon = 'icons/obj/lighting.dmi'
 	icon_state = "tube-construct-item"
 	result_path = /obj/structure/light_construct
@@ -43,7 +43,7 @@
 
 /obj/structure/light_construct
 	name = "light fixture frame"
-	desc = "A light fixture under construction."
+	desc = "Недостроенный светильник."
 	icon = 'icons/obj/lighting.dmi'
 	icon_state = "tube-construct-stage1"
 	anchored = TRUE
@@ -190,7 +190,7 @@
 	var/overlayicon = 'icons/obj/lighting_overlay.dmi'
 	var/base_state = "tube"		// base description and icon_state
 	icon_state = "tube"
-	desc = "A lighting fixture."
+	desc = "Светильник."
 	density = 0
 	layer = WALL_OBJ_LAYER
 	max_integrity = 100
@@ -305,7 +305,7 @@
 	nightshift_light_color = LIGHT_COLOR_STATION_OFFICE_NIGHT
 	glow_icon_state = "bulb"
 	exposure_icon_state = "circle"
-	desc = "A small lighting fixture."
+	desc = "Небольшой светильник."
 	light_type = /obj/item/light/bulb
 	cone_angle = LIGHTING_WALL_BULB_CONE_ANGLE
 
@@ -1440,7 +1440,7 @@ GLOBAL_VAR(parked_flicker_watchdog_id)
 
 /obj/item/light/tube
 	name = "light tube"
-	desc = "A replacement light tube."
+	desc = "Запасная лампа-трубка."
 	icon_state = "ltube"
 	base_state = "ltube"
 	item_state = "c_tube"
@@ -1451,7 +1451,7 @@ GLOBAL_VAR(parked_flicker_watchdog_id)
 
 /obj/item/light/bulb
 	name = "light bulb"
-	desc = "A replacement light bulb."
+	desc = "Запасная лампочка."
 	icon_state = "lbulb"
 	base_state = "lbulb"
 	item_state = "contvapour"
@@ -1472,13 +1472,13 @@ GLOBAL_VAR(parked_flicker_watchdog_id)
 	switch(status)
 		if(LIGHT_OK)
 			icon_state = base_state
-			desc = "A replacement [name]."
+			desc = "[name]. Запасная лампа."
 		if(LIGHT_BURNED)
 			icon_state = "[base_state]-burned"
-			desc = "A burnt-out [name]."
+			desc = "[name]. Лампа перегорела."
 		if(LIGHT_BROKEN)
 			icon_state = "[base_state]-broken"
-			desc = "A broken [name]."
+			desc = "[name]. Лампа разбита."
 
 
 /obj/item/light/Initialize(mapload)
@@ -1625,7 +1625,7 @@ GLOBAL_VAR(parked_flicker_watchdog_id)
 	bulb_emergency_brightness_mul = 3
 	bulb_colour = "#FFD6AA"
 	bulb_emergency_colour = "#bd3f46"
-	desc = "A small lighting fixture."
+	desc = "Небольшой светильник."
 	light_type = /obj/item/light/bulb
 
 /obj/machinery/light/small/broken

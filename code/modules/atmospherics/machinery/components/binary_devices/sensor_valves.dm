@@ -2,7 +2,7 @@
 /obj/machinery/atmospherics/components/binary/temperature_gate
 	icon_state = "tgate_map-3"
 	name = "temperature gate"
-	desc = "A one-way valve which opens when its input is on the configured side of a temperature threshold."
+	desc = "Односторонний клапан, открывающийся, когда температура на входе находится по заданную сторону порога."
 	can_unwrench = TRUE
 	shift_underlay_only = FALSE
 	construction_type = /obj/item/pipe/directional
@@ -137,7 +137,7 @@
 /obj/machinery/atmospherics/components/binary/temperature_pump
 	icon_state = "tpump_map-3"
 	name = "temperature pump"
-	desc = "A powered heat pump which moves heat from its input pipeline to its output without moving gas."
+	desc = "Электрический тепловой насос, передающий тепло из входного трубопровода в выходной без переноса газа."
 	can_unwrench = TRUE
 	shift_underlay_only = FALSE
 	construction_type = /obj/item/pipe/directional
@@ -268,7 +268,7 @@
 /obj/machinery/atmospherics/components/binary/pressure_valve
 	icon_state = "pvalve_map-3"
 	name = "pressure valve"
-	desc = "A passive one-way valve which opens when input pressure exceeds its threshold."
+	desc = "Пассивный односторонний клапан, открывающийся при превышении порогового давления на входе."
 	can_unwrench = TRUE
 	shift_underlay_only = FALSE
 	construction_type = /obj/item/pipe/directional

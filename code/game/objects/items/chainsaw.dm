@@ -2,7 +2,7 @@
 // CHAINSAW
 /obj/item/chainsaw
 	name = "chainsaw"
-	desc = "A versatile power tool. Useful for limbing trees and delimbing humans."
+	desc = "Универсальный электроинструмент. Годится для отпиливания ветвей у деревьев и конечностей у людей."
 	icon_state = "chainsaw_off"
 	lefthand_file = 'icons/mob/inhands/weapons/chainsaw_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/chainsaw_righthand.dmi'
@@ -77,7 +77,7 @@
 
 /obj/item/chainsaw/doomslayer
 	name = "THE GREAT COMMUNICATOR"
-	desc = "<span class='warning'>VRRRRRRR!!!</span>"
+	desc = "<span class='warning'>ВЖЖЖЖЖЖ!!!</span>"
 	armour_penetration = MELEE_AP_EXCLUSIVE
 	block_chance = 60 //bluemoon add
 	force_on = 45

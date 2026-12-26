@@ -87,7 +87,7 @@
 	},
 /obj/structure/table/wood,
 /obj/item/melee/baseball_bat{
-	desc = "Throw the plank! Arr...";
+	desc = "Бросай доску! Арр...";
 	icon_state = "baseball_bat_metal";
 	name = "knocking stick";
 	pixel_y = 4
@@ -481,7 +481,7 @@
 	},
 /obj/structure/fluff{
 	density = 1;
-	desc = "Ha ha ha, you fool!";
+	desc = "Ха-ха-ха, дурак!";
 	icon = 'icons/obj/stack_objects.dmi';
 	icon_state = "sheet-gold_3";
 	name = "fool's gold"
@@ -568,7 +568,7 @@
 /obj/machinery/light/floor,
 /obj/structure/fluff{
 	density = 1;
-	desc = "Ha ha ha, you fool!";
+	desc = "Ха-ха-ха, дурак!";
 	icon = 'icons/obj/stack_objects.dmi';
 	icon_state = "sheet-silver_2";
 	name = "fool's silver"
@@ -822,7 +822,7 @@
 /obj/structure/festivus{
 	anchored = 1;
 	color = "#825427";
-	desc = "A sturdy pole designed to hold the vessel's solar sails in place.";
+	desc = "Прочный столб, предназначенный для удержания солнечных парусов судна на месте.";
 	name = "mast";
 	pixel_x = -16;
 	pixel_y = 2
@@ -914,7 +914,7 @@
 "Yr" = (
 /obj/structure/closet/cabinet{
 	anchored = 1;
-	desc = "What kind of scary things could be here?";
+	desc = "Какие страшные вещи могут быть здесь?";
 	name = "Davy Jones' Locker"
 	},
 /obj/item/restraints/legcuffs/bola,

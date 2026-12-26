@@ -153,7 +153,7 @@
 
 /obj/machinery/plumbing/floor_pump/input
 	name = "liquid input pump"
-	desc = "Pump used to siphon liquids from a location into the plumbing pipenet."
+	desc = "Насос, используемый для перекачивания жидкостей из определенного места в водопроводную сеть."
 	icon_state = "active_input"
 	base_icon_state = "active_input"
 
@@ -189,7 +189,7 @@
 
 /obj/machinery/plumbing/floor_pump/output
 	name = "liquid output pump"
-	desc = "Pump used to dump liquids out from a plumbing pipenet into a location."
+	desc = "Насос, используемый для перекачивания жидкостей из водопроводной трубы в определенное место."
 	icon_state = "active_output"
 	base_icon_state = "active_output"
 

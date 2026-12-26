@@ -1,6 +1,6 @@
 //tamed version of the default giant spider, subtype of the hostile one to keep the emote flavor
 /mob/living/simple_animal/hostile/poison/giant_spider/pet_spider
-	desc = "Furry and black, it makes you shudder to look at it. This one has deep red eyes. Good thing it's tamed!"
+	desc = "Пушистый и черный, он заставляет содрогнуться, глядя на него. У этого темно-красные глаза. Хорошо, что его приручили!"
 	speak_emote = list("chitters.", "chitters happily.")
 	speak_chance = 5
 	vision_range = 0

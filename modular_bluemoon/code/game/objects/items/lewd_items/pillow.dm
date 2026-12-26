@@ -200,7 +200,7 @@ GLOBAL_DATUM_INIT(pillow_piles, /datum/pillow_pile_helper, new)
 
 /obj/item/fancy_pillow
 	name = "pillow"
-	desc = "A big, soft pillow."
+	desc = "Большая, мягкая подушка."
 	icon = 'modular_splurt/icons/obj/lewd_items/lewd_items.dmi'
 	lefthand_file = 'modular_splurt/icons/mob/inhands/lewd_items/lewd_inhand_left.dmi'
 	righthand_file = 'modular_splurt/icons/mob/inhands/lewd_items/lewd_inhand_right.dmi'
@@ -382,7 +382,7 @@ GLOBAL_DATUM_INIT(pillow_piles, /datum/pillow_pile_helper, new)
 
 /obj/structure/bed/pillow_tiny
 	name = "pillow"
-	desc = "A tiny pillow, for tiny heads."
+	desc = "Крошечная подушка для крошечных голов."
 	icon = 'modular_bluemoon/icons/obj/pillows.dmi'
 	icon_state = "pillow_pink_round"
 	base_icon_state = "pillow"
@@ -431,7 +431,7 @@ GLOBAL_DATUM_INIT(pillow_piles, /datum/pillow_pile_helper, new)
 
 /obj/structure/chair/pillow_small
 	name = "small pillow pile"
-	desc = "A small pile of pillows. A comfortable seat, especially for taurs or nagas."
+	desc = "Небольшая стопка подушек. Удобное сиденье, особенно для тавров и нагов."
 	icon = 'modular_bluemoon/icons/obj/pillows.dmi'
 	icon_state = "pillowpile_small_pink"
 	base_icon_state = "pillowpile_small"
@@ -495,7 +495,7 @@ GLOBAL_DATUM_INIT(pillow_piles, /datum/pillow_pile_helper, new)
 
 /obj/structure/bed/pillow_large
 	name = "large pillow pile"
-	desc = "A large pile of pillows. Jump on it!"
+	desc = "Большая куча подушек. Прыгайте на неё!"
 	icon = 'modular_bluemoon/icons/obj/pillows.dmi'
 	icon_state = "pillowpile_large_pink"
 	base_icon_state = "pillowpile_large"

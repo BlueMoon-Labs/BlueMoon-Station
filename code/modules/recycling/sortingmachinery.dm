@@ -1,6 +1,6 @@
 /obj/structure/big_delivery
 	name = "large parcel"
-	desc = "A large delivery parcel."
+	desc = "Большая посылка для доставки."
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "deliverycloset"
 	density = TRUE
@@ -152,7 +152,7 @@
 
 /obj/item/small_delivery
 	name = "parcel"
-	desc = "A brown paper delivery parcel."
+	desc = "Посылка, завёрнутая в коричневую бумагу."
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "deliverypackage3"
 	var/giftwrapped = 0
@@ -293,7 +293,7 @@
 
 /obj/item/dest_tagger
 	name = "destination tagger"
-	desc = "Used to set the destination of properly wrapped packages."
+	desc = "Используется для установки места назначения правильно упакованных посылок."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "cargotagger"
 	var/currTag = 0 //Destinations are stored in code\globalvars\lists\flavor_misc.dm
@@ -307,7 +307,7 @@
 
 /obj/item/dest_tagger/borg
 	name = "cyborg destination tagger"
-	desc = "Used to fool the disposal mail network into thinking that you're a harmless parcel. Does actually work as a regular destination tagger as well."
+	desc = "Обманывает почтовую сеть системы утилизации, выдавая вас за безобидную посылку. Работает и как обычное устройство маркировки пунктов назначения."
 
 /obj/item/dest_tagger/suicide_act(mob/living/user)
 	user.visible_message("<span class='suicide'>[user] begins tagging [user.p_their()] final destination!  It looks like [user.p_theyre()] trying to commit suicide!</span>")
@@ -354,7 +354,7 @@
 
 /obj/item/sales_tagger
 	name = "sales tagger"
-	desc = "A scanner that lets you tag wrapped items for sale, splitting the profit between you and cargo."
+	desc = "Сканер для маркировки упакованных товаров на продажу, делящий прибыль между вами и отделом снабжения."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "salestagger"
 	item_state = "electronic"
@@ -439,7 +439,7 @@
 
 /obj/item/barcode
 	name = "Barcode tag"
-	desc = "A tiny tag, associated with a crewmember's account. Attach to a wrapped item to give that account a portion of the wrapped item's profit."
+	desc = "Крошечная метка, связанная со счётом члена экипажа. Прикрепите к упакованному предмету, чтобы зачислить на этот счёт часть выручки от его продажи."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "barcode"
 	w_class = WEIGHT_CLASS_TINY

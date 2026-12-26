@@ -2,7 +2,7 @@ GLOBAL_LIST_EMPTY(allCasters)
 
 /obj/item/wallframe/newscaster
 	name = "newscaster frame"
-	desc = "Used to build newscasters, just secure to the wall."
+	desc = "Используется для сборки новостников: просто закрепите на стене."
 	icon_state = "newscaster"
 	custom_materials = list(/datum/material/iron=14000, /datum/material/glass=8000)
 	result_path = /obj/machinery/newscaster
@@ -617,4 +617,4 @@ GLOBAL_LIST_EMPTY(allCasters)
 	for(var/mob/player as anything in SSspatial_grid.orthogonal_range_search(our_turf, SPATIAL_GRID_CONTENTS_TYPE_CLIENTS, distance))
 		if(get_dist(our_turf, player) <= distance)
 			return TRUE
-	return FALSE
+	return FALSE

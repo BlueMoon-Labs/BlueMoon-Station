@@ -83,7 +83,7 @@
 //Queen verbs
 /obj/effect/proc_holder/alien/lay_egg
 	name = "Lay Egg"
-	desc = "Lay an egg to produce huggers to impregnate prey with. Costs 75 Plasma."
+	desc = "Отложите яйцо с лицехватом, способным оплодотворить добычу. Стоит 75 плазмы."
 	plasma_cost = 75
 	check_turf = TRUE
 	action_icon_state = "alien_egg"
@@ -104,7 +104,7 @@
 //Button to let queen choose her praetorian.
 /obj/effect/proc_holder/alien/royal/queen/promote
 	name = "Create Royal Parasite"
-	desc = "Produce a royal parasite to grant one of your children the honor of being your Praetorian. Costs 500 Plasma."
+	desc = "Создайте королевского паразита, чтобы предоставить одному из ваших детей честь стать вашим преторианцем. Стоит 500 Плазмы."
 	plasma_cost = 500 //Plasma cost used on promotion, not spawning the parasite.
 
 	action_icon_state = "alien_queen_promote"
@@ -132,7 +132,7 @@
 
 /obj/item/queenpromote
 	name = "\improper royal parasite"
-	desc = "Inject this into one of your grown children to promote her to a Praetorian!"
+	desc = "Введите это одной из своих взрослых дочерей, чтобы сделать её преторианцем!"
 	icon_state = "alien_medal"
 	item_flags = ABSTRACT | DROPDEL
 	icon = 'icons/mob/alien.dmi'

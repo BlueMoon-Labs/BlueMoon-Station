@@ -2,7 +2,7 @@
 
 /obj/item/clothing/under/rank/security/officer/formal/sol
 	name = "solfed formal uniform"
-	desc = "The latest in fashionable solar outfits."
+	desc = "Новинки модных солнечных нарядов."
 	icon_state = "formal_solgov"
 	item_state = "formal_solgov"
 	alt_covers_chest = TRUE
@@ -17,7 +17,7 @@
 
 /obj/item/clothing/under/rank/security/officer/solfed_military
 	name = "solfed military uniform"
-	desc = "Less tactical, but still cozy."
+	desc = "Менее тактическая, но всё равно уютная."
 	icon_state = "solfed"
 	item_state = "solfed"
 	can_adjust = FALSE
@@ -30,7 +30,7 @@
 
 /obj/item/clothing/under/rank/captain/sol
 	name = "solfed captain uniform"
-	desc = "A very sleek Solar captains uniform for those who think they're commanding a battleship."
+	desc = "Очень элегантная форма капитана Солнечной Федерации для тех, кто думает, что командует линкором."
 	icon_state = "solgov_captain"
 	item_state = "solgov_captain"
 	can_adjust = FALSE
@@ -40,7 +40,7 @@
 
 /obj/item/clothing/under/sol_dress
 	name = "solfed dress"
-	desc = "A fancy dress."
+	desc = "Роскошное платье."
 	icon_state = "solgov_dress"
 	item_state = "solgov_dress"
 	body_parts_covered = CHEST|GROIN
@@ -53,7 +53,7 @@
 
 /obj/item/clothing/suit/armor/vest/warden/sol_robe
 	name = "solfed robe"
-	desc = "A blue robe with golden rank pips and armored fibers."
+	desc = "Синяя мантия с золотыми знаками различия и броневолокнами."
 	icon_state = "solgov_robe"
 	item_state = "solgov_robe"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
@@ -66,7 +66,7 @@
 
 /obj/item/clothing/suit/armor/solfed_coat
 	name = "SolFed Officer Coat"
-	desc = "A greatcoat enhanced with a special alloy for some extra protection and style for those with a commanding presence."
+	desc = "Шинель, усиленная специальным сплавом для дополнительной защиты и стиля для тех, кто обладает властным внешним видом."
 	icon_state = "armor_solgov_trenchcoat"
 	item_state = "armor_solgov_trenchcoat"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/solfed/obj_sol.dmi'
@@ -78,7 +78,7 @@
 // Cloaks
 /obj/item/clothing/neck/cloak/cape
 	name = "solar federation cape"
-	desc = "Worn by the servants of Sol."
+	desc = "Носят служащие Солнечной Федерации."
 	icon_state = "solgov_weibel"
 	item_state = "solgov_weibel"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/solfed/obj_sol.dmi'
@@ -86,7 +86,7 @@
 
 /obj/item/clothing/neck/cloak/cloak
 	name = "solar federation cloak"
-	desc = "Property of the Solar fleet commanders and diplomacy personnel."
+	desc = "Собственность командиров Солнечного флота и дипломатического персонала."
 	icon_state = "solgov_cloak"
 	item_state = "solgov_cloak"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/solfed/obj_sol.dmi'
@@ -96,7 +96,7 @@
 
 /obj/item/clothing/head/HoS/beret/sol
 	name = "solfed military beret"
-	desc = "A robust beret for the combatants of Solar Federation."
+	desc = "Прочный берет для бойцов Солнечной Федерации."
 	icon_state = "beret_solgov"
 	item_state = "beret_solgov"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/solfed/obj_sol_head.dmi'
@@ -107,27 +107,27 @@
 
 /obj/item/clothing/head/HoS/beret/sol/plain
 	name = "solfed beret"
-	desc = "A blue beret for SolFed diplomacy personnel."
+	desc = "Синий берет для дипломатического персонала SolFed."
 	icon_state = "beret_solgovplain"
 	item_state = "beret_solgovplain"
 
 /obj/item/clothing/head/HoS/beret/sol/plain/armorless
-	desc = "A blue beret made in SolFed style."
+	desc = "Синий берет в стиле SolFed."
 	armor_type = /datum/armor/none
 
 /obj/item/clothing/head/HoS/beret/sol/cap
 	name = "solfed cap"
-	desc = "A blue SolFed Cap with armored fibers."
+	desc = "Синяя кепка SolFed с армированными волокнами."
 	icon_state = "cap_solgov"
 	item_state = "cap_solgov"
 
 /obj/item/clothing/head/HoS/beret/sol/cap/armorless
-	desc = "A blue SolFed Cap without any protection."
+	desc = "Синяя кепка SolFed без какой-либо защиты."
 	armor_type = /datum/armor/none
 
 /obj/item/radio/headset/sol
 	name = "SolFed Headset"
-	desc = "A bluish headset, used by SolFed personnel"
+	desc = "Голубоватая гарнитура, используемая персоналом SolFed."
 	icon_state = "solgov_headset"
 	item_state = "solgov_headset"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/solfed/obj_sol_head.dmi'
@@ -141,25 +141,25 @@
 
 /obj/item/radio/headset/sol/command
 	name = "SolFed Command Headset"
-	desc = "A commanding headset to gather your underlings."
+	desc = "Командирская гарнитура для сбора подчиненных."
 	command = TRUE
 
 /obj/item/radio/headset/sol/bowman
 	name = "SolFed Bowman Headset"
-	desc = "A bluish advanced headset, used by SolFed military. Protects your ears from flashbangs."
+	desc = "Голубоватая усовершенствованная гарнитура, используемая военными SolFed. Защищает ваши уши от светошумовых гранат."
 	icon_state = "solgov_headset_alt"
 	item_state = "solgov_headset_alt"
 	bowman = TRUE
 
 /obj/item/radio/headset/sol/bowman/command
 	name = "SolFed Bowman Command Headset"
-	desc = "A bluish advanced headset, used by SolFed military. Protects your ears from flashbangs. Helps your to command your men."
+	desc = "Голубоватая усовершенствованная гарнитура, используемая военными SolFed. Защищает ваши уши от светошумовых гранат. Помогает вам командовать своими людьми."
 	command = TRUE
 
 // SolFed Hardsuit
 /obj/item/clothing/head/helmet/space/hardsuit/ert/alert/sol
 	name = "FCS SolFed hardsuit helmet"
-	desc = "Just like the old times."
+	desc = "Совсем как в старые времена."
 	icon_state = "hardsuit0-solfed"
 	item_state = "hardsuit0-solfed"
 	hardsuit_type = "solfed"
@@ -173,7 +173,7 @@
 /obj/item/clothing/suit/space/hardsuit/ert/alert/sol
 	rig_superheavy_pull_slowdown = -1
 	name = "FCS SolFed hardsuit"
-	desc = "The default Future Combat Systems Solar marine hardsuit. Provided with special fibers and armor plates."
+	desc = "Стандартный скафандр морской пехоты Солнечной Федерации серии Future Combat Systems. Оснащён специальными волокнами и бронеплитами."
 	icon_state = "hardsuit0-solfed"
 	item_state = "hardsuit0-solfed"
 	hardsuit_type = "solfed"
@@ -199,7 +199,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/ert/alert/sol/adv
 	name = "FCS-B SolFed hardsuit"
-	desc = "A reinforced Future Combat Systems Solar marine hardsuit. Provided with special fibers and armor plates."
+	desc = "Усиленный скафандр морской пехоты Солнечной Федерации серии Future Combat Systems. Оснащён специальными волокнами и бронеплитами."
 	icon_state = "hardsuit0-solfeds"
 	item_state = "hardsuit0-solfeds"
 	hardsuit_type = "solfeds"

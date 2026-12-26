@@ -3,7 +3,7 @@
 //Oxyboo
 /obj/item/seeds/bamboo/oxyboo
 	name = "pack of Oxyboo seeds"
-	desc = "A species of bamboo that produces elevated levels of oxygen. The gas stops being produced in difficult atmospheric conditions."
+	desc = "Разновидность бамбука, производящая повышенный уровень кислорода. Газ перестает вырабатываться в сложных атмосферных условиях."
 	plantname = "Oxyboo"
 	genes = list()
 	mutatelist = list()
@@ -31,7 +31,7 @@
 
 /obj/item/seeds/bamboo/nitroboo
 	name = "pack of Nitroboo seeds"
-	desc = "A species of bamboo that produces elevated levels of nitrogen. The gas stops being produced in difficult atmospheric conditions."
+	desc = "Вид бамбука, производящий повышенный уровень азота. Газ перестает вырабатываться в сложных атмосферных условиях."
 	plantname = "Nitroboo"
 	genes = list()
 	mutatelist = list()
@@ -59,7 +59,7 @@
 
 /obj/item/seeds/bamboo/plasboo
 	name = "pack of Plasboo seeds"
-	desc = "A species of bamboo that produces elevated levels of plasma. The gas stops being produced in difficult atmospheric conditions."
+	desc = "Разновидность бамбука, производящая повышенный уровень плазмы. Газ перестает вырабатываться в сложных атмосферных условиях."
 	plantname = "Plasboo"
 	genes = list()
 	mutatelist = list()

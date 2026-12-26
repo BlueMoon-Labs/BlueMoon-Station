@@ -2,7 +2,7 @@
 	name = "brain"
 	ru_name = "мозг"
 	ru_name_capital = "Мозг"
-	desc = "A piece of juicy meat found in a person's head."
+	desc = "Кусок сочного мяса, найденный в голове человека."
 	icon_state = "brain"
 	throw_speed = 3
 	throw_range = 5
@@ -335,19 +335,19 @@
 
 /obj/item/organ/brain/alien
 	name = "alien brain"
-	desc = "We barely understand the brains of terrestial animals. Who knows what we may find in the brain of such an advanced species?"
+	desc = "Мы едва понимаем работу мозга земных животных. Кто знает, что мы можем найти в мозгу столь продвинутого вида?"
 	icon_state = "brain-x"
 
 /obj/item/organ/brain/ipc
 	name = "positronic brain"
-	desc = "A cube of shining metal, four inches to a side and covered in shallow grooves. It has an IPC serial number engraved on the top. It is usually slotted into the head of synthetic crewmembers."
+	desc = "Куб из блестящего металла со стороной четыре дюйма, покрытый неглубокими бороздками. Сверху выгравирован серийный номер IPC. Обычно он вставляется в голову синтетических членов экипажа."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "posibrain-ipc"
 	organ_flags = ORGAN_NO_SPOIL // BLUEMOON ADD - мозг синтетиков не должен гнить, но если сделать его синтетическим, то он может полностью сломаться от ЭМИ (а там только замена). Так что такой флаг
 
 /obj/item/organ/brain/slime
 	name = "slime nucleus"
-	desc = "A slimey membranous mass from a slimeperson."
+	desc = "Слизистая пленчатая масса слизняка."
 	icon_state = "brain-s"
 
 

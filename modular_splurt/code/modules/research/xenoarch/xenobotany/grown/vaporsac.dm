@@ -1,6 +1,6 @@
 /obj/item/seeds/vaporsac
 	name = "pack of vaporsac seeds"
-	desc = "These seeds grow into vaporsac plants."
+	desc = "Из этих семян вырастают растения вапорсак."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/seeds.dmi'
 	icon_state = "vaporsac"
 	species = "vaporsac"
@@ -18,7 +18,7 @@
 /obj/item/reagent_containers/food/snacks/grown/vaporsac
 	seed = /obj/item/seeds/vaporsac
 	name = "vaporsac"
-	desc = "It's a little piece of vaporsac."
+	desc = "Это маленький кусочек вапорсака."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/harvests.dmi'
 	icon_state = "vaporsac"
 	filling_color = "#FF4500"

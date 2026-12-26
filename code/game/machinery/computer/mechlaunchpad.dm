@@ -1,6 +1,6 @@
 /obj/machinery/computer/mechpad
 	name = "orbital mech pad console"
-	desc = "A computer designed to handle the calculations and routing required for sending and receiving mechs from orbit. Requires a link to a nearby Orbital Mech Pad to function."
+	desc = "Компьютер для расчётов и наведения при отправке мехов на орбиту и приёме их с орбиты. Для работы требуется связь с ближайшей орбитальной платформой для мехов."
 	icon_screen = "mechpad"
 	icon_keyboard = "teleport_key"
 	circuit = /obj/item/circuitboard/computer/mechpad

@@ -1,6 +1,6 @@
 /obj/item/modkit/lapkee_arm_shield_kit
 	name = "Holographic shield Kit"
-	desc = "A modkit for making a arm-mounted riot shield into a Holographic shield."
+	desc = "Модкомплект для превращения установленного на руке щита в голографический щит."
 	product = /obj/item/organ/cyberimp/arm/shield/sec_level/lapkee
 	fromitem = list(/obj/item/organ/cyberimp/arm/shield/sec_level)
 

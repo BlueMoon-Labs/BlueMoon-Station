@@ -415,7 +415,7 @@
 /area/ruin/unpowered)
 "qB" = (
 /mob/living/simple_animal/hostile/netherworld{
-	desc = "Awh its so sm-OH GOD WHAT THE FUCK.";
+	desc = "Ой, оно такое ма-О БОЖЕ, КАКОГО ХРЕНА.";
 	health = 25;
 	maxHealth = 25;
 	name = "hatchling";
@@ -474,7 +474,7 @@
 	},
 /obj/structure/door_assembly/door_assembly_mai{
 	density = 0;
-	desc = "A pried-open airlock. Scratch marks mark the sidings of the door.";
+	desc = "Вскрытый шлюз. По бокам двери видны царапины.";
 	name = "pried-open airlock"
 	},
 /turf/open/floor/plating{
@@ -563,7 +563,7 @@
 "vb" = (
 /obj/item/ammo_casing/c45{
 	caliber = null;
-	desc = "A .45 bullet casing. This one is spent.";
+	desc = "Стреляная гильза от патрона калибра .45.";
 	name = "spent bullet casing"
 	},
 /obj/structure/alien/weeds/creature,
@@ -620,7 +620,7 @@
 "wx" = (
 /obj/item/ammo_casing/c45{
 	caliber = null;
-	desc = "A .45 bullet casing. This one is spent.";
+	desc = "Стреляная гильза от патрона калибра .45.";
 	name = "spent bullet casing"
 	},
 /obj/machinery/light{
@@ -956,7 +956,7 @@
 "EO" = (
 /obj/structure/alien/weeds/creature,
 /mob/living/simple_animal/hostile/netherworld{
-	desc = "Awh its so sm-OH GOD WHAT THE FUCK.";
+	desc = "Ой, оно такое ма-О БОЖЕ, КАКОГО ХРЕНА.";
 	health = 25;
 	maxHealth = 25;
 	name = "hatchling";
@@ -967,7 +967,7 @@
 "ER" = (
 /obj/item/ammo_casing/c45{
 	caliber = null;
-	desc = "A .45 bullet casing. This one is spent.";
+	desc = "Стреляная гильза от патрона калибра .45.";
 	name = "spent bullet casing"
 	},
 /turf/open/floor/plasteel,
@@ -1036,7 +1036,7 @@
 	},
 /obj/structure/alien/weeds/creature,
 /mob/living/simple_animal/hostile/netherworld{
-	desc = "Awh its so sm-OH GOD WHAT THE FUCK.";
+	desc = "Ой, оно такое ма-О БОЖЕ, КАКОГО ХРЕНА.";
 	health = 25;
 	maxHealth = 25;
 	name = "hatchling";
@@ -1168,7 +1168,7 @@
 "Lh" = (
 /obj/structure/alien/weeds/creature,
 /mob/living/simple_animal/hostile/netherworld{
-	desc = "Awh its so sm-OH GOD WHAT THE FUCK.";
+	desc = "Ой, оно такое ма-О БОЖЕ, КАКОГО ХРЕНА.";
 	health = 25;
 	maxHealth = 25;
 	name = "hatchling";
@@ -1591,7 +1591,7 @@
 "Vz" = (
 /obj/item/ammo_casing/c45{
 	caliber = null;
-	desc = "A .45 bullet casing. This one is spent.";
+	desc = "Стреляная гильза от патрона калибра .45.";
 	name = "spent bullet casing"
 	},
 /obj/structure/alien/weeds/creature,
@@ -1708,7 +1708,7 @@
 "Zu" = (
 /obj/structure/door_assembly/door_assembly_mai{
 	density = 0;
-	desc = "A pried-open airlock. Scratch marks mark the sidings of the door.";
+	desc = "Вскрытый шлюз. По бокам двери видны царапины.";
 	name = "pried-open airlock"
 	},
 /obj/effect/decal/cleanable/blood/old{

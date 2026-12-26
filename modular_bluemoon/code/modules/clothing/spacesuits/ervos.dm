@@ -1,6 +1,6 @@
 /obj/item/clothing/head/helmet/space/ervos
 	name = "ERVOS helmet"
-	desc = "Emergency Rescue VOid Suit helmet"
+	desc = "Шлем аварийно-спасательного скафандра."
 	icon_state = "ervos"
 	item_state = "ervos_head"
 	flags_inv = HIDEHAIR // нацепил аквариум на голову и довольный
@@ -14,7 +14,7 @@
 
 /obj/item/clothing/suit/space/ervos
 	name = "ERVOS"
-	desc = "Emergency Rescue VOid Suit"
+	desc = "Аварийно-спасательный скафандр."
 	icon_state = "ervos"
 	item_state = "ervos"
 	repairable_by = /obj/item/stack/sticky_tape

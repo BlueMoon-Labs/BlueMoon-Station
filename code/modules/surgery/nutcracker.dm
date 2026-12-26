@@ -1,6 +1,6 @@
 /obj/item/nutcracker
 	name = "nutcracker"
-	desc = "It seems quite oversized. You could probably even crush a watermelon with it."
+	desc = "Кажется, что он довольно большой. Вероятно, с его помощью можно даже раздавить арбуз."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "nutcracker"
 	force = 10

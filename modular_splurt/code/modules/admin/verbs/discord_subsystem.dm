@@ -1,7 +1,7 @@
 /client/proc/discordnulls()
 	set category = "Debug.3) Fixing"
 	set name = "Delete Discord Nulls"
-	set desc = "Delete rows in the database where discord_id is NULL."
+	set desc = "Удалите строки в базе данных, где discord_id имеет значение NULL."
 	if(!SSdiscord)
 		return
 	SSdiscord.delete_nulls()

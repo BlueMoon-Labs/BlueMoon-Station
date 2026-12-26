@@ -366,8 +366,8 @@
 			которая более стабильна и позволяет гораздо быстрее надевать костюмы MOD. \
 			Имеет совершенно новый механизм генерации энергии для питания себя и предоставления носителю возможности \
 			двигаться быстрее.\
-			However, it can still be dangerous if used carelessly, and fast movement, moisture, and strong impacts \
-			can throw the module off balance, leading to a tragic outcome for the wearer.\n\nUse a screwdriver to repair damaged springs."
+			Однако неосторожное использование всё ещё опасно: быстрые движения, влага и сильные удары \
+			могут нарушить работу модуля и привести к трагическим последствиям для владельца.\n\nДля ремонта повреждённых пружин используйте отвёртку."
 	icon_state = "springlock_improved"
 	springlock_integrity = SPRINGLOCK_INTEGRITY_FULL
 	speed_bootup_bonus = 5

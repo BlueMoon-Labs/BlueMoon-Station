@@ -8,7 +8,7 @@
  */
 
 /turf/open/floor/wood
-	desc = "Stylish dark wood."
+	desc = "Стильное темное дерево."
 	icon_state = "wood"
 	floor_tile = /obj/item/stack/tile/wood
 	custom_materials = list(/datum/material/wood = MINERAL_MATERIAL_AMOUNT * 0.25)
@@ -76,19 +76,19 @@
 	initial_gas_mix = AIRLESS_ATMOS
 
 /turf/open/floor/wood/wood_large
-	desc = "Stylish dark wood."
+	desc = "Стильное темное дерево."
 	icon_state = "large_wood"
 	floor_tile = /obj/item/stack/tile/wood/wood_large
 	broken_states = list("large_wood-broken", "large_wood-broken2", "large_wood-broken3")
 
 /turf/open/floor/wood/wood_tiled
-	desc = "Stylish dark wood."
+	desc = "Стильное темное дерево."
 	icon_state = "wood_tile"
 	floor_tile = /obj/item/stack/tile/wood/wood_tiled
 	broken_states = list("wood_tile-broken", "wood_tile-broken2", "wood_tile-broken3")
 
 /turf/open/floor/wood/wood_diagonal
-	desc = "Stylish dark wood."
+	desc = "Стильное темное дерево."
 	icon_state = "diagonal_wood"
 	floor_tile = /obj/item/stack/tile/wood/wood_diagonal
 	broken_states = list("diagonal_wood-broken", "diagonal_wood-broken2", "diagonal_wood-broken3")
@@ -98,60 +98,60 @@
 	floor_tile = /obj/item/stack/tile/wood/wood_parquet
 
 /turf/open/floor/wood/wood_1
-	desc = "Stylish dark wood."
+	desc = "Стильное темное дерево."
 	icon_state = "wood_1"
 
 /turf/open/floor/wood/wood_2
-	desc = "Stylish dark wood."
+	desc = "Стильное темное дерево."
 	icon_state = "wood_2"
 
 /turf/open/floor/wood/wood_3
-	desc = "Stylish dark wood."
+	desc = "Стильное темное дерево."
 	icon_state = "wood_3"
 
 /turf/open/floor/wood/wood_4
-	desc = "Stylish dark wood."
+	desc = "Стильное темное дерево."
 	icon_state = "wood_4"
 
 /turf/open/floor/wood/wood_5
-	desc = "Stylish dark wood."
+	desc = "Стильное темное дерево."
 	icon_state = "wood_5"
 
 /turf/open/floor/wood/wood_6
-	desc = "Stylish dark wood."
+	desc = "Стильное темное дерево."
 	icon_state = "wood_6"
 
 /turf/open/floor/wood/wood_7
-	desc = "Stylish dark wood."
+	desc = "Стильное темное дерево."
 	icon_state = "wood_7"
 
 /turf/open/floor/wood/wood_8
-	desc = "Stylish dark wood."
+	desc = "Стильное темное дерево."
 	icon_state = "wood_8"
 
 /turf/open/floor/wood/wood_9
-	desc = "Stylish dark wood."
+	desc = "Стильное темное дерево."
 	icon_state = "wood_9"
 
 /turf/open/floor/wood/wood_10
-	desc = "Stylish dark wood."
+	desc = "Стильное темное дерево."
 	icon_state = "wood_10"
 
 /turf/open/floor/wood/wood_11
-	desc = "Stylish dark wood."
+	desc = "Стильное темное дерево."
 	icon_state = "wood_11"
 
 /turf/open/floor/wood/wood_12
-	desc = "Stylish dark wood."
+	desc = "Стильное темное дерево."
 	icon_state = "wood_12"
 
 /turf/open/floor/wood/wood_13
-	desc = "Stylish dark wood."
+	desc = "Стильное темное дерево."
 	icon_state = "wood_13"
 
 /turf/open/floor/grass
 	name = "grass patch"
-	desc = "You can't tell if this is real grass or just cheap plastic imitation."
+	desc = "Вы не можете сказать, настоящая ли это трава или просто дешевая пластиковая имитация."
 	icon_state = "grass3"
 	floor_tile = /obj/item/stack/tile/grass
 	broken_states = list("sand")
@@ -181,7 +181,7 @@
 
 /turf/open/floor/grass/fairy //like grass but fae-er
 	name = "fairygrass patch"
-	desc = "Something about this grass makes you want to frolic. Or get high."
+	desc = "Что-то в этой траве вызывает желание порезвиться. Или получить кайф."
 	icon_state = "fairygrass"
 	floor_tile = /obj/item/stack/tile/fairygrass
 	light_range = 2
@@ -233,7 +233,7 @@
 	gender = PLURAL
 	name = "snow"
 	icon = 'icons/turf/snow.dmi'
-	desc = "Looks cold."
+	desc = "Выглядит холодно."
 	icon_state = "snow"
 	ore_type = /obj/item/stack/sheet/mineral/snow
 	planetary_atmos = TRUE
@@ -272,7 +272,7 @@
 
 /turf/open/floor/grass/fakebasalt //Heart is not a real planeteer power
 	name = "aesthetic volcanic flooring"
-	desc = "Safely recreated turf for your hellplanet-scaping."
+	desc = "Безопасно воссозданный газон для вашего ландшафта адской планеты."
 	icon = 'icons/turf/floors.dmi'
 	icon_state = "basalt"
 	floor_tile = /obj/item/stack/tile/basalt
@@ -293,7 +293,7 @@
 
 /turf/open/floor/carpet
 	name = "carpet"
-	desc = "Soft velvet carpeting. Feels good between your toes."
+	desc = "Мягкий бархатный ковёр. Приятно щекочет пальцы ног."
 	icon = 'icons/turf/floors/carpet.dmi'
 	icon_state = "carpet"
 	floor_tile = /obj/item/stack/tile/carpet
@@ -430,7 +430,7 @@
 
 /turf/open/floor/eighties
 	name = "retro floor"
-	desc = "This one takes you back."
+	desc = "Навевает воспоминания о былом."
 	icon_state = "eighties"
 	floor_tile = /obj/item/stack/tile/eighties
 
@@ -454,7 +454,7 @@
 
 
 /turf/open/floor/fakepit
-	desc = "A clever illusion designed to look like a bottomless pit."
+	desc = "Умная иллюзия, созданная так, чтобы выглядеть как бездонная яма."
 	smooth = SMOOTH_TRUE | SMOOTH_BORDER | SMOOTH_MORE
 	canSmoothWith = list(/turf/open/floor/fakepit)
 	icon = 'icons/turf/floors/Chasms.dmi'
@@ -487,21 +487,21 @@
 
 /turf/open/floor/eighties
 	name = "retro floor"
-	desc = "This one takes you back."
+	desc = "Навевает воспоминания о былом."
 	icon_state = "eighties"
 	broken_states = list("eighties_damaged")
 	floor_tile = /obj/item/stack/tile/eighties
 
 /turf/open/floor/eighties/red
 	name = "red retro floor"
-	desc = "Totally RED-ICAL!"
+	desc = "Совершенно КРАСНЫЙ!"
 	icon_state = "eightiesred"
 	floor_tile = /obj/item/stack/tile/eighties/red
 
 /obj/item/stack/tile/eighties
 	name = "retro tile"
 	singular_name = "retro floor tile"
-	desc = "A stack of floor tiles that remind you of an age of funk. Use in your hand to pick between a black or red pattern."
+	desc = "Стопка напольной плитки, напоминающая эпоху фанка. Используйте в руке, чтобы выбрать между черным или красным узором."
 	icon_state = "tile_eighties"
 	turf_type = /turf/open/floor/eighties
 	tile_reskin_types = list(
@@ -515,14 +515,14 @@
 /obj/item/stack/tile/eighties/red
 	name = "red retro tile"
 	singular_name = "red retro floor tile"
-	desc = "A stack of REDICAL floor tiles! Use in your hand to pick between a black or red pattern!" //i am so sorry
+	desc = "Стопка напольной плитки REDICAL! Используйте в руке, чтобы выбрать между черным или красным узором!" //i am so sorry
 	icon_state = "tile_eightiesred"
 	turf_type = /turf/open/floor/eighties/red
 
 /turf/open/floor/wax
 	name = "wax"
 	icon_state = "honeyfloor"
-	desc = "Hard wax. Makes you feel like part of a hive."
+	desc = "Твердый воск. Заставляет вас чувствовать себя частью улья."
 	floor_tile = /obj/item/stack/tile/mineral/wax
 	footstep = FOOTSTEP_WOOD
 	barefootstep = FOOTSTEP_WOOD_BAREFOOT

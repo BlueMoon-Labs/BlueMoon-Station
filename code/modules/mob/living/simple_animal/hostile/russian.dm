@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/russian
 	name = "Russian"
-	desc = "For the Motherland!"
+	desc = "За Родину!"
 	icon = 'icons/mob/simple_human.dmi'
 	icon_state = "russianmelee"
 	icon_living = "russianmelee"

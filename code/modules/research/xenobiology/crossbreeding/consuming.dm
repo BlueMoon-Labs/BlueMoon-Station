@@ -5,7 +5,7 @@ Consuming extracts:
 */
 /obj/item/slimecross/consuming
 	name = "consuming extract"
-	desc = "It hungers... for <i>more</i>." //My slimecross has finally decided to eat... my buffet!
+	desc = "Он голоден... и хочет <i>ещё</i>." //My slimecross has finally decided to eat... my buffet!
 	icon_state = "consuming"
 	effect = "consuming"
 	var/nutriment_eaten = 0
@@ -68,7 +68,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie //While this technically acts like food, it's so removed from it that I made it its' own type.
 	name = "error cookie"
-	desc = "A weird slime cookie. You shouldn't see this."
+	desc = "Странное печенье из слизи. Вы не должны этого видеть."
 	icon = 'icons/obj/food/slimecookies.dmi'
 	var/taste = "error"
 	var/nutrition = 5
@@ -108,7 +108,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/grey
 	name = "slime cookie"
-	desc = "A grey-ish transparent cookie. Nutritious, probably."
+	desc = "Сероватое прозрачное печенье. Наверное, питательное."
 	icon_state = "grey"
 	taste = "goo"
 	nutrition = 15
@@ -119,7 +119,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/orange
 	name = "fiery cookie"
-	desc = "A orange cookie with a fiery pattern. Feels warm."
+	desc = "Оранжевое печенье с огненным узором. Тёплое на ощупь."
 	icon_state = "orange"
 	taste = "cinnamon and burning"
 
@@ -132,7 +132,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/purple
 	name = "health cookie"
-	desc = "A purple cookie with a cross pattern. Soothing."
+	desc = "Фиолетовое печенье с крестообразным узором. Успокаивает."
 	icon_state = "purple"
 	taste = "fruit jam and cough medicine"
 
@@ -150,7 +150,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/blue
 	name = "water cookie"
-	desc = "A transparent blue cookie. Constantly dripping wet."
+	desc = "Прозрачное синее печенье. С него постоянно капает вода."
 	icon_state = "blue"
 	taste = "water"
 
@@ -163,7 +163,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/metal
 	name = "metallic cookie"
-	desc = "A shiny grey cookie. Hard to the touch."
+	desc = "Блестящее серое печенье. Твёрдое на ощупь."
 	icon_state = "metal"
 	taste = "copper"
 
@@ -176,7 +176,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/yellow
 	name = "sparking cookie"
-	desc = "A yellow cookie with a lightning pattern. Has a rubbery texture."
+	desc = "Желтое печенье с узором в виде молний. Имеет резиновую текстуру."
 	icon_state = "yellow"
 	taste = "lemon cake and rubber gloves"
 
@@ -189,7 +189,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/darkpurple
 	name = "toxic cookie"
-	desc = "A dark purple cookie, stinking of plasma."
+	desc = "Темно-фиолетовое печенье, пахнущее плазмой."
 	icon_state = "darkpurple"
 	taste = "slime jelly and toxins"
 
@@ -202,7 +202,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/darkblue
 	name = "frosty cookie"
-	desc = "A dark blue cookie with a snowflake pattern. Feels cold."
+	desc = "Тёмно-синее печенье с узором в виде снежинок. Холодное на ощупь."
 	icon_state = "darkblue"
 	taste = "mint and bitter cold"
 
@@ -216,7 +216,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/silver
 	name = "waybread cookie"
-	desc = "A warm, crispy cookie, sparkling silver in the light. Smells wonderful."
+	desc = "Теплое, хрустящее печенье, сверкающее серебром на свету. Пахнет чудесно."
 	icon_state = "silver"
 	taste = "masterful elven baking"
 	nutrition = 0 //We don't want normal nutriment
@@ -230,7 +230,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/bluespace
 	name = "space cookie"
-	desc = "A white cookie with green icing. Surprisingly hard to hold."
+	desc = "Белое печенье с зелёной глазурью. Его на удивление трудно удержать в руках."
 	icon_state = "bluespace"
 	taste = "sugar and starlight"
 
@@ -257,7 +257,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/sepia
 	name = "time cookie"
-	desc = "A light brown cookie with a clock pattern. Takes some time to chew."
+	desc = "Светло-коричневое печенье с узором в виде часов. Придётся потратить время, чтобы его разжевать."
 	icon_state = "sepia"
 	taste = "brown sugar and a metronome"
 
@@ -271,7 +271,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/cerulean
 	name = "duplicookie"
-	desc = "A cerulean cookie with strange proportions. It feels like it could break apart easily."
+	desc = "Лазурное печенье странных пропорций. Кажется, оно легко раскрошится."
 	icon_state = "cerulean"
 	taste = "a sugar cookie"
 
@@ -287,7 +287,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/pyrite
 	name = "color cookie"
-	desc = "A yellow cookie with rainbow-colored icing. Reflects the light strangely."
+	desc = "Желтое печенье с радужной глазурью. Странно отражает свет."
 	icon_state = "pyrite"
 	taste = "vanilla and " //Randomly selected color dye.
 	var/colour = "#FFFFFF"
@@ -328,7 +328,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/red
 	name = "blood cookie"
-	desc = "A red cookie, oozing a thick red fluid. Vampires might enjoy it."
+	desc = "Красное печенье, из которого сочится густая красная жидкость. Вампирам это может понравиться."
 	icon_state = "red"
 	taste = "red velvet and iron"
 
@@ -345,7 +345,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/green
 	name = "gross cookie"
-	desc = "A disgusting green cookie, seeping with pus. You kind of feel ill just looking at it."
+	desc = "Отвратительное зелёное печенье, сочащееся гноем. От одного его вида становится дурно."
 	icon_state = "green"
 	taste = "the contents of your stomach"
 
@@ -361,7 +361,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/pink
 	name = "love cookie"
-	desc = "A pink cookie with an icing heart. D'aww."
+	desc = "Розовое печенье с сердечком из глазури. Какая прелесть."
 	icon_state = "pink"
 	taste = "love and hugs"
 
@@ -374,7 +374,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/gold
 	name = "gilded cookie"
-	desc = "A buttery golden cookie, closer to a bread than anything. May good fortune find you."
+	desc = "Масляное золотое печенье, больше всего похожее на хлеб. Пусть удача найдет тебя."
 	icon_state = "gold"
 	taste = "sweet cornbread and wealth"
 
@@ -392,7 +392,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/oil
 	name = "tar cookie"
-	desc = "An oily black cookie, which sticks to your hands. Smells like chocolate."
+	desc = "Маслянистое черное печенье, прилипающее к рукам. Пахнет шоколадом."
 	icon_state = "oil"
 	taste = "rich molten chocolate and tar"
 
@@ -405,7 +405,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/black
 	name = "spooky cookie"
-	desc = "A pitch black cookie with an icing ghost on the front. Spooky!"
+	desc = "Угольно-чёрное печенье с призраком из глазури на лицевой стороне. Жутко!"
 	icon_state = "black"
 	taste = "ghosts and stuff"
 
@@ -418,7 +418,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/lightpink
 	name = "peace cookie"
-	desc = "A light pink cookie with a peace symbol in the icing. Lovely!"
+	desc = "Светло-розовое печенье с символом мира из глазури. Прелесть!"
 	icon_state = "lightpink"
 	taste = "strawberry icing and P.L.U.R" //Literal candy raver.
 
@@ -431,7 +431,7 @@ Consuming extracts:
 
 /obj/item/slime_cookie/adamantine
 	name = "crystal cookie"
-	desc = "A translucent rock candy in the shape of a cookie. Surprisingly chewy."
+	desc = "Полупрозрачный леденец в форме печенья. На удивление тягучий."
 	icon_state = "adamantine"
 	taste = "crystalline sugar and metal"
 
@@ -445,6 +445,6 @@ Consuming extracts:
 	var/cookie_type = pick(subtypesof(/obj/item/slime_cookie))
 	var/obj/item/slime_cookie/S = new cookie_type(get_turf(src))
 	S.name = "rainbow cookie"
-	S.desc = "A beautiful rainbow cookie, constantly shifting colors in the light."
+	S.desc = "Красивое радужное печенье, постоянно меняющее цвет на свету."
 	S.icon_state = "rainbow"
 	return S

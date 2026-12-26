@@ -15,7 +15,7 @@
 //Survival Capsule
 /obj/item/survivalcapsule
 	name = "bluespace shelter capsule"
-	desc = "An emergency shelter stored within a pocket of bluespace."
+	desc = "Аварийное убежище, хранящееся в кармане блюспейса."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "capsule"
 	w_class = WEIGHT_CLASS_TINY
@@ -76,34 +76,34 @@
 
 /obj/item/survivalcapsule/luxury
 	name = "luxury bluespace shelter capsule"
-	desc = "An exorbitantly expensive luxury suite stored within a pocket of bluespace."
+	desc = "Непомерно дорогой роскошный люкс, хранящийся в кармане блюспейса."
 	icon_state = "capsule-lux"
 	template_id = "shelter_beta"
 
 /obj/item/survivalcapsule/luxury/elitebar
 	name = "luxury elite bar capsule"
-	desc = "A luxury bar in a capsule. Bartender required and not included."
+	desc = "Роскошный бар в капсуле. Требуется бармен (не входит в стоимость)."
 	template_id = "shelter_charlie"
 
 /obj/item/survivalcapsule/luxury/empty
 	name = "large empty capsule"
-	desc = "An extremly large capsule which requires power. Useful for projects all over."
+	desc = "Чрезвычайно большая капсула, требующая электропитания. Пригодится для самых разных проектов."
 	template_id = "shelter_delta"
 
 /obj/item/survivalcapsule/luxury/penthouse
 	name = "penthouse bluespace shelter capsule"
-	desc = "The absolute pinnacle of luxury in terms of survival capsules. While exuberantly expensive it has everything needed to survive in luxury."
+	desc = "Абсолютная вершина роскоши среди капсул выживания. Несмотря на чрезмерную дороговизну, здесь есть все необходимое, чтобы выжить в роскоши."
 	template_id = "shelter_epsilon"
 /obj/item/survivalcapsule/luxury/garden
 	name = "garden & kitchen bluespace shelter capsule"
-	desc = "Everything someone needs to make a home cooked meal while surviving the depths of hell... or space."
+	desc = "Все, что нужно, чтобы приготовить домашнюю еду, выживая в глубинах ада... или космосе."
 	template_id = "shelter_zeta"
 
 // RBMK reactor beacon so people can create the engine
 
 /obj/item/survivalcapsule/reactor // the not-so-survival capsule
 	name = "RMBK Reactor Beacon"
-	desc = "A special bluespace beacon designed to implement a reactor into the hull of the ship or station that it is activated on."
+	desc = "Специальный блюспейс-маяк, предназначенный для внедрения реактора в корпус корабля или станции, на которой он активируется."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "beacon"
 	template_id = "reactor"
@@ -189,7 +189,7 @@
 //NanoMed
 /obj/machinery/vending/wallmed/survival_pod
 	name = "survival pod medical supply"
-	desc = "Wall-mounted Medical Equipment dispenser. This one seems just a tiny bit smaller."
+	desc = "Диспенсер для медицинского оборудования настенный. Этот кажется чуть-чуть меньше."
 	refill_canister = null
 	onstation = FALSE
 
@@ -228,7 +228,7 @@
 //Survival Storage Unit
 /obj/machinery/smartfridge/survival_pod
 	name = "survival pod storage"
-	desc = "A heated storage unit."
+	desc = "Шкаф для хранения с подогревом."
 	icon_state = "donkvendor"
 	icon = 'icons/obj/lavaland/donkvendor.dmi'
 	light_range = 5
@@ -262,7 +262,7 @@
 
 /obj/machinery/smartfridge/survival_pod/empty
 	name = "dusty survival pod storage"
-	desc = "A heated storage unit. This one's seen better days."
+	desc = "Шкаф для хранения с подогревом. Он знавал лучшие времена."
 	empty = TRUE
 
 //Fans
@@ -270,7 +270,7 @@
 	icon = 'icons/obj/lavaland/survival_pod.dmi'
 	icon_state = "fans"
 	name = "environmental regulation system"
-	desc = "A large machine releasing a constant gust of air."
+	desc = "Большая машина, выпускающая постоянный поток воздуха."
 	anchored = TRUE
 	density = TRUE
 	var/buildstacktype = /obj/item/stack/sheet/metal
@@ -345,14 +345,14 @@
 //Signs
 /obj/structure/sign/mining
 	name = "nanotrasen mining corps sign"
-	desc = "A sign of relief for weary miners, and a warning for would-be competitors to Nanotrasen's mining claims."
+	desc = "Знак, дарящий облегчение уставшим шахтёрам и предостерегающий тех, кто намерен оспорить права НаноТрейзен на месторождения."
 	icon = 'icons/turf/walls/survival_pod_walls.dmi'
 	icon_state = "ntpod"
 	buildable_sign = FALSE
 
 /obj/structure/sign/mining/survival
 	name = "shelter sign"
-	desc = "A high-visibility sign designating a safe shelter."
+	desc = "Яркий знак, обозначающий безопасное убежище."
 	icon = 'icons/turf/walls/survival_pod_walls.dmi'
 	icon_state = "survival"
 

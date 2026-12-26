@@ -480,7 +480,7 @@
 
 /obj/item/storage/box/drinkingglasses/midnight
 	name = "Midnight Drinking Box"
-	desc = "A box containing two glasses of each of the three midnight drinks."
+	desc = "Коробка, содержащая по два стакана каждого из трёх полуночных напитков."
 
 /obj/item/storage/box/drinkingglasses/midnight/PopulateContents()
 	new /obj/item/reagent_containers/food/drinks/drinkingglass/filled/midnight_joy(src)

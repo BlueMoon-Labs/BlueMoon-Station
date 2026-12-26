@@ -1,7 +1,7 @@
 /turf/open/chasm/cloud
 	name = "clouds"
 	gender = PLURAL
-	desc = "Clouds as far as the eye can see... Watch your step."
+	desc = "Облака, насколько хватает глаз... Следи за своим шагом."
 	icon = 'modular_splurt/icons/turf/space.dmi'
 	icon_state = "clouds"
 	plane = PLANE_SPACE

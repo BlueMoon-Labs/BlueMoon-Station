@@ -17,7 +17,7 @@
 /obj/item/kitchen/fork
 	armor_type = /datum/armor/none
 	name = "fork"
-	desc = "Pointy."
+	desc = "Остроконечный."
 	icon_state = "fork"
 	force = 4
 	w_class = WEIGHT_CLASS_TINY
@@ -57,7 +57,7 @@
 
 /obj/item/kitchen/fork/throwing
 	name = "throwing fork"
-	desc = "A fork, sharpened to perfection, making it a great weapon for throwing."
+	desc = "Вилка, идеально заточенная, что делает ее отличным оружием для метания."
 	throwforce = 15
 	throw_speed = 4
 	throw_range = 6
@@ -67,7 +67,7 @@
 /obj/item/kitchen/spoon
 	armor_type = /datum/armor/none
 	name = "spoon"
-	desc = "Just be careful your food doesn't melt the spoon first."
+	desc = "Только будьте осторожны, чтобы еда не расплавила ложку раньше."
 	icon_state = "spoon"
 	w_class = WEIGHT_CLASS_TINY
 	flags_1 = CONDUCT_1
@@ -83,7 +83,7 @@
 /obj/item/kitchen/knife
 	name = "kitchen knife"
 	icon_state = "knife"
-	desc = "A general purpose Chef's Knife made by SpaceCook Incorporated. Guaranteed to stay sharp for years to come."
+	desc = "Поварской нож общего назначения производства SpaceCook Incorporated. Гарантированно останется острым на долгие годы."
 	flags_1 = CONDUCT_1
 	force = 10
 	w_class = WEIGHT_CLASS_SMALL
@@ -120,7 +120,7 @@
 /obj/item/kitchen/efink
 	name = "E-Fink"
 	icon_state = "efink"
-	desc = "The E-Fink is a product by Mending Solutions Inc. Unfortunately it can only mend sliced meat, fruits and dough back to their original state. Unbutchering is not possible."
+	desc = "E-Fink — продукт компании Mending Solutions Inc. К сожалению, он может восстанавливать до исходного состояния лишь нарезанное мясо, фрукты и тесто. Обратить разделку туши вспять невозможно."
 	flags_1 = CONDUCT_1
 	force = 10
 	w_class = WEIGHT_CLASS_SMALL
@@ -155,7 +155,7 @@
 
 /obj/item/kitchen/knife/ritual
 	name = "ritual knife"
-	desc = "The unearthly energies that once powered this blade are now dormant."
+	desc = "Неземные энергии, которые когда-то питали этот клинок, теперь дремлют."
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "render"
 	item_state = "knife"
@@ -165,7 +165,7 @@
 
 /obj/item/kitchen/knife/bloodletter
 	name = "bloodletter"
-	desc = "An occult looking dagger that is cold to the touch. Somehow, the flawless orb on the pommel is made entirely of liquid blood."
+	desc = "Кинжал оккультного вида, холодный на ощупь. Каким-то образом безупречный шар на навершии целиком сделан из жидкой крови."
 	icon = 'icons/obj/ice_moon/artifacts.dmi'
 	icon_state = "bloodletter"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -188,7 +188,7 @@
 /obj/item/kitchen/knife/butcher
 	name = "butcher's cleaver"
 	icon_state = "butch"
-	desc = "A huge thing used for chopping and chopping up meat. This includes clowns and clown by-products."
+	desc = "Огромная штуковина для рубки и разделки мяса. В том числе клоунов и продуктов их переработки."
 	flags_1 = CONDUCT_1
 	force = 15
 	throwforce = 10
@@ -203,7 +203,7 @@
 	name = "combat knife"
 	icon_state = "buckknife"
 	item_state = "knife"
-	desc = "A military combat utility survival knife."
+	desc = "Универсальный боевой нож выживания."
 	embedding = list("pain_mult" = 4, "embed_chance" = 65, "fall_chance" = 10, "ignore_throwspeed_threshold" = TRUE)
 	force = 20
 	throwforce = 16
@@ -217,7 +217,7 @@
 	name = "survival knife"
 	icon_state = "survivalknife"
 	item_state = "knife"
-	desc = "A hunting grade survival knife."
+	desc = "Нож выживания охотничьего класса."
 	embedding = list("pain_mult" = 4, "embed_chance" = 35, "fall_chance" = 10)
 	force = 15
 	throwforce = 15
@@ -228,7 +228,7 @@
 /obj/item/kitchen/knife/combat/survival/knuckledagger
 	name = "survival dagger"
 	icon_state = "glaive-dagger"
-	desc = "An enhanced hunting grade survival dagger, with a bright light and a handguard that makes it better for efficient butchery."
+	desc = "Усовершенствованный охотничий кинжал для выживания с ярким фонарём и гардой, облегчающей разделку туш."
 	actions_types = list(/datum/action/item_action/toggle_light)
 	light_on = FALSE
 	var/brightness_on = 7
@@ -260,7 +260,7 @@
 	icon_state = "bone_knife0"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
-	desc = "A sharpened bone. The bare minimum in survival."
+	desc = "Заточенная кость. Самый минимум для выживания."
 	embedding = list("pain_mult" = 4, "embed_chance" = 35, "fall_chance" = 10)
 	force = 15
 	throwforce = 15
@@ -270,11 +270,11 @@
 	name = "dueling dagger"
 	item_state = "bone_ritual1"
 	icon_state = "bone_ritual1"
-	desc = "A dueling dagger of the Ashwalker tribe. For when words lose all meaning."
+	desc = "Дуэльный кинжал племени пеплоходцев. На случай, когда слова теряют всякий смысл."
 
 /obj/item/kitchen/knife/combat/bone/plastic
 	name = "plastic knife"
-	desc = "A plastic knife. Rather harmless to anything."
+	desc = "Пластиковый нож. Довольно безвреден для всего на свете."
 	force = 1
 	throwforce = 1
 	bayonet = FALSE
@@ -283,7 +283,7 @@
 	name = "cyborg knife"
 	icon = 'icons/obj/items_cyborg.dmi'
 	icon_state = "knife"
-	desc = "A cyborg-mounted plasteel knife. Extremely sharp and durable."
+	desc = "Встроенный пласталевый нож киборга. Чрезвычайно острый и прочный."
 
 /obj/item/kitchen/knife/shiv
 	name = "glass shiv"
@@ -292,7 +292,7 @@
 	item_state = "shiv"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
-	desc = "A makeshift glass shiv."
+	desc = "Самодельная стеклянная заточка."
 	force = 8
 	throwforce = 12//fuck git
 	attack_verb = list("shanked", "shivved")
@@ -304,7 +304,7 @@
 	icon_state = "carrotshiv"
 	item_state = "carrotshiv"
 	icon = 'icons/obj/kitchen.dmi'
-	desc = "Unlike other carrots, you should probably keep this far away from your eyes."
+	desc = "В отличие от другой моркови, вам, вероятно, следует держать ее подальше от глаз."
 	custom_materials = null
 
 /obj/item/kitchen/knife/shiv/plasma
@@ -312,7 +312,7 @@
 	name = "plasma shiv"
 	icon_state = "plasmashiv"
 	item_state = "plasmashiv"
-	desc = "A makeshift plasma glass shiv."
+	desc = "Самодельная заточка из плазменного стекла."
 	force = 9
 	throwforce = 13
 	custom_materials = list(/datum/material/glass=SHEET_MATERIAL_AMOUNT *4, /datum/material/plasma=SHEET_MATERIAL_AMOUNT * 2)
@@ -322,7 +322,7 @@
 	name = "titanium shiv"
 	icon_state = "titaniumshiv"
 	item_state = "titaniumshiv"
-	desc = "A makeshift titanium-infused glass shiv."
+	desc = "Самодельная заточка из стекла с добавлением титана."
 	throwforce = 14
 	throw_range = 7
 	wound_bonus = 7
@@ -333,7 +333,7 @@
 	name = "plastitanium shiv"
 	icon_state = "plastitaniumshiv"
 	item_state = "plastitaniumshiv"
-	desc = "A makeshift titanium-infused plasma glass shiv."
+	desc = "Самодельная заточка из плазменного стекла с добавлением титана."
 	force = 10
 	throwforce = 15
 	throw_speed = 4
@@ -348,7 +348,7 @@
 
 /obj/item/kitchen/rollingpin
 	name = "rolling pin"
-	desc = "Used to knock out the Bartender."
+	desc = "Используется, чтобы вырубить бармена."
 	icon_state = "rolling_pin"
 	force = 8
 	throwforce = 5
@@ -368,7 +368,7 @@
 
 /obj/item/kitchen/unrollingpin
 	name = "unrolling pin"
-	desc = "For when you accidentally flattened something."
+	desc = "На случай, если вы случайно что-то сплющили."
 	icon_state = "unrolling_pin"
 	force = 8
 	throwforce = 5
@@ -390,7 +390,7 @@
 
 /obj/item/kitchen/knife/scimitar
 	name = "scimitar knife"
-	desc = "A knife used to cleanly butcher. Its razor-sharp edge has been honed for butchering, but has been poorly maintained over the years."
+	desc = "Нож, используемый для чистой разделки мяса. Его острый как бритва край был заточен для разделки мяса, но на протяжении многих лет за ним плохо ухаживали."
 	attack_verb = list("cleaved", "slashed", "stabbed", "sliced", "torn", "ripped", "diced", "cut")
 
 /obj/item/kitchen/knife/scimitar/Initialize(mapload)

@@ -31,7 +31,7 @@
 /area/virtual_domain/safehouse)
 "E" = (
 /obj/machinery/abductor/pad{
-	desc = "A funky looking disc, built into the floor."
+	desc = "Причудливый диск, встроенный в пол."
 	},
 /turf/open/floor/plating/abductor,
 /area/virtual_domain/safehouse)

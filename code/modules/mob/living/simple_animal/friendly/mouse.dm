@@ -1,6 +1,6 @@
 /mob/living/simple_animal/mouse
 	name = "mouse"
-	desc = "It's a nasty, ugly, evil, disease-ridden rodent."
+	desc = "Это противный, уродливый, злой, больной грызун."
 	uses_custom_environment_handling = TRUE //свой handle_environment()
 	icon_state = "mouse_gray"
 	icon_living = "mouse_gray"
@@ -80,7 +80,7 @@
 			M.name = name
 			if(toast)
 				M.add_atom_colour("#3A3A3A", FIXED_COLOUR_PRIORITY)
-				M.desc = "It's toast."
+				M.desc = "Это тост."
 		qdel(src)
 	else
 		..(gibbed)
@@ -622,7 +622,7 @@ GLOBAL_VAR(tom_existed)
 //TOM IS ALIVE! SQUEEEEEEEE~K :)
 /mob/living/simple_animal/mouse/brown/Tom
 	name = "Tom"
-	desc = "Jerry the cat is not amused."
+	desc = "Кот Джерри не в восторге."
 	gold_core_spawnable = NO_SPAWN
 
 /mob/living/simple_animal/mouse/brown/Tom/Initialize(mapload)
@@ -631,7 +631,7 @@ GLOBAL_VAR(tom_existed)
 
 /obj/item/reagent_containers/food/snacks/deadmouse
 	name = "dead mouse"
-	desc = "It looks like somebody dropped the bass on it. A lizard's favorite meal."
+	desc = "Похоже, кто-то уронил на него бас. Любимая еда ящерицы."
 	icon = 'icons/mob/animal.dmi'
 	icon_state = "mouse_gray_dead"
 	// Без своих inhand-файлов труп брался по icon_state из food_lefthand.dmi, где нет

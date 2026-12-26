@@ -4,7 +4,7 @@
 
 /obj/structure/disposalpipe
 	name = "disposal pipe"
-	desc = "An underfloor disposal pipe."
+	desc = "Труба системы утилизации под полом."
 	icon = 'icons/obj/atmospherics/pipes/disposal.dmi'
 	anchored = TRUE
 	density = FALSE
@@ -301,7 +301,7 @@
 
 // a broken pipe
 /obj/structure/disposalpipe/broken
-	desc = "A broken piece of disposal pipe."
+	desc = "Сломанный участок трубы системы утилизации."
 	icon_state = "pipe-b"
 	initialize_dirs = DISP_DIR_NONE
 	// broken pipes always have dpdir=0 so they're not found as 'real' pipes

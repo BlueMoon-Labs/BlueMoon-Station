@@ -1,7 +1,7 @@
 //wrist items (now we do, ha ha!)
 /obj/item/clothing/wrists
 	name = "slap bracelet"
-	desc = "oh no."
+	desc = "о нет."
 	gender = PLURAL //change this if it is for a single wrist
 	w_class = WEIGHT_CLASS_SMALL
 	icon = 'modular_sand/icons/obj/clothing/wrist.dmi'

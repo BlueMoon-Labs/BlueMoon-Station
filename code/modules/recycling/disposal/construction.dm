@@ -3,7 +3,7 @@
 
 /obj/structure/disposalconstruct
 	name = "disposal pipe segment"
-	desc = "A huge pipe segment used for constructing disposal systems."
+	desc = "Огромный сегмент трубы, используемый для строительства систем утилизации."
 	icon = 'icons/obj/atmospherics/pipes/disposal.dmi'
 	icon_state = "conpipe"
 	anchored = FALSE

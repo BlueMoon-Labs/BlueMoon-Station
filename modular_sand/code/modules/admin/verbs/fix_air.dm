@@ -2,7 +2,7 @@
 /client/proc/fix_air(turf/open/T = null)
 	set name = "Fix Air"
 	set category = "Admin"
-	set desc = "Fixes air in specified radius."
+	set desc = "Восстанавливает атмосферу в указанном радиусе."
 	if(isnull(T))
 		if(!check_rights(R_ADMIN))
 			return

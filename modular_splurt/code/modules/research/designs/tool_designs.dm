@@ -11,7 +11,7 @@
 
 /datum/design/rld
 	name = "Rapid Light Device (RLD)"
-	desc = "A device used to rapidly provide lighting sources to an area. Reload with metal, plasteel, glass or compressed matter cartridges."
+	desc = "Устройство для быстрого размещения источников освещения. Пополняется металлом, пласталью, стеклом или картриджами со сжатой материей."
 	id = "rld"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 20000, /datum/material/glass = 10000, /datum/material/plastic = 2000, /datum/material/gold = 2000)

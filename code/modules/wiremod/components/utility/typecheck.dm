@@ -8,7 +8,7 @@
  */
 /obj/item/circuit_component/compare/typecheck
 	display_name = "Typecheck"
-	desc = "A component that checks the type of its input."
+	desc = "Компонент, который проверяет тип входных данных."
 
 	input_port_amount = 1
 	var/datum/port/input/option/typecheck_options

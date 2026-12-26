@@ -16,7 +16,7 @@
 
 /mob/living/simple_animal/hostile/asteroid/elite/drakeling
 	name = "Drakeling"
-	desc = "A small but still fearsome dragon."
+	desc = "Маленький, но все же грозный дракон."
 	icon = 'modular_sand/icons/mob/lavaland/lavaland_elites.dmi'
 	icon_state = "ash_whelp"
 	icon_living = "ash_whelp"

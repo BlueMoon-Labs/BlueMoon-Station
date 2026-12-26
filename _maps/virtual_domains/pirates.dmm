@@ -991,7 +991,7 @@
 	dir = 8
 	},
 /obj/item/reagent_containers/food/drinks/bottle/rum{
-	desc = "Rum with ghostly properties that can help the drinker enter the spirit realm. It has fermented under the sea of space for ages.";
+	desc = "Ром с призрачными свойствами, помогающий пьющему попасть в мир духов. Он веками бродил под космическим морем.";
 	name = "Ghost Pirate Rum";
 	pixel_x = -4;
 	pixel_y = 12

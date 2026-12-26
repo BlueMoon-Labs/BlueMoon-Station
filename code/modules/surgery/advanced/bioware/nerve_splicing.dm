@@ -32,7 +32,7 @@
 
 /datum/bioware/spliced_nerves
 	name = "Spliced Nerves"
-	desc = "Nerves are connected to each other multiple times, greatly reducing the impact of stunning effects."
+	desc = "Нервы соединены друг с другом несколько раз, что значительно снижает воздействие эффектов оглушения."
 	mod_type = BIOWARE_NERVES
 /datum/bioware/spliced_nerves/on_gain()
 	..()

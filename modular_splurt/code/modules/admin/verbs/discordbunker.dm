@@ -16,7 +16,7 @@
 /client/proc/adddiscordbypass(ckeytobypass = null) // Обход проверки Discord для указанного игрока.
 	set category = "Special Verbs"
 	set name = "Add Discord Bypass"
-	set desc = "Allows a given ckey to connect through the discord bunker for the round even if they haven't verified yet."
+	set desc = "Позволяет указанному ckey обходить Discord-бункер в течение раунда даже без прохождения верификации."
 	if(!check_rights(0))
 		return
 	var/datum/admins/action_holder = holder
@@ -43,7 +43,7 @@
 /client/proc/revokediscordbypass(ckeytobypass = null) // Отзыв разрешения обходить проверку Discord.
 	set category = "Special Verbs"
 	set name = "Revoke Discord Bypass"
-	set desc = "Revoke's a ckey's permission to bypass the discord bunker for a given round."
+	set desc = "Отзывает разрешение ckey на обход Discord-бункера в данном раунде."
 	if(!check_rights(0))
 		return
 	var/datum/admins/action_holder = holder

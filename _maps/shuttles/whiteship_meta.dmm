@@ -13,7 +13,7 @@
 /area/shuttle/abandoned/cargo)
 "ae" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/bot/white,
@@ -71,15 +71,15 @@
 /area/shuttle/abandoned/crew)
 "ak" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/components/unary/portables_connector/visible,
@@ -89,11 +89,11 @@
 /area/shuttle/abandoned/engine)
 "al" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/space_heater,
@@ -115,11 +115,11 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/button/door{
@@ -132,7 +132,7 @@
 /area/shuttle/abandoned/cargo)
 "ap" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/dark,
@@ -142,7 +142,7 @@
 	name = "food crate"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/item/reagent_containers/food/snacks/soylentgreen,
@@ -150,11 +150,11 @@
 /area/shuttle/abandoned/cargo)
 "ar" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/closet/crate{
@@ -175,11 +175,11 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/button/door{
@@ -195,7 +195,7 @@
 	pixel_x = -32
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/light/small/built{
@@ -205,14 +205,14 @@
 /area/shuttle/abandoned/crew)
 "au" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/airalarm/all_access{
 	pixel_y = 24
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/tile/neutral{
@@ -234,7 +234,7 @@
 /area/shuttle/abandoned/crew)
 "av" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/bed,
@@ -254,7 +254,7 @@
 	dir = 8
 	},
 /mob/living/simple_animal/hostile/construct/shade{
-	desc = "A bound spirit, cursed to this vessel by their betrayal.";
+	desc = "Пленённый дух, проклятый за своё предательство вечно оставаться на этом судне.";
 	name = "Technician Graham"
 	},
 /turf/open/floor/plasteel/dark,
@@ -264,7 +264,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/bed,
@@ -303,7 +303,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden,
@@ -312,7 +312,7 @@
 /area/shuttle/abandoned/engine)
 "aA" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /mob/living/simple_animal/hostile/construct/wraith/hostile,
@@ -321,7 +321,7 @@
 /area/shuttle/abandoned/engine)
 "aB" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/bot/yellow,
@@ -330,11 +330,11 @@
 /area/shuttle/abandoned/engine)
 "aC" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/bot/yellow,
@@ -344,11 +344,11 @@
 "aD" = (
 /obj/effect/turf_decal/bot/white,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/reagent_dispensers/fueltank,
@@ -367,7 +367,7 @@
 	pixel_y = -3
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/cult,
@@ -375,7 +375,7 @@
 "aF" = (
 /obj/effect/turf_decal/box/white/corners,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/dark,
@@ -383,15 +383,15 @@
 "aG" = (
 /obj/effect/turf_decal/bot/white,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/closet/firecloset/full{
@@ -411,17 +411,17 @@
 /area/shuttle/abandoned/cargo)
 "aH" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/suit_storage_unit/standard_unit,
 /obj/effect/turf_decal/delivery/white,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/cult,
@@ -432,7 +432,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/door/airlock/external{
@@ -442,7 +442,7 @@
 /area/shuttle/abandoned/crew)
 "aJ" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/door/airlock{
@@ -463,7 +463,7 @@
 /area/shuttle/abandoned/crew)
 "aK" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/door/airlock{
@@ -493,11 +493,11 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden{
@@ -508,7 +508,7 @@
 /area/shuttle/abandoned/engine)
 "aN" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden{
@@ -519,11 +519,11 @@
 /area/shuttle/abandoned/engine)
 "aO" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden{
@@ -533,7 +533,7 @@
 /area/shuttle/abandoned/engine)
 "aP" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable{
@@ -547,7 +547,7 @@
 /area/shuttle/abandoned/engine)
 "aQ" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/door/airlock/external{
@@ -561,7 +561,7 @@
 	icon_state = "4-8"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden{
@@ -571,7 +571,7 @@
 /area/shuttle/abandoned/engine)
 "aR" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable{
@@ -594,7 +594,7 @@
 /area/shuttle/abandoned/cargo)
 "aS" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden{
@@ -617,11 +617,11 @@
 /area/shuttle/abandoned/cargo)
 "aT" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden{
@@ -647,7 +647,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden{
@@ -661,7 +661,7 @@
 "aV" = (
 /obj/machinery/door/firedoor,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/fans/tiny,
@@ -681,11 +681,11 @@
 /area/shuttle/abandoned/crew)
 "aW" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/stripes/white{
@@ -704,7 +704,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/airalarm/all_access{
@@ -726,7 +726,7 @@
 /area/shuttle/abandoned/crew)
 "aY" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/stripes/white{
@@ -743,7 +743,7 @@
 "aZ" = (
 /obj/machinery/door/firedoor,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden{
@@ -772,14 +772,14 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/cult,
 /area/shuttle/abandoned/crew)
 "bb" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden,
@@ -796,14 +796,14 @@
 /area/shuttle/abandoned/crew)
 "bc" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/airalarm/all_access{
 	pixel_y = 24
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden{
@@ -822,7 +822,7 @@
 /area/shuttle/abandoned/crew)
 "bd" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden,
@@ -842,11 +842,11 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
@@ -862,7 +862,7 @@
 	pixel_x = 32
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/washing_machine,
@@ -870,15 +870,15 @@
 /area/shuttle/abandoned/crew)
 "bg" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/components/unary/tank/air{
@@ -889,7 +889,7 @@
 /area/shuttle/abandoned/engine)
 "bh" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/firealarm{
@@ -906,7 +906,7 @@
 /area/shuttle/abandoned/engine)
 "bi" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
@@ -922,14 +922,14 @@
 /area/shuttle/abandoned/engine)
 "bj" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden{
@@ -940,11 +940,11 @@
 "bk" = (
 /obj/effect/turf_decal/bot/white,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/rack,
@@ -956,18 +956,18 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/dark,
 /area/shuttle/abandoned/cargo)
 "bn" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
@@ -978,11 +978,11 @@
 "bp" = (
 /obj/effect/turf_decal/bot/white,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/rack,
@@ -995,7 +995,7 @@
 /area/shuttle/abandoned/cargo)
 "bq" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/bot/white,
@@ -1003,14 +1003,14 @@
 /obj/item/storage/belt/utility,
 /obj/item/radio/off,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/cult,
 /area/shuttle/abandoned/crew)
 "br" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden,
@@ -1021,13 +1021,13 @@
 /area/shuttle/abandoned/crew)
 "bs" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/bot/white,
 /obj/structure/closet/emcloset/anchored,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
@@ -1037,7 +1037,7 @@
 /area/shuttle/abandoned/crew)
 "bt" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/door/airlock/cult{
@@ -1051,15 +1051,15 @@
 /area/shuttle/abandoned/crew)
 "bv" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable,
@@ -1086,7 +1086,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/remains/human,
@@ -1101,7 +1101,7 @@
 /area/shuttle/abandoned/crew)
 "by" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable{
@@ -1118,7 +1118,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/firealarm{
@@ -1140,11 +1140,11 @@
 /area/shuttle/abandoned/cargo)
 "bA" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/dark,
@@ -1154,7 +1154,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/airalarm/all_access{
@@ -1169,7 +1169,7 @@
 "bE" = (
 /obj/machinery/door/firedoor,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden,
@@ -1183,7 +1183,7 @@
 /area/shuttle/abandoned/bar)
 "bF" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/light/small/built,
@@ -1196,7 +1196,7 @@
 /area/shuttle/abandoned/crew)
 "bG" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/sink{
@@ -1213,15 +1213,15 @@
 /area/shuttle/abandoned/crew)
 "bH" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/portable_atmospherics/canister/air,
@@ -1230,7 +1230,7 @@
 /area/shuttle/abandoned/engine)
 "bI" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable{
@@ -1254,7 +1254,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/rack,
@@ -1268,11 +1268,11 @@
 /area/shuttle/abandoned/engine)
 "bK" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/destructible/cult/pylon,
@@ -1283,17 +1283,17 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/table,
 /obj/machinery/microwave,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/sign/poster/contraband/random{
@@ -1307,7 +1307,7 @@
 /area/shuttle/abandoned/bar)
 "bN" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/table,
@@ -1323,7 +1323,7 @@
 	pixel_y = 2
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable{
@@ -1343,7 +1343,7 @@
 /area/shuttle/abandoned/bar)
 "bO" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden,
@@ -1364,12 +1364,12 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/vending/coffee,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/sign/poster/contraband/random{
@@ -1389,14 +1389,14 @@
 /area/shuttle/abandoned/bridge)
 "bS" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden,
@@ -1421,11 +1421,11 @@
 /area/shuttle/abandoned/engine)
 "bT" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/table,
@@ -1440,18 +1440,18 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/cult,
 /area/shuttle/abandoned/cargo)
 "bW" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /mob/living/simple_animal/hostile/construct/armored/hostile,
@@ -1460,7 +1460,7 @@
 "bX" = (
 /obj/effect/turf_decal/box/white/corners,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/cult,
@@ -1470,12 +1470,12 @@
 /area/shuttle/abandoned/bar)
 "bZ" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/chair,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/tile/bar,
@@ -1486,7 +1486,7 @@
 /area/shuttle/abandoned/bar)
 "ca" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/chair,
@@ -1498,7 +1498,7 @@
 /area/shuttle/abandoned/bar)
 "cb" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden{
@@ -1515,7 +1515,7 @@
 /area/shuttle/abandoned/bar)
 "cc" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/airalarm/all_access{
@@ -1523,7 +1523,7 @@
 	pixel_x = 24
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
@@ -1537,7 +1537,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/item/paper_bin{
@@ -1571,7 +1571,7 @@
 	pixel_y = 24
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/item/folder/blue{
@@ -1586,7 +1586,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/turretid{
@@ -1603,7 +1603,7 @@
 /area/shuttle/abandoned/bridge)
 "cg" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/computer/shuttle/white_ship/pod/recall{
@@ -1651,7 +1651,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable{
@@ -1664,7 +1664,7 @@
 /area/shuttle/abandoned/engine)
 "ck" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable{
@@ -1694,11 +1694,11 @@
 /area/shuttle/abandoned/engine)
 "cl" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
@@ -1709,14 +1709,14 @@
 /area/shuttle/abandoned/engine)
 "cm" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/cult,
 /area/shuttle/abandoned/cargo)
 "cn" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/table,
@@ -1729,7 +1729,7 @@
 	pixel_y = 4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/tile/bar,
@@ -1740,7 +1740,7 @@
 /area/shuttle/abandoned/bar)
 "co" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/table,
@@ -1756,7 +1756,7 @@
 /area/shuttle/abandoned/bar)
 "cp" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden{
@@ -1777,7 +1777,7 @@
 /area/shuttle/abandoned/bar)
 "cq" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden{
@@ -1792,7 +1792,7 @@
 "cr" = (
 /obj/machinery/door/firedoor,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden{
@@ -1808,7 +1808,7 @@
 /area/shuttle/abandoned/bridge)
 "cs" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden{
@@ -1821,14 +1821,14 @@
 /area/shuttle/abandoned/bridge)
 "ct" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
 	dir = 8
 	},
 /mob/living/simple_animal/hostile/construct/shade{
-	desc = "A bound spirit, unwilling to abandon their vessel.";
+	desc = "Привязанный к судну дух, не желающий его покидать.";
 	name = "Captain Willbond"
 	},
 /turf/open/floor/plasteel/cult,
@@ -1838,7 +1838,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/cult,
@@ -1848,7 +1848,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/tile/blue{
@@ -1861,14 +1861,14 @@
 /area/shuttle/abandoned/bridge)
 "cw" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden,
@@ -1893,7 +1893,7 @@
 /area/shuttle/abandoned/engine)
 "cx" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/table,
@@ -1910,11 +1910,11 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/constructshell,
@@ -1922,7 +1922,7 @@
 /area/shuttle/abandoned/cargo)
 "cz" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/chair{
@@ -1936,14 +1936,14 @@
 /area/shuttle/abandoned/bar)
 "cA" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/chair{
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/tile/bar,
@@ -1954,7 +1954,7 @@
 /area/shuttle/abandoned/bar)
 "cB" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden,
@@ -1969,7 +1969,7 @@
 /area/shuttle/abandoned/bar)
 "cC" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/firealarm{
@@ -1985,7 +1985,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/item/gps{
@@ -2010,7 +2010,7 @@
 	pixel_y = -24
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/cell_charger,
@@ -2028,7 +2028,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/button/door{
@@ -2055,7 +2055,7 @@
 	y_offset = -8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/tile/blue{
@@ -2069,11 +2069,11 @@
 /area/shuttle/abandoned/bridge)
 "cH" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/closet/emcloset/anchored,
@@ -2085,11 +2085,11 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/rack,
@@ -2110,7 +2110,7 @@
 /area/shuttle/abandoned/engine)
 "cJ" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/power/apc{
@@ -2128,7 +2128,7 @@
 "cK" = (
 /obj/structure/destructible/cult/pylon,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/cult,
@@ -2146,7 +2146,7 @@
 	pixel_y = 12
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/sign/poster/contraband/random{
@@ -2160,7 +2160,7 @@
 /area/shuttle/abandoned/bar)
 "cM" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/table,
@@ -2176,11 +2176,11 @@
 /area/shuttle/abandoned/bar)
 "cN" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden,
@@ -2198,16 +2198,16 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/vending/cigarette,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/sign/poster/contraband/random{
@@ -2220,11 +2220,11 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/airalarm/all_access{
@@ -2239,7 +2239,7 @@
 /area/shuttle/abandoned/cargo)
 "cQ" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/closet/crate/secure/weapon,
@@ -2251,7 +2251,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/cult,
@@ -2261,7 +2261,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/firealarm{
@@ -2273,11 +2273,11 @@
 "cT" = (
 /obj/machinery/door/firedoor,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden,
@@ -2291,7 +2291,7 @@
 /area/shuttle/abandoned/bar)
 "cU" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/airalarm/all_access{
@@ -2299,7 +2299,7 @@
 	pixel_x = -24
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/processor,
@@ -2308,7 +2308,7 @@
 /area/shuttle/abandoned/bar)
 "cV" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -2330,7 +2330,7 @@
 /area/shuttle/abandoned/bar)
 "cX" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/power/smes/engineering{
@@ -2340,11 +2340,11 @@
 	icon_state = "0-4"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/bot/yellow,
@@ -2352,7 +2352,7 @@
 /area/shuttle/abandoned/engine)
 "cY" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable{
@@ -2371,7 +2371,7 @@
 /area/shuttle/abandoned/engine)
 "cZ" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
@@ -2389,11 +2389,11 @@
 "da" = (
 /obj/effect/turf_decal/bot/white,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/rack,
@@ -2419,7 +2419,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable{
@@ -2430,18 +2430,18 @@
 "dc" = (
 /obj/effect/turf_decal/box/white/corners,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/dark,
 /area/shuttle/abandoned/cargo)
 "dd" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on,
@@ -2450,11 +2450,11 @@
 "df" = (
 /obj/effect/turf_decal/bot/white,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/rack,
@@ -2479,7 +2479,7 @@
 /area/shuttle/abandoned/cargo)
 "dg" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/bot/white,
@@ -2494,14 +2494,14 @@
 	pixel_y = -4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/dark,
 /area/shuttle/abandoned/bar)
 "dh" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden,
@@ -2522,13 +2522,13 @@
 /area/shuttle/abandoned/bar)
 "di" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/bot/white,
 /obj/structure/closet/emcloset/anchored,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on,
@@ -2536,18 +2536,18 @@
 /area/shuttle/abandoned/bar)
 "dj" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/cafeteria,
 /area/shuttle/abandoned/bar)
 "dk" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/light/small/built{
@@ -2562,7 +2562,7 @@
 /area/shuttle/abandoned/bar)
 "dm" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/hydroponics/constructable,
@@ -2570,7 +2570,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/tile/green,
@@ -2581,7 +2581,7 @@
 /area/shuttle/abandoned/bar)
 "dn" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/hydroponics/constructable,
@@ -2602,7 +2602,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable{
@@ -2619,14 +2619,14 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/cult,
 /area/shuttle/abandoned/cargo)
 "dr" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable{
@@ -2636,14 +2636,14 @@
 	icon_state = "2-8"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating,
 /area/shuttle/abandoned/engine)
 "ds" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable{
@@ -2659,7 +2659,7 @@
 /area/shuttle/abandoned/engine)
 "dt" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/fans/tiny,
@@ -2679,11 +2679,11 @@
 /area/shuttle/abandoned/engine)
 "du" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden{
@@ -2710,7 +2710,7 @@
 "dv" = (
 /obj/effect/turf_decal/arrows/white,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden,
@@ -2732,7 +2732,7 @@
 "dw" = (
 /obj/machinery/door/firedoor,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/fans/tiny,
@@ -2762,7 +2762,7 @@
 /area/shuttle/abandoned/bar)
 "dx" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/stripes/white{
@@ -2789,7 +2789,7 @@
 "dy" = (
 /obj/machinery/light/small/built,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/airalarm/all_access{
@@ -2797,7 +2797,7 @@
 	pixel_y = -24
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/stripes/white,
@@ -2819,7 +2819,7 @@
 /area/shuttle/abandoned/bar)
 "dz" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/stripes/white{
@@ -2841,7 +2841,7 @@
 "dA" = (
 /obj/machinery/door/firedoor,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/door/airlock/glass{
@@ -2864,7 +2864,7 @@
 /area/shuttle/abandoned/bar)
 "dB" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden{
@@ -2874,7 +2874,7 @@
 /area/shuttle/abandoned/bar)
 "dC" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden,
@@ -2883,7 +2883,7 @@
 "dD" = (
 /obj/machinery/door/firedoor,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/door/airlock/glass{
@@ -2896,7 +2896,7 @@
 /area/shuttle/abandoned/bar)
 "dE" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden{
@@ -2906,11 +2906,11 @@
 /area/shuttle/abandoned/bar)
 "dF" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
@@ -2923,18 +2923,18 @@
 /area/shuttle/abandoned/bar)
 "dG" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/sign/poster/contraband/random{
 	pixel_x = 32
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/tile/green{
@@ -2955,7 +2955,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable{
@@ -2966,7 +2966,7 @@
 /area/shuttle/abandoned/engine)
 "dI" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable{
@@ -2976,7 +2976,7 @@
 /area/shuttle/abandoned/engine)
 "dJ" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable,
@@ -2998,11 +2998,11 @@
 /area/shuttle/abandoned/engine)
 "dK" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/closet/crate,
@@ -3014,11 +3014,11 @@
 "dL" = (
 /obj/effect/turf_decal/bot/white,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/reagent_dispensers/watertank,
@@ -3039,11 +3039,11 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/closet/crate{
@@ -3055,7 +3055,7 @@
 "dN" = (
 /obj/effect/turf_decal/bot/white,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/tank_dispenser/oxygen,
@@ -3073,13 +3073,13 @@
 /area/shuttle/abandoned/cargo)
 "dO" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/suit_storage_unit/standard_unit,
 /obj/effect/turf_decal/delivery/white,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/dark,
@@ -3088,7 +3088,7 @@
 /obj/structure/fans/tiny,
 /obj/effect/mapping_helpers/airlock/cyclelink_helper,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/door/airlock/external{
@@ -3098,7 +3098,7 @@
 /area/shuttle/abandoned/bar)
 "dQ" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/table,
@@ -3118,7 +3118,7 @@
 /area/shuttle/abandoned/bar)
 "dR" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/sink{
@@ -3133,7 +3133,7 @@
 /area/shuttle/abandoned/bar)
 "dT" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/sink{
@@ -3146,7 +3146,7 @@
 /area/shuttle/abandoned/bar)
 "dU" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/tile/green,
@@ -3154,7 +3154,7 @@
 /area/shuttle/abandoned/bar)
 "dV" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/table,
@@ -3164,7 +3164,7 @@
 /obj/item/plant_analyzer,
 /obj/item/reagent_containers/glass/bucket,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/tile/green{
@@ -3177,7 +3177,7 @@
 /area/shuttle/abandoned/bar)
 "dW" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/power/port_gen/pacman{
@@ -3185,7 +3185,7 @@
 	},
 /obj/structure/cable,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/bot/yellow,
@@ -3193,11 +3193,11 @@
 /area/shuttle/abandoned/engine)
 "dX" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/bot/yellow,
@@ -3212,7 +3212,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/button/door{
@@ -3225,7 +3225,7 @@
 /area/shuttle/abandoned/cargo)
 "dZ" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/closet/crate/medical,
@@ -3237,11 +3237,11 @@
 "ea" = (
 /obj/effect/turf_decal/box/white/corners,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/button/door{
@@ -3270,7 +3270,7 @@
 /area/shuttle/abandoned/bar)
 "ed" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/firealarm{
@@ -3278,7 +3278,7 @@
 	pixel_x = -26
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/table,
@@ -3302,11 +3302,11 @@
 /area/shuttle/abandoned/bar)
 "ee" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/table,
@@ -3321,7 +3321,7 @@
 /area/shuttle/abandoned/bar)
 "ef" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/light/small/built{
@@ -3329,7 +3329,7 @@
 	},
 /obj/machinery/hydroponics/constructable,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/tile/green{
@@ -3342,7 +3342,7 @@
 /area/shuttle/abandoned/bar)
 "eg" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/hydroponics/constructable,
@@ -3369,7 +3369,7 @@
 /area/shuttle/abandoned/cargo)
 "ei" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/bot/white,
@@ -3389,14 +3389,14 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plating,
 /area/shuttle/abandoned/bar)
 "el" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable{
@@ -3411,7 +3411,7 @@
 /area/shuttle/abandoned/engine)
 "em" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/oil,
@@ -3423,18 +3423,18 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/cult,
 /area/shuttle/abandoned/cargo)
 "fQ" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/remains/human,
@@ -3446,14 +3446,14 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/cult,
 /area/shuttle/abandoned/cargo)
 "ie" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden{
@@ -3477,7 +3477,7 @@
 /area/shuttle/abandoned/cargo)
 "jM" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable{
@@ -3491,11 +3491,11 @@
 /area/shuttle/abandoned/engine)
 "kO" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/blood/tracks,
@@ -3503,7 +3503,7 @@
 /area/shuttle/abandoned/cargo)
 "nT" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/item/clothing/shoes/jackboots,
@@ -3514,14 +3514,14 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/cult,
 /area/shuttle/abandoned/cargo)
 "us" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/blood/tracks,
@@ -3535,7 +3535,7 @@
 	use_power = 0
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel,
@@ -3545,14 +3545,14 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /turf/open/floor/plasteel/cult,
 /area/shuttle/abandoned/cargo)
 "yr" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/closet/crate,
@@ -3564,11 +3564,11 @@
 /area/shuttle/abandoned/cargo)
 "AV" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden{
@@ -3582,7 +3582,7 @@
 "Bd" = (
 /obj/effect/turf_decal/box/white/corners,
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/item/clothing/head/beret/black,
@@ -3591,7 +3591,7 @@
 /area/shuttle/abandoned/cargo)
 "Ce" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable{
@@ -3605,7 +3605,7 @@
 /area/shuttle/abandoned/cargo)
 "Eg" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/item/clothing/under/rank/captain/util,
@@ -3613,7 +3613,7 @@
 /area/shuttle/abandoned/cargo)
 "GP" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/bot/white,
@@ -3626,7 +3626,7 @@
 /area/shuttle/abandoned/cargo)
 "Hs" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden{
@@ -3639,14 +3639,14 @@
 /area/shuttle/abandoned/cargo)
 "HB" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden{
@@ -3656,7 +3656,7 @@
 /area/shuttle/abandoned/engine)
 "Kf" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /mob/living/simple_animal/hostile/construct/builder/hostile,
@@ -3664,7 +3664,7 @@
 /area/shuttle/abandoned/cargo)
 "Pb" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/decal/cleanable/crayon,
@@ -3675,7 +3675,7 @@
 /area/shuttle/abandoned/crew)
 "UD" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/tile/blue{
@@ -3690,7 +3690,7 @@
 /area/shuttle/abandoned/crew)
 "Yb" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/bot/white,
@@ -3706,14 +3706,14 @@
 /area/shuttle/abandoned/bridge)
 "YO" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/airalarm/all_access{
 	pixel_y = 24
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/effect/turf_decal/tile/neutral{

@@ -1,6 +1,6 @@
 /obj/machinery/negotiations_radio/alarm
 	name = "alarm radio"
-	desc = "A field radio wired to a local alarm."
+	desc = "Полевое радио, подключенное к местной сигнализации."
 	icon_state = "radiohecu"
 	can_skip_dialogue = FALSE
 

@@ -2,7 +2,7 @@
 
 /obj/machinery/computer/crew
 	name = "crew monitoring console"
-	desc = "Used to monitor active health sensors built into most of the crew's uniforms."
+	desc = "Используется для мониторинга активных датчиков здоровья, встроенных в большую часть униформы экипажа."
 	icon_screen = "crew"
 	icon_keyboard = "med_key"
 	use_power = IDLE_POWER_USE

@@ -2,7 +2,7 @@
 
 /obj/structure/pole
 	name = "stripper pole"
-	desc = "A pole fastened to the ceiling and floor, used to show of ones goods to company."
+	desc = "Пилон, закреплённый между полом и потолком, чтобы демонстрировать окружающим свои прелести."
 	icon = 'modular_splurt/icons/obj/pole.dmi'
 	icon_state = "pole"
 	density = TRUE
@@ -62,7 +62,7 @@
 
 /obj/item/polepack
 	name 				= "stripper pole flatpack"
-	desc 				= "A wrench is required to construct."
+	desc 				= "Для сборки потребуется гаечный ключ."
 	icon 				= 'modular_splurt/icons/obj/pole.dmi'
 	throwforce			= 0
 	icon_state 			= "pole_base"

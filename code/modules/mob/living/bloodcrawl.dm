@@ -161,7 +161,7 @@
 
 /obj/item/bloodcrawl
 	name = "blood crawl"
-	desc = "You are unable to hold anything while in this form."
+	desc = "В этой форме вы не можете ничего удерживать."
 	icon = 'icons/effects/blood.dmi'
 	item_flags = ABSTRACT
 

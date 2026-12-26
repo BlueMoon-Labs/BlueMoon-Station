@@ -1,6 +1,6 @@
 /obj/effect/oneway
 	name = "one way effect"
-	desc = "Only lets things in from it's dir."
+	desc = "Пропускает объекты только в заданном направлении."
 	icon = 'icons/effects/mapping_helpers.dmi'
 	icon_state = "field_dir"
 	invisibility = INVISIBILITY_MAXIMUM
@@ -15,7 +15,7 @@
 
 /obj/effect/wind
 	name = "wind effect"
-	desc = "Creates pressure effect in it's direction. Use sparingly."
+	desc = "Создает эффект давления в своем направлении. Используйте экономно."
 	icon = 'icons/effects/mapping_helpers.dmi'
 	icon_state = "field_dir"
 	invisibility = INVISIBILITY_MAXIMUM

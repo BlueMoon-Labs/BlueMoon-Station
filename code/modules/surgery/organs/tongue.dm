@@ -4,7 +4,7 @@
 	name = "tongue"
 	ru_name = "язык"
 	ru_name_capital = "Язык"
-	desc = "A fleshy muscle mostly used for lying."
+	desc = "Мясистая мышца, используемая в основном для лжи."
 	icon_state = "tonguenormal"
 	zone = BODY_ZONE_PRECISE_MOUTH
 	slot = ORGAN_SLOT_TONGUE
@@ -126,7 +126,7 @@
 
 /obj/item/organ/tongue/lizard
 	name = "forked tongue"
-	desc = "A thin and long muscle typically found in reptilian races, apparently moonlights as a nose."
+	desc = "Тонкая и длинная мышца, обычно встречающаяся у рептильных рас, по-видимому, выполняет функцию носа."
 	icon_state = "tonguelizard"
 	say_mod = "hisses"
 	say_mod_ru = "шипит"
@@ -136,7 +136,7 @@
 
 /obj/item/organ/tongue/canine
 	name = "flat tongue"
-	desc = "A flat and broad muscle commonly found in canine."
+	desc = "Плоская и широкая мышца, обычно встречающаяся у собак."
 	icon_state = "tonguefluffy"
 	say_mod = "rawrs"
 	say_mod_ru = "рычит"
@@ -146,7 +146,7 @@
 
 /obj/item/organ/tongue/feline
 	name = "flat rough tongue"
-	desc = "A flat and broad muscle commonly found in feline races."
+	desc = "Плоская и широкая мышца, обычно встречающаяся у кошек."
 	icon_state = "tonguefluffy"
 	say_mod = "mewels"
 	say_mod_ru = "мяукает"
@@ -156,7 +156,7 @@
 
 /obj/item/organ/tongue/bird
 	name = "thin tongue"
-	desc = "A thin tongue whith fringed tip and the root of the tongue have backward-facing barbs"
+	desc = "Тонкий язык с бахромой на кончике и направленными назад шипами у корня."
 	icon_state = "tonguenormal"  // Сделайте иконку плиз
 	say_mod = "chirps"
 	say_mod_ru = "чирикает"
@@ -166,7 +166,7 @@
 
 /obj/item/organ/tongue/fly
 	name = "proboscis"
-	desc = "A freakish looking meat tube that apparently can take in liquids."
+	desc = "Причудливо выглядящая мясная трубка, которая, по-видимому, может впитывать жидкости."
 	icon_state = "tonguefly"
 	say_mod = "buzzes"
 	say_mod_ru = "жужжит"
@@ -181,7 +181,7 @@
 
 /obj/item/organ/tongue/abductor
 	name = "superlingual matrix"
-	desc = "A mysterious structure that allows for instant communication between users. Pretty impressive until you need to eat something."
+	desc = "Загадочная структура, позволяющая носителям мгновенно общаться друг с другом. Впечатляет, пока не понадобится что-нибудь съесть."
 	icon_state = "tongueayylmao"
 	say_mod = "gibbers"
 	say_mod_ru = "лопочет"
@@ -217,7 +217,7 @@
 
 /obj/item/organ/tongue/zombie
 	name = "rotting tongue"
-	desc = "Between the decay and the fact that it's just lying there you doubt a tongue has ever seemed less sexy."
+	desc = "Разлагается и просто валяется здесь. Вряд ли язык когда-либо выглядел менее сексуально."
 	icon_state = "tonguezombie"
 	say_mod = "moans"
 	say_mod_ru = "мычит"
@@ -227,7 +227,7 @@
 
 /obj/item/organ/tongue/alien
 	name = "alien tongue"
-	desc = "According to leading xenobiologists the evolutionary benefit of having a second mouth in your mouth is \"that it looks badass\"."
+	desc = "По мнению ведущих ксенобиологов, эволюционное преимущество второго рта во рту заключается в том, что \"это выглядит круто\"."
 	icon_state = "tonguexeno"
 	say_mod = "hisses"
 	say_mod_ru = "шипит"
@@ -257,7 +257,7 @@
 
 /obj/item/organ/tongue/bone
 	name = "bone \"tongue\""
-	desc = "Apparently skeletons alter the sounds they produce through oscillation of their teeth, hence their characteristic rattling."
+	desc = "Судя по всему, скелеты изменяют издаваемые ими звуки посредством колебаний зубов, отсюда и их характерное дребезжание."
 	icon_state = "tonguebone"
 	say_mod = "rattles"
 	say_mod_ru = "трещит"
@@ -313,12 +313,12 @@
 
 /obj/item/organ/tongue/bone/plasmaman
 	name = "plasma bone \"tongue\""
-	desc = "Like animated skeletons, Plasmamen vibrate their teeth in order to produce speech."
+	desc = "Подобно ожившим скелетам, плазмамены говорят, вибрируя зубами."
 	icon_state = "tongueplasma"
 
 /obj/item/organ/tongue/robot
 	name = "robotic voicebox"
-	desc = "A voice synthesizer that can interface with organic lifeforms."
+	desc = "Синтезатор голоса, способный взаимодействовать с органическими формами жизни."
 	status = ORGAN_ROBOTIC
 	organ_flags = ORGAN_NO_SPOIL
 	icon_state = "tonguerobot"
@@ -335,7 +335,7 @@
 
 /obj/item/organ/tongue/fluffy
 	name = "fluffy tongue"
-	desc = "OwO what's this?"
+	desc = "ОуО, что это?"
 	icon_state = "tonguefluffy"
 	taste_sensitivity = 10 // extra sensitive and inquisitive uwu
 	maxHealth = 35 //Sensitive tongue!
@@ -343,7 +343,7 @@
 
 /obj/item/organ/tongue/cybernetic
 	name = "cybernetic tongue"
-	desc = "A state of the art robotic tongue that can detect the pH of anything drank."
+	desc = "Современный роботизированный язык, способный определять pH любого напитка."
 	icon_state = "tonguecybernetic"
 	initial_accents = list(/datum/accent/span/robot)
 	taste_sensitivity = 10
@@ -362,13 +362,13 @@
 	name = "positronic voicebox"
 	say_mod = "beeps"
 	say_mod_ru = "гудит"
-	desc = "A voice synthesizer used by IPCs to smoothly interface with organic lifeforms."
+	desc = "Синтезатор голоса, позволяющий IPC без труда общаться с органическими формами жизни."
 	electronics_magic = FALSE
 	organ_flags = ORGAN_SYNTHETIC
 
 /obj/item/organ/tongue/ethereal
 	name = "electric discharger"
-	desc = "A sophisticated ethereal organ, capable of synthesising speech via electrical discharge."
+	desc = "Сложный эфирный орган, способный синтезировать речь посредством электрического разряда."
 	icon_state = "electrotongue"
 	say_mod = "crackles"
 	say_mod_ru = "потрескивает"
@@ -395,7 +395,7 @@
 
 /obj/item/organ/tongue/arachnid
 	name = "inner mandible"
-	desc = "A set of soft, spoon-esque mandibles closer to the mouth opening, that allow for basic speech, and the ability to speak Rachnidian."
+	desc = "Набор мягких ложкообразных жвал возле ротового отверстия, обеспечивающих простую речь и возможность говорить на рахнидском языке."
 	say_mod = "chitters"
 	say_mod_ru = "стрекочет"
 	var/static/list/languages_possible_arachnid = typecacheof(list(

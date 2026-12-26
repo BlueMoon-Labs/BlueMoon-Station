@@ -1,6 +1,6 @@
 /obj/item/megaphone
 	name = "megaphone"
-	desc = "A device used to project your voice. Loudly."
+	desc = "Устройство для усиления вашего голоса. Очень громкого."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "megaphone"
 	item_state = "radio"
@@ -61,6 +61,6 @@
 
 /obj/item/megaphone/clown
 	name = "clown's megaphone"
-	desc = "Something that should not exist."
+	desc = "То, чего не должно быть."
 	icon_state = "megaphone-clown"
 	voicespan = list(SPAN_CLOWN)

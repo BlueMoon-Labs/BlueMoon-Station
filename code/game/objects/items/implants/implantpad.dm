@@ -1,6 +1,6 @@
 /obj/item/implantpad
 	name = "implantpad"
-	desc = "Used to modify implants."
+	desc = "Используется для модификации имплантатов."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "implantpad-0"
 	item_state = "electronic"

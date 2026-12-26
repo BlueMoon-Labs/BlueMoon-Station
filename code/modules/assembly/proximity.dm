@@ -1,6 +1,6 @@
 /obj/item/assembly/prox_sensor
 	name = "proximity sensor"
-	desc = "Used for scanning and alerting when someone enters a certain proximity."
+	desc = "Используется для обнаружения и оповещения о приближении кого-либо на заданное расстояние."
 	icon_state = "prox"
 	custom_materials = list(/datum/material/iron=800, /datum/material/glass=200)
 	attachable = TRUE

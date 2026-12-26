@@ -1,6 +1,6 @@
 /obj/item/clothing/gloves/tackler
 	name = "gripper gloves"
-	desc = "Special gloves that manipulate the blood vessels in the wearer's hands, granting them the ability to launch headfirst into walls."
+	desc = "Особые перчатки, воздействующие на кровеносные сосуды в руках владельца и позволяющие ему бросаться головой вперёд прямо в стены."
 	icon_state = "tackle"
 	item_state = "tackle"
 	transfer_prints = FALSE //боевые перчи не оставляют пальчиков
@@ -73,7 +73,7 @@
 
 /obj/item/clothing/gloves/tackler/dolphin
 	name = "dolphin gloves"
-	desc = "Sleek, aerodynamic gripper gloves that are less effective at actually performing takedowns, but more effective at letting the user sail through the hallways and cause accidents."
+	desc = "Гладкие аэродинамические перчатки с захватами, которые менее эффективны при выполнении тейкдаунов, но более эффективны, позволяя пользователю перемещаться по коридорам и вызывать несчастные случаи."
 	icon_state = "tackledolphin"
 	item_state = "tackledolphin"
 
@@ -86,7 +86,7 @@
 
 /obj/item/clothing/gloves/tackler/combat
 	name = "Gorilla Gloves"
-	desc = "Premium quality combative gloves, heavily reinforced to give the user an edge in close combat tackles, though they are more taxing to use than normal gripper gloves. Fireproof to boot!"
+	desc = "Боевые перчатки высшего качества, сильно усиленные для преимущества при силовых захватах, хотя их использование требует больше сил, чем обычные перчатки-захваты. В придачу ещё и огнеупорные!"
 	icon_state = "combat"
 	item_state = "blackgloves"
 
@@ -104,7 +104,7 @@
 
 /obj/item/clothing/gloves/tackler/combat/goliath
 	name = "goliath gloves"
-	desc = "Rudimentary tackling gloves. The goliath hide makes it great for grappling with targets, while also being fireproof."
+	desc = "Простейшие перчатки для силовых захватов. Шкура голиафа помогает хватать противников и не боится огня."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "goligloves"
 	item_state = "goligloves"
@@ -118,14 +118,14 @@
 
 /obj/item/clothing/gloves/tackler/combat/insulated
 	name = "Guerrilla Gloves"
-	desc = "Superior quality combative gloves, good for performing tackle takedowns as well as absorbing electrical shocks."
+	desc = "Высококачественные боевые перчатки для силовых бросков с захватом, также защищающие от ударов током."
 	siemens_coefficient = 0
 	permeability_coefficient = 0.05
 	strip_mod = 1.5 // and combat gloves had this??
 
 /obj/item/clothing/gloves/tackler/combat/insulated/infiltrator
 	name = "Insidious Guerrilla Gloves"
-	desc = "Specialized combat gloves for carrying people around. Transfers tactical kidnapping and tackling knowledge to the user via the use of nanochips."
+	desc = "Специализированные боевые перчатки для переноски людей. С помощью наночипов передают владельцу знания о тактических похищениях и силовых захватах."
 	icon_state = "infiltrator"
 	item_state = "infiltrator"
 	siemens_coefficient = 0
@@ -144,7 +144,7 @@
 
 /obj/item/clothing/gloves/tackler/rocket
 	name = "rocket gloves"
-	desc = "The ultimate in high risk, high reward, perfect for when you need to stop a criminal from fifty feet away or die trying. Banned in most Spinward gridiron football and rugby leagues."
+	desc = "Предельный риск ради большой награды: идеально, когда нужно остановить преступника на расстоянии пятидесяти футов или погибнуть, пытаясь это сделать. Запрещены в большинстве лиг по американскому футболу и регби Spinward."
 	icon_state = "tacklerocket"
 	item_state = "tacklerocket"
 
@@ -157,7 +157,7 @@
 
 /obj/item/clothing/gloves/tackler/offbrand
 	name = "improvised gripper gloves"
-	desc = "Ratty looking fingerless gloves wrapped with sticky tape. Beware anyone wearing these, for they clearly have no shame and nothing to lose."
+	desc = "Обтрёпанные перчатки без пальцев, обмотанные липкой лентой. Остерегайтесь их владельцев: у них явно нет ни стыда, ни того, что можно потерять."
 	icon_state = "fingerless"
 	item_state = "fingerless"
 
@@ -168,6 +168,6 @@
 
 /obj/item/clothing/gloves/tackler/football
 	name = "football gloves"
-	desc = "Gloves for football players! Teaches them how to tackle like a pro."
+	desc = "Перчатки для игроков в американский футбол! Учат проводить силовые захваты как профессионалы."
 	icon_state = "tackle_gloves"
 	item_state = "tackle_gloves"

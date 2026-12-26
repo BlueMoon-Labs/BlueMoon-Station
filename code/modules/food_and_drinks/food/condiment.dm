@@ -171,7 +171,7 @@
 	name = "[user.name]"
 	user.name = newname
 	user.real_name = newname
-	desc = "Salt. From dead crew, presumably."
+	desc = "Соль. Вероятно, от погибшего экипажа."
 	user.dust(TRUE, TRUE)
 	set_light(1, 2) // Like a ghosts
 	return MANUAL_SUICIDE
@@ -242,7 +242,7 @@
 
 /obj/item/reagent_containers/food/condiment/rice
 	name = "rice sack"
-	desc = "A big bag of rice. Good for cooking!"
+	desc = "Большой мешок риса. Отлично подходит для готовки!"
 	icon_state = "rice"
 	item_state = "flour"
 	list_reagents = list(/datum/reagent/consumable/rice = 30)
@@ -250,14 +250,14 @@
 
 /obj/item/reagent_containers/food/condiment/soysauce
 	name = "soy sauce"
-	desc = "A salty soy-based flavoring."
+	desc = "Солёная приправа на основе сои."
 	icon_state = "soysauce"
 	list_reagents = list(/datum/reagent/consumable/soysauce = 50)
 	possible_states = list()
 
 /obj/item/reagent_containers/food/condiment/mayonnaise
 	name = "mayonnaise"
-	desc = "An oily condiment made from egg yolks."
+	desc = "Маслянистая приправа из яичных желтков."
 	icon_state = "mayonnaise"
 	list_reagents = list(/datum/reagent/consumable/mayonnaise = 50)
 	possible_states = list()
@@ -351,19 +351,19 @@
 
 /obj/item/reagent_containers/food/condiment/pack/creamer
 	name = "coffee creamer pack"
-	desc = "Better not think about what they're making this from."
+	desc = "Лучше не думать, из чего они это делают."
 	icon_state = "condi_creamer"
 	list_reagents = list(/datum/reagent/consumable/creamer = 10)
 
 /obj/item/reagent_containers/food/condiment/pack/sugar
 	name = "sugar pack"
-	desc = "Tasty spacey sugar!"
+	desc = "Вкусный космический сахар!"
 	icon_state = "condi_sugar"
 	list_reagents = list(/datum/reagent/consumable/sugar = 10)
 
 /obj/item/reagent_containers/food/condiment/pack/chocolate
 	name = "chocolate sprinkle pack"
-	desc= "The amount of sugar thats already there wasn't enough for you?"
+	desc= "Вам не хватило того количества сахара, которое уже было?"
 	icon_state = "condi_chocolate"
 	list_reagents = list(/datum/reagent/consumable/choccyshake = 10)
 

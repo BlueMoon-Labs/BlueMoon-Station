@@ -1,6 +1,6 @@
 /obj/item/stack/telecrystal
 	name = "Telecrystal"
-	desc = "Red bluespace crystals..? No... red crystals... what?"
+	desc = "Красные блюспейс-кристаллы..? Нет... красные кристаллы... что?"
 	singular_name = "telecrystal"
 	icon_state = "telecrystal"
 	icon = 'icons/obj/telescience.dmi'
@@ -42,7 +42,7 @@
 
 /obj/item/stack/telecrystal/inteq
 	name = "Credit"
-	desc = "This is money. Dirty money.."
+	desc = "Это деньги. Грязные деньги.."
 	singular_name = "credit"
 	icon_state = "credit"
 	novariants = TRUE

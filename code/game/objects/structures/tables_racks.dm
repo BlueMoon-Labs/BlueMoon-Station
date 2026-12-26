@@ -739,7 +739,7 @@
 
 /obj/structure/table/reinforced/brass
 	name = "brass table"
-	desc = "A solid, slightly beveled brass table."
+	desc = "Прочный, слегка скошенный латунный стол."
 	icon = 'icons/obj/smooth_structures/brass_table.dmi'
 	icon_state = "brass_table"
 	resistance_flags = FIRE_PROOF | ACID_PROOF

@@ -1,6 +1,6 @@
 /obj/item/storage/bag/rebar_quiver
 	name = "rebar quiver"
-	desc = "An oxygen tank cut in half, used for holding sharpened rods for the rebar crossbow."
+	desc = "Разрезанный пополам кислородный баллон для хранения заострённых прутьев для арматурного арбалета."
 	icon = 'modular_bluemoon/icons/obj/guns/quivers.dmi'
 	icon_state = "rebar_quiver"
 	item_state = "rebar_quiver"
@@ -18,8 +18,8 @@
 
 /obj/item/storage/bag/rebar_quiver/syndicate
 	name = "syndicate rebar quiver"
-	desc = "A specialized quiver meant to hold any kind of bolts intended for use with the rebar crossbow. \
-		Clearly a better design than a cut up oxygen tank..."
+	desc = "Специализированный колчан для хранения любых болтов для арматурного арбалета. \
+		Конструкция явно лучше, чем разрезанный кислородный баллон..."
 	icon_state = "syndie_quiver_0"
 	item_state = "holyquiver"
 	slot_flags = ITEM_SLOT_NECK
@@ -44,7 +44,7 @@
 
 /obj/item/storage/bag/harpoon_quiver
 	name = "harpoon quiver"
-	desc = "A quiver for holding magnetic spears."
+	desc = "Колчан для хранения магнитных копий."
 	icon = 'modular_bluemoon/icons/obj/guns/quivers.dmi'
 	icon_state = "rebar_quiver"
 	item_state = "rebar_quiver"

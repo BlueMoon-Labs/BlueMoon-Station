@@ -539,7 +539,7 @@
 
 	name = "Assorted Syndicate Gear"
 
-	desc = "Contains a random assortment of syndicate gear."
+	desc = "Содержит случайный набор снаряжения синдиката."
 
 	special = TRUE ///Cannot be ordered via cargo
 

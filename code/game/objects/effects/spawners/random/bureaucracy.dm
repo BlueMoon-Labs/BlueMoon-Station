@@ -1,7 +1,7 @@
 /obj/effect/spawner/lootdrop/random/bureaucracy
 	name = "bureaucracy loot spawner"
 	icon = 'modular_bluemoon/icons/misc/random_spawners.dmi'
-	desc = "For the exotic art of paper shuffling."
+	desc = "Для экзотического искусства перекладывания бумажек."
 
 /obj/effect/spawner/lootdrop/random/bureaucracy/pen
 	name = "pen spawner"

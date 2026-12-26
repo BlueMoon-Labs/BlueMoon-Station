@@ -1,6 +1,6 @@
 /obj/item/singularityhammer
 	name = "singularity hammer"
-	desc = "The pinnacle of close combat technology, the hammer harnesses the power of a miniaturized singularity to deal crushing blows."
+	desc = "Вершина технологий ближнего боя, молот использует силу миниатюрной сингулярности для нанесения сокрушительных ударов."
 	icon_state = "singularity_hammer0"
 	lefthand_file = 'icons/mob/inhands/weapons/hammers_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/hammers_righthand.dmi'
@@ -95,7 +95,7 @@
 
 /obj/item/mjollnir
 	name = "Mjolnir"
-	desc = "A weapon worthy of a god, able to strike with the force of a lightning bolt. It crackles with barely contained energy."
+	desc = "Оружие, достойное бога, способное бить с силой молнии. Потрескивает от едва сдерживаемой энергии."
 	icon_state = "mjollnir0"
 	lefthand_file = 'icons/mob/inhands/weapons/hammers_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/hammers_righthand.dmi'

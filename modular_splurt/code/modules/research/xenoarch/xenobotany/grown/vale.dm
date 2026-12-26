@@ -1,6 +1,6 @@
 /obj/item/seeds/vale
 	name = "pack of vale seeds"
-	desc = "These seeds grow into vale plants."
+	desc = "Из этих семян вырастают растения вейл."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/seeds.dmi'
 	icon_state = "vale"
 	species = "vale"
@@ -18,7 +18,7 @@
 /obj/item/reagent_containers/food/snacks/grown/vale
 	seed = /obj/item/seeds/vale
 	name = "vale"
-	desc = "It's a little piece of vale."
+	desc = "Это маленький кусочек вейла."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/harvests.dmi'
 	icon_state = "vale"
 	filling_color = "#FF4500"

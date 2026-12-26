@@ -1,7 +1,7 @@
 // здесь — существующий 9-мм калибр базы.
 /obj/item/ammo_box/magazine/miecz
 	name = "\improper Miecz submachinegun magazine"
-	desc = "A standard size magazine for Miecz submachineguns, holds eighteen rounds."
+	desc = "Магазин стандартного размера для пистолетов-пулеметов Miecz на восемнадцать патронов."
 	icon = 'modular_bluemoon/icons/bitrunning/ammo.dmi'
 	icon_state = "miecz_mag"
 	multiple_sprites = 0
@@ -15,7 +15,7 @@
 /obj/item/gun/ballistic/automatic/miecz
 	parent_type = /obj/item/gun/ballistic/automatic/mini_uzi
 	name = "\improper Miecz Submachine Gun"
-	desc = "A short-barrel CIN submachine gun. A compact conversion of the Lanca rifle, chambered in a pistol calibre."
+	desc = "Короткоствольный пистолет-пулемет ЦИН. Компактная модификация винтовки Lanca под патрон пистолетного калибра."
 	icon = 'modular_bluemoon/icons/bitrunning/guns_48.dmi'
 	icon_state = "miecz"
 	item_state = "c20r"
@@ -41,13 +41,13 @@
 /obj/item/gun/ballistic/revolver/c38
 	parent_type = /obj/item/gun/ballistic/revolver/detective
 	name = "\improper .38 revolver"
-	desc = "A classic, if not outdated, lethal firearm. Uses .38 Special rounds."
+	desc = "Классическое, если не устаревшее, смертоносное огнестрельное оружие. Использует патроны .38 Special."
 	icon_state = "detective"
 	mag_type = /obj/item/ammo_box/magazine/internal/cylinder/rev38/lethal
 
 /obj/item/ammo_box/speedloader
 	name = "speed loader"
-	desc = "A speed loader."
+	desc = "Ускоритель заряжания."
 	icon_state = "38"
 	multiple_sprites = 1
 	speedloader = TRUE
@@ -55,7 +55,7 @@
 
 /obj/item/ammo_box/speedloader/c38
 	name = "speed loader (.38)"
-	desc = "Designed to quickly reload six-chamber .38 Special revolvers."
+	desc = "Предназначен для быстрой перезарядки шестизарядных револьверов калибра .38 Special."
 	ammo_type = /obj/item/ammo_casing/c38/lethal
 	caliber = "38"
 	max_ammo = 6
@@ -63,7 +63,7 @@
 // Использованные гильзы для декора карт.
 /obj/item/ammo_casing/shotgun/buckshot/spent
 	name = "spent buckshot shell"
-	desc = "A spent 12 gauge buckshot shell."
+	desc = "Стреляная гильза картечного патрона 12 калибра."
 	projectile_type = null
 	caliber = "spent"
 	BB = null
@@ -76,12 +76,12 @@
 /obj/item/gun/ballistic/rifle/boltaction
 	parent_type = /obj/item/gun/ballistic/shotgun/boltaction
 	name = "\improper bolt-action rifle"
-	desc = "A bolt-action rifle. Uses 7.62mm rounds."
+	desc = "Винтовка с продольно-скользящим затвором. Используются патроны калибра 7,62 мм."
 
 /obj/item/gun/ballistic/rifle/boltaction/surplus
 	parent_type = /obj/item/gun/ballistic/rifle/boltaction
 	name = "\improper surplus bolt-action rifle"
-	desc = "A well-worn bolt-action rifle. Uses 7.62mm rounds."
+	desc = "Потёртая винтовка с продольно-скользящим затвором. Используются патроны калибра 7,62 мм."
 
 /obj/item/melee/baton/security/loaded
 	parent_type = /obj/item/melee/baton/loaded

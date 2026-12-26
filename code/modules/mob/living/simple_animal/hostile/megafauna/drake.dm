@@ -32,7 +32,7 @@ Difficulty: Medium
 
 /mob/living/simple_animal/hostile/megafauna/dragon
 	name = "ash drake"
-	desc = "Guardians of the necropolis."
+	desc = "Стражи некрополя."
 	health = 3000
 	maxHealth = 3000
 	spacewalk = TRUE
@@ -278,7 +278,7 @@ Difficulty: Medium
 /obj/item/gps/internal/dragon
 	icon_state = null
 	gpstag = "Fiery Signal"
-	desc = "Here there be dragons."
+	desc = "Здесь есть драконы."
 	invisibility = 100
 
 
@@ -286,7 +286,7 @@ Difficulty: Medium
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "fireball"
 	name = "fireball"
-	desc = "Get out of the way!"
+	desc = "Уйди с дороги!"
 	layer = FLY_LAYER
 	randomdir = FALSE
 	duration = 9
@@ -313,7 +313,7 @@ Difficulty: Medium
 
 /obj/effect/temp_visual/dragon_swoop
 	name = "certain death"
-	desc = "Don't just stand there, move!"
+	desc = "Не стой там, двигайся!"
 	icon = 'icons/effects/96x96.dmi'
 	icon_state = "landing"
 	layer = BELOW_MOB_LAYER

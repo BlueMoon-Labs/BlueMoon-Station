@@ -52,7 +52,7 @@
 
 /obj/singularity
 	name = "gravitational singularity"
-	desc = "A gravitational singularity."
+	desc = "Гравитационная сингулярность."
 	icon = 'icons/obj/singularity.dmi'
 	icon_state = "singularity_s1"
 	anchored = TRUE
@@ -463,7 +463,7 @@
 	var/gain = A.singularity_act(current_size, src)
 	src.energy += gain
 	if(istype(A, /obj/machinery/power/supermatter_crystal) && !consumedSupermatter)
-		desc = "[initial(desc)] It glows fiercely with inner fire."
+		desc = "[initial(desc)] Ярко пылает внутренним огнём."
 		name = "supermatter-charged [initial(name)]"
 		consumedSupermatter = 1
 		set_light(10)

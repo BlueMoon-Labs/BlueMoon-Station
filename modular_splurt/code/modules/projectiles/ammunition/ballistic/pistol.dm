@@ -7,7 +7,7 @@
 
 /obj/item/ammo_casing/c22lr
 	name = ".22 Long rifle bullet casing"
-	desc = "A .22LR bullet casing."
+	desc = "Гильза от пули .22LR."
 	caliber = ".22"
 	projectile_type = /obj/item/projectile/bullet/c22lr
 
@@ -25,7 +25,7 @@
 
 /obj/item/ammo_casing/a357/rubber
 	name = ".357 Rubber bullet casing"
-	desc = "A .357 Rubber bullet casing."
+	desc = "Патрон калибра .357 с резиновой пулей."
 	caliber = "357"
 	projectile_type = /obj/item/projectile/bullet/a357/rubber
 	harmful = FALSE

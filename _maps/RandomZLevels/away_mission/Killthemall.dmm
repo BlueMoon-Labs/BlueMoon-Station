@@ -13,7 +13,7 @@
 /mob/living/simple_animal/chick{
 	faction = list("hostile");
 	melee_damage_upper = 1;
-	desc = "He is angry";
+	desc = "Он злится";
 	stop_automated_movement = 1;
 	turns_per_move = 0
 	},
@@ -26,7 +26,7 @@
 "ai" = (
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "ONE HUNDRED AND TEN PERCENT REAL.";
+	desc = "НА СТО ДЕСЯТЬ ПРОЦЕНТОВ НАСТОЯЩИЙ.";
 	id = "levelc";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -160,7 +160,7 @@
 "cj" = (
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "ONE HUNDRED AND TEN PERCENT REAL.";
+	desc = "НА СТО ДЕСЯТЬ ПРОЦЕНТОВ НАСТОЯЩИЙ.";
 	id = "levelx";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -407,7 +407,7 @@
 "gk" = (
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "ONE HUNDRED AND TEN PERCENT REAL.";
+	desc = "НА СТО ДЕСЯТЬ ПРОЦЕНТОВ НАСТОЯЩИЙ.";
 	id = "levelenn";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -586,7 +586,7 @@
 	spawn_mecha_type = /obj/vehicle/sealed/mecha/combat/durand/tu802;
 	name = "Russian Officer";
 	faction = list("russian");
-	desc = "For the Motherland!";
+	desc = "За Родину!";
 	stop_automated_movement = 1
 	},
 /turf/open/indestructible,
@@ -594,7 +594,7 @@
 "jV" = (
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "ONE HUNDRED AND TEN PERCENT REAL.";
+	desc = "НА СТО ДЕСЯТЬ ПРОЦЕНТОВ НАСТОЯЩИЙ.";
 	id = "levelwd";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -656,7 +656,7 @@
 "la" = (
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "ONE HUNDRED AND TEN PERCENT REAL.";
+	desc = "НА СТО ДЕСЯТЬ ПРОЦЕНТОВ НАСТОЯЩИЙ.";
 	id = "leveld";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -765,7 +765,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "It is time to bust out of this joint";
+	desc = "Пора выбираться из этого места.";
 	height = 1;
 	id = "levelm";
 	mouse_opacity = 0;
@@ -785,7 +785,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "It is time to bust out of this joint";
+	desc = "Пора выбираться из этого места.";
 	height = 1;
 	id = "levelj";
 	mouse_opacity = 0;
@@ -833,7 +833,7 @@
 "oB" = (
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "ONE HUNDRED AND TEN PERCENT REAL.";
+	desc = "НА СТО ДЕСЯТЬ ПРОЦЕНТОВ НАСТОЯЩИЙ.";
 	id = "levelj";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -846,7 +846,7 @@
 "oQ" = (
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "ONE HUNDRED AND TEN PERCENT REAL.";
+	desc = "НА СТО ДЕСЯТЬ ПРОЦЕНТОВ НАСТОЯЩИЙ.";
 	id = "levelf";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -893,7 +893,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "It is time to bust out of this joint";
+	desc = "Пора выбираться из этого места.";
 	height = 1;
 	id = "levelex";
 	mouse_opacity = 0;
@@ -1055,7 +1055,7 @@
 "ry" = (
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "ONE HUNDRED AND TEN PERCENT REAL.";
+	desc = "НА СТО ДЕСЯТЬ ПРОЦЕНТОВ НАСТОЯЩИЙ.";
 	id = "levela";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -1079,7 +1079,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "It is time to bust out of this joint";
+	desc = "Пора выбираться из этого места.";
 	height = 1;
 	id = "levele";
 	mouse_opacity = 0;
@@ -1117,7 +1117,7 @@
 "sq" = (
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "ONE HUNDRED AND TEN PERCENT REAL.";
+	desc = "НА СТО ДЕСЯТЬ ПРОЦЕНТОВ НАСТОЯЩИЙ.";
 	id = "levelo";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -1160,7 +1160,7 @@
 "ts" = (
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "ONE HUNDRED AND TEN PERCENT REAL.";
+	desc = "НА СТО ДЕСЯТЬ ПРОЦЕНТОВ НАСТОЯЩИЙ.";
 	id = "levelg";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -1202,7 +1202,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "It is time to bust out of this joint";
+	desc = "Пора выбираться из этого места.";
 	height = 1;
 	id = "levelc";
 	mouse_opacity = 0;
@@ -1292,7 +1292,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "It is time to bust out of this joint";
+	desc = "Пора выбираться из этого места.";
 	height = 1;
 	id = "levelzz";
 	mouse_opacity = 0;
@@ -1326,7 +1326,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "It is time to bust out of this joint";
+	desc = "Пора выбираться из этого места.";
 	height = 1;
 	id = "levelv";
 	mouse_opacity = 0;
@@ -1348,7 +1348,7 @@
 "wd" = (
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "ONE HUNDRED AND TEN PERCENT REAL.";
+	desc = "НА СТО ДЕСЯТЬ ПРОЦЕНТОВ НАСТОЯЩИЙ.";
 	id = "levelexx";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -1365,7 +1365,7 @@
 "wA" = (
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "ONE HUNDRED AND TEN PERCENT REAL.";
+	desc = "НА СТО ДЕСЯТЬ ПРОЦЕНТОВ НАСТОЯЩИЙ.";
 	id = "levelad";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -1518,7 +1518,7 @@
 "yF" = (
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "ONE HUNDRED AND TEN PERCENT REAL.";
+	desc = "НА СТО ДЕСЯТЬ ПРОЦЕНТОВ НАСТОЯЩИЙ.";
 	id = "levelw";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -1696,7 +1696,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "It is time to bust out of this joint";
+	desc = "Пора выбираться из этого места.";
 	height = 1;
 	id = "levelw";
 	mouse_opacity = 0;
@@ -1771,7 +1771,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "It is time to bust out of this joint";
+	desc = "Пора выбираться из этого места.";
 	height = 1;
 	id = "levelb";
 	mouse_opacity = 0;
@@ -1783,7 +1783,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "It is time to bust out of this joint";
+	desc = "Пора выбираться из этого места.";
 	height = 1;
 	id = "levela";
 	mouse_opacity = 0;
@@ -1939,7 +1939,7 @@
 "Fb" = (
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "ONE HUNDRED AND TEN PERCENT REAL.";
+	desc = "НА СТО ДЕСЯТЬ ПРОЦЕНТОВ НАСТОЯЩИЙ.";
 	id = "levele";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -2003,7 +2003,7 @@
 "FF" = (
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "ONE HUNDRED AND TEN PERCENT REAL.";
+	desc = "НА СТО ДЕСЯТЬ ПРОЦЕНТОВ НАСТОЯЩИЙ.";
 	id = "levelm";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -2024,7 +2024,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "It is time to bust out of this joint";
+	desc = "Пора выбираться из этого места.";
 	height = 1;
 	id = "levelx";
 	mouse_opacity = 0;
@@ -2051,7 +2051,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "It is time to bust out of this joint";
+	desc = "Пора выбираться из этого места.";
 	height = 1;
 	id = "levelg";
 	mouse_opacity = 0;
@@ -2085,7 +2085,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "It is time to bust out of this joint";
+	desc = "Пора выбираться из этого места.";
 	height = 1;
 	id = "leveln";
 	mouse_opacity = 0;
@@ -2106,7 +2106,7 @@
 "GQ" = (
 /obj/item/chainsaw{
 	force_on = 40;
-	desc = "A versatile power tool. Useful for limbing trees and delimbing humans. This one was improved"
+	desc = "Универсальный электроинструмент. Полезен для обрезки ветвей и расчленения людей. Этот был улучшен."
 	},
 /turf/open/misc/grass,
 /area/awaymission/Killthemall/Level)
@@ -2196,7 +2196,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "It is time to bust out of this joint";
+	desc = "Пора выбираться из этого места.";
 	height = 1;
 	id = "levelf";
 	mouse_opacity = 0;
@@ -2220,7 +2220,7 @@
 "Jr" = (
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "ONE HUNDRED AND TEN PERCENT REAL.";
+	desc = "НА СТО ДЕСЯТЬ ПРОЦЕНТОВ НАСТОЯЩИЙ.";
 	id = "levelzz";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -2238,7 +2238,7 @@
 "JK" = (
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "ONE HUNDRED AND TEN PERCENT REAL.";
+	desc = "НА СТО ДЕСЯТЬ ПРОЦЕНТОВ НАСТОЯЩИЙ.";
 	id = "leveln";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -2269,7 +2269,7 @@
 /area/awaymission/Killthemall/Level)
 "Ke" = (
 /obj/item/banner/security{
-	desc = "The banner of kingdom, ruling this place with an iron fist."
+	desc = "Знамя королевства, правящего этим местом железной рукой."
 	},
 /turf/open/indestructible/cobble,
 /area/awaymission/Killthemall/Level)
@@ -2372,7 +2372,7 @@
 /obj/structure/stone_tile/slab/cracked,
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "Just step in";
+	desc = "Просто войди";
 	id = "levelexx";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -2456,7 +2456,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "It is time to bust out of this joint";
+	desc = "Пора выбираться из этого места.";
 	height = 1;
 	id = "leveld";
 	mouse_opacity = 0;
@@ -2543,7 +2543,7 @@
 /mob/living/simple_animal/hostile/megafauna/sand{
 	hud_possible = 0;
 	hud_type = 0;
-	desc = "The longer you look at this creature the more you feel your gut twist and you begin to feel sick... ";
+	desc = "Чем дольше вы смотрите на это существо, тем сильнее у вас скручивает кишечник и вас начинает тошнить... ";
 	AIStatus = 4;
 	digitalcamo = 1;
 	digitalinvis = 1;
@@ -2562,7 +2562,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "It is time to bust out of this joint";
+	desc = "Пора выбираться из этого места.";
 	height = 1;
 	id = "levelo";
 	mouse_opacity = 0;
@@ -2626,7 +2626,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "It is time to bust out of this joint";
+	desc = "Пора выбираться из этого места.";
 	height = 1;
 	id = "levelexx";
 	mouse_opacity = 0;
@@ -2698,7 +2698,7 @@
 /mob/living/simple_animal/chick{
 	faction = list("hostile");
 	melee_damage_upper = 1;
-	desc = "He is angry";
+	desc = "Он злится";
 	stop_automated_movement = 1;
 	turns_per_move = 0
 	},
@@ -2839,7 +2839,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "It is time to bust out of this joint";
+	desc = "Пора выбираться из этого места.";
 	height = 1;
 	id = "levelad";
 	mouse_opacity = 0;
@@ -2935,7 +2935,7 @@
 "Uq" = (
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "ONE HUNDRED AND TEN PERCENT REAL.";
+	desc = "НА СТО ДЕСЯТЬ ПРОЦЕНТОВ НАСТОЯЩИЙ.";
 	id = "levelex";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -3026,7 +3026,7 @@
 "VN" = (
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "ONE HUNDRED AND TEN PERCENT REAL.";
+	desc = "НА СТО ДЕСЯТЬ ПРОЦЕНТОВ НАСТОЯЩИЙ.";
 	id = "levelb";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -3037,7 +3037,7 @@
 "VZ" = (
 /obj/machinery/porta_turret/syndicate/energy/raven{
 	armor = list("melee" = 90, "bullet" = 70, "laser" = 70, "energy" = 50, "bomb" = 100, "bio" = 0, "rad" = 0, "fire" = 90, "acid" = 90);
-	desc = "A Raven-Class laser turret repurposed by the Russians for the defense of their numerous Bunkers. This turret appears to have anti-explosive plating.";
+	desc = "Лазерная турель класса «Ворон», перепрофилированная русскими для защиты многочисленных бункеров. Похоже, у турели есть противовзрывная броня.";
 	faction = list("russian");
 	name = "Russian Defense Turret MK-II";
 	dir = 8;
@@ -3063,7 +3063,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "It is time to bust out of this joint";
+	desc = "Пора выбираться из этого места.";
 	height = 1;
 	id = "levelk";
 	mouse_opacity = 0;
@@ -3097,7 +3097,7 @@
 /area/awaymission/Killthemall/Level)
 "WS" = (
 /obj/structure/signpost/salvation{
-	desc = "<span class='neovgre_small'>Allready runing away?</span>";
+	desc = "<span class='neovgre_small'>Уже убегаешь?</span>";
 	icon = 'icons/mob/nest.dmi';
 	icon_state = "nether";
 	max_integrity = 99999;
@@ -3171,7 +3171,7 @@
 "Yq" = (
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "ONE HUNDRED AND TEN PERCENT REAL.";
+	desc = "НА СТО ДЕСЯТЬ ПРОЦЕНТОВ НАСТОЯЩИЙ.";
 	id = "levelk";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -3190,7 +3190,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "It is time to bust out of this joint";
+	desc = "Пора выбираться из этого места.";
 	height = 1;
 	id = "levelwd";
 	mouse_opacity = 0;
@@ -3239,7 +3239,7 @@
 "ZI" = (
 /obj/structure/ladder/unbreakable/rune{
 	color = "#ff0000";
-	desc = "ONE HUNDRED AND TEN PERCENT REAL.";
+	desc = "НА СТО ДЕСЯТЬ ПРОЦЕНТОВ НАСТОЯЩИЙ.";
 	id = "levelv";
 	name = "\improper TOTALLY LEGIT PORTAL OF FUN"
 	},
@@ -3261,7 +3261,7 @@
 /obj/structure/ladder/unbreakable/rune{
 	alpha = 0;
 	color = "#000000";
-	desc = "It is time to bust out of this joint";
+	desc = "Пора выбираться из этого места.";
 	height = 1;
 	id = "levelenn";
 	mouse_opacity = 0;

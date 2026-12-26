@@ -1,27 +1,27 @@
 /obj/item/clothing/under/misc/pj/red
 	name = "red pj's"
-	desc = "Sleepwear."
+	desc = "Одежда для сна."
 	icon_state = "red_pyjamas"
 	item_state = "w_suit"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/misc/pj/blue
 	name = "blue pj's"
-	desc = "Sleepwear."
+	desc = "Одежда для сна."
 	icon_state = "blue_pyjamas"
 	item_state = "w_suit"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/misc/patriotsuit
 	name = "Patriotic Suit"
-	desc = "Motorcycle not included."
+	desc = "Мотоцикл в комплект не входит."
 	icon_state = "ek"
 	item_state = "ek"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/rank/prisoner
 	name = "prison jumpsuit"
-	desc = "It's standardised Nanotrasen prisoner-wear. Its suit sensors are stuck in the \"Fully On\" position."
+	desc = "Стандартная одежда заключённых НаноТрейзен. Датчики костюма зафиксированы в режиме \"Полностью включены\"."
 	icon_state = "prisoner"
 	item_state = "prisoner"
 	sensor_mode = SENSOR_COORDS
@@ -29,7 +29,7 @@
 
 /obj/item/clothing/under/rank/prisoner/skirt
 	name = "prison jumpskirt"
-	desc = "It's standardised Nanotrasen prisoner-wear. Its suit sensors are stuck in the \"Fully On\" position."
+	desc = "Стандартная одежда заключённых НаноТрейзен. Датчики костюма зафиксированы в режиме \"Полностью включены\"."
 	icon_state = "prisoner_skirt"
 	item_state = "prisoner_skirt"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -40,32 +40,32 @@
 
 /obj/item/clothing/under/rank/prisoner/syndicate
 	name = "syndicate prisoner jumpsuit"
-	desc = "A crimson red jumpsuit worn by syndicate captives. Its sensors have been shorted out."
+	desc = "Малиново-красный комбинезон, который носят пленники синдиката. Его датчики закорочены."
 	color = "#992300"
 	has_sensor = FALSE
 
 /obj/item/clothing/under/rank/prisoner/skirt/syndicate
 	name = "syndicate prisoner jumpskirt"
-	desc = "A crimson red jumpskirt worn by syndicate captives. Its sensors have been shorted out."
+	desc = "Малиново-красная юбка-комбинезон, которую носят пленники Синдиката. Её датчики закорочены."
 	color = "#992300"
 	has_sensor = FALSE
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/misc/mailman
 	name = "mailman's jumpsuit"
-	desc = "<i>'Special delivery!'</i>"
+	desc = "<i>'Специальная доставка!'</i>"
 	icon_state = "mailman"
 	item_state = "b_suit"
 
 /obj/item/clothing/under/misc/psyche
 	name = "psychedelic jumpsuit"
-	desc = "Groovy!"
+	desc = "Круто!"
 	icon_state = "psyche"
 	item_state = "p_suit"
 
 /obj/item/clothing/under/misc/vice_officer
 	name = "vice officer's jumpsuit"
-	desc = "It's the standard issue pretty-boy outfit, as seen on Holo-Vision."
+	desc = "Это стандартный наряд симпатичного мальчика, который можно увидеть в Holo-Vision."
 	icon_state = "vice"
 	item_state = "gy_suit"
 	can_adjust = FALSE
@@ -75,7 +75,7 @@
 	name = "administrative cybernetic jumpsuit"
 	icon_state = "syndicate"
 	item_state = "bl_suit"
-	desc = "A cybernetically enhanced jumpsuit used for administrative duties."
+	desc = "Кибернетически усовершенствованный комбинезон, используемый для административных обязанностей."
 	gas_transfer_coefficient = 0.01
 	permeability_coefficient = 0.01
 	body_parts_covered = CHEST|GROIN|LEGS|FEET|ARMS|HANDS
@@ -89,28 +89,28 @@
 
 /obj/item/clothing/under/misc/burial
 	name = "burial garments"
-	desc = "Traditional burial garments from the early 22nd century."
+	desc = "Традиционная погребальная одежда начала 22 века."
 	icon_state = "burial"
 	item_state = "burial"
 	has_sensor = NO_SENSORS
 
 /obj/item/clothing/under/misc/overalls
 	name = "laborer's overalls"
-	desc = "A set of durable overalls for getting the job done."
+	desc = "Прочный рабочий комбинезон, в котором можно взяться за дело."
 	icon_state = "overalls"
 	item_state = "lb_suit"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/misc/assistantformal
 	name = "assistant's formal uniform"
-	desc = "An assistant's formal-wear. Why an assistant needs formal-wear is still unknown."
+	desc = "Парадная одежда ассистента. Зачем ассистенту парадная одежда, до сих пор неизвестно."
 	icon_state = "assistant_formal"
 	item_state = "gy_suit"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/misc/staffassistant
 	name = "staff assistant's jumpsuit"
-	desc = "It's a generic grey jumpsuit. That's about what assistants are worth, anyway."
+	desc = "Обычный серый комбинезон. Большего ассистенты, впрочем, и не заслуживают."
 	icon = 'goon/icons/obj/item_js_rank.dmi'
 	mob_overlay_icon = 'goon/icons/mob/worn_js_rank.dmi'
 	icon_state = "assistant"
@@ -119,7 +119,7 @@
 
 /obj/item/clothing/under/croptop
 	name = "crop top"
-	desc = "We've saved money by giving you half a shirt!"
+	desc = "Мы сэкономили деньги, подарив вам половину рубашки!"
 	icon_state = "croptop"
 	body_parts_covered = CHEST|GROIN|ARMS
 	fitted = FEMALE_UNIFORM_TOP
@@ -127,7 +127,7 @@
 
 /obj/item/clothing/under/plasmaman
 	name = "plasma envirosuit"
-	desc = "A special containment suit that allows plasma-based lifeforms to exist safely in an oxygenated environment, and automatically extinguishes them in a crisis. Despite being airtight, it's not spaceworthy."
+	desc = "Специальный защитный костюм, позволяющий плазменным формам жизни безопасно существовать в кислородной среде и автоматически тушащий их при возгорании. Несмотря на герметичность, не пригоден для выхода в открытый космос."
 	icon_state = "plasmaman"
 	item_state = "plasmaman"
 	armor_type = /datum/armor/under_plasmaman
@@ -172,13 +172,13 @@
 
 /obj/item/extinguisher_refill
 	name = "envirosuit extinguisher cartridge"
-	desc = "A cartridge loaded with a compressed extinguisher mix, used to refill the automatic extinguisher on plasma envirosuits."
+	desc = "Картридж со сжатой огнетушащей смесью для заправки автоматического огнетушителя в герметичных костюмах плазмаменов."
 	icon_state = "plasmarefill"
 	icon = 'icons/obj/device.dmi'
 
 /obj/item/clothing/under/misc/gear_harness
 	name = "Gear Harness"
-	desc = "A simple, inconspicuous harness replacement for a jumpsuit."
+	desc = "Простая неприметная портупея для ношения вместо комбинезона."
 	limb_integrity = 180
 	icon_state = "gear_harness"
 	item_state = "gear_harness"
@@ -200,7 +200,7 @@
 
 /obj/item/clothing/under/misc/durathread
 	name = "durathread jumpsuit"
-	desc = "A jumpsuit made from durathread, its resilient fibres provide some protection to the wearer."
+	desc = "Комбинезон из дюраткани. Его прочные волокна обеспечивают владельцу некоторую защиту."
 	icon_state = "durathread"
 	item_state = "durathread"
 	can_adjust = FALSE
@@ -208,7 +208,7 @@
 
 /obj/item/clothing/under/misc/durathread/skirt
 	name = "durathread jumpskirt"
-	desc = "A jumpsuit made from durathread, its resilient fibres provide some protection to the wearer. Being a short skirt, it naturally doesn't protect the legs."
+	desc = "Юбка-комбинезон из дюраткани. Её прочные волокна обеспечивают владельцу некоторую защиту. Короткая юбка, естественно, не защищает ноги."
 	icon_state = "duraskirt"
 	item_state = "duraskirt"
 	can_adjust = FALSE
@@ -219,7 +219,7 @@
 
 /obj/item/clothing/under/misc/squatter
 	name = "Slav Squatter Tracksuit"
-	desc = "Cyka blyat."
+	desc = "Сука блядь."
 	icon_state = "squatteroutfit"
 	item_state = "squatteroutfit"
 	alternate_screams = RUSSIAN_SCREAMS
@@ -234,7 +234,7 @@
 
 /obj/item/clothing/under/misc/blue_camo
 	name = "Russian Blue Camo"
-	desc = "Drop and give me dvadtsat!"
+	desc = "Упор лёжа принять! Отжаться двадцать раз!"
 	icon_state = "russobluecamo"
 	item_state = "russobluecamo"
 	alternate_screams = RUSSIAN_SCREAMS
@@ -243,7 +243,7 @@
 
 /obj/item/clothing/under/misc/keyholesweater
 	name = "keyhole sweater"
-	desc = "What is the point of this, anyway?"
+	desc = "Какой вообще в этом смысл?"
 	icon_state = "keyholesweater"
 	item_state = "keyholesweater"
 	can_adjust = FALSE
@@ -269,7 +269,7 @@
 
 /obj/item/clothing/under/misc/corporateuniform
 	name = "corporate uniform"
-	desc = "A comfortable, tight fitting jumpsuit made of premium materials. Not space-proof."
+	desc = "Удобный облегающий комбинезон из материалов премиум-класса. Не пригоден для открытого космоса."
 	icon_state = "tssuit"
 	item_state = "r_suit"
 	can_adjust = FALSE
@@ -277,7 +277,7 @@
 
 /obj/item/clothing/under/misc/poly_shirt
 	name = "polychromic button-up shirt"
-	desc = "A fancy button-up shirt made with polychromic threads."
+	desc = "Нарядная рубашка на пуговицах, сшитая из полихромных нитей."
 	icon_state = "polysuit"
 	item_state = "sl_suit"
 	mutantrace_variation = NONE
@@ -288,7 +288,7 @@
 
 /obj/item/clothing/under/misc/polyshorts
 	name = "polychromic shorts"
-	desc = "For ease of movement and style."
+	desc = "Для легкости движений и стиля."
 	icon_state = "polyshorts"
 	item_state = "rainbow"
 	can_adjust = FALSE
@@ -300,7 +300,7 @@
 
 /obj/item/clothing/under/misc/polyjumpsuit
 	name = "polychromic tri-tone jumpsuit"
-	desc = "A fancy jumpsuit made with polychromic threads."
+	desc = "Нарядный комбинезон, сшитый из полихромных нитей."
 	icon_state = "polyjump"
 	item_state = "rainbow"
 	can_adjust = FALSE
@@ -312,7 +312,7 @@
 
 /obj/item/clothing/under/misc/poly_bottomless
 	name = "polychromic bottomless shirt"
-	desc = "Great for showing off your underwear in dubious style."
+	desc = "Отлично подходит для демонстрации нижнего белья в сомнительном стиле."
 	icon_state = "polybottomless"
 	item_state = "rainbow"
 	body_parts_covered = CHEST|ARMS	//Because there's no bottom included
@@ -325,7 +325,7 @@
 
 /obj/item/clothing/under/misc/poly_tanktop
 	name = "polychromic tank top"
-	desc = "For those lazy summer days."
+	desc = "Для тех ленивых летних дней."
 	icon_state = "polyshimatank"
 	item_state = "rainbow"
 	body_parts_covered = CHEST|GROIN
@@ -340,14 +340,14 @@
 
 /obj/item/clothing/under/misc/poly_tanktop/female
 	name = "polychromic feminine tank top"
-	desc = "Great for showing off your chest in style. Not recommended for males."
+	desc = "Отлично подходит для стильной демонстрации груди. Не рекомендуется мужчинам."
 	icon_state = "polyfemtankpantsu"
 	poly_states = 2
 	poly_colors = list("#808080", "#FF3535")
 
 /obj/item/clothing/under/misc/black_dress
 	name = "little black dress"
-	desc = "A small black dress."
+	desc = "Маленькое черное платье."
 	icon_state = "littleblackdress_s"
 	item_state = "littleblackdress_s"
 	fitted = FEMALE_UNIFORM_TOP
@@ -356,7 +356,7 @@
 
 /obj/item/clothing/under/misc/pinktutu
 	name = "pink tutu"
-	desc = "A pink tutu."
+	desc = "Розовая пачка."
 	icon_state = "pinktutu_s"
 	item_state = "pinktutu_s"
 	fitted = FEMALE_UNIFORM_TOP
@@ -365,7 +365,7 @@
 
 /obj/item/clothing/under/misc/bathrobe
 	name = "bathrobe"
-	desc = "A blue bathrobe."
+	desc = "Синий халат."
 	icon_state = "bathrobe"
 	item_state = "bathrobe"
 	fitted = FEMALE_UNIFORM_TOP
@@ -374,28 +374,28 @@
 
 /obj/item/clothing/under/misc/mechsuitred
 	name = "red mech suit"
-	desc = "What are you, stupid?"
+	desc = "Ты что, глупый?"
 	icon_state = "red_mech_suit"
 	item_state = "red_mech_suit"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/misc/mechsuitwhite
 	name = "white mech suit"
-	desc = "...Mom?"
+	desc = "...Мама?"
 	icon_state = "white_mech_suit"
 	item_state = "white_mech_suit"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/misc/mechsuitblue
 	name = "blue mech suit"
-	desc = "Get in the damn robot already!"
+	desc = "Садитесь уже в чертового робота!"
 	icon_state = "blue_mech_suit"
 	item_state = "blue_mech_suit"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/raccveralls_alt
 	name = "Loose Overalls"
-	desc = "A not-so-tight, and definitely not form fitting pair of overalls."
+	desc = "Не очень тесный и определенно не сидящий по фигуре комбинезон."
 	icon_state = "raccveralls_alt"
 	item_state = "raccveralls_alt"
 	can_adjust = FALSE
@@ -403,7 +403,7 @@
 
 /obj/item/clothing/under/occult
 	name = "Occult collector's outfit"
-	desc = "A set of clothes fit for someone dapper that isn't afraid of getting dirty."
+	desc = "Комплект одежды для щеголеватых людей, которые не боятся испачкаться."
 	icon_state = "occultoutfit"
 	body_parts_covered = CHEST|GROIN|ARMS
 	mutantrace_variation = STYLE_DIGITIGRADE | STYLE_NO_ANTHRO_ICON

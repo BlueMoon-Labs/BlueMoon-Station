@@ -11,7 +11,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Обычные настенные часы. Идеально подходят, чтобы смотреть на них вместо работы.";
 	pixel_x = -32
 	},
 /turf/open/floor/plasteel/rivets,
@@ -37,7 +37,7 @@
 /obj/structure/sign/basic{
 	icon_state = "calendar";
 	name = "wall calendar";
-	desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+	desc = "Старомодный настенный календарь. С современными технологиями он, может, и устарел, но офис всё ещё трудно представить без него.";
 	pixel_x = -32
 	},
 /turf/open/floor/plasteel/rivets,

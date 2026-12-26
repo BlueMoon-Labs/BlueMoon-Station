@@ -1,12 +1,12 @@
 /obj/item/clothing/head/beret/sec/peacekeeper/cap
 	name = "peacekeeper cap"
-	desc = "A robust cap of the peace centered officer."
+	desc = "Прочная фуражка офицера, предпочитающего мирное решение конфликтов."
 	icon_state = "policecadetcap"
 	item_state = "policecadetcap"
 
 /obj/item/clothing/head/warden/peacekeeper
 	name = "warden's peacekeeper cap"
-	desc = "A robust cap of the peace centered Warden."
+	desc = "Прочная фуражка смотрителя, предпочитающего мирное решение конфликтов."
 	icon_state = "policewardencap"
 	item_state = "policewardencap"
 	icon = 'modular_splurt/icons/obj/clothing/head.dmi'
@@ -15,7 +15,7 @@
 
 /obj/item/clothing/head/blueshield/formal
 	name = "blueshield formal beret"
-	desc = "The robust beret for the Blueshield. A formal variant of the standard beret."
+	desc = "Прочный берет Синего Щита. Парадный вариант стандартного берета."
 	icon_state = "blueshield"
 	item_state = "blueshield"
 	icon = 'modular_splurt/icons/obj/clothing/head.dmi'
@@ -23,7 +23,7 @@
 
 /obj/item/clothing/head/HoS/peacekeeper
 	name = "head of security's peacekeeper cap"
-	desc = "A robust cap of the peace centered Head of Security."
+	desc = "Надёжная фуражка главы службы безопасности, предпочитающего мирное решение конфликтов."
 	icon_state = "policechiefcap"
 	item_state = "policechiefcap"
 	icon = 'modular_splurt/icons/obj/clothing/head.dmi'
@@ -31,7 +31,7 @@
 
 /obj/item/clothing/head/beret/sec/peacekeeper
 	name = "peacekeeper beret"
-	desc = "A robust beret with a grey variant of the security insignia emblazoned on it. This one is modeled is design to make people less scared of an officer."
+	desc = "Прочный берет с изображением серого варианта охранного знака. Этот смоделирован для того, чтобы люди меньше боялись офицера."
 	icon_state = "policeberet"
 	item_state = "policeberet"
 	icon = 'modular_splurt/icons/obj/clothing/head.dmi'
@@ -39,7 +39,7 @@
 
 /obj/item/clothing/head/helmet/metrocop
 	name = "Civil Protection Helmet"
-	desc = "Sadly lacks a working voice encoder."
+	desc = "К сожалению, отсутствует работающий голосовой кодер."
 	icon_state = "metrocop_helmet"
 	item_state = "metrocop_helmet"
 	icon = 'modular_splurt/icons/obj/clothing/head.dmi'
@@ -52,26 +52,26 @@
 
 /obj/item/clothing/head/beret/sec/peacekeeper/warden
 	name = "warden's peacekeeper beret"
-	desc = "A robust beret with a red variant of the security insignia emblazoned on it. This one is issued to wardens."
+	desc = "Прочный берет с красным вариантом охранного знака. Его выдают смотрителям."
 	icon_state = "policeberetred"
 	item_state = "policeberetred"
 
 /obj/item/clothing/head/beret/sec/peacekeeper/hos
 	name = "head of security's peacekeeper beret"
-	desc = "A robust beret with a gold variant of the security insignia emblazoned on it. This one is issued to the Head of Security."
+	desc = "Прочный берет с изображением золотого варианта знака безопасности. Выдается руководителю службы безопасности."
 	icon_state = "policeberetgold"
 	item_state = "policeberetgold"
 
 /obj/item/clothing/head/helmet/brigdoc
 	name = "brig physician helmet"
-	desc = "Keep your head safe while under fire."
+	desc = "Берегите голову, находясь под огнем."
 	icon_state = "secmed_helmet"
 	item_state = "secmed_helmet"
 	can_flashlight = TRUE
 
 /obj/item/clothing/head/beret/sec/bitch
 	name = "security's bitch beret"
-	desc = "A softer beret with the word 'BITCH' embroidered on it in pink thread."
+	desc = "Мягкий берет, на котором розовыми нитками вышито слово «СУКА»."
 	icon = 'modular_splurt/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi'
 	icon_state = "bitchberet"

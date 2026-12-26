@@ -1,6 +1,6 @@
 /**********************Mining Scanners**********************/
 /obj/item/mining_scanner
-	desc = "A scanner that checks surrounding rock for useful minerals; it can also be used to stop gibtonite detonations."
+	desc = "Сканер, проверяющий окружающую породу на наличие полезных минералов; его также можно использовать для остановки детонации гибтонита."
 	name = "manual mining scanner"
 	icon = 'icons/obj/device.dmi'
 	icon_state = "miningmanual"
@@ -31,7 +31,7 @@
 	qdel(src)
 
 /obj/item/t_scanner/adv_mining_scanner
-	desc = "A scanner that automatically checks surrounding rock for useful minerals; it can also be used to stop gibtonite detonations. This one has an extended range."
+	desc = "Сканер, который автоматически проверяет окружающую породу на наличие полезных минералов; его также можно использовать для остановки детонации гибтонита. У этой модели увеличен радиус действия."
 	name = "advanced automatic mining scanner"
 	icon_state = "adv_mining0"
 	item_state = "analyzer"
@@ -46,7 +46,7 @@
 
 /obj/item/t_scanner/adv_mining_scanner/lesser
 	name = "automatic mining scanner"
-	desc = "A scanner that automatically checks surrounding rock for useful minerals; it can also be used to stop gibtonite detonations."
+	desc = "Сканер, который автоматически проверяет окружающую породу на наличие полезных минералов; его также можно использовать для остановки детонации гибтонита."
 	icon_state = "mining0"
 	range = 4
 	cooldown = 50

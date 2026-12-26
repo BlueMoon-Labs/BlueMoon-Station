@@ -88,7 +88,7 @@
 /area/template_noop)
 "m" = (
 /obj/structure/festivus{
-	desc = "This fireman's pole serves no purpose, leading nowhere.";
+	desc = "Этот пожарный шест бесполезен и никуда не ведет.";
 	name = "fireman pole";
 	pixel_x = -16
 	},

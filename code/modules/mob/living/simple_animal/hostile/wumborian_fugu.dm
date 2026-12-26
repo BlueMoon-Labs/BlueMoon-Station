@@ -1,7 +1,7 @@
 //A fragile mob that becomes temporarily invincible and large to attack
 /mob/living/simple_animal/hostile/asteroid/fugu
 	name = "wumborian fugu"
-	desc = "The wumborian fugu rapidly increases its body mass in order to ward off its prey. Great care should be taken to avoid it while it's in this state as it is nearly invincible, but it cannot maintain its form forever."
+	desc = "Вумборийская фугу быстро увеличивает массу тела, чтобы отогнать добычу. В таком состоянии она почти неуязвима, поэтому лучше держаться от неё подальше. Впрочем, вечно сохранять эту форму она не может."
 	icon = 'icons/mob/lavaland/64x64megafauna.dmi'
 	icon_state = "Fugu0"
 	icon_living = "Fugu0"
@@ -72,7 +72,7 @@
 
 /datum/action/innate/fugu/expand
 	name = "Inflate"
-	desc = "Temporarily increases your size, and makes you significantly more dangerous and tough! Do not bully the fugu!"
+	desc = "Временно увеличивает ваш размер и делает вас значительно опаснее и выносливее! Не издевайтесь над фугу!"
 	button_icon_state = "expand"
 
 /datum/action/innate/fugu/expand/Activate()
@@ -125,7 +125,7 @@
 
 /obj/item/fugu_gland
 	name = "wumborian fugu gland"
-	desc = "The key to the wumborian fugu's ability to increase its mass arbitrarily, this disgusting remnant can apply the same effect to other creatures, giving them great strength."
+	desc = "Этот отвратительный орган позволяет вумборийской фугу произвольно увеличивать свою массу. Он может наделить тем же свойством других существ, придавая им огромную силу."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "fugu_gland"
 	item_flags = NOBLUDGEON

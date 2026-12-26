@@ -63,7 +63,7 @@
 
 /obj/effect/portal/wormhole
 	name = "wormhole"
-	desc = "It looks highly unstable; It could close at any moment."
+	desc = "Выглядит крайне нестабильной и может закрыться в любой момент."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "anom"
 	mech_sized = TRUE

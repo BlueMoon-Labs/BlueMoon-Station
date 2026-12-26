@@ -10,9 +10,9 @@
 
 /obj/item/gun/energy/beam_rifle
 	name = "particle acceleration rifle"
-	desc = "An energy-based anti material marksman rifle that uses highly charged particle beams moving at extreme velocities to decimate whatever is unfortunate enough to be targeted by one. \
-		<span class='boldnotice'>Hold down left click while scoped to aim, when weapon is fully aimed (Tracer goes from red to green as it charges), release to fire. Moving while aiming or \
-		changing where you're pointing at while aiming will delay the aiming process depending on how much you changed.</span>"
+	desc = "Энергетическая снайперская винтовка для поражения техники, использующая пучки высокозаряженных частиц, движущихся с огромной скоростью, чтобы уничтожать всё, чему не повезёт оказаться на прицеле. \
+		<span class='boldnotice'>Смотря через оптический прицел, удерживайте левую кнопку мыши для наведения. Когда наведение завершится (по мере зарядки указатель меняет цвет с красного на зелёный), отпустите кнопку, чтобы выстрелить. Движение или \
+		смена направления прицеливания замедляют наведение тем сильнее, чем значительнее изменение.</span>"
 	icon = 'icons/obj/guns/energy.dmi'
 	icon_state = "esniper"
 	item_state = "esniper"
@@ -328,7 +328,7 @@
 
 /obj/item/ammo_casing/energy/beam_rifle
 	name = "particle acceleration lens"
-	desc = "Don't look into barrel!"
+	desc = "Не заглядывайте в ствол!"
 	var/wall_pierce_amount = 0
 	var/wall_devastate = 0
 	var/aoe_structure_range = 1

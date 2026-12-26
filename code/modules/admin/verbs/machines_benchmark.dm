@@ -16,7 +16,7 @@ GLOBAL_PROTECT(machines_benchmark_run)
 
 /datum/admins/proc/machines_benchmark()
 	set category = "Debug.3) Fixing"
-	set desc = "Records SSmachines performance metrics to a JSONL file for offline analysis."
+	set desc = "Записывает показатели производительности SSmachines в файл JSONL для автономного анализа."
 	set name = "Machines Benchmark"
 
 	var/datum/machines_benchmark/current = GLOB.machines_benchmark_run

@@ -17,7 +17,7 @@
 
 /obj/item/ammo_box/magazine/internal/hunting
 	name = "hunting rifle internal magazine"
-	desc = "Oh god, this shouldn't be here"
+	desc = "О боже, этого не должно быть здесь"
 	ammo_type = /obj/item/ammo_casing/a308
 	caliber = ".308"
 	max_ammo = 5

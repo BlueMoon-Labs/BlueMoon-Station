@@ -3,7 +3,7 @@
 
 /obj/machinery/reagentgrinder
 	name = "\improper All-In-One Grinder"
-	desc = "От компании BlenderTech. Will It Blend? Давайте проверим!"
+	desc = "От компании BlenderTech. Сможет ли он это перемолоть? Давайте проверим!"
 	icon = 'icons/obj/machines/kitchen.dmi'
 	icon_state = "juicer"
 	layer = BELOW_OBJ_LAYER
@@ -29,7 +29,7 @@
 	. = ..()
 	holdingitems = list()
 	beaker = new /obj/item/reagent_containers/glass/beaker/large(src)
-	beaker.desc += " May contain blended dust. Don't breathe this in!"
+	beaker.desc += " Может содержать пыль от перемолотых предметов. Не вдыхать!"
 
 /obj/machinery/reagentgrinder/constructed/Initialize(mapload)
 	. = ..()

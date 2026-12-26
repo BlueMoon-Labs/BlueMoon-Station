@@ -1,6 +1,6 @@
 /obj/item/firing_pin/kaiju
 	name = "kaiju firing pin" //Basically same as outback, but i changed so you cannot remove it
-	desc = "You shouldn't have this."
+	desc = "У тебя не должно быть этого."
 	icon_state = "firing_pin_explorer"
 	fail_message = "<span class='warning'>CANNOT FIRE WHILE ON STATION!</span>"
 	pin_removeable = FALSE

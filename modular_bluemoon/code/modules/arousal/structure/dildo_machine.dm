@@ -1,6 +1,6 @@
 /obj/structure/bed/dildo_machine
 	name = "Dildo machine"
-	desc = "It provides pleasure."
+	desc = "Это доставляет удовольствие."
 	icon = 'modular_bluemoon/icons/obj/structures/lewd_devices.dmi'
 	icon_state = "dilmachine"
 	anchored = TRUE
@@ -317,7 +317,7 @@
 
 /obj/item/dildo_machine_kit
 	name = "dildo machine construction kit"
-	desc = "Construction requires a screwdriver. Put it on the ground first!"
+	desc = "Для сборки потребуется отвёртка. Сначала положите на пол!"
 	icon = 'modular_bluemoon/icons/obj/structures/lewd_devices.dmi'
 	icon_state = "kit"
 	throwforce = 0

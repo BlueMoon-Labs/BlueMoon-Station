@@ -1,6 +1,6 @@
 /obj/item/implant/krav_maga
 	name = "krav maga implant"
-	desc = "Teaches you the arts of Krav Maga in 5 short instructional videos beamed directly into your eyeballs."
+	desc = "Научит вас искусству крав-мага в 5 коротких обучающих видеороликах, которые транслируются прямо вам в глаза."
 	icon = 'icons/obj/wizard.dmi'
 	icon_state ="scroll2"
 	activated = 1
@@ -32,6 +32,6 @@
 
 /obj/item/implantcase/krav_maga
 	name = "implant case - 'Krav Maga'"
-	desc = "A glass case containing an implant that can teach the user the arts of Krav Maga."
+	desc = "Стеклянный футляр с имплантом, обучающим носителя искусству крав-мага."
 	imp_type = /obj/item/implant/krav_maga
 

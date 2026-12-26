@@ -1,6 +1,6 @@
 /obj/item/bombcore/miniature/pizza
 	name = "pizza bomb"
-	desc = "Special delivery!"
+	desc = "Специальная доставка!"
 	icon_state = "pizzabomb_inactive"
 	item_state = "eshield0"
 	lefthand_file = 'icons/mob/inhands/equipment/shields_lefthand.dmi'
@@ -8,7 +8,7 @@
 
 /obj/item/pizzabox
 	name = "pizza box"
-	desc = "A box suited for pizzas."
+	desc = "Коробка, подходящая для пиццы."
 	icon = 'icons/obj/food/containers.dmi'
 	icon_state = "pizzabox"
 	item_state = "pizzabox"
@@ -46,19 +46,19 @@
 	desc = initial(desc)
 	if(open)
 		if(pizza)
-			desc = "[desc] It appears to have \a [pizza] inside. Use your other hand to take it out."
+			desc = "[desc] Кажется, внутри находится \a [pizza]. Используйте другую руку, чтобы вынуть его."
 		if(bomb)
-			desc = "[desc] Wait, what?! It has \a [bomb] inside!"
+			desc = "[desc] Подожди, что?! Внутри находится \a [bomb]!"
 			if(bomb_defused)
-				desc = "[desc] The bomb seems inert. Use your other hand to activate it."
+				desc = "[desc] Бомба кажется инертной. Используйте другую руку, чтобы активировать её."
 			if(bomb_active)
-				desc = "[desc] It looks like it's about to go off!"
+				desc = "[desc] Похоже, она вот-вот взорвётся!"
 	else
 		var/obj/item/pizzabox/box = boxes.len ? boxes[boxes.len] : src
 		if(boxes.len)
-			desc = "A pile of boxes suited for pizzas. There appear to be [boxes.len + 1] boxes in the pile."
+			desc = "Стопка коробок для пиццы. Количество коробок в стопке: [boxes.len + 1]."
 		if(box.boxtag != "")
-			desc = "[desc] The [boxes.len ? "top box" : "box"]'s tag reads: [box.boxtag]"
+			desc = "[desc] Надпись на [boxes.len ? "верхней коробке" : "коробке"]: [box.boxtag]."
 
 	// Icon/Overlays
 	cut_overlays()

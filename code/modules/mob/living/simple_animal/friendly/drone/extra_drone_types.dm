@@ -62,7 +62,7 @@
 
 /mob/living/simple_animal/drone/syndrone
 	name = "Syndrone"
-	desc = "A modified maintenance drone. This one brings with it the feeling of terror."
+	desc = "Модифицированный технический дрон. От него веет ужасом."
 	icon_state = "drone_synd"
 	icon_living = "drone_synd"
 	picked = TRUE //the appearence of syndrones is static, you don't get to change it.
@@ -122,11 +122,11 @@
 
 /mob/living/simple_animal/drone/snowflake/Initialize(mapload)
 	. = ..()
-	desc += " This drone appears to have a complex holoprojector built on its 'head'."
+	desc += " Похоже, в «голову» этого дрона встроен сложный голопроектор."
 
 /obj/item/drone_shell/syndrone
 	name = "Syndicate Drone Shell"
-	desc = "A shell of a syndrone, a modified maintenance drone designed to infiltrate and annihilate."
+	desc = "Корпус синдрона — модифицированного технического дрона, предназначенного для проникновения и уничтожения."
 	icon_state = "syndrone_item"
 	drone_type = /mob/living/simple_animal/drone/syndrone
 
@@ -136,7 +136,7 @@
 
 /obj/item/drone_shell/syndrone/badass/inteqdrone
 	name = "InteQ Drone Shell"
-	desc = "A shell of a InteQ Drone, a modified maintenance drone designed to infiltrate and annihilate."
+	desc = "Корпус дрона InteQ — модифицированного технического дрона, предназначенного для проникновения и уничтожения."
 	icon_state = "inteqdrone_item"
 	drone_type = /mob/living/simple_animal/drone/syndrone/badass/inteq
 
@@ -146,7 +146,7 @@
 
 /obj/item/drone_shell/snowflake
 	name = "snowflake drone shell"
-	desc = "A shell of a snowflake drone, a maintenance drone with a built in holographic projector to display hats and masks."
+	desc = "Корпус особого технического дрона со встроенным голографическим проектором для отображения шляп и масок."
 	drone_type = /mob/living/simple_animal/drone/snowflake
 
 /mob/living/simple_animal/drone/polymorphed
@@ -169,7 +169,7 @@
 
 /obj/item/drone_shell/dusty
 	name = "derelict drone shell"
-	desc = "A long-forgotten drone shell. It seems kind of... Space Russian."
+	desc = "Давно забытый корпус дрона. В нём есть что-то... косморусское."
 	drone_type = /mob/living/simple_animal/drone/derelict
 
 /mob/living/simple_animal/drone/derelict
@@ -178,7 +178,7 @@
 
 /mob/living/simple_animal/drone/cogscarab
 	name = "cogscarab"
-	desc = "A strange, drone-like machine. It constantly emits the hum of gears."
+	desc = "Странная машина, похожая на дрон. Постоянно издает гул шестерен."
 	icon_state = "drone_clock"
 	icon_living = "drone_clock"
 	icon_dead = "drone_clock_dead"

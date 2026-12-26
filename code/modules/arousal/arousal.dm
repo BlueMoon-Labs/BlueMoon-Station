@@ -517,5 +517,5 @@
 /mob/living/carbon/human/verb/climax_verb()
 	set category = "IC"
 	set name = "Climax"
-	set desc = "Lets you choose a couple ways to ejaculate."
+	set desc = "Позволяет вам выбрать пару способов эякуляции."
 	mob_climax()

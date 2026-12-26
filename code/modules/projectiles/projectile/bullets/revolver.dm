@@ -192,7 +192,7 @@
 
 /obj/item/ammo_casing/cal41/rubber
 	name= ".41 rubber bullet casing"
-	desc = "An .41 rubber casing."
+	desc = "Патрон калибра .41 с резиновой пулей."
 	caliber = ".41cal"
 	projectile_type = /obj/item/projectile/bullet/cal41/rubber
 	can_be_printed = TRUE
@@ -209,7 +209,7 @@
 
 /obj/item/ammo_casing/cal41/lethal
 	name= ".41 bullet casing"
-	desc = "An .41 casing."
+	desc = "Патрон калибра .41."
 	caliber = ".41cal"
 	projectile_type = /obj/item/projectile/bullet/cal41/lethal
 	can_be_printed = TRUE
@@ -225,7 +225,7 @@
 
 /obj/item/ammo_casing/cal41/incendiary
 	name= ".41 bullet casing"
-	desc = "An .41 casing."
+	desc = "Патрон калибра .41."
 	caliber = ".41cal"
 	projectile_type = /obj/item/projectile/bullet/cal41/incendiary
 	can_be_printed = TRUE
@@ -250,7 +250,7 @@
 
 /obj/item/ammo_casing/cal41/dumdum
 	name= ".41 incendiary dumdum casing"
-	desc = "An .41 dumdum casing."
+	desc = "Патрон калибра .41 с пулей дум-дум."
 	caliber = ".41cal"
 	projectile_type = /obj/item/projectile/bullet/cal41/dumdum
 	can_be_printed = TRUE
@@ -271,7 +271,7 @@
 
 /obj/item/ammo_casing/cal41/magnum
 	name= ".41 Remington Magnum casing"
-	desc = "An .41 Remington Magnum"
+	desc = "Патрон .41 Remington Magnum."
 	caliber = ".41cal"
 	projectile_type = /obj/item/projectile/bullet/cal41/magnum
 	can_be_printed = TRUE
@@ -289,7 +289,7 @@
 
 /obj/item/ammo_casing/cal41/fmj
 	name= ".41 FMJ casing"
-	desc = "An .41 FMJ bullet"
+	desc = "Патрон калибра .41 с оболочечной пулей."
 	caliber = ".41cal"
 	projectile_type = /obj/item/projectile/bullet/cal41/fmj
 	can_be_printed = TRUE
@@ -306,7 +306,7 @@
 
 /obj/item/ammo_casing/cal41/taser
 	name= ".41 taser"
-	desc = "An .41 taser round"
+	desc = "Электрошоковый патрон калибра .41."
 	caliber = ".41cal"
 	projectile_type = /obj/item/projectile/energy/electrode/cal41
 	can_be_printed = TRUE
@@ -323,7 +323,7 @@
 
 /obj/item/ammo_casing/cal41/ion
 	name= ".41 ion"
-	desc = "An .41 ion round"
+	desc = "Ионный патрон калибра .41"
 	caliber = ".41cal"
 	projectile_type = /obj/item/projectile/bullet/c45/ion
 	can_be_printed = TRUE
@@ -332,7 +332,7 @@
 
 /obj/item/ammo_casing/cal41/ratshot //30 урона впритык, что меньше чем обычная пуля, но бонус травм, если без брони. Буквально стрелять по крысам, свармерам и прочим мелким и быстрым тварям
 	name= ".41 ratshot"
-	desc = "An .41 ratshot round for rat shooting. 10 pellets but very bad damage"
+	desc = "Дробовой патрон .41 для стрельбы по крысам. 10 дробинок, но очень слабый урон."
 	caliber = ".41cal"
 	projectile_type = /obj/item/projectile/bullet/pellet/ratshot	
 	can_be_printed = TRUE
@@ -352,7 +352,7 @@
 
 /obj/item/ammo_casing/cal41/ricochet
 	name= ".41 ricochet"
-	desc = "An .41 expensive rounds for ricocheting. High chance to shoot yourself!"
+	desc = "Дорогие патроны .41 для рикошета. Высокий шанс застрелиться!"
 	caliber = ".41cal"
 	projectile_type = /obj/item/projectile/bullet/cal41/ric
 	can_be_printed = TRUE
@@ -374,7 +374,7 @@
 
 /obj/item/ammo_casing/cal410
 	name= ".410 rubber shot"
-	desc = "An .410 rubber shot."
+	desc = "Резиновая дробь калибра .410."
 	caliber = ".410cal"
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "410rubber"
@@ -402,7 +402,7 @@
 
 /obj/item/ammo_casing/cal410/lethal
 	name= ".410 snakeshot"
-	desc = "An .410 snakeshot."
+	desc = "Дробовой патрон калибра .410 для стрельбы по змеям."
 	caliber = ".410cal"
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "410snakeshot"
@@ -424,7 +424,7 @@
 
 /obj/item/ammo_casing/cal410/slug //Урон на 2 больше чем у револьвера сб, но разброс при стрельбе
 	name= ".410 slug shot"
-	desc = "An .410 slug shot."
+	desc = "Пулевой патрон калибра .410."
 	caliber = ".410cal"
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "410slug"

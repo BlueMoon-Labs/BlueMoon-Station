@@ -1080,7 +1080,7 @@
 "gw" = (
 /obj/structure/table/reinforced,
 /obj/machinery/computer/security/telescreen/interrogation{
-	desc = "A telescreen that connects to the the syndicate camera network.";
+	desc = "Телеэкран, подключённый к сети камер Синдиката.";
 	name = "Cameras monitor";
 	network = list("fsci");
 	req_one_access_txt = "152";
@@ -1973,7 +1973,7 @@
 /area/ruin/space/has_grav/bluemoon/solfed_ship/atmos)
 "lm" = (
 /obj/machinery/chem_master/condimaster{
-	desc = "Looks like a knock-off chem-master. Perhaps useful for separating liquids when mixing drinks precisely. Also dispenses condiments.";
+	desc = "Похоже на подделку химмастера. Может пригодиться для точного смешивания напитков и разделения жидкостей. Также выдаёт приправы.";
 	name = "HoochMaster Deluxe"
 	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
@@ -2299,7 +2299,7 @@
 "nb" = (
 /obj/effect/turf_decal/tile/dark_blue/fourcorners,
 /obj/machinery/computer/security{
-	desc = "Used to access interrogation room camera.";
+	desc = "Используется для доступа к камере в комнате для допросов.";
 	dir = 4;
 	name = "Ship cameras console";
 	network = list("fsc","fsci");
@@ -2755,7 +2755,7 @@
 	},
 /obj/item/slimecross/industrial/silver,
 /obj/item/areaeditor/blueprints{
-	desc = "Use to build new structures in the wastes.";
+	desc = "Используйте для строительства новых построек на пустошах.";
 	name = "outpost blueprints"
 	},
 /obj/item/card/emag,
@@ -3198,7 +3198,7 @@
 	req_access = "152";
 	req_access_txt = "152";
 	name = "officer's closet";
-	desc = "Solar Federation officers ammunition"
+	desc = "Амуниция офицеров Солнечной Федерации"
 	},
 /obj/item/clothing/shoes/combat,
 /obj/item/clothing/glasses/sunglasses,
@@ -4071,7 +4071,7 @@
 /area/ruin/space/has_grav/bluemoon/solfed_ship/atmos)
 "xK" = (
 /obj/machinery/computer/security{
-	desc = "Used to access interrogation room camera.";
+	desc = "Используется для доступа к камере в комнате для допросов.";
 	dir = 8;
 	name = "Ship cameras console";
 	network = list("fsc","fsci");
@@ -4769,7 +4769,7 @@
 /obj/item/clothing/shoes/combat,
 /obj/item/storage/belt/military/assault,
 /obj/item/clothing/head/warden/drill{
-	desc = "A special armored campaign hat with the IRMG insignia emblazoned on it. Uses reinforced fabric to offer sufficient protection.";
+	desc = "Специальная бронированная армейская шляпа с эмблемой IRMG. Усиленная ткань обеспечивает достаточную защиту.";
 	name = "master at arms' campaign hat"
 	},
 /obj/item/megaphone/sec,
@@ -4777,7 +4777,7 @@
 	req_access = "152";
 	req_access_txt = "152";
 	name = "officer's closet";
-	desc = "Solar Federation officers ammunition"
+	desc = "Амуниция офицеров Солнечной Федерации"
 	},
 /obj/item/clothing/suit/space/hardsuit/ert/alert/sol/adv,
 /obj/item/gun/ballistic/shotgun/riot/syndicate,

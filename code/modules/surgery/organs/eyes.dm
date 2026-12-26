@@ -7,7 +7,7 @@
 	ru_name = "глаза"
 	ru_name_capital = "Глаза"
 	icon_state = "eyeballs"
-	desc = "I see you!"
+	desc = "Я вижу тебя!"
 	zone = BODY_ZONE_PRECISE_EYES
 	slot = ORGAN_SLOT_EYES
 	gender = PLURAL
@@ -154,7 +154,7 @@
 
 /obj/item/organ/eyes/night_vision
 	name = "shadow eyes"
-	desc = "A spooky set of eyes that can see in the dark."
+	desc = "Жуткие глаза, которые видят в темноте."
 	see_in_dark = 8
 	lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_VISIBLE
 	actions_types = list(/datum/action/item_action/organ_action/use)
@@ -190,22 +190,22 @@
 
 /obj/item/organ/eyes/night_vision/alien
 	name = "alien eyes"
-	desc = "It turned out they had them after all!"
+	desc = "Оказалось, они все-таки были!"
 	sight_flags = SEE_MOBS
 
 /obj/item/organ/eyes/night_vision/zombie
 	name = "undead eyes"
-	desc = "Somewhat counterintuitively, these half-rotten eyes actually have superior vision to those of a living human."
+	desc = "Как это ни парадоксально, но эти полуистлевшие глаза на самом деле имеют лучшее зрение, чем у живого человека."
 	sight_flags = SEE_MOBS
 
 /obj/item/organ/eyes/night_vision/nightmare
 	name = "burning red eyes"
-	desc = "Even without their shadowy owner, looking at these eyes gives you a sense of dread."
+	desc = "Даже без своего теневого владельца эти глаза внушают ужас."
 	icon_state = "burning_eyes"
 
 /obj/item/organ/eyes/night_vision/mushroom
 	name = "fung-eye"
-	desc = "While on the outside they look inert and dead, the eyes of mushroom people are actually very advanced."
+	desc = "Хотя снаружи они выглядят инертными и мертвыми, глаза гриболюдей на самом деле очень развиты."
 	low_light_cutoff = list(0, 15, 20)
 	medium_light_cutoff = list(0, 20, 35)
 	high_light_cutoff = list(0, 40, 50)
@@ -216,7 +216,7 @@
 	name = "robotic eyes"
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi' //BLUEMOON ADD респрайты киберглаз
 	icon_state = "cybernetic_eyeballs"
-	desc = "Your vision is augmented."
+	desc = "Ваше зрение расширено."
 	status = ORGAN_ROBOTIC
 	organ_flags = ORGAN_SYNTHETIC
 
@@ -251,7 +251,7 @@
 
 /obj/item/organ/eyes/robotic/toggled/xray
 	name = "\improper X-ray eyes"
-	desc = "These cybernetic eyes will give you X-ray vision. Blinking is futile."
+	desc = "Эти кибернетические глаза дадут вам рентгеновское зрение. Моргать бесполезно."
 	left_eye_color = "000"
 	right_eye_color = "000"
 	icon_state = "xray_eyes" //BLUEMOON ADD респрайты киберглаз
@@ -268,7 +268,7 @@
 
 /obj/item/organ/eyes/robotic/toggled/thermals
 	name = "thermal eyes"
-	desc = "These cybernetic eye implants will give you thermal vision. Vertical slit pupil included."
+	desc = "Эти кибернетические глазные имплантаты дадут вам тепловое зрение. В комплект входит вертикальный щелевой зрачок."
 	left_eye_color = "FC0"
 	right_eye_color = "FC0"
 	icon_state = "thermal_eyes" //BLUEMOON ADD респрайты киберглаз
@@ -301,7 +301,7 @@
 
 /obj/item/organ/eyes/robotic/toggled/w_shield
 	name = "shielded robotic eyes"
-	desc = "These reactive micro-shields will protect you from welders and flashes without obscuring your vision."
+	desc = "Эти автоматически срабатывающие микрощитки защитят вас от сварки и вспышек, не закрывая обзор."
 	icon_state = "shielded_eyes" //BLUEMOON ADD респрайты киберглаз
 	to_activate_text = "welding shields"
 	flash_protect = 2
@@ -318,7 +318,7 @@
 
 /obj/item/organ/eyes/robotic/flashlight
 	name = "flashlight eyes"
-	desc = "It's two flashlights rigged together with some wire. Why would you put these in someone's head?"
+	desc = "Это два фонарика, соединенные проволокой. Зачем вам вкладывать это в чью-то голову?"
 	left_eye_color ="fee5a3"
 	right_eye_color ="fee5a3"
 	icon = 'icons/obj/lighting.dmi'
@@ -365,7 +365,7 @@
 
 /obj/item/organ/eyes/robotic/toggled/glow
 	name = "High Luminosity Eyes"
-	desc = "Special glowing eyes, used by snowflakes who want to be special."
+	desc = "Особые светящиеся глаза для уникумов, желающих выделиться."
 	left_eye_color = "000"
 	right_eye_color = "000"
 	actions_types = list(/datum/action/item_action/organ_action/use, /datum/action/item_action/organ_action/toggle)
@@ -557,12 +557,12 @@
 
 /obj/item/organ/eyes/insect
 	name = "insect eyes"
-	desc = "These eyes seem to have increased sensitivity to bright light, with no improvement to low light vision."
+	desc = "Кажется, что эти глаза имеют повышенную чувствительность к яркому свету без улучшения зрения при слабом освещении."
 	flash_protect = -1
 
 /obj/item/organ/eyes/ipc
 	name = "optical sensor array"
-	desc = "A paired optical sensor package built for IPC chassis."
+	desc = "Парный комплект оптических датчиков для шасси IPC."
 	icon_state = "cybernetic_eyeballs"
 	organ_flags = ORGAN_SYNTHETIC // BLUEMOON ADD - органы синтетиков не должны гнить и должны быть подвержены ЭМИ
 
@@ -583,7 +583,7 @@
 
 /obj/item/organ/eyes/night_vision/arachnid
 	name = "arachnid eyes"
-	desc = "These eyes seem to have increased sensitivity to bright light, offset by basic night vision."
+	desc = "Кажется, эти глаза обладают повышенной чувствительностью к яркому свету, что компенсируется базовым ночным зрением."
 	see_in_dark = 4
 	flash_protect = -1
 	low_light_cutoff = list(2, 8, 2)

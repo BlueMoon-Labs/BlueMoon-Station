@@ -1,6 +1,6 @@
 /obj/structure/fermenting_barrel
 	name = "wooden barrel"
-	desc = "A large wooden barrel. You can ferment fruits and such inside it, or just use it to hold liquid."
+	desc = "Большая деревянная бочка. В ней можно сбраживать фрукты и тому подобное или просто хранить жидкости."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "barrel"
 	density = TRUE
@@ -76,7 +76,7 @@
 
 /obj/structure/custom_keg
 	name = "Plasteel Keg"
-	desc = "A large plasteel keg. You can use it to hold liquids. You may wanna label this, too."
+	desc = "Большой бочонок из пластали. В нём можно хранить жидкости. Возможно, стоит ещё и наклеить этикетку."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "keg"
 	density = TRUE

@@ -206,7 +206,7 @@
 /obj/structure/table,
 /obj/effect/turf_decal/stripes/yellow/line,
 /obj/item/geiger_counter{
-	desc = "3.6 roentgen, not great, not terrible.";
+	desc = "3,6 рентген, не здорово и не ужасно.";
 	name = "\improper Roentgen counter"
 	},
 /turf/open/floor/plasteel/dark,

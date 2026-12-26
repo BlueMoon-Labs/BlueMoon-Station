@@ -1,6 +1,6 @@
 /obj/machinery/point_bank
 	name = "mining point bank"
-	desc = "A wall mounted machine that can be used to store and transfer mining points. Sharing is caring!"
+	desc = "Настенная машина, которую можно использовать для хранения и передачи очков добычи. Делиться – значит заботиться!"
 	icon = 'icons/obj/machines/mining_machines.dmi'
 	icon_state = "ore_redemption"
 	density = FALSE

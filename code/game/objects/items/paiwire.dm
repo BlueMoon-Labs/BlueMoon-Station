@@ -1,5 +1,5 @@
 /obj/item/pai_cable
-	desc = "A flexible coated cable with a universal jack on one end."
+	desc = "Гибкий кабель с защитным покрытием и универсальным разъемом на одном конце."
 	name = "data cable"
 	icon = 'icons/obj/power.dmi'
 	icon_state = "wire1"

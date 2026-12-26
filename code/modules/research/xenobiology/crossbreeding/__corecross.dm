@@ -26,7 +26,7 @@ To add a crossbreed:
 
 /obj/item/slimecross //The base type for crossbred extracts. Mostly here for posterity, and to set base case things.
 	name = "crossbred slime extract"
-	desc = "An extremely potent slime extract, formed through crossbreeding."
+	desc = "Чрезвычайно мощный экстракт слайма, полученный в результате скрещивания."
 	icon = 'icons/obj/slimecrossing.dmi'
 	icon_state = "base"
 	var/colour = "null"
@@ -86,7 +86,7 @@ To add a crossbreed:
 
 /obj/item/slimecrossbeaker //To be used as a result for extract reactions that make chemicals.
 	name = "result extract"
-	desc = "You shouldn't see this."
+	desc = "Вы не должны этого видеть."
 	icon = 'icons/obj/slimecrossing.dmi'
 	icon_state = "base"
 	var/del_on_empty = TRUE
@@ -112,19 +112,19 @@ To add a crossbreed:
 
 /obj/item/slimecrossbeaker/bloodpack //Pack of 50u blood. Deletes on empty.
 	name = "blood extract"
-	desc = "A sphere of liquid blood, somehow managing to stay together."
+	desc = "Сфера жидкой крови, каким-то образом сохраняющая целостность."
 	color = "#FF0000"
 	list_reagents = list(/datum/reagent/blood = 50)
 
 /obj/item/slimecrossbeaker/pax //5u synthpax.
 	name = "peace-inducing extract"
-	desc = "A small blob of synthetic pax."
+	desc = "Небольшая капля синтетического пакса."
 	color = "#FFCCCC"
 	list_reagents = list(/datum/reagent/pax/peaceborg = 5)
 
 /obj/item/slimecrossbeaker/omnizine //15u omnizine.
 	name = "healing extract"
-	desc = "A gelatinous extract of pure omnizine."
+	desc = "Желатиновый экстракт чистого омнизина."
 	color = "#FF00FF"
 	list_reagents = list(/datum/reagent/medicine/omnizine = 15)
 
@@ -158,7 +158,7 @@ To add a crossbreed:
 /obj/item/slimecrossbeaker/autoinjector/regenpack
 	ignore_flags = TRUE //It is, after all, intended to heal.
 	name = "mending solution"
-	desc = "A strange glob of sweet-smelling semifluid, which seems to stick to skin rather easily."
+	desc = "Странная капля сладко пахнущей полужидкости, которая, кажется, довольно легко прилипает к коже."
 	color = "#FF00FF"
 	list_reagents = list(/datum/reagent/medicine/regen_jelly = 20)
 
@@ -166,13 +166,13 @@ To add a crossbreed:
 	self_use_only = TRUE
 	ignore_flags = TRUE
 	name = "slime jelly bubble"
-	desc = "A sphere of slime jelly. It seems to stick to your skin, but avoids other surfaces."
+	desc = "Сфера слаймового желе. Кажется, она прилипает к коже, но избегает других поверхностей."
 	color = "#00FF00"
 	list_reagents = list(/datum/reagent/toxin/slimejelly = 50)
 
 /obj/item/slimecrossbeaker/autoinjector/peaceandlove
 	name = "peaceful distillation"
-	desc = "A light pink gooey sphere. Simply touching it makes you a little dizzy."
+	desc = "Светло-розовая липкая сфера. Простое прикосновение к ней вызывает лёгкое головокружение."
 	color = "#DDAAAA"
 	list_reagents = list(/datum/reagent/pax/peaceborg = 10, /datum/reagent/drug/space_drugs = 15) //Peace, dudes
 
@@ -182,6 +182,6 @@ To add a crossbreed:
 
 /obj/item/slimecrossbeaker/autoinjector/slimestimulant
 	name = "invigorating gel"
-	desc = "A bubbling purple mixture, designed to heal and boost movement."
+	desc = "Пузырящаяся фиолетовая смесь для лечения и повышения скорости передвижения."
 	color = "#FF00FF"
 	list_reagents = list(/datum/reagent/medicine/regen_jelly = 30, /datum/reagent/drug/methamphetamine = 9)

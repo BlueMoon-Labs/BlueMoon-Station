@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/deathclaw/funclaw
 	name = "Funclaw"
-	desc = "A massive, reptilian creature with powerful muscles, razor-sharp claws, and aggression to match. This one seems to have a strange look in its eyes.."
+	desc = "Массивное существо, напоминающее рептилию, с мощными мускулами, острыми как бритва когтями и соответствующей агрессией. У этого, кажется, странный взгляд в глазах.."
 	var/change_target_hole_cooldown = 0
 	var/chosen_hole
 	stat_attack = UNCONSCIOUS
@@ -14,12 +14,12 @@
 		mob_weight = MOB_WEIGHT_HEAVY_SUPER
 
 /mob/living/simple_animal/hostile/deathclaw/funclaw/gentle
-	desc = "A massive, reptilian creature with powerful muscles, razor-sharp claws, and aggression to match. This one has the bedroom eyes.."
+	desc = "Массивное существо, напоминающее рептилию, с мощными мускулами, острыми как бритва когтями и соответствующей агрессией. У этого томный, соблазняющий взгляд..."
 	deathclaw_mode = "gentle"
 
 /mob/living/simple_animal/hostile/deathclaw/funclaw/abomination
 	name = "Exiled Deathclaw"
-	desc = "A massive, reptilian creature with powerful muscles, razor-sharp claws, and aggression to match. This one has a strange smell for some reason.."
+	desc = "Массивное существо, напоминающее рептилию, с мощными мускулами, острыми как бритва когтями и соответствующей агрессией. У этого почему-то странный запах.."
 	deathclaw_mode = "abomination"
 
 //BLUEMOON ADD START || The sex mob will no longer even try to attack targets that are not suitable for prefs.

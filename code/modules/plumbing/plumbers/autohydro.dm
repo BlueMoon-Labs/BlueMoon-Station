@@ -1,6 +1,6 @@
 /obj/machinery/hydroponics/constructable/automagic
 	name = "automated hydroponics system"
-	desc = "The bane of botanists everywhere. Accepts chemical reagents via plumbing, automatically harvests and removes dead plants."
+	desc = "Проклятие всех ботаников. Принимает химические реагенты по трубам, автоматически собирает урожай и удаляет погибшие растения."
 	icon_state = "hydrotray4"
 	obj_flags = CAN_BE_HIT | UNIQUE_RENAME
 	circuit = /obj/item/circuitboard/machine/hydroponics/automagic

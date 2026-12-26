@@ -493,7 +493,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/invisimin()
 	set name = "Invisimin"
 	set category = "Admin.Game"
-	set desc = "Toggles ghost-like invisibility (Don't abuse this)"
+	set desc = "Включает или отключает невидимость, как у призраков (не злоупотребляйте этим)"
 	if(holder && mob)
 		if(mob.invisibility == INVISIBILITY_OBSERVER)
 			mob.invisibility = initial(mob.invisibility)
@@ -604,7 +604,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/drop_bomb()
 	set category = "Admin.Fun"
 	set name = "Drop Bomb"
-	set desc = "Cause an explosion of varying strength at your location."
+	set desc = "Вызвать взрыв различной силы в вашем месте."
 
 	if(!check_rights(0))
 		return
@@ -653,7 +653,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/drop_wave_explosion()
 	set category = "Special Verbs"
 	set name = "Drop Wave Explosion"
-	set desc = "Cause an explosive shockwave at your location."
+	set desc = "Вызовите взрывную ударную волну в вашем месте."
 
 	if(!check_rights(0))
 		return
@@ -703,7 +703,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/drop_dynex_bomb()
 	set category = "Admin.Fun"
 	set name = "Drop DynEx Bomb"
-	set desc = "Cause an explosion of varying strength at your location."
+	set desc = "Вызвать взрыв различной силы в вашем месте."
 
 	var/ex_power = tgui_input_number(usr, "Мощность взрыва:")
 	var/turf/epicenter = mob.loc
@@ -716,7 +716,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/get_dynex_range()
 	set category = "Debug.2) Info"
 	set name = "Get DynEx Range"
-	set desc = "Get the estimated range of a bomb, using explosive power."
+	set desc = "Оценить радиус взрыва бомбы по её мощности."
 
 	var/ex_power = tgui_input_number(usr, "Мощность взрыва:")
 	if (isnull(ex_power))
@@ -727,7 +727,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/get_dynex_power()
 	set category = "Debug.2) Info"
 	set name = "Get DynEx Power"
-	set desc = "Get the estimated required power of a bomb, to reach a specific range."
+	set desc = "Оценить мощность бомбы, необходимую для заданного радиуса взрыва."
 
 	var/ex_range = tgui_input_number(usr, "Радиус лёгких повреждений от взрыва:")
 	if (isnull(ex_range))
@@ -738,7 +738,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/set_dynex_scale()
 	set category = "Debug.6) Tweak"
 	set name = "Set DynEx Scale"
-	set desc = "Set the scale multiplier of dynex explosions. The default is 0.5."
+	set desc = "Установить масштабный множитель динамических взрывов. По умолчанию — 0.5."
 
 	var/ex_scale = tgui_input_number(usr, "Новый коэффициент динамических взрывов:")
 	if(!ex_scale)
@@ -799,7 +799,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/give_spell(mob/T = null)
 	set category = "Admin.Fun"
 	set name = "Give Spell"
-	set desc = "Gives a spell to a mob."
+	set desc = "Дает заклинание мобу."
 	if(isnull(T))
 		if(!check_rights(0))
 			return
@@ -831,7 +831,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/remove_spell(mob/T = null)
 	set category = "Admin.Fun"
 	set name = "Remove Spell"
-	set desc = "Remove a spell from the selected mob."
+	set desc = "Снимите заклинание с выбранного моба."
 	if(isnull(T))
 		if(!check_rights(0))
 			return
@@ -851,7 +851,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/give_disease(mob/living/T = null)
 	set category = "Admin.Fun"
 	set name = "Give Disease"
-	set desc = "Gives a Disease to a mob."
+	set desc = "Дает болезнь мобу."
 	if(isnull(T))
 		if(!check_rights(0))
 			return
@@ -873,7 +873,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/object_say(obj/O = null)
 	set category = "Admin.Events"
 	set name = "OSay"
-	set desc = "Makes an object say something."
+	set desc = "Заставляет объект что-то сказать."
 	if(isnull(O))
 		if(!check_rights(0))
 			return
@@ -913,7 +913,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/deadmin()
 	set name = "Deadmin"
 	set category = "Admin"
-	set desc = "Shed your admin powers."
+	set desc = "Откажитесь от своих административных полномочий."
 
 	if(!holder)
 		return
@@ -931,7 +931,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/readmin()
 	set name = "Readmin"
 	set category = "Admin"
-	set desc = "Regain your admin powers."
+	set desc = "Восстановите свои административные полномочия."
 
 	var/datum/admins/A = GLOB.deadmins[ckey]
 
@@ -956,7 +956,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/populate_world(amount = 50 as num)
 	set name = "Populate World"
 	set category = "Debug.7) Testing"
-	set desc = "(\"Amount of mobs to create\") Populate the world with test mobs."
+	set desc = "(\"Количество мобов для создания\") Заселите мир тестовыми мобами."
 
 	if (amount > 0)
 		var/area/area
@@ -990,7 +990,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 /client/proc/toggle_AI_interact()
 	set name = "Toggle Admin AI Interact"
 	set category = "Admin.Game"
-	set desc = "Allows you to interact with most machines as an AI would as a ghost"
+	set desc = "Позволяет призраку взаимодействовать с большинством машин, как это делает ИИ."
 
 	AI_Interact = !AI_Interact
 	if(mob && IsAdminGhost(mob))

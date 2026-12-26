@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/food/drinks/prospacillin
 	name = "Prospacillin Bottle"
-	desc = "An incredibly expensive bottle used by Nanotrasen command. It has golden engravings and reeks of corporate greed."
+	desc = "Невероятно дорогая бутылка для командования Нанотрейзен. Украшена золотой гравировкой и разит корпоративной жадностью."
 	w_class = WEIGHT_CLASS_TINY
 	icon = 'modular_splurt/icons/obj/drinks.dmi'
 	icon_state = "prospacillin"
@@ -8,7 +8,7 @@
 
 /obj/item/reagent_containers/food/drinks/diminicillin
 	name = "Diminicillin Bottle"
-	desc = "An incredibly expensive bottle used by Nanotrasen command. It has golden engravings and reeks of corporate greed."
+	desc = "Невероятно дорогая бутылка для командования Нанотрейзен. Украшена золотой гравировкой и разит корпоративной жадностью."
 	w_class = WEIGHT_CLASS_TINY
 	icon = 'modular_splurt/icons/obj/drinks.dmi'
 	icon_state = "diminicillin"

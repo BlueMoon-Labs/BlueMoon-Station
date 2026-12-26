@@ -1,6 +1,6 @@
 /obj/item/gun/energy/taser
 	name = "taser gun"
-	desc = "A low-capacity, energy-based stun gun used by security teams to subdue targets at range."
+	desc = "Энергетический электрошокер с малым боезапасом, используемый службой безопасности для обезвреживания целей на расстоянии."
 	icon_state = "taser"
 	item_state = null	//so the human update icon uses the icon_state instead.
 	ammo_type = list(/obj/item/ammo_casing/energy/electrode)
@@ -8,7 +8,7 @@
 
 /obj/item/gun/energy/tesla_revolver
 	name = "tesla gun"
-	desc = "An experimental gun based on an experimental engine, it's about as likely to kill its operator as it is the target."
+	desc = "Экспериментальное ружье, основанное на экспериментальном двигателе, с такой же вероятностью убьет своего оператора, как и цель."
 	icon_state = "tesla"
 	item_state = "tesla"
 	ammo_type = list(/obj/item/ammo_casing/energy/tesla_revolver)
@@ -18,7 +18,7 @@
 
 /obj/item/gun/energy/e_gun/advtaser
 	name = "hybrid taser"
-	desc = "A dual-mode taser designed to fire both short-range high-power electrodes and long-range disabler beams. <span class='boldnotice'>Right click in combat mode, or use the action menu, to fire a taser shot with a cooldown.</span>"
+	desc = "Двухрежимный электрошокер, стреляющий мощными электродами ближнего действия и дальнобойными лучами дизейблера. <span class='boldnotice'>Нажмите правую кнопку мыши в боевом режиме или воспользуйтесь меню действий, чтобы сделать электрошоковый выстрел с задержкой между применениями.</span>"
 	icon_state = "advtaser"
 	ammo_type = list(/obj/item/ammo_casing/energy/disabler, /obj/item/ammo_casing/energy/electrode/security = FALSE)
 	ammo_x_offset = 2
@@ -39,7 +39,7 @@
 
 /obj/item/gun/energy/e_gun/advtaser/cyborg
 	name = "cyborg taser"
-	desc = "An integrated hybrid taser that draws directly from a cyborg's power cell. The one contains a limiter to prevent the cyborg's power cell from overheating."
+	desc = "Встроенный гибридный электрошокер, питающийся напрямую от аккумулятора киборга. Эта модель оснащена ограничителем, предотвращающим перегрев аккумулятора."
 	icon = 'icons/obj/items_cyborg.dmi'
 	icon_state = "taser"
 	can_flashlight = FALSE
@@ -49,13 +49,13 @@
 	charge_delay = 5
 
 /obj/item/gun/energy/e_gun/advtaser/cyborg/mean
-	desc = "An integrated hybrid taser that draws directly from a cyborg's power cell."
+	desc = "Интегрированный гибридный электрошокер, питающийся непосредственно от аккумулятора киборга."
 	use_cyborg_cell = TRUE
 	selfcharge = EGUN_NO_SELFCHARGE
 
 /obj/item/gun/energy/disabler
 	name = "disabler"
-	desc = "A self-defense weapon that exhausts organic targets, weakening them until they collapse."
+	desc = "Оружие самообороны, которое истощает органические цели, ослабляя их, пока они не упадут без сил."
 	icon_state = "disabler"
 	item_state = null
 	w_class = WEIGHT_CLASS_NORMAL
@@ -64,7 +64,7 @@
 
 /obj/item/gun/energy/disabler/cyborg
 	name = "cyborg disabler"
-	desc = "An integrated disabler that draws from a cyborg's power cell. This one contains a limiter to prevent the cyborg's power cell from overheating."
+	desc = "Встроенный дизейблер, питающийся от аккумулятора киборга. В нем есть ограничитель, предотвращающий перегрев аккумулятора киборга."
 	icon = 'icons/obj/items_cyborg.dmi'
 	icon_state = "taser"
 	can_charge = FALSE
@@ -74,6 +74,6 @@
 	charge_delay = 5
 
 /obj/item/gun/energy/disabler/cyborg/mean
-	desc = "An integrated disabler that draws from a cyborg's power cell."
+	desc = "Встроенный дизейблер, питающийся от аккумулятора киборга."
 	use_cyborg_cell = TRUE
 	selfcharge = EGUN_NO_SELFCHARGE

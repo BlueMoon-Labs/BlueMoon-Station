@@ -2,7 +2,7 @@
 
 /obj/item/clothing/suit/toggle/captains_parade/syndicate
 	name = "syndicate captain's vest"
-	desc = "A sinister looking vest of advanced armor worn over a black and red fireproof jacket. The gold collar and shoulders denote that this belongs to a high ranking syndicate officer."
+	desc = "Зловещий на вид жилет из усовершенствованной брони, надетый поверх черно-красной огнестойкой куртки. Золотой воротник и плечи означают, что он принадлежит высокопоставленному офицеру синдиката."
 	icon = 'modular_bluemoon/icons/obj/clothing/syndie_edits/obj.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/obj/clothing/syndie_edits/worn.dmi'
 	icon_state = "syndievest"
@@ -10,7 +10,7 @@
 
 /obj/item/clothing/suit/toggle/captains_parade/syndicate/winter
 	name = "syndicate captain's winter vest"
-	desc = "A sinister yet comfortable looking vest of advanced armor worn over a black and red fireproof jacket. The fur is said to be from wolves on the icemoon."
+	desc = "Зловещий, но удобный на вид жилет из усовершенствованной брони поверх чёрно-красной огнестойкой куртки. Говорят, что мех взят у волков с ледяной луны."
 	icon = 'modular_bluemoon/icons/obj/clothing/syndie_edits/obj.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/obj/clothing/syndie_edits/worn.dmi'
 	icon_state = "syndievest_winter"
@@ -21,7 +21,7 @@
 
 /obj/item/clothing/head/hats/warden/syndicate
 	name = "Master At Arms' Police Hat"
-	desc = "A fashionable police cap emblazoned with a golden badge, issued to the Master at Arms. Protects the head from impacts."
+	desc = "Модная полицейская фуражка с золотым значком, выдаваемая оружейному мастеру. Защищает голову от ударов."
 	icon = 'icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/head.dmi'
 	icon_state = "policehelm_syndie"
@@ -29,25 +29,25 @@
 
 /obj/item/clothing/head/helmet/swat/ds
 	name = "SWAT helmet"
-	desc = "A robust and spaceworthy helmet with a small cross on it along with 'IP' written across the earpad."
+	desc = "Прочный шлем, пригодный для открытого космоса, с небольшим крестом и надписью «IP» на наушнике."
 	icon = 'icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/head.dmi'
 	icon_state = "swat_ds"
 
 /obj/item/clothing/head/beret/sec/syndicate
 	name = "brig officer's beret"
-	desc = "A stylish and protective beret, produced and manufactured by Interdyne Pharmaceuticals with help from the Gorlex Marauders."
+	desc = "Стильный защитный берет, созданный компанией Interdyne Pharmaceuticals при помощи Мародеров Горлекса."
 	icon_state = "beret_badge"
 
 /obj/item/clothing/mask/gas/syndicate/ds
 	name = "balaclava"
-	desc = "A fancy balaclava, while it doesn't muffle your voice, it's fireproof and has a miniature rebreather for internals. Comfy to boot!"
+	desc = "Модная балаклава: не заглушает голос, зато огнеупорна и оснащена миниатюрным ребризером для дыхания из баллона. Вдобавок удобная!"
 	icon_state = "balaclava_ds"
 	flags_inv = HIDEHAIR|HIDEFACE|HIDEEARS|HIDEFACIALHAIR
 
 /obj/item/clothing/mask/gas/sechailer/syndicate
 	name = "Neck Gaiter"
-	desc = "For the agent wanting to keep a low profile whilst concealing their identity. Has a small respirator to be used with internals."
+	desc = "Для агента, желающего не привлекать внимания и скрывать свою личность. Оснащена небольшим респиратором для дыхания из баллона."
 	actions_types = list(/datum/action/item_action/adjust)
 	icon_state = "half_mask"
 	flags_inv = HIDEFACE|HIDEFACIALHAIR
@@ -78,7 +78,7 @@
 
 /obj/item/clothing/gloves/krav_maga/combatglovesplus/maa
 	name = "master at arms' combat gloves"
-	desc = "A set of combat gloves plus emblazoned with red knuckles, showing dedication to the trade while also hiding any blood left after use."
+	desc = "Пара боевых перчаток с красными накладками на костяшках, подчёркивающими преданность ремеслу и скрывающими кровь, оставшуюся после использования."
 	icon_state = "maagloves"
 
 /obj/item/storage/belt/security/webbing/ds
@@ -122,13 +122,13 @@
 
 /obj/item/clothing/under/syndicate/overalls
 	name = "Utility Overalls Turtleneck"
-	desc = "A pair of spiffy overalls with a turtleneck underneath, useful for both engineering and botanical work."
+	desc = "Щегольской комбинезон с водолазкой под ним, пригодный как для инженерных, так и для ботанических работ."
 	icon_state = "syndicate_overalls"
 	can_adjust = TRUE
 
 /obj/item/clothing/under/syndicate/overalls/skirt
 	name = "Utility Overalls Skirtleneck"
-	desc = "A pair of spiffy overalls with a turtleneck underneath, this one is a skirt instead, breezy."
+	desc = "Щегольской комбинезон с водолазкой под ним, но вместо брюк здесь юбка. Продувает."
 	icon_state = "syndicate_overallskirt"
 	dying_key = DYE_REGISTRY_JUMPSKIRT
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
@@ -137,19 +137,19 @@
 
 /obj/item/clothing/head/maid/syndicate
 	name = "Tactical Maid Headband"
-	desc = "Tacticute."
+	desc = "Тактически миленько."
 	icon_state = "syndimaid_headband"
 	icon = 'icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/head.dmi'
 
 /obj/item/clothing/gloves/combat/maid
 	name = "Combat Maid Sleeves"
-	desc = "These 'tactical' gloves and sleeves are fireproof and electrically insulated. Warm to boot."
+	desc = "Эти «тактические» перчатки и нарукавники огнеупорны и защищают от электричества. А ещё они тёплые."
 	icon_state = "syndimaid_arms"
 
 /obj/item/clothing/under/syndicate/maid
 	name = "Tactical Maid Outfit"
-	desc = "A 'tactical' skirtleneck fashioned to the likeness of a maid outfit. Why the Syndicate has these, you'll never know."
+	desc = "«Тактическая» водолазка с юбкой, выполненная по подобию наряда горничной. Почему у Синдиката они есть, вы никогда не узнаете."
 	icon_state = "syndimaid"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 	dying_key = DYE_REGISTRY_JUMPSKIRT
@@ -163,7 +163,7 @@
 
 /obj/item/clothing/under/syndicate/maid_revealing
 	name = "Revealing Tactical Maid Outfit"
-	desc = "A 'tactical' skirtleneck fashioned to the likeness of a maid outfit. Why the Syndicate has these, you'll never know."
+	desc = "«Тактическая» водолазка с юбкой, выполненная по подобию наряда горничной. Почему у Синдиката они есть, вы никогда не узнаете."
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniform.dmi'
 	icon_state = "maid_revealing"
@@ -176,14 +176,14 @@
 
 /obj/item/clothing/accessory/maidcorset/syndicate
 	name = "Syndicate Maid Apron"
-	desc = "Practical? No. Tactical? Also no. Cute? Most definitely yes."
+	desc = "Практично? Нет. Тактически полезно? Тоже нет. Миленько? Определённо да."
 	icon = 'icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/accessories.dmi'
 	icon_state = "syndimaid_corset"
 
 /obj/item/clothing/head/soft/sec/syndicate
 	name = "engine tech utility cover"
-	desc = "A utility cover for an engine technician, there's a tag that reads 'IP-DS-2'."
+	desc = "Полевая кепка для техника по двигателям с биркой «IP-DS-2»."
 	icon = 'icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/head.dmi'
 	icon_state = "dssoft"
@@ -191,7 +191,7 @@
 
 /obj/item/clothing/suit/hooded/wintercoat/syndicate
 	name = "syndicate winter coat"
-	desc = "A sinister black coat with red accents and a fancy mantle, it feels like it can take a hit. The zipper tab looks like a triple headed snake in the shape of an S, spooky."
+	desc = "Зловещее чёрное пальто с красными вставками и нарядной пелериной — кажется, оно выдержит удар. Язычок молнии похож на жуткую трёхголовую змею в форме буквы S."
 	icon = 'icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/suit.dmi'
 	icon_state = "coatsyndie"
@@ -216,7 +216,7 @@
 	allowed = syndicate_wintercoat_allowed
 
 /obj/item/clothing/head/hooded/winterhood/syndicate
-	desc = "A sinister black hood with armor padding."
+	desc = "Зловещий чёрный капюшон с броневыми вставками."
 	icon = 'icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/head.dmi'
 	icon_state = "hood_syndie"
@@ -224,14 +224,14 @@
 
 /obj/item/clothing/suit/armor/vest/infiltrator/gorlex_harness
 	name = "Engine Technician Harness"
-	desc = "A blood-red engineering technician harness. You can't seem to figure out a use to it, but it seems to seal magnetically in some places."
+	desc = "Кроваво-красная страховочная система для инженера. Непонятно, для чего она нужна, но в некоторых местах застёгивается на магниты."
 	icon = 'icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/suit.dmi'
 	icon_state = "gorlexharness"
 
 /obj/item/storage/box/firingpins/syndicate
 	name = "box of syndicate firing pins"
-	desc = "A box full of special syndicate firing pins which allow only syndicate operatives to use weapons with those firing pins."
+	desc = "Коробка со специальными ударниками Синдиката, позволяющими использовать установленное с ними оружие только оперативникам Синдиката."
 
 /obj/item/storage/box/firingpins/syndicate/PopulateContents()
 	for(var/i in 1 to 5)

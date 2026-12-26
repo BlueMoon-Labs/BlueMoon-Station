@@ -47,7 +47,7 @@
 	base_icon_state = "ash"
 	smooth = SMOOTH_MORE|SMOOTH_BORDER
 	var/smooth_icon = 'icons/turf/floors/ash.dmi'
-	desc = "The ground is covered in volcanic ash."
+	desc = "Земля покрыта вулканическим пеплом."
 	baseturfs = /turf/open/floor/plating/ashplanet/wateryrock //I assume this will be a chasm eventually, once this becomes an actual surface
 	initial_gas_mix = LAVALAND_DEFAULT_ATMOS
 	planetary_atmos = TRUE
@@ -130,7 +130,7 @@
 /turf/open/floor/plating/beach/sand
 	gender = PLURAL
 	name = "sand"
-	desc = "Surf's up."
+	desc = "Лови волну!"
 	icon_state = "sand"
 	base_icon_state = "sand"
 	icon = 'modular_bluemoon/icons/turf/floors/sand.dmi'
@@ -147,7 +147,7 @@
 
 /turf/open/floor/plating/beach/coastline_t
 	name = "coastline"
-	desc = "Tide's high tonight. Charge your batons."
+	desc = "Сегодня вечером высокий прилив. Зарядите свои дубинки."
 	icon_state = "beach"
 	base_icon_state = "beach"
 	slowdown = 1
@@ -162,7 +162,7 @@
 /turf/open/floor/plating/beach/water
 	gender = PLURAL
 	name = "water"
-	desc = "You get the feeling that nobody's bothered to actually make this water functional..."
+	desc = "Создается ощущение, что никто не удосужился сделать эту воду функциональной..."
 	icon_state = "water"
 	base_icon_state = "water"
 	slowdown = 2
@@ -214,7 +214,7 @@
 	name = "iron sand"
 	icon_state = "ironsand1"
 	base_icon_state = "ironsand1"
-	desc = "Like sand, but more <i>metal</i>."
+	desc = "Как песок, только больше <i>металла</i>."
 	footstep = FOOTSTEP_SAND
 	barefootstep = FOOTSTEP_SAND
 	clawfootstep = FOOTSTEP_SAND
@@ -232,7 +232,7 @@
 
 /turf/open/floor/plating/ice
 	name = "ice sheet"
-	desc = "A sheet of solid ice. Looks slippery."
+	desc = "Лист твёрдого льда. Выглядит скользко."
 	icon = 'icons/turf/floors/ice_turf.dmi'
 	icon_state = "unsmooth"
 	base_icon_state = "unsmooth"
@@ -281,7 +281,7 @@
 
 /turf/open/floor/plating/snowed
 	name = "snowed-over plating"
-	desc = "A section of heated plating, helps keep the snow from stacking up too high."
+	desc = "Участок обшивки с подогревом, не позволяющим снегу скапливаться слишком высоко."
 	icon = 'icons/turf/snow.dmi'
 	icon_state = "snowplating"
 	base_icon_state = "snowplating"

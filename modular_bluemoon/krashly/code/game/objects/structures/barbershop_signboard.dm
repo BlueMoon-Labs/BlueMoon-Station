@@ -1,5 +1,5 @@
 /obj/structure/sign/barbershop
 	name = "\improper Barbershop"
-	desc = "A colored sign marking the opening of a new Barbershop."
+	desc = "Цветная вывеска, посвященная открытию новой парикмахерской."
 	icon = 'modular_bluemoon/krashly/icons/obj/barbershop.dmi'
 	icon_state = "barber"

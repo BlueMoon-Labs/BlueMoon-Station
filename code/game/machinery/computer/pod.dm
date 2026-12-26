@@ -1,7 +1,7 @@
 /obj/machinery/computer/pod
 	name = "mass driver launch control"
 	idle_sleeps = FALSE // own periodic work in process(); must not doze off via the parent typing-indicator path
-	desc = "A combined blastdoor and mass driver control unit."
+	desc = "Совмещённый блок управления противовзрывной дверью и электромагнитной катапультой."
 	unique_icon = TRUE
 	// processing_flags = START_PROCESSING_MANUALLY
 	/// Connected mass driver
@@ -164,9 +164,9 @@
 
 /obj/machinery/computer/pod/old/syndicate
 	name = "\improper ProComp Executive IIc"
-	desc = "The Syndicate operate on a tight budget. Operates external airlocks."
+	desc = "Синдикат работает с ограниченным бюджетом. Управляет внешними шлюзами."
 	req_access = list(ACCESS_SYNDICATE)
 
 /obj/machinery/computer/pod/old/swf
 	name = "\improper Magix System IV"
-	desc = "An arcane artifact that holds much magic. Running E-Knock 2.2: Sorcerer's Edition."
+	desc = "Чародейский артефакт, содержащий много магии. Работает под управлением E-Knock 2.2: Sorcerer's Edition."

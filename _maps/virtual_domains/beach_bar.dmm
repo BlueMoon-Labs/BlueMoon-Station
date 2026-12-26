@@ -440,15 +440,15 @@
 /obj/item/reagent_containers/food/drinks/sillycup,
 /obj/item/reagent_containers/food/drinks/sillycup,
 /obj/item/reagent_containers/food/drinks/beer{
-	desc = "Beer advertised to be the best in space.";
+	desc = "Пиво, которое рекламируют как лучшее в космосе.";
 	name = "Masterbrand Beer"
 	},
 /obj/item/reagent_containers/food/drinks/beer{
-	desc = "Beer advertised to be the best in space.";
+	desc = "Пиво, которое рекламируют как лучшее в космосе.";
 	name = "Masterbrand Beer"
 	},
 /obj/item/reagent_containers/food/drinks/beer{
-	desc = "Beer advertised to be the best in space.";
+	desc = "Пиво, которое рекламируют как лучшее в космосе.";
 	name = "Masterbrand Beer"
 	},
 /obj/item/reagent_containers/food/drinks/beer/light,
@@ -482,7 +482,7 @@
 /obj/item/storage/backpack/duffelbag,
 /obj/item/clothing/under/shorts/blue,
 /obj/item/clothing/shoes/sandal{
-	desc = "A very fashionable pair of flip-flops.";
+	desc = "Очень модная пара шлепанцев.";
 	name = "flip-flops"
 	},
 /obj/item/clothing/glasses/sunglasses,
@@ -507,7 +507,7 @@
 /area/virtual_domain/fullbright)
 "yi" = (
 /obj/structure/sink/kitchen/directional/west{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink"
 	},
 /turf/open/floor/wood,
@@ -896,7 +896,7 @@
 /area/virtual_domain/fullbright)
 "OW" = (
 /obj/structure/sink/kitchen/directional/east{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink"
 	},
 /turf/open/floor/pod/light,
@@ -949,7 +949,7 @@
 /obj/item/storage/backpack/duffelbag,
 /obj/item/clothing/under/shorts/purple,
 /obj/item/clothing/shoes{
-	desc = "A very fashionable pair of flip flops.";
+	desc = "Очень модная пара шлепанцев.";
 	name = "flip-flops"
 	},
 /obj/item/clothing/glasses/sunglasses/big,

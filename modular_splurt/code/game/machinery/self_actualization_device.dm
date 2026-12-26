@@ -1,6 +1,6 @@
 /datum/design/board/self_actualization_device
 	name = "Machine Design (Self-Actualization Device)"
-	desc = "The circuit board for a Self-Actualization Device by Cinco: A Family Company."
+	desc = "Печатная плата устройства самореализации от Cinco: семейная компания."
 	id = "self_actualization_device"
 	build_path = /obj/item/circuitboard/machine/self_actualization_device
 	category = list("Medical Machinery")

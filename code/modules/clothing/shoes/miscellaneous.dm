@@ -7,7 +7,7 @@
 
 /obj/item/clothing/shoes/combat //basic syndicate combat boots for nuke ops and mob corpses
 	name = "Combat Boots"
-	desc = "High speed, low drag combat boots."
+	desc = "Лёгкие и удобные боевые ботинки."
 	icon_state = "combat"
 	item_state = "jackboots"
 	lefthand_file = 'icons/mob/inhands/equipment/security_lefthand.dmi'
@@ -21,7 +21,7 @@
 
 /obj/item/clothing/shoes/combat/sneakboots
 	name = "insidious sneakboots"
-	desc = "A pair of insidious boots with special noise muffling soles which very slightly drown out your footsteps. They would be absolutely perfect for stealth operations were it not for the iconic Syndicate flairs."
+	desc = "Пара коварных ботинок на специальной шумопоглощающей подошве, слегка заглушающей ваши шаги. Они были бы абсолютно идеальны для скрытных операций, если бы не культовый стиль Синдиката."
 	icon_state = "sneakboots"
 	item_state = "sneakboots"
 	resistance_flags = FIRE_PROOF |  ACID_PROOF
@@ -38,7 +38,7 @@
 
 /obj/item/clothing/shoes/combat/swat //overpowered boots for death squads
 	name = "\improper SWAT boots"
-	desc = "High speed, no drag combat boots."
+	desc = "Лёгкие боевые ботинки, совсем не стесняющие движений."
 	permeability_coefficient = 0.01
 	clothing_flags = NOSLIP | NOSLIP_ICE
 	armor_type = /datum/armor/shoe_swat
@@ -50,7 +50,7 @@
 	new /obj/item/kitchen/knife/combat(src)
 
 /obj/item/clothing/shoes/sandal
-	desc = "A pair of rather plain wooden sandals."
+	desc = "Пара довольно простых деревянных сандалий."
 	name = "sandals"
 	icon_state = "wizard"
 	custom_materials = list(/datum/material/wood = MINERAL_MATERIAL_AMOUNT * 0.5)
@@ -60,18 +60,18 @@
 	can_be_tied = FALSE
 
 /obj/item/clothing/shoes/sandal/marisa
-	desc = "A pair of magic black shoes."
+	desc = "Пара волшебных черных туфель."
 	name = "magic shoes"
 	icon_state = "black"
 	resistance_flags = FIRE_PROOF |  ACID_PROOF
 
 /obj/item/clothing/shoes/sandal/magic
 	name = "magical sandals"
-	desc = "A pair of sandals imbued with magic."
+	desc = "Пара сандалий, пропитанных магией."
 	resistance_flags = FIRE_PROOF |  ACID_PROOF
 
 /obj/item/clothing/shoes/galoshes
-	desc = "A pair of yellow rubber boots, designed to prevent slipping on wet surfaces."
+	desc = "Пара желтых резиновых сапог, предназначенных для предотвращения скольжения на мокрой поверхности."
 	name = "galoshes"
 	icon_state = "galoshes"
 	permeability_coefficient = 0.01
@@ -86,11 +86,11 @@
 
 /obj/item/clothing/shoes/galoshes/dry
 	name = "absorbent galoshes"
-	desc = "A pair of orange rubber boots, designed to prevent slipping on wet surfaces while also drying them."
+	desc = "Пара оранжевых резиновых сапог, которые не дают поскользнуться на мокрой поверхности и заодно высушивают её."
 	icon_state = "galoshes_dry"
 
 /obj/item/clothing/shoes/sneakers/noslip
-	desc = "A pair of black shoes, they have the soles of galoshes making them unable to be slipped on a wet surface."
+	desc = "Пара черных туфель, подошвы у них как у галош, поэтому поскользнуться на мокрой поверхности невозможно."
 	name = "black shoes"
 	icon_state = "black"
 	permeability_coefficient = 0.30
@@ -104,7 +104,7 @@
 	SEND_SIGNAL(t_loc, COMSIG_TURF_MAKE_DRY, TURF_WET_WATER, TRUE, INFINITY)
 
 /obj/item/clothing/shoes/clown_shoes
-	desc = "The prankster's standard-issue clowning shoes. Damn, they're huge! Ctrl-click to toggle waddle dampeners."
+	desc = "Стандартные клоунские туфли шутника. Блин, они огромные! Ctrl-клик включает или отключает подавление походки вразвалку."
 	name = "clown shoes"
 	icon_state = "clown_shoes"
 	slowdown = SHOES_SLOWDOWN+1
@@ -153,12 +153,12 @@
 
 /obj/item/clothing/shoes/clown_shoes/jester
 	name = "jester shoes"
-	desc = "A court jester's shoes, updated with modern squeaking technology."
+	desc = "Туфли придворного шута, обновленные с использованием современной технологии скрипа."
 	icon_state = "jester_shoes"
 
 /obj/item/clothing/shoes/jackboots
 	name = "jackboots"
-	desc = "Nanotrasen-brand jackboots for all your jackboots-related needs. From genuine combat to tacticool LARPing, satisfaction is guaranteed."
+	desc = "Сапоги бренда НаноТрейзен для всех ваших потребностей, связанных с сапогами. От настоящего боя до крутых тактических ролевых игр — удовлетворение гарантировано."
 	icon_state = "jackboots"
 	lefthand_file = 'icons/mob/inhands/equipment/security_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/security_righthand.dmi'
@@ -175,13 +175,13 @@
 
 /obj/item/clothing/shoes/jackboots/sec
 	name = "Security Jackboots"
-	desc = "Nanotrasen-issue Security combat boots for combat scenarios or combat situations. All combat, all the time."
+	desc = "Штатные боевые ботинки СБ производства НаноТрейзен для боевых сценариев или боевых ситуаций. Сплошные боевые действия, без перерыва."
 	icon_state = "jackboots_sec"
 	armor_type = /datum/armor/shoe_sec// BLUEMOON ADD no armor = applying bare wound bonus. These boots now are between CBRN and MOPP
 
 /obj/item/clothing/shoes/jackboots/black
 	name = "dark jackboots"
-	desc = "Nanotrasen-issue Security combat boots for combat scenarios or combat situations. These are fully black."
+	desc = "Штатные боевые ботинки СБ производства НаноТрейзен для боевых сценариев или боевых ситуаций. Полностью чёрные."
 	icon_state = "blackjack"
 
 /obj/item/clothing/shoes/jackboots/alliance
@@ -198,7 +198,7 @@
 
 /obj/item/clothing/shoes/winterboots
 	name = "winter boots"
-	desc = "Boots lined with 'synthetic' animal fur."
+	desc = "Сапоги на подкладке из «синтетического» меха животных."
 	icon_state = "winterboots"
 	permeability_coefficient = 0.15
 	cold_protection = FEET|LEGS
@@ -210,29 +210,29 @@
 
 /obj/item/clothing/shoes/winterboots/ice_boots
 	name = "ice hiking boots"
-	desc = "A pair of winter boots with special grips on the bottom, designed to prevent slipping on frozen surfaces."
+	desc = "Пара зимних ботинок со специальными зацепами на подошвах, не дающими поскользнуться на обледенелой поверхности."
 	icon_state = "iceboots"
 	item_state = "iceboots"
 	clothing_flags = NOSLIP_ICE
 
 /obj/item/clothing/shoes/winterboots/christmasbootsr
 	name = "red christmas boots"
-	desc = "A pair of fluffy red christmas boots!"
+	desc = "Пара пушистых красных рождественских сапожек!"
 	icon_state = "christmasbootsr"
 
 /obj/item/clothing/shoes/winterboots/christmasbootsg
 	name = "green christmas boots"
-	desc = "A pair of fluffy green christmas boots!"
+	desc = "Пара пушистых зеленых рождественских сапожек!"
 	icon_state = "christmasbootsg"
 
 /obj/item/clothing/shoes/winterboots/santaboots
 	name = "santa boots"
-	desc = "A pair of santa boots! How traditional!!"
+	desc = "Пара сапожек Санты! Как традиционно!!"
 	icon_state = "santaboots"
 
 /obj/item/clothing/shoes/workboots
 	name = "work boots"
-	desc = "Nanotrasen-issue Engineering lace-up work boots for the especially blue-collar."
+	desc = "Штатные рабочие ботинки инженеров НаноТрейзен на шнуровке для настоящих работяг."
 	icon_state = "workboots"
 	lefthand_file = 'icons/mob/inhands/equipment/security_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/security_righthand.dmi'
@@ -244,7 +244,7 @@
 
 /obj/item/clothing/shoes/workboots/mining
 	name = "mining boots"
-	desc = "Steel-toed mining boots for mining in hazardous environments. Very good at keeping toes uncrushed."
+	desc = "Шахтёрские ботинки со стальными подносками для работы в опасных условиях. Отлично защищают пальцы ног от раздавливания."
 	icon_state = "explorer"
 	cold_protection = FEET|LEGS
 	min_cold_protection_temperature = SHOES_MIN_TEMP_PROTECT
@@ -255,7 +255,7 @@
 
 /obj/item/clothing/shoes/cult
 	name = "\improper Nar'Sien invoker boots"
-	desc = "A pair of boots worn by the followers of Nar'Sie."
+	desc = "Пара ботинок, которые носят последователи Нар'Си."
 	icon_state = "cult"
 	cold_protection = FEET
 	min_cold_protection_temperature = SHOES_MIN_TEMP_PROTECT
@@ -276,18 +276,18 @@
 
 /obj/item/clothing/shoes/cyborg
 	name = "cyborg boots"
-	desc = "Shoes for a cyborg costume."
+	desc = "Туфли для костюма киборга."
 	icon_state = "boots"
 
 /obj/item/clothing/shoes/laceup
 	name = "laceup shoes"
-	desc = "The height of fashion, and they're pre-polished!"
+	desc = "Пик моды, а они уже отполированы!"
 	icon_state = "laceups"
 	equip_delay_other = 50
 
 /obj/item/clothing/shoes/roman
 	name = "roman sandals"
-	desc = "Sandals with buckled leather straps on it."
+	desc = "Сандалии с кожаными ремешками с пряжками."
 	icon_state = "roman"
 	strip_delay = 100
 	equip_delay_other = 100
@@ -296,14 +296,14 @@
 
 /obj/item/clothing/shoes/griffin
 	name = "griffon boots"
-	desc = "A pair of costume boots fashioned after bird talons."
+	desc = "Пара ботинок для маскарадного костюма в форме птичьих лап с когтями."
 	icon_state = "griffinboots"
 	pocket_storage_component_path = /datum/component/storage/concrete/pockets/shoes
 	lace_time = 8 SECONDS
 
 /obj/item/clothing/shoes/bhop
 	name = "jump boots"
-	desc = "A specialized pair of combat boots with a built-in propulsion system for rapid foward movement."
+	desc = "Специализированная пара боевых ботинок со встроенной двигательной установкой для быстрого движения вперед."
 	icon_state = "jetboots"
 	mutantrace_variation = STYLE_DIGITIGRADE
 	anthro_mob_worn_overlay = 'icons/mob/clothing/feet_digi.dmi'
@@ -355,19 +355,19 @@
 
 /obj/item/clothing/shoes/singery
 	name = "yellow performer's boots"
-	desc = "These boots were made for dancing."
+	desc = "Эти ботинки были созданы для танцев."
 	icon_state = "ysing"
 	equip_delay_other = 50
 
 /obj/item/clothing/shoes/singerb
 	name = "blue performer's boots"
-	desc = "These boots were made for dancing."
+	desc = "Эти ботинки были созданы для танцев."
 	icon_state = "bsing"
 	equip_delay_other = 50
 
 /obj/item/clothing/shoes/bronze
 	name = "bronze boots"
-	desc = "A giant, clunky pair of shoes crudely made out of bronze. Why would anyone wear these?"
+	desc = "Гигантские, неуклюжие туфли, грубо сделанные из бронзы. Зачем кому-то носить это?"
 	icon = 'icons/obj/clothing/clockwork_garb.dmi'
 	icon_state = "clockwork_treads"
 	lace_time = 8 SECONDS
@@ -378,7 +378,7 @@
 
 /obj/item/clothing/shoes/wheelys
 	name = "Wheely-Heels"
-	desc = "Uses patented retractable wheel technology. Never sacrifice speed for style - not that this provides much of either." //Thanks Fel
+	desc = "Использует запатентованную технологию выдвижных колес. Никогда не жертвуйте скоростью ради стиля – хотя это не дает и того, и другого." //Thanks Fel
 	icon_state = "wheelys"
 	actions_types = list(/datum/action/item_action/wheelys)
 	var/wheelToggle = FALSE //False means wheels are not popped out
@@ -417,7 +417,7 @@
 
 /obj/item/clothing/shoes/kindleKicks
 	name = "Kindle Kicks"
-	desc = "They'll sure kindle something in you, and it's not childhood nostalgia..."
+	desc = "Они обязательно что-то в тебе разожгут, и это не ностальгия по детству..."
 	icon_state = "kindleKicks"
 	actions_types = list(/datum/action/item_action/kindleKicks)
 	var/lightCycle = 0
@@ -442,7 +442,7 @@
 
 /obj/item/clothing/shoes/russian
 	name = "russian boots"
-	desc = "Comfy shoes."
+	desc = "Удобная обувь."
 	alternate_screams = RUSSIAN_SCREAMS
 	icon_state = "rus_shoes"
 	item_state = "rus_shoes"
@@ -452,29 +452,29 @@
 // kevin is into feet
 /obj/item/clothing/shoes/wraps
 	name = "gilded leg wraps"
-	desc = "Ankle coverings. These ones have a golden design."
+	desc = "Обмотки на лодыжки с золотым узором."
 	icon_state = "gildedcuffs"
 	body_parts_covered = FALSE
 	can_be_tied = FALSE
 
 /obj/item/clothing/shoes/wraps/silver
 	name = "silver leg wraps"
-	desc = "Ankle coverings. Not made of real silver."
+	desc = "Обмотки на лодыжки. Сделаны не из настоящего серебра."
 	icon_state = "silvergildedcuffs"
 
 /obj/item/clothing/shoes/wraps/red
 	name = "red leg wraps"
-	desc = "Ankle coverings. Show off your style with these shiny red ones!"
+	desc = "Обмотки на лодыжки. Продемонстрируйте свой стиль с этой блестящей красной парой!"
 	icon_state = "redcuffs"
 
 /obj/item/clothing/shoes/wraps/blue
 	name = "blue leg wraps"
-	desc = "Ankle coverings. Hang ten, brother."
+	desc = "Обмотки на лодыжки. Лови волну, брат."
 	icon_state = "bluecuffs"
 
 /obj/item/clothing/shoes/cowboyboots
 	name = "cowboy boots"
-	desc = "A standard pair of brown cowboy boots."
+	desc = "Стандартная пара коричневых ковбойских сапог."
 	icon_state = "cowboyboots"
 	item_state = "cowboyboots"
 	permeability_coefficient = 0.05 //these are quite tall
@@ -483,13 +483,13 @@
 
 /obj/item/clothing/shoes/cowboyboots/black
 	name = "black cowboy boots"
-	desc = "A pair of black cowboy boots, pretty easy to scuff up."
+	desc = "Пара черных ковбойских сапог, которые довольно легко поцарапать."
 	icon_state = "cowboyboots_black"
 	item_state = "cowboyboots_black"
 
 /obj/item/clothing/shoes/wallwalkers
 	name = "wall walking boots"
-	desc = "Contrary to popular belief, these do not allow you to walk on walls. Through bluespace magic stolen from an organisation that hoards technology, they simply allow you to slip through the atoms that make up anything, but only while walking, for safety reasons. As well as this, they unfortunately cause minor breath loss as the majority of atoms in your lungs are sucked out into any solid object you walk through. Make sure not to overuse them."
+	desc = "Вопреки распространенному мнению, они не позволяют ходить по стенам. С помощью блюспейс-магии, украденной у организации, которая копит технологии, они просто позволяют вам проскальзывать сквозь атомы, из которых состоит что угодно, но только во время ходьбы, в целях безопасности. Кроме того, они, к сожалению, вызывают незначительную потерю дыхания, поскольку большая часть атомов в ваших легких всасывается в любой твердый объект, через который вы проходите. Следите за тем, чтобы не злоупотреблять ими."
 	icon_state = "walkboots"
 	var/walkcool = 0
 	var/wallcharges = 6
@@ -498,7 +498,7 @@
 
 /obj/item/clothing/shoes/timidcostume
 	name = "timid woman boots"
-	desc = "Ready to rock your hips back and forth? These boots have a polychromic finish."
+	desc = "Готовы покачивать бедрами вперед и назад? Эти ботинки имеют полихромную отделку."
 	icon_state = "timidwoman"
 	item_state = "timidwoman"
 
@@ -508,7 +508,7 @@
 
 /obj/item/clothing/shoes/timidcostume/man
 	name = "timid man shoes"
-	desc = "Ready to go kart racing? These shoes have a polychromic finish."
+	desc = "Готовы заняться картингом? Эти туфли имеют полихромную отделку."
 	icon_state = "timidman"
 	item_state = "timidman"
 
@@ -588,7 +588,7 @@
 
 /obj/item/bluespacerecharge
 	name = "bluespace crystal recharging device"
-	desc = "A small cell with two prongs lazily jabbed into it. It looks like it's made for replacing the crystals in bluespace devices."
+	desc = "Маленький энергоэлемент с кое-как воткнутыми в него двумя штырьками. Похоже, предназначен для замены кристаллов в блюспейс-устройствах."
 	icon = 'icons/obj/module.dmi'
 	icon_state = "bluespace_charge"
 	item_flags = NOBLUDGEON
@@ -616,13 +616,13 @@
 
 /obj/item/clothing/shoes/swagshoes
 	name = "swag shoes"
-	desc = "They got me for my foams!"
+	desc = "Меня ограбили ради моих кроссовок!"
 	icon_state = "SwagShoes"
 	item_state = "SwagShoes"
 
 /obj/item/clothing/shoes/phantom
 	name = "phantom shoes"
-	desc = "Excellent for when you need to do cool flashy flips."
+	desc = "Отлично подходят, когда вам нужно сделать крутые эффектные сальто."
 	icon_state = "phantom_shoes"
 	item_state = "phantom_shoes"
 	mutantrace_variation = STYLE_DIGITIGRADE
@@ -630,7 +630,7 @@
 
 /obj/item/clothing/shoes/saints
 	name = "saints sneakers"
-	desc = "Officially branded Saints sneakers. Incredibly valuable!"
+	desc = "Официальные кроссовки Saints. Невероятно ценно!"
 	icon_state = "saints_shoes"
 	item_state = "saints_shoes"
 	mutantrace_variation = STYLE_DIGITIGRADE
@@ -638,7 +638,7 @@
 
 /obj/item/clothing/shoes/morningstar
 	name = "morningstar boots"
-	desc = "The most expensive boots on this station. Wearing them dropped the value by about 50%."
+	desc = "Самые дорогие ботинки на этой станции. Их ношение снизило стоимость примерно на 50%."
 	icon_state = "morningstar_shoes"
 	item_state = "morningstar_shoes"
 	mutantrace_variation = STYLE_DIGITIGRADE
@@ -646,7 +646,7 @@
 
 /obj/item/clothing/shoes/deckers
 	name = "deckers rollerskates"
-	desc = "t3h c00L3st sh03z j00'LL 3v3r f1nd."
+	desc = "с4мы3 кру7ы3 б07инки, к070ры3 7ы к0гд4-либ0 н4йдёшь."
 	icon_state = "decker_shoes"
 	item_state = "decker_shoes"
 	mutantrace_variation = STYLE_DIGITIGRADE
@@ -654,7 +654,7 @@
 
 /obj/item/clothing/shoes/sybil_slickers
 	name = "sybil slickers shoes"
-	desc = "FOOTBALL! YEAH!"
+	desc = "ФУТБОЛ! АГА!"
 	icon_state = "sneakers_blue"
 	item_state = "sneakers_blue"
 	mutantrace_variation = STYLE_DIGITIGRADE
@@ -662,7 +662,7 @@
 
 /obj/item/clothing/shoes/basil_boys
 	name = "basil boys shoes"
-	desc = "FOOTBALL! YEAH!"
+	desc = "ФУТБОЛ! АГА!"
 	icon_state = "sneakers_red"
 	item_state = "sneakers_red"
 	mutantrace_variation = STYLE_DIGITIGRADE
@@ -670,7 +670,7 @@
 
 /obj/item/clothing/shoes/yakuza
 	name = "tojo clan shoes"
-	desc = "Steel-toed and intimidating."
+	desc = "Устрашающие туфли со стальными подносками."
 	icon_state = "MajimaShoes"
 	item_state = "MajimaShoes_worn"
 	mutantrace_variation = STYLE_DIGITIGRADE
@@ -678,7 +678,7 @@
 
 /obj/item/clothing/shoes/jackbros
 	name = "frosty boots"
-	desc = "For when you're stepping on up to the plate."
+	desc = "Когда пора выйти на биту и принять вызов."
 	icon_state = "JackFrostShoes"
 	item_state = "JackFrostShoes_worn"
 	mutantrace_variation = STYLE_DIGITIGRADE
@@ -686,7 +686,7 @@
 
 /obj/item/clothing/shoes/ducky
 	name = "Rubber Ducky Shoes"
-	desc = "These shoes are made for quacking, and thats just what they'll do."
+	desc = "Эти туфли созданы для того, чтобы крякать, и именно это они и делают."
 	icon_state = "ducky"
 	item_state = "ducky"
 

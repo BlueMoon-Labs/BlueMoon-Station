@@ -1,6 +1,6 @@
 /obj/item/tele_iv
 	name = "telescopic IV drip"
-	desc = "An IV drip with an advanced infusion pump that can both drain blood into and inject liquids from attached containers. Blood packs are processed at an accelerated rate. This one is telescopic, and can be picked up and put down."
+	desc = "Капельница с усовершенствованным инфузионным насосом, который может как откачивать кровь в подключённые ёмкости, так и вводить жидкости из них. С пакетами крови работает быстрее. Телескопическую стойку можно сложить и взять с собой, а затем снова установить."
 	icon = 'icons/obj/iv_drip.dmi'
 	icon_state = "tele_iv"
 

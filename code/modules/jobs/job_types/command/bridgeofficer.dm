@@ -114,7 +114,7 @@
 
 /obj/item/radio/headset/headset_bo
 	name = "bridge officer headset"
-	desc = "This is used by bridge officers."
+	desc = "Этим пользуются офицеры мостика."
 	icon_state = "com_headset"
 	item_state = "com_headset"
 	keyslot = new /obj/item/encryptionkey/headset_bo
@@ -122,7 +122,7 @@
 
 /obj/item/radio/headset/headset_bo/bowman
 	name = "bridge officer bowman headset"
-	desc = "This is used by bridge officers. It protects from flashbangs"
+	desc = "Этим пользуются офицеры мостика. Защищает от светошумовых гранат"
 	icon_state = "com_headset_alt"
 	item_state = "com_headset_alt"
 	bowman = TRUE

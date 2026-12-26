@@ -837,7 +837,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "amP" = (
 /obj/structure/flora/ausbushes/stalkybush{
-	desc = "It can't be smoked.";
+	desc = "Его нельзя курить.";
 	name = "sea weed"
 	},
 /obj/structure/flora/rock/pile{
@@ -921,7 +921,7 @@
 	pixel_x = 11;
 	pixel_y = 10;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /turf/open/floor/plasteel/rivets,
@@ -4266,7 +4266,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "bjL" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 4;
 	name = "Broken Computer";
 	pixel_x = -6;
@@ -4289,7 +4289,7 @@
 	dir = 4
 	},
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer"
 	},
@@ -4828,7 +4828,7 @@
 /area/awaymission/ihategordon/dorm_rooms)
 "brt" = (
 /obj/structure/flora/ausbushes/stalkybush{
-	desc = "It can't be smoked.";
+	desc = "Его нельзя курить.";
 	name = "sea weed";
 	pixel_x = 19;
 	pixel_y = 9
@@ -6784,7 +6784,7 @@
 	pixel_x = 0;
 	pixel_y = 3;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /obj/effect/turf_decal/trimline/dark/filled/line{
@@ -7070,14 +7070,14 @@
 	pixel_x = 0;
 	pixel_y = -4;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /obj/structure/urbanismmachines{
 	pixel_x = 0;
 	pixel_y = 14;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /turf/open/floor/plasteel/rivets,
@@ -9308,7 +9308,7 @@
 	pixel_y = 1
 	},
 /obj/structure/flora/ausbushes/stalkybush{
-	desc = "It can't be smoked.";
+	desc = "Его нельзя курить.";
 	name = "sea weed"
 	},
 /turf/open/water/jungle/default_atmos{
@@ -9344,7 +9344,7 @@
 /area/awaymission/ihategordon/big_offices)
 "cDS" = (
 /obj/machinery/porta_turret/centcom_shuttle/weak{
-	desc = "A turret built with substandard parts and run down further with age.";
+	desc = "Турель собрана из некачественных деталей и ещё сильнее изношена временем.";
 	dir = 9;
 	faction = list("pirate");
 	pixel_x = 27;
@@ -9921,7 +9921,7 @@
 	pixel_x = 5;
 	pixel_y = 3;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /turf/open/floor/plating/ironsand{
@@ -10733,7 +10733,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "cXK" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 2;
 	name = "Broken Computer"
 	},
@@ -11268,7 +11268,7 @@
 /obj/structure/table/reinforced,
 /obj/item/hecusentry_remote,
 /obj/item/radio{
-	desc = "An old handheld radio. You could use it, if you really wanted to.";
+	desc = "Старое портативное радио. Вы могли бы использовать его, если бы действительно захотели.";
 	icon_state = "radio";
 	name = "old radio";
 	pixel_x = 7;
@@ -11612,14 +11612,14 @@
 	pixel_x = 15;
 	pixel_y = 9;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /obj/structure/urbanismmachines{
 	pixel_x = -12;
 	pixel_y = -9;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /turf/open/floor/plating/cobblestone,
@@ -12665,7 +12665,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "dxT" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer";
 	pixel_x = 1;
@@ -13163,14 +13163,14 @@
 	pixel_x = 18;
 	pixel_y = 3;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /obj/structure/urbanismmachines{
 	pixel_x = 2;
 	pixel_y = 22;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /obj/effect/decal/cleanable/blood{
@@ -14239,7 +14239,7 @@
 /area/awaymission/ihategordon/science_tunnel)
 "dTC" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer"
 	},
@@ -16373,7 +16373,7 @@
 /area/awaymission/ihategordon/outsideofmesa/bombardment)
 "eyi" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer"
 	},
@@ -16667,7 +16667,7 @@
 /area/awaymission/ihategordon/rocks)
 "eDF" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 4;
 	name = "Broken Computer"
 	},
@@ -16791,7 +16791,7 @@
 	pixel_x = -1;
 	pixel_y = 3;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /turf/open/floor/plasteel/white,
@@ -16936,7 +16936,7 @@
 	pixel_x = 5;
 	pixel_y = 3;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /turf/open/floor/plating/cobblestone,
@@ -17470,7 +17470,7 @@
 "eNC" = (
 /obj/structure/table/reinforced/plastitaniumglass,
 /obj/item/radio{
-	desc = "An old handheld radio. You could use it, if you really wanted to.";
+	desc = "Старое портативное радио. Вы могли бы использовать его, если бы действительно захотели.";
 	icon_state = "radio";
 	name = "old radio"
 	},
@@ -17714,7 +17714,7 @@
 /area/awaymission/ihategordon/rocks)
 "eRy" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 2;
 	name = "Broken Computer"
 	},
@@ -18745,7 +18745,7 @@
 "ffB" = (
 /obj/structure/table/reinforced,
 /obj/item/radio{
-	desc = "An old handheld radio. You could use it, if you really wanted to.";
+	desc = "Старое портативное радио. Вы могли бы использовать его, если бы действительно захотели.";
 	icon_state = "radio";
 	name = "old radio"
 	},
@@ -20439,14 +20439,14 @@
 	pixel_x = 5;
 	pixel_y = 3;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /obj/structure/urbanismmachines{
 	pixel_x = 0;
 	pixel_y = 22;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /turf/open/floor/plating/cobblestone,
@@ -21201,7 +21201,7 @@
 "fMI" = (
 /obj/structure/table/reinforced,
 /obj/item/radio{
-	desc = "An old handheld radio. You could use it, if you really wanted to.";
+	desc = "Старое портативное радио. Вы могли бы использовать его, если бы действительно захотели.";
 	icon_state = "radio";
 	name = "old radio"
 	},
@@ -22239,7 +22239,7 @@
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "gcd" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer"
 	},
@@ -22969,7 +22969,7 @@
 	pixel_x = 3;
 	pixel_y = -9;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /turf/open/floor/plating/ironsand,
@@ -25474,7 +25474,7 @@
 /area/awaymission/ihategordon/big_offices)
 "gXs" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 2;
 	name = "Broken Computer"
 	},
@@ -25638,7 +25638,7 @@
 	pixel_x = 3;
 	pixel_y = 9;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /turf/open/floor/plasteel/rivets,
@@ -28252,7 +28252,7 @@
 "hKG" = (
 /obj/structure/table/reinforced/plastitaniumglass,
 /obj/item/radio{
-	desc = "An old handheld radio. You could use it, if you really wanted to.";
+	desc = "Старое портативное радио. Вы могли бы использовать его, если бы действительно захотели.";
 	icon_state = "radio";
 	name = "old radio"
 	},
@@ -29398,7 +29398,7 @@
 /area/awaymission/ihategordon/rocks)
 "icV" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 2;
 	name = "Broken Computer"
 	},
@@ -29634,7 +29634,7 @@
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "igp" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 2;
 	name = "Broken Computer"
 	},
@@ -30469,7 +30469,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "itg" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 2;
 	name = "Broken Computer"
 	},
@@ -33403,7 +33403,7 @@
 	pixel_x = 3;
 	pixel_y = -9;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /obj/effect/decal/cleanable/blood{
@@ -33705,7 +33705,7 @@
 /area/awaymission/ihategordon/big_offices)
 "jqn" = (
 /obj/structure/flora/ausbushes/stalkybush{
-	desc = "It can't be smoked.";
+	desc = "Его нельзя курить.";
 	name = "sea weed"
 	},
 /obj/effect/turf_decal/tile/dark/half{
@@ -36208,7 +36208,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "jWR" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 4;
 	name = "Broken Computer"
 	},
@@ -36434,14 +36434,14 @@
 	pixel_x = 3;
 	pixel_y = 18;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /obj/structure/urbanismmachines{
 	pixel_x = 4;
 	pixel_y = 0;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /turf/open/floor/plating/ironsand,
@@ -37372,7 +37372,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "kmS" = (
 /obj/machinery/porta_turret/centcom_shuttle/weak{
-	desc = "A turret built with substandard parts and run down further with age.";
+	desc = "Турель собрана из некачественных деталей и ещё сильнее изношена временем.";
 	dir = 6;
 	faction = list("pirate");
 	pixel_x = -3;
@@ -37819,7 +37819,7 @@
 /area/awaymission/ihategordon/big_offices)
 "ktM" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer";
 	pixel_x = 1;
@@ -38536,7 +38536,7 @@
 	},
 /obj/structure/urbanism_generator/button/safe{
 	name = "generator";
-	desc = "A generator that opens a blastdoor when activated";
+	desc = "Генератор, открывающий гермозатвор при активации.";
 	blastdoor_id = "stillalive"
 	},
 /turf/open/floor/plasteel/white,
@@ -38870,7 +38870,7 @@
 	pixel_x = 15;
 	pixel_y = 9;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /turf/open/floor/plating/cobblestone,
@@ -39332,7 +39332,7 @@
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "kQk" = (
 /obj/machinery/porta_turret/centcom_shuttle/weak{
-	desc = "A turret built with substandard parts and run down further with age.";
+	desc = "Турель собрана из некачественных деталей и ещё сильнее изношена временем.";
 	dir = 10;
 	faction = list("pirate");
 	pixel_x = 30;
@@ -39828,7 +39828,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "kYk" = (
 /obj/structure/flora/ausbushes/stalkybush{
-	desc = "It can't be smoked.";
+	desc = "Его нельзя курить.";
 	name = "sea weed"
 	},
 /turf/open/water/jungle/default_atmos{
@@ -39921,7 +39921,7 @@
 	pixel_x = 0;
 	pixel_y = 7;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /turf/open/floor/plating/cobblestone/sidewalk,
@@ -41878,7 +41878,7 @@
 /area/awaymission/ihategordon/rocks)
 "lDl" = (
 /obj/structure/flora/ausbushes/stalkybush{
-	desc = "It can't be smoked.";
+	desc = "Его нельзя курить.";
 	name = "sea weed"
 	},
 /turf/open/water/jungle/default_atmos{
@@ -42578,7 +42578,7 @@
 "lMV" = (
 /obj/structure/table/reinforced,
 /obj/item/radio{
-	desc = "An old handheld radio. You could use it, if you really wanted to.";
+	desc = "Старое портативное радио. Вы могли бы использовать его, если бы действительно захотели.";
 	icon_state = "radio";
 	name = "old radio"
 	},
@@ -43211,7 +43211,7 @@
 /area/awaymission/ihategordon/dorm_rooms)
 "lYl" = (
 /obj/structure/flora/ausbushes/stalkybush{
-	desc = "It can't be smoked.";
+	desc = "Его нельзя курить.";
 	name = "sea weed"
 	},
 /obj/structure/flora/ausbushes/reedbush,
@@ -43301,7 +43301,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "lYT" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer"
 	},
@@ -43919,14 +43919,14 @@
 	pixel_x = 5;
 	pixel_y = -3;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /obj/structure/urbanismmachines{
 	pixel_x = 0;
 	pixel_y = 16;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /turf/open/floor/plasteel/rivets,
@@ -50318,7 +50318,7 @@
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "nRp" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 4;
 	name = "Broken Computer"
 	},
@@ -50439,7 +50439,7 @@
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "nTf" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer";
 	pixel_x = 1;
@@ -51259,7 +51259,7 @@
 	dir = 4
 	},
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer"
 	},
@@ -54160,7 +54160,7 @@
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "oWH" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 2;
 	name = "Broken Computer"
 	},
@@ -54736,7 +54736,7 @@
 	pixel_x = 3;
 	pixel_y = 9;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /turf/open/floor/plasteel/dark,
@@ -56484,7 +56484,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "pDu" = (
 /obj/structure/flora/ausbushes/stalkybush{
-	desc = "It can't be smoked.";
+	desc = "Его нельзя курить.";
 	name = "sea weed"
 	},
 /turf/open/water/jungle/default_atmos{
@@ -57869,7 +57869,7 @@
 	pixel_x = 3;
 	pixel_y = 9;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /turf/open/floor/plating/cobblestone/sidewalk,
@@ -58146,7 +58146,7 @@
 /area/awaymission/ihategordon/rocks)
 "qeQ" = (
 /obj/structure/flora/ausbushes/stalkybush{
-	desc = "It can't be smoked.";
+	desc = "Его нельзя курить.";
 	name = "sea weed"
 	},
 /turf/open/water/jungle/default_atmos{
@@ -59823,7 +59823,7 @@
 "qCX" = (
 /obj/structure/window/reinforced/spawner,
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 1;
 	name = "Broken Computer"
 	},
@@ -59932,7 +59932,7 @@
 /area/awaymission/ihategordon/big_offices)
 "qEH" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 1;
 	name = "Broken Computer"
 	},
@@ -61534,21 +61534,21 @@
 	pixel_x = 1;
 	pixel_y = -6;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /obj/structure/urbanismmachines{
 	pixel_x = 1;
 	pixel_y = 9;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /obj/structure/urbanismmachines{
 	pixel_x = 0;
 	pixel_y = 3;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /turf/open/floor/plasteel/rivets,
@@ -62397,7 +62397,7 @@
 	pixel_x = 11;
 	pixel_y = 17;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /turf/open/floor/plating/cobblestone/sidewalk,
@@ -62890,7 +62890,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "ryZ" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 2;
 	name = "Broken Computer"
 	},
@@ -64232,7 +64232,7 @@
 	dir = 1
 	},
 /obj/item/radio{
-	desc = "An old handheld radio. You could use it, if you really wanted to.";
+	desc = "Старое портативное радио. Вы могли бы использовать его, если бы действительно захотели.";
 	icon_state = "radio";
 	name = "old radio"
 	},
@@ -67315,7 +67315,7 @@
 /area/awaymission/ihategordon/dorm_rooms)
 "sKY" = (
 /obj/structure/flora/ausbushes/stalkybush{
-	desc = "It can't be smoked.";
+	desc = "Его нельзя курить.";
 	name = "sea weed"
 	},
 /turf/open/water/jungle/default_atmos{
@@ -67449,7 +67449,7 @@
 	pixel_x = 4;
 	pixel_y = 0;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /turf/open/floor/plasteel/rivets,
@@ -68151,7 +68151,7 @@
 /area/awaymission/ihategordon/custom_walking)
 "sWA" = (
 /obj/structure/flora/ausbushes/stalkybush{
-	desc = "It can't be smoked.";
+	desc = "Его нельзя курить.";
 	name = "sea weed"
 	},
 /turf/open/water/jungle/default_atmos{
@@ -69296,7 +69296,7 @@
 	pixel_x = 5;
 	pixel_y = 3;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /turf/open/floor/plating/cobblestone/sidewalk,
@@ -69891,14 +69891,14 @@
 	pixel_x = 5;
 	pixel_y = 0;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /obj/structure/urbanismmachines{
 	pixel_x = -6;
 	pixel_y = 18;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /turf/open/floor/plating/ironsand,
@@ -72355,7 +72355,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "uhU" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer";
 	pixel_x = 1;
@@ -73558,7 +73558,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "uBy" = (
 /obj/machinery/porta_turret/centcom_shuttle/weak{
-	desc = "A turret built with substandard parts and run down further with age.";
+	desc = "Турель собрана из некачественных деталей и ещё сильнее изношена временем.";
 	dir = 10;
 	faction = list("pirate");
 	pixel_x = 1;
@@ -74925,7 +74925,7 @@
 	dir = 10
 	},
 /obj/item/radio{
-	desc = "An old handheld radio. You could use it, if you really wanted to.";
+	desc = "Старое портативное радио. Вы могли бы использовать его, если бы действительно захотели.";
 	icon_state = "radio";
 	name = "old radio"
 	},
@@ -76997,7 +76997,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "vDO" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 4;
 	name = "Broken Computer"
 	},
@@ -78971,7 +78971,7 @@
 	pixel_x = 3;
 	pixel_y = 9;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /obj/effect/decal/cleanable/blood{
@@ -80682,7 +80682,7 @@
 	dir = 1
 	},
 /obj/item/radio{
-	desc = "An old handheld radio. You could use it, if you really wanted to.";
+	desc = "Старое портативное радио. Вы могли бы использовать его, если бы действительно захотели.";
 	icon_state = "radio";
 	name = "old radio";
 	pixel_x = -5;
@@ -80908,21 +80908,21 @@
 	pixel_x = -4;
 	pixel_y = 18;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /obj/structure/urbanismmachines{
 	pixel_x = -30;
 	pixel_y = 1;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /obj/structure/urbanismmachines{
 	pixel_x = 2;
 	pixel_y = 1;
 	icon_state = "bodyblood";
-	desc = "what the fuck...";
+	desc = "какого черта...";
 	name = "bloody bodybag"
 	},
 /turf/open/floor/plasteel/dark,
@@ -81005,7 +81005,7 @@
 /area/awaymission/ihategordon/outsideofmesa/bombardment)
 "wJU" = (
 /obj/structure/flora/ausbushes/stalkybush{
-	desc = "It can't be smoked.";
+	desc = "Его нельзя курить.";
 	name = "sea weed"
 	},
 /turf/open/water/jungle/default_atmos{
@@ -81955,7 +81955,7 @@
 "wXR" = (
 /obj/structure/table/reinforced,
 /obj/item/radio{
-	desc = "An old handheld radio. You could use it, if you really wanted to.";
+	desc = "Старое портативное радио. Вы могли бы использовать его, если бы действительно захотели.";
 	icon_state = "radio";
 	name = "old radio"
 	},
@@ -84340,7 +84340,7 @@
 /area/awaymission/ihategordon/outsideofmesa/restricted_zone)
 "xIm" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 4;
 	name = "Broken Computer"
 	},
@@ -85015,7 +85015,7 @@
 	dir = 4
 	},
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer";
 	pixel_x = 1;
@@ -85763,7 +85763,7 @@
 /area/awaymission/ihategordon/outsideofmesa)
 "yeF" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer";
 	pixel_x = 1;

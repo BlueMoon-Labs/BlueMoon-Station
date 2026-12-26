@@ -1,7 +1,7 @@
 // Grass
 /obj/item/seeds/grass
 	name = "pack of grass seeds"
-	desc = "These seeds grow into grass. Yummy!"
+	desc = "Из этих семян вырастает трава. Вкусно!"
 	icon_state = "seed-grass"
 	species = "grass"
 	plantname = "Grass"
@@ -22,7 +22,7 @@
 /obj/item/reagent_containers/food/snacks/grown/grass
 	seed = /obj/item/seeds/grass
 	name = "grass"
-	desc = "Green and lush."
+	desc = "Зелёная и пышная."
 	icon_state = "grassclump"
 	filling_color = "#32CD32"
 	bitesize_mod = 2
@@ -44,7 +44,7 @@
 //Fairygrass
 /obj/item/seeds/grass/fairy
 	name = "pack of fairygrass seeds"
-	desc = "These seeds grow into a more mystical grass."
+	desc = "Эти семена вырастают в более мистическую траву."
 	icon_state = "seed-fairygrass"
 	species = "fairygrass"
 	plantname = "Fairygrass"
@@ -58,7 +58,7 @@
 /obj/item/reagent_containers/food/snacks/grown/grass/fairy
 	seed = /obj/item/seeds/grass/fairy
 	name = "fairygrass"
-	desc = "Glowing, and smells fainly of mushrooms."
+	desc = "Светится и слабо пахнет грибами."
 	icon_state = "fairygrassclump"
 	filling_color = "#3399ff"
 	stacktype = /obj/item/stack/tile/fairygrass
@@ -96,7 +96,7 @@
 // Carpet
 /obj/item/seeds/grass/carpet
 	name = "pack of carpet seeds"
-	desc = "These seeds grow into stylish carpet samples."
+	desc = "Из этих семян получаются стильные образцы ковров."
 	icon_state = "seed-carpet"
 	species = "carpet"
 	plantname = "Carpet"
@@ -107,7 +107,7 @@
 /obj/item/reagent_containers/food/snacks/grown/grass/carpet
 	seed = /obj/item/seeds/grass/carpet
 	name = "carpet"
-	desc = "The textile industry's dark secret."
+	desc = "Темная тайна текстильной промышленности."
 	icon_state = "carpetclump"
 	stacktype = /obj/item/stack/tile/carpet
 	can_distill = FALSE

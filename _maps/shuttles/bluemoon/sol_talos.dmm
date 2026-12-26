@@ -711,14 +711,14 @@
 	layer = 4.1
 	},
 /obj/structure{
-	desc = "A huge bundle of double insulated cabling which seems to run up into the ceiling.";
+	desc = "Огромный пучок кабелей с двойной изоляцией, кажется, уходящий в потолок.";
 	icon = 'icons/obj/power.dmi';
 	icon_state = "cablerelay-on";
 	name = "Multi-deck power adapter";
 	pixel_x = -10
 	},
 /obj/structure{
-	desc = "An adapter which allows pipes to connect to other pipenets on different decks.";
+	desc = "Адаптер, позволяющий соединять трубы с другими трубопроводными сетями на разных палубах.";
 	icon = 'icons/obj/atmos.dmi';
 	icon_state = "multiz_pipe";
 	name = "multi deck pipe adapter"
@@ -1137,7 +1137,7 @@
 	req_access_txt = "3"
 	},
 /obj/item/clothing/head/warden/drill{
-	desc = "A special armored campaign hat with the IRMG insignia emblazoned on it. Uses reinforced fabric to offer sufficient protection.";
+	desc = "Специальная бронированная армейская шляпа с эмблемой IRMG. Усиленная ткань обеспечивает достаточную защиту.";
 	name = "master at arms' campaign hat"
 	},
 /obj/item/megaphone/sec,
@@ -1305,7 +1305,7 @@
 	icon_state = "1-8"
 	},
 /obj/machinery/nuclearbomb/beer{
-	desc = "An evidently-decommissioned nuclear warhead. It has traces of blood-red paint on it, but a much-newer graffiti of the IRMG Shield logo has been painted on top. A drink tap has been drilled directly into the metal.";
+	desc = "Очевидно списанная ядерная боеголовка. На ней остались следы кроваво-красной краски, поверх которой нанесли новое граффити с логотипом IRMG Shield. В металл прямо просверлен кран для напитков.";
 	name = "comemmorative nuclear fission explosive"
 	},
 /obj/machinery/light/directional/east,
@@ -1514,7 +1514,7 @@
 /obj/structure/table/reinforced,
 /obj/item/paper_bin,
 /obj/item/folder/syndicate{
-	desc = "A slick black folder stamped 'Property of Inteq Risk Management Group.'";
+	desc = "Гладкая черная папка с печатью «Собственность группы управления рисками Inteq».";
 	name = "folder"
 	},
 /obj/item/pen/fountain,
@@ -1628,7 +1628,7 @@
 "qW" = (
 /obj/effect/turf_decal/siding/thinplating,
 /obj/structure/noticeboard/captain{
-	desc = "Important notices from the Vanguard.";
+	desc = "Важные сообщения от Авангарда.";
 	dir = 1;
 	name = "Vanguard's Notice Board";
 	pixel_y = -25
@@ -1693,7 +1693,7 @@
 /obj/structure/table,
 /obj/item/paper_bin,
 /obj/item/folder/syndicate{
-	desc = "A slick black folder stamped 'Property of Inteq Risk Management Group.'";
+	desc = "Гладкая черная папка с печатью «Собственность группы управления рисками Inteq».";
 	name = "folder"
 	},
 /obj/item/pen,
@@ -3202,7 +3202,7 @@
 	},
 /obj/structure/table/reinforced,
 /obj/item/folder/syndicate{
-	desc = "A slick black folder stamped 'Property of Inteq Risk Management Group.'";
+	desc = "Гладкая черная папка с печатью «Собственность группы управления рисками Inteq».";
 	name = "folder"
 	},
 /obj/item/stamp/law{

@@ -3,7 +3,7 @@
 
 /obj/structure/bed/bdsm_bed
 	name = "bdsm bed"
-	desc = "A latex bed with D-rings on the sides. Looks comfortable."
+	desc = "Кровать из латекса с D-образными кольцами по бокам. Выглядит удобно."
 	icon = 'modular_bluemoon/icons/obj/structures/bdsm_furniture.dmi'
 	icon_state = "bdsm_bed"
 	max_integrity = 50
@@ -75,7 +75,7 @@
 
 /obj/structure/chair/x_stand
 	name = "x stand"
-	desc = "A stand for buckling people in an X shape."
+	desc = "Стенд для фиксации людей в позе буквы Х."
 	icon = 'modular_bluemoon/icons/obj/structures/bdsm_furniture.dmi'
 	icon_state = "xstand_open"
 	base_icon_state = "xstand"
@@ -273,7 +273,7 @@
 //cuffs - replacement for /obj/item/restraints/handcuffs/milker
 /obj/item/restraints/handcuffs/stand
 	name = "chair cuffs"
-	desc = "A thick metal cuff for restraining hands."
+	desc = "Массивный металлический наруч для фиксации рук."
 	lefthand_file = null
 	righthand_file = null
 	breakouttime = 45 SECONDS

@@ -1,7 +1,7 @@
 // X-Stand
 /obj/item/storage/box/xstand_kit
 	name = "DIY x-stand kit"
-	desc = "Contains everything you need to build your own X-stand!"
+	desc = "Содержит все необходимое для создания собственного X-стенда!"
 
 /obj/item/storage/box/xstand_kit/PopulateContents()
 	var/static/items_inside = list(
@@ -11,7 +11,7 @@
 // BDSM bed
 /obj/item/storage/box/bdsmbed_kit
 	name = "DIY BDSM bed kit"
-	desc = "Contains everything you need to build your own BDSM bed!"
+	desc = "Содержит все необходимое, чтобы построить собственную БДСМ-кровать!"
 
 /obj/item/storage/box/bdsmbed_kit/PopulateContents()
 	var/static/items_inside = list(
@@ -21,7 +21,7 @@
 // Shibari stand
 /obj/item/storage/box/shibari_stand
 	name = "DIY shibari stand kit"
-	desc = "Contains everything you need to build your own shibari stand!"
+	desc = "Содержит всё необходимое для сборки собственного стенда для шибари!"
 
 /obj/item/storage/box/shibari_stand/PopulateContents()
 	var/static/items_inside = list(
@@ -37,7 +37,7 @@
 // Milking machine
 /obj/item/storage/box/milking_kit
 	name = "DIY milking machine kit"
-	desc = "Contains everything you need to build your own milking machine!"
+	desc = "Содержит все необходимое для сборки собственной доильной машины!"
 
 /obj/item/storage/box/milking_kit/PopulateContents()
 	var/static/items_inside = list(

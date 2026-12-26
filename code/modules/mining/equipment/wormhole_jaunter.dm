@@ -1,7 +1,7 @@
 /**********************Jaunter**********************/
 /obj/item/wormhole_jaunter
 	name = "wormhole jaunter"
-	desc = "A single use device harnessing outdated wormhole technology, Nanotrasen has since turned its eyes to blue space for more accurate teleportation. The wormholes it creates are unpleasant to travel through, to say the least.\nThanks to modifications provided by the Free Golems, this jaunter can be worn on the belt to provide protection from chasms."
+	desc = "Одноразовое устройство, использующее устаревшую технологию червоточин. С тех пор НаноТрейзен перешла на блюспейс ради более точной телепортации. Путешествовать через создаваемые им червоточины, мягко говоря, неприятно.\nБлагодаря модификациям Свободных големов это устройство можно носить на поясе для защиты от падения в пропасти."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "Jaunter"
 	item_state = "electronic"
@@ -88,7 +88,7 @@
 	name = "jaunt tunnel"
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "bhole3"
-	desc = "A stable hole in the universe made by a wormhole jaunter. Turbulent doesn't even begin to describe how rough passage through one of these is, but at least it will always get you somewhere near a beacon."
+	desc = "Стабильная дыра во вселенной, созданная генератором червоточин. Слово «тряска» даже близко не передаёт ощущений от прохождения через неё, но хотя бы вы всегда окажетесь где-нибудь рядом с маяком."
 	mech_sized = TRUE //save your ripley
 	teleport_channel = TELEPORT_CHANNEL_WORMHOLE
 	innate_accuracy_penalty = 6

@@ -1,6 +1,6 @@
 /obj/structure/sign/barsign // All Signs are 64 by 64 pixels, though most of them are made to fit 64 x 32 and only take the two lowermost tiles.
 	name = "Bar Sign"
-	desc = "A bar sign with no writing on it."
+	desc = "Вывеска бара без каких-либо надписей."
 	icon = 'icons/obj/barsigns.dmi'
 	icon_state = "empty"
 	req_access = list(ACCESS_BAR)
@@ -30,7 +30,7 @@
 	if(sign.desc)
 		desc = sign.desc
 	else
-		desc = "It displays \"[name]\"."
+		desc = "На вывеске написано \"[name]\"."
 
 /obj/structure/sign/barsign/obj_break(damage_flag)
 	if(!broken && !(flags_1 & NODECONSTRUCT_1))
@@ -126,7 +126,7 @@
 	set_sign(picked_name)
 
 /obj/structure/sign/barsign/syndicate
-	desc = "A bar sign. Made in Syndicate."
+	desc = "Вывеска бара. Сделано в Синдикате."
 
 /obj/structure/sign/barsign/syndicate/Initialize(mapload)
 	. = ..()

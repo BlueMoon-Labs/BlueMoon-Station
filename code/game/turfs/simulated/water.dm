@@ -1,7 +1,7 @@
 /turf/open/water
 	gender = PLURAL
 	name = "water"
-	desc = "Shallow water."
+	desc = "Мелководье."
 	icon = 'icons/turf/floors.dmi'
 	icon_state = "riverwater_motion"
 	baseturfs = /turf/open/chasm/lavaland
@@ -79,7 +79,7 @@
 
 /turf/open/water/safe/cooling_luiquid
 	name = "cooling luqid"
-	desc = "Supercooled liquid for cooling a nuclear reactor, just looking at it sends a chill down your spine"
+	desc = "Переохлажденная жидкость для охлаждения ядерного реактора: от одного взгляда на нее по спине пробегает холодок"
 	baseturfs = /turf/open/water/safe/cooling_luiquid
 	initial_gas_mix = OPENTURF_DEFAULT_ATMOS
 	initial_temperature = TCMB

@@ -2,7 +2,7 @@
 
 /obj/item/clothing/head/helmet/chaplain
 	name = "crusader helmet"
-	desc = "Deus Vult."
+	desc = "Так хочет Бог."
 	icon_state = "knight_templar"
 	item_state = "knight_templar"
 	armor_type = /datum/armor/chaplain_and_adept_mech
@@ -18,20 +18,20 @@
 
 /obj/item/clothing/head/helmet/chaplain/bland/horned
 	name = "horned crusader helmet"
-	desc = "Helfen, Wehren, Heilen."
+	desc = "Помогать, защищать, исцелять."
 	icon_state = "knight_horned"
 	item_state = "knight_horned"
 
 /obj/item/clothing/head/helmet/chaplain/bland/winged
 	name = "winged crusader helmet"
-	desc = "Helfen, Wehren, Heilen."
+	desc = "Помогать, защищать, исцелять."
 	icon_state = "knight_winged"
 	item_state = "knight_winged"
 // CITADEL CHANGES ENDS HERE
 
 /obj/item/clothing/suit/armor/riot/chaplain
 	name = "crusader armour"
-	desc = "God wills it!"
+	desc = "Бог этого хочет!"
 	icon_state = "knight_templar"
 	item_state = "knight_templar"
 	tail_state = ""
@@ -42,7 +42,7 @@
 
 // CITADEL CHANGES: More variants
 /obj/item/clothing/suit/armor/riot/chaplain/teutonic
-	desc = "Help, Defend, Heal!"
+	desc = "Помогай, защищай, исцеляй!"
 	icon_state = "knight_teutonic"
 	item_state = "knight_teutonic"
 
@@ -57,7 +57,7 @@
 
 /obj/item/choice_beacon/holy
 	name = "armaments beacon"
-	desc = "Contains a set of armaments for the chaplain."
+	desc = "Содержит комплект вооружения для капеллана."
 
 /obj/item/choice_beacon/holy/canUseBeacon(mob/living/user)
 	if(user.mind && user.mind.isholy)
@@ -113,14 +113,14 @@
 
 /obj/item/clothing/suit/armor/riot/chaplain/studentuni
 	name = "student robe"
-	desc = "The uniform of a bygone institute of learning."
+	desc = "Форма давно исчезнувшего учебного заведения."
 	icon_state = "studentuni"
 	item_state = "studentuni"
 	body_parts_covered = ARMS|CHEST
 
 /obj/item/clothing/head/helmet/chaplain/cage
 	name = "cage"
-	desc = "A cage that restrains the will of the self, allowing one to see the profane world for what it is."
+	desc = "Клетка, сдерживающая собственную волю и позволяющая увидеть нечестивый мир таким, каков он есть."
 	mob_overlay_icon = 'icons/mob/large-worn-icons/64x64/head.dmi'
 	icon_state = "cage"
 	item_state = "cage"
@@ -137,13 +137,13 @@
 
 /obj/item/clothing/head/helmet/chaplain/ancient
 	name = "ancient helmet"
-	desc = "None may pass!"
+	desc = "Никто не пройдёт!"
 	icon_state = "knight_ancient"
 	item_state = "knight_ancient"
 
 /obj/item/clothing/suit/armor/riot/chaplain/ancient
 	name = "ancient armour"
-	desc = "Defend the treasure..."
+	desc = "Защити сокровище..."
 	icon_state = "knight_ancient"
 	item_state = "knight_ancient"
 
@@ -158,7 +158,7 @@
 
 /obj/item/clothing/suit/hooded/adept_mech
 	name = "Adeptus Mechanicus fancy robe"
-	desc = "Bless Omnissiah!"
+	desc = "Благослови Омниссию!"
 	icon = 'modular_bluemoon/icons/obj/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/suit.dmi'
 	icon_state = "genetor"
@@ -171,7 +171,7 @@
 
 /obj/item/clothing/suit/hooded/adept_mech_follower
 	name = "Adeptus Mechanicus follower robe"
-	desc = "Bless Omnissiah!"
+	desc = "Благослови Омниссию!"
 	icon = 'modular_bluemoon/icons/obj/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/suit.dmi'
 	icon_state = "genetor"
@@ -184,7 +184,7 @@
 
 /obj/item/clothing/head/hooded/chaplain/adept_mech_hood
 	name = "Adeptus Mechanicus Hood"
-	desc = "Bless Omnissiah in my head."
+	desc = "Благослови Омниссию в моей голове."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
 	icon_state = "techpriestnew"
@@ -193,7 +193,7 @@
 
 /obj/item/clothing/head/hooded/chaplain/adept_mech_follower_hood
 	name = "Adeptus Mechanicus Follower Hood"
-	desc = "Bless Omnissiah in my head."
+	desc = "Благослови Омниссию в моей голове."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
 	icon_state = "genetor"
@@ -209,7 +209,7 @@
 
 /obj/item/clothing/suit/armor/riot/chaplain/witchhunter
 	name = "witchunter garb"
-	desc = "This worn outfit saw much use back in the day."
+	desc = "Этот изношенный наряд в свое время нашел широкое применение."
 	icon_state = "witchhunter"
 	item_state = "witchhunter"
 	body_parts_covered = CHEST|GROIN|LEGS|ARMS
@@ -217,7 +217,7 @@
 
 /obj/item/clothing/head/helmet/chaplain/witchunter_hat
 	name = "witchunter hat"
-	desc = "This hat saw much use back in the day."
+	desc = "Эта шляпа когда-то нашла широкое применение."
 	icon_state = "witchhunterhat"
 	item_state = "witchhunterhat"
 	flags_cover = HEADCOVERSEYES
@@ -235,7 +235,7 @@
 
 /obj/item/clothing/suit/hooded/chaplain_hoodie
 	name = "follower hoodie"
-	desc = "Hoodie made for acolytes of the chaplain."
+	desc = "Толстовка изготовлена для прислужников капеллана."
 	icon_state = "chaplain_hoodie"
 	item_state = "chaplain_hoodie"
 	body_parts_covered = CHEST|GROIN|LEGS|ARMS
@@ -245,21 +245,21 @@
 
 /obj/item/clothing/head/hooded/chaplain_hood
 	name = "follower hood"
-	desc = "Hood made for acolytes of the chaplain."
+	desc = "Капюшон для прислужников капеллана."
 	icon_state = "chaplain_hood"
 	body_parts_covered = HEAD
 	flags_inv = HIDEHAIR|HIDEFACE|HIDEEARS
 
 /obj/item/clothing/suit/hooded/chaplain_hoodie/leader
 	name = "leader hoodie"
-	desc = "Now you're ready for some 50 dollar bling water."
+	desc = "Теперь вы готовы к шикарной воде за 50 долларов."
 	icon_state = "chaplain_hoodie_leader"
 	item_state = "chaplain_hoodie_leader"
 	hoodtype = /obj/item/clothing/head/hooded/chaplain_hood/leader
 
 /obj/item/clothing/head/hooded/chaplain_hood/leader
 	name = "leader hood"
-	desc = "I mean, you don't /have/ to seek bling water. I just think you should."
+	desc = "То есть вы не /обязаны/ искать шикарную воду. Просто, по-моему, стоит."
 	icon_state = "chaplain_hood_leader"
 
 
@@ -267,7 +267,7 @@
 
 /obj/item/nullrod
 	name = "null rod"
-	desc = "A rod of pure obsidian; its very presence disrupts and dampens the powers of Nar'Sie and Ratvar's followers."
+	desc = "Жезл из чистого обсидиана; само его присутствие подрывает и ослабляет силы последователей Нар'Си и Ратвара."
 	icon_state = "nullrod"
 	item_state = "nullrod"
 	lefthand_file = 'icons/mob/inhands/weapons/melee_lefthand.dmi'
@@ -372,7 +372,7 @@
 	lefthand_file = 'icons/mob/inhands/items_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/items_righthand.dmi'
 	name = "god hand"
-	desc = "This hand of yours glows with an awesome power!"
+	desc = "Эта твоя рука светится удивительной силой!"
 	item_flags = ABSTRACT | DROPDEL
 	w_class = WEIGHT_CLASS_HUGE
 	hitsound = 'sound/weapons/sear.ogg'
@@ -390,7 +390,7 @@
 	lefthand_file = 'icons/mob/inhands/weapons/staves_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/staves_righthand.dmi'
 	name = "red holy staff"
-	desc = "It has a mysterious, protective aura."
+	desc = "Имеет таинственную защитную ауру."
 	w_class = WEIGHT_CLASS_HUGE
 	force = 5
 	slot_flags = ITEM_SLOT_BACK
@@ -471,7 +471,7 @@
 	inhand_x_dimension = 64
 	inhand_y_dimension = 64
 	name = "dark blade"
-	desc = "Spread the glory of the dark gods!"
+	desc = "Распространите славу темных богов!"
 	slot_flags = ITEM_SLOT_BELT
 	hitsound = 'sound/hallucinations/growl1.ogg'
 
@@ -479,7 +479,7 @@
 	icon_state = "chainswordon"
 	item_state = "chainswordon"
 	name = "sacred chainsaw sword"
-	desc = "Suffer not a heretic to live."
+	desc = "Не позволяйте еретику жить."
 	slot_flags = ITEM_SLOT_BELT
 	attack_verb = list("sawed", "torn", "cut", "chopped", "diced")
 	hitsound = 'sound/weapons/chainsawhit.ogg'
@@ -490,19 +490,19 @@
 	icon_state = "swordon"
 	item_state = "swordon"
 	name = "force weapon"
-	desc = "The blade glows with the power of faith. Or possibly a battery."
+	desc = "Клинок сияет силой веры. Или, возможно, батарейки."
 	slot_flags = ITEM_SLOT_BELT
 
 /obj/item/nullrod/claymore/katana
 	name = "\improper Hanzo steel"
-	desc = "Capable of cutting clean through a holy claymore."
+	desc = "Способна рассечь священный клеймор насквозь."
 	icon_state = "katana"
 	item_state = "katana"
 	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_BACK
 
 /obj/item/nullrod/claymore/multiverse
 	name = "extradimensional blade"
-	desc = "Once the harbinger of an interdimensional war, its sharpness fluctuates wildly."
+	desc = "Некогда предвестник межпространственной войны, этот клинок теперь совершенно непредсказуемо меняет остроту."
 	icon_state = "multiverse"
 	item_state = "multiverse"
 	slot_flags = ITEM_SLOT_BELT
@@ -516,24 +516,24 @@
 	hitsound = 'sound/weapons/blade1.ogg'
 	icon_state = "swordblue"
 	item_state = "swordblue"
-	desc = "If you strike me down, I shall become more robust than you can possibly imagine."
+	desc = "Если ты сразишь меня, я стану могущественнее, чем ты можешь себе представить."
 	slot_flags = ITEM_SLOT_BELT
 
 /obj/item/nullrod/claymore/saber/red
 	name = "dark energy sword"
 	icon_state = "swordred"
 	item_state = "swordred"
-	desc = "Woefully ineffective when used on steep terrain."
+	desc = "Крайне неэффективно при использовании на крутых склонах."
 
 /obj/item/nullrod/claymore/saber/pirate
 	name = "nautical energy sword"
 	icon_state = "cutlass1"
 	item_state = "cutlass1"
-	desc = "Convincing HR that your religion involved piracy was no mean feat."
+	desc = "Непросто было убедить отдел кадров, что ваша религия подразумевает пиратство."
 
 /obj/item/nullrod/sord
 	name = "\improper UNREAL SORD"
-	desc = "This thing is so unspeakably HOLY you are having a hard time even holding it."
+	desc = "Эта вещь настолько невыразимо СВЯТАЯ, что вам трудно даже держать ее в руках."
 	icon_state = "sord"
 	item_state = "sord"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
@@ -550,7 +550,7 @@
 	lefthand_file = 'icons/mob/inhands/weapons/polearms_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/polearms_righthand.dmi'
 	name = "reaper scythe"
-	desc = "Ask not for whom the bell tolls..."
+	desc = "Не спрашивай, по ком звонит колокол..."
 	w_class = WEIGHT_CLASS_BULKY
 	armour_penetration = MELEE_AP_EXCLUSIVE
 	slot_flags = ITEM_SLOT_BACK
@@ -567,7 +567,7 @@
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
 	name = "high frequency blade"
-	desc = "Bad references are the DNA of the soul."
+	desc = "Неудачные отсылки — это ДНК души."
 	attack_verb = list("chopped", "sliced", "cut", "zandatsu'd")
 	hitsound = 'sound/weapons/rapierhit.ogg'
 
@@ -579,7 +579,7 @@
 	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
 	icon = 'icons/obj/guns/magic.dmi'
 	name = "dormant spellblade"
-	desc = "The blade grants the wielder nearly limitless power...if they can figure out how to turn it on, that is."
+	desc = "Клинок дает владельцу почти безграничную силу... если он сможет придумать, как его включить."
 	hitsound = 'sound/weapons/rapierhit.ogg'
 
 /obj/item/nullrod/scythe/talking
@@ -588,7 +588,7 @@
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
 	name = "possessed blade"
-	desc = "When the station falls into chaos, it's nice to have a friend by your side."
+	desc = "Когда на станции царит хаос, приятно иметь друга рядом."
 	attack_verb = list("chopped", "sliced", "cut")
 	hitsound = 'sound/weapons/rapierhit.ogg'
 	var/possessed = FALSE
@@ -647,7 +647,7 @@
 	icon_state = "chainswordon"
 	item_state = "chainswordon"
 	name = "possessed chainsaw sword"
-	desc = "Suffer not a heretic to live."
+	desc = "Не позволяйте еретику жить."
 	chaplain_spawnable = FALSE
 	force = 30
 	slot_flags = ITEM_SLOT_BELT
@@ -662,14 +662,14 @@
 	lefthand_file = 'icons/mob/inhands/weapons/hammers_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/hammers_righthand.dmi'
 	name = "relic war hammer"
-	desc = "This war hammer cost the chaplain forty thousand space dollars."
+	desc = "Этот боевой молот обошелся капеллану в сорок тысяч космических долларов."
 	slot_flags = ITEM_SLOT_BELT
 	w_class = WEIGHT_CLASS_HUGE
 	attack_verb = list("smashed", "bashed", "hammered", "crunched")
 
 /obj/item/nullrod/chainsaw
 	name = "chainsaw hand"
-	desc = "Good? Bad? You're the guy with the chainsaw hand."
+	desc = "Хороший? Плохой? Главное, что у тебя бензопила вместо руки."
 	icon_state = "chainsaw_on"
 	item_state = "mounted_chainsaw"
 	lefthand_file = 'icons/mob/inhands/weapons/chainsaw_lefthand.dmi'
@@ -693,7 +693,7 @@
 	icon_state = "clownrender"
 	item_state = "render"
 	name = "clown dagger"
-	desc = "Used for absolutely hilarious sacrifices."
+	desc = "Используется для совершенно веселых жертвоприношений."
 	hitsound = 'sound/items/bikehorn.ogg'
 	sharpness = SHARP_EDGED
 	attack_verb = list("attacked", "slashed", "stabbed", "sliced", "torn", "ripped", "diced", "cut")
@@ -704,7 +704,7 @@
 	lefthand_file = 'icons/mob/inhands/weapons/hammers_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/hammers_righthand.dmi'
 	name = "Pride-struck Hammer"
-	desc = "It resonates an aura of Pride."
+	desc = "От него исходит аура Гордыни."
 	force = 16
 	throwforce = 15
 	w_class = 4
@@ -724,7 +724,7 @@
 
 /obj/item/nullrod/whip
 	name = "holy whip"
-	desc = "What a terrible night to be on Space Station 13."
+	desc = "Какая ужасная ночь на Космической станции 13."
 	icon_state = "chain"
 	item_state = "chain"
 	lefthand_file = 'icons/mob/inhands/weapons/melee_lefthand.dmi'
@@ -737,7 +737,7 @@
 
 /obj/item/nullrod/fedora
 	name = "atheist's fedora"
-	desc = "The brim of the hat is as sharp as your wit. The edge would hurt almost as much as disproving the existence of God."
+	desc = "Поля шляпы так же остры, как ваш ум. Они ранят почти так же больно, как опровержение существования Бога."
 	icon_state = "fedora"
 	item_state = "fedora"
 	slot_flags = ITEM_SLOT_HEAD
@@ -751,7 +751,7 @@
 
 /obj/item/nullrod/armblade
 	name = "dark blessing"
-	desc = "Particularly twisted deities grant gifts of dubious value."
+	desc = "Особо извращённые божества дарят дары сомнительной ценности."
 	icon_state = "arm_blade"
 	item_state = "arm_blade"
 	lefthand_file = 'icons/mob/inhands/antag/changeling_lefthand.dmi'
@@ -778,7 +778,7 @@
 
 /obj/item/nullrod/carp
 	name = "carp-sie plushie"
-	desc = "An adorable stuffed toy that resembles the god of all carp. The teeth look pretty sharp. Activate it to receive the blessing of Carp-Sie."
+	desc = "Очаровательная мягкая игрушка в виде бога всех карпов. Зубы выглядят довольно острыми. Активируйте её, чтобы получить благословение Карп-Си."
 	icon = 'icons/obj/plushes.dmi'
 	icon_state = "carpplush"
 	item_state = "carp_plushie"
@@ -798,7 +798,7 @@
 
 /obj/item/nullrod/claymore/bostaff //May as well make it a "claymore" and inherit the blocking
 	name = "monk's staff"
-	desc = "A long, tall staff made of polished wood. Traditionally used in ancient old-Earth martial arts, it is now used to harass the clown."
+	desc = "Длинный посох из полированного дерева. Прежде использовался в древних боевых искусствах Старой Земли, а теперь — чтобы донимать клоуна."
 	w_class = WEIGHT_CLASS_BULKY
 	force = 24
 	block_chance = 40
@@ -862,7 +862,7 @@
 	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
 	name = "arrhythmic knife"
 	w_class = WEIGHT_CLASS_HUGE
-	desc = "They say fear is the true mind killer, but stabbing them in the head works too. Honour compels you to not sheathe it once drawn."
+	desc = "Говорят, страх — истинный убийца разума, но удар в голову клинком тоже работает. Честь не позволяет вам вложить его в ножны, однажды обнажив."
 	sharpness = SHARP_EDGED
 	slot_flags = null
 	hitsound = 'sound/weapons/bladeslice.ogg'
@@ -912,14 +912,14 @@
 	righthand_file = 'icons/mob/inhands/weapons/polearms_righthand.dmi'
 	name = "unholy pitchfork"
 	w_class = WEIGHT_CLASS_NORMAL
-	desc = "Holding this makes you look absolutely devilish."
+	desc = "Если держать это, ты будешь выглядеть совершенно дьявольски."
 	attack_verb = list("poked", "impaled", "pierced", "jabbed")
 	hitsound = 'sound/weapons/bladeslice.ogg'
 	sharpness = SHARP_EDGED
 
 /obj/item/nullrod/egyptian
 	name = "egyptian staff"
-	desc = "A tutorial in mummification is carved into the staff. You could probably craft the wraps if you had some cloth."
+	desc = "На посохе вырезано руководство по мумификации. Будь у вас немного ткани, вы наверняка смогли бы изготовить обмотки для мумии."
 	icon = 'icons/obj/guns/magic.dmi'
 	icon_state = "pharaoh_sceptre"
 	item_state = "pharaoh_sceptre"
@@ -932,7 +932,7 @@
 	icon_state = "rosary"
 	item_state = null
 	name = "prayer beads"
-	desc = "A set of prayer beads used by many of the more traditional religions in space"
+	desc = "Набор четок, используемых многими традиционными религиями в космосе."
 	force = 4
 	throwforce = 0
 	attack_verb = list("whipped", "repented", "lashed", "flagellated")

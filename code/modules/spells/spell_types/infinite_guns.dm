@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/targeted/infinite_guns
 	name = "Lesser Summon Guns"
-	desc = "Why reload when you have infinite guns? Summons an unending stream of bolt action rifles. Requires both hands free to use. Learning this spell makes you unable to learn Arcane Barrage."
+	desc = "Зачем перезаряжать, если оружие бесконечно? Призывает нескончаемый поток винтовок с продольно-скользящим затвором. Для использования обе руки должны быть свободны. Изучение этого заклинания не позволит изучить Чародейский обстрел."
 	invocation_type = "none"
 	include_user = 1
 	range = -1
@@ -21,6 +21,6 @@
 
 /obj/effect/proc_holder/spell/targeted/infinite_guns/arcane_barrage
 	name = "Arcane Barrage"
-	desc = "Fire a torrent of arcane energy at your foes with this (powerful) spell. Requires both hands free to use. Learning this spell makes you unable to learn Lesser Summon Gun."
+	desc = "Обрушьте на врагов поток магической энергии этим (мощным) заклинанием. Для использования обе руки должны быть свободны. Изучение этого заклинания не позволит изучить Малый призыв оружия."
 	action_icon_state = "arcane_barrage"
 	summon_path = /obj/item/gun/ballistic/shotgun/boltaction/enchanted/arcane_barrage

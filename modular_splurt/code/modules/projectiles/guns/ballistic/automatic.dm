@@ -1,16 +1,16 @@
 /obj/item/gun/ballistic/automatic/sniper_rifle/sleepy
-	desc = "A second-hand .50 cal sniper rifle. This one only seems to be capable of firing soporific rounds."
+	desc = "Подержанная снайперская винтовка калибра .50. Похоже, она может стрелять только снотворными патронами."
 	mag_type = /obj/item/ammo_box/magazine/sniper_rounds/soporific
 
 /obj/item/gun/ballistic/automatic/wt550/wtrubber
 	name = "WT-550 PDW (rubber)"
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 Semi-Automatic SMG. This one seems to only fire rubber bullets."
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6x30 мм и имеет обозначение полуавтоматический пистолет-пулемет WT-550. Кажется, этот стреляет только резиновыми пулями."
 	mag_type = /obj/item/ammo_box/magazine/wt550m9/wtrubber
 
 // PLEASE BE CAREFUL WITH THIS!!! -Radar
 /obj/item/gun/ballistic/automatic/m2a1
 	name = "\improper M2A1 HMG (.50)"
-	desc = "A favorite by spaceship door gunners. This one has been ripped off it's mount."
+	desc = "Любимец бортовых стрелков космических кораблей. Этот был сорван с крепления."
 	icon_state = "m2a1closed100"
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	item_state = "m2a1closedmag"
@@ -84,7 +84,7 @@
 
 /obj/item/gun/ballistic/automatic/m1garand //PING!
 	name = "Old Mars Service Rifle (.308)"
-	desc = "A Mars copy of the greatest battle implement ever devised."
+	desc = "Марсианская копия величайшего боевого орудия, когда-либо созданного."
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	icon_state = "m1garand"
 	item_state = "moistnugget"
@@ -123,7 +123,7 @@
 
 /obj/item/gun/ballistic/automatic/fal //Insert Ahoy qoute here
 	name = "Old FTU Rifle (.308)"
-	desc = "The right arm of the Free Trade Union "
+	desc = "Правая рука Союза свободной торговли. "
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	icon_state = "fnfal"
 	item_state = "fnfal"
@@ -143,7 +143,7 @@
 
 /obj/item/gun/ballistic/automatic/m46a1
 	name = "Pink M46A1"
-	desc = "The good old Paradeus M46A1, now in pretty pink!"
+	desc = "Старый добрый Paradeus M46A1 теперь в розовом цвете!"
 	icon = 'modular_splurt/icons/obj/guns/vhariik.dmi'
 	icon_state = "m46a1"
 	item_state = "pm4"
@@ -164,7 +164,7 @@
 
 /obj/item/gun/ballistic/automatic/autoaegis
 	name = "Aegis Assault System"
-	desc = "A standart Paradeus assault rifle, different from it's DMR variant, this one isn't a laser rifle."
+	desc = "Стандартная штурмовая винтовка Парадеус, отличающаяся от варианта DMR, не является лазерной винтовкой."
 	icon = 'modular_splurt/icons/obj/guns/vhariik4032.dmi'
 	icon_state = "aegisauto"
 	item_state = "aegis"
@@ -184,7 +184,7 @@
 
 /obj/item/gun/ballistic/automatic/caelus
 	name = "AOD Caelus System"
-	desc = "The Area Of Denial Caelus LMG is a LMG developed by Paradeus in early 2400's it still proves effective to this day"
+	desc = "Ручной пулемёт подавления Caelus, разработанный Paradeus в начале 2400-х годов. Эффективен и по сей день."
 	icon = 'modular_splurt/icons/obj/guns/vhariik.dmi'
 	icon_state = "caelus"
 	item_state = "cael"
@@ -205,7 +205,7 @@
 
 /obj/item/gun/ballistic/automatic/kaijukill
 	name = "Kaiju SMG"
-	desc = "Kaiju SMG made to kill large creatures and powerful beings such as drakes."
+	desc = "Пистолет-пулемёт Kaiju предназначен для уничтожения крупных и могущественных существ, таких как драконы."
 	icon = 'modular_splurt/icons/obj/guns/vhariik4032.dmi'
 	icon_state = "kaiju"
 	item_state = "kaiju"
@@ -226,7 +226,7 @@
 
 /obj/item/gun/ballistic/automatic/m9smg
 	name = "M9SMG"
-	desc = "A .45ACP M9SMG, yes, it's .45ACP, don't ask me what the '9' means."
+	desc = "M9SMG .45ACP, да, это .45ACP, не спрашивайте меня, что означает цифра «9»."
 	icon = 'modular_splurt/icons/obj/guns/vhariik.dmi'
 	icon_state = "m9smg"
 	item_state = "m9sub"
@@ -247,7 +247,7 @@
 
 /obj/item/gun/ballistic/automatic/smg22 //SWARM OF FUCKING BEES!
 	name = "Old FTU SMG (.22)"
-	desc = "The left arm of the Free Trade Union "
+	desc = "Левая рука Союза свободной торговли. "
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	icon_state = "smg22"
 	item_state = "shotgun"

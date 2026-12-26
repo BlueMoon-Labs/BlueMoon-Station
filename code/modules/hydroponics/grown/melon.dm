@@ -1,7 +1,7 @@
 // Watermelon
 /obj/item/seeds/watermelon
 	name = "pack of watermelon seeds"
-	desc = "These seeds grow into watermelon plants."
+	desc = "Из этих семян вырастают растения арбуза."
 	icon_state = "seed-watermelon"
 	species = "watermelon"
 	plantname = "Watermelon Vines"
@@ -25,7 +25,7 @@
 /obj/item/reagent_containers/food/snacks/grown/watermelon
 	seed = /obj/item/seeds/watermelon
 	name = "watermelon"
-	desc = "It's full of watery goodness."
+	desc = "Он полон освежающей сочной мякоти."
 	icon_state = "watermelon"
 	slice_path = /obj/item/reagent_containers/food/snacks/watermelonslice
 	slices_num = 5
@@ -42,7 +42,7 @@
 // Holymelon
 /obj/item/seeds/watermelon/holy
 	name = "pack of holymelon seeds"
-	desc = "These seeds grow into holymelon plants."
+	desc = "Из этих семян вырастают святые арбузы."
 	icon_state = "seed-holymelon"
 	species = "holymelon"
 	plantname = "Holy Melon Vines"
@@ -55,7 +55,7 @@
 /obj/item/reagent_containers/food/snacks/grown/holymelon
 	seed = /obj/item/seeds/watermelon/holy
 	name = "holymelon"
-	desc = "The water within this melon has been blessed by some deity that's particularly fond of watermelon."
+	desc = "Вода в этом арбузе благословлена каким-то божеством, особенно любящим арбузы."
 	icon_state = "holymelon"
 	filling_color = "#FFD700"
 	wine_power = 70 //Water to wine, baby.
@@ -95,7 +95,7 @@
 // BLUEMOON ADD START || melon
 /obj/item/seeds/melon
 	name = "pack of melon seeds"
-	desc = "These seeds grow into melon plants."
+	desc = "Из этих семян вырастают растения дыни."
 	icon_state = "seed-melon"
 	species = "melon"
 	plantname = "melon Vines"
@@ -119,7 +119,7 @@
 /obj/item/reagent_containers/food/snacks/grown/melon
 	seed = /obj/item/seeds/melon
 	name = "melon"
-	desc = "It's full of watery goodness."
+	desc = "Он полон освежающей сочной мякоти."
 	icon_state = "melon-1"
 	slice_path = /obj/item/reagent_containers/food/snacks/melonslice
 	slices_num = 5
@@ -152,7 +152,7 @@
 // Spacemelon
 /obj/item/seeds/melon/space
 	name = "pack of spacemelon seeds"
-	desc = "These seeds grow into spacemelon plants."
+	desc = "Из этих семян вырастают растения космической дыни."
 	icon_state = "seed-spacemelon"
 	species = "spacemelon"
 	plantname = "Space Melon Vines"
@@ -165,7 +165,7 @@
 /obj/item/reagent_containers/food/snacks/grown/melon/space
 	seed = /obj/item/seeds/melon/space
 	name = "spacemelon"
-	desc = "It's full of something strange, like a liquid void."
+	desc = "Он полон чего-то странного, вроде жидкой пустоты."
 	icon_state = "spacemelon-1"
 	slice_path = /obj/item/reagent_containers/food/snacks/melonslice/space
 	filling_color = "#147cb9"

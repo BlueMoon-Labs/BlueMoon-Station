@@ -177,7 +177,7 @@
 
 /datum/design/shawarma_spit_implant
 	name = "Shawarma Spit Implant"
-	desc = "A built-in shawarma spit. Stack meat on it, let it roast, and carve off ready kebab meat with a knife."
+	desc = "Встроенный вертел для шаурмы. Нанизывайте мясо, дайте ему прожариться и срезайте ножом готовое мясо для кебаба."
 	id = "shawarma_spit_implant"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 4000, /datum/material/glass = 2000)

@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/sptrooper
 	name = "Spider Clan Trooper"
-	desc = "A trooper from the spider clan"
+	desc = "Солдат из клана пауков"
 	icon = 'modular_splurt/icons/mobs/vharmob.dmi'
 	icon_state = "sptroop"
 	icon_living = "sptroop"

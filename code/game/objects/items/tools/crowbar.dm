@@ -1,6 +1,6 @@
 /obj/item/crowbar
 	name = "pocket crowbar"
-	desc = "A small crowbar. This handy tool is useful for lots of things, such as prying floor tiles or opening unpowered doors."
+	desc = "Небольшой ломик. Этот удобный инструмент пригодится во многих случаях, например, для снятия напольной плитки или открытия дверей без электропитания."
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "crowbar"
 	lefthand_file = 'icons/mob/inhands/equipment/tools_lefthand.dmi'
@@ -39,7 +39,7 @@
 
 /obj/item/crowbar/brass
 	name = "brass crowbar"
-	desc = "A brass crowbar. It feels faintly warm to the touch."
+	desc = "Латунный лом. На ощупь он слегка теплый."
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	icon_state = "crowbar_clock"
 	toolspeed = 0.5
@@ -49,20 +49,20 @@
 
 /obj/item/crowbar/ashwalker
 	name = "bone crowbar"
-	desc = "A rudimentary crowbar made of bones."
+	desc = "Простейший лом из костей."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "crowbar_bone"
 	toolspeed = 0.75
 
 /obj/item/crowbar/bronze
 	name = "bronze plated crowbar"
-	desc = "A bronze plated crowbar."
+	desc = "Лом с бронзовым покрытием."
 	icon_state = "crowbar_brass"
 	toolspeed = 0.95
 
 /obj/item/crowbar/abductor
 	name = "alien crowbar"
-	desc = "A hard-light crowbar. It appears to pry by itself, without any effort required."
+	desc = "Лом из твёрдого света. Кажется, он сам всё поддевает, не требуя никаких усилий."
 	icon = 'icons/obj/abductor.dmi'
 	usesound = 'sound/weapons/sonic_jackhammer.ogg'
 	icon_state = "crowbar"
@@ -70,7 +70,7 @@
 
 /obj/item/crowbar/large
 	name = "crowbar"
-	desc = "It's a big crowbar. It doesn't fit in your pockets, because it's big."
+	desc = "Это большой лом. Он не помещается в карманы, потому что он большой."
 	force = 12
 	w_class = WEIGHT_CLASS_NORMAL
 	throw_speed = 3
@@ -85,13 +85,13 @@
 
 /obj/item/crowbar/large/heavy
 	name = "heavy crowbar"
-	desc = "It's a big crowbar. It doesn't fit in your pockets, because it's big. It feels oddly heavy.."
+	desc = "Это большой лом. Он не помещается в карманы, потому что он большой. Он кажется странно тяжелым.."
 	force = 14 // BLUEMOON - HEAVY_CROWBAR_DAMAGE_CHANGE - EDIT (было 20)
 	icon_state = "crowbar_powergame"
 
 /obj/item/crowbar/cyborg
 	name = "hydraulic crowbar"
-	desc = "A hydraulic prying tool, compact but powerful. Designed to replace crowbar in construction cyborgs."
+	desc = "Компактный, но мощный гидравлический инструмент для взлома. Заменяет лом у строительных киборгов."
 	icon = 'icons/obj/items_cyborg.dmi'
 	icon_state = "crowbar_cyborg"
 	usesound = 'sound/items/jaws_pry.ogg'
@@ -100,7 +100,7 @@
 
 /obj/item/crowbar/power
 	name = "jaws of life"
-	desc = "A set of jaws of life, compressed through the magic of science. It's fitted with a prying head."
+	desc = "Спасательный гидравлический инструмент, уменьшенный с помощью магии науки. Оснащён насадкой для взлома."
 	icon_state = "jaws_pry"
 	item_state = "jawsoflife"
 	lefthand_file = 'modular_sand/icons/mob/inhands/equipment/tools_lefthand.dmi'
@@ -116,7 +116,7 @@
 
 /obj/item/crowbar/power/syndicate
 	name = "Syndicate jaws of life"
-	desc = "A pocket sized re-engineered copy of Nanotrasen's standard jaws of life. Can be used to force open airlocks in its crowbar configuration."
+	desc = "Переработанная карманная копия стандартного спасательного гидравлического инструмента НаноТрейзен. В режиме лома позволяет силой открывать шлюзы."
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "jaws_syndie_pry"
 	item_state = "jawsoflife_syndi"
@@ -147,7 +147,7 @@
 
 /obj/item/crowbar/advanced
 	name = "advanced crowbar"
-	desc = "A scientist's almost successful reproduction of an abductor's crowbar, it uses the same technology combined with a handle that can't quite hold it."
+	desc = "Почти удавшаяся попытка учёных воспроизвести лом похитителей. Использует ту же технологию, но рукоятка не вполне справляется с нагрузкой."
 	icon = 'icons/obj/advancedtools.dmi'
 	usesound = 'sound/weapons/sonic_jackhammer.ogg'
 	icon_state = "adv_crowbar"

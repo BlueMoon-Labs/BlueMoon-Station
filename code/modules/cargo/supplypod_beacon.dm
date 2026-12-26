@@ -1,6 +1,6 @@
 /obj/item/supplypod_beacon
 	name = "Supply Pod Beacon"
-	desc = "A device that can be linked to an Express Supply Console for precision supply pod deliveries. Alt-click to remove link."
+	desc = "Устройство, которое можно привязать к консоли экспресс-поставок для точной доставки грузовых капсул. Alt-клик разрывает привязку."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "supplypod_beacon"
 	item_state = "radio"

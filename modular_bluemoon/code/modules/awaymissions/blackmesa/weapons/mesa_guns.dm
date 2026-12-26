@@ -92,7 +92,7 @@
 // Custom casing for hl9mm
 /obj/item/ammo_casing/c9mm/mesa
 	name = "9mm bullet casing (Black Mesa)"
-	desc = "A 9mm bullet casing."
+	desc = "Гильза патрона калибра 9 мм."
 	caliber = "9mm"
 	projectile_type = /obj/item/projectile/bullet/c9mm/mesa
 
@@ -322,7 +322,7 @@
 
 /obj/item/ammo_box/magazine/mp5
 	name = "MP5 magazine (5.7mm)"
-	desc = "Magazines taking 5.7mm ammunition; it fits in the MP5."
+	desc = "Магазин под патроны калибра 5,7 мм; подходит для MP5."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "mp5"
 	ammo_type = /obj/item/ammo_casing/mm57
@@ -407,7 +407,7 @@
 
 /obj/item/ammo_box/magazine/m12g/aa12
 	name = "AA-12 drum magazine (12g buckshot)"
-	desc = "A 20-round drum magazine for the AA-12."
+	desc = "Барабанный магазин на 20 патронов для АА-12."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	max_ammo = 20
 	ammo_type = /obj/item/ammo_casing/shotgun/buckshot/aa12
@@ -417,7 +417,7 @@
 
 /obj/item/ammo_box/magazine/m12g/pancor
 	name = "Pancor Jackhammer magazine (12g buckshot)"
-	desc = "A 10-round magazine for the Pancor Jackhammer. An empty magazine can be deployed as a mine."
+	desc = "Магазин на 10 патронов для Pancor Jackhammer. Пустой магазин можно использовать как мину."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	max_ammo = 10
 	ammo_type = /obj/item/ammo_casing/shotgun/buckshot/pancor
@@ -498,7 +498,7 @@
 
 /obj/item/gun/ballistic/automatic/shotgun/aa12/hl
 	name = "\improper AA-12"
-	desc = "A 20-round automatic combat shotgun built for Black Mesa security forces."
+	desc = "Боевой автоматический дробовик на 20 патронов, созданный для сил безопасности Чёрной Мезы."
 	icon = 'modular_bluemoon/icons/obj/guns/Machineguns.dmi'
 	icon_state = "aa12"
 	item_state = "aa12"
@@ -526,7 +526,7 @@
 // Версия без привязки к комплексу: стандартный съёмный боёк, стреляет где угодно.
 /obj/item/gun/ballistic/automatic/shotgun/aa12/hl/unrestricted
 	name = "unrestricted AA-12"
-	desc = "A 20-round automatic combat shotgun. This one isn't bound to any facility - it will fire anywhere."
+	desc = "Боевой автоматический дробовик на 20 патронов. Этот не привязан ни к какому объекту — он будет стрелять где угодно."
 	pin = /obj/item/firing_pin
 
 // Боёк с аппаратной привязкой к комплексу Сектора H: впаян навсегда и
@@ -534,7 +534,7 @@
 // (все дочерние зоны - xen, stillalive, opposing и т.д. - наследуют её).
 /obj/item/firing_pin/mesa
 	name = "Sector H firing pin"
-	desc = "A firing pin hard-locked to the Sector H complex. It authorizes shots only while the shooter is inside the facility."
+	desc = "Боёк с жёсткой привязкой к комплексу сектора H. Разрешает стрельбу, только пока стрелок находится внутри комплекса."
 	fail_message = "<span class='warning'>Оружие заметно поржавело. Кажется что стрелять с такого больше не безопасно</span>"
 	permanent = TRUE
 
@@ -1007,7 +1007,7 @@
 
 /obj/item/ammo_casing/a556hl
 	name = "5.56mm bullet casing"
-	desc = "A 5.56mm bullet casing."
+	desc = "Гильза патрона калибра 5,56 мм."
 	caliber = "a556"
 	projectile_type = /obj/item/projectile/bullet/a556hl
 
@@ -1064,7 +1064,7 @@
 
 /obj/item/ammo_box/magazine/mp7
 	name = "MP7 magazine"
-	desc = "A standart magazine for mp7"
+	desc = "Стандартный магазин для mp7."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "mp7"
 	ammo_type = /obj/item/ammo_casing/mm46
@@ -1080,7 +1080,7 @@
 
 /obj/item/ammo_casing/mm46
 	name = "4.6mm bullet casing"
-	desc = "A 4.6mm bullet casing."
+	desc = "Гильза патрона калибра 4,6 мм."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "5.8x40mm"
 	caliber = "4.6mm"
@@ -1130,7 +1130,7 @@
 
 /obj/item/ammo_box/magazine/scar
 	name = " HC SCAR magazine"
-	desc = "A standart magazine for HC SCAR"
+	desc = "Стандартный магазин для HC SCAR."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "scar"
 	ammo_type = /obj/item/ammo_casing/mm762
@@ -1146,7 +1146,7 @@
 
 /obj/item/ammo_casing/mm762
 	name = "7.62mm bullet casing"
-	desc = "A 7.62mm bullet casing."
+	desc = "Гильза патрона калибра 7,62 мм."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "5.8x40mm"
 	caliber = "7.62mm"
@@ -1185,7 +1185,7 @@
 
 /obj/item/ammo_box/magazine/p90
 	name = "p90 magazine"
-	desc = "A standart magazine for p90"
+	desc = "Стандартный магазин для p90."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "p90"
 	ammo_type = /obj/item/ammo_casing/mm57
@@ -1201,7 +1201,7 @@
 
 /obj/item/ammo_casing/mm57
 	name = "5.7mm bullet casing"
-	desc = "A 5.7mm bullet casing."
+	desc = "Гильза патрона калибра 5,7 мм."
 	icon = 'modular_bluemoon/icons/obj/ammo.dmi'
 	icon_state = "5.8x40mm"
 	caliber = "5.7mm"
@@ -1228,7 +1228,7 @@
 
 /obj/item/uber_teleporter
 	name = "\improper Nihilanth's Divinity"
-	desc = "It glows harshly, the power of a portal wielding monster lays within."
+	desc = "Он ярко светится, внутри заключена сила монстра, владеющего порталом."
 	icon = 'modular_bluemoon/icons/obj/structures/mesa_plants.dmi'
 	icon_state = "crystal_pylon"
 
@@ -1278,7 +1278,7 @@
 //Grunt
 /obj/item/choice_beacon/mesagrunt
 	name = "Grunt type choice beacon"
-	desc = "Secret USA army technology. Get your guns here and now"
+	desc = "Секретная технология армии США. Получите свое оружие здесь и сейчас"
 
 /obj/item/choice_beacon/mesagrunt/generate_display_names()
 	var/static/list/grunt_item_list
@@ -1314,7 +1314,7 @@
 
 /obj/item/choice_beacon/mesabreacher
 	name = "breacher type choice beacon"
-	desc = "Secret USA army technology. Get your guns here and now"
+	desc = "Секретная технология армии США. Получите свое оружие здесь и сейчас"
 
 /obj/item/choice_beacon/mesabreacher/generate_display_names()
 	var/static/list/breacher_item_list
@@ -1347,7 +1347,7 @@
 
 /obj/item/choice_beacon/mesamedic
 	name = "medic type choice beacon"
-	desc = "Secret USA army technology. Get your MEDS here and now"
+	desc = "Секретная технология армии США. Получите свои лекарства здесь и сейчас"
 
 /obj/item/choice_beacon/mesamedic/generate_display_names()
 	var/static/list/medic_item_list
@@ -1388,7 +1388,7 @@
 
 /obj/item/choice_beacon/mesaleader
 	name = "leader type choice beacon"
-	desc = "Secret USA army technology. Select your primary weapon."
+	desc = "Секретная технология армии США. Выберите свое основное оружие."
 
 /obj/item/choice_beacon/mesaleader/generate_display_names()
 	var/static/list/leader_item_list
@@ -1427,7 +1427,7 @@
 
 /obj/item/shield/police
 	name = "special police shield"
-	desc = "A gigantic shield made of robust materials"
+	desc = "Гигантский щит из прочных материалов."
 	icon = 'modular_bluemoon/icons/obj/guns/projectile.dmi'
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/weapons_lefthand.dmi'
 	righthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/weapons_righthand.dmi'
@@ -1495,7 +1495,7 @@
 
 /obj/item/ammo_casing/hlrsh12
 	name = "RS-12 bullet casing"
-	desc = "An RS-12 bullet casing."
+	desc = "Гильза патрона RS-12."
 	caliber = "rs12"
 	projectile_type = /obj/item/projectile/bullet/hlrsh12
 
@@ -1509,7 +1509,7 @@
 
 /obj/item/ammo_box/hlrsh12
 	name = "speedloader (RS-12)"
-	desc = "A speedloader for RS-12 revolvers. Reloads quickly with pre-loaded ammunition."
+	desc = "Спидлоадер для револьверов RS-12. Позволяет быстро перезарядить револьвер заранее подготовленными патронами."
 	icon_state = "357"
 	ammo_type = /obj/item/ammo_casing/hlrsh12
 	caliber = "rs12"
@@ -1548,7 +1548,7 @@
 	mag_type = /obj/item/ammo_box/magazine/internal/cylinder/rev357
 /obj/item/ammo_box/magazine/internal/cylinder/rev357
 	name = "revolver cylinder (.357)"
-	desc = "A revolver cylinder chambered for .357 Magnum rounds."
+	desc = "Барабан револьвера под патроны .357 Magnum."
 	caliber = list("357")
 	ammo_type = /obj/item/ammo_casing/a357
 	max_ammo = 6
@@ -1882,7 +1882,7 @@ var/mob/living/bipod_signal_user
 
 /obj/item/clothing/head/machinegunner
 	name = "machinegunner bandana"
-	desc = "A fine bandana with nanotech lining, perfect for a heavy weapons specialist."
+	desc = "Изысканная бандана с нанотехнологической подкладкой, идеально подходящая для специалиста по тяжелому оружию."
 	icon_state = "machinegunner"
 	item_state = "machinegunner"
 	icon = 'modular_bluemoon/icons/obj/clothing/skihellclothes.dmi'
@@ -1900,7 +1900,7 @@ var/mob/living/bipod_signal_user
 
 /obj/item/device/mesa_conflict_announcer
 	name = "HECU command transceiver"
-	desc = "A secure HECU device for declaring a ceasefire or open hostilities in Sector H."
+	desc = "Защищенное устройство HECU для объявления прекращения огня или открытых боевых действий в секторе H."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "gangtool-red"
 	item_state = "radio"

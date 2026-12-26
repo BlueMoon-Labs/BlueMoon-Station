@@ -202,7 +202,7 @@
 
 /obj/item/shield/riot
 	name = "riot shield"
-	desc = "A shield adept at blocking blunt objects from connecting with the torso of the shield wielder."
+	desc = "Щит, способный блокировать попадание тупых предметов в туловище владельца щита."
 	icon_state = "riot"
 	lefthand_file = 'icons/mob/inhands/equipment/shields_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/shields_righthand.dmi'
@@ -315,7 +315,7 @@
 
 /obj/item/shield/riot/energy_proof
 	name = "energy resistant shield"
-	desc = "An ablative shield designed to absorb and disperse energy attacks. This comes at significant cost to its ability to withstand ballistics and kinetics, breaking apart easily."
+	desc = "Абляционный щит для поглощения и рассеивания энергетических атак. За это приходится платить низкой стойкостью к пулям и кинетическим ударам, от которых он легко разрушается."
 	armor_type = /datum/armor/energy_proof
 	icon_state = "riot_laser"
 	item_state = "riot_laser"
@@ -328,7 +328,7 @@
 
 /obj/item/shield/riot/kinetic_proof
 	name = "kinetic resistant shield"
-	desc = "A polymer and ceramic shield designed to absorb ballistic projectiles and kinetic force. It doesn't do very well into energy attacks, especially from weapons that inflict burns."
+	desc = "Полимерно-керамический щит, предназначенный для поглощения баллистических снарядов и кинетической силы. Он не очень хорошо справляется с энергетическими атаками, особенно с использованием оружия, наносящего ожоги."
 	armor_type = /datum/armor/kinetic_proof
 	icon_state = "riot_bullet"
 	item_state = "riot_bullet"
@@ -339,7 +339,7 @@
 
 /obj/item/shield/riot/roman
 	name = "\improper Roman shield"
-	desc = "Bears an inscription on the inside: <i>\"Romanes venio domus\"</i>."
+	desc = "С внутренней стороны надпись: <i>\"Римляне идти дом\"</i>."
 	icon_state = "roman_shield"
 	item_state = "roman_shield"
 	lefthand_file = 'icons/mob/inhands/equipment/shields_lefthand.dmi'
@@ -349,7 +349,7 @@
 	max_integrity = 250
 
 /obj/item/shield/riot/roman/fake
-	desc = "Bears an inscription on the inside: <i>\"Romanes venio domus\"</i>. It appears to be a bit flimsy."
+	desc = "С внутренней стороны надпись: <i>\"Римляне идти дом\"</i>. Кажется немного хлипким."
 	armor_type = /datum/armor/none
 	shield_flags = SHIELD_ENERGY_WEAK | SHIELD_KINETIC_WEAK | SHIELD_NO_RANGED
 	max_integrity = 40
@@ -362,7 +362,7 @@
 
 /obj/item/shield/riot/buckler
 	name = "wooden buckler"
-	desc = "A medieval wooden buckler."
+	desc = "Средневековый деревянный баклер."
 	icon_state = "buckler"
 	item_state = "buckler"
 	lefthand_file = 'icons/mob/inhands/equipment/shields_lefthand.dmi'
@@ -381,7 +381,7 @@
 
 /obj/item/shield/riot/flash
 	name = "strobe shield"
-	desc = "A shield with a built in, high intensity light capable of blinding and disorienting suspects. Takes regular handheld flashes as bulbs."
+	desc = "Щит со встроенным источником света высокой интенсивности, способный ослеплять и дезориентировать подозреваемых. В качестве лампочек принимает обычные ручные вспышки."
 	icon_state = "flashshield"
 	item_state = "flashshield"
 	var/obj/item/assembly/flash/handheld/embedded_flash
@@ -447,7 +447,7 @@
 
 /obj/item/shield/riot/tele
 	name = "telescopic shield"
-	desc = "An advanced riot shield made of lightweight materials that collapses for easy storage."
+	desc = "Усовершенствованный защитный щит, изготовленный из легких материалов, который складывается для удобства хранения."
 	icon_state = "teleriot0"
 	base_icon_state = "teleriot"
 	lefthand_file = 'icons/mob/inhands/equipment/shields_lefthand.dmi'
@@ -495,7 +495,7 @@
 
 /obj/item/shield/makeshift
 	name = "Metal Shield"
-	desc = "A large shield made of wired and welded sheets of metal. The handle is made of cloth and leather, making it unwieldy."
+	desc = "Большой щит из металлических листов, соединённых проволокой и сваркой. Из-за рукояти из ткани и кожи с ним неудобно обращаться."
 	armor_type = /datum/armor/makeshift
 	lefthand_file = 'icons/mob/inhands/equipment/shields_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/shields_righthand.dmi'
@@ -513,7 +513,7 @@
 
 /obj/item/shield/riot/tower
 	name = "tower shield"
-	desc = "An immense tower shield. Designed to ensure maximum protection to the user, at the expense of mobility."
+	desc = "Огромный башенный щит. Разработан для обеспечения максимальной защиты пользователя за счет мобильности."
 	armor_type = /datum/armor/tower
 	item_state = "metal"
 	icon_state = "metal"
@@ -534,7 +534,7 @@
 
 /obj/item/shield/riot/implant
 	name = "hardlight shield implant"
-	desc = "A hardlight plane of force projected from the implant. While it is capable of withstanding immense amounts of abuse, it will eventually overload from sustained impacts, especially against energy attacks. Recharges while retracted."
+	desc = "Силовой барьер из твёрдого света, проецируемый имплантом. Выдерживает колоссальную нагрузку, но от продолжительных ударов, особенно энергетических атак, в конце концов перегружается. Перезаряжается в убранном состоянии."
 	item_state = "holoshield"
 	icon_state = "holoshield"
 	slowdown = 1
@@ -578,7 +578,7 @@
 
 /obj/item/shield/energy
 	name = "energy combat shield"
-	desc = "A shield that reflects almost all energy projectiles, but is useless against physical attacks. It can be retracted, expanded, and stored anywhere."
+	desc = "Щит, отражающий почти все энергетические снаряды, но бесполезный против физических атак. Его можно складывать, раскладывать и хранить где угодно."
 	lefthand_file = 'icons/mob/inhands/equipment/shields_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/shields_righthand.dmi'
 	w_class = WEIGHT_CLASS_TINY

@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/megafauna
 	name = "boss of this gym"
-	desc = "Attack the weak point for massive damage."
+	desc = "Атакуйте слабое место, чтобы нанести огромный урон."
 	health = 1000
 	maxHealth = 1000
 	a_intent = INTENT_HARM

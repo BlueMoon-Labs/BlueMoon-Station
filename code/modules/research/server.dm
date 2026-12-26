@@ -12,7 +12,7 @@
 
 /obj/machinery/rnd/server
 	name = "\improper R&D Server"
-	desc = "A computer system running a deep neural network that processes arbitrary information to produce data useable in the development of new technologies. In layman's terms, it makes research points."
+	desc = "Компьютерная система с глубокой нейронной сетью, обрабатывающей произвольную информацию для получения данных, пригодных для разработки новых технологий. Проще говоря, производит очки исследований."
 	icon = 'icons/obj/machines/research.dmi'
 	icon_state = "server"
 	req_access = list(ACCESS_RD) //ONLY THE R&D CAN CHANGE SERVER SETTINGS.
@@ -273,7 +273,7 @@
 
 /obj/machinery/computer/rdservercontrol
 	name = "R&D Server Controller"
-	desc = "Used to manage access to research and manufacturing databases."
+	desc = "Используется для управления доступом к исследовательским и производственным базам данных."
 	icon_screen = "generic"
 	icon_keyboard = "rd_key"
 	circuit = /obj/item/circuitboard/computer/rdservercontrol

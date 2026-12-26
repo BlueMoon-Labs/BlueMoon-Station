@@ -1,6 +1,6 @@
 /obj/machinery/vending/barkbox
 	name = "Bark Box"
-	desc = "For all your pet needs!"
+	desc = "Для всего, что нужно вашему питомцу!"
 	icon_state = "barkbox"
 	product_slogans = "Вуф!;Гаф!;Раф-раф!!;Хочу лакомство!!!"
 	products = list(

@@ -1,6 +1,6 @@
 /obj/item/storage/briefcase
 	name = "briefcase"
-	desc = "It's made of AUTHENTIC faux-leather and has a price-tag still attached. Its owner must be a real professional."
+	desc = "Он сделан из НАСТОЯЩЕЙ искусственной кожи, и к нему прикреплен ценник. Его владелец должен быть настоящим профессионалом."
 	icon_state = "briefcase"
 	lefthand_file = 'icons/mob/inhands/equipment/briefcase_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/briefcase_righthand.dmi'
@@ -28,7 +28,7 @@
 		new /obj/item/paper(folder)
 
 /obj/item/storage/briefcase/crafted
-	desc = "Hand crafted suitcase made of leather and cloth."
+	desc = "Чемодан ручной работы из кожи и ткани."
 	force = 6
 	max_integrity = 50
 
@@ -43,7 +43,7 @@
 	icon_state = "gbriefcase"
 	lefthand_file = 'icons/mob/inhands/equipment/briefcase_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/briefcase_righthand.dmi'
-	desc = "An old briefcase with a golden trim. It's clear they don't make them as good as they used to. Comes with an added belt clip!"
+	desc = "Старый портфель с золотой отделкой. Сразу видно: теперь таких качественных уже не делают. В комплекте дополнительное крепление на пояс!"
 	slot_flags = ITEM_SLOT_BELT
 
 /obj/item/storage/briefcase/lawyer/family/ComponentInitialize()
@@ -61,7 +61,7 @@
 
 /obj/item/storage/box/lawyer
 	name = "Box of lawyer tools"
-	desc = "A custom made box, full of items used by a Lawyer, all packed into one box!"
+	desc = "Изготовленная на заказ коробка, полная предметов, используемых юристом, упакованных в одну коробку!"
 
 /obj/item/storage/box/lawyer/PopulateContents()
 		new /obj/item/clothing/gloves/color/white(src)
@@ -77,7 +77,7 @@
 	..()
 
 /obj/item/storage/briefcase/sniperbundle
-	desc = "Its label reads \"genuine hardened Captain leather\", but suspiciously has no other tags or branding. Smells like L'Air du Temps."
+	desc = "На этикетке написано \"Натуральная дублёная кожа капитана\", но других бирок или фирменных знаков подозрительно нет. Пахнет L'Air du Temps."
 	force = 10
 /obj/item/storage/briefcase/sniperbundle/PopulateContents()
 	..() // in case you need any paperwork done after your rampage
@@ -90,7 +90,7 @@
 
 
 /obj/item/storage/briefcase/modularbundle
-	desc = "Its label reads \"genuine hardened Captain leather\", but suspiciously has no other tags or branding."
+	desc = "На этикетке написано \"Натуральная дублёная кожа капитана\", но других бирок или фирменных знаков подозрительно нет."
 	force = 10
 
 /obj/item/storage/briefcase/modularbundle/PopulateContents()
@@ -106,7 +106,7 @@
 /obj/item/storage/briefcase/medical
 	name = "medical briefcase"
 	icon_state = "firstaid-briefcase"
-	desc = "A white with a blue cross brieface, this is meant to hold medical gear that would not be able to normally fit in a bag."
+	desc = "Белый портфель с синим крестом предназначен для хранения медицинского оборудования, которое обычно не помещается в сумке."
 
 /obj/item/storage/briefcase/medical/PopulateContents()
 	new /obj/item/clothing/neck/stethoscope(src)
@@ -116,7 +116,7 @@
 /obj/item/storage/briefcase/medical/psychologist
 
 	name = "psychologist briefcase"
-	desc = "A white with a blue cross brieface, this is meant to hold a psychologist medicne."
+	desc = "Белый портфель с синим крестом предназначен для хранения медикаментов психолога."
 
 /obj/item/storage/briefcase/medical/psychologist/PopulateContents()
 	new /obj/item/storage/pill_bottle/mannitol(src)

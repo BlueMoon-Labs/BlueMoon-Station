@@ -1,7 +1,7 @@
 //Causes fire damage to anyone not standing on a dense object.
 /datum/weather/floor_is_lava
 	name = "the floor is lava"
-	desc = "The ground turns into surprisingly cool lava, lightly damaging anything on the floor."
+	desc = "Земля превращается в удивительно прохладную лаву, слегка повреждающую все, что находится на полу."
 
 	telegraph_message = "<span class='warning'>You feel the ground beneath you getting hot. Waves of heat distort the air.</span>"
 	telegraph_duration = 150

@@ -1,7 +1,7 @@
 /obj/machinery/vending/dinnerware
 	armor_type = /datum/armor/vending_durable
 	name = "\improper Plasteel Chef's Dinnerware Vendor"
-	desc = "A kitchen and restaurant equipment vendor."
+	desc = "Торговый автомат с кухонным и ресторанным оборудованием."
 	product_slogans = "Мм, продукты!;Еда и аксессуары для еды.;Берите тарелки!;Вам нравятся вилки?;Мне нравятся вилки.;Ух, посуда.;Вам это правда не нужно?;Может, ты передумаешь?"
 	icon_state = "dinnerware"
 	//panel_type = "panel4"

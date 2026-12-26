@@ -7,7 +7,7 @@
 /obj/machinery/computer/telecomms/monitor
 	name = "telecommunications monitoring console"
 	icon_screen = "comm_monitor"
-	desc = "Monitors the details of the telecommunications network it's synced with."
+	desc = "Отслеживает детали телекоммуникационной сети, с которой он синхронизируется."
 
 	var/list/machinelist = list()	// the machines located by the computer
 	var/obj/machinery/telecomms/SelectedMachine = null

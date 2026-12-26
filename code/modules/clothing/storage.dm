@@ -1,6 +1,6 @@
 /obj/item/storage/garment_case
 	name = "Garment Case"
-	desc = "A large case to carry different types of clothing."
+	desc = "Большой чемодан для хранения разной одежды."
 	icon_state = "garment_case"
 	item_state = "garment_case"
 	w_class = WEIGHT_CLASS_BULKY

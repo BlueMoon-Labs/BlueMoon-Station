@@ -558,7 +558,7 @@
 	icon_screen = "shuttle";
 	icon = 'icons/obj/computer.dmi';
 	icon_state = "computer";
-	desc = "An armored vehicle control computer. Doesn't work anymore... who would've thought.";
+	desc = "Компьютер управления бронетехникой. Больше не работает... кто бы мог подумать.";
 	density = 0;
 	pixel_y = -32
 	},

@@ -156,7 +156,7 @@
 		if("servicianism", "partying")
 			B.name = "The Tenets of Servicia"
 			B.deity_name = pick("Servicia", "Space Bacchus", "Space Dionysus")
-			B.desc = "Happy, Full, Clean. Live it and give it."
+			B.desc = "Счастье, сытость, чистота. Живи так сам и дари это другим."
 		if("subgenius")
 			B.name = "Book of the SubGenius"
 		if("toolboxia","greytide")
@@ -212,7 +212,7 @@
 							)
 /obj/item/storage/briefcase/crafted/chap_stuff
 	name = "\improper Chaplain Case"
-	desc = "A storage case full of holy stuff."
+	desc = "Шкатулка, полная святынь."
 	w_class = WEIGHT_CLASS_NORMAL
 
 /obj/item/storage/briefcase/crafted/chap_stuff/PopulateContents()

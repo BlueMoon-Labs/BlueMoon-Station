@@ -65,7 +65,7 @@
 	pixel_y = 24
 	},
 /obj/machinery/button/door{
-	desc = "Bolts the doors to the Private Study.";
+	desc = "Запирает двери в частный кабинет.";
 	id = "PrivateStudy";
 	name = "Private Study Lock";
 	pixel_x = -5;
@@ -1135,7 +1135,7 @@
 "QH" = (
 /obj/effect/spawner/structure/window,
 /obj/machinery/door/poddoor/shutters/preopen{
-	desc = "Privacy shutters for the Private Study. Stops people spying in on your game.";
+	desc = "Жалюзи личного кабинета. Не дают посторонним подсматривать за вашей игрой.";
 	id = "PrivateStudy1";
 	name = "Private Study Privacy Shutters"
 	},

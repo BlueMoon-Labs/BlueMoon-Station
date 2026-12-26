@@ -5,7 +5,7 @@
  */
 /obj/item/circuit_component/module
 	display_name = "Module"
-	desc = "A component that has other components within it, acting like a function. Use it in your hand to control the amount of input and output ports it has, as well as being able to access the integrated circuit contained inside."
+	desc = "Компонент, в котором есть другие компоненты, действующий как функция. Используйте его в руке, чтобы контролировать количество портов ввода и вывода, а также иметь доступ к интегральной схеме, содержащейся внутри."
 
 	var/obj/item/integrated_circuit/module/internal_circuit
 
@@ -48,7 +48,7 @@
 
 /obj/item/circuit_component/module_input
 	display_name = "Input"
-	desc = "A component that receives data from the module it is attached to"
+	desc = "Компонент, который получает данные от модуля, к которому он подключен."
 
 	removable = FALSE
 
@@ -61,7 +61,7 @@
 
 /obj/item/circuit_component/module_output
 	display_name = "Output"
-	desc = "A component that outputs data to the module it is attached to."
+	desc = "Компонент, который выводит данные в модуль, к которому он подключен."
 
 	removable = FALSE
 

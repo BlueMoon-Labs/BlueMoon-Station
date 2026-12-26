@@ -123,7 +123,7 @@
 /obj/structure/decorative/fluff/ai_node //Budding AI's way of interfacing with stuff it couldn't normally do so with. Needed to be placed by a willing human, before borgs were created. Used in any ruins regarding pre-bluespace, self-aware AIs
 	icon = 'modular_bluemoon/icons/turf/mapping/obj/fluff.dmi'
 	name = "ai node"
-	desc = "A mysterious, blinking device, attached straight to a surface. It's function is beyond you."
+	desc = "Таинственное мигающее устройство, прикреплённое прямо к поверхности. Его назначение вам непонятно."
 	icon_state = "ai_node"	//credit to @Hay#7679 on the SR Discord
 
 	max_integrity = 100
@@ -148,7 +148,7 @@
 /obj/structure/fluff/metalpole
 	icon = 'modular_bluemoon/icons/turf/mapping/obj/fluff.dmi'
 	name = "metal pole"
-	desc = "A metal pole, the likes of which are commonly used as an antennae, structural support, or simply to maneuver in zero-g."
+	desc = "Металлический шест, подобные которому обычно используются в качестве антенн, структурной опоры или просто для маневрирования в невесомости."
 	icon_state = "pole"
 	layer = ABOVE_OPEN_TURF_LAYER
 	plane = FLOOR_PLANE

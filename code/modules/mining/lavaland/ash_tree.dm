@@ -2,7 +2,7 @@
 
 /obj/structure/flora/ashtree
 	name = "ashed tree"
-	desc = "A once large tree now burnt like the lands around it."
+	desc = "Некогда большое дерево теперь сгорело, как и земля вокруг него."
 	layer = FLY_LAYER
 	gender = PLURAL //same as other tree
 	density = TRUE
@@ -29,7 +29,7 @@
 	if(prob(50))
 		sap = TRUE
 		icon_state = sap_icon_state
-		desc = "A once large tree now burnt like the lands around it. This one seems to have a sap still inside."
+		desc = "Некогда большое дерево теперь сгорело, как и земля вокруг него. У этого, кажется, внутри еще есть сок."
 		//If we have sap, we can generate a bit of it
 		sap_amount = rand(5,15)
 	//Random coal or wood amount, so its not bog standered.
@@ -49,7 +49,7 @@
 		AM.forceMove(L)
 
 /obj/structure/flora/ashtree/proc/harvest_sap()
-	desc = "A once large tree now burnt like the lands around it."
+	desc = "Некогда большое дерево теперь сгорело, как и земля вокруг него."
 	icon_state = "ashtree"
 	var/obj/item/reagent_containers/RG = container_used
 	//Incase someone was a dumb and used a lidded container

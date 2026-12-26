@@ -25,11 +25,11 @@
 	icon_state = "hypermag"
 	ammo_type = /obj/item/ammo_casing/caseless/magnetic/hyper
 	caliber = "hypermag"
-	desc = "A magazine for the Hyper-Burst Rifle. Loaded with a special slug that fragments into 6 smaller shards which can absolutely puncture anything, but has rather short effective range."
+	desc = "Магазин для винтовки Hyper-Burst. Снаряжён специальной пулей, распадающейся на 6 мелких осколков. Они способны пробить что угодно, но эффективны лишь на небольшой дистанции."
 	max_ammo = 4
 	multiple_sprites = 4
 
 /obj/item/ammo_box/magazine/mhyper/inferno
 	name = "hyper-burst rifle magazine (inferno)"
 	ammo_type = /obj/item/ammo_casing/caseless/magnetic/hyper/inferno
-	desc = "A magazine for the Hyper-Burst Rifle. Loaded with a special slug that violently reacts with whatever surface it strikes, generating massive amount of heat and light."
+	desc = "Магазин для винтовки Hyper-Burst. Снаряжён специальной пулей, которая бурно реагирует с любой поражённой поверхностью, выделяя огромное количество тепла и света."

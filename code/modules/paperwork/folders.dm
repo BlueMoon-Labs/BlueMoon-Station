@@ -1,6 +1,6 @@
 /obj/item/folder
 	name = "folder"
-	desc = "A folder."
+	desc = "Папка."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "folder"
 	w_class = WEIGHT_CLASS_SMALL
@@ -124,19 +124,19 @@
 				. = TRUE
 
 /obj/item/folder/blue
-	desc = "A blue folder."
+	desc = "Синяя папка."
 	icon_state = "folder_blue"
 
 /obj/item/folder/red
-	desc = "A red folder."
+	desc = "Красная папка."
 	icon_state = "folder_red"
 
 /obj/item/folder/yellow
-	desc = "A yellow folder."
+	desc = "Желтая папка."
 	icon_state = "folder_yellow"
 
 /obj/item/folder/white
-	desc = "A white folder."
+	desc = "Белая папка."
 	icon_state = "folder_white"
 
 /obj/item/folder/documents/Initialize(mapload)

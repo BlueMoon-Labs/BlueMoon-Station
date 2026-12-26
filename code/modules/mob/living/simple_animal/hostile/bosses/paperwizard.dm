@@ -1,7 +1,7 @@
 //Paper Wizard Boss
 /mob/living/simple_animal/hostile/boss/paper_wizard
 	name = "Mjor the Creative"
-	desc = "A wizard with a taste for the arts."
+	desc = "Волшебник со вкусом к искусству."
 	mob_biotypes = MOB_HUMANOID
 	boss_abilities = list(/datum/action/boss/wizard_summon_minions, /datum/action/boss/wizard_mimic)
 	faction = list("hostile","stickman")
@@ -128,7 +128,7 @@
 		boss.atb.refund(boss_cost)
 
 /mob/living/simple_animal/hostile/boss/paper_wizard/copy
-	desc = "'Tis a ruse!"
+	desc = "Это уловка!"
 	health = 1
 	maxHealth = 1
 	alpha = 200
@@ -180,7 +180,7 @@
 //fancy effects
 /obj/effect/temp_visual/paper_scatter
 	name = "scattering paper"
-	desc = "Pieces of paper scattering to the wind."
+	desc = "Кусочки бумаги разлетаются по ветру."
 	layer = ABOVE_OPEN_TURF_LAYER
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "paper_scatter"
@@ -190,7 +190,7 @@
 
 /obj/effect/temp_visual/paperwiz_dying
 	name = "craft portal"
-	desc = "A wormhole sucking the wizard into the void. Neat."
+	desc = "Червоточина, затягивающая волшебника в пустоту. Здорово."
 	layer = ABOVE_OPEN_TURF_LAYER
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "paperwiz_poof"

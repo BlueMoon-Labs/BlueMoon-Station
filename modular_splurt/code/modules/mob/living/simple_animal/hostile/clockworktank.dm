@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/clockwork/clocktank
 	name = "Clockwork Mini-Tank"
-	desc = "Small as a cat, as powerful as the real deal."
+	desc = "Маленький, как кошка, и мощный, как настоящий."
 	icon = 'modular_splurt/icons/mobs/vharmob.dmi'
 	icon_state = "tankclock"
 	icon_living = "tankclock"
@@ -36,6 +36,6 @@
 
 /mob/living/simple_animal/hostile/clockwork/clocktank/weak
 	name = "Weakened Clockwork Mini-Tank"
-	desc = "Even weaker variants of the mini-tank, don't get cocky tho."
+	desc = "Даже более слабые варианты мини-танка, не становитесь самоуверенными."
 	maxHealth = 30
 	health = 30

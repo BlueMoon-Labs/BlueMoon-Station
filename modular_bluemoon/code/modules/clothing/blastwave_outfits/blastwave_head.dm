@@ -1,6 +1,6 @@
 /obj/item/clothing/head/blastwave
 	name = "blastwave helmet"
-	desc = "A plastic helmet with paint applied. Protects as much as cardboard box named 'Bomb Shelter'."
+	desc = "Пластиковый шлем с нанесенной краской. Защищает не хуже картонной коробки под названием «Бомбоубежище»."
 	icon = 'modular_bluemoon/icons/obj/clothing/blastwave_hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/head.dmi'
 	icon_state = "blastwave_helmet"
@@ -32,7 +32,7 @@
 
 /obj/item/clothing/head/blastwave/officer
 	name = "blastwave peaked cap"
-	desc = "A simple, militaristic cap."
+	desc = "Простая кепка в военном стиле."
 	icon_state = "blastwave_offcap"
 	flags_inv = 0
 	unique_reskin = list(

@@ -1,6 +1,6 @@
 /obj/vehicle/sealed/car/clowncar
 	name = "clown car"
-	desc = "How someone could even fit in there is byond me."
+	desc = "Как кто-то вообще мог там поместиться, я не понимаю."
 	icon_state = "clowncar"
 	max_integrity = 150
 	armor_type = /datum/armor/clowncar

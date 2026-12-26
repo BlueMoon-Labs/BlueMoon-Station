@@ -11,7 +11,7 @@
 /datum/action/cooldown/bloodsucker/targeted/tremere/thaumaturgy
 	name = "Level 1: Thaumaturgy"
 	upgraded_power = /datum/action/cooldown/bloodsucker/targeted/tremere/thaumaturgy/two
-	desc = "Fire a blood bolt at your enemy, dealing Burn damage."
+	desc = "Выстрелите во врага кровавой стрелой, нанося ожоги."
 	level_current = 1
 	button_icon_state = "power_thaumaturgy"
 	power_explanation = "Thaumaturgy:\n\
@@ -27,7 +27,7 @@
 /datum/action/cooldown/bloodsucker/targeted/tremere/thaumaturgy/two
 	name = "Level 2: Thaumaturgy"
 	upgraded_power = /datum/action/cooldown/bloodsucker/targeted/tremere/thaumaturgy/three
-	desc = "Create a Blood shield and fire a blood bolt at your enemy, dealing Burn damage."
+	desc = "Создайте Кровавый щит и выстрелите в врага кровавой стрелой, нанося ожоги."
 	level_current = 2
 	power_explanation = "Thaumaturgy:\n\
 		Activating Thaumaturgy will temporarily give you a Blood Shield,\n\
@@ -41,7 +41,7 @@
 /datum/action/cooldown/bloodsucker/targeted/tremere/thaumaturgy/three
 	name = "Level 3: Thaumaturgy"
 	upgraded_power = /datum/action/cooldown/bloodsucker/targeted/tremere/thaumaturgy/advanced
-	desc = "Create a Blood shield and fire a blood bolt, dealing Burn damage and opening doors/lockers."
+	desc = "Создайте Кровавый щит и выстрелите кровавым зарядом, нанося ожоги и открывая двери/шкафчики."
 	level_current = 3
 	power_explanation = "Thaumaturgy:\n\
 		Activating Thaumaturgy will temporarily give you a Blood Shield,\n\
@@ -54,7 +54,7 @@
 /datum/action/cooldown/bloodsucker/targeted/tremere/thaumaturgy/advanced
 	name = "Level 4: Blood Strike"
 	upgraded_power = /datum/action/cooldown/bloodsucker/targeted/tremere/thaumaturgy/advanced/two
-	desc = "Create a Blood shield and fire a blood bolt, dealing Burn damage and opening doors/lockers."
+	desc = "Создайте Кровавый щит и выстрелите кровавым зарядом, нанося ожоги и открывая двери/шкафчики."
 	level_current = 4
 	power_explanation = "Thaumaturgy:\n\
 		Activating Thaumaturgy will temporarily give you a Blood Shield,\n\
@@ -72,7 +72,7 @@
 /datum/action/cooldown/bloodsucker/targeted/tremere/thaumaturgy/advanced/two
 	name = "Level 5: Blood Strike"
 	upgraded_power = null
-	desc = "Create a Blood shield and fire a blood bolt, dealing Burn damage, stealing Blood and opening doors/lockers."
+	desc = "Создайте Кровавый щит и выстрелите кровавым зарядом, нанося ожоги, крадя Кровь и открывая двери/шкафчики."
 	level_current = 5
 	power_explanation = "Thaumaturgy:\n\
 		Activating Thaumaturgy will temporarily give you a Blood Shield,\n\
@@ -167,7 +167,7 @@
 
 /obj/item/shield/bloodsucker
 	name = "blood shield"
-	desc = "A shield made out of blood, requiring blood to sustain hits."
+	desc = "Щит из крови, расходующий кровь при отражении ударов."
 	item_flags = ABSTRACT | DROPDEL
 	icon = 'modular_bluemoon/code/modules/antagonists/bloodsucker/bloodsucker_rework/icons/vamp_obj.dmi'
 	icon_state = "blood_shield"

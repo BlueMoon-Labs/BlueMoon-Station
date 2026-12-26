@@ -1,7 +1,7 @@
 TOGGLE_CHECKBOX(/datum/verbs/menu/Settings/Sound, toggle_lewd_sounds)()
 	set name = "Hear/Silence Lewd Verb Sounds"
 	set category = "Preferences.Sounds"
-	set desc = "Hear Lewd Verb Sounds From Interactions"
+	set desc = "Включить или отключить непристойные звуки взаимодействий"
 	usr.client.prefs.toggles ^= LEWD_VERB_SOUNDS
 	usr.client.prefs.save_pref_var("toggles")
 	if(usr.client.prefs.toggles & LEWD_VERB_SOUNDS)

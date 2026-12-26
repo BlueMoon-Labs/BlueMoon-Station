@@ -1,6 +1,6 @@
 /datum/action/cooldown/bloodsucker/cloak
 	name = "Cloak of Darkness"
-	desc = "Blend into the shadows and become invisible to the untrained and Artificial eye."
+	desc = "Сливайтесь с тенями и становитесь невидимыми для неподготовленного и искусственного глаза."
 	button_icon_state = "power_cloak"
 	power_explanation = "Cloak of Darkness:\n\
 		Activate this Power in the shadows and you will slowly turn nearly invisible.\n\

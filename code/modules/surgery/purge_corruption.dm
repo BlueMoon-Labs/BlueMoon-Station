@@ -4,7 +4,7 @@ Has a version for organic people and robotic/synthetic ones, considering robotic
 */
 /datum/surgery/purge_corruption
 	name = "Purge corruption"
-	desc = "A highly complex and time-consuming surgery used to purge any corruption currently present in a robot. Will knock out the patient for an amount of time proportional to corruption purged. It also removes radiation." // BLUEMOON ADD - добавлено уточнение про устранение радиации
+	desc = "Очень сложная и трудоёмкая операция для устранения системных сбоев робота. Лишает пациента сознания на время, пропорциональное объёму устранённых сбоев. Также удаляет радиацию." // BLUEMOON ADD - добавлено уточнение про устранение радиации
 	steps = list(
 			/datum/surgery_step/incise,
 			/datum/surgery_step/retract_skin,

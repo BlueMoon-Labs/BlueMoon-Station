@@ -1,6 +1,6 @@
 /obj/item/implant/cqc
 	name = "CQC implant"
-	desc = "Grants holder CQC martial art skills."
+	desc = "Наделяет носителя навыками рукопашного боя CQC."
 	activated = 0
 	var/datum/martial_art/cqc/style = new
 
@@ -23,5 +23,5 @@
 
 /obj/item/implantcase/cqc
 	name = "implant case - 'CQC'"
-	desc = "A glass case containing an CQC implant."
+	desc = "Стеклянный футляр с имплантом CQC."
 	imp_type = /obj/item/implant/cqc

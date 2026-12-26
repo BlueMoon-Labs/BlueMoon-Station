@@ -2,7 +2,7 @@
 //SynTech ring
 /obj/item/clothing/accessory/ring/syntech
 	name = "normalizer ring"
-	desc = "An expensive, shimmering SynTech ring gilded with golden NanoTrasen markings. It will 'normalize' the size of the user to a specified height approved for work-conditions, as long as it is equipped. The artificial violet gem inside twinkles ominously."
+	desc = "Дорогое мерцающее кольцо SynTech с золотыми знаками НаноТрейзен. Пока оно надето, оно «нормализует» размер владельца до заданного роста, допустимого для рабочих условий. Искусственный фиолетовый камень внутри зловеще мерцает."
 	icon = 'modular_splurt/icons/obj/clothing/sizeaccessories.dmi'
 	icon_state = "ring"
 	item_state = "sring" //No use in a unique sprite since it's just one pixel
@@ -88,7 +88,7 @@
 //SynTech Wristband
 /obj/item/clothing/wrists/syntech
 	name = "normalizer wristband"
-	desc = "An expensive technological wristband cast in SynTech purples with shimmering NanoTrasen golds. It will 'normalize' the size of the user to a specified height for approved work-conditions, as long as it is equipped. There is a small screen buzzing with information."
+	desc = "Дорогой высокотехнологичный браслет в фирменных фиолетовых тонах SynTech с мерцающим золотом НаноТрейзен. Пока он надет, он «нормализует» размер владельца до заданного роста, допустимого для рабочих условий. На маленьком экране мелькает информация."
 	icon = 'modular_splurt/icons/obj/clothing/sizeaccessories.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/hands.dmi'
 	icon_state = "wristband"
@@ -110,7 +110,7 @@
 //Syntech Pendant
 /obj/item/clothing/neck/syntech
 	name = "normalizer pendant"
-	desc = "A vibrant violet jewel cast in silvery-gold metals, sporting the elegance of NanoTrasen with SynTech prowess. It will 'normalize' the size of the user to a specified height for approved work-conditions, as long as it is equipped. The artificial violet gem inside twinkles ominously."
+	desc = "Яркий фиолетовый камень в оправе из серебристо-золотого металла, сочетающий элегантность НаноТрейзен с мастерством SynTech. Пока украшение надето, оно «нормализует» размер владельца до заданного роста, допустимого для рабочих условий. Искусственный фиолетовый камень внутри зловеще мерцает."
 	icon = 'modular_splurt/icons/obj/clothing/sizeaccessories.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/neck.dmi'
 	icon_state = "pendant"
@@ -132,13 +132,13 @@
 //Syntech Choker
 /obj/item/clothing/neck/syntech/choker
 	name = "normalizer choker"
-	desc = "A sleek, tight-fitting choker embezzled with silver to gold, adorned with vibrant purple studs; combined technology of NanoTrasen and SynTech. It will 'normalize' the size of the user to a specified height for approved work-conditions, as long as it is equipped. There is a small screen buzzing with information."
+	desc = "Элегантный плотно прилегающий чокер с серебряно-золотой отделкой и яркими фиолетовыми заклёпками — совместная разработка НаноТрейзен и SynTech. Пока он надет, он «нормализует» размер владельца до заданного роста, допустимого для рабочих условий. На маленьком экране мелькает информация."
 	icon_state = "choker"
 	item_state = "collar"
 
 //Syntech Collar
 /obj/item/clothing/neck/syntech/collar
 	name = "normalizer collar"
-	desc = "A cute pet collar, technologically designed with vibrant purples and smooth silvers. There is a small gem bordered by gold at the front, reading 'SYNTECH' engraved within the metal. It will 'normalize' the size of the user to a specified height for approved work-conditions, as long as it is equipped. The artificial violet gem inside twinkles ominously."
+	desc = "Милый высокотехнологичный ошейник для питомцев в ярких фиолетовых и гладких серебристых тонах. Спереди небольшой камень в золотой оправе с выгравированной на металле надписью «SYNTECH». Пока ошейник надет, он «нормализует» размер владельца до заданного роста, допустимого для рабочих условий. Искусственный фиолетовый камень внутри зловеще мерцает."
 	icon_state = "collar"
 	item_state = "collar"

@@ -346,7 +346,7 @@
 /area/awaymission/challenge/end)
 "bS" = (
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching evil areas.";
+	desc = "Используется для наблюдения за злыми территориями.";
 	name = "Security Monitor";
 	network = "";
 	pixel_y = 30
@@ -373,7 +373,7 @@
 /area/awaymission/challenge/end)
 "bX" = (
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching evil areas.";
+	desc = "Используется для наблюдения за злыми территориями.";
 	name = "Security Monitor";
 	network = "";
 	pixel_y = 30
@@ -436,7 +436,7 @@
 "ch" = (
 /obj/structure/chair/comfy/black,
 /mob/living/simple_animal/hostile/syndicate{
-	desc = "It's HIM.";
+	desc = "Это ОН.";
 	name = "John Syndicate";
 	environment_smash = 0
 	},
@@ -685,7 +685,7 @@
 /area/awaymission/challenge/end)
 "go" = (
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching evil areas.";
+	desc = "Используется для наблюдения за злыми территориями.";
 	name = "Security Monitor";
 	network = "";
 	pixel_y = 30
@@ -747,7 +747,7 @@
 /area/awaymission/challenge/main)
 "PS" = (
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching evil areas.";
+	desc = "Используется для наблюдения за злыми территориями.";
 	name = "Security Monitor";
 	network = "";
 	pixel_y = 30

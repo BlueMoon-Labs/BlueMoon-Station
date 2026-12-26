@@ -3,7 +3,7 @@
 
 /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/vox // Bluemoon ADD
 	name = "vox meat"
-	desc = "A slab of raw Vox meat. It has a faintly chemical smell."
+	desc = "Кусок сырого мяса воксов. Имеет слабый химический запах."
 	icon = 'modular_bluemoon/icons/obj/food/vox_food.dmi'
 	icon_state = "meat_vox"
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/misc/vox_food_lefthand.dmi'
@@ -19,7 +19,7 @@
 
 /obj/item/reagent_containers/food/snacks/meat/steak/vox // Bluemoon ADD
 	name = "vox meat steak"
-	desc = "A seasoned Vox steak served with sweet potato fries."
+	desc = "Приправленный стейк из вокса с гарниром из батата фри."
 	icon = 'modular_bluemoon/icons/obj/food/vox_food.dmi'
 	icon_state = "meatstake_vox"
 	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 3)
@@ -36,7 +36,7 @@
 
 /obj/item/reagent_containers/food/snacks/pie/meatpie/vox // Bluemoon ADD
 	name = "vox meat pie"
-	desc = "A golden pie filled with Vox meat and liver."
+	desc = "Золотистый пирог с мясом и печенью воксов."
 	icon = 'modular_bluemoon/icons/obj/food/vox_food.dmi'
 	item_state = "pie"
 	list_reagents = list(
@@ -51,7 +51,7 @@
 
 /obj/item/reagent_containers/food/snacks/fried_vox // Bluemoon ADD
 	name = "\improper Kentucky Fried Vox"
-	desc = "Bucket of voxxy, yaya!"
+	desc = "Ведро вокси, ура!"
 	icon = 'modular_bluemoon/icons/obj/food/vox_food.dmi'
 	icon_state = "fried_vox"
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/misc/vox_food_lefthand.dmi'

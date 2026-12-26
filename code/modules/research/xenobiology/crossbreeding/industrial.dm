@@ -4,7 +4,7 @@ Industrial extracts:
 */
 /obj/item/slimecross/industrial
 	name = "industrial extract"
-	desc = "A gel-like, sturdy extract, fond of plasma and industry."
+	desc = "Прочный гелеобразный экстракт, питающий любовь к плазме и промышленности."
 	effect = "industrial"
 	icon_state = "industrial_still"
 	layer = LOW_ITEM_LAYER

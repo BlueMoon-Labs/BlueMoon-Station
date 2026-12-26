@@ -2,7 +2,7 @@
 
 /obj/item/implant/hijack
 	name = "hijack implant"
-	desc = "Allows you to control the machinery in a room by hacking into the APC."
+	desc = "Позволяет управлять техникой в комнате, взломав ЛКП."
 	actions_types = list(/datum/action/item_action/hands_free/activate, /datum/action/item_action/removeAPCs, /datum/action/item_action/accessAPCs, /datum/action/item_action/stealthmodetoggle)
 	activated = 1
 	var/toggled = FALSE

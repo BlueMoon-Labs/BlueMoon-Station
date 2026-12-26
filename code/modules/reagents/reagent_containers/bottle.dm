@@ -62,7 +62,7 @@
 
 /obj/item/reagent_containers/glass/bottle/dexalin
 	name = "dexalin bottle"
-	desc = "Маленькая бутылочка. Содержит dexalin - для лечения малой гипоксии."
+	desc = "Маленькая бутылочка. Содержит дексалин для лечения лёгкой гипоксии."
 	list_reagents = list(/datum/reagent/medicine/dexalin = 30)
 
 /obj/item/reagent_containers/glass/bottle/toxin
@@ -276,7 +276,7 @@
 
 /obj/item/reagent_containers/glass/bottle/flu_virion
 	name = "Flu virion culture bottle"
-	desc = "Маленькая бутылочка. Содержит вирусную культуру H13N1 flu в синт-кровяном агаре."
+	desc = "Маленькая бутылочка. Содержит культуру вируса гриппа H13N1 в агаре на основе синтетической крови."
 	spawned_disease = /datum/disease/advance/flu
 
 /obj/item/reagent_containers/glass/bottle/viral_evolutinaty
@@ -338,7 +338,7 @@
 
 /obj/item/reagent_containers/glass/bottle/tuberculosiscure
 	name = "BVAK bottle"
-	desc = "Маленькая бутылочка с биркой \"Bio Virus Antidote Kit\"."
+	desc = "Маленькая бутылочка с биркой \"Противовирусный антидот\"."
 	list_reagents = list(/datum/reagent/medicine/atropine = 5, /datum/reagent/medicine/epinephrine = 5, /datum/reagent/medicine/salbutamol = 10, /datum/reagent/medicine/spaceacillin = 10)
 
 //Oldstation.dmm chemical storage bottles

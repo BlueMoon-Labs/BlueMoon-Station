@@ -2,7 +2,7 @@
 
 /obj/machinery/power/solar
 	name = "solar panel"
-	desc = "A solar panel. Generates electricity when in contact with sunlight."
+	desc = "Солнечная панель. Вырабатывает электричество под воздействием солнечного света."
 	icon = 'goon/icons/obj/power.dmi'
 	icon_state = "sp_base"
 	minimap_override_color = "#02026a"
@@ -191,7 +191,7 @@
 
 /obj/item/solar_assembly
 	name = "solar panel assembly"
-	desc = "A solar panel assembly kit, allows constructions of a solar panel, or with a tracking circuit board, a solar tracker."
+	desc = "Набор для сборки солнечной панели, а при наличии платы слежения — устройства отслеживания солнца."
 	icon = 'goon/icons/obj/power.dmi'
 	icon_state = "sp_base"
 	item_state = "electropack"
@@ -285,7 +285,7 @@
 
 /obj/machinery/power/solar_control
 	name = "solar panel control"
-	desc = "A controller for solar panel arrays."
+	desc = "Контроллер массивов солнечных панелей."
 	icon = 'icons/obj/computer.dmi'
 	icon_state = "computer"
 	density = TRUE

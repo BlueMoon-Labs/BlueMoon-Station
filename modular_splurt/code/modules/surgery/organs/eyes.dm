@@ -1,6 +1,6 @@
 /obj/item/organ/eyes/spectre
 	name = "Spectre eyes"
-	desc = "A pair of standard Hammond Robotics BRD-01 eyes"
+	desc = "Пара стандартных глаз Hammond Robotics BRD-01."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "cybernetic_eyeballs"
 
@@ -9,7 +9,7 @@
 
 /obj/item/organ/eyes/robotic/hypno
 	name = "mesmer eyes"
-	desc = "Cybernetic eyes with integrated memetic sub-systems. They're full of swirls and bright colors!"
+	desc = "Кибернетические глаза со встроенными меметическими подсистемами. Они полны завитков и ярких цветов!"
 
 // On add organ
 /obj/item/organ/eyes/robotic/hypno/Insert(mob/living/carbon/eye_user, special, drop_if_replaced)

@@ -1,6 +1,6 @@
 /obj/machinery/computer/shuttle/ferry
 	name = "transport ferry console"
-	desc = "A console that controls the transport ferry."
+	desc = "Пульт управления транспортным паромом."
 	circuit = /obj/item/circuitboard/computer/ferry
 	shuttleId = "ferry"
 	possible_destinations = "ferry_home;ferry_away;syndicate_ne;syndicate_nw;syndicate_n;syndicate_se;syndicate_sw;syndicate_s"

@@ -3,7 +3,7 @@
 
 /datum/action/cooldown/bloodsucker/feed
 	name = "Feed"
-	desc = "Feed blood off of a living creature."
+	desc = "Питайтесь кровью живого существа."
 	button_icon_state = "power_feed"
 	power_explanation = "Feed:\n\
 		Activate Feed while next to someone and you will begin to feed blood off of them.\n\

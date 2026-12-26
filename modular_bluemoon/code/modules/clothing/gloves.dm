@@ -13,7 +13,7 @@
 //////////////////////////////////////////////////////////////////////
 /obj/item/clothing/gloves/cbrn/medical
 	name = "medical CBRN gloves"
-	desc = "Chemical, Biological, Radiological and Nuclear. Thick black gloves design for working in hazardous environments and seems to have a thin layer of nitrile for better grasps."
+	desc = "Химическая, биологическая, радиологическая и ядерная защита. Толстые чёрные перчатки для работы в опасных условиях, по-видимому, покрытые тонким слоем нитрила для лучшего сцепления."
 	icon = 'modular_bluemoon/icons/obj/clothing/gloves.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hands.dmi'
 	icon_state = "cbrn_med"
@@ -32,7 +32,7 @@
 // research nod
 /datum/design/cbrn/cbrnglovesmed
 	name = "Medical CBRN Gloves"
-	desc = "A pair of medical CBRN gloves."
+	desc = "Пара медицинских перчаток ХБРЯ."
 	id = "cbrn_glovesmed"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 400, /datum/material/uranium = 55, /datum/material/iron = 200)

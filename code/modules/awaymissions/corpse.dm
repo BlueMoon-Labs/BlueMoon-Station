@@ -793,7 +793,7 @@
 
 /obj/effect/mob_spawn/human/lavaknight
 	name = "odd cryogenics pod"
-	desc = "A humming cryo pod. You can barely recognise a faint glow underneath the built up ice. The machine is attempting to wake up its occupant."
+	desc = "Гудящая криокапсула. Под наросшим льдом едва можно распознать слабое свечение. Машина пытается разбудить своего пассажира."
 	mob_name = "a displaced knight from another dimension"
 	icon = 'icons/obj/machines/sleeper.dmi'
 	icon_state = "sleeper"
@@ -833,7 +833,7 @@
 
 /obj/effect/mob_spawn/human/lavaknight/captain
 	name = "odd gilded cryogenics pod"
-	desc = "A humming cryo pod that appears to be gilded. You can barely recognise a faint glow underneath the built up ice. The machine is attempting to wake up its occupant."
+	desc = "Гудящая криокапсула, которая кажется позолоченной. Под наросшим льдом едва можно распознать слабое свечение. Машина пытается разбудить своего пассажира."
 	flavour_text = "<font size=3><b>Y</b></font><b>ou are a knight who conveniently has some form of retrograde amnesia. \
 	You cannot remember where you came from. However, a few things remain burnt into your mind, most prominently a vow to never harm another sapient being under any circumstances unless it is hellbent on ending your life. \
 	Remember: hostile creatures and such are fair game for attacking, but <span class='danger'>under no circumstances are you to attack anything capable of thought and/or speech</span> unless it has made it its life's calling to chase you to the ends of the earth. \

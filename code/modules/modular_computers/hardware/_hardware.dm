@@ -1,6 +1,6 @@
 /obj/item/computer_hardware
 	name = "hardware"
-	desc = "Unknown Hardware."
+	desc = "Неизвестное оборудование."
 	icon = 'icons/obj/module.dmi'
 	icon_state = "std_mod"
 

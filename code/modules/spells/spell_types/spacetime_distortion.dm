@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/spacetime_dist
 	name = "Spacetime Distortion"
-	desc = "Entangle the strings of space-time in an area around you, randomizing the layout and making proper movement impossible. The strings vibrate..."
+	desc = "Запутайте нити пространства-времени вокруг себя, хаотично меняя расположение окружающего пространства и делая осмысленное передвижение невозможным. Струны вибрируют..."
 	charge_max = 300
 	var/duration = 150
 	range = 7
@@ -62,12 +62,12 @@
 
 /obj/effect/cross_action
 	name = "cross me"
-	desc = "for crossing"
+	desc = "для пересечения"
 	anchored = TRUE
 
 /obj/effect/cross_action/spacetime_dist
 	name = "spacetime distortion"
-	desc = "A distortion in spacetime. You can hear faint music..."
+	desc = "Искажение пространства-времени. Слышится тихая музыка..."
 	icon_state = ""
 	var/obj/effect/cross_action/spacetime_dist/linked_dist
 	var/busy = FALSE

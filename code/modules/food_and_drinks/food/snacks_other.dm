@@ -17,7 +17,7 @@
 
 /obj/item/reagent_containers/food/snacks/royalcheese
 	name = "royal cheese"
-	desc = "Ascend the throne. Consume the wheel. Feel the POWER."
+	desc = "Взойдите на трон. Поглотите головку сыра. Почувствуйте СИЛУ."
 	icon_state = "royalcheese"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 15, /datum/reagent/consumable/nutriment/vitamin = 5, /datum/reagent/gold = 20, /datum/reagent/toxin/mutagen = 5)
 	w_class = WEIGHT_CLASS_BULKY
@@ -36,7 +36,7 @@
 
 /obj/item/reagent_containers/food/snacks/curd_cheese
 	name = "curd cheese"
-	desc = "Known by many names throughout human cuisine, curd cheese is useful for a wide variety of dishes."
+	desc = "Творожный сыр, известный под многими именами в человеческой кухне, полезен для самых разных блюд."
 	icon_state = "curd_cheese"
 	cooked_type = /obj/item/reagent_containers/food/snacks/cheese_curds
 	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 3, /datum/reagent/consumable/cream = 1)
@@ -46,7 +46,7 @@
 
 /obj/item/reagent_containers/food/snacks/cheese_curds
 	name = "cheese curds"
-	desc = "Not to be mistaken for curd cheese. Tasty deep fried."
+	desc = "Не путать с творожным сыром. Особенно вкусны во фритюре."
 	icon_state = "cheese_curds"
 	list_reagents = list(/datum/reagent/consumable/nutriment/protein = 3, /datum/reagent/consumable/cream = 1)
 	tastes = list("cream" = 1, "cheese" = 1)
@@ -54,7 +54,7 @@
 
 /obj/item/reagent_containers/food/snacks/watermelonslice
 	name = "watermelon slice"
-	desc = "A slice of watery goodness."
+	desc = "Кусочек водянистого добра."
 	icon_state = "watermelonslice"
 	filling_color = "#FF1493"
 	tastes = list("watermelon" = 1)
@@ -64,7 +64,7 @@
 // BLUEMOON ADD START || melon
 /obj/item/reagent_containers/food/snacks/melonslice
 	name = "melon slice"
-	desc = "A slice of watery goodness."
+	desc = "Кусочек водянистого добра."
 	icon_state = "melonslice"
 	filling_color = "#FFCC00"
 	tastes = list("melon" = 1)
@@ -73,7 +73,7 @@
 
 /obj/item/reagent_containers/food/snacks/melonslice/space
 	name = "space melon slice"
-	desc = "A slice of something strange, like a liquid void."
+	desc = "Кусочек чего-то странного, вроде жидкой пустоты."
 	icon_state = "spacemelonslice"
 	filling_color = "#147cb9"
 	tastes = list("spacemelon" = 1)
@@ -81,7 +81,7 @@
 
 /obj/item/reagent_containers/food/snacks/candy_corn
 	name = "candy corn"
-	desc = "It's a handful of candy corn. Can be stored in a detective's hat."
+	desc = "Горсть конфет в форме кукурузных зёрен. Можно хранить в шляпе детектива."
 	icon_state = "candy_corn"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/sugar = 2)
 	filling_color = "#FF8C00"
@@ -100,7 +100,7 @@
 
 /obj/item/reagent_containers/food/snacks/hugemushroomslice
 	name = "huge mushroom slice"
-	desc = "A slice from a huge mushroom."
+	desc = "Кусочек огромного гриба."
 	icon_state = "hugemushroomslice"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/nutriment/vitamin = 1)
 	tastes = list("mushroom" = 1)
@@ -124,7 +124,7 @@
 
 /obj/item/reagent_containers/food/snacks/loadedbakedpotato
 	name = "loaded baked potato"
-	desc = "Totally baked."
+	desc = "Полностью запеченный."
 	icon_state = "loadedbakedpotato"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 2)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6)
@@ -145,7 +145,7 @@
 
 /obj/item/reagent_containers/food/snacks/tatortot
 	name = "tator tot"
-	desc = "A large fried potato nugget that may or may not try to valid you."
+	desc = "Большой жареный картофельный наггетс, который может попытаться убить вас под предлогом борьбы с антагонистами. А может и нет."
 	icon_state = "tatortot"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4)
 	filling_color = "FFD700"
@@ -155,7 +155,7 @@
 
 /obj/item/reagent_containers/food/snacks/soydope
 	name = "soy dope"
-	desc = "Dope from a soy."
+	desc = "Допинг из сои."
 	icon_state = "soydope"
 	trash = /obj/item/trash/plate
 	list_reagents = list(/datum/reagent/consumable/nutriment = 2)
@@ -166,7 +166,7 @@
 
 /obj/item/reagent_containers/food/snacks/cheesyfries
 	name = "cheesy fries"
-	desc = "Fries. Covered in cheese. Duh."
+	desc = "Картошка фри. Под сыром. Ну а как же."
 	icon_state = "cheesyfries"
 	trash = /obj/item/trash/plate
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 2)
@@ -177,7 +177,7 @@
 
 /obj/item/reagent_containers/food/snacks/chilicheesefries
 	name = "chili cheese fries"
-	desc = "Fries smothered in cheese -and- chilli."
+	desc = "Картошка фри, приправленная сыром и перцем чили."
 	icon_state = "chilicheesefries"
 	trash = /obj/item/trash/plate
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 2)
@@ -188,7 +188,7 @@
 
 /obj/item/reagent_containers/food/snacks/badrecipe
 	name = "burned mess"
-	desc = "Someone should be demoted from cook for this."
+	desc = "За такое кого-то следует разжаловать из поваров."
 	icon_state = "badrecipe"
 	list_reagents = list(/datum/reagent/toxin/bad_food = 30)
 	filling_color = "#8B4513"
@@ -197,7 +197,7 @@
 
 /obj/item/reagent_containers/food/snacks/carrotfries
 	name = "carrot fries"
-	desc = "Tasty fries from fresh Carrots."
+	desc = "Вкусная морковь фри из свежих корнеплодов."
 	icon_state = "carrotfries"
 	trash = /obj/item/trash/plate
 	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/medicine/oculine = 3, /datum/reagent/consumable/nutriment/vitamin = 2)
@@ -207,7 +207,7 @@
 
 /obj/item/reagent_containers/food/snacks/candiedapple
 	name = "candied apple"
-	desc = "An apple coated in sugary sweetness."
+	desc = "Яблоко в сладкой сахарной оболочке."
 	icon_state = "candiedapple"
 	bitesize = 3
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/sugar = 3)
@@ -218,7 +218,7 @@
 
 /obj/item/reagent_containers/food/snacks/mint
 	name = "mint"
-	desc = "It is only wafer thin."
+	desc = "Тоненький, как вафля."
 	icon_state = "mint"
 	bitesize = 1
 	trash = /obj/item/trash/plate
@@ -228,7 +228,7 @@
 
 /obj/item/reagent_containers/food/snacks/eggwrap
 	name = "egg wrap"
-	desc = "The precursor to Pigs in a Blanket."
+	desc = "Предшественник «Свиней в одеяле»."
 	icon_state = "eggwrap"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 3)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 5)
@@ -238,7 +238,7 @@
 
 /obj/item/reagent_containers/food/snacks/beans
 	name = "tin of beans"
-	desc = "Musical fruit in a slightly less musical container."
+	desc = "Музыкальный фрукт в чуть менее музыкальном контейнере."
 	icon_state = "beans"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 10)
@@ -248,7 +248,7 @@
 
 /obj/item/reagent_containers/food/snacks/swirl_lollipop
 	name = "Swirl Lollipop"
-	desc = "A massive rainbow swirlled lollipop. Said to contain extra sugar."
+	desc = "Огромный леденец с радужной спиралью. Говорят, в нём повышенное содержание сахара."
 	icon_state = "swirl_lollipop"
 	item_state = "swirl_lollipop"
 	list_reagents = list(
@@ -267,7 +267,7 @@
 
 /obj/item/reagent_containers/food/snacks/spidereggs
 	name = "spider eggs"
-	desc = "A cluster of juicy spider eggs. A great side dish for when you care not for your health."
+	desc = "Гроздь сочных паучьих яиц. Отличный гарнир, когда вы не заботитесь о своем здоровье."
 	icon_state = "spidereggs"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/toxin = 2)
 	filling_color = "#008000"
@@ -276,7 +276,7 @@
 
 /obj/item/reagent_containers/food/snacks/spiderling
 	name = "spiderling"
-	desc = "It's slightly twitching in your hand. Ew..."
+	desc = "Он слегка дёргается в руке. Фу..."
 	icon_state = "spiderling"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/toxin = 4)
 	filling_color = "#00800"
@@ -285,7 +285,7 @@
 
 /obj/item/reagent_containers/food/snacks/spiderlollipop
 	name = "spider lollipop"
-	desc = "Still gross, but at least it has a mountain of sugar on it."
+	desc = "Все еще отвратительно, но, по крайней мере, в нем есть гора сахара."
 	icon_state = "spiderlollipop"
 	item_state = "lollipop_stick"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/toxin = 1, /datum/reagent/iron = 10, /datum/reagent/consumable/sugar = 5, /datum/reagent/medicine/omnizine = 2) //lollipop, but vitamins = toxins
@@ -296,7 +296,7 @@
 
 /obj/item/reagent_containers/food/snacks/tobiko
 	name = "tobiko"
-	desc = "Spider eggs wrapped in a thin salted Kudzu pod"
+	desc = "Яйца паука, завернутые в тонкий соленый стручок Кудзу"
 	icon_state = "sushie_egg"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/consumable/nutriment/vitamin = 2)
 	filling_color = "#FF3333" // R225 G051 B051
@@ -305,7 +305,7 @@
 
 /obj/item/reagent_containers/food/snacks/chococoin
 	name = "chocolate coin"
-	desc = "A completely edible but nonflippable festive coin."
+	desc = "Полностью съедобная праздничная монета, которую не подбросишь на орла и решку."
 	icon_state = "chococoin"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/sugar = 1)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/coco = 1)
@@ -315,7 +315,7 @@
 
 /obj/item/reagent_containers/food/snacks/fudgedice
 	name = "fudge dice"
-	desc = "A little cube of chocolate that tends to have a less intense taste if you eat too many at once."
+	desc = "Маленький кубик шоколада, который имеет менее интенсивный вкус, если съесть слишком много шоколада за раз."
 	icon_state = "chocodice"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/sugar = 1)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/coco = 1)
@@ -326,7 +326,7 @@
 
 /obj/item/reagent_containers/food/snacks/chocoorange
 	name = "chocolate orange"
-	desc = "A festive chocolate orange."
+	desc = "Праздничный шоколадный апельсин."
 	icon_state = "chocoorange"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/sugar = 1)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/sugar = 1)
@@ -336,7 +336,7 @@
 
 /obj/item/reagent_containers/food/snacks/eggplantparm
 	name = "eggplant parmigiana"
-	desc = "The only good recipe for eggplant."
+	desc = "Единственный хороший рецепт баклажанов."
 	icon_state = "eggplantparm"
 	trash = /obj/item/trash/plate
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 3)
@@ -347,7 +347,7 @@
 
 /obj/item/reagent_containers/food/snacks/tortilla
 	name = "tortilla"
-	desc = "The base for all your burritos."
+	desc = "Основа для всех ваших буррито."
 	icon = 'icons/obj/food/food_ingredients.dmi'
 	icon_state = "tortilla"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/nutriment/vitamin = 1)
@@ -357,7 +357,7 @@
 
 /obj/item/reagent_containers/food/snacks/burrito
 	name = "burrito"
-	desc = "Tortilla wrapped goodness."
+	desc = "Вкуснятина, завёрнутая в тортилью."
 	icon_state = "burrito"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/nutriment/vitamin = 2)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/nutriment/vitamin = 1)
@@ -367,7 +367,7 @@
 
 /obj/item/reagent_containers/food/snacks/cheesyburrito
 	name = "cheesy burrito"
-	desc = "It's a burrito filled with cheese."
+	desc = "Это буррито с сырной начинкой."
 	icon_state = "cheesyburrito"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 2)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/nutriment/vitamin = 2)
@@ -377,7 +377,7 @@
 
 /obj/item/reagent_containers/food/snacks/carneburrito
 	name = "carne asada burrito"
-	desc = "The best burrito for meat lovers."
+	desc = "Лучшее буррито для любителей мяса."
 	icon_state = "carneburrito"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/nutriment/vitamin = 1)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/nutriment/vitamin = 1)
@@ -387,7 +387,7 @@
 
 /obj/item/reagent_containers/food/snacks/fuegoburrito
 	name = "fuego plasma burrito"
-	desc = "A super spicy burrito."
+	desc = "Суперострый буррито."
 	icon_state = "fuegoburrito"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/nutriment/vitamin = 3)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/capsaicin = 5, /datum/reagent/consumable/nutriment/vitamin = 3)
@@ -397,7 +397,7 @@
 
 /obj/item/reagent_containers/food/snacks/yakiimo
 	name = "yaki imo"
-	desc = "Made with roasted sweet potatoes!"
+	desc = "Сделано из жареного сладкого картофеля!"
 	icon_state = "yakiimo"
 	trash = /obj/item/trash/plate
 	list_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/nutriment/vitamin = 4)
@@ -407,7 +407,7 @@
 
 /obj/item/reagent_containers/food/snacks/roastparsnip
 	name = "roast parsnip"
-	desc = "Sweet and crunchy."
+	desc = "Сладкий и хрустящий."
 	icon_state = "roastparsnip"
 	trash = /obj/item/trash/plate
 	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/nutriment/vitamin = 4)
@@ -417,7 +417,7 @@
 
 /obj/item/reagent_containers/food/snacks/melonfruitbowl
 	name = "melon fruit bowl"
-	desc = "For people who wants edible fruit bowls."
+	desc = "Для людей, которым нужны съедобные фруктовые тарелки."
 	icon_state = "melonfruitbowl"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/nutriment/vitamin = 2)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/consumable/nutriment/vitamin = 4)
@@ -438,7 +438,7 @@
 
 /obj/item/reagent_containers/food/snacks/cheesynachos
 	name = "cheesy nachos"
-	desc = "The delicious combination of nachos and melting cheese."
+	desc = "Восхитительное сочетание начос и плавящегося сыра."
 	icon_state = "cheesynachos"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 2)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/consumable/nutriment/vitamin = 3)
@@ -448,7 +448,7 @@
 
 /obj/item/reagent_containers/food/snacks/cubannachos
 	name = "Cuban nachos"
-	desc = "That's some dangerously spicy nachos."
+	desc = "Это опасно острые начос."
 	icon_state = "cubannachos"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/nutriment/vitamin = 3)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 7, /datum/reagent/consumable/capsaicin = 8, /datum/reagent/consumable/nutriment/vitamin = 4)
@@ -458,7 +458,7 @@
 
 /obj/item/reagent_containers/food/snacks/melonkeg
 	name = "melon keg"
-	desc = "Who knew vodka was a fruit?"
+	desc = "Кто знал, что водка — это фрукт?"
 	icon_state = "melonkeg"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/nutriment/vitamin = 3)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 9, /datum/reagent/consumable/ethanol/vodka = 15, /datum/reagent/consumable/nutriment/vitamin = 4)
@@ -470,7 +470,7 @@
 
 /obj/item/reagent_containers/food/snacks/honeybar
 	name = "honey nut bar"
-	desc = "Oats and nuts compressed together into a bar, held together with a honey glaze."
+	desc = "Овсяные хлопья и орехи спрессованы в брусок, скрепленный медовой глазурью."
 	icon_state = "honeybar"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/honey = 2, /datum/reagent/consumable/nutriment/vitamin = 2)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/honey = 5)
@@ -480,7 +480,7 @@
 
 /obj/item/reagent_containers/food/snacks/stuffedlegion
 	name = "stuffed legion"
-	desc = "The former skull of a damned human, filled with goliath meat. It has a decorative lava pool made of ketchup and hotsauce."
+	desc = "Бывший череп проклятого человека, наполненный мясом голиафа. Здесь есть декоративный бассейн из лавы, сделанный из кетчупа и острого соуса."
 	icon_state = "stuffed_legion"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 3, /datum/reagent/consumable/capsaicin = 1, /datum/reagent/medicine/tricordrazine = 5)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/nutriment/vitamin = 5, /datum/reagent/consumable/capsaicin = 2, /datum/reagent/medicine/tricordrazine = 10)
@@ -489,7 +489,7 @@
 
 /obj/item/reagent_containers/food/snacks/powercrepe
 	name = "Powercrepe"
-	desc = "With great power, comes great crepes.  It looks like a pancake filled with jelly but packs quite a punch."
+	desc = "С большой силой приходят великие блины.  Выглядит как блин с желе, но обладает внушительной мощью."
 	icon_state = "powercrepe"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/nutriment/vitamin = 3, /datum/reagent/iron = 10)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 10, /datum/reagent/consumable/nutriment/vitamin = 5, /datum/reagent/consumable/cherryjelly = 5)
@@ -504,7 +504,7 @@
 
 /obj/item/reagent_containers/food/snacks/lollipop
 	name = "lollipop"
-	desc = "A delicious lollipop. Makes for a great Valentine's present."
+	desc = "Вкусный леденец. Станет отличным подарком ко Дню святого Валентина."
 	icon = 'icons/obj/lollipop.dmi'
 	icon_state = "lollipop_stick"
 	item_state = "lollipop_stick"
@@ -549,7 +549,7 @@
 // Gum
 /obj/item/reagent_containers/food/snacks/bubblegum
 	name = "bubblegum"
-	desc = "A rubbery strip of gum. Not exactly filling, but it keeps you busy."
+	desc = "Резиновая полоска жвачки. Не совсем сытно, но занимает вас."
 	icon = 'icons/obj/lollipop.dmi'
 	icon_state = "bubblegum"
 	color = "#E48AB5" // craftable custom gums someday?
@@ -582,14 +582,14 @@
 
 /obj/item/reagent_containers/food/snacks/bubblegum/happiness
 	name = "HP+ gum"
-	desc = "A rubbery strip of gum. It smells funny."
+	desc = "Резиновая полоска жвачки. Пахнет забавно."
 	list_reagents = list(/datum/reagent/drug/happiness = 15)
 	tastes = list("paint thinner" = 1)
 	color = "#EE35FF"
 
 /obj/item/reagent_containers/food/snacks/bubblegum/bubblegum
 	name = "bubblegum gum"
-	desc = "A rubbery strip of gum. You don't feel like eating it is a good idea."
+	desc = "Упругая полоска жвачки. Есть её кажется вам плохой идеей."
 	color = "#913D3D"
 	list_reagents = null // Кровь добавляем конкретную, поэтому не добавляем реагенты базово
 	tastes = list("hell" = 1, "people" = 1)
@@ -620,7 +620,7 @@
 
 /obj/item/reagent_containers/food/snacks/gumball
 	name = "gumball"
-	desc = "A colorful, sugary gumball."
+	desc = "Красочная, сладкая жевательная резинка."
 	icon = 'icons/obj/lollipop.dmi'
 	icon_state = "gumball"
 	item_state = "bubblegum"
@@ -650,7 +650,7 @@
 
 /obj/item/reagent_containers/food/snacks/taco
 	name = "taco"
-	desc = "A traditional taco with meat, cheese, and lettuce."
+	desc = "Традиционный тако с мясом, сыром и салатом."
 	icon_state = "taco"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/nutriment/vitamin = 2)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/nutriment/vitamin = 2)
@@ -659,7 +659,7 @@
 	foodtype = MEAT | DAIRY | GRAIN | VEGETABLES
 
 /obj/item/reagent_containers/food/snacks/taco/plain
-	desc = "A traditional taco with meat and cheese, minus the rabbit food."
+	desc = "Традиционный тако с мясом и сыром, без кроличьего корма."
 	icon_state = "taco_plain"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/nutriment/vitamin = 2)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/nutriment/vitamin = 1)
@@ -679,7 +679,7 @@
 
 /obj/item/reagent_containers/food/snacks/butter
 	name = "stick of butter"
-	desc = "A stick of delicious, golden, fatty goodness."
+	desc = "Палочка восхитительного, золотого, жирного добра."
 	icon_state = "butter"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 5)
 	filling_color = "#FFD700"
@@ -688,7 +688,7 @@
 
 /obj/item/reagent_containers/food/snacks/butter/margarine
 	name = "stick of margarine"
-	desc = "A stick of lightly salted vegetable oil."
+	desc = "Палочка слабосоленого растительного масла."
 	icon_state = "marge"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/cornoil = 2, /datum/reagent/consumable/sodiumchloride = 1)
 	filling_color = "#FFD700"
@@ -697,7 +697,7 @@
 
 /obj/item/reagent_containers/food/snacks/mashedpotato
 	name = "mashed potatoes"
-	desc = "A diced and smashed potato, served with sour cream."
+	desc = "Нарезанный кубиками и размятый картофель, подается со сметаной."
 	icon_state = "mashedpotato"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/nutriment/vitamin = 2, /datum/reagent/consumable/sodiumchloride = 1)
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
@@ -707,7 +707,7 @@
 
 /obj/item/reagent_containers/food/snacks/butteredpotato
 	name = "buttered potatoes"
-	desc = "Mashed potatoes served with an ample serving of butter, and sour cream."
+	desc = "Картофельное пюре подается с большой порцией сливочного масла и сметаны."
 	icon_state = "buttermash"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 7, /datum/reagent/consumable/nutriment/vitamin = 2, /datum/reagent/consumable/sodiumchloride = 2)
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 1)
@@ -717,7 +717,7 @@
 
 /obj/item/reagent_containers/food/snacks/onionrings
 	name = "onion rings"
-	desc = "Onion slices coated in batter."
+	desc = "Кусочки лука в кляре."
 	icon_state = "onionrings"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 3)
 	filling_color = "#C0C9A0"
@@ -727,7 +727,7 @@
 
 /obj/item/reagent_containers/food/snacks/pineappleslice
 	name = "pineapple slice"
-	desc = "A sliced piece of juicy pineapple."
+	desc = "Нарезанный кусочек сочного ананаса."
 	icon_state = "pineapple_slice"
 	filling_color = "#F6CB0B"
 	juice_results = list(/datum/reagent/consumable/pineapplejuice = 3)
@@ -736,7 +736,7 @@
 
 /obj/item/reagent_containers/food/snacks/tinychocolate
 	name = "chocolate"
-	desc = "A tiny and sweet chocolate. Has a 'strawberry' filling!"
+	desc = "Маленькая сладкая шоколадная конфета. С «клубничной» начинкой!"
 	icon_state = "tiny_chocolate"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/sugar = 1, /datum/reagent/consumable/coco = 1)
 	filling_color = "#A0522D"
@@ -745,7 +745,7 @@
 
 /obj/item/reagent_containers/food/snacks/riceball
 	name = "onigiri"
-	desc = "A ball of rice with some light salt and a wrap of Kudzu skin."
+	desc = "Слегка подсоленный рисовый шарик в оболочке из кудзу."
 	icon_state = "riceball"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/consumable/sodiumchloride = 2)
 	tastes = list("rice" = 3, "salt" = 1)
@@ -771,7 +771,7 @@
 
 /obj/item/reagent_containers/food/snacks/crab_rangoon
 	name = "Crab Rangoon"
-	desc = "Has many names, like crab puffs, cheese wontons, crab dumplings? Whatever you call them, they're a fabulous blast of cream cheesy crab."
+	desc = "У него много названий, например, крабовые слойки, сырные вонтоны, крабовые пельмени? Как бы вы их ни называли, это невероятная порция краба со сливочным сыром."
 	icon_state = "crabrangoon"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 10, /datum/reagent/consumable/nutriment/vitamin = 5)
 	filling_color = "#f2efdc"
@@ -781,7 +781,7 @@
 
 /obj/item/reagent_containers/food/snacks/chocolatestrawberry
 	name = "Chocolate dipped strawberries"
-	desc = "A strawberry dipped in a bit of chocolate."
+	desc = "Клубника, слегка обмакнутая в шоколад."
 	icon_state = "chocolatestrawberry"
 	list_reagents = list(/datum/reagent/consumable/sugar = 5, /datum/reagent/consumable/nutriment = 2)
 	filling_color = "#ffdf26"
@@ -791,7 +791,7 @@
 
 /obj/item/reagent_containers/food/snacks/chocolatebanana
 	name = "Chocolate dipped banana"
-	desc = "A banana dipped in a bit of chocolate and held on a stick."
+	desc = "Банан, обмакнутый в шоколад и закрепленный на палочке."
 	icon_state = "banana_coco"
 	list_reagents = list(/datum/reagent/consumable/sugar = 5, /datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/nutriment/vitamin = 1)
 	filling_color = "#ffdf26"
@@ -814,7 +814,7 @@
 
 /obj/item/reagent_containers/food/snacks/marshmallow
 	name = "marshmallow"
-	desc = "A marshmallow filled with fluffy marshmallow fluff."
+	desc = "Зефир с начинкой из пышного зефирного пуха."
 	icon_state = "marshmallow"
 	list_reagents = list(/datum/reagent/consumable/sugar = 5, /datum/reagent/consumable/nutriment = 2)
 	filling_color = "#fafafa"
@@ -880,7 +880,7 @@
 
 /obj/item/reagent_containers/food/snacks/chocolatebunny
 	name = "chocolate bunny"
-	desc = "Contains less than 10% real rabbit!"
+	desc = "Содержит менее 10% настоящего кролика!"
 	icon_state = "chocolatebunny"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/sugar = 2, /datum/reagent/consumable/coco = 2)
@@ -888,7 +888,7 @@
 
 /obj/item/reagent_containers/food/snacks/soup/mammi
 	name = "Mammi"
-	desc = "A bowl of mushy bread and milk. It reminds you, not too fondly, of a bowel movement."
+	desc = "Миска размокшего хлеба с молоком. Вызывает не самые приятные ассоциации с испражнениями."
 	icon_state = "mammi"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/nutriment/vitamin = 1)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 8, /datum/reagent/consumable/nutriment/vitamin = 1)
@@ -896,5 +896,5 @@
 /obj/item/reagent_containers/food/snacks/hotcrossbun
 	bitesize = 2
 	name = "hot-cross bun"
-	desc = "The Cross represents the Assistants that died for your sins."
+	desc = "Крест символизирует ассистентов, умерших за ваши грехи."
 	icon_state = "hotcrossbun"

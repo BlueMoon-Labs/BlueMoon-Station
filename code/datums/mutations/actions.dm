@@ -33,7 +33,7 @@
 
 /obj/effect/proc_holder/spell/aimed/firebreath
 	name = "Fire Breath"
-	desc = "You can breathe fire at a target."
+	desc = "Вы можете выдохнуть огонь в цель."
 	school = "evocation"
 	charge_max = 600
 	clothes_req = NONE
@@ -116,7 +116,7 @@
 
 /obj/effect/proc_holder/spell/self/void
 	name = "Convoke Void" //magic the gathering joke here
-	desc = "A rare genome that attracts odd forces not usually observed. May sometimes pull you in randomly."
+	desc = "Редкий геном, который притягивает странные силы, которые обычно не наблюдаются. Иногда может случайно затянуть вас."
 	school = "evocation"
 	clothes_req = NONE
 	antimagic_allowed = TRUE
@@ -149,7 +149,7 @@
 
 /obj/effect/proc_holder/spell/targeted/touch/shock
 	name = "Shock Touch"
-	desc = "Channel electricity to your hand to shock people with."
+	desc = "Направьте электричество в руку, чтобы бить людей током."
 	drawmessage = "You channel electricity into your hand."
 	dropmessage = "You let the electricity from your hand dissipate."
 	hand_path = /obj/item/melee/touch_attack/shock
@@ -160,7 +160,7 @@
 
 /obj/item/melee/touch_attack/shock
 	name = "\improper shock touch"
-	desc = "This is kind of like when you rub your feet on a shag rug so you can zap your friends, only a lot less safe."
+	desc = "Это как потереть ноги о ворсистый ковёр, чтобы ударить друзей статическим электричеством, только гораздо опаснее."
 	catchphrase = null
 	on_use_sound = 'sound/weapons/zapbang.ogg'
 	icon_state = "zapper"
@@ -219,7 +219,7 @@
 
 /obj/effect/proc_holder/spell/targeted/olfaction
 	name = "Remember the Scent"
-	desc = "Get a scent off of the item you're currently holding to track it. With an empty hand, you'll track the scent you've remembered."
+	desc = "Почувствуйте запах предмета, который вы сейчас держите, чтобы отследить его. Пустой рукой вы отследите запах, который запомнили."
 	charge_max = 100
 	clothes_req = NONE
 	antimagic_allowed = TRUE
@@ -298,7 +298,7 @@
 
 /obj/effect/proc_holder/spell/self/self_amputation
 	name = "Drop a limb"
-	desc = "Concentrate to make a random limb pop right off your body."
+	desc = "Сконцентрируйтесь, чтобы случайная конечность оторвалась от вашего тела."
 	clothes_req = NONE
 	antimagic_allowed = TRUE
 	charge_max = 100
@@ -336,7 +336,7 @@
 
 /obj/effect/proc_holder/spell/self/lay_genetic_web
 	name = "Lay Web"
-	desc = "Drops a web. Only you will be able to traverse your web easily, making it pretty good for keeping you safe."
+	desc = "Бросает паутину. Только вы сможете легко перемещаться по сети, что делает ее весьма полезной для обеспечения вашей безопасности."
 	clothes_req = NONE
 	antimagic_allowed = TRUE
 	charge_max = 4 SECONDS //the same time to lay a web
@@ -379,7 +379,7 @@
 
 /obj/effect/proc_holder/spell/self/tongue_spike
 	name = "Launch spike"
-	desc = "Shoot your tongue out in the direction you're facing, embedding it and dealing damage until they remove it."
+	desc = "Выстрелите языком в направлении взгляда: он вонзится в цель и будет наносить урон, пока его не извлекут."
 	clothes_req = NONE
 	antimagic_allowed = TRUE
 	charge_max = 100
@@ -411,7 +411,7 @@
 
 /obj/item/hardened_spike
 	name = "biomass spike"
-	desc = "Hardened biomass, shaped into a spike. Very pointy!"
+	desc = "Затвердевшая биомасса в форме шипа. Очень остро!"
 	icon_state = "tonguespike"
 	force = 2
 	throwforce = 15 //15 + 2 (WEIGHT_CLASS_SMALL) * 4 (EMBEDDED_IMPACT_PAIN_MULTIPLIER) = i didnt do the math
@@ -457,13 +457,13 @@
 
 /obj/effect/proc_holder/spell/self/tongue_spike/chem
 	name = "Launch chem spike"
-	desc = "Shoot your tongue out in the direction you're facing, embedding it for a very small amount of damage. While the other person has the spike embedded, you can transfer your chemicals to them."
+	desc = "Выстрелите языком в направлении взгляда: он вонзится в цель, нанося совсем небольшой урон. Пока шип остаётся в теле цели, вы можете передавать ей свои реагенты."
 	action_icon_state = "spikechem"
 	spike_path = /obj/item/hardened_spike/chem
 
 /obj/item/hardened_spike/chem
 	name = "chem spike"
-	desc = "Hardened biomass, shaped into... something."
+	desc = "Затвердевшая биомасса, принявшая форму... чего-то."
 	icon_state = "tonguespikechem"
 	throwforce = 2 //2 + 2 (WEIGHT_CLASS_SMALL) * 0 (EMBEDDED_IMPACT_PAIN_MULTIPLIER) = i didnt do the math again but very low or smthin
 	embedding = list("embedded_pain_multiplier" = 0, "embed_chance" = 100, "embedded_fall_chance" = 0, "embedded_pain_chance" = 0, "embedded_ignore_throwspeed_threshold" = TRUE) //never hurts once it's in you
@@ -494,7 +494,7 @@
 	check_flags = AB_CHECK_CONSCIOUS
 	button_icon_state = "spikechemswap"
 	name = "Transfer Chemicals"
-	desc = "Send all of your reagents into whomever the chem spike is embedded in. One use."
+	desc = "Передайте все свои реагенты тому, в кого вонзился химический шип. Одно использование."
 	var/obj/item/hardened_spike/chem/spikey
 	var/datum/weakref/transfered
 

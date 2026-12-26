@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/asteroid/hivelord
 	name = "hivelord"
-	desc = "A truly alien creature, it is a mass of unknown organic material, constantly fluctuating. When attacking, pieces of it split off and attack in tandem with the original."
+	desc = "Поистине инопланетное существо, это масса неизвестного органического материала, постоянно колеблющегося. При атаке его части откалываются и атакуют в тандеме с оригиналом."
 	icon = 'icons/mob/lavaland/lavaland_monsters.dmi'
 	icon_state = "Hivelord"
 	icon_living = "Hivelord"
@@ -66,7 +66,7 @@
 //A fragile but rapidly produced creature
 /mob/living/simple_animal/hostile/asteroid/hivelordbrood
 	name = "hivelord brood"
-	desc = "A fragment of the original Hivelord, rallying behind its original. One isn't much of a threat, but..."
+	desc = "Частица хозяина улья, сражающаяся на стороне породившего её существа. Одна не представляет особой угрозы, но..."
 	icon = 'icons/mob/lavaland/lavaland_monsters.dmi'
 	icon_state = "Hivelordbrood"
 	icon_living = "Hivelordbrood"
@@ -116,7 +116,7 @@
 //Legion
 /mob/living/simple_animal/hostile/asteroid/hivelord/legion
 	name = "legion"
-	desc = "You can still see what was once a human under the shifting mass of corruption."
+	desc = "Под колышущейся массой скверны всё ещё виднеется то, что когда-то было человеком."
 	icon = 'icons/mob/lavaland/lavaland_monsters.dmi'
 	icon_state = "legion"
 	icon_living = "legion"
@@ -158,7 +158,7 @@
 
 /mob/living/simple_animal/hostile/asteroid/hivelord/legion/dwarf
 	name = "dwarf legion"
-	desc = "You can still see what was once a rather small human under the shifting mass of corruption."
+	desc = "Под колышущейся массой скверны всё ещё виднеется то, что когда-то было довольно маленьким человеком."
 	icon_state = "dwarf_legion"
 	icon_living = "dwarf_legion"
 	icon_aggro = "dwarf_legion"
@@ -172,7 +172,7 @@
 
 /mob/living/simple_animal/hostile/asteroid/hivelord/legion/beegion
 	name = "beegion"
-	desc = "You can still see what was once a human under the shifting mass of - oh my God, those are bees."
+	desc = "Вы все еще можете увидеть то, что когда-то было человеком, под движущейся массой… о боже, это пчелы."
 	brood_type = /mob/living/simple_animal/hostile/poison/bees/toxin
 
 /mob/living/simple_animal/hostile/asteroid/hivelord/legion/death(gibbed)
@@ -198,7 +198,7 @@
 //Legion skull
 /mob/living/simple_animal/hostile/asteroid/hivelordbrood/legion
 	name = "legion"
-	desc = "One of many."
+	desc = "Один из многих."
 	icon = 'icons/mob/lavaland/lavaland_monsters.dmi'
 	icon_state = "legion_head"
 	icon_living = "legion_head"
@@ -286,7 +286,7 @@
 //Legion that spawns Legions
 /mob/living/simple_animal/hostile/big_legion
 	name = "legion"
-	desc = "One of many."
+	desc = "Один из многих."
 	icon = 'icons/mob/lavaland/64x64megafauna.dmi'
 	icon_state = "legion"
 	icon_living = "legion"
@@ -501,7 +501,7 @@
 // Snow Legion
 /mob/living/simple_animal/hostile/asteroid/hivelord/legion/snow
 	name = "snow legion"
-	desc = "You can still see what was once a human under the shifting snowy mass, clearly decorated by a clown."
+	desc = "Под движущейся снежной массой, явно украшенной клоуном, до сих пор можно увидеть то, что когда-то было человеком."
 	icon = 'icons/mob/icemoon/icemoon_monsters.dmi'
 	icon_state = "snowlegion"
 	icon_living = "snowlegion"
@@ -517,7 +517,7 @@
 // Snow Legion skull
 /mob/living/simple_animal/hostile/asteroid/hivelordbrood/legion/snow
 	name = "snow legion"
-	desc = "One of many."
+	desc = "Один из многих."
 	icon = 'icons/mob/icemoon/icemoon_monsters.dmi'
 	icon_state = "snowlegion_head"
 	icon_living = "snowlegion_head"

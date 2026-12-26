@@ -1,6 +1,6 @@
 /obj/machinery/vending/inteq_vendomat
 	name = "\improper InteDrobe"
-	desc = "Spend your hard earned credits!"
+	desc = "Тратьте свои с трудом заработанные кредиты!"
 	icon = 'modular_bluemoon/krashly/icons/obj/structures.dmi'
 	icon_state = "intedrobe"
 	product_slogans = "Почти не пачкается кровью!;Потрать свои тяжело заработанные кредиты!;Новые поставки от наших клиентов!"

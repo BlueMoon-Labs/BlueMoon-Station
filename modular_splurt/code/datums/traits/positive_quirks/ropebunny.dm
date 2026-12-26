@@ -24,7 +24,7 @@
 
 /datum/action/ropebunny/conversion
 	name = "Convert Bondage"
-	desc = "Convert five cloth into bondage rope, or convert bondage ropes into bondage bolas."
+	desc = "Превратите пять единиц ткани в верёвку для связывания или верёвки для связывания в бондажные болы."
 	icon_icon = 'modular_splurt/icons/obj/clothing/masks.dmi'
 	button_icon_state = "ballgag"
 

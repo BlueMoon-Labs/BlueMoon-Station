@@ -12,7 +12,7 @@
 /obj/item/integrated_circuit/output/screen
 	name = "screen"
 	extended_desc = " use &lt;br&gt; to start a new line"
-	desc = "Takes any data type as an input, and displays it to the user upon examining."
+	desc = "Принимает данные любого типа и показывает их пользователю при осмотре."
 	icon_state = "screen"
 	inputs = list("displayed data" = IC_PINTYPE_STRING)
 	outputs = list()
@@ -76,7 +76,7 @@
 
 /obj/item/integrated_circuit/output/screen/large
 	name = "medium screen"
-	desc = "Takes string data type as an input and displays it to the user upon examining, and to all nearby beings in a small area when pulsed."
+	desc = "Принимает строку и показывает её пользователю при осмотре, а при подаче импульса — всем существам в небольшом радиусе."
 	icon_state = "screen_medium"
 	power_draw_per_use = 20
 
@@ -93,7 +93,7 @@
 
 /obj/item/integrated_circuit/output/screen/extralarge // the subtype is called "extralarge" because tg brought back medium screens and they named the subtype /screen/large
 	name = "large screen"
-	desc = "Takes string data type as an input and displays it to the user upon examining, and to all nearby beings when pulsed."
+	desc = "Принимает строку и показывает её пользователю при осмотре, а при подаче импульса — всем существам поблизости."
 	icon_state = "screen_large"
 	power_draw_per_use = 40
 	cooldown_per_use = 10
@@ -111,7 +111,7 @@
 
 /obj/item/integrated_circuit/output/light
 	name = "light"
-	desc = "A basic light which can be toggled on/off when pulsed."
+	desc = "Простой светильник, который включается и выключается при подаче импульса."
 	icon_state = "light"
 	complexity = 4
 	inputs = list()
@@ -147,7 +147,7 @@
 
 /obj/item/integrated_circuit/output/light/advanced
 	name = "advanced light"
-	desc = "A light that takes a hexadecimal color value and a brightness value, and can be toggled on/off by pulsing it."
+	desc = "Светильник, принимающий цвет в шестнадцатеричном виде и значение яркости. Включается и выключается при подаче импульса."
 	icon_state = "light_adv"
 	complexity = 8
 	inputs = list(
@@ -173,7 +173,7 @@
 
 /obj/item/integrated_circuit/output/sound
 	name = "speaker circuit"
-	desc = "A miniature speaker is attached to this component."
+	desc = "К этому компоненту прикреплен миниатюрный динамик."
 	icon_state = "speaker"
 	complexity = 8
 	cooldown_per_use = 4 SECONDS
@@ -214,7 +214,7 @@
 
 /obj/item/integrated_circuit/output/sound/beeper
 	name = "beeper circuit"
-	desc = "Takes a sound name as an input, and will play said sound when pulsed. This circuit has a variety of beeps, boops, and buzzes to choose from."
+	desc = "Принимает название звука и воспроизводит его при подаче импульса. На выбор доступны различные писки, гудки и жужжание."
 	sounds = list(
 		"beep"			= 'sound/machines/twobeep.ogg',
 		"chime"			= 'sound/machines/chime.ogg',
@@ -229,7 +229,7 @@
 
 /obj/item/integrated_circuit/output/sound/beepsky
 	name = "securitron sound circuit"
-	desc = "Takes a sound name as an input, and will play said sound when pulsed. This circuit is similar to those used in Securitrons."
+	desc = "Принимает название звука и воспроизводит его при подаче импульса. Подобные схемы используются в секьюритронах."
 	sounds = list(
 		"creep"			= 'sound/voice/beepsky/creep.ogg',
 		"criminal"		= 'sound/voice/beepsky/criminal.ogg',
@@ -244,7 +244,7 @@
 
 /obj/item/integrated_circuit/output/sound/medbot
 	name = "medbot sound circuit"
-	desc = "Takes a sound name as an input, and will play said sound when pulsed. This circuit is often found in medical robots."
+	desc = "Принимает название звука и воспроизводит его при подаче импульса. Часто встречается в медицинских роботах."
 	sounds = list(
 		"surgeon"		= 'sound/voice/medbot/surgeon.ogg',
 		"radar"			= 'sound/voice/medbot/radar.ogg',
@@ -266,7 +266,7 @@
 
 /obj/item/integrated_circuit/output/sound/vox
 	name = "Female ai vox sound circuit"
-	desc = "Takes a sound name as an input, and will play said sound when pulsed. This circuit is often found in AI announcement systems."
+	desc = "Принимает название звука и воспроизводит его при подаче импульса. Часто встречается в системах оповещения ИИ."
 	spawn_flags = IC_SPAWN_RESEARCH
 	var/voice_type = "Female"
 
@@ -277,19 +277,19 @@
 
 /obj/item/integrated_circuit/output/sound/vox/male
 	name = "Male ai vox sound circuit"
-	desc = "Takes a sound name as an input, and will play said sound when pulsed. This circuit is often found in AI announcement systems."
+	desc = "Принимает название звука и воспроизводит его при подаче импульса. Часто встречается в системах оповещения ИИ."
 	spawn_flags = IC_SPAWN_RESEARCH
 	voice_type = "Male"
 
 /obj/item/integrated_circuit/output/sound/vox/military
 	name = "Military ai vox sound circuit"
-	desc = "Takes a sound name as an input, and will play said sound when pulsed. This circuit is often found in AI announcement systems."
+	desc = "Принимает название звука и воспроизводит его при подаче импульса. Часто встречается в системах оповещения ИИ."
 	spawn_flags = IC_SPAWN_RESEARCH
 	voice_type = "Military"
 
 /obj/item/integrated_circuit/output/text_to_speech
 	name = "text-to-speech circuit"
-	desc = "Takes any string as an input and will make the device say the string when pulsed."
+	desc = "Принимает любую строку в качестве входных данных и заставляет устройство произносить эту строку при подаче импульса."
 	extended_desc = "This unit is more advanced than the plain speaker circuit, able to transpose any valid text to speech."
 	icon_state = "speaker"
 	cooldown_per_use = 10
@@ -313,7 +313,7 @@
 
 /obj/item/integrated_circuit/output/video_camera
 	name = "video camera circuit"
-	desc = "Takes a string as a name and a boolean to determine whether it is on, and uses this to be a camera linked to a list of networks you choose."
+	desc = "Камера, подключённая к выбранным вами сетям. Принимает строку с именем и логическое значение, определяющее, включена ли камера."
 	extended_desc = "The camera is linked to a list of camera networks of your choosing. Common choices are 'rd' for the research network, 'ss13' for the main station network (visible to AI), 'mine' for the mining network, and 'thunder' for the thunderdome network (viewable from bar)."
 	icon_state = "video_camera"
 	w_class = WEIGHT_CLASS_TINY
@@ -401,7 +401,7 @@
 
 /obj/item/integrated_circuit/output/led
 	name = "light-emitting diode"
-	desc = "RGB LED. Takes a boolean value in, and if the boolean value is 'true-equivalent', the LED will be marked as lit on examine."
+	desc = "RGB-светодиод. Принимает логическое значение, и если логическое значение является «истинно-эквивалентным», при проверке светодиод будет отмечен как горящий."
 	extended_desc = "TRUE-equivalent values are: Non-empty strings, non-zero numbers, and valid refs."
 	complexity = 0.1
 	icon_state = "led"
@@ -440,7 +440,7 @@
 
 /obj/item/integrated_circuit/output/diagnostic_hud
 	name = "AR interface"
-	desc = "Takes an icon name as an input, and will update the status hud when data is written to it."
+	desc = "Принимает имя значка в качестве входных данных и обновляет интерфейс состояния при записи в него данных."
 	extended_desc = "Takes an icon name as an input, and will update the status hud when data is written to it, this means it can change the icon and have the icon stay that way even if the circuit is removed. The acceptable inputs are 'alert', 'move', 'working', 'patrol', 'called', and 'heart'. Any input other than that will return the icon to its default state."
 	var/list/icons = list(
 		"alert" = "hudalert",
@@ -473,7 +473,7 @@
 
 /obj/item/integrated_circuit/output/neural_interface_log_write
 	name = "HUD interface write log"
-	desc = "A component responsible for outputting logs to the user's HUD interface (if available)"
+	desc = "Компонент, отвечающий за вывод логов в интерфейс HUD пользователя (при наличии)"
 	extended_desc = "The component is responsible for outputting logs to the user's HUD interface (if present). The interface target can be a reference to an entity with the interface, or a reference to the interface itself. The log type is sent as a key, from the available colored options: SYSTEM, WARNING, ERROR, INFO, DATA, SYNC, HEALTH, MODULE, ALERT, STATUS, DEBUG"
 	complexity = 1
 	size = 0.1
@@ -522,7 +522,7 @@
 
 /obj/item/integrated_circuit/output/neural_interface_data_write
 	name = "HUD interface write data"
-	desc = "A component responsible for displaying key and value information in the user's HUD interface (if present)."
+	desc = "Компонент, отвечающий за отображение информации о ключах и значениях в интерфейсе HUD пользователя (при его наличии)."
 	extended_desc = "A component responsible for displaying key and value information in the user's HUD interface (if present). The interface target can be either a reference to an entity with an interface or a reference to the interface itself. Unlike logs, when entering information for the same key, the information will be updated rather than appended."
 	complexity = 1
 	size = 0.1
@@ -573,7 +573,7 @@
 
 /obj/item/integrated_circuit/output/neural_interface_image_data_write
 	name = "HUD interface write image data"
-	desc = "A component responsible for displaying visual information with a caption on a target in the user's HUD interface (if present)."
+	desc = "Компонент, отвечающий за отображение визуальной информации с надписью о цели в интерфейсе HUD пользователя (при его наличии)."
 	extended_desc = "A component responsible for displaying visual information with a caption on a target in the user's HUD interface (if present). The interface target can be a reference to an entity with the interface, or a reference to the interface itself. The target for displaying visual information is a reference to an existing object in the world. A key is required to display specific information; if overlays with the same key are placed on two targets, the first will be removed and the second will be overlaid. An offset is required for the displayed text. Available overlays for output: target, circle, aiming, cross, warning, noise, scan, eye, target_conf, none"
 	complexity = 1
 	size = 0.1

@@ -1,6 +1,6 @@
 /obj/item/radio/intercom
 	name = "station intercom"
-	desc = "Talk through this."
+	desc = "Говорите через него."
 	icon_state = "intercom"
 	var/icon_off = "intercom-p"
 	plane = ABOVE_WALL_PLANE
@@ -23,7 +23,7 @@
 
 /obj/item/radio/intercom/command
 	name = "command intercom"
-	desc = "The command's special free-frequency intercom."
+	desc = "Специальный командный интерком на свободной частоте."
 	icon_state = "intercom_command"
 	icon_off = "intercom_command-p"
 	freerange = TRUE
@@ -31,14 +31,14 @@
 
 /obj/item/radio/intercom/prison
 	name = "receive-only intercom"
-	desc = "A station intercom. It looks like it has been modified to not broadcast."
+	desc = "Станционный интерком. Похоже, его модифицировали, отключив передачу."
 	icon_state = "intercom_prison"
 	icon_off = "intercom_prison-p"
 	prison_radio = TRUE
 
 /obj/item/radio/intercom/syndicate
 	name = "syndicate intercom"
-	desc = "Talk smack through this."
+	desc = "Поливайте всех грязью через него."
 	icon_state = "intercom_syndicate"
 	icon_off = "intercom_syndicate-p"
 	syndie = TRUE
@@ -47,7 +47,7 @@
 
 /obj/item/radio/intercom/inteq
 	name = "inteq intercom"
-	desc = "A hardened intercom tuned for InteQ frequencies."
+	desc = "Усиленный интерком, настроенный на частоты InteQ."
 	icon_state = "intercom_inteq"
 	icon_off = "intercom_inteq-p"
 
@@ -57,7 +57,7 @@
 
 /obj/item/radio/intercom/ratvar
 	name = "hierophant intercom"
-	desc = "A modified intercom that uses the Hierophant network instead of subspace tech. Can listen to and broadcast on any frequency."
+	desc = "Модифицированный интерком, использующий сеть Иерофанта вместо подпространственной технологии. Можно слушать и транслировать на любой частоте."
 	icon_state = "intercom_ratvar"
 	freerange = TRUE
 
@@ -208,7 +208,7 @@
 //Created through the autolathe or through deconstructing intercoms. Can be applied to wall to make a new intercom on it!
 /obj/item/wallframe/intercom
 	name = "intercom frame"
-	desc = "A ready-to-go intercom. Just slap it on a wall and screw it in!"
+	desc = "Готовый к установке интерком. Просто приложите его к стене и прикрутите!"
 	icon_state = "intercom"
 	result_path = /obj/item/radio/intercom/unscrewed
 	pixel_shift = 29

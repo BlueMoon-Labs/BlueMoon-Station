@@ -5121,7 +5121,7 @@
 /obj/machinery/disposal/bin,
 /obj/structure/disposalpipe/trunk,
 /obj/structure/sign/plaques/kiddie{
-	desc = "An embossed piece of paper from the University of Nanotrasen at Portpoint.";
+	desc = "Рельефный листок бумаги Университета НаноТрейзен в Портпойнте.";
 	name = "\improper 'Diploma' frame";
 	pixel_y = 32
 	},
@@ -7560,23 +7560,23 @@
 	},
 /obj/structure/closet/crate/internals,
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/flashlight,
@@ -8023,7 +8023,7 @@
 	dir = 1
 	},
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching the monastery.";
+	desc = "Используется для наблюдения за монастырем.";
 	name = "Monastery Monitor";
 	network = list("monastery");
 	pixel_y = 32
@@ -12832,7 +12832,7 @@
 "aGK" = (
 /obj/structure/table,
 /obj/item/reagent_containers/food/snacks/cookie{
-	desc = "It has a distinctly eldritch taste to it.";
+	desc = "У него отчётливо потусторонний вкус.";
 	name = "grandma's cookie"
 	},
 /obj/item/cigbutt,
@@ -25525,7 +25525,7 @@
 	dir = 1
 	},
 /obj/item/reagent_containers/food/drinks/britcup{
-	desc = "Kingston's personal cup."
+	desc = "Личная кружка Кингстона."
 	},
 /turf/open/floor/plasteel,
 /area/hallway/secondary/entry)
@@ -26101,7 +26101,7 @@
 "bnC" = (
 /obj/structure/table/reinforced,
 /obj/item/reagent_containers/food/drinks/britcup{
-	desc = "Kingston's personal cup."
+	desc = "Личная кружка Кингстона."
 	},
 /obj/effect/turf_decal/tile/blue,
 /obj/effect/turf_decal/tile/blue{
@@ -27870,7 +27870,7 @@
 /area/medical/chemistry)
 "brq" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -29022,7 +29022,7 @@
 /obj/item/storage/box/bodybags,
 /obj/item/pen,
 /obj/machinery/button/door{
-	desc = "A remote control switch for the genetics doors.";
+	desc = "Пульт дистанционного управления дверями отдела генетики.";
 	id = "GeneticsDoor";
 	name = "Genetics Exit Button";
 	normaldoorcontrol = 1;
@@ -31514,7 +31514,7 @@
 "bzB" = (
 /obj/effect/turf_decal/stripes/yellow/line,
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching the monastery.";
+	desc = "Используется для наблюдения за монастырем.";
 	dir = 8;
 	name = "Monastery Monitor";
 	network = list("monastery");
@@ -32368,7 +32368,7 @@
 	dir = 10
 	},
 /obj/machinery/button/door{
-	desc = "A switch that controls privacy shutters.";
+	desc = "Переключатель, который управляет жалюзи.";
 	id = "rdprivacy";
 	name = "Privacy Shutters";
 	pixel_x = 40;
@@ -36107,7 +36107,7 @@
 /area/science/mixing)
 "bIN" = (
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching the test chamber.";
+	desc = "Используется для наблюдения за испытательной камерой.";
 	dir = 4;
 	layer = 4;
 	name = "Test Chamber Telescreen";
@@ -41998,7 +41998,7 @@
 	dir = 8
 	},
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching the engine containment area.";
+	desc = "Используется для наблюдения за зоной сдерживания двигателя.";
 	dir = 4;
 	name = "Engine Monitor";
 	network = list("engine");
@@ -42061,7 +42061,7 @@
 "bWA" = (
 /obj/structure/filingcabinet,
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching the engine containment area.";
+	desc = "Используется для наблюдения за зоной сдерживания двигателя.";
 	dir = 4;
 	name = "Engine Monitor";
 	network = list("engine");
@@ -42285,7 +42285,7 @@
 	pixel_x = 25
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch for secure storage.";
+	desc = "Пульт дистанционного управления защищённым хранилищем.";
 	id = "ce_privacy";
 	name = "Privacy Shutters";
 	pixel_x = 24;
@@ -43660,7 +43660,7 @@
 	dir = 4
 	},
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching the turbine vent.";
+	desc = "Используется для наблюдения за вентиляционным отверстием турбины.";
 	dir = 4;
 	name = "turbine vent monitor";
 	network = list("turbine");
@@ -44806,7 +44806,7 @@
 /area/engineering/main)
 "ceU" = (
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching telecomms.";
+	desc = "Используется для наблюдения за телекоммуникационным отсеком.";
 	layer = 4;
 	name = "Telecomms Telescreen";
 	network = list("tcomms");
@@ -45767,11 +45767,11 @@
 /area/asteroid/nearstation/bomb_site)
 "cjw" = (
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'BOMB RANGE";
+	desc = "Предупреждающий знак с надписью «ПОЛИГОН ДЛЯ ИСПЫТАНИЯ БОМБ».";
 	name = "BOMB RANGE"
 	},
 /turf/closed/indestructible{
-	desc = "A wall impregnated with Fixium, able to withstand massive explosions with ease";
+	desc = "Стена, пропитанная Фиксиумом, способная легко выдержать мощные взрывы.";
 	icon_state = "riveted";
 	name = "hyper-reinforced wall"
 	},
@@ -46789,7 +46789,7 @@
 /area/asteroid/nearstation/bomb_site)
 "cnq" = (
 /turf/closed/indestructible{
-	desc = "A wall impregnated with Fixium, able to withstand massive explosions with ease";
+	desc = "Стена, пропитанная Фиксиумом, способная легко выдержать мощные взрывы.";
 	icon_state = "riveted";
 	name = "hyper-reinforced wall"
 	},
@@ -50774,7 +50774,7 @@
 /area/hallway/secondary/exit/departure_lounge)
 "dvv" = (
 /obj/machinery/button/door{
-	desc = "A remote control-switch for the engineering security doors.";
+	desc = "Пульт дистанционного управления защитными дверями инженерного отдела.";
 	id = "Engineering";
 	name = "Engineering Lockdown";
 	pixel_x = -24;
@@ -50782,7 +50782,7 @@
 	req_access_txt = "10"
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch for secure storage.";
+	desc = "Пульт дистанционного управления защищённым хранилищем.";
 	id = "Secure Storage";
 	name = "Engineering Secure Storage";
 	pixel_x = -24;
@@ -53664,7 +53664,7 @@
 "hvL" = (
 /obj/machinery/vending/sustenance{
 	contraband = list(/obj/item/kitchen/knife=6,/obj/item/reagent_containers/food/drinks/coffee=12);
-	desc = "A vending machine which vends food."
+	desc = "Торговый автомат по продаже еды."
 	},
 /turf/open/floor/plasteel/cafeteria,
 /area/service/cafeteria/lunchroom)
@@ -58762,7 +58762,7 @@
 "ous" = (
 /obj/effect/turf_decal/stripes/yellow/line,
 /obj/machinery/button/door{
-	desc = "A remote control-switch for secure storage.";
+	desc = "Пульт дистанционного управления защищённым хранилищем.";
 	id = "Secure Storage";
 	name = "Engineering Secure Storage";
 	pixel_y = -24;
@@ -60359,7 +60359,7 @@
 "quY" = (
 /obj/machinery/computer/secure_data,
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "innerbrig";
 	name = "Brig Interior Doors Control";
 	normaldoorcontrol = 1;
@@ -60368,7 +60368,7 @@
 	req_access_txt = "63"
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "outerbrig";
 	name = "Brig Exterior Doors Control";
 	normaldoorcontrol = 1;
@@ -61247,20 +61247,20 @@
 "rHc" = (
 /obj/structure/rack,
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	name = "security PDW";
 	pixel_x = -3;
 	pixel_y = 3;
 	spawnwithmagazine = 0
 	},
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	layer = 3.1;
 	name = "security PDW";
 	spawnwithmagazine = 0
 	},
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	layer = 3.2;
 	name = "security PDW";
 	pixel_x = 3;
@@ -62512,7 +62512,7 @@
 "tvj" = (
 /obj/structure/festivus{
 	anchored = 1;
-	desc = "A pole for dancing.";
+	desc = "Шест для танцев.";
 	name = "pole"
 	},
 /turf/open/floor/plasteel/dark,
@@ -63102,7 +63102,7 @@
 	dir = 8
 	},
 /obj/structure/sign/departments/custodian{
-	desc = "A sign labelling an area where the psychologist works.";
+	desc = "Табличка, обозначающая место, где работает психолог.";
 	icon_state = "psychology";
 	name = "\improper PSYCHOLOGY";
 	pixel_y = -32
@@ -64143,7 +64143,7 @@
 "vHL" = (
 /obj/structure/closet/secure_closet/hop,
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching the monastery.";
+	desc = "Используется для наблюдения за монастырем.";
 	name = "Monastery Monitor";
 	network = list("monastery");
 	pixel_y = 32
@@ -65663,7 +65663,7 @@
 /obj/effect/turf_decal/siding/wood,
 /obj/structure/table/wood,
 /obj/item/phone{
-	desc = "Supposedly a direct line to Nanotrasen Central Command. It's not even plugged in.";
+	desc = "Предположительно прямая линия связи с Центральным командованием NanoTrasen. Даже не подключена.";
 	pixel_x = -3;
 	pixel_y = 3
 	},

@@ -3,7 +3,7 @@
 	density = FALSE
 
 	name = "gas filter"
-	desc = "Very useful for filtering gasses."
+	desc = "Очень полезен для фильтрации газов."
 
 	can_unwrench = TRUE
 	var/transfer_rate = MAX_TRANSFER_RATE

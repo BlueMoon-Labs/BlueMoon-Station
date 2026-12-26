@@ -6,7 +6,7 @@
 
 /obj/item/organ/cyberimp/eyes/hud
 	name = "HUD implant"
-	desc = "These cybernetic eyes will display a HUD over everything you see. Maybe."
+	desc = "Эти кибернетические глаза будут отображать HUD поверх всего, что вы видите. Может быть."
 	icon_state = "eye_implant"
 	implant_overlay = "eye_implant_overlay"
 	actions_types = list(/datum/action/item_action/organ_action/toggle)
@@ -71,7 +71,7 @@
 
 /obj/item/organ/cyberimp/eyes/hud/medical
 	name = "Medical HUD implant"
-	desc = "These cybernetic eye implants will display a medical HUD over everything you see."
+	desc = "Эти кибернетические глазные имплантаты будут отображать медицинский HUD поверх всего, что вы видите."
 	HUD_type = DATA_HUD_MEDICAL_ADVANCED
 	monitors = list(
 		/datum/neural_monitor/health_scan,
@@ -81,17 +81,17 @@
 
 /obj/item/organ/cyberimp/eyes/hud/diagnostic
 	name = "Diagnostic HUD implant"
-	desc = "These cybernetic eye implants will display a diagnostic HUD over everything you see."
+	desc = "Эти кибернетические глазные имплантаты будут отображать диагностический HUD поверх всего, что вы видите."
 	HUD_type = DATA_HUD_DIAGNOSTIC_ADVANCED
 
 /obj/item/organ/cyberimp/eyes/hud/security
 	name = "Security HUD implant"
-	desc = "These cybernetic eye implants will display a security HUD over everything you see."
+	desc = "Эти кибернетические глазные имплантаты будут отображать HUD безопасности поверх всего, что вы видите."
 	HUD_type = DATA_HUD_SECURITY_ADVANCED
 
 /obj/item/organ/cyberimp/eyes/hud/security/syndicate
 	name = "Contraband Security HUD Implant"
-	desc = "A Cybersun Industries brand Security HUD Implant. These illicit cybernetic eye implants will display a security HUD over everything you see."
+	desc = "Имплантат Security HUD бренда Cybersun Industries. Эти незаконные кибернетические глазные имплантаты будут отображать HUD безопасности поверх всего, что вы видите."
 	syndicate_implant = TRUE
 
 /obj/item/organ/cyberimp/eyes/optical
@@ -100,7 +100,7 @@
 	// могла удалить оптику вместо того, чтобы просто выбросить её.
 	parent_type = /obj/item/organ/eyes/robotic
 	name = "Optical cybernetic implant"
-	desc = "A modular optical implant."
+	desc = "Модульный оптический имплантат."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "eye_implant"
 	zone = BODY_ZONE_PRECISE_EYES
@@ -155,11 +155,11 @@
 
 /obj/item/organ/cyberimp/eyes/optical/kiroshi
 	name = "\improper Kiroshi optics"
-	desc = "A high-precision optical implant that grants a sniper scope-like zoom for long-range targeting."
+	desc = "Высокоточный оптический имплантат с увеличением как у снайперского прицела для стрельбы на большие расстояния."
 	icon_state = "kirosi_seer"
 
 /obj/item/organ/cyberimp/eyes/optical/militech
 	name = "\improper Militech optical suite"
-	desc = "A high-precision optical implant with integrated flash protection and sniper scope-like zoom for long-range targeting."
+	desc = "Высокоточный оптический имплантат со встроенной защитой от вспышек и увеличением как у снайперского прицела для стрельбы на большие расстояния."
 	flash_protect = 3
 	icon_state = "kirosi_basilisk"

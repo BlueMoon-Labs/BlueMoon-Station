@@ -1,6 +1,6 @@
 /obj/structure/fireaxecabinet
 	name = "fire axe cabinet"
-	desc = "There is a small label that reads \"For Emergency use only\" along with details for safe use of the axe. As if."
+	desc = "На небольшой этикетке написано \"Только для экстренного использования\" и приведены правила безопасного обращения с топором. Будто кто-то их соблюдает."
 	icon = 'icons/obj/wallmounts.dmi'
 	icon_state = "fireaxe"
 	plane = ABOVE_WALL_PLANE
@@ -198,7 +198,7 @@
 
 /obj/structure/closet/secure_closet/ds2atmos
 	name = "energy axe cabinet"
-	desc = "A cabinet storing an energy fire axe along with basic firefighting tools."
+	desc = "Шкаф, в котором хранится энергетический пожарный топор и основные инструменты пожаротушения."
 	icon = 'icons/obj/closet.dmi'
 	icon_state = "riot"
 	req_access = list(ACCESS_SYNDICATE)

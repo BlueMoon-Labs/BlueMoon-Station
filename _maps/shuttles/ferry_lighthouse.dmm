@@ -237,7 +237,7 @@
 /area/shuttle/transport)
 "bd" = (
 /obj/item/kirbyplants/dead{
-	desc = "It doesn't look very healthy...";
+	desc = "Выглядит не очень здоровым...";
 	name = "potted plant"
 	},
 /turf/open/floor/wood,

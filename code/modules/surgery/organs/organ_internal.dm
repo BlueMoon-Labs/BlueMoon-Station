@@ -427,7 +427,7 @@
 
 /obj/item/organ/random
 	name = "Illegal organ"
-	desc = "Something hecked up"
+	desc = "Что-то испортилось"
 
 /obj/item/organ/random/Initialize(mapload)
 	. = ..()

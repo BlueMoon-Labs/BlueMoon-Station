@@ -1,6 +1,6 @@
 /obj/item/cyborg_inducer //Слишком много проков не будут совпадать с родительскими проками
 	name = "inducer"
-	desc = "A tool for inductively charging internal power cells."
+	desc = "Инструмент для индуктивной зарядки внутренних аккумуляторов."
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "inducer-engi"
 	item_state = "inducer-engi"

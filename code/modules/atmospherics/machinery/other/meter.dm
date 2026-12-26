@@ -1,6 +1,6 @@
 /obj/machinery/meter
 	name = "gas flow meter"
-	desc = "It measures something."
+	desc = "Что-то измеряет."
 	icon = 'icons/obj/atmospherics/pipes/meter.dmi'
 	icon_state = "meterX"
 	layer = GAS_PUMP_LAYER

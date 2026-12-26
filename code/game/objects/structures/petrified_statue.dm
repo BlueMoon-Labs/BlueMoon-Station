@@ -1,6 +1,6 @@
 /obj/structure/statue/petrified
 	name = "statue"
-	desc = "An incredibly lifelike marble carving."
+	desc = "Невероятно реалистичная резьба по мрамору."
 	icon_state = "human_male"
 	density = TRUE
 	anchored = TRUE
@@ -101,5 +101,5 @@
 	var/obj/structure/statue/petrified/S = new (loc, src, statue_timer)
 	S.name = "statue of a corgi"
 	S.icon_state = "corgi"
-	S.desc = "If it takes forever, I will wait for you..."
+	S.desc = "Если это займет вечность, я буду ждать тебя..."
 	return TRUE

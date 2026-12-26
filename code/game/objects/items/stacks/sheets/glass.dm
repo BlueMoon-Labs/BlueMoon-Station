@@ -32,7 +32,7 @@ GLOBAL_LIST_INIT(glass_recipes, list ( \
 
 /obj/item/stack/sheet/glass
 	name = "glass"
-	desc = "HOLY SHEET! That is a lot of glass."
+	desc = "ЁЛКИ-ЛИСТЫ! Сколько стекла."
 	singular_name = "glass sheet"
 	icon_state = "sheet-glass"
 	item_state = "sheet-glass"
@@ -108,7 +108,7 @@ GLOBAL_LIST_INIT(pglass_recipes, list ( \
 
 /obj/item/stack/sheet/plasmaglass
 	name = "plasma glass"
-	desc = "A glass sheet made out of a plasma-silicate alloy. It looks extremely tough and heavily fire resistant."
+	desc = "Лист стекла, изготовленный из плазмосиликатного сплава. Он выглядит чрезвычайно прочным и огнестойким."
 	singular_name = "plasma glass sheet"
 	icon_state = "sheet-pglass"
 	item_state = "sheet-pglass"
@@ -163,7 +163,7 @@ GLOBAL_LIST_INIT(reinforced_glass_recipes, list ( \
 
 /obj/item/stack/sheet/rglass
 	name = "reinforced glass"
-	desc = "Glass which seems to have rods or something stuck in them."
+	desc = "Стекло, в котором, кажется, застряли стержни или что-то еще."
 	singular_name = "reinforced glass sheet"
 	icon_state = "sheet-rglass"
 	item_state = "sheet-rglass"
@@ -221,7 +221,7 @@ GLOBAL_LIST_INIT(prglass_recipes, list ( \
 
 /obj/item/stack/sheet/plasmarglass
 	name = "reinforced plasma glass"
-	desc = "A glass sheet made out of a plasma-silicate alloy and a rod matrix. It looks hopelessly tough and nearly fire-proof!"
+	desc = "Лист стекла из плазмосиликатного сплава с решёткой из стержней. Выглядит непробиваемым и почти огнеупорным!"
 	singular_name = "reinforced plasma glass sheet"
 	icon_state = "sheet-prglass"
 	item_state = "sheet-prglass"
@@ -249,7 +249,7 @@ GLOBAL_LIST_INIT(titaniumglass_recipes, list(
 
 /obj/item/stack/sheet/titaniumglass
 	name = "titanium glass"
-	desc = "A glass sheet made out of a titanium-silicate alloy."
+	desc = "Лист стекла из титан-силикатного сплава."
 	singular_name = "titanium glass sheet"
 	icon_state = "sheet-titaniumglass"
 	item_state = "sheet-titaniumglass"
@@ -274,7 +274,7 @@ GLOBAL_LIST_INIT(plastitaniumglass_recipes, list(
 
 /obj/item/stack/sheet/plastitaniumglass
 	name = "plastitanium glass"
-	desc = "A glass sheet made out of a plasma-titanium-silicate alloy."
+	desc = "Лист стекла, изготовленный из плазменно-титан-силикатного сплава."
 	singular_name = "plastitanium glass sheet"
 	icon_state = "sheet-plastitaniumglass"
 	item_state = "sheet-plastitaniumglass"
@@ -298,7 +298,7 @@ GLOBAL_LIST_INIT(plastitaniumglass_recipes, list(
 
 /obj/item/shard
 	name = "shard"
-	desc = "A nasty looking shard of glass."
+	desc = "Ужасный на вид осколок стекла."
 	icon = 'icons/obj/shards.dmi'
 	icon_state = "large"
 	w_class = WEIGHT_CLASS_TINY
@@ -322,7 +322,7 @@ GLOBAL_LIST_INIT(plastitaniumglass_recipes, list(
 
 /obj/item/shard/plasma
 	name = "purple shard"
-	desc = "A nasty looking shard of plasma glass."
+	desc = "Ужасно выглядящий осколок плазменного стекла."
 	force = 6
 	throwforce = 11
 	icon_state = "plasmalarge"
@@ -335,7 +335,7 @@ GLOBAL_LIST_INIT(plastitaniumglass_recipes, list(
 
 /obj/item/shard/titanium
 	name = "bright shard"
-	desc = "A nasty looking shard of titanium infused glass."
+	desc = "Угрожающий на вид осколок стекла с добавлением титана."
 	throwforce = 12
 	icon_state = "titaniumlarge"
 	item_state = "shard-titanium"
@@ -347,7 +347,7 @@ GLOBAL_LIST_INIT(plastitaniumglass_recipes, list(
 
 /obj/item/shard/plastitanium
 	name = "dark shard"
-	desc = "A nasty looking shard of titanium infused plasma glass."
+	desc = "Угрожающий на вид осколок плазменного стекла с добавлением титана."
 	force = 7
 	throwforce = 12
 	icon_state = "plastitaniumlarge"
@@ -447,7 +447,7 @@ GLOBAL_LIST_INIT(plastitaniumglass_recipes, list(
 
 /obj/item/shard/plasma
 	name = "purple shard"
-	desc = "A nasty looking shard of plasma glass."
+	desc = "Ужасно выглядящий осколок плазменного стекла."
 	force = 6
 	throwforce = 11
 	icon_state = "plasmalarge"
@@ -457,7 +457,7 @@ GLOBAL_LIST_INIT(plastitaniumglass_recipes, list(
 
 /obj/item/shard/plasma/alien
 	name = "alien shard"
-	desc = "A nasty looking shard of advanced alloy glass."
+	desc = "Ужасно выглядящий осколок современного легированного стекла."
 
 //Made ashtrays craftable. - Gardelin0
 

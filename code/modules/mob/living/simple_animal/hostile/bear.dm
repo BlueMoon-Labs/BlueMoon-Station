@@ -1,7 +1,7 @@
 //Space bears!
 /mob/living/simple_animal/hostile/bear
 	name = "space bear"
-	desc = "You don't need to be faster than a space bear, you just need to outrun your crewmates."
+	desc = "Вам не нужно быть быстрее космического медведя, вам просто нужно обогнать своих товарищей по команде."
 	icon_state = "bear"
 	icon_living = "bear"
 	icon_dead = "bear_dead"
@@ -53,19 +53,19 @@
 /mob/living/simple_animal/hostile/bear/Hudson
 	name = "Hudson"
 	gender = MALE
-	desc = "Feared outlaw, this guy is one bad news bear." //I'm sorry...
+	desc = "Грозный преступник. С этим медведем шутки плохи." //I'm sorry...
 
 /mob/living/simple_animal/hostile/bear/snow
 	name = "space polar bear"
 	icon_state = "snowbear"
 	icon_living = "snowbear"
 	icon_dead = "snowbear_dead"
-	desc = "It's a polar bear, in space, but not actually in space."
+	desc = "Это белый медведь в космосе, но не в космосе."
 	weather_immunities = list(TRAIT_SNOWSTORM_IMMUNE)
 
 /mob/living/simple_animal/hostile/bear/russian
 	name = "combat bear"
-	desc = "A ferocious brown bear decked out in armor plating, a red star with yellow outlining details the shoulder plating."
+	desc = "Свирепый бурый медведь, закованный в броню. Его наплечник украшает красная звезда с жёлтым контуром."
 	icon_state = "combatbear"
 	icon_living = "combatbear"
 	icon_dead = "combatbear_dead"
@@ -86,8 +86,8 @@
 
 /obj/item/bear_armor
 	name = "pile of bear armor"
-	desc = "A scattered pile of various shaped armor pieces fitted for a bear, some duct tape, and a nail filer. Crude instructions \
-		are written on the back of one of the plates in russian. This seems like an awful idea."
+	desc = "Куча бронепластин разной формы, подогнанных под медведя, немного клейкой ленты и пилочка для ногтей. Кое-как составленная инструкция \
+		написана по-русски на обратной стороне одной из пластин. Затея кажется ужасной."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "bear_armor_upgrade"
 
@@ -114,7 +114,7 @@
 	icon_state = "butterbear"
 	icon_living = "butterbear"
 	icon_dead = "butterbear_dead"
-	desc = "I can't believe its not a bear!"
+	desc = "Не могу поверить, что это не медведь!"
 	faction = list("neutral", "russian")
 	obj_damage = 11
 	melee_damage_lower = 1

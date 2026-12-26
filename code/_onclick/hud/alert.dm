@@ -111,7 +111,7 @@
 	icon = 'icons/mob/screen_alert.dmi'
 	icon_state = "default"
 	name = "Alert"
-	desc = "Something seems to have gone wrong with this alert, so report this bug please"
+	desc = "Кажется, с этим оповещением что-то не так. Пожалуйста, сообщите об ошибке."
 	mouse_opacity = MOUSE_OPACITY_ICON
 	/// do we glow to represent we do stuff when clicked
 	var/clickable_glow = FALSE
@@ -177,62 +177,62 @@
 //Gas alerts
 /atom/movable/screen/alert/not_enough_oxy
 	name = "Choking (No O2)"
-	desc = "You're not getting enough oxygen. Find some good air before you pass out! The box in your backpack has an oxygen tank and breath mask in it."
+	desc = "Вам не хватает кислорода. Найдите пригодный для дыхания воздух, пока не потеряли сознание! В коробке в вашем рюкзаке есть кислородный баллон и дыхательная маска."
 	icon_state = "not_enough_oxy"
 
 /atom/movable/screen/alert/too_much_oxy
 	name = "Choking (O2)"
-	desc = "There's too much oxygen in the air, and you're breathing it in! Find some good air before you pass out!"
+	desc = "Вы вдыхаете воздух с избытком кислорода! Найдите пригодный для дыхания воздух, пока не потеряли сознание!"
 	icon_state = "too_much_oxy"
 
 /atom/movable/screen/alert/not_enough_nitro
 	name = "Choking (No N2)"
-	desc = "You're not getting enough nitrogen. Find some good air before you pass out!"
+	desc = "Вам не хватает азота. Найдите пригодный для дыхания воздух, пока не потеряли сознание!"
 	icon_state = "not_enough_nitro"
 
 /atom/movable/screen/alert/too_much_nitro
 	name = "Choking (N2)"
-	desc = "There's too much nitrogen in the air, and you're breathing it in! Find some good air before you pass out!"
+	desc = "Вы вдыхаете воздух с избытком азота! Найдите пригодный для дыхания воздух, пока не потеряли сознание!"
 	icon_state = "too_much_nitro"
 
 /atom/movable/screen/alert/not_enough_co2
 	name = "Choking (No CO2)"
-	desc = "You're not getting enough carbon dioxide. Find some good air before you pass out!"
+	desc = "Вам не хватает углекислого газа. Найдите пригодный для дыхания воздух, пока не потеряли сознание!"
 	icon_state = "not_enough_co2"
 
 /atom/movable/screen/alert/too_much_co2
 	name = "Choking (CO2)"
-	desc = "There's too much carbon dioxide in the air, and you're breathing it in! Find some good air before you pass out!"
+	desc = "Вы вдыхаете воздух с избытком углекислого газа! Найдите пригодный для дыхания воздух, пока не потеряли сознание!"
 	icon_state = "too_much_co2"
 
 /atom/movable/screen/alert/not_enough_tox
 	name = "Choking (No Plasma)"
-	desc = "You're not getting enough plasma. Find some good air before you pass out!"
+	desc = "Вам не хватает плазмы. Найдите пригодный для дыхания воздух, пока не потеряли сознание!"
 	icon_state = "not_enough_tox"
 
 /atom/movable/screen/alert/too_much_tox
 	name = "Choking (Plasma)"
-	desc = "There's highly flammable, toxic plasma in the air and you're breathing it in. Find some fresh air. The box in your backpack has an oxygen tank and gas mask in it."
+	desc = "В воздухе содержится легковоспламеняющаяся токсичная плазма, и вы вдыхаете ее. Подышите свежим воздухом. В коробке в вашем рюкзаке есть кислородный баллон и противогаз."
 	icon_state = "too_much_tox"
 
 /atom/movable/screen/alert/not_enough_ch4
 	name = "Choking (No CH4)"
-	desc = "You're not getting enough methane. Find some good air before you pass out!"
+	desc = "Вам не хватает метана. Найдите пригодный для дыхания воздух, пока не потеряли сознание!"
 	icon_state = "not_enough_ch4"
 
 /atom/movable/screen/alert/too_much_ch4
 	name = "Choking (CH4)"
-	desc = "There's too much methane in the air, and you're breathing it in! Find some good air before you pass out!"
+	desc = "Вы вдыхаете воздух с избытком метана! Найдите пригодный для дыхания воздух, пока не потеряли сознание!"
 	icon_state = "too_much_ch4"
 
 /atom/movable/screen/alert/not_enough_ch3br
 	name = "Choking (No CH3Br)"
-	desc = "You're not getting enough methyl bromide. Find some good air before you pass out!"
+	desc = "Вам не хватает бромистого метила. Найдите пригодный для дыхания воздух, пока не потеряли сознание!"
 	icon_state = "not_enough_tox"
 
 /atom/movable/screen/alert/too_much_ch3br
 	name = "Choking (CH3Br)"
-	desc = "There's highly toxic methyl bromide in the air and you're breathing it in. Find some fresh air. The box in your backpack has an oxygen tank and gas mask in it."
+	desc = "В воздухе содержится высокотоксичный бромистый метил, и вы вдыхаете его. Найдите свежий воздух. В коробке в вашем рюкзаке есть кислородный баллон и противогаз."
 	icon_state = "too_much_tox"
 
 //End gas alerts
@@ -268,69 +268,69 @@
 
 /atom/movable/screen/alert/gross
 	name = "Grossed out."
-	desc = "That was kind of gross..."
+	desc = "Это было как-то мерзко..."
 	icon_state = "gross"
 
 /atom/movable/screen/alert/verygross
 	name = "Very grossed out."
-	desc = "You're not feeling very well..."
+	desc = "Вас мутит..."
 	icon_state = "gross2"
 
 /atom/movable/screen/alert/disgusted
 	name = "DISGUSTED"
-	desc = "ABSOLUTELY DISGUSTIN'"
+	desc = "АБСОЛЮТНО ОТВРАТИТЕЛЬНО"
 	icon_state = "gross3"
 
 /atom/movable/screen/alert/hot
 	name = "Too Hot"
-	desc = "The air around you is pretty toasty! Consider putting on some insulating clothing, or moving to a cooler area."
+	desc = "Воздух вокруг вас очень горячий! Наденьте теплоизолирующую одежду или перейдите в более прохладное место."
 	icon_state = "hot"
 
 /atom/movable/screen/alert/cold
 	name = "Too Cold"
-	desc = "The air around you is pretty cold! Consider wearing a coat, or moving to a warmer area."
+	desc = "Воздух вокруг вас очень холодный! Наденьте пальто или перейдите в более тёплое место."
 	icon_state = "cold"
 
 /atom/movable/screen/alert/sweat
 	name = "Sweating"
-	desc = "You're sweating! Get somewhere cooler and take off any insulating clothing like a fire suit."
+	desc = "Вы потеете! Найдите место попрохладнее и снимите теплоизолирующую одежду, например пожарный костюм."
 	icon_state = "sweat"
 // BLUEMOON ADD START - особое описание для оповещения синтетикам о перегреве
 /atom/movable/screen/alert/sweat_robotic
 	name = "High Internal Temperature"
-	desc = "Your internal systems alert you about overheat. The temperature may damage your hull. Use a portable cooling unit or find an atmosphere \
-	with comfortable settings."
+	desc = "Внутренние системы предупреждают о перегреве. Высокая температура может повредить корпус. Используйте портативный охладитель или найдите помещение \
+	с подходящей температурой воздуха."
 	icon_state = "sweat" //TODO: отдельный спрайт
 // BLUEMOON ADD END
 /atom/movable/screen/alert/shiver
 	name = "Shivering"
-	desc = "You're shivering! Get somewhere warmer and take off any insulating clothing like a space suit."
+	desc = "Вы дрожите! Найдите место потеплее и снимите теплоизолирующую одежду, например скафандр."
 	icon_state = "shiver" // BLUEMOON ADD - отсутствовала иконка
 
 /atom/movable/screen/alert/lowpressure
 	name = "Low Pressure"
-	desc = "The air around you is hazardously thin. A space suit would protect you."
+	desc = "Воздух вокруг вас опасно разрежен. Космический скафандр защитит вас."
 	icon_state = "lowpressure"
 
 /atom/movable/screen/alert/highpressure
 	name = "High Pressure"
-	desc = "The air around you is hazardously thick. A fire suit would protect you."
+	desc = "Воздух вокруг вас опасно плотный. Пожарный костюм защитит вас."
 	icon_state = "highpressure"
 
 /atom/movable/screen/alert/blind
 	name = "Blind"
-	desc = "You can't see! This may be caused by a genetic defect, eye trauma, being unconscious, \
-or something covering your eyes."
+	desc = "Вы не можете видеть! Это может быть вызвано генетическим дефектом, травмой глаза, потерей сознания, \
+или чем-то, закрывающим глаза."
 	icon_state = "blind"
 
 /atom/movable/screen/alert/high
 	name = "High"
-	desc = "Whoa man, you're tripping balls! Careful you don't get addicted... if you aren't already."
+	desc = "Ого, вас не на шутку накрыло! Осторожнее с зависимостью... если вы ещё её не заработали."
 	icon_state = "high"
 
 /atom/movable/screen/alert/mind_control
 	name = "Mind Control"
-	desc = "Your mind has been hijacked! Click to view the mind control command."
+	desc = "Ваш разум был захвачен! Нажмите, чтобы просмотреть команду контроля над разумом."
 	icon_state = "mind_control"
 	clickable_glow = TRUE
 	var/command
@@ -343,19 +343,19 @@ or something covering your eyes."
 
 /atom/movable/screen/alert/hypnosis
 	name = "Hypnosis"
-	desc = "Something's hypnotizing you, but you're not really sure about what."
+	desc = "Что-то вас гипнотизирует, но вы не совсем уверены в том, что именно."
 	icon_state = "hypnosis"
 	var/phrase
 
 /atom/movable/screen/alert/drunk //Not implemented
 	name = "Drunk"
-	desc = "All that alcohol you've been drinking is impairing your speech, motor skills, and mental cognition. Make sure to act like it."
+	desc = "Выпитый алкоголь ухудшает вашу речь, координацию и способность ясно мыслить. Не забывайте отыгрывать опьянение."
 	icon_state = "drunk"
 
 /atom/movable/screen/alert/embeddedobject
 	name = "Embedded Object"
-	desc = "Something got lodged into your flesh and is causing major bleeding. It might fall out with time, but surgery is the safest way. \
-If you're feeling frisky, examine yourself and click the underlined item to pull the object out."
+	desc = "В вашей плоти застрял предмет, вызывающий сильное кровотечение. Со временем он может выпасть, но безопаснее обратиться к хирургу. \
+Если готовы рискнуть, осмотрите себя и нажмите на подчёркнутое название предмета, чтобы вытащить его."
 	icon_state = "embeddedobject"
 	clickable_glow = TRUE
 
@@ -376,28 +376,28 @@ If you're feeling frisky, examine yourself and click the underlined item to pull
 
 /atom/movable/screen/alert/weightless
 	name = "Weightless"
-	desc = "Gravity has ceased affecting you, and you're floating around aimlessly. You'll need something large and heavy, like a \
-wall or lattice, to push yourself off if you want to move. A jetpack would enable free range of motion. A pair of \
-magboots would let you walk around normally on the floor. Barring those, you can throw things, use a fire extinguisher, \
-or shoot a gun to move around via Newton's 3rd Law of Motion."
+	desc = "Вы в невесомости и свободно дрейфуете. Чтобы двигаться, оттолкнитесь от чего-нибудь большого и неподвижного, например \
+стены или решётки. Реактивный ранец обеспечит свободу передвижения, а магнитные ботинки \
+позволят ходить по полу. Кроме того, можно бросать предметы, использовать огнетушитель \
+или стрелять из оружия, двигаясь за счёт отдачи по третьему закону Ньютона."
 	icon_state = "template"
 	overlay_state = "weightless"
 
 /atom/movable/screen/alert/highgravity
 	name = "High Gravity"
-	desc = "You're getting crushed by high gravity, picking up items and movement will be slowed."
+	desc = "Повышенная гравитация прижимает вас к полу: вы медленнее двигаетесь и подбираете предметы."
 	icon_state = "template"
 	overlay_state = "paralysis"
 
 /atom/movable/screen/alert/veryhighgravity
 	name = "Crushing Gravity"
-	desc = "You're getting crushed by high gravity, picking up items and movement will be slowed. You'll also accumulate brute damage!"
+	desc = "Чрезмерная гравитация прижимает вас к полу: вы медленнее двигаетесь и подбираете предметы. Кроме того, вы постоянно получаете физический урон!"
 	icon_state = "template"
 	overlay_state = "paralysis"
 
 /atom/movable/screen/alert/fire
 	name = "On Fire"
-	desc = "You're on fire. Stop, drop and roll to put the fire out or move to a vacuum area."
+	desc = "Вы горите! Остановитесь, лягте и катайтесь по полу, чтобы сбить пламя, или выйдите в вакуум."
 	icon_state = "fire"
 	clickable_glow = TRUE
 
@@ -453,7 +453,7 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
  */
 /atom/movable/screen/alert/give/proc/setup(mob/living/carbon/taker, mob/living/carbon/offerer, obj/item/receiving)
 	name = "[offerer] is offering [receiving]"
-	desc = "[offerer] is offering [receiving]. Click this alert to take it."
+	desc = "[offerer] предлагает [receiving]. Нажмите на это оповещение, чтобы взять предмет."
 	icon_state = "template"
 	cut_overlays()
 	add_overlay(receiving)
@@ -506,7 +506,7 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 /atom/movable/screen/alert/give/highfive/setup(mob/living/carbon/taker, mob/living/carbon/offerer, obj/item/receiving)
 	. = ..()
 	name = "[offerer] is offering a high-five!"
-	desc = "[offerer] is offering a high-five! Click this alert to slap it."
+	desc = "[offerer] предлагает дать пять! Нажмите на это оповещение, чтобы ответить."
 	RegisterSignal(offerer, COMSIG_PARENT_EXAMINE_MORE, PROC_REF(check_fake_out))
 
 /atom/movable/screen/alert/give/highfive/Destroy()
@@ -565,26 +565,26 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 /atom/movable/screen/alert/give/secret_handshake/setup(mob/living/carbon/taker, mob/living/carbon/offerer, obj/item/receiving)
 	. = ..()
 	name = "[offerer] is offering a Handshake"
-	desc = "[offerer] wants to teach you the Secret Handshake for their Family and induct you! Click on this alert to accept."
+	desc = "[offerer] хочет научить вас тайному рукопожатию своей семьи и принять вас в её ряды! Нажмите на это оповещение, чтобы согласиться."
 
 //ALIENS
 
 /atom/movable/screen/alert/alien_tox
 	name = "Plasma"
-	desc = "There's flammable plasma in the air. If it lights up, you'll be toast."
+	desc = "В воздухе горючая плазма. Если она загорится, вы поджаритесь."
 	icon_state = "alien_tox"
 	alerttooltipstyle = "alien"
 
 /atom/movable/screen/alert/alien_fire
 // This alert is temporarily gonna be thrown for all hot air but one day it will be used for literally being on fire
 	name = "Too Hot"
-	desc = "It's too hot! Flee to space or at least away from the flames. Standing on weeds will heal you."
+	desc = "Слишком жарко! Бегите в космос или хотя бы подальше от пламени. На инопланетных сорняках вы будете восстанавливаться."
 	icon_state = "alien_fire"
 	alerttooltipstyle = "alien"
 
 /atom/movable/screen/alert/alien_vulnerable
 	name = "Severed Matriarchy"
-	desc = "Your queen has been killed, you will suffer movement penalties and loss of hivemind. A new queen cannot be made until you recover."
+	desc = "Ваша королева погибла. Вы медленнее двигаетесь и лишены связи с разумом улья. Новую королеву нельзя создать, пока вы не оправитесь от её гибели."
 	icon_state = "alien_noqueen"
 	alerttooltipstyle = "alien"
 
@@ -592,7 +592,7 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 
 /atom/movable/screen/alert/nofactory
 	name = "No Factory"
-	desc = "You have no factory, and are slowly dying!"
+	desc = "У вас нет фабрики, и вы медленно погибаете!"
 	icon_state = "blobbernaut_nofactory"
 	alerttooltipstyle = "blob"
 
@@ -600,7 +600,7 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 
 /atom/movable/screen/alert/bloodsense
 	name = "Blood Sense"
-	desc = "Allows you to sense blood that is manipulated by dark magicks."
+	desc = "Позволяет вам чувствовать кровь, которой манипулирует темная магия."
 	icon_state = "cult_sense"
 	alerttooltipstyle = "cult"
 	var/static/image/narnar
@@ -712,12 +712,12 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 
 /atom/movable/screen/alert/clockwork/infodump
 	name = "Global Records"
-	desc = "You shouldn't be seeing this description, because it should be dynamically generated."
+	desc = "Вы не должны видеть это описание, поскольку оно должно генерироваться динамически."
 	icon_state = "clockinfo"
 
 /atom/movable/screen/alert/clockwork/infodump/MouseEntered(location,control,params)
 	if(GLOB.ratvar_awakens)
-		desc = "<font size=3><b>CHETR<br>NYY<br>HAGEHUGF-NAQ-UBABE<br>RATVAR.</b></font>"
+		desc = "<font size=3><b>ИЗГОНИ<br>ВСЮ<br>ЛОЖЬ И ЧТИ<br>РАТВАРА.</b></font>"
 	else
 		var/servants = 0
 		var/list/textlist = list()
@@ -749,19 +749,19 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 
 /atom/movable/screen/alert/cancharge
 	name = "Charge Ready"
-	desc = "You are ready to charge at a location!"
+	desc = "Вы готовы совершить рывок к цели!"
 	icon_state = "guardian_charge"
 	alerttooltipstyle = "parasite"
 
 /atom/movable/screen/alert/canstealth
 	name = "Stealth Ready"
-	desc = "You are ready to enter stealth!"
+	desc = "Вы готовы войти в режим скрытности!"
 	icon_state = "guardian_canstealth"
 	alerttooltipstyle = "parasite"
 
 /atom/movable/screen/alert/instealth
 	name = "In Stealth"
-	desc = "You are in stealth and your next attack will do bonus damage!"
+	desc = "Вы находитесь в скрытности, и ваша следующая атака нанесет дополнительный урон!"
 	icon_state = "guardian_instealth"
 	alerttooltipstyle = "parasite"
 
@@ -769,54 +769,54 @@ or shoot a gun to move around via Newton's 3rd Law of Motion."
 
 /atom/movable/screen/alert/nocell
 	name = "Missing Power Cell"
-	desc = "Unit has no power cell. No modules available until a power cell is reinstalled. Robotics may provide assistance."
+	desc = "У вас нет аккумулятора. Модули недоступны, пока его не установят. Обратитесь за помощью к робототехнику."
 	icon_state = "nocell"
 
 /atom/movable/screen/alert/emptycell
 	name = "Out of Power"
-	desc = "Unit's power cell has no charge remaining. No modules available until power cell is recharged. \
-Recharging stations are available in robotics, the dormitory bathrooms, and the AI satellite."
+	desc = "Ваш аккумулятор полностью разряжен. Модули недоступны до его подзарядки. \
+Зарядные станции есть в робототехнике, в санузлах жилого отсека и на спутнике ИИ."
 	icon_state = "emptycell"
 
 /atom/movable/screen/alert/lowcell
 	name = "Low Charge"
-	desc = "Unit's power cell is running low. Recharging stations are available in robotics, the dormitory bathrooms, and the AI satellite."
+	desc = "Заряд вашего аккумулятора на исходе. Зарядные станции есть в робототехнике, в санузлах жилого отсека и на спутнике ИИ."
 	icon_state = "lowcell"
 
 /atom/movable/screen/alert/etherealcharge
 	name = "Low Blood Charge"
-	desc = "Your blood's electric charge is running low, find a source of charge for your blood. Use a recharging station found in robotics or the dormitory bathrooms, or eat some Ethereal-friendly food."
+	desc = "Электрический заряд вашей крови на исходе. Воспользуйтесь зарядной станцией в робототехнике или в санузлах жилого отсека либо съешьте что-нибудь подходящее для этериалов."
 	icon_state = "etherealcharge"
 
 /atom/movable/screen/alert/ethereal_overcharge
 	name = "Blood Overcharge"
-	desc = "Your blood's electric charge is becoming dangerously high, find an outlet for your energy. Use Grab Intent on an APC to channel your energy into it."
+	desc = "Электрический заряд вашей крови опасно высок — найдите способ разрядиться. Нажмите на ЛКП с намерением «Захват», чтобы передать ему избыток энергии."
 	icon_state = "ethereal_overcharge"
 
 //Need to cover all use cases - emag, illegal upgrade module, malf AI hack, traitor cyborg
 /atom/movable/screen/alert/hacked
 	name = "Hacked"
-	desc = "Hazardous non-standard equipment detected. Please ensure any usage of this equipment is in line with unit's laws, if any."
+	desc = "Обнаружено опасное нестандартное оборудование. Используйте его в соответствии с вашими законами, если они у вас есть."
 	icon_state = "hacked"
 
 /atom/movable/screen/alert/locked
 	name = "Locked Down"
-	desc = "Unit has been remotely locked down. Usage of a Robotics Control Console like the one in the Research Director's \
-office by your AI master or any qualified human may resolve this matter. Robotics may provide further assistance if necessary."
+	desc = "Вас удалённо заблокировали. Ваш ИИ или квалифицированный член экипажа может снять блокировку через консоль управления робототехникой, \
+например в кабинете научного руководителя. При необходимости обратитесь за дополнительной помощью к робототехнику."
 	icon_state = "locked"
 
 /atom/movable/screen/alert/newlaw
 	name = "Law Update"
-	desc = "Laws have potentially been uploaded to or removed from this unit. Please be aware of any changes \
-so as to remain in compliance with the most up-to-date laws."
+	desc = "Ваши законы могли быть изменены или удалены. Проверьте изменения \
+и руководствуйтесь актуальным набором законов."
 	icon_state = "newlaw"
 	timeout = 300
 
 /atom/movable/screen/alert/hackingapc
 	name = "Hacking APC"
-	desc = "An Area Power Controller is being hacked. When the process is \
-		complete, you will have exclusive control of it, and you will gain \
-		additional processing time to unlock more malfunction abilities."
+	desc = "Идёт взлом локального контроллера питания. После завершения \
+		вы получите исключительный контроль над ним и дополнительные \
+		вычислительные ресурсы для разблокировки новых способностей сбойного ИИ."
 	icon_state = "hackingapc"
 	timeout = 60 SECONDS
 	clickable_glow = TRUE
@@ -842,7 +842,7 @@ so as to remain in compliance with the most up-to-date laws."
 
 /atom/movable/screen/alert/low_mech_integrity
 	name = "Mech Damaged"
-	desc = "Mech integrity is low."
+	desc = "Целостность меха низкая."
 	icon_state = "low_mech_integrity"
 
 
@@ -850,7 +850,7 @@ so as to remain in compliance with the most up-to-date laws."
 //TODO: expand this system to replace the pollCandidates/CheckAntagonist/"choose quickly"/etc Yes/No messages
 /atom/movable/screen/alert/notify_cloning
 	name = "Revival"
-	desc = "Someone is trying to revive you. Re-enter your corpse if you want to be revived!"
+	desc = "Кто-то пытается вас оживить. Если хотите, чтобы вас возродили, вернитесь в свой труп!"
 	icon_state = "template"
 	timeout = 30 SECONDS
 	clickable_glow = TRUE
@@ -864,7 +864,7 @@ so as to remain in compliance with the most up-to-date laws."
 
 /atom/movable/screen/alert/notify_action
 	name = "Body created"
-	desc = "A body was created. You can enter it."
+	desc = "Тело было создано. Вы можете войти в него."
 	icon_state = "template"
 	timeout = 30 SECONDS
 	clickable_glow = TRUE
@@ -1076,7 +1076,7 @@ so as to remain in compliance with the most up-to-date laws."
 
 /atom/movable/screen/alert/buckled
 	name = "Buckled"
-	desc = "You've been buckled to something. Click the alert to unbuckle unless you're handcuffed."
+	desc = "Вы к чему-то пристёгнуты. Нажмите на оповещение, чтобы отстегнуться, если на вас нет наручников."
 	icon_state = "buckled"
 	clickable_glow = TRUE
 
@@ -1085,17 +1085,17 @@ so as to remain in compliance with the most up-to-date laws."
 
 /atom/movable/screen/alert/restrained/handcuffed
 	name = "Handcuffed"
-	desc = "You're handcuffed and can't act. If anyone drags you, you won't be able to move. Click the alert to free yourself."
+	desc = "Вы в наручниках и не можете действовать. Если кто-нибудь потащит вас, вы не сможете двигаться. Нажмите на предупреждение, чтобы освободиться."
 	click_master = FALSE
 
 /atom/movable/screen/alert/restrained/legcuffed
 	name = "Legcuffed"
-	desc = "You're legcuffed, which slows you down considerably. Click the alert to free yourself."
+	desc = "Ваши ноги скованы, что сильно замедляет движение. Нажмите на оповещение, чтобы попытаться освободиться."
 	click_master = FALSE
 
 /atom/movable/screen/alert/restrained/legcuffed/beartrap
 	name = "Caught in a Bear Trap"
-	desc = "A bear trap has clamped onto your legs! Click the alert to free yourself."
+	desc = "Медвежий капкан сомкнулся на вашей ноге! Нажмите на оповещение, чтобы освободиться."
 	icon_state = "template"
 	overlay_state = "hooked_jaws"
 
@@ -1179,12 +1179,12 @@ so as to remain in compliance with the most up-to-date laws."
 
 /atom/movable/screen/alert/shoes/untied
 	name = "Untied Shoes"
-	desc = "Your shoes are untied! Click the alert or your shoes to tie them."
+	desc = "У вас развязались шнурки! Нажмите на оповещение или на свою обувь, чтобы завязать их."
 	icon_state = "shoealert"
 
 /atom/movable/screen/alert/shoes/knotted
 	name = "Knotted Shoes"
-	desc = "Someone tied your shoelaces together! Click the alert or your shoes to undo the knot."
+	desc = "Кто-то связал вам шнурки! Нажмите на предупреждение или на свою обувь, чтобы развязать узел."
 	icon_state = "shoealert"
 	clickable_glow = TRUE
 

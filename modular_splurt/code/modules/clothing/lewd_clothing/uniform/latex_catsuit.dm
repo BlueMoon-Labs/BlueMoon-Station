@@ -1,6 +1,6 @@
 /obj/item/clothing/under/misc/latex_catsuit
 	name = "latex catsuit"
-	desc = "A shiny uniform that fits snugly to the skin."
+	desc = "Блестящая форма, плотно прилегающая к коже."
 	icon_state = "latex_catsuit_female"
 	item_state = "latex_catsuit"
 	icon = 'modular_splurt/icons/obj/clothing/lewd_clothes/uniform/lewd_uniform.dmi'

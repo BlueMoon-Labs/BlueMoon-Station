@@ -11,7 +11,7 @@
 /obj/machinery/telecomms/hub
 	name = "telecommunication hub"
 	icon_state = "hub"
-	desc = "A mighty piece of hardware used to send/receive massive amounts of data."
+	desc = "Мощное оборудование, используемое для отправки/получения огромных объемов данных."
 	density = TRUE
 	use_power = IDLE_POWER_USE
 	idle_power_usage = 80

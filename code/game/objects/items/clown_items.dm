@@ -12,7 +12,7 @@
 
 /obj/item/soap
 	name = "soap"
-	desc = "A cheap bar of soap. Doesn't smell."
+	desc = "Дешевый кусок мыла. Не пахнет."
 	gender = PLURAL
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "soap"
@@ -39,21 +39,21 @@
 // BLUEMOON ADD END
 
 /obj/item/soap/nanotrasen
-	desc = "A Nanotrasen brand bar of soap. Smells of plasma."
+	desc = "Кусок мыла марки НаноТрейзен. Пахнет плазмой."
 	icon_state = "soapnt"
 
 /obj/item/soap/homemade
-	desc = "A homemade bar of soap. Smells of... well...."
+	desc = "Домашнее мыло. Пахнет... ну...."
 	icon_state = "soapgibs"
 	cleanspeed = 45 // a little faster to reward chemists for going to the effort
 
 /obj/item/soap/deluxe
-	desc = "A deluxe Waffle Co. brand bar of soap. Smells of high-class luxury."
+	desc = "Роскошный кусок мыла марки Waffle Co. Запах высококлассной роскоши."
 	icon_state = "soapdeluxe"
 	cleanspeed = 40 //same speed as mop because deluxe -- captain gets one of these
 
 /obj/item/soap/syndie
-	desc = "An untrustworthy bar of soap made of strong chemical agents that dissolve blood faster."
+	desc = "Подозрительный кусок мыла из сильнодействующих химикатов, которые быстрее растворяют кровь."
 	icon_state = "soapsyndie"
 	cleanspeed = 10 //much faster than mop so it is useful for traitors who want to clean crime scenes
 
@@ -256,7 +256,7 @@
 
 /obj/item/bikehorn
 	name = "bike horn"
-	desc = "A horn off of a bicycle."
+	desc = "Звуковой сигнал от велосипеда."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "bike_horn"
 	item_state = "bike_horn"
@@ -292,14 +292,14 @@
 //air horn
 /obj/item/bikehorn/airhorn
 	name = "air horn"
-	desc = "Damn son, where'd you find this?"
+	desc = "Блин, сынок, где ты это нашел?"
 	icon_state = "air_horn"
 	honksounds = list('sound/items/airhorn2.ogg' = 1)
 
 //golden bikehorn
 /obj/item/bikehorn/golden
 	name = "golden bike horn"
-	desc = "Golden? Clearly, it's made with bananium! Honk!"
+	desc = "Золотой? Очевидно, он сделан из бананиума! Хонк!"
 	icon_state = "gold_horn"
 	item_state = "gold_horn"
 	var/flip_cooldown = 0
@@ -326,13 +326,13 @@
 
 /obj/item/bikehorn/silver
 	name = "silver bike horn"
-	desc = "A shiny bike horn handcrafted in the artisan workshops of Mars, with superior kevlar-reinforced rubber bulb attached to a polished plasteel reed horn."
+	desc = "Блестящий велосипедный рожок ручной работы из ремесленных мастерских Марса: превосходная резиновая груша, армированная кевларом, прикреплена к полированному пласталевому язычковому рожку."
 	attack_verb = list("elegantly HONKED")
 	icon_state = "silverhorn"
 
 /obj/item/bikehorn/bluespacehonker
 	name = "bluespace bike horn"
-	desc = "A normal bike horn colored blue and has bluespace dust held in to reed horn allowing for silly honks through space and time, into your in childhood."
+	desc = "Обычный синий велосипедный гудок с блюспейс-пылью в язычковом рожке, позволяющей дурацким гудкам проникать сквозь пространство и время прямо в ваше детство."
 	attack_verb = list("HONKED in bluespace", "HONKED", "quantumly HONKED")
 	icon_state = "bluespacehonker"
 	moodlet = "bshonk"
@@ -340,6 +340,6 @@
 //canned laughter
 /obj/item/reagent_containers/food/drinks/soda_cans/canned_laughter
 	name = "Canned Laughter"
-	desc = "Just looking at this makes you want to giggle."
+	desc = "Просто глядя на это, хочется хихикать."
 	icon_state = "laughter"
 	list_reagents = list(/datum/reagent/consumable/laughter = 50)

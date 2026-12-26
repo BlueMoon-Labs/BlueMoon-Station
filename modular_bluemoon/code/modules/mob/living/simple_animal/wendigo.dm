@@ -2,7 +2,7 @@
 
 /mob/living/simple_animal/wendigo
 	name = "wendigo"
-	desc = "A mythological man-eating legendary creature, you probably aren't going to survive this."
+	desc = "Легендарное существо-людоед из мифов. Вы вряд ли переживёте эту встречу."
 	show_erp_profile = TRUE
 	health = 2500
 	maxHealth = 2500
@@ -42,7 +42,7 @@
 
 /mob/living/simple_animal/wendigo/verb/switch_gender()
 	set name = "Switch Gender"
-	set desc = "Allows you to set your gender."
+	set desc = "Позволяет выбрать свой пол."
 	set category = "Wendigo"
 
 	if(stat != CONSCIOUS)

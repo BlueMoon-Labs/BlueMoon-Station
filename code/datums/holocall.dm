@@ -232,7 +232,7 @@
 
 /obj/item/disk/holodisk
 	name = "holorecord disk"
-	desc = "Stores recorder holocalls."
+	desc = "Хранит записи голографических звонков."
 	icon_state = "holodisk"
 	obj_flags = UNIQUE_RENAME
 	custom_materials = list(/datum/material/iron = 100, /datum/material/glass = 100)
@@ -386,7 +386,7 @@
 
 /obj/item/disk/holodisk/donutstation/whiteship
 	name = "Blackbox Print-out #DS024"
-	desc = "A holodisk containing the last viable recording of DS024's blackbox."
+	desc = "Голодиск с последней читаемой записью чёрного ящика DS024."
 	preset_image_type = /datum/preset_holoimage/engineer/ce
 	preset_record_text = {"
 	NAME Geysr Shorthalt
@@ -432,7 +432,7 @@
 
 /obj/item/disk/holodisk/ruin/snowengieruin
 	name = "Blackbox Print-out #EB412"
-	desc = "A holodisk containing the last moments of EB412. There's a bloody fingerprint on it."
+	desc = "Голодиск, содержащий последние моменты EB412. На нем кровавый отпечаток пальца."
 	preset_image_type = /datum/preset_holoimage/engineer
 	preset_record_text = {"
 	NAME Dave Tundrale

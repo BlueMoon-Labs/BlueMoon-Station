@@ -57,7 +57,7 @@
 /area/template_noop)
 "h" = (
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching the game!";
+	desc = "Используется для просмотра игры!";
 	dir = 8;
 	layer = 4;
 	name = "Lasertag Monitor";

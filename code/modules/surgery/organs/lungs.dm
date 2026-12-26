@@ -5,7 +5,7 @@
 	name = "lungs"
 	ru_name = "лёгкие"
 	ru_name_capital = "Лёгкие"
-	desc = "Looking at them makes you start manual breathing."
+	desc = "Глядя на них, вы начинаете дышать вручную."
 	icon_state = "lungs"
 	zone = BODY_ZONE_CHEST
 	slot = ORGAN_SLOT_LUNGS
@@ -613,7 +613,7 @@
 
 /obj/item/organ/lungs/plasmaman
 	name = "plasma filter"
-	desc = "A spongy rib-shaped mass for filtering plasma from the air."
+	desc = "Губчатая ребристая масса для фильтрации плазмы из воздуха."
 	icon_state = "lungs-plasma"
 	breathing_class = BREATH_PLASMA
 	maxHealth = INFINITY//I don't understand how plamamen work, so I'm not going to try t give them special lungs atm
@@ -624,7 +624,7 @@
 
 /obj/item/organ/lungs/cybernetic
 	name = "basic cybernetic lungs"
-	desc = "A basic cybernetic version of the lungs found in traditional humanoid entities."
+	desc = "Базовая кибернетическая версия легких, встречающаяся у традиционных гуманоидных существ."
 	icon_state = "lungs-c"
 	organ_flags = ORGAN_SYNTHETIC
 	maxHealth = STANDARD_ORGAN_THRESHOLD * 0.5
@@ -633,7 +633,7 @@
 
 /obj/item/organ/lungs/cybernetic/tier2
 	name = "cybernetic lungs"
-	desc = "A cybernetic version of the lungs found in traditional humanoid entities. Allows for greater intakes of oxygen than organic lungs, requiring slightly less pressure."
+	desc = "Кибернетическая версия легких, встречающаяся у традиционных гуманоидных существ. Позволяет потреблять больше кислорода, чем органические легкие, требуя немного меньшего давления."
 	icon_state = "lungs-c-u"
 	maxHealth = 1.5 * STANDARD_ORGAN_THRESHOLD
 	safe_breath_min = 13
@@ -643,7 +643,7 @@
 
 /obj/item/organ/lungs/cybernetic/tier3
 	name = "upgraded cybernetic lungs"
-	desc = "A more advanced version of the stock cybernetic lungs. Features the ability to filter out various airbourne toxins and carbon dioxide even at heavy levels."
+	desc = "Более продвинутая версия стандартных кибернетических легких. Обладает способностью фильтровать различные переносимые по воздуху токсины и углекислый газ даже в больших количествах."
 	icon_state = "lungs-c-u2"
 	maxHealth = 2 * STANDARD_ORGAN_THRESHOLD
 	safe_breath_min = 4 //You could literally be breathing the thinnest amount of oxygen and be fine
@@ -678,7 +678,7 @@
 
 /obj/item/organ/lungs/ashwalker
 	name = "ash lungs"
-	desc = "blackened lungs identical from specimens recovered from lavaland, unsuited to higher air pressures."
+	desc = "Почерневшие лёгкие, идентичные образцам с Лаваленда и не приспособленные к повышенному давлению воздуха."
 	icon_state = "lungs-ll"
 	safe_breath_min = 3 //able to handle much thinner oxygen, something something ash storm adaptation
 	safe_breath_max = 18 // Air standards is 22kPa of O2, LL is 14kPa
@@ -726,7 +726,7 @@
 /obj/item/organ/lungs/slime
 	name = "vacuole"
 	icon_state = "lungs-s"
-	desc = "A large organelle designed to store oxygen and other important gasses."
+	desc = "Большая органелла, предназначенная для хранения кислорода и других важных газов."
 
 	cold_level_1_threshold = 285 // Remember when slimes used to be succeptable to cold? Well....
 	cold_level_2_threshold = 260
@@ -763,7 +763,7 @@
 
 /obj/item/organ/lungs/yamerol
 	name = "Yamerol lungs"
-	desc = "A temporary pair of lungs made from self assembling yamerol molecules."
+	desc = "Временная пара легких, сделанная из самособирающихся молекул ямерола."
 	maxHealth = 200
 	color = "#68e83a"
 

@@ -688,11 +688,11 @@
 "Dy" = (
 /obj/structure/bed/dogbed{
 	anchored = 1;
-	desc = "A comfy-looking... snake bed? There's bits of shed scales stuck in the bedding...";
+	desc = "Удобная на вид... змеиная кровать? В подстилке застряли кусочки чешуи...";
 	name = "snake bed"
 	},
 /mob/living/simple_animal/hostile/retaliate/poison/snake{
-	desc = "The CMO's pet snake. The question of what species it actually belongs to is a mystery for the ages.";
+	desc = "Любимая змея главного врача. Вопрос о том, к какому виду она относится, остаётся вечной загадкой.";
 	name = "\proper Magnum"
 	},
 /turf/open/floor/plasteel/dark,

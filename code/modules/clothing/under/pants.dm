@@ -7,54 +7,54 @@
 
 /obj/item/clothing/under/pants/classicjeans
 	name = "classic jeans"
-	desc = "You feel cooler already."
+	desc = "Вы уже чувствуете себя круче."
 	icon_state = "jeansclassic"
 
 /obj/item/clothing/under/pants/mustangjeans
 	name = "Must Hang jeans"
-	desc = "Made in the finest space jeans factory this side of Alpha Centauri."
+	desc = "Сделано на лучшей фабрике космических джинсов по эту сторону Альфы Центавра."
 	icon_state = "jeansmustang"
 	custom_price = PRICE_ABOVE_NORMAL
 
 /obj/item/clothing/under/pants/blackjeans
 	name = "black jeans"
-	desc = "Only for those who can pull it off."
+	desc = "Только для тех, кто умеет такое носить."
 	icon_state = "jeansblack"
 
 /obj/item/clothing/under/pants/youngfolksjeans
 	name = "Young Folks jeans"
-	desc = "For those tired of boring old jeans. Relive the passion of your youth!"
+	desc = "Для тех, кто устал от скучных старых джинсов. Оживите страсть своей юности!"
 	icon_state = "jeansyoungfolks"
 
 /obj/item/clothing/under/pants/white
 	name = "white pants"
-	desc = "Plain white pants. Boring."
+	desc = "Обычные белые брюки. Скучно."
 	icon_state = "whitepants"
 
 /obj/item/clothing/under/pants/red
 	name = "red pants"
-	desc = "Bright red pants. Overflowing with personality."
+	desc = "Ярко-красные брюки. Индивидуальность бьёт через край."
 	icon_state = "redpants"
 
 /obj/item/clothing/under/pants/black
 	name = "black pants"
-	desc = "These pants are dark, like your soul."
+	desc = "Эти штаны темные, как твоя душа."
 	icon_state = "blackpants"
 
 /obj/item/clothing/under/pants/tan
 	name = "tan pants"
-	desc = "Some tan pants. You look like a white collar worker with these on."
+	desc = "Светло-коричневые брюки. В них ты выглядишь как белый воротничок."
 	icon_state = "tanpants"
 
 /obj/item/clothing/under/pants/tactical
 	name = "tactical pants"
-	desc = "A pair of tactical pants, designed for military use."
+	desc = "Пара тактических брюк, предназначенных для использования в военных целях."
 	icon_state = "tactical_pants"
 	item_state = "tactical_pants"
 
 /obj/item/clothing/under/pants/polypants
 	name = "polychromic pants"
-	desc = "Some stylish pair of pants made from polychrome."
+	desc = "Стильные брюки из полихрома."
 	icon_state = "polypants"
 	item_state = "polypants"
 	var/list/poly_colors = list("#75634F", "#3D3D3D", "#575757")
@@ -65,47 +65,47 @@
 
 /obj/item/clothing/under/pants/track
 	name = "track pants"
-	desc = "A pair of track pants, for the athletic."
+	desc = "Пара спортивных штанов для занятий спортом."
 	icon_state = "trackpants"
 
 /obj/item/clothing/under/pants/jeans
 	name = "jeans"
-	desc = "A nondescript pair of tough blue jeans."
+	desc = "Невзрачная пара грубых синих джинсов."
 	icon_state = "jeans"
 
 /obj/item/clothing/under/pants/khaki
 	name = "khaki pants"
-	desc = "A pair of dust beige khaki pants."
+	desc = "Брюки хаки пыльно-бежевого цвета."
 	icon_state = "khaki"
 
 /obj/item/clothing/under/pants/camo
 	name = "camo pants"
-	desc = "A pair of woodland camouflage pants. Probably not the best choice for a space station."
+	desc = "Пара штанов лесного камуфляжа. Вероятно, не лучший выбор для космической станции."
 	icon_state = "camopants"
 
 /obj/item/clothing/under/pants/jeanripped
 	name = "ripped jeans"
-	desc = "If you're wearing this you're poor or a rebel"
+	desc = "Если ты носишь это, ты бедняк или бунтарь."
 	icon_state = "jean_ripped"
 
 /obj/item/clothing/under/pants/jeanshort
 	name = "jean shorts"
-	desc = "These are really just jeans cut in half"
+	desc = "На самом деле это просто джинсы, разрезанные пополам."
 	icon_state = "jean_shorts"
 
 /obj/item/clothing/under/pants/denimskirt
 	name = "denim skirt"
-	desc = "These are really just a jean leg hole cut from a pair"
+	desc = "На самом деле это просто кусок джинсовой штанины, отрезанный от джинсов."
 	icon_state = "denim_skirt"
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/pants/chaps
 	name = "black chaps"
 	body_parts_covered = LEGS
-	desc = "Yeehaw"
+	desc = "Йихау"
 	icon_state = "chaps"
 
 /obj/item/clothing/under/pants/yoga
 	name = "yoga pants"
-	desc = "Comfy!"
+	desc = "Удобно!"
 	icon_state = "yoga_pants"

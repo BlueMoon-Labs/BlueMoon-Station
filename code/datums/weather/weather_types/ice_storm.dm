@@ -3,7 +3,7 @@
 /datum/weather/ice_storm
 	parallax_profile = "planet_snow_storm"
 	name = "Icestorm"
-	desc = "Harsh snowstorms roam the topside of this arctic planet, burying any area unfortunate enough to be in its path."
+	desc = "Свирепые снежные бури бушуют на поверхности этой арктической планеты, погребая под снегом всё на своём пути."
 	probability = 90
 
 	telegraph_message = "<span class='notice'>Drifting particles of snow begin to dust the surrounding area..</span>"

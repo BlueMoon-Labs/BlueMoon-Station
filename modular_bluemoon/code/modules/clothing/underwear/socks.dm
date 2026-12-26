@@ -4,7 +4,7 @@
 
 /obj/item/clothing/underwear/socks/poly_pantyhose_crotchless
 	name = "bottomless polychromic pantyhose"
-	desc = "Pantyhose with an open bottom."
+	desc = "Колготки с открытой промежностью."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/underwear_digi.dmi'
@@ -18,7 +18,7 @@
 
 /obj/item/clothing/underwear/socks/poly_pantyhose_thick_crotchless
 	name = "bottomless thick polychromic pantyhose"
-	desc = "Thick Pantyhose with an open bottom."
+	desc = "Плотные колготки с открытой промежностью."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/underwear_digi.dmi'
@@ -32,7 +32,7 @@
 
 /obj/item/clothing/underwear/socks/poly_pantyhose_plaid_crotchless
 	name = "bottomless plaid polychromic pantyhose"
-	desc = "Plaid Pantyhose with an open bottom."
+	desc = "Клетчатые колготки с открытой промежностью."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/underwear_digi.dmi'
@@ -46,7 +46,7 @@
 
 /obj/item/clothing/underwear/socks/poly_pantyhose_dotted_crotchless
 	name = "bottomless dotted polychromic pantyhose"
-	desc = "Dotted Pantyhose with an open bottom."
+	desc = "Колготки в горошек с открытой промежностью."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/underwear_digi.dmi'
@@ -60,7 +60,7 @@
 
 /obj/item/clothing/underwear/socks/poly_pantyhose_faux_crotchless
 	name = "bottomless faux polychromic pantyhose"
-	desc = "Faux Pantyhose with an open bottom."
+	desc = "Имитация колготок с открытой промежностью."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/underwear_digi.dmi'
@@ -87,7 +87,7 @@
 
 /obj/item/clothing/underwear/socks/full_pantyhose
 	name = "full body pantyhose"
-	desc = "Full Body Pantyhose."
+	desc = "Колготки для всего тела."
 	body_parts_covered = FEET | LEGS | GROIN
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
@@ -102,7 +102,7 @@
 
 /obj/item/clothing/underwear/socks/poly_pantyhose
 	name = "polychromic pantyhose"
-	desc = "Pantyhose."
+	desc = "Колготки."
 	body_parts_covered = FEET | LEGS | GROIN
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
@@ -117,7 +117,7 @@
 
 /obj/item/clothing/underwear/socks/poly_pantyhose_thick
 	name = "thick polychromic pantyhose"
-	desc = "Thick Pantyhose."
+	desc = "Плотные колготки."
 	body_parts_covered = FEET | LEGS | GROIN
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
@@ -171,7 +171,7 @@
 
 /obj/item/clothing/underwear/socks/poly_pantyhose_plaid
 	name = "plaid polychromic pantyhose"
-	desc = "Plaid Pantyhose."
+	desc = "Клетчатые колготки."
 	body_parts_covered = FEET | LEGS | GROIN
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
@@ -212,7 +212,7 @@
 
 /obj/item/clothing/underwear/socks/poly_pantyhose_dotted
 	name = "dotted polychromic pantyhose"
-	desc = "Dotted Pantyhose."
+	desc = "Колготки в горошек."
 	body_parts_covered = FEET | LEGS | GROIN
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
@@ -253,7 +253,7 @@
 
 /obj/item/clothing/underwear/socks/poly_pantyhose_faux
 	name = "faux polychromic pantyhose"
-	desc = "Faux Pantyhose."
+	desc = "Имитация колготок."
 	body_parts_covered = FEET | LEGS | GROIN
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'

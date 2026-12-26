@@ -1,6 +1,6 @@
 /obj/item/clothing/suit/brigdoc
 	name = "Brig Physician Armored Vest"
-	desc = "A bullet proof vest, designed for brig physicians."
+	desc = "Пуленепробиваемый жилет для врачей брига."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mobs/suits.dmi'
 	icon_state = "brigphysicianvest"
@@ -28,7 +28,7 @@
 
 /obj/item/clothing/suit/armor/brigdoc
 	name = "Brig Physician Armored Coat"
-	desc = "A dark red lab coat with armored vest for brig physicians. Used for hostile work environments."
+	desc = "Тёмно-красный лабораторный халат с бронежилетом для врачей брига. Для работы в опасных условиях."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mobs/suits.dmi'
 	icon_state = "secmed_armor"
@@ -41,7 +41,7 @@
 
 /obj/item/clothing/suit/armor/brigdoc/labcoat
 	name = "Brig Physician Lab Coat"
-	desc = "A dark red lab coat for brig physicians."
+	desc = "Тёмно-красный лабораторный халат для врачей брига."
 	icon_state = "secmed_labcoat"
 	item_state = "secmed_labcoat"
 	unique_reskin = list(
@@ -51,7 +51,7 @@
 
 /obj/item/clothing/suit/armor/vest/blueshield
 	name = "blueshield armored vest"
-	desc = "A lightweight vest with a blueshield on it."
+	desc = "Легкий жилет с синим щитом."
 	icon_state = "guard_armor"
 	item_state = "guard_armor"
 	armor_type = /datum/armor/suit_blueshield
@@ -59,7 +59,7 @@
 
 /obj/item/clothing/suit/armor/vest/blueshield/spacecoat
 	name = "Blueshield Peacekeeper Spacecoat"
-	desc = "A greatcoat enhanced with a special alloy for some extra protection."
+	desc = "Шинель, усиленная специальным сплавом для дополнительной защиты."
 	icon_state = "peacekeeper_spacecoat"
 	item_state = "peacekeeper_spacecoat"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/obj/clothing/suits.dmi'
@@ -68,7 +68,7 @@
 
 /obj/item/clothing/suit/armor/vest/blueshield/jacket
 	name = "blueshield armored jacket"
-	desc = "A jacket with a NT logo on it."
+	desc = "Куртка с логотипом NT."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mobs/suits.dmi'
 	icon_state = "blueshield_alt"
@@ -76,13 +76,13 @@
 
 /obj/item/clothing/suit/armor/vest/blueshield/coat
 	name = "blueshield armored coat"
-	desc = "A fashionable piece of armored style."
+	desc = "Модный образец бронированного стиля."
 	icon_state = "blueshieldcoat"
 	item_state = "blueshieldcoat"
 
 /obj/item/clothing/suit/fakearmor/press
 	name = "press armored vest"
-	desc = "A lightweight vest for reporting on breaking news. It makes you feel protected."
+	desc = "Лёгкий жилет для репортажей о последних событиях. Даёт чувство защищённости."
 	icon_state = "press_armor"
 	item_state = "press_armor"
 	armor_type = /datum/armor/brigdoc_and_fakearmor_press
@@ -91,14 +91,14 @@
 
 /obj/item/clothing/suit/armor/vest/command
 	name = "command staff armored vest"
-	desc = "A Type I armored vest that provides decent protection against most types of damage. This one is used by the command officer"
+	desc = "Бронежилет I типа, обеспечивающий достойную защиту от большинства типов повреждений. Предназначен для офицера командования."
 	icon_state = "press_armor"
 	item_state = "press_armor"
 	dog_fashion = null
 
 /obj/item/clothing/suit/armor/vest/peacekeeper
 	name = "peacekeeper's armored vest"
-	desc = "A Type I armored vest that provides decent protection against most types of damage. This one is used by the peace-minded officer."
+	desc = "Бронежилет I типа, обеспечивающий достойную защиту от большинства типов повреждений. Его использует миролюбивый офицер."
 	icon_state = "peacekeeper"
 	item_state = "peacekeeper"
 	unique_reskin = list(
@@ -106,13 +106,13 @@
 			"icon_state" = "bluepeacekeeper",
 			"item_state" = "bluepeacekeeper",
 			"name" = "peacekeeper's blue armored vest",
-			"desc" = "A Type I armored vest that provides decent protection against most types of damage. This one is used by your average peacekeeping force you could think of.")
+			"desc" = "Бронежилет I типа, обеспечивающий достойную защиту от большинства типов повреждений. Такие используют самые обычные миротворческие силы.")
 	)
 	dog_fashion = null
 
 /obj/item/clothing/suit/armor/vest/metrocop
 	name = "Civil Protection Armored Vest"
-	desc = "You feel like this may not stop a scientist armed with nothing but a crowbar."
+	desc = "Вам кажется, что он может не остановить учёного, вооружённого одним лишь ломом."
 	icon_state = "metrocop_armor"
 	item_state = "metrocop_armor"
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
@@ -121,7 +121,7 @@
 
 /obj/item/clothing/suit/armor/vest/warden/peacekeeper
 	name = "warden's peacekeeper armored trench coat"
-	desc = "A heavy trench coat with a armored vest sown into it. Used by the peace minded warden"
+	desc = "Тяжелый плащ с вшитым в него бронежилетом. Используется миролюбивым смотрителем"
 	icon_state = "peacekeeper_trench_warden"
 	item_state = "peacekeeper_trench_warden"
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
@@ -130,7 +130,7 @@
 
 /obj/item/clothing/suit/armor/hos/peacekeeper
 	name = "head of security's peacekeeper armored trench coat"
-	desc = "A heavy trench coat with a armored vest sown into it. Used by the peace minded head of security"
+	desc = "Тяжелый плащ с вшитым в него бронежилетом. Используется миролюбивым главой службы безопасности"
 	icon_state = "peacekeeper_trench_hos"
 	item_state = "peacekeeper_trench_hos"
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
@@ -138,7 +138,7 @@
 
 /obj/item/clothing/suit/sling
 	name = "rifle sling"
-	desc = "A sling with universal clips for holding various longarms, or even internals tanks."
+	desc = "Ремень с универсальными креплениями для различного длинноствольного оружия и даже дыхательных баллонов."
 	icon = 'icons/obj/clothing/belts.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/belt.dmi'
 	icon_state = "bandolier"

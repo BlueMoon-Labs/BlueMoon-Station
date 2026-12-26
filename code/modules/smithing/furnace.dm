@@ -1,6 +1,6 @@
 /obj/structure/furnace
 	name = "furnace"
-	desc = "A furnace."
+	desc = "Печь."
 	icon = 'icons/obj/smith.dmi'
 	icon_state = "furnace0"
 	density = TRUE
@@ -68,8 +68,8 @@
 
 /obj/structure/furnace/infinite/ratvar
 	name = "brass furnace"
-	desc = "A brass furnace. Powered by... something, but seems otherwise safe." //todo:sprites they're safe for noncultists because you're just putting ingots in them. also there';s a reason to steal them ig
+	desc = "Латунная печь. Работает от... чего-то, но в остальном кажется безопасной." //todo:sprites they're safe for noncultists because you're just putting ingots in them. also there';s a reason to steal them ig
 
 /obj/structure/furnace/infinite/narsie
 	name = "rune furnace"
-	desc = "A runed furnace. Powered by... something, but seems otherwise safe."
+	desc = "Руническая печь. Работает от... чего-то, но в остальном кажется безопасной."

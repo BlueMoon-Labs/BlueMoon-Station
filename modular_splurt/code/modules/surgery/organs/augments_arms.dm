@@ -1,7 +1,7 @@
 //Hyper stuff
 /obj/item/organ/cyberimp/arm/mblade
 	name = "arm-mounted scytheblade"
-	desc = "An extremely dangerous implant which can be used in a variety of ways. Mostly killing."
+	desc = "Чрезвычайно опасный имплантат, который можно использовать по-разному. В основном убийство."
 	contents = newlist(/obj/item/melee/mblade)
 
 /obj/item/organ/cyberimp/arm/mblade/l
@@ -9,7 +9,7 @@
 
 /obj/item/melee/mblade
 	name = "mounted scytheblade"
-	desc = "An extremely dangerous implant which can be used in a variety of ways. Mostly killing."
+	desc = "Чрезвычайно опасный имплантат, который можно использовать по-разному. В основном убийство."
 	icon = 'modular_splurt/icons/obj/items_and_weapons.dmi'
 	icon_state = "mblade"
 	item_state = "mblade"

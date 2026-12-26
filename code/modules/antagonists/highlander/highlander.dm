@@ -71,6 +71,6 @@
 
 	var/obj/item/bloodcrawl/antiwelder = new(H)
 	antiwelder.name = "compulsion of honor"
-	antiwelder.desc = "You are unable to hold anything in this hand until you're the last one left!"
+	antiwelder.desc = "Ты не сможешь ничего удержать в этой руке, пока не останешься последним!"
 	antiwelder.icon_state = "bloodhand_right"
 	H.put_in_hands(antiwelder)

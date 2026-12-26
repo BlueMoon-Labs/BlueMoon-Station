@@ -2,7 +2,7 @@
 	name = "pipe dispenser"
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "pipe_d"
-	desc = "Dispenses countless types of pipes. Very useful if you need pipes."
+	desc = "Выдаёт трубы бесчисленного множества типов. Очень полезно, если вам нужны трубы."
 	density = TRUE
 	interaction_flags_machine = INTERACT_MACHINE_ALLOW_SILICON | INTERACT_MACHINE_OPEN_SILICON | INTERACT_MACHINE_OFFLINE
 	var/wait = 0
@@ -90,7 +90,7 @@
 	name = "disposal pipe dispenser"
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "pipe_d"
-	desc = "Dispenses pipes that will ultimately be used to move trash around."
+	desc = "Раздает трубы, которые в конечном итоге будут использоваться для перемещения мусора."
 	density = TRUE
 
 
@@ -161,7 +161,7 @@
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "pipe_d"
 	density = TRUE
-	desc = "Dispenses pipes that will move beings around."
+	desc = "Раздает трубы, которые будут перемещать существ."
 
 /obj/machinery/pipedispenser/disposal/transit_tube/interact(mob/user)
 

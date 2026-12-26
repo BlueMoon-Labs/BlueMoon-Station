@@ -24,7 +24,7 @@
 
 /datum/supply_pack/organic/combomeal2
 	name = "Burger Combo #2"
-	desc = "Мы настолько ценим наших клиентов в the Greasy Griddle, что готовы доставить их только для вас. Это комбинированное блюдо содержит два бургера, содовую, картофель фри, игрушку и несколько куриных наггетсов."
+	desc = "В «Жирной сковородке» так ценят клиентов, что готовы доставить этот обед специально для вас. Содержит два бургера, газировку, картофель фри, игрушку и куриные наггетсы."
 	cost = 3200
 	contains = list(/obj/item/reagent_containers/food/snacks/burger/bigbite,
 					/obj/item/reagent_containers/food/snacks/burger/cheese,
@@ -177,7 +177,7 @@
 
 /datum/supply_pack/organic/cream_piee
 	name = "High-yield Clown-grade Cream Pie Crate"
-	desc = "Разработанные Aussec's Advanced Warfare Research Division, эти высококачественные натуральные кремы для клоунов основаны на синергии производительности и действенности. Гарантированно обеспечивает максимальные результаты."
+	desc = "Эти высококачественные натуральные кремовые пироги разработаны отделом перспективных военных исследований Aussec для клоунов. Сочетают продуктивность с эффективностью и гарантируют максимальный результат."
 	cost = 6000
 	contains = list(/obj/item/storage/backpack/duffelbag/clown/cream_pie)
 	crate_name = "party equipment crate"
@@ -374,7 +374,7 @@
 
 /datum/supply_pack/organic/party
 	name = "Party Equipment"
-	desc = "Празднуйте как жизнь, так и смерть на станции с помощью Nanotrasen's Party Essentials(tm)! Внутри семь цветных светящихся палочек, четыре пива и два эля, коробка стаканов, шейкер и по бутылке Patron и Goldschlager!"
+	desc = "Отмечайте жизнь и смерть на станции с набором для вечеринок НаноТрейзен™! Внутри семь цветных светящихся палочек, четыре бутылки пива, две бутылки эля, коробка стаканов, шейкер и по бутылке Patron и Goldschlager!"
 	cost = 2000
 	contains = list(/obj/item/storage/box/drinkingglasses,
 					/obj/item/reagent_containers/food/drinks/shaker,

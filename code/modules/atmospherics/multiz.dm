@@ -1,7 +1,7 @@
 /// This is an atmospherics pipe which can relay air up/down a deck.
 /obj/machinery/atmospherics/pipe/simple/multiz
 	name = "multi deck pipe adapter"
-	desc = "An adapter which allows pipes to connect to other pipenets on different decks."
+	desc = "Адаптер для соединения трубопроводов на разных палубах."
 	icon = 'icons/obj/multiz.dmi'
 	icon_state = "adapter-3"
 

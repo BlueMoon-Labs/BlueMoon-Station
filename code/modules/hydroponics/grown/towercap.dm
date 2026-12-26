@@ -1,6 +1,6 @@
 /obj/item/seeds/tower
 	name = "pack of tower-cap mycelium"
-	desc = "This mycelium grows into tower-cap mushrooms."
+	desc = "Из этого мицелия вырастают грибы-башнекаппы."
 	icon_state = "mycelium-tower"
 	species = "towercap"
 	plantname = "Tower Caps"
@@ -20,7 +20,7 @@
 
 /obj/item/seeds/tower/steel
 	name = "pack of steel-cap mycelium"
-	desc = "This mycelium grows into steel logs."
+	desc = "Этот мицелий вырастает в стальные бревна."
 	icon_state = "mycelium-steelcap"
 	species = "steelcap"
 	plantname = "Steel Caps"
@@ -32,7 +32,7 @@
 /obj/item/grown/log
 	seed = /obj/item/seeds/tower
 	name = "tower-cap log"
-	desc = "It's better than bad, it's good!"
+	desc = "Это лучше, чем плохо, это хорошо!"
 	icon_state = "logs"
 	force = 5
 	throwforce = 5
@@ -84,12 +84,12 @@
 /obj/item/grown/log/tree
 	seed = null
 	name = "wood log"
-	desc = "TIMMMMM-BERRRRRRRRRRR!"
+	desc = "ПОБЕРЕГИ-И-ИСЬ!"
 
 /obj/item/grown/log/steel
 	seed = /obj/item/seeds/tower/steel
 	name = "steel-cap log"
-	desc = "It's made of metal."
+	desc = "Он сделан из металла."
 	icon_state = "steellogs"
 	plank_type = /obj/item/stack/rods
 	plank_name = "rods"
@@ -99,7 +99,7 @@
 
 /obj/item/seeds/bamboo
 	name = "pack of bamboo seeds"
-	desc = "A plant known for its flexible and resistant logs."
+	desc = "Растение, известное своими гибкими и прочными стволами."
 	icon_state = "seed-bamboo"
 	species = "bamboo"
 	plantname = "Bamboo"
@@ -118,7 +118,7 @@
 /obj/item/grown/log/bamboo
 	seed = /obj/item/seeds/bamboo
 	name = "bamboo log"
-	desc = "A long and resistant bamboo log."
+	desc = "Длинное и прочное бамбуковое бревно."
 	icon_state = "bamboo"
 	plank_type = /obj/item/stack/sheet/mineral/bamboo
 	plank_name = "bamboo sticks"
@@ -128,7 +128,7 @@
 
 /obj/structure/punji_sticks
 	name = "punji sticks"
-	desc = "Don't step on this."
+	desc = "Не наступайте на это."
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	icon_state = "punji"
 	resistance_flags = FLAMMABLE
@@ -144,7 +144,7 @@
 
 /obj/structure/bonfire
 	name = "bonfire"
-	desc = "For grilling, broiling, charring, smoking, heating, roasting, toasting, simmering, searing, melting, and occasionally burning things."
+	desc = "Для приготовления на гриле, поджаривания, обугливания, копчения, нагревания, запекания, поджаривания, тушения, поджаривания, плавления и иногда поджигания."
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	icon_state = "bonfire"
 	light_color = LIGHT_COLOR_FIRE

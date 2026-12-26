@@ -14,7 +14,7 @@ They deal 35 brute (armor is considered).
 */
 /mob/living/simple_animal/hostile/megafauna/gladiator
 	name = "\proper The Gladiator"
-	desc = "An immortal ash walker, whose powers have been granted by the necropolis itself."
+	desc = "Бессмертный пепельный ходок, чьи силы дарованы самим некрополем."
 	icon = 'modular_sand/icons/mob/lavaland/lavaland_monsters.dmi'
 	icon_state = "gladiator1"
 	icon_dead = "gladiator_dying"
@@ -84,7 +84,7 @@ They deal 35 brute (armor is considered).
 /obj/item/gps/internal/gladiator
 	icon_state = null
 	gpstag = "Dreadful Signal"
-	desc = "Let me help you to see, miner."
+	desc = "Позволь мне помочь тебе увидеть, шахтер."
 
 /mob/living/simple_animal/hostile/megafauna/gladiator/Initialize(mapload)
 	. = ..()

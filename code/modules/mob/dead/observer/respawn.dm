@@ -6,7 +6,7 @@
  */
 /client/proc/admin_cmd_respawn_return_to_lobby()
 	set name = "Respawn Player (Unrestricted)"
-	set desc = "Gives a player an unrestricted respawn, resetting all respawn restrictions for them."
+	set desc = "Дает игроку неограниченное возрождение, сбрасывая для него все ограничения на возрождение."
 	set category = "Admin.Player Interaction"
 
 	var/list/mob/valid = list()
@@ -70,7 +70,7 @@
  */
 /client/proc/admin_cmd_remove_ghost_respawn_timer()
 	set name = "Remove Respawn Timer for Player"
-	set desc = "Removes a player's respawn timer without removing their respawning restrictions."
+	set desc = "Удаляет таймер возрождения игрока, не снимая ограничений на возрождение."
 	set category = "Admin.Player Interaction"
 
 	var/list/mob/dead/observer/valid = list()

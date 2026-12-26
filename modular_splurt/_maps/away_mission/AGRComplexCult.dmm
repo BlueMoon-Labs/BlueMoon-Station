@@ -284,7 +284,7 @@
 /obj/structure/table/wood,
 /obj/item/paper_bin,
 /obj/item/pen{
-	desc = "Writes upside down!";
+	desc = "Пишет вверх ногами!";
 	name = "astronaut pen"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
@@ -6065,7 +6065,7 @@
 /area/awaymission/complex/facilityresearch)
 "fkm" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer"
 	},
@@ -10319,7 +10319,7 @@
 /mob/living/simple_animal/hostile/nanotrasen/survivor{
 	name = "Remnant Captain";
 	health = 200;
-	desc = "The highest ranking security official left alive in the complex. They are likely not happy to see you.";
+	desc = "Самый высокопоставленный оставшийся в живых сотрудник службы безопасности комплекса. Похоже, он не рад вас видеть.";
 	speak = list("Took you long enough.","If you don't watch yourself, you ain't making it out of here.","I've lived through worse than this...","Told them this cult shit was out of our league!")
 	},
 /turf/open/floor/carpet,
@@ -14460,7 +14460,7 @@
 	dir = 4
 	},
 /obj/item/key{
-	desc = "A small grey key meant to be placed inside a vehicle. There is nothing special about this key at all besides that.";
+	desc = "Небольшой серый ключ от транспортного средства. Больше в этом ключе нет ничего особенного.";
 	name = "ATV key"
 	},
 /turf/open/floor/plating,
@@ -15290,7 +15290,7 @@
 	dir = 4
 	},
 /obj/item/key{
-	desc = "A small grey key meant to be placed inside a vehicle. There is nothing special about this key at all besides that.";
+	desc = "Небольшой серый ключ от транспортного средства. Больше в этом ключе нет ничего особенного.";
 	name = "ATV key"
 	},
 /turf/open/floor/plating,
@@ -18717,7 +18717,7 @@
 	dir = 4
 	},
 /obj/item/key{
-	desc = "A small grey key meant to be placed inside a vehicle. There is nothing special about this key at all besides that.";
+	desc = "Небольшой серый ключ от транспортного средства. Больше в этом ключе нет ничего особенного.";
 	name = "ATV key"
 	},
 /turf/open/floor/plating,
@@ -19121,7 +19121,7 @@
 	},
 /mob/living/simple_animal/hostile/nanotrasen/survivor{
 	name = "Lone Survivor";
-	desc = "One of the few recovered staff members from the complex, they seem distraught."
+	desc = "Один из немногих сотрудников комплекса, которых удалось спасти; похоже, он потрясён."
 	},
 /turf/open/floor/plating/asteroid/snow/complex{
 	slowdown = 1;
@@ -20799,7 +20799,7 @@
 "rKo" = (
 /obj/structure/table/wood,
 /obj/item/reagent_containers/food/condiment/peppermill{
-	desc = "Often used to flavor food or make people sneeze. Fashionably moved to the left side of the table.";
+	desc = "Часто используется для придания вкуса еде или для того, чтобы заставить людей чихать. Модно перенесено на левую часть стола.";
 	pixel_x = -8;
 	pixel_y = 2
 	},
@@ -23671,7 +23671,7 @@
 /area/awaymission/complex/greenhouse)
 "ujy" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer"
 	},

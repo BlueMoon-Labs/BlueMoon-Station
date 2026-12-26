@@ -5,7 +5,7 @@
 
 /datum/design/intellicard
 	name = "Intellicard AI Transportation System"
-	desc = "Allows for the construction of an intellicard."
+	desc = "Позволяет изготовить карту для хранения ИИ."
 	id = "intellicard"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 1000, /datum/material/gold = 200)
@@ -15,7 +15,7 @@
 
 /datum/design/paicard
 	name = "Personal Artificial Intelligence Card"
-	desc = "Allows for the construction of a pAI Card."
+	desc = "Позволяет создать карту ПИИ."
 	id = "paicard"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 500, /datum/material/iron = 500)
@@ -61,7 +61,7 @@
 ////////////////////////////////////////
 /datum/design/design_disk
 	name = "Design Storage Disk"
-	desc = "Produce additional disks for storing device designs."
+	desc = "Позволяет изготавливать дополнительные диски для хранения чертежей устройств."
 	id = "design_disk"
 	build_type = PROTOLATHE | AUTOLATHE
 	materials = list(/datum/material/iron = 300, /datum/material/glass = 100)
@@ -71,7 +71,7 @@
 
 /datum/design/design_disk_adv
 	name = "Advanced Design Storage Disk"
-	desc = "Produce additional disks for storing device designs."
+	desc = "Позволяет изготавливать дополнительные диски для хранения чертежей устройств."
 	id = "design_disk_adv"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 300, /datum/material/glass = 100, /datum/material/silver=50)
@@ -81,7 +81,7 @@
 
 /datum/design/tech_disk
 	name = "Technology Data Storage Disk"
-	desc = "Produce additional disks for storing technology data."
+	desc = "Позволяет изготавливать дополнительные диски для хранения технологических данных."
 	id = "tech_disk"
 	build_type = PROTOLATHE | AUTOLATHE
 	materials = list(/datum/material/iron = 300, /datum/material/glass = 100)
@@ -101,7 +101,7 @@
 
 /datum/design/integrated_printer
 	name = "Integrated circuit printer"
-	desc = "This machine provides all necessary things for circuitry."
+	desc = "В этой машине предусмотрено все необходимое для схемотехники."
 	id = "icprinter"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 5000, /datum/material/iron = 10000)
@@ -111,7 +111,7 @@
 
 /datum/design/IC_printer_upgrade_advanced
 	name = "Integrated circuit printer upgrade: Advanced Designs"
-	desc = "This disk allows for integrated circuit printers to print advanced circuitry designs."
+	desc = "Этот диск позволяет принтерам интегральных схем печатать усовершенствованные схемы."
 	id = "icupgadv"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 10000, /datum/material/iron = 10000)
@@ -121,7 +121,7 @@
 
 /datum/design/IC_printer_upgrade_clone
 	name = "Integrated circuit printer upgrade: Instant Cloning"
-	desc = "This disk allows for integrated circuit printers to clone designs instantaneously."
+	desc = "Этот диск позволяет принтерам интегральных схем мгновенно копировать схемы."
 	id = "icupgclo"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 10000, /datum/material/iron = 10000)
@@ -132,7 +132,7 @@
 //CIT ADDITIONS
 /datum/design/drone_shell
 	name = "Drone Shell"
-	desc = "A shell of a maintenance drone, an expendable robot built to perform station repairs."
+	desc = "Корпус обслуживающего дрона, одноразового робота, созданного для ремонта станций."
 	id = "drone_shell"
 	build_type = MECHFAB | PROTOLATHE
 	materials = list(/datum/material/iron = 800, /datum/material/glass = 350)

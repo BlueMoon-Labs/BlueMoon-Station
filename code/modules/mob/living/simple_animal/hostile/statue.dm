@@ -2,7 +2,7 @@
 
 /mob/living/simple_animal/hostile/statue
 	name = "statue" // matches the name of the statue with the flesh-to-stone spell
-	desc = "An incredibly lifelike marble carving. Its eyes seem to follow you.." // same as an ordinary statue with the added "eye following you" description
+	desc = "Невероятно реалистичная мраморная скульптура. Её глаза, кажется, следят за вами.." // same as an ordinary statue with the added "eye following you" description
 	icon = 'icons/obj/statue.dmi'
 	icon_state = "human_male"
 	icon_living = "human_male"
@@ -167,7 +167,7 @@
 // Flicker lights
 /obj/effect/proc_holder/spell/aoe_turf/flicker_lights
 	name = "Flicker Lights"
-	desc = "You will trigger a large amount of lights around you to flicker."
+	desc = "Вы заставите мигать большое количество огней вокруг себя."
 
 	charge_max = 300
 	clothes_req = NONE
@@ -182,7 +182,7 @@
 //Blind AOE
 /obj/effect/proc_holder/spell/aoe_turf/blindness
 	name = "Blindness"
-	desc = "Your prey will be momentarily blind for you to advance on them."
+	desc = "Ваша жертва на мгновение ослепнет, и вы сможете напасть на нее."
 
 	message = "<span class='notice'>You glare your eyes.</span>"
 	charge_max = 600
@@ -199,7 +199,7 @@
 //Toggle Night Vision
 /obj/effect/proc_holder/spell/targeted/night_vision
 	name = "Toggle Nightvision \[ON\]"
-	desc = "Toggle your nightvision mode."
+	desc = "Переключите режим ночного видения."
 
 	charge_max = 10
 	clothes_req = NONE

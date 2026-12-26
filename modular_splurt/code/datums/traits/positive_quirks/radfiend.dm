@@ -36,13 +36,13 @@
 
 /datum/action/rad_fiend
 	name = "Broken Rad Action"
-	desc = "Report this to a coder."
+	desc = "Сообщите об этом программисту."
 	icon_icon = 'icons/effects/effects.dmi'
 	button_icon_state = "static"
 
 /datum/action/rad_fiend/update_glow
 	name = "Modify Glow"
-	desc = "Change your radioactive glow color."
+	desc = "Измените цвет радиоактивного свечения."
 	button_icon_state = "blank"
 
 	// Glow color to use

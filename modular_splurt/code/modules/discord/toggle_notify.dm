@@ -2,7 +2,7 @@
 /client/verb/notify_restart()
 	set category = "OOC"
 	set name = "Notify Restart"
-	set desc = "Notifies you on Discord when the server restarts."
+	set desc = "Уведомляет вас в Discord при перезапуске сервера."
 
 	// Safety checks
 	if(!CONFIG_GET(flag/sql_enabled))

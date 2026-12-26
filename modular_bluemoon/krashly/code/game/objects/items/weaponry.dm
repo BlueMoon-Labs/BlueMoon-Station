@@ -46,7 +46,7 @@
 
 /obj/item/claymore/cerberus/bardiche
 	name = "bardiche"
-	desc = "A huge stick with a blade at the end. Say it's called an ax? In any case, it cuts people well."
+	desc = "Огромная палка с лезвием на конце. Говорите, это называется топором? В любом случае, людей рубит хорошо."
 	icon = 'modular_bluemoon/krashly/icons/obj/weapons/weapons.dmi'
 	icon_state = "bardiche"
 	item_state = "bardiche"
@@ -56,7 +56,7 @@
 
 /obj/item/shield/riot/roman/cerberus
 	name = "wooden shield"
-	desc = "wooden shield with a small iron insert in the middle. Has a handle to make it easier to hold."
+	desc = "деревянный щит с небольшой железной вставкой посередине. Имеет ручку, чтобы было удобнее держать."
 	icon = 'modular_bluemoon/krashly/icons/obj/weapons/weapons.dmi'
 	icon_state = "wbuckler"
 	item_state = "wbuckler"
@@ -65,7 +65,7 @@
 
 /obj/item/shield/riot/roman/paladin
 	name = "paladin shield"
-	desc = "steel shield with a with the cross of the Gray Post Christian Church in the middle."
+	desc = "стальной щит с крестом христианской церкви Грей Пост посередине."
 	icon = 'modular_bluemoon/krashly/icons/obj/weapons/weapons.dmi'
 	icon_state = "paladin"
 	item_state = "paladin"
@@ -74,7 +74,7 @@
 
 /obj/item/gun/energy/taser/bolestrel
 	name = "sparq"
-	desc = "A weapon that uses small darts that cause your opponent to wallow in agony."
+	desc = "Оружие, стреляющее маленькими дротиками, от которых противник корчится в агонии."
 	icon = 'modular_bluemoon/krashly/icons/obj/weapons/weapons.dmi'
 	lefthand_file = 'modular_bluemoon/krashly/icons/mob/inhands/weapons/lefthand.dmi'
 	righthand_file = 'modular_bluemoon/krashly/icons/mob/inhands/weapons/righthand.dmi'
@@ -113,7 +113,7 @@
 
 /obj/item/candle/infinite/candlestick
 	name = "candlestick"
-	desc = "Candlestick with candles. Smells tasty."
+	desc = "Подсвечник со свечами. Пахнет вкусно."
 	icon = 'modular_bluemoon/krashly/icons/obj/weapons/weapons.dmi'
 	icon_state = "candle1_lit"
 	item_state = "candle1_lit"
@@ -149,7 +149,7 @@
 // Chaplain
 /obj/item/nullrod/hadar_red
 	name = "Carnagecarver"
-	desc = "A legendary relic of a devoted servant of his faith. It is a huge, bright red blade from which tongues of red flame emanate. It is ideal for exterminating heretics and all dark lords."
+	desc = "Легендарная реликвия преданного служителя своей веры. Это огромный ярко-красный клинок, из которого исходят языки красного пламени. Идеально подходит для истребления еретиков и всех темных лордов."
 	icon_state = "hadar_sword1"
 	item_state = "hadar_sword1"
 	icon = 'modular_bluemoon/krashly/icons/obj/weapons/tall.dmi'
@@ -181,7 +181,7 @@
 
 /obj/item/nullrod/hadar_red/blue_one
 	name = "Fatebreather"
-	desc = "A legendary relic of a devoted servant of his faith. It is a huge sky-blue blade from which tongues of blue flame emanate. It is ideal for protecting yourself and those following your path."
+	desc = "Легендарная реликвия преданного служителя своей веры. Это огромный небесно-голубой клинок, из которого исходят языки голубого пламени. Он идеально подходит для защиты себя и тех, кто следует по вашему пути."
 	icon_state = "hadar_sword2"
 	item_state = "hadar_sword2"
 

@@ -30,7 +30,7 @@
 
 /obj/item/organ/adamantine_resonator
 	name = "adamantine resonator"
-	desc = "Fragments of adamantine exist in all golems, stemming from their origins as purely magical constructs. These are used to \"hear\" messages from their leaders."
+	desc = "Фрагменты адамантина есть во всех големах, поскольку изначально те были чисто магическими конструкциями. Фрагменты позволяют \"слышать\" сообщения своих лидеров."
 	zone = BODY_ZONE_HEAD
 	slot = ORGAN_SLOT_ADAMANTINE_RESONATOR
 	icon_state = "adamantine_resonator"
@@ -38,7 +38,7 @@
 
 /obj/item/organ/vocal_cords/adamantine
 	name = "adamantine vocal cords"
-	desc = "When adamantine resonates, it causes all nearby pieces of adamantine to resonate as well. Adamantine golems use this to broadcast messages to nearby golems."
+	desc = "Когда адамантин резонирует, он заставляет резонировать и все близлежащие куски адамантина. Адамантиновые големы используют это для передачи сообщений ближайшим големам."
 	actions_types = list(/datum/action/item_action/organ_action/use/adamantine_vocal_cords)
 	icon_state = "adamantine_cords"
 	decay_factor = 0
@@ -65,7 +65,7 @@
 //Colossus drop, forces the listeners to obey certain commands
 /obj/item/organ/vocal_cords/colossus
 	name = "divine vocal cords"
-	desc = "They carry the voice of an ancient god."
+	desc = "Они несут голос древнего бога."
 	icon_state = "voice_of_god"
 	actions_types = list(/datum/action/item_action/organ_action/colossus)
 	var/next_command = 0
@@ -626,7 +626,7 @@
 //Heavily modified voice of god code
 /obj/item/organ/vocal_cords/velvet
 	name = "Velvet chords"
-	desc = "The voice spoken from these just make you want to drift off, sleep and obey."
+	desc = "Этот голос вызывает желание задремать, заснуть и повиноваться."
 	icon_state = "velvet_chords"
 	actions_types = list(/datum/action/item_action/organ_action/velvet)
 	spans = list("velvet")

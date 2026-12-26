@@ -3,7 +3,7 @@ GLOBAL_VAR_INIT(normal_looc_colour, "#6699CC")
 
 /client/verb/looc()
 	set name = "LOOC"
-	set desc = "Local OOC, seen only by those in view."
+	set desc = "Местный ООС, видимый только теми, кто находится в поле зрения."
 	set category = "OOC"
 
 	var/vibe_check = SSdiscord?.check_login(usr)

@@ -1,6 +1,6 @@
 /obj/item/fuel_rod
 	name = "Uranium-235 Fuel Rod"
-	desc = "A titanium sheathed rod containing a measure of enriched uranium-dioxide powder inside, and a breeding blanket of uranium-238 around it, used to kick off a fission reaction and breed plutonium fuel respectivly."
+	desc = "Стержень в титановой оболочке с порошком обогащённого диоксида урана внутри и окружающим его слоем урана-238. Первый запускает реакцию деления, а второй служит для наработки плутониевого топлива."
 	icon = 'icons/obj/control_rod.dmi'
 	icon_state = "irradiated"
 	w_class = WEIGHT_CLASS_BULKY
@@ -54,7 +54,7 @@
 				R.depletion = depletion
 				if(prob(1))
 					R.name = "Plush-239 Fuel Rod"
-					R.desc = "NanoTrasen would like to remind you that it is not liable for any permanent radioactive damage done to its employees."
+					R.desc = "НаноТрейзен напоминает, что не несёт ответственности за необратимые последствия облучения своих сотрудников."
 					R.icon = 'modular_splurt/icons/obj/plushes.dmi' //They forgot ze legionary plushe
 					R.icon_state = "romanian"
 					R.item_state = "romanian"
@@ -82,7 +82,7 @@
 /obj/item/fuel_rod/plutonium
 	fuel_power = 0.20
 	name = "Plutonium-239 Fuel Rod"
-	desc = "A highly energetic titanium sheathed rod containing a sizeable measure of weapons grade plutonium, it's highly efficient as nuclear fuel, but will cause the reaction to get out of control if not properly utilised."
+	desc = "Стержень в титановой оболочке с большим запасом энергии и значительным количеством оружейного плутония внутри. Очень эффективен в качестве ядерного топлива, но при неправильном использовании реакция выйдет из-под контроля."
 	icon_state = "inferior"
 	rad_strength = 1500
 	process = TRUE // for half life code
@@ -95,7 +95,7 @@
 /obj/item/fuel_rod/depleted
 	fuel_power = 0.05
 	name = "Depleted Fuel Rod"
-	desc = "A highly radioactive fuel rod which has expended most of it's useful energy."
+	desc = "Высокорадиоактивный топливный стержень, исчерпавший большую часть полезной энергии."
 	icon_state = "normal"
 	rad_strength = 6000 // smelly
 	depletion_conversion_type = null // It means that it won't turn into anything
@@ -202,7 +202,7 @@
 
 /obj/item/fuel_rod/material/telecrystal
 	name = "Telecrystal Fuel Rod"
-	desc = "A disguised titanium sheathed rod containing several small slots infused with uranium dioxide. Permits the insertion of telecrystals to grow more. Fissiles much faster than its standard counterpart"
+	desc = "Замаскированный стержень в титановой оболочке с несколькими небольшими гнёздами, пропитанными диоксидом урана. Позволяет вставлять телекристаллы для их дальнейшего выращивания. Реакция деления идёт гораздо быстрее, чем в обычном стержне."
 	icon_state = "telecrystal"
 	fuel_power = 0.30 // twice as powerful as a normal rod, you're going to need some engineering autism if you plan to mass produce TC
 	depletion_speed_modifier = 3 // headstart, otherwise it takes two hours
@@ -219,13 +219,13 @@
 		return
 	fuel_power = 0.60 // thrice as powerful as plutonium, you'll want to get this one out quick!
 	name = "Exhausted Telecrystal Fuel Rod"
-	desc = "A highly energetic, disguised titanium sheathed rod containing a number of slots filled with greatly expanded telecrystals which can be removed by hand. It's extremely efficient as nuclear fuel, but will cause the reaction to get out of control if not properly utilised."
+	desc = "Замаскированный стержень в титановой оболочке с большим запасом энергии. В его гнёздах находятся сильно разросшиеся телекристаллы, которые можно извлечь вручную. Чрезвычайно эффективен в качестве ядерного топлива, но при неправильном использовании реакция выйдет из-под контроля."
 	icon_state = "telecrystal_used"
 	AddComponent(/datum/component/radioactive, 3000, src)
 
 /obj/item/fuel_rod/material/bananium
 	name = "Bananium Fuel Rod"
-	desc = "A hilarious heavy-duty fuel rod which fissiles a bit slower than its cowardly counterparts. However, its cutting-edge cosmic clown technology allows rooms for extraordinarily exhilarating extraterrestrial element called bananium to menacingly multiply."
+	desc = "Уморительный усиленный топливный стержень, в котором деление идёт немного медленнее, чем в его трусливых собратьях. Зато передовые космические клоунские технологии позволяют угрожающе размножать необычайно забавный внеземной элемент — бананиум."
 	icon_state = "bananium"
 	fuel_power = 0.15
 	depletion_speed_modifier = 3
@@ -247,6 +247,6 @@
 		return
 	fuel_power = 0.3 // Be warned
 	name = "Fully Grown Bananium Fuel Rod"
-	desc = "A hilarious heavy-duty fuel rod which fissiles a bit slower than it cowardly counterparts. Its greatly grimacing grwoth stage is now over, and bananium outgrowth hums as if it's blatantly honking bike horns."
+	desc = "Уморительный усиленный топливный стержень, в котором деление идёт немного медленнее, чем в его трусливых собратьях. Этап гротескного роста завершён, и нарост бананиума гудит так, словно нагло сигналит велосипедными клаксонами."
 	icon_state = "bananium_used"
 	AddComponent(/datum/component/radioactive, 1250, src)

@@ -1,6 +1,6 @@
 /obj/item/gun/grenadelauncher
 	name = "grenade launcher"
-	desc = "A terrible, terrible thing. It's really awful!"
+	desc = "Ужасная, ужасная вещь. Это действительно ужасно!"
 	icon = 'icons/obj/guns/projectile.dmi'
 	icon_state = "riotgun"
 	item_state = "riotgun"

@@ -117,7 +117,7 @@
 
 /atom/movable/screen/alert/status_effect
 	name = "Curse of Mundanity"
-	desc = "You don't feel any different..."
+	desc = "Ты не чувствуешь никакой разницы..."
 	var/datum/status_effect/attached_effect
 
 /atom/movable/screen/alert/status_effect/Destroy()

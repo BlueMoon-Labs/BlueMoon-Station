@@ -2,7 +2,7 @@
 	icon_state = "passive_vent_map-3"
 
 	name = "passive vent"
-	desc = "It is an open vent."
+	desc = "Открытый вентиляционный канал."
 	can_unwrench = TRUE
 
 	level = 1

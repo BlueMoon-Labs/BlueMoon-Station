@@ -92,7 +92,7 @@
 
 /obj/item/choice_beacon/bouncer
 	name = "personal weapon beacon"
-	desc = "Use this to summon your personal issued sidearm!"
+	desc = "Используйте это, чтобы вызвать свое личное оружие!"
 
 /obj/item/choice_beacon/bouncer/generate_display_names()
 	var/static/list/gun_list
@@ -106,14 +106,14 @@
 
 /obj/item/storage/secure/briefcase/bouncer/advtaser_box
 	name = "\improper Hybrid taser gun box"
-	desc = "A storage case for a high-tech energy firearm."
+	desc = "Кейс для хранения высокотехнологичного энергетического оружия."
 
 /obj/item/storage/secure/briefcase/bouncer/advtaser_box/PopulateContents()
 	new /obj/item/gun/energy/e_gun/advtaser(src)
 
 /obj/item/storage/secure/briefcase/bouncer/e45_box
 	name = "\improper Enforcer handgun box"
-	desc = "A storage case for a Mk. 58 Enforcer. Peace through power!"
+	desc = "Кейс для хранения Mk. 58 Инфорсер. Мир через силу!"
 
 /obj/item/storage/secure/briefcase/bouncer/e45_box/PopulateContents()
 	new /obj/item/gun/ballistic/automatic/pistol/enforcer/nomag(src)

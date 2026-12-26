@@ -4,7 +4,7 @@
 /**********************Facehugger toy**********************/
 /obj/item/clothing/mask/facehugger/toy
 	item_state = "facehugger_inactive"
-	desc = "A toy often used to play pranks on other miners by putting it in their beds. It takes a bit to recharge after latching onto something."
+	desc = "Игрушка, которую часто подкладывают в кровати других шахтёров ради розыгрыша. После того как она за что-нибудь уцепится, ей требуется некоторое время на перезарядку."
 	throwforce = 0
 	real = 0
 	sterile = 1

@@ -6,7 +6,7 @@
 
 /obj/item/hilbertshotel
 	name = "Hilbert's Hotel"
-	desc = "A sphere of what appears to be an intricate network of bluespace. Observing it in detail seems to give you a headache as you try to comprehend the infinite amount of infinitesimally distinct points on its surface."
+	desc = "Сфера, словно сотканная из сложной сети блюспейса. При внимательном разглядывании голова начинает болеть от попыток осмыслить бесконечное множество бесконечно мало различающихся точек на её поверхности."
 	icon_state = "hilbertshotel"
 	w_class = WEIGHT_CLASS_GIGANTIC
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
@@ -699,19 +699,19 @@
 //Turfs and Areas
 /turf/closed/indestructible/hotelwall
 	name = "hotel wall"
-	desc = "A wall designed to protect the security of the hotel's guests."
+	desc = "Стена, обеспечивающая безопасность гостей отеля."
 	icon_state = "hotelwall"
 	canSmoothWith = list(/turf/closed/indestructible/hotelwall)
 	explosion_block = INFINITY
 
 /turf/open/indestructible/hotelwood
-	desc = "Stylish dark wood with extra reinforcement. Secured firmly to the floor to prevent tampering."
+	desc = "Стильное темное дерево с дополнительным усилением. Прочно крепится к полу, чтобы предотвратить несанкционированное вмешательство."
 	icon_state = "wood"
 	footstep = FOOTSTEP_WOOD
 	turf_flags = TURF_FLAGS_DEFAULT
 
 /turf/open/indestructible/hoteltile
-	desc = "Smooth tile with extra reinforcement. Secured firmly to the floor to prevent tampering."
+	desc = "Гладкая плитка с дополнительным армированием. Прочно крепится к полу, чтобы предотвратить несанкционированное вмешательство."
 	icon_state = "showroomfloor"
 	footstep = FOOTSTEP_FLOOR
 	turf_flags = TURF_FLAGS_DEFAULT
@@ -742,7 +742,7 @@
 	explosion_block = INFINITY
 	var/obj/item/hilbertshotel/parentSphere
 	var/roomnumber
-	desc = "The door to this hotel room. Strange, this door doesnt even seem openable. The doorknob, however, seems to buzz with unusual energy..."
+	desc = "Дверь в этот гостиничный номер. Странно, эта дверь, кажется, даже не открывается. Дверная ручка, однако, кажется, гудит с необычной энергией..."
 
 /turf/closed/indestructible/hoteldoor/proc/promptExit(mob/living/user)
 	if(!isliving(user))
@@ -842,7 +842,7 @@
 
 /datum/action/peepholeCancel
 	name = "Cancel View"
-	desc = "Stop looking through the bluespace peephole."
+	desc = "Хватит подглядывать в блюспейс-глазок."
 	button_icon_state = "cancel_peephole"
 
 /datum/action/peepholeCancel/Trigger()

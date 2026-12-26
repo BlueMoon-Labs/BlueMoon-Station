@@ -4,7 +4,7 @@
 
 /obj/item/clothing/mask/facescarf
 	name = "facescarf"
-	desc = "Cover your face like in the cowboy movies. It also has breathtube so you can wear it everywhere!"
+	desc = "Закройте лицо, как в ковбойских фильмах. У него также есть дыхательная трубка, поэтому вы можете носить его повсюду!"
 	icon = 'modular_bluemoon/icons/bitrunning/gimmick_items.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/bitrunning/gimmick_worn.dmi'
 	lefthand_file = 'modular_bluemoon/icons/bitrunning/gimmick_clothing_lefthand.dmi'
@@ -56,7 +56,7 @@
 /obj/item/storage/medkit/surgery
 	parent_type = /obj/item/storage/firstaid/surgery
 	name = "surgical medkit"
-	desc = "A high capacity aid kit for doctors, full of medical supplies and basic surgical equipment."
+	desc = "Аптечка большой емкости для врачей, полная медикаментов и основного хирургического оборудования."
 	icon_state = "firstaid-surgery"
 	item_state = "medkit-surgical"
 
@@ -83,7 +83,7 @@
 /obj/item/food/canned/larvae
 	parent_type = /obj/item/reagent_containers/food/snacks/cannedpeaches
 	name = "canned bee larva"
-	desc = "A can of bee larva packaged in honey. Probably appetizing to someone."
+	desc = "Банка пчелиных личинок в мёде. Наверное, кому-то это кажется аппетитным."
 	icon = 'modular_bluemoon/icons/bitrunning/gimmick_items.dmi'
 	icon_state = "larvae"
 	list_reagents = list(
@@ -95,7 +95,7 @@
 
 /obj/item/clothing/glasses/cover/eyepatch/medical/chuuni
 	name = "medical eyepatch"
-	desc = "Used by space weeaboos to pretend their eye isn't there, and crewmembers who actually lost their eye to pretend their eye is there."
+	desc = "Космические анимешники используют её, чтобы притвориться, будто у них нет глаза, а члены экипажа, действительно потерявшие глаз, — чтобы притвориться, будто он на месте."
 	icon_state = "medeyepatch"
 	base_icon_state = "medeyepatch"
 	resistance_flags = FIRE_PROOF | ACID_PROOF
@@ -137,7 +137,7 @@
 
 /obj/item/clothing/gloves/boxing/evil
 	name = "evil boxing gloves"
-	desc = "These strange gloves radiate an unusually evil aura."
+	desc = "Эти странные перчатки излучают необычайно злую ауру."
 	icon = 'modular_bluemoon/icons/bitrunning/gimmick_items.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/bitrunning/gimmick_worn.dmi'
 	lefthand_file = 'modular_bluemoon/icons/bitrunning/gimmick_clothing_lefthand.dmi'
@@ -148,7 +148,7 @@
 
 /obj/item/clothing/suit/costume/wellworn_shirt/graphic
 	name = "well-worn graphic shirt"
-	desc = "A worn out, curiously comfortable t-shirt with a character from Phanic the Weasel on the front. It reminds you of when the series was still good; way back in 2500."
+	desc = "Изношенная, на удивление удобная футболка с персонажем из «Ласки Фаника» спереди. Напоминает о временах, когда серия ещё была хороша, — о далёком 2500 году."
 	icon = 'modular_bluemoon/icons/bitrunning/gimmick_items.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/bitrunning/gimmick_worn.dmi'
 	icon_state = "graphic_shirt"
@@ -158,7 +158,7 @@
 
 /obj/item/clothing/shoes/sandal/alt
 	name = "black sandals"
-	desc = "A pair of shiny black wooden sandals."
+	desc = "Пара блестящих черных деревянных сандалий."
 	icon = 'modular_bluemoon/icons/bitrunning/gimmick_items.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/bitrunning/gimmick_worn.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/bitrunning/gimmick_worn.dmi'
@@ -173,7 +173,7 @@
 /obj/item/storage/bag/quiver/endless
 	parent_type = /obj/item/storage/belt/quiver/full
 	name = "endless quiver"
-	desc = "Holds arrows for your bow. A deep digital void is contained within."
+	desc = "Вмещает стрелы для вашего лука. Внутри — бездонная цифровая пустота."
 
 /obj/item/storage/bag/quiver/endless/ComponentInitialize()
 	. = ..()
@@ -197,7 +197,7 @@
 /obj/item/ammo_casing/arrow/holy/blazing
 	parent_type = /obj/item/ammo_casing/caseless/arrow/ash
 	name = "blazing star arrow"
-	desc = "A holy diver seeking its target, blessed with fire. Will ignite on hit, destroying the arrow. But if you hit an already ignited target...?"
+	desc = "Благословлённый огнём святой ныряльщик, ищущий свою цель. При попадании поджигает цель, а сама стрела сгорает. Но что, если попасть в уже горящую цель...?"
 	icon = 'modular_bluemoon/icons/bitrunning/gimmick_items.dmi'
 	icon_state = "flaming_arrow"
 	item_state = "flaming_arrow"
@@ -205,7 +205,7 @@
 
 /obj/item/projectile/bullet/arrow/blazing
 	name = "blazing arrow"
-	desc = "THE UNMATCHED POWER OF THE SUN"
+	desc = "НЕПРЕВЗОЙДЕННАЯ СИЛА СОЛНЦА"
 	icon = 'modular_bluemoon/icons/bitrunning/gimmick_items.dmi'
 	icon_state = "flaming_arrow_projectile"
 	damage = 25
@@ -228,7 +228,7 @@
 /obj/item/storage/toolbox/fishing/small
 	parent_type = /obj/item/storage/toolbox/mechanical
 	name = "compact fishing toolbox"
-	desc = "Contains everything you need for your fishing trip. Except for the bait."
+	desc = "Содержит все необходимое для рыбалки. Кроме наживки."
 	icon = 'modular_bluemoon/icons/bitrunning/gimmick_items.dmi'
 	icon_state = "teal"
 	item_state = "toolbox_teal"
@@ -261,7 +261,7 @@
 /obj/item/food/drug/saturnx
 	parent_type = /obj/item/reagent_containers/food/snacks
 	name = "saturnX glob"
-	desc = "A congealed glob of pure saturnX.\nThis compound was first discovered during the infancy of cloaking technology and at the time thought to be a promising candidate agent. It was withdrawn for consideration after the researchers discovered a slew of associated safety issues including thought disorders and hepatoxicity.\nIt has since attained some limited popularity as a street drug."
+	desc = "Застывший сгусток чистого СатурнаX.\nЭто соединение впервые обнаружили на заре развития технологий маскировки и тогда считали перспективным средством для их реализации. От его использования отказались, когда исследователи выявили множество рисков для здоровья, включая расстройства мышления и токсическое воздействие на печень.\nС тех пор оно приобрело некоторую популярность в качестве уличного наркотика."
 	icon = 'modular_bluemoon/icons/bitrunning/gimmick_items.dmi'
 	icon_state = "saturnx_glob"
 	list_reagents = list(/datum/reagent/drug/saturnx = 10)
@@ -311,7 +311,7 @@
 /obj/item/reagent_containers/cup/blastoff_ampoule
 	parent_type = /obj/item/reagent_containers/food/drinks
 	name = "bLaSToFF ampoule"
-	desc = "A small ampoule. The liquid inside appears to be boiling violently.\nYou suspect it contains bLasSToFF; the drug thought to be the cause of the infamous Luna nightclub mass casualty incident."
+	desc = "Маленькая ампула. Кажется, что жидкость внутри бурно кипит. \nВы подозреваете, что она содержит bLasSToFF; препарат считается причиной печально известного инцидента с массовыми жертвами в ночном клубе «Луна»."
 	icon = 'modular_bluemoon/icons/bitrunning/gimmick_items.dmi'
 	icon_state = "blastoff_ampoule"
 	base_icon_state = "blastoff_ampoule"
@@ -462,7 +462,7 @@
 /obj/item/reagent_containers/hypospray/medipen/methamphetamine
 	parent_type = /obj/item/reagent_containers/hypospray/medipen
 	name = "methamphetamine medipen"
-	desc = "Contains a relatively safe quantity of methamphetamine, along with mannitol to ensure that brain damage is kept at a minimum."
+	desc = "Содержит относительно безопасное количество метамфетамина, а также маннита, чтобы свести к минимуму повреждение головного мозга."
 	volume = 24
 	amount_per_transfer_from_this = 24
 	list_reagents = list(

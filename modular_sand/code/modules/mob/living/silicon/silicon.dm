@@ -7,7 +7,7 @@
 /mob/living/silicon/verb/robot_nom(mob/living/T in oview(1))
 	set name = "Eat Mob"
 	set category = "Vore"
-	set desc = "Allows you to eat someone."
+	set desc = "Позволяет съесть кого-то."
 
 	if(!CHECK_BITFIELD(T.vore_flags, DEVOURABLE))
 		to_chat(src, "<span class='warning'>System error: Unauthorized operation.</span>")

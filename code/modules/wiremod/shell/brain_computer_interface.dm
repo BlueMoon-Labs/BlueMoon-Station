@@ -1,6 +1,6 @@
 /obj/item/organ/cyberimp/bci
 	name = "brain-computer interface"
-	desc = "An implant that can be placed in a user's head to control circuits using their brain."
+	desc = "Имплантат для установки в голову пользователя, позволяющий управлять схемами силой мысли."
 	icon = 'icons/obj/wiremod.dmi'
 	icon_state = "bci"
 	zone = BODY_ZONE_HEAD
@@ -35,7 +35,7 @@
 
 /obj/item/circuit_component/bci_action
 	display_name = "BCI Action"
-	desc = "Represents an action the user can take when implanted with the brain-computer interface."
+	desc = "Представляет действие, доступное пользователю с вживлённым интерфейсом «мозг-компьютер»."
 	required_shells = list(/obj/item/organ/cyberimp/bci)
 
 	/// The icon of the button
@@ -155,7 +155,7 @@
 
 /obj/item/circuit_component/bci_core
 	display_name = "BCI Core"
-	desc = "Controls the core operations of the BCI."
+	desc = "Контролирует основные операции BCI."
 
 	/// A reference to the action button to look at charge/get info
 	var/datum/action/innate/bci_charge_action/charge_action
@@ -320,7 +320,7 @@
 
 /obj/machinery/bci_implanter
 	name = "brain-computer interface manipulation chamber"
-	desc = "A machine that, when given a brain-computer interface, will implant it into an occupant. Otherwise, will remove any brain-computer interfaces they already have."
+	desc = "Устройство, вживляющее загруженный интерфейс «мозг-компьютер» находящемуся внутри пациенту. Если интерфейс не загружен, извлекает уже имеющиеся у пациента интерфейсы."
 	circuit = /obj/item/circuitboard/machine/bci_implanter
 	icon = 'icons/obj/machines/bci_implanter.dmi'
 	icon_state = "bci_implanter"

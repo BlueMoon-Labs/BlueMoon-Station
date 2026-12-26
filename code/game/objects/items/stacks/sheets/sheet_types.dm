@@ -168,7 +168,7 @@ GLOBAL_LIST_INIT(metal_recipes, list ( \
 
 /obj/item/stack/sheet/metal
 	name = "metal"
-	desc = "Sheets made out of metal."
+	desc = "Листы из металла."
 	singular_name = "metal sheet"
 	icon_state = "sheet-metal"
 	item_state = "sheet-metal"
@@ -253,7 +253,7 @@ GLOBAL_LIST_INIT(plasteel_recipes, list ( \
 /obj/item/stack/sheet/plasteel
 	name = "plasteel"
 	singular_name = "plasteel sheet"
-	desc = "This sheet is an alloy of iron and plasma."
+	desc = "Этот лист представляет собой сплав железа и плазмы."
 	icon_state = "sheet-plasteel"
 	item_state = "sheet-metal"
 	custom_materials = list(/datum/material/iron=MINERAL_MATERIAL_AMOUNT, /datum/material/plasma=MINERAL_MATERIAL_AMOUNT)
@@ -291,7 +291,7 @@ GLOBAL_LIST_INIT(bamboo_recipes, list ( \
 
 /obj/item/stack/sheet/mineral/bamboo
 	name = "bamboo cuttings"
-	desc = "Finely cut bamboo sticks."
+	desc = "Аккуратно нарезанные бамбуковые палочки."
 	singular_name = "cut bamboo"
 	icon_state = "sheet-bamboo"
 	item_state = "sheet-bamboo"
@@ -371,7 +371,7 @@ GLOBAL_LIST_INIT(cloth_recipes, list ( \
 
 /obj/item/stack/sheet/cloth
 	name = "cloth"
-	desc = "Is it cotton? Linen? Denim? Burlap? Canvas? You can't tell."
+	desc = "Это хлопок? Лён? Джинсовая ткань? Мешковина? Холст? Не разобрать."
 	singular_name = "cloth roll"
 	icon_state = "sheet-cloth"
 	item_state = "sheet-cloth"
@@ -408,7 +408,7 @@ GLOBAL_LIST_INIT(durathread_recipes, list ( \
 
 /obj/item/stack/sheet/durathread
 	name = "durathread"
-	desc = "A fabric sown from incredibly durable threads, known for its usefulness in armor production."
+	desc = "Ткань, сшитая из невероятно прочных нитей, известная своей пригодностью для производства доспехов."
 	singular_name = "durathread roll"
 	icon_state = "sheet-durathread"
 	item_state = "sheet-cloth"
@@ -511,7 +511,7 @@ GLOBAL_LIST_INIT(cardboard_recipes, list ( \
 
 /obj/item/stack/sheet/cardboard	//BubbleWrap //it's cardboard you fuck
 	name = "cardboard"
-	desc = "Large sheets of card, like boxes folded flat."
+	desc = "Большие листы картона, похожие на сложенные плоско коробки."
 	singular_name = "cardboard sheet"
 	icon_state = "sheet-card"
 	custom_materials = list(/datum/material/cardboard = MINERAL_MATERIAL_AMOUNT)
@@ -560,7 +560,7 @@ GLOBAL_LIST_INIT(runed_metal_recipes, list ( \
 
 /obj/item/stack/sheet/runed_metal
 	name = "runed metal"
-	desc = "Sheets of cold metal with shifting inscriptions writ upon them."
+	desc = "Листы холодного металла с постоянно меняющимися надписями."
 	singular_name = "runed metal sheet"
 	icon_state = "sheet-runed"
 	item_state = "sheet-runed"
@@ -639,7 +639,7 @@ GLOBAL_LIST_INIT(brass_recipes, list ( \
 
 /obj/item/stack/tile/brass
 	name = "brass"
-	desc = "Sheets made out of brass."
+	desc = "Листы из латуни."
 	singular_name = "brass sheet"
 	icon_state = "sheet-brass"
 	item_state = "sheet-brass"
@@ -702,7 +702,7 @@ GLOBAL_LIST_INIT(bronze_recipes, list ( \
 
 /obj/item/stack/sheet/bronze
 	name = "brass"
-	desc = "On closer inspection, what appears to be wholly-unsuitable-for-building brass is actually more structurally stable bronze."
+	desc = "При ближайшем рассмотрении то, что казалось совершенно непригодной для строительства латунью, оказывается более прочной бронзой."
 	singular_name = "bronze sheet"
 	icon_state = "sheet-brass"
 	item_state = "sheet-brass"
@@ -731,7 +731,7 @@ GLOBAL_LIST_INIT(bronze_recipes, list ( \
  */
 /obj/item/stack/sheet/lessergem
 	name = "lesser gems"
-	desc = "Rare kind of gems which are only gained by blood sacrifice to minor deities. They are needed in crafting powerful objects."
+	desc = "Редкий вид драгоценных камней, которые можно получить только путем кровавых жертвоприношений второстепенным божествам. Они нужны при крафте мощных предметов."
 	singular_name = "lesser gem"
 	icon_state = "sheet-lessergem"
 	item_state = "sheet-lessergem"
@@ -740,7 +740,7 @@ GLOBAL_LIST_INIT(bronze_recipes, list ( \
 
 /obj/item/stack/sheet/greatergem
 	name = "greater gems"
-	desc = "Rare kind of gems which are only gained by blood sacrifice to minor deities. They are needed in crafting powerful objects."
+	desc = "Редкий вид драгоценных камней, которые можно получить только путем кровавых жертвоприношений второстепенным божествам. Они нужны при крафте мощных предметов."
 	singular_name = "greater gem"
 	icon_state = "sheet-greatergem"
 	item_state = "sheet-greatergem"
@@ -765,7 +765,7 @@ GLOBAL_LIST_INIT(bone_recipes, list(
 	item_state = "sheet-bone"
 	custom_materials = list(/datum/material/bone = MINERAL_MATERIAL_AMOUNT)
 	singular_name = "bone"
-	desc = "Someone's been drinking their milk."
+	desc = "Кто-то явно пил молоко."
 	force = 7
 	throwforce = 5
 	max_amount = 12
@@ -802,7 +802,7 @@ GLOBAL_LIST_INIT(plastic_recipes, list(
 
 /obj/item/stack/sheet/plastic
 	name = "plastic"
-	desc = "Compress dinosaur over millions of years, then refine, split and mold, and voila! You have plastic."
+	desc = "Сжимайте динозавра в течение миллионов лет, затем очищайте, разделяйте и формуйте, и вуаля! У вас есть пластик."
 	singular_name = "plastic sheet"
 	icon_state = "sheet-plastic"
 	item_state = "sheet-plastic"
@@ -831,7 +831,7 @@ new /datum/stack_recipe("paper frame door", /obj/structure/mineral_door/paperfra
 
 /obj/item/stack/sheet/paperframes
 	name = "paper frames"
-	desc = "A thin wooden frame with paper attached."
+	desc = "Тонкая деревянная рамка с прикрепленной бумагой."
 	singular_name = "paper frame"
 	icon_state = "sheet-paper"
 	item_state = "sheet-paper"
@@ -855,7 +855,7 @@ new /datum/stack_recipe("paper frame door", /obj/structure/mineral_door/paperfra
 //durathread and cotton raw
 /obj/item/stack/sheet/cotton
 	name = "raw cotton bundle"
-	desc = "A bundle of raw cotton ready to be spun on the loom."
+	desc = "Пучок хлопка-сырца, готовый к прядению на ткацком станке."
 	max_amount = 80
 	singular_name = "raw cotton ball"
 	icon_state = "sheet-cotton"
@@ -875,7 +875,7 @@ new /datum/stack_recipe("paper frame door", /obj/structure/mineral_door/paperfra
 
 /obj/item/stack/sheet/cotton/durathread
 	name = "raw durathread bundle"
-	desc = "A bundle of raw durathread ready to be spun on the loom."
+	desc = "Пучок необработанного волокна дюраткани, готовый к прядению на ткацком станке."
 	singular_name = "raw durathread ball"
 	icon_state = "sheet-durathreadraw"
 	merge_type = /obj/item/stack/sheet/cotton/durathread
@@ -885,7 +885,7 @@ new /datum/stack_recipe("paper frame door", /obj/structure/mineral_door/paperfra
 
 /obj/item/stack/sheet/meat
 	name = "meat sheets"
-	desc = "Something's bloody meat compressed into a nice solid sheet"
+	desc = "Чьё-то окровавленное мясо, спрессованное в аккуратный твёрдый лист."
 	singular_name = "meat sheet"
 	icon_state = "sheet-meat"
 	material_flags = MATERIAL_COLOR
@@ -903,7 +903,7 @@ new /datum/stack_recipe("paper frame door", /obj/structure/mineral_door/paperfra
 
 /obj/item/stack/sheet/pizza
 	name = "pepperoni sheetzzas"
-	desc = "It's a delicious pepperoni sheetzza!"
+	desc = "Это вкуснейшая лист-пицца с пепперони!"
 	singular_name = "pepperoni sheetzza"
 	icon_state = "sheet-pizza"
 	custom_materials = list(/datum/material/pizza = MINERAL_MATERIAL_AMOUNT)
@@ -920,7 +920,7 @@ new /datum/stack_recipe("paper frame door", /obj/structure/mineral_door/paperfra
 
 /obj/item/stack/sheet/sandblock
 	name = "blocks of sand"
-	desc = "You're too old to be playing with sandcastles. Now you build... sandstations."
+	desc = "Вы уже слишком взрослые для замков из песка. Теперь вы строите... песочные станции."
 	singular_name = "block of sand"
 	icon_state = "sheet-sandstone"
 	custom_materials = list(/datum/material/sand = MINERAL_MATERIAL_AMOUNT)

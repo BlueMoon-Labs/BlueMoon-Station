@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/the_mosley
 	name = "The Mosley"
-	desc = "A massive, unknown creature with powerful muscles, glittering-purple claws, and aggression to match."
+	desc = "Массивное неизвестное существо с мощными мускулами, блестящими фиолетовыми когтями и соответствующей агрессией."
 	icon = 'modular_splurt/icons/mobs/werewolf.dmi'
 	icon_state = "The_Mosley_idle"
 	icon_living = "The_Mosley_idle"
@@ -50,7 +50,7 @@
 
 /mob/living/simple_animal/hostile/the_mosley/pacifist
 	name = "Friendly Mosley"
-	desc = "A massive, unknown creature with powerful muscles, glittering-purple claws, and aggression to match."
+	desc = "Массивное неизвестное существо с мощными мускулами, блестящими фиолетовыми когтями и соответствующей агрессией."
 	werewolf_mode = "friendly"
 	friendly_verb_continuous = "howls at"
 	friendly_verb_simple = "howl at"

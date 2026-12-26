@@ -4,7 +4,7 @@
 
 /obj/item/clothing/head/helmet/goner
 	name = "trencher helmet"
-	desc = "A No Man's Land-type helmet with purple paint applied."
+	desc = "Шлем типа No Man's Land с нанесенной фиолетовой краской."
 	icon = 'modular_splurt/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi'
 	icon_state = "goner_helmet"
@@ -13,12 +13,12 @@
 
 /obj/item/clothing/head/helmet/goner/fake
 	name = "trencher helmet replica"
-	desc = "A plastic helmet with purple paint applied. Protects as best as cardboard box labeled 'Bomb Shelter'."
+	desc = "Пластиковый шлем, покрытый фиолетовой краской. Защищает не лучше картонной коробки с надписью «Бомбоубежище»."
 	armor_type = /datum/armor/none
 
 /obj/item/clothing/head/helmet/goner/fake/poly
 	name = "polychromic trencher helmet"
-	desc = "A plastic helmet with polychromic spot. Protects as best as cardboard box labeled 'Bomb Shelter'."
+	desc = "Пластиковый шлем с полихромным пятном. Защищает не лучше картонной коробки с надписью «Бомбоубежище»."
 	var/list/poly_colors = list("#D9D9D9")
 
 /obj/item/clothing/head/helmet/goner/fake/poly/ComponentInitialize()
@@ -27,39 +27,39 @@
 
 /obj/item/clothing/head/helmet/goner/red
 	name = "red trencher helmet"
-	desc = "A No Man's Land-type helmet with red paint applied."
+	desc = "Шлем типа No Man's Land с нанесением красной краски."
 	icon_state = "goner_helmet_r"
 
 /obj/item/clothing/head/helmet/goner/green
 	name = "green trencher helmet"
-	desc = "A No Man's Land-type helmet with green paint applied."
+	desc = "Шлем типа No Man's Land с нанесенной зеленой краской."
 	icon_state = "goner_helmet_g"
 
 /obj/item/clothing/head/helmet/goner/blue
 	name = "blue trencher helmet"
-	desc = "A No Man's Land-type helmet with blue paint applied."
+	desc = "Шлем типа No Man's Land с нанесенной синей краской."
 	icon_state = "goner_helmet_b"
 
 /obj/item/clothing/head/helmet/goner/yellow
 	name = "yellow trencher helmet"
-	desc = "A No Man's Land-type helmet with yellow paint applied."
+	desc = "Шлем типа No Man's Land с нанесением желтой краски."
 	icon_state = "goner_helmet_y"
 
 /obj/item/clothing/head/helmet/goner/officer
 	name = "trencher officer cap"
-	desc = "An army officer cap with purple pin."
+	desc = "Армейская офицерская фуражка с фиолетовым значком."
 	icon_state = "goner_offcap"
 	dynamic_hair_suffix = ""
 	flags_inv = 0
 
 /obj/item/clothing/head/helmet/goner/officer/fake
 	name = "trencher officer cap replica"
-	desc = "A cheap officer cap. Great for people with Napoleon complex."
+	desc = "Дешевая офицерская фуражка. Отлично подходит для людей с комплексом Наполеона."
 	armor_type = /datum/armor/none
 
 /obj/item/clothing/head/helmet/goner/officer/fake/poly
 	name = "polychromic trencher officer cap"
-	desc = "A cheap officer cap with polychromic pin."
+	desc = "Дешёвая офицерская фуражка с полихромным значком."
 	var/list/poly_colors = list("#F2F2F2")
 
 /obj/item/clothing/head/helmet/goner/officer/fake/poly/classic
@@ -72,20 +72,20 @@
 
 /obj/item/clothing/head/helmet/goner/officer/red
 	name = "red trencher officer cap"
-	desc = "An army officer cap with red pin."
+	desc = "Армейская офицерская фуражка с красным значком."
 	icon_state = "goner_offcap_r"
 
 /obj/item/clothing/head/helmet/goner/officer/green
 	name = "green trencher officer cap"
-	desc = "An army officer cap with green pin."
+	desc = "Армейская офицерская фуражка с зелёным значком."
 	icon_state = "goner_offcap_g"
 
 /obj/item/clothing/head/helmet/goner/officer/blue
 	name = "blue trencher officer cap"
-	desc = "An army officer cap with blue pin."
+	desc = "Армейская офицерская фуражка с синим значком."
 	icon_state = "goner_offcap_b"
 
 /obj/item/clothing/head/helmet/goner/officer/yellow
 	name = "yellow trencher officer cap"
-	desc = "An army officer cap with yellow pin."
+	desc = "Армейская офицерская фуражка с жёлтым значком."
 	icon_state = "goner_offcap_y"

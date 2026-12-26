@@ -1,45 +1,45 @@
 /obj/structure/sign/flag
 	name = "flag of the IT Division"
-	desc = "The flag of the Nanotrasen IT Division. Bears a symbol that only makes sense to those that understand."
+	desc = "Флаг IT-подразделения НаноТрейзен. На нём изображён символ, смысл которого ясен лишь посвящённым."
 	icon = 'modular_bluemoon/icons/obj/aesthetics/flag/flags.dmi'
 	icon_state = "flag_coder"
 
 /obj/structure/sign/flag/nanotrasen
 	name = "flag of Nanotrasen"
-	desc = "The official corporate flag of Nanotrasen. Mostly flown as a ceremonial piece, or to mark land on a new frontier."
+	desc = "Официальный корпоративный флаг НаноТрейзен. Обычно его поднимают на церемониях или для обозначения владений на вновь осваиваемых территориях."
 	icon_state = "flag_nt"
 
 /obj/structure/sign/flag/ssc
 	name = "flag of the Spinward Stellar Coalition"
-	desc = "The flag of the Independent Coalition of the Spinward Sector. The colours represent panslavism, and the three stars represent the three central systems of the SSC."
+	desc = "Флаг Независимой коалиции Спинвардного сектора. Цвета символизируют панславизм, а три звезды — три центральные системы коалиции."
 	icon_state = "flag_ssc"
 
 /obj/structure/sign/flag/terragov
 	name = "flag of SolFed"
-	desc = "The flag of Solar Federation. It's a symbol of humanity no matter where they go, or how much they wish it wasn't."
+	desc = "Флаг Солнечной Федерации. Он символизирует человечество, куда бы люди ни отправились и как бы ни желали, чтобы это было не так."
 	icon_state = "flag_solfed"
 
 /obj/structure/sign/flag/tizira
 	name = "flag of the Tiziran Empire"
-	desc = "The flag of the Great Empire of Tizira. Depending on who you ask, it represents strength or being stuck in the past."
+	desc = "Флаг Великой Империи Тизира. Для одних он символизирует силу, для других — неспособность расстаться с прошлым."
 	icon_state = "flag_tizira"
 
 /obj/structure/sign/flag/mothic
 	name = "flag of the Grand Nomad Fleet"
-	desc = "The flag of the Mothic Grand Nomad Fleet. A classic naval ensign, its use has superceded the old national flag which can be seen in its canton."
+	desc = "Флаг Великого кочевого флота молей. Классический военно-морской флаг, вытеснивший старый национальный флаг, который теперь можно увидеть в его верхнем углу у древка."
 	icon_state = "flag_mothic"
 
 /obj/structure/sign/flag/mars
 	name = "flag of the Martian Republic"
-	desc = "The flag of Mars. The original revolutionary flag that was used during the Martian Rebellions"
+	desc = "Флаг Марса. Оригинальный революционный флаг, который использовался во время марсианских восстаний."
 	icon_state = "flag_mars"
 
 /obj/structure/sign/flag/mars_sol
 	name = "flag of the Martian Republic"
-	desc = "The flag of Mars under the SolFed authority."
+	desc = "Флаг Марса под управлением Солнечной Федерации."
 	icon_state = "flag_mars_sol"
 
 /obj/structure/sign/flag/ger_sol
 	name = "flag of the Fegeral Republic of Germany"
-	desc = "The flag of the German Republic under the SolFed authority."
+	desc = "Флаг Германской Республики под властью Солнечной Федерации."
 	icon_state = "flag_ger_sol"

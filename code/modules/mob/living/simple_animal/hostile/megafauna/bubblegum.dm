@@ -25,7 +25,7 @@ Difficulty: Hard
 
 /mob/living/simple_animal/hostile/megafauna/bubblegum
 	name = "bubblegum"
-	desc = "In what passes for a hierarchy among slaughter demons, this one is king."
+	desc = "В иерархии демонов-убийц этот — король."
 	health = 3000
 	maxHealth = 3000
 	attack_verb_continuous = "rends"
@@ -61,7 +61,7 @@ Difficulty: Hard
 /obj/item/gps/internal/bubblegum
 	icon_state = null
 	gpstag = "Bloody Signal"
-	desc = "You're not quite sure how a signal can be bloody."
+	desc = "Вы не совсем понимаете, как сигнал может быть кровавым."
 	invisibility = 100
 
 /mob/living/simple_animal/hostile/megafauna/bubblegum/BiologicalLife(seconds, times_fired)
@@ -163,7 +163,7 @@ Difficulty: Hard
 
 /mob/living/simple_animal/hostile/asteroid/hivelordbrood/slaughter
 	name = "slaughterling"
-	desc = "Though not yet strong enough to create a true physical form, it's nonetheless determined to murder you."
+	desc = "Хотя он еще недостаточно силен, чтобы создать истинную физическую форму, он, тем не менее, полон решимости убить вас."
 	icon_state = "bloodbrood"
 	icon_living = "bloodbrood"
 	icon_aggro = "bloodbrood"

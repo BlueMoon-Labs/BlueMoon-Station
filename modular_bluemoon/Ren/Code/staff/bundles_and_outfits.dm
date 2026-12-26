@@ -97,7 +97,7 @@
 // 8. Боевые наборы FTU. Доступны охранникам корабля FTU во время мидгейм ивента торговцев
 /obj/item/storage/backpack/satchel/ftu
 	name = "Trading Looking Satchel Bag"
-	desc = "A large satchel bag for holding extra tactical supplies."
+	desc = "Большая сумка-сэтчел для хранения дополнительных тактических принадлежностей."
 
 /obj/item/storage/backpack/satchel/ftu/shootgun
 	name = "Набор №473. Спецификация: Инженер. Основное оружие: AA12"

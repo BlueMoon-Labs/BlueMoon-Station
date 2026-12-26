@@ -176,7 +176,7 @@
 
 /obj/effect/mob_spawn/human/medieval
 	name = "\improper Improvised sleeper"
-	desc = "A body bag poked with holes, currently being used as a sleeping bag. Someone seems to be sleeping inside of it."
+	desc = "Дырявый мешок для трупов, который в настоящее время используется как спальный мешок. Кажется, внутри него кто-то спит."
 	icon = 'icons/obj/bodybag.dmi'
 	icon_state = "bodybag"
 	mob_name = "a medieval warmonger"
@@ -211,7 +211,7 @@
 
 /obj/effect/mob_spawn/human/medieval/warlord
 	name = "\improper Warlord's throne"
-	desc = "A makeshift throne constructed from scrap metal and bones. It looks imposing and dangerous."
+	desc = "Импровизированный трон, построенный из металлолома и костей. Выглядит внушительно и опасно."
 	icon = 'icons/obj/chairs.dmi'
 	icon_state = "brass_chair"
 	roundstart = FALSE
@@ -238,7 +238,7 @@
 
 /obj/structure/fermenting_barrel/black_powder
 	name = "gunpowder barrel"
-	desc = "A large wooden barrel for holding gunpowder. You'll need to take from this to load the cannons."
+	desc = "Большая деревянная бочка с порохом. Возьмите отсюда порох для заряжания пушек."
 	var/mob/living/last_attacker
 
 /obj/structure/fermenting_barrel/black_powder/Initialize(mapload)
@@ -283,7 +283,7 @@
 
 /obj/structure/fermenting_barrel/thermite
 	name = "thermite barrel"
-	desc = "A large wooden barrel for holding thermite. Use this to make a big flipping hole on walls."
+	desc = "Большая деревянная бочка для хранения термита. Используйте это, чтобы сделать большую дыру в стене."
 
 /obj/structure/fermenting_barrel/thermite/Initialize(mapload)
 	. = ..()
@@ -349,7 +349,7 @@
 
 /obj/item/storage/belt/iron_tasset
 	name = "tasseted iron belt"
-	desc = "A fine leather belt that's been sleeved within many segments of iron, and further reinforced with the tassets of a fluted cuirass."
+	desc = "Добротный кожаный пояс, обшитый железными сегментами и дополнительно усиленный набедренными щитками рифлёной кирасы."
 	icon_state = "irontasset"
 	item_state = "irontasset"
 	mob_overlay_icon = 'icons/mob/clothing/belt.dmi'
@@ -369,7 +369,7 @@
 
 /obj/item/storage/belt/gold_tasset
 	name = "tasseted gold belt"
-	desc = "A fine leather belt that's been sleeved within many segments of steel, and further reinforced with the tassets of a fluted cuirass."
+	desc = "Добротный кожаный пояс, обшитый стальными сегментами и дополнительно усиленный набедренными щитками рифлёной кирасы."
 	icon_state = "goldtasset"
 	item_state = "goldtasset"
 	mob_overlay_icon = 'icons/mob/clothing/belt.dmi'

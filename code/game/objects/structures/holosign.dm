@@ -46,13 +46,13 @@
 
 /obj/structure/holosign/wetsign
 	name = "wet floor sign"
-	desc = "The words flicker as if they mean nothing."
+	desc = "Слова мерцают, как будто ничего не значат."
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "holosign"
 
 /obj/structure/holosign/barrier
 	name = "holo barrier"
-	desc = "A short holographic barrier which can only be passed by walking."
+	desc = "Невысокий голографический барьер, через который можно пройти только шагом."
 	icon_state = "holosign_sec"
 	pass_flags_self = PASSTABLE | PASSGRILLE | PASSGLASS | LETPASSTHROW
 	density = TRUE
@@ -100,7 +100,7 @@
 
 /obj/structure/holosign/barrier/firelock
 	name = "holo firelock"
-	desc = "A holographic barrier resembling a firelock. Though it does not prevent solid objects or gas from passing through, temperature changes are kept out."
+	desc = "Голографический барьер, напоминающий огневой шлюз. Хотя он не препятствует прохождению твердых предметов или газа, изменения температуры не допускаются."
 	icon_state = "holo_firelock"
 	density = FALSE
 	anchored = TRUE
@@ -136,7 +136,7 @@
 
 /obj/structure/holosign/barrier/cyborg
 	name = "Energy Field"
-	desc = "A fragile energy field that blocks movement. Excels at blocking lethal projectiles."
+	desc = "Хрупкое энергетическое поле, блокирующее движение. Превосходно блокирует смертоносные снаряды."
 	density = TRUE
 	max_integrity = 10
 	allow_walk = 0
@@ -151,7 +151,7 @@
 
 /obj/structure/holosign/barrier/medical
 	name = "\improper PENLITE holobarrier"
-	desc = "A holobarrier that uses biometrics to detect human viruses. Denies passing to personnel with easily-detected, malicious viruses. Good for quarantines."
+	desc = "Голобарьер, использующий биометрию для обнаружения человеческих вирусов. Не пропускает персонал с легко выявляемыми опасными вирусами. Подходит для карантина."
 	icon_state = "holo_medical"
 	alpha = 125 //lazy :)
 	var/force_allaccess = FALSE
@@ -188,7 +188,7 @@
 
 /obj/structure/holosign/barrier/cyborg/hacked
 	name = "Charged Energy Field"
-	desc = "A powerful energy field that blocks movement. Energy arcs off it."
+	desc = "Мощное энергетическое поле, блокирующее движение. По нему пробегают электрические дуги."
 	max_integrity = 20
 	var/shockcd = 0
 

@@ -19,7 +19,7 @@
 
 /obj/item/pool/rubber_ring
 	name = "inflateable ring"
-	desc = "An inflateable ring used for keeping people afloat. Throw at drowning people to save them."
+	desc = "Надувное кольцо, используемое для удержания людей на плаву. Бросайте в тонущих людей, чтобы спасти их."
 	icon_state = "rubber_ring"
 
 /obj/item/pool/rubber_ring/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
@@ -41,7 +41,7 @@
 	lefthand_file = 'icons/mob/inhands/weapons/melee_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/melee_righthand.dmi'
 	name = "pool noodle"
-	desc = "A long noodle made of foam. Helping those with fears of swimming swim since the 1980s."
+	desc = "Длинная палка для плавания из вспененного материала. С 1980-х годов помогает плавать тем, кто боится воды."
 	var/suiciding = FALSE
 
 /obj/item/pool/pool_noodle/attack(mob/target, mob/living/carbon/human/user)

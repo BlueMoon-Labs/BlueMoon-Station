@@ -1,7 +1,7 @@
 /obj/item/integrated_electronics/debugger
 	name = "circuit debugger"
-	desc = "This small tool allows one working with custom machinery to directly set data to a specific pin, useful for writing \
-	settings to specific circuits, or for debugging purposes.  It can also pulse activation pins."
+	desc = "Этот небольшой инструмент позволяет при работе с нестандартным оборудованием напрямую устанавливать данные на определенный вывод, что полезно для записи настроек \
+	в определенные схемы или в целях отладки.  Он также может импульсно активировать контакты."
 	icon = 'icons/obj/assemblies/electronic_tools.dmi'
 	icon_state = "debugger"
 	flags_1 = CONDUCT_1

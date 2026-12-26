@@ -538,7 +538,7 @@
 
 /obj/effect/dummy/luminescent_glow
 	name = "luminescent glow"
-	desc = "Tell a coder if you're seeing this."
+	desc = "Сообщите программисту, если вы видите это."
 	icon_state = "nothing"
 	light_color = "#FFFFFF"
 	light_range = LUMINESCENT_DEFAULT_GLOW
@@ -550,7 +550,7 @@
 
 /datum/action/innate/integrate_extract
 	name = "Integrate Extract"
-	desc = "Eat a slime extract to use its properties."
+	desc = "Съешьте экстракт слизи, чтобы использовать его свойства."
 	check_flags = AB_CHECK_CONSCIOUS
 	button_icon_state = "slimeconsume"
 	icon_icon = 'icons/mob/actions/actions_slime.dmi'
@@ -564,10 +564,10 @@
 /datum/action/innate/integrate_extract/proc/update_name()
 	if(!species || !species.current_extract)
 		name = "Integrate Extract"
-		desc = "Eat a slime extract to use its properties."
+		desc = "Съешьте экстракт слизи, чтобы использовать его свойства."
 	else
 		name = "Eject Extract"
-		desc = "Eject your current slime extract."
+		desc = "Извлеките текущий экстракт слизи."
 
 /datum/action/innate/integrate_extract/UpdateButton(atom/movable/screen/movable/action_button/button, status_only, force)
 	if(!species || !species.current_extract)
@@ -612,7 +612,7 @@
 
 /datum/action/innate/use_extract
 	name = "Extract Minor Activation"
-	desc = "Pulse the slime extract with energized jelly to activate it."
+	desc = "Пошлите в экстракт слайма импульс заряженного желе, чтобы активировать его."
 	check_flags = AB_CHECK_CONSCIOUS
 	button_icon_state = "slimeuse1"
 	icon_icon = 'icons/mob/actions/actions_slime.dmi'
@@ -653,7 +653,7 @@
 
 /datum/action/innate/use_extract/major
 	name = "Extract Major Activation"
-	desc = "Pulse the slime extract with plasma jelly to activate it."
+	desc = "Пошлите в экстракт слайма импульс плазменного желе, чтобы активировать его."
 	button_icon_state = "slimeuse2"
 	activation_type = SLIME_ACTIVATE_MAJOR
 
@@ -730,7 +730,7 @@
 
 /datum/action/innate/linked_speech
 	name = "Slimelink"
-	desc = "Send a psychic message to everyone connected to your slime link."
+	desc = "Отправьте телепатическое сообщение всем, кто подключён к вашей связи слаймов."
 	button_icon_state = "link_speech"
 	icon_icon = 'icons/mob/actions/actions_slime.dmi'
 	background_icon_state = "bg_alien"
@@ -777,7 +777,7 @@
 
 /datum/action/innate/project_thought
 	name = "Send Thought"
-	desc = "Send a private psychic message to someone you can see."
+	desc = "Отправьте личное экстрасенсорное сообщение тому, кого вы можете видеть."
 	button_icon_state = "send_mind"
 	icon_icon = 'icons/mob/actions/actions_slime.dmi'
 	background_icon_state = "bg_alien"
@@ -822,7 +822,7 @@
 
 /datum/action/innate/link_minds
 	name = "Link Minds"
-	desc = "Link someone's mind to your Slime Link, allowing them to communicate telepathically with other linked minds."
+	desc = "Подключите чей-нибудь разум к своей связи слаймов, позволив ему телепатически общаться с другими подключёнными."
 	button_icon_state = "mindlink"
 	icon_icon = 'icons/mob/actions/actions_slime.dmi'
 	background_icon_state = "bg_alien"

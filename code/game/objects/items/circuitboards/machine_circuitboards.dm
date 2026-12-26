@@ -77,7 +77,7 @@
 
 /obj/item/circuitboard/machine/tesla_coil
 	name = "Tesla Controller (Machine Board)"
-	desc = "You can use a screwdriver to switch between Research and Power Generation."
+	desc = "Вы можете использовать отвертку для переключения между исследованиями и производством электроэнергии."
 	icon_state = "engineering"
 	build_path = /obj/machinery/power/tesla_coil
 	req_components = list(/obj/item/stock_parts/capacitor = 1)
@@ -209,7 +209,7 @@
 /obj/item/circuitboard/machine/tesla_coil
 	name = "Tesla Controller (Machine Board)"
 	icon_state = "engineering"
-	desc = "You can use a screwdriver to switch between Research and Power Generation."
+	desc = "Вы можете использовать отвертку для переключения между исследованиями и производством электроэнергии."
 	build_path = /obj/machinery/power/tesla_coil
 	req_components = list(/obj/item/stock_parts/capacitor = 1)
 	needs_anchored = FALSE
@@ -345,7 +345,7 @@
 
 /obj/item/circuitboard/machine/thermomachine
 	name = "Thermomachine (Machine Board)"
-	desc = "You can use a multitool to switch pipe layer."
+	desc = "Для переключения слоя труб можно использовать мультитул."
 	build_path = /obj/machinery/atmospherics/components/unary/thermomachine
 	var/pipe_layer = PIPING_LAYER_DEFAULT
 	req_components = list(
@@ -796,7 +796,7 @@
 	name = "ChemMaster 3000 (Machine Board)"
 	icon_state = "medical"
 	build_path = /obj/machinery/chem_master
-	desc = "You can turn the \"mode selection\" dial using a screwdriver."
+	desc = "Повернуть регулятор \"выбора режима\" можно с помощью отвёртки."
 	req_components = list(
 		/obj/item/reagent_containers/glass/beaker = 2,
 		/obj/item/stock_parts/manipulator = 1,
@@ -1053,7 +1053,7 @@
 
 /obj/item/circuitboard/machine/mechfab/emagged
 	name = "Hacked Exosuit Fabricator (Machine Board)"
-	desc = "A circuit board for a hacked exosuit fabricator with no access requirements."
+	desc = "Печатная плата для взломанного фабрикатора экзокостюмов без ограничений доступа."
 	icon_state = "science"
 	build_path = /obj/machinery/mecha_part_fabricator/emagged
 	req_components = list(

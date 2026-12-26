@@ -118,7 +118,7 @@
 
 /obj/item/reagent_containers/food/snacks/clothing
 	name = "oops"
-	desc = "If you're reading this it means I messed up. This is related to moths eating clothes and I didn't know a better way to do it than making a new food object."
+	desc = "Если ты это читаешь, значит, я облажался. Это связано с тем, что моль поедает одежду, и я не знал лучшего способа сделать это, чем создать новый пищевой объект."
 	list_reagents = list(/datum/reagent/consumable/nutriment = 1)
 	tastes = list("dust" = 1, "lint" = 1)
 /*
@@ -555,7 +555,7 @@ BLIND     // can't see anything
 		var/turf/T = get_turf(src)
 		spawn(1) //so the shred survives potential turf change from the explosion.
 			var/obj/effect/decal/cleanable/shreds/Shreds = new(T)
-			Shreds.desc = "The sad remains of what used to be [name]."
+			Shreds.desc = "Печальные остатки того, что раньше было [name]."
 		deconstruct(FALSE)
 	else if(!(damage_flag in list(ACID, FIRE)))
 		shred_clothing()

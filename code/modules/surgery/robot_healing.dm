@@ -2,7 +2,7 @@
 
 /datum/surgery/robot_healing
 	name = "Repair Robotic Limbs"
-	desc = "A surgical procedure that provides repairs and maintenance to robotic limbs. Is slightly more efficient when the patient is severely damaged."
+	desc = "Хирургическая процедура для ремонта и обслуживания роботизированных конечностей. Немного эффективнее при серьёзных повреждениях пациента."
 	replaced_by = /datum/surgery
 	steps = list(/datum/surgery_step/mechanic_open,
 				/datum/surgery_step/pry_off_plating,
@@ -23,21 +23,21 @@
 	name = "Repair Robotic Limbs (Basic)"
 	replaced_by = /datum/surgery/robot_healing/upgraded
 	healing_step_type = /datum/surgery_step/robot_heal/basic
-	desc = "A surgical procedure that provides basic repairs and maintenance to a patient's robotic limbs. Heals slightly more when the patient is severely injured."
+	desc = "Хирургическая процедура для базового ремонта и обслуживания роботизированных конечностей пациента. Устраняет немного больше повреждений, если пациент серьёзно ранен."
 
 /datum/surgery/robot_healing/upgraded
 	name = "Repair Robotic Limbs (Adv.)"
 	requires_tech = TRUE
 	replaced_by = /datum/surgery/robot_healing/upgraded/femto
 	healing_step_type = /datum/surgery_step/robot_heal/upgraded
-	desc = "A surgical procedure that provides advanced repairs and maintenance to a patient's robotic limbs. Heals more when the patient is severely injured."
+	desc = "Хирургическая процедура для продвинутого ремонта и обслуживания роботизированных конечностей пациента. Устраняет больше повреждений, если пациент серьёзно ранен."
 
 /datum/surgery/robot_healing/upgraded/femto
 	name = "Repair Robotic Limbs (Exp.)"
 	requires_tech = TRUE
 	replaced_by = null // as good as it gets
 	healing_step_type = /datum/surgery_step/robot_heal/upgraded/femto
-	desc = "A surgical procedure that provides experimental repairs and maintenance to a patient's robotic limbs. Heals considerably more when the patient is severely injured."
+	desc = "Хирургическая процедура для экспериментального ремонта и обслуживания роботизированных конечностей пациента. Устраняет значительно больше повреждений, если пациент серьёзно ранен."
 
 /datum/surgery/robot_healing/New(surgery_target, surgery_location, surgery_bodypart)
 	..()

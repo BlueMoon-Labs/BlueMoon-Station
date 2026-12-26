@@ -34,7 +34,7 @@
 
 /obj/item/clothing/suit/armor/secjacket
 	name = "Black Security Jacket"
-	desc = "A sturdy black jacket with reinforced fabric. Bears insignia of NT corporate security."
+	desc = "Прочная чёрная куртка из усиленной ткани со знаками различия корпоративной службы безопасности НТ."
 	icon_state = "secjacket"
 	item_state = "hos"
 	togglename = "пуговицы"
@@ -46,14 +46,14 @@
 
 /obj/item/clothing/suit/armor/secjacket
 	name = "security officer's jacket"
-	desc = "This jacket is for those special occasions when a security officer isn't required to wear their armor."
+	desc = "Эта куртка предназначена для тех особых случаев, когда сотруднику службы безопасности не обязательно носить броню."
 	icon_state = "officerbluejacket"
 	item_state = "officerbluejacket"
 	body_parts_covered = CHEST|ARMS
 
 /obj/item/clothing/suit/armor/vest
 	name = "armor vest"
-	desc = "A slim Type I armored vest that provides decent protection against most types of damage."
+	desc = "Тонкий бронежилет I типа, обеспечивающий достойную защиту от большинства типов повреждений."
 	icon_state = "armoralt"
 	item_state = "armoralt"
 	blood_overlay_type = "armor"
@@ -62,7 +62,7 @@
 	brc_mitigation_bonus = 10  // BLUEMOON ADD - стандартная броня СБ лучше держит свой калибр
 
 /obj/item/clothing/suit/armor/vest/alt
-	desc = "A Type I armored vest that provides decent protection against most types of damage."
+	desc = "Бронежилет I типа, обеспечивающий достойную защиту от большинства типов повреждений."
 	icon_state = "armor"
 	item_state = "armor"
 	unique_reskin = list(
@@ -86,21 +86,21 @@
 
 /obj/item/clothing/suit/armor/vest/old
 	name = "degrading armor vest"
-	desc = "Older generation Type 1 armored vest. Due to degradation over time the vest is far less maneuverable to move in."
+	desc = "Бронежилет типа 1 старого поколения. Из-за возрастного износа он значительно сковывает движения."
 	icon_state = "armor"
 	item_state = "armor"
 	slowdown = 1
 
 /obj/item/clothing/suit/armor/vest/blueshirt
 	name = "large armor vest"
-	desc = "A large, yet comfortable piece of armor, protecting you from some threats."
+	desc = "Большой, но удобный доспех, защищающий вас от некоторых угроз."
 	icon_state = "blueshift"
 	item_state = "blueshift"
 	custom_premium_price = PRICE_ABOVE_EXPENSIVE
 
 /obj/item/clothing/suit/armor/hos
 	name = "armored greatcoat"
-	desc = "A greatcoat enhanced with a special alloy for some extra protection and style for those with a commanding presence."
+	desc = "Шинель, усиленная специальным сплавом для дополнительной защиты и стиля для тех, кто обладает властным внешним видом."
 	icon_state = "hos"
 	item_state = "greatcoat"
 	tail_state = "none"
@@ -114,7 +114,7 @@
 
 /obj/item/clothing/suit/armor/hos/navyblue
 	name = "head of security's jacket"
-	desc = "This piece of clothing was specifically designed for asserting superior authority."
+	desc = "Этот предмет одежды был специально создан для утверждения высшей власти."
 	icon_state = "hosbluejacket"
 	item_state = "hosbluejacket"
 	body_parts_covered = CHEST|ARMS
@@ -123,7 +123,7 @@
 
 /obj/item/clothing/suit/armor/hos/trenchcoat
 	name = "armored trenchcoat"
-	desc = "A trenchcoat enhanced with a special lightweight kevlar. The epitome of tactical plainclothes."
+	desc = "Тренч, усиленный специальным легким кевларом. Воплощение тактической гражданской одежды."
 	icon_state = "hostrench"
 	item_state = "hostrench"
 	flags_inv = 0
@@ -135,7 +135,7 @@
 
 /obj/item/clothing/suit/armor/hos/platecarrier
 	name = "plate carrier"
-	desc = "An armor vest with attached pockets for holding and sorting equipment or ammo."
+	desc = "Бронежилет с прикрепленными карманами для хранения и сортировки снаряжения или боеприпасов."
 	icon_state = "platecarrier"
 	item_state = "platecarrier"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -163,7 +163,7 @@
 
 /obj/item/clothing/suit/armor/hos/platecarrier/makeshift
 	name = "makeshift plate carrier"
-	desc = "A hand-sown combat rig made from armor vests and security belts. Trades some protection for utility."
+	desc = "Боевая разгрузка, сшитая вручную из бронежилетов и поясов службы безопасности. Жертвует частью защиты ради удобства."
 	body_parts_covered = CHEST|GROIN|ARMS
 	armor_type = /datum/armor/security_and_syndicate_basic
 	brc_mitigation_bonus = 10  // BLUEMOON ADD
@@ -171,7 +171,7 @@
 
 /obj/item/clothing/suit/armor/vest/warden
 	name = "Warden's Jacket"
-	desc = "A navy-blue armored jacket with blue shoulder designations and '/Warden/' stitched into one of the chest pockets."
+	desc = "Тёмно-синяя бронированная куртка с синими знаками различия на плечах и надписью «/Смотритель/», вышитой на одном из нагрудных карманов."
 	icon_state = "warden_alt"
 	item_state = "armor"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -184,7 +184,7 @@
 
 /obj/item/clothing/suit/armor/vest/warden/alt
 	name = "warden's armored jacket"
-	desc = "A red jacket with silver rank pips and body armor strapped on top."
+	desc = "Красная куртка с серебряными значками и бронежилетом, закрепленным сверху."
 	icon_state = "warden_jacket"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 	unique_reskin = list(
@@ -195,7 +195,7 @@
 
 /obj/item/clothing/suit/armor/vest/warden/navyblue
 	name = "warden's jacket"
-	desc = "Perfectly suited for the warden that wants to leave an impression of style on those who visit the brig."
+	desc = "Идеально подходит смотрителю, который хочет поразить своим стилем посетителей брига."
 	icon_state = "wardenbluejacket"
 	item_state = "wardenbluejacket"
 	body_parts_covered = CHEST|ARMS
@@ -203,12 +203,12 @@
 
 /obj/item/clothing/suit/armor/vest/warden/syndicate
 	name = "Master at Arms' Vest"
-	desc = "Stunning. Menacing. Perfect for the man who gets bullied for leaving the brig."
+	desc = "Сногсшибательно. Устрашающе. Идеально для того, кого травят за выход из брига."
 	icon_state = "warden_syndie"
 
 /obj/item/clothing/suit/armor/vest/leather
 	name = "security overcoat"
-	desc = "Lightly armored leather overcoat meant as casual wear for high-ranking officers. Bears the crest of Nanotrasen Security."
+	desc = "Легкобронированная кожаная шинель для повседневного ношения высокопоставленными офицерами. Украшена гербом службы безопасности НаноТрейзен."
 	icon_state = "leathercoat-sec"
 	item_state = "hostrench"
 	body_parts_covered = CHEST|GROIN|ARMS|LEGS
@@ -218,7 +218,7 @@
 
 /obj/item/clothing/suit/armor/vest/capcarapace
 	name = "captain's carapace"
-	desc = "A fireproof armored chestpiece reinforced with ceramic plates and plasteel pauldrons to provide additional protection whilst still offering maximum mobility and flexibility. Issued only to the station's finest, although it does chafe your nipples."
+	desc = "Огнеупорный броненагрудник с керамическими пластинами и пластальными наплечниками для дополнительной защиты при максимальной подвижности и гибкости. Выдаётся только лучшим на станции, хотя и натирает соски."
 	icon_state = "capcarapace"
 	item_state = "armor"
 	body_parts_covered = CHEST|GROIN
@@ -229,12 +229,12 @@
 
 /obj/item/clothing/suit/armor/vest/capcarapace/centcom
 	name = "CentCom Officer Vest"
-	desc = "A sinister looking vest of advanced armor worn over a green and black fireproof jacket. The gold collar and shoulders denote that this belongs to a high ranking officer."
+	desc = "Зловещий жилет из усовершенствованной брони, надеваемый поверх зелено-черной огнестойкой куртки. Золотой воротник и плечи означают, что он принадлежит высокопоставленному офицеру."
 	icon_state = "centcom_vest"
 
 /obj/item/clothing/suit/toggle/captains_parade
 	name = "captain's parade jacket"
-	desc = "For when an armoured vest isn't fashionable enough."
+	desc = "Для тех случаев, когда бронежилет недостаточно моден."
 	icon_state = "capformal"
 	item_state = "capspacesuit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -258,19 +258,19 @@
 
 /obj/item/clothing/suit/toggle/captains_parade/centcom_formal
 	name = "\improper CentCom formal coat"
-	desc = "A stylish coat given to CentCom Commanders. Perfect for sending ERTs to suicide missions with style!"
+	desc = "Стильное пальто, выдаваемое командирам ЦентКома. Идеально подходит, чтобы стильно отправлять ОБР на самоубийственные миссии!"
 	icon_state = "centcom_formal"
 	item_state = "centcom"
 
 /obj/item/clothing/suit/toggle/captains_parade/hos_formal
 	name = "\improper Head of Security's Parade Jacket"
-	desc = "For when an armoured vest isn't fashionable enough."
+	desc = "Для тех случаев, когда бронежилет недостаточно моден."
 	icon_state = "hosformal"
 	item_state = "hostrench"
 
 /obj/item/clothing/suit/armor/riot
 	name = "riot suit"
-	desc = "A suit of semi-flexible polycarbonate body armor with heavy padding to protect against melee attacks. Helps the wearer resist shoving in close quarters."
+	desc = "Полугибкий бронежилет из поликарбоната с толстой подкладкой для защиты от атак в ближнем бою. Помогает владельцу противостоять толчкам в тесном пространстве."
 	icon_state = "riot"
 	item_state = "riot"
 	tail_state = "inq"
@@ -305,7 +305,7 @@
 
 /obj/item/clothing/suit/armor/bone
 	name = "bone armor"
-	desc = "A tribal armor plate, crafted from animal bone."
+	desc = "Племенной доспех, изготовленный из костей животных."
 	icon_state = "bonearmor"
 	item_state = "bonearmor"
 	tail_state = ""
@@ -316,7 +316,7 @@
 
 /obj/item/clothing/suit/armor/bulletproof
 	name = "bulletproof armor"
-	desc = "A Type III heavy bulletproof vest that excels in protecting the wearer against traditional projectile weaponry and explosives to a minor extent."
+	desc = "Тяжёлый пуленепробиваемый жилет типа III, превосходно защищающий от обычного огнестрельного оружия и в меньшей степени — от взрывов."
 	icon_state = "bulletproof"
 	item_state = "armor"
 	blood_overlay_type = "armor"
@@ -352,7 +352,7 @@
 
 /obj/item/clothing/suit/armor/vest/det_suit
 	name = "detective's armor vest"
-	desc = "An armored vest with a detective's badge on it."
+	desc = "Бронежилет со значком детектива."
 	icon_state = "detective-armor"
 	resistance_flags = FLAMMABLE
 	dog_fashion = null
@@ -363,7 +363,7 @@
 
 /obj/item/clothing/suit/armor/vest/infiltrator
 	name = "insidious combat vest"
-	desc = "An insidious combat vest designed using Syndicate nanofibers to absorb the supreme majority of kinetic blows. Although it doesn't look like it'll do too much for energy impacts."
+	desc = "Коварный боевой жилет из нановолокон Синдиката, поглощающий подавляющее большинство кинетических ударов. Впрочем, от энергетических попаданий он вряд ли сильно поможет."
 	icon_state = "infiltrator"
 	item_state = "infiltrator"
 	armor_type = /datum/armor/suit_infiltrator
@@ -375,7 +375,7 @@
 
 /obj/item/clothing/suit/armor/centcom
 	name = "\improper CentCom armor"
-	desc = "A suit that protects against some damage."
+	desc = "Костюм, защищающий от некоторых повреждений."
 	icon_state = "centcom"
 	item_state = "centcom"
 	w_class = WEIGHT_CLASS_BULKY
@@ -392,7 +392,7 @@
 
 /obj/item/clothing/suit/armor/heavy
 	name = "heavy armor"
-	desc = "A heavily armored suit that protects against moderate damage."
+	desc = "Тяжелобронированный костюм, защищающий от умеренных повреждений."
 	icon_state = "heavy"
 	item_state = "swat_suit"
 	w_class = WEIGHT_CLASS_BULKY
@@ -415,21 +415,21 @@
 
 /obj/item/clothing/suit/armor/tdome/red
 	name = "thunderdome suit"
-	desc = "Reddish armor."
+	desc = "Красноватая броня."
 	icon_state = "tdred"
 	item_state = "tdred"
 	tail_state = "syndicate-blood"
 
 /obj/item/clothing/suit/armor/tdome/green
 	name = "thunderdome suit"
-	desc = "Pukish armor."	//classy.
+	desc = "Доспехи рвотного цвета."	//classy.
 	icon_state = "tdgreen"
 	item_state = "tdgreen"
 	tail_state = "syndicate-elite"
 
 /obj/item/clothing/suit/armor/riot/knight
 	name = "plate armour"
-	desc = "A classic suit of plate armour, highly effective at stopping melee attacks."
+	desc = "Классический комплект латных доспехов, очень эффективный для отражения атак ближнего боя."
 	icon_state = "knight_green"
 	item_state = "knight_green"
 	tail_state = ""
@@ -468,16 +468,16 @@
 
 /obj/item/clothing/suit/armor/riot/knight/greyscale
 	name = "knight armour"
-	desc = "A classic suit of armour, able to be made from many different materials."
+	desc = "Классический доспех, который может быть изготовлен из самых разных материалов."
 	icon_state = "knight_greyscale"
 	item_state = "knight_greyscale"
 	material_flags = MATERIAL_ADD_PREFIX | MATERIAL_COLOR | MATERIAL_AFFECT_STATISTICS //Can change color and add prefix
 
 /obj/item/clothing/suit/armor/vest/knight/military
 	name = "Fluted Plate Armor"
-	desc = "A suit of ornate plate armor, noble in both presentation and protection. Such resplendent maille is \
-	traditionally reserved for the higher echelons of nobility; seasoned knights, venerated kings, and pot-bellied \
-	councilmen that wish to flaunt their opulence towards the unwashed masses."
+	desc = "Комплект богато украшенных латных доспехов, благородный и видом, и защитой. Такая великолепная броня \
+	традиционно предназначена для высшей знати: опытных рыцарей, почитаемых королей и пузатых советников, \
+	желающих выставить своё богатство напоказ перед немытыми массами."
 	icon_state = "military"
 	dog_fashion = null
 	armor_type = /datum/armor/military
@@ -493,7 +493,7 @@
 
 /obj/item/clothing/suit/armor/riot/knight/warlord
 	name = "Golden Plate Armor"
-	desc = "This bulky set of armor is coated with a shiny layer of gold. It seems to almost reflect all light sources."
+	desc = "Этот громоздкий комплект доспехов покрыт блестящим слоем золота. Кажется, он отражает свет почти от любого источника."
 	icon_state = "warlord"
 	armor_type = /datum/armor/knight_warlord
 	brc_mitigation_bonus = 15  // BLUEMOON ADD
@@ -504,7 +504,7 @@
 
 /obj/item/clothing/suit/armor/vest/durathread
 	name = "makeshift vest"
-	desc = "A vest made of durathread with strips of leather acting as trauma plates."
+	desc = "Жилет из дюраткани с кожаными полосами, выполняющими роль противоударных пластин."
 	icon_state = "durathread"
 	item_state = "durathread"
 	strip_delay = 60
@@ -517,14 +517,14 @@
 
 /obj/item/clothing/suit/armor/vest/russian
 	name = "russian vest"
-	desc = "A bulletproof vest with forest camo. Good thing there's plenty of forests to hide in around here, right?"
+	desc = "Бронежилет лесного камуфляжа. Хорошо, что здесь полно лесов, где можно спрятаться, правда?"
 	alternate_screams = RUSSIAN_SCREAMS
 	icon_state = "rus_armor"
 	item_state = "rus_armor"
 
 /obj/item/clothing/suit/armor/vest/russian_winter_coat
 	name = "Russian Winter Coat"
-	desc = "Used in extremly cold fronts, made out of real bears."
+	desc = "Используется на фронтах с экстремальными морозами. Сделано из настоящих медведей."
 	alternate_screams = RUSSIAN_SCREAMS
 	icon_state = "rus_winter_vsr93"
 	item_state = "rus_winter_vsr93"
@@ -539,7 +539,7 @@
 
 /obj/item/clothing/suit/armor/vest/russian_coat
 	name = "Russian Battle Coat"
-	desc = "Used in extremly cold fronts, made out of real bears."
+	desc = "Используется на фронтах с экстремальными морозами. Сделано из настоящих медведей."
 	alternate_screams = RUSSIAN_SCREAMS
 	icon_state = "rus_coat"
 	item_state = "rus_coat"

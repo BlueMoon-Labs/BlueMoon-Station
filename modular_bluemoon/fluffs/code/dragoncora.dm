@@ -1,7 +1,7 @@
 /obj/item/clothing/head/helmet/dragoncora
 	armor_type = /datum/armor/none
 	name = "Agent Headgear"
-	desc = "Abduct with style - spiky style."
+	desc = "Похищайте со стилем — стилем с шипами."
 	icon_state = "alienhelmet"
 	item_state = "alienhelmet"
 	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE|HIDEHAIR|HIDEFACIALHAIR
@@ -9,7 +9,7 @@
 /obj/item/clothing/suit/armor/dragoncora
 	armor_type = /datum/armor/none
 	name = "Agent Vest"
-	desc = "A vest outfitted with advanced stealth technology. It has two modes - combat and stealth."
+	desc = "Жилет, оснащенный передовой технологией скрытности. Имеет два режима — бой и скрытность."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "vest_stealth"
 	item_state = "armor"
@@ -41,7 +41,7 @@
 
 /obj/item/clothing/shoes/dragoncora
 	name = "Combat Boots"
-	desc = "High speed, low drag combat boots."
+	desc = "Боевые ботинки для тех, кто действует быстро и без лишней возни."
 	icon_state = "combat"
 	item_state = "jackboots"
 	lefthand_file = 'icons/mob/inhands/equipment/security_lefthand.dmi'
@@ -56,7 +56,7 @@
 
 /obj/item/radio/headset/dragoncora
 	name = "Alien Headset"
-	desc = "An advanced alien headset designed to monitor communications of human space stations. Why does it have a microphone? No one knows."
+	desc = "Передовая инопланетная гарнитура для прослушивания переговоров на человеческих космических станциях. Зачем ей микрофон? Никто не знает."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "abductor_headset"
 	item_state = "abductor_headset"

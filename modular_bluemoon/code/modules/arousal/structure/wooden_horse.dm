@@ -1,6 +1,6 @@
 /obj/structure/chair/wooden_horse
 	name = "Wooden horse"
-	desc = "It provides pain."
+	desc = "Это приносит боль."
 	icon = 'modular_bluemoon/icons/obj/structures/lewd_devices.dmi'
 	var/icon_over = "whorse_over"
 	icon_state = "whorse"
@@ -76,7 +76,7 @@
 
 /obj/item/wooden_horse_kit
 	name = "wooden horse construction kit"
-	desc = "Construction requires a screwdriver. Put it on the ground first!"
+	desc = "Для сборки потребуется отвёртка. Сначала положите на пол!"
 	icon = 'modular_bluemoon/icons/obj/structures/lewd_devices.dmi'
 	icon_state = "kit"
 	var/builded = /obj/structure/chair/wooden_horse
@@ -103,7 +103,7 @@
 
 /obj/structure/chair/wooden_horse/vibrator
 	name = "Wooden vibro-horse"
-	desc = "It provides pain and pleasure."
+	desc = "Это приносит боль и удовольствие."
 	icon_state = "vibhorse"
 	icon_over = "vibhorse_over"
 	var/on = FALSE

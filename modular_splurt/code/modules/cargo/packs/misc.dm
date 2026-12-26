@@ -1,6 +1,6 @@
 /datum/supply_pack/misc/m1911s
 	name = "M1911s"
-	desc = "A pack of 3 M1911s with 9 mags of rubber."
+	desc = "Набор из 3 пистолетов М1911 с 9 магазинами резиновых патронов."
 	access = ACCESS_QM
 	cost = 28000
 	contains = list(/obj/item/gun/ballistic/automatic/pistol/m1911/no_mag,
@@ -20,7 +20,7 @@
 
 /datum/supply_pack/misc/m22pistols
 	name = ".22 Pistols"
-	desc = "A pack of .22 Pistols with 6 spare magazines."
+	desc = "Набор из пистолетов .22 с 6 запасными магазинами."
 	access = ACCESS_QM
 	cost = 17000
 	contains = list(/obj/item/gun/ballistic/automatic/pistol/m22pistol,
@@ -37,7 +37,7 @@
 
 /datum/supply_pack/misc/r22revolvers
 	name = ".22 Revolvers"
-	desc = "A pack of .22 Pistols with 3 spare boxes of ammo."
+	desc = "Набор из пистолетов .22 с 3 запасными коробками патронов."
 	access = ACCESS_QM
 	cost = 17000
 	contains = list(/obj/item/gun/ballistic/revolver/r22lr,
@@ -51,7 +51,7 @@
 
 /datum/supply_pack/misc/m9pistols
 	name = "9mm Pistols"
-	desc = "A pack of 9mm Pistols with 6 spare magazines of rubber."
+	desc = "Набор пистолетов калибра 9 мм с 6 запасными магазинами резиновых патронов."
 	access = ACCESS_QM
 	cost = 28000
 	contains = list(/obj/item/gun/ballistic/automatic/pistol/m9mmpistol/nomag,
@@ -68,7 +68,7 @@
 
 /datum/supply_pack/misc/m9pistols
 	name = "9mm magazines"
-	desc = "A pack of 9 9mm magazines  of rubber for the 9mm Handgun."
+	desc = "Набор из 9 магазинов с резиновыми патронами калибра 9 мм для 9-мм пистолета."
 	access = ACCESS_QM
 	cost = 25000
 	contains = list(/obj/item/ammo_box/magazine/m9/rubber,
@@ -85,7 +85,7 @@
 
 /datum/supply_pack/misc/c22lrammo
 	name = ".22 ammo boxes"
-	desc = "A pack of 6 boxes of .22 ammo."
+	desc = "В упаковке 6 коробок патронов .22."
 	access = ACCESS_QM
 	cost = 9000
 	contains = list(/obj/item/ammo_box/c22lr,
@@ -99,7 +99,7 @@
 
 /datum/supply_pack/misc/varmintrifles
 	name = "Varmint Rifles"
-	desc = "A pack of varmint rifles with 3 spare boxes of ammo."
+	desc = "Пачка винтовок Варминт с 3 запасными коробками патронов."
 	access = ACCESS_QM
 	cost = 17000
 	contains = list(/obj/item/gun/ballistic/shotgun/varmintrifle,
@@ -113,7 +113,7 @@
 
 /datum/supply_pack/misc/huntingrifles
 	name = "Hunting Rifles"
-	desc = "A pack of hunting rifles with 9 stripper clips."
+	desc = "Набор охотничьих винтовок с 9 обоймами."
 	access = ACCESS_QM
 	cost = 28000
 	contains = list(/obj/item/gun/ballistic/shotgun/huntingrifle,
@@ -133,7 +133,7 @@
 
 /datum/supply_pack/misc/c308ammo
 	name = ".308 stripper clips"
-	desc = "A pack of 6 stripper clips of .308 ammo."
+	desc = "В упаковке 6 обойм с патронами .308."
 	access = ACCESS_QM
 	cost = 15000
 	contains = list(/obj/item/ammo_box/a308,
@@ -150,7 +150,7 @@
 
 /datum/supply_pack/misc/civlianlasers
 	name = "Civilian Energy Pistols"
-	desc = "A pack of civlian energy pistols."
+	desc = "Пачка гражданских энергетических пистолетов."
 	access = ACCESS_QM
 	cost = 17000
 	contains = list(/obj/item/gun/energy/civilian,
@@ -161,7 +161,7 @@
 
 /datum/supply_pack/misc/huntingshotgun
 	name = "Hunting shotguns"
-	desc = "A pack 3 hutning shotguns with slugs and buckshot"
+	desc = "Пак из 3 охотничьих ружей с пулями и картечью"
 	access = ACCESS_QM
 	cost = 35000
 	contains = list(/obj/item/gun/ballistic/shotgun/hunting,
@@ -205,13 +205,13 @@
 
 /datum/supply_pack/misc/prospacillin //size changing should be hard to achieve; so enjoy the price tag.
 	name = "Prospacillin Bottle"
-	desc = "An extremely expensive solution of growth serum known as Prospacillin. Effects are permanent upon consumption, and growth is slow."
+	desc = "Чрезвычайно дорогой раствор сыворотки роста, известный как Проспациллин. Эффекты потребления постоянны, а рост медленный."
 	cost = 50000
 	contains = list(/obj/item/reagent_containers/food/drinks/prospacillin)
 
 /datum/supply_pack/misc/diminicillin //size changing should be hard to achieve; so enjoy the price tag.
 	name = "Diminicillin Bottle"
-	desc = "An extremely expensive solution of shrinking serum known as Diminicillin. Effects are permanent upon consumption, and shrinking is slow."
+	desc = "Чрезвычайно дорогой раствор уменьшающей сыворотки, известной как Диминициллин. После приёма эффект остаётся навсегда, а уменьшение происходит медленно."
 	cost = 50000
 	contains = list(/obj/item/reagent_containers/food/drinks/diminicillin)
 
@@ -224,7 +224,7 @@
 
 /datum/supply_pack/misc/carpentry
 	name = "Carpentry Crate"
-	desc = "Make money at cargo by learning some carpentry and making custom furniture."
+	desc = "Зарабатывайте в отделе снабжения, осваивая столярное дело и изготавливая мебель на заказ."
 	cost = 1000
 	contains = list(/obj/item/carpentry/handsaw,
 					/obj/item/carpentry/hammer,
@@ -235,7 +235,7 @@
 
 /datum/supply_pack/service/stripperpole
 	name = "Stripper Pole Crate"
-	desc = "No private bar is complete without a stripper pole, show off the goods! Comes with a ready-to-assemble stripper pole, and a complementary wrench to get things set up!"
+	desc = "Ни один частный бар не обходится без пилона для стриптиза — покажите свои прелести! В комплекте готовый к сборке пилон и бесплатный гаечный ключ для его установки!"
 	cost = 3550
 	contains = list(/obj/item/polepack,
 					/obj/item/wrench)
@@ -257,7 +257,7 @@
 
 /datum/supply_pack/misc/random1k
 	name = "1k Surplus Crate"
-	desc = "Hello, thank you for taking this random surplus off our hands. We have no idea whats in it just know its worth about 1000 Credits. At least we think so."
+	desc = "Здравствуйте, спасибо, что забрали из наших рук этот случайный излишек. Мы понятия не имеем, что в нем, просто знаем, что оно стоит около 1000 кредитов. По крайней мере, мы так думаем."
 	cost = 1000
 	contains = list(/obj/item/reagent_containers/food/snacks/rationpack,
 					/obj/effect/spawner/lootdrop/stock_parts,
@@ -321,7 +321,7 @@
 
 /datum/supply_pack/misc/random10k
 	name = "50k Surplus Crate"
-	desc = "Hello, thank you for taking this random surplus off our hands. We have no idea whats in it just know its worth about 50000 Credits. At least we think so."
+	desc = "Здравствуйте, спасибо, что забрали из наших рук этот случайный излишек. Мы понятия не имеем, что в нем, просто знаем, что он стоит около 50 000 кредитов. По крайней мере, мы так думаем."
 	cost = 50000
 	contains = list(/obj/item/stack/sheet/bluespace_crystal,
 					/obj/item/stock_parts/capacitor/adv,
@@ -418,7 +418,7 @@
 
 /datum/supply_pack/misc/goner
 	name = "Trencher Outfits"
-	desc = "Contains five trench uniforms, coats, gas masks, jackboots, four helmets and one officer cap. Corporate-made."
+	desc = "Содержит пять комплектов окопной формы, пальто, противогазы, сапоги, четыре каски и одну офицерскую фуражку. Корпоративное производство."
 	cost = 2050 // Debatable, probably
 	contraband = TRUE
 	contains = list(
@@ -452,7 +452,7 @@
 
 /datum/supply_pack/misc/goner_red
 	name = "Red Trencher Outfits"
-	desc = "Contains an import of five trench uniforms, coats, gas masks, jackboots, four helmets and one officer cap. Made by pesky Reds."
+	desc = "Импортный набор из пяти комплектов окопной формы, пальто, противогазов, сапог, четырёх касок и одной офицерской фуражки. Сделано надоедливыми Красными."
 	cost = 2000
 	contraband = TRUE
 	contains = list(
@@ -486,7 +486,7 @@
 
 /datum/supply_pack/misc/goner_green
 	name = "Green Trencher Outfits"
-	desc = "Contains an import of five trench uniforms, coats, gas masks, jackboots, four helmets and one officer cap. Made by stupid Greens."
+	desc = "Импортный набор из пяти комплектов окопной формы, пальто, противогазов, сапог, четырёх касок и одной офицерской фуражки. Сделано глупыми Зелёными."
 	cost = 1950
 	contraband = TRUE
 	contains = list(
@@ -520,7 +520,7 @@
 
 /datum/supply_pack/misc/goner_blue
 	name = "Blue Trencher Outfits"
-	desc = "Contains an import of five trench uniforms, coats, gas masks, jackboots, four helmets and one officer cap. Made by dirty Blues."
+	desc = "Импортный набор из пяти комплектов окопной формы, пальто, противогазов, сапог, четырёх касок и одной офицерской фуражки. Сделано грязными Синими."
 	cost = 2000
 	contraband = TRUE
 	contains = list(
@@ -554,7 +554,7 @@
 
 /datum/supply_pack/misc/goner_yellow
 	name = "Yellow Trencher Outfits"
-	desc = "Contains an import of five trench uniforms, coats, gas masks, jackboots, four helmets and one officer cap. Made by damn Yellows."
+	desc = "Импортный набор из пяти комплектов окопной формы, пальто, противогазов, сапог, четырёх касок и одной офицерской фуражки. Сделано проклятыми Жёлтыми."
 	cost = 2000
 	contraband = TRUE
 	contains = list(
@@ -588,7 +588,7 @@
 
 /datum/supply_pack/medical/plaguedoc
 	name = "Plague Doctor Supply Crate"
-	desc = "Survive any Pandemic in style with this authentic Plague Doctor outfit, bag, and cane!"
+	desc = "Стильно переживите любую пандемию с этим оригинальным костюмом, сумкой и тростью Чумного Доктора!"
 	cost = 3500
 	contains = list(/obj/item/clothing/mask/gas/plaguedoctor/red,
 	/obj/item/clothing/suit/bio_suit/plaguedoctorsuit,

@@ -3,7 +3,7 @@
 
 /obj/item/electropack/shockcollar/security
 	name = "security shock collar"
-	desc = "A reinforced security collar. It has two electrodes that press against the neck, for disobedient pets."
+	desc = "Усиленный ошейник безопасности. Имеет два электрода, которые прижимаются к шее, для непослушных питомцев."
 	icon = 'modular_splurt/icons/obj/clothing/neck/cit_neck.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/neck.dmi'
 	icon_state = "shockseccollar"
@@ -49,7 +49,7 @@
 
 /obj/item/electropack/shockcollar/slave
 	name = "slave collar"
-	desc = "A reinforced metal collar. This one has a shock element and tracker installed."
+	desc = "Усиленный металлический ошейник со встроенным электрошокером и маячком слежения."
 
 	var/price // The ransom amount
 	var/bought = FALSE // Has the station paid the ransom

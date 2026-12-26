@@ -1,6 +1,6 @@
 /obj/item/organ/cyberimp/brain/nif
 	name = "Nanite Implant Framework"
-	desc = "A brain implant that infuses its user with nanites and runs NIFSoft programs."
+	desc = "Мозговой имплантат, который наполняет своего пользователя нанитами и запускает программы NIFSoft."
 	icon = 'icons/obj/clothing/modsuit/nifs.dmi'
 	icon_state = "base_nif"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -304,7 +304,7 @@
 
 /obj/item/clothing/neck/link_scryer/loaded/nifsoft
 	name = "NIFLink Holocaller"
-	desc = "A hardlight MODlink terminal projected by a nanite implant."
+	desc = "Терминал MODlink из твёрдого света, спроецированный нанитовым имплантатом."
 	removable_cell = FALSE
 	var/datum/weakref/parent_nifsoft
 
@@ -451,7 +451,7 @@
 
 /obj/item/nif_repair_kit
 	name = "Cerulean NIF Regenerator"
-	desc = "A nanite paste applicator for repairing implanted NIFs."
+	desc = "Аппликатор нанитовой пасты для ремонта имплантированных НИФ."
 	icon = 'icons/obj/clothing/modsuit/nif_devices.dmi'
 	icon_state = "repair_paste"
 	w_class = WEIGHT_CLASS_SMALL
@@ -471,7 +471,7 @@
 
 /obj/item/nifsoft_remover
 	name = "Lopland 'Wrangler' NIF-Cutter"
-	desc = "A device that removes installed NIFSoft programs."
+	desc = "Устройство, удаляющее установленные программы NIFSoft."
 	icon = 'icons/obj/clothing/modsuit/nif_devices.dmi'
 	icon_state = "nifsoft_remover"
 	var/create_disk = FALSE
@@ -502,7 +502,7 @@
 
 /datum/supply_pack/medical/nif
 	name = "NIF Holocalling Kit"
-	desc = "A NIF autosurgeon, holocaller program and maintenance tools."
+	desc = "Автохирург NIF, программа голокаллера и инструменты обслуживания."
 	cost = CARGO_CRATE_VALUE * 5
 	contains = list(/obj/item/autosurgeon/nif, /obj/item/disk/nifsoft_uploader/scryer, /obj/item/nif_repair_kit, /obj/item/nifsoft_remover, /obj/item/nif_hud_adapter)
 	crate_name = "NIF holocalling kit"

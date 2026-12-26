@@ -1,5 +1,5 @@
 /obj/item/clothing/under/rank/captain
-	desc = "It's a blue jumpsuit with some gold markings denoting the rank of \"Captain\"."
+	desc = "Синий комбинезон с золотыми знаками различия, обозначающими звание \"Капитан\"."
 	name = "captain's jumpsuit"
 	icon_state = "captain"
 	item_state = "b_suit"
@@ -13,7 +13,7 @@
 
 /obj/item/clothing/under/rank/captain/util
 	name = "command utility uniform"
-	desc = "A utility uniform for command personnel."
+	desc = "Спецодежда для командного состава."
 	icon_state = "utilcom"
 	item_state = "utilcom"
 	armor_type = /datum/armor/command_and_syndicate_utility
@@ -21,7 +21,7 @@
 
 /obj/item/clothing/under/rank/captain/skirt
 	name = "captain's jumpskirt"
-	desc = "It's a blue jumpskirt with some gold markings denoting the rank of \"Captain\"."
+	desc = "Синяя юбка-комбинезон с золотыми знаками различия, обозначающими звание \"Капитан\"."
 	icon_state = "captain_skirt"
 	item_state = "b_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -32,14 +32,14 @@
 
 /obj/item/clothing/under/rank/captain/suit
 	name = "captain's suit"
-	desc = "A green suit and yellow necktie. Exemplifies authority."
+	desc = "Зеленый костюм и желтый галстук. Олицетворяет авторитет."
 	icon_state = "green_suit"
 	item_state = "dg_suit"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/rank/captain/suit/skirt
 	name = "green suitskirt"
-	desc = "A green suitskirt and yellow necktie. Exemplifies authority."
+	desc = "Зелёный костюм с юбкой и жёлтым галстуком. Олицетворение власти."
 	icon_state = "green_suit_skirt"
 	item_state = "dg_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -50,14 +50,14 @@
 
 /obj/item/clothing/under/rank/captain/parade
 	name = "captain's parade uniform"
-	desc = "A captain's luxury-wear, for special occasions."
+	desc = "Роскошная капитанская одежда для особых случаев."
 	icon_state = "captain_parade"
 	item_state = "by_suit"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/rank/captain/femformal
 	name = "captain's female formal outfit"
-	desc = "An ironically skimpy blue dress with gold markings denoting the rank of \"Captain\"."
+	desc = "Иронично откровенное синее платье с золотыми знаками различия, обозначающими звание \"Капитан\"."
 	icon_state = "lewdcap"
 	item_state = "lewdcap"
 	alt_covers_chest = TRUE
@@ -68,7 +68,7 @@
 
 /obj/item/clothing/under/rank/bridgeofficer
 	name = "bridge officer outfit"
-	desc = "The uniform of a bridge officer. It makes you feel extremely important, even if you are not."
+	desc = "Форма офицера мостика. Это заставляет вас чувствовать себя чрезвычайно важным, даже если это не так."
 	icon_state = "bridgesec"
 	item_state = "bridgesec"
 	armor_type = /datum/armor/bridgeofficer
@@ -87,6 +87,6 @@
 
 /obj/item/clothing/under/rank/bridgeofficer/formal
 	name = "bridge officer formal outfit"
-	desc = "The uniform of a bridge officer. Its a formal variant."
+	desc = "Парадный вариант формы офицера мостика."
 	icon_state = "bridgesecformal"
 	item_state = "bridgesecformal"

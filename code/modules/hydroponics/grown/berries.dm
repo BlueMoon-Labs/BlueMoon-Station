@@ -1,7 +1,7 @@
 // Berries
 /obj/item/seeds/berry
 	name = "pack of berry seeds"
-	desc = "These seeds grow into berry bushes."
+	desc = "Из этих семян вырастают ягодные кусты."
 	icon_state = "seed-berry"
 	species = "berry"
 	plantname = "Berry Bush"
@@ -21,7 +21,7 @@
 /obj/item/reagent_containers/food/snacks/grown/berries
 	seed = /obj/item/seeds/berry
 	name = "bunch of berries"
-	desc = "Nutritious!"
+	desc = "Питательно!"
 	icon_state = "berrypile"
 	gender = PLURAL
 	filling_color = "#FF00FF"
@@ -34,7 +34,7 @@
 // Poison Berries
 /obj/item/seeds/berry/poison
 	name = "pack of poison-berry seeds"
-	desc = "These seeds grow into poison-berry bushes."
+	desc = "Из этих семян вырастают кусты ядовитых ягод."
 	icon_state = "seed-poisonberry"
 	species = "poisonberry"
 	plantname = "Poison-Berry Bush"
@@ -46,7 +46,7 @@
 /obj/item/reagent_containers/food/snacks/grown/berries/poison
 	seed = /obj/item/seeds/berry/poison
 	name = "bunch of poison-berries"
-	desc = "Taste so good, you might die!"
+	desc = "Вкус настолько хорош, что ты можешь умереть!"
 	icon_state = "poisonberrypile"
 	filling_color = "#C71585"
 	foodtype = FRUIT | TOXIC
@@ -58,7 +58,7 @@
 // Death Berries
 /obj/item/seeds/berry/death
 	name = "pack of death-berry seeds"
-	desc = "These seeds grow into death berries."
+	desc = "Эти семена вырастают в ягоды смерти."
 	icon_state = "seed-deathberry"
 	species = "deathberry"
 	plantname = "Death Berry Bush"
@@ -72,7 +72,7 @@
 /obj/item/reagent_containers/food/snacks/grown/berries/death
 	seed = /obj/item/seeds/berry/death
 	name = "bunch of death-berries"
-	desc = "Taste so good, you will die!"
+	desc = "Вкус такой приятный, ты умрешь!"
 	icon_state = "deathberrypile"
 	filling_color = "#708090"
 	foodtype = FRUIT | TOXIC
@@ -83,7 +83,7 @@
 // Glow Berries
 /obj/item/seeds/berry/glow
 	name = "pack of glow-berry seeds"
-	desc = "These seeds grow into glow-berry bushes."
+	desc = "Из этих семян вырастают кусты светящихся ягод."
 	icon_state = "seed-glowberry"
 	species = "glowberry"
 	plantname = "Glow-Berry Bush"
@@ -98,7 +98,7 @@
 /obj/item/reagent_containers/food/snacks/grown/berries/glow
 	seed = /obj/item/seeds/berry/glow
 	name = "bunch of glow-berries"
-	desc = "Nutritious!"
+	desc = "Питательно!"
 	icon_state = "glowberrypile"
 	filling_color = "#7CFC00"
 	foodtype = FRUIT
@@ -109,7 +109,7 @@
 // Cherries
 /obj/item/seeds/cherry
 	name = "pack of cherry pits"
-	desc = "Careful not to crack a tooth on one... That'd be the pits."
+	desc = "Осторожно, не сломайте зуб о косточку... Вот уж косточка преткновения."
 	icon_state = "seed-cherry"
 	species = "cherry"
 	plantname = "Cherry Tree"
@@ -130,7 +130,7 @@
 /obj/item/reagent_containers/food/snacks/grown/cherries
 	seed = /obj/item/seeds/cherry
 	name = "cherries"
-	desc = "Great for toppings!"
+	desc = "Отлично подходит для начинки!"
 	icon_state = "cherry"
 	gender = PLURAL
 	filling_color = "#FF0000"
@@ -143,7 +143,7 @@
 // Blue Cherries
 /obj/item/seeds/cherry/blue
 	name = "pack of blue cherry pits"
-	desc = "The blue kind of cherries."
+	desc = "Синий сорт вишни."
 	icon_state = "seed-bluecherry"
 	species = "bluecherry"
 	plantname = "Blue Cherry Tree"
@@ -155,7 +155,7 @@
 /obj/item/reagent_containers/food/snacks/grown/bluecherries
 	seed = /obj/item/seeds/cherry/blue
 	name = "blue cherries"
-	desc = "They're cherries that are blue."
+	desc = "Это вишня синего цвета."
 	icon_state = "bluecherry"
 	filling_color = "#6495ED"
 	bitesize_mod = 2
@@ -167,7 +167,7 @@
 //Cherry Bulbs
 /obj/item/seeds/cherry/bulb
 	name = "pack of cherry bulb pits"
-	desc = "The glowy kind of cherries."
+	desc = "Светящийся сорт вишни."
 	icon_state = "seed-cherrybulb"
 	species = "cherrybulb"
 	plantname = "Cherry Bulb Tree"
@@ -180,7 +180,7 @@
 /obj/item/reagent_containers/food/snacks/grown/cherrybulbs
 	seed = /obj/item/seeds/cherry/bulb
 	name = "cherry bulbs"
-	desc = "They're like little Space Christmas lights!"
+	desc = "Они похожи на маленькие космические рождественские гирлянды!"
 	icon_state = "cherry_bulb"
 	filling_color = "#FF0000"
 	bitesize_mod = 2
@@ -192,7 +192,7 @@
 // Grapes
 /obj/item/seeds/grape
 	name = "pack of grape seeds"
-	desc = "These seeds grow into grape vines."
+	desc = "Из этих семян вырастают виноградные лозы."
 	icon_state = "seed-grapes"
 	species = "grape"
 	plantname = "Grape Vine"
@@ -213,7 +213,7 @@
 /obj/item/reagent_containers/food/snacks/grown/grapes
 	seed = /obj/item/seeds/grape
 	name = "bunch of grapes"
-	desc = "Nutritious!"
+	desc = "Питательно!"
 	icon_state = "grapes"
 	filling_color = "#FF1493"
 	bitesize_mod = 2
@@ -228,7 +228,7 @@
 // Green Grapes
 /obj/item/seeds/grape/green
 	name = "pack of green grape seeds"
-	desc = "These seeds grow into green-grape vines."
+	desc = "Из этих семян вырастают лозы зелёного винограда."
 	icon_state = "seed-greengrapes"
 	species = "greengrape"
 	plantname = "Green-Grape Vine"
@@ -248,7 +248,7 @@
 // Strawberry
 /obj/item/seeds/strawberry
 	name = "pack of strawberry seeds"
-	desc = "These seeds grow into strawberry vines."
+	desc = "Из этих семян вырастают кустики клубники."
 	icon_state = "seed-strawberry"
 	species = "strawberry"
 	plantname = "Strawberry Vine"

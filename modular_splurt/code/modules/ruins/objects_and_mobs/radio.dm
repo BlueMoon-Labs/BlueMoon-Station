@@ -10,5 +10,5 @@
 
 /obj/item/radio/headset/headset_srv/hotel/manager
 	name = "hotel manager headset"
-	desc = "The local manager's headset. It has loudmode!"
+	desc = "Гарнитура местного менеджера. Есть режим громкости!"
 	command = TRUE

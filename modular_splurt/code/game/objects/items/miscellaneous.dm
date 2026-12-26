@@ -1,9 +1,9 @@
 /obj/item/choice_beacon/hosgun
-    desc = "Use this to summon your personal Head of Security issued sidearm!"
+    desc = "Используйте это, чтобы вызвать личное оружие, положенное главе службы безопасности!"
 
 /obj/item/choice_beacon/copgun
 	name = "personal weapon beacon"
-	desc = "Use this to summon your personal Security issued sidearm!"
+	desc = "Используйте это, чтобы вызвать свое личное оружие, выданное службой безопасности!"
 
 /obj/item/choice_beacon/copgun/generate_display_names()
 	var/static/list/cop_gun_list
@@ -17,7 +17,7 @@
 
 /obj/item/choice_beacon/bsbaton
 	name = "personal weapon beacon"
-	desc = "Use this to summon your personal baton!"
+	desc = "Используйте это, чтобы вызвать свою личную дубинку!"
 
 /obj/item/choice_beacon/bsbaton/generate_display_names()
 	var/static/list/bsbaton_list
@@ -99,28 +99,28 @@
 // Bouquets
 /obj/item/bouquet
 	name = "mixed bouquet"
-	desc = "A bouquet of sunflowers, lilies, and geraniums. How delightful."
+	desc = "Букет из подсолнухов, лилий и герани. Как восхитительно."
 	icon = 'modular_splurt/icons/obj/items_and_weapons.dmi'
 	icon_state = "mixedbouquet"
 
 /obj/item/bouquet/sunflower
 	name = "sunflower bouquet"
-	desc = "A bright bouquet of sunflowers."
+	desc = "Яркий букет подсолнухов."
 	icon_state = "sunbouquet"
 
 /obj/item/bouquet/poppy
 	name = "poppy bouquet"
-	desc = "A bouquet of poppies. You feel loved just looking at it."
+	desc = "Букет маков. Вы чувствуете себя любимым, просто глядя на это."
 	icon_state = "poppybouquet"
 
 /obj/item/bouquet/rose
 	name = "rose bouquet"
-	desc = "A bouquet of roses. A bundle of love."
+	desc = "Букет роз. Комочек любви."
 	icon_state = "rosebouquet"
 
 /obj/item/clothing/accessory/badge
 	name = "security badge"
-	desc = "A badge showing the wearer is a member of Security."
+	desc = "Значок, показывающий, что владелец является сотрудником службы безопасности."
 	icon = 'modular_splurt/icons/obj/badge.dmi'
 	icon_state = "security_badge"
 	mob_overlay_icon = 'icons/mob/clothing/accessories.dmi'
@@ -155,17 +155,17 @@
 
 /obj/item/clothing/accessory/badge/holo
 	name = "security holo badge"
-	desc = "A more futuristic hard-light badge"
+	desc = "Более футуристичный значок из твёрдого света."
 	icon_state = "security_badge_holo"
 
 /obj/item/clothing/accessory/badge/deputy
 	name = "security deputy badge"
-	desc = "A shiny silver badge for deputies on the Security force"
+	desc = "Блестящий серебряный значок для помощников службы безопасности."
 	icon_state = "security_badge_deputy"
 
 /datum/design/sec_badge
 	name = "Security Badge"
-	desc = "A shiny badge to show the bearer is part of the Security force."
+	desc = "Блестящий значок, показывающий, что носитель является сотрудником сил безопасности."
 	id = "sec_badge"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 200, /datum/material/gold = 100)
@@ -175,7 +175,7 @@
 
 /datum/design/dep_badge
 	name = "Deputy Badge"
-	desc = "A shiny badge for deputies to the Security force."
+	desc = "Блестящий значок для помощников службы безопасности."
 	id = "dep_badge"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 200, /datum/material/silver = 100)
@@ -185,7 +185,7 @@
 
 /obj/item/handmirror/split_personality
 	name = "dissociative mirror"
-	desc = "An enchanted hand mirror. You may not recognize who stares back."
+	desc = "Зачарованное ручное зеркало. Вы можете не узнать, кто смотрит в ответ."
 	var/item_used
 
 /obj/item/handmirror/split_personality/attack_self(mob/user)
@@ -219,11 +219,11 @@
 
 	// Set flavor text
 	name = "broken hand mirror"
-	desc = "You won\'t get much use out of it."
+	desc = "Особой пользы от него не будет."
 
 /obj/item/choice_beacon/box/plushie/deluxe
 	name = "Deluxe choice box (plushie)"
-	desc =  "Using the power of quantum entanglement, this box contains five times every plush, until the moment it is opened!"
+	desc =  "Благодаря квантовой запутанности эта коробка содержит по пять экземпляров каждой плюшевой игрушки — до тех пор, пока её не откроют!"
 	var/uses = 5
 
 /obj/item/choice_beacon/box/plushie/deluxe/examine(mob/user)
@@ -240,7 +240,7 @@
 
 /obj/item/choice_beacon/ouija
 	name = "spirit board delivery beacon"
-	desc = "Ghost communication on demand! It is unclear how this thing is still operational."
+	desc = "Призрачная связь по запросу! Непонятно, как эта штука еще работает."
 
 /obj/item/choice_beacon/ouija/generate_display_names()
 	var/static/list/ouija_spaghetti_list

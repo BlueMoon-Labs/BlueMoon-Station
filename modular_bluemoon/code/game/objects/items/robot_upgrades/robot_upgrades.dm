@@ -3,7 +3,7 @@
 
 /obj/item/borg/upgrade/advmed_tools
 	name = "cyborg advanced surgical tools"
-	desc = "A replacement for the medical module's standard surgical equipment. Provides the cyborg with brand-new advanced tools."
+	desc = "Замена стандартного хирургического оборудования медицинского модуля. Предоставляет киборгу совершенно новые усовершенствованные инструменты."
 	icon_state = "cyborg_upgrade"
 	require_module = TRUE
 	module_type = list(/obj/item/robot_module/medical)
@@ -76,7 +76,7 @@
 
 /obj/item/borg/upgrade/advmed_tools/alien
 	name = "cyborg alien combi surgical tools"
-	desc = "A replacement for the medical module's standard surgical equipment. Provides the cyborg with alien combi tools."
+	desc = "Замена стандартного хирургического оборудования медицинского модуля. Предоставляет киборгу комбинированные инструменты пришельцев."
 	adv_tools = list(/obj/item/scalpel/advanced/alien/cyborg, /obj/item/retractor/advanced/alien/cyborg, /obj/item/surgicaldrill/advanced/alien/cyborg)
 	basic_tools = list(BORG_UPGRD_BASIC_TOOLS, BORG_UPGRD_ADV_TOOLS)
 
@@ -87,7 +87,7 @@
 
 /obj/item/borg/upgrade/rcdsyndi
 	name = "cyborg industrial RCD"
-	desc = "A replacement for the basic RCD module with energy efficient Syndicate-grade version."
+	desc = "Замена базового модуля РСУ на энергоэффективную версию производства Синдиката."
 	icon_state = "cyborg_upgrade2"
 	require_module = TRUE
 	module_type = list(/obj/item/robot_module/engineering)
@@ -174,7 +174,7 @@
 
 /obj/item/borg/upgrade/extinguisher_adv
 	name = "cyborg advanced fire extinguisher"
-	desc = "Atmospheric Technician-grade extinguisher for the most dangerous flames."
+	desc = "Огнетушитель уровня атмосферного техника для борьбы с самым опасным пламенем."
 	icon_state = "cyborg_upgrade3"
 	require_module = TRUE
 	module_type = list(/obj/item/robot_module/engineering)
@@ -207,7 +207,7 @@
 
 /obj/item/borg/upgrade/gasanalyzer_advanced
 	name = "cyborg long ranged gas analyzer"
-	desc = "Atmospheric Technician-grade gas analyzer for scanning gas properties from the distance."
+	desc = "Газоанализатор уровня атмосферного техника для определения свойств газа на расстоянии."
 	require_module = TRUE
 	module_type = list(/obj/item/robot_module/engineering)
 	module_flags = BORG_MODULE_ENGINEERING

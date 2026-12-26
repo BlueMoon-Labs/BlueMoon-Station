@@ -1,6 +1,6 @@
 /obj/item/suspiciousphone
 	name = "suspicious phone"
-	desc = "This device raises pink levels to unknown highs."
+	desc = "Это устройство повышает уровень розового до неизвестного максимума."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "suspiciousphone"
 	w_class = WEIGHT_CLASS_SMALL
@@ -37,7 +37,7 @@
 
 /obj/structure/checkoutmachine
 	name = "\improper Nanotrasen Space-Coin Market"
-	desc = "This is good for spacecoin because"
+	desc = "Это хорошо для Spacecoin, потому что"
 	icon = 'icons/obj/money_machine.dmi'
 	icon_state = "bogdanoff"
 	layer = LARGE_MOB_LAYER
@@ -217,13 +217,13 @@
 	name = ""
 	icon = 'icons/obj/money_machine_64.dmi'
 	pixel_z = 300
-	desc = "Get out of the way!"
+	desc = "Уйди с дороги!"
 	layer = FLY_LAYER//that wasnt flying, that was falling with style!
 	icon_state = "missile_blur"
 
 /obj/effect/dumpeetTarget
 	name = "Landing Zone Indicator"
-	desc = "A holographic projection designating the landing zone of something. It's probably best to stand back."
+	desc = "Голографическая проекция, обозначающая зону приземления чего-либо. Наверное, лучше стоять в стороне."
 	icon = 'icons/mob/actions/actions_items.dmi'
 	icon_state = "sniper_zoom"
 	layer = PROJECTILE_HIT_THRESHHOLD_LAYER

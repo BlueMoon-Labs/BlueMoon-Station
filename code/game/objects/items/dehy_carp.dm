@@ -25,7 +25,7 @@
 	return FALSE
 
 /obj/item/toy/plush/carpplushie/dehy_carp/proc/Swell()
-	desc = "It's growing!"
+	desc = "Оно растет!"
 	visible_message("<span class='notice'>[src] swells up!</span>")
 
 	//Animation

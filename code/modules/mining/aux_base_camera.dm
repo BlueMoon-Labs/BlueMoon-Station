@@ -35,7 +35,7 @@
 
 /obj/machinery/computer/camera_advanced/base_construction
 	name = "base construction console"
-	desc = "An industrial computer integrated with a camera-assisted rapid construction drone."
+	desc = "Промышленный компьютер, интегрированный с дроном для быстрого строительства с камерой."
 	networks = list("ss13")
 	var/obj/item/construction/rcd/internal/RCD //Internal RCD. The computer passes user commands to this in order to avoid massive copypaste.
 	circuit = /obj/item/circuitboard/computer/base_construction

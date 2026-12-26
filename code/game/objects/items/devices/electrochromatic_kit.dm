@@ -1,6 +1,6 @@
 /obj/item/electronics/electrochromatic_kit
 	name = "electrochromatic kit"
-	desc = "Retrofits electrochromatic smart-tint onto unanchored windows, interior windoors, or glass-paneled airlocks. Use in hand to set its ID to match an electrochromatic button channel."
+	desc = "Устанавливает электрохроматическую интеллектуальную тонировку на незакрепленные окна, внутренние оконные двери или шлюзы со стеклянными панелями. Используйте его в руке, чтобы установить его идентификатор в соответствии с каналом электрохроматической кнопки."
 	/// Electrochromatic ID
 	var/id
 

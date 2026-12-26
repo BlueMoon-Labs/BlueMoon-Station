@@ -1,12 +1,12 @@
 //Material earrings
 /obj/item/clothing/ears/earring
 	name = "earrings"
-	desc = "Earrings of some kind."
+	desc = "Серьги какие-то."
 	icon = 'modular_bluemoon/icons/obj/clothing/accessories.dmi'
 
 /obj/item/clothing/ears/earring/stud
 	name = "pearl stud earrings"
-	desc = "A pair of small stud earrings."
+	desc = "Пара небольших серег-пусетов."
 	icon_state = "ear_stud"
 
 /obj/item/clothing/ears/earring/stud/New()
@@ -247,11 +247,11 @@
 //Single earrings
 /obj/item/clothing/ears/earring/single
 	name = "earring"
-	desc = "An earring of some kind."
+	desc = "Серьга какая-то."
 
 /obj/item/clothing/ears/earring/single/stud
 	name = "pearl stud earring"
-	desc = "A small stud earring."
+	desc = "Небольшая серьга-пусет."
 	icon_state = "ear_stud_single"
 
 /obj/item/clothing/ears/earring/single/stud/New()

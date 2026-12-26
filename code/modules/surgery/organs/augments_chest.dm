@@ -1,13 +1,13 @@
 /obj/item/organ/cyberimp/chest
 	name = "cybernetic torso implant"
-	desc = "Implants for the organs in your torso."
+	desc = "Имплантаты органов туловища."
 	icon_state = "chest_implant"
 	implant_overlay = "chest_implant_overlay"
 	zone = BODY_ZONE_CHEST
 
 /obj/item/organ/cyberimp/chest/nutriment
 	name = "Nutriment pump implant"
-	desc = "This implant will synthesize and pump into your bloodstream a small amount of nutriment when you are starving."
+	desc = "Этот имплант будет синтезировать и перекачивать в ваш кровоток небольшое количество питательных веществ, когда вы голодаете."
 	icon_state = "chest_implant"
 	implant_color = "#00AA00"
 	aug_overlay = "nutripump"
@@ -43,7 +43,7 @@
 
 /obj/item/organ/cyberimp/chest/nutriment/plus
 	name = "Nutriment pump implant PLUS"
-	desc = "This implant will synthesize and pump into your bloodstream a small amount of nutriment when you are hungry."
+	desc = "Этот имплант будет синтезировать и перекачивать в ваш кровоток небольшое количество питательных веществ, когда вы голодны."
 	icon_state = "chest_implant"
 	implant_color = "#006607"
 	aug_overlay = "nutripump_adv"
@@ -55,7 +55,7 @@
 
 /obj/item/organ/cyberimp/chest/reviver
 	name = "Reviver implant"
-	desc = "This implant will attempt to revive and heal you if you lose consciousness. For the faint of heart!"
+	desc = "Этот имплантат попытается оживить и исцелить вас, если вы потеряете сознание. Для слабонервных!"
 	icon_state = "chest_implant"
 	implant_color = "#AD0000"
 	aug_overlay = "reviver"
@@ -145,8 +145,8 @@
 
 /obj/item/organ/cyberimp/chest/thrusters
 	name = "implantable thrusters set"
-	desc = "An implantable set of thruster ports. They use the gas from environment or subject's internals for propulsion in zero-gravity areas. \
-	Unlike regular jetpacks, this device has no stabilization system."
+	desc = "Набор вживляемых реактивных сопел. Они используют газ из окружающей среды или дыхательного баллона носителя для движения в невесомости. \
+	В отличие от обычных реактивных ранцев, это устройство не имеет системы стабилизации."
 	slot = ORGAN_SLOT_THRUSTERS
 	icon_state = "imp_jetpack"
 	implant_overlay = null
@@ -276,7 +276,7 @@
 
 /obj/item/organ/cyberimp/chest/chem_implant
 	name = "Chemical sequencer implant"
-	desc = "This implant can inject limited list of basic reagents into your blood."
+	desc = "Этот имплантат может вводить в кровь базовые реагенты из ограниченного набора."
 	slot = INTERNAL_ORGAN_CHEM_IMPLANT
 	w_class = WEIGHT_CLASS_TINY
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi' //BLUEMOON ADD респрайт импланта
@@ -299,7 +299,7 @@
 
 /obj/item/organ/cyberimp/chest/chem_implant/plus
 	name = "Chemical Sequencer implant PLUS"
-	desc = "This implant can inject limited list of advanced reagents into your blood."
+	desc = "Этот имплантат может вводить в кровь продвинутые реагенты из ограниченного набора."
 	icon_state = "chem_implant_plus"
 	implant_level = 1
 
@@ -310,7 +310,7 @@
 
 /obj/item/organ/cyberimp/chest/blood_pump
 	name = "Blood pump implant"
-	desc = "An emergency blood pump that injects regenerative compounds into the bloodstream when critically injured."
+	desc = "Экстренная кровяная помпа, вводящая в кровоток регенерирующие соединения при критических ранениях."
 	slot = INTERNAL_ORGAN_CHEM_IMPLANT
 	w_class = WEIGHT_CLASS_TINY
 	icon = 'icons/obj/surgery.dmi'
@@ -375,7 +375,7 @@
 
 /obj/item/organ/cyberimp/chest/blood_pump/antag
 	name = "Millitech Blood pump implant"
-	desc = "An emergency blood pump that injects advanced regenerative compounds into the bloodstream when critically injured."
+	desc = "Экстренная кровяная помпа, вводящая в кровоток усовершенствованные регенерирующие соединения при критических ранениях."
 	icon_state = "blood_pump"
 	charge_capacity = 3
 	charge = 3
@@ -390,7 +390,7 @@
 
 /obj/item/organ/cyberimp/chest/subdermal_armor
 	name = "Subdermal armor implant"
-	desc = "A lattice of composite plates woven beneath the skin. Absorbs part of incoming melee, bullet and laser damage."
+	desc = "Под кожей вплетена решетка из композитных пластин. Поглощает часть входящего урона в ближнем бою, от пуль и лазеров."
 	slot = ORGAN_SLOT_SUBDERMAL_ARMOR
 	w_class = WEIGHT_CLASS_TINY
 	icon = 'icons/obj/surgery.dmi'
@@ -510,7 +510,7 @@
 
 /obj/item/organ/cyberimp/chest/reinforced_skeleton
 	name = "Reinforced skeleton implant"
-	desc = "A carbon-composite endoskeleton grafted over the user's own bones, raising the amount of trauma the body can take before collapsing."
+	desc = "Эндоскелет из углеродного композита, привитый к собственным костям пользователя, увеличивает количество травм, которые тело может выдержать, прежде чем рухнет."
 	slot = ORGAN_SLOT_REINFORCED_SKELETON
 	w_class = WEIGHT_CLASS_NORMAL
 	icon = 'icons/obj/surgery.dmi'
@@ -611,7 +611,7 @@
 
 /obj/item/organ/cyberimp/chest/shawarma_spit
 	name = "Shawarma spit implant"
-	desc = "A built-in shawarma spit. Activate it, then stack meat on it (help intent, aimed at the chest); each piece roasts in five seconds. Slices are carved off with a knife."
+	desc = "Встроенный вертел для шаурмы. Активируйте его, затем насаживайте мясо (намерение помощи, целясь в грудь); каждый кусок жарится пять секунд. Ломтики срезаются ножом."
 	slot = INTERNAL_ORGAN_CHEM_IMPLANT
 	w_class = WEIGHT_CLASS_TINY
 	icon = 'icons/obj/surgery.dmi'

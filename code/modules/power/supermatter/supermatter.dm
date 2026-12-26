@@ -1131,7 +1131,7 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 
 /obj/machinery/power/supermatter_crystal/shard
 	name = "supermatter shard"
-	desc = "A strangely translucent and iridescent crystal that looks like it used to be part of a larger structure."
+	desc = "Странный полупрозрачный переливающийся кристалл, некогда, по всей видимости, бывший частью более крупной структуры."
 	base_icon_state = "sm_shard"
 	icon_state = "sm_shard"
 	anchored = FALSE

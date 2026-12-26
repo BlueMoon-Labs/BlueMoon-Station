@@ -75,7 +75,7 @@
 
 /datum/action/item_action/organ_action/vampire
 	name = "Drain Victim"
-	desc = "Leech blood from any carbon victim you are passively grabbing."
+	desc = "Высасывайте кровь из любой углеродной жертвы, которую вы пассивно схватили."
 
 /datum/action/item_action/organ_action/vampire/Trigger()
 	. = ..()
@@ -136,7 +136,7 @@
 
 /datum/action/item_action/organ_action/vampire_heart
 	name = "Check Blood Level"
-	desc = "Check how much blood you have remaining."
+	desc = "Проверьте, сколько крови у вас осталось."
 
 /datum/action/item_action/organ_action/vampire_heart/Trigger()
 	. = ..()
@@ -146,7 +146,7 @@
 
 /obj/effect/proc_holder/spell/targeted/shapeshift/bat
 	name = "Bat Form"
-	desc = "Take on the shape a space bat."
+	desc = "Примите форму космической летучей мыши."
 	invocation = "Squeak!"
 	charge_max = 50
 	cooldown_min = 50

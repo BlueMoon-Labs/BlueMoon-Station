@@ -31,7 +31,7 @@
 
 /obj/item/reagent_containers/syringe/alien
 	name = "Hive's Blessing"
-	desc = "A syringe filled with a strange viscous liquid. It might be best to leave it alone."
+	desc = "Шприц, наполненный странной вязкой жидкостью. Возможно, лучше оставить это в покое."
 	amount_per_transfer_from_this = 1
 	volume = 1
 	list_reagents = list(/datum/reagent/xenomicrobes = 1)

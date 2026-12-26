@@ -1,6 +1,6 @@
 /obj/item/clothing/under/suit/tuxedo
 	name = "tuxedo"
-	desc = "A formal black tuxedo. It exudes classiness."
+	desc = "Строгий чёрный смокинг. От него так и веет изысканностью."
 	icon = 'modular_splurt/icons/obj/clothing/under/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/under/suits.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/under/suits_digi.dmi'
@@ -9,7 +9,7 @@
 
 /obj/item/clothing/under/suit/carpskin
 	name = "carpskin suit"
-	desc = "An luxurious suit made with only the finest scales, perfect for conducting dodgy business deals."
+	desc = "Роскошный костюм из отборной чешуи, идеально подходящий для сомнительных сделок."
 	icon = 'modular_splurt/icons/obj/clothing/under/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/under/suits.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/under/suits_digi.dmi'
@@ -17,7 +17,7 @@
 
 /obj/item/clothing/under/suit/pencil
 	name = "black pencilskirt"
-	desc = "A clean white shirt with a tight-fitting black pencilskirt."
+	desc = "Чистая белая рубашка с облегающей черной юбкой-карандаш."
 	icon_state = "black_pencil"
 	icon = 'modular_splurt/icons/obj/clothing/under/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/under/suits.dmi'
@@ -28,42 +28,42 @@
 
 /obj/item/clothing/under/suit/pencil/black_really
 	name = "executive pencilskirt"
-	desc = "A sleek suit with a tight-fitting black pencilskirt."
+	desc = "Элегантный костюм с облегающей черной юбкой-карандаш."
 	icon_state = "really_black_pencil"
 
 /obj/item/clothing/under/suit/pencil/charcoal
 	name = "charcoal pencilskirt"
-	desc = "A clean white shirt with a tight-fitting charcoal pencilskirt."
+	desc = "Чистая белая рубашка и облегающая темно-серая юбка-карандаш."
 	icon_state = "charcoal_pencil"
 
 /obj/item/clothing/under/suit/pencil/navy
 	name = "navy pencilskirt"
-	desc = "A clean white shirt with a tight-fitting navy-blue pencilskirt."
+	desc = "Чистая белая рубашка и облегающая темно-синяя юбка-карандаш."
 	icon_state = "navy_pencil"
 
 /obj/item/clothing/under/suit/pencil/burgandy
 	name = "burgandy pencilskirt"
-	desc = "A clean white shirt with a tight-fitting burgandy-red pencilskirt."
+	desc = "Чистая белая рубашка и облегающая бордово-красная юбка-карандаш."
 	icon_state = "burgandy_pencil"
 
 /obj/item/clothing/under/suit/pencil/checkered
 	name = "checkered pencilskirt"
-	desc = "A clean white shirt with a tight-fitting grey checkered pencilskirt."
+	desc = "Чистая белая рубашка и облегающая серая клетчатая юбка-карандаш."
 	icon_state = "checkered_pencil"
 
 /obj/item/clothing/under/suit/pencil/tan
 	name = "tan pencilskirt"
-	desc = "A clean white shirt with a tight-fitting tan pencilskirt."
+	desc = "Чистая белая рубашка и облегающая коричневая юбка-карандаш."
 	icon_state = "tan_pencil"
 
 /obj/item/clothing/under/suit/pencil/green
 	name = "green pencilskirt"
-	desc = "A clean white shirt with a tight-fitting green pencilskirt."
+	desc = "Чистая белая рубашка и облегающая зеленая юбка-карандаш."
 	icon_state = "green_pencil"
 
 /obj/item/clothing/under/suit/scarface
 	name = "cuban suit"
-	desc = "A yayo coloured silk suit with a crimson shirt. You just know how to hide, how to lie. Me, I don't have that problem. Me, I always tell the truth. Even when I lie."
+	desc = "Шёлковый костюм цвета кокаина с малиновой рубашкой. Вы только и умеете, что прятаться и лгать. У меня таких проблем нет. Я всегда говорю правду. Даже когда лгу."
 	icon_state = "scarface"
 	icon = 'modular_splurt/icons/obj/clothing/under/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/under/suits.dmi'
@@ -71,7 +71,7 @@
 
 /obj/item/clothing/under/suit/black_really_collared
 	name = "wide-collared executive suit"
-	desc = "A formal black suit with the collar worn wide, intended for the station's finest."
+	desc = "Формальный черный костюм с широким воротником, предназначенный для лучших сотрудников станции."
 	icon_state = "really_black_suit_collar"
 	icon = 'modular_splurt/icons/obj/clothing/under/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/under/suits.dmi'
@@ -79,7 +79,7 @@
 
 /obj/item/clothing/under/suit/black_really_collared/skirt
 	name = "wide-collared executive suitskirt"
-	desc = "A formal black suit with the collar worn wide, intended for the station's finest."
+	desc = "Формальный черный костюм с широким воротником, предназначенный для лучших сотрудников станции."
 	icon_state = "really_black_suit_skirt_collar"
 	icon = 'modular_splurt/icons/obj/clothing/under/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/under/suits.dmi'
@@ -91,7 +91,7 @@
 
 /obj/item/clothing/under/suit/inferno
 	name = "inferno suit"
-	desc = "Stylish enough to impress the devil."
+	desc = "Достаточно стильно, чтобы произвести впечатление на дьявола."
 	obj_flags = UNIQUE_RENAME
 	icon_state = "lucifer"
 	icon = 'modular_splurt/icons/obj/clothing/under/suits.dmi'
@@ -118,14 +118,14 @@
 
 /obj/item/clothing/under/suit/inferno/beeze
 	name = "designer inferno suit"
-	desc = "A fancy tail-coated suit with a fluffy bow emblazoned on the chest, complete with an NT pin."
+	desc = "Роскошный фрак с пышным бантом на груди и значком NT."
 	icon_state = "beeze"
 	obj_flags = NONE
 	unique_reskin = null
 
 /obj/item/clothing/under/suit/helltaker
 	name = "red shirt with white pants"
-	desc = "No time. Busy gathering girls."
+	desc = "Нет времени. Занят сбором девочек."
 	icon_state = "helltaker"
 	icon = 'modular_splurt/icons/obj/clothing/under/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/under/suits.dmi'
@@ -133,7 +133,7 @@
 
 /obj/item/clothing/under/suit/helltaker/skirt
 	name = "red shirt with white skirt"
-	desc = "No time. Busy gathering boys."
+	desc = "Нет времени. Занят сбором мальчиков."
 	icon_state = "helltakerskirt"
 	fitted = FEMALE_UNIFORM_TOP
 	mutantrace_variation = STYLE_DIGITIGRADE
@@ -141,7 +141,7 @@
 
 /obj/item/clothing/under/suit/error
 	name = "error suit"
-	desc = "Oops! Seems whoever made this suit forgot to download the base cloth for it!"
+	desc = "Упс! Кажется, тот, кто сделал этот костюм, забыл скачать для него базовую ткань!"
 	icon = 'modular_splurt/icons/obj/clothing/under/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/under/suits.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/under/suits_digi.dmi'

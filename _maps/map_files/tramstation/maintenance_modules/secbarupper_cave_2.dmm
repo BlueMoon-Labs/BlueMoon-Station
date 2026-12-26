@@ -31,7 +31,7 @@
 /area/maintenance/department/security)
 "B" = (
 /obj/structure/closet/crate/miningcar{
-	desc = "A mining cart. This one doesn't work on rails, which is good because we never had rails to begin with.";
+	desc = "Шахтёрская тележка. Эта не ездит по рельсам, что хорошо, ведь рельсов у нас никогда и не было.";
 	name = "mining cart"
 	},
 /obj/item/stack/ore/glass{

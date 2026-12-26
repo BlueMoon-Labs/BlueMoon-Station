@@ -126,7 +126,7 @@
 
 /turf/open/indestructible/cobble
 	name = "cobblestone path"
-	desc = "A simple but beautiful path made of various sized stones."
+	desc = "Простая, но красивая дорожка из камней разного размера."
 	icon = 'icons/turf/floors.dmi'
 	icon_state = "cobble"
 	baseturfs = /turf/open/indestructible/cobble
@@ -138,7 +138,7 @@
 
 /turf/open/indestructible/necropolis
 	name = "necropolis floor"
-	desc = "It's regarding you suspiciously."
+	desc = "Оно подозрительно на вас поглядывает."
 	icon = 'icons/turf/floors.dmi'
 	icon_state = "necro1"
 	baseturfs = /turf/open/indestructible/necropolis
@@ -184,7 +184,7 @@
 
 /turf/open/indestructible/paper
 	name = "notebook floor"
-	desc = "A floor made of invulnerable notebook paper."
+	desc = "Пол из неуязвимой тетрадной бумаги."
 	icon_state = "paperfloor"
 	footstep = null
 	barefootstep = null
@@ -209,7 +209,7 @@
 
 /turf/open/indestructible/clock_spawn_room
 	name = "cogmetal floor"
-	desc = "Brass plating that gently radiates heat. For some reason, it reminds you of blood."
+	desc = "Латунное покрытие, мягко излучающее тепло. Почему-то это напоминает кровь."
 	icon_state = "reebe"
 	baseturfs = /turf/open/indestructible/clock_spawn_room
 	footstep = FOOTSTEP_PLATING

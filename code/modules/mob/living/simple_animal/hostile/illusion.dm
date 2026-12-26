@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/illusion
 	name = "illusion"
-	desc = "It's a fake!"
+	desc = "Это подделка!"
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "static"
 	icon_living = "static"

@@ -3,7 +3,7 @@
 /mob/verb/check_skills()
 	set name = "Check Skills"
 	set category = "IC"
-	set desc = "Check your skills (if you have any..)"
+	set desc = "Проверьте свои навыки (если они у вас есть...)"
 
 	if(!mind)
 		to_chat(usr, "<span class='warning'>How do you check the skills of [(usr == src)? "yourself when you are" : "something"] without a mind?</span>")

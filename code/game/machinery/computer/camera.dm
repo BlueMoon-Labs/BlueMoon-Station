@@ -260,7 +260,7 @@
 
 /obj/machinery/computer/security/wooden_tv
 	name = "security camera monitor"
-	desc = "An old TV hooked into the station's camera network."
+	desc = "Старый телевизор, подключенный к сети камер станции."
 	icon_state = "television"
 	icon_keyboard = null
 	icon_screen = "detective_tv"
@@ -269,7 +269,7 @@
 
 /obj/machinery/computer/security/mining
 	name = "outpost camera console"
-	desc = "Used to access the various cameras on the outpost."
+	desc = "Используется для доступа к различным камерам на аванпосте."
 	icon_screen = "mining"
 	icon_keyboard = "mining_key"
 	network = list("mine", "auxbase")
@@ -277,25 +277,25 @@
 
 /obj/machinery/computer/security/research
 	name = "research camera console"
-	desc = "Used to access the various cameras in science."
+	desc = "Используется для доступа к различным камерам научного отдела."
 	network = list("rd")
 	circuit = /obj/item/circuitboard/computer/research
 
 /obj/machinery/computer/security/hos
 	name = "\improper Head of Security's camera console"
-	desc = "A custom security console with added access to the labor camp network."
+	desc = "Специальная консоль безопасности с дополнительным доступом к сети трудового лагеря."
 	network = list("ss13", "labor")
 	circuit = null
 
 /obj/machinery/computer/security/labor
 	name = "labor camp monitoring"
-	desc = "Used to access the various cameras on the labor camp."
+	desc = "Используется для доступа к различным камерам трудового лагеря."
 	network = list("labor")
 	circuit = null
 
 /obj/machinery/computer/security/qm
 	name = "\improper Quartermaster's camera console"
-	desc = "A console with access to the mining, auxiliary base and vault camera networks."
+	desc = "Консоль с доступом к сетям камер шахты, вспомогательной базы и хранилища."
 	network = list("mine", "auxbase", "vault")
 	circuit = null
 
@@ -303,7 +303,7 @@
 
 /obj/machinery/computer/security/telescreen
 	name = "\improper Telescreen"
-	desc = "Used for watching an empty arena."
+	desc = "Используется для просмотра пустой арены."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "telescreen"
 	icon_keyboard = null
@@ -321,7 +321,7 @@
 
 /obj/machinery/computer/security/telescreen/entertainment
 	name = "entertainment monitor"
-	desc = "Damn, they better have Moon TV on these things.."
+	desc = "Блин, надеюсь, эти штуки ловят Лунное ТВ..."
 	icon = 'icons/obj/status_display.dmi'
 	icon_state = "entertainment_blank"
 	network = list("thunder")
@@ -354,67 +354,67 @@
 
 /obj/machinery/computer/security/telescreen/rd
 	name = "\improper Research Director's telescreen"
-	desc = "Used for watching the AI and the RD's goons from the safety of his office."
+	desc = "Позволяет научному руководителю наблюдать за ИИ и своими подручными, не покидая безопасного кабинета."
 	network = list("rd", "aicore", "aiupload", "minisat", "xeno", "test")
 
 /obj/machinery/computer/security/telescreen/circuitry
 	name = "research telescreen"
-	desc = "A telescreen with access to the research division's camera network."
+	desc = "Телеэкран с доступом к сети камер исследовательского отдела."
 	network = list("rd")
 
 /obj/machinery/computer/security/telescreen/ce
 	name = "\improper Chief Engineer's telescreen"
-	desc = "Used for watching the engine, telecommunications and the minisat."
+	desc = "Используется для наблюдения за двигателем, телекоммуникациями и мини-спутником."
 	network = list("engine", "singularity", "tcomms", "minisat")
 
 /obj/machinery/computer/security/telescreen/cmo
 	name = "\improper Chief Medical Officer's telescreen"
-	desc = "A telescreen with access to the medbay's camera network."
+	desc = "Телеэкран с доступом к сети камер медотсека."
 	network = list("medbay")
 
 /obj/machinery/computer/security/telescreen/vault
 	name = "vault monitor"
-	desc = "A telescreen that connects to the vault's camera network."
+	desc = "Телеэкран, который подключается к сети камер хранилища."
 	network = list("vault")
 
 /obj/machinery/computer/security/telescreen/toxins
 	name = "bomb test site monitor"
-	desc = "A telescreen that connects to the bomb test site's camera."
+	desc = "Телеэкран, подключаемый к камере испытательного полигона."
 	network = list("toxins")
 
 /obj/machinery/computer/security/telescreen/engine
 	name = "engine monitor"
-	desc = "A telescreen that connects to the engine's camera network."
+	desc = "Телеэкран, который подключается к сети камер двигателя."
 	network = list("engine")
 
 /obj/machinery/computer/security/telescreen/turbine
 	name = "turbine monitor"
-	desc = "A telescreen that connects to the turbine's camera."
+	desc = "Телеэкран, подключаемый к камере турбины."
 	network = list("turbine")
 
 /obj/machinery/computer/security/telescreen/interrogation
 	name = "interrogation room monitor"
-	desc = "A telescreen that connects to the interrogation room's camera."
+	desc = "Телеэкран, подключаемый к камере в комнате для допросов."
 	network = list("interrogation")
 
 /obj/machinery/computer/security/telescreen/prison
 	name = "prison monitor"
-	desc = "A telescreen that connects to the permabrig's camera network."
+	desc = "Телеэкран, подключаемый к сети камер пермабрига."
 	network = list("prison")
 
 /obj/machinery/computer/security/telescreen/auxbase
 	name = "auxiliary base monitor"
-	desc = "A telescreen that connects to the auxiliary base's camera."
+	desc = "Телеэкран, подключаемый к камере вспомогательной базы."
 	network = list("auxbase")
 
 /obj/machinery/computer/security/telescreen/minisat
 	name = "minisat monitor"
-	desc = "A telescreen that connects to the minisat's camera network."
+	desc = "Телеэкран, который подключается к сети камер мини-спутника."
 	network = list("minisat")
 
 /obj/machinery/computer/security/telescreen/aiupload
 	name = "\improper AI upload monitor"
-	desc = "A telescreen that connects to the AI upload's camera network."
+	desc = "Телеэкран, подключённый к сети камер комнаты загрузки законов ИИ."
 	network = list("aiupload")
 
 // Subtype that connects to shuttles.

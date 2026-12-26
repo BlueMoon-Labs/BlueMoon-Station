@@ -1,6 +1,6 @@
 /obj/item/syndie_glue
 	name = "bottle of super glue"
-	desc = "A black market brand of high strength adhesive, rarely sold to the public. Do not ingest."
+	desc = "Марка высокопрочного клея, выпускаемая на черном рынке и редко продаваемая широкой публике. Не глотать."
 	icon = 'icons/obj/tools.dmi'
 	icon_state	= "glue"
 	w_class = WEIGHT_CLASS_SMALL
@@ -24,7 +24,7 @@
 				return
 			uses -= 1
 			ADD_TRAIT(I, TRAIT_NODROP, GLUED_ITEM_TRAIT)
-			I.desc += " It looks sticky."
+			I.desc += " Поверхность выглядит липкой."
 			to_chat(user, "<span class='notice'>You smear the [I] with glue, making it incredibly sticky!</span>")
 			if(uses == 0)
 				icon_state = "glue_used"

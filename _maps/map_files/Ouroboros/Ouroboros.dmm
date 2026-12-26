@@ -191,7 +191,7 @@
 /obj/machinery/atmospherics/pipe/simple/general/hidden,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/dark/smooth/large,
 /area/science/server)
@@ -259,7 +259,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/generic{
 	name = "plastic shreds";
-	desc = "Bits of torn, broken, worthless plastic.";
+	desc = "Кусочки порванного, сломанного, бесполезного пластика.";
 	color = "#c6f4ff"
 	},
 /obj/machinery/light/small/directional/north,
@@ -382,7 +382,7 @@
 "aef" = (
 /obj/structure/closet,
 /obj/item/reagent_containers/food/drinks/beer{
-	desc = "Takes you to a whole new level of thinking.";
+	desc = "Выводит вас на совершенно новый уровень мышления.";
 	name = "Meta-Cider"
 	},
 /obj/effect/spawner/lootdrop/maintenance,
@@ -1099,7 +1099,7 @@
 /area/maintenance/starboard/fore)
 "anY" = (
 /obj/machinery/disposal/bin{
-	desc = "A pneumatic waste disposal unit. This one leads to the frozen exterior of the moon.";
+	desc = "Пневматическая установка утилизации отходов. Эта ведёт на замёрзшую поверхность луны.";
 	name = "deathsposal unit"
 	},
 /obj/effect/turf_decal/stripes/yellow/line{
@@ -3523,7 +3523,7 @@
 "aPq" = (
 /obj/vehicle/sealed/mecha/working/ripley{
 	name = "APLU Big Bess";
-	desc = "An ailing, old, repurposed cargo hauler."
+	desc = "Старый разваливающийся грузовой транспорт, переделанный под новые задачи."
 	},
 /obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 10
@@ -3710,7 +3710,7 @@
 "aRr" = (
 /obj/structure/rack{
 	name = "pallet";
-	desc = "Totally not a rack with the label 'pallet' taped to the side."
+	desc = "Совершенно не стойка с этикеткой «поддон», приклеенной сбоку."
 	},
 /turf/open/floor/plating,
 /area/maintenance/starboard/greater)
@@ -4730,7 +4730,7 @@
 	pixel_y = 12;
 	pixel_x = -6;
 	name = "eggnog";
-	desc = "For enjoying the most wonderful time of the year.";
+	desc = "Чтобы насладиться самым чудесным временем года.";
 	list_reagents = list(/datum/reagent/consumable/ethanol/eggnog = 90)
 	},
 /obj/item/reagent_containers/cup/glass{
@@ -5240,7 +5240,7 @@
 /obj/structure/sign/basic{
 	icon_state = "aisat";
 	name = "AI Satellite sign";
-	desc = "A sign labelling the AI's heavily-fortified satellite.";
+	desc = "Знак, обозначающий сильно укрепленный спутник ИИ.";
 	pixel_y = -32
 	},
 /obj/structure/sign/warning/securearea{
@@ -5925,7 +5925,7 @@
 /obj/effect/turf_decal/tile/purple/half/contrasted,
 /obj/effect/turf_decal/tile/purple,
 /obj/item/clothing/suit/apron/chef{
-	desc = "A white smock used by barbers to remain hair free.";
+	desc = "Белый халат, защищающий парикмахера от состриженных волос.";
 	name = "barber smock"
 	},
 /turf/open/floor/plasteel/dark/smooth/edge{
@@ -6478,13 +6478,13 @@
 	pixel_x = 10;
 	pixel_y = 14;
 	name = "used syringe";
-	desc = "Whatever was in this was used up."
+	desc = "Все, что там было, было израсходовано."
 	},
 /obj/item/toy/plush/snakeplushie{
 	pixel_x = -6;
 	pixel_y = -9;
 	name = "writhing plushie";
-	desc = "How disgusting. It wirthes in an unearthly manner. Maybe you should put this down?"
+	desc = "Как отвратительно. Оно извивается неземным образом. Может, стоит это положить?"
 	},
 /obj/item/kitchen/knife/combat/bone/plastic,
 /turf/open/floor/plating,
@@ -6649,7 +6649,7 @@
 /mob/living/simple_animal/hostile/lizard{
 	name = "Eats-The-Roaches";
 	real_name = "Eats-The-Roaches";
-	desc = "The janitorial department's less trusty pet lizard."
+	desc = "Менее надежная домашняя ящерица из отдела уборки."
 	},
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -6975,7 +6975,7 @@
 /obj/structure/sign/warning{
 	icon_state = "heat";
 	name = "SUPERHEATED AIR sign";
-	desc = "A sign that warns of extremely hot air in the vicinity.";
+	desc = "Знак, предупреждающий о чрезвычайно жарком воздухе в окрестностях.";
 	pixel_x = 32
 	},
 /obj/structure/railing,
@@ -7743,7 +7743,7 @@
 /obj/effect/turf_decal/tile/purple/half/contrasted,
 /obj/structure/closet/secure_closet/personal,
 /obj/item/clothing/suit/apron/chef{
-	desc = "A white smock used by barbers to remain hair free.";
+	desc = "Белый халат, защищающий парикмахера от состриженных волос.";
 	name = "barber smock"
 	},
 /turf/open/floor/plasteel/dark/smooth/edge{
@@ -7884,7 +7884,7 @@
 /obj/machinery/computer/security/telescreen{
 	name = "bar monitor";
 	network = list("bar");
-	desc = "A telescreen that connects to the bar's camera network.";
+	desc = "Телеэкран, который подключается к сети камер бара.";
 	dir = 8;
 	pixel_x = 32
 	},
@@ -11046,7 +11046,7 @@
 /area/medical/virology)
 "cAt" = (
 /turf/closed/indestructible/riveted{
-	desc = "A wall impregnated with Fixium, able to withstand massive explosions with ease";
+	desc = "Стена, пропитанная Фиксиумом, способная легко выдержать мощные взрывы.";
 	name = "hyper-reinforced wall"
 	},
 /area/science/test_area)
@@ -12087,7 +12087,7 @@
 /obj/structure/sign/warning{
 	icon_state = "chemdiamond";
 	name = "REACTIVE CHEMICALS sign";
-	desc = "A sign that warns of potentially reactive chemicals nearby, be they explosive, flammable, or acidic.";
+	desc = "Знак, предупреждающий о наличии поблизости потенциально реактивных химических веществ, будь то взрывоопасные, легковоспламеняющиеся или кислотные.";
 	pixel_y = -32
 	},
 /turf/open/floor/plasteel/dark/smooth/large,
@@ -12118,12 +12118,12 @@
 /obj/structure/bed/dogbed{
 	anchored = 1;
 	name = "McGriff's bed";
-	desc = "McGriff's bed, because even crimefighters sometimes need a nap."
+	desc = "Кровать МакГриффа, потому что даже борцам с преступностью иногда нужно вздремнуть."
 	},
 /mob/living/simple_animal/pet/dog/pug{
 	name = "McGriff";
 	real_name = "McGriff";
-	desc = "This dog can tell something smells around here, and that something is CRIME!"
+	desc = "Этот пёс чует, что здесь чем-то пахнет, и это ПРЕСТУПЛЕНИЕ!"
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer2{
 	dir = 4
@@ -13182,7 +13182,7 @@
 /obj/machinery/computer/security/telescreen{
 	name = "Xenobiology Monitor";
 	network = list("xeno");
-	desc = "A telescreen that connects to the xenobiology camera network.";
+	desc = "Телеэкран, подключаемый к сети ксенобиологических камер.";
 	pixel_y = 32
 	},
 /obj/effect/turf_decal/tile/blue{
@@ -13831,7 +13831,7 @@
 	pixel_y = 32
 	},
 /obj/machinery/disposal/bin{
-	desc = "A pneumatic waste disposal unit. This one leads to the frozen exterior of the moon.";
+	desc = "Пневматическая установка утилизации отходов. Эта ведёт на замёрзшую поверхность луны.";
 	name = "deathsposal unit"
 	},
 /obj/structure/disposalpipe/trunk{
@@ -13938,7 +13938,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /obj/machinery/airalarm/directional/east,
@@ -13989,7 +13989,7 @@
 	},
 /obj/item/clothing/head/soft/green{
 	color = "#00a62e";
-	desc = "It's a baseball hat in a tasteful green colour.";
+	desc = "Это бейсболка стильного зеленого цвета.";
 	name = "Jim Norton's Quebecois Coffee cap";
 	pixel_x = 16
 	},
@@ -15220,7 +15220,7 @@
 	pixel_y = 3
 	},
 /obj/item/phone{
-	desc = "Supposedly a direct line to Nanotrasen Central Command. It's not even plugged in.";
+	desc = "Предположительно прямая линия связи с Центральным командованием NanoTrasen. Даже не подключена.";
 	pixel_x = -12;
 	pixel_y = -12
 	},
@@ -16349,7 +16349,7 @@
 /mob/living/simple_animal/chicken/rabbit/normal{
 	name = "Daisy";
 	real_name = "Daisy";
-	desc = "The Curator's pet bnuuy.";
+	desc = "Любимый кроля куратора.";
 	gender = "female"
 	},
 /turf/open/floor/wood,
@@ -17365,7 +17365,7 @@
 	dir = 5
 	},
 /mob/living/simple_animal/mouse/white{
-	desc = "This mouse smells faintly of alcohol.";
+	desc = "Эта мышь слабо пахнет алкоголем.";
 	name = "Mik"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer4,
@@ -17953,7 +17953,7 @@
 	pixel_x = -27
 	},
 /obj/item/folder/syndicate{
-	desc = "A folder stamped \"Top Secret - Property of Nanotrasen.\"";
+	desc = "Папка с грифом \"Совершенно секретно - Собственность НаноТрейзен.\"";
 	pixel_x = 3;
 	pixel_y = 6
 	},
@@ -17988,7 +17988,7 @@
 	dir = 1
 	},
 /obj/machinery/chem_master/condimaster{
-	desc = "Used to separate out liquids - useful for purifying botanical extracts. Also dispenses condiments.";
+	desc = "Используется для разделения жидкостей — полезно при очистке растительных экстрактов. Также выдаёт приправы.";
 	name = "SapMaster XP"
 	},
 /obj/effect/turf_decal/bot/white,
@@ -18308,7 +18308,7 @@
 	},
 /obj/item/lighter{
 	color = "#d4af37";
-	desc = "A lighter clad with a thin layer of gold foil. Fancy!";
+	desc = "Зажигалка, покрытая тонким слоем золотой фольги. Шикарно!";
 	name = "Gilded Lighter";
 	pixel_x = -5;
 	pixel_y = 4
@@ -19004,7 +19004,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/dark/smooth/large,
 /area/tcommsat/server)
@@ -19628,7 +19628,7 @@
 	pixel_x = -32;
 	icon_state = "direction_arrival";
 	name = "arrivals sign";
-	desc = "A direction sign, pointing out which way the arrivals shuttle dock is."
+	desc = "Указатель направления, указывающий, в каком направлении находится причал для шаттла прибытия."
 	},
 /obj/machinery/light/directional/west,
 /turf/open/floor/plasteel,
@@ -20598,7 +20598,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/generic{
 	name = "plastic shreds";
-	desc = "Bits of torn, broken, worthless plastic.";
+	desc = "Кусочки порванного, сломанного, бесполезного пластика.";
 	color = "#c6f4ff"
 	},
 /turf/open/floor/plating{
@@ -22112,7 +22112,7 @@
 "ffw" = (
 /obj/effect/turf_decal/tile/dark/opposingcorners,
 /obj/item/radio{
-	desc = "An old handheld radio. You could use it, if you really wanted to.";
+	desc = "Старое портативное радио. Вы могли бы использовать его, если бы действительно захотели.";
 	icon_state = "radio";
 	name = "old radio";
 	pixel_x = -14;
@@ -22121,7 +22121,7 @@
 /obj/structure/sign/warning{
 	icon_state = "yessmoking";
 	name = "YES SMOKING sign";
-	desc = "A warning sign which reads 'YES SMOKING'.";
+	desc = "Предупреждающий знак с надписью «ДА, КУРИТЬ».";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/vaporwave,
@@ -22972,7 +22972,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "broken clock";
-	desc = "It seems to be stuck on seven minutes..";
+	desc = "Кажется, он застрял на семи минутах..";
 	pixel_y = 32
 	},
 /turf/open/floor/plating,
@@ -24417,7 +24417,7 @@
 /obj/effect/turf_decal/tile/blue,
 /obj/machinery/computer/security/telescreen{
 	name = "medical telescreen";
-	desc = "A telescreen with access to the medbay's camera network.";
+	desc = "Телеэкран с доступом к сети камер медотсека.";
 	network = list("medbay");
 	pixel_y = 32
 	},
@@ -25871,12 +25871,12 @@
 	pixel_x = 7
 	},
 /obj/item/reagent_containers/food/condiment/saltshaker{
-	desc = "Salt. From space oceans, presumably. A staple of modern medicine.";
+	desc = "Соль. Вероятно, из космических океанов. Основа современной медицины.";
 	pixel_x = -6;
 	pixel_y = 6
 	},
 /obj/item/reagent_containers/food/condiment/peppermill{
-	desc = "Often used to flavor food or make people sneeze. Fashionably moved to the left side of the table.";
+	desc = "Часто используется для придания вкуса еде или для того, чтобы заставить людей чихать. Модно перенесено на левую часть стола.";
 	pixel_x = -8
 	},
 /turf/open/floor/plasteel/kitchen,
@@ -31994,7 +31994,7 @@
 /area/solars/starboard/aft)
 "huQ" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	dir = 8;
 	pixel_x = 12
@@ -36669,7 +36669,7 @@
 /obj/effect/turf_decal/tile/blue/half/contrasted,
 /obj/effect/turf_decal/tile/purple/half/contrasted,
 /obj/machinery/computer/arcade/orion_trail{
-	desc = "For gamers only. Casuals need not apply.";
+	desc = "Только для геймеров. Казуальным игрокам вход воспрещён.";
 	icon_screen = "library";
 	icon_state = "oldcomp";
 	name = "Gamer Computer";
@@ -37796,7 +37796,7 @@
 "iMs" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'BOMB RANGE";
+	desc = "Предупреждающий знак с надписью «ПОЛИГОН ДЛЯ ИСПЫТАНИЯ БОМБ».";
 	name = "BOMB RANGE"
 	},
 /turf/open/floor/plating/reinforced{
@@ -41807,7 +41807,7 @@
 	},
 /obj/structure/noticeboard{
 	name = "detective notice board";
-	desc = "A board for linking evidence to crimes.";
+	desc = "Доска для привязки улик к преступлениям.";
 	pixel_x = -32;
 	dir = 4
 	},
@@ -42548,11 +42548,11 @@
 /obj/item/clothing/accessory/pocketprotector,
 /obj/item/clothing/accessory/medal/gold{
 	name = "The OrdoM Memorial Medal For Excellence in Paperwork";
-	desc = "Awarded for outstanding excellence in paperwork, administration, and bureaucracy."
+	desc = "Вручается за выдающиеся достижения в делопроизводстве, администрировании и бюрократии."
 	},
 /obj/item/clothing/accessory/medal/silver{
 	name = "\improper Excellence in Bureaucracy Medal";
-	desc = "Awarded for exemplary managerial services rendered while under contract with Nanotrasen."
+	desc = "Вручается за образцовое управление во время работы по контракту с НаноТрейзен."
 	},
 /obj/item/hand_labeler,
 /turf/open/floor/plasteel/dark,
@@ -47372,7 +47372,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = -32
 	},
 /turf/open/space/basic,
@@ -49981,7 +49981,7 @@
 	},
 /obj/structure/table,
 /obj/item/reagent_containers/food/condiment/peppermill{
-	desc = "Often used to flavor food or make people sneeze. Fashionably moved to the left side of the table.";
+	desc = "Часто используется для придания вкуса еде или для того, чтобы заставить людей чихать. Модно перенесено на левую часть стола.";
 	pixel_x = -8;
 	pixel_y = 6
 	},
@@ -51298,7 +51298,7 @@
 /obj/structure/sign/warning{
 	icon_state = "cold";
 	name = "FREEZING AIR sign";
-	desc = "A sign that warns of extremely cold air in the vicinity.";
+	desc = "Знак, предупреждающий об очень холодном воздухе в окрестностях.";
 	pixel_y = 32
 	},
 /obj/effect/turf_decal/tile/blue,
@@ -53369,13 +53369,13 @@
 	pixel_x = -9;
 	pixel_y = -4;
 	name = "estrogen pill";
-	desc = "Commonly used to treat dysphoria."
+	desc = "Обычно используется для лечения дисфории."
 	},
 /obj/effect/turf_decal/tile/yellow/fourcorners,
 /obj/item/reagent_containers/pill/morphine{
 	pixel_x = -12;
 	name = "estrogen pill";
-	desc = "Commonly used to treat dysphoria.";
+	desc = "Обычно используется для лечения дисфории.";
 	pixel_y = 4
 	},
 /turf/open/floor/plasteel/showroomfloor,
@@ -54715,7 +54715,7 @@
 "mOO" = (
 /obj/structure/table/reinforced,
 /obj/machinery/button/door{
-	desc = "A door remote control switch for the interior brig doors.";
+	desc = "Дверной дистанционный переключатель управления внутренними дверями брига.";
 	id = "innerbrig";
 	name = "Brig Interior Door Control";
 	normaldoorcontrol = 1;
@@ -55481,7 +55481,7 @@
 /obj/structure/sign/basic{
 	icon_state = "clock";
 	name = "wall clock";
-	desc = "It's your run-of-the-mill wall clock. Perfect for staring at instead of working.";
+	desc = "Обычные настенные часы. Идеально подходят, чтобы смотреть на них вместо работы.";
 	pixel_x = -32
 	},
 /obj/structure/chair/sofa/left{
@@ -56094,7 +56094,7 @@
 /area/hallway/primary/starboard)
 "nfY" = (
 /obj/item/radio{
-	desc = "An old handheld radio. You could use it, if you really wanted to.";
+	desc = "Старое портативное радио. Вы могли бы использовать его, если бы действительно захотели.";
 	icon_state = "radio";
 	name = "old radio"
 	},
@@ -58216,7 +58216,7 @@
 	pixel_y = -4;
 	icon_state = "direction_lavaland";
 	name = "lava sign";
-	desc = "A direction sign, pointing out which way the hot stuff is.";
+	desc = "Указатель направления, указывающий, в каком направлении находится горячее.";
 	dir = 8;
 	pixel_x = -32
 	},
@@ -59627,7 +59627,7 @@
 /mob/living/simple_animal/pet/dog/cheems{
 	name = "Markus";
 	real_name = "Markus";
-	desc = "The supply department's overfed yet still beloved dog."
+	desc = "Перекормленная, но все еще любимая собака отдела снабжения."
 	},
 /obj/machinery/airalarm/directional/south,
 /turf/open/floor/plasteel/dark,
@@ -59737,7 +59737,7 @@
 /obj/structure/sign/basic{
 	icon_state = "aisat";
 	name = "AI Satellite sign";
-	desc = "A sign labelling the AI's heavily-fortified satellite.";
+	desc = "Знак, обозначающий сильно укрепленный спутник ИИ.";
 	pixel_y = -32
 	},
 /obj/structure/sign/warning/securearea{
@@ -59863,7 +59863,7 @@
 /obj/structure/sign/basic{
 	icon_state = "vault";
 	name = "Vault sign";
-	desc = "A sign labelling a saferoom where the station's resources and self-destruct are secured.";
+	desc = "Знак, обозначающий безопасную комнату, где находятся ресурсы станции и система самоуничтожения.";
 	pixel_y = -32
 	},
 /obj/item/kirbyplants{
@@ -59950,7 +59950,7 @@
 /obj/structure/sign/basic{
 	icon_state = "aisat";
 	name = "AI Satellite sign";
-	desc = "A sign labelling the AI's heavily-fortified satellite.";
+	desc = "Знак, обозначающий сильно укрепленный спутник ИИ.";
 	pixel_x = -32
 	},
 /obj/machinery/camera{
@@ -61319,7 +61319,7 @@
 /obj/machinery/computer/security/telescreen{
 	name = "Cargo Camera Monitor";
 	network = list("cargo");
-	desc = "A telescreen that connects to the cargo camera network.";
+	desc = "Телеэкран, подключённый к сети камер отдела снабжения.";
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/dark/smooth/half,
@@ -64562,7 +64562,7 @@
 	pixel_x = 6
 	},
 /obj/item/phone{
-	desc = "Supposedly a direct line to Nanotrasen Central Command. It's not even plugged in.";
+	desc = "Предположительно прямая линия связи с Центральным командованием NanoTrasen. Даже не подключена.";
 	pixel_x = -8;
 	pixel_y = -3
 	},
@@ -66102,7 +66102,7 @@
 /obj/item/reagent_containers/spray{
 	pixel_x = -6;
 	name = "barber's aid";
-	desc = "Causes rapid hair and facial hair growth!";
+	desc = "Вызывает быстрый рост волос и волос на лице!";
 	amount_per_transfer_from_this = 1;
 	possible_transfer_amounts = list(1,5);
 	volume = 50;
@@ -66111,7 +66111,7 @@
 /obj/item/reagent_containers/spray{
 	pixel_x = 6;
 	name = "quantum hair dye";
-	desc = "Changes hair colour RANDOMLY! Don't forget to read the label!";
+	desc = "Меняет цвет волос СЛУЧАЙНО! Не забудьте прочитать этикетку!";
 	amount_per_transfer_from_this = 1;
 	possible_transfer_amounts = list(1,5);
 	volume = 50;
@@ -66716,7 +66716,7 @@
 	},
 /obj/item/paper{
 	name = "Genpop - Inmate Processing and You";
-	desc = "A nicely folded paper explaining how to use the Genpop locker and brigging system.";
+	desc = "Аккуратно сложенная инструкция по использованию шкафчика Genpop и системы помещения в бриг.";
 	default_raw_text = "<center><b>INSTRUCTIONAL GUIDE TO PROCESSING NEW INMATES</b></center><br>To process inmates through this genpop system, please see the below described lists to proper processing procedures:<br>1. Swipe new prisoner ID on a genpop locker to link them together. Store the inmate's equipment in this locker.<br>2. Swipe your ID on the prisoner ID and assign a time for their sentencing. Attach ID to inmate.<br>3. Process inmate through the labeled security gate, either willingly or by force. This will activate the timer on their card and start their sentencing.<br>4. Once their sentence is over, their ID will allow them to pass through the gate once again and they will be able to freely collect their belongings.<br>5. Escort the newly ex-inmate out through the front brig doors back out into the station."
 	},
 /obj/structure/table,
@@ -67344,7 +67344,7 @@
 /obj/structure/chair/comfy/purple,
 /obj/item/toy/plush/mammal{
 	name = "intern john";
-	desc = "The poor guy seems overworked... At least he has his room to cry in."
+	desc = "Бедный парень, кажется, переутомился... По крайней мере, у него есть комната, где можно поплакать."
 	},
 /turf/open/floor/wood/wood_tiled,
 /area/maintenance/fore/lower)
@@ -68345,7 +68345,7 @@
 /obj/machinery/computer/security/telescreen{
 	name = "Xenobiology Monitor";
 	network = list("xeno");
-	desc = "A telescreen that connects to the xenobiology camera network.";
+	desc = "Телеэкран, подключаемый к сети ксенобиологических камер.";
 	dir = 1;
 	pixel_y = -32
 	},
@@ -68899,7 +68899,7 @@
 	},
 /obj/item/folder{
 	name = "paperwork documents";
-	desc = "A disorganized mess of documents, research results, and investigation findings."
+	desc = "Неорганизованная куча документов, результатов исследований и материалов расследований."
 	},
 /turf/open/floor/wood,
 /area/maintenance/starboard/fore)
@@ -70107,7 +70107,7 @@
 /obj/structure/sign/warning{
 	icon_state = "testchamber";
 	name = "TESTING AREA sign";
-	desc = "A sign that warns of high-power testing equipment in the area.";
+	desc = "Знак, предупреждающий о наличии в этом районе мощного испытательного оборудования.";
 	pixel_y = 32
 	},
 /obj/structure/marker_beacon/burgundy,
@@ -76118,7 +76118,7 @@
 /obj/structure/sign/warning{
 	icon_state = "testchamber";
 	name = "TESTING AREA sign";
-	desc = "A sign that warns of high-power testing equipment in the area.";
+	desc = "Знак, предупреждающий о наличии в этом районе мощного испытательного оборудования.";
 	pixel_x = 32
 	},
 /turf/open/floor/plasteel/dark/smooth/large,
@@ -77622,7 +77622,7 @@
 /obj/structure/sign/warning{
 	icon_state = "testchamber";
 	name = "TESTING AREA sign";
-	desc = "A sign that warns of high-power testing equipment in the area.";
+	desc = "Знак, предупреждающий о наличии в этом районе мощного испытательного оборудования.";
 	pixel_x = -32
 	},
 /turf/open/floor/plasteel/white/side{
@@ -79398,7 +79398,7 @@
 "syn" = (
 /obj/machinery/computer/security/telescreen{
 	name = "research telescreen";
-	desc = "A telescreen with access to the research division's camera network.";
+	desc = "Телеэкран с доступом к сети камер исследовательского отдела.";
 	network = list("rd");
 	pixel_y = -32
 	},
@@ -80318,7 +80318,7 @@
 /obj/item/reagent_containers/food/drinks/mug{
 	pixel_x = 10;
 	name = "Nanotrasen mug";
-	desc = "A mug to display your corporate pride."
+	desc = "Кружка, демонстрирующая вашу корпоративную гордость."
 	},
 /obj/item/flashlight/lamp{
 	pixel_y = 11;
@@ -85019,7 +85019,7 @@
 	},
 /obj/structure/table/glass,
 /obj/item/phone{
-	desc = "Supposedly a direct line to Nanotrasen Central Command. It's not even plugged in.";
+	desc = "Предположительно прямая линия связи с Центральным командованием NanoTrasen. Даже не подключена.";
 	pixel_x = -3;
 	pixel_y = 3
 	},
@@ -87153,7 +87153,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/dark/smooth/large,
 /area/tcommsat/server)
@@ -87888,7 +87888,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plating,
 /area/science/xenobiology)
@@ -89731,7 +89731,7 @@
 /obj/structure/disposalpipe/segment,
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/freezer/coldroom,
 /area/service/kitchen/coldroom)
@@ -90287,14 +90287,14 @@
 "viM" = (
 /obj/structure/table/reinforced,
 /obj/machinery/button/door{
-	desc = "Controls the shutters in front of the prison wing.";
+	desc = "Управляет ставнями перед тюремным крылом.";
 	id = "brigprison";
 	name = "Prison Wing Lockdown";
 	pixel_y = -3;
 	req_access_txt = "2"
 	},
 /obj/machinery/button/door{
-	desc = "Controls the shutters over the cell windows.";
+	desc = "Управляет ставнями на окнах камеры.";
 	id = "tempbrigshutter";
 	name = "Holding Cell Window Control";
 	pixel_x = -6;
@@ -91101,7 +91101,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plasteel/dark/smooth/large,
 /area/medical/coldroom)
@@ -91153,7 +91153,7 @@
 /area/maintenance/starboard/greater)
 "vtA" = (
 /obj/machinery/chem_master/condimaster{
-	desc = "Looks like a knock-off chem-master. Perhaps useful for separating liquids when mixing drinks precisely. Also dispenses condiments.";
+	desc = "Похоже на подделку химмастера. Может пригодиться для точного смешивания напитков и разделения жидкостей. Также выдаёт приправы.";
 	name = "HoochMaster Deluxe"
 	},
 /obj/effect/turf_decal/bot/white,
@@ -93257,7 +93257,7 @@
 /obj/effect/landmark/start/depsec/science,
 /obj/machinery/computer/security/telescreen{
 	name = "research telescreen";
-	desc = "A telescreen with access to the research division's camera network.";
+	desc = "Телеэкран с доступом к сети камер исследовательского отдела.";
 	network = list("rd");
 	pixel_x = -32
 	},
@@ -97296,7 +97296,7 @@
 /obj/item/shield/riot,
 /obj/item/storage/toolbox/ammo{
 	name = "ammunition case (4.6x30mm magazines)";
-	desc = "It contains a few 4.6x30mm magazines.";
+	desc = "Внутри несколько магазинов под патроны 4,6×30 мм.";
 	ammotype = /obj/item/ammo_box/magazine/wt550m9
 	},
 /obj/machinery/vending/wallmed/directional/west,
@@ -97388,7 +97388,7 @@
 	name = "first-aid spray";
 	pixel_x = -11;
 	pixel_y = -1;
-	desc = "Upon closer inspection, it appears to be empty."
+	desc = "При ближайшем рассмотрении он кажется пустым."
 	},
 /turf/open/floor/plating,
 /area/maintenance/starboard/greater)
@@ -97945,7 +97945,7 @@
 	pixel_y = 18
 	},
 /obj/item/reagent_containers/food/drinks/trophy{
-	desc = "Coming to the competition already covered in 'Ectoplasm' definitely helped.";
+	desc = "Прийти на конкурс уже покрытым «эктоплазмой» определённо было преимуществом.";
 	name = "Ghosthunting 1st prize";
 	pixel_x = 10;
 	pixel_y = 26
@@ -99816,7 +99816,7 @@
 	},
 /obj/structure/holosign/barrier/atmos{
 	name = "cold room plastic flaps";
-	desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm."
+	desc = "Лёгкие герметичные пластиковые полотнища не дают холодному помещению нагреваться, а тёплому — остывать."
 	},
 /turf/open/floor/plating,
 /area/maintenance/port/greater)
@@ -100741,7 +100741,7 @@
 	},
 /mob/living/simple_animal/pet/cat{
 	name = "Jerry";
-	desc = "Tom is VERY amused.";
+	desc = "Тому ОЧЕНЬ весело.";
 	gender = "male"
 	},
 /turf/open/floor/plasteel/dark,

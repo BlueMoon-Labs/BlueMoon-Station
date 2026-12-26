@@ -4,7 +4,7 @@
 	lefthand_file = 'icons/mob/inhands/weapons/polearms_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/polearms_righthand.dmi'
 	name = "spear"
-	desc = "A haphazardly-constructed yet still deadly weapon of ancient design."
+	desc = "Наспех собранное, но всё ещё смертоносное оружие древней конструкции."
 	force = 10
 	reach = 2
 	w_class = WEIGHT_CLASS_BULKY
@@ -173,7 +173,7 @@
 		name = "explosive lance"
 		embedding = list(embed_chance = 0, pain_mult = 1)//elances should not be embeddable
 		updateEmbedding()
-		desc = "A makeshift spear with \a [G] attached to it."
+		desc = "Импровизированное копье с прикрепленным к нему \a [G]."
 	update_icon()
 	update_appearance()
 
@@ -192,7 +192,7 @@
 /obj/item/spear/grey_tide
 	icon_state = "spearglass0"
 	name = "\improper Grey Tide"
-	desc = "Recovered from the aftermath of a revolt aboard Defense Outpost Theta Aegis, in which a seemingly endless tide of Assistants caused heavy casualities among Nanotrasen military forces."
+	desc = "Найдено после восстания на оборонительном аванпосте «Тета Эгида», где, казалось, бесконечные полчища ассистентов нанесли тяжёлые потери вооружённым силам НаноТрейзен."
 	throwforce = 40
 	throw_speed = 4
 	attack_verb = list("gored")
@@ -231,7 +231,7 @@
 	lefthand_file = 'icons/mob/inhands/weapons/polearms_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/polearms_righthand.dmi'
 	name = "bone spear"
-	desc = "A haphazardly-constructed yet still deadly weapon. The pinnacle of modern technology."
+	desc = "Наспех собранное, но всё ещё смертоносное оружие. Вершина современных технологий."
 	force = 11
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = ITEM_SLOT_BACK
@@ -252,7 +252,7 @@
 /obj/item/spear/bonespear/Khasal	//An artifact of the Ashwalker tribe, one of a kind
 	icon_state = "bonemetal_spear0"
 	name = "Khasal"
-	desc = "A deadly spear that passes down through the tribe from Cycle to Cycle. Like its original wielder, it is forced to shed blood until the end of time."
+	desc = "Смертоносное копьё, передаваемое в племени от Цикла к Циклу. Как и его первый владелец, оно обречено проливать кровь до конца времён."
 	force = 18
 	throwforce = 60
 	armour_penetration = MELEE_AP_ANTAGONIST 				//Enhanced armor piercing
@@ -269,7 +269,7 @@
 	righthand_file = 'icons/mob/inhands/weapons/polearms_righthand.dmi'
 	icon_prefix = "military_spear"
 	name = "military javelin"
-	desc = "A stick with a seemingly blunt spearhead on its end. Looks like it might break bones easily."
+	desc = "Палка с вроде бы тупым наконечником копья. Похоже, ею легко ломать кости."
 	attack_verb_continuous = list("attacks", "pokes", "jabs")
 	attack_verb_simple = list("attack", "poke", "jab")
 	force = 20

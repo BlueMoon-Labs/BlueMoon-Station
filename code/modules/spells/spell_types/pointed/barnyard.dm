@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/pointed/barnyardcurse
 	name = "Curse of the Barnyard"
-	desc = "This spell dooms an unlucky soul to possess the speech and facial attributes of a barnyard animal."
+	desc = "Это заклинание обрекает несчастную душу говорить как домашний скот и обрести звериные черты лица."
 	school = "transmutation"
 	charge_type = "recharge"
 	charge_max	= 150

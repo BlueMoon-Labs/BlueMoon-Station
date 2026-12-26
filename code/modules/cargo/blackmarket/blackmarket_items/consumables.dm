@@ -3,7 +3,7 @@
 
 /datum/blackmarket_item/consumable/clown_tears
 	name = "Bowl of Clown's Tears"
-	desc = "Guaranteed fresh from Weepy Boggins Tragic Kitchen"
+	desc = "Гарантировано свежее из Weepy Boggins Tragic Kitchen."
 	item = /obj/item/reagent_containers/food/snacks/soup/clownstears
 	stock = 1
 	price_min = 520
@@ -12,7 +12,7 @@
 
 /datum/blackmarket_item/consumable/donk_pocket_box
 	name = "Box of Donk Pockets"
-	desc = "A well packaged box containing the favourite snack of every spacefarer."
+	desc = "Хорошо упакованная коробка с любимой закуской каждого космонавта."
 	item = /obj/item/storage/box/donkpockets
 	stock_min = 5
 	stock_max = 10
@@ -22,7 +22,7 @@
 
 /datum/blackmarket_item/consumable/suspicious_pills
 	name = "Bottle of Suspicious Pills"
-	desc = "A random cocktail of luxury drugs that are sure to put a smile on your face!"
+	desc = "Случайный коктейль из элитных наркотиков, который обязательно вызовет улыбку на вашем лице!"
 	item = /obj/item/storage/pill_bottle
 	stock_min = 2
 	stock_max = 3
@@ -40,7 +40,7 @@
 
 /datum/blackmarket_item/consumable/floor_pill
 	name = "Strange Pill"
-	desc = "The Russian Roulette of the Maintenance Tunnels."
+	desc = "Русская рулетка ремонтных тоннелей."
 	item = /obj/item/reagent_containers/pill/floorpill
 	stock_min = 5
 	stock_max = 35
@@ -50,7 +50,7 @@
 
 /datum/blackmarket_item/consumable/pumpup
 	name = "Shoddy Stimulants"
-	desc = "Feel the energy inside each needle!"
+	desc = "Почувствуйте энергию внутри каждой иглы!"
 	item = /obj/item/reagent_containers/hypospray/medipen/stimpack
 	stock_max = 5
 	price_min = 80
@@ -59,7 +59,7 @@
 
 /datum/blackmarket_item/consumable/stray_drink
 	name = "A random drink"
-	desc = "A surprise drink direcly from the counter. No refunds if the glass breaks."	// it will always break if it's launched at the station
+	desc = "Напиток-сюрприз прямо с барной стойки. Если стакан разобьётся, деньги не возвращаются."	// it will always break if it's launched at the station
 	item = /obj/item/reagent_containers/food/drinks/drinkingglass
 	stock_min = 10
 	stock_max = 15

@@ -40,7 +40,7 @@
 	to_chat(user, span_warning("The crystal can only be used on clothing!"))
 
 /obj/item/nitrium_crystal
-	desc = "A weird brown crystal, it smokes when broken"
+	desc = "Странный коричневый кристалл, который дымится, если его разбить."
 	name = "nitrium crystal"
 	icon = 'icons/obj/nitrium_crystal.dmi'
 	icon_state = "nitrium_crystal"

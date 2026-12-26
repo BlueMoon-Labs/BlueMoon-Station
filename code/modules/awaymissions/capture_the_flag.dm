@@ -16,7 +16,7 @@
 	item_state = "banner"
 	lefthand_file = 'icons/mob/inhands/equipment/banners_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/banners_righthand.dmi'
-	desc = "A banner with Nanotrasen's logo on it."
+	desc = "Баннер с логотипом НаноТрейзен."
 	slowdown = 2
 	throw_speed = 0
 	throw_range = 1
@@ -97,7 +97,7 @@
 	name = "red flag"
 	icon_state = "banner-red"
 	item_state = "banner-red"
-	desc = "A red banner used to play capture the flag."
+	desc = "Красное знамя, используемое для игры в захват флага."
 	team = RED_TEAM
 	reset_path = /obj/effect/ctf/flag_reset/red
 
@@ -106,7 +106,7 @@
 	name = "blue flag"
 	icon_state = "banner-blue"
 	item_state = "banner-blue"
-	desc = "A blue banner used to play capture the flag."
+	desc = "Синий баннер, используемый для игры в захват флага."
 	team = BLUE_TEAM
 	reset_path = /obj/effect/ctf/flag_reset/blue
 
@@ -114,20 +114,20 @@
 	name = "banner landmark"
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "banner"
-	desc = "This is where a banner with Nanotrasen's logo on it would go."
+	desc = "Здесь будет размещен баннер с логотипом НаноТрейзен."
 	layer = LOW_ITEM_LAYER
 
 /obj/effect/ctf/flag_reset/red
 	name = "red flag landmark"
 	icon_state = "banner-red"
-	desc = "This is where a red banner used to play capture the flag \
-		would go."
+	desc = "Здесь устанавливается красное знамя для игры \
+		в захват флага."
 
 /obj/effect/ctf/flag_reset/blue
 	name = "blue flag landmark"
 	icon_state = "banner-blue"
-	desc = "This is where a blue banner used to play capture the flag \
-		would go."
+	desc = "Здесь устанавливается синее знамя для игры \
+		в захват флага."
 
 /proc/toggle_all_ctf(mob/user)
 	var/ctf_enabled = FALSE
@@ -142,7 +142,7 @@
 
 /obj/machinery/capture_the_flag
 	name = "CTF Controller"
-	desc = "Used for running friendly games of capture the flag."
+	desc = "Используется для проведения дружеских игр по захвату флага."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "syndbeacon"
 	resistance_flags = INDESTRUCTIBLE
@@ -384,7 +384,7 @@
 			CTF.respawn_cooldown = DEFAULT_RESPAWN
 
 /obj/item/gun/ballistic/automatic/pistol/deagle/ctf
-	desc = "This looks like it could really hurt in melee."
+	desc = "Похоже, в рукопашной это может действительно навредить."
 	force = 75
 	mag_type = /obj/item/ammo_box/magazine/m50/ctf
 
@@ -413,7 +413,7 @@
 
 /obj/item/gun/ballistic/automatic/laser/ctf
 	mag_type = /obj/item/ammo_box/magazine/recharge/ctf
-	desc = "This looks like it could really hurt in melee."
+	desc = "Похоже, в рукопашной это может действительно навредить."
 	force = 50
 
 /obj/item/gun/ballistic/automatic/laser/ctf/dropped()
@@ -585,7 +585,7 @@
 
 /obj/structure/trap/ctf
 	name = "Very Cool Energy Shield"
-	desc = "Stay outta the enemy spawn!"
+	desc = "Держитесь подальше от вражеского респа!"
 	icon_state = "trap"
 	resistance_flags = INDESTRUCTIBLE
 	var/team = WHITE_TEAM
@@ -624,7 +624,7 @@
 
 /obj/structure/barricade/security/ctf
 	name = "barrier"
-	desc = "A barrier. Provides cover in fire fights."
+	desc = "Барьер. Обеспечивает укрытие при перестрелках."
 	deploy_time = 0
 	deploy_message = 0
 
@@ -644,8 +644,8 @@
 
 /obj/effect/ctf/ammo
 	name = "ammo pickup"
-	desc = "You like revenge, right? Everybody likes revenge! Well, \
-		let's go get some!"
+	desc = "Ты любишь мстить, да? Все любят мстить! Ну что, \
+		пойдём отомстим!"
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "at_shield1"
 	layer = ABOVE_MOB_LAYER
@@ -683,7 +683,7 @@
 
 /obj/effect/ctf/dead_barricade
 	name = "dead barrier"
-	desc = "It provided cover in fire fights. And now it's gone."
+	desc = "Он обеспечивал прикрытие во время перестрелок. И теперь этого нет."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "barrier0"
 
@@ -707,7 +707,7 @@
 
 /obj/machinery/control_point
 	name = "control point"
-	desc = "You should capture this."
+	desc = "Вам нужно это захватить."
 	icon = 'icons/obj/machines/dominator.dmi'
 	icon_state = "dominator"
 	resistance_flags = INDESTRUCTIBLE

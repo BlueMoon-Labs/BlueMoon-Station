@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/chem_pack
 	name = "intravenous medicine bag"
-	desc = "A plastic pressure bag, or 'chem pack', for IV administration of drugs. It is fitted with a thermosealing strip."
+	desc = "Пластиковый пакет для введения лекарств внутривенно под давлением, также известный как «химический пакет». Снабжён полоской для термозапаивания."
 	icon = 'icons/obj/bloodpack.dmi'
 	icon_state = "chempack"
 	volume = 100

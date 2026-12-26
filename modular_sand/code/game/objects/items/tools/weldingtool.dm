@@ -1,6 +1,6 @@
 /obj/item/weldingtool/makeshift
 	name = "Makeshift Welding Tool"
-	desc = "You begin to think that your hands would do a better job."
+	desc = "Вы начинаете думать, что ваши руки справятся с этой задачей лучше."
 	icon = 'modular_sand/icons/obj/tools.dmi'
 	icon_state = "welder"
 	max_fuel = 10

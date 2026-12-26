@@ -11,7 +11,7 @@
 
 /obj/machinery/icecream_vat
 	name = "ice cream vat"
-	desc = "Ding-aling ding dong. Get your Nanotrasen-approved ice cream!"
+	desc = "Дин-алин-динь-дон. Получите мороженое, одобренное НаноТрейзен!"
 	icon = 'icons/obj/kitchen.dmi'
 	icon_state = "icecream_vat"
 	density = TRUE
@@ -258,7 +258,7 @@
 
 /obj/item/reagent_containers/food/snacks/icecream
 	name = "ice cream cone"
-	desc = "Delicious waffle cone, but no ice cream."
+	desc = "Вкусный вафельный рожок, но нет мороженого."
 	icon = 'icons/obj/kitchen.dmi'
 	icon_state = "icecream_cone_waffle" // Default for admin-spawned cones; set_cone_type overrides this when dispensed.
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4)
@@ -281,38 +281,38 @@
 		if ("chocolate")
 			reagents.add_reagent(/datum/reagent/consumable/coco, 1) // chocolate ain't as nutritious kids
 
-	desc = "Delicious [cone_name] cone, but no ice cream."
+	desc = "Вкусный рожок [cone_name], но без мороженого."
 
 
 /obj/item/reagent_containers/food/snacks/icecream/proc/add_ice_cream(flavour_name, datum/reagents/R, custom_color, custom_taste)
 	name = "[flavour_name] icecream"
 	switch (flavour_name) // adding the actual reagents advertised in the ingredient list
 		if ("vanilla")
-			desc = "A delicious [cone_type] cone filled with vanilla ice cream. All the other ice creams take content from it."
+			desc = "Вкусный рожок [cone_type] с ванильным мороженым. Все остальные виды мороженого берут основу отсюда."
 			reagents.add_reagent(/datum/reagent/consumable/vanilla, 3)
 			filling_color = "#ECE1C1"
 		if ("chocolate")
-			desc = "A delicious [cone_type] cone filled with chocolate ice cream. Surprisingly, made with real cocoa."
+			desc = "Вкусный рожок [cone_type] с начинкой из шоколадного мороженого. Удивительно, но сделано из настоящего какао."
 			reagents.add_reagent(/datum/reagent/consumable/coco, 3)
 			filling_color = "#93673B"
 		if ("strawberry")
-			desc = "A delicious [cone_type] cone filled with strawberry ice cream. Definitely not made with real strawberries."
+			desc = "Вкусный рожок [cone_type] с клубничным мороженым. Точно не из настоящей клубники."
 			reagents.add_reagent(/datum/reagent/consumable/berryjuice, 3)
 			filling_color = "#EFB4B4"
 		if ("peach")
-			desc = "A delicious [cone_type] cone filled with peach ice cream. Definitely made with real peaches!"
+			desc = "Вкусный рожок [cone_type] с начинкой из персикового мороженого. Точно из настоящих персиков!"
 			reagents.add_reagent(/datum/reagent/consumable/peachjuice, 3)
 			filling_color = "#E78108"
 		if ("grape")
-			desc = "A delicious [cone_type] cone filled with grape ice cream. Surprisingly, made with real pink grape, likely not real sugarcanes used."
+			desc = "Вкусный рожок [cone_type] с виноградным мороженым. Удивительно, но оно сделано из настоящего розового винограда. А вот сахарный тростник, вероятно, ненастоящий."
 			reagents.add_reagent(/datum/reagent/consumable/grapejuice, 3)
 			filling_color = "#FF1493"
 		if ("blue")
-			desc = "A delicious [cone_type] cone filled with blue ice cream. Made with real... blue?"
+			desc = "Вкусный рожок [cone_type] с начинкой из голубого мороженого. Сделано из настоящего... синего?"
 			reagents.add_reagent(/datum/reagent/consumable/ethanol/singulo, 3)
 			filling_color = "#ACBCED"
 		if ("mob")
-			desc = "A suspicious [cone_type] cone filled with bright red ice cream. That's probably not strawberry..."
+			desc = "Подозрительный рожок [cone_type], наполненный ярко-красным мороженым. Это, наверное, не клубника..."
 			reagents.add_reagent(/datum/reagent/liquidgibs, 3)
 			filling_color = "#EFB4B4"
 		if ("custom")
@@ -325,12 +325,12 @@
 					tastes = list("[custom_taste]" = 1)
 					reagents.force_alt_taste = TRUE
 				name = "[master.name] icecream"
-				desc = "A delicious [cone_type] cone filled with artisanal icecream. Made with real [master.name]. Ain't that something."
+				desc = "Вкусный рожок [cone_type] с начинкой из авторского мороженого. Из настоящего [master.name]. Вот это да."
 				R.trans_to(src, 4)
 				add_overlay(flavoring)
 			else
 				name = "bland icecream"
-				desc = "A delicious [cone_type] cone filled with anemic, flavorless icecream.You wonder why this was ever scooped.."
+				desc = "Вкусный рожок [cone_type] с бледным безвкусным мороженым. Интересно, зачем его вообще набирали..."
 				add_overlay("icecream_custom")
 	if(flavour_name != "custom")
 		src.add_overlay("icecream_[flavour_name]")

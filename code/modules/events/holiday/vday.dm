@@ -39,7 +39,7 @@
 
 /obj/item/valentine
 	name = "valentine"
-	desc = "A Valentine's card! Wonder what it says..."
+	desc = "Валентинка! Интересно, что там написано..."
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "sc_Ace of Hearts_syndicate" // shut up
 	var/message = "A generic message of love or whatever."
@@ -83,31 +83,31 @@
 	name = "candy heart"
 	icon = 'icons/obj/holiday_misc.dmi'
 	icon_state = "candyheart"
-	desc = "A heart-shaped candy that reads: "
+	desc = "Конфета в форме сердца с надписью: "
 	list_reagents = list(/datum/reagent/consumable/sugar = 2)
 	junkiness = 5
 
 /obj/item/reagent_containers/food/snacks/candyheart/New()
 	..()
-	desc = pick("A heart-shaped candy that reads: HONK ME",
-				"A heart-shaped candy that reads: ERP",
-				"A heart-shaped candy that reads: LEWD",
-				"A heart-shaped candy that reads: LUSTY",
-				"A heart-shaped candy that reads: SPESS LOVE",
-				"A heart-shaped candy that reads: AYY LMAO",
-				"A heart-shaped candy that reads: TABLE ME",
-				"A heart-shaped candy that reads: HAND CUFFS",
-				"A heart-shaped candy that reads: SHAFT MINER",
-				"A heart-shaped candy that reads: BANGING DONK",
-				"A heart-shaped candy that reads: Y-YOU T-TOO",
-				"A heart-shaped candy that reads: GOT WOOD",
-				"A heart-shaped candy that reads: TFW NO GF",
-				"A heart-shaped candy that reads: WAG MY TAIL",
-				"A heart-shaped candy that reads: VALIDTINES",
-				"A heart-shaped candy that reads: FACEHUGGER",
-				"A heart-shaped candy that reads: BOX OF HUGS",
-				"A heart-shaped candy that reads: REEBE MINE",
-				"A heart-shaped candy that reads: PET ME",
-				"A heart-shaped candy that reads: TO THE DORMS",
-				"A heart-shaped candy that reads: DIS MEMBER")
+	desc = pick("Конфета в форме сердца с надписью: ХОНКНИ МЕНЯ.",
+				"Конфета в форме сердца с надписью: ЕРП.",
+				"Конфета в форме сердца с надписью: ПОШЛОСТЬ.",
+				"Конфета в форме сердца с надписью: СТРАСТЬ.",
+				"Конфета в форме сердца с надписью: КОСМИЧЕСКАЯ ЛЮБОВЬ.",
+				"Конфета в форме сердца с надписью: АЙ ЛМАО.",
+				"Конфета в форме сердца с надписью: БРОСЬ МЕНЯ НА СТОЛ.",
+				"Конфета в форме сердца с надписью: НАРУЧНИКИ.",
+				"Конфета в форме сердца с надписью: ШАХТЁР.",
+				"Конфета в форме сердца с надписью: ЖАРКИЙ ДОНК.",
+				"Конфета в форме сердца с надписью: Т-ТЫ Т-ТОЖЕ.",
+				"Конфета в форме сердца с надписью: СТОИТ КОЛОМ.",
+				"Конфета в форме сердца с надписью: КОГДА НЕТ ДЕВУШКИ.",
+				"Конфета в форме сердца с надписью: ПОВИЛЯЙ МОИМ ХВОСТОМ.",
+				"Конфета в форме сердца с надписью: ВАЛИДЕНТИНКИ.",
+				"Конфета в форме сердца с надписью: ЛИЦЕХВАТ.",
+				"Конфета в форме сердца с надписью: КОРОБКА ОБНИМАНИЙ.",
+				"Конфета в форме сердца с надписью: БУДЬ МОИМ РИБИ.",
+				"Конфета в форме сердца с надписью: ПОГЛАДЬ МЕНЯ.",
+				"Конфета в форме сердца с надписью: В ОБЩЕЖИТИЕ.",
+				"Конфета в форме сердца с надписью: РАСЧЛЕНИ МЕНЯ.")
 	icon_state = pick("candyheart", "candyheart2", "candyheart3", "candyheart4")

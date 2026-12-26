@@ -24,7 +24,7 @@
 
 /obj/item/clothing/mask/gas/cbrn
 	name = "CBRN gas mask"
-	desc = "Chemical, Biological, Radiological and Nuclear. A heavy duty gas mask design to be worn in hazardous environments. Actually works like a gas mask as well as can be connected to internal air supply."
+	desc = "Прочный противогаз химической, биологической, радиационной и ядерной защиты для работы в опасных условиях. Фильтрует воздух и подключается к дыхательному баллону."
 	item_state = "gas_cbrn"
 	icon_state = "gas_cbrn"
 	icon = 'modular_splurt/icons/obj/clothing/masks.dmi'
@@ -44,7 +44,7 @@
 
 /obj/item/clothing/mask/gas/sechailer/mopp
 	name = "MOPP gas mask"
-	desc = "Mission Oriented Protective Posture. A heavy duty gas mask design to be worn in hazardous combat environments. Actually works like a gas mask as well as can be connected to internal air supply."
+	desc = "Усиленный противогаз MOPP для опасных боевых условий. Фильтрует воздух и подключается к дыхательному баллону."
 	item_state = "gas_mopp"
 	icon_state = "gas_mopp"
 	icon = 'modular_splurt/icons/obj/clothing/masks.dmi'
@@ -84,46 +84,46 @@
 
 /obj/item/clothing/mask/gas/sechailer/mopp/advance
 	name = "advance MOPP gas mask"
-	desc = "Mission Oriented Protective Posture. A heavy duty gas mask design to be worn in hazardous combat environments. Actually works like a gas mask as well as can be connected to internal air supply. Used by CentCom Staff and ERT teams."
+	desc = "Усиленный противогаз MOPP для опасных боевых условий. Фильтрует воздух и подключается к дыхательному баллону. Используется сотрудниками ЦентКом и ОБР."
 	armor_type = /datum/armor/mask_advance
 
 //broken huds for loot
 
 /obj/item/clothing/glasses/brokenhud/security
 	name = "broken security HUD"
-	desc = "A former heads-up display that scans the humans in view and provides accurate data about their ID status and security records. At least it did. Now its just shorted out"
+	desc = "Бывший проекционный дисплей, который сканирует людей в поле зрения и предоставляет точные данные об их идентификационном статусе и записях безопасности. По крайней мере, так оно и было. Теперь он просто закорочен"
 	icon_state = "securityhud"
 	glass_colour_type = /datum/client_colour/glass_colour/red
 
 /obj/item/clothing/glasses/brokenhud/security/sunglasses
 	name = "broken security HUDSunglasses"
-	desc = "Sunglasses with a broken security HUD."
+	desc = "Солнцезащитные очки со сломанным HUD безопасности."
 	icon_state = "sunhudsec"
 	flash_protect = 1
 	glass_colour_type = /datum/client_colour/glass_colour/darkred
 
 /obj/item/clothing/glasses/brokenhud/security/night
 	name = "broken night vision security HUD"
-	desc = "An advanced heads-up display which provides id data and vision in complete darkness. However the electronics seem to no longer work."
+	desc = "Усовершенствованный проекционный дисплей, который предоставляет идентификационные данные и обзор в полной темноте. Однако электроника, похоже, больше не работает."
 	icon_state = "hudnight_off"
 	glass_colour_type = /datum/client_colour/glass_colour/green
 
 /obj/item/clothing/glasses/brokenhud/health
 	name = "borken health scanner HUD"
-	desc = "A former heads-up display that scans the humans in view and provides accurate data about their health status. At least it did. Now its just shorted out."
+	desc = "Бывший проекционный дисплей, который сканирует людей в поле зрения и предоставляет точные данные о состоянии их здоровья. По крайней мере, так оно и было. Сейчас его просто закоротило."
 	icon_state = "healthhud"
 	glass_colour_type = /datum/client_colour/glass_colour/lightblue
 
 /obj/item/clothing/glasses/brokenhud/health/night
 	name = "broken night vision health scanner HUD"
-	desc = "An advanced medical heads-up display that allows doctors to find patients in complete darkness. However the electronics seem to no longer work"
+	desc = "Усовершенствованный медицинский проекционный дисплей, позволяющий врачам находить пациентов в полной темноте. Однако электроника, похоже, больше не работает."
 	icon_state = "hudnight_off"
 	item_state = "glasses"
 	glass_colour_type = /datum/client_colour/glass_colour/green
 
 /obj/item/clothing/glasses/brokenhud/health/sunglasses
 	name = "broken medical HUDSunglasses"
-	desc = "Sunglasses with a broken medical HUD."
+	desc = "Солнцезащитные очки со сломанным медицинским HUD."
 	icon_state = "sunhudmed"
 	flash_protect = 1
 	glass_colour_type = /datum/client_colour/glass_colour/blue
@@ -142,7 +142,7 @@
 
 /datum/design/cbrn/cbrnmask
 	name = "CBRN Mask"
-	desc = "A CBRN mask."
+	desc = "Маска ХБРЯ."
 	id = "cbrn_mask"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 200, /datum/material/uranium = 50, /datum/material/iron = 200)
@@ -152,7 +152,7 @@
 
 /datum/design/cbrn/moppmask
 	name = "MOPP Mask"
-	desc = "A MOPP mask."
+	desc = "Маска МОПП."
 	id = "mopp_mask"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 200, /datum/material/uranium = 50, /datum/material/iron = 200)
@@ -162,7 +162,7 @@
 
 /obj/item/clothing/mask/muzzle/ballgag
 	name = "ball gag"
-	desc = "To stop that awful noise, but lewder."
+	desc = "Чтобы прекратить этот ужасный шум — но более развратным способом."
 	icon = 'modular_splurt/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/mask.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/mask_muzzle.dmi'
@@ -172,7 +172,7 @@
 
 /obj/item/clothing/mask/ninja_replica
 	name = "Replica Ninja Mask"
-	desc = "It's a ninja mask! But this one seems like it's breathable."
+	desc = "Это маска ниндзя! Но через эту, кажется, можно дышать."
 	icon_state = "s-ninja"
 	item_state = "s-ninja_mask"
 	flags_inv = HIDEEYES|HIDEFACE|HIDEFACIALHAIR|HIDESNOUT

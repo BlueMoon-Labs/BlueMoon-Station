@@ -10,7 +10,7 @@
 
 /obj/effect/proc_holder/spell/targeted/conjure_item/snow
 	name = "Create Snow"
-	desc = "Concentrates cryokinetic forces to create snow, useful for snow-like construction."
+	desc = "Концентрирует криокинетические силы для создания снега, полезного для снежного строительства."
 	item_type = /obj/item/stack/sheet/mineral/snow
 	charge_max = 50
 	action_icon_state = "snow"
@@ -30,7 +30,7 @@
 
 /obj/effect/proc_holder/spell/aimed/cryo
 	name = "Cryobeam"
-	desc = "This power fires a frozen bolt at a target."
+	desc = "Эта способность стреляет по цели замороженной стрелой."
 	charge_max = 150
 	cooldown_min = 150
 	clothes_req = FALSE

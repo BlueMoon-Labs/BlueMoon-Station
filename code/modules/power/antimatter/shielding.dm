@@ -10,7 +10,7 @@
 
 /obj/machinery/am_shielding
 	name = "antimatter reactor section"
-	desc = "This device was built using a plasma life-form that seems to increase plasma's natural ability to react with neutrinos while reducing the combustibility."
+	desc = "В этом устройстве используется плазменная форма жизни, которая, по-видимому, усиливает естественную способность плазмы взаимодействовать с нейтрино и снижает её горючесть."
 
 	icon = 'icons/obj/machines/antimatter.dmi'
 	icon_state = "shield"
@@ -234,7 +234,7 @@
 
 /obj/item/am_shielding_container
 	name = "packaged antimatter reactor section"
-	desc = "A small storage unit containing an antimatter reactor section.  To use place near an antimatter control unit or deployed antimatter reactor section and use a multitool to activate this package."
+	desc = "Небольшой контейнер с секцией реактора антиматерии. Для установки поместите его рядом с блоком управления или уже развёрнутой секцией реактора и активируйте мультитулом."
 	icon = 'icons/obj/machines/antimatter.dmi'
 	icon_state = "box"
 	item_state = "electronic"

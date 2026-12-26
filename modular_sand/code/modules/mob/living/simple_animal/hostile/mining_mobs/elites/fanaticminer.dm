@@ -16,7 +16,7 @@
 
 /mob/living/simple_animal/hostile/asteroid/elite/minerpriest
 	name = "Necropolis Priest"
-	desc = "Once used to be a miner, now a worshipper of the necropolis."
+	desc = "Когда-то был шахтером, теперь поклонник некрополя."
 	icon = 'modular_sand/icons/mob/lavaland/lavaland_elites.dmi'
 	icon_state = "minerpriest"
 	icon_living = "minerpriest"
@@ -251,7 +251,7 @@
 
 /obj/item/melee/diamondaxe
 	name = "Priest's Axe"
-	desc = "Used to be a diamond pickaxe, now there's no pick, just axe."
+	desc = "Раньше была алмазная кирка, теперь кирки нет, только топор."
 	icon = 'modular_sand/icons/obj/lavaland/artefacts.dmi'
 	icon_state = "diamondaxe"
 	lefthand_file = 'modular_sand/icons/mob/inhands/weapons/axes_lefthand.dmi'

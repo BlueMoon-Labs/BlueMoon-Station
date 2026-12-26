@@ -14,7 +14,7 @@
 	var/obj/item/toy/plush/random/plushe = new(plush_turf)
 	plushe = locate(/obj/item/toy/plush) in plush_turf
 	plushe?.name = "Consolation plushie"
-	plushe?.desc = "It says \"You tried\" poorly written in its tag."
+	plushe?.desc = "На бирке коряво написано: \"Ты хотя бы попытался\"."
 	plushe?.squeak_override = list(skill_issue_sound = 1)
 	plushe?.resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | ACID_PROOF | FREEZE_PROOF
 	qdel(src)
@@ -35,7 +35,7 @@
 	var/obj/item/toy/plush/random/plushe = new(plush_turf)
 	plushe = locate(/obj/item/toy/plush) in plush_turf
 	plushe?.name = "Consolation plushie"
-	plushe?.desc = "It says \"You tried\" poorly written in its tag."
+	plushe?.desc = "На бирке коряво написано: \"Ты хотя бы попытался\"."
 	plushe?.squeak_override = list(skill_issue_sound = 1)
 	plushe?.resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | ACID_PROOF | FREEZE_PROOF
 	qdel(src)

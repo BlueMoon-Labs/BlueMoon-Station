@@ -1,7 +1,7 @@
 /obj/item/multitool/circuit
 	name = "circuit multitool"
-	desc = "A circuit multitool. Used to mark entities which can then be uploaded to components by pressing the upload button on a port. \
-	Acts as a normal multitool otherwise. Use in hand to clear marked entity so that you can mark another entity."
+	desc = "Мультитул для схем. Отмечает объекты, ссылки на которые затем можно загрузить в компоненты кнопкой загрузки на порту. \
+	В остальном работает как обычный мультитул. Активируйте в руке, чтобы сбросить отметку и выбрать другой объект."
 	icon_state = "multitool_circuit"
 
 	/// The marked atom of this multitool

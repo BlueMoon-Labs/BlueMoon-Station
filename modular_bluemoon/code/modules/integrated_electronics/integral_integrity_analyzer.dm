@@ -1,7 +1,7 @@
 /obj/item/integrated_circuit/input/integrity_analyzer
 
 	name = "integrity analyzer"
-	desc = "Multifunctional engineering circuit designed for analyzing object integrity using numerous sensors and probes"
+	desc = "Многофункциональная инженерная схема, предназначенная для анализа целостности объектов с помощью многочисленных датчиков и зондов."
 	icon_state = "video_camera"
 	extended_desc = "Многофункциональный инженерный анализатор, способный определить работоспособность объекта, \
 	степень его структурной целостности, и провести общий анализ. Предмет должен находится вплотную к интегральному корпусу для анализа. \

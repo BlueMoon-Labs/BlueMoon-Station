@@ -1,7 +1,7 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "aa" = (
 /turf/closed/indestructible{
-	desc = "A wall impregnated with Fixium, able to withstand massive explosions with ease";
+	desc = "Стена, пропитанная Фиксиумом, способная легко выдержать мощные взрывы.";
 	icon_state = "deepwater";
 	name = "deep ocean water";
 	icon = 'modular_bluemoon/icons/turf/floors/beach.dmi'
@@ -10,7 +10,7 @@
 "ab" = (
 /turf/open/indestructible/binary{
 	density = 1;
-	desc = "I can't move through this.";
+	desc = "Я не могу пройти через это.";
 	icon = 'modular_bluemoon/icons/turf/floors/beach.dmi';
 	icon_state = "deepwater";
 	name = "deep ocean water"
@@ -41,7 +41,7 @@
 /area/awaymission/beach)
 "al" = (
 /obj/effect/overlay/palmtree_r{
-	desc = "How did you get here?";
+	desc = "Как вы сюда попали?";
 	icon_state = "palm2";
 	name = "\proper island palm tree"
 	},
@@ -83,16 +83,16 @@
 /area/awaymission/beach)
 "as" = (
 /obj/structure/flora/rock{
-	desc = "A volcanic rock.";
+	desc = "Вулканическая скала.";
 	name = "coastal rock"
 	},
 /obj/structure/flora/ausbushes/stalkybush{
-	desc = "It can't be smoked.";
+	desc = "Его нельзя курить.";
 	name = "sea weed"
 	},
 /turf/open/indestructible/binary{
 	density = 1;
-	desc = "I can't move through this.";
+	desc = "Я не могу пройти через это.";
 	icon = 'modular_bluemoon/icons/turf/floors/beach.dmi';
 	icon_state = "deepwater";
 	name = "deep ocean water"
@@ -100,20 +100,20 @@
 /area/awaymission/beach)
 "au" = (
 /obj/structure/closet/crate/wooden{
-	desc = "Now this is what island exploration is all about.";
+	desc = "Вот в чем суть исследования острова.";
 	name = "Treasure Chest"
 	},
 /obj/item/clothing/head/pirate,
 /obj/item/clothing/glasses/cover/eyepatch,
 /obj/item/clothing/suit/pirate,
 /obj/item/melee/sabre{
-	desc = "This isn't real however it can trick someone into thinking you have something real..";
+	desc = "Это ненастоящее, но кто-то может принять его за подлинник.";
 	force = 0;
 	name = "foam pirate's sabre";
 	throwforce = 0
 	},
 /obj/item/melee/sabre{
-	desc = "This isn't real however it can trick someone into thinking you have something real..";
+	desc = "Это ненастоящее, но кто-то может принять его за подлинник.";
 	force = 0;
 	name = "foam pirate's sabre";
 	throwforce = 0
@@ -123,7 +123,7 @@
 /area/awaymission/beach)
 "av" = (
 /turf/open/floor/plating/beach/water{
-	desc = "What's the difference?";
+	desc = "Какая разница?";
 	name = "coastline water"
 	},
 /area/awaymission/beach)
@@ -659,7 +659,7 @@
 "ch" = (
 /obj/effect/baseturf_helper/beach/water,
 /turf/closed/indestructible{
-	desc = "A wall impregnated with Fixium, able to withstand massive explosions with ease";
+	desc = "Стена, пропитанная Фиксиумом, способная легко выдержать мощные взрывы.";
 	icon_state = "deepwater";
 	name = "deep ocean water";
 	icon = 'modular_bluemoon/icons/turf/floors/beach.dmi'
@@ -1021,7 +1021,7 @@
 	anchored = 1
 	},
 /turf/open/floor/plating/beach/water{
-	desc = "What's the difference?";
+	desc = "Какая разница?";
 	name = "coastline water"
 	},
 /area/awaymission/beachhotel)
@@ -1156,7 +1156,7 @@
 /obj/structure/bed/double,
 /obj/item/bedsheet/hos/double{
 	name = "bedsheet";
-	desc = "A bedsheet from the beach hotel."
+	desc = "Простыня из пляжного отеля."
 	},
 /turf/open/floor/wood/wood_diagonal,
 /area/awaymission/beachhotel)
@@ -1426,7 +1426,7 @@
 	},
 /turf/open/indestructible/binary{
 	density = 1;
-	desc = "I can't move through this.";
+	desc = "Я не могу пройти через это.";
 	icon = 'modular_bluemoon/icons/turf/floors/beach.dmi';
 	icon_state = "deepwater";
 	name = "deep ocean water"
@@ -1839,7 +1839,7 @@
 /area/awaymission/beach)
 "jq" = (
 /obj/structure{
-	desc = "Bar and beach south, dorms east.";
+	desc = "Бар и пляж на юге, спальные каюты на востоке.";
 	icon = 'icons/obj/stationobjs.dmi';
 	icon_state = "signpost";
 	name = "directions signpost"
@@ -2038,7 +2038,7 @@
 	},
 /turf/open/indestructible/binary{
 	density = 1;
-	desc = "I can't move through this.";
+	desc = "Я не могу пройти через это.";
 	icon = 'modular_bluemoon/icons/turf/floors/beach.dmi';
 	icon_state = "deepwater";
 	name = "deep ocean water"
@@ -2306,7 +2306,7 @@
 "my" = (
 /obj/effect/baseturf_helper/beach/water,
 /turf/closed/indestructible{
-	desc = "A wall impregnated with Fixium, able to withstand massive explosions with ease";
+	desc = "Стена, пропитанная Фиксиумом, способная легко выдержать мощные взрывы.";
 	icon_state = "deepwater";
 	name = "deep ocean water";
 	icon = 'modular_bluemoon/icons/turf/floors/beach.dmi'
@@ -2426,7 +2426,7 @@
 "nm" = (
 /obj/structure/bed/double,
 /obj/item/bedsheet/hop/double{
-	desc = "A blue bedsheet. Likely from the beach hotel.";
+	desc = "Синяя простыня. Вероятно, из пляжного отеля.";
 	name = "blue bedsheet"
 	},
 /turf/open/floor/wood/wood_large,
@@ -2745,7 +2745,7 @@
 "qk" = (
 /obj/structure/bed/double,
 /obj/item/bedsheet/hop/double{
-	desc = "A blue bedsheet. Likely from the beach hotel.";
+	desc = "Синяя простыня. Вероятно, из пляжного отеля.";
 	name = "blue bedsheet"
 	},
 /turf/open/floor/carpet/royalblue,
@@ -2769,7 +2769,7 @@
 	anchored = 1
 	},
 /turf/open/floor/plating/beach/water{
-	desc = "What's the difference?";
+	desc = "Какая разница?";
 	name = "coastline water"
 	},
 /area/awaymission/beachhotel)
@@ -2926,7 +2926,7 @@
 /obj/structure/bed/double,
 /obj/item/bedsheet/hos/double{
 	name = "bedsheet";
-	desc = "A bedsheet from the beach hotel."
+	desc = "Простыня из пляжного отеля."
 	},
 /turf/open/floor/carpet/red,
 /area/awaymission/beachhotel)
@@ -3147,7 +3147,7 @@
 	dir = 8
 	},
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer"
 	},
@@ -3225,7 +3225,7 @@
 	},
 /turf/open/indestructible/binary{
 	density = 1;
-	desc = "I can't move through this.";
+	desc = "Я не могу пройти через это.";
 	icon = 'modular_bluemoon/icons/turf/floors/beach.dmi';
 	icon_state = "deepwater";
 	name = "deep ocean water"
@@ -3403,7 +3403,7 @@
 	},
 /turf/open/indestructible/binary{
 	density = 1;
-	desc = "I can't move through this.";
+	desc = "Я не могу пройти через это.";
 	icon = 'modular_bluemoon/icons/turf/floors/beach.dmi';
 	icon_state = "deepwater";
 	name = "deep ocean water"
@@ -3422,7 +3422,7 @@
 /area/awaymission/beach)
 "uM" = (
 /obj/structure/bed/pod{
-	desc = "An old medical bed, just waiting for replacement with something up to date.";
+	desc = "Старая медицинская кровать, ожидающая замены на что-то более современное.";
 	dir = 4;
 	name = "medical bed"
 	},
@@ -3506,13 +3506,13 @@
 /area/awaymission/beach)
 "vk" = (
 /obj/machinery/vending/boozeomat{
-	desc = "A technological marvel, supposedly able to mix just the mixture you'd like to drink the moment you ask for one. May not work for bartenders that don't have Nanotrasen bank accounts."
+	desc = "Технологическое чудо, предположительно способное приготовить именно ту смесь, которую вы хотите выпить, в тот момент, когда вы ее попросите. Может не работать для барменов, у которых нет банковских счетов НаноТрейзен."
 	},
 /turf/open/floor/wood/wood_tiled,
 /area/awaymission/beach)
 "vm" = (
 /obj/machinery/vending/boozeomat{
-	desc = "A technological marvel, supposedly able to mix just the mixture you'd like to drink the moment you ask for one. May not work for bartenders that don't have Nanotrasen bank accounts."
+	desc = "Технологическое чудо, предположительно способное приготовить именно ту смесь, которую вы хотите выпить, в тот момент, когда вы ее попросите. Может не работать для барменов, у которых нет банковских счетов НаноТрейзен."
 	},
 /obj/machinery/light/directional/east,
 /turf/open/floor/wood,
@@ -3555,7 +3555,7 @@
 /area/awaymission/beach)
 "vH" = (
 /obj/structure/chair/comfy/shuttle{
-	desc = "A comfortable looking seat that's clearly an upgrade for a Captain.";
+	desc = "Удобное на вид сиденье, которое явно является улучшением для капитана.";
 	dir = 1;
 	name = "Captain's Chair"
 	},
@@ -3873,7 +3873,7 @@
 /area/awaymission/beachhotel)
 "yN" = (
 /obj/structure/chair/comfy/shuttle{
-	desc = "A comfortable looking seat that's clearly an upgrade for a Captain.";
+	desc = "Удобное на вид сиденье, которое явно является улучшением для капитана.";
 	dir = 1;
 	name = "Captain's Chair"
 	},
@@ -3900,7 +3900,7 @@
 /area/awaymission/beach)
 "zx" = (
 /obj/structure/chair/comfy/shuttle{
-	desc = "A comfortable looking seat that's clearly an upgrade for a Captain.";
+	desc = "Удобное на вид сиденье, которое явно является улучшением для капитана.";
 	dir = 1;
 	name = "Captain's Chair"
 	},
@@ -4243,7 +4243,7 @@
 /obj/structure/bed/double,
 /obj/item/bedsheet/hos/double{
 	name = "bedsheet";
-	desc = "A bedsheet from the beach hotel."
+	desc = "Простыня из пляжного отеля."
 	},
 /turf/open/floor/wood/wood_parquet,
 /area/awaymission/beachhotel)
@@ -4478,12 +4478,12 @@
 /area/awaymission/beach)
 "Du" = (
 /obj/structure/flora/ausbushes/stalkybush{
-	desc = "It can't be smoked.";
+	desc = "Его нельзя курить.";
 	name = "sea weed"
 	},
 /turf/open/indestructible/binary{
 	density = 1;
-	desc = "I can't move through this.";
+	desc = "Я не могу пройти через это.";
 	icon = 'modular_bluemoon/icons/turf/floors/beach.dmi';
 	icon_state = "deepwater";
 	name = "deep ocean water"
@@ -4734,7 +4734,7 @@
 	},
 /turf/open/indestructible/binary{
 	density = 1;
-	desc = "I can't move through this.";
+	desc = "Я не могу пройти через это.";
 	icon = 'modular_bluemoon/icons/turf/floors/beach.dmi';
 	icon_state = "deepwater";
 	name = "deep ocean water"
@@ -5364,7 +5364,7 @@
 /area/awaymission/beachhotel)
 "JL" = (
 /obj/structure/chair/comfy/shuttle{
-	desc = "A comfortable looking seat that's clearly an upgrade for a Captain.";
+	desc = "Удобное на вид сиденье, которое явно является улучшением для капитана.";
 	dir = 1;
 	name = "Captain's Chair"
 	},
@@ -5395,13 +5395,13 @@
 /obj/structure/bed/double,
 /obj/item/bedsheet/hos/double{
 	name = "bedsheet";
-	desc = "A bedsheet from the beach hotel."
+	desc = "Простыня из пляжного отеля."
 	},
 /turf/open/floor/wood/wood_large,
 /area/awaymission/beachhotel)
 "Ke" = (
 /obj/machinery/vending/boozeomat{
-	desc = "A technological marvel, supposedly able to mix just the mixture you'd like to drink the moment you ask for one. May not work for bartenders that don't have Nanotrasen bank accounts."
+	desc = "Технологическое чудо, предположительно способное приготовить именно ту смесь, которую вы хотите выпить, в тот момент, когда вы ее попросите. Может не работать для барменов, у которых нет банковских счетов НаноТрейзен."
 	},
 /turf/open/floor/wood,
 /area/awaymission/beachhotel)
@@ -5713,7 +5713,7 @@
 	},
 /turf/open/indestructible/binary{
 	density = 1;
-	desc = "I can't move through this.";
+	desc = "Я не могу пройти через это.";
 	icon = 'modular_bluemoon/icons/turf/floors/beach.dmi';
 	icon_state = "deepwater";
 	name = "deep ocean water"
@@ -5912,7 +5912,7 @@
 	dir = 4
 	},
 /turf/open/floor/plating/beach/water{
-	desc = "What's the difference?";
+	desc = "Какая разница?";
 	name = "coastline water"
 	},
 /area/awaymission/beach)
@@ -5991,11 +5991,11 @@
 /area/awaymission/beachhotel)
 "Od" = (
 /obj/structure/flora/ausbushes/stalkybush{
-	desc = "It can't be smoked.";
+	desc = "Его нельзя курить.";
 	name = "sea weed"
 	},
 /turf/open/floor/plating/beach/water{
-	desc = "What's the difference?";
+	desc = "Какая разница?";
 	name = "coastline water"
 	},
 /area/awaymission/beach)
@@ -6209,7 +6209,7 @@
 "Pb" = (
 /obj/item/melee/skateboard{
 	color = "#6666ff";
-	desc = "Yes, surf boards have wheels. Stop laughing.";
+	desc = "Да, у досок для серфинга есть колеса. Перестаньте смеяться.";
 	name = "surf board";
 	pixel_x = -15;
 	pixel_y = 1
@@ -6257,7 +6257,7 @@
 	},
 /turf/open/indestructible/binary{
 	density = 1;
-	desc = "I can't move through this.";
+	desc = "Я не могу пройти через это.";
 	icon = 'modular_bluemoon/icons/turf/floors/beach.dmi';
 	icon_state = "deepwater";
 	name = "deep ocean water"
@@ -6417,12 +6417,12 @@
 /area/awaymission/beach)
 "Qo" = (
 /obj/structure/flora/rock{
-	desc = "A volcanic rock.";
+	desc = "Вулканическая скала.";
 	name = "coastal rock"
 	},
 /turf/open/indestructible/binary{
 	density = 1;
-	desc = "I can't move through this.";
+	desc = "Я не могу пройти через это.";
 	icon = 'modular_bluemoon/icons/turf/floors/beach.dmi';
 	icon_state = "deepwater";
 	name = "deep ocean water"
@@ -6435,7 +6435,7 @@
 "Qq" = (
 /obj/structure/bed/double,
 /obj/item/bedsheet/hop/double{
-	desc = "A blue bedsheet. Likely from the beach hotel.";
+	desc = "Синяя простыня. Вероятно, из пляжного отеля.";
 	name = "blue bedsheet"
 	},
 /turf/open/floor/wood/wood_tiled,
@@ -6542,7 +6542,7 @@
 	},
 /turf/open/indestructible/binary{
 	density = 1;
-	desc = "I can't move through this.";
+	desc = "Я не могу пройти через это.";
 	icon = 'modular_bluemoon/icons/turf/floors/beach.dmi';
 	icon_state = "deepwater";
 	name = "deep ocean water"
@@ -6668,7 +6668,7 @@
 	},
 /turf/open/indestructible/binary{
 	density = 1;
-	desc = "I can't move through this.";
+	desc = "Я не могу пройти через это.";
 	icon = 'modular_bluemoon/icons/turf/floors/beach.dmi';
 	icon_state = "deepwater";
 	name = "deep ocean water"
@@ -7001,7 +7001,7 @@
 	dir = 4
 	},
 /turf/open/floor/plating/beach/water{
-	desc = "What's the difference?";
+	desc = "Какая разница?";
 	name = "coastline water"
 	},
 /area/awaymission/beach)
@@ -7056,7 +7056,7 @@
 	},
 /turf/open/indestructible/binary{
 	density = 1;
-	desc = "I can't move through this.";
+	desc = "Я не могу пройти через это.";
 	icon = 'modular_bluemoon/icons/turf/floors/beach.dmi';
 	icon_state = "deepwater";
 	name = "deep ocean water"
@@ -7873,7 +7873,7 @@
 "ZY" = (
 /obj/structure/bed/double,
 /obj/item/bedsheet/hop/double{
-	desc = "A blue bedsheet. Likely from the beach hotel.";
+	desc = "Синяя простыня. Вероятно, из пляжного отеля.";
 	name = "blue bedsheet"
 	},
 /turf/open/floor/wood/wood_parquet,

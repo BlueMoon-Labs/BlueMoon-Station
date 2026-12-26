@@ -11,7 +11,7 @@
  * Pens
  */
 /obj/item/pen
-	desc = "It's a normal black ink pen."
+	desc = "Это обычная ручка с черными чернилами."
 	name = "pen"
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "pen"
@@ -51,23 +51,23 @@
 	return(BRUTELOSS)
 
 /obj/item/pen/blue
-	desc = "It's a normal blue ink pen."
+	desc = "Это обычная ручка с синими чернилами."
 	icon_state = "pen_blue"
 	colour = "blue"
 
 /obj/item/pen/red
-	desc = "It's a normal red ink pen."
+	desc = "Это обычная ручка с красными чернилами."
 	icon_state = "pen_red"
 	colour = "red"
 	throw_speed = 4 // red ones go faster (in this case, fast enough to embed!)
 
 /obj/item/pen/invisible
-	desc = "It's an invisible pen marker."
+	desc = "Это маркер с невидимыми чернилами."
 	icon_state = "pen"
 	colour = "white"
 
 /obj/item/pen/fourcolor
-	desc = "It's a fancy four-color ink pen, set to black."
+	desc = "Это модная четырёхцветная ручка. Выбран чёрный цвет."
 	name = "four-color pen"
 	colour = "black"
 
@@ -84,10 +84,10 @@
 		else
 			colour = "black"
 	to_chat(user, "<span class='notice'>\The [src] will now write in [colour].</span>")
-	desc = "It's a fancy four-color ink pen, set to [colour]."
+	desc = "Это модная четырёхцветная ручка. Выбран цвет: [colour]."
 
 /obj/item/pen/fourcolor/ntr
-	desc = "A pen for real bureaucratic rats. It costs as much as an airplane wing and looks luxurious."
+	desc = "Ручка для настоящих бюрократических крыс. Стоит как крыло самолёта и выглядит роскошно."
 	name = "luxurious Pen"
 	icon_state = "pen-fountain-ntr"
 	sharpness = SHARP_EDGED
@@ -110,7 +110,7 @@
 			colour = "black"
 			icon_state = "pen-fountain-ntr"
 	to_chat(user, "<span class='notice'>\The [src] will now write in [colour].</span>")
-	desc = "A pen for real bureaucratic rats. It costs as much as an airplane wing and looks luxurious, set to [colour]."
+	desc = "Ручка для настоящих бюрократических крыс. Стоит как крыло самолёта и выглядит роскошно. Выбран цвет: [colour]."
 	embedding = list("embed_chance" = 75)
 
 /obj/item/pen/fourcolor/ntr/Initialize(mapload)
@@ -119,13 +119,13 @@
 
 /obj/item/pen/fountain
 	name = "fountain pen"
-	desc = "It's a common fountain pen, with a faux wood body."
+	desc = "Это обычная перьевая ручка с корпусом из искусственного дерева."
 	icon_state = "pen-fountain"
 	font = FOUNTAIN_PEN_FONT
 
 /obj/item/pen/charcoal
 	name = "charcoal stylus"
-	desc = "It's just a wooden stick with some compressed ash on the end. At least it can write."
+	desc = "Это просто деревянная палочка со спрессованным пеплом на конце. По крайней мере, ею можно писать."
 	icon_state = "pen-charcoal"
 	colour = "dimgray"
 	font = CHARCOAL_FONT
@@ -141,7 +141,7 @@
 
 /obj/item/pen/fountain/captain
 	name = "captain's fountain pen"
-	desc = "It's an expensive Oak fountain pen. The nib is quite sharp."
+	desc = "Это дорогая дубовая перьевая ручка. Перо довольно острое."
 	icon_state = "pen-fountain-o"
 	force = 5
 	throwforce = 5
@@ -167,7 +167,7 @@
 	. = ..()
 	if(!.)
 		return
-	desc = "It's an expensive [current_skin] fountain pen. The nib is quite sharp."
+	desc = "Это дорогая перьевая ручка [current_skin]. Перо довольно острое."
 
 /obj/item/pen/attack_self(mob/living/carbon/user)
 	var/deg = tgui_input_number(user, "На какой угол повернуть наконечник ручки (1–360)?", "Поворот наконечника")
@@ -337,7 +337,7 @@
 
 /obj/item/pen/survival
 	name = "survival pen"
-	desc = "The latest in portable survival technology, this pen was designed as a miniature diamond pickaxe. Watchers find them very desirable for their diamond exterior."
+	desc = "Последнее слово в портативных технологиях выживания: ручка в виде миниатюрной алмазной кирки. Наблюдатели очень ценят такие ручки за их алмазную отделку."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "digging_pen"
 	item_state = "pen"

@@ -3,7 +3,7 @@
 	name = "drain"
 	icon = 'modular_bluemoon/modules/liquids/icons/obj/structures/drains.dmi'
 	icon_state = "drain"
-	desc = "Drainage inlet embedded in the floor to prevent flooding."
+	desc = "Сливное отверстие, встроенное в пол для предотвращения затопления."
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	density = FALSE
 	layer = GAS_SCRUBBER_LAYER
@@ -74,7 +74,7 @@
 	return ..()
 
 /obj/structure/drain/big
-	desc = "Drainage inlet embedded in the floor to prevent flooding. This one seems large."
+	desc = "Сливное отверстие, встроенное в пол для предотвращения затопления. Это выглядит большим."
 	icon_state = "bigdrain"
 	drain_percent = DRAIN_BIG_PERCENT
 	drain_flat = DRAIN_BIG_FLAT

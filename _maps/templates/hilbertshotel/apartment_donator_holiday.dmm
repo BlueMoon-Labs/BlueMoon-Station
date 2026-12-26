@@ -1248,7 +1248,7 @@
 /obj/structure/decorative{
 	icon_state = "ship_bottle";
 	name = "ship in a bottle";
-	desc = "A tiny ship inside a bottle.";
+	desc = "Крошечный корабль внутри бутылки.";
 	icon = 'icons/obj/lavaland/artefacts.dmi';
 	pixel_y = 7;
 	pixel_x = -4;
@@ -2658,7 +2658,7 @@
 	icon_state = "goldtasset";
 	icon = 'icons/obj/clothing/belts.dmi';
 	name = "tasseted gold belt";
-	desc = "A fine leather belt that's been sleeved within many segments of steel, and further reinforced with the tassets of a fluted cuirass.";
+	desc = "Отличный кожаный пояс, заключённый в множество стальных сегментов и дополнительно усиленный набедренниками от рифлёной кирасы.";
 	pixel_y = 5
 	},
 /turf/open/floor/brick/steel/pattern9,

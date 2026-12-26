@@ -1,6 +1,6 @@
 /client/proc/jumptoarea(area/A = null)
 	set name = "Jump to Area"
-	set desc = "Area to jump to"
+	set desc = "Область, куда можно прыгнуть"
 	set category = "Admin.Game"
 	if(isnull(A))
 		if(!check_rights(0))
@@ -132,7 +132,7 @@
 /client/proc/Getmob(mob/M = null)
 	set category = "Admin.Game"
 	set name = "Get Mob"
-	set desc = "Mob to teleport"
+	set desc = "Моб для телепортации"
 	if(isnull(M))
 		if(!check_rights(0))
 			return
@@ -155,7 +155,7 @@
 /client/proc/Getkey()
 	set category = "Admin.Game"
 	set name = "Get Key"
-	set desc = "Key to teleport"
+	set desc = "Имя игрока для телепортации"
 
 	if(!src.holder)
 		to_chat(src, "Only administrators may use this command.", confidential = TRUE)
@@ -227,7 +227,7 @@
 
 /client/proc/admin_jump_to()
 	set name = "Admin Jump To"
-	set desc = "Open the unified jump to interface"
+	set desc = "Открыть единый интерфейс телепортации"
 	set category = "Admin.Game"
 	if(!src.holder)
 		to_chat(src, "Only administrators may use this command.", confidential = TRUE)

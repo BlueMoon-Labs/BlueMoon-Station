@@ -333,7 +333,7 @@
 /// Mailbag.
 /obj/item/storage/bag/mail
 	name = "mail bag"
-	desc = "A bag for letters, envelopes, and other postage."
+	desc = "Сумка для писем, конвертов и других почтовых отправлений."
 	icon = 'icons/obj/library.dmi'
 	icon_state = "bookbag"
 	item_state = "bookbag"

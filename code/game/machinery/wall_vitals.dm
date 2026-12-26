@@ -1,7 +1,7 @@
 /obj/item/wallframe/status_display/vitals
 	name = "vitals display frame"
-	desc = "Used to build vitals displays. Secure on a wall nearby a stasis bed, operating table, \
-		or another machine that can hold patients such as cryo cells or sleepers."
+	desc = "Используется для создания дисплеев жизненно важных показателей. Закрепите на стене рядом со стазисной кроватью, операционным столом, \
+		или другим устройством для размещения пациентов, например криокамерой или слипером."
 	custom_materials = list(
 		/datum/material/iron = SHEET_MATERIAL_AMOUNT * 4,
 		/datum/material/glass = SHEET_MATERIAL_AMOUNT * 2,
@@ -11,7 +11,7 @@
 
 /obj/item/wallframe/status_display/vitals/advanced
 	name = "advanced vitals display frame"
-	desc = "Used to build advanced vitals displays. Performs a more detailed scan of the patient than the basic display."
+	desc = "Используется для создания расширенных дисплеев жизненно важных показателей. Выполняет более детальное сканирование пациента, чем базовый дисплей."
 	custom_materials = list(
 		/datum/material/iron = SHEET_MATERIAL_AMOUNT * 4,
 		/datum/material/glass = SHEET_MATERIAL_AMOUNT * 2,
@@ -23,7 +23,7 @@
 /// A wall mounted screen that showcases the vitals of a patient nearby.
 /obj/machinery/vitals_reader
 	name = "vitals display"
-	desc = "A screen that displays the vitals of a patient."
+	desc = "Экран, на котором отображаются жизненные показатели пациента."
 	icon = 'icons/obj/machines/vitals_monitor.dmi'
 	icon_state = "frame"
 	verb_say = "beeps"
@@ -75,8 +75,8 @@
 
 /obj/machinery/vitals_reader/advanced
 	name = "advanced vitals display"
-	desc = "A screen that displays the vitals of a patient. \
-		Performs a more detailed scan of the patient than a basic display."
+	desc = "Экран, на котором отображаются жизненные показатели пациента. \
+		Выполняет более детальное сканирование пациента, чем базовый дисплей."
 	frame = /obj/item/wallframe/status_display/vitals/advanced
 	advanced_scan = TRUE
 

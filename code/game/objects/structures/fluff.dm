@@ -2,7 +2,7 @@
 
 /obj/structure/fluff
 	name = "fluff structure"
-	desc = "Fluffier than a sheep. This shouldn't exist."
+	desc = "Пушистее овцы. Этого не должно существовать."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "minibar"
 	anchored = TRUE
@@ -24,21 +24,21 @@
 
 /obj/structure/fluff/empty_terrarium //Empty terrariums are created when a preserved terrarium in a lavaland seed vault is activated.
 	name = "empty terrarium"
-	desc = "An ancient machine that seems to be used for storing plant matter. Its hatch is ajar."
+	desc = "Древняя машина, судя по всему, для хранения растительного материала. Её люк приоткрыт."
 	icon = 'icons/obj/lavaland/spawners.dmi'
 	icon_state = "terrarium_open"
 	density = TRUE
 
 /obj/structure/fluff/empty_sleeper //Empty sleepers are created by a good few ghost roles in lavaland.
 	name = "empty sleeper"
-	desc = "An open sleeper. It looks as though it would be awaiting another patient, were it not broken."
+	desc = "Открытая медицинская капсула. Кажется, она ждала бы следующего пациента, если бы не была сломана."
 	icon = 'icons/obj/machines/sleeper.dmi'
 	icon_state = "sleeper-open"
 
 /obj/structure/fluff/empty_sleeper/nanotrasen
 	name = "broken hypersleep chamber"
-	desc = "A Nanotrasen hypersleep chamber - this one appears broken. \
-		There are exposed bolts for easy disassembly using a wrench."
+	desc = "Камера гиперсна НаноТрейзен — эта выглядит сломанной. \
+		Открытые болты позволяют легко разобрать её гаечным ключом."
 	icon_state = "sleeper-o"
 
 /obj/structure/fluff/empty_sleeper/syndicate
@@ -46,19 +46,19 @@
 
 /obj/structure/fluff/empty_cryostasis_sleeper //Empty cryostasis sleepers are created when a malfunctioning cryostasis sleeper in a lavaland shelter is activated
 	name = "empty cryostasis sleeper"
-	desc = "Although comfortable, this sleeper won't function as anything but a bed ever again."
+	desc = "Несмотря на то, что это спальное место удобно, оно больше никогда не будет функционировать иначе, как кровать."
 	icon = 'icons/obj/lavaland/spawners.dmi'
 	icon_state = "cryostasis_sleeper_open"
 
 /obj/structure/fluff/broken_flooring
 	name = "broken tiling"
-	desc = "A segment of broken flooring."
+	desc = "Сегмент сломанного пола."
 	icon = 'icons/obj/brokentiling.dmi'
 	icon_state = "corner"
 
 /obj/structure/fluff/drake_statue //Ash drake status spawn on either side of the necropolis gate in lavaland.
 	name = "drake statue"
-	desc = "A towering basalt sculpture of a proud and regal drake. Its eyes are six glowing gemstones."
+	desc = "Высокая базальтовая скульптура гордого величественного дракона. Его глаза — шесть светящихся драгоценных камней."
 	icon = 'icons/effects/64x64.dmi'
 	icon_state = "drake_statue"
 	pixel_x = -16
@@ -69,19 +69,19 @@
 	layer = EDGED_TURF_LAYER
 
 /obj/structure/fluff/drake_statue/falling //A variety of statue in disrepair; parts are broken off and a gemstone is missing
-	desc = "A towering basalt sculpture of a drake. Cracks run down its surface and parts of it have fallen off."
+	desc = "Высокая базальтовая скульптура дракона. Её поверхность покрыта трещинами, местами откололись куски."
 	icon_state = "drake_statue_falling"
 
 /obj/structure/fluff/lightpost
 	name = "lightpost"
-	desc = "A homely lightpost adorned with festive decor."
+	desc = "Уютный фонарный столб, украшенный праздничным декором."
 	icon = 'icons/obj/2x2.dmi'
 	icon_state = "lightpost"
 	deconstructible = FALSE
 	layer = EDGED_TURF_LAYER
 
 /obj/structure/fluff/lightpost/light
-	desc = "That which most enchants the Edinians is the lighting by gas of the boulevards... These humble rows of lamps, shining with a clarity white and pure, have a marvelous effect upon the streets on Nova Edina. Adorned with a cheery garb, in tune with the festive spirits of the city."
+	desc = "Что больше всего очаровывает эдинцев, так это газовое освещение бульваров... Эти скромные ряды фонарей, сияющие чистотой и белизной, производят чудесное впечатление на улицах Новой Эдины. Украшен веселым нарядом, гармонирующим с праздничным настроением города."
 	light_power = 0.8
 	light_range = 10
 	light_color = "#ffeeab"
@@ -89,7 +89,7 @@
 
 /obj/structure/fluff/bus
 	name = "bus"
-	desc = "GO TO SCHOOL. READ A BOOK."
+	desc = "ИДИ В ШКОЛУ. ПРОЧИТАЙ КНИГУ."
 	icon = 'icons/obj/bus.dmi'
 	density = TRUE
 	anchored = TRUE
@@ -108,7 +108,7 @@
 
 /obj/structure/fluff/bus/passable/seat
 	name = "seat"
-	desc = "Buckle up! ...What do you mean, there's no seatbelts?!"
+	desc = "Пристегнитесь! ...Что значит нет ремней безопасности?!"
 	icon_state = "backseat"
 	pixel_y = 17
 	layer = OBJ_LAYER
@@ -116,7 +116,7 @@
 
 /obj/structure/fluff/bus/passable/seat/driver
 	name = "driver's seat"
-	desc = "Space Jesus is my copilot."
+	desc = "Космический Иисус — мой второй пилот."
 	icon_state = "driverseat"
 
 /obj/structure/fluff/bus/passable/seat/driver/on_attack_hand(mob/user, act_intent = user.a_intent, unarmed_attack_flags)
@@ -125,7 +125,7 @@
 
 /obj/structure/fluff/paper
 	name = "dense lining of papers"
-	desc = "A lining of paper scattered across the bottom of a wall."
+	desc = "Слой бумаги, разбросанной вдоль основания стены."
 	icon = 'icons/obj/fluff.dmi'
 	icon_state = "paper"
 	deconstructible = FALSE
@@ -135,7 +135,7 @@
 
 /obj/structure/fluff/paper/stack
 	name = "dense stack of papers"
-	desc = "A stack of various papers, childish scribbles scattered across each page."
+	desc = "Стопка разных бумаг, на каждой странице разбросаны детские каракули."
 	icon_state = "paperstack"
 
 
@@ -147,46 +147,46 @@
 
 /obj/structure/fluff/divine/nexus
 	name = "nexus"
-	desc = "It anchors a deity to this world. It radiates an unusual aura. It looks well protected from explosive shock."
+	desc = "Привязывает божество к этому миру и излучает необычную ауру. Выглядит хорошо защищённым от взрывной волны."
 	icon_state = "nexus"
 
 /obj/structure/fluff/divine/conduit
 	name = "conduit"
-	desc = "It allows a deity to extend their reach.  Their powers are just as potent near a conduit as a nexus."
+	desc = "Позволяет божеству расширить своё влияние. Вблизи проводника его силы столь же могущественны, как и рядом с нексусом."
 	icon_state = "conduit"
 
 /obj/structure/fluff/divine/convertaltar
 	name = "conversion altar"
-	desc = "An altar dedicated to a deity."
+	desc = "Алтарь, посвященный божеству."
 	icon_state = "convertaltar"
 	density = FALSE
 	can_buckle = 1
 
 /obj/structure/fluff/divine/powerpylon
 	name = "power pylon"
-	desc = "A pylon which increases the deity's rate it can influence the world."
+	desc = "Пилон, увеличивающий способность божества влиять на мир."
 	icon_state = "powerpylon"
 	can_buckle = 1
 
 /obj/structure/fluff/divine/defensepylon
 	name = "defense pylon"
-	desc = "A pylon which is blessed to withstand many blows, and fire strong bolts at nonbelievers. A god can toggle it."
+	desc = "Благословлённый пилон, способный выдерживать множество ударов и стрелять мощными зарядами в неверующих. Божество может включать и выключать его."
 	icon_state = "defensepylon"
 
 /obj/structure/fluff/divine/shrine
 	name = "shrine"
-	desc = "A shrine dedicated to a deity."
+	desc = "Храм, посвященный божеству."
 	icon_state = "shrine"
 
 /obj/structure/fluff/fokoff_sign
 	name = "crude sign"
-	desc = "A crudely-made sign with the words 'fok of' written in some sort of red paint."
+	desc = "Грубая табличка со словами «атвали нах», написанными какой-то красной краской."
 	icon = 'icons/obj/fluff.dmi'
 	icon_state = "fokof"
 
 /obj/structure/fluff/snowlegion
 	name = "snowlegion"
-	desc = "Looks like that weird kid with the tiger plushie has been round here again."
+	desc = "Похоже, тот странный ребенок с плюшевым тигром снова был здесь."
 	icon = 'icons/obj/fluff.dmi'
 	icon_state = "snowlegion"
 	anchored = TRUE
@@ -194,7 +194,7 @@
 
 /obj/structure/fluff/big_chain
 	name = "giant chain"
-	desc = "A towering link of chains leading up to the ceiling."
+	desc = "Огромная цепь, уходящая к потолку."
 	icon = 'icons/effects/32x96.dmi'
 	icon_state = "chain"
 	layer = ABOVE_OBJ_LAYER
@@ -204,7 +204,7 @@
 
 /obj/structure/fluff/railing
 	name = "railing"
-	desc = "Basic railing meant to protect idiots like you from falling."
+	desc = "Простые перила, предназначенные для защиты таких идиотов, как ты, от падения."
 	icon = 'icons/obj/fluff.dmi'
 	icon_state = "railing"
 	density = TRUE
@@ -217,7 +217,7 @@
 
 /obj/structure/fluff/beach_towel
 	name = "beach towel"
-	desc = "A towel decorated in various beach-themed designs."
+	desc = "Полотенце, украшенное различными пляжными мотивами."
 	icon = 'icons/obj/fluff.dmi'
 	icon_state = "railing"
 	density = FALSE
@@ -226,7 +226,7 @@
 
 /obj/structure/fluff/beach_umbrella
 	name = "beach umbrella"
-	desc = "A fancy umbrella designed to keep the sun off beach-goers."
+	desc = "Необычный зонтик, предназначенный для защиты от солнца посетителей пляжа."
 	icon = 'icons/obj/fluff.dmi'
 	icon_state = "brella"
 	density = FALSE

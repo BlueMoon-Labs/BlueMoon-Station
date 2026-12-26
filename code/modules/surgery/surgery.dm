@@ -1,6 +1,6 @@
 /datum/surgery
 	var/name = "surgery"
-	var/desc = "surgery description"
+	var/desc = "описание операции"
 	var/status = 1
 	var/list/steps = list()									//Steps in a surgery
 	var/step_in_progress = 0								//Actively performing a Surgery
@@ -313,14 +313,14 @@
 
 /obj/item/disk/surgery
 	name = "Surgery Procedure Disk"
-	desc = "A disk that contains advanced surgery procedures, must be loaded into an Operating Console."
+	desc = "Диск с продвинутыми хирургическими процедурами. Необходимо загрузить в операционную консоль."
 	icon_state = "datadisk1"
 	custom_materials = list(/datum/material/iron=300, /datum/material/glass=100)
 	var/list/surgeries
 
 /obj/item/disk/surgery/debug
 	name = "Debug Surgery Disk"
-	desc = "A disk that contains all existing surgery procedures."
+	desc = "Диск, содержащий все существующие хирургические процедуры."
 	icon_state = "datadisk1"
 	custom_materials = list(/datum/material/iron=300, /datum/material/glass=100)
 

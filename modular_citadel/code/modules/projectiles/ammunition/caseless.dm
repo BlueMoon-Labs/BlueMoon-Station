@@ -1,6 +1,6 @@
 /obj/item/ammo_casing/caseless/foam_dart/tag
 	name = "lastag foam dart"
-	desc = "Foam darts fitted with special lights. Compatible with existing laser tag systems. Ages 8 and up."
+	desc = "Пенопластовые дротики оснащены специальными лампочками. Совместим с существующими лазертаг-системами. Возраст от 8 лет и старше."
 	color = "#FF00FF"
 	projectile_type = /obj/item/projectile/bullet/reusable/foam_dart/tag
 /obj/item/ammo_casing/caseless/foam_dart/tag/red

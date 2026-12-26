@@ -1,6 +1,6 @@
 /obj/item/lewd_spellbook
 	name = "Lewd Spellbook"
-	desc = "A book with knowledge of spells so lewd it could get you expelled from any wizard academy."
+	desc = "Книга с настолько непристойными знаниями о заклинаниях, что тебя могут исключить из любой академии волшебников."
 	icon = 'icons/obj/library.dmi'
 	icon_state ="book"
 	throw_speed = 2

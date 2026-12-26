@@ -3,11 +3,11 @@
 /obj/item/electronics/firealarm
 	name = "fire alarm electronics"
 	custom_price = PRICE_CHEAP
-	desc = "A fire alarm circuit. Can handle heat levels up to 40 degrees celsius."
+	desc = "Схема пожарной сигнализации. Выдерживает температуру до 40 градусов Цельсия."
 
 /obj/item/wallframe/firealarm
 	name = "fire alarm frame"
-	desc = "Used for building fire alarms."
+	desc = "Используется для построения пожарной сигнализации."
 	icon = 'icons/obj/monitors.dmi'
 	icon_state = "fire_bitem"
 	result_path = /obj/machinery/firealarm
@@ -508,7 +508,7 @@
 
 /obj/machinery/firealarm/partyalarm
 	name = "\improper PARTY BUTTON"
-	desc = "Cuban Pete is in the house!"
+	desc = "Кубинец Пит в доме!"
 	var/static/party_overlay
 
 /obj/machinery/firealarm/partyalarm/reset()

@@ -1,7 +1,7 @@
 //Bloodchiller - Chilling Green
 /obj/item/gun/magic/bloodchill
 	name = "blood chiller"
-	desc = "A horrifying weapon made of your own bone and blood vessels. It shoots slowing globules of your own blood. Ech."
+	desc = "Ужасающее оружие из ваших собственных костей и кровеносных сосудов. Стреляет замедляющими каплями вашей крови. Бр-р."
 	icon = 'icons/obj/slimecrossing.dmi'
 	icon_state = "bloodgun"
 	item_state = "bloodgun"

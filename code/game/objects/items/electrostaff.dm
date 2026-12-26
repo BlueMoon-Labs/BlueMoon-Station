@@ -6,7 +6,7 @@
 	lefthand_file = 'icons/mob/inhands/weapons/staves_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/staves_righthand.dmi'
 	name = "riot suppression electrostaff"
-	desc = "A large quarterstaff, with massive silver electrodes mounted at the end."
+	desc = "Большой посох с массивными серебряными электродами, установленными на конце."
 	w_class = WEIGHT_CLASS_HUGE
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_OCLOTHING
 	throwforce = 15			//if you are a madman and finish someone off with this, power to you.

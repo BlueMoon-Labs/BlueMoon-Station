@@ -120,20 +120,20 @@
 
 /obj/structure/reagent_dispensers/watertank
 	name = "water tank"
-	desc = "A water tank."
+	desc = "Резервуар для воды."
 	icon_state = "water"
 	openable = TRUE
 	climbable = TRUE
 
 /obj/structure/reagent_dispensers/watertank/high
 	name = "high-capacity water tank"
-	desc = "A highly pressurized water tank made to hold gargantuan amounts of water."
+	desc = "Резервуар для воды под высоким давлением, предназначенный для хранения гигантского количества воды."
 	icon_state = "water_high" //I was gonna clean my room...
 	tank_volume = 3000
 
 /obj/structure/reagent_dispensers/watertank/holy
 	name = "BIG HOLY FLASK"
-	desc = "A VERY large and VERY holy flask, pure holy waterness!"
+	desc = "ОЧЕНЬ большая и ОЧЕНЬ святая фляга. Святая вода в чистом виде!"
 	icon_state = "holyflask"
 	reagent_id = /datum/reagent/water/holywater
 	layer = ABOVE_ALL_MOB_LAYER // Big sprite
@@ -150,7 +150,7 @@
 
 /obj/structure/reagent_dispensers/foamtank
 	name = "firefighting foam tank"
-	desc = "A tank full of firefighting foam."
+	desc = "Бак, полный огнетушащей пены."
 	icon_state = "foam"
 	reagent_id = /datum/reagent/firefighting_foam
 	tank_volume = 500
@@ -159,7 +159,7 @@
 
 /obj/structure/reagent_dispensers/water_cooler
 	name = "liquid cooler"
-	desc = "A machine that dispenses liquid to drink."
+	desc = "Аппарат для разлива питьевой жидкости."
 	icon = 'icons/obj/vending.dmi'
 	icon_state = "water_cooler"
 	anchored = TRUE
@@ -191,7 +191,7 @@
 	name = "stationairy water tank"
 	anchored = TRUE
 	icon_state = "water_stationairy"
-	desc = "A stationairy, plumbed, water tank."
+	desc = "Стационарный резервуар для воды, подключённый к водопроводу."
 
 /obj/structure/reagent_dispensers/plumbed/wrench_act(mob/living/user, obj/item/I)
 	default_unfasten_wrench(user, I)
@@ -232,7 +232,7 @@
 
 /obj/structure/reagent_dispensers/fueltank
 	name = "fuel tank"
-	desc = "A tank full of industrial welding fuel. Do not consume."
+	desc = "Бак, полный промышленного сварочного топлива. Не употреблять внутрь."
 	icon_state = "fuel"
 	reagent_id = /datum/reagent/fuel
 	openable = TRUE
@@ -241,7 +241,7 @@
 
 /obj/structure/reagent_dispensers/fueltank/high
 	name = "high-capacity fuel tank"
-	desc = "A now illegal tank, full of highly pressurized industrial welding fuel. Do not consume or have a open flame close to this tank."
+	desc = "Ныне запрещённый бак с промышленным сварочным топливом под высоким давлением. Не употреблять внутрь и не подносить открытый огонь."
 	icon_state = "fuel_high"
 	tank_volume = 5000
 
@@ -325,7 +325,7 @@
 
 /obj/structure/reagent_dispensers/peppertank
 	name = "pepper spray refiller"
-	desc = "Contains condensed capsaicin for use in law \"enforcement.\""
+	desc = "Содержит концентрированный капсаицин для \"поддержания правопорядка\"."
 	icon_state = "pepper"
 	plane = ABOVE_WALL_PLANE
 	anchored = TRUE
@@ -335,7 +335,7 @@
 /obj/structure/reagent_dispensers/peppertank/Initialize(mapload)
 	. = ..()
 	if(prob(1))
-		desc = "IT'S PEPPER TIME, BITCH!"
+		desc = "ВРЕМЯ ПЕРЦА, СУКА!"
 
 /obj/structure/reagent_dispensers/peppertank/directional/north //Pixel offsets get overwritten on New()
 	dir = SOUTH
@@ -355,7 +355,7 @@
 
 /obj/structure/reagent_dispensers/virusfood
 	name = "virus food dispenser"
-	desc = "A dispenser of low-potency virus mutagenic."
+	desc = "Дозатор слабого мутагена для вирусов."
 	icon_state = "virus_food"
 	plane = ABOVE_WALL_PLANE
 	anchored = TRUE
@@ -364,7 +364,7 @@
 
 /obj/structure/reagent_dispensers/cooking_oil
 	name = "vat of cooking oil"
-	desc = "A huge metal vat with a tap on the front. Filled with cooking oil for use in frying food."
+	desc = "Огромный металлический чан с краном спереди. Заправлен растительным маслом для использования при жарке пищи."
 	icon_state = "vat"
 	anchored = TRUE
 	reagent_id = /datum/reagent/consumable/cooking_oil
@@ -372,7 +372,7 @@
 
 /obj/structure/reagent_dispensers/servingdish
 	name = "serving dish"
-	desc = "A dish full of food slop for your bowl."
+	desc = "Блюдо, полное пищевых помоев для вашей миски."
 	icon = 'icons/obj/kitchen.dmi'
 	icon_state = "serving"
 	anchored = TRUE
@@ -459,25 +459,25 @@
 
 /obj/structure/reagent_dispensers/keg
 	name = "keg"
-	desc = "A keg."
+	desc = "Бочонок."
 	icon_state = "keg"
 	openable = TRUE
 
 /obj/structure/reagent_dispensers/keg/mead
 	name = "keg of mead"
-	desc = "A keg of mead."
+	desc = "Бочонок медовухи."
 	icon_state = "orangekeg"
 	reagent_id = /datum/reagent/consumable/ethanol/mead
 
 /obj/structure/reagent_dispensers/keg/milk
 	name = "keg of milk"
-	desc = "A keg of pasteurised, homogenised, filtered and semi-skimmed space milk."
+	desc = "Бочонок пастеризованного, гомогенизированного, фильтрованного и полуобезжиренного космического молока."
 	icon_state = "whitekeg"
 	reagent_id = /datum/reagent/consumable/milk
 
 /obj/structure/reagent_dispensers/keg/gargle
 	name = "keg of pan galactic gargleblaster"
-	desc = "A keg of... wow that's a long name."
+	desc = "Бочонок... ого, какое длинное название."
 	icon_state = "bluekeg"
 	reagent_id = /datum/reagent/consumable/ethanol/gargle_blaster
 	tank_volume = 100
@@ -486,49 +486,49 @@
 
 /obj/structure/reagent_dispensers/keg/quintuple_sec
 	name = "keg of quintuple sec"
-	desc = "A keg of pure justice."
+	desc = "Бочонок чистого правосудия."
 	icon_state = "redkeg"
 	reagent_id = /datum/reagent/consumable/ethanol/quintuple_sec
 	tank_volume = 250
 
 /obj/structure/reagent_dispensers/keg/narsour
 	name = "keg of narsour"
-	desc = "A keg of eldritch terrors."
+	desc = "Бочонок потусторонних ужасов."
 	icon_state = "redkeg"
 	reagent_id = /datum/reagent/consumable/ethanol/narsour
 	tank_volume = 250
 
 /obj/structure/reagent_dispensers/keg/red_queen
 	name = "keg of red queen"
-	desc = "A strange keg, filled with a kind of tea."
+	desc = "Странный бочонок, наполненный каким-то чаем."
 	icon_state = "redkeg"
 	reagent_id = /datum/reagent/consumable/red_queen
 	tank_volume = 250
 
 /obj/structure/reagent_dispensers/keg/hearty_punch
 	name = "keg of hearty punch"
-	desc = "A keg that will get you right back on your feet."
+	desc = "Бочонок, который поставит вас на ноги."
 	icon_state = "redkeg"
 	reagent_id = /datum/reagent/consumable/ethanol/hearty_punch
 	tank_volume = 100 //this usually has a 15:1 ratio when being made, so we provide less of it
 
 /obj/structure/reagent_dispensers/keg/neurotoxin
 	name = "keg of neurotoxin"
-	desc = "A keg of the sickly substance known as 'neurotoxin'."
+	desc = "Бочонок ядовитого вещества, известного как «нейротоксин»."
 	icon_state = "bluekeg"
 	reagent_id = /datum/reagent/consumable/ethanol/neurotoxin
 	tank_volume = 100 //2.5x less than the other kegs because it's harder to get
 
 /obj/structure/reagent_dispensers/keg/catnip
 	name = "keg of catnip"
-	desc = "A keg full of hapiness for your cat or felinid."
+	desc = "Бочонок счастья для вашей кошки или фелинида."
 	icon_state = "greenkeg"
 	reagent_id = /datum/reagent/pax/catnip
 	tank_volume = 250
 
 /obj/structure/reagent_dispensers/spacecleanertank
 	name = "Space Cleaner Refiller"
-	desc = "Refills space cleaner bottles."
+	desc = "Заправляет бутылки с чистящим средством."
 	icon_state = "cleaner"
 	anchored = TRUE
 	density = FALSE

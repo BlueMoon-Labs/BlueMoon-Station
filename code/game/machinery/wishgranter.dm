@@ -1,6 +1,6 @@
 /obj/machinery/wish_granter
 	name = "wish granter"
-	desc = "You're not so sure about this, anymore..."
+	desc = "Ты уже не так уверен в этом..."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "syndbeacon"
 

@@ -129,7 +129,7 @@
 /client/proc/makepAI(turf/T in GLOB.mob_list)
 	set category = "Admin.Fun"
 	set name = "Make pAI"
-	set desc = "Specify a location to spawn a pAI device, then specify a key to play that pAI"
+	set desc = "Укажите место для создания устройства пИИ, затем имя игрока, который будет им управлять."
 
 	if(!check_rights(0))
 		return FALSE
@@ -301,7 +301,7 @@
 /client/proc/cmd_assume_direct_control(mob/M = null)
 	set category = "Admin.Game"
 	set name = "Assume direct control"
-	set desc = "Direct intervention"
+	set desc = "Прямое вмешательство"
 	if(!check_rights(0))
 		return
 	var/datum/admins/action_holder = holder
@@ -699,7 +699,7 @@
 
 	set category = "Debug.9) Debug Verbs"
 	set name = "Start Singularity"
-	set desc = "Sets up the singularity and all machines to get power flowing through the station"
+	set desc = "Настраивает сингулярность и все машины для подачи энергии через станцию."
 
 	if(tgui_alert(usr, "Это запустит двигатель. Используйте только для отладки! Продолжить?", null, list("Да", "Нет")) != "Да")
 		return
@@ -755,7 +755,7 @@
 /client/proc/cmd_debug_mob_lists()
 	set category = "Debug.2) Info"
 	set name = "Debug Mob Lists"
-	set desc = "For when you just gotta know"
+	set desc = "Когда тебе просто нужно знать"
 
 	switch(tgui_input_list(usr, "Какой список показать?", items = list("Players","Admins","Mobs","Living Mobs","Dead Mobs","Clients","Joined Clients"), localize = TRUE))
 		if("Players")
@@ -776,7 +776,7 @@
 /client/proc/cmd_display_del_log()
 	set category = "Debug.1) Logs"
 	set name = "Display del() Log"
-	set desc = "Display del's log of everything that's passed through it."
+	set desc = "Отобразить журнал del всего, что через него прошло."
 
 	var/list/dellog = list("<B>List of things that have gone through qdel this round</B><BR><BR><ol>")
 	sortTim(SSgarbage.items, cmp=GLOBAL_PROC_REF(cmp_qdel_item_time), associative = TRUE)
@@ -807,7 +807,7 @@
 /client/proc/cmd_display_gc_queue()
 	set category = "Debug.1) Logs"
 	set name = "Display GC Queue"
-	set desc = "Display current GC queue contents by type."
+	set desc = "Отображение текущего содержимого очереди GC по типу."
 
 	var/list/queue_names = list(
 		"Softcheck Queue (GC_QUEUE_SOFTCHECK, [GC_SOFTCHECK_TIMEOUT / 10]s)",
@@ -905,14 +905,14 @@
 /client/proc/cmd_display_overlay_log()
 	set category = "Debug.1) Logs"
 	set name = "Display overlay Log"
-	set desc = "Display SSoverlays log of everything that's passed through it."
+	set desc = "Отобразить журнал SSoverlays всего, что через него прошло."
 
 	render_stats(SSoverlays.stats, src)
 
 /client/proc/cmd_display_init_log()
 	set category = "Debug.1) Logs"
 	set name = "Display Initialize() Log"
-	set desc = "Displays a list of things that didn't handle Initialize() properly"
+	set desc = "Отображает список вещей, которые неправильно обработали Initialize()."
 
 	var/datum/browser/popup = new(usr, "initlog", "Initialize Log")
 	popup.set_content(replacetext(SSatoms.InitLog(), "\n", "<br>"))
@@ -921,7 +921,7 @@
 /client/proc/debug_huds(i = null)
 	set category = "Debug.4) VV"
 	set name = "Debug HUDs"
-	set desc = "Debug the data or antag HUDs"
+	set desc = "Отладка информационных HUD или HUD антагонистов"
 
 	if(!holder)
 		return
@@ -935,7 +935,7 @@
 /client/proc/jump_to_ruin()
 	set category = "Debug.8) Misc"
 	set name = "Jump to Ruin"
-	set desc = "Displays a list of all placed ruins to teleport to."
+	set desc = "Отображает список всех размещенных руин, к которым можно телепортироваться."
 	if(!holder)
 		return
 	var/list/names = list()
@@ -967,7 +967,7 @@
 /client/proc/place_ruin()
 	set category = "Debug.9) Debug Verbs"
 	set name = "Spawn Ruin"
-	set desc = "Attempt to randomly place a specific ruin."
+	set desc = "Попытайтесь случайным образом разместить определенные руины."
 	if (!holder)
 		return
 
@@ -1018,7 +1018,7 @@
 /client/proc/clear_dynamic_transit()
 	set category = "Debug.3) Fixing"
 	set name = "Clear Dynamic Turf Reservations"
-	set desc = "Deallocates all reserved space, restoring it to round start conditions."
+	set desc = "Освобождает все зарезервированное пространство, восстанавливая его до условий начала раунда."
 	if(!holder)
 		return
 	var/datum/admins/action_holder = holder
@@ -1033,7 +1033,7 @@
 /client/proc/toggle_medal_disable()
 	set category = "Debug.6) Tweak"
 	set name = "Toggle Medal Disable"
-	set desc = "Toggles the safety lock on trying to contact the medal hub."
+	set desc = "Включает или отключает блокировку обращений к серверу медалей."
 
 	if(!check_rights(R_DEBUG))
 		return
@@ -1061,7 +1061,7 @@
 /client/proc/view_gc_failures()
 	set category = "Debug.1) Logs"
 	set name = "View GC Failures"
-	set desc = "Open the GC Failure Viewer"
+	set desc = "Откройте средство просмотра ошибок GC."
 
 	if(!holder)
 		return
@@ -1071,7 +1071,7 @@
 /client/proc/pump_random_event()
 	set category = "Debug.5) Spawn"
 	set name = "Pump Random Event"
-	set desc = "Schedules the director to run an event/ruleset beat on its next fire. Some events may fire without notification."
+	set desc = "Планирует запуск этапа события или набора правил при следующем срабатывании подсистемы режиссёра. Некоторые события могут запускаться без уведомления."
 	if(!holder)
 		return
 
@@ -1084,7 +1084,7 @@
 /client/proc/start_line_profiling()
 	set category = "Profile"
 	set name = "Start Line Profiling"
-	set desc = "Starts tracking line by line profiling for code lines that support it"
+	set desc = "Начинает отслеживать построчное профилирование строк кода, которые его поддерживают."
 
 	LINE_PROFILE_START
 
@@ -1095,7 +1095,7 @@
 /client/proc/stop_line_profiling()
 	set category = "Profile"
 	set name = "Stops Line Profiling"
-	set desc = "Stops tracking line by line profiling for code lines that support it"
+	set desc = "Останавливает отслеживание построчного профилирования для строк кода, которые его поддерживают."
 
 	LINE_PROFILE_STOP
 
@@ -1106,7 +1106,7 @@
 /client/proc/show_line_profiling()
 	set category = "Profile"
 	set name = "Show Line Profiling"
-	set desc = "Shows tracked profiling info from code lines that support it"
+	set desc = "Показывает отслеживаемую информацию о профилировании из строк кода, которые ее поддерживают."
 
 	var/sort_list = list(
 		"Avg time"		=	GLOBAL_PROC_REF(cmp_profile_avg_time_dsc),
@@ -1122,7 +1122,7 @@
 /client/proc/reload_configuration()
 	set category = "Debug.3) Fixing"
 	set name = "Reload Configuration"
-	set desc = "Force config reload to world default"
+	set desc = "Принудительно перезагрузить конфигурацию, вернув настройки мира по умолчанию"
 	if(!check_rights(R_DEBUG))
 		return
 	var/datum/admins/action_holder = holder

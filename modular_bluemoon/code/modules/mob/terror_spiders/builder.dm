@@ -10,7 +10,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/builder
 	name = "Drone of Terror"
-	desc = "An ominous-looking spider, he appears to be heavy despite size."
+	desc = "Зловещего вида паук. Несмотря на размеры, кажется тяжёлым."
 	gender = MALE
 	ai_target_method = TS_DAMAGE_BRUTE
 	icon_state = "terror_drone"
@@ -66,7 +66,7 @@
 	max_integrity = 35
 	opacity = 1
 	name = "drone web"
-	desc = "Extremely thick web."
+	desc = "Очень толстая паутина."
 
 /obj/item/projectile/terrorspider/builder
 	name = "drone acid"

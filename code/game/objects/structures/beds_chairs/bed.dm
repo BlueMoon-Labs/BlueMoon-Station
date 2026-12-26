@@ -9,7 +9,7 @@
  */
 /obj/structure/bed
 	name = "bed"
-	desc = "This is used to lie in, sleep in or strap on."
+	desc = "Здесь можно лежать, спать или пристегнуться."
 	icon_state = "bed"
 	icon = 'icons/obj/objects.dmi'
 	anchored = TRUE
@@ -153,7 +153,7 @@
 
 /obj/item/roller
 	name = "Roller bed"
-	desc = "A collapsed roller bed that can be carried around."
+	desc = "Сложенная каталка, которую можно переносить."
 	icon = 'icons/obj/rollerbed.dmi'
 	icon_state = "folded"
 	w_class = WEIGHT_CLASS_NORMAL // No more excuses, stop getting blood everywhere
@@ -196,7 +196,7 @@
 
 /obj/item/roller/robo/New()
 	loaded = new /obj/structure/bed/roller(src)
-	desc = "A collapsed roller bed that can be ejected for emergency use. Must be collected or replaced after use."
+	desc = "Сложенная каталка, которую можно извлечь для экстренного использования. После использования её нужно забрать или заменить."
 	..()
 
 /obj/item/roller/robo/examine(mob/user)
@@ -218,29 +218,29 @@
 /obj/structure/bed/dogbed
 	name = "dog bed"
 	icon_state = "dogbed"
-	desc = "A comfy-looking dog bed. You can even strap your pet in, in case the gravity turns off."
+	desc = "Удобная лежанка для собаки. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится."
 	anchored = FALSE
 	buildstacktype = /obj/item/stack/sheet/mineral/wood
 	buildstackamount = 10
 	var/owned = FALSE
 
 /obj/structure/bed/dogbed/ian
-	desc = "Ian's bed! Looks comfy."
+	desc = "Кровать Йена! Выглядит удобно."
 	name = "Ian's bed"
 	anchored = TRUE
 
 /obj/structure/bed/dogbed/cayenne
-	desc = "Seems kind of... fishy."
+	desc = "Выглядит как-то... подозрительно."
 	name = "Cayenne's bed"
 	anchored = TRUE
 
 /obj/structure/bed/dogbed/renault
-	desc = "Renault's bed! Looks comfy. A foxy person needs a foxy pet."
+	desc = "Лежанка Рено! Выглядит уютно. Хитрому лису нужен такой же питомец."
 	name = "Renault's bed"
 	anchored = TRUE
 
 /obj/structure/bed/dogbed/runtime
-	desc = "A comfy-looking cat bed. You can even strap your pet in, in case the gravity turns off."
+	desc = "Удобная лежанка для кошки. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится."
 	name = "Runtime's bed"
 	anchored = TRUE
 
@@ -249,7 +249,7 @@
 		return FALSE //Failed
 	owned = TRUE
 	name = "[M]'s bed"
-	desc = "[M]'s bed! Looks comfy."
+	desc = "Кровать [M]! Выглядит удобно."
 	return TRUE //Let any callers know that this bed is ours now
 
 /obj/structure/bed/dogbed/buckle_mob(mob/living/M, force, check_loc)
@@ -266,13 +266,13 @@
 
 /obj/structure/bed/alien
 	name = "resting contraption"
-	desc = "This looks similar to contraptions from Earth. Could aliens be stealing our technology?"
+	desc = "Это похоже на изобретения с Земли. Неужели инопланетяне воруют наши технологии?"
 	icon_state = "abed"
 
 //Double Beds, for luxurious sleeping, i.e. the captain and maybe heads- Do use this for ERP
 /obj/structure/bed/double
 	name = "double bed"
-	desc = "A luxurious double bed, for those too important for small dreams."
+	desc = "Роскошная двуспальная кровать для тех, кто слишком важен для маленьких мечтаний."
 	icon_state = "bed_double"
 	buildstackamount = 4
 	max_buckled_mobs = 2

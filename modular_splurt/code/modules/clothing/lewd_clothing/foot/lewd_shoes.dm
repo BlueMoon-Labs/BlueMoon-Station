@@ -1,7 +1,7 @@
 //heels
 /obj/item/clothing/shoes/latexheels
 	name = "latex heels"
-	desc = "Your feet hurt just looking at them."
+	desc = "От одного взгляда на них начинают болеть ноги."
 	icon_state = "latexheels"
 	item_state = "latexheels"
 	icon = 'modular_splurt/icons/obj/clothing/lewd_clothes/foot/lewd_shoes.dmi'
@@ -38,7 +38,7 @@
 
 /obj/item/clothing/shoes/latex_socks
 	name = "latex socks"
-	desc = "A pair of shiny, form fitting socks made out of a durable material."
+	desc = "Пара блестящих облегающих носков из прочного материала."
 	icon_state = "latexsocks"
 	item_state = "latexsocks"
 	icon = 'modular_splurt/icons/obj/clothing/lewd_clothes/foot/lewd_shoes.dmi'
@@ -64,7 +64,7 @@
 
 /obj/item/clothing/shoes/dominaheels //added for Kubic request
 	name = "dominant heels"
-	desc = "A pair of aesthetically pleasing heels."
+	desc = "Пара эстетически приятных каблуков."
 	icon_state = "dominaheels"
 	item_state = "dominaheels"
 	icon = 'modular_splurt/icons/obj/clothing/lewd_clothes/foot/lewd_shoes.dmi'

@@ -1,6 +1,6 @@
 /obj/item/clothing/under/costume/loincloth
 	name = "loincloth"
-	desc = "A simple leather covering. It's better than wearing nothing at least."
+	desc = "Простая кожаная набедренная повязка. По крайней мере, лучше, чем ничего."
 	icon = 'modular_sand/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_sand/icons/mob/clothing/uniform.dmi'
 	anthro_mob_worn_overlay = 'modular_sand/icons/mob/clothing/uniform_digi.dmi'
@@ -12,15 +12,15 @@
 
 /obj/item/clothing/under/costume/loincloth/sensor
 	name = "loincloth"
-	desc = "A synthetic leather covering. It's better than wearing nothing at least."
+	desc = "Набедренная повязка из синтетической кожи. По крайней мере, лучше, чем ничего."
 	has_sensor = HAS_SENSORS
 
 /obj/item/clothing/under/costume/loincloth/cloth
 	name = "loincloth"
-	desc = "A simple cloth covering. It's better than wearing nothing at least."
+	desc = "Простая тканевая набедренная повязка. По крайней мере, лучше, чем ничего."
 	icon_state = "loincloth_cloth"
 
 /obj/item/clothing/under/costume/loincloth/cloth/sensor
 	name = "loincloth"
-	desc = "A synthetic cloth covering. It's better than wearing nothing at least."
+	desc = "Набедренная повязка из синтетической ткани. По крайней мере, лучше, чем ничего."
 	has_sensor = HAS_SENSORS

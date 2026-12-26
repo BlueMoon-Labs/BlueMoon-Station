@@ -9,7 +9,7 @@
   *
   */
 /obj/item/clothing/gloves/space_ninja
-	desc = "These nano-enhanced gloves insulate from electricity and provide fire resistance."
+	desc = "Эти наноперчатки изолируют от электричества и обеспечивают огнестойкость."
 	name = "ninja gloves"
 	icon_state = "s-ninja"
 	item_state = "s-ninja"

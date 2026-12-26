@@ -1,6 +1,6 @@
 /obj/item/hierophant_club/coolbird
 	icon = 'modular_splurt/icons/obj/hierobird/hierophant_bird_club.dmi'
-	desc = "The strange technology of this large club allows various nigh-magical feats. Smells of Bymoridth; comes from a cool bird."
+	desc = "Странная технология этой большой дубинки позволяет совершать почти магические трюки. Пахнет Байморидтом; досталась от крутой птицы."
 	lefthand_file = 'modular_splurt/icons/obj/hierobird/hierophant_bird_club_inhand_left.dmi'
 	righthand_file = 'modular_splurt/icons/obj/hierobird/hierophant_bird_club_inhand_right.dmi'
 
@@ -16,7 +16,7 @@
 /mob/living/simple_animal/hostile/megafauna/hierophant/coolbird
 	icon = 'modular_splurt/icons/mob/lavaland/hierophant.dmi'
 	name = "Hierophant"
-	desc = "A penguin-like entity, he's holding what appears to be a scepter of some sort..."
+	desc = "Существо, похожее на пингвина, держит в руках что-то вроде скипетра..."
 
 /obj/item/hierophant_club/coolbird/ui_action_click(mob/user, action)
 	..()

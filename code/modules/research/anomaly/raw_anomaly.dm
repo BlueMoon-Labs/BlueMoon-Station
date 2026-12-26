@@ -8,7 +8,7 @@
   */
 /obj/item/raw_anomaly_core
 	name = "raw anomaly core"
-	desc = "You shouldn't be seeing this. Someone screwed up."
+	desc = "Вы не должны этого видеть. Кто-то облажался."
 	icon = 'icons/obj/assemblies/new_assemblies.dmi'
 	icon_state = "broken_state"
 
@@ -17,37 +17,37 @@
 
 /obj/item/raw_anomaly_core/bluespace
 	name = "raw bluespace core"
-	desc = "The raw core of a bluespace anomaly, glowing and full of potential."
+	desc = "Необработанное ядро блюспейс-аномалии, светящееся и полное потенциала."
 	anomaly_type = /obj/item/assembly/signaler/anomaly/bluespace
 	icon_state = "rawcore_bluespace"
 
 /obj/item/raw_anomaly_core/vortex
 	name = "raw vortex core"
-	desc = "The raw core of a vortex anomaly. Feels heavy to the touch."
+	desc = "Необработанное ядро вихревой аномалии. В руках кажется тяжёлым."
 	anomaly_type = /obj/item/assembly/signaler/anomaly/vortex
 	icon_state = "rawcore_vortex"
 
 /obj/item/raw_anomaly_core/grav
 	name = "raw gravity core"
-	desc = "The raw core of a gravity anomaly. The air seems attracted to it."
+	desc = "Необработанное ядро гравитационной аномалии. Воздух, кажется, притягивается к нему."
 	anomaly_type = /obj/item/assembly/signaler/anomaly/grav
 	icon_state = "rawcore_grav"
 
 /obj/item/raw_anomaly_core/pyro
-	desc = "The raw core of a pyro anomaly. It is warm to the touch."
+	desc = "Необработанное ядро пироаномалии. Тёплое на ощупь."
 	name = "raw pyro core"
 	anomaly_type = /obj/item/assembly/signaler/anomaly/pyro
 	icon_state = "rawcore_pyro"
 
 /obj/item/raw_anomaly_core/flux
 	name = "raw flux core"
-	desc = "The raw core of a flux anomaly, faintly crackling with energy."
+	desc = "Необработанное ядро потоковой аномалии, слабо потрескивающее от энергии."
 	anomaly_type = /obj/item/assembly/signaler/anomaly/flux
 	icon_state = "rawcore_flux"
 
 /obj/item/raw_anomaly_core/random
 	name = "random raw core"
-	desc = "You should not see this!"
+	desc = "Вы не должны этого видеть!"
 	icon_state = "rawcore_bluespace"
 
 /obj/item/raw_anomaly_core/random/Initialize(mapload)

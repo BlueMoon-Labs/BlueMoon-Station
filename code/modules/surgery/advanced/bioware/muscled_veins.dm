@@ -31,7 +31,7 @@
 
 /datum/bioware/muscled_veins
 	name = "Threaded Veins"
-	desc = "The circulatory system is woven into a mesh, severely reducing the amount of blood lost from wounds."
+	desc = "Кровеносная система сплетена в сетку, что значительно снижает количество крови, теряемой при ранах."
 	mod_type = BIOWARE_CIRCULATION
 
 /datum/bioware/muscled_veins/on_gain()

@@ -317,7 +317,7 @@
 
 /obj/item/cartridge/hotelstaff
 	name = "\improper Twin Nexus cartridge"
-	desc = "The customer is always right! Except for when they're not."
+	desc = "Клиент всегда прав! За исключением тех случаев, когда это не так."
 	icon_state = "cart-bar"
 	access = CART_MANIFEST
 

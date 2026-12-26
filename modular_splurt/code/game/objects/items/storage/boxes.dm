@@ -1,7 +1,7 @@
 /obj/item/storage/box/medipens/lewd
 	name = "Lewd medipen box"
 	icon = 'modular_splurt/icons/obj/storage.dmi'
-	desc = "A box full of medipens meant to cause interesting effects on people. None of them with a close to medical application."
+	desc = "Коробка медипенов, оказывающих на людей интересные эффекты. Ни один из них даже отдалённо не предназначен для медицинского применения."
 	illustration = "syringe_lewd"
 
 /obj/item/storage/box/medipens/lewd/PopulateContents()
@@ -18,7 +18,7 @@
 // Kinkmate listing for the rapid disrobe implant
 /obj/item/storage/box/implant_disrobe
 	name = "rapid disrobe implant box"
-	desc = "Comes with an implanter and an implant case for quick application!"
+	desc = "В комплект поставки входит имплантатор и футляр для имплантатов для быстрого применения!"
 	icon = 'modular_sand/icons/obj/fleshlight.dmi'
 	icon_state = "box"
 	illustration = null
@@ -35,7 +35,7 @@
 // Shipment box for Plushmium
 /obj/item/storage/box/shipment_plushmium
 	name = "plushmium backer rewards box"
-	desc = "Comes with a spray bottle quick application!"
+	desc = "В комплект входит распылитель для быстрого нанесения!"
 	icon = 'modular_sand/icons/obj/fleshlight.dmi'
 	icon_state = "box"
 	illustration = null
@@ -57,7 +57,7 @@
 // Kinkmate listing for condom box
 /obj/item/storage/box/bulk_condoms
 	name = "surplus condom box"
-	desc = "A large collection of condoms, suitable for the safest of sluts!"
+	desc = "Большая коллекция презервативов, подходящих для самых осторожных шлюх!"
 	icon = 'modular_sand/icons/obj/fleshlight.dmi'
 	icon_state = "box"
 	custom_price = PRICE_BELOW_NORMAL // 20% discount from buying individually

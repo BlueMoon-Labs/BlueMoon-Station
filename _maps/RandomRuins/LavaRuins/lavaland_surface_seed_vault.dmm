@@ -302,7 +302,7 @@
 "aZ" = (
 /obj/item/disk/design_disk/plant_disk,
 /obj/machinery/autolathe/hacked{
-	desc = "This autolathe seems to have its safety light off."
+	desc = "Похоже, у этого автолата выключен индикатор безопасности."
 	},
 /turf/open/floor/plasteel/freezer,
 /area/ruin/lavaland/powered/seedvault)

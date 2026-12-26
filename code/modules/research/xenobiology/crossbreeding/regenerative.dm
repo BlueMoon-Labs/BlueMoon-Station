@@ -5,7 +5,7 @@ Regenerative extracts:
 */
 /obj/item/slimecross/regenerative
 	name = "regenerative extract"
-	desc = "It's filled with a milky substance, and pulses like a heartbeat."
+	desc = "Он наполнен молочно-белым веществом и пульсирует, словно бьющееся сердце."
 	effect = "regenerative"
 	icon_state = "regenerative"
 
@@ -115,7 +115,7 @@ Regenerative extracts:
 	target.visible_message("<span class='warning'>The milky goo hardens and reshapes itself, encasing [target]!</span>")
 	var/obj/structure/closet/C = new /obj/structure/closet(target.loc)
 	C.name = "slimy closet"
-	C.desc = "Looking closer, it seems to be made of a sort of solid, opaque, metal-like goo."
+	C.desc = "Если присмотреться, кажется, что он сделан из какой-то твердой, непрозрачной, похожей на металл слизи."
 	target.forceMove(C)
 
 /obj/item/slimecross/regenerative/yellow

@@ -1,6 +1,6 @@
 /obj/item/clothing/accessory/ring
 	name = "gold ring"
-	desc = "A tiny gold ring, sized to wrap around a finger."
+	desc = "Крошечное золотое кольцо размером с палец."
 	gender = NEUTER
 	w_class = WEIGHT_CLASS_TINY
 	slot_flags = ITEM_SLOT_ACCESSORY | ITEM_SLOT_GLOVES
@@ -30,19 +30,19 @@
 
 /obj/item/clothing/accessory/ring/diamond
 	name = "diamond ring"
-	desc = "An expensive ring, studded with a diamond. Cultures have used these rings in courtship for a millenia."
+	desc = "Дорогое кольцо, инкрустированное бриллиантом. Культуры использовали эти кольца во время ухаживания на протяжении тысячелетий."
 	icon_state = "ringdiamond"
 	item_state = "dring"
 
 /obj/item/clothing/accessory/ring/silver
 	name = "silver ring"
-	desc = "A tiny silver ring, sized to wrap around a finger."
+	desc = "Крошечное серебряное кольцо, размером с палец."
 	icon_state = "ringsilver"
 	item_state = "sring"
 
 /obj/item/clothing/accessory/ring/custom
 	name = "ring"
-	desc = "A ring."
+	desc = "Кольцо."
 	icon_state = "ringsilver"
 	item_state = "sring"
 	obj_flags = UNIQUE_RENAME

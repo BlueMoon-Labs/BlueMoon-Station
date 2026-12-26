@@ -1,7 +1,7 @@
 // Оружие Отряда Кроликов
 /obj/item/gun/energy/e_gun/rabbit
 	name = "R-Corporation R-3000 'Mark 2'"
-	desc = "An energy gun produced specifically to suppress threats within Lobotomy Corporation, it has four firing modes to switch between."
+	desc = "Энергетическая пушка, созданная специально для подавления угроз внутри корпорации Lobotomy, имеет четыре режима стрельбы, между которыми можно переключаться."
 	icon = 'modular_bluemoon/icons/obj/guns/energy.dmi'
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/guns_lefthand.dmi'
 	righthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/guns_righthand.dmi'
@@ -17,7 +17,7 @@
 
 /obj/item/gun/energy/e_gun/rabbit/captain
 	name = "R-Corporation R-4000 'Mark 3'"
-	desc = "An energy gun produced especially for the rabbit captain. This weapon can be fired with one hand."
+	desc = "Энергетическое оружие, созданное специально для капитана Отряда Кроликов. Позволяет стрелять одной рукой."
 	color = COLOR_SILVER
 	weapon_weight = WEAPON_LIGHT
 	pin = /obj/item/firing_pin
@@ -31,7 +31,7 @@
 // Тут я решил переделать чутка ибо дохуя имба когда тебя с нескольких выстрелов ломают пополам
 /obj/item/gun/energy/taser/legax
 	name = "Legax Gravpulser"
-	desc = "An experimental handcannon with a catch."
+	desc = "Экспериментальная ручная пушка с подвохом."
 	icon = 'modular_bluemoon/icons/obj/guns/energy.dmi'
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/guns_lefthand.dmi'
 	righthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/guns_righthand.dmi'

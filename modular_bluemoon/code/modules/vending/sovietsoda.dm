@@ -1,6 +1,6 @@
 /obj/machinery/vending/sovietsoda
 	name = "\improper BODA"
-	desc = "Old sweet water vending machine."
+	desc = "Старый автомат по продаже сладкой воды."
 	icon_state = "sovietsoda"
 	//panel_type = "panel8"
 	light_mask = "soviet-light-mask"

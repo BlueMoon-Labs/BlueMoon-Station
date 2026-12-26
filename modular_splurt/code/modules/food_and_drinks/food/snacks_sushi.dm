@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/food/snacks/vegetariansushiroll
 	name = "vegetarian sushi roll"
-	desc = "A roll of simple vegetarian sushi with rice, carrots, and potatoes. Sliceable into pieces!"
+	desc = "Ролл из простых вегетарианских суши с рисом, морковью и картофелем. Разрезается на кусочки!"
 	icon = 'modular_splurt/icons/obj/food/sushi.dmi'
 	icon_state = "vegetariansushiroll"
 	list_reagents = list(
@@ -13,7 +13,7 @@
 
 /obj/item/reagent_containers/food/snacks/spicyfiletsushiroll
 	name = "spicy filet sushi roll"
-	desc = "A roll of tasty, spicy sushi made with fish and vegetables. Sliceable into pieces!"
+	desc = "Ролл вкусных, пикантных суши с рыбой и овощами. Разрезается на кусочки!"
 	icon = 'modular_splurt/icons/obj/food/sushi.dmi'
 	icon_state = "spicyfiletroll"
 	list_reagents = list(
@@ -27,7 +27,7 @@
 
 /obj/item/reagent_containers/food/snacks/meat_poke
 	name = "meat poke"
-	desc = "Simple poke, rice on the bottom, vegetables and meat on top. Should be mixed before eating."
+	desc = "Простое поке: рис снизу, овощи и мясо сверху. Перед едой следует перемешать."
 	icon = 'modular_splurt/icons/obj/food/soupsalad.dmi'
 	icon_state = "pokemeat"
 	list_reagents = list(
@@ -41,7 +41,7 @@
 
 /obj/item/reagent_containers/food/snacks/fish_poke
 	name = "fish poke"
-	desc = "Simple poke, rice on the bottom, vegetables and fish on top. Should be mixed before eating."
+	desc = "Простое поке: рис снизу, овощи и рыба сверху. Перед едой следует перемешать."
 	icon = 'modular_splurt/icons/obj/food/soupsalad.dmi'
 	icon_state = "pokefish"
 	list_reagents = list(
@@ -55,7 +55,7 @@
 
 /obj/item/reagent_containers/food/snacks/sushi_feline
 	name = "neko roll"
-	desc = "A cute sushi roll in the shape of a cat face. Almost too adorable to eat."
+	desc = "Милый суши-ролл в форме кошачьей мордочки. Такой очаровательный, что даже жалко есть."
 	icon = 'modular_splurt/icons/obj/food/sushi.dmi'
 	icon_state = "nekoroll"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 2)
@@ -69,7 +69,7 @@
 
 /obj/item/reagent_containers/food/snacks/sushi_feline/nekobara
 	name = "nekobara roll"
-	desc = "A fistful of rice with a crude cat face on it. It's got a fishy scent, too."
+	desc = "Горсть риса с неумело изображённой кошачьей мордочкой. Ещё и пахнет рыбой."
 	icon_state = "bignekoroll"
 	list_reagents = list(
 		/datum/reagent/consumable/nutriment = 5,

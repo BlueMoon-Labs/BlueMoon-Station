@@ -18,7 +18,7 @@
 
 /mob/living/simple_animal/hostile/asteroid/elite/herald
 	name = "herald"
-	desc = "A monstrous beast which fires deadly projectiles at threats and prey."
+	desc = "Чудовищный зверь, стреляющий смертоносными снарядами в угрозы и добычу."
 	icon_state = "herald"
 	icon_living = "herald"
 	icon_aggro = "herald"
@@ -193,7 +193,7 @@
 
 /mob/living/simple_animal/hostile/asteroid/elite/herald/mirror
 	name = "herald's mirror"
-	desc = "This fiendish work of magic copies the herald's attacks.  Seems logical to smash it."
+	desc = "Это дьявольское волшебство копирует атаки герольда.  Кажется логичным его разбить."
 	health = 60
 	maxHealth = 60
 	icon_state = "herald_mirror"
@@ -248,7 +248,7 @@
 
 /obj/item/clothing/neck/cloak/herald_cloak
 	name = "cloak of the prophet"
-	desc = "A cloak which protects you from the heresy of the world."
+	desc = "Плащ, защищающий вас от ереси мира."
 	icon = 'icons/obj/lavaland/elite_trophies.dmi'
 	icon_state = "herald_cloak"
 	body_parts_covered = CHEST|GROIN|ARMS

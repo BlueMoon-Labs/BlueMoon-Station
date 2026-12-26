@@ -79,7 +79,7 @@ GLOBAL_LIST_EMPTY(menulist)
 
 /datum/verbs/menu/Icon/Size/verb/iconstretchtofit()
 	set name = "@.winset \"mapwindow.map.icon-size=0\""
-	set desc = "&Auto (stretch-to-fit)"
+	set desc = "&Авто (растягивается по размеру)"
 
 /datum/verbs/menu/Icon/Size/verb/icon96()
 	set name = "@.winset \"mapwindow.map.icon-size=96\""
@@ -105,12 +105,12 @@ GLOBAL_LIST_EMPTY(menulist)
 
 /datum/verbs/menu/Icon/Scaling/verb/NN()
 	set name = "@.winset \"mapwindow.map.zoom-mode=distort\""
-	set desc = "Nearest Neighbor"
+	set desc = "Ближайший сосед"
 
 /datum/verbs/menu/Icon/Scaling/verb/PS()
 	set name = "@.winset \"mapwindow.map.zoom-mode=normal\""
-	set desc = "Point Sampling"
+	set desc = "Точечная выборка"
 
 /datum/verbs/menu/Icon/Scaling/verb/BL()
 	set name = "@.winset \"mapwindow.map.zoom-mode=blur\""
-	set desc = "Bilinear"
+	set desc = "Билинейный"

@@ -40,7 +40,7 @@
 
 /obj/vehicle/sealed/vectorcraft/rideable/wheelchair
 	name = "Hoverchair"
-	desc = "A chair with big hoverpads. It looks like you can move in this on your own."
+	desc = "Кресло с большими антигравитационными опорами. Похоже, в нём можно передвигаться самостоятельно."
 	icon = 'icons/obj/vehicles.dmi'
 	icon_state = "wheelchair"
 	layer = OBJ_LAYER

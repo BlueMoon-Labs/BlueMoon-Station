@@ -3,7 +3,7 @@
 
 /obj/item/reagent_containers/food/snacks/chocolateegg
 	name = "chocolate egg"
-	desc = "Such, sweet, fattening food."
+	desc = "Такая сладкая еда, от которой толстеют."
 	icon_state = "chocolateegg"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/sugar = 2, /datum/reagent/consumable/coco = 2)
@@ -13,7 +13,7 @@
 
 /obj/item/reagent_containers/food/snacks/egg
 	name = "egg"
-	desc = "An egg!"
+	desc = "Яйцо!"
 	icon_state = "egg"
 	list_reagents = list(/datum/reagent/consumable/eggyolk = 5, /datum/reagent/consumable/eggwhite = 10)
 	cooked_type = /obj/item/reagent_containers/food/snacks/boiledegg
@@ -23,7 +23,7 @@
 	grind_results = list()
 
 /obj/item/reagent_containers/food/snacks/egg/gland
-	desc = "An egg! It looks weird..."
+	desc = "Яйцо! Это выглядит странно..."
 
 /obj/item/reagent_containers/food/snacks/egg/gland/Initialize(mapload)
 	. = ..()
@@ -79,7 +79,7 @@
 
 /obj/item/reagent_containers/food/snacks/friedegg
 	name = "fried egg"
-	desc = "A fried egg, with a touch of salt and pepper."
+	desc = "Жареное яйцо с добавлением соли и перца."
 	icon_state = "friedegg"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
 	bitesize = 1
@@ -90,7 +90,7 @@
 
 /obj/item/reagent_containers/food/snacks/baconegg
 	name = "bacon and eggs"
-	desc = "A fried egg with a side of bacon. Delicious!"
+	desc = "Жареное яйцо с беконом. Вкусно!"
 	icon_state = "baconegg"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
 	bitesize = 3
@@ -100,7 +100,7 @@
 
 /obj/item/reagent_containers/food/snacks/boiledegg
 	name = "boiled egg"
-	desc = "A hard boiled egg."
+	desc = "Яйцо, сваренное вкрутую."
 	icon_state = "egg"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
 	filling_color = "#FFFFF0"
@@ -110,7 +110,7 @@
 
 /obj/item/reagent_containers/food/snacks/omelette	//FUCK THIS
 	name = "omelette du fromage"
-	desc = "That's all you can say!"
+	desc = "Это все, что вы можете сказать!"
 	icon_state = "omelette"
 	trash = /obj/item/trash/plate
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 2)
@@ -140,7 +140,7 @@
 
 /obj/item/reagent_containers/food/snacks/benedict
 	name = "eggs benedict"
-	desc = "There is only one egg on this, how rude."
+	desc = "Здесь только одно яйцо, как грубо."
 	icon_state = "benedict"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 4)
 	w_class = WEIGHT_CLASS_NORMAL
@@ -151,7 +151,7 @@
 
 /obj/item/reagent_containers/food/snacks/scotchegg
 	name = "scotch egg"
-	desc = "A boiled egg wrapped in a delicious, seasoned meatball."
+	desc = "Варёное яйцо внутри вкусной фрикадельки с приправами."
 	icon_state = "scotchegg"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/nutriment/vitamin = 2)
 	bitesize = 3

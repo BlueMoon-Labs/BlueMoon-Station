@@ -574,7 +574,7 @@
 /area/awaymission/spacebattle/cruiser)
 "cv" = (
 /obj/machinery/power/smes/magical{
-	desc = "A high-capacity superconducting magnetic energy storage (SMES) unit.";
+	desc = "Сверхпроводящий магнитный накопитель энергии (СМЕС) большой емкости.";
 	name = "power storage unit"
 	},
 /turf/open/floor/plasteel,
@@ -1574,7 +1574,7 @@
 	dir = 8
 	},
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer"
 	},
@@ -4180,7 +4180,7 @@
 /area/awaymission/spacebattle/cruiser)
 "rz" = (
 /obj/structure/chair/comfy/shuttle{
-	desc = "A comfortable looking seat that's clearly an upgrade for a Captain.";
+	desc = "Удобное на вид сиденье, которое явно является улучшением для капитана.";
 	dir = 4;
 	name = "Captain's Chair"
 	},
@@ -5433,7 +5433,7 @@
 /area/awaymission/spacebattle/cruiser)
 "AM" = (
 /obj/machinery/computer{
-	desc = "A computer long since rendered non-functional due to lack of maintenance. Spitting out error messages.";
+	desc = "Компьютер, давно вышедший из строя из-за отсутствия обслуживания. Выводит сообщения об ошибках.";
 	dir = 8;
 	name = "Broken Computer"
 	},
@@ -6613,7 +6613,7 @@
 /area/awaymission/spacebattle/cruiser)
 "JN" = (
 /obj/machinery/button/door/directional/east{
-	desc = "To keep the void away.";
+	desc = "Чтобы не подпускать пустоту.";
 	id = "ds2bridge";
 	name = "Bridge Blast Door Control";
 	req_access_txt = "150";
@@ -8453,7 +8453,7 @@
 "Xd" = (
 /obj/effect/decal/cleanable/blood,
 /obj/structure/chair/comfy/shuttle{
-	desc = "A comfortable looking seat that's clearly an upgrade for a Captain.";
+	desc = "Удобное на вид сиденье, которое явно является улучшением для капитана.";
 	dir = 4;
 	name = "Captain's Chair"
 	},
@@ -8699,19 +8699,19 @@
 /area/awaymission/spacebattle/syndicate3)
 "Zb" = (
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/tank/internals/emergency_oxygen{

@@ -305,7 +305,7 @@ GLOBAL_VAR_INIT(weapon_permits_issued, 0)
 
 /obj/item/clothing/accessory/permit/special/chaplain
 	name = "Chaplain's weapons permit"
-	desc = "Caedite eos. Novit enim Dominus qui sunt eius."
+	desc = "Убейте их всех. Господь узнает своих."
 	permitted_weapons = "Нулевой жезл и его вариации"
 	notes = "Священнику разрешно носить и использовать его священное оружие, сиречь вариации нулевого жезла, если это не противоречит космическому закону."
 

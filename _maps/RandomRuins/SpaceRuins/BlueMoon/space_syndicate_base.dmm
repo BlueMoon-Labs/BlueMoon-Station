@@ -139,7 +139,7 @@
 	},
 /obj/structure/table/reinforced,
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/machinery/light/dim/directional/south,
@@ -368,7 +368,7 @@
 	dir = 1
 	},
 /obj/machinery/button/door{
-	desc = "To keep your valuable gear away from prying eyes.";
+	desc = "Чтобы ценное снаряжение было скрыто от посторонних глаз.";
 	id = "ds2armory";
 	name = "Armory Access";
 	pixel_x = 32;
@@ -455,7 +455,7 @@
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/security/prison)
 "by" = (
 /obj/machinery/vending/security{
-	desc = "An Security peacekeeper equipment vendor. Makes you wonder why there's no Gorlex Equipment Vendor yet.";
+	desc = "Торговый автомат с экипировкой службы безопасности для миротворцев. Интересно, почему до сих пор нет торгового автомата с экипировкой Gorlex.";
 	name = "\improper Stolen Security Equipment Vendor"
 	},
 /turf/open/floor/mineral/plastitanium,
@@ -687,7 +687,7 @@
 /obj/machinery/light/dim/directional/east,
 /obj/effect/turf_decal/siding/wideplating_new/dark/corner,
 /obj/machinery/button/door/directional/east{
-	desc = "To keep your hangar away from prying eyes.";
+	desc = "Чтобы ваш ангар был подальше от посторонних глаз.";
 	id = "void-be-gone";
 	name = "Hangar Blast Door Control";
 	req_access_txt = "150"
@@ -1007,7 +1007,7 @@
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/bridge)
 "dF" = (
 /obj/machinery/button/door/directional/north{
-	desc = "Keep out the riff-raff.";
+	desc = "Чтобы не пускать сброд.";
 	id = "sadmiral";
 	name = "Admiral's room bolt";
 	normaldoorcontrol = 1;
@@ -1190,7 +1190,7 @@
 	dir = 6
 	},
 /obj/machinery/button/door/directional/south{
-	desc = "Keep out the Blazing heat.";
+	desc = "Не пропускает палящий жар внутрь.";
 	id = "DS2incineratorHatch";
 	name = "Incinerator Hatch Bolt";
 	normaldoorcontrol = 1;
@@ -1518,7 +1518,7 @@
 	},
 /obj/structure/sign/flag/syndicate/directional/north,
 /obj/structure/showcase/cyborg{
-	desc = "A stand with the empty body of a Cybersun cyborg bolted to it.";
+	desc = "Стенд с прикрепленным к нему пустым телом киборга Cybersun.";
 	dir = 8;
 	icon = 'icons/mob/robots.dmi';
 	icon_state = "synd_sec";
@@ -2511,7 +2511,7 @@
 "jp" = (
 /obj/machinery/light/dim/directional/north,
 /obj/machinery/computer{
-	desc = "A console meant to allow modifications to IDs. There's a chameleon ID stuck inside and no one has been able to pull it out...";
+	desc = "Консоль для изменения удостоверений личности. Внутри застряло хамелеоновое удостоверение, и вытащить его до сих пор никто не смог...";
 	icon_keyboard = "syndie_key";
 	icon_screen = "explosive";
 	name = "syndicate access change console"
@@ -2561,7 +2561,7 @@
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/service/dorms)
 "jB" = (
 /obj/machinery/button/door{
-	desc = "Keep out the paperwork.";
+	desc = "Не пропускает бумажную работу внутрь.";
 	id = "ds2admiral";
 	name = "Shutters control";
 	pixel_x = 32;
@@ -2785,7 +2785,7 @@
 	has_sensor = 0
 	},
 /obj/item/clothing/under/syndicate/maid_revealing{
-	desc = "A 'tactical' skirtleneck fashioned to the likeness of a maid outfit. Why the Syndicate has these, you'll never know. This one looks like it was used by some male Admiral due to slightly torn thighs and strong masculine scent."
+	desc = "«Тактическая» водолазка с юбкой, стилизованная под наряд горничной. Зачем Синдикату такое, вы никогда не узнаете. Слегка порванная на бёдрах ткань и сильный мужской запах наводят на мысль, что этот наряд носил какой-то адмирал-мужчина."
 	},
 /turf/open/floor/carpet/blackred,
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/service/dorms)
@@ -2829,7 +2829,7 @@
 	dir = 1
 	},
 /obj/machinery/vending/medical/syndicate_access/cybersun{
-	desc = "An advanced vendor that dispenses medical drugs, both recreational and medicinal. It's said to have been salvaged from an old decomissioned Cybersun Cruiser.";
+	desc = "Продвинутый торговый автомат, выдающий медицинские препараты — как рекреационные, так и лечебные. Говорят, его сняли со старого списанного крейсера Cybersun.";
 	name = "\improper SyndiMed ++"
 	},
 /turf/open/floor/plasteel/white/smooth/diagonal,
@@ -3420,7 +3420,7 @@
 /obj/machinery/light/dim/directional/south,
 /obj/structure/table,
 /obj/item/radio{
-	desc = "An old handheld radio. You could use it, if you really wanted to.";
+	desc = "Старое портативное радио. Вы могли бы использовать его, если бы действительно захотели.";
 	icon_state = "radio";
 	name = "old radio";
 	pixel_y = 5
@@ -3655,18 +3655,18 @@
 /obj/item/clothing/under/rank/security/officer/util/syndicate,
 /obj/item/clothing/head/beret/sec/navywarden/syndicate,
 /obj/item/clothing/suit/armor/hos/trenchcoat{
-	desc = "A trenchcoat enhanced with a special lightweight kevlar. It has little Syndicate logos sewn onto the shoulder badges with the letters 'MAA' just under it.";
+	desc = "Тренчкот, усиленный специальным лёгким кевларом. На наплечных нашивках вышиты небольшие логотипы Синдиката, а под ними — буквы «MAA».";
 	name = "Master at arms' armored trenchcoat"
 	},
 /obj/item/clothing/suit/armor/hos{
-	desc = "A greatcoat enhanced with a special alloy for some extra protection and style for those with a likely chance to get bullied for being outside of the brig";
+	desc = "Шинель, усиленная специальным сплавом для дополнительной защиты и стиля тех, кому грозят издевательства за пределами брига.";
 	name = "Master at arms' armored greatcoat"
 	},
 /obj/item/gun/energy/disabler,
 /obj/item/clothing/head/HoS/beret/syndicate,
 /obj/item/clothing/mask/gas/sechailer/syndicate,
 /obj/item/clothing/accessory/medal/silver{
-	desc = "The Sothran Syndicate's dictionary defines excellence as \"the ability to crush NT scum under one's boot\". This is awarded to those rare operatives who fit that definition.";
+	desc = "Словарь Сотранского Синдиката определяет превосходство как «способность раздавить отбросов НТ своим сапогом». Этой медалью награждают редких оперативников, соответствующих этому определению.";
 	name = "Military Excellence Medal"
 	},
 /obj/item/gun/ballistic/revolver/mateba,
@@ -3987,7 +3987,7 @@
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/halls)
 "pu" = (
 /obj/structure/disposalpipe/segment{
-	desc = "An underfloor disposal pipe. This one has been applied with an acid-proof coating.";
+	desc = "Труба системы утилизации под полом. На неё нанесено кислотостойкое покрытие.";
 	dir = 4;
 	name = "Acid-Proof disposal pipe"
 	},
@@ -4793,7 +4793,7 @@
 	dir = 8
 	},
 /obj/structure/showcase/cyborg{
-	desc = "A stand with the empty body of a Cybersun cyborg bolted to it.";
+	desc = "Стенд с прикрепленным к нему пустым телом киборга Cybersun.";
 	dir = 4;
 	icon = 'icons/mob/robots.dmi';
 	icon_state = "synd_sec";
@@ -5888,7 +5888,7 @@
 "xy" = (
 /obj/machinery/light/dim/directional/north,
 /obj/machinery/button/door/directional/south{
-	desc = "Keep out the Truth.";
+	desc = "Не пропускает Истину внутрь.";
 	id = "ds2detective";
 	name = "Interrogation Room shutters control";
 	req_access_txt = "150";
@@ -6007,7 +6007,7 @@
 /obj/effect/turf_decal/stripes/red/corner,
 /obj/structure/bed/dogbed,
 /mob/living/simple_animal/pet/cat/kitten{
-	desc = "What appears to be a single-celled organism with a pronounced low-level intelligence.";
+	desc = "Похоже на одноклеточный организм с явно низким уровнем интеллекта.";
 	name = "Murder-Mittens"
 	},
 /obj/effect/turf_decal/siding/dark{
@@ -6018,14 +6018,14 @@
 	pixel_y = 0
 	},
 /obj/machinery/button/door/directional/south{
-	desc = "Keep out the Officers.";
+	desc = "Чтобы не пускать офицеров.";
 	id = "smasteratarms";
 	name = "Master at Arms' shutters control";
 	pixel_x = -6;
 	req_access_txt = "151"
 	},
 /obj/machinery/button/door/directional/south{
-	desc = "Keep out the Officers.";
+	desc = "Чтобы не пускать офицеров.";
 	id = "smasteratarms";
 	name = "Master at Arms' room bolt";
 	normaldoorcontrol = 1;
@@ -6187,7 +6187,7 @@
 	dir = 4
 	},
 /obj/structure/showcase/cyborg{
-	desc = "A stand with the empty body of a Cybersun cyborg bolted to it.";
+	desc = "Стенд с прикрепленным к нему пустым телом киборга Cybersun.";
 	dir = 8;
 	icon = 'icons/mob/robots.dmi';
 	icon_state = "synd_sec";
@@ -7246,7 +7246,7 @@
 "DA" = (
 /obj/effect/turf_decal/bot/yellow,
 /obj/item/disk{
-	desc = "A cheap, plastic hard-disk labelled 'good tunes to assault ops to'. It looks disused... wait, is that a 'THE WEAPONIZED' logo?";
+	desc = "Дешевый пластиковый жесткий диск с надписью «Хорошие мелодии для штурмовых операций». Он выглядит заброшенным... стоп, это логотип THE WEAPONIZED?";
 	icon_state = "nucleardisk";
 	name = "dat fukken disk"
 	},
@@ -7507,7 +7507,7 @@
 /obj/item/reagent_containers/rag/towel/syndicate,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
 /obj/item/clothing/gloves/combat/fake{
-	desc = "These tactical gloves are fireproof and shock resistant. Oh wait, these are FAKE! You really thought that you'll find these just like that, ya munchy weasel?"
+	desc = "Эти тактические перчатки огнестойкие и защищают от электрических разрядов. Ой, погодите, это ПОДДЕЛКА! Ты правда думал, что найдёшь их просто так, жадный хорёк?"
 	},
 /turf/open/floor/plasteel/dark/smooth/small,
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/security/prison)
@@ -7749,7 +7749,7 @@
 	id = "DS2lab"
 	},
 /obj/structure/disposalpipe/segment{
-	desc = "An underfloor disposal pipe. This one has been applied with an acid-proof coating.";
+	desc = "Труба системы утилизации под полом. На неё нанесено кислотостойкое покрытие.";
 	dir = 4;
 	name = "Acid-Proof disposal pipe"
 	},
@@ -7829,7 +7829,7 @@
 "FD" = (
 /obj/effect/turf_decal/siding/wood,
 /obj/machinery/button/door/directional/north{
-	desc = "Keep out the paperwork.";
+	desc = "Не пропускает бумажную работу внутрь.";
 	id = "scorpliaison";
 	name = "Corporate Liaison's room bolt";
 	normaldoorcontrol = 1;
@@ -8012,7 +8012,7 @@
 /obj/effect/turf_decal/siding/dark,
 /obj/structure/table,
 /obj/item/clothing/accessory/armband/hydro{
-	desc = "An armband, worn by the FOB's operatives to display which department they're assigned to.";
+	desc = "Нарукавная повязка, которую носят оперативники передовой оперативной базы, чтобы показать, к какому отделу они приписаны.";
 	name = "service armband"
 	},
 /obj/item/reagent_containers/food/condiment/enzyme{
@@ -8038,7 +8038,7 @@
 	dir = 8
 	},
 /obj/structure/disposalpipe/segment{
-	desc = "An underfloor disposal pipe. This one has been applied with an acid-proof coating.";
+	desc = "Труба системы утилизации под полом. На неё нанесено кислотостойкое покрытие.";
 	dir = 4;
 	name = "Acid-Proof disposal pipe"
 	},
@@ -8357,7 +8357,7 @@
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/halls)
 "HI" = (
 /obj/structure/disposalpipe/segment{
-	desc = "An underfloor disposal pipe. This one has been applied with an acid-proof coating.";
+	desc = "Труба системы утилизации под полом. На неё нанесено кислотостойкое покрытие.";
 	dir = 4;
 	name = "Acid-Proof disposal pipe"
 	},
@@ -8640,7 +8640,7 @@
 	dir = 4
 	},
 /obj/structure/disposalpipe/segment{
-	desc = "An underfloor disposal pipe. This one has been applied with an acid-proof coating.";
+	desc = "Труба системы утилизации под полом. На неё нанесено кислотостойкое покрытие.";
 	dir = 4;
 	name = "Acid-Proof disposal pipe"
 	},
@@ -8790,7 +8790,7 @@
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/medbay)
 "JS" = (
 /obj/machinery/button/door/directional/east{
-	desc = "To keep the void away.";
+	desc = "Чтобы не подпускать пустоту.";
 	id = "ds2bridge";
 	name = "Bridge Blast Door Control";
 	pixel_y = 32;
@@ -9499,7 +9499,7 @@
 "MG" = (
 /obj/structure/table/reinforced/titaniumglass,
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/effect/turf_decal/siding/white{
@@ -9569,7 +9569,7 @@
 	},
 /obj/structure/sign/flag/syndicate/directional/north,
 /obj/structure/showcase/cyborg{
-	desc = "A stand with the empty body of a Cybersun cyborg bolted to it.";
+	desc = "Стенд с прикрепленным к нему пустым телом киборга Cybersun.";
 	dir = 4;
 	icon = 'icons/mob/robots.dmi';
 	icon_state = "synd_sec";
@@ -10055,7 +10055,7 @@
 /obj/machinery/button/door/directional/north{
 	req_access_txt = "150";
 	name = "Dorms Blast Door Control";
-	desc = "To keep your sleepy heads away from the carp.";
+	desc = "Чтобы спящие были подальше от карпов.";
 	id = "dorms-view";
 	pixel_x = 6;
 	pixel_y = 30
@@ -10528,7 +10528,7 @@
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/cargo)
 "QB" = (
 /obj/machinery/button/door/directional/east{
-	desc = "To keep your food away from the carp.";
+	desc = "Чтобы уберечь еду от карпов.";
 	id = "diner-view";
 	name = "Diner Blast Door Control";
 	pixel_y = -24;
@@ -10835,7 +10835,7 @@
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/engineering)
 "RH" = (
 /obj/structure/disposalpipe/segment{
-	desc = "An underfloor disposal pipe. This one has been applied with an acid-proof coating.";
+	desc = "Труба системы утилизации под полом. На неё нанесено кислотостойкое покрытие.";
 	dir = 4;
 	name = "Acid-Proof disposal pipe"
 	},
@@ -10900,7 +10900,7 @@
 	dir = 4
 	},
 /obj/machinery/button/door{
-	desc = "Keep out the paperwork.";
+	desc = "Не пропускает бумажную работу внутрь.";
 	id = "ds2corpliaison";
 	name = "Shutters control";
 	pixel_x = -32;
@@ -11387,7 +11387,7 @@
 	pixel_y = 2
 	},
 /obj/item/clothing/accessory/armband/hydro{
-	desc = "An armband, worn by the FOB's operatives to display which department they're assigned to.";
+	desc = "Нарукавная повязка, которую носят оперативники передовой оперативной базы, чтобы показать, к какому отделу они приписаны.";
 	name = "service armband";
 	pixel_x = 36;
 	pixel_y = 4
@@ -11461,11 +11461,11 @@
 	req_access_txt = "150"
 	},
 /obj/item/clothing/accessory/armband/engine{
-	desc = "An armband, worn by the FOB's operatives to display which department they're assigned to.";
+	desc = "Нарукавная повязка, которую носят оперативники передовой оперативной базы, чтобы показать, к какому отделу они приписаны.";
 	name = "engine technician armband"
 	},
 /obj/item/clothing/accessory/armband/engine{
-	desc = "An armband, worn by the FOB's operatives to display which department they're assigned to.";
+	desc = "Нарукавная повязка, которую носят оперативники передовой оперативной базы, чтобы показать, к какому отделу они приписаны.";
 	name = "engine technician armband"
 	},
 /obj/item/clothing/glasses/meson/night,
@@ -11530,7 +11530,7 @@
 /area/ruin/space/has_grav/bluemoon/deepspacetwo/bridge/vault)
 "TT" = (
 /obj/machinery/button/door/directional/west{
-	desc = "To keep your hangar away from prying eyes.";
+	desc = "Чтобы ваш ангар был подальше от посторонних глаз.";
 	id = "void-be-gone";
 	name = "Hangar Blast Door Control";
 	req_access_txt = "150"
@@ -12115,7 +12115,7 @@
 	dir = 1
 	},
 /obj/machinery/button/door/directional/east{
-	desc = "To keep pesky prisoners obedient.";
+	desc = "Чтобы надоедливые заключенные были послушными.";
 	id = "gaybabyjail";
 	name = "Isolation Cell Control";
 	req_access_txt = "151"
@@ -12196,7 +12196,7 @@
 /obj/item/storage/belt/security/webbing/ds,
 /obj/item/clothing/head/beret/sec/syndicate,
 /obj/item/clothing/accessory/armband{
-	desc = "An armband, worn by the FOB's operatives to display which department they're assigned to.";
+	desc = "Нарукавная повязка, которую носят оперативники передовой оперативной базы, чтобы показать, к какому отделу они приписаны.";
 	name = "brig officer armband"
 	},
 /obj/structure/closet/secure_closet{
@@ -12871,7 +12871,7 @@
 /obj/item/gun/ballistic/revolver/mateba,
 /obj/item/clothing/suit/toggle/captains_parade/syndicate/winter,
 /obj/item/clothing/accessory/medal/gold{
-	desc = "A golden medal awarded exclusively to those promoted to the rank of captain. It signifies the codified responsibilities of an Admiral to the Sothran Syndicate, and their undisputable authority over their crew.";
+	desc = "Золотая медаль, вручаемая исключительно тем, кто получил звание капитана. Она символизирует закреплённые обязанности адмирала перед Сотранским Синдикатом и его неоспоримую власть над своим экипажем.";
 	name = "medal of admiralty"
 	},
 /obj/item/clothing/glasses/sunglasses,
@@ -12905,7 +12905,7 @@
 /obj/item/storage/belt/security/webbing/ds,
 /obj/item/clothing/head/beret/sec/syndicate,
 /obj/item/clothing/accessory/armband{
-	desc = "An armband, worn by the FOB's operatives to display which department they're assigned to.";
+	desc = "Нарукавная повязка, которую носят оперативники передовой оперативной базы, чтобы показать, к какому отделу они приписаны.";
 	name = "brig officer armband"
 	},
 /obj/structure/closet/secure_closet{

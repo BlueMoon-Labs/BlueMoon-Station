@@ -36,7 +36,7 @@
 
 /obj/item/clothing/suit/toggle/rp_jacket
 	name = "Yellow Jacket"
-	desc = "A yellow jacket with a fluffy collar."
+	desc = "Желтая куртка с пушистым воротником."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi'
 	icon_state = "jacket_yellow"
@@ -48,31 +48,31 @@
 
 /obj/item/clothing/suit/toggle/rp_jacket/orange
 	name = "Orange Jacket"
-	desc = "A orange jacket with a fluffy collar."
+	desc = "Оранжевая куртка с пушистым воротником."
 	icon_state = "jacket_orange"
 	item_state = "jacket_orange"
 
 /obj/item/clothing/suit/toggle/rp_jacket/red
 	name = "Red Jacket"
-	desc = "A red jacket with a fluffy collar."
+	desc = "Красная куртка с пушистым воротником."
 	icon_state = "jacket_red"
 	item_state = "jacket_red"
 
 /obj/item/clothing/suit/toggle/rp_jacket/purple
 	name = "Purple Jacket"
-	desc = "A purple jacket with a fluffy collar."
+	desc = "Фиолетовая куртка с пушистым воротником."
 	icon_state = "jacket_purple"
 	item_state = "jacket_purple"
 
 /obj/item/clothing/suit/toggle/rp_jacket/white
 	name = "White Jacket"
-	desc = "A white jacket with a fluffy collar."
+	desc = "Белая куртка с пушистым воротником."
 	icon_state = "jacket_white"
 	item_state = "jacket_white"
 
 /obj/item/clothing/suit/baroness
 	name = "Baroness Dress"
-	desc = "This dress is stained red due to the bloody history of its previous owner"
+	desc = "Это платье окрашено в красный цвет из-за кровавой истории его предыдущего владельца."
 	icon = 'modular_bluemoon/icons/obj/clothing/suit.dmi' // BLUEMOON EDIT Обновлены спрайты
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/suit.dmi' // BLUEMOON EDIT Обновлены спрайты
 	icon_state = "baroness"
@@ -95,7 +95,7 @@
 
 /obj/item/clothing/suit/baroness/ladyballat
 	name = "Green Ball Dress"
-	desc = "This dress looks a bit like the one an estranged aunt would wear."
+	desc = "Это платье похоже на то, которое могла бы носить тётя, с которой вы давно не общаетесь."
 	icon_state = "ladyballat"
 	item_state = "ladyballat"
 	//BLUEMOON ADD Рескин с рукавами
@@ -113,7 +113,7 @@
 
 /obj/item/clothing/suit/flatwoods
 	name = "Flatwoods Dress"
-	desc = "Despite it's rather simple and cozy look, it seems to be made for someone of at least 10ft."
+	desc = "Несмотря на довольно простой и уютный вид, это платье, похоже, сшито для кого-то ростом не менее 10 футов."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi'
 	icon_state = "flatwoods"
@@ -145,7 +145,7 @@
  */
 /obj/item/clothing/suit/hooded/corpus
 	name = "Standard Voidsuit"
-	desc = "Standard issue voidsuit in the name of Grofit!"
+	desc = "Стандартный космический костюм во имя Грофита!"
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi'
 	icon_state = "corpus"
@@ -171,7 +171,7 @@
 
 /obj/item/clothing/suit/hooded/corpus/s //sec
 	name = "Enforcer Voidsuit"
-	desc = "Deluxe issue armored voidsuit. Let the middle class bask in your grofit!"
+	desc = "Бронированный космический костюм класса люкс. Пусть средний класс купается в лучах вашего Грофита!"
 	icon_state = "corpuss"
 	armor_type = /datum/armor/s
 	brc_mitigation_bonus = BRC_MITIGATION_10  // BLUEMOON ADD
@@ -183,13 +183,13 @@
 
 /obj/item/clothing/suit/hooded/corpus/c //command
 	name = "Commander Voidsuit"
-	desc = "Premium issue correctional worker attire. Grease the gears of production."
+	desc = "Одежда сотрудника исправительного учреждения премиум-класса. Смажьте шестерёнки производства."
 	icon_state = "corpusc"
 	hoodtype = /obj/item/clothing/head/hooded/corpus/c
 
 /obj/item/clothing/head/hooded/corpus
 	name = "Voidsuit helmet"
-	desc = "galvanized reinforced helm to protect against the elements"
+	desc = "оцинкованный усиленный шлем для защиты от непогоды"
 	icon = 'modular_splurt/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi'
 	icon_state = "corpus"
@@ -205,7 +205,7 @@
 
 /obj/item/clothing/suit/maid
 	name = "Formal maid uniform"
-	desc = "A cozy maid uniform for housekeeping."
+	desc = "Уютная униформа горничной для ведения домашнего хозяйства."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi'
 	icon_state = "maiddress"
@@ -216,7 +216,7 @@
 
 /obj/item/clothing/suit/hooded/pyramidhead
 	name = "Pyramid Head apron"
-	desc = "This was probably stolen from the kitchen and turned into someone's cosplay project."
+	desc = "Вероятно, это было украдено с кухни и превращено в чей-то косплей-проект."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi'
 	icon_state = "pyramidhead"
@@ -228,7 +228,7 @@
 
 /obj/item/clothing/head/hooded/pyramidhead
 	name = "Pyramid Head"
-	desc = "Looks like someone stole some plating tiles and let them rust for a while."
+	desc = "Похоже, кто-то украл несколько облицовочных плиток и оставил их некоторое время ржаветь."
 	icon = 'modular_splurt/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi'
 	icon_state = "pyramidhead"
@@ -238,7 +238,7 @@
 // GWTB-inspired stuff wooo
 /obj/item/clothing/suit/goner
 	name = "trencher coat"
-	desc = "A generic trench coat of the boring wars. This one have purple, corporate insignias."
+	desc = "Типичный плащ скучных войн. У этого фиолетовые корпоративные знаки отличия."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/suit_digi.dmi'
@@ -254,12 +254,12 @@
 
 /obj/item/clothing/suit/goner/fake
 	name = "trencher coat replica"
-	desc = "A 90% replica of No Man's Land-type coat."
+	desc = "90% копия пальто типа No Man's Land."
 	armor_type = /datum/armor/none
 
 /obj/item/clothing/suit/goner/fake/poly
 	name = "polychromic trencher coat"
-	desc = "A generic, drab olive trench coat with polychromic spots."
+	desc = "Обычный плащ тускло-оливкового цвета с полихромными вставками."
 	var/list/poly_colors = list("#E6E6E6", "#D6D6D6", "#D6D6D6")
 
 /obj/item/clothing/suit/goner/fake/poly/ComponentInitialize()
@@ -269,31 +269,31 @@
 /obj/item/clothing/suit/goner/fake/poly/classic
 	name = "classic trencher coat"
 	icon_state = "goner_suit_classic"
-	desc = "A generic, grey coat with polychromic spots."
+	desc = "Обычное серое пальто с полихромными вставками."
 
 /obj/item/clothing/suit/goner/red
 	name = "red trencher coat"
-	desc = "A trench coat of the boring wars. This one have red insignias."
+	desc = "Тренч скучных войн. У этого есть красные знаки различия."
 	icon_state = "goner_suit_r"
 
 /obj/item/clothing/suit/goner/green
 	name = "green trencher coat"
-	desc = "A trench coat of the boring wars. This one have green insignias."
+	desc = "Тренч скучных войн. У этого есть зеленые знаки различия."
 	icon_state = "goner_suit_g"
 
 /obj/item/clothing/suit/goner/blue
 	name = "blue trencher coat"
-	desc = "A trench coat of the boring wars. This one have blue insignias."
+	desc = "Тренч скучных войн. У этого есть синие знаки различия."
 	icon_state = "goner_suit_b"
 
 /obj/item/clothing/suit/goner/yellow
 	name = "yellow trencher coat"
-	desc = "A trench coat of the boring wars. This one have yellow insignias."
+	desc = "Тренч скучных войн. У этого есть желтые знаки различия."
 	icon_state = "goner_suit_y"
 
 /obj/item/clothing/suit/hooded/corpus/jp //It's him! John Prodman!
 	name = "Strange Voidsuit"
-	desc = "An odd Voidsuit that looks strangely familiar. Has the name 'John' stenciled on it. The shielding module is also intact!"
+	desc = "Необычный космический костюм, который выглядит до странности знакомым. На нём по трафарету нанесено имя «Джон». Модуль щита тоже цел!"
 	icon_state = "corpus_jp"
 	armor_type = /datum/armor/jp
 	brc_mitigation_bonus = 15  // BLUEMOON ADD
@@ -304,7 +304,7 @@
 
 /obj/item/clothing/suit/invisijacket
 	name = "invisifiber jacket"
-	desc = "A jacket made of transparent fibers, often used with reinforcement kits."
+	desc = "Куртка из прозрачных волокон, часто используется с комплектами усиления."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi'
 	// No overlay, because they're invisible!

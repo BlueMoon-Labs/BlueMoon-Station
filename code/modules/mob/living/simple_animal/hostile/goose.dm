@@ -4,7 +4,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/goose
 	name = "goose"
-	desc = "It's loose"
+	desc = "Он на свободе"
 	icon_state = "goose" // sprites by cogwerks from goonstation, used with permission
 	icon_living = "goose"
 	icon_dead = "goose_dead"
@@ -181,7 +181,7 @@
 /mob/living/simple_animal/hostile/retaliate/goose/vomit
 	name = "Birdboat"
 	real_name = "Birdboat"
-	desc = "It's a sick-looking goose, probably ate too much maintenance trash. Best not to move it around too much."
+	desc = "Это больной на вид гусь, вероятно, съел слишком много мусора. Лучше не передвигать его слишком сильно."
 	gender = MALE
 	gold_core_spawnable = NO_SPAWN
 	random_retaliate = FALSE
@@ -194,7 +194,7 @@
 	vomit_action.Grant(src)
 	RegisterSignal(src, COMSIG_MOB_ABILITY_STARTED, PROC_REF(on_started_vomiting))
 	if(prob(5))
-		desc = "[initial(desc)] It's waddling more than usual. It seems to be possessed."
+		desc = "[initial(desc)] Он ковыляет больше, чем обычно. Кажется, что он одержим."
 		deadchat_plays_goose()
 
 /mob/living/simple_animal/hostile/retaliate/goose/vomit/Moved(atom/OldLoc, Dir, Forced = FALSE)
@@ -301,7 +301,7 @@
 
 /datum/action/cooldown/goose_vomit
 	name = "Vomit"
-	desc = "Empty your stomach all over the floor. Artistic."
+	desc = "Опорожните желудок прямо на пол. Настоящее искусство."
 	check_flags = AB_CHECK_CONSCIOUS
 	required_mobility_flags = NONE
 	icon_icon = 'icons/mob/animal.dmi'

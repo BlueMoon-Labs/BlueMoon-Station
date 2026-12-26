@@ -5,7 +5,7 @@
 
 /obj/item/mod/control/pre_equipped/protean
 	name = "MOD control unit"
-	desc = "An integrated nanomachine housing. Its owner can retreat inside to recover and assist another wearer."
+	desc = "Встроенный корпус для наномашин. Его хозяин может укрыться внутри для восстановления и помогать другому носителю костюма."
 	theme = /datum/mod_theme/protean
 	applied_core = /obj/item/mod/core/protean
 	equip_cell = null

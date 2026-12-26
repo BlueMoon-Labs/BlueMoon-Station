@@ -1,6 +1,6 @@
 /obj/vehicle/sealed/vectorcraft/cyber
 	name = "Cyberscuttle"
-	desc = "A robust hovercar that, until recently, could self drive. Unfortunately it was found that the AI was terrified of orbs and drove away from them at all costs. Overall a smashing hovercar."
+	desc = "Надежный ховеркар, который до недавнего времени мог управляться самостоятельно. К сожалению, выяснилось, что ИИ боялся сфер и избегал их любой ценой. В целом потрясающий ховеркар."
 	max_acceleration = 4.5
 	accel_step = 0.4
 	acceleration = 0.5
@@ -23,7 +23,7 @@
 
 /obj/vehicle/sealed/vectorcraft/truck
 	name = "Hovertruck"
-	desc = "An all-terrain vehicle built for traversing rough terrain with ease."
+	desc = "Вездеход, созданный для легкого перемещения по пересеченной местности."
 	icon_state = "truck"
 	max_acceleration = 4.25
 	accel_step = 0.4

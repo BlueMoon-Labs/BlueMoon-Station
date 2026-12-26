@@ -1,7 +1,7 @@
 /obj/machinery/atmospherics/components/unary/outlet_injector
 	icon_state = "inje_map-3"
 	name = "air injector"
-	desc = "Has a valve and pump attached to it."
+	desc = "Оснащён клапаном и насосом."
 	use_power = IDLE_POWER_USE
 	can_unwrench = TRUE
 	shift_underlay_only = FALSE

@@ -242,7 +242,7 @@
 
 /mob/living/carbon/human/proc/sleeping_carp_help()
 	set name = "Recall Teachings"
-	set desc = "Remember the martial techniques of the Sleeping Carp clan."
+	set desc = "Вспомните боевые приемы клана Спящего Карпа."
 	set category = "Sleeping Carp"
 
 	to_chat(usr, "<b><i>You retreat inward and recall the teachings of the Sleeping Carp...</i></b>")
@@ -254,7 +254,7 @@
 
 /obj/item/staff/bostaff
 	name = "bo staff"
-	desc = "A long, tall staff made of polished wood. Traditionally used in ancient old-Earth martial arts. Can be wielded to both kill and incapacitate."
+	desc = "Длинный высокий посох из полированного дерева. Традиционно используется в древних боевых искусствах Старой Земли. Можно использовать как для убийства, так и для выведения из строя."
 	force = 10
 	armour_penetration = 0
 	w_class = WEIGHT_CLASS_BULKY

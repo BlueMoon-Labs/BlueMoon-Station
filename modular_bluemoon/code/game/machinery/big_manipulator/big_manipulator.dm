@@ -1,6 +1,6 @@
 /obj/machinery/big_manipulator
 	name = "big manipulator"
-	desc = "Operates different objects. Truly, a groundbreaking innovation..."
+	desc = "Управляет разными объектами. Действительно, революционная инновация..."
 	icon = 'modular_bluemoon/icons/obj/machines/big_manipulator_parts/big_manipulator_core.dmi'
 	icon_state = "core"
 	density = TRUE

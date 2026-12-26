@@ -519,7 +519,7 @@ GLOBAL_VAR_INIT(mesa_bombardment_strikes, list())
 	// Create bombardment pod (similar to negotiations_radio/bombardment system)
 	var/obj/structure/closet/supplypod/centcompod/pod = new(null, STYLE_MISSILE)
 	pod.name = "tactical bombardment pod"
-	pod.desc = "A high-explosive tactical bombardment pod."
+	pod.desc = "Осколочно-фугасная тактическая бомбардировочная капсула."
 	pod.delays = list(POD_TRANSIT = 20, POD_FALLING = 4, POD_OPENING = 30, POD_LEAVING = 30)
 	pod.explosionSize = list(0, 3, 3, 5)
 	pod.effectMissile = TRUE

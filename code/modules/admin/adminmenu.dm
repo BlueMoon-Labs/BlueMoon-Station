@@ -4,7 +4,7 @@
 
 /datum/verbs/menu/Admin/verb/playerpanel()
 	set name = "Player Panel"
-	set desc = "Player Panel"
+	set desc = "Панель игрока"
 	set category = "Admin.Game"
 	if(usr.client.holder)
 		usr.client.holder.player_panel_new()

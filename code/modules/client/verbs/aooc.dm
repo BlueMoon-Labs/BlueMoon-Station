@@ -22,7 +22,7 @@ GLOBAL_VAR_INIT(normal_aooc_colour, "#ce254f")
 
 /client/verb/aooc()
 	set name = "AOOC"
-	set desc = "An OOC channel exclusive to antagonists."
+	set desc = "ООС-канал, эксклюзивный для антагонистов."
 	set category = "OOC"
 
 	if(GLOB.say_disabled)	//This is here to try to identify lag problems
@@ -118,7 +118,7 @@ GLOBAL_VAR_INIT(normal_aooc_colour, "#ce254f")
 
 /client/proc/set_aooc()
 	set name = "Set Antag OOC Color"
-	set desc = "Modifies antag OOC Color"
+	set desc = "Изменяет цвет сообщений в ООС-канале антагонистов."
 	set category = "Fun"
 	var/newColor = tgui_input_color(src, "Please select the new antag OOC color.", "Antag OOC color", GLOB.AOOC_COLOR)
 	if(isnull(newColor))
@@ -127,7 +127,7 @@ GLOBAL_VAR_INIT(normal_aooc_colour, "#ce254f")
 
 /client/proc/reset_aooc()
 	set name = "Reset Antag OOC Color"
-	set desc = "Returns antag OOC Color to default"
+	set desc = "Сбрасывает цвет сообщений в ООС-канале антагонистов к стандартному."
 	set category = "Fun"
 	GLOB.AOOC_COLOR = null
 

@@ -17,7 +17,7 @@ GLOBAL_LIST_INIT(gift_item_blacklist_balanced, list(
 // New subtype of a_gift
 /obj/item/a_gift/balanced
     name = "christmas gift"
-    desc = "It could be (almost) anything!"
+    desc = "Это может быть (почти) что угодно!"
 
 // Also excludes items from the non-modular blacklist (GLOB.gift_item_blacklist)
 /obj/item/a_gift/balanced/get_gift_type()

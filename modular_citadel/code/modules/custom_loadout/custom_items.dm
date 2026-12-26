@@ -5,7 +5,7 @@
 
 /obj/item/clothing/neck/cloak/inferno
 	name = "Kiara's Cloak"
-	desc = "The design on this seems a little too familiar."
+	desc = "Дизайн здесь кажется слишком знакомым."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "infcloak"
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
@@ -15,7 +15,7 @@
 
 /obj/item/clothing/neck/petcollar/inferno
 	name = "Kiara's Collar"
-	desc = "A soft black collar that seems to stretch to fit whoever wears it."
+	desc = "Мягкий чёрный ошейник, который, кажется, растягивается, подстраиваясь под любого владельца."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "infcollar"
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
@@ -24,14 +24,14 @@
 
 /obj/item/clothing/accessory/medal/steele
 	name = "Insignia Of Steele"
-	desc = "An intricate pendant given to those who help a key member of the Steele Corporation."
+	desc = "Замысловатый кулон, который вручается тем, кто помогает ключевому члену корпорации Steele."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "steele"
 	medaltype = "medal-silver"
 
 /obj/item/toy/darksabre
 	name = "Kiara's Sabre"
-	desc = "This blade looks as dangerous as its owner."
+	desc = "Этот клинок выглядит так же опасно, как и его владелец."
 	icon = 'icons/obj/custom.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
 	icon_state = "darksabre"
@@ -48,7 +48,7 @@
 
 /obj/item/storage/belt/sabre/darksabre
 	name = "Ornate Sheathe"
-	desc = "An ornate and rather sinister looking sabre sheathe."
+	desc = "Изысканные и довольно зловещие на вид ножны для сабли."
 	icon = 'icons/obj/custom.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
 	icon_state = "darksheath"
@@ -58,7 +58,7 @@
 
 /obj/item/clothing/suit/armor/vest/darkcarapace
 	name = "Dark Armor"
-	desc = "A dark, non-functional piece of armor sporting a red and black finish."
+	desc = "Темный нефункциональный доспех с красно-черной отделкой."
 	icon = 'icons/obj/custom.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
 	icon_state = "darkcarapace"
@@ -71,13 +71,13 @@
 	name = "A special scarf"
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "zombscarf"
-	desc = "A fashionable collar"
+	desc = "Модный ошейник"
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
 	dog_fashion = /datum/dog_fashion/head
 
 /obj/item/clothing/suit/toggle/labcoat/mad/red
 	name = "\improper The Mad's labcoat"
-	desc = "An oddly special looking coat."
+	desc = "Пальто необычного вида."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "labred"
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
@@ -86,7 +86,7 @@
 
 /obj/item/clothing/suit/toggle/labcoat/labredblack
 	name = "Black and Red Coat"
-	desc = "An oddly special looking coat."
+	desc = "Пальто необычного вида."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "labredblack"
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
@@ -95,7 +95,7 @@
 
 /obj/item/toy/plush/carrot
 	name = "carrot plushie"
-	desc = "While a normal carrot would be good for your eyes, this one seems a bit more for hugging then eating."
+	desc = "Обычная морковка полезна для глаз, но эта больше подходит для объятий, чем для еды."
 	icon = 'icons/obj/hydroponics/harvest.dmi'
 	icon_state = "carrot"
 	w_class = WEIGHT_CLASS_SMALL
@@ -105,7 +105,7 @@
 
 /obj/item/clothing/neck/cloak/carrot
 	name = "carrot cloak"
-	desc = "A cloak in the shape and color of a carrot!"
+	desc = "Плащ в форме и цвете морковки!"
 	icon = 'icons/obj/custom.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
 	icon_state = "carrotcloak"
@@ -115,7 +115,7 @@
 
 /obj/item/storage/backpack/satchel/carrot
 	name = "carrot satchel"
-	desc = "An satchel that is designed to look like an carrot"
+	desc = "Сумка в виде морковки."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "satchel_carrot"
 	item_state = "satchel_carrot"
@@ -127,7 +127,7 @@
 
 /obj/item/toy/plush/tree
 	name = "christmass tree plushie"
-	desc = "A festive plush that squeeks when you squeeze it!"
+	desc = "Праздничная плюшевая игрушка, которая пищит, когда её сжимаешь!"
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "pine_c"
 	w_class = WEIGHT_CLASS_SMALL
@@ -137,7 +137,7 @@
 
 /obj/item/clothing/neck/cloak/festive
 	name = "Celebratory Cloak of Morozko"
-	desc = " It probably will protect from snow, charcoal or elves."
+	desc = " Вероятно, оно защитит от снега, угля или эльфов."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "festive"
 	item_state = "festive"
@@ -155,7 +155,7 @@
 /obj/item/clothing/head/hardhat/reindeer/fluff
 	armor_type = /datum/armor/none
 	name = "novelty reindeer hat"
-	desc = "Some fake antlers and a very fake red nose - Sponsored by PWR Game(tm)"
+	desc = "Немного искусственных рогов и очень искусственный красный нос – при поддержке PWR Game(tm)"
 	icon_state = "hardhat0_reindeer"
 	item_state = "hardhat0_reindeer"
 	hat_type = "reindeer"
@@ -166,7 +166,7 @@
 
 /obj/item/clothing/head/santa/fluff
 	name = "santa's hat"
-	desc = "On the first day of christmas my employer gave to me! - From Vlad with Salad"
+	desc = "В первый день Рождества мой работодатель подарил мне! - От Влада с Салатом"
 	icon_state = "santahatnorm"
 	item_state = "that"
 	dog_fashion = /datum/dog_fashion/head/santa
@@ -174,14 +174,14 @@
 //Removed all of the space flags from this suit so it utilizes nothing special.
 /obj/item/clothing/suit/space/santa/fluff
 	name = "Santa's suit"
-	desc = "Festive!"
+	desc = "Празднично!"
 	icon_state = "santa"
 	item_state = "santa"
 	slowdown = 0
 
 /obj/item/clothing/mask/hheart
 	name = "The Hollow heart"
-	desc = "Sometimes things are too much to hide."
+	desc = "Иногда вещи слишком велики, чтобы их скрывать."
 	icon = 'icons/obj/custom.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
 	anthro_mob_worn_overlay = 'icons/mob/clothing/mask_muzzled.dmi'
@@ -193,7 +193,7 @@
 
 /obj/item/clothing/suit/trenchcoat/green
 	name = "Reece's Great Coat"
-	desc = "You would swear this was in your nightmares after eating too many veggies."
+	desc = "Вы можете поклясться, что это было в ваших кошмарах после того, как вы съели слишком много овощей."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "hos-g"
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
@@ -203,14 +203,14 @@
 
 /obj/item/reagent_containers/food/drinks/flask/russian
 	name = "russian flask"
-	desc = "Every good russian spaceman knows it's a good idea to bring along a couple of pints of whiskey wherever they go."
+	desc = "Каждый хороший российский космонавт знает, что куда бы они ни пошли, полезно взять с собой пару пинт виски."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "russianflask"
 	volume = 60
 
 /obj/item/clothing/mask/gas/stalker
 	name = "S.T.A.L.K.E.R. mask"
-	desc = "Smells like reactor four."
+	desc = "Пахнет четвертым реактором."
 	icon = 'icons/obj/custom.dmi'
 	item_state = "stalker"
 	mob_overlay_icon = 'icons/mob/clothing/mask.dmi'
@@ -221,7 +221,7 @@
 
 /obj/item/clothing/mask/gas/military
 	name = "Military Gas Mask"
-	desc = "A rare PMC gas mask, one of the very expensive kinds. The inside looks comfortable to wear for a while. The blood red eyes however seem to stare back at you. Creepy."
+	desc = "Редкий противогаз ЧВК из числа очень дорогих. Судя по внутренней отделке, его можно долго носить с комфортом. Однако кроваво-красные глаза словно смотрят на вас в ответ. Жутко."
 	icon = 'icons/obj/custom.dmi'
 	anthro_mob_worn_overlay = 'icons/mob/clothing/mask_muzzled.dmi'
 	item_state = "mgas"
@@ -231,14 +231,14 @@
 
 /obj/item/reagent_containers/food/drinks/flask/steel
 	name = "The End"
-	desc = "A plain steel flask, sealed by lock and key. The front is inscribed with The End."
+	desc = "Простая стальная фляжка, запертая на ключ. На лицевой стороне надпись «Конец»."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "steelflask"
 	volume = 60
 
 /obj/item/clothing/neck/petcollar/stripe //don't really wear this though please c'mon seriously guys
 	name = "collar"
-	desc = "It's a collar..."
+	desc = "Это ошейник..."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "petcollar-stripe"
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
@@ -247,7 +247,7 @@
 
 /obj/item/clothing/under/costume/singer/yellow/custom
 	name = "bluish performer's outfit"
-	desc = "Just looking at this makes you want to sing."
+	desc = "Просто глядя на это, хочется петь."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "singer"
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
@@ -266,14 +266,14 @@
 
 /obj/item/clothing/neck/tie/bloodred
 	name = "Blood Red Tie"
-	desc = "A neosilk clip-on tie. This one has a black S on the tipping and looks rather unique."
+	desc = "Галстук-застежка из неошелка. У этого есть черная буква S на кончике, и он выглядит довольно уникально."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "bloodredtie"
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
 
 /obj/item/clothing/suit/puffydress
 	name = "Puffy Dress"
-	desc = "A formal puffy black and red Victorian dress."
+	desc = "Вечернее пышное черно-красное платье в викторианском стиле."
 	icon = 'icons/obj/custom.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
 	icon_state = "puffydress"
@@ -283,7 +283,7 @@
 
 /obj/item/clothing/suit/vermillion
 	name = "vermillion clothing"
-	desc = "Some clothing."
+	desc = "Немного одежды."
 	icon_state = "vermillion"
 	item_state = "vermillion"
 	body_parts_covered = CHEST|GROIN|LEGS|ARMS|HANDS
@@ -294,15 +294,15 @@
 /obj/item/clothing/under/sweater/black/naomi
 	name = "worn black sweater"
 	mutantrace_variation = NONE
-	desc = "A well-loved sweater, showing signs of several cleanings and re-stitchings. And a few stains. Is that cat fur?"
+	desc = "Любимый свитер со следами нескольких чисток и перешивок. И несколько пятен. Это кошачья шерсть?"
 
 /obj/item/clothing/neck/petcollar/naomi
 	name = "worn pet collar"
-	desc = "A pet collar that looks well used."
+	desc = "Ошейник для питомца со следами долгого использования."
 
 /obj/item/clothing/neck/cloak/green
 	name = "Generic Green Cloak"
-	desc = "This cloak doesn't seem too special."
+	desc = "Этот плащ не кажется чем-то особенным."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "wintergreencloak"
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
@@ -312,7 +312,7 @@
 
 /obj/item/clothing/head/paperhat
 	name = "paperhat"
-	desc = "A piece of paper folded into neat little hat."
+	desc = "Лист бумаги, сложенный в аккуратную шапочку."
 	icon = 'icons/obj/clothing/hats.dmi'
 	icon_state = "paperhat"
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
@@ -320,7 +320,7 @@
 
 /obj/item/clothing/suit/toggle/labcoat/mad/techcoat
 	name = "Techomancers Labcoat"
-	desc = "An oddly special looking coat."
+	desc = "Пальто необычного вида."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "rdcoat"
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
@@ -329,14 +329,14 @@
 
 /obj/item/custom/leechjar
 	name = "Jar of Leeches"
-	desc = "A dubious cure-all. The cork seems to be sealed fairly well, and the glass impossible to break."
+	desc = "Сомнительная панацея. Пробка, кажется, закупорена довольно плотно, а стекло невозможно разбить."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "leechjar"
 	item_state = "leechjar"
 
 /obj/item/clothing/neck/devilwings
 	name = "Strange Wings"
-	desc = "These strange wings look like they once attached to something... or someone...? Whatever the case, their presence makes you feel uneasy.."
+	desc = "Эти странные крылья выглядят так, словно когда-то были прикреплены к чему-то... или кому-то...? В любом случае, их присутствие заставляет вас чувствовать себя неловко.."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "devilwings"
 	mob_overlay_icon = 'modular_citadel/icons/mob/clothing/devilwings64x64.dmi'
@@ -346,7 +346,7 @@
 
 /obj/item/clothing/neck/flagcape
 	name = "Flag Cape"
-	desc = "A truly patriotic form of heroic attire."
+	desc = "Истинно патриотическая форма героического облачения."
 	icon = 'icons/obj/custom.dmi'
 	resistance_flags = FLAMMABLE
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
@@ -358,7 +358,7 @@
 	icon = 'icons/obj/custom.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
 	anthro_mob_worn_overlay ='icons/mob/clothing/feet_digi.dmi'
-	desc = "Comfy Lucky Jackboots with the word Luck on them."
+	desc = "Удобные сапоги Lucky Jackboots с надписью Luck."
 	item_state = "luckyjack"
 	icon_state = "luckyjack"
 
@@ -367,7 +367,7 @@
 	name = "Divine Robes"
 	icon = 'icons/obj/custom.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
-	desc = "Heavenly robes of the kitsune Luna Pumpkin,you can feel radiance coming from them."
+	desc = "Небесные одежды кицунэ Луна Тыква, от них можно почувствовать исходящее сияние."
 	item_state = "Divine_robes"
 	icon_state = "Divine_robes"
 	fitted = FEMALE_UNIFORM_TOP
@@ -377,7 +377,7 @@
 	name = "Leon's Skimpy Outfit"
 	icon = 'icons/obj/custom.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
-	desc =  "A rather skimpy outfit."
+	desc =  "Довольно откровенный наряд."
 	item_state = "shark_cloth"
 	icon_state = "shark_cloth"
 	mutantrace_variation = NONE
@@ -386,14 +386,14 @@
 	name = "Mime's Overalls"
 	icon = 'icons/obj/custom.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
-	desc = "A less-than-traditional mime's attire, completed by a set of dorky-looking overalls."
+	desc = "Нетрадиционный наряд мима, дополненный дурацким комбинезоном."
 	item_state = "moveralls"
 	icon_state = "moveralls"
 	mutantrace_variation = NONE
 
 /obj/item/clothing/suit/hooded/cloak/zuliecloak
 	name = "Project: Zul-E"
-	desc = "A standard version of a prototype cloak given out by Nanotrasen higher ups. It's surprisingly thick and heavy for a cloak despite having most of it's tech stripped. It also comes with a bluespace trinket which calls it's accompanying hat onto the user. A worn inscription on the inside of the cloak reads 'Fleuret' ...the rest is faded away."
+	desc = "Стандартная версия прототипа плаща, выданная начальством НаноТрейзен. Он на удивление толстый и тяжелый для плаща, несмотря на то, что большая часть его технологий удалена. В комплект также входит блюспейс-брелок, который вызывает на пользователя соответствующую шляпу. Потертая надпись на внутренней стороне плаща гласит: «Fleuret»… остальное выцветло."
 	icon_state = "zuliecloak"
 	item_state = "zuliecloak"
 	icon = 'icons/obj/custom.dmi'
@@ -405,7 +405,7 @@
 
 /obj/item/clothing/head/hooded/cloakhood/zuliecloak
 	name = "NT Special Issue"
-	desc = "This hat is unquestionably the best one, bluespaced to and from CentComm. It smells of Fish and Tea with a hint of antagonism"
+	desc = "Эта шляпа, несомненно, лучшая из всех. Её пересылают на ЦентКом и обратно через блюспейс. Пахнет рыбой и чаем с ноткой антагонизма."
 	icon_state = "zuliecap"
 	item_state = "zuliecap"
 	icon = 'icons/obj/custom.dmi'
@@ -415,7 +415,7 @@
 
 /obj/item/clothing/suit/blackredgold
 	name = "Multicolor Coat"
-	desc = "An oddly special looking coat with black, red, and gold"
+	desc = "Странно особенное пальто черного, красного и золотого цветов."
 	icon = 'icons/obj/custom.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
 	icon_state = "redgoldjacket"
@@ -425,7 +425,7 @@
 
 /obj/item/clothing/suit/kimono
 	name = "Blue Kimono"
-	desc = "A traditional kimono, this one is blue with purple flowers."
+	desc = "Традиционное кимоно синего цвета с фиолетовыми цветами."
 	icon_state = "kimono"
 	item_state = "kimono"
 	icon = 'icons/obj/custom.dmi'
@@ -435,7 +435,7 @@
 
 /obj/item/clothing/suit/commjacket
 	name = "Dusty Commisar's Cloak"
-	desc = "An Imperial Commisar's Coat, straight from the frontline of battle, filled with dirt, bulletholes, and dozens of little pockets. Alongside a curious golden eagle sitting on it's left breast, the marking '200th Venoland' is clearly visible on the inner workings of the coat. It certainly holds an imposing flair, however."
+	desc = "Пальто имперского комиссара прямо с передовой: грязь, пулевые отверстия и десятки маленьких карманов. Слева на груди — необычный золотой орёл, а на подкладке отчётливо видна надпись «200th Venoland». И всё же выглядит оно весьма внушительно."
 	icon_state = "commjacket"
 	item_state = "commjacket"
 	icon = 'icons/obj/custom.dmi'
@@ -445,7 +445,7 @@
 
 /obj/item/clothing/under/custom/mw2_russian_para
 	name = "Russian Paratrooper Jumper"
-	desc = "A Russian made old paratrooper jumpsuit, has many pockets for easy storage of gear from a by gone era. As bulky as it looks, its shockingly light!"
+	desc = "Старинный десантный комбинезон российского производства имеет множество карманов для удобного хранения снаряжения ушедшей эпохи. Каким бы громоздким он ни выглядел, он потрясающе легкий!"
 	icon_state = "mw2_russian_para"
 	item_state = "mw2_russian_para"
 	alternate_screams = RUSSIAN_SCREAMS
@@ -456,7 +456,7 @@
 
 /obj/item/clothing/gloves/longblackgloves
 	name = "Luna's Gauntlets"
-	desc = "These gloves seem to have a coating of slime fluid on them, you should possibly return them to their rightful owner."
+	desc = "Кажется, эти перчатки покрыты слоем слизи, возможно, вам следует вернуть их законному владельцу."
 	icon_state = "longblackgloves"
 	item_state = "longblackgloves"
 	icon = 'icons/obj/custom.dmi'
@@ -464,7 +464,7 @@
 
 /obj/item/clothing/under/custom/trendy_fit
 	name = "Trendy Fitting Clothing"
-	desc = "An outfit straight from the boredom of space, its the type of thing only someone trying to entertain themselves on the way to their next destination would wear."
+	desc = "Наряд прямо из скуки космоса, такую вещь может носить только тот, кто пытается развлечься по пути к следующему пункту назначения."
 	icon_state = "trendy_fit"
 	item_state = "trendy_fit"
 	icon = 'icons/obj/custom.dmi'
@@ -473,7 +473,7 @@
 
 /obj/item/clothing/head/blueberet
 	name = "Atmos Beret"
-	desc = "A fitted beret designed to be worn by Atmos Techs."
+	desc = "Плотно сидящий берет для атмосферных техников."
 	icon_state = "blueberet"
 	item_state = "blueberet"
 	icon = 'icons/obj/custom.dmi'
@@ -482,7 +482,7 @@
 
 /obj/item/clothing/head/flight
 	name = "flight goggles"
-	desc = "Old style flight goggles with a leather cap attached."
+	desc = "Летные очки старого образца с кожаной кепкой."
 	icon_state = "flight-g"
 	item_state = "flight-g"
 	icon = 'icons/obj/custom.dmi'
@@ -490,7 +490,7 @@
 
 /obj/item/clothing/neck/necklace/onion
 	name = "Onion Necklace"
-	desc = "A string of onions sequenced together to form a necklace."
+	desc = "Пучок лука, соединенный вместе, образует ожерелье."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "onion"
 	item_state = "onion"
@@ -555,13 +555,13 @@
 
 /obj/item/clothing/neck/cloak/polychromic/polyce
 	name = "polychromic embroidered cloak"
-	desc = "A fancy cloak embroidered with polychromatic thread in a pattern that reminds one of the wielders of unlimited power."
+	desc = "Роскошный плащ, расшитый полихромной нитью узором, напоминающим об обладателе неограниченной власти."
 	icon_state = "polyce"
 	poly_colors = list("#808080", "#8CC6FF", "#FF3535")
 
 /obj/item/clothing/under/custom/customskirt
 	name = "unzipped atmos skirt"
-	desc = "atmos jumpsuit skirt with the top half zipped down and wrapped around the waist."
+	desc = "Юбка-комбинезон атмосферного техника с расстёгнутой и обёрнутой вокруг талии верхней половиной."
 	icon_state = "atmos_skirt"
 	item_state = "atmos_skirt"
 	icon = 'icons/obj/custom.dmi'
@@ -570,7 +570,7 @@
 
 /obj/item/clothing/head/halo
 	name = "transdimensional halo"
-	desc = "An oddly shaped halo that magically hovers above the head."
+	desc = "нимб странной формы, волшебным образом парящий над головой."
 	icon_state = "halo"
 	item_state = "halo"
 	icon = 'icons/mob/clothing/custom_w.dmi'
@@ -579,7 +579,7 @@
 
 /obj/item/clothing/under/custom/vest
 	name = "vest"
-	desc = "A vest with a shirt underlining it."
+	desc = "Жилет с рубашкой под ним."
 	icon_state = "vest"
 	item_state = "vest"
 	icon = 'icons/obj/custom.dmi'
@@ -588,7 +588,7 @@
 
 /obj/item/clothing/suit/custom/exo
 	name = "Full ExoFrame"
-	desc = "A suit specially designed for those who live and breath hardware with custom tooled robotic manipulators for working with precision even on the most hazardous of jobs."
+	desc = "Костюм для тех, кто живёт техникой. Оснащён специально изготовленными роботизированными манипуляторами для точной работы даже в самых опасных условиях."
 	icon_state = "frame"
 	item_state = "frame"
 	icon = 'icons/obj/custom.dmi'
@@ -597,7 +597,7 @@
 
 /obj/item/clothing/neck/petcollar/donorchoker
 	name = "NT Choker"
-	desc = "NT property since January 21st,  2562."
+	desc = "Собственность NT с 21 января 2562 года."
 	icon = 'icons/obj/custom.dmi'
 	icon_state = "choker"
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
@@ -605,7 +605,7 @@
 
 /obj/item/clothing/mask/breath/mmask
 	name = "Strange Metal Mask"
-	desc = "An odd metal mask."
+	desc = "Странная металлическая маска."
 	icon = 'icons/obj/custom.dmi'
 	item_state = "mmask"
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
@@ -614,7 +614,7 @@
 
 /obj/item/clothing/under/smaiden
 	name = "shrine maiden outfit"
-	desc = "Seems questionably tight for religious purposes."
+	desc = "Кажется сомнительно тесным для религиозных целей."
 	icon_state = "smaiden"
 	item_state = "smaiden"
 	icon = 'icons/obj/custom.dmi'
@@ -623,7 +623,7 @@
 
 /obj/item/clothing/suit/spacehoodie
 	name = "space hoodie"
-	desc = "You are not sure why this hoodie exists... but it does and it is comfortable."
+	desc = "Вы не знаете, почему существует эта толстовка... но она есть, и она удобна."
 	icon_state = "starhoodie"
 	item_state = "starhoodie"
 	icon = 'icons/obj/custom.dmi'
@@ -633,7 +633,7 @@
 // Poker chips: /obj/item/coin/Initialize overwrites icon_state to economy.dmi sprites; restore custom art after ..()
 /obj/item/coin/pokerchip
 	name = "poker chip"
-	desc = "A poker chip."
+	desc = "Покерная фишка."
 	icon = 'icons/obj/custom.dmi'
 	custom_materials = list()
 	material_flags = NONE
@@ -658,27 +658,27 @@
 
 /obj/item/coin/pokerchip/red
 	name = "red pokerchip"
-	desc = "A red pokerchip."
+	desc = "Красная фишка для покера."
 	chip_icon = "c_red"
 
 /obj/item/coin/pokerchip/blue
 	name = "blue pokerchip"
-	desc = "A blue pokerchip."
+	desc = "Синяя фишка для покера."
 	chip_icon = "c_blue"
 
 /obj/item/coin/pokerchip/green
 	name = "green pokerchip"
-	desc = "A green pokerchip."
+	desc = "Зеленая фишка для покера."
 	chip_icon = "c_green"
 
 /obj/item/coin/pokerchip/black
 	name = "black pokerchip"
-	desc = "A black pokerchip."
+	desc = "Черная фишка для покера."
 	chip_icon = "c_black"
 
 /obj/item/storage/box/pockerchips
 	name = "tray of pocker chips"
-	desc = "A tray of green, red, blue, and black pocker chips."
+	desc = "Поднос с зелеными, красными, синими и черными фишками для покера."
 	icon_state = "c_holder"
 	icon = 'icons/obj/custom.dmi'
 	illustration=null
@@ -704,7 +704,7 @@
 
 /obj/item/clothing/head/assu_helmet/bp_helmet
 	name = "Old bullet proof helmet"
-	desc = "Old version style BP helmet. That helmet without armor plates soo without em that simple cool styled helmet"
+	desc = "Шлем BP старой версии. Этот шлем без броневых пластин, такой простой шлем в крутом стиле."
 	icon_state = "epic_bp_helmet"
 	icon = 'icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/head.dmi'

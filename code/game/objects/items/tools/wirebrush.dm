@@ -3,7 +3,7 @@
  */
 /obj/item/wirebrush
 	name = "wirebrush"
-	desc = "A tool used to scrub rust thoroughly off walls. Not for hair!"
+	desc = "Инструмент, используемый для тщательного удаления ржавчины со стен. Не для волос!"
 	icon = 'modular_bluemoon/icons/obj/tools_wirebrush.dmi'
 	icon_state = "wirebrush"
 	tool_behaviour = TOOL_RUSTSCRAPER

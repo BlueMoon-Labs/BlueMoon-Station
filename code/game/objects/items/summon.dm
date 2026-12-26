@@ -15,7 +15,7 @@
  */
 /obj/item/summon
 	name = "a horrifying mistake"
-	desc = "Why does this exist?"
+	desc = "Почему это существует?"
 	/// datum type
 	var/host_type
 	/// number of summons
@@ -75,7 +75,7 @@
 
 /obj/item/summon/sword
 	name = "spectral blade"
-	desc = "An eldritch blade that summons phantasms to attack one's enemies."
+	desc = "Жуткий клинок, вызывающий фантомы для нападения на врагов."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "spectral"
 	item_state = "spectral"

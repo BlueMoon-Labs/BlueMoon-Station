@@ -1,7 +1,7 @@
 /obj/item/lipstick
 	gender = PLURAL
 	name = "red lipstick"
-	desc = "A generic brand of lipstick."
+	desc = "Губная помада заурядной марки."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "lipstick"
 	w_class = WEIGHT_CLASS_TINY
@@ -49,7 +49,7 @@
 
 /obj/item/lipstick/black/death
 	name = "\improper Kiss of Death"
-	desc = "An incredibly potent tube of lipstick made from the venom of the dreaded Yellow Spotted Space Lizard, as deadly as it is chic. Try not to smear it!"
+	desc = "Тюбик невероятно ядовитой помады из яда страшной жёлтопятнистой космической ящерицы. Помада столь же смертоносна, сколь и шикарна. Постарайтесь не размазать!"
 	closed_icon_state = "lipstick_death"
 	lipstick_trait = TRAIT_KISS_OF_DEATH
 
@@ -203,7 +203,7 @@
 
 /obj/item/razor
 	name = "electric razor"
-	desc = "The latest and greatest power razor born from the science of shaving."
+	desc = "Новейшая и лучшая электробритва, рождённая наукой о бритье."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "razor"
 	flags_1 = CONDUCT_1

@@ -1,6 +1,6 @@
 /obj/item/storage/belt/grenade/fire_grenade
 	name = "firetrooper belt"
-	desc = "A belt for holding lots of incendiary grenades."
+	desc = "Ремень для хранения большого количества зажигательных гранат."
 	rad_flags = RAD_PROTECT_CONTENTS | RAD_NO_CONTAMINATE
 
 /obj/item/storage/belt/grenade/fire_grenade/ComponentInitialize()
@@ -28,7 +28,7 @@
 
 /obj/item/storage/belt/buscadero
 	name = "buscadero"
-	desc = "A buscadero for holding ammunition."
+	desc = "Бускадеро для хранения боеприпасов."
 	icon = 'modular_bluemoon/icons/obj/clothing/belts.dmi'
 	icon_state = "buscadero"
 	item_state = "utility"
@@ -107,7 +107,7 @@
 
 /obj/item/storage/belt/cowboy_holster
 	name = "Cowboy holster"
-	desc = "A holster to carry a speedloaders and revolvers	. WARNING: Badasses only."
+	desc = "Кобура для спидлоадеров и револьверов. ВНИМАНИЕ: только для крутых."
 	icon = 'modular_bluemoon/icons/obj/clothing/belts.dmi'
 	icon_state = "cowboy"
 	item_state = "utility"

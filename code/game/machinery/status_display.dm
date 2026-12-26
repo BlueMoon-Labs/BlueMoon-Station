@@ -56,7 +56,7 @@
 
 /obj/item/wallframe/status_display
 	name = "status display frame"
-	desc = "Used to build status displays, just secure to the wall."
+	desc = "Используется для создания индикаторов состояния, просто прикрепите к стене."
 	icon_state = "unanchoredstatusdisplay"
 	custom_materials = list(/datum/material/iron=14000, /datum/material/glass=8000)
 	result_path = /obj/machinery/status_display/evac
@@ -737,7 +737,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/status_display/ai, 32)
 	name = "Treadmill Monitor"
 	icon = 'icons/obj/status_display.dmi'
 	icon_state = "frame"
-	desc = "Monitors treadmill use."
+	desc = "Контролирует использование беговой дорожки."
 	anchored = 1
 	density = 0
 	maptext_height = 26

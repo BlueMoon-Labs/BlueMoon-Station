@@ -12,7 +12,7 @@
 
 /datum/supply_pack/engineering/shieldgen
 	name = "Anti-breach Shield Projector Crate"
-	desc = "Снова пробоины в корпусе? Ни слова больше с Nanotrasen Anti-Breach Shield Projector! Использует технологию силового поля, чтобы удерживать воздух внутри и космос снаружи. Содержит два проектора ."
+	desc = "Снова пробоины в корпусе? С проекторами защиты от разгерметизации НаноТрейзен проблема решена! Силовое поле удерживает воздух внутри, а космос — снаружи. Содержит два проектора."
 	cost = 2500
 	contains = list(/obj/machinery/shieldgen,
 					/obj/machinery/shieldgen)

@@ -79,7 +79,7 @@
 
 /obj/structure/table_frame/wood
 	name = "wooden table frame"
-	desc = "Four wooden legs with four framing wooden rods for a wooden table. You could easily pass through this."
+	desc = "Четыре деревянные ножки с четырьмя деревянными стержнями для деревянного стола. Вы могли бы легко пройти через это."
 	icon_state = "wood_frame"
 	framestack = /obj/item/stack/sheet/mineral/wood
 	framestackamount = 2
@@ -106,7 +106,7 @@
 
 /obj/structure/table_frame/brass
 	name = "brass table frame"
-	desc = "Four pieces of brass arranged in a square. It's slightly warm to the touch."
+	desc = "Четыре куска латуни, расположенные в форме квадрата. На ощупь он слегка теплый."
 	icon_state = "brass_frame"
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	framestack = /obj/item/stack/tile/brass

@@ -104,7 +104,7 @@
 
 /turf/open/floor/holofloor/carpet
 	name = "carpet"
-	desc = "Electrically inviting."
+	desc = "Электрически привлекательно."
 	icon = 'icons/turf/floors/carpet.dmi'
 	icon_state = "carpet"
 	floor_tile = /obj/item/stack/tile/carpet
@@ -129,7 +129,7 @@
 /turf/open/floor/holofloor/snow
 	gender = PLURAL
 	name = "snow"
-	desc = "Looks cold."
+	desc = "Выглядит холодно."
 	icon = 'icons/turf/snow.dmi'
 	icon_state = "snow"
 	slowdown = 2
@@ -166,7 +166,7 @@
 
 /turf/open/floor/holofloor/ice
 	name = "ice sheet"
-	desc = "A sheet of solid ice. Looks slippery."
+	desc = "Пласт твёрдого льда. Выглядит скользко."
 	icon = 'icons/turf/floors/ice_turf.dmi'
 	icon_state = "unsmooth"
 	baseturfs = /turf/open/floor/holofloor/ice

@@ -1,6 +1,6 @@
 /datum/action/cooldown/bloodsucker/targeted/brawn
 	name = "Brawn"
-	desc = "Snap restraints, break lockers and doors, or deal terrible damage with your bare hands."
+	desc = "Разрывайте путы, ломайте шкафы и двери или наносите страшные увечья голыми руками."
 	button_icon_state = "power_strength"
 	power_explanation = "Brawn:\n\
 		Click any person to bash into them, break restraints you have or knocking a grabber down. Only one of these can be done per use.\n\

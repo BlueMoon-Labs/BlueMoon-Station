@@ -5,7 +5,7 @@
  */
 /obj/item/circuit_component/tonumber
 	display_name = "To Number"
-	desc = "A component that converts its input (a string) to a number. If there's text in the input, it'll only consider it if it starts with a number. It will take that number and ignore the rest."
+	desc = "Компонент, преобразующий входную строку в число. Если строка содержит текст, преобразование возможно только при наличии числа в её начале: оно будет извлечено, а остальное — отброшено."
 
 	/// The input port
 	var/datum/port/input/input_port

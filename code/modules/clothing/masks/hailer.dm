@@ -361,7 +361,7 @@ GLOBAL_LIST_EMPTY(sechailers)
 
 /obj/item/clothing/mask/gas/sechailer/swat/spacepol
 	name = "spacepol mask"
-	desc = "A close-fitting tactical mask created in cooperation with a certain megacorporation, comes with an especially aggressive Compli-o-nator 3000."
+	desc = "Плотно прилегающая тактическая маска, созданная совместно с некой мегакорпорацией, поставляется в комплекте с особо агрессивным Компли-о-натором 3000."
 	icon_state = "spacepol"
 	item_state = "spacepol"
 	mutantrace_variation = STYLE_MUZZLE

@@ -224,7 +224,7 @@
 
 /atom/movable/screen/alert/status_effect/asleep
 	name = "Asleep"
-	desc = "You've fallen asleep. Wait a bit and you should wake up. Unless you don't, considering how helpless you are."
+	desc = "Вы заснули. Подождите немного, и вы должны проснуться. Если вообще проснётесь: сейчас вы совершенно беспомощны."
 	icon_state = "asleep"
 
 /datum/status_effect/staggered
@@ -311,7 +311,7 @@
 
 /atom/movable/screen/alert/status_effect/stasis
 	name = "Stasis"
-	desc = "Your biological functions have halted. You could live forever this way, but it's pretty boring."
+	desc = "Ваши биологические функции остановились. Так можно было бы жить вечно, но это довольно скучно."
 	icon_state = "stasis"
 
 /datum/status_effect/robotic_emp
@@ -338,7 +338,7 @@
 
 /atom/movable/screen/alert/status_effect/mesmerized
 	name = "Mesmerized"
-	desc = "You can't tear your sight from who is in front of you... their gaze is simply too enthralling.."
+	desc = "Невозможно оторвать взгляд от того, кто перед тобой... его взгляд просто завораживает..."
 	icon = 'icons/mob/actions/bloodsucker.dmi'
 	icon_state = "power_mez"
 
@@ -409,7 +409,7 @@
 
 /atom/movable/screen/alert/status_effect/his_wrath
 	name = "His Wrath"
-	desc = "You fled from His Grace instead of feeding Him, and now you suffer."
+	desc = "Вы сбежали от Его Милости, вместо того чтобы накормить Его, и теперь страдаете."
 	icon_state = "his_grace"
 	alerttooltipstyle = "hisgrace"
 
@@ -432,7 +432,7 @@
 
 /atom/movable/screen/alert/status_effect/belligerent
 	name = "Belligerent"
-	desc = "<b><font color=#880020>Kneel, her-eti'c.</font></b>"
+	desc = "<b><font color=#880020>На колени, еретик.</font></b>"
 	icon_state = "belligerent"
 	alerttooltipstyle = "clockcult"
 
@@ -1169,7 +1169,7 @@
 
 /atom/movable/screen/alert/status_effect/kindle
 	name = "Dazzling Lights"
-	desc = "Blinding light dances in your vision, stunning and silencing you. <i>Any damage taken will shorten the light's effects!</i>"
+	desc = "Ослепительный свет танцует перед вашими глазами, ошеломляя и заставляя вас замолчать. <i>Любой полученный урон сокращает действие света!</i>"
 	icon_state = "kindle"
 	alerttooltipstyle = "clockcult"
 
@@ -1195,7 +1195,7 @@
 
 /atom/movable/screen/alert/status_effect/ichorial_stain
 	name = "Ichorial Stain"
-	desc = "Your body is covered in blue ichor! You can't be revived by vitality matrices."
+	desc = "Ваше тело покрыто синей сукровицей! Вас невозможно оживить с помощью матриц жизненной силы."
 	icon_state = "ichorial_stain"
 	alerttooltipstyle = "clockcult"
 
@@ -1231,7 +1231,7 @@
 
 /atom/movable/screen/alert/status_effect/strandling
 	name = "Choking strand"
-	desc = "A magical strand of Durathread is wrapped around your neck, preventing you from breathing! Click this icon to remove the strand."
+	desc = "Волшебная нить дюраткани обвивает вашу шею, не давая дышать! Нажмите на этот значок, чтобы снять нить."
 	icon_state = "his_grace"
 	alerttooltipstyle = "hisgrace"
 	clickable_glow = TRUE
@@ -1282,7 +1282,7 @@
 
 /atom/movable/screen/alert/status_effect/trance
 	name = "Trance"
-	desc = "Everything feels so distant, and you can feel your thoughts forming loops inside your head..."
+	desc = "Все кажется таким далеким, и ты чувствуешь, как мысли образуют петли в твоей голове..."
 	icon_state = "high"
 
 /datum/status_effect/trance/tick()
@@ -1416,7 +1416,7 @@
 
 /atom/movable/screen/alert/status_effect/dna_melt
 	name = "Genetic Breakdown"
-	desc = "I don't feel so good. Your body can't handle the mutations! You have one minute to remove your mutations, or you will be met with a horrible fate."
+	desc = "Что-то мне нехорошо. Ваше тело не справляется с мутациями! У вас есть одна минута, чтобы избавиться от них, иначе вас постигнет ужасная судьба."
 	icon_state = "dna_melt"
 
 /datum/status_effect/fake_virus

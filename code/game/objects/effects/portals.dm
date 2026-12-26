@@ -13,7 +13,7 @@
 
 /obj/effect/portal
 	name = "portal"
-	desc = "Looks unstable. Best to test it with the clown."
+	desc = "Выглядит нестабильно. Лучше всего проверить это с клоуном."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "portal"
 	anchored = TRUE
@@ -180,7 +180,7 @@
 
 /obj/effect/portal/permanent
 	name = "permanent portal"
-	desc = "An unwavering portal that will never fade."
+	desc = "Непоколебимый портал, который никогда не исчезнет."
 	hardlinked = FALSE // dont qdel my portal nerd
 	force_teleport = TRUE // force teleports because they're a mapmaker tool
 	var/id // var edit or set id in map editor
@@ -200,7 +200,7 @@
 
 /obj/effect/portal/permanent/one_way // doesn't have a return portal, can have multiple exits, /obj/effect/landmark/portal_exit to mark them
 	name = "one-way portal"
-	desc = "You get the feeling that this might not be the safest thing you've ever done."
+	desc = "У вас возникает ощущение, что это, возможно, не самое безопасное, что вы когда-либо делали."
 
 /obj/effect/portal/permanent/one_way/set_linked()
 	if(!id)
@@ -216,7 +216,7 @@
 
 /obj/effect/portal/permanent/one_way/one_use
 	name = "one-use portal"
-	desc = "This is probably the worst decision you'll ever make in your life."
+	desc = "Вероятно, это худшее решение, которое вы когда-либо принимали в своей жизни."
 
 /obj/effect/portal/permanent/one_way/one_use/teleport(atom/movable/M, force = FALSE)
 	. = ..()

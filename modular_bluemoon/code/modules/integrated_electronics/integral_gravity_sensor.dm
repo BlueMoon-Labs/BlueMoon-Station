@@ -1,7 +1,7 @@
 /obj/item/integrated_circuit/input/gravity_sensor
 
 	name = "gravity sensor"
-	desc = "A circuit designed for determining the presence of gravitational forces"
+	desc = "Схема, предназначенная для определения наличия гравитационных сил"
 	icon_state = "gps"
 	extended_desc = "Универсальная схема, включающая в себя акселерометр и гравиметр. При пульсации входного пина, определяет, воздействуют ли на интегральный корпус гравитационные силы."
 	complexity = 2

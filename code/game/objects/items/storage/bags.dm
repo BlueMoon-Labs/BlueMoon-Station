@@ -32,7 +32,7 @@
 // -----------------------------
 /obj/item/storage/bag/trash
 	name = "trash bag"
-	desc = "It's the heavy-duty black polymer kind. Time to take out the trash!"
+	desc = "Прочный чёрный полимерный мешок. Пора выносить мусор!"
 	icon = 'icons/obj/janitor.dmi'
 	icon_state = "trashbag"
 	item_state = "trashbag"
@@ -87,7 +87,7 @@
 
 /obj/item/storage/bag/trash/bluespace
 	name = "trash bag of holding"
-	desc = "The latest and greatest in custodial convenience, a trashbag that is capable of holding vast quantities of garbage."
+	desc = "Последнее слово в удобстве уборки — мешок, вмещающий огромное количество мусора."
 	icon_state = "bluetrashbag"
 	item_state = "bluetrashbag"
 	item_flags = NO_MAT_REDEMPTION
@@ -110,7 +110,7 @@
 
 /obj/item/storage/bag/ore
 	name = "mining satchel"
-	desc = "This little bugger can be used to store and transport ores."
+	desc = "Эту мелкую штуковину можно использовать для хранения и переноски руды."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "satchel"
 	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_POCKETS
@@ -212,7 +212,7 @@
 
 /obj/item/storage/bag/ore/large
 	name = "large mining satchel"
-	desc = "This bag can hold three times the ore in many small pockets. Shockingly foldable and compact for its volume."
+	desc = "Эта сумка вмещает втрое больше руды во множестве маленьких карманов. Удивительно легко складывается и компактна при такой вместимости."
 
 /obj/item/storage/bag/ore/large/ComponentInitialize()
 	. = ..()
@@ -225,7 +225,7 @@
 
 /obj/item/storage/bag/ore/holding //miners, your messiah has arrived
 	name = "mining satchel of holding"
-	desc = "A revolution in convenience, this satchel allows for huge amounts of ore storage. It's been outfitted with anti-malfunction safety measures."
+	desc = "Революция в удобстве: эта сумка вмещает огромные объёмы руды. Оснащена средствами защиты от сбоев."
 	icon_state = "satchel_bspace"
 
 /obj/item/storage/bag/ore/holding/ComponentInitialize()
@@ -260,13 +260,13 @@
 
 /obj/item/storage/bag/plants/portaseeder
 	name = "portable seed extractor"
-	desc = "For the enterprising botanist on the go. Less efficient than the stationary model, it creates one seed per plant."
+	desc = "Для предприимчивого ботаника в пути. Менее эффективна, чем стационарная модель: создаёт одно семя из каждого растения."
 	icon_state = "portaseeder"
 
 /obj/item/storage/bag/plants/portaseeder/verb/dissolve_contents()
 	set name = "Activate Seed Extraction"
 	set category = "Object"
-	set desc = "Activate to convert your plants into plantable seeds."
+	set desc = "Активируйте, чтобы превратить ваши растения в семена, пригодные для посадки."
 	var/mob/living/L = usr
 	if(istype(L) && !CHECK_MOBILITY(L, MOBILITY_USE))
 		return
@@ -281,7 +281,7 @@
 
 /obj/item/storage/bag/sheetsnatcher
 	name = "sheet snatcher"
-	desc = "A patented Nanotrasen storage system designed for any kind of mineral sheet."
+	desc = "Запатентованная система хранения НаноТрейзен для листов любых минеральных материалов."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "sheetsnatcher"
 
@@ -319,7 +319,7 @@
 
 /obj/item/storage/bag/books
 	name = "book bag"
-	desc = "A bag for books."
+	desc = "Сумка для книг."
 	icon = 'icons/obj/library.dmi'
 	icon_state = "bookbag"
 	item_state = "bookbag"
@@ -343,7 +343,7 @@
 	name = "serving tray"
 	icon = 'icons/obj/food/containers.dmi'
 	icon_state = "tray"
-	desc = "A metal tray to lay food on."
+	desc = "Металлический поднос, на который можно положить еду."
 	force = 5
 	throwforce = 10
 	throw_speed = 3
@@ -406,13 +406,13 @@
 	name = "cafeteria tray"
 	icon = 'icons/obj/food/containers.dmi'
 	icon_state = "foodtray"
-	desc = "A cheap metal tray to pile today's meal onto."
+	desc = "Дешевый металлический поднос, на который можно сложить сегодняшнюю еду."
 
 //bluespace tray, holds more items
 /obj/item/storage/bag/tray/bluespace
 	name = "bluespace tray"
 	icon_state = "bluespace_tray"
-	desc = "A tray created using bluespace technology to fit more food on it."
+	desc = "Поднос, созданный по технологии блюспейс, чтобы на нем помещалось больше еды."
 	max_items = 30 // far more items
 	custom_materials = list(/datum/material/iron = 2000, /datum/material/bluespace = 500)
 
@@ -425,7 +425,7 @@
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bag"
 	item_state = "bag"
-	desc = "A bag for storing pills, patches, and bottles."
+	desc = "Сумка для хранения таблеток, пластырей и флаконов."
 	slot_flags = ITEM_SLOT_BELT
 	resistance_flags = FLAMMABLE
 
@@ -446,7 +446,7 @@
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "biobag"
 	item_state = "biobag"
-	desc = "A bag for the safe transportation and disposal of biowaste and other biological materials."
+	desc = "Сумка для безопасной транспортировки и утилизации биоотходов и других биологических материалов."
 	slot_flags = ITEM_SLOT_BELT
 	resistance_flags = FLAMMABLE
 
@@ -464,7 +464,7 @@
 	name = "bio bag of holding"
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bspace_biobag"
-	desc = "A bag for the safe transportation and disposal of biowaste and other biological materials."
+	desc = "Сумка для безопасной транспортировки и утилизации биоотходов и других биологических материалов."
 	rad_flags = RAD_PROTECT_CONTENTS | RAD_NO_CONTAMINATE
 
 /obj/item/storage/bag/bio/holding/ComponentInitialize()
@@ -475,7 +475,7 @@
 
 /obj/item/storage/bag/ammo
 	name = "ammo pouch"
-	desc = "A pouch for your ammo that goes in your pocket."
+	desc = "Подсумок для патронов, который помещается в карман."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "ammopouch"
 	slot_flags = ITEM_SLOT_POCKETS
@@ -496,7 +496,7 @@ Bag for holding materials
 */
 /obj/item/storage/bag/material
 	name = "material pouch"
-	desc = "A pouch for sheets and RCD ammunition that manages to hang where you would normally put things in your pocket."
+	desc = "Подсумок для листов материалов и зарядов РСУ, который можно носить вместо обычных карманных вещей."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "materialpouch"
 	slot_flags = ITEM_SLOT_POCKETS
@@ -521,7 +521,7 @@ Bag for holding materials
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "construction_bag"
 	item_state = "construction_bag"
-	desc = "A bag for storing small construction components."
+	desc = "Сумка для хранения мелких строительных деталей."
 	w_class = WEIGHT_CLASS_TINY
 	resistance_flags = FLAMMABLE
 
