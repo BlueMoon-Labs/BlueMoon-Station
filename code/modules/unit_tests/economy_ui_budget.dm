@@ -304,7 +304,8 @@
 	TEST_ASSERT(!findtext(answer, ".."), "В ответе две точки подряд: [answer]")
 	econ_test_set_balance(medical.account, price * 10 + medical.owed_to_staff())
 	var/datum/bank_account/account = econ_account_of(worker)
-	medical.auto_approve_after["[account.account_id]"] = world.time + 5 MINUTES
+	// Проверяем округление вверх вдали от границы минуты: world.time бывает дробным.
+	medical.auto_approve_after["[account.account_id]"] = world.time + 4 MINUTES + 30 SECONDS
 	answer = press(worker, app, "request", list("pack" = "[cheap.type]", "reason" = "тест"))
 	TEST_ASSERT(findtext(answer, "Без одобрения снова через 5 мин."), "Ответ не называет перерыв: [answer]")
 	TEST_ASSERT(!findtext(answer, "В бюджете сейчас"), "Ответ жалуется на деньги, которых хватает: [answer]")

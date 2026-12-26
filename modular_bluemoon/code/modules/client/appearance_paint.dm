@@ -159,11 +159,12 @@
 					var/cell = copytext(row, index, index + 6)
 					if(cell != APPEARANCE_PAINT_EMPTY && ISINRANGE(pixel_x, 1, right - left))
 						if(cell == APPEARANCE_PAINT_ERASED)
-							// Отмечаем стирание непрозрачным пикселем на отдельной маске.
+							// Белое поле сохраняет исходную альфу, чёрные точки станут отверстиями.
 							if(!erase_mask)
 								erase_mask = icon('icons/blanks/32x32.dmi', "nothing")
 								erase_mask.Crop(1, 1, right - left, top - bottom)
-							erase_mask.DrawBox("#ffffff", pixel_x, pixel_y, pixel_x, pixel_y)
+								erase_mask.DrawBox("#ffffff", 1, 1, right - left, top - bottom)
+							erase_mask.DrawBox("#000000", pixel_x, pixel_y)
 						else
 							var/original_pixel = frame.GetPixel(pixel_x, pixel_y)
 							var/present = original_pixel && copytext(original_pixel, 8) != "00"
@@ -172,7 +173,8 @@
 								frame.DrawBox("#[cell][alpha]", pixel_x, pixel_y)
 					pixel_x++
 			if(erase_mask)
-				frame.Blend(generate_icon_alpha_mask(erase_mask), ICON_MULTIPLY)
+				erase_mask.SwapColor("#000000", null)
+				frame.AddAlphaMask(erase_mask)
 			var/delay = frame_index <= length(delays) ? delays[frame_index] : null
 			result.Insert(frame, "", dir, frame_index, FALSE, delay = delay)
 	return list(fcopy_rsc(result), left, bottom, original.icon)
