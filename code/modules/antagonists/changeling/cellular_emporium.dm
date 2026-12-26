@@ -42,6 +42,10 @@
 	data["can_readapt"] = can_readapt
 	data["genetic_points_remaining"] = genetic_points_remaining
 	data["absorbed_dna_count"] = absorbed_dna_count
+	data["evolution_active"] = changeling.evolution_active
+	data["evolution_biomass"] = changeling.evolution_biomass
+	data["evolution_stage_name"] = changeling.evolution_active ? changeling.get_evolution_stage_name() : null
+	data["evolution_next_biomass"] = changeling.evolution_active ? changeling.get_next_evolution_biomass() : null
 
 	var/list/abilities = list()
 

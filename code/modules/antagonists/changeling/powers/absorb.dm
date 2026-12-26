@@ -22,7 +22,17 @@
 		return
 
 	var/mob/living/carbon/target = user.pulling
-	return changeling.can_absorb_dna(target)
+	if(!changeling.can_absorb_dna(target))
+		return
+	if(changeling.evolution_active)
+		if(changeling.harvest_uses >= changeling.evolution_harvest_limit)
+			to_chat(user, span_warning("Лимит заборов ДНК исчерпан. Использовано: [changeling.harvest_uses] из [changeling.evolution_harvest_limit]."))
+			return
+		if(!COOLDOWN_FINISHED(changeling, evolution_absorb_cd))
+			var/minutes_left = round(COOLDOWN_TIMELEFT(changeling, evolution_absorb_cd) / (1 MINUTES))
+			to_chat(user, span_warning("Поглощение пока недоступно. Осталось минут: [minutes_left]."))
+			return
+	return TRUE
 
 
 
@@ -50,12 +60,18 @@
 
 	if(!is_antag_training_atom(user))
 		SSblackbox.record_feedback("nested tally", "changeling_powers", 1, list("Absorb DNA", "4"))
+	if(changeling.evolution_active && changeling.harvest_uses >= changeling.evolution_harvest_limit && !changeling.has_dna(target.dna))
+		to_chat(user, span_warning("Лимит заборов ДНК исчерпан. Использовано: [changeling.harvest_uses] из [changeling.evolution_harvest_limit]."))
+		changeling.isabsorbing = 0
+		return
+
 	user.visible_message("<span class='danger'>[user] sucks the fluids from [target]!</span>", "<span class='notice'>We have absorbed [target].</span>")
 	to_chat(target, "<span class='userdanger'>You are absorbed by the changeling!</span>")
 
 	if(!changeling.has_dna(target.dna))
 		changeling.add_new_profile(target)
 		changeling.trueabsorbs++
+		changeling.register_evolution_harvest(20)
 
 	if(user.nutrition < NUTRITION_LEVEL_WELL_FED)
 		user.adjust_nutrition(target.nutrition, NUTRITION_LEVEL_WELL_FED)
@@ -119,7 +135,19 @@
 			changeling.absorbedcount += (target_ling.absorbedcount)
 			target_ling.stored_profiles.len = 1
 			target_ling.absorbedcount = 0
+			var/ling_biomass_bonus = 20 + round(target_ling.evolution_biomass * 1.5)
+			target_ling.evolution_biomass = 0
+			target_ling.evolution_stage = 0
+			target_ling.evolution_level = 1
+			target_ling.harvest_uses = 0
+			if(target_ling.evolution_active)
+				target_ling.refresh_evolution_component()
+				SStgui.update_uis(target_ling)
+			changeling.add_evolution_biomass(ling_biomass_bonus)
 
+
+	if(changeling.evolution_active)
+		COOLDOWN_START(changeling, evolution_absorb_cd, 10 MINUTES)
 
 	changeling.chem_charges=min(changeling.chem_charges+10, changeling.chem_storage)
 

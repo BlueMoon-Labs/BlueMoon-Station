@@ -154,6 +154,9 @@
 	for(var/path in all_powers)
 		var/datum/action/changeling/S = new path()
 		if(!S.dna_cost)
+			if(evolution_active && evolution_power_stage(path) > evolution_stage)
+				qdel(S)
+				continue
 			if(!has_sting(S))
 				purchasedpowers += S
 				S.on_purchase(owner.current,TRUE)
@@ -162,7 +165,10 @@
 	totalpurchases = 0
 
 /datum/antagonist/changeling/proc/regain_powers()//for when action buttons are lost and need to be regained, such as when the mind enters a new mob
-	emporium_action.Grant(owner.current)
+	restore_info_button(owner.current)
+	if(istype(owner.current, /mob/living/simple_animal/hostile/changeling_hunter))
+		return
+	emporium_action?.Grant(owner.current)
 	for(var/power in purchasedpowers)
 		var/datum/action/changeling/S = power
 		if(istype(S) && S.needs_button)
@@ -221,6 +227,9 @@
 	geneticpoints -= thepower.dna_cost
 	purchasedpowers += thepower
 	thepower.on_purchase(owner.current)//Grant() is ran in this proc, see changeling_powers.dm
+	account_power_loudness(thepower)
+
+/datum/antagonist/changeling/proc/account_power_loudness(datum/action/changeling/thepower)
 	loudtotal += thepower.loudness
 	totalpurchases++
 	var/oldloudness = loudfactor
@@ -261,7 +270,10 @@
 			chem_charges = min(max(0, chem_charges + chem_recharge_rate - chem_recharge_slowdown), chem_storage)
 			geneticdamage = max(0, geneticdamage-1)
 		owner.current.hud_used?.lingchemdisplay?.invisibility = 0
-		owner.current.hud_used?.lingchemdisplay?.maptext = FORMAT_CHEM_CHARGES_TEXT(chem_charges)
+		var/chem_text = FORMAT_CHEM_CHARGES_TEXT(chem_charges)
+		if(evolution_active)
+			chem_text += MAPTEXT("<div align='center' valign='middle' style='position:relative; top:14px; left:6px'><font color='#66dd66'>L[evolution_level] [evolution_biomass]</font></div>")
+		owner.current.hud_used?.lingchemdisplay?.maptext = chem_text
 
 
 /datum/antagonist/changeling/proc/get_dna(dna_owner)
@@ -384,17 +396,27 @@
 	RegisterSignal(owner.current,COMSIG_LIVING_BIOLOGICAL_LIFE, PROC_REF(regenerate))
 	return
 
-/datum/antagonist/changeling/remove_innate_effects()
-	update_changeling_icons_removed()
-	UnregisterSignal(owner.current,COMSIG_LIVING_BIOLOGICAL_LIFE)
+/datum/antagonist/changeling/remove_innate_effects(mob/living/mob_override)
+	var/mob/living/current_body = mob_override || owner?.current
+	update_changeling_icons_removed(current_body)
+	if(current_body)
+		UnregisterSignal(current_body,COMSIG_LIVING_BIOLOGICAL_LIFE)
 	return
 
 
 /datum/antagonist/changeling/greet()
-	if (you_are_greet)
-		to_chat(owner.current, "<span class='boldannounce'>You are [changelingID], a changeling! You have absorbed and taken the form of a human.</span>")
-	to_chat(owner.current, "<span class='boldannounce'>Use say \"[MODE_TOKEN_CHANGELING] message\" to communicate with your fellow changelings.</span>")
-	to_chat(owner.current, "<b>You must complete the following tasks:</b>")
+	if(you_are_greet)
+		to_chat(owner.current, span_boldannounce("Вы генокрад [changelingID]. Экипаж узнаёт ваше лицо. Пусть так и останется."))
+		if(evolution_active)
+			to_chat(owner.current, span_notice("Текущая стадия: [get_evolution_stage_name()]. Собирайте новую ДНК жалом или поглощением. Способности откроются сами."))
+		else
+			to_chat(owner.current, span_notice("В этом раунде вы сами выбираете способности. Откройте клеточный эмпориум и потратьте очки генома."))
+		if(ui_name)
+			to_chat(owner.current, span_notice("В обзоре роли на вкладке «Панель» можно выбрать до пяти способностей и заменить их в любой момент."))
+	if(changeling_speak)
+		to_chat(owner.current, span_notice("Для связи с другими генокрадами начните сообщение с [MODE_TOKEN_CHANGELING]."))
+	if(length(objectives))
+		to_chat(owner.current, span_boldnotice("Ваши задачи:"))
 	owner.current.playsound_local(get_turf(owner.current), 'sound/ambience/antag/ling_aler.ogg', 100, FALSE, pressure_affected = FALSE)
 
 	owner.announce_objectives()
@@ -541,10 +563,13 @@
 	hud.join_hud(owner.current)
 	set_antag_hud(owner.current, "changeling")
 
-/datum/antagonist/changeling/proc/update_changeling_icons_removed()
+/datum/antagonist/changeling/proc/update_changeling_icons_removed(mob/living/mob_override)
+	var/mob/living/current_body = mob_override || owner?.current
+	if(!current_body)
+		return
 	var/datum/atom_hud/antag/hud = GLOB.huds[ANTAG_HUD_CHANGELING]
-	hud.leave_hud(owner.current)
-	set_antag_hud(owner.current, null)
+	hud.leave_hud(current_body)
+	set_antag_hud(current_body, null)
 
 /datum/antagonist/changeling/admin_add(datum/mind/new_owner,mob/admin)
 	. = ..()
@@ -629,6 +654,8 @@
 	//Removed sanity if(changeling) because we -want- a runtime to inform us that the changelings list is incorrect and needs to be fixed.
 	parts += "<b>Changeling ID:</b> [changelingID]."
 	parts += "<b>Genomes Extracted:</b> [absorbedcount]"
+	if(evolution_active)
+		parts += "<b>Стадия эволюции:</b> [get_evolution_stage_name()]. <b>Биомасса:</b> [evolution_biomass]."
 	parts += " "
 	if(objectives.len)
 		var/count = 1
@@ -654,6 +681,8 @@
 	return parts.Join("<br>")
 
 /datum/antagonist/changeling/antag_check_name()
+	if(evolution_active)
+		return ..() + "([changelingID], [get_evolution_stage_name()] [evolution_biomass])"
 	return ..() + "([changelingID])"
 
 /datum/antagonist/changeling/xenobio/antag_check_name()

@@ -13,6 +13,10 @@
 /datum/action/changeling/fakedeath/sting_action(mob/living/user)
 	..()
 	if(revive_ready)
+		var/datum/antagonist/changeling/changeling = user.mind?.has_antag_datum(/datum/antagonist/changeling)
+		if(changeling?.evolution_fire_blocks_healing(user))
+			to_chat(user, span_warning("Огонь не даёт нам воскреснуть! Нужно потухнуть."))
+			return
 		revive(user)
 	else
 		to_chat(user, "<span class='notice'>We begin our stasis, preparing energy to arise once more.</span>")

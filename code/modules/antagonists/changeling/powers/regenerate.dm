@@ -7,6 +7,15 @@
 	dna_cost = 0
 	req_stat = UNCONSCIOUS
 
+/datum/action/changeling/regenerate/can_sting(mob/living/user, mob/target)
+	if(!..())
+		return
+	var/datum/antagonist/changeling/changeling = user.mind?.has_antag_datum(/datum/antagonist/changeling)
+	if(changeling?.evolution_fire_blocks_healing(user))
+		to_chat(user, span_warning("Огонь блокирует нашу регенерацию! Нужно потухнуть."))
+		return
+	return TRUE
+
 /datum/action/changeling/regenerate/sting_action(mob/living/user)
 	to_chat(user, "<span class='notice'>You feel an itching, both inside and \
 		outside as your tissues knit and reknit.</span>")
