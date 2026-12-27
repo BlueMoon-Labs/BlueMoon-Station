@@ -3592,13 +3592,6 @@
 	},
 /turf/open/floor/plating,
 /area/commons/storage/primary)
-"Pf" = (
-/obj/item/where_was_i{
-	target_x = 55;
-	target_y = 59
-	},
-/turf/open/floor/plasteel,
-/area/commons/storage/primary)
 "PD" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -8856,7 +8849,7 @@ bE
 cS
 fx
 dq
-Pf
+dJ
 dJ
 dJ
 dI
