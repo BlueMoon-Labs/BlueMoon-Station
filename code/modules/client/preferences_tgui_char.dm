@@ -604,7 +604,7 @@
 	balls_min_field["deletable"] = TRUE
 	fields += list(balls_min_field)
 	fields += list(reagent_ff("balls_fluid", "Произведено", genital_fluid_options(/datum/reagent/consumable/semen)))
-	var/list/cum_max_field = num_ff("balls_cum_max", "Макс. объём выделений", 1, 150, FEATURE_SCOPE_FEATURE, FEATURE_CUM_MAX_HINT)
+	var/list/cum_max_field = num_ff("balls_cum_max", "Макс. объём выделений", 1, BALLS_VOLUME_MAX_PREF , FEATURE_SCOPE_FEATURE, FEATURE_CUM_MAX_HINT)
 	cum_max_field["deletable"] = TRUE
 	cum_max_field["zeroLabel"] = "По умолчанию"
 	fields += list(cum_max_field)

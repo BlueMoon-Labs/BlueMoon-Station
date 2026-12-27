@@ -113,7 +113,7 @@
 	if(D.features["balls_cum_max"])
 		fluid_max_volume = D.features["balls_cum_max"]
 	else if(size)
-		fluid_max_volume = initial(fluid_max_volume) * size * (owner ? get_size(owner) : 1)
+		fluid_max_volume = initial(fluid_max_volume) * min(size, BALLS_SIZE_DEF_MAX) * (owner ? get_size(owner) : 1)
 	fluid_efficiency = D.features["balls_efficiency"]
 	toggle_visibility(D.features["balls_visibility"], FALSE)
 	if(D.features["balls_stuffing"])
