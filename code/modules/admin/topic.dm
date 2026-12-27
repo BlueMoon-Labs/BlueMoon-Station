@@ -1391,7 +1391,7 @@
 					return
 				if(!reason)
 					continue //skip if it isn't jobbanned anyway
-					switch(tgui_alert(usr, "Должность: '[job]'. Причина: '[reason]'. Снять запрет на должность?", "Подтверждение", list("Да", "Нет")))
+				switch(tgui_alert(usr, "Должность: '[job]'. Причина: '[reason]'. Снять запрет на должность?", "Подтверждение", list("Да", "Нет")))
 					if("Да")
 						if(!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey)
 							return

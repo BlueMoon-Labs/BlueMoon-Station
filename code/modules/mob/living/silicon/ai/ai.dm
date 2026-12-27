@@ -265,6 +265,10 @@
 // (C)Pe4henika | Встроена возможность выбора донатных/приватных дисплейчиков
 /mob/living/silicon/ai/proc/set_core_display_icon(input, client/C)
 	set waitfor = FALSE
+	core_offline_state = null
+	if(core_portrait)
+		cut_overlay(core_portrait)
+		core_portrait = null
 	if(client && !C)
 		C = client
 	if(!input && !C?.prefs?.preferred_ai_core_display)
@@ -278,6 +282,7 @@
 			for(var/datum/ai_donator_screen/donor_screen in GLOB.ai_donator_screens)
 				if(donor_screen.name == preferred_icon && donor_screen.is_allowed_for(C.key))
 					icon = donor_screen.icon
+					core_offline_state = donor_screen.offline_state
 					icon_state = (src.stat == DEAD) ? donor_screen.icon_state_dead : donor_screen.icon_state
 					donor_found = TRUE
 					break
@@ -285,6 +290,8 @@
 		if(!donor_found)
 			icon = initial(icon)
 			icon_state = resolve_ai_icon(preferred_icon, C = C, dead = (src.stat == DEAD))
+	refresh_core_screen()
+
 /mob/living/silicon/ai/verb/pick_icon()
 	set category = "AI Commands"
 	set name = "Set AI Core Display"
@@ -302,7 +309,7 @@
 	var/list/icon_images = list()
 	for(var/option in iconstates)
 		if(option == "Random")
-			icon_images[option] = image(icon = src.icon, icon_state = "ai-random")
+			icon_images[option] = image(icon = initial(icon), icon_state = "ai-random")
 			continue
 
 		var/donor_icon = null
@@ -315,14 +322,21 @@
 					break
 
 		if(donor_icon)
-			icon_images[option] = image(icon = donor_icon, icon_state = donor_icon_state)
+			var/image/preview = image(icon = donor_icon, icon_state = donor_icon_state)
+			var/icon/first_frame = icon(donor_icon, donor_icon_state, SOUTH, 1)
+			var/preview_size = max(first_frame.Width(), first_frame.Height())
+			if(preview_size > world.icon_size)
+				preview.transform = matrix().Scale(world.icon_size / preview_size)
+				preview.pixel_y = (world.icon_size - first_frame.Height()) / 2
+			icon_images[option] = preview
 		else
-			icon_images[option] = image(icon = src.icon, icon_state = resolve_ai_icon(option, radial_preview = TRUE))
+			icon_images[option] = image(icon = initial(icon), icon_state = resolve_ai_icon(option, radial_preview = TRUE))
 
 	view_core()
-	var/ai_core_icon = show_radial_menu(src, src, icon_images, radius = 42)
+	var/atom/anchor = istype(loc, /obj/machinery/ai/data_core) ? loc : src
+	var/ai_core_icon = show_radial_menu(src, anchor, icon_images, radius = 42)
 
-	if(!ai_core_icon || incapacitated())
+	if(!ai_core_icon || incapacitated() || !client || client != C || (anchor != src && loc != anchor))
 		return
 
 	display_icon_override = ai_core_icon

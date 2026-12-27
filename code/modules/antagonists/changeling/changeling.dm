@@ -281,11 +281,11 @@
 		return
 	if(!target)
 		return
-	if(NO_DNA_COPY in target.dna.species.species_traits)
+	if(!target.has_genes() || (NO_DNA_COPY in target.dna.species.species_traits))
 		if(verbose)
 			to_chat(user, "<span class='warning'>[target] is not compatible with our biology.</span>")
 		return
-	if((HAS_TRAIT(target, TRAIT_NOCLONE)) || (HAS_TRAIT(target, TRAIT_NOCLONE)))
+	if(HAS_TRAIT(target, TRAIT_NOCLONE))
 		if(verbose)
 			to_chat(user, "<span class='warning'>DNA of [target] is ruined beyond usability!</span>")
 		return
@@ -296,10 +296,6 @@
 	if(has_dna(target.dna))
 		if(verbose)
 			to_chat(user, "<span class='warning'>We already have this DNA in storage!</span>")
-		return
-	if(!target.has_dna() || HAS_TRAIT(target, TRAIT_ROBOTIC_ORGANISM)) // BLUEMOON ADD - генокрад не может поглощать ДНКа синтетиков
-		if(verbose)
-			to_chat(user, "<span class='warning'>[target] is not compatible with our biology.</span>")
 		return
 	// BLUEMOON ADD START || ЕРП генки не могут копировать внешность без nonconpref
 	if(src.type == /datum/antagonist/changeling/xenobio && GLOB.master_mode == ROUNDTYPE_EXTENDED && target?.client?.prefs.nonconpref == "No")
@@ -331,7 +327,7 @@
 	entry.name = H.name
 	entry.icon = H.icon
 	entry.icon_state = H.icon_state
-	entry.overlays = H.get_overlays_copy(list(HANDS_LAYER, HANDCUFF_LAYER, LEGCUFF_LAYER))
+	entry.overlays = H.get_overlays_copy(list(HANDS_LAYER, HANDS_BEHIND_LAYER, HANDCUFF_LAYER, LEGCUFF_LAYER))
 	prof.profile_snapshot = entry
 
 	for(var/slot in GLOB.slots)

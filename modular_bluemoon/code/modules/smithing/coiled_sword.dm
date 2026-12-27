@@ -5,6 +5,7 @@
 	resistance_flags = LAVA_PROOF | FIRE_PROOF
 	finishingitem = /obj/item/stack/ore/glass/basalt
 	finalitem = /obj/item/melee/smith/coiled_sword
+	var/datum/forge_material/forge_material
 	var/heated_in_lava = FALSE
 
 /obj/item/smithing/coiled_sword/examine(mob/user)
@@ -40,6 +41,12 @@
 			quality -= 2
 
 /obj/item/smithing/coiled_sword/startfinish()
+	if(forge_material)
+		var/obj/item/melee/smith/coiled_sword/forged_final = new /obj/item/melee/smith/coiled_sword(get_turf(src))
+		if(forged_final)
+			forge_configure_smithing(forged_final, forge_material, quality)
+		qdel(src)
+		return
 	var/obj/item/melee/smith/coiled_sword/finalforreal = new /obj/item/melee/smith/coiled_sword(src)
 	finalforreal.quality = quality
 	finalforreal.force += quality/1.5
@@ -57,6 +64,7 @@
 	sharpness = SHARP_EDGED
 	light_power = 0.5
 	light_color = LIGHT_COLOR_FIRE
+	slot_flags = ITEM_SLOT_BELT|ITEM_SLOT_SUITSTORE
 	var/flame_power = 1
 
 /obj/item/melee/smith/coiled_sword/Initialize(mapload)
@@ -65,7 +73,7 @@
 
 /obj/item/melee/smith/coiled_sword/examine(mob/user)
 	. = ..()
-	. += "Вонзи этот томно тлеющий витой меч в горстку вулканического пепла, чтобы пробудить его [span_engradio("<i>особенность</i>")]."
+	. += "Вонзите в вулканический пепел, чтобы пробудить его [span_engradio("<i>особенность</i>")]."
 
 /obj/item/melee/smith/coiled_sword/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
 	. = ..()

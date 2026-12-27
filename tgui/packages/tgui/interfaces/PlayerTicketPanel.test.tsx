@@ -36,7 +36,7 @@ test('сохраняет штатные ссылки в истории тике�
 
   const linksFor = (role?: string) => {
     const fragment = document.createElement('template');
-    fragment.innerHTML = sanitizeTicketHtml(html, role);
+    fragment.innerHTML = String(sanitizeTicketHtml(html, role));
     return Array.from(fragment.content.querySelectorAll('a[href]'),
       (link) => link.getAttribute('href'));
   };

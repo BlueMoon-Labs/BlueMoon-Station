@@ -395,7 +395,7 @@ Charged extracts:
 	if(M.mind)
 		M.mind.store_memory("You are in love with [user].")
 	M.faction |= "[REF(user)]"
-	M.apply_status_effect(STATUS_EFFECT_INLOVE, user)
+	M.apply_status_effect(STATUS_EFFECT_INLOVE_POTION, user)
 	qdel(src)
 
 /obj/item/slimepotion/peacepotion

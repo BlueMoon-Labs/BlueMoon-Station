@@ -34,7 +34,7 @@
 		if(BURN)
 			adjustFireLoss(damage_amount, forced = forced)
 		if(TOX)
-			adjustToxLoss(damage_amount, forced = forced)
+			return !!adjustToxLoss(damage_amount, forced = forced)
 		if(OXY)
 			adjustOxyLoss(damage_amount, forced = forced)
 		if(CLONE)
@@ -223,6 +223,9 @@
 		affected_by = TOX_SYSCORRUPT
 	if(toxins_type != TOX_OMNI && toxins_type != affected_by)
 		return FALSE
+	// У синтетиков та же шкала хранит повреждение систем, включая урон от TOX_OMNI.
+	if(!forced && amount > 0 && affected_by == TOX_DEFAULT && HAS_TRAIT(src, TRAIT_TOXIMMUNE))
+		return FALSE
 
 	var/old_toxloss = toxloss
 	toxloss = clamp((toxloss + (amount * CONFIG_GET(number/damage_multiplier))), 0, maxHealth * 2)
@@ -239,6 +242,8 @@
 	if(HAS_TRAIT(src, TRAIT_ROBOTIC_ORGANISM))
 		affected_by = TOX_SYSCORRUPT
 	if(toxins_type != TOX_OMNI && toxins_type != affected_by)
+		return FALSE
+	if(!forced && amount > toxloss && affected_by == TOX_DEFAULT && HAS_TRAIT(src, TRAIT_TOXIMMUNE))
 		return FALSE
 
 	toxloss = amount

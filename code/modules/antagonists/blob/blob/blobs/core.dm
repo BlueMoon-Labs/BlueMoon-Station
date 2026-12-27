@@ -37,12 +37,16 @@
 	add_overlay(mutable_appearance('icons/mob/blob.dmi', "blob_core_overlay"))
 
 /obj/structure/blob/core/Destroy()
+	var/turf/drop_turf = get_turf(src)
+	var/drop_forge_core = !!overmind
 	GLOB.blob_cores -= src
 	if(overmind)
 		overmind.blob_core = null
 	overmind = null
 	STOP_PROCESSING(SSobj, src)
 	GLOB.poi_list -= src
+	if(drop_forge_core && drop_turf)
+		new /obj/item/forge_component/blob_core(drop_turf)
 	return ..()
 
 /obj/structure/blob/core/ex_act(severity, target, origin)

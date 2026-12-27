@@ -23,8 +23,8 @@
 /proc/format_qualified_sql_table(database, table, legacy_quoted_database = FALSE)
 	if(legacy_quoted_database)
 		// The whitelist database is SQL-only; existing installs could supply one already quoted name.
-		var/static/regex/quoted_identifier = regex("^`(?:\[^`]|``)+`\\z")
-		if(quoted_identifier.Find(database))
+		var/static/regex/quoted_identifier = regex("^`(?:\[^`]|``)+`$")
+		if(quoted_identifier.Find(database) && quoted_identifier.match == database)
 			database = replacetextEx(copytext(database, 2, length(database)), "``", "`")
 	return "`[replacetextEx(database, "`", "``")]`.`[replacetextEx(table, "`", "``")]`"
 
@@ -151,8 +151,11 @@
 /proc/is_browser_web_link(url)
 	if(!istext(url) || findtextEx(url, "\\") || strip_control_chars(url) != url)
 		return FALSE
-	var/static/regex/web_url = regex("^https?://\[^/?#\\s]+\[^\\s]*\\z", "i")
-	return web_url.Find(url) == 1
+	// strip_control_chars сохраняет табуляцию и переводы строк для многострочного текста.
+	if(findtextEx(url, " ") || findtextEx(url, "\t") || findtextEx(url, ascii2text(13)) || findtextEx(url, "\n"))
+		return FALSE
+	var/static/regex/web_url = regex(@"^https?://[^/?#\s]+[^\s]*$", "i")
+	return web_url.Find(url) == 1 && web_url.match == url
 
 /// Rebuilds a flat associative list with control characters stripped from every
 /// text key, so saved data keyed by user text cannot be made permanently
@@ -203,20 +206,20 @@
 
 // Used to get a properly sanitized input, of max_length
 // no_trim is self explanatory but it prevents the input from being trimed if you intend to parse newlines or whitespace.
-/proc/stripped_input(mob/user, message = "", title = "", default = "", max_length=MAX_MESSAGE_LEN, no_trim=FALSE)
-	var/user_input = tgui_input_text_raw(user, message, title, default)
+/proc/stripped_input(mob/user, message = "", title = "", default = "", max_length=MAX_MESSAGE_LEN, no_trim=FALSE, strict_byond=FALSE)
+	var/user_input = tgui_input_text_raw(user, message, title, default, strict_byond = strict_byond)
 	return finalize_stripped_input(user_input, max_length, no_trim)
 
 /**
   * stripped_input but reflects to the user instead if it's too big and returns null.
   */
-/proc/stripped_input_or_reflect(mob/user, message = "", title = "", default = "", max_length=MAX_MESSAGE_LEN, no_trim=FALSE)
-	var/user_input = tgui_input_text_raw(user, message, title, default)
+/proc/stripped_input_or_reflect(mob/user, message = "", title = "", default = "", max_length=MAX_MESSAGE_LEN, no_trim=FALSE, strict_byond=FALSE)
+	var/user_input = tgui_input_text_raw(user, message, title, default, strict_byond = strict_byond)
 	return stripped_text_or_reflect(user, user_input, max_length, no_trim)
 
 // Used to get a properly sanitized multiline input, of max_length
-/proc/stripped_multiline_input(mob/user, message = "", title = "", default = "", max_length=MAX_MESSAGE_LEN, no_trim=FALSE)
-	var/name = tgui_input_text_raw(user, message, title, default, multiline = TRUE)
+/proc/stripped_multiline_input(mob/user, message = "", title = "", default = "", max_length=MAX_MESSAGE_LEN, no_trim=FALSE, strict_byond=FALSE)
+	var/name = tgui_input_text_raw(user, message, title, default, multiline = TRUE, strict_byond = strict_byond)
 	if(isnull(name)) // Return null if canceled.
 		return null
 	return finalize_stripped_input(name, max_length, no_trim)
@@ -224,8 +227,8 @@
 /**
   * stripped_multiline_input but reflects to the user instead if it's too big and returns null.
   */
-/proc/stripped_multiline_input_or_reflect(mob/user, message = "", title = "", default = "", max_length=MAX_MESSAGE_LEN, no_trim=FALSE)
-	var/name = tgui_input_text_raw(user, message, title, default, multiline = TRUE)
+/proc/stripped_multiline_input_or_reflect(mob/user, message = "", title = "", default = "", max_length=MAX_MESSAGE_LEN, no_trim=FALSE, strict_byond=FALSE)
+	var/name = tgui_input_text_raw(user, message, title, default, multiline = TRUE, strict_byond = strict_byond)
 	return stripped_text_or_reflect(user, name, max_length, no_trim)
 
 /proc/stripped_text_or_reflect(mob/user, message = "", max_length=MAX_MESSAGE_LEN, no_trim=FALSE)
@@ -261,8 +264,8 @@
 
 // Ввод без HTML-кодирования для обработчиков, которые сами санитизируют сообщение.
 // multiline сохраняет выбор между многострочным и однострочным диалогом.
-/proc/raw_input_or_reflect(mob/user, message = "", title = "", default = "", max_length = MAX_MESSAGE_LEN, multiline = FALSE)
-	var/user_input = tgui_input_text_raw(user, message, title, default, multiline)
+/proc/raw_input_or_reflect(mob/user, message = "", title = "", default = "", max_length = MAX_MESSAGE_LEN, multiline = FALSE, strict_byond = FALSE)
+	var/user_input = tgui_input_text_raw(user, message, title, default, multiline, strict_byond)
 	return raw_text_or_reflect(user, user_input, max_length)
 
 #define NO_CHARS_DETECTED 0

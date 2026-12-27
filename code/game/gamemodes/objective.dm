@@ -659,12 +659,12 @@ If not set, defaults to check_completion instead. Set it. It's used by cryo.
 	var/target_real_name // Has to be stored because the target's real_name can change over the course of the round
 	var/target_missing_id
 
-/// Генокрад не может поглотить ДНК синтетика, поэтому кража его личности невыполнима.
+// Для кражи личности генокраду нужна цель с доступным геномом.
 /datum/objective/escape/escape_with_identity/target_candidate_valid(datum/mind/candidate)
 	var/mob/living/carbon/human/target_mob = candidate?.current
-	if(!ishuman(target_mob) || !target_mob.has_dna() || HAS_TRAIT(target_mob, TRAIT_NOCLONE))
+	if(!ishuman(target_mob) || !target_mob.has_genes() || HAS_TRAIT(target_mob, TRAIT_NOCLONE))
 		return FALSE
-	return !isrobotic(target_mob) && !(NO_DNA_COPY in target_mob.dna?.species?.species_traits)
+	return !(NO_DNA_COPY in target_mob.dna?.species?.species_traits)
 
 /datum/objective/escape/escape_with_identity/find_target(dupe_search_range, blacklist)
 	target = ..()

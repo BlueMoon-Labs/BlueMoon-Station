@@ -34,6 +34,7 @@
 		/obj/item/fish/lcm/mosb = 1,
 		/obj/item/fishing_rod/fiberglass = 1,
 		/obj/item/bait_can/worm = 2,
+		/obj/item/forge_component/broken_harpoon_tip = 1,
 	)
 	associated_safe_turfs = list(/turf/open/water)
 
@@ -72,6 +73,7 @@
 		/obj/item/fish/moonfish = 2,
 		/obj/item/fish/moonfish/dwarf = 3,
 		/obj/item/fishing_rod/titanium = 1,
+		/obj/item/forge_component/broken_harpoon_tip = 1,
 	)
 	associated_safe_turfs = list(/turf/open/water)
 
@@ -145,6 +147,7 @@
 		/obj/item/fish/moonfish = 1,
 		/obj/item/fish/moonfish/dwarf = 1,
 		/obj/item/bait_can/worm = 2,
+		/obj/item/forge_component/broken_harpoon_tip = 1,
 	)
 	associated_safe_turfs = list(/turf/open/water)
 
@@ -160,6 +163,7 @@
 		/obj/item/fish/tadpole = 6,
 		/obj/item/fish/starfish = 3,
 		/obj/item/stack/spacecash/c10 = 3,
+		/obj/item/forge_component/broken_harpoon_tip = 1,
 	)
 
 /datum/fish_source/water/sink

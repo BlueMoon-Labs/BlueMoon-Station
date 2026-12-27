@@ -269,7 +269,7 @@
 			stamina = 0
 
 	var/physical_hit = brute || burn
-	if(physical_hit)
+	if(physical_hit && (!owner || !HAS_TRAIT(owner, TRAIT_NEVER_WOUNDED)))
 		// what kind of wounds we're gonna roll for, take the greater between brute and burn, then if it's brute, we subdivide based on sharpness
 		var/wounding_type = (brute > burn ? WOUND_BLUNT : WOUND_BURN)
 		var/wounding_dmg = max(brute, burn)
@@ -486,7 +486,7 @@
 
 // try forcing a specific wound, but only if there isn't already a wound of that severity or greater for that type on this bodypart
 /obj/item/bodypart/proc/force_wound_upwards(specific_woundtype, smited = FALSE)
-	if(owner && HAS_TRAIT(owner, TRAIT_NEVER_WOUNDED))
+	if(!owner || HAS_TRAIT(owner, TRAIT_NEVER_WOUNDED))
 		return
 	var/datum/wound/potential_wound = specific_woundtype
 	for(var/i in wounds)
