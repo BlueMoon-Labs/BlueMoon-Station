@@ -612,8 +612,11 @@
 	unique_reskin = list(
 		"Normal" = list("icon_state" = "special_coat", "item_state" = "special_coat"),
 		"Fluffy" = list("icon_state" = "fluffy_special_coat", "item_state" = "fluffy_special_coat"),
-		"Ass" = list("icon_state" = "special_coat_ass", "item_state" = "special_coat_ass"),
 		"Fluffy White" = list("icon_state" = "fluffywhite_special_coat", "item_state" = "fluffywhite_special_coat"),
+		"Ass" = list("icon_state" = "special_coat_ass", "item_state" = "special_coat_ass"),
+		"Fluffy Ass" = list("icon_state" = "fluffy_special_coat_ass", "item_state" = "fluffy_special_coat_ass"),
 		"Raven" = list("icon_state" = "raven_special_coat", "item_state" = "raven_special_coat"),
+		"Fluffy Raven" = list("icon_state" = "fluffy_raven_special_coat", "item_state" = "fluffy_raven_special_coat"),
 		"Houston" = list("icon_state" = "houston_special_coat", "item_state" = "houston_special_coat"),
+		"Fluffy Houston" = list("icon_state" = "fluffy_houston_special_coat", "item_state" = "fluffy_houston_special_coat"),
 	)
