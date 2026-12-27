@@ -36,26 +36,33 @@
 /obj/item/organ/genital/testicles/update_size(modified = FALSE)
 	switch(size)
 		if(BALLS_SIZE_MIN)
-			size_name = "среднего"
+			size_name = "небольшого"
 		if(BALLS_SIZE_DEF)
-			size_name = "сжимательного"
-		if(BALLS_SIZE_2)
-			size_name = "большого"
+			size_name = "среднего"
 		if(BALLS_SIZE_3)
+			size_name = "сжимательного"
+		if(BALLS_SIZE_4)
+			size_name = "большого"
+		if(BALLS_SIZE_DEF_MAX)
 			size_name = "массивного"
-		if(BALLS_SIZE_MAX)
-			size_name = pick(list("гигантского", "экстремального", "невероятного", "абсолютно огромного"))
+		if(BALLS_SIZE_6)
+			size_name = "огромного"
+		if(BALLS_SIZE_7)
+			size_name = "гигантского"
+		if(BALLS_SIZE_NEW_MAX)
+			size_name = "абсолютно гигантского"
 		else
 			size_name = "плоского"
 
 /obj/item/organ/genital/testicles/update_appearance()
 	. = ..()
 
-	var/datum/sprite_accessory/S = GLOB.balls_shapes_list[shape]
+	var/datum/sprite_accessory/genitals/testicles/S = GLOB.balls_shapes_list[shape]
 	var/icon_shape = S ? S.icon_state : "single"
 	var/lovershape = lowertext(S ? S.icon_state : "single")
+	var/used_size = clamp(size, BALLS_SIZE_MIN, BALLS_SIZE_4) // не стоит вопросов, спрайты есть только до 4 размера
 
-	icon_state = "testicles_[icon_shape]_[size]"
+	icon_state = "testicles_[icon_shape]_[used_size]"
 
 	switch(lovershape)
 		if("single")

@@ -11,14 +11,17 @@
  * effectively removing the need of using the extra "_s". - Goku
  */
 
-/datum/sprite_accessory/proc/uses_taur_icon(list/features, has_taur)
+/datum/sprite_accessory/genitals/proc/uses_taur_icon(list/features, has_taur)
 	if(!has_taur || !taur_icon || (feat_taur && !features[feat_taur]))
 		return FALSE
 	var/datum/sprite_accessory/taur/taur = GLOB.taur_list[features["taur"]]
 	return !!(taur?.taur_mode & accepted_taurs)
 
+/datum/sprite_accessory/genitals/proc/get_visible_sprite_state(sprite_size, use_taur, use_skintone, aroused, layer_name, slot, mob/living/carbon/human/owner)
+	return "[slot]_[icon_state]_[sprite_size][use_skintone ? "_s" : ""]_[aroused]_[layer_name]"
+
 //DICKS,COCKS,PENISES,WHATEVER YOU WANT TO CALL THEM
-/datum/sprite_accessory/penis
+/datum/sprite_accessory/genitals/penis
 	icon = 'icons/obj/genitals/penis_onmob.dmi'
 	name = "penis"			//the preview name of the accessory
 	color_src = "cock_color"
@@ -28,11 +31,11 @@
 	mutant_part_string = "penis"
 	var/list/sprite_size_profiles
 
-/datum/sprite_accessory/penis/proc/manual_sprite_arousal(use_taur, aroused)
+/datum/sprite_accessory/genitals/penis/proc/manual_sprite_arousal(use_taur, aroused)
 	// У таврического barbknot кадры обеих поз совпадают, а для размеров 2 и 3 есть только спокойная поза.
 	return !!(aroused && alt_aroused && !(use_taur && icon_state == "barbknot" && taur_icon == 'icons/obj/genitals/taur_penis_onmob.dmi'))
 
-/datum/sprite_accessory/penis/proc/get_visible_sprite_state(sprite_size, use_taur, use_skintone, aroused, layer_name)
+/datum/sprite_accessory/genitals/penis/get_visible_sprite_state(sprite_size, use_taur, use_skintone, aroused, layer_name)
 	var/sprite_icon = use_taur ? taur_icon : icon
 	var/state_prefix = "[ORGAN_SLOT_PENIS]_[icon_state]_[sprite_size]"
 	var/sprite_arousal = manual_sprite_arousal(use_taur, aroused)
@@ -41,7 +44,7 @@
 	var/front_state = resolve_penis_sprite_state(sprite_icon, state_prefix, use_skintone, sprite_arousal, "FRONT")
 	return front_state || resolve_penis_sprite_state(sprite_icon, state_prefix, use_skintone, sprite_arousal, "BEHIND")
 
-/datum/sprite_accessory/penis/proc/get_sprite_size_aliases(use_taur, use_skintone, aroused)
+/datum/sprite_accessory/genitals/penis/proc/get_sprite_size_aliases(use_taur, use_skintone, aroused)
 	// Номера с одинаковыми силуэтами во всех направлениях. Ключ — дубликат, значение — номер в меню.
 	var/static/list/five_to_four = list("5" = "4")
 	var/static/list/four_and_five_to_three = list("4" = "3", "5" = "3")
@@ -71,7 +74,7 @@
 					return doubled_flaccid
 	return null
 
-/datum/sprite_accessory/penis/proc/get_sprite_size_profile(use_taur, use_skintone, aroused)
+/datum/sprite_accessory/genitals/penis/proc/get_sprite_size_profile(use_taur, use_skintone, aroused)
 	// Три режима возбуждения для каждой комбинации таврического и кожного вариантов.
 	var/pose_index = isnull(aroused) ? 1 : (aroused ? 3 : 2)
 	var/profile_index = pose_index + 3 * (!!use_skintone + 2 * !!use_taur)
@@ -109,15 +112,16 @@
 	sprite_size_profiles[profile_index] = profile
 	return profile
 
+// если кто-то найдёт куда это пристроить - будет большим молодцом, пока корневой /proc чтобы можно было вызвать до спавна моба
 /proc/get_cock_sprite_size_profile(shape, list/features, has_taur, use_skintone, aroused)
-	var/datum/sprite_accessory/penis/accessory = GLOB.cock_shapes_list[shape]
+	var/datum/sprite_accessory/genitals/penis/accessory = GLOB.cock_shapes_list[shape]
 	if(!accessory)
 		var/static/list/auto_only = list("options" = list(COCK_SPRITE_SIZE_AUTO), "size_labels" = list())
 		return auto_only
 	var/use_taur = accessory.uses_taur_icon(features, has_taur)
 	return accessory.get_sprite_size_profile(use_taur, use_skintone, aroused)
 
-/proc/resolve_penis_sprite_state(sprite_icon, state_prefix, use_skintone, aroused, layer_name)
+/datum/sprite_accessory/genitals/penis/proc/resolve_penis_sprite_state(sprite_icon, state_prefix, use_skintone, aroused, layer_name)
 	var/state = "[state_prefix][use_skintone ? "_s" : ""]_[aroused]_[layer_name]"
 	if(icon_exists(sprite_icon, state))
 		return state
@@ -126,31 +130,31 @@
 		return state
 	return null
 
-/datum/sprite_accessory/penis/teshari
+/datum/sprite_accessory/genitals/penis/teshari
 	icon_state = "taperedteshari"
 	name = "Teshari (For Teshari Only)"
 	ru_name = "тешарьский"
 	icon = 'modular_splurt/icons/obj/genitals/teshari_penis.dmi'
 
-/datum/sprite_accessory/penis/human
+/datum/sprite_accessory/genitals/penis/human
 	icon_state = "human"
 	name = "Human"
 	ru_name = "человеческий"
 
-/datum/sprite_accessory/penis/human_new
+/datum/sprite_accessory/genitals/penis/human_new
 	icon = 'modular_bluemoon/icons/obj/genitals/penis_onmob.dmi'
 	icon_state = "human"
 	name = "Human (New Tg)"
 	ru_name = "человеческий"
 
-/datum/sprite_accessory/penis/knotted
+/datum/sprite_accessory/genitals/penis/knotted
 	icon_state = "knotted"
 	name = "Knotted"
 	taur_icon = 'icons/obj/genitals/taur_penis_onmob.dmi'
 	taur_dimension_x = 64
 	ru_name = "узловатый"
 
-/datum/sprite_accessory/penis/knotted_new
+/datum/sprite_accessory/genitals/penis/knotted_new
 	icon = 'modular_bluemoon/icons/obj/genitals/penis_onmob.dmi'
 	icon_state = "knotted"
 	name = "Knotted (New Tg)"
@@ -158,14 +162,14 @@
 	taur_dimension_x = 64
 	ru_name = "узловатый"
 
-/datum/sprite_accessory/penis/flared
+/datum/sprite_accessory/genitals/penis/flared
 	icon_state = "flared"
 	name = "Flared"
 	taur_icon = 'icons/obj/genitals/taur_penis_onmob.dmi'
 	taur_dimension_x = 64
 	ru_name = "конический"
 
-/datum/sprite_accessory/penis/flared_new
+/datum/sprite_accessory/genitals/penis/flared_new
 	icon = 'modular_bluemoon/icons/obj/genitals/penis_onmob.dmi'
 	icon_state = "flared"
 	name = "Flared (New Tg)"
@@ -173,7 +177,7 @@
 	taur_dimension_x = 64
 	ru_name = "конический"
 
-/datum/sprite_accessory/penis/barbknot
+/datum/sprite_accessory/genitals/penis/barbknot
 
 	icon_state = "barbknot"
 	name = "Barbed, Knotted"
@@ -181,7 +185,7 @@
 	taur_dimension_x = 64
 	ru_name = "узловатый и немного колючий"
 
-/datum/sprite_accessory/penis/barbknot_new
+/datum/sprite_accessory/genitals/penis/barbknot_new
 	icon = 'modular_bluemoon/icons/obj/genitals/penis_onmob.dmi'
 	icon_state = "barbknot"
 	name = "Barbed, Knotted (New Tg)"
@@ -189,14 +193,14 @@
 	taur_dimension_x = 64
 	ru_name = "узловатый и немного колючий"
 
-/datum/sprite_accessory/penis/tapered
+/datum/sprite_accessory/genitals/penis/tapered
 	icon_state = "tapered"
 	name = "Tapered"
 	taur_icon = 'icons/obj/genitals/taur_penis_onmob.dmi'
 	taur_dimension_x = 64
 	ru_name = "утончённый к концу"
 
-/datum/sprite_accessory/penis/tapered_new
+/datum/sprite_accessory/genitals/penis/tapered_new
 	icon = 'modular_bluemoon/icons/obj/genitals/penis_onmob.dmi'
 	icon_state = "tapered"
 	name = "Tapered (New Tg)"
@@ -204,196 +208,208 @@
 	taur_dimension_x = 64
 	ru_name = "утончённый к концу"
 
-/datum/sprite_accessory/penis/taperedbarbed
+/datum/sprite_accessory/genitals/penis/taperedbarbed
 	icon_state = "barbtapered"
 	name = "Tapered Barbed"
 	taur_icon = 'icons/obj/genitals/taur_penis_onmob.dmi'
 	ru_name = "утончённый к концу и покрыт шипами"
 
-/datum/sprite_accessory/penis/tentacle
+/datum/sprite_accessory/genitals/penis/tentacle
 	icon_state = "tentacle"
 	name = "Tentacled"
 	ru_name = "тентяклевидный"
 
-/datum/sprite_accessory/penis/tentacle_new
+/datum/sprite_accessory/genitals/penis/tentacle_new
 	icon = 'modular_bluemoon/icons/obj/genitals/penis_onmob.dmi'
 	icon_state = "tentacle"
 	name = "Tentacled (New Tg)"
 	ru_name = "тентяклевидный"
 
-/datum/sprite_accessory/penis/hemi
+/datum/sprite_accessory/genitals/penis/hemi
 	icon_state = "hemi"
 	name = "Hemi"
 	ru_name = "двойной"
 
-/datum/sprite_accessory/penis/hemi_new
+/datum/sprite_accessory/genitals/penis/hemi_new
 	icon = 'modular_bluemoon/icons/obj/genitals/penis_onmob.dmi'
 	icon_state = "hemi"
 	name = "Hemi (New Tg)"
 	ru_name = "двойной"
 
-/datum/sprite_accessory/penis/hemiknot
+/datum/sprite_accessory/genitals/penis/hemiknot
 	icon_state = "hemiknot"
 	name = "Knotted Hemi"
 	ru_name = "двойной узловатый"
 
-/datum/sprite_accessory/penis/hemiknot_new
+/datum/sprite_accessory/genitals/penis/hemiknot_new
 	icon = 'modular_bluemoon/icons/obj/genitals/penis_onmob.dmi'
 	icon_state = "hemiknot"
 	name = "Knotted Hemi (New Tg)"
 	ru_name = "двойной узловатый"
 
-/datum/sprite_accessory/penis/barbedhemiknot
+/datum/sprite_accessory/genitals/penis/barbedhemiknot
 	icon_state = "bhemiknot"
 	name = "Barbed, Knotted Hemi"
 	ru_name = "двойной, узловатый и немного колючий"
 
-/datum/sprite_accessory/penis/thick
+/datum/sprite_accessory/genitals/penis/thick
 	icon_state = "thick"
 	name = "Thick"
 	ru_name = "обрезанный"
 
-/datum/sprite_accessory/penis/nondescript
+/datum/sprite_accessory/genitals/penis/nondescript
 	icon = 'modular_bluemoon/icons/obj/genitals/penis_onmob.dmi'
 	icon_state = "nondescript"
 	name = "Thick (New Tg)"
 	ru_name = "обрезанный"
 
 //Testicles
-/datum/sprite_accessory/testicles
+/datum/sprite_accessory/genitals/testicles
 	icon = 'icons/obj/genitals/testicles_onmob.dmi'
 	icon_state = "testicle"
 	name = "testicle"		//the preview name of the accessory
 	color_src = "balls_color"
 	mutant_part_string = "testicles"
+	var/max_sprite_size = BALLS_SIZE_DEF_MAX
 
-/datum/sprite_accessory/testicles/single
+/datum/sprite_accessory/genitals/testicles/single
 	icon_state = "single"
 	name = "Single" //Single as "single pair", for clarity.
 
-/datum/sprite_accessory/testicles/single_new
+/datum/sprite_accessory/genitals/testicles/single_new
 	icon = 'modular_bluemoon/icons/obj/genitals/testicles_onmob.dmi'
 	icon_state = "single"
 	name = "Single (New Tg)"
+	max_sprite_size = BALLS_SIZE_NEW_MAX
 
-/datum/sprite_accessory/testicles/hidden
+/datum/sprite_accessory/genitals/testicles/hidden
 	icon_state = "hidden"
 	name = "Hidden" //not sure why these were missing, but I'm pretty certain people might want these.
 
-/datum/sprite_accessory/testicles/sheath
+/datum/sprite_accessory/genitals/testicles/sheath
 	icon_state = "sheath"
 	name = "Sheath"
 
-/datum/sprite_accessory/testicles/sheath_new
+/datum/sprite_accessory/genitals/testicles/sheath_new
 	icon = 'modular_bluemoon/icons/obj/genitals/testicles_onmob.dmi'
 	icon_state = "sheath"
 	name = "Sheath (New Tg)"
+	max_sprite_size = BALLS_SIZE_NEW_MAX
+
+/datum/sprite_accessory/genitals/testicles/get_visible_sprite_state(sprite_size, use_taur, use_skintone, aroused, layer_name, slot, mob/living/carbon/human/owner)
+	return "[slot]_[icon_state]_[clamp(sprite_size, BALLS_SIZE_MIN, max_sprite_size)][use_skintone ? "_s" : ""]_[aroused]_[layer_name]"
 
 //Vaginas
-/datum/sprite_accessory/vagina
+/datum/sprite_accessory/genitals/vagina
 	icon = 'icons/obj/genitals/vagina_onmob.dmi'
 	name = "vagina"
 	color_src = "vag_color"
 	alt_aroused = TRUE
 	mutant_part_string = "vagina"
 
-/datum/sprite_accessory/vagina/human
+/datum/sprite_accessory/genitals/vagina/human
 	icon_state = "human"
 	name = "Human"
 
-/datum/sprite_accessory/vagina/tentacles
+/datum/sprite_accessory/genitals/vagina/tentacles
 	icon_state = "tentacle"
 	name = "Tentacle"
 
-/datum/sprite_accessory/vagina/dentata
+/datum/sprite_accessory/genitals/vagina/dentata
 	icon_state = "dentata"
 	name = "Dentata"
 
-/datum/sprite_accessory/vagina/hairy //BlueMoon Edit
+/datum/sprite_accessory/genitals/vagina/hairy //BlueMoon Edit
 	icon_state = "hairy"
 	name = "Hairy"
 
-/datum/sprite_accessory/vagina/spade //BlueMoon Edit
+/datum/sprite_accessory/genitals/vagina/spade //BlueMoon Edit
 	icon_state = "spade"
 	name = "Spade"
 
-/datum/sprite_accessory/vagina/furred //BlueMoon Edit
+/datum/sprite_accessory/genitals/vagina/furred //BlueMoon Edit
 	icon_state = "furred"
 	name = "Furred"
 
-/datum/sprite_accessory/vagina/gaping
+/datum/sprite_accessory/genitals/vagina/gaping
 	icon_state = "gaping"
 	name = "Gaping"
 
-/datum/sprite_accessory/vagina/cloaca
+/datum/sprite_accessory/genitals/vagina/cloaca
 	name = "cloaca"
 	icon_state = "cloaca"
 //BlueMoon Edit
-/datum/sprite_accessory/vagina/feline
+/datum/sprite_accessory/genitals/vagina/feline
 	icon_state = "furred"
 	name = "Feline"
 
-/datum/sprite_accessory/vagina/equine
+/datum/sprite_accessory/genitals/vagina/equine
 	icon_state = "gaping"
 	name = "Equine"
 
-/datum/sprite_accessory/vagina/cervine
+/datum/sprite_accessory/genitals/vagina/cervine
 	icon_state = "gaping"
 	name = "Cervine"
 
-/datum/sprite_accessory/vagina/sergal
+/datum/sprite_accessory/genitals/vagina/sergal
 	icon_state = "sergal"
 	name = "Sergal"
 
-/datum/sprite_accessory/vagina/hemi
+/datum/sprite_accessory/genitals/vagina/hemi
 	icon_state = "human"
 	name = "Hemi"
 
-/datum/sprite_accessory/vagina/puffy
+/datum/sprite_accessory/genitals/vagina/puffy
 	icon_state = "hairy"
 	name = "Puffy"
 
-/datum/sprite_accessory/vagina/teshari
+/datum/sprite_accessory/genitals/vagina/teshari
 	name = "Cloaca (For Teshari Only)"
 	icon_state = "cloaca_teshari"
 //BlueMoon Edit End
 
 //BREASTS BE HERE
-/datum/sprite_accessory/breasts
+/datum/sprite_accessory/genitals/breasts
 	icon = 'icons/obj/genitals/breasts_onmob.dmi'
 	name = "breasts"
 	color_src = "breasts_color"
 	mutant_part_string = "breasts"
 
-/datum/sprite_accessory/breasts/pair
+/datum/sprite_accessory/genitals/breasts/get_visible_sprite_state(sprite_size, use_taur, use_skintone, aroused, layer_name, slot, mob/living/carbon/human/owner)
+	var/suffix = ""
+	if(owner?.dna?.features["breasts_sprite_variant"] == "Old" && icon_state == "pair")
+		suffix = "old_"
+	return "[slot]_[icon_state]_[suffix][sprite_size][use_skintone ? "_s" : ""]_[aroused]_[layer_name]"
+
+/datum/sprite_accessory/genitals/breasts/pair
 	icon_state = "pair"
 	name = "Pair"
 
-/datum/sprite_accessory/breasts/quad
+/datum/sprite_accessory/genitals/breasts/quad
 	icon_state = "quad"
 	name = "Quad"
 
-/datum/sprite_accessory/breasts/sextuple
+/datum/sprite_accessory/genitals/breasts/sextuple
 	icon_state = "sextuple"
 	name = "Sextuple"
 
 //BUTT
-/datum/sprite_accessory/butt
+/datum/sprite_accessory/genitals/butt
 	icon = 'icons/obj/genitals/butt_onmob.dmi'
 	icon_state = "butt"
 	name = "butt"
 	color_src = "butt_color"
 	mutant_part_string = "butt"
 
-/datum/sprite_accessory/butt
+/datum/sprite_accessory/genitals/butt
 	icon = 'modular_splurt/icons/obj/genitals/butt_onmob.dmi'
 
-/datum/sprite_accessory/butt/pair
+/datum/sprite_accessory/genitals/butt/pair
 	icon_state = "pair"
 	name = "Pair"
 
 //Bellies
-/datum/sprite_accessory/belly
+/datum/sprite_accessory/genitals/belly
 	icon = 'modular_splurt/icons/obj/genitals/belly_onmob.dmi'
 	icon_state = "belly"
 	name = "belly"
@@ -401,20 +417,20 @@
 	mutant_part_string = "belly"
 
 //there literally shouldn't be any other ass types besides one because that'd be weird, this is just here to keep things consistent for the genital system.
-/datum/sprite_accessory/belly/pair
+/datum/sprite_accessory/genitals/belly/pair
 	icon_state = "pair"
 	name = "Pair"
 
-/datum/sprite_accessory/anus
+/datum/sprite_accessory/genitals/anus
 	icon = 'modular_splurt/icons/obj/genitals/anus_onmob.dmi'
 	icon_state = "anus"
 	name = "anus"
 	color_src = "anus_color"
 
-/datum/sprite_accessory/anus/donut
+/datum/sprite_accessory/genitals/anus/donut
 	icon_state = DEF_ANUS_SHAPE
 	name = DEF_ANUS_SHAPE
 
-/datum/sprite_accessory/anus/squished
+/datum/sprite_accessory/genitals/anus/squished
 	icon_state = "squished"
 	name = "squished"

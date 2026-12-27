@@ -140,9 +140,9 @@
 
 		var/const/state_large = "cum_large" // Подменяем вес у state_large в зависимости от размера (Такая оригинальная логика была)
 		if(state_large in states)
-			if(balls.size < BALLS_SIZE_3)
+			if(balls.size < BALLS_SIZE_4)
 				states -= state_large
-			else if(balls.size == BALLS_SIZE_3)
+			else if(balls.size == BALLS_SIZE_4)
 				states[state_large] = 4
 			else
 				states[state_large] = 10
@@ -474,19 +474,11 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 				continue
 
 			var/obj/item/organ/genital/G = A
-			var/datum/sprite_accessory/S = shapes[G.slot]?[G.shape]
+			var/datum/sprite_accessory/genitals/S = shapes[G.slot]?[G.shape]
 			var/size = G.size_to_state()
 
 			if(!S || S.icon_state == "none")
 				continue
-
-			// BLUEMOON ADD
-			var/suffix = ""
-			if(istype(G, /obj/item/organ/genital/breasts) \
-				&& dna.features["breasts_sprite_variant"] == "Old" \
-				&& S?.icon_state == "pair")
-				suffix = "old_"
-			// BLUEMOON ADD
 
 			mutant_string = S.mutant_part_string
 			forced_by_hardlight = is_genital_forced_visible(mutant_string)
@@ -503,16 +495,9 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 				dim_y = S.taur_dimension_y
 
 			var/use_skintone = dna.species.use_skintones && !dna.skin_tone_override
-			var/overlay_state
-			// Ручной размер может иметь спрайт только для одного варианта окраски или слоя.
-			if(G.type == /obj/item/organ/genital/penis && istext(size))
-				var/datum/sprite_accessory/penis/penis_part = S
-				overlay_state = penis_part.get_visible_sprite_state(size, use_taur, use_skintone, aroused_state, layertext)
-				if(!overlay_state)
-					continue
-			else
-				overlay_state = "[G.slot]_[S.icon_state]_[suffix][size][use_skintone ? "_s" : ""]_[aroused_state]_[layertext]"
-
+			var/overlay_state = S.get_visible_sprite_state(size, use_taur, use_skintone, aroused_state, layertext, G.slot, src)
+			if(!overlay_state)
+				continue
 			var/mutable_appearance/genital_overlay = mutable_appearance(accessory_icon, overlay_state, layer = -layers_num[layer])
 			if(do_center)
 				genital_overlay = center_image(genital_overlay, dim_x, dim_y)
@@ -520,21 +505,7 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 			if(dna.species.use_skintones && dna.features["genitals_use_skintone"])
 				genital_overlay.color = SKINTONE2HEX(skin_tone)
 			else
-				switch(S.color_src)
-					if("cock_color")
-						genital_overlay.color = "#[dna.features["cock_color"]]"
-					if("balls_color")
-						genital_overlay.color = "#[dna.features["balls_color"]]"
-					if("breasts_color")
-						genital_overlay.color = "#[dna.features["breasts_color"]]"
-					if("vag_color")
-						genital_overlay.color = "#[dna.features["vag_color"]]"
-					if("butt_color")
-						genital_overlay.color = "#[dna.features["butt_color"]]"
-					if("belly_color")
-						genital_overlay.color = "#[dna.features["belly_color"]]"
-					if("anus_color")
-						genital_overlay.color = "#[dna.features["anus_color"]]"
+				genital_overlay.color = "#[dna.features[S.color_src]]"
 
 			// BLUEMOON ADD
 			var/mutable_appearance/nipples_overlay

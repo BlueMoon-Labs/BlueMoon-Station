@@ -269,7 +269,7 @@
 
 	else if (select_alteration == "Testicles Size")
 		var/min_B = BALLS_SIZE_MIN
-		var/max_B = BALLS_SIZE_MAX
+		var/max_B = BALLS_SIZE_NEW_MAX
 		var/new_size = tgui_input_number(owner, "Testicles size:\n([min_B]-[max_B])", "Genital Alteration", H.dna.features["balls_size"], max_B, min_B)
 		if(new_size)
 			H.dna.features["balls_size"] = clamp(round(new_size), min_B, max_B)

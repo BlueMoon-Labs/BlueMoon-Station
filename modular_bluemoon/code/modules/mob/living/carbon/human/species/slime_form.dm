@@ -151,7 +151,7 @@
 		return
 	switch(part)
 		if("taur_mode")
-			var/datum/sprite_accessory/penis/shape = GLOB.cock_shapes_list[organ.shape]
+			var/datum/sprite_accessory/genitals/penis/shape = GLOB.cock_shapes_list[organ.shape]
 			var/datum/sprite_accessory/taur/taur = GLOB.taur_list[features["taur"]]
 			if(!shape?.taur_icon || !(taur?.taur_mode & shape.accepted_taurs))
 				to_chat(slime, span_warning("Для этой формы нет подходящего таврического варианта."))
