@@ -27,7 +27,7 @@
 	multiload = 1
 
 /obj/item/ammo_box/magazine/internal/rus357/Initialize(mapload)
-	stored_ammo += new ammo_type(src)
+	stored_ammo += ammo_type
 	. = ..()
 
 /obj/item/ammo_box/magazine/internal/cylinder/cowboy

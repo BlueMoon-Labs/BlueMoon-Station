@@ -149,15 +149,8 @@ SUBSYSTEM_DEF(mapping)
 		++space_levels_so_far
 		empty_space = add_new_zlevel("Empty Area [space_levels_so_far]", list(ZTRAIT_LINKAGE = CROSSLINKED))
 
-	// Pick a random away mission.
-	if(CONFIG_GET(flag/roundstart_away))
-		createRandomZlevel()
-
-	// Load the virtual reality hub
-	if(CONFIG_GET(flag/roundstart_vr))
-		to_chat(world, "<span class='boldannounce'>Loading virtual reality...</span>")
-		createRandomZlevel(VIRT_REALITY_NAME, list(ZTRAIT_AWAY = TRUE, ZTRAIT_VR = TRUE), GLOB.potential_vr_levels)
-		to_chat(world, "<span class='boldannounce'>Virtual reality loaded.</span>")
+	// Случайная away-миссия прогревается в фоне по старту раунда (on_round_start_background_work),
+	// VR загружается по первому обращению к VR-кровати: старт не ждёт неиспользуемые z.
 
 	// Generate mining ruins
 	loading_ruins = TRUE
@@ -210,7 +203,21 @@ SUBSYSTEM_DEF(mapping)
 	generate_station_area_list()
 	initialize_reserved_level(transit.z_value)
 	preload_training_levels()
+#ifndef UNIT_TESTS
+	RegisterSignal(SSticker, COMSIG_TICKER_ROUND_STARTING, PROC_REF(on_round_start_background_work))
+#endif
 	return ..()
+
+/// Фоновые задачи маппинга запускаем только по старту раунда, уже в состоянии игры.
+/datum/controller/subsystem/mapping/proc/on_round_start_background_work()
+	SIGNAL_HANDLER
+	INVOKE_ASYNC(src, PROC_REF(run_round_background_work))
+
+/datum/controller/subsystem/mapping/proc/run_round_background_work()
+#ifndef UNIT_TESTS
+	UNTIL(SSticker.current_state == GAME_STATE_PLAYING)
+	ensure_away_mission_loaded()
+#endif
 
 /* Nuke threats, for making the blue tiles on the station go RED
    Used by the AI doomsday and the self destruct nuke.
@@ -315,7 +322,8 @@ SUBSYSTEM_DEF(mapping)
 	var/list/parsed_maps = list()
 	for (var/file in files)
 		var/full_path = "_maps/[path]/[file]"
-		var/datum/parsed_map/pm = new(file(full_path))
+		// Карта грузится в мир один раз; кэш разобранных DMM не удерживает её копию.
+		var/datum/parsed_map/pm = new /datum/parsed_map(file(full_path))
 		var/bounds = pm?.bounds
 		if (!bounds)
 			errorList |= full_path
@@ -410,7 +418,7 @@ GLOBAL_LIST_EMPTY(the_station_areas)
 
 /datum/controller/subsystem/mapping/proc/generate_station_area_list()
 	var/list/station_areas_blacklist = typecacheof(list(/area/space, /area/mine, /area/ruin, /area/asteroid/nearstation))
-	for(var/area/A in world)
+	for(var/area/A as anything in GLOB.all_areas)
 		if (is_type_in_typecache(A, station_areas_blacklist))
 			continue
 		if (!A.contents.len || !(A.area_flags & UNIQUE_AREA))
@@ -423,7 +431,7 @@ GLOBAL_LIST_EMPTY(the_station_areas)
 		log_world("ERROR: Station areas list failed to generate!")
 
 /datum/controller/subsystem/mapping/proc/run_map_generation()
-	for(var/area/A in world)
+	for(var/area/A as anything in GLOB.all_areas)
 		A.RunGeneration()
 
 /datum/controller/subsystem/mapping/proc/maprotate()
@@ -634,6 +642,10 @@ GLOBAL_LIST_EMPTY(the_station_areas)
 	if(!away_level)
 		message_admins("Loading [away_name] failed!")
 		return
+	if(choice == AWAY_MISSION_NAME)
+		GLOB.roundstart_away_loaded = TRUE
+	else if(choice == VIRT_REALITY_NAME)
+		GLOB.roundstart_vr_loaded = TRUE
 
 /datum/controller/subsystem/mapping/proc/RequestBlockReservation(width, height, z, type = /datum/turf_reservation, turf_type_override, border_type_override)
 	UNTIL((!z || reservation_ready["[z]"]) && !clearing_reserved_turfs)

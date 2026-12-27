@@ -1,6 +1,8 @@
 /atom/movable/Initialize(mapload)
 	. = ..()
-	RegisterSignal(src, COMSIG_MOVABLE_BARK, PROC_REF(handle_special_bark)) //There must be a better way to do this
+	// Особый голос Гастера выбирают только мобы; остальным атомам сигнал не нужен.
+	if(CONFIG_GET(flag/enable_global_barks) && ismob(src))
+		RegisterSignal(src, COMSIG_MOVABLE_BARK, PROC_REF(handle_special_bark)) //There must be a better way to do this
 
 /atom/movable/proc/handle_special_bark(atom/movable/source, list/hearers, distance, volume, pitch)
 	SIGNAL_HANDLER

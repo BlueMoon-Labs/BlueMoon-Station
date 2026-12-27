@@ -1,3 +1,6 @@
+// Бюджет фоновой сборки миникарт: не отдаём ей весь тик, чтобы не лагало в лобби и раунде.
+#define MINIMAP_BUILD_SLICE_MS 10
+
 /datum/minimap
 	var/name = "minimap"
 	var/icon/overlay_icon
@@ -129,6 +132,16 @@
 	if(autocrop)
 		finalize(minx, miny, maxx, maxy)
 
+/// Фоновая сборка уступает тик после MINIMAP_BUILD_SLICE_MS; тесты и синхронные вызовы идут как раньше.
+/proc/minimap_build_yield(slice_started)
+	if(!SSminimaps?.background_build)
+		CHECK_TICK
+		return slice_started
+	if(TICK_USAGE_TO_MS(slice_started) < MINIMAP_BUILD_SLICE_MS)
+		return slice_started
+	stoplag()
+	return TICK_USAGE_REAL
+
 // Ключ повторяет всё, что читает getFlatIcon(): одинаковый ключ - одинаковая картинка.
 /proc/flat_icon_cache_key(image/source)
 	var/icon_key = isfile(source.icon) && length("[source.icon]") ? "[source.icon]" : text_ref(source.icon)
@@ -170,6 +183,7 @@
 
 // NanoMap не видит итоговые камни генератора и отфильтровывает обычные оконные объекты.
 /datum/minimap/proc/add_map_features(x1, y1, x2, y2, list/source_tiles, list/feature_icons)
+	var/slice_started = TICK_USAGE_REAL
 	var/tile_width = map_icon.Width() / (x2 - x1 + 1)
 	var/tile_height = map_icon.Height() / (y2 - y1 + 1)
 	var/list/turf_icons = list()
@@ -218,10 +232,11 @@
 			if(!feature_icon)
 				continue
 			map_icon.Blend(feature_icon, ICON_OVERLAY, (map_tile.x - x1) * tile_width + 1, (map_tile.y - y1) * tile_height + 1)
-		CHECK_TICK
+		slice_started = minimap_build_yield(slice_started)
 
 // Двери идут отдельным слоем поверх раскраски и сохраняют исходные цвета.
 /datum/minimap/proc/build_door_layer(x1, y1, x2, y2, list/source_tiles, list/feature_icons)
+	var/slice_started = TICK_USAGE_REAL
 	var/icon/doors = new('html/blank.png')
 	doors.Scale(map_icon.Width(), map_icon.Height())
 	var/tile_width = map_icon.Width() / (x2 - x1 + 1)
@@ -253,11 +268,12 @@
 			if(!door_icon)
 				continue
 			doors.Blend(door_icon, ICON_OVERLAY, (map_tile.x - x1) * tile_width + 1, (map_tile.y - y1) * tile_height + 1)
-		CHECK_TICK
+		slice_started = minimap_build_yield(slice_started)
 	return doors
 
 // Маска строится в координатах тайлов и масштабируется без изменения геометрии NanoMap.
 /datum/minimap/proc/tint_station_floors(x1, y1, x2, y2)
+	var/slice_started = TICK_USAGE_REAL
 	var/icon/floor_colors = new('html/blank.png')
 	floor_colors.Scale(x2 - x1 + 1, y2 - y1 + 1)
 	var/list/natural_floors = typecacheof(list(/turf/open/floor/plating/asteroid, /turf/open/floor/grass, /turf/open/floor/fakespace, /turf/open/floor/fakepit))
@@ -285,7 +301,7 @@
 		if(occupied)
 			continue
 		floor_colors.DrawBox(floor_area.minimap_color, floor_tile.x - x1 + 1, floor_tile.y - y1 + 1)
-		CHECK_TICK
+		slice_started = minimap_build_yield(slice_started)
 	floor_colors.Scale(map_icon.Width(), map_icon.Height())
 	floor_colors.ChangeOpacity(0.5)
 	map_icon.Blend(floor_colors, ICON_OVERLAY)
@@ -391,3 +407,5 @@
 		"max_x" = maxx,
 		"max_y" = maxy,
 	)
+
+#undef MINIMAP_BUILD_SLICE_MS

@@ -407,12 +407,25 @@ GLOBAL_LIST_EMPTY(gateway_destinations)
 	return ..()
 
 /obj/machinery/computer/gateway_control/ui_interact(mob/user, datum/tgui/ui)
+#ifndef LOWMEMORYMODE
+	if(SSticker.current_state == GAME_STATE_PLAYING && !GLOB.roundstart_away_loaded && CONFIG_GET(flag/roundstart_away))
+		INVOKE_ASYNC(src, PROC_REF(load_away_mission_async))
+#endif
 	. = ..()
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new(user, src, "Gateway", name)
 		ui.open()
 		G?.portal_visuals.display_to(user, ui.window)
+
+/// Фоновая загрузка away-миссии не блокирует окно консоли: загрузка уступает тик
+/// через CHECK_TICK, а после завершения обновляет уже открытый интерфейс.
+/obj/machinery/computer/gateway_control/proc/load_away_mission_async()
+	if(!ensure_away_mission_loaded())
+		return
+	if(QDELETED(src))
+		return
+	SStgui.update_uis(src)
 
 /obj/machinery/computer/gateway_control/ui_data(mob/user)
 	. = ..()

@@ -100,6 +100,7 @@
 		if("vr_connect")
 			var/mob/M = occupant
 			if(M?.mind && M == usr)
+				ensure_vr_level_loaded()
 				to_chat(M, "<span class='warning'>Transferring to virtual reality...</span>")
 				var/datum/component/virtual_reality/VR
 				if(vr_mob)

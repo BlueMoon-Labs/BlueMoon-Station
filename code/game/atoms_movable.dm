@@ -148,7 +148,10 @@
 	// Созданное на нижнем этаже стопки обязано сразу встать на смещённые плоскости.
 	// От истинной плоскости: компонент из ComponentInitialize() мог уже переставить атом на этаж (stationloving).
 	if(SSmapping.max_plane_offset)
-		SET_PLANE_IMPLICIT(src, PLANE_TO_TRUE(plane))
+		var/true_plane = SSmapping.plane_offset_to_true?["[plane]"]
+		if(isnull(true_plane))
+			true_plane = plane
+		SET_PLANE_IMPLICIT(src, true_plane)
 	if(length(GLOB.antag_training_z))
 		var/turf/spot = get_turf(src)
 		if(spot && GLOB.antag_training_z[spot.z])

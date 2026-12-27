@@ -170,7 +170,12 @@ GLOBAL_LIST_EMPTY(virtual_domain_z_levels)
 /proc/in_virtual_safe_zone(atom/thing)
 	if(isnull(thing))
 		return FALSE
-	var/area/thing_area = get_area(thing)
+	var/area/thing_area
+	if(isturf(thing.loc))
+		var/turf/thing_turf = thing.loc
+		thing_area = thing_turf.loc
+	else
+		thing_area = get_area(thing)
 	return !isnull(thing_area) && (thing_area.area_flags & VIRTUAL_SAFE_AREA)
 
 /proc/is_bitrunner_avatar(mob/user)

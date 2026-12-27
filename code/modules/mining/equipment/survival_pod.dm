@@ -30,6 +30,8 @@
 	if(!template)
 		stack_trace("Shelter template ([template_id]) not found!")
 		qdel(src)
+		return
+	template.ensure_size()
 
 /obj/item/survivalcapsule/Destroy()
 	template = null // without this, capsules would be one use. per round.

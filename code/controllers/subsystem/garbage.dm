@@ -1569,7 +1569,7 @@ GLOBAL_LIST_INIT(gc_mob_target_var_names, list(
 ///
 /// Datums passed to this will be given a chance to clean up references to allow the GC to collect them.
 /proc/qdel(datum/D, force=FALSE, ...)
-	if (isnull(D))
+	if (!D)
 		return
 	if (!istype(D))
 		del(D)
@@ -1585,7 +1585,11 @@ GLOBAL_LIST_INIT(gc_mob_target_var_names, list(
 		var/start_time = world.time
 		var/start_tick = world.tick_usage
 		SEND_SIGNAL(D, COMSIG_PARENT_QDELETING, force) // Notify remaining components
-		var/hint = D.Destroy(arglist(args.Copy(2)))
+		var/hint
+		if(length(args) == 2)
+			hint = D.Destroy(args[2])
+		else
+			hint = D.Destroy(arglist(args.Copy(2)))
 		if (world.time != start_time)
 			I.slept_destroy++
 		else
