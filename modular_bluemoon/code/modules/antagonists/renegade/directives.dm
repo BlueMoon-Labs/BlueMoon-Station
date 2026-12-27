@@ -59,7 +59,7 @@
 		return
 	// Bee пропускает заблокированный аплинк обычного трейтора; у ренегата аплинк-имплант всегда разблокирован при активации.
 	to_chat(holder, span_notice("<b>[uppertext(message)]</b>"))
-	playsound(holder, 'sound/machines/twobeep_high.ogg', volume = 50)
+	playsound(holder, 'sound/machines/twobeep_high.ogg', vol = 50)
 	SStgui.update_uis(uplink)
 
 /proc/log_directive(message)

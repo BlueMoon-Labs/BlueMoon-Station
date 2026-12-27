@@ -96,7 +96,6 @@
 		uplink?.attach_to_mind(target.mind)
 
 /datum/component/uplink/renegade/new_implant(datum/source, datum/component/uplink/uplink)
-	SIGNAL_HANDLER
 	// Обычный аплинк не должен удалять отдельный имплант Renegade.
 	return
 
