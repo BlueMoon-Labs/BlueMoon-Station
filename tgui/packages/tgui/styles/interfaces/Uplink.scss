@@ -1,0 +1,508 @@
+@use 'sass:color';
+@use '../base.scss';
+@use '../colors.scss';
+
+.uplink_page {
+  height: calc(100% - 45px);
+}
+
+.Home {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+
+  .HomeTitle {
+    width: 100%;
+    font-size: x-large;
+    margin-bottom: 15px;
+  }
+
+  .HomeTeam {
+    flex-grow: 1;
+    overflow: hidden;
+  }
+
+  .HomeBottom {
+    width: 100%;
+    margin-top: 30px;
+    display: flex;
+    flex-direction: row;
+  }
+
+  .HomeRanks {
+    position: relative;
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-width: 0%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-content: center;
+    margin-right: 30px;
+  }
+
+  .HomeFaction {
+    flex-basis: 30%;
+    min-width: 150px;
+    flex-shrink: 0;
+    word-wrap: break-word;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+  }
+
+  .HomeIntro {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    height: 100%;
+  }
+
+  .IntroLink {
+    color: colors.$teal;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}
+
+.TextFlash {
+  color: white;
+  animation: 1s ease alertFlash 1;
+  font-family: monospace;
+}
+
+@keyframes alertFlash {
+  0% {
+    color: white;
+  }
+
+  25% {
+    color: #397439;
+  }
+
+  50% {
+    color: white;
+  }
+
+  75% {
+    color: #397439;
+  }
+
+  100% {
+    color: white;
+  }
+}
+
+.RankCard {
+  color: #d4d4d4;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 5px 0px;
+
+  .RankCardHighlight {
+    border: 1px solid rgb(255, 209, 70);
+    box-shadow: black 3px 3px;
+  }
+
+  .RankCardMain {
+    width: 100%;
+    background: linear-gradient(0deg, #3974395a, #5534025a);
+    padding: 10px;
+    border-radius: 13px;
+    word-wrap: break-word;
+  }
+
+  .RankCardProgression {
+    min-width: 100px;
+    width: 20%;
+    margin-left: 15px;
+    padding: 10px;
+    border-radius: 13px;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .RankCardTitle {
+    position: relative;
+    font-size: 1.3em;
+    margin-bottom: 6px;
+    height: 1.3em;
+  }
+
+  .RankCardName {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    text-align: right;
+    font-weight: bold;
+  }
+
+  .RankCardReputation {
+    margin-top: 4px;
+    opacity: 0.75;
+  }
+}
+
+.objective_card {
+  position: relative;
+  width: 180px;
+  height: 100px;
+  background: linear-gradient(
+    0deg,
+    #39743960 0%,
+    #55340260 30%,
+    #00000060 100%
+  );
+  margin: 0px 5px;
+  padding: 4px 4px;
+  border-radius: 4px;
+  transition: background 2s ease;
+  border: 1px solid #ffffff60;
+  overflow: hidden;
+
+  &.selected {
+    border: 2px solid white;
+    background: linear-gradient(0deg, #39743960 0%, #00000060 100%);
+  }
+}
+
+.renegade-implant-grid,
+.renegade-recruit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+}
+
+.renegade-implant-card,
+.renegade-recruit-card {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #87ce8766;
+  border-radius: 4px;
+  background: linear-gradient(145deg, #39743944, #553402aa);
+}
+
+.renegade-implant-title {
+  margin-bottom: 8px;
+  color: #b8e9a8;
+  font-size: 1.1em;
+  font-weight: bold;
+}
+
+.renegade-recruit-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+  text-align: center;
+  cursor: pointer;
+
+  &:hover,
+  &.selected {
+    border-color: #a35700;
+    box-shadow: 0 0 8px #a3570080;
+  }
+}
+
+.renegade-recruit-portrait {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border: 1px solid #87ce87;
+  background: #1c251b;
+
+  &.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+  }
+}
+
+.renegade-implant-grid,
+.renegade-recruit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+}
+
+.renegade-implant-card,
+.renegade-recruit-card {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #87ce8766;
+  border-radius: 4px;
+  background: linear-gradient(145deg, #39743944, #553402aa);
+}
+
+.renegade-implant-title {
+  margin-bottom: 8px;
+  color: #b8e9a8;
+  font-size: 1.1em;
+  font-weight: bold;
+}
+
+.renegade-recruit-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+  text-align: center;
+  cursor: pointer;
+
+  &:hover,
+  &.selected {
+    border-color: #a35700;
+    box-shadow: 0 0 8px #a3570080;
+  }
+}
+
+.renegade-recruit-portrait {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border: 1px solid #87ce87;
+  background: #1c251b;
+
+  &.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+  }
+}
+
+.reward_overlay {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  box-shadow: 0 0 14px 8px #00000069;
+  background-color: #00000069;
+  text-align: right;
+}
+
+.time_limit {
+  position: absolute;
+  top: 35%;
+  right: 0;
+  left: 0;
+  font-size: x-large;
+  font-family: monospace;
+  text-align: center;
+  vertical-align: middle;
+  color: #c6c6c6;
+}
+
+.directive_container {
+  margin-top: 7px;
+  position: relative;
+  height: 100%;
+}
+
+.directive_radar {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  /** Aspect ratio container **/
+  padding-right: calc(50%);
+}
+
+.directive_info {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  right: calc(50% + 10px);
+}
+
+.directive_section {
+  position: relative;
+  height: 100%;
+}
+
+.directive_prize {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #00000060;
+  display: flex;
+  flex-direction: row;
+  vertical-align: middle;
+  padding: 5px;
+  border-top: 2px solid colors.$primary;
+  border-bottom: 2px solid colors.$primary;
+  border-radius: 4px;
+}
+
+.border_section {
+  border: 2px solid colors.$primary;
+  background: linear-gradient(
+    180deg,
+    color.adjust($color: colors.$primary, $alpha: -0.85),
+    color.adjust($color: colors.$primary, $alpha: -0.75)
+  );
+  border-radius: 4px;
+  padding: 8px;
+  position: relative;
+  font-family: monospace;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background-image: repeating-linear-gradient(
+      to right,
+      #ff0000 0px,
+      #ff0000 1px,
+      #00ff00 1px,
+      #00ff00 2px,
+      #0000ff 2px,
+      #0000ff 3px
+    );
+    background-size: 3px 100%;
+    opacity: 0.11;
+    mix-blend-mode: multiply;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background-image: repeating-linear-gradient(
+      to top,
+      #ff0000 0px,
+      #ff0000 2px,
+      #00ff00 2px,
+      #00ff00 4px,
+      #0000ff 4px,
+      #0000ff 6px
+    );
+    background-size: 100% 6px;
+    opacity: 0.02;
+    mix-blend-mode: multiply;
+  }
+}
+
+.directive_prize_info {
+  display: flex;
+  flex-direction: row;
+  min-width: 40%;
+  vertical-align: middle;
+  height: 40px;
+  text-align: left;
+  align-items: center;
+  padding: 10px;
+}
+
+.bell_ring {
+  transform-origin: top;
+  animation: ring 1.5s infinite;
+}
+
+@keyframes ring {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  10% {
+    transform: rotate(23deg);
+  }
+
+  20% {
+    transform: rotate(-18deg);
+  }
+
+  30% {
+    transform: rotate(15deg);
+  }
+
+  40% {
+    transform: rotate(-12deg);
+  }
+
+  50% {
+    transform: rotate(12deg);
+  }
+
+  60% {
+    transform: rotate(-10deg);
+  }
+
+  70% {
+    transform: rotate(10deg);
+  }
+
+  80% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.reputation {
+  width: 160px;
+  text-align: center;
+  margin-left: auto;
+  margin-right: 5px;
+  border-radius: 5px;
+  font-weight: bold;
+  color: #000;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent base.em(10px),
+    rgba(0, 0, 0, 0.1) base.em(10px),
+    rgba(0, 0, 0, 0.1) base.em(20px)
+  );
+
+  &.excommunicate {
+    background-color: #b92f27;
+    color: #fff;
+  }
+
+  &.low {
+    background-color: #543219;
+    color: #fff;
+  }
+
+  &.specialist {
+    background-color: #3960aa;
+    color: #fff;
+  }
+
+  &.veteran {
+    background-color: #6724a6;
+    color: #fff;
+  }
+
+  &.expert {
+    background-color: #cb2e7d;
+    color: #fff;
+  }
+
+  &.elite {
+    background-color: #ffd059;
+    color: #000;
+  }
+
+  &.legend {
+    background-color: #87ce87;
+    color: #132013;
+  }
+}

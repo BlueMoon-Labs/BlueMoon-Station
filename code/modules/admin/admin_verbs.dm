@@ -111,6 +111,7 @@ GLOBAL_PROTECT(admin_verbs_admin)
 	/client/proc/director_panel_verb,	/*TGUI-панель директора*/
 	/client/proc/economy_panel,	/*TGUI-панель экономики: журнал, счета, рынок, конфиг*/
 	/client/proc/democracy_admin,	/*BLUEMOON ADD - панель демократических голосований*/
+	/client/proc/admin_renegade_reputation,
 	)
 GLOBAL_LIST_INIT(admin_verbs_ban, list(/client/proc/DB_ban_panel, /client/proc/stickybanpanel))
 GLOBAL_PROTECT(admin_verbs_ban)

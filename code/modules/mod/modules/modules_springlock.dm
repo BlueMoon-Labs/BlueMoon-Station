@@ -75,10 +75,15 @@
 	mod.activation_step_time *= speed_bootup_bonus
 	failure = FALSE // Починил перезагрузкой, и в чём он не прав?
 
+// Корпус протеана удерживает замки независимо от того, кто его носит.
+/obj/item/mod/module/springlock/proc/can_fail()
+	return !QDELETED(mod) && !istype(mod, /obj/item/mod/control/pre_equipped/protean) && springlock_integrity != SPRINGLOCK_INTEGRITY_INDESTRUCTIBLE
+
 /obj/item/mod/module/springlock/on_suit_activation()
-	RegisterSignal(mod.wearer, COMSIG_ATOM_EXPOSE_REAGENTS, PROC_REF(handle_reagents))
-	RegisterSignal(mod.wearer, COMSIG_MOB_APPLY_DAMAGE, PROC_REF(handle_damage))
-	RegisterSignal(mod.wearer, COMSIG_MOVABLE_MOVED, PROC_REF(handle_move))
+	if(can_fail())
+		RegisterSignal(mod.wearer, COMSIG_ATOM_EXPOSE_REAGENTS, PROC_REF(handle_reagents))
+		RegisterSignal(mod.wearer, COMSIG_MOB_APPLY_DAMAGE, PROC_REF(handle_damage))
+		RegisterSignal(mod.wearer, COMSIG_MOVABLE_MOVED, PROC_REF(handle_move))
 	RegisterSignal(mod, COMSIG_MOD_ACTIVATE, PROC_REF(on_activate_spring_block))
 	mod.slowdown /= speed_move_bonus
 	if(speed_move_bonus > 1)
@@ -149,9 +154,7 @@
 
 ///Proc to lower springlock integrity
 /obj/item/mod/module/springlock/proc/adjust_springlock_damage(damage = SPRINGLOCK_COMMON_DAMAGE, reason = "неизвестных причин")
-	if(springlock_integrity == SPRINGLOCK_INTEGRITY_INDESTRUCTIBLE)
-		return
-	if(!mod || failure)
+	if(failure || !can_fail())
 		return
 	if(!mod.wearer || !istype(mod.wearer, /mob/living/carbon/human))
 		return
@@ -194,7 +197,7 @@
 
 ///Launches springlock failure in few seconds
 /obj/item/mod/module/springlock/proc/initiate_failure()
-	if(!mod.wearer)
+	if(!can_fail() || !mod.wearer)
 		return
 	failure = TRUE
 	mod.wearer.visible_message("<span class='warning'>Внутри [mod], который носит [mod.wearer], что-то еле слышно щёлкает...</span>", "<span class='boldwarning'>Вы слышите тихий звук медленно распрямляющихся пружин из своего [mod]...</span>")
@@ -203,7 +206,7 @@
 
 ///Result of springlocks failure, gives award, flashes red screen, plays a sound and launches snap_death_process proc
 /obj/item/mod/module/springlock/proc/snap_shut(silenced = FALSE)
-	if(!mod.wearer || !mod.is_active())
+	if(!can_fail() || !mod.wearer || !mod.is_active())
 		return
 	var/mob/living/carbon/human/springtrapped = mod.wearer
 	if(!istype(springtrapped) || springtrapped.stat == DEAD)
@@ -285,6 +288,8 @@
 				break
 		// Процесс повторяется раз в 1,5 секунды
 		sleep(1.5 SECONDS)
+		if(!can_fail())
+			return
 
 	// Какой-то добрый самаритянин снял модсьют с несчастного до того, как последний скончался
 	if(!QDELETED(springtrapped) && springtrapped.stat != DEAD && istype(springtrapped) && !mod.is_active())
@@ -304,7 +309,7 @@
 	if(!src || QDELETED(src) || !istype(src) || loc != mod)
 		return
 	// В порядке ли модсьют?
-	if(!mod || QDELETED(mod) || !istype(mod) || !mod.is_active())
+	if(!can_fail() || !mod.is_active())
 		return
 	// Находится ли попавший в модсьют ещё в нём?
 	if(!springtrap || QDELETED(springtrap) || !istype(springtrap) || mod.wearer != springtrap)
@@ -401,8 +406,8 @@
 /datum/emote/sound/human/afton_laugh/run_emote(mob/living/user, params)
 	var/obj/item/mod/module/springlock/spring = check_springlocks(user)
 	var/miming = user.mind?.miming
-	// На нас нет включённого пружинного костюма - просто смеёмся
-	if(!spring)
+	// Если замки не могут сломаться, просто смеёмся.
+	if(!spring || !spring.can_fail())
 		. = ..()
 		if(!miming && .)
 			playsound(user, 'modular_bluemoon/sound/emotes/afton_laugh.ogg', 75)
@@ -411,7 +416,7 @@
 		// Большинство этих проверок сделано для красивого эмоута в обход initiate_failure()
 		var/integrity = spring.springlock_integrity
 		// На нас был костюм, но он достаточно прочный и ему лишь нанесли 10 дамага
-		if(integrity == SPRINGLOCK_INTEGRITY_INDESTRUCTIBLE || spring.failure || (isnum(integrity) && integrity > 10))
+		if(spring.failure || (isnum(integrity) && integrity > 10))
 			. = ..()
 			if(!.)
 				return

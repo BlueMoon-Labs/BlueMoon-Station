@@ -16,6 +16,12 @@
 	. = ..()
 	RegisterSignal(src, COMSIG_MOB_CLIENT_LOGIN, PROC_REF(initialize_abilities))
 
+/mob/living/carbon/wendigo/kitsune/movement_delay()
+	. = ..()
+	var/turf/location = get_turf(src)
+	if(location && location.get_lumcount() < 0.2)
+		. += 1
+
 /mob/living/carbon/wendigo/kitsune/proc/initialize_abilities()
 	SIGNAL_HANDLER
 	for(var/datum/action/innate/ability in kitsune_abilities)

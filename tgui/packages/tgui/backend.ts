@@ -63,7 +63,7 @@ type BackendReducerState = {
   shared: Record<string, any>,
   local: Record<string, any>,
   outgoingPayloadQueues: Record<string, OutgoingPayloadQueue>,
-  suspended: number | boolean,
+  suspended: number | false,
   suspending: boolean,
 };
 
@@ -550,7 +550,7 @@ type BackendState<TData> = {
   local: Record<string, any>,
   outgoingPayloadQueues: Record<string, OutgoingPayloadQueue>,
   suspending: boolean,
-  suspended: number | boolean,
+  suspended: BackendReducerState['suspended'],
 }
 
 /**

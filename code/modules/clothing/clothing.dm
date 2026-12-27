@@ -77,6 +77,8 @@
 	// This flag makes sure that if a genital is not covered by this piece of clothing, it is still drawn underneath it
 	// Generally should stay TRUE, unless you want your underwear that doesn't cover any body parts to be underneath exposed genitals
 	var/keep_genitals_below = TRUE
+	// Слой уже видимых груди и ягодиц поверх этой одежды. Не меняет условия видимости.
+	var/exposed_genital_layer
 
 
 	var/max_accessories = 7 // BLUEMOON EDIT - расширено возможное количество аксессуаров с 3 до 7

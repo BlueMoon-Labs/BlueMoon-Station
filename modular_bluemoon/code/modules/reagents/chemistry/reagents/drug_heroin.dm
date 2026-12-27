@@ -258,10 +258,23 @@
 	..()
 
 /atom/movable/screen/fullscreen/heroin
-	icon = 'modular_bluemoon/icons/screen/heroin_fullscreen.dmi'
+	icon = null
 	plane = SPLASHSCREEN_PLANE
 	screen_loc = "CENTER:-224,SOUTH"
 	icon_state = ""
+
+/atom/movable/screen/fullscreen/heroin/SetSeverity(severity)
+	. = ..()
+	// При удалении оверлея родитель сбрасывает интенсивность в ноль.
+	var/static/list/animations = list(
+		'modular_bluemoon/icons/screen/heroin_fullscreen.dmi',
+		'modular_bluemoon/icons/screen/heroin_fullscreen_2.dmi',
+		'modular_bluemoon/icons/screen/heroin_fullscreen_3.dmi',
+		'modular_bluemoon/icons/screen/heroin_fullscreen_4.dmi',
+		'modular_bluemoon/icons/screen/heroin_fullscreen_5.dmi',
+		'modular_bluemoon/icons/screen/heroin_fullscreen_6.dmi',
+	)
+	icon = ISINRANGE(src.severity, 1, length(animations)) ? animations[src.severity] : null
 
 /datum/client_colour/heroin
 	colour = list(rgb(255, 40, 40), rgb(40, 255, 40), rgb(40, 40, 255), rgb(0, 0, 0))

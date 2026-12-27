@@ -351,6 +351,18 @@
 /// Бросает недогруженную комнату: номер свободен, а резервация и мебель шаблона не остаются висеть в пустоте.
 /obj/item/hilbertshotel/proc/abort_room_load(roomNumber, datum/turf_reservation/roomReservation)
 	room_op_end(roomNumber)
+	// Освобождение резервации очищает и содержимое контейнеров. До удаления мебели
+	// выводим всех игроков и наблюдателей за пределы комнаты.
+	var/turf/exit_turf = get_turf(src)
+	for(var/turf/room_turf as anything in roomReservation.reserved_turfs)
+		for(var/mob/occupant in room_turf.GetAllContents())
+			if(QDELETED(occupant) || (isliving(occupant) && !occupant.key && !occupant.mind && !occupant.client))
+				continue
+			if(!exit_turf || (exit_turf in roomReservation.reserved_turfs))
+				exit_turf = find_safe_turf()
+			if(!exit_turf || !occupant.forceMove(exit_turf))
+				stack_trace("Не удалось вывести [occupant] из комнаты [roomNumber] перед очисткой резервации.")
+				return
 	for(var/turf/room_turf as anything in roomReservation.reserved_turfs)
 		for(var/atom/movable/leftover in room_turf)
 			if(istype(leftover, /atom/movable/lighting_object))

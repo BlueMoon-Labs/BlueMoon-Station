@@ -179,7 +179,7 @@
 /datum/antagonist/nukeop/leader/proc/admin_force_war(mob/admin)
 	var/obj/item/nuclear_challenge/challenge = locate() in owner.current?.GetAllContents()
 	if(challenge)
-		challenge.force_war()
+		challenge.force_war(nuke_team)
 	else
 		to_chat(admin, span_warning("Nuclear challenge not found in leader's inventory."))
 

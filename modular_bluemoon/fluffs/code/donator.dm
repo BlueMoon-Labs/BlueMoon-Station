@@ -2639,7 +2639,7 @@
 	name = "Long Shirt"
 	slot = ITEM_SLOT_ICLOTHING
 	path = /obj/item/clothing/under/donator/bm/longshirt
-	ckeywhitelist = list("lindaastereih", "heathkit1")
+	ckeywhitelist = list("lindaastereih")
 
 /datum/gear/donator/bm/custom_helmet
 	name = "Custom helmet"
@@ -2974,3 +2974,9 @@
 	path = /obj/item/modkit/electric_whip
 	ckeywhitelist = list("shizalrp", "avencores", "krasler101", "ingvar3312")
 	donator_group_id = null
+
+/datum/gear/donator/bm/special_coat
+	name = "Special Coat"
+	slot = ITEM_SLOT_NECK
+	path = /obj/item/clothing/neck/tie/special_coat
+	ckeywhitelist = list("sawwarrr", "hartty")

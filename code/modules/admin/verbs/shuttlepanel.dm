@@ -53,8 +53,9 @@
 			intoTheSunset()
 
 		else
-			if(!QDELETED(options[selection]) && canDock(options[selection]) == SHUTTLE_CAN_DOCK)
-				request(options[selection])
+			var/obj/docking_port/stationary/target_port = options[selection]
+			if(!QDELETED(target_port) && canDock(target_port) == SHUTTLE_CAN_DOCK)
+				request(target_port)
 
 /obj/docking_port/mobile/emergency/admin_fly_shuttle(mob/user)
 	return  // use the existing verbs for this
