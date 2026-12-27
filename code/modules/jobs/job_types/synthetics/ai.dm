@@ -31,6 +31,14 @@
 /datum/job/ai/after_spawn(mob/H, client/C, latejoin)
 	. = ..()
 	if(latejoin)
+		var/obj/machinery/ai/data_core/destination
+		for(var/obj/effect/landmark/start/ai/spawn_point in GLOB.start_landmarks_list)
+			destination = spawn_point.free_network_core()
+			if(destination)
+				break
+		if(destination)
+			H.forceMove(destination)
+	if(latejoin && !istype(H.loc, /obj/machinery/ai/data_core))
 		var/obj/structure/ai_core/latejoin_inactive/lateJoinCore
 		for(var/obj/structure/ai_core/latejoin_inactive/P in GLOB.latejoin_ai_cores)
 			if(P.is_available())
@@ -46,10 +54,15 @@
 	AI.apply_pref_name("ai", C)			//If this runtimes oh well jobcode is fucked.
 	AI.set_core_display_icon(null, C)
 
-	//we may have been created after our borg
-	if(SSticker.current_state == GAME_STATE_SETTING_UP)
+	// На старте штатные киборги подключатся сами после передачи управления.
+	if(latejoin || SSticker.current_state == GAME_STATE_SETTING_UP)
 		for(var/mob/living/silicon/robot/R in GLOB.silicon_mobs)
-			if(!R.connected_ai)
+			if(R.connected_ai)
+				continue
+			if(R.waiting_for_initial_ai)
+				if(latejoin)
+					R.connect_job_cyborg()
+			else if(!latejoin)
 				R.TryConnectToAI()
 
 	if(latejoin)
@@ -61,6 +74,9 @@
 /datum/job/ai/special_check_latejoin(client/C)
 	if(!do_special_check)
 		return TRUE
+	for(var/obj/effect/landmark/start/ai/spawn_point in GLOB.start_landmarks_list)
+		if(spawn_point.free_network_core())
+			return TRUE
 	for(var/i in GLOB.latejoin_ai_cores)
 		var/obj/structure/ai_core/latejoin_inactive/LAI = i
 		if(istype(LAI))
@@ -70,7 +86,7 @@
 
 /datum/job/ai/announce(mob/living/silicon/ai/AI)
 	. = ..()
-	SSticker.OnRoundstart(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(minor_announce), "[AI] has been downloaded to an empty bluespace-networked AI core at [AREACOORD(AI)]."))
+	SSticker.OnRoundstart(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(minor_announce), "ИИ [AI] загружен в свободное ядро в [AREACOORD(AI)]."))
 
 /datum/job/ai/config_check()
 	return CONFIG_GET(flag/allow_ai)

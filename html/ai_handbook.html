@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Станционный ИИ - памятка для экипажа</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 45% 30%,#354652,#101923 85%);color:#1a344a;font:16px/1.45 'Segoe UI',sans-serif;--edge:44px;--margin:50px}
+main{width:min(650px,96vw);margin:18px 0;padding:14px var(--edge) 20px 23px;position:relative;border-radius:13px;background:linear-gradient(90deg,#152539,#355779 3%,#10273d 6%,#1d3c5a 11%,#193550);box-shadow:inset 0 2px 3px #89adca,0 5px #0e1e31,0 22px 42px #040b12aa}
+main:before{content:'';position:absolute;inset:7px;border:1px dashed #7992a477;border-radius:9px}
+.paper{position:relative;border-radius:2px 6px 6px 2px;background:linear-gradient(90deg,#c1bba9,transparent 6%,transparent 95%,#dfd8c656),#fcf8eb;box-shadow:1px 2px #b2aa97,2px 4px #eee9d4,3px 5px #a6a18d,4px 7px #e2dac3,6px 9px 8px #07152199;padding:24px 6% 14px calc(var(--margin) + 18px);min-height:clamp(594px,83vh,720px);display:flex;flex-direction:column}
+.paper:before{content:'';position:absolute;inset:0 auto 0 var(--margin);border-left:1px solid #c26b626b;border-right:1px solid #c26b6233;width:3px}
+.rings{position:absolute;left:-30px;inset-block:7%;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+i{width:59px;height:12px;position:relative;border-radius:45%;background:linear-gradient(#263444,#9eaab0 21%,white 37%,#b8c5cd 49%,#465260 78%,#111d2a);box-shadow:0 4px 3px #10101188;isolation:isolate}
+i:after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#111c2acc,transparent 25%,#fff8 46%,transparent 65%,#0c172699)}
+i:before{content:'';position:absolute;right:-3px;top:-3px;width:18px;height:18px;background:#111e29;border-radius:50%;box-shadow:0 1px 1px white,inset 1px 2px 3px black;z-index:-1}
+nav{position:absolute;left:calc(100% - var(--edge));top:5%;height:90%;display:grid;grid-template-rows:repeat(9,1fr);gap:6px}
+button{cursor:pointer;color:inherit;background:none;border:0;font:inherit}
+nav button{width:var(--edge);border-radius:0 8px 8px 0;background:linear-gradient(90deg,#0004,transparent 32%,#fff2),var(--tab);box-shadow:0 3px 4px #0006,inset 0 1px #fff9;color:#10283b;font:bold 13px 'Segoe UI',sans-serif;transition:transform .15s}
+nav button[aria-current]{transform:translateX(7px);box-shadow:inset -4px 0 #fff9,0 3px 4px #0005}
+nav button:hover{filter:brightness(1.12)}
+nav button:before{content:attr(data-n);display:block;font:bold 15px Consolas,monospace}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;font:bold 12px Consolas,monospace;text-transform:uppercase;letter-spacing:1px}
+header{border-bottom:3px solid;padding-bottom:10px}
+header strong{font:italic 900 18px Arial;letter-spacing:-.8px}
+header span{text-align:right}
+article{flex:1;perspective:900px;overflow:auto;scrollbar-color:#a8a292 transparent;scrollbar-width:thin;padding-right:9px;overflow-wrap:anywhere}
+details{border-top:1px solid #27476038}
+summary{cursor:pointer;padding:10px 6px;font-weight:600}
+summary:hover,details[open] summary{background:#c0b4ec44}
+details li:before{content:attr(value) '.'}
+details li[value="0"]{color:#8b302b}
+details ol{margin:0}
+section{transform-origin:left;animation:turn .21s ease-out}
+@keyframes turn{from{transform:rotateY(-14deg);opacity:.25}}
+@media(prefers-reduced-motion:reduce){section{animation:none}}
+h1{font:700 clamp(27px,5vw,36px)/1.08 Georgia,serif;letter-spacing:-1px;margin:22px 0 8px}
+.lead{margin:0 0 20px;font-size:14px;color:#526571}
+ol{counter-reset:step;padding:0;list-style:none;margin:14px 0}
+li{position:relative;padding:12px 0 12px 37px;border-top:1px solid #27476038;counter-increment:step}
+li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:14px;font:bold 15px Consolas,monospace;border-bottom:4px solid var(--accent);padding:0 2px}
+li b{display:block;margin-bottom:3px}
+aside{padding:13px 16px;border-left:4px solid var(--accent);background:#2747600b;margin:13px 0 20px}
+aside b{display:block;text-transform:uppercase;letter-spacing:1.4px;font:bold 12px Consolas,monospace;margin-bottom:6px}
+q{font:italic 18px/1.45 Georgia,serif;quotes:'«' '»'}
+.diagram{display:flex;align-items:center;justify-content:center;gap:2%;height:100px;background:repeating-linear-gradient(#3158780d 0 1px,transparent 1px 14px),repeating-linear-gradient(90deg,#3158780d 0 1px,transparent 1px 14px)}
+.diagram img{width:64px;image-rendering:pixelated}
+.diagram span{width:15%;border-top:2px dashed #234761;position:relative}
+.diagram span:after{content:'';position:absolute;right:0;top:-6px;width:8px;height:8px;border:solid #234761;border-width:2px 2px 0 0;transform:rotate(45deg)}
+@media(max-width:390px){.diagram img{width:32px}}
+footer{border-top:1px solid;padding-top:9px;margin-top:12px}
+footer button{padding:7px 4px;font:bold 14px 'Segoe UI',sans-serif;letter-spacing:0}
+footer button:hover:enabled{text-decoration:underline}
+button:disabled{opacity:.3;cursor:default}
+@media(max-width:540px){body{--edge:35px;--margin:25px;font-size:15px}main{padding-left:12px}.paper{padding:18px 12px 10px 36px}.rings{left:-18px;transform:scaleX(.61);transform-origin:left}header{font-size:10px}header strong{font-size:14px}nav button[aria-current]{transform:translateX(3px)}nav{position:sticky;top:16px;float:right;margin-right:calc(-1 * var(--edge));height:min(500px,95vh);min-height:440px;z-index:2}nav button{font-size:13px}li{padding-left:28px}footer{letter-spacing:0}svg{height:auto}}
+@media(min-width:541px) and (max-height:840px){
+  body{font-size:15px;line-height:1.35}
+  main{margin:8px 0}
+  .paper{padding-block:16px 9px;min-height:clamp(600px,calc(100vh - 52px),740px)}
+  h1{margin:14px 0 5px;font-size:31px}
+  .lead,aside,ol,p{margin-block:10px}
+  li{padding-block:8px}li:before{top:10px}
+  aside{padding:10px 14px}q{font-size:17px;line-height:1.35}
+  .diagram{height:80px}footer{margin-top:6px;padding-top:4px}
+}
+main{width:min(760px,96vw);margin:9px 0}
+.paper{height:clamp(490px,calc(100vh - 54px),820px);min-height:0;padding-right:4%}
+@media(min-width:541px){body{--edge:90px}}
+@media(max-width:540px){nav{position:absolute;top:5%;height:90%;min-height:0;margin:0}nav button span{display:none}}
+</style>
+<main>
+  <nav aria-label="Закладки">
+<button data-n="01" style="--tab:#83cded" title="Начало смены" aria-label="01 - Начало смены"><span>Смена</span></button>
+<button data-n="02" style="--tab:#c0b4ec" title="Законы ИИ" aria-label="02 - Законы ИИ"><span>Законы</span></button>
+<button data-n="03" style="--tab:#9cd8cd" title="Члены экипажа" aria-label="03 - Члены экипажа"><span>Экипаж</span></button>
+<button data-n="04" style="--tab:#f5cd7a" title="Машинария ИИ" aria-label="04 - Машинария ИИ"><span>Техника</span></button>
+<button data-n="05" style="--tab:#90c1ed" title="Создание сети" aria-label="05 - Создание сети"><span>Сеть</span></button>
+<button data-n="06" style="--tab:#b5d88a" title="Создание нового ИИ" aria-label="06 - Создание нового ИИ"><span>Новый ИИ</span></button>
+<button data-n="07" style="--tab:#ff9180" title="Поломки ИИ" aria-label="07 - Поломки ИИ"><span>Поломки</span></button>
+<button data-n="08" style="--tab:#f6b38c" title="Смена законов" aria-label="08 - Смена законов"><span>Модули</span></button>
+<button data-n="09" style="--tab:#c2b6e3" title="Нестандартные ситуации" aria-label="09 - Нестандартные ситуации"><span>Ситуации</span></button>
+</nav>
+  <div class="paper">
+    <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <header><strong>NanoTrasen</strong><span>Станционный ИИ &nbsp; / &nbsp; Экипаж</span></header>
+    <article aria-live="polite">
+</article>
+    <template id="diagram"><div class="diagram"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABjklEQVR4nGP8//8/w0ACpgG1nYGBgYUUxWJymvDgevXoOiPdQ4BbkB+MqQmYSFF8/+IJxq/vPw6cA0BgQEOAFoCJVA2jUTDsooCRlKLYvdkYp+L7V/7A2bdWXmSkegi447EcBBR1EIWqWrj+f5oUxfdBvnxigN0BHldIMYo8B8CAuIouAyaAOODL3f/Ud4CYnOZ/w1QuMNuvpRSrmstHlsPZPMqM1HUAN7j4/Q1mb6rpxhoCXCpE20m6A76Csx4XQ0CgKAMDw1MoRgUXb9PQAb+/fwc74OLt9wznZ39jAEXHrTWsDGohv+F8cgETMYrev34Aj1SYZSDLkfnkAhZSs+GH478wxAUs2VDKAVJyAhMpDgBZDmsPINPIjgLlAKrnAuSiFlYXoNMgeVLLABAgOgRgQayiq4GVBsnDfE9KCDASWxmBynds8Y+cDpBD4NmZS4w0CQFuLGmAkhBgIlol1JfY0gBInC7ZUBEUCkjZjRqAhViFoJKPEPj6/hvJDmAipVNCbFONlG4b44jvHQMArMKYI+uTRJgAAAAASUVORK5CYII=" alt="Рация"><span></span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADWklEQVR4nOVXTUhUURQ+Dk+o2Wg1iQYWWVoEExmEOBW2qEWmEGHQQjCkLCKQFokFtUioCKECkTCJDBeFBi3SFrmwqeYxREE+EBnKRYJOg5lSTPSDxndf5859f6mEM4s+uO/+nXO/c8859773ssLh8BxlEFlElFEDNDwSiURGyPPy8kwDgLWFhZSTm5sW4pnpafowNibaGg+CHBPpgLpRjRvxeJxKS0tpPHiYSsr2LAlxLDpIa4wempiYcBqQn59PBQUFghyCSwGs/dXosYxpXsID7efpQiQp2ts3+hdN9uadqQu0hPy099RlVzmNG4ZhUDAYpOI//ceTpiLqaCxJmwPLF0w+MvlN1GUlfqHLGwHgfnAxfHjA9c+HN1gWYcWqgNn352bJkrMy1XYr6howwg5wYbPSAFg1+uqiRQi7B2AEFklOz8kyM5Vq28v3mTkZNqwBI+wAF3tB83IjE2MBXmT0Rb+crzlaI9u9d3tlu2hXpSBHDmT75s8dHx5wR9GOS5YJJufdAPGR1zRwtkrUT59ExBhqdZwBHa8QgItDoOEBd3R1dRFRqxSyk6P+VFFNDfosnb56RZLv2x8SpUFP0qaKainPp8A7BHXWq9gOWN7fF6FkoFyO7Sw324g1g9vilATKLf2Xuk6VB0Kir5M7NDzgjvYHsDTlLrZczWo3qPPZPqKfs9Z5Nw+YIWhN5YBhGI5TAKwq3ibc/GN8ypHtbc3nhAxq++mAPPSgz970OgU+r52xEi+iJT9bzjry4GNsSNTqOORUPTWZF3UKoorSs7cj9Mu/wuGFQ3UnHGOQg/z8IQj+PQRlNrfZbzskWP+jh6L2ugm91lpQCHxfZh25wLvsvnlLjOHSQY0+z0GOM/+fQrButU9ajhpEdzpvix3WNp6kSGeLKMN990Qf45iHHF9AR7a6k7teRCbMQeD+kKmIRbh9pqmBrl/roPpjx6m+OfV6xc5BjnkmF1e4TZ+xe8t7AiUuIhkCWIS3ogpWRs0IHayVnuCCPsYBkK9fllrDrg8O3j3geROqlqNWYwmyttYOi1EAz3vt3A2a10Rjk/ULxn6Vqrmud99w6Kvy+mIMiEUHl/aj1O3PKJFIiLik87MciW95G4I8nT8mDI0b/Kfy//2chsPhTPLTb5Vn874NIriHAAAAAElFTkSuQmCC" alt="Дисплей ИИ"><span></span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACfklEQVR4nM1XvW8TMRR/dzEf/RBto1OCVA6CCpV6qgD1OsDE1rVCbIgJBlb+BP4NhnZgY+jCyoSQ2iVDI7WpBEoIuiA1IboUqbR8KAS9OL46V9tnXwjwk+LzR57fz/bz795ZN276Xejj+OgYdDE2PiYdS5qHtyVY+Pcy4LpzkHUjLtoIAwuKb4vgOatQLpfB8zxwXVdpEwQBNJtN2C7tUgL8ZH8C6EAXRDZQ3PiSaLx8f2qg7ThOVMcVMuRyuaiN9UQCxb5zfsI4Wq1WIkGRwzhsLBq1NgRBZWBA5dwU/G6wNlsAwWLlgd9rhNzRFe7+VE7a2khPyPepv7X1F5SALPhqb84I+5PIxcHHQDxISZJx3JmMlAzoWBUHBEaEuFMZCYIFCkm+MNMTozhMV6yDU0GYlzg3OW9UP/6cURVFQKVku1H/1KDX8F+CqAZNor27sAWZdhXGXWpTf91QqmdmsgJQUhBIOvuVpxcGdEOG+etXe8937z8Ix21IgaWHP7ReXOgcHeOPERmawFLMOd4gVNLSZlUayCoQkz/j1QmDKW3n/MplR0CMKWs650moQGAIWHt3oFM9C0eHp1Xu8aPbQptgj0Zup4lBvvuf6ECj1gaAinEQqVIv1ZhWPjBKaOcDowK/O7ZM5f4WbFEn7ggKThrg+bK3oqyulQ+EQhJq/edTb1ndKB8IDWODz3pkdb6N+UAkRGk+yxiSPsVEYLtCWMf6s88Ak9O0MdF/ivD1gD4PL4Pn0PfD2stXhrYHcOva7CAByBfAyl6EyuITyC5eks4R7tRhbuc5dMP9k85UtjRxsaLP84lp+J4536vaVzzpJL8+0lzvXOfbyYqGsP0Nmqk0UxPv7y0AAAAASUVORK5CYII=" alt="Шлюз"></div></template>
+    <textarea hidden id="source">{{ARTICLES}}</textarea>
+    <footer><button id="prev">← Назад</button><span id="number"></span><button id="next">Далее →</button></footer>
+  </div>
+</main>
+<script>
+const tabs = [...document.querySelectorAll('nav button')];
+const article = document.querySelector('article');
+
+// Текст памятки поддерживает заголовки, списки, врезки и жирное выделение.
+function append(parent, tag, text = '') {
+  const node = document.createElement(tag);
+  parent.append(node);
+  text.split('**').forEach((part, index) => {
+    if (index % 2) {
+      const bold = document.createElement('b');
+      bold.textContent = part;
+      node.append(bold);
+    } else {
+      node.append(part);
+    }
+  });
+  return node;
+}
+
+const source = document.querySelector('#source').value;
+source.split(/^## /m).slice(1).forEach((chapter, index) => {
+  const [heading, lead, ...blocks] = chapter.trim().split(/\n\s*\n/);
+  const page = append(article, 'section');
+  page.hidden = true;
+  const title = heading.replace(/^\d+ - /, '');
+  tabs[index].title = title;
+  tabs[index].setAttribute('aria-label', heading);
+  append(page, 'h1', title);
+  append(page, 'p', lead).className = 'lead';
+  if (!index) page.append(document.querySelector('#diagram').content.cloneNode(true));
+  let parent = page;
+  for (const block of blocks) {
+    if (block.startsWith('### ')) {
+      parent = append(page, 'details');
+      append(parent, 'summary', block.slice(4));
+    } else if (/^\d+\. /.test(block)) {
+      const list = append(parent, 'ol');
+      for (const row of block.split('\n')) {
+        const match = row.match(/^(\d+)\. (.*)$/);
+        if (match) append(list, 'li', match[2]).value = Number(match[1]);
+        else list.lastElementChild.append(' ' + row);
+      }
+      parent = page;
+    } else if (block.startsWith('> ')) {
+      append(page, 'aside', block.slice(2));
+    } else {
+      append(page, 'p', block);
+    }
+  }
+});
+const pages = document.querySelectorAll('section');
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+let current = 0;
+function show(index) {
+  if (!pages[index]) return;
+  current = index;
+  tabs.forEach((tab, i) => {
+    pages[i].hidden = i !== current;
+    if (i === current) tab.setAttribute('aria-current', 'page');
+    else tab.removeAttribute('aria-current');
+  });
+  document.documentElement.style.setProperty('--accent', tabs[index].style.getPropertyValue('--tab'));
+  document.querySelector('#number').textContent = `Лист ${tabs[index].dataset.n} / ${String(pages.length).padStart(2, '0')}`;
+  prev.disabled = index === 0;
+  next.disabled = index === pages.length - 1;
+  document.querySelector('article').scrollTop = 0;
+  window.scrollTo(0, 0);
+}
+tabs.forEach((tab, i) => tab.onclick = () => show(i));
+prev.onclick = () => show(current - 1);
+next.onclick = () => show(current + 1);
+document.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === 'ArrowRight') show(current + 1);
+  if (event.key === 'ArrowLeft') show(current - 1);
+});
+show(0);
+</script>
+</html>
