@@ -84,9 +84,13 @@
 	..()
 
 /obj/item/organ/stomach/slime
-	name = "macrolysosome" //an original cell has multiple lysosomes, but in this case a slimeperson only really has one... a big one? probably give it "macro" in the name.
+	name = "golgi apparatus"
+	ru_name = "аппарат Гольджи"
+	ru_name_capital = "Аппарат Гольджи"
 	icon_state = "stomach-s"
-	desc = "A slimeperson organelle resembling a stomach. It breaks down, or digests macromolecules. Or food and drinks."
+	desc = "Органоид слайма, расщепляющий макромолекулы, а также пищу и напитки."
+	zone = BODY_ZONE_CHEST
+	organ_flags = ORGAN_UNREMOVABLE
 
 /obj/item/organ/stomach/fly
 	name = "insectoid stomach"

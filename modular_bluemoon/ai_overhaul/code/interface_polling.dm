@@ -35,7 +35,8 @@
 /mob/living/silicon/ai/proc/poll_neural_interface(obj/machinery/target)
 	if(!can_poll_neural_interface(target))
 		return FALSE
-	if(find_subcontroller(get_area(target)))
+	// В запрещённом отсеке задержка уже прошла до вызова attack_ai.
+	if(find_subcontroller(get_area(target)) || find_subcontroller(get_area(target), TRUE))
 		return TRUE
 	if(DOING_INTERACTION_WITH_TARGET(src, target))
 		return FALSE
@@ -44,4 +45,4 @@
 		timed_action_flags = IGNORE_HELD_ITEM,
 		extra_checks = CALLBACK(src, PROC_REF(can_poll_neural_interface), target),
 		show_cog = FALSE)
-	return completed && can_poll_neural_interface(target)
+	return completed && can_poll_neural_interface(target) && !find_subcontroller(get_area(target), TRUE)

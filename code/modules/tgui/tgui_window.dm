@@ -652,8 +652,8 @@
 /proc/tgui_resolve_asset_url(name, url, dev_server_ip)
 	if(!length(dev_server_ip))
 		return url
-	if(name in list("tgui.bundle.js", "tgui.bundle.css", \
-		"tgui-panel.bundle.js", "tgui-panel.bundle.css") \
+	if((name in list("tgui.bundle.js", "tgui.bundle.css", \
+		"tgui-panel.bundle.js", "tgui-panel.bundle.css")) \
 		|| (copytext(name, 1, 11) == "tgui.lazy." && copytext(name, -10) == ".bundle.js"))
 		return "http://[dev_server_ip]:[TGUI_DEV_SERVER_PORT]/[name]"
 	return url

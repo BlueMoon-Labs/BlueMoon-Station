@@ -41,9 +41,11 @@
 		TEST_ASSERT(cyrillic.Find(aspect["desc"], 1), "У аспекта [aspect["id"]] нет русского описания.")
 		TEST_ASSERT(length(aspect["sprite"]), "У аспекта [aspect["id"]] нет спрайта в метамагазине.")
 		var/cost = aspect["cost"]
-		TEST_ASSERT(isnum(cost) && cost >= 50 && cost <= 500, "Цена аспекта [aspect["id"]] должна быть от 50 до 500 М$.")
+		TEST_ASSERT(isnum(cost) && cost >= 25 && cost <= 500, "Цена аспекта [aspect["id"]] должна быть от 25 до 500 М$.")
+		var/datum/station_trait/trait_path = text2path(aspect["id"])
+		TEST_ASSERT_EQUAL(cost, initial(trait_path.metashop_cost), "Цена аспекта должна совпадать с каталогом.")
 		prices[aspect["id"]] = cost
-	TEST_ASSERT_EQUAL(prices["/datum/station_trait/scarves"], 50, "Косметический аспект должен стоить 50 М$.")
+	TEST_ASSERT_EQUAL(prices["/datum/station_trait/scarves"], 25, "Шарфы должны стоить 25 М$.")
 	TEST_ASSERT_EQUAL(prices["/datum/station_trait/radiation_contamination"], 500, "Утечка должна стоить 500 М$.")
 
 	var/datum/station_trait/active_trait = allocate(/datum/station_trait/strong_supply_lines)

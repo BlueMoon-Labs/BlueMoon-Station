@@ -82,8 +82,12 @@
 /mob/living/carbon/wendigo/adjustCloneLoss(amount, updating_health, forced)
 	return ..(amount*physiology.clone_mod, updating_health, forced)
 
-/mob/living/carbon/wendigo/adjustStaminaLoss(amount, updating_health, forced, affected_zone)
-	return ..(amount*physiology.stamina_mod, updating_health, forced)
+/mob/living/carbon/wendigo/adjustStaminaLoss(amount, updating_health = TRUE, forced = FALSE, affected_zone = BODY_ZONE_CHEST)
+	// stamina_mod снижает только получаемый урон; лечение нельзя умножать на ноль,
+	// иначе стамина вендиго никогда не восстановится.
+	if(amount > 0)
+		amount *= physiology.stamina_mod
+	return ..(amount, updating_health, forced, affected_zone)
 
 /*
 /mob/living/carbon/wendigo/do_after_coefficent()

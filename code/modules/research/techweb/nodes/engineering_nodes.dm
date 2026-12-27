@@ -19,7 +19,7 @@
 	description = "Расширяем границы физики — по одному удару бензопилой."
 	informing_radio_channels = list(RADIO_CHANNEL_ENGINEERING)
 	prereq_ids = list("engineering", "emp_basic")
-	design_ids = list("engine_goggles", "magboots", "forcefield_projector", "weldingmask" , "rcd_loaded", "rcd_ammo_large", "rcd_upgrade_frames", "rpd", "sheetifier")
+	design_ids = list("engine_goggles", "magboots", "hardsuitjpack", "forcefield_projector", "weldingmask" , "rcd_loaded", "rcd_ammo_large", "rcd_upgrade_frames", "rpd", "sheetifier")
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = 4000)
 
 /datum/techweb_node/rcd_upgrade

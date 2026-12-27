@@ -125,13 +125,17 @@
 /obj/effect/turf_decal/siding/dark_red/corner{
 	dir = 1
 	},
-/obj/structure/chair/pillow_small{
+/obj/structure/decorative{
+	icon = 'modular_bluemoon/icons/obj/pillows.dmi';
+	anchored = 1;
+	density = 0;
+	mouse_opacity = 0;
 	color = "#DE3A3A";
 	layer = 3.2;
 	dir = 2;
 	pixel_x = -5;
 	pixel_y = 16;
-	armrest_overlay_enabled = 0
+	icon_state = "pillowpile_small_pink"
 	},
 /turf/open/floor/carpet/red,
 /area/hilbertshotel)
@@ -144,21 +148,29 @@
 /obj/effect/turf_decal/siding/dark_red{
 	dir = 9
 	},
-/obj/structure/chair/pillow_small{
+/obj/structure/decorative{
+	icon = 'modular_bluemoon/icons/obj/pillows.dmi';
+	anchored = 1;
+	density = 0;
+	mouse_opacity = 0;
 	color = "#DE3A3A";
 	layer = 3.2;
 	dir = 2;
 	pixel_x = 9;
 	pixel_y = 15;
-	armrest_overlay_enabled = 0
+	icon_state = "pillowpile_small_pink"
 	},
-/obj/structure/chair/pillow_small{
+/obj/structure/decorative{
+	icon = 'modular_bluemoon/icons/obj/pillows.dmi';
+	anchored = 1;
+	density = 0;
+	mouse_opacity = 0;
 	color = "#DE3A3A";
 	layer = 3.1;
 	dir = 4;
 	pixel_x = -13;
 	pixel_y = -1;
-	armrest_overlay_enabled = 0
+	icon_state = "pillowpile_small_pink"
 	},
 /turf/open/floor/carpet/red,
 /area/hilbertshotel)
@@ -186,18 +198,27 @@
 /obj/effect/turf_decal/siding/dark_red{
 	dir = 8
 	},
-/obj/structure/chair/sofa/corp{
+/obj/structure/decorative{
+	icon = 'icons/obj/sofa.dmi';
+	anchored = 1;
+	density = 0;
+	mouse_opacity = 0;
 	color = "#DE3A3A";
 	dir = 4;
-	pixel_y = 6
+	pixel_y = 6;
+	icon_state = "corp_sofamiddle"
 	},
-/obj/structure/chair/pillow_small{
+/obj/structure/decorative{
+	icon = 'modular_bluemoon/icons/obj/pillows.dmi';
+	anchored = 1;
+	density = 0;
+	mouse_opacity = 0;
 	color = "#DE3A3A";
 	layer = 3.2;
 	dir = 4;
 	pixel_x = -15;
 	pixel_y = 9;
-	armrest_overlay_enabled = 0
+	icon_state = "pillowpile_small_pink"
 	},
 /obj/structure/marker_beacon/fuchsia{
 	dir = 4;
@@ -213,7 +234,7 @@
 	},
 /obj/structure/decorative{
 	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
-	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	dir = 4;
 	pixel_y = 28;
@@ -271,10 +292,15 @@
 	invisibility = 60;
 	density = 0
 	},
-/obj/structure/chair/stool/bar/directional/north{
+/obj/structure/decorative{
+	icon = 'icons/obj/chairs.dmi';
+	anchored = 1;
+	density = 0;
+	mouse_opacity = 0;
 	pixel_y = 3;
 	icon_state = "bar_sit";
-	layer = 5
+	layer = 5;
+	dir = 1
 	},
 /obj/structure/chair/stool/bar/directional/north{
 	pixel_y = 3
@@ -341,7 +367,11 @@
 /obj/effect/turf_decal/siding/dark_red{
 	dir = 6
 	},
-/obj/structure/chair/sofa/corp/corner{
+/obj/structure/decorative{
+	icon = 'icons/obj/sofa.dmi';
+	anchored = 1;
+	density = 0;
+	mouse_opacity = 0;
 	color = "#DE3A3A";
 	dir = 8;
 	icon_state = "corp_sofacorner_armrest";
@@ -456,7 +486,7 @@
 	},
 /obj/structure/decorative{
 	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
-	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	dir = 4;
 	pixel_y = 28;
@@ -469,7 +499,7 @@
 	},
 /obj/structure/decorative{
 	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
-	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	dir = 4;
 	pixel_y = -4;
@@ -548,7 +578,7 @@
 	},
 /obj/structure/decorative{
 	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
-	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	dir = 4;
 	pixel_y = -3;
@@ -609,13 +639,13 @@
 	dir = 1
 	},
 /obj/structure/decorative{
-	icon = 'icons\obj\art\artstuff_64x64.dmi';
+	icon = 'icons/obj/art/artstuff_64x64.dmi';
 	icon_state = "36x24frame_silver";
 	pixel_y = 32;
 	pixel_x = -16
 	},
 /obj/structure/decorative{
-	icon = 'icons\obj\art\artstuff_64x64.dmi';
+	icon = 'icons/obj/art/artstuff_64x64.dmi';
 	icon_state = "36x24_art_3";
 	pixel_x = -2;
 	layer = 2.8;
@@ -731,7 +761,7 @@
 	},
 /obj/structure/decorative{
 	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
-	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	pixel_x = -32;
 	pixel_y = -21;
@@ -781,11 +811,16 @@
 /obj/effect/turf_decal/siding/dark_red/corner{
 	dir = 8
 	},
-/obj/structure/chair/pillow_small{
+/obj/structure/decorative{
+	icon = 'modular_bluemoon/icons/obj/pillows.dmi';
+	anchored = 1;
+	density = 0;
+	mouse_opacity = 0;
 	color = "#DE3A3A";
 	pixel_y = 9;
 	pixel_x = -3;
-	layer = 4.5
+	layer = 4.5;
+	icon_state = "pillowpile_small_pink"
 	},
 /turf/open/floor/carpet/red,
 /area/hilbertshotel)
@@ -824,7 +859,7 @@
 "Fg" = (
 /obj/structure/decorative{
 	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
-	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	dir = 4;
 	pixel_y = -3;
@@ -885,7 +920,7 @@
 	},
 /obj/structure/decorative{
 	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
-	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	pixel_x = -34;
 	pixel_y = -21;
@@ -896,7 +931,7 @@
 	},
 /obj/structure/decorative{
 	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
-	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	pixel_x = -2;
 	pixel_y = -21;
@@ -920,10 +955,15 @@
 	invisibility = 60;
 	density = 0
 	},
-/obj/structure/chair/stool/bar/directional/north{
+/obj/structure/decorative{
+	icon = 'icons/obj/chairs.dmi';
+	anchored = 1;
+	density = 0;
+	mouse_opacity = 0;
 	pixel_y = 3;
 	icon_state = "bar_sit";
-	layer = 5
+	layer = 5;
+	dir = 1
 	},
 /obj/structure/chair/stool/bar/directional/north{
 	pixel_y = 3
@@ -961,29 +1001,41 @@
 /obj/effect/turf_decal/siding/dark_red{
 	dir = 8
 	},
-/obj/structure/chair/pillow_small{
+/obj/structure/decorative{
+	icon = 'modular_bluemoon/icons/obj/pillows.dmi';
+	anchored = 1;
+	density = 0;
+	mouse_opacity = 0;
 	color = "#DE3A3A";
 	layer = 3.2;
 	dir = 4;
 	pixel_x = -12;
 	pixel_y = 20;
-	armrest_overlay_enabled = 0
+	icon_state = "pillowpile_small_pink"
 	},
-/obj/structure/chair/pillow_small{
+/obj/structure/decorative{
+	icon = 'modular_bluemoon/icons/obj/pillows.dmi';
+	anchored = 1;
+	density = 0;
+	mouse_opacity = 0;
 	color = "#DE3A3A";
 	layer = 3.1;
 	dir = 4;
 	pixel_x = -10;
 	pixel_y = -13;
-	armrest_overlay_enabled = 0
+	icon_state = "pillowpile_small_pink"
 	},
-/obj/structure/chair/pillow_small{
+/obj/structure/decorative{
+	icon = 'modular_bluemoon/icons/obj/pillows.dmi';
+	anchored = 1;
+	density = 0;
+	mouse_opacity = 0;
 	color = "#DE3A3A";
 	layer = 3.1;
 	dir = 4;
 	pixel_x = -15;
 	pixel_y = 7;
-	armrest_overlay_enabled = 0
+	icon_state = "pillowpile_small_pink"
 	},
 /turf/open/floor/carpet/red,
 /area/hilbertshotel)
@@ -1000,17 +1052,26 @@
 /obj/effect/turf_decal/siding/dark_red{
 	dir = 10
 	},
-/obj/structure/chair/sofa/corp/corner{
+/obj/structure/decorative{
+	icon = 'icons/obj/sofa.dmi';
+	anchored = 1;
+	density = 0;
+	mouse_opacity = 0;
 	color = "#DE3A3A";
 	dir = 1;
 	icon_state = "corp_sofacorner_armrest";
 	layer = 4.6
 	},
-/obj/structure/chair/pillow_small{
+/obj/structure/decorative{
+	icon = 'modular_bluemoon/icons/obj/pillows.dmi';
+	anchored = 1;
+	density = 0;
+	mouse_opacity = 0;
 	color = "#DE3A3A";
 	pixel_y = 5;
 	pixel_x = 7;
-	layer = 4.5
+	layer = 4.5;
+	icon_state = "pillowpile_small_pink"
 	},
 /turf/open/floor/carpet/red,
 /area/hilbertshotel)
@@ -1028,7 +1089,7 @@
 	},
 /obj/structure/decorative{
 	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
-	icon = 'modular_bluemoon\icons\obj\urbanism\urbanism_structure32x64.dmi';
+	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	dir = 4;
 	pixel_y = -3;
@@ -1161,30 +1222,38 @@
 	pixel_y = 17;
 	armrest_overlay_enabled = 0
 	},
-/obj/structure/chair/pillow_small{
+/obj/structure/decorative{
+	icon = 'modular_bluemoon/icons/obj/pillows.dmi';
+	anchored = 1;
+	density = 0;
+	mouse_opacity = 0;
 	color = "#64e3a1";
 	pixel_x = 5;
 	pixel_y = 16;
-	armrest_overlay_enabled = 0
+	icon_state = "pillowpile_small_pink"
 	},
-/obj/structure/chair/pillow_small{
+/obj/structure/decorative{
+	icon = 'modular_bluemoon/icons/obj/pillows.dmi';
+	anchored = 1;
+	density = 0;
+	mouse_opacity = 0;
 	color = "#64e3a1";
 	pixel_x = -6;
 	pixel_y = 1;
-	armrest_overlay_enabled = 0;
-	layer = 4
+	layer = 4;
+	icon_state = "pillowpile_small_pink"
 	},
 /obj/effect/turf_decal/siding/dark_green{
 	dir = 1
 	},
 /obj/structure/decorative{
-	icon = 'icons\obj\art\artstuff_64x64.dmi';
+	icon = 'icons/obj/art/artstuff_64x64.dmi';
 	icon_state = "36x24frame_silver";
 	pixel_y = 37;
 	pixel_x = -16
 	},
 /obj/structure/decorative{
-	icon = 'icons\obj\art\artstuff_64x64.dmi';
+	icon = 'icons/obj/art/artstuff_64x64.dmi';
 	icon_state = "36x24_art_4";
 	pixel_x = -2;
 	layer = 2.8;
@@ -1270,10 +1339,15 @@
 /obj/structure/chair/stool/bar/directional/north{
 	pixel_y = 3
 	},
-/obj/structure/chair/stool/bar/directional/north{
+/obj/structure/decorative{
+	icon = 'icons/obj/chairs.dmi';
+	anchored = 1;
+	density = 0;
+	mouse_opacity = 0;
 	pixel_y = 3;
 	icon_state = "bar_sit";
-	layer = 5
+	layer = 5;
+	dir = 1
 	},
 /obj/structure/table/reinforced/plasmarglass{
 	invisibility = 60;

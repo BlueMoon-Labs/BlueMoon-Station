@@ -48,6 +48,9 @@
 	var/mob/mob
 	var/datum/parallax_holder/parallax_holder
 
+/datum/client_interface/holder_viewer/proc/stop_ambience_channels()
+	return
+
 /datum/client_interface/holder_viewer/proc/register_map_obj(atom/movable/screen/screen_obj)
 	screen |= screen_obj
 

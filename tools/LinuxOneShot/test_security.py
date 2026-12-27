@@ -58,12 +58,15 @@ class PrecompileCredentialsTests(unittest.TestCase):
             for directory in (repository / "config/entries", repository / "SQL", work,
                               root / "instance/GameStaticFiles", commands):
                 directory.mkdir(parents=True, exist_ok=True)
-            (repository / "dependencies.sh").write_text("RUST_G_VERSION=test\n")
+            (repository / "dependencies.sh").write_text(
+                "RUST_G_VERSION=test\nRUST_G_COMMIT=test-commit\nRUST_G_TOOLCHAIN_VERSION=test-toolchain\n",
+                newline="\n",
+            )
             (repository / "config/entries/dbconfig.txt").write_text("old config\n")
             (repository / "SQL/schema.sql").write_text("-- fixture\n")
             bootstrap = repository / "tools/bootstrap/node"
             bootstrap.parent.mkdir(parents=True)
-            bootstrap.write_text("#!/bin/bash\nexit 0\n")
+            bootstrap.write_text("#!/bin/bash\nexit 0\n", newline="\n")
             (repository / "tgui/bin").mkdir(parents=True)
             (repository / "tgui/bin/tgui").touch()
             (work / "rust-g/target/i686-unknown-linux-gnu/release").mkdir(parents=True)
@@ -71,7 +74,8 @@ class PrecompileCredentialsTests(unittest.TestCase):
 
             # No real package installation, repository fetching, builds or SQL.
             stubs = {
-                "git": "exit 0\n",
+                "git": 'if [ "$*" = "rev-parse HEAD" ]; then echo test-commit; fi\n',
+                "rustup": 'case " $* " in *" test-toolchain "*) exit 0 ;; *) exit 89 ;; esac\n',
                 "cargo": "exit 0\n",
                 "sudo": "exit 0\n",
                 "mysqlshow": '[ "$MYSQL_PWD" = "$EXPECTED_PASSWORD" ] || exit 88\n'
@@ -81,7 +85,7 @@ class PrecompileCredentialsTests(unittest.TestCase):
             }
             for name, body in stubs.items():
                 command = commands / name
-                command.write_text("#!/bin/bash\n" + body)
+                command.write_text("#!/bin/bash\n" + body, newline="\n")
                 command.chmod(0o700)
             bootstrap.chmod(0o700)
             password = "test-only space * \\n literal-password"

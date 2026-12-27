@@ -15,7 +15,12 @@
 	if("[icon_state]_dead" in icon_states(icon))
 		icon_state = "[icon_state]_dead"
 	else
+		icon = initial(icon)
 		icon_state = "ai_dead"
+	if(core_portrait)
+		cut_overlay(core_portrait)
+		core_portrait = null
+	refresh_core_screen()
 	if("[old_icon]_death_transition" in icon_states(icon))
 		flick("[old_icon]_death_transition", src)
 
