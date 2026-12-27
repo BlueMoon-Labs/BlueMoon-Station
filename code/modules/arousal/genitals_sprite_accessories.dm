@@ -20,6 +20,9 @@
 /datum/sprite_accessory/genitals/proc/get_visible_sprite_state(sprite_size, use_taur, use_skintone, aroused, layer_name, slot, mob/living/carbon/human/owner)
 	return "[slot]_[icon_state]_[sprite_size][use_skintone ? "_s" : ""]_[aroused]_[layer_name]"
 
+/datum/sprite_accessory/genitals/proc/raised_profile_icon(state_prefix, actual_work)
+	return FALSE
+
 //DICKS,COCKS,PENISES,WHATEVER YOU WANT TO CALL THEM
 /datum/sprite_accessory/genitals/penis
 	icon = 'icons/obj/genitals/penis_onmob.dmi'
@@ -410,7 +413,9 @@
 
 // В исходном DMI оба профиля лежат за руками. Для одежды, поверх которой они
 // должны быть видны, меняем только боковые кадры между двумя штатными слоями.
-/datum/sprite_accessory/butt/pair/proc/raised_profile_icon(state_prefix)
+/datum/sprite_accessory/genitals/butt/pair/raised_profile_icon(state_prefix, actual_work)
+	if(!actual_work) // пустой прогон чисто узнать нужно-ли нам другие проки использовать
+		return TRUE
 	var/static/list/profiles = list()
 	var/key = "[icon]|[state_prefix]"
 	if(profiles[key])

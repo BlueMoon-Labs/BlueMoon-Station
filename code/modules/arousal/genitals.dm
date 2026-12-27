@@ -516,16 +516,15 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 				dim_y = S.taur_dimension_y
 
 			var/use_skintone = dna.species.use_skintones && !dna.skin_tone_override
+			var/source_icon = accessory_icon
 			var/overlay_state = S.get_visible_sprite_state(size, use_taur, use_skintone, aroused_state, layertext, G.slot, src, edit_organ)
 			if(!overlay_state)
 				continue
-			else
-				var/state_prefix = "[G.slot]_[S.icon_state]_[suffix][size][use_skintone ? "_s" : ""]_[aroused_state]_"
-				overlay_state = "[state_prefix][layertext]"
-				var/raise_profile = should_promote ? exposed_layer : uniform?.exposed_genital_layer
-				if(raise_profile && G != edit_organ && !use_taur && istype(S, /datum/sprite_accessory/butt/pair))
-					var/datum/sprite_accessory/butt/pair/pair = S
-					accessory_icon = pair.raised_profile_icon(state_prefix)
+
+			var/raise_profile = should_promote ? exposed_layer : uniform?.exposed_genital_layer
+			// не самая лучшая и элегентная эмплиментация, но лучше чем вызывать 2 раза get_visible_sprite_state
+			if(S.raised_profile_icon() && raise_profile && G != edit_organ && !use_taur)
+				accessory_icon = S.raised_profile_icon(S.get_visible_sprite_state(size, use_taur, use_skintone, aroused_state, "", G.slot, src, edit_organ), TRUE)
 
 			var/mutable_appearance/genital_overlay = mutable_appearance(accessory_icon, overlay_state, layer = -layers_num[layer])
 			if(do_center)

@@ -352,7 +352,7 @@
 			alter_penis_sprite_size(alterer)
 		if("Размер яичек")
 			var/min_size = BALLS_SIZE_MIN
-			var/max_size = BALLS_SIZE_MAX
+			var/max_size = BALLS_SIZE_NEW_MAX
 			var/new_size = tgui_input_number(alterer, "Размер яичек:\n([min_size]-[max_size])", "Изменение гениталий", features["balls_size"], max_size, min_size)
 			if(!new_size || !can_alter(alterer))
 				return
