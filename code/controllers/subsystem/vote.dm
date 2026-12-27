@@ -117,7 +117,8 @@ SUBSYSTEM_DEF(vote)
 //BLUEMOON ADD START - голоса за некоторые режимы (лёгкий динамик и экста vs средний/хард динамик) должны считаться вместе.
 	var/light_roundtype_votes = 0
 	var/heavy_roundtype_votes = 0
-	var/group_roundtype_choices = should_group_roundtype_choices()
+	// В каждом туре roundtype сравниваем веса вариантов напрямую, включая ничьи.
+	var/group_roundtype_choices = mode == "dynamic"
 //BLUEMOON ADD END
 	for(var/option in choices)
 		var/votes = get_effective_votes(option)
@@ -188,16 +189,39 @@ SUBSYSTEM_DEF(vote)
 	return .
 
 /datum/controller/subsystem/vote/proc/get_effective_votes(option)
-	var/votes = choices[option]
-	if(mode == "roundtype" && option == ROUNDTYPE_DYNAMIC_LIGHT)
-		votes *= CONFIG_GET(number/dynamic_light_vote_multiplier)
-	if(mode == "roundtype" && option == ROUNDTYPE_DYNAMIC_TEAMBASED)
-		votes *= CONFIG_GET(number/dynamic_teambased_vote_multiplier)
+	return choices[option] * vote_multiplier(option)
+
+#define VOTE_BONUS_STEP 0.25
+#define VOTE_REPEAT_THRESHOLD 2
+#define VOTE_REPEAT_WEIGHT 0.5
+
+/datum/controller/subsystem/vote/proc/vote_multiplier(option)
+	var/list/streaks
+	var/base_weight = 1
 	if(mode == "map")
-		var/datum/map_config/MC = config.maplist[option]
-		if(MC && MC.voteweight > 0)
-			votes *= MC.voteweight
-	return votes
+		var/datum/map_config/map = config.maplist[option]
+		if(!map)
+			return 1
+		base_weight = map.voteweight
+		streaks = SSpersistence.map_streaks
+	else if(mode == "roundtype")
+		streaks = (roundtype_prime_runoff_ballot || roundtype_hard_team_runoff_ballot) ? SSpersistence.runoff_streaks : SSpersistence.main_streaks
+		if(option == ROUNDTYPE_DYNAMIC_LIGHT)
+			base_weight = CONFIG_GET(number/dynamic_light_vote_multiplier)
+		else if(option == ROUNDTYPE_DYNAMIC_TEAMBASED)
+			base_weight = CONFIG_GET(number/dynamic_teambased_vote_multiplier)
+	else
+		return 1
+	var/streak = streaks[option]
+	if(!isnum(streak))
+		return base_weight
+	if(streak <= -VOTE_REPEAT_THRESHOLD)
+		return base_weight * VOTE_REPEAT_WEIGHT
+	return base_weight * (1 + max(0, streak) * VOTE_BONUS_STEP)
+
+#undef VOTE_BONUS_STEP
+#undef VOTE_REPEAT_THRESHOLD
+#undef VOTE_REPEAT_WEIGHT
 
 /datum/controller/subsystem/vote/proc/calculate_condorcet_votes(var/blackbox_text)
 	var/list/d[][] = new/list(choices.len,choices.len) // the basic vote matrix, how many times a beats b
@@ -311,7 +335,7 @@ SUBSYSTEM_DEF(vote)
 				if(rank in eliminated)
 					continue
 				totals[choices[rank]]++
-				active_ballots++
+				active_ballots += vote_multiplier(choices[rank])
 				break
 		if(!active_ballots)
 			break
@@ -324,10 +348,11 @@ SUBSYSTEM_DEF(vote)
 			if(rank in eliminated)
 				continue
 			var/option = choices[rank]
-			if(totals[option] > active_ballots / 2)
+			var/weighted_total = totals[option] * vote_multiplier(option)
+			if(weighted_total > active_ballots / 2)
 				return list(option)
-			if(totals[option] < least_votes)
-				least_votes = totals[option]
+			if(weighted_total < least_votes)
+				least_votes = weighted_total
 				least_rank = rank
 		eliminated += least_rank
 	return list()
@@ -451,15 +476,11 @@ SUBSYSTEM_DEF(vote)
 				if(SSticker.current_state > GAME_STATE_PREGAME)
 					return message_admins("A vote has tried to change the gamemode, but the game has already started. Aborting.")
 
-				var/forced_roundtype = forced_roundtype_after_previous_round()
-				if(forced_roundtype)
-					. = forced_roundtype
-					SSpersistence.RecordDynamicType(.)
-					GLOB.round_type = .
-					GLOB.master_mode = .
-					log_vote("После [SSpersistence.previous_round_type] принудительно назначен [.].")
-					reset()
-					return .
+				if(roundtype_prime_runoff_ballot || roundtype_hard_team_runoff_ballot)
+					SSpersistence.pending_runoff_streaks = SSpersistence.next_vote_streaks(SSpersistence.runoff_streaks, choices, .)
+				else
+					SSpersistence.pending_main_streaks = SSpersistence.next_vote_streaks(SSpersistence.main_streaks, choices, .)
+					SSpersistence.pending_runoff_streaks = null
 
 				if(roundtype_prime_runoff_ballot)
 					var/winner_pick = .
@@ -521,16 +542,11 @@ SUBSYSTEM_DEF(vote)
 					reset()
 					return .
 
-				. = normalize_roundtype_vote_result(.)
 				if(. != ROUNDTYPE_EXTENDED && . != ROUNDTYPE_DYNAMIC_LIGHT)
 					. = pick_dynamic_type_by_chaos(GLOB.player_list, allow_light = !use_dynamic_light_roundtype_vote_window())
-					SSpersistence.RecordDynamicType(.)
-					GLOB.round_type = .
-					GLOB.master_mode = .
-				else
-					SSpersistence.RecordDynamicType(.)
-					GLOB.round_type = .
-					GLOB.master_mode = .
+				SSpersistence.RecordDynamicType(.)
+				GLOB.round_type = .
+				GLOB.master_mode = .
 				reset()
 
 			if("restart")
@@ -555,6 +571,7 @@ SUBSYSTEM_DEF(vote)
 				log_admin("The map has been voted for and will change to: [VM.map_name]")
 				var/map_changed = SSmapping.changemap(config.maplist[.])
 				if(map_changed)
+					SSpersistence.record_map_vote(choices, .)
 					to_chat(world, span_boldannounce("Голосование за карту избрало [SSmapping.next_map_config.map_name] на следующий раунд!"))
 					if(SSticker.mapvote_restarter_in_progress)
 						SSticker.Reboot("Была запрошена ротация карт ввиду неблагополучного окончания предыдущего раунда.", null, 10)
@@ -593,6 +610,9 @@ SUBSYSTEM_DEF(vote)
 		if(SSticker.current_state > GAME_STATE_PREGAME)
 			reset()
 			return .
+		if(!roundtype_hard_team_runoff_ballot && !roundtype_prime_runoff_ballot)
+			SSpersistence.pending_main_streaks = null
+		SSpersistence.pending_runoff_streaks = null
 		// Второй тур Хард/Тим-База без голосов всё равно должен дать Медиум-Динамик.
 		if(roundtype_hard_team_runoff_ballot)
 			roundtype_hard_team_runoff_ballot = FALSE
@@ -744,22 +764,15 @@ SUBSYSTEM_DEF(vote)
 				choices.Add(config.votable_modes)
 			if("map")
 				var/players = GLOB.clients.len
-				var/list/lastmaps = SSpersistence.saved_maps?.len ? list("[SSmapping.config.map_name]") | SSpersistence.saved_maps : list("[SSmapping.config.map_name]")
 				if(SSticker.mapvote_restarter_in_progress)
 					choices |= "Не менять карту"
 				for(var/M in config.maplist) //This is a typeless loop due to the finnicky nature of keyed lists in this kind of context
 					var/datum/map_config/targetmap = config.maplist[M]
 					if(!istype(targetmap))
 						continue
-					/* SPLURT change */
-					if(CONFIG_GET(flag/no_repeats) && targetmap.map_name == SSmapping.config.map_name)	// Second now because I did a stupid with types
-						continue
-					/* END SPLURT change */
-					if(!targetmap.voteweight)
+					if(targetmap.voteweight <= 0)
 						continue
 					if((targetmap.config_min_users && players < targetmap.config_min_users) || (targetmap.config_max_users && players > targetmap.config_max_users))
-						continue
-					if(targetmap.max_round_search_span && count_occurences_of_value(lastmaps, M, targetmap.max_round_search_span) >= targetmap.max_rounds_played)
 						continue
 					choices |= M
 				shuffle_inplace(choices)
@@ -771,9 +784,7 @@ SUBSYSTEM_DEF(vote)
 				else if(roundtype_prime_runoff_ballot)
 					choices |= list(ROUNDTYPE_DYNAMIC_LIGHT, ROUNDTYPE_EXTENDED)
 				else
-					var/rotation_applies = update_round_rotation_eligibility()
-					choices |= roundtype_ballot_choices(check_combo(), rotation_applies)
-				sanitize_roundtype_vote_choices()
+					choices |= list(ROUNDTYPE_DYNAMIC, ROUNDTYPE_EXTENDED)
 			if("custom")
 				question = saved_custom_question
 				vote_system = saved_custom_vote_type
@@ -831,93 +842,7 @@ SUBSYSTEM_DEF(vote)
 		return TRUE
 	return FALSE
 
-/datum/controller/subsystem/vote/proc/get_roundtype_rotation_group(roundtype)
-	switch(roundtype)
-		if(ROUNDTYPE_EXTENDED, ROUNDTYPE_DYNAMIC_LIGHT)
-			return ROUNDTYPE_ROTATION_LIGHT
-		if(ROUNDTYPE_DYNAMIC_MEDIUM, ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_TEAMBASED)
-			return ROUNDTYPE_ROTATION_HEAVY
-	return null
-
-/datum/controller/subsystem/vote/proc/check_combo()
-	var/list/group_counts = list()
-	var/much_to_check = ROUNDTYPE_MAX_COMBO
-	for(var/roundtype in SSpersistence.saved_round_types)
-		if(!istext(roundtype) || !length(roundtype))
-			continue
-		if(!much_to_check)
-			break
-		much_to_check--
-		var/group = get_roundtype_rotation_group(roundtype)
-		if(!group)
-			continue
-		group_counts[group] = (group_counts[group] || 0) + 1
-		if(group_counts[group] >= ROUNDTYPE_MAX_COMBO)
-			return group
-	return FALSE
-
-/// Полноценный раунд: онлайн не ниже порога и час вне ночного окна. Онлайн и час передаются явно ради тестов.
-/datum/controller/subsystem/vote/proc/roundtype_rotation_applies(player_count, current_hour)
-	if(player_count < CONFIG_GET(number/roundtype_rotation_min_players))
-		return FALSE
-	return !is_roundtype_vote_hour_in_window(
-		current_hour,
-		CONFIG_GET(number/roundtype_rotation_night_start_hour),
-		CONFIG_GET(number/roundtype_rotation_night_end_hour)
-	)
-
-/// Засчитывается ли будущий раунд в ротацию, по онлайну и часу на момент выбора режима: голосованием или админом.
-/datum/controller/subsystem/vote/proc/update_round_rotation_eligibility()
-	var/player_count = get_total_player_count()
-	var/current_hour = text2num(time2text(world.timeofday, "hh"))
-	. = roundtype_rotation_applies(player_count, current_hour)
-	if(!SSticker.HasRoundStarted())
-		GLOB.round_counts_for_rotation = .
-		GLOB.round_rotation_hour_ok = !is_roundtype_vote_hour_in_window(
-			current_hour,
-			CONFIG_GET(number/roundtype_rotation_night_start_hour),
-			CONFIG_GET(number/roundtype_rotation_night_end_hour)
-		)
-	log_vote("Ротация режимов [. ? "применяется" : "не применяется"]: онлайн [player_count], час [current_hour], серия [check_combo() || "нет"].")
-
-/// Идёт ли раунд в историю ротации: час проверен при выборе режима, а онлайн берётся конечный, на конец раунда.
-/// player_count передаётся явно ради тестов; без него считается текущий онлайн.
-/datum/controller/subsystem/vote/proc/round_counts_for_rotation_at_round_end(player_count)
-	if(!GLOB.round_rotation_hour_ok)
-		return FALSE
-	if(isnull(player_count))
-		player_count = get_total_player_count()
-	return player_count >= CONFIG_GET(number/roundtype_rotation_min_players)
-
-// После Харда или Тим-Базы следующий раунд всегда Медиум, независимо от обычной ротации.
-/datum/controller/subsystem/vote/proc/forced_roundtype_after_previous_round()
-	switch(SSpersistence.previous_round_type)
-		if(ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_TEAMBASED)
-			return ROUNDTYPE_DYNAMIC_MEDIUM
-	return null
-
-/datum/controller/subsystem/vote/proc/roundtype_ballot_choices(combo, rotation_applies)
-	var/forced_roundtype = forced_roundtype_after_previous_round()
-	if(forced_roundtype)
-		return list(forced_roundtype)
-	var/secondary_roundtype = use_dynamic_light_roundtype_vote_window() ? ROUNDTYPE_EXTENDED : get_roundtype_vote_secondary_choice()
-	if(rotation_applies)
-		if(combo == ROUNDTYPE_ROTATION_HEAVY)
-			return list(secondary_roundtype)
-		if(combo == ROUNDTYPE_ROTATION_LIGHT)
-			return list(ROUNDTYPE_DYNAMIC)
-	return list(ROUNDTYPE_DYNAMIC, secondary_roundtype)
-
 /datum/controller/subsystem/vote/proc/pick_roundtype_without_votes()
-	var/forced_roundtype = forced_roundtype_after_previous_round()
-	if(forced_roundtype)
-		return forced_roundtype
-	if(GLOB.round_counts_for_rotation)
-		switch(check_combo())
-			if(ROUNDTYPE_ROTATION_HEAVY)
-				return get_roundtype_vote_secondary_choice()
-			if(ROUNDTYPE_ROTATION_LIGHT)
-				return pick_dynamic_type_by_chaos(GLOB.player_list, allow_light = FALSE)
 	return pick_dynamic_type_by_chaos(GLOB.player_list, allow_light = !use_dynamic_light_roundtype_vote_window())
 
 /datum/controller/subsystem/vote/proc/is_roundtype_vote_hour_in_window(current_hour, start_hour, end_hour)
@@ -934,9 +859,6 @@ SUBSYSTEM_DEF(vote)
 		CONFIG_GET(number/dynamic_light_roundtype_vote_start_hour),
 		CONFIG_GET(number/dynamic_light_roundtype_vote_end_hour)
 	)
-
-/datum/controller/subsystem/vote/proc/get_roundtype_vote_secondary_choice()
-	return use_dynamic_light_roundtype_vote_window() ? ROUNDTYPE_DYNAMIC_LIGHT : ROUNDTYPE_EXTENDED
 
 /// Нужен ли второй тур Хард/Тим-База после выбора «Динамика».
 /datum/controller/subsystem/vote/proc/should_run_hard_team_runoff(roundtype)
@@ -999,32 +921,6 @@ SUBSYSTEM_DEF(vote)
 	if(mode == "roundtype" && !roundtype_prime_runoff_ballot && !roundtype_hard_team_runoff_ballot)
 		remaining = min(remaining, SSticker.timeLeft - ROUNDTYPE_VOTE_END_PENALTY)
 	return max(0, remaining)
-
-/datum/controller/subsystem/vote/proc/sanitize_roundtype_vote_choices()
-	if(roundtype_prime_runoff_ballot || roundtype_hard_team_runoff_ballot)
-		return
-	if(use_dynamic_light_roundtype_vote_window())
-		return
-	var/allowed_secondary_roundtype = get_roundtype_vote_secondary_choice()
-	var/list/sanitized_choices = list()
-	for(var/choice in choices)
-		if(choice == ROUNDTYPE_EXTENDED && allowed_secondary_roundtype != ROUNDTYPE_EXTENDED)
-			continue
-		if(choice == ROUNDTYPE_DYNAMIC_LIGHT && allowed_secondary_roundtype != ROUNDTYPE_DYNAMIC_LIGHT)
-			continue
-		sanitized_choices += choice
-		sanitized_choices[choice] = choices[choice]
-	choices = sanitized_choices
-
-/datum/controller/subsystem/vote/proc/normalize_roundtype_vote_result(roundtype)
-	if(roundtype == ROUNDTYPE_EXTENDED && use_dynamic_light_roundtype_vote_window() && !roundtype_prime_runoff_ballot)
-		return ROUNDTYPE_DYNAMIC_LIGHT
-	if(roundtype == ROUNDTYPE_DYNAMIC_LIGHT && !use_dynamic_light_roundtype_vote_window())
-		return ROUNDTYPE_EXTENDED
-	return roundtype
-
-/datum/controller/subsystem/vote/proc/should_group_roundtype_choices()
-	return mode == "dynamic" || (mode == "roundtype" && !use_dynamic_light_roundtype_vote_window())
 
 /datum/controller/subsystem/vote/proc/should_show_votes_to(mob/user)
 	if(display_votes & SHOW_VOTES)
@@ -1114,7 +1010,8 @@ SUBSYSTEM_DEF(vote)
 		var/show_votes_count = should_show_votes_to(user)
 		for(var/i in 1 to choices.len)
 			var/choice_name = choices[i]
-			var/vote_count = max(0, get_effective_votes(choice_name) || 0)
+			var/multiplier = vote_multiplier(choice_name)
+			var/vote_count = max(0, choices[choice_name] * multiplier)
 			var/user_selected = FALSE  // plurality
 			var/user_approved = FALSE  // approval
 			var/user_rank = 0          // schulze/IRV
@@ -1139,6 +1036,7 @@ SUBSYSTEM_DEF(vote)
 			choices_list += list(list(
 				"id" = i,
 				"name" = choice_name,
+				"multiplier" = (mode == "map" || mode == "roundtype") ? multiplier : null,
 				"votes" = show_votes_count ? vote_count : -1,
 				"user_selected" = user_selected,
 				"user_approved" = user_approved,
@@ -1156,12 +1054,6 @@ SUBSYSTEM_DEF(vote)
 	// Данные для режима roundtype
 	if(mode == "roundtype")
 		data["last_modes"] = length(SSpersistence.saved_round_types) ? jointext(SSpersistence.saved_round_types, ", ") : (length(SSpersistence.saved_modes) ? jointext(SSpersistence.saved_modes, ", ") : null)
-		data["combo_threshold"] = ROUNDTYPE_MAX_COMBO
-		data["rotation_min_players"] = CONFIG_GET(number/roundtype_rotation_min_players)
-		data["rotation_night_start"] = server_hour_to_msk(CONFIG_GET(number/roundtype_rotation_night_start_hour))
-		data["rotation_night_end"] = server_hour_to_msk(CONFIG_GET(number/roundtype_rotation_night_end_hour))
-		data["rotation_applies"] = GLOB.round_counts_for_rotation
-		data["rotation_hour_ok"] = GLOB.round_rotation_hour_ok
 		// Пояснения о вариантах динамика
 		var/list/roundtype_descs = list()
 		roundtype_descs += list(list("name" = ROUNDTYPE_DYNAMIC, "desc" = "Одна из вариаций динамика выбирается автоматически."))

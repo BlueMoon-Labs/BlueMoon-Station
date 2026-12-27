@@ -31,6 +31,21 @@ const CHOICE_LABELS = {
 
 const choiceLabel = (name) => CHOICE_LABELS[name] || name;
 
+const ChoiceLabel = ({ choice }) => (
+  <>
+    {choiceLabel(choice.name)}
+    {typeof choice.multiplier === 'number' && (
+      <Box
+        inline
+        ml={0.5}
+        bold
+        color={choice.multiplier > 1 ? 'good' : choice.multiplier < 1 ? 'average' : 'label'}>
+        ×{choice.multiplier}
+      </Box>
+    )}
+  </>
+);
+
 const formatTime = (seconds) => {
   const total = Math.max(0, seconds || 0);
   const minutes = Math.floor(total / 60);
@@ -332,12 +347,6 @@ const ChoicesPanel = (props) => {
     vote_system,
     score_options = [],
     last_modes,
-    combo_threshold,
-    rotation_min_players,
-    rotation_night_start,
-    rotation_night_end,
-    rotation_applies,
-    rotation_hour_ok,
     mode,
     roundtype_descs,
     vote_start_block,
@@ -406,21 +415,10 @@ const ChoicesPanel = (props) => {
           Последние режимы: <b>{last_modes}</b>
         </InfoLine>
       )}
-      {mode === 'roundtype' && !!combo_threshold && (
-        <InfoLine
-          icon={
-            rotation_applies
-              ? 'check-circle'
-              : rotation_hour_ok
-                ? 'hourglass-half'
-                : 'moon'
-          }
-          color={rotation_applies ? 'good' : 'average'}>
-          {rotation_applies
-            ? `Серия режимов применяется: при ${combo_threshold} одинаковых режимах подряд следующий будет другим.`
-            : !rotation_hour_ok
-              ? `Раунд не засчитается в ротацию: ночь (${rotation_night_start}:00–${rotation_night_end}:00 МСК).`
-              : `Серия сейчас не применяется: онлайн ниже ${rotation_min_players}. Раунд засчитается в ротацию, если к его концу онлайн будет не меньше ${rotation_min_players}.`}
+      {(mode === 'roundtype' || mode === 'map') && (
+        <InfoLine icon="balance-scale">
+          За каждое поражение добавляется 25% базового веса. Победа сбрасывает бонус.
+          После двух побед подряд вес уменьшается вдвое. Показан итоговый множитель.
         </InfoLine>
       )}
       {!!(roundtype_descs && roundtype_descs.length) && (
@@ -528,7 +526,7 @@ const ChoiceRow = (props) => {
         fillColor={mine ? '#b6f08c' : isLeader ? '#7fc4ff' : 'rgba(255, 255, 255, 0.45)'}
         tooltip={mine && !multi ? 'Ваш голос' : null}
         onClick={() => onVote(choice.id)}>
-        <Box bold={mine}>{choiceLabel(choice.name)}</Box>
+        <Box bold={mine}><ChoiceLabel choice={choice} /></Box>
       </ChoiceButton>
     </Box>
   );
@@ -551,7 +549,7 @@ const RankedChoices = (props) => {
               : <Icon name="plus" opacity={0.5} />}
             tooltip={choice.user_rank > 0 ? 'Убрать из рейтинга' : 'Добавить в рейтинг'}
             onClick={() => onVote(choice.id)}>
-            {choiceLabel(choice.name)}
+            <ChoiceLabel choice={choice} />
           </ChoiceButton>
         </Box>
       ))}
@@ -579,7 +577,7 @@ const ScoreChoices = (props) => {
             }}>
             <Stack align="flex-start" mb={0.6}>
               <Stack.Item grow basis={0} fontSize="1.15em" lineHeight={1.35} style={{ wordBreak: 'break-word' }}>
-                {choiceLabel(choice.name)}
+                <ChoiceLabel choice={choice} />
               </Stack.Item>
               <Stack.Item>
                 <Icon

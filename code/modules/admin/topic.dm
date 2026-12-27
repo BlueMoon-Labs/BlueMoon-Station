@@ -1776,7 +1776,6 @@
 			return
 		GLOB.round_type = chosen_type
 		GLOB.master_mode = chosen_type
-		SSvote.update_round_rotation_eligibility()
 
 		log_admin("[key_name(usr)] изменяет режим игры на [chosen_type].")
 		to_chat(world, "<span class='adminnotice'><b>Выставлен режим [GLOB.master_mode].</b></span>")

@@ -9,12 +9,14 @@
 	var/saved_master_mode
 	var/saved_midround_recorded
 	var/saved_vote_system
-	var/saved_rotation
 	var/list/saved_player_votes
+	var/list/saved_pending_main
+	var/list/saved_pending_runoff
 
 /datum/unit_test/vote_player_start/Run()
 	saved_vote_system = SSvote.vote_system
-	saved_rotation = GLOB.round_counts_for_rotation
+	saved_pending_main = SSpersistence.pending_main_streaks
+	saved_pending_runoff = SSpersistence.pending_runoff_streaks
 	// истёкшее голосование сохраняет голоса игроков в data/player_saves: тест туда не пишет
 	saved_player_votes = SSpersistence.saved_votes
 	SSpersistence.saved_votes = list()
@@ -55,6 +57,7 @@
 	SSticker.timeLeft = vote_period + ROUNDTYPE_VOTE_END_PENALTY + 2 MINUTES
 	started = SSvote.initiate_vote("roundtype", VOTE_TEST_PLAYER_KEY)
 	TEST_ASSERT(started, "Игрок не смог начать голосование за режим в лобби")
+	TEST_ASSERT((ROUNDTYPE_EXTENDED in SSvote.choices) && (ROUNDTYPE_DYNAMIC in SSvote.choices), "Первый тур должен предлагать оба режима")
 	SSvote.fire()
 	TEST_ASSERT_EQUAL(SSvote.mode, "roundtype", "Голосование за режим в лобби закрылось в первый же тик")
 	TEST_ASSERT_EQUAL(round(SSvote.get_time_remaining() / 10), round(vote_period / 10), "Голосованию за режим показано время лобби вместо своего")
@@ -76,8 +79,9 @@
 		GLOB.midround_recorded = saved_midround_recorded
 	if(!isnull(saved_vote_system))
 		SSvote.vote_system = saved_vote_system
-		GLOB.round_counts_for_rotation = saved_rotation
 		SSpersistence.saved_votes = saved_player_votes
+		SSpersistence.pending_main_streaks = saved_pending_main
+		SSpersistence.pending_runoff_streaks = saved_pending_runoff
 	return ..()
 
 /// Попытка начать голосование поверх идущего не меняет ему систему подсчёта и вес голосов, а окно объясняет отказ

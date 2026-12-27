@@ -9,8 +9,13 @@
 	var/average_threat = 50
 	var/list/saved_maps
 	var/last_dynamic_gamemode = "" //BLUEMOON ADDITION
-	// Режим предыдущего запуска: выбор режима в текущем лобби не должен менять этот снимок.
-	var/previous_round_type = ""
+	// Положительное число — поражения подряд, отрицательное — победы.
+	var/list/map_streaks = list()
+	var/list/main_streaks = list()
+	var/list/runoff_streaks = list()
+	// Переголосование в лобби заменяет результат, не добавляя ещё один раунд.
+	var/list/pending_main_streaks
+	var/list/pending_runoff_streaks
 
 /datum/controller/subsystem/persistence/SaveServerPersistence()
 	. = ..()
@@ -24,6 +29,11 @@
 	LoadRecentChaos()
 	LoadRecentRulesets()
 	LoadRecentMaps()
+	var/map_votes = file("data/MapVoteStreaks.json")
+	if(fexists(map_votes))
+		var/list/streaks = json_decode(file2text(map_votes))
+		if(islist(streaks))
+			map_streaks = streaks
 	LoadRecentDynamicType() //BLUEMOON ADDITION
 
 // BLUEMOON EDITED - режимы теперь могут записываться после двух часов игры
@@ -35,7 +45,7 @@
 		saved_modes[3] = saved_modes[2]
 		saved_modes[2] = saved_modes[1]
 		saved_modes[1] = SSticker.mode.config_tag
-		RecordRecentRoundType(GLOB.round_type, SSvote.round_counts_for_rotation_at_round_end())
+		RecordRecentRoundType(GLOB.round_type)
 		json_file = file("data/RecentModes.json")
 		file_data["data"] = saved_modes
 		fdel(json_file)
@@ -111,7 +121,6 @@
 	if(!json)
 		return
 	last_dynamic_gamemode = json["data"]
-	previous_round_type = last_dynamic_gamemode
 //BLUEMOON ADDITION END
 
 /datum/controller/subsystem/persistence/proc/LoadRecentModes()
@@ -123,13 +132,36 @@
 		return
 	saved_modes = json["data"]
 
-/datum/controller/subsystem/persistence/proc/RecordRecentRoundType(roundtype, counts_for_rotation)
-	if(!roundtype || !counts_for_rotation)
+// Пропуск бюллетеня прерывает серию побед, но не даёт бонус за поражение.
+/datum/controller/subsystem/persistence/proc/next_vote_streaks(list/previous, list/options, winner)
+	var/list/updated = list()
+	for(var/option in previous)
+		if(isnum(previous[option]) && previous[option] > 0)
+			updated[option] = previous[option]
+	if(!winner || !(winner in options))
+		return updated
+	for(var/option in options)
+		var/streak = isnum(previous[option]) ? previous[option] : 0
+		updated[option] = option == winner ? min(0, streak) - 1 : max(0, streak) + 1
+	return updated
+
+/datum/controller/subsystem/persistence/proc/record_map_vote(list/options, winner)
+	var/list/maps = options.Copy()
+	maps -= "Не менять карту"
+	// Снимок на начало раунда остаётся прежним и при повторном выборе карты.
+	var/json_file = file("data/MapVoteStreaks.json")
+	fdel(json_file)
+	WRITE_FILE(json_file, json_encode(next_vote_streaks(map_streaks, maps, winner)))
+
+/datum/controller/subsystem/persistence/proc/RecordRecentRoundType(roundtype)
+	if(!roundtype)
 		return
 	saved_round_types = next_recent_round_types(saved_round_types, roundtype)
 	var/json_file = file("data/RecentRoundTypes.json")
 	var/list/file_data = list()
 	file_data["data"] = saved_round_types
+	file_data["main"] = pending_main_streaks || next_vote_streaks(main_streaks)
+	file_data["runoff"] = pending_runoff_streaks || next_vote_streaks(runoff_streaks)
 	fdel(json_file)
 	WRITE_FILE(json_file, json_encode(file_data))
 
@@ -151,6 +183,10 @@
 	if(!json)
 		return
 	saved_round_types = json["data"]
+	if(islist(json["main"]))
+		main_streaks = json["main"]
+	if(islist(json["runoff"]))
+		runoff_streaks = json["runoff"]
 
 /datum/controller/subsystem/persistence/proc/LoadRecentChaos()
 	var/json_file = file("data/RecentChaos.json")

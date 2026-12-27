@@ -1,3 +1,1 @@
-# Allow map repeats in the mapvote
-# Comment this line to allow them
-NO_REPEATS
+# Повторный выбор карты разрешён. После двух побед подряд её голоса получают множитель ×0,5.

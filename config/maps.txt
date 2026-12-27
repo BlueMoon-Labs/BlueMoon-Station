@@ -8,59 +8,42 @@
 #maxplayers [number] (0 or less disables this requirement)
 #default (fallback map; the last declaration wins)
 #voteweight [number] (vote weight multiplier; defaults to 1)
-#max_round_search_span [number] (recent rounds to check for map repeats; 0 disables)
-#max_rounds_played [number] (maximum plays within the search span)
+# Итоговый вес равен voteweight × множитель по истории голосований.
 #disabled (excludes this map from rotation and voting)
 #endmap
 
 map boxstation_variants_rand
 ##maxplayers 70
-##max_round_search_span 6
-##max_rounds_played 2
 endmap
 
 map metastation
 ##maxplayers 70
-##max_round_search_span 6
-##max_rounds_played 2
 endmap
 
 map syndicatestation
 voteweight 2
 disabled
-##max_round_search_span 6
-##max_rounds_played 2
 endmap
 
 map pubbystation
 minplayers 70
-##max_round_search_span 6
-##max_rounds_played 2
 endmap
 
 map omegastation
 maxplayers 70
-##max_round_search_span 6
-##max_rounds_played 2
 endmap
 
 map deltastation
 default
 minplayers 70
-##max_round_search_span 6
-##max_rounds_played 2
 endmap
 
 #map smexistation
 #minplayers 70
-##max_round_search_span 6
-##max_rounds_played 2
 #endmap
 
 #map bluemoonsmexistation
 #minplayers 70
-##max_round_search_span 6
-##max_rounds_played 2
 #endmap
 
 #map runtimestation
@@ -79,8 +62,6 @@ endmap
 
 map kilostation
 maxplayers 70
-##max_round_search_span 6
-##max_rounds_played 2
 endmap
 
 map smolstation
@@ -89,21 +70,15 @@ endmap
 
 map taustation
 minplayers 70
-##max_round_search_span 6
-##max_rounds_played 2
 endmap
 
 map cogstation
 minplayers 70
-##max_round_search_span 6
-##max_rounds_played 2
 endmap
 
 map layeniastation
 minplayers 70
 voteweight 4
-##max_round_search_span 6
-##max_rounds_played 2
 endmap
 
 map icemoonstation
