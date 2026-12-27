@@ -800,3 +800,8 @@
 /datum/gear/donator/presscameradrone
 	name = "Press Camera Drone"
 	path = /obj/item/tvcamera
+
+/datum/gear/donator/t2/fire_racer_boots
+	name = "Fire Racer boots"
+	slot = ITEM_SLOT_FEET
+	path = /obj/item/clothing/shoes/jackboots/toeless/fire_racer_boots
