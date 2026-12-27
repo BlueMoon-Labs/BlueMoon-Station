@@ -179,15 +179,16 @@
 	threshold = round(threshold)
 	var/unlock_key = "[threshold]"
 	var/list/pending = pending_ability_choices[unlock_key]
+	var/list/candidates = pending?["candidates"]
 	var/ability_type = text2path(ability_type_text)
-	if(!pending || !uplink || uplink.reputation < threshold || !(ability_type in pending["candidates"]) || (ability_type in granted_ability_types))
+	if(!candidates || !uplink || uplink.reputation < threshold || !(ability_type in candidates) || (ability_type in granted_ability_types))
 		return FALSE
 	var/datum/action/innate/inteq_renegade_ability/ability = grant_ability_stub(ability_type)
 	if(!ability)
 		return FALSE
 	granted_ability_types += ability_type
 	granted_abilities_ui += list(list("name" = ability.name, "branch" = ability.ability_branch, "threshold" = threshold, "type" = "[ability_type]"))
-	ability_choice_history[unlock_key] = pending["candidates"].Copy()
+	ability_choice_history[unlock_key] = candidates.Copy()
 	pending_ability_choices.Remove(unlock_key)
 	ability_unlocks_done[unlock_key] = TRUE
 	return TRUE
