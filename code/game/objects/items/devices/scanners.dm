@@ -711,12 +711,11 @@ GENETICS SCANNER
 
 		// Отсутствующие органы с учётом физиологии вида.
 		var/breathes = TRUE
-		var/blooded = TRUE
+		var/should_have_heart = TRUE
 		if(C.dna && C.dna.species)
 			if(!HAS_TRAIT_FROM(C, TRAIT_AUXILIARY_LUNGS, SPECIES_TRAIT) && HAS_TRAIT_FROM(C, TRAIT_NOBREATH, SPECIES_TRAIT))
 				breathes = FALSE
-			if(NOBLOOD in C.dna.species.species_traits)
-				blooded = FALSE
+			should_have_heart = C.dna.species.mutant_heart && !(NOBLOOD in C.dna.species.species_traits)
 		var/has_liver = C.dna && !(NOLIVER in C.dna.species.species_traits)
 		var/has_stomach = C.dna && !(NOSTOMACH in C.dna.species.species_traits)
 		var/list/required_organs = list(
@@ -727,7 +726,7 @@ GENETICS SCANNER
 		)
 		if(has_liver)
 			required_organs[ORGAN_SLOT_LIVER] = /obj/item/organ/liver
-		if(blooded)
+		if(should_have_heart)
 			required_organs[ORGAN_SLOT_HEART] = /obj/item/organ/heart
 		if(breathes)
 			required_organs[ORGAN_SLOT_LUNGS] = /obj/item/organ/lungs
