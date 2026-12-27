@@ -504,6 +504,10 @@
 		process_status()
 		if(status != UI_INTERACTIVE || QDELETED(src_object))
 			return FALSE
+		if(isAI(user) && ismachinery(src_object))
+			var/mob/living/silicon/ai/operator = user
+			if(!operator.coordinator_session_valid(src))
+				return FALSE
 		if(src_object.ui_act(act_type, payload, src, state))
 			SStgui.update_uis(src_object)
 		return FALSE

@@ -55,13 +55,15 @@
 		return
 	switch(action)
 		if("select")
+			var/mob/living/silicon/ai/ai = holder?.mob
+			if(!istype(ai) || ai != usr || ai.incapacitated() || !(ai.icon_state in list("ai-portrait", "ai-portrait-active")))
+				return
 			var/list/tab2key = alist(TAB_LIBRARY = "library", TAB_SECURE = "library_secure", TAB_PRIVATE = "library_private")
 			var/folder = tab2key[params["tab"]]
 			var/list/current_list = SSpersistence.paintings[folder]
 			var/list/chosen_portrait = current_list[params["selected"]]
 			var/png = "data/paintings/[folder]/[chosen_portrait["md5"]].png"
 			var/icon/portrait_icon = new(png)
-			var/mob/living/ai = holder.mob
 			var/w = portrait_icon.Width()
 			var/h = portrait_icon.Height()
 			var/mutable_appearance/MA = mutable_appearance(portrait_icon)
@@ -76,6 +78,9 @@
 			else
 				to_chat(ai, "<span class='warning'>Sorry, only 23x23 and 24x24 Portraits are accepted.</span>")
 				return
-			ai.cut_overlays() //so people can't keep repeatedly select portraits to add stacking overlays
+			if(ai.core_portrait)
+				ai.cut_overlay(ai.core_portrait)
+			ai.core_portrait = MA
 			ai.icon_state = "ai-portrait-active"//background
 			ai.add_overlay(MA)
+			ai.refresh_core_screen()

@@ -66,6 +66,14 @@
 /obj/item/organ/ears/proc/minimumDeafTicks(value)
 	deaf = max(deaf, value)
 
+/obj/item/organ/ears/jelly
+	name = "core audiosomes"
+	ru_name = "слуховые тельца ядра"
+	ru_name_capital = "Слуховые тельца ядра"
+	desc = "Группа органоидов в ядре слайма, улавливающих колебания и превращающих их в звук."
+	zone = BODY_ZONE_CHEST
+	organ_flags = ORGAN_UNREMOVABLE
+
 /obj/item/organ/ears/invincible
 	damage_multiplier = 0
 

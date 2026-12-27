@@ -61,19 +61,64 @@
 	duration = -1
 	tick_interval = -1 //только алерт и alt appearance, тикать нечему
 	status_type = STATUS_EFFECT_UNIQUE
+	on_remove_on_mob_delete = TRUE
 	alert_type = /atom/movable/screen/alert/status_effect/in_love
-	var/hearts
+	/// Alt appearance entries registered for this effect: list(list(target, key)).
+	var/list/heart_overlays = list()
+
 /datum/status_effect/in_love/on_creation(mob/living/new_owner, mob/living/date)
 	. = ..()
 	if(!.)
 		return
-	linked_alert.desc = "You're in love with [date.real_name]! How lovely."
-	hearts = WEAKREF(date.add_alt_appearance(
+	var/mob/living/partner
+	if(isliving(date))
+		partner = date
+	else if(istype(date, /datum/mind))
+		var/datum/mind/date_mind = date
+		if(isliving(date_mind.current))
+			partner = date_mind.current
+	if(linked_alert)
+		var/date_name = "someone"
+		if(partner)
+			date_name = partner.real_name || partner.name
+		else if(date)
+			date_name = "[date]"
+		linked_alert.desc = "You're in love with [date_name]! How lovely."
+	setup_love_hearts(partner)
+	return TRUE
+
+/// Default in_love: hearts float over the beloved and are visible to the lovestruck mob.
+/datum/status_effect/in_love/proc/setup_love_hearts(mob/living/partner)
+	if(partner && !QDELETED(partner))
+		add_love_hearts(partner, owner, "partner")
+
+/datum/status_effect/in_love/proc/add_love_hearts(atom/movable/target, mob/living/seer, suffix)
+	if(!target || !seer || QDELETED(target) || QDELETED(seer))
+		return
+	var/hearts_key = "in_love_hearts_[REF(src)]_[suffix]"
+	if(target.add_alt_appearance(
 		/datum/atom_hud/alternate_appearance/basic/onePerson,
-		"in_love",
-		image(icon = 'icons/effects/effects.dmi', icon_state = "love_hearts", loc = date),
-		new_owner,
+		hearts_key,
+		image(icon = 'icons/effects/effects.dmi', icon_state = "love_hearts", loc = target),
+		seer,
 	))
+		heart_overlays += list(list(target, hearts_key))
+
+/datum/status_effect/in_love/on_remove()
+	for(var/list/heart_entry in heart_overlays)
+		var/atom/movable/target = heart_entry[1]
+		if(!QDELETED(target))
+			target.remove_alt_appearance(heart_entry[2])
+	heart_overlays.Cut()
+	return ..()
+
+/// Love potion: hearts appear over the person who drank it and are visible only to them and the giver.
+/datum/status_effect/in_love/potion/setup_love_hearts(mob/living/giver)
+	if(!owner)
+		return
+	add_love_hearts(owner, owner, "self")
+	if(giver && giver != owner && !QDELETED(giver))
+		add_love_hearts(owner, giver, "giver")
 
 /datum/status_effect/throat_soothed
 	id = "throat_soothed"

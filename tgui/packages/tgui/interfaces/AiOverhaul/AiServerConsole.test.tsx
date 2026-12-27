@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+
 import { renderToStaticMarkup } from 'react-dom/server';
+
 import { ServerThermalLimits } from './AiServerConsole';
 
 describe('Температурные пороги серверного шкафа', () => {

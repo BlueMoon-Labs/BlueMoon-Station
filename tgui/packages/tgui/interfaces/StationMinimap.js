@@ -20,7 +20,7 @@ export const StationMinimap = () => {
   );
 };
 
-const StationAreaTooltip = ({ areas }) => {
+export const StationAreaTooltip = ({ areas, onPixels }) => {
   const pixels = useRef(null);
   const tooltip = useRef(null);
   const cursorAnchor = useRef(null);
@@ -113,6 +113,7 @@ const StationAreaTooltip = ({ areas }) => {
           }
           context.drawImage(image, 0, 0);
           pixels.current = context.getImageData(0, 0, canvas.width, canvas.height);
+          onPixels?.(pixels.current);
         }} />
     </div>
   );

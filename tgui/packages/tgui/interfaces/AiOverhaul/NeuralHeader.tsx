@@ -1,4 +1,5 @@
 import { useState } from 'react';
+
 import { Box, Button, Modal, Section } from '../../components';
 import { NeuralGlyph } from './NeuralGlyph';
 import { EFFECTS, type NeuralSignal, useNeuralOS } from './NeuralOS';

@@ -142,6 +142,8 @@
 #define ATTACK_EFFECT_CLAW		"claw"
 #define ATTACK_EFFECT_SLASH		"slash"
 #define ATTACK_EFFECT_DISARM	"disarm"
+#define ATTACK_EFFECT_WENDIGO_GRIP "wendigo_grip"
+#define ATTACK_EFFECT_WENDIGO_SHOVE "wendigo_shove"
 #define ATTACK_EFFECT_ASS_SLAP  "ass_slap"
 #define ATTACK_EFFECT_FACE_SLAP "face_slap"
 #define ATTACK_EFFECT_BITE		"bite"
