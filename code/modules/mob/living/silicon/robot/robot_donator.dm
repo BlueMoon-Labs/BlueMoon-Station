@@ -383,6 +383,92 @@
 	hat_offset = TALL_HAT_OFFSET
 	hasrest = TRUE
 
+/datum/borg_donator_skin/satin
+	name = "satin"
+	module_type = /obj/item/robot_module/standard
+	ckey_whitelist = list("pe4henika")
+	cyborg_base_icon = "satin_gem"
+	cyborg_icon_override = 'modular_bluemoon/icons/mob/robot/dullahan_satin.dmi'
+	special_light_key = "satin_gem"
+	hat_offset = alist(
+		HAT_STAND_OFFSET = alist("north" = list(0, 15), "south" = list(0, 15), "east" = list(2, 15), "west" = list(-2, 15)),
+		HAT_REST_OFFSET = alist("north" = list(0, 1), "south" = list(0, 1), "east" = list(1, 1), "west" = list(-1, 1)),
+		HAT_SIT_OFFSET = alist("north" = list(0, 4), "south" = list(0, 4), "east" = list(-2, 4), "west" = list(2, 4)),
+	)
+	hasrest = TRUE
+	has_snowflake_deadsprite = TRUE
+	sit_lamp_has_state = TRUE
+
+/datum/borg_donator_skin/satin/New()
+	..()
+	preview_icon = cyborg_icon_override
+	preview_icon_state = cyborg_base_icon
+
+/datum/borg_donator_skin/satin/apply_to(obj/item/robot_module/module)
+	. = ..()
+	// От предыдущего корпуса могла остаться поза, которой нет у satin.
+	var/mob/living/silicon/robot/owner = module.loc
+	if(istype(owner) && !("[cyborg_base_icon]-[owner.resting_state]" in icon_states(cyborg_icon_override)))
+		owner.resting_state = initial(owner.resting_state)
+
+// Модули ниндзя наследуют модули Синдиката, но используют другой корпус с тем же именем в меню.
+/datum/borg_donator_skin/satin/is_available_for(obj/item/robot_module/module, client/C)
+	return module?.type == module_type && ..()
+
+/datum/borg_donator_skin/satin/engineering
+	module_type = /obj/item/robot_module/engineering
+	cyborg_base_icon = "satin_gem_eng"
+
+/datum/borg_donator_skin/satin/medical
+	module_type = /obj/item/robot_module/medical
+	cyborg_base_icon = "satin_gem_med"
+
+/datum/borg_donator_skin/satin/security
+	module_type = /obj/item/robot_module/security
+	cyborg_base_icon = "satin_gem_peace"
+
+/datum/borg_donator_skin/satin/security/peacekeeper
+	module_type = /obj/item/robot_module/peacekeeper
+
+/datum/borg_donator_skin/satin/cargo
+	module_type = /obj/item/robot_module/cargo
+	cyborg_base_icon = "satin_gem_cargo"
+
+/datum/borg_donator_skin/satin/miner
+	module_type = /obj/item/robot_module/miner
+	cyborg_base_icon = "satin_gem_mine"
+
+/datum/borg_donator_skin/satin/service
+	module_type = /obj/item/robot_module/butler
+	cyborg_base_icon = "satin_gem_serv"
+
+/datum/borg_donator_skin/satin/clown
+	module_type = /obj/item/robot_module/clown
+	cyborg_base_icon = "satin_gem_clown"
+
+/datum/borg_donator_skin/satin/syndicate
+	module_type = /obj/item/robot_module/syndicate
+	cyborg_base_icon = "satin_gem_syndi"
+
+/datum/borg_donator_skin/satin/syndicate/medical
+	module_type = /obj/item/robot_module/syndicate_medical
+
+/datum/borg_donator_skin/satin/syndicate/saboteur
+	module_type = /obj/item/robot_module/saboteur
+
+/datum/borg_donator_skin/satin/syndicate/jack
+	module_type = /obj/item/robot_module/syndicatejack
+
+/datum/borg_donator_skin/satin/ninja
+	module_type = /obj/item/robot_module/syndicate/spider
+	cyborg_base_icon = "satin_gem_ninja"
+
+/datum/borg_donator_skin/satin/ninja/medical
+	module_type = /obj/item/robot_module/syndicate_medical/spider
+
+/datum/borg_donator_skin/satin/ninja/saboteur
+	module_type = /obj/item/robot_module/saboteur/spider
+
 /proc/smart_init_borgs_skin()
 	. = list()
 	for(var/datum/borg_donator_skin/donor_skin_type as anything in subtypesof(/datum/borg_donator_skin))
