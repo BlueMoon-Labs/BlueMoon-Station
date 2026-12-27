@@ -2639,7 +2639,7 @@
 	name = "Long Shirt"
 	slot = ITEM_SLOT_ICLOTHING
 	path = /obj/item/clothing/under/donator/bm/longshirt
-	ckeywhitelist = list("lindaastereih", "heathkit1")
+	ckeywhitelist = list("lindaastereih")
 
 /datum/gear/donator/bm/custom_helmet
 	name = "Custom helmet"
