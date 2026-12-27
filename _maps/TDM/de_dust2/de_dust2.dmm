@@ -179,7 +179,7 @@
 /turf/open/floor/rogue/lightpath,
 /area/deathmatch/tdm/de_dust2/pit)
 "aQ" = (
-/obj/structure/stairs/west,
+/obj/structure/stairs/east,
 /turf/open/floor/rogue/sandbrick,
 /area/deathmatch/tdm/de_dust2/long)
 "aR" = (
@@ -188,10 +188,6 @@
 "aS" = (
 /turf/open/floor/rogue/sandbrick,
 /area/deathmatch/tdm/de_dust2/mid)
-"aT" = (
-/obj/structure/stairs/north,
-/turf/open/floor/plasteel/rockvault/sandstone,
-/area/deathmatch/tdm/de_dust2/upping)
 "aU" = (
 /obj/structure/railing/unbreakable{
 	dir = 4
@@ -251,7 +247,7 @@
 /turf/closed/indestructible/wood,
 /area/deathmatch/tdm/de_dust2/zone_7)
 "dI" = (
-/obj/structure/stairs/east,
+/obj/structure/stairs/west,
 /turf/open/floor/rogue/sandbrick,
 /area/deathmatch/tdm/de_dust2)
 "dT" = (
@@ -264,10 +260,6 @@
 /obj/structure/flora/roguegrass/desertgrass,
 /turf/open/floor/rogue/dunes,
 /area/deathmatch/tdm/de_dust2/window)
-"eM" = (
-/obj/structure/stairs/north,
-/turf/open/openspace/airtight,
-/area/deathmatch/tdm/de_dust2/square)
 "fM" = (
 /obj/structure/urbanismtire{
 	icon_state = "shina3";
@@ -449,10 +441,6 @@
 "uu" = (
 /turf/closed/indestructible/wood,
 /area/deathmatch/tdm/de_dust2/square)
-"ux" = (
-/obj/structure/stairs/east,
-/turf/open/floor/rogue/sandbrick,
-/area/deathmatch/tdm/de_dust2/t)
 "uL" = (
 /turf/closed/indestructible/wood,
 /area/deathmatch/tdm/de_dust2/zone_0)
@@ -488,10 +476,6 @@
 /obj/structure/flora/roguegrass/bush/desertshrub,
 /turf/open/floor/rogue/lightpath,
 /area/deathmatch/tdm/de_dust2/adds)
-"zy" = (
-/obj/structure/stairs/east,
-/turf/open/openspace/airtight,
-/area/deathmatch/tdm/de_dust2)
 "zH" = (
 /turf/open/openspace/airtight,
 /area/deathmatch/tdm/de_dust2/zone_20)
@@ -511,8 +495,11 @@
 /turf/closed/indestructible/wood,
 /area/deathmatch/tdm/plant_b)
 "Dy" = (
-/obj/structure/stairs/north,
+/obj/structure/stairs/south,
 /turf/open/floor/rogue/sandbrick,
+/area/deathmatch/tdm/de_dust2/trap)
+"Dz" = (
+/turf/open/openspace/airtight,
 /area/deathmatch/tdm/de_dust2/trap)
 "DE" = (
 /turf/closed/indestructible/sandstone,
@@ -598,10 +585,6 @@
 "MJ" = (
 /turf/open/floor/rogue/citybrick,
 /area/deathmatch/tdm/de_dust2/platform)
-"MX" = (
-/obj/structure/stairs/west,
-/turf/open/floor/rogue/citybrick,
-/area/deathmatch/tdm/de_dust2)
 "Ow" = (
 /turf/open/floor/rogue/citybrick,
 /area/deathmatch/tdm/de_dust2/palace)
@@ -625,10 +608,6 @@
 "Re" = (
 /turf/closed/indestructible/wood,
 /area/deathmatch/tdm/de_dust2/goose)
-"Rx" = (
-/obj/structure/stairs/east,
-/turf/open/openspace/airtight,
-/area/deathmatch/tdm/de_dust2/zone_0)
 "RF" = (
 /obj/structure/flora/roguegrass/desertgrass,
 /turf/open/floor/rogue/lightpath,
@@ -6860,7 +6839,7 @@ aV
 aV
 aV
 aV
-Dy
+Dz
 aR
 aR
 aR
@@ -6937,7 +6916,7 @@ aV
 aV
 aV
 aV
-Dy
+Dz
 aR
 aR
 aR
@@ -7014,7 +6993,7 @@ aV
 aV
 aV
 aV
-Dy
+Dz
 aR
 aR
 aR
@@ -7091,7 +7070,7 @@ aV
 aV
 aV
 aV
-Dy
+Dz
 aR
 aR
 aR
@@ -7168,7 +7147,7 @@ aV
 aV
 aV
 aV
-Dy
+Dz
 aR
 aR
 aR
@@ -9069,15 +9048,15 @@ aV
 aV
 aV
 aV
-zy
-zy
-zy
-zy
-Rx
-Rx
-Rx
-Rx
-Rx
+aV
+aV
+aV
+aV
+Jy
+Jy
+Jy
+Jy
+Jy
 Jy
 ay
 ay
@@ -9094,13 +9073,13 @@ ay
 aX
 aX
 Wy
-ux
-ux
-ux
-ux
-ux
-ux
-ux
+aX
+aX
+aX
+aX
+aX
+aX
+aX
 ay
 "}
 (35,1,2) = {"
@@ -9618,7 +9597,7 @@ ay
 Iz
 Iz
 Iz
-eM
+Tg
 Tg
 Tg
 Tg
@@ -9695,7 +9674,7 @@ ay
 Iz
 dT
 dT
-eM
+Tg
 Tg
 Tg
 Tg
@@ -9772,7 +9751,7 @@ ay
 ay
 dT
 dT
-eM
+Tg
 Tg
 Tg
 Tg
@@ -9849,7 +9828,7 @@ ay
 ay
 dT
 dT
-eM
+Tg
 Tg
 Tg
 Tg
@@ -9926,7 +9905,7 @@ ay
 ay
 dT
 dT
-eM
+Tg
 Tg
 Tg
 Tg
@@ -11269,7 +11248,7 @@ oI
 oI
 oI
 oI
-aT
+aC
 aC
 aC
 aC
@@ -11346,7 +11325,7 @@ oI
 oI
 oI
 oI
-aT
+aC
 aC
 aC
 aC
@@ -11423,7 +11402,7 @@ oI
 oI
 oI
 oI
-aT
+aC
 aC
 aC
 aC
@@ -11500,7 +11479,7 @@ oI
 oI
 oI
 oI
-aT
+aC
 aC
 aC
 aC
@@ -11577,7 +11556,7 @@ Wp
 Wp
 Wp
 Wp
-aT
+aC
 aC
 aC
 aC
@@ -11686,8 +11665,8 @@ ay
 ay
 ay
 aV
-MX
-MX
+aV
+aV
 aV
 aV
 aV
