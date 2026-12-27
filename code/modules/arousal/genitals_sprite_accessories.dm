@@ -392,6 +392,25 @@
 	icon_state = "pair"
 	name = "Pair"
 
+// В исходном DMI оба профиля лежат за руками. Для одежды, поверх которой они
+// должны быть видны, меняем только боковые кадры между двумя штатными слоями.
+/datum/sprite_accessory/butt/pair/proc/raised_profile_icon(state_prefix)
+	var/static/list/profiles = list()
+	var/key = "[icon]|[state_prefix]"
+	if(profiles[key])
+		return profiles[key]
+	var/front = "[state_prefix]FRONT"
+	var/behind = "[state_prefix]BEHIND"
+	if(!icon_exists(icon, front) || !icon_exists(icon, behind))
+		return icon
+	var/icon/result = new
+	for(var/direction in GLOB.cardinals)
+		var/side = direction == EAST || direction == WEST
+		result.Insert(icon(icon, front, direction), side ? behind : front, direction)
+		result.Insert(icon(icon, behind, direction), side ? front : behind, direction)
+	profiles[key] = fcopy_rsc(result)
+	return profiles[key]
+
 //Bellies
 /datum/sprite_accessory/belly
 	icon = 'modular_splurt/icons/obj/genitals/belly_onmob.dmi'

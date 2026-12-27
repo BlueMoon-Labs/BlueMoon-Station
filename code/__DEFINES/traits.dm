@@ -400,6 +400,7 @@
 #define GHOSTROLE_TRAIT "ghostrole"
 #define APHRO_TRAIT "aphro"
 #define BLOODSUCKER_TRAIT "bloodsucker"
+#define WENDIGO_TRAIT "wendigo"
 #define GLOVE_TRAIT "glove" //inherited by your cool gloves
 #define SHOES_TRAIT "shoes" //inherited from your sweet kicks
 #define BOOK_TRAIT "granter (book)" // knowledge is power
@@ -1022,5 +1023,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_NOBLOOD "noblood"
 #define TRAIT_STASIS "stasis"
 #define TRAIT_TEMPORARY_BODY "temporary_body"
+#define TRAIT_SLIME_HYDROPHOBIA "slime_hydrophobia"
+#define TRAIT_FOOD_SILVER "food_silver"
+#define TRAIT_HYDROPHILIC "hydrophilic"
 /// Хелпер для трейтов статус-эффектов, как в современном /tg/.
 #define TRAIT_STATUS_EFFECT(effect_id) "status_effect_[effect_id]"

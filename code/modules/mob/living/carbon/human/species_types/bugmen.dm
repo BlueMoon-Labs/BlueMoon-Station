@@ -22,7 +22,7 @@
 	species_category = SPECIES_CATEGORY_INSECT
 	wings_icons = SPECIES_WINGS_INSECT
 
-	allowed_limb_ids = list("insect","apid","moth","moth_not_greyscale", "insect_wings", "deco_wings")
+	allowed_limb_ids = list("insect","apid","moth","moth_not_greyscale")
 
 	eye_type = "insect"
 

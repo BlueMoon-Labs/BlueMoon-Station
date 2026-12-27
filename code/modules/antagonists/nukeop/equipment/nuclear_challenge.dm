@@ -19,34 +19,36 @@ GLOBAL_VAR_INIT(war_declared, FALSE)
 	var/declaring_war = FALSE
 	var/uplink_type = /obj/item/inteq/uplink/radio/nuclear
 	var/announcement_sound = 'sound/machines/alarm.ogg'
+	var/war_declaration_time_limit = CHALLENGE_TIME_LIMIT
 
 /obj/item/nuclear_challenge/attack_self(mob/living/user)
 	if(!check_allowed(user))
 		return
 
 	declaring_war = TRUE
-	var/are_you_sure = tgui_alert(user, "Consult your team carefully before you declare war on [station_name()]. Are you sure you want to alert the enemy crew? You have [DisplayTimeText(CHALLENGE_TIME_LIMIT - (world.time - SSticker.round_start_time))] to decide.", "Declare war?", list("Yes", "No"))
+	var/time_to_decide = war_declaration_time_limit == INFINITY ? "без ограничения по времени" : "[DisplayTimeText(war_declaration_time_limit - (world.time - SSticker.round_start_time))]"
+	var/are_you_sure = tgui_alert(user, "Обсудите решение с командой. Вы уверены, что хотите предупредить экипаж станции [station_name()]? На принятие решения: [time_to_decide].", "Объявить войну?", list("Да", "Нет"))
 	declaring_war = FALSE
 
 	if(!check_allowed(user))
 		return
 
-	if(are_you_sure != "Yes")
-		to_chat(user, span_notice("On second thought, the element of surprise isn't so bad after all."))
+	if(are_you_sure != "Да")
+		to_chat(user, span_notice("Внезапность — тоже неплохой план."))
 		return
 
 	var/war_declaration = "Местная вооружённая группа Головорезов InteQ заявила о своем намерении полностью уничтожить [station_name()] с помощью Ядерной Боеголовки и предлагает Экипажу попробовать их остановить."
 
 	declaring_war = TRUE
-	var/custom_threat = tgui_alert(user, "Do you want to customize your declaration?", "Customize?", list("Yes", "No"))
+	var/custom_threat = tgui_alert(user, "Хотите изменить текст объявления?", "Изменить объявление?", list("Да", "Нет"))
 	declaring_war = FALSE
 
 	if(!check_allowed(user))
 		return
 
-	if(custom_threat == "Yes")
+	if(custom_threat == "Да")
 		declaring_war = TRUE
-		war_declaration = tgui_input_text(user, "Insert your custom declaration", "Declaration", max_length = MAX_MESSAGE_LEN, multiline = TRUE, encode = FALSE)
+		war_declaration = tgui_input_text(user, "Введите текст объявления", "Объявление", max_length = MAX_MESSAGE_LEN, multiline = TRUE, encode = FALSE)
 		declaring_war = FALSE
 
 	if(!check_allowed(user) || !war_declaration)
@@ -55,31 +57,37 @@ GLOBAL_VAR_INIT(war_declared, FALSE)
 	war_was_declared(user, memo = war_declaration)
 
 /// Admin only proc to bypass checks and force a war declaration. Callable from antag panel.
-/obj/item/nuclear_challenge/proc/force_war()
-	var/are_you_sure = tgui_alert(usr, "Are you sure you wish to force a war declaration?[GLOB.player_list.len < CHALLENGE_MIN_PLAYERS ? " Note, the player count is under the required limit." : ""]", "Declare war?", list("Yes", "No"))
+/obj/item/nuclear_challenge/proc/force_war(datum/team/nuclear/declaring_team = null)
+	var/are_you_sure = tgui_alert(usr, "Вы уверены, что хотите принудительно объявить войну?[GLOB.player_list.len < CHALLENGE_MIN_PLAYERS ? " Число игроков ниже установленного минимума." : ""]", "Объявить войну?", list("Да", "Нет"))
 
-	if(are_you_sure != "Yes")
+	if(are_you_sure != "Да")
 		return
 
 	var/war_declaration = "Местная вооружённая группа Головорезов InteQ заявила о своем намерении полностью уничтожить [station_name()] с помощью Ядерной Боеголовки и предлагает Экипажу попробовать их остановить."
 
-	var/custom_threat = tgui_alert(usr, "Do you want to customize the declaration?", "Customize?", list("Yes", "No"))
+	var/custom_threat = tgui_alert(usr, "Хотите изменить текст объявления?", "Изменить объявление?", list("Да", "Нет"))
 
-	if(custom_threat == "Yes")
-		war_declaration = tgui_input_text(usr, "Insert your custom declaration", "Declaration", max_length = MAX_MESSAGE_LEN, multiline = TRUE, encode = FALSE)
+	if(custom_threat == "Да")
+		war_declaration = tgui_input_text(usr, "Введите текст объявления", "Объявление", max_length = MAX_MESSAGE_LEN, multiline = TRUE, encode = FALSE)
 
 	if(!war_declaration)
-		tgui_alert(usr, "Invalid war declaration.", "Poor Choice of Words")
+		tgui_alert(usr, "Текст объявления не может быть пустым.", "Некорректное объявление")
 		return
 
 	for(var/obj/item/circuitboard/computer/syndicate_shuttle/board as anything in GLOB.syndicate_shuttle_boards)
 		if(board.challenge_start_time)
-			tgui_alert(usr, "War has already been declared!", "War Was Declared")
+			tgui_alert(usr, "Война уже объявлена.", "Объявление войны")
 			return
 
-	war_was_declared(memo = war_declaration)
+	war_was_declared(memo = war_declaration, declaring_team = declaring_team)
 
-/obj/item/nuclear_challenge/proc/war_was_declared(mob/living/user, memo)
+/obj/item/nuclear_challenge/proc/war_was_declared(mob/living/user, memo, datum/team/nuclear/declaring_team = null)
+	var/datum/team/nuclear/bonus_team
+	if(istype(src, /obj/item/nuclear_challenge/renegade))
+		bonus_team = declaring_team
+		if(!bonus_team && user?.mind)
+			var/datum/antagonist/nukeop/renegade_commander = user.mind.has_antag_datum(/datum/antagonist/nukeop)
+			bonus_team = renegade_commander?.nuke_team
 	priority_announce(
 		memo,
 		"Объявление Войны",
@@ -92,8 +100,11 @@ GLOBAL_VAR_INIT(war_declared, FALSE)
 		to_chat(user, "You've attracted the attention of powerful forces within the InteQ. \
 			A bonus bundle of telecrystals has been granted to your team. Great things await you if you complete the mission.")
 
-	distribute_tc()
-	CONFIG_SET(number/shuttle_refuel_delay, max(CONFIG_GET(number/shuttle_refuel_delay), CHALLENGE_SHUTTLE_DELAY))
+	distribute_tc(bonus_team)
+	var/shuttle_delay = CHALLENGE_SHUTTLE_DELAY
+	if(istype(src, /obj/item/nuclear_challenge/renegade))
+		shuttle_delay += world.time - SSticker.round_start_time
+	CONFIG_SET(number/shuttle_refuel_delay, max(CONFIG_GET(number/shuttle_refuel_delay), shuttle_delay))
 	SSblackbox.record_feedback("amount", "nuclear_challenge_mode", 1)
 
 	for(var/obj/item/circuitboard/computer/syndicate_shuttle/board as anything in GLOB.syndicate_shuttle_boards)
@@ -101,6 +112,8 @@ GLOBAL_VAR_INIT(war_declared, FALSE)
 		board.challenge_start_time = world.time
 
 	for(var/obj/machinery/computer/camera_advanced/shuttle_docker/dock as anything in GLOB.jam_on_wardec)
+		if(istype(src, /obj/item/nuclear_challenge/renegade) && dock.shuttleId != "syndicate")
+			continue
 		dock.jammed = TRUE
 
 	// Science bonus - emergency research data from "Nanotrasen R&D"
@@ -116,11 +129,14 @@ GLOBAL_VAR_INIT(war_declared, FALSE)
 
 	qdel(src)
 
-/obj/item/nuclear_challenge/proc/distribute_tc()
+/obj/item/nuclear_challenge/proc/distribute_tc(datum/team/nuclear/target_team = null)
 	var/list/orphans = list()
 	var/list/datum/component/uplink/uplinks = list()
 
 	for(var/datum/mind/M in get_antag_minds(/datum/antagonist/nukeop))
+		var/datum/antagonist/nukeop/operative = M.has_antag_datum(/datum/antagonist/nukeop)
+		if(target_team && operative?.nuke_team != target_team)
+			continue
 		if(iscyborg(M.current))
 			continue
 		var/datum/component/uplink/uplink = M.find_syndicate_uplink()
@@ -158,7 +174,7 @@ GLOBAL_VAR_INIT(war_declared, FALSE)
 		to_chat(user, span_boldwarning("You have to be at your base to use this."))
 		return FALSE
 
-	if(world.time - SSticker.round_start_time > CHALLENGE_TIME_LIMIT)
+	if(world.time - SSticker.round_start_time > war_declaration_time_limit)
 		to_chat(user, span_boldwarning("It's too late to declare hostilities. Your benefactors are already busy with other schemes. You'll have to make do with what you have on hand."))
 		return FALSE
 

@@ -1714,20 +1714,10 @@
 	if(QDELETED(scanner_occupant))
 		return FALSE
 
-		// Check validity of occupent for DNA Modification
-		// DNA Modification:
-		//   requires DNA
-		//	   this DNA can not be bad
-		//   is done via radiation bursts, so radiation immune carbons are not viable
-		// And the DNA Scanner itself must have a valid scan level
-	// BLUEMOON ADD START - нельзя изменять геном синтетиков
-	if(HAS_TRAIT(scanner_occupant, TRAIT_ROBOTIC_ORGANISM))
+	// Сканер третьего уровня обходит ограничения облучения, но ему всё равно нужен геном.
+	if(!iscarbon(scanner_occupant) || !scanner_occupant.has_genes())
 		return FALSE
-	// BLUEMOON ADD END
-	if(scanner_occupant.has_dna() && !HAS_TRAIT(scanner_occupant, TRAIT_RADIMMUNE) && !HAS_TRAIT(scanner_occupant, TRAIT_NOCLONE) || (connected_scanner.scan_level == 3))
-		return TRUE
-
-	return FALSE
+	return connected_scanner.scan_level == 3 || (!HAS_TRAIT(scanner_occupant, TRAIT_RADIMMUNE) && !HAS_TRAIT(scanner_occupant, TRAIT_NOCLONE))
 
 /**
   * Checks for adjacent DNA scanners and connects when it finds a viable one

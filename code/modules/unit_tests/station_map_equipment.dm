@@ -201,6 +201,9 @@
 		var/area/door_area = get_area(door)
 		if(vent_doors[door.type] || vent_areas[door_area.type] || door_area.outdoors || !is_station_level(door.z))
 			continue
+		// Управляемый сброс атмосферы реактора в руине должен пропускать газ при открытии.
+		if(istype(door_area, /area/ruin/icemoon/unpowered/glacier/nuclear) && door.id == "syndicate_icemoon_reactor_vent")
+			continue
 		var/turf/open/door_turf = door.loc
 		if(!istype(door_turf) || isspaceturf(door_turf) || door_turf.initial_gas_mix == AIRLESS_ATMOS)
 			continue

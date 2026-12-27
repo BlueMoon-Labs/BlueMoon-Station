@@ -28,10 +28,18 @@
 	// Get worn items
 	var/items = get_contents()
 
-	// BLUEMOON ADD START - нельзя сбросить включенный модсьют
-	var/obj/item/mod/control/modsuit = get_item_by_slot(ITEM_SLOT_BACK)
-	if(modsuit && istype(modsuit) && modsuit.is_active())
-		to_chat(src, "<span class='warning'>Включенный модсьют не даёт сбросить одежду!</span>")
+	// BLUEMOON ADD START - нельзя сбросить включенный модсьют и смирительную рубашку
+	for(var/slot in GLOB.possible_modsuit_slot)
+		var/obj/item/slot_item = get_item_by_slot(slot)
+		if(!istype(slot_item, /obj/item/mod/control))
+			continue
+		var/obj/item/mod/control/modsuit = slot_item
+		if(modsuit.is_active())
+			to_chat(src, span_warning("Включенный модсьют не даёт сбросить одежду!"))
+			return
+	var/obj/item/worn_suit = get_item_by_slot(ITEM_SLOT_OCLOTHING)
+	if(worn_suit?.breakouttime)
+		to_chat(src, span_warning("Смирительная рубашка не даёт сбросить одежду!"))
 		return
 	// BLUEMOON ADD END
 

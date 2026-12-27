@@ -1,4 +1,7 @@
+import type { BooleanLike } from 'common/react';
 import { useState } from 'react';
+
+import { useBackend } from '../../backend';
 import {
   Box,
   Button,
@@ -11,8 +14,6 @@ import {
   Section,
   Stack,
 } from '../../components';
-import type { BooleanLike } from 'common/react';
-import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
 import {
   CpuThermalStatus,
@@ -23,8 +24,8 @@ import {
 import { NeuralNavigation } from './NeuralNavigation';
 import { NeuralShell } from './NeuralOS';
 import { NeuralWorkspace } from './NeuralWorkspace';
-import { ResourcePolicy } from './ResourcePolicy';
 import { resourceAvailability, safeRatio } from './resourceMath';
+import { ResourcePolicy } from './ResourcePolicy';
 import { SubnetPanel } from './SubnetPanel';
 
 type Ai = {

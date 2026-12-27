@@ -110,10 +110,11 @@ test('пересборка не трогает метки времени гот�
   fs.writeFileSync(path.join(f.directory, 'tools/nanomaps/render.cjs'), "require('node:fs').appendFileSync('renders.txt', 'render\\n');\n");
   const past = new Date(Date.now() - 60000);
   fs.utimesSync(path.join(f.directory, image), past, past);
+  const originalMtime = fs.statSync(path.join(f.directory, image)).mtimeMs;
   f.change('_maps/map_files/test.dmm');
   f.run();
   assert.equal(f.renders(), 2);
-  assert.equal(fs.statSync(path.join(f.directory, image)).mtimeMs, past.getTime());
+  assert.equal(fs.statSync(path.join(f.directory, image)).mtimeMs, originalMtime);
 });
 
 test('манифест пишется только при изменениях и сохраняет CRLF', t => {
@@ -123,8 +124,9 @@ test('манифест пишется только при изменениях �
   fs.writeFileSync(file, 'a\r\nb\r\n');
   const past = new Date(Date.now() - 60000);
   fs.utimesSync(file, past, past);
+  const originalMtime = fs.statSync(file).mtimeMs;
   assert.equal(writeIfChanged(file, 'a\nb\n'), false);
-  assert.equal(fs.statSync(file).mtimeMs, past.getTime());
+  assert.equal(fs.statSync(file).mtimeMs, originalMtime);
   assert.equal(writeIfChanged(file, 'a\nc\n'), true);
   assert.equal(fs.readFileSync(file, 'utf8'), 'a\r\nc\r\n');
   const png = path.join(f.directory, 'same.png');
@@ -330,12 +332,13 @@ test('при отказе загрузки используется сохран
   fs.writeFileSync(file, data);
   const past = new Date(Date.now() - 60000);
   fs.utimesSync(file, past, past);
+  const originalMtime = fs.statSync(file).mtimeMs;
   t.mock.method(globalThis, 'fetch', async () => { throw new TypeError('fetch failed'); });
   t.mock.method(console, 'error', () => {});
   t.mock.method(console, 'warn', () => {});
   await download('https://nanomaps.invalid/patch', file, checksum);
   assert.deepEqual(fs.readFileSync(file), data);
-  assert.equal(fs.statSync(file).mtimeMs, past.getTime());
+  assert.equal(fs.statSync(file).mtimeMs, originalMtime);
 });
 
 test('неверная SHA-256 скачанного и сохранённого файла не позволяет продолжить сборку', async t => {
@@ -360,6 +363,10 @@ function offlineFixture(t, error = 'new DownloadError("https://nanomaps.invalid/
   const file = path.join(f.directory, 'tools/nanomaps/render.cjs');
   const original = fs.readFileSync(file, 'utf8');
   fs.copyFileSync(path.join(root, 'tools/nanomaps/render.cjs'), file);
+  // На быстрых дисках запись сценария и отметка предыдущей сборки могут совпасть по времени.
+  const stamp = path.join(f.directory, 'data/nanomaps.stamp');
+  const past = new Date(Date.now() - 60000);
+  fs.utimesSync(stamp, past, past);
   // Используем настоящий PNG: фиктивные изображения обычных тестов зависимостей не подходят.
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=', 'base64');
   fs.writeFileSync(path.join(f.directory, image), png);

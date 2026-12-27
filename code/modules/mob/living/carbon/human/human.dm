@@ -50,6 +50,7 @@
 
 /mob/living/carbon/human/ComponentInitialize()
 	. = ..()
+	RegisterSignal(src, SIGNAL_TRAIT(TRAIT_GENELESS), PROC_REF(on_geneless_change))
 	if(!CONFIG_GET(flag/disable_human_mood))
 		AddComponent(/datum/component/mood)
 /*	AddComponent(/datum/component/combat_mode) / BLUEMOON REMOVAL - боевые индикаторы присваиваются всем мобам в другом файле */

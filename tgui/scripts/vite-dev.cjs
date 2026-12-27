@@ -10,7 +10,7 @@ const children = [];
 process.env.DEV_SERVER_IP = process.env.DEV_SERVER_IP || '127.0.0.1';
 
 const spawnWatcher = (configPath) => {
-  const args = [
+  spawnWatchedProcess([
     viteCliPath,
     'build',
     '--mode',
@@ -19,7 +19,10 @@ const spawnWatcher = (configPath) => {
     '--config',
     configPath,
     ...extraArgs,
-  ];
+  ]);
+};
+
+const spawnWatchedProcess = (args) => {
   const child = spawn(process.execPath, args, {
     cwd: workspaceRoot,
     stdio: 'inherit',
@@ -40,6 +43,12 @@ const spawnWatcher = (configPath) => {
 
 spawnWatcher('vite.tgui.config.cjs');
 spawnWatcher('vite.tgui-panel.config.cjs');
+spawnWatchedProcess([
+  path.join(__dirname, 'build-lazy.mjs'),
+  '--mode',
+  'development',
+  '--watch',
+]);
 
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.on(signal, () => {

@@ -8,12 +8,12 @@
 	var/previous_air_depth = SSair.map_loading_depth
 	var/previous_master_loading = Master.map_loading
 	TEST_ASSERT(!previous_master_loading, "Тест нельзя запускать посреди чужой загрузки")
-	var/caught = FALSE
+	var/caught_error_name
 	try
 		parsed.load(1, 1, run_loc_floor_bottom_left.z)
 	catch(var/exception/load_error)
-		caught = TRUE
-	TEST_ASSERT(caught, "Загрузчик потерял исходную ошибку")
+		caught_error_name = load_error.name
+	TEST_ASSERT_EQUAL(caught_error_name, "unit_test_load_exception", "Загрузчик потерял исходную ошибку")
 	TEST_ASSERT_EQUAL(Master.map_loading, previous_master_loading, "Ошибка оставила Master.map_loading включённым")
 	TEST_ASSERT_EQUAL(SSair.map_loading_depth, previous_air_depth, "Ошибка оставила неснятый уровень загрузки SSair")
 

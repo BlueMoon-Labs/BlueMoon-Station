@@ -672,7 +672,10 @@
 			return FALSE
 		needs_plating = TRUE
 	else if(istype(floor))
-		if(floor.type == new_floor_type && !floor.broken && !floor.burnt && floor.dir == lay_direction && floor.atom_colours?[FIXED_COLOUR_PRIORITY] == expected_color)
+		// BYOND приводит HEX-цвет турфа к нижнему регистру, initial() сохраняет исходный.
+		var/current_color = floor.atom_colours?[FIXED_COLOUR_PRIORITY]
+		var/same_color = current_color == expected_color || (istext(current_color) && istext(expected_color) && lowertext(current_color) == lowertext(expected_color))
+		if(floor.type == new_floor_type && !floor.broken && !floor.burnt && floor.dir == lay_direction && same_color)
 			if(selected_decal == "none")
 				return FALSE
 			var/list/existing_decals = list()

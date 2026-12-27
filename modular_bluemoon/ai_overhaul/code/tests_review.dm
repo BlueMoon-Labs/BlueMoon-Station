@@ -43,6 +43,10 @@
 /datum/unit_test/ai_review_startup_retry
 
 /datum/unit_test/ai_review_startup_retry/Run()
+	var/area/original_area = get_area(run_loc_floor_bottom_left)
+	var/area/ai_debug_lab/lab = new
+	lab.contents += run_loc_floor_bottom_left
+	run_loc_floor_bottom_left.change_area(original_area, lab)
 	var/obj/machinery/ai/data_core/ai_review_test/core = allocate(/obj/machinery/ai/data_core/ai_review_test)
 	core.set_machine_stat(NONE)
 	core.valid_ticks = 0
@@ -50,10 +54,15 @@
 	var/mob/living/silicon/ai/ai = allocate(/mob/living/silicon/ai, null, null, brain)
 	ai.forceMove(get_turf(core))
 	ai.initialize_decentralized_ai()
-	AI_REVIEW_ASSERT(!ai.decentralized && !ai.dashboard, "Неудачный первый перенос не должен оставлять ИИ частично инициализированным.")
+	var/failed_cleanly = !ai.decentralized && !ai.dashboard
 	core.valid_ticks = MAX_AI_DATA_CORE_TICKS
 	ai.process_decentralized_ai(1)
-	AI_REVIEW_ASSERT(ai.in_network_core() && ai.dashboard && ai.decentralized, "После восстановления ядра автоматическая повторная инициализация должна создать личную панель ИИ.")
+	var/recovered = ai.in_network_core() && ai.dashboard && ai.decentralized
+	original_area.contents += run_loc_floor_bottom_left
+	run_loc_floor_bottom_left.change_area(lab, original_area)
+	qdel(lab)
+	AI_REVIEW_ASSERT(failed_cleanly, "Неудачный первый перенос не должен оставлять ИИ частично инициализированным.")
+	AI_REVIEW_ASSERT(recovered, "После восстановления ядра автоматическая повторная инициализация должна создать личную панель ИИ.")
 
 /** Проверяет зарядку батареи киборга и невозможность разблокировки с перерезанным проводом. */
 /datum/unit_test/ai_review_borg_service
@@ -284,9 +293,12 @@
 	AI_REVIEW_ASSERT(broadcast.free_pad(first) && broadcast.free_pad(second), "Исправные свободные голопады должны принимать экстренное оповещение.")
 	second.secure = TRUE
 	AI_REVIEW_ASSERT(!broadcast.free_pad(second), "Защищённый голопад не должен перехватываться.")
-	first.masters = list(ai = null)
-	AI_REVIEW_ASSERT(!broadcast.free_pad(first), "Занятый голопад не должен перехватываться чужим оповещением.")
+	var/list/previous_masters = first.masters
+	first.masters = list(ai)
+	var/busy_pad_rejected = !broadcast.free_pad(first)
+	first.masters = previous_masters
 	qdel(broadcast)
+	AI_REVIEW_ASSERT(busy_pad_rejected, "Занятый голопад не должен перехватываться чужим оповещением.")
 
 /** Проверяет, что языки и HUD открываются исследованием, а не доступны ИИ сразу. */
 /datum/unit_test/ai_review_default_sensors

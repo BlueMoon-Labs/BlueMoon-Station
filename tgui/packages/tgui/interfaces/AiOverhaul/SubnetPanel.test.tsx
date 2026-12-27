@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+
 import { fireEvent, render, screen } from '@testing-library/react';
+
 import { SubnetPanel } from './SubnetPanel';
 
 describe('Резерв CPU подсети', () => {

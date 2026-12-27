@@ -131,6 +131,8 @@
 		if(!brainmob.stored_dna)
 			brainmob.stored_dna = new /datum/dna/stored(brainmob)
 		C.dna.copy_dna(brainmob.stored_dna)
+		if(HAS_TRAIT(L, TRAIT_GENELESS))
+			ADD_TRAIT(brainmob, TRAIT_GENELESS, ORGAN_TRAIT)
 		if(HAS_TRAIT(L, TRAIT_NOCLONE))
 			LAZYSET(brainmob.status_traits, TRAIT_NOCLONE, L.status_traits[TRAIT_NOCLONE])
 		// Sandstorm edit: DNC Order quirk
@@ -146,11 +148,14 @@
 
 /obj/item/organ/brain/attackby(obj/item/O, mob/user, params)
 	user.DelayNextAction(CLICK_CD_MELEE)
-	if(brainmob)
-		O.attack(brainmob, user) //Oh noooeeeee
-
 	if(istype(O, /obj/item/organ_storage)) //BUG_PROBABLE_CAUSE
 		return //Borg organ bags shouldn't be killing brains
+
+	if(check_for_repair(O, user))
+		return TRUE
+
+	if(brainmob)
+		O.attack(brainmob, user) //Oh noooeeeee
 
 	if((organ_flags & ORGAN_FAILING) && O.is_drainable() && O.reagents.has_reagent(/datum/reagent/medicine/neurine)) //Neurine fixes dead brains
 		. = TRUE //don't do attack animation.
@@ -282,6 +287,10 @@
 
 /obj/item/organ/brain/check_damage_thresholds(mob/M)
 	. = ..()
+	if(ishuman(owner) && prev_damage < BRAIN_DAMAGE_ASYNC_BLINKING && damage >= BRAIN_DAMAGE_ASYNC_BLINKING)
+		var/obj/item/organ/eyes/eyes = owner.getorganslot(ORGAN_SLOT_EYES)
+		if(eyes && !eyes.blink_enabled)
+			eyes.ensure_blinking(owner)
 	//if we're not more injured than before, return without gambling for a trauma
 	if(damage <= prev_damage)
 		if(damage < prev_damage && owner)
@@ -347,6 +356,9 @@
 	name = "slime nucleus"
 	desc = "A slimey membranous mass from a slimeperson."
 	icon_state = "brain-s"
+
+/obj/item/organ/brain/proc/check_for_repair(obj/item/item, mob/user)
+	return FALSE
 
 
 ////////////////////////////////////TRAUMAS////////////////////////////////////////

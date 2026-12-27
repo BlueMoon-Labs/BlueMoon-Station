@@ -882,14 +882,19 @@
 /datum/unit_test/economy_budget_cap/cargo_goal_pack
 	var/list/saved_orders
 	var/list/saved_history
+	var/saved_cargo_floor
 
 /datum/unit_test/economy_budget_cap/cargo_goal_pack/New()
 	. = ..()
+	// В текущем каталоге между штатным порогом и лимитом ОБР может не быть паков.
+	saved_cargo_floor = SSeconomy.settings.budget_cap_floor_cargo
+	SSeconomy.settings.budget_cap_floor_cargo = SSeconomy.settings.budget_cap_floor
 	saved_orders = SSshuttle.shoppinglist
 	saved_history = SSshuttle.orderhistory.Copy()
 	SSshuttle.shoppinglist = list()
 
 /datum/unit_test/economy_budget_cap/cargo_goal_pack/Destroy()
+	SSeconomy.settings.budget_cap_floor_cargo = saved_cargo_floor
 	for(var/datum/supply_order/order as anything in SSshuttle.shoppinglist | (SSshuttle.orderhistory - saved_history))
 		qdel(order)
 	SSshuttle.shoppinglist = saved_orders
@@ -905,12 +910,13 @@
 	var/threshold = cargo.budget_threshold()
 	var/datum/supply_pack/goal_pack
 	var/price = 0
+	var/goal_max = econ_cargo_goal_max()
 	for(var/pack_type in SSshuttle.supply_packs)
 		var/datum/supply_pack/pack = SSshuttle.supply_packs[pack_type]
 		if(!econ_cargo_budget_pack(pack) || pack.special || pack.goody || econ_pack_unavailable(pack) || ispath(pack.crate_type, /obj/structure/closet/secure_closet/cargo))
 			continue
 		var/pack_price = round(econ_pack_price(pack))
-		if(pack_price > threshold && pack_price <= 100000 && pack_price > price)
+		if(pack_price > threshold && pack_price <= goal_max && pack_price > price)
 			goal_pack = pack
 			price = pack_price
 	TEST_ASSERT_NOTNULL(goal_pack, "Нет пака снабжения дороже порога [threshold] кр.")
