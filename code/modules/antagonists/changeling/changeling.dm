@@ -73,13 +73,14 @@
 		changelingID = "[honorific] [rand(1,999)]"
 
 /datum/antagonist/changeling/proc/create_actions()
+	if(evolution_active)
+		return
 	cellular_emporium = new(src)
 	emporium_action = new(cellular_emporium)
 	emporium_action.Grant(owner.current)
 
 /datum/antagonist/changeling/on_gain()
 	generate_name()
-	create_actions()
 	reset_powers()
 	create_initial_profile()
 	if(give_objectives)
@@ -272,7 +273,7 @@
 		owner.current.hud_used?.lingchemdisplay?.invisibility = 0
 		var/chem_text = FORMAT_CHEM_CHARGES_TEXT(chem_charges)
 		if(evolution_active)
-			chem_text += MAPTEXT("<div align='center' valign='middle' style='position:relative; top:14px; left:6px'><font color='#66dd66'>L[evolution_level] [evolution_biomass]</font></div>")
+			chem_text += MAPTEXT("<div align='center' valign='middle' style='position:relative; top:14px; left:6px'><font color='#66dd66'>[evolution_biomass]</font></div>")
 		owner.current.hud_used?.lingchemdisplay?.maptext = chem_text
 
 
@@ -416,7 +417,7 @@
 		else
 			to_chat(owner.current, span_notice("В этом раунде вы сами выбираете способности. Откройте клеточный эмпориум и потратьте очки генома."))
 		if(ui_name)
-			to_chat(owner.current, span_notice("В обзоре роли на вкладке «Панель» можно выбрать до пяти способностей и заменить их в любой момент."))
+			to_chat(owner.current, span_notice("Новые способности сразу появляются на экране. Чтобы скрыть лишние кнопки или вернуть их, откройте обзор роли и выберите вкладку «Панель»."))
 	if(changeling_speak)
 		to_chat(owner.current, span_notice("Для связи с другими генокрадами начните сообщение с [MODE_TOKEN_CHANGELING]."))
 	if(length(objectives))

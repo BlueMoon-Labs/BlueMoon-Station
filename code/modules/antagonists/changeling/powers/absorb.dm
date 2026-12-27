@@ -29,8 +29,7 @@
 			to_chat(user, span_warning("Лимит заборов ДНК исчерпан. Использовано: [changeling.harvest_uses] из [changeling.evolution_harvest_limit]."))
 			return
 		if(!COOLDOWN_FINISHED(changeling, evolution_absorb_cd))
-			var/minutes_left = round(COOLDOWN_TIMELEFT(changeling, evolution_absorb_cd) / (1 MINUTES))
-			to_chat(user, span_warning("Поглощение пока недоступно. Осталось минут: [minutes_left]."))
+			to_chat(user, span_warning("Снова поглотить жертву можно через [DisplayTimeText(COOLDOWN_TIMELEFT(changeling, evolution_absorb_cd))]."))
 			return
 	return TRUE
 
@@ -135,10 +134,9 @@
 			changeling.absorbedcount += (target_ling.absorbedcount)
 			target_ling.stored_profiles.len = 1
 			target_ling.absorbedcount = 0
-			var/ling_biomass_bonus = 20 + round(target_ling.evolution_biomass * 1.5)
+			var/ling_biomass_bonus = 20 + target_ling.evolution_biomass
 			target_ling.evolution_biomass = 0
 			target_ling.evolution_stage = 0
-			target_ling.evolution_level = 1
 			target_ling.harvest_uses = 0
 			if(target_ling.evolution_active)
 				target_ling.refresh_evolution_component()
@@ -147,7 +145,7 @@
 
 
 	if(changeling.evolution_active)
-		COOLDOWN_START(changeling, evolution_absorb_cd, 10 MINUTES)
+		COOLDOWN_START(changeling, evolution_absorb_cd, 3.5 MINUTES)
 
 	changeling.chem_charges=min(changeling.chem_charges+10, changeling.chem_storage)
 

@@ -192,8 +192,7 @@
 				to_chat(user, span_warning("Лимит заборов ДНК исчерпан. Использовано: [changeling.harvest_uses] из [changeling.evolution_harvest_limit]."))
 				return
 			if(!COOLDOWN_FINISHED(changeling, evolution_extract_cd))
-				var/minutes_left = round(COOLDOWN_TIMELEFT(changeling, evolution_extract_cd) / (1 MINUTES))
-				to_chat(user, span_warning("Забор ДНК пока недоступен. Осталось минут: [minutes_left]."))
+				to_chat(user, span_warning("Жало снова будет готово через [DisplayTimeText(COOLDOWN_TIMELEFT(changeling, evolution_extract_cd))]."))
 				return
 		return TRUE
 
@@ -204,7 +203,7 @@
 		changeling.add_new_profile(target)
 		changeling.register_evolution_harvest(5)
 	if(changeling.evolution_active)
-		COOLDOWN_START(changeling, evolution_extract_cd, 5 MINUTES)
+		COOLDOWN_START(changeling, evolution_extract_cd, 105 SECONDS)
 	return TRUE
 
 /datum/action/changeling/sting/mute

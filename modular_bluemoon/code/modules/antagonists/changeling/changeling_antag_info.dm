@@ -1,22 +1,7 @@
-#define CHANGELING_PANEL_LIMIT 5
-
 /datum/antagonist/changeling
 	ui_name = "AntagInfoChangeling"
-	// Храним типы, чтобы выбор переживал смену тела и повторную выдачу способностей.
-	var/list/human_panel = list(
-		/datum/action/changeling/absorbDNA,
-		/datum/action/changeling/sting/extract_dna,
-		/datum/action/changeling/fakedeath,
-		/datum/action/changeling/regenerate,
-		/datum/action/changeling/transform,
-	)
-	var/list/hunter_panel = list(
-		/datum/action/cooldown/changeling_hunter/scent,
-		/datum/action/cooldown/changeling_hunter/echo,
-		/datum/action/cooldown/changeling_hunter/pounce,
-		/datum/action/cooldown/changeling_hunter/slam,
-		/datum/action/cooldown/changeling_hunter/spit/toxic,
-	)
+	// У обликов разные типы действий. Скрываем только те, которые убрали вручную.
+	var/list/hidden_panel_powers = list()
 
 /datum/antagonist/changeling/training
 	ui_name = null
@@ -26,13 +11,13 @@
 
 /datum/action/changeling/ShowTo(mob/viewer)
 	var/datum/antagonist/changeling/ling = viewer.mind?.has_antag_datum(/datum/antagonist/changeling)
-	if(ling?.ui_name && viewer == owner && !istype(src, /datum/action/changeling/humanform) && !(type in ling.human_panel))
+	if(ling?.ui_name && viewer == owner && (type in ling.hidden_panel_powers))
 		return
 	return ..()
 
 /datum/action/cooldown/changeling_hunter/ShowTo(mob/viewer)
 	var/datum/antagonist/changeling/ling = viewer.mind?.has_antag_datum(/datum/antagonist/changeling)
-	if(ling?.ui_name && viewer == owner && !(type in ling.hunter_panel))
+	if(ling?.ui_name && viewer == owner && (type in ling.hidden_panel_powers))
 		return
 	return ..()
 
@@ -48,11 +33,10 @@
 	if(!host.hud_used || !ui_name)
 		return
 	var/list/available = panel_actions(host)
-	var/list/panel = istype(host, /mob/living/simple_animal/hostile/changeling_hunter) ? hunter_panel : human_panel
 	for(var/path in available)
 		var/datum/action/power = available[path]
 		var/atom/movable/screen/movable/action_button/button = power.viewers[host.hud_used]
-		if(path in panel)
+		if(!(path in hidden_panel_powers))
 			if(!button)
 				power.ShowTo(host)
 			continue
@@ -73,21 +57,14 @@
 	if(!ui_name || QDELETED(host) || host != usr || host != owner?.current || host.mind != owner || !host.hud_used || !istext(params["id"]) || length(params["id"]) > 64)
 		return FALSE
 	var/list/available = panel_actions(host)
-	var/list/panel = istype(host, /mob/living/simple_animal/hostile/changeling_hunter) ? hunter_panel : human_panel
 	for(var/path in available)
 		var/datum/action/power = available[path]
 		if(REF(power) != params["id"])
 			continue
-		if(path in panel)
-			panel -= path
+		if(path in hidden_panel_powers)
+			hidden_panel_powers -= path
 		else
-			// После смены набора способностей старые типы не должны занимать места.
-			for(var/old_path in panel.Copy())
-				if(!(old_path in available))
-					panel -= old_path
-			if(length(panel) >= CHANGELING_PANEL_LIMIT)
-				return FALSE
-			panel += path
+			hidden_panel_powers += path
 		refresh_panel(host)
 		return TRUE
 	return FALSE
@@ -113,12 +90,10 @@
 	var/is_hunter = istype(user, /mob/living/simple_animal/hostile/changeling_hunter)
 	if(user == owner?.current && user.mind == owner)
 		var/list/available = panel_actions(user)
-		var/list/panel = is_hunter ? hunter_panel : human_panel
 		for(var/path in available)
 			var/datum/action/power = available[path]
-			buttons += list(list("id" = REF(power), "name" = power.name, "selected" = (path in panel)))
+			buttons += list(list("id" = REF(power), "name" = power.name, "selected" = !(path in hidden_panel_powers)))
 	data["panel_buttons"] = buttons
-	data["panel_limit"] = CHANGELING_PANEL_LIMIT
 	data["hunter_form"] = is_hunter
 	data["changeling_id"] = changelingID
 	data["objectives"] = get_objectives()
@@ -130,15 +105,11 @@
 	data["biomass"] = evolution_biomass
 	data["stage_index"] = evolution_stage + 1
 	data["stage_name"] = evolution_active ? get_evolution_stage_name() : null
-	data["next_biomass"] = evolution_active ? get_next_evolution_biomass() : null
-	data["evolution_level"] = evolution_level
-	data["harvest_multiplier"] = evolution_level_multipliers[evolution_level]
 	data["harvest_uses"] = harvest_uses
 	data["harvest_limit"] = evolution_harvest_limit
 	data["chem_charges"] = round(chem_charges)
 	data["chem_storage"] = chem_storage
 	data["genome"] = geneticpoints
-	data["genome_max"] = maxgeneticpoints
 	data["dna_count"] = absorbedcount
 	if(loudfactor > LINGBLOOD_EXPLOSION_THRESHOLD)
 		data["blood_state"] = "взрывоопасная при нагреве"
@@ -163,7 +134,6 @@
 			"name" = stage_data["name"],
 			"biomass" = stage_data["biomass"],
 			"chem_storage" = stage_data["chem_storage"],
-			"genome" = stage_data["genome"],
 			"resistance" = stage_data["resistance"],
 			"rip_chance" = stage_data["rip_chance"],
 			"regen" = stage_data["regen"],
@@ -173,5 +143,3 @@
 		))
 	data["stages"] = stages
 	return data
-
-#undef CHANGELING_PANEL_LIMIT

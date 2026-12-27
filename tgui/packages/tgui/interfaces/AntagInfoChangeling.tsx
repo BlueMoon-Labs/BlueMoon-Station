@@ -45,7 +45,6 @@ type Stage = {
   name: string;
   biomass: number;
   chem_storage: number;
-  genome: number;
   resistance: number;
   rip_chance: number;
   regen: number;
@@ -56,7 +55,6 @@ type Stage = {
 
 type Info = {
   panel_buttons: { id: string; name: string; selected: boolean }[];
-  panel_limit: number;
   hunter_form: boolean;
   changeling_id: string;
   objectives: Objective[];
@@ -65,15 +63,11 @@ type Info = {
   biomass: number;
   stage_index: number;
   stage_name?: string | null;
-  next_biomass?: number | null;
-  evolution_level: number;
-  harvest_multiplier: number;
   harvest_uses: number;
   harvest_limit: number;
   chem_charges: number;
   chem_storage: number;
   genome: number;
-  genome_max: number;
   dna_count: number;
   blood_state: string;
   stages: Stage[];
@@ -83,17 +77,17 @@ const faq = [
   {
     question: 'Как получать биомассу?',
     answer:
-      'Новая ДНК даёт 20 биомассы при поглощении или 5 при уколе. С каждым уровнем награда удваивается. За уже известную ДНК биомассу не начисляют.',
+      'За новую ДНК вы получаете 20 биомассы при поглощении или 5 при уколе. Повторный сбор той же ДНК биомассы не даёт.',
   },
   {
     question: 'Как часто можно собирать ДНК?',
     answer:
-      'После поглощения нужно подождать 10 минут, после укола всего 5. Они восстанавливаются независимо. Всего можно собрать 10 новых образцов ДНК.',
+      'Поглощение восстанавливается за 3 минуты 30 секунд, а жало за 1 минуту 45 секунд. Пока жало восстанавливается, можно поглотить другую жертву, и наоборот. Всего можно собрать 10 новых образцов ДНК.',
   },
   {
     question: 'Пример быстрого старта',
     answer:
-      'Поглотите двух разных людей. Первый принесёт 20 биомассы, второй ещё 40. Этого хватит для стадии «Охотник». Чтобы превратиться, добавьте Hunter Form на вкладке «Панель».',
+      'Наберите 40 биомассы. Для этого хватит двух полных поглощений людей с новой для вас ДНК. На экране появится кнопка Hunter Form. Если вы её скрыли, верните её на вкладке «Панель».',
   },
   {
     question: 'Что дает сопротивление стадии?',
@@ -123,7 +117,7 @@ const faq = [
   {
     question: 'Что будет если меня поглотит другой генокрад?',
     answer:
-      'Вы потеряете стадию и биомассу. Помимо награды за новую ДНК, поглотитель получит ещё 20 биомассы и полторы величины вашего запаса.',
+      'Вы потеряете стадию и биомассу. Помимо награды за новую ДНК, поглотитель получит весь ваш запас биомассы и ещё 20 единиц.',
   },
   {
     question: 'Пример пути до Апекса',
@@ -165,20 +159,14 @@ const EvolutionSection = (props) => {
     chem_storage,
     dna_count,
     evolution_active,
-    evolution_level,
-    genome,
     harvest_limit,
     harvest_uses,
-    genome_max,
-    next_biomass,
     stage_index,
     stage_name,
     stages,
   } = data;
-  const progress =
-    evolution_active && next_biomass
-      ? Math.min(1, Math.max(0, biomass / next_biomass))
-      : 1;
+  const nextStage = stages[stage_index];
+  const progress = nextStage ? Math.min(1, biomass / nextStage.biomass) : 1;
   const currentStage = stages?.[(stage_index || 1) - 1];
   return (
     <Section fill title="Эволюция" scrollable>
@@ -202,9 +190,9 @@ const EvolutionSection = (props) => {
           </Stack.Item>
           <Stack.Item>
             <ProgressBar value={progress} color="purple">
-              {next_biomass !== null && next_biomass !== undefined
-                ? `Биомасса ${biomass} из ${next_biomass} до уровня ${(evolution_level || 1) + 1}`
-                : 'Максимальный уровень'}
+              {nextStage
+                ? `До стадии «${nextStage.name}»: ${biomass} из ${nextStage.biomass} биомассы`
+                : `Апекс · ${biomass} биомассы`}
             </ProgressBar>
           </Stack.Item>
           <Stack.Item>
@@ -216,21 +204,9 @@ const EvolutionSection = (props) => {
                 </Box>
               </Stack.Item>
               <Stack.Item>
-                Геном:
-                <Box bold color="#DD66DD">
-                  {genome} из {genome_max}
-                </Box>
-              </Stack.Item>
-              <Stack.Item>
                 Собранная ДНК:
                 <Box bold color="#DD66DD">
                   {dna_count}
-                </Box>
-              </Stack.Item>
-              <Stack.Item>
-                Уровень эволюции:
-                <Box bold color="#DD66DD">
-                  {evolution_level || 1} из 10
                 </Box>
               </Stack.Item>
               <Stack.Item>
@@ -320,18 +296,18 @@ const IntroductionSection = () => {
                   Выберите цель с новой ДНК. Осталось заборов: {remaining}.
                 </Box>
                 <Box>
-                  Жало: +{5 * data.harvest_multiplier} биомассы · раз в 5 минут.
+                  Жало: +5 биомассы · раз в 1 мин 45 с.
                 </Box>
                 <Box>
-                  Поглощение: +{20 * data.harvest_multiplier} · раз в 10 минут.
+                  Поглощение: +20 биомассы · раз в 3 мин 30 с.
                 </Box>
               </>
             ) : (
               <Box color="warning">Лимит заборов ДНК исчерпан.</Box>
             )}
             <Box mt={0.5}>
-              Каждый уровень удваивает награду. Новая стадия открывает
-              способности автоматически, но о переходе узнает вся станция.
+              Новая стадия открывает способности автоматически, но о переходе
+              узнает вся станция.
             </Box>
           </Stack.Item>
         ) : (
@@ -340,7 +316,7 @@ const IntroductionSection = () => {
               Клеточный эмпориум · очки генома: {data.genome}
             </Box>
             Выберите способности под свои задачи. В этом раунде сбор ДНК
-            даёт новые облики, но не повышает уровень.
+            даёт новые облики, но не приносит биомассы.
           </Stack.Item>
         )}
         <Stack.Item color="label">
@@ -390,8 +366,6 @@ const PerksTab = (props) => {
                     Химикаты до {stage.chem_storage}
                     {!!stage.resistance &&
                       `. Сопротивление урону и стану ${stage.resistance} процентов`}
-                    {!!stage.genome &&
-                      `. Плюс ${stage.genome} очка генома`}
                     {!!stage.rip_chance &&
                       `. Отрывание бьющей руки ${stage.rip_chance} процентов`}
                     {!!stage.regen && '. Усиленная регенерация'}
@@ -462,20 +436,16 @@ const PerksTab = (props) => {
 
 const PanelTab = () => {
   const { act, data } = useBackend<Info>();
-  const { panel_buttons, panel_limit, hunter_form } = data;
-  const count = panel_buttons.filter((power) => power.selected).length;
-  const full = count >= panel_limit;
+  const { panel_buttons, hunter_form } = data;
   return (
     <Section
       fill
       scrollable
-      title={hunter_form ? 'Панель охотника' : 'Панель генокрада'}
-      buttons={<Box bold>{`${count} из ${panel_limit}`}</Box>}>
+      title={hunter_form ? 'Панель охотника' : 'Панель генокрада'}>
       <Box mb={1}>
-        {full
-          ? 'Чтобы заменить способность, уберите одну с панели и добавьте другую.'
-          : 'Выберите способности, которые хотите видеть на экране.'}{' '}
-        Для каждого облика выбор сохраняется отдельно до конца раунда.
+        Новые кнопки появляются на экране сами. Нажмите «Убрать», чтобы скрыть
+        кнопку, или «Добавить», чтобы вернуть её. Для каждого облика выбор
+        сохраняется отдельно.
       </Box>
       {panel_buttons.length === 0 && 'В этом облике нет доступных способностей.'}
       {panel_buttons.map((power) => (
@@ -493,7 +463,6 @@ const PanelTab = () => {
             <Button
               fluid
               color={power.selected ? 'transparent' : undefined}
-              disabled={full && !power.selected}
               icon={power.selected ? 'minus' : 'plus'}
               onClick={() => act('toggle_panel_power', { id: power.id })}>
               {power.selected ? 'Убрать' : 'Добавить'}

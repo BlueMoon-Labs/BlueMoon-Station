@@ -2,21 +2,16 @@
 	var/evolution_biomass = 0
 	var/evolution_stage = 0
 	var/evolution_active = FALSE
-	var/evolution_level = 1
 	var/harvest_uses = 0
 	COOLDOWN_DECLARE(evolution_absorb_cd)
 	COOLDOWN_DECLARE(evolution_extract_cd)
 	var/static/evolution_harvest_limit = 10
 	// При поглощении только новой ДНК стадии открываются на 2-й, 4-й и 7-й жертве.
-	var/static/list/evolution_level_thresholds = list(0, 20, 60, 140, 220, 300, 900, 1500, 2400, 3600)
-	var/static/list/evolution_level_multipliers = list(1, 2, 4, 8, 16, 32, 64, 128, 256, 512)
-	var/static/list/evolution_stage_by_level = list(0, 0, 1, 1, 1, 2, 2, 2, 2, 3)
 	var/static/list/changeling_evolution_stages = list(
 		list(
 			"name" = "Личинка",
 			"biomass" = 0,
 			"chem_storage" = 50,
-			"genome" = 0,
 			"resistance" = 0,
 			"rip_chance" = 0,
 			"regen" = 0,
@@ -31,9 +26,8 @@
 		),
 		list(
 			"name" = "Охотник",
-			"biomass" = 60,
+			"biomass" = 40,
 			"chem_storage" = 75,
-			"genome" = 3,
 			"resistance" = 25,
 			"rip_chance" = 0,
 			"regen" = 0,
@@ -52,9 +46,8 @@
 		),
 		list(
 			"name" = "Хищник",
-			"biomass" = 300,
+			"biomass" = 80,
 			"chem_storage" = 100,
-			"genome" = 3,
 			"resistance" = 50,
 			"rip_chance" = 45,
 			"regen" = 3,
@@ -72,9 +65,8 @@
 		),
 		list(
 			"name" = "Апекс",
-			"biomass" = 3600,
+			"biomass" = 140,
 			"chem_storage" = 125,
-			"genome" = 3,
 			"resistance" = 85,
 			"rip_chance" = 100,
 			"regen" = 3,
@@ -112,16 +104,11 @@
 	var/list/stage_data = get_evolution_stage_data(evolution_stage + 1)
 	return stage_data["name"]
 
-/datum/antagonist/changeling/proc/get_next_evolution_biomass()
-	if(evolution_level >= evolution_level_thresholds.len)
-		return null
-	return evolution_level_thresholds[evolution_level + 1]
-
 /datum/antagonist/changeling/proc/register_evolution_harvest(base_amount)
 	if(!evolution_active)
 		return
 	harvest_uses++
-	add_evolution_biomass(base_amount * evolution_level_multipliers[evolution_level])
+	add_evolution_biomass(base_amount)
 
 /datum/antagonist/changeling/proc/evolution_power_stage(power_type)
 	for(var/stage_index in 1 to changeling_evolution_stages.len)
@@ -170,8 +157,6 @@
 	var/list/stage_data = get_evolution_stage_data(new_stage + 1)
 	chem_storage = stage_data["chem_storage"]
 	chem_charges = min(chem_charges, chem_storage)
-	geneticpoints += stage_data["genome"]
-	maxgeneticpoints += stage_data["genome"]
 	grant_evolution_powers(new_stage, TRUE)
 	refresh_evolution_component()
 	var/mob/living/user = owner?.current
@@ -197,30 +182,21 @@
 /datum/antagonist/changeling/proc/sync_evolution_progress()
 	if(!evolution_active)
 		return
-	while(evolution_level < evolution_level_thresholds.len)
-		var/next_threshold = evolution_level_thresholds[evolution_level + 1]
-		if(evolution_biomass < next_threshold)
+	// Стадии считаются с нуля, а список начинается с единицы.
+	while(evolution_stage + 1 < length(changeling_evolution_stages))
+		var/list/next_stage = changeling_evolution_stages[evolution_stage + 2]
+		if(evolution_biomass < next_stage["biomass"])
 			break
-		evolution_level++
-		var/new_stage = evolution_stage_by_level[evolution_level]
-		if(new_stage > evolution_stage)
-			apply_evolution_stage(new_stage)
-		else
-			var/mob/living/user = owner?.current
-			if(user)
-				to_chat(user, span_boldnotice("Уровень эволюции повышен до [evolution_level]."))
+		apply_evolution_stage(evolution_stage + 1)
 	var/mob/living/user = owner?.current
 	if(user)
-		to_chat(user, span_notice("Биомасса: [evolution_biomass]. Уровень: [evolution_level]. Стадия: [get_evolution_stage_name()]."))
+		to_chat(user, span_notice("Биомасса: [evolution_biomass]. Стадия: [get_evolution_stage_name()]."))
 	SStgui.update_uis(src)
-	if(cellular_emporium)
-		SStgui.update_uis(cellular_emporium)
 
 /datum/antagonist/changeling/proc/initialize_evolution(enabled)
 	evolution_active = enabled
 	evolution_stage = initial(evolution_stage)
 	evolution_biomass = initial(evolution_biomass)
-	evolution_level = initial(evolution_level)
 	if(evolution_active)
 		var/list/stage_data = get_evolution_stage_data(1)
 		chem_storage = stage_data["chem_storage"]
@@ -243,7 +219,7 @@
 
 /datum/antagonist/changeling/power_refusal(datum/action/changeling/ability)
 	if(evolution_active)
-		return "В этой форме способности выдаются эволюцией по стадиям, эмпориум недоступен."
+		return "Новые способности открываются сами при переходе на следующую стадию эволюции."
 	return null
 
 /datum/antagonist/changeling/apply_innate_effects()
