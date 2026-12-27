@@ -9,6 +9,9 @@
 
 /client/New()
 	. = ..()
+	var/datum/mentor_ticket/ticket = GLOB.mentor_tickets?.CKey2Ticket(ckey)
+	if(ticket)
+		ticket.initiator = src
 	mentor_datum_set()
 
 /proc/mentor_href_action(list/href_list, datum/mentors/mentor)
@@ -40,24 +43,26 @@
 
 	if(action == "mentor_unfollow")
 		var/mob/living/M = locate(href_list["mentor_unfollow"])
-		if(M && mentor_datum.following == M)
+		if(M && mentor_datum?.following == M)
 			mentor_unfollow()
 		return TRUE
 
 /client/proc/mentor_datum_set(admin) //BLUEMOON EDIT: PLAYER RANKS
+	if(!ckey || !check_rights_for(src, R_ADMIN))
+		return
+	GLOB.mentors -= src
 	mentor_datum = GLOB.mentor_datums[ckey]
-	if(!mentor_datum && is_admin(src)) // admin with no mentor datum? let's fix that //BLUEMOON EDIT: PLAYER RANKS
+	if(!mentor_datum)
 		mentor_datum = new /datum/mentors(ckey)
-
-	if(mentor_datum)
-		if(!check_rights_for(src, R_ADMIN,0) && !admin)
-			GLOB.mentors |= src // don't add admins to this list too.
-		mentor_datum.owner = src
-		add_mentor_verbs()
-		mentor_memo_output("Show")
-		// Дементор логин
-		if(prefs?.mentor_toggles & DEMENTOR_ON_LOGIN)
-			auto_dementor_on_login()
+	mentor_datum.owner = src
+	if(SSplayer_ranks.mentor_controller?.blocked[ckey])
+		dementored = TRUE
+		remove_mentor_verbs()
+		return
+	add_mentor_verbs()
+	mentor_memo_output("Show")
+	if(prefs?.mentor_toggles & DEMENTOR_ON_LOGIN)
+		auto_dementor_on_login()
 
 /client/proc/auto_dementor_on_login()
 	dementored = TRUE
@@ -67,6 +72,9 @@
 	GLOB.mentors -= src
 	add_verb(src, /client/proc/cmd_mentor_rementor)
 
-/client/proc/is_mentor() // admins are mentors too.
-	if(mentor_datum || check_rights_for(src, R_ADMIN)) //BLUEMOON EDIT: PLAYER RANKS
-		return TRUE
+/client/proc/is_mentor()
+	return mentor_datum && check_rights_for(src, R_ADMIN)
+
+// Добровольцы получают только очередь вопросов, без служебного датума и его прав.
+/client/proc/can_answer_mentor_tickets()
+	return ckey && !dementored && SSplayer_ranks.mentor_controller && !SSplayer_ranks.mentor_controller.blocked[ckey] && (is_mentor() || (src in GLOB.mentors))

@@ -36,6 +36,18 @@
 	.["has_mentor_ticket"] = !isnull(MT)
 	if(MT)
 		.["mentor_ticket"] = serialize_mentor_ticket(MT, user)
+		.["can_finish_mentor_ticket"] = !!MT.last_responder
+	var/datum/player_rank_controller/mentor/controller = SSplayer_ranks.mentor_controller
+	if(!controller || !user.ckey)
+		return
+	.["mentor_rating"] = controller.rating_text(user.ckey)
+	.["mentor_blocked"] = !!controller.blocked[user.ckey]
+	.["mentoring"] = !!user.client?.can_answer_mentor_tickets()
+	var/list/pending = list()
+	for(var/datum/mentor_ticket/ticket as anything in GLOB.mentor_tickets.pending_ratings[user.ckey])
+		if(GLOB.mentor_tickets.can_rate(ticket, user.ckey))
+			pending += list(list("id" = ticket.id, "question" = ticket.name))
+	.["pending_ratings"] = pending
 
 /datum/player_ticket_panel/proc/serialize_ticket(datum/admin_help/AH, mob/user)
 	. = list()
@@ -132,7 +144,7 @@
 			else
 				MT.typing_mentors -= typing_ckey
 	.["typing_admins"] = typing
-	.["interactions"] = anonymize_interactions(MT._interactions)
+	.["interactions"] = MT._interactions.Copy()
 
 /datum/player_ticket_panel/proc/can_send_ticket_message(mob/user, mentor_ticket)
 	var/client/sender = user?.client
@@ -156,6 +168,25 @@
 		return
 
 	switch(action)
+		if("start_mentoring")
+			if(SSplayer_ranks.mentor_controller && !usr.client.can_answer_mentor_tickets())
+				usr.client.cmd_mentor_rementor()
+			return TRUE
+		if("stop_mentoring")
+			usr.client.cmd_mentor_dementor()
+			return TRUE
+		if("mentor_queue")
+			usr.client.open_mentor_ticket_panel()
+			return TRUE
+		if("finish_mentor_ticket")
+			var/datum/mentor_ticket/ticket = GLOB.mentor_tickets.CKey2Ticket(usr.ckey)
+			if(ticket?.last_responder && ticket.id == params["id"])
+				ticket.Resolve()
+			return TRUE
+		if("rate_mentor")
+			if(isnum(params["id"]))
+				GLOB.mentor_tickets.rate(GLOB.mentor_tickets.TicketByID(params["id"]), usr.client, params["score"])
+			return TRUE
 		if("create_ticket")
 			var/message = params["message"]
 			var/type = params["type"]
@@ -170,7 +201,7 @@
 				if(GLOB.mentor_tickets?.CKey2Ticket(usr.client.ckey))
 					to_chat(usr, "<span class='warning'>У вас уже есть открытый ментор-тикет.</span>")
 					return TRUE
-				new /datum/mentor_ticket(message, usr.client, FALSE)
+				new /datum/mentor_ticket(message, usr.client)
 			else
 				if(GLOB.ahelp_tickets.CKey2ActiveTicket(usr.client.ckey))
 					to_chat(usr, "<span class='warning'>У вас уже есть открытый тикет.</span>")

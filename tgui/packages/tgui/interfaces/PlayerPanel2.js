@@ -1530,30 +1530,21 @@ const OtherActions = (props) => {
           disabled={!mob_type.includes("/mob/living")}
           onClick={(e) => act("languages")}
         />
-        <Flex>
-          <Button
-            width="100%"
-            minHeight="2.5rem"
-            content="Дать права ментора"
-            icon="graduation-cap"
-            color="green"
-            p=".5rem"
-            textAlign="center"
-            disabled={!client_ckey}
-            onClick={(e) => act('makementor')}
-          />
-          <Button
-            width="100%"
-            minHeight="2.5rem"
-            content="Убрать права ментора"
-            icon="user-minus"
-            color="red"
-            p=".5rem"
-            textAlign="center"
-            disabled={!client_ckey}
-            onClick={(e) => act('removementor')}
-          />
-        </Flex>
+        {!!data.mentor_rating && (
+          <Box>
+            Рейтинг ментора: {data.mentor_rating}
+            <Button.Confirm
+              fluid
+              mt={1}
+              icon="graduation-cap"
+              color={data.mentor_blocked ? 'green' : 'red'}
+              confirmContent="Подтвердить"
+              onClick={() => act(data.mentor_blocked ? 'makementor' : 'removementor')}
+            >
+              {data.mentor_blocked ? 'Разрешить менторство' : 'Запретить менторство'}
+            </Button.Confirm>
+          </Box>
+        )}
       </Section>
     </Section>
   );

@@ -32,11 +32,6 @@
 		return
 	var/client/action_client = owner
 
-	if(href_list["makementor"])
-		makeMentor(href_list["makementor"])
-	else if(href_list["removementor"])
-		removeMentor(href_list["removementor"])
-
 	if(href_list["ahelp"])
 		if(!check_rights(R_ADMIN, TRUE))
 			return
@@ -3220,47 +3215,3 @@
 	var/datum/browser/popup = new(usr, "f_secret", "Force Secret Mode")
 	popup.set_content(dat)
 	popup.open(FALSE)
-
-/datum/admins/proc/makeMentor(ckey)
-	if(!usr.client)
-		return
-	if (!check_rights(0))
-		return
-	ckey = ckey(ckey)
-	if(!ckey)
-		return
-	var/client/C = GLOB.directory[ckey]
-	if(C)
-		if(check_rights_for(C, R_ADMIN,0))
-			to_chat(usr, span_danger("Выбранный клиент является администратором. Нельзя назначить его ментором."))
-			return
-	if(GLOB.mentor_datums[ckey])
-		to_chat(usr, span_danger("[ckey] уже является ментором."))
-		return
-	if(!SSplayer_ranks.add_player_to_group(usr.client, ckey, "mentor"))
-		return
-	message_admins("[key_name_admin(usr)] выдал [ckey] права ментора.")
-	log_admin_private("[key_name(usr)] выдал [ckey] права ментора.")
-	to_chat(usr, span_adminnotice("Права ментора выданы."))
-
-/datum/admins/proc/removeMentor(ckey)
-	if(!usr.client)
-		return
-	if (!check_rights(0))
-		return
-	ckey = ckey(ckey)
-	if(!ckey)
-		return
-	var/client/C = GLOB.directory[ckey]
-	if(C)
-		if(check_rights_for(C, R_ADMIN,0))
-			to_chat(usr, span_danger("Выбранный клиент является администратором, а не ментором. Нельзя снять с него права ментора."))
-			return
-	if(!GLOB.mentor_datums[ckey])
-		to_chat(usr, span_danger("[ckey] не является ментором."))
-		return
-	if(!SSplayer_ranks.remove_player_from_group(usr.client, ckey, "mentor"))
-		return
-	message_admins("[key_name_admin(usr)] снял с [ckey] права ментора.")
-	log_admin_private("[key_name(usr)] снял с [ckey] права ментора.")
-	to_chat(usr, span_adminnotice("Права ментора сняты."))

@@ -68,6 +68,52 @@ export const PlayerTicketPanel = (props) => {
               </Tabs.Tab>
             </Tabs>
           </Stack.Item>
+          {tab === 2 && !!data.mentor_rating && (
+            <Stack.Item>
+              <Section>
+                <Box mb={1}>Ваш рейтинг ментора: {data.mentor_rating}</Box>
+                {data.mentor_blocked ? (
+                  <Box color="bad">Администрация запретила вам принимать обращения.</Box>
+                ) : data.mentoring ? (
+                  <>
+                    <Button icon="inbox" onClick={() => act('mentor_queue')}>
+                      Очередь вопросов
+                    </Button>
+                    <Button onClick={() => act('stop_mentoring')}>
+                      Завершить дежурство
+                    </Button>
+                  </>
+                ) : (
+                  <Button icon="graduation-cap" onClick={() => act('start_mentoring')}>
+                    Стать ментором до выхода
+                  </Button>
+                )}
+                {!!data.can_finish_mentor_ticket && (
+                  <Button onClick={() => act('finish_mentor_ticket', { id: mentor_ticket.id })}>
+                    Завершить обращение
+                  </Button>
+                )}
+              </Section>
+              {!!data.pending_ratings?.length && (
+                <Section title="Оцените последний ответ" scrollable height="7rem">
+                  {data.pending_ratings.map(({ id, question }) => (
+                    <Box key={id}>
+                      {[1, 2, 3, 4, 5].map((score) => (
+                        <Button
+                          key={score}
+                          icon="star"
+                          onClick={() => act('rate_mentor', { id, score })}
+                        >
+                          {score}
+                        </Button>
+                      ))}
+                      #{id} · {question}
+                    </Box>
+                  ))}
+                </Section>
+              )}
+            </Stack.Item>
+          )}
           <Stack.Item grow>
             {tab === 1 ? (
               has_ticket ? (
@@ -113,7 +159,7 @@ const NewTicketPanel = (props) => {
           <Box fontSize="13px" color="#cbd5e1" mb={2}>
             {isAdmin
               ? 'Опишите вашу проблему подробно. Укажите имена причастных игроков.'
-              : 'Опишите ваш вопрос подробно. Менторы помогут с игровыми механиками.'}
+              : 'Опишите ваш вопрос подробно. Его увидят игроки-добровольцы. Не указывайте личные данные и секреты раунда. Для жалоб используйте вкладку «Администрация».'}
           </Box>
           <Input
             fluid

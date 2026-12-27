@@ -201,9 +201,9 @@ export const MESSAGE_TYPES = [
   // Mentor
   {
     type: MESSAGE_TYPE_MENTORSAY,
-    name: 'Mentor Say',
-    description: 'Msay и mentorhelp (тикеты)',
-    selector: '.mentorsay, .mentorsay_admin, .mentornotice',
+    name: 'Помощь менторов',
+    description: 'Обращения к менторам и ответы',
+    selector: '.mentornotice',
     mentor: true,
   },
 ];

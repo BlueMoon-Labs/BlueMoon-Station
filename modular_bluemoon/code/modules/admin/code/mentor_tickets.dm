@@ -4,17 +4,53 @@ GLOBAL_DATUM_INIT(mentor_tickets, /datum/mentor_ticket_manager, new)
 	var/list/active_tickets = list()
 	var/list/closed_tickets = list()
 	var/list/resolved_tickets = list()
+	var/list/rated_pairs = list()
+	var/list/pending_ratings = list()
 
 /datum/mentor_ticket_manager/Destroy()
+	pending_ratings.Cut()
 	QDEL_LIST(active_tickets)
 	QDEL_LIST(closed_tickets)
 	QDEL_LIST(resolved_tickets)
 	return ..()
 
 /datum/mentor_ticket_manager/proc/ClientLogout(client/C)
+	release_handler(C.ckey)
 	for(var/datum/mentor_ticket/owned_ticket as anything in TicketsByCKey(C.ckey))
 		if(owned_ticket.initiator == C)
 			owned_ticket.initiator = null
+
+/datum/mentor_ticket_manager/proc/release_handler(player_key)
+	if(!player_key)
+		return
+	for(var/datum/mentor_ticket/ticket as anything in active_tickets)
+		ticket.typing_mentors -= player_key
+		if(ticket.handler == player_key)
+			ticket.handler = null
+			ticket.AddInteraction("<u>Обращение вернулось в очередь.</u>")
+
+/datum/mentor_ticket_manager/proc/can_rate(datum/mentor_ticket/ticket, player_key)
+	if(!ticket || ticket.state == MENTOR_TICKET_ACTIVE || ticket.initiator_ckey != player_key || !ticket.last_responder || ticket.last_responder == player_key || ticket.rated)
+		return FALSE
+	return !rated_pairs["[player_key]:[ticket.last_responder]"]
+
+/datum/mentor_ticket_manager/proc/rate(datum/mentor_ticket/ticket, client/author, score)
+	if(!author || !isnum(score) || score != round(score) || score < 1 || score > MENTOR_MAX_SCORE)
+		return
+	if(!can_rate(ticket, author.ckey) || !SSplayer_ranks.mentor_controller || IsAdminAdvancedProcCall())
+		return
+	var/player_key = ticket.last_responder
+	ticket.rated = TRUE
+	rated_pairs["[author.ckey]:[player_key]"] = TRUE
+	var/list/pending = pending_ratings[author.ckey]
+	for(var/datum/mentor_ticket/other as anything in pending)
+		if(other.last_responder == player_key)
+			pending -= other
+	var/datum/player_rank_controller/mentor/controller = SSplayer_ranks.mentor_controller
+	controller.totals[player_key] += score
+	controller.counts[player_key]++
+	controller.save_profile(player_key)
+	to_chat(author, span_notice("Спасибо! Вы оценили помощь по обращению №[ticket.id] на [score] из [MENTOR_MAX_SCORE]."))
 
 /datum/mentor_ticket_manager/proc/CKey2Ticket(ckey)
 	for(var/I in active_tickets)
@@ -74,9 +110,11 @@ GLOBAL_DATUM_INIT(mentor_tickets, /datum/mentor_ticket_manager, new)
 	var/answered = FALSE
 
 	var/handler
+	var/last_responder
+	var/rated = FALSE
 	var/list/typing_mentors
 	var/initiator_typing_time
-/datum/mentor_ticket/New(msg, client/C, is_bwoink)
+/datum/mentor_ticket/New(msg, client/C)
 	msg = copytext_char(msg, 1, MAX_MESSAGE_LEN)
 	if(!msg || !C || !C.mob)
 		qdel(src)
@@ -93,34 +131,28 @@ GLOBAL_DATUM_INIT(mentor_tickets, /datum/mentor_ticket_manager, new)
 
 	initiator = C
 	initiator_ckey = initiator.ckey
-	initiator_key_name = CONFIG_GET(flag/mentors_mobname_only) ? "Ментор" : key_name(initiator, FALSE, TRUE)
+	initiator_key_name = CONFIG_GET(flag/mentors_mobname_only) ? "Игрок" : key_name(initiator, FALSE, TRUE)
 
 	_interactions = list()
 	typing_mentors = list()
 
-	if(is_bwoink)
-		AddInteraction("<font color='#a855f7'>Ментор PM'd [LinkedReplyName()]</font>")
-		message_admins("<font color='#a855f7'>Mentor ticket [TicketHref("#[id]")] created</font>")
-		handle_issue()
-	else
-		MessageNoRecipient(msg)
-		log_admin_private("Mentor Ticket #[id]: [key_name(initiator)]: [name]")
+	GLOB.mentor_tickets.active_tickets += src
+	MessageNoRecipient(msg)
+	log_admin_private("Mentor Ticket #[id]: [key_name(initiator)]: [name]")
 
-	if(!length(mentor_traffic_recipients()))
+	if(!length(mentor_traffic_recipients() - C))
 		to_chat(C, "<span class='notice'>Сейчас нет менторов и администраторов онлайн. Ваш вопрос сохранён и будет рассмотрен, как только кто-то из них появится.</span>")
 
-	GLOB.mentor_tickets.active_tickets += src
-
 /datum/mentor_ticket/Destroy()
+	if(initiator_ckey && GLOB.mentor_tickets.pending_ratings[initiator_ckey])
+		GLOB.mentor_tickets.pending_ratings[initiator_ckey] -= src
+	initiator = null
 	GLOB.mentor_tickets.active_tickets -= src
 	GLOB.mentor_tickets.closed_tickets -= src
 	GLOB.mentor_tickets.resolved_tickets -= src
 	return ..()
 
 /datum/mentor_ticket/proc/AddInteraction(formatted_message)
-	if(usr && (usr.ckey != initiator_ckey) && !answered)
-		answered = TRUE
-		send2adminchat(initiator_ckey, "[key_name(initiator)] | Mentor Ticket #[id]: Answered by [key_name(usr)]")
 	_interactions += "[TIME_STAMP("hh:mm:ss", FALSE)]: [formatted_message]"
 	for(var/datum/tgui/ui in SStgui.open_uis)
 		if(istype(ui.src_object, /datum/mentor_ticket_panel) || istype(ui.src_object, /datum/player_ticket_panel))
@@ -137,22 +169,55 @@ GLOBAL_DATUM_INIT(mentor_tickets, /datum/mentor_ticket_manager, new)
 		ref_src = "[REF(src)]"
 	return "<A HREF='?_src_=holder;[HrefToken(TRUE)];mentorticket=[ref_src];mentorticket_action=[action]'>[msg]</A>"
 
+/datum/mentor_ticket/proc/can_access(client/viewer)
+	if(!viewer?.can_answer_mentor_tickets() || viewer.ckey == initiator_ckey)
+		return FALSE
+	if(check_rights_for(viewer, R_ADMIN))
+		return TRUE
+	return state == MENTOR_TICKET_ACTIVE && (!handler || handler == viewer.ckey)
+
+/datum/mentor_ticket/proc/notify_rating()
+	if(GLOB.mentor_tickets.can_rate(src, initiator_ckey))
+		if(!GLOB.mentor_tickets.pending_ratings[initiator_ckey])
+			GLOB.mentor_tickets.pending_ratings[initiator_ckey] = list()
+		GLOB.mentor_tickets.pending_ratings[initiator_ckey] |= src
+		to_chat(initiator, span_notice("Оцените помощь по обращению №[id] во вкладке «Менторы» в Mentorhelp."))
+
 /datum/mentor_ticket/proc/MessageNoRecipient(msg)
-	msg = copytext_char(sanitize(msg), 1, MAX_MESSAGE_LEN)
-	var/encoded_msg = html_encode(msg)
-	var/ref_src = "[REF(src)]"
+	var/encoded_msg = html_encode(copytext_char(msg, 1, MAX_MESSAGE_LEN))
+	AddInteraction("<font color='#a855f7'>Игрок: [encoded_msg]</font>")
+	for(var/client/recipient in mentor_traffic_recipients())
+		if(!can_access(recipient))
+			continue
+		if((!handler || recipient.ckey == handler) && (recipient.prefs?.mentor_toggles & SOUND_MENTORHELP))
+			SEND_SOUND(recipient, sound('sound/effects/mentorhelp.ogg', volume = recipient.prefs.get_sound_volume("mentorhelp")))
+		var/label = check_rights_for(recipient, R_ADMIN) ? LinkedReplyName() : "Игрок"
+		to_chat(recipient, examine_block("<span class='mentornotice'>Обращение №[id] · [label]: [encoded_msg]</span>"))
+	to_chat(initiator, "<span class='mentornotice'>Вопрос менторам: [encoded_msg]</span>")
 
-	var/mentor_msg = "<span class='mentornotice'><span class='mentorhelp'>Mentor Ticket [TicketHref("#[id]", ref_src)]</span><b>: "
-	mentor_msg += "[LinkedReplyName(ref_src)]:</b> <span class='linkify'>[keywords_lookup(msg)]</span><br></span>"
-	AddInteraction("<font color='#a855f7'>[LinkedReplyName(ref_src)]: [encoded_msg]</font>")
-
-	for(var/client/X in mentor_traffic_recipients())
-		if(!handler || X.ckey == handler)
-			if(X.prefs.mentor_toggles & SOUND_MENTORHELP)
-				var/mentor_vol = X.prefs?.get_sound_volume("mentorhelp")
-				SEND_SOUND(X, sound('sound/effects/mentorhelp.ogg', volume = mentor_vol))
-		to_chat(X, examine_block(mentor_msg))
-	to_chat(initiator, "<span class='mentornotice'>PM для-<b>Менторов</b>: <span class='linkify'>[encoded_msg]</span></span>")
+/datum/mentor_ticket/proc/reply(client/sender, message)
+	if(!can_access(sender) || !istext(message) || state != MENTOR_TICKET_ACTIVE || !initiator || sender != usr?.client)
+		return
+	message = trim(copytext_char(message, 1, MAX_MESSAGE_LEN))
+	if(!message || GLOB.say_disabled || !sender.prefs || (sender.prefs.muted & MUTE_ADMINHELP))
+		return
+	if(jobban_isbanned(sender.mob, "ahelp") || !initiator || sender != usr?.client || !can_access(sender))
+		return
+	if(!handle_issue() || !initiator || !can_access(sender) || sender.ckey != handler || state != MENTOR_TICKET_ACTIVE)
+		return
+	if(GLOB.say_disabled || !sender.prefs || (sender.prefs.muted & MUTE_ADMINHELP))
+		return
+	last_responder = sender.ckey
+	typing_mentors -= sender.ckey
+	var/encoded = html_encode(message)
+	log_mentor("#[id] [sender.ckey] -> [initiator_ckey]: [encoded]")
+	if(!answered)
+		answered = TRUE
+		send2adminchat(initiator_ckey, "[key_name(initiator)] | Ответ на обращение менторам №[id]: [key_name(sender)]")
+	AddInteraction("<font color='#a855f7'>Ментор: [encoded]</font>")
+	to_chat(initiator, "<span class='mentornotice'><b>Ответ ментора №[id]:</b> [encoded]</span>")
+	if(initiator?.prefs?.mentor_toggles & SOUND_MENTORHELP)
+		SEND_SOUND(initiator, sound('sound/effects/mentorhelp.ogg', volume = initiator.prefs.get_sound_volume("mentorhelp")))
 
 /datum/mentor_ticket/proc/Close()
 	if(state != MENTOR_TICKET_ACTIVE)
@@ -162,6 +227,7 @@ GLOBAL_DATUM_INIT(mentor_tickets, /datum/mentor_ticket_manager, new)
 	if(!close_reason)
 		close_reason = "Закрыт"
 	GLOB.mentor_tickets.ListInsert(src)
+	notify_rating()
 	to_chat(initiator, examine_block("<center><span class='mentornotice'>Ваш ментор-тикет был закрыт.</span></center>"))
 	AddInteraction("<font color='#a855f7'><u>Закрыт</u> Ментор.</font>")
 	var/msg = "Mentor ticket [TicketHref("#[id]")] closed by [key_name_admin(usr)]."
@@ -176,21 +242,23 @@ GLOBAL_DATUM_INIT(mentor_tickets, /datum/mentor_ticket_manager, new)
 	if(!close_reason)
 		close_reason = "Решён"
 	GLOB.mentor_tickets.ListInsert(src)
+	notify_rating()
 
-	AddInteraction("<font color='#4ade80'><u>Решён</u> Ментор.</font>")
+	AddInteraction("<font color='#4ade80'><u>Обращение решено.</u></font>")
 	to_chat(initiator, examine_block("<center><span class='mentornotice'>Ваш ментор-тикет был решён.</span></center>"))
 	var/msg = "Mentor ticket [TicketHref("#[id]")] resolved by [key_name_admin(usr)]."
 	message_admins(msg, islog = FALSE, prefix = "MENTOR")
 	log_admin_private(msg)
 
 /datum/mentor_ticket/proc/handle_issue()
-	if(state != MENTOR_TICKET_ACTIVE)
+	if(!can_access(usr?.client) || state != MENTOR_TICKET_ACTIVE)
 		return FALSE
 	if(handler && handler == usr.ckey)
 		return TRUE
 	if(handler && handler != usr.ckey)
+		var/previous_handler = handler
 		var/response = tgui_alert(usr, "Тикет уже взят ментором [handler]. Взять всё равно?", "Тикет назначен", list("Да", "Нет"))
-		if(response != "Да")
+		if(response != "Да" || !can_access(usr?.client) || state != MENTOR_TICKET_ACTIVE || handler != previous_handler)
 			return FALSE
 	if(initiator)
 		to_chat(initiator, "<span class='mentornotice'>Ваш ментор-тикет был взят. Пожалуйста, подождите.</span>")
@@ -202,6 +270,8 @@ GLOBAL_DATUM_INIT(mentor_tickets, /datum/mentor_ticket_manager, new)
 	return TRUE
 
 /datum/mentor_ticket/proc/Action(action)
+	if(!can_access(usr?.client) || !check_rights(R_ADMIN))
+		return
 	switch(action)
 		if("reply", "mentorticket")
 			usr.client.cmd_mentor_pm(initiator || initiator_ckey)
@@ -230,7 +300,11 @@ GLOBAL_DATUM_INIT(mentor_tickets, /datum/mentor_ticket_manager, new)
 	GLOB.mentor_tickets.active_tickets += src
 	GLOB.mentor_tickets.closed_tickets -= src
 	GLOB.mentor_tickets.resolved_tickets -= src
+	if(GLOB.mentor_tickets.pending_ratings[initiator_ckey])
+		GLOB.mentor_tickets.pending_ratings[initiator_ckey] -= src
 	state = MENTOR_TICKET_ACTIVE
+	initiator = GLOB.directory[initiator_ckey]
+	handler = null
 	closed_at = null
 	close_reason = null
 	AddInteraction("<font color='#c084fc'><u>Переоткрыт ментором</u></font>")
