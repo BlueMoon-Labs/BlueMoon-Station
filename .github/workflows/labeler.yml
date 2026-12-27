@@ -1,15 +1,37 @@
 name: PR Labeling
 on:
-  - pull_request_target
+  workflow_run:
+    workflows: [CI Suite]
+    types: [requested]
 # Nothing by default; each job asks for what it needs.
 permissions: {}
 
 jobs:
   labeler:
+    if: github.event.workflow_run.event == 'pull_request'
     permissions:
       contents: read
       pull-requests: write
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
+      # Для форков список workflow_run.pull_requests бывает пустым. Проверяем актуальную вершину через API.
+      - id: pull
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          result-encoding: string
+          script: |
+            const run = context.payload.workflow_run;
+            if (!run.head_repository) return '';
+            const { data } = await github.rest.pulls.list({
+              ...context.repo,
+              state: 'open',
+              head: `${run.head_repository.owner.login}:${run.head_branch}`,
+            });
+            return data.filter(({ head }) => head.repo?.id === run.head_repository.id &&
+              head.ref === run.head_branch && head.sha === run.head_sha)
+              .map(({ number }) => number).join('\n');
       - uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13 # v7.0.0
+        if: steps.pull.outputs.result != ''
+        with:
+          pr-number: ${{ steps.pull.outputs.result }}

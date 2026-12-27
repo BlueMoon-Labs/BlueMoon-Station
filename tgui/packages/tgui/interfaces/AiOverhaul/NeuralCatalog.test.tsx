@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+
 import { fireEvent, render, screen } from '@testing-library/react';
 import { type ComponentProps, useState } from 'react';
+
 import { NeuralCatalog } from './NeuralCatalog';
 
 type Items = ComponentProps<typeof NeuralCatalog>['items'];

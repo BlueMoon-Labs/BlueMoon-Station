@@ -268,7 +268,7 @@ GLOBAL_LIST_EMPTY(movespeed_modification_cache)
 	GLOB.movement_reschedule_checks++
 	// Цена считается тем же проком, что и в /client/Move. Прежний расчёт брал
 	// cached_multiplicative_slowdown напрямую, и у подтипов с более широким
-	// movement_delay() - борг, вендиго - условие "подешевело" выполнялось
+	// movement_delay() — борг, кицунэ — условие "подешевело" выполнялось
 	// всегда: каждый пересчёт подтягивал шаг на тик вперёд.
 	var/new_cost = movement_step_cost(client.last_step_diagonal)
 	var/new_target = movement_reschedule_step(client.move_delay, client.last_step_cost, new_cost, world.time, world.tick_lag)

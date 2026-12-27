@@ -74,6 +74,7 @@
 	mutantrace_variation = STYLE_DIGITIGRADE
 	theme_category = CHESTPLATE_FLAGS
 	slot_flags = ITEM_SLOT_OCLOTHING
+	exposed_genital_layer = EXPOSED_OVER_SUIT_LAYER
 	var/taur_types_icon_whitelist = alist(	"_canine" = list("Canine", "Feline", "Eevee", "Virgo - Synthetic Feline",\
 																"Virgo - Synthetic Feline (Inverted)", "Virgo - Synthetic Wolf", "Virgo - Synthetic Wolf (Inverted)"),)
 	var/fire_resist = T0C+100
@@ -120,9 +121,12 @@
 	clear_brc()
 
 /obj/item/clothing/mod_part/suit/seal_part(seal)
+	var/old_flags = flags_inv
 	. = ..()
 	mod?.wearer?.update_inv_wear_suit()
 	mod?.wearer?.update_inv_w_uniform()
+	if((old_flags ^ flags_inv) & HIDEJUMPSUIT)
+		mod?.wearer?.update_genitals()
 
 /obj/item/clothing/mod_part/gloves
 	armor_type = /datum/armor/modsuit_parts_and_control
@@ -145,6 +149,7 @@
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
 	theme_category = GAUNTLETS_FLAGS
 	slot_flags = ITEM_SLOT_GLOVES
+	exposed_genital_layer = GENITALS_EXPOSED_LAYER
 	var/datum/component/tackler/gloves_tackler
 	var/transfer_blood = FALSE
 	var/transfer_prints = FALSE

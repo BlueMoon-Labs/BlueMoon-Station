@@ -1,5 +1,6 @@
-import { Box, NoticeBox, Section } from '../../components';
 import type { BooleanLike } from 'common/react';
+
+import { Box, NoticeBox, Section } from '../../components';
 
 type Sample = {
   time: number;

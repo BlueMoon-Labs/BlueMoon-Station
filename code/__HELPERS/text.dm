@@ -23,8 +23,8 @@
 /proc/format_qualified_sql_table(database, table, legacy_quoted_database = FALSE)
 	if(legacy_quoted_database)
 		// The whitelist database is SQL-only; existing installs could supply one already quoted name.
-		var/static/regex/quoted_identifier = regex("^`(?:\[^`]|``)+`\\z")
-		if(quoted_identifier.Find(database))
+		var/static/regex/quoted_identifier = regex("^`(?:\[^`]|``)+`$")
+		if(quoted_identifier.Find(database) && quoted_identifier.match == database)
 			database = replacetextEx(copytext(database, 2, length(database)), "``", "`")
 	return "`[replacetextEx(database, "`", "``")]`.`[replacetextEx(table, "`", "``")]`"
 
@@ -151,8 +151,11 @@
 /proc/is_browser_web_link(url)
 	if(!istext(url) || findtextEx(url, "\\") || strip_control_chars(url) != url)
 		return FALSE
-	var/static/regex/web_url = regex("^https?://\[^/?#\\s]+\[^\\s]*\\z", "i")
-	return web_url.Find(url) == 1
+	// strip_control_chars сохраняет табуляцию и переводы строк для многострочного текста.
+	if(findtextEx(url, " ") || findtextEx(url, "\t") || findtextEx(url, ascii2text(13)) || findtextEx(url, "\n"))
+		return FALSE
+	var/static/regex/web_url = regex(@"^https?://[^/?#\s]+[^\s]*$", "i")
+	return web_url.Find(url) == 1 && web_url.match == url
 
 /// Rebuilds a flat associative list with control characters stripped from every
 /// text key, so saved data keyed by user text cannot be made permanently

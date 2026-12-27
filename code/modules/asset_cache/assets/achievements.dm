@@ -39,5 +39,6 @@
 		"basemafia" ='icons/ui_icons/achievements/basemafia.png',
 		"frenching" = 'icons/ui_icons/achievements/Misc/frenchingthebubble.png',
 		"crow_necro" = 'icons/ui_icons/achievements/Misc/crow_necro.png',
-		"pawlicker" = 'icons/ui_icons/achievements/Misc/pawlicker.png'
+		"pawlicker" = 'icons/ui_icons/achievements/Misc/pawlicker.png',
+		"what" = 'icons/ui_icons/achievements/Misc/what.png'
 	)

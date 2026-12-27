@@ -56,7 +56,7 @@
 //	if(current_version < 58.01) // Stomp pref.
 //		stomppref = TRUE
 
-/datum/preferences/update_character(current_version, savefile/S)
+/datum/preferences/update_character(current_version, savefile/S, datum/player_save_document/document)
 	. = ..()
 	if(current_version < 53.01)
 		if(!features["balls_fluid"] || !(find_reagent_object_from_type(features["balls_fluid"]) in GLOB.genital_fluids_list))

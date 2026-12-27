@@ -24,7 +24,101 @@
 	var/sprite_file = 'modular_bluemoon/icons/mob/human/surgery_tools.dmi'
 	if(action in list(TOOL_SCREWDRIVER, TOOL_WRENCH, TOOL_CROWBAR, TOOL_WIRECUTTER, TOOL_MULTITOOL, TOOL_WELDER, "cable", "plate", "nanogel", "hatch"))
 		sprite_file = 'modular_bluemoon/icons/mob/human/service_tools.dmi'
-	instrument = play_animation(patient, sprite_file, "[site]_[action]", ABOVE_MOB_LAYER)
+	var/tool_state = "[site]_[action]"
+	var/tool_icon = assemble_tool_icon(sprite_file, site, action)
+	if(tool_icon)
+		instrument = play_animation(patient, tool_icon, tool_state, ABOVE_MOB_LAYER)
+
+// 64 анимации по 8 кадров в 4 направлениях — 8 МиБ в распакованном виде.
+#define SURGERY_TOOL_CACHE_LIMIT 64
+
+// Один вариант движения используется в нескольких зонах и ракурсах. Собираем только
+// нужный инструмент, чтобы клиенту не приходилось загружать все комбинации сразу.
+/datum/surgery_animation/proc/assemble_tool_icon(sprite_file, site, action)
+	// Для каждого из четырёх направлений: номер позы и сдвиги X/Y в пикселях.
+	// Порядок соответствует DMI: юг, север, восток, запад. Весь цикл сдвигается целиком.
+	var/static/list/positions = list(
+		"human_head" = list(list(1, 2, 4), list(1, 2, 4), list(1, 2, 4), list(2, 0, 4)),
+		"human_chest" = list(list(3, 2, 1), list(3, 2, 1), list(4, 1, 1), list(5, 1, 1)),
+		"human_r_arm" = list(list(5, -4, 1), list(6, -2, 1), list(5, 0, 0), list(4, 2, 0)),
+		"human_l_arm" = list(list(6, -2, 1), list(5, -4, 1), list(5, 0, 0), list(4, 2, 0)),
+		"human_r_leg" = list(list(5, 0, -10), list(4, 2, -10), list(5, 2, -10), list(4, 0, -10)),
+		"human_l_leg" = list(list(4, 2, -10), list(5, 0, -10), list(5, 2, -10), list(4, 0, -10)),
+		"human_eyes" = list(list(7, 2, 3), list(7, 2, 3), list(8, 1, 3), list(7, 1, 3)),
+		"human_mouth" = list(list(7, 2, 1), list(7, 2, 1), list(8, 1, 1), list(7, 1, 1)),
+		"human_groin" = list(list(9, 2, -5), list(9, 2, -5), list(10, 1, -5), list(9, 1, -5)),
+		"teshari_head" = list(list(7, 2, 0), list(7, 2, 0), list(8, 0, 0), list(7, 2, 0)),
+		"teshari_chest" = list(list(5, 2, -3), list(5, 2, -3), list(5, 1, -6), list(4, 1, -6)),
+		"teshari_r_arm" = list(list(5, -1, -2), list(6, -4, -2), list(4, 0, -3), list(5, 2, -3)),
+		"teshari_l_arm" = list(list(6, -4, -2), list(5, -1, -2), list(4, 0, -3), list(5, 2, -3)),
+		"teshari_r_leg" = list(list(11, 0, -11), list(12, 2, -11), list(11, 1, -12), list(12, 1, -12)),
+		"teshari_l_leg" = list(list(12, 2, -11), list(11, 0, -11), list(11, 1, -12), list(12, 1, -12)),
+		"teshari_eyes" = list(list(13, 2, 6), list(13, 2, 6), list(14, 2, 6), list(13, 0, 6)),
+		"teshari_mouth" = list(list(15, 2, 4), list(15, 2, 4), list(16, 2, 4), list(15, 0, 4)),
+		"teshari_groin" = list(list(9, 2, -8), list(9, 2, -8), list(9, 1, -8), list(10, 1, -8)),
+		"vox_head" = list(list(1, 2, 4), list(1, 2, 4), list(2, 2, 4), list(1, 0, 4)),
+		"vox_chest" = list(list(5, 2, -1), list(5, 2, 0), list(4, 1, 0), list(5, 1, 0)),
+		"vox_r_arm" = list(list(5, -3, 1), list(6, -3, 1), list(5, 0, 0), list(4, 2, 0)),
+		"vox_l_arm" = list(list(6, -3, 1), list(5, -3, 1), list(5, 0, 0), list(4, 2, 0)),
+		"vox_r_leg" = list(list(5, -1, -11), list(4, 2, -10), list(4, 2, -10), list(5, 0, -10)),
+		"vox_l_leg" = list(list(4, 2, -10), list(5, -1, -11), list(4, 2, -10), list(5, 0, -10)),
+		"vox_eyes" = list(list(7, 2, 3), list(7, 2, 3), list(17, -3, 3), list(7, -2, 3)),
+		"vox_mouth" = list(list(7, 2, 1), list(7, 2, 1), list(17, -3, 1), list(7, -2, 1)),
+		"vox_groin" = list(list(9, 2, -5), list(9, 2, -5), list(10, 1, -5), list(9, 1, -5)),
+		"monkey_head" = list(list(1, 2, 4), list(1, 2, 4), list(1, 2, 4), list(2, 0, 4)),
+		"monkey_chest" = list(list(5, 2, 2), list(5, 2, 2), list(4, 1, 2), list(5, 1, 2)),
+		"monkey_r_arm" = list(list(5, -3, 2), list(6, -3, 2), list(5, 0, 2), list(4, 2, 2)),
+		"monkey_l_arm" = list(list(6, -3, 2), list(5, -3, 2), list(5, 0, 2), list(4, 2, 2)),
+		"monkey_r_leg" = list(list(11, -1, -4), list(12, 2, -4), list(11, 2, -4), list(12, 0, -4)),
+		"monkey_l_leg" = list(list(12, 2, -4), list(11, -1, -4), list(11, 2, -4), list(12, 0, -4)),
+		"monkey_eyes" = list(list(7, 2, 3), list(7, 2, 3), list(8, 1, 3), list(7, 1, 3)),
+		"monkey_mouth" = list(list(7, 2, 1), list(7, 2, 1), list(8, 1, 1), list(7, 1, 1)),
+		"monkey_groin" = list(list(9, 2, -1), list(9, 2, -1), list(10, 1, -1), list(9, 1, -1)),
+	)
+	var/static/list/facings = list(SOUTH, NORTH, EAST, WEST)
+	var/static/list/cache = list()
+	var/tool_state = "[site]_[action]"
+	var/cached_icon = cache[tool_state]
+	if(cached_icon)
+		return cached_icon
+	var/list/poses = positions[site]
+	if(!poses)
+		return null
+	// Номер позы задаёт суффикс состояния в DMI. Совпадающие движения используют
+	// одно состояние, поэтому у разных групп инструментов своя нумерация.
+	var/static/list/standard = list(1, 2, 3, 4, 3, 5, 1, 2, 3, 4, 3, 4, 3, 4, 3, 4, 6)
+	var/static/list/scalpel = list(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 9, 10, 9, 10, 13)
+	var/static/list/bloodfilter = list(1, 2, 3, 4, 3, 5, 1, 2, 3, 4, 3, 4, 6, 7, 3, 4, 8)
+	var/static/list/screwdriver = list(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 9, 10, 9, 10, 9, 10, 11)
+	var/static/list/crowbar = list(1, 2, 3, 4, 3, 5, 1, 2, 3, 4, 3, 4, 6, 7, 6, 7, 8)
+	var/list/variants = standard
+	switch(action)
+		if(TOOL_SCALPEL, TOOL_SAW, TOOL_CAUTERY, "dressing", TOOL_WELDER)
+			variants = scalpel
+		if(TOOL_BLOODFILTER, TOOL_MULTITOOL)
+			variants = bloodfilter
+		if(TOOL_SCREWDRIVER)
+			variants = screwdriver
+		if(TOOL_CROWBAR)
+			variants = crowbar
+	var/icon/result = new
+	for(var/index in 1 to length(facings))
+		var/list/pose = poses[index]
+		var/icon/motion = icon(sprite_file, "[action]_[variants[pose[1]]]")
+		var/dx = pose[2]
+		var/dy = pose[3]
+		if(dx)
+			motion.Shift(dx > 0 ? EAST : WEST, abs(dx))
+		if(dy)
+			motion.Shift(dy > 0 ? NORTH : SOUTH, abs(dy))
+		result.Insert(motion, icon_state = tool_state, dir = facings[index])
+	cached_icon = fcopy_rsc(result)
+	if(length(cache) >= SURGERY_TOOL_CACHE_LIMIT)
+		cache.Cut(1, 2)
+	cache[tool_state] = cached_icon
+	return cached_icon
+
+#undef SURGERY_TOOL_CACHE_LIMIT
 
 /datum/surgery_animation/proc/instrument_action(datum/surgery_step/step, obj/item/tool)
 	if(!tool)

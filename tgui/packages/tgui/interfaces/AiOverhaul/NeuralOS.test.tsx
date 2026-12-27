@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { storage } from 'common/storage';
+
 import { NeuralShell, useNeuralOS } from './NeuralOS';
 
 jest.mock('../../backend', () => ({
