@@ -195,11 +195,10 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/shoes/jackboots/cbrn/mopp/formal_c
 	icon_state = "fire_step_left"
 	alpha = 235
 	mergeable_decal = FALSE
-	light_range = 2
-	light_power = 1.1
-	light_color = "#ff7a1a"
 	var/lifetime = 4 SECONDS
 	var/fade_time = 1 SECONDS
+	var/fading = FALSE
+	var/image/emissive_glow
 
 /obj/effect/decal/cleanable/fire_racer_footprint/Initialize(mapload, step_dir, step_state)
 	. = ..()
@@ -207,12 +206,27 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/shoes/jackboots/cbrn/mopp/formal_c
 		setDir(step_dir)
 	if(step_state)
 		icon_state = step_state
+	add_emissive_glow()
 	addtimer(CALLBACK(src, PROC_REF(melt)), lifetime - fade_time)
 
+/obj/effect/decal/cleanable/fire_racer_footprint/proc/add_emissive_glow()
+	if(emissive_glow)
+		cut_overlay(emissive_glow)
+	emissive_glow = image(icon, icon_state = icon_state, layer = FLOAT_LAYER)
+	SET_PLANE_EXPLICIT(emissive_glow, EMISSIVE_PLANE, src)
+	emissive_glow.alpha = alpha
+	emissive_glow.color = GLOB.emissive_color
+	emissive_glow.appearance_flags |= EMISSIVE_APPEARANCE_FLAGS
+	emissive_glow.dir = dir
+	add_overlay(emissive_glow)
+
 /obj/effect/decal/cleanable/fire_racer_footprint/proc/melt()
-	if(QDELETED(src))
+	if(QDELETED(src) || fading)
 		return
+	fading = TRUE
 	animate(src, alpha = 0, time = fade_time)
+	if(emissive_glow)
+		animate(emissive_glow, alpha = 0, time = fade_time)
 	QDEL_IN(src, fade_time)
 
 /datum/action/item_action/toggle_fire_racer_footprints
@@ -240,6 +254,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/shoes/jackboots/cbrn/mopp/formal_c
 	actions_types = list(/datum/action/item_action/toggle_fire_racer_footprints)
 	var/next_step_state = "fire_step_left"
 	var/footprints_enabled = TRUE
+	/// Максимум одновременно оставленных следов (тайлов) от одной пары ботинок.
+	var/footprint_trail_limit = 5
+	var/list/trail_footprints = list()
+
+/obj/item/clothing/shoes/jackboots/toeless/fire_racer_boots/dropped(mob/user)
+	trail_footprints.Cut()
+	return ..()
 
 /obj/item/clothing/shoes/jackboots/toeless/fire_racer_boots/ui_action_click(mob/user, actiontype)
 	if(istype(actiontype, /datum/action/item_action/toggle_fire_racer_footprints))
@@ -271,5 +292,20 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/shoes/jackboots/cbrn/mopp/formal_c
 	var/step_dir = wearer.dir
 	if(!(step_dir in list(SOUTH, NORTH, EAST, WEST)))
 		step_dir = SOUTH
-	new /obj/effect/decal/cleanable/fire_racer_footprint(floor, step_dir, next_step_state)
+	var/use_paws = FALSE
+	if(wearer.dna?.species && (DIGITIGRADE in wearer.dna.species.species_traits))
+		use_paws = TRUE
+	var/step_state = next_step_state
+	if(use_paws)
+		step_state = next_step_state == "fire_step_left" ? "fire_paw_left" : "fire_paw_right"
+	for(var/i = length(trail_footprints) to 1 step -1)
+		if(QDELETED(trail_footprints[i]))
+			trail_footprints.Cut(i, i + 1)
+	var/obj/effect/decal/cleanable/fire_racer_footprint/footprint = new(floor, step_dir, step_state)
+	trail_footprints += footprint
+	while(length(trail_footprints) > footprint_trail_limit)
+		var/obj/effect/decal/cleanable/fire_racer_footprint/oldest = trail_footprints[1]
+		trail_footprints.Cut(1, 2)
+		if(!QDELETED(oldest))
+			oldest.melt()
 	next_step_state = next_step_state == "fire_step_left" ? "fire_step_right" : "fire_step_left"
