@@ -190,3 +190,63 @@
 
 	database_id = MEDAL_PAWLICKER
 	icon = "pawlicker"
+
+///start where_was_i
+/datum/award/achievement/misc/where_was_i
+	name = "Where was I?"
+	desc = "Что и где это было?"
+	database_id = MEDAL_WHERE_WAS_I
+	icon = "what"
+
+/obj/item/where_was_i
+	name = "???"
+	desc = "Что это такое?"
+	icon = 'icons/obj/lighting.dmi'
+	icon_state = "orb"
+	item_flags = ABSTRACT | NOBLUDGEON
+	w_class = WEIGHT_CLASS_TINY
+	var/can_activate = FALSE
+	var/target_x
+	var/target_y
+
+/obj/item/where_was_i/Initialize(mapload)
+	. = ..()
+	can_activate = mapload
+
+/obj/item/where_was_i/vv_edit_var(var_name, var_value, massedit)
+	if(var_name == NAMEOF(src, can_activate))
+		return FALSE
+	return ..()
+
+/obj/item/where_was_i/equipped(mob/user, slot, initial = FALSE)
+	. = ..()
+	if(!can_activate || initial || slot != ITEM_SLOT_HANDS || !isliving(user) || user.training_origin)
+		return
+	var/client/player = user.client
+	if(!player?.prefs)
+		return
+	can_activate = FALSE
+	var/sound/heartbeat = sound('sound/effects/heart_beat.ogg')
+	heartbeat.offset = 0.8
+	user.playsound_local(get_turf(user), heartbeat.file, 75, FALSE, pressure_affected = FALSE, S = heartbeat)
+	addtimer(CALLBACK(user, TYPE_PROC_REF(/mob/living, where_was_i_arrival), target_x, target_y), 1 SECONDS)
+	QDEL_IN(src, 0)
+	player.give_award(/datum/award/achievement/misc/where_was_i, user)
+	if(!LAZYACCESS(player.prefs.unlockable_loadout_data, "achievement_where_was_i"))
+		player.increment_progress("achievement_where_was_i", 1)
+
+/mob/living/proc/where_was_i_arrival(target_x, target_y)
+	if(QDELETED(src) || training_origin)
+		return
+	overlay_fullscreen("where_was_i", /atom/movable/screen/fullscreen/scaled/blind)
+	addtimer(CALLBACK(src, PROC_REF(clear_fullscreen), "where_was_i", 0), 10 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
+	Knockdown(12 SECONDS)
+	if(!ISINTEGER(target_x) || !ISINTEGER(target_y))
+		return
+	var/list/station_levels = SSmapping.levels_by_trait(ZTRAIT_STATION)
+	if(!length(station_levels) || !ISINRANGE(target_x, 1, world.maxx) || !ISINRANGE(target_y, 1, world.maxy))
+		return
+	var/turf/destination = locate(target_x, target_y, station_levels[1])
+	if(destination)
+		do_teleport(src, destination, no_effects = TRUE, channel = TELEPORT_CHANNEL_WORMHOLE, forced = TRUE)
+///end where_was_i

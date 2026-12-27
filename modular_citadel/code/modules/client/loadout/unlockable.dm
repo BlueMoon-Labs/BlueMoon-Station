@@ -37,3 +37,11 @@
 	slot = ITEM_SLOT_ACCESSORY
 	progress_required = 1
 	progress_key = "achievement_pawlicker"
+
+/datum/gear/unlockable/ribbonbar_what
+	name = "Ribbon bar \"What?\""
+	description = "Разблокируется за достижение «Where was I?»."
+	path = /obj/item/clothing/accessory/medal/ribbonbar_what
+	slot = ITEM_SLOT_ACCESSORY
+	progress_required = 1
+	progress_key = "achievement_where_was_i"
