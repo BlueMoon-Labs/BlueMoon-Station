@@ -418,6 +418,10 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 		clear_round_body(player)
 		player.is_eliminated = FALSE
 
+	// За паузу между раундами бойцы тоже могут погибнуть или выбросить оружие.
+	if(round_number > 1)
+		arena.clear_floor_items()
+
 	for(var/datum/deathmatch_player/player as anything in players.Copy())
 		if(isnull(player))
 			continue
@@ -661,7 +665,11 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 	return TRUE
 
 /datum/deathmatch_lobby/team_deathmatch/end_lobby(delete_arena = TRUE, reason = "")
-	return ..()
+	var/was_running = state == DM_LOBBY_RUNNING
+	. = ..()
+	// Если оставшийся на арене моб помешал полной выгрузке, всё равно убираем вещи матча.
+	if(. && was_running && delete_arena && arena?.is_loaded())
+		arena.clear_floor_items()
 
 /// The match is over: announce the winner, pay the pot to their team, tear the
 /// lobby down.

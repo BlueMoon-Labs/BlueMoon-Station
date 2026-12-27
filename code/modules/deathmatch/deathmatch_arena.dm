@@ -240,6 +240,15 @@
 					found += mob_in_arena
 	return found
 
+// Соседние матчи могут делить и этаж, и зону. Убираем только вещи на полу этой арены.
+/datum/deathmatch_arena/proc/clear_floor_items()
+	for(var/datum/turf_reservation/reserved as anything in reservations)
+		for(var/turf/arena_turf as anything in reserved.reserved_turfs)
+			for(var/obj/item/floor_item in arena_turf)
+				if(QDELETED(floor_item) || floor_item.anchored)
+					continue
+				qdel(floor_item)
+
 /**
  * Deletes the arena and hands its blocks back to the reservation pool.
  *
