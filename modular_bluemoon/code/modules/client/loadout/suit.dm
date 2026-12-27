@@ -1,3 +1,66 @@
+/datum/gear/suit/crew_bomber
+	name = "Three Piece Bomber Jacket"
+	path = /obj/item/clothing/suit/toggle/bomber/crew
+	subcategory = LOADOUT_SUBCATEGORY_SUIT_JACKETS
+
+/datum/gear/suit/crew_bomber/engineering
+	name = "Engineering Bomber Jacket"
+	path = /obj/item/clothing/suit/toggle/bomber/crew/engineering
+
+/datum/gear/suit/crew_bomber/atmos
+	name = "Atmos Bomber Jacket"
+	path = /obj/item/clothing/suit/toggle/bomber/crew/atmos
+	subcategory = LOADOUT_SUBCATEGORY_SUIT_JOBS
+	restricted_desc = "Инженерный отдел"
+	restricted_roles = list("Station Engineer", "Atmospheric Technician", "Chief Engineer")
+
+/datum/gear/suit/crew_bomber/cargo
+	name = "Cargo Bomber Jacket"
+	path = /obj/item/clothing/suit/toggle/bomber/crew/cargo
+
+/datum/gear/suit/crew_bomber/mining
+	name = "Mining Bomber Jacket"
+	path = /obj/item/clothing/suit/toggle/bomber/crew/mining
+	subcategory = LOADOUT_SUBCATEGORY_SUIT_JOBS
+	restricted_desc = "Шахтёр"
+	restricted_roles = list("Shaft Miner")
+
+/datum/gear/suit/crew_bomber/science
+	name = "Scientist Bomber Jacket"
+	path = /obj/item/clothing/suit/toggle/bomber/crew/science
+
+/datum/gear/suit/crew_bomber/robotics
+	name = "Robotics Bomber Jacket"
+	path = /obj/item/clothing/suit/toggle/bomber/crew/robotics
+
+/datum/gear/suit/crew_bomber/medical
+	name = "Medical Bomber Jacket"
+	path = /obj/item/clothing/suit/toggle/bomber/crew/medical
+
+/datum/gear/suit/crew_bomber/chemistry
+	name = "Chemical Bomber Jacket"
+	path = /obj/item/clothing/suit/toggle/bomber/crew/chemistry
+
+/datum/gear/suit/crew_bomber/black
+	name = "Black Bomber Jacket"
+	path = /obj/item/clothing/suit/toggle/bomber/crew/black
+
+/datum/gear/suit/crew_bomber/botany
+	name = "Botanical Bomber Jacket"
+	path = /obj/item/clothing/suit/toggle/bomber/crew/botany
+
+/datum/gear/suit/crew_bomber/security
+	name = "Security Bomber Jacket"
+	path = /obj/item/clothing/suit/toggle/bomber/crew/security
+	subcategory = LOADOUT_SUBCATEGORY_SUIT_JOBS
+	restricted_desc = "Глава службы безопасности, смотритель, детектив, офицер СБ, миротворец"
+	restricted_roles = list("Head of Security", "Warden", "Detective", "Security Officer", "Peacekeeper")
+
+/datum/gear/suit/urban_puffer
+	name = "Urban Puffer Vest"
+	path = /obj/item/clothing/suit/bm/urban_puffer
+	subcategory = LOADOUT_SUBCATEGORY_SUIT_JACKETS
+
 /datum/gear/suit/uniform_parade
 	name = "Officer's parade uniform"
 	path = /obj/item/clothing/suit/toggle/uniform_parade
