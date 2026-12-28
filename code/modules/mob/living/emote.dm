@@ -107,14 +107,19 @@
 	name = "Танцевать"
 	key = "dance"
 	key_third_person = "dances"
-	message = "радостно танцует."
+	message = "ловит ритм."
 	restraint_check = TRUE
 	emote_cooldown = 3 SECONDS
 
 /datum/emote/sound/human/dance/run_emote(mob/user, params, type_override, intentional)
 	if(HAS_TRAIT(user, TRAIT_MOD_INVERTED) || !..())
 		return FALSE
-	if(ishuman(user))
+	if(user.client && isliving(user))
+		var/mob/living/dancer = user
+		if(!dancer.dance_session && dancer.can_dance())
+			var/datum/dance_session/session = new(dancer)
+			session.ui_interact(dancer)
+	else if(ishuman(user))
 		user.SpinAnimation(8,4)
 		user.spin(30, 1)
 	return TRUE
