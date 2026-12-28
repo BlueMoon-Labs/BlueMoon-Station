@@ -446,7 +446,7 @@
 			map_assets += "minimap-[floor_map.id]-departments.png"
 	SSassets.transport.send_assets(user, map_assets)
 
-/obj/machinery/computer/security/proc/update_minimap_assets(mob/user)
+/obj/machinery/computer/security/update_minimap_assets(mob/user)
 	send_camera_console_map_assets(user, z)
 	return TRUE
 

@@ -145,7 +145,7 @@ GLOBAL_DATUM_INIT(crewmonitor_command, /datum/crewmonitor/command, new)
 	. = ..()
 	. += get_asset_datum(/datum/asset/spritesheet_batched/jobs)
 
-/datum/crewmonitor/proc/update_minimap_assets(mob/user)
+/datum/crewmonitor/update_minimap_assets(mob/user)
 	SSassets.transport.send_assets(user, SSminimaps.map_asset_names())
 	return TRUE
 
