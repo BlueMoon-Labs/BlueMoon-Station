@@ -1181,6 +1181,7 @@
 		avatar_uniform.has_sensor = NO_SENSORS
 		avatar_uniform.sensor_mode = SENSOR_OFF
 		avatar_uniform.sensor_mode_intended = SENSOR_OFF
+		avatar_uniform.refresh_wearer_sensors()
 
 	var/obj/item/storage/backpack/bag = avatar.back
 	if(istype(bag))

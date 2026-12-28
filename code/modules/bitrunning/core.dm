@@ -681,6 +681,7 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 			ghost_uniform.has_sensor = NO_SENSORS
 			ghost_uniform.sensor_mode = SENSOR_OFF
 			ghost_uniform.sensor_mode_intended = SENSOR_OFF
+			ghost_uniform.refresh_wearer_sensors()
 
 		grant_virtual_domain_access(spawned_human)
 		var/obj/item/card/id/id_card = spawned_human.wear_id
