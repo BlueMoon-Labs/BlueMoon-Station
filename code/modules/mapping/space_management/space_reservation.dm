@@ -12,12 +12,15 @@
 	var/borderturf
 	/// Additional flags passed to ChangeTurf during Reserve()
 	var/changeturf_flags = CHANGETURF_SKIP
+	// Метки учитываем отдельно: turf.empty() намеренно оставляет их на карте.
+	var/list/reservation_landmarks
 
 /datum/turf_reservation/transit
 	turf_type = /turf/open/space/transit
 	borderturf = /turf/open/space/transit/border
 
 /datum/turf_reservation/proc/Release()
+	reservation_landmarks = null
 	SSmapping.used_turfs -= reserved_turfs // bulk removal — O(n) instead of O(n²)
 	SSmapping.reserve_turfs(reserved_turfs)
 	reserved_turfs.Cut()
@@ -86,6 +89,7 @@
 
 /datum/turf_reservation/Destroy()
 	SSmapping.release_queue -= src
+	reservation_landmarks = null
 	SSmapping.used_turfs -= reserved_turfs
 	for(var/turf/reserved as anything in reserved_turfs)
 		free_turf(reserved)
@@ -113,6 +117,7 @@
 	if(!length(reserved_turfs) || !SSmapping.initialized || SSmapping.clearing_reserved_turfs)
 		qdel(src)
 		return
+	reservation_landmarks = null
 	SSmapping.used_turfs -= reserved_turfs
 	SSmapping.release_queue += src
 	SSmapping.can_fire = TRUE

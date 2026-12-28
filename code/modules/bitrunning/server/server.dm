@@ -582,12 +582,22 @@
 
 	return TRUE
 
+// Снимок нужен, поскольку обработчики удаляют метки по ходу обхода.
+/obj/machinery/quantum_server/proc/domain_landmarks()
+	. = list()
+	for(var/datum/turf_reservation/reservation as anything in generated_domain?.reservations)
+		if(!QDELETED(reservation) && length(reservation.reservation_landmarks))
+			. += reservation.reservation_landmarks
+	for(var/obj/effect/landmark/contained as anything in GLOB.contained_landmarks)
+		if(!QDELETED(contained) && is_turf_in_domain(get_turf(contained)))
+			. += contained
+
 /obj/machinery/quantum_server/proc/load_map_items()
 	release_goal_turfs()
 	var/turf/cache_turfs = list()
 	var/turf/curiosity_turfs = list()
 
-	for(var/obj/effect/landmark/bitrunning/thing in GLOB.bitrunning_landmarks.Copy())
+	for(var/obj/effect/landmark/bitrunning/thing in domain_landmarks())
 		if(QDELETED(thing))
 			continue
 		var/turf/landmark_turf = get_turf(thing)
@@ -716,12 +726,8 @@
 /obj/machinery/quantum_server/proc/purge_domain_landmarks()
 	if(!generated_domain)
 		return
-
-	for(var/obj/effect/landmark/landmark as anything in GLOB.landmarks_list.Copy())
-		if(QDELETED(landmark))
-			continue
-		var/turf/landmark_turf = get_turf(landmark)
-		if(landmark_turf && is_turf_in_domain(landmark_turf))
+	for(var/obj/effect/landmark/landmark as anything in domain_landmarks())
+		if(!QDELETED(landmark) && is_turf_in_domain(get_turf(landmark)))
 			qdel(landmark)
 
 /obj/machinery/quantum_server/proc/scrub_vdom()
@@ -1216,7 +1222,7 @@
 	var/current_index = 1
 	shuffle_inplace(generated_domain.mob_modules)
 
-	for(var/obj/effect/landmark/bitrunning/mob_segment/landmark in GLOB.bitrunning_landmarks.Copy())
+	for(var/obj/effect/landmark/bitrunning/mob_segment/landmark in domain_landmarks())
 		if(QDELETED(landmark))
 			continue
 		if(!is_turf_in_domain(get_turf(landmark)))

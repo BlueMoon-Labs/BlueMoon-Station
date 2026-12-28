@@ -1,4 +1,6 @@
 GLOBAL_LIST_EMPTY(chosen_station_templates)
+// Перенос контейнера не вызывает Moved у самой метки. Её домен проверяем по месту при запросе.
+GLOBAL_LIST_EMPTY(contained_landmarks)
 
 /obj/effect/landmark
 	name = "landmark"
@@ -24,8 +26,33 @@ INITIALIZE_IMMEDIATE(/obj/effect/landmark)
 /obj/effect/landmark/Initialize(mapload)
 	. = ..()
 	GLOB.landmarks_list += src
+	index_landmark()
+
+/obj/effect/landmark/proc/index_landmark()
+	if(ismovable(loc))
+		GLOB.contained_landmarks += src
+	else if(isturf(loc))
+		var/datum/turf_reservation/reservation = SSmapping.used_turfs[loc]
+		if(reservation)
+			LAZYADD(reservation.reservation_landmarks, src)
+
+/obj/effect/landmark/proc/unindex_landmark(atom/previous_loc)
+	if(ismovable(previous_loc))
+		GLOB.contained_landmarks -= src
+	else if(isturf(previous_loc))
+		var/datum/turf_reservation/reservation = SSmapping.used_turfs[previous_loc]
+		if(reservation)
+			LAZYREMOVE(reservation.reservation_landmarks, src)
+
+/obj/effect/landmark/Moved(atom/OldLoc, Dir)
+	. = ..()
+	if(!(flags_1 & INITIALIZED_1) || QDELING(src) || OldLoc == loc)
+		return
+	unindex_landmark(OldLoc)
+	index_landmark()
 
 /obj/effect/landmark/Destroy()
+	unindex_landmark(loc)
 	GLOB.landmarks_list -= src
 	return ..()
 
