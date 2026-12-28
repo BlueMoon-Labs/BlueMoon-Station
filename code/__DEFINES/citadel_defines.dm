@@ -59,17 +59,21 @@
 
 #define DEF_COCK_SHAPE		"human"
 
-#define BALLS_VOLUME_BASE	25
-#define BALLS_VOLUME_MULT	1
+#define BALLS_VOLUME_MAX_PREF	150 // максимальный размер оргазма при ручной настройке (нет скалирования от размера)
+#define BALLS_VOLUME_BASE		25
+#define BALLS_VOLUME_MULT		1
 
 #define DEF_BALLS_SHAPE		"Single"
 
 //SPLURT change, support for more sizes
 #define BALLS_SIZE_MIN		1
 #define BALLS_SIZE_DEF		2
-#define BALLS_SIZE_2		3
-#define BALLS_SIZE_3		4
-#define BALLS_SIZE_MAX		5
+#define BALLS_SIZE_3		3
+#define BALLS_SIZE_4		4
+#define BALLS_SIZE_DEF_MAX	5	// размер мошонки которую можно сделать обычным спрайтам (не ново тг) (ограничивает и размер оргазма в обычном режиме)
+#define BALLS_SIZE_6		6
+#define BALLS_SIZE_7		7
+#define BALLS_SIZE_NEW_MAX	8	// размер мошонки которую можно сделать спрайтам с ново тг
 
 #define CUM_RATE			2 // units per 10 seconds
 #define CUM_RATE_MULT		1
