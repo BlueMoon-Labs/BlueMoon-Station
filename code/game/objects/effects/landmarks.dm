@@ -56,6 +56,15 @@ INITIALIZE_IMMEDIATE(/obj/effect/landmark)
 	GLOB.landmarks_list -= src
 	return ..()
 
+/obj/effect/landmark/onShuttleMove(turf/newT, turf/oldT, list/movement_force, move_dir, obj/docking_port/stationary/old_dock, obj/docking_port/mobile/moving_dock)
+	var/atom/previous_loc = loc
+	. = ..()
+	// Шаттл меняет loc напрямую, поэтому Moved() не обновит индекс резервации.
+	if(QDELETED(src) || !(flags_1 & INITIALIZED_1) || previous_loc == loc)
+		return
+	unindex_landmark(previous_loc)
+	index_landmark()
+
 /obj/effect/landmark/start
 	name = "start"
 	icon = 'icons/mob/landmarks.dmi'
