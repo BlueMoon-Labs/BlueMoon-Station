@@ -245,6 +245,8 @@
 			alter_genitals(alterer)
 		if("Мутантные части")
 			alter_parts(alterer)
+	if(!can_alter(alterer))
+		return
 	alterer.icon_render_key = null
 	alterer.update_body_parts()
 
@@ -298,11 +300,15 @@
 /datum/action/innate/alter_form/proc/alter_genitals(mob/living/carbon/human/alterer)
 	var/list/genital_list = list()
 	if(alterer.getorganslot(ORGAN_SLOT_BREASTS))
-		genital_list += list("Лактация груди", "Размер груди")
+		genital_list += list("Лактация груди", "Размер груди", "Форма груди")
 	if(alterer.getorganslot(ORGAN_SLOT_PENIS))
-		genital_list += list("Длина пениса", "Размер спрайта пениса")
+		genital_list += list("Форма пениса", "Длина пениса", "Размер спрайта пениса")
 	if(alterer.getorganslot(ORGAN_SLOT_TESTICLES))
-		genital_list += list("Размер яичек")
+		genital_list += list("Форма яичек", "Размер яичек")
+	if(alterer.getorganslot(ORGAN_SLOT_VAGINA))
+		genital_list += "Форма влагалища"
+	if(alterer.getorganslot(ORGAN_SLOT_ANUS))
+		genital_list += "Форма ануса"
 	if(alterer.getorganslot(ORGAN_SLOT_BUTT))
 		genital_list += list("Размер ягодиц")
 	if(alterer.getorganslot(ORGAN_SLOT_BELLY))
@@ -311,10 +317,20 @@
 		to_chat(alterer, span_warning("У вас нет изменяемых гениталий."))
 		return
 	var/choice = tgui_input_list(alterer, "Что изменить?", "Изменение гениталий", genital_list)
-	if(!choice || !can_alter(alterer))
+	if(!choice || !can_alter(alterer) || !(choice in genital_list))
 		return
 	var/list/features = alterer.dna.features
 	switch(choice)
+		if("Форма груди")
+			alter_genital_shape(alterer, ORGAN_SLOT_BREASTS, "breasts_shape")
+		if("Форма пениса")
+			alter_genital_shape(alterer, ORGAN_SLOT_PENIS, "cock_shape")
+		if("Форма яичек")
+			alter_genital_shape(alterer, ORGAN_SLOT_TESTICLES, "balls_shape")
+		if("Форма влагалища")
+			alter_genital_shape(alterer, ORGAN_SLOT_VAGINA, "vag_shape")
+		if("Форма ануса")
+			alter_genital_shape(alterer, ORGAN_SLOT_ANUS, "anus_shape")
 		if("Лактация груди")
 			var/obj/item/organ/genital/breasts/breasts = alterer.getorganslot(ORGAN_SLOT_BREASTS)
 			if(!breasts)
@@ -388,6 +404,31 @@
 			alterer.update_genitals()
 			alterer.apply_overlay()
 			alterer.give_genital(/obj/item/organ/genital/belly)
+
+/datum/action/innate/alter_form/proc/alter_genital_shape(mob/living/carbon/human/alterer, slot, feature)
+	var/obj/item/organ/genital/organ = alterer.getorganslot(slot)
+	if(!istype(organ) || QDELETED(organ))
+		return
+	var/user_key = alterer.ckey
+	var/list/features = alterer.dna.features
+	var/list/catalog = genital_sprite_lists()[slot]
+	var/list/options = list()
+	for(var/shape in catalog)
+		var/datum/sprite_accessory/accessory = catalog[shape]
+		if(istype(accessory) && !accessory.locked && !accessory.ignore && accessory.is_allowed_for(user_key))
+			options += shape
+	var/new_shape = tgui_input_list(alterer, "Выберите форму:", "Изменение гениталий", options, organ.shape)
+	if(!new_shape || !(new_shape in options) || !can_alter(alterer))
+		return
+	if(!alterer.client || alterer.ckey != user_key || alterer.dna?.features != features)
+		return
+	if(QDELETED(organ) || alterer.getorganslot(slot) != organ || new_shape == organ.shape)
+		return
+	features[feature] = new_shape
+	organ.shape = new_shape
+	organ.update_appearance()
+	if(organ.genital_flags & UPDATE_OWNER_APPEARANCE)
+		alterer.update_genitals()
 
 /datum/action/innate/alter_form/proc/alter_penis_sprite_size(mob/living/carbon/human/alterer)
 	var/obj/item/organ/genital/penis/penis = alterer.getorganslot(ORGAN_SLOT_PENIS)
