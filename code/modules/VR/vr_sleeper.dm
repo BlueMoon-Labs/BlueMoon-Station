@@ -102,7 +102,7 @@
 			if(M?.mind && M == usr)
 				ensure_vr_level_loaded()
 				// Загрузка VR могла уступить тик: кровать и обитатель за это время могут смениться.
-				if(QDELETED(src) || QDELETED(M) || !M.mind || !M.client || occupant != M)
+				if(QDELETED(src) || QDELETED(M) || !M.mind || !M.client || occupant != M || M.stat != CONSCIOUS)
 					return TRUE
 				to_chat(M, "<span class='warning'>Transferring to virtual reality...</span>")
 				var/datum/component/virtual_reality/VR
