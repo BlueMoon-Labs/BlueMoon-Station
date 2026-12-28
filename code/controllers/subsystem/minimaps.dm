@@ -117,21 +117,28 @@ SUBSYSTEM_DEF(minimaps)
 	if(!SStgui)
 		return
 	for(var/datum/tgui/ui as anything in SStgui.open_uis.Copy())
-		if(QDELETED(ui) || ui.closing)
-			continue
-		var/datum/source = ui.src_object
-		var/mob/user = ui.user
-		if(QDELETED(source) || !user?.client)
-			continue
-		if(!source.update_minimap_assets(user))
-			continue
-		user.client.browse_queue_flush()
-		if(QDELETED(ui) || ui.closing || QDELETED(ui.src_object) || !ui.user || !ui.user.client)
-			continue
-		if(ui.initialized)
-			ui.send_full_update(force = TRUE, ignore_cooldown = TRUE)
-		else
-			ui.update_on_ready = TRUE
+		notify_ui_consumer(ui)
+
+// Досылка нужна и окну, которое зарегистрировалось уже после публикации карт.
+/datum/controller/subsystem/minimaps/proc/notify_ui_consumer(datum/tgui/ui)
+	if(!station_minimap || QDELETED(ui) || !ui.can_send_update())
+		return
+	var/datum/source = ui.src_object
+	var/mob/user = ui.user
+	ui.process_status()
+	if(ui.status < UI_UPDATE || !source.update_minimap_assets(user))
+		return
+	user?.client?.browse_queue_flush()
+	if(QDELETED(ui) || !ui.can_send_update() || ui.src_object != source || ui.user != user)
+		return
+	// Отправка ресурсов могла уступить тик, за это время доступ мог исчезнуть.
+	ui.process_status()
+	if(ui.status < UI_UPDATE)
+		return
+	if(ui.initialized)
+		ui.send_full_update(force = TRUE, ignore_cooldown = TRUE)
+	else
+		ui.update_on_ready = TRUE
 
 /// Обновляет ассеты миникарт в открытом интерфейсе потребителя.
 /datum/proc/update_minimap_assets(mob/user)

@@ -398,6 +398,8 @@ SUBSYSTEM_DEF(tgui)
 	var/list/uis = open_uis_by_src[key]
 	uis |= ui
 	open_uis |= ui
+	if(SSminimaps?.station_minimap)
+		INVOKE_ASYNC(SSminimaps, TYPE_PROC_REF(/datum/controller/subsystem/minimaps, notify_ui_consumer), ui)
 
 /**
  * private
