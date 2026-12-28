@@ -178,10 +178,16 @@ SUBSYSTEM_DEF(atoms)
 	// Список забирается целиком: LateInitialize() может уснуть, и параллельный вызов не должен вычистить его посреди обхода.
 	var/list/to_late_init = late_loaders
 	late_loaders = list()
-	for(var/atom/A as anything in to_late_init)
-		if(QDELETED(A))
-			continue
-		A.LateInitialize()
+	try
+		for(var/atom/A as anything in to_late_init)
+			if(QDELETED(A))
+				continue
+			A.LateInitialize()
+	catch(var/exception/late_init_error)
+		// Не оставляем декали без обновления, если последний проход прервался.
+		if(!mapload_runs)
+			flush_decal_updates()
+		throw late_init_error
 	testing("Late initialized [length(to_late_init)] atoms")
 
 	var/list/to_delete = queued_deletions
