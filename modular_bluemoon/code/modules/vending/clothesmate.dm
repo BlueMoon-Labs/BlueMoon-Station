@@ -17,6 +17,7 @@ GLOBAL_LIST_INIT(clothesmate_socks, list())
 			"name" = "Head",
 			"icon" = "hat-cowboy",
 			"products" = list(
+				/obj/item/clothing/head/bm/akula_helmet = 3,
 				/obj/item/clothing/head/allies = 5,
 				/obj/item/clothing/head/assu_helmet = 16,
 				/obj/item/clothing/head/basil_boys = 7,
