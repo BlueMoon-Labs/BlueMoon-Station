@@ -363,6 +363,9 @@ SUBSYSTEM_DEF(ticker)
 	GLOB.start_landmarks_list = shuffle(GLOB.start_landmarks_list) //Shuffle the order of spawn points so they dont always predictably spawn bottom-up and right-to-left
 	if(CONFIG_GET(flag/allow_ai))
 		setup_station_ai_infrastructure()
+	// Обязательный пул готовим до передачи тел: первые шаги игроков не должны
+	// совпадать с созданием четырёх уровней. Сам засев уступает тик порциями.
+	SSzclear.seed_initial_pool()
 	// Порядок стадий менять нельзя: экипировка ждёт созданных персонажей, манифест -
 	// экипированных, перенос ключей - записанных в манифест. Уступать тик между
 	// стадиями и внутри них - можно, каждая стадия сама по себе атомарной не является.

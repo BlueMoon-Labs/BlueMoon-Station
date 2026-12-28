@@ -83,9 +83,7 @@ PROCESSING_SUBSYSTEM_DEF(orbits)
 			new /datum/orbital_object/z_linked/phobos()
 		orbital_map.post_setup()
 	orbits_setup = TRUE
-	//WHITE-STEEL FIX: пул свободных z-уровней, чтобы при облёте объекты брали уровни из него, а не плодили новые.
-	//Засевается в фоне: уровни нужны только при облёте, а засев держал старт раунда (на Layenia до шести минут).
-	INVOKE_ASYNC(SSzclear, TYPE_PROC_REF(/datum/controller/subsystem/zclear, seed_initial_pool))
+	// Пул свободных уровней уже подготовлен ticker.setup() до передачи персонажей.
 	//Create initial ruins
 	for(var/i in 1 to initial_objective_beacons)
 		new /datum/orbital_object/z_linked/beacon/ruin()
