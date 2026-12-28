@@ -83,7 +83,9 @@ PROCESSING_SUBSYSTEM_DEF(orbits)
 			new /datum/orbital_object/z_linked/phobos()
 		orbital_map.post_setup()
 	orbits_setup = TRUE
-	// Пул свободных уровней уже подготовлен ticker.setup() до передачи персонажей.
+	// Пул готовится порциями в фоне: ожидание всех четырёх уровней блокирует
+	// выдачу персонажей на минуты, хотя мир продолжает обрабатывать тики.
+	INVOKE_ASYNC(SSzclear, TYPE_PROC_REF(/datum/controller/subsystem/zclear, seed_initial_pool))
 	//Create initial ruins
 	for(var/i in 1 to initial_objective_beacons)
 		new /datum/orbital_object/z_linked/beacon/ruin()
