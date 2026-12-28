@@ -188,16 +188,17 @@
 		return FALSE
 	update_icon()
 	A.unbolt()
-	. = 1
 	if(A && A.close())
 		if(machine_stat & NOPOWER || lostPower || !A || QDELETED(A))
 			goIdle(1)
-			return
+			return FALSE
 		A.bolt()
 		if(busy == CLOSING)
 			goIdle(1)
 	else
 		goIdle(1)
+		return FALSE
+	return TRUE
 
 /obj/machinery/doorButtons/airlock_controller/proc/cycleClose(obj/machinery/door/airlock/A)
 	if(QDELETED(A) || QDELETED(exteriorAirlock) || QDELETED(interiorAirlock))
