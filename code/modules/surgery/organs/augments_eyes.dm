@@ -69,6 +69,11 @@
 	if(active)
 		toggle()
 
+/obj/item/organ/cyberimp/eyes/hud/civilian
+	name = "Civilian HUD implant"
+	desc = "Глазной имплант, который показывает над членами экипажа значки должностей по их ID-картам."
+	HUD_type = DATA_HUD_SECURITY_BASIC
+
 /obj/item/organ/cyberimp/eyes/hud/medical
 	name = "Medical HUD implant"
 	desc = "These cybernetic eye implants will display a medical HUD over everything you see."
