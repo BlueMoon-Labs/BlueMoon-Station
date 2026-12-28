@@ -49,8 +49,12 @@
 			size_name = "огромного"
 		if(BALLS_SIZE_7)
 			size_name = "гигантского"
-		if(BALLS_SIZE_NEW_MAX)
+		if(BALLS_SIZE_8)
 			size_name = "абсолютно гигантского"
+		if(BALLS_SIZE_9)
+			size_name = "исполинского"
+		if(BALLS_SIZE_NEW_MAX)
+			size_name = "колоссального"
 		else
 			size_name = "плоского"
 

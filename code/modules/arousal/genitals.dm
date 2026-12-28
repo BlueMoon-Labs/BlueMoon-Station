@@ -529,6 +529,7 @@ GLOBAL_LIST_EMPTY(genital_slot_dna_features)
 			var/mutable_appearance/genital_overlay = mutable_appearance(accessory_icon, overlay_state, layer = -layers_num[layer])
 			if(do_center)
 				genital_overlay = center_image(genital_overlay, dim_x, dim_y)
+			genital_overlay.pixel_y += S.sprite_offset_y
 
 			// Редактор всегда получает исходный спрайт, независимо от надетой формы.
 			var/icon/uniform_mask = G != edit_organ ? uniform?.get_genital_mask(G.slot, accessory_icon, overlay_state) : null

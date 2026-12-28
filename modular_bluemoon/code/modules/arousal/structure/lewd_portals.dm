@@ -546,11 +546,12 @@
 
 	var/obj/item/organ/genital/testicles/balls_reference = owner.getorganslot(ORGAN_SLOT_TESTICLES)
 	if(balls_reference)
-		var/datum/sprite_accessory/balls_S = GLOB.balls_shapes_list[balls_reference.shape]
+		var/datum/sprite_accessory/genitals/testicles/balls_S = GLOB.balls_shapes_list[balls_reference.shape]
 		if(balls_S && balls_S.icon_state != "none")
 			var/mutable_appearance/balls_image = mutable_appearance(balls_S.icon, layer = ABOVE_MOB_LAYER - 0.1, plane = GAME_PLANE)
 			var/balls_aroused = balls_reference.aroused_state && balls_S.alt_aroused
-			balls_image.icon_state = "[ORGAN_SLOT_TESTICLES]_[balls_S.icon_state]_[balls_reference.size_to_state()][use_skintone ? "_s" : ""]_[balls_aroused]_FRONT"
+			var/balls_use_skintone = owner.dna.species.use_skintones && !owner.dna.skin_tone_override
+			balls_image.icon_state = balls_S.get_visible_sprite_state(balls_reference.size_to_state(), FALSE, balls_use_skintone, balls_aroused, "FRONT", ORGAN_SLOT_TESTICLES, owner)
 			if(use_skintone)
 				balls_image.color = SKINTONE2HEX(owner.skin_tone)
 			else
@@ -559,6 +560,7 @@
 						balls_image.color = "#[owner.dna.features["balls_color"]]"
 			if(balls_S.center)
 				balls_image = center_image(balls_image, balls_S.dimension_x, balls_S.dimension_y)
+			balls_image.pixel_y += balls_S.sprite_offset_y
 			SET_PLANE_EXPLICIT(balls_image, GAME_PLANE, src)
 			add_overlay(balls_image)
 

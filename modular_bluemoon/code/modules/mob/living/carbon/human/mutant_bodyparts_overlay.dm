@@ -172,8 +172,12 @@ GLOBAL_LIST_INIT(mutant_overlay_layer_bumps, list(
 		update_genitals()
 
 /mob/living/carbon/human/update_body_parts()
+	var/old_render_key = icon_render_key
 	. = ..()
 	update_body_hardlight()
+	// Замена ног и сжатие диги одеждой меняют вырезы, даже если размер органа прежний.
+	if(old_render_key != icon_render_key && getorganslot(ORGAN_SLOT_TESTICLES))
+		update_genitals()
 
 /mob/living/carbon/human/proc/update_body_hardlight()
 	if(!length(overlays_standing[BODY_HARDLIGHT_LAYER]) && !get_bodypart_effect_params(HAIR_APPEARANCE) && !has_common_layer(layers_for_apply_effect, GLOB.body_hardlight_layers) && !has_common_layer(rig_bodypart_effect_layers, GLOB.body_hardlight_layers))

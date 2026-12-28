@@ -73,7 +73,11 @@
 #define BALLS_SIZE_DEF_MAX	5	// размер мошонки которую можно сделать обычным спрайтам (не ново тг) (ограничивает и размер оргазма в обычном режиме)
 #define BALLS_SIZE_6		6
 #define BALLS_SIZE_7		7
-#define BALLS_SIZE_NEW_MAX	8	// размер мошонки которую можно сделать спрайтам с ново тг
+#define BALLS_SIZE_8		8
+#define BALLS_SIZE_9		9
+#define BALLS_SIZE_NEW_MAX	10	// Максимальный размер новых спрайтов.
+#define BALLS_SPRITE_HEIGHT	40
+#define BALLS_SPRITE_OFFSET_Y	-8 // Дополнительные строки кадра находятся ниже исходного тайла.
 
 #define CUM_RATE			2 // units per 10 seconds
 #define CUM_RATE_MULT		1

@@ -11,6 +11,9 @@
  * effectively removing the need of using the extra "_s". - Goku
  */
 
+/datum/sprite_accessory/genitals
+	var/sprite_offset_y = 0
+
 /datum/sprite_accessory/genitals/proc/uses_taur_icon(list/features, has_taur)
 	if(!has_taur || !taur_icon || (feat_taur && !features[feat_taur]))
 		return FALSE
@@ -283,6 +286,8 @@
 	icon = 'modular_bluemoon/icons/obj/genitals/testicles_onmob.dmi'
 	icon_state = "single"
 	name = "Single (New Tg)"
+	dimension_y = BALLS_SPRITE_HEIGHT
+	sprite_offset_y = BALLS_SPRITE_OFFSET_Y
 	max_sprite_size = BALLS_SIZE_NEW_MAX
 
 /datum/sprite_accessory/genitals/testicles/hidden
@@ -297,10 +302,54 @@
 	icon = 'modular_bluemoon/icons/obj/genitals/testicles_onmob.dmi'
 	icon_state = "sheath"
 	name = "Sheath (New Tg)"
+	dimension_y = BALLS_SPRITE_HEIGHT
+	sprite_offset_y = BALLS_SPRITE_OFFSET_Y
 	max_sprite_size = BALLS_SIZE_NEW_MAX
 
 /datum/sprite_accessory/genitals/testicles/get_visible_sprite_state(sprite_size, use_taur, use_skintone, aroused, layer_name, slot, mob/living/carbon/human/owner)
-	return "[slot]_[icon_state]_[clamp(sprite_size, BALLS_SIZE_MIN, max_sprite_size)][use_skintone ? "_s" : ""]_[aroused]_[layer_name]"
+	var/used_size = clamp(round(sprite_size), BALLS_SIZE_MIN, max_sprite_size)
+	var/state_prefix = "[slot]_[icon_state]_[used_size]"
+	var/state_suffix = "[use_skintone ? "_s" : ""]_[aroused]_[layer_name]"
+	if(max_sprite_size == BALLS_SIZE_NEW_MAX && used_size >= BALLS_SIZE_8)
+		var/body_variant = get_body_sprite_variant(owner)
+		if(body_variant)
+			var/body_state = "[state_prefix]_[body_variant][state_suffix]"
+			if(icon_exists(icon, body_state))
+				return body_state
+	return "[state_prefix][state_suffix]"
+
+/datum/sprite_accessory/genitals/testicles/proc/get_body_sprite_variant(mob/living/carbon/human/owner)
+	if(!owner || owner.have_tauric_body())
+		return null
+	var/obj/item/bodypart/left_leg = owner.get_bodypart(BODY_ZONE_L_LEG)
+	var/obj/item/bodypart/right_leg = owner.get_bodypart(BODY_ZONE_R_LEG)
+	// Вырезы рассчитаны на парные органические ноги из штатного набора.
+	if(!left_leg?.is_organic_limb() || !right_leg?.is_organic_limb())
+		return null
+	if(left_leg.base_bp_icon != DEFAULT_BODYPART_ICON_ORGANIC || right_leg.base_bp_icon != left_leg.base_bp_icon)
+		return null
+	if(left_leg.species_id != right_leg.species_id || left_leg.use_digitigrade != right_leg.use_digitigrade || left_leg.digitigrade_type != right_leg.digitigrade_type)
+		return null
+	if(!left_leg.use_digitigrade)
+		switch(left_leg.species_id)
+			if(SPECIES_HUMAN)
+				return "human"
+			if(SPECIES_MAMMAL)
+				return "mammal_planti"
+		return null
+	if(left_leg.use_digitigrade != FULL_DIGITIGRADE && left_leg.use_digitigrade != SQUISHED_DIGITIGRADE)
+		return null
+	switch(left_leg.species_id)
+		if(SPECIES_MAMMAL)
+			switch(left_leg.digitigrade_type)
+				if("digitigrade")
+					return "mammal_digi[left_leg.use_digitigrade]"
+				if("avian")
+					return "mammal_avian[left_leg.use_digitigrade]"
+		if("sergal")
+			if(left_leg.digitigrade_type == "digitigrade" && left_leg.use_digitigrade == FULL_DIGITIGRADE)
+				return "sergal_digi1"
+	return null
 
 //Vaginas
 /datum/sprite_accessory/genitals/vagina

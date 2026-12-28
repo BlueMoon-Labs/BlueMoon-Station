@@ -118,7 +118,7 @@
 		if(ORGAN_SLOT_VAGINA)
 			state += list(setup.preview_aroused, features["vag_shape"], features["vag_color"])
 		if(ORGAN_SLOT_TESTICLES)
-			state += list(features["balls_shape"], features["balls_size"], features["balls_color"])
+			state += list(features["balls_shape"], features["balls_size"], features["balls_color"], features["legs"])
 		if(ORGAN_SLOT_BREASTS)
 			state += list(
 				features["breasts_shape"], features["breasts_size"], features["breasts_color"],
