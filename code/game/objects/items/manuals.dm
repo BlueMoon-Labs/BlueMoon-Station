@@ -6,6 +6,26 @@
 	due_date = 0 // Game time in 1/10th seconds
 	unique = TRUE   // FALSE - Normal book, TRUE - Should not be treated as normal book, unable to be copied, unable to be modified
 
+/obj/item/book/manual/ai_handbook
+	name = "Station AI Handbook"
+	desc = "Карманная памятка NanoTrasen по эксплуатации станционного ИИ. Листы скреплены кольцами, а цветные закладки помогают быстро найти нужный раздел."
+	icon = 'icons/obj/ai_handbook.dmi'
+	icon_state = "ai_handbook"
+	w_class = WEIGHT_CLASS_SMALL
+	author = "NanoTrasen"
+	title = "Станционный ИИ - памятка для экипажа"
+	has_drm = TRUE
+
+/obj/item/book/manual/ai_handbook/attack_self(mob/user)
+	if(!user.can_read(src))
+		return
+	// Полный документ со своим оформлением переплёта и навигацией по листам.
+	var/static/handbook
+	if(!handbook)
+		handbook = replacetext(file2text('html/ai_handbook.html'), "{{ARTICLES}}", html_encode(file2text('html/ai_handbook.md')))
+	user << browse(handbook, "window=ai_handbook;size=800x800;can_resize=1;titlebar=1")
+	user.visible_message(span_notice("[user] открывает книгу «[title]» и начинает читать."))
+
 /obj/item/book/manual/hydroponics_pod_people
 	name = "The Human Harvest - From seed to market"
 	icon_state ="bookHydroponicsPodPeople"
