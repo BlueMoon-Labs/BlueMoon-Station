@@ -175,6 +175,8 @@
 	for(var/index in 1 to depth)
 		var/level_name = (index == 1) ? name : "[name] [index]"
 		created += SSmapping.add_new_zlevel(level_name, trait_sets[index])
+	for(var/datum/space_level/level as anything in created)
+		level.template_load_complete = FALSE
 
 	var/datum/space_level/first_level = created[1]
 
@@ -203,6 +205,8 @@
 		smooth_zlevel(level.z_value)
 	log_game("Z-level [name] loaded at [x],[y],[first_level.z_value][depth > 1 ? " (этажей: [depth])" : ""]")
 	on_map_loaded(first_level.z_value, parsed.bounds)
+	for(var/datum/space_level/level as anything in created)
+		level.template_load_complete = TRUE
 
 	SSmapping.loading_template = previous_template
 	return first_level
