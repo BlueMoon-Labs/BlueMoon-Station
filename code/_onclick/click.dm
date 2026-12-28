@@ -79,6 +79,12 @@
 			return CtrlMiddleClickOn(A)
 		else
 			return MiddleClickOn(A)
+	if(modifiers["shift"] && modifiers["right"] && isliving(src))
+		var/mob/living/shooter = src
+		if(shooter.vertical_fire_click(A, modifiers))
+			// Проходим обычные проверки атаки. Исходные параметры мыши нужны оружию для прицеливания.
+			modifiers["shift"] = FALSE
+			modifiers["right"] = FALSE
 	if(right_click_opens_menu(modifiers, A))
 		open_context_menu(A, params)
 		return

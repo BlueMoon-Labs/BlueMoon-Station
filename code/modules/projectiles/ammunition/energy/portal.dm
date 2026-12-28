@@ -14,7 +14,7 @@
 	. = ..()
 	gun = WEAKREF(wh)
 
-/obj/item/ammo_casing/energy/wormhole/throw_proj()
+/obj/item/ammo_casing/energy/wormhole/throw_proj(atom/target, turf/targloc, mob/living/user, params, spread, turf/vertical_origin)
 	. = ..()
 	if(istype(BB, /obj/item/projectile/beam/wormhole))
 		var/obj/item/projectile/beam/wormhole/WH = BB

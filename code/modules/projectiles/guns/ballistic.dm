@@ -190,6 +190,44 @@
 /obj/item/gun/ballistic/examine(mob/user)
 	. = ..()
 	. += "It has [get_ammo()] round\s remaining."
+	. += span_info("В боевом режиме посмотрите через проём вверх или вниз и нажмите Shift+ПКМ по цели на соседнем этаже.")
+
+// Только самостоятельный Shift+ПКМ по карте. ЛКМ при зажатой ПКМ и действия меню сохраняют своё назначение.
+/mob/living/proc/vertical_fire_click(atom/target, list/modifiers)
+	if(!looking_vertically || throw_mode || !modifiers || !modifiers[SHIFT_CLICK] || !modifiers[RIGHT_CLICK])
+		return FALSE
+	if(modifiers[CTRL_CLICK] || modifiers[ALT_CLICK] || modifiers[MIDDLE_CLICK] || modifiers[LEFT_CLICK] || modifiers["context_menu"])
+		return FALSE
+	if(modifiers["button"] && modifiers["button"] != RIGHT_CLICK)
+		return FALSE
+	if(QDELETED(target) || target.z != looking_holder?.z || (!isturf(target) && !isturf(target.loc)))
+		return FALSE
+	return istype(get_active_held_item(), /obj/item/gun/ballistic) && SEND_SIGNAL(src, COMSIG_COMBAT_MODE_CHECK, COMBAT_MODE_ACTIVE)
+
+// Глаз уже выбрал проём при взгляде. Проверяем именно его перед каждым патроном, в том числе после задержки очереди.
+/obj/item/gun/ballistic/proc/vertical_fire_origin(mob/living/user, atom/target, params)
+	if(QDELETED(user) || !isturf(user.loc) || !user.is_holding(src) || user.incapacitated() || HAS_TRAIT(user, TRAIT_HANDS_BLOCKED))
+		return null
+	if(!user.vertical_fire_click(target, params2list(params)))
+		return null
+	var/obj/effect/abstract/looking_holder/eye = user.looking_holder
+	if(QDELETED(eye) || eye.owner != user || eye.look_direction != user.looking_vertically || !isturf(eye.loc))
+		return null
+	if(user.client && (user.client.eye != eye || !in_view_range(user, target)))
+		return null
+	var/turf/exit_turf = eye.loc
+	var/turf/entry = locate(exit_turf.x, exit_turf.y, user.z)
+	var/direction = eye.look_direction
+	if(!entry || !entry.Adjacent(user, mover = chambered?.BB))
+		return null
+	var/turf/opening = direction == UP ? exit_turf : entry
+	// Снаряды заякорены, поэтому для проверки выхода используем оружие в руке.
+	if(!opening.shows_level_below() || can_z_move(direction, entry, z_move_flags = NONE) != exit_turf)
+		return null
+	var/static/list/clear_objects = list(/obj/structure/railing)
+	if(entry.is_blocked_turf(exclude_mobs = TRUE, ignore_atoms = clear_objects, type_list = TRUE) || exit_turf.is_blocked_turf(exclude_mobs = TRUE, ignore_atoms = clear_objects, type_list = TRUE))
+		return null
+	return exit_turf
 
 /obj/item/gun/ballistic/proc/get_ammo(countchambered = 1)
 	var/boolets = 0 //mature var names for mature people

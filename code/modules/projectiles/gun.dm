@@ -387,7 +387,10 @@
 	. = ..()
 	if(!CheckAttackCooldown(user, target, TRUE))
 		return
-	if(zoomable && target)
+	var/vertical_shot = istype(user) && target && target.z != user.z && istype(src, /obj/item/gun/ballistic)
+	if(vertical_shot && !user.vertical_fire_click(target, params2list(params)))
+		return
+	if(zoomable && target && !vertical_shot)
 		var/datum/component/scope/scope = GetComponent(/datum/component/scope)
 		if(scope?.tracker)
 			var/turf/scope_turf = scope.get_target_turf()
@@ -512,16 +515,24 @@
 		for(var/obj/item/gun/G in H.held_items)
 			if(G == src || G.weapon_weight >= WEAPON_MEDIUM)
 				continue
-			else if(G.can_trigger_gun(user) && G.can_shoot())
+			if(target.z != user.z && istype(src, /obj/item/gun/ballistic) && !istype(G, /obj/item/gun/ballistic))
+				continue
+			if(G.can_trigger_gun(user) && G.can_shoot())
 				if (HAS_TRAIT(H, TRAIT_AKIMBO))
 					bonus_spread = 20
 				else
 					bonus_spread += G.dual_wield_spread * G.dualwield_spread_mult
 				loop_counter++
 				var/stam_cost = G.getstamcost(user)
-				addtimer(CALLBACK(G, TYPE_PROC_REF(/obj/item/gun, process_fire), target, user, TRUE, params, null, bonus_spread, stam_cost), loop_counter)
+				addtimer(CALLBACK(G, TYPE_PROC_REF(/obj/item/gun, fire_offhand), target, user, params, bonus_spread, stam_cost, target.z != user.z), loop_counter)
 	var/stam_cost = getstamcost(user)
 	process_fire(target, user, TRUE, params, null, bonus_spread, stam_cost)
+
+// За время задержки стрелок или цель могут сменить этаж. Не превращаем выстрел через проём в обычный.
+/obj/item/gun/proc/fire_offhand(atom/target, mob/living/user, params, bonus_spread, stam_cost, vertical_shot)
+	if(vertical_shot && (QDELETED(user) || QDELETED(target) || target.z == user.z || !user.is_holding(src)))
+		return
+	return process_fire(target, user, TRUE, params, null, bonus_spread, stam_cost)
 
 /obj/item/gun/can_trigger_gun(mob/living/user)
 	. = ..()
@@ -574,7 +585,7 @@
 /obj/item/gun/proc/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0, stam_cost = 0)
 	if(user && !CHECK_MOBILITY(user, MOBILITY_USE))
 		return FALSE
-	if(zoomable)
+	if(zoomable && !(istype(src, /obj/item/gun/ballistic) && user && target && target.z != user.z))
 		var/datum/component/scope/scope = GetComponent(/datum/component/scope)
 		if(scope?.tracker)
 			var/turf/scope_turf = scope.get_target_turf()
@@ -611,11 +622,14 @@
 		randomized_gun_spread = rand(0, burst_spread)
 	var/randomized_bonus_spread = get_mod_spread(user, bonus_spread, randomized_gun_spread)
 
+	var/vertical_shot = user && target && target.z != user.z && istype(src, /obj/item/gun/ballistic)
 	if(burst_size > 1)
-		do_burst_shot(user, target, message, params, zone_override, sprd, randomized_gun_spread, randomized_bonus_spread, rand_spr, 1)
+		var/first_shot = do_burst_shot(user, target, message, params, zone_override, sprd, randomized_gun_spread, randomized_bonus_spread, rand_spr, 1)
+		if(vertical_shot && !first_shot)
+			return FALSE
 		for(var/i in 2 to burst_size)
 			sleep(burst_shot_delay)
-			if(QDELETED(src))
+			if(QDELETED(src) || !firing || (vertical_shot && (QDELETED(user) || QDELETED(target) || target.z == user.z)))
 				break
 			do_burst_shot(user, target, message, params, zone_override, sprd, randomized_gun_spread, randomized_bonus_spread, rand_spr, i, stam_cost)
 	else
@@ -623,13 +637,13 @@
 			sprd = round((rand() - 0.5) * DUALWIELD_PENALTY_EXTRA_MULTIPLIER * (randomized_gun_spread + randomized_bonus_spread))
 			before_firing(target,user)
 			if(!chambered.fire_casing(target, user, params, , suppressed, zone_override, sprd, src))
-				shoot_with_empty_chamber(user)
+				if(vertical_shot && chambered?.BB)
+					balloon_alert(user, "нет прохода для выстрела")
+				else
+					shoot_with_empty_chamber(user)
 				return
 			else
-				if(get_dist(user, target) <= 1) //Making sure whether the target is in vicinity for the pointblank shot
-					shoot_live_shot(user, 1, target, message, stam_cost)
-				else
-					shoot_live_shot(user, 0, target, message, stam_cost)
+				shoot_live_shot(user, in_range(user, target), target, message, stam_cost)
 				//Self-consuming guns (DROPDEL enchanted rifles) delete themselves
 				//inside shoot_live_shot. Re-chambering afterwards force-moves a
 				//fresh casing into a qdeleted gun, which then can never soft-GC.
@@ -663,14 +677,14 @@
 			sprd = round((((rand_spr/burst_size) * iteration) - (0.5 + (rand_spr * 0.25))) * (randomized_gun_spread + randomized_bonus_spread), 1)
 		before_firing(target,user)
 		if(!chambered.fire_casing(target, user, params, ,suppressed, zone_override, sprd, src))
-			shoot_with_empty_chamber(user)
+			if(target && target.z != user.z && istype(src, /obj/item/gun/ballistic) && chambered?.BB)
+				balloon_alert(user, "нет прохода для выстрела")
+			else
+				shoot_with_empty_chamber(user)
 			firing = FALSE
 			return FALSE
 		else
-			if(get_dist(user, target) <= 1) //Making sure whether the target is in vicinity for the pointblank shot
-				shoot_live_shot(user, 1, target, message, stam_cost)
-			else
-				shoot_live_shot(user, 0, target, message, stam_cost)
+			shoot_live_shot(user, in_range(user, target), target, message, stam_cost)
 			if (iteration >= burst_size)
 				firing = FALSE
 			//см. do_fire: самоуничтожающееся оружие не дочамберивает патрон

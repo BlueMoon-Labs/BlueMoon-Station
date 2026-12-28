@@ -862,6 +862,11 @@
 	last_process_realtime = REALTIMEOFDAY
 	fired = TRUE
 	register_combat_reference_signals()
+	// Во время размещения на выходе из проёма Moved() ещё не проверял попадания.
+	if(firer && firer.z != starting.z && istype(fired_from, /obj/item/gun/ballistic))
+		scan_moved_turf()
+		if(QDELETED(src))
+			return
 	play_fov_effect(starting, 6, "gunfire", angle = Angle - 180)
 	if(hitscan)
 		INVOKE_ASYNC(src, PROC_REF(process_hitscan))
@@ -1129,8 +1134,8 @@
 
 
 //Spread is FORCED!
-/obj/item/projectile/proc/preparePixelProjectile(atom/target, atom/source, params, spread = 0)
-	var/turf/curloc = get_turf(source)
+/obj/item/projectile/proc/preparePixelProjectile(atom/target, atom/source, params, spread = 0, turf/vertical_origin)
+	var/turf/curloc = vertical_origin || get_turf(source)
 	var/turf/targloc = get_turf(target)
 	if(!curloc)
 		qdel(src)
@@ -1141,7 +1146,7 @@
 	starting = curloc
 	original = target
 
-	if(isliving(source) && params)
+	if(isliving(source) && params && (!vertical_origin || findtext(params, "screen-loc=")))
 		var/list/calculated = calculate_projectile_angle_and_pixel_offsets(source, params)
 		p_x = calculated[2]
 		p_y = calculated[3]
