@@ -93,3 +93,20 @@
 
 #undef DEATHMATCH_STAMINA_RECOVERY
 #undef DEATHMATCH_BUFFER_RECOVERY
+
+// Варианты шагов для Dust 2 сведены из sec_boots, floor, asteroid и wood этого проекта с синтезированным ударом подошвы.
+/datum/deathmatch_lobby/team_deathmatch/proc/apply_dust2_footsteps(mob/living/carbon/human/body)
+	var/static/list/steps = list(
+		FOOTSTEP_FLOOR = list(
+			'sound/effects/footstep/tdm_stone1.ogg', 'sound/effects/footstep/tdm_stone2.ogg',
+			'sound/effects/footstep/tdm_stone3.ogg', 'sound/effects/footstep/tdm_stone4.ogg',
+		),
+		FOOTSTEP_SAND = list(
+			'sound/effects/footstep/tdm_sand1.ogg', 'sound/effects/footstep/tdm_sand2.ogg',
+			'sound/effects/footstep/tdm_sand3.ogg', 'sound/effects/footstep/tdm_sand4.ogg',
+		),
+		FOOTSTEP_WOOD = list('sound/effects/footstep/tdm_wood1.ogg', 'sound/effects/footstep/tdm_wood2.ogg'),
+	)
+	var/datum/component/footstep/footsteps = body.GetComponent(/datum/component/footstep)
+	if(footsteps)
+		footsteps.footstep_sounds = steps

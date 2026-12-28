@@ -125,6 +125,13 @@
 	if(!T)
 		return
 	var/mob/living/carbon/human/H = parent
+	// Индивидуальный набор звуков аватара сохраняет частоту шагов и правила тишины из prepare_step().
+	if(islist(footstep_sounds))
+		var/list/sounds = footstep_sounds[T.footstep] || footstep_sounds[FOOTSTEP_FLOOR]
+		if(length(sounds))
+			playsound(T, pick(sounds), 75 * volume, TRUE, e_range, frequency = get_rand_frequency_medium_range(), falloff_distance = 1)
+			play_fov_effect(H, 3, "footstep", dir = H.dir, ignore_self = FALSE)
+			return
 	if(HAS_TRAIT(H, TRAIT_NAGA_ANATOMY))
 		playsound(T, FOOTSTEP_SOUND_CRAWL, 35 * volume, TRUE, frequency = get_rand_frequency_medium_range(), falloff_distance = 1)
 		play_fov_effect(H, 3, "footstep", dir = H.dir, ignore_self = FALSE)

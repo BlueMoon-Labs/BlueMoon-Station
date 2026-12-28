@@ -101,11 +101,16 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 	/// so simultaneous games cannot listen in on each other.
 	var/radio_frequency_alpha = 0
 	var/radio_frequency_bravo = 0
+	var/datum/tdm_radar/radar
 
 /datum/deathmatch_lobby/team_deathmatch/New(...)
 	. = ..()
 	reset_loadout_presets()
 	allocate_radio_frequencies()
+
+/datum/deathmatch_lobby/team_deathmatch/Destroy()
+	QDEL_NULL(radar)
+	return ..()
 
 /// Hands this match two distinct odd frequencies in the unused 1501+ band.
 /datum/deathmatch_lobby/team_deathmatch/proc/allocate_radio_frequencies()
@@ -311,6 +316,8 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 		reflexes.teach(body)
 	body.apply_status_effect(/datum/status_effect/deathmatch_stamina)
 	register_round_damage_tracking(player)
+	if(istype(template, /datum/map_template/deathmatch/de_dust2))
+		apply_dust2_footsteps(body)
 
 	// One radio implant per round body, on this match's frequency for its team.
 	// The loadout cannot carry it: the Desert Eagle preset is shared by both
@@ -345,6 +352,8 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 /datum/deathmatch_lobby/team_deathmatch/begin_match()
 	if(!load_match_arena())
 		return FALSE
+	if(istype(template, /datum/map_template/deathmatch/de_dust2))
+		radar = new(arena.bounds)
 
 	// Anybody who joined before the first round has a team by now. The fallback
 	// covers a player datum made by a mode change or an admin edit.
@@ -441,6 +450,7 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 			log_game("Deathmatch: [to_string()] could not seat its host for round 1.")
 			return FALSE
 
+	radar?.start_round(players)
 	announce_to_players(span_boldnotice("Round [round_number] begins. First to [rounds_to_win] round wins takes the match. Kits: [round_kits_label()]."))
 	announce_to_players(span_notice("Both teams can slip bullets mid-jump and recover stamina quickly."))
 	announce_to_players(span_notice("[team_one_name] [team_one_score] - [team_two_score] [team_two_name]"))
@@ -639,6 +649,7 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 	if(is_finished() || !round_live)
 		return FALSE
 	round_live = FALSE
+	radar?.end_round()
 	// Invalidates the round timer that is still sitting on the timer queue.
 	round_token++
 	pending_damage_attacker = list()
@@ -666,6 +677,7 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 
 /datum/deathmatch_lobby/team_deathmatch/end_lobby(delete_arena = TRUE, reason = "")
 	var/was_running = state == DM_LOBBY_RUNNING
+	QDEL_NULL(radar)
 	. = ..()
 	// Если оставшийся на арене моб помешал полной выгрузке, всё равно убираем вещи матча.
 	if(. && was_running && delete_arena && arena?.is_loaded())
