@@ -11,7 +11,6 @@
 	var/autofire_shot_delay = 0.3 SECONDS //Time between individual shots.
 	var/mouse_status = AUTOFIRE_MOUSEUP //This seems hacky but there can be two MouseDown() without a MouseUp() in between if the user holds click and uses alt+tab, printscreen or similar.
 	var/vertical_fire = FALSE
-	var/track_shift = FALSE
 
 	COOLDOWN_DECLARE(next_shot_cd)
 
@@ -124,8 +123,8 @@
 		return
 	if(!isturf(source.mob.loc)) //No firing inside lockers and stuff.
 		return
-	var/vertical_click = modifiers[SHIFT_CLICK] && modifiers[RIGHT_CLICK]
-	if((modifiers[SHIFT_CLICK] || modifiers[RIGHT_CLICK]) && (!vertical_click || !shooter.looking_vertically))
+	var/vertical_click = shooter.looking_vertically && istype(parent, /obj/item/gun/ballistic)
+	if(modifiers[SHIFT_CLICK] || (modifiers[RIGHT_CLICK] && !vertical_click))
 		return
 	if(!vertical_click && get_dist(source.mob, _target) < 2) //Adjacent clicking.
 		return
@@ -138,10 +137,11 @@
 			CRASH("Failed to get the turf under clickcatcher")
 
 	if(vertical_click)
-		if(!shooter.vertical_fire_click(_target, modifiers) || shooter.active_context_menu || shooter.click_intercept || source.click_intercept || _target.IsObscured())
+		if(!shooter.vertical_fire_click(modifiers) || shooter.active_context_menu || shooter.click_intercept || source.click_intercept)
 			return
-	else if(shooter.looking_vertically && _target.z != shooter.z && istype(parent, /obj/item/gun/ballistic))
-		return
+		_target = shooter.vertical_fire_target(_target)
+		if(!_target || _target.IsObscured())
+			return
 	if(SEND_SIGNAL(src, COMSIG_AUTOFIRE_ONMOUSEDOWN, source, _target, location, control, params) & COMPONENT_AUTOFIRE_ONMOUSEDOWN_BYPASS)
 		return
 
@@ -156,8 +156,6 @@
 	target_loc = get_turf(target)
 	mouse_parameters = params
 	vertical_fire = vertical_click
-	// При клиентском макросе Shift сервер получает модификатор только вместе с событиями мыши.
-	track_shift = vertical_fire && ("Shift" in source.keys_held)
 	start_autofiring()
 
 
@@ -218,7 +216,6 @@
 	target_loc = null
 	mouse_parameters = null
 	vertical_fire = FALSE
-	track_shift = FALSE
 
 /datum/component/automatic_fire/proc/on_mouse_drag(client/source, atom/src_object, atom/over_object, turf/src_location, turf/over_location, src_control, over_control, params)
 	SIGNAL_HANDLER
@@ -236,8 +233,11 @@
 		target = new_target
 		target_loc = new_target
 		return
-	target = over_object
-	target_loc = get_turf(over_object)
+	target = vertical_fire ? shooter.vertical_fire_target(over_object) : over_object
+	if(vertical_fire && !target)
+		stop_autofiring()
+		return
+	target_loc = get_turf(target)
 	mouse_parameters = params
 
 
@@ -247,12 +247,8 @@
 	if(QDELETED(target) || get_turf(target) != target_loc) //Target moved or got destroyed since we last aimed.
 		target = target_loc //So we keep firing on the emptied tile until we move our mouse and find a new target.
 	if(vertical_fire)
-		if(!clicker || clicker.mob != shooter || !target || target.z != shooter.looking_holder?.z || shooter.get_active_held_item() != parent)
-			stop_autofiring()
-			return FALSE
-		if("Shift" in clicker.keys_held)
-			track_shift = TRUE
-		else if(track_shift)
+		if(!clicker || clicker.mob != shooter || !target || target.z != shooter.looking_holder?.z \
+			|| shooter.get_active_held_item() != parent || !shooter.can_fire_vertically())
 			stop_autofiring()
 			return FALSE
 	else if(shooter.looking_vertically && target?.z != shooter.z && istype(parent, /obj/item/gun/ballistic))

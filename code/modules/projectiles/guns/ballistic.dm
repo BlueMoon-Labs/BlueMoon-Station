@@ -190,25 +190,42 @@
 /obj/item/gun/ballistic/examine(mob/user)
 	. = ..()
 	. += "It has [get_ammo()] round\s remaining."
-	. += span_info("В боевом режиме посмотрите через проём вверх или вниз и нажмите Shift+ПКМ по цели на соседнем этаже.")
+	. += span_info("В боевом режиме удерживайте клавишу взгляда вверх или вниз у проёма и стреляйте по цели ЛКМ или ПКМ.")
 
-// Только самостоятельный Shift+ПКМ по карте. ЛКМ при зажатой ПКМ и действия меню сохраняют своё назначение.
-/mob/living/proc/vertical_fire_click(atom/target, list/modifiers)
-	if(!looking_vertically || throw_mode || !modifiers || !modifiers[SHIFT_CLICK] || !modifiers[RIGHT_CLICK])
+// Кнопка нужна при нажатии: события перетаскивания при автоогне могут не содержать button.
+/mob/living/proc/vertical_fire_click(list/modifiers)
+	if(!looking_vertically || !modifiers || modifiers[SHIFT_CLICK] || modifiers[CTRL_CLICK] || modifiers[ALT_CLICK] || modifiers[MIDDLE_CLICK] || modifiers["context_menu"])
 		return FALSE
-	if(modifiers[CTRL_CLICK] || modifiers[ALT_CLICK] || modifiers[MIDDLE_CLICK] || modifiers[LEFT_CLICK] || modifiers["context_menu"])
+	var/button = modifiers["button"]
+	if(modifiers[RIGHT_CLICK] || button == RIGHT_CLICK)
+		if(modifiers[LEFT_CLICK] || (button && button != RIGHT_CLICK))
+			return FALSE
+	else if(button ? button != LEFT_CLICK : !modifiers[LEFT_CLICK])
 		return FALSE
-	if(modifiers["button"] && modifiers["button"] != RIGHT_CLICK)
+	return can_fire_vertically()
+
+/mob/living/proc/can_fire_vertically()
+	if(!looking_vertically || QDELETED(looking_holder) || looking_holder.z == z || throw_mode || !istype(get_active_held_item(), /obj/item/gun/ballistic))
 		return FALSE
-	if(QDELETED(target) || target.z != looking_holder?.z || (!isturf(target) && !isturf(target.loc)))
-		return FALSE
-	return istype(get_active_held_item(), /obj/item/gun/ballistic) && SEND_SIGNAL(src, COMSIG_COMBAT_MODE_CHECK, COMBAT_MODE_ACTIVE)
+	return SEND_SIGNAL(src, COMSIG_COMBAT_MODE_CHECK, COMBAT_MODE_ACTIVE)
+
+// Прозрачный проём пропускает клик к полу под ним. При взгляде вверх целимся в эту же точку на этаже камеры.
+/mob/living/proc/vertical_fire_target(atom/target)
+	if(QDELETED(looking_holder) || QDELETED(target) || (!isturf(target) && !isturf(target.loc)))
+		return null
+	if(target.z == looking_holder.z)
+		return target
+	if(looking_vertically == UP && target.z == z)
+		var/turf/above = GET_TURF_ABOVE(get_turf(target))
+		if(above?.z == looking_holder.z && above.shows_level_below())
+			return above
+	return null
 
 // Глаз уже выбрал проём при взгляде. Проверяем именно его перед каждым патроном, в том числе после задержки очереди.
-/obj/item/gun/ballistic/proc/vertical_fire_origin(mob/living/user, atom/target, params)
+/obj/item/gun/ballistic/proc/vertical_fire_origin(mob/living/user, atom/target)
 	if(QDELETED(user) || !isturf(user.loc) || !user.is_holding(src) || user.incapacitated() || HAS_TRAIT(user, TRAIT_HANDS_BLOCKED))
 		return null
-	if(!user.vertical_fire_click(target, params2list(params)))
+	if(!user.can_fire_vertically() || user.vertical_fire_target(target) != target)
 		return null
 	var/obj/effect/abstract/looking_holder/eye = user.looking_holder
 	if(QDELETED(eye) || eye.owner != user || eye.look_direction != user.looking_vertically || !isturf(eye.loc))

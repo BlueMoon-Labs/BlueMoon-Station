@@ -388,7 +388,7 @@
 	if(!CheckAttackCooldown(user, target, TRUE))
 		return
 	var/vertical_shot = istype(user) && target && target.z != user.z && istype(src, /obj/item/gun/ballistic)
-	if(vertical_shot && !user.vertical_fire_click(target, params2list(params)))
+	if(vertical_shot && (!user.vertical_fire_click(params2list(params)) || user.vertical_fire_target(target) != target))
 		return
 	if(zoomable && target && !vertical_shot)
 		var/datum/component/scope/scope = GetComponent(/datum/component/scope)

@@ -6,7 +6,7 @@
 		var/turf/shooter_turf = get_turf(user)
 		if(targloc.z != shooter_turf?.z)
 			var/obj/item/gun/ballistic/weapon = fired_from
-			vertical_origin = weapon.vertical_fire_origin(user, target, params)
+			vertical_origin = weapon.vertical_fire_origin(user, target)
 			if(!vertical_origin)
 				return FALSE
 	ready_proj(target, user, quiet, zone_override, fired_from)

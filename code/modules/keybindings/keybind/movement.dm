@@ -182,14 +182,14 @@
 	hotkey_keys = list("P")
 	name = "look_up"
 	full_name = "Посмотреть вверх"
-	description = "Пока клавиша зажата, вы смотрите на этаж выше сквозь дыру в потолке над собой или рядом."
+	description = "Удерживайте у открытого края или под проёмом, чтобы видеть этаж выше. В боевом режиме стреляйте по цели ЛКМ или ПКМ."
 	look_direction = UP
 
 /datum/keybinding/living/look_vertically/down_level
 	hotkey_keys = list(";")
 	name = "look_down"
 	full_name = "Посмотреть вниз"
-	description = "Пока клавиша зажата, вы смотрите на этаж ниже сквозь дыру в полу под собой или рядом."
+	description = "Удерживайте у открытого края или перил, чтобы видеть этаж ниже. В боевом режиме стреляйте по цели ЛКМ или ПКМ."
 	look_direction = DOWN
 
 /datum/keybinding/mob/toggle_move_intent
