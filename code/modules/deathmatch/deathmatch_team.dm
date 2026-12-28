@@ -309,6 +309,13 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 	var/mob/living/carbon/human/body = player?.vr_body
 	if(!istype(body) || isnull(body.mind))
 		return FALSE
+	// Каждый раунд создаёт новое тело, а комплект выдаётся ещё до подключения клиента.
+	SEND_SIGNAL(body, COMSIG_ENABLE_COMBAT_MODE, TRUE, FALSE)
+	if(!body.get_active_held_item() && istype(body.get_inactive_held_item(), /obj/item/gun/ballistic))
+		body.swap_hand(body.get_inactive_hand_index())
+	var/obj/item/gun/ballistic/weapon = body.get_active_held_item()
+	if(istype(weapon) && weapon.fire_select == SELECT_FULLY_AUTOMATIC)
+		SEND_SIGNAL(weapon, COMSIG_GUN_AUTOFIRE_SELECTED, body)
 	// Бойцы TDM не получают раны, кровотечения и переломы от урона.
 	ADD_TRAIT(body, TRAIT_NEVER_WOUNDED, "team_deathmatch")
 	if(!istype(body.mind.martial_art, /datum/martial_art/deathmatch_reflex))

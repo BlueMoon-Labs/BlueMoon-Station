@@ -78,11 +78,13 @@
 	name = "Counter-Terrorist radio implant"
 	desc = "Командная рация контр-террористов: союзники слышат только вас."
 
-#define TDM_RADAR_SCALE 4
+#define TDM_RADAR_SCALE 3
 #define TDM_RADAR_DOT_RADIUS 3
 #define TDM_RADAR_MARGIN 2
-#define TDM_RADAR_MAX_TILES 25
-#define TDM_RADAR_PADDING 2
+#define TDM_RADAR_COLS 25
+#define TDM_RADAR_ROWS 21
+#define TDM_RADAR_PADDING 3
+#define TDM_RADAR_CACHE_LIMIT 256
 #define TDM_RADAR_CAPTION 16
 #define TDM_RADAR_PING_TIME (1 SECONDS)
 
@@ -94,12 +96,14 @@
 	var/icon/dot
 	var/icon/upper_dot
 	var/list/contacts = list()
+	var/list/sections = list()
 
 /datum/tdm_radar/New(list/arena_bounds)
 	. = ..()
 	bounds = arena_bounds
-	var/width = (bounds[MAP_MAXX] - bounds[MAP_MINX] + 1) * TDM_RADAR_SCALE
-	var/height = (bounds[MAP_MAXY] - bounds[MAP_MINY] + 1) * TDM_RADAR_SCALE
+	// Один пиксель на клетку. До отправки в HUD увеличиваем только вырезку вокруг игрока.
+	var/width = bounds[MAP_MAXX] - bounds[MAP_MINX] + 1
+	var/height = bounds[MAP_MAXY] - bounds[MAP_MINY] + 1
 	background = icon('html/blank.png')
 	background.Scale(width, height)
 	// Верхние проходы светлее, лестницы и площадки выделены золотистым.
@@ -112,9 +116,9 @@
 				tile_color = "#b58b53"
 			if((locate(/obj/structure/ladder) in tile) || (locate(/obj/structure/stairs) in tile))
 				tile_color = "#ffe3a4"
-			var/x = (tile.x - bounds[MAP_MINX]) * TDM_RADAR_SCALE + 1
-			var/y = (tile.y - bounds[MAP_MINY]) * TDM_RADAR_SCALE + 1
-			background.DrawBox(tile_color, x, y, x + TDM_RADAR_SCALE - 1, y + TDM_RADAR_SCALE - 1)
+			var/x = tile.x - bounds[MAP_MINX] + 1
+			var/y = tile.y - bounds[MAP_MINY] + 1
+			background.DrawBox(tile_color, x, y, x, y)
 
 	// Чёрная обводка сохраняет контраст на обоих этажах. Штрих сверху обозначает второй этаж.
 	dot = icon('html/blank.png')
@@ -131,9 +135,26 @@
 	end_round()
 	bounds = null
 	background = null
+	sections = null
 	dot = null
 	upper_dot = null
 	return ..()
+
+/datum/tdm_radar/proc/map_section(map_x, map_y, cols, rows)
+	var/key = "[map_x]:[map_y]:[cols]:[rows]"
+	var/icon/section = sections[key]
+	if(section)
+		return section
+	var/left = map_x - round(cols / 2) + 1
+	var/bottom = map_y - round(rows / 2) + 1
+	section = icon(background)
+	// За краем арены Crop оставляет прозрачные поля, центр при этом не смещается.
+	section.Crop(left, bottom, left + cols - 1, bottom + rows - 1)
+	section.Scale(cols * TDM_RADAR_SCALE, rows * TDM_RADAR_SCALE)
+	if(length(sections) >= TDM_RADAR_CACHE_LIMIT)
+		sections.Cut(1, 2)
+	sections[key] = section
+	return section
 
 /datum/tdm_radar/proc/start_round(list/players)
 	for(var/datum/deathmatch_player/player as anything in players)
@@ -165,50 +186,21 @@
 	maptext_height = TDM_RADAR_CAPTION
 	maptext_y = 2
 	var/atom/movable/screen/tdm_viewport/viewport
-	var/atom/movable/screen/tdm_chart/chart
-	var/center_x
-	var/center_y
+	var/cols
+	var/rows
+	var/list/markers = list()
 
-// Маска неподвижна. У каждого игрока свой сдвиг общей карты вместе с видимыми ему метками.
 /atom/movable/screen/tdm_viewport
 	icon = null
 	layer = HUD_LAYER + 0.25
-	appearance_flags = APPEARANCE_UI | KEEP_TOGETHER
-	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	pixel_x = TDM_RADAR_PADDING
-	pixel_y = TDM_RADAR_PADDING + TDM_RADAR_CAPTION
-
-/atom/movable/screen/tdm_chart
-	icon = null
-	layer = HUD_LAYER + 0.5
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
 /atom/movable/screen/tdm_minimap/Initialize(mapload, datum/hud/hud_owner)
 	. = ..()
 	viewport = new
-	chart = new
-	viewport.vis_contents += chart
 	vis_contents += viewport
-
-/atom/movable/screen/tdm_minimap/Destroy()
-	QDEL_NULL(chart)
-	QDEL_NULL(viewport)
-	return ..()
-
-/atom/movable/screen/tdm_minimap/proc/resize(list/view_size)
-	var/width = min(view_size[1] + 2 * TDM_RADAR_MARGIN, TDM_RADAR_MAX_TILES) * TDM_RADAR_SCALE
-	var/height = min(view_size[2] + 2 * TDM_RADAR_MARGIN, TDM_RADAR_MAX_TILES) * TDM_RADAR_SCALE
-	if(center_x == width / 2 && center_y == height / 2)
-		return
-	center_x = width / 2
-	center_y = height / 2
-	var/icon/window = icon('html/blank.png')
-	window.Scale(width, height)
-	window.DrawBox("#101820", 1, 1, width, height)
-	viewport.icon = window
-	viewport.add_filter("bounds", 1, alpha_mask_filter(icon = window))
-	var/frame_width = width + 2 * TDM_RADAR_PADDING
-	var/frame_height = height + 2 * TDM_RADAR_PADDING + TDM_RADAR_CAPTION
+	var/frame_width = TDM_RADAR_COLS * TDM_RADAR_SCALE + 2 * TDM_RADAR_PADDING
+	var/frame_height = TDM_RADAR_ROWS * TDM_RADAR_SCALE + 2 * TDM_RADAR_PADDING + TDM_RADAR_CAPTION
 	var/icon/frame = icon('html/blank.png')
 	frame.Scale(frame_width, frame_height)
 	frame.DrawBox("#697780", 1, 1, frame_width, frame_height)
@@ -217,6 +209,18 @@
 	maptext_width = frame_width
 	// Оставляем справа место под колонку оповещений и индикаторов здоровья.
 	screen_loc = "EAST:[-frame_width - 6],NORTH:[world.icon_size - frame_height - 4]"
+
+/atom/movable/screen/tdm_minimap/Destroy()
+	QDEL_LIST_ASSOC_VAL(markers)
+	QDEL_NULL(viewport)
+	return ..()
+
+// Размер рамки постоянный при смене обзора и прицеливании.
+/atom/movable/screen/tdm_minimap/proc/resize(list/view_size)
+	cols = min(2 * (round(view_size[1] / 2) + TDM_RADAR_MARGIN) + 1, TDM_RADAR_COLS)
+	rows = min(2 * (round(view_size[2] / 2) + TDM_RADAR_MARGIN) + 1, TDM_RADAR_ROWS)
+	viewport.pixel_x = TDM_RADAR_PADDING + (TDM_RADAR_COLS - cols) * TDM_RADAR_SCALE / 2
+	viewport.pixel_y = TDM_RADAR_PADDING + TDM_RADAR_CAPTION + (TDM_RADAR_ROWS - rows) * TDM_RADAR_SCALE / 2
 
 /atom/movable/screen/tdm_dot
 	icon = null
@@ -231,9 +235,11 @@
 	var/team
 	var/datum/hud/panel_hud
 	var/atom/movable/screen/tdm_minimap/panel
-	var/atom/movable/screen/tdm_dot/self_dot
-	var/atom/movable/screen/tdm_dot/ally_dot
-	var/atom/movable/screen/tdm_dot/enemy_dot
+	var/map_x
+	var/map_y
+	var/ping_x
+	var/ping_y
+	var/ping_level
 	var/area/zone
 	var/level
 	var/ping_until = 0
@@ -244,13 +250,6 @@
 	radar = owner
 	body = fighter
 	team = fighter_team
-	self_dot = new
-	self_dot.layer = HUD_LAYER + 3
-	ally_dot = new
-	ally_dot.color = "#46ff70"
-	enemy_dot = new
-	enemy_dot.color = "#ff4141"
-	enemy_dot.layer = HUD_LAYER + 2
 	RegisterSignal(body, COMSIG_MOVABLE_MOVED, PROC_REF(on_moved))
 	RegisterSignal(body, COMSIG_MOB_HUD_CREATED, PROC_REF(attach_map))
 	RegisterSignal(body, COMSIG_MOB_CLIENT_CHANGE_VIEW, PROC_REF(on_view_changed))
@@ -263,9 +262,13 @@
 	radar.contacts -= body
 	QDEL_NULL(panel)
 	panel_hud = null
-	QDEL_NULL(self_dot)
-	QDEL_NULL(ally_dot)
-	QDEL_NULL(enemy_dot)
+	for(var/mob/living/other as anything in radar.contacts)
+		var/datum/tdm_contact/viewer = radar.contacts[other]
+		if(viewer.panel)
+			var/atom/movable/screen/tdm_dot/marker = viewer.panel.markers[src]
+			viewer.panel.vis_contents -= marker
+			viewer.panel.markers -= src
+			qdel(marker)
 	zone = null
 	body = null
 	radar = null
@@ -297,15 +300,18 @@
 	panel = new(null, panel_hud)
 	RegisterSignal(panel, COMSIG_PARENT_QDELETING, PROC_REF(on_panel_deleted))
 	panel.resize(getviewsize(source.client.view))
-	panel.chart.icon = radar.background
 	for(var/mob/living/other as anything in radar.contacts)
 		var/datum/tdm_contact/contact = radar.contacts[other]
+		var/atom/movable/screen/tdm_dot/marker = new
+		panel.markers[contact] = marker
+		panel.vis_contents += marker
 		if(contact == src)
-			panel.chart.vis_contents += self_dot
+			marker.layer = HUD_LAYER + 3
 		else if(contact.team == team)
-			panel.chart.vis_contents += contact.ally_dot
+			marker.color = "#46ff70"
 		else
-			panel.chart.vis_contents += contact.enemy_dot
+			marker.color = "#ff4141"
+			marker.layer = HUD_LAYER + 2
 	panel_hud.infodisplay += panel
 	if(panel_hud.hud_version != HUD_STYLE_NOHUD)
 		body.client.screen += panel
@@ -322,10 +328,10 @@
 /datum/tdm_contact/proc/on_moved(mob/living/source, atom/old_loc, movement_dir, forced)
 	SIGNAL_HANDLER
 	// Другой обработчик этого же перемещения мог уже завершить сеанс ВР.
-	if(QDELETED(src))
+	if(QDELETED(src) || old_loc == body.loc)
 		return
 	update_position()
-	if(forced || old_loc == body.loc || !isturf(old_loc) || !isturf(body.loc) || body.m_intent != MOVE_INTENT_RUN)
+	if(forced || !isturf(old_loc) || !isturf(body.loc) || body.m_intent != MOVE_INTENT_RUN)
 		return
 	if(body.buckled || body.throwing || !CHECK_MOBILITY(body, MOBILITY_STAND) || (body.movement_type & (FLYING | VENTCRAWLING)))
 		return
@@ -337,17 +343,14 @@
 	if(!tile || tile.x < bounds[MAP_MINX] || tile.x > bounds[MAP_MAXX] \
 		|| tile.y < bounds[MAP_MINY] || tile.y > bounds[MAP_MAXY] \
 		|| tile.z < bounds[MAP_MINZ] || tile.z > bounds[MAP_MAXZ])
-		self_dot.icon = null
-		ally_dot.icon = null
 		zone = null
 		if(panel)
 			panel.alpha = 0
+		update_viewers(FALSE)
 		return
 	if(zone != tile.loc || level != tile.z)
 		zone = tile.loc
 		level = tile.z
-		self_dot.icon = level == bounds[MAP_MINZ] ? radar.dot : radar.upper_dot
-		ally_dot.icon = self_dot.icon
 		if(panel)
 			panel.alpha = 255
 			var/label = html_encode(replacetext(zone.name, "_", " "))
@@ -356,23 +359,49 @@
 			else if(istype(zone, /area/deathmatch/tdm/plant_b))
 				label = "Точка B"
 			panel.maptext = MAPTEXT("<div style='text-align:center;color:#ffffff;font-size:9px'>[label] · [level - bounds[MAP_MINZ] + 1] эт.</div>")
-	var/map_x = (tile.x - bounds[MAP_MINX]) * TDM_RADAR_SCALE + TDM_RADAR_SCALE / 2
-	var/map_y = (tile.y - bounds[MAP_MINY]) * TDM_RADAR_SCALE + TDM_RADAR_SCALE / 2
+	map_x = tile.x - bounds[MAP_MINX]
+	map_y = tile.y - bounds[MAP_MINY]
 	if(panel)
-		panel.chart.pixel_x = panel.center_x - map_x
-		panel.chart.pixel_y = panel.center_y - map_y
-	self_dot.pixel_x = map_x - TDM_RADAR_DOT_RADIUS
-	self_dot.pixel_y = map_y - TDM_RADAR_DOT_RADIUS
-	ally_dot.pixel_x = self_dot.pixel_x
-	ally_dot.pixel_y = self_dot.pixel_y
+		panel.viewport.icon = radar.map_section(map_x, map_y, panel.cols, panel.rows)
+		for(var/datum/tdm_contact/contact as anything in panel.markers)
+			update_marker(contact)
+	update_viewers(FALSE)
+
+// При движении меняется только своя метка у союзников. Враги получают снимок при шуме.
+/datum/tdm_contact/proc/update_viewers(enemies)
+	for(var/mob/living/other as anything in radar.contacts)
+		var/datum/tdm_contact/viewer = radar.contacts[other]
+		if(viewer != src && viewer.panel && viewer.zone && (viewer.team != team) == enemies)
+			viewer.update_marker(src)
+
+/datum/tdm_contact/proc/update_marker(datum/tdm_contact/contact)
+	var/atom/movable/screen/tdm_dot/marker = panel.markers[contact]
+	var/enemy = contact.team != team
+	if(enemy ? contact.ping_until <= world.time : !contact.zone)
+		marker.icon = null
+		return
+	var/dx = (enemy ? contact.ping_x : contact.map_x) - map_x
+	var/dy = (enemy ? contact.ping_y : contact.map_y) - map_y
+	if(abs(dx) > round(panel.cols / 2) || abs(dy) > round(panel.rows / 2))
+		marker.icon = null
+		return
+	var/marker_level = enemy ? contact.ping_level : contact.level
+	marker.icon = marker_level == radar.bounds[MAP_MINZ] ? radar.dot : radar.upper_dot
+	marker.pixel_x = TDM_RADAR_PADDING + round(TDM_RADAR_COLS * TDM_RADAR_SCALE / 2) + dx * TDM_RADAR_SCALE - TDM_RADAR_DOT_RADIUS
+	var/offset_y = round(TDM_RADAR_ROWS * TDM_RADAR_SCALE / 2) + dy * TDM_RADAR_SCALE - TDM_RADAR_DOT_RADIUS
+	// Штрих верхнего этажа тоже должен оставаться внутри рамки.
+	marker.pixel_y = TDM_RADAR_PADDING + TDM_RADAR_CAPTION + min(offset_y, TDM_RADAR_ROWS * TDM_RADAR_SCALE + TDM_RADAR_PADDING - radar.dot.Height() - 1)
 
 /datum/tdm_contact/proc/reveal_position()
 	if(!zone || body.stat == DEAD || !body.client)
 		return
-	enemy_dot.icon = self_dot.icon
-	enemy_dot.pixel_x = self_dot.pixel_x
-	enemy_dot.pixel_y = self_dot.pixel_y
+	var/changed = ping_until <= world.time || ping_x != map_x || ping_y != map_y || ping_level != level
+	ping_x = map_x
+	ping_y = map_y
+	ping_level = level
 	ping_until = world.time + TDM_RADAR_PING_TIME
+	if(changed)
+		update_viewers(TRUE)
 	if(!ping_timer)
 		ping_timer = addtimer(CALLBACK(src, PROC_REF(expire_ping)), TDM_RADAR_PING_TIME, TIMER_STOPPABLE)
 
@@ -381,12 +410,14 @@
 		ping_timer = addtimer(CALLBACK(src, PROC_REF(expire_ping)), ping_until - world.time, TIMER_STOPPABLE)
 		return
 	ping_timer = null
-	enemy_dot.icon = null
+	update_viewers(TRUE)
 
 #undef TDM_RADAR_SCALE
 #undef TDM_RADAR_DOT_RADIUS
 #undef TDM_RADAR_MARGIN
-#undef TDM_RADAR_MAX_TILES
+#undef TDM_RADAR_COLS
+#undef TDM_RADAR_ROWS
+#undef TDM_RADAR_CACHE_LIMIT
 #undef TDM_RADAR_PADDING
 #undef TDM_RADAR_CAPTION
 #undef TDM_RADAR_PING_TIME

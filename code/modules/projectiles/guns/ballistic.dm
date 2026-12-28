@@ -190,11 +190,11 @@
 /obj/item/gun/ballistic/examine(mob/user)
 	. = ..()
 	. += "It has [get_ammo()] round\s remaining."
-	. += span_info("В боевом режиме удерживайте клавишу взгляда вверх или вниз у проёма и стреляйте по цели ЛКМ или ПКМ.")
+	. += span_info("В боевом режиме у края проёма стреляйте по видимой цели внизу ЛКМ или ПКМ. Для обзора соседнего этажа удерживайте клавишу взгляда вверх или вниз.")
 
 // Кнопка нужна при нажатии: события перетаскивания при автоогне могут не содержать button.
 /mob/living/proc/vertical_fire_click(list/modifiers)
-	if(!looking_vertically || !modifiers || modifiers[SHIFT_CLICK] || modifiers[CTRL_CLICK] || modifiers[ALT_CLICK] || modifiers[MIDDLE_CLICK] || modifiers["context_menu"])
+	if(!modifiers || modifiers[SHIFT_CLICK] || modifiers[CTRL_CLICK] || modifiers[ALT_CLICK] || modifiers[MIDDLE_CLICK] || modifiers["context_menu"])
 		return FALSE
 	var/button = modifiers["button"]
 	if(modifiers[RIGHT_CLICK] || button == RIGHT_CLICK)
@@ -205,13 +205,28 @@
 	return can_fire_vertically()
 
 /mob/living/proc/can_fire_vertically()
-	if(!looking_vertically || QDELETED(looking_holder) || looking_holder.z == z || throw_mode || !istype(get_active_held_item(), /obj/item/gun/ballistic))
+	if(throw_mode || !isturf(loc) || !istype(get_active_held_item(), /obj/item/gun/ballistic))
+		return FALSE
+	if(looking_vertically)
+		if(QDELETED(looking_holder) || looking_holder.z == z || (client && client.eye != looking_holder))
+			return FALSE
+	else if(!client || client.eye != src)
 		return FALSE
 	return SEND_SIGNAL(src, COMSIG_COMBAT_MODE_CHECK, COMBAT_MODE_ACTIVE)
 
 // Прозрачный проём пропускает клик к полу под ним. При взгляде вверх целимся в эту же точку на этаже камеры.
 /mob/living/proc/vertical_fire_target(atom/target)
-	if(QDELETED(looking_holder) || QDELETED(target) || (!isturf(target) && !isturf(target.loc)))
+	if(QDELETED(target) || (!isturf(target) && !isturf(target.loc)))
+		return null
+	if(!looking_vertically)
+		// При обычном обзоре доступна только клетка непосредственно под прозрачным полом.
+		if(target.z == z)
+			return null
+		var/turf/cover = GET_TURF_ABOVE(get_turf(target))
+		if(cover?.z == z && cover.shows_level_below())
+			return target
+		return null
+	if(QDELETED(looking_holder))
 		return null
 	if(target.z == looking_holder.z)
 		return target
@@ -221,21 +236,30 @@
 			return above
 	return null
 
-// Глаз уже выбрал проём при взгляде. Проверяем именно его перед каждым патроном, в том числе после задержки очереди.
+// При взгляде используем проём камеры. При прямом клике вниз ищем край по направлению к цели.
 /obj/item/gun/ballistic/proc/vertical_fire_origin(mob/living/user, atom/target)
 	if(QDELETED(user) || !isturf(user.loc) || !user.is_holding(src) || user.incapacitated() || HAS_TRAIT(user, TRAIT_HANDS_BLOCKED))
 		return null
 	if(!user.can_fire_vertically() || user.vertical_fire_target(target) != target)
 		return null
-	var/obj/effect/abstract/looking_holder/eye = user.looking_holder
-	if(QDELETED(eye) || eye.owner != user || eye.look_direction != user.looking_vertically || !isturf(eye.loc))
+	if(user.client && !in_view_range(user, target))
 		return null
-	if(user.client && (user.client.eye != eye || !in_view_range(user, target)))
-		return null
-	var/turf/exit_turf = eye.loc
-	var/turf/entry = locate(exit_turf.x, exit_turf.y, user.z)
-	var/direction = eye.look_direction
-	if(!entry || !entry.Adjacent(user, mover = chambered?.BB))
+	var/direction = user.looking_vertically
+	var/turf/entry
+	var/turf/exit_turf
+	if(direction)
+		var/obj/effect/abstract/looking_holder/eye = user.looking_holder
+		if(eye.owner != user || eye.look_direction != direction || !isturf(eye.loc))
+			return null
+		exit_turf = eye.loc
+		entry = locate(exit_turf.x, exit_turf.y, user.z)
+	else
+		direction = DOWN
+		entry = user.loc
+		if(!entry.shows_level_below())
+			entry = get_step_towards(entry, GET_TURF_ABOVE(get_turf(target)))
+		exit_turf = GET_TURF_BELOW(entry)
+	if(!entry || !exit_turf || exit_turf.z != target.z || !entry.Adjacent(user, mover = chambered?.BB))
 		return null
 	var/turf/opening = direction == UP ? exit_turf : entry
 	// Снаряды заякорены, поэтому для проверки выхода используем оружие в руке.

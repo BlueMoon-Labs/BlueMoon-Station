@@ -81,7 +81,7 @@
 			return MiddleClickOn(A)
 	if(isliving(src))
 		var/mob/living/shooter = src
-		if(shooter.looking_vertically && shooter.vertical_fire_click(modifiers))
+		if((shooter.looking_vertically || (A.z && A.z != z)) && shooter.vertical_fire_click(modifiers))
 			var/atom/aim_target = shooter.vertical_fire_target(A)
 			if(aim_target)
 				// Обе кнопки проходят обычные проверки атаки с исходными координатами мыши.

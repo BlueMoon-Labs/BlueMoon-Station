@@ -1146,7 +1146,10 @@
 	starting = curloc
 	original = target
 
-	if(isliving(source) && params && (!vertical_origin || findtext(params, "screen-loc=")))
+	// Центр экрана может быть на другом этаже и в стороне от выхода из проёма.
+	if(vertical_origin && targloc)
+		setAngle(get_projectile_angle(vertical_origin, target) + spread)
+	else if(isliving(source) && params)
 		var/list/calculated = calculate_projectile_angle_and_pixel_offsets(source, params)
 		p_x = calculated[2]
 		p_y = calculated[3]

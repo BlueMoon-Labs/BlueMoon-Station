@@ -76,10 +76,10 @@
 		BB.starting = vertical_origin
 	BB.forceMove(curloc)
 
-	var/direct_target
+	var/atom/direct_target
 	if(targloc == curloc)
-		if(target) //if the target is right on our location we'll skip the travelling code in the proj's fire()
-			direct_target = target
+		// На выходе из проёма пуля ещё не двигалась, поэтому обычная проверка попадания по мобам не сработает.
+		direct_target = (vertical_origin && isturf(target)) ? (BB.select_target(curloc) || target) : target
 	if(!direct_target)
 		BB.preparePixelProjectile(target, user, params, spread, vertical_origin)
 	BB.fire(null, direct_target)
