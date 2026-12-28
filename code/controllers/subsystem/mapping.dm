@@ -640,6 +640,7 @@ GLOBAL_LIST_EMPTY(the_station_areas)
 
 	var/away_name
 	var/datum/space_level/away_level
+	possible_options = possible_options.Copy()
 	possible_options += "Custom"
 
 	var/answer = tgui_input_list(usr, "Выберите вариант.", "Миссия или ВР", possible_options)
@@ -651,25 +652,34 @@ GLOBAL_LIST_EMPTY(the_station_areas)
 			if(!mapfile)
 				return
 			away_name = "[mapfile] custom"
-			to_chat(usr,"<span class='notice'>Loading [away_name]...</span>")
-			// ztraits только именованным: третий позиционный у New() - кэш разбора, а у load_new_z() - ориентация.
-			var/datum/map_template/template = new(mapfile, choice)
-			away_level = template.load_new_z(ztraits = ztraits)
+			answer = mapfile
 		else
 			away_name = answer
-			to_chat(usr,"<span class='notice'>Loading [away_name]...</span>")
-			var/datum/map_template/template = new(away_name, choice)
-			away_level = template.load_new_z(ztraits = ztraits)
+	// Ручной путь участвует в той же блокировке, что и отложенная загрузка away/VR.
+	UNTIL(!GLOB.random_zlevel_loading)
+	if(!holder || !check_rights(R_FUN))
+		return
+	GLOB.random_zlevel_loading = TRUE
+	try
+		to_chat(src, span_notice("Загрузка [away_name]..."))
+		// ztraits только именованным: третий позиционный у New() — кэш разбора.
+		var/datum/map_template/template = new(answer, choice)
+		away_level = template.load_new_z(ztraits = ztraits)
+		if(away_level)
+			if(choice == AWAY_MISSION_NAME)
+				GLOB.roundstart_away_loaded = TRUE
+			else if(choice == VIRT_REALITY_NAME)
+				GLOB.roundstart_vr_loaded = TRUE
+	catch(var/exception/load_error)
+		GLOB.random_zlevel_loading = FALSE
+		throw load_error
+	GLOB.random_zlevel_loading = FALSE
 
 	message_admins("Admin [key_name_admin(usr)] has loaded [away_name] away mission.")
 	log_admin("Admin [key_name(usr)] has loaded [away_name] away mission.")
 	if(!away_level)
 		message_admins("Loading [away_name] failed!")
 		return
-	if(choice == AWAY_MISSION_NAME)
-		GLOB.roundstart_away_loaded = TRUE
-	else if(choice == VIRT_REALITY_NAME)
-		GLOB.roundstart_vr_loaded = TRUE
 
 /datum/controller/subsystem/mapping/proc/RequestBlockReservation(width, height, z, type = /datum/turf_reservation, turf_type_override, border_type_override)
 	UNTIL((!z || reservation_ready["[z]"]) && !clearing_reserved_turfs)
