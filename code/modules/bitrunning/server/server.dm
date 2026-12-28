@@ -731,10 +731,16 @@
 			qdel(landmark)
 
 /obj/machinery/quantum_server/proc/scrub_vdom()
+	var/start_tick = world.time
+	var/start_usage = TICK_USAGE_REAL
+	var/domain_type = generated_domain?.type
 	sever_connections()
 	clear_hostile_ghost_spawner()
+	var/disconnected = TICK_USAGE_REAL
 	purge_domain_creatures()
+	var/creatures_removed = TICK_USAGE_REAL
 	purge_domain_landmarks()
+	var/landmarks_removed = TICK_USAGE_REAL
 	SEND_SIGNAL(src, COMSIG_BITRUNNER_DOMAIN_SCRUBBED)
 
 	var/datum/lazy_template/virtual_domain/loaded_domain = generated_domain
@@ -768,7 +774,19 @@
 	spawned_threat_refs.Cut()
 	domain_boss_refs.Cut()
 
+	var/before_release = TICK_USAGE_REAL
 	qdel(loaded_domain, TRUE)
+	// Между тиками счётчик сбрасывается. Фоновая очистка клеток в этот замер не входит.
+	if(world.time != start_tick || !SStick_spikes)
+		return
+	var/end_usage = TICK_USAGE_REAL
+	var/cost_ms = TICK_DELTA_TO_MS(end_usage - start_usage)
+	if(cost_ms < SStick_spikes.slow_work_threshold_ms)
+		return
+	var/report = "[domain_type], мс: отключение [round(TICK_DELTA_TO_MS(disconnected - start_usage), 0.1)], " \
+		+ "мобы [round(TICK_DELTA_TO_MS(creatures_removed - disconnected), 0.1)], метки [round(TICK_DELTA_TO_MS(landmarks_removed - creatures_removed), 0.1)], " \
+		+ "сигналы и объекты [round(TICK_DELTA_TO_MS(before_release - landmarks_removed), 0.1)], удаление домена [round(TICK_DELTA_TO_MS(end_usage - before_release), 0.1)]"
+	SStick_spikes.record_slow_work("битран", report, cost_ms)
 
 /obj/machinery/quantum_server/proc/setup_hostile_ghost_spawner()
 	clear_hostile_ghost_spawner()
