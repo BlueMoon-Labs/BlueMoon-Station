@@ -169,6 +169,18 @@
 	keybindings_add_movement_repeat_macros(macrosets[SKIN_MACROSET_HOTKEYS], movement_keys, TRUE)
 	keybindings_add_movement_repeat_macros(macrosets[SKIN_MACROSET_CLASSIC_HOTKEYS], movement_keys, TRUE)
 	keybindings_add_movement_repeat_macros(macrosets[SKIN_MACROSET_CLASSIC_INPUT], movement_keys, FALSE)
+	// Взгляд получает явные +REP и +UP, но не добавляет направления движения.
+	var/list/look_macros = macrosets[prefs_override.hotkeys ? SKIN_MACROSET_HOTKEYS : SKIN_MACROSET_CLASSIC_HOTKEYS]
+	look_up_repeat_keys = null
+	var/static/regex/simple_key = regex("^\[A-Za-z0-9\]+$")
+	for(var/key in prefs_override.key_bindings)
+		if(!("look_up" in prefs_override.key_bindings[key]) || key == "Unbound" || keybind_is_mouse_button(key))
+			continue
+		if(!simple_key.Find(key) || findtext(key, "Ctrl") || findtext(key, "Alt") || findtext(key, "Shift"))
+			continue
+		if(!look_macros[key] || look_macros[key] == "\"KeyDown [key]\"")
+			LAZYADD(look_up_repeat_keys, key)
+	keybindings_add_movement_repeat_macros(look_macros, look_up_repeat_keys, TRUE)
 
 	// Меню BYOND на Shift+ПКМ: макросы Shift переключают right-click карты на клиенте. Свои макросы Shift не перебиваются.
 	for(var/macro_key in right_click_macros)

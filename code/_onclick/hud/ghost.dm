@@ -113,6 +113,7 @@
 	// Z
 
 	using = new /atom/movable/screen/language_menu(null, src)
+	using.screen_loc = ui_ghost_language_menu
 	using.icon = ui_style
 	static_inventory += using
 

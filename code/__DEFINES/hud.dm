@@ -226,6 +226,7 @@
 #define ui_ghost_dnr "SOUTH:6,CENTER+2:24"
 #define ui_ghost_options "SOUTH:6,CENTER+3:24"
 #define ui_ghost_minigames "SOUTH:6,CENTER+4:24"
+#define ui_ghost_language_menu "EAST-5:8,SOUTH:21"
 //UI position overrides for 1:1 screen layout. (default is 7:5)
 #define ui_overridden_resist "EAST-3:24,SOUTH+1:7"
 #define ui_clickdelay "CENTER,SOUTH+1:-31"

@@ -182,6 +182,8 @@
 /atom/movable/screen/tdm_minimap
 	icon = null
 	layer = HUD_LAYER
+	// Иначе BYOND добавляет поля ко всей карте по размеру иконки на крайней клетке HUD.
+	appearance_flags = APPEARANCE_UI | TILE_BOUND
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	maptext_height = TDM_RADAR_CAPTION
 	maptext_y = 2
@@ -193,6 +195,7 @@
 /atom/movable/screen/tdm_viewport
 	icon = null
 	layer = HUD_LAYER + 0.25
+	appearance_flags = APPEARANCE_UI | TILE_BOUND
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
 /atom/movable/screen/tdm_minimap/Initialize(mapload, datum/hud/hud_owner)
@@ -207,8 +210,12 @@
 	frame.DrawBox("#101820ed", 2, 2, frame_width - 1, frame_height - 1)
 	icon = frame
 	maptext_width = frame_width
-	// Оставляем справа место под колонку оповещений и индикаторов здоровья.
-	screen_loc = "EAST:[-frame_width - 6],NORTH:[world.icon_size - frame_height - 4]"
+	// Сдвигаем саму точку привязки внутрь экрана. Справа оставляем колонку оповещений.
+	var/right = frame_width + 6
+	var/top = frame_height + 4
+	var/tiles_x = CEILING(right / world.icon_size, 1)
+	var/tiles_y = CEILING(top / world.icon_size, 1)
+	screen_loc = "EAST-[tiles_x]:[tiles_x * world.icon_size - right],NORTH-[tiles_y - 1]:[tiles_y * world.icon_size - top]"
 
 /atom/movable/screen/tdm_minimap/Destroy()
 	QDEL_LIST_ASSOC_VAL(markers)
@@ -225,6 +232,7 @@
 /atom/movable/screen/tdm_dot
 	icon = null
 	layer = HUD_LAYER + 1
+	appearance_flags = APPEARANCE_UI | TILE_BOUND
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
 // Текущие координаты видят только владелец и союзники. У противников отдельная

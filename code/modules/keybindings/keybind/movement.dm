@@ -175,15 +175,49 @@
 
 /datum/keybinding/living/look_vertically/up(client/user)
 	var/mob/living/looker = user.mob
-	looker.end_look()
+	if(looker.looking_vertically == look_direction)
+		looker.end_look()
 	return TRUE
 
 /datum/keybinding/living/look_vertically/up_level
 	hotkey_keys = list("P")
 	name = "look_up"
-	full_name = "Посмотреть вверх"
-	description = "Удерживайте у открытого края или под проёмом, чтобы видеть этаж выше. В боевом режиме стреляйте по цели ЛКМ или ПКМ."
+	full_name = "Смотреть вверх (удерживать)"
+	description = "Зажмите клавишу и подойдите к проёму, чтобы видеть этаж выше. Отпустите, чтобы вернуть камеру. В боевом режиме стреляйте по цели ЛКМ или ПКМ."
+	special = TRUE
 	look_direction = UP
+
+/datum/keybinding/living/look_vertically/up_level/down(client/user)
+	if(user.held_look_up_key || !length(user.keys_held))
+		return TRUE
+	// KeyDown добавляет физическую клавишу в конец списка до вызова биндов.
+	user.held_look_up_key = user.keys_held[length(user.keys_held)]
+	var/mob/living/looker = user.mob
+	RegisterSignal(looker, COMSIG_MOVABLE_MOVED, PROC_REF(on_look_up_move))
+	RegisterSignal(looker, COMSIG_MOB_CLIENT_LOGOUT, PROC_REF(on_look_up_logout))
+	looker.look_vertically(UP, silent = TRUE)
+	return TRUE
+
+// Можно зажать клавишу заранее или пройти мимо нескольких проёмов, не нажимая её повторно.
+/datum/keybinding/living/look_vertically/up_level/proc/on_look_up_move(mob/living/looker, atom/old_loc, movement_dir, forced)
+	SIGNAL_HANDLER
+	if(!forced && !looker.looking_vertically && looker.client?.eye == looker && old_loc != looker.loc)
+		looker.look_vertically(UP, silent = TRUE)
+
+/datum/keybinding/living/look_vertically/up_level/proc/on_look_up_logout(mob/living/looker, client/user)
+	SIGNAL_HANDLER
+	if(user)
+		user.held_look_up_key = null
+	UnregisterSignal(looker, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_CLIENT_LOGOUT))
+	if(looker.looking_vertically == UP)
+		looker.end_look(reset_view = FALSE)
+
+/datum/keybinding/living/look_vertically/up_level/up(client/user)
+	if(!user.held_look_up_key || (user.held_look_up_key in user.keys_held))
+		return TRUE
+	user.held_look_up_key = null
+	UnregisterSignal(user.mob, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_CLIENT_LOGOUT))
+	return ..()
 
 /datum/keybinding/living/look_vertically/down_level
 	hotkey_keys = list(";")

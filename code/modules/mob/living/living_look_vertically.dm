@@ -48,7 +48,7 @@
 	if(!isturf(owner.loc))
 		update_container()
 	set_glide_size(container.glide_size)
-	var/turf/looking_turf = owner.get_looking_turf(look_direction)
+	var/turf/looking_turf = owner.get_looking_turf(look_direction, silent = TRUE)
 	if(!looking_turf)
 		owner.end_look()
 		return
@@ -72,7 +72,7 @@
 	return TRUE
 
 /// Переводит глаз на соседний этаж. Повторный вызов в другую сторону только возвращает взгляд.
-/mob/living/proc/look_vertically(direction)
+/mob/living/proc/look_vertically(direction, silent = FALSE)
 	if(looking_vertically == direction)
 		return FALSE
 	if(looking_vertically)
@@ -80,7 +80,7 @@
 		return FALSE
 	if(!can_look_vertically())
 		return FALSE
-	var/turf/looking_turf = get_looking_turf(direction)
+	var/turf/looking_turf = get_looking_turf(direction, silent)
 	if(!looking_turf)
 		return FALSE
 	changeNext_move(CLICK_CD_LOOK_UP)
@@ -98,13 +98,14 @@
 		reset_perspective()
 
 // Сначала пробуем свою клетку и направление взгляда, затем открытые края по сторонам и диагоналям.
-/mob/living/proc/get_looking_turf(direction)
+/mob/living/proc/get_looking_turf(direction, silent = FALSE)
 	var/turf/origin = get_turf(src)
 	if(!origin)
 		return null
 	var/turf/other_level = get_step_multiz(origin, direction)
 	if(!other_level)
-		to_chat(src, span_warning((direction == UP ? "Выше этажей нет." : "Ниже этажей нет.")))
+		if(!silent)
+			to_chat(src, span_warning((direction == UP ? "Выше этажей нет." : "Ниже этажей нет.")))
 		return null
 	if(can_see_through_edge(origin, other_level, direction))
 		return other_level
@@ -117,7 +118,8 @@
 		var/turf/neighbour = get_step(other_level, side)
 		if(can_see_through_edge(get_step(origin, side), neighbour, direction))
 			return neighbour
-	to_chat(src, span_warning((direction == UP ? "Рядом нет открытого прохода наверх." : "Рядом нет открытого прохода вниз.")))
+	if(!silent)
+		to_chat(src, span_warning((direction == UP ? "Рядом нет открытого прохода наверх." : "Рядом нет открытого прохода вниз.")))
 	return null
 
 // Проём над сплошной стеной и диагональ за закрытым углом не подходят для взгляда.

@@ -1,3 +1,7 @@
+/client
+	var/held_look_up_key
+	var/list/look_up_repeat_keys
+
 // Clients aren't datums so we have to define these procs indpendently.
 // These verbs are called for all key press and release events
 /client/verb/keyDown(_key as text)
@@ -152,6 +156,10 @@
 		var/datum/keybinding/kb = GLOB.keybindings_by_name[kb_name]
 		if(kb.can_use(src))
 			kb.up(src)
+	// У комбинации с модификатором в списке одиночной клавиши нет исходного бинда.
+	if(held_look_up_key == _key && isliving(mob))
+		var/datum/keybinding/looking = GLOB.keybindings_by_name["look_up"]
+		looking.up(src)
 	holder?.key_up(_key, src)
 	mob?.focus?.key_up(_key, src)
 	mob?.update_mouse_pointer()
@@ -163,6 +171,9 @@
 			move_delay = keybindings_idle_move_delay(move_delay, world.time, world.tick_lag)
 		return
 	release_expired_movement_keys()
+	// Потерянное при смене фокуса отпускание не должно оставлять камеру наверху.
+	if(held_look_up_key && LAZYFIND(look_up_repeat_keys, held_look_up_key) && world.time >= max(keys_held[held_look_up_key], last_movement_key_repeat) + MOVEMENT_KEY_REPEAT_TIMEOUT)
+		keyUp(held_look_up_key)
 	holder?.keyLoop(src)
 	mob?.focus?.keyLoop(src)
 
