@@ -53,6 +53,7 @@
 	// run its bindings and only needs to renew the movement lease.
 	if(was_held)
 		return
+	LAZYSET(keys_pressed_at, _key, world.time)
 	if(length(keys_held) == 1 && !(src in SSinput.active_clients))
 		// После простоя берём границу текущего тика, не сокращая действующий штраф.
 		if(mob?.focus && move_delay < world.time)
@@ -139,6 +140,7 @@
 	if(!was_held)
 		return
 	keys_held -= _key
+	LAZYREMOVE(keys_pressed_at, _key)
 	last_activity = world.time
 	var/movement = movement_keys[_key]
 	if(movement && was_held && !(next_move_dir_add & movement))
