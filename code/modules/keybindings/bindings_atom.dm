@@ -68,10 +68,7 @@
 /atom/movable/keyLoop(client/user)
 	var/movement_dir = keybindings_calculate_movement_dir(user.keys_held, user.movement_keys, user.next_move_dir_add, user.next_move_dir_sub)
 
-	// SSinput runs this for every client on every tick. An idle client has
-	// nothing to face and nothing to flush, so don't walk the whole Move() chain -
-	// but do keep the movement baseline current, which is the only other thing
-	// /client/Move() did on an idle tick.
+	// Модификаторы без направления тоже не должны давать лишний шаг.
 	if(!keybindings_has_movement_input(movement_dir, user.next_move_dir_add, user.next_move_dir_sub))
 		user.move_delay = keybindings_idle_move_delay(user.move_delay, world.time, world.tick_lag)
 		return

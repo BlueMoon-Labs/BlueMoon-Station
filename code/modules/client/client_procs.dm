@@ -1175,6 +1175,7 @@ GLOBAL_VAR_INIT(last_churn_alert, 0)
 		SStick_spikes.record_slow_work("логаут", report, destroy_cost_ms)
 
 /client/Destroy()
+	SSinput.active_clients -= src
 	QDEL_NULL(fractional_movement)
 	QDEL_NULL(viewport_fit_queue)
 	GLOB.clients -= src
