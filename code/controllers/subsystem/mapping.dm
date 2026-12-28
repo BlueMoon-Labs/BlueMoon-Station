@@ -3,7 +3,10 @@
 SUBSYSTEM_DEF(mapping)
 	name = "Mapping"
 	init_order = INIT_ORDER_MAPPING
-	flags = SS_NO_FIRE
+	flags = SS_BACKGROUND
+	runlevels = RUNLEVELS_DEFAULT | RUNLEVEL_LOBBY
+	wait = 1
+	can_fire = FALSE
 
 	var/list/nuke_tiles = list()
 	var/list/nuke_threats = list()
@@ -90,6 +93,25 @@ SUBSYSTEM_DEF(mapping)
 	var/obfuscation_next_id = 1
 	/// "secret" key
 	var/obfuscation_secret
+	// До окончания очистки клетки не попадают в пул свободных резерваций.
+	var/list/release_queue = list()
+
+/datum/controller/subsystem/mapping/fire(resumed = FALSE)
+	while(length(release_queue))
+		var/datum/turf_reservation/reservation = release_queue[1]
+		if(QDELETED(reservation))
+			release_queue.Cut(1, 2)
+			continue
+		var/list/tiles = reservation.reserved_turfs
+		while(length(tiles))
+			var/turf/tile = tiles[tiles.len]
+			tiles.len--
+			reservation.free_turf(tile)
+			if(MC_TICK_CHECK)
+				return
+		if(!QDELETED(reservation))
+			qdel(reservation)
+	can_fire = FALSE
 
 //dlete dis once #39770 is resolved
 /datum/controller/subsystem/mapping/proc/HACK_LoadMapConfig()
@@ -285,6 +307,8 @@ SUBSYSTEM_DEF(mapping)
 	unused_turfs = SSmapping.unused_turfs
 	turf_reservations = SSmapping.turf_reservations
 	used_turfs = SSmapping.used_turfs
+	release_queue = SSmapping.release_queue
+	can_fire = !!length(release_queue)
 
 	config = SSmapping.config
 	next_map_config = SSmapping.next_map_config
