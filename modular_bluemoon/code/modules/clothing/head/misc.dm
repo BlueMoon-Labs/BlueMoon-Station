@@ -5,6 +5,11 @@
 	righthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_righthand.dmi'
 	item_state = null
 
+/obj/item/clothing/head/bm/akula_helmet
+	name = "\improper Shoredress helm"
+	desc = "Прозрачный шлем-аквариум для акульего гидрокостюма «Шордресс». Под стеклом плещется вода. От вакуума не защищает."
+	icon_state = "akula_helmet"
+
 /obj/item/clothing/head/npc_questhuh_hat
 	name = "NPC Hat"
 	desc = "The hat that looks like a big question..."
