@@ -2980,3 +2980,9 @@
 	slot = ITEM_SLOT_NECK
 	path = /obj/item/clothing/neck/tie/special_coat
 	ckeywhitelist = list("sawwarrr", "hartty")
+
+/datum/gear/donator/bm/aic_dogtag
+	name = "AIC dogtag"
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/clothing/accessory/aic_dogtag
+	ckeywhitelist = list("sawwarrr", "hartty")
