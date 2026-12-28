@@ -188,40 +188,49 @@ SUBSYSTEM_DEF(spatial_grid)
 	if(!center_turf || center_turf.z > length(grids_by_z_level))
 		return list()
 
-	var/center_x = center_turf.x //используются внутри макросов
+	var/min_x = BOUNDING_BOX_MIN(center_turf.x)
+	var/max_x = BOUNDING_BOX_MAX(center_turf.x, cells_on_x_axis)
 	var/center_y = center_turf.y
 
 	. = list()
 
 	var/list/list/datum/spatial_grid_cell/grid_level = grids_by_z_level[center_turf.z]
 
-	switch(type)
-		if(SPATIAL_GRID_CONTENTS_TYPE_CLIENTS)
-			for(var/row in BOUNDING_BOX_MIN(center_y) to BOUNDING_BOX_MAX(center_y, cells_on_y_axis))
-				for(var/x_index in BOUNDING_BOX_MIN(center_x) to BOUNDING_BOX_MAX(center_x, cells_on_x_axis))
-					. += grid_level[row][x_index].client_contents
-
-		if(SPATIAL_GRID_CONTENTS_TYPE_HEARING)
-			for(var/row in BOUNDING_BOX_MIN(center_y) to BOUNDING_BOX_MAX(center_y, cells_on_y_axis))
-				for(var/x_index in BOUNDING_BOX_MIN(center_x) to BOUNDING_BOX_MAX(center_x, cells_on_x_axis))
-					. += grid_level[row][x_index].hearing_contents
-
-		if(SPATIAL_GRID_CONTENTS_TYPE_AI_TARGETS)
-			for(var/row in BOUNDING_BOX_MIN(center_y) to BOUNDING_BOX_MAX(center_y, cells_on_y_axis))
-				for(var/x_index in BOUNDING_BOX_MIN(center_x) to BOUNDING_BOX_MAX(center_x, cells_on_x_axis))
-					. += grid_level[row][x_index].ai_target_contents
-
-		if(SPATIAL_GRID_CONTENTS_TYPE_HOSTILE_MACHINES)
-			for(var/row in BOUNDING_BOX_MIN(center_y) to BOUNDING_BOX_MAX(center_y, cells_on_y_axis))
-				for(var/x_index in BOUNDING_BOX_MIN(center_x) to BOUNDING_BOX_MAX(center_x, cells_on_x_axis))
-					. += grid_level[row][x_index].hostile_machine_contents
-
-		if(SPATIAL_GRID_CONTENTS_TYPE_CLEANBOT_TARGETS)
-			for(var/row in BOUNDING_BOX_MIN(center_y) to BOUNDING_BOX_MAX(center_y, cells_on_y_axis))
-				for(var/x_index in BOUNDING_BOX_MIN(center_x) to BOUNDING_BOX_MAX(center_x, cells_on_x_axis))
-					. += grid_level[row][x_index].cleanbot_target_contents
+	for(var/row in BOUNDING_BOX_MIN(center_y) to BOUNDING_BOX_MAX(center_y, cells_on_y_axis))
+		var/list/datum/spatial_grid_cell/cells = grid_level[row]
+		switch(type)
+			if(SPATIAL_GRID_CONTENTS_TYPE_CLIENTS)
+				for(var/x_index in min_x to max_x)
+					. += cells[x_index].client_contents
+			if(SPATIAL_GRID_CONTENTS_TYPE_HEARING)
+				for(var/x_index in min_x to max_x)
+					. += cells[x_index].hearing_contents
+			if(SPATIAL_GRID_CONTENTS_TYPE_AI_TARGETS)
+				for(var/x_index in min_x to max_x)
+					. += cells[x_index].ai_target_contents
+			if(SPATIAL_GRID_CONTENTS_TYPE_HOSTILE_MACHINES)
+				for(var/x_index in min_x to max_x)
+					. += cells[x_index].hostile_machine_contents
+			if(SPATIAL_GRID_CONTENTS_TYPE_CLEANBOT_TARGETS)
+				for(var/x_index in min_x to max_x)
+					. += cells[x_index].cleanbot_target_contents
 
 	return .
+
+// Проверка заполненности чанков без сборки списка. Точный радиус проверяет вызывающий код.
+/datum/controller/subsystem/spatial_grid/proc/has_ai_targets_in_cells(atom/center, range)
+	var/turf/origin = get_turf(center)
+	if(!origin || origin.z > length(grids_by_z_level))
+		return FALSE
+	var/min_x = BOUNDING_BOX_MIN(origin.x)
+	var/max_x = BOUNDING_BOX_MAX(origin.x, cells_on_x_axis)
+	var/list/grid_level = grids_by_z_level[origin.z]
+	for(var/row in BOUNDING_BOX_MIN(origin.y) to BOUNDING_BOX_MAX(origin.y, cells_on_y_axis))
+		var/list/datum/spatial_grid_cell/cells = grid_level[row]
+		for(var/x_index in min_x to max_x)
+			if(length(cells[x_index].ai_target_contents))
+				return TRUE
+	return FALSE
 
 /// TRUE as soon as a living client mob is found inside the exact range.
 /// Unlike orthogonal_range_search(), this does not build and concatenate a
@@ -231,13 +240,15 @@ SUBSYSTEM_DEF(spatial_grid)
 	if(!center_turf || center_turf.z > length(grids_by_z_level))
 		return FALSE
 
-	var/center_x = center_turf.x //used by the bounding-box macros
+	var/min_x = BOUNDING_BOX_MIN(center_turf.x)
+	var/max_x = BOUNDING_BOX_MAX(center_turf.x, cells_on_x_axis)
 	var/center_y = center_turf.y
 	var/list/list/datum/spatial_grid_cell/grid_level = grids_by_z_level[center_turf.z]
 
 	for(var/row in BOUNDING_BOX_MIN(center_y) to BOUNDING_BOX_MAX(center_y, cells_on_y_axis))
-		for(var/x_index in BOUNDING_BOX_MIN(center_x) to BOUNDING_BOX_MAX(center_x, cells_on_x_axis))
-			var/datum/spatial_grid_cell/cell = grid_level[row][x_index]
+		var/list/datum/spatial_grid_cell/cells = grid_level[row]
+		for(var/x_index in min_x to max_x)
+			var/datum/spatial_grid_cell/cell = cells[x_index]
 			for(var/mob/player as anything in cell.client_contents)
 				if(isliving(player) && get_dist(center_turf, player) <= range)
 					return TRUE
