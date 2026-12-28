@@ -1,4 +1,0 @@
-author: "BlueMoon contributors"
-delete-after: true
-changes:
-  - bugfix: "Исправлено отображение морозильника: при открытии теперь появляется его спрайт с открытой дверцей."
