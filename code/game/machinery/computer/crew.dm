@@ -135,12 +135,7 @@ GLOBAL_DATUM_INIT(crewmonitor_command, /datum/crewmonitor/command, new)
 		return
 	ui = SStgui.try_update_ui(user, src, ui)
 	if (!ui)
-		var/list/map_assets = list()
-		for(var/datum/minimap/floor_map as anything in SSminimaps.station_minimaps)
-			map_assets += "minimap-[floor_map.id].png"
-			if(floor_map.department_map_icon)
-				map_assets += "minimap-[floor_map.id]-departments.png"
-		SSassets.transport.send_assets(user, map_assets)
+		SSassets.transport.send_assets(user, SSminimaps.map_asset_names())
 		ui = new(user, src, "CrewConsole")
 		if(!ui.open())
 			qdel(ui)
@@ -149,6 +144,10 @@ GLOBAL_DATUM_INIT(crewmonitor_command, /datum/crewmonitor/command, new)
 /datum/crewmonitor/ui_assets(mob/user)
 	. = ..()
 	. += get_asset_datum(/datum/asset/spritesheet_batched/jobs)
+
+/datum/crewmonitor/proc/update_minimap_assets(mob/user)
+	SSassets.transport.send_assets(user, SSminimaps.map_asset_names())
+	return TRUE
 
 /datum/crewmonitor/proc/get_job_icon(obj/item/card/id/card)
 	var/static/list/job_icon_states = make_associative(icon_states('icons/ui_icons/tgui/jobs.dmi'))

@@ -137,7 +137,7 @@
 	if(!SSminimaps?.background_build)
 		CHECK_TICK
 		return slice_started
-	if(TICK_USAGE_TO_MS(slice_started) < MINIMAP_BUILD_SLICE_MS)
+	if(TICK_USAGE_TO_MS(slice_started) < MINIMAP_BUILD_SLICE_MS && !TICK_CHECK)
 		return slice_started
 	stoplag()
 	return TICK_USAGE_REAL

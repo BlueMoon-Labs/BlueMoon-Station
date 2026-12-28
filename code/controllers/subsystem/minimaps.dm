@@ -100,6 +100,42 @@ SUBSYSTEM_DEF(minimaps)
 	var/datum/minimap_group/group = new(built_maps, "Карта станции")
 	station_minimaps = built_maps
 	station_minimap = group
+	if(length(station_minimaps) && SStgui && length(SStgui.open_uis))
+		INVOKE_ASYNC(src, PROC_REF(notify_ui_consumers))
+
+/// Список ассетов всех этажей станции для интерфейсов с миникартой.
+/datum/controller/subsystem/minimaps/proc/map_asset_names()
+	var/list/map_assets = list()
+	for(var/datum/minimap/floor_map as anything in station_minimaps)
+		map_assets += "minimap-[floor_map.id].png"
+		if(floor_map.department_map_icon)
+			map_assets += "minimap-[floor_map.id]-departments.png"
+	return map_assets
+
+/// Досылает новые ассеты миникарт и обновляет статические данные уже открытых интерфейсов.
+/datum/controller/subsystem/minimaps/proc/notify_ui_consumers()
+	if(!SStgui)
+		return
+	for(var/datum/tgui/ui as anything in SStgui.open_uis.Copy())
+		if(QDELETED(ui) || ui.closing)
+			continue
+		var/datum/source = ui.src_object
+		var/mob/user = ui.user
+		if(QDELETED(source) || !user?.client)
+			continue
+		if(!source.update_minimap_assets(user))
+			continue
+		user.client.browse_queue_flush()
+		if(QDELETED(ui) || ui.closing || QDELETED(ui.src_object) || !ui.user || !ui.user.client)
+			continue
+		if(ui.initialized)
+			ui.send_full_update(force = TRUE, ignore_cooldown = TRUE)
+		else
+			ui.update_on_ready = TRUE
+
+/// Обновляет ассеты миникарт в открытом интерфейсе потребителя.
+/datum/proc/update_minimap_assets(mob/user)
+	return FALSE
 
 // Дополняем статический NanoMap геометрией того же DMM, без пещер и шаттлов другого запуска.
 /datum/controller/subsystem/minimaps/proc/read_source_features(map_path)

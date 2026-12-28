@@ -1,7 +1,7 @@
 /atom/movable/Initialize(mapload)
 	. = ..()
-	// Особый голос Гастера выбирают только мобы; остальным атомам сигнал не нужен.
-	if(CONFIG_GET(flag/enable_global_barks) && ismob(src))
+	// Особый голос Гастера выбирают только мобы и голограммы голопада; остальным атомам сигнал не нужен.
+	if(ismob(src) || istype(src, /obj/effect/overlay/holo_pad_hologram))
 		RegisterSignal(src, COMSIG_MOVABLE_BARK, PROC_REF(handle_special_bark)) //There must be a better way to do this
 
 /atom/movable/proc/handle_special_bark(atom/movable/source, list/hearers, distance, volume, pitch)

@@ -91,7 +91,14 @@ SUBSYSTEM_DEF(atoms)
 			if(needs_initialization)
 				if(A.type == /turf/open/space/basic && !QDELING(A))
 					var/turf/open/space/basic/basic_turf = A
+					#ifdef ATOM_STATISTICS_LOGGING		// --- ATOM STATISTICS LOGGING ---
+					start_time = TICK_USAGE
 					basic_turf.initialize_basic_map_turf()
+					LAZYADD(logged_atoms, A.type)
+					LAZYADD(logged_times, TICK_USAGE_TO_MS(start_time))
+					#else								// --- END ATOM STATISTICS LOGGING ---
+					basic_turf.initialize_basic_map_turf()
+					#endif
 					SEND_SIGNAL(A, COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZE)
 				else
 					#ifdef ATOM_STATISTICS_LOGGING		// --- ATOM STATISTICS LOGGING ---
@@ -109,13 +116,23 @@ SUBSYSTEM_DEF(atoms)
 			// world.tick_usage в цикле на 1,3 млн атомов стоил секунды.
 			if(needs_initialization && !(++checked & 63))
 				CHECK_TICK
+		// Последний неполный пакет тоже должен уступить тик, если бюджет уже исчерпан.
+		if(checked & 63)
+			CHECK_TICK
 	else
 		count = 0
 		for(var/atom/A as anything in world)
 			if(!(A.flags_1 & INITIALIZED_1))
 				if(A.type == /turf/open/space/basic && !QDELING(A))
 					var/turf/open/space/basic/basic_turf = A
+					#ifdef ATOM_STATISTICS_LOGGING		// --- ATOM STATISTICS LOGGING ---
+					start_time = TICK_USAGE
 					basic_turf.initialize_basic_map_turf()
+					LAZYADD(logged_atoms, A.type)
+					LAZYADD(logged_times, TICK_USAGE_TO_MS(start_time))
+					#else								// --- END ATOM STATISTICS LOGGING ---
+					basic_turf.initialize_basic_map_turf()
+					#endif
 					SEND_SIGNAL(A, COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZE)
 				else
 					#ifdef ATOM_STATISTICS_LOGGING		// --- ATOM STATISTICS LOGGING ---
@@ -129,6 +146,8 @@ SUBSYSTEM_DEF(atoms)
 				++count
 				if(!(++checked & 63))
 					CHECK_TICK
+		if(checked & 63)
+			CHECK_TICK
 
 	testing("Initialized [count] atoms")
 	pass(count)

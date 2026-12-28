@@ -49,61 +49,61 @@
 
 /// Загружает случайную away-миссию: в фоне по старту раунда или резервно при обращении к вратам.
 /proc/ensure_away_mission_loaded()
-	var/static/loading = FALSE
 	if(!CONFIG_GET(flag/roundstart_away))
 		return FALSE
-	if(GLOB.roundstart_away_loaded)
-		return TRUE
 #ifdef LOWMEMORYMODE
 	return FALSE
 #else
-	// Загрузка уступает тик, поэтому второй вызов во время неё обязан дождаться
-	// окончания и только потом решать, можно ли обновлять интерфейс.
-	if(loading)
-		UNTIL(!loading)
-		return GLOB.roundstart_away_loaded
-	loading = TRUE
-	var/loaded
-	try
-		loaded = createRandomZlevel()
-	catch(var/exception/run_error)
-		loading = FALSE
-		GLOB.roundstart_away_loaded = FALSE
-		throw run_error
-	if(!loaded)
-		GLOB.roundstart_away_loaded = FALSE
-	loading = FALSE
-	return loaded ? TRUE : FALSE
+	while(TRUE)
+		if(GLOB.roundstart_away_loaded)
+			return TRUE
+		if(GLOB.random_zlevel_loading)
+			UNTIL(!GLOB.random_zlevel_loading)
+			continue
+		// Загрузка уступает тик, поэтому второй вызов во время неё обязан дождаться
+		// окончания и только потом решать, можно ли обновлять интерфейс.
+		GLOB.random_zlevel_loading = TRUE
+		var/loaded
+		try
+			loaded = createRandomZlevel()
+		catch(var/exception/run_error)
+			GLOB.random_zlevel_loading = FALSE
+			GLOB.roundstart_away_loaded = FALSE
+			throw run_error
+		if(!loaded)
+			GLOB.roundstart_away_loaded = FALSE
+		GLOB.random_zlevel_loading = FALSE
+		return loaded ? TRUE : FALSE
 #endif
 
 /// Загружает VR-уровень по первому вхождению в VR-кровать, а не на старте раунда.
 /proc/ensure_vr_level_loaded()
-	var/static/loading = FALSE
 	if(!CONFIG_GET(flag/roundstart_vr))
 		return FALSE
-	if(GLOB.roundstart_vr_loaded)
-		return TRUE
 #ifdef LOWMEMORYMODE
 	return FALSE
 #else
-	if(loading)
-		UNTIL(!loading)
-		return GLOB.roundstart_vr_loaded
-	loading = TRUE
-	to_chat(world, span_boldannounce("Загрузка виртуальной реальности..."))
-	var/loaded
-	try
-		loaded = createRandomZlevel(VIRT_REALITY_NAME, list(ZTRAIT_AWAY = TRUE, ZTRAIT_VR = TRUE), GLOB.potential_vr_levels)
-	catch(var/exception/run_error)
-		loading = FALSE
-		GLOB.roundstart_vr_loaded = FALSE
-		throw run_error
-	if(!loaded)
-		GLOB.roundstart_vr_loaded = FALSE
-	else
-		to_chat(world, span_boldannounce("Виртуальная реальность загружена."))
-	loading = FALSE
-	return loaded ? TRUE : FALSE
+	while(TRUE)
+		if(GLOB.roundstart_vr_loaded)
+			return TRUE
+		if(GLOB.random_zlevel_loading)
+			UNTIL(!GLOB.random_zlevel_loading)
+			continue
+		GLOB.random_zlevel_loading = TRUE
+		to_chat(world, span_boldannounce("Загрузка виртуальной реальности..."))
+		var/loaded
+		try
+			loaded = createRandomZlevel(VIRT_REALITY_NAME, list(ZTRAIT_AWAY = TRUE, ZTRAIT_VR = TRUE), GLOB.potential_vr_levels)
+		catch(var/exception/run_error)
+			GLOB.random_zlevel_loading = FALSE
+			GLOB.roundstart_vr_loaded = FALSE
+			throw run_error
+		if(!loaded)
+			GLOB.roundstart_vr_loaded = FALSE
+		else
+			to_chat(world, span_boldannounce("Виртуальная реальность загружена."))
+		GLOB.random_zlevel_loading = FALSE
+		return loaded ? TRUE : FALSE
 #endif
 
 /proc/load_away_mission(mission_file, existing_z = null, level_name = null, list/ztraits = null, centered = FALSE)

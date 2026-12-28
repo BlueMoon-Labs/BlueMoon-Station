@@ -70,5 +70,7 @@ GLOBAL_LIST_EMPTY(random_zlevels_generated)
 GLOBAL_VAR_INIT(roundstart_away_loaded, FALSE)
 /// VR-уровень уже загружен (по требованию VR-кровати или вручную).
 GLOBAL_VAR_INIT(roundstart_vr_loaded, FALSE)
+/// Идёт загрузка случайного z-уровня (away или VR): не даём им перемешивать этажи при уступке тика.
+GLOBAL_VAR_INIT(random_zlevel_loading, FALSE)
 GLOBAL_LIST_INIT(potential_away_levels, generateMapList(filename = "[global.config.directory]/awaymissionconfig.txt"))
 GLOBAL_LIST_INIT(potential_vr_levels, generateMapList(filename = "[global.config.directory]/vr_config.txt"))
