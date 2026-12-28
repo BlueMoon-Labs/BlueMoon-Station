@@ -31,11 +31,7 @@
 /datum/job/ai/after_spawn(mob/H, client/C, latejoin)
 	. = ..()
 	if(latejoin)
-		var/obj/machinery/ai/data_core/destination
-		for(var/obj/effect/landmark/start/ai/spawn_point in GLOB.start_landmarks_list)
-			destination = spawn_point.free_network_core()
-			if(destination)
-				break
+		var/obj/machinery/ai/data_core/destination = find_latejoin_network_core()
 		if(destination)
 			H.forceMove(destination)
 	if(latejoin && !istype(H.loc, /obj/machinery/ai/data_core))
@@ -71,12 +67,23 @@
 /datum/job/ai/override_latejoin_spawn()
 	return TRUE
 
-/datum/job/ai/special_check_latejoin(client/C)
-	if(!do_special_check)
-		return TRUE
+/datum/job/ai/proc/find_latejoin_network_core()
 	for(var/obj/effect/landmark/start/ai/spawn_point in GLOB.start_landmarks_list)
-		if(spawn_point.free_network_core())
-			return TRUE
+		var/obj/machinery/ai/data_core/destination = spawn_point.free_network_core()
+		if(destination)
+			return destination
+	for(var/obj/machinery/ai/data_core/core as anything in GLOB.data_cores)
+		if(QDELETED(core) || !core.released_for_latejoin)
+			continue
+		// На стартовых точках доступность определяет только сама точка, в том числе для триумвирата.
+		if(locate(/obj/effect/landmark/start/ai) in core.loc)
+			continue
+		if(is_safe_ai_latejoin_location(core) && core.can_accept_latejoin())
+			return core
+
+/datum/job/ai/special_check_latejoin(client/C)
+	if(!do_special_check || find_latejoin_network_core())
+		return TRUE
 	for(var/i in GLOB.latejoin_ai_cores)
 		var/obj/structure/ai_core/latejoin_inactive/LAI = i
 		if(istype(LAI))

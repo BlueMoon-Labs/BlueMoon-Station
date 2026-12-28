@@ -1323,6 +1323,9 @@
 				announcer.announce("CRYOSTORAGE", real_name, announce_rank, announce_rank, list())
 			if(!decentralized)
 				new /obj/structure/ai_core/latejoin_inactive(loc)
+			else if(istype(loc, /obj/machinery/ai/data_core))
+				var/obj/machinery/ai/data_core/core = loc
+				core.released_for_latejoin = TRUE
 			if(src.mind)
 				//Handle job slot/tater cleanup.
 				if(src.mind.assigned_role == "AI")

@@ -119,17 +119,14 @@ GLOBAL_LIST_EMPTY(ai_cores)
 		return TRUE
 	if(!active)
 		return FALSE
-	var/turf/T = get_turf(src)
-	var/area/A = get_area(src)
-	if(!(A.area_flags & BLOBS_ALLOWED))
+	return is_safe_ai_latejoin_location(src)
+
+/proc/is_safe_ai_latejoin_location(atom/source)
+	var/turf/tile = get_turf(source)
+	if(!isfloorturf(tile) || !is_station_level(tile.z))
 		return FALSE
-	if(!A.powered(EQUIP))
-		return FALSE
-	if(!SSmapping.level_trait(T.z,ZTRAIT_STATION))
-		return FALSE
-	if(!isfloorturf(T))
-		return FALSE
-	return TRUE
+	var/area/room = get_area(tile)
+	return (room.area_flags & BLOBS_ALLOWED) && room.powered(EQUIP)
 
 /obj/structure/ai_core/latejoin_inactive/attackby(obj/item/P, mob/user, params)
 	if(P.tool_behaviour == TOOL_MULTITOOL)

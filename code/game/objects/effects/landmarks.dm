@@ -238,7 +238,7 @@ INITIALIZE_IMMEDIATE(/obj/effect/landmark)
 	if(!latejoin_active || !is_station_level(z))
 		return
 	var/obj/machinery/ai/data_core/core = locate() in loc
-	if(!QDELETED(core) && !(locate(/mob/living/silicon/ai) in core) && !core.neural_backup && core.can_transfer_ai())
+	if(!QDELETED(core) && core.can_accept_latejoin())
 		return core
 
 /obj/effect/landmark/start/ai/secondary

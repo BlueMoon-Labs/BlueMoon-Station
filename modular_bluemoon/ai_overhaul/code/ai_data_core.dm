@@ -33,6 +33,8 @@ GLOBAL_VAR_INIT(primary_data_core, null)
 	var/obj/item/stock_parts/cell/integrated_battery
 	// Если в ядре несколько ИИ, показываем последний выбранный экран.
 	var/datum/weakref/displayed_ai_ref
+	// После криосна ядро вне стартовой точки доступно до следующего заселения.
+	var/released_for_latejoin = FALSE
 
 /obj/machinery/ai/data_core/Initialize(mapload)
 	. = ..()
@@ -109,6 +111,7 @@ GLOBAL_VAR_INIT(primary_data_core, null)
 	if(istype(arrived, /obj/item/stock_parts/cell))
 		integrated_battery = arrived
 	if(isAI(arrived))
+		released_for_latejoin = FALSE
 		update_appearance()
 
 /obj/machinery/ai/data_core/Exited(atom/movable/gone, direction)
@@ -331,6 +334,9 @@ GLOBAL_VAR_INIT(primary_data_core, null)
 	if(!(machine_stat & NOPOWER))
 		return TRUE
 	return integrated_battery?.charge >= active_power_usage * CELL_POWERUSE_MULTIPLIER
+
+/obj/machinery/ai/data_core/proc/can_accept_latejoin()
+	return !neural_backup && !(locate(/mob/living/silicon/ai) in src) && can_transfer_ai()
 
 /** Проверяет готовность ядра принять ИИ; не выполняет сам перенос. */
 /obj/machinery/ai/data_core/proc/can_transfer_ai()
