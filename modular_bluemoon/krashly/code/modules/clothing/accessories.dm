@@ -128,3 +128,11 @@
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/patch.dmi'
 	icon_state = "usec_patch"
 	item_state = "usec_patch"
+
+/obj/item/clothing/accessory/aic_dogtag
+	name = "AIC dogtag"
+	desc = "Жетон с изображением эмблемы некой организации. Материал кажется весьма благородным на ощупь. Жетон закреплён на добротной цепочке. На обратной стороне виднеется гравировка: «Aliis inserviendo consumor»."
+	icon = 'modular_bluemoon/krashly/icons/obj/clothing/patch.dmi'
+	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/patch.dmi'
+	icon_state = "aic_dogtag"
+	item_state = "aic_dogtag"
