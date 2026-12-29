@@ -31,7 +31,7 @@
 	if(!istype(host))
 		return FALSE
 	var/datum/antagonist/changeling/ling = host.mind?.has_antag_datum(/datum/antagonist/changeling)
-	if(!ling || (ling.evolution_active && ling.evolution_stage < HUNTER_TIER_BASE))
+	if(!ling || istype(ling, /datum/antagonist/changeling/xenobio) || (ling.evolution_active && ling.evolution_stage < HUNTER_TIER_BASE))
 		return FALSE
 	host.visible_message(span_warning("[host] сгибается пополам. Под кожей проступают острые края хитиновых пластин!"), span_danger("Кожа трещит по швам. Мы выпускаем когти."))
 	if(!do_after(host, 2 SECONDS, host))
@@ -40,7 +40,7 @@
 	if(QDELETED(host) || QDELETED(src) || owner != host || QDELETED(ling) || host.mind?.has_antag_datum(/datum/antagonist/changeling) != ling || !can_sting(host))
 		return FALSE
 	var/turf/host_turf = get_turf(host)
-	if(!host_turf || (ling.evolution_active && ling.evolution_stage < HUNTER_TIER_BASE))
+	if(!host_turf || istype(ling, /datum/antagonist/changeling/xenobio) || (ling.evolution_active && ling.evolution_stage < HUNTER_TIER_BASE))
 		return FALSE
 	host.unequip_everything()
 	var/mob/living/simple_animal/hostile/changeling_hunter/hunter = new(host_turf)

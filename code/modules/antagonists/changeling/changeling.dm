@@ -418,7 +418,7 @@
 			to_chat(owner.current, span_notice("В этом раунде вы сами выбираете способности. Откройте клеточный эмпориум и потратьте очки генома."))
 		if(ui_name)
 			to_chat(owner.current, span_notice("Новые способности сразу появляются на экране. Чтобы скрыть лишние кнопки или вернуть их, откройте обзор роли и выберите вкладку «Панель»."))
-	if(changeling_speak)
+	if(changeling_speak || src.type == /datum/antagonist/changeling/xenobio)
 		to_chat(owner.current, span_notice("Для связи с другими генокрадами начните сообщение с [MODE_TOKEN_CHANGELING]."))
 	if(length(objectives))
 		to_chat(owner.current, span_boldnotice("Ваши задачи:"))

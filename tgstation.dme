@@ -5154,6 +5154,7 @@
 #include "modular_bluemoon\code\modules\antagonists\changeling\powers\bio_shmat.dm"
 #include "modular_bluemoon\code\modules\antagonists\changeling\powers\hive_head.dm"
 #include "modular_bluemoon\code\modules\antagonists\changeling\powers\horny_prick.dm"
+#include "modular_bluemoon\code\modules\antagonists\changeling\powers\horror_form.dm"
 #include "modular_bluemoon\code\modules\antagonists\changeling\powers\hunter_form.dm"
 #include "modular_bluemoon\code\modules\antagonists\changeling\powers\mutations.dm"
 #include "modular_bluemoon\code\modules\antagonists\changeling\powers\spiders.dm"

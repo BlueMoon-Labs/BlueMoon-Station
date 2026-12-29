@@ -237,3 +237,11 @@
 
 /datum/antagonist/changeling/training/evolution_allowed()
 	return FALSE
+
+/datum/antagonist/changeling/xenobio/evolution_allowed()
+	return FALSE
+
+/datum/antagonist/changeling/xenobio/power_refusal(datum/action/changeling/ability)
+	if(istype(ability, /datum/action/changeling/hunter_form) || istype(ability, /datum/action/changeling/bio_shmat))
+		return "ERP-генокраду недоступно: эта способность только для генокрада с биомассой."
+	return ..()
