@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import { spawnSync } from 'child_process';
 import fs from 'fs';
 import Juke from '../juke/index.js';
 
@@ -83,6 +84,22 @@ export const installRustGDll = async () => {
   const temporary = `${RUST_G_DLL}.${process.pid}.download`;
   let url;
   try {
+    if (process.env.BLUEMOON_BUILD_RUST_G === '1') {
+      Juke.logger.info('Building patched rust-g from the pinned upstream source');
+      const result = spawnSync('powershell.exe', [
+        '-NoProfile',
+        '-ExecutionPolicy', 'Bypass',
+        '-File', 'tools/ci/build_rust_g.ps1',
+        '-OutputPath', RUST_G_DLL,
+      ], { stdio: 'inherit', shell: false });
+      if (result.error) {
+        throw result.error;
+      }
+      if (result.status !== 0) {
+        throw new Error(`patched rust-g build exited with code ${result.status}`);
+      }
+      return;
+    }
     const pin = getRustGDllPin();
     url = pin.url;
     Juke.logger.info(`Downloading rust-g ${pin.version} ${RUST_G_DLL}`);

@@ -1,0 +1,269 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 27c4d6f..0d8cd6c 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -91,4 +91,6 @@ default = [
+     "cellularnoise",
+     "dmi",
++    "explosion",
++    "lighting",
+     "file",
+     "git",
+@@ -118,4 +120,6 @@ all = [
+     "dice",
+     "ed25519",
++    "explosion",
++    "lighting",
+     "file",
+     "git",
+@@ -180,4 +184,6 @@ uuid = ["dep:uuid", "cuid2"]
+ # additional features
+ dice = ["caith"]
++explosion = ["serde", "serde_json"]
++lighting = ["serde", "serde_json"]
+ ed25519 = ["base64", "ed25519-dalek", "rand", "zeroize"]
+ pathfinder = ["num-integer", "pathfinding", "serde", "serde_json"]
+diff --git a/src/byond.rs b/src/byond.rs
+index 6e2d06f..27f17e8 100644
+--- a/src/byond.rs
++++ b/src/byond.rs
+@@ -92,5 +92,5 @@ macro_rules! byond_fn {
+ byond_fn!(
+     fn get_version() {
+-        Some(env!("CARGO_PKG_VERSION"))
++        Some(concat!(env!("CARGO_PKG_VERSION"), "+bluemoon"))
+     }
+ );
+diff --git a/src/explosion.rs b/src/explosion.rs
+new file mode 100644
+index 0000000..17708ff
+--- /dev/null
++++ b/src/explosion.rs
+@@ -0,0 +1,131 @@
++use serde::{Deserialize, Serialize};
++use std::collections::{HashMap, HashSet};
++
++#[derive(Deserialize)]
++struct ExplosionRequest { x: i32, y: i32, devastation: f64, heavy: f64, light: f64, flame: f64, reactionary: i32, turfs: Vec<ExplosionTurf> }
++#[derive(Deserialize)]
++struct ExplosionTurf { x: i32, y: i32, block: f64 }
++#[derive(Serialize)]
++struct ExplosionResult { level: i32, flame: i32, distance: f64 }
++
++byond_fn!(fn rustg_explosion_prepare(json) {
++    let request: ExplosionRequest = match serde_json::from_str(json) { Ok(value) => value, Err(error) => return Some(format!("invalid explosion request: {error}")) };
++    let blocks: HashMap<(i32, i32), f64> = request.turfs.iter().map(|t| ((t.x, t.y), t.block)).collect();
++    let results = request.turfs.iter().map(|turf| {
++        let dx = (turf.x - request.x) as f64;
++        let dy = (turf.y - request.y) as f64;
++        let mut distance = (dx * dx + dy * dy).sqrt();
++        if request.reactionary != 0 {
++            let (mut x, mut y) = (turf.x, turf.y);
++            while x != request.x || y != request.y {
++                x += (request.x - x).signum();
++                y += (request.y - y).signum();
++                distance += blocks.get(&(x, y)).copied().unwrap_or(0.0);
++            }
++        }
++        let level = if distance < request.devastation { 1 } else if distance < request.heavy { 2 } else if distance < request.light { 3 } else { 0 };
++        ExplosionResult { level, flame: if distance < request.flame { 1 } else { 0 }, distance }
++    }).collect::<Vec<_>>();
++    Some(serde_json::to_string(&results).expect("explosion serialization cannot fail"))
++});
++
++const NORTH: i32 = 1;
++const SOUTH: i32 = 2;
++const EAST: i32 = 4;
++const WEST: i32 = 8;
++
++#[derive(Deserialize, Hash, Eq, PartialEq, Clone, Copy)]
++struct Point { x: i32, y: i32 }
++#[derive(Deserialize)]
++struct Edge { x: i32, y: i32, dirs: i32, power: f64 }
++#[derive(Deserialize)]
++struct ResultPower { x: i32, y: i32, returned: f64 }
++#[derive(Deserialize, Serialize, Clone)]
++struct EdgeResult { x: i32, y: i32, dirs: i32, power: f64 }
++#[derive(Deserialize)]
++struct PrepareRequest { edges: Vec<Edge>, results: Vec<ResultPower>, exploded_last: Vec<Point>, dead_power: f64 }
++#[derive(Deserialize)]
++struct FinishRequest { edges_next: Vec<EdgeResult>, diagonals: Vec<EdgeResult>, results: Vec<ResultPower>, current_edges: Vec<Edge>, exploded_last: Vec<Point>, dead_power: f64 }
++
++fn step(point: Point, direction: i32) -> Point {
++    Point { x: point.x + if direction == EAST { 1 } else if direction == WEST { -1 } else { 0 }, y: point.y + if direction == NORTH { 1 } else if direction == SOUTH { -1 } else { 0 } }
++}
++fn turn(direction: i32, clockwise: bool) -> i32 {
++    match (direction, clockwise) {
++        (NORTH, true) | (SOUTH, false) => EAST,
++        (SOUTH, true) | (NORTH, false) => WEST,
++        (EAST, true) | (WEST, false) => SOUTH,
++        (WEST, true) | (EAST, false) => NORTH,
++        _ => 0,
++    }
++}
++fn add_cardinal(point: Point, direction: i32, power: f64, current: &HashSet<Point>, previous: &HashSet<Point>, output: &mut HashMap<Point, EdgeResult>) {
++    let target = step(point, direction);
++    if current.contains(&target) || previous.contains(&target) { return; }
++    let entry = output.entry(target).or_insert(EdgeResult { x: target.x, y: target.y, dirs: 0, power: 0.0 });
++    entry.dirs |= direction;
++    entry.power = entry.power.max(power);
++}
++fn expand(edges: &[Edge], results: &[ResultPower], dead_power: f64, previous: &HashSet<Point>) -> (Vec<EdgeResult>, Vec<EdgeResult>) {
++    let current: HashSet<Point> = edges.iter().map(|e| Point { x: e.x, y: e.y }).collect();
++    let returned: HashMap<Point, f64> = results.iter().map(|r| (Point { x: r.x, y: r.y }, r.returned)).collect();
++    let mut cardinal = HashMap::<Point, EdgeResult>::new();
++    let mut diagonal = HashMap::<Point, EdgeResult>::new();
++    let mut diagonal_max = HashMap::<Point, f64>::new();
++    let mut diagonal_power = HashMap::<Point, f64>::new();
++
++    for edge in edges {
++        let point = Point { x: edge.x, y: edge.y };
++        let power = returned.get(&point).copied().unwrap_or(0.0);
++        if power < dead_power { continue; }
++        for direction in [NORTH, SOUTH, EAST, WEST] {
++            if edge.dirs & direction != 0 { add_cardinal(point, direction, power, &current, previous, &mut cardinal); }
++        }
++    }
++    for edge in edges {
++        let point = Point { x: edge.x, y: edge.y };
++        let power = returned.get(&point).copied().unwrap_or(0.0);
++        if power < dead_power { continue; }
++        for direction in [NORTH, SOUTH, EAST, WEST] {
++            if edge.dirs & direction == 0 { continue; }
++            for clockwise in [true, false] {
++                let diagonal_direction = turn(direction, clockwise);
++                let target = step(point, diagonal_direction);
++                if current.contains(&target) || previous.contains(&target) { continue; }
++                if let Some(entry) = cardinal.get_mut(&target) { entry.power = entry.power.max(power); continue; }
++                let maximum = diagonal_max.entry(target).or_insert(power.max(edge.power));
++                *maximum = maximum.max(power).max(edge.power);
++                let accumulated = diagonal_power.entry(target).or_insert(0.0);
++                *accumulated = (*accumulated + power).min(*maximum);
++                let entry = diagonal.entry(target).or_insert(EdgeResult { x: target.x, y: target.y, dirs: 0, power: 0.0 });
++                entry.dirs |= diagonal_direction;
++                entry.power = *accumulated;
++            }
++        }
++    }
++    (cardinal.into_values().collect(), diagonal.into_values().collect())
++}
++
++byond_fn!(fn rustg_wave_explosion_prepare(json) {
++    let request: PrepareRequest = match serde_json::from_str(json) { Ok(value) => value, Err(error) => return Some(format!("invalid wave prepare request: {error}")) };
++    let previous = request.exploded_last.iter().copied().collect::<HashSet<_>>();
++    let (edges_next, diagonals) = expand(&request.edges, &request.results, request.dead_power, &previous);
++    Some(serde_json::json!({"edges_next": edges_next, "diagonals": diagonals}).to_string())
++});
++
++byond_fn!(fn rustg_wave_explosion_finish(json) {
++    let request: FinishRequest = match serde_json::from_str(json) { Ok(value) => value, Err(error) => return Some(format!("invalid wave finish request: {error}")) };
++    let current = request.current_edges.iter().map(|e| Point { x: e.x, y: e.y }).collect::<HashSet<_>>();
++    let previous = request.exploded_last.iter().copied().collect::<HashSet<_>>();
++    let returned = request.results.iter().map(|r| (Point { x: r.x, y: r.y }, r.returned)).collect::<HashMap<_, _>>();
++    let mut output = request.edges_next.into_iter().map(|e| (Point { x: e.x, y: e.y }, e)).collect::<HashMap<_, _>>();
++    for diagonal in request.diagonals {
++        let point = Point { x: diagonal.x, y: diagonal.y };
++        let power = returned.get(&point).copied().unwrap_or(0.0);
++        if power < request.dead_power { continue; }
++        for direction in [NORTH, SOUTH, EAST, WEST] {
++            if diagonal.dirs & direction != 0 { add_cardinal(point, direction, power, &current, &previous, &mut output); }
++        }
++    }
++    Some(serde_json::to_string(&output.into_values().collect::<Vec<_>>()).expect("wave serialization cannot fail"))
++});
+diff --git a/src/lib.rs b/src/lib.rs
+index e7eb5a8..33adae0 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -27,4 +27,8 @@ pub mod dmi;
+ #[cfg(feature = "ed25519")]
+ pub mod ed25519;
++#[cfg(feature = "explosion")]
++pub mod explosion;
++#[cfg(feature = "lighting")]
++pub mod lighting;
+ #[cfg(feature = "file")]
+ pub mod file;
+diff --git a/src/lighting.rs b/src/lighting.rs
+new file mode 100644
+index 0000000..2e3b9d2
+--- /dev/null
++++ b/src/lighting.rs
+@@ -0,0 +1,77 @@
++use serde::{Deserialize, Serialize};
++
++#[derive(Deserialize)]
++struct LightingRequest { pixel_x: f64, pixel_y: f64, light_power: f64, light_range: f64, light_height: f64, light_mode: i32, light_color_r: f64, light_color_g: f64, light_color_b: f64, applied_color_r: f64, applied_color_g: f64, applied_color_b: f64, cone_dir_x: f64, cone_dir_y: f64, cone_half_cos: f64, cone_penumbra_cos: f64, cone_inner_radius: f64, cone_enabled: i32, soft_edge: f64, inverse_square_k: f64, corners: Vec<LightingCorner> }
++#[derive(Deserialize)]
++struct LightingCorner { x: f64, y: f64, old_effect: f64 }
++#[derive(Serialize)]
++struct LightingResult { effect: f64, delta_r: f64, delta_g: f64, delta_b: f64 }
++fn ceiling(value: f64, step: f64) -> f64 { (value / step).ceil() * step }
++fn rounded(value: f64, step: f64) -> f64 { (value / step).round() * step }
++fn falloff(request: &LightingRequest, x: f64, y: f64) -> f64 {
++    let range_step = if request.light_range > 5.0 { 0.25 } else { 0.1 };
++    let range = ceiling(request.light_range, range_step).max(1.0);
++    let height = rounded(request.light_height, 0.1);
++    let dx = x - request.pixel_x;
++    let dy = y - request.pixel_y;
++    let distance = (dx * dx + dy * dy + height * height).max(0.0).sqrt() / range;
++    if distance >= 1.0 { return 0.0; }
++    let mut result = if request.light_mode == 1 { 1.0 / (1.0 + request.inverse_square_k * distance * distance) } else { 1.0 - distance };
++    if distance > request.soft_edge { let t = (distance - request.soft_edge) / (1.0 - request.soft_edge); result *= 1.0 - t * t; }
++    result
++}
++fn cone(request: &LightingRequest, x: f64, y: f64) -> f64 {
++    if request.cone_enabled == 0 { return 1.0; }
++    let dx = x - request.pixel_x;
++    let dy = y - request.pixel_y;
++    let distance_squared = dx * dx + dy * dy;
++    if distance_squared <= request.cone_inner_radius * request.cone_inner_radius { return 1.0; }
++    let raw_dot = dx * request.cone_dir_x + dy * request.cone_dir_y;
++    if raw_dot <= 0.0 && request.cone_half_cos >= 0.0 { return 0.0; }
++    let dot = raw_dot / distance_squared.sqrt();
++    if dot < request.cone_penumbra_cos { return 0.0; }
++    if dot < request.cone_half_cos { return (dot - request.cone_penumbra_cos) / (request.cone_half_cos - request.cone_penumbra_cos); }
++    1.0
++}
++byond_fn!(fn rustg_lighting_source_contributions(json) {
++    let request: LightingRequest = match serde_json::from_str(json) { Ok(value) => value, Err(error) => return Some(format!("invalid lighting request: {error}")) };
++    let results = request.corners.iter().map(|corner| {
++        let effect = falloff(&request, corner.x, corner.y) * cone(&request, corner.x, corner.y) * request.light_power;
++        LightingResult { effect, delta_r: effect * request.light_color_r - corner.old_effect * request.applied_color_r, delta_g: effect * request.light_color_g - corner.old_effect * request.applied_color_g, delta_b: effect * request.light_color_b - corner.old_effect * request.applied_color_b }
++    }).collect::<Vec<_>>();
++    Some(serde_json::to_string(&results).expect("lighting contribution serialization cannot fail"))
++});
++
++#[derive(Deserialize)]
++struct MatrixRequest { set_luminosity: i32, red_r: f64, red_g: f64, red_b: f64, green_r: f64, green_g: f64, green_b: f64, blue_r: f64, blue_g: f64, blue_b: f64, alpha_r: f64, alpha_g: f64, alpha_b: f64, red_shadow: f64, green_shadow: f64, blue_shadow: f64, alpha_shadow: f64, contact_strength: f64, profile_contrast: f64, profile_temperature: f64, profile_ambient: f64, shadow_tint_factor: f64, shadow_tint_threshold: f64, matrix_round: f64 }
++#[derive(Serialize)]
++struct MatrixResult { matrix: Vec<f64> }
++fn shadow(r: &mut f64, g: &mut f64, b: &mut f64, value: f64, strength: f64) { let multiplier = (1.0 - strength * value).max(0.0); *r *= multiplier; *g *= multiplier; *b *= multiplier; }
++fn profile(r: &mut f64, g: &mut f64, b: &mut f64, request: &MatrixRequest) {
++    *r *= request.profile_contrast; *g *= request.profile_contrast; *b *= request.profile_contrast;
++    if request.profile_temperature == 0.0 { return; }
++    *r *= 1.0 + request.profile_temperature; *b *= (1.0 - request.profile_temperature).max(0.0);
++    let sum = *r + *g + *b;
++    if sum > 0.0 && sum < request.shadow_tint_threshold * 3.0 {
++        let strength = (1.0 - sum * 0.333333 / request.shadow_tint_threshold) * sum * 0.333333;
++        let shift = -request.profile_temperature * request.shadow_tint_factor;
++        *r += shift * strength; *b -= shift * strength;
++    }
++}
++byond_fn!(fn rustg_lighting_matrix(json) {
++    let request: MatrixRequest = match serde_json::from_str(json) { Ok(value) => value, Err(error) => return Some(format!("invalid lighting matrix request: {error}")) };
++    let (mut rr, mut rg, mut rb) = (request.red_r, request.red_g, request.red_b);
++    let (mut gr, mut gg, mut gb) = (request.green_r, request.green_g, request.green_b);
++    let (mut br, mut bg, mut bb) = (request.blue_r, request.blue_g, request.blue_b);
++    let (mut ar, mut ag, mut ab) = (request.alpha_r, request.alpha_g, request.alpha_b);
++    shadow(&mut rr, &mut rg, &mut rb, request.red_shadow, request.contact_strength);
++    shadow(&mut gr, &mut gg, &mut gb, request.green_shadow, request.contact_strength);
++    shadow(&mut br, &mut bg, &mut bb, request.blue_shadow, request.contact_strength);
++    shadow(&mut ar, &mut ag, &mut ab, request.alpha_shadow, request.contact_strength);
++    profile(&mut rr, &mut rg, &mut rb, &request); profile(&mut gr, &mut gg, &mut gb, &request); profile(&mut br, &mut bg, &mut bb, &request); profile(&mut ar, &mut ag, &mut ab, &request);
++    let fully_lit = ((rr as i32) & (gr as i32) & (br as i32) & (ar as i32)) != 0 && rg + gg + bg + ag + rb + gb + bb + ab == 8.0;
++    let matrix = if fully_lit { vec![1.0,1.0,1.0,0.0, 1.0,1.0,1.0,0.0, 1.0,1.0,1.0,0.0, 1.0,1.0,1.0,0.0, 0.0,0.0,0.0,1.0] }
++    else if request.set_luminosity == 0 { let value = if request.profile_ambient > 0.0 { (request.profile_ambient / 0.005).round() * 0.005 } else { 0.0 }; vec![value,value,value,0.0, value,value,value,0.0, value,value,value,0.0, value,value,value,0.0, 0.0,0.0,0.0,1.0] }
++    else { let q = request.matrix_round; vec![(rr/q).round()*q,(rg/q).round()*q,(rb/q).round()*q,0.0, (gr/q).round()*q,(gg/q).round()*q,(gb/q).round()*q,0.0, (br/q).round()*q,(bg/q).round()*q,(bb/q).round()*q,0.0, (ar/q).round()*q,(ag/q).round()*q,(ab/q).round()*q,0.0, 0.0,0.0,0.0,1.0] };
++    Some(serde_json::to_string(&MatrixResult { matrix }).expect("lighting matrix serialization cannot fail"))
++});

@@ -70,6 +70,9 @@ tools/build/build --help
   official `tgstation/rust-g` release and is accepted only when its SHA-256 matches
   `RUST_G_DLL_SHA256` in `dependencies.sh`. Set `CBT_SKIP_RUST_G_DOWNLOAD=1` to skip it,
   for example when you use a custom build of rust-g.
+- The explosion and lighting ports use a patched build of the pinned rust-g source. On Windows, remove
+  `rust_g.dll` and set `BLUEMOON_BUILD_RUST_G=1` before running the build to compile it
+  locally. CI and Linux setup apply `tools/rust_g/explosion.patch` automatically.
 - On Linux, install Node using your package manager or from <https://nodejs.org/en/download/>.
 - On Linux , unless using tgs4 or later you will need to compile rust-g on the server and obtain a .so file, for instructions see https://github.com/tgstation/rust-g
 

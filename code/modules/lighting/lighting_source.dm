@@ -196,6 +196,83 @@
 	// and use the geometry fast path instead of the view() full path
 	EFFECT_UPDATE(LIGHTING_CHECK_UPDATE)
 
+/// Считает вклады источника одним вызовом Rust и применяет их к углам в DM.
+/datum/light_source/proc/apply_corners_rust(list/datum/lighting_corner/corners, vis_only = FALSE, clear_inactive = FALSE)
+	if(!length(corners))
+		return TRUE
+
+	var/list/candidate_corners = list()
+	var/list/corner_data = list()
+	for(var/datum/lighting_corner/corner as anything in corners)
+		if(!corner.active)
+			if(clear_inactive)
+				if(isnull(effect_str[corner]))
+					LAZYADD(corner.affecting, src)
+				effect_str[corner] = 0
+			continue
+		if(!isnull(effect_str[corner]) && vis_only)
+			continue
+		candidate_corners += corner
+		corner_data += list(list(
+			"x" = corner.x,
+			"y" = corner.y,
+			"old_effect" = isnull(effect_str[corner]) ? 0 : effect_str[corner],
+		))
+
+	if(!length(candidate_corners))
+		return TRUE
+
+	var/list/request = list(
+		"pixel_x" = pixel_turf.x,
+		"pixel_y" = pixel_turf.y,
+		"light_power" = light_power,
+		"light_range" = light_range,
+		"light_height" = light_height,
+		"light_mode" = GLOB.lighting_falloff_mode,
+		"light_color_r" = lum_r,
+		"light_color_g" = lum_g,
+		"light_color_b" = lum_b,
+		"applied_color_r" = isnull(applied_lum_r) ? 0 : applied_lum_r,
+		"applied_color_g" = isnull(applied_lum_g) ? 0 : applied_lum_g,
+		"applied_color_b" = isnull(applied_lum_b) ? 0 : applied_lum_b,
+		"cone_dir_x" = cone_dir_x,
+		"cone_dir_y" = cone_dir_y,
+		"cone_half_cos" = cone_half_cos,
+		"cone_penumbra_cos" = cone_penumbra_cos,
+		"cone_inner_radius" = LIGHTING_CONE_INNER_RADIUS,
+		"cone_enabled" = light_cone_angle > 0,
+		"soft_edge" = LIGHTING_SOFT_EDGE,
+		"inverse_square_k" = LIGHTING_INVERSE_SQUARE_K,
+		"corners" = corner_data,
+	)
+	var/list/results = json_decode(rustg_lighting_source_contributions(json_encode(request)))
+	if(!islist(results) || length(results) != length(candidate_corners))
+		return FALSE
+	for(var/list/checked_result as anything in results)
+		if(!islist(checked_result) || !isnum(checked_result["effect"]) || !isnum(checked_result["delta_r"]) || !isnum(checked_result["delta_g"]) || !isnum(checked_result["delta_b"]))
+			return FALSE
+
+	for(var/index in 1 to length(candidate_corners))
+		var/datum/lighting_corner/corner = candidate_corners[index]
+		var/list/result = results[index]
+		if(isnull(effect_str[corner]))
+			if(abs(result["effect"]) < LIGHTING_FALLOFF_CULL_THRESHOLD)
+				continue
+			LAZYADD(corner.affecting, src)
+		effect_str[corner] = result["effect"]
+		var/delta_r = result["delta_r"]
+		var/delta_g = result["delta_g"]
+		var/delta_b = result["delta_b"]
+		if(!delta_r && !delta_g && !delta_b)
+			continue
+		corner.lum_r += delta_r
+		corner.lum_g += delta_g
+		corner.lum_b += delta_b
+		if(!corner.needs_update)
+			corner.needs_update = TRUE
+			GLOB.lighting_update_corners += corner
+	return TRUE
+
 // Caches datum vars to locals before corner iteration. Call before APPLY_CORNER.
 // The sheet is a pre-computed 2D lookup table of falloff values, eliminating sqrt from the hot path.
 #define SETUP_CORNERS_CACHE(lighting_source)                                                       \
@@ -221,6 +298,29 @@
 	var/_cone_inner_sq = LIGHTING_CONE_INNER_RADIUS * LIGHTING_CONE_INNER_RADIUS;                  \
 	var/_sheet_size = length(_sheet);                                                    \
 	if(_sheet_size < (CEILING(lighting_source.light_range, 1) + 2) * 2 + 2) {           \
+		CRASH("LUM_FALLOFF: sheet size [_sheet_size] too small for range [lighting_source.light_range]"); \
+	};
+
+#define SETUP_CORNERS_CACHE_NO_APPLIED(lighting_source)                                            \
+	var/_pixel_turf_x = lighting_source.pixel_turf.x;                                              \
+	var/_pixel_turf_y = lighting_source.pixel_turf.y;                                              \
+	var/list/_sheet = get_sheet();                                                                  \
+	if(!islist(_sheet)) { CRASH("get_sheet() returned non-list: [_sheet] (range=[lighting_source.light_range], power=[lighting_source.light_power])"); }; \
+	var/_range_offset = (length(_sheet) + 1) * 0.5;                                                \
+	var/_light_power = lighting_source.light_power;                                                \
+	var/_lum_r = lighting_source.lum_r;                                                            \
+	var/_lum_g = lighting_source.lum_g;                                                            \
+	var/_lum_b = lighting_source.lum_b;                                                            \
+	var/_cone_dir_x = lighting_source.cone_dir_x;                                                  \
+	var/_cone_dir_y = lighting_source.cone_dir_y;                                                  \
+	var/_cone_half_cos = lighting_source.cone_half_cos;                                            \
+	var/_cone_penumbra_cos = lighting_source.cone_penumbra_cos;                                    \
+	var/_cone_half_cos_sq = _cone_half_cos * _cone_half_cos;                                      \
+	var/_cone_penumbra_cos_sq = _cone_penumbra_cos * _cone_penumbra_cos;                          \
+	var/_cone_narrow = (_cone_half_cos >= 0 && _cone_penumbra_cos >= 0);                          \
+	var/_cone_inner_sq = LIGHTING_CONE_INNER_RADIUS * LIGHTING_CONE_INNER_RADIUS;                  \
+	var/_sheet_size = length(_sheet);                                                              \
+	if(_sheet_size < (CEILING(lighting_source.light_range, 1) + 2) * 2 + 2) {                      \
 		CRASH("LUM_FALLOFF: sheet size [_sheet_size] too small for range [lighting_source.light_range]"); \
 	};
 
@@ -527,34 +627,49 @@
 	if(needs_update == LIGHTING_VIS_UPDATE || needs_update == LIGHTING_FORCE_UPDATE)
 		moved = TRUE
 
+	SETUP_CORNERS_REMOVAL_CACHE(src)
 	// FAST PATH: position/range/visibility unchanged — skip expensive view() + list diffs
 	if(!moved && effect_str)
 		if(range_shrunk)
 			// SHRINK PATH: range decreased on existing source — skip view()
 			// Reapply existing corners with new (smaller) falloff sheet.
 			// Corners beyond new sheet bounds get removed.
-			SETUP_CORNERS_CACHE(src)
 			var/shrink_max_offset = CEILING(light_range, 1) + 1.5
 			var/datum/lighting_corner/C
 			var/list/to_remove
-			if(light_cone_angle > 0)
+			var/list/rust_to_remove
+			var/rust_applied = FALSE
+			if(rustg_has_bluemoon_extensions())
+				var/list/remaining_corners = list()
 				for(var/thing in effect_str)
 					C = thing
-					if(abs(C.x - _pixel_turf_x) > shrink_max_offset || abs(C.y - _pixel_turf_y) > shrink_max_offset)
-						LAZYADD(to_remove, C)
+					if(abs(C.x - pixel_turf.x) > shrink_max_offset || abs(C.y - pixel_turf.y) > shrink_max_offset)
+						LAZYADD(rust_to_remove, C)
 						continue
-					if(!C.active)
-						continue
-					APPLY_CORNER(C)
-			else
-				for(var/thing in effect_str)
-					C = thing
-					if(abs(C.x - _pixel_turf_x) > shrink_max_offset || abs(C.y - _pixel_turf_y) > shrink_max_offset)
-						LAZYADD(to_remove, C)
-						continue
-					if(!C.active)
-						continue
-					APPLY_CORNER_NOCONE(C)
+					remaining_corners += C
+				rust_applied = apply_corners_rust(remaining_corners)
+				if(rust_applied)
+					to_remove = rust_to_remove
+			if(!rust_applied)
+				SETUP_CORNERS_CACHE_NO_APPLIED(src)
+				if(light_cone_angle > 0)
+					for(var/thing in effect_str)
+						C = thing
+						if(abs(C.x - _pixel_turf_x) > shrink_max_offset || abs(C.y - _pixel_turf_y) > shrink_max_offset)
+							LAZYADD(to_remove, C)
+							continue
+						if(!C.active)
+							continue
+						APPLY_CORNER(C)
+				else
+					for(var/thing in effect_str)
+						C = thing
+						if(abs(C.x - _pixel_turf_x) > shrink_max_offset || abs(C.y - _pixel_turf_y) > shrink_max_offset)
+							LAZYADD(to_remove, C)
+							continue
+						if(!C.active)
+							continue
+						APPLY_CORNER_NOCONE(C)
 			// Remove out-of-range corners
 			for(var/thing in to_remove)
 				C = thing
@@ -566,9 +681,6 @@
 		else if(!geometry_changed && applied_power)
 			// FASTEST: only color/power changed — derive raw falloff from effect_str, skip ALL cone math
 			// Typical for wall lights toggling power states or changing color
-			var/_applied_lum_r = applied_lum_r
-			var/_applied_lum_g = applied_lum_g
-			var/_applied_lum_b = applied_lum_b
 			var/_lum_r = lum_r
 			var/_lum_g = lum_g
 			var/_lum_b = lum_b
@@ -616,20 +728,21 @@
 		else
 			// FAST: geometry changed (cone rotation, height) — recalculate falloff but skip view()
 			// APPLY_CORNER uses delta pattern internally, no need for REMOVE_CORNER
-			SETUP_CORNERS_CACHE(src)
-			var/datum/lighting_corner/C
-			if(light_cone_angle > 0)
-				for(var/thing in effect_str)
-					C = thing
-					if(!C.active)
-						continue
-					APPLY_CORNER(C)
-			else
-				for(var/thing in effect_str)
-					C = thing
-					if(!C.active)
-						continue
-					APPLY_CORNER_NOCONE(C)
+			if(!rustg_has_bluemoon_extensions() || !apply_corners_rust(effect_str))
+				SETUP_CORNERS_CACHE_NO_APPLIED(src)
+				var/datum/lighting_corner/C
+				if(light_cone_angle > 0)
+					for(var/thing in effect_str)
+						C = thing
+						if(!C.active)
+							continue
+						APPLY_CORNER(C)
+				else
+					for(var/thing in effect_str)
+						C = thing
+						if(!C.active)
+							continue
+						APPLY_CORNER_NOCONE(C)
 
 		applied_lum_r = lum_r
 		applied_lum_g = lum_g
@@ -682,37 +795,39 @@
 			corners[corner_tl] = 0
 		source_turf.luminosity = oldlum
 
-	SETUP_CORNERS_CACHE(src)
 	LAZYINITLIST(effect_str)
 	var/_vis_only = (needs_update == LIGHTING_VIS_UPDATE)
-	if(light_cone_angle > 0)
-		for (thing in corners)
-			C = thing
-			if(isnull(effect_str[C]))
-				// New corner — cull if raw falloff is below perceptual threshold (abs for negative-power darkness sources)
-				if(C.active && abs(LUM_FALLOFF(C) * _light_power) < LIGHTING_FALLOFF_CULL_THRESHOLD)
+	var/rust_applied = FALSE
+	if(rustg_has_bluemoon_extensions())
+		rust_applied = apply_corners_rust(corners, _vis_only, TRUE)
+	if(!rust_applied)
+		SETUP_CORNERS_CACHE_NO_APPLIED(src)
+		if(light_cone_angle > 0)
+			for (thing in corners)
+				C = thing
+				if(isnull(effect_str[C]))
+					if(C.active && abs(LUM_FALLOFF(C) * _light_power) < LIGHTING_FALLOFF_CULL_THRESHOLD)
+						continue
+					LAZYADD(C.affecting, src)
+				else if(_vis_only)
 					continue
-				LAZYADD(C.affecting, src)
-			else if(_vis_only)
-				continue
-			if (!C.active)
-				effect_str[C] = 0
-				continue
-			APPLY_CORNER(C)
-	else
-		for (thing in corners)
-			C = thing
-			if(isnull(effect_str[C]))
-				// New corner — cull if raw falloff is below perceptual threshold (abs for negative-power darkness sources)
-				if(C.active && abs(LUM_FALLOFF(C) * _light_power) < LIGHTING_FALLOFF_CULL_THRESHOLD)
+				if (!C.active)
+					effect_str[C] = 0
 					continue
-				LAZYADD(C.affecting, src)
-			else if(_vis_only)
-				continue
-			if (!C.active)
-				effect_str[C] = 0
-				continue
-			APPLY_CORNER_NOCONE(C)
+				APPLY_CORNER(C)
+		else
+			for (thing in corners)
+				C = thing
+				if(isnull(effect_str[C]))
+					if(C.active && abs(LUM_FALLOFF(C) * _light_power) < LIGHTING_FALLOFF_CULL_THRESHOLD)
+						continue
+					LAZYADD(C.affecting, src)
+				else if(_vis_only)
+					continue
+				if (!C.active)
+					effect_str[C] = 0
+					continue
+				APPLY_CORNER_NOCONE(C)
 
 	var/list/L = effect_str - corners
 	for (thing in L) // Old, now gone, corners.
@@ -739,6 +854,7 @@
 
 #undef EFFECT_UPDATE
 #undef SETUP_CORNERS_CACHE
+#undef SETUP_CORNERS_CACHE_NO_APPLIED
 #undef SETUP_CORNERS_REMOVAL_CACHE
 #undef LUM_FALLOFF
 #undef REMOVE_CORNER

@@ -63,12 +63,15 @@ RUN apt-get install -y --no-install-recommends \
     && git remote add origin https://github.com/tgstation/rust-g
 
 COPY dependencies.sh .
+COPY tools/rust_g/explosion.patch ./explosion.patch
 
 RUN . ./dependencies.sh \
     && ~/.cargo/bin/rustup toolchain install "$RUST_G_TOOLCHAIN_VERSION" --profile minimal \
     && ~/.cargo/bin/rustup target add i686-unknown-linux-gnu --toolchain "$RUST_G_TOOLCHAIN_VERSION" \
     && git fetch --depth 1 origin "${RUST_G_VERSION}" \
     && git checkout FETCH_HEAD \
+    && git apply --check ./explosion.patch \
+    && git apply ./explosion.patch \
     && ~/.cargo/bin/cargo +"$RUST_G_TOOLCHAIN_VERSION" update --package ammonia --precise 4.2.5 \
     && ~/.cargo/bin/cargo +"$RUST_G_TOOLCHAIN_VERSION" update --package url --precise 2.5.9 \
     && env PKG_CONFIG_ALLOW_CROSS=1 ~/.cargo/bin/cargo +"$RUST_G_TOOLCHAIN_VERSION" build --release --target i686-unknown-linux-gnu
