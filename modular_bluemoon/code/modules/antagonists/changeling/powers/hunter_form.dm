@@ -425,6 +425,48 @@
 #undef HUNTER_SLAM_DISTANCE
 #undef HUNTER_SLAM_STUN
 
+// У обычных животных поджог заглушён в simple_animal, поэтому охотник горит как живой моб:
+// без этого on_fire никогда не поднимается, и регенерация Апекса не блокируется огнём.
+/mob/living/simple_animal/hostile/changeling_hunter/IgniteMob()
+	if(fire_stacks > 0 && !on_fire)
+		on_fire = 1
+		wake_life()
+		visible_message(span_warning("[src] вспыхивает!"), span_userdanger("Вы горите!"))
+		new/obj/effect/dummy/lighting_obj/moblight/fire(src)
+		throw_alert(FIRE, /atom/movable/screen/alert/fire)
+		update_fire()
+		SEND_SIGNAL(src, COMSIG_LIVING_IGNITED, src)
+		return TRUE
+	return FALSE
+
+/mob/living/simple_animal/hostile/changeling_hunter/ExtinguishMob()
+	if(on_fire)
+		on_fire = 0
+		fire_stacks = 0
+		for(var/obj/effect/dummy/lighting_obj/moblight/fire/fire_effect in src)
+			qdel(fire_effect)
+		clear_alert("fire")
+		SEND_SIGNAL(src, COMSIG_CLEAR_MOOD_EVENT, "on_fire")
+		SEND_SIGNAL(src, COMSIG_LIVING_EXTINGUISHED, src)
+		update_fire()
+
+/mob/living/simple_animal/hostile/changeling_hunter/handle_fire()
+	if(fire_stacks < 0)
+		fire_stacks = min(0, fire_stacks + 1)
+	if(!on_fire)
+		return TRUE
+	if(fire_stacks > 0)
+		adjust_fire_stacks(-0.1)
+	else
+		ExtinguishMob()
+		return
+	var/datum/gas_mixture/air = loc.return_air()
+	if(!air || !air.get_moles(GAS_O2, 1))
+		ExtinguishMob()
+		return
+	var/turf/location = get_turf(src)
+	location.hotspot_expose(700, 10, 1)
+
 /mob/living/simple_animal/hostile/changeling_hunter/BiologicalLife(seconds, times_fired)
 	. = ..()
 	if(stat == DEAD || !heal_per_second || health >= maxHealth)
