@@ -504,6 +504,8 @@
 
 		if("set_clientfps")
 			clientfps = sanitize_clientfps(text2num(params["value"]))
+			// Сохранение настройки само по себе не меняет частоту активного клиента.
+			user.client.fps = clientfps
 			save_pref_var("clientfps")
 
 		if("set_runechat_anim")

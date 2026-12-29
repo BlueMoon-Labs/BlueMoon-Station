@@ -212,7 +212,10 @@
 		return FALSE
 	var/list/carried = body.GetAllContents()
 	for(var/obj/item/ammo_box/magazine/magazine in carried)
-		for(var/obj/item/ammo_casing/casing as anything in magazine.stored_ammo.Copy())
+		for(var/entry as anything in magazine.stored_ammo.Copy())
+			if(ispath(entry) || isnull(entry))
+				continue
+			var/obj/item/ammo_casing/casing = entry
 			if(!casing.BB)
 				magazine.stored_ammo -= casing
 				qdel(casing)

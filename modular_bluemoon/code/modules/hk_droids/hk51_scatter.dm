@@ -35,6 +35,7 @@ GLOBAL_DATUM_INIT(hk51_scatter, /datum/hk51_part_scatter, new)
 	INVOKE_ASYNC(src, PROC_REF(scatter_round_parts))
 
 /datum/hk51_part_scatter/proc/scatter_round_parts()
+	ensure_ruin_template_sizes()
 	var/list/containers = collect_containers()
 	var/list/station_containers = collect_station_containers()
 	var/obj/effect/landmark/hk51_part_spot/factory/factory_landmark = locate() in GLOB.landmarks_list
@@ -49,6 +50,14 @@ GLOBAL_DATUM_INIT(hk51_scatter, /datum/hk51_part_scatter, new)
 		else
 			log_game("Раскладка HK-51: [initial(part_type.name)] не разложен - чёрного рынка нет.")
 	scattered = TRUE
+
+/// Заранее получает размеры шаблонов поставленных руин: парсинг DMM может спать,
+/// а запрашивать рамки руин приходится и из обработчика удаления части.
+/datum/hk51_part_scatter/proc/ensure_ruin_template_sizes()
+	for(var/obj/effect/landmark/ruin/ruin_mark as anything in GLOB.ruin_landmarks)
+		var/datum/map_template/ruin/template = ruin_mark.ruin_template
+		if(template && !QDELETED(template))
+			template.ensure_size()
 
 /// Раскладывает пять частей и возвращает тип части -> контейнер, турф или HK51_PLACE_BLACK_MARKET. Мотиватор - в шкаф на точке фабрики, без шкафа - на пол. Частям без свободной руины достаются шкафы других зон техтоннелей, потом второй ящик уже занятой руины (кроме фабрики), рынок - если нет и их.
 /datum/hk51_part_scatter/proc/scatter(list/containers, turf/factory_spot, list/station_containers)
@@ -305,7 +314,7 @@ GLOBAL_DATUM_INIT(hk51_scatter, /datum/hk51_part_scatter, new)
 /// Рамка загруженного шаблона руины вокруг его метки: list(x1, y1, x2, y2, z), без шаблона - null.
 /proc/hk51_ruin_frame(obj/effect/landmark/ruin/ruin_mark)
 	var/datum/map_template/ruin/template = ruin_mark.ruin_template
-	if(!template || !ruin_mark.z)
+	if(!template || !ruin_mark.z || !template.width || !template.height)
 		return null
 	var/x1 = ruin_mark.x - round(template.width / 2)
 	var/y1 = ruin_mark.y - round(template.height / 2)

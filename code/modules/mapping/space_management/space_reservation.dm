@@ -12,12 +12,15 @@
 	var/borderturf
 	/// Additional flags passed to ChangeTurf during Reserve()
 	var/changeturf_flags = CHANGETURF_SKIP
+	// Метки учитываем отдельно: turf.empty() намеренно оставляет их на карте.
+	var/list/reservation_landmarks
 
 /datum/turf_reservation/transit
 	turf_type = /turf/open/space/transit
 	borderturf = /turf/open/space/transit/border
 
 /datum/turf_reservation/proc/Release()
+	reservation_landmarks = null
 	SSmapping.used_turfs -= reserved_turfs // bulk removal — O(n) instead of O(n²)
 	SSmapping.reserve_turfs(reserved_turfs)
 	reserved_turfs.Cut()
@@ -85,6 +88,8 @@
 	LAZYADD(SSmapping.turf_reservations, src)
 
 /datum/turf_reservation/Destroy()
+	SSmapping.release_queue -= src
+	reservation_landmarks = null
 	SSmapping.used_turfs -= reserved_turfs
 	for(var/turf/reserved as anything in reserved_turfs)
 		free_turf(reserved)
@@ -105,18 +110,17 @@
 	GLOB.areas_by_type[world.area].contents += freed
 	CALCULATE_ADJACENT_TURFS(freed)
 
-/// Освобождает клетки по частям между тиками и удаляет резервацию, когда отдаст последнюю.
+// Очередь владеет резервацией до последней клетки. При полном сбросе Destroy дочистит остаток.
 /datum/turf_reservation/proc/release_gradually()
-	set waitfor = FALSE
-	while(length(reserved_turfs))
-		var/turf/reserved = reserved_turfs[1]
-		reserved_turfs.Cut(1, 2)
-		SSmapping.used_turfs -= reserved
-		free_turf(reserved)
-		CHECK_TICK
-		if(QDELETED(src))
-			return
-	qdel(src)
+	if(QDELETED(src) || (src in SSmapping.release_queue))
+		return
+	if(!length(reserved_turfs) || !SSmapping.initialized || SSmapping.clearing_reserved_turfs)
+		qdel(src)
+		return
+	reservation_landmarks = null
+	SSmapping.used_turfs -= reserved_turfs
+	SSmapping.release_queue += src
+	SSmapping.can_fire = TRUE
 
 /datum/turf_reservation/transit/Destroy()
 	for(var/turf/open/space/transit/T in reserved_turfs)
