@@ -245,7 +245,7 @@ GLOBAL_LIST_INIT(swarmer_objects_minimum_distance, list(
 	if(QDELETED(src) || owner != swarmer || swarmer.client != building_client || swarmer.team != swarm_team || get_turf(swarmer) != spawn_turf || swarmer_actions_blocked(swarmer))
 		return
 
-	if(!can_place_structure(swarmer, spawn_turf))
+	if(!turf_build_checks(swarmer, turfs_to_check) || !can_place_structure(swarmer, spawn_turf))
 		return
 
 	if(!swarm_team.adjust_metal(-action_cost))
@@ -260,7 +260,7 @@ GLOBAL_LIST_INIT(swarmer_objects_minimum_distance, list(
 			swarmer.balloon_alert(swarmer, "сбито!")
 			return
 
-		if(!check_for_structure_in_turfs(swarmer, turfs_to_check) || !can_place_structure(swarmer, spawn_turf))
+		if(!turf_build_checks(swarmer, turfs_to_check) || !check_for_structure_in_turfs(swarmer, turfs_to_check) || !can_place_structure(swarmer, spawn_turf))
 			swarm_team.adjust_metal(action_cost)
 			return
 
