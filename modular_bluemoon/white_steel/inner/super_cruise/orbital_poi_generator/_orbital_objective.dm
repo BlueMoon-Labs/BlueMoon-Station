@@ -33,6 +33,8 @@
 	var/datum/generator_settings/planned_generator
 	var/list/spawned_enemy_counts
 	var/list/planned_enemy_counts
+	// Общий профиль биома; отсутствие профиля означает космическую миссию.
+	var/datum/exoplanet_biome/planned_biome
 
 /datum/orbital_objective/New()
 	. = ..()
@@ -51,6 +53,7 @@
 	//авангардцев отправляем домой на приёмный маяк, иначе их съест аннигилятор уровня.
 	fulton_dead_expeditors_home(TRUE)
 	planned_generator = null
+	planned_biome = null
 	return ..()
 
 /datum/orbital_objective/proc/on_assign(obj/machinery/computer/objective/objective_computer)
@@ -94,6 +97,10 @@
 	linked_beacon = new
 	if(planned_generator)
 		linked_beacon.planned_generator = planned_generator
+	linked_beacon.planned_biome = planned_biome
+	if(planned_biome)
+		linked_beacon.render_mode = RENDER_MODE_PLANET
+		linked_beacon.planet_biome = planned_biome.biome_id
 	linked_beacon.name = "(ЗАДАНИЕ) [linked_beacon.get_signal_prefix()][linked_beacon.signal_suffix]"
 	linked_beacon.linked_objective = src
 
@@ -375,32 +382,6 @@
 	for(var/obj/machinery/computer/shuttle_flight/exploration/console in GLOB.machines)
 		console.speak_common("Потеряна связь с датчиками экспедиции, возвращаюсь на станцию.")
 		break
-
-//WHITE-STEEL PORT: есть ли живой подключённый игрок вне шаттла на руине текущей миссии.
-//Используется консолью шаттла, чтобы запретить запуск, пока часть состава снаружи.
-/datum/orbital_objective/proc/expedition_crew_left_behind()
-	if(!objective_z_level)
-		return FALSE
-	var/obj/docking_port/mobile/exploration = SSshuttle.getShuttle("exploration")
-	if(!exploration)
-		return FALSE
-	//WHITE-STEEL FIX: гейт нужен, только когда шаттл СТОИТ на руине миссии (тогда запуск =
-	//бросок экипажа). Если шаттл уже у базы, запуск — это отправка на спасение, блокировать нельзя.
-	if(exploration.z != objective_z_level)
-		return FALSE
-	var/atom/movable/npc_target = get_target()
-	for(var/mob/living/carbon/human/H as() in GLOB.human_list)
-		if(QDELETED(H) || H.z != objective_z_level || H.stat == DEAD || !H.mind)
-			continue
-		if(H == npc_target)
-			continue
-		var/area/A = get_area(H)
-		if(!A)
-			continue
-		if(A in exploration.shuttle_areas)
-			continue
-		return TRUE
-	return FALSE
 
 //WHITE-STEEL PORT: голосование призраков за гостроль (ВИП/цель охоты). В отличие от
 //notify_ghosts + клика по телу, это полноценный опрос (SSpolling) с HUD-иконкой.

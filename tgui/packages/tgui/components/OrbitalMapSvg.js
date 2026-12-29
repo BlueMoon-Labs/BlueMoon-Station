@@ -4,6 +4,8 @@
  * @license MIT
  */
 
+import { PlanetIcon } from './PlanetIcon';
+
 const RENDER_MODE_DEFAULT = 'default';
 const RENDER_MODE_PLANET = 'planet';
 const RENDER_MODE_BEACON = 'beacon';
@@ -71,12 +73,20 @@ export const OrbitalMapSvg = (props) => {
       case RENDER_MODE_PLANET:
         return (
           <>
-            <circle
-              cx={position.x}
-              cy={position.y}
-              r={radius}
-              fill={PLANET_COLOR}
-              opacity="0.8" />
+            {mapObject.planet_biome ? (
+              <PlanetIcon
+                biome={mapObject.planet_biome}
+                x={position.x - radius}
+                y={position.y - radius}
+                size={radius * 2} />
+            ) : (
+              <circle
+                cx={position.x}
+                cy={position.y}
+                r={radius}
+                fill={PLANET_COLOR}
+                opacity="0.8" />
+            )}
             {makeText(
               position.x,
               position.y + radius + 12,
@@ -265,7 +275,7 @@ export const OrbitalMapSvg = (props) => {
       width="100%"
       height="100%"
       viewBox="-250 -250 500 500"
-      overflowY="hidden"
+      style={{ overflowY: 'hidden' }}
       onMouseDown={dragStartEvent}>
       <defs>
         <pattern
@@ -309,7 +319,9 @@ export const OrbitalMapSvg = (props) => {
         fill="url(#orbitalMapGrid)" />
       {interdictionCircle}
       {targetMarker}
-      {map_objects.map(drawObject)}
+      {map_objects.map((mapObject) => (
+        <g key={mapObject.id}>{drawObject(mapObject)}</g>
+      ))}
       {drawOurShip()}
     </svg>
   );

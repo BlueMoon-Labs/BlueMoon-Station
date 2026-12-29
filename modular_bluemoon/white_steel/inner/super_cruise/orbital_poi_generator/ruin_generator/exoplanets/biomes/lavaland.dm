@@ -1,20 +1,24 @@
 /datum/exoplanet_biome/lavaland
 	name = "lavaland"
+	biome_id = "lavaland"
+	display_name = "Вулканический планетоид"
+	atmosphere = LAVALAND_DEFAULT_ATMOS
 
 	area_type = /area/planet/lavaland
 
-	//Rock face types
+	// Породы и лава используют те же турфы, что и поверхность лаваленда.
 	deep_rock_type = /turf/closed/mineral/random/volcanic
 	shallow_rock_type = /turf/closed/mineral/random/volcanic
 
 	river_type = /turf/open/lava/smooth/lava_land_surface
-	beach_type = /turf/open/floor/plating/lavaland_baseturf
+	beach_type = /turf/open/floor/plating/asteroid/basalt/lava_land_surface
 
-	plains_type = /turf/open/floor/plating/lavaland_baseturf
-	plains_decoration = list(/mob/living/simple_animal/hostile/asteroid/goldgrub = 1.5, /mob/living/simple_animal/hostile/asteroid/goliath = 7.5, /mob/living/simple_animal/hostile/asteroid/basilisk = 6, /mob/living/simple_animal/hostile/asteroid/hivelord = 4.5, /obj/structure/flora/ash/leaf_shroom = 20, /obj/structure/flora/ash/cap_shroom = 20, /obj/structure/flora/ash/stem_shroom = 20 , /obj/structure/flora/ash/cacti = 10, /obj/structure/flora/ash/tall_shroom = 20)
+	plains_type = /turf/open/floor/plating/asteroid/basalt/lava_land_surface
+	// Врагов создаёт сложность контракта, а не декорации биома.
+	plains_decoration = list(/obj/structure/flora/ash/leaf_shroom = 2, /obj/structure/flora/ash/cap_shroom = 2, /obj/structure/flora/ash/stem_shroom = 2, /obj/structure/flora/ash/cacti = 1, /obj/structure/flora/ash/tall_shroom = 2)
 
-	jungle_type = /turf/open/floor/plating/ashplanet/rocky
-	jungle_decoration = list(/obj/structure/geyser/random = 30, null = 60, /mob/living/simple_animal/hostile/megafauna/dragon = 6, /mob/living/simple_animal/hostile/megafauna/colossus = 3, /mob/living/simple_animal/hostile/megafauna/bubblegum = 9)
+	jungle_type = /turf/open/floor/plating/asteroid/basalt/lava_land_surface
+	jungle_decoration = list(/obj/structure/flora/ash/tall_shroom = 2, /obj/structure/flora/ash/cacti = 1, /obj/structure/flora/rock/pile = 2)
 
 /area/planet/lavaland
 	icon_state = "Unknown Planet"

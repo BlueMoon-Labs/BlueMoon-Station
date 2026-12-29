@@ -61,6 +61,8 @@
 		"description" = get_text(),
 		"spawned_enemy_counts" = spawned_enemy_counts,
 		"enemy_profiles" = planned_generator?.expedition_compositions,
+		"planet_biome" = planned_biome?.biome_id,
+		"biome_name" = planned_biome?.display_name,
 	)
 
 /obj/machinery/computer/objective/ui_act(action, params)

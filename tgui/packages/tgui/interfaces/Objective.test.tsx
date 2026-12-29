@@ -88,6 +88,25 @@ test('без предложений и активной миссии отобр�
   expect(screen.queryByText('Отказаться от миссии')).toBeNull();
 });
 
+test.each([
+  ['forest', 'Лесной планетоид'],
+  ['desert', 'Пустынный планетоид'],
+  ['snow', 'Снежный планетоид'],
+  ['lavaland', 'Вулканический планетоид'],
+])('планетарный контракт %s показывает биом и планету, сохраняя тип задачи', (biome, label) => {
+  setup({ possible_objectives: [{ ...mission, planet_biome: biome, biome_name: label }] });
+  expect(screen.getByRole('img', { name: label })).toBeTruthy();
+  expect(screen.getByText(label)).toBeTruthy();
+  expect(screen.getByText('Извлечение артефакта')).toBeTruthy();
+});
+
+test('у космического контракта нет планеты; активный контракт сохраняет биом', () => {
+  setup({ selected_objective: { ...mission, id: 1, planet_biome: 'snow', biome_name: 'Снежный планетоид' } });
+  expect(screen.getAllByRole('img')).toHaveLength(1);
+  expect(screen.getByText('Космическая руина')).toBeTruthy();
+  expect(screen.getByText('Снежный планетоид')).toBeTruthy();
+});
+
 const spiderProfiles = [
   { min: [12, 2, 0, 0], max: [12, 3, 0, 0], chance: [100, 100, 100, 100] },
   { min: [18, 8, 1, 0], max: [18, 8, 1, 0], chance: [100, 100, 15, 100] },

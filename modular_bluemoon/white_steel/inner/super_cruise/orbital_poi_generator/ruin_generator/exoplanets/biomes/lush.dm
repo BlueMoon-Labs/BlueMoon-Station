@@ -1,12 +1,26 @@
-/*/datum/exoplanet_biome/lush
+/datum/exoplanet_biome/lush
 	name = "Lush"
-	//Rock face types
-	deep_rock_type = /turf/closed/mineral/random/jungle
-	shallow_rock_type = /turf/closed/mineral/random/jungle
-	river_type = /turf/open/water/jungle
-	beach_type = /turf/open/floor/plating/dirt/jungle/wasteland
-	plains_type = /turf/open/floor/plating/dirt/jungle/dark
-	plains_decoration = list(/obj/structure/flora/grass/jungle,/obj/structure/flora/grass/jungle/b, /obj/structure/flora/rock/jungle, /obj/structure/flora/rock/pile/largejungle)
-	jungle_type = /turf/open/floor/plating/grass/jungle
-	jungle_decoration =  list(/obj/structure/flora/grass/jungle,/obj/structure/flora/grass/jungle/b, /obj/structure/flora/tree/jungle, /obj/structure/flora/rock/jungle, /obj/structure/flora/junglebush, /obj/structure/flora/junglebush/b, /obj/structure/flora/junglebush/c, /obj/structure/flora/junglebush/large, /obj/structure/flora/rock/pile/largejungle)
-*/
+	area_type = /area/planet/forest
+	biome_id = "forest"
+	display_name = "Лесной планетоид"
+	atmosphere = OPENTURF_DEFAULT_ATMOS
+	deep_rock_type = /turf/closed/mineral/random/exoplanet_forest
+	shallow_rock_type = /turf/closed/mineral/random/exoplanet_forest
+	river_type = /turf/open/water/jungle/default_atmos
+	beach_type = /turf/open/floor/plating/beach/sand/exoplanet
+	plains_type = /turf/open/floor/grass/exoplanet
+	plains_decoration = list(/obj/structure/flora/ausbushes/fullgrass = 3, /obj/structure/flora/ausbushes/ppflowers = 1, /obj/structure/flora/tree/pine = 1)
+	jungle_type = /turf/open/floor/grass/exoplanet
+	jungle_decoration = list(/obj/structure/flora/tree/pine = 5, /obj/structure/flora/bush = 2, /obj/structure/flora/ausbushes/fullgrass = 1)
+
+/turf/open/floor/grass/exoplanet
+	desc = "Густая зелёная трава лесного планетоида."
+	baseturfs = /turf/open/floor/grass/exoplanet
+	planetary_atmos = TRUE
+
+/turf/closed/mineral/random/exoplanet_forest
+	initial_gas_mix = OPENTURF_DEFAULT_ATMOS
+	turf_type = /turf/open/floor/grass/exoplanet
+	baseturfs = /turf/open/floor/grass/exoplanet
+
+/area/planet/forest

@@ -27,6 +27,26 @@
 /obj/machinery/computer/shuttle_flight/exploration/connect_to_shuttle(obj/docking_port/mobile/port, obj/docking_port/stationary/dock, idnum, override)
 	return
 
+// Проверка принадлежит шаттлу, а не консоли или заданию: астероид и завершённая миссия тоже небезопасны.
+/obj/docking_port/mobile/proc/expedition_crew_left_behind()
+	if(shuttle_id != "exploration" || !z)
+		return FALSE
+	var/datum/orbital_objective/objective = SSorbits.current_objective
+	var/datum/space_level/current_level = SSmapping.get_level(z)
+	var/on_mission = objective?.objective_z_level == z
+	if(!on_mission && !istype(current_level?.orbital_body, /datum/orbital_object/z_linked/beacon/ruin))
+		return FALSE
+	var/atom/movable/npc_target = objective?.get_target()
+	for(var/mob/living/carbon/human/crew_member as anything in GLOB.human_list)
+		// Отсутствие клиента не означает гибель: участник мог отключиться или уйти в SSD.
+		if(QDELETED(crew_member) || crew_member.stat == DEAD || !crew_member.mind || crew_member == npc_target)
+			continue
+		var/turf/crew_turf = get_turf(crew_member)
+		if(crew_turf?.z != z || (get_area(crew_member) in shuttle_areas))
+			continue
+		return TRUE
+	return FALSE
+
 /datum/map_template/shuttle/exploration
 	port_id = "exploration"
 	suffix = "shuttle"

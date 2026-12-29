@@ -1,3 +1,5 @@
+#define PLANETARY_CONTRACT_CHANCE 50
+
 //WHITE-STEEL PORT: subsystem/orbits
 //BLUEMOON ADAPTATION: verb localization kept; send_update exists in bluemoon tgui.
 
@@ -175,6 +177,8 @@ PROCESSING_SUBSYSTEM_DEF(orbits)
 		return
 	var/datum/orbital_objective/objective = new chosen()
 	objective.planned_generator = pick_generator_settings()
+	if(prob(PLANETARY_CONTRACT_CHANCE))
+		objective.planned_biome = pick_exoplanet_biome()
 	possible_objectives += objective
 	update_objective_computers()
 
@@ -254,6 +258,9 @@ PROCESSING_SUBSYSTEM_DEF(orbits)
 				"velocity_y" = object.velocity.y,
 				"radius" = object.radius,
 				"render_mode" = object.render_mode,
+				"planet_biome" = object.planet_biome,
 				"priority" = object.priority,
 			))
 	return data
+
+#undef PLANETARY_CONTRACT_CHANCE

@@ -303,6 +303,11 @@
 		if(valid)
 			new /obj/machinery/door/airlock/hatch(T)
 
+	// Окружение создаётся после помещений: планета не затирает руину и её входы.
+	var/list/planet_turfs
+	if(linked_objective?.planned_biome)
+		planet_turfs = _generate_exoplanet(center_z, linked_objective.planned_biome, blocked_turfs)
+
 	//Repopulate areas
 	repopulate_sorted_areas()
 
@@ -427,9 +432,11 @@
 	if(ruin_event)
 		SSorbits.ruin_events += ruin_event
 
-	//WHITE-STEEL PORT: возвращаем атмосферу только на полах руины, а не на всём Z.
-	//unpause_z без списка гонял Initalize_Atmos по ~65k турфов уровня.
+	// Инициализируем атмосферу на поверхности планетоида и полах руины.
+	// У космической миссии по-прежнему не обходим все пустые турфы уровня.
 	var/list/reinit_turfs = list()
+	if(planet_turfs)
+		reinit_turfs += planet_turfs
 	for(var/place in floor_turfs)
 		var/splitplace = splittext(place, "_")
 		var/turf/T = locate(text2num(splitplace[1]), text2num(splitplace[2]), center_z)

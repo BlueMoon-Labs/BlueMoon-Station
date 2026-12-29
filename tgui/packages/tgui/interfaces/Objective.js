@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { useBackend } from '../backend';
 import { Box, Button, LabeledList, NoticeBox, Section } from '../components';
+import { PlanetIcon } from '../components/PlanetIcon';
 import { Window } from '../layouts';
 
 export const Objective = () => {
@@ -79,7 +80,11 @@ const MissionCard = (props) => {
     && objective.enemy_profiles?.[level - 1];
   return (
     <Section title={`${active ? 'Выполняется: ' : 'Миссия: '}${objective.name}`}>
+      {!!objective.planet_biome && <PlanetIcon biome={objective.planet_biome} />}
       <LabeledList>
+        <LabeledList.Item label="Место высадки">
+          {objective.biome_name || 'Космическая руина'}
+        </LabeledList.Item>
         <LabeledList.Item label="Тип миссии">
           {objective.mission_type}
         </LabeledList.Item>
