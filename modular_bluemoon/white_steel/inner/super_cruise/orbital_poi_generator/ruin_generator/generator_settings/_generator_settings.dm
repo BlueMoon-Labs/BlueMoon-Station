@@ -41,6 +41,10 @@
 		counts += prob(chance) ? rand(low, high) : 0
 	return counts
 
+// Тема может заменить отдельные виды после проверки места, сохраняя численность и тиры.
+/datum/generator_settings/proc/customize_expedition_spawn_plan(list/spawn_plan, datum/expedition_difficulty/difficulty)
+	return
+
 //Gets shit to place on floors
 /datum/generator_settings/proc/get_floortrash()
 	return list()

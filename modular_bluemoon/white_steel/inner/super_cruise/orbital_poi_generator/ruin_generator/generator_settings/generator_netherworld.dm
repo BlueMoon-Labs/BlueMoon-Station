@@ -23,6 +23,13 @@
 		list(/mob/living/simple_animal/hostile/cult/magic/elite = 1),
 	)
 	expedition_excluded_trash = list(/obj/structure/spawner/nether, /obj/effect/rune/blood_boil, /obj/effect/rune/empower)
+	// На III–IV сложности сокращаем только T1, не меняя общие профили остальных сигналов.
+	expedition_compositions = list(
+		list("min" = list(12, 0, 0, 0), "max" = list(12, 0, 0, 0), "chance" = list(100, 100, 100, 100)),
+		list("min" = list(18, 6, 0, 0), "max" = list(18, 6, 0, 0), "chance" = list(100, 100, 100, 100)),
+		list("min" = list(10, 12, 4, 0), "max" = list(10, 12, 4, 0), "chance" = list(100, 100, 100, 100)),
+		list("min" = list(8, 16, 6, 2), "max" = list(8, 16, 6, 2), "chance" = list(100, 100, 100, 100)),
+	)
 
 /datum/generator_settings/netherworld/get_floortrash()
 	. = list(

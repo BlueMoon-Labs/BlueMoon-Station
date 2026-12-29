@@ -15,6 +15,13 @@
 		/obj/structure/destructible/clockwork/powered/mania_motor,
 		/obj/structure/destructible/clockwork/heralds_beacon,
 	)
+	// Со II сложности сокращаем массовые тиры, сохраняя двух механиков на IV.
+	expedition_compositions = list(
+		list("min" = list(12, 0, 0, 0), "max" = list(12, 0, 0, 0), "chance" = list(100, 100, 100, 100)),
+		list("min" = list(12, 4, 0, 0), "max" = list(12, 4, 0, 0), "chance" = list(100, 100, 100, 100)),
+		list("min" = list(10, 8, 3, 0), "max" = list(10, 8, 3, 0), "chance" = list(100, 100, 100, 100)),
+		list("min" = list(8, 10, 4, 2), "max" = list(8, 10, 4, 2), "chance" = list(100, 100, 100, 100)),
+	)
 
 /datum/generator_settings/ratvar/get_floortrash()
 	. = list(

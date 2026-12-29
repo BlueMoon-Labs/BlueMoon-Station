@@ -10,12 +10,55 @@
 		list(/mob/living/simple_animal/hostile/alien/queen/expedition = 1),
 	)
 	expedition_excluded_trash = list(/obj/structure/alien/egg)
+	// Шансы усиления каждого юнита и отдельного короля за миссию по сложности I–IV.
+	var/list/expedition_elite_chances = list(0, 0, 25, 50)
+	var/list/expedition_king_chances = list(0, 0, 0, 20)
+
+/datum/generator_settings/xeno/customize_expedition_spawn_plan(list/spawn_plan, datum/expedition_difficulty/difficulty)
+	. = ..()
+	var/elite_chance = expedition_elite_chances[difficulty.level]
+	var/list/royal_entries = list()
+	for(var/list/entry as anything in spawn_plan)
+		if(entry["type"] == /mob/living/simple_animal/hostile/alien/sentinel/vanguard)
+			if(prob(elite_chance))
+				entry["type"] = /mob/living/simple_animal/hostile/alien/sentinel/cube/expedition
+		else if(entry["type"] == /mob/living/simple_animal/hostile/alien/queen/expedition)
+			royal_entries += list(entry)
+			if(prob(elite_chance))
+				entry["type"] = /mob/living/simple_animal/hostile/alien/queen/large/expedition
+	// Один бросок на всю миссию: король занимает существующее место T4, а не добавляет юнита.
+	if(length(royal_entries) && prob(expedition_king_chances[difficulty.level]))
+		var/list/king_entry = pick(royal_entries)
+		king_entry["type"] = /mob/living/simple_animal/hostile/alien/queen/king/expedition
+
+/mob/living/simple_animal/hostile/alien/sentinel/cube/expedition
+	desc = "Матёрый страж улья с утолщённым панцирем."
+	loot = list(/obj/effect/gibspawner/xeno)
+	random_loot = list(
+		/obj/item/broken/xenotail = 45,
+		/obj/item/broken/xenochest = 15,
+		null = 40,
+	)
 
 /mob/living/simple_animal/hostile/alien/queen/expedition
 	desc = "Бесплодная королева, защищающая остатки улья."
 	loot = list(/obj/effect/gibspawner/xeno)
 	sterile = TRUE
 	plants_off = TRUE
+
+/mob/living/simple_animal/hostile/alien/queen/large/expedition
+	desc = "Бесплодная императрица, защищающая остатки улья."
+	loot = list(/obj/effect/gibspawner/xeno)
+	sterile = TRUE
+	plants_off = TRUE
+
+/mob/living/simple_animal/hostile/alien/queen/king/expedition
+	desc = "Массивный защитник улья с рогатым гребнем и тяжёлым хвостом."
+	loot = list(/obj/effect/gibspawner/xeno)
+	sterile = TRUE
+	plants_off = TRUE
+	// Король не стреляет: профиль королевы заменяем преследованием для ближнего боя.
+	ai_profile_type = /datum/ai_controller/hostile_adapter/melee_chaser
 
 /datum/generator_settings/xeno/get_floortrash()
 	. = list(

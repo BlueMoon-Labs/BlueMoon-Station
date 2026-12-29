@@ -116,6 +116,7 @@
 			free_turfs |= floor
 	if(length(free_turfs) < length(spawn_plan))
 		return FALSE
+	settings.customize_expedition_spawn_plan(spawn_plan, src)
 	for(var/list/entry as anything in spawn_plan)
 		var/mob_type = entry["type"]
 		var/mob/living/enemy = new mob_type(pick_n_take(free_turfs))

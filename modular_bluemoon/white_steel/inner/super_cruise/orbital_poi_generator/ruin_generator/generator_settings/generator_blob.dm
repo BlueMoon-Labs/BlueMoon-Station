@@ -1,5 +1,6 @@
 /datum/generator_settings/blob
-	probability = 2
+	// Нулевой вес исключает тему из реестра случайных сигналов и контрактов.
+	probability = 0
 	floor_break_prob = 8
 	structure_damage_prob = 6
 	signal_name = "Сигнал био-угрозы"
