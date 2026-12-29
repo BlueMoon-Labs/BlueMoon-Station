@@ -63,23 +63,23 @@
 		update_icon()
 
 /obj/structure/guncase/proc/ShowWindow(mob/user)
-	var/dat = {"<div class='block'>
-				<h3>Stored Guns</h3>
-				<table align='center'>"}
-	if(LAZYLEN(contents))
-		for(var/i in 1 to contents.len)
-			var/obj/item/I = contents[i]
-			dat += "<tr><A href='?src=[REF(src)];retrieve=[REF(I)]'>[html_encode(html_decode(I.name))]</A><br>"
-	dat += "</table></div>"
+	ui_interact(user)
 
-	var/datum/browser/popup = new(user, "gunlocker", name, 350, 300)
-	popup.center_title = TRUE
-	popup.set_content(dat)
-	popup.open(0)
+/obj/structure/guncase/ui_interact(mob/user, datum/tgui/ui)
+	open_simple_menu(user, ui, name)
 
-/obj/structure/guncase/Topic(href, href_list)
-	if(href_list["retrieve"])
-		var/obj/item/O = locate(href_list["retrieve"]) in contents
+/obj/structure/guncase/ui_data(mob/user)
+	var/list/rows = list()
+	if(open)
+		for(var/obj/item/item in contents)
+			rows += list(tgui_menu_row(item.name, null, list(tgui_menu_button("Взять", "retrieve", list("ref" = REF(item))))))
+	return list("sections" = list(tgui_menu_section("Оружие", rows, open ? null : "Шкаф закрыт.")))
+
+/obj/structure/guncase/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(..())
+		return
+	if(action == "retrieve")
+		var/obj/item/O = locate(params["ref"]) in contents
 		if(!O || !istype(O))
 			return
 		if(!usr.canUseTopic(src, BE_CLOSE) || !open)
@@ -88,6 +88,7 @@
 			if(!usr.put_in_hands(O))
 				O.forceMove(get_turf(src))
 			update_icon()
+			return TRUE
 
 /obj/structure/guncase/handle_atom_del(atom/A)
 	update_icon()

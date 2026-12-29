@@ -747,9 +747,67 @@
 
 
 /datum/mind/proc/do_edit_objectives_ambitions()
+	if(usr == current)
+		ui_interact(usr)
+		return
 	var/datum/browser/popup = new(usr, "objectives and ambitions", "Objectives and Ambitions")
 	popup.set_content(show_editable_objectives_and_ambitions())
 	popup.open()
+
+/datum/mind/ui_interact(mob/user, datum/tgui/ui)
+	if(user == current)
+		open_simple_menu(user, ui, "Цели и амбиции")
+
+/datum/mind/ui_status(mob/user, datum/ui_state/state)
+	return user?.client && user == current ? UI_INTERACTIVE : UI_CLOSE
+
+/datum/mind/ui_data(mob/user)
+	if(user != current)
+		return list("sections" = list())
+	var/list/sections = list()
+	for(var/datum/antagonist/antagonist as anything in antag_datums)
+		var/list/rows = list(tgui_menu_row("Новая цель", null, list(tgui_menu_button("Запросить", "req_obj_add", list("antag" = REF(antagonist))))))
+		for(var/datum/objective/objective as anything in antagonist.objectives)
+			if(QDELETED(objective))
+				continue
+			rows += list(tgui_menu_row(objective.completed ? "Выполнена" : "Не выполнена", html_decode(strip_html(objective.explanation_text, 0)), list(
+				tgui_menu_button("Запросить удаление", "req_obj_delete", list("antag" = REF(antagonist), "value" = REF(objective))),
+				tgui_menu_button(objective.completed ? "Запросить отмену выполнения" : "Запросить выполнение", "req_obj_completed", list("antag" = REF(antagonist), "value" = REF(objective)))
+			)))
+		for(var/request_id in antagonist.requested_objective_changes)
+			var/list/request = antagonist.requested_objective_changes[request_id]
+			var/request_label
+			switch(request["request"])
+				if(REQUEST_NEW_OBJECTIVE)
+					request_label = "Добавить цель"
+				if(REQUEST_DEL_OBJECTIVE)
+					request_label = "Удалить цель"
+				if(REQUEST_WIN_OBJECTIVE)
+					request_label = "Отметить выполнение"
+				if(REQUEST_LOSE_OBJECTIVE)
+					request_label = "Отменить выполнение"
+			rows += list(tgui_menu_row("Запрос №[request_id]: [request_label]", html_decode(strip_html(request["text"], 0)), list(tgui_menu_button("Отменить запрос", "req_obj_cancel", list("antag" = REF(antagonist), "value" = request_id)))))
+		sections += list(tgui_menu_section("Цели", rows))
+	var/list/ambition_rows = list(tgui_menu_row("Управление", null, list(tgui_menu_button("Добавить амбицию", "add_ambition", disabled = LAZYLEN(ambitions) >= CONFIG_GET(number/max_ambitions)), tgui_menu_button("Напомнить администрации", "req_obj_ping"))))
+	for(var/index in 1 to LAZYLEN(ambitions))
+		ambition_rows += list(tgui_menu_row("Амбиция №[index]", html_decode(strip_html(ambitions[index], 0)), list(
+			tgui_menu_button("Изменить", "edit_ambition", list("value" = index)),
+			tgui_menu_button("Удалить", "remove_ambition", list("value" = index))
+		)))
+	sections += list(tgui_menu_section("Амбиции персонажа", ambition_rows))
+	return list("sections" = sections)
+
+/datum/mind/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(..() || usr != current)
+		return
+	if(!(action in list("add_ambition", "edit_ambition", "remove_ambition", "req_obj_ping", "req_obj_add", "req_obj_delete", "req_obj_completed", "req_obj_cancel")))
+		return
+	// Только известные игровые действия; прежний обработчик сохраняет проверки роли, ссылок и задержек.
+	var/list/command = list()
+	command[action] = isnull(params["value"]) ? "1" : "[params["value"]]"
+	command["target_antag"] = params["antag"]
+	Topic(null, command)
+	return TRUE
 
 
 GLOBAL_VAR_INIT(requested_objective_uid, 0)

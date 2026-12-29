@@ -61,12 +61,11 @@
 		icon_state = "airlock_control_off"
 
 
-/obj/machinery/embedded_controller/radio/simple_vent_controller/return_text()
-	var/state_options = null
-	state_options = {"<A href='?src=[REF(src)];command=vent_inactive'>Deactivate Vent</A><BR>
-<A href='?src=[REF(src)];command=vent_pump'>Activate Vent / Pump</A><BR>
-<A href='?src=[REF(src)];command=vent_clear'>Activate Vent / Clear</A><BR>"}
-	var/output = {"<B>Vent Control Console</B><HR>
-[state_options]<HR>"}
-
-	return output
+/obj/machinery/embedded_controller/radio/simple_vent_controller/ui_data(mob/user)
+	return list("sections" = list(tgui_menu_section("Управление вентиляцией", list(
+		tgui_menu_row("Режим", null, list(
+			tgui_menu_button("Выключить", "command", list("command" = "vent_inactive")),
+			tgui_menu_button("Нагнетать", "command", list("command" = "vent_pump")),
+			tgui_menu_button("Откачивать", "command", list("command" = "vent_clear"))
+		))
+	))))
