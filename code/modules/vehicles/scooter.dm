@@ -171,7 +171,13 @@
 		to_chat(M, "<span class='warning'>Вы не можете поднять его, когда на нем кто-то сидит.</span>")
 		return
 	if(over_object == M)
-		var/board = new board_item_type(get_turf(M))
+		var/obj/item/melee/skateboard/board = new board_item_type(get_turf(M))
+		var/datum/component/riding/riding = GetComponent(/datum/component/riding)
+		board.board_move_delay = riding.vehicle_move_delay
+		board.speed_potion_move_delay = riding.speed_potion_move_delay
+		if(obj_flags & SPEED_POTION_EFFECT)
+			board.obj_flags |= SPEED_POTION_EFFECT
+			board.add_atom_colour(atom_colours?[FIXED_COLOUR_PRIORITY], FIXED_COLOUR_PRIORITY)
 		M.put_in_hands(board)
 		qdel(src)
 

@@ -883,10 +883,10 @@
 			return
 		// Ограничение /tg/station привязано к бегу, а не к фиксированной задержке шага.
 		var/speed_limit = round(CONFIG_GET(number/movedelay/run_delay) * SPEED_POTION_VEHICLE_DELAY_MULTIPLIER, 0.01)
-		if(riding.vehicle_move_delay <= speed_limit)
+		if(min(riding.vehicle_move_delay, riding.speed_potion_move_delay) <= speed_limit)
 			to_chat(user, span_warning("[target] уже достаточно быстр: зелье не поможет!"))
 			return
-		riding.vehicle_move_delay = speed_limit
+		riding.speed_potion_move_delay = speed_limit
 	else
 		to_chat(user, span_warning("Зелье можно наносить только на предметы и транспорт!"))
 		return

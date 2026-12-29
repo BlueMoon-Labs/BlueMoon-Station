@@ -23,6 +23,8 @@
 	var/del_on_unbuckle_all = FALSE
 	// Дополнительная задержка безопасной езды в режиме ходьбы, без изменения базовой скорости.
 	var/walk_move_delay = 0
+	// Зелье ограничивает задержку отдельно от пересчёта базовой скорости транспорта.
+	var/speed_potion_move_delay = INFINITY
 
 /datum/component/riding/Initialize()
 	if(!ismovable(parent))
@@ -235,7 +237,7 @@
 
 // До целых тиков округляем только интервал в plan_step, сохраняя остаток.
 /datum/component/riding/proc/get_step_cost(diagonal)
-	var/move_delay = vehicle_move_delay
+	var/move_delay = min(vehicle_move_delay, speed_potion_move_delay)
 	if(walk_move_delay)
 		var/atom/movable/vehicle = parent
 		if(vehicle.has_buckled_mobs())
