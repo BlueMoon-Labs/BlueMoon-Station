@@ -13,7 +13,7 @@
 /mob/living/silicon/robot/get_cell()
 	return cell
 
-/mob/living/silicon/robot/Initialize(mapload, obj/item/robot_suit/frame)
+/mob/living/silicon/robot/Initialize(mapload, obj/item/robot_suit/frame, cyborg_job = FALSE)
 	spark_system = new /datum/effect_system/spark_spread()
 	spark_system.set_up(5, 0, src)
 	spark_system.attach(src)
@@ -51,7 +51,8 @@
 
 	if(lawupdate)
 		make_laws()
-		if(!TryConnectToAI())
+		waiting_for_initial_ai = cyborg_job
+		if(cyborg_job || !TryConnectToAI())
 			lawupdate = FALSE
 
 	radio = new /obj/item/radio/borg(src)
@@ -148,6 +149,9 @@
 	return ..()
 
 /mob/living/silicon/robot/Topic(href, href_list)
+	if(href_list["initial_laws"])
+		answer_law_sync(usr, href_list["initial_laws"])
+		return
 	. = ..()
 	if(href_list["cyborg_profile"])
 		if(!profile)
@@ -712,7 +716,7 @@
 /mob/living/silicon/robot/modules
 	var/set_module = /obj/item/robot_module
 
-/mob/living/silicon/robot/modules/Initialize(mapload, obj/item/robot_suit/frame)
+/mob/living/silicon/robot/modules/Initialize(mapload, obj/item/robot_suit/frame, cyborg_job = FALSE)
 	. = ..()
 	module.transform_to(set_module)
 
@@ -754,7 +758,7 @@
 	cell = /obj/item/stock_parts/cell/hyper
 	typing_indicator_state = /obj/effect/overlay/typing_indicator/additional/syndbot
 
-/mob/living/silicon/robot/modules/syndicate/Initialize(mapload, obj/item/robot_suit/frame)
+/mob/living/silicon/robot/modules/syndicate/Initialize(mapload, obj/item/robot_suit/frame, cyborg_job = FALSE)
 	. = ..()
 	radio = new /obj/item/radio/borg/syndicate(src)
 	laws = new /datum/ai_laws/syndicate_override()
@@ -811,7 +815,7 @@
 	cell = /obj/item/stock_parts/cell/hyper
 	typing_indicator_state = /obj/effect/overlay/typing_indicator/additional/syndbot
 
-/mob/living/silicon/robot/modules/inteq/Initialize(mapload, obj/item/robot_suit/frame)
+/mob/living/silicon/robot/modules/inteq/Initialize(mapload, obj/item/robot_suit/frame, cyborg_job = FALSE)
 	. = ..()
 	radio = new /obj/item/radio/borg/inteq(src)
 	laws = new /datum/ai_laws/inteq_override()
@@ -1237,6 +1241,10 @@
 	else
 		lawsync()
 	radio?.recalculateChannels()
+	if(radio && AI.radio)
+		radio.copy_transceiver_settings(AI.radio)
+		radio.command = AI.radio.command
+		radio.subspace_switchable = FALSE
 	diag_hud_set_aishell()
 	undeployment_action.Grant(src)
 
@@ -1288,16 +1296,30 @@
 		return FALSE
 	return !validate || validate.Invoke()
 
+// Снимок манеры передаём отдельно: перенос уже очистил её у исходного тела.
+/mob/living/silicon/proc/inherit_shell_speech(mob/living/silicon/source, datum/speech_manner/manner, manner_ckey)
+	set_bark(source.vocal_bark_id)
+	radiomod = source.radiomod
+	speech_manner_distort = source.speech_manner_distort
+	speech_manner_once = source.speech_manner_once
+	set_speech_manner(manner, silent = TRUE)
+	speech_manner_ckey = manner_ckey
+
 /mob/living/silicon/robot/proc/undeploy(datum/callback/validate)
 	var/mob/living/silicon/ai/core = mainframe
 	var/datum/mind/person = mind
 	if(QDELETED(person) || !can_return_to_core(core, validate) || core.mob_transforming)
 		return FALSE
+	var/datum/speech_manner/saved_manner = speech_manner
+	var/saved_manner_ckey = speech_manner_ckey
 	core.mob_transforming = TRUE
 	var/moved = person.try_transfer_from(src, core, validate = CALLBACK(src, PROC_REF(can_return_to_core), core, validate))
 	core.mob_transforming = FALSE
 	if(!moved || QDELETED(src) || QDELETED(core) || mainframe != core || core.deployed_shell != src)
 		return FALSE
+	core.inherit_shell_speech(src, saved_manner, saved_manner_ckey)
+	if(radio && core.radio)
+		core.radio.copy_transceiver_settings(radio)
 	end_shell_control(core)
 	core.redeploy_action.last_used_shell = WEAKREF(src)
 	core.redeploy_action.Grant(core)
@@ -1318,11 +1340,21 @@
 			core.diag_hud_set_deployed()
 	if(QDELETED(src))
 		return
+	radiomod = initial(radiomod)
+	set_bark(initial(vocal_bark_id))
 	if(core.decentralized)
 		apply_sensor_huds(initial(sec_hud), initial(med_hud), initial(d_hud))
 	show_shell_connection(FALSE)
 	undeployment_action.Remove(src)
-	radio?.recalculateChannels()
+	if(radio)
+		radio.command = initial(radio.command)
+		radio.use_command = initial(radio.use_command)
+		radio.broadcasting = initial(radio.broadcasting)
+		radio.listening = initial(radio.listening)
+		radio.subspace_switchable = initial(radio.subspace_switchable)
+		radio.subspace_transmission = initial(radio.subspace_transmission)
+		radio.set_frequency(initial(radio.frequency))
+		radio.recalculateChannels()
 	if(!QDELETED(builtInCamera))
 		builtInCamera.c_tag = real_name
 	diag_hud_set_aishell()
@@ -1498,6 +1530,8 @@
 /mob/living/silicon/robot/proc/set_connected_ai(new_ai)
 	if(connected_ai == new_ai)
 		return
+	waiting_for_initial_ai = FALSE
+	law_sync_deadline = null
 	. = connected_ai
 	connected_ai = new_ai
 	if(.)

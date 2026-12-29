@@ -4,6 +4,90 @@
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_lefthand.dmi'
 	righthand_file = 'modular_bluemoon/icons/mob/inhands/clothing_righthand.dmi'
 
+// Бомберы из каталога SPLURT, спрайты на основе местного bomberalt.
+/obj/item/clothing/suit/toggle/bomber/crew
+	name = "three piece bomber jacket"
+	desc = "Бомбер с контрастными рукавами, меховым воротником и широкими манжетами."
+	icon = 'modular_bluemoon/icons/obj/clothing/suit.dmi'
+	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/suit.dmi'
+	icon_state = "bomber_crew"
+	item_state = "coatwinter"
+	body_parts_covered = CHEST|ARMS
+
+/obj/item/clothing/suit/toggle/bomber/crew/engineering
+	name = "engineering bomber jacket"
+	desc = "Инженерный бомбер с яркими жёлтыми полосами. Изоляцию проводки им лучше не проверять."
+	icon_state = "bomber_engi"
+	item_state = "coatengineer"
+
+/obj/item/clothing/suit/toggle/bomber/crew/atmos
+	name = "atmos technician bomber jacket"
+	desc = "Бомбер атмосферного техника с голубой отделкой. Перед тушением пожара переоденьтесь в огнеупорный костюм."
+	icon_state = "bomber_atmos"
+	item_state = "coatatmos"
+
+/obj/item/clothing/suit/toggle/bomber/crew/cargo
+	name = "cargo bomber jacket"
+	desc = "Бомбер отдела снабжения. На внутренней стороне воротника стоит штамп «Одобрено»."
+	icon_state = "bomber_cargo"
+	item_state = "coatcargo"
+
+/obj/item/clothing/suit/toggle/bomber/crew/mining
+	name = "mining bomber jacket"
+	desc = "Шахтёрский бомбер с фиолетовой отделкой. В швах ещё осталась пыль Лаваленда."
+	icon_state = "bomber_mining"
+	item_state = "coatminer"
+
+/obj/item/clothing/suit/toggle/bomber/crew/science
+	name = "science bomber jacket"
+	desc = "Бомбер научного отдела. Сиреневая отделка подобрана в тон плазме."
+	icon_state = "bomber_sci"
+	item_state = "coatscience"
+
+/obj/item/clothing/suit/toggle/bomber/crew/robotics
+	name = "roboticist bomber jacket"
+	desc = "Тёмный бомбер робототехника с красными вставками. На такой ткани почти не заметны пятна машинного масла."
+	icon_state = "bomber_robo"
+	item_state = "coatscience"
+
+/obj/item/clothing/suit/toggle/bomber/crew/medical
+	name = "medical bomber jacket"
+	desc = "Светлый бомбер медицинского отдела с бирюзовой отделкой. Для отдыха между дежурствами."
+	icon_state = "bomber_med"
+	item_state = "coatmedical"
+
+/obj/item/clothing/suit/toggle/bomber/crew/chemistry
+	name = "chemistry bomber jacket"
+	desc = "Светлый бомбер химика с оранжевыми вставками. На бирке просят стирать его без участия химического раздатчика."
+	icon_state = "bomber_chem"
+	item_state = "coatmedical"
+
+/obj/item/clothing/suit/toggle/bomber/crew/black
+	name = "black bomber jacket"
+	desc = "Угольно-чёрный бомбер с серебристой молнией и тёмным меховым воротником."
+	icon_state = "bomber_black"
+
+/obj/item/clothing/suit/toggle/bomber/crew/botany
+	name = "botanical bomber blazer"
+	desc = "Зелёный бомбер ботаника. К меху на воротнике то и дело цепляются семена."
+	icon_state = "bomber_botany"
+	item_state = "coathydro"
+
+/obj/item/clothing/suit/toggle/bomber/crew/security
+	name = "security bomber jacket"
+	desc = "Форменный бомбер службы безопасности с красной отделкой. Бронепластин в нём нет."
+	icon_state = "bomber_sec"
+	item_state = "coatsecurity"
+
+/obj/item/clothing/suit/bm/urban_puffer
+	name = "urban puffer vest"
+	desc = "Стёганый жилет с высоким воротником и яркой застёжкой. Оставляет руки свободными."
+	icon_state = "urban_puffer"
+	item_state = "coatwinter"
+	lefthand_file = 'icons/mob/inhands/clothing_lefthand.dmi'
+	righthand_file = 'icons/mob/inhands/clothing_righthand.dmi'
+	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
+
 /obj/item/clothing/suit/toggle/uniform_parade
 	name = "Officer's parade uniform"
 	desc = "Glorious and shining uniform for honorable officers."

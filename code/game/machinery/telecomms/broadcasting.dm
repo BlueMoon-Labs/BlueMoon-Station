@@ -219,9 +219,9 @@
 	for(var/obj/item/radio/radio in radios)
 		var/list/radio_hearers = get_hearers_in_view(radio.canhear_range, radio)
 		receive |= radio_hearers
-		var/obj/item/radio/headset/headset = radio
-		if(istype(headset) && headset.amplified_frequencies && (frequency in headset.amplified_frequencies) && ismob(headset.loc) && (headset.loc in radio_hearers))
-			LAZYOR(amplified_receivers, headset.loc)
+		var/obj/item/radio/headset/headset = radio.receive_amplifier()
+		if(headset && (frequency in headset.amplified_frequencies) && ismob(radio.loc) && (radio.loc in radio_hearers))
+			LAZYOR(amplified_receivers, radio.loc)
 
 	// Воображаемый друг слышит гарнитуру владельца: у гарнитуры canhear_range = 0,
 	// и на её тайле друг обычно не стоит, хотя сидит буквально в голове владельца.

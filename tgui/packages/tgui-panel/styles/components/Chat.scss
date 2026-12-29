@@ -191,6 +191,135 @@ $member-badge-size: 20px;
   word-wrap: break-word;
 }
 
+.priority_announcement,
+.system_notice,
+.minorannounce {
+  --announcement-hue: 199;
+  --announcement-band: 12%;
+  --announcement-label: #42dbff;
+  --announcement-accent: #ff79ac;
+  --announcement-body: #141414;
+  --announcement-text: #ededed;
+  display: flow-root;
+  margin: 1rem 0;
+  padding: 0.75rem 0.25rem 0.25rem;
+  background: repeating-linear-gradient(
+    -45deg,
+    hsl(var(--announcement-hue) 90% var(--announcement-band)) 0 10px,
+    hsl(var(--announcement-hue) 90% calc(var(--announcement-band) + 3%)) 10px 20px
+  );
+  color: var(--announcement-text);
+  font-weight: bold;
+  line-height: 1.35;
+  text-shadow: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.system_notice--code-green {
+  --announcement-hue: 143;
+}
+
+.system_notice--code-orange,
+.system_notice--code-amber,
+.priority_announcement--biohazard {
+  --announcement-hue: 37;
+}
+
+.system_notice--code-red,
+.system_notice--code-delta,
+.priority_announcement--syndicate,
+.priority_announcement--aimalf {
+  --announcement-hue: 354;
+}
+
+.system_notice--code-violet,
+.system_notice--code-gamma,
+.system_notice--code-lambda,
+.system_notice--code-epsilon,
+.priority_announcement--ionstorm {
+  --announcement-hue: 275;
+}
+
+// Старые объявления в истории ещё содержат плашку источника.
+.priority_announcement__badge {
+  display: none;
+}
+
+.priority_announcement__source,
+.system_notice__label,
+.system_notice__title {
+  display: block;
+  padding: 0 0.5rem;
+  line-height: 1.12;
+  font-size: 1.75em;
+  color: var(--announcement-label);
+}
+
+.system_notice__label {
+  font-size: 1em;
+  margin-bottom: 0.25rem;
+}
+
+.system_notice__title {
+  font-size: 1.3em;
+}
+
+.priority_announcement__title,
+.system_notice__focus {
+  display: block;
+  padding: 0.25rem 0.5rem 0;
+  color: var(--announcement-accent);
+  font-size: 1.25em;
+  line-height: 1.15;
+}
+
+.priority_announcement__body,
+.system_notice__body {
+  display: block;
+  padding: 0.55rem;
+  margin-top: 0.5rem;
+  background: var(--announcement-body);
+  white-space: pre-wrap;
+}
+
+// Даже короткое сообщение должно закрывать фон под портретом.
+.priority_announcement__portrait ~ .priority_announcement__body::after {
+  content: '';
+  display: block;
+  clear: right;
+}
+
+.priority_announcement__body--custom {
+  white-space: normal;
+}
+
+.priority_announcement > img.priority_announcement__portrait {
+  // Угловые метки находятся за пределами спрайта и не закрывают головной убор.
+  --portrait-ends: var(--announcement-label) 11px, transparent 11px,
+    transparent calc(100% - 11px), var(--announcement-label) calc(100% - 11px);
+  --portrait-horizontal: linear-gradient(to right, var(--portrait-ends));
+  --portrait-vertical: linear-gradient(to bottom, var(--portrait-ends));
+  float: right;
+  box-sizing: content-box;
+  width: min(80px, 35% - 10px);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0 0.5rem 0 0.75rem;
+  padding: 3px;
+  border: 2px solid transparent;
+  background:
+    var(--portrait-horizontal) top / 100% 2px no-repeat border-box,
+    var(--portrait-horizontal) bottom / 100% 2px no-repeat border-box,
+    var(--portrait-vertical) left / 2px 100% no-repeat border-box,
+    var(--portrait-vertical) right / 2px 100% no-repeat border-box,
+    linear-gradient(#31506a, #152638) content-box,
+    linear-gradient(#0c1723, #0c1723) padding-box,
+    #526d81 border-box;
+  box-shadow: 0 2px 4px #0005;
+  image-rendering: pixelated;
+}
+
 .ChatMessage--announcement-media {
   img,
   video {

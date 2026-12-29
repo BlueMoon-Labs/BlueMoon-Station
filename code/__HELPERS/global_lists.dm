@@ -52,13 +52,13 @@
 	init_sprite_accessory_subtypes(/datum/sprite_accessory/screen, GLOB.ipc_screens_list, roundstart = TRUE)
 	init_sprite_accessory_subtypes(/datum/sprite_accessory/antenna, GLOB.ipc_antennas_list, roundstart = TRUE)
 	//genitals
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/penis, GLOB.cock_shapes_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/vagina, GLOB.vagina_shapes_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/breasts, GLOB.breasts_shapes_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/butt, GLOB.butt_shapes_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/belly, GLOB.belly_shapes_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/testicles, GLOB.balls_shapes_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/anus, GLOB.anus_shapes_list)
+	init_sprite_accessory_subtypes(/datum/sprite_accessory/genitals/penis, GLOB.cock_shapes_list)
+	init_sprite_accessory_subtypes(/datum/sprite_accessory/genitals/vagina, GLOB.vagina_shapes_list)
+	init_sprite_accessory_subtypes(/datum/sprite_accessory/genitals/breasts, GLOB.breasts_shapes_list)
+	init_sprite_accessory_subtypes(/datum/sprite_accessory/genitals/butt, GLOB.butt_shapes_list)
+	init_sprite_accessory_subtypes(/datum/sprite_accessory/genitals/belly, GLOB.belly_shapes_list)
+	init_sprite_accessory_subtypes(/datum/sprite_accessory/genitals/testicles, GLOB.balls_shapes_list)
+	init_sprite_accessory_subtypes(/datum/sprite_accessory/genitals/anus, GLOB.anus_shapes_list)
 
 	// BLUEMOON ADD START - сортировка всех маркингов
 	GLOB.hair_styles_list = sort_list(GLOB.hair_styles_list)

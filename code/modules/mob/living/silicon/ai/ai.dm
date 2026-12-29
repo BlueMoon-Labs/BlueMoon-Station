@@ -124,7 +124,6 @@
 	var/is_anchored = TRUE
 
 	var/hologram_color = rgb(125, 180, 225) // BLUEMOON ADD (Pe4henika)
-	var/selected_bark_id = "bottalk1"
 
 /mob/living/silicon/ai/Initialize(mapload, datum/ai_laws/L, mob/target_ai, datum/callback/validate, obj/item/mmi/device)
 	. = ..()
@@ -824,7 +823,15 @@
 	set name = "Изменить голос"
 	set desc = "Выбрать новый тип звуковых сигналов (барков) для речи."
 	set category = "AI Commands"
+	choose_silicon_voice()
 
+/mob/living/silicon/robot/verb/change_voice_type()
+	set name = "Изменить голос"
+	set desc = "Выбрать новый звуковой сигнал для речи."
+	set category = "Robot Commands"
+	choose_silicon_voice()
+
+/mob/living/silicon/proc/choose_silicon_voice()
 	if(incapacitated())
 		return
 
@@ -844,17 +851,13 @@
 	if(available_barks.len)
 		available_barks = sort_list(available_barks)
 
-	// Исправленный синтаксис input, чтобы не конфликтовать с типами данных
+	var/client/operator = client
 	var/selection = tgui_input_list(src, "Выберите новый речевой модуль:", "Голосовая матрица", available_barks)
 
-	if(!selection || incapacitated())
+	if(!selection || QDELETED(src) || !client || client != operator || incapacitated())
 		return
 
-	selected_bark_id = available_barks[selection]
-	vocal_bark_id = selected_bark_id
-
-	// Принудительно обновляем датум голоса
-	if(!set_bark(vocal_bark_id))
+	if(!set_bark(available_barks[selection]))
 		to_chat(src, span_warning("Ошибка: не удалось загрузить голосовой модуль '[selection]'."))
 		return
 
@@ -1282,6 +1285,8 @@
 		return FALSE
 
 	// До подтверждения перехода не меняем привязку, радиоканалы, кнопки и индикацию.
+	var/datum/speech_manner/saved_manner = speech_manner
+	var/saved_manner_ckey = speech_manner_ckey
 	mob_transforming = TRUE
 	var/moved = person.try_transfer_from(src, target, validate = validate)
 	mob_transforming = FALSE
@@ -1289,6 +1294,7 @@
 		return FALSE
 	RegisterSignal(target, COMSIG_LIVING_DEATH, PROC_REF(disconnect_shell))
 	deployed_shell = target
+	target.inherit_shell_speech(src, saved_manner, saved_manner_ckey)
 	target.deploy_init(src)
 	diag_hud_set_deployed()
 	return TRUE
@@ -1375,7 +1381,11 @@
 				// Sends an announcement the AI has cryoed.
 				var/obj/machinery/announcement_system/announcer = pick(GLOB.announcement_systems)
 				announcer.announce("CRYOSTORAGE", real_name, announce_rank, announce_rank, list())
-			new /obj/structure/ai_core/latejoin_inactive(loc)
+			if(!decentralized)
+				new /obj/structure/ai_core/latejoin_inactive(loc)
+			else if(istype(loc, /obj/machinery/ai/data_core))
+				var/obj/machinery/ai/data_core/core = loc
+				core.released_for_latejoin = TRUE
 			if(src.mind)
 				//Handle job slot/tater cleanup.
 				if(src.mind.assigned_role == "AI")

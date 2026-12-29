@@ -77,6 +77,13 @@
 		/obj/item/reagent_containers/food/drinks/bottle/champagne = 10
 	)
 
+/datum/job/captain/after_spawn(mob/living/spawned, client/player_client, latejoin = FALSE)
+	. = ..()
+	if(!latejoin && ishuman(spawned))
+		var/obj/item/book/manual/ai_handbook/guide = new(spawned)
+		if(!spawned.equip_to_slot_if_possible(guide, ITEM_SLOT_BACKPACK, disable_warning = TRUE))
+			spawned.put_in_hands(guide)
+
 /datum/job/captain/get_access()
 	return get_all_accesses()
 

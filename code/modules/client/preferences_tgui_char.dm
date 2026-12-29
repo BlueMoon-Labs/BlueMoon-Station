@@ -595,18 +595,18 @@
 	fields += list(ff("has_balls", "Иметь яички", FEATURE_BOOL))
 	fields += list(color_ff("balls_color", "Цвет яичек", FEATURE_COLOR_LIMITED))
 	fields += list(list_ff("balls_shape", "Форма яичек", genital_shape_options(GLOB.balls_shapes_list)))
-	fields += list(num_ff("balls_size", "Размер яичек", BALLS_SIZE_MIN, BALLS_SIZE_MAX))
+	fields += list(num_ff("balls_size", "Размер яичек", BALLS_SIZE_MIN, BALLS_SIZE_NEW_MAX))
 	fields += list(list_ff("balls_visibility", "Видимость яичек", visibility_options))
 	fields += list(ff("balls_accessible", "Яички всегда доступны", FEATURE_BOOL))
 	fields += list(ff("balls_stuffing", "Игрушки и пополнение", FEATURE_BOOL))
-	var/list/balls_max_field = num_ff("balls_max_size", "Максимальный размер", 0, BALLS_SIZE_MAX, FEATURE_SCOPE_FEATURE, FEATURE_GENITAL_SIZE_HINT)
+	var/list/balls_max_field = num_ff("balls_max_size", "Максимальный размер", 0, BALLS_SIZE_NEW_MAX, FEATURE_SCOPE_FEATURE, FEATURE_GENITAL_SIZE_HINT)
 	balls_max_field["deletable"] = TRUE
 	fields += list(balls_max_field)
-	var/list/balls_min_field = num_ff("balls_min_size", "Минимальный размер", 0, BALLS_SIZE_MAX, FEATURE_SCOPE_FEATURE, FEATURE_GENITAL_SIZE_HINT)
+	var/list/balls_min_field = num_ff("balls_min_size", "Минимальный размер", 0, BALLS_SIZE_NEW_MAX, FEATURE_SCOPE_FEATURE, FEATURE_GENITAL_SIZE_HINT)
 	balls_min_field["deletable"] = TRUE
 	fields += list(balls_min_field)
 	fields += list(reagent_ff("balls_fluid", "Произведено", genital_fluid_options(/datum/reagent/consumable/semen)))
-	var/list/cum_max_field = num_ff("balls_cum_max", "Макс. объём выделений", 1, 150, FEATURE_SCOPE_FEATURE, FEATURE_CUM_MAX_HINT)
+	var/list/cum_max_field = num_ff("balls_cum_max", "Макс. объём выделений", 1, BALLS_VOLUME_MAX_PREF , FEATURE_SCOPE_FEATURE, FEATURE_CUM_MAX_HINT)
 	cum_max_field["deletable"] = TRUE
 	cum_max_field["zeroLabel"] = "По умолчанию"
 	fields += list(cum_max_field)
@@ -959,7 +959,7 @@
 	if(!taur_part)
 		return shapes
 	for(var/shape_name in GLOB.cock_shapes_list)
-		var/datum/sprite_accessory/penis/penis_part = GLOB.cock_shapes_list[shape_name]
+		var/datum/sprite_accessory/genitals/penis/penis_part = GLOB.cock_shapes_list[shape_name]
 		if(!istype(penis_part))
 			continue
 		if(!penis_part.taur_icon)

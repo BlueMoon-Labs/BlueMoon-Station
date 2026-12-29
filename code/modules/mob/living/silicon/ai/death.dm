@@ -57,6 +57,13 @@
 	if(!training_origin)
 		SSblackbox.ReportDeath(src)
 
+	if(decentralized && in_network_core())
+		release_neural_resources()
+		if(!gibbed && !suiciding)
+			preserve_neural_state()
+		else if(!gibbed && istype(loc, /obj/effect/ai_failover))
+			qdel(src)
+
 /mob/living/silicon/ai/proc/ShutOffDoomsdayDevice()
 	if(nuking)
 		set_security_level("red")

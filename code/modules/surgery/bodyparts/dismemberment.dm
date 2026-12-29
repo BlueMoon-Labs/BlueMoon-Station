@@ -582,7 +582,10 @@
 	return
 
 /mob/living/carbon/regenerate_limb(limb_zone, noheal)
-	return grow_limb_in_slot(get_surgery_zone(src, limb_zone), TRUE, noheal)
+	. = grow_limb_in_slot(get_surgery_zone(src, limb_zone), TRUE, noheal)
+	// Желейный язык сохраняется в груди, а выбранный головной язык восстанавливаем по схеме вида.
+	if(. && limb_zone == BODY_ZONE_HEAD && !noheal && isjellyperson(src) && !getorganslot(ORGAN_SLOT_TONGUE))
+		dna.species.grant_species_organ(src, ORGAN_SLOT_TONGUE)
 
 //органы смешно отлетают от стороны атакующего
 /obj/item/organ/proc/fly_away(from_dir = null)

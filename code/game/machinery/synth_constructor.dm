@@ -752,7 +752,7 @@
 			"type" = "number",
 			"value" = genital_balls_size,
 			"min" = BALLS_SIZE_MIN,
-			"max" = BALLS_SIZE_MAX,
+			"max" = BALLS_SIZE_NEW_MAX,
 			"enabled" = genital_has_balls,
 		),
 		list(
@@ -909,7 +909,7 @@
 		if("balls_shape")
 			genital_balls_shape = sanitize_inlist("[value]", GLOB.balls_shapes_list, DEF_BALLS_SHAPE)
 		if("balls_size")
-			genital_balls_size = clamp(round(text2num(value)), BALLS_SIZE_MIN, BALLS_SIZE_MAX)
+			genital_balls_size = clamp(round(text2num(value)), BALLS_SIZE_MIN, BALLS_SIZE_NEW_MAX)
 		if("vag_shape")
 			genital_vag_shape = sanitize_inlist("[value]", GLOB.vagina_shapes_list, DEF_VAGINA_SHAPE)
 		if("breasts_shape")

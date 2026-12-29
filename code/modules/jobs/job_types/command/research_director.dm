@@ -71,6 +71,13 @@
 		/obj/item/borg/upgrade/ai = 2
 	)
 
+/datum/job/rd/after_spawn(mob/living/spawned, client/player_client, latejoin = FALSE)
+	. = ..()
+	if(!latejoin && ishuman(spawned))
+		var/obj/item/book/manual/ai_handbook/guide = new(spawned)
+		if(!spawned.equip_to_slot_if_possible(guide, ITEM_SLOT_BACKPACK, disable_warning = TRUE))
+			spawned.put_in_hands(guide)
+
 /datum/outfit/job/rd
 	name = "Research Director"
 	jobtype = /datum/job/rd

@@ -243,6 +243,7 @@
 	var/nightshift_update_queued = FALSE
 	var/last_overlay_alpha_bucket = -1
 	var/last_overlay_color
+	var/ai_light_color
 	var/last_visual_mode
 
 	var/emergency_mode = FALSE	// if true, the light is in emergency mode
@@ -507,7 +508,7 @@
 		return bulb_emergency_colour
 	if(hijacked)
 		return color ? color : LIGHT_COLOR_YELLOW
-	var/overlay_color = color || bulb_colour
+	var/overlay_color = ai_light_color || color || bulb_colour
 	if(nightshift_enabled)
 		overlay_color = blend_light_color(overlay_color, nightshift_light_color, nightshift_level)
 	return overlay_color
@@ -654,9 +655,7 @@
 	if(on)
 		var/BR = brightness
 		var/PO = bulb_power
-		var/CO = bulb_colour
-		if(color)
-			CO = color
+		var/CO = ai_light_color || color || bulb_colour
 		if(current_area?.fire)
 			CO = bulb_emergency_colour
 		else if (hijacked)
@@ -1009,11 +1008,21 @@
 		update(0)
 	flickering = 0
 
-// ai attack - make lights flicker, because why not
-
 /obj/machinery/light/attack_ai(mob/user)
+	var/mob/living/silicon/ai/operator = user
+	if(istype(operator) && operator.dashboard?.is_project_running(/datum/ai_project/fixture_color))
+		if(!operator.can_color_fixture(src))
+			return
+		var/client/original_client = operator.client
+		var/default_color = color || bulb_colour
+		var/choice = tgui_input_color(operator, "Выберите цвет света. Исходный цвет: [default_color].", "Цвет светильника", ai_light_color || default_color)
+		if(!choice || QDELETED(operator) || !original_client || operator.client != original_client || !operator.can_color_fixture(src))
+			return
+		ai_light_color = lowertext(choice) == lowertext(default_color) ? null : choice
+		update(FALSE)
+		return
 	no_emergency = !no_emergency
-	to_chat(user, "<span class='notice'>Emergency lights for this fixture have been [no_emergency ? "disabled" : "enabled"].</span>")
+	to_chat(user, span_notice("Аварийное освещение этого светильника [no_emergency ? "отключено" : "включено"]."))
 	update(FALSE)
 	return
 

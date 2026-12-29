@@ -63,6 +63,26 @@
 	remove_radio(src, frequency)
 	frequency = add_radio(src, new_frequency)
 
+/obj/item/radio/proc/copy_transceiver_settings(obj/item/radio/source)
+	if(frequency != source.frequency)
+		set_frequency(source.frequency)
+	listening = source.listening
+	broadcasting = source.broadcasting
+	use_command = source.use_command
+	subspace_transmission = source.subspace_transmission
+
+/obj/item/radio/proc/receive_amplifier()
+	RETURN_TYPE(/obj/item/radio/headset)
+	return null
+
+/obj/item/radio/headset/receive_amplifier()
+	return src
+
+/obj/item/radio/borg/receive_amplifier()
+	var/mob/living/silicon/robot/shell = loc
+	if(istype(shell) && shell.deployed && shell.radio == src)
+		return astype(shell.mainframe?.radio, /obj/item/radio/headset)
+
 /obj/item/radio/proc/recalculateChannels()
 	channels = list()
 	translate_binary = FALSE
@@ -177,7 +197,15 @@
 	data["useCommand"] = use_command
 	data["subspace"] = subspace_transmission
 	data["subspaceSwitchable"] = subspace_switchable
-	data["headset"] = istype(src, /obj/item/radio/headset)
+	var/obj/item/radio/headset/amplifier = receive_amplifier()
+	data["headset"] = !!amplifier
+	if(amplifier)
+		data["amplifiedFrequency"] = (frequency in amplifier.amplified_frequencies)
+		var/list/amplified_channels = list()
+		for(var/channel in channels)
+			if(GLOB.radiochannels[channel] in amplifier.amplified_frequencies)
+				amplified_channels[channel] = TRUE
+		data["amplifiedChannels"] = amplified_channels
 
 	return data
 
@@ -223,9 +251,8 @@
 				channels[channel] |= FREQ_LISTENING
 			. = TRUE
 		if("amplify")
-			var/obj/item/radio/headset/headset = src
-			if(istype(headset))
-				return headset.toggle_receive_amplification(params)
+			var/obj/item/radio/headset/headset = receive_amplifier()
+			return headset?.toggle_receive_amplification(params, frequency)
 		if("command")
 			use_command = !use_command
 			. = TRUE
@@ -482,9 +509,9 @@
 	if(!local_channels)
 		local_channels = channels
 		local_subspace_transmission = subspace_transmission
-		subspace_transmission = TRUE
 	clearChannelConnections()
-	channels = remote.channels.Copy()
+	// Общий список сохраняет переключатели ИИ при смене модуля и возврате в ядро.
+	channels = remote.channels
 	translate_binary = remote.translate_binary
 	syndie = remote.syndie
 	syndie_freq = remote.syndie_freq

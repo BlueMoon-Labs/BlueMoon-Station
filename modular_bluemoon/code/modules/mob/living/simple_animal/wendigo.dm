@@ -1,5 +1,9 @@
 //// ERP Vendiga (👁,‿,👁)
 
+#define WENDIGO_SHADOW_LIGHT_LIMIT 0.3
+#define WENDIGO_HEAL_FRACTION_PER_SECOND 0.01
+#define WENDIGO_REBIRTH_DELAY (1 MINUTES)
+
 /mob/living/simple_animal/wendigo
 	name = "wendigo"
 	desc = "A mythological man-eating legendary creature, you probably aren't going to survive this."
@@ -35,6 +39,7 @@
 	var/stored_move_dirs = 0
 	/// If the wendigo is allowed to move
 	var/can_move = TRUE
+	var/shadow_hidden = FALSE
 
 /datum/hud/living/simple_animal/wendigo/New(mob/living/owner)
 	..()
@@ -50,10 +55,124 @@
 	grant_wendigo_abilities()
 	START_PROCESSING(SSobj, src)
 
+/mob/living/simple_animal/wendigo/Destroy()
+	STOP_PROCESSING(SSobj, src)
+	return ..()
+
 /mob/living/proc/grant_wendigo_abilities()
 	ADD_TRAIT(src, TRAIT_STRONG_GRABBER, WENDIGO_TRAIT)
 	AddSpell(new /obj/effect/proc_holder/spell/targeted/smoke/lesser/wendigo(null))
 	AddSpell(new /obj/effect/proc_holder/spell/targeted/wendigo_shackles(null))
+	RegisterSignal(src, COMSIG_MOB_STATCHANGE, PROC_REF(on_wendigo_stat_change))
+
+// После возрождения старое тело остаётся на месте гибели и больше не проверяет освещение.
+/mob/living/proc/on_wendigo_stat_change(mob/living/source, new_stat, old_stat)
+	SIGNAL_HANDLER
+	if(new_stat == DEAD)
+		STOP_PROCESSING(SSobj, src)
+		animate(src, alpha = 255, time = 1 SECONDS)
+	else if(old_stat == DEAD)
+		START_PROCESSING(SSobj, src)
+
+// Запоминаем клетку одноразового спавнера до его удаления.
+/obj/effect/mob_spawn/qareen/special(mob/M)
+	. = ..()
+	if(M.type != /mob/living/carbon/wendigo && M.type != /mob/living/carbon/wendigo/man && M.type != /mob/living/simple_animal/wendigo)
+		return
+	if(M.mind?.current != M || !istype(get_area(src), /area/horny_antags/qareen))
+		return
+	M.mind.AddComponent(/datum/component/wendigo_rebirth, get_turf(src))
+	to_chat(M, span_notice("В темноте вы восстанавливаете здоровье. Через минуту после смерти вы возродитесь в комнате ЕРП-антагонистов."))
+
+// Таймер принадлежит разуму, чтобы уничтожение тела не прерывало возрождение.
+/datum/component/wendigo_rebirth
+	dupe_mode = COMPONENT_DUPE_UNIQUE
+	var/turf/home
+	var/rebirth_timer
+	var/mob/living/reforming_body
+
+/datum/component/wendigo_rebirth/Initialize(turf/home)
+	var/datum/mind/owner = parent
+	if(!istype(owner) || !owner.current)
+		return COMPONENT_INCOMPATIBLE
+	src.home = home
+
+/datum/component/wendigo_rebirth/RegisterWithParent()
+	var/datum/mind/owner = parent
+	RegisterSignal(owner, COMSIG_MIND_TRANSFER, PROC_REF(on_transfer))
+	RegisterSignal(owner.current, COMSIG_MOB_STATCHANGE, PROC_REF(on_stat_change))
+
+/datum/component/wendigo_rebirth/proc/on_transfer(datum/mind/source, mob/living/new_body, mob/living/old_body)
+	SIGNAL_HANDLER
+	if(!reforming_body || new_body != reforming_body)
+		qdel(src)
+		return
+	if(old_body)
+		UnregisterSignal(old_body, COMSIG_MOB_STATCHANGE)
+	RegisterSignal(new_body, COMSIG_MOB_STATCHANGE, PROC_REF(on_stat_change))
+
+/datum/component/wendigo_rebirth/proc/on_stat_change(mob/living/source, new_stat, old_stat)
+	SIGNAL_HANDLER
+	if(old_stat == DEAD && rebirth_timer)
+		deltimer(rebirth_timer)
+		rebirth_timer = null
+	if(new_stat != DEAD || rebirth_timer || QDELETED(source) || source.mind != parent || source.suiciding || source.hellbound || !source.owns_soul())
+		return
+	var/datum/callback/return_to_spawn = CALLBACK(src, PROC_REF(rebirth), WEAKREF(source), source.type, source.real_name, \
+		source.gender, source.has_penis, source.has_balls, source.has_vagina, source.has_breasts)
+	rebirth_timer = addtimer(return_to_spawn, WENDIGO_REBIRTH_DELAY, TIMER_STOPPABLE)
+	to_chat(source, span_notice("Через минуту вы возродитесь в комнате ЕРП-антагонистов. Снаряжение в новое тело не переносится."))
+
+/datum/component/wendigo_rebirth/proc/can_spawn_on(turf/tile)
+	return isopenturf(tile) && !isgroundlessturf(tile) && !tile.is_blocked_turf(exclude_mobs = TRUE) && !(locate(/obj/effect/custom_portal) in tile)
+
+/datum/component/wendigo_rebirth/proc/find_spawn_turf()
+	var/area/horny_antags/qareen/room = get_area(home)
+	if(!istype(room))
+		return
+	if(can_spawn_on(home))
+		return home
+	for(var/turf/open/tile in room)
+		if(tile.z == home.z && can_spawn_on(tile))
+			return tile
+
+/datum/component/wendigo_rebirth/proc/rebirth(datum/weakref/body_ref, body_type, real_name, gender, has_penis, has_balls, has_vagina, has_breasts)
+	rebirth_timer = null
+	var/datum/mind/owner = parent
+	var/mob/living/body = body_ref.resolve()
+	if(owner.current != body || owner.soulOwner != owner)
+		return
+	if(body && (body.stat != DEAD || body.mind != owner || body.suiciding || body.hellbound))
+		return
+	var/mob/dead/observer/ghost
+	if(!body?.client)
+		ghost = owner.get_ghost()
+		if(!ghost?.client)
+			return
+	var/turf/destination = find_spawn_turf()
+	if(!destination)
+		to_chat(ghost || body, span_warning("В комнате ЕРП-антагонистов нет места для возрождения."))
+		return
+	// У вендиго нет мозга для обычной реанимации. Новое тело также не переносит вещи на ЦК.
+	var/mob/living/reborn = new body_type(destination)
+	reborn.real_name = real_name
+	reborn.gender = gender
+	reborn.has_penis = has_penis
+	reborn.has_balls = has_balls
+	reborn.has_vagina = has_vagina
+	reborn.has_breasts = has_breasts
+	if(istype(reborn, /mob/living/simple_animal/wendigo))
+		var/mob/living/simple_animal/wendigo/beast = reborn
+		beast.loot = null // Кровь вендиго выпадает только при первой смерти.
+	reforming_body = reborn
+	owner.transfer_to(reborn)
+	reforming_body = null
+	if(owner.current != reborn)
+		qdel(reborn)
+		return
+	if(!reborn.client && !QDELETED(ghost) && ghost.mind == owner)
+		ghost.reenter_corpse()
+	to_chat(reborn, span_notice("Тени вновь обретают плоть. Вы вернулись в комнату ЕРП-антагонистов."))
 
 /obj/effect/proc_holder/spell/targeted/wendigo_shackles
 	name = "Теневые оковы"
@@ -254,13 +373,23 @@
 //// невидимость в тени (-(-_-(-_(-_(-_-)_-)-_-)_-)_-)-)
 
 /mob/living/simple_animal/wendigo/process(delta_time)
-	var/turf/T = src.loc
-	if(istype(T))
-		var/light_amount = T.get_lumcount()
+	if(isturf(loc))
+		shadow_hidden = process_wendigo_shadow(loc, shadow_hidden, delta_time)
 
-		if(light_amount < 0.3)
-			//src.alpha = max(0, src.alpha - 55)
-			animate(src, alpha = 0, time = 10)
-		else
-			//src.alpha = min(255, src.alpha + 55)
-			animate(src, alpha = 255, time = 30)
+/mob/living/proc/process_wendigo_shadow(turf/location, was_hidden, delta_time)
+	if(!location)
+		return was_hidden
+	var/in_shadow = location.get_lumcount() < WENDIGO_SHADOW_LIGHT_LIMIT
+	if(in_shadow != was_hidden || (in_shadow && alpha == 255))
+		animate(src, alpha = in_shadow ? 0 : 255, time = in_shadow ? 1 SECONDS : 3 SECONDS)
+	if(!in_shadow || stat == DEAD || health >= maxHealth || istype(src, /mob/living/carbon/wendigo/kitsune) || HAS_TRAIT(src, TRAIT_NONATURALHEAL))
+		return in_shadow
+	var/healing = maxHealth * WENDIGO_HEAL_FRACTION_PER_SECOND * delta_time
+	// У четвероногого вендиго весь урон хранится как физический. У двуногих остаток лечения идёт на ожоги.
+	var/brute_healing = min(getBruteLoss(), healing)
+	heal_overall_damage(brute_healing, healing - brute_healing)
+	return in_shadow
+
+#undef WENDIGO_SHADOW_LIGHT_LIMIT
+#undef WENDIGO_HEAL_FRACTION_PER_SECOND
+#undef WENDIGO_REBIRTH_DELAY

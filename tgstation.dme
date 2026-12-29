@@ -5788,6 +5788,7 @@
 #include "modular_bluemoon\code\modules\jobs\job_types\synthetics\ai.dm"
 #include "modular_bluemoon\code\modules\jobs\job_types\synthetics\cyborg.dm"
 #include "modular_bluemoon\code\modules\language\acratarian.dm"
+#include "modular_bluemoon\code\modules\language\akulan.dm"
 #include "modular_bluemoon\code\modules\language\catcrin.dm"
 #include "modular_bluemoon\code\modules\language\corpspeak.dm"
 #include "modular_bluemoon\code\modules\language\demonic.dm"

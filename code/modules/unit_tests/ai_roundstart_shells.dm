@@ -47,23 +47,31 @@
 	shell.radio.channels[RADIO_CHANNEL_ENGINEERING] = FALSE
 	var/original_transmission = shell.radio.subspace_transmission
 	core.radio.make_syndie()
+	core.radio.set_frequency(FREQ_ENGINEERING)
+	var/datum/speech_manner/manner = GLOB.speech_manners["nervous"]
+	core.set_speech_manner(manner, silent = TRUE)
+	core.speech_manner_ckey = "shell-test"
 	RegisterSignal(ai_mind, COMSIG_PRE_MIND_TRANSFER, PROC_REF(block_transfer))
 	shell.attack_ai(core)
 	UnregisterSignal(ai_mind, COMSIG_PRE_MIND_TRANSFER)
 	TEST_ASSERT(ai_mind.current == core && core.mind == ai_mind && !core.deployed_shell && !core.mob_transforming, "Отказ подключения оставил ядро занятым или без личности.")
 	TEST_ASSERT(!shell.mind && !shell.deployed && !shell.mainframe && !shell.undeployment_action.owner && shell.real_name == original_name, "Оболочка изменилась до подтверждения переноса.")
 	TEST_ASSERT(shell.shell_connection_overlay?.icon_state == "waiting" && !shell.shell_connection_timer, "При запрещённом входе запущена анимация подключения.")
+	TEST_ASSERT(core.speech_manner == manner && !shell.speech_manner, "Запрещённый вход изменил манеру речи.")
 	shell.attack_ai(core)
 	TEST_ASSERT_EQUAL(core.deployed_shell, shell, "ИИ может войти в стартовую оболочку кликом по боргу.")
 	TEST_ASSERT_EQUAL(ai_mind.current, shell, "Разум ИИ перенесён в оболочку.")
 	TEST_ASSERT(shell.deployed && shell.mainframe == core, "Оболочка управляется своим ИИ.")
 	TEST_ASSERT(CHECK_MOBILITY(shell, MOBILITY_MOVE), "После подключения ИИ может двигаться в оболочке.")
 	TEST_ASSERT(shell.radio.keyslot == original_key && !QDELETED(original_key) && shell.radio.syndie_freq == FREQ_SYNDICATE, "Подключение ИИ заменило физический ключ или не дало его временную частоту.")
-	TEST_ASSERT(shell.radio.channels != core.radio.channels && shell.radio.channels[RADIO_CHANNEL_SYNDICATE], "Оболочка разделяет список каналов с ИИ или не получила его канал.")
+	TEST_ASSERT(shell.radio.channels == core.radio.channels && shell.radio.channels[RADIO_CHANNEL_SYNDICATE], "Оболочка не использует текущие переключатели каналов ИИ.")
+	TEST_ASSERT(shell.speech_manner == manner && shell.speech_manner_ckey == "shell-test" && !core.speech_manner, "Успешный вход потерял манеру речи или её владельца.")
+	TEST_ASSERT_EQUAL(shell.radio.frequency, core.radio.frequency, "Оболочка не унаследовала частоту ИИ.")
 	shell.radio.channels[RADIO_CHANNEL_SYNDICATE] = FALSE
-	TEST_ASSERT(core.radio.channels[RADIO_CHANNEL_SYNDICATE], "Настройки оболочки изменили рацию ИИ.")
+	TEST_ASSERT(!core.radio.channels[RADIO_CHANNEL_SYNDICATE], "Переключатель канала оболочки не сохранился у ИИ.")
 	shell.radio.recalculateChannels()
-	TEST_ASSERT(shell.radio.channels[RADIO_CHANNEL_SYNDICATE], "Пересчёт каналов рабочего модуля отключил канал ИИ.")
+	TEST_ASSERT(!shell.radio.channels[RADIO_CHANNEL_SYNDICATE], "Пересчёт каналов рабочего модуля сбросил переключатель ИИ.")
+	shell.radio.set_frequency(FREQ_SCIENCE)
 	var/turf/start = get_turf(shell)
 	for(var/turf/open/floor/destination in get_adjacent_open_turfs(shell))
 		if(!destination.is_blocked_turf())
@@ -86,9 +94,12 @@
 	TEST_ASSERT(!disconnected && !dismantled && !reset && !QDELETED(shell) && !shell.mob_transforming && !core.mob_transforming, "Отказ возврата разрешил разборку, сброс или оставил блокировку.")
 	TEST_ASSERT(ai_mind.current == shell && shell.mind == ai_mind && shell.deployed && shell.mainframe == core && core.deployed_shell == shell, "При отказе выхода нарушена связь с ядром.")
 	TEST_ASSERT(shell.cell == power_cell && shell.undeployment_action.owner == shell && !core.redeploy_action.owner && !shell.shell_connection_overlay, "При отказе выхода преждевременно сняты детали, действия или переключена индикация.")
+	TEST_ASSERT(shell.speech_manner == manner && !core.speech_manner && core.radio.frequency == FREQ_ENGINEERING, "Отказ выхода изменил речь или радиочастоту ядра.")
 	TEST_ASSERT(shell.undeploy(), "После снятия запрета не удаётся вернуться в ядро.")
 	TEST_ASSERT_EQUAL(ai_mind.current, core, "ИИ может вернуться из оболочки в ядро.")
 	TEST_ASSERT(!shell.deployed && !core.deployed_shell, "Выход освобождает оболочку.")
+	TEST_ASSERT(core.speech_manner == manner && core.speech_manner_ckey == "shell-test" && !shell.speech_manner, "Возврат потерял манеру речи или её владельца.")
+	TEST_ASSERT(core.radio.frequency == FREQ_SCIENCE && !core.radio.channels[RADIO_CHANNEL_SYNDICATE], "Возврат не сохранил настройки рации из оболочки.")
 	TEST_ASSERT_EQUAL(shell.shell_connection_overlay?.icon_state, "disconnect", "При выходе ИИ показывается отключение Wi-Fi.")
 	TEST_ASSERT(shell.radio.keyslot == original_key && original_key.loc == shell.radio && !shell.radio.syndie_freq && !shell.radio.syndie, "При выходе осталась временная частота или пропал ключ киборга.")
 	TEST_ASSERT(!(RADIO_CHANNEL_SYNDICATE in shell.radio.secure_radio_connections) && (RADIO_CHANNEL_ENGINEERING in shell.radio.channels) && !shell.radio.channels[RADIO_CHANNEL_ENGINEERING] && shell.radio.subspace_transmission == original_transmission, "При выходе потеряны местные настройки или осталась подписка ИИ.")
@@ -125,6 +136,14 @@
 /datum/unit_test/ai_shunt_return/proc/block_transfer()
 	SIGNAL_HANDLER
 	return COMPONENT_STOP_MIND_TRANSFER
+
+/datum/unit_test/ai_job_cyborg_initialization/Run()
+	var/mob/living/silicon/robot/job_borg = allocate(/mob/living/silicon/robot, run_loc_floor_bottom_left, null, TRUE)
+	TEST_ASSERT(job_borg.waiting_for_initial_ai && !job_borg.lawupdate, "Стартовый киборг должен ожидать подтверждения синхронизации законов.")
+	TEST_ASSERT(job_borg.cell && job_borg.mmi, "Признак профессии ошибочно принят за раму инициализации.")
+	var/obj/item/robot_suit/frame = allocate(/obj/item/robot_suit)
+	var/mob/living/silicon/robot/frame_borg = allocate(/mob/living/silicon/robot, run_loc_floor_bottom_left, frame)
+	TEST_ASSERT(!frame_borg.waiting_for_initial_ai && !frame_borg.cell && !frame_borg.mmi, "Рама ошибочно принята за признак профессии или получила лишние детали.")
 
 /datum/unit_test/ai_shunt_return/Run()
 	var/mob/living/carbon/human/donor = allocate(/mob/living/carbon/human)

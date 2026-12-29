@@ -61,9 +61,10 @@ SUBSYSTEM_DEF(nightshift)
 		update_solar_starlight()
 
 /datum/controller/subsystem/nightshift/proc/announce(message, announcement_sound)
+	var/notice = build_minor_announcement("Автоматическая система освещения", message)
 	for(var/mob/M as anything in GLOB.player_list)
 		if(!isnewplayer(M))
-			to_chat(M, "[span_minorannounce("<font color=red>Автоматическая Система Освещения</font><BR>[message]")]<BR>")
+			to_chat(M, notice)
 			if(announcement_sound && M.can_hear())
 				M.playsound_local(M, announcement_sound, 100, FALSE, sound_id = "announcements")
 

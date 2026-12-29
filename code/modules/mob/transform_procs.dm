@@ -328,11 +328,14 @@
 	qdel(src)
 	return ai
 
-/mob/living/carbon/human/proc/Robotize(delete_items = 0, transfer_after = TRUE)
+/mob/living/carbon/human/proc/Robotize(delete_items = 0, transfer_after = TRUE, client/cyborg_preferences = null)
 	if(mob_transforming)
 		return
 	mob_transforming = TRUE
-	var/mob/living/silicon/robot/R = new(loc)
+	var/mob/living/silicon/robot/R = new(loc, null, !!cyborg_preferences)
+	// При позднем входе Login() показывает законы уже во время переноса сознания.
+	if(cyborg_preferences)
+		setup_silicon_law_prefs(R, cyborg_preferences)
 	R.gender = gender
 	R.invisibility = 0
 	if(!try_transformation_transfer(R, transfer_after = transfer_after))

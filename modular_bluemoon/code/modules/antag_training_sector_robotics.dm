@@ -50,7 +50,7 @@
 	lawupdate = FALSE
 	scrambledcodes = TRUE
 
-/mob/living/silicon/robot/training/Initialize(mapload, obj/item/robot_suit/frame)
+/mob/living/silicon/robot/training/Initialize(mapload, obj/item/robot_suit/frame, cyborg_job = FALSE)
 	. = ..()
 	QDEL_NULL(aiPDA)
 	QDEL_NULL(wires)

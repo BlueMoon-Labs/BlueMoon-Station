@@ -51,6 +51,7 @@
 		/datum/language/modular_splurt/avian, //SPLURT change - peep peep! язык тешари
 		/datum/language/old_codes, //Bluemoon change inteq
 		/datum/language/modular_bluemoon/acratarian, // BLUEMOON ADD - язык акрадоров
+		/datum/language/modular_bluemoon/akulan, // Язык акул
 		/datum/language/modular_bluemoon/cetria, // BLUEMOON ADD - язык кеткринов
 		/datum/language/modular_bluemoon/demonic, // BLUEMOON ADD - демонический
 		/datum/language/modular_splurt/nyanese, //SPLURT change - meow meow!
