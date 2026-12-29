@@ -37,8 +37,8 @@ GLOBAL_VAR(posibrain_notify_cooldown)
 
 #undef POSIBRAIN_REPAIR_RESERVE
 
-/obj/item/mmi/posibrain/register_chassis_interface(operations, title)
-	return ..(BRAIN_OP_REPAIR | BRAIN_OP_REBOOT, IPC_POSIBRAIN_NAME)
+/obj/item/mmi/posibrain/register_chassis_interface(operations, title, preserve_on_clear)
+	return ..(BRAIN_OP_REPAIR | BRAIN_OP_REBOOT, IPC_POSIBRAIN_NAME, FALSE)
 
 /obj/item/mmi/posibrain/Initialize(mapload, inside_chassis = FALSE)
 	. = ..()

@@ -12,9 +12,11 @@
 	var/check_functional
 	var/display_name
 	var/snapshot_contents
+	// Предмет сам запрещает утилизацию штатного носителя при очистке анатомии.
+	var/preserve_on_clear = FALSE
 
 // Ссылки на процедуры принадлежат предмету. Компонент связывает их с телом.
-/datum/component/consciousness_carrier/Initialize(brain_operations = NONE, check_install, connect, disconnect, read_damage, change_damage, check_functional, display_name, snapshot_contents)
+/datum/component/consciousness_carrier/Initialize(brain_operations = NONE, check_install, connect, disconnect, read_damage, change_damage, check_functional, display_name, snapshot_contents, preserve_on_clear = FALSE)
 	if(!isitem(parent) || !check_install || !connect || !disconnect)
 		return COMPONENT_INCOMPATIBLE
 	if(!!read_damage != !!change_damage)
@@ -31,6 +33,7 @@
 	src.check_functional = check_functional
 	src.display_name = display_name
 	src.snapshot_contents = snapshot_contents
+	src.preserve_on_clear = preserve_on_clear
 
 /datum/component/consciousness_carrier/UnregisterFromParent()
 	var/mob/living/carbon/host = body
@@ -347,11 +350,11 @@
 /mob/living/carbon/proc/clear_consciousness_carrier()
 	if(QDELETED(consciousness_carrier))
 		return
-	if(!carrier_granted_by_species)
-		remove_consciousness_carrier(FALSE)
-		return
 	var/obj/item/item = consciousness_carrier
 	var/datum/component/consciousness_carrier/component = item.GetComponent(/datum/component/consciousness_carrier)
+	if(!carrier_granted_by_species || component?.preserve_on_clear)
+		remove_consciousness_carrier(FALSE)
+		return
 	component?.unbind()
 	if(!QDELETED(item) && item.loc == src && !component?.body && consciousness_carrier != item)
 		qdel(item)

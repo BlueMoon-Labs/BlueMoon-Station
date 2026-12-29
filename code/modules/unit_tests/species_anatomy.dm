@@ -222,6 +222,25 @@
 	TEST_ASSERT(core.brain == organic_brain && core.brainmob == resident && !resident.mind, "Замена ММИ не сохранила его органический мозг или создала вторую личность.")
 	TEST_ASSERT(QDELETED(battery), "Обновление выбора оставило заменённую штатную батарею.")
 	TEST_ASSERT(person.current == body && body.mind == person, "Обновление выбора изменило личность тела.")
+	var/obj/item/mmi/posibrain/replacement = body.consciousness_carrier
+	body.set_species(/datum/species/human)
+	TEST_ASSERT(QDELETED(replacement), "Смена вида оставила свободный штатный позитронный мозг.")
+	body.set_species(/datum/species/ipc)
+	prefs.organ_mods = list(ORGAN_SLOT_BRAIN = "mmi")
+	prefs.apply_prefs_body_mods(body)
+	core = body.consciousness_carrier
+	TEST_ASSERT(core?.type == /obj/item/mmi && core.brain && core.brainmob, "Перед сменой вида не установлен стартовый ММИ.")
+	allocated += core
+	organic_brain = core.brain
+	resident = core.brainmob
+	var/datum/component/consciousness_carrier/connection = body.get_consciousness_component()
+	TEST_ASSERT(body.carrier_granted_by_species && organic_brain.linked_body == body, "Стартовый ММИ не подключён к телу как штатная деталь.")
+	body.set_species(/datum/species/human)
+	TEST_ASSERT(!QDELETED(core) && core.loc == body.drop_location(), "Смена вида удалила стартовый ММИ или оставила его внутри тела.")
+	TEST_ASSERT(!QDELETED(organic_brain) && core.brain == organic_brain && organic_brain.loc == core && !organic_brain.owner && !organic_brain.linked_body, "Смена вида потеряла физический мозг ММИ или его отключение.")
+	TEST_ASSERT(!QDELETED(resident) && core.brainmob == resident && resident.loc == core && resident.container == core && !resident.mind, "Смена вида потеряла моба мозга ММИ или создала вторую личность.")
+	TEST_ASSERT(!body.consciousness_carrier && !body.carrier_granted_by_species && !connection.body, "Смена вида оставила подключение снятого ММИ.")
+	TEST_ASSERT(body.getorganslot(ORGAN_SLOT_BRAIN) && body.mind == person && person.current == body, "Смена вида не восстановила мозг человека или изменила личность тела.")
 
 /datum/unit_test/species_anatomy/preference_device_rollback
 	var/obj/item/mmi/rejected

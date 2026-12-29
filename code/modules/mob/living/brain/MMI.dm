@@ -41,7 +41,7 @@
 	register_chassis_interface()
 
 // Предмет сохраняет мозг, его ДНК и моба мозга. Шасси временно получает только управление.
-/obj/item/mmi/proc/register_chassis_interface(operations = BRAIN_OP_SURGERY | BRAIN_OP_REBOOT, title = "ММИ с мозгом")
+/obj/item/mmi/proc/register_chassis_interface(operations = BRAIN_OP_SURGERY | BRAIN_OP_REBOOT, title = "ММИ с мозгом", preserve_on_clear = TRUE)
 	AddComponent(/datum/component/consciousness_carrier, \
 		brain_operations = operations, \
 		check_install = PROC_REF(check_chassis), \
@@ -52,6 +52,7 @@
 		check_functional = PROC_REF(is_core_functional), \
 		display_name = title, \
 		snapshot_contents = PROC_REF(snapshot_contents), \
+		preserve_on_clear = preserve_on_clear, \
 	)
 
 /obj/item/mmi/proc/snapshot_contents()

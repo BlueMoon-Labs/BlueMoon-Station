@@ -95,7 +95,12 @@
 	rogue_types = list(/datum/nanite_program/brain_decay)
 
 /datum/nanite_program/brain_heal/check_conditions()
-	return host_mob.getOrganLoss(ORGAN_SLOT_BRAIN) > 0 && ..()
+	if(host_mob.getOrganLoss(ORGAN_SLOT_BRAIN) > 0)
+		return ..()
+	if(!iscarbon(host_mob))
+		return FALSE
+	var/mob/living/carbon/body = host_mob
+	return body.has_trauma_type(/datum/brain_trauma, TRAUMA_RESILIENCE_BASIC) && ..()
 
 /datum/nanite_program/brain_heal/active_effect()
 	host_mob.adjustOrganLoss(ORGAN_SLOT_BRAIN, -1)
@@ -212,7 +217,12 @@
 	rogue_types = list(/datum/nanite_program/brain_decay, /datum/nanite_program/brain_misfire)
 
 /datum/nanite_program/brain_heal_advanced/check_conditions()
-	return host_mob.getOrganLoss(ORGAN_SLOT_BRAIN) > 0 && ..()
+	if(host_mob.getOrganLoss(ORGAN_SLOT_BRAIN) > 0)
+		return ..()
+	if(!iscarbon(host_mob))
+		return FALSE
+	var/mob/living/carbon/body = host_mob
+	return body.has_trauma_type(/datum/brain_trauma, TRAUMA_RESILIENCE_SURGERY) && ..()
 
 /datum/nanite_program/brain_heal_advanced/active_effect()
 	host_mob.adjustOrganLoss(ORGAN_SLOT_BRAIN, -2)

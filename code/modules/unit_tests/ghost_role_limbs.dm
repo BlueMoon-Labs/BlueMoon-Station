@@ -291,7 +291,9 @@
 		"nutriment_pump" = TRUE,
 		"corp_blood_pump" = TRUE,
 	)
-	TEST_ASSERT_EQUAL(P.quirk_balance() - BASE_QUIRK_BALANCE, -21, "Selected implants should be paid for with quirk points")
+	TEST_ASSERT_EQUAL(P.quirk_balance(), BASE_QUIRK_BALANCE, "Органные импланты не должны расходовать очки квирков")
+	TEST_ASSERT_EQUAL(P.organ_modifications_cost(), 21, "Выбранные органные импланты должны стоить 21 очко органов")
+	TEST_ASSERT_EQUAL(P.organ_modification_balance(), ORGAN_MODIFICATION_BUDGET - 21, "Органные импланты должны оплачиваться из отдельного бюджета")
 
 	// Импланты одной группы занимают одни и те же слоты: новый выбор снимает старый и возвращает очки.
 	var/datum/preferences/conflict_prefs = new
@@ -300,7 +302,8 @@
 	TEST_ASSERT("lynx_paws" in conflict_prefs.body_mod_implant_conflicts("reinforced_tendons"), "Leg implants should conflict with each other")
 	TEST_ASSERT_NULL(conflict_prefs.body_mod_implant_option("fortified_ankles"), "Усиленные лодыжки недоступны на старте раунда")
 	TEST_ASSERT_EQUAL(conflict_prefs.body_mod_implant_swap_refund("reinforced_tendons"), 1, "Replacing a leg implant should refund its cost")
-	TEST_ASSERT_EQUAL(conflict_prefs.quirk_balance() - BASE_QUIRK_BALANCE, -1, "A single selected implant should be charged once")
+	TEST_ASSERT_EQUAL(conflict_prefs.quirk_balance(), BASE_QUIRK_BALANCE, "Один органный имплант не должен расходовать очки квирков")
+	TEST_ASSERT_EQUAL(conflict_prefs.organ_modification_balance(), ORGAN_MODIFICATION_BUDGET - 1, "Один органный имплант должен оплачиваться один раз из бюджета органов")
 
 	conflict_prefs.implant_mods = list("lynx_paws" = TRUE, "reinforced_tendons" = TRUE, "fortified_ankles" = TRUE)
 	conflict_prefs.sanitize_body_mods()
@@ -314,7 +317,9 @@
 	eye_prefs.organ_mods = list(ORGAN_SLOT_EYES = "kiroshi")
 	eye_prefs.sanitize_body_mods()
 	TEST_ASSERT_EQUAL(eye_prefs.organ_mods[ORGAN_SLOT_EYES], "kiroshi", "Kiroshi eye choice should survive sanitizing")
-	TEST_ASSERT_EQUAL(eye_prefs.body_mods_cost(), 1, "Kiroshi optics should cost one quirk point")
+	TEST_ASSERT_EQUAL(eye_prefs.body_mods_cost(), 1, "Оптика Кироши должна стоить одно очко органов")
+	TEST_ASSERT_EQUAL(eye_prefs.organ_modification_balance(), ORGAN_MODIFICATION_BUDGET - 1, "Оптика Кироши должна оплачиваться из бюджета органов")
+	TEST_ASSERT_EQUAL(eye_prefs.quirk_balance(), BASE_QUIRK_BALANCE, "Оптика Кироши не должна расходовать очки квирков")
 
 	// Старые сохранения с имплантом kiroshi_optics переносятся в выбор глаз.
 	eye_prefs.organ_mods = list()
