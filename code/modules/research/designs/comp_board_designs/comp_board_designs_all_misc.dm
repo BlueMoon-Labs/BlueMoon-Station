@@ -29,6 +29,14 @@
 	category = list("Computer Boards")
 	departmental_flags = DEPARTMENTAL_FLAG_ALL
 
+/datum/design/board/arcade_pong
+	name = "Computer Design (Pong Arcade Machine)"
+	desc = "Позволяет создать плату игрового автомата с пинг-понгом и призами за победу."
+	id = "arcade_pong"
+	build_path = /obj/item/circuitboard/computer/arcade/pong
+	category = list("Computer Boards")
+	departmental_flags = DEPARTMENTAL_FLAG_ALL
+
 /datum/design/board/slot_machine
 	name = "Computer Design (Slot Machine)"
 	desc = "Allows for the construction of circuit boards used to build a new slot machine."

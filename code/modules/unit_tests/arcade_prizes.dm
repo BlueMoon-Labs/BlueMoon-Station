@@ -17,6 +17,86 @@
 /obj/machinery/computer/arcade/doom/prize_test/prizevend(mob/user, prizes = 1)
 	prizes_vended += prizes
 
+/obj/machinery/computer/arcade/pong/prize_test
+	var/prizes_vended = 0
+
+/obj/machinery/computer/arcade/pong/prize_test/prizevend(mob/user, prizes = 1)
+	prizes_vended += prizes
+
+/datum/unit_test/arcade_pong_prizes/Run()
+	var/obj/machinery/computer/arcade/pong/prize_test/cabinet = allocate(/obj/machinery/computer/arcade/pong/prize_test)
+	cabinet.set_machine_stat(cabinet.machine_stat & ~NOPOWER)
+	var/mob/living/carbon/human/player = allocate(/mob/living/carbon/human)
+	var/datum/computer_file/program/pong/arcade/game = cabinet.game
+	game.player_ref = WEAKREF(player)
+	var/list/rewards = list("easy" = 1, "medium" = 2, "hard" = 3)
+	for(var/difficulty in rewards)
+		game.difficulty = difficulty
+		game.game_active = TRUE
+		game.paused = FALSE
+		game.player_score = 6
+		game.opponent_score = 0
+		game.ball_x = 101
+		game.ball_y = 35
+		game.ball_velocity_x = 3
+		game.ball_velocity_y = 0
+		var/before = cabinet.prizes_vended
+		game.step_pong()
+		TEST_ASSERT(game.game_won && !game.game_active, "Седьмое очко должно завершить матч победой")
+		TEST_ASSERT_EQUAL(cabinet.prizes_vended - before, rewards[difficulty], "Победа должна выдавать призы выбранной сложности")
+		game.step_pong()
+		TEST_ASSERT(!game.finish_pong(TRUE), "Завершённый матч нельзя завершить повторно")
+		TEST_ASSERT_EQUAL(cabinet.prizes_vended - before, rewards[difficulty], "Повторные действия не должны дублировать призы")
+
+	var/before = cabinet.prizes_vended
+	game.game_active = TRUE
+	game.player_score = 0
+	game.opponent_score = 6
+	game.ball_x = -1
+	game.ball_velocity_x = -3
+	game.step_pong()
+	TEST_ASSERT(!game.game_won && !game.game_active, "Седьмое очко соперника должно завершить матч поражением")
+	TEST_ASSERT_EQUAL(cabinet.prizes_vended, before, "За поражение призы не выдаются")
+	game.game_active = TRUE
+	cabinet.set_machine_stat(cabinet.machine_stat | NOPOWER)
+	game.finish_pong(TRUE)
+	TEST_ASSERT_EQUAL(cabinet.prizes_vended, before, "Обесточенный автомат не должен выдавать призы")
+	TEST_ASSERT(!game.available_on_ntnet, "Адаптер автомата не должен дублировать приложение в магазине NTOS")
+
+/datum/unit_test/pong_server_movement/Run()
+	var/datum/computer_file/program/pong/game = allocate(/datum/computer_file/program/pong)
+	game.game_active = TRUE
+	game.serve_at = world.time + 1 MINUTES
+	game.move_target = 70
+	game.step_pong()
+	TEST_ASSERT_EQUAL(game.player_y, 39, "Целевая позиция не должна позволять телепортировать ракетку")
+	game.player_y = 63
+	game.step_pong()
+	TEST_ASSERT_EQUAL(game.player_y, 63, "Ракетка не должна выходить за границу поля")
+	game.pause_pong()
+	game.player_y = 35
+	game.step_pong()
+	TEST_ASSERT_EQUAL(game.player_y, 35, "Пауза должна останавливать симуляцию")
+	TEST_ASSERT_NULL(game.step_timer, "Пауза должна останавливать таймер")
+	game.paused = FALSE
+	game.serve_at = 0
+	game.ball_x = 8
+	game.ball_y = 35
+	game.ball_velocity_x = -3
+	game.ball_velocity_y = 0
+	game.step_pong()
+	TEST_ASSERT(game.ball_velocity_x > 0, "Ракетка должна отбивать мяч обратно в поле")
+	TEST_ASSERT_EQUAL(game.opponent_score, 0, "Отбитый мяч не должен засчитываться как гол")
+	game.ball_x = 50
+	game.ball_y = 1
+	game.ball_velocity_y = -2
+	game.step_pong()
+	TEST_ASSERT(game.ball_y >= 1 && game.ball_velocity_y > 0, "Мяч должен отражаться от верхней границы")
+	game.schedule_pong_step()
+	game.kill_program()
+	TEST_ASSERT_NULL(game.step_timer, "Закрытие программы должно отменять таймер")
+	TEST_ASSERT(!game.game_active, "Закрытая программа не должна продолжать партию")
+
 /datum/unit_test/arcade_minesweeper_prizes/Run()
 	var/obj/machinery/computer/arcade/minesweeper/prize_test/cabinet = allocate(/obj/machinery/computer/arcade/minesweeper/prize_test)
 	cabinet.set_machine_stat(cabinet.machine_stat & ~NOPOWER)

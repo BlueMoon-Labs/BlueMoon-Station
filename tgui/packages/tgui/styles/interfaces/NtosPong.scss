@@ -1,0 +1,18 @@
+.NtosPong__score {
+  margin: 0.5rem 0;
+  font-family: monospace;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.NtosPong__field {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+  border: 1px solid #445566;
+  background: #09131d;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
