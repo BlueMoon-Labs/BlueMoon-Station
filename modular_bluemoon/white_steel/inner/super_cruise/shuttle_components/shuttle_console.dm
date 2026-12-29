@@ -422,7 +422,8 @@
 	//Заражение на борту ловит check_banned_contents() выше - banned_types включает
 	///obj/item/organ/body_egg, в том числе яйца пауков ужаса.
 	var/obj/docking_port/mobile/exploration_port = SSshuttle.getShuttle("exploration")
-	if(shuttleId == "exploration" && exploration_port && SSorbits.current_objective && exploration_port.z == SSorbits.current_objective.objective_z_level && SSorbits.current_objective.expedition_has_terror_eggs())
+	var/datum/orbital_objective/objective = SSorbits.find_objective_for_z(exploration_port?.z)
+	if(shuttleId == "exploration" && objective && objective.expedition_has_terror_eggs())
 		say("Запуск запрещён: в экспедиции обнаружены яйца пауков ужаса. Сначала вылечите заражённых.")
 		return
 	if(SSorbits.interdicted_shuttles.Find(shuttleId))

@@ -1,6 +1,3 @@
-#define EXOPLANET_NOISE_SCALE 65
-#define EXOPLANET_RIVER_HEIGHT 0.25
-#define EXOPLANET_BEACH_HEIGHT 0.32
 #define EXOPLANET_MOUNTAIN_HEIGHT 0.7
 #define EXOPLANET_DEEP_MOUNTAIN_HEIGHT 0.8
 #define EXOPLANET_RUIN_CLEARANCE 3
@@ -61,17 +58,17 @@
 		var/list/decorations
 		var/decoration_chance = 0
 		if(!near_ruin && !landing_zone)
-			var/height = text2num(rustg_noise_get_at_coordinates("[seed]", "[tile.x / EXOPLANET_NOISE_SCALE]", "[tile.y / EXOPLANET_NOISE_SCALE]"))
+			var/height = text2num(rustg_noise_get_at_coordinates("[seed]", "[tile.x / biome.terrain_noise_scale]", "[tile.y / biome.terrain_noise_scale]"))
 			if(height > EXOPLANET_DEEP_MOUNTAIN_HEIGHT)
 				terrain_type = biome.deep_rock_type
 			else if(height > EXOPLANET_MOUNTAIN_HEIGHT)
 				terrain_type = biome.shallow_rock_type
-			else if(height <= EXOPLANET_RIVER_HEIGHT)
+			else if(height <= biome.river_height)
 				terrain_type = biome.river_type
-			else if(height <= EXOPLANET_BEACH_HEIGHT)
+			else if(height <= biome.beach_height)
 				terrain_type = biome.beach_type
 			else
-				var/vegetation = text2num(rustg_noise_get_at_coordinates("[vegetation_seed]", "[tile.x / EXOPLANET_NOISE_SCALE]", "[tile.y / EXOPLANET_NOISE_SCALE]"))
+				var/vegetation = text2num(rustg_noise_get_at_coordinates("[vegetation_seed]", "[tile.x / biome.terrain_noise_scale]", "[tile.y / biome.terrain_noise_scale]"))
 				if(vegetation > 0.5)
 					terrain_type = biome.jungle_type
 					decorations = biome.jungle_decoration
@@ -91,11 +88,10 @@
 					new decoration_type(open_tile)
 	new_area.update_areasize()
 	new_area.reg_in_areas_in_z()
+	var/datum/space_level/space_level = SSmapping.get_level(center_z)
+	space_level.exoplanet_biome = biome
 	return planet_turfs
 
-#undef EXOPLANET_NOISE_SCALE
-#undef EXOPLANET_RIVER_HEIGHT
-#undef EXOPLANET_BEACH_HEIGHT
 #undef EXOPLANET_MOUNTAIN_HEIGHT
 #undef EXOPLANET_DEEP_MOUNTAIN_HEIGHT
 #undef EXOPLANET_RUIN_CLEARANCE

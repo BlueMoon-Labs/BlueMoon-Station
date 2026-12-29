@@ -17,6 +17,8 @@
 /proc/generate_space_ruin(center_x, center_y, center_z, border_x, border_y, datum/orbital_objective/linked_objective, forced_decoration, datum/ruin_event/ruin_event, allowed_flags = RUIN_PART_DEFAULT)
 	var/datum/space_level/space_level = SSmapping.get_level(center_z)
 	space_level.generating = TRUE
+	if(linked_objective)
+		SSorbits.update_objective_computers()
 	try
 		_generate_space_ruin(center_x, center_y, center_z, border_x, border_y, linked_objective, forced_decoration, ruin_event, allowed_flags)
 	catch(var/exception/e)
@@ -24,6 +26,9 @@
 		log_runtime("Space ruin failed to generate! [e] on [e.file]:[e.line]")
 		SSair.unpause_z(center_z)
 	space_level.generating = FALSE
+	// Иначе статические данные могли навсегда оставить кнопку отмены заблокированной.
+	if(!QDELETED(linked_objective))
+		SSorbits.update_objective_computers()
 
 //WHITE-STEEL PORT: кэш доступных тем генерации руин с их весами.
 /proc/get_generator_settings_weighted_list()

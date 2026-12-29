@@ -1,6 +1,6 @@
 // Удалённый вызов и круиз не должны оставлять живого участника даже без текущего задания.
 /datum/unit_test/vanguard_shuttle_recall
-	var/datum/orbital_objective/saved_objective
+	var/list/saved_objectives
 	var/datum/space_level/test_level
 	var/datum/orbital_object/z_linked/saved_orbital_body
 	var/datum/orbital_object/z_linked/beacon/ruin/interdiction/test_beacon
@@ -11,8 +11,8 @@
 	var/list/saved_stationary_ids
 
 /datum/unit_test/vanguard_shuttle_recall/Run()
-	saved_objective = SSorbits.current_objective
-	SSorbits.current_objective = null
+	saved_objectives = SSorbits.active_objectives
+	SSorbits.active_objectives = list()
 	test_level = SSmapping.get_level(run_loc_floor_bottom_left.z)
 	saved_orbital_body = test_level.orbital_body
 	test_beacon = new()
@@ -61,15 +61,15 @@
 	test_level.orbital_body = null
 	test_objective = new()
 	test_objective.objective_z_level = test_level.z_value
-	SSorbits.current_objective = test_objective
+	SSorbits.active_objectives += test_objective
 	TEST_ASSERT(!test_shuttle.canMove(), "На уровне активной миссии проверка не сработала без привязки к маяку")
 	// На базе можно отправить спасательный рейс, даже если на старой миссии ещё есть люди.
 	test_objective.objective_z_level = test_level.z_value + 1
 	TEST_ASSERT(test_shuttle.canMove(), "Участник на базе блокирует отправку спасательного рейса")
 
 /datum/unit_test/vanguard_shuttle_recall/Destroy()
-	SSorbits.current_objective = saved_objective
-	saved_objective = null
+	SSorbits.active_objectives = saved_objectives
+	saved_objectives = null
 	if(test_objective)
 		test_objective.objective_z_level = 0
 	QDEL_NULL(test_objective)

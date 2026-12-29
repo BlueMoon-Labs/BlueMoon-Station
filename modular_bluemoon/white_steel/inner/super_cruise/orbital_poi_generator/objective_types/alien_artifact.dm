@@ -2,6 +2,7 @@
 	name = "Экстракция Артефакта"
 	mission_type = "Извлечение артефакта"
 	target_description = "Найти артефакт и доставить на станцию"
+	mission_icon = "gem"
 	var/generated = FALSE
 	//The blackbox required to recover.
 	var/obj/item/alienartifact/objective/linked_artifact

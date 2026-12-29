@@ -89,7 +89,12 @@
 						return
 					//WHITE-STEEL FIX: заражённая экспедиция не возвращается на станцию
 					//даже при выходе шаттла за границы карты.
-					if(!SSorbits.current_objective || !SSorbits.current_objective.expedition_has_terror_eggs())
+					var/infected_expedition = FALSE
+					for(var/datum/orbital_objective/objective as anything in SSorbits.active_objectives)
+						if(objective.expedition_has_terror_eggs(FALSE))
+							infected_expedition = TRUE
+							break
+					if(!infected_expedition)
 						if(SSshuttle.moveShuttle("exploration", "exploration_home", 1) == 0)
 							return
 		MOVE_ORBITAL_BODY(src, rand(-2000, 2000), rand(-2000, 2000))
@@ -201,5 +206,7 @@
 	//Check for ruin stuff
 	var/datum/orbital_object/z_linked/beacon/ruin/ruin_obj = docking_target
 	if(istype(ruin_obj))
+		// Состав фиксируем и при прибытии: контракты могли принять до посадки экипажа на борт.
+		ruin_obj.linked_objective?.snapshot_expedition_crew()
 		if(!ruin_obj.linked_z_level)
 			ruin_obj.assign_z_level()

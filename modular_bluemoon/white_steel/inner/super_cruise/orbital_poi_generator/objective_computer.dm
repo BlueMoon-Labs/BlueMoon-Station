@@ -31,6 +31,7 @@
 
 /obj/machinery/computer/objective/ui_static_data(mob/user)
 	var/list/data = list()
+	data["contract_limit"] = SSorbits.max_contracts_per_tier
 	data["difficulties"] = list()
 	for(var/datum/expedition_difficulty/difficulty as anything in SSorbits.expedition_difficulties)
 		data["difficulties"] += list(list(
@@ -44,18 +45,28 @@
 	data["possible_objectives"] = list()
 	for(var/datum/orbital_objective/objective as anything in SSorbits.possible_objectives)
 		data["possible_objectives"] += list(objective.ui_details())
-	data["selected_objective"] = null
-	if(SSorbits.current_objective)
-		data["selected_objective"] = SSorbits.current_objective.ui_details()
+	data["active_objectives"] = list()
+	for(var/datum/orbital_objective/objective as anything in SSorbits.active_objectives)
+		data["active_objectives"] += list(objective.ui_details())
 	return data
 
 /datum/orbital_objective/proc/ui_details()
+	var/datum/space_level/mission_level
+	if(LAZYLEN(linked_beacon?.linked_z_level))
+		mission_level = linked_beacon.linked_z_level[1]
 	return list(
 		"name" = name,
 		"id" = id,
 		"mission_type" = mission_type,
+		"mission_icon" = mission_icon,
+		"is_active" = (src in SSorbits.active_objectives),
+		"is_generated" = !!objective_z_level,
+		"is_generating" = mission_level?.generating,
+		"beacon_name" = linked_beacon?.name,
+		"station_name" = station_name,
 		"difficulty_level" = difficulty_level,
 		"signal_type" = planned_generator?.signal_name || "Неопознанный сигнал",
+		"signal_theme" = replacetext("[planned_generator?.type]", "/datum/generator_settings/", ""),
 		"target_count" = target_count,
 		"target_description" = target_description,
 		"description" = get_text(),
@@ -72,19 +83,22 @@
 	if(!allowed(usr))
 		to_chat(usr, span_warning("Доступ запрещён."))
 		return
-	switch(action)
-		if("assign")
-			var/obj_id = params["id"]
-			var/difficulty_level = params["difficulty"]
-			if(!isnum(obj_id) || !isnum(difficulty_level))
-				return
-			for(var/datum/orbital_objective/objective as anything in SSorbits.possible_objectives)
-				if(objective.id == obj_id)
-					say(SSorbits.assign_objective(src, objective, difficulty_level))
-					return TRUE
-		if("remove")
-			if(SSorbits.current_objective)
-				SSorbits.current_objective.remove_objective()
-			return TRUE
+	if(action != "assign" && action != "remove")
+		return
+	var/objective_id = params["id"]
+	if(!isnum(objective_id) || objective_id < 0 || objective_id != round(objective_id))
+		return
+	for(var/datum/orbital_objective/objective as anything in SSorbits.possible_objectives + SSorbits.active_objectives)
+		if(objective.id != objective_id)
+			continue
+		if(action == "assign")
+			say(SSorbits.assign_objective(src, objective, params["difficulty"]))
 		else
-			return
+			// Отмена посреди спящего генератора оставила бы его с удалённым заданием.
+			if(LAZYLEN(objective.linked_beacon?.linked_z_level))
+				var/datum/space_level/mission_level = objective.linked_beacon.linked_z_level[1]
+				if(mission_level.generating)
+					say("Сектор ещё формируется. Дождитесь завершения генерации перед отменой контракта.")
+					return TRUE
+			objective.remove_objective()
+		return TRUE

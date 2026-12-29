@@ -2,6 +2,7 @@
 	name = "Спасение чёрного ящика"
 	mission_type = "Поиск и доставка"
 	target_description = "Найти чёрный ящик и сдать через терминал контрабанды на станции"
+	mission_icon = "box"
 	var/generated = FALSE
 	//The blackbox required to recover.
 	var/obj/item/blackbox/objective/linked_blackbox

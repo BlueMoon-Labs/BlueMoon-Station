@@ -20,6 +20,21 @@
 	var/list/jungle_decoration = list(/obj/structure/flora/tree/pine = 1)
 	var/plains_decoration_chance = 2
 	var/jungle_decoration_chance = 8
+	// Климат действует только снаружи, независимо от покрытия пола.
+	var/outdoor_temperature
+	var/armor_heat_gain = 0
+	var/terrain_noise_scale = 65
+	var/river_height = 0.25
+	var/beach_height = 0.32
+
+/datum/exoplanet_biome/proc/heat_armored_mob(mob/living/carbon/human/target)
+	if(!armor_heat_gain || target.stat == DEAD || HAS_TRAIT(target, TRAIT_RESISTHEAT))
+		return
+	var/obj/item/clothing/suit = target.wear_suit
+	if(!suit || !(suit.armor?.getRating(MELEE) > 0 || suit.armor?.getRating(BULLET) > 0 || suit.armor?.getRating(LASER) > 0))
+		return
+	// Броня задерживает тепло; полноценная термозащита предотвращает перегрев.
+	target.adjust_bodytemperature(armor_heat_gain * (1 - target.get_thermal_protection(outdoor_temperature)), max_temp = outdoor_temperature)
 
 // Профили общие для всех контрактов и не содержат состояния отдельной миссии.
 /proc/pick_exoplanet_biome()
@@ -33,6 +48,7 @@
 
 /datum/exoplanet_biome/snow
 	name = "snow"
+	outdoor_temperature = 180
 
 /datum/exoplanet_biome/desert
 	name = "desert"
@@ -50,6 +66,8 @@
 	jungle_decoration = list(/obj/structure/flora/rock/pile = 4, /obj/structure/flora/tree/dead = 1)
 	plains_decoration_chance = 0.5
 	jungle_decoration_chance = 1
+	outdoor_temperature = T0C + 70
+	armor_heat_gain = 25
 
 /turf/open/floor/plating/beach/sand/exoplanet
 	desc = "Сухой песок покрывает поверхность планетоида."

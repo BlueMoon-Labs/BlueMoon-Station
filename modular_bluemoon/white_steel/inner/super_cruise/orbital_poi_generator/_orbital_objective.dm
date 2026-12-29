@@ -35,6 +35,7 @@
 	var/list/planned_enemy_counts
 	// Общий профиль биома; отсутствие профиля означает космическую миссию.
 	var/datum/exoplanet_biome/planned_biome
+	var/mission_icon = "crosshairs"
 
 /datum/orbital_objective/New()
 	. = ..()
@@ -42,12 +43,13 @@
 	station_name = new_station_name()
 
 /datum/orbital_objective/Destroy()
-	//WHITE-STEEL FIX: разрываем цикл objective <-> beacon. Без этого при удалении
-	//задания (QDEL_NULL(SSorbits.current_objective)) живой маяк удерживал objective
-	//через linked_objective, а objective удерживал маяк через linked_beacon, и оба
-	//датума не собирались GC (hard del, утечка маяков/заданий).
+	SSorbits.possible_objectives -= src
+	SSorbits.active_objectives -= src
+	// Несгенерированный маяк принадлежит контракту; посещённый сектор живёт до зачистки.
 	if(linked_beacon)
 		linked_beacon.linked_objective = null
+		if(!LAZYLEN(linked_beacon.linked_z_level))
+			QDEL_NULL(linked_beacon)
 		linked_beacon = null
 	//WHITE-STEEL PORT: миссия закончилась и экспедиция улетела с руины - тела погибших
 	//авангардцев отправляем домой на приёмный маяк, иначе их съест аннигилятор уровня.
@@ -101,13 +103,13 @@
 	if(planned_biome)
 		linked_beacon.render_mode = RENDER_MODE_PLANET
 		linked_beacon.planet_biome = planned_biome.biome_id
-	linked_beacon.name = "(ЗАДАНИЕ) [linked_beacon.get_signal_prefix()][linked_beacon.signal_suffix]"
+	linked_beacon.name = "(T[difficulty_level] №[id]) [linked_beacon.get_signal_prefix()][linked_beacon.signal_suffix]"
 	linked_beacon.linked_objective = src
 
 /datum/orbital_objective/proc/remove_objective()
-	if(SSorbits.current_objective != src)
+	if(!(src in SSorbits.active_objectives) && !(src in SSorbits.possible_objectives))
 		return
-	QDEL_NULL(SSorbits.current_objective)
+	qdel(src)
 	SSorbits.update_objective_computers()
 
 //=====================
@@ -176,7 +178,7 @@
 
 //WHITE-STEEL FIX: экспедиция заражена яйцами пауков ужаса? Смотрим живых и трупы авангардцев
 //на руине, плюс всё содержимое шаттла (орган может лежать в трупе/рюкзаке, а не в mob_living_list).
-/datum/orbital_objective/proc/expedition_has_terror_eggs()
+/datum/orbital_objective/proc/expedition_has_terror_eggs(include_ruin = TRUE)
 	var/obj/docking_port/mobile/exploration = SSshuttle.getShuttle("exploration")
 	var/atom/movable/npc_target = get_target()
 	for(var/mob/living/carbon/C as anything in GLOB.mob_living_list)
@@ -185,7 +187,7 @@
 		var/turf/T = get_turf(C)
 		if(!T)
 			continue
-		var/on_ruin = (T.z == objective_z_level)
+		var/on_ruin = include_ruin && (T.z == objective_z_level)
 		var/on_shuttle = exploration && (get_area(C) in exploration.shuttle_areas)
 		if(!on_ruin && !on_shuttle)
 			continue
@@ -414,27 +416,28 @@
 
 /datum/orbital_objective/proc/snapshot_expedition_crew()
 	var/obj/docking_port/mobile/exploration = SSshuttle.getShuttle("exploration")
-	if(!exploration)
+	if(!expedition_crew_ckeys)
 		expedition_crew_ckeys = list()
+	if(!expedition_crew_enzymes)
 		expedition_crew_enzymes = list()
+	if(!exploration)
 		return
-	expedition_crew_ckeys = list()
-	expedition_crew_enzymes = list()
 	for(var/mob/living/carbon/human/H as() in GLOB.human_list)
 		if(QDELETED(H) || H.stat == DEAD || !H.mind || !H.ckey)
 			continue
 		var/area/A = get_area(H)
 		if(!A || !(A in exploration.shuttle_areas))
 			continue
-		expedition_crew_ckeys += H.ckey
+		expedition_crew_ckeys |= H.ckey
 		if(H.dna?.unique_enzymes)
-			expedition_crew_enzymes += H.dna.unique_enzymes
+			expedition_crew_enzymes |= H.dna.unique_enzymes
 
 /datum/orbital_objective/proc/complete_objective()
 	// Повторный вызов старой цели не выдаёт груз и не удаляет следующий контракт.
-	if(QDELETED(src) || completed || SSorbits.current_objective != src)
+	if(QDELETED(src) || completed || !(src in SSorbits.active_objectives))
 		return
 	completed = TRUE
+	SSorbits.active_objectives -= src
 	SSorbits.record_expedition_success(src)
-	QDEL_NULL(SSorbits.current_objective)
+	qdel(src)
 	SSorbits.update_objective_computers()

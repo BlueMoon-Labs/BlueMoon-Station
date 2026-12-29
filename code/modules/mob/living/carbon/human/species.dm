@@ -2720,6 +2720,18 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	var/loc_temp = H.get_temperature(environment)
 
 	var/turf/ambient_turf = get_turf(H)
+	var/datum/exoplanet_biome/exposed_biome
+	if(ambient_turf && H.loc == ambient_turf && !HAS_TRAIT(H, TRAIT_WEATHER_IMMUNE))
+		var/area/ambient_area = ambient_turf.loc
+		if(ambient_area.outdoors)
+			var/datum/space_level/space_level = SSmapping.get_level(ambient_turf.z)
+			exposed_biome = space_level?.exoplanet_biome
+			if(!isnull(exposed_biome?.outdoor_temperature))
+				// Крыша и закрытый транспорт защищают от климата, новый настил сам по себе — нет.
+				if(exposed_biome.outdoor_temperature < BODYTEMP_NORMAL)
+					loc_temp = min(loc_temp, exposed_biome.outdoor_temperature)
+				else
+					loc_temp = max(loc_temp, exposed_biome.outdoor_temperature)
 	if(istype(ambient_turf))
 		for(var/obj/machinery/shower/shower in ambient_turf.contents)
 			if(!shower.on)
@@ -2761,6 +2773,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 				H.adjust_bodytemperature((thermal_protection+1)*natural + min(thermal_protection * (loc_temp - H.bodytemperature) / BODYTEMP_HEAT_DIVISOR, BODYTEMP_HEATING_MAX))
 			else //we're sweating, insulation hinders out ability to reduce heat - but will reduce the amount of heat we get from the environment
 				H.adjust_bodytemperature(natural*(1/(thermal_protection+1)) + min(thermal_protection * (loc_temp - H.bodytemperature) / BODYTEMP_HEAT_DIVISOR, BODYTEMP_HEATING_MAX))
+		exposed_biome?.heat_armored_mob(H)
 		switch((loc_temp - H.bodytemperature)*thermal_protection)
 			if(-INFINITY to -50)
 				H.throw_alert("tempfeel", /atom/movable/screen/alert/cold, 3)

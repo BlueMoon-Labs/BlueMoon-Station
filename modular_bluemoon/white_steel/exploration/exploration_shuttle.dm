@@ -31,7 +31,7 @@
 /obj/docking_port/mobile/proc/expedition_crew_left_behind()
 	if(shuttle_id != "exploration" || !z)
 		return FALSE
-	var/datum/orbital_objective/objective = SSorbits.current_objective
+	var/datum/orbital_objective/objective = SSorbits.find_objective_for_z(z)
 	var/datum/space_level/current_level = SSmapping.get_level(z)
 	var/on_mission = objective?.objective_z_level == z
 	if(!on_mission && !istype(current_level?.orbital_body, /datum/orbital_object/z_linked/beacon/ruin))

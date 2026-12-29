@@ -1,9 +1,11 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { combineReducers, createStore, setGlobalStore } from 'common/redux';
 
 import { backendReducer, backendUpdate } from '../backend';
 import { debugReducer } from '../debug';
 import { Objective } from './Objective';
+
+jest.mock('./Objective.scss', () => ({}));
 
 const difficulties = [
   { level: 1, title: 'I — нормальная', required_completions: 0, enemy_counts: [12, 0, 0, 0], reward: 'Сервисный ящик', bonus_chance: 10 },
@@ -14,13 +16,18 @@ const difficulties = [
 const mission = {
   id: 0,
   name: 'Экстракция Артефакта',
+  station_name: 'Тестовый аванпост',
   mission_type: 'Извлечение артефакта',
+  mission_icon: 'gem',
   difficulty_level: 1,
   signal_type: 'Шипящий сигнал',
+  signal_theme: 'abandoned',
   target_count: 1,
   target_description: 'Доставить артефакт на станцию',
   description: 'Найдите артефакт на аванпосте.',
   spawned_enemy_counts: null,
+  is_active: 0,
+  is_generated: 0,
 };
 
 const setup = (overrides: object = {}) => {
@@ -30,109 +37,139 @@ const setup = (overrides: object = {}) => {
   setGlobalStore(store);
   store.dispatch(backendUpdate({
     config: { interface: 'Objective' },
-    data: {
-      difficulties,
-      possible_objectives: [mission],
-      selected_objective: null,
-      completions: 0,
-      pending_rewards: 0,
-      ...overrides,
-    },
+    data: { difficulties, possible_objectives: [mission], active_objectives: [], completions: 0, pending_rewards: 0, contract_limit: 6, ...overrides },
   }));
-  render(<Objective />);
-  return topic;
+  return { topic, store, ...render(<Objective />) };
 };
 
 const sent = (topic: jest.Mock, action: string) =>
   topic.mock.calls.filter(([message]) => message.type === `act/${action}`).map(([message]) => JSON.parse(message.payload));
+const dossier = () => within(screen.getByLabelText('Досье контракта'));
 
-test('миссия, сложность и сигнал независимы; нулевые значения не оставляют мусор в JSX', () => {
-  setup();
-  expect(screen.getByText('Миссия: Экстракция Артефакта')).toBeTruthy();
-  expect(screen.getByText('Шипящий сигнал')).toBeTruthy();
-  expect(screen.getByText(/12 юнитов — T1: 12, T2: 0, T3: 0, T4: 0/)).toBeTruthy();
-  expect(screen.getByText('Ящиков ожидает доставки: 0')).toBeTruthy();
-  expect(screen.queryByText(/кредитов окупит/)).toBeNull();
+test('цветные вкладки, карточка, иллюстрация и досье заменяют длинный список', () => {
+  const ui = setup();
+  expect(screen.getByRole('navigation', { name: 'Тиры экспедиций' })).toBeTruthy();
+  expect(screen.getByRole('navigation', { name: 'Разделы атласа' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Контракт №0: Экстракция Артефакта' })).toBeTruthy();
+  expect(dossier().getByText('Извлечение артефакта')).toBeTruthy();
+  expect(dossier().getByText('Доставить артефакт на станцию')).toBeTruthy();
+  expect(ui.container.querySelector('.Objective__signal--abandoned')).toBeTruthy();
+  expect(ui.container.querySelectorAll('.Objective__scene--space')).toHaveLength(2);
+  expect(ui.container.querySelectorAll('.Objective__enemy')).toHaveLength(4);
 });
 
-test('открытая сложность меняет состав врага и отправляется вместе с ID миссии', () => {
-  const topic = setup({ completions: 2 });
-  fireEvent.click(screen.getByRole('button', { name: 'II — повышенная' }));
-  expect(screen.getByText(/24 юнитов — T1: 18, T2: 6, T3: 0, T4: 0/)).toBeTruthy();
-  expect(screen.getByText('Инженерный ящик')).toBeTruthy();
-  fireEvent.click(screen.getByText('Принять миссию'));
-  expect(sent(topic, 'assign')).toEqual([{ id: 0, difficulty: 2 }]);
+test('фиксированные тиры фильтруют контракты, а принятие отправляет только ID', () => {
+  const ui = setup({ completions: 2, possible_objectives: [mission, { ...mission, id: 20, difficulty_level: 2 }] });
+  fireEvent.click(screen.getByRole('button', { name: /Столкновение/ }));
+  expect(screen.queryByRole('button', { name: /Контракт №0:/ })).toBeNull();
+  expect(screen.getByRole('button', { name: /Контракт №20:/ })).toBeTruthy();
+  expect(dossier().getByText('Инженерный ящик')).toBeTruthy();
+  fireEvent.click(screen.getByText('Принять контракт'));
+  expect(sent(ui.topic, 'assign')).toEqual([{ id: 20 }]);
+  expect(ui.container.querySelector('.Objective--tier2')).toBeTruthy();
 });
 
-test('закрытая сложность недоступна; активная миссия блокирует принятие других', () => {
-  const topic = setup({ selected_objective: { ...mission, id: 1, difficulty_level: 2 } });
-  const accept = screen.getByText('Принять миссию');
-  expect(accept.closest('.Button')?.className).toMatch(/Button--disabled/);
-  fireEvent.click(accept);
+test('активная миссия не блокирует принятие другого контракта', () => {
+  const ui = setup({ active_objectives: [{ ...mission, id: 1, is_active: 1 }] });
+  fireEvent.click(screen.getByRole('button', { name: /Контракт №0:/ }));
+  fireEvent.click(screen.getByText('Принять контракт'));
+  expect(sent(ui.topic, 'assign')).toEqual([{ id: 0 }]);
+  fireEvent.click(screen.getByRole('button', { name: 'Активные' }));
+  expect(screen.queryByRole('button', { name: /Контракт №0:/ })).toBeNull();
+  expect(screen.getByRole('button', { name: /Контракт №1:/ })).toBeTruthy();
+  expect(dossier().getByText('Маяк на орбитальной карте')).toBeTruthy();
+});
+
+test('отмена адресуется выбранному контракту, а не последнему принятому', () => {
+  const ui = setup({ active_objectives: [{ ...mission, id: 1, is_active: 1 }, { ...mission, id: 2, is_active: 1 }] });
+  fireEvent.click(screen.getByRole('button', { name: /Контракт №2:/ }));
+  fireEvent.click(screen.getByText('Отменить миссию'));
+  fireEvent.click(screen.getByText('Подтвердить отмену контракта'));
+  expect(sent(ui.topic, 'remove')).toEqual([{ id: 2 }]);
+});
+
+test('неподходящее предложение можно отклонить до принятия', () => {
+  const { topic } = setup();
+  fireEvent.click(screen.getByText('Отклонить контракт'));
+  fireEvent.click(screen.getByText('Подтвердить отмену контракта'));
+  expect(sent(topic, 'remove')).toEqual([{ id: 0 }]);
   expect(sent(topic, 'assign')).toEqual([]);
-  expect(screen.getByText('Выполняется: Экстракция Артефакта')).toBeTruthy();
 });
 
-test('нельзя выбрать закрытый уровень; доступный остаётся выбранным', () => {
-  const topic = setup();
-  const locked = screen.getByRole('button', { name: 'IV — экстремальная' });
-  expect(locked.getAttribute('aria-disabled')).toBe('true');
-  fireEvent.click(locked);
-  fireEvent.click(screen.getByText('Принять миссию'));
-  expect(sent(topic, 'assign')).toEqual([{ id: 0, difficulty: 1 }]);
-});
-
-test('без предложений и активной миссии отображается пустое состояние', () => {
-  setup({ possible_objectives: [] });
-  expect(screen.getByText('Новые контракты пока не поступили.')).toBeTruthy();
-  expect(screen.queryByText('Отказаться от миссии')).toBeNull();
+test('закрытый тир показывает прогресс и награду, но не позволяет принять контракт', () => {
+  const { topic } = setup({ possible_objectives: [mission, { ...mission, id: 4, difficulty_level: 4 }] });
+  fireEvent.click(screen.getByRole('button', { name: /Предел/ }));
+  expect(screen.getByText('Допуск ещё не открыт')).toBeTruthy();
+  expect(screen.getByText('Успешных экспедиций: 0 / 9')).toBeTruthy();
+  expect(screen.getByText('Уникальный шаблон')).toBeTruthy();
+  expect(screen.queryByText('Принять контракт')).toBeNull();
+  expect(sent(topic, 'assign')).toEqual([]);
 });
 
 test.each([
-  ['forest', 'Лесной планетоид'],
-  ['desert', 'Пустынный планетоид'],
-  ['snow', 'Снежный планетоид'],
-  ['lavaland', 'Вулканический планетоид'],
-])('планетарный контракт %s показывает биом и планету, сохраняя тип задачи', (biome, label) => {
-  setup({ possible_objectives: [{ ...mission, planet_biome: biome, biome_name: label }] });
-  expect(screen.getByRole('img', { name: label })).toBeTruthy();
-  expect(screen.getByText(label)).toBeTruthy();
-  expect(screen.getByText('Извлечение артефакта')).toBeTruthy();
+  ['forest', 'Лесной планетоид'], ['desert', 'Пустынный планетоид'],
+  ['snow', 'Снежный планетоид'], ['lavaland', 'Вулканический планетоид'],
+])('биом %s имеет цветную сцену и обозначение в досье', (biome, label) => {
+  const ui = setup({ possible_objectives: [{ ...mission, planet_biome: biome, biome_name: label }] });
+  expect(ui.container.querySelectorAll(`.Objective__scene--${biome}`)).toHaveLength(2);
+  expect(dossier().getByText(label)).toBeTruthy();
+  expect(ui.container.querySelectorAll(`svg[aria-label="${label}"]`)).toHaveLength(2);
 });
 
-test('у космического контракта нет планеты; активный контракт сохраняет биом', () => {
-  setup({ selected_objective: { ...mission, id: 1, planet_biome: 'snow', biome_name: 'Снежный планетоид' } });
-  expect(screen.getAllByRole('img')).toHaveLength(1);
-  expect(screen.getByText('Космическая руина')).toBeTruthy();
-  expect(screen.getByText('Снежный планетоид')).toBeTruthy();
+test('при нулевых числовых флагах не рисуется случайный ноль', () => {
+  const ui = setup();
+  expect(ui.container.querySelector('.Objective__missionState')).toBeNull();
+  expect(dossier().getByText('Принять контракт')).toBeTruthy();
+  expect([...ui.container.querySelectorAll('.Objective__dossierBody, .Objective__orders')].flatMap((node) => [...node.childNodes]).filter((node) => node.nodeType === 3 && node.textContent === '0')).toHaveLength(0);
 });
 
-const spiderProfiles = [
-  { min: [12, 2, 0, 0], max: [12, 3, 0, 0], chance: [100, 100, 100, 100] },
-  { min: [18, 8, 1, 0], max: [18, 8, 1, 0], chance: [100, 100, 15, 100] },
-  { min: [0, 24, 2, 0], max: [0, 24, 3, 0], chance: [100, 100, 100, 100] },
-  { min: [0, 36, 3, 1], max: [0, 36, 5, 1], chance: [100, 100, 100, 5] },
-];
-
-test('шипящий сигнал показывает свои диапазоны и шансы боссов вместо общих чисел', () => {
-  setup({ completions: 9, possible_objectives: [{ ...mission, enemy_profiles: spiderProfiles }] });
-  expect(screen.getByText('T1: 12, T2: 2–3, T3: 0, T4: 0')).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'II — повышенная' }));
-  expect(screen.getByText('T1: 18, T2: 8, T3: 1 (шанс 15%), T4: 0')).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'IV — экстремальная' }));
-  expect(screen.getByText('T1: 0, T2: 36, T3: 3–5, T4: 1 (шанс 5%)')).toBeTruthy();
+test('формирующуюся карту нельзя отменить кнопкой во время генерации', () => {
+  const { topic } = setup({ possible_objectives: [], active_objectives: [{ ...mission, is_active: 1, is_generating: 1 }] });
+  expect(screen.getByText('Формирование сектора…')).toBeTruthy();
+  const cancel = screen.getByText('Отменить миссию');
+  expect(cancel.closest('.Button')?.getAttribute('aria-disabled')).toBe('true');
+  fireEvent.click(cancel);
+  expect(sent(topic, 'remove')).toEqual([]);
 });
 
-test('после генерации показывается фактический состав, а не повторный бросок', () => {
-  setup({
-    possible_objectives: [],
-    selected_objective: {
-      ...mission,
-      difficulty_level: 4,
-      enemy_profiles: spiderProfiles,
-      spawned_enemy_counts: [0, 36, 4, 0],
-    },
-  });
-  expect(screen.getByText(/40 юнитов — T1: 0, T2: 36, T3: 4, T4: 0/)).toBeTruthy();
-  expect(screen.queryByText(/шанс 5%/)).toBeNull();
+test('диапазоны и шансы противников показаны отдельно по четырём цветным тирам', () => {
+  setup({ possible_objectives: [{ ...mission, enemy_profiles: [{ min: [12, 2, 0, 0], max: [12, 3, 1, 0], chance: [100, 100, 15, 100] }] }] });
+  const enemies = within(screen.getByLabelText('Состав противника'));
+  expect(enemies.getByText('2–3')).toBeTruthy();
+  expect(enemies.getByText('шанс 15%')).toBeTruthy();
+  expect(enemies.getByText('Точный состав определяется при генерации сектора.')).toBeTruthy();
+});
+
+test('после генерации показывается фактический состав вместо диапазонов', () => {
+  setup({ possible_objectives: [], active_objectives: [{ ...mission, is_active: 1, is_generated: 1, spawned_enemy_counts: [0, 36, 4, 0] }] });
+  const enemies = within(screen.getByLabelText('Состав противника'));
+  expect(enemies.getByText('Подтверждённый состав')).toBeTruthy();
+  expect(enemies.getByText('36')).toBeTruthy();
+  expect(enemies.getByText('4')).toBeTruthy();
+  expect(screen.getByText('Сектор разведан')).toBeTruthy();
+});
+
+test('снабжение показывает бесплатную доставку и очередь', () => {
+  setup({ pending_rewards: 3 });
+  fireEvent.click(screen.getByRole('button', { name: 'Снабжение' }));
+  expect(screen.getByText('Сервисный ящик')).toBeTruthy();
+  expect(screen.getByText('10%')).toBeTruthy();
+  expect(screen.getByText(/Кредиты и очки за контракт не начисляются/)).toBeTruthy();
+});
+
+test('после удаления выбранной миссии досье переключается на оставшуюся без побочных запросов', () => {
+  const ui = setup({ possible_objectives: [mission, { ...mission, id: 2, name: 'Второй контракт' }] });
+  act(() => ui.store.dispatch(backendUpdate({ data: { possible_objectives: [{ ...mission, id: 2, name: 'Второй контракт' }] } })));
+  ui.rerender(<Objective />);
+  expect(dossier().getByText('Второй контракт')).toBeTruthy();
+  expect(sent(ui.topic, 'assign')).toEqual([]);
+  expect(sent(ui.topic, 'remove')).toEqual([]);
+});
+
+test('пустые каталог и вкладка активных миссий имеют отдельные состояния', () => {
+  setup({ possible_objectives: [] });
+  expect(screen.getByText('Ожидаем новые контракты')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Активные' }));
+  expect(screen.getByText('Нет активных миссий этого тира')).toBeTruthy();
+  expect(screen.queryByText('Отменить миссию')).toBeNull();
 });

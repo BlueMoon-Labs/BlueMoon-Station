@@ -19,6 +19,10 @@
 
 	jungle_type = /turf/open/floor/plating/asteroid/basalt/lava_land_surface
 	jungle_decoration = list(/obj/structure/flora/ash/tall_shroom = 2, /obj/structure/flora/ash/cacti = 1, /obj/structure/flora/rock/pile = 2)
+	// Повышенный уровень лавы и крупный масштаб шума создают обширные озёра.
+	terrain_noise_scale = 85
+	river_height = 0.45
+	beach_height = 0.5
 
 /area/planet/lavaland
 	icon_state = "Unknown Planet"

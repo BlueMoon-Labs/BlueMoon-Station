@@ -429,7 +429,8 @@
 
 /datum/unit_test/economy_ui_treasury/orbital
 	abstract_type = /datum/unit_test/economy_ui_treasury/orbital
-	var/datum/orbital_objective/saved_objective
+	var/list/saved_objectives
+	var/list/saved_seeded_tiers
 	var/saved_cargo_points
 	var/saved_completions
 	var/list/saved_rewards
@@ -438,12 +439,14 @@
 
 /datum/unit_test/economy_ui_treasury/orbital/New()
 	. = ..()
-	saved_objective = SSorbits.current_objective
+	saved_objectives = SSorbits.active_objectives
+	saved_seeded_tiers = SSorbits.seeded_objective_tiers
 	saved_cargo_points = GLOB.cargo_objective_points
 	saved_completions = SSorbits.expedition_completions
 	saved_rewards = SSorbits.pending_expedition_rewards
 	saved_offers = SSorbits.possible_objectives
-	SSorbits.current_objective = null
+	SSorbits.active_objectives = list()
+	SSorbits.seeded_objective_tiers = list()
 	SSorbits.expedition_completions = 0
 	SSorbits.pending_expedition_rewards = list()
 	SSorbits.possible_objectives = list()
@@ -452,10 +455,11 @@
 		difficulty.bonus_chance = 0
 
 /datum/unit_test/economy_ui_treasury/orbital/Destroy()
-	QDEL_NULL(SSorbits.current_objective)
+	QDEL_LIST(SSorbits.active_objectives)
 	QDEL_LIST(SSorbits.possible_objectives)
 	QDEL_LIST(SSorbits.pending_expedition_rewards)
-	SSorbits.current_objective = saved_objective
+	SSorbits.active_objectives = saved_objectives
+	SSorbits.seeded_objective_tiers = saved_seeded_tiers
 	GLOB.cargo_objective_points = saved_cargo_points
 	SSorbits.expedition_completions = saved_completions
 	SSorbits.pending_expedition_rewards = saved_rewards
@@ -481,7 +485,7 @@
 	for(var/number in 1 to 4)
 		var/datum/orbital_objective/objective = new
 		objective.difficulty_level = number
-		SSorbits.current_objective = objective
+		SSorbits.active_objectives += objective
 		objective.complete_objective()
 		TEST_ASSERT_EQUAL(length(SSorbits.pending_expedition_rewards), number, "Одна основная награда за победу")
 	TEST_ASSERT_EQUAL(cargo.account_balance, cargo_before, "Карго не получает деньги за миссии")
@@ -499,24 +503,80 @@
 	SSorbits.possible_objectives += objective
 	for(var/invalid_level in list(0, 1.5, 5, "4"))
 		SSorbits.assign_objective(computer, objective, invalid_level)
-		TEST_ASSERT_NULL(SSorbits.current_objective, "Неверный уровень отвергнут")
+		TEST_ASSERT_EQUAL(length(SSorbits.active_objectives), 0, "Неверный уровень отвергнут")
 	for(var/datum/expedition_difficulty/difficulty as anything in SSorbits.expedition_difficulties)
+		objective.difficulty_level = difficulty.level
 		if(difficulty.required_completions)
 			SSorbits.expedition_completions = difficulty.required_completions - 1
 			SSorbits.assign_objective(computer, objective, difficulty.level)
-			TEST_ASSERT_NULL(SSorbits.current_objective, "Недостаточно побед для сложности [difficulty.level]")
+			TEST_ASSERT_EQUAL(length(SSorbits.active_objectives), 0, "Недостаточно побед для сложности [difficulty.level]")
 		SSorbits.expedition_completions = difficulty.required_completions
+		SSorbits.assign_objective(computer, objective, difficulty.level == 1 ? 2 : 1)
+		TEST_ASSERT(!(objective in SSorbits.active_objectives), "Подменой параметра нельзя изменить фиксированный тир")
 		SSorbits.assign_objective(computer, objective, difficulty.level)
-		TEST_ASSERT_EQUAL(SSorbits.current_objective, objective, "Сложность [difficulty.level] открыта на пороге")
+		TEST_ASSERT(objective in SSorbits.active_objectives, "Сложность [difficulty.level] открыта на пороге")
 		TEST_ASSERT_EQUAL(objective.difficulty_level, difficulty.level, "Выбранная сложность сохранена внутри миссии")
 		QDEL_NULL(objective.linked_beacon)
-		SSorbits.current_objective = null
+		SSorbits.active_objectives -= objective
 		SSorbits.possible_objectives += objective
 	SSorbits.possible_objectives -= objective
-	SSorbits.current_objective = objective
+	SSorbits.active_objectives += objective
 	objective.remove_objective()
 	TEST_ASSERT_EQUAL(SSorbits.expedition_completions, 9, "Отмена не добавляет победу")
 	TEST_ASSERT_EQUAL(length(SSorbits.pending_expedition_rewards), 0, "За отмену нет награды")
+
+// Большой каталог и несколько принятых контрактов не должны генерировать карты заранее.
+/datum/unit_test/economy_ui_treasury/orbital/parallel_catalog/Run()
+	var/max_z_before = world.maxz
+	var/dynamic_levels_before = SSzclear.dynamic_levels_created
+	SSorbits.refresh_objectives(TRUE)
+	TEST_ASSERT_EQUAL(length(SSorbits.possible_objectives), 3, "Начальный открытый тир получает три предложения")
+	var/list/initial_types = list()
+	for(var/datum/orbital_objective/objective as anything in SSorbits.possible_objectives)
+		TEST_ASSERT_EQUAL(objective.difficulty_level, 1, "Закрытые тиры не выдаются")
+		initial_types |= objective.type
+	TEST_ASSERT_EQUAL(length(initial_types), 3, "Первые три задачи различаются")
+	SSorbits.refresh_objectives(TRUE)
+	TEST_ASSERT_EQUAL(length(SSorbits.possible_objectives), 3, "Повторная проверка не дублирует начальные контракты")
+	SSorbits.expedition_completions = 9
+	SSorbits.refresh_objectives(TRUE)
+	TEST_ASSERT_EQUAL(length(SSorbits.possible_objectives), 12, "Четыре открытых тира имеют по три предложения")
+	var/obj/machinery/computer/objective/computer = allocate(/obj/machinery/computer/objective)
+	var/datum/orbital_objective/first_objective
+	var/datum/orbital_objective/second_objective
+	for(var/datum/orbital_objective/objective as anything in SSorbits.possible_objectives.Copy())
+		if(objective.difficulty_level != 1 || istype(objective, /datum/orbital_objective/nuclear_bomb))
+			continue
+		SSorbits.assign_objective(computer, objective)
+		if(!first_objective)
+			first_objective = objective
+		else
+			second_objective = objective
+	TEST_ASSERT_EQUAL(length(SSorbits.active_objectives), 2, "Несколько контрактов можно принять одновременно")
+	for(var/datum/orbital_objective/objective as anything in SSorbits.active_objectives)
+		TEST_ASSERT_NOTNULL(objective.linked_beacon, "Принятому контракту назначен маяк")
+		TEST_ASSERT(!LAZYLEN(objective.linked_beacon.linked_z_level), "Маяку не выделяется Z-уровень до подлёта")
+		TEST_ASSERT_NULL(objective.objective_z_level, "Карта не генерируется при выборе контракта")
+	for(var/iteration in 1 to 10)
+		SSorbits.refresh_objectives()
+	for(var/datum/expedition_difficulty/difficulty as anything in SSorbits.expedition_difficulties)
+		TEST_ASSERT_EQUAL(SSorbits.count_objectives_for_tier(difficulty.level), 6, "Лимит шесть учитывает предложения и активные миссии")
+	TEST_ASSERT_EQUAL(world.maxz, max_z_before, "Каталог не создаёт дополнительные Z-уровни")
+	TEST_ASSERT_EQUAL(SSzclear.dynamic_levels_created, dynamic_levels_before, "Выбор контрактов не расходует динамический пул")
+	first_objective.objective_z_level = run_loc_floor_bottom_left.z
+	second_objective.objective_z_level = run_loc_floor_bottom_left.z + 1
+	TEST_ASSERT_EQUAL(SSorbits.find_objective_for_z(first_objective.objective_z_level), first_objective, "Первый сектор находит собственную миссию")
+	TEST_ASSERT_EQUAL(SSorbits.find_objective_for_z(second_objective.objective_z_level), second_objective, "Соседняя миссия не перехватывает первый сектор")
+	first_objective.objective_z_level = 0
+	second_objective.objective_z_level = 0
+	first_objective.remove_objective()
+	TEST_ASSERT(second_objective in SSorbits.active_objectives, "Отмена одной миссии не отменяет соседнюю")
+	TEST_ASSERT_EQUAL(SSorbits.count_objectives_for_tier(1), 5, "Отменённый контракт освобождает ровно один слот")
+	var/datum/orbital_objective/offer = SSorbits.possible_objectives[1]
+	var/offers_before = length(SSorbits.possible_objectives)
+	offer.remove_objective()
+	TEST_ASSERT_EQUAL(length(SSorbits.possible_objectives), offers_before - 1, "Непринятое предложение тоже можно отклонить")
+	TEST_ASSERT_EQUAL(length(SSorbits.pending_expedition_rewards), 0, "За отмены награды не выдаются")
 
 // Ни действующие, ни пустые счета не получают эмиссию; повторное завершение безопасно.
 /datum/unit_test/economy_ui_treasury/orbital/needs_owner/Run()
@@ -533,14 +593,14 @@
 		qdel(notice)
 	var/crew_before = crew.account_balance
 	var/datum/orbital_objective/objective = new
-	SSorbits.current_objective = objective
+	SSorbits.active_objectives += objective
 	objective.complete_objective()
 	TEST_ASSERT_EQUAL(empty.account_balance, 0, "Пустой счёт без эмиссии")
 	TEST_ASSERT_EQUAL(crew.account_balance, crew_before, "Действующий счёт тоже без эмиссии")
 	var/datum/orbital_objective/next_objective = new
-	SSorbits.current_objective = next_objective
+	SSorbits.active_objectives += next_objective
 	objective.complete_objective()
-	TEST_ASSERT_EQUAL(SSorbits.current_objective, next_objective, "Старая цель не удаляет новый контракт")
+	TEST_ASSERT(next_objective in SSorbits.active_objectives, "Старая цель не удаляет новый контракт")
 	TEST_ASSERT_EQUAL(length(SSorbits.pending_expedition_rewards), 1, "Повтор не дублирует награду")
 
 // Налог не порождается; награда четвёртой сложности — отдельный ящик вне каталогов.
@@ -553,7 +613,7 @@
 	var/list/history = crew.transaction_history.Copy()
 	var/datum/orbital_objective/objective = new
 	objective.difficulty_level = 4
-	SSorbits.current_objective = objective
+	SSorbits.active_objectives += objective
 	objective.complete_objective()
 	TEST_ASSERT_EQUAL(cargo.account_balance, cargo_before, "Бесплатная награда не меняет бюджет")
 	TEST_ASSERT_EQUAL(length(crew.transaction_history - history), 0, "Выплаты и налога нет")

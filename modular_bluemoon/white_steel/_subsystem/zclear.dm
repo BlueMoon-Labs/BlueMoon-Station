@@ -98,12 +98,11 @@ SUBSYSTEM_DEF(zclear)
 		if(bomb.timing)
 			active_levels["[bomb.z]"] = TRUE
 			living_levels["[bomb.z]"] = TRUE	//Dont perform mob saving actions on mobs about to be blown to smitherines.
-	//The z-level of the active mission must survive until the mission is completed. Otherwise the
-	//ruin is wiped while the crew is in supercruise and they return to a half-deleted level.
-	var/datum/orbital_objective/active_objective = SSorbits.current_objective
-	if(active_objective?.objective_z_level)
-		active_levels["[active_objective.objective_z_level]"] = TRUE
-		living_levels["[active_objective.objective_z_level]"] = TRUE
+	// Каждый действующий контракт сохраняет свой сектор, даже пока экипаж на другой миссии.
+	for(var/datum/orbital_objective/active_objective as anything in SSorbits.active_objectives)
+		if(active_objective.objective_z_level)
+			active_levels["[active_objective.objective_z_level]"] = TRUE
+			living_levels["[active_objective.objective_z_level]"] = TRUE
 	//Block z-clear from these levels.
 	for(var/atom/A as() in GLOB.zclear_blockers)
 		if(!A)
@@ -177,9 +176,8 @@ SUBSYSTEM_DEF(zclear)
 	for(var/atom/A as() in GLOB.zclear_blockers)
 		if(A && A.z == z_level)
 			return TRUE
-	//The active mission's z-level must survive until the mission is completed.
-	var/datum/orbital_objective/active_objective = SSorbits.current_objective
-	if(active_objective?.objective_z_level == z_level)
+	// Уровни всех активных контрактов защищены от зачистки.
+	if(SSorbits.find_objective_for_z(z_level))
 		return TRUE
 	//Any living player mob still on the level (same criteria as check_for_empty_levels, so SSD
 	//crew are still counted even after they lose their client).
@@ -322,8 +320,8 @@ SUBSYSTEM_DEF(zclear)
 		return
 
 	//Экспедиция улетела, не закрыв задание: останки авангарда отправляем домой до зачистки.
-	var/datum/orbital_objective/objective = SSorbits.current_objective
-	if(objective?.objective_z_level == z_level)
+	var/datum/orbital_objective/objective = SSorbits.find_objective_for_z(z_level)
+	if(objective)
 		objective.fulton_dead_expeditors_home(TRUE)
 
 	SSair.pause_z(z_level)
@@ -418,6 +416,7 @@ SUBSYSTEM_DEF(zclear)
 			var/datum/space_level/wiped_level = SSmapping.z_list[cleardata.zvalue]
 			if(wiped_level)
 				QDEL_NULL(wiped_level.orbital_body)
+				wiped_level.exoplanet_biome = null
 			if(cleardata.completion_callback)
 				cleardata.completion_callback.Invoke(cleardata.zvalue)
 			if(cleardata.tracking)

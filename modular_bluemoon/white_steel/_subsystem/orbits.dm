@@ -1,4 +1,6 @@
 #define PLANETARY_CONTRACT_CHANCE 50
+#define INITIAL_CONTRACTS_PER_TIER 3
+#define MAX_CONTRACTS_PER_TIER 6
 
 //WHITE-STEEL PORT: subsystem/orbits
 //BLUEMOON ADAPTATION: verb localization kept; send_update exists in bluemoon tgui.
@@ -22,7 +24,10 @@ PROCESSING_SUBSYSTEM_DEF(orbits)
 
 	var/list/datum/orbital_objective/possible_objectives = list()
 
-	var/datum/orbital_objective/current_objective
+	var/list/datum/orbital_objective/active_objectives = list()
+	// Начальный набор выдаётся один раз при открытии тира, отмена ждёт обычного пополнения.
+	var/list/seeded_objective_tiers = list()
+	var/max_contracts_per_tier = MAX_CONTRACTS_PER_TIER
 
 
 	var/list/datum/ruin_event/ruin_events = list()
@@ -106,6 +111,8 @@ PROCESSING_SUBSYSTEM_DEF(orbits)
 		new /datum/orbital_object/z_linked/beacon/ruin/asteroid()
 	//Create some derelict station
 	//new /datum/orbital_object/z_linked/habitable()
+	refresh_objectives(TRUE)
+	next_objective_time = world.time + rand(30 SECONDS, 5 MINUTES)
 
 /datum/controller/subsystem/processing/orbits/fire(resumed)
 	if(resumed)
@@ -116,18 +123,17 @@ PROCESSING_SUBSYSTEM_DEF(orbits)
 		for(var/datum/tgui/tgui as() in open_orbital_maps)
 			tgui?.send_update()
 	//Check creating objectives / missions.
-	if(next_objective_time < world.time && length(possible_objectives) < 6)
-		create_objective()
+	if(orbits_setup && next_objective_time < world.time)
+		refresh_objectives()
 		next_objective_time = world.time + rand(30 SECONDS, 5 MINUTES)
-	//Check objective
-	if(current_objective)
-		if(current_objective.check_failed())
-			QDEL_NULL(current_objective)
-			update_objective_computers()
-		else if(!QDELETED(current_objective))
-			//WHITE-STEEL PORT: авто-возврат экспедиционного шаттла с миссии, если вся команда
-			//на руине мертва (обобщено на все типы заданий).
-			current_objective.handle_mission_shuttle()
+	// Проверка может завершить или удалить именно этот контракт, не затрагивая остальные.
+	for(var/datum/orbital_objective/objective as anything in active_objectives.Copy())
+		if(QDELETED(objective))
+			continue
+		if(objective.check_failed())
+			objective.remove_objective()
+		else if(!QDELETED(objective))
+			objective.handle_mission_shuttle()
 	//Process events
 	for(var/datum/ruin_event/ruin_event as() in ruin_events)
 		if(!ruin_event.update())
@@ -162,7 +168,36 @@ PROCESSING_SUBSYSTEM_DEF(orbits)
 	SIGNAL_HANDLER
 	open_orbital_maps -= ui
 
-/datum/controller/subsystem/processing/orbits/proc/create_objective()
+/datum/controller/subsystem/processing/orbits/proc/count_objectives_for_tier(difficulty_level)
+	var/count = 0
+	for(var/datum/orbital_objective/objective as anything in possible_objectives + active_objectives)
+		if(objective.difficulty_level == difficulty_level)
+			count++
+	return count
+
+/datum/controller/subsystem/processing/orbits/proc/refresh_objectives(seed_only = FALSE)
+	var/changed = FALSE
+	for(var/datum/expedition_difficulty/difficulty as anything in expedition_difficulties)
+		if(expedition_completions < difficulty.required_completions)
+			continue
+		var/tier_key = "[difficulty.level]"
+		var/count = count_objectives_for_tier(difficulty.level)
+		var/target_count = seeded_objective_tiers[tier_key] ? min(count + !seed_only, max_contracts_per_tier) : INITIAL_CONTRACTS_PER_TIER
+		while(count < target_count)
+			if(!create_objective(difficulty.level))
+				break
+			count++
+			changed = TRUE
+		seeded_objective_tiers[tier_key] = TRUE
+	if(changed)
+		update_objective_computers()
+
+/datum/controller/subsystem/processing/orbits/proc/create_objective(difficulty_level = 1)
+	if(!isnum(difficulty_level) || difficulty_level != round(difficulty_level) || difficulty_level < 1 || difficulty_level > length(expedition_difficulties))
+		return
+	var/datum/expedition_difficulty/difficulty = expedition_difficulties[difficulty_level]
+	if(expedition_completions < difficulty.required_completions || count_objectives_for_tier(difficulty_level) >= max_contracts_per_tier)
+		return
 	var/static/list/valid_objectives = list(
 		/datum/orbital_objective/recover_blackbox = 3,
 		/datum/orbital_objective/nuclear_bomb = 1,
@@ -172,34 +207,52 @@ PROCESSING_SUBSYSTEM_DEF(orbits)
 		// /datum/orbital_objective/headhunt = 1
 	)
 
-	var/chosen = pickweight(valid_objectives)
+	// Сначала предлагаем разные задачи, а не три одинаковых чёрных ящика.
+	var/list/unrepresented_types = valid_objectives.Copy()
+	for(var/datum/orbital_objective/existing as anything in possible_objectives + active_objectives)
+		if(existing.difficulty_level == difficulty_level)
+			unrepresented_types -= existing.type
+	var/chosen = pickweight(length(unrepresented_types) ? unrepresented_types : valid_objectives)
 	if(!chosen)
 		return
 	var/datum/orbital_objective/objective = new chosen()
+	objective.difficulty_level = difficulty_level
 	objective.planned_generator = pick_generator_settings()
 	if(prob(PLANETARY_CONTRACT_CHANCE))
 		objective.planned_biome = pick_exoplanet_biome()
 	possible_objectives += objective
-	update_objective_computers()
+	return objective
 
-/datum/controller/subsystem/processing/orbits/proc/assign_objective(objective_computer, datum/orbital_objective/objective, difficulty_level = 1)
+/datum/controller/subsystem/processing/orbits/proc/assign_objective(objective_computer, datum/orbital_objective/objective, difficulty_level)
 	if(QDELETED(objective) || !possible_objectives.Find(objective))
 		return "Задание недоступно."
-	if(current_objective)
-		return "Задание уже выбрано и должно быть выполнено."
+	if(isnull(difficulty_level))
+		difficulty_level = objective.difficulty_level
 	if(!isnum(difficulty_level) || difficulty_level != round(difficulty_level) || difficulty_level < 1 || difficulty_level > length(expedition_difficulties))
 		return "Неизвестная сложность задания."
+	if(difficulty_level != objective.difficulty_level)
+		return "Тир контракта нельзя изменить."
 	var/datum/expedition_difficulty/difficulty = expedition_difficulties[difficulty_level]
 	if(expedition_completions < difficulty.required_completions)
 		return "Эта сложность ещё не открыта. Требуется успешных экспедиций: [difficulty.required_completions]."
-	objective.difficulty_level = difficulty_level
-	current_objective = objective
+	active_objectives += objective
 	possible_objectives.Remove(objective)
 	objective.snapshot_expedition_crew()
 	objective.on_assign(objective_computer)
+	if(QDELETED(objective) || !(objective in active_objectives))
+		return "Контракт отменён."
 	objective.generate_attached_beacon()
 	update_objective_computers()
 	return "Задание выбрано, успехов."
+
+// Миссию определяет сектор, а не последнее нажатие кнопки на общей консоли.
+/datum/controller/subsystem/processing/orbits/proc/find_objective_for_z(z_level)
+	if(!z_level)
+		return null
+	for(var/datum/orbital_objective/objective as anything in active_objectives)
+		if(!QDELETED(objective) && objective.objective_z_level == z_level)
+			return objective
+	return null
 
 /datum/controller/subsystem/processing/orbits/proc/record_expedition_success(datum/orbital_objective/objective)
 	var/datum/expedition_difficulty/difficulty = expedition_difficulties[objective.difficulty_level]
@@ -207,6 +260,7 @@ PROCESSING_SUBSYSTEM_DEF(orbits)
 	if(prob(difficulty.bonus_chance))
 		pending_expedition_rewards += new /datum/expedition_reward(objective, TRUE)
 	expedition_completions++
+	refresh_objectives(TRUE)
 	priority_announce("Экспедиция «[objective.name]» (сложность [difficulty.title]) успешно завершена. Награда поставлена в очередь бесплатной доставки ближайшим шаттлом снабжения. Успешных экспедиций за смену: [expedition_completions].", "Координационный центр экспедиций")
 
 /datum/controller/subsystem/processing/orbits/proc/update_objective_computers()
@@ -264,3 +318,5 @@ PROCESSING_SUBSYSTEM_DEF(orbits)
 	return data
 
 #undef PLANETARY_CONTRACT_CHANCE
+#undef INITIAL_CONTRACTS_PER_TIER
+#undef MAX_CONTRACTS_PER_TIER
