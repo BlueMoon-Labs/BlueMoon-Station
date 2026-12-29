@@ -56,7 +56,7 @@
 	if(!GLOB.servants_active)
 		to_chat(user, "<span class='warning'>Сначала Ковчег должен быть активен!</span>")
 		return
-	if(alert(user, "Стать Епископом, используя возможности админа?", "Становление Епископом", "Да", "Нет") != "Да")
+	if(tgui_alert(user, "Стать Епископом, используя возможности админа?", "Становление Епископом", list("Да", "Нет")) != "Да")
 		return
 	message_admins("<span class='danger'>Admin [key_name_admin(user)] directly became the Eminence of the cult!</span>")
 	log_admin("Admin [key_name(user)] made themselves the Eminence.")
@@ -67,11 +67,11 @@
 		M.playsound_local(M, 'sound/machines/clockcult/eminence_selected.ogg', 50, FALSE)
 
 /obj/structure/destructible/clockwork/eminence_spire/proc/nomination(mob/living/nominee) //A user is nominating themselves or ghosts to become Eminence
-	var/nomination_choice = alert(nominee, "Кого бы вы хотели выдвинуть?", "Выдвижение на Епископа", "Выдвинуть себя на место Епископа", "Выдвинуть призрака на место Епископа", "Отмена")
+	var/nomination_choice = tgui_alert(nominee, "Кого бы вы хотели выдвинуть?", "Выдвижение на Епископа", list("Выдвинуть себя на место Епископа", "Выдвинуть призрака на место Епископа", "Отмена"))
 	if(!is_servant_of_ratvar(nominee) || !nominee.canUseTopic(src) || eminence_nominee)
 		return
 	switch(nomination_choice)
-		if("Отмена")
+		if(null, "Отмена")
 			return
 		if("Выдвинуть себя на место Епископа")
 			eminence_nominee = nominee
@@ -84,7 +84,7 @@
 	selection_timer = addtimer(CALLBACK(src, PROC_REF(kingmaker)), 300, TIMER_STOPPABLE)
 
 /obj/structure/destructible/clockwork/eminence_spire/proc/objection(mob/living/wright)
-	if(alert(wright, "Возражаете против выбора [eminence_nominee] в качестве Епископа?", "Возражение!", "Возражаю", "Отмена") == "Отмена" || !is_servant_of_ratvar(wright) || !wright.canUseTopic(src) || !eminence_nominee)
+	if(tgui_alert(wright, "Возражаете против выбора [eminence_nominee] в качестве Епископа?", "Возражение!", list("Возражаю", "Отмена")) != "Возражаю" || !is_servant_of_ratvar(wright) || !wright.canUseTopic(src) || !eminence_nominee)
 		return
 	hierophant_message("<span class='brass'><b>[wright] возражает против выдвижения кандидатуры [eminence_nominee]!</b> Шпиль Епископа был сброшен.</span>")
 	for(var/mob/M in servants_and_ghosts())
@@ -93,7 +93,7 @@
 	deltimer(selection_timer)
 
 /obj/structure/destructible/clockwork/eminence_spire/proc/cancelation(mob/living/cold_feet)
-	if(alert(cold_feet, "Отменить свою номинацию?", "Отмена номинации", "Отозвать кандидатуру", "Отмена") == "Отмена" || !is_servant_of_ratvar(cold_feet) || !cold_feet.canUseTopic(src) || !eminence_nominee)
+	if(tgui_alert(cold_feet, "Отменить свою номинацию?", "Отмена номинации", list("Отозвать кандидатуру", "Отмена")) != "Отозвать кандидатуру" || !is_servant_of_ratvar(cold_feet) || !cold_feet.canUseTopic(src) || !eminence_nominee)
 		return
 	hierophant_message("<span class='brass'><b>[eminence_nominee] отозвал свою кандидатуру!</b> Шпиль Епископа был сброшен.</span>")
 	for(var/mob/M in servants_and_ghosts())

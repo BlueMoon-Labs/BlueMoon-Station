@@ -284,7 +284,7 @@
 		signer.put_in_hands(new contract_type(signer.loc, signer.mind, user.mind))
 
 /obj/effect/proc_holder/spell/targeted/summon_contract/training/proc/choose_contract(mob/user)
-	return input(user, "What type of contract?") as null|anything in contract_types
+	return tgui_input_list(user, "Выберите тип контракта.", "Контракт", contract_types)
 
 /obj/effect/proc_holder/spell/targeted/sintouch/training/cast(list/targets, mob/living/user = usr)
 	for(var/mob/living/carbon/human/sinner in targets)

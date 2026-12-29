@@ -14,19 +14,19 @@
 	to_chat(c, "<span class='notice'>***********************************************************</span>")
 
 /datum/buildmode_mode/boom/change_settings(client/c)
-	devastation = input(c, "Range of total devastation. -1 to none", text("Input")) as num|null
+	devastation = tgui_input_number(c, "Радиус полного разрушения. −1 — отключить.", "Ввод")
 	if(devastation == null)
 		devastation = -1
-	heavy = input(c, "Range of heavy impact. -1 to none", text("Input")) as num|null
+	heavy = tgui_input_number(c, "Радиус тяжёлых повреждений. −1 — отключить.", "Ввод")
 	if(heavy == null)
 		heavy = -1
-	light = input(c, "Range of light impact. -1 to none", text("Input")) as num|null
+	light = tgui_input_number(c, "Радиус лёгких повреждений. −1 — отключить.", "Ввод")
 	if(light == null)
 		light = -1
-	flash = input(c, "Range of flash. -1 to none", text("Input")) as num|null
+	flash = tgui_input_number(c, "Радиус вспышки. −1 — отключить.", "Ввод")
 	if(flash == null)
 		flash = -1
-	flames = input(c, "Range of flames. -1 to none", text("Input")) as num|null
+	flames = tgui_input_number(c, "Радиус пламени. −1 — отключить.", "Ввод")
 	if(flames == null)
 		flames = -1
 

@@ -259,7 +259,7 @@ GLOBAL_DATUM_INIT(hk51_scatter, /datum/hk51_part_scatter, new)
 		spawners += GLOB.mob_spawners[role]
 	for(var/obj/item/drone_shell/shell in GLOB.poi_list)
 		spawners += shell
-	for(var/obj/machinery/droneDispenser/dispenser in GLOB.machines)
+	for(var/obj/machinery/droneDispenser/dispenser in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/droneDispenser))
 		spawners += dispenser
 	var/list/turfs = list()
 	for(var/atom/spawner as anything in spawners)

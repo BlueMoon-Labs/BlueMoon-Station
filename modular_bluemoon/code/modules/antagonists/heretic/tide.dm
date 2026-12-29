@@ -479,7 +479,7 @@ GLOBAL_LIST_INIT(heretic_tide_event_sounds, list(
 
 /datum/eldritch_knowledge/base_tide/proc/spring_candidates()
 	. = list()
-	for(var/obj/machinery/machine as anything in GLOB.machines)
+	for(var/obj/machinery/machine as anything in SSmachines.get_all_machines())
 		if(is_type_in_typecache(machine, water_sources) && spring_site(machine))
 			. += machine
 	for(var/obj/structure/fixture in world)

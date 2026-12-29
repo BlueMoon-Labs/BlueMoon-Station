@@ -60,7 +60,7 @@
 
 /obj/structure/destructible/clockwork/massive/celestial_gateway/on_attack_hand(mob/user, act_intent, unarmed_attack_flags)
 	if(!active  && is_servant_of_ratvar(user) && user.canUseTopic(src, !issilicon(user), NO_DEXTERY))
-		if(alert(user, "Вы уверены, что хотите активировать ковчег? После активации пути назад не будет.", "Включение ковчега", "Активировать!", "Отмена") == "Активировать!")
+		if(tgui_alert(user, "Вы уверены, что хотите активировать ковчег? После активации пути назад не будет.", "Включение ковчега", list("Активировать!", "Отмена")) == "Активировать!")
 			if(active)
 				return
 			log_game("[key_name(user)] has activated an Ark of the Clockwork Justicar at [COORD(src)].")
@@ -351,9 +351,9 @@
 	if(GLOB.servants_active)
 		to_chat(user, "<span class='danger'>Ковчег уже ведет обратный отсчет.</span>")
 		return ..()
-	if(alert(user, "Активировать обратный отсчет времени Ковчега?", name, "Да", "Нет") == "Да")
-		if(alert(user, "ТОЧНО активировать обратный отсчет времени Ковчега?", name, "Да", "Нет") == "Да")
-			if(alert(user, "Вы ТОЧНО УВЕРЕНЫ? Это необратимо", name, "Да - Активировать Ковчег", "Нет") == "Да - Активировать Ковчег")
+	if(tgui_alert(user, "Активировать обратный отсчет времени Ковчега?", name, list("Да", "Нет")) == "Да")
+		if(tgui_alert(user, "ТОЧНО активировать обратный отсчет времени Ковчега?", name, list("Да", "Нет")) == "Да")
+			if(tgui_alert(user, "Вы ТОЧНО УВЕРЕНЫ? Это необратимо", name, list("Да - Активировать Ковчег", "Нет")) == "Да - Активировать Ковчег")
 				message_admins("<span class='danger'>Admin [key_name_admin(user)] started the Ark's countdown!</span>")
 				log_admin("Admin [key_name(user)] started the Ark's countdown on a non-clockcult mode!")
 				to_chat(user, "<span class='userdanger'>Игровой режим теперь рассматривается как культ часового механизма, и обратный отсчет времени для Ковчега начинается с 5 \

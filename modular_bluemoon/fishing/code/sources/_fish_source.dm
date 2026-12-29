@@ -33,6 +33,7 @@ GLOBAL_LIST_INIT(specific_fish_icons, generate_specific_fish_icons())
 	return_list[/obj/item/fish/swordfish] = FISH_ICON_WEAPON
 	return_list[/obj/item/fish/zipzap] = FISH_ICON_ELECTRIC
 	return_list[/obj/item/fishing_rod] = FISH_ICON_COIN
+	return_list[/obj/item/forge_component/broken_harpoon_tip] = FISH_ICON_WEAPON
 	return_list[/obj/item/stack/sheet/bone] = FISH_ICON_BONE
 	return_list[/obj/item/stack/sheet/mineral] = FISH_ICON_GEM
 	return_list[/obj/item/stack/ore] = FISH_ICON_GEM

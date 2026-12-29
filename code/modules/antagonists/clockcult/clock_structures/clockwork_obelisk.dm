@@ -58,7 +58,7 @@
 	if(!is_servant_of_ratvar(user) || !can_access_clockwork_power(src, hierophant_cost) || !anchored)
 		to_chat(user, "<span class='warning'>Вы кладете руку на [src], но он не реагирует.</span>")
 		return
-	var/choice = alert(user,"Вы кладете руку на [src]...",,"Трансляция Иерофанта","Пространственный разлом","Отмена") //Will create a stable gateway instead if between two obelisks one of which is onstation and the other on reebe
+	var/choice = tgui_alert(user, "Вы кладете руку на [src]...", null, list("Трансляция Иерофанта", "Пространственный разлом", "Отмена")) //Will create a stable gateway instead if between two obelisks one of which is onstation and the other on reebe
 	switch(choice)
 		if("Трансляция Иерофанта")
 			if(active)

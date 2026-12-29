@@ -16,7 +16,7 @@
 	item_state = "penguin"
 
 /obj/item/toy/plush/bm/snow_leopard
-	name = "Плюшевый ирбис"
+	name = "Irbis"
 	desc = "Мягкий снежный барс с пятнистой шёрсткой, огромными тёмными глазками и пушистым хвостом. Поднятая лапка с чёрными подушечками словно просит об объятиях."
 	icon_state = "snow_leopard"
 	item_state = "snow_leopard"
@@ -217,6 +217,24 @@
 		'modular_bluemoon/sound/plush/tiamat_mrrp2.ogg' = 1,
 		'modular_bluemoon/sound/plush/tiamat_meow1.ogg' = 1
 	)
+
+/obj/item/toy/plush/bm/echoes
+	name = "Echoes Plushie"
+	desc = "A cute little kitty that makes a metallic crackling sound when squeezed. In its eyes, you can clearly see an insolence that is impossible to measure. A metal character, a fluffy creature with a soul."
+	icon_state = "echoes_sleepy"
+	item_state = "echoes_sleepy"
+	squeak_override = list('modular_bluemoon/sound/emotes/meow8.ogg' = 1)
+	always_reskinnable = TRUE
+	unique_reskin = list(
+		"Сонная мордочка" = list(RESKIN_ICON_STATE = "echoes_sleepy", RESKIN_ITEM_STATE = "echoes_sleepy"),
+		"Дерзкая мордочка" = list(RESKIN_ICON_STATE = "echoes_bold", RESKIN_ITEM_STATE = "echoes_bold"),
+	)
+
+/obj/item/toy/plush/bm/echoes/reskin_obj(mob/user)
+	. = ..()
+	if(ismob(loc))
+		var/mob/holder = loc
+		holder.update_inv_hands()
 
 /obj/item/toy/plush/bm/plushy_savannah
 	name = "Plushy Savannah"

@@ -17,7 +17,7 @@
 	if(isolated_from_station(user))
 		to_chat(user, span_warning("Телефон не ловит сеть станции: отсюда рынок не обрушить."))
 		return FALSE
-	if(alert(user, "Are you sure you want to crash this market with no survivors?", "Protocol CRAB-17", "Yes", "No") == "Yes")
+	if(tgui_alert(user, "Вы уверены, что хотите обрушить этот рынок, не оставив выживших?", "Протокол CRAB-17", list("Да", "Нет")) == "Да")
 		if(dumped || QDELETED(src) || isolated_from_station(user)) //Prevents fuckers from cheesing alert
 			return FALSE
 		var/turf/targetturf = get_safe_random_station_turf()

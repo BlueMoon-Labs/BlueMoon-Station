@@ -179,7 +179,7 @@
 			links.Remove(T)
 		if("freq")
 			if("add" in params)
-				var/newfreq = input("Specify a new frequency to filter (GHz). Decimals assigned automatically.", src.name, null) as null|num
+				var/newfreq = tgui_input_number(usr, "Укажите новую частоту фильтрации (ГГц). Десятичные знаки задаются автоматически.", src.name)
 				if(!canAccess(usr) || !newfreq || isnull(newfreq))
 					return
 

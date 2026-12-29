@@ -65,7 +65,7 @@ GLOBAL_VAR_INIT(knot_debug_ignore_prefs_owner, null)
 	if(!length(candidates))
 		to_chat(src, span_warning("Нужен другой человек в соседнем тайле (не далее 1)."))
 		return null
-	return input(mob, "Выбери персонажа:", "Knot Debug") as null|anything in candidates
+	return tgui_input_list(mob, "Выбери персонажа:", "Отладка узла", candidates)
 
 /client/proc/knot_debug_select_zone()
 	var/list/zones = list(
@@ -74,7 +74,7 @@ GLOBAL_VAR_INIT(knot_debug_ignore_prefs_owner, null)
 		"Рот" = CUM_TARGET_MOUTH,
 		"Глотка" = CUM_TARGET_THROAT
 	)
-	var/choice = input(mob, "Выбери зону:", "Knot Debug") as null|anything in zones
+	var/choice = tgui_input_list(mob, "Выбери зону:", "Отладка узла", zones)
 	return zones[choice]
 
 /client/proc/knot_debug_preview(mob/living/carbon/human/pen_owner, mob/living/carbon/human/recipient, zone)
@@ -175,7 +175,7 @@ GLOBAL_VAR_INIT(knot_debug_ignore_prefs_owner, null)
 			"Resist от партнёра" = "resist_partner",
 			"Проверить дистанцию (может нанести урон)" = "distance"
 		)
-	var/choice = input(mob, "TEST bypass действует глобально только на админов/тестовых мобов, не затрагивая обычных игроков. Автоотключение через 15 минут.", "Knot Debug") as null|anything in actions
+	var/choice = tgui_input_list(mob, "Тестовый обход ограничений действует глобально только на администраторов и тестовых мобов, не затрагивая обычных игроков. Автоотключение через 15 минут.", "Отладка узла", actions)
 	if(!choice)
 		return
 	if(!check_rights(R_DEBUG))

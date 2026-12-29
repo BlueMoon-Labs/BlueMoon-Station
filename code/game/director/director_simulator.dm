@@ -183,10 +183,10 @@
 	set name = "Director Simulate"
 	if(!check_rights(R_ADMIN))
 		return
-	var/round_type = input(usr, "Тип раунда", "Симулятор") as null|anything in list(ROUNDTYPE_DYNAMIC_LIGHT, ROUNDTYPE_DYNAMIC_MEDIUM, ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_TEAMBASED, ROUNDTYPE_EXTENDED)
+	var/round_type = tgui_input_list(usr, "Тип раунда", "Симулятор", list(ROUNDTYPE_DYNAMIC_LIGHT, ROUNDTYPE_DYNAMIC_MEDIUM, ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_TEAMBASED, ROUNDTYPE_EXTENDED))
 	if(!round_type)
 		return
-	var/crew = input(usr, "Экипаж", "Симулятор", 40) as num
+	var/crew = tgui_input_number(usr, "Экипаж", "Симулятор", 40)
 	if(isnull(crew))
 		return
 	crew = clamp(crew, 5, 200)

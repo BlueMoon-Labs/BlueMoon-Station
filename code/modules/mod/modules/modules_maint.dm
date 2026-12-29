@@ -114,6 +114,7 @@
 		icon_state = "stamp-deny"
 	else
 		icon_state = "stamp-ok"
+	on_paper_icon_state = icon_state
 	balloon_alert(user, "switched mode")
 
 ///Atrocinator - Perhaps another time

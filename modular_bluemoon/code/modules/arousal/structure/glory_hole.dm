@@ -17,7 +17,7 @@
 	flags_1 = NODECONSTRUCT_1
 
 /obj/structure/chair/gloryhole/Destroy()
-	..()
+	. = ..()
 	QDEL_NULL(letter)
 	QDEL_NULL(picture)
 

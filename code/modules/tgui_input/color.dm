@@ -8,7 +8,7 @@
 	if(istype(user, /client))
 		var/client/client = user
 		user = client.mob
-	if(!istype(user) || !user.client)
+	if(!istype(user) || QDELETED(user) || !user.client)
 		return null
 	default = uppertext(sanitize_hexcolor(default, 6, TRUE, COLOR_WHITE))
 	if(!user.client.prefs.tgui_input_mode)
@@ -116,7 +116,7 @@
 	if(istype(user, /client))
 		var/client/client = user
 		user = client.mob
-	if(!istype(user) || !user.client)
+	if(!istype(user) || QDELETED(user) || !user.client)
 		return null
 	var/datum/tgui_input_color/async/color_input = new(user, message, title, default, callback, timeout)
 	if(user.client.prefs.tgui_input_mode)

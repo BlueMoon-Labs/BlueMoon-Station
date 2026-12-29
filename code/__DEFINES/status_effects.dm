@@ -143,6 +143,7 @@
 #define STATUS_EFFECT_SYPHONMARK /datum/status_effect/syphon_mark //tracks kills for the KA death syphon module
 
 #define STATUS_EFFECT_INLOVE /datum/status_effect/in_love //Displays you as being in love with someone else, and makes hearts appear around them.
+#define STATUS_EFFECT_INLOVE_POTION /datum/status_effect/in_love/potion //Love potion variant: hearts over the drinker, visible only to the drinker and the giver.
 
 #define STATUS_EFFECT_OFFERING /datum/status_effect/offering // you are offering up an item to people
 

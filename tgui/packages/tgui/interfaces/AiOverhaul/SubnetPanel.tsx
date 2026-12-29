@@ -1,4 +1,5 @@
 import { useState } from 'react';
+
 import {
   Box,
   Button,
@@ -20,12 +21,7 @@ export type Subnet = {
   budget?: number;
   activities?: Activity[];
 };
-type Props = {
-  subnets: Subnet[];
-  available: number;
-  locked: boolean;
-  onQuota: (ref: string, amount: number) => void;
-  onRename: (ref: string, name: string) => void;
+type ActivityControls = {
   activityLocked: boolean;
   onActivity: (
     ref: string,
@@ -35,7 +31,14 @@ type Props = {
   ) => void;
 };
 
-export function SubnetPanel(props: Props) {
+type SubnetControls = ActivityControls & {
+  available: number;
+  locked: boolean;
+  onQuota: (ref: string, amount: number) => void;
+  onRename: (ref: string, name: string) => void;
+};
+
+export function SubnetPanel(props: SubnetControls & { subnets: Subnet[] }) {
   const reserved = props.subnets.reduce(
     (sum, subnet) => sum + Math.max(0, subnet.quota),
     0,
@@ -76,7 +79,7 @@ export function SubnetPanel(props: Props) {
   );
 }
 
-function SubnetCard(props: Props & { subnet: Subnet; reserved: number }) {
+function SubnetCard(props: SubnetControls & { subnet: Subnet; reserved: number }) {
   const { subnet } = props;
   const [draft, setDraft] = useState<string | null>(null);
   const [showActivities, setShowActivities] = useState(false);
@@ -200,7 +203,7 @@ const activityNames: Record<string, string> = {
 };
 
 function ActivityBudgets(
-  props: Props & { subnet: Subnet; activities: Activity[] },
+  props: ActivityControls & { subnet: Subnet; activities: Activity[] },
 ) {
   const reserved = props.activities.reduce(
     (sum, activity) => sum + Math.max(0, activity.quota),

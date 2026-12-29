@@ -134,6 +134,8 @@ Burning extracts:
 		var/path = get_random_food()
 		var/obj/item/O = new path(pick(turfs))
 		O.reagents.add_reagent(/datum/reagent/toxin/slimejelly, 5) //Oh god it burns
+		if(istype(O, /obj/item/reagent_containers/food))
+			ADD_TRAIT(O, TRAIT_FOOD_SILVER, INNATE_TRAIT)
 		if(prob(50))
 			O.desc += " It smells strange..."
 	user.visible_message("<span class='danger'>[src] produces a few pieces of food!</span>")

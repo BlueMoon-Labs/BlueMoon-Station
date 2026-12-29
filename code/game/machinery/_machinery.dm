@@ -171,7 +171,6 @@ Class Procs:
 	. = ..()
 	set_is_operational(!(machine_stat & (NOPOWER|BROKEN|MAINT)))
 	SSmachines.register_machine(src)
-	GLOB.machines += src
 
 	check_on_table()
 
@@ -198,7 +197,6 @@ Class Procs:
 
 /obj/machinery/Destroy()
 	SSmachines.unregister_machine(src)
-	GLOB.machines.Remove(src)
 	register_power_change_area(null)
 	if(machine_sleeping)
 		machine_sleeping = FALSE
@@ -250,6 +248,14 @@ Class Procs:
 	SHOULD_CALL_PARENT(TRUE)
 	if(power_change_area == old_area)
 		register_power_change_area(null)
+
+/obj/machinery/Moved(atom/OldLoc, Dir, Forced = FALSE)
+	. = ..()
+	if(!.)
+		return
+	var/area/current_area = get_area(src)
+	if(current_area && current_area != power_change_area)
+		on_enter_area(src, current_area)
 
 ///Signal wrapper: power_change() returns TRUE on a state flip, which must not leak into the signal's return bitfield.
 ///APC щёлкает каналами по одному, а сигнал слышит вся область: машина, которой щелчок ничего не меняет, его пропускает.

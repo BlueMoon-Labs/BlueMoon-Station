@@ -119,7 +119,7 @@
 			if(!check_rights(R_DEBUG))
 				return
 			var/skill = text2path(params["skill"])
-			var/number = input("Please insert the amount of experience/progress you'd like to add/subtract:") as num|null
+			var/number = tgui_input_number(usr, "Введите количество опыта или прогресса для добавления либо вычитания:")
 			if (number)
 				owner.set_skill_value(skill, owner.get_skill_value(skill, FALSE) + number)
 			return TRUE
@@ -127,7 +127,7 @@
 			if(!check_rights(R_DEBUG))
 				return
 			var/skill = text2path(params["skill"])
-			var/number = input("Please insert the number you want to set the player's exp/progress to:") as num|null
+			var/number = tgui_input_number(usr, "Введите новое значение опыта или прогресса игрока:")
 			if (!isnull(number))
 				owner.set_skill_value(skill, number)
 			return TRUE
@@ -135,7 +135,7 @@
 			if(!check_rights(R_DEBUG))
 				return
 			var/datum/skill/level/S = GLOB.skill_datums[text2path(params["skill"])]
-			var/number = input("Please insert a whole number between 0[S.associative ? " ([S.unskilled_tier])" : ""] and [S.max_levels][S.associative ? " ([S.levels[S.max_levels]])" : ""] corresponding to the level you'd like to set the player to.") as num|null
+			var/number = tgui_input_number(usr, "Введите целый номер уровня игрока от 0[S.associative ? " ([S.unskilled_tier])" : ""] до [S.max_levels][S.associative ? " ([S.levels[S.max_levels]])" : ""].")
 			if (number >= 0 && number <= S.max_levels)
 				owner.set_skill_value(S.type, S.get_skill_level_value(number))
 			return TRUE

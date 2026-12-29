@@ -237,7 +237,7 @@
 	previous_protection = CONFIG_GET(flag/protect_roles_from_antagonist)
 	for(var/protection_enabled in list(FALSE, TRUE))
 		CONFIG_SET(flag/protect_roles_from_antagonist, protection_enabled)
-		for(var/ruleset_type in list(/datum/dynamic_ruleset/roundstart/heretics, /datum/dynamic_ruleset/midround/crew_conversion/heretic, /datum/dynamic_ruleset/latejoin/heretic_smuggler))
+		for(var/ruleset_type in list(/datum/dynamic_ruleset/roundstart/heretics, /datum/dynamic_ruleset/roundstart/heretics/quintet, /datum/dynamic_ruleset/midround/crew_conversion/heretic, /datum/dynamic_ruleset/latejoin/heretic_smuggler))
 			var/datum/dynamic_ruleset/ruleset = allocate(ruleset_type)
 			SSdirector.apply_role_protection(ruleset)
 			TEST_ASSERT_EQUAL(("Vanguard Operative" in ruleset.restricted_roles), protection_enabled, "Назначение [ruleset.type] учитывает настройку защиты оперативников.")

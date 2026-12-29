@@ -121,8 +121,8 @@ GLOBAL_VAR(posibrain_notify_cooldown)
 		if(!O.can_reenter_round())
 			return FALSE
 
-	var/posi_ask = alert("Стать [name]? (Предупреждение, вы больше не сможете быть клонированы, и все ваши прошлые жизни забудутся!)","Вы уверены?","Да","Нет")
-	if(posi_ask == "Нет" || QDELETED(src))
+	var/posi_ask = tgui_alert(usr, "Стать [name]? (Предупреждение, вы больше не сможете быть клонированы, и все ваши прошлые жизни забудутся!)", "Вы уверены?", list("Да", "Нет"))
+	if(posi_ask != "Да" || QDELETED(src))
 		return
 	transfer_personality(user)
 	latejoin_remove()

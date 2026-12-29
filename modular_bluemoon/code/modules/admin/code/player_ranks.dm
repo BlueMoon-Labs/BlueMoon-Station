@@ -45,7 +45,7 @@
 	var/list/choices = list("Add", "Remove")
 	switch(tgui_alert(usr, "What would you like to do?", "Manage [group]s", choices))
 		if("Add")
-			var/name = input(usr, "Please enter the CKEY (case-insensitive) of the person you would like to make a [group_title]:", "Add a [group_title]") as null|text
+			var/name = tgui_input_text(usr, "Введите ckey игрока, которого нужно добавить в группу [group_title] (регистр не важен):", "Добавление в группу [group_title]", trim_input = FALSE)
 			if(!name)
 				return
 
@@ -64,7 +64,7 @@
 
 
 		if("Remove")
-			var/name = input(usr, "Please enter the CKEY (case-insensitive) of the person you would like to no longer be a [group_title]:", "Remove a [group_title]") as null|text
+			var/name = tgui_input_text(usr, "Введите ckey игрока, которого нужно исключить из группы [group_title] (регистр не важен):", "Исключение из группы [group_title]", trim_input = FALSE)
 			if(!name)
 				return
 

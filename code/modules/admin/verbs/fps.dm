@@ -46,7 +46,7 @@
 	var/datum/admins/action_holder = holder
 
 	var/cfg_fps = CONFIG_GET(number/fps)
-	var/new_fps = round(input("Sets game frames-per-second. Can potentially break the game (default: [cfg_fps])","FPS", world.fps) as num|null)
+	var/new_fps = round(tgui_input_number(usr, "Укажите частоту кадров игры. Изменение может нарушить работу игры (по умолчанию [cfg_fps]).", "Частота кадров", world.fps))
 	if(!action_holder?.can_continue_admin_action(src, R_DEBUG))
 		return
 
@@ -54,7 +54,7 @@
 		to_chat(src, "<span class='danger'>Error: set_server_fps(): Invalid world.fps value. No changes made.</span>")
 		return
 	if(new_fps > cfg_fps * 1.5)
-		if(alert(src, "You are setting fps to a high value:\n\t[new_fps] frames-per-second\n\tconfig.fps = [cfg_fps]","Warning!","Confirm","ABORT-ABORT-ABORT") != "Confirm")
+		if(tgui_alert(src, "Вы задаёте высокую частоту кадров:\n\t[new_fps] кадров в секунду\n\tconfig.fps = [cfg_fps]", "Внимание!", list("Confirm", "ABORT-ABORT-ABORT")) != "Confirm")
 			return
 	if(!action_holder?.can_continue_admin_action(src, R_DEBUG))
 		return

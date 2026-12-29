@@ -260,7 +260,7 @@
 
 		if("line_mode")
 			var/static/list/directions = list("Север" = NORTH, "Восток" = EAST, "Юг" = SOUTH, "Запад" = WEST, "Отключить режим" = null)
-			var/selected_direction = input(usr, "Выберите направление укладки:") as null|anything in directions
+			var/selected_direction = tgui_input_list(usr, "Выберите направление укладки:", "", directions)
 			if(selected_direction)
 				targetdirection = directions[selected_direction]
 	return

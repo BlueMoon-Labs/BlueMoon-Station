@@ -103,7 +103,7 @@
 				pressure = VOLUME_PUMP_PRESSURE_CEILING
 				. = TRUE
 			else if(pressure == "input") // The manual expirience.
-				pressure = input("New output pressure ([close_pressure]-[VOLUME_PUMP_PRESSURE_CEILING] kPa):", name, open_pressure) as num|null
+				pressure = tgui_input_number(usr, "Новое выходное давление ([close_pressure]–[VOLUME_PUMP_PRESSURE_CEILING] кПа):", name, open_pressure)
 				if(!isnull(pressure) && !..())
 					. = TRUE
 			else if(text2num(pressure) != null)
@@ -118,7 +118,7 @@
 				pressure = open_pressure
 				. = TRUE
 			else if(pressure == "input")
-				pressure = input("New output pressure (0-[open_pressure] kPa):", name, close_pressure) as num|null
+				pressure = tgui_input_number(usr, "Новое выходное давление (0–[open_pressure] кПа):", name, close_pressure)
 				if(!isnull(pressure) && !..())
 					. = TRUE
 			else if(text2num(pressure) != null)

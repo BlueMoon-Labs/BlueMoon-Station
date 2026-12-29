@@ -53,7 +53,7 @@
 
 
 
-				var/writting = input(user, "Оставить надпись, не заменяет уже имеющийся", "Надпись на [T]")  as text|null
+				var/writting = tgui_input_text(user, "Оставить надпись, не заменяет уже имеющийся", "Надпись на [T]", trim_input = FALSE)
 				if(!writting)
 					return
 

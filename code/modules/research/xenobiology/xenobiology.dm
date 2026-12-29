@@ -142,6 +142,8 @@
 		if(SLIME_ACTIVATE_MINOR)
 			var/food_type = get_random_food()
 			var/obj/O = new food_type
+			if(istype(O, /obj/item/reagent_containers/food))
+				ADD_TRAIT(O, TRAIT_FOOD_SILVER, INNATE_TRAIT)
 			if(!user.put_in_active_hand(O))
 				O.forceMove(user.drop_location())
 			playsound(user, 'sound/effects/splat.ogg', 50, 1)
@@ -753,7 +755,7 @@
 /obj/item/slimepotion/transference/proc/try_transfer_mind(mob/living/simple_animal/SM, mob/user)
 	set waitfor = FALSE
 	prompted = 1
-	if(alert("This will permanently transfer your consciousness to [SM]. Are you sure you want to do this?",,"Да","Нет")=="Нет")
+	if(tgui_alert(usr, "Это навсегда перенесёт ваше сознание в [SM]. Вы уверены?", null, list("Да", "Нет")) != "Да")
 		prompted = 0
 		return
 

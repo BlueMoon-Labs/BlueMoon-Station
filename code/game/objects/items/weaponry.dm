@@ -767,8 +767,6 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 	icon_state = "tactilecane"
 	base_icon_state = "tactilecane"
 	item_state = "tactilecane"
-	lefthand_file = 'modular_bluemoon/icons/obj/tactilecane.dmi'
-	righthand_file = 'modular_bluemoon/icons/obj/tactilecane.dmi'
 	unique_reskin = null
 
 /obj/item/cane/tactile/attack_self(mob/user)

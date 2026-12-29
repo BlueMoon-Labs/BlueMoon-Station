@@ -160,7 +160,7 @@
 	return default_deconstruction_screwdriver(user, "explosive_compressor", "explosive_compressor", tool)
 
 /obj/machinery/research/explosive_compressor/crowbar_act(mob/living/user, obj/item/tool)
-	return default_deconstruction_crowbar(user, tool)
+	return default_deconstruction_crowbar(tool)
 
 /obj/machinery/research/explosive_compressor/wrench_act(mob/living/user, obj/item/tool)
 	return default_unfasten_wrench(user, tool)

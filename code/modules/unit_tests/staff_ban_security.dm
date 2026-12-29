@@ -8,7 +8,7 @@
 		TEST_ASSERT(snapshot && guard > snapshot && query > guard, "[proc_name] must bind its initiating client and current holder before querying")
 	var/list/cases = list(
 		list("confirm_ban_ckey", "query_add_ban_get_ckey.NextRow()", "return TRUE"),
-		list("confirm_ban_ckey", "alert(usr,", "return TRUE"),
+		list("confirm_ban_ckey", "tgui_alert(usr,", "return TRUE"),
 		list("DB_ban_record", "query_check_adminban_amt.warn_execute()", "var/datum/db_query/query_add_ban ="),
 		list("DB_ban_unban", "qdel(query_unban_get_id)", "return DB_ban_unban_by_id("),
 		list("DB_ban_edit", "query_edit_ban_get_details.warn_execute()", "var/e_key ="),
@@ -37,10 +37,10 @@
 	TEST_ASSERT(snapshot && lookup > snapshot, "The target account must be captured before a ban lookup can wait")
 	var/list/cases = list(
 		list("jobban_isbanned(", "if(appearance_banned)"),
-		list("if(alert(\"Remove appearance ban?", "if(DB_ban_unban("),
-		list("if(alert(\"Appearance ban ", "var/reason = input("),
-		list("var/reason = input(", "var/severity = input("),
-		list("var/severity = input(", "if(DB_ban_record("),
+		list("if(tgui_alert(usr, \"Снять запрет на изменение внешности?", "if(DB_ban_unban("),
+		list("if(tgui_alert(usr, \"Запретить ", "var/reason = tgui_input_text("),
+		list("var/reason = tgui_input_text(", "var/severity = tgui_input_list("),
+		list("var/severity = tgui_input_list(", "if(DB_ban_record("),
 	)
 	for(var/list/test_case in cases)
 		var/wait = findtext(body, test_case[1])
@@ -81,12 +81,11 @@
 	var/role_lists = findtext(body, "switch(href_list")
 	TEST_ASSERT(snapshot && key_snapshot && role_lists > key_snapshot, "Job-ban changes must capture the selected account before building role lists")
 	var/list/cases = list(
-		list("var/temp_ban = alert(", "switch(temp_ban)"),
-		list("var/mins = input(", "if(mins <= 0)"),
-		list("severity = input(", "var/msg"),
+		list("var/temp_ban = tgui_alert(", "switch(temp_ban)"),
+		list("var/mins = tgui_input_number(", "if(mins <= 0)"),
 		list("DB_ban_record(BANTYPE_JOB_TEMP", "ban_unban_log_save("),
 		list("DB_ban_record(BANTYPE_JOB_PERMA", "ban_unban_log_save("),
-		list("Un-jobban?", "if(DB_ban_unban("),
+		list("switch(tgui_alert(", "if(DB_ban_unban("),
 	)
 	for(var/list/test_case in cases)
 		var/wait = findtext(body, test_case[1])
@@ -94,10 +93,15 @@
 		var/refusal = findtext(body, "return", guard)
 		var/effect = findtext(body, test_case[2], wait)
 		TEST_ASSERT(wait && guard > wait && refusal > guard && effect > refusal, "[test_case[1]] must stop before its next effect when the actor or selected account changed")
-	var/reason_prompt = "Please State Reason For Banning"
-	var/temp_reason = findtext(body, reason_prompt)
-	var/perma_reason = findtext(body, reason_prompt, temp_reason + 1)
-	TEST_ASSERT(temp_reason && perma_reason && findtext(body, guard_text, temp_reason) > temp_reason && findtext(body, guard_text, perma_reason) > perma_reason, "Both job-ban reason prompts must be followed by an actor and target recheck")
+	// Проверяем обе ветки отдельно: проверка постоянного бана не должна находиться в следующей операции.
+	for(var/branch_header in list("\n\t\t\t\tif(\"Да\")", "\n\t\t\t\tif(\"Нет\")"))
+		var/branch = _extract_proc_body(body, branch_header, "\n\t\t\t\tif(")
+		for(var/list/test_case in list(list("var/reason = tgui_input_text(", "severity = tgui_input_list("), list("severity = tgui_input_list(", "var/msg")))
+			var/wait = findtext(branch, test_case[1])
+			var/guard = findtext(branch, guard_text, wait)
+			var/refusal = findtext(branch, "return", guard)
+			var/effect = findtext(branch, test_case[2], wait)
+			TEST_ASSERT(wait && guard > wait && refusal > guard && effect > refusal, "Причина и серьёзность каждого типа должностного бана должны повторно проверять исходного администратора и выбранный аккаунт до следующего диалога или действия")
 	var/unban_call = findtext(body, "if(DB_ban_unban(target_ckey, BANTYPE_ANY_JOB, job) != TRUE)")
 	var/unban_log = findtext(body, "ban_unban_log_save(", unban_call)
 	TEST_ASSERT(unban_call && unban_log > unban_call, "A job unban must be logged only after the SQL operation reports success")
@@ -114,12 +118,12 @@
 	var/list/cases = list(
 		list("delete_message", "qdel(query_find_del_message)", "var/datum/db_query/query_del_message ="),
 		list("edit_message", "query_find_edit_message.warn_execute()", "var/type ="),
-		list("edit_message", "var/new_text = input(", "var/datum/db_query/query_edit_message ="),
+		list("edit_message", "var/new_text = tgui_input_text(", "var/datum/db_query/query_edit_message ="),
 		list("edit_message_expiry", "query_find_edit_expiry_message.warn_execute()", "var/type ="),
-		list("edit_message_expiry", "var/expire_time = input(", "if(expire_time =="),
+		list("edit_message_expiry", "var/expire_time = tgui_input_text(", "if(expire_time =="),
 		list("edit_message_expiry", "qdel(query_validate_expire_time_edit)\n\t\tif(", "var/datum/db_query/query_edit_message_expiry ="),
 		list("edit_message_severity", "query_find_edit_note_severity.warn_execute()", "var/type ="),
-		list("edit_message_severity", "var/new_severity = input(", "var/datum/db_query/query_edit_note_severity ="),
+		list("edit_message_severity", "var/new_severity = tgui_input_list(", "var/datum/db_query/query_edit_note_severity ="),
 		list("toggle_message_secrecy", "query_find_message_secret.warn_execute()", "var/type ="),
 	)
 	for(var/list/test_case in cases)
@@ -132,7 +136,7 @@
 	var/topic_source = read_source_file("code/modules/admin/topic.dm")
 	for(var/action in list("deletemessage", "deletemessageempty"))
 		var/body = _extract_proc_body(topic_source, "\n\telse if(href_list\[\"[action]\"\])", "\n\telse if(")
-		var/prompt = findtext(body, "var/safety = alert(")
+		var/prompt = findtext(body, "var/safety = tgui_alert(")
 		var/guard = findtext(body, "!can_continue_admin_action(action_client, R_ADMIN)", prompt)
 		var/refusal = findtext(body, "return", guard)
 		var/dispatch = findtext(body, "delete_message(", prompt)
@@ -147,15 +151,16 @@
 	var/body = _extract_proc_body(source, "/proc/create_message(", "\n/proc/")
 	TEST_ASSERT(findtext(body, "required_rights = 0)"), "Fully supplied system notes must preserve their caller authorization")
 	var/list/cases = list(
-		list("var/new_key = input(", "var/new_ckey ="),
+		list("var/new_key = tgui_input_text(", "var/new_ckey ="),
 		list("query_find_ckey.warn_execute()", "if(!query_find_ckey.NextRow())"),
+		list("if(tgui_alert(", "target_ckey = new_ckey"),
 		list("qdel(query_find_ckey)\n\t\tif(", "target_ckey = new_ckey"),
-		list("text = input(", "if(isnull(secret))"),
-		list("switch(alert(\"Hide note", "if(isnull(expiry))"),
-		list("var/set_expiry = alert(", "if(set_expiry =="),
-		list("var/expire_time = input(", "var/datum/db_query/query_validate_expire_time ="),
+		list("text = tgui_input_text(", "if(isnull(secret))"),
+		list("switch(tgui_alert(", "if(isnull(expiry))"),
+		list("var/set_expiry = tgui_alert(", "if(set_expiry =="),
+		list("var/expire_time = tgui_input_text(", "var/datum/db_query/query_validate_expire_time ="),
 		list("qdel(query_validate_expire_time)\n\tif(", "if(type == \"note\""),
-		list("note_severity = input(", "var/datum/db_query/query_create_message ="),
+		list("note_severity = tgui_input_list(", "var/datum/db_query/query_create_message ="),
 	)
 	for(var/list/test_case in cases)
 		var/wait = findtext(body, test_case[1])
@@ -224,28 +229,36 @@
 		var/actor_snapshot = findtext(actor_source, "var/client/action_client = owner")
 		var/actor_prompt = findtext(actor_source, "var/ban_type =")
 		TEST_ASSERT(snapshot && prompt > snapshot && actor_snapshot && actor_prompt > actor_snapshot && findtext(body, "var/target_computerid =") && findtext(body, "var/target_ip ="), "Both ban routes must capture the actor, account, connection and identifiers before the first dialog")
-		var/list/cases = list(
-			list("var/ban_type =", "switch(ban_type)"),
-			list("var/mins = input(", "if(mins <= 0)"),
-			list("var/reason = input(", "persist_new_ban("),
-		)
-		for(var/list/test_case in cases)
-			var/wait = findtext(body, test_case[1])
-			var/guard = findtext(body, "!can_continue_new_ban(action_client, M, ban_target", wait)
-			var/refusal = findtext(body, "return", guard)
-			var/effect = findtext(body, test_case[2], wait)
-			TEST_ASSERT(wait && guard > wait && refusal > guard && effect > refusal, "Ban dialogs must stop before persistence when the original actor or target changed")
+		var/type_prompt = findtext(body, "var/ban_type = tgui_alert(")
+		var/type_guard = findtext(body, "!can_continue_new_ban(action_client, M, ban_target", type_prompt)
+		var/type_refusal = findtext(body, "return", type_guard)
+		var/type_dispatch = findtext(body, "switch(ban_type)", type_prompt)
+		TEST_ASSERT(type_prompt && type_guard > type_prompt && type_refusal > type_guard && type_dispatch > type_refusal, "Выбор типа бана должен повторно проверять исходного администратора и выбранный аккаунт до перехода к ветке")
 		TEST_ASSERT(_count_occurrences(body, "persist_new_ban(") == 2, "Both temporary and permanent branches must use the authoritative-store helper")
 		TEST_ASSERT(!findtext(body, "qdel(M.client)") && findtext(body, "qdel(target_client)"), "A late ban disconnect may only delete the captured original connection")
 		for(var/branch_header in list(body == bodies[1] ? "\n\t\t\tif(\"Да\")" : "\n\t\tif(\"Temporary\")", body == bodies[1] ? "\n\t\t\tif(\"Нет\")" : "\n\t\tif(\"Permanent\")"))
 			var/branch_start = findtext(body, branch_header)
-			var/persist = findtext(body, "if(!persist_new_ban(", branch_start)
-			var/feedback = findtext(body, "ban_unban_log_save(", persist)
-			var/resolve = findtext(body, "target_ticket.Resolve(actor_admin, actor_ckey = admin_ckey, actor_key = admin_key)", persist)
-			var/ticket_snapshot = findtext(body, "var/datum/admin_help/target_ticket = target_client?.current_ticket", persist)
-			var/disconnect = findtext(body, "qdel(target_client)", resolve)
-			var/completion = copytext(body, feedback, disconnect)
-			TEST_ASSERT(branch_start && persist > branch_start && feedback > persist && resolve > persist && disconnect > resolve, "A committed ban must complete its feedback, ticket and original-client disconnect")
+			var/branch = _extract_proc_body(body, branch_header, body == bodies[1] ? "\n\t\t\tif(" : "\n\t\tif(")
+			var/permanent = findtext(branch_header, body == bodies[1] ? "Нет" : "Permanent")
+			var/ip_prompt = body == bodies[1] ? "var/ip_ban = tgui_alert(" : "var/ip_choice = tgui_alert("
+			var/list/cases = list(list("var/reason = tgui_input_text(", permanent ? ip_prompt : "persist_new_ban("))
+			if(permanent)
+				cases += list(list(ip_prompt, "persist_new_ban("))
+			else
+				cases += list(list("var/mins = tgui_input_number(", "if(mins <= 0)"))
+			for(var/list/test_case in cases)
+				var/wait = findtext(branch, test_case[1])
+				var/guard = findtext(branch, "!can_continue_new_ban(action_client, M, ban_target", wait)
+				var/refusal = findtext(branch, "return", guard)
+				var/effect = findtext(branch, test_case[2], wait)
+				TEST_ASSERT(wait && guard > wait && refusal > guard && effect > refusal, "Каждый диалог временного или постоянного бана, включая выбор IP-бана, должен повторно проверять исходного администратора и аккаунт в своей ветке до следующего диалога или записи")
+			var/persist = findtext(branch, "if(!persist_new_ban(")
+			var/feedback = findtext(branch, "ban_unban_log_save(", persist)
+			var/resolve = findtext(branch, "target_ticket.Resolve(actor_admin, actor_ckey = admin_ckey, actor_key = admin_key)", persist)
+			var/ticket_snapshot = findtext(branch, "var/datum/admin_help/target_ticket = target_client?.current_ticket", persist)
+			var/disconnect = findtext(branch, "qdel(target_client)", resolve)
+			var/completion = copytext(branch, feedback, disconnect)
+			TEST_ASSERT(branch_start && persist && feedback > persist && resolve > persist && disconnect > resolve, "Подтверждённый бан должен завершать журналирование, тикет и отключение исходного клиента в собственной ветке")
 			TEST_ASSERT(ticket_snapshot > persist && resolve > ticket_snapshot, "Each accepted ban must resolve the original client's current ticket, including tickets opened during the dialog")
 			TEST_ASSERT(!findtext(completion, "can_continue_new_ban(") && !findtext(completion, "usr.client") && !findtext(completion, "usr.key"), "Accepted bans must finish independently of the editor after all SQL and ticket waits")
 	var/persistence = _extract_proc_body(base_source, "/datum/admins/proc/persist_new_ban(", "\n/proc/")
@@ -342,7 +355,7 @@
 	TEST_ASSERT(!findtext(body, "key_name(M)") && !findtext(body, "key_name_admin(M)") && !findtext(body, "M.client") && !findtext(body, "to_chat(M,"), "Delayed job-unban logs, cache and feedback must not resolve the current body occupant")
 	var/lookup = findtext(body, "var/reason = jobban_isbanned(M, job)")
 	var/guard = findtext(body, "!can_continue_admin_action(action_client, R_BAN) || QDELETED(M) || resolve_mob_ban_ckey(M) != target_ckey", lookup)
-	var/confirmation = findtext(body, "switch(alert(", lookup)
+	var/confirmation = findtext(body, "switch(tgui_alert(", lookup)
 	TEST_ASSERT(lookup && guard > lookup && confirmation > guard, "A subsequent job-unban lookup must revalidate the selected account before prompting")
 
 /datum/unit_test/jobban_cache_follows_committed_writes/Run()

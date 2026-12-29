@@ -227,9 +227,19 @@ INITIALIZE_IMMEDIATE(/obj/effect/landmark)
 	var/latejoin_active = TRUE
 
 /obj/effect/landmark/start/ai/after_round_start()
-	if(latejoin_active && !used)
-		new /obj/structure/ai_core/latejoin_inactive(loc)
+	if(latejoin_active && !used && !(locate(/obj/machinery/ai/data_core) in loc))
+		if(is_station_level(z) && ai_cable_supported_turf(get_turf(src)))
+			new /obj/machinery/ai/data_core/primary(loc)
+		else
+			new /obj/structure/ai_core/latejoin_inactive(loc)
 	return ..()
+
+/obj/effect/landmark/start/ai/proc/free_network_core()
+	if(!latejoin_active || !is_station_level(z))
+		return
+	var/obj/machinery/ai/data_core/core = locate() in loc
+	if(!QDELETED(core) && core.can_accept_latejoin())
+		return core
 
 /obj/effect/landmark/start/ai/secondary
 	icon = 'icons/effects/landmarks_static.dmi'

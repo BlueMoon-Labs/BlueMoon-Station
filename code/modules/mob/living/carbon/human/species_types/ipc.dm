@@ -133,6 +133,11 @@
 /datum/action/innate/synth_system/ui_host(mob/user)
 	return owner
 
+/datum/action/innate/synth_system/ui_state(mob/user)
+	if(isprotean(owner))
+		return GLOB.protean_internal_state
+	return ..()
+
 /datum/action/innate/synth_system/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
@@ -468,6 +473,16 @@
 		active_program.kill_program(forced)
 		active_program = null
 
+/obj/item/modular_computer/synth_internal/ui_state(mob/user)
+	if(isprotean(synth_owner))
+		return GLOB.protean_internal_state
+	return ..()
+
+/obj/item/modular_computer/synth_internal/ui_status(mob/user, datum/ui_state/state)
+	if(isprotean(synth_owner))
+		return GLOB.protean_internal_state.can_use_topic(synth_owner, user)
+	return ..()
+
 /// Кард-слот, синхронизированный с картой в слоте ID владельца синтетика.
 /obj/item/computer_hardware/card_slot/synth_internal
 	device_type = MC_CARD
@@ -607,7 +622,7 @@
 
 /datum/action/innate/monitor_change/Activate()
 	var/mob/living/carbon/human/H = owner
-	var/new_ipc_screen = input(usr, "Choose your character's screen:", "Monitor Display") as null|anything in GLOB.ipc_screens_list
+	var/new_ipc_screen = tgui_input_list(usr, "Выберите экран персонажа:", "Изображение на мониторе", GLOB.ipc_screens_list)
 	if(!new_ipc_screen)
 		return
 	H.dna.features["ipc_screen"] = new_ipc_screen

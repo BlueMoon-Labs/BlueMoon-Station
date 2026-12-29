@@ -485,6 +485,35 @@
 	category = list("Tool Designs")
 	departmental_flags = DEPARTMENTAL_FLAG_ENGINEERING | DEPARTMENTAL_FLAG_SERVICE
 
+/datum/design/floor_replacer_upgrade
+	name = "Floor Replacer Upgrade: Enhanced Cooling"
+	desc = "Диск ускорения блюспейс-укладчика пола."
+	id = "floor_replacer_cooling"
+	build_type = PROTOLATHE
+	materials = list(/datum/material/iron = 5000, /datum/material/glass = 2500, /datum/material/silver = 1500, /datum/material/titanium = 2000)
+	build_path = /obj/item/floor_replacer_upgrade/cooling
+	category = list("Tool Designs")
+	departmental_flags = DEPARTMENTAL_FLAG_ENGINEERING | DEPARTMENTAL_FLAG_SERVICE
+
+/datum/design/floor_replacer_upgrade/decals
+	name = "Floor Replacer Upgrade: Decal Preservation"
+	desc = "Диск сохранения декалей при замене пола."
+	id = "floor_replacer_decals"
+	build_path = /obj/item/floor_replacer_upgrade/decals
+
+/datum/design/floor_replacer_upgrade/area_3
+	name = "Floor Replacer Upgrade: Area 3x3"
+	desc = "Диск укладки пола на площади 3×3."
+	id = "floor_replacer_area_3"
+	build_path = /obj/item/floor_replacer_upgrade/area_3
+
+/datum/design/floor_replacer_upgrade/area_6
+	name = "Floor Replacer Upgrade: Area 6x6"
+	desc = "Диск укладки пола на площадях 3×3 и 6×6."
+	id = "floor_replacer_area_6"
+	materials = list(/datum/material/iron = 5000, /datum/material/glass = 2500, /datum/material/silver = 2500, /datum/material/bluespace = 1000)
+	build_path = /obj/item/floor_replacer_upgrade/area_6
+
 /datum/design/m_warp_beacon
 	name = "Machine warp beacon"
 	desc = "Устройство позволяющее телепортировать уже собранную машину, по сигнатуре платы, что в нее установили. Не подходит для машин, требующих сложных в производстве деталей."

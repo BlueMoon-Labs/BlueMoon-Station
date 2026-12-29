@@ -9,7 +9,7 @@
 /datum/round_event_control/crystalline_reentry/admin_setup()
 	if(!check_rights(R_FUN))
 		return
-	var/aimed = alert("Aimed at current location?","Snipe", "Yes", "No")
+	var/aimed = tgui_alert(usr, "Навести на текущее местоположение?", "Прицеливание", list("Yes", "No"))
 	if(aimed == "Yes")
 		special_target = get_turf(usr)
 

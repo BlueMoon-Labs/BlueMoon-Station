@@ -96,6 +96,8 @@ OpenCode объединяет инструкции без автоматичес
 git diff --check
 python tools/ci/check_dme_order.py tgstation.dme
 python tools/ci/check_interaction_privacy.py
+python -m tools.ci.check_native_prompts
+python -m unittest tools.ci.test_native_prompts
 python tools/json_verifier.py <changed.json>
 python -m tools.maplint.source --baseline tools/maplint/baseline.json <changed.dmm>
 node --test tools/loadout_crypto/crypto.test.cjs

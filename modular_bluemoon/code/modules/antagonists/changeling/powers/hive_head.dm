@@ -16,10 +16,13 @@
 
 /obj/item/clothing/head/helmet/changeling_hivehead
 	name = "hive head"
-	desc = "Waxy, twitching plates covering your skull. You hear buzzing inside."
+	desc = "Живой улей под чёрными хитиновыми гребнями. Между выводковыми камерами медленно перекатываются багровые волокна; изнутри доносится жужжание."
 	icon = 'icons/obj/clothing/hats.dmi'
-	icon_state = "beekeeper_hat"
-	item_state = "beekeeper_hat"
+	icon_state = "ling_hivehead"
+	item_state = "ling_hivehead"
+	lefthand_file = 'icons/mob/inhands/antag/changeling_lefthand.dmi'
+	righthand_file = 'icons/mob/inhands/antag/changeling_righthand.dmi'
+	mutantrace_variation = STYLE_MUZZLE
 	item_flags = DROPDEL
 	flags_inv = HIDEEARS|HIDEHAIR|HIDEEYES|HIDEFACIALHAIR|HIDEFACE
 	armor_type = /datum/armor/changeling_hivehead

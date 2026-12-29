@@ -64,6 +64,7 @@ GLOBAL_LIST_INIT(brother_protected_roles, list(BROTHER_PROTECTED_ROLE_NAMES))
 	return ..() && !HAS_TRAIT(player, TRAIT_MINDSHIELD)
 
 /datum/dynamic_ruleset/midround/crew_conversion/blood_brothers/prune_stale_living_players()
+	..()
 	for(var/mob/living/player as anything in living_players.Copy())
 		if(QDELETED(player) || !player.mind || !GET_CLIENT(player) || !can_convert(player))
 			living_players -= player

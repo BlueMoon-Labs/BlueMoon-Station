@@ -410,7 +410,8 @@ SUBSYSTEM_DEF(zclear)
 			//Finalize area
 			SSair.unpause_z(cleardata.zvalue)
 			var/area/spaceA = GLOB.areas_by_type[/area/space]
-			spaceA.reg_in_areas_in_z()	//<< Potentially slow proc
+			// Добавились клетки только очищенного этажа; остальные миллионы клеток космоса не менялись.
+			spaceA.reg_on_floors(list(cleardata.zvalue))
 			//Reset the orbital body only after the level is fully wiped. Doing it at wipe start
 			//left aborted wipes with a null orbital_body and made shuttles launch toward the
 			//map center instead of from the POI they were actually at.

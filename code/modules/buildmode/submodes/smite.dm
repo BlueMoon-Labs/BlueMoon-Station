@@ -13,7 +13,7 @@
 		***********************************************************</span>")
 
 /datum/buildmode_mode/smite/change_settings(client/user)
-	var/punishment = input(user, "Choose a punishment", "DIVINE SMITING") as null|anything in GLOB.smites
+	var/punishment = tgui_input_list(user, "Выберите наказание.", "БОЖЬЯ КАРА", GLOB.smites)
 	if(!punishment)
 		return
 	var/smite_path = GLOB.smites[punishment]

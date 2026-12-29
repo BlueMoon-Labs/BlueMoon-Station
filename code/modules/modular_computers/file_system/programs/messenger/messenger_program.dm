@@ -548,7 +548,7 @@ GLOBAL_VAR_INIT(pda_messenger_directory_time, -1)
 	if(user.client?.prefs.tgui_input_verbs)
 		input_message = tgui_input_text(user, input_desc, input_title, max_length = MAX_MESSAGE_LEN, encode = FALSE)
 	else
-		input_message = stripped_input(user, input_desc, input_title)
+		input_message = stripped_input(user, input_desc, input_title, strict_byond = TRUE)
 	if(!input_message)
 		return
 	send_message(user, input_message, list(chat))

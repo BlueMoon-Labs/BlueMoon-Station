@@ -209,7 +209,7 @@
 	if(isnull(network))
 		return
 
-	for(var/obj/machinery/computer/security/telescreen/entertainment/monitor in GLOB.machines)
+	for(var/obj/machinery/computer/security/telescreen/entertainment/monitor in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/security/telescreen/entertainment))
 		if(QDELETED(monitor))
 			continue
 		if(isnull(monitor.network))

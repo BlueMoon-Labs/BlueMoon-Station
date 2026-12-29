@@ -1,3 +1,53 @@
+#define BORG_LAW_SYNC_WINDOW (60 SECONDS)
+
+/mob/living/silicon/robot
+	var/waiting_for_initial_ai = FALSE
+	var/law_sync_deadline
+
+/mob/living/silicon/robot/proc/connect_job_cyborg()
+	if(QDELETED(src) || !waiting_for_initial_ai || connected_ai || stat == DEAD || shell || emagged || scrambledcodes || wires.is_cut(WIRE_AI))
+		return
+	var/mob/living/silicon/ai/core = select_active_ai_with_fewest_borgs()
+	if(!core)
+		return
+	// Привязка и обмен снимками работают независимо от протокола LawSync.
+	lawupdate = FALSE
+	set_connected_ai(core)
+	picturesync()
+	to_chat(src, span_notice("Установлена связь с ИИ [core]. До подтверждения синхронизации действуют ваши законы."))
+	law_sync_deadline = world.time + BORG_LAW_SYNC_WINDOW
+	var/mob/recipient = core.deployed_shell || core
+	var/borg_name = html_encode(name)
+	if(recipient == core)
+		borg_name = "<a href='?src=[REF(core)];track=[url_encode(name)]'>[borg_name]</a>"
+	var/sync_link = "<a href='?src=[REF(src)];initial_laws=sync'>Синхронизировать</a>"
+	var/keep_link = "<a href='?src=[REF(src)];initial_laws=keep'>Оставить текущие</a>"
+	to_chat(recipient, span_notice("Подключён киборг <b>[borg_name]</b>. Синхронизировать его законы с вашими? Если вы не ответите за 60 секунд, киборг сохранит свои законы.<br>[sync_link] | [keep_link]"))
+
+/mob/living/silicon/robot/proc/answer_law_sync(mob/user, choice)
+	var/mob/living/silicon/ai/core = connected_ai
+	if(QDELETED(core) || !user?.client || (user != core && user != core.deployed_shell) || user.incapacitated())
+		return
+	if(!law_sync_deadline || world.time >= law_sync_deadline)
+		to_chat(user, span_warning("Запрос синхронизации законов [src] уже закрыт."))
+		return
+	if(choice != "sync" && choice != "keep")
+		return
+	if(core.stat != CONSCIOUS || core.control_disabled || !core.laws || stat == DEAD || shell || emagged || scrambledcodes || lawupdate || wires.is_cut(WIRE_AI) || wires.is_cut(WIRE_LAWSYNC))
+		to_chat(user, span_warning("Синхронизация законов [src] недоступна."))
+		return
+	// Без подтверждения LawSync остаётся выключенным, поэтому таймер для отката не нужен.
+	law_sync_deadline = null
+	if(choice == "keep")
+		to_chat(user, span_notice("Киборг [src] сохранил свои законы."))
+		to_chat(src, span_notice("ИИ [core] оставил ваши законы без изменений."))
+		return
+	lawupdate = TRUE
+	lawsync(TRUE)
+	to_chat(user, span_notice("Синхронизация законов с киборгом [src] включена."))
+
+#undef BORG_LAW_SYNC_WINDOW
+
 // (FILE EDIT) Pe4henika bluemoon 01.03.2026
 /mob/living/silicon/robot/verb/cmd_show_laws()
 	set category = "Robot Commands"

@@ -187,7 +187,7 @@
 	if(!possible_targets.len)
 		to_chat(invoker, "<span class='warning'>Нет других подходящих целей для пространственного портала!</span>")
 		return FALSE
-	var/input_target_key = input(invoker, "Выберите цель, с которой нужно создать разлом.", "Пространственный портал") as null|anything in possible_targets
+	var/input_target_key = tgui_input_list(invoker, "Выберите цель, с которой нужно создать разлом.", "Пространственный портал", possible_targets)
 	var/atom/movable/target = possible_targets[input_target_key]
 	if(!src || !input_target_key || !invoker || !invoker.canUseTopic(src, !issilicon(invoker)) || !is_servant_of_ratvar(invoker) || (isitem(src) && invoker.get_active_held_item() != src) || !invoker.can_speak_vocal())
 		return FALSE //if any of the involved things no longer exist, the invoker is stunned, too far away to use the object, or does not serve ratvar, or if the object is an item and not in the mob's active hand, fail

@@ -1124,7 +1124,7 @@
 	if(!originator?.linked_mobs[living_owner])
 		CRASH("Uh oh the mansus link got somehow activated without it being linked to a raw prophet or the mob not being in a list of mobs that should be able to do it.")
 
-	var/message = sanitize(input("Сообщение:", "Телепатия Мансуса") as text|null)
+	var/message = sanitize(tgui_input_text(usr, "Сообщение:", "Телепатия Мансуса", trim_input = FALSE))
 
 	if(QDELETED(living_owner))
 		return

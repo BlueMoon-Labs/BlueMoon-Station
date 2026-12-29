@@ -12,6 +12,7 @@ type Category = { icon: string; name?: string };
 type ProductRecord = {
   path: string;
   name: string;
+  desc?: string;
   price: number;
   max_amount: number;
   ref: string;
@@ -51,6 +52,7 @@ type VendingData = {
   point_vendor?: BooleanLike;
   point_label?: string;
   discount?: number;
+  track_stock?: BooleanLike;
 };
 
 export const Vending = () => {
@@ -200,10 +202,15 @@ export const UserDetails = () => {
 const VendingProduct = (props: { custom: boolean; product: Product }) => {
   const { act, data } = useBackend<VendingData>();
   const { custom, product } = props;
-  const { access, department, jobDiscount, onstation, user, stock = {}, free_stock = {}, point_vendor } = data;
+  const { access, department, jobDiscount, onstation, user, stock = {}, free_stock = {}, point_vendor, track_stock } = data;
   const record = 'ref' in product ? product : undefined;
   // Остатки привязаны к записи: одинаковые названия и пути не объединяют товары.
-  const remaining = point_vendor ? Infinity : 'amount' in product ? product.amount : stock[product.ref] ?? 0;
+  const tracked = !point_vendor || !!track_stock;
+  const remaining = point_vendor && !track_stock
+    ? Infinity
+    : 'amount' in product
+      ? product.amount
+      : stock[product.ref] ?? 0;
   const free = custom
     ? !!access || product.price === 0
     : !onstation || product.price === 0 || !!(record && free_stock[record.ref]);
@@ -228,14 +235,14 @@ const VendingProduct = (props: { custom: boolean; product: Product }) => {
       base64={'img' in product ? product.img : undefined}
       asset={record ? ['vending32x32', record.path] : undefined}
       disabled={disabled}
-      tooltip={`${displayName} — ${priceLabel}${point_vendor ? '' : `, ${remaining} шт.`}${disabledReason ? ` — ${disabledReason}` : ''}`}
+      tooltip={`${displayName}${record?.desc ? ` — ${record.desc}` : ''} — ${priceLabel}${tracked ? `, ${remaining} шт.` : ''}${disabledReason ? ` — ${disabledReason}` : ''}`}
       tooltipPosition="bottom"
       buttonsAlt={!fluid && (
         <Stack fontSize={0.8}>
           <Stack.Item grow minWidth={0} textAlign="left" color={priceColor} style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {free ? <Icon name="gift" /> : priceLabel}
           </Stack.Item>
-          {!point_vendor && <Stack.Item shrink={0} color={remaining <= 0 ? 'red' : 'lightgray'}>x{remaining}</Stack.Item>}
+          {tracked && <Stack.Item shrink={0} color={remaining <= 0 ? 'red' : 'lightgray'}>x{remaining}</Stack.Item>}
         </Stack>
       )}
       onClick={() => custom
@@ -244,7 +251,7 @@ const VendingProduct = (props: { custom: boolean; product: Product }) => {
       {fluid ? (
         <Stack align="center" textAlign="right">
           <Stack.Item grow textAlign="left">{displayName}</Stack.Item>
-          {!point_vendor && <Stack.Item color={remaining <= 0 ? 'red' : 'label'} fontSize={0.8}>{remaining} шт.</Stack.Item>}
+          {tracked && <Stack.Item color={remaining <= 0 ? 'red' : 'label'} fontSize={0.8}>{remaining} шт.</Stack.Item>}
           <Stack.Item color={priceColor} fontSize={0.85}>{free ? <Icon name="gift" /> : priceLabel}</Stack.Item>
         </Stack>
       ) : displayName}

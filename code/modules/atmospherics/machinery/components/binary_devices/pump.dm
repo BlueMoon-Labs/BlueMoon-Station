@@ -162,7 +162,7 @@
 				pressure = MAX_OUTPUT_PRESSURE
 				. = TRUE
 			else if(pressure == "input")
-				pressure = input("New output pressure (0-[MAX_OUTPUT_PRESSURE] kPa):", name, target_pressure) as num|null
+				pressure = tgui_input_number(usr, "Новое выходное давление (0–[MAX_OUTPUT_PRESSURE] кПа):", name, target_pressure)
 				if(!isnull(pressure) && !..())
 					. = TRUE
 			else if(text2num(pressure) != null)

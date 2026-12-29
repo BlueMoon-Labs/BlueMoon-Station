@@ -54,8 +54,8 @@
 	if(!SSticker.mode)
 		to_chat(user, "Can't become a drone before the game has started.")
 		return
-	var/be_drone = alert("Become a drone? (Warning, You can no longer be cloned!)",,"Да","Нет")
-	if(be_drone == "Нет" || QDELETED(src) || !isobserver(user))
+	var/be_drone = tgui_alert(usr, "Стать дроном? Внимание: вас больше нельзя будет клонировать!", null, list("Да", "Нет"))
+	if(be_drone != "Да" || QDELETED(src) || !isobserver(user))
 		return
 	var/mob/living/simple_animal/drone/D = new drone_type(get_turf(loc))
 	if(!D.default_hatmask && seasonal_hats && possible_seasonal_hats.len)

@@ -724,29 +724,43 @@
 	#undef SAFE_THRESHOLD_RATIO
 
 /obj/item/organ/lungs/slime
-	name = "vacuole"
+	name = "slime vacuole"
+	ru_name = "вакуоль слайма"
+	ru_name_capital = "Вакуоль слайма"
 	icon_state = "lungs-s"
-	desc = "A large organelle designed to store oxygen and other important gasses."
+	desc = "Крупный органоид, запасающий кислород и другие важные газы, а также усваивающий плазму."
+	zone = BODY_ZONE_CHEST
+	organ_flags = ORGAN_UNREMOVABLE
 
-	cold_level_1_threshold = 285 // Remember when slimes used to be succeptable to cold? Well....
+	cold_level_1_threshold = 285
 	cold_level_2_threshold = 260
 	cold_level_3_threshold = 230
 
 	maxHealth = 250
 
-/obj/item/organ/lungs/ashwalker/populate_gas_info()
-	..()
+/obj/item/organ/lungs/slime/populate_gas_info()
+	. = ..()
 	gas_max -= GAS_PLASMA
 
 /obj/item/organ/lungs/slime/check_breath(datum/gas_mixture/breath, mob/living/carbon/human/H)
 	. = ..()
-	if (breath)
-		var/total_moles = breath.total_moles()
-		if(!total_moles)
-			return
-		var/pressure = breath.return_pressure()
-		var/plasma_pp = PP(breath, GAS_PLASMA)
-		owner.adjust_integration_blood(0.2 * plasma_pp) // 10/s when breathing literally nothing but plasma, which will suffocate you.
+	if(!. || !breath)
+		return
+	var/total_moles = breath.total_moles()
+	if(!total_moles)
+		return
+	var/pressure = breath.return_pressure()
+	var/plasma_pp = PP(breath, GAS_PLASMA)
+	absorb_plasma(0.2 * plasma_pp)
+
+/obj/item/organ/lungs/slime/proc/absorb_plasma(amount)
+	if(!owner || owner.stat == DEAD)
+		return
+	owner.blood_volume = min(BLOOD_VOLUME_MAXIMUM, owner.blood_volume + amount)
+
+/obj/item/organ/lungs/ashwalker/populate_gas_info()
+	..()
+	gas_max -= GAS_PLASMA
 
 /obj/item/organ/lungs/yamerol
 	name = "Yamerol lungs"

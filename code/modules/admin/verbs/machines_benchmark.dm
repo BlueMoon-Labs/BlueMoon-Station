@@ -22,12 +22,12 @@ GLOBAL_PROTECT(machines_benchmark_run)
 	var/datum/machines_benchmark/current = GLOB.machines_benchmark_run
 	if(current)
 		var/remaining_minutes = round((current.end_at - world.time) / (1 MINUTES), 0.1)
-		var/choice = alert(usr, "Бенчмарк уже идёт: [current.sample_count] сэмплов, осталось ~[remaining_minutes] мин.\nФайл: [current.file_path]", "Machines Benchmark", "Продолжить", "Остановить и сохранить")
+		var/choice = tgui_alert(usr, "Бенчмарк уже идёт: [current.sample_count] сэмплов, осталось ~[remaining_minutes] мин.\nФайл: [current.file_path]", "Измерение производительности машин", list("Продолжить", "Остановить и сохранить"))
 		if(choice == "Остановить и сохранить" && GLOB.machines_benchmark_run == current)
 			current.finish("stopped early by [key_name(usr)]")
 		return
 
-	var/minutes = input(usr, "Длительность бенчмарка в минутах", "Machines Benchmark", 10) as null|num
+	var/minutes = tgui_input_number(usr, "Длительность измерения в минутах", "Измерение производительности машин", 10)
 	if(!minutes)
 		return
 	minutes = clamp(minutes, 1, 120)

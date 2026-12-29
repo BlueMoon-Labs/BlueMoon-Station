@@ -70,7 +70,7 @@
 	log_admin("[key_name(user)] устанавливает объявление на лобби BlueMoon.")
 	message_admins("[key_name_admin(user)] устанавливает объявление на лобби.")
 
-	var/new_notice = input(user, "Введите текст объявления (пусто = убрать):", "Объявление на лобби", SStitle_bm.current_notice) as text|null
+	var/new_notice = tgui_input_text(user, "Введите текст объявления (пусто = убрать):", "Объявление на лобби", SStitle_bm.current_notice, trim_input = FALSE)
 	if(isnull(new_notice))
 		return
 	if(!SStitle_bm)
@@ -112,7 +112,7 @@
 	else
 		input_hint = "Прямая ссылка на GIF/JPG/PNG:"
 
-	var/media_url = input(user, input_hint, "URL медиа") as text|null
+	var/media_url = tgui_input_text(user, input_hint, "URL медиа", trim_input = FALSE)
 	if(!media_url)
 		return
 	media_url = trim(media_url)  // убираем пробелы и переносы строк

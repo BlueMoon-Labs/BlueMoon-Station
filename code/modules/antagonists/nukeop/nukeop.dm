@@ -162,7 +162,7 @@
 
 /datum/antagonist/nukeop/proc/admin_tell_code(mob/admin)
 	var/code
-	for(var/obj/machinery/nuclearbomb/bombue in GLOB.machines)
+	for(var/obj/machinery/nuclearbomb/bombue in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/nuclearbomb))
 		if(!is_antag_training_atom(bombue) && length(bombue.r_code) <= 5 && bombue.r_code != initial(bombue.r_code))
 			code = bombue.r_code
 			break
@@ -179,7 +179,7 @@
 /datum/antagonist/nukeop/leader/proc/admin_force_war(mob/admin)
 	var/obj/item/nuclear_challenge/challenge = locate() in owner.current?.GetAllContents()
 	if(challenge)
-		challenge.force_war()
+		challenge.force_war(nuke_team)
 	else
 		to_chat(admin, span_warning("Nuclear challenge not found in leader's inventory."))
 

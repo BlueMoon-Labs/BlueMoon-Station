@@ -106,14 +106,20 @@
 				atmos_machines += A
 	// Атомы шаблона меняют смежность по одному (окно уже встало, вентилятор ещё нет): перепад судить по готовой геометрии.
 	SSair.StartLoadingMap()
-	for(var/L in border)
-		var/turf/T = L
-		T.air_update_turf(TRUE) //calculate adjacent turfs along the border to prevent runtimes
+	try
+		for(var/L in border)
+			var/turf/T = L
+			T.air_update_turf(TRUE) //calculate adjacent turfs along the border to prevent runtimes
 
-	SSmapping.reg_in_areas_in_z(areas, seen_areas)
-	SSatoms.InitializeAtoms(atoms)
-	SSmachines.setup_template_powernets(cables)
-	SSair.setup_template_machinery(atmos_machines)
+		SSmapping.reg_in_areas_in_z(areas, seen_areas)
+		// Декали и спавнеры удаляются в Initialize(): список не должен держать их весь проход загрузки.
+		SSatoms.InitializeAtoms(atoms, release_processed = TRUE)
+		atoms.Cut()
+		SSmachines.setup_template_powernets(cables)
+		SSair.setup_template_machinery(atmos_machines)
+	catch(var/exception/load_error)
+		SSair.StopLoadingMap()
+		throw load_error
 	SSair.StopLoadingMap()
 
 /// Грузит шаблон новыми z-уровнями, по одному на каждый z в файле, и сцепляет соседние этажи в связку.
@@ -143,20 +149,25 @@
 
 	// Пробуждения от смежности копятся до конца initTemplateBounds(): там геометрия готова.
 	SSair.StartLoadingMap()
-	var/datum/parsed_map/parsed = load_map(file(mappath), x, y, first_level.z_value, no_changeturf=(SSatoms.initialized == INITIALIZATION_INSSATOMS), placeOnTop = TRUE, orientation = orientation)
-	var/list/bounds = parsed.bounds
-	if(!bounds)
+	var/datum/parsed_map/parsed
+	try
+		parsed = load_map(file(mappath), x, y, first_level.z_value, no_changeturf=(SSatoms.initialized == INITIALIZATION_INSSATOMS), placeOnTop = TRUE, orientation = orientation)
+		if(!parsed?.bounds)
+			SSair.StopLoadingMap()
+			SSmapping.loading_template = previous_template
+			return FALSE
+
+		if(link_stack)
+			link_template_stack(created)
+
+		repopulate_sorted_areas()
+
+		// Инициализация тоже может прерваться исключением: внешний уровень загрузки снимаем в catch.
+		parsed.initTemplateBounds()
+	catch(var/exception/load_error)
 		SSair.StopLoadingMap()
 		SSmapping.loading_template = previous_template
-		return FALSE
-
-	if(link_stack)
-		link_template_stack(created)
-
-	repopulate_sorted_areas()
-
-	//initialize things that are normally initialized after map load
-	parsed.initTemplateBounds()
+		throw load_error
 	SSair.StopLoadingMap()
 	for(var/datum/space_level/level as anything in created)
 		smooth_zlevel(level.z_value)
@@ -264,19 +275,23 @@
 		record_synchronous_map_phase("map model cache", cache_started_ms, cache_started_world_time)
 	// Пробуждения от смежности копятся до конца initTemplateBounds(): там геометрия готова.
 	SSair.StartLoadingMap()
-	if(!parsed.load(T.x, T.y, T.z, cropMap=TRUE, no_changeturf=(no_changeturf_override != null ? no_changeturf_override : (SSatoms.initialized == INITIALIZATION_INSSATOMS)), placeOnTop=TRUE, orientation = orientation, annihilate_tiles = (annihilate == MAP_TEMPLATE_ANNIHILATE_LOADING)))
-		SSair.StopLoadingMap()
-		return
-	var/list/bounds = parsed.bounds
-	if(!bounds)
-		SSair.StopLoadingMap()
-		return
+	var/list/bounds
+	try
+		if(!parsed.load(T.x, T.y, T.z, cropMap=TRUE, no_changeturf=(no_changeturf_override != null ? no_changeturf_override : (SSatoms.initialized == INITIALIZATION_INSSATOMS)), placeOnTop=TRUE, orientation = orientation, annihilate_tiles = (annihilate == MAP_TEMPLATE_ANNIHILATE_LOADING)))
+			SSair.StopLoadingMap()
+			return
+		bounds = parsed.bounds
+		if(!bounds)
+			SSair.StopLoadingMap()
+			return
 
-	if(!SSmapping.loading_ruins) //Will be done manually during mapping ss init
-		repopulate_sorted_areas()
+		if(!SSmapping.loading_ruins) //Will be done manually during mapping ss init
+			repopulate_sorted_areas()
 
-	//initialize things that are normally initialized after map load
-	parsed.initTemplateBounds()
+		parsed.initTemplateBounds()
+	catch(var/exception/load_error)
+		SSair.StopLoadingMap()
+		throw load_error
 	SSair.StopLoadingMap()
 
 	log_game("[name] loaded at [T.x],[T.y],[T.z]")

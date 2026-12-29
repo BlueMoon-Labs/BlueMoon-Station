@@ -99,7 +99,7 @@
 	find_machine()
 
 /obj/item/assembly/control/ticket_machine/proc/find_machine() //Locate the one to which we're linked
-	for(var/obj/machinery/ticket_machine/ticketsplease in GLOB.machines)
+	for(var/obj/machinery/ticket_machine/ticketsplease in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/ticket_machine))
 		if(ticketsplease.id == id)
 			linked = WEAKREF(ticketsplease)
 	if(linked)

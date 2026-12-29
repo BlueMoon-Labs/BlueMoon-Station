@@ -64,6 +64,50 @@
 		for(var/datum/mind/assigned_mind as anything in rule.assigned)
 			TEST_ASSERT_EQUAL(assigned_mind.special_role, ROLE_HERETIC, "Каждый выбранный кандидат должен получить роль еретика")
 
+// Фиксированная пятёрка доступна только тяжёлым профилям и не складывается с обычными еретиками.
+/datum/unit_test/dynamic_heretic_quintet/Run()
+	var/datum/game_mode/dynamic/test_mode = allocate(/datum/game_mode/dynamic)
+	var/datum/dynamic_ruleset/roundstart/heretics/ordinary = allocate(/datum/dynamic_ruleset/roundstart/heretics)
+	var/datum/dynamic_ruleset/roundstart/heretics/quintet/rule = allocate(/datum/dynamic_ruleset/roundstart/heretics/quintet)
+	rule.mode = test_mode
+	TEST_ASSERT_EQUAL(length(rule.required_round_type), 2, "Пятёрка разрешена ровно в двух профилях")
+	for(var/round_type in list(ROUNDTYPE_DYNAMIC_TEAMBASED, ROUNDTYPE_DYNAMIC_HARD))
+		var/datum/director_profile/profile = director_profile_for(round_type)
+		allocated += profile
+		TEST_ASSERT(round_type in rule.required_round_type, "Пятёрка доступна в [round_type]")
+		TEST_ASSERT(rule.cost <= profile.roundstart_budget_min, "Стартовый бюджет [round_type] покрывает пятёрку")
+		TEST_ASSERT(rule.acceptable(30, test_mode.estimate_display_threat(profile.roundstart_budget_min, profile.base_drip)), "Пятёрка проходит порог угрозы профиля при 30 готовых игроках")
+	TEST_ASSERT(!rule.acceptable(29, 100), "Ниже 30 готовых пятёрка не выпадает")
+	TEST_ASSERT(test_mode.check_blocking(ordinary.blocking_rules, list(rule)), "Обычные еретики блокируются уже выбранной пятёркой")
+	TEST_ASSERT(test_mode.check_blocking(rule.blocking_rules, list(ordinary)), "Пятёрка блокируется уже выбранными обычными еретиками")
+	TEST_ASSERT_EQUAL(rule.antag_flag, ordinary.antag_flag, "Пятёрка использует обычное согласие на еретика")
+	TEST_ASSERT_EQUAL(rule.antag_datum, ordinary.antag_datum, "Каждый получает обычную роль еретика")
+	TEST_ASSERT(rule.weight > 0 && rule.enabled && !rule.admin_only, "Пятёрка участвует в естественном выборе")
+
+	for(var/candidate_count in list(4, 5, 7))
+		var/datum/dynamic_ruleset/roundstart/heretics/quintet/attempt = allocate(/datum/dynamic_ruleset/roundstart/heretics/quintet)
+		attempt.mode = test_mode
+		for(var/index in 1 to candidate_count)
+			var/mob/living/carbon/human/candidate = allocate(/mob/living/carbon/human)
+			candidate.mind_initialize()
+			allocated += candidate.mind
+			attempt.candidates += candidate
+		attempt.scale_up(30, 20)
+		TEST_ASSERT_EQUAL(attempt.scaled_times, 0, "Пятёрка не масштабируется")
+		if(candidate_count < 5)
+			TEST_ASSERT(!attempt.ready(30), "Четырёх кандидатов недостаточно")
+			TEST_ASSERT(!attempt.pre_execute(30), "Недостаток кандидатов не приводит к частичному назначению")
+			TEST_ASSERT_EQUAL(length(attempt.assigned), 0, "При отказе никто не выбран")
+			for(var/mob/candidate as anything in attempt.candidates)
+				TEST_ASSERT_NULL(candidate.mind.special_role, "Отказ не меняет роль кандидата")
+			continue
+		TEST_ASSERT(attempt.ready(30), "Пять и более кандидатов позволяют выбрать пятёрку")
+		TEST_ASSERT(attempt.pre_execute(30), "Назначение пятёрки завершается успешно")
+		TEST_ASSERT_EQUAL(length(attempt.assigned), 5, "Выбрано ровно пять разных разумов")
+		TEST_ASSERT_EQUAL(length(attempt.candidates), candidate_count - 5, "Лишние кандидаты не затронуты")
+		for(var/datum/mind/assigned_mind as anything in attempt.assigned)
+			TEST_ASSERT_EQUAL(assigned_mind.special_role, ROLE_HERETIC, "Выбранный кандидат назначен еретиком")
+
 /// Проверяет, что малф проходит пороги Medium при 15 готовых игроках и минимальной угрозе профиля.
 /datum/unit_test/dynamic_malf_medium_reachable/Run()
 	var/datum/game_mode/dynamic/test_mode = allocate(/datum/game_mode/dynamic)

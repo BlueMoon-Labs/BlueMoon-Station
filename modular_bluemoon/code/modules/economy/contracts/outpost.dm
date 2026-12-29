@@ -154,7 +154,7 @@ GLOBAL_LIST_INIT(econ_outpost_bounty_excluded, list(
 
 /// Экспресс-консоли аванпоста id говорят вслух: слышат те, кто рядом, без радио.
 /proc/econ_outpost_say(id, message)
-	for(var/obj/machinery/computer/cargo/express/console in GLOB.machines)
+	for(var/obj/machinery/computer/cargo/express/console in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/cargo/express))
 		if(console.department_account == id && !(console.machine_stat & (NOPOWER|BROKEN)))
 			console.say(message)
 

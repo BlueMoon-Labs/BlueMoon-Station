@@ -52,7 +52,8 @@ SUBSYSTEM_DEF(atoms)
 		return "инициализация атомов карты, поздних загрузчиков [length(late_loaders)]"
 	return "поздних загрузчиков [length(late_loaders)], в очереди на удаление [length(queued_deletions)]"
 
-/datum/controller/subsystem/atoms/proc/InitializeAtoms(list/atoms)
+// release_processed передаёт владение временным списком: обработанные слоты освобождаются до CHECK_TICK.
+/datum/controller/subsystem/atoms/proc/InitializeAtoms(list/atoms, release_processed = FALSE)
 	if(initialized == INITIALIZATION_INSSATOMS)
 		return
 
@@ -83,7 +84,8 @@ SUBSYSTEM_DEF(atoms)
 			// пока инициализация ползла по CHECK_TICK - как в цикле late_loaders.
 			if(isnull(A))
 				continue
-			if(!(A.flags_1 & INITIALIZED_1))
+			var/needs_initialization = !(A.flags_1 & INITIALIZED_1)
+			if(needs_initialization)
 				#ifdef ATOM_STATISTICS_LOGGING		// --- ATOM STATISTICS LOGGING ---
 				start_time = TICK_USAGE
 				InitAtom(A, mapload_arg)
@@ -92,6 +94,10 @@ SUBSYSTEM_DEF(atoms)
 				#else								// --- END ATOM STATISTICS LOGGING ---
 				InitAtom(A, mapload_arg)
 				#endif
+			if(release_processed)
+				atoms[I] = null
+			A = null
+			if(needs_initialization)
 				CHECK_TICK
 	else
 		count = 0

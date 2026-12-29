@@ -1,12 +1,17 @@
 GLOBAL_VAR_INIT(terrorism, FALSE)
 /client/proc/ak47s() // For when you just can't summon guns worthy of a firefight
-	if(!SSticker.HasRoundStarted())
-		alert("The game hasn't started yet!")
+	if(!check_rights(0))
 		return
-	GLOB.terrorism = TRUE
+	var/datum/admins/action_holder = holder
+	if(!SSticker.HasRoundStarted())
+		tgui_alert(usr, "Игра ещё не началась!", null, list("Ok"))
+		return
 
 //BLUEMOON CHANGES BEGIN
-	var/choice = alert(src, "Только для арены или для всех?","Подумай дважды","Всех", "Арены")
+	var/choice = tgui_alert(src, "Только для арены или для всех?", "Подумай дважды", list("Всех", "Арены"))
+	if(isnull(choice) || !action_holder?.can_continue_admin_action(src, 0))
+		return
+	GLOB.terrorism = TRUE
 	message_admins("[key_name_admin(holder)] активирует AK-47s для [choice]!")
 	for(var/mob/living/carbon/human/H in GLOB.player_list)
 		if(H.stat == DEAD || !(H.client))

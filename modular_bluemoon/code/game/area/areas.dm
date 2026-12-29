@@ -5,11 +5,6 @@
 
 /area/hilbertshotel
 	jukebox_restrain = TRUE
-	var/list/hotel_ambience_tracks = list()
-
-/area/hilbertshotel/ambience
-	name = "Hilberts ambience"
-	ambientsounds = list()
 
 /area/start
 	jukebox_silent = TRUE

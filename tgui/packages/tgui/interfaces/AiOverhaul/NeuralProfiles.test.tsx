@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+
 import { fireEvent, render, screen } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
+
 import { CpuThermalStatus } from './Common';
 import { NeuralProfiles, type WorkProfile } from './NeuralProfiles';
 

@@ -5,10 +5,10 @@
 /datum/smite/aikofication/effect(client/user, mob/living/target)
 	. = ..()
 	if(!ishuman(target))
-		alert(usr, "ERROR: This doesn't look like a human now, does it?")
+		tgui_alert(usr, "ОШИБКА: цель не является человеком.", null, list("ОК"))
 		return
 	var/mob/living/carbon/human/human_target = target
-	switch(input(usr, "What to do now<br>The GLOBAL currently contains [GLOB.dna_for_copying ? GLOB.dna_for_copying.real_name : "Nothing"]", "Setting appearance") as null|anything in list("Save", "Load"))
+	switch(tgui_input_list(usr, "Что сделать? В глобальном образце сейчас: [GLOB.dna_for_copying ? GLOB.dna_for_copying.real_name : "ничего"].", "Настройка внешности", list("Save", "Load"), localize = TRUE))
 		if("Save")
 			if(!GLOB.dna_for_copying || !istype(GLOB.dna_for_copying, /datum/dna))
 				GLOB.dna_for_copying = new
@@ -16,7 +16,7 @@
 			message_admins("[key_name(human_target)]'s dna has been saved into the punishment buffer.")
 		if("Load")
 			if(!GLOB.dna_for_copying || !istype(GLOB.dna_for_copying, /datum/dna))
-				alert(usr, "ERROR: There's nothing to copy!")
+				tgui_alert(usr, "ОШИБКА: нет образца для копирования!", null, list("ОК"))
 				return
 			var/old_name = human_target.real_name
 			GLOB.dna_for_copying.transfer_identity(human_target, TRUE)

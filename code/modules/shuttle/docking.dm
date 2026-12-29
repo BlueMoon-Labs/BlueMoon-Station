@@ -187,7 +187,10 @@
 		var/move_mode = old_turfs[oldT]
 
 		if(move_mode & MOVE_TURF)
-			oldT.onShuttleMove(newT, movement_force, movement_direction) //turfs
+			if(!oldT.onShuttleMove(newT, movement_force, movement_direction))
+				// Пол мог исчезнуть после предполётной проверки; не скребём место несостоявшегося переноса.
+				move_mode &= ~MOVE_TURF
+				old_turfs[oldT] = move_mode
 
 		if(move_mode & MOVE_AREA)
 			var/area/shuttle_area = oldT.loc

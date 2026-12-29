@@ -132,7 +132,9 @@ GLOBAL_VAR_INIT(round_type, ROUNDTYPE_DYNAMIC_MEDIUM)
 	/ BLUEMOON ADD END */
 	// BLUEMOON ADD START
 	if (href_list["round_type_choose"])
-		var/chosen_type = input("Выберите вариацию динамика","Round Type Choose") as null|anything in list(ROUNDTYPE_DYNAMIC_TEAMBASED, ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_MEDIUM, ROUNDTYPE_DYNAMIC_LIGHT)
+		var/chosen_type = tgui_input_list(usr, "Выберите вариант динамического режима.", "Тип раунда", list(ROUNDTYPE_DYNAMIC_TEAMBASED, ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_MEDIUM, ROUNDTYPE_DYNAMIC_LIGHT))
+		if(isnull(chosen_type) || !check_rights(R_ADMIN))
+			return
 		message_admins("[key_name(usr)] изменяет режим игры [GLOB.round_type] на [chosen_type]. Это повлияет только на доступность появления новых антагонистов.")
 		GLOB.round_type = chosen_type
 		GLOB.master_mode = "[chosen_type] (Changed Midgame)"
@@ -140,7 +142,7 @@ GLOBAL_VAR_INIT(round_type, ROUNDTYPE_DYNAMIC_MEDIUM)
 	else if (href_list["no_stacking"])
 		GLOB.dynamic_no_stacking = !GLOB.dynamic_no_stacking
 	else if (href_list["adjustthreat"])
-		var/threatadd = input("Укажите, сколько бюджета добавить директору (отрицательное - убавить).", "Adjust Director Budget", 0) as null|num
+		var/threatadd = tgui_input_number(usr, "Укажите, сколько бюджета добавить директору (отрицательное — убавить).", "Бюджет директора", 0)
 		if(!threatadd)
 			return
 		SSdirector.distribute_to_budgets(threatadd)
@@ -148,9 +150,12 @@ GLOBAL_VAR_INIT(round_type, ROUNDTYPE_DYNAMIC_MEDIUM)
 	else if (href_list["threatlog"])
 		show_threatlog(usr)
 	else if (href_list["stacking_limit"])
-		GLOB.dynamic_stacking_limit = input(usr,"Change the threat limit at which round-endings rulesets will start to stack.", "Change stacking limit", null) as num
+		var/stacking_limit = tgui_input_number(usr, "Задайте порог угрозы, после которого разрешены одновременные сценарии завершения раунда.", "Порог совмещения сценариев", null)
+		if(isnull(stacking_limit) || !check_rights(R_ADMIN))
+			return
+		GLOB.dynamic_stacking_limit = stacking_limit
 	else if(href_list["force_latejoin_rule"])
-		var/added_rule = input(usr,"What ruleset do you want to force upon the next latejoiner? This will bypass threat level and population restrictions.", "Rigging Latejoin", null) as null|anything in sortNames(init_rulesets(/datum/dynamic_ruleset/latejoin))
+		var/added_rule = tgui_input_list(usr, "Какой сценарий назначить следующему вошедшему игроку? Ограничения угрозы и онлайна будут проигнорированы.", "Принудительный сценарий позднего входа", sortNames(init_rulesets(/datum/dynamic_ruleset/latejoin)))
 		if (!added_rule)
 			return
 		forced_latejoin_rule = added_rule
@@ -161,7 +166,7 @@ GLOBAL_VAR_INIT(round_type, ROUNDTYPE_DYNAMIC_MEDIUM)
 		log_admin("[key_name(usr)] cleared the forced latejoin ruleset.")
 		message_admins("[key_name(usr)] cleared the forced latejoin ruleset.")
 	else if(href_list["force_midround_rule"])
-		var/added_rule = input(usr,"What ruleset do you want to force right now? This will bypass threat level and population restrictions.", "Execute Ruleset", null) as null|anything in sortNames(init_rulesets(/datum/dynamic_ruleset/midround))
+		var/added_rule = tgui_input_list(usr, "Какой сценарий запустить сейчас? Ограничения угрозы и онлайна будут проигнорированы.", "Запуск сценария", sortNames(init_rulesets(/datum/dynamic_ruleset/midround)))
 		if (!added_rule)
 			return
 		// То же предупреждение о насыщении, что и у форса событий: рулсет поверх

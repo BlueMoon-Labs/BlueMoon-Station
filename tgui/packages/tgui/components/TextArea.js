@@ -10,7 +10,7 @@ import { classes } from 'common/react';
 import { Component, createRef } from 'react';
 
 import { Box } from './Box';
-import { toInputValue } from './Input';
+import { focusInputOnMount, toInputValue } from './Input';
 
 export class TextArea extends Component {
   constructor(props, context) {
@@ -136,9 +136,13 @@ export class TextArea extends Component {
     if (input) {
       input.value = toInputValue(nextValue);
     }
-    if (this.props.autoFocus) {
-      setTimeout(() => input.focus(), 1);
+    if (this.props.autoFocus || this.props.autoSelect) {
+      this.cancelFocus = focusInputOnMount(input, this.props.autoSelect);
     }
+  }
+
+  componentWillUnmount() {
+    this.cancelFocus?.();
   }
 
   componentDidUpdate(prevProps, prevState) {
@@ -162,6 +166,8 @@ export class TextArea extends Component {
   render() {
     // Input only props
     const {
+      autoFocus,
+      autoSelect,
       onChange,
       onKeyDown,
       onKeyPress,

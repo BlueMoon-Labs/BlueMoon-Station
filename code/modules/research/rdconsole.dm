@@ -127,7 +127,7 @@ Nothing else in the console has ID requirements.
 	if(stored_research)
 		stored_research.consoles_accessing -= src
 	//BLUEMOON ADD: снимаем обратную ссылку у экспериментаторов, привязанных к консоли; очистку linked_console при Destroy самих устройств сохраняет /obj/machinery/rnd/Destroy()
-	for(var/obj/machinery/rnd/experimentor/experimentor in GLOB.machines)
+	for(var/obj/machinery/rnd/experimentor/experimentor in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/rnd/experimentor))
 		if(experimentor.linked_console == src)
 			experimentor.linked_console = null
 	//BLUEMOON ADD END

@@ -439,7 +439,7 @@
 	if(can_author_ghost_role_laws(user))
 		choices["Собственный свод законов (гост-роль)"] = "custom"
 
-	var/picked = input(user, "Выберите законы для создаваемого киборга. Автономные своды отключают связь законов с ИИ.", "Программирование позитронного мозга") as null|anything in choices
+	var/picked = tgui_input_list(user, "Выберите законы для создаваемого киборга. Автономные своды отключают связь законов с ИИ.", "Программирование позитронного мозга", choices)
 	if(!picked || !posibrain_law_setup_valid(user, P))
 		return null
 	var/mode = choices[picked]
@@ -460,7 +460,7 @@
 			if(law_cap < 1)
 				to_chat(user, span_warning("На сервере отключено добавление законов."))
 				return null
-			var/law_count = input(user, "Введите количество законов (1-[law_cap]).", "Собственный свод", 3) as null|num
+			var/law_count = tgui_input_number(user, "Введите количество законов (1-[law_cap]).", "Собственный свод", 3)
 			if(isnull(law_count) || !posibrain_law_setup_valid(user, P) || !can_author_ghost_role_laws(user))
 				return null
 			law_count = clamp(round(law_count), 1, law_cap)
@@ -538,7 +538,10 @@
 		return
 
 	if(href_list["Name"])
-		var/new_name = reject_bad_name(input(usr, "Enter new designation. Set to blank to reset to default.", "Cyborg Debug", src.created_name),1)
+		var/entered_name = tgui_input_text(usr, "Введите новое обозначение. Пустое поле восстанавливает значение по умолчанию.", "Отладка киборга", src.created_name, trim_input = FALSE)
+		if(isnull(entered_name))
+			return
+		var/new_name = reject_bad_name(entered_name, 1)
 		if(!in_range(src, usr) && src.loc != usr)
 			return
 		if(new_name)

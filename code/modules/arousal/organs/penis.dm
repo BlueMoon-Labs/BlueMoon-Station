@@ -56,7 +56,7 @@
 /obj/item/organ/genital/penis/proc/get_display_overlay(layer = FLOAT_LAYER)
 	var/mob/living/carbon/human/wearer = owner
 	var/datum/dna/dna = wearer?.dna
-	var/datum/sprite_accessory/penis/accessory = GLOB.cock_shapes_list[shape]
+	var/datum/sprite_accessory/genitals/penis/accessory = GLOB.cock_shapes_list[shape]
 	if(!dna || !accessory || accessory.icon_state == "none")
 		return null
 
@@ -171,7 +171,7 @@
 	. = ..()
 	update_knotting_from_shape()
 
-	var/datum/sprite_accessory/penis/S = GLOB.cock_shapes_list[shape]
+	var/datum/sprite_accessory/genitals/penis/S = GLOB.cock_shapes_list[shape]
 
 	// визуал
 	var/icon_shape = S ? S.icon_state : "human"

@@ -30,7 +30,7 @@
 				beaker = null
 				. = TRUE
 		if("input")
-			var/input_reagent = replacetext(lowertext(input("Enter the name of any reagent", "Input") as text|null), " ", "") //95% of the time, the reagent id is a lowercase/no spaces version of the name
+			var/input_reagent = replacetext(lowertext(tgui_input_text(usr, "Введите название реагента.", "Реагент", trim_input = FALSE)), " ", "") // Идентификатор обычно совпадает с именем в нижнем регистре без пробелов.
 
 			if (isnull(input_reagent))
 				return

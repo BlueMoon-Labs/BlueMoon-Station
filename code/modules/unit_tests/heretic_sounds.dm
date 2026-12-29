@@ -44,7 +44,7 @@
 	user.put_in_active_hand(blade)
 	user.a_intent = INTENT_HARM
 	blade.melee_attack_chain(user, victim)
-	TEST_ASSERT(blade.hitsound in ear.heard, "Удар пепельным клинком звучит набором Пепла.")
+	TEST_ASSERT(ear.heard_effect(blade.hitsound), "Удар пепельным клинком звучит набором Пепла.")
 	var/datum/sound_effect/effect = GLOB.sfx_datum_by_key[blade.hitsound]
 	var/list/picked = list()
 	for(var/i in 1 to 60)

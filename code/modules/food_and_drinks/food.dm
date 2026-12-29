@@ -31,7 +31,16 @@
 		if(ishuman(M))
 			var/mob/living/carbon/human/H = M
 			if(!HAS_TRAIT(H, TRAIT_AGEUSIA))
-				if(foodtype & H.dna.species.toxic_food)
+				if(HAS_TRAIT(src, TRAIT_FOOD_SILVER))
+					if(!isjellyperson(H))
+						to_chat(H, span_warning("Что за странная на вид еда? От неё становится дурно."))
+						H.adjust_disgust(25 + 30 * fraction)
+						SEND_SIGNAL(H, COMSIG_ADD_MOOD_EVENT, "toxic_food", /datum/mood_event/disgusting_food)
+					else
+						to_chat(H, span_notice("Блюдо из серебряного экстракта! Настоящий деликатес."))
+						H.adjust_disgust(-5 - 2.5 * fraction)
+						SEND_SIGNAL(H, COMSIG_ADD_MOOD_EVENT, "fav_food", /datum/mood_event/favorite_food)
+				else if(foodtype & H.dna.species.toxic_food)
 					to_chat(H,"<span class='warning'>What the hell was that thing?!</span>")
 					H.adjust_disgust(25 + 30 * fraction)
 					SEND_SIGNAL(H, COMSIG_ADD_MOOD_EVENT, "toxic_food", /datum/mood_event/disgusting_food)

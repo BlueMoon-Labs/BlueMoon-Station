@@ -136,15 +136,15 @@
 	TEST_ASSERT(guard && findtext(guard, "usr?.client != owner") && findtext(guard, "owner.holder != src"), "Dialogs require the initiating holder's current owner")
 	TEST_ASSERT(findtext(guard, "!check_rights_for(owner, R_PERMISSIONS)") && findtext(guard, "use_db && !check_rights_for(owner, R_DBRANKS)"), "The editor must retain every right required by the operation")
 	var/list/cases = list(
-		list("edit_rights_topic", "alert(", "if(task != \"add\")"),
-		list("add_admin", "input(", "if(use_db)"),
-		list("remove_admin", "alert(", "run_admin_permission_change("),
-		list("change_admin_rank", "var/new_rank = input(", "if(new_rank == \"*New Rank*\")"),
-		list("change_admin_rank", "\n\t\tnew_rank = input(", "R = rank_names\[new_rank\]"),
+		list("edit_rights_topic", "use_db = tgui_alert(", "if(task != \"add\")"),
+		list("add_admin", "admin_key = tgui_input_text(", "if(use_db)"),
+		list("remove_admin", "tgui_alert(", "run_admin_permission_change("),
+		list("change_admin_rank", "var/new_rank = tgui_input_list(", "if(new_rank == \"*New Rank*\")"),
+		list("change_admin_rank", "\n\t\tnew_rank = tgui_input_text(", "R = rank_names\[new_rank\]"),
 		list("change_admin_flags", "var/new_flags = input_bitfield(", "var/new_exclude_flags = input_bitfield("),
 		list("change_admin_flags", "var/new_exclude_flags = input_bitfield(", "var/new_can_edit_flags = input_bitfield("),
 		list("change_admin_flags", "var/new_can_edit_flags = input_bitfield(", "run_admin_permission_change("),
-		list("remove_rank", "alert(", "run_admin_permission_change("),
+		list("remove_rank", "tgui_alert(", "run_admin_permission_change("),
 	)
 	for(var/list/test_case in cases)
 		var/body = _extract_proc_body(source, "/datum/admins/proc/[test_case[1]](", "\n/datum/")
@@ -198,7 +198,7 @@
 	var/source = read_source_file("code/modules/admin/permissionedit.dm")
 	var/body = _extract_proc_body(source, "/datum/admins/proc/change_admin_rank_locked(", "\n/datum/")
 	body = _extract_proc_body(source, "/datum/admins/proc/change_admin_rank(", "\n/datum/") + body
-	var/dialogue = findtext(body, "new_rank = input(")
+	var/dialogue = findtext(body, "new_rank = tgui_input_list(")
 	var/checked = findtext(body, "!admin_can_assign_rank(rank, R)", dialogue)
 	var/persisted = findtext(body, "!persist_admin_rank(", checked)
 	var/rechecked = findtext(body, "!admin_permission_target_current(admin_ckey, D, expected_rank)", persisted)
@@ -255,7 +255,7 @@
 		var/body = _extract_proc_body(source, "/datum/admins/proc/[proc_name](", "\n/datum/")
 		var/resolved = findtext(body, "D = GLOB.admin_datums\[admin_ckey\]")
 		var/target_check = findtext(body, "!can_edit_admin_target(", resolved)
-		var/dialogue = findtext(body, proc_name == "remove_admin" ? "alert(" : "var/new_rank = input(")
+		var/dialogue = findtext(body, proc_name == "remove_admin" ? "tgui_alert(" : "var/new_rank = tgui_input_list(")
 		var/recheck = findtext(body, "!can_edit_admin_target(", dialogue)
 		var/effect = findtext(body, proc_name == "remove_admin" ? "run_admin_permission_change(" : "R = rank_names\[new_rank\]", dialogue)
 		TEST_ASSERT(resolved && target_check > resolved && dialogue > target_check && recheck > dialogue && effect > recheck, "[proc_name] must resolve the real holder and revalidate the target after input")
@@ -344,7 +344,7 @@
 /datum/unit_test/admin_rank_deletion_is_conditional/Run()
 	var/source = read_source_file("code/modules/admin/permissionedit.dm")
 	var/body = _extract_proc_body(source, "/datum/admins/proc/remove_rank(", "\n/datum/")
-	var/dialogue = findtext(body, "alert(")
+	var/dialogue = findtext(body, "tgui_alert(")
 	var/lock = findtext(body, "run_admin_permission_change(null,", dialogue)
 	TEST_ASSERT(dialogue && lock > dialogue && findtext(body, "list(admin_rank)"), "Rank deletion must take the assignment lock after its dialog")
 	body = _extract_proc_body(source, "/datum/admins/proc/remove_rank_locked(", "\n/datum/")
@@ -417,7 +417,7 @@
 	var/source = read_source_file("code/modules/admin/permissionedit.dm")
 	var/removal = _extract_proc_body(source, "/datum/admins/proc/remove_admin_locked(", "\n/datum/")
 	removal = _extract_proc_body(source, "/datum/admins/proc/remove_admin(", "\n/datum/") + removal
-	var/dialogue = findtext(removal, "alert(")
+	var/dialogue = findtext(removal, "tgui_alert(")
 	var/checked = findtext(removal, "!admin_can_manage_db_target(rank, stored, D == src)", dialogue)
 	var/write = findtext(removal, "DELETE a FROM", checked)
 	TEST_ASSERT(dialogue && checked > dialogue && write > checked, "Removal must recheck the stored hierarchy after confirmation and before writing")
@@ -537,7 +537,7 @@
 		var/entry = _extract_proc_body(source, "/datum/admins/proc/[operation](", "\n/datum/")
 		TEST_ASSERT(findtext(entry, "run_admin_permission_change(admin_ckey,") && findtext(entry, "PROC_REF([operation]_locked)"), "Every target mutation must use the same lock through SQL and live completion")
 		var/locked = _extract_proc_body(source, "/datum/admins/proc/[operation]_locked(", "\n/datum/")
-		TEST_ASSERT(!findtext(locked, "input(") && !findtext(locked, "alert(") && !findtext(locked, "input_bitfield("), "Open dialogs must never hold a permission-change lock")
+		TEST_ASSERT(!findtext(locked, "input(") && !findtext(locked, "alert(") && !findtext(locked, "input_bitfield(") && !findtext(locked, "tgui_input_"), "Операция под блокировкой изменения прав не должна открывать нативные, TGUI- или битовые диалоги")
 		TEST_ASSERT(findtext(locked, "!can_edit_admin_target("), "The locked operation must revalidate the target snapshot after input")
 
 /datum/admins/unit_test_permission_lock/proc/shared_rank_change()
@@ -578,6 +578,7 @@
 	TEST_ASSERT(findtext(locked_assignment, "if(creating_rank && !(R in GLOB.admin_ranks))"), "Failed assignment must preserve a rank that SQL already accepted and registered")
 
 /datum/unit_test/round_control_dialogs_recheck_permissions/Run()
+	// legacy выбирает маршрут Topic, а не нативный диалог: оба обработчика используют TGUI.
 	for(var/legacy in list(TRUE, FALSE))
 		var/source = read_source_file(legacy ? "code/modules/admin/topic.dm" : "code/modules/admin/check_antagonists.dm")
 		var/handler = _extract_proc_body(source, legacy ? "/datum/admins/Topic(" : "/datum/check_antagonists_ui/ui_act(", "\n/datum/")
@@ -586,12 +587,12 @@
 			TEST_ASSERT(findtext(handler, "var/datum/admins/action_holder = action_client.holder"), "The tgui action must also retain the original holder")
 		var/guard_prefix = legacy ? "!can_continue_admin_action" : "!action_holder?.can_continue_admin_action"
 		var/list/cases = list(
-			list("edit_shuttle_time", legacy ? "input(" : "tgui_input_number(", "shuttle.setTimer(", "R_SERVER"),
-			list("alter_midround_time_limit", legacy ? "input(" : "tgui_input_number(", "CONFIG_SET(number/midround_antag_time_check,", "R_ADMIN"),
-			list("alter_midround_life_limit", legacy ? "input(" : "tgui_input_number(", "CONFIG_SET(number/midround_antag_life_check,", "R_ADMIN"),
-			list("delay_round_end", legacy ? "input(" : "tgui_input_text(", "SSticker.set_round_end_delay(", "R_SERVER"),
-			list("end_round", legacy ? "if(alert(usr, \"This will" : "if(tgui_alert(usr, \"Это завершит", legacy ? "if(alert(usr, \"Final Confirmation" : "if(tgui_alert(usr, \"Окончательное", "R_ADMIN"),
-			list("end_round", legacy ? "if(alert(usr, \"Final Confirmation" : "if(tgui_alert(usr, \"Окончательное", "SSticker.force_ending =", "R_ADMIN"),
+			list("edit_shuttle_time", "tgui_input_number(", "shuttle.setTimer(", "R_SERVER"),
+			list("alter_midround_time_limit", "tgui_input_number(", "CONFIG_SET(number/midround_antag_time_check,", "R_ADMIN"),
+			list("alter_midround_life_limit", "tgui_input_number(", "CONFIG_SET(number/midround_antag_life_check,", "R_ADMIN"),
+			list("delay_round_end", "tgui_input_text(", "SSticker.set_round_end_delay(", "R_SERVER"),
+			list("end_round", "if(tgui_alert(usr, \"Это завершит", "if(tgui_alert(usr, \"Окончательное", "R_ADMIN"),
+			list("end_round", "if(tgui_alert(usr, \"Окончательное", "SSticker.force_ending =", "R_ADMIN"),
 		)
 		for(var/list/test_case in cases)
 			var/action = test_case[1]
@@ -611,7 +612,7 @@
 		var/delay_header = legacy ? "\n\telse if(href_list\[\"delay_round_end\"\])" : "\n\t\tif(\"delay_round_end\")"
 		var/next_branch = legacy ? "\n\telse if(" : "\n\t\tif("
 		var/shuttle = _extract_proc_body(source, shuttle_header, next_branch)
-		var/prompt = findtext(shuttle, legacy ? "input(" : "tgui_input_number(")
+		var/prompt = findtext(shuttle, "tgui_input_number(")
 		var/recheck = findtext(shuttle, "SSshuttle.emergency != shuttle || shuttle.mode != shuttle_mode", prompt)
 		var/effect = findtext(shuttle, "shuttle.setTimer(", recheck)
 		TEST_ASSERT(prompt && recheck > prompt && effect > recheck && findtext(shuttle, "QDELETED(shuttle)", prompt), "An old shuttle dialog must not change another shuttle or a later phase")
@@ -661,10 +662,10 @@
 	var/source = read_source_file("code/modules/admin/topic.dm")
 	var/body = _extract_proc_body(source, "\n\telse if(href_list\[\"simplemake\"\])", "\n\telse if(")
 	var/snapshot = findtext(body, "var/list/transform_target = list(")
-	var/confirmation = findtext(body, "switch(alert(")
+	var/confirmation = findtext(body, "switch(tgui_alert(")
 	TEST_ASSERT(snapshot && confirmation > snapshot, "The transformation must capture the body and occupant before its first dialog")
 	var/list/cases = list(
-		list("switch(alert(", "var/posttransformoutfit"),
+		list("switch(tgui_alert(", "var/posttransformoutfit"),
 		list("posttransformoutfit = action_client.robust_dress_shop()", "log_admin("),
 	)
 	for(var/list/test_case in cases)
@@ -695,7 +696,7 @@
 	var/source = read_source_file("code/modules/admin/topic.dm")
 	var/body = _extract_proc_body(source, "\n\telse if(href_list\[\"boot2\"\])", "\n\telse if(")
 	var/snapshot = findtext(body, "var/client/target_client = M.client")
-	var/prompt = findtext(body, "if(alert(usr,")
+	var/prompt = findtext(body, "if(tgui_alert(usr,")
 	var/guard = findtext(body, "!can_continue_admin_action(action_client, R_ADMIN) || QDELETED(M) || !target_client || M.client != target_client", prompt)
 	var/refusal = findtext(body, "return", guard)
 	var/hierarchy = findtext(body, "!check_if_greater_rights_than(target_client)", refusal)
@@ -708,10 +709,10 @@
 	var/source = read_source_file("code/modules/admin/verbs/fps.dm")
 	var/body = _extract_proc_body(source, "/client/proc/set_server_fps(")
 	var/snapshot = findtext(body, "var/datum/admins/action_holder = holder")
-	var/prompt = findtext(body, "var/new_fps = round(input(")
+	var/prompt = findtext(body, "var/new_fps = round(tgui_input_number(")
 	var/input_guard = findtext(body, "!action_holder?.can_continue_admin_action(src, R_DEBUG)", prompt)
 	var/input_refusal = findtext(body, "return", input_guard)
-	var/confirmation = findtext(body, "if(alert(src,", prompt)
+	var/confirmation = findtext(body, "if(tgui_alert(src,", prompt)
 	var/final_guard = findtext(body, "!action_holder?.can_continue_admin_action(src, R_DEBUG)", confirmation)
 	var/final_refusal = findtext(body, "return", final_guard)
 	var/audit_message = findtext(body, "var/msg =", confirmation)
@@ -721,7 +722,7 @@
 	source = read_source_file("code/modules/admin/verbs/reestablish_db_connection.dm")
 	body = _extract_proc_body(source, "/client/proc/reestablish_db_connection(")
 	snapshot = findtext(body, "var/datum/admins/action_holder = holder")
-	confirmation = findtext(body, "var/reconnect = alert(")
+	confirmation = findtext(body, "var/reconnect = tgui_alert(")
 	final_guard = findtext(body, "!action_holder?.can_continue_admin_action(src, R_DEBUG)", confirmation)
 	final_refusal = findtext(body, "return", final_guard)
 	var/disconnect = findtext(body, "SSdbcore.Disconnect()")
@@ -738,11 +739,11 @@
 		var/body = _extract_proc_body(source, test_case[2])
 		var/snapshot = findtext(body, "var/datum/admins/action_holder = holder")
 		var/tgui_prompt = findtext(body, "message = tgui_input_text(")
-		var/native_prompt = findtext(body, "message = stripped_input(")
-		var/guard = findtext(body, "!action_holder?.can_continue_admin_action(src, 0) || !mob", native_prompt)
+		var/stripped_prompt = findtext(body, "message = stripped_input(")
+		var/guard = findtext(body, "!action_holder?.can_continue_admin_action(src, 0) || !mob", stripped_prompt)
 		var/refusal = findtext(body, "return", guard)
-		var/effect = findtext(body, test_case[3], native_prompt)
-		TEST_ASSERT(snapshot && tgui_prompt > snapshot && native_prompt > tgui_prompt && guard > native_prompt && refusal > guard && effect > refusal, "Staff chat must keep its original active holder after both input routes before ping, queue or delivery processing")
+		var/effect = findtext(body, test_case[3], stripped_prompt)
+		TEST_ASSERT(snapshot && tgui_prompt > snapshot && stripped_prompt > tgui_prompt && guard > stripped_prompt && refusal > guard && effect > refusal, "Администраторский чат должен повторно проверять исходного holder после прямого TGUI-ввода и обёртки stripped_input до уведомлений, очередей и отправки")
 	var/deadsay = read_source_file("code/modules/admin/verbs/deadsay.dm")
 	var/prompt = findtext(deadsay, "message = stripped_input(")
 	var/mute_check = findtext(deadsay, "(prefs.muted & MUTE_DEADCHAT)", prompt)
@@ -777,9 +778,9 @@
 /datum/unit_test/legacy_ban_dialogs_recheck_permissions/Run()
 	var/source = read_source_file("code/modules/admin/topic.dm")
 	var/list/cases = list(
-		list("unbanf", "if(alert(", "var/removed = RemoveBan("),
-		list("unbane", "var/ban_choice = alert(", "switch(ban_choice)"),
-		list("unbane", "mins = input(", "if(!IS_FINITE(mins)"),
+		list("unbanf", "if(tgui_alert(", "var/removed = RemoveBan("),
+		list("unbane", "var/ban_choice = tgui_alert(", "switch(ban_choice)"),
+		list("unbane", "mins = tgui_input_number(", "if(!IS_FINITE(mins)"),
 		list("unbane", "duration = GetExp(minutes)", "log_admin_private("),
 		list("unbane", "duration = \"Perma\"", "log_admin_private("),
 	)
@@ -787,7 +788,7 @@
 		var/branch = _extract_proc_body(source, "\n\telse if(href_list\[\"[test_case[1]]\"\])", "\n\telse if(")
 		var/prompt = findtext(branch, test_case[2])
 		if(test_case[2] == "duration = GetExp(minutes)" || test_case[2] == "duration = \"Perma\"")
-			prompt = findtext(branch, "reason = input(", prompt)
+			prompt = findtext(branch, "reason = tgui_input_text(", prompt)
 		var/guard = findtext(branch, "!can_continue_legacy_ban(action_client, banlist, banfolder, ban_entry)", prompt)
 		var/refusal = findtext(branch, "return", guard)
 		var/effect = findtext(branch, test_case[3], prompt)

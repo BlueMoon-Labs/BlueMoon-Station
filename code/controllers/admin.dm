@@ -46,12 +46,18 @@ INITIALIZE_IMMEDIATE(/obj/effect/statclick)
 
 
 // Debug verbs.
-/client/proc/restart_controller(controller in list("Master", "Failsafe"))
+/client/proc/restart_controller(controller = null)
 	set category = "Debug.3) Fixing"
 	set name = "Restart Controller"
 	set desc = "Restart one of the various periodic loop controllers for the game (be careful!)"
 
 	if(!holder)
+		return
+	var/datum/admins/action_holder = holder
+	var/list/controllers = list("Master", "Failsafe")
+	if(isnull(controller))
+		controller = tgui_input_list(src, "Какой контроллер перезапустить?", "Перезапуск контроллера", controllers)
+	if(!(controller in controllers) || !action_holder?.can_continue_admin_action(src, 0))
 		return
 	switch(controller)
 		if("Master")
@@ -80,7 +86,7 @@ INITIALIZE_IMMEDIATE(/obj/effect/statclick)
 		controllers["[controller] (controller.type)"] = controller //we use an associated list to ensure clients can't hold references to controllers
 		controller_choices += "[controller] (controller.type)"
 
-	var/datum/controller/controller_string = input("Select controller to debug", "Debug Controller") as null|anything in controller_choices
+	var/datum/controller/controller_string = tgui_input_list(usr, "Выберите контроллер для отладки.", "Отладка контроллера", controller_choices)
 	var/datum/controller/controller = controllers[controller_string]
 
 	if (!istype(controller))

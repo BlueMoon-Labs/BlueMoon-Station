@@ -640,7 +640,7 @@
 		else
 			candidates -= M
 
-/proc/pollGhostCandidates(Question, jobbanType, datum/game_mode/gametypeCheck, be_special_flag = 0, poll_time = 30 SECONDS, ignore_category = null, flashwindow = TRUE, minimum_required = 1, priority_check, poll_header = null, poll_alert_pic = null, additional_jobban = null, be_special_stage = null)
+/proc/pollGhostCandidates(Question, jobbanType, datum/game_mode/gametypeCheck, be_special_flag = 0, poll_time = 30 SECONDS, ignore_category = null, flashwindow = TRUE, minimum_required = 1, priority_check, poll_header = null, poll_alert_pic = null, additional_jobban = null, be_special_stage = ANTAG_STAGE_MIDROUND)
 	if(!isnum(poll_time) || poll_time <= 0)
 		stack_trace("pollGhostCandidates: invalid poll_time ([poll_time]) — check call site argument order; using 30 SECONDS.")
 		poll_time = 30 SECONDS
@@ -671,7 +671,7 @@
 		candidates = get_all_ghost_role_eligible(priority_only = FALSE)
 		return pollCandidates(Question, jobbanType, gametypeCheck, be_special_flag, poll_time, ignore_category, flashwindow, candidates, poll_header, poll_alert_pic, additional_jobban, be_special_stage)
 
-/proc/pollCandidates(Question, jobbanType, datum/game_mode/gametypeCheck, be_special_flag = 0, poll_time = 300, ignore_category = null, flashwindow = TRUE, list/group = null, poll_header = null, poll_alert_pic = null, additional_jobban = null, be_special_stage = null)
+/proc/pollCandidates(Question, jobbanType, datum/game_mode/gametypeCheck, be_special_flag = 0, poll_time = 300, ignore_category = null, flashwindow = TRUE, list/group = null, poll_header = null, poll_alert_pic = null, additional_jobban = null, be_special_stage = ANTAG_STAGE_MIDROUND)
 	var/list/result = list()
 	if(!LAZYLEN(group))
 		return result
@@ -710,6 +710,11 @@
 		null,
 	)
 	listclearnulls(result)
+	if(be_special_flag)
+		// Пока шёл опрос, игрок мог отключить роль или выйти из игры.
+		for(var/mob/candidate as anything in result.Copy())
+			if(QDELETED(candidate) || !candidate.client?.prefs?.antag_preference_enabled_for_stage(be_special_flag, be_special_stage))
+				result -= candidate
 	if(additional_jobban && length(result))
 		// A ban may have been applied while the poll was open.
 		for(var/mob/candidate as anything in result.Copy())

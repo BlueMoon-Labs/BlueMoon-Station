@@ -444,3 +444,12 @@
 /datum/gear/suit/shoulder_sweater
 	name = "Off shoulder sweater"
 	path = /obj/item/clothing/suit/shoulder_sweater
+
+/datum/gear/suit/adeptus_mechanicus_robe
+	name = "Adeptus Mechanicus fancy robe"
+	path = /obj/item/clothing/suit/hooded/genetor
+
+
+/datum/gear/suit/adeptus_mechanicus_follower_robe
+	name = "Adeptus Mechanicus follower robe"
+	path = /obj/item/clothing/suit/hooded/genetor_follower

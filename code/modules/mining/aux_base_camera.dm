@@ -85,7 +85,7 @@
 /obj/machinery/computer/camera_advanced/base_construction/CreateEye()
 
 	var/spawn_spot
-	for(var/obj/machinery/computer/auxillary_base/ABC in GLOB.machines)
+	for(var/obj/machinery/computer/auxillary_base/ABC in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/auxillary_base))
 		if(istype(get_area(ABC), /area/shuttle/auxillary_base))
 			found_aux_console = ABC
 			break
@@ -184,7 +184,7 @@
 		return
 
 	var/list/buildlist = list("Walls and Floors" = 1,"Airlocks" = 2,"Deconstruction" = 3,"Windows and Grilles" = 4)
-	var/buildmode = input("Set construction mode.", "Base Console", null) in buildlist
+	var/buildmode = tgui_input_list(usr, "Выберите режим строительства.", "Консоль базы", buildlist, null)
 	if(buildmode)
 		B.RCD.mode = buildlist[buildmode]
 		to_chat(owner, "Build mode is now [buildmode].")

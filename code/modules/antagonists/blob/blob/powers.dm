@@ -69,7 +69,7 @@
 	set desc = "Переместить камеру к выбранному узлу."
 	var/list/nodes = node_choices()
 	if(length(nodes))
-		var/node_name = input(src, "Choose a node to jump to.", "Node Jump") in nodes
+		var/node_name = tgui_input_list(src, "Выберите узел для перемещения.", "Переход к узлу", nodes)
 		var/obj/structure/blob/node/chosen_node = nodes[node_name]
 		if(chosen_node)
 			forceMove(chosen_node.loc)
@@ -360,7 +360,7 @@
 		var/datum/blobstrain/bs = pick((GLOB.valid_blobstrains))
 		choices[initial(bs.name)] = bs
 
-	var/choice = input(usr, "Please choose a new strain","Strain") as anything in choices
+	var/choice = tgui_input_list(usr, "Выберите новый штамм.", "Штамм", choices)
 	if (choice && choices[choice] && !QDELETED(src))
 		var/datum/blobstrain/bs = choices[choice]
 		set_strain(bs)

@@ -266,3 +266,9 @@
 	if(program_state != PROGRAM_STATE_ACTIVE) // Our program was closed. Close the ui if it exists.
 		return UI_CLOSE
 	return ..(user, state)
+
+/datum/computer_file/program/ui_state(mob/user)
+	// У внутреннего вычислителя ui_host() — тело владельца, но доступ задаётся самим устройством.
+	if(istype(computer, /obj/item/modular_computer/synth_internal))
+		return computer.ui_state(user)
+	return ..()
