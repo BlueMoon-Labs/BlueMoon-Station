@@ -207,8 +207,40 @@
   span { font-size: 9px; }
 }
 .Objective__rewards { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 9px; margin: 17px 0; }
+.Objective__rewardCards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.Objective__rewardCard.Button {
+  --department-color: #b19cdd;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 155px;
+  margin: 0;
+  padding: 14px 8px;
+  border: 1px solid var(--department-color);
+  border-top: 4px solid var(--department-color);
+  border-radius: 5px;
+  white-space: normal;
+  text-align: center;
+  color: #e1e9f2;
+  background: #1b2a3d;
+  cursor: pointer;
+  > .Icon { color: var(--department-color); }
+  b { max-width: 100%; overflow-wrap: anywhere; font-size: 12px; line-height: 1.4; }
+  small { color: var(--department-color); font-size: 10px; }
+  &:hover { background: #2c4058; box-shadow: 0 0 0 1px var(--department-color); }
+  &.Objective__rewardCard--SRV { --department-color: #98c97e; }
+  &.Objective__rewardCard--MED { --department-color: #91cbed; }
+  &.Objective__rewardCard--SCI { --department-color: #cc9de8; }
+  &.Objective__rewardCard--ENG { --department-color: #e6c068; }
+  &.Objective__rewardCard--CAR { --department-color: #cfa47d; }
+  &.Objective__rewardCard--SEC { --department-color: #ed8790; }
+}
 .Objective__reward { display: flex; align-items: center; gap: 10px; padding: 13px 10px; border: 1px solid #365247; border-radius: 4px; color: #9bcfb4; background: #23443422; div { min-width: 0; } small, b, span { display: block; } small { font-size: 8px; letter-spacing: 0.6px; } b { margin: 6px 0; color: #d7e7df; font-size: 11px; line-height: 1.4; } span { color: #829d91; font-size: 9px; } &--bonus { color: #dfc287; border-color: #655638; background: #56431c22; b { color: #efd6a5; font-size: 24px; } span { color: #ac9a7d; } } }
 .Objective__orders { margin-top: 19px; padding-top: 14px; border-top: 1px solid #2b3d4e; .Button { margin-bottom: 8px; padding: 9px; text-align: center; border-radius: 3px; } }
+.Objective__reward--bonus b { font-size: 14px; }
 .Objective__missionState { padding: 11px; margin-bottom: 9px; border: 1px solid #547d68; border-radius: 3px; color: #9ed8b6; background: #254c3533; text-align: center; font-size: 12px; }
 .Objective__empty, .Objective__locked { padding: 35px 20px; color: #90a5bb; text-align: center; > .Icon { margin-bottom: 15px; color: var(--accent); opacity: 0.55; } h2, h3 { margin-bottom: 12px; color: #d1dfe9; font-weight: 500; } p { margin-top: 12px; line-height: 1.7; font-size: 12px; } }
 .Objective__locked { flex: 1; overflow-y: auto; padding: 35px 45px; }

@@ -73,7 +73,8 @@ export const Objective = () => {
   const [focusedId, setFocusedId] = useState(null);
   const contracts = [...active_objectives, ...possible_objectives];
   const difficulty = difficulties.find((entry) => entry.level === tier);
-  const unlocked = !!difficulty && completions >= difficulty.required_completions;
+  const unlocked = !!difficulty?.unlocked;
+  const previousTierCompletions = difficulties.find((entry) => entry.level === tier - 1)?.completions || 0;
   const tierContracts = contracts.filter((entry) => entry.difficulty_level === tier);
   const visible = view === 'active' ? tierContracts.filter((entry) => !!entry.is_active) : tierContracts;
   const selected = visible.find((entry) => entry.id === focusedId) || visible[0];
@@ -94,12 +95,13 @@ export const Objective = () => {
               <div className="Objective__eyebrow">ДОПУСК К ОПЕРАЦИЯМ</div>
               {difficulties.map((entry) => {
                 const presentation = TIERS[entry.level];
-                const isOpen = completions >= entry.required_completions;
+                const isOpen = !!entry.unlocked;
+                const previousCompletions = difficulties.find((previous) => previous.level === entry.level - 1)?.completions || 0;
                 const count = contracts.filter((contract) => contract.difficulty_level === entry.level).length;
                 return (
                   <button key={entry.level} type="button" className={`Objective__tier Objective__tier--${entry.level}${tier === entry.level ? ' is-selected' : ''}${!isOpen ? ' is-locked' : ''}`} aria-pressed={tier === entry.level} onClick={() => setTier(entry.level)}>
                     <span className="Objective__tierNumeral">{presentation.numeral}</span>
-                    <span className="Objective__tierText"><b>{presentation.label}</b><small>Тир {presentation.numeral} · {isOpen ? `${count}/${contract_limit} контрактов` : `нужно побед: ${entry.required_completions}`}</small></span>
+                    <span className="Objective__tierText"><b>{presentation.label}</b><small>Тир {presentation.numeral} · {isOpen ? `${count}/${contract_limit} контрактов` : `побед в ${TIERS[entry.level - 1].numeral}: ${previousCompletions}/${entry.required_completions}`}</small></span>
                     <Icon name={isOpen ? presentation.icon : 'lock'} />
                   </button>
                 );
@@ -122,7 +124,7 @@ export const Objective = () => {
                 </div>
               )}
               {!unlocked ? (
-                <div className="Objective__locked"><Icon name="lock" size={4} /><h2>Допуск ещё не открыт</h2><p>Успешных экспедиций: {completions} / {difficulty?.required_completions || 0}</p><div className="Objective__progress"><i style={{ width: `${Math.min(100, completions / (difficulty?.required_completions || 1) * 100)}%` }} /></div><p>Продолжайте операции доступных тиров. После открытия здесь появятся три разных контракта.</p>{difficulty && <RewardPreview difficulty={difficulty} />}</div>
+                <div className="Objective__locked"><Icon name="lock" size={4} /><h2>Допуск ещё не открыт</h2><p>Побед в тире {TIERS[tier - 1]?.numeral}: {previousTierCompletions} / {difficulty?.required_completions || 0}</p><div className="Objective__progress"><i style={{ width: `${Math.min(100, previousTierCompletions / (difficulty?.required_completions || 1) * 100)}%` }} /></div><p>Завершайте миссии предыдущего тира. После открытия здесь появятся три разных контракта.</p>{difficulty && <RewardPreview difficulty={difficulty} />}</div>
               ) : view === 'supply' ? (
                 <div className="Objective__supply"><RewardPreview difficulty={difficulty} /><div className="Objective__supplyDiagram"><Icon name="flag-checkered" /><span>Успешная миссия</span><Icon name="arrow-right" /><Icon name="shuttle-space" /><span>Ближайший рейс карго</span><Icon name="arrow-right" /><Icon name="boxes-stacked" /></div><h3>Доставка снабжения</h3><p>Ящиков в очереди: <b>{pending_rewards}</b>. Награды доставляются бесплатно ближайшим шаттлом снабжения. Кредиты и очки за контракт не начисляются.</p><p>Каждая параллельная миссия выдаёт свою награду. Отмена не даёт награды и не увеличивает число побед.</p></div>
               ) : (
@@ -137,7 +139,7 @@ export const Objective = () => {
                     ))}
                   </div>
                   <div className="Objective__dossier" aria-label="Досье контракта">
-                    {selected ? <MissionDossier key={selected.id} objective={selected} difficulty={difficulty} onAssign={() => act('assign', { id: selected.id })} onRemove={() => act('remove', { id: selected.id })} /> : <div className="Objective__empty"><Icon name="compass" size={4} /><h3>Сектор ожидает приказа</h3><p>Выберите контракт в списке слева.</p></div>}
+                    {selected ? <MissionDossier key={selected.id} objective={selected} difficulty={difficulty} onAssign={() => { setFocusedId(selected.id); act('assign', { id: selected.id }); }} onSelectReward={(department) => act('select_reward', { id: selected.id, department })} onRemove={() => act('remove', { id: selected.id })} /> : <div className="Objective__empty"><Icon name="compass" size={4} /><h3>Сектор ожидает приказа</h3><p>Выберите контракт в списке слева.</p></div>}
                   </div>
                 </div>
               )}
@@ -156,11 +158,27 @@ const SignalBadge = ({ objective }) => {
   return <span className={`Objective__signal Objective__signal--${theme}`}><Icon name={SIGNALS[theme]?.icon || 'satellite-dish'} /> {objective.signal_type}</span>;
 };
 
-const RewardPreview = ({ difficulty }) => (
+const RewardPreview = ({ difficulty, objective }) => (
   <div className="Objective__rewards">
-    <div className="Objective__reward"><Icon name="box-open" size={2.5} /><div><small>ОСНОВНОЕ СНАБЖЕНИЕ</small><b>{difficulty.reward}</b><span>За успешное завершение</span></div></div>
-    <div className="Objective__reward Objective__reward--bonus"><Icon name="parachute-box" size={2.5} /><div><small>БОНУС АВАНГАРДУ</small><b>{difficulty.bonus_chance}%</b><span>Шанс отдельного ящика</span></div></div>
+    <div className="Objective__reward"><Icon name="box-open" size={2.5} /><div><small>ОСНОВНОЕ СНАБЖЕНИЕ</small><b>{objective?.reward_department_title || difficulty.reward}</b><span>За успешное завершение · пул выбранного отдела и тира</span></div></div>
+    <div className="Objective__reward Objective__reward--bonus"><Icon name="parachute-box" size={2.5} /><div><small>БОНУС АВАНГАРДУ</small><b>Гарантирован</b><span>{difficulty.bonus_description}</span></div></div>
   </div>
+);
+
+const RewardCards = ({ objective, onSelectReward }) => (
+  <section className="Objective__section" aria-label="Выбор награды отдела">
+    <h3><Icon name="layer-group" /> Выберите одну карточку снабжения</h3>
+    <p className="Objective__muted">После завершения миссии в карго придёт один ящик из пула выбранного отдела для этого тира. Выбор окончательный; повторное открытие консоли не меняет карточки.</p>
+    <div className="Objective__rewardCards">
+      {objective.reward_cards.map((card) => (
+        <Button key={card.id} className={`Objective__rewardCard Objective__rewardCard--${card.id}`} onClick={() => onSelectReward(card.id)}>
+          <Icon name={card.icon} size={2.5} />
+          <b>{card.title}</b>
+          <small>ТИР {TIERS[objective.difficulty_level].numeral}</small>
+        </Button>
+      ))}
+    </div>
+  </section>
 );
 
 const EnemyPreview = ({ objective, difficulty }) => {
@@ -182,21 +200,23 @@ const EnemyPreview = ({ objective, difficulty }) => {
   );
 };
 
-const MissionDossier = ({ objective, difficulty, onAssign, onRemove }) => {
+const MissionDossier = ({ objective, difficulty, onAssign, onSelectReward, onRemove }) => {
   const biome = BIOMES[objective.planet_biome] || BIOMES.space;
+  const choosingReward = !!objective.is_active && !objective.reward_department;
   return (
     <>
       <MissionScene objective={objective} />
       <div className="Objective__dossierBody">
-        <div className="Objective__eyebrow">КОНТРАКТ №{objective.id} · {objective.is_active ? 'МАЯК АКТИВИРОВАН' : 'ОЖИДАЕТ РЕШЕНИЯ'}</div>
+        <div className="Objective__eyebrow">КОНТРАКТ №{objective.id} · {choosingReward ? 'ОЖИДАЕТ ВЫБОРА СНАБЖЕНИЯ' : objective.is_active ? 'МАЯК АКТИВИРОВАН' : 'ОЖИДАЕТ РЕШЕНИЯ'}</div>
         <h2>{objective.name}</h2><p className="Objective__muted">{objective.station_name}</p>
         <div className="Objective__tags"><span><Icon name={objective.mission_icon || 'crosshairs'} /> {objective.mission_type}</span><SignalBadge objective={objective} /></div>
         <section className="Objective__section"><h3><Icon name="flag" /> Задача · целей: {objective.target_count}</h3><p className="Objective__task">{objective.target_description}</p><details className="Objective__briefing"><summary>Полный брифинг</summary><p>{objective.description}</p></details></section>
         <section className="Objective__environment"><Icon name={biome.icon} size={2} /><div><b>{objective.biome_name || 'Космическая руина'}</b><p>{biome.note}</p>{!!objective.beacon_name && <small>Маяк: {objective.beacon_name}</small>}</div></section>
         <EnemyPreview objective={objective} difficulty={difficulty} />
-        <RewardPreview difficulty={difficulty} />
+        <RewardPreview difficulty={difficulty} objective={objective} />
+        {choosingReward && <RewardCards objective={objective} onSelectReward={onSelectReward} />}
         <div className="Objective__orders">
-          {objective.is_active ? <div className="Objective__missionState"><Icon name={objective.is_generating ? 'spinner' : 'satellite-dish'} /> {objective.is_generating ? 'Формирование сектора…' : objective.is_generated ? 'Сектор разведан' : 'Маяк на орбитальной карте'}</div> : <Button fluid icon="satellite-dish" color="good" onClick={onAssign}>Принять контракт</Button>}
+          {objective.is_active ? <div className="Objective__missionState"><Icon name={choosingReward ? 'layer-group' : objective.is_generating ? 'spinner' : 'satellite-dish'} /> {choosingReward ? 'Выберите карточку для активации маяка' : objective.is_generating ? 'Формирование сектора…' : objective.is_generated ? 'Сектор разведан' : 'Маяк на орбитальной карте'}</div> : <Button.Confirm fluid icon="satellite-dish" color="good" content="Принять контракт" confirmContent="Подтвердить контракт" onClick={onAssign} />}
           <Button.Confirm fluid icon="ban" color="transparent" disabled={!!objective.is_generating} content={objective.is_active ? 'Отменить миссию' : 'Отклонить контракт'} confirmContent="Подтвердить отмену контракта" onClick={onRemove} />
           <p className="Objective__muted">{objective.is_active ? 'Другие контракты остаются доступны. Отмена затронет только эту миссию.' : 'Можно принять несколько миссий одновременно. Тир контракта фиксирован.'}</p>
         </div>

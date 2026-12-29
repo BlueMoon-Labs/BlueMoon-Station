@@ -435,7 +435,8 @@
 	var/saved_completions
 	var/list/saved_rewards
 	var/list/saved_offers
-	var/list/saved_bonus_chances = list()
+	var/list/saved_bonus_rewards = list()
+	var/list/saved_tier_completions = list()
 
 /datum/unit_test/economy_ui_treasury/orbital/New()
 	. = ..()
@@ -451,8 +452,10 @@
 	SSorbits.pending_expedition_rewards = list()
 	SSorbits.possible_objectives = list()
 	for(var/datum/expedition_difficulty/difficulty as anything in SSorbits.expedition_difficulties)
-		saved_bonus_chances += difficulty.bonus_chance
-		difficulty.bonus_chance = 0
+		saved_bonus_rewards += list(difficulty.bonus_rewards)
+		saved_tier_completions += difficulty.completions
+		difficulty.bonus_rewards = list(/obj/structure/closet/crate/secure/expedition_vanguard = 100)
+		difficulty.completions = 0
 
 /datum/unit_test/economy_ui_treasury/orbital/Destroy()
 	QDEL_LIST(SSorbits.active_objectives)
@@ -465,10 +468,11 @@
 	SSorbits.pending_expedition_rewards = saved_rewards
 	SSorbits.possible_objectives = saved_offers
 	for(var/datum/expedition_difficulty/difficulty as anything in SSorbits.expedition_difficulties)
-		difficulty.bonus_chance = saved_bonus_chances[difficulty.level]
+		difficulty.bonus_rewards = saved_bonus_rewards[difficulty.level]
+		difficulty.completions = saved_tier_completions[difficulty.level]
 	return ..()
 
-// Победа выдаёт ровно один основной груз, но не деньги и не очки.
+// Победа выдаёт основной груз и гарантированный бонус, но не деньги и не очки.
 /datum/unit_test/economy_ui_treasury/orbital/no_cash/Run()
 	var/mob/living/carbon/human/hop = make_person(ACCOUNT_SRV, job_type = /datum/job/hop)
 	var/mob/living/carbon/human/vanguard = make_person(ACCOUNT_SCI, job_type = /datum/job/expeditor)
@@ -485,16 +489,21 @@
 	for(var/number in 1 to 4)
 		var/datum/orbital_objective/objective = new
 		objective.difficulty_level = number
+		objective.reward_department = ACCOUNT_MED
 		SSorbits.active_objectives += objective
 		objective.complete_objective()
-		TEST_ASSERT_EQUAL(length(SSorbits.pending_expedition_rewards), number, "Одна основная награда за победу")
+		TEST_ASSERT_EQUAL(length(SSorbits.pending_expedition_rewards), number * 2, "Основная награда и бонус за каждую победу")
+		var/datum/expedition_reward/bonus = SSorbits.pending_expedition_rewards[number * 2]
+		TEST_ASSERT(bonus.vanguard_bonus, "Вторая награда адресована Авангарду")
+		var/datum/expedition_difficulty/difficulty = SSorbits.expedition_difficulties[number]
+		TEST_ASSERT_EQUAL(difficulty.completions, 1, "Победа засчитана только в собственном тире")
 	TEST_ASSERT_EQUAL(cargo.account_balance, cargo_before, "Карго не получает деньги за миссии")
 	TEST_ASSERT_EQUAL(crew.account_balance, crew_before, "Экипаж не получает деньги за миссии")
 	TEST_ASSERT_EQUAL(ranger.account_balance, ranger_before, "Авангард не получает деньги за миссии")
 	TEST_ASSERT_EQUAL(card.contraband_points, points_before, "Авангард не получает очки за миссии")
 	TEST_ASSERT_EQUAL(GLOB.cargo_objective_points, saved_cargo_points, "Карго не получает очки за миссии")
 	TEST_ASSERT_EQUAL(computer.ui_data(hop)["completions"], 4, "Консоль показывает успехи")
-	TEST_ASSERT_EQUAL(computer.ui_data(hop)["pending_rewards"], 4, "Консоль показывает очередь наград")
+	TEST_ASSERT_EQUAL(computer.ui_data(hop)["pending_rewards"], 8, "Консоль показывает оба ящика за каждую победу")
 
 // Заблокированную сложность нельзя принять подменой параметров TGUI.
 /datum/unit_test/economy_ui_treasury/orbital/progression/Run()
@@ -504,26 +513,66 @@
 	for(var/invalid_level in list(0, 1.5, 5, "4"))
 		SSorbits.assign_objective(computer, objective, invalid_level)
 		TEST_ASSERT_EQUAL(length(SSorbits.active_objectives), 0, "Неверный уровень отвергнут")
+	// Большое общее число побед не заменяет прохождение предыдущего тира.
+	SSorbits.expedition_completions = 99
 	for(var/datum/expedition_difficulty/difficulty as anything in SSorbits.expedition_difficulties)
 		objective.difficulty_level = difficulty.level
-		if(difficulty.required_completions)
-			SSorbits.expedition_completions = difficulty.required_completions - 1
-			SSorbits.assign_objective(computer, objective, difficulty.level)
-			TEST_ASSERT_EQUAL(length(SSorbits.active_objectives), 0, "Недостаточно побед для сложности [difficulty.level]")
-		SSorbits.expedition_completions = difficulty.required_completions
+		if(difficulty.level > 1)
+			TEST_ASSERT_EQUAL(difficulty.required_completions, 3, "Каждый следующий тир требует три победы")
+			var/datum/expedition_difficulty/previous_tier = SSorbits.expedition_difficulties[difficulty.level - 1]
+			for(var/victory in 1 to 3)
+				SSorbits.assign_objective(computer, objective, difficulty.level)
+				TEST_ASSERT_EQUAL(length(SSorbits.active_objectives), 0, "[victory - 1] побед предыдущего тира недостаточно для тира [difficulty.level]")
+				TEST_ASSERT_NULL(SSorbits.create_objective(difficulty.level), "Закрытый тир не выдаёт предложения")
+				var/datum/orbital_objective/completed_objective = new
+				completed_objective.difficulty_level = previous_tier.level
+				completed_objective.reward_department = ACCOUNT_MED
+				SSorbits.active_objectives += completed_objective
+				completed_objective.complete_objective()
+				TEST_ASSERT_EQUAL(previous_tier.completions, victory, "Победа пополняет счётчик предыдущего тира")
+			TEST_ASSERT_EQUAL(SSorbits.count_objectives_for_tier(difficulty.level), 3, "Третья победа открывает начальный набор из трёх предложений")
+			TEST_ASSERT_EQUAL(difficulty.completions, 0, "Победы предыдущего тира не переносятся в новый")
 		SSorbits.assign_objective(computer, objective, difficulty.level == 1 ? 2 : 1)
 		TEST_ASSERT(!(objective in SSorbits.active_objectives), "Подменой параметра нельзя изменить фиксированный тир")
 		SSorbits.assign_objective(computer, objective, difficulty.level)
 		TEST_ASSERT(objective in SSorbits.active_objectives, "Сложность [difficulty.level] открыта на пороге")
 		TEST_ASSERT_EQUAL(objective.difficulty_level, difficulty.level, "Выбранная сложность сохранена внутри миссии")
+		TEST_ASSERT_NULL(objective.linked_beacon, "До выбора карточки маяк не активирован")
+		TEST_ASSERT_EQUAL(length(objective.reward_cards), 3, "Подтверждение предлагает три карточки")
+		TEST_ASSERT_EQUAL(ACCOUNT_SEC in difficulty.department_reward_pools, difficulty.level >= 3, "Карточка СБ появляется только с III тира")
+		var/list/unique_cards = list()
+		for(var/department_id in objective.reward_cards)
+			unique_cards |= department_id
+		TEST_ASSERT_EQUAL(length(unique_cards), 3, "Все предложенные отделы различаются")
+		var/original_cards = objective.reward_cards.Join(",")
+		SSorbits.assign_objective(computer, objective)
+		TEST_ASSERT_EQUAL(objective.reward_cards.Join(","), original_cards, "Повторное подтверждение не перебрасывает карточки")
+		SSorbits.select_objective_reward(computer, objective, "invalid_department")
+		for(var/department_id in difficulty.department_reward_pools)
+			if(!(department_id in objective.reward_cards))
+				SSorbits.select_objective_reward(computer, objective, department_id)
+		TEST_ASSERT_NULL(objective.reward_department, "Нельзя выбрать карточку, которую сервер не предлагал")
+		var/rewards_before_selection = length(SSorbits.pending_expedition_rewards)
+		objective.complete_objective()
+		TEST_ASSERT_EQUAL(length(SSorbits.pending_expedition_rewards), rewards_before_selection, "До выбора карточки нельзя завершить контракт")
+		SSorbits.select_objective_reward(computer, objective, objective.reward_cards[1])
+		TEST_ASSERT_EQUAL(objective.reward_department, objective.reward_cards[1], "Сервер фиксирует выбранный отдел")
+		var/datum/orbital_object/z_linked/beacon/ruin/original_beacon = objective.linked_beacon
+		SSorbits.select_objective_reward(computer, objective, objective.reward_cards[2])
+		TEST_ASSERT_EQUAL(objective.reward_department, objective.reward_cards[1], "Нельзя повторно выбрать другую карточку")
+		TEST_ASSERT_EQUAL(objective.linked_beacon, original_beacon, "Повторный выбор не создаёт второй маяк")
 		QDEL_NULL(objective.linked_beacon)
+		objective.reward_department = null
 		SSorbits.active_objectives -= objective
 		SSorbits.possible_objectives += objective
 	SSorbits.possible_objectives -= objective
 	SSorbits.active_objectives += objective
+	var/completions_before = SSorbits.expedition_completions
+	var/datum/expedition_difficulty/last_tier = SSorbits.expedition_difficulties[4]
 	objective.remove_objective()
-	TEST_ASSERT_EQUAL(SSorbits.expedition_completions, 9, "Отмена не добавляет победу")
-	TEST_ASSERT_EQUAL(length(SSorbits.pending_expedition_rewards), 0, "За отмену нет награды")
+	TEST_ASSERT_EQUAL(SSorbits.expedition_completions, completions_before, "Отмена не добавляет победу")
+	TEST_ASSERT_EQUAL(last_tier.completions, 0, "Отмена не добавляет победу в собственный тир")
+	TEST_ASSERT_EQUAL(length(SSorbits.pending_expedition_rewards), 18, "Два ящика за девять побед, не за отмену")
 
 // Большой каталог и несколько принятых контрактов не должны генерировать карты заранее.
 /datum/unit_test/economy_ui_treasury/orbital/parallel_catalog/Run()
@@ -540,6 +589,11 @@
 	TEST_ASSERT_EQUAL(length(SSorbits.possible_objectives), 3, "Повторная проверка не дублирует начальные контракты")
 	SSorbits.expedition_completions = 9
 	SSorbits.refresh_objectives(TRUE)
+	TEST_ASSERT_EQUAL(length(SSorbits.possible_objectives), 3, "Общие победы не открывают новые тиры")
+	for(var/datum/expedition_difficulty/difficulty as anything in SSorbits.expedition_difficulties)
+		if(difficulty.level < 4)
+			difficulty.completions = 3
+	SSorbits.refresh_objectives(TRUE)
 	TEST_ASSERT_EQUAL(length(SSorbits.possible_objectives), 12, "Четыре открытых тира имеют по три предложения")
 	var/obj/machinery/computer/objective/computer = allocate(/obj/machinery/computer/objective)
 	var/datum/orbital_objective/first_objective
@@ -548,6 +602,7 @@
 		if(objective.difficulty_level != 1 || istype(objective, /datum/orbital_objective/nuclear_bomb))
 			continue
 		SSorbits.assign_objective(computer, objective)
+		SSorbits.select_objective_reward(computer, objective, objective.reward_cards[1])
 		if(!first_objective)
 			first_objective = objective
 		else
@@ -593,6 +648,7 @@
 		qdel(notice)
 	var/crew_before = crew.account_balance
 	var/datum/orbital_objective/objective = new
+	objective.reward_department = ACCOUNT_MED
 	SSorbits.active_objectives += objective
 	objective.complete_objective()
 	TEST_ASSERT_EQUAL(empty.account_balance, 0, "Пустой счёт без эмиссии")
@@ -601,9 +657,11 @@
 	SSorbits.active_objectives += next_objective
 	objective.complete_objective()
 	TEST_ASSERT(next_objective in SSorbits.active_objectives, "Старая цель не удаляет новый контракт")
-	TEST_ASSERT_EQUAL(length(SSorbits.pending_expedition_rewards), 1, "Повтор не дублирует награду")
+	TEST_ASSERT_EQUAL(length(SSorbits.pending_expedition_rewards), 2, "Повтор не дублирует основную награду и бонус")
+	var/datum/expedition_difficulty/first_tier = SSorbits.expedition_difficulties[1]
+	TEST_ASSERT_EQUAL(first_tier.completions, 1, "Повторное завершение не дублирует прогресс тира")
 
-// Налог не порождается; награда четвёртой сложности — отдельный ящик вне каталогов.
+// Налог не порождается; незаполненный пул IV тира — явно обозначенный шаблон отдела.
 /datum/unit_test/economy_ui_treasury/orbital/elite_reward/Run()
 	var/mob/living/carbon/human/hop = make_person(ACCOUNT_SRV, job_type = /datum/job/hop)
 	var/datum/bank_account/crew = econ_account_of(hop)
@@ -613,22 +671,110 @@
 	var/list/history = crew.transaction_history.Copy()
 	var/datum/orbital_objective/objective = new
 	objective.difficulty_level = 4
+	objective.reward_department = ACCOUNT_MED
 	SSorbits.active_objectives += objective
 	objective.complete_objective()
 	TEST_ASSERT_EQUAL(cargo.account_balance, cargo_before, "Бесплатная награда не меняет бюджет")
 	TEST_ASSERT_EQUAL(length(crew.transaction_history - history), 0, "Выплаты и налога нет")
 	var/datum/expedition_reward/reward = SSorbits.pending_expedition_rewards[1]
 	TEST_ASSERT_NULL(reward.pack_type, "Уникальная награда не является закупаемым набором")
-	TEST_ASSERT(ispath(reward.crate_type, /obj/structure/closet/crate/secure/expedition_elite), "Выбран уникальный шаблон")
+	TEST_ASSERT_EQUAL(reward.crate_type, /obj/structure/closet/crate/expedition_department, "Выбран шаблон незаполненного пула отдела")
 	var/obj/structure/closet/crate/blocker = allocate(/obj/structure/closet/crate, run_loc_floor_bottom_left)
 	TEST_ASSERT(!reward.deliver(run_loc_floor_bottom_left), "Нельзя выдать ящик на занятую клетку")
 	qdel(blocker)
 	TEST_ASSERT(reward.deliver(run_loc_floor_bottom_left), "Ящик выдан после освобождения места")
-	var/obj/structure/closet/crate/secure/expedition_elite/crate = locate() in run_loc_floor_bottom_left
+	var/obj/structure/closet/crate/expedition_department/crate = locate() in run_loc_floor_bottom_left
 	TEST_ASSERT_NOTNULL(crate, "Уникальный ящик создан")
-	TEST_ASSERT_EQUAL(length(crate.reward_contents), 0, "Шаблон пока без снаряжения")
+	TEST_ASSERT(findtext(reward.delivery_note, "ещё не заполнен"), "Манифест явно сообщает о незаполненном пуле")
 	QDEL_LIST(crate.contents)
 	qdel(crate)
+	// Разные отделы одного тира используют только собственную таблицу.
+	var/datum/expedition_difficulty/difficulty = SSorbits.expedition_difficulties[4]
+	var/list/saved_pools = difficulty.department_reward_pools
+	difficulty.department_reward_pools = list(
+		ACCOUNT_MED = list(/datum/supply_pack/medical/surgery = 1),
+		ACCOUNT_CAR = list(/datum/supply_pack/service/wrapping_paper = 1),
+	)
+	var/datum/orbital_objective/selected_objective = allocate(/datum/orbital_objective)
+	selected_objective.difficulty_level = 4
+	selected_objective.reward_department = ACCOUNT_MED
+	var/datum/expedition_reward/medical_reward = allocate(/datum/expedition_reward, selected_objective)
+	selected_objective.reward_department = ACCOUNT_CAR
+	var/datum/expedition_reward/cargo_reward = allocate(/datum/expedition_reward, selected_objective)
+	difficulty.department_reward_pools = saved_pools
+	TEST_ASSERT_EQUAL(medical_reward.pack_type, /datum/supply_pack/medical/surgery, "Карточка медицины выбирает медицинский пул")
+	TEST_ASSERT_EQUAL(cargo_reward.pack_type, /datum/supply_pack/service/wrapping_paper, "Карточка карго выбирает пул карго")
+	TEST_ASSERT_EQUAL(medical_reward.reward_department, ACCOUNT_MED, "Очередь сохраняет отдел отдельно от удаляемой миссии")
+
+// Проверяем наполнение непосредственно, без зависимости от случайного выбора категории.
+/datum/unit_test/economy_ui_treasury/orbital/bonus_contents/Run()
+	var/datum/expedition_difficulty/profile = allocate(/datum/expedition_difficulty)
+	TEST_ASSERT_EQUAL(profile.bonus_rewards[/obj/structure/closet/crate/secure/expedition_vanguard/research], 30, "Диски: вес 30")
+	TEST_ASSERT_EQUAL(profile.bonus_rewards[/obj/structure/closet/crate/secure/expedition_vanguard/trophies], 40, "Трофеи: вес 40")
+	TEST_ASSERT_EQUAL(profile.bonus_rewards[/obj/structure/closet/crate/secure/expedition_vanguard/resources], 20, "Ресурсы: вес 20")
+	TEST_ASSERT_EQUAL(profile.bonus_rewards[/obj/structure/closet/crate/secure/expedition_vanguard/weapons], 10, "Оружие: вес 10")
+	var/datum/orbital_objective/objective = allocate(/datum/orbital_objective)
+	objective.reward_department = ACCOUNT_MED
+	objective.reward_trophy_types = list(/obj/item/broken/xenotail)
+	var/datum/expedition_reward/reward = allocate(/datum/expedition_reward, objective, TRUE)
+	objective.reward_trophy_types.Cut()
+	var/obj/structure/closet/crate/secure/expedition_vanguard/trophies/trophies = allocate(/obj/structure/closet/crate/secure/expedition_vanguard/trophies)
+	trophies.fill_expedition_reward(reward)
+	TEST_ASSERT(length(trophies.contents) >= 5 && length(trophies.contents) <= 8, "Трофейный ящик содержит 5–8 предметов")
+	for(var/obj/item/item as anything in trophies.contents)
+		TEST_ASSERT_EQUAL(item.type, /obj/item/broken/xenotail, "Трофеи берутся из снимка этой миссии")
+	QDEL_LIST(trophies.contents)
+	var/obj/structure/closet/crate/secure/expedition_vanguard/resources/resources = allocate(/obj/structure/closet/crate/secure/expedition_vanguard/resources)
+	resources.fill_expedition_reward(reward)
+	var/list/totals = list()
+	for(var/obj/item/stack/stack in resources.contents)
+		TEST_ASSERT(stack.amount <= stack.max_amount, "Количество разделено на допустимые стопки")
+		totals[stack.type] += stack.amount
+	for(var/resource_type in resources.resource_types)
+		TEST_ASSERT_EQUAL(totals[resource_type], 100, "По 100 единиц [resource_type]")
+	TEST_ASSERT_EQUAL(totals[/obj/item/stack/sheet/bluespace_crystal], 10, "Ровно 10 БС-кристаллов")
+	TEST_ASSERT(ACCESS_GATEWAY in resources.req_access, "Бонус доступен Авангарду")
+	QDEL_LIST(resources.contents)
+	var/obj/structure/closet/crate/secure/expedition_vanguard/weapons/weapons = allocate(/obj/structure/closet/crate/secure/expedition_vanguard/weapons)
+	weapons.fill_expedition_reward(reward)
+	TEST_ASSERT_EQUAL(length(weapons.contents), length(weapons.weapon_types), "Оружие не дублируется и не пропускается")
+	for(var/weapon_type in weapons.weapon_types)
+		var/count = 0
+		for(var/obj/item/weapon as anything in weapons.contents)
+			if(weapon.type == weapon_type)
+				count++
+		TEST_ASSERT_EQUAL(count, 1, "По одному образцу [weapon_type]")
+	QDEL_LIST(weapons.contents)
+
+// Диски не содержат изученных технологий и не повторяются внутри ящика.
+/datum/unit_test/economy_ui_treasury/orbital/research_bonus/Run()
+	var/datum/orbital_objective/objective = allocate(/datum/orbital_objective)
+	objective.reward_department = ACCOUNT_SCI
+	var/datum/expedition_reward/reward = allocate(/datum/expedition_reward, objective, TRUE)
+	var/obj/structure/closet/crate/secure/expedition_vanguard/research/crate = allocate(/obj/structure/closet/crate/secure/expedition_vanguard/research)
+	var/list/unknown_nodes = list("bluespace_holding", "bluespace_portal", "bluespace_warping")
+	var/list/saved_researched = SSresearch.science_tech.researched_nodes
+	SSresearch.science_tech.researched_nodes = SSresearch.techweb_nodes.Copy()
+	SSresearch.science_tech.researched_nodes -= unknown_nodes
+	var/list/saved_generated = SSorbits.generated_research_nodes
+	SSorbits.generated_research_nodes = saved_generated.Copy()
+	crate.fill_expedition_reward(reward)
+	SSorbits.generated_research_nodes = saved_generated
+	SSresearch.science_tech.researched_nodes = saved_researched
+	TEST_ASSERT_EQUAL(length(crate.contents), 3, "Оставшиеся три неизученных узла выданы без мусора")
+	var/list/seen_nodes = list()
+	for(var/obj/item/disk/tech_disk/research/disk in crate.contents)
+		TEST_ASSERT(disk.node_id in unknown_nodes, "На диске только неизученная на момент отгрузки технология")
+		TEST_ASSERT(!(disk.node_id in seen_nodes), "Технология не повторяется внутри ящика")
+		TEST_ASSERT(disk.stored_research.researched_nodes[disk.node_id], "Диск действительно открывает свой узел")
+		seen_nodes += disk.node_id
+	QDEL_LIST(crate.contents)
+	// При полном дереве не подменяем диски мусором или изученными узлами.
+	SSresearch.science_tech.researched_nodes = SSresearch.techweb_nodes.Copy()
+	crate.fill_expedition_reward(reward)
+	SSresearch.science_tech.researched_nodes = saved_researched
+	TEST_ASSERT_EQUAL(length(crate.contents), 0, "Полностью изученное дерево не выдаёт дубликаты")
+	TEST_ASSERT(findtext(reward.delivery_note, "недостаточно"), "Нехватка неизученных узлов объяснена в манифесте")
 
 // Шаттл сохраняет невместившиеся награды и доставляет их без заказа и оплаты.
 /datum/unit_test/economy_ui_treasury/orbital/cargo_queue/Run()
@@ -643,6 +789,7 @@
 	shuttle.shuttle_areas = list()
 	var/datum/orbital_objective/objective = allocate(/datum/orbital_objective)
 	objective.difficulty_level = 4
+	objective.reward_department = ACCOUNT_MED
 	SSorbits.pending_expedition_rewards += new /datum/expedition_reward(objective)
 	var/datum/bank_account/cargo = SSeconomy.get_dep_account(ACCOUNT_CAR)
 	var/cargo_before = cargo.account_balance
@@ -652,7 +799,7 @@
 	shuttle.shuttle_areas = list(test_area)
 	shuttle.load_expedition_rewards()
 	var/list/delivered = list()
-	for(var/obj/structure/closet/crate/secure/expedition_elite/crate in test_area)
+	for(var/obj/structure/closet/crate/expedition_department/crate in test_area)
 		delivered += crate
 		QDEL_LIST(crate.contents)
 		qdel(crate)

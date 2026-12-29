@@ -36,6 +36,11 @@
 	// Общий профиль биома; отсутствие профиля означает космическую миссию.
 	var/datum/exoplanet_biome/planned_biome
 	var/mission_icon = "crosshairs"
+	// Карточки принадлежат контракту: закрытие окна и другая консоль не перебрасывают их.
+	var/list/reward_cards
+	var/reward_department
+	// Только пути трофеев, без удержания ссылок на противников или сектор.
+	var/list/reward_trophy_types = list()
 
 /datum/orbital_objective/New()
 	. = ..()
@@ -434,7 +439,7 @@
 
 /datum/orbital_objective/proc/complete_objective()
 	// Повторный вызов старой цели не выдаёт груз и не удаляет следующий контракт.
-	if(QDELETED(src) || completed || !(src in SSorbits.active_objectives))
+	if(QDELETED(src) || completed || !reward_department || !(src in SSorbits.active_objectives))
 		return
 	completed = TRUE
 	SSorbits.active_objectives -= src

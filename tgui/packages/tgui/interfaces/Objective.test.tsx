@@ -8,10 +8,10 @@ import { Objective } from './Objective';
 jest.mock('./Objective.scss', () => ({}));
 
 const difficulties = [
-  { level: 1, title: 'I — нормальная', required_completions: 0, enemy_counts: [12, 0, 0, 0], reward: 'Сервисный ящик', bonus_chance: 10 },
-  { level: 2, title: 'II — повышенная', required_completions: 2, enemy_counts: [18, 6, 0, 0], reward: 'Инженерный ящик', bonus_chance: 20 },
-  { level: 3, title: 'III — тяжёлая', required_completions: 5, enemy_counts: [20, 12, 4, 0], reward: 'Оружейный ящик', bonus_chance: 30 },
-  { level: 4, title: 'IV — экстремальная', required_completions: 9, enemy_counts: [24, 16, 6, 2], reward: 'Уникальный шаблон', bonus_chance: 40 },
+  { level: 1, title: 'I — нормальная', required_completions: 0, completions: 0, unlocked: 1, enemy_counts: [12, 0, 0, 0], reward: 'Сервисный ящик', bonus_description: '30%: диски; 40%: трофеи; 20%: ресурсы; 10%: оружие' },
+  { level: 2, title: 'II — повышенная', required_completions: 3, completions: 0, unlocked: 0, enemy_counts: [18, 6, 0, 0], reward: 'Инженерный ящик', bonus_description: 'Таблица II тира ещё не задана' },
+  { level: 3, title: 'III — тяжёлая', required_completions: 3, completions: 0, unlocked: 0, enemy_counts: [20, 12, 4, 0], reward: 'Оружейный ящик', bonus_description: 'Таблица III тира ещё не задана' },
+  { level: 4, title: 'IV — экстремальная', required_completions: 3, completions: 0, unlocked: 0, enemy_counts: [24, 16, 6, 2], reward: 'Уникальный шаблон', bonus_description: 'Таблица IV тира ещё не задана' },
 ];
 const mission = {
   id: 0,
@@ -28,6 +28,8 @@ const mission = {
   spawned_enemy_counts: null,
   is_active: 0,
   is_generated: 0,
+  reward_cards: [],
+  reward_department: 'MED',
 };
 
 const setup = (overrides: object = {}) => {
@@ -59,12 +61,14 @@ test('цветные вкладки, карточка, иллюстрация и
 });
 
 test('фиксированные тиры фильтруют контракты, а принятие отправляет только ID', () => {
-  const ui = setup({ completions: 2, possible_objectives: [mission, { ...mission, id: 20, difficulty_level: 2 }] });
+  const ui = setup({ completions: 3, difficulties: difficulties.map((entry) => ({ ...entry, completions: entry.level === 1 ? 3 : 0, unlocked: entry.level <= 2 ? 1 : 0 })), possible_objectives: [mission, { ...mission, id: 20, difficulty_level: 2 }] });
   fireEvent.click(screen.getByRole('button', { name: /Столкновение/ }));
   expect(screen.queryByRole('button', { name: /Контракт №0:/ })).toBeNull();
   expect(screen.getByRole('button', { name: /Контракт №20:/ })).toBeTruthy();
   expect(dossier().getByText('Инженерный ящик')).toBeTruthy();
   fireEvent.click(screen.getByText('Принять контракт'));
+  expect(sent(ui.topic, 'assign')).toEqual([]);
+  fireEvent.click(screen.getByText('Подтвердить контракт'));
   expect(sent(ui.topic, 'assign')).toEqual([{ id: 20 }]);
   expect(ui.container.querySelector('.Objective--tier2')).toBeTruthy();
 });
@@ -73,6 +77,7 @@ test('активная миссия не блокирует принятие д�
   const ui = setup({ active_objectives: [{ ...mission, id: 1, is_active: 1 }] });
   fireEvent.click(screen.getByRole('button', { name: /Контракт №0:/ }));
   fireEvent.click(screen.getByText('Принять контракт'));
+  fireEvent.click(screen.getByText('Подтвердить контракт'));
   expect(sent(ui.topic, 'assign')).toEqual([{ id: 0 }]);
   fireEvent.click(screen.getByRole('button', { name: 'Активные' }));
   expect(screen.queryByRole('button', { name: /Контракт №0:/ })).toBeNull();
@@ -96,14 +101,28 @@ test('неподходящее предложение можно отклони�
   expect(sent(topic, 'assign')).toEqual([]);
 });
 
-test('закрытый тир показывает прогресс и награду, но не позволяет принять контракт', () => {
-  const { topic } = setup({ possible_objectives: [mission, { ...mission, id: 4, difficulty_level: 4 }] });
-  fireEvent.click(screen.getByRole('button', { name: /Предел/ }));
+test.each<[number, string, string, string]>([
+  [2, 'Столкновение', 'I', 'Инженерный ящик'],
+  [3, 'Прорыв', 'II', 'Оружейный ящик'],
+  [4, 'Предел', 'III', 'Уникальный шаблон'],
+])('тир %s требует три победы предыдущего тира, а не общий счётчик', (level, label, previousNumeral, reward) => {
+  const ui = setup({ completions: 99, difficulties: difficulties.map((entry) => ({ ...entry, completions: entry.level === level - 1 ? 2 : 0 })), possible_objectives: [mission, { ...mission, id: level, difficulty_level: level }] });
+  fireEvent.click(screen.getByRole('button', { name: new RegExp(label) }));
   expect(screen.getByText('Допуск ещё не открыт')).toBeTruthy();
-  expect(screen.getByText('Успешных экспедиций: 0 / 9')).toBeTruthy();
-  expect(screen.getByText('Уникальный шаблон')).toBeTruthy();
+  expect(screen.getByText(`Побед в тире ${previousNumeral}: 2 / 3`)).toBeTruthy();
+  expect(screen.getByText(`Тир ${['I', 'II', 'III', 'IV'][level - 1]} · побед в ${previousNumeral}: 2/3`)).toBeTruthy();
+  expect(screen.getByText(reward)).toBeTruthy();
+  expect(parseFloat((ui.container.querySelector('.Objective__progress i') as HTMLElement).style.width)).toBeCloseTo(200 / 3);
   expect(screen.queryByText('Принять контракт')).toBeNull();
-  expect(sent(topic, 'assign')).toEqual([]);
+  expect(sent(ui.topic, 'assign')).toEqual([]);
+
+  act(() => ui.store.dispatch(backendUpdate({ data: { completions: 100, difficulties: difficulties.map((entry) => ({ ...entry, completions: entry.level === level - 1 ? 3 : 0, unlocked: entry.level === level || entry.level === 1 ? 1 : 0 })) } })));
+  ui.rerender(<Objective />);
+  expect(screen.queryByText('Допуск ещё не открыт')).toBeNull();
+  expect(dossier().getByText(reward)).toBeTruthy();
+  fireEvent.click(screen.getByText('Принять контракт'));
+  fireEvent.click(screen.getByText('Подтвердить контракт'));
+  expect(sent(ui.topic, 'assign')).toEqual([{ id: level }]);
 });
 
 test.each([
@@ -153,8 +172,53 @@ test('снабжение показывает бесплатную достав�
   setup({ pending_rewards: 3 });
   fireEvent.click(screen.getByRole('button', { name: 'Снабжение' }));
   expect(screen.getByText('Сервисный ящик')).toBeTruthy();
-  expect(screen.getByText('10%')).toBeTruthy();
+  expect(screen.getByText('Гарантирован')).toBeTruthy();
+  expect(screen.getByText('30%: диски; 40%: трофеи; 20%: ресурсы; 10%: оружие')).toBeTruthy();
   expect(screen.getByText(/Кредиты и очки за контракт не начисляются/)).toBeTruthy();
+});
+
+test('после подтверждения сервер предлагает три карточки и принимает выбранный отдел отдельно', () => {
+  const ui = setup({ possible_objectives: [{ ...mission, reward_department: null }] });
+  fireEvent.click(screen.getByText('Принять контракт'));
+  fireEvent.click(screen.getByText('Подтвердить контракт'));
+  const pendingMission = {
+    ...mission, is_active: 1, reward_department: null,
+    reward_cards: [
+      { id: 'SRV', title: 'Сервис', icon: 'utensils' },
+      { id: 'MED', title: 'Медицинский отсек', icon: 'briefcase-medical' },
+      { id: 'SCI', title: 'РНД', icon: 'flask' },
+    ],
+  };
+  act(() => ui.store.dispatch(backendUpdate({ data: { possible_objectives: [], active_objectives: [pendingMission] } })));
+  ui.rerender(<Objective />);
+  const cards = within(screen.getByLabelText('Выбор награды отдела'));
+  expect(cards.getAllByRole('button')).toHaveLength(3);
+  expect(cards.queryByText('Инженерия')).toBeNull();
+  expect(screen.getByText('Выберите карточку для активации маяка')).toBeTruthy();
+  expect(sent(ui.topic, 'select_reward')).toEqual([]);
+  fireEvent.click(cards.getByRole('button', { name: /Медицинский отсек/ }));
+  expect(sent(ui.topic, 'select_reward')).toEqual([{ id: 0, department: 'MED' }]);
+  act(() => ui.store.dispatch(backendUpdate({ data: { active_objectives: [{ ...pendingMission, reward_department: 'MED', reward_department_title: 'Медицинский отсек' }] } })));
+  ui.rerender(<Objective />);
+  expect(screen.queryByLabelText('Выбор награды отдела')).toBeNull();
+  expect(dossier().getByText('Медицинский отсек')).toBeTruthy();
+  expect(screen.getByText('Маяк на орбитальной карте')).toBeTruthy();
+});
+
+test('карточки ожидающего контракта восстанавливаются при повторном открытии без переброса', () => {
+  const pendingMission = { ...mission, is_active: 1, reward_department: null, reward_cards: [
+    { id: 'ENG', title: 'Инженерия', icon: 'wrench' },
+    { id: 'CAR', title: 'Карго', icon: 'boxes-stacked' },
+    { id: 'SRV', title: 'Сервис', icon: 'utensils' },
+  ] };
+  const ui = setup({ possible_objectives: [], active_objectives: [pendingMission] });
+  const titles = () => within(screen.getByLabelText('Выбор награды отдела')).getAllByRole('button').map((card) => card.textContent);
+  const before = titles();
+  fireEvent.click(screen.getByRole('button', { name: 'Снабжение' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Контракты' }));
+  expect(titles()).toEqual(before);
+  expect(sent(ui.topic, 'assign')).toEqual([]);
+  expect(sent(ui.topic, 'select_reward')).toEqual([]);
 });
 
 test('после удаления выбранной миссии досье переключается на оставшуюся без побочных запросов', () => {

@@ -1,6 +1,7 @@
 #define PLANETARY_CONTRACT_CHANCE 50
 #define INITIAL_CONTRACTS_PER_TIER 3
 #define MAX_CONTRACTS_PER_TIER 6
+#define EXPEDITION_REWARD_CARD_COUNT 3
 
 //WHITE-STEEL PORT: subsystem/orbits
 //BLUEMOON ADAPTATION: verb localization kept; send_update exists in bluemoon tgui.
@@ -128,7 +129,7 @@ PROCESSING_SUBSYSTEM_DEF(orbits)
 		next_objective_time = world.time + rand(30 SECONDS, 5 MINUTES)
 	// Проверка может завершить или удалить именно этот контракт, не затрагивая остальные.
 	for(var/datum/orbital_objective/objective as anything in active_objectives.Copy())
-		if(QDELETED(objective))
+		if(QDELETED(objective) || !objective.reward_department)
 			continue
 		if(objective.check_failed())
 			objective.remove_objective()
@@ -178,7 +179,7 @@ PROCESSING_SUBSYSTEM_DEF(orbits)
 /datum/controller/subsystem/processing/orbits/proc/refresh_objectives(seed_only = FALSE)
 	var/changed = FALSE
 	for(var/datum/expedition_difficulty/difficulty as anything in expedition_difficulties)
-		if(expedition_completions < difficulty.required_completions)
+		if(!difficulty.is_unlocked())
 			continue
 		var/tier_key = "[difficulty.level]"
 		var/count = count_objectives_for_tier(difficulty.level)
@@ -196,7 +197,7 @@ PROCESSING_SUBSYSTEM_DEF(orbits)
 	if(!isnum(difficulty_level) || difficulty_level != round(difficulty_level) || difficulty_level < 1 || difficulty_level > length(expedition_difficulties))
 		return
 	var/datum/expedition_difficulty/difficulty = expedition_difficulties[difficulty_level]
-	if(expedition_completions < difficulty.required_completions || count_objectives_for_tier(difficulty_level) >= max_contracts_per_tier)
+	if(!difficulty.is_unlocked() || count_objectives_for_tier(difficulty_level) >= max_contracts_per_tier)
 		return
 	var/static/list/valid_objectives = list(
 		/datum/orbital_objective/recover_blackbox = 3,
@@ -233,10 +234,28 @@ PROCESSING_SUBSYSTEM_DEF(orbits)
 	if(difficulty_level != objective.difficulty_level)
 		return "Тир контракта нельзя изменить."
 	var/datum/expedition_difficulty/difficulty = expedition_difficulties[difficulty_level]
-	if(expedition_completions < difficulty.required_completions)
-		return "Эта сложность ещё не открыта. Требуется успешных экспедиций: [difficulty.required_completions]."
+	if(!difficulty.is_unlocked())
+		return "Этот тир ещё не открыт. Требуется успешных миссий тира [difficulty_level - 1]: [difficulty.required_completions]."
 	active_objectives += objective
 	possible_objectives.Remove(objective)
+	var/list/available_departments = list()
+	for(var/department_id in difficulty.department_reward_pools)
+		available_departments += department_id
+	objective.reward_cards = list()
+	var/card_count = min(EXPEDITION_REWARD_CARD_COUNT, length(available_departments))
+	for(var/index in 1 to card_count)
+		objective.reward_cards += pick_n_take(available_departments)
+	update_objective_computers()
+	return "Контракт подтверждён. Выберите одну из трёх карточек снабжения."
+
+/datum/controller/subsystem/processing/orbits/proc/select_objective_reward(objective_computer, datum/orbital_objective/objective, department_id)
+	if(QDELETED(objective) || !(objective in active_objectives) || objective.reward_department)
+		return "Выбор награды недоступен."
+	var/datum/expedition_difficulty/difficulty = expedition_difficulties[objective.difficulty_level]
+	if(!istext(department_id) || !(department_id in objective.reward_cards) || !(department_id in difficulty.department_reward_pools))
+		return "Эта карточка не была предложена."
+	// Фиксируем выбор до on_assign(), который может приостановить выполнение.
+	objective.reward_department = department_id
 	objective.snapshot_expedition_crew()
 	objective.on_assign(objective_computer)
 	if(QDELETED(objective) || !(objective in active_objectives))
@@ -257,9 +276,9 @@ PROCESSING_SUBSYSTEM_DEF(orbits)
 /datum/controller/subsystem/processing/orbits/proc/record_expedition_success(datum/orbital_objective/objective)
 	var/datum/expedition_difficulty/difficulty = expedition_difficulties[objective.difficulty_level]
 	pending_expedition_rewards += new /datum/expedition_reward(objective)
-	if(prob(difficulty.bonus_chance))
-		pending_expedition_rewards += new /datum/expedition_reward(objective, TRUE)
+	pending_expedition_rewards += new /datum/expedition_reward(objective, TRUE)
 	expedition_completions++
+	difficulty.completions++
 	refresh_objectives(TRUE)
 	priority_announce("Экспедиция «[objective.name]» (сложность [difficulty.title]) успешно завершена. Награда поставлена в очередь бесплатной доставки ближайшим шаттлом снабжения. Успешных экспедиций за смену: [expedition_completions].", "Координационный центр экспедиций")
 
@@ -320,3 +339,4 @@ PROCESSING_SUBSYSTEM_DEF(orbits)
 #undef PLANETARY_CONTRACT_CHANCE
 #undef INITIAL_CONTRACTS_PER_TIER
 #undef MAX_CONTRACTS_PER_TIER
+#undef EXPEDITION_REWARD_CARD_COUNT

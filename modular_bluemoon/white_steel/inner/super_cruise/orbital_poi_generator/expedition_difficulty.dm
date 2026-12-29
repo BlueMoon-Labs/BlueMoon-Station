@@ -1,7 +1,10 @@
-// Профили общие для смены и не меняются при генерации отдельной руины.
+#define EXPEDITION_TIER_REQUIRED_COMPLETIONS 3
+
+// Профили и счётчики побед общие для смены и не меняются при генерации отдельной руины.
 /datum/expedition_difficulty
 	var/level = 1
 	var/title = "I — нормальная"
+	// Требуемое число побед в предыдущем тире, а не общее число экспедиций.
 	var/required_completions = 0
 	// Точное число начальных противников по тирам T1, T2, T3, T4 на всю миссию.
 	var/list/enemy_counts = list(12, 0, 0, 0)
@@ -9,67 +12,92 @@
 	var/trash_spawn_chance = 45
 	// WIP: плотность ловушек зарезервирована, генерация пока не реализована.
 	var/trap_density = 1
-	var/bonus_chance = 10
-	var/reward_description = "Сервисный или хозяйственный ящик"
-	var/list/reward_packs = list(
-		/datum/supply_pack/service/wrapping_paper,
-		/datum/supply_pack/service/cargo_supples,
-		/datum/supply_pack/service/lightbulbs,
-		/datum/supply_pack/service/janitor/starter,
+	var/reward_description = "Выбор одной из трёх карточек отделов; наполнение пулов пока не задано"
+	// Каждый тир задаёт собственные пулы: тип supply_pack или ящика = вес.
+	// Пустой пул выдаёт явно обозначенный шаблон, а не награду другого отдела.
+	var/list/department_reward_pools = list(
+		ACCOUNT_SRV = list(),
+		ACCOUNT_MED = list(),
+		ACCOUNT_SCI = list(),
+		ACCOUNT_ENG = list(),
+		ACCOUNT_CAR = list(),
 	)
-	var/list/bonus_packs = list(/datum/supply_pack/emergency/medemergencylite, /datum/supply_pack/emergency/mre)
-	var/list/reward_crates
+	var/list/bonus_rewards = list(
+		/obj/structure/closet/crate/secure/expedition_vanguard/research = 30,
+		/obj/structure/closet/crate/secure/expedition_vanguard/trophies = 40,
+		/obj/structure/closet/crate/secure/expedition_vanguard/resources = 20,
+		/obj/structure/closet/crate/secure/expedition_vanguard/weapons = 10,
+	)
+	var/bonus_description = "30%: 3–7 дисков неизученных технологий; 40%: 5–8 трофеев противников миссии; 20%: по 100 ресурсов и 10 БС-кристаллов; 10%: оружие классов Авангарда"
+	var/static/list/department_details = list(
+		ACCOUNT_SRV = list("title" = "Сервис", "icon" = "utensils"),
+		ACCOUNT_MED = list("title" = "Медицинский отсек", "icon" = "briefcase-medical"),
+		ACCOUNT_SCI = list("title" = "РНД", "icon" = "flask"),
+		ACCOUNT_ENG = list("title" = "Инженерия", "icon" = "wrench"),
+		ACCOUNT_CAR = list("title" = "Карго", "icon" = "boxes-stacked"),
+		ACCOUNT_SEC = list("title" = "Служба безопасности", "icon" = "shield-halved"),
+	)
+	// Успешные миссии именно этого тира открывают следующий.
+	var/completions = 0
 
 /datum/expedition_difficulty/medium
 	level = 2
 	title = "II — повышенная"
-	required_completions = 2
+	required_completions = EXPEDITION_TIER_REQUIRED_COMPLETIONS
 	enemy_counts = list(18, 6, 0, 0)
 	trash_spawn_chance = 30
 	trap_density = 2
-	bonus_chance = 20
-	reward_description = "Инженерное или медицинское снабжение"
-	reward_packs = list(
-		/datum/supply_pack/engineering/engiequipment,
-		/datum/supply_pack/engineering/tools,
-		/datum/supply_pack/medical/supplies,
-		/datum/supply_pack/medical/surgery,
+	department_reward_pools = list(
+		ACCOUNT_SRV = list(),
+		ACCOUNT_MED = list(),
+		ACCOUNT_SCI = list(),
+		ACCOUNT_ENG = list(),
+		ACCOUNT_CAR = list(),
 	)
-	bonus_packs = list(/datum/supply_pack/service/minerkit, /datum/supply_pack/medical/surgery)
+	bonus_rewards = null
+	bonus_description = "Таблица бонусов II тира ещё не задана: выдаётся пустой шаблон"
 
 /datum/expedition_difficulty/hard
 	level = 3
 	title = "III — тяжёлая"
-	required_completions = 5
+	required_completions = EXPEDITION_TIER_REQUIRED_COMPLETIONS
 	enemy_counts = list(20, 12, 4, 0)
 	trash_spawn_chance = 18
 	trap_density = 3
-	bonus_chance = 30
-	reward_description = "Оружейный ящик или боевое снаряжение"
-	reward_packs = list(
-		/datum/supply_pack/security/laser,
-		/datum/supply_pack/security/ammo,
-		/datum/supply_pack/security/armor,
-		/datum/supply_pack/security/plate_carriers,
+	department_reward_pools = list(
+		ACCOUNT_SRV = list(),
+		ACCOUNT_MED = list(),
+		ACCOUNT_SCI = list(),
+		ACCOUNT_ENG = list(),
+		ACCOUNT_CAR = list(),
+		ACCOUNT_SEC = list(),
 	)
-	bonus_packs = list(/datum/supply_pack/security/armor, /datum/supply_pack/security/laser)
+	bonus_rewards = null
+	bonus_description = "Таблица бонусов III тира ещё не задана: выдаётся пустой шаблон"
 
 /datum/expedition_difficulty/extreme
 	level = 4
 	title = "IV — экстремальная"
-	required_completions = 9
+	required_completions = EXPEDITION_TIER_REQUIRED_COMPLETIONS
 	enemy_counts = list(24, 16, 6, 2)
 	trash_spawn_chance = 8
 	trap_density = 4
-	bonus_chance = 40
-	reward_description = "Уникальный экспедиционный ящик IV уровня (пока пустой шаблон)"
-	reward_packs = null
-	bonus_packs = list(/datum/supply_pack/security/modsuit, /datum/supply_pack/medical/upgraded_surgery_tools)
-	reward_crates = list(
-		/obj/structure/closet/crate/secure/expedition_elite/assault,
-		/obj/structure/closet/crate/secure/expedition_elite/support,
-		/obj/structure/closet/crate/secure/expedition_elite/research,
+	department_reward_pools = list(
+		ACCOUNT_SRV = list(),
+		ACCOUNT_MED = list(),
+		ACCOUNT_SCI = list(),
+		ACCOUNT_ENG = list(),
+		ACCOUNT_CAR = list(),
+		ACCOUNT_SEC = list(),
 	)
+	bonus_rewards = null
+	bonus_description = "Таблица бонусов IV тира ещё не задана: выдаётся пустой шаблон"
+
+/datum/expedition_difficulty/proc/is_unlocked()
+	if(level == 1)
+		return TRUE
+	var/datum/expedition_difficulty/previous_tier = SSorbits.expedition_difficulties[level - 1]
+	return previous_tier.completions >= required_completions
 
 // Таблицы тем не изменяем: немиссионные сигналы продолжают пользоваться старой генерацией.
 /datum/expedition_difficulty/proc/filter_floor_trash(list/floor_spawns, list/excluded_types)
@@ -121,6 +149,7 @@
 		var/mob_type = entry["type"]
 		var/mob/living/enemy = new mob_type(pick_n_take(free_turfs))
 		enemy.AddComponent(/datum/component/expedition_unit_tier, entry["tier"])
+		objective.record_reward_trophies(enemy)
 	objective.spawned_enemy_counts = counts.Copy()
 	SSorbits.update_objective_computers()
 	return TRUE
@@ -137,3 +166,5 @@
 /datum/component/expedition_unit_tier/proc/on_examine(datum/source, mob/examiner, list/examine_text)
 	SIGNAL_HANDLER
 	examine_text += span_notice("Классификация противника экспедиции: T[tier].")
+
+#undef EXPEDITION_TIER_REQUIRED_COMPLETIONS

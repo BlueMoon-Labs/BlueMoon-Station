@@ -38,9 +38,11 @@
 			"level" = difficulty.level,
 			"title" = difficulty.title,
 			"required_completions" = difficulty.required_completions,
+			"completions" = difficulty.completions,
+			"unlocked" = difficulty.is_unlocked(),
 			"enemy_counts" = difficulty.enemy_counts,
 			"reward" = difficulty.reward_description,
-			"bonus_chance" = difficulty.bonus_chance,
+			"bonus_description" = difficulty.bonus_description,
 		))
 	data["possible_objectives"] = list()
 	for(var/datum/orbital_objective/objective as anything in SSorbits.possible_objectives)
@@ -51,6 +53,12 @@
 	return data
 
 /datum/orbital_objective/proc/ui_details()
+	var/datum/expedition_difficulty/difficulty = SSorbits.expedition_difficulties[difficulty_level]
+	var/list/cards = list()
+	for(var/department_id in reward_cards)
+		var/list/details = difficulty.department_details[department_id]
+		cards += list(list("id" = department_id, "title" = details["title"], "icon" = details["icon"]))
+	var/list/selected_department = difficulty.department_details[reward_department]
 	var/datum/space_level/mission_level
 	if(LAZYLEN(linked_beacon?.linked_z_level))
 		mission_level = linked_beacon.linked_z_level[1]
@@ -74,6 +82,9 @@
 		"enemy_profiles" = planned_generator?.expedition_compositions,
 		"planet_biome" = planned_biome?.biome_id,
 		"biome_name" = planned_biome?.display_name,
+		"reward_cards" = cards,
+		"reward_department" = reward_department,
+		"reward_department_title" = LAZYACCESS(selected_department, "title"),
 	)
 
 /obj/machinery/computer/objective/ui_act(action, params)
@@ -83,7 +94,7 @@
 	if(!allowed(usr))
 		to_chat(usr, span_warning("Доступ запрещён."))
 		return
-	if(action != "assign" && action != "remove")
+	if(action != "assign" && action != "remove" && action != "select_reward")
 		return
 	var/objective_id = params["id"]
 	if(!isnum(objective_id) || objective_id < 0 || objective_id != round(objective_id))
@@ -93,6 +104,8 @@
 			continue
 		if(action == "assign")
 			say(SSorbits.assign_objective(src, objective, params["difficulty"]))
+		else if(action == "select_reward")
+			say(SSorbits.select_objective_reward(src, objective, params["department"]))
 		else
 			// Отмена посреди спящего генератора оставила бы его с удалённым заданием.
 			if(LAZYLEN(objective.linked_beacon?.linked_z_level))
