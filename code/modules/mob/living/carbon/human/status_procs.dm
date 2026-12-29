@@ -9,7 +9,7 @@
 		amount = dna.species.spec_stun(src,amount)
 	return ..()
 
-/mob/living/carbon/human/Unconscious(amount, updating = 1, ignore_canunconscious = 0)
+/mob/living/carbon/human/Unconscious(amount, updating = 1, ignore_canunconscious = 0, source)
 	if(dna?.species)
 		amount = dna.species.spec_stun(src,amount)
 	if(HAS_TRAIT(src, TRAIT_HEAVY_SLEEPER))

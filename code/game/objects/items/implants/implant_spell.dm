@@ -15,11 +15,11 @@
 				<b>Function:</b> [spell ? "Allows a non-wizard to cast [spell] as if they were a wizard." : "None"]"}
 	return dat
 
-/obj/item/implant/spell/implant(mob/living/target, mob/user, silent = FALSE)
+/obj/item/implant/spell/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE, preserve = FALSE)
+	if(QDELETED(spell))
+		return FALSE
 	. = ..()
 	if (.)
-		if (!spell)
-			return FALSE
 		if (autorobeless && spell.clothes_req)
 			spell.clothes_req = NONE
 		target.AddSpell(spell)
@@ -28,9 +28,20 @@
 /obj/item/implant/spell/removed(mob/target, silent = FALSE, special = 0)
 	. = ..()
 	if (.)
-		target.RemoveSpell(spell)
+		if(special)
+			target.detach_body_spell(spell)
+			if(spell?.action?.owner == target)
+				spell.action.Remove(target)
+		else
+			target.RemoveSpell(spell)
 		if(target.stat != DEAD && !silent)
 			to_chat(target, "<span class='boldnotice'>The knowledge of how to cast [spell] slips out from your mind.</span>")
+
+/obj/item/implant/spell/Destroy()
+	. = ..()
+	if(!QDELETED(spell))
+		spell.revoke()
+	spell = null
 
 /obj/item/implanter/spell
 	name = "Implanter (spell)"

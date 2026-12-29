@@ -6,6 +6,8 @@
 	desc = "There are three parts to the ear. Inner, middle and outer. Only one of these parts should be normally visible."
 	zone = BODY_ZONE_HEAD
 	slot = ORGAN_SLOT_EARS
+	allows_surgical_dressing = TRUE
+	nanite_overflow_stage = NANITE_OVERFLOW_SENSORY
 	gender = PLURAL
 
 	healing_factor = STANDARD_ORGAN_HEALING
@@ -180,3 +182,24 @@
 		if(HAS_TRAIT(owner, TRAIT_ROBOTIC_ORGANISM))
 			to_chat(owner, span_userdanger("Fatal failure detected in \the [src] - Seek for replace immediately."))
 	// BLUEMOON ADD END
+
+/obj/item/organ/ears/scan_damage(datum/medical_scan/scan)
+	if(scan.advanced)
+		if(organ_flags & ORGAN_FAILING)
+			return span_alert("Слух отсутствует: отказ слухового органа. Требуется восстановление или замена.")
+		if(!HAS_TRAIT(owner, TRAIT_DEAF))
+			if(deaf)
+				return span_alert("Слух временно отсутствует.")
+			if(damage > low_threshold)
+				return span_alert("Слух сохранён. Возможны приступы звона в ушах и кратковременной глухоты.")
+			if(damage)
+				return span_info("Слух сохранён.")
+	return ..()
+
+/obj/item/organ/ears/scan_notes(datum/medical_scan/scan)
+	if(!scan.advanced)
+		return
+	if(HAS_TRAIT_FROM(owner, TRAIT_DEAF, GENETIC_MUTATION))
+		return span_alert("Слух отсутствует из-за генетической глухоты.")
+	if(HAS_TRAIT(owner, TRAIT_DEAF))
+		return span_alert("Слух отсутствует.")

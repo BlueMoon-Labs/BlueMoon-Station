@@ -367,6 +367,88 @@
 	#define COMPONENT_BLOCK_SWAP 1
 
 #define COMSIG_PROCESS_BORGCHARGER_OCCUPANT "living_charge"
+// (тело, необязательное подключение). Запрос без расхода. Возможности складываются побитово.
+#define COMSIG_LIVING_POWER_CAPABILITIES "living_power_capabilities"
+	#define POWER_CAP_STATION_ACTIVE (1<<0)
+	#define POWER_CAP_SOCKET (1<<1)
+	// Сейчас есть питание для тела. Не означает, что к источнику можно подключиться кабелем.
+	#define POWER_CAP_SUPPLIED (1<<2)
+	#define POWER_CAP_CABLE (1<<3)
+	#define POWER_CAP_SHARING (1<<4)
+	#define POWER_CAP_RESERVE (1<<5)
+	#define POWER_CAP_LOW (1<<6)
+	#define POWER_CAP_FULL (1<<7)
+	#define POWER_CAP_CELL_INSTALLED (1<<8)
+	// Остановить уже начатую зарядку. Прежний порог строго выше уровня для запрета нового подключения.
+	#define POWER_CAP_STOP_CHARGING (1<<9)
+	// Физически установленный кабель. У доступного накопителя может не быть собственного кабеля.
+	#define POWER_CAP_CORD (1<<10)
+	#define POWER_CAP_BLOCKED (1<<11)
+	// Тело может направлять заряд в обе стороны через непосредственный контакт.
+	#define POWER_CAP_CHANNEL (1<<12)
+// (тело, источник, количество в GQ, точное списание, накопитель). Запрет проверяется до изменения заряда.
+#define COMSIG_CARBON_CHECK_POWER "carbon_check_power"
+// (тело, запрос). Снимок для сканера и HUD, без передачи энергии.
+#define COMSIG_CARBON_POWER_REPORT "carbon_power_report"
+// (тело, настроение). Установленный накопитель может заменить оценку питания через COMPONENT_NUTRITION_APPLIED.
+#define COMSIG_CARBON_NUTRITION_MOOD "carbon_nutrition_mood"
+// (тело, потребитель). Встроенное оборудование запрашивает один цикл работы.
+#define COMSIG_CARBON_POWER_DEVICE "carbon_power_device"
+// (предмет). Уже установленный экземпляр не может занять второе место.
+#define COMSIG_ITEM_CHECK_SOCKET "item_check_socket"
+	#define COMPONENT_ITEM_INSTALLED (1<<0)
+// (тело, слот, устанавливаемый предмет, текущий предмет). До и после перемещения нового предмета.
+#define COMSIG_CARBON_CHECK_SOCKET "carbon_check_socket"
+	#define COMPONENT_SOCKET_BLOCKED (1<<0)
+// (тело, слот, предыдущий предмет или null, новый предмет или null). Разъём уже обновлён.
+#define COMSIG_CARBON_SOCKET_CHANGED "carbon_socket_changed"
+// Заряженное желе при метаболизме: (реагент). Обработавшее его тело невосприимчиво к разряду этой дозы.
+#define COMSIG_CARBON_ENERGIZED_JELLY "carbon_energized_jelly"
+	#define COMPONENT_JELLY_ABSORBED (1<<0)
+// (прежнее тело, новая форма, место возврата). Личность уже перенесена, временные органы сняты.
+#define COMSIG_CARBON_TRANSFER_ANATOMY "carbon_transfer_anatomy"
+// (тело, инструмент или null, пользователь, запрос). До выбора нельзя перемещать предмет или запускать ожидание.
+#define COMSIG_CARBON_SERVICE "carbon_service"
+	#define COMPONENT_SERVICE_BLOCKED (1<<0)
+	#define SERVICE_FALLBACK 0
+	#define SERVICE_DEFAULT 1
+	#define SERVICE_EXACT 2
+// (тело, открытая панель). Остальные панели закрываются.
+#define COMSIG_CARBON_PANEL_OPENED "carbon_panel_opened"
+// (тело, строки осмотра). Только для видимых технических панелей.
+#define COMSIG_CARBON_EXAMINE_PANELS "carbon_examine_panels"
+// (тело). Запрос состояния панелей без изменения доступа.
+#define COMSIG_CARBON_PANEL_STATUS "carbon_panel_status"
+	#define COMPONENT_PANEL_OPEN (1<<0)
+// (тело, назначение, базовый тип, штатный предмет, список замен). Обработчик добавляет путь через |=.
+#define COMSIG_CARBON_SURVIVAL_ITEM "carbon_survival_item"
+	#define SURVIVAL_OUTFIT "outfit"
+	#define SURVIVAL_BOX "box"
+	#define SURVIVAL_SPARE "spare"
+	#define SURVIVAL_SPACE "space"
+	#define SURVIVAL_PRESSURE "pressure"
+	// Полный запрет сильнее любой замены. Отдельно можно убрать только штатный предмет.
+	#define COMPONENT_SKIP_SURVIVAL_ITEM (1<<0)
+	#define COMPONENT_NO_SURVIVAL_DEFAULT (1<<1)
+// (тело, комплект, предпросмотр, вложенная выдача, выданный предмет слева, выданный предмет справа).
+#define COMSIG_CARBON_OUTFIT_EQUIPPED "carbon_outfit_equipped"
+// (тело). Установленное радио сообщает возможности передачи и приёма.
+#define COMSIG_CARBON_RADIO_CAPABILITIES "carbon_radio_capabilities"
+	#define COMPONENT_RADIO_INSTALLED (1<<0)
+	#define COMPONENT_RADIO_BINARY (1<<1)
+// (тело, текст, режим, стили, язык). Отправка через встроенный радиомодуль.
+#define COMSIG_CARBON_RADIO_TRANSMIT "carbon_radio_transmit"
+	#define COMPONENT_RADIO_TRANSMITTED (1<<0)
+// (тело, аргументы show_heard_speech). Искажения применяются и к имитации передачи, без событий Hear.
+#define COMSIG_CARBON_RADIO_HEARD "carbon_radio_heard"
+	#define RADIO_HEARD_TEXT 3
+	#define RADIO_HEARD_SPANS 5
+// (тело, электроды). Установленный накопитель сам принимает разряд дефибриллятора у погибшего владельца.
+#define COMSIG_CARBON_DEFIB_DISCHARGE "carbon_defib_discharge"
+	#define COMPONENT_DEFIB_DISCHARGED (1<<0)
+// (тело, подключение, инициатор, единицы питания, заявка). Согласование без расхода. Запрет отменяет обе стороны.
+#define COMSIG_LIVING_EXCHANGE_POWER "living_exchange_power"
+	#define COMPONENT_POWER_READY (1<<2)
 ///from base of mob/AltClickOn(): (atom/A)
 #define COMSIG_MOB_ALTCLICKON "mob_altclickon"
 ///When a carbon slips. Called on /turf/open/handle_slip()
@@ -441,6 +523,12 @@
 #define COMSIG_LIVING_RESIST "living_resist"					//from base of mob/living/resist() (/mob/living)
 #define COMSIG_LIVING_IGNITED "living_ignite"					//from base of mob/living/IgniteMob() (/mob/living)
 #define COMSIG_LIVING_EXTINGUISHED "living_extinguished"		//from base of mob/living/ExtinguishMob() (/mob/living)
+// (тело, реагент). Иммунитет к внутреннему разряду не даёт внешней защиты от тока.
+#define COMSIG_CARBON_REAGENT_SHOCK "carbon_reagent_shock"
+	#define COMPONENT_BLOCK_REAGENT_SHOCK (1<<0)
+// (тело, источник). Запрос особенностей гашения собственного света.
+#define COMSIG_LIVING_LIGHT_DISRUPTION "living_light_disruption"
+	#define COMPONENT_LIGHT_TRIGGERS_EMP (1<<0)
 #define COMSIG_LIVING_ELECTROCUTE_ACT "living_electrocute_act"		//from base of mob/living/electrocute_act(): (shock_damage, source, siemens_coeff, flags)
 #define COMSIG_LIVING_SHOCK_PREVENTED "living_shock_prevented"  //sent when items with siemen coeff. of 0 block a shock: (power_source, source, siemens_coeff, dist_check)
 #define COMSIG_LIVING_MINOR_SHOCK "living_minor_shock"			//sent by stuff like stunbatons and tasers: ()
@@ -492,6 +580,168 @@
 	#define COMPONET_INTERRUPT_STATUS_EFFECTS 3			// interrupt status effects
 
 #define COMSIG_LIVING_BIOLOGICAL_LIFE "biological_life"			//from base of mob/living/BiologicalLife() (delta_time, times_fired)
+// Запрос функции тела (источник, delta_time, times_fired, сигнал, заявка, необязательный предмет обработки).
+// До завершения рассылки можно только предложить исполнителя через заявку. Биты не используются.
+#define LIFE_PRIORITY_SPECIES 30
+#define LIFE_PRIORITY_ORGAN 20
+#define LIFE_PRIORITY_FALLBACK 10
+// Запрос данных возвращает результат выбранного прока. Обычная обработка возвращает сам факт замены.
+#define LIFE_FUNCTION_QUERY (1<<0)
+#define LIFE_FUNCTION_ALLOW_DEAD (1<<1)
+// Выбранный обработчик возвращает TRUE для замены и FALSE для продолжения обычной обработки.
+#define LIFE_FUNCTION_FILTER (1<<2)
+#define COMSIG_CARBON_THERMOREGULATION "carbon_thermoregulation" // запрос модели теплообмена
+#define COMSIG_CARBON_CRITICAL_DECLINE "carbon_critical_decline" // урон в критическом состоянии при отсутствии дыхания
+#define COMSIG_LIVING_HANDLE_BREATHING "living_handle_breathing"
+#define COMSIG_CARBON_BIOLOGY "carbon_biology"
+#define COMSIG_CARBON_METABOLISM "carbon_metabolism"
+// Предмет обработки — конкретный /datum/reagent. Расход разрешён только выбранному исполнителю.
+#define COMSIG_CARBON_REAGENT_METABOLISM "carbon_reagent_metabolism"
+#define COMSIG_CARBON_DIGESTION "carbon_digestion"
+#define COMSIG_CARBON_HUNGER_RATE "carbon_hunger_rate" // базовый расход за тик до личных множителей
+#define COMSIG_CARBON_BLOOD "carbon_blood"
+#define COMSIG_CARBON_BLOOD_RECOVERY "carbon_blood_recovery" // после интеграции, до кровотечения
+#define COMSIG_CARBON_CIRCULATORY_FAILURE "carbon_circulatory_failure" // последствия остановки кровообращения
+#define COMSIG_CARBON_BRAIN_SYMPTOM "carbon_brain_symptom" // непроизвольная реакция при повреждении носителя
+#define COMSIG_CARBON_BRAIN_TRAUMAS "carbon_brain_traumas"
+#define COMSIG_CARBON_INTOXICATION "carbon_intoxication"
+#define COMSIG_CARBON_RADIATION_DAMAGE "carbon_radiation_damage"
+#define COMSIG_CARBON_HEARTBEAT "carbon_heartbeat"
+
+// (тело, delta_time, times_fired). После органов и проверки обмена веществ, до активных генов.
+#define COMSIG_CARBON_POST_METABOLISM "carbon_post_metabolism"
+// (тело, конкретная деталь или null). Состояние активного контура для диагностики.
+#define COMSIG_CARBON_COOLING_STATUS "carbon_cooling_status"
+	#define COOLING_INSTALLED (1<<0)
+	#define COOLING_ACTIVE (1<<1)
+	#define COOLING_FAILED (1<<2)
+// (тело, список хранилищ). Отказ или несколько разных ответов отменяют обмен до списания.
+#define COMSIG_CARBON_PLASMA_STORAGE "carbon_plasma_storage"
+#define COMSIG_CARBON_BIOELECTRIC_STORAGE "carbon_bioelectric_storage"
+	#define COMPONENT_STORAGE_BLOCKED (1<<0)
+// (тело). Взаимодействия с гнездом, яйцами и связь с ульем независимы от запаса плазмы.
+#define COMSIG_LIVING_XENO_CAPABILITIES "living_xeno_capabilities"
+	#define XENO_HIVE_NODE (1<<0)
+	#define XENO_HIVE_DISCONNECTED (1<<1)
+	#define XENO_USE_NEST (1<<2)
+	#define XENO_RESIST_NEST (1<<3)
+	#define XENO_OPEN_EGGS (1<<4)
+	#define XENO_SPIN_RESIN (1<<5)
+// (тело, королева). События действуют только в пределах одного улья.
+#define COMSIG_CARBON_QUEEN_DIED "carbon_queen_died"
+#define COMSIG_CARBON_HIVE_RECOVERY "carbon_hive_recovery"
+// (тело, строки). Установленные органы и предметы дополняют вкладку состояния владельца.
+#define COMSIG_CARBON_STATUS_TAB "carbon_status_tab"
+// (тело). Скрытие индикатора имеет приоритет перед его включением.
+#define COMSIG_CARBON_PHYSIOLOGY_HUD "carbon_physiology_hud"
+	#define PHYSIOLOGY_HUD_CHARGE (1<<0)
+	#define PHYSIOLOGY_HUD_COOLANT (1<<1)
+	#define PHYSIOLOGY_HUD_SYNTH_HEALTH (1<<2)
+	#define PHYSIOLOGY_HUD_HIDE_HUNGER (1<<3)
+	#define PHYSIOLOGY_HUD_HIDE_THIRST (1<<4)
+	#define PHYSIOLOGY_HUD_HIDE_CHARGE (1<<5)
+	#define PHYSIOLOGY_HUD_HIDE_COOLANT (1<<6)
+	#define PHYSIOLOGY_HUD_HIDE_SYNTH_HEALTH (1<<7)
+#define COMSIG_CARBON_POST_PHYSICAL_LIFE "carbon_post_physical_life" // (тело, секунды, тик) после среды и огня
+#define COMSIG_CARBON_ION_STORM "carbon_ion_storm" // (тело) попадание в область ионной бури
+#define COMSIG_CARBON_REQUEST_DESIGNATION "carbon_request_designation" // (тело) конструктор оставил выбор имени владельцу
+#define COMSIG_CARBON_SYSTEM_SHUTDOWN "carbon_system_shutdown" // (тело) аварийное отключение
+#define COMSIG_CARBON_RADIATION_SYMPTOMS "carbon_radiation_symptoms" // (тело) до обычных мутаций и тошноты
+	#define COMPONENT_BLOCK_RADIATION_SYMPTOMS (1<<0)
+	#define COMPONENT_BLOCK_RADIATION_PROCESSING (1<<1) // также пропустить обычный распад и урон carbon
+// Уведомления в прежних точках обработки вида. Результат не используется.
+#define COMSIG_CARBON_POST_BIOLOGY "carbon_post_biology" // (тело, delta_time, times_fired) после сердца
+#define COMSIG_CARBON_POST_DEATH "carbon_post_death" // (тело, gibbed) после родительской обработки смерти
+#define COMSIG_CARBON_ENVIRONMENT "carbon_environment" // (тело, смесь газов) до обработки одежды
+#define COMSIG_CARBON_FIRE "carbon_fire" // (тело) после общей обработки огня
+// (тело, смесь газов). Реакции на состав вдоха до проверки газообмена лёгкими.
+#define COMSIG_CARBON_INHALED_GAS "carbon_inhaled_gas"
+// (тело). Бит результата отменяет штатное продолжение соответствующего действия.
+#define COMSIG_CARBON_RADIATION "carbon_radiation"
+	#define COMPONENT_RADIATION_HANDLED (1<<0)
+#define COMSIG_CARBON_PRE_BREATH "carbon_pre_breath"
+	#define COMPONENT_BLOCK_BREATH (1<<0)
+#define COMSIG_CARBON_PRE_IGNITE "carbon_pre_ignite"
+	#define COMPONENT_BLOCK_IGNITION (1<<0)
+#define COMSIG_CARBON_PRE_EXTINGUISH "carbon_pre_extinguish"
+	#define COMPONENT_BLOCK_EXTINGUISH (1<<0)
+
+// (тело, список принимаемых органов, список передаваемых органов). Оба списка необязательны.
+#define COMSIG_CARBON_QUIRK_ORGANS_CHANGED "carbon_quirk_organs_changed"
+// (тело, список новых квирков из настроек). Перенос, ручное назначение и повторное применение прежних источников пропускаются.
+#define COMSIG_CARBON_INITIAL_QUIRKS "carbon_initial_quirks"
+// (тело, admin_revive). Полное лечение установленных органов до восстановления конечностей в carbon.
+#define COMSIG_CARBON_HEAL_ORGANS "carbon_heal_organs"
+// (тело, сила ЭМИ). После защиты содержимого, до воздействия на органы.
+#define COMSIG_CARBON_PRE_ORGAN_EMP "carbon_pre_organ_emp"
+// (тело, сила ЭМИ, воздействие). Настройка урона конечностям до разряда и реакция после него.
+#define COMSIG_CARBON_EMP_EXPOSURE "carbon_emp_exposure"
+#define COMSIG_CARBON_EMP_DISCHARGED "carbon_emp_discharged"
+// (тело, сила ЭМИ). После проверки EMP_PROTECT_CONTENTS. Предметы в contents уже получили импульс.
+#define COMSIG_CARBON_ORGAN_EMP "carbon_organ_emp"
+// (тело, сила ЭМИ). После органов, до ослабления импульса для конечностей человека.
+#define COMSIG_CARBON_POST_ORGAN_EMP "carbon_post_organ_emp"
+// (тело, орган, работоспособность). Внутренний запас обновляется один раз за цикл основного накопителя.
+#define COMSIG_CARBON_RESERVE_LIFE "carbon_reserve_life"
+// (тело, орган, сила ЭМИ). Только основной накопитель вызывает утечку общего запаса.
+#define COMSIG_CARBON_RESERVE_EMP "carbon_reserve_emp"
+// (тело, варианты). При изменении состава органы предлагают накопитель и внутренний запас без их расхода.
+#define COMSIG_CARBON_POWER_SOURCES "carbon_power_sources"
+// (тело, выбор, прежний разъём, прежний накопитель). Подключается только выбранный накопитель.
+#define COMSIG_CARBON_POWER_ROUTED "carbon_power_routed"
+// (тело). После обработки общего запаса сытость меняет физиология владельца.
+#define COMSIG_CARBON_POWER_FED "carbon_power_fed"
+// (тело). Уведомления о состоянии работающего накопителя принадлежат его разъёму.
+#define COMSIG_CARBON_POWER_LEVEL "carbon_power_level"
+// (тело). Повторная проверка питания после расхода, зарядки или утечки.
+#define COMSIG_CARBON_POWER_UPDATED "carbon_power_updated"
+// (тело, изменение, предел, источник, накопитель). Запрет до изменения, расходовать запас здесь нельзя.
+#define COMSIG_CARBON_CHECK_NUTRITION "carbon_check_nutrition"
+// (тело, изменение, предел, источник, накопитель). Исполнение одним выбранным накопителем после проверки.
+#define COMSIG_CARBON_ADJUST_NUTRITION "carbon_adjust_nutrition"
+	#define COMPONENT_NUTRITION_APPLIED (1<<0)
+	#define COMPONENT_NUTRITION_BLOCKED (1<<1)
+// (тело, новое значение). Отображаемый уровень нельзя менять в обход фактического источника.
+#define COMSIG_CARBON_SET_NUTRITION "carbon_set_nutrition"
+// (тело, запрос преобразования). Преобразователи предлагают коэффициент, списаний здесь нет.
+#define COMSIG_CARBON_CONVERT_CHARGE "carbon_convert_charge"
+// (тело, инициатор, GQ, точный расход, ожидаемый предмет или null). Плюс заряжает порт, минус запрашивает энергию у одного источника.
+#define COMSIG_CARBON_TRANSFER_POWER "carbon_transfer_power"
+	#define COMPONENT_POWER_TRANSFERRED (1<<0)
+	#define COMPONENT_POWER_REJECTED (1<<1)
+// (тело, реагент). Установленный орган разрешает переработку пищи при отсутствии запрета трейтом.
+#define COMSIG_CARBON_PROCESS_FOOD "carbon_process_food"
+	#define COMPONENT_FOOD_SUPPORTED (1<<0)
+// (тело, сила ЭМИ). Утечка питания после воздействия на органы и радио. Возвращаемые биты не используются.
+#define COMSIG_CARBON_POWER_EMP "carbon_power_emp"
+// (тело, желудок). Штатное питание и жажда, только если их не заменили в начале тика.
+#define COMSIG_CARBON_STOMACH_DIGESTION "carbon_stomach_digestion"
+// (тело). Ограничения действуют независимо, этот запрос не меняет состояние.
+#define COMSIG_CARBON_NUTRITION_RULES "carbon_nutrition_rules"
+	#define NUTRITION_SKIP_DIGESTION (1<<0)
+	#define NUTRITION_SKIP_FULL_MOOD (1<<1)
+	#define NUTRITION_HIDE_FULLNESS (1<<2)
+// (тело, путь типа, реагент). Перед обработкой дозы. При мгновенном воздействии без хранилища реагент равен null.
+#define COMSIG_CARBON_REAGENT_DOSE "carbon_reagent_dose"
+// (тело, путь типа реагента). После обработки дозы, даже если она была последней.
+#define COMSIG_CARBON_REAGENT_PROCESSED "carbon_reagent_processed"
+// (тело, программа S.L.O.P., стадия). Каждый подписчик сам обрабатывает свою стадию.
+#define COMSIG_CARBON_NANITE_OVERFLOW "carbon_nanite_overflow"
+// (тело, величина, предел). Один вызов на установленный экземпляр независимо от числа слотов.
+#define COMSIG_CARBON_DAMAGE_ALL_ORGANS "carbon_damage_all_organs"
+// (пациент, слот, вмешательство, операция или null, зона или null). Запрет имеет приоритет.
+#define COMSIG_CARBON_CHECK_SURGERY "carbon_check_surgery"
+	#define COMPONENT_SURGERY_ALLOWED (1<<0)
+	#define COMPONENT_SURGERY_BLOCKED (1<<1)
+
+// (mob/living/carbon/body, amount, maximum, absolute). Обработчик принимает
+// изменение урона. Числовой урон считывается отдельным методом.
+#define COMSIG_CARBON_BRAIN_DAMAGE "carbon_brain_damage"
+	#define COMPONENT_BRAIN_DAMAGE_HANDLED (1<<0)
+// (тело, список ответов). Подключённая нервная ткань участвует в обработке травм без второго слота.
+#define COMSIG_CARBON_QUERY_TRAUMA_BRAIN "carbon_query_trauma_brain"
+// (предмет, прежнее тело). Завершение связи при снятии, принудительном перемещении и удалении.
+#define COMSIG_ITEM_CARRIER_UNBOUND "item_carrier_unbound"
 
 #define COMSIG_LIVING_PHYSICAL_LIFE "physical_life"				//from base of mob/living/PhysicalLife() (seconds, times_fired)
 
@@ -501,10 +751,22 @@
 /// from /obj/item/bodypart/proc/update_part_wound_overlay(): (bleed_rate)
 #define COMSIG_BODYPART_UPDATE_WOUND_OVERLAY "bodypart_update_wound_overlay"
 	#define COMPONENT_PREVENT_WOUND_OVERLAY_UPDATE (1 << 0)
-///from base of /obj/item/bodypart/proc/attach_limb(): (new_limb, special) allows you to fail limb attachment
+// До установки (часть, special, ID места, заменяемая часть). Запрет сохраняет старый протез.
 #define COMSIG_CARBON_ATTACH_LIMB "carbon_attach_limb"
 	#define COMPONENT_NO_ATTACH (1<<0)
-#define COMSIG_CARBON_REMOVE_LIMB "carbon_remove_limb"			//from base of /obj/item/bodypart/proc/drop_limb(special, dismembered)
+// После регистрации (часть, special, ID места). Сохранено прежнее значение сигнала.
+#define COMSIG_CARBON_POST_ATTACH_LIMB "protean_limb_attached"
+// До и после разрыва связи с телом (часть, special, dismembered, ID места, voluntary).
+#define COMSIG_CARBON_REMOVE_LIMB "carbon_remove_limb"
+#define COMSIG_CARBON_POST_REMOVE_LIMB "carbon_post_remove_limb"
+// Прямое удаление части после освобождения места. Предмет уже уничтожается и не годится для пересадки (часть, ID).
+#define COMSIG_CARBON_LIMB_DESTROYED "carbon_limb_destroyed"
+// До установки модуля (предмет, основная часть, гнездо, парная часть). Запрет имеет приоритет.
+#define COMSIG_CARBON_CHECK_LIMB_MODULE "carbon_check_limb_module"
+	#define COMPONENT_DENY_LIMB_MODULE (1<<0)
+// После изменения связей (предмет, ID основной части, гнездо, ID парной части).
+#define COMSIG_CARBON_LIMB_MODULE_INSTALLED "carbon_limb_module_installed"
+#define COMSIG_CARBON_LIMB_MODULE_REMOVED "carbon_limb_module_removed"
 
 #define COMSIG_CARBON_SOUNDBANG "carbon_soundbang"					//from base of mob/living/carbon/soundbang_act(): (list(intensity))
 #define COMSIG_CARBON_IDENTITY_TRANSFERRED_TO "carbon_id_transferred_to" //from datum/dna/transfer_identity(): (datum/dna, transfer_SE)
@@ -641,7 +903,12 @@
 	#define COMPONENT_DELETE_OLD_IMPLANT 4
 #define COMSIG_IMPLANT_EXISTING_UPLINK "implant_uplink_exists"	//called on implants being implanted into someone with an uplink implant: (datum/component/uplink)
 	//This uses all return values of COMSIG_IMPLANT_OTHER
-#define COMSIG_IMPLANT_REMOVING "implant_removing"				//from base of /obj/item/implant/proc/removed() (list/args)
+// Уведомления после одобрения всеми участниками. Аргументы соответственно — параметры установки, получатель и замена.
+#define COMSIG_IMPLANT_INSTALLED "implant_installed"
+#define COMSIG_IMPLANT_MERGED "implant_merged"
+#define COMSIG_IMPLANT_REPLACED "implant_replaced"
+// Связи уже освобождены. Прежний владелец передан в первом аргументе списка.
+#define COMSIG_IMPLANT_REMOVING "implant_removing"
 
 // /obj/item/modular_computer/pda signals
 #define COMSIG_PDA_CHANGE_RINGTONE "pda_change_ringtone"		//called on pda when the user changes the ringtone: (mob/living/user, new_ringtone)
@@ -681,6 +948,10 @@
 #define COMSIG_HUMAN_MELEE_UNARMED_ATTACK "human_melee_unarmed_attack"			//from mob/living/carbon/human/UnarmedAttack(): (atom/target)
 #define COMSIG_HUMAN_MELEE_UNARMED_ATTACKBY "human_melee_unarmed_attackby"		//from mob/living/carbon/human/UnarmedAttack(): (mob/living/carbon/human/attacker)
 #define COMSIG_HUMAN_EARLY_UNARMED_ATTACK "human_early_unarmed_attack"
+// После применения формы или настроек тела. Параметр apply_legs задаёт применение выбранного типа ног.
+#define COMSIG_HUMAN_BODY_FORM_CHANGED "human_body_form_changed"
+// После очистки ячейки одежды у человека. Передаются предмет и прежний слот.
+#define COMSIG_HUMAN_SLOT_CLEARED "human_slot_cleared"
 #define COMSIG_HUMAN_DISARM_HIT	"human_disarm_hit"	//Hit by successful disarm attack (mob/living/carbon/human/attacker,zone_targeted)
 #define COMSIG_HUMAN_PREFS_COPIED_TO "human_prefs_copied_to"					//from datum/preferences/copy_to(): (datum/preferences, icon_updates, roundstart_checks)
 #define COMSIG_HUMAN_HARDSET_DNA "human_hardset_dna"							//from mob/living/carbon/human/hardset_dna(): (ui, list/mutation_index, newreal_name, newblood_type, datum/species, newfeatures)
@@ -809,9 +1080,11 @@
 #define COMSIG_XENO_TURF_CLICK_CTRL "xeno_turf_click_alt"					//from turf AltClickOn(): (/mob)
 #define COMSIG_XENO_MONKEY_CLICK_CTRL "xeno_monkey_click_ctrl"				//from monkey CtrlClickOn(): (/mob)
 
-// /datum/element/ventcrawling signals
-#define COMSIG_HANDLE_VENTCRAWL "handle_ventcrawl"							//when atom with ventcrawling element attempts to ventcrawl
-#define COMSIG_CHECK_VENTCRAWL "check_ventcrawl"							//to check an atom's ventcrawling element tier (if applicable)
+// Проверка возвращает уровень доступа и необязательный запрет. Обработчик входа на теле один.
+#define COMSIG_HANDLE_VENTCRAWL "handle_ventcrawl" // (решётка)
+#define COMSIG_CHECK_VENTCRAWL "check_ventcrawl" // VENTCRAWLER_NUDE, VENTCRAWLER_ALWAYS
+#define COMPONENT_DENY_VENTCRAWL (1<<2)
+
 // twitch plays
 /// Returns direction: (wipe_votes)
 #define COMSIG_TWITCH_PLAYS_MOVEMENT_DATA "twitch_plays_movement_data"

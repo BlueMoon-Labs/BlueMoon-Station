@@ -255,7 +255,7 @@
 /obj/machinery/self_actualization_device/proc/detach_traumas(mob/living/carbon/human/patient)
 	. = list()
 	var/obj/item/organ/brain/old_brain = patient.getorganslot(ORGAN_SLOT_BRAIN)
-	if(!old_brain)
+	if(!istype(old_brain))
 		return
 	for(var/datum/brain_trauma/trauma as anything in old_brain.traumas)
 		if(QDELETED(trauma))
@@ -278,7 +278,7 @@
 	for(var/datum/brain_trauma/trauma as anything in saved_traumas)
 		if(QDELETED(trauma))
 			continue
-		if(!new_brain || new_brain.has_trauma_type(trauma.type, trauma.resilience))
+		if(!istype(new_brain) || new_brain.has_trauma_type(trauma.type, trauma.resilience))
 			qdel(trauma)
 			continue
 		new_brain.traumas += trauma
@@ -287,15 +287,15 @@
 			trauma.owner = new_brain.owner
 			trauma.on_gain()
 
-/// Checks the damage on the inputed organ and stores it.
+// При отсутствии органа или носителя сохраняем прежний штраф за пустой слот.
 /obj/machinery/self_actualization_device/proc/check_organ(mob/living/carbon/human/patient, obj/item/organ/organ_to_check)
-	var/obj/item/organ/organ_to_track = patient.getorgan(organ_to_check)
-
-	// If the organ is missing, the organ damage is automatically set to 100.
-	if(!organ_to_track)
-		return 100 //If the organ is missing, return max damage.
-
-	return organ_to_track.damage
+	var/organ_damage
+	if(organ_to_check == /obj/item/organ/brain)
+		organ_damage = patient.getOrganLoss(ORGAN_SLOT_BRAIN)
+	else
+		var/obj/item/organ/organ_to_track = patient.getorgan(organ_to_check)
+		organ_damage = organ_to_track?.damage
+	return isnull(organ_damage) ? 100 : organ_damage
 
 /obj/machinery/self_actualization_device/screwdriver_act(mob/living/user, obj/item/used_item)
 	. = TRUE

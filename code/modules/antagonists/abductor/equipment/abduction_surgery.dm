@@ -8,7 +8,7 @@
 	icon_state = "gland"
 	radial_priority = SURGERY_RADIAL_PRIORITY_OTHER_FIRST
 
-/datum/surgery/organ_extraction/can_start(mob/user, mob/living/carbon/target)
+/datum/surgery/organ_extraction/can_start(mob/user, mob/living/carbon/target, obj/item/tool, limb_id)
 	if(!ishuman(user))
 		return FALSE
 	var/mob/living/carbon/human/H = user

@@ -98,6 +98,7 @@
 	H.dna.features["innate_features"] = prev_features["innate_features"]
 	if(HAS_TRAIT(H, TRAIT_NAGA_ANATOMY))
 		H.dna.features["taur"] = prev_features["taur"]
+	SEND_SIGNAL(H, COMSIG_HUMAN_BODY_FORM_CHANGED)
 
 	// Apply Appearance
 	H.update_body(TRUE) // Outfit and underwear, also body and privates.
@@ -151,6 +152,7 @@
 		H.dna.features["innate_features"] = current_innate_features
 		if(HAS_TRAIT(H, TRAIT_NAGA_ANATOMY))
 			H.dna.features["taur"] = current_taur
+		SEND_SIGNAL(H, COMSIG_HUMAN_BODY_FORM_CHANGED)
 		// Apply Appearance
 		H.update_body(TRUE) // Outfit and underwear, also body and privates.
 		H.update_hair()

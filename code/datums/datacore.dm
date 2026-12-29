@@ -923,12 +923,12 @@ GLOBAL_LIST_EMPTY(manifest_head_cache)
 		L.fields["rank"] 		= assignment
 		L.fields["real_rank"]	= GetJobName(real_rank)
 		L.fields["age"]			= H.age
-		G.fields["gender"] 		= GLOB.gender_to_string["[H.gender]"] || "Другой"
+		L.fields["gender"]		= H.gender
 		L.fields["blood_type"]	= H.dna.blood_type
 		L.fields["b_dna"]		= H.dna.unique_enzymes
 		L.fields["identity"]	= H.dna.uni_identity
 		L.fields["species"]		= H.dna.species.type
-		L.fields["features"]	= H.dna.features
+		L.fields["features"]	= H.dna.features.Copy()
 		L.fields["mindref"]		= H.mind
 		L.photo_source			= photo_source
 		locked += L

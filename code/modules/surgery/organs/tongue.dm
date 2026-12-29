@@ -8,6 +8,7 @@
 	icon_state = "tonguenormal"
 	zone = BODY_ZONE_PRECISE_MOUTH
 	slot = ORGAN_SLOT_TONGUE
+	allows_surgical_dressing = TRUE
 	attack_verb = list("licked", "slobbered", "slapped", "frenched", "tongued")
 	var/list/languages_possible
 	var/say_mod = null
@@ -340,6 +341,9 @@
 	taste_sensitivity = 10 // extra sensitive and inquisitive uwu
 	maxHealth = 35 //Sensitive tongue!
 	initial_accents = list(/datum/accent/fluffy)
+
+/obj/item/organ/tongue/fluffy/scan_notes(datum/medical_scan/scan)
+	return span_danger("Язык покрыт шерстью. Рекомендован ямерол или замена языка.")
 
 /obj/item/organ/tongue/cybernetic
 	name = "cybernetic tongue"

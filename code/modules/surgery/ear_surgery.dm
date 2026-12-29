@@ -3,12 +3,12 @@
 	desc = "Хирургическая процедура, направленная на восстановление слуха пациента."
 	steps = list(/datum/surgery_step/incise, /datum/surgery_step/retract_skin, /datum/surgery_step/clamp_bleeders, /datum/surgery_step/fix_ears, /datum/surgery_step/close)
 	target_mobtypes = list(/mob/living/carbon/human, /mob/living/carbon/monkey)
-	possible_locs = list(BODY_ZONE_HEAD)
+	target_organ_slot = ORGAN_SLOT_EARS
 	requires_bodypart_type = BODYPART_ORGANIC
 	icon_state = "ears"
 	radial_priority = SURGERY_RADIAL_PRIORITY_HEAL_ORGAN
 
-/datum/surgery/ear_surgery/can_start(mob/user, mob/living/carbon/target, obj/item/tool)
+/datum/surgery/ear_surgery/can_start(mob/user, mob/living/carbon/target, obj/item/tool, limb_id)
 	. = ..()
 	if(!.)
 		return .

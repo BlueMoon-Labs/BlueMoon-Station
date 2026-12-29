@@ -658,7 +658,7 @@ GLOBAL_LIST_EMPTY(ashwalker_spawns)
 	implants = list(/obj/item/implant/weapons_auth, /obj/item/implant/deathrattle/centcom, /obj/item/implant/explosive, /obj/item/implant/mindshield)
 	id = /obj/item/card/id/syndicate
 
-	give_space_cooler_if_synth = TRUE // BLUEMOON ADD
+	space_support = TRUE // BLUEMOON ADD
 
 /datum/outfit/syndicate_empty/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE, client/preference_source)
 	H.faction |= ROLE_SYNDICATE
@@ -1018,7 +1018,7 @@ GLOBAL_LIST_EMPTY(ashwalker_spawns)
 		O.equip(new_spawn, FALSE, new_spawn.client)
 		SSjob.equip_loadout(null, new_spawn)
 		SSjob.post_equip_loadout(null, new_spawn)
-		SSquirks.AssignQuirks(new_spawn, new_spawn.client, TRUE, TRUE, null, FALSE, new_spawn)
+		SSquirks.AssignQuirks(new_spawn, new_spawn.client, TRUE, TRUE, null, FALSE, new_spawn, creating_character = TRUE)
 		SSlanguage.AssignLanguage(new_spawn, new_spawn.client)
 		new_spawn.ghost_cafe_traits(TRUE, GC.adittonal_allowed_area)
 

@@ -3,13 +3,13 @@
 	desc = "Хирургическая процедура, для удаления доли пораженного некрозом желудка и дальнейшего заживления. Повторное проведение процедуры невозможно из-за значительного уменьшения доли желудка."
 	steps = list(/datum/surgery_step/incise, /datum/surgery_step/retract_skin, /datum/surgery_step/clamp_bleeders,
 				 /datum/surgery_step/gastrectomy, /datum/surgery_step/close)
-	possible_locs = list(BODY_ZONE_CHEST)
+	target_organ_slot = ORGAN_SLOT_STOMACH
 	requires_bodypart_type = BODYPART_ORGANIC
 	special_surgery_traits = list(OPERATION_NEED_FULL_ANESTHETIC) // BLUEMOON ADD - операция требует, чтобы пациент находился без сознания
 	icon_state = "stomach"
 	radial_priority = SURGERY_RADIAL_PRIORITY_HEAL_ORGAN
 
-/datum/surgery/gastrectomy/can_start(mob/user, mob/living/carbon/target, obj/item/tool)
+/datum/surgery/gastrectomy/can_start(mob/user, mob/living/carbon/target, obj/item/tool, limb_id)
 	. = ..()
 	if(!.)
 		return .
@@ -49,6 +49,6 @@
 		..()
 		H.losebreath += 4
 		H.adjustOrganLoss(ORGAN_SLOT_STOMACH, 10)
-		var/obj/item/bodypart/BP = H.get_bodypart(target_zone)
+		var/obj/item/bodypart/BP = surgery.operated_bodypart
 		BP.take_damage(20, BRUTE, MELEE)
 	return FALSE

@@ -39,7 +39,7 @@
 		TEST_ASSERT(length(program.option_hints[option]), "У кнопки «[option]» есть подсказка.")
 	var/datum/action/innate/summon_rift/training/action = dragon.rift
 	var/datum/tgui/console = allocate(/datum/tgui, dragon, session, "AntagTraining")
-	var/list/news_before = news_messages()
+	var/list/news_before = antag_training_news_messages()
 	GLOB.unit_test_ghost_notifications = list()
 	var/obj/structure/carp_rift/control = allocate(/obj/structure/carp_rift, run_loc_floor_bottom_left)
 	control.last_carp_inc = control.carp_interval
@@ -111,9 +111,8 @@
 	TEST_ASSERT(dragon.objective_complete, "Три заряженных разлома - победа дракона.")
 	TEST_ASSERT(findtext(session.ui_data(dragon)["last_feedback"], "Учебная победа дракона"), "Пульт сообщает об учебной победе.")
 	var/list/fresh_news = list()
-	for(var/datum/news/feed_message/message as anything in news_messages() - news_before)
-		if(!findtext(message.body, "Отдел ССО ПАКТа Синих Лун"))
-			fresh_news += message.body
+	for(var/datum/news/feed_message/message as anything in antag_training_news_messages() - news_before)
+		fresh_news += message.body
 	TEST_ASSERT(!length(fresh_news), "Разломы и победа не дают объявлений: [jointext(fresh_news, "; ")]")
 	TEST_ASSERT_NULL(dragon.rift, "После победы новых разломов нет.")
 	var/datum/antagonist/space_dragon/training/role = program.role(session)
@@ -160,14 +159,6 @@
 /datum/unit_test/antag_training_space_dragon/Destroy()
 	GLOB.unit_test_ghost_notifications = null
 	return ..()
-
-/// Сообщения ленты новостей; сводка угроз раунда приходит по своему таймеру и в проверку не входит.
-/datum/unit_test/antag_training_space_dragon/proc/news_messages()
-	. = list()
-	for(var/datum/news/feed_channel/channel as anything in GLOB.news_network.network_channels)
-		if(channel.channel_name == MARKET_NEWS_CHANNEL)
-			continue
-		. += channel.messages
 
 /datum/unit_test/antag_training_space_dragon/proc/arena_carps(datum/antag_training_arena/arena)
 	. = list()

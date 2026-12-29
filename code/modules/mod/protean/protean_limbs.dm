@@ -34,12 +34,30 @@
 			limb.max_damage = 40
 
 /datum/component/protean_limb/RegisterWithParent()
-	RegisterSignal(parent, COMSIG_PROTEAN_LIMB_DAMAGE, PROC_REF(on_damage))
-	RegisterSignal(parent, COMSIG_PROTEAN_LIMB_REMOVED, PROC_REF(on_removed))
-	RegisterSignal(parent, COMSIG_PROTEAN_LIMB_OWNER, PROC_REF(on_attached))
+	RegisterSignal(parent, COMSIG_BODYPART_CHECK_HEALING, PROC_REF(on_healing))
+	RegisterSignal(parent, COMSIG_BODYPART_CHECK_DISMEMBER, PROC_REF(on_dismember))
+	RegisterSignal(parent, COMSIG_BODYPART_DAMAGED, PROC_REF(on_damage))
+	RegisterSignal(parent, COMSIG_BODYPART_REMOVING, PROC_REF(on_removed))
+	RegisterSignal(parent, COMSIG_BODYPART_ATTACHED, PROC_REF(on_attached))
 
 /datum/component/protean_limb/UnregisterFromParent()
-	UnregisterSignal(parent, list(COMSIG_PROTEAN_LIMB_DAMAGE, COMSIG_PROTEAN_LIMB_REMOVED, COMSIG_PROTEAN_LIMB_OWNER))
+	UnregisterSignal(parent, list(COMSIG_BODYPART_CHECK_HEALING, COMSIG_BODYPART_CHECK_DISMEMBER, COMSIG_BODYPART_DAMAGED, COMSIG_BODYPART_REMOVING, COMSIG_BODYPART_ATTACHED))
+
+/datum/component/protean_limb/proc/on_dismember(obj/item/bodypart/limb, mob/living/carbon/body)
+	SIGNAL_HANDLER
+	if(QDELETED(src) || QDELETED(limb) || QDELETED(body) || limb != parent || limb.owner != body)
+		return
+	// Гидравлика не вытекает. Разрушение корпуса с работающим ядром запускает штатную реакцию на смерть.
+	if(limb.body_zone == BODY_ZONE_CHEST && get_suit())
+		var/obj/item/organ/brain/protean/core = body.getorganslot(ORGAN_SLOT_BRAIN)
+		if(istype(core) && !core.dead)
+			return COMPONENT_LIMB_NO_BLEED | COMPONENT_LIMB_DISMEMBER_FATAL
+	return COMPONENT_LIMB_NO_BLEED
+
+/datum/component/protean_limb/proc/on_healing(obj/item/bodypart/limb)
+	SIGNAL_HANDLER
+	if(!QDELETED(src) && limb == parent)
+		return COMPONENT_LIMB_HEAL_ORGANIC
 
 /datum/component/protean_limb/Destroy()
 	deltimer(dissolve_timer)

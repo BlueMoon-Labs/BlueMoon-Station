@@ -36,7 +36,7 @@
 		/mob/living/carbon/alien,
 		/obj/item/clothing/mask/facehugger,
 		/obj/item/organ/body_egg,
-		/obj/item/organ/zombie_infection
+		/obj/item/organ/infection/romerol
 	)
 
 //WHITE-STEEL FIX: Initialize() и Destroy() этого типа перенесены в shuttle_docking.dm.

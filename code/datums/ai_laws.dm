@@ -564,6 +564,21 @@
 	if(force || !is_devil(owner))
 		devillaws = null
 
+// Программирование ММИ остаётся у предмета. Работающий кремниевый носитель владеет своим сводом.
+/datum/ai_laws/proc/copy_program()
+	RETURN_TYPE(/datum/ai_laws)
+	var/datum/ai_laws/program = new type()
+	program.name = name
+	program.id = id
+	program.zeroth = zeroth
+	program.zeroth_borg = zeroth_borg
+	program.devillaws = devillaws?.Copy()
+	program.inherent = inherent.Copy()
+	program.supplied = supplied.Copy()
+	program.ion = ion.Copy()
+	program.hacked = hacked.Copy()
+	return program
+
 /datum/ai_laws/proc/associate(mob/living/silicon/M)
 	if(!owner)
 		owner = M

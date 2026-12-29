@@ -937,6 +937,62 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 GLOBAL_LIST_INIT(body_mod_organ_groups, list(
 	list(
+		"slot" = ORGAN_SLOT_BRAIN, "label" = "Мозг синтетика", "device" = "carrier",
+		"options" = list(
+			list("id" = "stock", "label" = "Штатный", "cost" = 0),
+			list("id" = "positronic", "label" = "Позитронный мозг", "cost" = 0, "path" = /obj/item/mmi/posibrain),
+			list("id" = "mmi", "label" = "ММИ с органическим мозгом", "cost" = 0, "path" = /obj/item/mmi),
+		),
+	),
+	list(
+		"slot" = ORGAN_SLOT_POWER_CELL, "label" = "Аккумулятор", "device" = "cell",
+		"options" = list(
+			list("id" = "stock", "label" = "Штатная супербатарея", "cost" = 0),
+			list("id" = "basic", "label" = "Обычная — 1 000", "cost" = -3, "path" = /obj/item/stock_parts/cell),
+			list("id" = "upgraded", "label" = "Улучшенная — 2 500", "cost" = -3, "path" = /obj/item/stock_parts/cell/upgraded),
+			list("id" = "upgraded_plus", "label" = "Улучшенная плюс — 5 000", "cost" = -2, "path" = /obj/item/stock_parts/cell/upgraded/plus),
+			list("id" = "high", "label" = "Повышенной ёмкости — 10 000", "cost" = -2, "path" = /obj/item/stock_parts/cell/high),
+			list("id" = "high_plus", "label" = "Повышенной ёмкости плюс — 15 000", "cost" = -1, "path" = /obj/item/stock_parts/cell/high/plus),
+			list("id" = "super", "label" = "Супербатарея — 20 000", "cost" = 0, "path" = /obj/item/stock_parts/cell/super),
+			list("id" = "hyper", "label" = "Гипербатарея — 30 000", "cost" = 1, "path" = /obj/item/stock_parts/cell/hyper),
+			list("id" = "bluespace", "label" = "Блюспейс — 40 000", "cost" = 2, "path" = /obj/item/stock_parts/cell/bluespace),
+		),
+	),
+	list(
+		"slot" = ORGAN_SLOT_LEFT_ARM_AUG, "base" = /obj/item/organ/cyberimp/arm/power_cord,
+		"label" = "Зарядный кабель", "power_socket" = TRUE,
+		"options" = list(
+			list("id" = "stock", "label" = "Штатный", "cost" = 0),
+			list("id" = "none", "label" = "Без кабеля", "cost" = 0, "remove" = TRUE),
+			list("id" = "cord", "label" = "Встроенный зарядный кабель", "cost" = 0, "path" = /obj/item/organ/cyberimp/arm/power_cord),
+		),
+	),
+	list(
+		"slot" = ORGAN_SLOT_SYNTH_RADIO, "base" = /obj/item/organ/synthetic_radio,
+		"label" = "Встроенное радио", "power_socket" = TRUE,
+		"options" = list(
+			list("id" = "stock", "label" = "Штатное", "cost" = 0),
+			list("id" = "none", "label" = "Без радиомодуля", "cost" = 0, "remove" = TRUE),
+			list("id" = "radio", "label" = "Радиомодуль в голове", "cost" = 0, "path" = /obj/item/organ/synthetic_radio),
+		),
+	),
+	list(
+		"slot" = ORGAN_SLOT_ADAPTATION_GLAND, "label" = "Сумеречное зрение", "anchor" = ORGAN_SLOT_EYES,
+		"options" = list(
+			list("id" = "none", "label" = "Не устанавливать", "cost" = 0),
+			list("id" = "organic", "label" = "Сумеречная железа", "cost" = 2, "path" = /obj/item/organ/adaptive_gland/night_vision, "biological" = TRUE),
+			list("id" = "synthetic", "label" = "Сумеречный сопроцессор", "cost" = 2, "path" = /obj/item/organ/adaptive_gland/night_vision/synthetic),
+		),
+	),
+	list(
+		"slot" = ORGAN_SLOT_BALANCE_GLAND, "label" = "Равновесие", "anchor" = ORGAN_SLOT_EARS,
+		"options" = list(
+			list("id" = "none", "label" = "Не устанавливать", "cost" = 0),
+			list("id" = "organic", "label" = "Вестибулярная железа", "cost" = 2, "path" = /obj/item/organ/adaptive_gland/balance, "biological" = TRUE),
+			list("id" = "synthetic", "label" = "Вестибулярный гироскоп", "cost" = 2, "path" = /obj/item/organ/adaptive_gland/balance/synthetic),
+		),
+	),
+	list(
 		"slot" = ORGAN_SLOT_EYES,
 		"base" = /obj/item/organ/eyes,
 		"label" = "Глаза",
@@ -1004,6 +1060,8 @@ GLOBAL_LIST_INIT(body_mod_organ_groups, list(
 ))
 
 GLOBAL_LIST_INIT(body_mod_implants, list(
+	list("id" = "biogenerator", "label" = "Биогенератор", "desc" = "Преобразует пищу в энергию в отдельном слоте груди. Может работать вместе с зарядным кабелем.", "cost" = 2, "path" = /obj/item/organ/biogenerator, "organ" = TRUE, "power_socket" = TRUE),
+	list("id" = "power_sharing", "label" = "Двусторонняя зарядка", "desc" = "Позволяет отдавать энергию через зарядный кабель; повышает расход на 5%.", "cost" = 1, "path" = /obj/item/organ/power_sharing, "organ" = TRUE, "power_socket" = TRUE),
 	list("id" = "hide_backpack", "label" = "Имплант Дорсуалифоба", "desc" = "Рюкзак на спине скрывается от посторонних глаз по кнопке.", "cost" = 0, "path" = /obj/item/implant/hide_backpack),
 	list("id" = "disrobe", "label" = "Мгновенное раздевание", "desc" = "Кнопка мгновенно сбрасывает всю надетую одежду.", "cost" = 0, "path" = /obj/item/implant/disrobe),
 	list("id" = "genital_fluid", "label" = "Жидкостный индуктор", "desc" = "Позволяет вырабатывать генитальную жидкость заданного реагента. (груди)", "cost" = 0, "path" = /obj/item/implant/genital_fluid),
@@ -1024,33 +1082,38 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 			return group
 	return null
 
-/datum/preferences/proc/body_mod_has_robotic_eyes()
-	return pref_species && (ROBOTIC_LIMBS in pref_species.species_traits) && pref_species.mutanteyes != /obj/item/organ/eyes
-
-/// У некоторых видов (синты, IPC и т.п.) в руке уже стоит встроенный киберимплант —
-/// например, силовой кабель. Он занимает слот руки, поэтому выбирать импланты рук нельзя.
-/datum/preferences/proc/body_mod_has_mutant_arm_augment()
-	if(!pref_species || !islist(pref_species.mutant_organs))
+/datum/preferences/proc/body_mod_has_robotic_eyes(datum/species/body_species = pref_species)
+	if(!body_species || !(ROBOTIC_LIMBS in body_species.species_traits))
 		return FALSE
-	for(var/organ_path in pref_species.mutant_organs)
-		if(ispath(organ_path, /obj/item/organ/cyberimp/arm))
-			return TRUE
-	return FALSE
+	var/eye_type = body_species.resolve_organ_type(ORGAN_SLOT_EYES)
+	return ispath(eye_type, /obj/item/organ/eyes) && eye_type != /obj/item/organ/eyes
 
-/// Общий датум для эээ ну вы поняли тут понятно все
+// Встроенное устройство может получить свой слот только при инициализации. Сверяем схему вида.
+/datum/preferences/proc/body_mod_has_mutant_arm_augment(datum/species/body_species = pref_species)
+	return !!(body_species?.resolve_organ_type(ORGAN_SLOT_LEFT_ARM_AUG) || body_species?.resolve_organ_type(ORGAN_SLOT_RIGHT_ARM_AUG))
+
 /datum/preferences/proc/body_mod_organ_option_available(slot, list/option)
 	if(!option)
 		return FALSE
 	if(!pref_species)
 		return TRUE
+	var/list/group = body_mod_organ_group(slot)
+	if(group?["device"] || group?["power_socket"])
+		if(body_mod_organ_locked(slot))
+			return FALSE
+		if(group["device"] == "cell" && option["path"])
+			var/obj/item/stock_parts/cell/cell_type = option["path"]
+			return ispath(cell_type, /obj/item/stock_parts/cell) && !initial(cell_type.self_recharge)
+		return TRUE
+	if(group?["anchor"])
+		var/obj/item/organ/anchor = pref_species.resolve_organ_type(group["anchor"])
+		if(!anchor || (option["biological"] && (initial(anchor.organ_flags) & ORGAN_SYNTHETIC)))
+			return FALSE
+	else if(!pref_species.resolve_organ_type(slot))
+		return FALSE
 	if(slot == ORGAN_SLOT_EYES && body_mod_has_robotic_eyes())
 		return !isnull(option["path"])
 	return TRUE
-
-/datum/preferences/proc/body_mod_can_replace_organ(slot, obj/item/organ/old_organ, list/group)
-	if(old_organ.type == group["base"] || body_mod_organ_registered(old_organ.type))
-		return TRUE
-	return slot == ORGAN_SLOT_EYES && body_mod_has_robotic_eyes()
 
 /datum/preferences/proc/body_mod_organ_option(slot, option_id)
 	var/list/group = body_mod_organ_group(slot)
@@ -1090,6 +1153,8 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 /datum/preferences/proc/body_mod_implant_lock_reason(list/option)
 	if(!option)
 		return null
+	if(option["power_socket"] && !ispath(pref_species?.organ_sockets?[ORGAN_SLOT_POWER_CELL], /datum/component/organ_socket/cell))
+		return "Телу нужен аккумуляторный разъём."
 	if(option["group"] == "arm_augments" && body_mod_has_mutant_arm_augment())
 		return "У этого вида в руке уже установлен встроенный киберимплант, поэтому дополнительные импланты рук недоступны."
 	return null
@@ -1112,36 +1177,101 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 		if(conflicting && !body_mod_implant_locked(conflicting))
 			. += conflicting["cost"]
 
-/datum/preferences/proc/body_mod_organ_locked(slot)
-	if(!pref_species)
+/datum/preferences/proc/body_mod_organ_locked(slot, datum/species/body_species = pref_species)
+	if(!body_species)
 		return FALSE
-	switch(slot)
-		if(ORGAN_SLOT_EYES)
-			return pref_species.mutanteyes != /obj/item/organ/eyes && !body_mod_has_robotic_eyes()
-		if(ORGAN_SLOT_EARS)
-			return pref_species.mutantears != /obj/item/organ/ears
-		if(ORGAN_SLOT_LUNGS)
-			return !!pref_species.mutantlungs
-		if(ORGAN_SLOT_LIVER)
-			return pref_species.mutantliver != /obj/item/organ/liver
-		if(ORGAN_SLOT_STOMACH)
-			return pref_species.mutantstomach != /obj/item/organ/stomach
-		if(ORGAN_SLOT_HEART)
-			if(pref_species.mutant_heart != /obj/item/organ/heart)
-				return TRUE
-			for(var/heart_path in pref_species.mutant_organs)
-				if(ispath(heart_path, /obj/item/organ/heart))
-					return TRUE
-	return FALSE
+	var/list/group = body_mod_organ_group(slot)
+	if(group?["device"] == "carrier")
+		return !ispath(body_species.consciousness_carrier_type, /obj/item/mmi) || !ispath(body_species.consciousness_carrier_family, /obj/item/mmi)
+	if(group?["device"] == "cell")
+		return !ispath(body_species.organ_sockets?[slot], /datum/component/organ_socket/cell)
+	if(group?["power_socket"])
+		var/native_type = body_species.resolve_organ_type(slot)
+		return !ispath(body_species.organ_sockets?[ORGAN_SLOT_POWER_CELL], /datum/component/organ_socket/cell) || (native_type && !ispath(native_type, group["base"]))
+	if(group?["anchor"])
+		return !body_species.resolve_organ_type(group["anchor"]) || !!body_species.resolve_organ_type(slot)
+	var/organ_type = body_species.resolve_organ_type(slot)
+	if(!organ_type)
+		return TRUE
+	if(slot == ORGAN_SLOT_EYES && body_mod_has_robotic_eyes(body_species))
+		return FALSE
+	return !group || organ_type != group["base"]
 
-/datum/preferences/proc/body_mod_organ_registered(path)
-	for(var/list/group in GLOB.body_mod_organ_groups)
-		if(group["base"] == path)
-			return TRUE
-		for(var/list/option in group["options"])
-			if(option["path"] == path)
-				return TRUE
-	return FALSE
+// Физические органы оплачиваются независимо от квирков и обычных имплантов.
+/datum/preferences/proc/organ_modifications_cost(list/selected_organs = organ_mods, list/selected_implants = implant_mods)
+	. = 0
+	for(var/slot in selected_organs)
+		if(body_mod_organ_locked(slot))
+			continue
+		var/list/option = body_mod_organ_option(slot, selected_organs[slot])
+		if(option)
+			. += option["cost"]
+	for(var/id in selected_implants)
+		var/list/option = body_mod_implant_option(id)
+		if(option?["organ"] && !body_mod_implant_locked(option))
+			. += option["cost"]
+
+/datum/preferences/proc/organ_modification_balance()
+	return ORGAN_MODIFICATION_BUDGET - organ_modifications_cost()
+
+// Предпросмотр схемы не создаёт моба и не запускает эффекты органов при каждом обновлении окна.
+/datum/preferences/proc/build_anatomy_preview()
+	var/list/rows = list()
+	if(!pref_species)
+		return rows
+	var/list/slots = pref_species.organ_roles()
+	slots = slots.Copy()
+	slots |= organ_mods
+	slots |= pref_species.organ_sockets
+	for(var/slot in slots)
+		var/obj/item/item_type = pref_species.resolve_organ_type(slot)
+		var/list/option = body_mod_organ_locked(slot) ? null : body_mod_organ_option(slot, organ_mods[slot])
+		if(option?["path"])
+			item_type = option["path"]
+		if(slot == ORGAN_SLOT_BRAIN && pref_species.consciousness_carrier_type && !option?["path"])
+			item_type = pref_species.consciousness_carrier_type
+		var/datum/component/organ_socket/socket_type = pref_species.organ_sockets?[slot]
+		if(socket_type && !option?["path"])
+			item_type = initial(socket_type.initial_item) || initial(socket_type.item_type)
+		if(!item_type)
+			continue
+		if(option?["remove"])
+			continue
+		var/obj/item/organ/organ_type = item_type
+		var/title = ispath(organ_type, /obj/item/organ) ? initial(organ_type.ru_name) || initial(organ_type.name) : initial(item_type.name)
+		if(option?["path"])
+			title = option["label"]
+		else if(slot == ORGAN_SLOT_BRAIN && pref_species.consciousness_carrier_name)
+			title = pref_species.consciousness_carrier_name
+		var/obj/item/stock_parts/cell/cell_type = item_type
+		if(ispath(cell_type, /obj/item/stock_parts/cell))
+			title = "[title] ([initial(cell_type.maxcharge)])"
+		var/zone = pref_species.resolve_organ_zone(slot, ispath(organ_type, /obj/item/organ) ? organ_type : null)
+		rows[slot] = list("slot" = slot, "name" = capitalize(title), "location" = zone && zone != "abstract" ? ru_parse_zone(zone) : "Внутри тела", "zone" = zone ? check_zone(zone) : null, "modified" = !!option?["path"])
+	for(var/id in implant_mods)
+		var/list/option = body_mod_implant_option(id)
+		if(!option?["organ"] || body_mod_implant_locked(option))
+			continue
+		var/list/organ_types = list(option["path"])
+		if(option["offhand_path"])
+			organ_types += option["offhand_path"]
+		for(var/obj/item/organ/organ_type as anything in organ_types)
+			var/slot = initial(organ_type.slot)
+			if(ispath(organ_type, /obj/item/organ/cyberimp/arm))
+				slot = initial(organ_type.zone) == BODY_ZONE_L_ARM ? ORGAN_SLOT_LEFT_ARM_AUG : ORGAN_SLOT_RIGHT_ARM_AUG
+			var/zone = pref_species.resolve_organ_zone(slot, organ_type)
+			rows[slot] = list("slot" = slot, "name" = option["label"], "location" = zone ? ru_parse_zone(zone) : "Внутри тела", "zone" = zone ? check_zone(zone) : null, "modified" = TRUE)
+	if(!(NOGENITALS in pref_species.species_traits))
+		for(var/obj/item/organ/genital/organ_type as anything in GLOB.genital_type_dna_features)
+			if(!features[GLOB.genital_type_dna_features[organ_type]])
+				continue
+			var/slot = initial(organ_type.slot)
+			var/zone = pref_species.resolve_organ_zone(slot, organ_type)
+			rows[slot] = list("slot" = slot, "name" = capitalize(initial(organ_type.ru_name) || initial(organ_type.name)), "location" = zone ? ru_parse_zone(zone) : "Внутри тела", "zone" = zone ? check_zone(zone) : null, "modified" = FALSE)
+	var/list/preview = list()
+	for(var/slot in rows)
+		preview += list(rows[slot])
+	return preview
 
 /datum/preferences/proc/body_mods_cost(list/selected_organs = organ_mods, list/selected_implants = implant_mods)
 	. = 0
@@ -1177,7 +1307,7 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 	if(islist(organ_mods))
 		for(var/slot in organ_mods)
 			var/list/option = body_mod_organ_option("[slot]", organ_mods[slot])
-			if(!option || !option["path"])
+			if(!option || (!option["path"] && !option["remove"]))
 				continue
 			clean_organs["[slot]"] = option["id"]
 	organ_mods = clean_organs
@@ -1213,6 +1343,7 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 		implant_mods -= implant_id
 
 /datum/preferences/proc/migrate_legacy_body_mods(list/quirks = all_quirks, list/selected_organs = organ_mods, list/selected_implants = implant_mods)
+	migrate_synthetic_body_mods(quirks, selected_organs, selected_implants)
 	migrate_kiroshi_body_mod(selected_organs, selected_implants)
 	if(islist(selected_organs) && selected_organs[ORGAN_SLOT_BREATHING_TUBE])
 		if(!islist(selected_implants))
@@ -1260,58 +1391,161 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 	if("genital_fluid" in migrated)
 		selected_implants["genital_fluid"] = TRUE
 
-/datum/preferences/proc/apply_prefs_body_mods(mob/living/carbon/human/character)
-	for(var/slot in organ_mods)
-		if(body_mod_organ_locked(slot))
-			continue
-		var/list/group = body_mod_organ_group(slot)
-		if(!group)
-			continue
-		var/list/option = body_mod_organ_option(slot, organ_mods[slot])
-		if(!option || !option["path"])
-			continue
-		var/new_path = option["path"]
-		var/obj/item/organ/old_organ = character.getorganslot(slot)
-		if(old_organ)
-			if(old_organ.type == new_path)
-				continue
-			if(old_organ.type != group["base"] && !body_mod_organ_registered(old_organ.type) && !body_mod_can_replace_organ(slot, old_organ, group))
-				continue
-			old_organ.Remove()
-			qdel(old_organ)
-		var/obj/item/organ/new_organ = new new_path
-		if(istype(new_organ, /obj/item/organ/eyes/robotic/toggled/glow))
-			var/obj/item/organ/eyes/robotic/toggled/glow/glow_eyes = new_organ
+// Переносим выбор из старых квирков без повторной выдачи после последующих загрузок.
+/datum/preferences/proc/migrate_synthetic_body_mods(list/quirks = all_quirks, list/selected_organs = organ_mods, list/selected_implants = implant_mods)
+	if(!islist(quirks) || !islist(selected_organs) || !islist(selected_implants))
+		return
+	if(/datum/quirk/biogenerator::name in quirks)
+		quirks -= /datum/quirk/biogenerator::name
+		selected_implants["biogenerator"] = TRUE
+		// Прежний биогенератор заменял штатный кабель; сохраняем именно тот выбор.
+		if(!selected_organs[ORGAN_SLOT_LEFT_ARM_AUG])
+			selected_organs[ORGAN_SLOT_LEFT_ARM_AUG] = "none"
+	if(/datum/quirk/powersharing::name in quirks)
+		quirks -= /datum/quirk/powersharing::name
+		selected_implants["power_sharing"] = TRUE
+
+// Учёт происхождения защищает даже трансплантат того же типа, что и в редакторе.
+/datum/preferences/proc/apply_organ_mod(mob/living/carbon/human/character, datum/species/body_species, organ_type, slot)
+	var/list/group = body_mod_organ_group(slot)
+	if(!body_species?.is_active_on(character) || !ispath(organ_type, /obj/item/organ) || (slot && !group?["anchor"] && !group?["power_socket"] && !body_species.resolve_organ_type(slot)))
+		return FALSE
+	var/obj/item/organ/previous = slot ? character.getorganslot(slot) : null
+	if(previous)
+		if(previous.slot != slot || (previous.organ_origin != ORGAN_ORIGIN_SPECIES && previous.organ_origin != ORGAN_ORIGIN_PREFERENCES))
+			return FALSE
+		if(previous.type == organ_type && (slot != ORGAN_SLOT_TONGUE || previous.organ_origin == ORGAN_ORIGIN_PREFERENCES))
+			return TRUE
+	var/obj/item/organ/candidate = new organ_type()
+	if(QDELETED(candidate) || candidate.owner || candidate.loc)
+		return FALSE
+	// Адрес дополнительного импланта руки определяется при Initialize. Он требует свободного места.
+	if(body_species.is_active_on(character) && (!slot || (candidate.slot == slot && character.getorganslot(slot) == previous)) && body_species.can_grow_organ(character, candidate.slot, organ_type) && candidate.can_install_automatically(character, previous))
+		if(istype(candidate, /obj/item/organ/eyes/robotic/toggled/glow))
+			var/obj/item/organ/eyes/robotic/toggled/glow/glow_eyes = candidate
 			if(length(character.left_eye_color))
 				glow_eyes.left_eye_color = character.left_eye_color
 				glow_eyes.current_color_string = "#[character.left_eye_color]"
 			if(length(character.right_eye_color))
 				glow_eyes.right_eye_color = character.right_eye_color
-		new_organ.Insert(character)
+		candidate.organ_origin = ORGAN_ORIGIN_PREFERENCES
+		if(istype(candidate, /obj/item/organ/tongue))
+			var/obj/item/organ/tongue/tongue = candidate
+			tongue.Insert(character, drop_if_replaced = FALSE, custom_speech_verb_ru = custom_speech_verb_ru)
+		else
+			candidate.Insert(character, drop_if_replaced = FALSE)
+	if(QDELETED(candidate))
+		return FALSE
+	if(!candidate.owner)
+		candidate.organ_origin = ORGAN_ORIGIN_TRANSPLANT
+		candidate.discard_unclaimed(character?.drop_location())
+		return FALSE
+	return candidate.owner == character && body_species.is_active_on(character) && character.getorganslot(candidate.slot) == candidate
+
+/datum/preferences/proc/apply_prefs_body_mods(mob/living/carbon/human/character)
+	if(organ_modification_balance() < 0)
+		return
+	var/datum/species/body_species = character.dna?.species
+	for(var/slot in organ_mods)
+		if(!body_species?.is_active_on(character))
+			return
+		// В гостевой роли вид тела может отличаться от сохранённого в настройках.
+		if(body_mod_organ_locked(slot) || body_mod_organ_locked(slot, body_species))
+			continue
+		var/list/option = body_mod_organ_option(slot, organ_mods[slot])
+		var/list/group = body_mod_organ_group(slot)
+		if(option?["remove"])
+			var/obj/item/organ/current = character.getorganslot(slot)
+			if(current && (current.organ_origin == ORGAN_ORIGIN_SPECIES || current.organ_origin == ORGAN_ORIGIN_PREFERENCES) && !current.contains_identity())
+				current.Remove(TRUE)
+				if(!QDELETED(current) && !current.owner)
+					current.discard_unclaimed()
+			continue
+		if(group?["device"] && option?["path"])
+			apply_anatomy_device(character, body_species, slot, option)
+			continue
+		if(option?["path"])
+			apply_organ_mod(character, body_species, option["path"], slot)
 	for(var/implant_id in implant_mods)
+		if(!body_species?.is_active_on(character))
+			return
 		var/list/option = body_mod_implant_option(implant_id)
-		if(!option || !option["path"] || body_mod_implant_locked(option))
+		if(!option?["path"] || body_mod_implant_locked(option))
+			continue
+		if(option["power_socket"] && !ispath(body_species.organ_sockets?[ORGAN_SLOT_POWER_CELL], /datum/component/organ_socket/cell))
+			continue
+		if(option["organ_slot"] && body_mod_organ_locked(option["organ_slot"], body_species))
+			continue
+		if(option["group"] == "arm_augments" && body_mod_has_mutant_arm_augment(body_species))
 			continue
 		var/new_path = option["path"]
 		if(option["organ"])
-			// Некоторые импланты (когти) в редакторе ставятся парой: отдельный однорукий
-			// имплант на каждую руку. Сам тип при этом не занимает оба слота принудительно.
-			var/list/organ_paths = list(new_path)
-			var/offhand_path = option["offhand_path"]
-			if(offhand_path)
-				organ_paths += offhand_path
-			for(var/organ_path in organ_paths)
-				if(locate(organ_path) in character.internal_organs)
-					continue
-				var/obj/item/organ/new_organ = new organ_path
-				// drop_if_replaced = FALSE: заменённый орган удаляется, а не падает на пол при спавне.
-				new_organ.Insert(character, FALSE, FALSE)
+			apply_organ_mod(character, body_species, new_path, option["organ_slot"])
+			if(option["offhand_path"])
+				apply_organ_mod(character, body_species, option["offhand_path"])
 			continue
 		if(locate(new_path) in character.implants)
 			continue
 		var/obj/item/implant/new_implant = new new_path
-		if(!new_implant.implant(character, null, TRUE, TRUE))
+		if(QDELETED(new_implant) || new_implant.imp_in || new_implant.loc)
+			continue
+		if(body_species.is_active_on(character))
+			new_implant.implant(character, null, TRUE, TRUE, preserve = TRUE)
+		if(!QDELETED(new_implant) && !new_implant.imp_in && !new_implant.loc)
 			qdel(new_implant)
+
+// Меняем только штатную съёмную деталь; чужой трансплантат и его личность сохраняются.
+/datum/preferences/proc/apply_anatomy_device(mob/living/carbon/human/body, datum/species/form, slot, list/option)
+	if(!form?.is_active_on(body) || body_mod_organ_locked(slot, form))
+		return FALSE
+	var/item_type = option["path"]
+	var/obj/item/previous = body.get_anatomy_item(slot)
+	if(previous?.type == item_type)
+		return TRUE
+	if(slot == ORGAN_SLOT_POWER_CELL)
+		var/obj/item/stock_parts/cell/cell_type = item_type
+		if(!ispath(cell_type, /obj/item/stock_parts/cell) || initial(cell_type.self_recharge))
+			return FALSE
+		var/datum/component/organ_socket/socket = body.get_organ_socket(slot)
+		if(QDELETED(socket) || (previous && !socket.granted_by_species))
+			return FALSE
+		var/obj/item/stock_parts/cell/candidate = new cell_type(body)
+		if(socket.install(candidate, stock = TRUE, replace_stock = TRUE))
+			return TRUE
+		if(candidate?.is_unclaimed_in(body))
+			qdel(candidate)
+		return FALSE
+	if(slot != ORGAN_SLOT_BRAIN || (item_type != /obj/item/mmi && item_type != /obj/item/mmi/posibrain) || (previous && (!istype(previous, /obj/item/mmi) || !body.carrier_granted_by_species)))
+		return FALSE
+	var/obj/item/mmi/previous_carrier = previous
+	var/obj/item/mmi/candidate = new item_type(body, TRUE)
+	if(item_type == /obj/item/mmi)
+		if(!candidate.prepare_starting_brain(body))
+			if(candidate?.is_unclaimed_in(body) && !candidate.is_occupied())
+				qdel(candidate)
+			return FALSE
+	if(!form.is_active_on(body) || body.consciousness_carrier != previous)
+		if(candidate?.is_unclaimed_in(body) && !candidate.is_occupied())
+			qdel(candidate)
+		return FALSE
+	// Снятие выносит носитель из тела. Чужое перемещение или занятие прибора отменяет наше право на откат и удаление.
+	var/atom/fallback = body.drop_location()
+	if(previous && body.remove_consciousness_carrier(FALSE) != previous)
+		if(candidate?.is_unclaimed_in(body) && !candidate.is_occupied())
+			qdel(candidate)
+		return FALSE
+	if(form.is_active_on(body) && candidate?.is_unclaimed_in(body) && !candidate.is_occupied() && body.install_consciousness_carrier(candidate, FALSE, return_to = body))
+		// Выбранная в редакторе деталь остаётся автовыдачей, её можно заменить при обновлении настроек.
+		body.carrier_granted_by_species = TRUE
+		// ММИ сохраняем вместе с органическим мозгом; утилизируем только свободный штатный позитронный мозг.
+		if(istype(previous_carrier, /obj/item/mmi/posibrain) && !QDELETED(previous_carrier) && previous_carrier.loc == fallback && !previous_carrier.is_occupied())
+			qdel(previous_carrier)
+		return TRUE
+	if(form.is_active_on(body) && !QDELETED(previous_carrier) && previous_carrier.loc == fallback && !previous_carrier.is_occupied() && body.install_consciousness_carrier(previous_carrier, FALSE))
+		body.carrier_granted_by_species = TRUE
+	if(candidate?.is_unclaimed_in(body) && !candidate.is_occupied())
+		qdel(candidate)
+	return FALSE
 
 /// Боевые импланты (флаг "combat_permit" в ростере) требуют именного разрешения на использование.
 /// Выдаёт пермит и вешает его на форму; вызывается после выдачи экипировки, когда есть форма и ID-карта.
@@ -1355,7 +1589,7 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 	for(var/modification in modified_limbs)
 		bal += limb_modification_bonus(modified_limbs[modification][1])
 	bal -= mob_size_name_to_quirk_cost(body_weight)
-	bal -= body_mods_cost()
+	bal -= body_mods_cost() - organ_modifications_cost()
 	bal -= innate_features_cost()
 	return bal
 
@@ -1422,21 +1656,34 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 	character.regenerate_icons()
 	return TRUE
 
-/datum/preferences/proc/copy_to(mob/living/carbon/human/character, icon_updates = 1, roundstart_checks = TRUE, initial_spawn = FALSE)
-	if(be_random_name)
-		real_name = pref_species.random_name(gender)
+// Подбор должности и спавн должны видеть один и тот же вид. Эталон человека здесь только для чтения.
+/datum/preferences/proc/resolve_roundstart_species()
+	var/datum/species/selected = pref_species
+	// Во время проверки персонального доступа игрок может открыть другой слот.
+	if(can_select_species(selected?.id, parent) && pref_species == selected)
+		return selected
+	return GLOB.species_datums[SPECIES_HUMAN]
+
+/datum/preferences/proc/species_qualifies_for_rank(rank)
+	var/datum/species/selected = resolve_roundstart_species()
+	return selected.qualifies_for_rank(rank, features)
+
+/datum/preferences/proc/copy_to(mob/living/carbon/human/character, icon_updates = 1, roundstart_checks = TRUE, initial_spawn = FALSE, force_random_name = FALSE)
+	var/datum/species/chosen_species = roundstart_checks ? resolve_roundstart_species() : pref_species
+	// Принудительное имя, как и обычное случайное, выбираем для фактического тела.
+	var/body_name = (force_random_name || be_random_name) ? chosen_species.random_name(gender, force_random_name) : real_name
 
 	if(be_random_body)
 		random_character(gender)
 
-	if(roundstart_checks)
-		if(CONFIG_GET(flag/humans_need_surnames) && (pref_species.id == "human"))
-			var/firstspace = findtext(real_name, " ")
-			var/name_length = length(real_name)
-			if(!firstspace)	//we need a surname
-				real_name += " [pick(GLOB.last_names)]"
-			else if(firstspace == name_length)
-				real_name += "[pick(GLOB.last_names)]"
+	if(roundstart_checks && CONFIG_GET(flag/humans_need_surnames) && chosen_species.id == SPECIES_HUMAN)
+		var/firstspace = findtext(body_name, " ")
+		if(!firstspace)
+			body_name += " [pick(GLOB.last_names)]"
+		else if(firstspace == length(body_name))
+			body_name += "[pick(GLOB.last_names)]"
+	if(chosen_species == pref_species)
+		real_name = body_name
 
 	character.mob_weight = mob_size_name_to_num(body_weight) //BLUEMOON ADD записываем вес персонажа как цифру
 	character.laugh_override = custom_laugh != "Default" ? custom_laugh : null //BLUEMOON ADD записываем вес персонажа как цифру
@@ -1446,7 +1693,7 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 		var/initial_old_size = character.dna.features["body_size"]
 		character.update_size(RESIZE_DEFAULT_SIZE, initial_old_size)
 
-	character.real_name = nameless ? "[real_name] #[rand(10000, 99999)]" : real_name
+	character.real_name = nameless ? "[body_name] #[rand(10000, 99999)]" : body_name
 	character.name = character.real_name
 	character.nameless = nameless
 	character.custom_species = custom_species
@@ -1490,15 +1737,11 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 	character.smell_desc = vore_smell
 	character.eating_privacy_global = eating_privacy_global
 
-	var/datum/species/chosen_species
-	if(!roundstart_checks || (pref_species.id in GLOB.roundstart_races))
-		chosen_species = pref_species.type
-	else
-		chosen_species = /datum/species/human
-		pref_species = new /datum/species/human
-		save_character()
-
-	character.dna.features = features.Copy()
+	var/datum/dna/target_dna = character.dna
+	var/datum/species/previous_species = target_dna.species
+	var/list/previous_features = target_dna.features
+	var/list/incoming = features.Copy()
+	character.dna.features = incoming
 	var/can_draw = hair_paint_allowed(parent)
 	character.dna.features["mam_body_markings"] = appearance_paint_copy_markings(features["mam_body_markings"], include_paint = can_draw)
 	if(!can_draw)
@@ -1506,7 +1749,11 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 	// Смена вида не должна увидеть временно пустой выбор и пересоздать повреждённую анатомию.
 	character.dna.features["innate_features"] = valid_innate_features()
 
-	character.set_species(chosen_species, icon_update = FALSE, pref_load = TRUE)
+	if(!character.set_species(chosen_species.type, icon_update = FALSE, pref_load = TRUE))
+		if(!QDELETED(target_dna) && target_dna.species == previous_species && target_dna.features == incoming)
+			target_dna.features = previous_features
+		return FALSE
+	var/datum/species/body_species = character.dna.species
 	if(character.dna.species.can_choose_blood_type() && (blood_type in GLOB.regular_bloods))
 		character.dna.set_blood_type(blood_type)
 	if(can_draw)
@@ -1517,11 +1764,9 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 	character.dna.species.eye_type = eye_type
 	// Настройки моргания живут на самом органе глаз: set_species выше пересоздаёт органы.
 	var/obj/item/organ/eyes/blinking_eyes = character.getorganslot(ORGAN_SLOT_EYES)
-	if(blinking_eyes)
-		if(!pref_species?.can_blink_style(blink_style))
-			blink_style = pref_species?.default_blink_style || BLINK_STYLE_NORMAL
+	if(istype(blinking_eyes))
 		blinking_eyes.blink_enabled = blink_enabled
-		blinking_eyes.blink_style = blink_style
+		blinking_eyes.blink_style = character.dna.species.can_blink_style(blink_style) ? blink_style : character.dna.species.default_blink_style
 		blinking_eyes.blink_speed = blink_speed
 		blinking_eyes.eyelid_color = eyelid_color
 	if(chosen_limb_id && (chosen_limb_id in character.dna.species.allowed_limb_ids))
@@ -1552,15 +1797,8 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 	if(isdwarf(character))
 		character.dna.features["body_size"] = RESIZE_DEFAULT_SIZE
 
-	if(parent?.can_have_part("meat_type") || pref_species.mutant_bodyparts["meat_type"])
+	if(chosen_species.mutant_bodyparts["meat_type"] || ("meat_type" in GLOB.unlocked_mutant_parts))
 		character.type_of_meat = GLOB.meat_types[features["meat_type"]]
-
-	if((parent?.can_have_part("legs") || pref_species.mutant_bodyparts["legs"])  && (character.dna.features["legs"] == "Digitigrade" || character.dna.features["legs"] == "Avian"))
-		pref_species.species_traits |= DIGITIGRADE
-	else if(character.dna.species.mutant_bodyparts["limbs_id"] in list("sergal", "sergal2"))
-		pref_species.species_traits |= DIGITIGRADE
-	else
-		pref_species.species_traits -= DIGITIGRADE
 
 	character.dna.features["lust_tolerance"] = lust_tolerance
 	character.dna.features["sexual_potency"] = sexual_potency
@@ -1576,13 +1814,15 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 	//speech stuff
 	if(custom_tongue != "default")
 		var/new_tongue = GLOB.roundstart_tongues[custom_tongue]
-		if(new_tongue)
-			character.dna.species.mutanttongue = new_tongue //this means we get our tongue when we clone
-			var/obj/item/organ/tongue/T = character.getorganslot(ORGAN_SLOT_TONGUE)
-			if(T)
-				qdel(T)
-			var/obj/item/organ/tongue/new_custom_tongue = new new_tongue
-			new_custom_tongue.Insert(character, custom_speech_verb_ru = custom_speech_verb_ru)
+		if(ispath(body_species.resolve_organ_type(ORGAN_SLOT_TONGUE), /obj/item/organ/tongue) && ispath(new_tongue, /obj/item/organ/tongue) && apply_organ_mod(character, body_species, new_tongue, ORGAN_SLOT_TONGUE))
+			// Лечение и клон наследуют только успешно установленный язык этого персонажа.
+			if(isnull(body_species.organ_layout))
+				body_species.mutanttongue = new_tongue
+			else
+				body_species.organ_layout = body_species.organ_layout.Copy()
+				body_species.organ_layout[ORGAN_SLOT_TONGUE] = new_tongue
+		if(!body_species.is_active_on(character))
+			return FALSE
 	if(!get_default_speech_verb(custom_speech_verb))
 		character.dna.species.say_mod = custom_speech_verb
 
@@ -1593,28 +1833,33 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 
 	if(initial_spawn)
 		apply_prefs_modified_limbs(character)
+		if(!body_species.is_active_on(character))
+			return FALSE
 		apply_prefs_body_mods(character)
+	if(!body_species.is_active_on(character))
+		return FALSE
 	apply_innate_features(character)
-
-	if(DIGITIGRADE in pref_species.species_traits)
-		character.Digitigrade_Leg_Swap(FALSE)
-	else
-		character.Digitigrade_Leg_Swap(TRUE)
-
+	if(!body_species.is_active_on(character))
+		return FALSE
 	SEND_SIGNAL(character, COMSIG_HUMAN_PREFS_COPIED_TO, src, icon_updates, roundstart_checks)
+	if(!body_species.is_active_on(character))
+		return FALSE
 
 	//let's be sure the character updates
 	if(icon_updates)
 		character.update_body()
 		character.update_hair()
+	return body_species.is_active_on(character)
 
 /datum/preferences/proc/copy_appearance_to(mob/living/carbon/human/character, icon_updates = 1)
 	var/list/original_features = features
 	var/list/appearance_features = features.Copy()
 	appearance_features["body_size"] = RESIZE_DEFAULT_SIZE
 	features = appearance_features
-	copy_to(character, icon_updates, roundstart_checks = FALSE, initial_spawn = TRUE)
+	. = copy_to(character, icon_updates, roundstart_checks = FALSE, initial_spawn = TRUE)
 	features = original_features
+	if(!.)
+		return FALSE
 
 	character.mob_weight = MOB_WEIGHT_NORMAL
 	character.update_weight(MOB_WEIGHT_NORMAL)

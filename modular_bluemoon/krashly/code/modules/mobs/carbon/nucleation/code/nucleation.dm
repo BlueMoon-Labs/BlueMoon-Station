@@ -46,7 +46,7 @@
 	hair_color = "FFFF00" // ВОЛОСЫ ВСЕГДА САЛЬНО-МОЧЕВОГО ЦВЕТА. ДАДИМ ОТПОР НЕФАРАМ С СИНИМИ ВОЛОСАМИ.
 
 	mutanteyes = /obj/item/organ/eyes/luminescent_crystal // А ЗАЧЕМ ТЕБЕ ТАКИЕ БОЛЬШИЕ ГЛАЗА??? ЧТОБЫ ЛУЧШЕ ТЕБЯ ВИДЕТЬ, ВНУЧЕНЬКА.
-	mutant_organs = list(/obj/item/organ/heart/strange_crystal)
+	organ_additions = list(ORGAN_SLOT_HEART = /obj/item/organ/heart/strange_crystal)
 	mutant_brain = /obj/item/organ/brain/crystal
 
 	disliked_food = VEGETABLES // МЫ ТОКСИЧНЫЕ УЕБАНЫ, ЧТО ПИТАЕМСЯ СИЛОЙ СОЛНЦА И РАДИАЦИЕЙ. КАКИНЕ ЕЩЕ ОПРАВДАНИЯ.
@@ -58,58 +58,34 @@
 
 	species_traits = list(LIPS,NOBLOOD,HAIR) // НЕТ СИСИК, НЕТ ПИСИК, НЕТ КРОВИ (МЫ ВСЁ ТАКИ ФЭМЭЛИ ФРЕНДЛИ СЕРВЕР), А ТАК ЖЕ НИКАКИХ ПОШЛОСТЕЙ.
 	inherent_traits = list(TRAIT_NOBREATH,TRAIT_VIRUSIMMUNE,TRAIT_NOBLEED) // Тот кто это делал, явный дурачок. Поправляем Нюклей, теперь они и правда лечатся от радиации.
+	species_signals = list(COMSIG_CARBON_REAGENT_DOSE = PROC_REF(on_reagent_dose))
 
 //
 /mob/living/carbon/human/species/nucleation
 	race = /datum/species/nucleation
 
-//
-// НЕ РАБОТАЕТ, ПОТОМ ПОЧИНЮ.
-//
-// /mob/living/carbon/human/species/nucleation/proc/crystall_off(mob/living/carbon/human/H)
-// 	for(!H.getorganslot(ORGAN_SLOT_HEART))
-// 		H.adjustBruteLoss(6*REM, 0)
-// 		H.adjustFireLoss(6*REM, 0)
-// 	return ..()
-//
+// Реакция на допущенную к обмену дозу предшествует облучению. Саму дозу расходует реагент.
+/datum/species/nucleation/proc/on_reagent_dose(mob/living/carbon/human/body, dose_type, datum/reagent/chem)
+	SIGNAL_HANDLER
+	if(!ishuman(body) || !can_metabolize_reagent(body, COMSIG_CARBON_REAGENT_DOSE, chem))
+		return
+	if(istype(chem, /datum/reagent/radium))
+		heal_from_radiation(body, 3 * REM, 3 * REM, REM)
+	else if(istype(chem, /datum/reagent/uranium))
+		heal_from_radiation(body, 1.5 * REM, REM)
+	else if(istype(chem, /datum/reagent/toxin/polonium))
+		heal_from_radiation(body, 2 * REM, REM)
 
-// СТАРАЯ ВЕРСИЯ ОТХИЛА ОТ РАДИЯ. Я ТАМ ПО ДРУГОМУ ПЕРЕПИСАЛ НИЖЕ. //
-// ОТХИЛ НУКЛЕАЦИЙ ОТ РАДИЯ.
-// /datum/species/nucleation/proc/handle_reagents(mob/living/carbon/human/H, datum/reagent/R)
-//	if(R.name == "Radium") // ПЬЁМ РАДИЙ.
-//		if(R.volume >= 1) // ПЬЁМ ДО ДНА.
-//			H.adjustBruteLoss(-3) // ЛЕЧИМ 3 БУРЯТА.
-//			H.adjustFireLoss(-3) // ЛЕЧИМ 3 ОГНЯ.
-//			H.reagents.remove_reagent(R.name, 1) //ВЫВОДИМ ЗА ТИК РАДИЙ ИЗ-ЗА ЛЕЧЕНИЯ.
-//			if(H.radiation < 80) // ЕСЛИ МЫ НЕ В РАДИАЦИИ.
-//				H.apply_effect(4, EFFECT_IRRADIATE) // ТО ЗАРАЖАЕМСЯ ЕЮ НА 4 ТИКЕ, НУ ШОБ ТЕ КТО РЯДОМ НЕ ВТЫКАЛИ.
-//			return FALSE
-//	return ..()
-
-/datum/reagent/radium/on_mob_life(mob/living/carbon/M) // ПЬЁМ РАДИУМ БАЙКАЛЬСКИЙ — фикс сигнатуры + сохраняем облучение
-	if(isnucleation(M))
-		M.adjustBruteLoss(-3*REM, 0) // ДА ЗАЖИВЛЯЕМСЯ.
-		M.adjustFireLoss(-3*REM, 0)
-		M.adjustToxLoss(-3*REM, 0)
-		M.adjustCloneLoss(-1*REM, 0)
-	M.apply_effect(2*REM/M.metabolism_efficiency, EFFECT_IRRADIATE, 0)
-	return ..()
-
-/datum/reagent/uranium/on_mob_life(mob/living/carbon/M) // Уран тоже лечит нуклеаций, но слабее радия
-	if(isnucleation(M))
-		M.adjustBruteLoss(-1.5*REM, 0)
-		M.adjustFireLoss(-1.5*REM, 0)
-		M.adjustToxLoss(-1*REM, 0)
-	M.apply_effect(1/M.metabolism_efficiency, EFFECT_IRRADIATE, 0)
-	return ..()
-
-/datum/reagent/toxin/polonium/on_mob_life(mob/living/carbon/M) // Полоний аналогично
-	if(isnucleation(M))
-		M.adjustBruteLoss(-2*REM, 0)
-		M.adjustFireLoss(-2*REM, 0)
-		M.adjustToxLoss(-1*REM, 0)
-	M.radiation += 4
-	return ..()
+/datum/species/nucleation/proc/heal_from_radiation(mob/living/carbon/human/body, physical, toxins, clone_damage = 0)
+	body.adjustBruteLoss(-physical, FALSE)
+	if(!is_active_on(body))
+		return
+	body.adjustFireLoss(-physical, FALSE)
+	if(!is_active_on(body))
+		return
+	body.adjustToxLoss(-toxins, FALSE)
+	if(clone_damage && is_active_on(body))
+		body.adjustCloneLoss(-clone_damage, FALSE)
 
 // Внешняя радиация (волны, аномалии) - для нуклеаций конвертируется в лечение, без ожогов
 /mob/living/carbon/human/species/nucleation/rad_act(amount)
@@ -130,25 +106,19 @@
 		adjustToxLoss(-min(rad_to_add * 0.5, 1.5), 0)
 	return
 
-// Пассивное лечение от накопленной радиации + иммунитет к негативу
-/datum/species/nucleation/handle_mutations_and_radiation(mob/living/carbon/human/H)
-	// Блокируем мутации/выпадение волос/рвоту/нокдаун из базового handle_mutations_and_radiation, но конвертим радиацию в хил
-	if(H.radiation > 0)
-		// Хил скалируется от дозы, но не менее 1
-		var/heal = 1.5
-		if(H.radiation > 50)
-			heal = 2
-		if(H.radiation > 150)
-			heal = 2.5
-		H.adjustBruteLoss(-heal, 0)
-		H.adjustFireLoss(-heal, 0)
-		H.adjustToxLoss(-heal * 0.7, 0)
-		H.adjustCloneLoss(-0.5, 0)
-		// Радиация расходуется на лечение (быстрее естественного распада)
-		H.radiation = max(H.radiation - RAD_LOSS_PER_TICK - 1.2, 0)
+// Вид целиком заменяет обычную стадию радиации, в том числе при нулевом запасе.
+/datum/species/nucleation/handle_mutations_and_radiation(mob/living/carbon/human/body)
+	if(body.radiation <= 0)
+		body.radiation = 0
 		return TRUE
-	// даже без радиации — гасим естественный распад и блокируем негатив
-	H.radiation = max(H.radiation - RAD_LOSS_PER_TICK, 0)
+	var/heal = 1.5
+	if(body.radiation > 150)
+		heal = 2.5
+	else if(body.radiation > 50)
+		heal = 2
+	heal_from_radiation(body, heal, heal * 0.7, 0.5)
+	if(is_active_on(body))
+		body.radiation = max(body.radiation - RAD_LOSS_PER_TICK - 1.2, 0)
 	return TRUE
 
 /datum/action/innate/ability/shahid // НУ ТИПА ТАКОЙ ЖЕ ВЗРЫВ КАК И ПРИ СМЕРТИ - ТОЛЬКО НАМЕРЕННЫЙ И В ДВА РАЗА СИЛЬНЕЕ.
@@ -159,34 +129,31 @@
 	background_icon_state = "bg_alien"
 	required_mobility_flags = NONE
 
-/datum/action/innate/ability/shahid/Activate() // АКТИВАЦИЯ ВЗРЫВА НАМЕРЕННОГО.
-	var/turf/T = get_turf(usr)
-	explosion(T, 0, 1, 6, 9, flame_range = 6) // ЕСЛИ ТЫ БЫЛ РЯДОМ - Я ТЕБЕ СОЖАЛЕЮ.
-	qdel(usr)
+/datum/action/innate/ability/shahid/Activate()
+	var/mob/living/body = owner
+	if(!istype(body) || QDELETED(body) || !IsAvailable())
+		return FALSE
+	var/turf/position = get_turf(body)
+	if(!position)
+		return FALSE
+	explosion(position, 0, 1, 6, 9, flame_range = 6)
+	if(!QDELETED(body))
+		qdel(body)
+	return TRUE
 
-// НУ ПУСТЬ СВЕТИТСЯ КАК СОЛНЫШКО, А ЕМУ ТИПА ПОКЛОНЯТЬСЯ БУДУТ, КАК ПИДОРЫ ЕГИПЕТСКИЕ.
-/datum/species/nucleation/on_species_gain(mob/living/carbon/human/H)
-	..()
-	H.light_color = "#1C1C00" // ДАЁМ СВЕТ ЧЕЛИКАМ.
-	H.set_light(4)
-//	H.grant_ability_from_source(list(INNATE_ABILITY_NUCLEATID_SHAHID), ABILITY_SOURCE_SPECIES) // ДАЁМ АБИЛКУ ШАХИДА.
+/datum/species/nucleation/on_species_gain(mob/living/carbon/body, datum/species/old_species, pref_load)
+	. = ..()
+	set_species_glow(body, 4, 1, "#1C1C00")
 
-/datum/species/nucleation/on_species_loss(mob/living/carbon/human/H)
-	..()
-	H.light_color = null
-	H.set_light(0)
-
-// СГОРЕЛ = ПРОИГРАЛ. БУКВАЛЬНО. ЛУЧШЕ ЕГО НЕ ТРОГАТЬ, ОТВЕЧАЮ.
-
-/datum/species/nucleation/spec_death(gibbed, mob/living/carbon/human/H) // ВЗРЫВ ПРИ СМЕРТИ. ДОВОЛЬНО МАЛЕНЬКИЙ.
-	var/turf/T = get_turf(H)
-	H.visible_message("<span class='warning'>Тело [H] взрывается, оставляя после себя множество микроскопических кристаллов!</span>")
-	explosion(T, 0, 1, 4, 6, flame_range = 5) // ЕСЛИ ТЫ БЫЛ РЯДОМ - Я ТЕБЕ СОЖАЛЕЮ.
-	qdel(H)
-
-// БОМБЕЗНОГО ЯЗЫКА У НИХ НЕ БУДЕТ, ПОТОМУ ЧТО ЭТО ЛЮДИ. ЧТО-ТО ТИПА ПЛАЗМАМЕНОВ.
-
-// ЗА ТО БУДУТ КРУТЫЕ ПРИЧЕСКИ.
+/datum/species/nucleation/spec_death(gibbed, mob/living/carbon/human/body)
+	if(!is_active_on(body) || body.stat != DEAD)
+		return
+	var/turf/position = get_turf(body)
+	if(position)
+		body.visible_message(span_warning("Тело [body] взрывается, оставляя после себя множество микроскопических кристаллов!"))
+		explosion(position, 0, 1, 4, 6, flame_range = 5)
+	if(is_active_on(body) && body.stat == DEAD)
+		qdel(body)
 
 /datum/sprite_accessory/hair/nucleation // ТОП 7 НЕФАРСКИХ СТРИЖЕК ЧТОБ ТЕБЯ ОТПИЗДИЛИ В ПОДВОРОТНЯХ.
 	name = "Nucleation Hair 1"

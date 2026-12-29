@@ -36,6 +36,13 @@
 /obj/item/stock_parts/cell/get_cell()
 	return src
 
+// Админское восстановление заряжает установленный экземпляр без обычного обмена и его побочных эффектов.
+/obj/item/stock_parts/cell/fully_heal_organ(admin_revive)
+	. = ..()
+	if(admin_revive)
+		charge = maxcharge
+		update_icon()
+
 /obj/item/stock_parts/cell/Initialize(mapload, override_maxcharge)
 	. = ..()
 	if(self_recharge)
@@ -66,7 +73,8 @@
 	var/has_process = self_recharge || cell_is_radioactive
 	if(has_process)
 		if(self_recharge)
-			give(chargerate * 0.25)
+			if(give(chargerate * 0.25) && iscarbon(loc) && installed_in_body(loc))
+				SEND_SIGNAL(loc, COMSIG_CARBON_POWER_UPDATED)
 		if(cell_is_radioactive)
 			irradiate()
 	else
@@ -121,6 +129,137 @@
 	charge += power_used
 	return power_used
 
+// Сведения для сканера и HUD снимаются одним запросом, только в момент осмотра.
+/datum/power_report
+	var/obj/item/device
+	var/percent
+	var/charge
+	var/capacity
+	var/reserve_percent
+
+/datum/power_report/New(mob/living/carbon/body)
+	SEND_SIGNAL(body, COMSIG_CARBON_POWER_REPORT, src)
+
+/datum/power_report/Destroy()
+	device = null
+	return ..()
+
+// Все преобразователи получают исходную величину. Применяется один наибольший коэффициент.
+/datum/power_conversion
+	var/datum/requester
+	var/amount
+	var/multiplier = 1
+
+/datum/power_conversion/proc/offer(factor)
+	if(isnum(factor) && factor > multiplier)
+		multiplier = factor
+
+/datum/power_conversion/Destroy()
+	requester = null
+	return ..()
+
+/obj/item/stock_parts/cell/proc/connect_power_socket(mob/living/carbon/body)
+	RegisterSignal(body, COMSIG_LIVING_POWER_CAPABILITIES, PROC_REF(on_cell_query))
+	RegisterSignal(body, COMSIG_CARBON_POWER_REPORT, PROC_REF(on_power_report))
+	RegisterSignal(body, COMSIG_CARBON_DEFIB_DISCHARGE, PROC_REF(on_defib_discharge))
+	RegisterSignal(body, COMSIG_CARBON_NUTRITION_MOOD, PROC_REF(on_nutrition_mood))
+
+/obj/item/stock_parts/cell/proc/disconnect_power_socket(mob/living/carbon/body)
+	UnregisterSignal(body, list(COMSIG_LIVING_POWER_CAPABILITIES, COMSIG_CARBON_POWER_REPORT, COMSIG_CARBON_DEFIB_DISCHARGE, COMSIG_CARBON_NUTRITION_MOOD))
+
+/obj/item/stock_parts/cell/proc/installed_in_body(mob/living/carbon/body)
+	return !QDELETED(src) && !QDELETED(body) && loc == body && (SEND_SIGNAL(src, COMSIG_ITEM_CHECK_SOCKET, body) & COMPONENT_ITEM_INSTALLED)
+
+/obj/item/stock_parts/cell/proc/supply_level(mob/living/carbon/body)
+	if(!QDELETED(src) && loc == body && maxcharge > 0)
+		return nutrition_level()
+
+/obj/item/stock_parts/cell/proc/on_power_report(mob/living/carbon/body, datum/power_report/report)
+	SIGNAL_HANDLER
+	if(!installed_in_body(body) || QDELETED(report))
+		return
+	report.device = src
+	report.percent = percent()
+	report.charge = charge
+	report.capacity = maxcharge
+
+/obj/item/stock_parts/cell/proc/on_nutrition_mood(mob/living/carbon/body, datum/component/mood/mood)
+	SIGNAL_HANDLER
+	if(!installed_in_body(body) || QDELETED(mood) || HAS_TRAIT(body, TRAIT_NOHUNGER))
+		return
+	switch(percent())
+		if(0 to 20)
+			mood.add_event(null, "nutrition", /datum/mood_event/starving)
+		if(20 to 60)
+			mood.clear_event(null, "nutrition")
+		if(100 to INFINITY)
+			mood.add_event(null, "nutrition", /datum/mood_event/wellfed)
+		else
+			mood.add_event(null, "nutrition", /datum/mood_event/fed)
+	return COMPONENT_NUTRITION_APPLIED
+
+/obj/item/stock_parts/cell/proc/nutrition_level()
+	if(charge <= 0 || maxcharge <= 0)
+		return 0
+	return clamp(round(percent() / 100 * NUTRITION_LEVEL_FULL, 1), 1, NUTRITION_LEVEL_FULL)
+
+/obj/item/stock_parts/cell/proc/on_cell_query(mob/living/carbon/body, datum/power_connection/connection)
+	SIGNAL_HANDLER
+	if(installed_in_body(body))
+		return POWER_CAP_CELL_INSTALLED
+
+/obj/item/stock_parts/cell/proc/on_defib_discharge(mob/living/carbon/body, obj/item/shockpaddles/paddles)
+	SIGNAL_HANDLER
+	if(!installed_in_body(body) || body.stat != DEAD)
+		return
+	qdel(src)
+	return COMPONENT_DEFIB_DISCHARGED
+
+// Подтверждение обмена кабелем не меняет заряд. use() и give() сохраняют поведение подтипов и взведённых батарей.
+/obj/item/stock_parts/cell/proc/prepare_exchange(datum/power_exchange/request, amount)
+	if(QDELETED(request) || request.storage != src || QDELETED(src) || (amount > 0 ? charge >= maxcharge : charge < -amount))
+		return FALSE
+	return request.bind(src, PROC_REF(apply_exchange), PROC_REF(refund_exchange), amount)
+
+/obj/item/stock_parts/cell/proc/apply_exchange(datum/power_exchange/request)
+	if(request.connection && !installed_in_body(request.connection.body))
+		return FALSE
+	var/success
+	if(request.amount > 0)
+		success = give(request.amount) > 0
+	else
+		var/before = charge
+		success = use(-request.amount)
+		if(success && !QDELETED(src))
+			request.debited = clamp(before - charge, 0, -request.amount)
+	if(QDELETED(src))
+		return FALSE
+	update_icon()
+	return success
+
+/obj/item/stock_parts/cell/proc/refund_exchange(datum/power_exchange/request)
+	// Возврат в тот же физический предмет идёт в GQ, без конвертации или повторного запроса к телу.
+	give(request.debited)
+	if(!QDELETED(src))
+		update_icon()
+		if(iscarbon(loc) && (!request.connection || request.connection.body != loc) && installed_in_body(loc))
+			SEND_SIGNAL(loc, COMSIG_CARBON_POWER_UPDATED)
+
+/obj/item/stock_parts/cell/proc/transfer_power(mob/living/carbon/body, datum/requester, amount, exact)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(!installed_in_body(body))
+		return COMPONENT_POWER_REJECTED
+	var/success = TRUE
+	if(amount > 0)
+		success = give(amount) > 0
+	else if(amount < 0)
+		success = (exact || charge > 0) && use(exact ? -amount : min(-amount, charge))
+	// Взведённая ячейка может взорваться, а её место в том же вызове может занять другая.
+	if(!installed_in_body(body))
+		return COMPONENT_POWER_REJECTED
+	update_icon()
+	return success ? COMPONENT_POWER_TRANSFERRED : COMPONENT_POWER_REJECTED
+
 /obj/item/stock_parts/cell/examine(mob/user)
 	. = ..()
 	if(rigged)
@@ -165,6 +304,8 @@
 	charge -= 10 * severity
 	if(charge < 0)
 		charge = 0
+	if(iscarbon(loc) && installed_in_body(loc))
+		SEND_SIGNAL(loc, COMSIG_CARBON_POWER_UPDATED)
 
 /obj/item/stock_parts/cell/ex_act(severity, target, origin)
 	..()
@@ -177,27 +318,43 @@
 				if(prob(25))
 					corrupt()
 
+// Контакт забирает 100 единиц батареи за 3 единицы заряда организма.
+#define CELL_CONTACT_COST 100
+#define CELL_CONTACT_GAIN 3
+#define CELL_CONTACT_LIMIT 146
+
 /obj/item/stock_parts/cell/attack_self(mob/user)
-	if(isethereal(user))
-		var/mob/living/carbon/human/H = user
-		if(charge < 100)
-			to_chat(H, "<span class='warning'>The [src] doesn't have enough power!</span>")
-			return
-		var/obj/item/organ/stomach/ethereal/stomach = H.getorganslot(ORGAN_SLOT_STOMACH)
-		if(stomach.crystal_charge > 146)
-			to_chat(H, "<span class='warning'>Your charge is full!</span>")
-			return
-		to_chat(H, "<span class='notice'>You clumsily channel power through the [src] and into your body, wasting some in the process.</span>")
-		if(do_after(user, 5, target = src))
-			if((charge < 100) || (stomach.crystal_charge > 146))
-				return
-			if(istype(stomach))
-				to_chat(H, "<span class='notice'>You receive some charge from the [src].</span>")
-				stomach.adjust_charge(3)
-				charge -= 100 //you waste way more than you receive, so that ethereals cant just steal one cell and forget about hunger
-			else
-				to_chat(H, "<span class='warning'>You can't receive charge from the [src]!</span>")
+	if(!can_channel_power(user) || QDELETED(src) || QDELETED(user))
 		return
+	var/datum/bioelectric_channel/channel = prepare_contact(user)
+	channel.perform_exchange(0.5 SECONDS)
+	qdel(channel)
+
+/obj/item/stock_parts/cell/proc/prepare_contact(mob/living/carbon/user)
+	RETURN_TYPE(/datum/bioelectric_channel)
+	return new /datum/bioelectric_channel(user, src, PROC_REF(check_contact), CELL_CONTACT_GAIN, src, CELL_CONTACT_COST, CELL_CONTACT_LIMIT)
+
+/obj/item/stock_parts/cell/proc/check_contact(datum/bioelectric_channel/channel)
+	return channel.cell == src && loc == channel.body && channel.body.get_active_held_item() == src
+
+// Прямой контакт исторически не запускает взрыватель или цикл работы подключённого прибора.
+/obj/item/stock_parts/cell/proc/exchange_on_contact(mob/living/carbon/body, datum/body_store/storage, energy, change)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(QDELETED(src) || QDELETED(storage) || !isnum(energy) || !isnum(change) || energy * change <= 0 || storage.storage_signal != COMSIG_CARBON_BIOELECTRIC_STORAGE || !storage.connected_to(body) || QDELETED(src) || (energy > 0 ? charge < energy : charge >= maxcharge))
+		return FALSE
+	var/previous = charge
+	charge = min(maxcharge, charge - energy)
+	if(!storage.adjust(body, change, change < 0))
+		if(!QDELETED(src))
+			charge = previous
+		return FALSE
+	if(!QDELETED(src))
+		update_icon()
+	return TRUE
+
+#undef CELL_CONTACT_COST
+#undef CELL_CONTACT_GAIN
+#undef CELL_CONTACT_LIMIT
 
 /obj/item/stock_parts/cell/blob_act(obj/structure/blob/B)
 	ex_act(EXPLODE_DEVASTATE)

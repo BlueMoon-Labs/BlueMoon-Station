@@ -3,6 +3,7 @@
 	desc = "You shouldn't see this! Adminhelp and report this as an issue on github!"
 	zone = BODY_ZONE_R_ARM
 	organ_flags = ORGAN_SYNTHETIC
+	limb_socket = LIMB_SOCKET_AUGMENT
 	icon_state = "implant-toolkit"
 	w_class = WEIGHT_CLASS_NORMAL
 	actions_types = list(/datum/action/item_action/organ_action/toggle)
@@ -42,14 +43,17 @@
 		M.register_mousewheel_handler(src, PROC_REF(on_mousewheel), MOUSEWHEEL_PRIORITY_IMPLANT)
 
 /obj/item/organ/cyberimp/arm/Remove(special = FALSE)
+	// При переносе органа активная часть не должна остаться в руке прежнего владельца.
+	if(owner && (!QDELETED(holder) || holder_offhand))
+		Retract(TRUE)
 	owner?.unregister_mousewheel_handler(src)
 	return ..()
 
 /obj/item/organ/cyberimp/arm/proc/on_mousewheel(mob/living/carbon/user, atom/target, delta_x, delta_y, list/modifiers)
 	if(owner != user || !delta_y)
 		return FALSE
-	var/active_slot = (user.active_hand_index % 2 == 0) ? ORGAN_SLOT_RIGHT_ARM_AUG : ORGAN_SLOT_LEFT_ARM_AUG
-	if(user.getorganslot(active_slot) != src)
+	var/obj/item/bodypart/active = user.get_active_hand()
+	if(!active || active.module_at(limb_mount?.socket_id) != src)
 		return FALSE
 	var/obj/item/active_item = user.get_active_held_item()
 	if(!active_item || length(items_list) <= 1 || !(active_item in items_list))
@@ -116,12 +120,6 @@
 		return list(ORGAN_SLOT_LEFT_ARM_AUG, ORGAN_SLOT_RIGHT_ARM_AUG)
 	return ..()
 
-/// Dual-arm augments display the augment overlay on both limbs.
-/obj/item/organ/cyberimp/arm/get_bodypart_zones()
-	if(is_dual_arm_implant())
-		return list(BODY_ZONE_L_ARM, BODY_ZONE_R_ARM)
-	return ..()
-
 /// A dual-arm implant counts as being inside either arm, so it can be extracted from both.
 /obj/item/organ/cyberimp/arm/occupies_zone(target_zone)
 	if(is_dual_arm_implant())
@@ -129,7 +127,7 @@
 	return ..()
 
 /// Surgery may install a dual-arm implant into either arm; it takes over both afterwards.
-/obj/item/organ/cyberimp/arm/can_insert_into_zone(target_zone)
+/obj/item/organ/cyberimp/arm/can_insert_into_zone(target_zone, mob/living/carbon/target)
 	if(is_dual_arm_implant())
 		return target_zone == BODY_ZONE_L_ARM || target_zone == BODY_ZONE_R_ARM
 	return ..()
@@ -189,23 +187,22 @@
 	emp_damage_limbs(severity)
 	emp_implant_malfunction(severity)
 
-/// Выбивает из рук всё, что удерживается на стороне(ах), в которые вживлён имплант.
+// Импульс задевает только руки, к которым подключён этот экземпляр.
 /obj/item/organ/cyberimp/arm/proc/emp_drop_held_items()
-	if(!owner)
-		return
-	for(var/limb_zone in get_bodypart_zones())
-		var/side = (limb_zone == BODY_ZONE_R_ARM) ? "right" : "left"
-		for(var/obj/item/held in owner.get_held_items_for_side(side, all = TRUE))
+	for(var/obj/item/bodypart/part as anything in installed_parts())
+		if(QDELETED(part) || !owner || part.owner != owner)
+			continue
+		var/obj/item/held = owner.get_item_for_held_index(part.held_index)
+		if(held)
 			owner.dropItemToGround(held)
 
-/// ЭМИ прожигает конечность(и), в которую вживлён имплант.
-/obj/item/organ/cyberimp/arm/proc/emp_damage_limbs(severity)
-	if(!owner)
-		return
-	for(var/limb_zone in get_bodypart_zones())
-		var/obj/item/bodypart/L = owner.get_bodypart(limb_zone)
-		if(L)
-			L.receive_damage(brute = severity / 20, burn = severity / 10)
+// Горячая клавиша выбирает первое гнездо по схеме. Свернуть можно любой выдвинутый модуль.
+/obj/item/bodypart/proc/arm_module_for_action(obj/item/held)
+	RETURN_TYPE(/obj/item/organ/cyberimp/arm)
+	for(var/socket_id in module_sockets)
+		var/obj/item/organ/cyberimp/arm/module = module_at(socket_id)
+		if(istype(module) && !QDELETED(module) && module.owner == owner && (!held || held == module.holder || held == module.holder_offhand))
+			return module
 
 /// Переопределяется имплантами, у которых есть опасная активная часть, срабатывающая сама по себе.
 /obj/item/organ/cyberimp/arm/proc/emp_implant_malfunction(severity)
@@ -235,28 +232,21 @@
 	if(!(item in src))
 		return FALSE
 
-	// A dual-arm augment deploys into whichever hand was activated (the active hand),
-	// falling back to the other hand. A single-arm augment always uses its own arm.
-	var/arm_index
-	if(is_dual_arm_implant())
-		var/active_side = (owner.active_hand_index % 2 == 0) ? BODY_ZONE_R_ARM : BODY_ZONE_L_ARM
-		var/other_side = (active_side == BODY_ZONE_R_ARM) ? BODY_ZONE_L_ARM : BODY_ZONE_R_ARM
-		arm_index = owner.get_empty_held_index_for_side(active_side) || owner.get_empty_held_index_for_side(other_side)
-	else
-		arm_index = owner.get_empty_held_index_for_side(zone) || owner.get_empty_held_index_for_side("left")
-
-	if(!arm_index)
-		to_chat(owner, span_warning("Your [name] fails to activate!"))
+	if(QDELETED(owner) || !limb_mount?.installed)
 		return FALSE
-
-	var/obj/item/arm_item = owner.get_item_for_held_index(arm_index)
-
-	if(arm_item)
-		if(!owner.dropItemToGround(arm_item))
-			to_chat(owner, span_warning("Your [arm_item] interferes with [src]!"))
-			return FALSE
-		else
-			to_chat(owner, span_notice("You drop [arm_item] to activate [src]!"))
+	var/list/parts = installed_parts()
+	if(is_dual_arm_implant() && length(parts) != 2)
+		return FALSE
+	var/arm_index
+	for(var/obj/item/bodypart/part as anything in parts)
+		if(!owner.has_hand_for_held_index(part.held_index) || owner.get_item_for_held_index(part.held_index))
+			continue
+		arm_index = part.held_index
+		if(arm_index == owner.active_hand_index)
+			break
+	if(!arm_index)
+		to_chat(owner, span_warning("Не удалось активировать [name]."))
+		return FALSE
 
 	item.resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
 	item.slot_flags = null
@@ -289,12 +279,11 @@
 		return FALSE
 	var/primary_index = owner.get_held_index_of_item(holder)
 	var/other_index
-	for(var/i in 1 to owner.held_items.len)
-		if(i == primary_index)
-			continue
-		other_index = i
-		break
-	if(!other_index)
+	for(var/obj/item/bodypart/part as anything in installed_parts())
+		if(part.held_index != primary_index && owner.has_hand_for_held_index(part.held_index))
+			other_index = part.held_index
+			break
+	if(!primary_index || !other_index)
 		return FALSE
 	var/obj/item/other_item = owner.get_item_for_held_index(other_index)
 	if(other_item)
@@ -557,6 +546,12 @@
 	desc = "Внутренний зарядный кабель, подсоединённый к аккумуляторной батарее. Полезен, если вы \"питаетесь\" вольтами."
 	contents = newlist(/obj/item/apc_powercord)
 	zone = "l_arm"
+	installed_signals = list(COMSIG_LIVING_POWER_CAPABILITIES = PROC_REF(on_cord_query))
+
+/obj/item/organ/cyberimp/arm/power_cord/proc/on_cord_query(mob/living/carbon/body, datum/power_connection/connection)
+	SIGNAL_HANDLER
+	if(!QDELETED(src) && owner == body && limb_mount?.installed && (!connection?.plug || holder == connection.plug))
+		return POWER_CAP_CORD
 
 /obj/item/apc_powercord
 	name = "power cord"
@@ -576,268 +571,200 @@
 		return
 	var/mob/living/carbon/human/human_user = user
 
-	if(loc == human_user && isrobotic(human_user) && HAS_TRAIT(human_user, TRAIT_BLUEMOON_POWERSHARING))
+	if(loc == human_user && (SEND_SIGNAL(human_user, COMSIG_LIVING_POWER_CAPABILITIES) & POWER_CAP_SHARING))
 		. += span_info("Режим передачи энергии <b>[power_sharing_mod ? "включён" : "выключен"]</b>, вы можете переключить его, <b>использовав в руке</b> свой зарядный кабель.")
-		. += span_green("\n У вас в текущий момент <b>[human_user.nutrition]</b> юнитов заряда или приблизительно <b>[human_user.nutrition * 6]W</b> мощности остатка.")
+		var/datum/power_connection/connection = new(human_user)
+		if(!isnull(connection.level))
+			. += span_green("\n У вас в текущий момент <b>[connection.level]</b> юнитов заряда или приблизительно <b>[connection.level * 6]W</b> мощности остатка.")
+		qdel(connection)
+
+// После ожидания проверяем прежние деталь, поставщика энергии и направление обмена.
+/obj/item/apc_powercord/proc/connection_active(mob/living/carbon/human/body, datum/power_connection/connection, sharing)
+	if(QDELETED(src) || QDELETED(body) || QDELETED(connection) || connection.body != body)
+		return FALSE
+	if(power_sharing_mod != sharing || !(src in body.held_items) || !connection.refresh())
+		return FALSE
+	return !sharing || (connection.capabilities & POWER_CAP_SHARING)
 
 /obj/item/apc_powercord/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
 	user.DelayNextAction(CLICK_CD_MELEE)
-
 	if(!ishuman(user) || !proximity_flag)
 		return ..()
-	var/mob/living/carbon/human/H = user
-
+	var/mob/living/carbon/human/body = user
 	if(in_use)
-		to_chat(H, span_warning("[src] уже подключили к чему-то!"))
+		to_chat(body, span_warning("Кабель уже подключён!"))
 		return
-
-	var/obj/item/organ/stomach/ipc/cell = locate(/obj/item/organ/stomach/ipc) in H.internal_organs
-	if(!cell)
-		to_chat(H, span_warning("У вас отсутствует аккумуляторная батарея!"))
+	var/sharing = power_sharing_mod
+	var/datum/power_connection/connection = new(body, src)
+	if(!connection_active(body, connection, sharing))
+		to_chat(body, span_warning(sharing ? "Передача энергии недоступна." : "Подключение к накопителю недоступно."))
+		qdel(connection)
 		return
-
-	if(power_sharing_mod)
-		if(H.nutrition <= NUTRITION_LEVEL_STARVING)
-			to_chat(user, span_warning("У вас слишком малый заряд для передачи!"))
-			return
-
-		if(istype(target, /obj/machinery/power/apc))
-			var/obj/machinery/power/apc/A = target
-			if(A.cell && A.cell.charge <= A.cell.maxcharge - 50)
-				in_use = TRUE
-				apc_powershare_loop(A, H)
-				return
-
-		else if(istype(target, /obj/item/stock_parts/cell))
-			var/obj/item/stock_parts/cell/C = target
-			if(C.charge <= C.maxcharge - 50)
-				in_use = TRUE
-				cell_powershare_loop(C, H)
-				return
-
-		else if(istype(target, /mob/living/carbon/human))
-			var/mob/living/carbon/human/comrade = target
-			if(comrade.is_wearing_mod())
-				var/obj/item/mod/control/target_mod = comrade.is_wearing_mod()
-				var/obj/item/stock_parts/cell/target_cell = target_mod.get_cell()
-				cell_powershare_loop(target_cell, H)
-				do_sparks(1, FALSE, target_mod.drop_location())
-			if(comrade == H)
-				to_chat(H, span_warning("Вы не можете заряжать самого себя!"))
-				return
-			if(!isrobotic(comrade))
-				to_chat(H, span_warning("[target] – органик! Увы..."))
-				return
-			var/obj/item/apc_powercord/c_cord = locate(/obj/item/apc_powercord) in comrade.held_items
-			if(!c_cord)
-				to_chat(H, span_warning("Попросите [comrade] извлечь [comrade.ru_ego()] кабель питания!"))
-				return
-			var/obj/item/organ/stomach/ipc/c_cell = locate(/obj/item/organ/stomach/ipc) in comrade.internal_organs
-			if(!c_cell)
-				to_chat(H, span_warning("У [comrade] нет аккумуляторной батареи!"))
-				return
-			if(comrade.nutrition >= NUTRITION_LEVEL_WELL_FED)
-				to_chat(H, span_warning("[comrade] уже заряжен[comrade.ru_a()]!"))
-				return
-			playsound(src, 'sound/misc/menu/ui_select1.ogg', 30, 1, -1)
-			synth_powershare_loop(comrade, H)
-
-		else if(istype(target, /mob/living/silicon/robot))
-			var/mob/living/silicon/robot/borgy = target
-			if(!borgy.cell)
-				to_chat(H, span_warning("У [borgy] нет аккумуляторной батареи!"))
-				return
-			if(borgy.cell.charge >= borgy.cell.maxcharge - 50)
-				to_chat(H, span_warning("[borgy] имеет полный заряд!"))
-				return
-			in_use = TRUE
-			playsound(src, 'sound/misc/menu/ui_select1.ogg', 30, 1, -1)
-			cyborg_powershare_loop(borgy, H)
-
-		to_chat(H, span_warning("Вы не можете зарядить [target]!"))
-		return ..()
-
+	if(sharing ? (connection.capabilities & POWER_CAP_LOW) : (connection.capabilities & POWER_CAP_FULL))
+		to_chat(body, span_warning(sharing ? "У вас слишком мало заряда для передачи!" : "Вы полностью заряжены!"))
+		qdel(connection)
+		return
+	in_use = TRUE
+	if(sharing && ishuman(target))
+		var/mob/living/carbon/human/recipient = target
+		var/obj/item/mod/control/suit = recipient.is_wearing_mod()
+		if(!QDELETED(suit?.get_cell()))
+			exchange_with_device(body, connection, suit, sharing, recipient)
+		else if(body == recipient)
+			to_chat(body, span_warning("Вы не можете заряжать самого себя!"))
+		else
+			exchange_with_body(body, connection, recipient)
+	else if(istype(target, /obj/machinery/power/apc) || istype(target, /obj/item/stock_parts/cell) || (sharing && istype(target, /mob/living/silicon/robot)))
+		exchange_with_device(body, connection, target, sharing)
 	else
-		if(H.nutrition >= NUTRITION_LEVEL_WELL_FED)
-			to_chat(user, span_warning("Вы полностью заряжены!"))
-			return
-
-		if(istype(target, /obj/machinery/power/apc))
-			var/obj/machinery/power/apc/A = target
-			if(A.cell && A.cell.charge > 0)
-				in_use = TRUE
-				apc_powerdraw_loop(A, H)
-				return
-
-		else if(istype(target, /obj/item/stock_parts/cell))
-			var/obj/item/stock_parts/cell/C = target
-			if(C.charge > 0)
-				in_use = TRUE
-				cell_powerdraw_loop(C, H)
-				return
-
-		to_chat(user, span_warning("Нет заряда, который можно взять от [target]."))
-		return ..()
+		to_chat(body, span_warning(sharing ? "Вы не можете зарядить [target]!" : "Нет заряда, который можно взять от [target]."))
+		. = ..()
+	qdel(connection)
+	if(!QDELETED(src))
+		in_use = FALSE
 
 /obj/item/apc_powercord/attack_self(mob/user)
 	. = ..()
 	if(!ishuman(user))
 		return
 	var/mob/living/carbon/human/H = user
-	if(!isrobotic(H) || !HAS_TRAIT(H, TRAIT_BLUEMOON_POWERSHARING))
+	if(!(SEND_SIGNAL(H, COMSIG_LIVING_POWER_CAPABILITIES) & POWER_CAP_SHARING))
 		to_chat(H, span_warning("У вас нет приспособлений для раздачи энергии!"))
 		return
 	power_sharing_mod = !power_sharing_mod
 	playsound(src, 'sound/misc/menu/ui_select1.ogg', 30, 1, -1)
 	to_chat(H, span_notice("Раздача энергии [power_sharing_mod ? "включена" : "выключена"]."))
 
-/obj/item/apc_powercord/proc/apc_powerdraw_loop(obj/machinery/power/apc/A, mob/living/carbon/human/H)
-	H.visible_message(span_notice("[H] подключает разъём питания к [A]."), span_notice("Вы начинаете забирать энергию из [A]."))
-	while(do_after(H, 10, target = A))
-		if(loc != H)
-			to_chat(H, span_warning("Чтобы зарядиться, держите разъём питания снаружи!"))
+#define CORD_SHARE_COST 50
+#define CORD_SHARE_CHARGE 300
+#define CORD_APC_THRESHOLD 500
+#define CORD_APC_DRAW 300
+#define CORD_APC_GAIN 30
+#define CORD_APC_REMAINDER_RATIO 6
+#define CORD_CELL_DRAW 2000
+#define CORD_CELL_RATIO 100
+#define CORD_BODY_TRANSFER 30
+
+// Проверка повторяется после ожидания, после согласования и перед зачислением. Предмет в чужом разъёме не является свободной ячейкой.
+/obj/item/apc_powercord/proc/device_connected(mob/living/carbon/human/body, datum/power_connection/connection, atom/movable/device, obj/item/stock_parts/cell/cell, sharing, mob/living/carbon/human/wearer, atom/origin)
+	if(!connection_active(body, connection, sharing) || QDELETED(device) || QDELETED(cell) || cell == connection.storage || device.get_cell() != cell)
+		return FALSE
+	if(wearer && (QDELETED(wearer) || wearer.is_wearing_mod() != device))
+		return FALSE
+	if(device == cell && (cell.loc != origin || (SEND_SIGNAL(cell, COMSIG_ITEM_CHECK_SOCKET) & COMPONENT_ITEM_INSTALLED)))
+		return FALSE
+	return body.Adjacent(wearer || device) || device.loc == body || wearer == body
+
+/obj/item/apc_powercord/proc/exchange_with_device(mob/living/carbon/human/body, datum/power_connection/connection, atom/movable/device, sharing, mob/living/carbon/human/wearer)
+	var/obj/item/stock_parts/cell/cell = device.get_cell()
+	if(QDELETED(cell))
+		to_chat(body, span_warning("У [device] отсутствует аккумуляторная батарея!"))
+		return
+	var/obj/machinery/power/apc/controller = astype(device, /obj/machinery/power/apc)
+	var/datum/callback/check = CALLBACK(src, PROC_REF(device_connected), body, connection, device, cell, sharing, wearer, cell.loc)
+	if(!check.Invoke())
+		qdel(check)
+		return
+	body.visible_message(span_notice("[body] подключает кабель питания к [device]."), span_notice(sharing ? "Вы начинаете заряжать [device]." : "Вы начинаете забирать энергию из [device]."))
+	while(do_after(body, 1 SECONDS, target = wearer || device))
+		if(!check.Invoke())
 			break
-		if(A.cell.charge == 0)
-			to_chat(H, span_warning("У [A] недостаточно заряда, чтобы поделиться."))
+		if(sharing && (connection.capabilities & POWER_CAP_LOW))
+			to_chat(body, span_warning("Ваш заряд слишком мал для передачи!"))
 			break
-		A.charging = 1
-		if(A.cell.charge >= 500)
-			do_sparks(1, FALSE, A)
-			H.adjust_nutrition(30)
-			A.cell.use(300)
-			to_chat(H, span_notice("Вы забираете часть накопленного заряда для себя."))
+		if(sharing ? cell.charge >= cell.maxcharge - CORD_SHARE_COST : cell.charge <= 0)
+			to_chat(body, span_warning(sharing ? "[device] полностью заряжен." : "У [device] больше нет заряда."))
+			break
+		var/body_amount
+		var/cell_amount
+		var/take_remainder = FALSE
+		if(sharing)
+			body_amount = -CORD_SHARE_COST
+			cell_amount = CORD_SHARE_CHARGE
+		else if(controller)
+			take_remainder = cell.charge < CORD_APC_THRESHOLD
+			cell_amount = take_remainder ? -cell.charge : -CORD_APC_DRAW
+			body_amount = take_remainder ? -cell_amount / CORD_APC_REMAINDER_RATIO : CORD_APC_GAIN
 		else
-			H.adjust_nutrition(A.cell.charge/6)
-			A.cell.use(A.cell.charge)
-			to_chat(H, span_notice("Вы забираете столько энергии, сколько [A] может отдать."))
+			cell_amount = -min(cell.charge, CORD_CELL_DRAW)
+			body_amount = -cell_amount / CORD_CELL_RATIO
+		var/datum/power_exchange/local = connection.prepare(src, body_amount)
+		if(!local || !check.Invoke())
+			qdel(local)
 			break
-		if(H.nutrition > NUTRITION_LEVEL_WELL_FED)
-			to_chat(H, span_notice("Теперь вы полностью заряжены."))
+		var/datum/power_exchange/remote = new
+		remote.storage = cell
+		remote.requester = src
+		var/success = cell.prepare_exchange(remote, cell_amount) && (sharing ? local.send_to(remote, check) : remote.send_to(local, check))
+		qdel(remote)
+		qdel(local)
+		if(!success || QDELETED(body) || QDELETED(device))
 			break
-	in_use = FALSE
-	H.visible_message(span_notice("[H] отсоединяется от [A]."), span_notice("Вы отсоединяетесь от [A]."))
+		if(!sharing && controller)
+			controller.charging = 1
+		do_sparks(1, FALSE, device)
+		if(sharing)
+			to_chat(body, span_notice("Вы передаёте часть заряда [device]."))
+		else if(take_remainder)
+			to_chat(body, span_notice("Вы забираете оставшийся заряд [device]."))
+			break
+		else if(connection.capabilities & POWER_CAP_STOP_CHARGING)
+			to_chat(body, span_notice("Теперь вы полностью заряжены."))
+			break
+	qdel(check)
+	if(!QDELETED(body) && !QDELETED(device))
+		body.visible_message(span_notice("[body] отсоединяет кабель от [device]."), span_notice("Вы отсоединяетесь от [device]."))
 
-/obj/item/apc_powercord/proc/apc_powershare_loop(obj/machinery/power/apc/A, mob/living/carbon/human/H)
-	H.visible_message(span_notice("[H] подключает разъём питания к [A]."), span_notice("Вы начинаете передавать энергию [A]."))
-	while(do_after(H, 10, target = A))
-		if(loc != H)
-			to_chat(H, span_warning("Чтобы заряжать, держите разъём питания снаружи!"))
-			break
-		if(!power_sharing_mod)
-			to_chat(H, span_warning("Вы отключили режим передачи энергии. Операция прервана."))
-			break
-		if(H.nutrition <= NUTRITION_LEVEL_STARVING)
-			to_chat(H, span_warning("Ваш заряд слишком мал для передачи!"))
-			break
-		if(!A.cell)
-			to_chat(H, span_warning("В APC отсутствует аккумуляторная батарея!"))
-			break
-		if(A.cell.charge >= A.cell.maxcharge - 50)
-			to_chat(H, span_warning("[A] полностью заряжен."))
-			break
+/obj/item/apc_powercord/proc/bodies_connected(mob/living/carbon/human/body, datum/power_connection/connection, datum/power_connection/recipient)
+	if(!connection_active(body, connection, TRUE) || !recipient.refresh() || !(recipient.capabilities & POWER_CAP_SOCKET))
+		return FALSE
+	var/mob/living/carbon/human/other = recipient.body
+	var/obj/item/mod/control/suit = other.is_wearing_mod()
+	return body.Adjacent(other) && QDELETED(suit?.get_cell()) && connection.storage != recipient.storage
 
-		H.adjust_nutrition(-50)
-		do_sparks(1, FALSE, A)
-		A.cell.give(300)
-		to_chat(H, span_notice("Вы передаёте часть заряда [A]."))
+/obj/item/apc_powercord/proc/exchange_with_body(mob/living/carbon/human/body, datum/power_connection/connection, mob/living/carbon/human/other)
+	var/obj/item/apc_powercord/other_cord = locate() in other.held_items
+	if(!other_cord)
+		to_chat(body, span_warning("Попросите [other] извлечь [other.ru_ego()] кабель питания!"))
+		return
+	var/datum/power_connection/recipient = new(other, other_cord)
+	var/datum/callback/check = CALLBACK(src, PROC_REF(bodies_connected), body, connection, recipient)
+	if(!check.Invoke() || (recipient.capabilities & POWER_CAP_FULL))
+		to_chat(body, span_warning("[other] не может принять заряд."))
+		qdel(check)
+		qdel(recipient)
+		return
+	playsound(src, 'sound/misc/menu/ui_select1.ogg', 30, 1, -1)
+	body.visible_message(span_notice("[body] соединяет свой кабель питания с кабелем [other]."), span_notice("Вы начинаете передавать энергию [other]."))
+	while(do_after(body, 1 SECONDS, target = other))
+		if(!check.Invoke())
+			break
+		if(connection.capabilities & POWER_CAP_LOW)
+			to_chat(body, span_warning("Ваш заряд слишком мал для передачи!"))
+			break
+		if(recipient.capabilities & POWER_CAP_FULL)
+			to_chat(body, span_warning("[other] полностью заряжен[other.ru_a()]!"))
+			break
+		var/datum/power_exchange/debit = connection.prepare(src, -CORD_BODY_TRANSFER)
+		var/datum/power_exchange/credit = recipient.prepare(other_cord, CORD_BODY_TRANSFER)
+		var/success = debit?.send_to(credit, check)
+		qdel(debit)
+		qdel(credit)
+		if(!success || QDELETED(other) || QDELETED(body))
+			break
+		do_sparks(1, FALSE, other)
+		to_chat(body, span_notice("Вы передаёте часть заряда [other]."))
+	qdel(check)
+	qdel(recipient)
+	if(!QDELETED(body) && !QDELETED(other))
+		body.visible_message(span_notice("[other] отсоединяет кабель питания [body] от себя."), span_notice("Вы отсоединяетесь от [other]."))
 
-	in_use = FALSE
-	H.visible_message(span_notice("[H] отсоединяется от [A]."), span_notice("Вы отсоединяетесь от [A]."))
-
-/obj/item/apc_powercord/proc/cell_powerdraw_loop(obj/item/stock_parts/cell/C, mob/living/carbon/human/H)
-	H.visible_message(span_notice("[H] подключает кабель питания к [C]."), span_notice("Вы начинаете забирать энергию из [C]."))
-	while(do_after(H, 10, target = C))
-		if(loc != H)
-			to_chat(H, span_warning("Чтобы зарядиться, держите разъём питания снаружи!"))
-			break
-		if(C.charge == 0)
-			to_chat(H, span_warning("У [C] больше не осталось заряда."))
-			break
-		var/siphoned_charge = min(C.charge, 2000)
-		C.use(siphoned_charge)
-		do_sparks(1, FALSE, C)
-		H.adjust_nutrition(siphoned_charge / 100)	//Less efficient on a pure power basis than APC recharge. Still a very viable way of gaining nutrition. (100 nutrition / base 10k cell)
-		if(H.nutrition > NUTRITION_LEVEL_WELL_FED)
-			to_chat(H, span_notice("Теперь вы полностью заряжены."))
-			break
-	in_use = FALSE
-	H.visible_message(span_notice("[H] отсоединяет [src] от [C]."), span_notice("Вы отсоединяетесь от [C]."))
-
-/obj/item/apc_powercord/proc/cell_powershare_loop(obj/item/stock_parts/cell/C, mob/living/carbon/human/H)
-	H.visible_message(span_notice("[H] подключает кабель питания к [C]."), span_notice("Вы начинаете заряжать [C]."))
-	while(do_after(H, 10, target = C))
-		if(loc != H)
-			to_chat(H, span_warning("Чтобы заряжать, держите разъём питания снаружи!"))
-			break
-		if(!power_sharing_mod)
-			to_chat(H, span_warning("Вы отключили режим передачи энергии. Операция прервана."))
-			break
-		if(H.nutrition <= NUTRITION_LEVEL_STARVING)
-			to_chat(H, span_warning("Ваш заряд слишком мал для передачи!"))
-			break
-		if(C.charge >= C.maxcharge - 50)
-			to_chat(H, span_warning("[C] полностью заряжен."))
-			break
-
-		H.adjust_nutrition(-50)
-		C.give(300)
-		do_sparks(1, FALSE, C)
-		to_chat(H, span_notice("Вы передаёте часть заряда [C]."))
-
-	in_use = FALSE
-	H.visible_message(span_notice("[H] отсоединяется от [C]."), span_notice("Вы отсоединяетесь от [C]."))
-
-/obj/item/apc_powercord/proc/synth_powershare_loop(mob/living/carbon/human/charged_synth, mob/living/carbon/human/H)
-	H.visible_message(span_notice("[H] соединяет [H.p_their()] кабель питания с кабелем [charged_synth]."), span_notice("Вы начинаете передавать энергию [charged_synth]."))
-	while(do_after(H, 10, target = charged_synth))
-		if(loc != H)
-			to_chat(H, span_warning("Чтобы заряжать, держите разъём питания снаружи!"))
-			break
-		if(!power_sharing_mod)
-			to_chat(H, span_warning("Вы отключили режим передачи энергии. Операция прервана."))
-			break
-		if(H.nutrition <= NUTRITION_LEVEL_STARVING)
-			to_chat(H, span_warning("Ваш заряд слишком мал для передачи!"))
-			break
-		if(charged_synth.nutrition >= NUTRITION_LEVEL_WELL_FED)
-			to_chat(H, span_warning("[charged_synth] полностью заряжен[charged_synth.ru_a()]!"))
-			break
-		var/obj/item/apc_powercord/c_cord = locate(/obj/item/apc_powercord) in charged_synth.held_items
-		if(!c_cord)
-			to_chat(H, span_warning("Попросите [charged_synth] не убирать [charged_synth.ru_ego()] кабель питания!"))
-			break
-
-		H.adjust_nutrition(-30)
-		charged_synth.adjust_nutrition(30)
-		do_sparks(1, FALSE, charged_synth)
-		to_chat(H, span_notice("Вы передаёте часть заряда [charged_synth]."))
-
-	in_use = FALSE
-	H.visible_message(span_notice("[charged_synth] отсоединяет кабель питания [H] от себя."), span_notice("Вы отсоединяетесь от [charged_synth]."))
-
-/obj/item/apc_powercord/proc/cyborg_powershare_loop(mob/living/silicon/robot/B, mob/living/carbon/human/H)
-	H.visible_message(span_notice("[H] вставляет разъём питания в зарядный порт [B]."), span_notice("Вы начинаете передавать энергию [B]."))
-	while(do_after(H, 10, target = B))
-		if(loc != H)
-			to_chat(H, span_warning("Чтобы заряжать, держите разъём питания снаружи!"))
-			break
-		if(!power_sharing_mod)
-			to_chat(H, span_warning("Вы отключили режим передачи энергии. Операция прервана."))
-			break
-		if(H.nutrition <= NUTRITION_LEVEL_STARVING)
-			to_chat(H, span_warning("Ваш заряд слишком мал для передачи!"))
-			break
-		if(!B.cell)
-			to_chat(H, span_warning("У [B] отсутствует аккумуляторная батарея!"))
-			break
-		if(B.cell.charge >= B.cell.maxcharge - 50)
-			to_chat(H, span_warning("[B] полностью заряжен."))
-			break
-
-		H.adjust_nutrition(-50)
-		B.cell.give(300)
-		do_sparks(1, FALSE, B)
-		to_chat(H, span_notice("Вы передаёте часть заряда [B]."))
-
-	in_use = FALSE
-	H.visible_message(span_notice("[H] отсоединяется от [B]."), span_notice("Вы отсоединяетесь от [B]."))
+#undef CORD_SHARE_COST
+#undef CORD_SHARE_CHARGE
+#undef CORD_APC_THRESHOLD
+#undef CORD_APC_DRAW
+#undef CORD_APC_GAIN
+#undef CORD_APC_REMAINDER_RATIO
+#undef CORD_CELL_DRAW
+#undef CORD_CELL_RATIO
+#undef CORD_BODY_TRANSFER

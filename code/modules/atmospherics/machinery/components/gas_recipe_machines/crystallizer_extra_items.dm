@@ -321,6 +321,12 @@
 	return TRUE
 
 /proc/crystal_shard_apply_instant(mob/living/target, reagent_type, amount)
+	if(iscarbon(target) && target.comp_lookup?[COMSIG_CARBON_REAGENT_DOSE])
+		var/mob/living/carbon/body = target
+		var/datum/species/form = body.dna?.species
+		SEND_SIGNAL(body, COMSIG_CARBON_REAGENT_DOSE, reagent_type, null)
+		if(QDELETED(body) || body.dna?.species != form)
+			return
 	var/ticks = clamp(round(amount / 2.5), 2, 8)
 	switch(reagent_type)
 		if(/datum/reagent/zauker)
@@ -349,10 +355,6 @@
 			target.adjustOxyLoss(-max(round(heal_amount * 0.5), 1))
 			target.adjustToxLoss(-max(round(heal_amount * 0.3), 1))
 		if(/datum/reagent/hypernoblium)
-			if(iscarbon(target))
-				var/mob/living/carbon/C = target
-				if(isplasmaman(C))
-					C.apply_status_effect(/datum/status_effect/hypernob_protection)
 			target.adjustStaminaLoss(-2 * ticks)
 		if(/datum/reagent/nitrium_low_metabolization)
 			target.add_movespeed_modifier(/datum/movespeed_modifier/reagent/nitrium, update = FALSE)

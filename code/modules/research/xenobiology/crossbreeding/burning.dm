@@ -259,15 +259,18 @@ Burning extracts:
 	colour = "black"
 
 /obj/item/slimecross/burning/black/do_effect(mob/user)
-	var/mob/living/L = user
-	if(!istype(L))
+	var/mob/living/body = user
+	if(!istype(body) || QDELETED(body.mind))
 		return
-	user.visible_message("<span class='danger'>[src] absorbs [user], transforming [user.ru_na()] into a slime!</span>")
-	var/obj/effect/proc_holder/spell/targeted/shapeshift/slimeform/S = new()
-	S.remove_on_restore = TRUE
-	user.mind.AddSpell(S)
-	S.cast(list(user),user)
-	..()
+	var/obj/effect/proc_holder/spell/targeted/shapeshift/slimeform/spell = new
+	spell.remove_on_restore = TRUE
+	body.mind.AddSpell(spell)
+	if(!spell.cast(list(body), body))
+		if(!QDELETED(spell))
+			spell.revoke()
+		return
+	body.visible_message(span_danger("[src] поглощает [body], превращая [body.ru_ego()] в слайма!"))
+	return ..()
 
 /obj/item/slimecross/burning/lightpink
 	colour = "light pink"
@@ -307,45 +310,71 @@ Burning extracts:
 	var/used = FALSE
 
 /datum/saved_bodypart
-	var/obj/item/bodypart/old_part
+	var/datum/weakref/original
 	var/bodypart_type
+	var/native_limb
 	var/brute_dam
 	var/burn_dam
 	var/stamina_dam
 
 /datum/saved_bodypart/New(obj/item/bodypart/part)
-	old_part = part
+	..()
+	original = WEAKREF(part)
+	native_limb = part.native_limb
 	bodypart_type = part.type
 	brute_dam = part.brute_dam
 	burn_dam = part.burn_dam
 	stamina_dam = part.stamina_dam
 
+/datum/saved_bodypart/Destroy()
+	original = null
+	return ..()
+
+/datum/saved_bodypart/proc/restore(mob/living/carbon/body, id)
+	var/obj/item/bodypart/part = original.resolve()
+	var/recreated = !part
+	if(recreated)
+		part = new bodypart_type()
+	if(QDELETED(part) || QDELETED(body))
+		return
+	if(body.limbs_by_id?[id] != part)
+		// Пересаженную или подобранную часть нельзя отобрать у нового владельца.
+		if(part.owner || (part.loc && !isturf(part.loc)))
+			return
+		var/previous_origin = part.native_limb
+		part.native_limb = native_limb
+		if(!part.replace_limb(body, TRUE, id))
+			if(!QDELETED(part) && !part.owner)
+				part.native_limb = previous_origin
+				if(recreated && !part.loc)
+					qdel(part)
+			return
+		original = WEAKREF(part)
+	if(QDELETED(body) || QDELETED(part) || part.owner != body || part.limb_slot_id != id)
+		return
+	part.heal_damage(INFINITY, INFINITY, INFINITY, null, FALSE)
+	if(!QDELETED(body) && !QDELETED(part) && part.owner == body && part.limb_slot_id == id)
+		part.receive_damage(brute_dam, burn_dam, stamina_dam)
+
 /mob/living/carbon/proc/apply_saved_bodyparts(list/datum/saved_bodypart/parts)
-	var/list/dont_chop = list()
-	for(var/zone in parts)
-		var/datum/saved_bodypart/saved_part = parts[zone]
-		var/obj/item/bodypart/already = get_bodypart(zone)
-		if(QDELETED(saved_part.old_part))
-			saved_part.old_part = new saved_part.bodypart_type
-		if(!already || already != saved_part.old_part)
-			saved_part.old_part.replace_limb(src, TRUE)
-		saved_part.old_part.heal_damage(INFINITY, INFINITY, INFINITY, null, FALSE)
-		saved_part.old_part.receive_damage(saved_part.brute_dam, saved_part.burn_dam, saved_part.stamina_dam)
-		dont_chop[zone] = TRUE
-	for(var/_part in bodyparts)
-		var/obj/item/bodypart/part = _part
-		if(dont_chop[part.body_zone])
+	for(var/id in parts)
+		if(QDELETED(src))
+			return
+		if(!limb_slots?[id] || (parts[id] && QDELETED(parts[id])))
 			continue
-		part.drop_limb(TRUE)
+		var/datum/saved_bodypart/saved_part = parts[id]
+		if(saved_part)
+			saved_part.restore(src, id)
+		else
+			var/obj/item/bodypart/extra = limbs_by_id?[id]
+			extra?.drop_limb(TRUE)
 
 /mob/living/carbon/proc/save_bodyparts()
-	var/list/datum/saved_bodypart/ret = list()
-	for(var/_part in bodyparts)
-		var/obj/item/bodypart/part = _part
-		var/datum/saved_bodypart/saved_part = new(part)
-
-		ret[part.body_zone] = saved_part
-	return ret
+	var/list/parts = list()
+	for(var/id in limb_slots)
+		var/obj/item/bodypart/part = limbs_by_id[id]
+		parts[id] = part ? new /datum/saved_bodypart(part) : null
+	return parts
 
 /obj/item/camera/rewind/afterattack(atom/target, mob/user, flag)
 	if(!on || !pictures_left || !isturf(target.loc))
@@ -508,13 +537,6 @@ Burning extracts:
 	shapeshift_type = /mob/living/simple_animal/slime/transformedslime
 	convert_damage = TRUE
 	convert_damage_type = CLONE
-	var/remove_on_restore = FALSE
-
-/obj/effect/proc_holder/spell/targeted/shapeshift/slimeform/Restore(mob/living/M)
-	if(remove_on_restore)
-		if(M.mind)
-			M.mind.RemoveSpell(src)
-	..()
 
 /mob/living/simple_animal/slime/transformedslime
 

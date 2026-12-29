@@ -96,17 +96,6 @@
 			return TRUE
 	return FALSE
 
-/// Строка анализатора здоровья о ладони или null
-/proc/blood_oath_palm_scan(mob/living/scanned)
-	if(!blood_oath_palm_organic(scanned))
-		return null
-	if(HAS_TRAIT(scanned, TRAIT_BLOOD_OATH_SCAR))
-		return "Рубец на ладони: след глубокого пореза."
-	var/datum/component/blood_oath_seam/seam = scanned.GetComponent(/datum/component/blood_oath_seam)
-	if(seam)
-		return "Рубец на ладони иссечён, на его месте свежий [seam.burned ? "ожог" : "шов"]."
-	return null
-
 /// Свежий след на ладони после разрыва клятвы; заживает сам
 /datum/component/blood_oath_seam
 	/// Обряд оставляет ожог, операция - шов
@@ -121,9 +110,19 @@
 
 /datum/component/blood_oath_seam/RegisterWithParent()
 	RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
+	RegisterSignal(parent, COMSIG_LIVING_MEDICAL_SCAN, PROC_REF(on_medical_scan))
 
 /datum/component/blood_oath_seam/UnregisterFromParent()
-	UnregisterSignal(parent, COMSIG_PARENT_EXAMINE)
+	UnregisterSignal(parent, list(COMSIG_PARENT_EXAMINE, COMSIG_LIVING_MEDICAL_SCAN))
+
+/datum/component/blood_oath_seam/proc/on_medical_scan(mob/living/patient, datum/medical_scan/scan)
+	SIGNAL_HANDLER
+	if((scan.mode & MEDICAL_SCAN_HEALTH) && !HAS_TRAIT(patient, TRAIT_BLOOD_OATH_SCAR))
+		scan.offer(src, PROC_REF(read_medical_scan))
+
+/datum/component/blood_oath_seam/proc/read_medical_scan(mob/living/patient, datum/medical_scan/scan)
+	if(blood_oath_palm_organic(patient))
+		scan.add_section("Особые признаки", span_info("Рубец на ладони иссечён, на его месте свежий [burned ? "ожог" : "шов"]."))
 
 /datum/component/blood_oath_seam/proc/heal()
 	qdel(src)

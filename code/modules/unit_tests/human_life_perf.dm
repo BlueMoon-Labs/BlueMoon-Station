@@ -189,7 +189,7 @@
 		if("liver")
 			subject.handle_liver(SSMOBS_DT, fire)
 		if("corruption")
-			subject.handle_corruption(SSMOBS_DT)
+			SEND_SIGNAL(subject, COMSIG_CARBON_POST_METABOLISM, SSMOBS_DT, fire)
 		if("diseases")
 			subject.handle_diseases()
 		if("wounds")

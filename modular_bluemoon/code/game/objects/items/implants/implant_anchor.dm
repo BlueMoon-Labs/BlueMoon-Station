@@ -99,7 +99,7 @@ GLOBAL_LIST_INIT(anchor_implant_allowed_z_levels, list())
 		return
 	to_chat(imp_in, span_userdanger("Острая боль в черепе — имплант Якорь врос в мозговую ткань и не отпускает..."))
 
-/obj/item/implant/anchor/implant(mob/living/target, mob/user, silent, force)
+/obj/item/implant/anchor/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE, preserve = FALSE)
 	. = ..()
 	if(!.)
 		return FALSE
@@ -113,6 +113,8 @@ GLOBAL_LIST_INIT(anchor_implant_allowed_z_levels, list())
 	return TRUE
 
 /obj/item/implant/anchor/removed(mob/living/source, silent = FALSE, special = 0)
+	if(!source || imp_in != source)
+		return FALSE
 	if(special != ANCHOR_IMPLANT_TEMP_REMOVE && !QDELING(src))
 		if(isliving(source) && usr)
 			to_chat(usr, span_warning("[src] врос в мозг [source] — извлечь его невозможно."))

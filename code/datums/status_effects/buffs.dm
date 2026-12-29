@@ -638,16 +638,18 @@
 	//Organ and disease cure moved from panacea.dm to buff proc
 	var/list/bad_organs = list(
 		owner.getorgan(/obj/item/organ/body_egg),
-		owner.getorgan(/obj/item/organ/zombie_infection))
-	for(var/o in bad_organs)
-		var/obj/item/organ/O = o
-		if(!istype(O))
+		owner.getorgan(/obj/item/organ/infection/romerol))
+	for(var/obj/item/organ/organ in bad_organs)
+		if(QDELETED(owner) || QDELETED(organ) || organ.owner != owner)
 			continue
-		O.Remove()
-		if(iscarbon(owner))
-			var/mob/living/carbon/C = owner
-			C.vomit(0)
-		O.forceMove(get_turf(owner))
+		var/mob/living/carbon/body = organ.owner
+		var/turf/floor = get_turf(body)
+		if(organ.Remove() != body || QDELETED(organ) || organ.owner || organ.loc)
+			continue
+		if(!QDELETED(body))
+			body.vomit(0)
+		if(!QDELETED(organ) && !organ.owner && !organ.loc && floor)
+			organ.forceMove(floor)
 	if(isliving(owner))
 		var/mob/living/L = owner
 		for(var/thing in L.diseases)

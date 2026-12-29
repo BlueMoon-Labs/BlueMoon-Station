@@ -7,7 +7,7 @@
 	set_module = /obj/item/robot_module/roleplay
 	has_pda = FALSE
 
-/mob/living/silicon/robot/modules/roleplay/Initialize(mapload)
+/mob/living/silicon/robot/modules/roleplay/Initialize(mapload, obj/item/robot_suit/frame)
 	. = ..()
 	cell = new /obj/item/stock_parts/cell/infinite(src, 30000)
 	laws = new /datum/ai_laws/roleplay()

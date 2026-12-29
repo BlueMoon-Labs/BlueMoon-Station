@@ -39,7 +39,7 @@
 	activated = FALSE
 	var/obj/item/gps/internal/mining/real_gps
 
-/obj/item/implant/gps/implant(mob/living/target, mob/user, silent = FALSE)
+/obj/item/implant/gps/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE, preserve = FALSE)
 	. = ..()
 	if(!.)
 		return

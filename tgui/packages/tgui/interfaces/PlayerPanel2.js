@@ -193,7 +193,7 @@ const PhysicalActions = (props) => {
   const { act, data } = useBackend();
   const { glob_limbs, godmode, mob_type, initial_scale, active_martial_art,
     martial_arts_list, active_quirks, quirks_list, has_loadout,
-    current_organs, organ_slots, current_implants, implants_list,
+    current_organs, organ_slots, anatomy_device_options, current_implants, implants_list,
     mob_weight, weight_options, can_toggle_dextrous, is_dextrous } = data;
   const [mobScale, setMobScale] = useLocalState('mobScale', initial_scale);
   const limbs = Object.keys(glob_limbs);
@@ -226,13 +226,19 @@ const PhysicalActions = (props) => {
   const currentOrganMap = {};
   (current_organs || []).forEach(o => { currentOrganMap[o.slot] = o; });
 
-  // All slot names from organ_slots
-  const slotNames = organ_slots ? Object.keys(organ_slots) : [];
+  // Физические разъёмы могут отсутствовать в справочнике обычных органов.
+  const slotNames = [...new Set([
+    ...Object.keys(organ_slots || {}),
+    ...Object.keys(anatomy_device_options || {}),
+    ...(current_organs || []).map(organ => organ.slot),
+  ])];
 
   // Filter organ slots by search
   const filteredSlots = slotNames.filter(slot =>
     slot.toLowerCase().includes(organSearch.toLowerCase())
-    || (organ_slots[slot] || []).some(o =>
+    || (currentOrganMap[slot]?.name || '').toLowerCase().includes(organSearch.toLowerCase())
+    || (currentOrganMap[slot]?.location || '').toLowerCase().includes(organSearch.toLowerCase())
+    || (organ_slots?.[slot] || []).some(o =>
       o.name.toLowerCase().includes(organSearch.toLowerCase())
     )
   );
@@ -448,7 +454,7 @@ const PhysicalActions = (props) => {
           <Box style={{ maxHeight: '300px', overflowY: 'auto' }}>
             {filteredSlots.map((slot) => {
               const cur = currentOrganMap[slot];
-              const available = organ_slots[slot] || [];
+              const available = anatomy_device_options?.[slot] || organ_slots?.[slot] || [];
               return (
                 <OrganSlotRow
                   key={slot}
@@ -606,12 +612,13 @@ const OrganSlotRow = (props) => {
         </Flex.Item>
         <Flex.Item grow={1}>
           {current ? (
-            <Box inline color="green" bold>
+            <Box color="green" bold>
               {current.name}
+              <Box color="label" bold={false}>{current.location}</Box>
             </Box>
           ) : (
             <Box inline color="grey" italic>
-              — Empty —
+              Пусто
             </Box>
           )}
         </Flex.Item>
@@ -622,7 +629,7 @@ const OrganSlotRow = (props) => {
               color="red"
               tooltip={"Убрать " + current.name}
               disabled={!mob_type.includes("/mob/living/carbon")}
-              onClick={() => act("remove_organ", { organ_slot: slot })}
+              onClick={() => act("remove_organ", { organ_slot: slot, organ_ref: current.ref })}
             />
           )}
         </Flex.Item>
@@ -644,8 +651,9 @@ const OrganSlotRow = (props) => {
                     icon={current && current.type_path === organ.path ? "check" : "plus"}
                     color={current && current.type_path === organ.path ? "green" : null}
                     content={organ.name}
-                    disabled={!mob_type.includes("/mob/living/carbon")}
-                    onClick={() => act("set_organ", { organ_path: organ.path })}
+                    disabled={!mob_type.includes("/mob/living/carbon") || (!!organ.device && !!current)}
+                    tooltip={organ.device && current ? 'Сначала извлеките установленную деталь' : undefined}
+                    onClick={() => act("set_organ", { organ_path: organ.path, organ_slot: slot })}
                   />
                 </Flex.Item>
               ))}

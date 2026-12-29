@@ -24,8 +24,7 @@
 /mob/living/brain/proc/create_dna()
 	stored_dna = new /datum/dna/stored(src)
 	if(!stored_dna.species)
-		var/rando_race = pick(GLOB.roundstart_races)
-		stored_dna.species = new rando_race()
+		stored_dna.species = new_roundstart_species()
 		if(stored_dna.species.exotic_bloodtype)
 			stored_dna.blood_type = stored_dna.species.exotic_bloodtype
 

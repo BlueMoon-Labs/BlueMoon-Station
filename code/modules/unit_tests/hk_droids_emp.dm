@@ -17,13 +17,15 @@
 	TEST_ASSERT_EQUAL(round(droid.AmountParalyzed(), 1), HK_TEST_SHORT_STUN, "second EMP inside the immunity window does not extend the stun")
 
 	droid.SetParalyzed(0)
-	droid.rollback_emp_protection()
+	var/datum/component/synthetic_physiology/systems = droid.GetComponent(/datum/component/synthetic_physiology)
+	TEST_ASSERT_NOTNULL(systems, "Шасси не подключило защиту от ЭМИ.")
+	systems.end_shield()
 	var/corruption = droid.getToxLoss()
 	droid.emp_act(HK_TEST_HEAVY_EMP)
 	TEST_ASSERT(droid.getToxLoss() > corruption, "after the generic immunity EMP still corrupts HK systems")
 	TEST_ASSERT(!droid.IsParalyzed(), "EMP inside HK_EMP_STUN_COOLDOWN does not paralyze again")
 
-	droid.rollback_emp_protection()
+	systems.end_shield()
 	COOLDOWN_RESET(chassis, emp_stun_cooldown)
 	droid.emp_act(HK_TEST_HEAVY_EMP)
 	TEST_ASSERT_EQUAL(round(droid.AmountParalyzed(), 1), HK_EMP_HEAVY_STUN, "EMP after HK_EMP_STUN_COOLDOWN paralyzes again")
@@ -49,15 +51,15 @@
 	droid.set_species(/datum/species/ipc/hk/hk51)
 	var/datum/species/ipc/hk/chassis = droid.dna.species
 	var/obj/effect/dummy/lighting_obj/moblight/hk_eyes/glow = locate() in droid
-	TEST_ASSERT(chassis.eyes_drawn && glow.light_on, "a working HK shows its eyes")
+	TEST_ASSERT(chassis.eyes_lit(droid) && glow.light_on, "a working HK shows its eyes")
 	droid.emp_act(HK_TEST_HEAVY_EMP)
-	TEST_ASSERT(!chassis.eyes_drawn, "EMP turns the eyes off")
+	TEST_ASSERT(!chassis.eyes_lit(droid) && !glow.light_on, "EMP turns the eyes off")
 	TEST_ASSERT(!glow.light_on, "EMP turns the eye light off")
 	chassis.spec_life(droid)
-	TEST_ASSERT(!chassis.eyes_drawn, "the eyes stay dark while the chassis is down")
+	TEST_ASSERT(!chassis.eyes_lit(droid) && !glow.light_on, "the eyes stay dark while the chassis is down")
 	droid.SetParalyzed(0)
 	chassis.spec_life(droid)
-	TEST_ASSERT(chassis.eyes_drawn && glow.light_on, "the eyes light up once the chassis is back")
+	TEST_ASSERT(chassis.eyes_lit(droid) && glow.light_on, "the eyes light up once the chassis is back")
 	chassis.end_emp_blackout(WEAKREF(droid))
 	TEST_ASSERT(!chassis.emp_blackout, "the blackout ends with the stun timer")
 

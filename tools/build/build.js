@@ -14,7 +14,7 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { execFileSync, spawn } from 'child_process';
-import { DreamDaemon, DreamMaker, getDmPath, getDreamDaemonPath } from './lib/byond.js';
+import { DreamDaemon, DreamMaker, dreamDaemonArguments, getDmPath, getDreamDaemonPath } from './lib/byond.js';
 import { yarn } from './lib/yarn.js';
 import { NanomapsTarget, isLowMemoryBuild } from './lib/nanomaps.js';
 import { RustGDllTarget } from './lib/rustg.js';
@@ -453,8 +453,9 @@ const testListParam = (get) => get(TestListParameter)
  * or outlives the timeout. */
 const runTestWorld = (ddPath, dmbFile, params, outputFile, timeoutMs) => new Promise((resolve) => {
   const sink = fs.createWriteStream(outputFile);
-  const child = spawn(ddPath, [dmbFile, '-close', '-trusted', '-verbose', '-params', params], {
+  const child = spawn(ddPath, dreamDaemonArguments(dmbFile, '-close', '-invisible', '-trusted', '-verbose', '-ip', '127.0.0.1', '-params', params), {
     stdio: ['ignore', 'pipe', 'pipe'],
+    windowsHide: true,
   });
   let tail = '';
   let hangTimer;
@@ -528,7 +529,7 @@ const startWorlds = async (get, artifactBase, logDirectory, worlds) => {
       name: world.name,
       exit: outcomes[index].code,
       timed_out: outcomes[index].timedOut,
-      clean: isWorldClean(world),
+      clean: outcomes[index].code === 0 && !outcomes[index].timedOut && isWorldClean(world),
       init_seconds: init ? Number(init[1]) : null,
     }, null, 1));
   });
@@ -546,9 +547,10 @@ const failedTests = (world) => {
 /** Runs the failed tests of each unclean world once more in a fresh world. A world whose
  * failed tests all pass there, with no runtimes, counts as clean: its failures were flaky.
  * A world with many failures or one that did not finish is not retried. */
-const retryFailedTests = async (get, artifactBase, logDirectory, worlds) => {
+const retryFailedTests = async (get, artifactBase, logDirectory, worlds, outcomes) => {
   const retries = worlds
-    .filter((world) => !isWorldClean(world))
+    // Нативную аварию или таймаут нельзя скрывать повтором отдельных тестов.
+    .filter((world, index) => outcomes[index].code === 0 && !outcomes[index].timedOut && !isWorldClean(world))
     .map((world) => ({ world, failed: failedTests(world) }))
     .filter(({ failed }) => failed && failed.length > 0 && failed.length <= MAX_RETRIED_TESTS)
     .map(({ world, failed }) => {
@@ -573,11 +575,12 @@ const retryFailedTests = async (get, artifactBase, logDirectory, worlds) => {
   }
   Juke.logger.info(`Retrying the failed tests of ${retries.map(({ world }) => world.name).join(', ')}`);
   const retryWorlds = retries.map(({ retry }) => retry);
-  await startWorlds(get, artifactBase, logDirectory, retryWorlds);
+  const retryOutcomes = await startWorlds(get, artifactBase, logDirectory, retryWorlds);
   const flaky = [];
-  for (const { world, failed, retry } of retries) {
+  for (const [index, { world, failed, retry }] of retries.entries()) {
     const results = readJson(`data/logs/${retry.directory}/unit_tests.json`) || {};
-    if (isWorldClean(retry) && failed.every((name) => results[name]?.status === UNIT_TEST_PASSED)) {
+    if (retryOutcomes[index].code === 0 && !retryOutcomes[index].timedOut
+      && isWorldClean(retry) && failed.every((name) => results[name]?.status === UNIT_TEST_PASSED)) {
       world.recovered = true;
       flaky.push(...failed.map((test) => ({ world: world.name, test })));
     }
@@ -597,7 +600,7 @@ const runWorlds = async (get, artifactBase, logDirectory, worlds) => {
     fs.writeFileSync(`data/logs/${logDirectory}/${name}`, merged);
   }
   const { retryWorlds, flaky } = get(RetryFailedParameter)
-    ? await retryFailedTests(get, artifactBase, logDirectory, worlds)
+    ? await retryFailedTests(get, artifactBase, logDirectory, worlds, outcomes)
     : { retryWorlds: [], flaky: [] };
   fs.writeFileSync(`data/logs/${logDirectory}/flaky.json`, JSON.stringify(flaky, null, 1));
   // In CI the raw output carries the ::group:: and ::error:: workflow commands of every test.
@@ -612,13 +615,13 @@ const runWorlds = async (get, artifactBase, logDirectory, worlds) => {
   }
   let clean = true;
   worlds.forEach((world, index) => {
-    const worldClean = isWorldClean(world);
+    const { code, timedOut } = outcomes[index];
+    const worldClean = code === 0 && !timedOut && isWorldClean(world);
     clean &&= worldClean || world.recovered === true;
     const testsFile = `data/logs/${world.directory}/tests.log`;
     const testsLog = fs.existsSync(testsFile) ? fs.readFileSync(testsFile, 'utf-8') : '';
     const passed = (testsLog.match(/\] PASS: /g) || []).length;
     const failed = (testsLog.match(/\] FAIL: /g) || []).length;
-    const { code, timedOut } = outcomes[index];
     const verdict = worldClean ? 'clean' : world.recovered ? 'flaky, passed on retry' : 'NOT clean';
     Juke.logger.info(`${world.name}: exit ${code}${timedOut ? ' (killed by timeout)' : ''}, ${passed} passed, ${failed} failed, ${verdict}`);
     for (const block of testsLog.split(/\n(?=\[)/)) {
@@ -676,7 +679,7 @@ export const DmTestRunTarget = new Juke.Target({
     }
     await DreamDaemon(
       `${artifactBase}.dmb`,
-      '-close', '-trusted', '-verbose',
+      '-close', '-invisible', '-trusted', '-verbose', '-ip', '127.0.0.1',
       '-params', runWorldParams(logDirectory, [testListParam(get)])
     );
     recordUnitTestDurations([logDirectory]);

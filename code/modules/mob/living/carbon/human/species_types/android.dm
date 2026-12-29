@@ -11,21 +11,22 @@
 	mutanttongue = /obj/item/organ/tongue/robot
 	species_language_holder = /datum/language_holder/synthetic
 	limbs_id = SPECIES_SYNTH
+	SPECIES_POSIBRAIN
+	organ_zones = list(ORGAN_SLOT_BRAIN = BODY_ZONE_HEAD)
+	organ_sockets = list(ORGAN_SLOT_POWER_CELL = /datum/component/organ_socket/cell)
 	species_category = SPECIES_CATEGORY_ROBOT
 	wings_icons = SPECIES_WINGS_ROBOT
 
 /datum/species/android/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load)
-	var/datum/component/neural_interface/interface = C.LoadComponent(/datum/component/neural_interface)
-	interface?.AddSource("SPECIES")
+	attach_synth_interface(C)
 	. = ..()
-	give_synth_system(C)
+	if(is_active_on(C))
+		give_synth_system(C)
 
 /datum/species/android/on_species_loss(mob/living/carbon/human/C, datum/species/new_species, pref_load)
 	clear_synth_system(C)
-	var/datum/component/neural_interface/interface = C.LoadComponent(/datum/component/neural_interface)
-	interface?.RemoveSource("SPECIES")
+	detach_synth_interface(C)
 	. = ..()
 
 /datum/species/android/spec_updatehealth(mob/living/carbon/human/H)
-	if(H.getCloneLoss() > 0)
-		H.setCloneLoss(0, TRUE)
+	clear_synth_clone_damage(H)

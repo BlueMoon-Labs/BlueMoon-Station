@@ -37,7 +37,6 @@
 	. = ..()
 	// Обычный спрайт ноги и её маски не должны появляться поверх таврического тела.
 	dmg_overlay_type = ""
-	use_digitigrade = NOT_DIGITIGRADE
 	var/mob/living/carbon/appearance_source = source || owner
 	if(appearance_source?.dna)
 		var/datum/sprite_accessory/taur/taur = GLOB.taur_list[appearance_source.dna.features["taur"]]
@@ -188,36 +187,65 @@
 /mob/living/carbon/human/proc/can_receive_naga_tail()
 	return (HAS_TRAIT(src, TRAIT_NAGA_ANATOMY) || !!dna?.species?.mutant_bodyparts["taur"]) && !get_bodypart(BODY_ZONE_L_LEG) && !get_bodypart(BODY_ZONE_R_LEG)
 
-/obj/item/bodypart/l_leg/naga_tail/attach_limb(mob/living/carbon/C, special)
-	if(!ishuman(C))
+// Хвост остаётся единственной опорой схемы даже после ампутации. Защиту ступней даёт сам предмет.
+/datum/limb_slot/naga_tail
+	aliases = list(BODY_ZONE_R_LEG)
+	scan_name = "Опорный хвост"
+	missing_text = "оторван"
+
+/datum/limb_slot/naga_tail/New()
+	..(/obj/item/bodypart/l_leg/naga_tail, support = 2, allowed_type = /obj/item/bodypart/l_leg/naga_tail)
+
+/datum/limb_slot/naga_tail/on_layout_gain(mob/living/carbon/body)
+	var/mob/living/carbon/human/human = body
+	ADD_TRAIT(human, TRAIT_NAGA_ANATOMY, INNATE_NAGA_TAIL)
+	human.remove_status_effect(/datum/status_effect/bola_snared)
+	if(human.shoes)
+		human.dropItemToGround(human.shoes, TRUE)
+	if(human.w_socks)
+		human.dropItemToGround(human.w_socks, TRUE)
+	if(human.legcuffed)
+		human.dropItemToGround(human.legcuffed, TRUE)
+	human.invalidate_naga_hud()
+	human.hud_used?.update_locked_slots()
+
+/datum/limb_slot/naga_tail/on_layout_loss(mob/living/carbon/body)
+	var/mob/living/carbon/human/human = body
+	REMOVE_TRAIT(human, TRAIT_NAGA_ANATOMY, INNATE_NAGA_TAIL)
+	human.invalidate_naga_hud()
+	human.hud_used?.update_locked_slots()
+
+// При перестройке проверяем будущую схему. Прежняя опора ещё установлена до согласования всех частей.
+/obj/item/bodypart/l_leg/naga_tail/fits_anatomy(mob/living/carbon/body, slot_id, list/proposed)
+	var/mob/living/carbon/human/human = body
+	if(slot_id != BODY_ZONE_L_LEG || !istype(human))
 		return FALSE
+	if(proposed)
+		return istype(proposed[slot_id], /datum/limb_slot/naga_tail)
+	return human.can_receive_naga_tail()
+
+/obj/item/bodypart/l_leg/naga_tail/on_limb_attached(mob/living/carbon/C, special)
 	var/mob/living/carbon/human/human = C
-	if(!human.can_receive_naga_tail())
-		return FALSE
-	var/converting_anatomy = !HAS_TRAIT(C, TRAIT_NAGA_ANATOMY)
-	if(converting_anatomy)
+	var/list/previous_features
+	if(!HAS_TRAIT(C, TRAIT_NAGA_ANATOMY))
+		// Донорский хвост уже установлен. Оставляем его в том же месте при смене схемы.
+		previous_features = C.dna.features
+		C.dna.features = previous_features.Copy()
 		var/list/selected = C.dna.features["innate_features"]
 		// После копирования ДНК вложенный список может быть общим для нескольких тел.
 		selected = islist(selected) ? selected.Copy() : list()
 		selected |= INNATE_NAGA_TAIL
 		C.dna.features["innate_features"] = selected
-		ADD_TRAIT(C, TRAIT_NAGA_ANATOMY, INNATE_NAGA_TAIL)
 	adopt_owner_appearance(human)
-	. = ..()
+	if(previous_features && !human.sync_innate_features())
+		if(!QDELETED(human) && human.dna)
+			human.dna.features = previous_features
+		if(!QDELETED(src) && owner == human)
+			drop_limb(TRUE)
+		return FALSE
 	ADD_TRAIT(C, TRAIT_HARD_SOLES, INNATE_NAGA_TAIL)
 	for(var/datum/wound/blunt/fracture as anything in wounds)
 		fracture.update_inefficiencies()
-	if(converting_anatomy)
-		// Пришивается принесённая конечность; синхронизация не должна создавать новый хвост.
-		human.sync_innate_features()
-		human.remove_status_effect(/datum/status_effect/bola_snared)
-		if(human.shoes)
-			human.dropItemToGround(human.shoes, TRUE)
-		if(human.w_socks)
-			human.dropItemToGround(human.w_socks, TRUE)
-		if(human.legcuffed)
-			human.dropItemToGround(human.legcuffed, TRUE)
-		human.hud_used?.update_locked_slots()
 	human.update_inv_wear_suit()
 	human.update_inv_belt()
 	human.invalidate_naga_hud()
@@ -228,7 +256,7 @@
 	if(human?.legcuffed)
 		human.dropItemToGround(human.legcuffed, TRUE)
 	. = ..()
-	if(istype(human) && !QDELETED(human))
+	if(istype(human) && !QDELETED(human) && owner != human)
 		REMOVE_TRAIT(human, TRAIT_HARD_SOLES, INNATE_NAGA_TAIL)
 		human.invalidate_naga_hud()
 		human.update_body()
@@ -284,63 +312,10 @@
 			dna.features["taur"] = /datum/sprite_accessory/taur/none::name
 		selected -= INNATE_NAGA_TAIL
 	dna.features["innate_features"] = selected
-	sync_naga_anatomy()
 	sync_innate_features()
 
-// Вызывается при смене ДНК, применении настроек и реджуве, а не в Life или обработчике движения.
-/mob/living/carbon/human/proc/sync_naga_anatomy()
-	if(!dna?.species)
-		return
-	var/list/selected = dna.features["innate_features"]
-	var/datum/sprite_accessory/taur/taur = GLOB.taur_list[dna.features["taur"]]
-	var/wanted = islist(selected) && (INNATE_NAGA_TAIL in selected) && istype(taur, /datum/sprite_accessory/taur/naga) && !!dna.species.mutant_bodyparts["taur"]
-	if(wanted == HAS_TRAIT(src, TRAIT_NAGA_ANATOMY))
-		return
-	if(wanted)
-		// Получаем обе исходные ноги до включения перенаправления зон.
-		var/obj/item/bodypart/left = get_bodypart(BODY_ZONE_L_LEG)
-		var/obj/item/bodypart/right = get_bodypart(BODY_ZONE_R_LEG)
-		var/obj/item/bodypart/l_leg/naga_tail/tail = new
-		tail.update_limb(FALSE, src)
-		if(ROBOTIC_LIMBS in dna.species.species_traits)
-			tail.change_bodypart_status(BODYPART_ROBOTIC)
-		// Освобождаем зону для новой опоры до пересчётов движения в drop_limb().
-		// Старые ноги пока сохраняют владельца для штатной очистки ран и подписок.
-		bodyparts -= left
-		ADD_TRAIT(src, TRAIT_NAGA_ANATOMY, INNATE_NAGA_TAIL)
-		tail.attach_limb(src)
-		left?.drop_limb(TRUE)
-		right?.drop_limb(TRUE)
-		qdel(left)
-		qdel(right)
-		remove_status_effect(/datum/status_effect/bola_snared)
-		if(shoes)
-			dropItemToGround(shoes, TRUE)
-		if(w_socks)
-			dropItemToGround(w_socks, TRUE)
-		if(legcuffed)
-			dropItemToGround(legcuffed, TRUE)
-	else
-		var/obj/item/bodypart/l_leg/naga_tail/tail = locate() in bodyparts
-		bodyparts -= tail
-		REMOVE_TRAIT(src, TRAIT_NAGA_ANATOMY, INNATE_NAGA_TAIL)
-		regenerate_limb(BODY_ZONE_L_LEG)
-		regenerate_limb(BODY_ZONE_R_LEG)
-		tail?.drop_limb(TRUE)
-		qdel(tail)
-	update_body()
-	update_mobility()
-	invalidate_naga_hud()
-	hud_used?.update_locked_slots()
-
 /mob/living/carbon/human/newBodyPart(zone, robotic, fixed_icon)
-	if(HAS_TRAIT(src, TRAIT_NAGA_ANATOMY) && (zone == BODY_ZONE_L_LEG || zone == BODY_ZONE_R_LEG))
-		var/obj/item/bodypart/l_leg/naga_tail/tail = new
-		tail.update_limb(fixed_icon, src)
-		if(robotic)
-			tail.change_bodypart_status(BODYPART_ROBOTIC)
-		return tail
-	return ..()
+	return ..(limb_aliases?[zone] || zone, robotic, fixed_icon)
 
 #undef NAGA_TAIL_BUFF_MULT
 #undef NAGA_TAIL_INJURY_CHANCE

@@ -45,7 +45,7 @@ GLOBAL_LIST_EMPTY(dead_players_during_shift)
 		GLOB.deaths_during_shift++
 
 	if(!QDELETED(dna)) //The gibbed param is bit redundant here since dna won't exist at this point if they got deleted.
-		dna.species.spec_death(gibbed, src)
+		SEND_SIGNAL(src, COMSIG_CARBON_POST_DEATH, gibbed)
 
 	if(!training_origin && SSticker.HasRoundStarted())
 		SSblackbox.ReportDeath(src)

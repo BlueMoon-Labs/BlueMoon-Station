@@ -60,11 +60,7 @@
 		return
 	// BLUEMOON ADD END
 
-	var/obj/item/organ/zombie_infection/infection
-	infection = target.getorganslot(ORGAN_SLOT_ZOMBIE)
-	if(!infection)
-		infection = new()
-		infection.Insert(target)
+	return !!implant_infection(target)
 
 /obj/item/zombie_hand/suicide_act(mob/user)
 	user.visible_message("<span class='suicide'>[user] is ripping [user.ru_ego()] brains out! It looks like [user.p_theyre()] trying to commit suicide!</span>")

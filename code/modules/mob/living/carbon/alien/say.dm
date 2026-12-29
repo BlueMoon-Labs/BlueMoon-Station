@@ -21,6 +21,5 @@
 	..(message, shown_name)
 
 /mob/living/carbon/hivecheck()
-	var/obj/item/organ/alien/hivenode/N = getorgan(/obj/item/organ/alien/hivenode)
-	if(N && !N.recent_queen_death) //Mob has alien hive node and is not under the dead queen special effect.
-		return N
+	var/capabilities = SEND_SIGNAL(src, COMSIG_LIVING_XENO_CAPABILITIES)
+	return (capabilities & XENO_HIVE_NODE) && !(capabilities & XENO_HIVE_DISCONNECTED)

@@ -53,7 +53,7 @@
 	positions = null
 	return ..()
 
-/obj/item/implant/warp/implant(mob/living/target, mob/user, silent, force)
+/obj/item/implant/warp/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE, preserve = FALSE)
 	. = ..()
 	if(.)
 		update_position()

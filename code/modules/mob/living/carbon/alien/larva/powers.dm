@@ -28,45 +28,29 @@
 	action_icon_state = "alien_evolve_larva"
 
 /obj/effect/proc_holder/alien/larva_evolve/fire(mob/living/carbon/alien/user)
-	if(!islarva(user))
-		return
-	var/mob/living/carbon/alien/larva/L = user
-
-	if(L.handcuffed || L.legcuffed) // Cuffing larvas ? Eh ?
-		to_chat(user, "<span class='danger'>You cannot evolve when you are cuffed.</span>")
-		return
-
-	if(L.amount_grown >= L.max_grown)	//TODO ~Carn
-		var/mob/living/carbon/alien/humanoid/new_xeno
-		if(IS_XENO_MAID_ROUND)
-			to_chat(L, "<span class='name'>You are growing into a beautiful alien! It is time to become a Xeno Maid.</span>")
-			to_chat(L, "<span class='info'>On Extended and Dynamic Light, xenomorphs take the form of maids. Maids can maintain the hive and evolve into a Maid Queen if none exists.</span>")
-			var/alien_caste = tgui_alert(L, "Пожалуйста, выберите, к какой касте ксеноморфов вы будете принадлежать.", null, list("Maid-Drone"))
-			if(user.incapacitated()) //something happened to us while we were choosing.
-				return
-			if(alien_caste == "Maid-Drone")
-				new_xeno = new /mob/living/carbon/alien/humanoid/drone/maid(L.loc)
-		else
-			to_chat(L, "<span class='name'>You are growing into a beautiful alien! It is time to choose a caste.</span>")
-			to_chat(L, "<span class='info'>There are three to choose from:</span>")
-			to_chat(L, "<span class='name'>Hunters</span> <span class='info'>are the most agile caste, tasked with hunting for hosts. They are faster than a human and can even pounce, but are not much tougher than a drone.</span>")
-			to_chat(L, "<span class='name'>Sentinels</span> <span class='info'>are tasked with protecting the hive. With their ranged spit, invisibility, and high health, they make formidable guardians and acceptable secondhand hunters.</span>")
-			to_chat(L, "<span class='name'>Drones</span> <span class='info'>are the weakest and slowest of the castes, but can grow into a praetorian and then queen if no queen exists, and are vital to maintaining a hive with their resin secretion abilities.</span>")
-			var/alien_caste = tgui_alert(L, "Пожалуйста, выберите, к какой касте ксеноморфов вы будете принадлежать.", null, list("Hunter", "Sentinel", "Drone"))
-			if(user.incapacitated()) //something happened to us while we were choosing.
-				return
-			switch(alien_caste)
-				if("Hunter")
-					new_xeno = new /mob/living/carbon/alien/humanoid/hunter(L.loc)
-				if("Sentinel")
-					new_xeno = new /mob/living/carbon/alien/humanoid/sentinel(L.loc)
-				if("Drone")
-					new_xeno = new /mob/living/carbon/alien/humanoid/drone(L.loc)
-
-		if(!new_xeno)
-			return FALSE
-		L.alien_evolve(new_xeno)
+	var/mob/living/carbon/alien/larva/larva = user
+	if(!istype(larva) || !granted_to(larva))
 		return FALSE
+	if(larva.handcuffed || larva.legcuffed)
+		to_chat(larva, span_danger("Вы не можете эволюционировать в оковах."))
+		return FALSE
+	if(larva.amount_grown < larva.max_grown)
+		to_chat(larva, span_danger("Вы ещё не выросли."))
+		return FALSE
+	var/datum/mind/person = larva.mind
+	var/previous_key = larva.key
+	var/list/choices
+	if(IS_XENO_MAID_ROUND)
+		to_chat(larva, span_info("В этом раунде вам доступна каста горничной. Она обустраивает улей и может стать королевой, если в улье её нет."))
+		choices = list("Горничная" = /mob/living/carbon/alien/humanoid/drone/maid)
 	else
-		to_chat(user, "<span class='danger'>You are not fully grown.</span>")
+		to_chat(larva, span_info("Охотник быстр и прыгает на добычу. Часовой защищает улей, маскируется и стреляет нейротоксином. Дрон строит из смолы и может стать преторианцем, а затем королевой."))
+		choices = list("Охотник" = /mob/living/carbon/alien/humanoid/hunter, "Часовой" = /mob/living/carbon/alien/humanoid/sentinel, "Дрон" = /mob/living/carbon/alien/humanoid/drone)
+	var/selection = tgui_alert(larva, "Выберите свою касту.", "Эволюция", choices)
+	if(!selection || !choices[selection] || !can_mature(larva, person, previous_key))
 		return FALSE
+	return !!larva.alien_evolve(choices[selection], CALLBACK(src, PROC_REF(can_mature), larva, person, previous_key))
+
+/obj/effect/proc_holder/alien/larva_evolve/proc/can_mature(mob/living/carbon/alien/larva/larva, datum/mind/person, previous_key)
+	return granted_to(larva) && larva.mind == person && larva.key == previous_key && !larva.handcuffed && !larva.legcuffed \
+		&& larva.amount_grown >= larva.max_grown && !larva.incapacitated()

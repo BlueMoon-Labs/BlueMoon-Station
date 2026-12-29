@@ -31,7 +31,8 @@ const renderAppearance = (blinkEnabled: boolean) => {
         appearanceSplitView: false,
         appearance: {
           species: 'Human',
-          speciesList: ['Human'],
+          speciesId: 'human',
+          speciesList: [{ value: 'human', label: 'Human' }],
           hasEyes: true,
           hasEyecolor: true,
           hasHair: false,

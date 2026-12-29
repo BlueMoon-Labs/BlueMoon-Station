@@ -1205,12 +1205,12 @@
 // /datum/mutation/human/bm/less_nightmare/on_acquiring(mob/living/carbon/human/owner)
 // 	. = ..()
 // 	var/mob/living/carbon/human/C = owner
-// 	C.AddElement(/datum/element/photosynthesis, 1, 1, 0, 0, 0, 0, SHADOW_SPECIES_LIGHT_THRESHOLD, SHADOW_SPECIES_LIGHT_THRESHOLD)
+// 	C.AddElement(/datum/element/stackable/photosynthesis, 1, 1, 0, 0, 0, 0, SHADOW_SPECIES_LIGHT_THRESHOLD, SHADOW_SPECIES_LIGHT_THRESHOLD)
 
 // /datum/mutation/human/bm/less_nightmare/on_losing(mob/living/carbon/human/owner)
 // 	. = ..()
 // 	var/mob/living/carbon/human/C = owner
-// 	C.RemoveElement(/datum/element/photosynthesis, 1, 1, 0, 0, 0, 0, SHADOW_SPECIES_LIGHT_THRESHOLD, SHADOW_SPECIES_LIGHT_THRESHOLD)
+// 	C.RemoveElement(/datum/element/stackable/photosynthesis, 1, 1, 0, 0, 0, 0, SHADOW_SPECIES_LIGHT_THRESHOLD, SHADOW_SPECIES_LIGHT_THRESHOLD)
 
 
 // /datum/mutation/human/bm/choke_slut

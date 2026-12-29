@@ -196,6 +196,16 @@
 	TEST_ASSERT_EQUAL(drawn_eyes(droid, glowing = TRUE), 1, "HK eyes glow")
 	var/obj/effect/dummy/lighting_obj/moblight/hk_eyes/glow = locate() in droid
 	TEST_ASSERT(glow?.light_on, "HK eyes cast light")
+	glow.set_light_on(FALSE)
+	droid.update_body()
+	TEST_ASSERT(!glow.light_on, "Отрисовка самовольно включила физический свет глаз.")
+	species.refresh_eyes(droid)
+	TEST_ASSERT(glow.light_on, "Обработчик шасси не включил свет.")
+	var/obj/item/organ/eyes/eyes = droid.getorganslot(ORGAN_SLOT_EYES)
+	eyes.Remove(TRUE)
+	TEST_ASSERT(!glow.light_on && !drawn_eyes(droid), "Извлечение глаз не выключило свет и оверлей.")
+	eyes.Insert(droid, special = TRUE)
+	TEST_ASSERT(glow.light_on && drawn_eyes(droid) == 2, "Возврат глаз не восстановил свет и оверлей.")
 	var/list/body_overlays = droid.overlays_standing[BODY_LAYER]
 	species.spec_life(droid)
 	TEST_ASSERT(droid.overlays_standing[BODY_LAYER] == body_overlays, "healthy HK isn't redrawn every tick")

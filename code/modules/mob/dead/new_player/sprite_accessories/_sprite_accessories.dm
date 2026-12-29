@@ -97,6 +97,10 @@
 	var/taur_dimension_x = 32
 	var/use_custom_mod_icon = FALSE
 
+// Временная поза меняет только выбранный спрайт, исходная форма остаётся в ДНК.
+/datum/sprite_accessory/proc/display_variant(mob/living/carbon/human/body)
+	return src
+
 /datum/sprite_accessory/proc/is_not_visible(var/mob/living/carbon/human/H, var/tauric) //return if the accessory shouldn't be shown
 	return FALSE
 

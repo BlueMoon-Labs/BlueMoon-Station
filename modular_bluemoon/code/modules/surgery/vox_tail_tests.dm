@@ -39,7 +39,7 @@
 	var/datum/surgery/prosthetic_replacement/vox_tail/reattachment = allocate(/datum/surgery/prosthetic_replacement/vox_tail, vox, BODY_ZONE_TAIL)
 	TEST_ASSERT(reattachment.can_start(surgeon, vox, tail), "Пришивание доступно, когда хвоста нет.")
 	TEST_ASSERT(surgeon.put_in_active_hand(tail), "Хвост помещается в руку хирурга.")
-	var/datum/surgery_step/attach_vox_tail/reattach = allocate(/datum/surgery_step/attach_vox_tail)
+	var/datum/surgery_step/replace_limb/add_prosthetic/vox_tail/reattach = allocate(/datum/surgery_step/replace_limb/add_prosthetic/vox_tail)
 	TEST_ASSERT(reattach.success(surgeon, vox, BODY_ZONE_TAIL, tail, reattachment), "Хирургический шаг пришивает именно принесённый хвост.")
 	TEST_ASSERT_EQUAL(vox.get_bodypart(BODY_ZONE_TAIL), tail, "В слот возвращается тот же предмет, а не новый хвост.")
 	TEST_ASSERT_EQUAL(tail.brute_dam, damage_before_amputation, "Урон хвоста сохраняется после пришивания.")
@@ -63,7 +63,12 @@
 	TEST_ASSERT_NOTNULL(tail, "Вокс начинает с хвостом.")
 	allocated += tail
 	vox.dna.features["body_model"] = MALE
+	vox.dna.features["color_scheme"] = ADVANCED_CHARACTER_COLORING
+	vox.dna.features["vox_tail_color"] = "123456"
+	vox.dna.features -= "tail_primary"
 	vox.update_body()
+	vox.update_mutant_bodyparts()
+	TEST_ASSERT(has_tail_color(vox, "m_tail_vox_tail_BEHIND", "#123456") && !("tail_primary" in vox.dna.features), "Для неподвижного хвоста изменён цвет или добавлен ключ в ДНК.")
 	var/obj/item/bodypart/chest = vox.get_bodypart(BODY_ZONE_CHEST)
 	var/list/chest_icons = chest.get_limb_icon()
 	var/image/torso = chest_icons[1]
@@ -73,6 +78,9 @@
 
 	species.start_wagging_tail(vox)
 	TEST_ASSERT(species.is_wagging_tail(), "Виляние включено.")
+	vox.update_body()
+	vox.update_mutant_bodyparts()
+	TEST_ASSERT(has_tail_color(vox, "m_tailwag_vox_tail_BEHIND", "#123456") && !("tail_primary" in vox.dna.features), "Анимация хвоста потеряла цвет или дописала резервную окраску в ДНК.")
 	TEST_ASSERT(has_tail_state(vox, BODY_BEHIND_LAYER, "m_tailwag_vox_tail_BEHIND"), "Анимация сбоку и спереди рисуется за телом.")
 	TEST_ASSERT(has_tail_state(vox, BODY_FRONT_LAYER, "m_tailwag_vox_tail_FRONT"), "Анимация со спины рисуется поверх тела.")
 	TEST_ASSERT(!has_tail_state(vox, BODY_BEHIND_LAYER, "m_tail_vox_tail_BEHIND"), "При вилянии неподвижного хвоста нет.")
@@ -95,6 +103,12 @@
 	TEST_ASSERT(tail.attach_limb(vox, special = TRUE), "Хвост можно вернуть.")
 	TEST_ASSERT(species.can_wag_tail(vox) && !species.is_wagging_tail(), "Пришитым хвостом можно вилять, но он не начинает сам.")
 	TEST_ASSERT(has_tail_state(vox, BODY_BEHIND_LAYER, "f_tail_vox_tail_BEHIND"), "Вторая модель тела получает свой неподвижный хвост.")
+
+/datum/unit_test/vox_tail_wagging/proc/has_tail_color(mob/living/carbon/human/vox, state, expected)
+	for(var/mutable_appearance/overlay as anything in vox.overlays_standing[BODY_BEHIND_LAYER])
+		if(overlay.icon_state == state && overlay.color == expected)
+			return TRUE
+	return FALSE
 
 /datum/unit_test/vox_tail_wagging/proc/has_tail_state(mob/living/carbon/human/vox, layer, state)
 	for(var/mutable_appearance/overlay as anything in vox.overlays_standing[layer])
@@ -143,9 +157,24 @@
 	var/obj/item/bodypart/vox_tail/tail = vox.get_bodypart(BODY_ZONE_TAIL)
 	TEST_ASSERT_NOTNULL(tail, "The Bubber style still has a real Vox tail limb.")
 	allocated += tail
+	var/obj/item/bodypart/left = vox.get_bodypart(BODY_ZONE_L_LEG)
+	var/obj/item/bodypart/right = vox.get_bodypart(BODY_ZONE_R_LEG)
+	TEST_ASSERT(left.use_digitigrade && right.use_digitigrade, "При загрузке стиля не применились пальцеходящие ноги вокса.")
 	tail.drop_limb(special = TRUE)
+	vox.update_body()
+	vox.update_mutant_bodyparts()
+	TEST_ASSERT_NULL(vox.get_bodypart(BODY_ZONE_TAIL), "Перерисовка вернула отделённый хвост.")
+	TEST_ASSERT_EQUAL(vox.dna.features["mam_tail"], chosen_style, "При ампутации утерян выбранный стиль хвоста.")
+	TEST_ASSERT(!species.can_wag_tail(vox), "Перерисовка разрешила вилять отсутствующим хвостом.")
+	TEST_ASSERT(!has_tail_state(vox, BODY_BEHIND_LAYER, "m_tail_primalis_BEHIND"), "При повторной отрисовке появился неподвижный хвост.")
 	TEST_ASSERT(!has_tail_state(vox, BODY_FRONT_LAYER, "m_tailwag_primalis_FRONT"), "An amputated Bubber tail stops rendering.")
 	TEST_ASSERT(tail.attach_limb(vox, special = TRUE), "The limb can be attached again.")
+	vox.regenerate_icons()
+	TEST_ASSERT_EQUAL(vox.get_bodypart(BODY_ZONE_TAIL), tail, "Полная перерисовка подменила пришитый хвост.")
+	TEST_ASSERT_EQUAL(vox.dna.features["mam_tail"], chosen_style, "Пришивание сбросило стиль хвоста в ДНК.")
+	TEST_ASSERT(species.can_wag_tail(vox) && !species.is_wagging_tail(), "Пришивание должно вернуть возможность виляния без запуска анимации.")
+	TEST_ASSERT(vox.get_bodypart(BODY_ZONE_L_LEG) == left && vox.get_bodypart(BODY_ZONE_R_LEG) == right, "Замена хвоста подменила ноги вокса.")
+	TEST_ASSERT(left.use_digitigrade && right.use_digitigrade && (DIGITIGRADE in species.species_traits), "После пересадки хвоста изменился тип ног вокса.")
 	TEST_ASSERT(has_tail_state(vox, BODY_BEHIND_LAYER, "m_tail_primalis_BEHIND"), "Reattachment restores the same style at rest.")
 
 /datum/unit_test/vox_tail_recolor/Run() // Bluemoon ADD

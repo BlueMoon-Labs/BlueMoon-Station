@@ -70,7 +70,7 @@
 	id = /obj/item/card/id/ert
 	ears = /obj/item/radio/headset/headset_cent/alt
 	internals_slot = ITEM_SLOT_RPOCKET
-	give_space_cooler_if_synth = TRUE
+	space_support = TRUE
 	backpack_contents = list(
 		/obj/item/storage/box/survival/centcom = 1,
 		/obj/item/storage/firstaid/tactical = 1,

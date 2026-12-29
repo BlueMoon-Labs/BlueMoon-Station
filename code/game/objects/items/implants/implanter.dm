@@ -19,25 +19,33 @@
 	else
 		icon_state = "implanter0"
 
-/obj/item/implanter/attack(mob/living/M, mob/user)
-	if(!istype(M))
-		return
-	if(user && imp)
-		if(M != user)
-			M.visible_message("<span class='warning'>[user] имплантирует [M].</span>")
+// Обработчик мог забрать выбранный имплант и оставить в инструменте другой.
+/obj/item/implanter/proc/check_implant(obj/item/implant/selected)
+	if(imp == selected && (QDELETED(selected) || selected.loc != src || selected.imp_in))
+		imp = null
+		update_icon()
 
-		var/turf/T = get_turf(M)
-		if(T && (M == user || do_mob(user, M, 50)))
-			if(src && imp)
-				if(imp.implant(M, user))
-					if (M == user)
-						to_chat(user, "<span class='notice'>Вы имплантировали себя.</span>")
-					else
-						M.visible_message("[user] имплантирует [M].", "<span class='notice'>[user] имплантирует вас.</span>")
-					imp = null
-					update_icon()
-				else
-					to_chat(user, "<span class='warning'>Вам не удалось имплантировать [M] при помощи [src].</span>")
+/obj/item/implanter/attack(mob/living/M, mob/user)
+	var/obj/item/implant/selected = imp
+	if(!istype(M) || QDELETED(user) || QDELETED(selected) || selected.loc != src || !get_turf(M))
+		return
+	if(M != user)
+		M.visible_message(span_warning("[user] имплантирует [M]."))
+		if(!do_mob(user, M, 5 SECONDS))
+			return
+	if(QDELETED(src) || QDELETED(user) || QDELETED(M) || QDELETED(selected) || imp != selected || selected.loc != src || !user.is_holding(src))
+		return
+	var/success = selected.implant(M, user)
+	if(!QDELETED(src))
+		check_implant(selected)
+	if(QDELETED(user) || QDELETED(M))
+		return
+	if(!success)
+		to_chat(user, span_warning("Вам не удалось имплантировать [M] при помощи [src]."))
+	else if(M == user)
+		to_chat(user, span_notice("Вы имплантировали себя."))
+	else
+		M.visible_message("[user] имплантирует [M].", span_notice("[user] имплантирует вас."))
 
 /obj/item/implanter/attackby(obj/item/W, mob/user, params)
 	if(istype(W, /obj/item/pen))

@@ -17,6 +17,12 @@
 #define NANITE_EXCESS_VOMIT 100
 #define NANITE_EXCESS_BURST 350
 
+// Первая стадия переполнения S.L.O.P., на которой орган может получить урон.
+#define NANITE_OVERFLOW_REPLICATION 1
+#define NANITE_OVERFLOW_CENTRAL 2
+#define NANITE_OVERFLOW_CRITICAL 3
+#define NANITE_OVERFLOW_SENSORY 4
+
 ///Nanite Protocol types
 #define NANITE_PROTOCOL_REPLICATION "nanite_replication"
 #define NANITE_PROTOCOL_STORAGE "nanite_storage"

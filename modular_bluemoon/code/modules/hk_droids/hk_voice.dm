@@ -30,6 +30,8 @@
 
 /datum/species/ipc/hk/proc/on_send_speech(mob/living/carbon/human/source, message, message_range, atom/movable/speech_source, bubble_type, list/spans, datum/language/message_language, message_mode)
 	SIGNAL_HANDLER
+	if(!is_active_on(source))
+		return
 	hk_prefix_bark(source, message, message_mode, message_language)
 
 /// Звук префикса, с которого начинается реплика, или null.

@@ -70,17 +70,19 @@
 
 /obj/item/organ/stomach/protean/Insert(mob/living/carbon/receiver, special = FALSE, drop_if_replaced = TRUE)
 	. = ..()
-	if(owner != receiver)
+	if(!. || QDELETED(src) || owner != receiver)
 		return
+	RegisterSignal(receiver, COMSIG_CARBON_SERVICE, PROC_REF(on_feed))
 	ADD_TRAIT(receiver, TRAIT_NOHUNGER, REF(src))
 
 /obj/item/organ/stomach/protean/Remove(special = FALSE)
 	if(owner)
+		UnregisterSignal(owner, COMSIG_CARBON_SERVICE)
 		REMOVE_TRAIT(owner, TRAIT_NOHUNGER, REF(src))
 		owner.remove_movespeed_modifier(/datum/movespeed_modifier/protean_starvation)
 	return ..()
 
-/obj/item/organ/stomach/protean/on_life(seconds_per_tick = SSmobs.wait / (1 SECONDS), times_fired)
+/obj/item/organ/stomach/protean/on_life(seconds_per_tick = SSmobs.wait / (1 SECONDS), times_fired, processed = NONE)
 	if(!owner || owner.loc == get_protean_modsuit(owner))
 		return
 	. = ..()
@@ -97,7 +99,7 @@
 			COOLDOWN_START(src, starving_message, PROTEAN_WARNING_TIME)
 		return
 	owner.remove_movespeed_modifier(/datum/movespeed_modifier/protean_starvation)
-	var/datum/species/protean/protean_species = owner.dna?.species
+	var/datum/species/mammal/protean/protean_species = owner.dna?.species
 	var/hunger = metabolism_modifier * (protean_species?.get_form_metabolism_factor() || 1)
 	if(metal > PROTEAN_REGEN_THRESHOLD)
 		hunger = regenerate_mass(seconds_per_tick, hunger)
@@ -165,14 +167,24 @@
 	var/datum/material/iron/iron = SSmaterials.GetMaterialRef(/datum/material/iron)
 	return sqrt(material.value_per_unit / iron.value_per_unit) * PROTEAN_RESOURCE_BASE_NUTRITION
 
-/obj/item/organ/stomach/protean/proc/eat_resource(obj/item/stack/resource, mob/living/user)
-	if(!get_resource_nutrition(resource))
+// Во время операции инструмент остаётся у хирурга. При ожогах кабель используется для ремонта.
+/obj/item/organ/stomach/protean/proc/on_feed(mob/living/carbon/body, obj/item/stack/resource, mob/living/user, datum/body_service/request)
+	SIGNAL_HANDLER
+	if(QDELETED(src) || body != owner || !isprotean(body) || !istype(resource) || length(body.surgeries) || (user.a_intent == INTENT_HARM && user != body))
+		return
+	if((istype(resource, /obj/item/stack/cable_coil) && body.getFireLoss() > 0) || !get_resource_nutrition(resource))
+		return
+	request.offer("Отправить материал в переработчик", CALLBACK(src, PROC_REF(eat_resource), resource, user, body))
+
+/obj/item/organ/stomach/protean/proc/eat_resource(obj/item/stack/resource, mob/living/user, mob/living/carbon/body = owner)
+	if(QDELETED(body) || owner != body || !get_resource_nutrition(resource))
 		return FALSE
 	if(metal >= metal_max)
-		to_chat(user, span_warning("Your material storage is full!"))
+		to_chat(user, span_warning("Хранилище материалов заполнено!"))
 		return TRUE
-	var/mob/living/carbon/body = owner
-	if(!do_after(user, feeding_time, body) || QDELETED(src) || QDELETED(resource) || !body || owner != body || !user.is_holding(resource) || !user.Adjacent(body))
+	if(!do_after(user, feeding_time, body) || QDELETED(src) || QDELETED(resource) || QDELETED(user) || QDELETED(body) || owner != body || !user.is_holding(resource) || !user.Adjacent(body))
+		return TRUE
+	if(!isprotean(body) || length(body.surgeries) || (user.a_intent == INTENT_HARM && user != body) || (istype(resource, /obj/item/stack/cable_coil) && body.getFireLoss() > 0))
 		return TRUE
 	var/nutrition = min(get_resource_nutrition(resource), metal_max - metal)
 	if(nutrition <= 0 || !resource.use(1))
@@ -180,7 +192,7 @@
 	metal += nutrition
 	if(user != owner)
 		owner.adjustBruteLoss(-PROTEAN_FEED_HEAL * nutrition, forced = TRUE, only_organic = FALSE)
-	to_chat(owner, span_notice("Your refactory processes the material, restoring [round(nutrition, PROTEAN_RESOURCE_PRECISION)] mass. Reserve: [round(metal, PROTEAN_RESOURCE_PRECISION)]/[metal_max]."))
+	to_chat(owner, span_notice("Переработчик восстановил [round(nutrition, PROTEAN_RESOURCE_PRECISION)] ед. массы. Запас: [round(metal, PROTEAN_RESOURCE_PRECISION)]/[metal_max]."))
 	return TRUE
 
 /datum/movespeed_modifier/protean_starvation

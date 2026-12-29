@@ -16,7 +16,7 @@ Has a version for organic people and robotic/synthetic ones, considering robotic
 			/datum/surgery_step/override_safeties,
 			/datum/surgery_step/remove_corruption,
 			/datum/surgery_step/close)
-	possible_locs = list(BODY_ZONE_HEAD)
+	target_organ_slot = ORGAN_SLOT_BRAIN
 	target_mobtypes = list(/mob/living/carbon/human, /mob/living/carbon/monkey) //If admins made a monkey into a robotic supersoldier or something.
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "patch7"
@@ -35,13 +35,10 @@ Has a version for organic people and robotic/synthetic ones, considering robotic
 			/datum/surgery_step/mechanic_wrench,
 			/datum/surgery_step/mechanic_close)
 
-/datum/surgery/purge_corruption/can_start(mob/user, mob/living/carbon/target, obj/item/tool)
-	. = ..()
-	if(!.)
-		return
-	var/obj/item/organ/brain/B = target.getorganslot(ORGAN_SLOT_BRAIN)
-	if(!B || !HAS_TRAIT(target, TRAIT_ROBOTIC_ORGANISM))
+/datum/surgery/purge_corruption/can_start(mob/user, mob/living/carbon/target, obj/item/tool, limb_id)
+	if(!..())
 		return FALSE
+	return !!target.get_anatomy_item(ORGAN_SLOT_BRAIN) && HAS_TRAIT(target, TRAIT_ROBOTIC_ORGANISM)
 
 /datum/surgery_step/override_safeties
 	name = "Отменить Встроенные Защиты"
@@ -76,7 +73,7 @@ Has a version for organic people and robotic/synthetic ones, considering robotic
 		"[user] begins to perform surgery on [target].")
 
 /datum/surgery_step/remove_corruption/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
-	if(!target.getorganslot(ORGAN_SLOT_BRAIN) || !HAS_TRAIT(target, TRAIT_ROBOTIC_ORGANISM))
+	if(!target.get_anatomy_item(ORGAN_SLOT_BRAIN) || !HAS_TRAIT(target, TRAIT_ROBOTIC_ORGANISM))
 		user.visible_message("<span class='warning'>[user] suddenly realises that [user.ru_who()] can't actually initiate a system purge in [target]...", "<span class='warning'>You suddenly realise that you cannot initiate a system purge in [target].</span>")
 		return FALSE
 	display_results(user, target, "<span class='notice'>You successfully initate a system purge in [target]...</span>",
@@ -90,7 +87,7 @@ Has a version for organic people and robotic/synthetic ones, considering robotic
 	return TRUE
 
 /datum/surgery_step/remove_corruption/failure(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
-	if(!target.getorganslot(ORGAN_SLOT_BRAIN) || !HAS_TRAIT(target, TRAIT_ROBOTIC_ORGANISM))
+	if(!target.get_anatomy_item(ORGAN_SLOT_BRAIN) || !HAS_TRAIT(target, TRAIT_ROBOTIC_ORGANISM))
 		user.visible_message("<span class='warning'>[user] suddenly realises that [user.ru_who()] can't actually initiate a system purge in [target]...", "<span class='warning'>You suddenly realise that you cannot initiate a system purge in [target].</span>")
 		return FALSE
 	..()

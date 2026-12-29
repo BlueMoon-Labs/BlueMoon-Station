@@ -1425,9 +1425,7 @@ BLUEMOON REMOVAL END*/
 /datum/dynamic_ruleset/roundstart/hidden_zombies/execute()
 	for(var/datum/mind/M in assigned)
 		var/mob/living/carbon/C = M.current
-		if(C && ishuman(C) && !C.getorganslot(ORGAN_SLOT_ZOMBIE))
-			var/obj/item/organ/zombie_infection/nodamage/ZI = new()
-			ZI.Insert(C)
+		if(ishuman(C) && implant_infection(C, /obj/item/organ/infection/romerol/nodamage))
 			message_admins("[ADMIN_LOOKUPFLW(C)] заражён спящим зомби-вирусом правилом [name].")
 			log_game("DYNAMIC: [key_name(C)] заражён спящим зомби-вирусом правилом [name].")
 	return TRUE

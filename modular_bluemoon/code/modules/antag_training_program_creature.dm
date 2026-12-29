@@ -66,7 +66,7 @@
 			qdel(body)
 			return null
 	var/mob/old_body = soul.current
-	soul.transfer_to(body)
+	soul.transfer_to(body, allow_deleting_source = TRUE)
 	if(soul.current != body)
 		qdel(body)
 		return null

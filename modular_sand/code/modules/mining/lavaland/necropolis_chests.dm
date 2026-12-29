@@ -240,8 +240,9 @@
 		user.visible_message("<span class='suicide'>[user] DOOMs themselves with the [src]!</span>")
 
 		var/obj/item/bodypart/head/myhead = user.get_bodypart(BODY_ZONE_HEAD)//stole from chainsaw code
-		var/obj/item/organ/brain/B = user.getorganslot(ORGAN_SLOT_BRAIN)
-		B.organ_flags &= ~ORGAN_VITAL	//this cant possibly be a good idea
+		var/obj/item/organ/brain/brain = user.get_organ_in_bodypart(ORGAN_SLOT_BRAIN, BODY_ZONE_HEAD)
+		if(myhead && istype(brain))
+			brain.organ_flags &= ~ORGAN_VITAL
 		var/randdir
 		for(var/i in 1 to 24)//like a headless chicken!
 			if(user.is_holding(src))

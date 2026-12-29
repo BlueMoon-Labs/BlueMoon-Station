@@ -114,8 +114,10 @@
 
 /mob/living/silicon/ai/training
 
-/mob/living/silicon/ai/training/Initialize(mapload, datum/ai_laws/L, mob/target_ai)
-	. = ..(mapload, L, target_ai || src)
+/mob/living/silicon/ai/training/Initialize(mapload, datum/ai_laws/L, mob/target_ai, datum/callback/validate, obj/item/mmi/device)
+	. = ..(mapload, L, target_ai || src, validate, device)
+	if(. == INITIALIZE_HINT_QDEL)
+		return
 	GLOB.shuttle_caller_list -= src
 	network = list("training")
 	builtInCamera?.network = list("training")

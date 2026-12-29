@@ -10,6 +10,8 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	zone = BODY_ZONE_CHEST
 	slot = ORGAN_SLOT_LIVER
+	allows_surgical_dressing = TRUE
+	nanite_overflow_stage = NANITE_OVERFLOW_REPLICATION
 	desc = "Pairing suggestion: chianti and fava beans."
 
 	maxHealth = STANDARD_ORGAN_THRESHOLD
@@ -29,10 +31,10 @@
 	var/operated = FALSE	//whether we can still have our damages fixed through surgery
 	food_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/iron = 5)
 
-/obj/item/organ/liver/on_life(seconds, times_fired)
+/obj/item/organ/liver/on_life(seconds, times_fired, processed = NONE)
 	. = ..()
-	if(!. || !owner)//can't process reagents with a failing liver
-		return
+	if(!. || !owner || (processed & ORGAN_TICK_METABOLIZED))
+		return FALSE
 
 	if(filterToxins && !HAS_TRAIT(owner, TRAIT_TOXINLOVER))
 		//handle liver toxin filtration
@@ -92,7 +94,7 @@
 	zone = BODY_ZONE_CHEST
 	organ_flags = ORGAN_UNREMOVABLE
 
-/obj/item/organ/liver/slime/on_life(seconds, times_fired)
+/obj/item/organ/liver/slime/on_life(seconds, times_fired, processed = NONE)
 	. = ..()
 	if(!. || !owner || !ishuman(owner))
 		return
@@ -186,3 +188,12 @@
 		COOLDOWN_START(src, severe_cooldown, 10 SECONDS)
 	if(prob(severity/emp_vulnerability)) //Chance of permanent effects
 		organ_flags |= ORGAN_SYNTHETIC_EMP //Starts organ faliure - gonna need replacing soon.
+
+/obj/item/organ/liver/scan_damage(datum/medical_scan/scan)
+	if(organ_flags & ORGAN_FAILING)
+		return span_alert("Метаболизм большинства препаратов прекращён. Риск интоксикации.")
+	if(damage >= high_threshold)
+		return span_alert("Метаболизм сохранён. Поражение печени ограничивает подвижность.")
+	if(damage && scan.advanced)
+		return span_info("Метаболизм препаратов сохранён.")
+	return ..()

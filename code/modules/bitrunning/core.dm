@@ -315,16 +315,6 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 /mob/proc/get_faction()
 	return faction?.Copy()
 
-/mob/proc/add_faction(factions)
-	if(isnull(factions))
-		return
-	if(!islist(faction))
-		faction = list(faction)
-	if(islist(factions))
-		faction |= factions
-	else
-		faction |= list(factions)
-
 /mob/proc/set_faction(list/factions)
 	if(islist(factions))
 		faction = factions.Copy()

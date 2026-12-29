@@ -39,14 +39,13 @@
 	var/eyecolor
 	var/beast_type = ""
 
-/mob/living/simple_animal/hostile/beastspirit/ComponentInitialize()
-	. = ..()
-
-	//AddElement(/datum/element/flavor_text, _name = "OOC Notes", _addendum = "Put information on ERP/vore/lewd-related preferences here. THIS SHOULD NOT CONTAIN REGULAR FLAVORTEXT!!", _save_key = "ooc_notes", _examine_no_preview = TRUE)
-
-/mob/living/simple_animal/hostile/beastspirit/Initialize()
+/mob/living/simple_animal/hostile/beastspirit/Initialize(mapload)
 	. = ..()
 	add_movespeed_modifier(/datum/movespeed_modifier/beastspirit_main)
+	var/datum/action/innate/beastsex/change_sex = new(src)
+	var/datum/action/innate/beastpose/change_pose = new(src)
+	change_pose.Grant(src)
+	change_sex.Grant(src)
 
 /mob/living/simple_animal/hostile/beastspirit/update_icon()
 	. = ..()
@@ -59,7 +58,7 @@
 
 /datum/action/innate/beastchange
 	name = "Change Appearance"
-	desc = "Change your feral appearance."
+	desc = "Выберите облик своего внутреннего зверя."
 	icon_icon = 'modular_bluemoon/icons/mob/actions/traits_actions.dmi'
 	button_icon_state = "change"
 	var/beastskin = ""
@@ -67,8 +66,13 @@
 
 /datum/action/innate/beastchange/Activate()
 	. = ..()
-	var/appearances = list("Default", "Black", "White", "Skull", "Aiko", "Werecat", "Panther", "Garfield", "Mouse")
+	var/mob/body = owner
+	var/datum/mind/person = body?.mind
+	var/old_key = body?.key
+	var/static/list/appearances = list("Default", "Black", "White", "Skull", "Aiko", "Werecat", "Panther", "Garfield", "Mouse")
 	var/skin = tgui_input_list(owner, "Выберите внешность своего зверя.", "Изменение внешности", appearances)
+	if(QDELETED(src) || QDELETED(body) || owner != body || body.mind != person || body.key != old_key || !(skin in appearances))
+		return
 	switch(skin)
 		if("Default")
 			beastskin = ""
@@ -97,8 +101,7 @@
 		if("Mouse")
 			beastskin = "mouse_"
 			beastsound = 'sound/effects/mousesqueek.ogg'
-	if(skin)
-		to_chat(owner, span_notice("Your inner Beast's skin now will be [skin]."))
+	to_chat(body, span_notice("Новый облик вашего внутреннего зверя — [skin]."))
 
 /datum/action/innate/beastsex
 	name = "Toggle Aroused"
@@ -140,17 +143,6 @@
 		B.remove_movespeed_modifier(/datum/movespeed_modifier/beastspirit)
 	B.update_icon()
 
-/mob/living/simple_animal/hostile/beastspirit/Initialize()
-	. = ..()
-	var/datum/action/innate/beastsex/sex = new
-	var/datum/action/innate/beastpose/pose = new
-	pose.Grant(src)
-	pose.owner = src
-	sex.Grant(src)
-	sex.owner = src
-
-//QUIRK
-
 /datum/quirk/beastspirit
 	name = "Звериный Дух"
 	desc = "Ваша душа теперь находится под контролем вашего звериного покровителя. Не позволяйте гневу высвободить вашего внутреннего зверя. <b>Предупреждение: Это может создать некоторые проблемы с навыком 'Оборотень' из-за того же функционала.</b>"
@@ -159,23 +151,44 @@
 	gain_text = span_notice("Вы приняли своего внутреннего зверя..")
 	lose_text = span_notice("Вы больше не чувствуете внутреннего зверя.")
 	medical_record_text = "У субъекта наблюдалась сильная психологическая нестабильность, которая включает в себя животное поведение и резкое увеличение в габаритах от психоактивности."
+	var/obj/effect/proc_holder/spell/targeted/shapeshift/beast/ability
+	var/datum/action/innate/beastchange/appearance_choice
 
 /datum/quirk/beastspirit/post_add()
-	var/obj/effect/proc_holder/spell/targeted/shapeshift/beast/B = new
-	quirk_holder.AddSpell(B)
-	var/datum/action/innate/beastchange/change = new
-	change.Grant(quirk_holder)
-	change.owner = quirk_holder
+	if(QDELETED(quirk_holder) || !QDELETED(ability))
+		return
+	ability = new
+	appearance_choice = new(ability)
+	ability.appearance_ref = WEAKREF(appearance_choice)
+	quirk_holder.AddSpell(ability)
+	appearance_choice.Grant(quirk_holder)
+
+/datum/quirk/beastspirit/on_transfer()
+	if(QDELETED(ability) || QDELETED(appearance_choice))
+		return
+	var/mob/old_body = ability.action?.owner
+	var/obj/shapeshift_holder/form = old_body ? (locate(/obj/shapeshift_holder) in old_body) : null
+	if(form?.source == ability)
+		// Прежнему облику оставляем только возможность вернуться.
+		var/skin = appearance_choice.beastskin
+		var/sound_file = appearance_choice.beastsound
+		remove()
+		post_add()
+		appearance_choice.beastskin = skin
+		appearance_choice.beastsound = sound_file
+		return
+	quirk_holder.AddSpell(ability)
+	appearance_choice.Grant(quirk_holder)
 
 /datum/quirk/beastspirit/remove()
-	if(!quirk_holder)
-		return
-	var/obj/effect/proc_holder/spell/targeted/shapeshift/beast/B = locate() in quirk_holder.mob_spell_list
-	quirk_holder.RemoveSpell(B)
+	QDEL_NULL(appearance_choice)
+	if(!QDELETED(ability))
+		ability.revoke()
+	ability = null
 
 /obj/effect/proc_holder/spell/targeted/shapeshift/beast
 	name = "Beast Form"
-	desc = "Transform in or out of your feral form."
+	desc = "Примите звериный облик или вернитесь в своё тело."
 	invocation_type = "none"
 	charge_max = 50
 	cooldown_min = 50
@@ -183,108 +196,86 @@
 	action_icon_state = "beast"
 	shapeshift_type = /mob/living/simple_animal/hostile/beastspirit
 	die_with_shapeshifted_form = FALSE
-	var/beast_gender = "male"
-	var/beast_type = ""
-	var/beast_sound = 'modular_bluemoon/sound/creatures/wolf.ogg'
-
-/obj/effect/proc_holder/spell/targeted/shapeshift/beast/Shapeshift(mob/living/caster)
-	var/obj/shapeshift_holder/H = locate() in caster
-	if(H)
-		to_chat(caster, span_warning("You're already shapeshifted!"))
-		return
-
-	if(!ishuman(caster))
-		to_chat(caster, span_warning("You need to be humanoid to be able to do this!"))
-		return
-
-	if(iszombie_infectious(caster))
-		to_chat(caster, span_warning("You zombie and can't do this!"))
-		return
-
-	var/mob/living/carbon/human/action_owner = caster
-
-	var/datum/action/innate/beastchange/B = locate() in caster.actions
-	if(B)
-		beast_type = B.beastskin
-		beast_sound = B.beastsound
-
-	var/obj/item/organ/genital/penis/organ_penis = action_owner.getorganslot(ORGAN_SLOT_PENIS)
-	var/obj/item/organ/genital/breasts/organ_breasts = action_owner.getorganslot(ORGAN_SLOT_BREASTS)
-	var/obj/item/organ/genital/vagina/organ_vagina = action_owner.getorganslot(ORGAN_SLOT_VAGINA)
-	if(organ_penis)
-		beast_gender = "male"
-		if(organ_breasts)
-			beast_gender = "futa"
-	else if(organ_vagina)
-		beast_gender = "female"
-
-	var/toggle_message = ("[caster] shivers with flesh bursting a sudden growth of thick mass as features contort to that of a beast, fully transforming [caster.ru_na()] into an animal!")
-
-	caster.visible_message(span_danger(toggle_message))
-
-	caster.shake_animation(2)
-	caster.Stun(30)
-
-	playsound(caster, beast_sound, 50, 0)
-
-	sleep(30)
-
-	var/has_clothes_to_rip = FALSE
-
-	for(var/obj/item/I in caster)
-		if(!istype(I, /obj/item/storage))
-			has_clothes_to_rip = TRUE
-			caster.dropItemToGround(I, TRUE)
-	var/mob/living/shape = new shapeshift_type(caster.loc)
-	H = new(shape, src, action_owner)
-	var/mob/living/simple_animal/hostile/beastspirit/BEAST = shape
-	BEAST.toggle_ai(AI_OFF) //BLUEMOON ADD шейпы не двигаются и не пытаются кого-то убить если выйти; прямое присвоение AIStatus стрэндит моба в GLOB.simple_animals[AI_ON]
-	BEAST.wander = FALSE //BLUEMOON ADD END
-	BEAST.name = action_owner.name
-	BEAST.beast_type = beast_type
-	BEAST.gender = action_owner.gender
-	BEAST.based_icon = beast_gender
-	BEAST.eyecolor = "#[action_owner.left_eye_color]"
-	BEAST.update_icon()
-	var/icon/M = new(BEAST.icon)
-	M.SwapColor("#ffffff",BEAST.eyecolor)
-	BEAST.icon = M
-
-	if(has_clothes_to_rip)
-		playsound(caster, 'modular_bluemoon/sound/effects/transform.ogg', 50, 1)
-
-	switch(beast_gender)
-		if("male")
-			BEAST.has_penis = TRUE
-		if("female")
-			BEAST.has_breasts = TRUE
-			BEAST.has_vagina = TRUE
-		if("futa")
-			if(organ_vagina)
-				BEAST.has_vagina = TRUE
-			BEAST.has_breasts = TRUE
-			BEAST.has_penis = TRUE
-
-
-	clothes_req = NONE
-	mobs_whitelist = null
-	mobs_blacklist = null
-
-/obj/effect/proc_holder/spell/targeted/shapeshift/beast/Restore(mob/living/shape)
-	var/toggle_message = ("[shape] shrinks with feral features quickly receding.")
-	shape.visible_message(span_danger(toggle_message))
-	..()
-
+	var/datum/weakref/appearance_ref
 
 /obj/effect/proc_holder/spell/targeted/shapeshift/beast/cast(list/targets, mob/user = usr)
-	if(!(locate(/obj/shapeshift_holder) in targets[1]))
-		if(!ishuman(user))
-			to_chat(user, span_warning("You need to be humanoid to be able to do this!"))
-			return
-	var/mob/living/carbon/human/HUMAN = user
-	if(!CHECK_MOBILITY(HUMAN, MOBILITY_USE))
-		HUMAN.visible_message(span_warning("You cannot transform while restrained!"))
-		return
-
-	HUMAN.UseStaminaBuffer(50, TRUE)
+	var/mob/living/body = user
+	if(!istype(body) || !granted_to(body) || !(body in targets))
+		return FALSE
+	if(!CHECK_MOBILITY(body, MOBILITY_USE))
+		to_chat(body, span_warning("Вы не можете сменить облик, пока связаны!"))
+		return FALSE
+	var/obj/shapeshift_holder/form = locate() in body
+	if(form ? form.source != src : !ishuman(body))
+		return FALSE
+	body.UseStaminaBuffer(50, TRUE)
 	return ..()
+
+/obj/effect/proc_holder/spell/targeted/shapeshift/beast/Shapeshift(mob/living/caster, datum/callback/validate)
+	if(!ishuman(caster) || QDELETED(caster) || caster.mob_transforming || (locate(/obj/shapeshift_holder) in caster))
+		return FALSE
+	if(iszombie_infectious(caster))
+		to_chat(caster, span_warning("Заражение мешает вам сменить облик!"))
+		return FALSE
+	var/mob/living/carbon/human/body = caster
+	var/datum/action/innate/beastchange/choice = appearance_ref?.resolve()
+	var/datum/callback/check = CALLBACK(src, PROC_REF(can_finish_shift), body, body.mind, body.key, body.dna?.species, choice, body.getorganslot(ORGAN_SLOT_PENIS), body.getorganslot(ORGAN_SLOT_BREASTS), body.getorganslot(ORGAN_SLOT_VAGINA))
+	if(!check.Invoke())
+		return FALSE
+	body.visible_message(span_danger("[body] содрогается. Мышцы стремительно растут, а черты лица становятся звериными!"))
+	body.shake_animation(2)
+	body.Stun(3 SECONDS)
+	playsound(body, choice?.beastsound || 'modular_bluemoon/sound/creatures/wolf.ogg', 50, FALSE)
+	sleep(3 SECONDS)
+	if(QDELETED(src) || !check.Invoke() || body.mob_transforming || body.restrained())
+		return FALSE
+	return ..(body, check)
+
+/obj/effect/proc_holder/spell/targeted/shapeshift/beast/proc/can_finish_shift(mob/living/carbon/human/body, datum/mind/person, old_key, datum/species/form, datum/action/innate/beastchange/choice, obj/item/penis, obj/item/breasts, obj/item/vagina)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(QDELETED(src) || QDELETED(body) || body.stat != CONSCIOUS || body.mind != person || body.key != old_key || QDELETED(form) || !form.is_active_on(body))
+		return FALSE
+	if(appearance_ref && (QDELETED(choice) || choice.owner != body || appearance_ref.resolve() != choice || !granted_to(body)))
+		return FALSE
+	return body.getorganslot(ORGAN_SLOT_PENIS) == penis && body.getorganslot(ORGAN_SLOT_BREASTS) == breasts && body.getorganslot(ORGAN_SLOT_VAGINA) == vagina
+
+/obj/effect/proc_holder/spell/targeted/shapeshift/beast/on_shift(mob/living/caster, mob/living/shape)
+	var/mob/living/carbon/human/body = caster
+	var/mob/living/simple_animal/hostile/beastspirit/beast = shape
+	var/datum/action/innate/beastchange/choice = appearance_ref?.resolve()
+	beast.name = body.name
+	beast.beast_type = choice?.beastskin || ""
+	beast.gender = body.gender
+	beast.eyecolor = "#[body.left_eye_color]"
+	var/has_penis = !!body.getorganslot(ORGAN_SLOT_PENIS)
+	var/has_vagina = !!body.getorganslot(ORGAN_SLOT_VAGINA)
+	if(has_penis && body.getorganslot(ORGAN_SLOT_BREASTS))
+		beast.based_icon = "futa"
+		beast.has_breasts = TRUE
+		beast.has_vagina = has_vagina
+		beast.has_penis = TRUE
+	else if(!has_penis && has_vagina)
+		beast.based_icon = "female"
+		beast.has_breasts = TRUE
+		beast.has_vagina = TRUE
+	else
+		beast.based_icon = "male"
+		beast.has_penis = TRUE
+	beast.update_icon()
+	var/icon/skin = new(beast.icon)
+	skin.SwapColor("#ffffff", beast.eyecolor)
+	beast.icon = skin
+
+	// Сбрасываем только надетые вещи и содержимое рук после подтверждения переноса.
+	var/dropped = FALSE
+	var/list/equipment = body.get_equipped_items(include_pockets = TRUE) + body.held_items
+	for(var/obj/item/item in equipment)
+		if(QDELETED(body) || QDELETED(beast) || body.loc?.loc != beast)
+			return
+		if(!QDELETED(item) && item.loc == body && !istype(item, /obj/item/storage) && body.dropItemToGround(item, TRUE))
+			dropped = TRUE
+	if(dropped)
+		playsound(beast, 'modular_bluemoon/sound/effects/transform.ogg', 50, TRUE)
+
+/obj/effect/proc_holder/spell/targeted/shapeshift/beast/on_return(mob/living/caster, mob/living/shape)
+	shape.visible_message(span_danger("[shape] уменьшается, звериные черты быстро исчезают."))

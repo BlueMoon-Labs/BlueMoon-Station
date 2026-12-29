@@ -2,15 +2,22 @@
 
 /datum/surgery/emergency_reboot
 	name = "Emergency Reboot"
-	desc = "A surgery forcing the posibrain of a robot to begin it's reboot procedure, if their body can sustain its operation."
-	possible_locs = list(BODY_ZONE_HEAD)
-	requires_bodypart_type = 0 // Hacked synthetics may have an organic head; dead IPC reboot validates this below.
+	desc = "Запускает экстренную перезагрузку синтетика, если его тело способно поддерживать работу систем."
+	target_organ_slot = ORGAN_SLOT_BRAIN
+	requires_bodypart_type = 0 // У живого взломанного синтетика отсек с ядром может быть органическим.
 	steps = list(/datum/surgery_step/mechanic_open, /datum/surgery_step/open_hatch, /datum/surgery_step/mechanic_unwrench, /datum/surgery_step/force_reboot, /datum/surgery_step/mechanic_wrench, /datum/surgery_step/mechanic_close)
 	icon = 'modular_bluemoon/phenyamomota/icon/obj/tools.dmi'
 	icon_state = "multitool_wiring"
 	radial_priority = SURGERY_RADIAL_PRIORITY_HEAL_EMERGENCY
+	required_organ_operation = BRAIN_OP_REBOOT
 
-/datum/surgery/emergency_reboot/can_start(mob/user, mob/living/carbon/target, obj/item/tool)
+/datum/surgery/emergency_reboot/check_organ_operation(mob/living/carbon/patient, operation = required_organ_operation)
+	// Для устранения взлома у живой цели и закрытия разреза не требуется оживление.
+	if(patient.stat != DEAD)
+		return ..(patient, NONE)
+	return ..()
+
+/datum/surgery/emergency_reboot/can_start(mob/user, mob/living/carbon/target, obj/item/tool, limb_id)
 	if(!..())
 		return FALSE
 	var/datum/status_effect/malf_protocol_breach/protocol_breach = target.has_status_effect(/datum/status_effect/malf_protocol_breach)
@@ -23,13 +30,8 @@
 		return FALSE
 	if(!HAS_TRAIT(target, TRAIT_ROBOTIC_ORGANISM))
 		return FALSE
-	var/obj/item/bodypart/head = target.get_bodypart(BODY_ZONE_HEAD)
-	if(!head || !head.is_robotic_limb())
-		return FALSE
-	var/obj/item/organ/brain/B = target.getorganslot(ORGAN_SLOT_BRAIN)
-	if(!B || !istype(B, /obj/item/organ/brain/ipc))
-		return FALSE
-	return TRUE
+	var/obj/item/bodypart/brain_part = get_target_bodypart(target, target.get_anatomy_zone(ORGAN_SLOT_BRAIN))
+	return !!brain_part?.is_robotic_limb()
 
 /datum/surgery_step/force_reboot
 	name = "Инициировать Перезагрузку Системы"
@@ -37,17 +39,17 @@
 	time = 100
 
 /datum/surgery_step/force_reboot/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
-	display_results(user, target, "<span class='notice'>You prepare to begin rebooting [target]'s posibrain.</span>",
-		"[user] prepares to reboot [target]'s posibrain with [tool].",
-		"[user] prepares to reboot [target]'s posibrain with [tool].")
+	display_results(user, target, span_notice("Вы готовитесь перезагрузить системы [target]."),
+		"[user] готовится перезагрузить системы [target] с помощью [tool].",
+		"[user] готовится перезагрузить системы [target] с помощью [tool].")
 	if(target.has_status_effect(/datum/status_effect/malf_protocol_breach) && target.stat != DEAD)
 		return
-	target.notify_ghost_cloning("Someone is trying to reboot you! Re-enter your corpse if you want to be revived!", source = target)
+	target.notify_ghost_cloning("Кто-то пытается перезагрузить ваши системы! Вернитесь в тело, если хотите ожить.", source = target)
 
 /datum/surgery_step/force_reboot/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
-	display_results(user, target, "<span class='notice'>You successfully initiate a reboot in [target]'s posibrain...</span>",
-		"[user] initiates a reboot in [target]'s posibrain...",
-		"[user] initiates a reboot in [target]'s posibrain...")
+	display_results(user, target, span_notice("Вы запускаете перезагрузку систем [target]."),
+		"[user] запускает перезагрузку систем [target].",
+		"[user] запускает перезагрузку систем [target].")
 	var/datum/status_effect/malf_protocol_breach/protocol_breach = target.has_status_effect(/datum/status_effect/malf_protocol_breach)
 	if(protocol_breach && target.stat != DEAD)
 		protocol_breach.clear_hack(user)
@@ -57,7 +59,7 @@
 	target.adjustOxyLoss(-50, 0)
 	target.updatehealth()
 	if(target.revive(medical_revive = TRUE))
-		target.visible_message("...[target]'s posibrain flickers to life once again!")
+		target.visible_message("Индикаторы [target] снова загораются!")
 		target.emote("ping")
 		if(protocol_breach)
 			protocol_breach.clear_hack(user)
@@ -66,12 +68,12 @@
 		// BLUEMOON EDIT END
 		return TRUE
 	else
-		target.visible_message("...[target]'s posibrain flickers a few times, before the lights fade yet again...")
+		target.visible_message("Индикаторы [target] несколько раз мигают и снова гаснут...")
 		return FALSE
 
 /datum/surgery_step/force_reboot/failure(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	. = ..()
-	display_results(user, target, "<span class='notice'>You attempt to reboot [target]'s posibrain, but [target.ru_who()] doesn't react.</span>",
-		"[user] attempts to reboot [target]'s posibrain, but [target.ru_who()] doesn't react.",
-		"[user] attempts to reboot [target]'s posibrain, but [target.ru_who()] doesn't react")
+	display_results(user, target, span_warning("Системы [target] не отвечают на попытку перезагрузки."),
+		"[user] пытается перезагрузить системы [target] без видимого результата.",
+		"[user] пытается перезагрузить системы [target] без видимого результата.")
 	target.adjustOrganLoss(ORGAN_SLOT_BRAIN, 15, 199)

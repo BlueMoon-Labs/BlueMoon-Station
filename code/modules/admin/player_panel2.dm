@@ -55,6 +55,30 @@ GLOBAL_LIST_INIT(pp_quirks, init_pp_quirks())
 
 GLOBAL_LIST_INIT(pp_organs, init_pp_organs())
 
+// Съёмные детали подбираются по разъёмам текущего тела, без создания пробных предметов.
+/datum/player_panel/proc/anatomy_device_options()
+	var/list/options = list()
+	var/mob/living/carbon/body = targetMob
+	if(!istype(body) || !body.dna?.species)
+		return options
+	var/datum/species/form = body.dna.species
+	for(var/list/group as anything in GLOB.body_mod_organ_groups)
+		var/slot = group["slot"]
+		if(group["device"] == "carrier")
+			if(!ispath(form.consciousness_carrier_type, /obj/item/mmi) || !ispath(form.consciousness_carrier_family, /obj/item/mmi))
+				continue
+		else if(group["device"] == "cell")
+			if(!ispath(form.organ_sockets?[slot], /datum/component/organ_socket/cell))
+				continue
+		else
+			continue
+		var/list/choices = list()
+		for(var/list/option as anything in group["options"])
+			if(option["path"])
+				choices += list(list("name" = option["label"], "path" = "[option["path"]]", "device" = TRUE))
+		options[slot] = choices
+	return options
+
 /proc/init_pp_implants()
 	var/list/implants = list()
 	for(var/itype in subtypesof(/obj/item/implant))
@@ -198,15 +222,21 @@ GLOBAL_LIST_INIT(pp_implants, init_pp_implants())
 	// Has loadout data
 	.["has_loadout"] = !!(targetMob.client?.prefs?.loadout_data)
 
-	// Current organs
+	// Один многоместный орган показан один раз; ядра и батареи берём из физических разъёмов.
 	var/list/current_organs = list()
 	if(iscarbon(targetMob))
 		var/mob/living/carbon/C = targetMob
-		for(var/slot_name in C.internal_organs_slot)
-			var/obj/item/organ/O = C.internal_organs_slot[slot_name]
-			if(O)
-				current_organs += list(list("slot" = slot_name, "name" = O.name, "type_path" = "[O.type]"))
+		var/list/anatomy = C.installed_anatomy()
+		var/list/seen = list()
+		for(var/slot_name in anatomy)
+			var/obj/item/device = anatomy[slot_name]
+			if(QDELETED(device) || (device in seen))
+				continue
+			seen += device
+			var/obj/item/organ/organ = device
+			current_organs += list(list("slot" = slot_name, "name" = istype(organ) ? organ.ru_name || organ.name : device.name, "type_path" = "[device.type]", "ref" = REF(device), "location" = C.anatomy_location(slot_name, device)))
 	.["current_organs"] = current_organs
+	.["anatomy_device_options"] = iscarbon(targetMob) ? anatomy_device_options() : list()
 
 	// Current implants
 	var/list/current_implants = list()
@@ -789,10 +819,42 @@ GLOBAL_LIST_INIT(pp_implants, init_pp_implants())
 			if(!iscarbon(targetMob))
 				return
 			var/organ_path = text2path(params["organ_path"])
+			var/slot = params["organ_slot"]
+			var/list/device_options = anatomy_device_options()
+			for(var/list/option as anything in device_options[slot])
+				if(option["path"] == params["organ_path"])
+					var/mob/living/carbon/body = targetMob
+					var/item_type = organ_path
+					var/obj/item/device = new item_type(body, TRUE)
+					if(slot == ORGAN_SLOT_BRAIN)
+						var/obj/item/mmi/mmi = device
+						if(item_type == /obj/item/mmi)
+							if(!mmi.prepare_starting_brain(body))
+								if(mmi?.is_unclaimed_in(body))
+									qdel(mmi)
+								return
+						if(!body.install_consciousness_carrier(mmi, FALSE))
+							if(mmi?.is_unclaimed_in(body))
+								qdel(mmi)
+							return
+					else
+						var/datum/component/organ_socket/socket = body.get_organ_socket(slot)
+						if(!socket?.install(device))
+							if(device?.is_unclaimed_in(body))
+								qdel(device)
+							return
+					log_admin("[key_name(admin)] installed [device.type] in [slot] of [key_name(body)].")
+					message_admins(span_notice("[key_name_admin(admin)] установил [device.name] в [key_name_admin(body)]."))
+					return
 			if(!organ_path || !ispath(organ_path, /obj/item/organ))
 				return
 			var/obj/item/organ/new_organ = new organ_path
 			new_organ.Insert(targetMob, special = TRUE, drop_if_replaced = TRUE)
+			if(QDELETED(new_organ) || new_organ.owner != targetMob)
+				if(!QDELETED(new_organ) && !new_organ.owner)
+					new_organ.discard_unclaimed(targetMob.drop_location())
+				to_chat(admin, span_warning("Не удалось установить орган в выбранное тело."))
+				return
 			log_admin("[key_name(admin)] gave organ [new_organ.name] to [key_name(targetMob)].")
 			message_admins("<span class='notice'>[key_name_admin(admin)] gave organ [new_organ.name] to [key_name_admin(targetMob)].</span>")
 
@@ -803,12 +865,27 @@ GLOBAL_LIST_INIT(pp_implants, init_pp_implants())
 			var/slot_name = params["organ_slot"]
 			if(!slot_name)
 				return
-			var/obj/item/organ/O = C.internal_organs_slot[slot_name]
-			if(!O)
+			var/obj/item/device = C.get_anatomy_item(slot_name)
+			if(QDELETED(device) || (params["organ_ref"] && params["organ_ref"] != REF(device)))
 				return
-			var/organ_name = O.name
-			O.Remove(special = TRUE)
-			O.forceMove(get_turf(C))
+			var/organ_name = device.name
+			if(device == C.consciousness_carrier)
+				if(C.remove_consciousness_carrier() != device)
+					return
+			else if(C.dna?.species?.organ_sockets?[slot_name])
+				var/datum/component/organ_socket/socket = C.get_organ_socket(slot_name)
+				if(socket?.disconnect() != device)
+					return
+			else
+				var/obj/item/organ/organ = device
+				if(!istype(organ) || organ.owner != C)
+					return
+				organ.Remove(special = TRUE)
+				if(organ.owner)
+					return
+			if(QDELETED(device) || QDELETED(C))
+				return
+			device.forceMove(get_turf(C))
 			log_admin("[key_name(admin)] removed organ [organ_name] from [key_name(targetMob)].")
 			message_admins("<span class='notice'>[key_name_admin(admin)] removed organ [organ_name] from [key_name_admin(targetMob)].</span>")
 

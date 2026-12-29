@@ -110,10 +110,14 @@
 	var/datum/dynamic_ruleset/midround/from_ghosts/nightmare/nightmare = allocate(/datum/dynamic_ruleset/midround/from_ghosts/nightmare)
 	TEST_ASSERT_EQUAL(DYNAMIC_ANTAG_PREFERENCE(nightmare), ROLE_NIGHTMARE, "Рулсет Кошмара должен учитывать отдельное предпочтение")
 	var/list/portrait_states = icon_states('icons/ui_icons/tgui/antag_preferences.dmi')
-	TEST_ASSERT_EQUAL(length(portrait_states), length(roles), "Количество портретов должно совпадать с количеством ролей")
+	var/list/used_portraits = list()
 	for(var/role in roles)
 		var/list/card = roles[role]
 		TEST_ASSERT(card["sprite"] in portrait_states, "У карточки [role] должен быть портрет")
+		used_portraits |= card["sprite"]
+	TEST_ASSERT_EQUAL(length(portrait_states), length(used_portraits), "Каждый портрет должен использоваться хотя бы одной ролью")
+	var/list/renegade_card = roles[ROLE_RENEGADE]
+	TEST_ASSERT_EQUAL(renegade_card["sprite"], traitor_card["sprite"], "Ренегат использует общий портрет агента InteQ")
 	for(var/list/group as anything in data["antag_groups"])
 		for(var/role in group["roles"])
 			TEST_ASSERT((role in roles) && (role in GLOB.special_roles), "Карточка [role] должна иметь действительный ключ настройки")
@@ -213,7 +217,7 @@
 
 // "Flashdark не спасает от смерти" - фонарик обязан давать пузырь темноты вокруг
 // носителя. С унаследованным от обычного фонарика конусом затемнялось всё, кроме
-// собственного турфа, а именно по нему считает /datum/element/photosynthesis.
+// собственного турфа, а именно по нему считает /datum/element/stackable/photosynthesis.
 /datum/unit_test/flashdark_darkens_its_holder/Run()
 	var/obj/item/flashlight/flashdark/lamp = allocate(/obj/item/flashlight/flashdark, run_loc_floor_bottom_left)
 

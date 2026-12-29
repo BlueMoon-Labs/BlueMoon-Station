@@ -3,10 +3,12 @@
 	desc = "A liver from a wendigo. It looks like a spoiled tomato."
 	decay_factor = 0
 
-/obj/item/organ/liver/wendigo/on_life()
+/obj/item/organ/liver/wendigo/on_life(seconds, times_fired, processed = NONE)
 	var/mob/living/carbon/C = owner
 	if(istype(C))
 		damage = initial(maxHealth)
+		if(processed & ORGAN_TICK_METABOLIZED)
+			return
 
 		if(filterToxins && !HAS_TRAIT(owner, TRAIT_TOXINLOVER))
 			//handle liver toxin filtration

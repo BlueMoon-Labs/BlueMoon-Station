@@ -158,7 +158,7 @@
 	return BLOOD_COLOR_HUMAN
 
 /mob/living/carbon/human/get_wound_color()
-	return dna?.species?.exotic_blood_color || BLOOD_COLOR_HUMAN
+	return dna?.species?.resolve_blood_color(dna) || BLOOD_COLOR_HUMAN
 
 /// Handles bleeding overlays on the mob
 /mob/living/carbon/proc/update_wound_overlays()
@@ -406,7 +406,7 @@
 		var/obj/item/bodypart/BP = X
 		. += "-[BP.body_zone]"
 		if(BP.use_digitigrade)
-			. += "-digitigrade[BP.use_digitigrade]"
+			. += "-digitigrade[BP.use_digitigrade]-[BP.digitigrade_type]"
 		if(BP.animal_origin)
 			. += "-[BP.animal_origin]"
 		if(BP.is_organic_limb(FALSE))

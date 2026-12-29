@@ -130,6 +130,15 @@
 	opened = TRUE
 	return TRUE
 
+/mob/living/silicon/ai/proc/can_cut_interface(mob/living/user, obj/item/tool, obj/item/mmi/device, datum/callback/contents_check, datum/mind/person, original_key)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(QDELETED(src) || !is_anchored || !opened || QDELETED(user) || user.incapacitated() || !Adjacent(user) || QDELETED(tool) || user.get_active_held_item() != tool)
+		return FALSE
+	var/mob/living/silicon/operator_body = deployed_shell || src
+	if(QDELETED(operator_body) || operator_body.mind != person || operator_body.key != original_key)
+		return FALSE
+	return !QDELETED(device) && mmi == device && device.loc == src && contents_check.Invoke()
+
 /mob/living/silicon/ai/wirecutter_act(mob/living/user, obj/item/tool)
 	. = ..()
 	if(user.a_intent == INTENT_HARM)
@@ -140,16 +149,22 @@
 	if(!opened)
 		balloon_alert(user, "open the access panel first!")
 		return TRUE
-	balloon_alert(src, "neural network being disconnected...")
-	balloon_alert(user, "disconnecting neural network...")
-	if(!tool.use_tool(src, user, (stat == DEAD ? 40 SECONDS : 5 SECONDS)))
+	var/mob/living/silicon/operator_body = deployed_shell || src
+	var/obj/item/mmi/device = mmi
+	var/datum/callback/validate = CALLBACK(src, PROC_REF(can_cut_interface), user, tool, device, device?.snapshot_contents(), operator_body.mind, operator_body.key)
+	balloon_alert(src, "отключение нейросети…")
+	balloon_alert(user, "отключение нейросети…")
+	if(!tool.use_tool(src, user, (stat == DEAD ? 40 SECONDS : 5 SECONDS), extra_checks = validate) || !validate.Invoke() || mmi != device)
 		return TRUE
 	if(IS_MALF_AI(src))
 		to_chat(user, span_userdanger("The voltage inside the wires rises dramatically!"))
 		user.electrocute_act(120, src)
 		opened = FALSE
 		return TRUE
-	to_chat(src, span_danger("You feel incredibly confused and disorientated."))
-	var/atom/ai_structure = ai_mob_to_structure()
-	ai_structure.balloon_alert(user, "disconnected neural network")
+	var/atom/ai_structure = ai_mob_to_structure(validate)
+	if(!QDELETED(user))
+		if(!QDELETED(ai_structure))
+			ai_structure.balloon_alert(user, "нейросеть отключена")
+		else
+			user.balloon_alert(user, "отключение прервано")
 	return TRUE

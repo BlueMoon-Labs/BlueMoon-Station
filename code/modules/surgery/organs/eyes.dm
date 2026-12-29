@@ -10,6 +10,7 @@
 	desc = "I see you!"
 	zone = BODY_ZONE_PRECISE_EYES
 	slot = ORGAN_SLOT_EYES
+	nanite_overflow_stage = NANITE_OVERFLOW_SENSORY
 	gender = PLURAL
 
 	healing_factor = STANDARD_ORGAN_HEALING
@@ -834,3 +835,26 @@
 #undef RAND_BLINKING_DELAY
 #undef BLINK_DURATION
 #undef BLINK_BURST_CHANCE
+
+/obj/item/organ/eyes/scan_damage(datum/medical_scan/scan)
+	if(scan.advanced)
+		if(organ_flags & ORGAN_FAILING)
+			return span_alert("Зрение утрачено из-за отказа глаз.")
+		if(HAS_TRAIT(owner, TRAIT_BLIND))
+			return ..()
+		if(damage > high_threshold)
+			return span_alert("Сильное помутнение зрения.")
+		if(damage > low_threshold)
+			return span_alert("Помутнение зрения.")
+		if(damage)
+			return span_info("Зрение не нарушено повреждениями глаз.")
+	return ..()
+
+/obj/item/organ/eyes/scan_notes(datum/medical_scan/scan)
+	if(!scan.advanced)
+		return
+	if(HAS_TRAIT(owner, TRAIT_BLIND))
+		if(!(organ_flags & ORGAN_FAILING))
+			return span_alert("Зрение отсутствует.")
+	else if(HAS_TRAIT(owner, TRAIT_NEARSIGHT))
+		return span_alert("Близорукость. Снижена чёткость дальнего зрения.")

@@ -89,7 +89,7 @@
 /datum/component/uplink/renegade/implanting(datum/source, list/arguments)
 	..()
 
-/obj/item/implant/uplink/renegade/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE)
+/obj/item/implant/uplink/renegade/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE, preserve = FALSE)
 	. = ..()
 	if(. && target?.mind)
 		var/datum/component/uplink/renegade/uplink = GetComponent(/datum/component/uplink/renegade)

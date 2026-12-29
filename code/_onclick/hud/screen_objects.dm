@@ -913,12 +913,15 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/splash)
 	if(!ishuman(usr))
 		return
 	var/mob/living/carbon/human/H = usr
-	var/obj/item/stock_parts/cell/cell = H.synth_battery
+	var/power_capabilities = SEND_SIGNAL(H, COMSIG_LIVING_POWER_CAPABILITIES)
+	if(!(power_capabilities & POWER_CAP_SOCKET))
+		return
+	var/datum/power_report/report = new(H)
 	var/info_text = ""
 	info_text += span_info("<div align=center><b>Диагностика энергосистем</b></div>")
 	info_text += "<hr>"
-	if(cell)
-		var/charge_percent = round(cell.percent(), 1)
+	if(!QDELETED(report.device))
+		var/charge_percent = round(report.percent, 1)
 		var/charge_status
 		switch(charge_percent)
 			if(0 to 20)
@@ -927,12 +930,17 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/splash)
 				charge_status = span_notice("средний")
 			else
 				charge_status = span_green("высокий")
-		info_text += "<div style='margin-top:6px'>Батарея: <b>[capitalize(cell.name)]</b>.</div>"
+		info_text += "<div style='margin-top:6px'>Батарея: <b>[capitalize(report.device.name)]</b>.</div>"
 		info_text += "<div style='margin-top:6px'>Уровень заряда: <b>[charge_percent]%</b> ([charge_status]).</div>"
-		info_text += "<div style='margin-top:6px'>Доступно энергии: <b>[round(cell.charge, 1)]</b> из [cell.maxcharge] GQ.</div>"
+		info_text += "<div style='margin-top:6px'>Доступно энергии: <b>[round(report.charge, 1)]</b> из [report.capacity] GQ.</div>"
 		info_text += "<div style='margin-top:6px'>[charge_percent <= 20 ? "Работает энергосберегающий режим. Ожидается торможение физических узлов" : "Система питания в норме"].</div>"
 	else
 		info_text += "<div style='margin-top:6px'><b>Батарея не установлена.</b></div>"
+	if(!isnull(report.reserve_percent))
+		info_text += "<div>Внутренний запас питания: [report.reserve_percent]%.</div>"
+	if((power_capabilities & POWER_CAP_SUPPLIED) && (power_capabilities & POWER_CAP_RESERVE))
+		info_text += span_notice("Тело работает от резервного источника.")
+	qdel(report)
 	to_chat(H, examine_block(info_text))
 /////////////////////////////////////////
 
@@ -986,9 +994,6 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/splash)
 /atom/movable/screen/synth
 	invisibility = INVISIBILITY_ABSTRACT
 
-/atom/movable/screen/synth/proc/update_counter(mob/living/carbon/human/owner)
-	invisibility = 0
-
 /atom/movable/screen/synth/coolant_counter
 	icon = 'icons/mob/screen_synth.dmi'
 	name = "Система гидравлической жидкости" // BLUEMOON EDIT - написал "гидравлическая жидкость"
@@ -1001,8 +1006,9 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/splash)
 	. = ..()
 	show_stats()
 
-/atom/movable/screen/synth/coolant_counter/update_counter(mob/living/carbon/owner)
-	..()
+/atom/movable/screen/synth/coolant_counter/proc/update_counter(mob/living/carbon/owner)
+	if(invisibility || QDELETED(owner))
+		return
 	var/valuecolor = "#ff2525"
 	if(owner.stat == DEAD)
 		maptext = MAPTEXT("<div align='center' valign='middle' style='position:relative; top:0px; left:6px'><font color='[valuecolor]'>ERR-0F</font></div>")
@@ -1011,8 +1017,11 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/splash)
 	var/coolant_efficiency
 	var/coolant
 	if(!jammed)
-		coolant_efficiency = owner.get_cooling_efficiency()
-		coolant = owner.blood_volume
+		var/datum/thermal_regulation/model = thermal_regulation_for(owner)
+		if(QDELETED(owner) || QDELETED(src) || invisibility)
+			return
+		coolant_efficiency = model.cooling_efficiency(owner, model.ambient_efficiency(owner, owner.loc?.return_air()))
+		coolant = model.coolant_level(owner)
 	else
 		coolant_efficiency = rand(1, 15) / 10
 		coolant = rand(1, 600)
@@ -1041,41 +1050,34 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/splash)
 			efficiency_suffix = "4"
 		else
 			efficiency_suffix = "5"
-	var/obj/item/organ/lungs/ipc/L = owner.getorganslot(ORGAN_SLOT_LUNGS)
-	if(istype(L) && L.is_cooling)
-		state_suffix = "2"
-	else
-		state_suffix = "1"
+	var/status = SEND_SIGNAL(owner, COMSIG_CARBON_COOLING_STATUS)
+	state_suffix = (status & COOLING_ACTIVE) ? "2" : "1"
 	icon_state = "coolant-[efficiency_suffix]-[state_suffix]"
 
-/atom/movable/screen/synth/coolant_counter/proc/show_stats(mob/user)
-	var/mob/living/carbon/human/owner = hud.mymob
-	if(owner.stat == DEAD)
+/atom/movable/screen/synth/coolant_counter/proc/show_stats()
+	var/mob/living/carbon/owner = hud?.mymob
+	if(QDELETED(owner) || owner.stat == DEAD || owner != usr || invisibility)
 		return
 	var/coolant
 	var/total_efficiency
 	var/environ_efficiency
-	var/suitlink_efficiency
 	if(!jammed)
-		coolant = owner.blood_volume
-		total_efficiency = owner.get_cooling_efficiency()
-		environ_efficiency = owner.get_environment_cooling_efficiency()
-		suitlink_efficiency = owner.check_suitlinking() // BLUEMOON TODO REDO - suitlink больше нет у синтетиков
+		var/datum/thermal_regulation/model = thermal_regulation_for(owner)
+		if(QDELETED(owner) || QDELETED(src) || invisibility)
+			return
+		coolant = model.coolant_level(owner)
+		environ_efficiency = model.ambient_efficiency(owner, owner.loc?.return_air())
+		total_efficiency = model.cooling_efficiency(owner, environ_efficiency)
 	else
 		coolant = rand(1, 600)
 		total_efficiency = rand(1, 15) / 10
 		environ_efficiency = rand(1, 20) / 10
-	if(isliving(usr))
-		var/mob/living/L = usr
-		var/info_text = ""
-		info_text += span_info("<div align=center><b>Диагностика систем охлаждения</b></div>")
-		info_text += "<hr>"
-		info_text += "<div style='margin-top:6px'>Кол-во гидравлической жидкости: [span_notice("[coolant]u")], <b>[round(coolant / (BLOOD_VOLUME_NORMAL * owner.blood_ratio) * 100, 0.1)]%</b>.</div>"
-		info_text += "<div style='margin-top:6px'>Эффективность охлаждения: <b>[round(total_efficiency * 100, 0.1)]%</b>.</div>"
-		info_text += "<div style='margin-top:6px'>[suitlink_efficiency ? "<font color='green'>Обнаружен активный suit-линк</font>, \
-		обеспечивающий <font color='green'>[suitlink_efficiency * 100]%</font> охладительной эффективности." : \
-		"Охладительная мощность атмосферы: <b>[round(environ_efficiency * 100, 0.1)]%</b>."]</div>"
-		to_chat(L, examine_block(info_text))
+	var/info_text = span_info("<div align=center><b>Диагностика систем охлаждения</b></div>")
+	info_text += "<hr>"
+	info_text += "<div style='margin-top:6px'>Гидравлическая жидкость — [span_notice("[coolant] ед.")], <b>[round(coolant / (BLOOD_VOLUME_NORMAL * owner.blood_ratio) * 100, 0.1)]%</b>.</div>"
+	info_text += "<div style='margin-top:6px'>Эффективность охлаждения — <b>[round(total_efficiency * 100, 0.1)]%</b>.</div>"
+	info_text += "<div style='margin-top:6px'>Эффективность теплообмена с атмосферой — <b>[round(environ_efficiency * 100, 0.1)]%</b>.</div>"
+	to_chat(owner, examine_block(info_text))
 
 /atom/movable/screen/synth/coolant_counter/proc/jam(amount, cap = 20)
 	if(jammed > cap)	//Preserve previous more impactful event.

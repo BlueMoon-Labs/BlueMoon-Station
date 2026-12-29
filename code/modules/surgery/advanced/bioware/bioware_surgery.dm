@@ -3,7 +3,7 @@
 	is_healing = FALSE // BLUEMOON ADD
 	var/bioware_target = BIOWARE_GENERIC
 
-/datum/surgery/advanced/bioware/can_start(mob/user, mob/living/carbon/human/target, obj/item/tool)
+/datum/surgery/advanced/bioware/can_start(mob/user, mob/living/carbon/human/target, obj/item/tool, limb_id)
 	if(!..())
 		return FALSE
 	if(!istype(target))

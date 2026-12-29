@@ -318,7 +318,7 @@
 	H.dna.update_ui_block(DNA_FACIAL_HAIR_COLOR_BLOCK)
 	H.dna.features["legs"] = "Plantigrade"
 	H.dna.species.mutant_bodyparts["legs"] = "Plantigrade"
-	H.Digitigrade_Leg_Swap(TRUE)
+	SEND_SIGNAL(H, COMSIG_HUMAN_BODY_FORM_CHANGED, TRUE)
 	H.update_body()
 	H.update_hair()
 

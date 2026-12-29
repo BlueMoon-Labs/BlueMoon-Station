@@ -369,7 +369,7 @@
 	if(rat_horde)
 		rat_horde.issue_order(RAT_ORDER_PLAY, target, get_turf(target))
 
-/datum/quirk/rat_whisperer/transfer_mob(mob/living/to_mob)
+/datum/quirk/rat_whisperer/transfer_mob(mob/living/to_mob, defer_organs = FALSE)
 	var/mob/living/old_holder = quirk_holder
 	. = ..()
 	if(!quirk_holder || QDELETED(src) || QDELETED(quirk_holder))

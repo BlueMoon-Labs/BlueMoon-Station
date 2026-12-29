@@ -164,12 +164,13 @@
 					snowflake_tails_list[S.name] = path
 		var/new_tail = tgui_input_list(owner, "Choose your character's Tail(s):", "Tail Alteration", snowflake_tails_list)
 		if(new_tail)
-			if(QDELETED(H) || HAS_TRAIT(H, TRAIT_NAGA_ANATOMY))
+			if(QDELETED(H) || owner != H || !H.dna || !(new_tail in snowflake_tails_list) || HAS_TRAIT(H, TRAIT_NAGA_ANATOMY))
 				return
 			H.dna.features["mam_tail"] = new_tail
 			if(new_tail != "None")
 				H.dna.features["taur"] = "None"
-		H.update_body()
+			SEND_SIGNAL(H, COMSIG_HUMAN_BODY_FORM_CHANGED)
+			H.update_body()
 
 	else if (select_alteration == "Taur body")
 		var/list/snowflake_taur_list = list("Normal" = null)
@@ -187,12 +188,13 @@
 					snowflake_taur_list[S.name] = path
 		var/new_taur = tgui_input_list(owner, "Выберите вариант таврического тела:", "Изменение тела", snowflake_taur_list)
 		if(new_taur)
-			if(QDELETED(H) || (HAS_TRAIT(H, TRAIT_NAGA_ANATOMY) && !istype(GLOB.taur_list[new_taur], /datum/sprite_accessory/taur/naga)))
+			if(QDELETED(H) || owner != H || !H.dna || !(new_taur in snowflake_taur_list) || (HAS_TRAIT(H, TRAIT_NAGA_ANATOMY) && !istype(GLOB.taur_list[new_taur], /datum/sprite_accessory/taur/naga)))
 				return
 			H.dna.features["taur"] = new_taur
 			if(new_taur != "None")
 				H.dna.features["mam_tail"] = "None"
-		H.update_body()
+			SEND_SIGNAL(H, COMSIG_HUMAN_BODY_FORM_CHANGED)
+			H.update_body()
 
 	else if (select_alteration == "Penis")
 		for(var/obj/item/organ/genital/penis/X in H.internal_organs)
@@ -418,18 +420,14 @@
 				H.update_body()
 
 	else if (select_alteration == "Legs")
-		var/leg_choice = tgui_alert(owner, "Choose your character's leg type:", "Leg Type Alteration", list("Plantigrade", "Digitigrade"))
-		if(leg_choice)
-			switch(leg_choice)
-				if("Plantigrade")
-					H.dna.features["legs"] = "Plantigrade"
-					H.dna.species.mutant_bodyparts["legs"] = "Plantigrade"
-					H.Digitigrade_Leg_Swap(TRUE)
-				if("Digitigrade")
-					H.dna.features["legs"] = "Digitigrade"
-					H.dna.species.mutant_bodyparts["legs"] = "Digitigrade"
-					H.Digitigrade_Leg_Swap(FALSE)
-			H.update_body()
+		var/list/choices = list("Plantigrade", "Digitigrade")
+		var/leg_choice = tgui_alert(owner, "Выберите форму ног", "Изменение формы ног", choices)
+		if(QDELETED(H) || owner != H || !H.dna?.species || !(leg_choice in choices) || !IsAvailable(silent = TRUE))
+			return
+		H.dna.features["legs"] = leg_choice
+		H.dna.species.mutant_bodyparts["legs"] = leg_choice
+		SEND_SIGNAL(H, COMSIG_HUMAN_BODY_FORM_CHANGED, TRUE)
+		H.update_body()
 
 /// SPLURT EDIT END
 

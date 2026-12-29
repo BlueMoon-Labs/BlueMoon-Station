@@ -21,7 +21,7 @@
 	. = ..()
 	amount = base_amount
 
-/obj/item/implant/aphrodisiac_pump/implant()
+/obj/item/implant/aphrodisiac_pump/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE, preserve = FALSE)
 	. = ..()
 	//Родитель мог отказать (COMPONENT_STOP_IMPLANTING, несовместимая цель):
 	//насос без носителя иначе качает в никуда из имплантера каждые 2 секунды
@@ -30,7 +30,8 @@
 
 /obj/item/implant/aphrodisiac_pump/removed(source, silent = FALSE, special = 0)
 	. = ..()
-	STOP_PROCESSING(SSobj, src)
+	if(.)
+		STOP_PROCESSING(SSobj, src)
 
 /obj/item/implant/aphrodisiac_pump/proc/pump(amt)
 	if(imp_in && iscarbon(imp_in))

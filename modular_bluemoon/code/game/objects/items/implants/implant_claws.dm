@@ -267,11 +267,10 @@
 /mob/living/carbon/proc/update_dull_claws_mood()
 	if(QDELETED(src))
 		return
-	var/obj/item/organ/cyberimp/arm/claws/left = getorganslot(ORGAN_SLOT_LEFT_ARM_AUG)
-	var/obj/item/organ/cyberimp/arm/claws/right = getorganslot(ORGAN_SLOT_RIGHT_ARM_AUG)
-	if((istype(left) && left.has_dull_claws()) || (istype(right) && right.has_dull_claws()))
-		SEND_SIGNAL(src, COMSIG_ADD_MOOD_EVENT, "dull_claws", /datum/mood_event/dull_claws)
-		return
+	for(var/obj/item/organ/cyberimp/arm/claws/module in internal_organs)
+		if(!QDELETED(module) && module.has_dull_claws())
+			SEND_SIGNAL(src, COMSIG_ADD_MOOD_EVENT, "dull_claws", /datum/mood_event/dull_claws)
+			return
 	for(var/obj/item/kitchen/knife/claws/natural/claws in held_items)
 		if(!QDELETED(claws) && claws.is_fully_dull())
 			SEND_SIGNAL(src, COMSIG_ADD_MOOD_EVENT, "dull_claws", /datum/mood_event/dull_claws)

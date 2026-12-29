@@ -1207,7 +1207,7 @@
 /area/ruin/space/has_grav/bluemoon/port_tarkon/comms)
 "fM" = (
 /obj/structure/lattice/catwalk,
-/obj/item/organ/zombie_infection/nodamage,
+/obj/item/organ/infection/romerol/nodamage,
 /obj/structure/cable{
 	icon_state = "2-8"
 	},

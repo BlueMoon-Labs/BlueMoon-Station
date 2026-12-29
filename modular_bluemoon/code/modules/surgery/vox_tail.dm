@@ -35,12 +35,6 @@
 		return
 	return ..()
 
-/obj/item/bodypart/vox_tail/attach_limb(mob/living/carbon/C, special)
-	if(QDELETED(C) || !isvox(C) || owner || C.get_bodypart(BODY_ZONE_TAIL))
-		return FALSE
-	..()
-	return owner == C
-
 /obj/item/bodypart/vox_tail/drop_limb(special, dismembered, voluntary)
 	var/mob/living/carbon/human/old_owner = owner
 	reset_wagging() // Bluemoon ADD: The parent redraws after detaching.
@@ -83,25 +77,6 @@
 /mob/living/carbon/human/proc/can_receive_vox_tail()
 	return isvox(src) && !get_bodypart(BODY_ZONE_TAIL)
 
-/mob/living/carbon/human/proc/grow_vox_tail()
-	if(!can_receive_vox_tail())
-		return FALSE
-	var/obj/item/bodypart/vox_tail/tail = new
-	if(tail.attach_limb(src, special = TRUE))
-		return TRUE
-	qdel(tail)
-	return FALSE
-
-/mob/living/carbon/human/regenerate_limb(limb_zone, noheal)
-	if(limb_zone == BODY_ZONE_TAIL)
-		return grow_vox_tail()
-	return ..()
-
-/mob/living/carbon/human/regenerate_limbs(noheal = FALSE, list/excluded_limbs = list())
-	. = ..()
-	if(isvox(src) && !(BODY_ZONE_TAIL in excluded_limbs))
-		. += regenerate_limb(BODY_ZONE_TAIL, noheal)
-
 /atom/movable/screen/zone_sel/proc/get_zone_overlay_icon(zone) // Bluemoon ADD
 	return zone == BODY_ZONE_TAIL ? 'modular_bluemoon/icons/mob/hud/vox_tail_zone.dmi' : overlay_icon
 
@@ -112,7 +87,7 @@
 	possible_locs = list(BODY_ZONE_TAIL)
 	requires_bodypart_type = 0
 
-/datum/surgery/amputation/vox_tail/can_start(mob/user, mob/living/carbon/target, obj/item/tool)
+/datum/surgery/amputation/vox_tail/can_start(mob/user, mob/living/carbon/target, obj/item/tool, limb_id)
 	return isvox(target) && istype(target.get_bodypart(BODY_ZONE_TAIL), /obj/item/bodypart/vox_tail) && ..()
 
 /datum/surgery/prosthetic_replacement/vox_tail // Bluemoon ADD
@@ -120,19 +95,18 @@
 	desc = "Позволяет вернуть отделённый хвост. Урон принесённого хвоста сохраняется."
 	target_mobtypes = list(/mob/living/carbon/human)
 	possible_locs = list(BODY_ZONE_TAIL)
-	steps = list(/datum/surgery_step/incise, /datum/surgery_step/clamp_bleeders, /datum/surgery_step/retract_skin, /datum/surgery_step/attach_vox_tail)
+	steps = list(/datum/surgery_step/incise, /datum/surgery_step/clamp_bleeders, /datum/surgery_step/retract_skin, /datum/surgery_step/replace_limb/add_prosthetic/vox_tail)
 	ignore_clothes = TRUE
 
-/datum/surgery/prosthetic_replacement/vox_tail/can_start(mob/user, mob/living/carbon/target, obj/item/tool)
+/datum/surgery/prosthetic_replacement/vox_tail/can_start(mob/user, mob/living/carbon/target, obj/item/tool, limb_id)
 	var/mob/living/carbon/human/human = target
 	return istype(human) && human.can_receive_vox_tail() && ..()
 
-/datum/surgery_step/attach_vox_tail // Bluemoon ADD
-	parent_type = /datum/surgery_step/add_prosthetic
+/datum/surgery_step/replace_limb/add_prosthetic/vox_tail // Bluemoon ADD
 	name = "Пришить хвост вокса"
 	implements = list(/obj/item/bodypart/vox_tail = 100)
 
-/datum/surgery_step/attach_vox_tail/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
+/datum/surgery_step/replace_limb/add_prosthetic/vox_tail/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	var/mob/living/carbon/human/human = target
 	if(!istype(human) || !human.can_receive_vox_tail())
 		return -1
@@ -140,7 +114,7 @@
 		"[user] начинает пришивать хвост [target].",
 		"[user] начинает пришивать хвост [target].")
 
-/datum/surgery_step/attach_vox_tail/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
+/datum/surgery_step/replace_limb/add_prosthetic/vox_tail/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	var/mob/living/carbon/human/human = target
 	var/obj/item/bodypart/vox_tail/tail = tool
 	if(!istype(human) || !human.can_receive_vox_tail() || !istype(tail) || !user.temporarilyRemoveItemFromInventory(tail))

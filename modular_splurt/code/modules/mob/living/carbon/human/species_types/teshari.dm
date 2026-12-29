@@ -4,6 +4,28 @@
 #define TESHARI_HEATMOD 1.3
 #define TESHARI_COLDMOD 0.67 // Except cold.
 #define TESHARI_DAMAGE_SLOWDOWN_THRESHOLD 30 // Минимальный порог урона для замедления
+#define TESHARI_MAX_HEALTH 50
+#define TESHARI_HUNGER_MULTIPLIER 2
+
+// Тешари и ксенохимеры используют общий сонар. Команды, которыми тело уже
+// владело до превращения, при смене расы остаются у их исходного владельца.
+/datum/species/mammal
+	var/list/granted_species_verbs
+
+/datum/species/mammal/proc/grant_species_verbs(mob/living/carbon/human/owner, list/commands)
+	for(var/command in commands)
+		if(!(command in owner.verbs))
+			LAZYADD(granted_species_verbs, command)
+	if(length(granted_species_verbs))
+		add_verb(owner, granted_species_verbs)
+
+/datum/species/mammal/proc/revoke_species_verbs(mob/living/carbon/human/owner)
+	if(!length(granted_species_verbs))
+		return
+	if(owner.sonar_markers && (/mob/living/carbon/human/proc/sonar_ping in granted_species_verbs))
+		owner.remove_sonar_markers(owner.sonar_markers)
+	remove_verb(owner, granted_species_verbs)
+	granted_species_verbs = null
 
 
 /datum/species/mammal/teshari
@@ -38,16 +60,35 @@
 	heatmod = TESHARI_HEATMOD
 	brutemod = TESHARI_BRUTEMOD
 	burnmod = TESHARI_BURNMOD
+	var/health_delta
 
 
 /datum/species/mammal/teshari/on_species_gain(mob/living/carbon/human/C, datum/species/old_species, pref_load)
 	. = ..()
-	if(ishuman(C))
-		C.verbs += /mob/living/carbon/human/proc/sonar_ping
-		C.verbs += /mob/living/carbon/human/proc/hide
-		C.setMaxHealth(50)
-		C.physiology.hunger_mod *= 2
-		C.add_movespeed_modifier(/datum/movespeed_modifier/teshari)
+	if(!ishuman(C) || !isnull(health_delta))
+		return
+	grant_species_verbs(C, list(/mob/living/carbon/human/proc/sonar_ping, /mob/living/carbon/human/proc/hide))
+	// При потере вида возвращаем только разницу, чтобы сохранить последующие прибавки.
+	health_delta = C.maxHealth - TESHARI_MAX_HEALTH
+	C.setMaxHealth(TESHARI_MAX_HEALTH)
+	C.physiology.hunger_mod *= TESHARI_HUNGER_MULTIPLIER
+	C.add_movespeed_modifier(/datum/movespeed_modifier/teshari)
+
+/datum/species/mammal/teshari/on_species_loss(mob/living/carbon/human/C, datum/species/new_species, pref_load)
+	if(ishuman(C) && !isnull(health_delta))
+		if(C.hiding && LAZYFIND(granted_species_verbs, /mob/living/carbon/human/proc/hide))
+			C.stop_teshari_hiding()
+		revoke_species_verbs(C)
+		if(!QDELETED(C))
+			C.setMaxHealth(max(1, C.maxHealth + health_delta))
+			if(C.physiology)
+				C.physiology.hunger_mod /= TESHARI_HUNGER_MULTIPLIER
+			C.remove_movespeed_modifier(/datum/movespeed_modifier/teshari)
+		health_delta = null
+	return ..()
+
+#undef TESHARI_MAX_HEALTH
+#undef TESHARI_HUNGER_MULTIPLIER
 
 // Переопределяем spec_updatehealth для Тешари с порогом урона
 /datum/species/mammal/teshari/spec_updatehealth(mob/living/carbon/human/H)
@@ -76,9 +117,9 @@
 
 /datum/language_holder/teshari
 	understood_languages = list(/datum/language/common = list(LANGUAGE_ATOM),
-								/datum/language/modular_splurt/avian = list(LANGUAGE_ATOM))
+								/datum/language/modular_splurt/avian = list(LANGUAGE_SPECIES))
 	spoken_languages = list(/datum/language/common = list(LANGUAGE_ATOM),
-							/datum/language/modular_splurt/avian = list(LANGUAGE_ATOM))
+							/datum/language/modular_splurt/avian = list(LANGUAGE_SPECIES))
 
 /datum/language/schechi
 
@@ -142,6 +183,13 @@
 	var/next_sonar_ping = 0
 	var/hiding = 0
 	var/list/sonar_markers // Список активных маркеров для очистки
+	var/sonar_update_timer
+	var/sonar_cleanup_timer
+
+/mob/living/carbon/human/proc/stop_teshari_hiding()
+	RESET_PLANE_EXPLICIT(src, src)
+	layer = initial(layer)
+	hiding = FALSE
 
 /mob/living/carbon/human/proc/hide()
 	set name = "Hide"
@@ -152,10 +200,8 @@
 		return
 
 	if(hiding)
-		RESET_PLANE_EXPLICIT(src, src)
-		layer = initial(layer)
-		to_chat(usr, "<span class='notice'>You have stopped hiding.</span>")
-		hiding = 0
+		stop_teshari_hiding()
+		to_chat(src, span_notice("Вы перестали прятаться."))
 	else
 		hiding = 1
 		layer = BELOW_OBJ_LAYER
@@ -228,10 +274,10 @@
 	sonar_markers = markers
 
 	// Обновляем позиции маркеров
-	addtimer(CALLBACK(src, PROC_REF(update_sonar_positions), markers, start_x, start_y, start_z, 0), 0.1 SECONDS)
+	sonar_update_timer = addtimer(CALLBACK(src, PROC_REF(update_sonar_positions), markers, start_x, start_y, start_z, 0), 0.1 SECONDS, TIMER_STOPPABLE)
 
 	// Удаляем через 3 секунды
-	addtimer(CALLBACK(src, PROC_REF(remove_sonar_markers), markers), 3 SECONDS)
+	sonar_cleanup_timer = addtimer(CALLBACK(src, PROC_REF(remove_sonar_markers), markers), 3 SECONDS, TIMER_STOPPABLE)
 
 	if(!heard_something)
 		to_chat(src, "<span class='notice'>Вы ничего не слышите кроме как себя.</span>")
@@ -240,6 +286,9 @@
 
 // Рекурсивное обновление позиций маркеров
 /mob/living/carbon/human/proc/update_sonar_positions(list/markers, start_x, start_y, start_z, iteration)
+	if(markers != sonar_markers)
+		return
+	sonar_update_timer = null
 	if(iteration >= 30 || !client) // 30 итераций = 3 секунды
 		return
 
@@ -248,7 +297,7 @@
 			marker.update_position(src, start_x, start_y, start_z)
 
 	// Следующая итерация через 0.1 секунды
-	addtimer(CALLBACK(src, PROC_REF(update_sonar_positions), markers, start_x, start_y, start_z, iteration + 1), 0.1 SECONDS)
+	sonar_update_timer = addtimer(CALLBACK(src, PROC_REF(update_sonar_positions), markers, start_x, start_y, start_z, iteration + 1), 0.1 SECONDS, TIMER_STOPPABLE)
 
 // Удаление маркеров
 /mob/living/carbon/human/proc/remove_sonar_markers(list/markers)
@@ -263,6 +312,12 @@
 	markers.Cut()
 	if(sonar_markers == markers)
 		sonar_markers = null
+		if(sonar_update_timer)
+			deltimer(sonar_update_timer)
+			sonar_update_timer = null
+		if(sonar_cleanup_timer)
+			deltimer(sonar_cleanup_timer)
+			sonar_cleanup_timer = null
 
 /atom/movable/screen/sonar_ping
 	name = ""

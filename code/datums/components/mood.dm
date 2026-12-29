@@ -386,19 +386,14 @@
 
 
 /datum/component/mood/proc/HandleNutrition(mob/living/L)
-	if(isethereal(L))
-		HandleCharge(L)
-	if(HAS_TRAIT(L, TRAIT_NOHUNGER))
-		return FALSE //no mood events for nutrition
-	if(isrobotic(L) && ishuman(L))
-		var/mob/living/carbon/human/H = L
-		if(H.synth_battery && !QDELETED(H.synth_battery))
-			HandleSynthCharge(H)
-			return
+	SHOULD_CALL_PARENT(TRUE)
+	if(SEND_SIGNAL(L, COMSIG_CARBON_NUTRITION_MOOD, src) & COMPONENT_NUTRITION_APPLIED)
+		return
+	if(QDELETED(src) || QDELETED(L) || HAS_TRAIT(L, TRAIT_NOHUNGER))
+		return FALSE
 	switch(L.nutrition)
 		if(NUTRITION_LEVEL_FULL to INFINITY)
-			if(!(HAS_TRAIT(L, TRAIT_INCUBUS) || HAS_TRAIT(L, TRAIT_SUCCUBUS)))
-			//No bad fat mood for incubi/succubi, voracious gets a positive mood in needs_events.dm
+			if(!(SEND_SIGNAL(L, COMSIG_CARBON_NUTRITION_RULES) & NUTRITION_SKIP_FULL_MOOD) && !QDELETED(src) && !QDELETED(L))
 				add_event(null, "nutrition", /datum/mood_event/fat)
 		if(NUTRITION_LEVEL_WELL_FED to NUTRITION_LEVEL_FULL)
 			add_event(null, "nutrition", /datum/mood_event/wellfed)
@@ -425,35 +420,6 @@
 			add_event(null, "thirst", /datum/mood_event/thirsty)
 		if(0 to THIRST_LEVEL_PARCHED)
 			add_event(null, "thirst", /datum/mood_event/dehydrated)
-
-/// Настроение синтетика привязано к проценту заряда батареи и использует те же пороги,
-/// что и диагностика HUD: низкий заряд до 20%, средний до 60%, высокий выше.
-/datum/component/mood/proc/HandleSynthCharge(mob/living/carbon/human/H)
-	switch(H.synth_battery.percent())
-		if(0 to 20)
-			add_event(null, "nutrition", /datum/mood_event/starving)
-		if(20 to 60)
-			clear_event(null, "nutrition")
-		if(100 to INFINITY)
-			add_event(null, "nutrition", /datum/mood_event/wellfed)
-		else
-			add_event(null, "nutrition", /datum/mood_event/fed)
-
-/datum/component/mood/proc/HandleCharge(mob/living/carbon/human/H)
-	var/datum/species/ethereal/E = H.dna.species
-	switch(E.get_charge(H))
-		if(ETHEREAL_CHARGE_NONE to ETHEREAL_CHARGE_LOWPOWER)
-			add_event(null, "charge", /datum/mood_event/decharged)
-		if(ETHEREAL_CHARGE_LOWPOWER to ETHEREAL_CHARGE_NORMAL)
-			add_event(null, "charge", /datum/mood_event/lowpower)
-		if(ETHEREAL_CHARGE_NORMAL to ETHEREAL_CHARGE_ALMOSTFULL)
-			clear_event(null, "charge")
-		if(ETHEREAL_CHARGE_ALMOSTFULL to ETHEREAL_CHARGE_FULL)
-			add_event(null, "charge", /datum/mood_event/charged)
-		if(ETHEREAL_CHARGE_FULL to ETHEREAL_CHARGE_OVERLOAD)
-			add_event(null, "charge", /datum/mood_event/overcharged)
-		if(ETHEREAL_CHARGE_OVERLOAD to ETHEREAL_CHARGE_DANGEROUS)
-			add_event(null, "charge", /datum/mood_event/supercharged)
 
 /datum/component/mood/proc/update_beauty(datum/source, area/A)
 	if(A.outdoors) //if we're outside, we don't care.

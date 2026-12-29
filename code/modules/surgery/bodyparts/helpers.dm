@@ -7,28 +7,27 @@
 
 	if(!zone)
 		zone = BODY_ZONE_CHEST
-	if(zone == BODY_ZONE_R_LEG && HAS_TRAIT(src, TRAIT_NAGA_ANATOMY))
-		zone = BODY_ZONE_L_LEG
-	for(var/X in bodyparts)
-		var/obj/item/bodypart/L = X
-		if(L.body_zone == zone)
-			return L
+	zone = limb_aliases?[zone] || zone
+	// Именованное место остаётся пустым при ампутации, даже если рядом есть ещё одна такая же часть.
+	if(limb_slots?[zone])
+		return limbs_by_id?[zone]
+	for(var/obj/item/bodypart/part as anything in bodyparts)
+		if(part.body_zone == zone)
+			return part
 
 ///Get the bodypart for whatever hand we have active, Only relevant for carbons
 /mob/proc/get_active_hand()
 	return FALSE
 
 /mob/living/carbon/get_active_hand()
-	var/which_hand = BODY_ZONE_PRECISE_L_HAND
-	if(!(active_hand_index % 2))
-		which_hand = BODY_ZONE_PRECISE_R_HAND
-	return get_bodypart(check_zone(which_hand))
+	if(active_hand_index > 0 && active_hand_index <= length(hand_bodyparts))
+		return hand_bodyparts[active_hand_index]
 
 /mob/living/carbon/has_hand_for_held_index(i)
-	if(i)
-		var/obj/item/bodypart/L = hand_bodyparts[i]
-		if(L && !L.disabled)
-			return L
+	if(i > 0 && i <= length(hand_bodyparts))
+		var/obj/item/bodypart/hand = hand_bodyparts[i]
+		if(hand && !hand.disabled)
+			return hand
 	return FALSE
 
 /mob/living/carbon/put_in_hand(obj/item/I, hand_index, forced = FALSE, ignore_anim = TRUE)
@@ -120,8 +119,6 @@
 	return 2
 
 /mob/living/carbon/get_num_legs(check_disabled = TRUE)
-	if(HAS_TRAIT(src, TRAIT_NAGA_ANATOMY))
-		return 0
 	. = 0
 	for(var/X in bodyparts)
 		var/obj/item/bodypart/affecting = X
@@ -137,14 +134,14 @@
 	return get_num_legs(check_disabled)
 
 /mob/living/carbon/get_num_supporting_limbs(check_disabled = TRUE)
-	if(HAS_TRAIT(src, TRAIT_NAGA_ANATOMY))
-		if(check_disabled && mind && !HAS_MIND_TRAIT(src, TRAIT_NAGA_LOCOMOTION))
-			return 0
-		var/obj/item/bodypart/tail = get_bodypart(BODY_ZONE_L_LEG)
-		return (tail && (!check_disabled || !tail.disabled)) ? 2 : 0
-	if(check_disabled && ishuman(src) && HAS_MIND_TRAIT(src, TRAIT_NAGA_LOCOMOTION))
+	if(check_disabled && ishuman(src) && mind && (HAS_TRAIT(src, TRAIT_NAGA_ANATOMY) != HAS_MIND_TRAIT(src, TRAIT_NAGA_LOCOMOTION)))
 		return 0
-	return ..()
+	. = 0
+	for(var/obj/item/bodypart/part as anything in bodyparts)
+		if(check_disabled && part.disabled)
+			continue
+		var/datum/limb_slot/place = limb_slots?[part.limb_slot_id]
+		. += place?.support
 
 //sometimes we want to ignore that we don't have the required amount of legs.
 /mob/proc/get_leg_ignore()
@@ -162,49 +159,23 @@
 	return list()
 
 /mob/living/carbon/get_missing_limbs(exclude_head = FALSE)
-	var/list/full = list(BODY_ZONE_HEAD, BODY_ZONE_CHEST, BODY_ZONE_R_ARM, BODY_ZONE_L_ARM, BODY_ZONE_R_LEG, BODY_ZONE_L_LEG)
-	if(HAS_TRAIT(src, TRAIT_NAGA_ANATOMY))
-		full -= BODY_ZONE_R_LEG
-	for(var/zone in full)
-		if(exclude_head && zone == BODY_ZONE_HEAD) //this is needed in case we don't care for the lack of a dullahan's head or something.
-			full -= zone
+	. = list()
+	for(var/id in limb_slots)
+		var/datum/limb_slot/place = limb_slots[id]
+		if(!place.report_missing || (exclude_head && place.zone == BODY_ZONE_HEAD))
 			continue
-		if(get_bodypart(zone))
-			full -= zone
-	return full
-
-/mob/living/carbon/alien/larva/get_missing_limbs(exclude_head = FALSE)
-	var/list/full = list(BODY_ZONE_HEAD, BODY_ZONE_CHEST)
-	for(var/zone in full)
-		if(exclude_head && zone == BODY_ZONE_HEAD) //I guess????
-			full -= zone
-			continue
-		if(get_bodypart(zone))
-			full -= zone
-	return full
+		if(!limbs_by_id[id])
+			. += id
 
 /mob/living/proc/get_disabled_limbs()
 	return list()
 
 /mob/living/carbon/get_disabled_limbs()
-	var/list/full = list(BODY_ZONE_HEAD, BODY_ZONE_CHEST, BODY_ZONE_R_ARM, BODY_ZONE_L_ARM, BODY_ZONE_R_LEG, BODY_ZONE_L_LEG)
-	if(HAS_TRAIT(src, TRAIT_NAGA_ANATOMY))
-		full -= BODY_ZONE_R_LEG
-	var/list/disabled = list()
-	for(var/zone in full)
-		var/obj/item/bodypart/affecting = get_bodypart(zone)
-		if(affecting && affecting.disabled)
-			disabled += zone
-	return disabled
-
-/mob/living/carbon/alien/larva/get_disabled_limbs()
-	var/list/full = list(BODY_ZONE_HEAD, BODY_ZONE_CHEST)
-	var/list/disabled = list()
-	for(var/zone in full)
-		var/obj/item/bodypart/affecting = get_bodypart(zone)
-		if(affecting && affecting.disabled)
-			disabled += zone
-	return disabled
+	. = list()
+	for(var/obj/item/bodypart/part as anything in bodyparts)
+		var/datum/limb_slot/place = limb_slots?[part.limb_slot_id]
+		if(part.disabled && place?.report_missing)
+			. += part.limb_slot_id
 
 ///Remove a specific embedded item from the carbon mob
 /mob/living/carbon/proc/remove_embedded_object(obj/item/I)
@@ -226,107 +197,19 @@
 			return TRUE
 
 
-//Helper for quickly creating a new limb - used by augment code in species.dm spec_attacked_by
+// Тип для регенерации берём из той же схемы, которая создала тело.
 /mob/living/carbon/proc/newBodyPart(zone, robotic, fixed_icon)
-	var/obj/item/bodypart/L
-	switch(zone)
-		if(BODY_ZONE_L_ARM)
-			L = new /obj/item/bodypart/l_arm()
-		if(BODY_ZONE_R_ARM)
-			L = new /obj/item/bodypart/r_arm()
-		if(BODY_ZONE_HEAD)
-			L = new /obj/item/bodypart/head()
-		if(BODY_ZONE_L_LEG)
-			L = new /obj/item/bodypart/l_leg()
-		if(BODY_ZONE_R_LEG)
-			L = new /obj/item/bodypart/r_leg()
-		if(BODY_ZONE_CHEST)
-			L = new /obj/item/bodypart/chest()
-	if(L)
-		L.update_limb(fixed_icon, src)
-		if(robotic)
-			L.change_bodypart_status(BODYPART_ROBOTIC)
-			L.body_markings = null
-	. = L
-
-/mob/living/carbon/monkey/newBodyPart(zone, robotic, fixed_icon)
-	var/obj/item/bodypart/L
-	switch(zone)
-		if(BODY_ZONE_L_ARM)
-			L = new /obj/item/bodypart/l_arm/monkey()
-		if(BODY_ZONE_R_ARM)
-			L = new /obj/item/bodypart/r_arm/monkey()
-		if(BODY_ZONE_HEAD)
-			L = new /obj/item/bodypart/head/monkey()
-		if(BODY_ZONE_L_LEG)
-			L = new /obj/item/bodypart/l_leg/monkey()
-		if(BODY_ZONE_R_LEG)
-			L = new /obj/item/bodypart/r_leg/monkey()
-		if(BODY_ZONE_CHEST)
-			L = new /obj/item/bodypart/chest/monkey()
-	if(L)
-		L.update_limb(fixed_icon, src)
-		if(robotic)
-			L.change_bodypart_status(BODYPART_ROBOTIC)
-	. = L
-
-/mob/living/carbon/alien/larva/newBodyPart(zone, robotic, fixed_icon)
-	var/obj/item/bodypart/L
-	switch(zone)
-		if(BODY_ZONE_HEAD)
-			L = new /obj/item/bodypart/head/larva()
-		if(BODY_ZONE_CHEST)
-			L = new /obj/item/bodypart/chest/larva()
-	if(L)
-		L.update_limb(fixed_icon, src)
-		if(robotic)
-			L.change_bodypart_status(BODYPART_ROBOTIC)
-	. = L
-
-/mob/living/carbon/alien/humanoid/newBodyPart(zone, robotic, fixed_icon)
-	var/obj/item/bodypart/L
-	switch(zone)
-		if(BODY_ZONE_L_ARM)
-			L = new /obj/item/bodypart/l_arm/alien()
-		if(BODY_ZONE_R_ARM)
-			L = new /obj/item/bodypart/r_arm/alien()
-		if(BODY_ZONE_HEAD)
-			L = new /obj/item/bodypart/head/alien()
-		if(BODY_ZONE_L_LEG)
-			L = new /obj/item/bodypart/l_leg/alien()
-		if(BODY_ZONE_R_LEG)
-			L = new /obj/item/bodypart/r_leg/alien()
-		if(BODY_ZONE_CHEST)
-			L = new /obj/item/bodypart/chest/alien()
-	if(L)
-		L.update_limb(fixed_icon, src)
-		if(robotic)
-			L.change_bodypart_status(BODYPART_ROBOTIC)
-	. = L
-
-/mob/living/carbon/proc/Digitigrade_Leg_Swap(swap_back)
-	for(var/X in bodyparts)
-		var/obj/item/bodypart/O = X
-		if((O.body_part == LEG_LEFT || O.body_part == LEG_RIGHT) && ((!O.use_digitigrade && !swap_back) || (O.use_digitigrade && swap_back)))
-			O.use_digitigrade = swap_back ? NOT_DIGITIGRADE : FULL_DIGITIGRADE
-			O.update_limb(FALSE, src)
-
-	if(ishuman(src))
-		var/mob/living/carbon/human/H = src
-		//skyrat edit
-		if(H.w_shirt || H.w_top)
-			H.update_inv_w_shirt()
-		if(H.w_socks)
-			H.update_inv_w_socks()
-		if(H.w_underwear)
-			H.update_inv_w_underwear()
-		//
-		if(H.w_uniform)
-			H.update_inv_w_uniform()
-		if(H.shoes)
-			H.update_inv_shoes()
-		if(H.wear_suit)
-			H.update_inv_wear_suit()
+	var/datum/limb_slot/place = limb_slots?[zone]
+	if(!place)
+		return null
+	var/obj/item/bodypart/part = new place.part_type()
+	part.limb_slot_id = zone
+	part.held_index = place.hand_index
+	part.update_limb(fixed_icon, src)
+	if(robotic)
+		part.change_bodypart_status(BODYPART_ROBOTIC)
+		part.body_markings = null
+	return part
 
 /mob/living/carbon/proc/get_body_parts_flags()
 	for(var/X in bodyparts)

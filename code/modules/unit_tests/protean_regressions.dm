@@ -181,3 +181,69 @@
 /datum/unit_test/protean_tongue_ph/proc/on_speech(datum/source, list/speech_args)
 	SIGNAL_HANDLER
 	speech_count++
+
+/datum/unit_test/protean_assimilation/proc/reject_core(mob/living/carbon/body, obj/item/organ/organ)
+	SIGNAL_HANDLER
+	if(istype(organ, /obj/item/organ/brain/protean))
+		organ.remove_for_transformation()
+
+/datum/unit_test/protean_assimilation/Run()
+	var/mob/living/carbon/human/protean/body = allocate(/mob/living/carbon/human/protean)
+	var/datum/species/mammal/protean/form = body.dna.species
+	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(body)
+	var/obj/item/organ/brain/protean/old_core = body.getorganslot(ORGAN_SLOT_BRAIN)
+	old_core.remove_for_transformation()
+	allocated += old_core
+	var/obj/item/organ/brain/donor = allocate(/obj/item/organ/brain)
+	TEST_ASSERT(donor.Insert(body, special = TRUE), "Чужой мозг не принят для ассимиляции.")
+	body.mind_initialize()
+	var/datum/mind/person = body.mind
+	allocated += person
+	RegisterSignal(body, COMSIG_MOB_ORGAN_ADD, PROC_REF(reject_core))
+	TEST_ASSERT(!form.assimilate_organ(body, donor), "Отклонённое ядро принято за установленное.")
+	UnregisterSignal(body, COMSIG_MOB_ORGAN_ADD)
+	TEST_ASSERT(donor.owner == body && !donor.brainmob && body.mind == person && person.current == body && !form.assimilating, "Откат не вернул мозг или переместил личность.")
+	TEST_ASSERT(!LAZYACCESS(donor.comp_lookup, COMSIG_ORGAN_REMOVED), "Возврат мозга повторно запустил отклонённую ассимиляцию.")
+	TEST_ASSERT(form.assimilate_organ(body, donor) && QDELETED(donor), "Повторная попытка ассимиляции не заменила мозг.")
+	var/obj/item/organ/brain/protean/core = body.getorganslot(ORGAN_SLOT_BRAIN)
+	TEST_ASSERT(istype(core) && core != old_core && !core.brainmob && body.mind == person && person.current == body && get_protean_modsuit(body) == suit, "Замена мозга изменила MOD или владельца личности.")
+	var/obj/item/organ/heart/foreign = allocate(/obj/item/organ/heart)
+	TEST_ASSERT(foreign.Insert(body, drop_if_replaced = FALSE), "Не удалось установить чужое сердце.")
+	foreign.Remove(TRUE)
+	var/mob/living/carbon/human/other = allocate(/mob/living/carbon/human)
+	TEST_ASSERT(foreign.Insert(other, drop_if_replaced = FALSE) && !form.assimilate_organ(body, foreign) && foreign.owner == other, "Старая форма поглотила пересаженный орган.")
+	TEST_ASSERT(!form.can_assimilate(body, core), "Наниты пытаются поглотить собственное ядро.")
+
+/datum/unit_test/protean_repair_layout/Run()
+	var/mob/living/carbon/human/body = allocate_four_arm_body(FALSE, /datum/species/mammal/protean)
+	var/obj/item/organ/brain/protean/core = body.getorganslot(ORGAN_SLOT_BRAIN)
+	TEST_ASSERT(istype(core) && core.limb_cache["upper_left"] && core.limb_cache[BODY_ZONE_L_ARM], "Кэш объединяет две левые руки.")
+	var/obj/item/bodypart/primary = body.get_bodypart(BODY_ZONE_L_ARM)
+	var/obj/item/bodypart/extra = body.get_bodypart("upper_left")
+	primary.drop_limb(TRUE)
+	extra.drop_limb(TRUE)
+	allocated += primary
+	allocated += extra
+	TEST_ASSERT(core.has_repairable_damage(body) && core.rebuild_limbs(body), "Восстановление не обнаружило обе потерянные руки.")
+	var/obj/item/bodypart/restored_primary = body.get_bodypart(BODY_ZONE_L_ARM)
+	var/obj/item/bodypart/restored_extra = body.get_bodypart("upper_left")
+	TEST_ASSERT(restored_primary && restored_extra && restored_primary != restored_extra && restored_primary.held_index == 1 && restored_extra.held_index == 3, "Ремонт объединил руки или изменил их индексы.")
+	var/obj/item/organ/eyes/robotic/transplant = allocate(/obj/item/organ/eyes/robotic)
+	TEST_ASSERT(transplant.Insert(body), "Не удалось установить совместимые донорские глаза.")
+	transplant.setOrganDamage(10)
+	TEST_ASSERT(core.rebuild_organs(body) && body.getorganslot(ORGAN_SLOT_EYES) == transplant && !transplant.damage, "Ремонт уничтожил донорский орган или оставил повреждение.")
+
+/datum/unit_test/protean_revive_interrupted/proc/remove_core(mob/living/carbon/body)
+	SIGNAL_HANDLER
+	var/obj/item/organ/brain/protean/core = body.getorganslot(ORGAN_SLOT_BRAIN)
+	core?.Remove(TRUE)
+
+/datum/unit_test/protean_revive_interrupted/Run()
+	var/mob/living/carbon/human/protean/body = allocate(/mob/living/carbon/human/protean)
+	var/obj/item/organ/brain/protean/core = body.getorganslot(ORGAN_SLOT_BRAIN)
+	core.dead = TRUE
+	body.death()
+	RegisterSignal(body, COMSIG_LIVING_REVIVE, PROC_REF(remove_core))
+	core.revive()
+	allocated += core
+	TEST_ASSERT(core.dead && !core.owner && !core.revive_timer_id && !core.revive_check_timer_id, "Прерванное оживление пометило снятое ядро живым или оставило таймер.")

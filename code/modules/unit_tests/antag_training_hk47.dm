@@ -69,10 +69,12 @@
 	program.handle_choice(session, droid, "Добавить очки")
 	TEST_ASSERT_EQUAL(role.points, ANTAG_TRAINING_POINTS, "Очки пополняются до учебного запаса.")
 
-	droid.set_nutrition(NUTRITION_LEVEL_STARVING)
+	var/obj/item/stock_parts/cell/chassis_cell = droid.get_anatomy_item(ORGAN_SLOT_POWER_CELL)
+	TEST_ASSERT_NOTNULL(chassis_cell, "У шасси нет физической батареи.")
+	chassis_cell.use(chassis_cell.maxcharge)
 	rifle.cell.use(rifle.cell.charge)
 	program.handle_choice(session, droid, "Полный заряд")
-	TEST_ASSERT_EQUAL(droid.nutrition, NUTRITION_LEVEL_WELL_FED, "Заряд шасси полный.")
+	TEST_ASSERT_EQUAL(chassis_cell.charge, chassis_cell.maxcharge, "Физическая батарея шасси полностью заряжена.")
 	TEST_ASSERT_EQUAL(rifle.cell.charge, rifle.cell.maxcharge, "Батарея винтовки полная.")
 
 	program.handle_choice(session, droid, "ЭМИ по себе")

@@ -93,11 +93,14 @@
 		to_chat(user, "<span class='alertalien'>There's already an egg here.</span>")
 		return FALSE
 
-	if(!check_vent_block(user) || !antag_training_brood_room(user, 2))
+	var/turf/site = user.loc
+	if(!istype(site) || !check_vent_block(user) || !cost_check(check_turf, user) || user.loc != site || (locate(/obj/structure/alien/egg) in site) || !antag_training_brood_room(user, 2))
 		return FALSE
 
-	user.visible_message("<span class='alertalien'>[user] has laid an egg!</span>")
-	var/obj/structure/alien/egg/egg = new(user.loc)
+	if(!pay_cost(user))
+		return FALSE
+	user.visible_message(span_alertalien("[user] откладывает яйцо!"))
+	var/obj/structure/alien/egg/egg = new(site)
 	antag_training_claim_brood(user, list(egg, egg.child))
 	return TRUE
 
@@ -141,29 +144,39 @@
 	. = ..()
 	ADD_TRAIT(src, TRAIT_NODROP, ABSTRACT_ITEM_TRAIT)
 
+/obj/item/queenpromote/proc/can_promote(mob/living/carbon/alien/humanoid/target, mob/living/carbon/alien/humanoid/user, datum/mind/queen_mind, datum/body_store/plasma/payment)
+	return !QDELETED(src) && !QDELETED(user) && !QDELETED(target) && loc == user && user.mind == queen_mind && user.stat == CONSCIOUS \
+		&& user.training_origin == target.training_origin && user.Adjacent(target) && payment.connected_to(user) && user.plasma_storage() == payment \
+		&& !get_alien_type(/mob/living/carbon/alien/humanoid/royal/praetorian, user)
+
 /obj/item/queenpromote/attack(mob/living/M, mob/living/carbon/alien/humanoid/user)
-	if(!isalienadult(M) || isalienroyal(M))
-		to_chat(user, "<span class='noticealien'>You may only use this with your adult, non-royal children!</span>")
+	if(!istype(user) || !isalienadult(M) || isalienroyal(M) || M == user)
+		to_chat(user, span_noticealien("Повысить можно только взрослого члена улья, не принадлежащего к королевской касте."))
 		return
 	if(get_alien_type(/mob/living/carbon/alien/humanoid/royal/praetorian, user))
-		to_chat(user, "<span class='noticealien'>You already have a Praetorian!</span>")
+		to_chat(user, span_noticealien("В улье уже есть преторианец!"))
 		return
-
-	var/mob/living/carbon/alien/humanoid/A = M
-	if(A.stat == CONSCIOUS && A.mind && A.key)
-		if(!user.usePlasma(500))
-			to_chat(user, "<span class='noticealien'>You must have 500 plasma stored to use this!</span>")
-			return
-
-		to_chat(A, "<span class='noticealien'>The queen has granted you a promotion to Praetorian!</span>")
-		user.visible_message("<span class='alertalien'>[A] begins to expand, twist and contort!</span>")
-		var/mob/living/carbon/alien/humanoid/royal/praetorian/new_prae = new (A.loc)
-		A.mind.transfer_to(new_prae)
-		qdel(A)
-		qdel(src)
+	if(M.stat != CONSCIOUS || !M.mind || !M.key)
+		to_chat(user, span_warning("Для повышения член улья должен быть в сознании и отзываться на ваш зов."))
 		return
-	else
-		to_chat(user, "<span class='warning'>This child must be alert and responsive to become a Praetorian!</span>")
+	var/datum/mind/queen_mind = user.mind
+	var/datum/body_store/plasma/payment = user.plasma_storage()
+	var/obj/effect/proc_holder/alien/royal/queen/promote/power = /obj/effect/proc_holder/alien/royal/queen/promote
+	var/cost = initial(power.plasma_cost)
+	if(!payment || !payment.reserve(user, cost))
+		to_chat(user, span_noticealien("Для повышения нужно [cost] ед. плазмы."))
+		return
+	var/mob/living/carbon/alien/humanoid/target = M
+	var/datum/callback/check = CALLBACK(src, PROC_REF(can_promote), target, user, queen_mind, payment)
+	var/mob/living/carbon/alien/promoted
+	if(check.Invoke())
+		promoted = target.alien_evolve(/mob/living/carbon/alien/humanoid/royal/praetorian, check, FALSE)
+	if(!QDELETED(payment))
+		payment.settle(cost, !!promoted)
+	if(!promoted)
+		return
+	to_chat(promoted, span_noticealien("Королева возвела вас в ранг преторианца!"))
+	qdel(src)
 
 /obj/item/queenpromote/attack_self(mob/user)
 	to_chat(user, "<span class='noticealien'>You discard [src].</span>")

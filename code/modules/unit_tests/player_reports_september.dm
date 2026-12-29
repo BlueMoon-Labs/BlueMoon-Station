@@ -245,6 +245,22 @@
 			TEST_ASSERT_EQUAL(recipient_mind.current, original_decoy ? recipient : brain.brainmob, "Повторно использованный мозг неверно переносит разум обычного владельца")
 			TEST_ASSERT_EQUAL(recipient.stat == DEAD, !!original_vital, "Важность мозга не действует после пересадки обычному владельцу")
 
+			var/mob/living/carbon/human/next_body = allocate(/mob/living/carbon/human)
+			var/obj/item/organ/brain/next_brain = next_body.getorganslot(ORGAN_SLOT_BRAIN)
+			next_brain.organ_flags = original_vital
+			next_brain.decoy_override = original_decoy
+			changeling_mind.transfer_to(next_body)
+			TEST_ASSERT(changeling_mind.current == next_body && next_brain.decoy_override && !(next_brain.organ_flags & ORGAN_VITAL), "Роль не применилась к мозгу нового владельца.")
+			TEST_ASSERT(!antag.signal_procs?[changeling]?[COMSIG_LIVING_BIOLOGICAL_LIFE], "После переноса старое тело продолжает восстанавливать ресурсы генокрада.")
+			next_brain.organ_flags |= ORGAN_NO_SPOIL
+			changeling_mind.transfer_to(changeling)
+			TEST_ASSERT_EQUAL(next_brain.organ_flags, original_vital | ORGAN_NO_SPOIL, "При смене тела потеряны исходная важность или сторонние флаги.")
+			TEST_ASSERT_EQUAL(next_brain.decoy_override, original_decoy, "При смене тела не восстановлено исходное состояние мозга.")
+			changeling_mind.transfer_to(next_body)
+			TEST_ASSERT(changeling_mind.remove_antag_datum(/datum/antagonist/changeling), "Не удалось снять роль генокрада.")
+			TEST_ASSERT_EQUAL(next_brain.organ_flags, original_vital | ORGAN_NO_SPOIL, "Снятие роли изменило исходные флаги мозга.")
+			TEST_ASSERT_EQUAL(next_brain.decoy_override, original_decoy, "Снятие роли сбросило чужой decoy_override.")
+
 #define TEST_MIXER_OFFSET 2
 #define TEST_MIXER_LAYER 2
 #define TEST_ADAPTER_OXYGEN_MOLES 10

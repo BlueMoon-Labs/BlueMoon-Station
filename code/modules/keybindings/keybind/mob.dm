@@ -79,9 +79,10 @@
 		// Мы делаем именно тут, т.к. dropItemToGround от дизарма и по кнопке, ничем не отличаются
 		if(iscarbon(M))
 			var/mob/living/carbon/C = M
-			var/obj/item/organ/cyberimp/arm/implant = C.getorganslot((C.active_hand_index % 2 == 0) ? ORGAN_SLOT_RIGHT_ARM_AUG : ORGAN_SLOT_LEFT_ARM_AUG)
+			var/obj/item/bodypart/hand = C.get_active_hand()
+			var/obj/item/organ/cyberimp/arm/implant = hand?.arm_module_for_action(I)
 			// Двуручный имплант держит копию предмета во второй руке: Q убирает имплант с любой руки.
-			if(implant && (implant.holder == I || implant.holder_offhand == I))
+			if(implant)
 				implant.Retract()
 				return TRUE
 		M.dropItemToGround(I)

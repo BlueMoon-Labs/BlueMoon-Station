@@ -901,19 +901,21 @@
 	color = "#97ee63"
 	taste_description = "pure electricity"
 
-/datum/reagent/consumable/liquidelectricity/reaction_mob(mob/living/M, method=TOUCH, reac_volume, affected_bodypart) //can't be on life because of the way blood works.
+// Кровь ассимилируется до on_mob_life, поэтому запас меняем при попадании дозы в тело.
+/datum/reagent/consumable/liquidelectricity/reaction_mob(mob/living/M, method = TOUCH, reac_volume, affected_bodypart)
 	if((method == INGEST || method == INJECT || method == PATCH) && iscarbon(M))
-
-		var/mob/living/carbon/C = M
-		var/obj/item/organ/stomach/ethereal/stomach = C.getorganslot(ORGAN_SLOT_STOMACH)
-		if(istype(stomach))
-			stomach.adjust_charge(reac_volume * REM)
+		var/datum/body_store/storage = find_body_store(M, COMSIG_CARBON_BIOELECTRIC_STORAGE)
+		storage?.adjust(M, reac_volume * REM)
 
 /datum/reagent/consumable/liquidelectricity/on_mob_life(mob/living/carbon/M)
-	if(prob(25) && !isethereal(M))
-		M.electrocute_act(rand(10,15), "Liquid Electricity in their body", 1) //lmao at the newbs who eat energy bars
-		playsound(M, "sparks", 50, TRUE)
-	return ..()
+	if(prob(25) && !(SEND_SIGNAL(M, COMSIG_CARBON_REAGENT_SHOCK, src) & COMPONENT_BLOCK_REAGENT_SHOCK))
+		if(QDELETED(M) || QDELETED(src))
+			return
+		M.electrocute_act(rand(10, 15), "жидкое электричество в организме", 1)
+		if(!QDELETED(M))
+			playsound(M, "sparks", 50, TRUE)
+	if(!QDELETED(M) && !QDELETED(src))
+		return ..()
 
 /datum/reagent/consumable/astrotame
 	name = "Astrotame"

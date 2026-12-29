@@ -28,9 +28,14 @@
 /datum/species/mammal/xenochimera/on_species_gain(mob/living/carbon/human/C, datum/species/old_species, pref_load)
 	. = ..() // BLUEMOON ADD - явная ошибка, этой штуки не было
 	if(ishuman(C))
-		C.verbs += /mob/living/carbon/human/proc/reconstitute_form
-		C.verbs += /mob/living/carbon/human/proc/sonar_ping
-		C.verbs += /mob/living/carbon/human/proc/tie_hair
+		grant_species_verbs(C, list(/mob/living/carbon/human/proc/reconstitute_form, /mob/living/carbon/human/proc/sonar_ping, /mob/living/carbon/human/proc/tie_hair))
+
+/datum/species/mammal/xenochimera/on_species_loss(mob/living/carbon/human/C, datum/species/new_species, pref_load)
+	if(ishuman(C))
+		revoke_species_verbs(C)
+		if(!istype(new_species, /datum/species/mammal/xenochimera))
+			C.cancel_chimera_regeneration(species_loss = TRUE)
+	return ..()
 
 /datum/species/mammal/xenochimera/spec_life(mob/living/carbon/human/H)
 	//If they're KO'd/dead, or reviving, they're probably not thinking a lot about much of anything.
@@ -43,7 +48,7 @@
 
 	//While regenerating
 	if(H.revive_ready == REVIVING_NOW || H.revive_ready == REVIVING_DONE)
-		H.Paralyze(1000)
+		H.extend_chimera_paralysis()
 		var/regen_sounds = list(
 		'modular_splurt/sound/effects/regen_1.ogg',
 		'modular_splurt/sound/effects/regen_2.ogg',
@@ -107,6 +112,8 @@
 		open_live_hair_style_picker(src, src, src, list("hair"), CALLBACK(src, PROC_REF(apply_tied_hair)))
 
 /mob/living/carbon/human/proc/apply_tied_hair(new_style, tab, new_color)
+	if(!(/mob/living/carbon/human/proc/tie_hair in verbs))
+		return FALSE
 	if(incapacitated())
 		to_chat(src, span_warning("You can't mess with your hair right now!"))
 		return FALSE
@@ -122,6 +129,35 @@
 	var/revive_ready = REVIVING_READY	// Only used for creatures that have the xenochimera regen ability, so far.
 	var/revive_finished = 0				// Only used for xenochimera regen, allows us to find out when the regen will finish.
 	var/revive_started_stat
+	var/chimera_regen_timer
+	var/datum/weakref/chimera_paralysis
+	var/chimera_paralysis_until
+	var/chimera_paralysis_added = 0
+
+// Учитываем только добавленное время. Лекарства могут сократить общий эффект между тиками.
+/mob/living/carbon/human/proc/extend_chimera_paralysis()
+	var/datum/status_effect/incapacitating/paralyzed/paralysis = IsParalyzed()
+	if(paralysis && paralysis.duration < 0)
+		return
+	if(!paralysis || paralysis != chimera_paralysis?.resolve() || paralysis.duration > chimera_paralysis_until)
+		chimera_paralysis_added = 0
+	var/previous_end = max(world.time, paralysis?.duration)
+	paralysis = Paralyze(100 SECONDS)
+	if(paralysis)
+		chimera_paralysis = WEAKREF(paralysis)
+		chimera_paralysis_until = paralysis.duration
+		chimera_paralysis_added += max(0, paralysis.duration - previous_end)
+
+/mob/living/carbon/human/proc/release_chimera_paralysis(species_loss)
+	var/datum/status_effect/incapacitating/paralyzed/paralysis = IsParalyzed()
+	if(paralysis && paralysis.duration >= 0)
+		if(!species_loss)
+			SetParalyzed(0)
+		else if(paralysis == chimera_paralysis?.resolve() && paralysis.duration <= chimera_paralysis_until && chimera_paralysis_added)
+			SetParalyzed(max(0, paralysis.duration - world.time - chimera_paralysis_added))
+	chimera_paralysis = null
+	chimera_paralysis_until = null
+	chimera_paralysis_added = 0
 
 /mob/living/carbon/human/proc/chimera_regeneration_recovered()
 	if(isnull(revive_started_stat) || !(revive_ready == REVIVING_NOW || revive_ready == REVIVING_DONE))
@@ -130,20 +166,30 @@
 		return stat != DEAD
 	return revive_started_stat != CONSCIOUS && stat == CONSCIOUS
 
-/mob/living/carbon/human/proc/cancel_chimera_regeneration()
-	if(!chimera_regeneration_recovered())
+/mob/living/carbon/human/proc/cancel_chimera_regeneration(species_loss = FALSE)
+	if(revive_ready != REVIVING_NOW && revive_ready != REVIVING_DONE)
 		return FALSE
+	if(!species_loss && !chimera_regeneration_recovered())
+		return FALSE
+	if(chimera_regen_timer)
+		deltimer(chimera_regen_timer)
+		chimera_regen_timer = null
 	revive_started_stat = null
 	revive_ready = REVIVING_READY
 	revive_finished = 0
-	verbs -= /mob/living/carbon/human/proc/hatch
+	remove_verb(src, /mob/living/carbon/human/proc/hatch)
+	if(QDELETED(src))
+		return TRUE
 	clear_alert("regen")
 	clear_alert("hatch")
-	SetParalyzed(0)
-	to_chat(src, "<span class='notice'>Your body recovers before reconstruction finishes, interrupting the process and freeing you.</span>")
+	release_chimera_paralysis(species_loss)
+	if(!species_loss)
+		to_chat(src, span_notice("Ваше тело восстановилось раньше срока. Реконструкция прервана, вы снова можете двигаться."))
 	return TRUE
 
 /mob/living/carbon/human/proc/chimera_regenerate()
+	if(QDELETED(src) || !istype(dna?.species, /datum/species/mammal/xenochimera))
+		return
 	//If they're already regenerating
 	switch(revive_ready)
 		if(REVIVING_NOW)
@@ -160,61 +206,29 @@
 	if (quickcheckuninjured()) //if you're completely uninjured, then you get a speedymode - check health first for quickness
 		time = 30
 
-	//Clicked regen while dead.
-	if(stat == DEAD)
+	if(stat == DEAD && !nutrition)
+		time *= 2
+	to_chat(src, span_notice("Ваше тело начинает восстанавливаться. Вы не сможете двигаться примерно [round(time)] сек."))
+	revive_ready = REVIVING_NOW
+	revive_started_stat = stat
+	revive_finished = world.time + time SECONDS
+	throw_alert("regen", /atom/movable/screen/alert/xenochimera/reconstitution)
+	chimera_regen_timer = addtimer(CALLBACK(src, PROC_REF(finish_chimera_regeneration), revive_finished), time SECONDS, TIMER_STOPPABLE)
 
-		//reviving from dead takes extra nutriment to be provided from outside OR takes twice as long and consumes extra at the end
-		if(!nutrition > 0)
-			time = time*2
-
-		to_chat(src, "You begin to reconstruct your form. You will not be able to move during this time. It should take aproximately [round(time)] seconds.")
-
-		//Scary spawnerization.
-		revive_ready = REVIVING_NOW
-		revive_started_stat = stat
-		revive_finished = (world.time + time SECONDS) // When do we finish reviving? Allows us to find out when we're done, called by the alert currently.
-		var/expected_finish = revive_finished
-		throw_alert("regen", /atom/movable/screen/alert/xenochimera/reconstitution)
-		spawn(time SECONDS)
-			if(QDELETED(src) || revive_ready != REVIVING_NOW || revive_finished != expected_finish || revive_started_stat != DEAD)
-				return
-			// check to see if they've been fixed by outside forces in the meantime such as defibbing
-			if(stat != DEAD)
-				cancel_chimera_regeneration()
-
-			// Was dead, still dead.
-			else
-				to_chat(src, "<span class='notice'>Consciousness begins to stir as your new body awakens, ready to hatch.</span>")
-				verbs |= /mob/living/carbon/human/proc/hatch
-				revive_ready = REVIVING_DONE
-				clear_alert("regen")
-				throw_alert("hatch", /atom/movable/screen/alert/xenochimera/readytohatch)
-
-
-	//Clicked regen while NOT dead
+/mob/living/carbon/human/proc/finish_chimera_regeneration(expected_finish)
+	if(QDELETED(src) || revive_ready != REVIVING_NOW || revive_finished != expected_finish)
+		return
+	chimera_regen_timer = null
+	if(cancel_chimera_regeneration())
+		return
+	if(revive_started_stat == DEAD || stat != DEAD || nutrition > 0)
+		to_chat(src, span_notice("Сознание возвращается. Новое тело готово покинуть старую оболочку."))
 	else
-		to_chat(src, "You begin to reconstruct your form. You will not be able to move during this time. It should take aproximately [round(time)] seconds.")
-
-		//Waiting for regen after being alive
-		revive_ready = REVIVING_NOW
-		revive_started_stat = stat
-		revive_finished = (world.time + time SECONDS) // When do we finish reviving? Allows us to find out when we're done, called by the alert currently.
-		var/expected_finish = revive_finished
-		throw_alert("regen", /atom/movable/screen/alert/xenochimera/reconstitution)
-		spawn(time SECONDS)
-			if(QDELETED(src) || revive_ready != REVIVING_NOW || revive_finished != expected_finish)
-				return
-
-			//Slightly different flavour messages
-			if(stat != DEAD || nutrition > 0)
-				to_chat(src, "<span class='notice'>Consciousness begins to stir as your new body awakens, ready to hatch..</span>")
-			else
-				to_chat(src, "<span class='warning'>Consciousness begins to stir as your battered body struggles to recover from its ordeal..</span>")
-			verbs |= /mob/living/carbon/human/proc/hatch
-			revive_ready = REVIVING_DONE
-
-			clear_alert("regen")
-			throw_alert("hatch", /atom/movable/screen/alert/xenochimera/readytohatch)
+		to_chat(src, span_warning("Сознание возвращается, но ваше истощённое тело с трудом приходит в себя."))
+	add_verb(src, /mob/living/carbon/human/proc/hatch)
+	revive_ready = REVIVING_DONE
+	clear_alert("regen")
+	throw_alert("hatch", /atom/movable/screen/alert/xenochimera/readytohatch)
 
 /mob/living/carbon/human/proc/hatch()
 	set name = "Hatch"
@@ -226,7 +240,7 @@
 		return
 
 	var/confirm = tgui_alert(usr, "Are you sure you want to hatch right now? This will be very obvious to anyone in view.", "Confirm Regeneration", list("Yes", "No"))
-	if(confirm == "Yes")
+	if(confirm == "Yes" && !QDELETED(src) && revive_ready == REVIVING_DONE && istype(dna?.species, /datum/species/mammal/xenochimera))
 
 		//Dead when hatching
 		if(stat == DEAD)
@@ -248,7 +262,7 @@
 			clear_alert("hatch")
 
 /mob/living/carbon/human/proc/chimera_hatch()
-	verbs -= /mob/living/carbon/human/proc/hatch
+	remove_verb(src, /mob/living/carbon/human/proc/hatch)
 	to_chat(src, "<span class='notice'>Your new body awakens, bursting free from your old skin.</span>")
 	//Modify and record values (half nutrition and braindamage)
 	var/old_nutrition = nutrition
@@ -280,7 +294,7 @@
 	//does_not_breathe = FALSE
 	//update_canmove()
 	//weakened = 2
-	SetParalyzed(0)
+	release_chimera_paralysis(FALSE)
 	revive_started_stat = null
 	revive_ready = world.time + 10 MINUTES //set the cooldown CHOMPEdit: Reduced this to 10 minutes, you're playing with fire if you're reviving that often.
 

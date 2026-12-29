@@ -32,7 +32,7 @@
 	H.dna.update_ui_block(DNA_RIGHT_EYE_COLOR_BLOCK)
 	H.update_body()
 
-/obj/item/implant/hijack/implant(mob/living/target, mob/user, silent = FALSE)
+/obj/item/implant/hijack/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE, preserve = FALSE)
 	if(..())
 		ADD_TRAIT(target, TRAIT_HIJACKER, "implant")
 		if (ishuman(target))

@@ -8,6 +8,7 @@ GLOBAL_LIST_INIT(dwarf_last, world.file2list("strings/names/dwarf_last.txt")) //
 	default_color = "FFFFFF"
 	species_traits = list(EYECOLOR,HAIR,FACEHAIR,LIPS,HAS_FLESH,HAS_BONE)
 	inherent_traits = list(TRAIT_DWARF,TRAIT_SNOB)
+	species_signals = list(COMSIG_MOB_SAY = PROC_REF(handle_speech))
 	limbs_id = "human"
 	use_skintones = USE_SKINTONES_GRAYSCALE_CUSTOM
 	say_mod = "bellows" //high energy, EXTRA BIOLOGICAL FUEL
@@ -15,7 +16,7 @@ GLOBAL_LIST_INIT(dwarf_last, world.file2list("strings/names/dwarf_last.txt")) //
 	skinned_type = /obj/item/stack/sheet/animalhide/human
 	liked_food = ALCOHOL | MEAT | DAIRY //Dwarves like alcohol, meat, and dairy products.
 	disliked_food = JUNKFOOD | FRIED //Dwarves hate foods that have no nutrition other than alcohol.
-	mutant_organs = list(/obj/item/organ/dwarfgland) //Dwarven alcohol gland, literal gland warrior
+	organ_additions = list(ORGAN_SLOT_DWARF_GLAND = /obj/item/organ/dwarfgland)
 	mutantliver = /obj/item/organ/liver/dwarf //Dwarven super liver (Otherwise they r doomed)
 	species_language_holder = /datum/language_holder/dwarf
 	species_category = SPECIES_CATEGORY_BASIC //a kind of human
@@ -35,23 +36,19 @@ GLOBAL_LIST_INIT(dwarf_last, world.file2list("strings/names/dwarf_last.txt")) //
 
 /datum/species/dwarf/on_species_gain(mob/living/carbon/C, datum/species/old_species)
 	. = ..()
+	if(!is_active_on(C))
+		return
 	var/mob/living/carbon/human/H = C
 	H.AddElement(/datum/element/dwarfism, COMSIG_SPECIES_LOSS, src)
-	RegisterSignal(C, COMSIG_MOB_SAY, PROC_REF(handle_speech)) //We register handle_speech is being used.
-
-/datum/species/dwarf/on_species_loss(mob/living/carbon/H, datum/species/new_species)
-	. = ..()
-	UnregisterSignal(H, COMSIG_MOB_SAY) //We register handle_speech is not being used.
-
-//Dwarf Name stuff
-/proc/dwarf_name() //hello caller: my name is urist mcuristurister
-	return "[pick(GLOB.dwarf_first)] [pick(GLOB.dwarf_last)]"
 
 /datum/species/dwarf/random_name(gender,unique,lastname)
-	return dwarf_name() //hello, ill return the value from dwarf_name proc to you when called.
+	return "[pick(GLOB.dwarf_first)] [pick(GLOB.dwarf_last)]"
 
 //Dwarf Speech handling - Basically a filter/forces them to say things. The IC helper
-/datum/species/dwarf/proc/handle_speech(datum/source, list/speech_args)
+/datum/species/dwarf/proc/handle_speech(mob/living/carbon/source, list/speech_args)
+	SIGNAL_HANDLER
+	if(!is_active_on(source))
+		return
 	var/message = speech_args[SPEECH_MESSAGE]
 	if(speech_args[SPEECH_LANGUAGE] != /datum/language/dwarf && message[1] != "*" && message[1] != "!") // No accent if they speak their language
 		message = " [message]" //Credits to goonstation for the strings list.
@@ -83,6 +80,7 @@ GLOBAL_LIST_INIT(dwarf_last, world.file2list("strings/names/dwarf_last.txt")) //
 //alcohol gland
 /obj/item/organ/dwarfgland
 	name = "dwarf alcohol gland"
+	slot = ORGAN_SLOT_DWARF_GLAND
 	icon_state = "plasma" //Yes this is a actual icon in icons/obj/surgery.dmi
 	desc = "A genetically engineered gland which is hopefully a step forward for humanity."
 	w_class = WEIGHT_CLASS_NORMAL

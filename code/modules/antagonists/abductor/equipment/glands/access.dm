@@ -12,7 +12,8 @@
 	RegisterSignal(owner, COMSIG_MOB_ALLOWED, PROC_REF(free_access))
 
 /obj/item/organ/heart/gland/access/proc/free_access(datum/source, obj/O)
-	return TRUE
+	SIGNAL_HANDLER
+	return !QDELETED(src) && source == owner && ownerCheck()
 
 /obj/item/organ/heart/gland/access/Remove(special = FALSE)
 	if(!QDELETED(owner))

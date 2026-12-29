@@ -162,6 +162,7 @@
 	var/obj/effect/proc_holder/spell/root = /obj/effect/proc_holder/spell
 	var/obj/effect/proc_holder/spell/pointed/pointed_root = /obj/effect/proc_holder/spell/pointed
 	var/list/abstract_names = list(initial(root.name), initial(pointed_root.name))
+	var/datum/action/action_root = /datum/action
 	var/checked = 0
 	for(var/spell_type in subtypesof(/obj/effect/proc_holder/spell))
 		var/obj/effect/proc_holder/spell/spell = spell_type
@@ -171,7 +172,7 @@
 		checked++
 	for(var/action_type in subtypesof(/datum/action))
 		var/datum/action/action = action_type
-		if(initial(action.icon_icon) != sheet)
+		if(initial(action.icon_icon) != sheet || initial(action.name) == initial(action_root.name))
 			continue
 		TEST_ASSERT(initial(action.button_icon_state) in states, "Кнопка [action_type] ([initial(action.button_icon_state)]) есть в листе способностей еретика.")
 		checked++

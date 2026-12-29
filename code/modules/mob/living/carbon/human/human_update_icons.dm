@@ -1271,7 +1271,7 @@ use_mob_overlay_icon: if FALSE, it will always use the default_icon_file even if
 		else
 			. += "-robotic"
 		if(BP.use_digitigrade)
-			. += "-digitigrade[BP.use_digitigrade]"
+			. += "-digitigrade[BP.use_digitigrade]-[BP.digitigrade_type]"
 			if(BP.digitigrade_type)
 				. += "-[BP.digitigrade_type]"
 		if(BP.dmg_overlay_type)

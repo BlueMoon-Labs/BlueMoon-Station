@@ -294,10 +294,16 @@
 
 /* Close open log handles. This should be called as late as possible, and no logging should hapen after. */
 /proc/shutdown_logging()
+#ifdef UNIT_TESTS
+	world.log << "Тестовый мир: начало закрытия журналов."
+#endif
 #ifdef EXTOOLS_LOGGING
 	extools_finalize_logging()
 #else
 	rustg_log_close_all()
+#endif
+#ifdef UNIT_TESTS
+	world.log << "Тестовый мир: журналы закрыты."
 #endif
 
 

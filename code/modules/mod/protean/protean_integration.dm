@@ -1,17 +1,10 @@
 /obj/item/mod/control/pre_equipped/protean/canStrip(mob/stripper, mob/owner)
 	return TRUE
 
-/mob/living/carbon/human/update_robotic_screenhud()
-	. = ..()
-	if(!isprotean(src) || !hud_used)
-		return
-	// Protean использует обычный индикатор здоровья вместо синтетических показателей батареи и охлаждения.
-	hud_used.hunger.invisibility = INVISIBILITY_ABSTRACT
-	hud_used.thirst.invisibility = INVISIBILITY_ABSTRACT
-	hud_used.healths.invisibility = 0
-	hud_used.charge.invisibility = INVISIBILITY_ABSTRACT
-	hud_used.healths_synth.invisibility = INVISIBILITY_ABSTRACT
-	hud_used.coolant_display.invisibility = INVISIBILITY_ABSTRACT
+/datum/species/mammal/protean/proc/on_physiology_hud(mob/living/carbon/body)
+	SIGNAL_HANDLER
+	if(is_active_on(body))
+		return PHYSIOLOGY_HUD_HIDE_HUNGER | PHYSIOLOGY_HUD_HIDE_THIRST | PHYSIOLOGY_HUD_HIDE_SYNTH_HEALTH | PHYSIOLOGY_HUD_HIDE_CHARGE | PHYSIOLOGY_HUD_HIDE_COOLANT
 
 /obj/item/mod/control/pre_equipped/protean/doStrip(mob/living/stripper, mob/owner)
 	if(owner != get_protean())
@@ -66,12 +59,12 @@
 		item.forceMove(suit)
 	return TRUE
 
-/datum/species/protean/proc/prepare_outfit(mob/living/carbon/human/human)
+/datum/species/mammal/protean/proc/prepare_outfit(mob/living/carbon/human/human)
 	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(human)
 	suit?.drop_suit()
 	return suit
 
-/datum/species/protean/proc/finish_outfit(mob/living/carbon/human/human, obj/item/mod/control/pre_equipped/protean/suit)
+/datum/species/mammal/protean/proc/finish_outfit(mob/living/carbon/human/human, obj/item/mod/control/pre_equipped/protean/suit)
 	if(QDELETED(suit) || human.dna.species != src)
 		return
 	var/obj/item/backpack = human.back
@@ -106,7 +99,7 @@
 
 // Чисто косметика: красим встроенный МОД в скин профессии, тему/характеристики не трогаем.
 // Вызывается только когда профессия не выдала настоящий МОД для ассимиляции.
-/datum/species/protean/proc/apply_job_skin(mob/living/carbon/human/human, obj/item/mod/control/pre_equipped/protean/suit)
+/datum/species/mammal/protean/proc/apply_job_skin(mob/living/carbon/human/human, obj/item/mod/control/pre_equipped/protean/suit)
 	if(QDELETED(suit) || suit.is_active() || suit.stored_modsuit)
 		return
 	var/skin = job_skins[human.mind?.assigned_role]

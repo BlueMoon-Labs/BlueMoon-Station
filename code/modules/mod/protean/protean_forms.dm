@@ -1,23 +1,23 @@
-/datum/species/protean/proc/grant_forms(mob/living/carbon/human/human)
+/datum/species/mammal/protean/proc/grant_forms(mob/living/carbon/human/human)
 	clear_forms()
 	form_abilities = list(new /datum/action/innate/ability/humanoid_customization/protean(src), new /datum/action/innate/ability/slime_blobform/protean(src), new /datum/action/innate/ability/protean_beastform(src), new /datum/action/innate/ability/protean_climb_corpse(src))
 	for(var/datum/action/ability as anything in form_abilities)
 		ability.Grant(human)
 
-/datum/species/protean/proc/clear_forms()
+/datum/species/mammal/protean/proc/clear_forms()
 	QDEL_LIST(form_abilities)
 
-/datum/species/protean/proc/body_form_available(mob/living/carbon/human/human)
+/datum/species/mammal/protean/proc/body_form_available(mob/living/carbon/human/human)
 	var/obj/item/organ/brain/protean/brain = human?.getorganslot(ORGAN_SLOT_BRAIN)
 	return human && human.dna?.species == src && istype(brain) && !brain.dead && !brain.transform_user && !brain.rebuilding && !busy_action && human.loc != get_protean_modsuit(human) && !human.incapacitated()
 
-/datum/species/protean/proc/is_puddle()
+/datum/species/mammal/protean/proc/is_puddle()
 	var/datum/action/innate/ability/slime_blobform/protean/puddle = locate() in form_abilities
 	return puddle?.is_puddle
 
 // Множитель базового расхода металла по форме: применяется в метаболизме желудка к базовому голоду,
 // а не к metabolism_modifier органа, чтобы не масштабировать стоимость регенерации и не терять фактор при замене желудка.
-/datum/species/protean/proc/get_form_metabolism_factor()
+/datum/species/mammal/protean/proc/get_form_metabolism_factor()
 	if(!is_puddle())
 		return 1
 	var/datum/action/innate/ability/slime_blobform/protean/blobform = locate() in form_abilities
@@ -29,7 +29,7 @@
 	background_icon_state = "bg_tech_blue"
 
 /datum/action/innate/ability/humanoid_customization/protean/IsAvailable(silent = FALSE)
-	var/datum/species/protean/species = target
+	var/datum/species/mammal/protean/species = target
 	return ..() && istype(species) && species.body_form_available(owner) && !species.is_puddle()
 
 /datum/action/innate/ability/humanoid_customization/protean/change_form()
@@ -54,7 +54,7 @@
 	puddle_from_effect_alt = /obj/effect/temp_visual/protean_from_puddle
 
 /datum/action/innate/ability/slime_blobform/protean/IsAvailable()
-	var/datum/species/protean/species = target
+	var/datum/species/mammal/protean/species = target
 	return ..() && istype(species) && species.body_form_available(owner)
 
 /datum/action/innate/ability/slime_blobform/protean
@@ -179,12 +179,12 @@
 		"Гриб" = "mushroom")
 
 /datum/action/innate/ability/protean_beastform/IsAvailable(silent = FALSE)
-	var/datum/species/protean/species = target
+	var/datum/species/mammal/protean/species = target
 	return ..() && istype(species) && species.body_form_available(owner) && species.is_puddle()
 
 /datum/action/innate/ability/protean_beastform/Activate()
 	var/mob/living/carbon/human/human = owner
-	var/datum/species/protean/species = target
+	var/datum/species/mammal/protean/species = target
 	if(!human || !istype(species) || !species.is_puddle())
 		return
 	var/choice = tgui_input_list(human, "Каким зверем ходить вместо лужи?", "Форма зверя", beast_choices)
@@ -202,7 +202,7 @@
 	background_icon_state = "bg_tech_blue"
 
 /datum/action/innate/ability/protean_climb_corpse/IsAvailable(silent = FALSE)
-	var/datum/species/protean/species = target
+	var/datum/species/mammal/protean/species = target
 	if(!istype(species) || !species.is_puddle())
 		return FALSE
 	var/mob/living/buckled_mob = astype(owner?.buckled, /mob/living)
@@ -213,7 +213,7 @@
 /datum/action/innate/ability/protean_climb_corpse/Activate()
 	set waitfor = FALSE
 	var/mob/living/carbon/human/human = owner
-	var/datum/species/protean/species = target
+	var/datum/species/mammal/protean/species = target
 	if(!human || !istype(species) || !species.is_puddle())
 		return
 	var/mob/living/carbon/human/corpse = astype(human.buckled, /mob/living/carbon/human)
@@ -257,25 +257,25 @@
 	return step(src, direction)
 
 /datum/action/innate/ability/humanoid_customization/protean/Destroy()
-	var/datum/species/protean/species = target
+	var/datum/species/mammal/protean/species = target
 	if(istype(species))
 		species.form_abilities -= src
 	return ..()
 
 /datum/action/innate/ability/slime_blobform/protean/Destroy()
-	var/datum/species/protean/species = target
+	var/datum/species/mammal/protean/species = target
 	if(istype(species))
 		species.form_abilities -= src
 	return ..()
 
 /datum/action/innate/ability/protean_beastform/Destroy()
-	var/datum/species/protean/species = target
+	var/datum/species/mammal/protean/species = target
 	if(istype(species))
 		species.form_abilities -= src
 	return ..()
 
 /datum/action/innate/ability/protean_climb_corpse/Destroy()
-	var/datum/species/protean/species = target
+	var/datum/species/mammal/protean/species = target
 	if(istype(species))
 		species.form_abilities -= src
 	return ..()

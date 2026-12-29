@@ -114,27 +114,15 @@
 	var/medipen_type = /obj/item/reagent_containers/hypospray/medipen
 	var/give_hook = TRUE
 
-/obj/item/storage/box/survival/PopulateContents()
-	// BLUEMOON ADD - у робототов особый набор для выживания
-	if(ismob(loc) && HAS_TRAIT(loc, TRAIT_ROBOTIC_ORGANISM))
-		mask_type = null
-		internal_type = null
-		medipen_type = /obj/item/reagent_containers/hypospray/medipen/ferrocortex
-	// BLUEMOON ADD END
-	if(mask_type == /obj/item/clothing/mask/breath && isvox(loc)) // Bluemoon ADD
-		new /obj/item/clothing/mask/vox(src)
-	else if(!isnull(mask_type))
-		new mask_type(src)
-	if(!isnull(medipen_type))
-		new medipen_type(src)
+/obj/item/storage/box/proc/add_survival_item(purpose, category, default_type)
+	var/item_type = survival_item_type(loc, purpose, category, default_type)
+	if(item_type && !QDELETED(src))
+		new item_type(src)
 
-	if(isplasmaman(loc))
-		new /obj/item/tank/internals/plasmaman/belt(src)
-	else if (isvox(loc))
-		new /obj/item/tank/internals/emergency_nitrogen(src)
-	else
-		if(!isnull(internal_type)) // BLUEMOON ADD
-			new internal_type(src)
+/obj/item/storage/box/survival/PopulateContents()
+	add_survival_item(SURVIVAL_BOX, /obj/item/clothing/mask, mask_type)
+	add_survival_item(SURVIVAL_BOX, /obj/item/reagent_containers/hypospray/medipen, medipen_type)
+	add_survival_item(SURVIVAL_BOX, /obj/item/tank/internals, internal_type)
 
 	if(HAS_TRAIT(SSstation, STATION_TRAIT_PREMIUM_INTERNALS))
 		new /obj/item/flashlight/flare(src)
@@ -158,13 +146,7 @@
 /obj/item/storage/box/survival/mining/PopulateContents()
 	..()
 	new /obj/item/crowbar/red(src)
-
-	if(isplasmaman(loc))
-		new /obj/item/tank/internals/plasmaman/belt(src)
-	else if (isvox(loc))
-		new /obj/item/tank/internals/emergency_nitrogen(src)
-	else
-		new /obj/item/tank/internals/emergency_oxygen(src)
+	add_survival_item(SURVIVAL_SPARE, /obj/item/tank/internals, /obj/item/tank/internals/emergency_oxygen)
 
 // Engineer survival box
 /obj/item/storage/box/survival/engineer
@@ -967,18 +949,9 @@
 
 // Clown survival box
 /obj/item/storage/box/hug/survival/PopulateContents()
-	if(isvox(loc)) // Bluemoon EDIT
-		new /obj/item/clothing/mask/vox(src)
-	else
-		new /obj/item/clothing/mask/breath(src)
+	add_survival_item(SURVIVAL_SPARE, /obj/item/clothing/mask, /obj/item/clothing/mask/breath)
 	new /obj/item/reagent_containers/hypospray/medipen(src)
-
-	if(isplasmaman(loc))
-		new /obj/item/tank/internals/plasmaman/belt(src)
-	else if (isvox(loc))
-		new /obj/item/tank/internals/emergency_nitrogen(src)
-	else
-		new /obj/item/tank/internals/emergency_oxygen(src)
+	add_survival_item(SURVIVAL_SPARE, /obj/item/tank/internals, /obj/item/tank/internals/emergency_oxygen)
 
 	if(HAS_TRAIT(SSstation, STATION_TRAIT_PREMIUM_INTERNALS))
 		new /obj/item/flashlight/flare(src)

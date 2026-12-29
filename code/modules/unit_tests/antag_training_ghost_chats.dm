@@ -154,9 +154,11 @@
 	var/mob/dead/observer/arena_ghost = ghosts[1]
 	var/mob/dead/observer/station_ghost = ghosts[2]
 	GLOB.unit_test_chat_capture = list()
-	var/datum/action/innate/linked_speech/link_speech = species.linked_actions[1]
+	var/datum/action/innate/linked_speech/link_speech = species.linked_mobs[stargazer]
+	var/datum/action/innate/project_thought/project = locate() in stargazer.actions
+	TEST_ASSERT(link_speech && project, "Звездочёт не получил действия сети и передачи мысли.")
 	link_speech.send_linked_message(stargazer, "ghost-slime-link-probe")
-	species.project_thought.send_thought(stargazer, listener, "ghost-slime-thought-probe")
+	project.send_thought(stargazer, listener, "ghost-slime-thought-probe")
 	TEST_ASSERT(antag_training_heard(arena_ghost, "ghost-slime-link-probe"), "Призрак на полигоне слышит слаймовую связь полигона.")
 	TEST_ASSERT(!antag_training_heard(station_ghost, "ghost-slime-link-probe"), "Призрак станции не слышит слаймовую связь полигона.")
 	TEST_ASSERT(antag_training_heard(arena_ghost, "ghost-slime-thought-probe"), "Призрак на полигоне слышит мысль слаймолюда полигона.")

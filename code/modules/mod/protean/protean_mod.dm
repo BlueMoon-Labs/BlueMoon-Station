@@ -52,7 +52,7 @@
 		// МОД нельзя навсегда потерять уничтожением слота сумки.
 		var/obj/item/organ/brain/protean/live_brain = human.getorganslot(ORGAN_SLOT_BRAIN)
 		if(!QDELING(human) && human.stat != DEAD && isprotean(human) && istype(live_brain) && !live_brain.dead)
-			var/datum/species/protean/species = human.dna?.species
+			var/datum/species/mammal/protean/species = human.dna?.species
 			species?.equip_modsuit(human)
 	var/obj/item/mod/control/other = release_stored_modsuit()
 	other?.forceMove(drop_location())

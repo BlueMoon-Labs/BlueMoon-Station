@@ -141,7 +141,7 @@
 		if(!target.get_bodypart(BODY_ZONE_HEAD))
 			return FALSE
 
-		if(target.getorgan(/obj/item/organ/alien/hivenode) || target.getorgan(/obj/item/organ/body_egg/alien_embryo))
+		if((SEND_SIGNAL(target, COMSIG_LIVING_XENO_CAPABILITIES) & XENO_HIVE_NODE) || target.getorgan(/obj/item/organ/body_egg/alien_embryo))
 			return FALSE
 		// carbon, has head, not alien or devil, has no hivenode or embryo: valid
 		return TRUE
@@ -254,7 +254,7 @@
 		return FALSE
 	if(M.stat == DEAD)
 		return FALSE
-	if(M.getorgan(/obj/item/organ/alien/hivenode))
+	if(SEND_SIGNAL(M, COMSIG_LIVING_XENO_CAPABILITIES) & XENO_HIVE_NODE)
 		return FALSE
 	if(AmBloodsucker(M))
 		return FALSE

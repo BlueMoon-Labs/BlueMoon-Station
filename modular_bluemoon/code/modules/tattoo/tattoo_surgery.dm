@@ -25,7 +25,7 @@
 	icon_state = "surgery_any"
 	radial_priority = SURGERY_RADIAL_PRIORITY_OTHER_SECOND
 
-/datum/surgery/tattoo_removal/can_start(mob/user, mob/living/carbon/target, obj/item/tool)
+/datum/surgery/tattoo_removal/can_start(mob/user, mob/living/carbon/target, obj/item/tool, limb_id)
 	. = ..()
 	if(!.)
 		return FALSE
@@ -36,15 +36,7 @@
 		return FALSE
 
 	var/target_zone = user.zone_selected
-	// Для паха и рта используем соответствующие части тела
-	var/actual_bodypart_zone = target_zone
-	switch(target_zone)
-		if(BODY_ZONE_PRECISE_GROIN)
-			actual_bodypart_zone = BODY_ZONE_CHEST
-		if(BODY_ZONE_PRECISE_MOUTH)
-			actual_bodypart_zone = BODY_ZONE_HEAD
-
-	var/obj/item/bodypart/BP = target.get_bodypart(actual_bodypart_zone)
+	var/obj/item/bodypart/BP = get_target_bodypart(target, target_zone, limb_id)
 	if(!BP)
 		return FALSE
 
@@ -66,15 +58,7 @@
 	repeatable = TRUE
 
 /datum/surgery_step/remove_tattoo/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
-	// Для паха и рта используем соответствующие части тела
-	var/actual_bodypart_zone = target_zone
-	switch(target_zone)
-		if(BODY_ZONE_PRECISE_GROIN)
-			actual_bodypart_zone = BODY_ZONE_CHEST
-		if(BODY_ZONE_PRECISE_MOUTH)
-			actual_bodypart_zone = BODY_ZONE_HEAD
-
-	var/obj/item/bodypart/BP = target.get_bodypart(actual_bodypart_zone)
+	var/obj/item/bodypart/BP = surgery.operated_bodypart
 	if(!BP)
 		to_chat(user, span_warning("На этой части тела нет татуировок!"))
 		return -1
@@ -134,9 +118,7 @@
 /datum/surgery_step/remove_tattoo/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	var/selected_zone = surgery.selected_tattoo_zone || target_zone
 	var/intimate_zone = zone_to_intimate_zone(selected_zone)
-	var/actual_zone = intimate_zone ? BODY_ZONE_CHEST : selected_zone
-
-	var/obj/item/bodypart/BP = target.get_bodypart(actual_zone)
+	var/obj/item/bodypart/BP = intimate_zone ? target.get_bodypart(BODY_ZONE_CHEST) : surgery.operated_bodypart
 	if(!BP)
 		return FALSE
 
@@ -173,9 +155,7 @@
 	. = ..()
 	var/selected_zone = surgery.selected_tattoo_zone || target_zone
 	var/intimate_zone = zone_to_intimate_zone(selected_zone)
-	var/actual_zone = intimate_zone ? BODY_ZONE_CHEST : selected_zone
-
-	var/obj/item/bodypart/BP = target.get_bodypart(actual_zone)
+	var/obj/item/bodypart/BP = intimate_zone ? target.get_bodypart(BODY_ZONE_CHEST) : surgery.operated_bodypart
 	if(!BP)
 		return
 

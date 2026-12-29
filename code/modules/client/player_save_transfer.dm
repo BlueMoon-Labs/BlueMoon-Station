@@ -762,12 +762,8 @@
 		if(removed_paint)
 			player_transfer_notices += "раскраска не перенесена: [paint_blocked_reason]"
 	if("species" in fields)
-		var/available = FALSE
-		for(var/name in GLOB.roundstart_race_names)
-			if(GLOB.roundstart_race_names[name] == staged.pref_species.id)
-				available = TRUE
-				break
-		if(!available)
+		// Не превращаем неизвестный ID из файла в разрешённого человека через резервный выбор загрузчика.
+		if(resolve_saved_species_type(fields["species"]) != staged.pref_species.type || !can_select_species(staged.pref_species.id, parent))
 			throw EXCEPTION("Этот вид недоступен в редакторе персонажа")
 	if("bark_id" in fields)
 		var/datum/bark/bark = GLOB.bark_list[staged.bark_id]

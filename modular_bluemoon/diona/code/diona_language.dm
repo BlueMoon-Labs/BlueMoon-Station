@@ -17,6 +17,6 @@
 
 /datum/language_holder/diona
 	understood_languages = list(/datum/language/common = list(LANGUAGE_ATOM),
-								/datum/language/rootsong = list(LANGUAGE_ATOM))
+								/datum/language/rootsong = list(LANGUAGE_SPECIES))
 	spoken_languages = list(/datum/language/common = list(LANGUAGE_ATOM),
-							/datum/language/rootsong = list(LANGUAGE_ATOM))
+							/datum/language/rootsong = list(LANGUAGE_SPECIES))

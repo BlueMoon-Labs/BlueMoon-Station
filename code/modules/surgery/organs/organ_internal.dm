@@ -40,9 +40,35 @@
 	var/ru_name = ""
 	var/ru_name_v = ""
 	var/ru_name_capital = ""
+	// Поступивший извне или повторно установленный орган считается трансплантатом.
+	var/organ_origin = ORGAN_ORIGIN_TRANSPLANT
+	// Сигналы функций, которые орган может взять на себя вместо обычной обработки тела.
+	var/list/life_functions
+	// Дополнительный орган может следовать за анатомическим местом другой роли.
+	var/associated_slot
+	// Собственные подписки на тело подключаются и снимаются вместе с местом установки.
+	var/list/installed_signals
+	// До пересадки орган мог иметь собственную настройку стороны или точной зоны.
+	var/zone_before_species
+	// По умолчанию орган не реагирует на переполнение хранилища нанитов.
+	var/nanite_overflow_stage = NONE
+	// Маска вмешательств в этом слоте. Общие операции не требуют разрешающего бита.
+	var/supported_operations = NONE
+	// Допускает обработку органа перевязочными материалами при открытом доступе.
+	var/allows_surgical_dressing = FALSE
+	// Состав общих подписок одинаков для всех органов, в том числе многоместных.
+	var/static/list/organ_signal_handlers = list(
+		COMSIG_LIVING_MEDICAL_SCAN = PROC_REF(on_medical_scan),
+		COMSIG_CARBON_DAMAGE_ALL_ORGANS = PROC_REF(on_all_organs_damage),
+		COMSIG_CARBON_HEAL_ORGANS = PROC_REF(on_organs_healed),
+		COMSIG_CARBON_STIMULATE_ORGANS = PROC_REF(on_stimulation),
+		COMSIG_CARBON_ORGAN_EMP = PROC_REF(on_organ_emp),
+	)
 
 /obj/item/organ/Initialize(mapload)
 	. = ..()
+	if(associated_slot && !installed_signals?[COMSIG_SPECIES_GAIN])
+		LAZYSET(installed_signals, COMSIG_SPECIES_GAIN, PROC_REF(on_associated_form_changed))
 	if(organ_flags & ORGAN_EDIBLE)
 		AddComponent(/datum/component/edible, food_reagents, null, RAW | MEAT | GROSS, null, 10, null, null, null, CALLBACK(src, PROC_REF(OnEatFrom)))
 	START_PROCESSING(SSobj, src)
@@ -52,6 +78,7 @@
 		// The special flag is important, because otherwise mobs can die
 		// while undergoing transformation into different mobs.
 		Remove(TRUE)
+	QDEL_NULL(limb_mount)
 	return ..()
 
 /// Returns the `internal_organs_slot` keys this organ occupies while inside a mob.
@@ -59,13 +86,96 @@
 /obj/item/organ/proc/get_organ_slots()
 	return list(slot)
 
+// При автоматической выдаче проверяем все места до Insert(), который умеет вытеснять органы.
+/obj/item/organ/proc/can_install_automatically(mob/living/carbon/body, obj/item/organ/previous)
+	if(QDELETED(body) || QDELETED(src) || owner || (previous && (QDELETED(previous) || previous.owner != body || previous.slot != slot || body.getorganslot(slot) != previous)))
+		return FALSE
+	if(limb_socket)
+		var/obj/item/bodypart/part = body.limbs_by_id?[body.anatomy_limb_id(slot, zone_for_body(body))]
+		var/datum/limb_mount/plan = plan_limb_mount(part, limb_socket)
+		if(!plan)
+			return FALSE
+		. = (slot in plan.organ_slots) && plan.matches(body, replace_current = !!previous)
+		if(. && previous)
+			var/list/occupied = plan.replacements()
+			. = length(occupied) == 1 && occupied[1] == previous
+		qdel(plan)
+		return
+	for(var/required_slot in get_organ_slots())
+		var/obj/item/organ/current = body.getorganslot(required_slot)
+		if(current && current != previous)
+			return FALSE
+	return TRUE
+
 /// Whether this organ should be treated as being inside `target_zone` (used to list extractable organs).
 /obj/item/organ/proc/occupies_zone(target_zone)
 	return zone == target_zone
 
-/// Whether this organ can be surgically installed into `target_zone`.
-/obj/item/organ/proc/can_insert_into_zone(target_zone)
-	return zone == target_zone
+// В теле приоритет имеет анатомия носителя. У внешнего органа остаётся его собственная зона.
+/obj/item/organ/proc/zone_for_body(mob/living/carbon/target)
+	if(!target || zone == "abstract")
+		return zone
+	var/datum/species/form = target.dna?.species
+	var/role = associated_slot ? form?.placement_role(slot, associated_slot) : slot
+	var/target_zone = (role && role != slot && target.get_anatomy_zone(role)) || form?.resolve_organ_zone(role) || zone_before_species || zone
+	return get_surgery_zone(target, target_zone)
+
+/obj/item/organ/proc/installed_limb_id(mob/living/carbon/body)
+	var/role = associated_slot ? body.dna?.species?.placement_role(slot, associated_slot) : slot
+	return limb_mount?.primary_id || body.anatomy_limb_id(role || slot, zone)
+
+/obj/item/organ/proc/accessible_from_limb(obj/item/bodypart/part, target_zone)
+	if(QDELETED(part) || QDELETED(owner) || part.owner != owner || !occupies_zone(target_zone))
+		return FALSE
+	if(limb_mount)
+		return part.module_at(limb_mount.socket_id) == src
+	return installed_limb_id(owner) == part.limb_slot_id
+
+/obj/item/organ/proc/apply_surgical_dressing(obj/item/stack/stock)
+	if(!allows_surgical_dressing || status != ORGAN_ORGANIC || !damage || (organ_flags & ORGAN_FAILING) || !istype(stock) || QDELETED(stock))
+		return FALSE
+	var/mob/living/carbon/patient = owner
+	if(QDELETED(patient) || !stock.use(1) || QDELETED(src) || owner != patient)
+		return FALSE
+	setOrganDamage(0)
+	return TRUE
+
+// У парного модуля или модуля дополнительной руки может не быть глобальной роли.
+/obj/item/organ/proc/installed_in(mob/living/carbon/body)
+	if(QDELETED(src) || QDELETED(body) || owner != body)
+		return FALSE
+	if(limb_mount || !slot)
+		return src in body.internal_organs
+	return body.getorganslot(slot) == src
+
+// Привязка хранилища к действующей установке, включая парные и дополнительные модули.
+/obj/item/organ/proc/installed_owner()
+	RETURN_TYPE(/mob/living/carbon)
+	if(installed_in(owner))
+		return owner
+
+// В том числе для трансплантатов, отсутствующих в штатной схеме нового вида.
+/obj/item/organ/proc/on_associated_form_changed(mob/living/carbon/body, datum/species/form, datum/species/previous)
+	SIGNAL_HANDLER
+	if(installed_in(body) && form?.is_active_on(body))
+		apply_species_zone(body)
+		associated_form_changed(body, form, previous)
+
+/obj/item/organ/proc/associated_form_changed(mob/living/carbon/body, datum/species/form, datum/species/previous)
+	return
+
+/obj/item/organ/proc/apply_species_zone(mob/living/carbon/target)
+	var/new_zone = zone_for_body(target)
+	if(new_zone == zone)
+		return
+	if(isnull(zone_before_species))
+		zone_before_species = zone
+	zone = new_zone
+
+/obj/item/organ/proc/can_insert_into_zone(target_zone, mob/living/carbon/target)
+	if(slot == ORGAN_SLOT_BRAIN && target?.dna?.species && !target.dna.species.resolve_organ_type(slot))
+		return FALSE
+	return zone_for_body(target) == target_zone
 
 /// Last chance for an organ to reconfigure itself for the zone surgery is installing it into.
 /obj/item/organ/proc/prepare_insert(mob/living/carbon/target, target_zone)
@@ -82,48 +192,199 @@
 	emp_recovery_timer = null
 	organ_flags &= ~ORGAN_SYNTHETIC_EMP
 
-/obj/item/organ/proc/Insert(mob/living/carbon/M, special = 0, drop_if_replaced = TRUE)
-	if(!iscarbon(M) || owner == M)
+// Снимок места нужен только при замене или переносе. Новое крепление заново проверяет оба гнезда.
+/datum/organ_placement
+	var/obj/item/organ/organ
+	var/primary_id
+	var/paired_id
+	var/socket_id
+	var/organ_origin
+
+/datum/organ_placement/New(obj/item/organ/installed)
+	..()
+	organ = installed
+	primary_id = organ.limb_mount?.primary_id
+	paired_id = organ.limb_mount?.paired_id
+	socket_id = organ.limb_mount?.socket_id
+	organ_origin = organ.organ_origin
+
+/datum/organ_placement/Destroy()
+	organ = null
+	return ..()
+
+/datum/organ_placement/proc/install(mob/living/carbon/body, keep_origin)
+	if(QDELETED(body) || QDELETED(organ) || organ.owner || organ.loc || (organ.contains_identity() && (body.mind || body.key || body.client)))
+		return FALSE
+	var/obj/item/bodypart/part
+	if(socket_id)
+		part = body.limbs_by_id?[primary_id]
+		var/datum/limb_slot/place = body.limb_slots?[primary_id]
+		if(QDELETED(part) || (paired_id && place?.paired_id != paired_id))
+			return FALSE
+	else if(!organ.can_install_automatically(body))
+		return FALSE
+	organ.organ_origin = keep_origin ? organ_origin : ORGAN_ORIGIN_TRANSPLANT
+	if(part)
+		part.install_module(organ, socket_id, special = TRUE)
+	else
+		organ.Insert(body, special = TRUE)
+	if(QDELETED(organ))
+		return FALSE
+	if(!organ.owner)
+		organ.organ_origin = ORGAN_ORIGIN_TRANSPLANT
+	return organ.owner == body
+
+// Обработчик извлечения может самостоятельно забрать орган. Чужое владение не меняем.
+/datum/organ_placement/proc/finish(mob/living/carbon/body, datum/species/expected_species, atom/fallback, committed, drop_if_replaced)
+	if(QDELETED(organ) || organ.owner || organ.loc)
+		return
+	if(!committed && !QDELETED(body) && body.dna?.species == expected_species)
+		if(install(body, TRUE) || QDELETED(organ) || organ.owner || organ.loc)
+			return
+	if(committed && !drop_if_replaced && !organ.contains_identity())
+		qdel(organ)
+	else if(!QDELETED(fallback))
+		organ.forceMove(fallback)
+
+// Во время смены формы личность уже перешла в новое тело и остаётся там при снятии органов.
+/obj/item/organ/proc/remove_for_transformation()
+	return Remove(TRUE)
+
+/obj/item/organ/proc/contains_identity()
+	return FALSE
+
+// Временный экземпляр может перейти другому владельцу ещё до возврата из Insert() или Remove().
+/obj/item/organ/proc/discard_unclaimed(atom/fallback)
+	if(owner || loc || QDELETED(src))
+		return
+	if(!contains_identity())
+		qdel(src)
+	else if(!QDELETED(fallback))
+		forceMove(fallback)
+
+/obj/item/organ/proc/Insert(mob/living/carbon/M, special = FALSE, drop_if_replaced = TRUE)
+	SHOULD_CALL_PARENT(TRUE)
+	if(!iscarbon(M) || owner || QDELETED(M) || QDELETED(src))
+		return FALSE
+	if(slot == ORGAN_SLOT_BRAIN && M.dna?.species && !M.dna.species.resolve_organ_type(slot))
 		return FALSE
 
-	// An organ can occupy more than one slot (arm implants take both arms), so free them all first.
-	var/list/taken_slots = get_organ_slots()
-	for(var/organ_slot in taken_slots)
-		var/obj/item/organ/replaced = M.getorganslot(organ_slot)
-		if(replaced && replaced != src)
-			replaced.Remove(TRUE)
-			// Some single-use parasites qdel themselves from Remove(). Do not try
-			// to drop an already deleted replacement back into the world.
-			if(!QDELETED(replaced))
-				if(drop_if_replaced)
-					replaced.forceMove(get_turf(M))
-				else
-					qdel(replaced)
+	var/datum/species/expected_species = M.dna?.species
+	var/atom/original_location = loc
+	var/list/taken_slots
+	var/list/replacements
+	if(limb_socket)
+		if(!limb_mount)
+			var/id = M.anatomy_limb_id(slot, zone_for_body(M))
+			limb_mount = plan_limb_mount(M.limbs_by_id?[id], limb_socket)
+		if(!limb_mount || limb_mount.installing)
+			return FALSE
+		if(!limb_mount.approve(M, TRUE) || QDELETED(src) || owner || M.dna?.species != expected_species)
+			if(!owner)
+				QDEL_NULL(limb_mount)
+			return FALSE
+		limb_mount.installing = TRUE
+		taken_slots = limb_mount.organ_slots
+		replacements = limb_mount.replacements()
+	else
+		taken_slots = get_organ_slots()
+		for(var/organ_slot in taken_slots)
+			var/obj/item/organ/replaced = M.getorganslot(organ_slot)
+			if(replaced && replaced != src)
+				LAZYOR(replacements, replaced)
 
-	//Hopefully this doesn't cause problems
+	var/atom/fallback = length(replacements) ? M.drop_location() : null
+	var/list/removed
+	for(var/obj/item/organ/replaced as anything in replacements)
+		if(QDELETED(replaced) || replaced.owner != M || QDELETED(src) || owner || loc != original_location || QDELETED(M) || M.dna?.species != expected_species)
+			break
+		var/datum/organ_placement/position = new(replaced)
+		LAZYADD(removed, position)
+		replaced.Remove(TRUE)
+	. = !QDELETED(src) && !owner && loc == original_location && !QDELETED(M) && M.dna?.species == expected_species \
+		&& length(removed) == length(replacements) && connect_organ(M, special, drop_if_replaced, taken_slots)
+	if(!. && !QDELETED(src) && !owner)
+		QDEL_NULL(limb_mount)
+		if(!loc && !QDELETED(original_location))
+			forceMove(original_location)
+	for(var/datum/organ_placement/position as anything in removed)
+		position.finish(M, expected_species, fallback, ., drop_if_replaced)
+		qdel(position)
+	return . && !QDELETED(src) && !QDELETED(M) && owner == M
+
+/obj/item/organ/proc/connect_organ(mob/living/carbon/M, special, drop_if_replaced, list/taken_slots)
+	SHOULD_CALL_PARENT(TRUE)
+	for(var/organ_slot in taken_slots)
+		if(M.getorganslot(organ_slot))
+			return FALSE
+	if(limb_socket && !limb_mount?.connect(M))
+		return FALSE
+
 	organ_flags &= ~ORGAN_FROZEN
 
+	apply_species_zone(M)
 	owner = M
 	M.internal_organs |= src
 	for(var/organ_slot in taken_slots)
 		M.internal_organs_slot[organ_slot] = src
 	M.invalidate_life_processing_organs()
-	SEND_SIGNAL(src, COMSIG_ORGAN_INSERTED)//SPLURT EDIT ADD - gregnancy
+	for(var/signal in organ_signal_handlers)
+		RegisterSignal(M, signal, organ_signal_handlers[signal])
+	for(var/signal in installed_signals)
+		RegisterSignal(M, signal, installed_signals[signal])
+	if(supported_operations)
+		RegisterSignal(M, COMSIG_CARBON_CHECK_SURGERY, PROC_REF(on_check_surgery))
+	if(length(life_functions))
+		RegisterSignals(M, life_functions, PROC_REF(on_life_function))
+	if(nanite_overflow_stage)
+		RegisterSignal(M, COMSIG_CARBON_NANITE_OVERFLOW, PROC_REF(on_nanite_overflow))
+	var/atom/previous_location = loc
+	SEND_SIGNAL(src, COMSIG_ORGAN_INSERTED)
+	if(QDELETED(src) || QDELETED(M) || owner != M)
+		return FALSE
+	if(loc != previous_location)
+		Remove(TRUE)
+		return FALSE
 	moveToNullspace()
+	if(QDELETED(src) || QDELETED(M) || owner != M)
+		return FALSE
 	for(var/X in actions)
 		var/datum/action/A = X
 		A.Grant(M)
+		if(QDELETED(src) || QDELETED(M) || owner != M)
+			return FALSE
 	STOP_PROCESSING(SSobj, src)
-	SEND_SIGNAL(M, COMSIG_PROTEAN_ORGAN_INSERTED, src, special)
-
-	return TRUE
+	if(limb_mount)
+		limb_mount.installing = FALSE
+		SEND_SIGNAL(M, COMSIG_CARBON_LIMB_MODULE_INSTALLED, src, limb_mount.primary_id, limb_mount.socket_id, limb_mount.paired_id)
+	if(QDELETED(src) || QDELETED(M) || owner != M)
+		return FALSE
+	if(organ_flags & ORGAN_SYNTHETIC)
+		register_activation_signals(M)
+	if(QDELETED(src) || QDELETED(M) || owner != M)
+		return FALSE
+	SEND_SIGNAL(M, COMSIG_MOB_ORGAN_ADD, src, special, drop_if_replaced)
+	return !QDELETED(src) && !QDELETED(M) && owner == M
 
 //Special is for instant replacement like autosurgeons
 /obj/item/organ/proc/Remove(special = FALSE)
-	var/list/taken_slots = get_organ_slots()
+	SHOULD_CALL_PARENT(TRUE)
+	if(owner && !(src in owner.internal_organs))
+		return
+	UnregisterSignal(owner, COMSIG_MOVABLE_Z_CHANGED)
+	deactivate(TRUE)
+	organ_origin = ORGAN_ORIGIN_TRANSPLANT
+	var/list/taken_slots = limb_mount ? limb_mount.organ_slots : get_organ_slots()
 	if(owner)
-		if(isvox(owner)) // Bluemoon ADD: Shared organ types also keep their Vox donor.
-			vox_origin = TRUE
+		UnregisterSignal(owner, organ_signal_handlers)
+		if(length(installed_signals))
+			UnregisterSignal(owner, installed_signals)
+		if(supported_operations)
+			UnregisterSignal(owner, COMSIG_CARBON_CHECK_SURGERY)
+		if(length(life_functions))
+			UnregisterSignal(owner, life_functions)
+		if(nanite_overflow_stage)
+			UnregisterSignal(owner, COMSIG_CARBON_NANITE_OVERFLOW)
 		owner.internal_organs -= src
 		owner.invalidate_life_processing_organs()
 		for(var/organ_slot in taken_slots)
@@ -137,7 +398,103 @@
 		. = owner //for possible subtypes specific post-removal code.
 	SEND_SIGNAL(src, COMSIG_ORGAN_REMOVED)//SPLURT EDIT ADD - gregnancy
 	owner = null
+	if(!isnull(zone_before_species))
+		zone = zone_before_species
+		zone_before_species = null
 	START_PROCESSING(SSobj, src)
+	for(var/datum/action/action in actions)
+		UnregisterSignal(action, list(COMSIG_ACTION_TRIGGER, COMSIG_ACTION_ISAVAILABLE))
+	UnregisterSignal(SSsecurity_level, COMSIG_SECURITY_LEVEL_CHANGED)
+	if(limb_mount && .)
+		var/datum/limb_mount/previous_mount = limb_mount
+		limb_mount = null
+		previous_mount.disconnect(.)
+		qdel(previous_mount)
+	var/mob/living/carbon/previous_owner = .
+	if(!QDELETED(previous_owner))
+		SEND_SIGNAL(previous_owner, COMSIG_MOB_ORGAN_REMOVE, src, special)
+
+/obj/item/organ/proc/on_organ_emp(mob/living/carbon/body, severity)
+	SIGNAL_HANDLER
+	if(QDELETED(src) || QDELETED(body) || owner != body)
+		return
+	// У генокрада мозг может находиться в contents и уже получить этот импульс в living.emp_act().
+	if(loc != body)
+		emp_act(severity)
+	if(!QDELETED(src) && (organ_flags & ORGAN_SYNTHETIC_EMP))
+		schedule_emp_recovery()
+
+/obj/item/organ/proc/on_stimulation(mob/living/carbon/body, recovery, list/by_role)
+	SIGNAL_HANDLER
+	if(QDELETED(src) || QDELETED(body) || owner != body || !(organ_flags & ORGAN_FAILING))
+		return
+	if(by_role)
+		var/amount = by_role[slot]
+		if(amount > 0 && !(body.status_flags & GODMODE) && body.get_anatomy_item(slot) == src)
+			adjust_installed_damage(-amount)
+	else if(recovery > 0)
+		applyOrganDamage(-recovery)
+
+/obj/item/organ/proc/on_organs_healed(mob/living/carbon/body, admin_revive)
+	SIGNAL_HANDLER
+	if(!QDELETED(src) && !QDELETED(body) && owner == body)
+		fully_heal_organ(admin_revive)
+
+/obj/item/proc/fully_heal_organ(admin_revive)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(admin_revive)
+		obj_integrity = max_integrity
+
+/obj/item/organ/fully_heal_organ(admin_revive)
+	..()
+	if(emp_recovery_timer)
+		deltimer(emp_recovery_timer)
+	clear_emp_damage()
+	setOrganDamage(0)
+
+/obj/item/organ/proc/on_check_surgery(mob/living/carbon/body, target_slot, operation, datum/surgery/procedure, target_zone)
+	SIGNAL_HANDLER
+	if(!QDELETED(src) && !QDELETED(body) && owner == body && body.get_anatomy_item(target_slot) == src && (supported_operations & operation))
+		return COMPONENT_SURGERY_ALLOWED
+	return NONE
+
+/obj/item/organ/proc/on_all_organs_damage(mob/living/carbon/body, amount, maximum)
+	SIGNAL_HANDLER
+	// DCS запоминает слушателей до вызова первого из них. К этому моменту орган могли заменить.
+	if(QDELETED(src) || QDELETED(body) || owner != body || (body.status_flags & GODMODE))
+		return
+	adjust_installed_damage(amount, maximum ? min(maximum, maxHealth) : maxHealth)
+
+// Повреждение получает конкретный экземпляр, включая дополнительное гнездо того же протеза.
+/obj/item/organ/proc/adjust_installed_damage(amount, maximum)
+	if(!maximum)
+		maximum = maxHealth
+	applyOrganDamage(amount, maximum)
+	if(!QDELETED(src))
+		onDamage(amount, maximum)
+
+/obj/item/organ/proc/on_nanite_overflow(mob/living/carbon/body, datum/nanite_program/protocol/unsafe_storage/protocol, stage)
+	SIGNAL_HANDLER
+	if(owner != body || QDELETED(src) || QDELETED(body) || QDELETED(protocol) || protocol.host_mob != body || (body.status_flags & GODMODE))
+		return
+	if(!nanite_overflow_stage || nanite_overflow_stage > stage)
+		return
+	// S.L.O.P. наносит урон без дополнительных эффектов onDamage().
+	var/overflow_damage = protocol.roll_organ_damage(nanite_overflow_stage)
+	if(overflow_damage)
+		applyOrganDamage(overflow_damage)
+
+/obj/item/organ/proc/on_life_function(mob/living/carbon/body, delta_time, times_fired, function_signal, datum/life_function/request, datum/subject)
+	SIGNAL_HANDLER
+	if(owner != body || QDELETED(src))
+		return
+	var/role = limb_mount ? "[limb_mount.primary_id]/[limb_mount.socket_id]" : slot
+	request.offer(src, life_functions[function_signal], role, LIFE_PRIORITY_ORGAN, PROC_REF(can_perform_life_function))
+
+// Переопределения дополняют эту проверку через родителя. Расход разрешён только выбранному исполнителю.
+/obj/item/organ/proc/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
+	SHOULD_NOT_SLEEP(TRUE)
+	return owner == body && !(organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP))
 
 /obj/item/organ/proc/on_find(mob/living/finder)
 	return
@@ -209,7 +566,7 @@
 	organ_flags &= ~ORGAN_FROZEN
 	return FALSE
 
-/obj/item/organ/proc/on_life(seconds, times_fired)	//repair organ damage if the organ is not failing or synthetic
+/obj/item/organ/proc/on_life(seconds, times_fired, processed = NONE)	//repair organ damage if the organ is not failing or synthetic
 	if(organ_flags & ORGAN_FAILING || !owner)
 		return FALSE
 	if(organ_flags & ORGAN_SYNTHETIC_EMP) //Synthetic organ has been emped, is now failing.
@@ -314,116 +671,149 @@
 //Looking for brains?
 //Try code/modules/mob/living/carbon/brain/brain_item.dm
 
+// Один таймер принадлежит одной непрерывной установке. Повторная вставка в то же тело начинает новую.
+/obj/item/organ/proc/while_installed(datum/callback/work, delay, datum/species/form)
+	RETURN_TYPE(/datum/organ_task)
+	if(QDELETED(src) || QDELETED(owner) || !(src in owner.internal_organs) || (form && !form.is_active_on(owner)))
+		return null
+	return new /datum/organ_task(src, work, delay, form)
+
+/datum/organ_task
+	var/obj/item/organ/organ
+	var/mob/living/carbon/body
+	var/datum/species/form
+	var/datum/callback/work
+	var/timer_id
+
+/datum/organ_task/New(obj/item/organ/installed, datum/callback/callback, delay, datum/species/expected_form)
+	..()
+	organ = installed
+	body = installed.owner
+	form = expected_form
+	work = callback
+	RegisterSignals(organ, list(COMSIG_ORGAN_REMOVED, COMSIG_PARENT_QDELETING), PROC_REF(cancel))
+	RegisterSignal(body, COMSIG_PARENT_QDELETING, PROC_REF(cancel))
+	if(form)
+		RegisterSignal(body, COMSIG_SPECIES_LOSS, PROC_REF(cancel))
+	timer_id = addtimer(CALLBACK(src, PROC_REF(invoke_work)), delay, TIMER_STOPPABLE)
+
+/datum/organ_task/proc/cancel()
+	SIGNAL_HANDLER
+	qdel(src)
+
+/datum/organ_task/proc/invoke_work()
+	if(QDELETED(src) || !work)
+		return
+	var/datum/callback/pending = work
+	// Извлечение внутри вызова может отменить эту же задачу или поставить новую.
+	work = null
+	if(!QDELETED(organ) && !QDELETED(body) && organ.owner == body && (organ in body.internal_organs) && (!form || form.is_active_on(body)))
+		pending.InvokeAsync()
+	if(!QDELETED(src))
+		qdel(src)
+
+/datum/organ_task/Destroy()
+	if(timer_id)
+		deltimer(timer_id)
+		timer_id = null
+	organ = null
+	body = null
+	form = null
+	work = null
+	return ..()
+
+// Генерируем только свободную заготовку. При отказе Insert восстанавливает прежний орган и его адреса.
+/mob/living/carbon/proc/grow_organ_in_slot(slot, obj/item/organ/organ_type, obj/item/organ/previous, special = FALSE, drop_if_replaced = FALSE, origin = ORGAN_ORIGIN_SPECIES)
+	RETURN_TYPE(/obj/item/organ)
+	var/datum/species/form = dna?.species
+	if(QDELETED(src) || !ispath(organ_type, /obj/item/organ) || getorganslot(slot) != previous)
+		return null
+	// Снятие мозга с личностью выполняется отдельной операцией до выдачи пустой заготовки.
+	if(previous && (slot == ORGAN_SLOT_BRAIN || previous.contains_identity()))
+		return null
+	if(form && (!form.is_active_on(src) || !form.can_grow_organ(src, slot, organ_type)))
+		return null
+	var/obj/item/organ/organ = new organ_type()
+	if(QDELETED(organ) || organ.owner || organ.loc)
+		return null
+	if(organ.slot != slot || QDELETED(src) || dna?.species != form || (form && !form.is_active_on(src)) || getorganslot(slot) != previous || !organ.can_install_automatically(src, previous))
+		organ.discard_unclaimed()
+		return null
+	organ.organ_origin = origin
+	if(istype(organ, /obj/item/organ/brain))
+		var/obj/item/organ/brain/brain = organ
+		brain.Insert(src, special, no_id_transfer = TRUE)
+	else
+		organ.Insert(src, special, drop_if_replaced = drop_if_replaced)
+	if(QDELETED(organ))
+		return null
+	if(!organ.owner)
+		organ.organ_origin = ORGAN_ORIGIN_TRANSPLANT
+		organ.discard_unclaimed(QDELETED(src) ? null : drop_location())
+		return null
+	if(organ.owner == src && !QDELETED(src) && dna?.species == form && (!form || form.is_active_on(src)) && getorganslot(slot) == organ)
+		return organ
+	return null
+
 /mob/living/proc/regenerate_organs()
 	return FALSE
 
 /mob/living/carbon/regenerate_organs(only_one = FALSE)
-	var/breathes = TRUE
-	var/blooded = TRUE
-	if(dna && dna.species)
-		if(!HAS_TRAIT_FROM(src, TRAIT_AUXILIARY_LUNGS, SPECIES_TRAIT) && HAS_TRAIT_FROM(src, TRAIT_NOBREATH, SPECIES_TRAIT))
-			breathes = FALSE
-		if(!dna.species.mutant_heart || (NOBLOOD in dna.species.species_traits))
-			blooded = FALSE
-		var/has_liver = (!(NOLIVER in dna.species.species_traits))
-		var/has_stomach = (!(NOSTOMACH in dna.species.species_traits))
-
-		for(var/obj/item/organ/O in internal_organs)
-			if(O.organ_flags & ORGAN_FAILING)
-				O.setOrganDamage(0)
-				if(only_one)
-					return TRUE
-
-		if(has_liver && !getorganslot(ORGAN_SLOT_LIVER))
-			var/obj/item/organ/liver/LI
-
-			if(dna.species.mutantliver)
-				LI = new dna.species.mutantliver()
-			else
-				LI = new()
-			LI.Insert(src)
-			if(only_one)
+	var/datum/species/species = dna?.species
+	if(species)
+		if(!species.is_active_on(src))
+			return FALSE
+		for(var/obj/item/organ/organ as anything in internal_organs.Copy())
+			if(QDELETED(organ) || organ.owner != src || !(organ.organ_flags & ORGAN_FAILING))
+				continue
+			organ.setOrganDamage(0)
+			if(!species.is_active_on(src))
+				return FALSE
+			if(only_one && !QDELETED(organ) && organ.owner == src && !(organ.organ_flags & ORGAN_FAILING))
 				return TRUE
 
-		if(has_stomach && !getorganslot(ORGAN_SLOT_STOMACH))
-			var/obj/item/organ/stomach/S
-
-			if(dna.species.mutantstomach)
-				S = new dna.species.mutantstomach()
-			else
-				S = new()
-			S.Insert(src)
-			if(only_one)
-				return TRUE
-
-	if(breathes && !getorganslot(ORGAN_SLOT_LUNGS))
-		var/obj/item/organ/lungs/L = new()
-		L.Insert(src)
-		if(only_one)
+	// Порядок задаёт приоритет восстановления при only_one. Значения нужны только телам без вида.
+	// Лечение не отращивает мозг, удалённый аппендикс и дополнительные органы из organ_additions.
+	var/static/list/recovery_slots = list(
+		ORGAN_SLOT_LIVER = null,
+		ORGAN_SLOT_STOMACH = null,
+		ORGAN_SLOT_LUNGS = /obj/item/organ/lungs,
+		ORGAN_SLOT_HEART = /obj/item/organ/heart,
+		ORGAN_SLOT_TONGUE = /obj/item/organ/tongue,
+		ORGAN_SLOT_EYES = /obj/item/organ/eyes,
+		ORGAN_SLOT_EARS = /obj/item/organ/ears,
+		ORGAN_SLOT_TAIL = null,
+	)
+	for(var/slot in recovery_slots)
+		var/obj/item/organ/organ = getorganslot(slot)
+		if(organ && (only_one || !istype(organ, /obj/item/organ/tongue/fluffy)))
+			continue
+		var/obj/item/organ/organ_type = species ? species.resolve_organ_type(slot, include_additions = FALSE) : recovery_slots[slot]
+		if(!organ_type)
+			continue
+		if(!isnull(species?.organ_layout) && (initial(organ_type.organ_flags) & ORGAN_VITAL))
+			continue
+		if(organ && organ.type == organ_type)
+			continue
+		organ = grow_organ_in_slot(slot, organ_type, organ)
+		if(QDELETED(src) || dna?.species != species || (species && !species.is_active_on(src)))
+			return FALSE
+		if(only_one && !QDELETED(organ) && organ.owner == src && getorganslot(slot) == organ)
 			return TRUE
 
-	if(blooded && !getorganslot(ORGAN_SLOT_HEART))
-		var/obj/item/organ/heart/H = new()
-		H.Insert(src)
-		if(only_one)
+	// Особые слоты восстанавливаем после обычных. Ядро, как и мозг, лечение не создаёт заново.
+	for(var/slot in species?.organ_layout)
+		if((slot in recovery_slots) || slot == ORGAN_SLOT_BRAIN || slot == ORGAN_SLOT_APPENDIX || getorganslot(slot))
+			continue
+		var/obj/item/organ/organ_type = species.resolve_organ_type(slot)
+		if(initial(organ_type.organ_flags) & ORGAN_VITAL)
+			continue
+		var/obj/item/organ/restored = species.grant_species_organ(src, slot)
+		if(!species.is_active_on(src))
+			return FALSE
+		if(only_one && restored && getorganslot(slot) == restored)
 			return TRUE
-
-	if(!getorganslot(ORGAN_SLOT_TONGUE))
-		var/obj/item/organ/tongue/T
-
-		if(dna && dna.species && dna.species.mutanttongue)
-			T = new dna.species.mutanttongue()
-		else
-			T = new()
-
-		// if they have no mutant tongues, give them a regular one
-		T.Insert(src)
-		if(only_one)
-			return TRUE
-
-	else if (!only_one)
-		var/obj/item/organ/tongue/oT = getorganslot(ORGAN_SLOT_TONGUE)
-		if(oT.name == "fluffy tongue")
-			var/obj/item/organ/tongue/T
-			if(dna && dna.species && dna.species.mutanttongue)
-				T = new dna.species.mutanttongue()
-			else
-				T = new()
-			oT.Remove()
-			qdel(oT)
-			T.Insert(src)
-
-	if(!getorganslot(ORGAN_SLOT_EYES))
-		var/obj/item/organ/eyes/E
-
-		if(dna && dna.species && dna.species.mutanteyes)
-			E = new dna.species.mutanteyes()
-
-		else
-			E = new()
-		E.Insert(src)
-		if(only_one)
-			return TRUE
-
-	if(!getorganslot(ORGAN_SLOT_EARS))
-		var/obj/item/organ/ears/ears
-		if(dna && dna.species && dna.species.mutantears)
-			ears = new dna.species.mutantears
-		else
-			ears = new
-
-		ears.Insert(src)
-		if(only_one)
-			return TRUE
-
-	if(!getorganslot(ORGAN_SLOT_TAIL))
-		var/obj/item/organ/tail/tail
-		if(dna && dna.species && dna.species.mutanttail)
-			tail = new dna.species.mutanttail
-			tail.Insert(src)
-			if(only_one)
-				return TRUE
-
+	return FALSE
 
 /obj/item/organ/random
 	name = "Illegal organ"
@@ -470,13 +860,7 @@
 	/// Должен ли орган/имплант автоматически включаться с кода active_security_level (необходимо прописать прок активации code_activate)
 	var/auto_sec_level_toggle = TRUE
 
-/obj/item/organ/Insert(mob/living/carbon/organ_mob, special, drop_if_replaced)
-	. = ..()
-	if(!.)
-		return
-	if(!(organ_flags & ORGAN_SYNTHETIC)) // Ограничение чисто для оптимизации, т.к. у био органов нет такой логики на данный момент
-		return
-
+/obj/item/organ/proc/register_activation_signals(mob/living/carbon/organ_mob)
 	for(var/datum/action/action in actions)
 		RegisterSignal(action, COMSIG_ACTION_TRIGGER, PROC_REF(action_trigger))
 		RegisterSignal(action, COMSIG_ACTION_ISAVAILABLE, PROC_REF(action_available))
@@ -486,14 +870,6 @@
 		RegisterSignal(organ_mob, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(on_activation_conditions_change))
 		if(!activate_allowed(silent = TRUE))
 			deactivate()
-
-/obj/item/organ/Remove(special)
-	UnregisterSignal(owner, COMSIG_MOVABLE_Z_CHANGED)
-	deactivate(TRUE)
-	. = ..()
-	for(var/datum/action/action in actions)
-		UnregisterSignal(action, list(COMSIG_ACTION_TRIGGER, COMSIG_ACTION_ISAVAILABLE))
-	UnregisterSignal(SSsecurity_level, COMSIG_SECURITY_LEVEL_CHANGED)
 
 /obj/item/organ/examine(mob/user)
 	. = ..()
@@ -549,3 +925,125 @@
 		UnregisterSignal(owner, COMSIG_MOVABLE_Z_CHANGED)
 		log_admin("[key_name(usr)] emagged [src] at [AREACOORD(src)] and clear sec level restrictions")
 		playsound(get_turf(src), 'sound/effects/light_flicker.ogg', 100, 1)
+
+/obj/item/organ/proc/on_medical_scan(mob/living/carbon/body, datum/medical_scan/scan)
+	SIGNAL_HANDLER
+	if(owner != body)
+		return
+	if(scan.mode == MEDICAL_SCAN_BRIEF && slot == ORGAN_SLOT_BRAIN)
+		scan.offer(src, PROC_REF(read_brief_scan))
+	else if(scan.mode & MEDICAL_SCAN_HEALTH)
+		scan.offer(src, PROC_REF(read_medical_scan))
+
+/obj/item/organ/proc/read_brief_scan(mob/living/carbon/body, datum/medical_scan/scan)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(owner == body && body.getorganslot(slot) == src && !body.get_consciousness_component())
+		scan.data["brainDamage"] = damage
+
+/obj/item/organ/proc/read_medical_scan(mob/living/carbon/body, datum/medical_scan/scan)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(owner != body)
+		return
+	var/status_text = scan_damage(scan)
+	var/notes = scan_notes(scan)
+	if(scan.advanced && (organ_flags & ORGAN_SYNTHETIC_EMP))
+		notes += " " + span_alert("ЭМИ-повреждение. Состояние системы ухудшается.")
+	var/title = capitalize(ru_name || name)
+	var/diagnosis = trim("[status_text] [notes]")
+	if(!length(diagnosis))
+		diagnosis = span_info("Признаков отказа нет.")
+	var/critical = !!(organ_flags & ORGAN_FAILING) || (maxHealth > 0 && damage >= maxHealth)
+	if(critical)
+		diagnosis = scan_failure(diagnosis)
+	scan.add_organ(src, title, src, maxHealth > 0 ? round(damage / maxHealth * 100, 1) : null, diagnosis, critical, location = body.anatomy_location(slot, src))
+
+/obj/item/organ/proc/scan_failure(diagnosis)
+	return (organ_flags & (ORGAN_SYNTHETIC | ORGAN_NO_SPOIL)) ? "Критический отказ органа. Требуется замена." : "Орган критически разложился и требует замены."
+
+/obj/item/organ/proc/scan_notes(datum/medical_scan/scan)
+	return
+
+// Дополнительный орган владеет только своим источником свойства, независимо от квирков.
+/obj/item/organ/adaptive_gland
+	name = "adaptive gland"
+	desc = "Дополнительный орган сенсорной адаптации. При отказе перестаёт работать."
+	icon_state = "appendix"
+	healing_factor = STANDARD_ORGAN_HEALING
+	decay_factor = STANDARD_ORGAN_DECAY
+	var/granted_trait
+
+/obj/item/organ/adaptive_gland/Insert(mob/living/carbon/M, special = FALSE, drop_if_replaced = TRUE)
+	. = ..()
+	if(.)
+		update_adaptation()
+
+/obj/item/organ/adaptive_gland/Remove(special = FALSE)
+	if(owner && granted_trait)
+		REMOVE_TRAIT(owner, granted_trait, REF(src))
+		owner.update_sight()
+	return ..()
+
+/obj/item/organ/adaptive_gland/applyOrganDamage(d, maximum = maxHealth)
+	. = ..()
+	if(.)
+		update_adaptation()
+
+/obj/item/organ/adaptive_gland/proc/update_adaptation()
+	if(QDELETED(owner) || !granted_trait)
+		return
+	if(organ_flags & ORGAN_FAILING)
+		REMOVE_TRAIT(owner, granted_trait, REF(src))
+	else
+		ADD_TRAIT(owner, granted_trait, REF(src))
+	owner.update_sight()
+
+/obj/item/organ/adaptive_gland/emp_act(severity)
+	. = ..()
+	if((. & EMP_PROTECT_SELF) || !(organ_flags & ORGAN_SYNTHETIC))
+		return
+	applyOrganDamage(maxHealth / max(1, severity))
+
+/obj/item/organ/adaptive_gland/night_vision
+	name = "twilight gland"
+	desc = "Светочувствительная железа усиливает зрение в темноте. Для работы нужны глаза; отказ железы отключает усиление."
+	icon_state = "eyeballs"
+	zone = BODY_ZONE_PRECISE_EYES
+	slot = ORGAN_SLOT_ADAPTATION_GLAND
+	ru_name = "сумеречная железа"
+	associated_slot = ORGAN_SLOT_EYES
+	granted_trait = TRAIT_NIGHT_VISION
+
+/obj/item/organ/adaptive_gland/night_vision/synthetic
+	name = "twilight coprocessor"
+	desc = "Оптический сопроцессор усиливает зрение в темноте. Совместим с биологическими и синтетическими глазами, уязвим к ЭМИ."
+	icon_state = "cybernetic_eyeballs"
+	status = ORGAN_ROBOTIC
+	organ_flags = ORGAN_SYNTHETIC
+	ru_name = "сумеречный сопроцессор"
+
+/obj/item/organ/adaptive_gland/balance
+	name = "vestibular gland"
+	desc = "Дополнительный вестибулярный орган помогает удерживать равновесие на мокром полу. Не защищает от масла, банановой кожуры и других причин скольжения."
+	zone = BODY_ZONE_HEAD
+	slot = ORGAN_SLOT_BALANCE_GLAND
+	ru_name = "вестибулярная железа"
+	associated_slot = ORGAN_SLOT_EARS
+	granted_trait = TRAIT_NOSLIPWATER
+
+/obj/item/organ/adaptive_gland/balance/synthetic
+	name = "vestibular gyroscope"
+	desc = "Гироскоп стабилизирует тело на мокром полу. Совместим с биологическим и синтетическим телом, уязвим к ЭМИ. От других причин скольжения не защищает."
+	icon_state = "brain_implant"
+	status = ORGAN_ROBOTIC
+	organ_flags = ORGAN_SYNTHETIC
+	ru_name = "вестибулярный гироскоп"
+
+/obj/item/organ/proc/scan_damage(datum/medical_scan/scan)
+	if(organ_flags & ORGAN_FAILING)
+		return span_alert("Отказ [organ_flags & ORGAN_SYNTHETIC ? "системы" : "органа"]. Требуется восстановление или замена.")
+	if(damage > high_threshold)
+		return span_alert("Высокий риск отказа [organ_flags & ORGAN_SYNTHETIC ? "системы" : "органа"].")
+	if(damage > low_threshold && scan.advanced)
+		return span_alert("Повреждения требуют [organ_flags & ORGAN_SYNTHETIC ? "ремонта" : "лечения"]. Отказ не обнаружен.")
+	if(damage && scan.advanced)
+		return span_info("Признаков отказа нет.")

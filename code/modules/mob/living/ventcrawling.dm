@@ -3,78 +3,72 @@ GLOBAL_LIST_INIT(ventcrawl_machinery, typecacheof(list(
 	/obj/machinery/atmospherics/components/unary/vent_pump,
 	/obj/machinery/atmospherics/components/unary/vent_scrubber)))
 
-//VENTCRAWLING
+// Ограничение уровня действует на всех потребителей, в том числе на подсказки и поиск пути.
+/mob/proc/ventcrawl_tier()
+	SHOULD_CALL_PARENT(TRUE)
+	var/access = SEND_SIGNAL(src, COMSIG_CHECK_VENTCRAWL)
+	if((access & COMPONENT_DENY_VENTCRAWL) || QDELETED(src))
+		return VENTCRAWLER_NONE
+	if(access & VENTCRAWLER_ALWAYS)
+		return VENTCRAWLER_ALWAYS
+	return access & VENTCRAWLER_NUDE
 
-/mob/living/proc/handle_ventcrawl(atom/A, ventcrawler)
-	if(!ventcrawler || !Adjacent(A))
-		return
-	. = TRUE //return value to stop the client from being shown the turf contents stat tab on alt-click.
-	if(stat)
-		to_chat(src, "You must be conscious to do this!")
-		return
-	if(lying)
-		to_chat(src, "You can't vent crawl while you're stunned!")
-		return
-	if(restrained())
-		to_chat(src, "You can't vent crawl while you're restrained!")
-		return
+/mob/living/proc/can_enter_vent()
+	var/access = ventcrawl_tier()
+	if(!access || stat || lying || restrained() || has_buckled_mobs() || buckled)
+		return FALSE
+	if(iscarbon(src) && access == VENTCRAWLER_NUDE && (length(get_equipped_items(include_pockets = TRUE)) || get_num_held_items()))
+		to_chat(src, span_warning("Чтобы пролезть в вентиляцию, придётся оставить все вещи снаружи!"))
+		return FALSE
+	return TRUE
+
+/obj/machinery/atmospherics/components/unary/proc/ventcrawl_connection()
+	RETURN_TYPE(/datum/pipeline)
+	if(!is_type_in_typecache(src, GLOB.ventcrawl_machinery) || !can_crawl_through() || !length(parents))
+		return null
+	var/datum/pipeline/network = parents[1]
+	// В other_atmosmch входит сама решётка. Ей нужна труба или соседнее устройство.
+	if(!QDELETED(network) && (length(network.members) || length(network.other_atmosmch) > 1))
+		return network
+
+/mob/living/proc/handle_ventcrawl(atom/A)
+	var/obj/machinery/atmospherics/components/unary/vent = A
+	if(!istype(vent) || QDELETED(vent) || !Adjacent(vent) || !ventcrawl_tier() || QDELETED(vent))
+		return FALSE
+	if(LAZYFIND(do_afters, vent))
+		return TRUE
+	if(stat || lying || restrained())
+		to_chat(src, span_warning("Сейчас вы не можете пролезть в вентиляцию."))
+		return TRUE
 	if(has_buckled_mobs())
-		// attempt once
 		unbuckle_all_mobs()
-		if(has_buckled_mobs())
-			to_chat(src, "You can't vent crawl with other creatures on you!")
-			return
-	if(buckled)
-		to_chat(src, "You can't vent crawl while buckled!")
-		return
-
-	var/obj/machinery/atmospherics/components/unary/vent_found
-
-
-	if(A)
-		vent_found = A
-		if(!istype(vent_found) || !vent_found.can_crawl_through())
-			vent_found = null
-
-	if(!vent_found)
-		for(var/obj/machinery/atmospherics/machine in range(1,src))
-			if(is_type_in_typecache(machine, GLOB.ventcrawl_machinery))
-				vent_found = machine
-
-			if(!vent_found.can_crawl_through())
-				vent_found = null
-
-			if(vent_found)
-				break
-
-
-	if(vent_found)
-		var/datum/pipeline/vent_found_parent = vent_found.parents[1]
-		if(vent_found_parent && (vent_found_parent.members.len || vent_found_parent.other_atmosmch))
-			visible_message("<span class='notice'>[src] лезет в вентиляцию...</span>" ,"<span class='notice'>Ты лезешь в вентиляцию...</span>")
-
-			if(!do_after(src, 25, target = vent_found))
-				return
-
-			if(!client)
-				return
-
-			if(iscarbon(src) && ventcrawler==VENTCRAWLER_NUDE)
-				if(length(get_equipped_items(include_pockets = TRUE)) || get_num_held_items())
-					to_chat(src, "<span class='warning'>You can't crawl around in the ventilation ducts with items!</span>")
-					return
-
-			visible_message("<span class='notice'>[src] scrambles into the ventilation ducts!</span>","<span class='notice'>You climb into the ventilation ducts.</span>")
-			forceMove(vent_found)
-	else
-		to_chat(src, "<span class='warning'>This ventilation duct is not connected to anything!</span>")
+	if(QDELETED(src) || QDELETED(vent))
+		return TRUE
+	if(has_buckled_mobs() || buckled)
+		to_chat(src, span_warning("Сначала нужно отстегнуться и освободить закреплённых на вас существ."))
+		return TRUE
+	var/datum/pipeline/network = vent.ventcrawl_connection()
+	if(!network)
+		to_chat(src, span_warning("Эта вентиляционная решётка ни к чему не подключена!"))
+		return TRUE
+	var/client/operator = client
+	var/datum/mind/person = mind
+	visible_message(span_notice("[src] лезет в вентиляцию..."), span_notice("Вы лезете в вентиляцию..."))
+	if(!do_after(src, 2.5 SECONDS, target = vent))
+		return TRUE
+	if(QDELETED(src) || !can_enter_vent() || !client || client != operator || mind != person)
+		return TRUE
+	if(QDELETED(vent) || QDELETED(network) || vent.ventcrawl_connection() != network || !Adjacent(vent))
+		return TRUE
+	visible_message(span_notice("[src] забирается в вентиляцию!"), span_notice("Вы забираетесь в вентиляцию."))
+	forceMove(vent)
+	return TRUE
 
 /mob/living/simple_animal/slime/handle_ventcrawl(atom/A)
 	if(buckled)
-		to_chat(src, "<i>I can't vent crawl while feeding...</i>")
-		return
-	..()
-
+		to_chat(src, span_warning("Во время кормления в вентиляцию не пролезть..."))
+		return TRUE
+	return ..()
 
 /// Collects members of pipenet_members whose turf lies inside the square box of
 /// half-size view_half around source_turf, appending them to output.

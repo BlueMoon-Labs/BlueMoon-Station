@@ -65,6 +65,7 @@
 
 /datum/component/dejavu/Destroy()
 	starting_turf = null
+	QDEL_LIST_ASSOC_VAL(saved_bodyparts)
 	saved_bodyparts = null
 	return ..()
 
@@ -95,6 +96,8 @@
 	if(saved_bodyparts)
 		var/mob/living/carbon/master = parent
 		master.apply_saved_bodyparts(saved_bodyparts)
+		if(QDELETED(src) || QDELETED(master) || master != parent)
+			return
 	rewind_living()
 
 /datum/component/dejavu/proc/rewind_animal()

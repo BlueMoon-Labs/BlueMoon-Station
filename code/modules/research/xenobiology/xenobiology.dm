@@ -91,11 +91,11 @@
 			to_chat(user, "<span class='notice'>You spit out a monkey cube.</span>")
 			return 120
 		if(SLIME_ACTIVATE_MAJOR)
-			to_chat(user, "<span class='notice'>Your [name] starts pulsing...</span>")
-			if(do_after(user, 40, target = user))
+			to_chat(user, span_notice("[name] начинает пульсировать…"))
+			if(species.wait_for_extract(user, src, 4 SECONDS))
 				var/mob/living/simple_animal/slime/S = new(get_turf(user), "grey")
 				playsound(user, 'sound/effects/splat.ogg', 50, 1)
-				to_chat(user, "<span class='notice'>You spit out [S].</span>")
+				to_chat(user, span_notice("Вы выплёвываете [S]."))
 				return 350
 			else
 				return FALSE
@@ -109,25 +109,25 @@
 /obj/item/slime_extract/gold/activate(mob/living/carbon/human/user, datum/species/jelly/luminescent/species, activation_type)
 	switch(activation_type)
 		if(SLIME_ACTIVATE_MINOR)
-			user.visible_message("<span class='warning'>[user] starts shaking!</span>","<span class='notice'>Your [name] starts pulsing gently...</span>")
-			if(do_after(user, 40, target = user))
+			user.visible_message(span_warning("[user] начинает дрожать!"),span_notice("[name] начинает слабо пульсировать…"))
+			if(species.wait_for_extract(user, src, 4 SECONDS))
 				var/mob/living/simple_animal/S = create_random_mob(user.drop_location(), FRIENDLY_SPAWN)
 				S.faction |= "neutral"
 				playsound(user, 'sound/effects/splat.ogg', 50, 1)
-				user.visible_message("<span class='warning'>[user] spits out [S]!</span>", "<span class='notice'>You spit out [S]!</span>")
+				user.visible_message(span_warning("[user] выплёвывает [S]!"), span_notice("Вы выплёвываете [S]!"))
 				log_grief("Gold slime extract (minor) by [key_name(user)] spawned [S] at [AREACOORD(user)]")
 				return 300
 
 		if(SLIME_ACTIVATE_MAJOR)
-			user.visible_message("<span class='warning'>[user] starts shaking violently!</span>","<span class='warning'>Your [name] starts pulsing violently...</span>")
-			if(do_after(user, 50, target = user))
+			user.visible_message(span_warning("[user] начинает сильно трястись!"),span_warning("[name] начинает сильно пульсировать…"))
+			if(species.wait_for_extract(user, src, 5 SECONDS))
 				var/mob/living/simple_animal/S = create_random_mob(user.drop_location(), HOSTILE_SPAWN)
 				if(user.a_intent != INTENT_HARM)
 					S.faction |= "neutral"
 				else
 					S.faction |= "slime"
 				playsound(user, 'sound/effects/splat.ogg', 50, 1)
-				user.visible_message("<span class='warning'>[user] spits out [S]!</span>", "<span class='warning'>You spit out [S]!</span>")
+				user.visible_message(span_warning("[user] выплёвывает [S]!"), span_warning("Вы выплёвываете [S]!"))
 				log_grief("Gold slime extract (major) by [key_name(user)] spawned [S] at [AREACOORD(user)]")
 				return 600
 
@@ -253,19 +253,18 @@
 /obj/item/slime_extract/yellow/activate(mob/living/carbon/human/user, datum/species/jelly/luminescent/species, activation_type)
 	switch(activation_type)
 		if(SLIME_ACTIVATE_MINOR)
-			if(species.glow_intensity != LUMINESCENT_DEFAULT_GLOW)
-				to_chat(user, "<span class='warning'>Your glow is already enhanced!</span>")
+			var/delay = species.boost_glow(user)
+			if(!delay)
+				to_chat(user, span_warning("Вы уже светитесь ярче обычного!"))
 				return
-			species.update_glow(user, 5)
-			addtimer(CALLBACK(species, TYPE_PROC_REF(/datum/species/jelly/luminescent, update_glow), user, LUMINESCENT_DEFAULT_GLOW), 600)
-			to_chat(user, "<span class='notice'>You start glowing brighter.</span>")
-			return 600 //кулдаун по длительности самого свечения, иначе ветка возвращала null
+			to_chat(user, span_notice("Вы начинаете светиться ярче."))
+			return delay
 
 		if(SLIME_ACTIVATE_MAJOR)
-			user.visible_message("<span class='warning'>[user]'s skin starts flashing intermittently...</span>", "<span class='warning'>Your skin starts flashing intermittently...</span>")
-			if(do_after(user, 25, target = user))
+			user.visible_message(span_warning("Кожа [user] начинает мерцать…"), span_warning("Ваша кожа начинает мерцать…"))
+			if(species.wait_for_extract(user, src, 2.5 SECONDS))
 				empulse_using_range(user, 3)
-				user.visible_message("<span class='warning'>[user]'s skin flashes!</span>", "<span class='warning'>Your skin flashes as you emit an electromagnetic pulse!</span>")
+				user.visible_message(span_warning("Кожа [user] ярко вспыхивает!"), span_warning("Ваша кожа вспыхивает, испуская электромагнитный импульс!"))
 				return 600
 
 /obj/item/slime_extract/red
@@ -367,20 +366,20 @@
 /obj/item/slime_extract/green/activate(mob/living/carbon/human/user, datum/species/jelly/luminescent/species, activation_type)
 	switch(activation_type)
 		if(SLIME_ACTIVATE_MINOR)
-			to_chat(user, "<span class='warning'>You feel yourself reverting to human form...</span>")
-			if(do_after(user, 120, target = user))
-				to_chat(user, "<span class='warning'>You feel human again!</span>")
+			to_chat(user, span_warning("Вы чувствуете, как вновь принимаете человеческий облик…"))
+			if(species.wait_for_extract(user, src, 12 SECONDS))
+				to_chat(user, span_warning("Вы снова чувствуете себя человеком!"))
 				user.set_species(/datum/species/human)
 				return
-			to_chat(user, "<span class='notice'>You stop the transformation.</span>")
+			to_chat(user, span_notice("Вы прекращаете превращение."))
 
 		if(SLIME_ACTIVATE_MAJOR)
-			to_chat(user, "<span class='warning'>You feel yourself radically changing your slime type...</span>")
-			if(do_after(user, 120, target = user))
-				to_chat(user, "<span class='warning'>You feel different!</span>")
+			to_chat(user, span_warning("Вы чувствуете, как меняется ваша слизь…"))
+			if(species.wait_for_extract(user, src, 12 SECONDS))
+				to_chat(user, span_warning("Вы чувствуете перемену!"))
 				user.set_species(pick(/datum/species/jelly/slime, /datum/species/jelly/stargazer))
 				return
-			to_chat(user, "<span class='notice'>You stop the transformation.</span>")
+			to_chat(user, span_notice("Вы прекращаете превращение."))
 
 /obj/item/slime_extract/lightpink
 	name = "light pink slime extract"
@@ -420,12 +419,12 @@
 			return 100
 
 		if(SLIME_ACTIVATE_MAJOR)
-			to_chat(user, "<span class='warning'>You feel your own light turning dark...</span>")
-			if(do_after(user, 120, target = user))
-				to_chat(user, "<span class='warning'>You feel a longing for darkness.</span>")
-				user.set_species(pick(/datum/species/shadow))
+			to_chat(user, span_warning("Ваше свечение угасает…"))
+			if(species.wait_for_extract(user, src, 12 SECONDS))
+				to_chat(user, span_warning("Вас тянет к темноте."))
+				user.set_species(/datum/species/shadow)
 				return
-			to_chat(user, "<span class='notice'>You stop feeding [src].</span>")
+			to_chat(user, span_notice("Вы перестаёте питать [src]."))
 
 /obj/item/slime_extract/oil
 	name = "oil slime extract"
@@ -442,13 +441,13 @@
 			return 450
 
 		if(SLIME_ACTIVATE_MAJOR)
-			user.visible_message("<span class='warning'>[user]'s skin starts pulsing and glowing ominously...</span>", "<span class='userdanger'>You feel unstable...</span>")
-			if(do_after(user, 60, target = user))
-				to_chat(user, "<span class='userdanger'>You explode!</span>")
+			user.visible_message(span_warning("Кожа [user] начинает пульсировать и зловеще светиться…"), span_userdanger("Вы теряете устойчивость…"))
+			if(species.wait_for_extract(user, src, 6 SECONDS))
+				to_chat(user, span_userdanger("Вы взрываетесь!"))
 				explosion(get_turf(user), 1 ,3, 6)
 				user.gib()
 				return
-			to_chat(user, "<span class='notice'>You stop feeding [src], and the feeling passes.</span>")
+			to_chat(user, span_notice("Вы перестаёте питать [src], и ощущение проходит."))
 
 /obj/item/slime_extract/adamantine
 	name = "adamantine slime extract"
@@ -459,33 +458,19 @@
 /obj/item/slime_extract/adamantine/activate(mob/living/carbon/human/user, datum/species/jelly/luminescent/species, activation_type)
 	switch(activation_type)
 		if(SLIME_ACTIVATE_MINOR)
-			if(species.armor > 0)
-				to_chat(user, "<span class='warning'>Your skin is already hardened!</span>")
+			if(!species.harden(user))
+				to_chat(user, span_warning("Ваша кожа уже затвердела!"))
 				return
-			to_chat(user, "<span class='notice'>You feel your skin harden and become more resistant.</span>")
-			species.armor += 25
-			// BLUEMOON ADD START - BRC второй бакет для адамантьевого экстракта
-			user.brc_mitigation += 30
-			// BLUEMOON ADD END
-			addtimer(CALLBACK(src, PROC_REF(reset_armor), species, WEAKREF(user)), 2 MINUTES)
-			return 450
+			to_chat(user, span_notice("Ваша кожа твердеет и становится прочнее."))
+			return 45 SECONDS
 
 		if(SLIME_ACTIVATE_MAJOR)
-			to_chat(user, "<span class='warning'>You feel your body rapidly crystallizing...</span>")
-			if(do_after(user, 120, target = user))
-				to_chat(user, "<span class='warning'>You feel solid.</span>")
-				user.set_species(pick(/datum/species/golem/adamantine))
+			to_chat(user, span_warning("Ваше тело стремительно кристаллизуется…"))
+			if(species.wait_for_extract(user, src, 12 SECONDS))
+				to_chat(user, span_warning("Ваше тело затвердело."))
+				user.set_species(/datum/species/golem/adamantine)
 				return
-			to_chat(user, "<span class='notice'>You stop feeding [src], and your body returns to its slimelike state.</span>")
-
-/obj/item/slime_extract/adamantine/proc/reset_armor(datum/species/jelly/luminescent/species, datum/weakref/user_ref)
-	if(istype(species))
-		species.armor -= 25
-	// BLUEMOON ADD START
-	var/mob/living/user = user_ref?.resolve()
-	if(isliving(user))
-		user.brc_mitigation = max(0, user.brc_mitigation - 30)
-	// BLUEMOON ADD END
+			to_chat(user, span_notice("Вы перестаёте питать [src], и тело снова становится студенистым."))
 
 /obj/item/slime_extract/bluespace
 	name = "bluespace slime extract"
@@ -500,9 +485,9 @@
 /obj/item/slime_extract/bluespace/activate(mob/living/carbon/human/user, datum/species/jelly/luminescent/species, activation_type)
 	switch(activation_type)
 		if(SLIME_ACTIVATE_MINOR)
-			to_chat(user, "<span class='warning'>You feel your body vibrating...</span>")
-			if(do_after(user, 25, target = user))
-				to_chat(user, "<span class='warning'>You teleport!</span>")
+			to_chat(user, span_warning("Ваше тело начинает вибрировать…"))
+			if(species.wait_for_extract(user, src, 2.5 SECONDS))
+				to_chat(user, span_warning("Вы телепортируетесь!"))
 				do_teleport(user, get_turf(user), 6, asoundin = 'sound/weapons/emitter2.ogg', channel = TELEPORT_CHANNEL_BLUESPACE)
 				return 300
 
@@ -587,8 +572,8 @@
 			return 150
 
 		if(SLIME_ACTIVATE_MAJOR)
-			to_chat(user, "<span class='warning'>You feel time slow down...</span>")
-			if(do_after(user, 30, target = user))
+			to_chat(user, span_warning("Вы чувствуете, как замедляется время…"))
+			if(species.wait_for_extract(user, src, 3 SECONDS))
 				new /obj/effect/timestop(get_turf(user), 2, 50, list(user))
 				return 900
 

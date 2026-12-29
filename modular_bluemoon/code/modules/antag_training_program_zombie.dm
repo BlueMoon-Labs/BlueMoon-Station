@@ -12,7 +12,7 @@
 
 /datum/antag_training_program/antag/zombie/New()
 	. = ..()
-	var/obj/item/organ/zombie_infection/infection = /obj/item/organ/zombie_infection
+	var/obj/item/organ/infection/romerol/infection = /obj/item/organ/infection/romerol
 	option_hints = list(
 		"Цель для заражения" = "Рядом встанет манекен с разумом. Удар когтями заражает его; живого зараза только травит, а после смерти через [initial(infection.revive_time_min) / (1 SECONDS)]-[initial(infection.revive_time_max) / (1 SECONDS)] секунд он встаёт учебным зомби. Зараза сидит в голове: без головы тело не встанет. Из безопасного центра манекен встаёт в лаборатории. Снятие программы лечит ваши манекены, а заражённый аватар другого участника вылечится только с концом его сеанса. По шагам и с оценкой - упражнение «Заражение и подъём» в лаборатории.",
 	)
@@ -30,13 +30,11 @@
 /datum/antag_training_program/antag/zombie/proc/cure_targets()
 	var/datum/antag_training_arena/arena = training_session?.arena
 	for(var/mob/living/carbon/target in arena?.targets)
-		if(target.training_owner != training_session.weak_reference)
+		if(QDELETED(target) || !target.training_origin || target.training_owner != training_session.weak_reference)
 			continue
-		var/obj/item/organ/zombie_infection/infection = target.getorganslot(ORGAN_SLOT_ZOMBIE)
-		if(!infection)
-			continue
-		infection.Remove()
-		qdel(infection)
+		var/obj/item/organ/infection/romerol/infection = target.getorganslot(ORGAN_SLOT_ZOMBIE)
+		if(istype(infection))
+			infection.remove_from_host(target)
 
 /datum/antag_training_program/antag/zombie/handle_choice(datum/antag_training_session/session, mob/living/user, option)
 	if(..())
@@ -74,11 +72,6 @@
 /datum/antagonist/zombie/training/threat()
 	return 0
 
-/datum/antagonist/zombie/training/apply_innate_effects(mob/living/mob_override)
-	. = ..()
-	if(zombie_organ)
-		zombie_organ.converts_living = FALSE
-
 /datum/antagonist/zombie/training/greet()
 	antag_training_greet_on_login(src, CALLBACK(src, PROC_REF(brief)))
 
@@ -86,7 +79,7 @@
 	to_chat(owner.current, briefing())
 
 /datum/antagonist/zombie/training/proc/briefing()
-	var/obj/item/organ/zombie_infection/infection = /obj/item/organ/zombie_infection
+	var/obj/item/organ/infection/romerol/infection = /obj/item/organ/infection/romerol
 	var/datum/antag_training_exercise/exercise = /datum/antag_training_exercise/drill/zombie_infection
 	return jointext(list(
 		span_boldnotice("Тренировка зомби. Вы уже обращены: когти вместо рук, раны затягиваются сами, если вас какое-то время не бьют, а в крите вдвое быстрее. Вы медленные, зато не задыхаетесь и не чувствуете холода и давления."),
@@ -97,16 +90,12 @@
 	), "<br>")
 
 /datum/antagonist/zombie/training/on_removal()
-	var/obj/item/organ/zombie_infection/infection = zombie_organ
-	zombie_organ = null
-	. = ..()
-	if(!QDELETED(infection) && infection.owner)
-		infection.Remove()
-		qdel(infection)
+	remove_infection()
+	if(!QDELETED(src))
+		return ..()
 
 /datum/antagonist/zombie/training/Destroy()
 	training = null
-	zombie_organ = null
 	return ..()
 
 /datum/antag_training_exercise/drill/zombie_infection
@@ -143,7 +132,10 @@
 	return FALSE
 
 /datum/antag_training_exercise_step/drill/checked/zombie/proc/infection(mob/living/carbon/target)
-	return istype(target) && target.getorganslot(ORGAN_SLOT_ZOMBIE)
+	if(!istype(target) || QDELETED(target) || !target.training_origin)
+		return FALSE
+	var/obj/item/organ/infection/romerol/installed = target.getorganslot(ORGAN_SLOT_ZOMBIE)
+	return istype(installed) && installed.installed_in(target)
 
 /datum/antag_training_exercise_step/drill/checked/zombie/infect
 	name = "Заразите цель ударом когтей"
@@ -176,7 +168,7 @@
 
 /datum/antag_training_exercise_step/drill/checked/zombie/rise/New()
 	. = ..()
-	var/obj/item/organ/zombie_infection/sample = /obj/item/organ/zombie_infection
+	var/obj/item/organ/infection/romerol/sample = /obj/item/organ/infection/romerol
 	hint = "Делать ничего не нужно: зараза поднимает мёртвого через [initial(sample.revive_time_min) / (1 SECONDS)]-[initial(sample.revive_time_max) / (1 SECONDS)] секунд. Не трогайте тело, пока оно лежит. Вставшая цель - учебный зомби, снятие программы её вылечит."
 
 /datum/antag_training_exercise_step/drill/checked/zombie/rise/reached(mob/living/carbon/target)

@@ -136,7 +136,7 @@
 /obj/item/robot_suit/prebuilt/without_client_check
 
 /obj/item/robot_suit/prebuilt/without_client_check/mind_ready(mob/living/brain/brain_mob, mob/user)
-	return !!brain_mob.mind
+	return brain_mob.container?.brain_check(user, require_client = FALSE)
 
 /// Обычная рама по-прежнему подключает киборга к ИИ станции, даёт камеру и PDA и снимает культ.
 /datum/unit_test/robot_suit_station_link/Run()

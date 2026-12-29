@@ -1,6 +1,5 @@
-//Organ reconstruction, limited to the chest region as most organs in the head have their own repair method (eyes/brain). We require synthflesh for these
-//steps since fixing internal organs aren't as simple as mending exterior flesh, though in the future it would be neat to add more chems to the viable list.
-//TBD: Add heart damage, have heart reconstruction seperate from organ reconstruction, and find a better name for this. I can imagine people getting it confused with manipulation.
+#define SURGERY_SYNTHTISSUE_DOSE 10
+#define SURGERY_SYNTHTISSUE_NECROSIS 80
 
 /datum/surgery/graft_synthtissue
 	name = "Graft synthtissue"
@@ -29,49 +28,75 @@
 	time = 75
 	chems_needed = list(/datum/reagent/synthtissue)
 	var/obj/item/organ/chosen_organ
-	var/health_restored = 10
+	var/health_restored
+	var/list/selected_anchors
 
-/datum/surgery_step/graft_synthtissue/preop(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool, datum/surgery/surgery)
-	if(implement_type in implements)
-		var/list/organs = target.getorganszone(target_zone)
-		if(!organs.len)
-			to_chat(user, "<span class='notice'>There are no targetable organs in [target]'s [parse_zone(target_zone)]!</span>")
+/datum/surgery_step/graft_synthtissue/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
+	chosen_organ = null
+	selected_anchors = null
+	health_restored = 0
+	if(target.reagents.get_reagent_amount(/datum/reagent/synthtissue) < SURGERY_SYNTHTISSUE_DOSE)
+		to_chat(user, span_notice("Для пересадки нужно не менее [SURGERY_SYNTHTISSUE_DOSE] ед. синтетической ткани."))
+		return -1
+	var/list/organs = list()
+	var/list/counts = list()
+	var/list/anchors = list()
+	for(var/obj/item/organ/organ as anything in target.getorganszone(target_zone))
+		if(!organ.accessible_from_limb(surgery.operated_bodypart, target_zone))
+			continue
+		organ.on_find(user)
+		if(QDELETED(surgery) || QDELETED(target) || QDELETED(user))
 			return -1
-		else
-			if(!target.reagents.has_reagent(/datum/reagent/synthtissue))
-				to_chat(user, "<span class='notice'>There's no synthtissue to perform the operation!</span>")
-				return -1
-			var/datum/reagent/synthtissue/Sf = locate(/datum/reagent/synthtissue) in target.reagents.reagent_list
-			if(Sf.volume < 10)
-				to_chat(user, "<span class='notice'>There's not enough synthtissue to perform the operation! There needs to be at least 10u.</span>")
-				return -1
+		if(QDELETED(organ) || organ.owner != target)
+			continue
+		organs[avoid_assoc_duplicate_keys(organ.ru_name || organ.name, counts)] = organ
+		if(organ.limb_mount)
+			anchors[organ] = organ.limb_mount.capture_anchors(target)
+	if(!length(organs))
+		to_chat(user, span_notice("В выбранном месте нет доступных органов."))
+		return -1
+	var/choice = tgui_input_list(user, "Какой орган выбрать?", "Операция", organs)
+	chosen_organ = organs[choice]
+	selected_anchors = anchors[chosen_organ]
+	if(!surgery_access_valid(user, target, tool, target_zone) || !selection_valid(user, target, target_zone, tool, surgery) || !available_tissue(user, target))
+		return -1
+	user.visible_message("[user] начинает пересадку синтетической ткани на [chosen_organ].")
 
-			for(var/obj/item/organ/O in organs)
-				O.on_find(user)
-				organs -= O
-				organs[O.name] = O
-			chosen_organ = tgui_input_list(usr, "Какой орган выбрать?", "Операция", organs, null)
-			chosen_organ = organs[chosen_organ]
-			if(!chosen_organ)
-				return -1
+/datum/surgery_step/graft_synthtissue/selection_valid(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
+	if(QDELETED(surgery) || QDELETED(chosen_organ) || chosen_organ.owner != target || !chosen_organ.accessible_from_limb(surgery.operated_bodypart, target_zone))
+		return FALSE
+	return (!selected_anchors && !chosen_organ.limb_mount) || chosen_organ.limb_mount?.matches_anchors(target, selected_anchors)
 
-			if((chosen_organ.organ_flags & ORGAN_FAILING) && !(Sf.data["grown_volume"] >= 80))
-				to_chat(user, "<span class='notice'>[chosen_organ] is too damaged to graft onto!</span>")
-				return -1
+/datum/surgery_step/graft_synthtissue/proc/available_tissue(mob/user, mob/living/carbon/target)
+	var/datum/reagent/synthtissue/tissue = target.reagents.get_reagent(/datum/reagent/synthtissue)
+	if(QDELETED(tissue) || tissue.volume < SURGERY_SYNTHTISSUE_DOSE)
+		to_chat(user, span_notice("Для пересадки нужно не менее [SURGERY_SYNTHTISSUE_DOSE] ед. синтетической ткани."))
+		return null
+	if((chosen_organ.organ_flags & ORGAN_FAILING) && tissue.data["grown_volume"] < SURGERY_SYNTHTISSUE_NECROSIS)
+		to_chat(user, span_notice("Для восстановления отказавшего органа нужна ткань чистотой от [SURGERY_SYNTHTISSUE_NECROSIS]%."))
+		return null
+	return tissue
 
-			if(health_restored != 10)
-				health_restored = 10
-			health_restored += (Sf.data["grown_volume"]/10)
-
-	user.visible_message("[user] begins to graft synthtissue onto [chosen_organ].</span>")
-	target.reagents.remove_reagent(/datum/reagent/synthtissue, 10)
+/datum/surgery_step/graft_synthtissue/consume_attempt(mob/user, mob/living/carbon/target, obj/item/tool, datum/surgery/surgery)
+	if(!selection_valid(user, target, surgery.location, tool, surgery))
+		return FALSE
+	var/datum/reagent/synthtissue/tissue = available_tissue(user, target)
+	if(!tissue)
+		return FALSE
+	health_restored = 10 + tissue.data["grown_volume"] / 10
+	return target.reagents.remove_reagent(/datum/reagent/synthtissue, SURGERY_SYNTHTISSUE_DOSE)
 
 /datum/surgery_step/graft_synthtissue/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
-	user.visible_message("[user] successfully grafts synthtissue to [chosen_organ].", "<span class='notice'>You succeed in grafting 10u of the synthflesh to the [chosen_organ].</span>")
+	if(!health_restored || !selection_valid(user, target, target_zone, tool, surgery))
+		return FALSE
+	user.visible_message("[user] пересаживает синтетическую ткань на [chosen_organ].", span_notice("Вы успешно пересадили [SURGERY_SYNTHTISSUE_DOSE] ед. синтетической ткани на [chosen_organ]."))
 	chosen_organ.applyOrganDamage(-health_restored)
 	return TRUE
 
 /datum/surgery_step/graft_synthtissue/failure(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	. = ..()
-	user.visible_message("<span class='warning'>[user] accidentally damages part of [chosen_organ]!</span>", "<span class='warning'>You damage [chosen_organ]! Apply more synthtissue if it's run out.</span>")
+	user.visible_message(span_warning("[user] случайно повреждает [chosen_organ]!"), span_warning("Вы повредили [chosen_organ]! Проверьте запас синтетической ткани перед повторной попыткой."))
 	chosen_organ.applyOrganDamage(10)
+
+#undef SURGERY_SYNTHTISSUE_DOSE
+#undef SURGERY_SYNTHTISSUE_NECROSIS

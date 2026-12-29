@@ -36,7 +36,9 @@
 
 	var/obj/effect/countdown/clonepod/countdown
 
-	var/list/unattached_flesh
+	// Орган → снимок крепления, конечность → признак родной части. ID хранится на самой конечности.
+	var/list/unattached_flesh = list()
+	var/datum/species/clone_form
 	var/flesh_number = 0
 	var/datum/bank_account/current_insurance
 	fair_market_price = 5 // He nodded, because he knew I was right. Then he swiped his credit card to pay me for arresting him.
@@ -62,7 +64,9 @@
 	QDEL_NULL(countdown)
 	if(connected)
 		connected.DetachCloner(src)
-	QDEL_LIST(unattached_flesh)
+	clear_flesh()
+	clonemind = null
+	current_insurance = null
 	. = ..()
 
 /obj/machinery/clonepod/RefreshParts()
@@ -114,41 +118,42 @@
 
 //Start growing a human clone in the pod!
 /obj/machinery/clonepod/proc/growclone(ckey, clonename, ui, mutation_index, mindref, blood_type, datum/species/mrace, list/features, factions, list/quirks, datum/bank_account/insurance, list/traumas, unique_enzymes, nameless = FALSE)
-	if(panel_open)
+	if(QDELETED(src) || panel_open || mess || attempting || occupant)
 		return FALSE
-	if(mess || attempting)
-		return FALSE
+	var/datum/mind/person
 	if(get_clone_mind == CLONEPOD_GET_MIND)
-		clonemind = locate(mindref) in SSticker.minds
-		if(!istype(clonemind))	//not a mind
+		person = locate(mindref) in SSticker.minds
+		if(!istype(person))	//not a mind
 			return FALSE
-		if(!QDELETED(clonemind.current))
-			if(clonemind.current.stat != DEAD)	//mind is associated with a non-dead body
+		if(!QDELETED(person.current))
+			if(person.current.stat != DEAD)	//mind is associated with a non-dead body
 				return FALSE
-			if(clonemind.current.suiciding) // Mind is associated with a body that is suiciding.
+			if(person.current.suiciding) // Mind is associated with a body that is suiciding.
 				return FALSE
-			if(AmBloodsucker(clonemind.current)) //If the mind is a bloodsucker
+			if(AmBloodsucker(person.current)) //If the mind is a bloodsucker
 				return FALSE
 			// Старый снимок не обходит запрет клонирования после поглощения; улучшенный сканер сохраняет своё исключение.
-			if(HAS_TRAIT_FROM(clonemind.current, TRAIT_NOCLONE, CHANGELING_DRAIN) && (!connected?.scanner || connected.scanner.scan_level < 2))
+			if(HAS_TRAIT_FROM(person.current, TRAIT_NOCLONE, CHANGELING_DRAIN) && (!connected?.scanner || connected.scanner.scan_level < 2))
 				return FALSE
-		if(!QDELETED(clonemind.current) && clonemind.current.client)
-			if( ckey(clonemind.key)!=ckey )
+		if(!QDELETED(person.current) && person.current.client)
+			if( ckey(person.key)!=ckey )
 				return FALSE
 		else
 			// get_ghost() will fail if they're unable to reenter their body
-			var/mob/dead/observer/G = clonemind.get_ghost()
+			var/mob/dead/observer/G = person.get_ghost()
 			if(!G?.client)
 				return FALSE
 			if(G.suiciding) // The ghost came from a body that is suiciding.
 				return FALSE
-		if(clonemind.damnation_type) //Can't clone the damned.
+		if(person.damnation_type) //Can't clone the damned.
 			INVOKE_ASYNC(src, PROC_REF(horrifyingsound))
 			mess = TRUE
 			update_icon()
 			return FALSE
-		if(!QDELETED(clonemind.current) && !clonemind.current.can_be_medically_revived())
+		if(!QDELETED(person.current) && !person.current.can_be_medically_revived())
 			return FALSE
+	var/mob/living/source = person?.current
+	clonemind = person
 	current_insurance = insurance
 	attempting = TRUE //One at a time!!
 	countdown.start()
@@ -157,7 +162,8 @@
 
 	if(!clonename)
 		clonename = "clone ([rand(1,999)])"
-	H.hardset_dna(ui, mutation_index, clonename, blood_type, mrace, features)
+	if(!H.hardset_dna(ui, mutation_index, clonename, blood_type, mrace, features) || QDELETED(H) || H.loc != src || QDELETED(src) || occupant)
+		return cancel_growth(H)
 	H.name = clonename
 	H.nameless = nameless
 	H.dna.nameless = nameless
@@ -165,12 +171,15 @@
 		H.dna.unique_enzymes = unique_enzymes
 
 	H.easy_randmut(NEGATIVE+MINOR_NEGATIVE) //100% bad mutation. Can be cured with mutadone.
+	if(QDELETED(H) || QDELETED(src) || H.loc != src || occupant || H.mind || H.client || H.key)
+		return cancel_growth(H)
 
 	H.silent = 20 //Prevents an extreme edge case where clones could speak if they said something at exactly the right moment.
 	occupant = H
 
 	//Get the clone body ready
-	maim_clone(H)
+	if(!maim_clone(H))
+		return cancel_growth(H)
 	ADD_TRAIT(H, TRAIT_MUTATION_STASIS, CLONING_POD_TRAIT)
 	ADD_TRAIT(H, TRAIT_STABLEHEART, CLONING_POD_TRAIT)
 	ADD_TRAIT(H, TRAIT_STABLELIVER, CLONING_POD_TRAIT)
@@ -180,55 +189,132 @@
 	ADD_TRAIT(H, TRAIT_NOCRITDAMAGE, CLONING_POD_TRAIT)
 	H.Unconscious(80)
 
-	if(clonemind)
-		clonemind.transfer_to(H)
-
+	if(!can_claim_clone(H))
+		return cancel_growth(H)
+	if(get_clone_mind == CLONEPOD_GET_MIND)
+		if(!transfer_clone(H, person, source, mrace))
+			return cancel_growth(H)
 	else if(get_clone_mind == CLONEPOD_POLL_MIND)
 		poll_for_mind(H, clonename)
 
 	if(grab_ghost_when == CLONER_FRESH_CLONE)
 		H.grab_ghost()
+		if(!is_current_clone(H) || (person && H.mind != person))
+			return cancel_growth(H)
 		to_chat(H, "<span class='notice'><b>Сознание медленно подкрадывается к вам с регенерацией вашего тела.</b><br><i>Так вот как ощущается клонирование?</i></span>")
 
 	if(grab_ghost_when == CLONER_MATURE_CLONE)
 		H.ghostize(TRUE)	//Only does anything if they were still in their old body and not already a ghost
+		if(!is_current_clone(H) || (person && H.mind != person))
+			return cancel_growth(H)
 		to_chat(H.get_ghost(TRUE), "<span class='notice'>Ваше тело начинает регенерировать в капсуле клонирования. Вы придёте в сознание как только это завершится.</span>")
 
-	if(H)
-		H.faction |= factions
-
-		for(var/V in quirks)
-			var/datum/quirk/Q = new V(H)
+	if(!is_current_clone(H))
+		return cancel_growth(H)
+	H.add_faction(factions)
+	for(var/V in quirks)
+		var/datum/quirk/Q = new V(H)
+		if(!is_current_clone(H))
+			return cancel_growth(H)
+		if(!QDELETED(Q))
 			Q.on_clone(quirks[V])
+		if(!is_current_clone(H))
+			return cancel_growth(H)
 
-		for(var/t in traumas)
-			var/datum/brain_trauma/BT = t
-			var/datum/brain_trauma/cloned_trauma = BT.on_clone()
-			if(cloned_trauma)
-				H.gain_trauma(cloned_trauma, BT.resilience)
+	for(var/datum/brain_trauma/trauma as anything in traumas)
+		if(QDELETED(trauma))
+			continue
+		var/datum/brain_trauma/cloned_trauma = trauma.on_clone()
+		if(cloned_trauma)
+			H.gain_trauma(cloned_trauma, trauma.resilience)
+		if(!is_current_clone(H))
+			return cancel_growth(H)
 
-		H.set_cloned_appearance()
-		H.give_genitals(TRUE)
-
-		H.suiciding = FALSE
+	H.set_cloned_appearance()
+	if(!is_current_clone(H))
+		return cancel_growth(H)
+	H.give_genitals(TRUE)
+	if(!is_current_clone(H) || (person && H.mind != person))
+		return cancel_growth(H)
+	H.suiciding = FALSE
 	attempting = FALSE
 	return TRUE
 
 /obj/machinery/clonepod/proc/poll_for_mind(mob/living/carbon/human/H, clonename)
 	set waitfor = FALSE
 	var/list/candidates = pollCandidatesForMob("Хотите ли взять роль дефективного клона [clonename]? (Не занимайтесь ERP без разрешения оригинала)", null, null, null, 100, H, POLL_IGNORE_CLONE, priority_check = FALSE)
-	if(LAZYLEN(candidates))
-		var/mob/C = pick(candidates)
-		H.key = C.key
+	if(LAZYLEN(candidates) && can_claim_clone(H))
+		var/mob/dead/observer/candidate = pick(candidates)
+		if(istype(candidate) && !QDELETED(candidate) && candidate.client)
+			candidate.transfer_ckey(H, validate = CALLBACK(src, PROC_REF(can_claim_clone), H))
 
-//Grow clones to maturity then kick them out.  FREELOADERS
+/obj/machinery/clonepod/proc/is_current_clone(mob/living/carbon/human/body)
+	return !QDELETED(src) && !QDELETED(body) && occupant == body && body.loc == src && clone_form?.is_active_on(body)
+
+/obj/machinery/clonepod/proc/can_claim_clone(mob/living/carbon/human/body)
+	return is_current_clone(body) && !mess && body.stat != DEAD && !body.key && !body.client && !body.mind
+
+/obj/machinery/clonepod/proc/can_transfer_clone(mob/living/carbon/human/body, datum/mind/person, mob/living/source)
+	if(!can_claim_clone(body) || QDELETED(person) || clonemind != person || person.current != source || person.damnation_type)
+		return FALSE
+	if(!source)
+		var/mob/dead/observer/ghost = person.get_ghost()
+		return ghost?.client && !ghost.suiciding && ghost.ckey == ckey(person.key)
+	if(QDELETED(source) || source.mind != person || source.stat != DEAD || source.suiciding || AmBloodsucker(source) || !source.can_be_medically_revived())
+		return FALSE
+	return !HAS_TRAIT_FROM(source, TRAIT_NOCLONE, CHANGELING_DRAIN) || (connected?.scanner && connected.scanner.scan_level >= 2)
+
+/obj/machinery/clonepod/proc/transfer_clone(mob/living/carbon/human/body, datum/mind/person, mob/living/source, datum/species/record)
+	if(!can_transfer_clone(body, person, source))
+		return FALSE
+	var/datum/callback/validate = CALLBACK(src, PROC_REF(can_transfer_clone), body, person, source)
+	if(!person.try_transfer_from(source, body, validate = validate, allow_detached = TRUE) || !is_current_clone(body))
+		return FALSE
+	SEND_SIGNAL(body, COMSIG_CARBON_CLONE_MIND_RESTORED, person, record)
+	return is_current_clone(body) && !QDELETED(person) && person.current == body && body.mind == person
+
+/obj/machinery/clonepod/proc/remove_clone_traits(mob/living/body)
+	if(QDELETED(body))
+		return
+	REMOVE_TRAIT(body, TRAIT_STABLEHEART, CLONING_POD_TRAIT)
+	REMOVE_TRAIT(body, TRAIT_MUTATION_STASIS, CLONING_POD_TRAIT)
+	REMOVE_TRAIT(body, TRAIT_STABLELIVER, CLONING_POD_TRAIT)
+	REMOVE_TRAIT(body, TRAIT_EMOTEMUTE, CLONING_POD_TRAIT)
+	REMOVE_TRAIT(body, TRAIT_MUTE, CLONING_POD_TRAIT)
+	REMOVE_TRAIT(body, TRAIT_NOCRITDAMAGE, CLONING_POD_TRAIT)
+	REMOVE_TRAIT(body, TRAIT_NOBREATH, CLONING_POD_TRAIT)
+
+/obj/machinery/clonepod/proc/cancel_growth(mob/living/carbon/human/body)
+	if(QDELETED(src))
+		return FALSE
+	if(!occupant || occupant == body)
+		countdown.stop()
+		current_insurance = null
+		clonemind = null
+		if(!QDELETED(body) && occupant == body && body.loc == src && (body.mind || body.key || body.client))
+			finish_flesh(body)
+		clear_flesh()
+		remove_clone_traits(body)
+	if(!QDELETED(body) && body.loc == src)
+		if(body.mind || body.key || body.client)
+			body.forceMove(get_turf(src))
+		else
+			qdel(body)
+	attempting = FALSE
+	update_icon()
+	return FALSE
+
+// Рост до готовности и выдача клона.
 /obj/machinery/clonepod/process()
-	var/mob/living/mob_occupant = occupant
-
+	var/mob/living/carbon/human/mob_occupant = occupant
+	if(attempting || mess)
+		return
+	if(mob_occupant && !is_current_clone(mob_occupant))
+		go_out()
+		return
 	if(!is_operational()) //Autoeject if power is lost
 		if(mob_occupant)
-			go_out()
-			mob_occupant.copy_from_prefs_vr()
+			go_out(restore_preferences = TRUE)
 			connected_message("Клон извлечён: потеряна энергия.")
 
 	else if(mob_occupant && (mob_occupant.loc == src))
@@ -243,12 +329,13 @@
 				connected_message("CКлон извлечён: недостаточно средств.")
 				if(internal_radio)
 					SPEAK("Клонирование субъекта [mob_occupant.real_name] было заранее отменено ввиду отсутствия средств для оплаты.")
-		if(mob_occupant && (mob_occupant.stat == DEAD) || (mob_occupant.suiciding) || mob_occupant.hellbound)  //Autoeject corpses and suiciding dudes.			connected_message("Clone Rejected: Deceased.")
+		if(!is_current_clone(mob_occupant))
+			return
+		if(mob_occupant.stat == DEAD || mob_occupant.suiciding || mob_occupant.hellbound)
 			if(internal_radio)
 				SPEAK("Клонирование было \
 					отменено ввиду невосстановимого отказа тканей.")
-			go_out()
-			mob_occupant.copy_from_prefs_vr()
+			go_out(restore_preferences = TRUE)
 
 		else if(mob_occupant && mob_occupant.cloneloss > (100 - heal_level))
 			mob_occupant.Unconscious(80)
@@ -258,20 +345,11 @@
 			var/progress = CLONE_INITIAL_DAMAGE - mob_occupant.getCloneLoss()
 			// To avoid the default cloner making incomplete clones
 			progress += (100 - MINIMUM_HEAL_LEVEL)
-			var/milestone = CLONE_INITIAL_DAMAGE / flesh_number
-			var/installed = flesh_number - unattached_flesh.len
-
-			if((progress / milestone) >= installed)
-				// attach some flesh
-				var/obj/item/I = pick_n_take(unattached_flesh)
-				if(isorgan(I))
-					var/obj/item/organ/O = I
-					O.organ_flags &= ~ORGAN_FROZEN
-					O.Insert(mob_occupant)
-				else if(isbodypart(I))
-					var/obj/item/bodypart/BP = I
-					BP.attach_limb(mob_occupant)
-
+			var/remaining = length(unattached_flesh)
+			if(remaining && progress * flesh_number >= CLONE_INITIAL_DAMAGE * (flesh_number - remaining))
+				restore_flesh(mob_occupant, pick(unattached_flesh))
+			if(!is_current_clone(mob_occupant))
+				return
 			use_power(7500) //This might need tweaking.
 
 		else if((mob_occupant && mob_occupant.cloneloss <= (100 - heal_level)))
@@ -279,27 +357,9 @@
 			if(internal_radio)
 				SPEAK("Цикл клонирования завершён.")
 
-			// If the cloner is upgraded to debugging high levels, sometimes
-			// organs and limbs can be missing. Идём по снимку списка: если один
-			// вид-специфичный орган (например, у тешари) не встаёт, он
-			// снимается один - остальные конечности/органы всё равно
-			// пришиваются, и клон выходит целым.
-			var/list/leftover_flesh = unattached_flesh.Copy()
-			for(var/obj/item/I in leftover_flesh)
-				unattached_flesh -= I
-				if(isorgan(I))
-					var/obj/item/organ/O = I
-					O.organ_flags &= ~ORGAN_FROZEN
-					if(!O.Insert(mob_occupant))
-						qdel(I)
-				else if(isbodypart(I))
-					var/obj/item/bodypart/BP = I
-					BP.attach_limb(mob_occupant)
-				else
-					qdel(I)
-
-			go_out()
-			mob_occupant.copy_from_prefs_vr()
+			if(!finish_flesh(mob_occupant))
+				return
+			go_out(restore_preferences = TRUE)
 
 	else if (!mob_occupant || mob_occupant.loc != src)
 		occupant = null
@@ -344,8 +404,7 @@
 			connected_message("Emergency Ejection")
 			SPEAK("Экстренное извлечение текущего клона. Выживание не гарантируется.")
 			to_chat(user, "<span class='notice'>Вы вынудили экстренное извлечение. </span>")
-			go_out()
-			mob_occupant.copy_from_prefs_vr()
+			go_out(restore_preferences = TRUE)
 	else
 		return ..()
 
@@ -369,18 +428,13 @@
 	connected.updateUsrDialog()
 	return TRUE
 
-/obj/machinery/clonepod/proc/go_out()
+/obj/machinery/clonepod/proc/go_out(restore_preferences = FALSE)
 	countdown.stop()
 	var/mob/living/mob_occupant = occupant
 	var/turf/T = get_turf(src)
 
 	if(mess) //Clean that mess and dump those gibs!
-		for(var/obj/fl in unattached_flesh)
-			fl.forceMove(T)
-			if(istype(fl, /obj/item/organ))
-				var/obj/item/organ/O = fl
-				O.organ_flags &= ~ORGAN_FROZEN
-		unattached_flesh.Cut()
+		clear_flesh(eject = TRUE)
 		mess = FALSE
 		if(mob_occupant)
 			mob_occupant.spawn_gibs()
@@ -391,34 +445,33 @@
 	if(!mob_occupant)
 		return
 	current_insurance = null
-	REMOVE_TRAIT(mob_occupant, TRAIT_STABLEHEART, CLONING_POD_TRAIT)
-	REMOVE_TRAIT(mob_occupant, TRAIT_MUTATION_STASIS, CLONING_POD_TRAIT)
-	REMOVE_TRAIT(mob_occupant, TRAIT_STABLELIVER, CLONING_POD_TRAIT)
-	REMOVE_TRAIT(mob_occupant, TRAIT_EMOTEMUTE, CLONING_POD_TRAIT)
-	REMOVE_TRAIT(mob_occupant, TRAIT_MUTE, CLONING_POD_TRAIT)
-	REMOVE_TRAIT(mob_occupant, TRAIT_NOCRITDAMAGE, CLONING_POD_TRAIT)
-	REMOVE_TRAIT(mob_occupant, TRAIT_NOBREATH, CLONING_POD_TRAIT)
-
-	if(grab_ghost_when == CLONER_MATURE_CLONE)
+	remove_clone_traits(mob_occupant)
+	if(QDELETED(mob_occupant) || occupant != mob_occupant || mob_occupant.loc != src)
+		return
+	var/datum/mind/resident = mob_occupant.mind
+	if(grab_ghost_when == CLONER_MATURE_CLONE && resident && resident.current == mob_occupant && (!clonemind || resident == clonemind))
 		mob_occupant.grab_ghost()
-		to_chat(occupant, "<span class='notice'><b>Появляется яркая вспышка!</b><br><i>Вы ощущаетесь новым существом.</i></span>")
+		if(QDELETED(mob_occupant) || occupant != mob_occupant || mob_occupant.loc != src || mob_occupant.mind != resident)
+			return
+		to_chat(mob_occupant, span_notice("<b>Появляется яркая вспышка!</b><br><i>Вы ощущаете себя новым существом.</i>"))
 		mob_occupant.flash_act()
+		if(QDELETED(mob_occupant) || occupant != mob_occupant || mob_occupant.loc != src)
+			return
 
 	var/list/policies = CONFIG_GET(keyed_list/policy)
 	var/policy = policies[POLICYCONFIG_ON_CLONE]
 	if(policy)
-		to_chat(occupant, policy)
-	occupant.log_message("revived using cloning.", LOG_GAME)
+		to_chat(mob_occupant, policy)
+	mob_occupant.log_message("revived using cloning.", LOG_GAME)
 	mob_occupant.adjustOrganLoss(ORGAN_SLOT_BRAIN, mob_occupant.getCloneLoss())
 
-	occupant.forceMove(T)
+	if(!QDELETED(mob_occupant) && occupant == mob_occupant && mob_occupant.loc == src)
+		mob_occupant.forceMove(T)
 	update_icon()
-	mob_occupant.domutcheck(1) //Waiting until they're out before possible monkeyizing. The 1 argument forces powers to manifest.
-	for(var/fl in unattached_flesh)
-		qdel(fl)
-	unattached_flesh.Cut()
-
-	occupant = null
+	if(!QDELETED(mob_occupant) && mob_occupant.loc != src)
+		mob_occupant.domutcheck(1)
+		if(restore_preferences && !QDELETED(mob_occupant) && mob_occupant.mind == resident && mob_occupant.client?.prefs)
+			mob_occupant.copy_from_prefs_vr()
 
 /obj/machinery/clonepod/proc/malfunction()
 	var/mob/living/mob_occupant = occupant
@@ -426,11 +479,13 @@
 		connected_message("Критическая ошибка!")
 		SPEAK("Критическая ошибка! Пожалуйста, сообщите технику Thinktronic Systems, ввиду возможного случая вашей гарантии.")
 		mess = TRUE
-		maim_clone(mob_occupant)	//Remove every bit that's grown back so far to drop later, also destroys bits that haven't grown yet
+		if(!maim_clone(mob_occupant))
+			return
 		update_icon()
-		if(mob_occupant.mind != clonemind)
-			clonemind.transfer_to(mob_occupant)
-		mob_occupant.grab_ghost() // We really just want to make you suffer.
+		if(mob_occupant.mind && mob_occupant.mind == clonemind && clonemind.current == mob_occupant)
+			mob_occupant.grab_ghost()
+		if(!is_current_clone(mob_occupant))
+			return
 		flash_color(mob_occupant, flash_color="#960000", flash_time=100)
 		to_chat(mob_occupant, "<span class='warning'><b>Агония полыхает в сознании, пока ваше тело рвёт на части.</b><br><i>Так вот, каково умирать? Именно так.</i></span>")
 		playsound(src.loc, 'sound/machines/warning-buzzer.ogg', 50, 0)
@@ -451,18 +506,45 @@
 		if(mob_occupant && prob((25+severity/1.34)/efficiency))
 			connected_message(Gibberish("ЭМИ-спровоцированное случайное извлечение", 0))
 			SPEAK(Gibberish("Воздействие электромагнитного возмущения спровоцировало извлечение, ОШИБКА: Ивана Иванова, преждевременно." ,0))
-			mob_occupant.copy_from_prefs_vr()
-			go_out()
+			go_out(restore_preferences = TRUE)
 
 /obj/machinery/clonepod/ex_act(severity, target, origin)
 	..()
 	if(!QDELETED(src))
 		go_out()
 
+/obj/machinery/clonepod/proc/release_stored_part(atom/item)
+	if(!(item in unattached_flesh))
+		return
+	if(isorgan(item))
+		var/obj/item/organ/organ = item
+		organ.organ_flags &= ~ORGAN_FROZEN
+		var/datum/organ_placement/position = unattached_flesh[item]
+		qdel(position)
+	unattached_flesh -= item
+
+/obj/machinery/clonepod/Exited(atom/movable/departing, atom/new_location)
+	var/leaving = departing == occupant
+	release_stored_part(departing)
+	. = ..()
+	if(leaving && !occupant)
+		countdown?.stop()
+		clonemind = null
+		current_insurance = null
+		if(!mess)
+			clear_flesh()
+		if(isliving(departing))
+			remove_clone_traits(departing)
+
 /obj/machinery/clonepod/handle_atom_del(atom/A)
+	release_stored_part(A)
 	if(A == occupant)
-		occupant = null
-		countdown.stop()
+		countdown?.stop()
+		clonemind = null
+		current_insurance = null
+		if(!mess)
+			clear_flesh()
+	return ..()
 
 /obj/machinery/clonepod/proc/horrifyingsound()
 	for(var/i in 1 to 5)
@@ -476,38 +558,131 @@
 		go_out()
 	..()
 
-/obj/machinery/clonepod/proc/maim_clone(mob/living/carbon/human/H)
-	if(!unattached_flesh)
-		unattached_flesh = list()
-	else
-		for(var/fl in unattached_flesh)
-			qdel(fl)
-		unattached_flesh.Cut()
-
-	H.setCloneLoss(CLONE_INITIAL_DAMAGE)     //Yeah, clones start with very low health, not with random, because why would they start with random health
-	// In addition to being cellularly damaged, they also have no limbs or internal organs.
-	// Applying brainloss is done when the clone leaves the pod, so application of traumas can happen.
-	// based on the level of damage sustained.
-
-	if(!HAS_TRAIT(H, TRAIT_NODISMEMBER))
-		var/static/list/zones = list(BODY_ZONE_R_ARM, BODY_ZONE_L_ARM, BODY_ZONE_R_LEG, BODY_ZONE_L_LEG)
-		for(var/zone in zones)
-			var/obj/item/bodypart/BP = H.get_bodypart(zone)
-			if(BP)
-				BP.drop_limb()
-				BP.forceMove(src)
-				unattached_flesh += BP
-
-	for(var/o in H.internal_organs)
-		var/obj/item/organ/organ = o
-		if(!istype(organ) || (organ.organ_flags & ORGAN_VITAL))
+// Капсула владеет только теми заготовками, которые всё ещё находятся внутри.
+/obj/machinery/clonepod/proc/clear_flesh(eject = FALSE)
+	var/list/pending = unattached_flesh
+	unattached_flesh = list()
+	flesh_number = 0
+	clone_form = null
+	var/turf/fallback = get_turf(src)
+	for(var/obj/item/item as anything in pending)
+		var/owned = !QDELETED(item) && item.loc == src
+		var/discard = !eject
+		if(isorgan(item))
+			var/obj/item/organ/organ = item
+			var/datum/organ_placement/position = pending[item]
+			owned = owned && !organ.owner
+			if(owned)
+				organ.organ_flags &= ~ORGAN_FROZEN
+				discard = discard && position.organ_origin == ORGAN_ORIGIN_SPECIES && !organ.contains_identity()
+			qdel(position)
+		else if(isbodypart(item))
+			var/obj/item/bodypart/part = item
+			owned = owned && !part.owner
+			discard = discard && pending[part] && !length(part.contents)
+		if(!owned)
 			continue
-		organ.organ_flags |= ORGAN_FROZEN
-		organ.Remove(TRUE)
-		organ.forceMove(src)
-		unattached_flesh += organ
+		if(discard)
+			qdel(item)
+		else if(fallback)
+			item.forceMove(fallback)
 
-	flesh_number = unattached_flesh.len
+/obj/machinery/clonepod/proc/maim_clone(mob/living/carbon/human/body)
+	clear_flesh()
+	var/datum/species/form = body.dna?.species
+	if(!form?.is_active_on(body) || occupant != body || body.loc != src)
+		return FALSE
+	clone_form = form
+	body.setCloneLoss(CLONE_INITIAL_DAMAGE)
+	if(!is_current_clone(body))
+		return FALSE
+	// Сначала отделяем органы. Модули сохраняют оба адреса, жизненно важные остаются со своей частью.
+	var/list/protected_parts = list()
+	for(var/obj/item/organ/organ as anything in body.internal_organs.Copy())
+		if(QDELETED(organ) || organ.owner != body)
+			continue
+		if((organ.organ_flags & ORGAN_VITAL) || organ.slot == ORGAN_SLOT_BRAIN || organ.contains_identity())
+			protected_parts |= organ.installed_limb_id(body)
+			if(organ.limb_mount?.paired_id)
+				protected_parts |= organ.limb_mount.paired_id
+			continue
+		var/datum/organ_placement/position = new(organ)
+		organ.Remove(TRUE)
+		if(!QDELETED(organ) && !organ.owner && !organ.loc && !QDELETED(src))
+			organ.forceMove(src)
+		if(!QDELETED(organ) && !organ.owner && organ.loc == src && !QDELETED(src) && occupant == body)
+			organ.organ_flags |= ORGAN_FROZEN
+			unattached_flesh[organ] = position
+		else
+			qdel(position)
+		if(!is_current_clone(body))
+			return FALSE
+
+	if(!HAS_TRAIT(body, TRAIT_NODISMEMBER))
+		var/atom/fallback = body.drop_location()
+		for(var/id in body.limb_slots)
+			var/datum/limb_slot/place = body.limb_slots[id]
+			var/obj/item/bodypart/part = body.limbs_by_id[id]
+			if(QDELETED(part) || part.owner != body || (!place.hand_index && !place.support) || part.is_pseudopart || (id in protected_parts) || body.has_brain_in_bodypart(id))
+				continue
+			var/native = part.native_limb
+			part.drop_limb(special = TRUE)
+			if(!QDELETED(part) && !part.owner && part.loc == fallback && !QDELETED(src) && occupant == body)
+				part.forceMove(src)
+				if(!QDELETED(part) && !part.owner && part.loc == src && part.limb_slot_id == id && !QDELETED(src) && occupant == body)
+					unattached_flesh[part] = native
+			if(!is_current_clone(body))
+				return FALSE
+	flesh_number = length(unattached_flesh)
+	return TRUE
+
+// Обычный тик и ускоренное завершение используют одну установку. Занятое место не вытесняем.
+/obj/machinery/clonepod/proc/restore_flesh(mob/living/carbon/human/body, obj/item/item)
+	if(!is_current_clone(body) || QDELETED(item) || item.loc != src || !(item in unattached_flesh))
+		return FALSE
+	var/turf/fallback = get_turf(src)
+	if(isbodypart(item))
+		var/obj/item/bodypart/part = item
+		part.native_limb = unattached_flesh[part]
+		unattached_flesh -= part
+		if(part.attach_limb(body, TRUE, part.limb_slot_id))
+			return TRUE
+		if(!QDELETED(part) && !part.owner)
+			part.native_limb = FALSE
+			if(part.loc == src && fallback)
+				part.forceMove(fallback)
+		return FALSE
+	var/obj/item/organ/organ = item
+	var/datum/organ_placement/position = unattached_flesh[organ]
+	if(organ.owner || QDELETED(position))
+		return FALSE
+	if(position.socket_id)
+		if(!body.limbs_by_id[position.primary_id] || (position.paired_id && !body.limbs_by_id[position.paired_id]))
+			return FALSE
+	else if(!clone_form.can_grow_organ(body, organ.slot, organ.type))
+		return FALSE
+	unattached_flesh -= organ
+	organ.organ_flags &= ~ORGAN_FROZEN
+	organ.moveToNullspace()
+	if(is_current_clone(body))
+		. = position.install(body, keep_origin = TRUE)
+	if(!.)
+		position.finish(null, null, fallback, committed = TRUE, drop_if_replaced = TRUE)
+	qdel(position)
+
+/obj/machinery/clonepod/proc/finish_flesh(mob/living/carbon/human/body)
+	// После обеих рук можно вернуть парный модуль. Обработчик каждой установки вправе сменить тело.
+	if(!is_current_clone(body))
+		return FALSE
+	for(var/obj/item/bodypart/part in unattached_flesh.Copy())
+		restore_flesh(body, part)
+		if(!is_current_clone(body))
+			return FALSE
+	for(var/obj/item/organ/organ in unattached_flesh.Copy())
+		restore_flesh(body, organ)
+		if(!is_current_clone(body))
+			return FALSE
+	return TRUE
 
 /obj/machinery/clonepod/update_icon_state()
 	if(mess)
@@ -533,16 +708,13 @@
 		. += gib1
 	else if(occupant)
 		var/mutable_appearance/occupant_overlay
-		var/completion = (flesh_number - unattached_flesh.len) / flesh_number
-
-		if(unattached_flesh.len <= 0)
+		if(!flesh_number || !length(unattached_flesh))
 			occupant_overlay = mutable_appearance(occupant.icon, occupant.icon_state)
 			occupant_overlay.copy_overlays(occupant)
-			. += "cover-on"
 		else
 			occupant_overlay = mutable_appearance(CRYOMOBS, "clone_meat")
 			var/matrix/tform = matrix()
-			tform.Scale(completion)
+			tform.Scale((flesh_number - length(unattached_flesh)) / flesh_number)
 			tform.Turn(cos(world.time * 2) * 3)
 			occupant_overlay.transform = tform
 			occupant_overlay.appearance_flags = NONE

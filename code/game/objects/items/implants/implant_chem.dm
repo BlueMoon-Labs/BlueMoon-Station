@@ -30,7 +30,7 @@
 	GLOB.tracked_chem_implants -= src
 	return ..()
 
-/obj/item/implant/chem/implant(mob/living/target, mob/user, silent = FALSE)
+/obj/item/implant/chem/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE, preserve = FALSE)
 	. = ..()
 	if(!.)
 		return

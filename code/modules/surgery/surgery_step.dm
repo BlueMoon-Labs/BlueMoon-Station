@@ -15,61 +15,90 @@
 	var/stop_implements = FALSE // Stop chain of use implements (like stops the mesh from being applied during the operation etc.)
 	var/static/list/_max_chance_implements = list() // cache for proc get_max_chance_implements()
 
-/datum/surgery_step/proc/try_op(mob/user, mob/living/target, target_zone, obj/item/tool, datum/surgery/surgery, try_to_fail = FALSE)
+	var/changes_limb = FALSE
+
+// TRUE означает, что клик использован хирургией. Успех самого этапа возвращает initiate().
+/datum/surgery_step/proc/try_op(mob/user, mob/living/target, target_zone, obj/item/tool, datum/surgery/surgery, try_to_fail = FALSE, step_index)
 	target_zone = get_surgery_zone(target, target_zone)
-	var/success = FALSE
-	if(accept_hand)
-		if(!tool)
-			success = TRUE
-		if(iscyborg(user))
-			success = TRUE
-	if(accept_any_item)
-		if(tool && tool_check(user, tool))
-			success = TRUE
-	else if(tool)
-		for(var/key in implements)
-			var/match = FALSE
-			if(ispath(key) && istype(tool, key))
-				match = TRUE
-			else if(tool.tool_behaviour == key)
-				match = TRUE
-			if(match)
-				implement_type = key
-				if(tool_check(user, tool))
-					success = TRUE
-					break
-	if(success)
-		if(target_zone == surgery.location)
-			if(get_location_accessible(target, target_zone) || surgery.ignore_clothes)
-				return initiate(user, target, target_zone, tool, surgery, try_to_fail)
-			else
-				target.balloon_alert(user, "Одежда мешает!")
-				return TRUE	//returns TRUE so we don't stab the guy in the dick or wherever.
-	if(repeatable)
-		var/datum/surgery_step/next_step = surgery.get_surgery_next_step()
-		if(next_step)
-			surgery.status++
-			if(next_step.try_op(user, target, user.zone_selected, user.get_active_held_item(), surgery))
+	if(QDELETED(surgery) || surgery.target != target || surgery.location != target_zone)
+		return FALSE
+	var/original_status = surgery.status
+	if(!step_index)
+		step_index = original_status
+	var/accepted = accept_hand && (!tool || iscyborg(user))
+	if(tool)
+		if(!accept_any_item)
+			implement_type = get_implement_type(tool)
+		if((accept_any_item || implement_type) && tool_check(user, tool))
+			accepted = TRUE
+	if(accepted)
+		if(!surgery.ignore_clothes && !get_location_accessible(target, target_zone, surgery.operated_bodypart))
+			target.balloon_alert(user, "Одежда мешает!")
+			return TRUE
+		surgery.status = step_index
+		var/applied = initiate(user, target, target_zone, tool, surgery, try_to_fail)
+		if(!applied && !QDELETED(surgery) && surgery.status == step_index)
+			surgery.status = original_status
+		return TRUE
+	if(repeatable && step_index < length(surgery.steps))
+		var/datum/surgery_step/following = surgery.get_surgery_step(step_index + 1)
+		if(following)
+			var/handled = following.try_op(user, target, target_zone, tool, surgery, try_to_fail, step_index + 1)
+			qdel(following)
+			if(handled || QDELETED(surgery))
 				return TRUE
-			else
-				surgery.status--
-	// BLUEMOON ADD START - перенесено сюда оповещение о неправильном инструменте для предотвращения лишнего дубля
-	// Было "!tool?.tool_behaviour == TOOL_CAUTERY": "!" связывает крепче "==", так что
-	// сравнивалось число со строкой и всё условие было вечно ложным - подсказка о неверном
-	// инструменте не печаталась НИ РАЗУ, хирург просто тыкал в молчащего пациента.
-	// Исключение для каутеров сохранено, оно тут не случайно.
-	if(!success && tool?.tool_behaviour != TOOL_CAUTERY) // каутеры for some reason вызывают ошибки, более красивого фикса не придумал
-		to_chat(user, "<span class='warning'>Для этого этапа нужен другой инструмент!</span>")
-	// BLUEMOON ADD END
-	return FALSE
+	if(step_index == original_status && tool?.tool_behaviour != TOOL_CAUTERY)
+		to_chat(user, span_warning("Для этого этапа нужен другой инструмент!"))
+	return implement_type && (stop_implements || implement_type != /obj/item)
 
 /datum/surgery_step/proc/initiate(mob/user, mob/living/target, target_zone, obj/item/tool, datum/surgery/surgery, try_to_fail = FALSE)
+	if(QDELETED(surgery) || surgery.step_in_progress || surgery.target != target || surgery.location != target_zone)
+		return FALSE
 	surgery.step_in_progress = TRUE
+	var/initial_status = surgery.status
+	do
+		. = perform_step(user, target, target_zone, tool, surgery, try_to_fail)
+		if(!. || !repeatable || QDELETED(src) || QDELETED(surgery) || !surgery.can_work(user, tool, target_zone, initial_status) || !surgery.has_current_target())
+			break
+	while(should_repeat(user, target, tool, surgery))
+	if(!QDELETED(surgery))
+		surgery.step_in_progress = FALSE
+
+// Автоповтор и возможность вручную вернуться к тому же этапу задаются независимо.
+/datum/surgery_step/proc/should_repeat(mob/user, mob/living/carbon/target, obj/item/tool, datum/surgery/surgery)
+	return FALSE
+
+/datum/surgery_step/proc/can_resume(mob/user, mob/living/target, target_zone, obj/item/tool, datum/surgery/surgery, expected_status)
+	if(QDELETED(src) || QDELETED(surgery) || surgery.target != target || !surgery.can_work(user, tool, target_zone, expected_status))
+		return FALSE
+	if(!surgery.validate_target(user, tool) || QDELETED(src) || QDELETED(surgery) || surgery.target != target || !surgery.can_work(user, tool, target_zone, expected_status))
+		return FALSE
+	if(!surgery.ignore_clothes && !get_location_accessible(target, target_zone, surgery.operated_bodypart))
+		return FALSE
+	if(tool && implement_type && (get_implement_type(tool) != implement_type || !tool_check(user, tool)))
+		return FALSE
+	return selection_valid(user, target, target_zone, tool, surgery) && !QDELETED(src) && !QDELETED(surgery) && surgery.can_work(user, tool, target_zone, expected_status) && surgery.has_current_target()
+
+// Проверка выбранного содержимого не расходует ресурсы. Вызывается после меню и ожидания.
+/datum/surgery_step/proc/selection_valid(mob/user, mob/living/target, target_zone, obj/item/tool, datum/surgery/surgery)
+	return TRUE
+
+// Только для материалов, которые тратятся и при игровом провале, но не при отмене.
+/datum/surgery_step/proc/consume_attempt(mob/user, mob/living/target, obj/item/tool, datum/surgery/surgery)
+	return TRUE
+
+/datum/surgery_step/proc/next_status(datum/surgery/surgery)
+	return surgery.status + 1
+
+/datum/surgery_step/proc/perform_step(mob/user, mob/living/target, target_zone, obj/item/tool, datum/surgery/surgery, try_to_fail)
+	SHOULD_CALL_PARENT(TRUE)
 	var/speed_mod = 1
 	var/advance = FALSE
 	var/succeeded = FALSE
+	var/expected_status = surgery.status
 	if(preop(user, target, target_zone, tool, surgery) == -1)
-		surgery.step_in_progress = FALSE
+		return FALSE
+	if(!can_resume(user, target, target_zone, tool, surgery, expected_status))
 		return FALSE
 
 	play_preop_sound(user, target, target_zone, tool, surgery) // Here because most steps overwrite preop
@@ -93,79 +122,69 @@
 			display_results(user, self_message = "<span class='warning'>You begin performing a surgery on yourself without any painkillers, you take your time due to the pain.</span>")
 			delay = delay * 15
 	if(HAS_TRAIT(target, TRAIT_BLUEMOON_COMPLEX_MAINTENANCE)) // Если оперируется синтет с квирком сложного обслуживания - необученному персоналу будет дольше
-		if(!HAS_TRAIT(user.mind, TRAIT_QUALIFIED_ROBOTIC_MAINTER) && !user.mind.antag_datums) // гост роли и обученный персонал могут оперировать таких синтов
-			if(HAS_TRAIT(user.mind, TRAIT_GUIDED_ROBOTIC_MAINTER))
+		if(!user?.mind || (!HAS_TRAIT(user.mind, TRAIT_QUALIFIED_ROBOTIC_MAINTER) && !user.mind.antag_datums)) // гост роли и обученный персонал могут оперировать таких синтов
+			if(user?.mind && HAS_TRAIT(user.mind, TRAIT_GUIDED_ROBOTIC_MAINTER))
 				delay = delay * 4
 	var/datum/surgery_animation/motion
 	if(user?.client && delay > 0 && !QDELETED(surgery) && surgery.target == target)
 		motion = new(user, surgery, src, tool, delay * user.cached_multiplicative_actions_slowdown)
 	var/finished = do_after(user, delay, target = target)
 	QDEL_NULL(motion)
-	if(QDELETED(surgery) || QDELETED(target) || QDELETED(user))
-		if(!QDELETED(surgery))
-			surgery.step_in_progress = FALSE
+	if(!finished)
+		if(!QDELETED(target) && target.stat == DEAD && !QDELETED(user) && user.client)
+			user.client.give_award(/datum/award/achievement/misc/sandman, user)
 		return FALSE
-	if(finished)
-		var/prob_chance = get_chance(target, user, surgery = surgery, silent = FALSE)
-		/*
-		if(implement_type)	//this means it isn't a require hand or any item step.
-			prob_chance = implements[implement_type]
-		prob_chance *= surgery.get_propability_multiplier()
-		// BLUEMOON ADD START - самооперирование - чертовски сложное дело
-		if(HAS_TRAIT(target, TRAIT_BLUEMOON_COMPLEX_MAINTENANCE)) // только роботехники, РД и борги могут ремонтировать таких роботов
-			if(HAS_TRAIT(target, TRAIT_ROBOTIC_ORGANISM))
-				if(!HAS_TRAIT(user.mind, TRAIT_QUALIFIED_ROBOTIC_MAINTER) && !user.mind.antag_datums && istype(user, /mob/living/carbon/integral)) // гост роли и обученный персонал могут оперировать таких синтов. А еще интегралка тоже может)
-					to_chat(user, span_warning("Этот протез выглядит слишком сложно... Здесь необходим специалист!"))
-					prob_chance = 0
-		if(target == user)
-			if(HAS_TRAIT(target, CAN_BE_OPERATED_WITHOUT_PAIN)) // Роботам и некоторым другим расам даётся проще. Они не чувствуют боли
-				display_results(target, self_message = "<span class='notice'>Вы пытаетесь [HAS_TRAIT(target, TRAIT_ROBOTIC_ORGANISM) ? "отремонтироваться" : "вылечитья"] самостоятельно. Это не так сложно, как было бы [HAS_TRAIT(target, TRAIT_ROBOTIC_ORGANISM) ? "органикам" : "другим расам"], но неудобно.</span>")
-				prob_chance = min(prob_chance, 80)
-			else if(HAS_TRAIT(target, TRAIT_BLUEMOON_FEAR_OF_SURGEONS))
-				to_chat(target, span_danger("Я НЕ СПРАВЛЮСЬ! Я НЕ СМОГУ! Я НЕ СПРАВЛЮСЬ!"))
-				prob_chance = 0
-			else
-				prob_chance = min(prob_chance, 20)
-		*/
-		if(prob_chance <= 0 && !try_to_fail)
-			to_chat(user, span_warning("Условия операции слишком ужасны, ничего не выйдет!"))
+	if(!can_resume(user, target, target_zone, tool, surgery, expected_status))
+		return FALSE
+	var/prob_chance = get_chance(target, user, surgery = surgery, silent = FALSE)
+	if(prob_chance <= 0 && !try_to_fail)
+		to_chat(user, span_warning("Условия операции слишком ужасны, ничего не выйдет!"))
+	// BLUEMOON ADD END
+
+	if(QDELETED(src) || QDELETED(surgery) || !surgery.can_work(user, tool, target_zone, expected_status) || !surgery.has_current_target())
+		return FALSE
+	var/passed = (prob(prob_chance) || (iscyborg(user) && !silicons_obey_prob)) && chem_check(target) && !try_to_fail
+	if(!consume_attempt(user, target, tool, surgery) || QDELETED(src) || QDELETED(surgery) || QDELETED(user) \
+		|| surgery.target != target || surgery.status != expected_status || !surgery.has_current_target())
+		return FALSE
+	if(passed)
+		// Отсечение и замена меняют собственную цель. Только последний шаг может завершить такой разрез.
+		surgery.committing_step = changes_limb && !repeatable && expected_status == length(surgery.steps)
+		var/applied = success(user, target, target_zone, tool, surgery)
+		if(QDELETED(surgery))
+			return FALSE
+		surgery.committing_step = FALSE
+		if(QDELETED(src) || QDELETED(target) || QDELETED(user) || surgery.target != target || surgery.status != expected_status)
+			return FALSE
+		if(applied)
+			if(!isnull(incision_stage) && !QDELETED(surgery) && !QDELETED(target))
+				surgery.update_incision(incision_stage)
+			play_success_sound(user, target, target_zone, tool, surgery)
+			var/multi = (delay/SKILL_GAIN_DELAY_DIVISOR)
+			if(repeatable)
+				multi *= 0.5 //Spammable surgeries award less experience.
+			user.mind?.auto_gain_experience(/datum/skill/numerical/surgery, SKILL_GAIN_SURGERY_PER_STEP * multi)
+			advance = TRUE
+			succeeded = TRUE
+			SEND_SIGNAL(target, COMSIG_MOB_SURGERY_STEP_SUCCESS, surgery, src, user, tool)
+	else
+		// BLUEMOON ADD START - небольшое количество урон за провал этапа для избежания лёгкого брутфорса низкого шанса операций
+		if(!QDELETED(tool))
+			var/obj/item/bodypart/affecting = surgery.operated_bodypart
+			target.apply_damage(tool.force / 2, tool.damtype, affecting, wound_bonus = tool.wound_bonus, bare_wound_bonus = tool.bare_wound_bonus, sharpness = tool.sharpness)
 		// BLUEMOON ADD END
-
-		if((prob(prob_chance) || (iscyborg(user) && !silicons_obey_prob)) && chem_check(target) && !try_to_fail)
-			if(success(user, target, target_zone, tool, surgery))
-				if(!isnull(incision_stage) && !QDELETED(surgery) && !QDELETED(target))
-					surgery.update_incision(incision_stage)
-				play_success_sound(user, target, target_zone, tool, surgery)
-				var/multi = (delay/SKILL_GAIN_DELAY_DIVISOR)
-				if(repeatable)
-					multi *= 0.5 //Spammable surgeries award less experience.
-				user.mind?.auto_gain_experience(/datum/skill/numerical/surgery, SKILL_GAIN_SURGERY_PER_STEP * multi)
-				advance = TRUE
-				succeeded = TRUE
-		else
-			// BLUEMOON ADD START - небольшое количество урон за провал этапа для избежания лёгкого брутфорса низкого шанса операций
-			if(tool)
-				var/obj/item/bodypart/affecting = target.get_bodypart(check_zone(user.zone_selected))
-				target.apply_damage(tool.force / 2, tool.damtype, affecting, wound_bonus = tool.wound_bonus, bare_wound_bonus = tool.bare_wound_bonus, sharpness = tool.sharpness)
-			// BLUEMOON ADD END
-			if(failure(user, target, target_zone, tool, surgery))
-				play_failure_sound(user, target, target_zone, tool, surgery)
-				advance = TRUE
-		if(advance && !repeatable)
-			surgery.status++
-			if(surgery.status > surgery.steps.len)
-				surgery.complete(succeeded ? user : null)
-		surgery.step_in_progress = FALSE
-		return advance
-
-	if(target.stat == DEAD && user.client)
-		user.client.give_award(/datum/award/achievement/misc/sandman, user)
-
-	surgery.step_in_progress = FALSE
-	if(repeatable)
-		return FALSE //This is how the repeatable surgery detects it shouldn't cycle
-	return TRUE //Stop the attack chain! - Except on repeatable steps, because otherwise we land in an infinite loop.
-
+		if(QDELETED(src) || QDELETED(surgery) || QDELETED(target) || QDELETED(user) || !surgery.has_current_target() || !selection_valid(user, target, target_zone, tool, surgery))
+			return FALSE
+		if(failure(user, target, target_zone, tool, surgery))
+			play_failure_sound(user, target, target_zone, tool, surgery)
+			advance = TRUE
+	if(QDELETED(src) || QDELETED(surgery) || QDELETED(target) || surgery.target != target || !(surgery in target.surgeries) || surgery.status != expected_status)
+		return FALSE
+	if(advance && !repeatable)
+		surgery.status = next_status(surgery)
+		if(surgery.status > length(surgery.steps))
+			surgery.complete(succeeded && !QDELETED(user) ? user : null)
+	return succeeded
 
 /datum/surgery_step/proc/preop(mob/user, mob/living/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	display_results(user, target, "<span class='notice'>You begin to perform surgery on [target]...</span>",
@@ -365,10 +384,10 @@
 	// BLUEMOON ADD START - самооперирование - чертовски сложное дело
 	if(HAS_TRAIT(target, TRAIT_BLUEMOON_COMPLEX_MAINTENANCE)) // только роботехники, РД и борги могут ремонтировать таких роботов
 		if(HAS_TRAIT(target, TRAIT_ROBOTIC_ORGANISM))
-			if(!HAS_TRAIT(user.mind, TRAIT_QUALIFIED_ROBOTIC_MAINTER) && !user.mind.antag_datums) // гост роли и обученный персонал могут оперировать таких синтов
+			if(!user?.mind || (!HAS_TRAIT(user.mind, TRAIT_QUALIFIED_ROBOTIC_MAINTER) && !user.mind.antag_datums)) // гост роли и обученный персонал могут оперировать таких синтов
 				if(!silent)
 					to_chat(user, span_warning("Этот протез выглядит слишком сложно... Здесь необходим специалист!"))
-				if(HAS_TRAIT(user.mind, TRAIT_GUIDED_ROBOTIC_MAINTER)) // при наличии роботик процессора
+				if(user?.mind && HAS_TRAIT(user.mind, TRAIT_GUIDED_ROBOTIC_MAINTER)) // при наличии роботик процессора
 					prob_chance = min(prob_chance, 90)
 				else
 					prob_chance = 0

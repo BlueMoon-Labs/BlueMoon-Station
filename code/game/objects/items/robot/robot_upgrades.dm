@@ -973,18 +973,18 @@
 		if(R.shell)
 			to_chat(user, "<span class='warning'>This unit is already an AI shell!</span>")
 			return FALSE
-		if(R.key) //You cannot replace a player unless the key is completely removed.
-			to_chat(user, "<span class='warning'>Intelligence patterns detected in this [R.braintype]. Aborting.</span>")
+		if(R.mind || R.key || R.client || R.mob_transforming)
+			to_chat(user, span_warning("У киборга есть собственная личность или идёт преобразование корпуса."))
 			return FALSE
 
 		R.make_shell(src)
 
 /obj/item/borg/upgrade/ai/deactivate(mob/living/silicon/robot/R, user = usr)
 	. = ..()
-	if (.)
-		if(R.shell)
-			R.undeploy()
-			R.notify_ai(AI_SHELL)
+	if(. && R.shell)
+		if(R.deployed && !R.undeploy())
+			return FALSE
+		R.notify_ai(AI_SHELL)
 
 /obj/item/borg/upgrade/expand
 	name = "borg expander"

@@ -218,7 +218,7 @@ GLOBAL_LIST_INIT(onelife_death_forms, init_onelife_death_forms())
 	if(!special && !voluntary && owner && HAS_TRAIT(owner, TRAIT_ONELIFE) && !is_pseudopart)
 		destroy_limb = TRUE
 	. = ..()
-	if(destroy_limb && !QDELETED(src))
+	if(. && destroy_limb && !QDELETED(src) && !owner)
 		qdel(src)
 	return .
 

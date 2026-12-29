@@ -156,6 +156,8 @@
 	rogue_types = list(/datum/nanite_program/necrotic)
 	protocol_class = NANITE_PROTOCOL_STORAGE
 	var/extra_volume = 1500
+	var/organ_damage_chance = 10
+	var/sensory_damage_chance = 13
 	var/next_warning = 0
 	var/min_warning_cooldown = 120
 	var/max_warning_cooldown = 350
@@ -196,63 +198,46 @@
 	nanites.set_max_volume(null, nanites.max_nanites - extra_volume)
 
 /datum/nanite_program/protocol/unsafe_storage/active_effect()
+	if(QDELETED(host_mob) || (host_mob.status_flags & GODMODE))
+		return
+	var/volume = nanites.nanite_volume
 	if(!iscarbon(host_mob))
 		if(prob(10))
-			host_mob.adjustBruteLoss(((max(nanites.nanite_volume - 450, 0) / 450) ** 2 ) * 0.5) // 0.5 -> 2 -> 4.5 -> 8 damage per successful tick
+			host_mob.adjustBruteLoss(((max(volume - 450, 0) / 450) ** 2) * 0.5)
+		return
+	if(volume <= 500)
 		return
 
-	var/mob/living/carbon/C = host_mob
+	var/mob/living/carbon/body = host_mob
+	var/current_stage = NANITE_OVERFLOW_REPLICATION
+	if(volume > 750)
+		current_stage = NANITE_OVERFLOW_CENTRAL
+	if(volume > 1000)
+		current_stage = NANITE_OVERFLOW_CRITICAL
+	if(volume > 1250)
+		current_stage = NANITE_OVERFLOW_SENSORY
 
-	if(nanites.nanite_volume < 500)
+	// Каждый установленный получатель запрашивает свой бросок для собственной стадии.
+	SEND_SIGNAL(body, COMSIG_CARBON_NANITE_OVERFLOW, src, current_stage)
+	if(QDELETED(src) || QDELETED(body) || (body.status_flags & GODMODE))
 		return
 
-	var/current_stage = 0
-	if(nanites.nanite_volume > 500) //Liver is the main hub of nanite replication and the first to be threatened by excess volume
-		if(prob(10))
-			var/obj/item/organ/liver/liver = C.getorganslot(ORGAN_SLOT_LIVER)
-			if(liver)
-				liver.applyOrganDamage(0.6)
-		current_stage++
-	if(nanites.nanite_volume > 750) //Extra volume spills out in other central organs
-		if(prob(10))
-			var/obj/item/organ/stomach/stomach = C.getorganslot(ORGAN_SLOT_STOMACH)
-			if(stomach)
-				stomach.applyOrganDamage(0.75)
-		if(prob(10))
-			var/obj/item/organ/lungs/lungs = C.getorganslot(ORGAN_SLOT_LUNGS)
-			if(lungs)
-				lungs.applyOrganDamage(0.75)
-		current_stage++
-	if(nanites.nanite_volume > 1000) //Extra volume spills out in more critical organs
-		if(prob(10))
-			var/obj/item/organ/heart/heart = C.getorganslot(ORGAN_SLOT_HEART)
-			if(heart)
-				heart.applyOrganDamage(0.75)
-		if(prob(10))
-			var/obj/item/organ/brain/brain = C.getorganslot(ORGAN_SLOT_BRAIN)
-			if(brain)
-				brain.applyOrganDamage(0.75)
-		current_stage++
-	if(nanites.nanite_volume > 1250) //Excess nanites start invading smaller organs for more space, including sensory organs
-		if(prob(13))
-			var/obj/item/organ/eyes/eyes = C.getorganslot(ORGAN_SLOT_EYES)
-			if(eyes)
-				eyes.applyOrganDamage(0.75)
-		if(prob(13))
-			var/obj/item/organ/ears/ears = C.getorganslot(ORGAN_SLOT_EARS)
-			if(ears)
-				ears.applyOrganDamage(0.75)
-		current_stage++
-	if(nanites.nanite_volume > 1500) //Nanites start spilling into the bloodstream, causing toxicity
+	if(volume > 1500)
 		if(prob(15))
-			C.adjustToxLoss(0.5, TRUE, forced = TRUE) //Not healthy for slimepeople either
+			body.adjustToxLoss(0.5, TRUE, forced = TRUE)
 		current_stage++
-	if(nanites.nanite_volume > 1750) //Nanites have almost reached their physical limit, and the pressure itself starts causing tissue damage
+	if(volume > 1750)
 		if(prob(15))
-			C.adjustBruteLoss(0.75, TRUE)
+			body.adjustBruteLoss(0.75, TRUE)
 		current_stage++
-
 	volume_warning(current_stage)
+
+/datum/nanite_program/protocol/unsafe_storage/proc/roll_organ_damage(stage)
+	SHOULD_NOT_SLEEP(TRUE)
+	var/chance = stage == NANITE_OVERFLOW_SENSORY ? sensory_damage_chance : organ_damage_chance
+	if(!prob(chance))
+		return 0
+	return stage == NANITE_OVERFLOW_REPLICATION ? 0.6 : 0.75
 
 /datum/nanite_program/protocol/unsafe_storage/proc/volume_warning(tier)
 	if(world.time < next_warning)

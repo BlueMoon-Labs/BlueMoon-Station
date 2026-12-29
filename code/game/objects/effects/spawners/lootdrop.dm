@@ -480,7 +480,7 @@
 		/obj/item/organ/lungs/cybernetic = 3,
 		/obj/item/organ/lungs/cybernetic/tier2 = 4,
 		/obj/item/organ/lungs/cybernetic/tier3 = 7,
-		/obj/item/organ/zombie_infection = 3,
+		/obj/item/organ/infection/romerol = 3,
 		/obj/item/organ/liver/cybernetic = 3,
 		/obj/item/organ/liver/cybernetic/tier2 = 4,
 		/obj/item/organ/liver/cybernetic/tier3 = 7,

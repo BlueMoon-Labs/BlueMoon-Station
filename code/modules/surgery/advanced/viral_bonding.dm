@@ -14,7 +14,7 @@
 	icon = 'icons/mob/actions/actions_minor_antag.dmi'
 	icon_state = "disease_menu"
 
-/datum/surgery/advanced/viral_bonding/can_start(mob/user, mob/living/carbon/target, obj/item/tool)
+/datum/surgery/advanced/viral_bonding/can_start(mob/user, mob/living/carbon/target, obj/item/tool, limb_id)
 	if(!..())
 		return FALSE
 	if(!LAZYLEN(target.diseases))

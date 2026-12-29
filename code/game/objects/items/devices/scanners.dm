@@ -264,8 +264,12 @@ GENETICS SCANNER
 	if(isliving(user) && user.incapacitated())
 		return
 	var/list/data = medical_scan_results(user, M, advanced, include_chemistry = include_chemistry || !isnull(connected_analyzer))
+	if(!length(data))
+		return
 	var/report = data["report"]
 	SEND_SIGNAL(M, COMSIG_HEALTH_SCAN, user)
+	if(QDELETED(M) || QDELETED(user) || (connected_analyzer && QDELETED(connected_analyzer)))
+		return
 	if(connected_analyzer)
 		connected_analyzer.store_scan(user, data, M)
 	else
@@ -335,19 +339,24 @@ GENETICS SCANNER
 /datum/component/medical_scan_display/proc/refresh_scan()
 	if(!source_ref)
 		return TRUE
+	var/current_scan = scan_number
 	var/datum/source = source_ref.resolve()
 	var/mob/living/patient = patient_ref?.resolve()
-	if(!source || !patient || !source.can_monitor_medical_scan(parent, patient, scan_kind))
+	scan_data = null
+	last_report = ""
+	if(!source || !patient || !source.can_monitor_medical_scan(parent, patient, scan_kind) || QDELETED(src) || current_scan != scan_number)
 		return FALSE
 	var/list/data
 	switch(scan_kind)
 		if("Medical")
 			data = medical_scan_results(parent, patient, advanced, include_chemistry)
 		if("Chemical")
-			data = chemical_scan_results(patient)
+			data = chemical_scan_results(patient, parent)
 		if("Wound")
 			data = wound_scan_results(parent, patient)
-	if(!length(data))
+	if(!length(data) || QDELETED(src) || QDELETED(source) || QDELETED(patient) || current_scan != scan_number || source_ref?.resolve() != source || patient_ref?.resolve() != patient)
+		return FALSE
+	if(!source.can_monitor_medical_scan(parent, patient, scan_kind))
 		return FALSE
 	set_scan(data)
 	return TRUE
@@ -380,8 +389,7 @@ GENETICS SCANNER
 		ui.set_autoupdate(!isnull(source_ref))
 
 /datum/component/medical_scan_display/ui_data(mob/user)
-	if(!refresh_scan())
-		scan_data = null
+	refresh_scan()
 	return list("scan" = scan_data, "scanNumber" = scan_number, "advanced" = advanced, "live" = !isnull(source_ref), "canPrint" = FALSE, "canClear" = isnull(source_ref), "deviceLabel" = "")
 
 /datum/component/medical_scan_display/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
@@ -407,534 +415,57 @@ GENETICS SCANNER
 /proc/medical_scan_results(mob/user, mob/living/M, advanced = FALSE, include_chemistry = FALSE)
 	if(isliving(user) && user.incapacitated())
 		return
-	// Показатели повреждений с учётом маскировки смерти.
-	var/oxy_loss = round(M.getOxyLoss(), 0.001)
-	var/tox_loss = round(M.getToxLoss(), 0.001)
-	var/fire_loss = round(M.getFireLoss(), 0.001)
-	var/brute_loss = round(M.getBruteLoss(), 0.001)
+	return request_medical_scan(user, M, MEDICAL_SCAN_HEALTH | (include_chemistry ? MEDICAL_SCAN_CHEMISTRY : NONE), advanced)
 
-	if(HAS_TRAIT(M, TRAIT_FAKEDEATH) && !advanced)
-		if(iszombie(M))
-			oxy_loss = (rand(0, 100) - (tox_loss + fire_loss + brute_loss))
-			tox_loss = (rand(0, 100) - (oxy_loss + fire_loss + brute_loss))
-			fire_loss = (rand(0, 100) - (oxy_loss + tox_loss + brute_loss))
-			brute_loss = (rand(0, 100) - (oxy_loss + tox_loss + fire_loss))
-		else if(!iszombie(M))
-			oxy_loss = max(rand(1, 40), oxy_loss, (300 - (tox_loss + fire_loss + brute_loss))) // Маскировка смерти увеличивает измеренное кислородное голодание.
+// Форматы чата, бумаги и TGUI строятся из одного снимка и не обращаются к пациенту повторно.
+/datum/medical_scan/proc/render()
+	if(mode & MEDICAL_SCAN_BRIEF)
+		return data
+	if(mode & MEDICAL_SCAN_HEALTH)
+		data["diagnosis"] = medical_scan_lines(jointext(diagnoses, "\n"))
+		data["deathNotice"] = medical_scan_lines(death_notice)
+		data["report"] = render_header()
+		render_limbs()
+		render_organs()
+	else if(mode & MEDICAL_SCAN_WOUNDS)
+		data["woundOnly"] = TRUE
+		data["report"] = span_info("<b>Анализ ран</b>")
+		data["hasWounds"] = !!length(limb_rows)
+		for(var/id in limb_names)
+			if(limb_rows[id])
+				medical_scan_section(data, "Раны: [limb_names[id]]", limb_rows[id])
+		if(!length(limb_rows))
+			medical_scan_section(data, "Результат", span_notice("Физические травмы не обнаружены."))
+	else
+		data["chemicalOnly"] = TRUE
+	for(var/title in sections)
+		medical_scan_section(data, title, jointext(sections[title], "\n"))
+	if(mode & (MEDICAL_SCAN_HEALTH | MEDICAL_SCAN_WOUNDS))
+		data["report"] += "<hr>[span_info("Снимок от [data["scanTime"]]")]"
+	return data
 
-	var/scan_time = STATION_TIME_TIMESTAMP("hh:mm:ss", world.time)
-	var/list/data = list(
-		"patientRealName" = M.real_name || "Неизвестный",
-		"scanTime" = scan_time,
-		"health" = (M.stat == DEAD || (HAS_TRAIT(M, TRAIT_FAKEDEATH) && !advanced)) ? null : round(M.health / M.maxHealth * 100, 0.001),
-		"dead" = M.stat == DEAD || (HAS_TRAIT(M, TRAIT_FAKEDEATH) && !advanced && !iszombie(M)),
-		"unknown" = HAS_TRAIT(M, TRAIT_FAKEDEATH) && !advanced && iszombie(M),
-		"robotic" = HAS_TRAIT(M, TRAIT_ROBOTIC_ORGANISM),
-		"temperatureC" = round(M.bodytemperature - T0C, 0.001),
-		"temperatureF" = round(M.bodytemperature * 1.8 - 459.67, 0.001),
-		"damageLevels" = list("oxy" = oxy_loss, "tox" = tox_loss, "burn" = fire_loss, "brute" = brute_loss),
-		"sections" = list(),
-		"report" = "",
-	)
-	var/msg = ""
-
-	var/list/innate_features = list()
+/datum/medical_scan/proc/render_header()
 	var/list/innate_feature_names = list()
-	data["innateFeatures"] = innate_features
-	if(ishuman(M))
-		var/mob/living/carbon/human/patient = M
-		for(var/feature_id in patient.applied_innate_features)
-			var/datum/innate_feature/feature = GLOB.innate_features[feature_id]
-			if(!feature)
-				continue
-			var/feature_name = feature.display_name || feature.name
-			innate_features += list(list("id" = feature.id, "name" = feature_name, "tooltip" = feature.medical_tooltip))
-			innate_feature_names += html_encode(feature_name)
-		if(HAS_MIND_TRAIT(patient, TRAIT_NAGA_LOCOMOTION) && !HAS_TRAIT(patient, TRAIT_NAGA_ANATOMY))
-			innate_features += list(list("id" = TRAIT_NAGA_LOCOMOTION, "name" = "Хвостовая моторика", "tooltip" = "Пациент умеет передвигаться только опорным хвостом. Ноги этого тела не дают ему возможности ходить. Для восстановления ходьбы ампутируйте обе ноги, затем пересадите опорный хвост через доступ в паху."))
-			innate_feature_names += "Хвостовая моторика"
-		else if(patient.mind && HAS_TRAIT(patient, TRAIT_NAGA_ANATOMY) && !HAS_MIND_TRAIT(patient, TRAIT_NAGA_LOCOMOTION))
-			innate_features += list(list("id" = TRAIT_NAGA_LOCOMOTION, "name" = "Ножная моторика", "tooltip" = "Пациент умеет ходить только на ногах и не умеет пользоваться опорным хвостом этого тела. Возможно лишь ползание на руках. Для привычного передвижения требуется тело с ногами."))
-			innate_feature_names += "Ножная моторика"
-
-	if(brute_loss > 10)
-		msg += "\n" + span_alert("Травмы: [brute_loss > 50 ? "серьёзные" : "незначительные"]")
-	if(fire_loss > 10)
-		msg += "\n" + span_alert("Ожоги: [fire_loss > 50 ? "серьёзные" : "незначительные"]")
-	if(oxy_loss > 10)
-		msg += "\n" + span_alert("Кислородное голодание: [oxy_loss > 50 ? "серьёзное" : "незначительное"]")
-	if(tox_loss > 10)
-		msg += "\n" + span_alert("[HAS_TRAIT(M, TRAIT_ROBOTIC_ORGANISM) ? "Повреждение системы" : "Отравление"]: [tox_loss > 50 ? "серьёзное" : "незначительное"]")
-	if(M.getStaminaLoss())
-		msg += "\n" + span_alert("Усталость[advanced ? ": [round(M.getStaminaLoss(), 0.001)]%" : " обнаружена"]")
-	if (M.getCloneLoss())
-		msg += "\n" + span_alert("Повреждения ДНК: [M.getCloneLoss() > 30 ? "серьёзные" : "незначительные"][advanced ? " ([round(M.getCloneLoss(), 0.001)])" : ""]")
-	if(ishuman(M))
-		var/mob/living/carbon/human/H = M
-		if(advanced && H.has_genes() && H.dna.stability <= 90)
-			msg += "\n\t" + span_info("Генетическая стабильность: [round(H.dna.stability, 0.001)]%.")
-	if(advanced && (locate(/obj/item/implant/fake_mindshield) in M.implants))
-		msg += "\n" + span_alert("Внимание: сигнатура импланта защиты разума не проходит верификацию Nanotrasen. Вероятна подделка.")
-
-	if(ishuman(M))
-		var/mob/living/carbon/human/patient = M
-		if(patient.is_bleeding())
-			msg += "\n" + span_danger("Обнаружено кровотечение.")
-	if(M.radiation)
-		var/radiation_message = "Облучение: [round(M.radiation, 0.001)] rad[M.radiation > RAD_MOB_SAFE ? ", опасно!" : ""]"
-		msg += "\n" + (M.radiation > RAD_MOB_SAFE ? span_alert(radiation_message) : span_info(radiation_message))
-	var/general_diagnosis = msg
-	msg = ""
-
-	// Единая таблица повреждений, отсутствующих конечностей, ран и инородных тел.
-	var/list/limbs = list()
-	var/limb_report = "<table><tr><th></th><th>[span_danger("Травмы")]</th><th>[span_orange("Ожоги")]</th><th>[span_nicegreen(HAS_TRAIT(M, TRAIT_ROBOTIC_ORGANISM) ? "Коррозия" : "Токсины")]</th><th>[span_info("Удушение")]</th></tr>"
-	limb_report += "<tr><td><b>Всего</b></td><td>[span_danger("[brute_loss]")]</td><td>[span_orange("[fire_loss]")]</td><td>[span_nicegreen("[tox_loss]")]</td><td>[span_info("[oxy_loss]")]</td></tr>"
-	var/limb_details = ""
-	if(iscarbon(M))
-		var/mob/living/carbon/C = M
-		var/naga_anatomy = HAS_TRAIT(C, TRAIT_NAGA_ANATOMY)
-		for(var/zone in list(BODY_ZONE_HEAD, BODY_ZONE_CHEST, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG))
-			if(naga_anatomy && zone == BODY_ZONE_R_LEG)
-				continue
-			var/obj/item/bodypart/limb = C.get_bodypart(zone)
-			var/is_tail = naga_anatomy && zone == BODY_ZONE_L_LEG
-			var/list/entry = list("name" = is_tail ? "Опорный хвост" : capitalize(ru_parse_zone(zone)), "missing" = isnull(limb), "wounds" = list(), "embeds" = list())
-			var/list/wounds = entry["wounds"]
-			var/list/embeds = entry["embeds"]
-			if(limb)
-				entry["brute"] = round(limb.brute_dam, 0.001)
-				entry["burn"] = round(limb.burn_dam, 0.001)
-				for(var/datum/wound/wound as anything in limb.wounds)
-					wounds += list(list("name" = wound.ru_name, "icon" = wound.scanner_icon, "severity" = wound.severity_text(), "treatment" = strip_html_tags(wound.treat_text), "details" = strip_html_tags(replacetext(wound.get_scanner_description(user), "<br>", "\n"))))
-				for(var/obj/item/embedded as anything in limb.embedded_objects)
-					embeds += embedded.name
-			if(limb && !limb.brute_dam && !limb.burn_dam && !length(wounds) && !length(embeds))
-				continue
-			limbs += list(entry)
-			if(!limb)
-				entry["missingText"] = is_tail ? "оторван" : "отсутствует"
-				switch(zone)
-					if(BODY_ZONE_L_ARM, BODY_ZONE_R_ARM)
-						entry["missingIcon"] = "handshake-slash"
-					if(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
-						entry["missingIcon"] = "crutch"
-				var/missing_icon = entry["missingIcon"] ? "<i class='fas fa-[entry["missingIcon"]]'></i> " : ""
-				limb_details += "<tr><td colspan='5'>[span_bolddanger("[missing_icon][html_encode(entry["name"])] [entry["missingText"]]")]</td></tr>"
-			else
-				limb_details += "<tr><td>[html_encode(entry["name"])]</td><td>[span_danger("[entry["brute"]]")]</td><td>[span_orange("[entry["burn"]]")]</td></tr>"
-			for(var/embedded_name in embeds)
-				limb_details += "<tr><td colspan='5'>[span_alert(span_tooltip("Извлеките хирургическим зажимом.", "↳ Инородное тело: [html_encode(embedded_name)]", "", "", "font-size:85%; margin-left:1em"))]</td></tr>"
-			for(var/list/wound in wounds)
-				limb_details += "<tr><td colspan='5'>[span_alert(span_tooltip(html_encode(wound["details"]), "<i class='fas fa-[wound["icon"]]'></i> ↳ [html_encode(wound["name"])]", "", "", "font-size:85%; margin-left:1em"))]</td></tr>"
-	data["damageLocalization"] = limbs
-	data["report"] += "<hr><b>Состояние тела</b><br>[limb_report][limb_details]</table>"
-
-	var/list/organ_data = list()
-	data["organs"] = organ_data
-	var/list/missing_organs = list()
-	data["missingOrgans"] = missing_organs
-	var/organ_report = ""
-
-	var/heart_ded = FALSE
-	if(iscarbon(M))
-		var/mob/living/carbon/C = M
-		var/mob/living/carbon/human/H = M
-		for(var/organ in C.internal_organs)
-			var/temp_message
-			var/damage_message
-			var/obj/item/organ/O = organ
-
-			if(istype(O, /obj/item/organ/eyes))
-				var/obj/item/organ/eyes/eyes = O
-				if(advanced)
-					if(eyes.organ_flags & ORGAN_FAILING)
-						damage_message += " " + span_alert("Зрение утрачено из-за отказа глаз.")
-					else if(HAS_TRAIT(C, TRAIT_BLIND))
-						temp_message += " " + span_alert("Зрение отсутствует.")
-					else if(eyes.damage > eyes.high_threshold)
-						damage_message += " " + span_alert("Сильное помутнение зрения.")
-					else if(eyes.damage > eyes.low_threshold)
-						damage_message += " " + span_alert("Помутнение зрения.")
-					else if(eyes.damage)
-						damage_message += " " + span_info("Зрение не нарушено повреждениями глаз.")
-					if(HAS_TRAIT(C, TRAIT_NEARSIGHT) && !HAS_TRAIT(C, TRAIT_BLIND))
-						temp_message += " " + span_alert("Близорукость: снижена чёткость дальнего зрения.")
-
-			else if(istype(O, /obj/item/organ/ears))
-				var/obj/item/organ/ears/ears = O
-				if(advanced)
-					if(HAS_TRAIT_FROM(C, TRAIT_DEAF, GENETIC_MUTATION))
-						temp_message += " " + span_alert("Слух отсутствует: генетическая глухота.")
-					else if(HAS_TRAIT(C, TRAIT_DEAF))
-						temp_message += " " + span_alert("Слух отсутствует.")
-					if(ears.organ_flags & ORGAN_FAILING)
-						damage_message += " " + span_alert("Слух отсутствует: отказ слухового органа. Требуется восстановление или замена.")
-					else if(!HAS_TRAIT(C, TRAIT_DEAF))
-						if(ears.deaf)
-							damage_message += " " + span_alert("Слух временно отсутствует.")
-						else if(ears.damage > ears.low_threshold)
-							damage_message += " " + span_alert("Слух сохранён; возможны приступы звона в ушах и кратковременной глухоты.")
-						else if(ears.damage)
-							damage_message += " " + span_info("Слух сохранён.")
-
-			else if(istype(O, /obj/item/organ/brain))
-				if(O.organ_flags & ORGAN_FAILING)
-					damage_message += " " + span_alert("Нейронная активность отсутствует. Рекомендован нейрин.")
-				else if(O.damage > BRAIN_DAMAGE_SEVERE)
-					damage_message += " " + span_alert("Высокий риск тяжёлых неврологических нарушений.")
-				else if(O.damage > BRAIN_DAMAGE_MILD)
-					damage_message += " " + span_alert("Риск неврологических нарушений.")
-				if(advanced && C.getOrganLoss(ORGAN_SLOT_BRAIN) > 0)
-					temp_message += " " + span_info("Активность: [round((1 - O.damage / O.maxHealth) * 100, 1)]%.")
-
-				if(LAZYLEN(C.get_traumas()))
-					var/list/trauma_text = list()
-					for(var/datum/brain_trauma/B in C.get_traumas())
-						var/trauma_desc = ""
-						switch(B.resilience)
-							if(TRAUMA_RESILIENCE_SURGERY)
-								trauma_desc += "серьёзной "
-							if(TRAUMA_RESILIENCE_LOBOTOMY)
-								trauma_desc += "глубоко укоренившейся "
-							if(TRAUMA_RESILIENCE_MAGIC, TRAUMA_RESILIENCE_ABSOLUTE)
-								trauma_desc += "неизлечимой "
-						trauma_desc += B.scan_desc
-						trauma_text += trauma_desc
-					temp_message += " " + span_alert("Церебральные травмы: [english_list(trauma_text)].")
-				if(ishuman(C) && advanced)
-
-					if(H.hallucinating())
-						temp_message += " " + span_info("Галлюцинации.")
-
-					if(H.has_status_effect(/datum/status_effect/chem/enthrall))
-						temp_message += " " + span_info("Аномальная активность.")
-
-					if(H.reagents.has_reagent(/datum/reagent/fermi/astral))
-						if(H.mind)
-							temp_message += " " + span_danger("Возможна одержимость.")
-						else
-							temp_message += " " + span_notice("Астральная проекция.")
-
-			else if(istype(O, /obj/item/organ/liver))
-				var/obj/item/organ/liver/L = O
-				if(L.organ_flags & ORGAN_FAILING)
-					damage_message += " " + span_alert("Метаболизм большинства препаратов прекращён; риск интоксикации.")
-				else if(L.damage >= L.high_threshold)
-					damage_message += " " + span_alert("Метаболизм сохранён; поражение печени ограничивает подвижность.")
-				else if(L.damage && advanced)
-					damage_message += " " + span_info("Метаболизм препаратов сохранён.")
-
-			else if(istype(O, /obj/item/organ/synthetic_radio))
-				var/obj/item/organ/synthetic_radio/R = O
-				if(R.organ_flags & ORGAN_FAILING)
-					damage_message += " " + span_alert("Отказ встроенной радиосистемы; связь недоступна. Требуется ремонт в голове.")
-				else if(R.damage > R.high_threshold)
-					damage_message += " " + span_alert("Радиомодуль сильно повреждён; связь искажается. Требуется ремонт.")
-				else if(R.damage && advanced)
-					damage_message += " " + span_info("Радиомодуль повреждён; возможны помехи.")
-				else if(advanced)
-					temp_message += " " + span_info("Встроенная радиосистема исправна.")
-
-			else if(istype(O, /obj/item/organ/heart))
-				var/obj/item/organ/heart/He = O
-				if(He.organ_flags & ORGAN_FAILING)
-					heart_ded = TRUE
-					damage_message += " " + span_alert("Отказ [He.organ_flags & ORGAN_SYNTHETIC ? "циркуляционного насоса" : "сердечной мышцы"]. Требуется восстановление или замена.")
-				else if(C.undergoing_cardiac_arrest())
-					damage_message += " " + span_alert("Кровообращение остановлено.")
-					if(C.stat != DEAD)
-						temp_message += " " + span_danger("<b>Срочная дефибрилляция!</b>")
-				else if(!He.beating)
-					damage_message += " " + span_alert("Сократительная активность отсутствует.")
-				else if(He.damage > He.high_threshold)
-					damage_message += " " + span_alert("Сократительная активность сохранена; высокий риск отказа сердца.")
-				else if(He.damage && advanced)
-					damage_message += " " + span_info("Сократительная активность сохранена.")
-
-			else if(istype(O, /obj/item/organ/lungs))
-				if(istype(O, /obj/item/organ/lungs/ipc))
-					var/obj/item/organ/lungs/ipc/cooling_system = O
-					if(O.organ_flags & ORGAN_FAILING)
-						damage_message += " " + span_alert("Отказ контура охлаждения; активное охлаждение недоступно.")
-					else if(O.damage > O.high_threshold || (O.damage && advanced))
-						damage_message += " " + span_info("Активное охлаждение [cooling_system.is_cooling ? "включено" : "выключено"].")
-				else if(O.organ_flags & ORGAN_FAILING)
-					damage_message += " " + span_alert("Лёгкие не обеспечивают дыхание; угроза удушья.")
-				else if(O.damage > O.high_threshold)
-					damage_message += " " + span_alert("Газообмен значительно затруднён; риск дыхательной недостаточности.")
-				else if(O.damage > O.low_threshold && advanced)
-					damage_message += " " + span_alert("Газообмен затруднён; дыхательный резерв снижен.")
-				else if(O.damage && advanced)
-					damage_message += " " + span_info("Газообмен сохранён; дыхательный резерв снижен.")
-
-			else if(istype(O, /obj/item/organ/stomach))
-				if(O.organ_flags & ORGAN_FAILING)
-					damage_message += " " + span_alert("Отказ желудка; нарушение пищеварения.")
-				else if(O.damage > O.high_threshold)
-					damage_message += " " + span_alert("Пища плохо удерживается; высокий риск рвоты после еды.")
-				else if(O.damage && advanced)
-					damage_message += " " + span_alert("Риск рвоты после еды; возрастает при больших порциях.")
-
-			else if(istype(O, /obj/item/organ/tongue))
-				var/obj/item/organ/tongue/T = O
-				if(T.name == "fluffy tongue")
-					temp_message += " " + span_danger("Язык покрыт шерстью. Рекомендован ямерол или замена языка.")
-
-			if(advanced && (O.organ_flags & ORGAN_SYNTHETIC_EMP))
-				temp_message += " " + span_alert("ЭМИ-повреждение; состояние системы ухудшается.")
-			if(!damage_message)
-				if(O.organ_flags & ORGAN_FAILING)
-					damage_message += " " + span_alert("Отказ [O.organ_flags & ORGAN_SYNTHETIC ? "системы" : "органа"]; требуется восстановление или замена.")
-				else if(O.damage > O.high_threshold)
-					damage_message += " " + span_alert("Высокий риск отказа [O.organ_flags & ORGAN_SYNTHETIC ? "системы" : "органа"].")
-				else if(O.damage > O.low_threshold && advanced)
-					damage_message += " " + span_alert("Повреждения требуют [O.organ_flags & ORGAN_SYNTHETIC ? "ремонта" : "лечения"]; отказ не обнаружен.")
-				else if(O.damage && advanced)
-					damage_message += " " + span_info("Признаков отказа нет.")
-
-			if(temp_message || damage_message)
-				if(O.damage > 0 || (O.organ_flags & ORGAN_FAILING))
-					var/organ_icon = icon2base64html(O, sourceonly = TRUE)
-					var/critical = !!(O.organ_flags & ORGAN_FAILING) || O.damage >= O.maxHealth
-					var/damage_percent = round(O.damage / O.maxHealth * 100, 1)
-					var/organ_diagnosis = "[damage_message] [temp_message]"
-					if(critical && !(istype(O, /obj/item/organ/brain) && (O.organ_flags & ORGAN_FAILING)))
-						organ_diagnosis = O.organ_flags & (ORGAN_SYNTHETIC | ORGAN_NO_SPOIL) ? "Критический отказ органа. Требуется замена." : "Орган критически разложился и требует замены."
-					organ_data += list(list("name" = capitalize(O.ru_name || O.name), "icon" = organ_icon, "damage" = advanced ? damage_percent : null, "status" = trim(strip_html_tags(organ_diagnosis)), "warning" = !!(findtext(organ_diagnosis, "class='danger") || findtext(organ_diagnosis, "class='alert")), "critical" = critical))
-					var/organ_damage_text = critical ? "[damage_percent]%" : span_danger("[damage_percent]%")
-					var/organ_status_text = critical ? html_encode(trim(strip_html_tags(organ_diagnosis))) : organ_diagnosis
-					organ_report += "<tr[critical ? " style='font-weight:bold;color:[COLOR_SAMPLE_PURPLE]'" : ""]><td style='white-space:nowrap'><img src='data:image/png;base64,[organ_icon]' width='24' height='24' style='vertical-align:middle[critical ? ";filter:grayscale(1) brightness(0.5)" : ""]'> [html_encode(capitalize(O.ru_name || O.name))]</td>[advanced ? "<td style='white-space:nowrap'>[organ_damage_text]</td>" : ""]<td>[organ_status_text]</td></tr>"
-				else
-					// Функциональные нарушения без повреждения органа остаются в общей диагностике.
-					general_diagnosis += "\n[span_info("[capitalize(O.ru_name || O.name)]:")] [temp_message] [damage_message]"
-
-		// Отсутствующие органы с учётом физиологии вида.
-		var/breathes = TRUE
-		var/blooded = TRUE
-		if(C.dna && C.dna.species)
-			if(!HAS_TRAIT_FROM(C, TRAIT_AUXILIARY_LUNGS, SPECIES_TRAIT) && HAS_TRAIT_FROM(C, TRAIT_NOBREATH, SPECIES_TRAIT))
-				breathes = FALSE
-			if(NOBLOOD in C.dna.species.species_traits)
-				blooded = FALSE
-		var/has_liver = C.dna && !(NOLIVER in C.dna.species.species_traits)
-		var/has_stomach = C.dna && !(NOSTOMACH in C.dna.species.species_traits)
-		var/list/required_organs = list(
-			ORGAN_SLOT_EYES = /obj/item/organ/eyes,
-			ORGAN_SLOT_EARS = /obj/item/organ/ears,
-			ORGAN_SLOT_TONGUE = /obj/item/organ/tongue,
-			ORGAN_SLOT_BRAIN = /obj/item/organ/brain,
-		)
-		if(has_liver)
-			required_organs[ORGAN_SLOT_LIVER] = /obj/item/organ/liver
-		if(blooded)
-			required_organs[ORGAN_SLOT_HEART] = /obj/item/organ/heart
-		if(breathes)
-			required_organs[ORGAN_SLOT_LUNGS] = /obj/item/organ/lungs
-		if(has_stomach)
-			required_organs[ORGAN_SLOT_STOMACH] = /obj/item/organ/stomach
-		var/list/missing_organ_report = list()
-		for(var/slot in required_organs)
-			if(M.getorganslot(slot))
-				continue
-			var/obj/item/organ/organ_type = required_organs[slot]
-			var/organ_name = capitalize(initial(organ_type.ru_name))
-			var/organ_icon = icon2base64html(organ_type, sourceonly = TRUE)
-			missing_organs += list(list("name" = organ_name, "icon" = organ_icon))
-			missing_organ_report += "<b style='white-space:nowrap'><img src='data:image/png;base64,[organ_icon]' width='24' height='24' style='vertical-align:middle'> [html_encode(organ_name)]</b>"
-		if(ishuman(M) && isrobotic(M))
-			var/battery_present = !!H.synth_battery
-			var/charge_percent = battery_present ? clamp(round(H.synth_battery.percent(), 1), 0, 100) : 0
-			var/internal_supply = clamp(round(H.nutrition / NUTRITION_LEVEL_FULL * 100, 1), 0, 100)
-			var/battery_icon = icon2base64html(battery_present ? H.synth_battery : /obj/item/stock_parts/cell, sourceonly = TRUE)
-			var/battery_name = battery_present ? capitalize(H.synth_battery.name) : "Батарея"
-			var/battery_status = battery_present ? "Заряд ячейки: [charge_percent]%. Внутренний запас питания: [internal_supply]%." : "Батарея не установлена. Внутренний запас питания: [internal_supply]%."
-			organ_data += list(list(
-				"name" = battery_name,
-				"icon" = battery_icon,
-				"damage" = null,
-				"status" = battery_status,
-				"warning" = !battery_present || charge_percent <= 20,
-				"critical" = FALSE,
-			))
-			organ_report += "<tr><td style='white-space:nowrap'><img src='data:image/png;base64,[battery_icon]' width='24' height='24' style='vertical-align:middle'> [html_encode(battery_name)]</td>[advanced ? "<td></td>" : ""]<td>[battery_present ? span_info(battery_status) : span_bolddanger(battery_status)]</td></tr>"
-		if(length(organ_data) || length(missing_organs))
-			data["report"] += "<hr><b>Состояние органов</b>"
-			if(length(organ_data))
-				data["report"] += "<table><tr><th>Орган</th>[advanced ? "<th>Повреждения</th>" : ""]<th>Состояние</th></tr>[organ_report]</table>"
-			if(length(missing_organs))
-				data["report"] += "<br>[span_bolddanger("Отсутствует: [jointext(missing_organ_report, ", ")]")]"
-
-		if(advanced && M.has_status_effect(/datum/status_effect/heretic_dance_earworm))
-			general_diagnosis += "\n" + span_alert("Сердцебиение подстроилось под чужой ритм: пульс бьёт ровными тактами, как метроном. Сбить ритм может разряд дефибриллятора.")
-
-	// Вид организма и отклонения.
-	var/mob/living/carbon/human/H = M
-	if(ishuman(M))
-		var/datum/species/S = H.dna.species
-		var/mutant = FALSE
-		var/mutated_parts = FALSE
-		if (H.dna.check_mutation(HULK))
-			mutant = TRUE
-		else if (S.mutantlungs != initial(S.mutantlungs))
-			mutated_parts = TRUE // BLUEMOON EDIT - было mutant
-		else if (S.mutant_brain != initial(S.mutant_brain))
-			mutated_parts = TRUE // BLUEMOON EDIT - было mutant
-		else if (S.mutant_heart != initial(S.mutant_heart))
-			mutated_parts = TRUE // BLUEMOON EDIT - было mutant
-		else if (S.mutanteyes != initial(S.mutanteyes))
-			mutated_parts = TRUE // BLUEMOON EDIT - было mutant
-		else if (S.mutantears != initial(S.mutantears))
-			mutated_parts = TRUE // BLUEMOON EDIT - было mutant
-		else if (S.mutanthands != initial(S.mutanthands))
-			mutated_parts = TRUE // BLUEMOON EDIT - было mutant
-		else if (S.mutanttongue != initial(S.mutanttongue))
-			mutated_parts = TRUE // BLUEMOON EDIT - было mutant
-		else if (S.mutanttail != initial(S.mutanttail))
-			mutated_parts = TRUE // BLUEMOON EDIT - было mutant
-		else if (S.mutantliver != initial(S.mutantliver))
-			mutated_parts = TRUE // BLUEMOON EDIT - было mutant
-		else if (S.mutantstomach != initial(S.mutantstomach))
-			mutated_parts = TRUE // BLUEMOON EDIT - было mutant
-		else if (S.flying_species != initial(S.flying_species))
-			mutant = TRUE
-
-		data["species"] = H.dna.custom_species || S.name
-		data["similarSpecies"] = S.name
-		data["speciesColor"] = H.spec_trait_examine_color()
-		if(mutant)
-			msg += span_info("У субъекта имеются мутации.") + "\n"
-		// BLUEMOON ADD START - уточнение про неоригинальные органы, а не просто мутации
-		if(mutated_parts)
-			msg += span_info("У субъекта имеются [HAS_TRAIT(H, TRAIT_ROBOTIC_ORGANISM) ? "неоригинальные внутренние детали." : "неродные внутренние органы"].") + "\n"
-
-	if(advanced)
-		general_diagnosis += "\n[msg]"
-	if(SEND_SIGNAL(M, COMSIG_NANITE_SCAN, null, FALSE))
-		general_diagnosis += "\n" + span_info("<b>Обнаружены наниты</b>")
-	else if(HAS_TRAIT_FROM(M, TRAIT_NANITES_IMMUNITY, NANITES_IMMUNITY_FROM_REAGENT))
-		general_diagnosis += "\n" + span_info("<b>Обнаружено действие Nanite Protector.</b>")
-	data["diagnosis"] = medical_scan_lines(general_diagnosis)
-	var/diagnosis_report = jointext(splittext(trim(general_diagnosis), "\n") - "", " · ")
-	msg = ""
-
-	// Сохраняем фильтр медицинского сканера; внутри каждой группы сортируем особенности по названию.
-	var/list/negative_quirks = list()
-	var/list/positive_quirks = list()
-	var/list/neutral_quirks = list()
-	for(var/datum/quirk/quirk as anything in M.roundstart_quirks)
-		if(quirk.flavor_quirk)
-			continue
-		if(quirk.value < 0)
-			negative_quirks += quirk
-		else if(quirk.value > 0)
-			positive_quirks += quirk
-		else
-			neutral_quirks += quirk
-	var/list/quirks = list()
-	data["quirks"] = quirks
+	for(var/list/feature as anything in data["innateFeatures"])
+		innate_feature_names += html_encode(feature["name"])
 	var/list/quirk_report = list()
-	for(var/list/quirk_group as anything in list(negative_quirks, positive_quirks, neutral_quirks))
-		for(var/datum/quirk/quirk as anything in sort_list(quirk_group, GLOBAL_PROC_REF(cmp_quirk_asc)))
-			quirks += list(list("name" = quirk.name, "value" = quirk.value))
-			var/quirk_name = html_encode(quirk.name)
-			quirk_report += quirk.value < 0 ? span_danger(quirk_name) : quirk.value > 0 ? span_nicegreen(quirk_name) : span_info(quirk_name)
-
-	if(M.tod && (M.stat == DEAD || ((HAS_TRAIT(M, TRAIT_FAKEDEATH)) && !advanced)))
-		// Точное время добавляется только на бумагу, прошедшее время доступно во всех форматах.
-		data["deathReport"] = "[span_info("Время смерти:")] [M.tod]"
-		if(iszombie(M))
-			var/zdelta = round(rand(-world.time, world.time) - M.timeofdeath)
-			msg += span_danger("Обнаружена аномалия, неточные данные. Субъект умер [DisplayTimeText(zdelta)] назад, дефибрилляция ещё возможна!") + "\n"
-		else
-			var/tdelta = round(world.time - M.timeofdeath)
-			msg += span_danger("Субъект умер [DisplayTimeText(tdelta)] назад.")
-			if(tdelta < (DEFIB_TIME_LIMIT * 10))
-				if(heart_ded)
-					msg += " " + span_danger("Требуется вмешательство в сердце для дефибрилляции.")
-				else
-					msg += " " + span_danger("Дефибрилляция ещё возможна!")
-				if(advanced)
-					if(H.get_ghost() || H.key || H.client)
-						msg += span_danger(" Вмешательство рекомендовано.") + "\n"
-					else
-						msg += "\n"
-
-	var/death_notice = msg
-	data["deathNotice"] = medical_scan_lines(death_notice)
-	msg = ""
-	if(M.sterilize_power)
-		msg += span_nicegreen("Ткани пациента продезинфицированы, что повышет шанс успеха операции на [round(M.sterilize_power, 0.001)] %. ") + span_info("Эффект продлится еще [DisplayTimeText(M._sterilize_expire - world.time)]\n")
-
-	for(var/datum/surgery/procedure in M.surgeries)
-		var/datum/surgery_step/surgery_step = procedure.get_surgery_step()
-		msg += span_danger("Начата операция на [procedure.operated_bodypart?.ru_name_v], шанс на успех в текущих условиях: [round(clamp(surgery_step.get_chance(M, user, user.get_inactive_held_item(), procedure, TRUE),0,100), 0.001)] %\n")
-
-	medical_scan_section(data, "Операции", msg)
-	msg = ""
-	var/palm_scan = blood_oath_palm_scan(M)
-	if(palm_scan)
-		msg += span_info("[palm_scan]") + "\n"
-
-	medical_scan_section(data, "Особые признаки", msg)
-	msg = ""
-	for(var/thing in M.diseases)
-		var/datum/disease/D = thing
-		if(!(D.visibility_flags & HIDDEN_SCANNER))
-			msg += span_alert("<b>Внимание: обнаружена инфекция - [D.form]</b>\nНаименование: [D.name].\nТип: [D.spread_text].\nСтадия: [D.stage]/[D.max_stages].\nВозможное лечение: [D.cure_text]") + "\n"
-
-	medical_scan_section(data, "Инфекции", msg)
-	msg = ""
-	// Объём крови с учётом размера тела и поступающего переливания.
-	var/blood_report = ""
-	var/list/implants = list()
-	data["implants"] = implants
-	if(M.has_dna())
-		var/mob/living/carbon/C = M
-		var/blood_typepath = C.get_blood_id()
-		if(blood_typepath)
-			var/blood_percent = round((C.scan_blood_volume() / (BLOOD_VOLUME_NORMAL * C.blood_ratio))*100, 0.1)
-			var/integrated_blood_percent = round((C.integrating_blood / (BLOOD_VOLUME_NORMAL * C.blood_ratio))*100, 0.1)
-			var/blood_volume = round(C.scan_blood_volume(), 0.001)
-			var/integrating_blood = round(C.integrating_blood, 0.001)
-			data["blood"] = list("percent" = blood_percent, "volume" = blood_volume, "incoming" = integrating_blood, "low" = (C.scan_blood_volume() + C.integrating_blood) <= (BLOOD_VOLUME_SAFE * C.blood_ratio), "critical" = (C.scan_blood_volume() + C.integrating_blood) <= (BLOOD_VOLUME_OKAY * C.blood_ratio))
-			var/blood_type = C.dna.blood_type
-			if(!(blood_typepath in GLOB.blood_reagent_types))
-				var/datum/reagent/R = GLOB.chemical_reagents_list[blood_typepath]
-				if(R)
-					blood_type = R.name
-
-			var/list/blood_data = data["blood"]
-			blood_data["type"] = blood_type
-			if((C.scan_blood_volume() + C.integrating_blood) <= (BLOOD_VOLUME_SAFE * C.blood_ratio) && (C.scan_blood_volume() + C.integrating_blood) > (BLOOD_VOLUME_OKAY*C.blood_ratio))
-				blood_report += span_danger("НИЗКИЙ УРОВЕНЬ [HAS_TRAIT(C, TRAIT_ROBOTIC_ORGANISM) ? "гидравлической жидкости" : "крови"] [blood_percent] %, [blood_volume] cl[C.integrating_blood? ", и ещё поступает [integrated_blood_percent] %, [integrating_blood] cl " : ""].") + " " + span_info("группа: [blood_type]") + "\n"
-			else if((C.scan_blood_volume() + C.integrating_blood) <= (BLOOD_VOLUME_OKAY * C.blood_ratio))
-				blood_report += span_danger("КРИТИЧЕСКИЙ УРОВЕНЬ [HAS_TRAIT(C, TRAIT_ROBOTIC_ORGANISM) ? "гидравлической жидкости" : "крови"] [blood_percent] %, [blood_volume] cl[C.integrating_blood? ", и ещё поступает [integrated_blood_percent] %, [integrating_blood] cl " : ""].") + " " + span_info("группа: [blood_type]") + "\n"
-			else
-				blood_report += span_info("[HAS_TRAIT(C, TRAIT_ROBOTIC_ORGANISM) ? "Показатель уровня гидравлической жидкости" : "Показатель уровня крови"] [blood_percent] %, [blood_volume] cl[C.integrating_blood? ", и ещё поступает [integrated_blood_percent] %, [integrating_blood] cl " : ""]. группа: [blood_type]") + "\n"
-
-		for(var/obj/item/organ/cyberimp/CI in C.internal_organs)
-			if(CI.status == ORGAN_ROBOTIC && !CI.syndicate_implant)
-				implants += capitalize(CI.ru_name || CI.name)
-
-	if(include_chemistry)
-		var/list/chemical_data = chemical_scan_results(M)
-		data["reagents"] = chemical_data["reagents"]
-		data["addictions"] = chemical_data["addictions"]
-		var/list/sections = data["sections"]
-		sections += chemical_data["sections"]
-		data["report"] += chemical_data["report"]
+	for(var/list/quirk as anything in data["quirks"])
+		var/quirk_name = html_encode(quirk["name"])
+		quirk_report += quirk["value"] < 0 ? span_danger(quirk_name) : quirk["value"] > 0 ? span_nicegreen(quirk_name) : span_info(quirk_name)
+	var/list/implants = data["implants"]
+	sortTim(implants, GLOBAL_PROC_REF(cmp_text_asc))
+	var/diagnosis_report = jointext(diagnoses, " · ")
 	var/header = span_info("<b>Результаты анализа</b><br>")
 	if(data["unknown"])
 		header += span_info("Общее состояние: Неизвестно<br>")
 	if(data["species"])
-		header += span_info("Раса: [H.spec_trait_examine_font()][html_encode(data["species"])]</font> | ")
+		header += span_info("Раса: <font color='[data["speciesColor"]]'>[html_encode(data["species"])]</font> | ")
 		if(data["similarSpecies"] && data["similarSpecies"] != data["species"])
-			header += span_info("Схожая раса: [H.spec_trait_examine_font()][html_encode(data["similarSpecies"])]</font> | ")
+			header += span_info("Схожая раса: <font color='[data["speciesColor"]]'>[html_encode(data["similarSpecies"])]</font> | ")
 	header += span_info("Температура тела: [data["temperatureC"]] °C ([data["temperatureF"]] °F)<br>")
 	if(death_notice)
 		header += "[replacetext(death_notice, "\n", "<br>")]<br>"
-	header += replacetext(blood_report, "\n", "<br>")
+	header += render_blood()
 	if(diagnosis_report)
 		header += "[diagnosis_report]<br>"
 	if(length(implants))
@@ -942,9 +473,82 @@ GENETICS SCANNER
 	if(length(quirk_report))
 		header += "[span_info("Особенности:")] [jointext(quirk_report, ", ")]<br>"
 	header += "[span_info("Врожденное:")] [length(innate_feature_names) ? jointext(innate_feature_names, ", ") : "Нет"]<br>"
-	var/report = "[header][data["report"]]<hr>[span_info("Снимок от [scan_time]")]"
-	data["report"] = report
-	return data
+	return header
+
+/datum/medical_scan/proc/render_blood()
+	var/list/blood = data["blood"]
+	if(!blood)
+		return ""
+	var/label = data["robotic"] ? "гидравлической жидкости" : "крови"
+	var/values = "[blood["percent"]] %, [blood["volume"]] cl"
+	if(blood["incoming"])
+		values += ", и ещё поступает [blood["incomingPercent"]] %, [blood["incoming"]] cl"
+	var/group = span_info("Группа: [html_encode(blood["type"])].")
+	if(blood["low"])
+		return "[span_danger("[blood["critical"] ? "КРИТИЧЕСКИЙ" : "НИЗКИЙ"] УРОВЕНЬ [label] [values].")] [group]<br>"
+	return "[span_info("Показатель уровня [label] [values].")] [group]<br>"
+
+/datum/medical_scan/proc/render_limbs()
+	var/list/levels = data["damageLevels"]
+	var/list/limbs = list()
+	var/limb_report = "<table><tr><th></th><th>[span_danger("Травмы")]</th><th>[span_orange("Ожоги")]</th><th>[span_nicegreen(data["robotic"] ? "Коррозия" : "Токсины")]</th><th>[span_info("Удушение")]</th></tr>"
+	limb_report += "<tr><td><b>Всего</b></td><td>[span_danger("[levels["brute"]]")]</td><td>[span_orange("[levels["burn"]]")]</td><td>[span_nicegreen("[levels["tox"]]")]</td><td>[span_info("[levels["oxy"]]")]</td></tr>"
+	var/limb_details = ""
+	for(var/id in limb_names)
+		var/list/entry = limb_rows[id]
+		if(!entry)
+			continue
+		limbs += list(entry)
+		var/list/wounds = entry["wounds"]
+		var/list/embeds = entry["embeds"]
+		if(entry["missing"])
+			var/missing_icon = entry["missingIcon"] ? "<i class='fas fa-[entry["missingIcon"]]'></i> " : ""
+			limb_details += "<tr><td colspan='5'>[span_bolddanger("[missing_icon][html_encode(entry["name"])] [entry["missingText"]]")]</td></tr>"
+		else
+			limb_details += "<tr><td>[html_encode(entry["name"])]</td><td>[span_danger("[entry["brute"]]")]</td><td>[span_orange("[entry["burn"]]")]</td></tr>"
+		for(var/embedded_name in embeds)
+			limb_details += "<tr><td colspan='5'>[span_alert(span_tooltip("Извлеките хирургическим зажимом.", "↳ Инородное тело: [html_encode(embedded_name)]", "", "", "font-size:85%; margin-left:1em"))]</td></tr>"
+		for(var/list/wound in wounds)
+			limb_details += "<tr><td colspan='5'>[span_alert(span_tooltip(html_encode(wound["details"]), "<i class='fas fa-[wound["icon"]]'></i> ↳ [html_encode(wound["name"])]", "", "", "font-size:85%; margin-left:1em"))]</td></tr>"
+	data["damageLocalization"] = limbs
+	data["report"] += "<hr><b>Состояние тела</b><br>[limb_report][limb_details]</table>"
+
+/proc/cmp_scan_organ(list/first, list/second)
+	return sorttext(second["name"], first["name"]) || sorttext(second["status"], first["status"]) || (first["damage"] - second["damage"])
+
+/datum/medical_scan/proc/render_organs()
+	var/list/organ_data = list()
+	data["organs"] = organ_data
+	var/list/missing_organs = data["missingOrgans"]
+	if(!length(organ_rows) && !length(missing_organs))
+		return
+	data["report"] += "<hr><b>Состояние органов</b>"
+	for(var/source in organ_rows)
+		organ_data += list(organ_rows[source])
+	sortTim(organ_data, GLOBAL_PROC_REF(cmp_scan_organ))
+	var/organ_report = ""
+	for(var/list/entry as anything in organ_data)
+		var/critical = entry["critical"]
+		var/damage_text = isnull(entry["damage"]) ? "" : "[entry["damage"]][entry["damageUnit"]]"
+		if(!critical && length(damage_text))
+			damage_text = span_danger(damage_text)
+		var/status_text = entry["status"]
+		entry["status"] = trim(strip_html_tags(status_text))
+		if(critical)
+			status_text = html_encode(entry["status"])
+		if(length(entry["location"]))
+			status_text = "[html_encode(entry["location"])]: [status_text]"
+		organ_report += "<tr[critical ? " style='font-weight:bold;color:[COLOR_SAMPLE_PURPLE]'" : ""]><td style='white-space:nowrap'><img src='data:image/png;base64,[entry["icon"]]' width='24' height='24' style='vertical-align:middle[critical ? ";filter:grayscale(1) brightness(0.5)" : ""]'> [html_encode(entry["name"])]</td>[advanced ? "<td style='white-space:nowrap'>[damage_text]</td>" : ""]<td>[status_text]</td></tr>"
+	if(length(organ_data))
+		data["report"] += "<table><tr><th>Орган</th>[advanced ? "<th>Повреждения</th>" : ""]<th>Состояние</th></tr>[organ_report]</table>"
+	if(length(missing_organs))
+		var/list/missing_organ_report = list()
+		for(var/list/entry as anything in missing_organs)
+			missing_organ_report += "<b style='white-space:nowrap'><img src='data:image/png;base64,[entry["icon"]]' width='24' height='24' style='vertical-align:middle'> [html_encode(entry["name"])]</b>"
+		data["report"] += "<br>[span_bolddanger("Отсутствует: [jointext(missing_organ_report, ", ")]")]"
+
+/proc/medical_scan_warning(line)
+	return !!(findtext(line, "class='alert") || findtext(line, "class='danger") || findtext(line, "class='red") || findtext(line, "class='bolddanger"))
 
 // В чат и на бумагу идёт форматированный текст, в TGUI — обычный текст и уровень предупреждения.
 /proc/medical_scan_section(list/data, title, text)
@@ -953,7 +557,7 @@ GENETICS SCANNER
 		return
 	var/list/sections = data["sections"]
 	sections += list(list("title" = title, "lines" = lines))
-	data["report"] += "<hr><b>[title]</b><br>[replacetext(text, "\n", "<br>")]"
+	data["report"] += "<hr><b>[html_encode(title)]</b><br>[replacetext(text, "\n", "<br>")]"
 
 // Сохраняем кириллицу без перекодирования; HTML-сущности декодирует интерфейс.
 /proc/medical_scan_lines(text)
@@ -964,66 +568,21 @@ GENETICS SCANNER
 		var/plain = trim(strip_html_tags(line))
 		if(!length(plain))
 			continue
-		lines += list(list("text" = plain, "warning" = !!(findtext(line, "class='alert") || findtext(line, "class='danger") || findtext(line, "class='red") || findtext(line, "class='bolddanger"))))
+		lines += list(list("text" = plain, "warning" = medical_scan_warning(line)))
 	return lines
 
 
 /proc/chemscan(mob/user, mob/living/M, datum/live_source = null)
-	if(!istype(M) || !M.reagents)
+	if(!istype(M))
 		return
-	var/list/data = chemical_scan_results(M)
+	var/list/data = chemical_scan_results(M, user)
+	if(!length(data))
+		return
 	show_medical_scan(user, data, M, live_source, "Chemical")
 	return data["report"]
 
-/proc/chemical_scan_results(mob/living/target)
-	var/scan_time = STATION_TIME_TIMESTAMP("hh:mm:ss", world.time)
-	var/list/data = list(
-		"patientRealName" = target.real_name || "Неизвестный",
-		"scanTime" = scan_time,
-		"chemicalOnly" = TRUE,
-		"sections" = list(),
-		"reagents" = list(),
-		"addictions" = list(),
-		"report" = "",
-	)
-	var/list/reagents = data["reagents"]
-	var/list/addictions = data["addictions"]
-	var/msg = ""
-	for(var/datum/reagent/reagent as anything in target.reagents?.reagent_list)
-		if(reagent.chemical_flags & REAGENT_INVISIBLE)
-			continue
-		var/invalid = is_reagent_processing_invalid(reagent, target)
-		reagents += list(list("name" = reagent.name, "volume" = round(reagent.volume, 0.001), "overdosed" = reagent.overdosed, "inactive" = invalid))
-		var/reagent_text = "[round(reagent.volume, 0.001)] u [html_encode(reagent.name)]"
-		msg += "[span_notice(reagent_text)][reagent.overdosed ? " — [span_bolddanger("ПЕРЕДОЗИРОВКА")]" : ""]<br>"
-	if(!length(reagents))
-		msg = span_notice("В организме не обнаружены реагенты.")
-	msg += "<br>"
-	var/addiction_text = ""
-	for(var/datum/reagent/reagent as anything in target.reagents?.addiction_list)
-		addictions += reagent.name
-		addiction_text += "[length(addiction_text) ? ", " : ""][html_encode(reagent.name)]"
-	if(length(addictions))
-		msg += span_danger("Зависимости: [addiction_text].")
-	else
-		msg += span_notice("Химические зависимости не обнаружены.")
-	medical_scan_section(data, "Реагенты в организме", msg)
-	msg = ""
-	var/datum/reagent/impure/fermiTox/isomers = target.reagents?.has_reagent(/datum/reagent/impure/fermiTox)
-	if(istype(isomers))
-		switch(isomers.volume)
-			if(5 to 10)
-				msg = span_notice("Обнаружено незначительное количество токсичных изомеров.")
-			if(10 to 25)
-				msg = span_danger("Обнаружены токсичные изомеры.")
-			if(25 to 50)
-				msg = span_danger("Обнаружено повышенное количество токсичных изомеров.")
-			if(50 to 95)
-				msg = span_danger("Обнаружено очень много токсичных изомеров.")
-			if(95 to INFINITY)
-				msg = span_danger("Обнаружено крайне опасное количество токсичных изомеров.")
-	medical_scan_section(data, "Дополнительная диагностика", msg)
-	return data
+/proc/chemical_scan_results(mob/living/target, mob/user)
+	return request_medical_scan(user, target, MEDICAL_SCAN_CHEMISTRY)
 
 /obj/item/healthanalyzer/advanced
 	name = "advanced health analyzer"
@@ -1070,7 +629,9 @@ GENETICS SCANNER
 	if(!istype(patient) || (isliving(user) && user.incapacitated()))
 		return
 	var/list/data = wound_scan_results(user, patient)
-	if(!length(patient.get_wounded_bodyparts()) && istype(scanner, /obj/item/healthanalyzer/wound))
+	if(!length(data))
+		return
+	if(!data["hasWounds"] && istype(scanner, /obj/item/healthanalyzer/wound))
 		playsound(scanner, 'sound/machines/ping.ogg', 50, FALSE)
 	if(istype(scanner))
 		scanner.store_scan(user, data)
@@ -1081,23 +642,7 @@ GENETICS SCANNER
 /proc/wound_scan_results(mob/user, mob/living/carbon/patient)
 	if(!istype(patient))
 		return
-	var/scan_time = STATION_TIME_TIMESTAMP("hh:mm:ss", world.time)
-	var/list/data = list(
-		"patientRealName" = patient.real_name || "Неизвестный",
-		"scanTime" = scan_time,
-		"woundOnly" = TRUE,
-		"sections" = list(),
-		"report" = span_info("<b>Анализ ран</b>"),
-	)
-	for(var/obj/item/bodypart/limb as anything in patient.get_wounded_bodyparts())
-		var/msg = ""
-		for(var/datum/wound/wound as anything in limb.wounds)
-			msg += "[span_alert(wound.get_scanner_description(user))]<br><br>"
-		medical_scan_section(data, "Раны: [limb.ru_name]", msg)
-	if(!length(data["sections"]))
-		medical_scan_section(data, "Результат", span_notice("Физические травмы не обнаружены."))
-	data["report"] += "<hr>[span_info("Снимок от [scan_time]")]"
-	return data
+	return request_medical_scan(user, patient, MEDICAL_SCAN_WOUNDS)
 
 /obj/item/healthanalyzer/wound
 	name = "first aid analyzer"

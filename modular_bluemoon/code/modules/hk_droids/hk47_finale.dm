@@ -170,10 +170,15 @@
 	message_admins("[ADMIN_LOOKUPFLW(droid)] перепрошит: роль HK-47 снята, хозяин [key_name_admin(new_master)].")
 
 /datum/species/ipc/hk/proc/queue_voice_line(mob/living/carbon/human/speaker, voice, delay)
-	addtimer(CALLBACK(src, PROC_REF(play_voice_line), speaker, voice), delay)
+	if(!is_active_on(speaker))
+		return
+	deltimer(reprogram_voice_timer)
+	reprogram_voice_timer = addtimer(CALLBACK(src, PROC_REF(play_voice_line), WEAKREF(speaker), voice), delay, TIMER_STOPPABLE)
 
-/datum/species/ipc/hk/proc/play_voice_line(mob/living/carbon/human/speaker, voice)
-	if(QDELETED(speaker) || speaker.dna?.species != src)
+/datum/species/ipc/hk/proc/play_voice_line(datum/weakref/speaker_ref, voice)
+	reprogram_voice_timer = null
+	var/mob/living/carbon/human/speaker = speaker_ref.resolve()
+	if(!is_active_on(speaker))
 		return
 	hk_voice_line(speaker, voice)
 

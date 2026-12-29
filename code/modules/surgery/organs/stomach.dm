@@ -6,6 +6,8 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	zone = BODY_ZONE_CHEST
 	slot = ORGAN_SLOT_STOMACH
+	allows_surgical_dressing = TRUE
+	nanite_overflow_stage = NANITE_OVERFLOW_CENTRAL
 	attack_verb = list("gored", "squished", "slapped", "digested")
 	desc = "Onaka ga suite imasu."
 	var/disgust_metabolism = 1
@@ -19,15 +21,16 @@
 	high_threshold_cleared = "<span class='info'>The pain in your stomach dies down for now, but food still seems unappealing.</span>"
 	low_threshold_cleared = "<span class='info'>The last bouts of pain in your stomach have died out.</span>"
 
-/obj/item/organ/stomach/on_life()
+/obj/item/organ/stomach/on_life(seconds, times_fired, processed = NONE)
 	. = ..()
 	if(!owner)
 		return
 	if(ishuman(owner))
 		var/mob/living/carbon/human/H = owner
-		if(.)
-			H.dna.species.handle_digestion(H)
-			H.dna.species.handle_thirst(H)
+		if(. && !(processed & ORGAN_TICK_DIGESTED))
+			SEND_SIGNAL(H, COMSIG_CARBON_STOMACH_DIGESTION, src)
+			if(QDELETED(src) || QDELETED(H) || owner != H)
+				return
 		handle_disgust(H)
 
 	if(!damage)
@@ -81,7 +84,7 @@
 	if(H && istype(H))
 		H.clear_alert("disgust")
 		SEND_SIGNAL(H, COMSIG_CLEAR_MOOD_EVENT, "disgust")
-	..()
+	return ..()
 
 /obj/item/organ/stomach/slime
 	name = "golgi apparatus"
@@ -138,138 +141,198 @@
 	if(prob(severity/emp_vulnerability))	//Chance of permanent effects
 		organ_flags |= ORGAN_SYNTHETIC_EMP //Starts organ faliure - gonna need replacing soon.
 
-#define SYNTH_LOW_BATTERY_PERCENT 20
-#define SYNTH_SHUTDOWN_RANGE 3
-
 /obj/item/organ/stomach/ipc
 	name = "ipc cell"
 	icon_state = "stomach-ipc"
 	organ_flags = ORGAN_SYNTHETIC // BLUEMOON ADD - органы синтетиков не должны гнить и должны быть подвержены ЭМИ
-	var/battery_depleted = FALSE
-	var/low_battery_warned = FALSE
+	installed_signals = list(COMSIG_CARBON_POWER_SOURCES = PROC_REF(offer_reserve))
 
 /obj/item/organ/stomach/ipc/Insert(mob/living/carbon/M, special = 0, drop_if_replaced = TRUE)
 	. = ..()
-	if(owner)
-		RegisterSignal(owner, COMSIG_PROCESS_BORGCHARGER_OCCUPANT, PROC_REF(charge))
-		update_battery_state()
+	if(. && !QDELETED(src) && owner == M && !QDELETED(M))
+		refresh_power_sources(M)
 
-/obj/item/organ/stomach/ipc/Remove(mob/living/carbon/M, special = 0)
-	UnregisterSignal(owner, COMSIG_PROCESS_BORGCHARGER_OCCUPANT)
-	low_battery_warned = FALSE
-	if(battery_depleted && owner && owner.stat != DEAD)
-		battery_depleted = FALSE
-		set_owner_unconscious(FALSE, FALSE)
-	. = ..()
-
-/obj/item/organ/stomach/ipc/proc/update_battery_state()
-	if(!owner || owner.stat == DEAD)
-		return
-	var/mob/living/carbon/human/human = astype(owner, /mob/living/carbon/human)
-	if(owner.nutrition > 0)
-		if(battery_depleted)
-			if(human && !human.synth_battery)
-				return
-			battery_depleted = FALSE
-			set_owner_unconscious(FALSE)
-		if(!human?.synth_battery)
-			return
-		var/charge_percent = human.synth_battery.percent()
-		if(charge_percent > SYNTH_LOW_BATTERY_PERCENT)
-			low_battery_warned = FALSE
-		else if(!low_battery_warned && owner.client)
-			low_battery_warned = TRUE
-			to_chat(owner, span_warning("Низкий заряд батареи ([CEILING(charge_percent, 1)]%). Подключитесь к зарядной станции."))
-			SEND_SOUND(owner, sound('sound/machines/synth_battery_low.ogg', volume = 40))
-		return
-	if(!battery_depleted)
-		battery_depleted = TRUE
-		var/battery_missing = human && !human.synth_battery
-		low_battery_warned = !battery_missing
-		owner.visible_message(
-			span_warning(battery_missing ? "[owner] отключается без питания." : "[owner] отключается из-за разрядки батареи."),
-			span_danger(battery_missing ? "Батарея извлечена! Системы отключаются." : "Батарея разряжена! Системы отключаются."),
-			vision_distance = SYNTH_SHUTDOWN_RANGE,
-		)
-		playsound(owner, 'sound/machines/synth_battery_empty.ogg', 25, FALSE, extrarange = SYNTH_SHUTDOWN_RANGE - SOUND_RANGE, ignore_walls = FALSE, local_only = TRUE)
-	set_owner_unconscious(TRUE)
-
-#undef SYNTH_LOW_BATTERY_PERCENT
-#undef SYNTH_SHUTDOWN_RANGE
-
-/obj/item/organ/stomach/ipc/proc/set_owner_unconscious(depleted, notify = TRUE)
-	if(depleted)
-		owner.SetUnconscious(5 SECONDS, TRUE, TRUE)
-	else
-		owner.SetUnconscious(0, TRUE, TRUE)
-		if(notify)
-			to_chat(owner, span_notice("Батарея заряжена. Вы приходите в себя."))
-
-/obj/item/organ/stomach/ipc/proc/charge(datum/source, amount, repairs)
+/obj/item/organ/stomach/ipc/proc/offer_reserve(mob/living/carbon/body, datum/power_sources/choices)
 	SIGNAL_HANDLER
-	if(owner)
-		owner.adjust_nutrition(amount / 10, NUTRITION_LEVEL_WELL_FED)
-		update_battery_state()
+	if(owner == body && !QDELETED(src))
+		choices.offer_reserve(src, slot, POWER_RESERVE_PRIMARY)
 
-/obj/item/organ/stomach/ipc/biogenerator
-	name = "biogenerator"
-	desc = "Биогенератор, перерабатывающий пищу в энергию для синтетика."
-	icon_state = "stomach-ipc"
-	organ_flags = ORGAN_SYNTHETIC
-	/// Множитель энергии, извлекаемой из пищи: биогенератор эффективнее обычного метаболизма.
-	var/charge_multiplier = 1.25
-
-/obj/item/organ/stomach/ipc/on_life(seconds, times_fired)
+/obj/item/organ/stomach/ipc/Remove(special = FALSE)
 	. = ..()
-	var/mob/living/carbon/human/H = owner
-	if(ishuman(H) && H.synth_battery?.self_recharge)
-		H.sync_synth_nutrition()
-	update_battery_state()
-	if(!.)
-		return
-	if(HAS_TRAIT(owner, TRAIT_ROBOTIC_ORGANISM) && owner.nutrition >= NUTRITION_LEVEL_FED)
-		owner.satiety += 5	//We don't need to cap the value as it's already automatically capped during nutrition level handling. Also effectively only +4 as you lose 1 per life tick. 300 seconds of sufficient charge to reach full satiety.
+	var/mob/living/carbon/body = .
+	if(!QDELETED(body))
+		refresh_power_sources(body)
+
+/obj/item/organ/stomach/ipc/on_life(seconds, times_fired, processed = NONE)
+	. = ..()
+	if(owner)
+		SEND_SIGNAL(owner, COMSIG_CARBON_RESERVE_LIFE, src, .)
 
 /obj/item/organ/stomach/ipc/emp_act(severity)
 	. = ..()
 	if(!owner || . & EMP_PROTECT_SELF)
 		return
-	switch(severity)
-		if(1 to 50)
-			owner.adjust_nutrition(-50)
-			to_chat(owner, span_warning("Тревога: обнаружена малая утечка энергии!"))
-		if(50 to INFINITY)
-			owner.adjust_nutrition(-100)
-			to_chat(owner, span_warning("Тревога: обнаружена серьёзная утечка энергии!"))
+	SEND_SIGNAL(owner, COMSIG_CARBON_RESERVE_EMP, src, severity)
+
+// Отдельный преобразователь не занимает место желудка и не запускает второй цикл пищеварения.
+/obj/item/organ/biogenerator
+	name = "biogenerator"
+	desc = "Биогенератор, перерабатывающий пищу в энергию для синтетика. Устанавливается в отдельный разъём в груди."
+	icon_state = "stomach-ipc"
+	ru_name = "биогенератор"
+	ru_name_capital = "Биогенератор"
+	w_class = WEIGHT_CLASS_NORMAL
+	slot = ORGAN_SLOT_BIOGENERATOR
+	organ_flags = ORGAN_SYNTHETIC
+	healing_factor = STANDARD_ORGAN_HEALING
+	decay_factor = STANDARD_ORGAN_DECAY
+	nanite_overflow_stage = NANITE_OVERFLOW_CENTRAL
+	installed_signals = list(
+		COMSIG_CARBON_CONVERT_CHARGE = PROC_REF(convert_charge),
+		COMSIG_CARBON_POWER_SOURCES = PROC_REF(offer_reserve),
+		COMSIG_CARBON_PROCESS_FOOD = PROC_REF(process_food),
+		COMSIG_SPECIES_GAIN = PROC_REF(update_food_access),
+	)
+	var/charge_multiplier = 1.25
+	var/unlocked_food = FALSE
+
+/obj/item/organ/biogenerator/Insert(mob/living/carbon/body, special = FALSE, drop_if_replaced = TRUE)
+	. = ..()
+	if(!. || QDELETED(src) || QDELETED(body) || owner != body)
+		return
+	if(organ_origin == ORGAN_ORIGIN_QUIRK)
+		RegisterSignal(body, COMSIG_CARBON_INITIAL_QUIRKS, PROC_REF(replace_spawn_cord))
+	update_food_access(body)
+
+/obj/item/organ/biogenerator/Initialize(mapload)
+	. = ..()
+	RegisterSignal(src, COMSIG_ORGAN_REMOVED, PROC_REF(on_detach))
+
+/obj/item/organ/biogenerator/proc/on_detach()
+	SIGNAL_HANDLER
+	var/mob/living/carbon/body = owner
+	var/restore_food_limit = unlocked_food
+	unlocked_food = FALSE
+	if(QDELETED(body))
+		return
+	UnregisterSignal(body, COMSIG_CARBON_INITIAL_QUIRKS)
+	refresh_power_sources(body)
+	var/datum/species/species = body.dna?.species
+	if(restore_food_limit && species?.is_active_on(body) && (TRAIT_NO_PROCESS_FOOD in species.inherent_traits) && !body.getorganslot(slot))
+		ADD_TRAIT(body, TRAIT_NO_PROCESS_FOOD, SPECIES_TRAIT)
+
+/obj/item/organ/biogenerator/proc/offer_reserve(mob/living/carbon/body, datum/power_sources/choices)
+	SIGNAL_HANDLER
+	if(owner == body && !QDELETED(src) && (SEND_SIGNAL(body, COMSIG_LIVING_POWER_CAPABILITIES) & POWER_CAP_SOCKET))
+		choices.offer_reserve(src, slot, POWER_RESERVE_AUXILIARY)
+
+/obj/item/organ/biogenerator/proc/update_food_access(mob/living/carbon/body, datum/species/new_species)
+	SIGNAL_HANDLER
+	if(QDELETED(src) || owner != body || QDELETED(body) || (new_species && new_species != body.dna?.species))
+		return
+	var/capabilities = SEND_SIGNAL(body, COMSIG_LIVING_POWER_CAPABILITIES)
+	refresh_power_sources(body)
+	if(!(capabilities & POWER_CAP_SOCKET) || !(TRAIT_NO_PROCESS_FOOD in body.dna?.species?.inherent_traits))
+		unlocked_food = FALSE
+		return
+	if(HAS_TRAIT_FROM(body, TRAIT_NO_PROCESS_FOOD, SPECIES_TRAIT))
+		unlocked_food = TRUE
+		REMOVE_TRAIT(body, TRAIT_NO_PROCESS_FOOD, SPECIES_TRAIT)
+
+/obj/item/organ/biogenerator/proc/replace_spawn_cord(mob/living/carbon/body, list/added_quirks)
+	SIGNAL_HANDLER
+	if(QDELETED(src) || QDELETED(body) || owner != body || organ_origin != ORGAN_ORIGIN_QUIRK)
+		return
+	var/selected = FALSE
+	for(var/datum/quirk/source as anything in added_quirks)
+		if(!QDELETED(source) && source.quirk_holder == body && source.organ_layout?[slot] == type)
+			selected = TRUE
+			break
+	if(!selected)
+		return
+	UnregisterSignal(body, COMSIG_CARBON_INITIAL_QUIRKS)
+	var/obj/item/organ/cyberimp/arm/power_cord/cord = body.getorganslot(ORGAN_SLOT_LEFT_ARM_AUG)
+	if(istype(cord) && cord.organ_origin == ORGAN_ORIGIN_SPECIES && cord.owner == body)
+		cord.Remove(TRUE)
+		if(!QDELETED(cord) && !cord.owner)
+			qdel(cord)
+
+/obj/item/organ/biogenerator/proc/process_food(mob/living/carbon/body, datum/reagent/food)
+	SIGNAL_HANDLER
+	if(!QDELETED(src) && owner == body && !HAS_TRAIT(body, TRAIT_NO_PROCESS_FOOD) && (SEND_SIGNAL(body, COMSIG_LIVING_POWER_CAPABILITIES) & POWER_CAP_SOCKET))
+		return COMPONENT_FOOD_SUPPORTED
+
+/obj/item/organ/biogenerator/proc/convert_charge(mob/living/carbon/body, datum/power_conversion/conversion)
+	SIGNAL_HANDLER
+	if(QDELETED(src) || owner != body || QDELETED(conversion) || conversion.amount <= 0 || body.getorganslot(slot) != src)
+		return
+	// Коэффициент действует на все поступления, включая станцию и кабель. Заряд принимает сама батарея.
+	conversion.offer(charge_multiplier)
+
+/obj/item/organ/biogenerator/on_life(seconds, times_fired)
+	. = ..()
+	if(owner)
+		SEND_SIGNAL(owner, COMSIG_CARBON_RESERVE_LIFE, src, .)
+
+/obj/item/organ/biogenerator/emp_act(severity)
+	. = ..()
+	if(owner && !(. & EMP_PROTECT_SELF))
+		SEND_SIGNAL(owner, COMSIG_CARBON_RESERVE_EMP, src, severity)
+
+/datum/body_store/bioelectric
+	storage_signal = COMSIG_CARBON_BIOELECTRIC_STORAGE
 
 /obj/item/organ/stomach/ethereal
 	name = "biological battery"
-	icon_state = "stomach-p" //Welp. At least it's more unique in functionaliy.
-	desc = "A crystal-like organ that stores the electric charge of ethereals."
-	var/crystal_charge = ETHEREAL_CHARGE_FULL
+	desc = "Кристаллический орган, способный накапливать электрический заряд."
+	icon_state = "stomach-p"
+	installed_signals = list(
+		COMSIG_CARBON_BIOELECTRIC_STORAGE = PROC_REF(offer_storage),
+		COMSIG_PROCESS_BORGCHARGER_OCCUPANT = PROC_REF(charge),
+		COMSIG_LIVING_ELECTROCUTE_ACT = PROC_REF(on_electrocute),
+	)
+	var/datum/body_store/bioelectric/storage
 
-/obj/item/organ/stomach/ethereal/on_life()
-	..()
-	adjust_charge(-ETHEREAL_CHARGE_FACTOR)
+/obj/item/organ/stomach/ethereal/Initialize(mapload)
+	. = ..()
+	storage = new(src, ETHEREAL_CHARGE_FULL, ETHEREAL_CHARGE_DANGEROUS, PROC_REF(installed_owner))
 
-/obj/item/organ/stomach/ethereal/Insert(mob/living/carbon/M, special = 0, drop_if_replaced = TRUE)
-	..()
-	RegisterSignal(owner, COMSIG_PROCESS_BORGCHARGER_OCCUPANT, PROC_REF(charge))
-	RegisterSignal(owner, COMSIG_LIVING_ELECTROCUTE_ACT, PROC_REF(on_electrocute))
+/obj/item/organ/stomach/ethereal/Destroy()
+	QDEL_NULL(storage)
+	return ..()
 
-/obj/item/organ/stomach/ethereal/Remove(mob/living/carbon/M, special = 0)
-	UnregisterSignal(owner, COMSIG_PROCESS_BORGCHARGER_OCCUPANT)
-	UnregisterSignal(owner, COMSIG_LIVING_ELECTROCUTE_ACT)
-	..()
+/obj/item/organ/stomach/ethereal/proc/offer_storage(mob/living/carbon/body, list/offers)
+	SIGNAL_HANDLER
+	if(!QDELETED(storage) && installed_in(body))
+		offers |= storage
 
-/obj/item/organ/stomach/ethereal/proc/charge(datum/source, amount, repairs)
-	adjust_charge(amount / 70)
+/obj/item/organ/stomach/ethereal/on_life(seconds, times_fired, processed = NONE)
+	var/mob/living/carbon/body = owner
+	. = ..()
+	if(installed_in(body))
+		storage?.adjust(body, -ETHEREAL_CHARGE_FACTOR)
 
-/obj/item/organ/stomach/ethereal/proc/on_electrocute(datum/source, shock_damage, siemens_coeff = 1, flags = NONE)
-	if(flags & SHOCK_ILLUSION)
+/obj/item/organ/stomach/ethereal/proc/charge(mob/living/carbon/body, amount, repairs)
+	SIGNAL_HANDLER
+	if(amount <= 0 || !installed_in(body) || (SEND_SIGNAL(body, COMSIG_LIVING_POWER_CAPABILITIES) & POWER_CAP_BLOCKED))
 		return
-	adjust_charge(shock_damage * siemens_coeff * 2)
-	to_chat(owner, "<span class='notice'>You absorb some of the shock into your body!</span>")
+	if(!installed_in(body) || (SEND_SIGNAL(body, COMSIG_CARBON_CHECK_POWER, src, amount, FALSE, src) & COMPONENT_POWER_REJECTED))
+		return
+	if(!QDELETED(storage) && storage == find_body_store(body, COMSIG_CARBON_BIOELECTRIC_STORAGE))
+		storage?.adjust(body, amount / 70)
 
-/obj/item/organ/stomach/ethereal/proc/adjust_charge(amount)
-	crystal_charge = clamp(crystal_charge + amount, ETHEREAL_CHARGE_NONE, ETHEREAL_CHARGE_DANGEROUS)
+/obj/item/organ/stomach/ethereal/proc/on_electrocute(mob/living/carbon/body, shock_damage, shock_source, siemens_coeff = 1, flags = NONE)
+	SIGNAL_HANDLER
+	if((flags & SHOCK_ILLUSION) || !installed_in(body) || QDELETED(storage) || storage != find_body_store(body, COMSIG_CARBON_BIOELECTRIC_STORAGE))
+		return
+	if(storage?.adjust(body, shock_damage * siemens_coeff * 2))
+		to_chat(body, span_notice("Вы поглощаете часть электрического разряда!"))
+
+/obj/item/organ/stomach/scan_damage(datum/medical_scan/scan)
+	if(organ_flags & ORGAN_FAILING)
+		return span_alert("Отказ желудка. Нарушение пищеварения.")
+	if(damage > high_threshold)
+		return span_alert("Пища плохо удерживается. Высокий риск рвоты после еды.")
+	if(damage && scan.advanced)
+		return span_alert("Риск рвоты после еды. Возрастает при больших порциях.")
+	return ..()

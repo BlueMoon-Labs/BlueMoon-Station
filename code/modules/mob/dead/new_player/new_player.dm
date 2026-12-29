@@ -421,7 +421,7 @@
 		return JOB_UNAVAILABLE_PLAYTIME
 	if(latejoin && !job.special_check_latejoin(client))
 		return JOB_UNAVAILABLE_GENERIC
-	if(!client.prefs.pref_species.qualifies_for_rank(rank, client.prefs.features))
+	if(!client.prefs.species_qualifies_for_rank(rank))
 		return JOB_UNAVAILABLE_SPECIESLOCK
 	return JOB_AVAILABLE
 
@@ -558,7 +558,7 @@
 						SSticker.mode.make_antag_chance(humanc)
 
 	if(humanc && CONFIG_GET(flag/roundstart_traits))
-		SSquirks.AssignQuirks(humanc, humanc.client, TRUE, FALSE, job, FALSE)
+		SSquirks.AssignQuirks(humanc, humanc.client, TRUE, FALSE, job, FALSE, creating_character = TRUE)
 		GLOB.data_core.notes_traits_modify(humanc)
 	//sandstorm change
 	if(humanc)
@@ -610,10 +610,9 @@
 		return
 	if(frn)
 		client.prefs.random_character(preserve_height = FALSE)
-		client.prefs.real_name = client.prefs.pref_species.random_name(gender,1)
 	client.prefs.apply_persistent_scars(H)
 
-	client.prefs.copy_to(H, initial_spawn = TRUE)
+	client.prefs.copy_to(H, initial_spawn = TRUE, force_random_name = frn)
 	client.prefs.apply_persistent_nif(H)
 
 	// BLUEMOON ADD START - загрузка татуировок (после copy_to, чтобы regenerate_limbs() не уничтожил данные)
@@ -632,7 +631,6 @@
 		LAZYSET(prefs.slots_joined_as, "[prefs.default_slot]", list("mind" = WEAKREF(player_mind), "scars_index" = prefs.scars_index))
 		player_mind.transfer_to(H)					//won't transfer key since the mind is not active
 
-	H.name = real_name
 	. = H
 	new_character = .
 	if(transfer_after)
@@ -717,6 +715,9 @@
 // Пресет с удалённой отрицательной особенностью можно исправить в меню без сброса остальных настроек.
 /mob/dead/new_player/proc/check_quirk_balance()
 	if(!client)
+		return FALSE
+	if(client.prefs.organ_modification_balance() < 0)
+		to_chat(src, span_warning("Превышен бюджет органов. Скорректируйте органы и кибернетические модули во вкладке «Модификации» перед входом в раунд."))
 		return FALSE
 	for(var/feature_id in client.prefs.innate_features)
 		var/datum/innate_feature/feature = GLOB.innate_features[feature_id]

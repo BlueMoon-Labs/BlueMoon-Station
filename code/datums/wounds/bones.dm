@@ -25,9 +25,9 @@
 	var/regen_points_needed
 	/// Our current counter for gel + surgical tape regeneration
 	var/regen_points_current
-	/// If we suffer severe head booboos, we can get brain traumas tied to them
+	// Травма мозга связана с переломом той части тела, где находится мозг.
 	var/datum/brain_trauma/active_trauma
-	/// What brain trauma group, if any, we can draw from for head wounds
+	// Группа травм мозга для этого перелома.
 	var/brain_trauma_group
 	/// If we deal brain traumas, when is the next one due?
 	var/next_trauma_cycle
@@ -35,7 +35,7 @@
 	var/trauma_cycle_cooldown
 	/// If this is a chest wound and this is set, we have this chance to cough up blood when hit in the chest
 	var/internal_bleeding_chance = 0
-	// BLUEMOON ADD START - прогрессирующая внутренняя травма CHEST/HEAD
+	// BLUEMOON ADD START - прогрессирующая внутренняя травма
 	/// Текущая интенсивность приступа за тик. Растёт арифметически, пока не начато лечение (gel()).
 	var/internal_injury_intensity = 0
 	/// Шаг прироста интенсивности за тик
@@ -52,8 +52,9 @@
 	Overwriting of base procs
 */
 /datum/wound/blunt/wound_injury(datum/wound/old_wound = null)
-	// BLUEMOON ADD START - разовый сильный приступ при получении тяжёлого перелома груди/головы
-	if((limb.body_zone == BODY_ZONE_CHEST || limb.body_zone == BODY_ZONE_HEAD) && severity >= WOUND_SEVERITY_SEVERE)
+	// BLUEMOON ADD START - разовый сильный приступ при переломе рядом с мозгом или лёгкими
+	var/brain_hit = victim.has_brain_in_bodypart(limb.limb_slot_id)
+	if(severity >= WOUND_SEVERITY_SEVERE && (brain_hit || victim.get_organ_in_bodypart(ORGAN_SLOT_LUNGS, limb.limb_slot_id)))
 		var/is_critical = (severity == WOUND_SEVERITY_CRITICAL)
 		// запускаем прогрессирующий процесс
 		processes = TRUE
@@ -71,8 +72,7 @@
 			victim.vomit(blood = TRUE, stun = TRUE, distance = 0, message = FALSE, harm = TRUE)
 	// BLUEMOON ADD END
 
-	if(limb.body_zone == BODY_ZONE_HEAD && severity == WOUND_SEVERITY_CRITICAL && brain_trauma_group)
-		processes = TRUE
+	if(brain_hit && severity == WOUND_SEVERITY_CRITICAL && brain_trauma_group)
 		active_trauma = victim.gain_trauma_type(brain_trauma_group, TRAUMA_RESILIENCE_WOUND)
 		next_trauma_cycle = world.time + (rand(100-WOUND_BONE_HEAD_TIME_VARIANCE, 100+WOUND_BONE_HEAD_TIME_VARIANCE) * 0.01 * trauma_cycle_cooldown)
 
@@ -113,42 +113,42 @@
 	. = ..()
 	// Мёртвый мозг новых травм не наживает: цикл крутился на трупе до конца раунда,
 	// подвешивая на тело травмы, которые всплывали уже после дефибрилляции.
-	if(limb.body_zone == BODY_ZONE_HEAD && severity == WOUND_SEVERITY_CRITICAL && brain_trauma_group && world.time > next_trauma_cycle && !victim_appears_dead())
+	if(!isnull(next_trauma_cycle) && world.time > next_trauma_cycle && !victim_appears_dead())
 		if(active_trauma)
 			QDEL_NULL(active_trauma)
-		else
+		else if(istype(victim.get_organ_in_bodypart(ORGAN_SLOT_BRAIN, limb.limb_slot_id), /obj/item/organ/brain))
 			active_trauma = victim.gain_trauma_type(brain_trauma_group, TRAUMA_RESILIENCE_WOUND)
 		next_trauma_cycle = world.time + (rand(100-WOUND_BONE_HEAD_TIME_VARIANCE, 100+WOUND_BONE_HEAD_TIME_VARIANCE) * 0.01 * trauma_cycle_cooldown)
 
-	// BLUEMOON ADD START - прогрессирующая внутренняя травма груди/головы.
+	// BLUEMOON ADD START - прогрессирующая внутренняя травма.
 	// Арифметический рост: каждый проц увеличивает интенсивность на internal_injury_increment.
 	// Полностью останавливается как только начато лечение (gelled == TRUE).
 	// Бинт (limb.current_gauze) не останавливает, но сильно ЗАМЕДЛЯЕТ рост - отсрочка до хирургии, не замена ей.
-	if(!victim_appears_dead() && internal_injury_intensity > 0 && !gelled && (limb.body_zone == BODY_ZONE_CHEST || limb.body_zone == BODY_ZONE_HEAD))
+	if(!victim_appears_dead() && internal_injury_intensity > 0 && !gelled)
 		internal_injury_tick_counter++
 		if(internal_injury_tick_counter >= internal_injury_tick_interval)
 			internal_injury_tick_counter = 0
 			if(!victim || !limb)
 				return
-			switch(limb.body_zone)
-				if(BODY_ZONE_CHEST)
-					victim.adjustOxyLoss(internal_injury_intensity)
-					if(prob(35))
-						victim.visible_message(
-							span_danger("[victim] хрипит и кашляет кровью!"),
-							span_userdanger("Ваша грудь горит, вам становится труднее дышать..."),
-							vision_distance = COMBAT_MESSAGE_RANGE,
-						)
-						if(victim.blood_volume)
-							victim.vomit(blood = TRUE, stun = FALSE, distance = 0, message = FALSE, harm = TRUE)
-				if(BODY_ZONE_HEAD)
-					victim.adjustOrganLoss(ORGAN_SLOT_BRAIN, internal_injury_intensity)
-					if(prob(35))
-						victim.visible_message(
-							span_danger("[victim] хватается за голову, теряя ориентацию!"),
-							span_userdanger("Голова раскалывается от боли, перед глазами всё плывёт..."),
-							vision_distance = COMBAT_MESSAGE_RANGE,
-						)
+			// После пересадки положение органов может измениться. В одной части тела могут быть оба.
+			if(victim.get_organ_in_bodypart(ORGAN_SLOT_LUNGS, limb.limb_slot_id))
+				victim.adjustOxyLoss(internal_injury_intensity)
+				if(prob(35))
+					victim.visible_message(
+						span_danger("[victim] хрипит и кашляет кровью!"),
+						span_userdanger("Вам становится труднее дышать..."),
+						vision_distance = COMBAT_MESSAGE_RANGE,
+					)
+					if(victim.blood_volume)
+						victim.vomit(blood = TRUE, stun = FALSE, distance = 0, message = FALSE, harm = TRUE)
+			if(victim.has_brain_in_bodypart(limb.limb_slot_id))
+				victim.adjustOrganLoss(ORGAN_SLOT_BRAIN, internal_injury_intensity)
+				if(prob(35))
+					victim.visible_message(
+						span_danger("[victim] теряет ориентацию!"),
+						span_userdanger("От резкой боли перед глазами всё плывёт..."),
+						vision_distance = COMBAT_MESSAGE_RANGE,
+					)
 			// бинт замедляет рост в 4 раза - отсрочка, а не остановка. Без бинта - полный темп.
 			var/effective_increment = limb.current_gauze ? (internal_injury_increment * 0.25) : internal_injury_increment
 			internal_injury_intensity += effective_increment
@@ -293,7 +293,7 @@
 					victim.visible_message(span_smalldanger("[victim] выкашливает кровь из [victim.ru_ego()] грудной клетки!"), span_danger("Вы выкашливаете кровь из своей грудной клетки!"), vision_distance=COMBAT_MESSAGE_RANGE)
 				if(ishuman(victim))
 					var/mob/living/carbon/human/H = victim
-					new /obj/effect/temp_visual/dir_setting/bloodsplatter(victim.loc, victim.dir, H.dna.species.exotic_blood_color)
+					new /obj/effect/temp_visual/dir_setting/bloodsplatter(victim.loc, victim.dir, H.get_wound_color())
 				else
 					new /obj/effect/temp_visual/dir_setting/bloodsplatter(victim.loc, victim.dir)
 				victim.bleed(blood_bled)
@@ -307,7 +307,7 @@
 				victim.bleed(blood_bled)
 				if(ishuman(victim))
 					var/mob/living/carbon/human/H = victim
-					new /obj/effect/temp_visual/dir_setting/bloodsplatter(victim.loc, victim.dir, H.dna.species.exotic_blood_color)
+					new /obj/effect/temp_visual/dir_setting/bloodsplatter(victim.loc, victim.dir, H.get_wound_color())
 				else
 					new /obj/effect/temp_visual/dir_setting/bloodsplatter(victim.loc, victim.dir)
 				victim.add_splatter_floor(get_step(victim.loc, victim.dir))
@@ -668,7 +668,7 @@
 		// BLUEMOON ADD START - нанесение костного геля полностью останавливает прогрессирующую внутреннюю травму
 		// (сама остановка достигается условием !gelled в handle_process() выше, здесь только обратная связь игроку)
 		if(internal_injury_intensity > 0)
-			to_chat(victim, span_notice("Вы чувствуете, как [limb.body_zone == BODY_ZONE_HEAD ? "давление в голове" : "боль в груди"] начинает отступать - лечение помогает!"))
+			to_chat(victim, span_notice("Вы чувствуете, как боль в месте перелома начинает отступать."))
 		// BLUEMOON ADD END
 
 /// if someone is using surgical tape on our wound
@@ -717,8 +717,8 @@
 	else
 		. += span_notice("Уточнение: Восстановление костей началось. Кости восстановились на [round(regen_points_current*100/regen_points_needed)]%.\n")
 
-	if(limb.body_zone == BODY_ZONE_HEAD && severity == WOUND_SEVERITY_CRITICAL)
-		. += "Обнаружена черепно-мозговая травма: Пациент будет испытывать неконтроллируемые [severity == WOUND_SEVERITY_CRITICAL ? "приступы средней тяжести" : "тяжелые приступы"] до того момента, как кости будут восстановлены."
-	else if(limb.body_zone == BODY_ZONE_CHEST && victim.blood_volume)
-		. += "Обнаружена травма грудной клетки: Последующие повреждения будут усиливать внутреннее кровотечения до того момента, пока кости не будут восстановлены."
+	if(!isnull(next_trauma_cycle) && istype(victim?.get_organ_in_bodypart(ORGAN_SLOT_BRAIN, limb.limb_slot_id), /obj/item/organ/brain))
+		. += "Обнаружена травма мозга. До заживления перелома возможны неконтролируемые приступы.\n"
+	if(limb.body_zone == BODY_ZONE_CHEST && victim?.blood_volume)
+		. += "Обнаружена травма грудной клетки. До заживления перелома новые повреждения будут усиливать внутреннее кровотечение."
 	. += "</div>"

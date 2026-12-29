@@ -72,6 +72,9 @@
 	VAR_FINAL/obj/machinery/connected
 	/// What the screen last drew for the patient, so health updates that change nothing visible skip the redraw
 	VAR_PRIVATE/last_display_key
+	// Один синхронный снимок на сравнение и последующую перерисовку.
+	VAR_PRIVATE/list/pending_display
+	VAR_PRIVATE/reading_display = FALSE
 
 /obj/machinery/vitals_reader/advanced
 	name = "advanced vitals display"
@@ -240,23 +243,20 @@
 		list("bar9", COLOR_GRAY, LOWER_BAR_OFFSET),
 	)
 
-/**
- * Returns all overlays to be shown when a humanoid patient is detected, as construct_overlay() argument lists
- *
- * * hp_color - color being used for general, overrall health
- */
-/obj/machinery/vitals_reader/proc/get_humanoid_display(hp_color)
+// Цвета силуэта и шкал берём из одного снимка.
+/obj/machinery/vitals_reader/proc/get_humanoid_display(list/reading)
+	var/list/zones = reading["zoneDamage"]
 	var/list/returned_overlays = list()
 
 	var/static/list/body_zones = list(BODY_ZONE_CHEST, BODY_ZONE_HEAD, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
 	for(var/body_zone in body_zones)
-		var/obj/item/bodypart/real_part = patient.get_bodypart(body_zone)
-		var/bodypart_color = isnull(real_part) ? COLOR_GRAY : percent_to_color((real_part.brute_dam + real_part.burn_dam) / real_part.max_damage)
+		var/ratio = zones[body_zone]
+		var/bodypart_color = isnum(ratio) ? percent_to_color(ratio) : COLOR_GRAY
 		returned_overlays[++returned_overlays.len] = list("human_[body_zone]", bodypart_color)
 
-	if(iscarbon(patient))
+	if(isnum(reading["bloodVolume"]))
 		var/blood_color = "#a51919"
-		switch((patient.blood_volume - BLOOD_VOLUME_SURVIVE) / (BLOOD_VOLUME_NORMAL - BLOOD_VOLUME_SURVIVE))
+		switch((reading["bloodVolume"] - BLOOD_VOLUME_SURVIVE) / (BLOOD_VOLUME_NORMAL - BLOOD_VOLUME_SURVIVE))
 			if(-INFINITY to 0.2)
 				blood_color = "#a1a1a1"
 			if(0.2 to 0.4)
@@ -272,16 +272,16 @@
 	else
 		returned_overlays[++returned_overlays.len] = list("blood", COLOR_GRAY)
 
-	if(HAS_TRAIT(patient, TRAIT_NOBREATH))
+	if(!isnum(reading["oxygenRatio"]))
 		returned_overlays[++returned_overlays.len] = list("bar9", COLOR_GRAY)
 	else
-		var/oxy_percent = patient.getOxyLoss() / patient.maxHealth
+		var/oxy_percent = reading["oxygenRatio"]
 		returned_overlays[++returned_overlays.len] = list(percent_to_bar(oxy_percent), "#2A72AA")
 
-	if(HAS_TRAIT(patient, TRAIT_TOXIMMUNE))
+	if(!isnum(reading["toxinRatio"]))
 		returned_overlays[++returned_overlays.len] = list("bar9", COLOR_GRAY, LOWER_BAR_OFFSET)
 	else
-		var/tox_percent = patient.getToxLoss() / patient.maxHealth
+		var/tox_percent = reading["toxinRatio"]
 		returned_overlays[++returned_overlays.len] = list(percent_to_bar(tox_percent), "#5d9c11", LOWER_BAR_OFFSET)
 
 	return returned_overlays
@@ -291,17 +291,17 @@
  *
  * * hp_color - color being used for general, overrall health
  */
-/obj/machinery/vitals_reader/proc/get_ekg_and_resp_display(hp_color)
+/obj/machinery/vitals_reader/proc/get_ekg_and_resp_display(hp_color, list/reading)
 	var/ekg_icon_state = "ekg"
 	var/resp_icon_state = "resp"
-	if(patient.stat == DEAD || HAS_TRAIT(patient, TRAIT_FAKEDEATH))
+	if(reading["flatline"])
 		ekg_icon_state = "ekg_flat"
 		resp_icon_state = "resp_flat"
 
-	else if(patient.health <= HEALTH_THRESHOLD_CRIT)
+	else if(reading["absoluteHealth"] <= HEALTH_THRESHOLD_CRIT)
 		ekg_icon_state = "ekg_fast"
 
-	if(patient.losebreath || HAS_TRAIT(patient, TRAIT_NOBREATH))
+	if(reading["breathless"])
 		resp_icon_state = "resp_flat"
 
 	return list(
@@ -318,18 +318,27 @@
 	if(isnull(patient))
 		return
 
-	. += "buttons"
-
-	var/list/display = get_patient_display()
+	var/list/display = pending_display || get_patient_display()
 	last_display_key = display_key(display)
+	if(!length(display))
+		return
+	. += "buttons"
 	for(var/list/overlay_args as anything in display)
 		. += construct_overlay(arglist(overlay_args))
 
 /obj/machinery/vitals_reader/proc/get_patient_display()
-	var/hp_color = percent_to_color((patient.maxHealth - patient.health) / patient.maxHealth)
-	. = get_ekg_and_resp_display(hp_color)
-	if(ishuman(patient))
-		. += get_humanoid_display(hp_color)
+	if(reading_display || QDELETED(patient))
+		return list()
+	var/mob/living/subject = patient
+	reading_display = TRUE
+	var/list/reading = request_medical_scan(null, subject, MEDICAL_SCAN_MONITOR)
+	reading_display = FALSE
+	if(!reading || QDELETED(src) || QDELETED(subject) || subject != patient)
+		return list()
+	var/hp_color = isnum(reading["damageRatio"]) ? percent_to_color(reading["damageRatio"]) : COLOR_GRAY
+	. = get_ekg_and_resp_display(hp_color, reading)
+	if(islist(reading["zoneDamage"]))
+		. += get_humanoid_display(reading)
 	else
 		. += get_simple_mob_display(hp_color)
 
@@ -417,7 +426,11 @@
 	if(!COOLDOWN_FINISHED(src, beep_cd) || !is_operational)
 		return
 
-	var/patient_stat = patient.stat
+	var/mob/living/subject = patient
+	var/list/reading = request_medical_scan(null, subject, MEDICAL_SCAN_SENSOR)
+	if(!reading || QDELETED(src) || QDELETED(subject) || subject != patient || !is_operational)
+		return
+	var/patient_stat = reading["state"]
 	if(machine_stat & EMPED)
 		patient_stat = pick(CONSCIOUS, SOFT_CRIT, DEAD, DEAD, DEAD)
 
@@ -457,12 +470,14 @@
 	if(!isnull(patient))
 		UnregisterSignal(patient, list(
 			COMSIG_PARENT_QDELETING,
-			COMSIG_CARBON_REMOVE_LIMB,
-			COMSIG_CARBON_ATTACH_LIMB,
+			COMSIG_CARBON_POST_REMOVE_LIMB,
+			COMSIG_CARBON_POST_ATTACH_LIMB,
 			COMSIG_CARBON_UPDATEHEALTH,
 		))
 
 		patient = null
+		pending_display = null
+		last_display_key = null
 		STOP_PROCESSING(SSmachines, src)
 		if(!QDELING(src))
 			use_power = IDLE_POWER_USE
@@ -475,14 +490,14 @@
 	patient = new_patient
 	RegisterSignal(patient, COMSIG_PARENT_QDELETING, PROC_REF(comsig_unset_patient))
 	RegisterSignals(patient, list(
-		COMSIG_CARBON_REMOVE_LIMB,
-		COMSIG_CARBON_ATTACH_LIMB,
+		COMSIG_CARBON_POST_REMOVE_LIMB,
+		COMSIG_CARBON_POST_ATTACH_LIMB,
 		COMSIG_CARBON_UPDATEHEALTH,
 	), PROC_REF(update_overlay_on_signal))
-	update_appearance()
 	START_PROCESSING(SSmachines, src)
 	use_power = ACTIVE_POWER_USE
 	last_reported_stat = null
+	update_appearance()
 
 /obj/machinery/vitals_reader/proc/comsig_unset_patient(...)
 	SIGNAL_HANDLER
@@ -491,9 +506,15 @@
 /// Signal proc to update the display when a signal is received.
 /obj/machinery/vitals_reader/proc/update_overlay_on_signal(...)
 	SIGNAL_HANDLER
-	if(!is_operational || display_key(get_patient_display()) == last_display_key)
+	if(!is_operational || reading_display || pending_display)
 		return
+	var/mob/living/subject = patient
+	var/list/display = get_patient_display()
+	if(QDELETED(src) || QDELETED(subject) || patient != subject || display_key(display) == last_display_key)
+		return
+	pending_display = display
 	update_appearance()
+	pending_display = null
 
 /obj/machinery/vitals_reader/emp_act(severity)
 	. = ..()

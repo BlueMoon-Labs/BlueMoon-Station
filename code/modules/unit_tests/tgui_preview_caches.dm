@@ -27,9 +27,9 @@
 	TEST_ASSERT_NOTEQUAL(constructor.get_preview_icon_base64(), PREVIEW_CACHE_SENTINEL, "смена причёски должна пересобрать кадр")
 
 	constructor.preview_cache_base64 = PREVIEW_CACHE_SENTINEL
-	constructor.head_part = allocate(/obj/item/bodypart/head/robot/ipc)
+	constructor.loaded_parts[BODY_ZONE_HEAD] = allocate(/obj/item/bodypart/head/robot/ipc)
 	TEST_ASSERT_NOTEQUAL(constructor.get_preview_icon_base64(), PREVIEW_CACHE_SENTINEL, "установка конечности должна пересобрать кадр")
-	constructor.head_part = null
+	constructor.loaded_parts[BODY_ZONE_HEAD] = null
 
 /// Color Mate: кадр предмета зависит от предмета и его цвета, кадр превью - ещё и от
 /// параметров активного режима.

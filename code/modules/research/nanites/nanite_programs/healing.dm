@@ -95,15 +95,7 @@
 	rogue_types = list(/datum/nanite_program/brain_decay)
 
 /datum/nanite_program/brain_heal/check_conditions()
-	var/problems = FALSE
-	if(iscarbon(host_mob))
-		var/mob/living/carbon/C = host_mob
-		var/obj/item/organ/brain/B = C.getorganslot(ORGAN_SLOT_BRAIN)
-		if(length(B?.get_traumas_type(TRAUMA_RESILIENCE_BASIC)))
-			problems = TRUE
-	if(host_mob.getOrganLoss(ORGAN_SLOT_BRAIN) > 0)
-		problems = TRUE
-	return problems ? ..() : FALSE
+	return host_mob.getOrganLoss(ORGAN_SLOT_BRAIN) > 0 && ..()
 
 /datum/nanite_program/brain_heal/active_effect()
 	host_mob.adjustOrganLoss(ORGAN_SLOT_BRAIN, -1)
@@ -220,15 +212,7 @@
 	rogue_types = list(/datum/nanite_program/brain_decay, /datum/nanite_program/brain_misfire)
 
 /datum/nanite_program/brain_heal_advanced/check_conditions()
-	var/problems = FALSE
-	if(iscarbon(host_mob))
-		var/mob/living/carbon/C = host_mob
-		var/obj/item/organ/brain/B = C.getorganslot(ORGAN_SLOT_BRAIN)
-		if(length(B?.get_traumas_type(TRAUMA_RESILIENCE_SURGERY)))
-			problems = TRUE
-	if(host_mob.getOrganLoss(ORGAN_SLOT_BRAIN) > 0)
-		problems = TRUE
-	return problems ? ..() : FALSE
+	return host_mob.getOrganLoss(ORGAN_SLOT_BRAIN) > 0 && ..()
 
 /datum/nanite_program/brain_heal_advanced/active_effect()
 	host_mob.adjustOrganLoss(ORGAN_SLOT_BRAIN, -2)

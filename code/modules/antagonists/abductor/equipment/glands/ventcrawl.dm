@@ -8,5 +8,7 @@
 	mind_control_duration = 1800
 
 /obj/item/organ/heart/gland/ventcrawling/activate()
-	to_chat(owner, "<span class='notice'>You feel very stretchy.</span>")
-	owner.AddElement(/datum/element/ventcrawling, given_tier = VENTCRAWLER_ALWAYS)
+	if(!ownerCheck())
+		return
+	to_chat(owner, span_notice("Вы чувствуете необычайную гибкость."))
+	owner.AddComponent(/datum/component/sourced_effect/ventcrawling, src, VENTCRAWLER_ALWAYS)

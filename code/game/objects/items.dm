@@ -711,7 +711,7 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 	var/is_human_victim = 0
 	var/obj/item/bodypart/affecting = M.get_bodypart(BODY_ZONE_HEAD)
 	if(ishuman(M))
-		if(!affecting) //no head!
+		if(!affecting || !istype(M.get_organ_in_bodypart(ORGAN_SLOT_EYES, BODY_ZONE_HEAD), /obj/item/organ/eyes))
 			return
 		is_human_victim = 1
 		var/mob/living/carbon/human/H = M
@@ -767,8 +767,10 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 	log_combat(user, M, "attacked", "[src.name]", "(INTENT: [uppertext(user.a_intent)])")
 	SEND_SIGNAL(src, COMSIG_ITEM_MELEE_IMPACT, M, user)
 
-	var/obj/item/organ/eyes/eyes = M.getorganslot(ORGAN_SLOT_EYES)
-	if (!eyes)
+	if(!iscarbon(M) || QDELETED(M))
+		return
+	var/obj/item/organ/eyes/eyes = M.get_organ_in_bodypart(ORGAN_SLOT_EYES, BODY_ZONE_HEAD)
+	if(!istype(eyes))
 		return
 	M.adjust_blurriness(3)
 	eyes.applyOrganDamage(rand(2,4))

@@ -120,11 +120,6 @@
 	taste_description = "salt"
 	value = REAGENT_VALUE_RARE
 
-/datum/reagent/blackpowder/on_mob_life(mob/living/carbon/M)
-	..()
-	if(isplasmaman(M))
-		M.hallucination += 5
-
 /datum/reagent/blackpowder/on_ex_act()
 	var/location = get_turf(holder.my_atom)
 	var/datum/effect_system/reagents_explosion/e = new()
@@ -291,15 +286,8 @@
 	taste_description = "jelly"
 
 /datum/reagent/teslium/energized_jelly/on_mob_life(mob/living/carbon/M)
-	if(isjellyperson(M))
-		shock_timer = 0 //immune to shocks
-		M.AdjustAllImmobility(-40, 0)
-		M.AdjustUnconscious(-40, 0)
-		M.adjustStaminaLoss(-2, 0)
-		if(isluminescent(M))
-			var/mob/living/carbon/human/H = M
-			var/datum/species/jelly/luminescent/L = H.dna.species
-			L.extract_cooldown = max(0, L.extract_cooldown - 20)
+	if(SEND_SIGNAL(M, COMSIG_CARBON_ENERGIZED_JELLY, src) & COMPONENT_JELLY_ABSORBED)
+		shock_timer = 0
 	..()
 
 /datum/reagent/firefighting_foam

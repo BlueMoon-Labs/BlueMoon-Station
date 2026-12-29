@@ -462,6 +462,35 @@
 	name = "cyborg radio"
 	subspace_switchable = TRUE
 	dog_fashion = null
+	var/list/local_channels
+	var/local_subspace_transmission
+
+// Пока оболочкой управляет ИИ, берём его каналы и частоту. Ключ и модуль самой рации остаются на месте.
+/obj/item/radio/borg/recalculateChannels()
+	var/mob/living/silicon/robot/shell = loc
+	var/obj/item/radio/remote = istype(shell) && shell.deployed ? shell.mainframe?.radio : null
+	if(QDELETED(remote))
+		. = ..()
+		if(local_channels)
+			subspace_transmission = local_subspace_transmission
+			for(var/channel in channels)
+				if(channel in local_channels)
+					channels[channel] = local_channels[channel]
+			local_channels = null
+			local_subspace_transmission = null
+		return
+	if(!local_channels)
+		local_channels = channels
+		local_subspace_transmission = subspace_transmission
+		subspace_transmission = TRUE
+	clearChannelConnections()
+	channels = remote.channels.Copy()
+	translate_binary = remote.translate_binary
+	syndie = remote.syndie
+	syndie_freq = remote.syndie_freq
+	independent = remote.independent
+	for(var/channel in channels)
+		secure_radio_connections[channel] = add_radio(src, GLOB.radiochannels[channel])
 
 /obj/item/radio/borg/Initialize(mapload)
 	. = ..()

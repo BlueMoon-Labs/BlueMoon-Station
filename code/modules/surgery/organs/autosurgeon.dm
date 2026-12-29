@@ -30,7 +30,18 @@
 	else if(!storedorgan)
 		to_chat(user, "<span class='notice'>[src] currently has no implant stored.</span>")
 		return
-	storedorgan.Insert(user)//insert stored organ into the user
+	var/obj/item/organ/organ = storedorgan
+	if(!iscarbon(user) || QDELETED(organ) || organ.loc != src || organ.owner)
+		return
+	organ.Insert(user)
+	if(QDELETED(src) || QDELETED(user))
+		return
+	if(QDELETED(organ) || organ.owner != user)
+		if(QDELETED(organ) || organ.loc != src)
+			storedorgan = null
+			name = initial(name)
+		to_chat(user, span_warning("Автохирург не смог установить орган."))
+		return
 	user.visible_message("<span class='notice'>[user] presses a button on [src], and you hear a short mechanical noise.</span>", "<span class='notice'>You feel a sharp sting as [src] plunges into your body.</span>")
 	playsound(get_turf(user), 'sound/weapons/circsawhit.ogg', 50, 1)
 	storedorgan = null

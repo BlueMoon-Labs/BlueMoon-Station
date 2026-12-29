@@ -16,7 +16,8 @@
 	return dat
 
 
-/obj/item/implant/mindshield/implant(mob/living/target, mob/user, silent = FALSE)
+/obj/item/implant/mindshield/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE, preserve = FALSE)
+	var/obj/item/implanter/injector = loc
 	if(..())
 		if(!target.mind)
 			ADD_TRAIT(target, TRAIT_MINDSHIELD, "implant")
@@ -32,12 +33,11 @@
 		if(target.mind.has_antag_datum(/datum/antagonist/rev/head) || target.mind.has_antag_datum(/datum/antagonist/cult) || target.mind.has_antag_datum(/datum/antagonist/clockcult) || (target.mind.unconvertable))
 			if(!silent)
 				target.visible_message("<span class='warning'>[target] сопротивляется Импланту Защиты Разума!</span>", "<span class='warning'>Вы сопротивляетесь Импланту Защиты Разума!</span>")
-			var/obj/item/implanter/I = loc
-			removed(target, 1)
-			qdel(src)
-			if(istype(I))
-				I.imp = null
-				I.update_icon()
+			removed(target, TRUE)
+			if(!preserve && !QDELETED(src) && !imp_in && !loc)
+				qdel(src)
+			if(istype(injector) && !QDELETED(injector))
+				injector.check_implant(src)
 			return FALSE
 
 		var/datum/antagonist/gang/gang = target.mind.has_antag_datum(/datum/antagonist/gang)

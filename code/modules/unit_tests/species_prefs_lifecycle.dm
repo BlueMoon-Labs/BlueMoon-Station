@@ -47,6 +47,18 @@
 	TEST_ASSERT(prefs.pref_species != stale, "Сохранённый вид обязан вытеснить чужой экземпляр")
 	TEST_ASSERT_EQUAL(prefs.pref_species.type, /datum/species/human, "После загрузки в prefs должен стоять сохранённый вид")
 
+	var/savefile/slot = prefs.save_character(TRUE, TRUE, TRUE)
+	TEST_ASSERT_NOTNULL(slot, "Не удалось подготовить копию слота.")
+	for(var/legacy_id in list("avian", "aquatic", "moth", "unknown_species"))
+		slot["species"] << legacy_id
+		TEST_ASSERT(prefs.load_character(null, TRUE, slot), "Не загрузился слот с ID [legacy_id].")
+		var/expected_type = /datum/species/mammal
+		if(legacy_id == "moth")
+			expected_type = /datum/species/insect
+		else if(legacy_id == "unknown_species")
+			expected_type = /datum/species/human
+		TEST_ASSERT_EQUAL(prefs.pref_species.type, expected_type, "ID [legacy_id] загрузил неверный вид или оставил выбор прошлого слота.")
+
 /datum/unit_test/species_prefs_load_reuses_matching_datum/Destroy()
 	if(fixture_preferences)
 		fixture_preferences.path = null

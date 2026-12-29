@@ -150,8 +150,11 @@ GLOBAL_LIST_INIT(tape_recipes, list ( \
 	user.visible_message("<span class='warning'>[user] начинает заклеивать рану на [limb.ru_name_v] персонажа [M] скотчем...</span>", "<span class='warning'>Вы начинаете заклеивать раны на [user == M ? "своей [limb.ru_name_v]" : "[limb.ru_name_v] персонажа [M]"] скотчем...</span>")
 	if(!do_after(user, treatment_delay, target = M))
 		return
+	if(QDELETED(src) || QDELETED(user) || QDELETED(M) || QDELETED(limb) || user.get_active_held_item() != src || M.get_bodypart(check_zone(user.zone_selected)) != limb || !limb.is_robotic_limb() || limb.current_gauze)
+		return
+	if(!limb.apply_gauze(src))
+		return
 	user.visible_message("<span class='green'>[user] заклеивает раны на [limb.ru_name_v] персонажа [M] скотчем</span>", "<span class='green'>Вы заклеили раны на [user == M ? "своей конечности" : "конечности персонажа [M]"] скотчем.</span>")
-	limb.apply_gauze(src)
 	limb.generic_bleedstacks = 0
 	limb.update_part_wound_overlay()
 	limb.update_wounds(TRUE)

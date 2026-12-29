@@ -7,7 +7,7 @@
 	icon_state = "surgery_mouth"
 	radial_priority = SURGERY_RADIAL_PRIORITY_OTHER_THIRD
 
-/datum/surgery/sew_up_the_mouth/can_start(mob/user, mob/living/patient, obj/item/tool)
+/datum/surgery/sew_up_the_mouth/can_start(mob/user, mob/living/patient, obj/item/tool, limb_id)
 	. = ..()
 	if(!.)
 		return .
@@ -34,8 +34,7 @@
 /datum/surgery_step/sew_up_the_mouth/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	sew_up_the_mouth(target)
 	if (ishuman(target))
-		var/mob/living/carbon/human/H = target
-		var/obj/item/bodypart/BP = H.get_bodypart(target_zone)
+		var/obj/item/bodypart/BP = surgery.operated_bodypart
 		if(BP)
 			BP.generic_bleedstacks -= 3
 	return ..()
@@ -51,7 +50,7 @@
 	icon_state = "surgery_mouth"
 	radial_priority = SURGERY_RADIAL_PRIORITY_HEAL_EMERGENCY
 
-/datum/surgery/unsew_up_the_mouth/can_start(mob/user, mob/living/patient, obj/item/tool)
+/datum/surgery/unsew_up_the_mouth/can_start(mob/user, mob/living/patient, obj/item/tool, limb_id)
 	. = ..()
 	if(!.)
 		return .
@@ -78,8 +77,7 @@
 /datum/surgery_step/unsew_up_the_mouth/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	unsew_up_the_mouth(target)
 	if (ishuman(target))
-		var/mob/living/carbon/human/H = target
-		var/obj/item/bodypart/BP = H.get_bodypart(target_zone)
+		var/obj/item/bodypart/BP = surgery.operated_bodypart
 		if(BP)
 			BP.generic_bleedstacks -= 3
 	return ..()

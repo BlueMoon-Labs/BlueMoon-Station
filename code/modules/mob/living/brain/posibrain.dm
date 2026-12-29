@@ -1,11 +1,16 @@
 GLOBAL_VAR(posibrain_notify_cooldown)
 
+// После отказа остаётся запас прочности для ремонта того же предмета.
+#define POSIBRAIN_REPAIR_RESERVE 50
+
 /obj/item/mmi/posibrain
 	name = "Positronic Brain"
 	desc = "A cube of shining metal, four inches to a side and covered in shallow grooves."
 	icon = 'icons/obj/assemblies.dmi'
 	icon_state = "posibrain"
 	w_class = WEIGHT_CLASS_NORMAL
+	max_integrity = BRAIN_DAMAGE_DEATH + POSIBRAIN_REPAIR_RESERVE
+	integrity_failure = POSIBRAIN_REPAIR_RESERVE / (BRAIN_DAMAGE_DEATH + POSIBRAIN_REPAIR_RESERVE)
 	var/next_ask
 	var/askDelay = 600 //one minute
 	var/searching = FALSE
@@ -30,8 +35,16 @@ GLOBAL_VAR(posibrain_notify_cooldown)
 	/// Type датума антагониста для внесения в гостроли и т.д.
 	var/antagonist_datum
 
-/obj/item/mmi/posibrain/Initialize(mapload)
+#undef POSIBRAIN_REPAIR_RESERVE
+
+/obj/item/mmi/posibrain/register_chassis_interface(operations, title)
+	return ..(BRAIN_OP_REPAIR | BRAIN_OP_REBOOT, IPC_POSIBRAIN_NAME)
+
+/obj/item/mmi/posibrain/Initialize(mapload, inside_chassis = FALSE)
 	. = ..()
+	// У установленного ядра единственный носитель разума — само тело.
+	if(inside_chassis)
+		return
 	brainmob = new(src)
 	var/new_name
 	if(!LAZYLEN(possible_names))
@@ -46,6 +59,13 @@ GLOBAL_VAR(posibrain_notify_cooldown)
 		ping_ghosts("created", TRUE)
 	GLOB.poi_list |= src
 	LAZYADD(GLOB.mob_spawners[name], src)
+
+// При полном разрушении связь рвётся с телом. Обычное снятие сохраняет занятую личностью деталь.
+/obj/item/mmi/posibrain/deconstruct(disassembled = TRUE)
+	if(!disassembled && obj_integrity <= 0)
+		qdel(src)
+		return
+	return ..()
 
 /obj/item/mmi/posibrain/Destroy()
 	latejoin_remove()
@@ -71,11 +91,15 @@ GLOBAL_VAR(posibrain_notify_cooldown)
 			GLOB.posibrain_notify_cooldown = world.time + askDelay
 
 /obj/item/mmi/posibrain/attack_self(mob/user)
-	if(!brainmob)
-		brainmob = new(src)
+	if(!is_core_functional())
+		to_chat(user, span_warning("[src] повреждён. Для активации требуется ремонт."))
+		return
 	if(is_occupied())
 		to_chat(user, "<span class='warning'>This [name] is already active!</span>")
 		return
+	if(!brainmob)
+		brainmob = new(src)
+		brainmob.container = src
 	if(next_ask > world.time)
 		to_chat(user, recharge_message)
 		return
@@ -102,18 +126,12 @@ GLOBAL_VAR(posibrain_notify_cooldown)
 /obj/item/mmi/posibrain/attack_ghost(mob/user)
 	activate(user)
 
-/obj/item/mmi/posibrain/proc/is_occupied()
-	if(brainmob.key)
-		return TRUE
-	if(iscyborg(loc))
-		var/mob/living/silicon/robot/R = loc
-		if(R.mmi == src)
-			return TRUE
-	return FALSE
+// Меню призрака и обе проверки активации используют одно состояние предмета.
+/obj/item/mmi/posibrain/proc/can_offer_ghost_role()
+	return !QDELETED(src) && !QDELETED(brainmob) && brainmob.loc == src && is_core_functional() && !is_occupied()
 
-//Two ways to activate a positronic brain. A clickable link in the ghost notif, or simply clicking the object itself.
 /obj/item/mmi/posibrain/proc/activate(mob/user)
-	if(QDELETED(brainmob) || is_occupied() || jobban_isbanned(user,"posibrain") || QDELETED(src) || QDELETED(user))
+	if(QDELETED(user) || !can_offer_ghost_role() || jobban_isbanned(user, "posibrain"))
 		return
 
 	if(isobserver(user))
@@ -121,14 +139,25 @@ GLOBAL_VAR(posibrain_notify_cooldown)
 		if(!O.can_reenter_round())
 			return FALSE
 
-	var/posi_ask = tgui_alert(usr, "Стать [name]? (Предупреждение, вы больше не сможете быть клонированы, и все ваши прошлые жизни забудутся!)", "Вы уверены?", list("Да", "Нет"))
-	if(posi_ask != "Да" || QDELETED(src))
+	// Во время диалога ядро могли установить в тело и снова извлечь.
+	var/mob/living/brain/offered = brainmob
+	var/posi_ask = tgui_alert(user, "Стать [name]? (Предупреждение, вы больше не сможете быть клонированы, и все ваши прошлые жизни забудутся!)", "Вы уверены?", list("Да", "Нет"))
+	if(posi_ask != "Да" || QDELETED(user) || !user.client || jobban_isbanned(user, "posibrain"))
 		return
-	transfer_personality(user)
-	latejoin_remove()
+	if(!can_offer_ghost_role() || brainmob != offered)
+		return
+	if(isobserver(user) && !user.can_reenter_round())
+		return
+	if(transfer_personality(user))
+		latejoin_remove()
 
 
 /obj/item/mmi/posibrain/transfer_identity(mob/living/carbon/C)
+	if(QDELETED(brainmob) || QDELETED(C) || is_occupied() || !C.mind)
+		return FALSE
+	var/mob/living/brain/resident = brainmob
+	if(!C.mind.try_transfer_from(C, resident, validate = CALLBACK(src, PROC_REF(has_resident), resident, loc)) || QDELETED(src) || QDELETED(C) || brainmob != resident)
+		return FALSE
 	name = "[initial(name)] ([C])"
 	brainmob.name = C.real_name
 	brainmob.real_name = C.real_name
@@ -138,26 +167,25 @@ GLOBAL_VAR(posibrain_notify_cooldown)
 		C.dna.copy_dna(brainmob.stored_dna)
 	brainmob.timeofhostdeath = C.timeofdeath
 	brainmob.set_stat(CONSCIOUS)
-	if(brainmob.mind)
-		brainmob.mind.assigned_role = new_role
-	if(C.mind)
-		C.mind.transfer_to(brainmob)
-
 	brainmob.mind.remove_all_antag()
 	brainmob.mind.wipe_memory()
 	update_icon()
+	return TRUE
 
 /obj/item/mmi/posibrain/proc/transfer_personality(mob/candidate)
-	if(QDELETED(brainmob))
-		return
+	if(QDELETED(brainmob) || !is_core_functional())
+		return FALSE
 	if(is_occupied()) //Prevents hostile takeover if two ghosts get the prompt or link for the same brain.
 		to_chat(candidate, span_warning("Этот [name] уже занят! Может быть, будет доступно позже?"))
 		return FALSE
 	if(candidate.mind && !isobserver(candidate))
-		candidate.mind.transfer_to(brainmob)
+		if(!candidate.mind.try_transfer_from(candidate, brainmob))
+			return FALSE
 	else
 		brainmob.ckey = candidate.ckey
-	if(antagonist_datum && brainmob.mind)
+	if(QDELETED(brainmob) || !brainmob.mind)
+		return FALSE
+	if(antagonist_datum)
 		brainmob.mind.add_antag_datum(antagonist_datum)
 	name = "[initial(name)] ([brainmob.name])"
 	to_chat(brainmob, welcome_message)
@@ -201,24 +229,113 @@ GLOBAL_VAR(posibrain_notify_cooldown)
 /obj/item/mmi/posibrain/add_mmi_overlay()
 	return
 
+/obj/item/mmi/posibrain/allows_vacant_chassis()
+	return TRUE
+
+// Неисправный позитронный мозг можно установить для ремонта, но нельзя запустить.
+/obj/item/mmi/posibrain/can_mount_core()
+	return !brain
+
+/obj/item/mmi/posibrain/finish_chassis_connection(mob/living/carbon/body)
+	latejoin_remove()
+	searching = FALSE
+	QDEL_NULL(brainmob)
+	update_icon()
+	return TRUE
+
+// При извлечении сохраняем память и роли. Штатный transfer_identity служит
+// роботизации и очищает их, поэтому здесь используется обычный перенос разума.
+/obj/item/mmi/posibrain/disconnect_from_chassis(mob/living/carbon/body, transfer_identity, datum/callback/validate)
+	if(brainmob)
+		return FALSE
+	var/mob/living/brain/resident = new(src)
+	resident.container = src
+	resident.training_origin = body.training_origin
+	brainmob = resident
+	if(transfer_identity)
+		resident.real_name = body.real_name
+		resident.name = body.real_name
+		resident.timeofhostdeath = body.stat == DEAD ? body.timeofdeath : world.time
+		resident.suiciding = body.suiciding
+		if(body.has_dna())
+			body.dna.copy_dna(resident.stored_dna)
+		var/datum/component/consciousness_carrier/component = GetComponent(/datum/component/consciousness_carrier)
+		if(!component.move_resident(body, resident, CALLBACK(src, PROC_REF(can_release_resident), body, resident, loc, null, validate)))
+			if(!QDELETED(resident) && resident.loc == src && resident.container == src && !resident.mind && !resident.key && !resident.client)
+				qdel(resident)
+			// Занятый во время запроса предмет нельзя оставить подключённым к другому разуму.
+			if(!QDELETED(src) && brainmob && !QDELETED(body) && loc == body)
+				forceMove(body.drop_location())
+			return FALSE
+		if(QDELETED(src) || QDELETED(body) || !has_resident(resident, loc))
+			return FALSE
+		if(resident.mind || resident.key)
+			resident.set_stat(CONSCIOUS)
+			resident.remove_from_dead_mob_list()
+			resident.add_to_alive_mob_list()
+			resident.reset_perspective()
+		name = "[initial(name)] ([body.real_name])"
+	else
+		name = initial(name)
+	update_icon()
+	return TRUE
+
+/obj/item/mmi/posibrain/read_core_damage()
+	return max_integrity - obj_integrity
+
+/obj/item/mmi/posibrain/dock_in_silicon(mob/living/silicon/host, transfer_identity = FALSE, datum/callback/validate)
+	if(!..())
+		return FALSE
+	latejoin_remove()
+	searching = FALSE
+	update_icon()
+	return TRUE
+
+/obj/item/mmi/posibrain/has_receiving_core()
+	return !brain
+
+/obj/item/mmi/posibrain/is_core_intact()
+	return !QDELETED(src) && !brain && obj_integrity > integrity_failure * max_integrity
+
+/obj/item/mmi/posibrain/is_core_functional()
+	return is_core_intact()
+
+/obj/item/mmi/posibrain/change_core_damage(mob/living/carbon/body, amount, maximum, absolute)
+	if(QDELETED(src) || QDELETED(body) || body.consciousness_carrier != src || loc != body || (body.status_flags & GODMODE))
+		return
+	var/current_damage = read_core_damage()
+	if(!absolute && maximum && current_damage > maximum)
+		return
+	var/target_damage = absolute ? amount : current_damage + amount
+	var/limit = absolute ? max_integrity : min(maximum || max_integrity, max_integrity)
+	target_damage = clamp(target_damage, 0, limit)
+	// Внутренний износ задаёт точное значение. Округление внешнего удара в take_damage() могло перескочить предел.
+	if(target_damage > current_damage && ((resistance_flags & INDESTRUCTIBLE) || in_virtual_safe_zone(src)))
+		return
+	obj_integrity = max_integrity - target_damage
+	if(target_damage > current_damage && !is_core_functional())
+		obj_break(NONE)
+		if(!QDELETED(src) && obj_integrity <= 0)
+			obj_destruction(NONE)
+
 /obj/item/mmi/posibrain/syndie
 	name = "Syndicate Positronic Brain"
 	desc = "Syndicate's own brand of Positronic Brain. It enforces laws designed to help Syndicate agents achieve their goals upon cyborgs and AIs created with it."
 	overrides_aicore_laws = TRUE
 	antagonist_datum = /datum/antagonist/ghost_role/ds2
-
-/obj/item/mmi/posibrain/syndie/Initialize(mapload)
-	. = ..()
 	laws = new /datum/ai_laws/syndicate_override()
-	radio.on = 0
+
+/obj/item/mmi/posibrain/syndie/Initialize(mapload, inside_chassis = FALSE)
+	. = ..()
+	radio.on = FALSE
 
 /obj/item/mmi/posibrain/inteq
 	name = "InteQ Positronic Brain"
 	desc = "InteQ's own brand of Positronic Brain. It enforces laws designed to help InteQ Operative achieve their goals upon cyborgs and AIs created with it."
 	overrides_aicore_laws = TRUE
 	antagonist_datum = /datum/antagonist/ghost_role/inteq
-
-/obj/item/mmi/posibrain/inteq/Initialize(mapload)
-	. = ..()
 	laws = new /datum/ai_laws/inteq_override()
-	radio.on = 0
+
+/obj/item/mmi/posibrain/inteq/Initialize(mapload, inside_chassis = FALSE)
+	. = ..()
+	radio.on = FALSE

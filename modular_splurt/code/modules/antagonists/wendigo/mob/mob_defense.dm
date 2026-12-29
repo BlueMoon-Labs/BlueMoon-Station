@@ -104,8 +104,8 @@
 /mob/living/carbon/wendigo/Knockdown(amount, updating = TRUE, ignore_canstun = FALSE)
 	return ..(amount*physiology.stun_mod, updating, ignore_canstun)
 
-/mob/living/carbon/wendigo/Unconscious(amount, updating, ignore_canunconscious)
-	return ..(amount*physiology.stun_mod, updating, ignore_canunconscious)
+/mob/living/carbon/wendigo/Unconscious(amount, updating, ignore_canunconscious, source)
+	return ..(amount * physiology.stun_mod, updating, ignore_canunconscious, source)
 
 /mob/living/carbon/wendigo/bleed(amt)
 	return ..(amt*physiology.bleed_mod)

@@ -105,6 +105,7 @@
 	RegisterSignal(parent, COMSIG_NANITE_CHECK_VIRAL_PREVENTION, PROC_REF(check_viral_prevention))
 
 	if(isliving(parent))
+		RegisterSignal(parent, COMSIG_LIVING_MEDICAL_SCAN, PROC_REF(on_medical_scan))
 		RegisterSignal(parent, COMSIG_ATOM_EMP_ACT, PROC_REF(on_emp))
 		RegisterSignal(parent, COMSIG_MOB_DEATH, PROC_REF(on_death))
 		RegisterSignal(parent, COMSIG_MOB_ALLOWED, PROC_REF(check_access))
@@ -134,6 +135,7 @@
 								COMSIG_NANITE_SET_REGEN,
 								COMSIG_NANITE_ADD_PROGRAM,
 								COMSIG_NANITE_SCAN,
+								COMSIG_LIVING_MEDICAL_SCAN,
 								COMSIG_NANITE_SYNC,
 								COMSIG_NANITE_SET_NEED_SYNC,
 								COMSIG_ATOM_EMP_ACT,
@@ -385,8 +387,9 @@
 		NP.on_emp(severity)
 	set_need_sync(TRUE)
 
-/datum/component/nanites/proc/on_shock(datum/source, shock_damage, siemens_coeff = 1, flags = NONE)
-	if(shock_damage < 1)
+/datum/component/nanites/proc/on_shock(datum/source, shock_damage, shock_source, siemens_coeff = 1, flags = NONE)
+	SIGNAL_HANDLER
+	if(shock_damage < 1 || QDELETED(src) || source != host_mob || QDELETED(host_mob))
 		return
 
 	if(!HAS_TRAIT_NOT_FROM(host_mob, TRAIT_SHOCKIMMUNE, "nanites"))//Another shock protection must protect nanites too, but nanites protect only host
@@ -503,6 +506,16 @@
 	if(host_mob.stat == DEAD)
 		research_value *= 0.75
 	SSresearch.science_tech.add_point_list(list(TECHWEB_POINT_TYPE_NANITES = research_value))
+
+/datum/component/nanites/proc/on_medical_scan(mob/living/body, datum/medical_scan/scan)
+	SIGNAL_HANDLER
+	if(body == host_mob && !stealth && (scan.mode & MEDICAL_SCAN_HEALTH))
+		scan.offer(src, PROC_REF(read_medical_scan))
+
+/datum/component/nanites/proc/read_medical_scan(mob/living/body, datum/medical_scan/scan)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(body == host_mob && !stealth)
+		scan.add_diagnosis(span_info("<b>Обнаружены наниты</b>"))
 
 /datum/component/nanites/proc/nanite_scan(datum/source, mob/user, full_scan)
 	if(!full_scan)

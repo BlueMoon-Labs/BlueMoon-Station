@@ -117,7 +117,7 @@
 			return FALSE
 		// Биогенератор даёт синтетику полноценное пищеварение: еда метаболизируется как у органиков.
 		if(istype(R, /datum/reagent/consumable) && !HAS_TRAIT(owner, TRAIT_NO_PROCESS_FOOD))
-			if(istype(owner.getorganslot(ORGAN_SLOT_STOMACH), /obj/item/organ/stomach/ipc/biogenerator))
+			if(SEND_SIGNAL(owner, COMSIG_CARBON_PROCESS_FOOD, R) & COMPONENT_FOOD_SUPPORTED)
 				return FALSE
 		return TRUE
 	return !(R.chemical_flags & REAGENT_ORGANIC_PROCESS)

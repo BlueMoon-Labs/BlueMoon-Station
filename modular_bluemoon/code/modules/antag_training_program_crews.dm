@@ -37,7 +37,8 @@
 		qdel(implant)
 	var/species = species_type || original_species
 	if(species_type || body.dna.species.type != species)
-		body.set_species(species)
+		if(!body.set_species(species))
+			return
 	restore_look(session, body)
 	var/name_before_kit = body.real_name
 	body.equipOutfit(kits[choice])
@@ -54,11 +55,13 @@
 	var/look_name = (!session.character_preferences && session.return_name) || original_look["real_name"]
 	if(body.real_name != look_name)
 		body.fully_replace_character_name(null, look_name)
-	var/eyes_type = body.dna.species.mutanteyes
+	var/datum/species/form = body.dna.species
 	var/obj/item/organ/eyes/eyes = body.getorganslot(ORGAN_SLOT_EYES)
+	var/eyes_type = form.resolve_organ_type(ORGAN_SLOT_EYES)
 	if(eyes_type && eyes?.type != eyes_type)
-		var/obj/item/organ/eyes/fresh_eyes = new eyes_type
-		fresh_eyes.Insert(body, drop_if_replaced = FALSE)
+		form.grant_species_organ(body, ORGAN_SLOT_EYES, eyes)
+		if(!form.is_active_on(body))
+			return
 	body.update_body()
 	body.update_hair()
 

@@ -564,8 +564,11 @@
 	var/fx_on = speech_fx_allowed(prefs)
 	var/list/tint = fx_on ? base_tint() : null
 	if(tint)
+		// Полная матрица сохраняет внешнюю alpha. Нулевой множитель сделал бы реплику невидимой после появления.
+		message.color = null
+		message.alpha = 255
 		message.color = tint
-		// Присваивание матрицы проставило alpha из неё, а реплика должна проявиться с нуля
+		// Теперь alpha меняет прозрачность внутри матрицы, оставляя внешний множитель единичным.
 		message.alpha = 0
 	var/appear_time = play_appear(anim_mode, complete_text, lifespan, tint)
 	if(fx_on)
@@ -594,8 +597,8 @@
 /**
  * Запускает анимацию появления и возвращает её длительность.
  *
- * Прозрачность цветовой матрицы и alpha образа BYOND хранит одним значением: animate(alpha = 255)
- * стёр бы прозрачность оттенка, поэтому проявление идёт до прозрачности оттенка.
+ * animate(alpha) меняет прозрачность полной матрицы, поэтому проявление идёт до
+ * прозрачности оттенка. Внешний множитель alpha перед её установкой должен быть единичным.
  */
 /datum/chatmessage/proc/play_appear(anim_mode, complete_text, lifespan = CHAT_MESSAGE_LIFESPAN, list/tint)
 	var/rest_alpha = round(255 * (tint ? tint[16] : opacity_mult))
@@ -635,7 +638,10 @@
 			var/rest_color = tint || (opacity_mult < 1 ? fx_matrix(1, 1, 1) : color_matrix_identity())
 			var/white = CHAT_MESSAGE_FLASH_WHITE
 			var/keep = 1 - white
-			message.color = list(keep,0,0,0, 0,keep,0,0, 0,0,keep,0, 0,0,0,rest_alpha / 255, white,white,white,0)
+			message.color = null
+			message.alpha = 255
+			// Перекрёстный член сохраняет полную матрицу: иначе её alpha повторно умножилась бы на прозрачность оттенка.
+			message.color = list(keep,0,0,CHAT_MESSAGE_FX_ALPHA_ANCHOR, 0,keep,0,0, 0,0,keep,0, 0,0,0,0, white,white,white,0)
 			animate(message, color = rest_color, time = CHAT_MESSAGE_FLASH_TIME, easing = QUAD_EASING | EASE_OUT)
 			animate(message, alpha = rest_alpha, time = CHAT_MESSAGE_SPAWN_TIME, flags = ANIMATION_PARALLEL)
 			return CHAT_MESSAGE_FLASH_TIME

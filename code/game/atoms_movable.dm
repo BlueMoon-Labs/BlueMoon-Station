@@ -866,9 +866,11 @@
 *	Unless you are doing something very specific, these are the ones you want to use.
 */
 
-/// Gets or creates the relevant language holder. For mindless atoms, gets the local one. For atom with mind, gets the mind one.
-/atom/movable/proc/get_language_holder(get_minds = TRUE)
+// Возвращает хранилище языков; при create = FALSE отсутствие хранилища не создаёт его заново.
+/atom/movable/proc/get_language_holder(get_minds = TRUE, create = TRUE)
 	RETURN_TYPE(/datum/language_holder)
+	if(!language_holder && !create)
+		return null
 	if(QDELING(src))
 		// Destroy() can still hand its holder on (a bot ejecting its pAI moves the mind languages).
 		if(language_holder)

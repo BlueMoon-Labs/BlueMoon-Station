@@ -252,9 +252,8 @@
 
 	// Priority 2: use plasma from internal plasma storage.
 	// (just in case someone would ever use this implant system to make cyber-alien ops with jetpacks and taser arms)
-	if(owner.getPlasma() >= num*100)
+	if(spend ? owner.usePlasma(num * 100) : owner.getPlasma() >= num * 100)
 		if(spend)
-			owner.adjustPlasma(-num*100)
 			last_thrust_time = world.time
 		return TRUE
 

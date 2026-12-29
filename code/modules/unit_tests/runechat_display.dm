@@ -65,15 +65,19 @@
 		var/datum/chatmessage/fx_probe/plain = new(list())
 		allocated += plain
 		plain.opacity_mult = 0.5
+		plain.message.alpha = 0
 		plain.run_animations(mode, prefs, 5 SECONDS, "<span class='center maptext'>текст</span>")
-		TEST_ASSERT(abs(plain.message.alpha - 127) <= 1, "обычная реплика при появлении [mode] проявилась до [plain.message.alpha] вместо половины")
+		var/plain_alpha = plain.white_pixel_alpha()
+		TEST_ASSERT(abs(plain_alpha - 127) <= 1, "обычная реплика при появлении [mode] проявилась до [plain_alpha] вместо половины")
 
 		var/datum/chatmessage/fx_probe/whisper = new(list(SPAN_WHISPER))
 		allocated += whisper
 		whisper.opacity_mult = 0.5
+		whisper.message.alpha = 0
 		whisper.run_animations(mode, prefs, 5 SECONDS, "<span class='center maptext'>текст</span>")
-		TEST_ASSERT(abs(whisper.message.alpha - round(255 * 0.35)) <= 1, "шёпот при появлении [mode] проявился до [whisper.message.alpha], прозрачности не сложились")
 		var/list/settled = whisper.message.color
+		var/effective_alpha = whisper.white_pixel_alpha()
+		TEST_ASSERT(abs(effective_alpha - round(255 * 0.35)) <= 1, "шёпот при появлении [mode] проявился до [effective_alpha], прозрачности не сложились")
 		TEST_ASSERT(islist(settled) && abs(settled[16] - 0.35) < 0.01, "шёпот при появлении [mode] пришёл к цвету [json_encode(settled)]")
 
 	var/datum/chatmessage/fx_probe/probe = new(list())

@@ -8,6 +8,7 @@
 	desc = "You shouldn't see this! Adminhelp and report this as an issue on github!"
 	zone = BODY_ZONE_R_LEG
 	organ_flags = ORGAN_SYNTHETIC
+	limb_socket = LIMB_SOCKET_AUGMENT
 	icon_state = "implant-toolkit"
 	w_class = WEIGHT_CLASS_NORMAL
 	/// While implanted, this augment binds both leg slots and can be extracted from either leg.
@@ -38,12 +39,6 @@
 		return list(ORGAN_SLOT_LEFT_LEG_AUG, ORGAN_SLOT_RIGHT_LEG_AUG)
 	return ..()
 
-/// Dual-leg augments display their overlay (if any) on both limbs.
-/obj/item/organ/cyberimp/leg/get_bodypart_zones()
-	if(is_dual_leg_implant())
-		return list(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
-	return ..()
-
 /// A dual-leg implant counts as being inside either leg, so it can be extracted from both.
 /obj/item/organ/cyberimp/leg/occupies_zone(target_zone)
 	if(is_dual_leg_implant())
@@ -51,7 +46,7 @@
 	return ..()
 
 /// Surgery may install a dual-leg implant into either leg; it takes over both afterwards.
-/obj/item/organ/cyberimp/leg/can_insert_into_zone(target_zone)
+/obj/item/organ/cyberimp/leg/can_insert_into_zone(target_zone, mob/living/carbon/target)
 	if(is_dual_leg_implant())
 		return target_zone == BODY_ZONE_L_LEG || target_zone == BODY_ZONE_R_LEG
 	return ..()
@@ -105,15 +100,6 @@
 	// Импульс бьёт по моторным нервам: носитель перестаёт держать направление.
 	owner.Confused(20 SECONDS + severity * 5)
 	emp_self_activate(severity)
-
-/// ЭМИ прожигает конечность(и), в которую вживлён имплант.
-/obj/item/organ/cyberimp/leg/proc/emp_damage_limbs(severity)
-	if(!owner)
-		return
-	for(var/limb_zone in get_bodypart_zones())
-		var/obj/item/bodypart/L = owner.get_bodypart(limb_zone)
-		if(L)
-			L.receive_damage(brute = severity / 20, burn = severity / 10)
 
 /// Переопределяется имплантами, чьи способности могут сработать сами от импульса.
 /obj/item/organ/cyberimp/leg/proc/emp_self_activate(severity)

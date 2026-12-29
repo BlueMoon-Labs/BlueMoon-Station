@@ -48,11 +48,18 @@
 	var/emagged = FALSE
 	var/hack_software = FALSE //Will be able to use hacking actions
 	var/interaction_range = 7			//wireless control range
+	var/obj/item/mmi/mmi
 
 	typing_indicator_state = /obj/effect/overlay/typing_indicator/machine
 
 	vocal_bark_id = "synth"
 	vocal_pitch_range = 0.1
+
+// Эту возможность регистрируют только потребители активной мощности станции.
+/mob/living/silicon/proc/on_station_power_query(mob/living/silicon/target)
+	SIGNAL_HANDLER
+	if(target == src && !QDELETED(src))
+		return POWER_CAP_STATION_ACTIVE
 
 /mob/living/silicon/Initialize(mapload)
 	. = ..()
@@ -70,7 +77,18 @@
 	AddElement(/datum/element/flavor_text, "", "Temporary Flavor Text", "This should be used only for things pertaining to the current round!", _save_key = null)
 	AddElement(/datum/element/flavor_text, _name = "OOC Notes", _addendum = "Put information on ERP/vore/lewd-related preferences here. THIS SHOULD NOT CONTAIN REGULAR FLAVORTEXT!!", _save_key = "ooc_notes", _examine_no_preview = TRUE)
 
+/mob/living/silicon/Exited(atom/movable/gone, atom/newloc)
+	if(gone == mmi)
+		if(mmi.brainmob)
+			mmi.UnregisterSignal(mmi.brainmob, COMSIG_MOB_PRE_PLAYER_CHANGE)
+		mmi = null
+	return ..()
+
 /mob/living/silicon/Destroy()
+	// Если получателя удалили из предварительного сигнала, личность ещё находится в устройстве.
+	if(!QDELETED(mmi) && mmi.loc == src && (mmi.brainmob?.mind || mmi.brainmob?.key || mmi.brainmob?.client))
+		mmi.forceMove(drop_location())
+	mmi = null
 	QDEL_NULL(radio)
 	QDEL_NULL(aicamera)
 	QDEL_NULL(builtInCamera)

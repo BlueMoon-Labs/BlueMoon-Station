@@ -1,5 +1,6 @@
 import { useBackend } from '../../../backend';
-import { Box, Button, Dropdown, Section, Stack } from '../../../components';
+import { Box, Button, Dropdown, NoticeBox, Section, Stack } from '../../../components';
+import { AnatomyPreview, type AnatomyRow } from '../AnatomyPreview';
 import { FieldRow, SelectRow, TabDataMissing } from '../components';
 
 interface LimbRow {
@@ -12,6 +13,7 @@ interface OrganOption {
   id: string;
   label: string;
   cost: number;
+  desc?: string;
 }
 
 interface OrganGroup {
@@ -30,11 +32,15 @@ interface ImplantRow {
   cost: number;
   selected: boolean;
   locked: boolean;
+  organ?: boolean;
   lockReason?: string;
 }
 
 interface ModsData {
   balance: number;
+  organBalance: number;
+  organBudget: number;
+  anatomy: AnatomyRow[];
   limbs: LimbRow[];
   limbKinds: string[];
   limbBrands: string[];
@@ -67,7 +73,7 @@ const KIND_LABELS: Record<string, string> = {
   Amputated: 'Ампутирована',
 };
 
-const costLabel = (cost: number): string => (cost > 0 ? ` (${cost} оч.)` : '');
+const costLabel = (cost: number): string => cost < 0 ? ' (+' + -cost + ' оч.)' : cost > 0 ? ' (-' + cost + ' оч.)' : ' (бесплатно)';
 
 const limbKindLabel = (kind: string, mods: ModsData): string => {
   const label = KIND_LABELS[kind] || kind;
@@ -104,7 +110,7 @@ export const ModificationsTab = () => {
       <Stack mb={1} wrap>
         <Stack.Item>
           <Box inline bold mr={1}>
-            Очков осталось:
+            Очки особенностей:
           </Box>
           <Box inline color={balance < 0 ? 'bad' : undefined}>
             {balance}
@@ -134,6 +140,18 @@ export const ModificationsTab = () => {
         </Stack.Item>
       </Stack>
 
+      {mods.organBalance < 0 ? (
+        <NoticeBox danger>
+          Превышен бюджет органов. Снимите часть модификаций перед входом в раунд.
+          Сохранённый выбор остаётся доступен для редактирования.
+        </NoticeBox>
+      ) : null}
+      <Box mb={1}>
+        <Box bold color={mods.organBalance < 0 ? 'bad' : 'good'} mb={1}>
+          Очки органов: {mods.organBalance} (базовый запас: {mods.organBudget})
+        </Box>
+      </Box>
+      <AnatomyPreview organs={mods.anatomy || []} />
       <Section title="Конечности">
         <Box color="label" mb={1}>
           {mods.prostheticBonus > 0
@@ -179,7 +197,8 @@ export const ModificationsTab = () => {
 
       <Section title="Органы">
         <Box bold color="label" mb={1}>
-          Кибернетические органы стоят очков квирков, обычные - бесплатно.
+          Замены органов и кибернетические модули используют отдельный бюджет: {mods.organBudget} очков.
+          Слабые батареи возвращают очки, улучшенные расходуют их.
         </Box>
         {mods.organs.map((group) =>
           group.locked ? (
@@ -197,6 +216,7 @@ export const ModificationsTab = () => {
               }))}
               action="set_organ"
               params={{ slot: group.slot }}
+              tooltip={group.options.find((option) => option.id === group.selected)?.desc}
             />
           )
         )}
@@ -208,6 +228,7 @@ export const ModificationsTab = () => {
             <Stack.Item grow>
               <Box bold={implant.selected}>{implant.label}</Box>
               <Box color="label">{implant.desc}</Box>
+              <Box color="label">{implant.organ ? 'Бюджет органов' : 'Очки особенностей'}</Box>
             </Stack.Item>
             <Stack.Item width="70px" textAlign="right">
               <Box color={implant.cost > 0 ? 'bad' : 'label'}>

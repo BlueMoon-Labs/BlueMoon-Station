@@ -1,74 +1,81 @@
-/obj/item/mod/control/transfer_ai(interaction, mob/user, mob/living/silicon/ai/intAI, obj/item/aicard/card)
-	. = ..()
-	if(!.)
-		return
-	if(!is_open()) //mod must be open
-		balloon_alert(user, "suit must be open to transfer!")
-		return
-	switch(interaction)
-		if(AI_TRANS_TO_CARD)
-			if(!ai)
-				balloon_alert(user, "no AI in suit!")
-				return
-			if(!isAI(ai))
-				balloon_alert(user, "onboard AI cannot fit in this card!")
-				return
-			balloon_alert(user, "transferring to card...")
-			if(!do_after(user, 5 SECONDS, target = src))
-				balloon_alert(user, "interrupted!")
-				return
-			if(!ai)
-				return
-			intAI = ai
-			intAI.ai_restore_power()//So the AI initially has power.
-			intAI.control_disabled = TRUE
-			intAI.radio_enabled = FALSE
-			intAI.disconnect_shell()
-			intAI.forceMove(card)
-			card.AI = intAI
-			for(var/datum/action/action as anything in actions)
-				action.Remove(intAI)
-			intAI.controlled_equipment = null
-			intAI.remote_control = null
-			balloon_alert(intAI, "transferred to a card")
-			balloon_alert(user, "AI transferred to card")
-			ai = null
+/obj/item/mod/control/proc/can_transfer_card(mob/user, obj/item/aicard/card, mob/living/silicon/ai/pilot, to_card, datum/mind/person)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(QDELETED(src) || !is_open() || QDELETED(pilot) || QDELETED(card) || card.flush || QDELETED(user) || user.incapacitated() || !user.Adjacent(src) || card.loc != user || !user.is_holding(card))
+		return FALSE
+	var/mob/living/silicon/operator_body = pilot.deployed_shell || pilot
+	if(QDELETED(operator_body) || operator_body.mind != person || (person && (QDELETED(person) || person.current != operator_body)))
+		return FALSE
+	if(to_card)
+		return ai == pilot && pilot.loc == src && !card.AI
+	return !ai && card.AI == pilot && pilot.loc == card && !pilot.stat && operator_body.client
 
-		if(AI_TRANS_FROM_CARD) //Using an AI card to upload to the suit.
-			intAI = card.AI
-			if(!intAI)
-				balloon_alert(user, "no AI in card!")
-				return
-			if(ai)
-				balloon_alert(user, "already has AI!")
-				return
-			if(intAI.deployed_shell) //Recall AI if shelled so it can be checked for a client
-				intAI.disconnect_shell()
-			if(intAI.stat || !intAI.client)
-				balloon_alert(user, "AI unresponsive!")
-				return
-			balloon_alert(user, "transferring to suit...")
-			if(!do_after(user, 5 SECONDS, target = src))
-				balloon_alert(user, "interrupted!")
-				return
-			if(ai)
-				return
-			balloon_alert(user, "AI transferred to suit")
-			ai_enter_mod(intAI)
-			card.AI = null
+/obj/item/mod/control/transfer_ai(interaction, mob/user, mob/living/silicon/ai/intAI, obj/item/aicard/card)
+	if(!..() || QDELETED(card) || QDELETED(user) || !user.is_holding(card))
+		return FALSE
+	if(!is_open())
+		balloon_alert(user, "откройте панель костюма!")
+		return FALSE
+	var/to_card = interaction == AI_TRANS_TO_CARD
+	if(to_card)
+		if(!isAI(ai))
+			balloon_alert(user, ai ? "этот ИИ несовместим с картой!" : "в костюме нет ИИ!")
+			return FALSE
+		intAI = ai
+	else if(interaction == AI_TRANS_FROM_CARD)
+		if(ai || !card.AI || intAI != card.AI)
+			balloon_alert(user, ai ? "в костюме уже есть ИИ!" : "на карте нет ИИ!")
+			return FALSE
+	else
+		return FALSE
+	var/mob/living/silicon/operator_body = intAI.deployed_shell || intAI
+	var/datum/callback/check = CALLBACK(src, PROC_REF(can_transfer_card), user, card, intAI, to_card, operator_body.mind)
+	if(!check.Invoke())
+		balloon_alert(user, "перенос ИИ недоступен!")
+		return FALSE
+	balloon_alert(user, to_card ? "начат перенос на карту…" : "начат перенос в костюм…")
+	if(!do_after(user, 5 SECONDS, target = src, extra_checks = check) || !check.Invoke() || !intAI.disconnect_shell() || !check.Invoke())
+		if(!QDELETED(user) && !QDELETED(src))
+			balloon_alert(user, "перенос прерван!")
+		return FALSE
+	if(to_card)
+		intAI.forceMove(card)
+		if(QDELETED(intAI) || QDELETED(card) || intAI.loc != card || card.AI)
+			return FALSE
+		card.AI = intAI
+		intAI.ai_restore_power()
+		intAI.set_control_disabled(TRUE)
+		intAI.radio_enabled = FALSE
+		for(var/datum/action/action as anything in actions)
+			action.Remove(intAI)
+		intAI.controlled_equipment = null
+		intAI.remote_control = null
+		if(ai == intAI)
+			ai = null
+		balloon_alert(intAI, "вы перенесены на карту")
+		balloon_alert(user, "ИИ перенесён на карту")
+		return TRUE
+	if(!ai_enter_mod(intAI))
+		return FALSE
+	if(!QDELETED(card) && card.AI == intAI)
+		card.AI = null
+	balloon_alert(user, "ИИ перенесён в костюм")
+	return TRUE
 
 /obj/item/mod/control/proc/ai_enter_mod(mob/living/silicon/ai/new_ai)
-	new_ai.control_disabled = FALSE
+	new_ai.forceMove(src)
+	if(QDELETED(src) || QDELETED(new_ai) || new_ai.loc != src || ai)
+		return FALSE
+	ai = new_ai
+	new_ai.set_control_disabled(FALSE)
 	new_ai.radio_enabled = TRUE
 	new_ai.ai_restore_power()
 	new_ai.cancel_camera()
 	new_ai.controlled_equipment = src
 	new_ai.remote_control = src
-	new_ai.forceMove(src)
-	ai = new_ai
-	balloon_alert(new_ai, "transferred to a suit")
+	balloon_alert(new_ai, "вы перенесены в костюм")
 	for(var/datum/action/action as anything in actions)
 		action.Grant(ai)
+	return TRUE
 
 /**
  * Simple proc to insert the pAI into the MODsuit.
@@ -88,7 +95,7 @@
 	return connect_pai(card)
 
 /obj/item/mod/control/proc/can_insert_pai(obj/item/paicard/card, mob/user)
-	if(ai || !can_install_pai || QDELETED(card) || !user.Adjacent(src))
+	if(ai || !can_install_pai || QDELETED(card) || QDELETED(user) || !user.Adjacent(src) || !user.is_holding(card))
 		return FALSE
 	if(!card.pai?.mind || card.pai.holoform || card.pai.loc != card)
 		balloon_alert(user, "pAI must be folded and responsive!")

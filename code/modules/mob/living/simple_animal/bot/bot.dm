@@ -1036,7 +1036,7 @@ Pass a positive integer as an argument to override a bot's default speed.
 /mob/living/simple_animal/bot/proc/ejectpai(mob/user = null, announce = 1)
 	if(paicard)
 		if(mind && paicard.pai)
-			mind.transfer_to(paicard.pai)
+			mind.transfer_to(paicard.pai, allow_deleting_source = TRUE)
 		else if(paicard.pai)
 			transfer_ckey(paicard.pai)
 		else

@@ -1,38 +1,60 @@
-/////AUGMENTATION SURGERIES//////
-//SURGERY STEPS
-
+// До ожидания запоминаем предмет, даже когда хирург держит контейнер.
 /datum/surgery_step/replace_limb
 	name = "Заменить Конечность"
 	implements = list(/obj/item/bodypart = 100, /obj/item/organ_storage = 100)
 	time = 32
-	var/obj/item/bodypart/L = null // L because "limb"
+	changes_limb = TRUE
+	var/obj/item/bodypart/graft
+	var/replace_existing = TRUE
+
+/datum/surgery_step/replace_limb/proc/select_graft(obj/item/tool, mob/living/carbon/target, datum/surgery/surgery)
+	graft = null
+	if(istype(tool, /obj/item/organ_storage))
+		if(length(tool.contents) != 1 || !isbodypart(tool.contents[1]))
+			return FALSE
+		graft = tool.contents[1]
+	else if(isbodypart(tool))
+		graft = tool
+	return !QDELETED(graft) && !graft.owner && !istype(graft, /obj/item/bodypart/l_leg/naga_tail) \
+		&& graft.compatible_limb_slot(target, surgery.operated_limb_id, replace_existing, replace_existing)
+
 /datum/surgery_step/replace_limb/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	if(istype(surgery.operated_bodypart, /obj/item/bodypart/l_leg/naga_tail))
 		to_chat(user, span_warning("Опорный хвост пересаживают через доступ в области паха."))
 		return -1
-	if(istype(tool, /obj/item/organ_storage) && istype(tool.contents[1], /obj/item/bodypart))
-		tool = tool.contents[1]
-	var/obj/item/bodypart/aug = tool
-	if(!aug.is_robotic_limb() && !aug.forcereplace) // forcereplace used here to allow for replacing limbs with synthflesh variants
-		to_chat(user, "<span class='warning'>That's not an augment, silly!</span>")
+	if(!select_graft(tool, target, surgery) || (!graft.is_robotic_limb() && !graft.forcereplace))
+		to_chat(user, span_warning("Для выбранного места нужен совместимый протез."))
 		return -1
-	if(aug.body_zone != target_zone)
-		to_chat(user, "<span class='warning'>[tool] isn't the right type for [parse_zone(target_zone)].</span>")
-		return -1
-	L = surgery.operated_bodypart
-	if(L)
-		if(aug.is_robotic_limb())
-			display_results(user, target, "<span class ='notice'>You begin to augment [target]'s [parse_zone(user.zone_selected)]...</span>",
-				"[user] begins to augment [target]'s [parse_zone(user.zone_selected)] with [aug].",
-				"[user] begins to augment [target]'s [parse_zone(user.zone_selected)].")
-		else
-			display_results(user, target, "<span class ='notice'>You begin to replace [target]'s [parse_zone(user.zone_selected)]...</span>",
-				"[user] begins to replace [target]'s [parse_zone(user.zone_selected)] with [aug].",
-				"[user] begins to replace [target]'s [parse_zone(user.zone_selected)].")
-	else
-		user.visible_message("[user] looks for [target]'s [parse_zone(user.zone_selected)].", "<span class ='notice'>You look for [target]'s [parse_zone(user.zone_selected)]...</span>")
+	display_results(user, target, span_notice("Вы готовите [graft] к установке [target]."),
+		"[user] готовит [graft] к установке [target].", "[user] оперирует [target].")
 
-//ACTUAL SURGERIES
+/datum/surgery_step/replace_limb/selection_valid(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
+	if(!graft)
+		return !replace_existing && !istype(tool, /obj/item/organ_storage)
+	if(QDELETED(graft) || graft.owner || !surgical_item_matches(tool, graft))
+		return FALSE
+	if(replace_existing ? (!graft.is_robotic_limb() && !graft.forcereplace) : graft.graft_rejection(target) < 0)
+		return FALSE
+	return graft.compatible_limb_slot(target, surgery.operated_limb_id, replace_existing, replace_existing)
+
+/datum/surgery_step/replace_limb/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
+	if(QDELETED(graft) || graft.owner || QDELETED(tool) || QDELETED(surgery) || surgery.target != target || !surgery.has_current_target())
+		return FALSE
+	if(user.get_active_held_item() != tool || !selection_valid(user, target, target_zone, tool, surgery))
+		return FALSE
+	if(tool == graft && !user.temporarilyRemoveItemFromInventory(tool))
+		return FALSE
+	var/slot_id = surgery.operated_limb_id
+	if(QDELETED(graft) || graft.loc != (tool == graft ? user : tool) || QDELETED(surgery) || !surgery.has_current_target() || !graft.attach_limb(target, replace_existing, slot_id, replace_existing))
+		if(!QDELETED(graft) && !graft.owner && !QDELETED(user) && tool == graft && graft.loc == user)
+			user.put_in_hands(graft)
+		return FALSE
+	display_results(user, target, span_notice("Вы устанавливаете [graft] пациенту [target]."),
+		"[user] устанавливает [graft] пациенту [target].", "[user] завершает операцию на [target].")
+	if(replace_existing)
+		log_combat(user, target, "augmented", addition = "by giving them a new [parse_zone(target_zone)] INTENT: [uppertext(user.a_intent)]")
+	return TRUE
+
 /datum/surgery/augmentation
 	name = "Augmentation"
 	steps = list(/datum/surgery_step/incise, /datum/surgery_step/clamp_bleeders, /datum/surgery_step/retract_skin, /datum/surgery_step/replace_limb)
@@ -44,8 +66,8 @@
 	icon_state = "surgery_any"
 	radial_priority = SURGERY_RADIAL_PRIORITY_OTHER_THIRD
 
-/datum/surgery/augmentation/can_start(mob/user, mob/living/carbon/target, obj/item/tool)
-	if(istype(target.get_bodypart(user.zone_selected), /obj/item/bodypart/l_leg/naga_tail))
+/datum/surgery/augmentation/can_start(mob/user, mob/living/carbon/target, obj/item/tool, limb_id)
+	if(istype(get_target_bodypart(target, user.zone_selected, limb_id), /obj/item/bodypart/l_leg/naga_tail))
 		return FALSE
 	return ..()
 
@@ -53,26 +75,3 @@
 /datum/surgery/augmentation/synth
 	requires_bodypart_type = BODYPART_HYBRID
 	steps = list(/datum/surgery_step/mechanic_open, /datum/surgery_step/pry_off_plating, /datum/surgery_step/cut_wires, /datum/surgery_step/prepare_electronics, /datum/surgery_step/replace_limb)
-
-//SURGERY STEP SUCCESSES
-/datum/surgery_step/replace_limb/success(mob/user, mob/living/carbon/target, target_zone, obj/item/bodypart/tool, datum/surgery/surgery)
-	if(L)
-		if(istype(tool, /obj/item/organ_storage))
-			tool.icon_state = initial(tool.icon_state)
-			tool.desc = initial(tool.desc)
-			tool.cut_overlays()
-			tool = tool.contents[1]
-		if(istype(tool) && user.temporarilyRemoveItemFromInventory(tool))
-			tool.replace_limb(target, TRUE)
-		if(tool.is_robotic_limb())
-			display_results(user, target, "<span class='notice'>You successfully augment [target]'s [parse_zone(target_zone)].</span>",
-				"[user] successfully augments [target]'s [parse_zone(target_zone)] with [tool]!",
-				"[user] successfully augments [target]'s [parse_zone(target_zone)]!")
-		else
-			display_results(user, target, "<span class='notice'>You successfully replace [target]'s [parse_zone(target_zone)].</span>",
-				"[user] successfully replaces [target]'s [parse_zone(target_zone)] with [tool]!",
-				"[user] successfully replaces [target]'s [parse_zone(target_zone)]!")
-		log_combat(user, target, "augmented", addition="by giving them a new [parse_zone(target_zone)] INTENT: [uppertext(user.a_intent)]")
-	else
-		to_chat(user, "<span class='warning'>[target] has no organic [parse_zone(target_zone)] there!</span>")
-	return TRUE

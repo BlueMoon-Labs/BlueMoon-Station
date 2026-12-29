@@ -162,13 +162,13 @@
 		features["wings_color"] = features["mcolor"]
 	if(hair_choice in list("Волосы", "Борода", "Оба"))
 		alterer.dna.features["slime_independent_hair"] = TRUE
-		alterer.dna.species.hair_color = null
 		if(hair_choice in list("Волосы", "Оба"))
 			alterer.hair_color = sanitized
 			alterer.dna.update_ui_block(DNA_HAIR_COLOR_BLOCK)
 		if(hair_choice in list("Борода", "Оба"))
 			alterer.facial_hair_color = sanitized
 			alterer.dna.update_ui_block(DNA_FACIAL_HAIR_COLOR_BLOCK)
+		SEND_SIGNAL(alterer, COMSIG_HUMAN_BODY_FORM_CHANGED)
 	alterer.icon_render_key = null
 	alterer.update_body()
 	alterer.update_hair()
@@ -204,7 +204,7 @@
 				return
 			var/sanitized = sanitize_hexcolor(new_hair_color, 6)
 			alterer.dna.features["slime_independent_hair"] = TRUE
-			alterer.dna.species.hair_color = null
+			SEND_SIGNAL(alterer, COMSIG_HUMAN_BODY_FORM_CHANGED)
 			if(hair_area in list("Волосы", "Оба"))
 				alterer.hair_color = sanitized
 				alterer.dna.update_ui_block(DNA_HAIR_COLOR_BLOCK)
@@ -476,26 +476,20 @@
 			return
 		if(key == "taur" && !istype(GLOB.taur_list[selected], /datum/sprite_accessory/taur/naga))
 			return
+	if(key == "horns" && selected != "None")
+		var/horn_color = tgui_input_color(alterer, "Выберите цвет рогов:", "Мутантные части", "#[features["horns_color"] || features["mcolor"]]")
+		if(!horn_color || !can_alter(alterer) || features != alterer.dna.features)
+			return
+		features["horns_color"] = sanitize_hexcolor(horn_color, 6)
+	features[key] = selected
 	if(key == "legs")
-		features[key] = selected
 		alterer.dna.species.mutant_bodyparts[key] = selected
-		if(selected == "Digitigrade" || selected == "Avian")
-			alterer.dna.species.species_traits |= DIGITIGRADE
-			alterer.Digitigrade_Leg_Swap(FALSE)
-		else
-			alterer.dna.species.species_traits -= DIGITIGRADE
-			alterer.Digitigrade_Leg_Swap(TRUE)
-	else
-		if(key == "horns" && selected != "None")
-			var/horn_color = tgui_input_color(alterer, "Выберите цвет рогов:", "Мутантные части", "#[features["horns_color"] || features["mcolor"]]")
-			if(!horn_color || !can_alter(alterer))
-				return
-			features["horns_color"] = sanitize_hexcolor(horn_color, 6)
-		features[key] = selected
-		if(key == "mam_tail" && selected != "None")
-			features["taur"] = "None"
-		else if(key == "taur" && selected != "None")
-			features["mam_tail"] = "None"
+	else if(key == "mam_tail" && selected != "None")
+		features["taur"] = "None"
+	else if(key == "taur" && selected != "None")
+		features["mam_tail"] = "None"
+	if(key == "legs" || key == "mam_tail" || key == "taur")
+		SEND_SIGNAL(alterer, COMSIG_HUMAN_BODY_FORM_CHANGED, key == "legs")
 	alterer.icon_render_key = null
 	alterer.update_body()
 	alterer.update_body_parts()

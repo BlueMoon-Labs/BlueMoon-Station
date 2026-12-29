@@ -41,6 +41,8 @@
 	brutemod = 0.75
 	mutanteyes = /obj/item/organ/eyes/night_vision/zombie
 	blacklisted_quirks = list(/datum/quirk/nonviolent)
+	organ_additions = list(ORGAN_SLOT_ZOMBIE = /obj/item/organ/infection/romerol)
+	species_signals = list(COMSIG_CARBON_CHECK_LIMB_STAMINA = PROC_REF(block_limb_stamina))
 	var/heal_rate = 5
 	var/regen_cooldown = 0
 
@@ -74,31 +76,10 @@
 	if(!C.InCritical() && prob(4))
 		playsound(C, pick(spooks), 50, TRUE, 10)
 
-//Congrats you somehow died so hard you stopped being a zombie
-/datum/species/zombie/infectious/spec_death(gibbed, mob/living/carbon/C)
-	. = ..()
-	var/obj/item/organ/zombie_infection/infection
-	infection = C.getorganslot(ORGAN_SLOT_ZOMBIE)
-	if(infection)
-		qdel(infection)
-
-/datum/species/zombie/infectious/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	. = ..()
-
-	// Deal with the source of this zombie corruption
-	//  Infection organ needs to be handled separately from mutant_organs
-	//  because it persists through species transitions
-	var/obj/item/organ/zombie_infection/infection
-	infection = C.getorganslot(ORGAN_SLOT_ZOMBIE)
-	if(!infection)
-		infection = new()
-		infection.Insert(C)
-
-	//make their bodyparts stamina-immune, its a corpse.
-	var/incoming_stam_mult = 0
-	for(var/obj/item/bodypart/part in C.bodyparts)
-		part.incoming_stam_mult = incoming_stam_mult
-		//todo: add negative wound resistance to all parts when wounds is merged (zombies are physically weak in terms of limbs)
+/datum/species/zombie/infectious/proc/block_limb_stamina(mob/living/carbon/body, obj/item/bodypart/part, amount)
+	SIGNAL_HANDLER
+	if(is_active_on(body) && !QDELETED(part) && part.owner == body)
+		return COMPONENT_BLOCK_LIMB_STAMINA
 
 // Your skin falls off
 /datum/species/krokodil_addict

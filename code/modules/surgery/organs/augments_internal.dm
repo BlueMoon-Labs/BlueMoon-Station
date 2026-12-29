@@ -50,9 +50,17 @@
 /obj/item/organ/cyberimp/proc/get_overlay_state(image_layer, obj/item/bodypart/limb)
 	return aug_overlay
 
-/// Which bodypart zones this implant draws its overlay on. Most implants touch a single limb.
-/obj/item/organ/cyberimp/proc/get_bodypart_zones()
-	return list(check_zone(zone))
+/obj/item/organ/cyberimp/can_install_automatically(mob/living/carbon/body, obj/item/organ/previous)
+	if(!..())
+		return FALSE
+	return limb_socket || !ishuman(body) || !!body.limbs_by_id?[body.anatomy_limb_id(slot, zone_for_body(body))]
+
+// У парного импланта вторая точка может временно отсутствовать после ампутации.
+/obj/item/organ/cyberimp/proc/installed_parts()
+	if(limb_mount)
+		return limb_mount.parts(owner)
+	var/obj/item/bodypart/part = owner?.limbs_by_id?[installed_limb_id(owner)]
+	return part ? list(part) : list()
 
 /// Builds the list of images to draw for this implant on the owner's body.
 /// Delegates to the bodypart_overlay/augment datum via get_overlay().
@@ -83,21 +91,39 @@
 
 /obj/item/organ/cyberimp/Insert(mob/living/carbon/M, special = 0, drop_if_replaced = TRUE)
 	. = ..()
-	if(. && owner)
-		for(var/limb_zone in get_bodypart_zones())
-			on_bodypart_insert(owner.get_bodypart(limb_zone))
+	if(!. || !owner || !bodypart_aug)
+		return
+	RegisterSignal(owner, COMSIG_CARBON_REMOVE_LIMB, PROC_REF(on_limb_lost))
+	RegisterSignal(owner, COMSIG_CARBON_POST_ATTACH_LIMB, PROC_REF(on_limb_restored))
+	for(var/obj/item/bodypart/part as anything in installed_parts())
+		on_bodypart_insert(part)
+	refresh_bodypart_overlays()
+
+/obj/item/organ/cyberimp/proc/on_limb_lost(mob/living/carbon/body, obj/item/bodypart/part)
+	SIGNAL_HANDLER
+	if(owner == body && !QDELETED(src))
+		on_bodypart_remove(part)
+
+/obj/item/organ/cyberimp/proc/on_limb_restored(mob/living/carbon/body, obj/item/bodypart/part)
+	SIGNAL_HANDLER
+	if(owner == body && !QDELETED(src) && !QDELETED(part) && (part in installed_parts()) && !(bodypart_aug in part.bodypart_overlays))
+		on_bodypart_insert(part)
 		refresh_bodypart_overlays()
 
 /obj/item/organ/cyberimp/Remove(special = FALSE)
 	var/mob/living/carbon/prev_owner = owner
-	var/list/prev_limbs = list()
-	if(prev_owner)
-		for(var/limb_zone in get_bodypart_zones())
-			prev_limbs += prev_owner.get_bodypart(limb_zone)
+	if(owner && bodypart_aug)
+		UnregisterSignal(owner, list(COMSIG_CARBON_REMOVE_LIMB, COMSIG_CARBON_POST_ATTACH_LIMB))
+		for(var/obj/item/bodypart/part as anything in installed_parts())
+			on_bodypart_remove(part)
 	. = ..()
-	for(var/obj/item/bodypart/limb in prev_limbs)
-		on_bodypart_remove(limb)
-	refresh_bodypart_overlays(prev_owner)
+	if(bodypart_aug && !QDELETED(prev_owner))
+		refresh_bodypart_overlays(prev_owner)
+
+/obj/item/organ/cyberimp/proc/emp_damage_limbs(severity)
+	for(var/obj/item/bodypart/part as anything in installed_parts())
+		if(!QDELETED(part) && part.owner && part.owner == owner)
+			part.receive_damage(brute = severity / 20, burn = severity / 10)
 
 // В отличие от органов, имланты будут работать, только пока их можно активировать
 /obj/item/organ/cyberimp/on_life(seconds, times_fired)
@@ -536,3 +562,11 @@
 		owner.losebreath += 8
 
 #undef ANTI_STUN_SET_AMOUNT
+
+/obj/item/organ/cyberimp/read_medical_scan(mob/living/carbon/body, datum/medical_scan/scan)
+	if(syndicate_implant || owner != body)
+		return
+	if(status == ORGAN_ROBOTIC && body.has_dna())
+		var/list/implants = scan.data["implants"]
+		implants += capitalize(ru_name || name)
+	return ..()

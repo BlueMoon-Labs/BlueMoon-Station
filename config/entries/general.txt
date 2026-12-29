@@ -331,19 +331,15 @@ ROUNDSTART_RACES ethereal
 
 ## CITADEL Races
 ROUNDSTART_RACES mammal
-ROUNDSTART_RACES avian
-ROUNDSTART_RACES aquatic
 ROUNDSTART_RACES insect
 ROUNDSTART_RACES xeno
 ROUNDSTART_RACES slimeperson
-ROUNDSTART_RACES guilmon
 ROUNDSTART_RACES ipc
 ROUNDSTART_RACES protean
 ROUNDSTART_RACES arachnid
 
 ## SPLURT races (Or races that for some reason didn't appear in this txt file originally for whatever reason)
 ROUNDSTART_RACES mammal_synthetic
-ROUNDSTART_RACES dullahan
 ROUNDSTART_RACES spectre_bot
 ROUNDSTART_RACES vampire_roundstart
 ROUNDSTART_RACES shadekin

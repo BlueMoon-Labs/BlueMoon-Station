@@ -6,15 +6,10 @@
 	gain_text = span_danger("Вы начинаете испытывать жажду гораздо быстрее.")
 	lose_text = span_notice("Ваша повышенная тяга к воде начинает угасать.")
 	medical_record_text = "Пациент сообщает, что пьет в два раза больше жидкости в день, чем обычно для его вида."
+	organ_layout = list(ORGAN_SLOT_THIRST_GLAND = /obj/item/organ/accessory/thirst)
 
-/datum/quirk/thirsty/add()
-	var/mob/living/carbon/human/H = quirk_holder
-	var/datum/physiology/P = H.physiology
-	P.thirst_mod *= 2
-
-/datum/quirk/thirsty/remove()
-	var/mob/living/carbon/human/H = quirk_holder
-	if(H)
-		var/datum/physiology/P = H.physiology
-		if(P)
-			P.thirst_mod /= 2
+/obj/item/organ/accessory/thirst
+	name = "osmotic gland"
+	desc = "Железа удваивает потребность в воде."
+	slot = ORGAN_SLOT_THIRST_GLAND
+	thirst_multiplier = 2

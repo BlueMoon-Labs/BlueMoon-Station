@@ -14,13 +14,16 @@
 	new /obj/effect/temp_visual/dust_animation(loc, "dust-r")
 
 /mob/living/silicon/robot/death(gibbed)
-	if(stat == DEAD)
-		if(gibbed)
-			dump_into_mmi()
+	if(gibbed && mmi)
+		var/obj/item/mmi/device = mmi
+		// Разрушение необратимо. Даже при запрете переноса сохраняем уцелевшее устройство.
+		if(!dump_into_mmi() && !QDELETED(src) && !QDELETED(device) && device == mmi && device.loc == src)
+			var/atom/output = drop_location()
+			if(output)
+				device.forceMove(output)
+	if(QDELETED(src) || stat == DEAD)
 		return
-	if(gibbed)
-		dump_into_mmi()
-	else
+	if(!gibbed)
 		logevent("FATAL -- SYSTEM HALT")
 		modularInterface.shutdown_computer()
 

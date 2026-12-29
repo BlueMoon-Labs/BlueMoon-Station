@@ -65,7 +65,7 @@
 			return TRUE
 
 		var/mob/living/living_caller = pathing_movable
-		if(!(SEND_SIGNAL(living_caller, COMSIG_CHECK_VENTCRAWL)) && living_caller.mob_size != MOB_SIZE_TINY)
+		if(!living_caller.ventcrawl_tier() && living_caller.mob_size != MOB_SIZE_TINY)
 			return FALSE
 
 	if(pathing_movable?.pulling)
@@ -96,7 +96,7 @@
 			return TRUE
 		if(M.buckled && istype(M.buckled, /mob/living/simple_animal/bot/mulebot)) // mulebot passenger gets a free pass.
 			return TRUE
-		if(!M.lying && !(SEND_SIGNAL(M, COMSIG_CHECK_VENTCRAWL)) && M.mob_size != MOB_SIZE_TINY) //If your not laying down, or a ventcrawler or a small creature, no pass.
+		if(!M.lying && !M.ventcrawl_tier() && M.mob_size != MOB_SIZE_TINY) //If your not laying down, or a ventcrawler or a small creature, no pass.
 			return FALSE
 
 /obj/structure/plasticflaps/deconstruct(disassembled = TRUE)

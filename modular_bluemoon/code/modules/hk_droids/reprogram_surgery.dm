@@ -17,7 +17,7 @@
 	icon_state = "multitool"
 	radial_priority = SURGERY_RADIAL_PRIORITY_OTHER_FIRST
 
-/datum/surgery/hk_reprogram/can_start(mob/user, mob/living/carbon/target, obj/item/tool)
+/datum/surgery/hk_reprogram/can_start(mob/user, mob/living/carbon/target, obj/item/tool, limb_id)
 	if(user == target || !is_species(target, /datum/species/ipc/hk) || !is_hk_droid_disabled(target))
 		return FALSE
 	return ..()

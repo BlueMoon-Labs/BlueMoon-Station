@@ -118,8 +118,6 @@
 	///remember AI's last location
 	var/atom/lastloc
 	interaction_range = INFINITY
-	///whether its mmi is a posibrain or regular mmi when going ai mob to ai core structure
-	var/posibrain_inside = TRUE
 	///whether its cover is opened, so you can wirecut it for deconstruction
 	var/opened = FALSE
 	///whether AI is anchored or not, used for checks
@@ -128,21 +126,44 @@
 	var/hologram_color = rgb(125, 180, 225) // BLUEMOON ADD (Pe4henika)
 	var/selected_bark_id = "bottalk1"
 
-/mob/living/silicon/ai/Initialize(mapload, datum/ai_laws/L, mob/target_ai)
+/mob/living/silicon/ai/Initialize(mapload, datum/ai_laws/L, mob/target_ai, datum/callback/validate, obj/item/mmi/device)
 	. = ..()
 	if(!target_ai) //If there is no player/brain inside.
 		new/obj/structure/ai_core/deactivated(loc) //New empty terminal.
 		return INITIALIZE_HINT_QDEL //Delete AI.
 
 	ADD_TRAIT(src, TRAIT_NO_TELEPORT, INNATE_TRAIT)
-	if(L && istype(L, /datum/ai_laws))
-		laws = L
+	var/datum/mind/person = target_ai.mind
+	if(person && target_ai != src)
+		// Login и обработчики ролей могут обращаться к законам до завершения передачи.
+		make_laws()
+	var/accepted = TRUE
+	if(device)
+		accepted = device.brainmob == target_ai && device.dock_in_silicon(src, TRUE, validate)
+	else if(person && target_ai != src)
+		accepted = person.try_transfer_from(target_ai, src, validate = validate)
+	if(QDELETED(src))
+		return INITIALIZE_HINT_QDEL
+	if(!accepted)
+		// Законы до подтверждения остаются у исходного устройства.
+		if(!mind && !key && !client)
+			return INITIALIZE_HINT_QDEL
+		L = null
+		person = null
+	// Копия в АПЦ остаётся связана с исходным ядром. Ей не нужен второй физический носитель.
+	if(!device && (target_ai == src || !isAI(target_ai)))
+		var/obj/item/mmi/stock = new /obj/item/mmi/posibrain(src, TRUE)
+		if(!stock.dock_in_silicon(src) && !QDELETED(stock) && stock.loc == src && !stock.is_occupied())
+			qdel(stock)
+	if(!QDELETED(L) && istype(L, /datum/ai_laws))
+		if(laws && laws != L)
+			qdel(laws)
+		laws = L.owner && L.owner != src ? L.copy_program() : L
 		laws.associate(src)
-	else
+	else if(!laws)
 		make_laws()
 
-	if(target_ai.mind)
-		target_ai.mind.transfer_to(src)
+	if(person && mind == person)
 		if(mind.special_role)
 			mind.store_memory("As an AI, you must obey your silicon laws above all else. Your objectives will consider you to be dead.")
 			to_chat(src, "<span class='userdanger'>You have been installed as an AI! </span>")
@@ -209,6 +230,7 @@
 	addtimer(CALLBACK(src, PROC_REF(initialize_decentralized_ai)), 0)
 
 /mob/living/silicon/ai/Destroy()
+	var/registered = (src in GLOB.ai_list)
 	destroy_decentralized_ai()
 	GLOB.ai_list -= src
 	GLOB.shuttle_caller_list -= src
@@ -217,7 +239,7 @@
 	for(var/mob/living/simple_animal/bot/called_bot as anything in GLOB.bots_list)
 		if(called_bot.calling_ai == src)
 			called_bot.calling_ai = null
-	if(!training_origin && !istype(get_area(src), /area/ai_debug_lab))
+	if(registered && !training_origin && !istype(get_area(src), /area/ai_debug_lab))
 		SSshuttle.autoEvac()
 	stop_controlling_display()
 	QDEL_NULL(eyeobj) // No AI, no Eye
@@ -226,6 +248,8 @@
 	QDEL_NULL(redeploy_action)
 	QDEL_NULL(custom_holoform)
 	QDEL_NULL(master_multicam)
+	if(deployed_shell?.mainframe == src)
+		deployed_shell.end_shell_control(src)
 	deployed_shell = null
 	parent = null
 	QDEL_NULL(spark_system)
@@ -453,44 +477,47 @@
 		status_flags &= ~CANPUSH
 		ADD_TRAIT(src, TRAIT_NO_TELEPORT, INNATE_TRAIT)
 
-/mob/living/silicon/ai/proc/ai_mob_to_structure()
-	disconnect_shell()
-	ShutOffDoomsdayDevice()
-	var/obj/structure/ai_core/deactivated/ai_core = new(get_turf(src), /* skip_mmi_creation = */ TRUE)
-	if(make_mmi_drop_and_transfer(ai_core.core_mmi, the_core = ai_core))
-		qdel(src)
-	return ai_core
+// Один выход используется для разборки и снятия ИИ на карту. На карту уходит программа, ММИ остаётся в каркасе.
+/mob/living/silicon/ai/proc/can_release_core(turf/output, datum/callback/validate)
+	SHOULD_NOT_SLEEP(TRUE)
+	return !QDELETED(src) && !deployed_shell && !QDELETED(output) && get_turf(src) == output && (!validate || validate.Invoke())
 
-/mob/living/silicon/ai/proc/make_mmi_drop_and_transfer(obj/item/mmi/the_mmi, the_core)
-	var/mmi_type
-	if(posibrain_inside)
-		mmi_type = new/obj/item/mmi/posibrain(src, /* autoping = */ FALSE)
-	else
-		mmi_type = new/obj/item/mmi(src)
+/mob/living/silicon/ai/proc/release_core(transfer_identity, datum/callback/validate)
+	RETURN_TYPE(/obj/structure/ai_core/deactivated)
+	var/turf/output = get_turf(src)
+	if(mob_transforming || !can_release_core(output, validate))
+		return
+	var/obj/item/mmi/device = mmi
+	if(QDELETED(device) || device.loc != src || device != mmi || !device.has_receiving_core())
+		return
+	if(transfer_identity)
+		mob_transforming = TRUE
+		var/moved = device.receive_from_silicon(src, CALLBACK(src, PROC_REF(can_release_core), output, validate))
+		mob_transforming = FALSE
+		if(!moved || QDELETED(src) || mind || key || client || mmi != device)
+			return
+	else if(device.brainmob?.mind || device.brainmob?.key || device.brainmob?.client)
+		return
+	var/obj/structure/ai_core/deactivated/frame = new(output, device)
+	if(QDELETED(frame) || QDELETED(device) || QDELETED(frame.circuit) || frame.core_mmi != device || device.loc != frame)
+		if(!QDELETED(frame) && !frame.core_mmi)
+			qdel(frame)
+		return
+	frame.circuit.battery = battery
+	return frame
+
+/mob/living/silicon/ai/proc/ai_mob_to_structure(datum/callback/validate)
+	RETURN_TYPE(/obj/structure/ai_core/deactivated)
+	if((validate && !validate.Invoke()) || !disconnect_shell() || QDELETED(src))
+		return
+	var/obj/structure/ai_core/deactivated/frame = release_core(TRUE, validate)
+	if(QDELETED(frame) || QDELETED(src) || mind || key || client || mmi)
+		return
+	ShutOffDoomsdayDevice()
 	if(hack_software)
-		new/obj/item/malf_upgrade(get_turf(src))
-	the_mmi = mmi_type
-	the_mmi.brain = new /obj/item/organ/brain(the_mmi)
-	the_mmi.brain.organ_flags |= ORGAN_FROZEN
-	the_mmi.brain.name = "[real_name]'s brain"
-	the_mmi.name = "[initial(the_mmi.name)]: [real_name]"
-	the_mmi.brainmob = new /mob/living/brain(the_mmi)
-	the_mmi.brainmob.name = src.real_name
-	the_mmi.brainmob.real_name = src.real_name
-	the_mmi.brainmob.container = the_mmi
-	the_mmi.brainmob.suiciding = suiciding
-	if(the_core)
-		var/obj/structure/ai_core/core = the_core
-		core.core_mmi = the_mmi
-		the_mmi.forceMove(the_core)
-	else
-		the_mmi.forceMove(get_turf(src))
-	if(the_mmi.brainmob.stat == DEAD && !suiciding)
-		the_mmi.brainmob.set_stat(CONSCIOUS)
-	if(mind)
-		mind.transfer_to(the_mmi.brainmob)
-	the_mmi.update_appearance()
-	return TRUE
+		new /obj/item/malf_upgrade(get_turf(frame))
+	qdel(src)
+	return frame
 
 // AIs are immobile
 /mob/living/silicon/ai/update_mobility()
@@ -996,18 +1023,27 @@
 	if(!..())
 		return
 	if(interaction == AI_TRANS_TO_CARD)//The only possible interaction. Upload AI mob to a card.
-		if(!can_be_carded || !card || card.AI || (decentralized && !can_download))
+		if(mob_transforming || !can_be_carded || !card || card.AI || (decentralized && !can_download))
 			to_chat(user, "<span class='boldwarning'>Transfer failed.</span>")
 			return
-		disconnect_shell() //If the AI is controlling a borg, force the player back to core!
+		if(!disconnect_shell() || QDELETED(src) || QDELETED(card) || card.AI)
+			return
 		end_multicam()
 		if(!mind)
 			to_chat(user, "<span class='warning'>No intelligence patterns detected.</span>"    )
 			return
+		if(decentralized && mmi)
+			var/atom/output = get_turf(src)
+			var/obj/item/mmi/device = mmi
+			if(QDELETED(output) || QDELETED(device) || device.loc != src || device.brainmob?.mind || device.brainmob?.key || device.brainmob?.client)
+				return
+			device.forceMove(output)
+			if(QDELETED(src) || device.loc != output || mmi || QDELETED(card) || card.AI)
+				return
+		else if(!decentralized && !release_core(FALSE))
+			to_chat(user, span_warning("Не удалось отключить носитель сознания от ядра."))
+			return
 		ShutOffDoomsdayDevice()
-		if(!decentralized)
-			var/obj/structure/ai_core/new_core = new /obj/structure/ai_core/deactivated(get_turf(src), posibrain_inside)
-			new_core.circuit.battery = battery
 		ai_restore_power()//So the AI initially has power.
 		set_control_disabled(TRUE)
 		radio_enabled = FALSE //No talking on the built-in radio for you either!
@@ -1215,7 +1251,10 @@
 	set category = "AI Commands"
 	set name = "Deploy to Shell"
 
-	if(!mind || deployed_shell || incapacitated())
+	var/datum/mind/person = mind
+	var/original_key = key
+	var/client/operator = client
+	if(QDELETED(person) || person.current != src || deployed_shell || mob_transforming || incapacitated())
 		return
 	if(control_disabled)
 		to_chat(src, span_warning("Модуль беспроводной связи отключён."))
@@ -1233,21 +1272,36 @@
 			target = possible[1]
 		else
 			target = tgui_input_list(src, "Какой оболочкой управлять?", "", possible)
-			if(!target || QDELETED(src) || !mind || deployed_shell || incapacitated() || control_disabled)
+			if(!target)
 				return
 
-	if(!(target in GLOB.available_ai_shells) || !can_deploy_to_shell(target))
-		to_chat(src, span_warning("Эта оболочка больше недоступна."))
-		return
+	var/datum/callback/validate = CALLBACK(src, PROC_REF(can_begin_deployment), target, person, original_key, operator)
+	if(QDELETED(src) || mob_transforming || !validate.Invoke())
+		if(!QDELETED(src) && mind == person)
+			to_chat(src, span_warning("Эта оболочка больше недоступна."))
+		return FALSE
 
+	// До подтверждения перехода не меняем привязку, радиоканалы, кнопки и индикацию.
+	mob_transforming = TRUE
+	var/moved = person.try_transfer_from(src, target, validate = validate)
+	mob_transforming = FALSE
+	if(!moved || QDELETED(src) || QDELETED(target) || deployed_shell || target.mainframe || !target.shell)
+		return FALSE
 	RegisterSignal(target, COMSIG_LIVING_DEATH, PROC_REF(disconnect_shell))
 	deployed_shell = target
 	target.deploy_init(src)
-	mind.transfer_to(target)
 	diag_hud_set_deployed()
+	return TRUE
+
+/mob/living/silicon/ai/proc/can_begin_deployment(mob/living/silicon/robot/target, datum/mind/person, original_key, client/operator)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(QDELETED(src) || QDELETED(person) || mind != person || person.current != src || key != original_key || client != operator)
+		return FALSE
+	return !deployed_shell && !control_disabled && !incapacitated() && (target in GLOB.available_ai_shells) && can_deploy_to_shell(target)
 
 /mob/living/silicon/ai/proc/can_deploy_to_shell(mob/living/silicon/robot/target)
-	return !QDELETED(target) && target.shell && !target.deployed && target.stat != DEAD && (!target.connected_ai || target.connected_ai == src)
+	return !QDELETED(target) && target.shell && !target.deployed && !target.mainframe && !target.mob_transforming && target.stat != DEAD \
+		&& !target.mind && !target.key && !target.client && (!target.connected_ai || target.connected_ai == src) && target.training_origin == training_origin
 
 /datum/action/innate/deploy_shell
 	name = "Deploy to AI Shell"
@@ -1266,16 +1320,17 @@
 	desc = "Переподключиться к последней использованной оболочке ИИ."
 	icon_icon = 'icons/mob/actions/actions_AI.dmi'
 	button_icon_state = "ai_last_shell"
-	var/mob/living/silicon/robot/last_used_shell
+	var/datum/weakref/last_used_shell
 
 /datum/action/innate/deploy_last_shell/Trigger()
 	if(!owner)
 		return
-	if(last_used_shell)
-		var/mob/living/silicon/ai/AI = owner
-		AI.deploy_to_shell(last_used_shell)
-	else
-		Remove(owner) //If the last shell is blown, destroy it.
+	var/mob/living/silicon/robot/target_shell = last_used_shell?.resolve()
+	if(!target_shell?.shell)
+		Remove(owner)
+		return FALSE
+	var/mob/living/silicon/ai/AI = owner
+	return AI.deploy_to_shell(target_shell)
 
 /datum/action/innate/deploy_last_shell/Destroy()
 	last_used_shell = null
@@ -1283,15 +1338,17 @@
 
 /mob/living/silicon/ai/proc/disconnect_shell()
 	SIGNAL_HANDLER
-	if(deployed_shell) //Forcibly call back AI in event of things such as damage, EMP or power loss.
-		to_chat(src, "<span class='danger'>Your remote connection has been reset!</span>")
-		deployed_shell.undeploy()
-	diag_hud_set_deployed()
+	if(!deployed_shell)
+		return TRUE
+	if(!deployed_shell.undeploy())
+		return FALSE
+	to_chat(src, span_danger("Удалённое соединение с оболочкой прервано!"))
+	return TRUE
 
 /mob/living/silicon/ai/do_resist()
 	return
 
-/mob/living/silicon/ai/spawned/Initialize(mapload, datum/ai_laws/L, mob/target_ai)
+/mob/living/silicon/ai/spawned/Initialize(mapload, datum/ai_laws/L, mob/target_ai, datum/callback/validate, obj/item/mmi/device)
 	. = ..(mapload, L, src) //cheat! just give... ourselves as the spawned AI, because that's technically correct
 
 /mob/living/silicon/ai/proc/camera_visibility(mob/camera/aiEye/moved_eye)

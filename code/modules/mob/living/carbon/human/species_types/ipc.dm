@@ -1,86 +1,36 @@
-/datum/species/proc/give_synth_battery(mob/living/carbon/C)
-	if(!ishuman(C))
-		return
-	var/mob/living/carbon/human/H = C
-	if(!isrobotic(H) || H.synth_battery)
-		return
-	var/cell_type = /obj/item/stock_parts/cell/super
-	var/area/spawn_area = get_area(H)
-	if(istype(spawn_area, /area/centcom/holding/shootingrange))
-		cell_type = /obj/item/stock_parts/cell/infinite
-	H.install_synth_battery(new cell_type(H), null, TRUE)
+#define SYNTH_NEURAL_SOURCE "SPECIES"
 
-/datum/species/proc/clear_synth_battery(mob/living/carbon/C)
-	if(!ishuman(C))
-		return
-	var/mob/living/carbon/human/H = C
-	QDEL_NULL(H.synth_battery)
-	H.set_nutrition(0)
-	H.battery_panel_open = FALSE
+// Интерфейс нужен до установки органов. Его могут одновременно использовать импланты и снаряжение.
+/datum/species/proc/attach_synth_interface(mob/living/carbon/owner)
+	RegisterSignal(owner, COMSIG_CARBON_SERVICE, PROC_REF(on_missing_radio))
+	var/datum/component/neural_interface/interface = owner.LoadComponent(/datum/component/neural_interface)
+	if(interface && !(SYNTH_NEURAL_SOURCE in interface.sources))
+		interface.AddSource(SYNTH_NEURAL_SOURCE)
 
-/datum/species/proc/give_synth_radio(mob/living/carbon/C)
-	if(!ishuman(C))
-		return
-	var/mob/living/carbon/human/H = C
-	if(!isrobotic(H))
-		return
-	var/obj/item/organ/synthetic_radio/R = H.getorganslot(ORGAN_SLOT_SYNTH_RADIO)
-	if(R)
-		H.synth_radio = R.radio
-		return
-	R = new /obj/item/organ/synthetic_radio()
-	R.Insert(H)
+/datum/species/proc/detach_synth_interface(mob/living/carbon/owner)
+	UnregisterSignal(owner, COMSIG_CARBON_SERVICE)
+	var/datum/component/neural_interface/interface = owner.GetComponent(/datum/component/neural_interface)
+	if(interface && (SYNTH_NEURAL_SOURCE in interface.sources))
+		interface.RemoveSource(SYNTH_NEURAL_SOURCE)
 
-/datum/species/proc/clear_synth_radio(mob/living/carbon/C)
-	if(!ishuman(C))
+// Если модуль извлекли, попытка открыть его панель не должна стать ударом отвёрткой.
+/datum/species/proc/on_missing_radio(mob/living/carbon/body, obj/item/tool, mob/user, datum/body_service/request)
+	SIGNAL_HANDLER
+	if(!tool || !is_active_on(body) || !isrobotic(body))
 		return
-	var/mob/living/carbon/human/H = C
-	var/obj/item/organ/synthetic_radio/R = H.getorganslot(ORGAN_SLOT_SYNTH_RADIO)
-	QDEL_NULL(R)
-	if(H.synth_radio)
-		for(var/obj/item/encryptionkey/K in H.synth_radio.keyslots)
-			K.forceMove(get_turf(H))
-		QDEL_NULL(H.synth_radio)
-	H.synth_head_panel_open = FALSE
+	if(!istype(tool, /obj/item/encryptionkey) && !(tool.tool_behaviour == TOOL_SCREWDRIVER && user.zone_selected == BODY_ZONE_HEAD))
+		return
+	if(!(SEND_SIGNAL(body, COMSIG_CARBON_RADIO_CAPABILITIES) & COMPONENT_RADIO_INSTALLED))
+		request.offer("Проверить радиомодуль", CALLBACK(src, PROC_REF(report_missing_radio), user), SERVICE_FALLBACK)
 
-/datum/species/proc/migrate_synth_headset_keys(mob/living/carbon/C)
-	if(!ishuman(C))
-		return
-	var/mob/living/carbon/human/H = C
-	if(!H.synth_radio)
-		return
-	for(var/slot in list(H.ears, H.ears_extra))
-		var/obj/item/radio/headset/HS = slot
-		if(!istype(HS))
-			continue
-		// BLUEMOON ADD - громкоговоритель доступен только если он был у стартовой гарнитуры
-		if(HS.command)
-			H.synth_radio.command = TRUE
-			H.synth_radio.commandspan = HS.commandspan
-		if(HS.use_command)
-			H.synth_radio.use_command = TRUE
-		for(var/obj/item/encryptionkey/K in list(HS.keyslot, HS.keyslot2))
-			if(!K)
-				continue
-			var/duplicate = FALSE
-			for(var/obj/item/encryptionkey/existing in H.synth_radio.keyslots)
-				if(existing.type == K.type)
-					duplicate = TRUE
-					break
-			if(duplicate)
-				continue
-			K.forceMove(H)
-			H.synth_radio.keyslots += K
-		HS.keyslot = null
-		HS.keyslot2 = null
-		if(H.ears == HS)
-			H.ears = null
-		if(H.ears_extra == HS)
-			H.ears_extra = null
-		qdel(HS)
-		H.update_inv_ears()
-		H.update_inv_ears_extra()
-	H.synth_radio.recalculateChannels()
+/datum/species/proc/report_missing_radio(mob/user)
+	to_chat(user, span_warning("Встроенное радио не установлено."))
+
+#undef SYNTH_NEURAL_SOURCE
+
+/datum/species/proc/clear_synth_clone_damage(mob/living/carbon/human/owner)
+	if(owner.getCloneLoss() > 0)
+		owner.setCloneLoss(0, TRUE)
 
 // BLUEMOON ADD START - системный монитор синтетиков
 /**
@@ -144,18 +94,12 @@
 		ui = new(user, src, "SynthSystem", name)
 		ui.open()
 
-/// Орган радио: сначала по слоту, затем через кэш радио (защита от рассинхрона)
+// Монитор работает с конкретным установленным модулем, включая пересаженный.
 /datum/action/innate/synth_system/proc/get_radio_organ()
-	if(!ishuman(owner))
-		return null
-	var/mob/living/carbon/human/H = owner
-	var/obj/item/organ/synthetic_radio/O = H.getorganslot(ORGAN_SLOT_SYNTH_RADIO)
-	if(O && !QDELETED(O))
-		return O
-	var/obj/item/radio/internal/synthetic/R = H.synth_radio
-	if(R && !QDELETED(R) && R.organ && !QDELETED(R.organ))
-		return R.organ
-	return null
+	var/mob/living/carbon/body = astype(owner, /mob/living/carbon)
+	var/obj/item/organ/synthetic_radio/module = body?.getorganslot(ORGAN_SLOT_SYNTH_RADIO)
+	if(istype(module) && !QDELETED(module) && module.owner == body)
+		return module
 
 /// Состояние встроенного радиомодуля: missing / broken / damaged / ok
 /datum/action/innate/synth_system/proc/get_radio_status()
@@ -287,7 +231,6 @@
 			"size" = P.size,
 		))
 
-	// Встроенная гарнитура: состояние берём из органа, а не из кэша H.synth_radio
 	var/status = get_radio_status()
 	data["radio_status"] = status
 	data["radio_present"] = (status == "ok" || status == "damaged")
@@ -303,8 +246,6 @@
 
 	var/obj/item/organ/synthetic_radio/O = get_radio_organ()
 	var/obj/item/radio/internal/synthetic/R = O?.radio
-	if(!R || QDELETED(R))
-		R = H?.synth_radio
 	if(R && QDELETED(R))
 		R = null
 	if(R && data["radio_present"])
@@ -395,8 +336,6 @@
 			var/obj/item/organ/synthetic_radio/O = get_radio_organ()
 			var/obj/item/radio/internal/synthetic/R = O?.radio
 			if(!R || QDELETED(R))
-				R = H.synth_radio
-			if(!R || QDELETED(R))
 				return TRUE
 			if(action == "radio_power")
 				R.on = !R.on
@@ -449,17 +388,8 @@
 /obj/item/modular_computer/synth_internal/use_power(amount = 0)
 	if(!synth_owner || synth_owner.stat == DEAD)
 		return FALSE
-	// У Protean нет батареи синтетика: вычислитель питается от его наномассы, как встроенный ПДА.
-	if(isprotean(synth_owner))
-		return TRUE
-	if(synth_owner.nutrition > 0.1)
-		synth_owner.nutrition -= 0.1
-		return TRUE
-	var/obj/item/stock_parts/cell/cell = synth_owner.synth_battery
-	if(cell && cell.charge > 0)
-		cell.use(1)
-		return TRUE
-	return FALSE
+	var/result = SEND_SIGNAL(synth_owner, COMSIG_CARBON_POWER_DEVICE, src)
+	return (result & COMPONENT_POWER_TRANSFERRED) && !(result & COMPONENT_POWER_REJECTED)
 
 /obj/item/modular_computer/synth_internal/get_ntnet_status(specific_action = 0)
 	if(synth_owner)
@@ -508,21 +438,21 @@
 		return
 	var/mob/living/carbon/human/H = C
 	// Protean не имеет TRAIT_ROBOTIC_ORGANISM, но получил радиомодуль синтетиков: ему тоже нужен системный монитор.
-	if(!isrobotic(H) && !H.synth_radio)
+	if(!isrobotic(H) && !(SEND_SIGNAL(H, COMSIG_CARBON_RADIO_CAPABILITIES) & COMPONENT_RADIO_INSTALLED))
 		return
 	for(var/datum/action/innate/synth_system/existing in H.actions)
 		return
-	var/datum/action/innate/synth_system/action = new(H)
-	action.Grant(H)
+	grant_species_action(H, /datum/action/innate/synth_system, H)
 
 /datum/species/proc/clear_synth_system(mob/living/carbon/C)
 	if(!ishuman(C))
 		return
 	var/mob/living/carbon/human/H = C
-	// Манекен превью может уже терять actions во время qdel - не дёргаем null.Copy().
-	for(var/datum/action/innate/synth_system/action in H.actions?.Copy())
-		action.Remove(H)
+	for(var/datum/action/innate/synth_system/action in species_actions)
+		if(action.owner == H)
+			action.Remove(H)
 		qdel(action)
+		return
 // BLUEMOON ADD END
 
 /datum/species/ipc
@@ -532,13 +462,13 @@
 	default_color = "00FF00"
 	blacklisted = 0
 	sexes = 0
-	inherent_traits = list(TRAIT_EASYDISMEMBER,TRAIT_LIMBATTACHMENT,TRAIT_NO_PROCESS_FOOD, TRAIT_ROBOTIC_ORGANISM, TRAIT_RESISTLOWPRESSURE, TRAIT_NOBREATH, TRAIT_AUXILIARY_LUNGS, TRAIT_VIRUSIMMUNE, TRAIT_RESISTCOLD, TRAIT_NOTHIRST) // BLUEMOON ADD - добавлены TRAIT_VIRUSIMMUNE, TRAIT_RESISTCOLD, TRAIT_NOTHIRST
+	inherent_traits = SPECIES_IPC_TRAITS
 	species_traits = list(MUTCOLORS,NOEYES,NOTRANSSTING,HAS_FLESH,HAS_BONE,HAIR,FACEHAIR,ROBOTIC_LIMBS)
 	hair_alpha = 255
 	inherent_biotypes = MOB_ROBOTIC|MOB_HUMANOID
 	mutant_bodyparts = list("ipc_screen" = "Blank", "deco_wings" = "None", "ipc_antenna" = "None", "mam_tail" = "None", "mam_ears" = "None", "horns" = "None")
 	meat = /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/ipc
-	gib_types = list(/obj/effect/gibspawner/ipc, /obj/effect/gibspawner/ipc/bodypartless)
+	gib_types = SPECIES_IPC_GIB_TYPES
 
 // BLUEMOON ADD START
 	punchdamagelow = 5 // больше среднего урона с руки, чем у людей
@@ -548,22 +478,13 @@
 	coldmod = 0.5
 	heatmod = 1.2
 	cold_offset = SYNTH_COLD_OFFSET	//Can handle pretty cold environments, but it's still a slightly bad idea if you enter a room thats full of near-absolute-zero gas
-	blacklisted_quirks = list(/datum/quirk/coldblooded, /datum/quirk/bloodfledge) // BLUEMOON ADD - добавлен квирк кровопийцы в исключение, т.к. кровь мешает питанию через энергию
+	blacklisted_quirks = SPECIES_IPC_BLACKLISTED_QUIRKS
 	balance_point_values = TRUE
-
-	//Just robo looking parts.
-	mutant_heart = /obj/item/organ/heart/ipc
-	mutantlungs = /obj/item/organ/lungs/ipc
-	mutantliver = /obj/item/organ/liver/ipc
-	mutantstomach = /obj/item/organ/stomach/ipc
-	mutanteyes = /obj/item/organ/eyes/ipc
-	mutantears = /obj/item/organ/ears/ipc
-	mutanttongue = /obj/item/organ/tongue/robot/ipc
-	mutant_brain = /obj/item/organ/brain/ipc
-	mutantappendix = null // BLUEMOON REMOVAL - у синтетиков нет аппендикса
-
-	//special cybernetic organ for getting power from apcs
-	mutant_organs = list(/obj/item/organ/cyberimp/arm/power_cord, /obj/item/organ/synthetic_radio)
+	SPECIES_IPC_ORGANS_BASE
+	mutantstomach = null
+	SPECIES_POSIBRAIN
+	organ_zones = list(ORGAN_SLOT_BRAIN = BODY_ZONE_CHEST)
+	organ_sockets = list(ORGAN_SLOT_POWER_CELL = /datum/component/organ_socket/cell/equipped/main)
 
 	exotic_bloodtype = "HF" // BLUEMOON EDIT - было "S"
 	exotic_blood_color = BLOOD_COLOR_OIL
@@ -575,44 +496,37 @@
 		/obj/item/stock_parts/cell/family
 	)
 
-	var/datum/action/innate/monitor_change/screen
-	var/datum/action/innate/ipc_designation/designation
-	languagewhitelist = list("Encoded Audio Language") //Skyrat change - species language whitelist
+	languagewhitelist = list("Encoded Audio Language")
+	var/has_ipc_controls = TRUE
 
-/datum/species/ipc/on_species_gain(mob/living/carbon/human/C)
+/datum/species/ipc/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load)
 	if(isipcperson(C))
-		if(!screen)
-			screen = new
-		screen.Grant(C)
-		if(!designation)
-			designation = new
-		designation.Grant(C)
-		var/datum/component/neural_interface/interface = C.LoadComponent(/datum/component/neural_interface)
-		interface.AddSource("SPECIES")
-	..()
-	give_synth_battery(C)
-	give_synth_radio(C)
+		RegisterSignal(C, COMSIG_CARBON_SYSTEM_SHUTDOWN, PROC_REF(show_shutdown_screen))
+		if(has_ipc_controls)
+			grant_species_action(C, /datum/action/innate/monitor_change)
+			grant_species_action(C, /datum/action/innate/ipc_designation)
+		attach_synth_interface(C)
+	. = ..()
+	if(!is_active_on(C))
+		return
 	give_synth_system(C)
 
-/datum/species/ipc/on_species_loss(mob/living/carbon/human/C)
-	clear_synth_battery(C)
-	clear_synth_radio(C)
+/datum/species/ipc/on_species_loss(mob/living/carbon/human/C, datum/species/new_species, pref_load)
+	UnregisterSignal(C, COMSIG_CARBON_SYSTEM_SHUTDOWN)
 	clear_synth_system(C)
-	if(screen)
-		screen.Remove(C)
-	if(designation)
-		designation.Remove(C)
+	// Экран и обозначение снимаются после монитора, до отключения интерфейса.
+	remove_species_actions()
+	detach_synth_interface(C)
+	return ..()
 
-	var/datum/component/neural_interface/interface = C.LoadComponent(/datum/component/neural_interface)
-	interface?.RemoveSource("SPECIES")
-	..()
+/datum/species/ipc/proc/show_shutdown_screen(mob/living/carbon/human/body)
+	SIGNAL_HANDLER
+	if(is_active_on(body) && ishuman(body))
+		body.dna.features["ipc_screen"] = "BSOD"
+		body.update_body()
 
 /datum/species/ipc/spec_updatehealth(mob/living/carbon/human/H)
-	if(H.getCloneLoss() > 0)
-		H.setCloneLoss(0, TRUE)
-
-/mob/living/carbon/human
-	var/ipc_name_pending = FALSE
+	clear_synth_clone_damage(H)
 
 /datum/action/innate/monitor_change
 	name = "Screen Change"
@@ -621,12 +535,16 @@
 	button_icon_state = "drone_vision"
 
 /datum/action/innate/monitor_change/Activate()
-	var/mob/living/carbon/human/H = owner
-	var/new_ipc_screen = tgui_input_list(usr, "Выберите экран персонажа:", "Изображение на мониторе", GLOB.ipc_screens_list)
-	if(!new_ipc_screen)
+	var/mob/living/carbon/human/body = owner
+	if(!istype(body) || !body.client || !IsAvailable())
 		return
-	H.dna.features["ipc_screen"] = new_ipc_screen
-	H.update_body()
+	var/client/player = body.client
+	var/datum/species/species = body.dna?.species
+	var/screen = tgui_input_list(body, "Выберите экран персонажа.", "Изображение на мониторе", GLOB.ipc_screens_list)
+	if(QDELETED(src) || owner != body || !species?.is_active_on(body) || !player || body.client != player || !IsAvailable() || !(screen in GLOB.ipc_screens_list))
+		return
+	body.dna.features["ipc_screen"] = screen
+	body.update_body()
 
 /datum/action/innate/ipc_designation
 	name = "Set Designation"
@@ -634,25 +552,76 @@
 	icon_icon = 'icons/mob/actions/actions_silicon.dmi'
 	button_icon_state = "drone_vision"
 
+	var/pending = FALSE
+	var/prompt_timer
+	var/client/prompt_user
+
+/datum/action/innate/ipc_designation/Grant(mob/grant_to)
+	var/mob/previous = owner
+	. = ..()
+	if(owner && owner != previous)
+		RegisterSignal(owner, COMSIG_CARBON_REQUEST_DESIGNATION, PROC_REF(on_request))
+		RegisterSignal(owner, COMSIG_MOB_CLIENT_LOGIN, PROC_REF(on_login))
+		RegisterSignal(owner, COMSIG_MOB_CLIENT_LOGOUT, PROC_REF(on_logout))
+
+/datum/action/innate/ipc_designation/Remove(mob/remove_from)
+	if(owner && owner == remove_from)
+		UnregisterSignal(owner, list(COMSIG_CARBON_REQUEST_DESIGNATION, COMSIG_MOB_CLIENT_LOGIN, COMSIG_MOB_CLIENT_LOGOUT))
+		cancel_prompt()
+		pending = FALSE
+	return ..()
+
+/datum/action/innate/ipc_designation/proc/on_request(mob/living/carbon/human/body)
+	SIGNAL_HANDLER
+	if(!QDELETED(src) && owner == body)
+		pending = TRUE
+		schedule_prompt()
+
+/datum/action/innate/ipc_designation/proc/on_login(mob/body)
+	SIGNAL_HANDLER
+	if(!QDELETED(src) && owner == body && pending)
+		schedule_prompt()
+
+/datum/action/innate/ipc_designation/proc/on_logout(mob/body)
+	SIGNAL_HANDLER
+	if(owner == body)
+		cancel_prompt()
+
+/datum/action/innate/ipc_designation/proc/cancel_prompt()
+	if(prompt_timer)
+		deltimer(prompt_timer)
+		prompt_timer = null
+	prompt_user = null
+
+/datum/action/innate/ipc_designation/proc/schedule_prompt()
+	if(owner?.client && !prompt_timer && !prompt_user)
+		prompt_timer = addtimer(CALLBACK(src, PROC_REF(Activate)), 1 SECONDS, TIMER_STOPPABLE)
+
 /datum/action/innate/ipc_designation/Activate()
-	var/mob/living/carbon/human/H = owner
-	H.ipc_prompt_designation()
-
-/mob/living/carbon/human/proc/ipc_prompt_designation(force = FALSE)
-	if(!isipcperson(src))
-		return FALSE
-	if(!ipc_name_pending && !force)
-		to_chat(src, "<span class='notice'>Your designation is already set.</span>")
-		return FALSE
-
-	var/default_name = ipc_name_pending ? "" : real_name
-	var/new_name = reject_bad_name(stripped_input(src, "Choose your synthetic designation.", "Synthetic Designation", default_name, MAX_NAME_LEN), TRUE)
+	var/mob/living/carbon/human/body = owner
+	if(prompt_user || !istype(body) || !body.client)
+		return
+	cancel_prompt()
+	if(!pending)
+		to_chat(body, span_notice("Обозначение уже установлено."))
+		return
+	if(!IsAvailable())
+		return
+	var/client/player = body.client
+	var/datum/species/species = body.dna?.species
+	var/datum/mind/identity = body.mind
+	prompt_user = player
+	var/answer = tgui_input_text(body, "Выберите обозначение синтетика.", "Обозначение", max_length = MAX_NAME_LEN, encode = TRUE)
+	if(QDELETED(src) || !player || prompt_user != player)
+		return
+	prompt_user = null
+	if(!answer || !pending || owner != body || !species?.is_active_on(body) || body.client != player || body.mind != identity || !IsAvailable())
+		return
+	var/new_name = reject_bad_name(answer, TRUE)
 	if(!new_name)
-		return FALSE
-
-	fully_replace_character_name(real_name, new_name)
-	if(dna)
-		dna.real_name = new_name
-	ipc_name_pending = FALSE
-	to_chat(src, "<span class='notice'>Designation set to [new_name].</span>")
-	return TRUE
+		return
+	pending = FALSE
+	body.fully_replace_character_name(body.real_name, new_name)
+	if(!QDELETED(body) && body.dna)
+		body.dna.real_name = new_name
+		to_chat(body, span_notice("Обозначение установлено. Теперь вы [new_name]."))

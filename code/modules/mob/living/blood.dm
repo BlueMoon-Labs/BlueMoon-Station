@@ -53,72 +53,15 @@
 		return
 
 	if(bodytemperature >= TCRYO && !(HAS_TRAIT(src, TRAIT_HUSK))) //cryosleep or husked people do not pump the blood.
-		if(dna.species.handle_blood(src, delta_time, times_fired)) // if this returns TRUE, then the species is not handling blood itself and we can control everything
-			integrate_blood()
-
-			// BLUEMOON ADD START - роботы не восстанавливают кровь привычными путями
-			if(HAS_TRAIT(src, TRAIT_ROBOTIC_ORGANISM))
-				blood_volume = min(BLOOD_VOLUME_NORMAL, blood_volume)
-			// BLUEMOON ADD END
-			else if(blood_volume < BLOOD_VOLUME_NORMAL * blood_ratio) // BLUEMOON EDIT - в начале добавлено else
-				var/nutrition_ratio = 0
-				if(!HAS_TRAIT(src, TRAIT_NOHUNGER))
-					switch(nutrition)
-						if(0 to NUTRITION_LEVEL_STARVING)
-							nutrition_ratio = 0.2
-						if(NUTRITION_LEVEL_STARVING to NUTRITION_LEVEL_HUNGRY)
-							nutrition_ratio = 0.4
-						if(NUTRITION_LEVEL_HUNGRY to NUTRITION_LEVEL_FED)
-							nutrition_ratio = 0.6
-						if(NUTRITION_LEVEL_FED to NUTRITION_LEVEL_WELL_FED)
-							nutrition_ratio = 0.8
-						else
-							nutrition_ratio = 1
-					if(satiety > 80)
-						nutrition_ratio *= 1.25
-					adjust_nutrition(-nutrition_ratio * HUNGER_FACTOR)
-					blood_volume = min(BLOOD_VOLUME_NORMAL * blood_ratio, blood_volume + 0.5 * nutrition_ratio * blood_ratio)
-				var/thirst_ratio = 0
-				if(!HAS_TRAIT(src, TRAIT_NOTHIRST))
-					switch(thirst)
-						if(0 to THIRST_LEVEL_PARCHED)
-							thirst_ratio = 0.2
-						if(THIRST_LEVEL_PARCHED to THIRST_LEVEL_THIRSTY)
-							thirst_ratio = 0.4
-						if(THIRST_LEVEL_THIRSTY to THIRST_LEVEL_BIT_THIRSTY)
-							thirst_ratio = 0.6
-						if(THIRST_LEVEL_BIT_THIRSTY to THIRST_LEVEL_QUENCHED)
-							thirst_ratio = 0.8
-						else
-							thirst_ratio = 1
-					adjust_thirst(-thirst_ratio * THIRST_FACTOR)
-					blood_volume = min(BLOOD_VOLUME_NORMAL * blood_ratio, blood_volume + 0.5 * thirst_ratio * blood_ratio)
-
-			//Effects of bloodloss
-			if(!HAS_TRAIT(src, TRAIT_ROBOTIC_ORGANISM))	//Synths are immune to direct consequences of bloodloss, instead suffering penalties to heat exchange.
-				var/word = pick("dizzy","woozy","faint")
-				var/blood_effect_volume = blood_volume + integrating_blood
-				switch(blood_effect_volume)
-					if(BLOOD_VOLUME_MAXIMUM to BLOOD_VOLUME_EXCESS)
-						if(prob(10))
-							to_chat(src, "<span class='warning'>You feel terribly bloated.</span>")
-					if(BLOOD_VOLUME_OKAY to BLOOD_VOLUME_SAFE)
-						if(prob(5))
-							to_chat(src, "<span class='warning'>You feel [word].</span>")
-						adjustOxyLoss(round((BLOOD_VOLUME_NORMAL - blood_volume) * 0.01, 1))
-					if(BLOOD_VOLUME_BAD to BLOOD_VOLUME_OKAY)
-						adjustOxyLoss(round((BLOOD_VOLUME_NORMAL - blood_volume) * 0.02, 1))
-						if(prob(5))
-							blur_eyes(6)
-							to_chat(src, "<span class='warning'>You feel very [word].</span>")
-					if(BLOOD_VOLUME_SURVIVE to BLOOD_VOLUME_BAD)
-						adjustOxyLoss(5)
-						if(prob(15))
-							Unconscious(rand(20,60))
-							to_chat(src, "<span class='warning'>You feel extremely [word].</span>")
-					if(-INFINITY to BLOOD_VOLUME_SURVIVE)
-						if(!HAS_TRAIT(src, TRAIT_NODEATH))
-							death()
+		var/datum/species/current_species = dna.species
+		integrate_blood()
+		var/replaced = LIFE_FUNCTION_HANDLED(COMSIG_CARBON_BLOOD_RECOVERY, delta_time, times_fired)
+		if(QDELETED(src) || dna?.species != current_species)
+			return
+		if(!replaced)
+			recover_blood()
+		if(QDELETED(src) || dna?.species != current_species)
+			return
 
 		var/temp_bleed = 0
 		//Bleeding out
@@ -138,6 +81,66 @@
 			bleed(temp_bleed)
 
 	update_damage_hud()
+
+// Обычная регенерация и последствия кровопотери. Кровотечение из ран общее для всех замен.
+/mob/living/carbon/human/proc/recover_blood()
+	if(blood_volume < BLOOD_VOLUME_NORMAL * blood_ratio)
+		var/nutrition_ratio = 0
+		if(!HAS_TRAIT(src, TRAIT_NOHUNGER))
+			switch(nutrition)
+				if(0 to NUTRITION_LEVEL_STARVING)
+					nutrition_ratio = 0.2
+				if(NUTRITION_LEVEL_STARVING to NUTRITION_LEVEL_HUNGRY)
+					nutrition_ratio = 0.4
+				if(NUTRITION_LEVEL_HUNGRY to NUTRITION_LEVEL_FED)
+					nutrition_ratio = 0.6
+				if(NUTRITION_LEVEL_FED to NUTRITION_LEVEL_WELL_FED)
+					nutrition_ratio = 0.8
+				else
+					nutrition_ratio = 1
+			if(satiety > 80)
+				nutrition_ratio *= 1.25
+			adjust_nutrition(-nutrition_ratio * HUNGER_FACTOR)
+			blood_volume = min(BLOOD_VOLUME_NORMAL * blood_ratio, blood_volume + 0.5 * nutrition_ratio * blood_ratio)
+		var/thirst_ratio = 0
+		if(!HAS_TRAIT(src, TRAIT_NOTHIRST))
+			switch(thirst)
+				if(0 to THIRST_LEVEL_PARCHED)
+					thirst_ratio = 0.2
+				if(THIRST_LEVEL_PARCHED to THIRST_LEVEL_THIRSTY)
+					thirst_ratio = 0.4
+				if(THIRST_LEVEL_THIRSTY to THIRST_LEVEL_BIT_THIRSTY)
+					thirst_ratio = 0.6
+				if(THIRST_LEVEL_BIT_THIRSTY to THIRST_LEVEL_QUENCHED)
+					thirst_ratio = 0.8
+				else
+					thirst_ratio = 1
+			adjust_thirst(-thirst_ratio * THIRST_FACTOR)
+			blood_volume = min(BLOOD_VOLUME_NORMAL * blood_ratio, blood_volume + 0.5 * thirst_ratio * blood_ratio)
+
+	var/word = pick("dizzy","woozy","faint")
+	var/blood_effect_volume = blood_volume + integrating_blood
+	switch(blood_effect_volume)
+		if(BLOOD_VOLUME_MAXIMUM to BLOOD_VOLUME_EXCESS)
+			if(prob(10))
+				to_chat(src, "<span class='warning'>You feel terribly bloated.</span>")
+		if(BLOOD_VOLUME_OKAY to BLOOD_VOLUME_SAFE)
+			if(prob(5))
+				to_chat(src, "<span class='warning'>You feel [word].</span>")
+			adjustOxyLoss(round((BLOOD_VOLUME_NORMAL - blood_volume) * 0.01, 1))
+		if(BLOOD_VOLUME_BAD to BLOOD_VOLUME_OKAY)
+			adjustOxyLoss(round((BLOOD_VOLUME_NORMAL - blood_volume) * 0.02, 1))
+			if(prob(5))
+				blur_eyes(6)
+				to_chat(src, "<span class='warning'>You feel very [word].</span>")
+		if(BLOOD_VOLUME_SURVIVE to BLOOD_VOLUME_BAD)
+			adjustOxyLoss(5)
+			if(prob(15))
+				Unconscious(rand(20,60))
+				to_chat(src, "<span class='warning'>You feel extremely [word].</span>")
+		if(-INFINITY to BLOOD_VOLUME_SURVIVE)
+			if(!HAS_TRAIT(src, TRAIT_NODEATH))
+				death()
 
 //Makes a blood drop, leaking amt units of blood from the mob
 /mob/living/carbon/proc/bleed(amt, force)
@@ -219,6 +222,9 @@
 /mob/living/proc/get_blood_data()
 	return
 
+/datum/species/proc/resolve_blood_color(datum/dna/genetics)
+	return exotic_blood_color || BLOOD_COLOR_HUMAN
+
 /mob/living/carbon/get_blood_data()
 	var/blood_data = list()
 	//set the blood data
@@ -231,7 +237,7 @@
 
 	blood_data["blood_DNA"] = dna?.unique_enzymes //	BLUEMOON EDIT: TODO:runtime
 	if(dna?.species)
-		blood_data["bloodcolor"] = dna.species.exotic_blood_color
+		blood_data["bloodcolor"] = dna.species.resolve_blood_color(dna)
 		blood_data["bloodblend"] = dna.species.exotic_blood_blend_mode
 	else
 		blood_data["bloodcolor"] = BLOOD_COLOR_HUMAN
@@ -257,7 +263,7 @@
 	blood_data["gender"] = gender
 	blood_data["real_name"] = real_name
 	blood_data["features"] = dna?.features //runtime guard для мобов без dna
-	blood_data["factions"] = faction
+	blood_data["factions"] = copy_permanent_factions()
 	blood_data["quirks"] = list()
 	for(var/V in roundstart_quirks)
 		var/datum/quirk/T = V

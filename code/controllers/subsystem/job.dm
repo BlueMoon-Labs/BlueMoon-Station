@@ -126,7 +126,7 @@ SUBSYSTEM_DEF(job)
 			return FALSE
 		if(job.is_species_blacklisted(role_client)) //BLUEMOON ADDITION - XENO SUPREMACY
 			return FALSE //BLUEMOON ADDITION - XENO SUPREMACY
-		if(!role_client.prefs.pref_species.qualifies_for_rank(rank, role_client.prefs.features))
+		if(!role_client.prefs.species_qualifies_for_rank(rank))
 			return FALSE
 		if(latejoin)
 			if(!SSticker.IsRoundInProgress() || SSticker.late_join_disabled || !lobby_entry_allowed(player))
@@ -163,7 +163,7 @@ SUBSYSTEM_DEF(job)
 		if(job.is_species_blacklisted(player.client)) //BLUEMOON ADDITION - XENO SUPREMACY
 			JobDebug("FOC player not enough xp, Player: [player]") //BLUEMOON ADDITION - XENO SUPREMACY
 			continue //BLUEMOON ADDITION - XENO SUPREMACY
-		if(!player.client.prefs.pref_species.qualifies_for_rank(job.title, player.client.prefs.features))
+		if(!player.client.prefs.species_qualifies_for_rank(job.title))
 			JobDebug("FOC non-human failed, Player: [player]")
 			continue
 		if(flag && (!(flag in player.client.prefs.be_special)))
@@ -201,7 +201,7 @@ SUBSYSTEM_DEF(job)
 			JobDebug("GRJ player not old enough, Player: [player]")
 			continue
 
-		if(!player.client.prefs.pref_species.qualifies_for_rank(job.title, player.client.prefs.features))
+		if(!player.client.prefs.species_qualifies_for_rank(job.title))
 			JobDebug("GRJ non-human failed, Player: [player]")
 			continue
 
@@ -399,7 +399,7 @@ SUBSYSTEM_DEF(job)
 					JobDebug("DO player not enough xp, Player: [player], Job:[job.title]")
 					continue
 				//BLUEMOON ADDITION - XENO SUPREMACY - END
-				if(!player.client.prefs.pref_species.qualifies_for_rank(job.title, player.client.prefs.features))
+				if(!player.client.prefs.species_qualifies_for_rank(job.title))
 					JobDebug("DO non-human failed, Player: [player], Job:[job.title]")
 					continue
 

@@ -96,7 +96,7 @@
 			else
 				to_chat(user, span_notice("Учебной цели нет, поэтому хозяин просто сброшен. Создайте цель в разделе «Цели», и перепрошивка назначит её хозяином. В раунде экипаж проводит её операцией на голове обездвиженного HK."))
 		if("Полный заряд")
-			user.set_nutrition(NUTRITION_LEVEL_WELL_FED)
+			user.adjust_nutrition(NUTRITION_LEVEL_FULL)
 			for(var/obj/item/gun/energy/hk_rifle/rifle in user.GetAllContents())
 				rifle.cell.give(rifle.cell.maxcharge)
 				if(!rifle.chambered)

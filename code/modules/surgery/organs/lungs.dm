@@ -9,6 +9,8 @@
 	icon_state = "lungs"
 	zone = BODY_ZONE_CHEST
 	slot = ORGAN_SLOT_LUNGS
+	allows_surgical_dressing = TRUE
+	nanite_overflow_stage = NANITE_OVERFLOW_CENTRAL
 	gender = PLURAL
 	w_class = WEIGHT_CLASS_NORMAL
 
@@ -533,83 +535,98 @@
 /obj/item/organ/lungs/ipc
 	name = "ipc cooling system"
 	icon_state = "lungs-c"
-	var/is_cooling = 0
-	var/cooling_coolant_drain = 5	//Coolant (blood) use per tick of active cooling.
+	organ_flags = ORGAN_SYNTHETIC
+	installed_signals = list(COMSIG_CARBON_COOLING_STATUS = PROC_REF(on_cooling_status))
+	var/is_cooling = FALSE
+	var/cooling_coolant_drain = 5
 	var/next_warn = BLOOD_VOLUME_NORMAL
-//	actions_types = list(/datum/action/item_action/organ_action/toggle) (BLUEMOON REMOVAL - заменено на portable coolant unit)
-	organ_flags = ORGAN_SYNTHETIC // BLUEMOON ADD - органы синтетиков не должны гнить и должны быть подвержены ЭМИ
 
-/obj/item/organ/lungs/ipc/emp_act(severity) //Should probably put it somewhere else later
+/obj/item/organ/lungs/ipc/Remove(special = FALSE)
 	. = ..()
-	if(. & EMP_PROTECT_SELF)
+	if(. && !owner)
+		is_cooling = FALSE
+		next_warn = BLOOD_VOLUME_NORMAL
+
+/obj/item/organ/lungs/ipc/proc/on_cooling_status(mob/living/carbon/body, obj/item/device)
+	SIGNAL_HANDLER
+	if(QDELETED(src) || owner != body || (device && device != src))
+		return NONE
+	if(organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP))
+		return COOLING_INSTALLED | COOLING_FAILED
+	return COOLING_INSTALLED | (is_cooling ? COOLING_ACTIVE : NONE)
+
+/obj/item/organ/lungs/ipc/emp_act(severity)
+	var/mob/living/carbon/body = owner
+	. = ..()
+	if((. & EMP_PROTECT_SELF) || QDELETED(body) || QDELETED(src) || owner != body)
 		return
-	to_chat(owner, "<span class='warning'>Alert: Moderate cooling system failure!</span>")
+	to_chat(body, span_warning("Обнаружена неисправность системы охлаждения!"))
 	switch(severity)
 		if(1 to 50)
-			owner.adjust_bodytemperature(30*TEMPERATURE_DAMAGE_COEFFICIENT)
+			body.adjust_bodytemperature(30 * TEMPERATURE_DAMAGE_COEFFICIENT)
 		if(50 to INFINITY)
-			owner.adjust_bodytemperature(100*TEMPERATURE_DAMAGE_COEFFICIENT)
-
-	// BLUEMOON ADD START - шанс на перманентный выход из строя
-	if(prob(10)) //Chance of permanent effects
-		organ_flags |= ORGAN_SYNTHETIC_EMP //Starts organ faliure - gonna need replacing soon.
-		if(HAS_TRAIT(owner, TRAIT_ROBOTIC_ORGANISM))
-			to_chat(owner, span_userdanger("Fatal failure detected in the cooling system - Seek for replace immediately."))
-	// BLUEMOON ADD END
+			body.adjust_bodytemperature(100 * TEMPERATURE_DAMAGE_COEFFICIENT)
+	if(prob(10))
+		organ_flags |= ORGAN_SYNTHETIC_EMP
+		is_cooling = FALSE
+		if(!isnull(thermal_regulation_for(body).coolant_level(body)))
+			to_chat(body, span_userdanger("Система охлаждения выходит из строя. Срочно замените её!"))
 
 /obj/item/organ/lungs/ipc/ui_action_click(mob/user, actiontype)
-	if(!owner)
+	var/mob/living/carbon/body = owner
+	if(user != body || QDELETED(body))
 		return
-	if(!HAS_TRAIT(user, TRAIT_ROBOTIC_ORGANISM))
-		to_chat(user, "<span class='notice'>Biotype incompatible with cooling system. Activation signal suppressed.</span>")
+	var/datum/thermal_regulation/model = thermal_regulation_for(body)
+	if(owner != body || QDELETED(body) || QDELETED(src))
 		return
-	if(!is_cooling && owner.blood_volume < cooling_coolant_drain)
-		to_chat(user, "<span class='warning'>Hydraulic fluid level is insufficient to enable active cooling - Replenish immediately.</span>") // BLUEMOON EDIT - написал "гидравлическая жидкость"
+	var/volume = model.coolant_level(body)
+	if(isnull(volume) || (organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)))
+		is_cooling = FALSE
+		to_chat(user, span_notice("Система активного охлаждения недоступна."))
 		return
-
+	if(!is_cooling && volume < cooling_coolant_drain)
+		to_chat(user, span_warning("Для запуска охлаждения не хватает гидравлической жидкости."))
+		return
 	is_cooling = !is_cooling
-	to_chat(user, "<span class='notice'>Active cooling [is_cooling ? "enabled" : "disabled"] - current hydraulic fluid level: [round(owner.blood_volume / BLOOD_VOLUME_NORMAL * 100, 0.1)] percent.</span>") // BLUEMOON EDIT - написал "гидравлическая жидкость"
-	var/possible_next_warn = owner.blood_volume - (BLOOD_VOLUME_NORMAL * 0.1)
-	if(possible_next_warn > next_warn)
-		next_warn = possible_next_warn	//If we recovered blood inbetween activations, update warning
+	to_chat(user, span_notice("Активное охлаждение [is_cooling ? "включено" : "выключено"]. Уровень гидравлической жидкости — [round(volume / BLOOD_VOLUME_NORMAL * 100, 0.1)]%."))
+	next_warn = max(next_warn, volume - BLOOD_VOLUME_NORMAL * 0.1)
 
 /obj/item/organ/lungs/ipc/on_life(seconds, times_fired)
+	var/mob/living/carbon/body = owner
 	. = ..()
-	if(!.)
-		if(is_cooling)
-			to_chat(owner, "<span class='warning'>Cooling system safeguards triggered - active cooling aborted.</span>")
-			is_cooling = 0
+	if(!is_cooling || QDELETED(body) || QDELETED(src) || owner != body)
 		return
-	if(!is_cooling)
+	if(!. || (organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)) || body.stat >= SOFT_CRIT)
+		is_cooling = FALSE
+		to_chat(body, span_warning("Защита отключила активное охлаждение."))
 		return
-	if(!HAS_TRAIT(owner, TRAIT_ROBOTIC_ORGANISM))
-		to_chat(owner, "<span class='warning'>Biotype incompatible with cooling system. Commencing emergency shutdown.</span>")
-		is_cooling = 0
+	var/datum/thermal_regulation/model = thermal_regulation_for(body)
+	if(owner != body || QDELETED(body) || QDELETED(src) || !is_cooling)
 		return
-	if(owner.stat >= SOFT_CRIT)
-		to_chat(owner, "<span class='warning'>Operating system ping returned null response - Shutting down active cooling to avoid component damage.</span>")
-		is_cooling = 0
+	var/volume = model.coolant_level(body)
+	if(isnull(volume) || volume < cooling_coolant_drain)
+		is_cooling = FALSE
+		to_chat(body, span_warning("Активное охлаждение отключено. Проверьте контур и запас гидравлической жидкости."))
 		return
-	if(owner.blood_volume < cooling_coolant_drain)
-		to_chat(owner, "<span class='warning'>Hydraulic fluid levels insufficient to maintain active cooling - Replenish immediately.</span>") // BLUEMOON EDIT - написал "гидравлическая жидкость"
-		is_cooling = 0
+	var/difference = body.bodytemperature - T20C
+	if(abs(difference) < SYNTH_ACTIVE_COOLING_TEMP_BOUNDARY)
 		return
-	if(abs(owner.bodytemperature - T20C) < SYNTH_ACTIVE_COOLING_TEMP_BOUNDARY)
-		return	//Does not drain coolant (blood) nor do anything if we are close enough to room temp.
-	var/cooling_efficiency =  owner.get_cooling_efficiency()
-	var/actual_drain = cooling_coolant_drain * max(1 - cooling_efficiency, 0.2)	//Being in a suitable environment reduces drain by up to 80%
-	var/temp_diff = owner.bodytemperature - T20C
-	if(temp_diff > 0)
-		owner.adjust_bodytemperature(clamp(((T0C - owner.bodytemperature) * max(cooling_efficiency, 0.5) / BODYTEMP_COLD_DIVISOR), BODYTEMP_COOLING_MAX, -SYNTH_ACTIVE_COOLING_MIN_ADJUSTMENT))
-	else
-		owner.adjust_bodytemperature(clamp(((T20C - owner.bodytemperature) * max(cooling_efficiency, 0.5) / BODYTEMP_HEAT_DIVISOR), SYNTH_ACTIVE_COOLING_MIN_ADJUSTMENT, BODYTEMP_HEATING_MAX))
-	var/datum/gas_mixture/air = owner.loc.return_air()
+	var/datum/gas_mixture/air = body.loc?.return_air()
+	var/efficiency = model.cooling_efficiency(body, model.ambient_efficiency(body, air))
+	var/actual_drain = cooling_coolant_drain * max(1 - efficiency, 0.2)
 	if(!air || air.return_pressure() < ONE_ATMOSPHERE * SYNTH_ACTIVE_COOLING_LOW_PRESSURE_THRESHOLD)
-		actual_drain *= SYNTH_ACTIVE_COOLING_LOW_PRESSURE_PENALTY	//Our cooling system can handle hot places okayish, but starts to cry at low pressures (reads: Effectively vents hot coolant thats been warmed up via internal heat-exchange as emergency measure and with very low efficiency)
-	owner.blood_volume = max(owner.blood_volume - actual_drain, 0)
-	if(owner.blood_volume <= next_warn)
-		to_chat(owner, "[owner.blood_volume > BLOOD_VOLUME_BAD ? "<span class='notice'>" : "<span class='warning'>"]Hydraulic fluid level passed threshold - now [round(owner.blood_volume / BLOOD_VOLUME_NORMAL * 100, 0.1)] percent.</span>") // BLUEMOON EDIT - написал "гидравлическая жидкость"
-		next_warn -= (BLOOD_VOLUME_NORMAL * 0.1)
+		actual_drain *= SYNTH_ACTIVE_COOLING_LOW_PRESSURE_PENALTY
+	volume = model.draw_coolant(body, actual_drain)
+	if(isnull(volume) || QDELETED(body) || QDELETED(src) || owner != body)
+		return
+	if(difference > 0)
+		body.adjust_bodytemperature(clamp((T0C - body.bodytemperature) * max(efficiency, 0.5) / BODYTEMP_COLD_DIVISOR, BODYTEMP_COOLING_MAX, -SYNTH_ACTIVE_COOLING_MIN_ADJUSTMENT))
+	else
+		body.adjust_bodytemperature(clamp(-difference * max(efficiency, 0.5) / BODYTEMP_HEAT_DIVISOR, SYNTH_ACTIVE_COOLING_MIN_ADJUSTMENT, BODYTEMP_HEATING_MAX))
+	if(volume <= next_warn)
+		var/message = "Уровень гидравлической жидкости снизился до [round(volume / BLOOD_VOLUME_NORMAL * 100, 0.1)]%."
+		to_chat(body, volume > BLOOD_VOLUME_BAD ? span_notice(message) : span_warning(message))
+		next_warn -= BLOOD_VOLUME_NORMAL * 0.1
 
 /obj/item/organ/lungs/plasmaman
 	name = "plasma filter"
@@ -780,3 +797,20 @@
 #undef PP
 #undef PP_MOLES
 #undef NITROUS_SLEEP_DURATION
+
+/obj/item/organ/lungs/scan_damage(datum/medical_scan/scan)
+	if(organ_flags & ORGAN_FAILING)
+		return span_alert("Лёгкие не обеспечивают дыхание. Угроза удушья.")
+	if(damage > high_threshold)
+		return span_alert("Газообмен значительно затруднён. Риск дыхательной недостаточности.")
+	if(damage > low_threshold && scan.advanced)
+		return span_alert("Газообмен затруднён. Дыхательный резерв снижен.")
+	if(damage && scan.advanced)
+		return span_info("Газообмен сохранён. Дыхательный резерв снижен.")
+	return ..()
+
+/obj/item/organ/lungs/ipc/scan_damage(datum/medical_scan/scan)
+	if(organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP))
+		return span_alert("Контур охлаждения неисправен. Активное охлаждение недоступно.")
+	if(damage > high_threshold || (damage && scan.advanced))
+		return span_info("Активное охлаждение [is_cooling ? "включено" : "выключено"].")

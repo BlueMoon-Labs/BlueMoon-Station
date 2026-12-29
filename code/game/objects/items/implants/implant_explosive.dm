@@ -41,18 +41,15 @@
 		return FALSE
 	addtimer(CALLBACK(src, PROC_REF(timed_explosion), cause), 1)
 
-/obj/item/implant/explosive/implant(mob/living/target)
-	for(var/X in target.implants)
-		if(istype(X, /obj/item/implant/explosive))
-			var/obj/item/implant/explosive/imp_e = X
-			imp_e.heavy += heavy
-			imp_e.medium += medium
-			imp_e.weak += weak
-			imp_e.delay += delay
-			qdel(src)
-			return TRUE
+/obj/item/implant/explosive/conflicts_with(obj/item/implant/existing)
+	return istype(existing, /obj/item/implant/explosive)
 
-	return ..()
+/obj/item/implant/explosive/merge_into(obj/item/implant/explosive/existing)
+	existing.heavy += heavy
+	existing.medium += medium
+	existing.weak += weak
+	existing.delay += delay
+	return TRUE
 
 /obj/item/implant/explosive/proc/timed_explosion(cause)
 	if(!imp_in)
@@ -102,13 +99,10 @@
 	heavy = 4
 	delay = 70
 
-/obj/item/implant/explosive/macro/implant(mob/living/target)
-	for(var/X in target.implants)
-		if(istype(X, type))
-			return FALSE
-
+/obj/item/implant/explosive/macro/merge_into(obj/item/implant/explosive/existing)
+	if(istype(existing, type))
+		return FALSE
 	return ..()
-
 
 /obj/item/implanter/explosive
 	name = "Implanter (explosive)"

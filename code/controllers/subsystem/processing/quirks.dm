@@ -63,7 +63,8 @@ PROCESSING_SUBSYSTEM_DEF(quirks)
 		quirk_points[initial(T.name)] = initial(T.value)
 		quirk_names_by_path[T] = initial(T.name)
 
-/datum/controller/subsystem/processing/quirks/proc/AssignQuirks(mob/living/user, client/cli, spawn_effects, roundstart = FALSE, datum/job/job, silent = FALSE, mob/to_chat_target, spawn_items = TRUE, datum/preferences/preferences_source)
+/datum/controller/subsystem/processing/quirks/proc/AssignQuirks(mob/living/user, client/cli, spawn_effects, roundstart = FALSE, datum/job/job, silent = FALSE, mob/to_chat_target, spawn_items = TRUE, datum/preferences/preferences_source, creating_character = FALSE)
+	SHOULD_CALL_PARENT(TRUE)
 	var/datum/preferences/prefs = preferences_source || cli?.prefs
 	if(!prefs)
 		return
@@ -84,6 +85,8 @@ PROCESSING_SUBSYSTEM_DEF(quirks)
 		cut = filter_quirks(my_quirks, job.blacklisted_quirks)
 		if(LAZYLEN(cut))
 			log_admin("Quirks cut from [key_name(user)] due to job blacklist: [english_list(cut)]")
+	// Не распространяем стартовый эффект на квирки, полученные до этой выдачи.
+	var/list/previous_quirks = (spawn_effects && creating_character) ? user.roundstart_quirks.Copy() : null
 	for(var/V in my_quirks)
 		if(V in quirks)
 			var/datum/quirk/Q = quirks[V]
@@ -106,6 +109,10 @@ PROCESSING_SUBSYSTEM_DEF(quirks)
 			to_chat(to_chat_target || user, "<span class='boldwarning'>Some quirks have been cut from your character due to them conflicting with your species: [english_list(S.removed_quirks)]</span>")
 			if(LAZYLEN(S.removed_quirks))
 				log_admin("Quirks cut from [key_name(user)] due to species blacklist: [english_list(S.removed_quirks)]")
+		if(previous_quirks && !QDELETED(H))
+			var/list/added_quirks = H.roundstart_quirks - previous_quirks
+			if(length(added_quirks))
+				SEND_SIGNAL(H, COMSIG_CARBON_INITIAL_QUIRKS, added_quirks)
 
 /datum/controller/subsystem/processing/quirks/proc/quirk_path_by_name(name)
 	return quirks[name]

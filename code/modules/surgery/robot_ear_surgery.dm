@@ -1,13 +1,13 @@
 /datum/surgery/robot_ear_surgery
 	name = "Audio sensor repair"
 	desc = "Операция по восстановлению аудиосенсоров синтетика."
-	possible_locs = list(BODY_ZONE_HEAD)
+	target_organ_slot = ORGAN_SLOT_EARS
 	requires_bodypart_type = BODYPART_ROBOTIC
 	steps = list(/datum/surgery_step/mechanic_open, /datum/surgery_step/open_hatch, /datum/surgery_step/fix_audio_sensors, /datum/surgery_step/mechanic_close)
 	icon_state = "cybernetic_eyeballs"
 	radial_priority = SURGERY_RADIAL_PRIORITY_HEAL_ORGAN
 
-/datum/surgery/robot_ear_surgery/can_start(mob/user, mob/living/carbon/target, obj/item/tool)
+/datum/surgery/robot_ear_surgery/can_start(mob/user, mob/living/carbon/target, obj/item/tool, limb_id)
 	if(!..())
 		return FALSE
 	var/obj/item/organ/ears/E = target.getorganslot(ORGAN_SLOT_EARS)

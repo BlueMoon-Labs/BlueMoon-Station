@@ -13,10 +13,10 @@
 	icon_state = "bonesetter"
 	radial_priority = SURGERY_RADIAL_PRIORITY_HEAL_WOUND
 
-/datum/surgery/repair_bone_hairline/can_start(mob/living/user, mob/living/carbon/target)
+/datum/surgery/repair_bone_hairline/can_start(mob/living/user, mob/living/carbon/target, obj/item/tool, limb_id)
 	if(..())
-		var/obj/item/bodypart/targeted_bodypart = target.get_bodypart(user.zone_selected)
-		return(targeted_bodypart.get_wound_type(targetable_wound))
+		var/obj/item/bodypart/targeted_bodypart = get_target_bodypart(target, user.zone_selected, limb_id)
+		return(targeted_bodypart?.get_wound_type(targetable_wound))
 
 /datum/surgery/repair_bone_hairline/biomech
 	requires_bodypart_type = BODYPART_HYBRID
@@ -37,10 +37,10 @@
 	requires_bodypart_type = BODYPART_HYBRID
 	steps = list(/datum/surgery_step/mechanic_open, /datum/surgery_step/open_hatch, /datum/surgery_step/pry_off_plating, /datum/surgery_step/reset_compound_fracture, /datum/surgery_step/repair_bone_compound, /datum/surgery_step/add_plating, /datum/surgery_step/mechanic_close)
 
-/datum/surgery/repair_bone_compound/can_start(mob/living/user, mob/living/carbon/target)
+/datum/surgery/repair_bone_compound/can_start(mob/living/user, mob/living/carbon/target, obj/item/tool, limb_id)
 	if(..())
-		var/obj/item/bodypart/targeted_bodypart = target.get_bodypart(user.zone_selected)
-		return(targeted_bodypart.get_wound_type(targetable_wound))
+		var/obj/item/bodypart/targeted_bodypart = get_target_bodypart(target, user.zone_selected, limb_id)
+		return(targeted_bodypart?.get_wound_type(targetable_wound))
 
 
 
@@ -62,18 +62,17 @@
 		user.visible_message("<span class='notice'>[user] looks for [target]'s [parse_zone(user.zone_selected)].</span>", "<span class='notice'>You look for [target]'s [parse_zone(user.zone_selected)]...</span>")
 
 /datum/surgery_step/repair_bone_hairline/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery, default_display_results = FALSE)
-	if(surgery.operated_wound)
+	if(surgery.has_current_target() && surgery.operated_wound)
 		if(istype(tool, /obj/item/stack))
 			var/obj/item/stack/used_stack = tool
-			used_stack.use(1)
+			if(!used_stack.use(1) || QDELETED(surgery) || !surgery.has_current_target())
+				return FALSE
 		display_results(user, target, "<span class='notice'>You successfully repair the fracture in [target]'s [parse_zone(target_zone)].</span>",
 			"<span class='notice'>[user] successfully repairs the fracture in [target]'s [parse_zone(target_zone)] with [tool]!</span>",
 			"<span class='notice'>[user] successfully repairs the fracture in [target]'s [parse_zone(target_zone)]!</span>")
 		log_combat(user, target, "repaired a hairline fracture in", addition="INTENT: [uppertext(user.a_intent)]")
-		qdel(surgery.operated_wound)
-	else
-		to_chat(user, "<span class='warning'>[target] has no hairline fracture there!</span>")
-	return ..()
+		return surgery.finish_wound()
+	return FALSE
 
 /datum/surgery_step/repair_bone_hairline/failure(mob/user, mob/living/target, target_zone, obj/item/tool, datum/surgery/surgery, var/fail_prob = 0)
 	. = ..()
@@ -96,17 +95,17 @@
 		user.visible_message("<span class='notice'>[user] looks for [target]'s [parse_zone(user.zone_selected)].</span>", "<span class='notice'>You look for [target]'s [parse_zone(user.zone_selected)]...</span>")
 
 /datum/surgery_step/reset_compound_fracture/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery, default_display_results = FALSE)
-	if(surgery.operated_wound)
+	if(surgery.has_current_target() && surgery.operated_wound)
 		if(istype(tool, /obj/item/stack))
 			var/obj/item/stack/used_stack = tool
-			used_stack.use(1)
+			if(!used_stack.use(1) || QDELETED(surgery) || !surgery.has_current_target())
+				return FALSE
 		display_results(user, target, "<span class='notice'>You successfully reset the bone in [target]'s [parse_zone(target_zone)].</span>",
 			"<span class='notice'>[user] successfully resets the bone in [target]'s [parse_zone(target_zone)] with [tool]!</span>",
 			"<span class='notice'>[user] successfully resets the bone in [target]'s [parse_zone(target_zone)]!</span>")
 		log_combat(user, target, "reset a compound fracture in", addition="INTENT: [uppertext(user.a_intent)]")
-	else
-		to_chat(user, "<span class='warning'>[target] has no compound fracture there!</span>")
-	return ..()
+		return TRUE
+	return FALSE
 
 /datum/surgery_step/reset_compound_fracture/failure(mob/user, mob/living/target, target_zone, obj/item/tool, datum/surgery/surgery, var/fail_prob = 0)
 	. = ..()
@@ -130,18 +129,17 @@
 		user.visible_message("<span class='notice'>[user] looks for [target]'s [parse_zone(user.zone_selected)].</span>", "<span class='notice'>You look for [target]'s [parse_zone(user.zone_selected)]...</span>")
 
 /datum/surgery_step/repair_bone_compound/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery, default_display_results = FALSE)
-	if(surgery.operated_wound)
+	if(surgery.has_current_target() && surgery.operated_wound)
 		if(istype(tool, /obj/item/stack))
 			var/obj/item/stack/used_stack = tool
-			used_stack.use(1)
+			if(!used_stack.use(1) || QDELETED(surgery) || !surgery.has_current_target())
+				return FALSE
 		display_results(user, target, "<span class='notice'>You successfully repair the fracture in [target]'s [parse_zone(target_zone)].</span>",
 			"<span class='notice'>[user] successfully repairs the fracture in [target]'s [parse_zone(target_zone)] with [tool]!</span>",
 			"<span class='notice'>[user] successfully repairs the fracture in [target]'s [parse_zone(target_zone)]!</span>")
 		log_combat(user, target, "repaired a compound fracture in", addition="INTENT: [uppertext(user.a_intent)]")
-		qdel(surgery.operated_wound)
-	else
-		to_chat(user, "<span class='warning'>[target] has no compound fracture there!</span>")
-	return ..()
+		return surgery.finish_wound()
+	return FALSE
 
 /datum/surgery_step/repair_bone_compound/failure(mob/user, mob/living/target, target_zone, obj/item/tool, datum/surgery/surgery, var/fail_prob = 0)
 	. = ..()

@@ -76,7 +76,7 @@
 	. += pipe_layer_examine()
 	if(is_type_in_list(src, GLOB.ventcrawl_machinery) && isliving(user))
 		var/mob/living/L = user
-		if(SEND_SIGNAL(L, COMSIG_CHECK_VENTCRAWL))
+		if(L.ventcrawl_tier())
 			. += "<span class='notice'>Alt-click to crawl through it.</span>"
 
 /// Five pipes can share a tile and only the paint tells you which of them will
@@ -115,7 +115,7 @@
 		LAZYSET(context[SCREENTIP_CONTEXT_LMB], INTENT_ANY, "Открутить")
 		. = CONTEXTUAL_SCREENTIP_SET
 
-	if(is_type_in_list(src, GLOB.ventcrawl_machinery) && isliving(user) && SEND_SIGNAL(user, COMSIG_CHECK_VENTCRAWL))
+	if(is_type_in_list(src, GLOB.ventcrawl_machinery) && isliving(user) && user.ventcrawl_tier())
 		LAZYSET(context[SCREENTIP_CONTEXT_ALT_LMB], INTENT_ANY, "Залезть внутрь")
 		. = CONTEXTUAL_SCREENTIP_SET
 

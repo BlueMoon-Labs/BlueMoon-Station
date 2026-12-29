@@ -252,37 +252,38 @@
 	description = "A happy looking liquid that you feel compelled to consume if you want a better life."
 	color = "#ecca7f"
 	taste_description = "dog treats"
-	var/mob/living/simple_animal/pet/dog/corgi/new_corgi
 
-/datum/reagent/corgium/on_mob_metabolize(mob/living/L)
+/datum/reagent/corgium/on_mob_metabolize(mob/living/body)
 	. = ..()
-	var/obj/shapeshift_holder/H = locate() in L
-	if(H)
-		to_chat(L, "<span class='warning'>You're already corgified!</span>")
+	if(!can_transform(body) || metabolization_rate <= 0)
 		return
-	new_corgi = new(L.loc)
-	//hat check
-	var/mob/living/carbon/C = L
-	if(istype(C))
-		var/obj/item/hat = C.get_item_by_slot(ITEM_SLOT_HEAD)
-		if(hat?.dog_fashion)
-			new_corgi.place_on_head(hat,null,FALSE)
-	H = new(new_corgi,src,L)
-	//Restore after this time
-	addtimer(CALLBACK(src, PROC_REF(restore), L), 5 * (volume / metabolization_rate))
+	var/duration = 5 * (volume / metabolization_rate)
+	var/obj/shapeshift_holder/corgium/form = body.begin_shapeshift(/mob/living/simple_animal/pet/dog/corgi, validate = CALLBACK(src, PROC_REF(can_transform), body), holder_type = /obj/shapeshift_holder/corgium)
+	if(QDELETED(form))
+		return
+	// Таймер принадлежит облику и переживает выведение препарата.
+	addtimer(CALLBACK(form, TYPE_PROC_REF(/obj/shapeshift_holder/corgium, expire), WEAKREF(src)), duration)
+	var/mob/living/simple_animal/pet/dog/corgi/dog = form.shape
+	var/obj/item/hat = body.get_item_by_slot(ITEM_SLOT_HEAD)
+	if(!ispath(hat?.dog_fashion, /datum/dog_fashion/head) || dog.inventory_head || !body.temporarilyRemoveItemFromInventory(hat))
+		return
+	if(QDELETED(hat) || hat.loc != body)
+		return
+	if(!QDELETED(form) && form.stored == body && !QDELETED(dog) && dog.place_on_head(hat))
+		return
+	if(!QDELETED(hat) && hat.loc == body)
+		hat.forceMove(get_turf(body))
 
-/datum/reagent/corgium/proc/restore(mob/living/L)
-	//The mob was qdeleted by an explosion or something
-	if(QDELETED(L))
-		return
-	//Remove all the corgium from the person
-	L.reagents?.remove_reagent(/datum/reagent/corgium, INFINITY)
-	if(QDELETED(new_corgi))
-		return
-	var/obj/shapeshift_holder/H = locate() in new_corgi
-	if(!H)
-		return
-	H.restore()
+/datum/reagent/corgium/proc/can_transform(mob/living/body)
+	SHOULD_NOT_SLEEP(TRUE)
+	return !QDELETED(src) && !QDELETED(body) && !QDELETED(holder) && holder.my_atom == body && holder.get_reagent(type) == src
+
+/obj/shapeshift_holder/corgium/proc/expire(datum/weakref/dose)
+	var/datum/reagent/corgium/reagent = dose?.resolve()
+	if(reagent?.can_transform(stored))
+		reagent.holder.remove_reagent(reagent.type, INFINITY)
+	if(!QDELETED(src) && !restore())
+		allow_retry()
 
 /datum/reagent/water
 	name = "Water"
@@ -1231,7 +1232,7 @@
 		mytray.adjustToxic(round(chems.get_reagent_amount(src.type) * 1))
 
 /datum/reagent/radium/on_mob_life(mob/living/carbon/M)
-	M.apply_effect(2*REM/M.metabolism_efficiency,EFFECT_IRRADIATE,0)
+	M.apply_effect(4 * REM / M.metabolism_efficiency, EFFECT_IRRADIATE)
 	..()
 
 /datum/reagent/radium/reaction_turf(turf/T, reac_volume)
@@ -1327,7 +1328,7 @@
 	pH = 4
 
 /datum/reagent/uranium/on_mob_life(mob/living/carbon/M)
-	M.apply_effect(1/M.metabolism_efficiency,EFFECT_IRRADIATE,0)
+	M.apply_effect(2 / M.metabolism_efficiency, EFFECT_IRRADIATE)
 	..()
 
 /datum/reagent/uranium/reaction_turf(turf/T, reac_volume)
@@ -1850,11 +1851,6 @@
 /datum/reagent/hypernoblium/on_mob_end_metabolize(mob/living/L)
 	L.remove_movespeed_modifier(/datum/movespeed_modifier/reagent/hypernoblium)
 	..()
-
-/datum/reagent/hypernoblium/on_mob_life(mob/living/carbon/M)
-	if(isplasmaman(M))
-		M.apply_status_effect(/datum/status_effect/hypernob_protection)
-	. = ..()
 
 /datum/reagent/pluoxium
 	name = "Pluoxium"
@@ -2526,17 +2522,15 @@
 	pH = 0.5
 	value = REAGENT_VALUE_GLORIOUS
 	/// Which infection organ to implant; default is dormant (no ongoing damage).
-	var/organ_type = /obj/item/organ/zombie_infection/nodamage
+	var/organ_type = /obj/item/organ/infection/romerol/nodamage
 
 /datum/reagent/romerol/lethal
-	organ_type = /obj/item/organ/zombie_infection
+	organ_type = /obj/item/organ/infection/romerol
 
 /datum/reagent/romerol/reaction_mob(mob/living/carbon/human/H, method=TOUCH, reac_volume, affected_bodypart)
-	// Silently add the zombie infection organ to be activated upon death
-	if(method != TOUCH && !H.getorganslot(ORGAN_SLOT_ZOMBIE) && !HAS_TRAIT(H, TRAIT_ROBOTIC_ORGANISM)) // BLUEMOON ADD - добавлена проверка для роботов
-		var/obj/item/organ/zombie_infection/ZI = new organ_type()
-		ZI.Insert(H)
-	..()
+	if(method != TOUCH && iscarbon(H) && !QDELETED(H) && !HAS_TRAIT(H, TRAIT_ROBOTIC_ORGANISM))
+		implant_infection(H, organ_type)
+	return ..()
 
 /datum/reagent/magillitis
 	name = "Magillitis"

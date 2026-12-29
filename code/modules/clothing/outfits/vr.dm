@@ -7,7 +7,7 @@
 	var/starting_funds = 350
 
 /datum/outfit/vr/pre_equip(mob/living/carbon/human/H, visualsOnly = FALSE, client/preference_source)
-	H.dna.species.before_equip_job(null, H)
+	H.dna.species.before_equip_job(null, H, visualsOnly)
 
 /datum/outfit/vr/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE, client/preference_source)
 	var/obj/item/card/id/id = H.wear_id

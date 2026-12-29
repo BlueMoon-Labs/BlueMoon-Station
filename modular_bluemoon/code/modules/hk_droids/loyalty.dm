@@ -2,9 +2,8 @@
 /datum/component/hk_loyalty
 	dupe_mode = COMPONENT_DUPE_UNIQUE
 	var/datum/weakref/master_ref
-	/// Типы командных ролей и фракции, которые дало порабощение: смена хозяина их снимает.
+	// Типы выданных ролей. Временные фракции принадлежат связи разума с хозяином.
 	var/list/granted_teams
-	var/list/granted_factions
 	/// Разум, которому достались granted_teams: мозг в шасси могли заменить.
 	var/datum/weakref/granted_mind_ref
 
@@ -47,8 +46,6 @@
 			kept_teams += team_type
 		else
 			granted_mind?.remove_antag_datum(team_type)
-	droid.faction -= granted_factions
-	granted_factions = null
 	granted_teams = kept_teams
 	if(granted_mind && granted_mind != droid_mind)
 		granted_mind.set_enslaved_to(null)
@@ -59,10 +56,8 @@
 	if(!master_body)
 		return FALSE
 	var/list/teams_before = hk_team_types(droid_mind)
-	var/list/factions_before = droid.faction.Copy()
 	droid_mind.enslave_mind_to_creator(master_body)
 	granted_teams |= hk_team_types(droid_mind) - teams_before
-	granted_factions = droid.faction - factions_before
 	granted_mind_ref = WEAKREF(droid_mind)
 	return TRUE
 

@@ -17,10 +17,7 @@
 #define TOX_SYSCORRUPT 2 //For toxins damage causing adverse effects to robotic organisms, up to and including fatal corruption, or healing that damage
 #define TOX_OMNI 3 //For tox damage / healing that affects both organics and robotic organisms. Used by very few things, e.g. aheals / by default setToxLoss()
 
-//Тяжесть сбоя системной повреждённости: контракт между handle_corruption() и error_handler().
-//Здесь, а не в handle_corruption.dm: ту же шкалу зовёт ионный шторм.
-
-#define CORRUPTION_ERROR_NONE 0
+// Тяжесть сбоя систем синтетика для журнала нейроинтерфейса.
 #define CORRUPTION_ERROR_MINOR 1
 #define CORRUPTION_ERROR_MAJOR 2
 #define CORRUPTION_ERROR_CRITICAL 3

@@ -34,7 +34,7 @@
 	if(!(M in buckled_mobs))
 		M = buckled_mobs[1]
 
-	if(user.getorgan(/obj/item/organ/alien/plasmavessel))
+	if(SEND_SIGNAL(user, COMSIG_LIVING_XENO_CAPABILITIES) & XENO_RESIST_NEST)
 		unbuckle_mob(M)
 		add_fingerprint(user)
 		return TRUE
@@ -68,9 +68,9 @@
 	if ( !ismob(M) || (get_dist(src, user) > 1) || (M.loc != src.loc) || user.incapacitated(ignore_restraints = TRUE) || M.buckled )
 		return
 
-	if(M.getorgan(/obj/item/organ/alien/plasmavessel))
+	if(SEND_SIGNAL(M, COMSIG_LIVING_XENO_CAPABILITIES) & XENO_RESIST_NEST)
 		return
-	if(!user.getorgan(/obj/item/organ/alien/plasmavessel) && !user.getorgan(/obj/item/organ/alien/resinspinner/hybrids))
+	if(!(SEND_SIGNAL(user, COMSIG_LIVING_XENO_CAPABILITIES) & XENO_USE_NEST))
 		return
 
 	if(has_buckled_mobs())

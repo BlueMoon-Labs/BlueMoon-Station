@@ -62,7 +62,7 @@
 	if(group)
 		group.rattle(origin = src, owner = source)
 
-/obj/item/implant/deathrattle/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE)
+/obj/item/implant/deathrattle/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE, preserve = FALSE)
 	. = ..()
 	if(.)
 		RegisterSignal(target, COMSIG_LIVING_PREDEATH, PROC_REF(on_predeath))
@@ -85,7 +85,7 @@ GLOBAL_DATUM_INIT(centcom_deathrattle_group, /datum/deathrattle_group, new)
 	name = "centcom deathrattle implant"
 	desc = "Hope no one else dies, prepare for when they do"
 
-/obj/item/implant/deathrattle/centcom/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE)
+/obj/item/implant/deathrattle/centcom/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE, preserve = FALSE)
 	. = ..()
 	group = GLOB.centcom_deathrattle_group
 	group.register(src)
@@ -96,7 +96,7 @@ GLOBAL_DATUM_INIT(centcom_deathrattle_group, /datum/deathrattle_group, new)
 	var/obj/item/radio/radio = null
 	activated = FALSE
 
-/obj/item/implant/death_alert/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE)
+/obj/item/implant/death_alert/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE, preserve = FALSE)
 	. = ..()
 	if(!.)
 		return
@@ -146,7 +146,7 @@ GLOBAL_DATUM_INIT(deepspacecrew_deathrattle_group, /datum/deathrattle_group, new
 	name = "deep space crew deathrattle implant"
 	desc = "Hope no one else dies, prepare for when they do"
 
-/obj/item/implant/deathrattle/deepspacecrew/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE)
+/obj/item/implant/deathrattle/deepspacecrew/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE, preserve = FALSE)
 	. = ..()
 	group = GLOB.deepspacecrew_deathrattle_group
 	group.register(src)

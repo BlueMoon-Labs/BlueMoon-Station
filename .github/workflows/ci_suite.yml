@@ -117,6 +117,9 @@ jobs:
           tools/bootstrap/python -m mapmerge2.dmm_test
           tools/bootstrap/python -m unittest tools.maplint.source.test_baseline
           tools/bootstrap/python -m unittest tools.test_linux_build tools.midi2piano.test_settings tools.test_python_bootstrap
+      - name: Test DreamDaemon exit handling
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: node --test tools/ci/dm_test_exit.test.mjs
       - name: Test webhook processor security
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: |
@@ -336,6 +339,58 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  species_diagnostics:
+    name: Species diagnostics (${{ matrix.suite }})
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [shutdown-388, shutdown-195, carrier-127]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup_ci
+        with:
+          byond: 'true'
+          rust-g: 'true'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: test-build-hermetic
+      - name: Configure test world
+        run: |
+          cp tools/ci/ci_config.txt config/ci_config.txt
+          printf '\n%s\n' "\$include ci_config.txt" >> config/config.txt
+      # Один мир на список сохраняет совместное выполнение сценариев; повторов нет.
+      - name: Run diagnostic list
+        env:
+          TEST_LIST: tools/ci/test-lists/species-${{ matrix.suite }}.txt
+        run: >
+          tools/build/build --ci dm-test-run --prebuilt --unit-test-profile=hermetic
+          --shards=1 --shard-group=1/1 --world-timeout=40 --test-list="$TEST_LIST"
+      - name: Check diagnostic coverage
+        env:
+          TEST_LIST: tools/ci/test-lists/species-${{ matrix.suite }}.txt
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          expected = set(Path(os.environ['TEST_LIST']).read_text().splitlines())
+          results = json.loads(Path('data/logs/ci-hermetic-shard1/unit_tests.json').read_text())
+          assert set(results) == expected, (expected - results.keys(), results.keys() - expected)
+          assert all(result['status'] == 0 for result in results.values()), results
+          print(f'{len(results)}/{len(expected)} PASS, без пропусков')
+          PY
+      - name: Upload diagnostic logs
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: species-diagnostics-${{ matrix.suite }}
+          path: data/logs/ci-hermetic*/
+          if-no-files-found: ignore
+          retention-days: 14
+
   map_tests:
     name: Map Tests (${{ matrix.name }})
     needs: build
@@ -404,7 +459,7 @@ jobs:
 
   ci_complete:
     name: CI Suite Complete
-    needs: [run_linters, linux_one_shot_security, compile_checks, build, hermetic_tests, map_tests, test_report]
+    needs: [run_linters, linux_one_shot_security, compile_checks, build, hermetic_tests, species_diagnostics, map_tests, test_report]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5

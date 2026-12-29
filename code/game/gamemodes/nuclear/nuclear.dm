@@ -135,7 +135,7 @@
 	var/uplink_type = /obj/item/inteq/uplink/radio/nuclear
 	var/give_explosive_implant = TRUE //WHITE-STEEL PORT: экспедиционная версия может не получать взрывной имплант.
 
-	give_space_cooler_if_synth = TRUE // BLUEMOON ADD
+	space_support = TRUE // BLUEMOON ADD
 
 /datum/outfit/inteq/leader
 	name = "InteQ Leader - Basic"

@@ -36,10 +36,11 @@
 	. = ..()
 	. += "Progress: [amount_grown]/[max_grown]"
 
-/mob/living/carbon/alien/larva/adjustPlasma(amount)
-	if(stat != DEAD && amount > 0)
+/mob/living/carbon/alien/larva/plasma_changed(requested, applied)
+	. = ..()
+	// Рост идёт и при полном сосуде, если орган получил положительную порцию.
+	if(!QDELETED(src) && stat != DEAD && requested > 0)
 		amount_grown = min(amount_grown + 1, max_grown)
-	..(amount)
 
 //can't equip anything
 /mob/living/carbon/alien/larva/attack_ui(slot_id)

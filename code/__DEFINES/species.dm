@@ -70,3 +70,46 @@
 #define SPECIES_WINGS_MOTH			list("Megamoth","Mothra")
 #define SPECIES_WINGS_JELLY			list("Angel") //no actual slime wings present right now, but I'm making this in the event someone wants to sprite slime wings.
 #define SPECIES_WINGS_ALL			list("Angel","Dragon","Robotic","Fly","Skeleton","Megamoth","Mothra") //keep this updated
+
+// У IPC, синтетических ящеров и антропоморфов разные родители. Каждый экземпляр получает свои списки.
+#define SPECIES_IPC_TRAITS list( \
+	TRAIT_EASYDISMEMBER, TRAIT_LIMBATTACHMENT, TRAIT_NO_PROCESS_FOOD, TRAIT_ROBOTIC_ORGANISM, \
+	TRAIT_RESISTLOWPRESSURE, TRAIT_NOBREATH, TRAIT_AUXILIARY_LUNGS, TRAIT_VIRUSIMMUNE, \
+	TRAIT_RESISTCOLD, TRAIT_NOTHIRST, CAN_BE_OPERATED_WITHOUT_PAIN)
+#define SPECIES_IPC_BLACKLISTED_QUIRKS list(/datum/quirk/coldblooded, /datum/quirk/bloodfledge)
+#define SPECIES_IPC_GIB_TYPES list(/obj/effect/gibspawner/ipc, /obj/effect/gibspawner/ipc/bodypartless)
+
+#define POWER_RESERVE_AUXILIARY 1
+#define POWER_RESERVE_PRIMARY 2
+#define POWER_SOURCE_BACKUP 1
+#define POWER_SOURCE_CELL 2
+#define POWER_SOURCE_MAIN 3
+
+#define IPC_POSIBRAIN_NAME "позитронный мозг"
+
+// Аргумент inside_chassis отключает свободную роль у штатного предмета.
+#define SPECIES_POSIBRAIN \
+	mutant_brain = null; \
+	consciousness_carrier_type = /obj/item/mmi/posibrain; \
+	consciousness_carrier_family = /obj/item/mmi; \
+	consciousness_carrier_name = IPC_POSIBRAIN_NAME; \
+	consciousness_carrier_args = list(TRUE)
+
+// Типы органов нужны до New() для initial() и сравнения штатной анатомии со сменными органами.
+#define SPECIES_IPC_ORGANS_BASE \
+	mutant_heart = /obj/item/organ/heart/ipc; \
+	mutantlungs = /obj/item/organ/lungs/ipc; \
+	mutantliver = /obj/item/organ/liver/ipc; \
+	mutanteyes = /obj/item/organ/eyes/ipc; \
+	mutantears = /obj/item/organ/ears/ipc; \
+	mutanttongue = /obj/item/organ/tongue/robot/ipc; \
+	mutantappendix = null; \
+	organ_additions = list(ORGAN_SLOT_LEFT_ARM_AUG = /obj/item/organ/cyberimp/arm/power_cord, ORGAN_SLOT_SYNTH_RADIO = /obj/item/organ/synthetic_radio)
+
+// У синтетических ящеров и антропоморфов разъём остаётся в голове.
+#define SPECIES_IPC_ORGANS \
+	SPECIES_IPC_ORGANS_BASE; \
+	organ_sockets = list(ORGAN_SLOT_POWER_CELL = /datum/component/organ_socket/cell/equipped); \
+	mutantstomach = /obj/item/organ/stomach/ipc; \
+	SPECIES_POSIBRAIN; \
+	organ_zones = list(ORGAN_SLOT_BRAIN = BODY_ZONE_HEAD)

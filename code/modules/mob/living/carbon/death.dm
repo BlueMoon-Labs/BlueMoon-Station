@@ -47,6 +47,10 @@
 
 /mob/living/carbon/spill_organs(no_brain, no_organs, no_bodyparts, datum/explosion/was_explosion)
 	var/atom/Tsec = drop_location()
+	if(consciousness_carrier && !no_brain)
+		var/obj/item/item = remove_consciousness_carrier()
+		if(item && was_explosion)
+			LAZYADD(item.acted_explosions, was_explosion.explosion_id)
 	if(!no_bodyparts)
 		if(no_organs)//so the organs don't get transfered inside the bodyparts we'll drop.
 			for(var/X in internal_organs)

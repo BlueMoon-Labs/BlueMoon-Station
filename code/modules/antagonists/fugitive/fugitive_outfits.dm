@@ -168,10 +168,15 @@
 	if(visualsOnly)
 		return
 	var/datum/species/synth/synthetic_appearance = new()
-	H.set_species(synthetic_appearance)
+	if(!H.set_species(synthetic_appearance) || !synthetic_appearance.is_active_on(H))
+		return
 	synthetic_appearance.assume_disguise(synthetic_appearance, H)
 	H.update_hair()
+	if(!synthetic_appearance.is_active_on(H))
+		return
 	var/obj/item/card/id/W = H.wear_id
+	if(!istype(W))
+		return
 	W.assignment = "Bounty Hunter"
 	W.registered_name = H.real_name
 	W.update_label()

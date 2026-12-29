@@ -119,14 +119,14 @@
 	internal_device = internal_defib
 	device = internal_defib.paddles
 	internal_defib.paddles.req_defib = FALSE
-	RegisterSignal(device, COMSIG_ITEM_PRE_ATTACK, PROC_REF(check_defib_power))
+	RegisterSignal(device, COMSIG_DEFIBRILLATOR_CHECK, PROC_REF(check_defib_power))
 	RegisterSignal(device, COMSIG_DEFIBRILLATOR_SUCCESS, PROC_REF(on_defib_success))
 
-/obj/item/mod/module/defibrillator/proc/check_defib_power(datum/source, atom/target, mob/user, params)
+/obj/item/mod/module/defibrillator/proc/check_defib_power(datum/source, mob/user)
 	SIGNAL_HANDLER
 	if(!active || user != mod?.wearer || !mod?.is_active() || !check_power(use_power_cost))
-		balloon_alert(user, "module unpowered!")
-		return COMPONENT_NO_ATTACK
+		balloon_alert(user, "нет питания модуля!")
+		return COMPONENT_DEFIB_STOP
 	return NONE
 
 /obj/item/mod/module/defibrillator/proc/on_defib_success(obj/item/shockpaddles/source)
@@ -165,7 +165,7 @@
 /obj/item/mod/module/defibrillator/Destroy()
 	deltimer(recharge_timer)
 	recharge_timer = null
-	UnregisterSignal(device, list(COMSIG_ITEM_PRE_ATTACK, COMSIG_DEFIBRILLATOR_SUCCESS))
+	UnregisterSignal(device, list(COMSIG_DEFIBRILLATOR_CHECK, COMSIG_DEFIBRILLATOR_SUCCESS))
 	. = ..()
 	internal_defib = null
 

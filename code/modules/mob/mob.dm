@@ -658,12 +658,23 @@
 	else
 		to_chat(src, "По какой-то причине у вас нет данных разума, поэтому вы не можете добавить к нему ещё записи.")
 
-/mob/proc/transfer_ckey(mob/new_mob, send_signal = TRUE)
+/mob/proc/transfer_ckey(mob/new_mob, send_signal = TRUE, datum/callback/validate, transfer_ui = FALSE)
 	if(!new_mob || (!ckey && new_mob.ckey))
 		CRASH("transfer_ckey() called [new_mob ? "on ckey-less mob with a player mob as target" : "without a valid mob target"]!")
 	if(!ckey)
 		return
-	SEND_SIGNAL(new_mob, COMSIG_MOB_PRE_PLAYER_CHANGE, new_mob, src)
+	var/old_key = key
+	var/datum/mind/old_mind = mind
+	var/target_key = new_mob.key
+	var/datum/mind/target_mind = new_mob.mind
+	if(SEND_SIGNAL(new_mob, COMSIG_MOB_PRE_PLAYER_CHANGE, new_mob, src) & COMPONENT_STOP_MIND_TRANSFER)
+		return FALSE
+	if(QDELETED(src) || QDELETED(new_mob) || key != old_key || mind != old_mind || new_mob.key != target_key || new_mob.mind != target_mind)
+		return FALSE
+	if(validate && !validate.Invoke())
+		return FALSE
+	if(transfer_ui)
+		SStgui.on_transfer(src, new_mob)
 	if (client)
 		if(client.prefs?.auto_ooc)
 			if (client.prefs.chat_toggles & CHAT_OOC && isliving(new_mob))
@@ -671,7 +682,9 @@
 			if (!(client.prefs.chat_toggles & CHAT_OOC) && isdead(new_mob))
 				client.prefs.chat_toggles ^= CHAT_OOC
 	new_mob.key = key
-	if(send_signal)
+	if(QDELETED(new_mob) || new_mob.key != old_key)
+		return FALSE
+	if(send_signal && !QDELETED(src))
 		SEND_SIGNAL(src, COMSIG_MOB_KEY_CHANGE, new_mob, src)
 	//splurt changeh
 	INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(_paci_check), new_mob, src)
@@ -905,21 +918,49 @@ GLOBAL_VAR_INIT(exploit_warn_spam_prevention, 0)
 		ghost.notify_cloning(message, sound, source, flashwindow)
 		return ghost
 
-/mob/proc/AddSpell(obj/effect/proc_holder/spell/S)
-	if (S?.action)
-		mob_spell_list += S
+/mob/proc/AddSpell(obj/effect/proc_holder/spell/S, grant_action = TRUE)
+	if(QDELETED(src) || QDELETED(S) || (grant_action && QDELETED(S.action)))
+		return FALSE
+	if(S in mob_spell_list)
+		return TRUE
+	var/mob/previous = S.body_owner_ref?.resolve() || S.action?.owner
+	if(previous && previous != src && !previous.detach_body_spell(S))
+		return FALSE
+	mob_spell_list += S
+	S.body_owner_ref = WEAKREF(src)
+	RegisterSignal(S, COMSIG_PARENT_QDELETING, PROC_REF(on_body_spell_deleted))
+	if(grant_action)
 		S.action.Grant(src)
+	else if(S.action?.owner)
+		S.action.Remove(S.action.owner)
+	return !QDELETED(src) && !QDELETED(S) && S.body_owner_ref?.resolve() == src && (S in mob_spell_list)
+
+// Выдача на другом теле переносит кнопку через Grant. При удалении её снимает само заклинание.
+/mob/proc/detach_body_spell(obj/effect/proc_holder/spell/spell)
+	if(!mob_spell_list?.Remove(spell))
+		return FALSE
+	UnregisterSignal(spell, COMSIG_PARENT_QDELETING)
+	if(spell.body_owner_ref?.resolve() == src)
+		spell.body_owner_ref = null
+	if(client)
+		client << output(null, "statbrowser:check_spells")
+	return TRUE
+
+/mob/proc/on_body_spell_deleted(obj/effect/proc_holder/spell/spell)
+	SIGNAL_HANDLER
+	detach_body_spell(spell)
 
 /mob/proc/RemoveSpell(obj/effect/proc_holder/spell/spell)
 	if(!spell)
 		return
-	for(var/X in mob_spell_list)
-		var/obj/effect/proc_holder/spell/S = X
-		if(istype(S, spell))
-			mob_spell_list -= S
-			qdel(S)
-	if(client)
-		client << output(null, "statbrowser:check_spells")
+	if(!ispath(spell))
+		if(spell in mob_spell_list)
+			spell.revoke()
+		return
+	// Удаление целой группы допускается только при явной передаче пути.
+	for(var/obj/effect/proc_holder/spell/entry as anything in mob_spell_list.Copy())
+		if(istype(entry, spell) && !QDELETED(entry))
+			entry.revoke()
 
 /// Проба защиты: по умолчанию не тратит заряды. Удар, который должен их тратить, зовёт check_magic_resistance().
 /mob/proc/anti_magic_check(magic = TRUE, holy = FALSE, tinfoil = FALSE, chargecost = 0, self = FALSE)

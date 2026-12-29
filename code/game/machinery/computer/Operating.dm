@@ -132,8 +132,12 @@
 		data["patient"]["is_robotic_organism"] = HAS_TRAIT(patient, TRAIT_ROBOTIC_ORGANISM)
 		data["procedures"] = list()
 		if(patient.surgeries.len)
-			for(var/datum/surgery/procedure in patient.surgeries)
+			for(var/datum/surgery/procedure as anything in patient.surgeries)
+				if(QDELETED(procedure) || !procedure.has_current_target())
+					continue
 				var/datum/surgery_step/surgery_step = procedure.get_surgery_step()
+				if(!surgery_step)
+					continue
 				var/chems_needed = surgery_step.get_chem_list()
 				var/alternative_step
 				var/alt_chems_needed = ""
@@ -148,8 +152,9 @@
 						alt_chems_needed = next_step.get_chem_list()
 						alternative_step_tools = next_step.get_max_chance_implements_preview()
 						alternative_step_chance = "[clamp(next_step.get_chance(patient, user, user.get_active_held_item(), procedure, TRUE),0,100)] %"
+						qdel(next_step)
 					else
-						alternative_step = "Finish operation"
+						alternative_step = "Завершить операцию"
 				data["procedures"] += list(list(
 					"name" = capitalize("[parse_zone(procedure.location)] - [procedure.name]"),
 					"next_step" = capitalize(surgery_step.name),
@@ -161,6 +166,7 @@
 					"alternative_step_chance" = alternative_step_chance,
 					"alt_chems_needed" = alt_chems_needed
 				))
+				qdel(surgery_step)
 	return data
 
 

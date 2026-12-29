@@ -116,6 +116,13 @@ export const getDreamDaemonPath = async () => {
   return baseDir === '.' ? ddExeName : path.join(baseDir, ddExeName);
 };
 
+// В Windows используем консольный режим DreamDaemon для вывода журнала запуска.
+export const dreamDaemonArguments = (dmbFile, ...args) => [
+  dmbFile,
+  ...(process.platform === 'win32' ? ['-console'] : []),
+  ...args,
+];
+
 export const DreamDaemon = async (dmbFile, ...args) => {
-  return Juke.exec(await getDreamDaemonPath(), [dmbFile, ...args]);
+  return Juke.exec(await getDreamDaemonPath(), dreamDaemonArguments(dmbFile, ...args), { windowsHide: true });
 };

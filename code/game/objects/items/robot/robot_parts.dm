@@ -273,11 +273,11 @@
 				return
 
 			var/mob/living/brain/BM = M.brainmob
-			if(!mind_ready(BM, user))
-				return
-
-			if(BM.stat == DEAD || (M.brain && M.brain.organ_flags & ORGAN_FAILING))
-				to_chat(user, "<span class='warning'>Sticking a dead brain into the frame would sort of defeat the purpose!</span>")
+			var/datum/callback/contents_check = M.snapshot_contents()
+			var/datum/callback/structure_check = CALLBACK(src, PROC_REF(assembly_intact), user, loc, chest, head, l_arm, r_arm, l_leg, r_leg, chest.cell)
+			var/obj/item/stock_parts/cell/power_cell = chest.cell
+			var/datum/ai_laws/original_laws = M.laws
+			if(!M.contains_resident(BM) || !mind_ready(BM, user))
 				return
 
 			if(jobban_isbanned(BM, "Cyborg") || QDELETED(src) || QDELETED(BM) || QDELETED(user) || QDELETED(M) || !Adjacent(user))
@@ -293,37 +293,32 @@
 				law_selection = choose_positronic_laws(user, P)
 				if(isnull(law_selection))
 					return
-				// Timed prompts must not bypass normal checks that ran before input.
-				if(!mind_ready(M.brainmob, user) || M.brainmob.stat == DEAD || jobban_isbanned(M.brainmob, "Cyborg"))
-					var/datum/ai_laws/invalidated_preset = law_selection["laws"]
-					if(invalidated_preset)
-						qdel(invalidated_preset)
-					return
-
-			if(!user.temporarilyRemoveItemFromInventory(W))
-				if(law_selection)
-					var/datum/ai_laws/unused_preset = law_selection["laws"]
-					if(unused_preset)
-						qdel(unused_preset)
+			var/datum/ai_laws/preset = law_selection?["laws"]
+			// Сверяем исходные части и личность после выбора законов и повторно перед переносом.
+			var/datum/callback/validate = CALLBACK(src, PROC_REF(can_finish_assembly), user, M, BM, original_laws, contents_check, structure_check)
+			if(QDELETED(BM) || (law_selection && jobban_isbanned(BM, "Cyborg")) || !validate.Invoke() || !user.is_holding(M) || M.loc != user || !user.temporarilyRemoveItemFromInventory(M))
+				qdel(preset)
 				return
-
-			var/mob/living/silicon/robot/O = new cyborg_type(get_turf(loc))
-			if(!O)
+			var/mob/living/silicon/robot/O
+			if(validate.Invoke() && M.loc == user)
+				O = new cyborg_type(loc, src)
+			if(QDELETED(O) || !validate.Invoke() || M.loc != user || !M.dock_in_silicon(O, TRUE, validate) || !structure_check.Invoke() || O.mmi != M || M.laws != original_laws)
+				qdel(preset)
+				if(!QDELETED(O) && !O.mind && !O.key && !O.client && !O.mmi)
+					qdel(O)
+				if(!QDELETED(user) && !QDELETED(M) && M.loc == user && !user.is_holding(M))
+					user.put_in_hands(M)
 				return
-
 			O.invisibility = 0
-			//Transfer debug settings to new mob
+			// Настройки рамы применяются после установки исходного ММИ.
 			O.custom_name = created_name
 			O.locked = panel_locked
-			if(law_selection)
-				var/datum/ai_laws/preset = law_selection["laws"]
-				if(preset)
-					QDEL_NULL(M.laws)
-					M.laws = preset
-					log_law("[key_name(user)] programmed positronic brain laws ([law_selection["mode"]]) at [AREACOORD(user)]: [jointext(M.laws.inherent, " | ")]")
+			if(preset)
+				QDEL_NULL(M.laws)
+				M.laws = preset
+				log_law("[key_name(user)] programmed positronic brain laws ([law_selection["mode"]]) at [AREACOORD(user)]: [jointext(M.laws.inherent, " | ")]")
 			bind_to_station(O, M)
-			BM.mind.transfer_to(O)
-			if(law_selection && law_selection["laws"])
+			if(preset)
 				O.post_lawchange(TRUE)
 
 			if(O.mind && O.mind.special_role)
@@ -333,13 +328,14 @@
 
 			O.job = "Cyborg"
 
-			QDEL_NULL(O.cell)
-			O.cell = chest.cell
-			chest.cell.forceMove(O)
-			chest.cell = null
-			W.forceMove(O)//Should fix cybros run time erroring when blown up. It got deleted before, along with the frame.
-			QDEL_NULL(O.mmi)  //we delete the mmi created by robot/New()
-			O.mmi = W //and give the real mmi to the borg.
+			if(QDELETED(O) || !structure_check.Invoke() || O.mmi != M)
+				return
+			power_cell.forceMove(O)
+			if(QDELETED(O) || QDELETED(power_cell) || power_cell.loc != O)
+				return
+			O.cell = power_cell
+			if(chest?.cell == power_cell)
+				chest.cell = null
 			O.updatename()
 			playsound(O.loc, 'sound/voice/liveagain.ogg', 75, TRUE)
 			if(!O.training_origin)
@@ -482,25 +478,29 @@
 
 // END BLUEMOON POSIBRAIN LAW PICKER v9
 
+// Учебная рама разрешает автономную личность без подключённого клиента.
 /obj/item/robot_suit/proc/mind_ready(mob/living/brain/brain_mob, mob/user)
-	if(!brain_mob.key || !brain_mob.mind)
-		to_chat(user, "<span class='warning'>The MMI indicates that their mind is completely unresponsive; there's no point!</span>")
-		return FALSE
-	if(!brain_mob.client) //braindead
-		to_chat(user, "<span class='warning'>The MMI indicates that their mind is currently inactive; it might change!</span>")
-		return FALSE
-	return TRUE
+	return brain_mob.container?.brain_check(user)
 
-/// Связь нового киборга с ИИ и законами станции; роли, несовместимые с законами, снимаются.
+/obj/item/robot_suit/proc/assembly_intact(mob/user, turf/position, obj/item/bodypart/chest/robot/torso, obj/item/bodypart/skull, obj/item/bodypart/left_arm, obj/item/bodypart/right_arm, obj/item/bodypart/left_leg, obj/item/bodypart/right_leg, obj/item/stock_parts/cell/power_cell)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(QDELETED(src) || QDELETED(user) || user.incapacitated() || QDELETED(position) || loc != position || !Adjacent(user))
+		return FALSE
+	if(chest != torso || head != skull || l_arm != left_arm || r_arm != right_arm || l_leg != left_leg || r_leg != right_leg)
+		return FALSE
+	return !QDELETED(power_cell) && !QDELETED(chest) && chest.loc == src && chest.cell == power_cell && power_cell.loc == chest \
+		&& l_arm?.loc == src && r_arm?.loc == src && l_leg?.loc == src && r_leg?.loc == src && head?.loc == src
+
+/obj/item/robot_suit/proc/can_finish_assembly(mob/user, obj/item/mmi/device, mob/living/brain/resident, datum/ai_laws/original_laws, datum/callback/contents_check, datum/callback/structure_check)
+	SHOULD_NOT_SLEEP(TRUE)
+	return !QDELETED(device) && !QDELETED(original_laws) && device.laws == original_laws && contents_check.Invoke() && structure_check.Invoke() && mind_ready(resident, user)
+
+// Роли, несовместимые с законами, снимаются после подтверждения переноса.
 /obj/item/robot_suit/proc/bind_to_station(mob/living/silicon/robot/borg, obj/item/mmi/mmi)
 	if(mmi.laws && mmi.laws.id != DEFAULT_AI_LAWID)
 		aisync = 0
 		lawsync = 0
-		// The shell creates a temporary default law datum; discard it when the MMI overrides it.
-		if(borg.laws && borg.laws != mmi.laws)
-			qdel(borg.laws)
-		borg.laws = mmi.laws
-		mmi.laws.associate(borg)
+		borg.load_mmi_laws(mmi)
 	if(!aisync)
 		lawsync = FALSE
 		borg.set_connected_ai(null)
@@ -512,7 +512,7 @@
 		borg.lawupdate = 0
 		if(mmi.laws.id == DEFAULT_AI_LAWID)
 			borg.make_laws()
-	mmi.brainmob.mind.remove_antags_for_borging()
+	borg.mind.remove_antags_for_borging(mmi)
 
 /obj/item/robot_suit/proc/Interact(mob/user)
 			var/t1 = "Designation: <A href='?src=[REF(src)];Name=1'>[(created_name ? "[created_name]" : "Default Cyborg")]</a><br>\n"

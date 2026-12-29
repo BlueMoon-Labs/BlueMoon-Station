@@ -8,7 +8,10 @@
 	mind_control_duration = 2400
 
 /obj/item/organ/heart/gland/spiderman/activate()
-	to_chat(owner, "<span class='warning'>You feel something crawling in your skin.</span>")
-	owner.faction |= "spiders"
+	var/mob/living/carbon/body = owner
+	body.grant_factions(src, "spiders")
+	if(owner != body || !ownerCheck())
+		return
+	to_chat(body, span_warning("Под кожей что-то ползает."))
 	var/obj/structure/spider/spiderling/S = new(owner.drop_location())
 	S.directive = "Protect your nest inside [owner.real_name]."

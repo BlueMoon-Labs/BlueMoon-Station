@@ -17,10 +17,10 @@
 	return dat
 
 
-/obj/item/implant/slave/implant(mob/living/target, mob/user, silent = FALSE)
+/obj/item/implant/slave/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE, preserve = FALSE)
+	if(!target?.mind)
+		return FALSE
 	if(..())
-		if(!target.mind)
-			return FALSE //Can't be a pet without having a mind!
 
 		if(target.mind.has_antag_datum(/datum/antagonist/brainwashed))
 			target.mind.remove_antag_datum(/datum/antagonist/brainwashed)
@@ -60,7 +60,7 @@
 	if(..())
 		if(isliving(target))
 			var/mob/living/L = target
-			target.mind.remove_antag_datum(/datum/antagonist/brainwashed)
+			target.mind?.remove_antag_datum(/datum/antagonist/brainwashed)
 			L.sec_hud_set_implants()
 		if(target.stat != DEAD && !silent)
 			to_chat(target, "<span class='boldnotice'>Your mind suddenly feels free from burden. You are no longer enslaved!</span>")

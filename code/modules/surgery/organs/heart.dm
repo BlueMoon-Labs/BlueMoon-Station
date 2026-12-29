@@ -6,6 +6,8 @@
 	icon_state = "heart-on"
 	zone = BODY_ZONE_CHEST
 	slot = ORGAN_SLOT_HEART
+	allows_surgical_dressing = TRUE
+	nanite_overflow_stage = NANITE_OVERFLOW_CRITICAL
 
 	healing_factor = STANDARD_ORGAN_HEALING
 	decay_factor = STANDARD_ORGAN_DECAY
@@ -29,6 +31,8 @@
 // BLUEMOON ADD START
 /obj/item/organ/heart/Insert(mob/living/carbon/organ_mob, special, drop_if_replaced)
 	. = ..()
+	if(!.)
+		return
 	if(HAS_TRAIT(organ_mob, TRAIT_ROBOTIC_ORGANISM))
 		low_threshold_passed = span_info("[name]: обнаружены умеренные повреждения. Риск отказа системы. Рекомендуется замена.")
 		high_threshold_passed = span_warning("[name]: обнаружены тяжёлые повреждения. Риск отказа системы. Требуется замена.")
@@ -333,3 +337,21 @@
 		owner.heal_overall_damage(15, 15)
 		if(owner.reagents.get_reagent_amount(/datum/reagent/medicine/ephedrine) < 20)
 			owner.reagents.add_reagent(/datum/reagent/medicine/ephedrine, 10)
+
+/obj/item/organ/heart/on_medical_scan(mob/living/carbon/body, datum/medical_scan/scan)
+	. = ..()
+	if(owner == body && (organ_flags & ORGAN_FAILING))
+		. |= COMPONENT_SCAN_HEART_FAILURE
+
+/obj/item/organ/heart/scan_damage(datum/medical_scan/scan)
+	if(organ_flags & ORGAN_FAILING)
+		return span_alert("Отказ [organ_flags & ORGAN_SYNTHETIC ? "циркуляционного насоса" : "сердечной мышцы"]. Требуется восстановление или замена.")
+	if(owner.undergoing_cardiac_arrest())
+		return span_alert("Кровообращение остановлено.") + (owner.stat == DEAD ? "" : " [span_danger("<b>Срочная дефибрилляция!</b>")]")
+	if(!beating)
+		return span_alert("Сократительная активность отсутствует.")
+	if(damage > high_threshold)
+		return span_alert("Сократительная активность сохранена. Высокий риск отказа сердца.")
+	if(damage && scan.advanced)
+		return span_info("Сократительная активность сохранена.")
+	return ..()

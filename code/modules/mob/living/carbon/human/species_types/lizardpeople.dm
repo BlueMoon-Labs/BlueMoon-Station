@@ -63,7 +63,7 @@
 	brutemod = 0.9
 	species_language_holder = /datum/language_holder/lizard/ash
 
-/datum/species/lizard/ashwalker/on_species_gain(mob/living/carbon/human/C, datum/species/old_species)
+/datum/species/lizard/ashwalker/on_species_gain(mob/living/carbon/human/C, datum/species/old_species, pref_load)
 	if((C.dna.features["spines"] != "None" ) && (C.dna.features["tail_lizard"] == "None")) //tbh, it's kinda ugly for them not to have a tail yet have floating spines
 		C.dna.features["tail_lizard"] = "Smooth"
 	if(C.dna.features["legs"] != "Digitigrade")
@@ -78,4 +78,16 @@
 
 
 	C.update_body()
+	. = ..()
+	if(ishuman(C) && is_active_on(C))
+		var/datum/component/ash_age/age = C.LoadComponent(/datum/component/ash_age)
+		age.update_resistances(src, 0, age.current_stage)
+
+/datum/species/lizard/ashwalker/on_species_loss(mob/living/carbon/human/C, datum/species/new_species, pref_load)
+	var/datum/component/ash_age/age = C.GetComponent(/datum/component/ash_age)
+	if(age)
+		// Возраст принадлежит телу, множители урона — конкретному экземпляру вида.
+		age.update_resistances(src, age.current_stage, 0)
+		if(!istype(new_species, /datum/species/lizard/ashwalker))
+			qdel(age)
 	return ..()

@@ -5,27 +5,22 @@
 	mutant_bodyparts += list("ears" = "None")
 	. = ..()
 
-/datum/species/lizard/ashwalker/on_species_gain(mob/living/carbon/human/C, datum/species/old_species)
-	. = ..()
+/datum/component/ash_age/proc/grant_ashwalker_quirk(quirk_type)
+	if(human_target.has_quirk(quirk_type) || !human_target.add_quirk(quirk_type, spawn_effects = TRUE))
+		return
+	var/datum/quirk/granted_quirk = locate(quirk_type) in human_target.roundstart_quirks
+	if(granted_quirk)
+		LAZYADD(granted_quirks, WEAKREF(granted_quirk))
 
-	// Add estrous detect quirk
-	C.add_quirk(/datum/quirk/estrous_detection, SPECIES_TRAIT)
-
-	// Define round ID
-	// Requires a server database to use this
+/datum/component/ash_age/proc/grant_ashwalker_quirks()
+	grant_ashwalker_quirk(/datum/quirk/estrous_detection)
 	var/round_id = text2num(GLOB.round_id) || null
-
-	// Define round mating season value
 	var/round_season = ((round_id + (ESTROUS_CYCLE_OFFSET + 2)) % ESTROUS_CYCLE_LENGTH)
 
-	// Check for mating season
-	// Default to active without variable
+	// Без номера раунда сезон по умолчанию активен.
 	if((!round_id) || round_season <= 2 && round_season >= 0)
-		// Alert user in chat
-		to_chat(C, span_userlove("It\'s that time again. Your loins lay restless as they await a potential mate."))
-
-		// Add estrous quirk
-		C.add_quirk(/datum/quirk/estrous_active, SPECIES_TRAIT)
+		to_chat(human_target, span_userlove("Снова наступил брачный сезон. Вас охватывает желание найти партнёра."))
+		grant_ashwalker_quirk(/datum/quirk/estrous_active)
 
 #undef ESTROUS_CYCLE_LENGTH
 #undef ESTROUS_CYCLE_OFFSET

@@ -1,15 +1,18 @@
-/* //striked out for now because I dont know what the fuck was planned here but this is breaking blood regain.
-/mob/living/carbon/human/handle_blood()
-	if(iszombie(src)) //We're basically pudding pops.
-		return
-	..()
+// Все три формы сохраняют собственных родителей, язык и сопротивления.
+/datum/species/proc/on_undead_gain(mob/living/carbon/body, datum/species/gained)
+	SIGNAL_HANDLER
+	if(gained == src && is_active_on(body))
+		body.set_screwyhud(SCREWYHUD_HEALTHY, src)
 
-/mob/living/carbon/get_status_tab_items()
-	. = ..()
-	var/obj/item/organ/heart/decayed_heart/decaying = getorgan(/obj/item/organ/heart/decayed_heart)
-	if(decaying)
-		. += "Current blood level: [blood_volume]/[BLOOD_VOLUME_MAXIMUM]."
-		*/
+/datum/species/proc/on_undead_life(mob/living/carbon/human/body, delta_time, times_fired)
+	SIGNAL_HANDLER
+	if(!is_active_on(body) || body.stat == DEAD)
+		return
+	spec_life(body)
+	if(is_active_on(body) && body.stat != DEAD)
+		body.set_screwyhud(SCREWYHUD_HEALTHY, src)
+		body.adjustStaminaLoss(-5)
+
 /datum/species/mammal/undead
 // takes 30% more damage but doesn't crit
 	id = SPECIES_UMAMMAL
@@ -33,30 +36,12 @@
 
 	species_category = SPECIES_CATEGORY_UNDEAD
 
-/datum/species/mammal/undead/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	. = ..()
-	C.set_screwyhud(SCREWYHUD_HEALTHY)
-
-	var/obj/item/organ/undead_infection/mammal/M
-	M = C.getorganslot(ORGAN_SLOT_ZOMBIE)
-	if(!M)
-		M = new()
-		M.Insert(C)
-	var/obj/item/organ/heart/decayed_heart/H
-	H = C.getorgan(/obj/item/organ/heart/decayed_heart)
-	if(!H)
-		H = new()
-		H.Insert(C, drop_if_replaced = FALSE)
-
-/datum/species/mammal/undead/spec_life(mob/living/carbon/human/C)
-	. = ..()
-	C.set_screwyhud(SCREWYHUD_HEALTHY) //just in case of hallucinations
-	C.adjustStaminaLoss(-5) //no pain, no fatigue
-	return
-
-/datum/species/mammal/undead/on_species_loss(mob/living/carbon/C, datum/species/new_species)
-	. = ..()
-	C.set_screwyhud(SCREWYHUD_NONE)
+	mutant_heart = /obj/item/organ/heart/decayed_heart
+	organ_additions = list(ORGAN_SLOT_ZOMBIE = /obj/item/organ/infection/undead/mammal)
+	species_signals = list(
+		COMSIG_SPECIES_GAIN = PROC_REF(on_undead_gain),
+		COMSIG_CARBON_POST_BIOLOGY = PROC_REF(on_undead_life),
+	)
 
 /datum/species/insect/undead
 // Lighter than other zombies. Spaceproofed
@@ -81,35 +66,12 @@
 
 	species_category = SPECIES_CATEGORY_UNDEAD
 
-/datum/species/insect/undead/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	C.set_screwyhud(SCREWYHUD_HEALTHY)
-	. = ..()
-
-	var/obj/item/organ/undead_infection/insect/M
-	M = C.getorganslot(ORGAN_SLOT_ZOMBIE)
-	if(!M)
-		M = new()
-		M.Insert(C)
-	var/obj/item/organ/eyes/decayed/I
-	I = C.getorganslot(ORGAN_SLOT_EYES)
-	if(!I)
-		I = new()
-		I.Insert(C, drop_if_replaced = FALSE)
-	var/obj/item/organ/heart/decayed_heart/H
-	H = C.getorgan(/obj/item/organ/heart/decayed_heart)
-	if(!H)
-		H = new()
-		H.Insert(C, drop_if_replaced = FALSE)
-
-/datum/species/insect/undead/spec_life(mob/living/carbon/human/C)
-	. = ..()
-	C.set_screwyhud(SCREWYHUD_HEALTHY) //just in case of hallucinations
-	C.adjustStaminaLoss(-5) //no pain, no fatigue
-	return
-
-/datum/species/insect/undead/on_species_loss(mob/living/carbon/C, datum/species/new_species)
-	C.set_screwyhud(SCREWYHUD_NONE)
-	..()
+	mutant_heart = /obj/item/organ/heart/decayed_heart
+	organ_additions = list(ORGAN_SLOT_ZOMBIE = /obj/item/organ/infection/undead/insect)
+	species_signals = list(
+		COMSIG_SPECIES_GAIN = PROC_REF(on_undead_gain),
+		COMSIG_CARBON_POST_BIOLOGY = PROC_REF(on_undead_life),
+	)
 
 /datum/species/lizard/undead
 // heavy and lumbering. 20%less brute/33%less burn. Slow and weak to the cold
@@ -132,32 +94,12 @@
 
 	species_category = SPECIES_CATEGORY_UNDEAD
 
-/datum/species/lizard/undead/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	C.set_screwyhud(SCREWYHUD_HEALTHY)
-	. = ..()
-
-	var/obj/item/organ/undead_infection/lizard/M
-	M = C.getorganslot(ORGAN_SLOT_ZOMBIE)
-	if(!M)
-		M = new()
-		M.Insert(C)
-	var/obj/item/organ/heart/decayed_heart/H
-	H = C.getorgan(/obj/item/organ/heart/decayed_heart)
-	if(!H)
-		H = new()
-		H.Insert(C, drop_if_replaced = FALSE)
-
-/datum/species/lizard/undead/spec_life(mob/living/carbon/human/C)
-	. = ..()
-	C.set_screwyhud(SCREWYHUD_HEALTHY) //just in case of hallucinations
-	C.adjustStaminaLoss(-5) //no pain, no fatigue
-	return
-
-/datum/species/lizard/undead/on_species_loss(mob/living/carbon/C, datum/species/new_species)
-	C.set_screwyhud(SCREWYHUD_NONE)
-	..()
-
-//
+	mutant_heart = /obj/item/organ/heart/decayed_heart
+	organ_additions = list(ORGAN_SLOT_ZOMBIE = /obj/item/organ/infection/undead/lizard)
+	species_signals = list(
+		COMSIG_SPECIES_GAIN = PROC_REF(on_undead_gain),
+		COMSIG_CARBON_POST_BIOLOGY = PROC_REF(on_undead_life),
+	)
 
 /obj/item/organ/brain/rotten_brain
 	name = "rotten brain"
@@ -175,182 +117,114 @@
 
 /obj/item/organ/heart/decayed_heart
 	name = "rotten heart"
-	desc = "A rotting mass of twisted viscera."
+	desc = "Сплетение разлагающихся сосудов и тканей."
 	organ_flags = ORGAN_EXTERNAL
-
-	low_threshold_passed = "<span class='info'>Something forgotten weakens within your chest.</span>"
-	high_threshold_passed = "<span class='warning'>A chill of death stalks you.</span>"
-	now_fixed = "<span class='cult'>It comforts you once more.</span>"
-	high_threshold_cleared = "<span class='info'>The ghastly cold crawls back.</span>"
-
+	low_threshold_passed = span_info("В груди слабеет что-то давно забытое.")
+	high_threshold_passed = span_warning("Вас преследует могильный холод.")
+	now_fixed = span_cult("Вы снова чувствуете покой.")
+	high_threshold_cleared = span_info("Могильный холод отступает.")
 	beating = FALSE
 	var/reviving = FALSE
 
 /obj/item/organ/heart/decayed_heart/on_find(mob/living/finder)
-	to_chat(finder, "<span class='warning'>Inside the chest is a sinewous \
-		mass of blood and viscera, sculpted crudely to resemble some \
-		makeshift heart.</span>")
+	to_chat(finder, span_warning("В груди сплетение сосудов и тканей, отдалённо напоминающее сердце."))
+
+/obj/item/organ/heart/decayed_heart/Initialize(mapload)
+	. = ..()
+	RegisterSignal(src, COMSIG_ORGAN_REMOVED, PROC_REF(stop_revival))
+
+/obj/item/organ/heart/decayed_heart/proc/stop_revival()
+	SIGNAL_HANDLER
+	reviving = FALSE
+
+/obj/item/organ/heart/decayed_heart/proc/restore_tissue(mob/living/carbon/body, amount, oxygen)
+	if(body.getOxyLoss())
+		body.adjustOxyLoss(-oxygen)
+	if(owner == body && !QDELETED(body) && body.getBruteLoss())
+		body.adjustBruteLoss(-amount)
+	if(owner == body && !QDELETED(body) && body.getFireLoss())
+		body.adjustFireLoss(-amount)
+	if(owner == body && !QDELETED(body) && body.getToxLoss())
+		body.adjustToxLoss(-1)
 
 /obj/item/organ/heart/decayed_heart/on_life(seconds, times_fired)
+	var/mob/living/carbon/body = owner
 	. = ..()
-	if(owner.health <= HEALTH_THRESHOLD_CRIT)
-		if(reviving || islizard(owner) && !reviving) //Strong lizard blood.
-			if(owner.blood_volume >= BLOOD_VOLUME_SURVIVE)
-				owner.blood_volume -= 3
-				if(owner.getOxyLoss())
-					owner.adjustOxyLoss(-5)
-				if(owner.getBruteLoss())
-					owner.adjustBruteLoss(-3)
-				if(owner.getFireLoss())
-					owner.adjustFireLoss(-3)
-				if(owner.getToxLoss())
-					owner.adjustToxLoss(-1)
-		if(owner.health >= HEALTH_THRESHOLD_CRIT)
-			reviving = FALSE
+	if(QDELETED(body) || owner != body || body.health > HEALTH_THRESHOLD_CRIT)
+		return
+	if((reviving || islizard(body)) && body.blood_volume >= BLOOD_VOLUME_SURVIVE)
+		body.blood_volume -= 3
+		restore_tissue(body, 3, 5)
+	if(owner == body && !QDELETED(body) && body.health >= HEALTH_THRESHOLD_CRIT)
+		reviving = FALSE
 
 /obj/item/organ/heart/decayed_heart/on_death(seconds, times_fired)
+	var/mob/living/carbon/body = owner
 	. = ..()
-	if(reviving && owner)
-		if(owner.blood_volume >= BLOOD_VOLUME_SURVIVE)
-			owner.blood_volume -= 1.5
-			if(owner.health <= HEALTH_THRESHOLD_FULLCRIT)
-				if(owner.getOxyLoss())
-					owner.adjustOxyLoss(-3)
-				if(owner.getBruteLoss())
-					owner.adjustBruteLoss(-1.5)
-				if(owner.getFireLoss())
-					owner.adjustFireLoss(-1.5)
-				if(owner.getToxLoss())
-					owner.adjustToxLoss(-1)
-			if(owner.health >= HEALTH_THRESHOLD_FULLCRIT)
-				owner.revive()
-				if(owner.stat == !DEAD) // incase any weird shit where they can't revive
-					owner.visible_message("<span class='danger'>[owner] suddenly convulses back to life!</span>")
-				owner.update_stat()
-				owner.update_health_hud()
-		if(owner.blood_volume <= BLOOD_VOLUME_SURVIVE)
-			reviving = FALSE
+	if(QDELETED(body) || owner != body)
+		return
+	if(reviving && body.blood_volume >= BLOOD_VOLUME_SURVIVE)
+		body.blood_volume -= 1.5
+		if(body.health <= HEALTH_THRESHOLD_FULLCRIT)
+			restore_tissue(body, 1.5, 3)
+		if(QDELETED(body) || owner != body)
 			return
-	if(owner?.health <= HEALTH_THRESHOLD_DEAD && owner?.blood_volume >= BLOOD_VOLUME_SURVIVE)
+		if(body.health >= HEALTH_THRESHOLD_FULLCRIT)
+			body.revive()
+			if(QDELETED(body) || owner != body)
+				return
+			if(body.stat == CONSCIOUS)
+				body.visible_message(span_danger("[body] вздрагивает и возвращается к жизни!"))
+			body.update_stat()
+			body.update_health_hud()
+	if(reviving && body.blood_volume <= BLOOD_VOLUME_SURVIVE)
+		reviving = FALSE
+		return
+	if(!reviving && body.health <= HEALTH_THRESHOLD_DEAD && body.blood_volume >= BLOOD_VOLUME_SURVIVE)
 		reviving = TRUE
-		to_chat(owner, "<span class='alertwarning'>Your broken shell is stitching itself back together...</span>")
+		to_chat(body, span_alertwarning("Ваша разрушенная оболочка срастается..."))
 
-/obj/item/organ/undead_infection
+/obj/item/organ/infection/undead
 	name = "festering ooze"
-	desc = "A black web of pus and viscera."
-	zone = BODY_ZONE_HEAD
-	slot = ORGAN_SLOT_ZOMBIE
-	icon_state = "blacktumor"
-	var/causes_damage = TRUE
-	var/datum/species/old_species = /datum/species/human
-	var/living_transformation_time = 30
-	var/converts_living = FALSE
+	result_species = /datum/species/zombie
 
-	var/revive_time_min = 450
-	var/revive_time_max = 700
-	var/timer_id
+/obj/item/organ/infection/undead/process(seconds_per_tick, times_fired)
+	var/mob/living/carbon/body = owner
+	// Сохраняем фактическое правило «Плана Z». При ненулевой маске автоматического обращения нет.
+	if(!installed_in(body) || body.mob_biotypes)
+		return PROCESS_KILL
+	if(causes_damage && !iszombie(body) && body.stat != DEAD)
+		body.adjustToxLoss(1)
+		if(installed_in(body) && prob(10))
+			to_chat(body, span_danger("Вас мутит..."))
+	prepare_reanimation(body)
 
-/obj/item/organ/undead_infection/Initialize(mapload)
-	. = ..()
-	if(iscarbon(loc))
-		Insert(loc)
-	GLOB.zombie_infection_list += src
+/obj/item/organ/infection/undead/can_rise(mob/living/carbon/body, obj/item/organ/brain/brain, allow_living = FALSE)
+	return ..() && !body.suiciding && !iszombie(body) && !body.mob_biotypes
 
-/obj/item/organ/undead_infection/Destroy()
-	GLOB.zombie_infection_list -= src
-	. = ..()
+/obj/item/organ/infection/undead/warn_host(mob/living/carbon/body)
+	REMOVE_TRAIT(body, TRAIT_NODEATH, DISEASE_TRAIT)
+	to_chat(body, span_cult("Что-то не так. Ваше сердце остановилось..."))
 
-/obj/item/organ/undead_infection/Insert(var/mob/living/carbon/M, special = FALSE, drop_if_replaced = TRUE)
-	. = ..()
-	START_PROCESSING(SSobj, src)
+/obj/item/organ/infection/undead/on_conversion(mob/living/carbon/body)
+	REMOVE_TRAIT(body, TRAIT_DEATHCOMA, DISEASE_TRAIT)
 
-/obj/item/organ/undead_infection/Remove(special = FALSE)
-	if(owner)
-		if(iszombie(owner) && old_species)
-			owner.set_species(old_species)
-		if(timer_id)
-			deltimer(timer_id)
-	. = ..()
-	STOP_PROCESSING(SSobj, src) //Required to be done after the parent call to avoid conflicts with organ decay.
+/obj/item/organ/infection/undead/on_rise(mob/living/carbon/body)
+	body.grab_ghost()
+	if(installed_in(body))
+		body.visible_message(span_danger("[body] содрогается. В глазах вспыхивает неутолимый голод!"), span_cultlarge("Но смерть отступила."))
 
-/obj/item/organ/undead_infection/on_find(mob/living/finder)
-	to_chat(finder, "<span class='warning'>Inside the head is a disgusting black \
-		web of pus and viscera, bound tightly around the brain like some \
-		biological harness.</span>")
-
-/obj/item/organ/undead_infection/process(special = FALSE)
-	if(!owner)
-		return
-	if(!(src in owner.internal_organs))
-		INVOKE_ASYNC(src, PROC_REF(Remove), FALSE)
-	if(owner.mob_biotypes && MOB_MINERAL && MOB_UNDEAD)//We are already dead inside
-		. = ..()
-		STOP_PROCESSING(SSobj, src)
-		return
-	if (causes_damage && !iszombie(owner) && owner.stat != DEAD)
-		owner.adjustToxLoss(1)
-		if (prob(10))
-			to_chat(owner, "<span class='danger'>You feel sick...</span>")
-	if(timer_id)
-		return
-	if(owner.suiciding)
-		return
-	if(owner.stat != DEAD && !converts_living)
-		return
-	if(!owner.getorgan(/obj/item/organ/brain))
-		return
-	if(!iszombie(owner))
-		REMOVE_TRAIT(owner, TRAIT_NODEATH, DISEASE_TRAIT)
-		to_chat(owner, "<span class='cult'>Something isn't right.  \
-		Your heart has stopped...</span>")
-		var/revive_time = rand(revive_time_min, revive_time_max)
-		var/flags = TIMER_STOPPABLE
-		timer_id = addtimer(CALLBACK(src, PROC_REF(zombify)), revive_time, flags)
-
-/obj/item/organ/undead_infection/proc/zombify(mob/living/M, mob/living/carbon/user)
-	timer_id = null
-
-	if(!converts_living && owner.stat != DEAD)
-		return
-
-	if(!iszombie(owner))
-		switch(old_species)
-			if(/datum/species/mammal)
-				owner.set_species(/datum/species/mammal/undead)
-			if(/datum/species/insect)
-				owner.set_species(/datum/species/insect/undead)
-			if(/datum/species/lizard)
-				owner.set_species(/datum/species/lizard/undead)
-			else
-				owner.set_species(/datum/species/zombie)
-
-	var/stand_up = (owner.stat == DEAD) || (owner.stat == UNCONSCIOUS)
-
-	//Fully heal the zombie's damage the first time they rise
-	owner.setToxLoss(0, 0)
-	owner.setOxyLoss(0, 0)
-	owner.heal_overall_damage(INFINITY, INFINITY, INFINITY, FALSE, FALSE, TRUE)
-	REMOVE_TRAIT(owner, TRAIT_DEATHCOMA, DISEASE_TRAIT)
-
-	if(!owner.revive())
-		return
-
-	owner.grab_ghost()
-	owner.visible_message("<span class='danger'>[owner] suddenly convulses, as [owner.ru_who()][stand_up ? " stagger to [owner.ru_ego()] feet and" : ""] gain a ravenous hunger in [owner.ru_ego()] eyes!</span>", "<span class='cultlarge'>* But it refused</span>")
-	playsound(owner.loc, 'sound/hallucinations/far_noise.ogg', 50, 1)
-	owner.do_jitter_animation(living_transformation_time)
-	owner.Stun(living_transformation_time)
-//	to_chat(owner, "<span class='alertalien'>You are now a zombie! You claw and bite, turning your fellow crewmembers into friends that help spread the plague.</span>")
-//	to_chat(owner, "<span class='alertwarning'>You are a zombie. Please act like one. Letting the crew remove the tumor inside your brain is a dick move to whoever infected you. Please do not do it.</span>")
-
-/obj/item/organ/undead_infection/mammal
+/obj/item/organ/infection/undead/mammal
 	old_species = /datum/species/mammal
+	result_species = /datum/species/mammal/undead
 
-/obj/item/organ/undead_infection/insect
+/obj/item/organ/infection/undead/insect
 	old_species = /datum/species/insect
+	result_species = /datum/species/insect/undead
 
-/obj/item/organ/undead_infection/lizard
+/obj/item/organ/infection/undead/lizard
 	old_species = /datum/species/lizard
+	result_species = /datum/species/lizard/undead
 
 /datum/reagent/draughtofundeath
 	name = "Essence of Living Death"
@@ -360,40 +234,34 @@
 	taste_description = "bitter regret"
 	value = REAGENT_VALUE_GLORIOUS
 
-/datum/reagent/draughtofundeath/on_mob_life(mob/living/carbon/human/H, mob/living/carbon/C, datum/species/old_species)
-	..()
-	if(iszombie(H))
-		metabolization_rate = 0 //We are born from it.
+/datum/reagent/draughtofundeath/on_mob_life(mob/living/carbon/body)
+	. = ..()
+	if(!ishuman(body) || QDELETED(body))
 		return
-	addtimer(CALLBACK(H, TYPE_PROC_REF(/mob/living/carbon/human, undeath), "undeath"), 60 SECONDS)
-	if(!istype(H))
+	if(iszombie(body))
+		metabolization_rate = 0
 		return
-	var/datum/disease/D = new /datum/disease/heart_failure/livingdeath
-	H.ForceContractDisease(D)
-
-	CHECK_DNA_AND_SPECIES(H)
-
-	if(NOZOMBIE in H.dna.species.species_traits)
+	// Мнимая смерть от самого препарата исторически срабатывает и при иммунитете к обращению.
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(simulate_undeath), WEAKREF(body)), 60 SECONDS)
+	body.ForceContractDisease(new /datum/disease/heart_failure/livingdeath, make_copy = FALSE, del_on_fail = TRUE)
+	if(QDELETED(body) || !body.dna?.species || (NOZOMBIE in body.dna.species.species_traits))
 		return
+	implant_infection(body, /obj/item/organ/infection/undead)
+	if(!QDELETED(body))
+		to_chat(body, span_cult("Твоя смерть — моя жизнь."))
+		body.playsound_local(body, 'sound/effects/singlebeat.ogg', 100, FALSE)
 
-	var/obj/item/organ/undead_infection/infection
-	infection = H.getorganslot(ORGAN_SLOT_ZOMBIE)
-	if(!infection)
-		infection = new()
-		infection.Insert(H)
-
-	to_chat(H, "<span class='cult'>mors tua, vita mea.</span>")
-	H.playsound_local(H, 'sound/effects/singlebeat.ogg', 100, 0)
-	return
-
-/mob/living/carbon/human/proc/undeath(mob/living/M)
-	if(stat == DEAD)
+/proc/simulate_undeath(datum/weakref/recipient)
+	var/mob/living/carbon/human/body = recipient.resolve()
+	if(!istype(body) || body.stat == DEAD)
 		return
-	else
-		emote("deathgasp")
-		tod = STATION_TIME_TIMESTAMP("hh:mm:ss", world.time)
-	fakedeath(DISEASE_TRAIT, TRUE)
-	update_stat()
+	body.emote("deathgasp")
+	if(QDELETED(body) || body.stat == DEAD)
+		return
+	body.tod = STATION_TIME_TIMESTAMP("hh:mm:ss", world.time)
+	body.fakedeath(DISEASE_TRAIT, TRUE)
+	if(!QDELETED(body))
+		body.update_stat()
 
 /datum/disease/heart_failure/livingdeath
 	visibility_flags = HIDDEN_PANDEMIC

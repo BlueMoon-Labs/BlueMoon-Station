@@ -86,5 +86,4 @@
 /datum/action/innate/ai/ranged/ai_borg_maintenance/reset/perform_maintenance(mob/living/silicon/robot/borg)
 	if(!borg.module || borg.module.type == /obj/item/robot_module)
 		return FALSE
-	borg.ResetModule()
-	return TRUE
+	return borg.ResetModule()

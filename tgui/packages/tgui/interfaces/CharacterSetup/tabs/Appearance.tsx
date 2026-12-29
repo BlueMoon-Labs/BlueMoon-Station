@@ -57,7 +57,8 @@ interface AppearanceData {
   bodyModelOptions: Record<string, string>;
   speciesSexes: boolean;
   species: string;
-  speciesList: string[];
+  speciesId: string | null;
+  speciesList: { value: string; label: string }[];
   customSpecies: string | null;
   advancedColors: boolean;
 
@@ -318,7 +319,7 @@ export const AppearanceTab = () => {
           )}
           <SelectRow
             label="Вид"
-            value={appearance.species}
+            value={appearance.speciesId ?? `${appearance.species} (недоступно)`}
             options={appearance.speciesList || []}
             action="set_species"
           />

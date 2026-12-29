@@ -578,6 +578,18 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 /datum/antag_training_arena/proc/target_limit_refusal()
 	return "На полигоне уже [ANTAG_TRAINING_TARGET_LIMIT] целей - это предел. Мёртвая цель сама уступает место через [DisplayTimeText(ANTAG_TRAINING_DEAD_TARGET_GRACE)] после смерти, если её не держат руки, руна, упражнение или охота. Уберите свои в разделе «Цели» пульта: кнопкой «Убрать моих мёртвых» или корзиной у цели."
 
+// Смена тела не расходует дополнительное место в лимите и не превращает аватар игрока в учебную цель.
+/datum/antag_training_arena/proc/replace_target(atom/movable/previous, mob/living/current)
+	if(finished || QDELETED(current) || !(previous in targets) || current.training_origin?.resolve() != src || (current in targets))
+		return FALSE
+	UnregisterSignal(previous, COMSIG_PARENT_QDELETING)
+	targets[targets.Find(previous)] = current
+	current.training_owner = previous.training_owner
+	RegisterSignal(current, COMSIG_PARENT_QDELETING, PROC_REF(on_target_deleted))
+	ADD_TRAIT(current, TRAIT_NO_MIDROUND_ANTAG, REF(src))
+	ADD_TRAIT(current, TRAIT_EXEMPT_HEALTH_EVENTS, REF(src))
+	return TRUE
+
 /datum/antag_training_arena/proc/on_target_deleted(atom/movable/source)
 	SIGNAL_HANDLER
 	targets -= source

@@ -10,24 +10,19 @@
 	requires_bodypart_type = BODYPART_ROBOTIC
 	steps = list(/datum/surgery_step/mechanic_open, /datum/surgery_step/open_hatch, /datum/surgery_step/remove_object)
 
-/datum/surgery/embedded_removal/get_target_bodypart(mob/living/patient, zone)
-	if(zone == BODY_ZONE_PRECISE_GROIN && HAS_TRAIT(patient, TRAIT_NAGA_ANATOMY))
-		return patient.get_bodypart(BODY_ZONE_L_LEG)
+/datum/surgery/embedded_removal/resolve_limb_id(mob/living/carbon/body, zone, limb_id)
+	if(zone == BODY_ZONE_PRECISE_GROIN && HAS_TRAIT(body, TRAIT_NAGA_ANATOMY))
+		return ..(body, BODY_ZONE_L_LEG, BODY_ZONE_L_LEG)
 	return ..()
 
-/datum/surgery/embedded_removal/New(surgery_target, surgery_location, surgery_bodypart)
-	if(surgery_target)
-		surgery_bodypart = get_target_bodypart(surgery_target, surgery_location)
-	return ..()
-
-/datum/surgery/embedded_removal/can_start(mob/user, mob/living/patient, obj/item/tool)
+/datum/surgery/embedded_removal/can_start(mob/user, mob/living/patient, obj/item/tool, limb_id)
 	. = ..()
 	if(!.)
 		return .
 	// У обычного тела пах остаётся отдельным доступом без этой операции.
 	if(user.zone_selected == BODY_ZONE_PRECISE_GROIN && !HAS_TRAIT(patient, TRAIT_NAGA_ANATOMY))
 		return FALSE
-	var/obj/item/bodypart/BP = get_target_bodypart(patient, user.zone_selected)
+	var/obj/item/bodypart/BP = get_target_bodypart(patient, user.zone_selected, limb_id)
 	if(!length(BP?.embedded_objects))
 		. = FALSE
 

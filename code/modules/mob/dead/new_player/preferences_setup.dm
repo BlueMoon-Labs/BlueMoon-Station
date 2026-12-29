@@ -22,8 +22,7 @@
 	left_eye_color = random_eye_color
 	right_eye_color = random_eye_color
 	if(!pref_species)
-		var/rando_race = pick(GLOB.roundstart_races)
-		pref_species = new rando_race()
+		pref_species = new_roundstart_species()
 	var/list/randomized_features = random_features(pref_species?.id, gender)
 	if(preserve_height)
 		randomized_features["character_height"] = sanitize_inlist(features?["character_height"], GLOB.character_height_presets, CHARACTER_HEIGHT_AVERAGE)

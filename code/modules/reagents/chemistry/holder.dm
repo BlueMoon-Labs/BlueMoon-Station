@@ -405,16 +405,22 @@
  * * liverless - Stops reagents that aren't set as [/datum/reagent/var/self_consuming] from metabolizing
  */
 /datum/reagents/proc/metabolize_reagent(mob/living/carbon/owner, datum/reagent/reagent, delta_time, times_fired, can_overdose = FALSE, liverless = FALSE)
+	SHOULD_CALL_PARENT(TRUE)
 	var/need_mob_update = FALSE
-	if(QDELETED(reagent.holder))
+	if(QDELETED(reagent) || QDELETED(reagent.holder))
 		return FALSE
 
 	if(!owner)
 		owner = reagent.holder.my_atom
 
 	if(owner && reagent)
-		if(!owner.reagent_check(reagent, delta_time, times_fired) != TRUE)
+		if(owner.reagent_check(reagent, delta_time, times_fired))
 			return
+		if(owner.comp_lookup?[COMSIG_CARBON_REAGENT_METABOLISM])
+			if(owner.dispatch_life_function(COMSIG_CARBON_REAGENT_METABOLISM, delta_time, times_fired, LIFE_FUNCTION_ALLOW_DEAD | LIFE_FUNCTION_FILTER, reagent))
+				return
+			if(QDELETED(reagent) || reagent.holder != src || QDELETED(src) || QDELETED(owner))
+				return
 		if(is_reagent_processing_invalid(reagent, owner))
 			return reagent.on_invalid_process(owner, delta_time, times_fired)
 		if(liverless && !reagent.self_consuming) //need to be metabolized
@@ -422,6 +428,8 @@
 		if(!reagent.metabolizing)
 			reagent.metabolizing = TRUE
 			reagent.on_mob_metabolize(owner)
+			if(QDELETED(reagent) || reagent.holder != src || QDELETED(src) || QDELETED(owner))
+				return
 		if(can_overdose)
 			var/const/inversed_quant_level = ceil(INVERSE(CHEMICAL_QUANTISATION_LEVEL))
 			var/rounded_volume = round(reagent.volume * inversed_quant_level) / inversed_quant_level
@@ -448,7 +456,24 @@
 			if(reagent.overdosed)
 				need_mob_update += reagent.overdose_process(owner, delta_time, times_fired)
 
+		if(QDELETED(owner) || QDELETED(reagent) || QDELETED(src) || reagent.holder != src)
+			return need_mob_update
+		var/observe_dose = owner.comp_lookup?[COMSIG_CARBON_REAGENT_DOSE]
+		var/observe_result = owner.comp_lookup?[COMSIG_CARBON_REAGENT_PROCESSED]
+		var/datum/dna/original_dna
+		var/datum/species/form
+		if(observe_dose || observe_result)
+			original_dna = owner.has_dna()
+			form = original_dna?.species
+		if(observe_dose)
+			SEND_SIGNAL(owner, COMSIG_CARBON_REAGENT_DOSE, reagent.type, reagent)
+			if(QDELETED(owner) || QDELETED(reagent) || QDELETED(src) || reagent.holder != src || owner.has_dna() != original_dna || original_dna?.species != form)
+				return need_mob_update
+		var/dose_type = reagent.type
 		need_mob_update += reagent.on_mob_life(owner, delta_time, times_fired)
+		// Последняя доза могла исчезнуть. Новая форма не должна получать результат чужой дозы.
+		if(observe_result && !QDELETED(owner) && !QDELETED(src) && owner.has_dna() == original_dna && original_dna?.species == form)
+			SEND_SIGNAL(owner, COMSIG_CARBON_REAGENT_PROCESSED, dose_type)
 	return need_mob_update
 
 /// Signals that metabolization has stopped, triggering the end of trait-based effects

@@ -1,10 +1,6 @@
 
 /////PUNCTURE FIXING SURGERIES//////
 
-//the step numbers of each of these two, we only currently use the first to switch back and forth due to advancing after finishing steps anyway
-#define REALIGN_INNARDS 1
-#define WELD_VEINS		2
-
 ///// Repair puncture wounds
 /datum/surgery/repair_puncture
 	name = "Repair puncture"
@@ -22,11 +18,11 @@
 	requires_bodypart_type = BODYPART_HYBRID
 	steps = list(/datum/surgery_step/mechanic_open, /datum/surgery_step/repair_innards, /datum/surgery_step/seal_veins, /datum/surgery_step/mechanic_close)
 
-/datum/surgery/repair_puncture/can_start(mob/living/user, mob/living/carbon/target)
+/datum/surgery/repair_puncture/can_start(mob/living/user, mob/living/carbon/target, obj/item/tool, limb_id)
 	. = ..()
 	if(.)
-		var/obj/item/bodypart/targeted_bodypart = target.get_bodypart(user.zone_selected)
-		var/datum/wound/burn/pierce_wound = targeted_bodypart.get_wound_type(targetable_wound)
+		var/obj/item/bodypart/targeted_bodypart = get_target_bodypart(target, user.zone_selected, limb_id)
+		var/datum/wound/pierce/pierce_wound = targeted_bodypart?.get_wound_type(targetable_wound)
 		return(pierce_wound && pierce_wound.blood_flow > 0)
 
 //SURGERY STEPS
@@ -106,11 +102,16 @@
 	log_combat(user, target, "dressed burns in", addition="INTENT: [uppertext(user.a_intent)]")
 	pierce_wound.blood_flow -= 0.5
 	if(pierce_wound.blood_flow > 0)
-		surgery.status = REALIGN_INNARDS
-		to_chat(user, "<span class='notice'><i>There still seems to be misaligned blood vessels to finish...<i></span>")
+		to_chat(user, span_notice("Часть сосудов всё ещё требует выравнивания."))
 	else
 		to_chat(user, "<span class='green'>You've repaired all the internal damage in [target]'s [parse_zone(target_zone)]!</span>")
 	return ..()
 
-#undef REALIGN_INNARDS
-#undef WELD_VEINS
+// Вид вправе добавить этапы доступа или исключить выравнивание из индивидуального плана.
+/datum/surgery_step/seal_veins/next_status(datum/surgery/surgery)
+	var/datum/wound/pierce/wound = surgery.operated_wound
+	if(wound?.blood_flow > 0)
+		for(var/index = surgery.status - 1, index > 0, index--)
+			if(ispath(surgery.steps[index], /datum/surgery_step/repair_innards))
+				return index
+	return ..()

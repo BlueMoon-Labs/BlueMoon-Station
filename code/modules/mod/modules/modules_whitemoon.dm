@@ -511,16 +511,35 @@
 	if(!iscarbon(target) || !organ)
 		return
 	var/mob/living/carbon/patient = target
-	for(var/datum/surgery/procedure in patient.surgeries)
-		if(procedure.location != organ.zone || !ispath(procedure.steps[procedure.status], /datum/surgery_step/manipulate_organs))
+	var/datum/surgery/selected
+	for(var/datum/surgery/procedure as anything in patient.surgeries)
+		if(procedure.step_in_progress || !procedure.has_current_target() || !ispath(procedure.steps[procedure.status], /datum/surgery_step/manipulate_organs))
 			continue
-		var/obj/item/organ/old = patient.getorganslot(organ.slot)
-		if(old?.organ_flags & ORGAN_UNREMOVABLE)
+		if(!organ.can_insert_into_zone(procedure.location, patient) || (!procedure.ignore_clothes && !get_location_accessible(patient, procedure.location, procedure.operated_bodypart)))
+			continue
+		if(patient.anatomy_limb_id(organ.slot, procedure.location) != procedure.operated_limb_id)
+			continue
+		// Дистанционное устройство не выбирает за хирурга между двумя доступами.
+		if(selected)
 			return
-		organ.Insert(patient, TRUE)
-		if(organ.owner == patient)
-			organ = null
+		selected = procedure
+	if(!selected || !organ.useable || !selected.validate_target(firer, organ) || QDELETED(organ) || organ.loc != src)
 		return
+	if(organ.limb_socket)
+		var/datum/limb_mount/plan = organ.plan_limb_mount(selected.operated_bodypart, organ.limb_socket)
+		if(!plan)
+			return
+		if(!organ.install_limb_module(plan, firer, TRUE, TRUE) && !QDELETED(plan) && !plan.installed)
+			qdel(plan)
+	else
+		for(var/slot in organ.get_organ_slots())
+			var/obj/item/organ/old = patient.getorganslot(slot)
+			if(old?.organ_flags & ORGAN_UNREMOVABLE)
+				return
+		organ.prepare_insert(patient, selected.location)
+		organ.Insert(patient, TRUE)
+	if(QDELETED(organ) || organ.owner || organ.loc != src)
+		organ = null
 
 /obj/item/mod/module/scorpion_hook
 	name = "MOD SCORPION hook module"

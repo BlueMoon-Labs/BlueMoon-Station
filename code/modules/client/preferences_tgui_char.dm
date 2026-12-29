@@ -328,6 +328,8 @@
 				save_notice += " Отключены недоступные записи: [jointext(removed, ", ")]."
 			if(quirk_balance() < 0)
 				save_notice += " Не хватает очков особенностей: скорректируйте их набор или модификации перед входом в раунд."
+			if(prefs.organ_modification_balance() < 0)
+				save_notice += " Превышен бюджет органов: скорректируйте модификации перед входом в раунд."
 
 /datum/character_setup/proc/activate_character_preset_loadout(preset_name, list/preset)
 	prefs.loadout_data["SAVE_[LOADOUT_PRESET_SLOT]"] = deepCopyList(preset["loadout"])
@@ -770,10 +772,14 @@
 	data["bodyModelOptions"] = list(MALE = "Маскулинное", FEMALE = "Фемининное")
 	data["speciesSexes"] = !!species.sexes
 	data["species"] = species.name
-	var/list/species_names = list()
+	data["speciesId"] = can_select_species(species.id, prefs.parent) ? species.id : null
+	var/list/species_options = list()
 	for(var/species_name in GLOB.roundstart_race_names)
-		species_names += species_name
-	data["speciesList"] = species_names
+		var/species_id = GLOB.roundstart_race_names[species_name]
+		var/datum/species/option = GLOB.species_datums[species_id]
+		if(option.has_species_access(prefs.parent))
+			species_options += list(list("value" = species_id, "label" = species_name))
+	data["speciesList"] = species_options
 	data["customSpecies"] = prefs.custom_species
 	data["advancedColors"] = (prefs.features["color_scheme"] == ADVANCED_CHARACTER_COLORING)
 
@@ -2850,12 +2856,11 @@
 /datum/character_setup/proc/bg_state_options()
 	return list("000", "midgrey", "FFF", "white", "steel", "techmaint", "dark", "plating", "reinforced")
 
-/datum/character_setup/proc/apply_species_change(species_name)
-	if(!istext(species_name))
+/datum/character_setup/proc/apply_species_change(species_id)
+	if(!can_select_species(species_id, prefs.parent))
 		return
-	var/species_id = GLOB.roundstart_race_names[species_name]
-	var/newtype = species_id ? GLOB.species_list[species_id] : null
-	if(!newtype)
+	var/newtype = GLOB.species_list[species_id]
+	if(!newtype || prefs.pref_species?.type == newtype)
 		return
 
 	prefs.pref_species = new newtype()
@@ -2867,7 +2872,7 @@
 		prefs.features["mam_body_markings"] = list()
 	if(prefs.parent?.can_have_part("tail_lizard"))
 		prefs.features["tail_lizard"] = "Smooth"
-	if(prefs.pref_species.id == "felinid")
+	if(prefs.pref_species.id == SPECIES_FELINID)
 		prefs.features["mam_tail"] = "Cat"
 		prefs.features["mam_ears"] = "Cat"
 
@@ -3018,7 +3023,7 @@
 	var/list/old_option = prefs.body_mod_organ_option(slot, prefs.organ_mods[slot])
 	if(old_option)
 		old_cost = old_option["cost"]
-	if(isnull(option["path"]))
+	if(isnull(option["path"]) && !option["remove"])
 		prefs.organ_mods -= slot
 		// Возврат к обычному органу снимает имплант, занимавший этот слот (например, оптику Кироши).
 		var/list/slot_implants = list()
@@ -3039,9 +3044,9 @@
 			if(!prefs.body_mod_implant_locked(implant_option))
 				implant_refund += implant_option["cost"]
 			conflicting_implants += implant_id
-	var/balance = quirk_balance()
+	var/balance = prefs.organ_modification_balance()
 	if(balance + old_cost + implant_refund - option["cost"] < min(0, balance))
-		to_chat(user, span_warning("Недостаточно баланса: нужно ещё [option["cost"] - quirk_balance() - old_cost - implant_refund] очков квирков."))
+		to_chat(user, span_warning("Не хватает [option["cost"] - balance - old_cost - implant_refund] очков органов."))
 		return
 	for(var/implant_id in conflicting_implants)
 		prefs.implant_mods -= implant_id
@@ -3056,7 +3061,7 @@
 	var/list/option = prefs.body_mod_implant_option(implant_id)
 	if(!option)
 		return
-	var/balance = quirk_balance()
+	var/balance = option["organ"] ? prefs.organ_modification_balance() : quirk_balance()
 	if(prefs.implant_mods[implant_id])
 		if(balance + option["cost"] < min(0, balance))
 			to_chat(user, span_warning("Возврат этого импланта увёл бы баланс в минус!"))
@@ -3303,6 +3308,8 @@
 	return prefs.quirk_balance(selected_quirks)
 
 /datum/character_setup/proc/quirk_lock_reason(quirk_name, datum/quirk/quirk_datum, list/selected_quirks)
+	if(!initial(quirk_datum.character_setup_available))
+		return "Этот модуль теперь выбирается во вкладке «Модификации»."
 	if(isnull(selected_quirks))
 		selected_quirks = prefs.all_quirks
 	if(!SSquirks)
@@ -3394,6 +3401,8 @@
 	var/list/other_rows = list()
 	for(var/quirk_name in SSquirks.quirks)
 		var/datum/quirk/quirk_datum = SSquirks.quirks[quirk_name]
+		if(!initial(quirk_datum.character_setup_available))
+			continue
 		var/value = initial(quirk_datum.value)
 		if(!quirk_matches_category(value, prefs.quirk_category))
 			continue
@@ -3414,6 +3423,9 @@
 /datum/character_setup/proc/build_modifications_data()
 	var/list/data = list()
 	data["balance"] = quirk_balance()
+	data["organBalance"] = prefs.organ_modification_balance()
+	data["organBudget"] = ORGAN_MODIFICATION_BUDGET
+	data["anatomy"] = prefs.build_anatomy_preview()
 
 	var/list/limbs = list()
 	var/prosthetic_count = 0
@@ -3448,6 +3460,8 @@
 	for(var/list/group in GLOB.body_mod_organ_groups)
 		var/slot = group["slot"]
 		var/locked = prefs.body_mod_organ_locked(slot)
+		if(locked)
+			continue
 		var/selected = null
 		var/stored = prefs.organ_mods[slot]
 		if(stored && prefs.body_mod_organ_option(slot, stored))
@@ -3466,7 +3480,8 @@
 		for(var/list/option in group["options"])
 			if(!prefs.body_mod_organ_option_available(slot, option))
 				continue
-			options += list(list("id" = option["id"], "label" = option["label"], "cost" = option["cost"]))
+			var/obj/item/organ/option_type = option["path"]
+			options += list(list("id" = option["id"], "label" = option["label"], "cost" = option["cost"], "desc" = option_type ? initial(option_type.desc) : null))
 		var/list/group_row = list(
 			"slot" = slot,
 			"label" = group["label"],
@@ -3482,12 +3497,15 @@
 	var/list/implants = list()
 	for(var/list/option in GLOB.body_mod_implants)
 		var/locked = prefs.body_mod_implant_locked(option)
+		if(locked)
+			continue
 		var/list/implant_row = list(
 			"id" = option["id"],
 			"label" = option["label"],
 			"desc" = option["desc"],
 			"cost" = option["cost"],
 			"selected" = !!prefs.implant_mods[option["id"]],
+			"organ" = !!option["organ"],
 			"locked" = locked,
 		)
 		if(locked)

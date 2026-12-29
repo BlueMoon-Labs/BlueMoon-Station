@@ -313,8 +313,8 @@ GLOBAL_LIST_INIT(prototype_language_holders, init_language_holder_prototypes())
 
 /datum/language_holder/lizard/ash
 	selected_language = /datum/language/draconic
-	understood_languages = list(/datum/language/draconic = list(LANGUAGE_ATOM))
-	spoken_languages = list(/datum/language/draconic = list(LANGUAGE_ATOM))
+	understood_languages = list(/datum/language/draconic = list(LANGUAGE_SPECIES))
+	spoken_languages = list(/datum/language/draconic = list(LANGUAGE_SPECIES))
 
 /datum/language_holder/monkey
 	understood_languages = list(/datum/language/common = list(LANGUAGE_ATOM),

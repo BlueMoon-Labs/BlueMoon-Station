@@ -231,7 +231,11 @@
 		. += thing?.slowdown
 
 /mob/living/carbon/human/doUnEquip(obj/item/I, force, newloc, no_move, invdrop = TRUE, silent = FALSE)
+	SHOULD_CALL_PARENT(TRUE)
 	var/index = get_held_index_of_item(I)
+	var/old_slot = index ? null : I?.current_equipped_slot
+	if(old_slot && get_item_by_slot(old_slot) != I)
+		old_slot = null
 	. = ..() //See mob.dm for an explanation on this and some rage about people copypasting instead of calling ..() like they should.
 	if(!. || !I)
 		return
@@ -354,6 +358,8 @@
 		s_store = null
 		if(!QDELETED(src))
 			update_inv_s_store()
+	if(!QDELETED(src) && old_slot)
+		SEND_SIGNAL(src, COMSIG_HUMAN_SLOT_CLEARED, I, old_slot)
 	update_genitals()
 
 /mob/living/carbon/human/wear_mask_update(obj/item/clothing/C, toggle_off = 1)
@@ -392,7 +398,7 @@
 	if(!O)
 		return FALSE
 
-	var/datum/species/protean/protean = dna?.species
+	var/datum/species/mammal/protean/protean = dna?.species
 	var/obj/item/mod/control/pre_equipped/protean/protean_suit
 	if(istype(protean))
 		protean_suit = protean.prepare_outfit(src)

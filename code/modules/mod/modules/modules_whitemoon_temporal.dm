@@ -92,17 +92,6 @@
 	if(isliving(parent))
 		var/mob/living/user = parent
 		stamina_loss = user.getStaminaLoss()
-	for(var/zone in saved_bodyparts)
-		var/datum/saved_bodypart/saved = saved_bodyparts[zone]
-		RegisterSignal(saved.old_part, COMSIG_PARENT_QDELETING, PROC_REF(forget_limb))
-
-/datum/component/dejavu/timeline/proc/forget_limb(obj/item/bodypart/limb)
-	SIGNAL_HANDLER
-	for(var/zone in saved_bodyparts)
-		var/datum/saved_bodypart/saved = saved_bodyparts[zone]
-		if(saved.old_part == limb)
-			saved.old_part = null
-	UnregisterSignal(limb, COMSIG_PARENT_QDELETING)
 
 /datum/component/dejavu/timeline/rewind_living()
 	var/mob/living/user = parent
@@ -111,14 +100,6 @@
 
 /datum/component/dejavu/timeline/rewind()
 	playsound(parent, 'sound/items/modsuit/rewinder.ogg', MOD_TEMPORAL_VOLUME, TRUE)
-	return ..()
-
-/datum/component/dejavu/timeline/Destroy()
-	for(var/zone in saved_bodyparts)
-		var/datum/saved_bodypart/saved = saved_bodyparts[zone]
-		UnregisterSignal(saved.old_part, COMSIG_PARENT_QDELETING)
-		saved.old_part = null
-	QDEL_LIST_ASSOC_VAL(saved_bodyparts)
 	return ..()
 
 /obj/item/mod/module/timestopper

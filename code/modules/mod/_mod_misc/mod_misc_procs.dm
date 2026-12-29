@@ -241,12 +241,9 @@
 	charger.recharge(src, user)
 
 /mob/living/carbon/human/attackby(obj/item/I, mob/user, params)
-	var/datum/species/protean/species = dna?.species
-	if(istype(species) && species.handle_item(src, I, user))
-		return TRUE
-	if(handle_synth_battery_interaction(I, user))
-		return STOP_ATTACK_PROC_CHAIN
 	. = ..()
+	if(. == STOP_ATTACK_PROC_CHAIN || QDELETED(src) || QDELETED(I))
+		return
 	var/obj/item/mod/control/target_mod = is_wearing_mod()
 	if(istype(I, /obj/item/inducer) && target_mod)
 		target_mod.do_charge_by_inducer(I, user)

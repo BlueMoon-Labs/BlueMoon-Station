@@ -15,7 +15,7 @@
 	else
 		to_chat(imp_in, "<span class='warning'>You must wait [DisplayTimeText(next_use - world.time)] to use [src] again!</span>")
 
-/obj/item/implant/abductor/implant(mob/living/target, mob/user)
+/obj/item/implant/abductor/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE, preserve = FALSE)
 	. = ..()
 	if(!.)
 		return

@@ -37,16 +37,13 @@
 			break
 		if(try_to_zombie_infect_event(iterating_human))
 			infectees++
-			notify_ghosts("[iterating_human] has been infected by the ROMEROL pathogen!", source = iterating_human)
+			notify_ghosts("[iterating_human] заражён[iterating_human.ru_a()] патогеном РОМЕРОЛ!", source = iterating_human)
 
 /datum/round_event/zombie_infestation/announce(fake)
 	priority_announce("Автоматизированные системы фильтрации воздуха выявили грибковый патоген 'РОМЕРОЛ' в вентиляционных системах станции, введён карантин.", "ВНИМАНИЕ: БИОЛОГИЧЕСКАЯ ОПАСНОСТЬ", 'sound/announcer/medibot/hazdet.ogg', has_important_message = TRUE)
 
 /proc/try_to_zombie_infect_event(mob/living/carbon/human/target)
 	CHECK_DNA_AND_SPECIES(target)
-
-	if(!target.get_bodypart(BODY_ZONE_HEAD))
-		return FALSE
 
 	if(NOZOMBIE in target.dna.species.species_traits)
 		return FALSE
@@ -60,12 +57,7 @@
 	if(target.reagents.has_reagent(/datum/reagent/medicine/spaceacillin) && prob(75))
 		return FALSE
 
-	var/obj/item/organ/zombie_infection/infection = target.getorganslot(ORGAN_SLOT_ZOMBIE)
-	if(infection)
-		return FALSE
-	infection = new()
-	infection.Insert(target)
-	return TRUE
+	return !!implant_infection(target)
 
 /datum/supply_pack/misc/zombie
 	name = "NT-CZV-1 Vials"

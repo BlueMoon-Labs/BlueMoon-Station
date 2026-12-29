@@ -125,7 +125,8 @@
 	/// Should the toggle helmet proc be called on the helmet during equip
 	var/toggle_helmet = TRUE
 
-	var/give_space_cooler_if_synth = FALSE // BLUEMOON ADD - если это синтетик, ему в руки при спавне (или под него) выдаётся заряжённый космический охладитель
+	// Для ролей с выходом в космос тело запрашивает дополнительное снаряжение.
+	var/space_support = FALSE
 
 /**
  * Called at the start of the equip proc
@@ -166,8 +167,14 @@
  * If visualsOnly is true, you can omit any work that doesn't visually appear on the character sprite
  */
 /datum/outfit/proc/equip(mob/living/carbon/human/H, visualsOnly = FALSE, client/preference_source)
-	H.synth_outfit_equipping = TRUE
+	var/already_equipping = H.equipping_outfit
+	H.equipping_outfit = TRUE
 	pre_equip(H, visualsOnly, preference_source)
+	if(QDELETED(H))
+		return FALSE
+	if(QDELETED(src))
+		H.equipping_outfit = already_equipping
+		return FALSE
 
 	//Start with uniform,suit,backpack for additional slots
 	if(uniform)
@@ -184,9 +191,9 @@
 		H.equip_to_slot_or_del(new shoes(H), ITEM_SLOT_FEET, TRUE)
 	if(head)
 		H.equip_to_slot_or_del(new head(H), ITEM_SLOT_HEAD, TRUE)
-	var/mask_to_equip = mask // Bluemoon EDIT: Use the Vox default without replacing specialized outfit masks.
-	if(isvox(H) && (!mask_to_equip || mask_to_equip == /obj/item/clothing/mask/breath))
-		mask_to_equip = /obj/item/clothing/mask/vox
+	var/mask_to_equip = survival_item_type(H, SURVIVAL_OUTFIT, /obj/item/clothing/mask, mask)
+	if(QDELETED(H))
+		return FALSE
 	if(mask_to_equip)
 		H.equip_to_slot_or_del(new mask_to_equip(H), ITEM_SLOT_MASK, TRUE)
 	if(neck)
@@ -215,9 +222,12 @@
 		H.equip_to_slot_or_del(new wrists(H), ITEM_SLOT_WRISTS, TRUE)
 	//
 
-	// Bluemoon EDIT: Азотный баллон выдаётся, если левая рука не занята снаряжением.
-	if(!l_hand && isvox(H))
-		H.put_in_l_hand(new /obj/item/tank/internals/emergency_nitrogen)
+	var/obj/item/issued_left
+	if(!l_hand)
+		var/tank_type = survival_item_type(H, SURVIVAL_OUTFIT, /obj/item/tank/internals)
+		if(QDELETED(H))
+			return FALSE
+		issued_left = equip_held_item(H, tank_type, BODY_ZONE_L_ARM)
 
 	if(islist(accessory) && accessory.len)
 		for(var/accessory_type in accessory)
@@ -231,9 +241,8 @@
 				H.equip_to_slot_or_del(A, ITEM_SLOT_BACKPACK, TRUE)
 
 	if(l_hand)
-		H.put_in_l_hand(new l_hand(H))
-	if(r_hand)
-		H.put_in_r_hand(new r_hand(H))
+		issued_left = equip_held_item(H, l_hand, BODY_ZONE_L_ARM)
+	var/obj/item/issued_right = equip_held_item(H, r_hand, BODY_ZONE_R_ARM)
 
 	if(!visualsOnly) // Items in pockets or backpack don't show up on mob's icon.
 		if(l_pocket)
@@ -259,22 +268,32 @@
 		var/obj/item/clothing/suit/space/hardsuit/HS = H.wear_suit
 		HS.ToggleHelmet()
 
-	// BLUEMOON ADD START - выдача охладителя ролям, которым нужно сразу выходить в космос, если они синтетики и не имеют доступа к кулеру
-	if(give_space_cooler_if_synth)
-		if(HAS_TRAIT(H, TRAIT_ROBOTIC_ORGANISM))
-			if(!r_hand)
-				H.put_in_r_hand(new /obj/item/device/cooler/charged(H))
-			else if(!l_hand)
-				H.put_in_l_hand(new /obj/item/device/cooler/charged(H))
-			else
-				to_chat(H, span_reallybig("Не забудьте забрать космический охладитель под собой.")) // чтобы не упустили из виду при резком спавне
-				new /obj/item/device/cooler/charged(H.loc)
-	// BLUEMOON ADD END
+	if(space_support)
+		var/extra_type = survival_item_type(H, SURVIVAL_SPACE, /obj/item)
+		if(extra_type && !QDELETED(H))
+			var/side
+			if(!r_hand && H.get_empty_held_index_for_side(BODY_ZONE_R_ARM))
+				side = BODY_ZONE_R_ARM
+			else if(!l_hand && H.get_empty_held_index_for_side(BODY_ZONE_L_ARM))
+				side = BODY_ZONE_L_ARM
+			if(side)
+				equip_held_item(H, extra_type, side, !visualsOnly)
+			else if(!visualsOnly && H.drop_location())
+				var/obj/item/extra = new extra_type(H.drop_location())
+				if(!QDELETED(extra))
+					to_chat(H, span_reallybig("Не забудьте забрать [extra] под собой."))
 
+	if(QDELETED(H))
+		return FALSE
 	post_equip(H, visualsOnly, preference_source)
-	H.synth_outfit_equipping = FALSE
-	if(isrobotic(H) || H.synth_radio)
-		H.dna.species.migrate_synth_headset_keys(H)
+	if(QDELETED(H))
+		return FALSE
+	H.equipping_outfit = already_equipping
+	if(QDELETED(src))
+		return FALSE
+	SEND_SIGNAL(H, COMSIG_CARBON_OUTFIT_EQUIPPED, src, visualsOnly, already_equipping, issued_left, issued_right)
+	if(QDELETED(H) || QDELETED(src))
+		return FALSE
 
 	if(!visualsOnly)
 		apply_fingerprints(H)
@@ -309,6 +328,44 @@
 
 	H.update_body()
 	return TRUE
+
+// Запрос живёт только до конца сигнала. Несколько разных замен одного места несовместимы.
+/proc/survival_item_type(atom/recipient, purpose, category, default_type)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(recipient && QDELETED(recipient))
+		return null
+	if(!iscarbon(recipient) || !recipient.comp_lookup?[COMSIG_CARBON_SURVIVAL_ITEM])
+		return default_type
+	var/mob/living/carbon/body = recipient
+	var/datum/species/form = body.dna?.species
+	var/list/choices = list()
+	var/flags = SEND_SIGNAL(body, COMSIG_CARBON_SURVIVAL_ITEM, purpose, category, default_type, choices)
+	if((flags & COMPONENT_SKIP_SURVIVAL_ITEM) || QDELETED(body) || body.dna?.species != form || length(choices) > 1)
+		return null
+	if(length(choices))
+		return ispath(choices[1], category) ? choices[1] : null
+	return (flags & COMPONENT_NO_SURVIVAL_DEFAULT) ? null : default_type
+
+// Сохраняем именно выданный предмет. Пустое место после ампутации не считается свободной рукой.
+/datum/outfit/proc/equip_held_item(mob/living/carbon/human/body, item_type, side, drop_on_failure = FALSE)
+	if(!item_type || QDELETED(body))
+		return
+	var/index = body.get_empty_held_index_for_side(side)
+	if(!index)
+		return
+	var/obj/item/issued = new item_type(body)
+	if(QDELETED(issued) || QDELETED(body) || issued.loc != body)
+		return
+	if(!body.put_in_hand(issued, index))
+		if(!QDELETED(body) && !QDELETED(issued) && issued.loc == body && !body.is_holding(issued))
+			if(drop_on_failure && body.drop_location())
+				issued.forceMove(body.drop_location())
+				to_chat(body, span_reallybig("Не забудьте забрать [issued] под собой."))
+			else
+				qdel(issued)
+		return
+	if(!QDELETED(body) && !QDELETED(issued) && issued.loc == body && body.get_item_for_held_index(index) == issued)
+		return issued
 
 /**
  * Apply a fingerprint from the passed in human to all items in the outfit

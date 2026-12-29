@@ -3,6 +3,7 @@
 	var/datum/player_save_json/storage
 	var/datum/preferences/owned_preferences
 	var/list/saved_roundstart_race_names
+	var/list/saved_roundstart_races
 	var/transfer_species_prepared = FALSE
 
 /datum/unit_test/player_save_json/Run()
@@ -22,6 +23,7 @@
 /datum/unit_test/player_save_json/Destroy()
 	if(transfer_species_prepared)
 		GLOB.roundstart_race_names = saved_roundstart_race_names
+		GLOB.roundstart_races = saved_roundstart_races
 	if(owned_preferences)
 		owned_preferences.path = null
 	for(var/suffix in list("", ".json", ".json.recovery", ".json.import", ".json.legacy", ".journal"))
@@ -39,8 +41,10 @@
 /// Минимальный конфиг CI не задаёт доступные виды для редактора персонажа.
 /datum/unit_test/player_save_json/proc/prepare_transfer_species()
 	saved_roundstart_race_names = GLOB.roundstart_race_names
+	saved_roundstart_races = GLOB.roundstart_races
 	transfer_species_prepared = TRUE
 	GLOB.roundstart_race_names = list("Human" = SPECIES_HUMAN)
+	GLOB.roundstart_races = list(SPECIES_HUMAN)
 
 /// Сравниваем содержимое узлов, не завися от порядка полей JSON-объекта.
 /datum/unit_test/player_save_json/proc/patch_difference(list/expected, list/actual)
@@ -1188,6 +1192,39 @@ GLOBAL_VAR_INIT(unit_test_legacy_probe_loaded, FALSE)
 	TEST_ASSERT(!findtext(safe["medical_records"], "<"), "импорт оставил активный HTML")
 	TEST_ASSERT(!findtext(safe["medical_records"], "&amp;amp;"), "импорт повторно экранировал существующие сущности")
 
+/datum/unit_test/player_save_json/unavailable_species/Run()
+	prepare()
+	prepare_transfer_species()
+	var/datum/preferences/prefs = new_preferences()
+	prefs.real_name = "Temporary Dwarf"
+	prefs.pref_species = new /datum/species/dwarf
+	TEST_ASSERT(prefs.save_preferences(TRUE, TRUE), "Не создан аккаунт для проверки предпросмотра.")
+	TEST_ASSERT(prefs.save_character(TRUE, TRUE), "Не сохранён временно недоступный вид.")
+	var/datum/species/selected = prefs.pref_species
+	var/datum/species/for_job = prefs.resolve_roundstart_species()
+	TEST_ASSERT_EQUAL(for_job.id, SPECIES_HUMAN, "Ограничения профессии должны учитывать вид при спавне.")
+	prefs.be_random_name = TRUE
+	var/mutable_appearance/preview = prefs.build_preview_appearance(preview_mode = PREVIEW_PREF_NAKED)
+	TEST_ASSERT_NOTNULL(preview, "Не построился предпросмотр недоступного вида.")
+	TEST_ASSERT_EQUAL(prefs.pref_species, selected, "Предпросмотр заменил выбранный вид.")
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	prefs.copy_to(body, icon_updates = FALSE, initial_spawn = TRUE)
+	TEST_ASSERT_EQUAL(body.dna.species.type, /datum/species/human, "Проверка спавна пропустила недоступный вид.")
+	TEST_ASSERT(body.dna.species != for_job, "Персонаж получил общий эталон вместо собственного вида.")
+	TEST_ASSERT_EQUAL(prefs.pref_species, selected, "Спавн сбросил временно недоступный вид.")
+	TEST_ASSERT_EQUAL(prefs.real_name, "Temporary Dwarf", "Временное тело сменило имя в настройках.")
+	prefs.be_random_name = FALSE
+	prefs.copy_to(body, icon_updates = FALSE, initial_spawn = TRUE, force_random_name = TRUE)
+	TEST_ASSERT(length(body.real_name) && body.real_name != "Temporary Dwarf", "Принудительное имя не применено к телу.")
+	TEST_ASSERT_EQUAL(body.dna.real_name, body.real_name, "ДНК сохранила другое имя при принудительном выборе.")
+	TEST_ASSERT_EQUAL(prefs.real_name, "Temporary Dwarf", "Принудительное имя временного тела перезаписало настройки.")
+	TEST_ASSERT_EQUAL(prefs.pref_species, selected, "Принудительное имя изменило выбранный вид.")
+	TEST_ASSERT(prefs.load_character(null, TRUE), "Не удалось прочитать слот после предпросмотра.")
+	TEST_ASSERT_EQUAL(prefs.pref_species.type, /datum/species/dwarf, "Предпросмотр или спавн перезаписал вид в слоте.")
+	GLOB.roundstart_races += SPECIES_DWARF
+	GLOB.roundstart_race_names[prefs.pref_species.name] = SPECIES_DWARF
+	TEST_ASSERT_EQUAL(prefs.resolve_roundstart_species(), prefs.pref_species, "После снятия ограничения сохранённый вид не вернулся.")
+
 /datum/unit_test/player_save_json/public_transfer_access/Run()
 	prepare()
 	prepare_transfer_species()
@@ -1201,6 +1238,8 @@ GLOBAL_VAR_INIT(unit_test_legacy_probe_loaded, FALSE)
 	TEST_ASSERT(!prefs.import_character_json(rejected), "импорт открыл недоступный в редакторе вид")
 	TEST_ASSERT_EQUAL(prefs.player_transfer_error, "Этот вид недоступен в редакторе персонажа", "импорт отклонён не из-за ограничения вида")
 	TEST_ASSERT_EQUAL(prefs.pref_species.id, SPECIES_HUMAN, "отказ изменил вид персонажа")
+	var/unknown_species = json_encode(list("format" = "bluemoon-character", "version" = 1, "fields" = list("species" = "missing_species")))
+	TEST_ASSERT(!prefs.import_character_json(unknown_species), "Неизвестный вид принят через резервный выбор человека.")
 	var/unknown_quirk = json_encode(list("format" = "bluemoon-character", "version" = 1, "fields" = list("all_quirks" = player_save_encode_value(list("Nonexistent Quirk")))))
 	TEST_ASSERT(prefs.import_character_json(unknown_quirk), "неизвестный квирк отклонил весь файл: [prefs.player_transfer_error]")
 	TEST_ASSERT(!("Nonexistent Quirk" in prefs.all_quirks), "принят несуществующий квирк")

@@ -13,7 +13,7 @@
 /mob/living/silicon/robot/get_cell()
 	return cell
 
-/mob/living/silicon/robot/Initialize(mapload)
+/mob/living/silicon/robot/Initialize(mapload, obj/item/robot_suit/frame)
 	spark_system = new /datum/effect_system/spark_spread()
 	spark_system.set_up(5, 0, src)
 	spark_system.attach(src)
@@ -22,6 +22,7 @@
 	ADD_TRAIT(src, TRAIT_CAN_STRIP, INNATE_TRAIT) // manipulators are good enough to strip and search
 	AddElement(/datum/element/empprotection, EMP_PROTECT_WIRES)
 	// AddElement(/datum/element/ridable, /datum/component/riding/creature/cyborg)
+	RegisterSignal(src, COMSIG_LIVING_POWER_CAPABILITIES, PROC_REF(on_station_power_query))
 	RegisterSignal(src, COMSIG_PROCESS_BORGCHARGER_OCCUPANT, PROC_REF(charge))
 
 	robot_modules_background = new()
@@ -41,7 +42,9 @@
 
 	previous_health = health
 
-	if(ispath(cell))
+	if(frame)
+		cell = null
+	else if(ispath(cell))
 		cell = new cell(src)
 
 	create_modularInterface()
@@ -64,26 +67,15 @@
 	update_icons()
 	. = ..()
 
-	//If this body is meant to be a borg controlled by the AI player
-	//If this body is meant to be a borg controlled by the AI player
 	if(shell)
 		var/obj/item/borg/upgrade/ai/board = new(src)
 		make_shell(board)
 		add_to_upgrades(board)
-	else
-		//MMI stuff. Held togheter by magic. ~Miauw
-		if(!mmi?.brainmob)
-			mmi = new (src)
-			mmi.brain = new /obj/item/organ/brain(mmi)
-			mmi.brain.organ_flags |= ORGAN_FROZEN
-			mmi.brain.name = "[real_name]'s brain"
-			mmi.icon_state = "mmi_full"
-			mmi.name = "[initial(mmi.name)]: [real_name]"
-			mmi.brainmob = new(mmi)
-			mmi.brainmob.name = src.real_name
-			mmi.brainmob.real_name = src.real_name
-			mmi.brainmob.container = mmi
-			mmi.update_appearance()
+	else if(!mmi && !frame)
+		var/obj/item/mmi/stock = new(src)
+		if(!stock.transfer_identity(src) || !stock.dock_in_silicon(src))
+			if(!QDELETED(stock) && stock.loc == src && !stock.is_occupied())
+				qdel(stock)
 
 	INVOKE_ASYNC(src, PROC_REF(updatename))
 
@@ -124,7 +116,11 @@
 	modularInterface.plane = ABOVE_HUD_PLANE
 
 /mob/living/silicon/robot/Destroy()
+	UnregisterSignal(src, list(COMSIG_LIVING_POWER_CAPABILITIES, COMSIG_PROCESS_BORGCHARGER_OCCUPANT))
 	QDEL_NULL(profile)
+	if(mainframe)
+		end_shell_control(mainframe)
+	QDEL_NULL(undeployment_action)
 	if(connected_ai)
 		set_connected_ai(null)
 	if(shell)
@@ -225,7 +221,7 @@
 		modularInterface.saved_job = designation || "Cyborg"
 
 /mob/living/silicon/robot/proc/get_standard_name()
-	return "[(designation ? "[designation] " : "")][mmi.braintype]-[ident]"
+	return "[(designation ? "[designation] " : "")][mmi?.braintype || braintype]-[ident]"
 
 /mob/living/silicon/robot/verb/cmd_robot_alerts()
 	set category = "Robot Commands"
@@ -643,10 +639,32 @@
 	lampButton?.update_icon()
 	update_icons()
 
-/mob/living/silicon/robot/proc/cyborg_deconstruct()
-	// SEND_SIGNAL(src, COMSIG_BORG_SAFE_DECONSTRUCT)
-	var/turf/drop_to = drop_location(src)
-	if(robot_suit)
+/mob/living/silicon/robot/proc/load_mmi_laws(obj/item/mmi/device)
+	if(laws != device.laws)
+		QDEL_NULL(laws)
+	laws = device.laws.copy_program()
+	laws.associate(src)
+
+/mob/living/silicon/robot/proc/cyborg_deconstruct(datum/callback/validate)
+	var/atom/drop_to = drop_location()
+	if(QDELETED(src) || QDELETED(drop_to) || mob_transforming || (validate && !validate.Invoke()))
+		return FALSE
+	// Перенос может повторно вызвать разборку из обработки сигналов.
+	mob_transforming = TRUE
+	var/obj/item/mmi/device = mmi
+	if(deployed)
+		if(!undeploy(validate) || QDELETED(src) || mind || key || client || mmi != device)
+			mob_transforming = FALSE
+			return FALSE
+		// Снимок управляющего ИИ проверен до перехода. Пустой корпус уже не содержит его личности.
+		validate = null
+	if(drop_location() != drop_to || (device && !dump_into_mmi(drop_to, validate)))
+		mob_transforming = FALSE
+		return FALSE
+	if(QDELETED(src) || mmi || mind || key || client || QDELETED(drop_to) || drop_location() != drop_to)
+		mob_transforming = FALSE
+		return FALSE
+	if(robot_suit && robot_suit.loc == src)
 		robot_suit.drop_all_parts(drop_to)
 	else
 		new /obj/item/robot_suit(drop_to)
@@ -664,35 +682,28 @@
 	radio?.keyslot?.forceMove(drop_to)
 	radio?.keyslot = null
 
-	dump_into_mmi(drop_to)
-
 	qdel(src)
+	return TRUE
 
-/// Dumps the current occupant of the cyborg into an MMI at the passed location
-/// Returns the borg's MMI on success
-/mob/living/silicon/robot/proc/dump_into_mmi(atom/at_location = drop_location())
-	if(isnull(mmi))
+/mob/living/silicon/robot/proc/can_eject_mmi(obj/item/mmi/device, atom/output, datum/callback/validate)
+	SHOULD_NOT_SLEEP(TRUE)
+	return !QDELETED(src) && !deployed && device == mmi && !QDELETED(output) && drop_location() == output && (!validate || validate.Invoke())
+
+// Перенос подтверждается, пока устройство ещё находится в корпусе. Выход из корпуса обнуляет mmi.
+/mob/living/silicon/robot/proc/dump_into_mmi(atom/at_location = drop_location(), datum/callback/validate)
+	var/obj/item/mmi/device = mmi
+	if(QDELETED(src) || QDELETED(device) || device.loc != src || QDELETED(at_location) || at_location == src || deployed)
 		return
-
-	var/obj/item/mmi/removing = mmi
-	mmi.forceMove(at_location) // Nulls it out via exited
-
-	if(isnull(mind)) // no one to transfer, just leave the MMI.
-		return mmi
-
-	if(removing.brainmob)
-		if(removing.brainmob.stat == DEAD)
-			removing.brainmob.set_stat(CONSCIOUS)
-		mind.transfer_to(removing.brainmob)
-		removing.update_appearance()
-
-	else
-		to_chat(src, span_boldannounce("Oops! Something went very wrong, your MMI was unable to receive your mind. \
-			You have been ghosted. Please make a bug report so we can fix this bug."))
-		ghostize()
-		stack_trace("Borg MMI lacked a brainmob")
-
-	return mmi
+	if(mind || key || client)
+		if(!device.receive_from_silicon(src, CALLBACK(src, PROC_REF(can_eject_mmi), device, at_location, validate)))
+			return
+	else if(validate && !validate.Invoke())
+		return
+	if(QDELETED(src) || QDELETED(device) || device.loc != src || mmi != device || mind || key || client || QDELETED(at_location))
+		return
+	device.forceMove(at_location)
+	if(!QDELETED(device) && device.loc == at_location)
+		return device
 
 ///This is the subtype that gets created by robot suits. It's needed so that those kind of borgs don't have a useless cell in them
 /mob/living/silicon/robot/nocell
@@ -701,7 +712,7 @@
 /mob/living/silicon/robot/modules
 	var/set_module = /obj/item/robot_module
 
-/mob/living/silicon/robot/modules/Initialize(mapload)
+/mob/living/silicon/robot/modules/Initialize(mapload, obj/item/robot_suit/frame)
 	. = ..()
 	module.transform_to(set_module)
 
@@ -743,7 +754,7 @@
 	cell = /obj/item/stock_parts/cell/hyper
 	typing_indicator_state = /obj/effect/overlay/typing_indicator/additional/syndbot
 
-/mob/living/silicon/robot/modules/syndicate/Initialize(mapload)
+/mob/living/silicon/robot/modules/syndicate/Initialize(mapload, obj/item/robot_suit/frame)
 	. = ..()
 	radio = new /obj/item/radio/borg/syndicate(src)
 	laws = new /datum/ai_laws/syndicate_override()
@@ -800,7 +811,7 @@
 	cell = /obj/item/stock_parts/cell/hyper
 	typing_indicator_state = /obj/effect/overlay/typing_indicator/additional/syndbot
 
-/mob/living/silicon/robot/modules/inteq/Initialize(mapload)
+/mob/living/silicon/robot/modules/inteq/Initialize(mapload, obj/item/robot_suit/frame)
 	. = ..()
 	radio = new /obj/item/radio/borg/inteq(src)
 	laws = new /datum/ai_laws/inteq_override()
@@ -1028,7 +1039,8 @@
 
 
 /mob/living/silicon/robot/proc/ResetModule()
-	// SEND_SIGNAL(src, COMSIG_BORG_SAFE_DECONSTRUCT)
+	if(deployed && !undeploy())
+		return FALSE
 	uneq_all()
 	shown_robot_modules = FALSE
 	if(hud_used)
@@ -1103,9 +1115,9 @@
 
 	if(gone == cell)
 		cell = null
+	if(gone == robot_suit)
+		robot_suit = null
 
-	if(gone == mmi)
-		mmi = null
 
 ///Called when a mob uses an upgrade on an open borg. Checks to make sure the upgrade can be applied
 /mob/living/silicon/robot/proc/apply_upgrade(obj/item/borg/upgrade/new_upgrade, mob/user, admin_added)
@@ -1185,14 +1197,14 @@
  * revert_shell: Reverts AI shell back into a normal cyborg unit
  */
 /mob/living/silicon/robot/proc/revert_shell()
-	if(!shell)
-		return
-	undeploy()
+	if(!shell || (deployed && !undeploy()))
+		return FALSE
 	for(var/obj/item/borg/upgrade/ai/boris in src)
 	//A player forced reset of a borg would drop the module before this is called, so this is for catching edge cases
 		qdel(boris)
 		upgrades -= boris
 	shell = FALSE
+	braintype = initial(braintype)
 	GLOB.available_ai_shells -= src
 	name = "Unformatted Cyborg-[ident]"
 	real_name = name
@@ -1200,6 +1212,7 @@
 		builtInCamera.c_tag = real_name
 	diag_hud_set_aishell()
 	set_ssd_indicator(!client)
+	return TRUE
 
 /**
  * deploy_init: Deploys AI unit into AI shell
@@ -1218,17 +1231,12 @@
 		apply_sensor_huds(AI.sec_hud, AI.med_hud, AI.d_hud)
 	show_shell_connection(TRUE)
 	set_connected_ai(mainframe)
-	mainframe.connected_robots |= src
 	lawupdate = TRUE
-	lawsync()
-	if(radio && AI.radio) //AI keeps all channels, including Syndie if it is a Traitor
-		if(AI.radio.syndie)
-			radio.make_syndie()
-		radio.subspace_transmission = TRUE
-		radio.channels = AI.radio.channels
-		for(var/chan in radio.channels)
-			radio.secure_radio_connections[chan] = add_radio(radio, GLOB.radiochannels[chan])
-
+	if(client)
+		show_laws()
+	else
+		lawsync()
+	radio?.recalculateChannels()
 	diag_hud_set_aishell()
 	undeployment_action.Grant(src)
 
@@ -1244,8 +1252,7 @@
 		return FALSE
 	var/mob/living/silicon/robot/R = owner
 
-	R.undeploy()
-	return TRUE
+	return R.undeploy()
 
 /datum/action/innate/custom_holoform
 	name = "Выбор облика"
@@ -1275,31 +1282,50 @@
 	return TRUE
 
 
-/mob/living/silicon/robot/proc/undeploy()
+/mob/living/silicon/robot/proc/can_return_to_core(mob/living/silicon/ai/core, datum/callback/validate)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(QDELETED(src) || !deployed || QDELETED(core) || mainframe != core || core.deployed_shell != src || core.mind || core.key || core.client)
+		return FALSE
+	return !validate || validate.Invoke()
 
-	if(!deployed || !mind || !mainframe)
+/mob/living/silicon/robot/proc/undeploy(datum/callback/validate)
+	var/mob/living/silicon/ai/core = mainframe
+	var/datum/mind/person = mind
+	if(QDELETED(person) || !can_return_to_core(core, validate) || core.mob_transforming)
+		return FALSE
+	core.mob_transforming = TRUE
+	var/moved = person.try_transfer_from(src, core, validate = CALLBACK(src, PROC_REF(can_return_to_core), core, validate))
+	core.mob_transforming = FALSE
+	if(!moved || QDELETED(src) || QDELETED(core) || mainframe != core || core.deployed_shell != src)
+		return FALSE
+	end_shell_control(core)
+	core.redeploy_action.last_used_shell = WEAKREF(src)
+	core.redeploy_action.Grant(core)
+	core.laws?.show_laws(core)
+	core.eyeobj?.setLoc(loc)
+	return TRUE
+
+// Обе стороны разрывают только собственную связь. При удалении одной стороны перенос здесь не запускается.
+/mob/living/silicon/robot/proc/end_shell_control(mob/living/silicon/ai/core)
+	if(mainframe != core)
 		return
-	mainframe.UnregisterSignal(src, COMSIG_LIVING_DEATH)
-	mainframe.redeploy_action.Grant(mainframe)
-	mainframe.redeploy_action.last_used_shell = src
-	mind.transfer_to(mainframe)
 	deployed = FALSE
-	if(mainframe.decentralized)
+	mainframe = null
+	if(core.deployed_shell == src)
+		core.deployed_shell = null
+		if(!QDELETED(core))
+			core.UnregisterSignal(src, COMSIG_LIVING_DEATH)
+			core.diag_hud_set_deployed()
+	if(QDELETED(src))
+		return
+	if(core.decentralized)
 		apply_sensor_huds(initial(sec_hud), initial(med_hud), initial(d_hud))
 	show_shell_connection(FALSE)
-	mainframe.deployed_shell = null
 	undeployment_action.Remove(src)
-	if(radio) //Return radio to normal
-		radio.recalculateChannels()
+	radio?.recalculateChannels()
 	if(!QDELETED(builtInCamera))
-		builtInCamera.c_tag = real_name	//update the camera name too
+		builtInCamera.c_tag = real_name
 	diag_hud_set_aishell()
-	mainframe.diag_hud_set_deployed()
-	if(mainframe.laws)
-		mainframe.laws.show_laws(mainframe) //Always remind the AI when switching
-	if(mainframe.eyeobj)
-		mainframe.eyeobj.setLoc(loc)
-	mainframe = null
 
 /mob/living/silicon/robot/attack_ai(mob/user)
 	if(shell && (!connected_ai || connected_ai == user))

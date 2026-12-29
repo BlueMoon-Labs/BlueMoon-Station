@@ -325,10 +325,7 @@
 	if(dead)
 		plant_overlay.icon_state = myseed.icon_dead
 	else if(harvest)
-		if(!myseed.icon_harvest)
-			plant_overlay.icon_state = "[myseed.icon_grow][myseed.growthstages]"
-		else
-			plant_overlay.icon_state = myseed.icon_harvest
+		plant_overlay.icon_state = myseed.harvest_icon_state(src)
 	else
 		var/t_growthstate = clamp(round((age / myseed.maturation) * myseed.growthstages), 1, myseed.growthstages)
 		plant_overlay.icon_state = "[myseed.icon_grow][t_growthstate]"

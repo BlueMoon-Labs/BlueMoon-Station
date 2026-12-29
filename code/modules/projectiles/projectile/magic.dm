@@ -170,25 +170,8 @@
 	if(!istype(M) || M.stat == DEAD || M.mob_transforming || (GODMODE & M.status_flags))
 		return
 
-	to_chat(M, span_reallybig("ВНИМАНИЕ! ВЫ БЫЛИ ОБРАЩЕНЫ В ДРУГОЕ СУЩЕСТВО, ВАША ПРОШЛАЯ ЛИЧНОСТЬ ЗАБЫТА!! ИЗУЧИТЕ СВОЮ НОВУЮ ОБОЛОЧКУ И ИГРАЙТЕ!!"))
-	tgui_alert_async(M, "ВНИМАНИЕ! ВЫ БЫЛИ ОБРАЩЕНЫ В ДРУГОЕ СУЩЕСТВО, ВАША ПРОШЛАЯ ЛИЧНОСТЬ ЗАБЫТА!! ИЗУЧИТЕ СВОЮ НОВУЮ ОБОЛОЧКУ И ИГРАЙТЕ!!!")
+	var/datum/mind/person = M.mind
 	M.mob_transforming = TRUE
-	M.Paralyze(INFINITY)
-	M.icon = null
-	M.cut_overlays()
-	M.invisibility = INVISIBILITY_ABSTRACT
-
-	var/list/contents = M.contents.Copy()
-
-	if(iscyborg(M))
-		var/mob/living/silicon/robot/Robot = M
-		QDEL_NULL(Robot.mmi)
-		Robot.notify_ai(NEW_BORG)
-	else
-		for(var/obj/item/W in contents)
-			if(!M.dropItemToGround(W))
-				qdel(W)
-
 	var/mob/living/new_mob
 
 	var/randomize = pick("robot","robot","robot","robot","robot","monkey","slime","xeno","humanoid","animal")
@@ -210,10 +193,12 @@
 				var/mob/living/silicon/robot/Robot = new_mob
 				Robot.lawupdate = FALSE
 				Robot.connected_ai = null
-				Robot.mmi.transfer_identity(M)	//Does not transfer key/client.
 				Robot.clear_inherent_laws(0)
 				Robot.clear_zeroth_law(0)
+				if(Robot.laws != Robot.mmi?.laws)
+					QDEL_NULL(Robot.laws)
 				Robot.laws = new /datum/ai_laws/antimov()
+				Robot.laws.associate(Robot)
 
 		if("slime")
 			new_mob = new /mob/living/simple_animal/slime/random(M.loc)
@@ -275,12 +260,47 @@
 			H.update_body_parts()
 			H.dna.update_dna_identity()
 
-	if(!new_mob)
-		return
+	return finish_polymorph(M, new_mob, person)
 
-	// Some forms can still wear some items
-	for(var/obj/item/W in contents)
-		new_mob.equip_to_appropriate_slot(W)
+/proc/finish_polymorph(mob/living/M, mob/living/new_mob, datum/mind/person)
+	if(QDELETED(M) || QDELETED(new_mob) || M.mind != person || !M.can_finish_polymorph(new_mob) || !M.try_transformation_transfer(new_mob, validate = CALLBACK(M, TYPE_PROC_REF(/mob/living, can_finish_polymorph), new_mob)))
+		if(!QDELETED(M))
+			M.mob_transforming = FALSE
+		if(!QDELETED(new_mob) && !new_mob.mind && !new_mob.key && !new_mob.client)
+			qdel(new_mob)
+		return
+	if(QDELETED(M))
+		return new_mob
+	if(iscyborg(new_mob))
+		var/mob/living/silicon/robot/robot = new_mob
+		robot.mmi?.transfer_identity(M)
+	if(iscyborg(M))
+		var/mob/living/silicon/robot/robot = M
+		var/obj/item/mmi/device = robot.mmi
+		if(!QDELETED(device) && device.loc == robot)
+			if(device.brainmob?.mind || device.brainmob?.key || device.brainmob?.client || device.brain?.contains_identity())
+				device.forceMove(robot.drop_location())
+			else
+				QDEL_NULL(robot.mmi)
+		robot.notify_ai(NEW_BORG)
+	else
+		var/list/dropped = list()
+		var/atom/fallback = M.drop_location()
+		if(iscarbon(M))
+			var/mob/living/carbon/body = M
+			dropped = body.drop_transformation_equipment(FALSE)
+		else
+			for(var/obj/item/item in M.contents.Copy())
+				if(!QDELETED(item) && item.loc == M && M.dropItemToGround(item) && !QDELETED(item) && item.loc == fallback)
+					dropped += item
+		for(var/obj/item/item as anything in dropped)
+			if(!QDELETED(item) && item.loc == fallback && !item.anchored && !QDELETED(new_mob))
+				new_mob.equip_to_appropriate_slot(item)
+	if(QDELETED(M) || QDELETED(new_mob))
+		return
+	var/message = "ВЫ БЫЛИ ОБРАЩЕНЫ В ДРУГОЕ СУЩЕСТВО! ВАША ПРОШЛАЯ ЛИЧНОСТЬ ЗАБЫТА. ИЗУЧИТЕ СВОЮ НОВУЮ ОБОЛОЧКУ И ИГРАЙТЕ!"
+	to_chat(new_mob, span_reallybig(message))
+	tgui_alert_async(new_mob, message)
 
 	M.log_message("became [new_mob.real_name]", LOG_ATTACK, color="orange")
 
@@ -289,16 +309,18 @@
 	new_mob.fully_replace_character_name("[pick(GLOB.nightmare_names)]")
 
 	M.wabbajack_act(new_mob)
+	if(QDELETED(M) || QDELETED(new_mob))
+		return
 
-	to_chat(new_mob, "<span class='warning'>Your form morphs into that of a [randomize].</span>")
+	to_chat(new_mob, span_warning("Вы чувствуете, как меняется ваше тело."))
 
 	var/poly_msg = CONFIG_GET(keyed_list/policy)["polymorph"]
 	if(poly_msg)
 		to_chat(new_mob, poly_msg)
 
 	M.transfer_observers_to(new_mob)
-
-	qdel(M)
+	if(!QDELETED(M) && !M.mind && !M.key && !M.client)
+		qdel(M)
 	return new_mob
 
 /obj/item/projectile/magic/animate

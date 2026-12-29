@@ -19,7 +19,7 @@
 						Your defibrillator paddles can revive slavers through their hardsuits, or can be used on harm intent to shock enemies! \
 						Your energy saw functions as a circular saw, but can be activated to deal more damage.</b>"
 
-/mob/living/silicon/robot/modules/syndicate/slaver/medical/Initialize()
+/mob/living/silicon/robot/modules/syndicate/slaver/medical/Initialize(mapload, obj/item/robot_suit/frame)
 	. = ..()
 
 	laws = new /datum/ai_laws/slaver_override
@@ -32,7 +32,7 @@
 	lawupdate = FALSE
 
 // Slaver generic borg
-/mob/living/silicon/robot/modules/slaver/Initialize()
+/mob/living/silicon/robot/modules/slaver/Initialize(mapload, obj/item/robot_suit/frame)
 	. = ..()
 
 	SetEmagged(1)
@@ -42,7 +42,7 @@
 	laws.associate(src)
 	update_icons()
 
-/mob/living/silicon/robot/Initialize(mapload)
+/mob/living/silicon/robot/Initialize(mapload, obj/item/robot_suit/frame)
 	.=..()
 	AddComponent(/datum/component/personal_crafting)
 	src.add_quirk(/datum/quirk/estrous_detection) //Bluemoon ADD

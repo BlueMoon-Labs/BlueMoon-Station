@@ -20,7 +20,7 @@
 
 	to_chat(organ_mob, insert_message)
 
-/obj/item/organ/liver/bioaegis/on_life()
+/obj/item/organ/liver/bioaegis/on_life(seconds, times_fired, processed = NONE)
 	. = ..()
 	if(!. || !owner) //can't process reagents with a failing liver
 		return

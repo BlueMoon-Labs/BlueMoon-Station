@@ -2,9 +2,10 @@
 	var/list/species_blacklist = list()
 
 /datum/job/proc/is_species_blacklisted(client/C)
-	if(C.prefs.pref_species.id in species_blacklist)
-		return TRUE
-	return FALSE
+	if(!length(species_blacklist))
+		return FALSE
+	var/datum/species/selected = C.prefs.resolve_roundstart_species()
+	return selected.id in species_blacklist
 
 /datum/config_entry/flag/xeno_supremacy //forbids command positions for humans
 

@@ -3,14 +3,14 @@
 	desc = "Хирургическая шоковая процедура, используемая для экстренного запуска сердца. Способна запустить, даже сердце пораженное некрозом. Разряд электричества так-же стимулирует мозг, заставляя его заработать, даже при некрозе."
 	steps = list(/datum/surgery_step/incise, /datum/surgery_step/retract_skin, /datum/surgery_step/saw, /datum/surgery_step/clamp_bleeders,
 				 /datum/surgery_step/incise_heart, /datum/surgery_step/ventricular_electrotherapy, /datum/surgery_step/close)
-	possible_locs = list(BODY_ZONE_CHEST)
+	target_organ_slot = ORGAN_SLOT_HEART
 	requires_bodypart_type = BODYPART_ORGANIC
 	special_surgery_traits = list(OPERATION_NEED_FULL_ANESTHETIC) // BLUEMOON ADD - операция требует, чтобы пациент находился без сознания
 	icon = 'icons/obj/defibrillators.dmi'
 	icon_state = "syndiepaddles1"
 	radial_priority = SURGERY_RADIAL_PRIORITY_HEAL_EMERGENCY
 
-/datum/surgery/cardioversion/can_start(mob/user, mob/living/patient, obj/item/tool)
+/datum/surgery/cardioversion/can_start(mob/user, mob/living/patient, obj/item/tool, limb_id)
 	. = ..()
 	if(!.)
 		return .
@@ -20,126 +20,93 @@
 /datum/surgery_step/ventricular_electrotherapy
 	name = "Желудочковая Электротерапия"
 	implements = list(/obj/item/shockpaddles = 90, /obj/item/defibrillator = 75, /obj/item/inducer = 55, /obj/item/stock_parts/cell = 25) //Just because the idea of a new player using the whole magine to defib is hillarious to me
-	time = 50
-	repeatable = TRUE //So you can retry
+	time = 5 SECONDS
+	repeatable = TRUE
+	var/datum/resuscitation/attempt
+	var/applying_paddles = FALSE
+
+/datum/surgery_step/ventricular_electrotherapy/Destroy()
+	QDEL_NULL(attempt)
+	return ..()
 
 /datum/surgery_step/ventricular_electrotherapy/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
+	if(target.stat != DEAD || !target.can_be_medically_revived())
+		return -1
 	if(istype(tool, /obj/item/shockpaddles))
-		var/obj/item/shockpaddles/pads = tool
-		if(!pads.wielded)
-			to_chat(user, "<span class='warning'>You need to wield the paddles in both hands before you can use them!</span>")
-			return FALSE
-	display_results(user, target, "<span class='notice'>You begin to apply the [tool] onto the heart directly...</span>",
-		"[user] begin to prepare the heart for contact with the [tool].",
-		"[user] begin to prepare the heart for contact with the [tool].	")
-	target.notify_ghost_cloning("Your heart is undergoing Emergency Cardioversion Induction Surgery!")
-	playsound(src, 'sound/machines/defib_charge.ogg', 75, 0)
+		var/obj/item/shockpaddles/paddles = tool
+		if(user.a_intent != INTENT_HELP || !paddles.ready_for_use(user))
+			return -1
+	QDEL_NULL(attempt)
+	attempt = new(target)
+	display_results(user, target, span_notice("Вы готовите [tool] для прямой стимуляции сердца [target]."),
+		"[user] готовится приложить [tool] к сердцу [target].",
+		"[user] готовит [tool] к работе.")
+	target.notify_ghost_cloning("Вам проводят экстренную кардиоверсию. Вернитесь в тело, если хотите ожить!", source = target)
+	playsound(target, 'sound/machines/defib_charge.ogg', 75, FALSE)
+
+/datum/surgery_step/ventricular_electrotherapy/selection_valid(mob/user, mob/living/target, target_zone, obj/item/tool, datum/surgery/surgery)
+	if(!attempt?.current() || attempt.patient != target || target.stat != DEAD || !target.can_be_medically_revived())
+		return FALSE
+	if(istype(tool, /obj/item/shockpaddles))
+		var/obj/item/shockpaddles/paddles = tool
+		return user.a_intent == INTENT_HELP && paddles.ready_for_use(user, applying_paddles)
+	return TRUE
 
 /datum/surgery_step/ventricular_electrotherapy/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
-	if(istype(tool, /obj/item/shockpaddles))
-		var/obj/item/shockpaddles/pads = tool
-		if(!pads.wielded)
-			return FALSE
-	var/mob/living/carbon/human/H = target
-	playsound(src, 'sound/machines/defib_zap.ogg', 75, 1, -1)
-	playsound(src, "bodyfall", 50, 1)
-	if(H.stat != DEAD)
-		display_results(user, target, "<span class='warning'>You can't use this procedure on the living! [H]'s body flops madly like a wild fish on the table from the current, and your crazed surgical methods.</span>",
-			"<span class='warning'>[user] screws up, causing [H] to flop around violently as they're zapped!</span>",
-			"<span class='warning'>[user] screws up, causing [H] to flop around violently as they're zapped!</span>")
-		H.emote("scream")
-		H.electrocute_act(25, (tool), 1, SHOCK_ILLUSION)
-		H.adjustFireLoss(10)
-		H.emote("flip")
-		H.Jitter(100)
+	if(!selection_valid(user, target, target_zone, tool, surgery))
 		return FALSE
-	display_results(user, target, "<span class='notice'>You attach the [tool] to [target]'s heart and prepare to pulse.</span>",
-		"[user] attaches the [tool] to [H]'s heart and prepares to pulse.",
-		"")
-	H.adjustBruteLoss(10)
-	var/obj/item/organ/heart = H.getorgan(/obj/item/organ/heart)
-	if(heart?.organ_flags & ORGAN_FAILING)
-		H.adjustOrganLoss(ORGAN_SLOT_HEART, -15)
-	var/obj/item/organ/brain/BR = H.getorgan(/obj/item/organ/brain)
-	if(BR?.organ_flags & ORGAN_FAILING)
-		H.adjustOrganLoss(ORGAN_SLOT_BRAIN, -5)
-	H.electrocute_act(0, (tool), 1, SHOCK_ILLUSION)
-	//If we're using a defib, let the defib handle the revive.
+	var/expected_status = surgery.status
+	display_results(user, target, span_notice("Вы прикладываете [tool] к сердцу [target] и готовитесь дать разряд."),
+		"[user] прикладывает [tool] к сердцу [target].", "")
 	if(istype(tool, /obj/item/shockpaddles))
+		var/obj/item/shockpaddles/paddles = tool
+		var/datum/callback/check = CALLBACK(src, PROC_REF(prepare_pulse), user, target, target_zone, tool, surgery, expected_status)
+		applying_paddles = TRUE
+		. = paddles.do_help(target, user, check)
+		applying_paddles = FALSE
+		qdel(check)
 		return
-	//Otherwise, we're ad hocing it
-	if(!(do_after(user, 50, target = target)))
+	if(!do_after(user, 5 SECONDS, target = target) || !prepare_pulse(user, target, target_zone, tool, surgery, expected_status, TRUE))
 		return FALSE
-	if(!ghetto_defib(user, H, tool))
-		playsound(src, 'sound/machines/defib_failed.ogg', 50, 0)
+	var/reason = attempt.failure_reason(DEFIB_TIME_LIMIT * 10, round(world.time - target.timeofdeath))
+	if(reason || !attempt.restart())
+		to_chat(user, span_warning("Разряд не помог. [reason || "Тело не может поддерживать жизнь."]"))
+		playsound(target, 'sound/machines/defib_failed.ogg', 50, FALSE)
 		return FALSE
-	log_combat(user, H, "revived", "Emergency Cardioversion Induction")
+	target.visible_message(span_notice("После разряда сердечный ритм [target] выравнивается."))
+	playsound(target, 'sound/machines/defib_success.ogg', 50, FALSE)
+	target.mind?.revival_handle_memory("ghetto defibrillation")
+	log_combat(user, target, "revived", "Emergency Cardioversion Induction")
 	return TRUE
+
+// Электроды вызывают проверку после каждого ожидания. Стимуляция происходит один раз перед разрядом.
+/datum/surgery_step/ventricular_electrotherapy/proc/prepare_pulse(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery, expected_status, final_stage)
+	SHOULD_CALL_PARENT(TRUE)
+	if(!can_resume(user, target, target_zone, tool, surgery, expected_status))
+		return FALSE
+	if(!final_stage)
+		return TRUE
+	playsound(target, 'sound/machines/defib_zap.ogg', 75, TRUE, -1)
+	playsound(target, "bodyfall", 50, TRUE)
+	target.adjustBruteLoss(10)
+	if(!attempt?.current() || QDELETED(surgery))
+		return FALSE
+	var/static/list/stimulation = list(ORGAN_SLOT_HEART = 15, ORGAN_SLOT_BRAIN = 5)
+	SEND_SIGNAL(target, COMSIG_CARBON_STIMULATE_ORGANS, 0, stimulation)
+	if(!attempt?.current() || QDELETED(surgery))
+		return FALSE
+	target.electrocute_act(0, tool, 1, SHOCK_ILLUSION)
+	return attempt?.current() && !QDELETED(surgery) && surgery.has_current_target() && target.stat == DEAD
 
 /datum/surgery_step/ventricular_electrotherapy/failure(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	. = ..()
-	playsound(src, 'sound/machines/defib_zap.ogg', 75, 1, -1)
-	playsound(src, "bodyfall", 50, 1)
-	var/mob/living/carbon/human/H = target
-	display_results(user, target, "<span class='warning'>You screw up, sending a current through their body!</span>",
-		"<span class='warning'>[user] screws up, causing [H] to flop around violently as they're zapped!</span>",
-		"<span class='warning'>[user] screws up, causing [H] to flop around violently as they're zapped!</span>")
-	H.electrocute_act(25, (tool), 1, SHOCK_ILLUSION)
-	H.adjustFireLoss(10)
-	H.emote("flip")
-	H.adjustOrganLoss(ORGAN_SLOT_HEART, 10)
-
-/datum/surgery_step/ventricular_electrotherapy/proc/ghetto_defib(mob/user, mob/living/carbon/human/H, obj/item/tool)
-	H.visible_message("<span class='warning'>[H]'s body convulses a bit.</span>")
-	var/total_brute	= H.getBruteLoss()
-	var/total_burn	= H.getFireLoss()
-	var/failed
-	var/tdelta = round(world.time - H.timeofdeath)
-
-	if(!H.can_be_medically_revived())
-		failed = span_warning("Разряд не помогает: сознание пациента недоступно или его возвращение невозможно. Медицинская реанимация недоступна.")
-	else if(tdelta > (DEFIB_TIME_LIMIT * 10))
-		failed = "<span class='warning'>The heart is zapped by the [tool], but nothing happens. It appears their body decomposed beyond repair.</span>"
-	else if(total_burn >= 180 || total_brute >= 180)
-		failed = "<span class='warning'>The [tool] zaps the heart, inducing a sudden contraction, but it appears [H]'s body is too damaged to revive presently.</span>"
-	else if(!H.client && !H.is_antag_training_patient())
-		failed = span_warning("Разряд вызывает лишь краткие сокращения сердца. Повторите попытку после возвращения сознания пациента в тело.")
-	else
-		var/obj/item/organ/brain/BR = H.getorgan(/obj/item/organ/brain)
-		if(BR)
-			if(H.suiciding || BR.brainmob?.suiciding)
-				failed = "<span class='warning'>The heart is zapped by the [tool], but nothing happens. You feel like the spark of life has fully left [H].</span>"
-		else
-			failed = "<span class='warning'>The [tool] zaps the heart, restarting the heart, but without a brain the contractions quickly die out.</span>"
-
-
-	if(failed)
-		to_chat(user, failed)
-		playsound(src, 'sound/machines/defib_failed.ogg', 50, 0)
-	else
-		var/breathless = HAS_TRAIT(H, TRAIT_NOBREATH)
-		//If the body has been fixed so that they would not be in crit when defibbed, give them oxyloss to put them back into crit
-		if (H.health > HALFWAYCRITDEATH)
-			H.adjustOxyLoss(H.health - HALFWAYCRITDEATH, 0)
-		else
-			var/overall_damage = total_brute + total_burn + H.getToxLoss() + H.getOxyLoss()
-			var/mobhealth = H.health
-			H.adjustOxyLoss((mobhealth - HALFWAYCRITDEATH) * (H.getOxyLoss() / overall_damage), 0)
-			H.adjustToxLoss((mobhealth - HALFWAYCRITDEATH) * (H.getToxLoss() / overall_damage), 0)
-			H.adjustFireLoss((mobhealth - HALFWAYCRITDEATH) * (total_burn / overall_damage), 0)
-			H.adjustBruteLoss((mobhealth - HALFWAYCRITDEATH) * (total_brute / overall_damage), 0)
-		H.updatehealth() // Previous "adjust" procs don't update health, so we do it manually.
-		H.visible_message(span_notice("[tool] проводит разряд по сердцу, вызывая сокращения, после которых сердечный ритм выравнивается и [H] распахивает глаза[breathless ? ", сильно дёргаясь телом" : " с громким вдохом"]!"))
-		playsound(src, 'sound/machines/defib_success.ogg', 50, 0)
-		H.set_heartattack(FALSE)
-		H.revive(post_revive_effects = TRUE, medical_revive = TRUE)
-		H.mind?.revival_handle_memory("ghetto defibrillation")
-		if(breathless)
-			H.emote("twitch")
-			if(H.health > HALFWAYCRITDEATH)
-				H.adjustStaminaLoss(max(STAMINA_CRIT - H.getStaminaLoss(), 0), 0) // Только после ревайва и только живой моб адекватно получит эту замену софткрита от окcи урона
-			H.AdjustConfused(rand(10, 15) SECONDS, 0, 15 SECONDS)
-		else
-			H.emote("gasp")
-		H.Jitter(100)
-		SEND_SIGNAL(H, COMSIG_LIVING_MINOR_SHOCK)
+	playsound(target, 'sound/machines/defib_zap.ogg', 75, TRUE, -1)
+	playsound(target, "bodyfall", 50, TRUE)
+	display_results(user, target, span_warning("Ошибочный разряд проходит через тело пациента!"),
+		span_warning("[user] ошибается, и тело [target] дёргается от разряда!"),
+		span_warning("Тело [target] дёргается от разряда!"))
+	target.electrocute_act(25, tool, 1, SHOCK_ILLUSION)
+	target.adjustFireLoss(10)
+	target.emote("flip")
+	if(attempt?.current())
+		target.adjustOrganLoss(ORGAN_SLOT_HEART, 10)

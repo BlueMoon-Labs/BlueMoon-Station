@@ -39,10 +39,10 @@
 	healing_step_type = /datum/surgery_step/robot_heal/upgraded/femto
 	desc = "A surgical procedure that provides experimental repairs and maintenance to a patient's robotic limbs. Heals considerably more when the patient is severely injured."
 
-/datum/surgery/robot_healing/New(surgery_target, surgery_location, surgery_bodypart)
-	..()
-	if(healing_step_type)
-		steps = list(/datum/surgery_step/mechanic_open,
+/datum/surgery/robot_healing/build_steps()
+	if(!healing_step_type)
+		return ..()
+	return list(/datum/surgery_step/mechanic_open,
 				/datum/surgery_step/pry_off_plating,
 				/datum/surgery_step/cut_wires,
 				healing_step_type,
@@ -53,77 +53,54 @@
 	implements = list(TOOL_WELDER = 100, /obj/item/stack/cable_coil = 100)
 	repeatable = TRUE
 	time = 15
-	var/healsbrute = FALSE
-	var/healsburn = FALSE
 	var/brutehealing = 0
 	var/burnhealing = 0
 	var/missinghpbonus = 0 //heals an extra point of damage per X missing damage of type (burn damage for burn healing, brute for brute). Smaller Number = More Healing!
 
 /datum/surgery_step/robot_heal/tool_check(mob/user, obj/item/tool)
-	if(implement_type == TOOL_WELDER && !tool.tool_use_check(user, 1))
-		return FALSE
-	return TRUE
+	return !QDELETED(tool) && tool.tool_use_check(user, 1)
 
-/datum/surgery/robot_healing/can_start(mob/user, mob/living/carbon/target, obj/item/tool) // hey delta? why is the check for this all the way down here
+/datum/surgery/robot_healing/can_start(mob/user, mob/living/carbon/target, obj/item/tool, limb_id) // hey delta? why is the check for this all the way down here
 	for(var/obj/item/bodypart/B in target.bodyparts)
 		if(B.is_robotic_limb())
 			return ..()
 
 /datum/surgery_step/robot_heal/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
-	var/woundtype
-	if(implement_type == TOOL_WELDER)
-		healsbrute = TRUE
-		healsburn = FALSE
-		woundtype = "dents"
-	else
-		healsbrute = FALSE
-		healsburn = TRUE
-		woundtype = "wiring"
+	var/datum/surgery/robot_healing/repair = surgery
+	if(istype(repair) && !repair.antispam)
+		var/operation = implement_type == TOOL_WELDER ? "устранить вмятины" : "восстановить проводку"
+		display_results(user, target, span_notice("Вы пытаетесь [operation] у [target]."),
+			span_notice("[user] пытается [operation] у [target]."), span_notice("[user] ремонтирует [target]."))
 
-	if(istype(surgery,/datum/surgery/robot_healing))
-		var/datum/surgery/robot_healing/the_surgery = surgery
-		if(!the_surgery.antispam)
-			display_results(user, target, "<span class='notice'>You attempt to fix some of [target]'s [woundtype].</span>",
-		"<span class='notice'>[user] attempts to fix some of [target]'s [woundtype].</span>",
-		"<span class='notice'>[user] attempts to fix some of [target]'s [woundtype].</span>")
+/datum/surgery_step/robot_heal/proc/select_part(mob/living/carbon/target, first_only = FALSE)
+	RETURN_TYPE(/obj/item/bodypart)
+	return target.pick_healing_target(implement_type == TOOL_WELDER, implement_type == /obj/item/stack/cable_coil, only_robotic = TRUE, only_organic = FALSE, first_only = first_only)
 
-/datum/surgery_step/robot_heal/initiate(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery, try_to_fail = FALSE)
-	if(..())
-		while((healsbrute && target.getBruteLoss() && tool.tool_use_check(user,1)) || (healsburn && target.getFireLoss() && tool))
-			if(!..())
-				break
+/datum/surgery_step/robot_heal/selection_valid(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
+	return !!select_part(target, TRUE)
+
+/datum/surgery_step/robot_heal/should_repeat(mob/user, mob/living/carbon/target, obj/item/tool, datum/surgery/surgery)
+	return select_part(target, TRUE) && tool_check(user, tool)
 
 /datum/surgery_step/robot_heal/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
-	var/umsg = "You succeed in fixing some of [target]'s damage" //no period, add initial space to "addons"
-	var/tmsg = "[user] fixes some of [target]'s damage" //see above
-	var/urhealedamt_brute = 0
-	if(healsbrute)
-		urhealedamt_brute = brutehealing
-		tool.use_tool(target, user, 0, volume=50, amount=1)
-	var/urhealedamt_burn = 0
-	if(healsburn)
-		urhealedamt_burn = burnhealing
-		if(tool)
-			tool.use(1)
-	if(missinghpbonus)
-		if(target.stat != DEAD)
-			urhealedamt_brute += round((target.getBruteLoss()/ missinghpbonus),0.1)
-			urhealedamt_burn += round((target.getFireLoss()/ missinghpbonus),0.1)
-		else //less healing bonus for the dead since they're expected to have lots of damage to begin with (to make TW into defib not TOO simple)
-			urhealedamt_brute += round((target.getBruteLoss()/ (missinghpbonus*5)),0.1)
-			urhealedamt_burn += round((target.getFireLoss()/ (missinghpbonus*5)),0.1)
-	if(!get_location_accessible(target, target_zone))
-		urhealedamt_brute *= 0.55
-		urhealedamt_burn *= 0.55
-		umsg += " as best as you can while they have clothing on"
-		tmsg += " as best as they can while [target] has clothing on"
-	target.heal_bodypart_damage(urhealedamt_brute,urhealedamt_burn, only_organic = FALSE, only_robotic = TRUE)
-	display_results(user, target, "<span class='notice'>[umsg].</span>",
-		"[tmsg].",
-		"[tmsg].")
+	var/obj/item/bodypart/part = select_part(target)
+	if(!part || !tool_check(user, tool) || get_implement_type(tool) != implement_type)
+		return FALSE
+	var/welding = implement_type == TOOL_WELDER
+	var/covered = !get_location_accessible(target, target_zone, surgery?.operated_bodypart)
+	var/brute = surgical_healing(welding ? brutehealing : 0, target.getBruteLoss(), missinghpbonus, target.stat, covered)
+	var/burn = surgical_healing(welding ? 0 : burnhealing, target.getFireLoss(), missinghpbonus, target.stat, covered)
+	if(welding ? !tool.use_tool(target, user, 0, volume = 50, amount = 1) : !tool.use(1))
+		return FALSE
+	if(QDELETED(target) || QDELETED(part) || (surgery && (QDELETED(surgery) || !surgery.has_current_target())))
+		return FALSE
+	if(!target.heal_bodypart_damage(brute, burn, only_robotic = TRUE, only_organic = FALSE, selected = part))
+		return FALSE
+	display_results(user, target, span_notice("Вы устранили часть повреждений [target][covered ? ". Одежда мешает ремонту" : ""]."),
+		"[user] ремонтирует [target].", "[user] ремонтирует [target].")
 	if(istype(surgery, /datum/surgery/robot_healing))
-		var/datum/surgery/robot_healing/the_surgery = surgery
-		the_surgery.antispam = TRUE
+		var/datum/surgery/robot_healing/repair = surgery
+		repair.antispam = TRUE
 	return TRUE
 
 /datum/surgery_step/robot_heal/failure(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
@@ -132,10 +109,10 @@
 		"<span class='warning'>[user] screws up!</span>",
 		"<span class='notice'>[user] fixes some of [target]'s damage.</span>", TRUE)
 	var/urdamageamt_brute = 0
-	if(healsbrute)
+	if(implement_type == TOOL_WELDER)
 		urdamageamt_brute = brutehealing * 0.8
 	var/urdamageamt_burn = 0
-	if(healsburn)
+	if(implement_type == /obj/item/stack/cable_coil)
 		urdamageamt_burn = burnhealing * 0.8
 	if(missinghpbonus)
 		urdamageamt_brute += round((target.getBruteLoss()/ (missinghpbonus*2)),0.1)

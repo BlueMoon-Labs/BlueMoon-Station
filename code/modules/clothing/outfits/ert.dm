@@ -18,7 +18,7 @@
 	r_pocket = /obj/item/tank/internals/emergency_oxygen/double
 	suit_store = /obj/item/gun/energy/e_gun/nuclear/ert
 
-	give_space_cooler_if_synth = TRUE // BLUEMOON ADD
+	space_support = TRUE // BLUEMOON ADD
 
 	implants = list(
 		/obj/item/implant/mindshield,

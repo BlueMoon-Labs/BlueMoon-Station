@@ -33,14 +33,16 @@
 	mutanteyes = /obj/item/organ/eyes/spectre
 	mutantears = /obj/item/organ/ears/ipc
 	mutanttongue = /obj/item/organ/tongue/robot/ipc
-	mutant_brain = /obj/item/organ/brain/ipc
 	mutantappendix = null // BLUEMOON REMOVAL - у синтетиков нет аппендикса
 
 	//special cybernetic organ for getting power from apcs
-	mutant_organs = list(/obj/item/organ/cyberimp/arm/power_cord)
+	organ_additions = list(ORGAN_SLOT_LEFT_ARM_AUG = /obj/item/organ/cyberimp/arm/power_cord)
 
 	exotic_bloodtype = "HF" // BLUEMOON EDIT - было "S"
 	exotic_blood_color = BLOOD_COLOR_OIL
+	SPECIES_POSIBRAIN
+	organ_zones = list(ORGAN_SLOT_BRAIN = BODY_ZONE_HEAD)
+	organ_sockets = list(ORGAN_SLOT_POWER_CELL = /datum/component/organ_socket/cell)
 	species_category = SPECIES_CATEGORY_ROBOT
 	wings_icons = SPECIES_WINGS_ROBOT
 
@@ -49,15 +51,12 @@
 	eye_type = "spectre"
 
 /datum/species/spectrebot/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load)
-	var/datum/component/neural_interface/interface = C.LoadComponent(/datum/component/neural_interface)
-	interface?.AddSource("SPECIES")
+	attach_synth_interface(C)
 	. = ..()
 
 /datum/species/spectrebot/on_species_loss(mob/living/carbon/human/C, datum/species/new_species, pref_load)
-	var/datum/component/neural_interface/interface = C.LoadComponent(/datum/component/neural_interface)
-	interface?.RemoveSource("SPECIES")
+	detach_synth_interface(C)
 	. = ..()
 
 /datum/species/spectrebot/spec_updatehealth(mob/living/carbon/human/H)
-	if(H.getCloneLoss() > 0)
-		H.setCloneLoss(0, TRUE)
+	clear_synth_clone_damage(H)

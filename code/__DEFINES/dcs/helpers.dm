@@ -6,6 +6,9 @@
 
 #define SEND_GLOBAL_SIGNAL(sigtype, arguments...) ( SEND_SIGNAL(SSdcs, sigtype, ##arguments) )
 
+// Внутри Life не входим в диспетчер и не создаём список аргументов без подписчиков.
+#define LIFE_FUNCTION_HANDLED(signal, seconds, tick) (comp_lookup?[signal] && dispatch_life_function(signal, seconds, tick))
+
 /// Signifies that this proc is used to handle signals.
 /// Every proc you pass to RegisterSignal must have this.
 #define SIGNAL_HANDLER SHOULD_NOT_SLEEP(TRUE)

@@ -5,7 +5,7 @@
 //	You do not need to raise this if you are adding new values that have sane defaults.
 //	Only raise this value when changing the meaning/format/name/layout of an existing value
 //	where you would want the updater procs below to run
-#define SAVEFILE_VERSION_MAX	97
+#define SAVEFILE_VERSION_MAX	98
 
 /datum/preferences
 	var/tmp/pending_savefile_version
@@ -598,6 +598,8 @@
 		// Старые слоты без поля получали FALSE; новое значение по умолчанию TRUE только для новых персонажей.
 		if((S || document) && isnull(PLAYER_SAVE_VALUE(S, document, "feature_slime_independent_hair")))
 			features["slime_independent_hair"] = FALSE
+	if(current_version < 98)
+		migrate_synthetic_body_mods()
 
 /datum/preferences/proc/load_path(ckey,filename="preferences.sav")
 	if(!ckey)
@@ -1893,23 +1895,11 @@ GLOBAL_VAR(player_save_migration_timer)
 	//Species
 	var/species_id
 	READ_PLAYER_SAVE(S, document, "species", species_id)
-	if(species_id)
-		if(species_id == "avian" || species_id == "aquatic")
-			species_id = "mammal"
-		else if(species_id == "moth")
-			species_id = "insect"
-
-		// Тот же тип - тот же экземпляр. Датум вида в prefs только читают (.type, .id,
-		// mutant_bodyparts), ни один прок его не правит, а mutant_bodyparts собирается из
-		// константного GLOB.unlocked_mutant_parts - значит новый экземпляр того же типа
-		// неотличим от старого. Инициализатор поля (preferences.dm) уже завёл
-		// /datum/species/human, и безусловный new заводил на каждый вход человеком второй
-		// экземпляр, который тут же становился мусором. Перепись раунда 10060: 15-21
-		// /datum/species/human за 30-минутный интервал при НУЛЕ игроков - ровно по числу
-		// попыток подключения.
-		var/newtype = GLOB.species_list[species_id]
-		if(newtype && (isnull(pref_species) || newtype != pref_species.type))
-			pref_species = new newtype
+	// Не наследуем вид предыдущего слота при пустом или неизвестном ID. Временно
+	// недоступный вид остаётся в настройках, а совпавший экземпляр переиспользуем.
+	var/saved_species_type = resolve_saved_species_type(species_id) || /datum/species/human
+	if(pref_species?.type != saved_species_type)
+		pref_species = new saved_species_type
 
 
 	scars_index = rand(1,5) // WHY

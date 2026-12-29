@@ -1,11 +1,17 @@
+#define GOLEM_COMMON_TRAITS TRAIT_NOBREATH, TRAIT_RESISTCOLD, TRAIT_RESISTHIGHPRESSURE, TRAIT_RESISTLOWPRESSURE, TRAIT_RADIMMUNE, TRAIT_PIERCEIMMUNE, TRAIT_NODISMEMBER, CAN_BE_OPERATED_WITHOUT_PAIN
+#define GOLEM_FLAMMABLE_TRAITS GOLEM_COMMON_TRAITS, TRAIT_CHUNKYFINGERS
+#define GOLEM_CLOCKWORK_TRAITS GOLEM_COMMON_TRAITS, TRAIT_RESISTHEAT, TRAIT_NOFIRE
+#define GOLEM_STANDARD_TRAITS GOLEM_CLOCKWORK_TRAITS, TRAIT_CHUNKYFINGERS
+
 /datum/species/golem
 	// Animated beings of stone. They have increased defenses, and do not need to breathe. They're also slow as fuuuck.
 	name = "Golem"
 	id = SPECIES_GOLEM
+	examine_color = "#8b4513"
 	species_traits = list(NOBLOOD,MUTCOLORS,NO_UNDERWEAR,NOGENITALS,NOAROUSAL)
-	inherent_traits = list(TRAIT_RESISTHEAT,TRAIT_NOBREATH,TRAIT_RESISTCOLD,TRAIT_RESISTHIGHPRESSURE,TRAIT_RESISTLOWPRESSURE,TRAIT_NOFIRE,TRAIT_CHUNKYFINGERS,TRAIT_RADIMMUNE,TRAIT_PIERCEIMMUNE,TRAIT_NODISMEMBER)
+	inherent_traits = list(GOLEM_STANDARD_TRAITS)
 	inherent_biotypes = MOB_HUMANOID|MOB_MINERAL
-	mutant_organs = list(/obj/item/organ/adamantine_resonator)
+	organ_additions = list(ORGAN_SLOT_ADAMANTINE_RESONATOR = /obj/item/organ/adamantine_resonator)
 	speedmod = 2
 	armor = 55
 	siemens_coeff = 0
@@ -50,38 +56,30 @@
 	name = "Golem Mutant"
 	blacklisted = FALSE
 	dangerous_existence = FALSE
-	var/static/list/random_golem_types
+	form_selector = GLOBAL_PROC_REF(random_golem_material)
 
-/datum/species/golem/random/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	..()
-	if(!random_golem_types)
-		random_golem_types = subtypesof(/datum/species/golem) - type
-		for(var/V in random_golem_types)
-			var/datum/species/golem/G = V
-			if(!initial(G.random_eligible))
-				random_golem_types -= G
-	var/datum/species/golem/golem_type = pick(random_golem_types)
-	var/mob/living/carbon/human/H = C
-	H.set_species(golem_type)
-	to_chat(H, "[initial(golem_type.info_text)]")
+/proc/random_golem_material()
+	var/static/list/materials
+	if(isnull(materials))
+		materials = list()
+		for(var/datum/species/golem/material as anything in subtypesof(/datum/species/golem))
+			if(!initial(material.form_selector) && initial(material.random_eligible))
+				materials += material
+	return length(materials) ? pick(materials) : null
+
+/datum/species/golem/on_form_selected(mob/living/carbon/body)
+	to_chat(body, info_text)
 
 /datum/species/golem/adamantine
 	name = "Adamantine Golem"
 	id = "adamantine golem"
+	inherent_traits = list(GOLEM_STANDARD_TRAITS, TRAIT_ANTIMAGIC)
 	meat = /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/golem/adamantine
-	mutant_organs = list(/obj/item/organ/adamantine_resonator, /obj/item/organ/vocal_cords/adamantine)
+	organ_additions = list(ORGAN_SLOT_ADAMANTINE_RESONATOR = /obj/item/organ/adamantine_resonator, ORGAN_SLOT_VOICE = /obj/item/organ/vocal_cords/adamantine)
 	fixed_mut_color = "4ed"
 	info_text = "As an <span class='danger'>Adamantine Golem</span>, you possess special vocal cords allowing you to \"resonate\" messages to all golems. Your unique mineral makeup makes you immune to most types of magic."
 	prefix = "Adamantine"
 	special_names = null
-
-/datum/species/golem/adamantine/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	..()
-	ADD_TRAIT(C, TRAIT_ANTIMAGIC, SPECIES_TRAIT)
-
-/datum/species/golem/adamantine/on_species_loss(mob/living/carbon/C)
-	REMOVE_TRAIT(C, TRAIT_ANTIMAGIC, SPECIES_TRAIT)
-	..()
 
 //The suicide bombers of golemkind
 /datum/species/golem/plasma
@@ -90,13 +88,12 @@
 	fixed_mut_color = "a3d"
 	meat = /obj/item/stack/ore/plasma
 	//Can burn and takes damage from heat
-	inherent_traits = list(TRAIT_NOBREATH, TRAIT_RESISTCOLD,TRAIT_RESISTHIGHPRESSURE,TRAIT_RESISTLOWPRESSURE,TRAIT_CHUNKYFINGERS,TRAIT_RADIMMUNE,TRAIT_PIERCEIMMUNE,TRAIT_NODISMEMBER) //no RESISTHEAT, NOFIRE
+	inherent_traits = list(GOLEM_FLAMMABLE_TRAITS)
 	info_text = "As a <span class='danger'>Plasma Golem</span>, you burn easily. Be careful, if you get hot enough while burning, you'll blow up!"
 	heatmod = 0 //fine until they blow up
 	prefix = "Plasma"
 	special_names = list("Flood","Fire","Bar","Man")
 	var/boom_warning = FALSE
-	var/datum/action/innate/ignite/ignite
 
 /datum/species/golem/plasma/spec_life(mob/living/carbon/human/H)
 	if(H.bodytemperature > 750)
@@ -110,22 +107,17 @@
 
 	if(H.bodytemperature > 850 && H.on_fire && prob(25))
 		explosion(get_turf(H),1,2,4,flame_range = 5)
-		if(H)
+		if(is_active_on(H))
 			H.gib()
+		return
 	if(H.fire_stacks < 2) //flammable
 		H.adjust_fire_stacks(1)
 	..()
 
-/datum/species/golem/plasma/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	..()
+/datum/species/golem/plasma/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load)
+	. = ..()
 	if(ishuman(C))
-		ignite = new
-		ignite.Grant(C)
-
-/datum/species/golem/plasma/on_species_loss(mob/living/carbon/C)
-	if(ignite)
-		ignite.Remove(C)
-	..()
+		grant_species_action(C, /datum/action/innate/ignite)
 
 /datum/action/innate/ignite
 	name = "Ignite"
@@ -169,20 +161,13 @@
 /datum/species/golem/silver
 	name = "Silver Golem"
 	id = "silver golem"
+	inherent_traits = list(GOLEM_STANDARD_TRAITS, TRAIT_HOLY)
 	fixed_mut_color = "ddd"
 	punchstunthreshold = 9
 	meat = /obj/item/stack/ore/silver
 	info_text = "As a <span class='danger'>Silver Golem</span>, your attacks have a higher chance of stunning. Being made of silver, your body is immune to most types of magic."
 	prefix = "Silver"
 	special_names = list("Surfer", "Chariot", "Lining")
-
-/datum/species/golem/silver/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	..()
-	ADD_TRAIT(C, TRAIT_HOLY, SPECIES_TRAIT)
-
-/datum/species/golem/silver/on_species_loss(mob/living/carbon/C)
-	REMOVE_TRAIT(C, TRAIT_HOLY, SPECIES_TRAIT)
-	..()
 
 //Harder to stun, deals more damage, but it's even slower
 /datum/species/golem/plasteel
@@ -205,6 +190,7 @@
 /datum/species/golem/titanium
 	name = "Titanium Golem"
 	id = "titanium golem"
+	inherent_traits = list(GOLEM_STANDARD_TRAITS, TRAIT_ASHSTORM_IMMUNE)
 	fixed_mut_color = "fff"
 	meat = /obj/item/stack/ore/titanium
 	info_text = "As a <span class='danger'>Titanium Golem</span>, you are immune to ash storms, and slightly more resistant to burn damage."
@@ -212,34 +198,17 @@
 	prefix = "Titanium"
 	special_names = list("Dioxide")
 
-/datum/species/golem/titanium/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	. = ..()
-	ADD_TRAIT(C, TRAIT_ASHSTORM_IMMUNE, SPECIES_TRAIT)
-
-/datum/species/golem/titanium/on_species_loss(mob/living/carbon/C)
-	. = ..()
-	REMOVE_TRAIT(C, TRAIT_ASHSTORM_IMMUNE, SPECIES_TRAIT)
-
 //Immune to ash storms and lava
 /datum/species/golem/plastitanium
 	name = "Plastitanium Golem"
 	id = "plastitanium golem"
+	inherent_traits = list(GOLEM_STANDARD_TRAITS, TRAIT_LAVA_IMMUNE, TRAIT_ASHSTORM_IMMUNE)
 	fixed_mut_color = "888"
 	meat = /obj/item/stack/ore/titanium
 	info_text = "As a <span class='danger'>Plastitanium Golem</span>, you are immune to both ash storms and lava, and slightly more resistant to burn damage."
 	burnmod = 0.8
 	prefix = "Plastitanium"
 	special_names = null
-
-/datum/species/golem/plastitanium/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	. = ..()
-	ADD_TRAIT(C, TRAIT_LAVA_IMMUNE, SPECIES_TRAIT)
-	ADD_TRAIT(C, TRAIT_ASHSTORM_IMMUNE, SPECIES_TRAIT)
-
-/datum/species/golem/plastitanium/on_species_loss(mob/living/carbon/C)
-	. = ..()
-	REMOVE_TRAIT(C, TRAIT_LAVA_IMMUNE, SPECIES_TRAIT)
-	REMOVE_TRAIT(C, TRAIT_ASHSTORM_IMMUNE, SPECIES_TRAIT)
 
 //Fast and regenerates... but can only speak like an abductor
 /datum/species/golem/alloy
@@ -268,7 +237,7 @@
 	fixed_mut_color = "9E704B"
 	meat = /obj/item/stack/sheet/mineral/wood
 	//Can burn and take damage from heat
-	inherent_traits = list(TRAIT_NOBREATH, TRAIT_RESISTCOLD,TRAIT_RESISTHIGHPRESSURE,TRAIT_RESISTLOWPRESSURE,TRAIT_CHUNKYFINGERS,TRAIT_RADIMMUNE,TRAIT_PIERCEIMMUNE,TRAIT_NODISMEMBER)
+	inherent_traits = list(GOLEM_FLAMMABLE_TRAITS)
 	armor = 30
 	burnmod = 1.25
 	heatmod = 1.5
@@ -277,29 +246,10 @@
 	special_names = list("Bark", "Willow", "Catalpa", "Woody", "Oak", "Sap", "Twig", "Branch", "Maple", "Birch", "Elm", "Basswood", "Cottonwood", "Larch", "Aspen", "Ash", "Beech", "Buckeye", "Cedar", "Chestnut", "Cypress", "Fir", "Hawthorn", "Hazel", "Hickory", "Ironwood", "Juniper", "Leaf", "Mangrove", "Palm", "Pawpaw", "Pine", "Poplar", "Redwood", "Redbud", "Sassafras", "Spruce", "Sumac", "Trunk", "Walnut", "Yew")
 	human_surname_chance = 0
 	special_name_chance = 100
-
-/datum/species/golem/wood/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	. = ..()
-	C.faction |= "plants"
-	C.faction |= "vines"
-	C.AddElement(/datum/element/photosynthesis)
-
-/datum/species/golem/wood/on_species_loss(mob/living/carbon/C)
-	. = ..()
-	C.faction -= "plants"
-	C.faction -= "vines"
-	C.RemoveElement(/datum/element/photosynthesis)
-
-/datum/species/golem/wood/spec_life(mob/living/carbon/human/H)
-	if(H.nutrition < NUTRITION_LEVEL_STARVING + 50)
-		H.take_overall_damage(2,0)
-
-/datum/species/golem/wood/handle_chemicals(datum/reagent/chem, mob/living/carbon/human/H)
-	if(chem.type == /datum/reagent/toxin/plantbgone)
-		H.adjustToxLoss(3)
-		H.reagents.remove_reagent(chem.type, REAGENTS_METABOLISM)
-		return TRUE
-	return ..()
+	inherent_factions = list("plants", "vines")
+	inherent_elements = list(list(/datum/element/stackable/photosynthesis))
+	species_signals = list(COMSIG_CARBON_POST_BIOLOGY = PROC_REF(on_plant_life))
+	reagent_reactions = list(/datum/reagent/toxin/plantbgone = PROC_REF(metabolize_pesticide))
 
 //Radioactive
 /datum/species/golem/uranium
@@ -337,13 +287,23 @@
 	prefix = "Sand"
 	special_names = list("Castle", "Bag", "Dune", "Worm", "Storm")
 
+/datum/species/golem/proc/break_apart(mob/living/carbon/human/body, fragment_type)
+	if(!is_active_on(body) || body.stat != DEAD)
+		return
+	body.unequip_everything()
+	if(!is_active_on(body) || body.stat != DEAD)
+		return
+	var/turf/place = get_turf(body)
+	// Сохраняем повторный бросок на каждом шаге для песка и стекла.
+	for(var/i = 1, i <= rand(3, 5), i++)
+		new fragment_type(place)
+	if(is_active_on(body) && body.stat == DEAD)
+		qdel(body)
+
 /datum/species/golem/sand/spec_death(gibbed, mob/living/carbon/human/H)
-	H.visible_message("<span class='danger'>[H] turns into a pile of sand!</span>")
-	for(var/obj/item/W in H)
-		H.dropItemToGround(W)
-	for(var/i=1, i <= rand(3,5), i++)
-		new /obj/item/stack/ore/glass(get_turf(H))
-	qdel(H)
+	if(H.stat == DEAD)
+		H.visible_message(span_danger("[H] рассыпается в кучу песка!"))
+		break_apart(H, /obj/item/stack/ore/glass)
 
 /datum/species/golem/sand/bullet_act(obj/item/projectile/P, mob/living/carbon/human/H)
 	if(!(P.original == H && P.firer == H))
@@ -369,13 +329,10 @@
 	special_names = list("Lens", "Prism", "Fiber", "Bead")
 
 /datum/species/golem/glass/spec_death(gibbed, mob/living/carbon/human/H)
-	playsound(H, "shatter", 70, 1)
-	H.visible_message("<span class='danger'>[H] shatters!</span>")
-	for(var/obj/item/W in H)
-		H.dropItemToGround(W)
-	for(var/i=1, i <= rand(3,5), i++)
-		new /obj/item/shard(get_turf(H))
-	qdel(H)
+	if(H.stat == DEAD)
+		playsound(H, "shatter", 70, TRUE)
+		H.visible_message(span_danger("[H] разлетается на осколки!"))
+		break_apart(H, /obj/item/shard)
 
 /datum/species/golem/glass/bullet_act(obj/item/projectile/P, mob/living/carbon/human/H)
 	if(!(P.original == H && P.firer == H)) //self-shots don't reflect
@@ -403,8 +360,7 @@
 	prefix = "Bluespace"
 	special_names = list("Crystal", "Polycrystal")
 
-	var/datum/action/innate/unstable_teleport/unstable_teleport
-	var/teleport_cooldown = 100
+	var/teleport_cooldown = 10 SECONDS
 	var/last_teleport = 0
 
 /datum/species/golem/bluespace/proc/reactive_teleport(mob/living/carbon/human/H)
@@ -440,50 +396,60 @@
 	if(world.time > last_teleport + teleport_cooldown)
 		reactive_teleport(H)
 
-/datum/species/golem/bluespace/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	..()
-	if(ishuman(C))
-		unstable_teleport = new
-		unstable_teleport.Grant(C)
+/datum/species/golem/bluespace/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load)
+	. = ..()
+	if(ishuman(C) && grant_species_action(C, /datum/action/innate/unstable_teleport, src))
 		last_teleport = world.time
-
-/datum/species/golem/bluespace/on_species_loss(mob/living/carbon/C)
-	if(unstable_teleport)
-		unstable_teleport.Remove(C)
-	..()
 
 /datum/action/innate/unstable_teleport
 	name = "Unstable Teleport"
 	check_flags = AB_CHECK_CONSCIOUS
 	button_icon_state = "jaunt"
 	icon_icon = 'icons/mob/actions/actions_spells.dmi'
-	var/cooldown = 150
+	var/cooldown = 15 SECONDS
 	var/last_teleport = 0
+	var/charge_timer
 
 /datum/action/innate/unstable_teleport/IsAvailable(silent = FALSE)
-	if(..())
-		if(world.time > last_teleport + cooldown)
-			return TRUE
-		return FALSE
+	return !charge_timer && world.time > last_teleport + cooldown && ..()
+
+/datum/action/innate/unstable_teleport/Remove(mob/remove_from)
+	if(charge_timer)
+		deltimer(charge_timer)
+		charge_timer = null
+	return ..()
 
 /datum/action/innate/unstable_teleport/Activate()
-	var/mob/living/carbon/human/H = owner
-	H.visible_message("<span class='warning'>[H] starts vibrating!</span>", "<span class='danger'>You start charging your bluespace core...</span>")
-	playsound(get_turf(H), 'sound/weapons/flash.ogg', 25, 1)
-	addtimer(CALLBACK(src, PROC_REF(teleport), H), 15)
+	var/mob/living/carbon/human/body = owner
+	if(!istype(body) || QDELETED(body) || charge_timer || body.stat != CONSCIOUS)
+		return
+	var/datum/species/form = target
+	if(istype(form) && !form.is_active_on(body))
+		return
+	charge_timer = addtimer(CALLBACK(src, PROC_REF(teleport), body, body.mind, target), 1.5 SECONDS, TIMER_STOPPABLE)
+	body.visible_message(span_warning("[body] начинает вибрировать!"), span_danger("Вы начинаете заряжать блюспейс-ядро..."))
+	playsound(get_turf(body), 'sound/weapons/flash.ogg', 25, TRUE)
+	UpdateButtons()
 
-/datum/action/innate/unstable_teleport/proc/teleport(mob/living/carbon/human/H)
-	H.visible_message("<span class='warning'>[H] disappears in a shower of sparks!</span>", "<span class='danger'>You teleport!</span>")
-	var/datum/effect_system/spark_spread/spark_system = new /datum/effect_system/spark_spread
-	spark_system.set_up(10, 0, src)
-	spark_system.attach(H)
-	spark_system.start()
-	do_teleport(H, get_turf(H), 12, asoundin = 'sound/weapons/emitter2.ogg', channel = TELEPORT_CHANNEL_BLUESPACE)
+/datum/action/innate/unstable_teleport/proc/teleport(mob/living/carbon/human/body, datum/mind/person, datum/original_target)
+	charge_timer = null
+	if(QDELETED(src) || QDELETED(body) || owner != body)
+		return
+	var/datum/species/form = original_target
+	if(body.stat != CONSCIOUS || body.mind != person || target != original_target || (istype(form) && !form.is_active_on(body)))
+		UpdateButtons()
+		return
 	last_teleport = world.time
-	UpdateButtons() //action icon looks unavailable
-	//action icon looks available again
-	addtimer(CALLBACK(src, PROC_REF(UpdateButtons)), cooldown + 5)
-
+	body.visible_message(span_warning("[body] исчезает в снопе искр!"), span_danger("Вы телепортируетесь!"))
+	var/datum/effect_system/spark_spread/spark_system = new
+	spark_system.set_up(10, 0, src)
+	spark_system.attach(body)
+	spark_system.start()
+	do_teleport(body, get_turf(body), 12, asoundin = 'sound/weapons/emitter2.ogg', channel = TELEPORT_CHANNEL_BLUESPACE)
+	if(QDELETED(src) || owner != body)
+		return
+	UpdateButtons()
+	addtimer(CALLBACK(src, PROC_REF(UpdateButtons)), cooldown + 0.5 SECONDS)
 
 //honk
 /datum/species/golem/bananium
@@ -491,6 +457,7 @@
 	id = "bananium golem"
 	fixed_mut_color = "ff0"
 	say_mod = "honks"
+	species_signals = list(COMSIG_MOB_SAY = PROC_REF(on_styled_speech))
 	punchdamagelow = 0
 	punchdamagehigh = 1
 	punchstunthreshold = 2 //Harmless and can't stun
@@ -509,13 +476,10 @@
 
 /datum/species/golem/bananium/on_species_gain(mob/living/carbon/C, datum/species/old_species)
 	..()
+	if(!is_active_on(C))
+		return
 	last_banana = world.time
 	last_honk = world.time
-	RegisterSignal(C, COMSIG_MOB_SAY, PROC_REF(handle_speech))
-
-/datum/species/golem/bananium/on_species_loss(mob/living/carbon/C)
-	. = ..()
-	UnregisterSignal(C, COMSIG_MOB_SAY)
 
 /datum/species/golem/bananium/random_name(gender,unique,lastname)
 	var/clown_name = pick(GLOB.clown_names)
@@ -564,7 +528,7 @@
 /datum/species/golem/bananium/spec_death(gibbed, mob/living/carbon/human/H)
 	playsound(get_turf(H), 'sound/misc/sadtrombone.ogg', 70, 0)
 
-/datum/species/golem/bananium/proc/handle_speech(datum/source, list/speech_args)
+/datum/species/golem/bananium/style_speech(list/speech_args, imitated = FALSE)
 	speech_args[SPEECH_SPANS] |= SPAN_CLOWN
 
 /datum/species/golem/runic
@@ -575,11 +539,18 @@
 	info_text = "As a <span class='danger'>Runic Golem</span>, you possess eldritch powers granted by the Elder Goddess Nar'Sie."
 	species_traits = list(NOBLOOD,NO_UNDERWEAR,NOEYES,NOGENITALS,NOAROUSAL) //no mutcolors
 	prefix = "Runic"
+	reagent_reactions = list(
+		/datum/reagent/water/holywater = PROC_REF(metabolize_sacred_water),
+		/datum/reagent/fuel/unholywater = PROC_REF(metabolize_sacred_water),
+	)
 	special_names = null
 
-	var/obj/effect/proc_holder/spell/targeted/ethereal_jaunt/shift/golem/phase_shift
-	var/obj/effect/proc_holder/spell/targeted/abyssal_gaze/abyssal_gaze
-	var/obj/effect/proc_holder/spell/targeted/dominate/dominate
+	inherent_factions = list("cult")
+	inherent_spells = list(
+		/obj/effect/proc_holder/spell/targeted/ethereal_jaunt/shift/golem = 0,
+		/obj/effect/proc_holder/spell/targeted/abyssal_gaze = 0,
+		/obj/effect/proc_holder/spell/targeted/dominate = 0,
+	)
 
 /datum/species/golem/runic/random_name(gender,unique,lastname)
 	var/edgy_first_name = pick("Razor","Blood","Dark","Evil","Cold","Pale","Black","Silent","Chaos","Deadly","Coldsteel")
@@ -587,49 +558,30 @@
 	var/golem_name = "[edgy_first_name] [edgy_last_name]"
 	return golem_name
 
-/datum/species/golem/runic/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	. = ..()
-	C.faction |= "cult"
-	phase_shift = new
-	phase_shift.charge_counter = 0
-	C.AddSpell(phase_shift)
-	abyssal_gaze = new
-	abyssal_gaze.charge_counter = 0
-	C.AddSpell(abyssal_gaze)
-	dominate = new
-	dominate.charge_counter = 0
-	C.AddSpell(dominate)
-
-/datum/species/golem/runic/on_species_loss(mob/living/carbon/C)
-	. = ..()
-	C.faction -= "cult"
-	if(phase_shift)
-		C.RemoveSpell(phase_shift)
-	if(abyssal_gaze)
-		C.RemoveSpell(abyssal_gaze)
-	if(dominate)
-		C.RemoveSpell(dominate)
-
-/datum/species/golem/runic/handle_chemicals(datum/reagent/chem, mob/living/carbon/human/H)
+/datum/species/golem/runic/proc/metabolize_sacred_water(mob/living/carbon/human/body, delta_time, times_fired, function_signal, datum/reagent/chem)
 	if(chem.type == /datum/reagent/water/holywater)
-		H.adjustFireLoss(4)
-		H.reagents.remove_reagent(chem.type, REAGENTS_METABOLISM)
-	else if(chem.type == /datum/reagent/fuel/unholywater)
-		H.adjustBruteLoss(-4)
-		H.adjustFireLoss(-4)
-		H.reagents.remove_reagent(chem.type, REAGENTS_METABOLISM)
-	return ..()
+		body.adjustFireLoss(4)
+	else
+		body.adjustBruteLoss(-4)
+		if(!QDELETED(body))
+			body.adjustFireLoss(-4)
+	consume_reagent_dose(body, chem)
+	// Оставшийся объём по-прежнему действует и как обычная вода соответствующего вида.
+	return FALSE
 
 /datum/species/golem/clockwork
 	name = "Clockwork Golem"
 	id = "clockwork golem"
 	say_mod = "clicks"
+	species_signals = list(
+		COMSIG_MOB_SAY = PROC_REF(on_styled_speech),
+		COMSIG_CARBON_POST_DEATH = PROC_REF(on_scrap),
+	)
 	limbs_id = "clockgolem"
 	info_text = "<span class='bold alloy'>As a </span><span class='bold brass'>Clockwork Golem</span><span class='bold alloy'>, you are faster than other types of golems, and are capable of using guns. On death, you will break down into scrap.</span>"
 	species_traits = list(NOBLOOD,NO_UNDERWEAR,NOEYES,NOGENITALS,NOAROUSAL,ROBOTIC_LIMBS)
 	inherent_biotypes = MOB_ROBOTIC|MOB_HUMANOID
-	inherent_traits = list(TRAIT_RESISTHEAT,TRAIT_NOBREATH,TRAIT_RESISTCOLD,TRAIT_RESISTHIGHPRESSURE,TRAIT_RESISTLOWPRESSURE,TRAIT_NOFIRE,TRAIT_RADIMMUNE,TRAIT_PIERCEIMMUNE,TRAIT_NODISMEMBER)
-	inherent_biotypes = MOB_ROBOTIC|MOB_HUMANOID
+	inherent_traits = list(GOLEM_CLOCKWORK_TRAITS)
 	armor = 20 //Reinforced, but much less so to allow for fast movement
 	attack_verb = "smash"
 	attack_sound = 'sound/magic/clockwork/anima_fragment_attack.ogg'
@@ -638,44 +590,39 @@
 	damage_overlay_type = "synth"
 	prefix = "Clockwork"
 	special_names = list("Remnant", "Relic", "Scrap", "Vestige") //RIP Ratvar
-	var/has_corpse
+	inherent_factions = list("ratvar")
 
-/datum/species/golem/clockwork/on_species_gain(mob/living/carbon/human/H)
-	. = ..()
-	H.faction |= "ratvar"
-	RegisterSignal(H, COMSIG_MOB_SAY, PROC_REF(handle_speech))
+/datum/species/golem/clockwork/style_speech(list/speech_args, imitated = FALSE)
+	speech_args[SPEECH_SPANS] |= SPAN_ROBOT
 
-/datum/species/golem/clockwork/on_species_loss(mob/living/carbon/human/H)
-	if(!is_servant_of_ratvar(H))
-		H.faction -= "ratvar"
-	UnregisterSignal(H, COMSIG_MOB_SAY)
-	. = ..()
+/datum/species/golem/clockwork/no_scrap/style_speech(list/speech_args, imitated = FALSE)
+	if(!imitated)
+		return ..()
 
-/datum/species/golem/clockwork/proc/handle_speech(datum/source, list/speech_args)
-	speech_args[SPEECH_SPANS] |= SPAN_ROBOT //beep
-
-/datum/species/golem/clockwork/spec_death(gibbed, mob/living/carbon/human/H)
-	gibbed = !has_corpse ? FALSE : gibbed
-	. = ..()
-	if(!has_corpse)
-		var/turf/T = get_turf(H)
-		H.visible_message("<span class='warning'>[H]'s exoskeleton shatters, collapsing into a heap of scrap!</span>")
-		playsound(H, 'sound/magic/clockwork/anima_fragment_death.ogg', 62, TRUE)
-		for(var/i in 1 to rand(3, 5))
-			new/obj/item/clockwork/alloy_shards/small(T)
-		new/obj/item/clockwork/alloy_shards/clockgolem_remains(T)
-		qdel(H)
+/datum/species/golem/clockwork/proc/on_scrap(mob/living/carbon/human/body, gibbed)
+	SIGNAL_HANDLER
+	if(!is_active_on(body) || body.stat != DEAD)
+		return
+	spec_death(FALSE, body)
+	if(!is_active_on(body) || body.stat != DEAD)
+		return
+	var/turf/place = get_turf(body)
+	body.visible_message(span_warning("Экзоскелет [body] рассыпается в кучу лома!"))
+	playsound(body, 'sound/magic/clockwork/anima_fragment_death.ogg', 62, TRUE)
+	for(var/i in 1 to rand(3, 5))
+		new /obj/item/clockwork/alloy_shards/small(place)
+	new /obj/item/clockwork/alloy_shards/clockgolem_remains(place)
+	if(is_active_on(body) && body.stat == DEAD)
+		qdel(body)
 
 /datum/species/golem/clockwork/no_scrap //These golems are created through the herald's beacon and leave normal corpses on death.
 	id = "clockwork golem servant"
 	species_traits = list(NOBLOOD,NO_UNDERWEAR,NOEYES,NOSTOMACH,NOLIVER,NOGENITALS,NOAROUSAL,NOTRANSSTING,ROBOTIC_LIMBS,HAS_BONE)
-	inherent_biotypes = MOB_ROBOTIC|MOB_HUMANOID
-	inherent_traits = list(TRAIT_RESISTHEAT,TRAIT_NOBREATH,TRAIT_RESISTCOLD,TRAIT_NOHUNGER,TRAIT_NOTHIRST,TRAIT_RESISTHIGHPRESSURE,TRAIT_RESISTLOWPRESSURE,TRAIT_NOFIRE,TRAIT_RADIMMUNE,TRAIT_PIERCEIMMUNE,TRAIT_NODISMEMBER)
-	inherent_biotypes = MOB_ROBOTIC|MOB_HUMANOID
+	inherent_traits = list(GOLEM_CLOCKWORK_TRAITS, TRAIT_NOHUNGER, TRAIT_NOTHIRST)
 	armor = 15 //Balance reasons make this armor weak
 	no_equip = list()
 	nojumpsuit = FALSE
-	has_corpse = TRUE
+	species_signals = list(COMSIG_MOB_SAY = PROC_REF(on_styled_speech))
 	blacklisted = TRUE
 	dangerous_existence = TRUE
 	random_eligible = FALSE
@@ -691,7 +638,7 @@
 	info_text = "As a <span class='danger'>Cloth Golem</span>, you are able to reform yourself after death, provided your remains aren't burned or destroyed. You are, of course, very flammable. \
 	Being made of cloth, your body is magic resistant and faster than that of other golems, but weaker and less resilient."
 	species_traits = list(NOBLOOD,NO_UNDERWEAR,NOGENITALS,NOAROUSAL) //no mutcolors, and can burn
-	inherent_traits = list(TRAIT_RESISTCOLD,TRAIT_NOBREATH,TRAIT_RESISTHIGHPRESSURE,TRAIT_RESISTLOWPRESSURE,TRAIT_RADIMMUNE,TRAIT_PIERCEIMMUNE,TRAIT_NODISMEMBER,TRAIT_CHUNKYFINGERS)
+	inherent_traits = list(GOLEM_FLAMMABLE_TRAITS, TRAIT_HOLY)
 	inherent_biotypes = MOB_UNDEAD|MOB_HUMANOID
 	armor = 15 //feels no pain, but not too resistant
 	burnmod = 2 // don't get burned
@@ -701,14 +648,6 @@
 	punchdamagehigh = 8 // not as heavy as stone
 	prefix = "Cloth"
 	special_names = null
-
-/datum/species/golem/cloth/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	..()
-	ADD_TRAIT(C, TRAIT_HOLY, SPECIES_TRAIT)
-
-/datum/species/golem/cloth/on_species_loss(mob/living/carbon/C)
-	REMOVE_TRAIT(C, TRAIT_HOLY, SPECIES_TRAIT)
-	..()
 
 /datum/species/golem/cloth/check_roundstart_eligible()
 	if(SSholidays.holidays && SSholidays.holidays[HALLOWEEN])
@@ -727,75 +666,137 @@
 	..()
 
 /datum/species/golem/cloth/spec_death(gibbed, mob/living/carbon/human/H)
-	if(gibbed)
+	if(gibbed || H.stat != DEAD || istype(H.loc, /obj/structure/cloth_pile))
 		return
 	if(H.on_fire)
-		H.visible_message("<span class='danger'>[H] burns into ash!</span>")
+		H.visible_message(span_danger("[H] сгорает дотла!"))
 		H.dust(just_ash = TRUE)
 		return
-
-	H.visible_message("<span class='danger'>[H] falls apart into a pile of bandages!</span>")
-	new /obj/structure/cloth_pile(get_turf(H), H)
-	..()
+	var/turf/place = get_turf(H)
+	if(!place)
+		return
+	H.visible_message(span_danger("[H] распадается на груду бинтов!"))
+	new /obj/structure/cloth_pile(place, H, src)
+	if(is_active_on(H))
+		return ..()
 
 /obj/structure/cloth_pile
-	armor_type = /datum/armor/cloth_pile
 	name = "pile of bandages"
-	desc = "It emits a strange aura, as if there was still life within it..."
-	max_integrity = 50
+	desc = "От бинтов исходит странная аура. Кажется, в них ещё теплится жизнь."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "pile_bandages"
+	armor_type = /datum/armor/cloth_pile
+	max_integrity = 50
 	resistance_flags = FLAMMABLE
-
-	var/revive_time = 900
+	var/revive_time = 90 SECONDS
 	var/mob/living/carbon/human/cloth_golem
+	var/datum/species/golem/cloth/material
+	var/reforming = FALSE
 
-/obj/structure/cloth_pile/Initialize(mapload, mob/living/carbon/human/H)
+/obj/structure/cloth_pile/Initialize(mapload, mob/living/carbon/human/body, datum/species/golem/cloth/original)
 	. = ..()
-	if(!QDELETED(H) && is_species(H, /datum/species/golem/cloth))
-		H.unequip_everything()
-		H.forceMove(src)
-		cloth_golem = H
-		to_chat(cloth_golem, "<span class='notice'>You start gathering your life energy, preparing to rise again...</span>")
-		addtimer(CALLBACK(src, PROC_REF(revive)), revive_time)
-	else
+	if(!istype(original) || !original.is_active_on(body) || body.stat != DEAD || get_turf(body) != get_turf(src))
 		return INITIALIZE_HINT_QDEL
+	var/atom/origin = body.loc
+	body.unequip_everything()
+	if(QDELETED(src) || !original.is_active_on(body) || body.loc != origin || body.stat != DEAD || get_turf(body) != get_turf(src))
+		return INITIALIZE_HINT_QDEL
+	body.forceMove(src)
+	if(QDELETED(src) || !original.is_active_on(body) || body.loc != src || body.stat != DEAD)
+		return INITIALIZE_HINT_QDEL
+	cloth_golem = body
+	material = original
+	RegisterSignals(body, list(COMSIG_PARENT_QDELETING, COMSIG_SPECIES_LOSS), PROC_REF(on_body_lost))
+	// COMSIG_LIVING_REVIVE приходит до проверки возможности оживления.
+	RegisterSignal(body, COMSIG_MOB_STATCHANGE, PROC_REF(on_status_changed))
+	to_chat(body, span_notice("Вы собираете остатки жизненной силы, чтобы вновь восстать..."))
+	addtimer(CALLBACK(src, PROC_REF(revive)), revive_time)
+
+/obj/structure/cloth_pile/proc/holds_body()
+	return !QDELETED(cloth_golem) && cloth_golem.loc == src && material?.is_active_on(cloth_golem)
+
+/obj/structure/cloth_pile/proc/on_body_lost(mob/living/carbon/human/body)
+	SIGNAL_HANDLER
+	if(body == cloth_golem)
+		cloth_golem = null
+		qdel(src)
+
+/obj/structure/cloth_pile/proc/on_status_changed(mob/living/carbon/human/body, new_stat)
+	SIGNAL_HANDLER
+	if(body == cloth_golem && (reforming ? new_stat == DEAD : new_stat != DEAD))
+		on_body_lost(body)
+
+/obj/structure/cloth_pile/Exited(atom/movable/gone, atom/newloc)
+	. = ..()
+	if(gone == cloth_golem && !QDELETED(src))
+		cloth_golem = null
+		qdel(src)
 
 /obj/structure/cloth_pile/Destroy()
-	if(cloth_golem)
-		QDEL_NULL(cloth_golem)
+	// Разрушение бинтов губит только исходный труп. Остальное содержимое переживает контейнер.
+	var/mob/living/carbon/human/corpse = (holds_body() && !reforming && cloth_golem.stat == DEAD) ? cloth_golem : null
+	cloth_golem = null
+	material = null
+	if(corpse)
+		qdel(corpse)
+	var/atom/destination = drop_location()
+	for(var/atom/movable/entry as anything in contents.Copy())
+		if(QDELETED(entry) || entry.loc != src)
+			continue
+		if(destination)
+			entry.forceMove(destination)
+		if(!QDELETED(entry) && entry.loc == src)
+			entry.moveToNullspace()
 	return ..()
 
 /obj/structure/cloth_pile/burn()
-	visible_message("<span class='danger'>[src] burns into ash!</span>")
+	visible_message(span_danger("[src] сгорает дотла!"))
 	new /obj/effect/decal/cleanable/ash(get_turf(src))
-	..()
+	return ..()
 
 /obj/structure/cloth_pile/proc/revive()
-	if(QDELETED(src) || QDELETED(cloth_golem)) //QDELETED also checks for null, so if no cloth golem is set this won't runtime
+	if(QDELETED(src) || reforming)
+		return
+	if(!holds_body() || cloth_golem.stat != DEAD)
+		qdel(src)
 		return
 	if(cloth_golem.suiciding || HAS_TRAIT(cloth_golem, TRAIT_NOCLONE))
-		QDEL_NULL(cloth_golem)
+		// Сохраняем безжизненную кучу бинтов.
+		var/mob/living/carbon/human/corpse = cloth_golem
+		cloth_golem = null
+		material = null
+		qdel(corpse)
 		return
-
-	invisibility = INVISIBILITY_MAXIMUM //disappear before the animation
+	reforming = TRUE
+	invisibility = INVISIBILITY_MAXIMUM
 	new /obj/effect/temp_visual/mummy_animation(get_turf(src))
-	if(cloth_golem.revive(full_heal = TRUE, admin_revive = TRUE))
-		cloth_golem.grab_ghost() //won't pull if it's a suicide
-	sleep(20)
-	cloth_golem.forceMove(get_turf(src))
-	cloth_golem.visible_message("<span class='danger'>[src] rises and reforms into [cloth_golem]!</span>","<span class='userdanger'>You reform into yourself!</span>")
-	cloth_golem = null
+	if(!holds_body() || !cloth_golem.revive(full_heal = TRUE, admin_revive = TRUE) || !holds_body() || cloth_golem.stat == DEAD)
+		qdel(src)
+		return
+	cloth_golem.grab_ghost()
+	if(!QDELETED(src))
+		addtimer(CALLBACK(src, PROC_REF(finish_reforming)), 2 SECONDS)
+
+/obj/structure/cloth_pile/proc/finish_reforming()
+	if(QDELETED(src) || !reforming)
+		return
+	var/turf/destination = get_turf(src)
+	if(holds_body() && cloth_golem.stat != DEAD && destination)
+		var/mob/living/carbon/human/body = cloth_golem
+		cloth_golem = null
+		body.forceMove(destination)
+		if(material?.is_active_on(body) && body.stat != DEAD && body.loc == destination)
+			body.visible_message(span_danger("Бинты сплетаются, и из них восстаёт [body]!"), span_userdanger("Ваше тело восстановилось!"))
 	qdel(src)
 
 /obj/structure/cloth_pile/attackby(obj/item/P, mob/living/carbon/human/user, params)
 	. = ..()
 
-	if(resistance_flags & ON_FIRE)
+	if(QDELETED(src) || QDELETED(P) || (resistance_flags & ON_FIRE))
 		return
 
 	if(P.get_temperature())
-		visible_message("<span class='danger'>[src] bursts into flames!</span>")
+		visible_message(span_danger("[src] вспыхивает!"))
 		fire_act()
 
 /datum/species/golem/plastic
@@ -806,13 +807,10 @@
 	fixed_mut_color = "fff"
 	info_text = "As a <span class='danger'>Plastic Golem</span>, you are capable of ventcrawling and passing through plastic flaps as long as you are naked."
 
-/datum/species/golem/plastic/on_species_gain(mob/living/carbon/C, datum/species/old_species)
+/datum/species/golem/plastic/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load)
 	. = ..()
-	C.AddElement(/datum/element/ventcrawling, given_tier = VENTCRAWLER_NUDE)
-
-/datum/species/golem/plastic/on_species_loss(mob/living/carbon/C)
-	. = ..()
-	C.RemoveElement(/datum/element/ventcrawling, given_tier = VENTCRAWLER_NUDE)
+	if(is_active_on(C))
+		C.AddComponent(/datum/component/sourced_effect/ventcrawling, src, VENTCRAWLER_NUDE)
 
 /datum/species/golem/bronze
 	name = "Bronze Golem"
@@ -891,7 +889,7 @@
 	special_names = list("Box")
 	info_text = "As a <span class='danger'>Cardboard Golem</span>, you aren't very strong, but you are a bit quicker and can easily create more brethren by using cardboard on yourself."
 	species_traits = list(NOBLOOD,NO_UNDERWEAR,NOGENITALS,NOAROUSAL,MUTCOLORS)
-	inherent_traits = list(TRAIT_NOBREATH, TRAIT_RESISTCOLD,TRAIT_RESISTHIGHPRESSURE,TRAIT_RESISTLOWPRESSURE,TRAIT_CHUNKYFINGERS,TRAIT_RADIMMUNE,TRAIT_PIERCEIMMUNE,TRAIT_NODISMEMBER)
+	inherent_traits = list(GOLEM_FLAMMABLE_TRAITS)
 	fixed_mut_color = "ffffff"
 	limbs_id = "c_golem" //special sprites
 	attack_verb = "bash"
@@ -903,38 +901,43 @@
 	punchstunthreshold = 7
 	punchdamagehigh = 8
 	var/last_creation = 0
-	var/brother_creation_cooldown = 300
+	var/brother_creation_cooldown = 30 SECONDS
+
+#define GOLEM_SHELL_SHEETS 10
 
 /datum/species/golem/cardboard/spec_attacked_by(obj/item/I, mob/living/user, obj/item/bodypart/affecting, intent, mob/living/carbon/human/H)
 	. = ..()
-	if(user != H)
+	var/obj/item/stack/sheet/cardboard/sheets = I
+	if(user != H || !istype(sheets) || !is_active_on(H) || QDELETED(sheets) || sheets.loc != H || H.get_active_held_item() != sheets || last_creation + brother_creation_cooldown > world.time)
 		return
-	if(istype(I, /obj/item/stack/sheet/cardboard))
-		var/obj/item/stack/sheet/cardboard/C = I
-		if(last_creation + brother_creation_cooldown > world.time) //no cheesing dork
-			return
-		if(C.amount < 10)
-			to_chat(H, "<span class='warning'>You do not have enough cardboard!</span>")
-			return FALSE
-		to_chat(H, "<span class='notice'>You attempt to create a new cardboard brother.</span>")
-		if(do_after(user, 30, target = user))
-			if(last_creation + brother_creation_cooldown > world.time) //no cheesing dork
-				return
-			if(!C.use(10))
-				to_chat(H, "<span class='warning'>You do not have enough cardboard!</span>")
-				return FALSE
-			to_chat(H, "<span class='notice'>You create a new cardboard golem shell.</span>")
-			create_brother(H.loc)
-
-/datum/species/golem/cardboard/proc/create_brother(var/location)
-	new /obj/effect/mob_spawn/human/golem/servant(location, /datum/species/golem/cardboard, owner)
+	if(sheets.amount < GOLEM_SHELL_SHEETS)
+		to_chat(H, span_warning("Вам не хватает картона!"))
+		return FALSE
+	var/datum/mind/person = H.mind
+	var/creator = owner
+	to_chat(H, span_notice("Вы начинаете собирать оболочку картонного голема."))
+	if(!do_after(user, 3 SECONDS, target = H))
+		return
+	if(!is_active_on(H) || H.mind != person || H.incapacitated() || creator != owner || last_creation + brother_creation_cooldown > world.time)
+		return
+	if(QDELETED(sheets) || sheets.loc != H || H.get_active_held_item() != sheets || !H.loc)
+		return
+	var/atom/location = H.loc
+	if(sheets.amount < GOLEM_SHELL_SHEETS || !sheets.use(GOLEM_SHELL_SHEETS))
+		to_chat(H, span_warning("Вам не хватает картона!"))
+		return FALSE
 	last_creation = world.time
+	new /obj/effect/mob_spawn/human/golem/servant(location, /datum/species/golem/cardboard, creator)
+	if(!QDELETED(H))
+		to_chat(H, span_notice("Вы собрали оболочку картонного голема."))
+
+#undef GOLEM_SHELL_SHEETS
 
 /datum/species/golem/leather
 	name = "Leather Golem"
 	id = "leather golem"
 	special_names = list("Face", "Man", "Belt") //Ah dude 4 strength 4 stam leather belt AHHH
-	inherent_traits = list(TRAIT_NOBREATH, TRAIT_RESISTCOLD,TRAIT_RESISTHIGHPRESSURE,TRAIT_RESISTLOWPRESSURE,TRAIT_CHUNKYFINGERS,TRAIT_RADIMMUNE,TRAIT_PIERCEIMMUNE,TRAIT_NODISMEMBER, TRAIT_STRONG_GRABBER)
+	inherent_traits = list(GOLEM_FLAMMABLE_TRAITS, TRAIT_STRONG_GRABBER)
 	prefix = "Leather"
 	fixed_mut_color = "624a2e"
 	info_text = "As a <span class='danger'>Leather Golem</span>, you are flammable, but you can grab things with incredible ease, allowing all your grabs to start at a strong level."
@@ -950,7 +953,7 @@
 	special_names = list("Boll","Weave")
 	species_traits = list(NOBLOOD,NO_UNDERWEAR,NOEYES)
 	fixed_mut_color = null
-	inherent_traits = list(TRAIT_NOBREATH, TRAIT_RESISTCOLD,TRAIT_RESISTHIGHPRESSURE,TRAIT_RESISTLOWPRESSURE,TRAIT_CHUNKYFINGERS,TRAIT_RADIMMUNE,TRAIT_PIERCEIMMUNE,TRAIT_NODISMEMBER)
+	inherent_traits = list(GOLEM_FLAMMABLE_TRAITS)
 	info_text = "As a <span class='danger'>Durathread Golem</span>, your strikes will cause those your targets to start choking, but your woven body won't withstand fire as well."
 
 /datum/species/golem/durathread/spec_unarmedattacked(mob/living/carbon/human/user, mob/living/carbon/human/target)
@@ -972,20 +975,13 @@
 	fixed_mut_color = "ffffff"
 	attack_verb = "rattl"
 	species_traits = list(NOBLOOD,NO_UNDERWEAR,NOGENITALS,NOAROUSAL,MUTCOLORS)
-	inherent_traits = list(TRAIT_RESISTHEAT,TRAIT_NOBREATH,TRAIT_RESISTCOLD,TRAIT_RESISTHIGHPRESSURE,TRAIT_RESISTLOWPRESSURE,TRAIT_NOFIRE,TRAIT_CHUNKYFINGERS,TRAIT_RADIMMUNE,TRAIT_PIERCEIMMUNE,TRAIT_NODISMEMBER,TRAIT_FAKEDEATH,TRAIT_CALCIUM_HEALER)
+	inherent_traits = list(GOLEM_STANDARD_TRAITS, TRAIT_FAKEDEATH, TRAIT_CALCIUM_HEALER)
 	info_text = "As a <span class='danger'>Bone Golem</span>, You have a powerful spell that lets you chill your enemies with fear, and milk heals you! Just make sure to watch our for bone-hurting juice."
-	var/datum/action/innate/bonechill/bonechill
 
-/datum/species/golem/bone/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	..()
+/datum/species/golem/bone/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load)
+	. = ..()
 	if(ishuman(C))
-		bonechill = new
-		bonechill.Grant(C)
-
-/datum/species/golem/bone/on_species_loss(mob/living/carbon/C)
-	if(bonechill)
-		bonechill.Remove(C)
-	..()
+		grant_species_action(C, /datum/action/innate/bonechill)
 
 /datum/action/innate/bonechill
 	name = "Bone Chill"
@@ -1021,3 +1017,8 @@
 		to_chat(L, "<span class='cultlarge'>A spine-chilling sound chills you to the bone!</span>")
 		L.apply_status_effect(/datum/status_effect/bonechill)
 		SEND_SIGNAL(L, COMSIG_ADD_MOOD_EVENT, "spooked", /datum/mood_event/spooked)
+
+#undef GOLEM_STANDARD_TRAITS
+#undef GOLEM_CLOCKWORK_TRAITS
+#undef GOLEM_FLAMMABLE_TRAITS
+#undef GOLEM_COMMON_TRAITS

@@ -56,7 +56,7 @@
 	return ghost_usable && loc ? "Занять роль" : null
 
 /obj/item/mmi/posibrain/ghost_click_label(mob/dead/observer/ghost)
-	return QDELETED(brainmob) || is_occupied() ? null : "Занять роль"
+	return can_offer_ghost_role() ? "Занять роль" : null
 
 /obj/item/drone_shell/ghost_click_label(mob/dead/observer/ghost)
 	return "Занять роль"

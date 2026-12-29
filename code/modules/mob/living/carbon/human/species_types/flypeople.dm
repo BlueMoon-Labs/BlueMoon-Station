@@ -14,25 +14,24 @@
 	exotic_blood_color = BLOOD_COLOR_BUG
 	species_category = SPECIES_CATEGORY_INSECT
 	wings_icons = SPECIES_WINGS_INSECT
+	reagent_family_reactions = list(
+		/datum/reagent/toxin/pestkiller = PROC_REF(metabolize_pesticide),
+		/datum/reagent/consumable = PROC_REF(reject_food),
+	)
 
-/datum/species/fly/handle_chemicals(datum/reagent/chem, mob/living/carbon/human/H)
-	if(istype(chem, /datum/reagent/toxin/pestkiller))
-		H.adjustToxLoss(3)
-		H.reagents.remove_reagent(chem.type, REAGENTS_METABOLISM)
+/datum/species/fly/proc/reject_food(mob/living/carbon/human/body, delta_time, times_fired, function_signal, datum/reagent/consumable/chem)
+	if(chem.nutriment_factor <= 0)
+		return FALSE
+	var/turf/position = get_turf(body)
+	body.vomit(0, FALSE, FALSE, 2, TRUE)
+	if(QDELETED(body))
 		return TRUE
-	else if(istype(chem, /datum/reagent/consumable))
-		var/datum/reagent/consumable/nutri_check = chem
-		if(nutri_check.nutriment_factor > 0)
-			var/turf/pos = get_turf(H)
-			H.vomit(0, FALSE, FALSE, 2, TRUE)
-			var/obj/effect/decal/cleanable/vomit/V = locate() in pos
-			if(V)
-				H.reagents.trans_id_to(V, chem.type, chem.volume)
-			playsound(pos, 'sound/effects/splat.ogg', 50, 1)
-			H.visible_message("<span class='danger'>[H] vomits on the floor!</span>", \
-						"<span class='userdanger'>You throw up on the floor!</span>")
-			return TRUE
-	return ..()
+	var/obj/effect/decal/cleanable/vomit/puddle = locate() in position
+	if(puddle && !QDELETED(chem) && !QDELETED(body.reagents) && chem.holder == body.reagents)
+		body.reagents.trans_id_to(puddle, chem.type, chem.volume)
+	playsound(position, 'sound/effects/splat.ogg', 50, TRUE)
+	body.visible_message(span_danger("[body] рвёт на пол!"), span_userdanger("Вас рвёт на пол!"))
+	return TRUE
 
 /datum/species/fly/check_weakness(obj/item/weapon, mob/living/attacker)
 	if(istype(weapon, /obj/item/melee/flyswatter))

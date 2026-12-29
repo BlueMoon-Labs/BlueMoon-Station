@@ -23,11 +23,11 @@
 
 /datum/reagent/blob/regenerative_materia/on_mob_life(mob/living/carbon/C)
 	C.adjustToxLoss(1*REM)
-	C.hal_screwyhud = SCREWYHUD_HEALTHY //fully healed, honest
+	C.set_screwyhud(SCREWYHUD_HEALTHY, src)
 	..()
 
 /datum/reagent/blob/regenerative_materia/on_mob_delete(mob/living/M)
 	if(iscarbon(M))
 		var/mob/living/carbon/N = M
-		N.hal_screwyhud = 0
+		N.set_screwyhud(SCREWYHUD_NONE, src)
 	..()

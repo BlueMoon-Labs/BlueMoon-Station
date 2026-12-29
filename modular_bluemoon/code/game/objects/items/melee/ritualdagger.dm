@@ -27,7 +27,7 @@
 		if(user.a_intent == INTENT_HELP)
 			if(isliving(target))
 				next_check = world.time + cooldown
-				paint_color = target.dna.species.exotic_blood_color
+				paint_color = target.get_wound_color()
 				target.blood_volume -= 15
 				target.apply_damage(2, BRUTE, pick(BODY_ZONE_L_ARM, BODY_ZONE_R_ARM))
 				target = target.loc

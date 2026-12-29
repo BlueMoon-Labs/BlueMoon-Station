@@ -18,9 +18,10 @@
 // Для проверки порогов задаём батарею с линейным соответствием единиц заряда
 // и показаний голода. Иначе первая же трата пересчитает голод от полной батареи.
 /datum/unit_test/proc/set_hk_test_charge(mob/living/carbon/human/droid, amount)
-	droid.synth_battery.maxcharge = NUTRITION_LEVEL_FULL * SYNTH_GQ_PER_NUTRITION
-	droid.synth_battery.charge = amount * SYNTH_GQ_PER_NUTRITION
-	droid.sync_synth_nutrition()
+	var/obj/item/stock_parts/cell/cell = droid.get_anatomy_item(ORGAN_SLOT_POWER_CELL)
+	cell.maxcharge = NUTRITION_LEVEL_FULL * SYNTH_GQ_PER_NUTRITION
+	cell.charge = amount * SYNTH_GQ_PER_NUTRITION
+	SEND_SIGNAL(droid, COMSIG_CARBON_POWER_UPDATED)
 
 /datum/unit_test/proc/allocate_hk47_droid()
 	var/mob/living/carbon/human/droid = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)

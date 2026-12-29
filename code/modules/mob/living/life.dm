@@ -117,6 +117,8 @@
 		PhysicalLife(seconds, times_fired)
 	if(!(. & COMPONENT_INTERRUPT_LIFE_BIOLOGICAL))
 		BiologicalLife(seconds, times_fired)
+	if(QDELETED(src))
+		return
 	if(!(. & COMPONET_INTERRUPT_STATUS_EFFECTS))
 		handle_status_effects() //all special effects, stun, knockdown, jitteryness, hallucination, sleeping, etc
 	// CODE BELOW SHOULD ONLY BE THINGS THAT SHOULD HAPPEN NO MATTER WHAT AND CAN NOT BE SUSPENDED!
@@ -161,47 +163,162 @@
 		return TRUE
 	return FALSE
 
+// Храним предложения только до конца синхронного запроса. Вложенная рассылка получает свой список.
+/datum/life_function
+	var/list/offers = list()
+	var/collecting = FALSE
+
+#define LIFE_OFFER_SIZE 5
+#define LIFE_OFFER_ID 1
+#define LIFE_OFFER_SOURCE 2
+#define LIFE_OFFER_PROC 3
+#define LIFE_OFFER_CHECK 4
+
+// При равном приоритете сравниваем постоянные идентификаторы мест. Совпавшие заявки неоднозначны.
+/datum/life_function/proc/offer(datum/provider, perform, id, priority = LIFE_PRIORITY_FALLBACK, check)
+	if(!collecting || QDELETED(provider) || !perform || !istext(id) || !length(id))
+		return
+	var/index = 1
+	while(index <= length(offers))
+		if(priority > offers[index])
+			break
+		if(priority == offers[index])
+			var/order = sorttextEx(id, offers[index + LIFE_OFFER_ID])
+			if(order == 1)
+				break
+			if(!order)
+				if(provider != offers[index + LIFE_OFFER_SOURCE] || perform != offers[index + LIFE_OFFER_PROC] || check != offers[index + LIFE_OFFER_CHECK])
+					offers[index + LIFE_OFFER_SOURCE] = null
+				return
+		index += LIFE_OFFER_SIZE
+	offers.Insert(index, priority, id, provider, perform, check)
+
+/datum/life_function/proc/dispatch(mob/living/body, function_signal, delta_time, times_fired, flags, datum/subject)
+	SHOULD_NOT_SLEEP(TRUE)
+	var/datum/dna/original_dna = body.has_dna()
+	var/datum/species/original_species = original_dna?.species
+	var/was_dead = body.stat == DEAD
+	collecting = TRUE
+	SEND_SIGNAL(body, function_signal, delta_time, times_fired, function_signal, src, subject)
+	collecting = FALSE
+	for(var/index in 1 to length(offers) step LIFE_OFFER_SIZE)
+		if(QDELETED(body) || (subject && QDELETED(subject)) || (body.stat == DEAD) != was_dead || original_dna?.species != original_species || body.has_dna() != original_dna)
+			return (flags & LIFE_FUNCTION_QUERY) ? null : TRUE
+		var/datum/provider = offers[index + LIFE_OFFER_SOURCE]
+		if(QDELETED(provider) || !provider.signal_enabled || !provider.signal_procs?[body]?[function_signal])
+			continue
+		var/check = offers[index + LIFE_OFFER_CHECK]
+		if(check && !call(provider, check)(body, function_signal, subject))
+			continue
+		if(QDELETED(body) || (subject && QDELETED(subject)) || (body.stat == DEAD) != was_dead || original_dna?.species != original_species || body.has_dna() != original_dna)
+			return (flags & LIFE_FUNCTION_QUERY) ? null : TRUE
+		if(QDELETED(provider) || !provider.signal_enabled || !provider.signal_procs?[body]?[function_signal])
+			continue
+		// Побочный эффект выполняется один раз. Исполнитель может явно разрешить продолжение.
+		var/result = call(provider, offers[index + LIFE_OFFER_PROC])(body, delta_time, times_fired, function_signal, subject)
+		if(flags & LIFE_FUNCTION_FILTER)
+			return result || QDELETED(body) || (subject && QDELETED(subject)) || (body.stat == DEAD) != was_dead || original_dna?.species != original_species || body.has_dna() != original_dna
+		if(flags & LIFE_FUNCTION_QUERY)
+			if(!QDELETED(body) && (body.stat == DEAD) == was_dead && body.has_dna() == original_dna && original_dna?.species == original_species && !QDELETED(provider) && provider.signal_enabled && provider.signal_procs?[body]?[function_signal])
+				return result
+			return null
+		return TRUE
+	if(flags & LIFE_FUNCTION_QUERY)
+		return null
+	return QDELETED(body) || (body.stat == DEAD) != was_dead || original_dna?.species != original_species || body.has_dna() != original_dna
+
+#undef LIFE_OFFER_SIZE
+#undef LIFE_OFFER_ID
+#undef LIFE_OFFER_SOURCE
+#undef LIFE_OFFER_PROC
+#undef LIFE_OFFER_CHECK
+
+/mob/living
+	// Переиспользуем пустую заявку между этапами и тиками, без ссылок на бывшие органы.
+	var/tmp/datum/life_function/life_request
+
+/mob/living/proc/dispatch_life_function(function_signal, delta_time, times_fired, flags = NONE, datum/subject)
+	SHOULD_CALL_PARENT(TRUE)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(QDELETED(src) || (stat == DEAD && !(flags & LIFE_FUNCTION_ALLOW_DEAD)))
+		return (flags & LIFE_FUNCTION_QUERY) ? null : TRUE
+	if(!comp_lookup?[function_signal])
+		return (flags & LIFE_FUNCTION_QUERY) ? null : FALSE
+	var/datum/life_function/request = life_request || new /datum/life_function
+	life_request = null
+	. = request.dispatch(src, function_signal, delta_time, times_fired, flags, subject)
+	request.offers.Cut()
+	if(QDELETED(src) || life_request)
+		qdel(request)
+	else
+		life_request = request
+
 /**
   * Handles biological life processes like chemical metabolism, breathing, etc
   * Returns TRUE or FALSE based on if we were interrupted. This is used by overridden variants to check if they should stop.
   */
-/mob/living/proc/BiologicalLife(delta_time, times_fired)
-	SEND_SIGNAL(src,COMSIG_LIVING_BIOLOGICAL_LIFE, delta_time, times_fired)
-	handle_diseases()// DEAD check is in the proc itself; we want it to spread even if the mob is dead, but to handle its disease-y properties only if you're not.
+// Между этапами сигналы, болезни и реагенты могут удалить тело или заменить его ДНК и вид.
+#define LIFE_CONTEXT_CHANGED (QDELETED(src) || current_dna?.species != current_species || (current_dna && current_dna != has_dna()))
 
+/mob/living/proc/BiologicalLife(delta_time, times_fired)
+	var/datum/dna/current_dna = has_dna()
+	var/datum/species/current_species = current_dna?.species
+	SEND_SIGNAL(src, COMSIG_LIVING_BIOLOGICAL_LIFE, delta_time, times_fired)
+	if(LIFE_CONTEXT_CHANGED)
+		return FALSE
+	handle_diseases()
+	if(LIFE_CONTEXT_CHANGED)
+		return FALSE
 	handle_wounds()
 
 	// Everything after this shouldn't process while dead (as of the time of writing)
-	if(stat == DEAD)
+	if(stat == DEAD || LIFE_CONTEXT_CHANGED)
 		return FALSE
 
 	//Mutations and radiation
 	handle_mutations_and_radiation()
 
-	if (QDELETED(src)) // diseases can qdel the mob via transformations
+	if(stat == DEAD || LIFE_CONTEXT_CHANGED)
 		return FALSE
 
 	//Breathing, if applicable
-	handle_breathing(times_fired)
+	var/breathing_handled = FALSE
+	if(comp_lookup?[COMSIG_LIVING_HANDLE_BREATHING])
+		breathing_handled = dispatch_life_function(COMSIG_LIVING_HANDLE_BREATHING, delta_time, times_fired)
+		if(stat == DEAD || LIFE_CONTEXT_CHANGED)
+			return FALSE
+	if(!breathing_handled)
+		handle_breathing(times_fired)
+	if(stat == DEAD || LIFE_CONTEXT_CHANGED)
+		return FALSE
 
 	//Random events (vomiting etc)
 	handle_random_events()
+	if(stat == DEAD || LIFE_CONTEXT_CHANGED)
+		return FALSE
 
 	//stuff in the stomach
 	handle_stomach()
+	if(stat == DEAD || LIFE_CONTEXT_CHANGED)
+		return FALSE
 
 	handle_block_parry(delta_time)
+	if(stat == DEAD || LIFE_CONTEXT_CHANGED)
+		return FALSE
 
-	handle_traits() // eye, ear, brain damages
-
-	return TRUE
+	handle_traits()
+	return stat != DEAD && !LIFE_CONTEXT_CHANGED
 
 /**
   * Handles physical life processes like being on fire. Don't ask why this is considered "Life".
   * Returns TRUE or FALSE based on if we were interrupted. This is used by overridden variants to check if they should stop.
   */
 /mob/living/proc/PhysicalLife(seconds, times_fired)
-	SEND_SIGNAL(src,COMSIG_LIVING_PHYSICAL_LIFE, seconds, times_fired)
+	var/datum/dna/current_dna = has_dna()
+	var/datum/species/current_species = current_dna?.species
+	SEND_SIGNAL(src, COMSIG_LIVING_PHYSICAL_LIFE, seconds, times_fired)
+	if(LIFE_CONTEXT_CHANGED)
+		return FALSE
 	if(digitalinvis)
 		handle_diginvis() //AI becomes unable to see mob
 
@@ -219,21 +336,27 @@
 			if(islist(clients_on_z) && T.z <= length(clients_on_z) && !length(clients_on_z[T.z]))
 				if(on_fire)
 					handle_fire()
-				return TRUE
+				return !LIFE_CONTEXT_CHANGED
 
 	//Handle temperature/pressure differences between body and environment
 	if(!environment_processing_immune)
 		var/datum/gas_mixture/environment = loc.return_air()
 		if(environment)
 			handle_environment(environment)
+			if(LIFE_CONTEXT_CHANGED)
+				return FALSE
 
 	handle_fire()
+	if(LIFE_CONTEXT_CHANGED)
+		return FALSE
 
 	handle_gravity()
 
-	if(machine)
+	if(!LIFE_CONTEXT_CHANGED && machine)
 		machine.check_eye(src)
-	return TRUE
+	return !LIFE_CONTEXT_CHANGED
+
+#undef LIFE_CONTEXT_CHANGED
 
 /mob/living/proc/handle_breathing(times_fired)
 	return

@@ -26,6 +26,8 @@
 	check_injury(patient, "human_r_arm_fracture")
 
 	var/datum/surgery/operation = allocate(/datum/surgery/repair_bone_compound, patient, BODY_ZONE_R_ARM, arm)
+	surgeon.zone_selected = BODY_ZONE_R_ARM
+	patient.set_resting(TRUE, TRUE)
 	operation.success_multiplier = 2
 	ADD_TRAIT(patient, CAN_BE_OPERATED_WITHOUT_PAIN, TRAIT_SOURCE_UNIT_TESTS)
 	var/datum/surgery_step/incise/incision = allocate(/datum/surgery_step/incise)

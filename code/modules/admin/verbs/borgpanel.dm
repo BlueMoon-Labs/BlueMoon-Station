@@ -245,17 +245,19 @@
 		if ("slavetoai")
 			var/mob/living/silicon/ai/newai = locate(params["slavetoai"]) in GLOB.ai_list
 			if (newai && newai != borg.connected_ai)
+				if(borg.deployed && !borg.undeploy())
+					to_chat(user, span_warning("Не удалось вернуть ИИ в ядро."))
+					return TRUE
 				borg.notify_ai(DISCONNECT)
-				if(borg.shell)
-					borg.undeploy()
 				borg.set_connected_ai(newai)
 				borg.notify_ai(TRUE)
 				message_admins("[key_name_admin(user)] slaved [ADMIN_LOOKUPFLW(borg)] to the AI [ADMIN_LOOKUPFLW(newai)].")
 				log_admin("[key_name(user)] slaved [key_name(borg)] to the AI [key_name(newai)].")
 			else if (params["slavetoai"] == "null")
+				if(borg.deployed && !borg.undeploy())
+					to_chat(user, span_warning("Не удалось вернуть ИИ в ядро."))
+					return TRUE
 				borg.notify_ai(DISCONNECT)
-				if(borg.shell)
-					borg.undeploy()
 				borg.set_connected_ai(null)
 				message_admins("[key_name_admin(user)] freed [ADMIN_LOOKUPFLW(borg)] from being slaved to an AI.")
 				log_admin("[key_name(user)] freed [key_name(borg)] from being slaved to an AI.")

@@ -1,6 +1,6 @@
 /datum/species/ipc/hk
-	/// Горят ли глаза на последней отрисовке тела: перерисовка только при смене.
-	var/eyes_drawn = FALSE
+	// Светом владеет конкретное шасси, перерисовка не переключает его.
+	var/tmp/obj/effect/dummy/lighting_obj/moblight/hk_eyes/eye_light
 	var/eyes_blinked_off = FALSE
 	/// Бронеплиты HK-47: видны на корпусе, кроме времени маскировки.
 	var/armor_plates = FALSE
@@ -19,9 +19,6 @@
 /datum/species/ipc/hk/handle_body(mob/living/carbon/human/droid, block_recursive_calls = FALSE)
 	. = ..()
 	var/list/extras = hk_eye_overlays(droid)
-	eyes_drawn = length(extras) > 0
-	var/obj/effect/dummy/lighting_obj/moblight/hk_eyes/glow = locate() in droid
-	glow?.set_light_on(eyes_drawn)
 	if(armor_plates && !HAS_TRAIT(droid, TRAIT_HK47_DISGUISED))
 		extras += mutable_appearance('modular_bluemoon/icons/mob/human/hk_droid_plates.dmi', "hk_plates", -BODY_ADJ_UPPER_LAYER)
 	if(!length(extras))
@@ -33,6 +30,8 @@
 
 /datum/species/ipc/hk/spec_life(mob/living/carbon/human/droid)
 	. = ..()
+	if(!is_active_on(droid))
+		return
 	if(droid.InCritical())
 		if(++eye_blink_ticks >= HK_EYE_BLINK_TICKS)
 			eye_blink_ticks = 0
@@ -47,8 +46,33 @@
 	if(!gibbed)
 		refresh_eyes(droid)
 
+/datum/species/ipc/hk/on_limb_attached(mob/living/carbon/human/body, obj/item/bodypart/part)
+	..()
+	if(part?.body_zone == BODY_ZONE_HEAD)
+		refresh_eyes(body)
+
+/datum/species/ipc/hk/on_limb_removed(mob/living/carbon/human/body, obj/item/bodypart/part)
+	..()
+	if(part?.body_zone == BODY_ZONE_HEAD)
+		refresh_eyes(body)
+
+/datum/species/ipc/hk/proc/on_eye_change(mob/living/carbon/human/droid, obj/item/organ/organ)
+	SIGNAL_HANDLER
+	if(organ?.slot == ORGAN_SLOT_EYES)
+		refresh_eyes(droid)
+
+/datum/species/ipc/hk/proc/on_eye_state_change(mob/living/carbon/human/droid)
+	SIGNAL_HANDLER
+	refresh_eyes(droid)
+
 /datum/species/ipc/hk/proc/refresh_eyes(mob/living/carbon/human/droid)
-	if(eyes_lit(droid) != eyes_drawn)
+	if(!is_active_on(droid) || QDELETED(eye_light))
+		return
+	var/lit = eyes_lit(droid)
+	if(lit == eye_light.light_on)
+		return
+	eye_light.set_light_on(lit)
+	if(is_active_on(droid))
 		droid.update_body()
 
 /datum/species/ipc/hk/proc/eyes_lit(mob/living/carbon/human/droid)

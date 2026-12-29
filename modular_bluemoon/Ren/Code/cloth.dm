@@ -216,25 +216,27 @@
 	icon_state = "pheropod"
 	slot = ORGAN_SLOT_ORGANIC_IMPLANT
 
-/obj/item/organ/organic_implants/ossmodula/Insert(mob/living/carbon/M, drop_if_replaced = TRUE)
-	..()
+/obj/item/organ/organic_implants/ossmodula/Insert(mob/living/carbon/M, special = FALSE, drop_if_replaced = TRUE)
+	. = ..()
+	if(!.)
+		return
 	ADD_TRAIT(owner, TRAIT_GIANT, GENETIC_MUTATION)
-	ADD_TRAIT(owner, TRAIT_NOSOFTCRIT, GENETIC_MUTATION)
-	ADD_TRAIT(owner, TRAIT_NOHARDCRIT, GENETIC_MUTATION)
-	ADD_TRAIT(owner, TRAIT_STUNIMMUNE, GENETIC_MUTATION)
-	ADD_TRAIT(owner, TRAIT_PUSHIMMUNE, GENETIC_MUTATION)
-	ADD_TRAIT(owner, TRAIT_HEAVY_MELEE, GENETIC_MUTATION)
+	ADD_TRAIT(owner, TRAIT_NOSOFTCRIT, REF(src))
+	ADD_TRAIT(owner, TRAIT_NOHARDCRIT, REF(src))
+	ADD_TRAIT(owner, TRAIT_STUNIMMUNE, REF(src))
+	ADD_TRAIT(owner, TRAIT_PUSHIMMUNE, REF(src))
+	ADD_TRAIT(owner, TRAIT_HEAVY_MELEE, REF(src))
 	var/size = get_size(owner)
 	owner.update_size(size * 1.35)
 	owner.visible_message("<span class='danger'>[owner] Внезапно становится больше!</span>", "<span class='notice'>Всё вокруг неожиданно уменьшается..</span>")
 
 /obj/item/organ/organic_implants/ossmodula/Remove(special = FALSE)
 	if(!QDELETED(owner))
-		REMOVE_TRAIT(owner, TRAIT_NOSOFTCRIT, GENETIC_MUTATION)
-		REMOVE_TRAIT(owner, TRAIT_NOHARDCRIT, GENETIC_MUTATION)
-		REMOVE_TRAIT(owner, TRAIT_STUNIMMUNE, GENETIC_MUTATION)
-		REMOVE_TRAIT(owner, TRAIT_PUSHIMMUNE, GENETIC_MUTATION)
-		REMOVE_TRAIT(owner, TRAIT_HEAVY_MELEE, GENETIC_MUTATION)
+		REMOVE_TRAIT(owner, TRAIT_NOSOFTCRIT, REF(src))
+		REMOVE_TRAIT(owner, TRAIT_NOHARDCRIT, REF(src))
+		REMOVE_TRAIT(owner, TRAIT_STUNIMMUNE, REF(src))
+		REMOVE_TRAIT(owner, TRAIT_PUSHIMMUNE, REF(src))
+		REMOVE_TRAIT(owner, TRAIT_HEAVY_MELEE, REF(src))
 	return ..()
 
 /obj/item/autosurgeon/syndicate/inteq/astartes
