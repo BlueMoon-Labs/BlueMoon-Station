@@ -3,7 +3,16 @@ import { combineReducers, createStore, setGlobalStore } from 'common/redux';
 
 import { backendReducer, backendUpdate } from '../backend';
 import { debugReducer } from '../debug';
+import { globalEvents } from '../events';
 import { NtosPong } from './NtosPong';
+
+// Разносим тесты по времени, чтобы защита sendAct() от дублей не подавляла первый запрос.
+let testTime = Date.now();
+beforeEach(() => {
+  testTime += 100;
+  jest.spyOn(Date, 'now').mockReturnValue(testTime);
+});
+afterEach(() => jest.restoreAllMocks());
 
 const renderPong = (data = {}) => {
   const topic = jest.fn();
@@ -81,6 +90,35 @@ test('Keyboard movement works while a game button has focus', () => {
   }));
 });
 
+test.each([
+  ['ц', 'KeyW', -1],
+  ['ы', 'KeyS', 1],
+])('Pong captures %s before global hotkeys but allows keyup', (key, code, direction) => {
+  const events = [];
+  const recordEvent = (event) => {
+    events.push([event.type, event.event.defaultPrevented]);
+  };
+  globalEvents.on('key', recordEvent);
+  try {
+    const ui = renderPong();
+    expect(fireEvent.keyUp(document.body, { key, code })).toBe(true);
+    fireEvent.keyDown(document.body, { key, code });
+    expect(ui.topic).toHaveBeenLastCalledWith(expect.objectContaining({
+      type: 'act/direction', payload: JSON.stringify({ direction }),
+    }));
+    expect(fireEvent.keyUp(document.body, { key, code })).toBe(true);
+    expect(events).toEqual([
+      ['keyup', false], ['keydown', true], ['keyup', false],
+    ]);
+    ui.unmount();
+    fireEvent.keyDown(document.body, { key, code });
+    expect(events[events.length - 1]).toEqual(['keydown', false]);
+    fireEvent.keyUp(document.body, { key, code });
+  } finally {
+    globalEvents.off('key', recordEvent);
+  }
+});
+
 test.each([{ paused: 1 }, { is_player: 0 }, { game_active: 0 }])(
   'Inactive players cannot send keyboard or pointer moves: %j', (data) => {
     const ui = renderPong(data);
@@ -96,6 +134,17 @@ test('New matches send only the selected difficulty, never a client score', () =
   fireEvent.click(ui.getByText('Новая партия'));
   expect(ui.topic).toHaveBeenLastCalledWith(expect.objectContaining({
     type: 'act/start', payload: JSON.stringify({ difficulty: 'hard' }),
+  }));
+});
+
+test.each([0, 1])('Selectable difficulty stays highlighted with game_active=%s', (game_active) => {
+  const ui = renderPong({ game_active, can_start: 1, difficulty: 'hard', is_player: 0 });
+  fireEvent.click(ui.getByText('Легко'));
+  expect(ui.getByText('Легко').classList.contains('Button--selected')).toBe(true);
+  expect(ui.getByText('Сложно').classList.contains('Button--selected')).toBe(false);
+  fireEvent.click(ui.getByText('Новая партия'));
+  expect(ui.topic).toHaveBeenLastCalledWith(expect.objectContaining({
+    type: 'act/start', payload: JSON.stringify({ difficulty: 'easy' }),
   }));
 });
 

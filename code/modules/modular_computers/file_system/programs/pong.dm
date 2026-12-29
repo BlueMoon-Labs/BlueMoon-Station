@@ -103,6 +103,7 @@
 	game_active = TRUE
 	game_won = FALSE
 	paused = FALSE
+	move_direction = 0
 	serve_pong(pick(-1, 1))
 	schedule_pong_step()
 	return TRUE
@@ -114,7 +115,6 @@
 	ball_y = PONG_FIELD_HEIGHT / 2
 	ball_velocity_x = PONG_BALL_SPEED * direction
 	ball_velocity_y = pick(-2, -1, 1, 2)
-	move_direction = 0
 	move_target = null
 	serve_at = world.time + PONG_SERVE_DELAY
 

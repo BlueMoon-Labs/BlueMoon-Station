@@ -73,6 +73,19 @@
 	game.player_y = 63
 	game.step_pong()
 	TEST_ASSERT_EQUAL(game.player_y, 63, "Ракетка не должна выходить за границу поля")
+	game.move_target = null
+	game.move_direction = -1
+	game.serve_at = 0
+	game.ball_x = 101
+	game.ball_velocity_x = 3
+	game.ball_velocity_y = 0
+	game.step_pong()
+	TEST_ASSERT_EQUAL(game.player_score, 1, "Промежуточное очко должно начинать следующий розыгрыш")
+	TEST_ASSERT_EQUAL(game.move_direction, -1, "Подача должна сохранять направление удерживаемой клавиши")
+	game.step_pong()
+	TEST_ASSERT_EQUAL(game.player_y, 31, "Удерживаемая клавиша должна двигать ракетку после подачи")
+	game.schedule_pong_step()
+	TEST_ASSERT(!isnull(game.step_timer), "Активная партия должна иметь таймер перед паузой")
 	game.pause_pong()
 	game.player_y = 35
 	game.step_pong()

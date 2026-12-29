@@ -51,7 +51,6 @@ export const NtosPong = () => {
     };
     const keyUp = (event) => {
       if (keyDirection(event)) {
-        event.preventDefault();
         heldKeys.delete(event.code || event.key);
         sendDirection();
       }
@@ -60,11 +59,11 @@ export const NtosPong = () => {
       heldKeys.clear();
       sendDirection();
     };
-    document.addEventListener('keydown', keyDown);
+    document.addEventListener('keydown', keyDown, true);
     document.addEventListener('keyup', keyUp);
     window.addEventListener('blur', releaseKeys);
     return () => {
-      document.removeEventListener('keydown', keyDown);
+      document.removeEventListener('keydown', keyDown, true);
       document.removeEventListener('keyup', keyUp);
       window.removeEventListener('blur', releaseKeys);
       releaseKeys();
@@ -101,7 +100,7 @@ export const NtosPong = () => {
           {difficulties.map((entry) => (
             <Button
               key={entry.id}
-              selected={(data.game_active ? data.difficulty : difficulty) === entry.id}
+              selected={(data.can_start ? difficulty : data.difficulty) === entry.id}
               disabled={!data.can_start}
               onClick={() => setDifficulty(entry.id)}>
               {entry.label}
