@@ -190,6 +190,7 @@
 #define INIT_ORDER_PATH				-50
 // #define INIT_ORDER_DISCORD			-60
 // #define INIT_ORDER_EXPLOSIONS		-69
+#define INIT_ORDER_REPLAY			-97
 #define INIT_ORDER_STATPANELS		-98
 #define INIT_ORDER_HILBERTSHOTEL	-99
 #define INIT_ORDER_CHAT				-100 //Should be last to ensure chat remains smooth during init.

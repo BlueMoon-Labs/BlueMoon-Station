@@ -800,6 +800,8 @@
 
 	var/matrix/initial_transform = matrix(transform)
 	var/matrix/rotated_transform = transform.Turn(15 * turn_dir)
+	if(SSreplay?.recording)
+		SSreplay.record_lunge(src, pixel_x_diff, pixel_y_diff, 15 * turn_dir)
 	animate(src, pixel_x = pixel_x + pixel_x_diff, pixel_y = pixel_y + pixel_y_diff, transform=rotated_transform, time = 1, easing=BACK_EASING|EASE_IN, flags = ANIMATION_PARALLEL)
 	animate(pixel_x = pixel_x - pixel_x_diff, pixel_y = pixel_y - pixel_y_diff, transform=initial_transform, time = 2, easing=SINE_EASING, flags = ANIMATION_PARALLEL)
 
@@ -813,6 +815,8 @@
 	attack_image.plane = attacked_atom.plane + 1
 	attack_image.transform *= 0.4
 	attack_image.appearance_flags = APPEARANCE_UI
+	if(SSreplay?.recording)
+		SSreplay.record_effect(attacked_atom, attack_image, "flash", list())
 	var/atom/movable/flick_visual/attack = attacked_atom.flick_overlay_view(attack_image, 1 SECONDS)
 	var/matrix/copy_transform = new(transform)
 	animate(attack, alpha = 175, transform = copy_transform.Scale(0.75), time = 0.3 SECONDS)
