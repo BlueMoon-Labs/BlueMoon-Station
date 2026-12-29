@@ -1,3 +1,8 @@
+// Баланс езды и столкновений адаптирован из /tg/station, ревизия ef0a4616bc974cdd5b6eb056de9d5aeeebe3b09f.
+#define SKATEBOARD_WALK_SLOWDOWN 0.6
+#define SKATEBOARD_CRASH_STAMINA_MULTIPLIER 6
+#define SKATEBOARD_CRASH_STAMINA_THRESHOLD 100
+
 /obj/vehicle/ridden/scooter
 	name = "scooter"
 	desc = "A fun way to get around."
@@ -56,11 +61,16 @@
 	var/board_item_type = /obj/item/melee/skateboard
 	///Stamina drain multiplier
 	var/instability = 10
+	// Базовая задержка движения до улучшений и безопасного режима.
+	var/board_move_delay = 1.5
+	// Ходьба замедляет доску, но защищает от столкновений.
+	var/can_slow_down = TRUE
 
 /obj/vehicle/ridden/scooter/skateboard/Initialize(mapload)
 	. = ..()
 	var/datum/component/riding/D = LoadComponent(/datum/component/riding)
-	D.vehicle_move_delay = 1
+	D.vehicle_move_delay = board_move_delay
+	D.walk_move_delay = can_slow_down ? SKATEBOARD_WALK_SLOWDOWN : 0
 	D.set_vehicle_dir_layer(SOUTH, ABOVE_MOB_LAYER)
 	D.set_vehicle_dir_layer(NORTH, OBJ_LAYER)
 	D.set_vehicle_dir_layer(EAST, OBJ_LAYER)
@@ -68,6 +78,11 @@
 	sparks = new
 	sparks.set_up(1, 0, src)
 	sparks.attach(src)
+
+/obj/vehicle/ridden/scooter/skateboard/examine(mob/user)
+	. = ..()
+	if(can_slow_down)
+		. += span_notice("Режим ходьбы замедляет езду и позволяет безопасно упираться в препятствия, не падая с доски.")
 
 /obj/vehicle/ridden/scooter/skateboard/Destroy()
 	if(sparks)
@@ -94,25 +109,32 @@
 
 /obj/vehicle/ridden/scooter/skateboard/Bump(atom/A)
 	. = ..()
-	if(A.density && has_buckled_mobs())
-		var/mob/living/H = buckled_mobs[1]
-		H.adjustStaminaLoss(instability*6)
-		playsound(src, 'sound/effects/bang.ogg', 40, TRUE)
-		if(!iscarbon(H) || H.getStaminaLoss() >= 100 || grinding || world.time < next_crash)
-			var/atom/throw_target = get_edge_target_turf(H, pick(GLOB.cardinals))
-			unbuckle_mob(H)
-			H.throw_at(throw_target, 3, 2)
-			var/head_slot = H.get_item_by_slot(ITEM_SLOT_HEAD)
-			if(!head_slot || !(istype(head_slot,/obj/item/clothing/head/helmet) || istype(head_slot,/obj/item/clothing/head/hardhat)))
-				H.adjustOrganLoss(ORGAN_SLOT_BRAIN, 5)
-				H.updatehealth()
-			visible_message("<span class='danger'>'[src]' врезается в [A], посылая [H] в полёт!</span>")
-			H.Knockdown(80)
-		else
-			var/backdir = turn(dir, 180)
-			vehicle_move(backdir)
-			H.spin(4, 1)
-		next_crash = world.time + 10
+	if(!A.density || !has_buckled_mobs() || world.time < next_crash)
+		return
+	var/mob/living/rider = buckled_mobs[1]
+	if(rider.m_intent == MOVE_INTENT_WALK && can_slow_down)
+		return
+
+	next_crash = world.time + 1 SECONDS
+	rider.adjustStaminaLoss(instability * SKATEBOARD_CRASH_STAMINA_MULTIPLIER)
+	playsound(src, 'sound/effects/bang.ogg', 40, TRUE)
+	if(!iscarbon(rider) || rider.getStaminaLoss() >= SKATEBOARD_CRASH_STAMINA_THRESHOLD || grinding || iscarbon(A))
+		var/atom/throw_target = get_edge_target_turf(rider, pick(GLOB.cardinals))
+		unbuckle_mob(rider)
+		rider.throw_at(throw_target, 3, 2)
+		var/head_slot = rider.get_item_by_slot(ITEM_SLOT_HEAD)
+		if(!head_slot || !(istype(head_slot, /obj/item/clothing/head/helmet) || istype(head_slot, /obj/item/clothing/head/hardhat)))
+			rider.adjustOrganLoss(ORGAN_SLOT_BRAIN, 5)
+			rider.updatehealth()
+		visible_message(span_danger("[src] врезается в [A], посылая [rider] в полёт!"))
+		rider.Knockdown(8 SECONDS)
+		if(iscarbon(A))
+			var/mob/living/carbon/victim = A
+			victim.Knockdown(grinding ? 8 SECONDS : 4 SECONDS)
+	else
+		var/backdir = turn(dir, 180)
+		vehicle_move(backdir)
+		rider.spin(4, 1)
 
 ///Moves the vehicle forward and if it lands on a table, repeats
 /obj/vehicle/ridden/scooter/skateboard/proc/grind()
@@ -160,6 +182,7 @@
 	board_icon = "skateboard2"
 	board_item_type = /obj/item/melee/skateboard/pro
 	instability = 6
+	board_move_delay = 1
 
 /obj/vehicle/ridden/scooter/skateboard/hoverboard
 	name = "hoverboard"
@@ -168,6 +191,7 @@
 	instability = 3
 	icon_state = "hoverboard_red"
 	board_icon = "hoverboard_red"
+	board_move_delay = 1
 
 /obj/vehicle/ridden/scooter/skateboard/hoverboard/screwdriver_act(mob/living/user, obj/item/I)
 	return FALSE
@@ -401,3 +425,7 @@
 			H.updatehealth()
 		visible_message("<span class='danger'>[src] врезается в [A], посылая [H] в полёт!</span>")
 		playsound(src, 'sound/effects/bang.ogg', 50, 1)
+
+#undef SKATEBOARD_WALK_SLOWDOWN
+#undef SKATEBOARD_CRASH_STAMINA_MULTIPLIER
+#undef SKATEBOARD_CRASH_STAMINA_THRESHOLD
