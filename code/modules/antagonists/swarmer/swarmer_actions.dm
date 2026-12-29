@@ -284,7 +284,8 @@ GLOBAL_LIST_INIT(swarmer_objects_minimum_distance, list(
 			return FALSE
 		if(user.training_origin)
 			var/datum/antag_training_arena/arena = user.training_origin.resolve()
-			var/refusal = arena?.construction_error(target_turf)
+			var/datum/antag_training_session/session = arena?.session_of(user)
+			var/refusal = arena?.construction_error(target_turf, session, ignored_mob = user)
 			if(!arena || refusal)
 				to_chat(user, span_warning(refusal || "Полигон недоступен."))
 				return FALSE

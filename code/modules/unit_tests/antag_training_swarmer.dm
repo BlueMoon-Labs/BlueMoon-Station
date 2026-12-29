@@ -20,6 +20,34 @@
 	TEST_ASSERT_EQUAL(session.current_body, replacement, "Учебный сеанс использует новый корпус свармера.")
 	TEST_ASSERT_EQUAL(team.metallic_resources, 133, "Цена корпуса списана с общего счёта.")
 
+// Свармер строит под собой, но другие существа, мебель и машины по-прежнему мешают.
+/datum/unit_test/antag_training_swarmer_build/Run()
+	var/datum/antag_training_session/session = allocate_training_session(/datum/antag_training_program/creature/swarmer)
+	TEST_ASSERT(session.prepare(), "Подготовлен полигон свармеров.")
+	var/mob/living/simple_animal/hostile/swarmer/body = session.current_body
+	TEST_ASSERT(body.team.swarmer_core.swap_class(body, /mob/living/simple_animal/hostile/swarmer/rover), "Дрон меняет корпус на ровер для мгновенной установки ловушки.")
+	body = session.current_body
+	var/datum/antag_training_arena/arena = session.arena
+	var/turf/build_spot = arena.zones["pve"]["spawn"]
+	body.forceMove(build_spot)
+	var/datum/action/cooldown/swarmer/build/trap/build_action = locate() in body.swarmer_actions
+	TEST_ASSERT_NOTNULL(build_action, "У ровера есть действие строительства ловушки.")
+	TEST_ASSERT(arena.construction_error(build_spot, session), "Обычная установка не разрешает строить на клетке с существом.")
+	TEST_ASSERT(build_action.turf_build_checks(body, list(build_spot)), "Сам строитель не блокирует свою клетку.")
+	var/metal_before = body.team.metallic_resources
+	for(var/obstacle_type in list(/mob/living/carbon/human, /obj/structure/table, /obj/machinery/recharger))
+		var/atom/movable/obstacle = allocate(obstacle_type, build_spot)
+		TEST_ASSERT(!build_action.Activate(), "Препятствие [obstacle_type] блокирует строительство под свармером.")
+		TEST_ASSERT_EQUAL(body.team.metallic_resources, metal_before, "Неудачная постройка не расходует металл.")
+		qdel(obstacle)
+	var/obj/structure/swarmer/trap/structure = build_action.Activate()
+	TEST_ASSERT(istype(structure), "Ровер действительно построил ловушку.")
+	TEST_ASSERT_EQUAL(get_turf(structure), build_spot, "Ловушка появилась на клетке строителя.")
+	TEST_ASSERT_EQUAL(body.team.metallic_resources, metal_before - build_action.action_cost, "Стоимость постройки списана с учебного роя.")
+	TEST_ASSERT_EQUAL(structure.training_owner?.resolve(), session, "Постройка принадлежит учебному сеансу.")
+	TEST_ASSERT(WEAKREF(structure) in arena.placed_structures, "Арена учитывает постройку для лимитов и очистки.")
+	TEST_ASSERT(!build_action.Activate(), "Нельзя повторно строить поверх существующей постройки.")
+
 /datum/unit_test/antag_training_swarmer_isolated/Run()
 	var/datum/team/swarmer_team/round_team = allocate(/datum/team/swarmer_team)
 	round_team.training = TRUE
