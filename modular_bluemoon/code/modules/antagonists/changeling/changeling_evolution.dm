@@ -242,6 +242,7 @@
 	return FALSE
 
 /datum/antagonist/changeling/xenobio/power_refusal(datum/action/changeling/ability)
-	if(istype(ability, /datum/action/changeling/hunter_form) || istype(ability, /datum/action/changeling/bio_shmat))
+	var/power_type = ispath(ability) ? ability : ability.type
+	if(ispath(power_type, /datum/action/changeling/hunter_form) || ispath(power_type, /datum/action/changeling/bio_shmat))
 		return "ERP-генокраду недоступно: эта способность только для генокрада с биомассой."
 	return ..()
