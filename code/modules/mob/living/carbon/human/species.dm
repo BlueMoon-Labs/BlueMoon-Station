@@ -1130,6 +1130,10 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		for(var/bodypart in relevant_layers[layer])
 			var/datum/sprite_accessory/S = bodypart
 			var/part_layer = isnull(S.overlay_layer) ? -layernum : S.overlay_layer
+			// Crescent Leaf Tail: its FRONT icon contains only the north-facing frame.
+			// Draw it just above wings at BODY_FRONT_LAYER, without moving other layers or accessories.
+			if(layernum == BODY_FRONT_LAYER && (istype(S, /datum/sprite_accessory/tails/lizard/crescentleaf) || istype(S, /datum/sprite_accessory/tails_animated/lizard/crescentleaf)))
+				part_layer += 0.1
 			var/mutable_appearance/accessory_overlay = mutable_appearance(S.icon, layer = part_layer)
 			accessory_overlay.category = S.mutable_category
 			bodypart = S.mutant_part_string || dna_feature_as_text_string[S]

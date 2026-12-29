@@ -2449,6 +2449,15 @@
 	var/list/feats = prefs.features
 	var/list/species_parts = prefs.pref_species.mutant_bodyparts
 	var/color_type = GLOB.colored_mutant_parts[part]
+	// Swept (Double) uses the advanced matrix palette, unlike stock horns.
+	if(part == "horns" && feats[part] == "Swept (Double)" && feats["color_scheme"] == ADVANCED_CHARACTER_COLORING)
+		color_type = null
+		if(!feats["horns_primary"])
+			feats["horns_primary"] = "9BA9B5"
+		if(!feats["horns_secondary"])
+			feats["horns_secondary"] = "55616C"
+		if(!feats["horns_tertiary"])
+			feats["horns_tertiary"] = "D7E4EC"
 	if(color_type)
 		if(!feats[color_type])
 			feats[color_type] = feats["wings_color"]

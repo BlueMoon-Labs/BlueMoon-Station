@@ -10,7 +10,7 @@
 	mutanttail = /obj/item/organ/tail/lizard
 	coldmod = 1.5
 	heatmod = 0.67
-	mutant_bodyparts = list("mcolor" = "0F0", "mcolor2" = "0F0", "mcolor3" = "0F0", "tail_lizard" = "Smooth", "mam_snouts" = "Round",
+	mutant_bodyparts = list("mcolor" = "0F0", "mcolor2" = "0F0", "mcolor3" = "0F0", "tail_lizard" = "Smooth", "mam_snouts" = "Round", "mam_ears" = "None",
 							"horns" = "None", "frills" = "None", "spines" = "None", "mam_body_markings" = list(),
 							"legs" = "Digitigrade", "taur" = "None", "deco_wings" = "None")
 	attack_verb = "claw"

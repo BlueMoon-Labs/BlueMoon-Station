@@ -56,3 +56,12 @@
 	name = "Splotches Swap"
 	icon_state = "splotcheswap"
 	covered_limbs = list("Head" = MATRIX_RED)
+
+/datum/sprite_accessory/mam_body_markings/frostscale
+	name = "Frostyscale"
+	icon = 'modular_bluemoon/icons/mob/body_markings/frostscale.dmi'
+	icon_state = "frostscale"
+	color_src = MATRIXED
+	matrixed_sections = MATRIX_ALL
+	covered_limbs = list("Head" = MATRIX_ALL, "Chest" = MATRIX_ALL, "Left Leg" = MATRIX_ALL, "Right Leg" = MATRIX_ALL, "Left Arm" = MATRIX_ALL, "Right Arm" = MATRIX_ALL)
+	recommended_species = list(SPECIES_LIZARD)
