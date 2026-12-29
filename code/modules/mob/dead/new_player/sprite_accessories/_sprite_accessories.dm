@@ -72,7 +72,7 @@
 	var/list/overlay_layer_offsets
 	var/alpha_mask_state
 	var/matrixed_sections = MATRIX_NONE //if color_src is MATRIXED, how many sections does it have? 1-3
-	/// Use matrix color controls in advanced mode even when the body part has a dedicated color preference.
+	/// Use independent matrix controls in advanced mode and the dedicated single color in basic mode, when available.
 	var/use_advanced_matrix_palette = FALSE
 	/// Optional initial advanced palette, keyed by primary, secondary and tertiary. Existing colors are preserved.
 	var/list/advanced_matrix_palette_defaults
