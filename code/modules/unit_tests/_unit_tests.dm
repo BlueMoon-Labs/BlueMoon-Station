@@ -742,6 +742,7 @@
 #include "verb_manager.dm"
 #include "verb_proc_ids.dm"
 #include "viewport_fit_queue.dm"
+#include "virtual_reality_catatonia.dm"
 #include "voidwalker.dm"
 #include "wendigo_stamina.dm"
 #include "world_topic_security.dm"
