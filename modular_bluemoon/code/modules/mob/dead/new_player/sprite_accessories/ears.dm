@@ -168,8 +168,9 @@
 	icon_state = "lynxlarge"
 	matrixed_sections = MATRIX_ALL
 
-/datum/sprite_accessory/ears/mam_ears/bm_ears/butterfly
+/datum/sprite_accessory/ears/butterfly
 	name = "Butterfly"
+	icon = 'modular_bluemoon/icons/mob/ears.dmi'
 	icon_state = "butterfly"
 	color_src = MATRIXED
 	matrixed_sections = MATRIX_ALL

@@ -68,8 +68,14 @@
 	var/mutant_part_string //Also used in species.handle_mutant_bodyparts() to generate the overlay icon state.
 	/// Слой оверлея вместо слоя из relevant_layers; иконка и кэш остаются по relevant_layers
 	var/overlay_layer
+	/// Optional offsets from the resolved overlay layer, keyed by the icon-state layer suffix (e.g. FRONT).
+	var/list/overlay_layer_offsets
 	var/alpha_mask_state
 	var/matrixed_sections = MATRIX_NONE //if color_src is MATRIXED, how many sections does it have? 1-3
+	/// Use matrix color controls in advanced mode even when the body part has a dedicated color preference.
+	var/use_advanced_matrix_palette = FALSE
+	/// Optional initial advanced palette, keyed by primary, secondary and tertiary. Existing colors are preserved.
+	var/list/advanced_matrix_palette_defaults
 	var/ignore = FALSE //NEVER include in customization if set to TRUE
 
 	//Special / holdover traits for Citadel specific sprites.

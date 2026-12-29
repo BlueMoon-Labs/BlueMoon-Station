@@ -402,6 +402,7 @@
 	dimension_x = 64
 	dimension_y = 32
 	center = TRUE
+	overlay_layer_offsets = list("FRONT" = 0.1)
 	color_src = MATRIXED
 	matrixed_sections = MATRIX_ALL
 	do_colouration = TRUE
@@ -414,6 +415,7 @@
 	dimension_x = 64
 	dimension_y = 32
 	center = TRUE
+	overlay_layer_offsets = list("FRONT" = 0.1)
 	color_src = MATRIXED
 	matrixed_sections = MATRIX_ALL
 	do_colouration = TRUE
