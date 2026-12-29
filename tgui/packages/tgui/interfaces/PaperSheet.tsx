@@ -8,7 +8,7 @@ import { Marked } from 'marked';
 import { Component, createRef, RefObject } from 'react';
 
 import { useBackend, useLocalState } from '../backend';
-import { Box, Button, Flex, Section, TextArea } from '../components';
+import { Box, Button, Flex, Input, Section, TextArea, Tooltip } from '../components';
 import { Window } from '../layouts';
 import { sanitizePaperMarkup } from '../sanitize';
 import { PaperMarkup } from './common/PaperMarkup';
@@ -32,12 +32,14 @@ type PaperContext = PaperTextData & {
   user_name: string;
   raw_stamp_input?: StampInput[];
   max_length: number;
+  max_signature_length: number;
   paper_name: string;
   signature_font: string;
 
   // ui_data
   held_item_details?: WritingImplement;
   can_use_advanced_html: boolean;
+  can_forge_signature: boolean;
 };
 
 type PaperInput = {
@@ -375,19 +377,35 @@ export class PrimaryView extends Component {
       paper_color,
       held_item_details,
       max_length,
+      max_signature_length,
+      can_forge_signature,
     } = data;
 
     const useFont = held_item_details?.font || default_pen_font;
     const useColor = held_item_details?.color || default_pen_color;
     const useBold = held_item_details?.use_bold || false;
 
-    const [inputFieldData, setInputFieldData] = useLocalState('inputFieldData',
+    const [inputFieldData, setInputFieldData] = useLocalState<Record<string, string>>(
+      'inputFieldData',
       {}
     );
 
     const [textAreaText, setTextAreaText] = useLocalState('textAreaText',
       ''
     );
+
+    const [signature, setSignature] = useLocalState('forgedSignature', '');
+    const forgedSignature = can_forge_signature ? signature.trim() : '';
+    let signatureError: string | undefined;
+    if (forgedSignature) {
+      if (/[<>/\\]/.test(forgedSignature)) {
+        signatureError = 'Уберите из имени символы <, >, / и \\.';
+      } else if (!Object.values(inputFieldData).some(
+        value => /^%s(ign)?$/i.test(value.trim())
+      )) {
+        signatureError = 'Впишите %s или %sign в поле на бумаге либо очистите имя для подделки.';
+      }
+    }
 
     const interactMode
       = held_item_details?.interaction_mode || InteractionType.reading;
@@ -420,7 +438,20 @@ export class PrimaryView extends Component {
           {interactMode === InteractionType.writing && (
             <Flex.Item shrink={1} height={TEXTAREA_INPUT_HEIGHT + 'px'}>
               <Section
-                title="Insert Text"
+                title={can_forge_signature ? (
+                  <Tooltip content="Впишите %s или %sign в поле на бумаге. Для подделки укажите здесь чужое имя, для своей подписи оставьте строку пустой.">
+                    <span>
+                      Подпись (%s, %sign):{' '}
+                      <Input
+                        width="13em"
+                        placeholder="Имя для подделки"
+                        maxLength={max_signature_length}
+                        value={signature}
+                        onInput={(_, value) => setSignature(value)}
+                      />
+                    </span>
+                  </Tooltip>
+                ) : 'Ввод текста'}
                 fitted
                 fill
                 buttons={
@@ -432,7 +463,8 @@ export class PrimaryView extends Component {
                       {`${usedCharacters} / ${max_length}`}
                     </Box>
                     <Button.Confirm
-                      disabled={!savableData || tooManyCharacters}
+                      disabled={!savableData || tooManyCharacters || !!signatureError}
+                      tooltip={signatureError}
                       content="Save"
                       color="good"
                       onClick={() => {
@@ -442,12 +474,18 @@ export class PrimaryView extends Component {
                         }
                         if (Object.keys(inputFieldData).length) {
                           payload.field_data = inputFieldData;
+                          if (forgedSignature) {
+                            payload.forged_signature = forgedSignature;
+                          }
                         }
                         if (Object.keys(payload).length) {
                           act('save', payload);
                         }
                         setTextAreaText('');
                         setInputFieldData({});
+                        if (signature) {
+                          setSignature('');
+                        }
                       }}
                     />
                   </>
@@ -855,6 +893,10 @@ export class PreviewView extends Component<PreviewViewProps> {
     input.maxLength = Math.min(max_input_field_length, length);
     input.size = length;
     input.defaultValue = fieldData.raw_text;
+    if (field.is_signature) {
+      // В узком поле бланка полное имя можно прочесть при наведении.
+      input.title = fieldData.raw_text;
+    }
     input.disabled = true;
 
     return input;
