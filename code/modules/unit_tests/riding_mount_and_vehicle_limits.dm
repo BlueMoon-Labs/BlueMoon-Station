@@ -299,7 +299,7 @@
 		var/obj/vehicle/ridden/vehicle = allocate(vehicle_type)
 		var/mob/living/carbon/human/rider = allocate(/mob/living/carbon/human)
 		TEST_ASSERT(vehicle.buckle_mob(rider), "Персонаж не сел на [vehicle_type]")
-		rider.adjustBruteLoss(rider.maxHealth - rider.crit_threshold + 1)
+		rider.setOxyLoss(rider.maxHealth - rider.crit_threshold + 1)
 		TEST_ASSERT(rider.health <= rider.crit_threshold, "Персонаж не попал в крит")
 		TEST_ASSERT_NULL(rider.buckled, "Крит не сбросил седока с неподвижного транспорта")
 		TEST_ASSERT(!vehicle.is_occupant(rider), "Седок остался в списке пассажиров")

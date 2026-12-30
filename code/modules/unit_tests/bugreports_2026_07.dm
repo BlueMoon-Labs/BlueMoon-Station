@@ -110,10 +110,14 @@
 	var/datum/dynamic_ruleset/midround/from_ghosts/nightmare/nightmare = allocate(/datum/dynamic_ruleset/midround/from_ghosts/nightmare)
 	TEST_ASSERT_EQUAL(DYNAMIC_ANTAG_PREFERENCE(nightmare), ROLE_NIGHTMARE, "Рулсет Кошмара должен учитывать отдельное предпочтение")
 	var/list/portrait_states = icon_states('icons/ui_icons/tgui/antag_preferences.dmi')
-	TEST_ASSERT_EQUAL(length(portrait_states), length(roles), "Количество портретов должно совпадать с количеством ролей")
+	var/list/renegade_card = roles[ROLE_RENEGADE]
+	TEST_ASSERT_EQUAL(renegade_card?["sprite"], traitor_card["sprite"], "Ренегат использует портрет агента InteQ")
+	var/list/used_portraits = list()
 	for(var/role in roles)
 		var/list/card = roles[role]
 		TEST_ASSERT(card["sprite"] in portrait_states, "У карточки [role] должен быть портрет")
+		used_portraits |= card["sprite"]
+	TEST_ASSERT_EQUAL(length(portrait_states), length(used_portraits), "Все портреты должны использоваться карточками ролей")
 	for(var/list/group as anything in data["antag_groups"])
 		for(var/role in group["roles"])
 			TEST_ASSERT((role in roles) && (role in GLOB.special_roles), "Карточка [role] должна иметь действительный ключ настройки")

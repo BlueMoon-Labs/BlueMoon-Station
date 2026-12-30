@@ -902,19 +902,23 @@
 	TEST_ASSERT(!(other in SSmarket.bundles), "Просроченная пачка снята")
 	TEST_ASSERT(!SSshuttle.supply_packs[/datum/supply_pack/bundle], "Тип пачки не попал в каталог")
 
-/// Пачка скупки собрана для одного отдела из его каталога, первым - то, что отделу нужно сейчас; канал отдела слышит о ней не чаще BUNDLE_RADIO_COOLDOWN. За бюджет отдела её берёт глава из окна бюджета или снабжения, без денег в бюджете - нет; рядовой сотрудник и глава чужого отдела - нет.
+// Пачку из каталога отдела берёт его глава. Для оплаты должно хватать денег отдела с учётом доплаты снабжения.
 /datum/unit_test/economy_ui_cargo/bundle_department
 	var/saved_medical_balance
+	var/saved_cargo_balance
 
 /datum/unit_test/economy_ui_cargo/bundle_department/New()
 	. = ..()
 	var/datum/economy_department/medical = SSeconomy.get_department(ACCOUNT_MED)
 	saved_medical_balance = medical.account.account_balance
+	var/datum/bank_account/cargo_budget = SSeconomy.get_dep_account(ACCOUNT_CAR)
+	saved_cargo_balance = cargo_budget.account_balance
 	medical.bundle_notice_cooldown = 0
 
 /datum/unit_test/economy_ui_cargo/bundle_department/Destroy()
 	var/datum/economy_department/medical = SSeconomy.get_department(ACCOUNT_MED)
 	econ_test_set_balance(medical.account, saved_medical_balance)
+	econ_test_set_balance(SSeconomy.get_dep_account(ACCOUNT_CAR), saved_cargo_balance)
 	medical.bundle_notice_cooldown = 0
 	return ..()
 
@@ -958,9 +962,12 @@
 	TEST_ASSERT_NOTNULL(find_entry(app.budget_data(chief)["bundles"], "uid", bundle.uid), "Окно бюджета медицины не видит её пачку")
 	TEST_ASSERT_NULL(find_entry(app.budget_data(engineering_chief)["bundles"], "uid", bundle.uid), "Окно бюджета инженерии видит пачку медицины")
 
+	var/datum/bank_account/cargo_budget = SSeconomy.get_dep_account(ACCOUNT_CAR)
+	econ_test_set_balance(cargo_budget, 0)
 	econ_test_set_balance(medical.account, bundle.price - 1)
 	press(chief, console, "buy_bundle", list("uid" = "[bundle.uid]", "budget" = 1))
-	TEST_ASSERT(bundle in SSmarket.bundles, "Пачку взяли без денег в бюджете")
+	TEST_ASSERT(bundle in SSmarket.bundles, "Пачку взяли при нехватке денег в обоих бюджетах")
+	TEST_ASSERT_EQUAL(medical.account.account_balance, bundle.price - 1, "Отказ списал деньги медбея")
 	econ_test_set_balance(medical.account, bundle.price + 100)
 	var/orders_before = length(SSshuttle.shoppinglist)
 	press(doctor, request_console, "buy_bundle", list("uid" = "[bundle.uid]", "budget" = 1))

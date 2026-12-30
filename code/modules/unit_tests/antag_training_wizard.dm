@@ -6,9 +6,8 @@
 	return 0
 
 /datum/unit_test/proc/antag_training_spellbook_act(obj/item/spellbook/book, mob/living/user, action, index)
-	usr = user
-	book.Topic("[action]=[index]", list("[action]" = "[index]"))
-	usr = null
+	var/datum/spellbook_entry/entry = book.entries[index]
+	antag_training_machine_act(user, book, "SimpleMenu", action, list("ref" = REF(entry)))
 
 /datum/unit_test/proc/antag_training_spells_learned()
 	. = 0
@@ -113,9 +112,7 @@
 	TEST_ASSERT(body.put_in_hands(scroll), "Маг берёт свиток.")
 	scroll.answer = arena.zones["range"]["name"]
 	var/uses = scroll.uses
-	usr = body
-	scroll.Topic("spell_teleport=1", list("spell_teleport" = "1"))
-	usr = null
+	antag_training_machine_act(body, scroll, "SimpleMenu", "teleport")
 	var/list/zone_names = list()
 	for(var/zone_id in arena.zones)
 		zone_names += arena.zones[zone_id]["name"]

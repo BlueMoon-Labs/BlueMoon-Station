@@ -462,8 +462,10 @@
 	TEST_ASSERT_EQUAL(length(security.requests), 1, "Медик подал заявку в бюджет СБ")
 	budget_press(app, doctor, "select_department", list("id" = ACCOUNT_ENG))
 	TEST_ASSERT_EQUAL(app.current_department(doctor), security, "Сотрудник переключил отдел на консоли бюджета")
-	var/mob/living/carbon/human/captain = make_with_job(/datum/job/captain)
-	budget_press(app, captain, "request", list("pack" = "[arms.type]"))
+	// Капитан получает зарплату в СБ. ГП управляет СБ, но числится в сервисе.
+	var/mob/living/carbon/human/hop = make_with_job(/datum/job/hop)
+	TEST_ASSERT(security.can_manage(hop) && econ_account_of(hop)?.department_id == ACCOUNT_SRV, "Для проверки нужен ГП со счётом сервисного отдела и правом управления СБ")
+	budget_press(app, hop, "request", list("pack" = "[arms.type]"))
 	TEST_ASSERT_EQUAL(length(security.requests), 1, "Права управления позволили подать заявку за чужой отдел")
 	var/obj/machinery/computer/cargo/supply = allocate(/obj/machinery/computer/cargo)
 	var/obj/machinery/computer/cargo/request/request_console = allocate(/obj/machinery/computer/cargo/request)
