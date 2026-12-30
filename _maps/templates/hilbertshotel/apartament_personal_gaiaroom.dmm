@@ -1,0 +1,348 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/turf/closed/wall{
+	icon = 'icons/obj/infinityroom/32x32structure.dmi';
+	icon_state = "wall_n";
+	smooth = 0
+	},
+/area/hilbertshotel)
+"b" = (
+/obj/structure/table/wood,
+/obj/machinery/jukebox/soviet_record_player{
+	pixel_x = 0;
+	pixel_y = 9;
+	layer = 4.1
+	},
+/obj/effect/turf_decal/siding/wood/thin{
+	dir = 10
+	},
+/turf/open/floor/wood/large,
+/area/hilbertshotel)
+"c" = (
+/turf/closed/wall{
+	icon = 'icons/obj/infinityroom/32x32structure.dmi';
+	icon_state = "wall_w";
+	smooth = 0
+	},
+/area/hilbertshotel)
+"d" = (
+/turf/closed/wall{
+	icon = 'icons/obj/infinityroom/32x32structure.dmi';
+	icon_state = "wall_e";
+	smooth = 0
+	},
+/area/hilbertshotel)
+"e" = (
+/turf/closed/wall{
+	icon = 'icons/obj/infinityroom/32x32structure.dmi';
+	icon_state = "wall_s";
+	smooth = 0
+	},
+/area/hilbertshotel)
+"f" = (
+/turf/closed/wall{
+	icon = 'icons/obj/infinityroom/32x32structure.dmi';
+	icon_state = "wall_nw";
+	smooth = 0
+	},
+/area/hilbertshotel)
+"g" = (
+/turf/closed/wall{
+	icon = 'icons/obj/infinityroom/32x32structure.dmi';
+	icon_state = "wall_ne";
+	smooth = 0
+	},
+/area/hilbertshotel)
+"h" = (
+/turf/closed/wall{
+	icon = 'icons/obj/infinityroom/32x32structure.dmi';
+	icon_state = "wall_sw";
+	smooth = 0
+	},
+/area/hilbertshotel)
+"i" = (
+/turf/closed/wall{
+	icon = 'icons/obj/infinityroom/32x32structure.dmi';
+	icon_state = "wall_se";
+	smooth = 0
+	},
+/area/hilbertshotel)
+"j" = (
+/obj/machinery/telecomms/relay/preset/auto,
+/turf/open/floor/catwalk_floor,
+/area/hilbertshotel)
+"n" = (
+/obj/structure/closet/cabinet{
+	pixel_x = -4;
+	pixel_y = 13;
+	density = 0;
+	layer = 3
+	},
+/obj/effect/turf_decal/siding/wood/thin{
+	dir = 9
+	},
+/turf/open/floor/wood/large,
+/area/hilbertshotel)
+"o" = (
+/obj/effect/turf_decal/siding/wood/thin{
+	dir = 2
+	},
+/obj/structure/decorative{
+	desc = "Настенный ковёр с геометрическим узором и золотистой каймой.";
+	icon = 'icons/obj/infinityroom/64x32structure.dmi';
+	icon_state = "wall_rug";
+	pixel_y = -32;
+	name = "wall rug";
+	anchored = 1
+	},
+/obj/structure/bed/medieval{
+	dir = 8
+	},
+/obj/structure/decorative{
+	icon = 'modular_bluemoon/icons/obj/structures_64x64.dmi';
+	icon_state = "bedsheet_1x2";
+	dir = 4;
+	color = "#782a1e";
+	anchored = 1;
+	name = "bedsheet";
+	layer = 4
+	},
+/turf/open/floor/wood/large,
+/area/hilbertshotel)
+"p" = (
+/turf/open/floor/wood/large,
+/area/hilbertshotel)
+"r" = (
+/obj/structure/table/wood{
+	pixel_x = 0;
+	pixel_y = 0
+	},
+/obj/effect/turf_decal/siding/wood/thin{
+	dir = 2
+	},
+/turf/open/floor/wood/large,
+/area/hilbertshotel)
+"s" = (
+/obj/item/flashlight/lamp/green{
+	desc = "Настольная лампа с зелёным абажуром.";
+	pixel_y = 28;
+	pixel_x = 15;
+	light_range = 10;
+	layer = 3.1
+	},
+/obj/structure/dresser{
+	pixel_x = 14;
+	pixel_y = 12;
+	density = 0;
+	layer = 3
+	},
+/obj/effect/turf_decal/siding/wood/thin{
+	dir = 1
+	},
+/turf/open/floor/wood/large,
+/area/hilbertshotel)
+"t" = (
+/turf/closed/indestructible/hoteldoor{
+	icon_state = "wood";
+	icon = 'icons/obj/doors/mineral_doors.dmi'
+	},
+/area/hilbertshotel)
+"u" = (
+/obj/item/toy/plush{
+	name = "3VeZd4";
+	icon_state = "ych";
+	desc = "Creator";
+	anchored = 1;
+	pixel_x = 0;
+	pixel_y = 0
+	},
+/turf/open/floor/catwalk_floor,
+/area/hilbertshotel)
+"E" = (
+/turf/open/space/bluespace,
+/area/hilbertshotel)
+"L" = (
+/obj/effect/turf_decal/siding/wood/thin{
+	dir = 6
+	},
+/turf/open/floor/wood/large,
+/area/hilbertshotel)
+"M" = (
+/obj/structure/decorative{
+	name = "wall photos";
+	desc = "Выцветшие фотографии, открытки и постер музыканта с гитарой, прикреплённые к стене внахлёст.";
+	icon = 'icons/obj/infinityroom/32x32structure.dmi';
+	icon_state = "wall_photos";
+	anchored = 1;
+	density = 0
+	},
+/turf/closed/wall{
+	icon = 'icons/obj/infinityroom/32x32structure.dmi';
+	icon_state = "wall_e";
+	smooth = 0
+	},
+/area/hilbertshotel)
+"P" = (
+/obj/structure/decorative{
+	icon = 'icons/obj/watercloset.dmi';
+	icon_state = "bounty-open";
+	pixel_x = 19;
+	pixel_y = -1;
+	anchored = 1;
+	name = "curtain";
+	color = "#7dbd7f"
+	},
+/obj/structure/decorative{
+	icon = 'icons/obj/infinityroom/32x32structure.dmi';
+	icon_state = "window_n";
+	pixel_x = 19;
+	layer = 2.8;
+	anchored = 1
+	},
+/turf/closed/wall{
+	icon = 'icons/obj/infinityroom/32x32structure.dmi';
+	icon_state = "wall_n";
+	smooth = 0
+	},
+/area/hilbertshotel)
+"Q" = (
+/obj/structure/dresser{
+	pixel_x = 5;
+	pixel_y = 12;
+	layer = 2.8;
+	density = 0
+	},
+/obj/effect/turf_decal/siding/wood/thin{
+	dir = 1
+	},
+/obj/structure/marker_beacon/bronze{
+	light_range = 12;
+	invisibility = 100
+	},
+/turf/open/floor/wood/large,
+/area/hilbertshotel)
+"R" = (
+/obj/effect/turf_decal/siding/wood/thin{
+	dir = 4
+	},
+/turf/open/floor/wood/large,
+/area/hilbertshotel)
+"V" = (
+/obj/effect/turf_decal/siding/wood/thin{
+	dir = 8
+	},
+/turf/open/floor/wood/large,
+/area/hilbertshotel)
+"W" = (
+/obj/structure/showcase/machinery/tv{
+	desc = "Старый телевизор. Кажется, скоро начнётся программа «Время».";
+	dir = 8;
+	pixel_x = 0;
+	pixel_y = 18;
+	density = 0
+	},
+/obj/effect/turf_decal/siding/wood/thin{
+	dir = 5
+	},
+/obj/structure/decorative{
+	icon = 'icons/obj/infinityroom/32x32structure.dmi';
+	icon_state = "framed_portrait";
+	desc = "Фотография в тёмной деревянной рамке.";
+	pixel_y = 13;
+	pixel_x = 32;
+	name = "framed portrait";
+	anchored = 1
+	},
+/obj/structure/decorative{
+	icon = 'icons/obj/smooth_structures/wood_table.dmi';
+	icon_state = "wood_table";
+	anchored = 1;
+	name = "curtain";
+	layer = 2.8;
+	pixel_x = 0;
+	pixel_y = 10
+	},
+/turf/open/floor/wood/large,
+/area/hilbertshotel)
+
+(1,1,1) = {"
+E
+E
+E
+E
+E
+E
+E
+"}
+(2,1,1) = {"
+E
+f
+c
+t
+c
+h
+E
+"}
+(3,1,1) = {"
+E
+P
+n
+V
+b
+e
+E
+"}
+(4,1,1) = {"
+E
+a
+s
+p
+r
+e
+E
+"}
+(5,1,1) = {"
+E
+a
+Q
+p
+o
+e
+E
+"}
+(6,1,1) = {"
+E
+a
+W
+R
+L
+e
+E
+"}
+(7,1,1) = {"
+E
+g
+d
+d
+M
+i
+E
+"}
+(8,1,1) = {"
+E
+E
+j
+u
+E
+E
+E
+"}
+(9,1,1) = {"
+E
+E
+E
+E
+E
+E
+E
+"}
