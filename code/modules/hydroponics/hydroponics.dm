@@ -692,7 +692,7 @@
 
 /obj/machinery/hydroponics/AltClick(mob/user)
 	. = ..()
-	var/warning = alert(user, "Вы уверены, что хотите опустошить питательный резервуар лотка?","Опустошить питательные вещества?", "Да", "Нет")
+	var/warning = tgui_alert(user, "Вы уверены, что хотите опустошить питательный резервуар лотка?", "Опустошить питательные вещества?", list("Да", "Нет"))
 	if(warning == "Да" && user.canUseTopic(src, BE_CLOSE, FALSE, NO_TK))
 		reagents.clear_reagents()
 		to_chat(user, span_warning("Вы опустошаете питательный резервуар [src]."))

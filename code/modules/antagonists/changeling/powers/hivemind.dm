@@ -68,7 +68,7 @@ GLOBAL_LIST_EMPTY(hivemind_bank)
 		to_chat(user, "<span class='notice'>The airwaves already have all of our DNA.</span>")
 		return
 
-	var/chosen_name = input("Select a DNA to channel: ", "Channel DNA", null) as null|anything in names
+	var/chosen_name = tgui_input_list(usr, "Выберите ДНК для передачи:", "Передача ДНК", names, null)
 	if(!chosen_name)
 		return
 
@@ -112,7 +112,7 @@ GLOBAL_LIST_EMPTY(hivemind_bank)
 		to_chat(user, "<span class='notice'>There's no new DNA to absorb from the air.</span>")
 		return
 
-	var/S = input("Select a DNA absorb from the air: ", "Absorb DNA", null) as null|anything in names
+	var/S = tgui_input_list(usr, "Выберите ДНК для поглощения из воздуха:", "Поглощение ДНК", names, null)
 	if(!S)
 		return
 	var/datum/changelingprofile/chosen_prof = names[S]

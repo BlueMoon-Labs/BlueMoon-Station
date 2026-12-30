@@ -30,7 +30,7 @@
 				targets["[T.mob.real_name](as [T.mob.name]) - [T]"] = T
 		else
 			targets["(No Mob) - [T]"] = T
-	var/target = input(src,"Кто получит нашу весть?","Admin PM",null) as null|anything in sort_list(targets)
+	var/target = tgui_input_list(src, "Кто получит нашу весть?", "Личное сообщение администрации", sort_list(targets))
 	cmd_admin_pm(targets[target],null)
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Admin PM") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
@@ -57,9 +57,7 @@
 		islog = FALSE, prefix = "AHELP")
 		AH.typing_admins[usr.ckey] = world.time
 		reply_modal_open = TRUE
-	var/mob/prompt_mob = begin_native_prompt(src)
-	var/msg = input(src,"Сообщение:", "Приватное сообщение [C.holder?.fakekey ? "администрации" : key_name(C, FALSE)].") as message|null
-	end_native_prompt(prompt_mob)
+	var/msg = tgui_input_text(src, "Сообщение:", "Приватное сообщение [C.holder?.fakekey ? "администрации" : key_name(C, FALSE)].", multiline = TRUE, trim_input = FALSE)
 	reply_modal_open = FALSE
 	if (!msg)
 		message_admins("[key_name_admin(src, FALSE)] [ADMIN_FLW(src.mob)] прекратил отвечать на admin help [key_name_admin(C, FALSE)] [ADMIN_FLW(C.mob)].",\
@@ -122,9 +120,7 @@
 		if(!ircreplyamount)	//to prevent people from spamming irc/discord
 			return
 		if(!msg)
-			var/mob/external_prompt_mob = begin_native_prompt(src)
-			msg = input(src,"Сообщение:", "Приватное сообщение для администрации") as message|null
-			end_native_prompt(external_prompt_mob)
+			msg = tgui_input_text(src, "Сообщение:", "Приватное сообщение для администрации", multiline = TRUE, trim_input = FALSE)
 
 		if(!msg)
 			return
@@ -146,9 +142,7 @@
 			if(typing_ticket)
 				reply_modal_open = TRUE
 
-			var/mob/prompt_mob = begin_native_prompt(src)
-			msg = input(src,"Сообщение:", "Приватное сообщение для [recipient.holder?.fakekey ? "администрации" : key_name(recipient, 0, 0)].") as message|null
-			end_native_prompt(prompt_mob)
+			msg = tgui_input_text(src, "Сообщение:", "Приватное сообщение для [recipient.holder?.fakekey ? "администрации" : key_name(recipient, 0, 0)].", multiline = TRUE, trim_input = FALSE)
 			reply_modal_open = FALSE
 			msg = trim(msg)
 			if(!msg)

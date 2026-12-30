@@ -618,8 +618,14 @@
 	SEND_SOUND(M, 'sound/misc/notice2.ogg') //Alerting them to their consideration
 	if(flashwindow)
 		window_flash(M.client)
-	switch(ignore_category ? askuser(M,Question,"Please answer in [DisplayTimeText(poll_time)]!","Yes","No","Never for this round", StealFocus=0, Timeout=poll_time) : askuser(M,Question,"Please answer in [DisplayTimeText(poll_time)]!","Yes","No", StealFocus=0, Timeout=poll_time))
-		if(1)
+	var/list/options = list("Да", "Нет")
+	if(ignore_category)
+		options += "Больше не спрашивать в этом раунде"
+	var/choice = tgui_alert(M, Question, "Ответьте за [DisplayTimeText(poll_time)]", options, timeout = poll_time, autofocus = FALSE)
+	if(QDELETED(M))
+		return
+	switch(choice)
+		if("Да")
 			to_chat(M, "<span class='notice'>Choice registered: Yes.</span>")
 			if(time_passed + poll_time <= world.time)
 				to_chat(M, "<span class='danger'>Sorry, you answered too late to be considered!</span>")
@@ -627,10 +633,10 @@
 				candidates -= M
 			else
 				candidates += M
-		if(2)
+		if("Нет")
 			to_chat(M, "<span class='danger'>Choice registered: No.</span>")
 			candidates -= M
-		if(3)
+		if("Больше не спрашивать в этом раунде")
 			var/list/L = GLOB.poll_ignore[ignore_category]
 			if(!L)
 				GLOB.poll_ignore[ignore_category] = list()
@@ -640,7 +646,7 @@
 		else
 			candidates -= M
 
-/proc/pollGhostCandidates(Question, jobbanType, datum/game_mode/gametypeCheck, be_special_flag = 0, poll_time = 30 SECONDS, ignore_category = null, flashwindow = TRUE, minimum_required = 1, priority_check, poll_header = null, poll_alert_pic = null, additional_jobban = null, be_special_stage = null)
+/proc/pollGhostCandidates(Question, jobbanType, datum/game_mode/gametypeCheck, be_special_flag = 0, poll_time = 30 SECONDS, ignore_category = null, flashwindow = TRUE, minimum_required = 1, priority_check, poll_header = null, poll_alert_pic = null, additional_jobban = null, be_special_stage = ANTAG_STAGE_MIDROUND)
 	if(!isnum(poll_time) || poll_time <= 0)
 		stack_trace("pollGhostCandidates: invalid poll_time ([poll_time]) — check call site argument order; using 30 SECONDS.")
 		poll_time = 30 SECONDS
@@ -671,7 +677,7 @@
 		candidates = get_all_ghost_role_eligible(priority_only = FALSE)
 		return pollCandidates(Question, jobbanType, gametypeCheck, be_special_flag, poll_time, ignore_category, flashwindow, candidates, poll_header, poll_alert_pic, additional_jobban, be_special_stage)
 
-/proc/pollCandidates(Question, jobbanType, datum/game_mode/gametypeCheck, be_special_flag = 0, poll_time = 300, ignore_category = null, flashwindow = TRUE, list/group = null, poll_header = null, poll_alert_pic = null, additional_jobban = null, be_special_stage = null)
+/proc/pollCandidates(Question, jobbanType, datum/game_mode/gametypeCheck, be_special_flag = 0, poll_time = 300, ignore_category = null, flashwindow = TRUE, list/group = null, poll_header = null, poll_alert_pic = null, additional_jobban = null, be_special_stage = ANTAG_STAGE_MIDROUND)
 	var/list/result = list()
 	if(!LAZYLEN(group))
 		return result
@@ -710,6 +716,11 @@
 		null,
 	)
 	listclearnulls(result)
+	if(be_special_flag)
+		// Пока шёл опрос, игрок мог отключить роль или выйти из игры.
+		for(var/mob/candidate as anything in result.Copy())
+			if(QDELETED(candidate) || !candidate.client?.prefs?.antag_preference_enabled_for_stage(be_special_flag, be_special_stage))
+				result -= candidate
 	if(additional_jobban && length(result))
 		// A ban may have been applied while the poll was open.
 		for(var/mob/candidate as anything in result.Copy())

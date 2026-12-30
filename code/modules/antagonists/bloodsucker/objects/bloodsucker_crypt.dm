@@ -236,7 +236,7 @@
 		if(B.lair != get_area(src))
 			to_chat(user, "<span class='danger'>Вы можете активировать эту структуру только в вашем логове: [B.lair].</span>")
 			return
-		switch(alert(user,"Вы уверены, что хотите закрепить эту структуру здесь? Имейте ввиду, что вы не сможете её открепить.", "Закрепить [src]", "Да", "Нет"))
+		switch(tgui_alert(user, "Вы уверены, что хотите закрепить эту структуру здесь? Имейте ввиду, что вы не сможете её открепить.", "Закрепить [src]", list("Да", "Нет")))
 			if("Да")
 				owner = user
 				density = FALSE
@@ -403,7 +403,7 @@
 				alert_text += "\n\nYou will no longer be loyal to the station!"
 			if(SSticker.mode.AmValidAntag(target.mind))  */
 			alert_text += "\n\nВы не потеряете своих текущих целей, но они отойдут на второй план по сравнению с волей вашего нового хозяина!"
-			switch(alert(target, alert_text,"АДСКАЯ БОЛЬ! КОГДА ЖЕ ЭТО ЗАКОНЧИТСЯ?!","Да, Господин!", "НИКОГДА!"))
+			switch(tgui_alert(target, alert_text, "АДСКАЯ БОЛЬ! КОГДА ЖЕ ЭТО ЗАКОНЧИТСЯ?!", list("Да, Господин!", "НИКОГДА!")))
 				if("Да, Господин!")
 					disloyalty_accept(target)
 				else

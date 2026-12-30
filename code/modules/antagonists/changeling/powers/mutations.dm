@@ -287,9 +287,10 @@
 /obj/item/ammo_casing/magic/tentacle
 	name = "tentacle"
 	desc = "Щупальце."
+	icon = 'icons/obj/projectiles.dmi'
+	icon_state = "ling_tentacle_end"
 	projectile_type = /obj/item/projectile/tentacle
 	caliber = "tentacle"
-	icon_state = "tentacle_end"
 	firing_effect_type = null
 	var/obj/item/gun/magic/tentacle/gun //the item that shot it
 
@@ -303,7 +304,7 @@
 
 /obj/item/projectile/tentacle
 	name = "tentacle"
-	icon_state = "tentacle_end"
+	icon_state = "ling_tentacle_end"
 	pass_flags = PASSTABLE
 	damage = 0
 	damage_type = BRUTE
@@ -317,7 +318,7 @@
 
 /obj/item/projectile/tentacle/fire(setAngle)
 	if(firer)
-		chain = firer.Beam(src, icon_state = "tentacle", time = INFINITY, maxdistance = INFINITY, beam_sleep_time = 1)
+		chain = firer.Beam(src, icon_state = "ling_tentacle", time = INFINITY, maxdistance = INFINITY, beam_sleep_time = 1)
 	..()
 
 /obj/item/projectile/tentacle/proc/reset_throw(mob/living/carbon/human/H)
@@ -492,6 +493,10 @@
 	name = "flesh mass"
 	icon_state = "lingspacesuit"
 	desc = "Огромная громоздкая масса органической ткани, устойчивой к давлению и перепадам температур, приспособленная для путешествий в космосе."
+	item_state = "lingspacesuit"
+	lefthand_file = 'icons/mob/inhands/antag/changeling_lefthand.dmi'
+	righthand_file = 'icons/mob/inhands/antag/changeling_righthand.dmi'
+	tail_state = "lingspacesuit"
 	item_flags = DROPDEL
 	clothing_flags = STOPSPRESSUREDAMAGE //Not THICKMATERIAL because it's organic tissue, so if somebody tries to inject something into it, it still ends up in your blood. (also balance but muh fluff)
 	allowed = list(/obj/item/flashlight, /obj/item/tank/internals/emergency_oxygen, /obj/item/tank/internals/oxygen)
@@ -514,6 +519,9 @@
 	name = "flesh mass"
 	icon_state = "lingspacehelmet"
 	desc = "Покрытие из органической ткани, устойчивой к давлению и перепадам температур, с прозрачной хитиновой пластиной спереди."
+	item_state = "lingspacehelmet"
+	lefthand_file = 'icons/mob/inhands/antag/changeling_lefthand.dmi'
+	righthand_file = 'icons/mob/inhands/antag/changeling_righthand.dmi'
 	item_flags = DROPDEL
 	clothing_flags = STOPSPRESSUREDAMAGE
 	armor_type = /datum/armor/spacesuit_changeling
@@ -543,10 +551,14 @@
 
 /obj/item/clothing/suit/armor/changeling
 	name = "chitinous mass"
-	desc = "Прочное твёрдое покрытие из чёрного хитина."
-	icon = 'icons/mob/clothing/suit.dmi' // Плейсхолдер: спрайта нет
+	desc = "Чёрный сегментированный панцирь с острыми хитиновыми гребнями. В зазорах между пластинами медленно перекатываются тускло-багровые мышечные волокна."
+	icon = 'icons/obj/clothing/suits.dmi'
 	icon_state = "lingarmor"
+	item_state = "lingarmor"
+	lefthand_file = 'icons/mob/inhands/antag/changeling_lefthand.dmi'
+	righthand_file = 'icons/mob/inhands/antag/changeling_righthand.dmi'
 	tail_state = "lingarmor"
+	mutantrace_variation = STYLE_DIGITIGRADE
 	item_flags = DROPDEL
 	body_parts_covered = CHEST|GROIN|LEGS|FEET|ARMS|HANDS
 	armor_type = /datum/armor/clothing_changeling
@@ -563,8 +575,12 @@
 
 /obj/item/clothing/head/helmet/changeling
 	name = "chitinous mass"
-	desc = "Прочное твёрдое покрытие из чёрного хитина с прозрачной хитиновой пластиной спереди."
+	desc = "Глухой хитиновый шлем с заострённым лицевым щитком. Под перекрывающимися чёрными пластинами медленно течёт блеклая багровая плоть."
 	icon_state = "lingarmorhelmet"
+	item_state = "lingarmorhelmet"
+	lefthand_file = 'icons/mob/inhands/antag/changeling_lefthand.dmi'
+	righthand_file = 'icons/mob/inhands/antag/changeling_righthand.dmi'
+	mutantrace_variation = STYLE_MUZZLE
 	item_flags = DROPDEL
 	armor_type = /datum/armor/clothing_changeling
 	flags_inv = HIDEEARS|HIDEHAIR|HIDEEYES|HIDEFACIALHAIR|HIDEFACE
@@ -638,8 +654,10 @@
 /obj/item/clothing/gloves/claws
 	name = "claws of doing nothing"
 	desc = "Этого здесь быть не должно."
-	icon_state = "bracers"
-	item_state = "bracers"
+	icon_state = "ling_claws"
+	item_state = "ling_claws"
+	lefthand_file = 'icons/mob/inhands/antag/changeling_lefthand.dmi'
+	righthand_file = 'icons/mob/inhands/antag/changeling_righthand.dmi'
 	transfer_prints = TRUE
 	body_parts_covered = HANDS
 	cold_protection = HANDS
@@ -681,6 +699,8 @@
 	name = "hewn bone gauntlets"
 	icon_state = "ling_gauntlets"
 	item_state = "ling_gauntlets"
+	lefthand_file = 'icons/mob/inhands/antag/changeling_lefthand.dmi'
+	righthand_file = 'icons/mob/inhands/antag/changeling_righthand.dmi'
 	desc = "Грубые кость и хитин, пульсирующие подобием жизни. Отлично подходят для ударов, но не для стрельбы."
 	transfer_prints = TRUE
 	item_flags = DROPDEL // whoops

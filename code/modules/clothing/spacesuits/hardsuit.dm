@@ -136,7 +136,7 @@
 /obj/item/clothing/suit/space/hardsuit/Initialize(mapload)
 	if(jetpack && ispath(jetpack))
 		jetpack = new jetpack(src)
-	allowed += list(/obj/item/device/cooler) // BLUEMOON ADD - на все скафандры есть возможность повесить ПОУ
+	allowed += list(/obj/item/device/cooler, /obj/item/melee/forge, /obj/item/melee/smith) // BLUEMOON ADD - на все скафандры есть возможность повесить ПОУ и кованое оружие
 	return ..()
 
 /obj/item/clothing/suit/space/hardsuit/attackby(obj/item/I, mob/user, params)
@@ -1319,7 +1319,7 @@
 		to_chat(user, "<span class='warning'>You can't do that right now!</span>")
 		return TRUE
 
-	if(alert("Are you sure you want to recolor your armor stripes?", "Confirm Repaint", "Yes", "No") == "Yes")
+	if(tgui_alert(usr, "Перекрасить полосы на броне?", "Подтверждение покраски", list("Да", "Нет")) == "Да")
 		var/energy_color_input = tgui_input_color(usr,"","Choose Energy Color",energy_color)
 		if(energy_color_input)
 			energy_color = sanitize_hexcolor(energy_color_input, desired_format=6, include_crunch=1)

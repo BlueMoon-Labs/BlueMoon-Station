@@ -133,7 +133,7 @@
 	lz_dir = 1
 
 /obj/item/assault_pod/medieval/attack_self(mob/living/user)
-	var/target_area = input(user, "Area to land", "Select a Landing Zone", null) as null|anything in GLOB.teleportlocs
+	var/target_area = tgui_input_list(user, "Выберите область высадки.", "Зона высадки", GLOB.teleportlocs, null)
 	if(!target_area)
 		return
 

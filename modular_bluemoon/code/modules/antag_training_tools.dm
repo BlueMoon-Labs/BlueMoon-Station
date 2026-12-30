@@ -809,7 +809,7 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 	issued_items += WEAKREF(supply)
 	supply_count = length(issued_items)
 
-/datum/antag_training_arena/proc/construction_error(turf/destination, datum/antag_training_session/builder)
+/datum/antag_training_arena/proc/construction_error(turf/destination, datum/antag_training_session/builder, mob/living/ignored_mob)
 	if(finished || resetting)
 		return "Дождитесь окончания сброса полигона."
 	if(supply_count >= limit_for(ANTAG_TRAINING_SUPPLY_LIMIT, builder) || length(placed_structures) >= limit_for(ANTAG_TRAINING_STRUCTURE_LIMIT, builder))
@@ -818,6 +818,8 @@ GLOBAL_LIST_EMPTY(antag_training_gps)
 	if(!isfloorturf(destination) || !owns_area(get_area(destination)) || !zone_id || zone_id == "hub")
 		return "Встаньте в секторе лицом к свободной клетке пола. В центре и переходах установка недоступна."
 	for(var/atom/movable/obstacle in destination)
+		if(obstacle == ignored_mob)
+			continue
 		if(obstacle.density || isliving(obstacle) || isstructure(obstacle) || ismachinery(obstacle))
 			return "Клетка перед вами занята. Повернитесь к свободному месту."
 	return null

@@ -167,6 +167,7 @@
 	set_current(null)
 	set_enslaved_to(null)
 	soulOwner = null
+	QDEL_NULL(forge_codex)
 	return ..()
 
 /datum/mind/proc/set_assigned_heirloom(obj/item/new_heirloom)
@@ -746,9 +747,67 @@
 
 
 /datum/mind/proc/do_edit_objectives_ambitions()
+	if(usr == current)
+		ui_interact(usr)
+		return
 	var/datum/browser/popup = new(usr, "objectives and ambitions", "Objectives and Ambitions")
 	popup.set_content(show_editable_objectives_and_ambitions())
 	popup.open()
+
+/datum/mind/ui_interact(mob/user, datum/tgui/ui)
+	if(user == current)
+		open_simple_menu(user, ui, "Цели и амбиции")
+
+/datum/mind/ui_status(mob/user, datum/ui_state/state)
+	return user?.client && user == current ? UI_INTERACTIVE : UI_CLOSE
+
+/datum/mind/ui_data(mob/user)
+	if(user != current)
+		return list("sections" = list())
+	var/list/sections = list()
+	for(var/datum/antagonist/antagonist as anything in antag_datums)
+		var/list/rows = list(tgui_menu_row("Новая цель", null, list(tgui_menu_button("Запросить", "req_obj_add", list("antag" = REF(antagonist))))))
+		for(var/datum/objective/objective as anything in antagonist.objectives)
+			if(QDELETED(objective))
+				continue
+			rows += list(tgui_menu_row(objective.completed ? "Выполнена" : "Не выполнена", html_decode(strip_html(objective.explanation_text, 0)), list(
+				tgui_menu_button("Запросить удаление", "req_obj_delete", list("antag" = REF(antagonist), "value" = REF(objective))),
+				tgui_menu_button(objective.completed ? "Запросить отмену выполнения" : "Запросить выполнение", "req_obj_completed", list("antag" = REF(antagonist), "value" = REF(objective)))
+			)))
+		for(var/request_id in antagonist.requested_objective_changes)
+			var/list/request = antagonist.requested_objective_changes[request_id]
+			var/request_label
+			switch(request["request"])
+				if(REQUEST_NEW_OBJECTIVE)
+					request_label = "Добавить цель"
+				if(REQUEST_DEL_OBJECTIVE)
+					request_label = "Удалить цель"
+				if(REQUEST_WIN_OBJECTIVE)
+					request_label = "Отметить выполнение"
+				if(REQUEST_LOSE_OBJECTIVE)
+					request_label = "Отменить выполнение"
+			rows += list(tgui_menu_row("Запрос №[request_id]: [request_label]", html_decode(strip_html(request["text"], 0)), list(tgui_menu_button("Отменить запрос", "req_obj_cancel", list("antag" = REF(antagonist), "value" = request_id)))))
+		sections += list(tgui_menu_section("Цели", rows))
+	var/list/ambition_rows = list(tgui_menu_row("Управление", null, list(tgui_menu_button("Добавить амбицию", "add_ambition", disabled = LAZYLEN(ambitions) >= CONFIG_GET(number/max_ambitions)), tgui_menu_button("Напомнить администрации", "req_obj_ping"))))
+	for(var/index in 1 to LAZYLEN(ambitions))
+		ambition_rows += list(tgui_menu_row("Амбиция №[index]", html_decode(strip_html(ambitions[index], 0)), list(
+			tgui_menu_button("Изменить", "edit_ambition", list("value" = index)),
+			tgui_menu_button("Удалить", "remove_ambition", list("value" = index))
+		)))
+	sections += list(tgui_menu_section("Амбиции персонажа", ambition_rows))
+	return list("sections" = sections)
+
+/datum/mind/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(..() || usr != current)
+		return
+	if(!(action in list("add_ambition", "edit_ambition", "remove_ambition", "req_obj_ping", "req_obj_add", "req_obj_delete", "req_obj_completed", "req_obj_cancel")))
+		return
+	// Только известные игровые действия; прежний обработчик сохраняет проверки роли, ссылок и задержек.
+	var/list/command = list()
+	command[action] = isnull(params["value"]) ? "1" : "[params["value"]]"
+	command["target_antag"] = params["antag"]
+	Topic(null, command)
+	return TRUE
 
 
 GLOBAL_VAR_INIT(requested_objective_uid, 0)
@@ -951,7 +1010,7 @@ GLOBAL_LIST(objective_choices)
 			message_admins("[ADMIN_TPMONTY(usr)] attempted to remove an ambition with and invalid ambition_index ([ambition_index]). Possible HREF exploit.")
 			return
 		var/old_ambition = ambitions[ambition_index]
-		if(alert(usr, "Are you sure you want to delete this ambition?", "Delete ambition", "Yes", "No") != "Yes")
+		if(tgui_alert(usr, "Удалить это стремление?", "Удаление стремления", list("Да", "Нет")) != "Да")
 			return
 		if(!check_rights(R_ADMIN, FALSE))
 			if(usr != current)
@@ -1055,7 +1114,7 @@ GLOBAL_LIST(objective_choices)
 			return
 		if(!GLOB.objective_player_choices)
 			populate_objective_player_choices()
-		var/choice = input("Select desired objective type:", "Objective type") as null|anything in GLOB.objective_player_choices
+		var/choice = tgui_input_list(usr, "Выберите нужный тип цели:", "Тип цели", GLOB.objective_player_choices)
 		var/selected_type = GLOB.objective_player_choices[choice]
 		if(!selected_type)
 			return
@@ -1096,7 +1155,7 @@ GLOBAL_LIST(objective_choices)
 			to_chat(usr, "<span class='warning'>No requested objective change found. Perhaps it was deleted already?</span>")
 			do_edit_objectives_ambitions()
 			return
-		if(alert(usr, "Are you sure you want to delete this change request?", "Delete change request", "Yes", "No") != "Yes")
+		if(tgui_alert(usr, "Удалить этот запрос на изменение?", "Удаление запроса", list("Да", "Нет")) != "Да")
 			return
 		if(usr != current)
 			return
@@ -1153,7 +1212,7 @@ GLOBAL_LIST(objective_choices)
 			matching_request = TRUE
 			break
 		if(matching_request)
-			if(alert(usr, "There is already a change request tied to this objective waiting to be processed. Adding this request will delete the old ones.", "Delete matching objective requests?", "Yes", "No") != "Yes")
+			if(tgui_alert(usr, "Для этой цели уже есть необработанный запрос на изменение. Новый запрос удалит прежние. Продолжить?", "Замена запросов", list("Да", "Нет")) != "Да")
 				do_edit_objectives_ambitions()
 				return
 			if(usr != current)
@@ -1214,7 +1273,7 @@ GLOBAL_LIST(objective_choices)
 			matching_request = TRUE
 			break
 		if(matching_request)
-			if(alert(usr, "There is already a change request tied to this objective waiting to be processed. Adding this request will delete the old ones.", "Delete matching objective requests?", "Yes", "No") != "Yes")
+			if(tgui_alert(usr, "Для этой цели уже есть необработанный запрос на изменение. Новый запрос удалит прежние. Продолжить?", "Замена запросов", list("Да", "Нет")) != "Да")
 				return
 			if(usr != current)
 				return
@@ -1248,7 +1307,7 @@ GLOBAL_LIST(objective_choices)
 			to_chat(usr, "<span class='warning'>Mind is not under a cooldown.</span>")
 			do_edit_objectives_ambitions()
 			return
-		if(alert(usr, "Are you sure you want reset this cooldown, letting the user ping the admins again?", "Clear ping cooldown", "Yes", "No") != "Yes")
+		if(tgui_alert(usr, "Сбросить задержку и разрешить игроку снова уведомить администраторов?", "Сброс задержки уведомления", list("Да", "Нет")) != "Да")
 			do_edit_objectives_ambitions()
 			return
 		if(!check_rights(R_ADMIN))
@@ -1284,7 +1343,7 @@ GLOBAL_LIST(objective_choices)
 			do_edit_objectives_ambitions()
 			to_chat(usr, "<span class='warning'>This is not an editable request. How did you even got here?</span>")
 			return
-		switch(alert(usr, "Do you want to edit the requested objective type or text?", "Edit requested objective", "Type", "Text", "Cancel"))
+		switch(tgui_alert(usr, "Изменить тип или текст запрошенной цели?", "Редактирование запрошенной цели", list("Type", "Text", "Cancel")))
 			if("Type")
 				if(!check_rights(R_ADMIN))
 					return
@@ -1297,7 +1356,7 @@ GLOBAL_LIST(objective_choices)
 					do_edit_objectives_ambitions()
 					return
 				var/datum/objective/type_cast = requested_obj_change["target"]
-				var/selected_type = input("Select new requested objective type:", "Requested Objective type", initial(type_cast.name)) as null|anything in GLOB.objective_choices
+				var/selected_type = tgui_input_list(usr, "Выберите новый тип запрошенной цели:", "Тип запрошенной цели", GLOB.objective_choices, initial(type_cast.name))
 				selected_type = GLOB.objective_choices[selected_type]
 				if(!selected_type)
 					return
@@ -1377,7 +1436,7 @@ GLOBAL_LIST(objective_choices)
 			else
 				to_chat(usr, "<span class='warning'>Invalid request type.</span>")
 				return
-		if(alert(usr, "Are you sure you want to approve this objective change?", "Approve objective change", "Yes", "No") != "Yes")
+		if(tgui_alert(usr, "Одобрить это изменение цели?", "Одобрение изменения", list("Да", "Нет")) != "Да")
 			return
 		if(!check_rights(R_ADMIN))
 			return
@@ -1492,7 +1551,7 @@ GLOBAL_LIST(objective_choices)
 		objective_to_toggle.completed = !objective_to_toggle.completed
 		message_admins("[key_name_admin(usr)] toggled the win state for [current]'s objective: [objective_to_toggle.explanation_text]")
 		log_admin("[key_name(usr)] toggled the win state for [current]'s objective: [objective_to_toggle.explanation_text]")
-		if(alert(usr, "Would you like to alert the player of the change?", "Deny objective", "Yes", "No") == "Yes")
+		if(tgui_alert(usr, "Уведомить игрока об изменении?", "Отклонение цели", list("Да", "Нет")) == "Да")
 			to_chat(current, "[objective_to_toggle.completed ? "<span class='boldnotice'>" : "<span class='boldwarning'>"]Your objective status has changed!</span>")
 		do_edit_objectives_ambitions()
 		return
@@ -1516,7 +1575,7 @@ GLOBAL_LIST(objective_choices)
 			do_edit_objectives_ambitions()
 			to_chat(usr, "<span class='warning'>Invalid objective reference.</span>")
 			return
-		if(alert(usr, "Are you sure you want to delete this objective?", "Delete objective", "Yes", "No") != "Yes")
+		if(tgui_alert(usr, "Удалить эту цель?", "Удаление цели", list("Да", "Нет")) != "Да")
 			return
 		if(!check_rights(R_ADMIN))
 			return
@@ -1571,7 +1630,7 @@ GLOBAL_LIST(objective_choices)
 		A.admin_remove(usr)
 
 	if (href_list["role_edit"])
-		var/new_role = input("Select new role", "Assigned role", assigned_role) as null|anything in get_all_jobs()
+		var/new_role = tgui_input_list(usr, "Выберите новую роль.", "Назначенная роль", get_all_jobs(), assigned_role)
 		if (!new_role)
 			return
 		assigned_role = new_role
@@ -1612,7 +1671,7 @@ GLOBAL_LIST(objective_choices)
 					if(1)
 						target_antag = antag_datums[1]
 					else
-						var/datum/antagonist/target = input("Which antagonist gets the objective:", "Antagonist", "(new custom antag)") as null|anything in antag_datums + "(new custom antag)"
+						var/datum/antagonist/target = tgui_input_list(usr, "Какому антагонисту назначить цель?", "Антагонист", antag_datums + "(new custom antag)", "(new custom antag)")
 						if (QDELETED(target))
 							return
 						else if(target == "(new custom antag)")
@@ -1627,7 +1686,7 @@ GLOBAL_LIST(objective_choices)
 		if(old_objective && GLOB.objective_choices[old_objective.name])
 			def_value = old_objective.name
 
-		var/selected_type = input("Select objective type:", "Objective type", def_value) as null|anything in GLOB.objective_choices
+		var/selected_type = tgui_input_list(usr, "Выберите тип цели:", "Тип цели", GLOB.objective_choices, def_value)
 		selected_type = GLOB.objective_choices[selected_type]
 
 		if (!selected_type)
@@ -1678,7 +1737,7 @@ GLOBAL_LIST(objective_choices)
 				choices[initial(t.employer)] = C
 		var/datum/antagonist/traitor/T = locate(href_list["target_antag"]) in antag_datums
 		if(T)
-			var/selected_type = input("Select traitor class:", "Traitor class", T.traitor_kind.employer) as null|anything in choices
+			var/selected_type = tgui_input_list(usr, "Выберите класс предателя:", "Класс предателя", choices, T.traitor_kind.employer)
 			selected_type = choices[selected_type]
 			T.set_traitor_kind(selected_type)
 
@@ -1739,7 +1798,7 @@ GLOBAL_LIST(objective_choices)
 				if(check_rights(R_FUN, 0))
 					var/datum/component/uplink/U = find_syndicate_uplink()
 					if(U)
-						var/crystals = input("Amount of telecrystals for [key]","Syndicate uplink", U.telecrystals) as null | num
+						var/crystals = tgui_input_number(usr, "Количество телекристаллов для [key]:", "Аплинк Синдиката", U.telecrystals)
 						if(!isnull(crystals))
 							U.telecrystals = crystals
 							message_admins("[key_name_admin(usr)] changed [current]'s telecrystal count to [crystals].")

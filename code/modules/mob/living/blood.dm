@@ -34,6 +34,15 @@
 		to_chat(src, "<span class='warning'>The blood soaks through your bandage.</span>")
 
 
+/// За тик усваивается до одной единицы перелитой крови.
+/mob/living/carbon/human/proc/integrate_blood()
+	if(integrating_blood <= 0)
+		return
+	var/amount = min(integrating_blood, 1)
+	integrating_blood -= amount
+	if(blood_volume < BLOOD_VOLUME_MAXIMUM)
+		blood_volume = min(BLOOD_VOLUME_MAXIMUM, blood_volume + amount)
+
 // Takes care blood loss and regeneration
 /mob/living/carbon/human/handle_blood(delta_time, times_fired)
 
@@ -45,12 +54,7 @@
 
 	if(bodytemperature >= TCRYO && !(HAS_TRAIT(src, TRAIT_HUSK))) //cryosleep or husked people do not pump the blood.
 		if(dna.species.handle_blood(src, delta_time, times_fired)) // if this returns TRUE, then the species is not handling blood itself and we can control everything
-			if(integrating_blood > 0)
-				var/blood_integrated = max(integrating_blood - 1, 0)
-				var/blood_diff = integrating_blood - blood_integrated
-				integrating_blood = blood_integrated
-				if(blood_volume < BLOOD_VOLUME_MAXIMUM)
-					blood_volume += blood_diff
+			integrate_blood()
 
 			// BLUEMOON ADD START - роботы не восстанавливают кровь привычными путями
 			if(HAS_TRAIT(src, TRAIT_ROBOTIC_ORGANISM))

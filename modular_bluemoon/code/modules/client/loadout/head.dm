@@ -1,3 +1,7 @@
+/datum/gear/head/akula_helmet
+	name = "Shoredress Helmet"
+	path = /obj/item/clothing/head/bm/akula_helmet
+
 /datum/gear/head/beret_hca
     name = "HCA beret"
     subcategory = LOADOUT_SUBCATEGORY_HEAD_GENERAL

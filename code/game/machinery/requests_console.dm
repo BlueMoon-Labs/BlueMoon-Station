@@ -217,7 +217,7 @@ GLOBAL_LIST_EMPTY(allConsoles)
 			if(isliving(usr))
 				var/mob/living/L = usr
 				message = L.treat_message(message)
-			priority_announce(message, "[get_ru_department()] Объявляет (— [usr.name])", 'sound/announcer/tonelow.ogg', "RequestsConsole", has_important_message = TRUE)
+			priority_announce(message, "[usr.name] — [get_ru_department()]", 'sound/announcer/tonelow.ogg', "RequestsConsole", has_important_message = TRUE, speaker = usr)
 			GLOB.news_network.SubmitArticle(message, department, "Станционные Объявления", null)
 			usr.log_talk(message, LOG_SAY, tag = "station announcement from [src]")
 			message_admins("[ADMIN_LOOKUPFLW(usr)] has made a station announcement from [src] at [AREACOORD(usr)].")

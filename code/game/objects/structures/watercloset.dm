@@ -392,7 +392,7 @@
 			groin_scale_y = max(groin_scale_y, clamp(penis.length / COCK_SIZE_DEF, 1.35, 2.5))
 		var/obj/item/organ/genital/testicles/testicles = human_owner.getorganslot(ORGAN_SLOT_TESTICLES)
 		if(testicles)
-			var/testicle_size = clamp((testicles.size - BALLS_SIZE_MIN) / (BALLS_SIZE_MAX - BALLS_SIZE_MIN), 0, 1)
+			var/testicle_size = clamp((testicles.size - BALLS_SIZE_MIN) / (BALLS_SIZE_NEW_MAX - BALLS_SIZE_MIN), 0, 1)
 			groin_scale_x = max(groin_scale_x, 1.2 + testicle_size * 0.4)
 			groin_scale_y = max(groin_scale_y, 1.35 + testicle_size * 0.3)
 	var/matrix/chest_transform = matrix()

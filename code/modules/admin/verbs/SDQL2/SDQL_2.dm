@@ -196,15 +196,20 @@
 		state = SDQL2_STATE_ERROR;\
 		CRASH("SDQL2 fatal error");};
 
-/client/proc/SDQL2_query(query_text as message)
+/client/proc/SDQL2_query(query_text = null)
 	set category = "Debug.6) Tweak"
 	if(!check_rights(R_DEBUG))  //Shouldn't happen... but just to be safe.
 		message_admins("<span class='danger'>ERROR: Non-admin [key_name(usr)] attempted to execute a SDQL query!</span>")
 		log_admin("Non-admin [key_name(usr)] attempted to execute a SDQL query!")
 		return FALSE
-	// Показываем сам запрос в нативном окне и сверяем права после подтверждения.
-	var/prompt = tgui_alert(usr, "Выполнить запрос SDQL2?\n\n[query_text]", "SDQL2", list("Выполнить", "Отмена"), strict_byond = TRUE)
-	if(prompt != "Выполнить" || !check_rights(R_DEBUG))
+	var/datum/admins/action_holder = holder
+	if(isnull(query_text))
+		query_text = tgui_input_text(src, "Введите запрос SDQL2.", "Запрос SDQL2", multiline = TRUE, trim_input = FALSE)
+	if(isnull(query_text) || !action_holder?.can_continue_admin_action(src, R_DEBUG))
+		return
+	// Показываем сам запрос в TGUI и сверяем права после подтверждения.
+	var/prompt = tgui_alert(usr, "Выполнить запрос SDQL2?\n\n[query_text]", "SDQL2", list("Выполнить", "Отмена"))
+	if(prompt != "Выполнить" || !action_holder?.can_continue_admin_action(src, R_DEBUG))
 		return
 	var/list/results = world.SDQL2_query(query_text, key_name_admin(usr), "[key_name(usr)]")
 	if(length(results) == 3)

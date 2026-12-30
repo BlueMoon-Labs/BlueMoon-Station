@@ -489,7 +489,7 @@
 		return
 
 	if(istype(O, /obj/item/pen))
-		var/choice = input("What would you like to change?") in list("Plant Name", "Seed Description", "Product Description", "Cancel")
+		var/choice = tgui_input_list(usr, "Что вы хотите изменить?", "Изменение растения", list("Plant Name", "Seed Description", "Product Description", "Cancel"), localize = TRUE)
 		if(!user.canUseTopic(src, BE_CLOSE))
 			return
 		switch(choice)

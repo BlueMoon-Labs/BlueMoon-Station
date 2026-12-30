@@ -675,7 +675,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/revolver/Dies_Irae/maghlar)
 	if(!can_use(usr))
 		return
 
-	var/phrase = input("Какую фразу вы хотите сказать через преобразователь в маске?","") as text
+	var/phrase = tgui_input_text(usr, "Какую фразу вы хотите сказать через преобразователь в маске?", "", trim_input = FALSE)
 	phrase = reject_bad_text(phrase)
 	if(!phrase)
 		return

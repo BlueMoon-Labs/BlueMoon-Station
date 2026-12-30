@@ -133,7 +133,7 @@
   */
 
 /datum/wound/proc/apply_wound(obj/item/bodypart/L, silent = FALSE, datum/wound/old_wound = null, smited = FALSE)
-	if(!istype(L) || !L.owner || !(L.body_zone in viable_zones) || isalien(L.owner) || !L.is_organic_limb())
+	if(!istype(L) || !L.owner || HAS_TRAIT(L.owner, TRAIT_NEVER_WOUNDED) || !(L.body_zone in viable_zones) || isalien(L.owner) || !L.is_organic_limb())
 		qdel(src)
 		return
 
@@ -198,6 +198,13 @@
 /// и подписку на удаление жертвы. Поэтому связь восстанавливается напрямую.
 /datum/wound/proc/reattach_to_victim(mob/living/carbon/new_victim)
 	if(QDELETED(new_victim) || QDELETED(limb))
+		return
+	if(HAS_TRAIT(new_victim, TRAIT_NEVER_WOUNDED))
+		// При отсоединении рана уже снята с донора.
+		victim = null
+		LAZYREMOVE(limb.wounds, src)
+		limb.update_wounds()
+		qdel(src)
 		return
 	if(victim && victim != new_victim)
 		UnregisterSignal(victim, COMSIG_PARENT_QDELETING)

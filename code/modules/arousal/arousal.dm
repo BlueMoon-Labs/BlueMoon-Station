@@ -18,7 +18,7 @@
 	set name = "Toggle undergarments"
 	set category = "IC"
 
-	var/confirm = input(src, "Select what part of your form to alter", "Undergarment Toggling") as null|anything in list("Top", "Bottom", "Socks", "All")
+	var/confirm = tgui_input_list(src, "Выберите часть одежды для переключения.", "Нижнее бельё", list("Top", "Bottom", "Socks", "All"), localize = TRUE)
 	if(!confirm)
 		return
 	if(confirm == "Top")
@@ -337,7 +337,7 @@
 		else
 		// BLUEMOON EDIT END
 			to_chat(src,"<span class='notice'>Ожидание согласия...</span>")
-			var/consenting = alert(target, "Вы хотите, чтобы [src] кончил[src.ru_a()] [covering ? "на вас" : "совместно с вами"]?","Механика Кульминации","Да","Нет")
+			var/consenting = tgui_alert(target, "Вы хотите, чтобы [src] кончил[src.ru_a()] [covering ? "на вас" : "совместно с вами"]?", "Механика Кульминации", list("Да", "Нет"))
 			if(consenting == "Да")
 				return target
 			else
@@ -487,7 +487,9 @@
 			if(picked_organ)
 				var/mob/living/partner = pick_partner() //Get someone
 				if(partner && in_range(src, partner))
-					var/spillage = alert(src, "Кончить внутрь?", "При возможности", "Да", "Нет")
+					var/spillage = tgui_alert(src, "Кончить внутрь?", "При возможности", list("Да", "Нет"))
+					if(isnull(spillage))
+						return
 					if(in_range(src, partner))
 						mob_climax_partner(picked_organ, partner, spillage == "Нет" ? TRUE : FALSE, Lgen = pick_receiving_organ(partner))
 		if("Наполнить контейнер половыми жидкостями")

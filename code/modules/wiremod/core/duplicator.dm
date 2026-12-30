@@ -204,18 +204,19 @@ GLOBAL_LIST_INIT(circuit_dupe_whitelisted_types, list(
 
 	if(!check_rights(R_VAREDIT))
 		return
+	var/datum/admins/action_holder = holder
 
 	var/list/errors = list()
 
-	var/option = alert(usr, "Load by file or direct input?", "Load by file or string", "File", "Direct Input")
+	var/option = tgui_alert(usr, "Загрузить из файла или ввести напрямую?", "Способ загрузки", list("File", "Direct Input"))
 	var/txt
 	switch(option)
 		if("File")
-			txt = file2text(tgui_input_num(usr, "Input File") as file|null)
+			txt = file2text(input(src, "Выберите файл схемы.", "Загрузка схемы") as file|null)
 		if("Direct Input")
-			txt = tgui_input_num(usr, "Input JSON", "Input JSON") as text|null
+			txt = tgui_input_text(src, "Введите JSON схемы.", "Загрузка схемы", trim_input = FALSE)
 
-	if(!txt)
+	if(!txt || !action_holder?.can_continue_admin_action(src, R_VAREDIT) || !mob)
 		return
 
 	var/obj/item/integrated_circuit/loaded/circuit = new(mob.drop_location())

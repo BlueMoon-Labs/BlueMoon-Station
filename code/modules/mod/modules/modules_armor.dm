@@ -1,14 +1,12 @@
 /obj/item/mod/control
-	// Оттенки броневых пластин по скинам: первый — основной тон пластин,
-	// второй — акцент (заклёпки и центральные вставки; обычно совпадает
-	// с цветом визора скина). Подобраны по палитре спрайтов скинов,
-	// генератор: tools/dmi/generate_mod_armor.py --tints
+	// Первый цвет задаёт тон пластин, второй — подсветку в цвет визора скина.
 	var/static/list/armor_plate_tints = list(
 		"InteQ" = list("#3a3f63", "#e6b34d"),
 		"admiral" = list("#4a4a4f", "#e6ba78"),
 		"admiral-cybersun" = list("#5c6068", "#e6ba78"),
 		"advanced" = list("#a7adb5", "#e67c35"),
 		"anom_arch" = list("#3f7777", "#4de6e6"),
+		"anom_arch_humanoid" = list("#3f7777", "#4de6e6"),
 		"apocryphal" = list("#3f4356", "#e62e2e"),
 		"armolex" = list("#3d4148", "#b624e6"),
 		"armolex_so" = list("#46536b", "#6bc7e6"),
@@ -64,8 +62,8 @@
 		var/obj/item/mod/module/armor/armor_module = module
 		if(armor_module.armor_module_type)
 			armor_count++
-			if(armor_count >= 2)
-				return 2
+			if(armor_count >= MOD_ARMOR_HEAVY)
+				return MOD_ARMOR_HEAVY
 	return armor_count
 
 /obj/item/mod/control/proc/get_armor_plate_overlays(part_state, tier, use_anthro_overlay, skin_override)
@@ -82,6 +80,9 @@
 	plate.appearance_flags |= RESET_COLOR
 	plate.color = tints[1]
 	. += plate
+	// У лёгкой нагрудной пластины нет подсветки.
+	if(tier == MOD_ARMOR_LIGHT && part_state == "chestplate")
+		return
 	var/mutable_appearance/accent = mutable_appearance(file_to_use, "armor[tier]-[part_state]-accent")
 	accent.appearance_flags |= RESET_COLOR
 	accent.color = tints[2]
@@ -134,7 +135,7 @@
 		if(mod)
 			var/tier = mod.get_armor_visual_tier()
 			if(tier)
-				. += span_notice("На костюме установлены броневые пластины: [tier == 2 ? "полный комплект" : "лёгкий комплект"].")
+				. += span_notice("На костюме установлены броневые пластины: [tier == MOD_ARMOR_HEAVY ? "полный комплект" : "лёгкий комплект"].")
 		return
 	. += span_boldnotice("<hr><center>Доступные варианты армирования</center>")
 	. += "Пригодные для защиты от угроз материалы:"

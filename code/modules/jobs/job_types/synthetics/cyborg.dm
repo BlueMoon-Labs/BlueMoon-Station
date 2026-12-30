@@ -21,7 +21,7 @@
 /datum/job/cyborg/equip(mob/living/carbon/human/H, visualsOnly = FALSE, announce = TRUE, latejoin = FALSE, datum/outfit/outfit_override = null, client/preference_source = null)
 	if(visualsOnly)
 		return
-	return H.Robotize(FALSE, latejoin)
+	return H.Robotize(FALSE, latejoin, preference_source)
 
 /datum/job/cyborg/after_spawn(mob/living/silicon/robot/R, client/player_client)
 	. = ..()

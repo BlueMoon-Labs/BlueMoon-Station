@@ -52,6 +52,7 @@
 @include meta.load-css('./interfaces/HairPaint.scss');
 @include meta.load-css('../interfaces/AiOverhaul/AiOS.scss');
 @include meta.load-css('./interfaces/CharacterSetup.scss');
+@include meta.load-css('./interfaces/Uplink.scss');
 @include meta.load-css('./interfaces/AntagInfoBloodBrother.scss');
 @include meta.load-css('./interfaces/AntagTraining.scss');
 @include meta.load-css('./interfaces/ListInput.scss');
@@ -65,18 +66,16 @@
 @include meta.load-css('./interfaces/ArcadeOrionTrail.scss');
 @include meta.load-css('./interfaces/ArcadeTetris.scss');
 @include meta.load-css('./interfaces/NtosSnake.scss');
+@include meta.load-css('./interfaces/NtosPong.scss');
 @include meta.load-css('./interfaces/NtosMinesweeper.scss');
 @include meta.load-css('./interfaces/NtosMessenger.scss');
 @include meta.load-css('./interfaces/CrewManifest.scss');
 @include meta.load-css('./interfaces/CrewConsole.scss');
 @include meta.load-css('./interfaces/StationMinimap.scss');
-@include meta.load-css('./interfaces/ExperimentConfigure.scss');
 @include meta.load-css('./interfaces/NuclearBomb.scss');
 @include meta.load-css('./interfaces/Paper.scss');
-@include meta.load-css('./interfaces/Roulette.scss');
 @include meta.load-css('./interfaces/SlotMachine.scss');
 @include meta.load-css('./interfaces/Safe.scss');
-@include meta.load-css('./interfaces/TachyonArray.scss');
 @include meta.load-css('./interfaces/Techweb.scss');
 @include meta.load-css('./interfaces/SecurityRecords.scss');
 @include meta.load-css('./interfaces/MedalsViewer.scss');

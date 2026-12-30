@@ -31,9 +31,15 @@ GLOBAL_VAR_INIT(primary_data_core, null)
 	var/power_modifier = 1
 	/// Физическая резервная батарея ядра.
 	var/obj/item/stock_parts/cell/integrated_battery
+	// Если в ядре несколько ИИ, показываем последний выбранный экран.
+	var/datum/weakref/displayed_ai_ref
+	// После криосна ядро вне стартовой точки доступно до следующего заселения.
+	var/released_for_latejoin = FALSE
 
 /obj/machinery/ai/data_core/Initialize(mapload)
 	. = ..()
+	for(var/obj/structure/ai_core/latejoin_inactive/placeholder in get_turf(src))
+		qdel(placeholder)
 	GLOB.data_cores += src
 	if(primary && !GLOB.primary_data_core)
 		GLOB.primary_data_core = src
@@ -54,12 +60,27 @@ GLOBAL_VAR_INIT(primary_data_core, null)
 		GLOB.primary_data_core = null
 
 	for(var/mob/living/silicon/ai/AI in contents)
+		AI.last_used_data_core = null
+		if(AI.stat == DEAD)
+			if(!AI.preserve_neural_state())
+				qdel(AI)
+			continue
 		if(!AI.relocate())
-			AI.forceMove(get_turf(src))
+			// До истечения срока восстановления в мире нет второго физического ядра.
+			AI.forceMove(new /obj/effect/ai_failover(get_turf(src)))
 
 	QDEL_NULL(integrated_battery)
 
 	return ..()
+
+/obj/effect/ai_failover
+	invisibility = INVISIBILITY_ABSTRACT
+	anchored = TRUE
+
+/obj/effect/ai_failover/Exited(atom/movable/gone, direction)
+	. = ..()
+	if(isAI(gone))
+		qdel(src)
 
 /obj/machinery/ai/data_core/on_deconstruction()
 	. = ..()
@@ -89,8 +110,9 @@ GLOBAL_VAR_INIT(primary_data_core, null)
 	. = ..()
 	if(istype(arrived, /obj/item/stock_parts/cell))
 		integrated_battery = arrived
-	if(isAI(arrived) && uses_glados_appearance())
-		update_appearance(UPDATE_ICON_STATE)
+	if(isAI(arrived))
+		released_for_latejoin = FALSE
+		update_appearance()
 
 /obj/machinery/ai/data_core/Exited(atom/movable/gone, direction)
 	. = ..()
@@ -99,8 +121,10 @@ GLOBAL_VAR_INIT(primary_data_core, null)
 		neural_backup = null
 	if(gone == integrated_battery)
 		integrated_battery = null
-	if(isAI(gone) && uses_glados_appearance())
-		update_appearance(UPDATE_ICON_STATE)
+	if(isAI(gone) && !QDELETED(src))
+		if(displayed_ai_ref?.resolve() == gone)
+			displayed_ai_ref = null
+		update_appearance()
 
 /obj/machinery/ai/data_core/examine(mob/user)
 	. = ..()
@@ -211,8 +235,11 @@ GLOBAL_VAR_INIT(primary_data_core, null)
 		return
 	if(user.control_disabled || !user.in_network_core())
 		return
-	if((user in src))
-		return ..()
+	if(user.loc == src)
+		if(uses_glados_appearance())
+			return ..()
+		user.pick_icon()
+		return
 	if(!can_accept_shunt(user))
 		balloon_alert(user, "ядро недоступно!")
 		return ..()
@@ -308,6 +335,9 @@ GLOBAL_VAR_INIT(primary_data_core, null)
 		return TRUE
 	return integrated_battery?.charge >= active_power_usage * CELL_POWERUSE_MULTIPLIER
 
+/obj/machinery/ai/data_core/proc/can_accept_latejoin()
+	return !neural_backup && !(locate(/mob/living/silicon/ai) in src) && can_transfer_ai()
+
 /** Проверяет готовность ядра принять ИИ; не выполняет сам перенос. */
 /obj/machinery/ai/data_core/proc/can_transfer_ai()
 	if(machine_stat & (BROKEN|EMPED) || !has_power())
@@ -350,9 +380,56 @@ GLOBAL_VAR_INIT(primary_data_core, null)
 			operator = locate(/mob/living/silicon/ai) in src
 		icon_state = get_glados_core_icon_state(operator)
 		return
-	if(icon == APERTURE_GLADOS_ICON)
-		icon = initial(icon)
-	icon_state = online ? base_icon_state : "[base_icon_state]-offline"
+	if(!panel_open)
+		var/mob/living/silicon/ai/pilot = display_operator()
+		if(pilot?.core_offline_state)
+			icon = pilot.icon
+			icon_state = online ? pilot.icon_state : pilot.core_offline_state
+			return
+	icon = initial(icon)
+	icon_state = panel_open ? "[base_icon_state]-open" : (online ? base_icon_state : "[base_icon_state]-offline")
+
+/obj/machinery/ai/data_core/proc/display_operator()
+	var/mob/living/silicon/ai/operator = displayed_ai_ref?.resolve()
+	if(operator?.loc == src)
+		return operator
+	return locate(/mob/living/silicon/ai) in src
+
+/obj/machinery/ai/data_core/update_overlays()
+	. = ..()
+	if(icon_state != base_icon_state || uses_glados_appearance())
+		return
+	var/mob/living/silicon/ai/operator = display_operator()
+	if(operator?.core_screen)
+		. += operator.core_screen
+
+/mob/living/silicon/ai
+	var/mutable_appearance/core_screen
+	var/mutable_appearance/core_portrait
+	var/core_offline_state
+
+/mob/living/silicon/ai/proc/refresh_core_screen()
+	core_screen = core_offline_state ? null : build_core_screen()
+	var/obj/machinery/ai/data_core/core = loc
+	if(istype(core))
+		if(stat != DEAD)
+			core.displayed_ai_ref = WEAKREF(src)
+		core.update_appearance(UPDATE_ICON)
+
+// Сохраняем все кадры дисплея без рамки старого корпуса. Окно нового ядра занимает x=11..22, y=13..20.
+/mob/living/silicon/ai/proc/build_core_screen()
+	var/icon/display
+	if(core_portrait && icon_state == "ai-portrait-active")
+		display = icon(core_portrait.icon)
+	else
+		display = icon(icon, icon_state, SOUTH)
+		display.Crop(5, 5, 28, 28)
+	display.Scale(12, 8)
+	// Оставляем скруглённые углы корпуса видимыми.
+	for(var/x_pos in list(1, 12))
+		display.DrawBox(null, x_pos, 1, x_pos, 1)
+		display.DrawBox(null, x_pos, 8, x_pos, 8)
+	return mutable_appearance(display, pixel_x = 10, pixel_y = 12)
 
 /** Облик GLaDOS принадлежит зарегистрированному основному ядру станции. */
 /obj/machinery/ai/data_core/proc/uses_glados_appearance()

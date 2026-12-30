@@ -127,6 +127,7 @@
 		spawn_timer_id = null
 
 	var/datum/map_template/shuttle/pirate/ship = new ship_template
+	ship.ensure_size()
 	var/x = rand(TRANSITIONEDGE, world.maxx - TRANSITIONEDGE - ship.width)
 	var/y = rand(TRANSITIONEDGE, world.maxy - TRANSITIONEDGE - ship.height)
 	var/turf/T = locate(x,y,z)
@@ -244,7 +245,7 @@
 
 /obj/machinery/shuttle_scrambler/interact(mob/user)
 	if(!active)
-		if(alert(user, "Включение устройства позволит отследить шаттл с помощью GPS. Вы уверены?", "Scrambler", "Да", "Нет") == "Нет")
+		if(tgui_alert(user, "Включение устройства позволит отследить шаттл с помощью GPS. Вы уверены?", "Глушитель", list("Да", "Нет")) != "Да")
 			return
 		if(active || !user.canUseTopic(src, BE_CLOSE))
 			return

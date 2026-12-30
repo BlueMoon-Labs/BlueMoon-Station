@@ -194,7 +194,7 @@
 	magic_path = "/obj/item/melee/blood_magic/armor"
 
 /datum/action/innate/cult/blood_spell/equipment/Activate()
-	var/choice = alert(owner,"Choose your equipment type",,"Combat Equipment","Ritual Dagger","Cancel")
+	var/choice = tgui_alert(owner, "Выберите тип снаряжения.", null, list("Combat Equipment", "Ritual Dagger", "Cancel"))
 	if(choice == "Ritual Dagger")
 		var/turf/T = get_turf(owner)
 		owner.visible_message("<span class='warning'>[owner]'s hand glows red for a moment.</span>", \
@@ -516,7 +516,7 @@
 		log_game("Руна телепортации не сработала - пользователь находится за Вратами.")
 		return
 
-	var/input_rune_key = input(user, "Choose a rune to teleport to.", "Rune to Teleport to") as null|anything in potential_runes //we know what key they picked
+	var/input_rune_key = tgui_input_list(user, "Выберите руну для телепортации.", "Руна назначения", potential_runes) // Выбранный ключ руны.
 	var/obj/effect/rune/teleport/actual_selected_rune = potential_runes[input_rune_key] //what rune does that key correspond to?
 	if(QDELETED(src) || !user || !user.is_holding(src) || user.incapacitated() || !actual_selected_rune || !proximity)
 		return
@@ -556,21 +556,29 @@
 		playsound(loc, 'sound/weapons/cablecuff.ogg', 30, 1, -2)
 		C.visible_message("<span class='danger'>[user] begins restraining [C] with dark magic!</span>", \
 								"<span class='userdanger'>[user] begins shaping a dark magic around your wrists!</span>")
-		if(do_mob(user, C, 30))
-			if(!C.handcuffed)
-				C.handcuffed = new /obj/item/restraints/handcuffs/energy/cult/used(C)
-				C.update_handcuffed()
-				C.silent += 5
-				to_chat(user, "<span class='notice'>You shackle [C].</span>")
-				log_combat(user, C, "shackled")
+		if(do_mob(user, C, 3 SECONDS))
+			if(C.apply_shadow_shackles(user))
 				uses--
 			else
-				to_chat(user, "<span class='warning'>[C] is already bound.</span>")
+				to_chat(user, span_warning("Вам не удалось сковать руки [C]."))
 		else
 			to_chat(user, "<span class='warning'>You fail to shackle [C].</span>")
 	else
 		to_chat(user, "<span class='warning'>[C] is already bound.</span>")
 
+#define SHADOW_SHACKLES_SILENCE_TICKS 5
+
+/mob/living/carbon/proc/apply_shadow_shackles(mob/living/user)
+	if(handcuffed || (get_num_arms(FALSE) < 2 && !get_arm_ignore()))
+		return FALSE
+	handcuffed = new /obj/item/restraints/handcuffs/energy/cult/used(src)
+	update_handcuffed()
+	silent += SHADOW_SHACKLES_SILENCE_TICKS
+	to_chat(user, span_notice("Вы сковываете руки [src] теневыми оковами."))
+	log_combat(user, src, "shackled")
+	return TRUE
+
+#undef SHADOW_SHACKLES_SILENCE_TICKS
 
 /obj/item/restraints/handcuffs/energy/cult //For the shackling spell
 	name = "shadow shackles"
@@ -579,8 +587,8 @@
 	item_flags = DROPDEL
 
 /obj/item/restraints/handcuffs/energy/cult/used/dropped(mob/user)
-	user.visible_message("<span class='danger'>[user]'s shackles shatter in a discharge of dark magic!</span>", \
-							"<span class='userdanger'>Your [src] shatters in a discharge of dark magic!</span>")
+	user.visible_message(span_danger("Теневые оковы на руках [user] рассыпаются во вспышке тёмной магии!"), \
+		span_userdanger("Ваши оковы рассыпаются во вспышке тёмной магии!"))
 	. = ..()
 
 
@@ -659,7 +667,10 @@
 		candidate.color = "black"
 		if(do_after(user, 90, target = candidate))
 			candidate.emp_act(80)
-			var/construct_class = alert(user, "Please choose which type of construct you wish to create.",,"Juggernaut","Wraith","Artificer")
+			var/construct_class = tgui_alert(user, "Выберите тип создаваемого конструкта.", null, list("Juggernaut", "Wraith", "Artificer"))
+			if(isnull(construct_class))
+				candidate.color = prev_color
+				return
 			user.visible_message("<span class='danger'>The dark cloud receedes from what was formerly [candidate], revealing a\n [construct_class]!</span>")
 			switch(construct_class)
 				if("Juggernaut")
@@ -828,7 +839,7 @@
 /obj/item/melee/blood_magic/manipulator/attack_self(mob/living/user)
 	if(iscultist(user))
 		var/list/options = list("Blood Spear (150)", "Blood Halberd (250)", "Blood Bolt Barrage (300)", "Blood Beam (500)")
-		var/choice = input(user, "Choose a greater blood rite...", "Greater Blood Rites") as null|anything in options
+		var/choice = tgui_input_list(user, "Выберите великий ритуал крови...", "Великие ритуалы крови", options, localize = TRUE)
 		if(!choice)
 			to_chat(user, "<span class='cultitalic'>You decide against conducting a greater blood rite.</span>")
 			return

@@ -32,7 +32,7 @@
 		if(C!=src && Adjacent(C))
 			choices += C
 
-	var/mob/living/M = input(src,"Who do you wish to feed on?") in null|choices
+	var/mob/living/M = tgui_input_list(src, "Кем вы хотите питаться?", "Выбор жертвы", choices)
 	if(!M)
 		return FALSE
 	if(CanFeedon(M))

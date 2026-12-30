@@ -1,11 +1,5 @@
-/*
-	This is for the sandbox for now,
-	maybe useful later for an actual thing?
-	-Sayu
-*/
-
 /obj/structure/door_assembly
-	var/datum/airlock_maker/maker = null
+	var/datum/airlock_maker/maker
 
 /obj/structure/door_assembly/on_attack_hand()
 	. = ..()
@@ -15,129 +9,124 @@
 		maker.interact()
 
 /datum/airlock_maker
-	var/obj/structure/door_assembly/linked = null
-
-	var/list/access_used = null
-	var/require_all = 1
-
+	var/obj/structure/door_assembly/linked
+	var/list/access_used = list()
+	var/require_all = TRUE
 	var/paintjob = "none"
-	var/glassdoor = 0
-
+	var/glassdoor = FALSE
 	var/doorname = "airlock"
+	var/owner_ckey
+	var/static/list/paint_names = list("none" = "Стандартный", "engineering" = "Инженерный", "atmos" = "Атмосферный", "security" = "Служба безопасности", "command" = "Командование", "medical" = "Медицинский", "research" = "Исследовательский", "mining" = "Шахтёрский", "maintenance" = "Технический", "external" = "Внешний", "highsecurity" = "Повышенная защита")
+	var/static/list/paint_paths = list(
+		"none" = /obj/machinery/door/airlock,
+		"engineering" = /obj/machinery/door/airlock/engineering,
+		"atmos" = /obj/machinery/door/airlock/atmos,
+		"security" = /obj/machinery/door/airlock/security,
+		"command" = /obj/machinery/door/airlock/command,
+		"medical" = /obj/machinery/door/airlock/medical,
+		"research" = /obj/machinery/door/airlock/research,
+		"mining" = /obj/machinery/door/airlock/mining,
+		"maintenance" = /obj/machinery/door/airlock/maintenance,
+		"external" = /obj/machinery/door/airlock/external,
+		"highsecurity" = /obj/machinery/door/airlock/highsecurity
+	)
+	var/static/list/glass_paths = list(
+		"none" = /obj/machinery/door/airlock/glass,
+		"engineering" = /obj/machinery/door/airlock/engineering/glass,
+		"atmos" = /obj/machinery/door/airlock/atmos/glass,
+		"security" = /obj/machinery/door/airlock/security/glass,
+		"command" = /obj/machinery/door/airlock/command/glass,
+		"medical" = /obj/machinery/door/airlock/medical/glass,
+		"research" = /obj/machinery/door/airlock/research/glass,
+		"mining" = /obj/machinery/door/airlock/mining/glass
+	)
 
-/datum/airlock_maker/New(var/atom/target_loc)
+/datum/airlock_maker/New(atom/target_loc)
 	linked = new(target_loc)
 	linked.maker = src
 	linked.anchored = FALSE
-	access_used = list()
-
+	owner_ckey = usr?.ckey
+	RegisterSignal(linked, COMSIG_PARENT_QDELETING, PROC_REF(on_model_deleted))
 	interact()
 
-/datum/airlock_maker/proc/linkpretty(href,desc,active)
-	if(!desc)
-		var/static/list/defaults = list("No","Yes")
-		desc = defaults[active+1]
-	if(active)
-		return "<a href='?src=[REF(src)];[href]'><b>[desc]</b></a>"
-	return "<a href='?src=[REF(src)];[href]'><i>[desc]</i></a>"
+/datum/airlock_maker/Destroy()
+	if(linked)
+		UnregisterSignal(linked, COMSIG_PARENT_QDELETING)
+		linked.maker = null
+		QDEL_NULL(linked)
+	return ..()
+
+/datum/airlock_maker/proc/on_model_deleted(datum/source)
+	SIGNAL_HANDLER
+	linked = null
+	qdel(src)
 
 /datum/airlock_maker/proc/interact()
-	var/list/leftcolumn = list()
-	var/list/rightcolumn = list()
-	leftcolumn += "<u><b>Required Access</b></u>"
+	ui_interact(usr)
+
+/datum/airlock_maker/ui_interact(mob/user, datum/tgui/ui)
+	open_simple_menu(user, ui, "Конструктор шлюза")
+
+/datum/airlock_maker/ui_host(mob/user)
+	return linked
+
+/datum/airlock_maker/ui_status(mob/user, datum/ui_state/state)
+	if(QDELETED(linked) || !user?.client || user.ckey != owner_ckey || !user.sandbox || !linked.Adjacent(user))
+		return UI_CLOSE
+	return user.shared_ui_interaction(linked)
+
+/datum/airlock_maker/ui_data(mob/user)
+	var/list/access_rows = list(tgui_menu_row("Все перечисленные доступы", require_all ? "Требуются" : "Достаточно одного", list(tgui_menu_button("Переключить", "reqall"))))
 	for(var/access in get_all_accesses())
-		leftcolumn += linkpretty("access=[access]",get_access_desc(access),access in access_used)
-	leftcolumn += "Require all listed accesses: [linkpretty("reqall",null,require_all)]"
+		access_rows += list(tgui_menu_row(get_access_desc(access), null, list(tgui_menu_button("Выбрать", "access", list("access" = access), selected = (access in access_used)))))
+	var/list/paint_buttons = list()
+	for(var/option in paint_paths)
+		paint_buttons += list(tgui_menu_button(paint_names[option], "paint", list("paint" = option), selected = option == paintjob))
+	return list("sections" = list(
+		tgui_menu_section("Параметры шлюза", list(
+			tgui_menu_row("Название", doorname, list(tgui_menu_button("Изменить", "rename"))),
+			tgui_menu_row("Оформление", null, paint_buttons),
+			tgui_menu_row("Стекло", glassdoor ? "Да" : "Нет", list(tgui_menu_button("Переключить", "glass"))),
+			tgui_menu_row("Строительство", null, list(tgui_menu_button("Завершить", "done"), tgui_menu_button("Отменить и удалить модель", "cancel")))
+		), "Переместите модель шлюза в нужное место перед завершением строительства."),
+		tgui_menu_section("Требуемый доступ", access_rows)
+	))
 
-	rightcolumn += "<u><b>Paintjob</b></u>"
-	for(var/option in list("none","engineering","atmos","security","command","medical","research","mining","maintenance","external","highsecurity"))
-		rightcolumn += linkpretty("paint=[option]",option,option == paintjob)
-	rightcolumn += "Glass door: " + linkpretty("glass",null,glassdoor) + "<br><br>"
-	var/length = max(leftcolumn.len,rightcolumn.len)
-
-	var/dat = "You may move the model airlock around.  A new airlock will be built in its space when you click done, below.<hr><br>"
-	dat += "<a href='?src=[REF(src)];rename'>Door name</a>: \"[doorname]\""
-	dat += "<table>"
-	for(var/i=1; i<=length; i++)
-		dat += "<tr><td>"
-		if(i<=leftcolumn.len)
-			dat += leftcolumn[i]
-		dat += "</td><td>"
-		if(i<=rightcolumn.len)
-			dat += rightcolumn[i]
-		dat += "</td></tr>"
-
-	dat += "</table><hr><a href='?src=[REF(src)];done'>Finalize Airlock Construction</a> | <a href='?src=[REF(src)];cancel'>Cancel and Destroy Airlock</a>"
-	var/datum/browser/popup = new(usr, "airlockmaker", "Airlock Maker")
-	popup.set_content(dat)
-	popup.open()
-
-/datum/airlock_maker/Topic(var/href,var/list/href_list)
-	if(!usr)
+/datum/airlock_maker/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(..() || ui_status(usr, state) != UI_INTERACTIVE)
 		return
-	if(!src || !linked || !linked.loc)
-		usr << browse(null,"window=airlockmaker")
-		return
-
-	if("rename" in href_list)
-		var/newname = stripped_input(usr,"New airlock name:","Name the airlock",doorname)
-		if(newname)
-			doorname = newname
-	if("access" in href_list)
-		var/value = text2num(href_list["access"])
-		access_used ^= value
-	if("reqall" in href_list)
-		require_all = !require_all
-	if("paint" in href_list)
-		paintjob = href_list["paint"]
-	if("glass" in href_list)
-		glassdoor = !glassdoor
-
-	if("cancel" in href_list)
-		usr << browse(null,"window=airlockmaker")
-		qdel(linked)
-		qdel(src)
-		return
-
-	if("done" in href_list)
-		usr << browse(null,"window=airlockmaker")
-		var/turf/t_loc = linked.loc
-		qdel(linked)
-		if(!istype(t_loc))
-			return
-
-		var/target_type = "/obj/machinery/door/airlock"
-		if(glassdoor)
-			if(paintjob != "none")
-				if(paintjob in list("external","highsecurity","maintenance")) // no glass version
-					target_type += "/[paintjob]"
-				else
-					target_type += "/glass_[paintjob]"
+	switch(action)
+		if("rename")
+			var/new_name = tgui_input_text(usr, "Введите название шлюза.", "Название шлюза", doorname, MAX_NAME_LEN, encode = TRUE)
+			if(new_name && !QDELETED(src) && ui_status(usr, state) == UI_INTERACTIVE)
+				doorname = new_name
+		if("access")
+			if(params["access"] in get_all_accesses())
+				access_used ^= params["access"]
+		if("reqall")
+			require_all = !require_all
+		if("paint")
+			if(params["paint"] in paint_paths)
+				paintjob = params["paint"]
+		if("glass")
+			glassdoor = !glassdoor
+		if("cancel")
+			qdel(src)
+			return TRUE
+		if("done")
+			var/turf/target_loc = linked.loc
+			if(!isturf(target_loc))
+				return
+			var/target_type = glassdoor ? glass_paths[paintjob] : null
+			if(!target_type)
+				target_type = paint_paths[paintjob]
+			var/obj/machinery/door/door = new target_type(target_loc)
+			door.name = doorname
+			if(require_all)
+				door.req_access = access_used.Copy()
+				door.req_one_access = null
 			else
-				target_type += "/glass"
-		else if(paintjob != "none")
-			target_type += "/[paintjob]"
-		var/final = target_type
-		target_type = text2path(final)
-		if(!target_type)
-			to_chat(usr, "Didn't work, contact Sayu with this: [final]")
-			usr << browse(null,"window=airlockmaker")
-			return
-
-		var/obj/machinery/door/D = new target_type(t_loc)
-
-		D.name = doorname
-
-		if(access_used.len == 0)
-			D.req_access = null
-			D.req_one_access = null
-		else if(require_all)
-			D.req_access = access_used.Copy()
-			D.req_one_access = null
-		else
-			D.req_access = null
-			D.req_one_access = access_used.Copy()
-
-		return
-
-	interact()
+				door.req_access = null
+				door.req_one_access = access_used.Copy()
+			qdel(src)
+	return TRUE

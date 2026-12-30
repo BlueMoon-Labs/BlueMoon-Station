@@ -1,4 +1,5 @@
 /datum/map_template/ruin/proc/try_to_place(z,allowed_areas,turf/forced_turf)
+	ensure_size()
 	var/sanity = forced_turf ? 1 : PLACEMENT_TRIES
 	if(SSmapping.level_trait(z,ZTRAIT_ISOLATED_RUINS))
 		return place_on_isolated_level(z)

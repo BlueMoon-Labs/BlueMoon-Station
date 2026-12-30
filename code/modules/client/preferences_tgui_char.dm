@@ -31,6 +31,9 @@
 #define FEATURE_CUM_MAX_HINT "По умолчанию зависит от размера яичек."
 #define FEATURE_CUM_RATE_HINT "По умолчанию [CUM_RATE] единиц за 10 секунд."
 
+// Бюджет порции необязательной подготовки, в процентах серверного тика.
+#define CHARACTER_SETUP_PREWARM_TICK_BUDGET 5
+
 /datum/preferences
 	var/datum/character_setup/character_setup_ui
 
@@ -67,6 +70,7 @@
 	var/heavy_static_ready = FALSE
 	var/datum/character_background_preview/background_preview
 	var/background_preview_version = 0
+	var/tmp/heavy_static_building = FALSE
 
 /datum/character_setup/New(datum/preferences/new_prefs)
 	prefs = new_prefs
@@ -355,7 +359,6 @@
 	if(QDELETED(character_setup_ui))
 		character_setup_ui = new(src)
 	character_setup_ui.prewarm()
-	character_setup_ui.heavy_static_ready = TRUE
 
 // Единый список стилей окна.
 /datum/preferences/proc/setup_theme_options()
@@ -444,9 +447,11 @@
 
 // Статика принадлежит окну, а не одноразовому флагу в ui_data(): её не потеряет соседнее обновление.
 /datum/character_setup/proc/push_heavy_static()
-	if(!heavy_static_ready)
-		prewarm()
-		heavy_static_ready = TRUE
+	if(QDELETED(src) || QDELETED(prefs) || QDELETED(prefs.parent))
+		return
+	if(!prewarm())
+		addtimer(CALLBACK(src, PROC_REF(push_heavy_static)), 0.1 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
+		return
 	update_static_data_for_all_viewers(ignore_cooldown = TRUE)
 	for(var/datum/tgui/ui as anything in SStgui.get_all_open_uis(src))
 		if(!ui.initialized)
@@ -455,15 +460,53 @@
 			return
 	heavy_static_pending = FALSE
 
-// Справочники строятся по требованию. Манекен до готовности нативной карты не создаём.
+// Одновременно прогреваем только один редактор; пул уровней имеет приоритет.
+// Готовность публикуем после всех стадий, а не сразу после запуска подготовки.
 /datum/character_setup/proc/prewarm()
-	if(!prefs)
-		return
-	get_feature_fields()
-	build_options_static()
-	build_mutant_labels()
-	build_marking_options_data()
-	build_language_icons()
+	if(QDELETED(src) || QDELETED(prefs) || QDELETED(prefs.parent))
+		return FALSE
+	if(heavy_static_ready)
+		return TRUE
+	if(heavy_static_building)
+		return FALSE
+	var/static/datum/weakref/prewarm_owner
+	if(prewarm_owner?.resolve() || SSzclear.is_seeding_pool() || !SSjob.initialized || !SSlanguage.initialized)
+		addtimer(CALLBACK(src, PROC_REF(prewarm)), 1 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
+		return FALSE
+	prewarm_owner = WEAKREF(src)
+	heavy_static_building = TRUE
+	var/completed = TRUE
+	var/list/builders = list(
+		PROC_REF(get_feature_fields),
+		PROC_REF(build_options_static),
+		PROC_REF(build_mutant_labels),
+		PROC_REF(build_marking_options_data),
+		PROC_REF(build_language_icons),
+	)
+	for(var/builder in builders)
+		// Стадии не складываются в один тик даже при свободном общем бюджете.
+		if(!wait_prewarm_slice())
+			completed = FALSE
+			break
+		call(src, builder)()
+		if(QDELETED(src) || QDELETED(prefs) || QDELETED(prefs.parent))
+			completed = FALSE
+			break
+	// Удалённый редактор мог уступить место новому, пока спал.
+	if(prewarm_owner?.resolve() == src)
+		prewarm_owner = null
+	heavy_static_building = FALSE
+	heavy_static_ready = completed
+	return completed
+
+// После паузы заново проверяем владельца; начавшемуся засеву уступаем приоритет.
+/datum/character_setup/proc/wait_prewarm_slice()
+	do
+		stoplag()
+		if(QDELETED(src) || QDELETED(prefs) || QDELETED(prefs.parent))
+			return FALSE
+	while(SSzclear.is_seeding_pool())
+	return TRUE
 
 /datum/character_setup/proc/build_mutant_labels()
 	if(mutant_labels_cache)
@@ -593,18 +636,18 @@
 	fields += list(ff("has_balls", "Иметь яички", FEATURE_BOOL))
 	fields += list(color_ff("balls_color", "Цвет яичек", FEATURE_COLOR_LIMITED))
 	fields += list(list_ff("balls_shape", "Форма яичек", genital_shape_options(GLOB.balls_shapes_list)))
-	fields += list(num_ff("balls_size", "Размер яичек", BALLS_SIZE_MIN, BALLS_SIZE_MAX))
+	fields += list(num_ff("balls_size", "Размер яичек", BALLS_SIZE_MIN, BALLS_SIZE_NEW_MAX))
 	fields += list(list_ff("balls_visibility", "Видимость яичек", visibility_options))
 	fields += list(ff("balls_accessible", "Яички всегда доступны", FEATURE_BOOL))
 	fields += list(ff("balls_stuffing", "Игрушки и пополнение", FEATURE_BOOL))
-	var/list/balls_max_field = num_ff("balls_max_size", "Максимальный размер", 0, BALLS_SIZE_MAX, FEATURE_SCOPE_FEATURE, FEATURE_GENITAL_SIZE_HINT)
+	var/list/balls_max_field = num_ff("balls_max_size", "Максимальный размер", 0, BALLS_SIZE_NEW_MAX, FEATURE_SCOPE_FEATURE, FEATURE_GENITAL_SIZE_HINT)
 	balls_max_field["deletable"] = TRUE
 	fields += list(balls_max_field)
-	var/list/balls_min_field = num_ff("balls_min_size", "Минимальный размер", 0, BALLS_SIZE_MAX, FEATURE_SCOPE_FEATURE, FEATURE_GENITAL_SIZE_HINT)
+	var/list/balls_min_field = num_ff("balls_min_size", "Минимальный размер", 0, BALLS_SIZE_NEW_MAX, FEATURE_SCOPE_FEATURE, FEATURE_GENITAL_SIZE_HINT)
 	balls_min_field["deletable"] = TRUE
 	fields += list(balls_min_field)
 	fields += list(reagent_ff("balls_fluid", "Произведено", genital_fluid_options(/datum/reagent/consumable/semen)))
-	var/list/cum_max_field = num_ff("balls_cum_max", "Макс. объём выделений", 1, 150, FEATURE_SCOPE_FEATURE, FEATURE_CUM_MAX_HINT)
+	var/list/cum_max_field = num_ff("balls_cum_max", "Макс. объём выделений", 1, BALLS_VOLUME_MAX_PREF , FEATURE_SCOPE_FEATURE, FEATURE_CUM_MAX_HINT)
 	cum_max_field["deletable"] = TRUE
 	cum_max_field["zeroLabel"] = "По умолчанию"
 	fields += list(cum_max_field)
@@ -752,8 +795,9 @@
 		prefs.split_eye_colors = TRUE
 	if(length(species.allowed_limb_ids) && (!prefs.chosen_limb_id || !(prefs.chosen_limb_id in species.allowed_limb_ids)))
 		prefs.chosen_limb_id = species.limbs_id || species.id
-	data["hasPuddleSlime"] = (species.type == /datum/species/jelly/roundstartslime)
+	data["hasPuddleSlime"] = istype(species, /datum/species/jelly)
 	data["puddleSlime"] = !!prefs.features["puddle_slime_fea"]
+	data["slimeIndependentHair"] = isnull(prefs.features["slime_independent_hair"]) ? TRUE : !!prefs.features["slime_independent_hair"]
 	data["hasScars"] = (HAS_FLESH in species.species_traits) || (HAS_BONE in species.species_traits)
 	data["jumpsuitStyle"] = prefs.jumpsuit_style
 	data["jumpsuitStyles"] = list(PREF_SUIT = "Комбинезон", PREF_SKIRT = "Юбка")
@@ -952,7 +996,7 @@
 	if(!taur_part)
 		return shapes
 	for(var/shape_name in GLOB.cock_shapes_list)
-		var/datum/sprite_accessory/penis/penis_part = GLOB.cock_shapes_list[shape_name]
+		var/datum/sprite_accessory/genitals/penis/penis_part = GLOB.cock_shapes_list[shape_name]
 		if(!istype(penis_part))
 			continue
 		if(!penis_part.taur_icon)
@@ -1124,11 +1168,16 @@
 			return "Всё тело"
 	return limb
 
-/datum/character_setup/proc/marking_name_options(limb)
+/datum/character_setup/proc/marking_name_options(limb, prewarming = FALSE)
 	var/list/options = list()
 	if(!prefs.parent)
 		return options
+	var/slice_started = TICK_USAGE
 	for(var/path in GLOB.mam_body_markings_list)
+		if(prewarming && (TICK_CHECK || TICK_USAGE - slice_started >= CHARACTER_SETUP_PREWARM_TICK_BUDGET || SSzclear.is_seeding_pool()))
+			if(!wait_prewarm_slice())
+				return null
+			slice_started = TICK_USAGE
 		var/datum/sprite_accessory/S = GLOB.mam_body_markings_list[path]
 		if(!istype(S))
 			continue
@@ -1165,7 +1214,9 @@
 		return marking_options_cache
 	var/list/data = list()
 	for(var/limb in marking_limb_choices())
-		var/list/options = marking_name_options(limb)
+		var/list/options = marking_name_options(limb, prewarming = heavy_static_building)
+		if(isnull(options))
+			return null
 		var/list/names = list()
 		for(var/option in options)
 			names += option
@@ -1608,7 +1659,12 @@
 	var/list/icons = list()
 	if(!SSlanguage)
 		return icons
+	var/slice_started = TICK_USAGE
 	for(var/lang_name in SSlanguage.languages_by_name)
+		if(heavy_static_building && (TICK_CHECK || TICK_USAGE - slice_started >= CHARACTER_SETUP_PREWARM_TICK_BUDGET || SSzclear.is_seeding_pool()))
+			if(!wait_prewarm_slice())
+				return null
+			slice_started = TICK_USAGE
 		var/datum/language/L = SSlanguage.languages_by_name[lang_name]
 		if(!L)
 			continue
@@ -4891,6 +4947,13 @@
 				prefs.scars_list["[scar_slot]"] = ""
 			return TRUE
 
+		if("set_slime_independent_hair")
+			if(!istype(prefs.pref_species, /datum/species/jelly) || !(params["value"] in list(TRUE, FALSE)))
+				return FALSE
+			prefs.features["slime_independent_hair"] = params["value"]
+			preview_dirty = TRUE
+			return TRUE
+
 		if("set_puddle_slime")
 			if("value" in params)
 				prefs.features["puddle_slime_fea"] = params["value"] ? TRUE : FALSE
@@ -4975,6 +5038,7 @@
 	return "south"
 
 #undef CHARACTER_SETUP_INTERFACE
+#undef CHARACTER_SETUP_PREWARM_TICK_BUDGET
 #undef CHARACTER_SETUP_HEADSHOT_MAX_LEN
 
 // Замеры видимых границ слоёв общие для всех окон: экран окна удаляется при закрытии, а ресурсы за раунд не меняются.

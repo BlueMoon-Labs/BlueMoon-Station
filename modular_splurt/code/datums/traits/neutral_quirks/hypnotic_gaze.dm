@@ -333,7 +333,7 @@
 	var/warning_owner = (mode_brainwash ? "You are responsible for any antagonistic actions they take as a result of the brainwashing." : "This is only a suggestion, and [action_target.p_they()] may disobey if it violates [action_target.p_their()] character.")
 
 	// Prompt action owner for response
-	var/input_suggestion = input("What would you like to suggest [action_target] do? Leave blank to release [action_target.p_them()] instead. [warning_owner]", "Hypnotic [term_suggest]", null, null)
+	var/input_suggestion = tgui_input_text(usr, "Что вы хотите внушить [action_target]? Оставьте поле пустым, чтобы освободить цель. [warning_owner]", "Гипноз: [term_suggest]", null, trim_input = FALSE)
 
 	// Check if input text exists
 	if(!input_suggestion)

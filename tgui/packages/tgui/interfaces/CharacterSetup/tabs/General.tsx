@@ -94,6 +94,7 @@ interface AppearanceSlice {
   hasScars: boolean;
   hasPuddleSlime: boolean;
   puddleSlime: boolean;
+  slimeIndependentHair: boolean;
   antagOptIn?: AntagOptIn;
 }
 
@@ -408,6 +409,15 @@ export const GeneralTab = () => {
                 />
               </Box>
             </>
+          )}
+          {!!appearance?.hasPuddleSlime && (
+            <ToggleRow
+              label="Отдельный цвет волос"
+              tooltip="Использовать выбранные цвета волос и бороды независимо от цвета тела."
+              value={appearance.slimeIndependentHair}
+              action="set_slime_independent_hair"
+              params={{ value: !appearance.slimeIndependentHair }}
+            />
           )}
           {!!appearance?.hasPuddleSlime && (
             <ToggleRow

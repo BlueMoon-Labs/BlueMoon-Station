@@ -1,4 +1,6 @@
 GLOBAL_LIST_EMPTY(chosen_station_templates)
+// Перенос контейнера не вызывает Moved у самой метки. Её домен проверяем по месту при запросе.
+GLOBAL_LIST_EMPTY(contained_landmarks)
 
 /obj/effect/landmark
 	name = "landmark"
@@ -24,10 +26,44 @@ INITIALIZE_IMMEDIATE(/obj/effect/landmark)
 /obj/effect/landmark/Initialize(mapload)
 	. = ..()
 	GLOB.landmarks_list += src
+	index_landmark()
+
+/obj/effect/landmark/proc/index_landmark()
+	if(ismovable(loc))
+		GLOB.contained_landmarks += src
+	else if(isturf(loc))
+		var/datum/turf_reservation/reservation = SSmapping.used_turfs[loc]
+		if(reservation)
+			LAZYADD(reservation.reservation_landmarks, src)
+
+/obj/effect/landmark/proc/unindex_landmark(atom/previous_loc)
+	if(ismovable(previous_loc))
+		GLOB.contained_landmarks -= src
+	else if(isturf(previous_loc))
+		var/datum/turf_reservation/reservation = SSmapping.used_turfs[previous_loc]
+		if(reservation)
+			LAZYREMOVE(reservation.reservation_landmarks, src)
+
+/obj/effect/landmark/Moved(atom/OldLoc, Dir)
+	. = ..()
+	if(!(flags_1 & INITIALIZED_1) || QDELING(src) || OldLoc == loc)
+		return
+	unindex_landmark(OldLoc)
+	index_landmark()
 
 /obj/effect/landmark/Destroy()
+	unindex_landmark(loc)
 	GLOB.landmarks_list -= src
 	return ..()
+
+/obj/effect/landmark/onShuttleMove(turf/newT, turf/oldT, list/movement_force, move_dir, obj/docking_port/stationary/old_dock, obj/docking_port/mobile/moving_dock)
+	var/atom/previous_loc = loc
+	. = ..()
+	// Шаттл меняет loc напрямую, поэтому Moved() не обновит индекс резервации.
+	if(QDELETED(src) || !(flags_1 & INITIALIZED_1) || previous_loc == loc)
+		return
+	unindex_landmark(previous_loc)
+	index_landmark()
 
 /obj/effect/landmark/start
 	name = "start"
@@ -227,9 +263,19 @@ INITIALIZE_IMMEDIATE(/obj/effect/landmark)
 	var/latejoin_active = TRUE
 
 /obj/effect/landmark/start/ai/after_round_start()
-	if(latejoin_active && !used)
-		new /obj/structure/ai_core/latejoin_inactive(loc)
+	if(latejoin_active && !used && !(locate(/obj/machinery/ai/data_core) in loc))
+		if(is_station_level(z) && ai_cable_supported_turf(get_turf(src)))
+			new /obj/machinery/ai/data_core/primary(loc)
+		else
+			new /obj/structure/ai_core/latejoin_inactive(loc)
 	return ..()
+
+/obj/effect/landmark/start/ai/proc/free_network_core()
+	if(!latejoin_active || !is_station_level(z))
+		return
+	var/obj/machinery/ai/data_core/core = locate() in loc
+	if(!QDELETED(core) && core.can_accept_latejoin())
+		return core
 
 /obj/effect/landmark/start/ai/secondary
 	icon = 'icons/effects/landmarks_static.dmi'

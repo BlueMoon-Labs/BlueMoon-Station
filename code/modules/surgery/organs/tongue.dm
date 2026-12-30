@@ -50,6 +50,7 @@
 		/datum/language/modular_splurt/avian, //SPLURT change - peep peep! язык тешари
 		/datum/language/old_codes, //Bluemoon change inteq
 		/datum/language/modular_bluemoon/acratarian, // BLUEMOON ADD - язык акрадоров
+		/datum/language/modular_bluemoon/akulan, // Язык акул
 		/datum/language/modular_bluemoon/cetria, // BLUEMOON ADD - язык кеткринов
 		/datum/language/modular_bluemoon/demonic, // BLUEMOON ADD - демонический
 		/datum/language/modular_splurt/nyanese, //SPLURT change - meow meow!
@@ -349,10 +350,11 @@
 	taste_sensitivity = 10
 	maxHealth = 60 //It's robotic!
 	organ_flags = ORGAN_SYNTHETIC
+	var/reports_ph = TRUE
 
 /obj/item/organ/tongue/cybernetic/emp_act(severity)
 	. = ..()
-	if(. & EMP_PROTECT_SELF)
+	if(. & EMP_PROTECT_SELF || !reports_ph || !owner)
 		return
 	var/errormessage = list("Runtime in tongue.dm, line 39: Undefined operation \"zapzap ow my tongue\"", "afhsjifksahgjkaslfhashfjsak", "-1.#IND", "Graham's number", "inside you all along", "awaiting at least 1 approving review before merging this taste request")
 	owner.say("The pH is appropriately [pick(errormessage)].", forced = "EMPed synthetic tongue")
@@ -413,3 +415,13 @@
 /obj/item/organ/tongue/arachnid/Initialize(mapload)
 	. = ..()
 	languages_possible = languages_possible_arachnid
+
+/obj/item/organ/tongue/jelly
+	name = "jelly tongue"
+	ru_name = "желейный язык"
+	ru_name_capital = "Желейный язык"
+	desc = "Эластичный язык слайма. Звучит совсем как осенняя космическая птица."
+	zone = BODY_ZONE_CHEST
+	organ_flags = ORGAN_UNREMOVABLE
+	say_mod = "chirps"
+	say_mod_ru = "чирикает"

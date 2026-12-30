@@ -562,7 +562,7 @@
 	set name = "Change Aquarium Water"
 	set category = "Object"
 	set src in view(1)
-	var/choice = input(usr, "Choose water type", "Aquarium") as null|anything in list(AQUARIUM_FLUID_FRESHWATER, AQUARIUM_FLUID_SALTWATER, AQUARIUM_FLUID_SULPHWATEVER, AQUARIUM_FLUID_AIR)
+	var/choice = tgui_input_list(usr, "Выберите тип среды.", "Аквариум", list(AQUARIUM_FLUID_FRESHWATER, AQUARIUM_FLUID_SALTWATER, AQUARIUM_FLUID_SULPHWATEVER, AQUARIUM_FLUID_AIR))
 	if(choice)
 		fluid_type = choice
 		update_icon()

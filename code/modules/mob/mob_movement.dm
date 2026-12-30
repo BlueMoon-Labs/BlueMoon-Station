@@ -3,16 +3,12 @@
 /mob/proc/movement_delay()	//update /living/movement_delay() if you change this
 	return cached_multiplicative_slowdown
 
-/// Цена шага этого моба, уже кратная тику.
-///
-/// Считать её от cached_multiplicative_slowdown нельзя. У подтипов
-/// movement_delay() шире кэша: борг вне спринта добавляет 0.5 и vtec, вендиго в
-/// темноте - целую децисекунду. Пересчёт скорости на ходу, считавший от кэша,
-/// всегда видел цену ниже той, по которой шаг оплачен, и на каждом вызове дарил
-/// боргу тик - то самое неровное расписание, от которого лечим всех остальных.
-///
-/// /client/Move считает то же самое вручную: база нужна ему ещё и для сигнала, и
-/// для пересчёта после шага, и обязана остаться той, что была до шага.
+// Цена шага этого моба, уже кратная тику.
+// У борга вне спринта и у кицунэ в темноте movement_delay() учитывает задержку
+// сверх cached_multiplicative_slowdown. Пересчёт по одному кэшу занижал цену
+// уже оплаченного шага и при каждом вызове сдвигал следующий шаг на тик вперёд.
+// /client/Move считает то же самое вручную: исходная задержка нужна для сигнала
+// и для пересчёта после шага.
 /mob/proc/movement_step_cost(diagonal)
 	return movement_step_delay(movement_delay(), diagonal, world.tick_lag)
 
@@ -31,6 +27,10 @@
 			mob.control_object.setDir(direction)
 		else
 			mob.control_object.forceMove(get_step(mob.control_object,direction))
+
+/client
+	// Параллакс обычного шага ждёт окончательного glide после Move().
+	var/tmp/parallax_move_in_progress = FALSE
 
 /client/Move(n, direction)
 	if(world.time < move_delay) //do not move anything ahead of this check please
@@ -136,10 +136,14 @@
 			direction = newdir
 			n = get_step(L, direction)
 
+	parallax_move_in_progress = TRUE
 	. = ..()
+	parallax_move_in_progress = FALSE
 	if(step_schedule && (mob != L || QDELETED(L)))
 		step_schedule.in_step = FALSE
 		step_schedule.invalidate()
+		if(!QDELETED(L) && L.loc != oldloc)
+			L.update_movement_parallax()
 		return
 
 	// Диагональ засчитывается только если она удалась: сорванный наискось шаг
@@ -165,6 +169,8 @@
 	last_step_target = step_schedule ? step_schedule.owned_target : move_delay
 	last_step_cost = add_delay
 	last_step_diagonal = stepped_diagonally
+	if(mob.loc != oldloc)
+		mob.update_movement_parallax()
 	if(.) // If mob is null here, we deserve the runtime
 		if(mob.throwing)
 			mob.throwing.finalize(FALSE)
@@ -518,9 +524,12 @@
 
 /mob/Moved(atom/old_loc, Dir, Forced = FALSE)
 	. = ..()
-	if(!client)
+	if(client?.parallax_move_in_progress)
 		return
-	if(client.parallax_holder)
+	update_movement_parallax()
+
+/mob/proc/update_movement_parallax()
+	if(client?.parallax_holder)
 		var/anim_time = world.tick_lag
 		if(isliving(src) && glide_size > 0)
 			anim_time = world.icon_size / glide_size * world.tick_lag

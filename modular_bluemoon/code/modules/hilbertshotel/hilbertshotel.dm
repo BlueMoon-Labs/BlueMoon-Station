@@ -297,7 +297,7 @@
 				return FALSE										//BLUEMOON ADD END
 	if(max_rooms > 0 && mob_dorms[user]?.len >= max_rooms && !activeRooms["[room_number]"] && !storedRooms["[room_number]"])
 		to_chat(user, span_warning("Your free trial of Hilbert's Hotel has ended! Please select one of the rooms you've already visited."))
-		room_number = input(user, "Select one of your previous rooms", "Room number") as null|anything in mob_dorms[user]
+		room_number = tgui_input_list(user, "Выберите одну из своих прежних комнат.", "Номер комнаты", mob_dorms[user])
 
 	//SPLURT EDIT END
 	if(!room_number)
@@ -323,16 +323,6 @@
 	if(tryStoredRoom(room_number, user))
 		return TRUE
 	return sendToNewRoom(room_number, user, template)
-
-/// Все зоны отеля внутри резервации комнаты. Можно использовать несколько типов /area для одной комнаты.
-/obj/item/hilbertshotel/proc/get_reservation_areas(datum/turf_reservation/currentReservation)
-	. = list()
-	if(!currentReservation)
-		return
-	for(var/turf/T in currentReservation.reserved_turfs)
-		var/area/A = T.loc
-		if(istype(A, /area/hilbertshotel))
-			. |= A
 
 /// Помечает номер комнаты "в работе" на время спящих операций (загрузка шаблона отпускает тик).
 /// FALSE = кто-то уже создаёт/восстанавливает эту комнату - параллельный вход плодил двойников.
@@ -361,6 +351,18 @@
 /// Бросает недогруженную комнату: номер свободен, а резервация и мебель шаблона не остаются висеть в пустоте.
 /obj/item/hilbertshotel/proc/abort_room_load(roomNumber, datum/turf_reservation/roomReservation)
 	room_op_end(roomNumber)
+	// Освобождение резервации очищает и содержимое контейнеров. До удаления мебели
+	// выводим всех игроков и наблюдателей за пределы комнаты.
+	var/turf/exit_turf = get_turf(src)
+	for(var/turf/room_turf as anything in roomReservation.reserved_turfs)
+		for(var/mob/occupant in room_turf.GetAllContents())
+			if(QDELETED(occupant) || (isliving(occupant) && !occupant.key && !occupant.mind && !occupant.client))
+				continue
+			if(!exit_turf || (exit_turf in roomReservation.reserved_turfs))
+				exit_turf = find_safe_turf()
+			if(!exit_turf || !occupant.forceMove(exit_turf))
+				stack_trace("Не удалось вывести [occupant] из комнаты [roomNumber] перед очисткой резервации.")
+				return
 	for(var/turf/room_turf as anything in roomReservation.reserved_turfs)
 		for(var/atom/movable/leftover in room_turf)
 			if(istype(leftover, /atom/movable/lighting_object))
@@ -514,7 +516,7 @@
 
 	//To send the user one tile above default when teleported
 	// SPLURT EDIT END
-	linkTurfs(roomReservation, roomNumber, storageObj.roomType)
+	linkTurfs(roomReservation, roomNumber)
 	room_op_end(roomNumber)
 	do_sparks(3, FALSE, get_turf(user))
 	MobTransfer(user, locate(roomReservation.bottom_left_coords[1] + mapTemplate.landingZoneRelativeX, roomReservation.bottom_left_coords[2] + mapTemplate.landingZoneRelativeY, roomReservation.bottom_left_coords[3]))
@@ -644,7 +646,7 @@
 	var/area/hilbertshotel/currentArea = get_area(locate(roomReservation.bottom_left_coords[1], roomReservation.bottom_left_coords[2], roomReservation.bottom_left_coords[3]))
 	currentArea.roomType = chosen_room // Sets the room type here
 
-	linkTurfs(roomReservation, roomNumber, chosen_room)
+	linkTurfs(roomReservation, roomNumber)
 	room_op_end(roomNumber)
 	do_sparks(3, FALSE, get_turf(user))
 	MobTransfer(user, locate(roomReservation.bottom_left_coords[1] + mapTemplate.landingZoneRelativeX, roomReservation.bottom_left_coords[2] + mapTemplate.landingZoneRelativeY, roomReservation.bottom_left_coords[3]))
@@ -660,28 +662,20 @@
 	SIGNAL_HANDLER
 	mob_dorms -= owner
 
-/obj/item/hilbertshotel/proc/linkTurfs(var/datum/turf_reservation/currentReservation, var/currentRoomnumber, var/chosen_room = null)
-	var/area/hilbertshotel/mainArea = get_area(locate(currentReservation.bottom_left_coords[1], currentReservation.bottom_left_coords[2], currentReservation.bottom_left_coords[3]))
-	mainArea.name = "Hilbert's Hotel Room [currentRoomnumber]"
-	var/datum/map_template/hilbertshotel/room_template
-	if(chosen_room)
-		room_template = getMapTemplate(chosen_room)
-	for(var/area/hilbertshotel/currentArea in get_reservation_areas(currentReservation))
-		currentArea.parentSphere = src
-		linked_room_areas |= currentArea
-		currentArea.storageTurf = SShilbertshotel.storageTurf
-		currentArea.roomnumber = currentRoomnumber
-		currentArea.reservation = currentReservation
-		if(chosen_room)
-			currentArea.roomType = chosen_room
-		if(length(room_template?.ambience_tracks) && istype(currentArea, /area/hilbertshotel/ambience))
-			currentArea.hotel_ambience_tracks = room_template.ambience_tracks.Copy()
-		for(var/turf/closed/indestructible/hoteldoor/door in currentArea)
-			door.parentSphere = src
-			door.roomnumber = currentRoomnumber
-		for(var/turf/open/space/bluespace/BSturf in currentArea)
-			BSturf.parentSphere = src
-	mainArea.ensure_room_service_panel()
+/obj/item/hilbertshotel/proc/linkTurfs(var/datum/turf_reservation/currentReservation, var/currentRoomnumber, var/chosen_room)
+	var/area/hilbertshotel/currentArea = get_area(locate(currentReservation.bottom_left_coords[1], currentReservation.bottom_left_coords[2], currentReservation.bottom_left_coords[3]))
+	currentArea.name = "Hilbert's Hotel Room [currentRoomnumber]"
+	currentArea.parentSphere = src
+	linked_room_areas |= currentArea
+	currentArea.storageTurf = SShilbertshotel.storageTurf
+	currentArea.roomnumber = currentRoomnumber
+	currentArea.reservation = currentReservation
+	for(var/turf/closed/indestructible/hoteldoor/door in currentArea)
+		door.parentSphere = src
+		door.roomnumber = currentRoomnumber
+	for(var/turf/open/space/bluespace/BSturf in currentArea)
+		BSturf.parentSphere = src
+	currentArea.ensure_room_service_panel()
 
 /obj/item/hilbertshotel/proc/ejectRooms()
 	for(var/x in activeRooms)
@@ -770,7 +764,7 @@
 	if(!parentSphere)
 		to_chat(user, "<span class='warning'>The door seems to be malfunctioning and refuses to operate!</span>")
 		return
-	if(alert(user, "Hilbert's Hotel would like to remind you that while we will do everything we can to protect the belongings you leave behind, we make no guarantees of their safety while you're gone, especially that of the health of any living creatures. With that in mind, are you ready to leave?", "Exit", "Leave", "Stay") == "Leave")
+	if(tgui_alert(user, "Отель Гильберта напоминает: мы постараемся защитить оставленные вещи, но не гарантируем их сохранность во время вашего отсутствия, особенно здоровье живых существ. Вы готовы уйти?", "Выход", list("Уйти", "Остаться")) == "Уйти")
 		if(!CHECK_MOBILITY(user, MOBILITY_MOVE) || (get_dist(get_turf(src), get_turf(user)) > 1)) //no teleporting around if they're dead or moved away during the prompt.
 			return
 		parentSphere.MobTransfer(user, get_turf(parentSphere))
@@ -938,21 +932,15 @@
 		if(L in parentSphere.nv_blocked_mobs)
 			parentSphere.nv_blocked_mobs -= L
 			L.add_quirk(/datum/quirk/night_vision, FALSE)
-	if(!M.mind || !reservation || !parentSphere)
-		return
-	var/area/hilbertshotel/transfer_area = parentSphere.transfer_target
-	if(istype(transfer_area) && transfer_area.reservation == reservation)
-		return
-	var/stillPopulated = FALSE
-	for(var/area/hilbertshotel/room_area in parentSphere.get_reservation_areas(reservation))
-		for(var/mob/living/L in room_area.GetAllContents(/mob/living))
+	if(M.mind)
+		var/stillPopulated = FALSE
+		var/list/currentLivingMobs = GetAllContents(/mob/living) //Got to catch anyone hiding in anything
+		for(var/mob/living/L in currentLivingMobs) //Check to see if theres any sentient mobs left.
 			if(L.mind)
 				stillPopulated = TRUE
 				break
-		if(stillPopulated)
-			break
-	if(!stillPopulated)
-		storeRoom()
+		if(!stillPopulated && parentSphere?.transfer_target != src)
+			storeRoom()
 
 /area/hilbertshotelstorage
 	name = "Hilbert's Hotel Storage Room"

@@ -265,51 +265,42 @@
 		icon_state = "airlock_control_off"
 
 
-/obj/machinery/embedded_controller/radio/airlock_controller/return_text()
-	var/state_options = null
+/obj/machinery/embedded_controller/radio/airlock_controller/ui_data(mob/user)
+	var/list/buttons = list()
 
 	var/state = 0
 	var/sensor_pressure = "----"
 	var/exterior_status = "----"
 	var/interior_status = "----"
 	var/pump_status = "----"
-	var/current_status = "Inactive<BR>&nbsp;"
+	var/current_status = "Ожидание"
 	if(program)
 		state = program.state
-		sensor_pressure = program.memory["sensor_pressure"] ? program.memory["sensor_pressure"] : "----"
+		sensor_pressure = isnull(program.memory["sensor_pressure"]) ? "----" : program.memory["sensor_pressure"]
 		exterior_status = program.memory["exterior_status"] ? program.memory["exterior_status"] : "----"
 		interior_status = program.memory["interior_status"] ? program.memory["interior_status"] : "----"
 		pump_status = program.memory["pump_status"] ? program.memory["pump_status"] : "----"
 
 	switch(state)
 		if(AIRLOCK_STATE_INOPEN)
-			state_options = {"<A href='?src=[REF(src)];command=cycle_closed'>Close Interior Airlock</A><BR>
-<A href='?src=[REF(src)];command=cycle_exterior'>Cycle to Exterior Airlock</A><BR>"}
-			current_status = "Interior Airlock Open<BR><span class='good'>Chamber Pressurized</span>"
+			buttons = list(tgui_menu_button("Закрыть внутренний шлюз", "command", list("command" = "cycle_closed")), tgui_menu_button("Перейти к внешнему шлюзу", "command", list("command" = "cycle_exterior")))
+			current_status = "Внутренний шлюз открыт; камера под давлением"
 		if(AIRLOCK_STATE_PRESSURIZE)
-			state_options = "<A href='?src=[REF(src)];command=abort'>Abort Cycling</A><BR>"
-			current_status = "Cycling to Interior Airlock<BR><span class='average'>Chamber Pressurizing</span>"
+			buttons = list(tgui_menu_button("Прервать цикл", "command", list("command" = "abort")))
+			current_status = "Нагнетание воздуха перед открытием внутреннего шлюза"
 		if(AIRLOCK_STATE_CLOSED)
-			state_options = {"<A href='?src=[REF(src)];command=cycle_interior'>Open Interior Airlock</A><BR>
-<A href='?src=[REF(src)];command=cycle_exterior'>Open Exterior Airlock</A><BR>"}
+			buttons = list(tgui_menu_button("Открыть внутренний шлюз", "command", list("command" = "cycle_interior")), tgui_menu_button("Открыть внешний шлюз", "command", list("command" = "cycle_exterior")))
 		if(AIRLOCK_STATE_DEPRESSURIZE)
-			state_options = "<A href='?src=[REF(src)];command=abort'>Abort Cycling</A><BR>"
-			current_status = "Cycling to Exterior Airlock<BR><span class='average'>Chamber Depressurizing</span>"
+			buttons = list(tgui_menu_button("Прервать цикл", "command", list("command" = "abort")))
+			current_status = "Откачка воздуха перед открытием внешнего шлюза"
 		if(AIRLOCK_STATE_OUTOPEN)
-			state_options = {"<A href='?src=[REF(src)];command=cycle_interior'>Cycle to Interior Airlock</A><BR>
-<A href='?src=[REF(src)];command=cycle_closed'>Close Exterior Airlock</A><BR>"}
-			current_status = "Exterior Airlock Open<BR><span class='bad'>Chamber Depressurized</span>"
-
-	var/output = {"<h3>Airlock Status</h3>
-<div class='statusDisplay'>
-<div class='line'><div class='statusLabel'>Current Status:</div><div class='statusValue'>[current_status]</div></div>
-<div class='line'>&nbsp;</div>
-<div class='line'><div class='statusLabel'>\> Chamber Pressure:</div><div class='statusValue'>[sensor_pressure] kPa</div></div>
-<div class='line'><div class='statusLabel'>\> Control Pump:</div><div class='statusValue'>[pump_status]</div></div>
-<div class='line'><div class='statusLabel'>\> Interior Door:</div><div class='statusValue'>[interior_status]</div></div>
-<div class='line'><div class='statusLabel'>\> Exterior Door:</div><div class='statusValue'>[exterior_status]</div></div>
-<div class='clearBoth'></div>
-</div>
-[state_options]"}
-
-	return output
+			buttons = list(tgui_menu_button("Перейти к внутреннему шлюзу", "command", list("command" = "cycle_interior")), tgui_menu_button("Закрыть внешний шлюз", "command", list("command" = "cycle_closed")))
+			current_status = "Внешний шлюз открыт; камера разгерметизирована"
+	var/static/list/status_labels = list("off" = "Выключен", "siphon" = "Откачка", "release" = "Нагнетание", "open" = "Открыта", "closed" = "Закрыта")
+	return list("sections" = list(tgui_menu_section("Состояние шлюза", list(
+		tgui_menu_row("Состояние", current_status, buttons),
+		tgui_menu_row("Давление", "[sensor_pressure] кПа"),
+		tgui_menu_row("Насос", status_labels[pump_status] || pump_status),
+		tgui_menu_row("Внутренняя дверь", status_labels[interior_status] || interior_status),
+		tgui_menu_row("Внешняя дверь", status_labels[exterior_status] || exterior_status)
+	))))

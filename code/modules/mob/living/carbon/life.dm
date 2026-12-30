@@ -991,7 +991,7 @@ BLUEMOON REMOVAL END */
 /mob/living/carbon/proc/needs_heart()
 	if(HAS_TRAIT(src, TRAIT_STABLEHEART))
 		return FALSE
-	if(dna && dna.species && (NOBLOOD in dna.species.species_traits)) //not all carbons have species!
+	if(dna?.species && (!dna.species.mutant_heart || (NOBLOOD in dna.species.species_traits)))
 		return FALSE
 	return TRUE
 

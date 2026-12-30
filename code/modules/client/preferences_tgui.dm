@@ -504,6 +504,8 @@
 
 		if("set_clientfps")
 			clientfps = sanitize_clientfps(text2num(params["value"]))
+			// Сохранение настройки само по себе не меняет частоту активного клиента.
+			user.client.fps = clientfps
 			save_pref_var("clientfps")
 
 		if("set_runechat_anim")
@@ -619,11 +621,7 @@
 			var/dirty_var
 			switch(flag)
 				if("no_antag")
-					toggles ^= NO_ANTAG
-					if(toggles & NO_ANTAG)
-						toggles &= ~MIDROUND_ANTAG
-					else
-						toggles |= MIDROUND_ANTAG
+					set_antag_roles_enabled(!!(toggles & NO_ANTAG))
 					dirty_var = "toggles"
 				if("midround_antag")
 					toggles ^= MIDROUND_ANTAG
@@ -1037,7 +1035,7 @@
 			return
 
 		if("keybinding_reset")
-			var/choice = tgalert(user, "Выберите стиль раскладки:", "Сброс клавиш", "Горячие клавиши", "Классика", "Отмена")
+			var/choice = tgui_alert(user, "Выберите стиль раскладки:", "Сброс клавиш", list("Горячие клавиши", "Классика", "Отмена"))
 			if(choice == "Отмена")
 				return
 			hotkeys = (choice == "Горячие клавиши")

@@ -143,6 +143,23 @@
 		if(group["name"] == "В ходе раунда")
 			TEST_ASSERT_EQUAL(group_priorities[ROLE_TRAITOR], ANTAG_PRIORITY_DISABLED, "карточка мидраунда показывает выключенную роль")
 
+// Общий переключатель не должен заново включать отдельно отключённый мидраунд.
+/datum/unit_test/antag_global_toggle_preserves_choices/Run()
+	var/datum/preferences/prefs = allocate(/datum/preferences)
+	prefs.be_special = list()
+	prefs.set_antag_preference_for_stage(ROLE_TRAITOR, ANTAG_STAGE_ROUNDSTART, ANTAG_PRIORITY_LOW)
+	for(var/midround_enabled in list(FALSE, TRUE))
+		if(midround_enabled)
+			prefs.toggles |= MIDROUND_ANTAG
+		else
+			prefs.toggles &= ~MIDROUND_ANTAG
+		prefs.set_antag_roles_enabled(FALSE)
+		TEST_ASSERT(!prefs.has_antag_preference(ROLE_TRAITOR, ANTAG_STAGE_ROUNDSTART), "Общий запрет блокирует выбранную роль")
+		prefs.set_antag_roles_enabled(TRUE)
+		TEST_ASSERT_EQUAL(!!(prefs.toggles & MIDROUND_ANTAG), midround_enabled, "Общий переключатель сохраняет отдельный выбор мидраунда")
+		TEST_ASSERT_EQUAL(prefs.antag_preference_priority_for_stage(ROLE_TRAITOR, ANTAG_STAGE_ROUNDSTART), ANTAG_PRIORITY_LOW, "Сохраняется выбранный приоритет старта")
+		TEST_ASSERT(!prefs.antag_preference_enabled_for_stage(ROLE_TRAITOR, ANTAG_STAGE_MIDROUND), "Общий переключатель не включает отключённую карточку")
+
 // "Экстрактики не кормятся" - репродуктивный экстракт нельзя было накормить
 // кубиком из био-мешка: компонент хранилища перехватывал pre_attack и уходил
 // подбирать экстракт с пола, так что attackby() экстракта не вызывался вовсе.

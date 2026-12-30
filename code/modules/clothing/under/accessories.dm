@@ -601,8 +601,14 @@
 
 /obj/item/clothing/accessory/medal/pawlicker
 	name = "Paw medal"
-	desc = "За любовь к лапам"
+	desc = "За любовь к лапам."
 	icon_state = "paw"
+	medaltype = "medal"
+
+/obj/item/clothing/accessory/medal/ribbonbar_what
+	name = "Ribbon bar \"What?\""
+	desc = "За то, что не должен был увидеть."
+	icon_state = "ribbonbar_what"
 	medaltype = "medal"
 
 ////////////

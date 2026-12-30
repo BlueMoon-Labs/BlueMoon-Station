@@ -9,7 +9,7 @@
 	if(!check_rights(R_ADMIN))
 		return
 
-	var/confirm = alert(src, "End the shift?", "Confirm", "Yes", "No")
+	var/confirm = tgui_alert(src, "Завершить смену?", "Подтверждение", list("Yes", "No"))
 	if(confirm != "Yes")
 		return
 

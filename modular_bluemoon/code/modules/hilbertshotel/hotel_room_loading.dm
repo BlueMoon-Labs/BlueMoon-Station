@@ -46,11 +46,14 @@
  * потом LateInitialize(), сети и атмос. Шаблоны отеля - один z и ориентация SOUTH.
  */
 /datum/map_template/hilbertshotel/proc/load_room(turf/T)
-	if(!T || T.x + width - 1 > world.maxx || T.y + height - 1 > world.maxy)
+	if(!T)
+		return FALSE
+	ensure_size()
+	if(T.x + width - 1 > world.maxx || T.y + height - 1 > world.maxy)
 		return FALSE
 	var/datum/parsed_map/parsed = cached_map
 	if(!parsed)
-		parsed = new(file(mappath))
+		parsed = get_cached_parsed_map(file(mappath)).copy()
 		parsed.template_host = src
 		cached_map = parsed
 	if(!parsed.parsed_bounds)

@@ -24,7 +24,7 @@
 
 	var/datum/parallax_profile/current = SSparallax.get_base_profile(target_z)
 	var/list/menu = list("- вернуть исходный -") + sort_list(options)
-	var/choice = input(src, "z [target_z], сейчас: [current?.name || "нет"]", "Профиль параллакса") as null|anything in menu
+	var/choice = tgui_input_list(src, "z [target_z], сейчас: [current?.name || "нет"]", "Профиль параллакса", menu)
 	if(!choice)
 		return
 

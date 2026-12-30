@@ -145,7 +145,7 @@
 			var/datum/antag_training_arena/training_arena = user.training_origin?.resolve()
 			var/training_lair = training_arena?.owns_area(A)
 			if(!bloodsuckerdatum.coffin && !resident && (is_station_level(Turf.z) || !A.map_name == "Space" || training_lair))
-				if(training_lair || alert(user,"Вы хотите занять данный гроб? [get_area(src)] станет вашим логовом.","Занять логово","Да", "Нет") == "Да")
+				if(training_lair || tgui_alert(user, "Вы хотите занять данный гроб? [get_area(src)] станет вашим логовом.", "Занять логово", list("Да", "Нет")) == "Да")
 					ClaimCoffin(user)
 			if (user.AmStaked()) // Stake? No Heal!
 				to_chat(bloodsuckerdatum.owner.current, "<span class='userdanger'>Вы проткнуты колом! Уберите это опасное оружие от своего сердца перед сном.</span>")

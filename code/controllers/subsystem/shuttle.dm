@@ -392,9 +392,9 @@ SUBSYSTEM_DEF(shuttle)
 	hostileEnvironments[bad] = TRUE
 	checkHostileEnvironment()
 
-/datum/controller/subsystem/shuttle/proc/clearHostileEnvironment(datum/bad)
+/datum/controller/subsystem/shuttle/proc/clearHostileEnvironment(datum/bad, preserve_emergency_state = FALSE)
 	hostileEnvironments -= bad
-	checkHostileEnvironment()
+	checkHostileEnvironment(preserve_emergency_state)
 
 
 /datum/controller/subsystem/shuttle/proc/registerTradeBlockade(datum/bad)
@@ -432,7 +432,7 @@ SUBSYSTEM_DEF(shuttle)
 		return M.living_revolutionary_on_emergency_shuttle()
 	return TRUE
 
-/datum/controller/subsystem/shuttle/proc/checkHostileEnvironment()
+/datum/controller/subsystem/shuttle/proc/checkHostileEnvironment(preserve_emergency_state = FALSE)
 	for(var/datum/d in hostileEnvironments)
 		if(!istype(d) || QDELETED(d))
 			hostileEnvironments -= d
@@ -448,7 +448,7 @@ SUBSYSTEM_DEF(shuttle)
 		emergency.timer = null
 		emergency.sound_played = FALSE
 		priority_announce("На станции обнаружено особо враждебное присутствие. Отлет отложен на неопределенный срок до разрешения конфликта.", null, 'sound/misc/notice1.ogg', "Priority")
-	if(!emergencyNoEscape && (emergency.mode == SHUTTLE_STRANDED))
+	if(!preserve_emergency_state && !emergencyNoEscape && (emergency.mode == SHUTTLE_STRANDED))
 		emergency.mode = SHUTTLE_DOCKED
 		var/boarding_time = EMERGENCY_BOARDING_TIME(emergency)
 		emergency.setTimer(boarding_time)
@@ -827,6 +827,8 @@ SUBSYSTEM_DEF(shuttle)
 /datum/controller/subsystem/shuttle/proc/load_template(datum/map_template/shuttle/S)
 	. = FALSE
 	// load shuttle template, centred at shuttle import landmark,
+	// Шаблоны шаттлов читают размеры лениво: перед резервированием места их нужно получить явно.
+	S.ensure_size()
 	preview_reservation = SSmapping.RequestBlockReservation(S.width, S.height, SSmapping.transit.z_value, /datum/turf_reservation/transit)
 	if(!preview_reservation)
 		WARNING("failed to reserve an area for shuttle template loading")
@@ -1057,7 +1059,7 @@ SUBSYSTEM_DEF(shuttle)
 					SSblackbox.record_feedback("text", "shuttle_manipulator", 1, "[mdp.name]")
 				shuttle_loading = FALSE
 				if(emergency == mdp) //you just changed the emergency shuttle, there are events in game + captains that can change your snowflake choice.
-					var/set_purchase = alert(usr, "Do you want to also disable shuttle purchases/random events that would change the shuttle?", "Butthurt Admin Prevention", "Yes, disable purchases/events", "No, I want to possibly get owned")
+					var/set_purchase = tgui_alert(usr, "Также отключить покупку шаттлов и случайные события, способные заменить шаттл?", "Защита административной настройки", list("Yes, disable purchases/events", "No, I want to possibly get owned"))
 					if(set_purchase == "Yes, disable purchases/events")
 						SSshuttle.shuttle_purchased = SHUTTLEPURCHASE_FORCED
 

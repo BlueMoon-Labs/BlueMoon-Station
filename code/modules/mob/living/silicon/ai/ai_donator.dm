@@ -32,18 +32,20 @@
 	var/icon = 'icons/mob/AI_donator.dmi'
 	var/icon_state = ""
 	var/icon_state_dead = ""
+	// Для полного корпуса указываем также состояние без питания.
+	var/offline_state
 	var/list/ckey_whitelist = list()
 
 /datum/ai_donator_screen/proc/is_allowed_for(user_key)
 	return length(ckey_whitelist) && is_key_in_whitelist(user_key, ckey_whitelist)
 
-/datum/ai_donator_screen/star
-	name = "Star"
-	icon_state = "ai-star"
-	icon_state_dead = "ai-star_dead"
+/datum/ai_donator_screen/parallax
+	name = "Parallax"
+	icon_state = "ai-parallax"
+	icon_state_dead = "ai-parallax_dead"
+	offline_state = "ai-parallax_offline"
 	ckey_whitelist = list("pe4henika")
 
-
 GLOBAL_LIST_INIT_TYPED(ai_donator_screens, /datum/ai_donator_screen, list(
-    new /datum/ai_donator_screen/star
+	new /datum/ai_donator_screen/parallax
 ))

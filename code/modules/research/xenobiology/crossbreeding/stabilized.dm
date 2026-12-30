@@ -139,7 +139,7 @@ Stabilized extracts:
 	generate_mobtype()
 
 /obj/item/slimecross/stabilized/gold/attack_self(mob/user)
-	var/choice = input(user, "Which do you want to reset?", "Familiar Adjustment") as null|anything in list("Familiar Location", "Familiar Species", "Familiar Sentience", "Familiar Name")
+	var/choice = tgui_input_list(user, "Что вы хотите изменить?", "Настройка фамильяра", list("Familiar Location", "Familiar Species", "Familiar Sentience", "Familiar Name"), localize = TRUE)
 	if(!user.canUseTopic(src, BE_CLOSE))
 		return
 	if(isliving(user))

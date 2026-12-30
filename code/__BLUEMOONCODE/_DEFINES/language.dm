@@ -4,4 +4,4 @@
 
 #define LANGUAGE_CETRIA "Cetria"
 
-#define LANGUAGE_SHARKS "Sharks Language"
+#define LANGUAGE_SHARKS "Te Velu Akko"

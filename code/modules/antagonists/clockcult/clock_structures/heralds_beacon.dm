@@ -71,7 +71,7 @@
 		to_chat(user, "<span class='danger'>Вы больше не можете голосовать с помощью [src].</span>")
 		return
 	var/voting = !(user.key in voters)
-	if(alert(user, "[voting ? "Проголосовать за " : "Отменить свой голос за"] активацию маяка?", "Маяк Геральда", "Изменить голос", "Отмена") == "Отмена")
+	if(tgui_alert(user, "[voting ? "Проголосовать за " : "Отменить свой голос за"] активацию маяка?", "Маяк Геральда", list("Изменить голос", "Отмена")) != "Изменить голос")
 		return
 	if(!user.canUseTopic(src) || !is_servant_of_ratvar(user) || !available)
 		return

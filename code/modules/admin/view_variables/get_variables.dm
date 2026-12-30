@@ -100,7 +100,7 @@
 		if(extra_classes)
 			classes += extra_classes
 
-		.["class"] = input(src, "What kind of data?", "Variable Type", default_class) as null|anything in classes
+		.["class"] = tgui_input_list(src, "Выберите тип данных.", "Тип переменной", classes, default_class)
 		if(holder && holder.marked_datum && .["class"] == markstring)
 			.["class"] = VV_MARKED_DATUM
 
@@ -111,19 +111,19 @@
 
 	switch(.["class"])
 		if(VV_TEXT)
-			.["value"] = input("Enter new text:", "Text", current_value) as null|text
+			.["value"] = tgui_input_text(usr, "Введите новый текст:", "Текст", current_value, trim_input = FALSE)
 			if(.["value"] == null)
 				.["class"] = null
 				return
 		if(VV_MESSAGE)
-			.["value"] = input("Enter new text:", "Text", current_value) as null|message
+			.["value"] = tgui_input_text(usr, "Введите новый текст:", "Текст", current_value, multiline = TRUE, trim_input = FALSE)
 			if(.["value"] == null)
 				.["class"] = null
 				return
 
 
 		if(VV_NUM)
-			.["value"] = input("Enter new number:", "Num", current_value) as null|num
+			.["value"] = tgui_input_number(usr, "Введите новое число:", "Число", current_value)
 			if(.["value"] == null)
 				.["class"] = null
 				return
@@ -150,7 +150,7 @@
 			var/type = current_value
 			var/error = ""
 			do
-				type = input("Enter type:[error]", "Type", type) as null|text
+				type = tgui_input_text(usr, "Введите тип:[error]", "Тип", type, trim_input = FALSE)
 				if(!type)
 					break
 				type = text2path(type)
@@ -168,7 +168,7 @@
 				.["class"] = null
 				return
 			var/list/things = vv_reference_list(type, subtypes)
-			var/value = input("Select reference:", "Reference", current_value) as null|anything in things
+			var/value = tgui_input_list(usr, "Выберите ссылку:", "Ссылка", things, current_value)
 			if(!value)
 				.["class"] = null
 				return
@@ -181,7 +181,7 @@
 				.["class"] = null
 				return
 			var/list/things = vv_reference_list(type, subtypes)
-			var/value = input("Select reference:", "Reference", current_value) as null|anything in things
+			var/value = tgui_input_list(usr, "Выберите ссылку:", "Ссылка", things, current_value)
 			if(!value)
 				.["class"] = null
 				return
@@ -194,14 +194,14 @@
 				.["class"] = null
 				return
 			var/list/things = vv_reference_list(type, subtypes)
-			var/value = input("Select reference:", "Reference", current_value) as null|anything in things
+			var/value = tgui_input_list(usr, "Выберите ссылку:", "Ссылка", things, current_value)
 			if(!value)
 				.["class"] = null
 				return
 			.["value"] = things[value]
 
 		if(VV_CLIENT)
-			.["value"] = input("Select reference:", "Reference", current_value) as null|anything in GLOB.clients
+			.["value"] = tgui_input_list(usr, "Выберите ссылку:", "Ссылка", GLOB.clients, current_value)
 			if(.["value"] == null)
 				.["class"] = null
 				return
@@ -274,7 +274,7 @@
 			var/type = current_value
 			var/error = ""
 			do
-				type = input("Enter type:[error]", "Type", type) as null|text
+				type = tgui_input_text(usr, "Введите тип:[error]", "Тип", type, trim_input = FALSE)
 				if(!type)
 					break
 				type = text2path(type)
@@ -296,15 +296,15 @@
 		if(VV_TEXT_LOCATE)
 			var/datum/D
 			do
-				var/ref = input("Enter reference:", "Reference") as null|text
+				var/ref = tgui_input_text(usr, "Введите ссылку:", "Ссылка", trim_input = FALSE)
 				if(!ref)
 					break
 				D = locate(ref)
 				if(!D)
-					alert("Invalid ref!")
+					tgui_alert(usr, "Недопустимая ссылка!", null, list("Ok"))
 					continue
 				if(!D.can_vv_mark())
-					alert("Datum can not be marked!")
+					tgui_alert(usr, "Этот датум нельзя пометить!", null, list("Ok"))
 					continue
 			while(!D)
 			.["type"] = D.type

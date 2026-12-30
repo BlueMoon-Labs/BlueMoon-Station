@@ -467,6 +467,8 @@
 				var/mob/living/carbon/C = L
 				if(HAS_TRAIT(src, TRAIT_STRONG_GRABBER))
 					C.grippedby(src)
+					if(!supress_message && pulling == C && grab_state == GRAB_AGGRESSIVE && HAS_TRAIT_FROM(src, TRAIT_STRONG_GRABBER, WENDIGO_TRAIT))
+						do_item_attack_animation(C, ATTACK_EFFECT_WENDIGO_GRIP)
 
 			update_pull_movespeed()
 

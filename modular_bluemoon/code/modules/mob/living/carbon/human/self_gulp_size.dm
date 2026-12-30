@@ -2,7 +2,7 @@
 	set name = "Set Drink Amount"
 	set category = "IC"
 	set waitfor = FALSE
-	var/N = input("Amount self drink per gulp (1-10):","Self Drinking Control") as null|num
+	var/N = tgui_input_number(usr, "Количество выпиваемой собственной жидкости за глоток (1–10):", "Объём глотка", null)
 	if(N)
 		N = floor(N)
 		N = clamp(N, 1, 10)

@@ -2,6 +2,9 @@ SUBSYSTEM_DEF(overlays)
 	name = "Overlay"
 	flags = SS_NO_FIRE|SS_NO_INIT
 	var/list/stats
+	/// Сбор статистики по типам включает только отладочный верб: на каждом
+	/// add_overlay/cut_overlay он читал world.tick_usage и писал в словарь.
+	var/stats_enabled = FALSE
 
 /datum/controller/subsystem/overlays/PreInit()
 	stats = list()
@@ -40,9 +43,11 @@ SUBSYSTEM_DEF(overlays)
 /atom/proc/build_appearance_list(list/build_overlays)
 	if (!islist(build_overlays))
 		build_overlays = list(build_overlays)
-	for (var/overlay in build_overlays)
+	var/index = 1
+	while(index <= length(build_overlays))
+		var/overlay = build_overlays[index]
 		if(!overlay)
-			build_overlays -= overlay
+			build_overlays.Cut(index, index + 1)
 			continue
 		if (istext(overlay))
 /*#ifdef UNIT_TESTS // Commented until upstream fixes their shit
@@ -53,38 +58,59 @@ SUBSYSTEM_DEF(overlays)
 				stack_trace("Invalid overlay: Icon object '[icon_file]' [REF(icon)] used in '[src]' [type] is missing icon state [overlay].")
 				continue
 #endif*/
-			var/index = build_overlays.Find(overlay)
 			build_overlays[index] = iconstate2appearance(icon, overlay)
 		else if(isicon(overlay))
-			var/index = build_overlays.Find(overlay)
 			build_overlays[index] = icon2appearance(overlay)
+		index++
 	return build_overlays
 
 /atom/proc/cut_overlays()
-	STAT_START_STOPWATCH
-	overlays = null
-//	POST_OVERLAY_CHANGE(src)
-	STAT_STOP_STOPWATCH
-	STAT_LOG_ENTRY(SSoverlays.stats, type)
+	if(SSoverlays.stats_enabled)
+		STAT_START_STOPWATCH
+		overlays = null
+		STAT_STOP_STOPWATCH
+		STAT_LOG_ENTRY(SSoverlays.stats, type)
+	else
+		overlays = null
 
 /atom/proc/cut_overlay(list/remove_overlays)
-	if(!overlays)
+	if(!overlays || !remove_overlays)
 		return
-	STAT_START_STOPWATCH
-	overlays -= build_appearance_list(remove_overlays)
-//	POST_OVERLAY_CHANGE(src)
-	STAT_STOP_STOPWATCH
-	STAT_LOG_ENTRY(SSoverlays.stats, type)
+	if(SSoverlays.stats_enabled)
+		STAT_START_STOPWATCH
+		overlays -= build_appearance_list(remove_overlays)
+		STAT_STOP_STOPWATCH
+		STAT_LOG_ENTRY(SSoverlays.stats, type)
+	else
+		overlays -= build_appearance_list(remove_overlays)
 
 /atom/proc/add_overlay(list/add_overlays)
-	if(!overlays)
+	if(!overlays || !add_overlays)
 		return
-	STAT_START_STOPWATCH
-	overlays += build_appearance_list(add_overlays)
-	VALIDATE_OVERLAY_LIMIT(src)
-//	POST_OVERLAY_CHANGE(src)
-	STAT_STOP_STOPWATCH
-	STAT_LOG_ENTRY(SSoverlays.stats, type)
+	if(SSoverlays.stats_enabled)
+		STAT_START_STOPWATCH
+		overlays += build_appearance_list(add_overlays)
+		VALIDATE_OVERLAY_LIMIT(src)
+		STAT_STOP_STOPWATCH
+		STAT_LOG_ENTRY(SSoverlays.stats, type)
+	else
+		overlays += build_appearance_list(add_overlays)
+		VALIDATE_OVERLAY_LIMIT(src)
+
+/// Добавляет уже подготовленные overlays без повторной нормализации build_appearance_list():
+/// update_icon() заранее приводит строки, иконки и образы к одному виду.
+/atom/proc/add_overlay_prepared(list/add_overlays)
+	if(!overlays || !add_overlays)
+		return
+	if(SSoverlays.stats_enabled)
+		STAT_START_STOPWATCH
+		overlays += add_overlays
+		VALIDATE_OVERLAY_LIMIT(src)
+		STAT_STOP_STOPWATCH
+		STAT_LOG_ENTRY(SSoverlays.stats, type)
+	else
+		overlays += add_overlays
+		VALIDATE_OVERLAY_LIMIT(src)
 
 /atom/proc/copy_overlays(atom/other, cut_old) //copys our_overlays from another atom
 	if(!other)
@@ -92,7 +118,23 @@ SUBSYSTEM_DEF(overlays)
 			cut_overlays()
 		return
 
-	STAT_START_STOPWATCH
+	if(SSoverlays.stats_enabled)
+		STAT_START_STOPWATCH
+		var/list/stat_cached_other = other.overlays.Copy()
+		if(cut_old)
+			if(stat_cached_other)
+				overlays = stat_cached_other
+			else
+				overlays = null
+			VALIDATE_OVERLAY_LIMIT(src)
+			STAT_STOP_STOPWATCH
+			STAT_LOG_ENTRY(SSoverlays.stats, type)
+		else if(stat_cached_other)
+			overlays += stat_cached_other
+			VALIDATE_OVERLAY_LIMIT(src)
+			STAT_STOP_STOPWATCH
+			STAT_LOG_ENTRY(SSoverlays.stats, type)
+		return
 	var/list/cached_other = other.overlays.Copy()
 	if(cut_old)
 		if(cached_other)
@@ -100,15 +142,9 @@ SUBSYSTEM_DEF(overlays)
 		else
 			overlays = null
 		VALIDATE_OVERLAY_LIMIT(src)
-//		POST_OVERLAY_CHANGE(src)
-		STAT_STOP_STOPWATCH
-		STAT_LOG_ENTRY(SSoverlays.stats, type)
 	else if(cached_other)
 		overlays += cached_other
 		VALIDATE_OVERLAY_LIMIT(src)
-//		POST_OVERLAY_CHANGE(src)
-		STAT_STOP_STOPWATCH
-		STAT_LOG_ENTRY(SSoverlays.stats, type)
 
 //TODO: Better solution for these?
 /image/proc/add_overlay(x)

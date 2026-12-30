@@ -73,9 +73,20 @@
 	ai_network = null
 	previous_pool?.refresh_cooling()
 
-/mob/living/silicon/ai/run_examinate(atom/target, force_examinate_more = FALSE)
-	if(decentralized && !can_examine_humans && ishuman(target))
-		to_chat(src, span_notice("Обнаружен человек. Для подробного анализа нужно исследовать «Расширенный осмотр»."))
+// Подчинённые борги не наследуют ограничения ИИ, только управляемая им оболочка.
+/mob/living/silicon/proc/active_project_ai()
+	var/mob/living/silicon/ai/controller = astype(src, /mob/living/silicon/ai)
+	if(iscyborg(src))
+		var/mob/living/silicon/robot/robot = src
+		if(robot.deployed)
+			controller = robot.mainframe
+	if(!QDELETED(controller) && controller.decentralized)
+		return controller
+
+/mob/living/silicon/run_examinate(atom/A)
+	var/mob/living/silicon/ai/controller = active_project_ai()
+	if(controller && !controller.can_examine_humans && ishuman(A))
+		to_chat(src, span_notice("Обнаружен человек. Для подробного анализа нужно исследовать и запустить «Расширенный осмотр»."))
 		return
 	return ..()
 
@@ -146,7 +157,6 @@
 			if(is_dying && world.time >= recovery_deadline)
 				adjustOxyLoss(200)
 				death()
-				preserve_neural_state()
 			return TRUE
 	if(QDELETED(eyeobj) || !eyeobj.loc)
 		view_core()
@@ -156,7 +166,7 @@
 
 /** Проверяет физическое размещение ИИ в ядре, сохраняя совместимость со штатным ИИ на клетке. */
 /mob/living/silicon/ai/proc/in_network_core()
-	return isturf(loc) || istype(loc, /obj/machinery/ai/data_core)
+	return isturf(loc) || istype(loc, /obj/machinery/ai/data_core) || istype(loc, /obj/effect/ai_failover)
 
 /mob/living/silicon/ai/proc/set_control_disabled(disabled)
 	control_disabled = disabled

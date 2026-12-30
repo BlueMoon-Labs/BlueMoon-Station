@@ -167,7 +167,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 /obj/item/clothing/head/helmet/military/attackby(obj/item/W, mob/living/user, params)
 	. = ..()
 	if(istype(W, /obj/item/feather) && !detail_tag)
-		var/choice = input(user, "Choose a color.", "Plume") as anything in GLOB.aventail_detail_colors + GLOB.aventail_pride_colors
+		var/choice = tgui_input_list(user, "Выберите цвет.", "Плюмаж", GLOB.aventail_detail_colors + GLOB.aventail_pride_colors)
 		if(!choice)
 			return
 		detail_color = (choice in GLOB.aventail_pride_colors) ? GLOB.aventail_pride_colors[choice] : GLOB.aventail_detail_colors[choice]
@@ -183,7 +183,7 @@ GLOBAL_PROTECT(aventail_pride_colors)
 		var/obj/item/stack/sheet/cloth/C = W
 		if(C.amount < 1)
 			return
-		var/choicealt = input(user, "Choose a color.", "Orle") as anything in GLOB.aventail_detail_colors + GLOB.aventail_pride_colors
+		var/choicealt = tgui_input_list(user, "Выберите цвет.", "Валик", GLOB.aventail_detail_colors + GLOB.aventail_pride_colors)
 		if(!choicealt)
 			return
 		user.visible_message(span_warning("[user] adds [W] to [src]."))

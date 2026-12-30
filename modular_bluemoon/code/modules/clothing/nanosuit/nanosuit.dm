@@ -229,6 +229,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/nano/Destroy()
 	STOP_PROCESSING(SSfastprocess, src)
+	remove_wound_protection(Wearer)
 	if(Wearer && help_verb)
 		Wearer.verbs -= help_verb
 	Wearer = null
@@ -669,8 +670,8 @@
 		Wearer.equipOutfit(outfit)
 		equip_support_gear(Wearer)
 		ToggleHelmet(FALSE)
-		ADD_TRAIT(Wearer, TRAIT_NODISMEMBER, "Nanosuit")
-		ADD_TRAIT(Wearer, TRAIT_NEVER_WOUNDED, "Nanosuit")
+		ADD_TRAIT(Wearer, TRAIT_NODISMEMBER, REF(src))
+		ADD_TRAIT(Wearer, TRAIT_NEVER_WOUNDED, REF(src))
 		RegisterSignals(Wearer, list(COMSIG_MOB_ITEM_ATTACK,COMSIG_MOB_ITEM_AFTERATTACK,COMSIG_MOB_THROW,COMSIG_MOB_ATTACK_HAND), PROC_REF(kill_cloak),TRUE)
 		if(is_station_level(T.z))
 			priority_announce("[user] использовал[user.ru_a()] запрещённый нанокостюм в [A.name]!", "Экстренное сообщение!", sound('modular_bluemoon/sound/effects/nanosuitengage.ogg'))
@@ -716,9 +717,16 @@
 			return H.equip_to_slot_or_del(I, slot)
 	return H.equip_to_slot_or_del(new item_path, slot)
 
+/obj/item/clothing/suit/space/hardsuit/nano/proc/remove_wound_protection(mob/wearer)
+	if(QDELETED(wearer))
+		return
+	REMOVE_TRAIT(wearer, TRAIT_NODISMEMBER, REF(src))
+	REMOVE_TRAIT(wearer, TRAIT_NEVER_WOUNDED, REF(src))
+
 /obj/item/clothing/suit/space/hardsuit/nano/dropped(mob/user)
 	var/mob/living/carbon/human/H = user || Wearer
 	if(ishuman(H))
+		remove_wound_protection(H)
 		UnregisterSignal(H, COMSIG_MOB_KEYDOWN)
 	..()
 	if(help_verb && Wearer)

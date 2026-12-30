@@ -122,7 +122,7 @@
 				"Погладить" = BODY_ZONE_HEAD,
 				"Ткнуть в нос" = BODY_ZONE_PRECISE_MOUTH,
 			)
-			var/target = input("Выберите режим взаимодействия:") as null|anything in operation_modes
+			var/target = tgui_input_list(usr, "Выберите режим взаимодействия:", "", operation_modes)
 			if(target)
 				zone_selected = operation_modes[target]
 

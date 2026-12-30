@@ -118,7 +118,7 @@
 	if(user.stat != CONSCIOUS || user.restrained())
 		return
 
-	var/input = input(user, "Введите [code_length] цифр. Все цифры должны быть уникальными.", "Кодовый замок", "") as text|null
+	var/input = tgui_input_text(user, "Введите [code_length] цифр. Все цифры должны быть уникальными.", "Кодовый замок", "", trim_input = FALSE)
 	if(QDELETED(src) || !locked || !user.Adjacent(src) || user.stat != CONSCIOUS || user.restrained())
 		return
 	if(input == code)

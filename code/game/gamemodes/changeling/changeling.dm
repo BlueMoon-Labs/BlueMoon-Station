@@ -71,7 +71,7 @@ GLOBAL_VAR(changeling_team_objective_type) //If this is not null, we hand our th
 	if(changelings.len >= changelingcap) //Caps number of latejoin antagonists
 		return
 	if(changelings.len <= (changelingcap - 2) || prob(100 - (csc * 2)))
-		if(character.client.prefs.antag_preference_enabled_for_stage(ROLE_CHANGELING, ANTAG_STAGE_LATEJOIN))
+		if((character.client.prefs.toggles & MIDROUND_ANTAG) && character.client.prefs.has_antag_preference(ROLE_CHANGELING, ANTAG_STAGE_LATEJOIN))
 			if(!jobban_isbanned(character, ROLE_CHANGELING) && !QDELETED(character) && !jobban_isbanned(character, ROLE_INTEQ) && !QDELETED(character))
 				if(age_check(character.client))
 					if(!(character.job in restricted_jobs))

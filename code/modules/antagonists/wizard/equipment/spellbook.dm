@@ -685,54 +685,19 @@
 		qdel(O)
 
 /obj/item/spellbook/proc/GetCategoryHeader(category)
-	var/dat = ""
 	switch(category)
 		if(SPELL_CATEGORY_OFFENSIVE)
-			dat += "Spells and items geared towards debilitating and destroying.<BR><BR>"
-			dat += "Items are not bound to you and can be stolen. Additionally they cannot typically be returned once purchased.<BR>"
-			dat += "For spells: the number after the spell name is the cooldown time.<BR>"
-			dat += "You can reduce this number by spending more points on the spell.<BR>"
+			return "Заклинания и предметы для ослабления и уничтожения противника."
 		if(SPELL_CATEGORY_DEFEND)
-			dat += "Spells and items geared towards improving your survivability or reducing foes' ability to attack.<BR><BR>"
-			dat += "Items are not bound to you and can be stolen. Additionally they cannot typically be returned once purchased.<BR>"
-			dat += "For spells: the number after the spell name is the cooldown time.<BR>"
-			dat += "You can reduce this number by spending more points on the spell.<BR>"
+			return "Заклинания и предметы для защиты и ограничения атак противника."
 		if(SPELL_CATEGORY_MOBILITY)
-			dat += "Spells and items geared towards improving your ability to move. It is a good idea to take at least one.<BR><BR>"
-			dat += "Items are not bound to you and can be stolen. Additionally they cannot typically be returned once purchased.<BR>"
-			dat += "For spells: the number after the spell name is the cooldown time.<BR>"
-			dat += "You can reduce this number by spending more points on the spell.<BR>"
+			return "Средства перемещения. Рекомендуется изучить хотя бы одно такое заклинание."
 		if(SPELL_CATEGORY_ASSIST)
-			dat += "Spells and items geared towards bringing in outside forces to aid you or improving upon your other items and abilities.<BR><BR>"
-			dat += "Items are not bound to you and can be stolen. Additionally they cannot typically be returned once purchased.<BR>"
-			dat += "For spells: the number after the spell name is the cooldown time.<BR>"
-			dat += "You can reduce this number by spending more points on the spell.<BR>"
+			return "Призыв помощников и усиление ваших предметов и способностей."
 		if(SPELLCATEGORY_CHALLENGES)
-			dat += "The Wizard Federation typically has hard limits on the potency and number of spells brought to the station based on risk.<BR>"
-			dat += "Arming the station against you will increases the risk, but will grant you one more charge for your spellbook.<BR>"
+			return "Федерация волшебников ограничивает магический арсенал с учётом риска. Вооружив станцию против себя, вы можете получить дополнительное очко."
 		if(SPELL_CATEGORY_RITUAL)
-			dat += "These powerful spells change the very fabric of reality. Not always in your favour.<BR>"
-	return dat
-
-/obj/item/spellbook/proc/wrap(content)
-	var/dat = ""
-	dat +="<html><head><meta http-equiv='Content-Type' content='text/html; charset=utf-8'><title>Spellbook</title></head>"
-	dat += {"
-	<head>
-		<style type="text/css">
-			body { font-size: 80%; font-family: 'Lucida Grande', Verdana, Arial, Sans-Serif; }
-			ul#tabs { list-style-type: none; margin: 30px 0 0 0; padding: 0 0 0.3em 0; }
-			ul#tabs li { display: inline; }
-			ul#tabs li a { color: #42454a; background-color: #dedbde; border: 1px solid #c9c3ba; border-bottom: none; padding: 0.3em; text-decoration: none; }
-			ul#tabs li a:hover { background-color: #f1f0ee; }
-			ul#tabs li a.selected { color: #000; background-color: #f1f0ee; font-weight: bold; padding: 0.7em 0.3em 0.38em 0.3em; }
-			div.tabContent { border: 1px solid #c9c3ba; padding: 0.5em; background-color: #f1f0ee; }
-			div.tabContent.hide { display: none; }
-		</style>
-	</head>
-	"}
-	dat += {"[content]</body></html>"}
-	return dat
+			return "Могущественные ритуалы меняют саму ткань реальности — не всегда в вашу пользу."
 
 /obj/item/spellbook/attack_self(mob/user)
 	if(!owner)
@@ -742,51 +707,42 @@
 	if(user != owner)
 		to_chat(user, "<span class='warning'>The [name] does not recognize you as its owner and refuses to open!</span>")
 		return
-	user.set_machine(src)
-	var/dat = ""
+	ui_interact(user)
 
-	dat += "<ul id=\"tabs\">"
-	var/list/cat_dat = list()
+/obj/item/spellbook/ui_interact(mob/user, datum/tgui/ui)
+	if(user == owner)
+		open_simple_menu(user, ui, name)
+
+/obj/item/spellbook/ui_status(mob/user, datum/ui_state/state)
+	if(user != owner)
+		return UI_CLOSE
+	return ..()
+
+/obj/item/spellbook/ui_data(mob/user)
+	var/list/category_names = list(SPELL_CATEGORY_OFFENSIVE = "Нападение", SPELL_CATEGORY_DEFEND = "Защита", SPELL_CATEGORY_ASSIST = "Поддержка", SPELL_CATEGORY_MOBILITY = "Перемещение", SPELL_CATEGORY_RITUAL = "Ритуалы", SPELLCATEGORY_CHALLENGES = "Испытания")
+	var/list/category_buttons = list()
 	for(var/category in categories)
-		cat_dat[category] = "<hr>"
-		dat += "<li><a [tab==category?"class=selected":""] href='byond://?src=[REF(src)];page=[category]'>[category]</a></li>"
+		category_buttons += list(tgui_menu_button(category_names[category] || category, "page", list("category" = category), selected = tab == category))
+	var/list/rows = list(tgui_menu_row("Осталось очков", uses, category_buttons))
+	if(user == owner && ishuman(user) && user.mind)
+		for(var/datum/spellbook_entry/entry as anything in entries)
+			if(entry.category != tab)
+				continue
+			var/description = html_decode(strip_html(replacetext(entry.GetInfo(), "<br>", "\n"), 0))
+			rows += list(tgui_menu_row(entry.name, description, list(
+				tgui_menu_button("Выбрать ([entry.cost] очк.)", "buy", list("ref" = REF(entry)), !entry.CanBuy(user, src)),
+				tgui_menu_button("Вернуть", "refund", list("ref" = REF(entry)), !entry.CanRefund(user, src))
+			)))
+	return list("sections" = list(tgui_menu_section("Книга заклинаний", rows, "[GetCategoryHeader(tab)]\nПовторное изучение улучшает заклинание. Возврат доступен в логове волшебника. Предметы можно украсть; обычно вернуть их нельзя.")))
 
-	dat += "<li><a><b>Points remaining : [uses]</b></a></li>"
-	dat += "</ul>"
-
-	var/datum/spellbook_entry/E
-	for(var/i=1,i<=entries.len,i++)
-		var/spell_info = ""
-		E = entries[i]
-		spell_info += E.GetInfo()
-		if(E.CanBuy(user,src))
-			spell_info+= "<a href='byond://?src=[REF(src)];buy=[i]'>[E.buy_word]</A><br>"
-		else
-			spell_info+= "<span>Can't [E.buy_word]</span><br>"
-		if(E.CanRefund(user,src))
-			spell_info+= "<a href='byond://?src=[REF(src)];refund=[i]'>Refund</A><br>"
-		spell_info += "<hr>"
-		if(cat_dat[E.category])
-			cat_dat[E.category] += spell_info
-
-	for(var/category in categories)
-		dat += "<div class=\"[tab==category?"tabContent":"tabContent hide"]\" id=\"[category]\">"
-		dat += GetCategoryHeader(category)
-		dat += cat_dat[category]
-		dat += "</div>"
-
-	user << browse(wrap(dat), "window=spellbook;size=700x500")
-	onclose(user, "spellbook")
-	return
-
-/obj/item/spellbook/Topic(href, href_list)
-	..()
-	var/mob/living/carbon/human/H = usr
-
-	if(H.stat || H.restrained())
+/obj/item/spellbook/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(..())
 		return
+	var/mob/living/carbon/human/H = usr
 	if(!ishuman(H))
 		return TRUE
+	if(H != owner || !H.mind || H.stat || H.restrained() || !H.canUseTopic(src))
+		return
 
 	if(H.mind.special_role == "apprentice")
 		temp = "If you got caught sneaking a peek from your teacher's spellbook, you'd likely be expelled from the Wizard Academy. Better not."
@@ -795,25 +751,24 @@
 	var/datum/spellbook_entry/E = null
 	if(loc == H || (in_range(src, H) && isturf(loc)))
 		H.set_machine(src)
-		if(href_list["buy"])
-			E = entries[text2num(href_list["buy"])]
+		if(action == "buy")
+			E = locate(params["ref"]) in entries
 			if(E && E.CanBuy(H,src))
 				if(E.Buy(H,src))
 					if(E.limit)
 						E.limit--
 					uses -= E.cost
-		else if(href_list["refund"])
-			E = entries[text2num(href_list["refund"])]
-			if(E && E.refundable)
+		else if(action == "refund")
+			E = locate(params["ref"]) in entries
+			if(E && E.CanRefund(H, src))
 				var/result = E.Refund(H,src)
 				if(result > 0)
 					if(!isnull(E.limit))
 						E.limit += result
 					uses += result
-		else if(href_list["page"])
-			tab = sanitize(href_list["page"])
-	attack_self(H)
-	return
+		else if(action == "page" && (params["category"] in categories))
+			tab = params["category"]
+	return TRUE
 
 // Особый гримуар для магов ковена (командный динамик): шесть очков, без маг-ивентов,
 // призыва демона/клоун-демона, посоха превращения и ядерного посоха.

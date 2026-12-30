@@ -182,8 +182,8 @@
 		smoothed = MC_AVERAGE(smoothed, 0.95)
 	TEST_ASSERT(abs(movement_glide_publish(smoothed) - 0.95) < 0.001, "Сглаживание по сырому состоянию обязано дойти до настоящей просадки, а дошло до [movement_glide_publish(smoothed)]")
 
-/// Тестовый моб, у которого movement_delay() шире кэша замедлений - ровно как у
-/// борга (вне спринта +0.5 и vtec) и у вендиго (+1 в темноте).
+// Тестовый моб, у которого movement_delay() шире кэша замедлений, как у
+// борга (вне спринта +0.5 и vtec) и у кицунэ (+1 в темноте).
 /mob/living/simple_animal/unit_test_wide_movement_delay
 
 /mob/living/simple_animal/unit_test_wide_movement_delay/movement_delay()

@@ -110,7 +110,7 @@
 	)
 	var/static/list/SPEED_CHOICES = list("Low", "Normal", "High")
 
-	var/choice = input(user, "Interactions") as null|anything in INTERACTIONS
+	var/choice = tgui_input_list(user, "Выберите взаимодействие.", "Взаимодействия", INTERACTIONS)
 	if(!choice) return
 
 	switch(choice)
@@ -120,7 +120,7 @@
 			if(on)
 				to_chat(usr, span_warning("You can't change hole, while machine is working."))
 				return
-			var/h = input(user, "Choose hole") as null|anything in HOLE_CHOICES
+			var/h = tgui_input_list(user, "Выберите отверстие.", "Выбор отверстия", HOLE_CHOICES)
 			if(h)
 				if(h == "Dual mode")
 					dual_mode = TRUE
@@ -131,7 +131,7 @@
 						detach_dildo(user, TRUE)
 					hole = HOLE_MAP[h]
 		if("Change speed mode")
-			var/m = input(user, "Change speed mode") as null|anything in SPEED_CHOICES
+			var/m = tgui_input_list(user, "Выберите режим скорости.", "Скорость", SPEED_CHOICES)
 			if(m)
 				mode = lowertext(m)
 		if("Detach dildo")

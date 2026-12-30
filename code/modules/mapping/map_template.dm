@@ -13,7 +13,9 @@
 /datum/map_template/New(path = null, rename = null, cache = FALSE)
 	if(path)
 		mappath = path
-	if(mappath)
+	// Без явного кэша размеры читаются лениво при первом использовании: иначе
+	// preloadTemplates() разбирает все DMM руин, шаттлов и убежищ на старте.
+	if(mappath && (cache || keep_cached_map))
 		preload_size(mappath, cache)
 	if(rename)
 		name = rename
@@ -24,17 +26,28 @@
 
 /datum/map_template/proc/preload_size(path = mappath, force_cache = FALSE)
 	if(cached_map)
-		return cached_map.parsed_bounds
-	var/datum/parsed_map/parsed = new(file(path))
+		var/list/cached_bounds = cached_map.parsed_bounds
+		if(cached_bounds)
+			width = cached_bounds[MAP_MAXX] - cached_bounds[MAP_MINX] + 1
+			height = cached_bounds[MAP_MAXY] - cached_bounds[MAP_MINY] + 1
+			zdepth = cached_bounds[MAP_MAXZ] - cached_bounds[MAP_MINZ] + 1
+		return cached_bounds
+	var/datum/parsed_map/parsed = get_cached_parsed_map(file(path))
 	var/bounds = parsed?.parsed_bounds
 	if(bounds)
 		width = bounds[MAP_MAXX] - bounds[MAP_MINX] + 1
 		height = bounds[MAP_MAXY] - bounds[MAP_MINY] + 1
 		zdepth = bounds[MAP_MAXZ] - bounds[MAP_MINZ] + 1
 		if(force_cache || keep_cached_map)
-			cached_map = parsed
-			parsed.template_host = src
+			cached_map = parsed.copy(prepare_cache = FALSE)
+			cached_map.template_host = src
 	return bounds
+
+/// Ленивая загрузка размеров шаблона перед обращением к width/height/zdepth.
+/datum/map_template/proc/ensure_size()
+	if(mappath && (!width || !height || !zdepth))
+		preload_size(mappath)
+	return src
 
 /// Records only the part of a map-loading phase during which the game clock did not
 /// advance. A CHECK_TICK-heavy load may take seconds of wall time without freezing
@@ -63,8 +76,7 @@
 	return block(locate(B[MAP_MINX], B[MAP_MINY], B[MAP_MINZ]), locate(B[MAP_MAXX], B[MAP_MAXY], B[MAP_MAXZ]))
 
 /datum/map_template/proc/get_size(orientation = SOUTH)
-	if(!width || !height || !zdepth)
-		preload_size(mappath)
+	ensure_size()
 	var/rotate = (orientation & (NORTH|SOUTH)) != NONE
 	if(rotate)
 		return list(height, width, zdepth)
@@ -73,13 +85,16 @@
 /datum/parsed_map/proc/initTemplateBounds()
 	var/list/obj/machinery/atmospherics/atmos_machines = list()
 	var/list/obj/structure/cable/cables = list()
-	var/list/atom/atoms = list()
 	var/list/area/areas = list()
 
 	var/list/turfs = block(	locate(bounds[MAP_MINX], bounds[MAP_MINY], bounds[MAP_MINZ]),
 							locate(bounds[MAP_MAXX], bounds[MAP_MAXY], bounds[MAP_MAXZ]))
 	var/list/border = block(locate(max(bounds[MAP_MINX]-1, 1),			max(bounds[MAP_MINY]-1, 1),			 bounds[MAP_MINZ]),
 							locate(min(bounds[MAP_MAXX]+1, world.maxx),	min(bounds[MAP_MAXY]+1, world.maxy), bounds[MAP_MAXZ])) - turfs
+	// Все турфы шаблона идут в общий список атомов одним добавлением списка,
+	// а не по одному `atoms += B` на каждый турф.
+	var/list/atom/atoms = list()
+	atoms += turfs
 	// Дедуп зон через ассоциативный список: `areas |= B.loc` это линейный поиск
 	// по списку зон на каждый турф шаблона, и на полноразмерном z-уровне он
 	// съедает секунды загрузки.
@@ -87,7 +102,6 @@
 	var/list/seen_areas = list()
 	for(var/L in turfs)
 		var/turf/B = L
-		atoms += B
 		var/area/turf_area = B.loc
 		if(turf_area)
 			var/list/area_floors = seen_areas[turf_area]
@@ -95,8 +109,7 @@
 				area_floors = list()
 				seen_areas[turf_area] = area_floors
 				areas += turf_area
-			if(!(B.z in area_floors))
-				area_floors += B.z
+			area_floors["[B.z]"] = TRUE
 		for(var/A in B)
 			atoms += A
 			if(istype(A, /obj/structure/cable))
@@ -132,8 +145,26 @@
 	var/previous_template = SSmapping.loading_template
 	SSmapping.loading_template = name
 
-	if(!width || !height || !zdepth)
-		preload_size(mappath)
+	// Новый z грузится один раз: разбираем DMM сразу в локальный parsed_map,
+	// берём из него размеры и не оставляем большой оригинал в GLOB.cached_maps.
+	var/datum/parsed_map/parsed
+	if(cached_map)
+		ensure_size()
+		parsed = cached_map.copy()
+	else if(mappath)
+		parsed = new /datum/parsed_map(file(mappath))
+		if(!parsed?.parsed_bounds)
+			SSmapping.loading_template = previous_template
+			return FALSE
+		var/list/parsed_bounds = parsed.parsed_bounds
+		width = parsed_bounds[MAP_MAXX] - parsed_bounds[MAP_MINX] + 1
+		height = parsed_bounds[MAP_MAXY] - parsed_bounds[MAP_MINY] + 1
+		zdepth = parsed_bounds[MAP_MAXZ] - parsed_bounds[MAP_MINZ] + 1
+	else
+		ensure_size()
+	if(!parsed)
+		SSmapping.loading_template = previous_template
+		return FALSE
 
 	var/x = centered? max(round((world.maxx - width) / 2), 1) : 1
 	var/y = centered? max(round((world.maxy - height) / 2), 1) : 1
@@ -144,15 +175,16 @@
 	for(var/index in 1 to depth)
 		var/level_name = (index == 1) ? name : "[name] [index]"
 		created += SSmapping.add_new_zlevel(level_name, trait_sets[index])
+	for(var/datum/space_level/level as anything in created)
+		level.template_load_complete = FALSE
 
 	var/datum/space_level/first_level = created[1]
 
 	// Пробуждения от смежности копятся до конца initTemplateBounds(): там геометрия готова.
 	SSair.StartLoadingMap()
-	var/datum/parsed_map/parsed
 	try
-		parsed = load_map(file(mappath), x, y, first_level.z_value, no_changeturf=(SSatoms.initialized == INITIALIZATION_INSSATOMS), placeOnTop = TRUE, orientation = orientation)
-		if(!parsed?.bounds)
+		parsed.load(x, y, first_level.z_value, no_changeturf=(SSatoms.initialized == INITIALIZATION_INSSATOMS), placeOnTop = TRUE, orientation = orientation)
+		if(!parsed.bounds)
 			SSair.StopLoadingMap()
 			SSmapping.loading_template = previous_template
 			return FALSE
@@ -173,6 +205,8 @@
 		smooth_zlevel(level.z_value)
 	log_game("Z-level [name] loaded at [x],[y],[first_level.z_value][depth > 1 ? " (этажей: [depth])" : ""]")
 	on_map_loaded(first_level.z_value, parsed.bounds)
+	for(var/datum/space_level/level as anything in created)
+		level.template_load_complete = TRUE
 
 	SSmapping.loading_template = previous_template
 	return first_level
@@ -218,6 +252,7 @@
   *
   */
 /datum/map_template/proc/load(turf/T, centered = FALSE, orientation = SOUTH, annihilate = default_annihilate, force_cache = FALSE, rotate_placement_to_orientation = FALSE, no_changeturf_override = null)
+	ensure_size()
 	var/old_T = T
 	if(centered)
 		T = locate(T.x - round(((orientation & (NORTH|SOUTH))? width : height) / 2) , T.y - round(((orientation & (NORTH|SOUTH)) ? height : width) / 2) , T.z) // %180 catches East/West (90,270) rotations on true, North/South (0,180) rotations on false
@@ -260,7 +295,7 @@
 		// and the cached path would take then discard both samples on every load.
 		var/parse_started_ms = SStick_spikes?.now_ms()
 		var/parse_started_world_time = world.time
-		parsed = new(file(mappath))
+		parsed = get_cached_parsed_map(file(mappath)).copy()
 		record_synchronous_map_phase("map parse", parse_started_ms, parse_started_world_time)
 	parsed.template_host = src
 
@@ -328,6 +363,7 @@
 	return template.load_new_z(orientation, ztraits)
 
 /datum/map_template/proc/get_affected_turfs(turf/T, centered = FALSE, orientation = SOUTH)
+	ensure_size()
 	var/turf/placement = T
 	if(centered)
 		var/turf/corner = locate(placement.x - round(((orientation & (NORTH|SOUTH))? width : height) / 2), placement.y - round(((orientation & (NORTH|SOUTH))? height : width) / 2), placement.z) // %180 catches East/West (90,270) rotations on true, North/South (0,180) rotations on false

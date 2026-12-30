@@ -24,7 +24,7 @@
 		SEND_SIGNAL(C, COMSIG_ADD_MOOD_EVENT, "dismembered", /datum/mood_event/dismembered)
 	else
 		C.emote("pain")
-	drop_limb()
+	drop_limb(voluntary = harmless)
 	C.update_equipment_speed_mods() // Update in case speed affecting item unequipped by dismemberment
 
 	if(!harmless && !GetComponent(/datum/component/protean_limb)) C.bleed(40) // BLUEMOON EDIT: конечности Protean не теряют гидравлику при разрушении
@@ -102,6 +102,11 @@
 		return
 	var/atom/Tsec = owner.drop_location()
 	var/mob/living/carbon/C = owner
+	// Слаймы не оставляют оторванную конечность целой: она брызгает желе и теряет часть массы.
+	if(!special && !voluntary && body_zone != BODY_ZONE_CHEST && isstartjelly(C))
+		to_chat(C, span_warning("Ваша [ru_name || name] разлетается с тошнотворным хлюпаньем!"))
+		playsound(C, 'sound/effects/blobattack.ogg', 60, TRUE)
+		C.blood_volume = max(0, C.blood_volume - 60)
 	if(isvox(C)) // Bluemoon ADD: Record the donor even if this limb uses another species' sprites.
 		vox_origin = TRUE
 	SEND_SIGNAL(C, COMSIG_CARBON_REMOVE_LIMB, src, dismembered)
@@ -480,6 +485,10 @@
 		var/datum/wound/loss/phantom_loss = new // stolen valor, really
 		scaries.generate(L, phantom_loss)
 		L.attach_limb(src, 1)
+		// Выбранный в настройках язык может остаться в оторванной голове, а желейный обычно остаётся в груди.
+		if(limb_zone == BODY_ZONE_HEAD && !noheal && isjellyperson(src) && !getorganslot(ORGAN_SLOT_TONGUE))
+			var/obj/item/organ/tongue/new_tongue = new dna.species.mutanttongue()
+			new_tongue.Insert(src)
 		if(dna?.species && (ROBOTIC_LIMBS in dna.species.species_traits)) //Snowflake trait moment, but needed.
 			L.change_bodypart_status(BODYPART_HYBRID, FALSE, TRUE) //Haha what if IPC-lings actually regenerated the right limbs instead of organic ones? That'd be pretty cool, right?
 		return TRUE

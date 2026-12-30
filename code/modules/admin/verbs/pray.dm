@@ -10,7 +10,7 @@
 	if(client?.prefs.tgui_input_verbs)
 		message = tgui_input_text(usr, "", "Pray", null, MAX_MESSAGE_LEN, TRUE, TRUE)
 	else
-		message = stripped_multiline_input_or_reflect(usr, "", "Pray")
+		message = stripped_multiline_input_or_reflect(usr, "", "Pray", strict_byond = TRUE)
 
 	if(!length(message))
 		return

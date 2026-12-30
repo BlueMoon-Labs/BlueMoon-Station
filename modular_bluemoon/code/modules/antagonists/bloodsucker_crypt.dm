@@ -42,7 +42,7 @@
 			/obj/structure/chair/comfy/black, /obj/structure/chair/comfy/green, /obj/structure/chair/comfy/lime, /obj/structure/chair/comfy/purple, \
 			/obj/structure/filingcabinet, /obj/structure/filingcabinet/chestdrawer, /obj/machinery/photocopier, \
 			/obj/structure/loot_pile/maint)
-			var/disguise_selection = input("Select which structure should be seen") as null|anything in list_of_disguises
+			var/disguise_selection = tgui_input_list(usr, "Выберите, какую структуру должна изображать маскировка.", "Маскировка", list_of_disguises)
 			if(disguise_selection)
 				var/atom/disg = new disguise_selection(src)
 				disguise = disg
@@ -110,7 +110,7 @@
 			/obj/structure/chair/comfy/black, /obj/structure/chair/comfy/green, /obj/structure/chair/comfy/lime, /obj/structure/chair/comfy/purple, \
 			/obj/structure/filingcabinet, /obj/structure/filingcabinet/chestdrawer, /obj/machinery/photocopier, \
 			/obj/structure/loot_pile/maint)
-			var/disguise_selection = input("Select which structure should be seen") as null|anything in list_of_disguises
+			var/disguise_selection = tgui_input_list(usr, "Выберите, какую структуру должна изображать маскировка.", "Маскировка", list_of_disguises)
 			if(disguise_selection)
 				disguise = new disguise_selection(src)
 				name = disguise.name

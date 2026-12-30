@@ -63,6 +63,41 @@
 	remove_radio(src, frequency)
 	frequency = add_radio(src, new_frequency)
 
+/obj/item/radio/proc/copy_transceiver_settings(obj/item/radio/source)
+	if(frequency != source.frequency)
+		set_frequency(source.frequency)
+	listening = source.listening
+	broadcasting = source.broadcasting
+	use_command = source.use_command
+	subspace_transmission = source.subspace_transmission
+
+/obj/item/radio/proc/receive_amplifier()
+	RETURN_TYPE(/obj/item/radio/headset)
+	return null
+
+/obj/item/radio/headset/receive_amplifier()
+	return src
+
+/obj/item/radio/borg/receive_amplifier()
+	var/mob/living/silicon/robot/shell = loc
+	if(istype(shell) && shell.deployed && shell.radio == src)
+		return astype(shell.mainframe?.radio, /obj/item/radio/headset)
+
+// Смена модуля борга тоже пересобирает каналы. Ключи самого корпуса остаются на месте.
+/obj/item/radio/borg/recalculateChannels()
+	var/obj/item/radio/headset/transceiver = receive_amplifier()
+	if(!transceiver)
+		return ..()
+	clearChannelConnections()
+	// Общий список сохраняет переключатели при повторной настройке модуля.
+	channels = transceiver.channels
+	syndie = transceiver.syndie
+	syndie_freq = transceiver.syndie_freq
+	independent = transceiver.independent
+	translate_binary = transceiver.translate_binary
+	for(var/channel in channels)
+		secure_radio_connections[channel] = add_radio(src, GLOB.radiochannels[channel])
+
 /obj/item/radio/proc/recalculateChannels()
 	channels = list()
 	translate_binary = FALSE
@@ -177,7 +212,15 @@
 	data["useCommand"] = use_command
 	data["subspace"] = subspace_transmission
 	data["subspaceSwitchable"] = subspace_switchable
-	data["headset"] = istype(src, /obj/item/radio/headset)
+	var/obj/item/radio/headset/amplifier = receive_amplifier()
+	data["headset"] = !!amplifier
+	if(amplifier)
+		data["amplifiedFrequency"] = (frequency in amplifier.amplified_frequencies)
+		var/list/amplified_channels = list()
+		for(var/channel in channels)
+			if(GLOB.radiochannels[channel] in amplifier.amplified_frequencies)
+				amplified_channels[channel] = TRUE
+		data["amplifiedChannels"] = amplified_channels
 
 	return data
 
@@ -193,7 +236,7 @@
 			if(tune == "input")
 				var/min = format_frequency(freerange ? MIN_FREE_FREQ : MIN_FREQ)
 				var/max = format_frequency(freerange ? MAX_FREE_FREQ : MAX_FREQ)
-				tune = input("Tune frequency ([min]-[max]):", name, format_frequency(frequency)) as null|num
+				tune = tgui_input_number(usr, "Установите частоту ([min]–[max]):", name, text2num(format_frequency(frequency)))
 				if(!isnull(tune) && !..())
 					if (tune < MIN_FREE_FREQ && tune <= MAX_FREE_FREQ / 10)
 						// allow typing 144.7 to get 1447
@@ -223,9 +266,8 @@
 				channels[channel] |= FREQ_LISTENING
 			. = TRUE
 		if("amplify")
-			var/obj/item/radio/headset/headset = src
-			if(istype(headset))
-				return headset.toggle_receive_amplification(params)
+			var/obj/item/radio/headset/headset = receive_amplifier()
+			return headset?.toggle_receive_amplification(params, frequency)
 		if("command")
 			use_command = !use_command
 			. = TRUE

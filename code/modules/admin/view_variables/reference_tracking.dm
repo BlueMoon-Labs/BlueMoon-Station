@@ -21,6 +21,20 @@ GLOBAL_LIST_EMPTY(reftracker_found_identities)
 /// Типы, которые заведомо не держат чужих ссылок - пропускаются при полном скане.
 GLOBAL_LIST_INIT(reftracker_skip_typecache, init_reftracker_skip_typecache())
 
+// Некоторые служебные ключи BYOND перечисляет, но не даёт прочитать по имени.
+// Снимаем обычный список: поиск ссылок не обходит специальные списки движка.
+/proc/native_global_snapshot()
+	var/list/snapshot = list()
+	for(var/key in global.vars)
+		if(!istext(key))
+			continue
+		try
+			snapshot[key] = global.vars[key]
+		catch(var/exception/error)
+			if(error.name != "bad index")
+				throw error
+	return snapshot
+
 /proc/init_reftracker_skip_typecache()
 	. = list()
 	for(var/base_type in list(
@@ -82,11 +96,7 @@ GLOBAL_LIST_INIT(reftracker_skip_typecache, init_reftracker_skip_typecache())
 	if(SearchDone())
 		return FinishSearch()
 
-	//Yes we do actually need to do this. The searcher refuses to read weird lists
-	//And global.vars is a really weird list
-	var/list/global_vars = list()
-	for(var/key in global.vars)
-		global_vars[key] = global.vars[key]
+	var/list/global_vars = native_global_snapshot()
 	DoSearchVar(global_vars, "Native Global", search_id)
 	log_reftracker("Нативные глобалы просканированы")
 	if(SearchDone())

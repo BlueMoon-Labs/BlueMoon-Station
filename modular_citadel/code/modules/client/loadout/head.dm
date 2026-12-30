@@ -248,10 +248,6 @@
 	name = "Tactical Maid Headband"
 	path = /obj/item/clothing/head/maid/syndicate
 
-/datum/gear/head/
-	name = "Tactical Maid Headband"
-	path = /obj/item/clothing/head/maid/syndicate
-
 /datum/gear/head/geraniumcrown
 	name = "Geranium Crown"
 	path = /obj/item/clothing/head/geranium_crown
@@ -271,3 +267,11 @@
 /datum/gear/head/flowercrown
 	name = "Flower Crown"
 	path = /obj/item/clothing/head/flower_crown
+
+/datum/gear/head/adeptus_mechanicus_hood
+	name = "Adeptus Mechanicus Hood"
+	path = /obj/item/clothing/head/hooded/genetor_hood
+
+/datum/gear/head/adeptus_mechanicus_follower_hood
+	name = "Adeptus Mechanicus Follower Hood"
+	path = /obj/item/clothing/head/hooded/genetor_follower_hood

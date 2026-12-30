@@ -54,11 +54,15 @@
 /// или уже стать антагом другой инжекцией - протухший кандидат ронял бы execute() рантаймом.
 /datum/dynamic_ruleset/midround/proc/prune_stale_living_players()
 	for(var/mob/living/player in living_players.Copy())
-		if(QDELETED(player) || player.stat == DEAD || !GET_CLIENT(player) || !player.mind)
+		var/client/player_client = GET_CLIENT(player)
+		if(QDELETED(player) || player.stat == DEAD || !player_client || !player.mind)
 			living_players -= player
 		else if(is_centcom_level(player.z))
 			living_players -= player
 		else if(player.mind.special_role || player.mind.antag_datums?.len > 0 || midround_crew_pick_blocked(player))
+			living_players -= player
+		else if(!has_required_antag_preference(player_client) || (should_use_midround_pref && !(player_client.prefs.toggles & MIDROUND_ANTAG)))
+			// Отбор мог произойти до того, как игрок снял согласие в настройках.
 			living_players -= player
 
 /// Общий безопасный preflight для рулсетов, которые после trim_candidates() кладут всех

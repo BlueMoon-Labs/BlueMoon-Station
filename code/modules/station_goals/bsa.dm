@@ -530,7 +530,7 @@
 	var/list/options = gps_locators
 	if(area_aim)
 		options += GLOB.teleportlocs
-	var/V = input(user,"Select target", "Select target",null) in options|null
+	var/V = tgui_input_list(user, "Выберите цель.", "Выбор цели", options, null)
 	target = options[V]
 
 
@@ -563,13 +563,13 @@
 	notice = cannon.pre_fire(user, target_turf)
 
 /obj/machinery/computer/bsa_control/proc/deploy(force=FALSE)
-	var/obj/machinery/bsa/full/prebuilt = locate() in range(7)
+	var/obj/machinery/bsa/full/prebuilt = locate() in range(7, src)
 	if(prebuilt)
 		prebuilt.control_computer = src
 		connected_cannon = WEAKREF(prebuilt)
 		return
 
-	var/obj/machinery/bsa/middle/centerpiece = locate() in range(7)
+	var/obj/machinery/bsa/middle/centerpiece = locate() in range(7, src)
 	if(!centerpiece)
 		notice = "No BSA parts detected nearby."
 		return

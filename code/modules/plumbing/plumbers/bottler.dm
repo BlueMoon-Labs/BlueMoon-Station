@@ -51,7 +51,10 @@
 ///changing input ammount with a window
 /obj/machinery/plumbing/bottler/interact(mob/user)
 	. = ..()
-	wanted_amount = clamp(round(input(user,"maximum is 100u","set ammount to fill with") as num|null, 1), 1, 100)
+	var/new_amount = tgui_input_number(user, "Максимум — 100 единиц.", "Объём наполнения")
+	if(isnull(new_amount) || QDELETED(src))
+		return
+	wanted_amount = clamp(round(new_amount, 1), 1, 100)
 	reagents.clear_reagents()
 	to_chat(user, "<span class='notice'> The [src] will now fill for [wanted_amount]u.</span>")
 

@@ -43,7 +43,7 @@
 	TEST_ASSERT(!HAS_TRAIT(resident, TRAIT_PACIFISM), "Пацифизм не снялся немедленно после выхода со станции")
 	visitor.forceMove(station_floor)
 	TEST_ASSERT(HAS_TRAIT_FROM(visitor, TRAIT_PACIFISM, "comet_belt") && HAS_TRAIT_FROM(visitor, TRAIT_PACIFISM, "aurora_caelus"), "Прибывший на станцию не получил оба эффекта")
-	visitor.forceMove(null)
+	visitor.moveToNullspace()
 	TEST_ASSERT(!HAS_TRAIT(visitor, TRAIT_PACIFISM), "Пацифизм сохранился в nullspace")
 	visitor.forceMove(station_floor)
 	var/obj/structure/closet/closet = allocate(/obj/structure/closet, station_floor)

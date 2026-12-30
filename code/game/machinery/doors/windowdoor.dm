@@ -418,13 +418,37 @@
 	try_to_activate_door(user)
 
 /obj/machinery/door/window/try_to_crowbar(obj/item/I, mob/user)
+	if(operating)
+		return
 	if(!hasPower())
 		if(density)
 			open(2)
 		else
 			close(2)
-	else
-		to_chat(user, "<span class='warning'>The door's motors resist your efforts to force it!</span>")
+		return
+	if(!I?.can_force_powered || I.tool_behaviour != TOOL_CROWBAR)
+		to_chat(user, span_warning("Моторы двери не дают вам сдвинуть её с места!"))
+		return
+	if(!density || !user || (src in user.do_afters))
+		return
+	var/datum/callback/extra_checks
+	if(istype(I, /obj/item/mecha_parts/mecha_equipment/medical/rescue_jaw))
+		var/obj/item/mecha_parts/mecha_equipment/medical/rescue_jaw/jaws = I
+		// Пилот не меняет loc при движении меха, поэтому отслеживаем шасси и захват.
+		extra_checks = CALLBACK(jaws, TYPE_PROC_REF(/obj/item/mecha_parts/mecha_equipment/medical/rescue_jaw, rescue_checks), user, src, get_turf(jaws.chassis))
+		if(!extra_checks.Invoke())
+			return
+	to_chat(user, span_notice("Вы начинаете вскрывать [src] с помощью [I]..."))
+	playsound(src, 'sound/machines/airlock_alien_prying.ogg', 100, TRUE)
+	if(!do_after(user, 5 SECONDS, target = src, extra_checks = extra_checks))
+		return
+	if(QDELETED(src) || QDELETED(I) || operating || !density)
+		return
+	if(I.tool_behaviour != TOOL_CROWBAR || !I.can_force_powered)
+		return
+	if(extra_checks && !extra_checks.Invoke())
+		return
+	open(2)
 
 /obj/machinery/door/window/do_animate(animation, from_bump = FALSE)
 	switch(animation)

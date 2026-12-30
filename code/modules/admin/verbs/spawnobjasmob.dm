@@ -1,9 +1,14 @@
-/datum/admins/proc/spawn_objasmob(object as text)
+/datum/admins/proc/spawn_objasmob(object = null)
 	set category = "Debug.5) Spawn"
 	set desc = "(obj path) Spawn object-mob"
 	set name = "Spawn object-mob"
 
 	if(!check_rights(R_SPAWN))
+		return
+	var/client/action_client = usr.client
+	if(isnull(object))
+		object = tgui_input_text(action_client, "Укажите путь предмета, который станет мобом.", "Создание объекта-моба", trim_input = FALSE)
+	if(isnull(object) || !can_continue_admin_action(action_client, R_SPAWN))
 		return
 
 	var/chosen = pick_closest_path(object, make_types_fancy(subtypesof(/obj)))

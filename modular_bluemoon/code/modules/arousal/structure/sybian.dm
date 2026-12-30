@@ -25,7 +25,7 @@
 	set category = "Object"
 	set src in oview(1)
 
-	var/input = input(usr,"Change intensity mode") as null|anything in list("low", "normal", "high")
+	var/input = tgui_input_list(usr, "Выберите интенсивность.", "Интенсивность", list("low", "normal", "high"), localize = TRUE)
 	if(input)
 		mode = input
 		if(mode == "low")

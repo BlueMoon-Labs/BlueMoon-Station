@@ -129,15 +129,31 @@
 			A.controller = null
 	return ..()
 
-/obj/machinery/doorButtons/airlock_controller/Topic(href, href_list)
+/obj/machinery/doorButtons/airlock_controller/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "AccessController", name)
+		ui.open()
+
+/obj/machinery/doorButtons/airlock_controller/ui_data(mob/user)
+	return list(
+		"exterior_open" = QDELETED(exteriorAirlock) ? null : !exteriorAirlock.density,
+		"interior_open" = QDELETED(interiorAirlock) ? null : !interiorAirlock.density,
+		"busy" = !!busy,
+		"initializing" = !!lostPower,
+		"has_access" = allowed(user),
+	)
+
+/obj/machinery/doorButtons/airlock_controller/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
 		return
-	if(busy)
+	if(busy || lostPower || !is_operational())
 		return
 	if(!allowed(usr))
-		to_chat(usr, "<span class='warning'>Доступ запрещён.</span>")
+		to_chat(usr, span_warning("Доступ запрещён."))
 		return
-	switch(href_list["command"])
+
+	switch(action)
 		if("close_exterior")
 			onlyClose(exteriorAirlock)
 		if("close_interior")
@@ -150,15 +166,18 @@
 			onlyOpen(exteriorAirlock)
 		if("open_interior")
 			onlyOpen(interiorAirlock)
+		else
+			return FALSE
+	return TRUE
 
 /obj/machinery/doorButtons/airlock_controller/proc/onlyOpen(obj/machinery/door/airlock/A)
-	if(A)
+	if(!QDELETED(A) && A.density)
 		busy = CLOSING
 		update_icon()
 		openDoor(A)
 
 /obj/machinery/doorButtons/airlock_controller/proc/onlyClose(obj/machinery/door/airlock/A)
-	if(A)
+	if(!QDELETED(A) && !A.density)
 		busy = CLOSING
 		closeDoor(A)
 
@@ -169,19 +188,20 @@
 		return FALSE
 	update_icon()
 	A.unbolt()
-	. = 1
 	if(A && A.close())
 		if(machine_stat & NOPOWER || lostPower || !A || QDELETED(A))
 			goIdle(1)
-			return
+			return FALSE
 		A.bolt()
 		if(busy == CLOSING)
 			goIdle(1)
 	else
 		goIdle(1)
+		return FALSE
+	return TRUE
 
 /obj/machinery/doorButtons/airlock_controller/proc/cycleClose(obj/machinery/door/airlock/A)
-	if(!A || !exteriorAirlock || !interiorAirlock)
+	if(QDELETED(A) || QDELETED(exteriorAirlock) || QDELETED(interiorAirlock))
 		return
 	if(exteriorAirlock.density == interiorAirlock.density || !A.density)
 		return
@@ -195,8 +215,9 @@
 			busy = CYCLE_EXTERIOR
 
 /obj/machinery/doorButtons/airlock_controller/proc/cycleOpen(obj/machinery/door/airlock/A)
-	if(!A)
+	if(QDELETED(A))
 		goIdle(1)
+		return
 	if(A == exteriorAirlock)
 		if(interiorAirlock)
 			if(!interiorAirlock.density || !interiorAirlock.locked)
@@ -225,7 +246,7 @@
 	busy = FALSE
 	if(update)
 		update_icon()
-	updateUsrDialog()
+	SStgui.update_uis(src)
 
 /obj/machinery/doorButtons/airlock_controller/process()
 	if(machine_stat & NOPOWER)
@@ -259,55 +280,6 @@
 		icon_state = "access_control_process"
 	else
 		icon_state = "access_control_standby"
-
-/obj/machinery/doorButtons/airlock_controller/ui_interact(mob/user)
-	var/datum/browser/popup = new(user, "computer", name)
-	popup.set_content(returnText())
-	popup.open()
-
-/obj/machinery/doorButtons/airlock_controller/proc/returnText()
-	var/output
-	if(!exteriorAirlock && !interiorAirlock)
-		return "ERROR ERROR ERROR ERROR"
-	if(lostPower)
-		output = "Initializing..."
-	else
-		if(!exteriorAirlock || !interiorAirlock)
-			if(!exteriorAirlock)
-				if(interiorAirlock.density)
-					output = "<A href='?src=[REF(src)];command=open_interior'>Open Interior Airlock</A><BR>"
-				else
-					output = "<A href='?src=[REF(src)];command=close_interior'>Close Interior Airlock</A><BR>"
-			else
-				if(exteriorAirlock.density)
-					output = "<A href='?src=[REF(src)];command=open_exterior'>Open Exterior Airlock</A><BR>"
-				else
-					output = "<A href='?src=[REF(src)];command=close_exterior'>Close Exterior Airlock</A><BR>"
-		else
-			if(exteriorAirlock.density)
-				if(interiorAirlock.density)
-					output = {"<A href='?src=[REF(src)];command=open_exterior'>Open Exterior Airlock</A><BR>
-					<A href='?src=[REF(src)];command=open_interior'>Open Interior Airlock</A><BR>"}
-				else
-					output = {"<A href='?src=[REF(src)];command=cycle_exterior'>Cycle to Exterior Airlock</A><BR>
-					<A href='?src=[REF(src)];command=close_interior'>Close Interior Airlock</A><BR>"}
-			else
-				if(interiorAirlock.density)
-					output = {"<A href='?src=[REF(src)];command=close_exterior'>Close Exterior Airlock</A><BR>
-					<A href='?src=[REF(src)];command=cycle_interior'>Cycle to Interior Airlock</A><BR>"}
-				else
-					output = {"<A href='?src=[REF(src)];command=close_exterior'>Close Exterior Airlock</A><BR>
-					<A href='?src=[REF(src)];command=close_interior'>Close Interior Airlock</A><BR>"}
-
-
-	output = {"<B>Access Control Console</B><HR>
-				[output]<HR>"}
-	if(exteriorAirlock)
-		output += "<B>Exterior Door: </B> [exteriorAirlock.density ? "closed" : "open"]<BR>"
-	if(interiorAirlock)
-		output += "<B>Interior Door: </B> [interiorAirlock.density ? "closed" : "open"]<BR>"
-
-	return output
 
 #undef CLOSING
 #undef OPENING

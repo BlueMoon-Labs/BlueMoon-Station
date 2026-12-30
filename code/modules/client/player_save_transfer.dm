@@ -155,6 +155,7 @@
 		"feature_neckfire_color" = "scalar",
 		"feature_ooc_notes" = "private_text",
 		"feature_puddle_slime_fea" = "scalar",
+		"feature_slime_independent_hair" = "scalar",
 		"feature_silicon_flavor_text" = "text",
 		"feature_taur" = "scalar",
 		"feature_vag_accessible" = "scalar",

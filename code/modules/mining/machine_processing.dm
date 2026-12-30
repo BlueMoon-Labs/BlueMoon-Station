@@ -73,39 +73,50 @@
 	else
 		return INITIALIZE_HINT_QDEL
 
-/obj/machinery/mineral/processing_unit_console/ui_interact(mob/user)
-	. = ..()
+/obj/machinery/mineral/processing_unit_console/ui_interact(mob/user, datum/tgui/ui)
 	if(!machine)
 		return
+	open_simple_menu(user, ui, "Плавильная печь")
 
-	var/dat = machine.get_machine_data()
+/obj/machinery/mineral/processing_unit_console/ui_data(mob/user)
+	var/list/material_rows = list()
+	var/list/alloy_rows = list()
+	if(!QDELETED(machine))
+		var/datum/component/material_container/materials = machine.GetComponent(/datum/component/material_container)
+		for(var/datum/material/material as anything in materials.materials)
+			material_rows += list(tgui_menu_row(material.name, "[materials.materials[material]] см³", list(tgui_menu_button("Плавить", "material", list("ref" = REF(material)), selected = machine.selected_material == material))))
+		for(var/design_id in machine.stored_research.researched_designs)
+			var/datum/design/design = SSresearch.techweb_design_by_id(design_id)
+			alloy_rows += list(tgui_menu_row(design.name, null, list(tgui_menu_button("Плавить", "alloy", list("id" = design.id), selected = machine.selected_alloy == design.id))))
+	return list("sections" = list(
+		tgui_menu_section("Печь", list(tgui_menu_row("Состояние", machine?.on ? "Включена" : "Выключена", list(tgui_menu_button("Переключить", "toggle"))))),
+		tgui_menu_section("Материалы", material_rows),
+		tgui_menu_section("Сплавы", alloy_rows)
+	))
 
-	var/datum/browser/popup = new(user, "processing", "Smelting Console", 300, 500)
-	popup.set_content(dat)
-	popup.open()
-
-/obj/machinery/mineral/processing_unit_console/Topic(href, href_list)
+/obj/machinery/mineral/processing_unit_console/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
 		return
-	usr.set_machine(src)
+	if(QDELETED(machine) || !can_interact(usr) || !usr.canUseTopic(src))
+		return
 	add_fingerprint(usr)
 
-	if(href_list["material"])
-		var/datum/material/new_material = locate(href_list["material"])
-		if(istype(new_material))
+	if(action == "material")
+		var/datum/component/material_container/materials = machine.GetComponent(/datum/component/material_container)
+		var/datum/material/new_material = locate(params["ref"]) in materials.materials
+		if(new_material)
 			machine.selected_material = new_material
 			machine.selected_alloy = null
 
-	if(href_list["alloy"])
+	if(action == "alloy" && machine.stored_research.isDesignResearchedID(params["id"]))
 		machine.selected_material = null
-		machine.selected_alloy = href_list["alloy"]
+		machine.selected_alloy = params["id"]
 
-	if(href_list["set_on"])
-		machine.on = (href_list["set_on"] == "on")
+	if(action == "toggle")
+		machine.on = !machine.on
 		START_PROCESSING(SSmachines, machine)
 
-	updateUsrDialog()
-	return
+	return TRUE
 
 /obj/machinery/mineral/processing_unit_console/Destroy()
 	machine = null
@@ -153,40 +164,6 @@
 		qdel(O)
 		if(CONSOLE)
 			CONSOLE.updateUsrDialog()
-
-/obj/machinery/mineral/processing_unit/proc/get_machine_data()
-	var/dat = "<b>Smelter control console</b><br><br>"
-	var/datum/component/material_container/materials = GetComponent(/datum/component/material_container)
-	for(var/datum/material/M in materials.materials)
-		var/amount = materials.materials[M]
-		dat += "<span class=\"res_name\">[M.name]: </span>[amount] cm&sup3;"
-		if (selected_material == M)
-			dat += " <i>Smelting</i>"
-		else
-			dat += " <A href='?src=[REF(CONSOLE)];material=[REF(M)]'><b>Not Smelting</b></A> "
-		dat += "<br>"
-
-	dat += "<br><br>"
-	dat += "<b>Smelt Alloys</b><br>"
-
-	for(var/v in stored_research.researched_designs)
-		var/datum/design/D = SSresearch.techweb_design_by_id(v)
-		dat += "<span class=\"res_name\">[D.name] "
-		if (selected_alloy == D.id)
-			dat += " <i>Smelting</i>"
-		else
-			dat += " <A href='?src=[REF(CONSOLE)];alloy=[D.id]'><b>Not Smelting</b></A> "
-		dat += "<br>"
-
-	dat += "<br><br>"
-	//On or off
-	dat += "Machine is currently "
-	if (on)
-		dat += "<A href='?src=[REF(CONSOLE)];set_on=off'>On</A> "
-	else
-		dat += "<A href='?src=[REF(CONSOLE)];set_on=on'>Off</A> "
-
-	return dat
 
 /obj/machinery/mineral/processing_unit/pickup_item(datum/source, atom/movable/target, atom/oldLoc)
 	if(QDELETED(target))

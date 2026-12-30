@@ -235,8 +235,8 @@
 				to_chat(usr, "<span class='danger'>Unable to connect to database, changes are temporary only.</span>", confidential = TRUE)
 				use_db = FALSE
 			else
-				use_db = alert("Permanent changes are saved to the database for future rounds, temporary changes will affect only the current round", "Permanent or Temporary?", "Permanent", "Temporary", "Cancel")
-				if(use_db == "Cancel")
+				use_db = tgui_alert(usr, "Постоянные изменения сохраняются в базе для следующих раундов. Временные действуют только в текущем раунде.", "Постоянно или временно?", list("Permanent", "Temporary", "Cancel"))
+				if(isnull(use_db) || use_db == "Cancel")
 					return
 				if(use_db == "Permanent")
 					use_db = TRUE
@@ -281,7 +281,7 @@
 	if(admin_ckey)
 		. = admin_ckey
 	else
-		admin_key = input("New admin's key","Admin key") as text|null
+		admin_key = tgui_input_text(usr, "Введите логин нового администратора.", "Логин администратора", trim_input = FALSE)
 		. = ckey(admin_key)
 	if(!. || !can_edit_permissions(use_db))
 		return FALSE
@@ -368,7 +368,7 @@
 		stored = read_admin_db_target(admin_ckey)
 		if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "remove") || !admin_can_manage_db_target(rank, stored, D == src))
 			return
-	if(alert("Are you sure you want to remove [admin_ckey]?","Confirm Removal","Do it","Cancel") != "Do it")
+	if(tgui_alert(usr, "Удалить администратора [admin_ckey]?", "Подтверждение удаления", list("Удалить", "Отмена")) != "Удалить")
 		return
 	if(!can_edit_permissions(use_db) || !can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "remove"))
 		return
@@ -505,12 +505,12 @@
 	for(R in GLOB.admin_ranks)
 		if(admin_can_assign_rank(rank, R))
 			rank_names[R.name] = R
-	var/new_rank = input("Please select a rank", "New rank") as null|anything in rank_names
+	var/new_rank = tgui_input_list(usr, "Выберите ранг.", "Новый ранг", rank_names)
 	if(!can_edit_permissions(use_db))
 		return
 	if(new_rank == "*New Rank*")
 		creating_rank = TRUE
-		new_rank = input("Please input a new rank", "New custom rank") as text|null
+		new_rank = tgui_input_text(usr, "Введите новый ранг.", "Новый собственный ранг", trim_input = FALSE)
 	if(!new_rank || !can_edit_permissions(use_db))
 		return
 	if(!can_edit_admin_target(admin_ckey, D, expected_rank, use_db, "rank"))
@@ -882,7 +882,7 @@
 	if(stored_name != admin_rank || !can_remove_rank(admin_rank, flags, exclude_flags, can_edit_flags))
 		to_chat(usr, span_warning("This rank is protected, in use, or outside your current edit permissions."), confidential = TRUE)
 		return
-	if(alert("Are you sure you want to remove [admin_rank]?","Confirm Removal","Do it","Cancel") != "Do it")
+	if(tgui_alert(usr, "Удалить ранг [admin_rank]?", "Подтверждение удаления", list("Удалить", "Отмена")) != "Удалить")
 		return
 	if(!can_edit_permissions(TRUE))
 		return

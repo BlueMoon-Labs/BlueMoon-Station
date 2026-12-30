@@ -6,17 +6,21 @@
 	say_mod = "chirps"
 	species_traits = list(MUTCOLORS,EYECOLOR,HAIR,FACEHAIR,WINGCOLOR,HAS_FLESH)
 	mutantlungs = /obj/item/organ/lungs/slime
-	mutant_heart = /obj/item/organ/heart/slime
+	mutant_heart = null
 	mutantstomach = /obj/item/organ/stomach/slime
 	mutantliver = /obj/item/organ/liver/slime
 	mutant_brain = /obj/item/organ/brain/slime
+	mutanteyes = /obj/item/organ/eyes/jelly
+	mutantears = /obj/item/organ/ears/jelly
+	mutanttongue = /obj/item/organ/tongue/jelly
 	//Маркинги (а вместе с ними и татуировки-маркинги) и вторичные цвета обязаны
 	//быть у ВСЕЙ семьи желе, а не только у раундстартового подвида. Зелёный
 	//экстракт перекидывает игрока между подвидами (slime/luminescent/stargazer),
 	//и без этих ключей update_limb() просто переставал собирать body_markings_list,
 	//то есть смена подвида стирала с тела всю кастомизацию.
-	mutant_bodyparts = list("mcolor" = "FFFFFF", "mcolor2" = "FFFFFF", "mcolor3" = "FFFFFF", "mam_tail" = "None", "mam_ears" = "None", "mam_body_markings" = "Plain", "mam_snouts" = "None", "taur" = "None", "deco_wings" = "None", "legs" = "Plantigrade")
-	inherent_traits = list(TRAIT_TOXINLOVER)
+	mutant_bodyparts = list("mcolor" = "FFFFFF", "mcolor2" = "FFFFFF", "mcolor3" = "FFFFFF", "mam_tail" = "None", "mam_ears" = "None", "mam_body_markings" = "Plain", "mam_snouts" = "None", "taur" = "None", "deco_wings" = "None", "legs" = "Plantigrade", "horns" = "None", "spines" = "None", "frills" = "None")
+	inherent_traits = list(TRAIT_TOXINLOVER, TRAIT_EASYDISMEMBER, TRAIT_HYDROPHILIC)
+	hair_alpha = 160
 	meat = /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/slime
 	gib_types = list(/obj/effect/gibspawner/slime, /obj/effect/gibspawner/slime/bodypartless)
 	exotic_blood = /datum/reagent/blood/jellyblood
@@ -25,11 +29,11 @@
 	exotic_blood_blend_mode = BLEND_DEFAULT
 	damage_overlay_type = ""
 	liked_food = TOXIC | MEAT
-	disliked_food = null
-	toxic_food = ANTITOXIC
+	disliked_food = GROSS
+	toxic_food = NONE
 	coldmod = 6   // = 3x cold damage
 	heatmod = 0.5 // = 1/4x heat damage
-	burnmod = 0.5 // = 1/2x generic burn damage
+	burnmod = 1
 	languagewhitelist = list("Slime") //Skyrat change - species language whitelist
 	species_language_holder = /datum/language_holder/jelly
 
@@ -43,47 +47,95 @@
 	family_heirlooms = list(
 		/obj/item/toy/plush/slimeplushie
 	)
+	var/datum/action/innate/alter_form/alter_form
+	var/datum/action/innate/slime_washing/slime_washing
+	var/datum/action/innate/slime_hydrophobia/slime_hydrophobia
+	var/datum/action/innate/core_signal/core_signal
+
+/datum/species/jelly/proc/remove_slime_actions(mob/living/carbon/human/H)
+	if(!H || !H.actions)
+		return
+	for(var/datum/action/action as anything in H.actions.Copy())
+		if(istype(action, /datum/action/innate/alter_form) || istype(action, /datum/action/innate/slime_washing) || istype(action, /datum/action/innate/slime_hydrophobia) || istype(action, /datum/action/innate/core_signal))
+			action.Remove(H)
+			qdel(action)
 
 /datum/species/jelly/on_species_loss(mob/living/carbon/C)
 	C.faction -= "slime"
+	C.RemoveElement(/datum/element/soft_landing)
 	if(ishuman(C))
 		var/mob/living/carbon/human/H = C
 		H.remove_ability_from_source(list(INNATE_ABILITY_SLIME_BLOBFORM, INNATE_ABILITY_LIMB_REGROWTH, INNATE_ABILITY_HUMANOID_CUSTOMIZATION), ABILITY_SOURCE_SPECIES)
+		remove_slime_actions(H)
+		QDEL_NULL(alter_form)
+		QDEL_NULL(slime_washing)
+		QDEL_NULL(slime_hydrophobia)
+		QDEL_NULL(core_signal)
+		H.remove_status_effect(/datum/status_effect/slime_hydrophobia)
+		H.remove_status_effect(/datum/status_effect/slime_washing)
 	..()
-	C.faction -= "slime"
 
 /datum/species/jelly/on_species_gain(mob/living/carbon/C, datum/species/old_species)
 	..()
+	C.AddElement(/datum/element/soft_landing)
 	if(ishuman(C))
 		var/mob/living/carbon/human/H = C
-		H.grant_ability_from_source(list(INNATE_ABILITY_SLIME_BLOBFORM, INNATE_ABILITY_LIMB_REGROWTH, INNATE_ABILITY_HUMANOID_CUSTOMIZATION), ABILITY_SOURCE_SPECIES)
+		remove_slime_actions(H)
+		H.grant_ability_from_source(list(INNATE_ABILITY_SLIME_BLOBFORM, INNATE_ABILITY_LIMB_REGROWTH), ABILITY_SOURCE_SPECIES)
 		H.set_ability_property(INNATE_ABILITY_LIMB_REGROWTH, PROPERTY_LIMB_REGROWTH_USAGE_TYPE, REGROWTH_USES_BLOOD)
+		alter_form = new
+		alter_form.Grant(H)
+		slime_washing = new
+		slime_washing.Grant(H)
+		slime_hydrophobia = new
+		slime_hydrophobia.Grant(H)
+		core_signal = new
+		core_signal.Grant(H)
+		var/independent_hair = C.dna?.features["slime_independent_hair"]
+		hair_color = isnull(independent_hair) || independent_hair ? null : "mutcolor"
 	C.faction |= "slime"
 
 /datum/species/jelly/handle_body(mob/living/carbon/human/H)
 	. = ..()
 	//update blood color to body color
 	exotic_blood_color = "#" + H.dna.features["mcolor"]
+	var/independent_hair = H.dna.features["slime_independent_hair"]
+	hair_color = isnull(independent_hair) || independent_hair ? null : "mutcolor"
+
+#define SLIME_JELLY_REGEN_RATE 1.5
+#define SLIME_JELLY_REGEN_RATE_EMPTY 2.5
+#define SLIME_JELLY_FREE_REGEN_THRESHOLD (BLOOD_VOLUME_NORMAL - 10)
 
 /datum/species/jelly/handle_blood(mob/living/carbon/human/H, delta_time, times_fired)
 	if(H.stat == DEAD) //can't farm slime jelly from a dead slime/jelly person indefinitely
-		return TRUE // we dont handle blood when dead
+		return FALSE
 
-	if(H.blood_volume <= 0)
-		H.blood_volume += 2.5 * delta_time
+	// Остаток переливания усваивается и учитывается в functional_blood().
+	H.integrate_blood()
+
+	var/available_volume = H.functional_blood()
+	if(available_volume <= 0)
+		H.blood_volume += SLIME_JELLY_REGEN_RATE_EMPTY * delta_time
 		H.adjustBruteLoss(2.5 * delta_time)
-		to_chat(H, span_danger("You feel empty!"))
+		to_chat(H, span_danger("Внутри совсем не осталось желе!"))
 
 	if(H.blood_volume < BLOOD_VOLUME_NORMAL)
 		if(H.nutrition >= NUTRITION_LEVEL_STARVING)
-			H.blood_volume += 1.5 * delta_time
-			H.adjust_nutrition(-1.25 * delta_time)
+			H.blood_volume += SLIME_JELLY_REGEN_RATE * delta_time
+			// Раствор глюкозы и соли оставляет 10 единиц до полного объёма.
+			if(H.blood_volume <= SLIME_JELLY_FREE_REGEN_THRESHOLD)
+				H.adjust_nutrition(-1.25 * delta_time)
 
-	if(H.blood_volume < BLOOD_VOLUME_OKAY)
+	// В BlueMoon малокровие не обрабатывается SSquirks. Учитываем его в тике регенерации.
+	if(H.has_quirk(/datum/quirk/blooddeficiency))
+		H.blood_volume = max(0, H.blood_volume - (SLIME_JELLY_REGEN_RATE + 0.025) * delta_time)
+
+	available_volume = H.functional_blood()
+	if(available_volume < BLOOD_VOLUME_OKAY)
 		if(DT_PROB(2.5, delta_time))
-			to_chat(H, span_danger("You feel drained!"))
+			to_chat(H, span_danger("Вы чувствуете, как иссякает запас желе!"))
 
-	if(H.blood_volume < BLOOD_VOLUME_BAD)
+	if(available_volume < BLOOD_VOLUME_BAD)
 		Cannibalize_Body(H)
 
 	var/datum/action/innate/ability/regrowth = H.ability_actions[INNATE_ABILITY_LIMB_REGROWTH]
@@ -91,6 +143,42 @@
 		regrowth.UpdateButtons()
 
 	return FALSE // to let living/handle_blood know that the species is handling blood instead
+
+#undef SLIME_JELLY_REGEN_RATE
+#undef SLIME_JELLY_REGEN_RATE_EMPTY
+#undef SLIME_JELLY_FREE_REGEN_THRESHOLD
+
+/datum/species/jelly/spec_life(mob/living/carbon/human/H)
+	. = ..()
+	var/wetness = H.wet_stacks
+	if(H.has_status_effect(/datum/status_effect/shower_wet))
+		wetness = max(wetness, 6)
+	// Влага должна высыхать и во время защиты от воды, и без сознания.
+	if(wetness > 0)
+		H.adjust_wet_stacks(-1)
+
+	if(H.stat != CONSCIOUS)
+		return
+
+	if(HAS_TRAIT(H, TRAIT_SLIME_HYDROPHOBIA))
+		return
+
+	var/healing = TRUE
+	if(wetness > 5)
+		H.blood_volume = max(0, H.blood_volume - 2)
+	if(prob(25) && wetness > 5)
+		H.visible_message(span_danger("[H] начинает терять форму, словно вода разжижает [H.ru_ego()] тело!"), span_warning("Вода начинает разжижать ваше тело — вытритесь!"))
+	if(wetness > 1)
+		healing = FALSE
+		if(prob(1))
+			to_chat(H, span_warning("Вы не можете собрать тело и восстановиться, пока внутри вода!"))
+			H.blood_volume = max(0, H.blood_volume - 1)
+
+	if(H.blood_volume >= BLOOD_VOLUME_NORMAL && healing)
+		H.heal_overall_damage(brute = 0.25, burn = 0.25)
+		H.adjustOxyLoss(-0.5)
+		if(H.health < H.maxHealth)
+			new /obj/effect/temp_visual/heal(get_turf(H), "#FF0000")
 
 /datum/species/jelly/proc/Cannibalize_Body(mob/living/carbon/human/H)
 	var/list/limbs_to_consume = list(BODY_ZONE_R_ARM, BODY_ZONE_L_ARM, BODY_ZONE_R_LEG, BODY_ZONE_L_LEG)
@@ -117,7 +205,7 @@
 			if(length(spilled_contents))
 				H.visible_message(span_warning("Импланты и предметы вываливаются из втянувшейся конечности!"), span_warning("Импланты и предметы вываливаются из вашей втянувшейся конечности!"))
 		qdel(consumed_limb)
-	H.blood_volume += 20
+	H.blood_volume = min(BLOOD_VOLUME_MAXIMUM, H.blood_volume + 20)
 
 ////////////////////////////////////////////////////////SLIMEPEOPLE///////////////////////////////////////////////////////////////////
 
@@ -430,21 +518,22 @@
 ////////////////////////////////////////////////////////Round Start Slimes///////////////////////////////////////////////////////////////////
 
 /datum/species/jelly/roundstartslime
-	name = "Xenobiological Slime Hybrid"
+	name = "Slimepeople"
 	id = SPECIES_SLIME_HYBRID
 	limbs_id = SPECIES_SLIME
 	default_color = "00FFFF"
-	species_traits = list(MUTCOLORS,EYECOLOR,HAIR,FACEHAIR,HAS_FLESH)
-	inherent_traits = list(TRAIT_TOXINLOVER)
+	species_traits = list(MUTCOLORS,EYECOLOR,HAIR,FACEHAIR,HORNCOLOR,WINGCOLOR,HAS_FLESH)
+	mutant_heart = null
+	mutanteyes = /obj/item/organ/eyes/roundstartslime
 	//mutant_bodyparts наследуется от /datum/species/jelly - список там ровно тот же.
 	//Дублировать его здесь нельзя: именно расхождение этих двух списков и стирало
 	//маркинги при смене подвида зелёным экстрактом.
 	say_mod = "says"
 	hair_color = "mutcolor"
-	hair_alpha = 160 //a notch brighter so it blends better.
+	hair_alpha = 160
 	coldmod = 3
 	heatmod = 1
-	burnmod = 1
+	burnmod = 0.8
 	balance_point_values = TRUE
 	allowed_limb_ids = list(SPECIES_SLIME,SPECIES_STARGAZER,SPECIES_SLIME_LUMI)
 
@@ -722,7 +811,7 @@
 		Remove(H)
 		return
 
-	var/message = sanitize(input("Message:", "Slime Telepathy") as text|null)
+	var/message = sanitize(tgui_input_text(usr, "Сообщение:", "Телепатия слайма", trim_input = FALSE))
 
 	if(!species || !(H in species.linked_mobs))
 		to_chat(H, "<span class='warning'>The link seems to have been severed...</span>")
@@ -764,13 +853,16 @@
 	var/list/options = list()
 	for(var/mob/living/Ms in oview(H))
 		options += Ms
-	var/mob/living/M = input("Select who to send your message to:","Send thought to?",null) as null|mob in options
+	var/list/mob_options = list()
+	for(var/mob/option in options)
+		mob_options += option
+	var/mob/living/M = tgui_input_list(usr, "Выберите получателя сообщения:", "Передача мысли", mob_options, null)
 	if(!M)
 		return
 	if(M.anti_magic_check(FALSE, FALSE, TRUE, 0))
 		to_chat(H, "<span class='notice'>As you try to communicate with [M], you're suddenly stopped by a vision of a massive tinfoil wall that streches beyond visible range. It seems you've been foiled.</span>")
 		return
-	var/msg = sanitize(input("Message:", "Telepathy") as text|null)
+	var/msg = sanitize(tgui_input_text(usr, "Сообщение:", "Телепатия", trim_input = FALSE))
 	if(msg)
 		send_thought(H, M, msg)
 

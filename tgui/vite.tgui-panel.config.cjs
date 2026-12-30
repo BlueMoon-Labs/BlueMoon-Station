@@ -4,4 +4,5 @@ module.exports = createViteConfig({
   entry: 'packages/tgui-panel/index.js',
   bundleName: 'tgui-panel',
   globalName: 'TguiPanelBundle',
+  compressBundle: true,
 });

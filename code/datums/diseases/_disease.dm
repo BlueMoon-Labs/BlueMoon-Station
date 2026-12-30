@@ -15,7 +15,7 @@
 	//Stages
 	var/stage = 1
 	var/max_stages = 0
-	var/stage_prob = 4
+	var/stage_prob = 2
 
 	//Other
 	var/list/viable_mobtypes = list() //typecache of viable mobs

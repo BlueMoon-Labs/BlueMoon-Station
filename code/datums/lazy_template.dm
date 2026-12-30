@@ -97,24 +97,35 @@ GLOBAL_VAR_INIT(lazy_template_atoms_initializing, FALSE)
 
 	// Списки для общей загрузки.
 	var/list/loaded_atom_movables = list()
-	var/list/loaded_turfs = list()
+	var/list/loaded_turfs = reservation.reserved_turfs.Copy()
 	var/list/loaded_areas = list()
 	var/list/obj/structure/cable/loaded_cables = list()
 	var/list/obj/machinery/atmospherics/loaded_atmospherics = list()
 
-	var/list/top_right_coords = reservation.top_right_coords
-	var/turf/top_right = locate(top_right_coords[1], top_right_coords[2], top_right_coords[3])
-	for(var/turf/turf as anything in block(bottom_left, top_right))
-		loaded_turfs += turf
-		loaded_areas |= get_area(turf)
-
-		// Атом может находиться в contents нескольких турфов из-за размера и границ.
-		for(var/thing in (turf.GetAllContents() - turf))
+	// Обходим вложения в том же порядке, что GetAllContents, без двух списков на тайл.
+	// Многотайловый объект и его содержимое добавляем только при первой встрече.
+	var/list/seen = list()
+	var/list/pending = list()
+	for(var/turf/tile as anything in loaded_turfs)
+		loaded_areas |= tile.loc
+		if(!length(tile.contents))
+			continue
+		pending += tile.contents
+		var/index = 1
+		while(index <= length(pending))
+			var/atom/movable/thing = pending[index++]
+			if(seen[thing])
+				continue
+			seen[thing] = TRUE
+			loaded_atom_movables += thing
+			if(length(thing.contents))
+				pending += thing.contents
 			if(istype(thing, /obj/structure/cable))
 				loaded_cables += thing
 			else if(istype(thing, /obj/machinery/atmospherics))
 				loaded_atmospherics += thing
-			loaded_atom_movables |= thing
+		pending.Cut()
+	seen = null
 
 	if(GLOB.map_modules_loaded)
 		GLOB.lazy_template_atoms_initializing = TRUE

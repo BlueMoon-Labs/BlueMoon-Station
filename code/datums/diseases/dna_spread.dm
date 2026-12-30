@@ -18,7 +18,7 @@
 	..()
 	if(QDELETED(src) || !affected_mob)
 		return
-	if(!affected_mob.dna)
+	if(!affected_mob.has_genes())
 		cure()
 		return
 	if((NOTRANSSTING in affected_mob.dna.species.species_traits) || (NO_DNA_COPY in affected_mob.dna.species.species_traits)) //Only species that can be spread by transformation sting can be spread by the retrovirus

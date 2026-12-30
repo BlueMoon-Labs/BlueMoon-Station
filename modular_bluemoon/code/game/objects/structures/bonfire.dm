@@ -104,7 +104,7 @@
 					stackable = FALSE, \
 				)
 
-/obj/structure/bonfire/prelit/ash/process()
+/obj/structure/bonfire/prelit/ash/process(delta_time)
 	if(legendary_sword && prob(10))
 		for(var/mob/living/carbon/human/H in view(src, 1))
 			var/datum/wound/W = pick(H.all_wounds)

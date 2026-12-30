@@ -14,7 +14,7 @@
 	if(iscarbon(user))
 		var/mob/living/carbon/carbon = user
 		var/obj/item/organ/eyes/eyes = carbon.getorganslot(ORGAN_SLOT_EYES)
-		if(eyes && (!eyes.blink_enabled || !eyes.blink_animation))
+		if(!eyes?.blink_animation)
 			return FALSE
 	return ..()
 
@@ -36,7 +36,7 @@
 	if(iscarbon(user))
 		var/mob/living/carbon/carbon = user
 		var/obj/item/organ/eyes/eyes = carbon.getorganslot(ORGAN_SLOT_EYES)
-		if(eyes && (!eyes.blink_enabled || !eyes.blink_animation))
+		if(!eyes?.blink_animation)
 			return FALSE
 	return ..()
 
@@ -46,10 +46,7 @@
 		return
 	var/mob/living/carbon/human/human = user
 	var/obj/item/organ/eyes/eyes = human.getorganslot(ORGAN_SLOT_EYES)
-	if(!eyes)
-		return
-	for(var/i in 1 to 5)
-		addtimer(CALLBACK(eyes, TYPE_PROC_REF(/obj/item/organ/eyes, blink), 0.1 SECONDS), i * 0.2 SECONDS)
+	eyes?.blink(duration = 0.1 SECONDS, repetitions = 5)
 
 /datum/emote/sound/human/clap
 	echolocation_pulse = TRUE

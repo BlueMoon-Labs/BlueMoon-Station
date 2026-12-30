@@ -68,7 +68,7 @@
 	usesound = 'sound/weapons/drill.ogg'
 
 /obj/item/xenoarch/clean/hammer/advanced/attack_self(mob/living/carbon/user)
-	var/depthchoice = input(user, "What depth would you like to mine with? (1-30)", "Change Dig Depth") as null|num
+	var/depthchoice = tgui_input_number(user, "Укажите глубину раскопки (1–30).", "Глубина раскопки", null)
 	if(depthchoice && (depthchoice > 0 && depthchoice <= 30))
 		cleandepth = depthchoice
 		cleanspeed = depthchoice

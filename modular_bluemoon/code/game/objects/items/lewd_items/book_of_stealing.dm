@@ -122,7 +122,7 @@
 	if(!valid_target.len)
 		to_chat(user, "<span class='notice'>Целей нет</span>")
 		return
-	var/mob/living/carbon/human/target = input("Select target for stealing!", "Select", null, null) as null|anything in valid_target
+	var/mob/living/carbon/human/target = tgui_input_list(usr, "Выберите цель для кражи!", "Выбор цели", valid_target, null)
 	if(!target)
 		user.emote("sneeze")
 		return

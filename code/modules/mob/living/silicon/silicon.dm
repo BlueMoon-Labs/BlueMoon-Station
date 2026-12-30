@@ -490,7 +490,7 @@
 		return
 
 	//Ask the user to pick a channel from what it has available.
-	var/Autochan = input("Выберите канал:") as null|anything in list("По умолчанию","Никакой") + radio.channels
+	var/Autochan = tgui_input_list(usr, "Выберите канал:", "", list("По умолчанию","Никакой") + radio.channels)
 
 	if(!Autochan)
 		return

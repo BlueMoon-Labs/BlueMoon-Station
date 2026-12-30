@@ -10,7 +10,7 @@
  * max_checked - The maximum number of checkboxes that can be checked (optional)
  * timeout - The timeout for the input (optional)
  */
-/proc/tgui_input_checkboxes(mob/user, message, title = "Select", list/items, min_checked = 1, max_checked = 50, timeout = 0, ui_state = GLOB.always_state)
+/proc/tgui_input_checkboxes(mob/user, message, title = "Выбор", list/items, min_checked = 1, max_checked = 50, timeout = 0, ui_state = GLOB.always_state)
 	if (!user)
 		user = usr
 	if(!length(items))
@@ -21,11 +21,13 @@
 			user = client.mob
 		else
 			return
-	if(!user.client.prefs.tgui_input_mode)
+	if(QDELETED(user) || !user.client)
+		return null
+	if(!user.client.prefs.tgui_input_mode && min_checked <= 1 && max_checked >= 1)
 		var/mob/prompt_mob = begin_native_prompt(user)
 		var/native_answer = input(user, message, title) as null|anything in items
 		end_native_prompt(prompt_mob)
-		return native_answer
+		return isnull(native_answer) ? null : list(native_answer)
 	var/datum/tgui_checkbox_input/input = new(user, message, title, items, min_checked, max_checked, timeout, ui_state)
 	input.ui_interact(user)
 	input.wait()
@@ -118,14 +120,21 @@
 
 /datum/tgui_checkbox_input/ui_act(action, list/params)
 	. = ..()
-	if (.)
+	if (. || closed)
 		return
 
 	switch(action)
 		if("submit")
 			var/list/selections = params["entry"]
-			if(length(selections) >= min_checked && length(selections) <= max_checked)
-				set_choices(selections)
+			if(!islist(selections) || length(selections) < min_checked || length(selections) > max_checked)
+				return
+			var/list/unique_selections = list()
+			for(var/selection in selections)
+				if(!(selection in items) || (selection in unique_selections))
+					return
+				unique_selections += selection
+			// Не передаём вызывающему ассоциативные значения, присланные клиентом.
+			set_choices(unique_selections)
 			closed = TRUE
 			SStgui.close_uis(src)
 			return TRUE

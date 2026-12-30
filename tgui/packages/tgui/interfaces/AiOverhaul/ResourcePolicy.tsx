@@ -1,5 +1,6 @@
-import { Box, Button, Section } from '../../components';
 import type { BooleanLike } from 'common/react';
+
+import { Box, Button, Section } from '../../components';
 
 type Props = {
   network: string | null;
