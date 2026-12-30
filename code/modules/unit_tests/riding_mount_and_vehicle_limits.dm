@@ -293,6 +293,98 @@
 	TEST_ASSERT_EQUAL(rider.buckled, board, "Повторный Bump обошёл задержку между авариями")
 	TEST_ASSERT_EQUAL(rider.getStaminaLoss(), stamina_after_crash, "Повторный Bump повторно потратил стамину")
 
+// CI: крит и смерть сбрасывают седока даже с неподвижного транспорта.
+/datum/unit_test/vehicle_critical_rider_dismount/Run()
+	for(var/vehicle_type in list(/obj/vehicle/ridden/scooter, /obj/vehicle/ridden/lavaboat/dragon/gladiator, /obj/vehicle/ridden/wheelchair))
+		var/obj/vehicle/ridden/vehicle = allocate(vehicle_type)
+		var/mob/living/carbon/human/rider = allocate(/mob/living/carbon/human)
+		TEST_ASSERT(vehicle.buckle_mob(rider), "Персонаж не сел на [vehicle_type]")
+		rider.setOxyLoss(rider.maxHealth - rider.crit_threshold + 1)
+		TEST_ASSERT(rider.health <= rider.crit_threshold, "Персонаж не попал в крит")
+		TEST_ASSERT_NULL(rider.buckled, "Крит не сбросил седока с неподвижного транспорта")
+		TEST_ASSERT(!vehicle.is_occupant(rider), "Седок остался в списке пассажиров")
+		TEST_ASSERT_EQUAL(rider.pixel_x, 0, "После высадки остался сдвиг по X")
+		TEST_ASSERT_EQUAL(rider.pixel_y, 0, "После высадки остался сдвиг по Y")
+
+	var/obj/vehicle/ridden/scooter/vehicle = allocate(/obj/vehicle/ridden/scooter)
+	var/mob/living/carbon/human/dying = allocate(/mob/living/carbon/human)
+	TEST_ASSERT(vehicle.buckle_mob(dying), "Персонаж не сел перед проверкой смерти")
+	dying.death()
+	TEST_ASSERT_NULL(dying.buckled, "Мёртвый седок остался на транспорте")
+
+// CI: отказ в посадке оглушённого пассажира не делает пустое моторизованное кресло плотным.
+/datum/unit_test/motorized_wheelchair_rejected_rider_density/Run()
+	var/obj/vehicle/ridden/wheelchair/motorized/chair = allocate(/obj/vehicle/ridden/wheelchair/motorized)
+	var/mob/living/carbon/human/rider = allocate(/mob/living/carbon/human)
+	TEST_ASSERT(!chair.density, "Пустое кресло изначально плотное")
+	TEST_ASSERT(chair.buckle_mob(rider), "Здоровый пассажир не сел в кресло")
+	TEST_ASSERT_EQUAL(rider.buckled, chair, "Здоровый пассажир не остался в кресле")
+	TEST_ASSERT(chair.density, "Занятое кресло не стало плотным")
+	chair.unbuckle_mob(rider)
+	TEST_ASSERT(!chair.density, "После высадки пустое кресло осталось плотным")
+	rider.Stun(1 MINUTES)
+	chair.buckle_mob(rider, force = TRUE)
+	TEST_ASSERT_NULL(rider.buckled, "Оглушённый пассажир остался в кресле после попытки посадки")
+	TEST_ASSERT(!chair.is_occupant(rider), "Отклонённый пассажир остался в списке пассажиров")
+	TEST_ASSERT(!chair.density, "После отказа в посадке пустое кресло стало плотным")
+
+// CI: все виды оглушения высаживают пассажира, но не неудачная попытка оглушить и не обычное замедление.
+/datum/unit_test/vehicle_stunned_rider_dismount/Run()
+	var/obj/vehicle/ridden/scooter/vehicle = allocate(/obj/vehicle/ridden/scooter)
+	var/list/statuses = list(STATUS_EFFECT_STUN, STATUS_EFFECT_KNOCKDOWN, STATUS_EFFECT_IMMOBILIZED, STATUS_EFFECT_PARALYZED, STATUS_EFFECT_DAZED, STATUS_EFFECT_UNCONSCIOUS, STATUS_EFFECT_SLEEPING, STATUS_EFFECT_STAGGERED)
+	for(var/status_type in statuses)
+		var/mob/living/carbon/human/rider = allocate(/mob/living/carbon/human)
+		TEST_ASSERT(vehicle.buckle_mob(rider), "Седок не сел перед [status_type]")
+		rider.apply_status_effect(status_type, 1 MINUTES, FALSE)
+		TEST_ASSERT_NULL(rider.buckled, "[status_type] не высадил пассажира при отключённом обновлении подвижности")
+		TEST_ASSERT(!vehicle.is_occupant(rider), "После [status_type] остался пассажир в списке")
+		TEST_ASSERT_EQUAL(rider.pixel_x, 0, "После [status_type] остался сдвиг по X")
+		TEST_ASSERT_EQUAL(rider.pixel_y, 0, "После [status_type] остался сдвиг по Y")
+	var/mob/living/carbon/human/immune = allocate(/mob/living/carbon/human)
+	TEST_ASSERT(vehicle.buckle_mob(immune), "Не сел седок для проверки иммунитета")
+	ADD_TRAIT(immune, TRAIT_STUNIMMUNE, "unit_test")
+	immune.Stun(1 MINUTES)
+	TEST_ASSERT_EQUAL(immune.buckled, vehicle, "Иммунитет к стану не защитил от высадки")
+	REMOVE_TRAIT(immune, TRAIT_STUNIMMUNE, "unit_test")
+	immune.Stun(0)
+	TEST_ASSERT_EQUAL(immune.buckled, vehicle, "Нулевой стан высадил пассажира")
+	immune.apply_status_effect(STATUS_EFFECT_SLOWED, 1 MINUTES, 1)
+	TEST_ASSERT_EQUAL(immune.buckled, vehicle, "Обычное замедление высадило пассажира")
+	immune.Stun(1 MINUTES)
+	TEST_ASSERT_NULL(immune.buckled, "Применённый через Stun стан не высадил пассажира")
+	var/mob/living/carbon/human/exhausted = allocate(/mob/living/carbon/human)
+	TEST_ASSERT(vehicle.buckle_mob(exhausted), "Не сел седок для проверки стамина-крита")
+	exhausted.adjustStaminaLoss(STAMINA_CRIT + 1)
+	exhausted.update_stamina()
+	TEST_ASSERT(exhausted.combat_flags & COMBAT_FLAG_HARD_STAMCRIT, "Не наступил стамина-крит")
+	TEST_ASSERT_NULL(exhausted.buckled, "Стамина-крит не высадил пассажира")
+
+// CI: скорость доски гладиатора на станции составляет 40% от скорости вне станции.
+/datum/unit_test/gladiator_surfboard_station_speed
+	var/datum/space_level/test_level
+	var/list/previous_traits
+
+/datum/unit_test/gladiator_surfboard_station_speed/Destroy()
+	if(test_level)
+		test_level.traits = previous_traits
+	return ..()
+
+/datum/unit_test/gladiator_surfboard_station_speed/Run()
+	var/obj/vehicle/ridden/lavaboat/dragon/gladiator/board = allocate(/obj/vehicle/ridden/lavaboat/dragon/gladiator)
+	var/datum/component/riding/riding = board.GetComponent(/datum/component/riding)
+	test_level = SSmapping.get_level(board.z)
+	previous_traits = test_level.traits
+	test_level.traits = previous_traits.Copy()
+	test_level.traits[ZTRAIT_STATION] = FALSE
+	var/cardinal_cost = riding.get_step_cost(FALSE)
+	var/diagonal_cost = riding.get_step_cost(TRUE)
+	test_level.traits[ZTRAIT_STATION] = TRUE
+	TEST_ASSERT(abs(riding.get_step_cost(FALSE) - cardinal_cost / 0.4) < 0.001, "На станции неверная скорость прямого шага")
+	TEST_ASSERT(abs(riding.get_step_cost(TRUE) - diagonal_cost / 0.4) < 0.001, "На станции неверная скорость диагонального шага")
+	test_level.traits[ZTRAIT_STATION] = FALSE
+	TEST_ASSERT_EQUAL(riding.get_step_cost(FALSE), cardinal_cost, "При выезде со станции скорость не восстановилась")
+	TEST_ASSERT_EQUAL(riding.get_step_cost(TRUE), diagonal_cost, "При выезде со станции диагональная скорость не восстановилась")
+
 // CI: при наезде на персонажа падает даже свежий седок устойчивого ховерборда.
 /datum/unit_test/skateboard_collision_drops_rider/Run()
 	var/obj/vehicle/ridden/scooter/skateboard/hoverboard/board = allocate(/obj/vehicle/ridden/scooter/skateboard/hoverboard)

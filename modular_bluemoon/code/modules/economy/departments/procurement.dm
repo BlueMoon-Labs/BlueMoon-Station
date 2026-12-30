@@ -113,9 +113,9 @@ GLOBAL_LIST_INIT(econ_staple_packs, typecacheof(list(
 /datum/economy_department/proc/hands_off_requests()
 	return id != ACCOUNT_CAR
 
-/// Кто может одобрить или отклонить заявку: начальство отдела; ИИ, кроме СБ; начальник снабжения - переданную ему.
-/datum/economy_department/proc/can_decide(datum/econ_request/request, mob/living/user)
-	if(can_manage(user))
+// На консоли снабжения сотрудники решают заявки любых отделов, без остальных полномочий глав.
+/datum/economy_department/proc/can_decide(datum/econ_request/request, mob/living/user, allow_staff = FALSE)
+	if(can_manage(user) || (allow_staff && (econ_account_of(user)?.department_id in SSeconomy.departments)))
 		return TRUE
 	if(ai_decides() && econ_ai_decider(user))
 		return TRUE
@@ -292,9 +292,11 @@ GLOBAL_LIST_INIT(econ_staple_packs, typecacheof(list(
 		told += manager_account
 		manager_account.bank_card_talk(message)
 
-/// Кто сейчас может решить заявку, для окна: "глава отдела, ГП или капитан", ИИ, начальник снабжения.
-/datum/economy_department/proc/deciders_text(datum/econ_request/request)
+// Расширенные права сотрудников действуют только на консоли снабжения.
+/datum/economy_department/proc/deciders_text(datum/econ_request/request, allow_staff = FALSE)
 	var/list/who = list()
+	if(allow_staff)
+		who += "сотрудники станции на консоли снабжения"
 	if(has_approver_on_shift())
 		who += "глава отдела, ГП или капитан"
 	if(ai_decides() && econ_ai_on_shift())
@@ -314,7 +316,7 @@ GLOBAL_LIST_INIT(econ_staple_packs, typecacheof(list(
 	return FALSE
 
 /// Что будет с ждущей заявкой дальше: кто решит, одобрится ли сама и когда перейдёт снабжению.
-/datum/economy_department/proc/request_outlook(datum/econ_request/request)
+/datum/economy_department/proc/request_outlook(datum/econ_request/request, allow_staff = FALSE)
 	if(request.status != ECON_REQUEST_PENDING)
 		return null
 	var/datum/economy_settings/settings = SSeconomy.settings
@@ -327,7 +329,7 @@ GLOBAL_LIST_INIT(econ_staple_packs, typecacheof(list(
 	if(econ_pack_staple(request.pack) && request.requester_account_id && price <= staple_left(request.requester_account_id))
 		parts += "расходник: закажется сам, когда хватит денег"
 		return capitalize(jointext(parts, "; ")) + "."
-	var/who = deciders_text(request)
+	var/who = deciders_text(request, allow_staff)
 	parts += who ? "решает [who]" : "сейчас решить некому: на смене нет начальства отдела[ai_decides() ? " и ИИ" : ""]"
 	if(auto_approvable(request.pack) && settings.auto_approve_wait_minutes > 0 && instant_approval())
 		var/left = settings.auto_approve_wait_minutes - request.waited_minutes()

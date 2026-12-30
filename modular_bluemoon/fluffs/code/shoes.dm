@@ -256,7 +256,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/shoes/jackboots/cbrn/mopp/formal_c
 	var/footprints_enabled = TRUE
 	/// Максимум одновременно оставленных следов (тайлов) от одной пары ботинок.
 	var/footprint_trail_limit = 1
-	var/list/trail_footprints = list()
+	var/list/obj/effect/decal/cleanable/fire_racer_footprint/trail_footprints = list()
 
 /obj/item/clothing/shoes/jackboots/toeless/fire_racer_boots/dropped(mob/user)
 	trail_footprints.Cut()

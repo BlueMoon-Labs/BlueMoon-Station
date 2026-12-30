@@ -907,6 +907,39 @@
 	TEST_ASSERT(econ_contracts_ship(found), "Не купленный ящик засчитан")
 	TEST_ASSERT_EQUAL(bounty.shipped_count, 1, "Засчитан один")
 
+// CI: помповые дробовики и наполненные презервативы из карго засчитываются; остальные покупки и пустые презервативы - нет.
+/datum/unit_test/economy_catalog/imported_bounty_exceptions/Run()
+	var/datum/economy_department/security = SSeconomy.get_department(ACCOUNT_SEC)
+	var/datum/economy_department/civilian = SSeconomy.get_department(ACCOUNT_CIV)
+	var/obj/structure/closet/crate/shipment = allocate(/obj/structure/closet/crate)
+	var/obj/item/gun/ballistic/shotgun/riot/shotgun = allocate(/obj/item/gun/ballistic/shotgun/riot, shipment)
+	var/obj/item/genital_equipment/condom/condom = allocate(/obj/item/genital_equipment/condom, shipment)
+	var/obj/vehicle/ridden/scooter/scooter = allocate(/obj/vehicle/ridden/scooter, shipment)
+	econ_mark_imported(shipment)
+	var/datum/bounty/item/security/riotshotgun/shotgun_bounty = new
+	shotgun_bounty.required_count = 1
+	var/datum/econ_contract/delivery/shotgun_contract = new(ACCOUNT_SEC, shotgun_bounty)
+	security.contracts.Insert(1, shotgun_contract)
+	var/datum/bounty/item/assistant/condom/condom_bounty = new
+	condom_bounty.required_count = 1
+	var/datum/econ_contract/delivery/condom_contract = new(ACCOUNT_CIV, condom_bounty)
+	civilian.contracts.Insert(1, condom_contract)
+	var/datum/econ_contract/delivery/scooter_contract = new(ACCOUNT_CIV, new /datum/bounty/item/assistant/scooter)
+	civilian.contracts.Insert(1, scooter_contract)
+	TEST_ASSERT(shotgun.econ_imported && condom.econ_imported && scooter.econ_imported, "Не всё содержимое поставки отмечено как купленное")
+	TEST_ASSERT(!condom_bounty.econ_accepts_bought(condom), "Пустой презерватив попал в исключения для покупок из карго")
+	TEST_ASSERT(!econ_contracts_ship(condom), "Пустой презерватив из карго засчитан")
+	condom.reagents.add_reagent(/datum/reagent/consumable/semen, 20)
+	TEST_ASSERT(condom_bounty.econ_accepts_bought(condom), "Наполненный презерватив не попал в исключения для покупок из карго")
+	TEST_ASSERT_EQUAL(econ_contracts_imported_matches(condom), 0, "Наполненный презерватив ошибочно отклоняется как покупка")
+	TEST_ASSERT(econ_contracts_ship(condom), "Наполненный презерватив из карго не засчитан")
+	TEST_ASSERT(condom_contract.completed, "Презерватив из карго не закрыл баунти")
+	TEST_ASSERT_EQUAL(econ_contracts_imported_matches(shotgun), 0, "Помповый дробовик ошибочно отклоняется как покупка")
+	TEST_ASSERT(econ_contracts_ship(shotgun), "Помповый дробовик из карго не засчитан")
+	TEST_ASSERT(shotgun_contract.completed, "Дробовик из карго не закрыл баунти")
+	TEST_ASSERT(!econ_contracts_ship(scooter), "Исключения разрешили сдавать остальные покупки из карго")
+	TEST_ASSERT(!scooter_contract.completed, "Купленный самокат закрыл баунти")
+
 /// Пад подработки объясняет, почему купленное через снабжение не ушло.
 /datum/unit_test/economy_contract_machines/pad_imported/Run()
 	setup()

@@ -67,9 +67,9 @@
   },
   "resolutions": {
     "parse5": "^8.1.1",
-    "minimatch@npm:^10.2.2": "^11.0.10",
+    "minimatch@npm:^10.2.2": "^11.0.31",
     "glob": "^14.0.7",
-    "tar": "^8.1.3"
+    "tar": "^8.2.3"
   },
   "dependenciesMeta": {
     "esbuild": {
