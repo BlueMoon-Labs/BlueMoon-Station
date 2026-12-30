@@ -395,15 +395,12 @@ describe('NtosDepartmentBudget', () => {
     expect(orderTooltip(data, 500)).toBeUndefined();
   });
 
-  test('консоль: сотрудник выбирает чужой отдел и решает его заявки, но не получает функции главы', () => {
-    const ui = setup({ can_manage: 0, is_staff: 0, can_switch: 1, staff: [], requests: [{ ...base.requests![0], can_decide: 1 }] }, true);
-    fireEvent.click(ui.getByText('Наука'));
-    expect(sent(ui.topic, 'select_department')).toEqual([{ id: 'SCI' }]);
+  test('консоль бюджета: сотрудник не переключает отдел и не решает заявки', () => {
+    const ui = setup({ can_manage: 0, is_staff: 1, can_switch: 0, staff: [], requests: [{ ...base.requests![0], can_decide: 0 }] }, true);
+    expect(ui.queryByText('Наука')).toBeNull();
     fireEvent.click(ui.getByText('Заявки'));
-    fireEvent.click(ui.getByText('Одобрить'));
-    fireEvent.click(ui.getByText('Отклонить'));
-    expect(sent(ui.topic, 'approve')).toEqual([{ uid: 5 }]);
-    expect(sent(ui.topic, 'deny')).toEqual([{ uid: 5 }]);
+    expect(ui.queryByText('Одобрить')).toBeNull();
+    expect(ui.queryByText('Отклонить')).toBeNull();
     fireEvent.click(ui.getByText('Обзор'));
     expect(ui.queryByText('Премия')).toBeNull();
     expect(ui.queryByText('Запросить')).toBeNull();
@@ -515,8 +512,8 @@ describe('NtosDepartmentBudget', () => {
     const content = text(container);
     expect(content).toContain('Решает сейчас');
     expect(content).toContain('Ждёт 12 мин. Решает ИИ; через 8 мин. без решения перейдёт и начальнику снабжения.');
-    expect(content).toContain('На консоли бюджета все сотрудники станции могут выбирать любой отдел и одобрять или отклонять его заявки.');
-    expect(content).toContain('Также решают глава отдела, ГП и капитан');
+    expect(content).toContain('Любой сотрудник станции может одобрить или отклонить заявку на консоли снабжения, но не в бюджете отдела.');
+    expect(content).toContain('Здесь решают глава отдела, ГП и капитан');
     fireEvent.click(getByText('Копить'));
     expect(sent(topic, 'set_goal')).toEqual([{ pack: '/datum/supply_pack/medical/surgery' }]);
   });

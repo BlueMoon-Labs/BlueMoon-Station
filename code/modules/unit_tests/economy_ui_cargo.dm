@@ -231,7 +231,7 @@
 	for(var/obj/item/paper/requisition in get_turf(console))
 		qdel(requisition)
 
-// CI: сотрудник любого отдела подаёт и одобряет общие заявки, но не получает управление шаттлом и корзиной.
+// CI: консоль заявок только принимает заявки; одобрение для сотрудников доступно на консоли снабжения.
 /datum/unit_test/economy_ui_cargo/request_console/Run()
 	var/obj/machinery/computer/cargo/request/console = allocate(/obj/machinery/computer/cargo/request)
 	var/mob/living/carbon/human/doctor = make_staff(ACCOUNT_MED, list(ACCESS_MEDICAL))
@@ -242,11 +242,17 @@
 	var/datum/supply_order/request = SSshuttle.requestlist[1]
 	TEST_ASSERT_EQUAL(request.reason, "Ремонт палаты", "Причина из окна без разметки")
 	var/mob/living/carbon/human/engineer = make_staff(ACCOUNT_ENG, list(ACCESS_ENGINE))
-	TEST_ASSERT(console.ui_data(engineer)["can_approve_requests"], "Консоль не разрешает сотруднику другого отдела одобрение")
+	TEST_ASSERT(!console.ui_data(engineer)["can_approve_requests"], "Консоль заявок разрешает одобрение")
+	press(engineer, console, "approve", list("id" = "[request.id]", "allow_staff" = TRUE))
+	press(engineer, console, "deny", list("id" = "[request.id]"))
+	press(engineer, console, "denyall")
+	TEST_ASSERT(request in SSshuttle.requestlist, "Консоль заявок позволила решить заявку")
+	var/obj/machinery/computer/cargo/supply = allocate(/obj/machinery/computer/cargo)
+	TEST_ASSERT(supply.ui_data(engineer)["can_approve_requests"], "Снабжение не разрешает сотруднику другого отдела одобрение")
 	var/mob/living/carbon/human/visitor = allocate(/mob/living/carbon/human)
-	press(visitor, console, "approve", list("id" = "[request.id]"))
+	press(visitor, supply, "approve", list("id" = "[request.id]"))
 	TEST_ASSERT(request in SSshuttle.requestlist, "Без счёта сотрудника заявку одобрили")
-	press(engineer, console, "approve", list("id" = "[request.id]"))
+	press(engineer, supply, "approve", list("id" = "[request.id]"))
 	TEST_ASSERT(request in SSshuttle.shoppinglist, "Инженер не одобрил общую заявку медика")
 	TEST_ASSERT(!(request in SSshuttle.requestlist), "Одобренная заявка осталась ждать решения")
 	press(engineer, console, "remove", list("id" = "[request.id]"))

@@ -438,7 +438,7 @@ test('корзина, заявки и заказы отделов шлют пр�
   openTab(ui, /^Заявки$/);
   fireEvent.click(ui.getByText('Одобрить'));
   fireEvent.click(ui.getByText('Отклонить'));
-  fireEvent.click(ui.getByText('Отклонить все'));
+  fireEvent.click(ui.getByText('Отклонить все общие'));
   expect(sent(ui.topic, 'send')).toHaveLength(1);
   expect(sent(ui.topic, 'clear')).toHaveLength(1);
   expect(sent(ui.topic, 'remove')).toEqual([{ id: 11 }]);
@@ -452,19 +452,32 @@ test('без разрешения сервера консоль не показ�
   expect(ui.queryByText(/^Корзина/)).toBeNull();
   openTab(ui, /^Заявки$/);
   expect(ui.queryByText('Одобрить')).toBeNull();
-  expect(ui.queryByText('Отклонить все')).toBeNull();
+  expect(ui.queryByText('Отклонить все общие')).toBeNull();
 });
 
-test('консоль заявок разрешает сотруднику решать общие заказы без управления корзиной и шаттлом', () => {
-  const ui = setup({ requestonly: 1, can_send: 0, can_approve_requests: 1 });
+test('консоль заявок не предлагает одобрение или отклонение', () => {
+  const ui = setup({ requestonly: 1, can_send: 0, can_approve_requests: 0 });
   expect(ui.queryByText(/^Корзина/)).toBeNull();
   openTab(ui, /^Заявки$/);
-  fireEvent.click(ui.getByText('Одобрить'));
-  fireEvent.click(ui.getByText('Отклонить'));
-  expect(sent(ui.topic, 'approve')).toEqual([{ id: 21 }]);
-  expect(sent(ui.topic, 'deny')).toEqual([{ id: 21 }]);
-  expect(ui.queryByText('Отклонить все')).toBeNull();
+  expect(ui.queryByText('Одобрить')).toBeNull();
+  expect(ui.queryByText('Отклонить')).toBeNull();
+  expect(ui.queryByText('Отклонить все общие')).toBeNull();
   expect(sent(ui.topic, 'send')).toHaveLength(0);
+});
+
+test('консоль снабжения различает общую заявку и заявку отдела с тем же номером', () => {
+  const ui = setup({
+    requests: [
+      ...backend.requests,
+      { id: 21, department_id: 'MED', department: 'Медицина', object: 'Инструменты', cost: 2500, orderer: 'Анна', reason: 'Для операции' },
+    ],
+  });
+  openTab(ui, /^Заявки$/);
+  expect(ui.getByText('Бюджет: Медицина')).toBeTruthy();
+  fireEvent.click(ui.getAllByText('Одобрить')[1]);
+  fireEvent.click(ui.getAllByText('Отклонить')[1]);
+  expect(sent(ui.topic, 'approve')).toEqual([{ id: 21, department: 'MED' }]);
+  expect(sent(ui.topic, 'deny')).toEqual([{ id: 21, department: 'MED' }]);
 });
 
 test('накладная отдела и справка о рынке: строка без тем показывается целиком', () => {

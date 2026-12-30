@@ -11,7 +11,8 @@
 	var/obj/item/genital_equipment/condom/T = O
 	return T.reagents.total_volume > 0
 
-// Происхождение презерватива не важно: заказу нужно его содержимое, пустые не засчитываются.
+// Исключение для купленных товаров действует только на наполненные презервативы.
 /datum/bounty/item/assistant/condom/econ_accepts_bought(atom/movable/thing)
-	return TRUE
+	var/obj/item/genital_equipment/condom/condom = thing
+	return istype(condom) && condom.reagents?.total_volume > 0
 

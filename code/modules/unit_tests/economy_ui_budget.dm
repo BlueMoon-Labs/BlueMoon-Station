@@ -109,7 +109,7 @@
 	TEST_ASSERT_EQUAL(request.reason, "Кончились бинты", "Причина сохранена")
 	var/refusal = press(worker, worker_app, "approve", list("uid" = "[request.uid]", "automatic" = 1))
 	TEST_ASSERT_EQUAL(request.status, ECON_REQUEST_PENDING, "Сотрудник не одобряет даже с automatic")
-	TEST_ASSERT_EQUAL(refusal, "На консоли заявки любых отделов могут решать все сотрудники станции. На КПК нужны права главы отдела, ГП, капитана, ИИ или начальника снабжения для переданной ему заявки.", "Отказ объяснён")
+	TEST_ASSERT_EQUAL(refusal, "Здесь нужны права главы отдела, ГП, капитана, ИИ или начальника снабжения для переданной ему заявки. Остальные сотрудники решают заявки только на консоли снабжения.", "Отказ объяснён")
 	press(chief, chief_app, "approve", list("uid" = "[request.uid]"))
 	TEST_ASSERT_EQUAL(request.status, ECON_REQUEST_APPROVED, "Глава одобрил")
 	TEST_ASSERT_EQUAL(medical.account.account_balance, 100, "Бюджет оплатил заказ")
@@ -443,7 +443,7 @@
 	captain_app.ui_close(captain)
 	TEST_ASSERT(!(REF(captain) in captain_app.selections), "Выбор отдела забыт при закрытии окна")
 	var/refusal = press(cmo, cmo_app, "select_department", list("id" = ACCOUNT_SCI))
-	TEST_ASSERT_EQUAL(refusal, "На КПК переключать отделы могут ГП, капитан и ИИ; сотрудники станции выбирают отдел на консоли.", "Глава отдела не переключает с КПК")
+	TEST_ASSERT_EQUAL(refusal, "Переключать отделы могут только ГП, капитан и ИИ.", "Глава отдела не переключает с КПК")
 	data = cmo_app.budget_data(cmo)
 	department = data["department"]
 	TEST_ASSERT_EQUAL(department["id"], ACCOUNT_MED, "Главврач остался в медицине")

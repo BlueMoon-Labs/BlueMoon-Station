@@ -77,10 +77,10 @@ GLOBAL_LIST_INIT(econ_department_work, list(
 		return
 	return budget_act(usr, action, params)
 
-// На консоли сотрудники станции выбирают любой отдел для работы с заявками; остальные полномочия проверяются отдельно.
+// Переключение отделов доступно только командованию и ИИ, независимо от устройства.
 /datum/computer_file/program/department_budget/proc/can_switch(mob/living/user)
 	var/datum/economy_department/command = SSeconomy.get_department(ACCOUNT_CMD)
-	return !!command?.can_manage(user) || econ_ai_decider(user) || (!!console && (econ_account_of(user)?.department_id in SSeconomy.departments))
+	return !!command?.can_manage(user) || econ_ai_decider(user)
 
 /// Казна командования - в окне казны; здесь только бюджеты отделов.
 /datum/computer_file/program/department_budget/proc/current_department(mob/living/user)
@@ -233,9 +233,9 @@ GLOBAL_LIST_INIT(econ_department_work, list(
 		data["goal_erts"] = null
 	var/list/requests = list()
 	for(var/datum/econ_request/request as anything in department.requests)
-		requests += list(econ_budget_request_entry(department, request, user, !!console))
+		requests += list(econ_budget_request_entry(department, request, user))
 	data["requests"] = requests
-	data["deciders"] = department.deciders_text(allow_staff = !!console)
+	data["deciders"] = department.deciders_text()
 	data["handoff_requests"] = istype(department, /datum/economy_department/cargo) && can_manage ? econ_handoff_requests_ui(user) : null
 	var/list/treasury_requests = list()
 	for(var/datum/econ_request/treasury/request as anything in SSeconomy.treasury_requests)
@@ -389,6 +389,9 @@ GLOBAL_LIST_INIT(econ_department_work, list(
 	var/can_manage = department.can_manage(user)
 	switch(action)
 		if("request")
+			if(econ_account_of(user)?.department_id != department.id)
+				messages[user_ref] = "Заявку может подать только сотрудник этого отдела."
+				return TRUE
 			var/datum/supply_pack/pack = catalog_pack(department, params["pack"])
 			if(!pack)
 				messages[user_ref] = "Этого нет в каталоге отдела."
@@ -417,15 +420,14 @@ GLOBAL_LIST_INIT(econ_department_work, list(
 			if(istext(params["department"]) && params["department"] != department.id)
 				owner = SSeconomy.get_department(params["department"])
 			var/datum/econ_request/request = owner && find_request(owner, params["uid"])
-			var/allow_staff = !!console
 			if(!request || request.status != ECON_REQUEST_PENDING)
 				messages[user_ref] = "Заявка не найдена или уже решена."
-			else if(!owner.can_decide(request, user, allow_staff))
-				messages[user_ref] = "На консоли заявки любых отделов могут решать все сотрудники станции. На КПК нужны права главы отдела, ГП, капитана[owner.ai_decides() ? ", ИИ" : ""] или начальника снабжения для переданной ему заявки."
+			else if(!owner.can_decide(request, user))
+				messages[user_ref] = "Здесь нужны права главы отдела, ГП, капитана[owner.ai_decides() ? ", ИИ" : ""] или начальника снабжения для переданной ему заявки. Остальные сотрудники решают заявки только на консоли снабжения."
 			else if(action == "deny")
-				messages[user_ref] = owner.deny(request, user, allow_staff) ? "Заявка №[request.uid] отклонена." : "Заявка не отклонена."
+				messages[user_ref] = owner.deny(request, user) ? "Заявка №[request.uid] отклонена." : "Заявка не отклонена."
 			else
-				messages[user_ref] = owner.approve(request, user, allow_staff = allow_staff) ? "Заявка №[request.uid] одобрена, заказ ушёл в снабжение[owner == department ? "" : " за бюджет отдела \"[owner.name]\""][request.cargo_topup ? ", недостающие [request.cargo_topup] кр. доплатил бюджет снабжения" : ""]." : owner.order_refusal(request.pack, request, user)
+				messages[user_ref] = owner.approve(request, user) ? "Заявка №[request.uid] одобрена, заказ ушёл в снабжение[owner == department ? "" : " за бюджет отдела \"[owner.name]\""][request.cargo_topup ? ", недостающие [request.cargo_topup] кр. доплатил бюджет снабжения" : ""]." : owner.order_refusal(request.pack, request, user)
 		if("set_goal", "clear_goal")
 			var/datum/supply_pack/pack = goal_pack(department, params["pack"])
 			var/datum/economy_department/cargo/cargo = department
@@ -545,7 +547,7 @@ GLOBAL_LIST_INIT(econ_department_work, list(
 
 /datum/computer_file/program/department_budget/proc/select_department(mob/living/user, id)
 	if(!can_switch(user))
-		return "На КПК переключать отделы могут ГП, капитан и ИИ; сотрудники станции выбирают отдел на консоли."
+		return "Переключать отделы могут только ГП, капитан и ИИ."
 	if(!istext(id) || id == ACCOUNT_CMD || !SSeconomy.get_department(id))
 		return "Нет такого отдела."
 	selections[REF(user)] = id

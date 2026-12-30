@@ -113,7 +113,7 @@ GLOBAL_LIST_INIT(econ_staple_packs, typecacheof(list(
 /datum/economy_department/proc/hands_off_requests()
 	return id != ACCOUNT_CAR
 
-// Через консоли сотрудники станции решают заявки любых отделов, без остальных полномочий глав.
+// На консоли снабжения сотрудники решают заявки любых отделов, без остальных полномочий глав.
 /datum/economy_department/proc/can_decide(datum/econ_request/request, mob/living/user, allow_staff = FALSE)
 	if(can_manage(user) || (allow_staff && (econ_account_of(user)?.department_id in SSeconomy.departments)))
 		return TRUE
@@ -292,11 +292,11 @@ GLOBAL_LIST_INIT(econ_staple_packs, typecacheof(list(
 		told += manager_account
 		manager_account.bank_card_talk(message)
 
-// Кто может решить заявку в этом окне; на консоли доступны все сотрудники станции.
+// Расширенные права сотрудников действуют только на консоли снабжения.
 /datum/economy_department/proc/deciders_text(datum/econ_request/request, allow_staff = FALSE)
 	var/list/who = list()
 	if(allow_staff)
-		who += "сотрудники станции на консоли"
+		who += "сотрудники станции на консоли снабжения"
 	if(has_approver_on_shift())
 		who += "глава отдела, ГП или капитан"
 	if(ai_decides() && econ_ai_on_shift())

@@ -30,11 +30,11 @@
 
 /obj/machinery/computer/cargo/request
 	name = "supply request console"
-	desc = "Консоль заявок: здесь экипаж подаёт и одобряет заявки снабжению или заказывает товар на свой счёт. Пак из каталога своего отдела уходит заявкой отделу и оплачивается бюджетом отдела."
+	desc = "Консоль заявок: здесь экипаж подаёт заявки или заказывает товар на свой счёт. Одобрение доступно только на консоли снабжения. Пак из каталога своего отдела уходит заявкой отделу и оплачивается бюджетом отдела."
 	icon_screen = "request"
 	circuit = /obj/item/circuitboard/computer/cargo/request
 	can_send = FALSE
-	can_approve_requests = TRUE
+	can_approve_requests = FALSE
 	requestonly = TRUE
 
 /obj/machinery/computer/cargo/Initialize(mapload)
@@ -89,7 +89,22 @@
 	data["self_paid"] = self_paid
 	data["can_send"] = can_send
 	data["can_edit_cart"] = can_send
-	data["can_approve_requests"] = can_approve_requests && (econ_account_of(user)?.department_id in SSeconomy.departments)
+	data["can_approve_requests"] = can_decide_requests(user)
+	if(can_approve_requests && !requestonly && !is_express)
+		for(var/id in SSeconomy.departments)
+			var/datum/economy_department/department = SSeconomy.departments[id]
+			for(var/datum/econ_request/request as anything in department.requests)
+				if(request.status != ECON_REQUEST_PENDING)
+					continue
+				data["requests"] += list(list(
+					"id" = request.uid,
+					"department_id" = department.id,
+					"department" = department.name,
+					"object" = request.pack.name,
+					"cost" = round(econ_pack_price(request.pack)),
+					"orderer" = request.requester,
+					"reason" = request.reason,
+				))
 	data["budget_request"] = requestonly ? econ_budget_request_ui(user) : null
 	data["message"] = econ_cargo_message(blockade_warning, has_contraband_permit())
 	return data
@@ -272,8 +287,10 @@
 			SSshuttle.shoppinglist.Cut()
 			. = TRUE
 		if("approve")
-			if(!can_approve_requests || !(econ_account_of(usr)?.department_id in SSeconomy.departments))
+			if(!can_decide_requests(usr))
 				return
+			if(!isnull(params["department"]))
+				return decide_department_request(usr, params, TRUE)
 			var/id = text2num(params["id"])
 			for(var/datum/supply_order/SO in SSshuttle.requestlist)
 				if(SO.id == id)
@@ -282,8 +299,10 @@
 					. = TRUE
 					break
 		if("deny")
-			if(!can_approve_requests || !(econ_account_of(usr)?.department_id in SSeconomy.departments))
+			if(!can_decide_requests(usr))
 				return
+			if(!isnull(params["department"]))
+				return decide_department_request(usr, params, FALSE)
 			var/id = text2num(params["id"])
 			for(var/datum/supply_order/SO in SSshuttle.requestlist)
 				if(SO.id == id)
@@ -291,7 +310,7 @@
 					. = TRUE
 					break
 		if("denyall")
-			if(requestonly)
+			if(!can_decide_requests(usr))
 				return
 			SSshuttle.requestlist.Cut()
 			. = TRUE
@@ -300,6 +319,30 @@
 			. = TRUE
 	if(.)
 		post_signal("supply")
+
+// Одобрение для всех сотрудников доступно только на обычной консоли снабжения.
+/obj/machinery/computer/cargo/proc/can_decide_requests(mob/user)
+	return can_approve_requests && !requestonly && !is_express && isliving(user) && (econ_account_of(user)?.department_id in SSeconomy.departments)
+
+// Заявки отделов оплачиваются штатным путём: бюджет отдела и доплата снабжения при нехватке.
+/obj/machinery/computer/cargo/proc/decide_department_request(mob/living/user, list/params, approving)
+	if(!can_decide_requests(user) || !istext(params["department"]))
+		return FALSE
+	var/datum/economy_department/department = SSeconomy.get_department(params["department"])
+	var/uid = econ_ui_number(params["id"])
+	if(!department || isnull(uid))
+		return FALSE
+	for(var/datum/econ_request/request as anything in department.requests)
+		if(request.uid != uid || request.status != ECON_REQUEST_PENDING)
+			continue
+		if(!approving)
+			return department.deny(request, user, allow_staff = TRUE)
+		if(!department.approve(request, user, allow_staff = TRUE))
+			say(department.order_refusal(request.pack, request, user))
+			return FALSE
+		post_signal("supply")
+		return TRUE
+	return FALSE
 
 /// Спецзаказы берёт и печатает только консоль снабжения на станции, не экспресс и не консоль запросов.
 /obj/machinery/computer/cargo/proc/can_take_offers()
