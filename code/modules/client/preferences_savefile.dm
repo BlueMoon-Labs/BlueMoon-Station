@@ -599,10 +599,10 @@
 		if((S || document) && isnull(PLAYER_SAVE_VALUE(S, document, "feature_slime_independent_hair")))
 			features["slime_independent_hair"] = FALSE
 	if(current_version < 100)
-		all_quirks = SANITIZE_LIST(all_quirks)
 		organ_mods = SANITIZE_LIST(organ_mods)
 		implant_mods = SANITIZE_LIST(implant_mods)
-		migrate_legacy_body_mods(current_version = current_version)
+		// Старые органы переносим и без квирков. Отсутствующее поле заполнит load_character().
+		migrate_legacy_body_mods(SANITIZE_LIST(all_quirks), current_version = current_version)
 		// Каждый пресет хранит независимый набор органов и собственный остаток бюджета.
 		if(islist(character_presets))
 			for(var/preset_name in character_presets)
