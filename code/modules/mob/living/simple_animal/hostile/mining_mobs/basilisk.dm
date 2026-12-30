@@ -56,7 +56,7 @@
 		if(1)
 			gib()
 		if(2)
-			adjustBruteLoss(140)
+			adjustBruteLoss(EXPLOSION_DAMAGE_FOR(src, 140))
 		if(3)
 			adjustBruteLoss(110)
 

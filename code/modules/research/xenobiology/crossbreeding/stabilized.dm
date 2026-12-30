@@ -145,31 +145,36 @@ Stabilized extracts:
 	. = ..()
 	generate_mobtype()
 
+/obj/item/slimecross/stabilized/proc/prompt_familiar_name(mob/user, current_name)
+	var/new_name = tgui_input_text(user, "Как назвать фамильяра?", "Имя фамильяра", current_name, MAX_NAME_LEN, encode = TRUE)
+	if(!new_name || QDELETED(src) || QDELETED(user) || !user.is_holding(src) || !user.canUseTopic(src, BE_CLOSE))
+		return
+	return reject_bad_name(new_name, TRUE)
+
 /obj/item/slimecross/stabilized/gold/attack_self(mob/user)
 	var/choice = tgui_input_list(user, "Что вы хотите изменить?", "Настройка фамильяра", list("Familiar Location", "Familiar Species", "Familiar Sentience", "Familiar Name"), localize = TRUE)
-	if(!user.canUseTopic(src, BE_CLOSE))
+	if(!choice || QDELETED(src) || QDELETED(user) || !user.is_holding(src) || !user.canUseTopic(src, BE_CLOSE))
 		return
-	if(isliving(user))
-		var/mob/living/L = user
-		if(L.has_status_effect(/datum/status_effect/stabilized/gold))
-			L.remove_status_effect(/datum/status_effect/stabilized/gold)
-	if(choice == "Familiar Location")
-		to_chat(user, "<span class='notice'>You prod [src], and it shudders slightly.</span>")
-		START_PROCESSING(SSobj, src)
-	if(choice == "Familiar Species")
-		to_chat(user, "<span class='notice'>You squeeze [src], and a shape seems to shift around inside.</span>")
-		generate_mobtype()
-		START_PROCESSING(SSobj, src)
-	if(choice == "Familiar Sentience")
-		to_chat(user, "<span class='notice'>You poke [src], and it lets out a glowing pulse.</span>")
-		saved_mind = null
-		START_PROCESSING(SSobj, src)
-	if(choice == "Familiar Name")
-		var/newname = reject_bad_name(stripped_input(user, "Would you like to change the name of [mob_name]", "Name change", mob_name, MAX_NAME_LEN), TRUE)
-		if(newname)
-			mob_name = newname
-		to_chat(user, "<span class='notice'>You speak softly into [src], and it shakes slightly in response.</span>")
-		START_PROCESSING(SSobj, src)
+	switch(choice)
+		if("Familiar Location")
+			to_chat(user, span_notice("Вы слегка касаетесь [src], и он вздрагивает."))
+		if("Familiar Species")
+			generate_mobtype()
+			to_chat(user, span_notice("Вы сжимаете [src], и силуэт внутри меняется."))
+		if("Familiar Sentience")
+			saved_mind = null
+			to_chat(user, span_notice("Вы нажимаете на [src], и он вспыхивает."))
+		if("Familiar Name")
+			var/new_name = prompt_familiar_name(user, mob_name)
+			if(!new_name)
+				return
+			mob_name = new_name
+			to_chat(user, span_notice("Вы шепчете новое имя, и [src] слегка дрожит в ответ."))
+		else
+			return
+	// Снятие эффекта возобновляет обработку экстракта уже с новыми настройками.
+	if(linked_effect?.owner == user)
+		qdel(linked_effect)
 
 /obj/item/slimecross/stabilized/oil
 	colour = "oil"
