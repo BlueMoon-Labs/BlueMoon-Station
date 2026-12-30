@@ -1,4 +1,4 @@
-/obj/machinery/jukebox/soviet_record_player
+/obj/machinery/jukebox/turntable
 	name = "record player"
 	desc = "Виниловый проигрыватель."
 	icon = 'icons/obj/infinityroom/64x32structure.dmi'
