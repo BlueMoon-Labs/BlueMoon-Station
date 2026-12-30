@@ -121,6 +121,7 @@
 
 /datum/antagonist/changeling/ui_static_data(mob/user)
 	var/list/data = list()
+	data["head_rip_chance"] = evolution_head_rip_chance
 	var/list/stages = list()
 	for(var/stage_data in changeling_evolution_stages)
 		var/list/powers = list()

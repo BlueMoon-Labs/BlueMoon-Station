@@ -1,6 +1,6 @@
 /datum/action/changeling/absorbDNA
 	name = "Absorb DNA"
-	desc = "Absorb the DNA of our victim. Requires us to strangle them."
+	desc = "Поглощаем ДНК живого или погибшего персонажа игрока. До конца поглощения нужно удерживать жертву в удушающем захвате."
 	button_icon_state = "absorb_dna"
 	dna_cost = 0
 	req_human = TRUE
@@ -17,8 +17,8 @@
 	if(!user.pulling || !iscarbon(user.pulling))
 		to_chat(user, "<span class='warning'>We must be grabbing a creature to absorb them!</span>")
 		return
-	if(user.grab_state <= GRAB_NECK)
-		to_chat(user, "<span class='warning'>We must have a tighter grip to absorb this creature!</span>")
+	if(user.grab_state < GRAB_KILL)
+		to_chat(user, span_warning("Для поглощения нужен удушающий захват."))
 		return
 
 	var/mob/living/carbon/target = user.pulling
@@ -38,7 +38,7 @@
 /datum/action/changeling/absorbDNA/sting_action(mob/user)
 	var/datum/antagonist/changeling/changeling = user.mind.has_antag_datum(/datum/antagonist/changeling)
 	var/mob/living/carbon/human/target = user.pulling
-	changeling.isabsorbing = 1
+	changeling.isabsorbing = TRUE
 	for(var/i in 1 to 3)
 		switch(i)
 			if(1)
@@ -52,25 +52,30 @@
 
 		if(!is_antag_training_atom(user))
 			SSblackbox.record_feedback("nested tally", "changeling_powers", 1, list("Absorb DNA", "[i]"))
-		if(!do_mob(user, target, 150))
-			to_chat(user, "<span class='warning'>Our absorption of [target] has been interrupted!</span>")
-			changeling.isabsorbing = 0
-			return
+		var/completed = do_mob(user, target, 15 SECONDS)
+		if(QDELETED(changeling))
+			return FALSE
+		if(!completed || QDELETED(src) || QDELETED(user) || owner != user \
+			|| user.mind?.has_antag_datum(/datum/antagonist/changeling) != changeling \
+			|| user.pulling != target || user.grab_state < GRAB_KILL || !changeling.can_absorb_dna(target, FALSE))
+			changeling.isabsorbing = FALSE
+			if(!QDELETED(user))
+				to_chat(user, span_warning("Поглощение прервано."))
+			return FALSE
 
+	if(changeling.evolution_active && changeling.harvest_uses >= changeling.evolution_harvest_limit)
+		to_chat(user, span_warning("Лимит заборов ДНК исчерпан. Использовано: [changeling.harvest_uses] из [changeling.evolution_harvest_limit]."))
+		changeling.isabsorbing = FALSE
+		return FALSE
 	if(!is_antag_training_atom(user))
 		SSblackbox.record_feedback("nested tally", "changeling_powers", 1, list("Absorb DNA", "4"))
-	if(changeling.evolution_active && changeling.harvest_uses >= changeling.evolution_harvest_limit && !changeling.has_dna(target.dna))
-		to_chat(user, span_warning("Лимит заборов ДНК исчерпан. Использовано: [changeling.harvest_uses] из [changeling.evolution_harvest_limit]."))
-		changeling.isabsorbing = 0
-		return
 
 	user.visible_message("<span class='danger'>[user] sucks the fluids from [target]!</span>", "<span class='notice'>We have absorbed [target].</span>")
 	to_chat(target, "<span class='userdanger'>You are absorbed by the changeling!</span>")
 
-	if(!changeling.has_dna(target.dna))
-		changeling.add_new_profile(target)
-		changeling.trueabsorbs++
-		changeling.register_evolution_harvest(20)
+	changeling.add_new_profile(target)
+	changeling.trueabsorbs++
+	changeling.register_evolution_harvest(20)
 
 	if(user.nutrition < NUTRITION_LEVEL_WELL_FED)
 		user.adjust_nutrition(target.nutrition, NUTRITION_LEVEL_WELL_FED)
@@ -149,7 +154,7 @@
 
 	changeling.chem_charges=min(changeling.chem_charges+10, changeling.chem_storage)
 
-	changeling.isabsorbing = 0
+	changeling.isabsorbing = FALSE
 	changeling.can_respec = 1
 
 	target.death(0)

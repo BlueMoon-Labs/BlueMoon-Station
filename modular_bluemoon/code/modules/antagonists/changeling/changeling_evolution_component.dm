@@ -4,7 +4,6 @@
 	var/applied_stun_mod = 1
 	var/acid_damage = 15
 	var/heal_per_second = 0.5
-	var/torso_tear_damage = 25
 
 /datum/component/changeling_evolution/Initialize(changeling_ref)
 	. = ..()
@@ -87,8 +86,7 @@
 	if(!can_retaliate(attacker))
 		return
 	var/mob/living/carbon/attacker_carbon = attacker
-	var/held_index = attacker_carbon.get_held_index_of_item(weapon)
-	INVOKE_ASYNC(src, PROC_REF(retaliate), attacker, find_held_bodypart(attacker_carbon, held_index))
+	INVOKE_ASYNC(src, PROC_REF(retaliate), attacker, attacker_carbon.get_holding_bodypart_of_item(weapon))
 
 /datum/component/changeling_evolution/proc/on_attack_hand(datum/source, mob/user)
 	SIGNAL_HANDLER
@@ -99,33 +97,27 @@
 
 /datum/component/changeling_evolution/proc/can_retaliate(mob/living/attacker)
 	var/mob/living/carbon/human/host = parent
-	if(!stage_data_available() || !attacker || attacker == host)
+	if(!ishuman(attacker) || QDELETED(attacker) || attacker == host || QDELETED(host))
 		return FALSE
-	if(host.stat == DEAD || attacker.stat == DEAD)
-		return FALSE
-	if(!ishuman(attacker))
-		return FALSE
-	if(attacker.a_intent != INTENT_HARM)
+	if(host.stat == DEAD || attacker.stat == DEAD || attacker.a_intent != INTENT_HARM)
 		return FALSE
 	var/list/stage_data = get_stage_data()
-	return stage_data["acid_blood"] || stage_data["rip_chance"] > 0
+	return stage_data && (stage_data["acid_blood"] || stage_data["rip_chance"] > 0)
 
-/datum/component/changeling_evolution/proc/stage_data_available()
-	return !isnull(get_stage_data())
-
-/datum/component/changeling_evolution/proc/find_held_bodypart(mob/living/carbon/attacker, held_index)
-	if(!held_index)
-		return null
-	for(var/obj/item/bodypart/part in attacker.bodyparts)
-		if(part.held_index == held_index)
-			return part
-	return null
-
-/datum/component/changeling_evolution/proc/find_other_arm(mob/living/carbon/human/attacker, excluded_part)
-	for(var/obj/item/bodypart/part in attacker.bodyparts)
-		if(part != excluded_part && (part.body_zone == BODY_ZONE_L_ARM || part.body_zone == BODY_ZONE_R_ARM))
-			return part
-	return null
+/datum/component/changeling_evolution/proc/pick_limb_to_tear(mob/living/carbon/human/attacker, target_head)
+	if(target_head && !HAS_TRAIT(attacker, TRAIT_NODECAP))
+		// Обычный can_dismembered() головы требует глубокого крита, а ответный удар возможен и по здоровому нападающему.
+		var/obj/item/bodypart/head/head = attacker.get_bodypart(BODY_ZONE_HEAD)
+		if(head?.dismemberable && head.owner == attacker)
+			return head
+	var/list/limbs = list()
+	for(var/obj/item/bodypart/part as anything in attacker.bodyparts)
+		if(QDELETED(part) || !part.dismemberable || part.owner != attacker)
+			continue
+		switch(part.body_zone)
+			if(BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG, BODY_ZONE_TAIL)
+				limbs += part
+	return length(limbs) ? pick(limbs) : null
 
 /datum/component/changeling_evolution/proc/retaliate(mob/living/carbon/human/attacker, obj/item/bodypart/attacking_part)
 	if(QDELETED(src) || QDELETED(attacker) || !can_retaliate(attacker))
@@ -133,22 +125,18 @@
 	if(attacking_part && (QDELETED(attacking_part) || !(attacking_part in attacker.bodyparts)))
 		attacking_part = null
 	var/list/stage_data = get_stage_data()
-	var/mob/living/carbon/human/host = parent
 	if(stage_data["acid_blood"])
 		splash_acid(attacker, attacking_part)
 	var/rip_chance = stage_data["rip_chance"]
-	if(!rip_chance || !prob(rip_chance))
+	if(!rip_chance || QDELETED(src) || QDELETED(attacker) || attacker.stat == DEAD || HAS_TRAIT(attacker, TRAIT_NODISMEMBER))
 		return
-	var/obj/item/bodypart/target_part = attacking_part || find_other_arm(attacker, attacking_part)
+	// Один бросок на удар: шанс обезглавливания не зависит от стадии и числа оставшихся конечностей.
+	var/roll = rand(1, 100)
+	if(roll > rip_chance)
+		return
+	var/obj/item/bodypart/target_part = pick_limb_to_tear(attacker, roll <= changeling.evolution_head_rip_chance)
 	if(target_part)
 		tear_off_limb(attacker, target_part)
-		return
-	attacker.apply_damage(torso_tear_damage, BRUTE, BODY_ZONE_CHEST)
-	attacker.visible_message(
-		span_danger("Кислотная кровь [host] разрывает тело [attacker]!"),
-		span_userdanger("Ваше тело разрывает в ответ на удар!"),
-	)
-	log_combat(host, attacker, "tore torso with evolution retaliation")
 
 /datum/component/changeling_evolution/proc/splash_acid(mob/living/carbon/human/attacker, obj/item/bodypart/attacking_part)
 	var/mob/living/carbon/human/host = parent
@@ -161,10 +149,13 @@
 
 /datum/component/changeling_evolution/proc/tear_off_limb(mob/living/carbon/human/attacker, obj/item/bodypart/target_part)
 	var/mob/living/carbon/human/host = parent
-	target_part.dismember()
+	var/limb_name = target_part.ru_name_y
+	var/log_name = target_part.name
+	if(!target_part.dismember())
+		return
 	attacker.visible_message(
-		span_danger("Рука [attacker] оторвана ответным ударом [host]!"),
-		span_userdanger("Вашу руку отрывает с ужасающим треском!"),
+		span_danger("[host] ответным ударом отрывает [attacker] [limb_name]!"),
+		span_userdanger("Ответным ударом вам отрывает [limb_name]!"),
 	)
 	playsound(get_turf(attacker), 'sound/effects/splat.ogg', 60, TRUE)
-	log_combat(host, attacker, "tore off [target_part.name] with evolution retaliation")
+	log_combat(host, attacker, "tore off [log_name] with evolution retaliation")

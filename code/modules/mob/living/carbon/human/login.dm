@@ -1,5 +1,7 @@
 /mob/living/carbon/human/Login()
 	..()
+	if(client && stat != DEAD && !HAS_TRAIT(src, TRAIT_NO_DNA_COPY))
+		was_player_body = TRUE
 	if(dna?.species?.has_field_of_vision && CONFIG_GET(flag/use_field_of_vision))
 		LoadComponent(/datum/component/field_of_vision, field_of_vision_type)
 

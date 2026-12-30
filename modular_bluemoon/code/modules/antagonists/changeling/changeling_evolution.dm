@@ -6,6 +6,8 @@
 	COOLDOWN_DECLARE(evolution_absorb_cd)
 	COOLDOWN_DECLARE(evolution_extract_cd)
 	var/static/evolution_harvest_limit = 10
+	// Процент от всех ударов по стадиям с ответным отрывом, входит в общий шанс отрыва.
+	var/static/evolution_head_rip_chance = 1
 	// При поглощении только новой ДНК стадии открываются на 2-й, 4-й и 7-й жертве.
 	var/static/list/changeling_evolution_stages = list(
 		list(
@@ -28,7 +30,7 @@
 			"name" = "Охотник",
 			"biomass" = 40,
 			"chem_storage" = 75,
-			"resistance" = 25,
+			"resistance" = 15,
 			"rip_chance" = 0,
 			"regen" = 0,
 			"acid_blood" = FALSE,
@@ -48,8 +50,8 @@
 			"name" = "Хищник",
 			"biomass" = 80,
 			"chem_storage" = 100,
-			"resistance" = 50,
-			"rip_chance" = 45,
+			"resistance" = 30,
+			"rip_chance" = 10,
 			"regen" = 3,
 			"acid_blood" = TRUE,
 			"apex" = FALSE,
@@ -67,8 +69,8 @@
 			"name" = "Апекс",
 			"biomass" = 140,
 			"chem_storage" = 125,
-			"resistance" = 85,
-			"rip_chance" = 100,
+			"resistance" = 45,
+			"rip_chance" = 20,
 			"regen" = 3,
 			"acid_blood" = TRUE,
 			"apex" = TRUE,

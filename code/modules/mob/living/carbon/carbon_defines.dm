@@ -100,3 +100,6 @@
 
 	///Sound loop for breathing when using internals
 	var/datum/looping_sound/breathing/breathing_loop
+
+	// Игрок управлял этим телом в человеческом облике. Сохраняется после смерти и ухода в призраки.
+	var/was_player_body = FALSE

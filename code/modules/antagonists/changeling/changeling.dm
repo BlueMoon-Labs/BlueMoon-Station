@@ -288,37 +288,36 @@
 			return TRUE
 	return FALSE
 
-/datum/antagonist/changeling/proc/can_absorb_dna(mob/living/carbon/human/target, var/verbose=1)
-	var/mob/living/carbon/user = owner.current
-	if(!istype(user))
-		return
-	if(!target)
-		return
-	if(NO_DNA_COPY in target.dna.species.species_traits)
+// Общая проверка для сбора ДНК и выбора цели кражи личности. Сам по себе mind бывает и у НПС.
+/mob/living/carbon/human/proc/changeling_dna_refusal(datum/antagonist/changeling/ling)
+	if(!was_player_body)
+		var/datum/antagonist/changeling/training/trainee = ling
+		if(!istype(trainee) || !(src in trainee.training?.arena?.targets))
+			return "Мы можем получить ДНК только из тела игрока."
+	if(!dna?.species || isrobotic(src) || HAS_TRAIT(src, TRAIT_NO_DNA_COPY) || (NO_DNA_COPY in dna.species.species_traits))
+		return "Это тело несовместимо с нашей биологией."
+	if(HAS_TRAIT(src, TRAIT_NOCLONE))
+		return "ДНК этого тела безвозвратно повреждена."
+	return null
+
+/datum/antagonist/changeling/proc/can_absorb_dna(mob/living/carbon/human/target, verbose = TRUE)
+	var/mob/living/carbon/user = owner?.current
+	if(!istype(user) || QDELETED(target))
+		return FALSE
+	var/refusal = ishuman(target) ? target.changeling_dna_refusal(src) : "Мы можем получить ДНК только из тела гуманоида."
+	if(refusal)
 		if(verbose)
-			to_chat(user, "<span class='warning'>[target] is not compatible with our biology.</span>")
-		return
-	if((HAS_TRAIT(target, TRAIT_NOCLONE)) || (HAS_TRAIT(target, TRAIT_NOCLONE)))
-		if(verbose)
-			to_chat(user, "<span class='warning'>DNA of [target] is ruined beyond usability!</span>")
-		return
-	if(!ishuman(target))//Absorbing monkeys is entirely possible, but it can cause issues with transforming. That's what lesser form is for anyway!
-		if(verbose)
-			to_chat(user, "<span class='warning'>We could gain no benefit from absorbing a lesser creature.</span>")
-		return
+			to_chat(user, span_warning(refusal))
+		return FALSE
 	if(has_dna(target.dna))
 		if(verbose)
-			to_chat(user, "<span class='warning'>We already have this DNA in storage!</span>")
-		return
-	if(!target.has_dna() || HAS_TRAIT(target, TRAIT_ROBOTIC_ORGANISM)) // BLUEMOON ADD - генокрад не может поглощать ДНКа синтетиков
-		if(verbose)
-			to_chat(user, "<span class='warning'>[target] is not compatible with our biology.</span>")
-		return
+			to_chat(user, span_warning("У нас уже есть эта ДНК."))
+		return FALSE
 	// BLUEMOON ADD START || ЕРП генки не могут копировать внешность без nonconpref
-	if(src.type == /datum/antagonist/changeling/xenobio && GLOB.master_mode == ROUNDTYPE_EXTENDED && target?.client?.prefs.nonconpref == "No")
+	if(src.type == /datum/antagonist/changeling/xenobio && GLOB.master_mode == ROUNDTYPE_EXTENDED && target.client?.prefs?.nonconpref == "No")
 		if(verbose)
-			to_chat(user, "<span class='warning'>DNA of [target] resists absorption.</span>")
-		return
+			to_chat(user, span_warning("ДНК этого тела сопротивляется поглощению."))
+		return FALSE
 	// BLUEMOON ADD END
 	return TRUE
 
