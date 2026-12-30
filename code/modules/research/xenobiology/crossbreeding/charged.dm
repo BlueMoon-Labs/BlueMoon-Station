@@ -304,7 +304,7 @@ Charged extracts:
 
 /obj/item/slimepotion/spaceproof
 	name = "slime pressurization potion"
-	desc = "A potent chemical sealant that will render any article of clothing airtight. Has two uses."
+	desc = "Герметизирует одежду. Хватает на два применения."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potblue"
 	var/uses = 2
