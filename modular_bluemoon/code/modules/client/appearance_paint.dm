@@ -235,7 +235,7 @@
 
 /proc/appearance_paint_accessory_parts()
 	var/static/list/parts = list(
-		"horns", "ears", "mam_ears", "xenohead",
+		"horns", "ears", "mam_ears", "snout", "mam_snouts", "xenohead",
 		"tail_human", "tail_lizard", "mam_tail", "xenotail", "taur",
 		"deco_wings", "wings", "insect_wings", "insect_markings",
 	)
