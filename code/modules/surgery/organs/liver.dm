@@ -83,6 +83,11 @@
 	C.action_cooldown_mod *= value
 	cachedmoveCalc = value
 
+/obj/item/organ/liver/slime_hybrid
+	name = "viscoplasm"
+	desc = "Органоид, выполняющий функции печени у гибрида слайма."
+	icon_state = "liver-s"
+
 /obj/item/organ/liver/slime
 	name = "endoplasmic reticulum"
 	ru_name = "эндоплазматический ретикулум"

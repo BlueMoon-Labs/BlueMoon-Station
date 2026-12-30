@@ -21,6 +21,7 @@
 #define SPECIES_IPC					"ipc"
 #define SPECIES_JELLY				"jelly"
 	#define SPECIES_SLIME			"slime"
+	#define SPECIES_SLIMEPEOPLE		"slimepeople"
 	#define SPECIES_SLIME_HYBRID	"slimeperson"
 	#define SPECIES_SLIME_LUMI		"slimelumi"
 	#define SPECIES_STARGAZER		"stargazer"

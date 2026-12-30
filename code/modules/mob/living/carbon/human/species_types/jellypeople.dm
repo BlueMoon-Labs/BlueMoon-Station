@@ -1,3 +1,6 @@
+// Стартовый гибрид не должен менять состав и вероятности ксенобиологических превращений.
+GLOBAL_LIST_INIT(slime_transformation_species, subtypesof(/datum/species/jelly) - /datum/species/jelly/roundstartslime/hybrid)
+
 /datum/species/jelly
 	// Entirely alien beings that seem to be made entirely out of gel. They have three eyes and a skeleton visible within them.
 	name = "Xenobiological Jelly Entity"
@@ -85,12 +88,13 @@
 		H.set_ability_property(INNATE_ABILITY_LIMB_REGROWTH, PROPERTY_LIMB_REGROWTH_USAGE_TYPE, REGROWTH_USES_BLOOD)
 		alter_form = new
 		alter_form.Grant(H)
-		slime_washing = new
-		slime_washing.Grant(H)
-		slime_hydrophobia = new
-		slime_hydrophobia.Grant(H)
-		core_signal = new
-		core_signal.Grant(H)
+		if(ispath(mutant_brain, /obj/item/organ/brain/slime))
+			slime_washing = new
+			slime_washing.Grant(H)
+			slime_hydrophobia = new
+			slime_hydrophobia.Grant(H)
+			core_signal = new
+			core_signal.Grant(H)
 		var/independent_hair = C.dna?.features["slime_independent_hair"]
 		hair_color = isnull(independent_hair) || independent_hair ? null : "mutcolor"
 	C.faction |= "slime"
@@ -150,6 +154,8 @@
 
 /datum/species/jelly/spec_life(mob/living/carbon/human/H)
 	. = ..()
+	if(!(TRAIT_HYDROPHILIC in inherent_traits))
+		return
 	var/wetness = H.wet_stacks
 	if(H.has_status_effect(/datum/status_effect/shower_wet))
 		wetness = max(wetness, 6)
@@ -519,7 +525,7 @@
 
 /datum/species/jelly/roundstartslime
 	name = "Slimepeople"
-	id = SPECIES_SLIME_HYBRID
+	id = SPECIES_SLIMEPEOPLE
 	limbs_id = SPECIES_SLIME
 	default_color = "00FFFF"
 	species_traits = list(MUTCOLORS,EYECOLOR,HAIR,FACEHAIR,HORNCOLOR,WINGCOLOR,HAS_FLESH)
@@ -536,6 +542,21 @@
 	burnmod = 0.8
 	balance_point_values = TRUE
 	allowed_limb_ids = list(SPECIES_SLIME,SPECIES_STARGAZER,SPECIES_SLIME_LUMI)
+
+// Сохраняем прежний идентификатор гибрида для существующих слотов персонажей.
+/datum/species/jelly/roundstartslime/hybrid
+	name = "Xenobiological Slime Hybrid"
+	id = SPECIES_SLIME_HYBRID
+	inherent_traits = list(TRAIT_TOXINLOVER)
+	mutant_brain = /obj/item/organ/brain/slime_hybrid
+	mutanteyes = /obj/item/organ/eyes
+	mutantears = /obj/item/organ/ears
+	mutanttongue = /obj/item/organ/tongue/jelly/hybrid
+	mutantlungs = /obj/item/organ/lungs/slime/hybrid
+	mutantliver = /obj/item/organ/liver/slime_hybrid
+	mutantstomach = /obj/item/organ/stomach/slime/hybrid
+	hair_alpha = 255
+	burnmod = 1
 
 ///////////////////////////////////LUMINESCENTS//////////////////////////////////////////
 

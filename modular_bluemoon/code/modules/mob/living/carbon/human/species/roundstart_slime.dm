@@ -1,8 +1,32 @@
-// Раса слаймов, перенесённая из WhiteMoon-Station.
+// Стартовые слаймы WhiteMoon и гибриды BlueMoon.
+
+/datum/species/jelly/roundstartslime/hybrid/New()
+	..()
+	// У исходных спрайтов полупрозрачны сами пиксели. Общий атлас оставляем без изменений.
+	var/static/icon/opaque_limbs
+	if(!opaque_limbs)
+		opaque_limbs = icon(DEFAULT_BODYPART_ICON_ORGANIC)
+		opaque_limbs.ChangeOpacity(255)
+	override_bp_icon = opaque_limbs
+
+/datum/species/jelly/roundstartslime/hybrid/Cannibalize_Body(mob/living/carbon/human/H)
+	// Гипоксия не должна мешать гибриду восполнять желе при вдохе плазмы.
+	if(HAS_TRAIT(H, TRAIT_NOBREATH))
+		return
+	if(H.health >= H.crit_threshold)
+		H.adjustOxyLoss(HUMAN_MAX_OXYLOSS)
+	else if(!HAS_TRAIT(H, TRAIT_NOCRITDAMAGE))
+		H.adjustOxyLoss(HUMAN_CRIT_MAX_OXYLOSS)
+
+/datum/species/jelly/roundstartslime/hybrid/get_species_description()
+	return list(
+		"У гибридов слайма непрозрачное тело, обычный мозг, глаза и уши. Глаза и уши можно модифицировать. После смерти тело сохраняется. Вода для гибридов безопасна.",
+		"Гибриды могут менять облик и отращивать конечности за счёт желе. При нехватке желе они задыхаются. Вдыхание плазмы восполняет запас желе, но для дыхания всё равно нужен кислород.",
+	)
 
 /datum/species/jelly/roundstartslime/get_species_description()
 	return list(
-		"Слаймы появились в результате многолетних ксенобиологических экспериментов Нанотрейзен. Их текучее тело по строению напоминает одну большую клетку. Слаймы чувствительны к холоду, а токсины помогают им восстановиться.",
+		"Полупрозрачное тело слайма чувствительно к холоду и воде. Слайм может менять облик, очищать себя и снаряжение, временно защищаться от воды и включать GPS-сигнал ядра. После смерти тело растекается. Из уцелевшего ядра можно вырастить новое тело с помощью плазмы.",
 		"Вместо крови у слаймов циркулирует желе. Оно позволяет отращивать утраченные конечности. При нехватке желе слайм начинает расходовать собственные конечности, пока не останется лишь ядро. Вдыхая плазму, слайм восполняет запасы желе.",
 	)
 

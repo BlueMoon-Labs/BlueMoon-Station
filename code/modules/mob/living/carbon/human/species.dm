@@ -480,16 +480,17 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			tongue.Remove(TRUE)
 			QDEL_NULL(tongue)
 
+	// Без головы у слаймов восстанавливаются только органы, расположенные в груди.
 	if(!is_dullahan && (has_head || is_jelly))
-		if(!eyes)
+		if(!eyes && (has_head || initial(mutanteyes.zone) == BODY_ZONE_CHEST))
 			eyes = new mutanteyes
 			eyes.Insert(C, TRUE)
 
-		if(!ears)
+		if(!ears && (has_head || initial(mutantears.zone) == BODY_ZONE_CHEST))
 			ears = new mutantears
 			ears.Insert(C)
 
-		if(!tongue)
+		if(!tongue && (has_head || initial(mutanttongue.zone) == BODY_ZONE_CHEST))
 			tongue = new mutanttongue
 			tongue.Insert(C)
 

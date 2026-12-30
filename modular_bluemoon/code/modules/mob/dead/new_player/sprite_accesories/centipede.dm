@@ -1,6 +1,6 @@
 /datum/sprite_accessory/mam_body_markings/centipede
 	icon = 'modular_bluemoon/icons/mob/body_markings/centipede_markings.dmi'
-	recommended_species = list(SPECIES_MAMMAL, SPECIES_XENOHYBRID, SPECIES_SLIME_HYBRID, SPECIES_POD_WEAK, SPECIES_UMAMMAL, SPECIES_INSECT)
+	recommended_species = list(SPECIES_MAMMAL, SPECIES_XENOHYBRID, SPECIES_SLIME_HYBRID, SPECIES_SLIMEPEOPLE, SPECIES_POD_WEAK, SPECIES_UMAMMAL, SPECIES_INSECT)
 
 /datum/sprite_accessory/mam_body_markings/centipede/partial
 	icon = 'modular_bluemoon/icons/mob/body_markings/centipede_markings_partial.dmi'

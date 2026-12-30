@@ -119,7 +119,7 @@
 	icon_state = "xeno"
 	color_src = MUTCOLORS
 	matrixed_sections = MATRIX_NONE
-	recommended_species = list(SPECIES_MAMMAL, SPECIES_MAMMAL_SYNTHETIC, SPECIES_XENOHYBRID, SPECIES_SLIME_HYBRID, SPECIES_POD_WEAK, SPECIES_UMAMMAL)
+	recommended_species = list(SPECIES_MAMMAL, SPECIES_MAMMAL_SYNTHETIC, SPECIES_XENOHYBRID, SPECIES_SLIME_HYBRID, SPECIES_SLIMEPEOPLE, SPECIES_POD_WEAK, SPECIES_UMAMMAL)
 
 /datum/sprite_accessory/tails_animated/mam_tails_animated/xeno
 	name = "Xenomorph Tail"
@@ -128,7 +128,7 @@
 	mutant_part_string = "tail"
 	color_src = MUTCOLORS
 	matrixed_sections = MATRIX_NONE
-	recommended_species = list(SPECIES_MAMMAL, SPECIES_MAMMAL_SYNTHETIC, SPECIES_XENOHYBRID, SPECIES_SLIME_HYBRID, SPECIES_POD_WEAK, SPECIES_UMAMMAL)
+	recommended_species = list(SPECIES_MAMMAL, SPECIES_MAMMAL_SYNTHETIC, SPECIES_XENOHYBRID, SPECIES_SLIME_HYBRID, SPECIES_SLIMEPEOPLE, SPECIES_POD_WEAK, SPECIES_UMAMMAL)
 
 /******************************************
 ************* Xeno Heads ******************

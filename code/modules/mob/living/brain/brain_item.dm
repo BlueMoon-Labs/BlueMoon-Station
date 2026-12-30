@@ -352,9 +352,9 @@
 	icon_state = "posibrain-ipc"
 	organ_flags = ORGAN_NO_SPOIL // BLUEMOON ADD - мозг синтетиков не должен гнить, но если сделать его синтетическим, то он может полностью сломаться от ЭМИ (а там только замена). Так что такой флаг
 
-/obj/item/organ/brain/slime
+/obj/item/organ/brain/slime_hybrid
 	name = "slime nucleus"
-	desc = "A slimey membranous mass from a slimeperson."
+	desc = "Студенистый мозг гибрида слайма, покрытый тонкой мембраной."
 	icon_state = "brain-s"
 
 /obj/item/organ/brain/proc/check_for_repair(obj/item/item, mob/user)
