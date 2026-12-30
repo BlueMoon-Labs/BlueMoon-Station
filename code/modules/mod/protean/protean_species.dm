@@ -10,22 +10,30 @@
 	exotic_blood = /datum/reagent/iron
 	exotic_blood_color = BLOOD_COLOR_IRON
 	meat = /obj/item/stack/sheet/metal
-	mutant_brain = /obj/item/organ/brain/protean
-	mutant_heart = /obj/item/organ/heart/protean
-	mutantstomach = /obj/item/organ/stomach/protean
-	mutantlungs = null
-	mutantappendix = null
-	mutantliver = /obj/item/organ/liver/protean
-	mutanteyes = /obj/item/organ/eyes/protean
-	mutantears = /obj/item/organ/ears/protean
-	mutanttongue = /obj/item/organ/tongue/cybernetic/protean
 	blacklisted_quirks = list(/datum/quirk/biogenerator)
 	inherent_biotypes = MOB_ROBOTIC | MOB_HUMANOID
 	inherent_traits = list(TRAIT_NOBREATH, TRAIT_NOHUNGER, TRAIT_NOTHIRST, TRAIT_STABLEHEART, TRAIT_LIMBATTACHMENT,
 		TRAIT_GENELESS, TRAIT_TOXIMMUNE, TRAIT_NEVER_WOUNDED, TRAIT_VIRUSIMMUNE, TRAIT_RADIMMUNE,
 		TRAIT_EASYDISMEMBER, TRAIT_NODEATH, TRAIT_NO_PROCESS_FOOD, TRAIT_SUPERMATTER_MADNESS_IMMUNE, TRAIT_RDS_SUPPRESSED,
 		CAN_BE_OPERATED_WITHOUT_PAIN)
-	organ_additions = list(ORGAN_SLOT_SYNTH_RADIO = /obj/item/organ/synthetic_radio)
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/protean),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/protean),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/cybernetic/protean),
+			),
+			ORGAN_SLOT_SYNTH_RADIO = new /datum/organ_socket/organ(/obj/item/organ/synthetic_radio, regenerates = FALSE),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain/protean),
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart/protean),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/protean),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/protean),
+		),
+	)
 	var/list/abilities = list()
 	var/list/form_abilities = list()
 	// Косметика: скин встроенного МОДа под профессию (темы suit storage юнитов), без изменения темы и характеристик.

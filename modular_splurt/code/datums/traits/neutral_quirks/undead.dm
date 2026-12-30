@@ -3,7 +3,7 @@
 	desc = "Ваше тело, будь то аномальное или просто отказывающееся умирать, действительно стало нежитью. Из-за этого вы испытываете сильный голод."
 	value = 2
 	mob_trait = TRAIT_UNDEAD
-	organ_layout = list(ORGAN_SLOT_UNDEAD_GLAND = /obj/item/organ/accessory/periodic/undead)
+	organ_grants = list(ORGAN_SLOT_UNDEAD_GLAND = /obj/item/organ/accessory/periodic/undead)
 
 /datum/quirk/undead/can_grant_organs(mob/living/carbon/body)
 	// Смешанные биотипы и раньше могли получить этот квирк.

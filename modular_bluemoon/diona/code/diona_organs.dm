@@ -5,6 +5,13 @@
 	icon = 'modular_bluemoon/diona/icons/mob/nymph.dmi'
 	icon_state = "nymph"
 
+/datum/body_modification/organ_heart_diona
+	item_type = /obj/item/organ/heart/diona
+	organ_policy = list(
+		"base" = /obj/item/organ/heart/diona,
+		"modifications" = list(/datum/organ_modification/reinforced, /datum/organ_modification/regenerative),
+	)
+
 /obj/item/organ/lungs/diona
 	name = "respiratory nodules"
 	ru_name = "дыхательные клубеньки"
@@ -19,6 +26,13 @@
 	icon = 'modular_bluemoon/diona/icons/mob/nymph.dmi'
 	icon_state = "nymph"
 
+/datum/body_modification/organ_liver_diona
+	item_type = /obj/item/organ/liver/diona
+	organ_policy = list(
+		"base" = /obj/item/organ/liver/diona,
+		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/regenerative),
+	)
+
 /obj/item/organ/brain/diona
 	name = "neural strata"
 	ru_name = "нервные тяжи"
@@ -32,6 +46,13 @@
 	desc = "Луковичный рецептор, выращенный гештальтом дионы для восприятия света."
 	icon = 'modular_bluemoon/diona/icons/mob/nymph.dmi'
 	icon_state = "nymph"
+
+/datum/body_modification/organ_eyes_diona
+	item_type = /obj/item/organ/eyes/diona
+	organ_policy = list(
+		"base" = /obj/item/organ/eyes/diona,
+		"modifications" = list(/datum/organ_modification/light_filter, /datum/organ_modification/regenerative),
+	)
 
 /obj/item/organ/appendix/diona
 	name = "auxiliary bud"

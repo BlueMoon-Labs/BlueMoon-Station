@@ -92,7 +92,7 @@
 	TEST_ASSERT(slime.regenerate_limb(BODY_ZONE_HEAD), "Голова слайма должна отрасти.")
 	TEST_ASSERT_EQUAL(slime.getorganslot(ORGAN_SLOT_TONGUE), original_tongue, "Регенерация не должна заменять сохранившийся желейный язык.")
 
-	slime.dna.species.organ_layout[ORGAN_SLOT_TONGUE] = /obj/item/organ/tongue/lizard
+	slime.dna.species.set_organ_socket(ORGAN_SLOT_TONGUE, new /datum/organ_socket/organ(/obj/item/organ/tongue/lizard), BODY_ZONE_HEAD, BODY_ZONE_PRECISE_MOUTH)
 	var/obj/item/organ/tongue/lizard/custom_tongue = new
 	custom_tongue.Insert(slime, drop_if_replaced = FALSE)
 	head = slime.get_bodypart(BODY_ZONE_HEAD)
@@ -174,7 +174,7 @@
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
 	var/datum/species/jelly/form = new
 	form.limb_additions = list("upper_left" = new /datum/limb_slot(/obj/item/bodypart/l_arm, 3))
-	form.organ_limb_slots = list(ORGAN_SLOT_BRAIN = "upper_left")
+	form.set_organ_socket(ORGAN_SLOT_BRAIN, form.resolve_organ_socket(ORGAN_SLOT_BRAIN).socket, "upper_left")
 	TEST_ASSERT(body.set_species(form), "Не удалось собрать слайма с ядром в третьей руке.")
 	var/obj/item/bodypart/protected = body.get_bodypart("upper_left")
 	var/obj/item/organ/brain/core = body.getorganslot(ORGAN_SLOT_BRAIN)

@@ -2,7 +2,7 @@
 	name = "Рад Фьенд"
 	desc = "Вас благословил согревающий свет Атома, заставляющий вас постоянно излучать едва заметное свечение. Только особо интенсивное излучение способно проникнуть через ваш защитный барьер."
 	value = 2
-	organ_layout = list(ORGAN_SLOT_RADIOPROTECTIVE_GLAND = /obj/item/organ/accessory/radioprotective)
+	organ_grants = list(ORGAN_SLOT_RADIOPROTECTIVE_GLAND = /obj/item/organ/accessory/radioprotective)
 	gain_text = span_notice("Вы чувствуете в себе силы благодаря свечению Атома.")
 	lose_text = span_notice("Вы понимаете, что радиация не такая уж безопасная.")
 

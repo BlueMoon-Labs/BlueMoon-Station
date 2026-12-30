@@ -24,6 +24,27 @@
 	species_signals = list(COMSIG_CARBON_POST_BIOLOGY = PROC_REF(on_plant_life))
 	reagent_reactions = list(/datum/reagent/toxin/plantbgone = PROC_REF(metabolize_pesticide))
 
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue),
+			),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart/pod),
+			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs/pod),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/pod),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/pod),
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
+			),
+		),
+	)
 // Увядание заменяет обычный тик вида. Свет обрабатывается независимо от него.
 /datum/species/proc/on_plant_life(mob/living/carbon/human/body, delta_time, times_fired)
 	SIGNAL_HANDLER

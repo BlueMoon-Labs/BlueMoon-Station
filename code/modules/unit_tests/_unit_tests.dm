@@ -697,6 +697,7 @@
 #include "species_anatomy.dm"
 #include "species_effects_lifecycle.dm"
 #include "species_organ_limbs.dm"
+#include "species_organ_modifications.dm"
 #include "species_physiology.dm"
 #include "species_registry.dm"
 #include "species_synthetic.dm"

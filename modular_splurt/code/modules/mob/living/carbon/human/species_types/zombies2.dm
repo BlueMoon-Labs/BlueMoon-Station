@@ -14,6 +14,27 @@
 		body.adjustStaminaLoss(-5)
 
 /datum/species/mammal/undead
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/zombie),
+			),
+			ORGAN_SLOT_ZOMBIE = new /datum/organ_socket/organ(/obj/item/organ/infection/undead/mammal, regenerates = FALSE),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart/decayed_heart),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach),
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
+			),
+		),
+	)
 // takes 30% more damage but doesn't crit
 	id = SPECIES_UMAMMAL
 	name = "Undead Anthropomorph"
@@ -32,18 +53,36 @@
 	inherent_traits = list(TRAIT_NOPULSE,TRAIT_STABLEHEART,TRAIT_NOBREATH,TRAIT_RESISTLOWPRESSURE,TRAIT_RADIMMUNE,TRAIT_EASYDISMEMBER,TRAIT_LIMBATTACHMENT,TRAIT_NOSOFTCRIT,TRAIT_FAKEDEATH)
 	inherent_biotypes = MOB_UNDEAD|MOB_HUMANOID|MOB_BEAST
 
-	mutanttongue = /obj/item/organ/tongue/zombie
 
 	species_category = SPECIES_CATEGORY_UNDEAD
 
-	mutant_heart = /obj/item/organ/heart/decayed_heart
-	organ_additions = list(ORGAN_SLOT_ZOMBIE = /obj/item/organ/infection/undead/mammal)
 	species_signals = list(
 		COMSIG_SPECIES_GAIN = PROC_REF(on_undead_gain),
 		COMSIG_CARBON_POST_BIOLOGY = PROC_REF(on_undead_life),
 	)
 
 /datum/species/insect/undead
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/decayed),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/zombie),
+			),
+			ORGAN_SLOT_ZOMBIE = new /datum/organ_socket/organ(/obj/item/organ/infection/undead/insect, regenerates = FALSE),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart/decayed_heart),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/insect),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/insect),
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
+			),
+		),
+	)
 // Lighter than other zombies. Spaceproofed
 	id = SPECIES_UINSECT
 	name = "Undead Insect"
@@ -61,19 +100,37 @@
 	inherent_traits = list(TRAIT_NOPULSE,TRAIT_STABLEHEART,TRAIT_NOBREATH,TRAIT_RESISTLOWPRESSURE,TRAIT_RADIMMUNE,TRAIT_EASYDISMEMBER,TRAIT_LIMBATTACHMENT,TRAIT_FAKEDEATH)
 	inherent_biotypes = MOB_UNDEAD|MOB_HUMANOID|MOB_BUG
 
-	mutanteyes = /obj/item/organ/eyes/decayed 	//The lamp has abandoned you, monster
-	mutanttongue = /obj/item/organ/tongue/zombie
 
 	species_category = SPECIES_CATEGORY_UNDEAD
 
-	mutant_heart = /obj/item/organ/heart/decayed_heart
-	organ_additions = list(ORGAN_SLOT_ZOMBIE = /obj/item/organ/infection/undead/insect)
 	species_signals = list(
 		COMSIG_SPECIES_GAIN = PROC_REF(on_undead_gain),
 		COMSIG_CARBON_POST_BIOLOGY = PROC_REF(on_undead_life),
 	)
 
 /datum/species/lizard/undead
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/zombie),
+			),
+			ORGAN_SLOT_ZOMBIE = new /datum/organ_socket/organ(/obj/item/organ/infection/undead/lizard, regenerates = FALSE),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart/decayed_heart),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/lizard),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/lizard),
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
+				ORGAN_SLOT_TAIL = new /datum/organ_socket/organ(/obj/item/organ/tail/lizard),
+			),
+		),
+	)
 // heavy and lumbering. 20%less brute/33%less burn. Slow and weak to the cold
 	id = SPECIES_GLIZZY
 	name = "Undead Lizard"
@@ -90,12 +147,9 @@
 	inherent_traits = list(TRAIT_NOPULSE,TRAIT_STABLEHEART,TRAIT_NOBREATH,TRAIT_RESISTHEAT,TRAIT_RESISTHIGHPRESSURE,TRAIT_RADIMMUNE,TRAIT_EASYDISMEMBER,TRAIT_LIMBATTACHMENT,TRAIT_NOHARDCRIT,TRAIT_FAKEDEATH)
 	inherent_biotypes = MOB_UNDEAD|MOB_HUMANOID|MOB_REPTILE
 
-	mutanttongue = /obj/item/organ/tongue/zombie
 
 	species_category = SPECIES_CATEGORY_UNDEAD
 
-	mutant_heart = /obj/item/organ/heart/decayed_heart
-	organ_additions = list(ORGAN_SLOT_ZOMBIE = /obj/item/organ/infection/undead/lizard)
 	species_signals = list(
 		COMSIG_SPECIES_GAIN = PROC_REF(on_undead_gain),
 		COMSIG_CARBON_POST_BIOLOGY = PROC_REF(on_undead_life),
@@ -125,6 +179,13 @@
 	high_threshold_cleared = span_info("Могильный холод отступает.")
 	beating = FALSE
 	var/reviving = FALSE
+
+/datum/body_modification/organ_heart_decayed_heart
+	item_type = /obj/item/organ/heart/decayed_heart
+	organ_policy = list(
+		"base" = /obj/item/organ/heart/decayed_heart,
+		"modifications" = list(/datum/organ_modification/reinforced),
+	)
 
 /obj/item/organ/heart/decayed_heart/on_find(mob/living/finder)
 	to_chat(finder, span_warning("В груди сплетение сосудов и тканей, отдалённо напоминающее сердце."))

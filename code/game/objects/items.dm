@@ -1691,3 +1691,9 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/item/radio/intercom/command, 27)
 	new /obj/item/clothing/glasses/sunglasses/reagent(src)
 	new /obj/item/clothing/suit/toggle/jacket/hawaiian(src)
 	new /obj/item/clothing/shoes/sandal(src)
+
+// Обработчик смены гнезда мог забрать предмет в другой разъём или экипировать его в том же теле.
+/obj/item/proc/is_unclaimed_in(mob/living/carbon/body)
+	if(QDELETED(src) || !body || loc != body || (item_flags & IN_INVENTORY) || body.is_holding(src) || body.consciousness_carrier == src)
+		return FALSE
+	return !(SEND_SIGNAL(src, COMSIG_ITEM_CHECK_SOCKET) & COMPONENT_ITEM_INSTALLED)

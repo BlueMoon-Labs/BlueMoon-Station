@@ -2,7 +2,7 @@
 /datum/unit_test/species_organ_head_transplant/Run()
 	var/mob/living/carbon/human/recipient = allocate(/mob/living/carbon/human)
 	var/datum/species/human/variant = new
-	variant.organ_zones = list(ORGAN_SLOT_BRAIN = BODY_ZONE_CHEST)
+	variant.set_organ_socket(ORGAN_SLOT_BRAIN, variant.resolve_organ_socket(ORGAN_SLOT_BRAIN).socket, BODY_ZONE_CHEST)
 	recipient.set_species(variant)
 	recipient.real_name = "Реципиент"
 	recipient.mind_initialize()
@@ -46,7 +46,8 @@
 /datum/unit_test/species_organ_arm_reattachment/Run()
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
 	var/datum/species/human/variant = new
-	variant.organ_zones = list(ORGAN_SLOT_BRAIN = BODY_ZONE_L_ARM, ORGAN_SLOT_EYES = BODY_ZONE_L_ARM)
+	variant.set_organ_socket(ORGAN_SLOT_BRAIN, variant.resolve_organ_socket(ORGAN_SLOT_BRAIN).socket, BODY_ZONE_L_ARM)
+	variant.set_organ_socket(ORGAN_SLOT_EYES, variant.resolve_organ_socket(ORGAN_SLOT_EYES).socket, BODY_ZONE_L_ARM)
 	body.set_species(variant)
 	body.mind_initialize()
 	var/datum/mind/body_mind = body.mind
@@ -146,7 +147,7 @@
 		"upper_right" = new /datum/limb_slot(/obj/item/bodypart/r_arm, 4, "upper_left"),
 	)
 	if(with_memory)
-		variant.organ_limb_slots = list(ORGAN_SLOT_BRAIN = "upper_left")
+		variant.set_organ_socket(ORGAN_SLOT_BRAIN, variant.resolve_organ_socket(ORGAN_SLOT_BRAIN).socket, "upper_left")
 	body.set_species(variant)
 	return body
 

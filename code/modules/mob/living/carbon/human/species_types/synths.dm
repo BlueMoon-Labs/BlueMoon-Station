@@ -14,6 +14,23 @@
 	limbs_id = SPECIES_SYNTH
 	mutant_bodyparts = list("mcolor" = "FFFFFF","mcolor2" = "FFFFFF","mcolor3" = "FFFFFF", "mam_snouts" = "Husky", "mam_tail" = "Husky", "mam_ears" = "Husky", "deco_wings" = "None",
 						"mam_body_markings" = list(), "taur" = "None", "horns" = "None", "legs" = "Plantigrade", "meat_type" = "Mammalian")
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue),
+			),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach),
+		),
+	)
 	var/list/initial_species_traits = list(NOTRANSSTING) //for getting these values back for assume_disguise()
 	var/disguise_fail_health = 75 //When their health gets to this level their synthflesh partially falls off
 	var/datum/species/fake_species = null //a species to do most of our work for us, unless we're damaged

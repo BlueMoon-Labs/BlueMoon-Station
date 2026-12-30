@@ -16,6 +16,10 @@
 	var/poison_amount = 5
 	slot = ORGAN_SLOT_STOMACH_AID
 
+/datum/body_modification/organ_cyberimp_chest_nutriment
+	item_type = /obj/item/organ/cyberimp/chest/nutriment
+	implant = list("id" = "nutriment_pump", "label" = "Питательный насос", "desc" = "Синтезирует небольшую порцию питательных веществ в кровь при голоде.", "cost" = 1, "path" = /obj/item/organ/cyberimp/chest/nutriment)
+
 /obj/item/organ/cyberimp/chest/nutriment/on_life()
 	. = ..()
 	if(!. || synthesizing)
@@ -372,6 +376,10 @@
 	icon_state = "blood_pump_sec"
 	active_security_level = CHEM_SEQ_SEC_LEVEL
 
+/datum/body_modification/organ_cyberimp_chest_blood_pump_sec_level
+	item_type = /obj/item/organ/cyberimp/chest/blood_pump/sec_level
+	implant = list("id" = "corp_blood_pump", "label" = "Корпоративная кровяная помпа", "desc" = "Насос перекачивает кровь и ускоряет заживление, а при активации мгновенно восстанавливает синтетическую плоть.", "cost" = 4, "path" = /obj/item/organ/cyberimp/chest/blood_pump/sec_level)
+
 /obj/item/organ/cyberimp/chest/blood_pump/antag
 	name = "Millitech Blood pump implant"
 	desc = "An emergency blood pump that injects advanced regenerative compounds into the bloodstream when critically injured."
@@ -407,6 +415,10 @@
 	/// TRUE while the EMP vulnerability is applied instead.
 	var/emp_disabled = FALSE
 	var/emp_restore_timer
+
+/datum/body_modification/organ_cyberimp_chest_subdermal_armor
+	item_type = /obj/item/organ/cyberimp/chest/subdermal_armor
+	implant = list("id" = "subdermal_armor", "label" = "Подкожная броня", "desc" = "Композитные пластины под кожей: снижают урон от ближнего боя, пуль и лазеров.", "cost" = 6, "path" = /obj/item/organ/cyberimp/chest/subdermal_armor)
 
 /obj/item/organ/cyberimp/chest/subdermal_armor/Insert(mob/living/carbon/M, special = FALSE, drop_if_replaced = TRUE)
 	. = ..()
@@ -527,6 +539,10 @@
 	/// Actual penalty applied, so clamping to 1 HP can be reverted exactly.
 	var/emp_penalty_applied = 0
 	var/emp_restore_timer
+
+/datum/body_modification/organ_cyberimp_chest_reinforced_skeleton
+	item_type = /obj/item/organ/cyberimp/chest/reinforced_skeleton
+	implant = list("id" = "reinforced_skeleton", "label" = "Усиленный скелет", "desc" = "Углеродный эндоскелет: увеличивает запас здоровья.", "cost" = 6, "path" = /obj/item/organ/cyberimp/chest/reinforced_skeleton)
 
 /obj/item/organ/cyberimp/chest/reinforced_skeleton/Insert(mob/living/carbon/M, special = FALSE, drop_if_replaced = TRUE)
 	. = ..()

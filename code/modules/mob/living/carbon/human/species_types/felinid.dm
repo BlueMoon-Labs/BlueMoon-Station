@@ -6,9 +6,6 @@
 
 	mutant_bodyparts = list("mcolor" = "FFFFFF", "mcolor2" = "FFFFFF","mcolor3" = "FFFFFF","mam_tail" = "Cat", "mam_ears" = "Cat", "deco_wings" = "None", "mam_body_markings" = list())
 
-	mutanttongue = /obj/item/organ/tongue/feline
-	mutantears = /obj/item/organ/ears/cat
-	mutanttail = /obj/item/organ/tail/cat
 
 	liked_food = JUNKFOOD | MEAT | SEAFOOD
 	disliked_food = GROSS | RAW
@@ -20,6 +17,28 @@
 	family_heirlooms = list(/obj/item/toy/cattoy)
 	species_language_holder = /datum/language_holder/felinid
 
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/cat),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/feline),
+			),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart),
+			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach),
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
+				ORGAN_SLOT_TAIL = new /datum/organ_socket/organ(/obj/item/organ/tail/cat),
+			),
+		),
+	)
 /datum/species/human/felinid/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load)
 	if(ishuman(C))
 		if(!pref_load)
@@ -28,8 +47,11 @@
 			if(C.dna.features["mam_ears"] == "None")
 				C.dna.features["mam_ears"] = "Cat"
 		// Конкретный набор определяем до общей выдачи, включая повторное применение того же экземпляра.
-		mutantears = C.dna.features["mam_ears"] == "Cat" ? initial(mutantears) : /obj/item/organ/ears
-		mutanttail = C.dna.features["mam_tail"] == "Cat" ? initial(mutanttail) : null
+		set_organ_socket(ORGAN_SLOT_EARS, new /datum/organ_socket/organ(C.dna.features["mam_ears"] == "Cat" ? /obj/item/organ/ears/cat : /obj/item/organ/ears))
+		if(C.dna.features["mam_tail"] == "Cat")
+			set_organ_socket(ORGAN_SLOT_TAIL, new /datum/organ_socket/organ(/obj/item/organ/tail/cat))
+		else
+			set_organ_socket(ORGAN_SLOT_TAIL, null)
 	return ..()
 
 /proc/mass_purrbation()

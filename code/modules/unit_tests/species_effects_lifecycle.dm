@@ -53,27 +53,26 @@
 	var/datum/action/innate/spin_cocoon/other_cocoon = locate() in other.actions
 	TEST_ASSERT(other_web && other_cocoon, "Второе тело не получило расовые действия.")
 	body.set_species(/datum/species/arachnid)
-	var/datum/species/arachnid/first = body.dna.species
-	var/datum/action/innate/spin_web/web = locate() in first.weaving_actions
-	var/datum/action/innate/spin_cocoon/cocoon = locate() in first.weaving_actions
-	TEST_ASSERT((web in body.actions) && (cocoon in body.actions), "Вид не выдал собственные действия.")
+	var/obj/item/organ/spinneret/gland = body.getorganslot(ORGAN_SLOT_SPINNERET)
+	var/datum/action/innate/spin_web/web = locate() in gland.weaving_actions
+	var/datum/action/innate/spin_cocoon/cocoon = locate() in gland.weaving_actions
+	TEST_ASSERT((web in body.actions) && (cocoon in body.actions), "Железа не выдала собственные действия.")
 	body.set_nutrition(NUTRITION_LEVEL_FULL)
 	cocoon.Activate()
 	TEST_ASSERT(cocoon.signal_procs?[body]?[COMSIG_MOB_ALTCLICKON] && length(cocoon.active_timers), "Кокон не начал ждать выбора цели и восстановления паутины.")
 	body.set_species(/datum/species/arachnid)
-	TEST_ASSERT(QDELETED(web) && QDELETED(cocoon) && !length(first.weaving_actions), "Повторная смена вида оставила прежние действия.")
-	TEST_ASSERT(!length(cocoon.signal_procs) && !length(cocoon.active_timers), "Прежнее действие удерживает подписку или таймер.")
+	TEST_ASSERT_EQUAL(body.getorganslot(ORGAN_SLOT_SPINNERET), gland, "Совместимая форма заменила физическую железу.")
+	TEST_ASSERT(!cocoon.web_ready && cocoon.signal_procs?[body]?[COMSIG_MOB_ALTCLICKON], "Смена формы обошла восстановление паутины или сбросила выбор цели.")
 	body.set_species(/datum/species/human)
-	TEST_ASSERT((quirk_web in body.actions) && (quirk_cocoon in body.actions), "Человек потерял действия квирка при выходе из вида.")
+	TEST_ASSERT_EQUAL(body.getorganslot(ORGAN_SLOT_SPINNERET), gland, "Квирк не сохранил физическую железу при выходе из вида.")
+	TEST_ASSERT((web in body.actions) && (cocoon in body.actions), "Человек потерял действия существующей железы.")
 	body.set_species(/datum/species/arachnid)
 	body.remove_quirk(/datum/quirk/arachnid)
-	TEST_ASSERT(QDELETED(quirk) && QDELETED(quirk_web) && QDELETED(quirk_cocoon), "Снятый у арахнида квирк оставил свои действия.")
-	var/datum/species/arachnid/current = body.dna.species
-	web = locate() in current.weaving_actions
-	cocoon = locate() in current.weaving_actions
-	TEST_ASSERT((web in body.actions) && (cocoon in body.actions), "Удаление квирка забрало расовые действия.")
-	var/datum/species/arachnid/prototype = GLOB.species_datums[SPECIES_ARACHNID]
-	TEST_ASSERT(!length(prototype.weaving_actions), "Действия тела записаны в эталон вида.")
+	TEST_ASSERT(QDELETED(quirk), "Квирк не удалён.")
+	TEST_ASSERT((web in body.actions) && (cocoon in body.actions), "Удаление квирка забрало действия общей железы.")
+	gland.fully_heal_organ(TRUE)
+	gland.next_cocoon_use = 0
+	cocoon.web_ready = TRUE
 	cocoon.Activate()
 	TEST_ASSERT(length(cocoon.active_timers), "Перед удалением тела у кокона должен быть активный таймер.")
 	qdel(body)
@@ -94,7 +93,7 @@
 	quirk.transfer_mob(other)
 	TEST_ASSERT(wait_for_var(body, NAMEOF(body, do_afters), null), "Передача квирка не прервала плетение на старом теле.")
 	TEST_ASSERT_EQUAL(subject.loc, run_loc_floor_bottom_left, "После переноса квирка предмет попал в кокон.")
-	TEST_ASSERT(QDELETED(cocoon) && !length(cocoon.signal_procs) && !length(cocoon.active_timers), "Старое тело осталось в режиме выбора цели после переноса квирка.")
+	TEST_ASSERT(QDELETED(cocoon) && !length(cocoon.signal_procs) && !length(cocoon.active_timers), "Старое тело осталось в режиме выбора цели после переноса железы.")
 	TEST_ASSERT_NULL(locate(/datum/action/innate/spin_web) in body.actions, "На старом теле осталось плетение паутины.")
 	TEST_ASSERT(locate(/datum/action/innate/spin_web) in other.actions, "Новое тело не получило плетение паутины.")
 	TEST_ASSERT(locate(/datum/action/innate/spin_cocoon) in other.actions, "Новое тело не получило кокон.")
@@ -235,7 +234,7 @@
 	TEST_ASSERT(darkness in SSfastprocess.processing, "Не началось восстановление Великой тьмы.")
 	body.set_species(/datum/species/shadow/nightmare)
 	TEST_ASSERT(QDELETED(darkness) && !length(nightmare.species_actions) && !(darkness in SSfastprocess.processing), "Прежняя Великая тьма продолжает восстанавливаться после смены вида.")
-	TEST_ASSERT(QDELETED(walk) && !brain.shadowwalk && !(walk in body.mob_spell_list), "Прежний мозг оставил своё заклинание.")
+	TEST_ASSERT(body.getorganslot(ORGAN_SLOT_BRAIN) == brain && brain.shadowwalk == walk && !QDELETED(walk) && (walk in body.mob_spell_list), "Совместимая смена вида заменила физический мозг или его заклинание.")
 	TEST_ASSERT_EQUAL(length(body.mob_spell_list), previous_spells + 1, "Повторная выдача вида изменила число заклинаний.")
 	nightmare = body.dna.species
 	darkness = locate() in nightmare.species_actions
@@ -248,6 +247,11 @@
 	TEST_ASSERT(walk?.action?.owner == body, "Новый мозг не выдал заклинание.")
 	qdel(walk)
 	TEST_ASSERT(!brain.shadowwalk && !(walk in body.mob_spell_list), "При прямом удалении заклинания остались ссылки мозга или тела.")
+	TEST_ASSERT(brain.Remove(TRUE) && brain.Insert(body, special = TRUE, no_id_transfer = TRUE), "Повторная установка физического мозга не удалась.")
+	walk = brain.shadowwalk
+	TEST_ASSERT(walk && (walk in body.mob_spell_list), "Повторная установка не вернула заклинание мозга.")
+	TEST_ASSERT(brain.Remove(TRUE) && !brain.shadowwalk && QDELETED(walk) && !(walk in body.mob_spell_list), "Снятый мозг оставил своё заклинание в прежнем теле.")
+	allocated += brain
 	body.set_species(/datum/species/human)
 	TEST_ASSERT((external_darkness in body.actions) && external_darkness.owner == body, "Потеря вида сняла стороннюю Великую тьму.")
 	TEST_ASSERT((external_walk in body.mob_spell_list) && (external_walk.action in body.actions), "Потеря вида сняла стороннее хождение в тени.")
@@ -573,7 +577,7 @@
 	observed = body.getorganslot(ORGAN_SLOT_LIVER)
 	allocated += observed
 	RegisterSignal(body, COMSIG_MOB_ORGAN_REMOVE, PROC_REF(keep_removed))
-	body.set_species(/datum/species/human)
+	body.set_species(/datum/species/lizard)
 	UnregisterSignal(body, COMSIG_MOB_ORGAN_REMOVE)
 	TEST_ASSERT(!QDELETED(observed) && !observed.owner && observed.loc == get_turf(body), "Смена вида удалила забранный обработчиком предмет.")
 	TEST_ASSERT(body.getorganslot(ORGAN_SLOT_LIVER) && body.getorganslot(ORGAN_SLOT_LIVER) != observed, "Освободившийся слот остался пустым.")
@@ -988,7 +992,7 @@
 	pending = infection.reanimation
 	TEST_ASSERT(!QDELETED(pending), "Повторная установка не запустила новую задачу.")
 	var/datum/species/human/variant = new
-	variant.organ_zones = list(ORGAN_SLOT_BRAIN = BODY_ZONE_CHEST)
+	variant.set_organ_socket(ORGAN_SLOT_BRAIN, variant.resolve_organ_socket(ORGAN_SLOT_BRAIN).socket, BODY_ZONE_CHEST)
 	TEST_ASSERT(body.set_species(variant) && QDELETED(pending) && infection.zone == BODY_ZONE_CHEST, "Смена расположения мозга сохранила старый отсчёт или место заражения.")
 	infection.process(SSOBJ_DT)
 	pending = infection.reanimation
@@ -1139,7 +1143,7 @@
 	var/spooky = !!SSholidays.holidays?[HALLOWEEN]
 	TEST_ASSERT_EQUAL(body.dna.species.brutemod, spooky ? 0.25 : 1.25, "Потерян сезонный множитель механического урона.")
 	TEST_ASSERT_EQUAL(body.dna.species.burnmod, spooky ? 0.25 : 0.5, "Потерян сезонный множитель ожогов.")
-	TEST_ASSERT(istype(body.getorganslot(ORGAN_SLOT_TONGUE), /obj/item/organ/tongue/bone) && !HAS_TRAIT(body, TRAIT_CALCIUM_HEALER), "Обычный скелет унаследовал чужой эффект или не получил костяной язык.")
+	TEST_ASSERT(istype(body.getorganslot(ORGAN_SLOT_BRAIN), /obj/item/organ/brain/bone_marrow) && length(body.internal_organs) == 1 && !body.getorganslot(ORGAN_SLOT_TONGUE) && !HAS_TRAIT(body, TRAIT_CALCIUM_HEALER), "Обычный скелет потерял костный мозг, получил лишний орган или унаследовал чужой эффект.")
 	body.set_species(/datum/species/krokodil_addict)
 	TEST_ASSERT(istype(body.getorganslot(ORGAN_SLOT_TONGUE), /obj/item/organ/tongue/zombie) && !body.getorganslot(ORGAN_SLOT_ZOMBIE) && !HAS_TRAIT(body, TRAIT_FAKEDEATH), "Внешность зомби подменила физиологию или сохранила мнимую смерть.")
 

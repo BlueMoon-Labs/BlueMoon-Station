@@ -393,6 +393,10 @@
 	// Редактор персонажа ставит пару — /razor_claws и /razor_claws/left.
 	occupies_both_arms = FALSE
 
+/datum/body_modification/organ_cyberimp_arm_razor_claws
+	item_type = /obj/item/organ/cyberimp/arm/razor_claws
+	implant = list("id" = "razor_claws", "label" = "Выдвижные когти", "desc" = "Пара выдвижных когтей из лёгкого сплава: при выборе в редакторе имплант получают обе руки.", "cost" = 3, "path" = /obj/item/organ/cyberimp/arm/razor_claws, "additional_items" = list(/obj/item/organ/cyberimp/arm/razor_claws/left), "slots" = list(ORGAN_SLOT_LEFT_ARM_AUG = BODY_ZONE_L_ARM, ORGAN_SLOT_RIGHT_ARM_AUG = BODY_ZONE_R_ARM))
+
 /obj/item/organ/cyberimp/arm/razor_claws/ExtendPlaySound(obj/item/I)
 	. = ..()
 	if(obj_flags & EMAGGED)

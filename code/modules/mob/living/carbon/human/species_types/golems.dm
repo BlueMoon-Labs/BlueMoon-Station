@@ -11,7 +11,6 @@
 	species_traits = list(NOBLOOD,MUTCOLORS,NO_UNDERWEAR,NOGENITALS,NOAROUSAL)
 	inherent_traits = list(GOLEM_STANDARD_TRAITS)
 	inherent_biotypes = MOB_HUMANOID|MOB_MINERAL
-	organ_additions = list(ORGAN_SLOT_ADAMANTINE_RESONATOR = /obj/item/organ/adamantine_resonator)
 	speedmod = 2
 	armor = 55
 	siemens_coeff = 0
@@ -29,6 +28,26 @@
 	dangerous_existence = TRUE
 	limbs_id = "golem"
 	fixed_mut_color = "aaa"
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue),
+			),
+			ORGAN_SLOT_ADAMANTINE_RESONATOR = new /datum/organ_socket/organ(/obj/item/organ/adamantine_resonator, regenerates = FALSE),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/golem),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/golem),
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
+			),
+		),
+	)
 	var/info_text = "As an <span class='danger'>Iron Golem</span>, you don't have any special traits."
 	var/random_eligible = TRUE //If false, the golem subtype can't be made through golem mutation toxin
 
@@ -75,12 +94,32 @@
 	id = "adamantine golem"
 	inherent_traits = list(GOLEM_STANDARD_TRAITS, TRAIT_ANTIMAGIC)
 	meat = /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/golem/adamantine
-	organ_additions = list(ORGAN_SLOT_ADAMANTINE_RESONATOR = /obj/item/organ/adamantine_resonator, ORGAN_SLOT_VOICE = /obj/item/organ/vocal_cords/adamantine)
 	fixed_mut_color = "4ed"
 	info_text = "As an <span class='danger'>Adamantine Golem</span>, you possess special vocal cords allowing you to \"resonate\" messages to all golems. Your unique mineral makeup makes you immune to most types of magic."
 	prefix = "Adamantine"
 	special_names = null
 
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue),
+				ORGAN_SLOT_VOICE = new /datum/organ_socket/organ(/obj/item/organ/vocal_cords/adamantine, regenerates = FALSE),
+			),
+			ORGAN_SLOT_ADAMANTINE_RESONATOR = new /datum/organ_socket/organ(/obj/item/organ/adamantine_resonator, regenerates = FALSE),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/golem),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/golem),
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
+			),
+		),
+	)
 //The suicide bombers of golemkind
 /datum/species/golem/plasma
 	name = "Plasma Golem"
@@ -216,12 +255,31 @@
 	id = "alloy golem"
 	fixed_mut_color = "333"
 	meat = /obj/item/stack/sheet/mineral/abductor
-	mutanttongue = /obj/item/organ/tongue/abductor
 	speedmod = 1 //faster
 	info_text = "As an <span class='danger'>Alloy Golem</span>, you are made of advanced alien materials: you are faster and regenerate over time. You are, however, only able to be heard by other alloy golems."
 	prefix = "Alien"
 	special_names = list("Outsider", "Technology", "Watcher", "Stranger") //ominous and unknown
 
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/abductor),
+			),
+			ORGAN_SLOT_ADAMANTINE_RESONATOR = new /datum/organ_socket/organ(/obj/item/organ/adamantine_resonator, regenerates = FALSE),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/golem),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/golem),
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
+			),
+		),
+	)
 //Regenerates because self-repairing super-advanced alien tech
 /datum/species/golem/alloy/spec_life(mob/living/carbon/human/H)
 	if(H.stat == DEAD)
@@ -630,6 +688,19 @@
 	gib_types = list(/obj/effect/gibspawner/ipc, /obj/effect/gibspawner/ipc/bodypartless)
 
 
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue),
+			),
+			ORGAN_SLOT_ADAMANTINE_RESONATOR = new /datum/organ_socket/organ(/obj/item/organ/adamantine_resonator, regenerates = FALSE),
+		),
+	)
 /datum/species/golem/cloth
 	name = "Cloth Golem"
 	id = "cloth golem"
@@ -821,7 +892,26 @@
 	info_text = "As a <span class='danger'>Bronze Golem</span>, you are very resistant to loud noises, and make loud noises if something hard hits you, however this ability does hurt your hearing."
 	special_step_sounds = list('sound/machines/clockcult/integration_cog_install.ogg', 'sound/magic/clockwork/fellowship_armory.ogg' )
 	attack_verb = "bonk"
-	mutantears = /obj/item/organ/ears/bronze
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/bronze),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue),
+			),
+			ORGAN_SLOT_ADAMANTINE_RESONATOR = new /datum/organ_socket/organ(/obj/item/organ/adamantine_resonator, regenerates = FALSE),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/golem),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/golem),
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
+			),
+		),
+	)
 	var/last_gong_time = 0
 	var/gong_cooldown = 150
 
@@ -970,7 +1060,6 @@
 	liked_food = GROSS | MEAT | RAW
 	toxic_food = null
 	inherent_biotypes = MOB_UNDEAD|MOB_HUMANOID
-	mutanttongue = /obj/item/organ/tongue/bone
 	sexes = FALSE
 	fixed_mut_color = "ffffff"
 	attack_verb = "rattl"
@@ -978,6 +1067,26 @@
 	inherent_traits = list(GOLEM_STANDARD_TRAITS, TRAIT_FAKEDEATH, TRAIT_CALCIUM_HEALER)
 	info_text = "As a <span class='danger'>Bone Golem</span>, You have a powerful spell that lets you chill your enemies with fear, and milk heals you! Just make sure to watch our for bone-hurting juice."
 
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/bone),
+			),
+			ORGAN_SLOT_ADAMANTINE_RESONATOR = new /datum/organ_socket/organ(/obj/item/organ/adamantine_resonator, regenerates = FALSE),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/golem),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/golem),
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
+			),
+		),
+	)
 /datum/species/golem/bone/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load)
 	. = ..()
 	if(ishuman(C))

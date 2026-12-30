@@ -110,7 +110,7 @@
 
 //Start of a breath chain, calls breathe()
 /mob/living/carbon/handle_breathing(times_fired)
-	if(!isnull(dna?.species?.organ_layout) && !dna.species.resolve_organ_type(ORGAN_SLOT_LUNGS))
+	if(dna?.species && !dna.species.resolve_organ_type(ORGAN_SLOT_LUNGS))
 		return
 	var/next_breath = 4
 	var/obj/item/organ/lungs/L = getorganslot(ORGAN_SLOT_LUNGS)
@@ -832,7 +832,7 @@ GLOBAL_LIST_INIT(ballmer_windows_me_msg, list("Йоу, а что, если мы 
 /////////
 
 /mob/living/carbon/proc/handle_liver(seconds, times_fired)
-	if(!isnull(dna?.species?.organ_layout) && !dna.species.resolve_organ_type(ORGAN_SLOT_LIVER))
+	if(dna?.species && !dna.species.resolve_organ_type(ORGAN_SLOT_LIVER))
 		return
 	var/obj/item/organ/liver/liver = getorganslot(ORGAN_SLOT_LIVER)
 	if((!dna && !liver) || (NOLIVER in dna?.species.species_traits))
@@ -876,9 +876,9 @@ GLOBAL_LIST_INIT(ballmer_windows_me_msg, list("Йоу, а что, если мы 
 	return TRUE
 
 /mob/living/carbon/proc/needs_heart()
-	if(HAS_TRAIT(src, TRAIT_STABLEHEART))
+	if(HAS_TRAIT(src, TRAIT_STABLEHEART) || (NOBLOOD in dna?.species?.species_traits))
 		return FALSE
-	if(dna?.species && !dna.species.resolve_organ_type(ORGAN_SLOT_HEART, include_additions = FALSE))
+	if(dna?.species && !dna.species.resolve_organ_type(ORGAN_SLOT_HEART))
 		return FALSE
 	return TRUE
 

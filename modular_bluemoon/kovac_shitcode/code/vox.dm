@@ -17,6 +17,14 @@
 	breathing_class = BREATH_NITROGEN
 	safe_breath_max = 50 // Bluemoon EDIT: Station air has ~80 kPa nitrogen; regulated tank gas at 17 kPa is safe.
 	maxHealth = INFINITY
+	ru_name = "азотные лёгкие вокса"
+
+/datum/body_modification/organ_lungs_vox
+	item_type = /obj/item/organ/lungs/vox
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/vox,
+		"modifications" = list(/datum/organ_modification/breathing),
+	)
 
 /obj/item/organ/tongue/vox
 	name = "vox tongue"
@@ -34,16 +42,40 @@
 	icon_state = "vox_heart"
 	vox_origin = TRUE // Bluemoon ADD
 	zone = BODY_ZONE_PRECISE_GROIN
+	ru_name = "сердце вокса"
+
+/datum/body_modification/organ_heart_vox
+	item_type = /obj/item/organ/heart/vox
+	organ_policy = list(
+		"base" = /obj/item/organ/heart/vox,
+		"modifications" = list(/datum/organ_modification/reinforced, /datum/organ_modification/regenerative),
+	)
 
 /obj/item/organ/liver/vox
 	name = "vox liver"
 	icon_state = "vox_liver"
 	vox_origin = TRUE // Bluemoon ADD
+	ru_name = "печень вокса"
+
+/datum/body_modification/organ_liver_vox
+	item_type = /obj/item/organ/liver/vox
+	organ_policy = list(
+		"base" = /obj/item/organ/liver/vox,
+		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/reinforced),
+	)
 
 /obj/item/organ/stomach/vox
 	name = "vox stomach"
 	icon_state = "vox_stomach"
 	vox_origin = TRUE // Bluemoon ADD
+	ru_name = "желудок вокса"
+
+/datum/body_modification/organ_stomach_vox
+	item_type = /obj/item/organ/stomach/vox
+	organ_policy = list(
+		"base" = /obj/item/organ/stomach/vox,
+		"modifications" = list(/datum/organ_modification/digestion, /datum/organ_modification/reinforced),
+	)
 
 /obj/item/organ/brain/vox
 	name = "cortical stack"
@@ -79,13 +111,6 @@
 	//sexes = 0
 	breathid = "n2"
 
-	mutant_heart = /obj/item/organ/heart/vox
-	mutantlungs = /obj/item/organ/lungs/vox
-	mutanttongue = /obj/item/organ/tongue/vox
-	mutant_brain = /obj/item/organ/brain/vox
-	mutantliver = /obj/item/organ/liver/vox
-	mutantstomach = /obj/item/organ/stomach/vox
-	mutantappendix = null // аппендикс? убран!
 	meat = /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/vox // Bluemoon ADD
 
 	disliked_food = null
@@ -95,6 +120,26 @@
 	icon_head = 'icons/mob/clothing/head_vox.dmi'
 	icon_mask = 'icons/mob/clothing/mask_vox.dmi'
 
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain/vox),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/vox),
+			),
+		),
+		BODY_ZONE_CHEST = list(
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart/vox),
+			),
+			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs/vox),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/vox),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/vox),
+		),
+	)
 //Вокс получает пиздюлей сильнее
 	burnmod = 1.1
 	heatmod = 1.1

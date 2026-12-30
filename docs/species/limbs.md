@@ -9,7 +9,7 @@
 | Данные | Владелец и назначение |
 | --- | --- |
 | `limb_layout`, `limb_additions` | Вид задаёт полную схему либо добавляет места к исходным частям моба. `null` наследует набор, пустой список разрешает явное отсутствие частей. |
-| `organ_limb_slots`, `organ_zones` | Вид указывает ID части и при необходимости точную зону доступа. Например, глаза и рот доступны через разные разрезы одной головы. |
+| `organ_layout` | Дерево вида задаёт ID части, вложенные зоны доступа и описания сокетов. Например, глаза и рот доступны через разные разрезы одной головы. |
 | `limb_slots`, `limbs_by_id`, `hand_bodyparts` | Тело хранит доступные места, установленные части и индекс рук. `paired_id` связывает пару, `support` задаёт вклад в опору. |
 | `module_sockets`, `stored_sockets` | Протез определяет допустимый тип для каждого гнезда. После отделения предмет лежит внутри протеза, а адрес хранится до фактического извлечения. |
 | `limb_modules` | Индекс подключённых предметов на теле по месту и гнезду. Временная замена совместимого протеза сохраняет предмет и его подписки. |
@@ -25,7 +25,11 @@
 		"upper_left" = new /datum/limb_slot(/obj/item/bodypart/l_arm/robot/example, 3, "upper_right"),
 		"upper_right" = new /datum/limb_slot(/obj/item/bodypart/r_arm, 4, "upper_left"),
 	)
-	organ_limb_slots = list(ORGAN_SLOT_BRAIN = "upper_left")
+	organ_layout = list(
+		"upper_left" = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+		),
+	)
 
 /obj/item/bodypart/l_arm/robot/example
 	module_sockets = list(

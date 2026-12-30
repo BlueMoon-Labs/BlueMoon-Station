@@ -33,7 +33,7 @@
 	// Отвечает за то не пишется-ли данный квирк на медсканерах и худах (FALSE = пишется)
 	var/flavor_quirk = FALSE
 	// Основной слот → тип дополнительного органа. Работу в теле выполняет сам орган.
-	var/list/organ_layout
+	var/list/organ_grants
 	// Старые типы остаются доступны администраторам, но больше не предлагаются в редакторе.
 	var/character_setup_available = TRUE
 
@@ -51,7 +51,7 @@
 		ADD_TRAIT(quirk_holder, mob_trait, ROUNDSTART_TRAIT)
 	if(processing_quirk)
 		START_PROCESSING(SSquirks, src)
-	if(length(organ_layout))
+	if(length(organ_grants))
 		SEND_SIGNAL(quirk_holder, COMSIG_CARBON_QUIRK_ORGANS_CHANGED)
 	add()
 	if(spawn_effects)
@@ -68,7 +68,7 @@
 		if(lose_text)
 			to_chat(quirk_holder, lose_text)
 		quirk_holder.roundstart_quirks -= src
-		if(length(organ_layout))
+		if(length(organ_grants))
 			SEND_SIGNAL(quirk_holder, COMSIG_CARBON_QUIRK_ORGANS_CHANGED)
 		if(mob_trait)
 			REMOVE_TRAIT(quirk_holder, mob_trait, ROUNDSTART_TRAIT)
@@ -86,7 +86,7 @@
 		REMOVE_TRAIT(quirk_holder, mob_trait, ROUNDSTART_TRAIT)
 		ADD_TRAIT(to_mob, mob_trait, ROUNDSTART_TRAIT)
 	quirk_holder = to_mob
-	if(length(organ_layout) && !defer_organs)
+	if(length(organ_grants) && !defer_organs)
 		transfer_quirk_organs(previous_holder, to_mob)
 	on_transfer()
 
@@ -158,7 +158,7 @@
 	// Несколько квирков могут запрашивать один орган. Сверяем обе схемы один раз за перенос.
 	var/transfer_organs = FALSE
 	for(var/datum/quirk/quirk as anything in roundstart_quirks)
-		if(length(quirk.organ_layout))
+		if(length(quirk.organ_grants))
 			transfer_organs = TRUE
 		quirk.transfer_mob(to_mob, TRUE)
 	if(transfer_organs)

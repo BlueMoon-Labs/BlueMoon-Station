@@ -470,6 +470,28 @@
 	meat = /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/ipc
 	gib_types = SPECIES_IPC_GIB_TYPES
 
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/ipc),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/ipc),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/robot/ipc),
+			),
+			ORGAN_SLOT_SYNTH_RADIO = new /datum/organ_socket/organ(/obj/item/organ/synthetic_radio, regenerates = FALSE),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart/ipc),
+			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs/ipc),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/ipc),
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/consciousness/posibrain,
+			ORGAN_SLOT_POWER_CELL = new /datum/organ_socket/item/cell/equipped/main,
+		),
+		BODY_ZONE_L_ARM = list(
+			ORGAN_SLOT_LEFT_ARM_AUG = new /datum/organ_socket/organ(/obj/item/organ/cyberimp/arm/power_cord, regenerates = FALSE),
+		),
+	)
 // BLUEMOON ADD START
 	punchdamagelow = 5 // больше среднего урона с руки, чем у людей
 	minimal_damage_threshold = 5 // слабый удар кулаком не наносит повреждений - по сути, баллон и более половины ударов кулаком всё ещё сильнее
@@ -480,11 +502,6 @@
 	cold_offset = SYNTH_COLD_OFFSET	//Can handle pretty cold environments, but it's still a slightly bad idea if you enter a room thats full of near-absolute-zero gas
 	blacklisted_quirks = SPECIES_IPC_BLACKLISTED_QUIRKS
 	balance_point_values = TRUE
-	SPECIES_IPC_ORGANS_BASE
-	mutantstomach = null
-	SPECIES_POSIBRAIN
-	organ_zones = list(ORGAN_SLOT_BRAIN = BODY_ZONE_CHEST)
-	organ_sockets = list(ORGAN_SLOT_POWER_CELL = /datum/component/organ_socket/cell/equipped/main)
 
 	exotic_bloodtype = "HF" // BLUEMOON EDIT - было "S"
 	exotic_blood_color = BLOOD_COLOR_OIL

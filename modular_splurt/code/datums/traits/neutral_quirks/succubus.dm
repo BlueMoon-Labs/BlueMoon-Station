@@ -2,7 +2,7 @@
 	name = "Суккуб"
 	desc = "Ваш голод может быть утолен только семенем. (И молоком, если вы также Инкуб.)"
 	value = 0
-	organ_layout = list(ORGAN_SLOT_SUCCUBUS_GLAND = /obj/item/organ/accessory/periodic/diet/succubus)
+	organ_grants = list(ORGAN_SLOT_SUCCUBUS_GLAND = /obj/item/organ/accessory/periodic/diet/succubus)
 
 /obj/item/organ/accessory/periodic/diet/succubus
 	name = "succubus gland"

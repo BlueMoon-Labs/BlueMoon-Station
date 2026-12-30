@@ -4,7 +4,7 @@
 	value = 3
 	gain_text = span_notice("Вы чувствуете прилив жизненной силы, проходящей через ваше тело...")
 	lose_text = span_notice("Вы чувствуете, как ваши улучшенные способности к восстановлению исчезают...")
-	organ_layout = list(ORGAN_SLOT_RESTORATIVE_GLAND = /obj/item/organ/accessory/periodic/restorative)
+	organ_grants = list(ORGAN_SLOT_RESTORATIVE_GLAND = /obj/item/organ/accessory/periodic/restorative)
 
 /obj/item/organ/accessory/periodic/restorative
 	name = "regenerative gland"

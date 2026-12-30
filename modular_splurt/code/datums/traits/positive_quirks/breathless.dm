@@ -5,7 +5,7 @@
 	medical_record_text = "Биологические показатели пациента свидетельствуют об отсутствии необходимости в дыхании."
 	gain_text = span_notice("Вам больше не нужно дышать.")
 	lose_text = span_notice("Вам нужно снова дышать...")
-	organ_layout = list(ORGAN_SLOT_RESPIRATORY_GLAND = /obj/item/organ/accessory/respiratory)
+	organ_grants = list(ORGAN_SLOT_RESPIRATORY_GLAND = /obj/item/organ/accessory/respiratory)
 
 /obj/item/organ/accessory/respiratory
 	name = "respiratory gland"

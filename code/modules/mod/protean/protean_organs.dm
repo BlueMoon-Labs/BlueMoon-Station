@@ -5,6 +5,14 @@
 	icon_state = "orchestrator"
 	status = ORGAN_ROBOTIC
 	organ_flags = ORGAN_SYNTHETIC | ORGAN_NANOMACHINE
+	ru_name = "модуль оркестратора"
+
+/datum/body_modification/organ_heart_protean
+	item_type = /obj/item/organ/heart/protean
+	organ_policy = list(
+		"base" = /obj/item/organ/heart/protean,
+		"modifications" = list(/datum/organ_modification/reinforced),
+	)
 
 /obj/item/organ/eyes/protean
 	name = "imaging nanites"
@@ -14,6 +22,14 @@
 	custom_materials = list(/datum/material/iron = HALF_SHEET_MATERIAL_AMOUNT, /datum/material/glass = HALF_SHEET_MATERIAL_AMOUNT)
 	desc = "Nanites designed to collect visual data from the surrounding world."
 	organ_flags = ORGAN_SYNTHETIC | ORGAN_NANOMACHINE
+	ru_name = "зрительные наниты"
+
+/datum/body_modification/organ_eyes_protean
+	item_type = /obj/item/organ/eyes/protean
+	organ_policy = list(
+		"base" = /obj/item/organ/eyes/protean,
+		"modifications" = list(/datum/organ_modification/light_filter, /datum/organ_modification/reinforced),
+	)
 
 /obj/item/organ/liver/protean
 	name = "reagent catalyst"
@@ -23,6 +39,14 @@
 	custom_materials = list(/datum/material/iron = HALF_SHEET_MATERIAL_AMOUNT, /datum/material/glass = HALF_SHEET_MATERIAL_AMOUNT)
 	desc = "A nanite harvester that processes chemicals and distributes them to the nanite swarm."
 	organ_flags = ORGAN_SYNTHETIC | ORGAN_NANOMACHINE | ORGAN_UNREMOVABLE
+	ru_name = "реагентный катализатор"
+
+/datum/body_modification/organ_liver_protean
+	item_type = /obj/item/organ/liver/protean
+	organ_policy = list(
+		"base" = /obj/item/organ/liver/protean,
+		"modifications" = list(/datum/organ_modification/reinforced),
+	)
 
 /obj/item/organ/liver/protean/Initialize(mapload)
 	. = ..()
@@ -35,6 +59,14 @@
 	damage_multiplier = 1.2
 	desc = "Nanites designed to collect audio feedback from the surrounding world."
 	organ_flags = ORGAN_SYNTHETIC | ORGAN_NANOMACHINE
+	ru_name = "слуховые наниты"
+
+/datum/body_modification/organ_ears_protean
+	item_type = /obj/item/organ/ears/protean
+	organ_policy = list(
+		"base" = /obj/item/organ/ears/protean,
+		"modifications" = list(/datum/organ_modification/hearing, /datum/organ_modification/reinforced),
+	)
 
 /obj/item/organ/ears/protean/Initialize(mapload)
 	. = ..()
@@ -57,12 +89,21 @@
 	icon_state = "refactory"
 	status = ORGAN_ROBOTIC
 	organ_flags = ORGAN_SYNTHETIC | ORGAN_NANOMACHINE
+	ru_name = "рефакторий"
 	var/metal_max = PROTEAN_METAL_MAX
 	var/metal = PROTEAN_METAL_MAX
 	var/metabolism_modifier = 1
 	var/feeding_time = 1 SECONDS
+	var/repair_multiplier = 1
 	COOLDOWN_DECLARE(starving_message)
 	COOLDOWN_DECLARE(damage_delay)
+
+/datum/body_modification/organ_stomach_protean
+	item_type = /obj/item/organ/stomach/protean
+	organ_policy = list(
+		"base" = /obj/item/organ/stomach/protean,
+		"modifications" = list(/datum/organ_modification/refactory/reserve, /datum/organ_modification/refactory/economical),
+	)
 
 /obj/item/organ/stomach/protean/Initialize(mapload)
 	. = ..()
@@ -86,7 +127,7 @@
 	if(!owner || owner.loc == get_protean_modsuit(owner))
 		return
 	. = ..()
-	if(!isprotean(owner) || !owner.client || is_centcom_level(owner.z) || istype(get_area(owner), /area/centcom/holding))
+	if(!. || !isprotean(owner) || !owner.client || is_centcom_level(owner.z) || istype(get_area(owner), /area/centcom/holding))
 		return
 	handle_metabolism(seconds_per_tick)
 
@@ -117,7 +158,7 @@
 
 /obj/item/organ/stomach/protean/proc/regenerate_damage()
 	var/factor = COOLDOWN_FINISHED(src, damage_delay) ? 1 : clamp(1 - COOLDOWN_TIMELEFT(src, damage_delay) / PROTEAN_REGEN_TIME, 0, 1)
-	var/heal_amount = PROTEAN_REGEN_AMOUNT * factor
+	var/heal_amount = PROTEAN_REGEN_AMOUNT * factor * repair_multiplier
 	if(heal_amount <= 0)
 		return 0
 	var/brute_before = owner.getBruteLoss()

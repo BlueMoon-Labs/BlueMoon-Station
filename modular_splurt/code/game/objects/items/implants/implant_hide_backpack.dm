@@ -7,6 +7,10 @@
 	// Custom action for extra customization
 	actions_types = list(/datum/action/item_action/hide_backpack)
 
+/datum/body_modification/implant_hide_backpack
+	item_type = /obj/item/implant/hide_backpack
+	implant = list("id" = "hide_backpack", "label" = "Имплант Дорсуалифоба", "desc" = "Рюкзак на спине скрывается от посторонних глаз по кнопке.", "cost" = 0, "path" = /obj/item/implant/hide_backpack)
+
 // Implant flavor text
 /obj/item/implant/hide_backpack/get_data()
 	var/dat = {"<b>Implant Specifications:</b><BR>

@@ -15,12 +15,28 @@
 	name = "странный кристалл"
 	icon = 'modular_bluemoon/krashly/code/modules/mobs/carbon/nucleation/icons/surgery.dmi'
 	icon_state = "strange-crystal"
+	ru_name = "кристаллический резонатор"
+
+/datum/body_modification/organ_heart_strange_crystal
+	item_type = /obj/item/organ/heart/strange_crystal
+	organ_policy = list(
+		"base" = /obj/item/organ/heart/strange_crystal,
+		"modifications" = list(/datum/organ_modification/reinforced),
+	)
 
 /obj/item/organ/eyes/luminescent_crystal
 	name = "люминесцентные глаза"
 	icon = 'modular_bluemoon/krashly/code/modules/mobs/carbon/nucleation/icons/surgery.dmi'
 	icon_state = "crystal-eyes"
 	light_color = "#1C1C00"
+	ru_name = "люминесцентные глаза"
+
+/datum/body_modification/organ_eyes_luminescent_crystal
+	item_type = /obj/item/organ/eyes/luminescent_crystal
+	organ_policy = list(
+		"base" = /obj/item/organ/eyes/luminescent_crystal,
+		"modifications" = list(/datum/organ_modification/light_filter, /datum/organ_modification/reinforced),
+	)
 
 /obj/item/organ/eyes/luminescent_crystal/New()
 	set_light(2) // ГЛАЗА СВЕТЯТ КАК БАНКА ПИВА НА МЕНЯ НОЧЬЮ ИЗ ХОЛОДИЛЬНИКА.
@@ -45,9 +61,6 @@
 	damage_overlay_type = "human" // В ДУШЕ МЫ ХУМАН.
 	hair_color = "FFFF00" // ВОЛОСЫ ВСЕГДА САЛЬНО-МОЧЕВОГО ЦВЕТА. ДАДИМ ОТПОР НЕФАРАМ С СИНИМИ ВОЛОСАМИ.
 
-	mutanteyes = /obj/item/organ/eyes/luminescent_crystal // А ЗАЧЕМ ТЕБЕ ТАКИЕ БОЛЬШИЕ ГЛАЗА??? ЧТОБЫ ЛУЧШЕ ТЕБЯ ВИДЕТЬ, ВНУЧЕНЬКА.
-	organ_additions = list(ORGAN_SLOT_HEART = /obj/item/organ/heart/strange_crystal)
-	mutant_brain = /obj/item/organ/brain/crystal
 
 	disliked_food = VEGETABLES // МЫ ТОКСИЧНЫЕ УЕБАНЫ, ЧТО ПИТАЕМСЯ СИЛОЙ СОЛНЦА И РАДИАЦИЕЙ. КАКИНЕ ЕЩЕ ОПРАВДАНИЯ.
 	liked_food = TOXIC | MEAT | RAW // ЖРЁМ ВСЯКИЙ КАЛЛ.
@@ -60,6 +73,26 @@
 	inherent_traits = list(TRAIT_NOBREATH,TRAIT_VIRUSIMMUNE,TRAIT_NOBLEED) // Тот кто это делал, явный дурачок. Поправляем Нюклей, теперь они и правда лечатся от радиации.
 	species_signals = list(COMSIG_CARBON_REAGENT_DOSE = PROC_REF(on_reagent_dose))
 
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain/crystal),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/luminescent_crystal),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue),
+			),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/crystal),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/crystal),
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
+			),
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart/strange_crystal, regenerates = FALSE),
+		),
+	)
 //
 /mob/living/carbon/human/species/nucleation
 	race = /datum/species/nucleation

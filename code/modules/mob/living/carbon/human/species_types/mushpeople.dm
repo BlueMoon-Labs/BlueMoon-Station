@@ -23,12 +23,31 @@
 
 	species_category = SPECIES_CATEGORY_PLANT
 
-	mutanteyes = /obj/item/organ/eyes/night_vision/mushroom
 	languagewhitelist = list("Mushroom") //Skyrat change - species language whitelist
 	species_language_holder = /datum/language_holder/mushroom
 	inherent_factions = list("mushroom")
 	species_signals = list(COMSIG_MOB_ON_NEW_MIND = PROC_REF(on_new_mind))
 	reagent_reactions = list(/datum/reagent/toxin/plantbgone/weedkiller = PROC_REF(metabolize_pesticide))
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/night_vision/mushroom),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue),
+			),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart/mushroom),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/mushroom),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/mushroom),
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
+			),
+		),
+	)
 	var/tmp/datum/martial_art/mushpunch/mush
 
 /datum/species/mush/on_species_gain(mob/living/carbon/C, datum/species/old_species)

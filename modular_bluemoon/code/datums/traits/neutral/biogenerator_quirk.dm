@@ -5,7 +5,7 @@
 	gain_text = span_notice("Установлен биогенератор.")
 	lose_text = span_notice("Квирк «Биогенератор» снят.")
 	on_spawn_immediate = FALSE
-	organ_layout = list(ORGAN_SLOT_BIOGENERATOR = /obj/item/organ/biogenerator)
+	organ_grants = list(ORGAN_SLOT_BIOGENERATOR = /obj/item/organ/biogenerator)
 	character_setup_available = FALSE
 
 /datum/quirk/biogenerator/can_grant_organs(mob/living/carbon/body)

@@ -5,7 +5,7 @@
 	var/list/items = list()
 	if(carrier_granted_by_species && consciousness_carrier)
 		items[ORGAN_SLOT_BRAIN] = consciousness_carrier
-	for(var/slot in dna?.species?.organ_sockets)
+	for(var/slot in anatomy_devices)
 		var/datum/component/organ_socket/socket = get_organ_socket(slot)
 		if(socket?.granted_by_species && socket.item)
 			items[slot] = socket.item

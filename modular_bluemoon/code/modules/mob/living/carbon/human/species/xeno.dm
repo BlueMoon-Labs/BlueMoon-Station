@@ -4,15 +4,36 @@
 	eye_type = ""
 	nojumpsuit = TRUE
 	ass_image = 'icons/ass/assalien.png'
-	organ_additions = list(ORGAN_SLOT_RESIN_SPINNER = /obj/item/organ/alien/resinspinner/hybrids)
 
-	mutanteyes = /obj/item/organ/eyes/night_vision/hybrids
 	burnmod = 1.3 // Лазер наносит 26 урона вместо 20
 	heatmod = 1.3 // Горячая атмосфера в 1.3 раз опаснее, как и поджёг
 	siemens_coeff = 1.3 // Урон от электризации шлюзов, молний и иного в 1.3 сильнее
 	punchdamagelow = 5
 	punchstunthreshold = 10 // Роняют на пол с шансом 20%
 	disarm_bonus = 12 // Обычные толчки такие же эффективные, как и пуш в стену (только не роняют), т.к. иначе, для ксеносов имеет смысл только хармить, потому что там можно эффективнее валить на пол
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/night_vision/hybrids),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue),
+				ORGAN_SLOT_RESIN_SPINNER = new /datum/organ_socket/organ(/obj/item/organ/alien/resinspinner/hybrids, regenerates = FALSE),
+			),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart),
+			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach),
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
+			),
+		),
+	)
+
 
 /obj/item/organ/alien/resinspinner/hybrids
 	name = "hybrids resin spinner"

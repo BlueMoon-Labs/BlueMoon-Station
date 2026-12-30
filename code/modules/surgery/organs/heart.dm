@@ -28,6 +28,23 @@
 	var/operated = FALSE	//whether the heart's been operated on to fix some of its damages
 	var/key_for_dreamer = null
 
+/datum/body_modification/organ_heart
+	item_type = /obj/item/organ/heart
+	group = list(
+		"base" = /obj/item/organ/heart,
+		"label" = "Сердце",
+		"options" = list(list(
+			"id" = "organic",
+			"label" = "Обычное",
+			"cost" = 0,
+		)),
+	)
+	organ_policy = list(
+		"base" = /obj/item/organ/heart,
+		"modifications" = list(/datum/organ_modification/reinforced, /datum/organ_modification/regenerative),
+		"replacements" = list(/obj/item/organ/heart),
+	)
+
 // BLUEMOON ADD START
 /obj/item/organ/heart/Insert(mob/living/carbon/organ_mob, special, drop_if_replaced)
 	. = ..()
@@ -250,6 +267,10 @@
 	var/ramount = 10
 	var/emp_vulnerability = 1 //The value the severity of emps are divided by to determine the likelihood of permanent damage.
 
+/datum/body_modification/organ_heart_cybernetic
+	item_type = /obj/item/organ/heart/cybernetic
+	option = list("id" = "cyber", "label" = "Кибернетическое", "cost" = 0, "path" = /obj/item/organ/heart/cybernetic)
+
 /obj/item/organ/heart/cybernetic/tier2
 	name = "cybernetic heart"
 	desc = "An electronic device designed to mimic the functions of an organic human heart. Also holds an emergency dose of epinephrine, used automatically after facing severe trauma."
@@ -257,6 +278,10 @@
 	maxHealth = 1.5 * STANDARD_ORGAN_THRESHOLD
 	dose_available = TRUE
 	emp_vulnerability = 2
+
+/datum/body_modification/organ_heart_cybernetic_tier2
+	item_type = /obj/item/organ/heart/cybernetic/tier2
+	option = list("id" = "tier2", "label" = "Кибернетическое II", "cost" = 1, "path" = /obj/item/organ/heart/cybernetic/tier2)
 
 /obj/item/organ/heart/cybernetic/tier3
 	name = "upgraded cybernetic heart"
@@ -267,6 +292,10 @@
 	rid = /datum/reagent/medicine/atropine
 	ramount = 5
 	emp_vulnerability = 3
+
+/datum/body_modification/organ_heart_cybernetic_tier3
+	item_type = /obj/item/organ/heart/cybernetic/tier3
+	option = list("id" = "tier3", "label" = "Кибернетическое III", "cost" = 2, "path" = /obj/item/organ/heart/cybernetic/tier3)
 
 /obj/item/organ/heart/cybernetic/emp_act(severity)
 	. = ..()
@@ -307,6 +336,14 @@
 	desc = "A shielded electrohydraulic pump that regulates pressure throughout an IPC chassis."
 	icon_state = "heart-c"
 	organ_flags = ORGAN_SYNTHETIC // BLUEMOON ADD - органы синтетиков не должны гнить и должны быть подвержены ЭМИ
+	ru_name = "гидравлический насос"
+
+/datum/body_modification/organ_heart_ipc
+	item_type = /obj/item/organ/heart/ipc
+	organ_policy = list(
+		"base" = /obj/item/organ/heart/ipc,
+		"modifications" = list(/datum/organ_modification/reinforced),
+	)
 
 // BLUEMOON ADD START - шанс на выход из строя
 /obj/item/organ/heart/ipc/emp_act(severity)
@@ -355,3 +392,68 @@
 	if(damage && scan.advanced)
 		return span_info("Сократительная активность сохранена.")
 	return ..()
+
+/obj/item/organ/heart/lizard
+	name = "reptilian heart"
+	desc = "Сердце рептилии, поддерживающее её кровообращение."
+	ru_name = "сердце рептилии"
+
+/datum/body_modification/organ_heart_lizard
+	item_type = /obj/item/organ/heart/lizard
+	organ_policy = list(
+		"base" = /obj/item/organ/heart/lizard,
+		"modifications" = list(/datum/organ_modification/reinforced, /datum/organ_modification/regenerative),
+		"replacements" = list(/obj/item/organ/heart),
+	)
+
+/obj/item/organ/heart/insect
+	name = "dorsal vessel"
+	desc = "Сократительный сосуд, обеспечивающий циркуляцию гемолимфы."
+	ru_name = "спинной сосуд"
+
+/datum/body_modification/organ_heart_insect
+	item_type = /obj/item/organ/heart/insect
+	organ_policy = list(
+		"base" = /obj/item/organ/heart/insect,
+		"modifications" = list(/datum/organ_modification/reinforced, /datum/organ_modification/regenerative),
+		"replacements" = list(/obj/item/organ/heart),
+	)
+
+/obj/item/organ/heart/pod
+	name = "vascular node"
+	desc = "Узел проводящей ткани, обеспечивающий циркуляцию растительных соков."
+	ru_name = "сосудистый узел"
+
+/datum/body_modification/organ_heart_pod
+	item_type = /obj/item/organ/heart/pod
+	organ_policy = list(
+		"base" = /obj/item/organ/heart/pod,
+		"modifications" = list(/datum/organ_modification/reinforced, /datum/organ_modification/regenerative),
+		"replacements" = list(/obj/item/organ/heart),
+	)
+
+/obj/item/organ/heart/mushroom
+	name = "mycelial pump"
+	desc = "Плотный узел грибных тканей, распределяющий питательную жидкость."
+	ru_name = "мицелиальный насос"
+
+/datum/body_modification/organ_heart_mushroom
+	item_type = /obj/item/organ/heart/mushroom
+	organ_policy = list(
+		"base" = /obj/item/organ/heart/mushroom,
+		"modifications" = list(/datum/organ_modification/reinforced, /datum/organ_modification/regenerative),
+		"replacements" = list(/obj/item/organ/heart),
+	)
+
+/obj/item/organ/heart/ethereal
+	name = "conductive heart"
+	desc = "Проводящий орган циркуляции жидкого электричества. Не заменяет биоаккумулятор."
+	ru_name = "проводящее сердце"
+
+/datum/body_modification/organ_heart_ethereal
+	item_type = /obj/item/organ/heart/ethereal
+	organ_policy = list(
+		"base" = /obj/item/organ/heart/ethereal,
+		"modifications" = list(/datum/organ_modification/reinforced),
+		"replacements" = list(/obj/item/organ/heart),
+	)

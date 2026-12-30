@@ -220,7 +220,11 @@
 	// Свои глаза (ночное зрение) у пеплоходов, а не у обычных ящеров.
 	var/datum/preferences/lizard_prefs = new
 	lizard_prefs.pref_species = new /datum/species/lizard/ashwalker
-	TEST_ASSERT(lizard_prefs.body_mod_organ_locked(ORGAN_SLOT_EYES), "Mutant-eyed organics should keep the eye group locked")
+	TEST_ASSERT(!lizard_prefs.body_mod_organ_locked(ORGAN_SLOT_EYES), "Модификации собственных глаз должны быть доступны пеплоходцам.")
+	var/list/native_eyes = lizard_prefs.body_mod_organ_option(ORGAN_SLOT_EYES, "reinforced")
+	TEST_ASSERT(native_eyes?["path"] == /obj/item/organ/eyes/night_vision && native_eyes["modification"], "Модификация должна сохранять ночное зрение пеплоходца.")
+	TEST_ASSERT_NULL(lizard_prefs.body_mod_organ_option(ORGAN_SLOT_EYES, "glow"), "Особый каталог разрешил замену ночного зрения светящейся оптикой.")
+	TEST_ASSERT_NULL(lizard_prefs.body_mod_organ_option(ORGAN_SLOT_EYES, "organic"), "Особый каталог разрешил замену ночного зрения обычными глазами.")
 
 	qdel(S)
 	qdel(lizard_prefs)
@@ -328,10 +332,13 @@
 	TEST_ASSERT_NULL(eye_prefs.implant_mods["kiroshi_optics"], "Legacy Kiroshi implant should be migrated")
 	TEST_ASSERT_EQUAL(eye_prefs.organ_mods[ORGAN_SLOT_EYES], "kiroshi", "Legacy Kiroshi implant should become the eye choice")
 
-	// Видам с мутантными глазами оптика недоступна так же, как и прочая замена глаз.
+	// Особым глазам доступны собственные модификации, но не замены с потерей видовой функции.
 	var/datum/preferences/mutant_prefs = new
 	mutant_prefs.pref_species = new /datum/species/lizard/ashwalker
-	TEST_ASSERT(mutant_prefs.body_mod_organ_locked(ORGAN_SLOT_EYES), "Mutant-eyed species should keep the eye group locked")
+	TEST_ASSERT(!mutant_prefs.body_mod_organ_locked(ORGAN_SLOT_EYES), "Каталог собственных модификаций глаз должен быть доступен.")
+	var/list/native_eye = mutant_prefs.body_mod_organ_option(ORGAN_SLOT_EYES, "reinforced")
+	TEST_ASSERT(native_eye?["path"] == /obj/item/organ/eyes/night_vision && native_eye["modification"], "Модификация должна сохранять ночное зрение пеплоходца.")
+	TEST_ASSERT_NULL(mutant_prefs.body_mod_organ_option(ORGAN_SLOT_EYES, "kiroshi"), "Особый каталог разрешил замену ночного зрения чужой оптикой.")
 	mutant_prefs.organ_mods = list(ORGAN_SLOT_EYES = "kiroshi")
 	mutant_prefs.drop_locked_body_mods()
 	TEST_ASSERT_NULL(mutant_prefs.organ_mods[ORGAN_SLOT_EYES], "Kiroshi choice should be dropped for mutant-eyed species")
@@ -340,17 +347,32 @@
 	var/health_before = H.maxHealth
 	P.organ_mods = list(ORGAN_SLOT_EYES = "kiroshi")
 	P.apply_prefs_body_mods(H)
+	TEST_ASSERT(!istype(H.getorganslot(ORGAN_SLOT_EYES), /obj/item/organ/cyberimp/eyes/optical/kiroshi) && !H.getorganslot(ORGAN_SLOT_SUBDERMAL_ARMOR) && H.maxHealth == health_before, "Сверхбюджетный набор изменил тело.")
+
+	P.implant_mods = list("lynx_paws" = TRUE, "razor_claws" = TRUE, "nutriment_pump" = TRUE)
+	TEST_ASSERT_EQUAL(P.organ_modification_balance(), 0, "Комплект с оптикой должен ровно укладываться в бюджет.")
+	P.apply_prefs_body_mods(H)
 
 	TEST_ASSERT(istype(H.getorganslot(ORGAN_SLOT_EYES), /obj/item/organ/cyberimp/eyes/optical/kiroshi), "Kiroshi optics should be implanted")
 	TEST_ASSERT(istype(H.getorganslot(ORGAN_SLOT_LEFT_LEG_AUG), /obj/item/organ/cyberimp/leg/lynx_paws), "Lynx paws should occupy the left leg")
 	TEST_ASSERT(istype(H.getorganslot(ORGAN_SLOT_RIGHT_LEG_AUG), /obj/item/organ/cyberimp/leg/lynx_paws), "Lynx paws should occupy the right leg")
 	TEST_ASSERT(istype(H.getorganslot(ORGAN_SLOT_RIGHT_ARM_AUG), /obj/item/organ/cyberimp/arm/razor_claws), "Razor claws should be implanted")
-	TEST_ASSERT(istype(H.getorganslot(ORGAN_SLOT_SUBDERMAL_ARMOR), /obj/item/organ/cyberimp/chest/subdermal_armor), "Subdermal armor should be implanted")
-	TEST_ASSERT(istype(H.getorganslot(ORGAN_SLOT_REINFORCED_SKELETON), /obj/item/organ/cyberimp/chest/reinforced_skeleton), "Reinforced skeleton should be implanted")
 	TEST_ASSERT(istype(H.getorganslot(ORGAN_SLOT_STOMACH_AID), /obj/item/organ/cyberimp/chest/nutriment), "Nutriment pump should be implanted")
-	TEST_ASSERT(istype(H.getorganslot(INTERNAL_ORGAN_CHEM_IMPLANT), /obj/item/organ/cyberimp/chest/blood_pump/sec_level), "Corporate blood pump should be implanted")
-	TEST_ASSERT_EQUAL(H.maxHealth, health_before + 25, "Reinforced skeleton should raise max health")
+	P.organ_mods = list()
+	for(var/implant_id in expected_costs)
+		var/mob/living/carbon/human/recipient = allocate(/mob/living/carbon/human)
+		var/initial_health = recipient.maxHealth
+		P.implant_mods = list()
+		P.implant_mods[implant_id] = TRUE
+		TEST_ASSERT(P.organ_modification_balance() >= 0, "Один разрешённый имплант [implant_id] не укладывается в бюджет.")
+		P.apply_prefs_body_mods(recipient)
+		var/list/option = P.body_mod_implant_option(implant_id)
+		for(var/organ_type in option["paths"])
+			TEST_ASSERT_NOTNULL(recipient.getorgan(organ_type), "Допустимый набор [implant_id] потерял физический орган [organ_type].")
+		TEST_ASSERT_EQUAL(recipient.maxHealth, initial_health + (implant_id == "reinforced_skeleton" ? 25 : 0), "Имплант [implant_id] неверно изменил запас здоровья.")
 
+	qdel(eye_prefs)
+	qdel(mutant_prefs)
 	qdel(conflict_prefs)
 	qdel(P)
 
@@ -394,7 +416,6 @@
 /datum/unit_test/synth_arm_implants_locked/Run()
 	var/datum/preferences/P = new
 	P.pref_species = new /datum/species/ipc
-	TEST_ASSERT(P.body_mod_has_mutant_arm_augment(), "IPC should have a built-in arm implant")
 	TEST_ASSERT(P.body_mod_implant_locked(P.body_mod_implant_option("razor_claws")), "IPC should not be able to pick arm implants")
 	TEST_ASSERT(P.body_mod_implant_lock_reason(P.body_mod_implant_option("razor_claws")), "IPC arm implants should report a lock reason")
 	TEST_ASSERT(!P.body_mod_implant_locked(P.body_mod_implant_option("lynx_paws")), "IPC should still be able to pick leg implants")
@@ -409,7 +430,6 @@
 	// У людей встроенного импланта руки нет: обычные импланты рук по-прежнему доступны.
 	var/datum/preferences/human_prefs = new
 	human_prefs.pref_species = new /datum/species/human
-	TEST_ASSERT(!human_prefs.body_mod_has_mutant_arm_augment(), "Humans should not have a built-in arm implant")
 	TEST_ASSERT(!human_prefs.body_mod_implant_locked(human_prefs.body_mod_implant_option("razor_claws")), "Humans should be able to pick arm implants")
 	TEST_ASSERT_NULL(human_prefs.body_mod_implant_lock_reason(human_prefs.body_mod_implant_option("razor_claws")), "Humans should have no arm lock reason")
 

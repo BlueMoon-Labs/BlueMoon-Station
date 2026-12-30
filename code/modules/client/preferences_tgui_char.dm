@@ -3457,8 +3457,8 @@
 	data["prostheticMaxDamage"] = /obj/item/bodypart/l_arm/robot/surplus::max_damage
 
 	var/list/groups = list()
-	for(var/list/group in GLOB.body_mod_organ_groups)
-		var/slot = group["slot"]
+	for(var/slot in GLOB.body_modifications.groups)
+		var/list/group = prefs.body_mod_organ_group(slot)
 		var/locked = prefs.body_mod_organ_locked(slot)
 		if(locked)
 			continue
@@ -3481,7 +3481,7 @@
 			if(!prefs.body_mod_organ_option_available(slot, option))
 				continue
 			var/obj/item/organ/option_type = option["path"]
-			options += list(list("id" = option["id"], "label" = option["label"], "cost" = option["cost"], "desc" = option_type ? initial(option_type.desc) : null))
+			options += list(list("id" = option["id"], "label" = option["label"], "cost" = option["cost"], "desc" = option["desc"] || (option_type ? initial(option_type.desc) : null)))
 		var/list/group_row = list(
 			"slot" = slot,
 			"label" = group["label"],
@@ -3495,7 +3495,8 @@
 	data["organs"] = groups
 
 	var/list/implants = list()
-	for(var/list/option in GLOB.body_mod_implants)
+	for(var/implant_id in GLOB.body_modifications.implants)
+		var/list/option = GLOB.body_modifications.implants[implant_id]
 		var/locked = prefs.body_mod_implant_locked(option)
 		if(locked)
 			continue

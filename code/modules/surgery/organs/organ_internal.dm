@@ -56,6 +56,8 @@
 	var/supported_operations = NONE
 	// Допускает обработку органа перевязочными материалами при открытом доступе.
 	var/allows_surgical_dressing = FALSE
+	// Вариант принадлежит физическому экземпляру и не переносит личность.
+	var/organ_modification
 	// Состав общих подписок одинаков для всех органов, в том числе многоместных.
 	var/static/list/organ_signal_handlers = list(
 		COMSIG_LIVING_MEDICAL_SCAN = PROC_REF(on_medical_scan),
@@ -80,6 +82,24 @@
 		Remove(TRUE)
 	QDEL_NULL(limb_mount)
 	return ..()
+
+// Настройка меняет сам предмет до установки и остаётся с ним при пересадке.
+/obj/item/organ/proc/apply_organ_modification(modification_type)
+	if(owner || organ_modification || !ispath(modification_type, /datum/organ_modification) || contains_identity())
+		return FALSE
+	var/list/catalogue = GLOB.body_modifications.organs[type]
+	var/allowed = FALSE
+	for(var/list/option as anything in catalogue?["options"])
+		if(option["modification"] == modification_type)
+			allowed = TRUE
+			break
+	if(!allowed || !organ_modification_supported(type, modification_type))
+		return FALSE
+	var/datum/organ_modification/modification = new modification_type
+	modification.apply(src)
+	organ_modification = modification_type
+	qdel(modification)
+	return TRUE
 
 /// Returns the `internal_organs_slot` keys this organ occupies while inside a mob.
 /// Most organs take a single `slot`; arm-mounted cyberimplants take both arms at once.
@@ -773,7 +793,7 @@
 				return TRUE
 
 	// Порядок задаёт приоритет восстановления при only_one. Значения нужны только телам без вида.
-	// Лечение не отращивает мозг, удалённый аппендикс и дополнительные органы из organ_additions.
+	// Лечение не отращивает мозг, удалённый аппендикс и слоты, исключённые видом из регенерации.
 	var/static/list/recovery_slots = list(
 		ORGAN_SLOT_LIVER = null,
 		ORGAN_SLOT_STOMACH = null,
@@ -788,10 +808,10 @@
 		var/obj/item/organ/organ = getorganslot(slot)
 		if(organ && (only_one || !istype(organ, /obj/item/organ/tongue/fluffy)))
 			continue
-		var/obj/item/organ/organ_type = species ? species.resolve_organ_type(slot, include_additions = FALSE) : recovery_slots[slot]
-		if(!organ_type)
+		var/obj/item/organ/organ_type = species ? species.resolve_organ_type(slot) : recovery_slots[slot]
+		if(!organ_type || (species && !species.resolve_organ_socket(slot)?.socket.regenerates))
 			continue
-		if(!isnull(species?.organ_layout) && (initial(organ_type.organ_flags) & ORGAN_VITAL))
+		if(species && (initial(organ_type.organ_flags) & ORGAN_VITAL))
 			continue
 		if(organ && organ.type == organ_type)
 			continue
@@ -802,11 +822,11 @@
 			return TRUE
 
 	// Особые слоты восстанавливаем после обычных. Ядро, как и мозг, лечение не создаёт заново.
-	for(var/slot in species?.organ_layout)
-		if((slot in recovery_slots) || slot == ORGAN_SLOT_BRAIN || slot == ORGAN_SLOT_APPENDIX || getorganslot(slot))
+	for(var/slot in species?.organ_slots())
+		if((slot in recovery_slots) || !species.resolve_organ_socket(slot).socket.regenerates || slot == ORGAN_SLOT_BRAIN || slot == ORGAN_SLOT_APPENDIX || getorganslot(slot))
 			continue
 		var/obj/item/organ/organ_type = species.resolve_organ_type(slot)
-		if(initial(organ_type.organ_flags) & ORGAN_VITAL)
+		if(!organ_type || (initial(organ_type.organ_flags) & ORGAN_VITAL))
 			continue
 		var/obj/item/organ/restored = species.grant_species_organ(src, slot)
 		if(!species.is_active_on(src))
@@ -875,6 +895,9 @@
 	. = ..()
 	if(!isnull(active_security_level) || !isnull(initial(active_security_level)))
 		. += span_warning("Минимальный уровень тревоги для активации в секторе станции: <b>[isnull(active_security_level) ? SECURITY_LEVEL_COLOR_TEXT(SEC_LEVEL_GREEN,"G&R@EE%N") : SECURITY_LEVEL_COLORED_UPPERTEXT(active_security_level)]</b>. Ограничение действует только на станционных и добывающих уровнях и в отеле Гильберта; в остальных секторах космоса оно не работает.")
+	if(organ_modification)
+		var/datum/organ_modification/modification_type = organ_modification
+		. += span_info("Вариант: [initial(modification_type.label)]. [initial(modification_type.description)]")
 
 /obj/item/organ/proc/action_trigger(datum/action/source, obj/item/organ/target, mob/user)
 	SIGNAL_HANDLER
@@ -949,6 +972,9 @@
 	if(scan.advanced && (organ_flags & ORGAN_SYNTHETIC_EMP))
 		notes += " " + span_alert("ЭМИ-повреждение. Состояние системы ухудшается.")
 	var/title = capitalize(ru_name || name)
+	if(organ_modification)
+		var/datum/organ_modification/modification_type = organ_modification
+		title += " ([initial(modification_type.label)])"
 	var/diagnosis = trim("[status_text] [notes]")
 	if(!length(diagnosis))
 		diagnosis = span_info("Признаков отказа нет.")
@@ -1013,6 +1039,19 @@
 	associated_slot = ORGAN_SLOT_EYES
 	granted_trait = TRAIT_NIGHT_VISION
 
+/datum/body_modification/organ_adaptive_gland_night_vision
+	item_type = /obj/item/organ/adaptive_gland/night_vision
+	group = list(
+		"label" = "Сумеречное зрение",
+		"options" = list(list(
+			"id" = "none",
+			"label" = "Не устанавливать",
+			"cost" = 0,
+		)),
+		"base" = /obj/item/organ/adaptive_gland/night_vision,
+	)
+	option = list("id" = "organic", "label" = "Сумеречная железа", "cost" = 2, "path" = /obj/item/organ/adaptive_gland/night_vision, "biological" = TRUE)
+
 /obj/item/organ/adaptive_gland/night_vision/synthetic
 	name = "twilight coprocessor"
 	desc = "Оптический сопроцессор усиливает зрение в темноте. Совместим с биологическими и синтетическими глазами, уязвим к ЭМИ."
@@ -1020,6 +1059,10 @@
 	status = ORGAN_ROBOTIC
 	organ_flags = ORGAN_SYNTHETIC
 	ru_name = "сумеречный сопроцессор"
+
+/datum/body_modification/organ_adaptive_gland_night_vision_synthetic
+	item_type = /obj/item/organ/adaptive_gland/night_vision/synthetic
+	option = list("id" = "synthetic", "label" = "Сумеречный сопроцессор", "cost" = 2, "path" = /obj/item/organ/adaptive_gland/night_vision/synthetic)
 
 /obj/item/organ/adaptive_gland/balance
 	name = "vestibular gland"
@@ -1030,6 +1073,19 @@
 	associated_slot = ORGAN_SLOT_EARS
 	granted_trait = TRAIT_NOSLIPWATER
 
+/datum/body_modification/organ_adaptive_gland_balance
+	item_type = /obj/item/organ/adaptive_gland/balance
+	group = list(
+		"label" = "Равновесие",
+		"options" = list(list(
+			"id" = "none",
+			"label" = "Не устанавливать",
+			"cost" = 0,
+		)),
+		"base" = /obj/item/organ/adaptive_gland/balance,
+	)
+	option = list("id" = "organic", "label" = "Вестибулярная железа", "cost" = 2, "path" = /obj/item/organ/adaptive_gland/balance, "biological" = TRUE)
+
 /obj/item/organ/adaptive_gland/balance/synthetic
 	name = "vestibular gyroscope"
 	desc = "Гироскоп стабилизирует тело на мокром полу. Совместим с биологическим и синтетическим телом, уязвим к ЭМИ. От других причин скольжения не защищает."
@@ -1037,6 +1093,10 @@
 	status = ORGAN_ROBOTIC
 	organ_flags = ORGAN_SYNTHETIC
 	ru_name = "вестибулярный гироскоп"
+
+/datum/body_modification/organ_adaptive_gland_balance_synthetic
+	item_type = /obj/item/organ/adaptive_gland/balance/synthetic
+	option = list("id" = "synthetic", "label" = "Вестибулярный гироскоп", "cost" = 2, "path" = /obj/item/organ/adaptive_gland/balance/synthetic)
 
 /obj/item/organ/proc/scan_damage(datum/medical_scan/scan)
 	if(organ_flags & ORGAN_FAILING)

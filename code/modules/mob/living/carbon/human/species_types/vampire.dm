@@ -8,8 +8,6 @@
 	mutant_bodyparts = list("mcolor" = "FFFFFF", "mam_tail" = "None", "ears" = "None", "deco_wings" = "None")
 	exotic_bloodtype = "U"
 	use_skintones = USE_SKINTONES_GRAYSCALE_CUSTOM
-	mutant_heart = /obj/item/organ/heart/vampire
-	mutanttongue = /obj/item/organ/tongue/vampire
 	blacklisted = TRUE
 	limbs_id = SPECIES_HUMAN
 	skinned_type = /obj/item/stack/sheet/animalhide/human
@@ -18,6 +16,23 @@
 	inherent_spells = list(/obj/effect/proc_holder/spell/targeted/shapeshift/bat)
 
 
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/vampire),
+			),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart/vampire),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach),
+		),
+	)
 /datum/species/vampire/roundstart
 	id = SPECIES_VAMPIRE_WEAK
 	inherent_spells = null
@@ -152,6 +167,13 @@
 	actions_types = list(/datum/action/item_action/organ_action/vampire_heart)
 	color = "#1C1C1C"
 	installed_signals = list(COMSIG_CARBON_STATUS_TAB = PROC_REF(show_blood_level))
+
+/datum/body_modification/organ_heart_vampire
+	item_type = /obj/item/organ/heart/vampire
+	organ_policy = list(
+		"base" = /obj/item/organ/heart/vampire,
+		"modifications" = list(/datum/organ_modification/reinforced),
+	)
 
 /obj/item/organ/heart/vampire/proc/show_blood_level(mob/living/carbon/body, list/lines)
 	SIGNAL_HANDLER

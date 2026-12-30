@@ -91,6 +91,23 @@
 
 	var/crit_stabilizing_reagent = /datum/reagent/medicine/epinephrine
 
+/datum/body_modification/organ_lungs
+	item_type = /obj/item/organ/lungs
+	group = list(
+		"base" = /obj/item/organ/lungs,
+		"label" = "Лёгкие",
+		"options" = list(list(
+			"id" = "organic",
+			"label" = "Обычные",
+			"cost" = 0,
+		)),
+	)
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs,
+		"modifications" = list(/datum/organ_modification/breathing, /datum/organ_modification/gas_filter),
+		"replacements" = list(/obj/item/organ/lungs),
+	)
+
 /obj/item/organ/lungs/New()
 	. = ..()
 	populate_gas_info()
@@ -537,9 +554,18 @@
 	icon_state = "lungs-c"
 	organ_flags = ORGAN_SYNTHETIC
 	installed_signals = list(COMSIG_CARBON_COOLING_STATUS = PROC_REF(on_cooling_status))
+	ru_name = "система охлаждения"
 	var/is_cooling = FALSE
 	var/cooling_coolant_drain = 5
 	var/next_warn = BLOOD_VOLUME_NORMAL
+	var/cooling_rate = 1
+
+/datum/body_modification/organ_lungs_ipc
+	item_type = /obj/item/organ/lungs/ipc
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/ipc,
+		"modifications" = list(/datum/organ_modification/cooling/economical, /datum/organ_modification/cooling/intensive),
+	)
 
 /obj/item/organ/lungs/ipc/Remove(special = FALSE)
 	. = ..()
@@ -620,9 +646,9 @@
 	if(isnull(volume) || QDELETED(body) || QDELETED(src) || owner != body)
 		return
 	if(difference > 0)
-		body.adjust_bodytemperature(clamp((T0C - body.bodytemperature) * max(efficiency, 0.5) / BODYTEMP_COLD_DIVISOR, BODYTEMP_COOLING_MAX, -SYNTH_ACTIVE_COOLING_MIN_ADJUSTMENT))
+		body.adjust_bodytemperature(cooling_rate * clamp((T0C - body.bodytemperature) * max(efficiency, 0.5) / BODYTEMP_COLD_DIVISOR, BODYTEMP_COOLING_MAX, -SYNTH_ACTIVE_COOLING_MIN_ADJUSTMENT))
 	else
-		body.adjust_bodytemperature(clamp(-difference * max(efficiency, 0.5) / BODYTEMP_HEAT_DIVISOR, SYNTH_ACTIVE_COOLING_MIN_ADJUSTMENT, BODYTEMP_HEATING_MAX))
+		body.adjust_bodytemperature(cooling_rate * clamp(-difference * max(efficiency, 0.5) / BODYTEMP_HEAT_DIVISOR, SYNTH_ACTIVE_COOLING_MIN_ADJUSTMENT, BODYTEMP_HEATING_MAX))
 	if(volume <= next_warn)
 		var/message = "Уровень гидравлической жидкости снизился до [round(volume / BLOOD_VOLUME_NORMAL * 100, 0.1)]%."
 		to_chat(body, volume > BLOOD_VOLUME_BAD ? span_notice(message) : span_warning(message))
@@ -634,6 +660,14 @@
 	icon_state = "lungs-plasma"
 	breathing_class = BREATH_PLASMA
 	maxHealth = INFINITY//I don't understand how plamamen work, so I'm not going to try t give them special lungs atm
+	ru_name = "плазменный фильтр"
+
+/datum/body_modification/organ_lungs_plasmaman
+	item_type = /obj/item/organ/lungs/plasmaman
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/plasmaman,
+		"modifications" = list(/datum/organ_modification/breathing),
+	)
 
 /obj/item/organ/lungs/plasmaman/populate_gas_info()
 	..()
@@ -648,6 +682,10 @@
 
 	var/emp_vulnerability = 1 //The value the severity of emps are divided by to determine the likelihood of permanent damage.
 
+/datum/body_modification/organ_lungs_cybernetic
+	item_type = /obj/item/organ/lungs/cybernetic
+	option = list("id" = "cyber", "label" = "Кибернетические", "cost" = 0, "path" = /obj/item/organ/lungs/cybernetic)
+
 /obj/item/organ/lungs/cybernetic/tier2
 	name = "cybernetic lungs"
 	desc = "A cybernetic version of the lungs found in traditional humanoid entities. Allows for greater intakes of oxygen than organic lungs, requiring slightly less pressure."
@@ -657,6 +695,10 @@
 	safe_breath_max = 100
 	emp_vulnerability = 2
 	smell_sensitivity = 1.5
+
+/datum/body_modification/organ_lungs_cybernetic_tier2
+	item_type = /obj/item/organ/lungs/cybernetic/tier2
+	option = list("id" = "tier2", "label" = "Кибернетические II", "cost" = 1, "path" = /obj/item/organ/lungs/cybernetic/tier2)
 
 /obj/item/organ/lungs/cybernetic/tier3
 	name = "upgraded cybernetic lungs"
@@ -680,6 +722,10 @@
 	cold_level_2_threshold = 140
 	cold_level_3_threshold = 100
 	maxHealth = 550
+
+/datum/body_modification/organ_lungs_cybernetic_tier3
+	item_type = /obj/item/organ/lungs/cybernetic/tier3
+	option = list("id" = "tier3", "label" = "Кибернетические III", "cost" = 2, "path" = /obj/item/organ/lungs/cybernetic/tier3)
 
 /obj/item/organ/lungs/cybernetic/emp_act(severity)
 	. = ..()
@@ -706,6 +752,13 @@
 
 	heat_level_1_threshold = 400 // better adapted for heat, obv. Lavaland standard is 300
 	heat_level_2_threshold = 600 // up 200 from level 1, 1000 is silly but w/e for level 3
+
+/datum/body_modification/organ_lungs_ashwalker
+	item_type = /obj/item/organ/lungs/ashwalker
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/ashwalker,
+		"modifications" = list(/datum/organ_modification/breathing, /datum/organ_modification/heat_exchange),
+	)
 
 /obj/item/organ/lungs/ashwalker/populate_gas_info()
 	// humans usually breathe 21 but require 16/17, so 80% - 1, which is more lenient but it's fine
@@ -754,6 +807,14 @@
 	cold_level_3_threshold = 230
 
 	maxHealth = 250
+	var/plasma_absorption_multiplier = 1
+
+/datum/body_modification/organ_lungs_slime
+	item_type = /obj/item/organ/lungs/slime
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/slime,
+		"modifications" = list(/datum/organ_modification/breathing, /datum/organ_modification/plasma_absorption),
+	)
 
 /obj/item/organ/lungs/slime/populate_gas_info()
 	. = ..()
@@ -768,7 +829,7 @@
 		return
 	var/pressure = breath.return_pressure()
 	var/plasma_pp = PP(breath, GAS_PLASMA)
-	absorb_plasma(0.2 * plasma_pp)
+	absorb_plasma(0.2 * plasma_pp * plasma_absorption_multiplier)
 
 /obj/item/organ/lungs/slime/proc/absorb_plasma(amount)
 	if(!owner || owner.stat == DEAD)
@@ -814,3 +875,81 @@
 		return span_alert("Контур охлаждения неисправен. Активное охлаждение недоступно.")
 	if(damage > high_threshold || (damage && scan.advanced))
 		return span_info("Активное охлаждение [is_cooling ? "включено" : "выключено"].")
+
+/obj/item/organ/lungs/lizard
+	name = "reptilian lungs"
+	desc = "Дыхательный орган рептилии. Сохраняет потребность в кислороде."
+	ru_name = "лёгкие рептилии"
+
+/datum/body_modification/organ_lungs_lizard
+	item_type = /obj/item/organ/lungs/lizard
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/lizard,
+		"modifications" = list(/datum/organ_modification/breathing, /datum/organ_modification/heat_exchange),
+		"replacements" = list(/obj/item/organ/lungs),
+	)
+
+/obj/item/organ/lungs/tracheal
+	name = "tracheal network"
+	desc = "Разветвлённый дыхательный орган насекомого, усваивающий кислород."
+	ru_name = "трахейная сеть"
+
+/datum/body_modification/organ_lungs_tracheal
+	item_type = /obj/item/organ/lungs/tracheal
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/tracheal,
+		"modifications" = list(/datum/organ_modification/breathing, /datum/organ_modification/gas_filter),
+		"replacements" = list(/obj/item/organ/lungs),
+	)
+
+/obj/item/organ/lungs/arachnid
+	name = "book lungs"
+	desc = "Пластинчатый дыхательный орган паукообразного, усваивающий кислород."
+	ru_name = "лёгочные мешки"
+
+/datum/body_modification/organ_lungs_arachnid
+	item_type = /obj/item/organ/lungs/arachnid
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/arachnid,
+		"modifications" = list(/datum/organ_modification/breathing, /datum/organ_modification/reinforced),
+		"replacements" = list(/obj/item/organ/lungs),
+	)
+
+/obj/item/organ/lungs/teshari
+	name = "teshari air sacs"
+	desc = "Компактный дыхательный орган тешари с кислородным газообменом."
+	ru_name = "воздушные мешки тешари"
+
+/datum/body_modification/organ_lungs_teshari
+	item_type = /obj/item/organ/lungs/teshari
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/teshari,
+		"modifications" = list(/datum/organ_modification/breathing, /datum/organ_modification/gas_filter),
+		"replacements" = list(/obj/item/organ/lungs),
+	)
+
+/obj/item/organ/lungs/pod
+	name = "respiratory nodules"
+	desc = "Газообменные ткани растения. Фотосинтез не отменяет потребность этого организма в дыхании."
+	ru_name = "дыхательные клубеньки"
+
+/datum/body_modification/organ_lungs_pod
+	item_type = /obj/item/organ/lungs/pod
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/pod,
+		"modifications" = list(/datum/organ_modification/breathing, /datum/organ_modification/heat_exchange),
+		"replacements" = list(/obj/item/organ/lungs),
+	)
+
+/obj/item/organ/lungs/ethereal
+	name = "electrolytic lungs"
+	desc = "Газообменный орган эфириала. Электрическое питание не заменяет дыхание."
+	ru_name = "электролитические лёгкие"
+
+/datum/body_modification/organ_lungs_ethereal
+	item_type = /obj/item/organ/lungs/ethereal
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/ethereal,
+		"modifications" = list(/datum/organ_modification/breathing, /datum/organ_modification/heat_exchange),
+		"replacements" = list(/obj/item/organ/lungs),
+	)

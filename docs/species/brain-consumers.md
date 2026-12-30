@@ -10,7 +10,7 @@
 
 | Что требуется | Где искать | Что учесть |
 | --- | --- | --- |
-| Состав вида и пустой разъём | [resolve_organ_type и resolve_organ_zone](../../code/modules/mob/living/carbon/human/species_anatomy.dm) | Тип штатного органа может отсутствовать при наличии `consciousness_carrier_type`. Схема вида не подтверждает фактическую установку. |
+| Состав вида и пустой разъём | [resolve_organ_type и resolve_organ_zone](../../code/modules/mob/living/carbon/human/species_anatomy.dm) | Органный тип отсутствует при предметном сокете сознания в `organ_layout`. Адрес доступен через `resolve_organ_socket()`, описание носителя — через `resolve_consciousness_socket()`. Схема вида не подтверждает фактическую установку. |
 | Поля органа, травмы, трансплантат | [getorganslot](../../code/modules/surgery/organs/helpers.dm) и проверка типа | Состояние донора, `organ_flags`, `brain_death`, `decoy_override` и травмы принадлежат органу. Для конкретного подтипа нужна проверка совместимости. |
 | Конкретная деталь и место операции | [get_anatomy_item, get_anatomy_zone и supports_organ_operation](../../code/modules/surgery/organs/helpers.dm) | После ожидания сверить предмет, часть тела и допуск к операции. При локальном попадании использовать `has_brain_in_bodypart()` или `get_organ_in_bodypart()`, если требуются именно свойства органа. |
 | Числовой урон и лечение | [getOrganLoss, adjustOrganLoss и setOrganLoss](../../code/modules/mob/living/carbon/damage_procs.dm) | Отсутствие слота даёт `null`. Ноль означает отсутствие повреждений. `GODMODE` блокирует изменение урона до передачи запроса. Относительный урон и абсолютное значение имеют разные контракты. |

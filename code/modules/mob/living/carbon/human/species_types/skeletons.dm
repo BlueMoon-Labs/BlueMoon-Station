@@ -6,10 +6,9 @@
 	blacklisted = 0
 	sexes = 0
 	meat = /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/skeleton
-	species_traits = list(NOBLOOD,HAS_BONE,NOTRANSSTING)
+	species_traits = list(NOBLOOD,NOLIVER,NOSTOMACH,HAS_BONE,NOTRANSSTING)
 	inherent_traits = list(TRAIT_NOPULSE,TRAIT_STABLEHEART,TRAIT_NOBREATH,TRAIT_RESISTHIGHPRESSURE,TRAIT_RESISTLOWPRESSURE,TRAIT_NOHUNGER,TRAIT_NOTHIRST,TRAIT_RADIMMUNE,TRAIT_EASYDISMEMBER,TRAIT_LIMBATTACHMENT,TRAIT_NOSOFTCRIT,TRAIT_FAKEDEATH, CAN_BE_OPERATED_WITHOUT_PAIN)
 	inherent_biotypes = MOB_MINERAL|MOB_HUMANOID //BLUEMOON EDIT кости без кожи, чистый кальций без плоти, поэтому и MOB_MINERAL
-	mutanttongue = /obj/item/organ/tongue/bone
 	damage_overlay_type = ""//let's not show bloody wounds or burns over bones.
 	disliked_food = NONE
 	liked_food = GROSS | MEAT | RAW | DAIRY
@@ -20,6 +19,12 @@
 	wings_icons = SPECIES_WINGS_SKELETAL
 	balance_point_values = TRUE
 	blacklisted_quirks = list(/datum/quirk/paper_skin)
+
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain/bone_marrow),
+		),
+	)
 
 /datum/species/skeleton/New()
 	if(SSholidays.holidays && SSholidays.holidays[HALLOWEEN]) //skeletons are stronger during the spooky season!

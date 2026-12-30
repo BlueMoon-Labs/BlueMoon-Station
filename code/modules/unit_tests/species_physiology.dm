@@ -6,7 +6,7 @@
 /datum/species/human/test_physiology
 	name = "Test Physiology"
 	id = "test_physiology"
-	organ_layout = list(TEST_SLOT_CORE = /obj/item/organ/test_physiology_core)
+	organ_layout = list(BODY_ZONE_CHEST = list(TEST_SLOT_CORE = new /datum/organ_socket/organ(/obj/item/organ/test_physiology_core)))
 	life_functions = list(COMSIG_CARBON_BIOLOGY = PROC_REF(replace_tick))
 	var/replace_biology = FALSE
 	var/biology_ticks = 0
@@ -146,13 +146,12 @@
 	)
 	for(var/id in GLOB.species_datums)
 		var/datum/species/species = GLOB.species_datums[id]
-		for(var/slot in species.organ_zones)
-			TEST_ASSERT(species.organ_zones[slot] in BODY_ZONE_LIST_ALL, "Неизвестная зона [species.organ_zones[slot]] у [id] для [slot].")
-		if(species.consciousness_carrier_type)
-			TEST_ASSERT(ispath(species.consciousness_carrier_type, /obj/item), "Для [id] нужен путь предмета в слоте разума.")
+		if(species.resolve_consciousness_socket())
 			TEST_ASSERT(species.resolve_organ_zone(ORGAN_SLOT_BRAIN) in BODY_ZONE_LIST_ALL, "У [id] нет зоны для установки предмета.")
-			TEST_ASSERT_NULL(species.organ_layout?[ORGAN_SLOT_BRAIN], "Вид [id] требует и мозг, и заменяющее его устройство.")
-		for(var/slot in species.organ_layout)
+			TEST_ASSERT_NULL(species.resolve_organ_type(ORGAN_SLOT_BRAIN), "Вид [id] требует и мозг, и заменяющее его устройство.")
+		for(var/slot in species.organ_slots())
+			if(!istype(species.resolve_organ_socket(slot).socket, /datum/organ_socket/organ))
+				continue
 			var/obj/item/organ/organ_type = species.resolve_organ_type(slot)
 			TEST_ASSERT(ispath(organ_type, /obj/item/organ), "В схеме [id] для [slot] требуется путь органа.")
 			TEST_ASSERT_EQUAL(initial(organ_type.slot), slot, "Слот [slot] в схеме [id] не совпадает с основным слотом [organ_type].")
@@ -209,9 +208,7 @@
 /datum/unit_test/species_physiology/proc/install_crystal(mob/living/carbon/human/body)
 	var/datum/species/human/variant = new
 	variant.organ_layout = list()
-	variant.consciousness_carrier_type = /obj/item/test_memory_crystal
-	variant.consciousness_carrier_name = "кристалл памяти"
-	variant.organ_zones = list(ORGAN_SLOT_BRAIN = BODY_ZONE_L_ARM)
+	variant.set_organ_socket(ORGAN_SLOT_BRAIN, new /datum/organ_socket/consciousness(/obj/item/test_memory_crystal, display_name = "кристалл памяти"), BODY_ZONE_L_ARM)
 	body.set_species(variant)
 	return body.get_anatomy_item(ORGAN_SLOT_BRAIN)
 
@@ -219,18 +216,21 @@
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
 	var/mob/living/carbon/human/other = allocate(/mob/living/carbon/human)
 	var/datum/species/human/prototype = GLOB.species_datums[SPECIES_HUMAN]
+	var/list/prototype_layout = prototype.organ_layout
+	var/list/body_layout = body.dna.species.organ_layout
 	var/datum/quirk/retractable_claws/quirk = allocate(/datum/quirk/retractable_claws, body)
 	var/obj/item/organ/cyberimp/arm/claws/left/left = body.getorganslot(ORGAN_SLOT_LEFT_ARM_AUG)
 	var/obj/item/organ/cyberimp/arm/claws/right = body.getorganslot(ORGAN_SLOT_RIGHT_ARM_AUG)
 	TEST_ASSERT(istype(left) && istype(right) && right != left, "Квирк не выдал два независимых органа.")
-	TEST_ASSERT(!prototype.organ_layout && !body.dna.species.organ_layout && !other.quirk_organ_layout, "Квирк изменил эталон, базовую схему или другое тело.")
+	TEST_ASSERT(prototype.organ_layout == prototype_layout && body.dna.species.organ_layout == body_layout && !other.quirk_organ_grants, "Квирк изменил эталон, базовую схему или другое тело.")
+	TEST_ASSERT(!prototype.resolve_organ_socket(ORGAN_SLOT_LEFT_ARM_AUG) && !body.dna.species.resolve_organ_socket(ORGAN_SLOT_RIGHT_ARM_AUG), "Квирк записал индивидуальные когти в схему вида.")
 	left.Remove()
 	left.Insert(body)
 	right.setOrganDamage(7)
 	var/obj/item/claw = right.items_list[1]
 	TEST_ASSERT(right.Extend(claw), "Не удалось выпустить когти перед переносом.")
 	quirk.transfer_mob(other)
-	TEST_ASSERT(!body.quirk_organ_layout && !body.getorganslot(ORGAN_SLOT_RIGHT_ARM_AUG) && claw.loc == right, "Старое тело сохранило схему или выпущенные когти.")
+	TEST_ASSERT(!body.quirk_organ_grants && !body.getorganslot(ORGAN_SLOT_RIGHT_ARM_AUG) && claw.loc == right, "Старое тело сохранило схему или выпущенные когти.")
 	TEST_ASSERT(body.getorganslot(ORGAN_SLOT_LEFT_ARM_AUG) == left && left.organ_origin != ORGAN_ORIGIN_QUIRK, "Перенос забрал повторно установленный трансплантат.")
 	TEST_ASSERT(other.getorganslot(ORGAN_SLOT_RIGHT_ARM_AUG) == right && right.damage == 7, "Перенос заменил или вылечил орган.")
 	TEST_ASSERT_NULL(other.getorganslot(ORGAN_SLOT_LEFT_ARM_AUG), "Перенос создал копию чужого трансплантата.")
@@ -246,7 +246,7 @@
 	other.set_species(/datum/species/human)
 	TEST_ASSERT(!other.getorganslot(ORGAN_SLOT_RIGHT_ARM_AUG), "Лечение или повторная смена вида скопировали извлечённые когти.")
 	qdel(quirk)
-	TEST_ASSERT(!other.quirk_organ_layout && !QDELETED(right) && left.owner == body, "Снятие квирка оставило схему или удалило чужой орган.")
+	TEST_ASSERT(!other.quirk_organ_grants && !QDELETED(right) && left.owner == body, "Снятие квирка оставило схему или удалило чужой орган.")
 
 /datum/unit_test/species_physiology/quirk_transformation/Run()
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
@@ -266,7 +266,7 @@
 	TEST_ASSERT(restored.getorganslot(ORGAN_SLOT_RIGHT_ARM_AUG) == right && right.damage == 7, "Превращение заменило или вылечило выданный орган.")
 	TEST_ASSERT_NULL(restored.getorganslot(ORGAN_SLOT_LEFT_ARM_AUG), "Превращение скопировало ранее извлечённый орган.")
 	qdel(quirk)
-	TEST_ASSERT(QDELETED(right) && !QDELETED(left) && !restored.quirk_organ_layout, "После превращения квирк потерял связь со своим органом.")
+	TEST_ASSERT(QDELETED(right) && !QDELETED(left) && !restored.quirk_organ_grants, "После превращения квирк потерял связь со своим органом.")
 
 /datum/unit_test/species_physiology/quirk_sources/Run()
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
@@ -277,8 +277,8 @@
 	TEST_ASSERT(right?.organ_origin == ORGAN_ORIGIN_QUIRK && external.owner == body && external.organ_origin != ORGAN_ORIGIN_QUIRK, "Выдача присвоила или вытеснила чужой орган.")
 	// Второй источник на одном экземпляре квирка, без регистрации нового типа в меню.
 	var/datum/quirk/second = allocate(/datum/quirk/alcohol_tolerance, body)
-	second.organ_layout = quirk.organ_layout.Copy()
-	second.organ_layout[TEST_SLOT_FILTER] = /obj/item/organ/test_physiology_filter
+	second.organ_grants = quirk.organ_grants.Copy()
+	second.organ_grants[TEST_SLOT_FILTER] = /obj/item/organ/test_physiology_filter
 	SEND_SIGNAL(body, COMSIG_CARBON_QUIRK_ORGANS_CHANGED)
 	var/obj/item/organ/test_physiology_filter/filter = body.getorganslot(TEST_SLOT_FILTER)
 	TEST_ASSERT(istype(filter) && filter.organ_origin == ORGAN_ORIGIN_QUIRK, "Квирк не смог добавить собственный слот.")
@@ -287,7 +287,7 @@
 	qdel(quirk)
 	TEST_ASSERT(right.owner == body && body.getorganslot(ORGAN_SLOT_RIGHT_ARM_AUG) == right, "Снятие одного из двух источников заменило орган.")
 	qdel(second)
-	TEST_ASSERT(!body.quirk_organ_layout && QDELETED(right) && QDELETED(filter) && external.owner == body, "Последний источник оставил свой орган или удалил чужой.")
+	TEST_ASSERT(!body.quirk_organ_grants && QDELETED(right) && QDELETED(filter) && external.owner == body, "Последний источник оставил свой орган или удалил чужой.")
 	var/obj/item/organ/cyberimp/arm/mantis_blade/pair = allocate(/obj/item/organ/cyberimp/arm/mantis_blade)
 	TEST_ASSERT(!pair.can_install_automatically(body), "Занятый вторичный слот не препятствует автоматической выдаче.")
 	pair.Insert(body)
@@ -504,7 +504,7 @@
 	var/datum/species/human/test_physiology/form = new
 	var/list/roles = list(ORGAN_SLOT_LUNGS, ORGAN_SLOT_HEART, ORGAN_SLOT_LIVER, ORGAN_SLOT_STOMACH, ORGAN_SLOT_BRAIN)
 	for(var/slot in roles)
-		form.organ_layout[slot] = body.dna.species.resolve_organ_type(slot)
+		form.set_organ_socket(slot, new /datum/organ_socket/organ(body.dna.species.resolve_organ_type(slot)))
 	body.set_species(form)
 	var/obj/item/organ/test_physiology_core/core = body.getorganslot(TEST_SLOT_CORE)
 	TEST_ASSERT_NOTNULL(core, "Переходная схема не получила ядро.")
@@ -513,8 +513,8 @@
 		var/obj/item/organ/previous = body.getorganslot(slot)
 		TEST_ASSERT_NOTNULL(previous, "Слот [slot] исчез до своего этапа.")
 		var/datum/species/human/test_physiology/next = new
-		next.organ_layout = form.organ_layout.Copy()
-		next.organ_layout -= slot
+		next.copy_properties_from(form)
+		next.set_organ_socket(slot, null)
 		body.set_species(next)
 		form = next
 		body.regenerate_organs()
@@ -524,7 +524,7 @@
 		TEST_ASSERT(body.stat != DEAD && body.has_vital_organs(TRUE) && body.can_be_revived(), "Потеря роли [slot] остановила тело с исправным ядром.")
 		for(var/function_signal in core.life_functions)
 			TEST_ASSERT_EQUAL(core.calls[function_signal], tick, "После удаления роли [slot] функция [function_signal] была пропущена или исполнена дважды.")
-	TEST_ASSERT_EQUAL(length(form.organ_roles()), 1, "В окончательной схеме остались лишние роли.")
+	TEST_ASSERT_EQUAL(length(form.organ_slots()), 1, "В окончательной схеме остались лишние роли.")
 
 /datum/unit_test/species_physiology/vital_failure/Run()
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
@@ -728,7 +728,7 @@
 	var/mob/living/carbon/human/donor = allocate(/mob/living/carbon/human)
 	var/mob/living/carbon/human/recipient = allocate(/mob/living/carbon/human)
 	var/datum/species/human/species = new
-	species.organ_layout = list(TEST_SLOT_FILTER = /obj/item/organ/test_physiology_filter)
+	species.organ_layout = list(BODY_ZONE_CHEST = list(TEST_SLOT_FILTER = new /datum/organ_socket/organ(/obj/item/organ/test_physiology_filter)))
 	donor.set_species(species)
 	qdel(donor.getorganslot(TEST_SLOT_FILTER))
 	TEST_ASSERT(donor.regenerate_organs(only_one = TRUE), "Восстановление не нашло нестандартный слот.")

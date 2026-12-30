@@ -31,6 +31,23 @@
 	// Multiplier for both long term and short term ear damage
 	var/damage_multiplier = 1
 
+/datum/body_modification/organ_ears
+	item_type = /obj/item/organ/ears
+	group = list(
+		"base" = /obj/item/organ/ears,
+		"label" = "Уши",
+		"options" = list(list(
+			"id" = "organic",
+			"label" = "Обычные",
+			"cost" = 0,
+		)),
+	)
+	organ_policy = list(
+		"base" = /obj/item/organ/ears,
+		"modifications" = list(/datum/organ_modification/hearing, /datum/organ_modification/regenerative),
+		"replacements" = list(/obj/item/organ/ears),
+	)
+
 /obj/item/organ/ears/on_life()
 	. = ..()
 	// genetic deafness prevents the body from using the ears, even if healthy
@@ -76,6 +93,13 @@
 	zone = BODY_ZONE_CHEST
 	organ_flags = ORGAN_UNREMOVABLE
 
+/datum/body_modification/organ_ears_jelly
+	item_type = /obj/item/organ/ears/jelly
+	organ_policy = list(
+		"base" = /obj/item/organ/ears/jelly,
+		"modifications" = list(/datum/organ_modification/hearing, /datum/organ_modification/reinforced),
+	)
+
 /obj/item/organ/ears/invincible
 	damage_multiplier = 0
 
@@ -108,6 +132,13 @@
 	icon_state = "kitty"
 	damage_multiplier = 2
 
+/datum/body_modification/organ_ears_cat
+	item_type = /obj/item/organ/ears/cat
+	organ_policy = list(
+		"base" = /obj/item/organ/ears/cat,
+		"modifications" = list(/datum/organ_modification/hearing, /datum/organ_modification/reinforced),
+	)
+
 /obj/item/organ/ears/cat/Insert(mob/living/carbon/human/H, special = 0, drop_if_replaced = TRUE)
 	..()
 	if(istype(H))
@@ -131,6 +162,13 @@
 	damage_multiplier = 0.1 //STRONK
 	bang_protect = 1 //Fear me weaklings.
 
+/datum/body_modification/organ_ears_bronze
+	item_type = /obj/item/organ/ears/bronze
+	organ_policy = list(
+		"base" = /obj/item/organ/ears/bronze,
+		"modifications" = list(/datum/organ_modification/reinforced),
+	)
+
 /obj/item/organ/ears/cybernetic
 	name = "cybernetic ears"
 	icon_state = "ears-c"
@@ -138,11 +176,19 @@
 	damage_multiplier = 0.9
 	organ_flags = ORGAN_SYNTHETIC
 
+/datum/body_modification/organ_ears_cybernetic
+	item_type = /obj/item/organ/ears/cybernetic
+	option = list("id" = "cyber", "label" = "Кибернетические", "cost" = 0, "path" = /obj/item/organ/ears/cybernetic)
+
 /obj/item/organ/ears/cybernetic/upgraded
 	name = "upgraded cybernetic ears"
 	icon_state = "ears-c-u"
 	desc = "an advanced cybernetic ear, surpassing the performance of organic ears"
 	damage_multiplier = 0.5
+
+/datum/body_modification/organ_ears_cybernetic_upgraded
+	item_type = /obj/item/organ/ears/cybernetic/upgraded
+	option = list("id" = "upgraded", "label" = "Улучшенные", "cost" = 1, "path" = /obj/item/organ/ears/cybernetic/upgraded)
 
 /obj/item/organ/ears/cybernetic/emp_act(severity)
 	. = ..()
@@ -158,6 +204,14 @@
 	slot = ORGAN_SLOT_EARS
 	gender = PLURAL
 	organ_flags = ORGAN_SYNTHETIC
+	ru_name = "слуховые сенсоры"
+
+/datum/body_modification/organ_ears_ipc
+	item_type = /obj/item/organ/ears/ipc
+	organ_policy = list(
+		"base" = /obj/item/organ/ears/ipc,
+		"modifications" = list(/datum/organ_modification/hearing, /datum/organ_modification/reinforced),
+	)
 
 /obj/item/organ/ears/ipc/emp_act(severity)
 	. = ..()
@@ -203,3 +257,16 @@
 		return span_alert("Слух отсутствует из-за генетической глухоты.")
 	if(HAS_TRAIT(owner, TRAIT_DEAF))
 		return span_alert("Слух отсутствует.")
+
+/obj/item/organ/ears/teshari
+	name = "teshari auditory organ"
+	desc = "Слуховой орган тешари. Повреждение или отказ ограничивают использование сонара."
+	ru_name = "слуховой орган тешари"
+
+/datum/body_modification/organ_ears_teshari
+	item_type = /obj/item/organ/ears/teshari
+	organ_policy = list(
+		"base" = /obj/item/organ/ears/teshari,
+		"modifications" = list(/datum/organ_modification/hearing, /datum/organ_modification/regenerative),
+		"replacements" = list(/obj/item/organ/ears),
+	)

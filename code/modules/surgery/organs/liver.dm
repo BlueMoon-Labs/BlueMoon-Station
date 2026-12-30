@@ -31,6 +31,23 @@
 	var/operated = FALSE	//whether we can still have our damages fixed through surgery
 	food_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/iron = 5)
 
+/datum/body_modification/organ_liver
+	item_type = /obj/item/organ/liver
+	group = list(
+		"base" = /obj/item/organ/liver,
+		"label" = "Печень",
+		"options" = list(list(
+			"id" = "organic",
+			"label" = "Обычная",
+			"cost" = 0,
+		)),
+	)
+	organ_policy = list(
+		"base" = /obj/item/organ/liver,
+		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/regenerative),
+		"replacements" = list(/obj/item/organ/liver),
+	)
+
 /obj/item/organ/liver/on_life(seconds, times_fired, processed = NONE)
 	. = ..()
 	if(!. || !owner || (processed & ORGAN_TICK_METABOLIZED))
@@ -94,6 +111,13 @@
 	zone = BODY_ZONE_CHEST
 	organ_flags = ORGAN_UNREMOVABLE
 
+/datum/body_modification/organ_liver_slime
+	item_type = /obj/item/organ/liver/slime
+	organ_policy = list(
+		"base" = /obj/item/organ/liver/slime,
+		"modifications" = list(/datum/organ_modification/reinforced, /datum/organ_modification/regenerative),
+	)
+
 /obj/item/organ/liver/slime/on_life(seconds, times_fired, processed = NONE)
 	. = ..()
 	if(!. || !owner || !ishuman(owner))
@@ -123,15 +147,38 @@
 	desc = "A mutant liver designed to handle the unique diet of a flyperson."
 	alcohol_tolerance = 0.007 //flies eat vomit, so a lower alcohol tolerance is perfect!
 
+/datum/body_modification/organ_liver_fly
+	item_type = /obj/item/organ/liver/fly
+	organ_policy = list(
+		"base" = /obj/item/organ/liver/fly,
+		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/reinforced),
+	)
+
 /obj/item/organ/liver/plasmaman
 	name = "reagent processing crystal"
 	icon_state = "liver-p"
 	desc = "A large crystal that is somehow capable of metabolizing chemicals, these are found in plasmamen."
+	ru_name = "реагентный кристалл"
+
+/datum/body_modification/organ_liver_plasmaman
+	item_type = /obj/item/organ/liver/plasmaman
+	organ_policy = list(
+		"base" = /obj/item/organ/liver/plasmaman,
+		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/reinforced),
+	)
 
 /obj/item/organ/liver/ipc
 	name = "reagent processing liver"
 	icon_state = "liver-c"
 	organ_flags = ORGAN_SYNTHETIC // BLUEMOON ADD - органы синтетиков не должны гнить и должны быть подвержены ЭМИ
+	ru_name = "реагентный процессор"
+
+/datum/body_modification/organ_liver_ipc
+	item_type = /obj/item/organ/liver/ipc
+	organ_policy = list(
+		"base" = /obj/item/organ/liver/ipc,
+		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/reinforced),
+	)
 
 // BLUEMOON ADD START - шанс на перманентный выход из строя
 /obj/item/organ/liver/ipc/emp_act(severity)
@@ -158,6 +205,10 @@
 
 	var/emp_vulnerability = 1 //The value the severity of emps are divided by to determine the likelihood of permanent damage.
 
+/datum/body_modification/organ_liver_cybernetic
+	item_type = /obj/item/organ/liver/cybernetic
+	option = list("id" = "cyber", "label" = "Кибернетическая", "cost" = 0, "path" = /obj/item/organ/liver/cybernetic)
+
 /obj/item/organ/liver/cybernetic/tier2
 	name = "cybernetic liver"
 	icon_state = "liver-c-u"
@@ -166,6 +217,10 @@
 	toxTolerance = 2 * LIVER_DEFAULT_TOX_TOLERANCE //6 units of toxin purging
 	toxLethality = 0.8 * LIVER_DEFAULT_TOX_LETHALITY //20% less damage than a normal liver
 	emp_vulnerability = 2
+
+/datum/body_modification/organ_liver_cybernetic_tier2
+	item_type = /obj/item/organ/liver/cybernetic/tier2
+	option = list("id" = "tier2", "label" = "Кибернетическая II", "cost" = 1, "path" = /obj/item/organ/liver/cybernetic/tier2)
 
 /obj/item/organ/liver/cybernetic/tier3
 	name = "upgraded cybernetic liver"
@@ -176,6 +231,10 @@
 	toxTolerance = 5 * LIVER_DEFAULT_TOX_TOLERANCE //15 units of toxin purging
 	toxLethality = 0.4 * LIVER_DEFAULT_TOX_LETHALITY //60% less damage than a normal liver
 	emp_vulnerability = 3
+
+/datum/body_modification/organ_liver_cybernetic_tier3
+	item_type = /obj/item/organ/liver/cybernetic/tier3
+	option = list("id" = "tier3", "label" = "Кибернетическая III", "cost" = 2, "path" = /obj/item/organ/liver/cybernetic/tier3)
 
 /obj/item/organ/liver/cybernetic/emp_act(severity)
 	. = ..()
@@ -197,3 +256,94 @@
 	if(damage && scan.advanced)
 		return span_info("Метаболизм препаратов сохранён.")
 	return ..()
+
+/obj/item/organ/liver/lizard
+	name = "reptilian liver"
+	desc = "Орган переработки реагентов рептилии."
+	ru_name = "печень рептилии"
+
+/datum/body_modification/organ_liver_lizard
+	item_type = /obj/item/organ/liver/lizard
+	organ_policy = list(
+		"base" = /obj/item/organ/liver/lizard,
+		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/reinforced),
+		"replacements" = list(/obj/item/organ/liver),
+	)
+
+/obj/item/organ/liver/insect
+	name = "hemolymph filter"
+	desc = "Орган переработки реагентов и фильтрации гемолимфы. Не устраняет видовую чувствительность к инсектицидам."
+	ru_name = "фильтр гемолимфы"
+
+/datum/body_modification/organ_liver_insect
+	item_type = /obj/item/organ/liver/insect
+	organ_policy = list(
+		"base" = /obj/item/organ/liver/insect,
+		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/reinforced),
+		"replacements" = list(/obj/item/organ/liver),
+	)
+
+/obj/item/organ/liver/pod
+	name = "nutrient filter"
+	desc = "Живая растительная ткань, перерабатывающая растворённые вещества."
+	ru_name = "питательный фильтр"
+
+/datum/body_modification/organ_liver_pod
+	item_type = /obj/item/organ/liver/pod
+	organ_policy = list(
+		"base" = /obj/item/organ/liver/pod,
+		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/regenerative),
+		"replacements" = list(/obj/item/organ/liver),
+	)
+
+/obj/item/organ/liver/mushroom
+	name = "fungal enzyme sac"
+	desc = "Ферментная ткань гриба. Не обеспечивает фотосинтез."
+	ru_name = "грибной ферментный мешок"
+
+/datum/body_modification/organ_liver_mushroom
+	item_type = /obj/item/organ/liver/mushroom
+	organ_policy = list(
+		"base" = /obj/item/organ/liver/mushroom,
+		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/regenerative),
+		"replacements" = list(/obj/item/organ/liver),
+	)
+
+/obj/item/organ/liver/ethereal
+	name = "electrolyte processor"
+	desc = "Биологический орган эфириала, перерабатывающий реагенты."
+	ru_name = "электролитический процессор"
+
+/datum/body_modification/organ_liver_ethereal
+	item_type = /obj/item/organ/liver/ethereal
+	organ_policy = list(
+		"base" = /obj/item/organ/liver/ethereal,
+		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/reinforced),
+		"replacements" = list(/obj/item/organ/liver),
+	)
+
+/obj/item/organ/liver/crystal
+	name = "crystalline reagent matrix"
+	desc = "Реагентная матрица кристаллического организма. Сохраняет его особые реакции на вещества."
+	ru_name = "кристаллическая реагентная матрица"
+
+/datum/body_modification/organ_liver_crystal
+	item_type = /obj/item/organ/liver/crystal
+	organ_policy = list(
+		"base" = /obj/item/organ/liver/crystal,
+		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/reinforced),
+		"replacements" = list(/obj/item/organ/liver),
+	)
+
+/obj/item/organ/liver/golem
+	name = "mineral reagent matrix"
+	desc = "Матрица обработки реагентов материального тела. Не является новым носителем личности."
+	ru_name = "минеральная реагентная матрица"
+
+/datum/body_modification/organ_liver_golem
+	item_type = /obj/item/organ/liver/golem
+	organ_policy = list(
+		"base" = /obj/item/organ/liver/golem,
+		"modifications" = list(/datum/organ_modification/reinforced),
+		"replacements" = list(/obj/item/organ/liver),
+	)

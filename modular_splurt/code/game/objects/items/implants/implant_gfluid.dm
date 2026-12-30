@@ -7,6 +7,10 @@
 	// Custom action for extra customization
 	actions_types = list(/datum/action/item_action/genital_fluid_infuse)
 
+/datum/body_modification/implant_genital_fluid
+	item_type = /obj/item/implant/genital_fluid
+	implant = list("id" = "genital_fluid", "label" = "Жидкостный индуктор", "desc" = "Позволяет вырабатывать генитальную жидкость заданного реагента. (груди)", "cost" = 0, "path" = /obj/item/implant/genital_fluid)
+
 // Implant flavor text
 /obj/item/implant/genital_fluid/get_data()
 	var/dat = {"<b>Implant Specifications:</b><BR>

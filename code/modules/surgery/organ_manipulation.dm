@@ -297,7 +297,7 @@
 	var/list/anchors = list()
 	var/list/sockets = list()
 	if(current_type == TYPE_EXTRACT)
-		for(var/slot in target.dna?.species?.organ_sockets)
+		for(var/slot in target.anatomy_devices)
 			var/datum/component/organ_socket/socket = target.get_organ_socket(slot)
 			var/obj/item/device = socket?.item
 			var/zone = target.dna.species.resolve_organ_zone(slot)

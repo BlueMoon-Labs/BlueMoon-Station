@@ -14,14 +14,16 @@
 	var/snapshot_contents
 	// Предмет сам запрещает утилизацию штатного носителя при очистке анатомии.
 	var/preserve_on_clear = FALSE
+	var/prepare_starting
+	var/check_occupied
 
 // Ссылки на процедуры принадлежат предмету. Компонент связывает их с телом.
-/datum/component/consciousness_carrier/Initialize(brain_operations = NONE, check_install, connect, disconnect, read_damage, change_damage, check_functional, display_name, snapshot_contents, preserve_on_clear = FALSE)
+/datum/component/consciousness_carrier/Initialize(brain_operations = NONE, check_install, connect, disconnect, read_damage, change_damage, check_functional, display_name, snapshot_contents, preserve_on_clear = FALSE, prepare_starting, check_occupied)
 	if(!isitem(parent) || !check_install || !connect || !disconnect)
 		return COMPONENT_INCOMPATIBLE
 	if(!!read_damage != !!change_damage)
 		return COMPONENT_INCOMPATIBLE
-	for(var/handler in list(check_install, connect, disconnect, read_damage, change_damage, check_functional, snapshot_contents))
+	for(var/handler in list(check_install, connect, disconnect, read_damage, change_damage, check_functional, snapshot_contents, prepare_starting, check_occupied))
 		if(handler && !hascall(parent, handler))
 			return COMPONENT_INCOMPATIBLE
 	src.brain_operations = brain_operations
@@ -34,6 +36,15 @@
 	src.display_name = display_name
 	src.snapshot_contents = snapshot_contents
 	src.preserve_on_clear = preserve_on_clear
+	src.prepare_starting = prepare_starting
+	src.check_occupied = check_occupied
+
+// Подготовка и проверка личности принадлежат предмету; неизвестный носитель сохраняем.
+/datum/component/consciousness_carrier/proc/prepare_starting_item(mob/living/carbon/host)
+	return !QDELETED(parent) && !body && !changing_connection && prepare_starting && call(parent, prepare_starting)(host)
+
+/datum/component/consciousness_carrier/proc/can_discard_starting_item()
+	return !QDELETED(parent) && !body && !changing_connection && check_occupied && !call(parent, check_occupied)()
 
 /datum/component/consciousness_carrier/UnregisterFromParent()
 	var/mob/living/carbon/host = body
@@ -280,9 +291,10 @@
 
 /mob/living/carbon/proc/create_consciousness_carrier()
 	var/datum/species/species = dna?.species
-	if(!species?.consciousness_carrier_type || consciousness_carrier)
+	var/datum/organ_socket/consciousness/socket = species?.resolve_consciousness_socket()
+	if(!socket || consciousness_carrier)
 		return FALSE
-	var/obj/item/item = species.make_consciousness_carrier(src)
+	var/obj/item/item = socket.create_item(src)
 	if(!install_consciousness_carrier(item, FALSE))
 		if(!QDELETED(item) && item.loc == src && !item.GetComponent(/datum/component/consciousness_carrier)?.body)
 			qdel(item)

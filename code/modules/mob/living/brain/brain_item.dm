@@ -35,6 +35,79 @@
 /obj/item/organ/brain/remove_for_transformation()
 	return Remove(TRUE, TRUE)
 
+// Один физический носитель в черепе: сохраняет личность, травмы и предел прочности обычного мозга.
+/obj/item/organ/brain/bone_marrow
+	name = "awakened bone marrow"
+	desc = "Пробуждённый костный мозг. Поддерживает сознание скелета, восприятие мира и речь через резонанс костей."
+	icon_state = "tonguebone"
+	ru_name = "пробуждённый костный мозг"
+	ru_name_capital = "Пробуждённый костный мозг"
+	life_functions = list(COMSIG_CARBON_METABOLISM = PROC_REF(metabolize_reagents))
+	installed_signals = list(
+		COMSIG_CARBON_QUERY_SENSE = PROC_REF(offer_sense),
+		COMSIG_CARBON_SENSE_IMPACT = PROC_REF(on_sense_impact),
+	)
+	var/deaf_until = 0
+
+/obj/item/organ/brain/bone_marrow/Insert(mob/living/carbon/C, special = 0, no_id_transfer = FALSE, drop_if_replaced = TRUE)
+	. = ..()
+	if(.)
+		name = initial(name)
+		C.update_tint()
+		C.update_sight()
+
+/obj/item/organ/brain/bone_marrow/Remove(special = FALSE, no_id_transfer = FALSE)
+	. = ..()
+	var/mob/living/carbon/body = .
+	if(!QDELETED(body))
+		body.update_tint()
+		body.update_sight()
+
+/obj/item/organ/brain/bone_marrow/applyOrganDamage(d, maximum = maxHealth)
+	. = ..()
+	if(!QDELETED(owner))
+		owner.update_tint()
+
+/obj/item/organ/brain/bone_marrow/proc/offer_sense(mob/living/carbon/body, role, datum/language/language)
+	SIGNAL_HANDLER
+	if(QDELETED(src) || owner != body || (role != ORGAN_SLOT_EYES && role != ORGAN_SLOT_EARS && role != ORGAN_SLOT_TONGUE))
+		return
+	. = COMPONENT_SENSE_PRESENT
+	if(brain_death || (organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)))
+		return
+	switch(role)
+		if(ORGAN_SLOT_EYES)
+			return . | COMPONENT_SENSE_AVAILABLE
+		if(ORGAN_SLOT_EARS)
+			if(world.time >= deaf_until && !HAS_TRAIT(body, TRAIT_DEAF))
+				return . | COMPONENT_SENSE_AVAILABLE
+		if(ORGAN_SLOT_TONGUE)
+			if(!language || is_type_in_typecache(language, GLOB.articulated_languages))
+				return . | COMPONENT_SENSE_AVAILABLE
+
+/obj/item/organ/brain/bone_marrow/proc/on_sense_impact(mob/living/carbon/body, role, strength, duration)
+	SIGNAL_HANDLER
+	if(owner != body || QDELETED(src) || (organ_flags & ORGAN_FAILING))
+		return
+	if(role == ORGAN_SLOT_EYES && strength > 0)
+		body.blind_eyes(strength)
+		body.blur_eyes(strength * 3)
+	else if(role == ORGAN_SLOT_EARS)
+		deaf_until = max(deaf_until, world.time + max(0, duration))
+
+/obj/item/organ/brain/bone_marrow/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
+	return ..() && !body.getorganslot(ORGAN_SLOT_LIVER)
+
+/obj/item/organ/brain/bone_marrow/fully_heal_organ(admin_revive)
+	deaf_until = 0
+	. = ..()
+	if(!QDELETED(owner))
+		owner.update_tint()
+
+// Реагенты действуют и выводятся без отдельной печени; бесплатной фильтрации токсинов нет.
+/obj/item/organ/brain/bone_marrow/proc/metabolize_reagents(mob/living/carbon/body, delta_time, times_fired, function_signal, datum/subject)
+	body.reagents?.metabolize(body, delta_time, times_fired, can_overdose = TRUE)
+
 /obj/item/organ/brain/contains_identity()
 	return !!(brainmob?.mind || brainmob?.key)
 

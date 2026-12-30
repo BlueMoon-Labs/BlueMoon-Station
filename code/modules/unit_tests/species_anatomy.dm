@@ -1,6 +1,190 @@
 /datum/unit_test/species_anatomy
 	abstract_type = /datum/unit_test/species_anatomy
 
+/datum/unit_test/species_anatomy/layout_contract/Run()
+	for(var/datum/species/species_type as anything in subtypesof(/datum/species))
+		var/datum/species/form = allocate(species_type)
+		TEST_ASSERT(islist(form.organ_layout), "У [species_type] отсутствует полная схема органов.")
+		for(var/slot in form.organ_slots())
+			var/datum/organ_slot/place = form.resolve_organ_socket(slot)
+			var/datum/organ_socket/socket = place.socket
+			TEST_ASSERT(istype(socket) && place.limb_id && (place.zone in BODY_ZONE_LIST_ALL || place.zone == "abstract"), "Сокет [species_type] в роли [slot] не имеет корректного физического адреса.")
+			TEST_ASSERT(!socket.item_type || ispath(socket.item_type, /obj/item), "Штатный предмет [species_type] в роли [slot] не является путём предмета.")
+			TEST_ASSERT(!socket.item_type || socket.accepts_type(socket.item_type), "Сокет [species_type] не принимает свой штатный предмет в роли [slot].")
+			if(istype(socket, /datum/organ_socket/consciousness))
+				TEST_ASSERT(slot == ORGAN_SLOT_BRAIN && !form.resolve_organ_type(slot), "Носитель сознания [species_type] конфликтует с органной ролью [slot].")
+
+/datum/unit_test/species_anatomy/nested_layout/Run()
+	var/datum/species/human/original = allocate(/datum/species/human)
+	var/datum/species/human/copied = allocate(/datum/species/human)
+	var/datum/species/human/prototype = GLOB.species_datums[SPECIES_HUMAN]
+	var/datum/organ_slot/mouth = original.resolve_organ_socket(ORGAN_SLOT_TONGUE)
+	var/datum/organ_slot/eyes = original.resolve_organ_socket(ORGAN_SLOT_EYES)
+	TEST_ASSERT(mouth.limb_id == BODY_ZONE_HEAD && mouth.zone == BODY_ZONE_PRECISE_MOUTH, "Вложенный рот потерял принадлежность голове или точную зону доступа.")
+	TEST_ASSERT(eyes.limb_id == BODY_ZONE_HEAD && eyes.zone == BODY_ZONE_PRECISE_EYES, "Вложенные глаза потеряли принадлежность голове или точную зону доступа.")
+	copied.copy_properties_from(original)
+	copied.set_organ_socket(ORGAN_SLOT_TONGUE, mouth.socket, BODY_ZONE_CHEST)
+	TEST_ASSERT(copied.resolve_organ_socket(ORGAN_SLOT_TONGUE).limb_id == BODY_ZONE_CHEST && copied.resolve_organ_zone(ORGAN_SLOT_TONGUE) == BODY_ZONE_CHEST, "Изменение копии не перестроило физический адрес сокета.")
+	TEST_ASSERT(original.resolve_organ_zone(ORGAN_SLOT_TONGUE) == BODY_ZONE_PRECISE_MOUTH && prototype.resolve_organ_zone(ORGAN_SLOT_TONGUE) == BODY_ZONE_PRECISE_MOUTH, "Изменение копии затронуло исходную схему или эталон вида.")
+	copied.set_organ_socket(ORGAN_SLOT_TONGUE, null)
+	TEST_ASSERT(!copied.resolve_organ_socket(ORGAN_SLOT_TONGUE) && copied.resolve_organ_socket(ORGAN_SLOT_EYES), "Удаление листа затронуло соседний сокет.")
+	TEST_ASSERT(original.resolve_organ_socket(ORGAN_SLOT_TONGUE) == mouth, "Копия инвалидировала индекс исходного вида.")
+
+/datum/unit_test/species_anatomy/accepted_types/Run()
+	var/list/allowed = list(/obj/item/mmi, /obj/item/test_memory_crystal)
+	var/datum/organ_socket/consciousness/socket = allocate(/datum/organ_socket/consciousness, /obj/item/mmi/posibrain, FALSE, allowed)
+	allowed.Cut()
+	TEST_ASSERT(socket.accepts_type(/obj/item/mmi/posibrain) && socket.accepts_type(/obj/item/test_memory_crystal), "Список совместимости потерял семейство, его подтип или независимую копию списка.")
+	TEST_ASSERT(!socket.accepts_type(/obj/item/pen) && !socket.accepts_type(/datum/species), "Список совместимости принял посторонний предмет или путь не предмета.")
+	var/datum/organ_socket/consciousness/closed = allocate(/datum/organ_socket/consciousness, /obj/item/mmi/posibrain, FALSE, list())
+	TEST_ASSERT(!closed.accepts_type(/obj/item/mmi/posibrain), "Пустой список разрешил штатный тип вопреки явному запрету.")
+	var/datum/organ_socket/consciousness/default_socket = allocate(/datum/organ_socket/consciousness, /obj/item/mmi)
+	TEST_ASSERT(default_socket.accepts_type(/obj/item/mmi/posibrain) && !default_socket.accepts_type(/obj/item/test_memory_crystal), "Неявная совместимость перестала следовать штатному типу.")
+
+/datum/unit_test/species_anatomy/alternate_carrier/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	var/datum/species/human/form = new
+	form.set_organ_socket(ORGAN_SLOT_BRAIN, new /datum/organ_socket/consciousness/posibrain(accepted_types = list(/obj/item/mmi, /obj/item/test_memory_crystal)))
+	body.set_species(form)
+	var/obj/item/mmi/posibrain/stock = body.consciousness_carrier
+	TEST_ASSERT(istype(stock), "Сокет с несколькими семействами не создал штатный позитронный мозг.")
+	TEST_ASSERT(body.remove_consciousness_carrier(FALSE) == stock, "Штатный носитель не извлекается.")
+	allocated += stock
+	var/obj/item/pen/incompatible = allocate(/obj/item/pen)
+	TEST_ASSERT(!body.install_consciousness_carrier(incompatible, FALSE) && !body.consciousness_carrier, "Несовместимый предмет занял место сознания.")
+	var/obj/item/test_memory_crystal/crystal = allocate(/obj/item/test_memory_crystal)
+	TEST_ASSERT(body.install_consciousness_carrier(crystal, FALSE) && crystal.connected, "Второе разрешённое семейство не подключилось через собственный жизненный цикл.")
+	TEST_ASSERT(body.remove_consciousness_carrier(FALSE) == crystal && !crystal.connected, "Извлечение альтернативного носителя сохранило подключение.")
+	TEST_ASSERT(body.install_consciousness_carrier(stock, FALSE) && body.consciousness_carrier == stock, "Разрешённый подтип ММИ не установился после альтернативного носителя.")
+
+/datum/unit_test/species_anatomy/device_choice_compatibility/Run()
+	var/datum/preferences/prefs = allocate(/datum/preferences)
+	prefs.pref_species = allocate(/datum/species/ipc)
+	prefs.pref_species.set_organ_socket(ORGAN_SLOT_BRAIN, new /datum/organ_socket/consciousness/posibrain(accepted_types = list(/obj/item/mmi/posibrain)))
+	TEST_ASSERT(!prefs.body_mod_organ_locked(ORGAN_SLOT_BRAIN) && prefs.body_mod_organ_option(ORGAN_SLOT_BRAIN, "positronic"), "Ограничение одним подтипом заблокировало совместимый выбор в редакторе.")
+	TEST_ASSERT(!prefs.body_mod_organ_option(ORGAN_SLOT_BRAIN, "mmi"), "Редактор предложил ММИ за пределами списка совместимости.")
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	var/datum/species/ipc/form = new
+	form.copy_properties_from(prefs.pref_species)
+	body.set_species(form)
+	var/datum/player_panel/panel = allocate(/datum/player_panel, body)
+	var/list/choices = panel.anatomy_device_options()[ORGAN_SLOT_BRAIN]
+	TEST_ASSERT_EQUAL(length(choices), 1, "Админская панель не отфильтровала несовместимые носители.")
+	TEST_ASSERT_EQUAL(choices[1]["path"], "/obj/item/mmi/posibrain", "Админская панель оставила несовместимый тип вместо позитронного мозга.")
+
+/datum/unit_test/species_anatomy/relocated_item_socket/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/ipc)
+	var/obj/item/stock_parts/cell/battery = body.get_anatomy_item(ORGAN_SLOT_POWER_CELL)
+	allocated += battery
+	battery.charge = 123
+	var/obj/item/bodypart/arm = body.get_bodypart(BODY_ZONE_R_ARM)
+	allocated += arm
+	arm.drop_limb()
+	var/datum/species/ipc/form = new
+	form.set_organ_socket(ORGAN_SLOT_POWER_CELL, form.resolve_organ_socket(ORGAN_SLOT_POWER_CELL).socket, BODY_ZONE_R_ARM)
+	body.set_species(form)
+	TEST_ASSERT(!body.get_anatomy_item(ORGAN_SLOT_POWER_CELL) && !QDELETED(battery) && battery.loc == get_turf(body) && battery.charge == 123, "Перенос сокета в отсутствующую руку оставил подключённую батарею, удалил её или изменил заряд.")
+	TEST_ASSERT(arm.attach_limb(body) && body.get_organ_socket(ORGAN_SLOT_POWER_CELL).install(battery), "Батарея не устанавливается в перенесённый сокет после возврата руки.")
+	TEST_ASSERT(body.get_anatomy_item(ORGAN_SLOT_POWER_CELL) == battery && battery.charge == 123, "Перенесённый сокет создал или зарядил другой экземпляр батареи.")
+
+/datum/unit_test/species_anatomy/right_arm_cord/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/doctor = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/ipc)
+	TEST_ASSERT(!body.dna.species.resolve_organ_socket(ORGAN_SLOT_RIGHT_ARM_AUG), "В штатной схеме неожиданно появился второй зарядник.")
+	var/obj/item/organ/cyberimp/arm/power_cord/cord = body.getorganslot(ORGAN_SLOT_LEFT_ARM_AUG)
+	TEST_ASSERT(istype(cord), "Тело не получило штатный левый зарядник.")
+	allocated += cord
+	cord.Remove(TRUE)
+	cord.forceMove(get_turf(body))
+	var/obj/item/screwdriver/tool = allocate(/obj/item/screwdriver)
+	cord.screwdriver_act(doctor, tool)
+	TEST_ASSERT(cord.slot == ORGAN_SLOT_RIGHT_ARM_AUG && cord.can_insert_into_zone(BODY_ZONE_R_ARM, body), "Отвёртка не перенастроила зарядник для правой руки.")
+	cord.setOrganDamage(7)
+	var/obj/item/bodypart/right = body.get_bodypart(BODY_ZONE_R_ARM)
+	TEST_ASSERT(right.install_module(cord, LIMB_SOCKET_AUGMENT), "Правое физическое гнездо отказало из-за отсутствия зарядника в штатном дереве.")
+	body.set_species(/datum/species/ipc)
+	body.regenerate_organs()
+	TEST_ASSERT(right.module_at(LIMB_SOCKET_AUGMENT) == cord && cord.owner == body && cord.damage == 7 && cord.zone == BODY_ZONE_R_ARM, "Смена вида переместила, заменила или вылечила правый зарядник.")
+	TEST_ASSERT(!body.getorganslot(ORGAN_SLOT_LEFT_ARM_AUG), "Смена вида или лечение скопировали извлечённый штатный зарядник.")
+	TEST_ASSERT(SEND_SIGNAL(body, COMSIG_LIVING_POWER_CAPABILITIES) & POWER_CAP_CORD, "Правый зарядник не подключил функцию зарядки к телу.")
+
+/datum/unit_test/species_anatomy/skeleton_senses/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/skeleton)
+	var/obj/item/organ/brain/bone_marrow/marrow = body.getorganslot(ORGAN_SLOT_BRAIN)
+	TEST_ASSERT(istype(marrow), "Скелет не получил физический костный мозг.")
+	TEST_ASSERT_EQUAL(length(body.internal_organs), 1, "Скелет сохранил обычные внутренние органы.")
+	TEST_ASSERT(!body.needs_heart() && !body.requires_heart_for_revival(), "Скелет требует отсутствующее сердце.")
+	TEST_ASSERT(body.can_hear() && body.get_total_tint() < TINT_BLIND && body.could_speak_language(/datum/language/common), "Костный мозг не обеспечивает зрение, слух и речь.")
+	TEST_ASSERT(body.get_eye_protection() < 1 && body.get_ear_protection() < 1, "Отсутствие отдельных глаз и ушей дало полную защиту от вспышек и звука.")
+	var/list/speech = list()
+	speech.len = SPEECH_LANGUAGE
+	speech[SPEECH_MESSAGE] = "gdntke"
+	speech[SPEECH_LANGUAGE] = /datum/language/common
+	body.handle_tongueless_speech(body, speech)
+	TEST_ASSERT_EQUAL(speech[SPEECH_MESSAGE], "gdntke", "Скелет говорит с искажением от отсутствующего языка.")
+	ADD_TRAIT(body, TRAIT_DEAF, REF(src))
+	TEST_ASSERT(!body.can_hear(), "Костный мозг обошёл глухоту.")
+	REMOVE_TRAIT(body, TRAIT_DEAF, REF(src))
+	TEST_ASSERT(body.soundbang_act() > 0 && !body.can_hear(), "Звуковой удар не оглушил восприятие костного мозга.")
+	marrow.fully_heal_organ(TRUE)
+	TEST_ASSERT(body.can_hear(), "Лечение костного мозга не сняло временную глухоту.")
+	marrow.setOrganDamage(marrow.maxHealth)
+	TEST_ASSERT(!body.has_vital_organs(TRUE) && !body.can_hear() && body.get_total_tint() >= TINT_BLIND && !body.could_speak_language(/datum/language/common), "Отказ костного мозга сохранил его функции.")
+
+/datum/unit_test/species_anatomy/skeleton_identity/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/skeleton)
+	body.mind_initialize()
+	var/datum/mind/person = body.mind
+	allocated += person
+	var/obj/item/organ/brain/bone_marrow/marrow = body.getorganslot(ORGAN_SLOT_BRAIN)
+	marrow.Remove()
+	allocated += marrow
+	TEST_ASSERT(body.stat == DEAD && marrow.brainmob?.mind == person && !body.mind, "Извлечение костного мозга не сохранило физическую личность или не остановило тело.")
+	TEST_ASSERT(!body.can_hear() && !(SEND_SIGNAL(body, COMSIG_CARBON_QUERY_SENSE, ORGAN_SLOT_EYES) & COMPONENT_SENSE_AVAILABLE), "После извлечения остались функции органа.")
+	body.regenerate_organs()
+	TEST_ASSERT_EQUAL(length(body.internal_organs), 0, "Обычное лечение создало костный мозг или обычные органы.")
+	var/mob/living/carbon/human/recipient = allocate(/mob/living/carbon/human)
+	recipient.set_species(/datum/species/skeleton/space)
+	TEST_ASSERT(marrow.Insert(recipient), "Физический костный мозг не пересаживается в другое костное тело.")
+	TEST_ASSERT(recipient.mind == person && person.current == recipient && !marrow.brainmob && recipient.getorganslot(ORGAN_SLOT_BRAIN) == marrow, "Пересадка костного мозга потеряла личность.")
+	TEST_ASSERT(recipient.can_hear() && recipient.get_total_tint() < TINT_BLIND, "Пересадка не подключила функции органа к новому телу.")
+	recipient.set_species(/datum/species/skeleton)
+	TEST_ASSERT_EQUAL(recipient.getorganslot(ORGAN_SLOT_BRAIN), marrow, "Совместимая смена костного вида заменила физическую личность.")
+
+/datum/unit_test/species_anatomy/skeleton_metabolism/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/skeleton)
+	body.reagents.add_reagent(/datum/reagent/consumable/sugar, 10)
+	var/before = body.reagents.get_reagent_amount(/datum/reagent/consumable/sugar)
+	TEST_ASSERT(body.dispatch_life_function(COMSIG_CARBON_METABOLISM, 2, 1), "Костный мозг не обрабатывает реагенты без печени.")
+	var/after = body.reagents.get_reagent_amount(/datum/reagent/consumable/sugar)
+	TEST_ASSERT(after > 0 && after < before, "Реагент без печени застрял навсегда или был удалён целиком.")
+	var/obj/item/organ/liver/liver = allocate(/obj/item/organ/liver)
+	TEST_ASSERT(liver.Insert(body), "Не удалось проверить сторонний трансплантат.")
+	TEST_ASSERT(!body.dispatch_life_function(COMSIG_CARBON_METABOLISM, 2, 2), "Костный мозг удвоил метаболизм установленной печени.")
+	var/datum/preferences/prefs = allocate(/datum/preferences, null)
+	prefs.pref_species = allocate(/datum/species/skeleton)
+	var/list/anatomy = list()
+	for(var/list/row as anything in prefs.build_anatomy_preview())
+		anatomy[row["slot"]] = row
+	TEST_ASSERT(anatomy[ORGAN_SLOT_BRAIN], "Редактор потерял костномозговой носитель.")
+	for(var/slot in list(ORGAN_SLOT_EYES, ORGAN_SLOT_EARS, ORGAN_SLOT_TONGUE, ORGAN_SLOT_LIVER, ORGAN_SLOT_STOMACH))
+		TEST_ASSERT(!anatomy[slot], "Редактор добавил скелету отсутствующий орган [slot].")
+		TEST_ASSERT(prefs.body_mod_organ_locked(slot), "Редактор разрешил модифицировать отсутствующий у скелета орган [slot].")
+
+/datum/unit_test/species_anatomy/synthetic_preview/Run()
+	var/datum/preferences/prefs = allocate(/datum/preferences, null)
+	prefs.pref_species = allocate(/datum/species/ipc)
+	var/list/anatomy = list()
+	for(var/list/row as anything in prefs.build_anatomy_preview())
+		anatomy[row["slot"]] = row
+	TEST_ASSERT(anatomy[ORGAN_SLOT_BRAIN], "Редактор потерял съёмный носитель сознания вне списка органов.")
+	TEST_ASSERT(anatomy[ORGAN_SLOT_POWER_CELL], "Редактор потерял аккумулятор в предметном разъёме.")
+
 /datum/unit_test/species_anatomy/battery_signals/Run()
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
 	body.set_species(/datum/species/ipc)
@@ -455,7 +639,8 @@
 /datum/unit_test/species_anatomy/organ_locations/Run()
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
 	var/datum/species/human/variant = new
-	variant.organ_zones = list(ORGAN_SLOT_BRAIN = BODY_ZONE_CHEST, ORGAN_SLOT_LIVER = BODY_ZONE_L_ARM)
+	variant.set_organ_socket(ORGAN_SLOT_BRAIN, variant.resolve_organ_socket(ORGAN_SLOT_BRAIN).socket, BODY_ZONE_CHEST)
+	variant.set_organ_socket(ORGAN_SLOT_LIVER, variant.resolve_organ_socket(ORGAN_SLOT_LIVER).socket, BODY_ZONE_L_ARM)
 	body.set_species(variant)
 	var/obj/item/organ/brain/brain = body.getorganslot(ORGAN_SLOT_BRAIN)
 	TEST_ASSERT_EQUAL(brain?.zone, BODY_ZONE_CHEST, "Тело не переместило обычный мозг в грудь.")
@@ -476,7 +661,7 @@
 	TEST_ASSERT_NOTNULL(body.get_organ_in_bodypart(ORGAN_SLOT_LIVER, BODY_ZONE_L_ARM), "После возвращения руки печень не восстановилась.")
 	var/datum/species/human/copied = allocate(/datum/species/human)
 	copied.copy_properties_from(variant)
-	copied.organ_zones[ORGAN_SLOT_BRAIN] = BODY_ZONE_HEAD
+	copied.set_organ_socket(ORGAN_SLOT_BRAIN, copied.resolve_organ_socket(ORGAN_SLOT_BRAIN).socket, BODY_ZONE_HEAD)
 	TEST_ASSERT_EQUAL(variant.resolve_organ_zone(ORGAN_SLOT_BRAIN), BODY_ZONE_CHEST, "Изменение копии затронуло исходный вид.")
 	body.set_species(/datum/species/human)
 	TEST_ASSERT(body.brain_in_head(), "После возврата к человеку мозг остался в груди.")
@@ -872,7 +1057,7 @@
 /datum/unit_test/species_anatomy/ipc_blocked_loss/Run()
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
 	var/datum/species/ipc/variant = new
-	variant.organ_zones = list(ORGAN_SLOT_BRAIN = BODY_ZONE_L_ARM)
+	variant.set_organ_socket(ORGAN_SLOT_BRAIN, variant.resolve_organ_socket(ORGAN_SLOT_BRAIN).socket, BODY_ZONE_L_ARM)
 	body.set_species(variant)
 	body.mind_initialize()
 	var/datum/mind/person = body.mind
@@ -1370,7 +1555,7 @@
 	UnregisterSignal(body, COMSIG_CARBON_ATTACH_LIMB)
 	TEST_ASSERT(!QDELETED(chest) && chest.owner == body && body.get_bodypart(BODY_ZONE_CHEST) == chest, "При запрете замены железа уничтожила грудь.")
 	var/datum/species/human/limited = new
-	limited.organ_layout = list(ORGAN_SLOT_HEART = /obj/item/organ/heart, ORGAN_SLOT_BRAIN = /obj/item/organ/brain)
+	limited.organ_layout = list(BODY_ZONE_HEAD = list(ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain)), BODY_ZONE_CHEST = list(ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart)))
 	body.set_species(limited)
 	body.blood_volume = BLOOD_VOLUME_OKAY - 1
 	gland.activate()

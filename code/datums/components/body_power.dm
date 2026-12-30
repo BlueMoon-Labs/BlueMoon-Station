@@ -1,12 +1,11 @@
 // Разъём отвечает за физическую установку и обслуживание. Заряд хранит сам предмет.
 /datum/component/organ_socket/cell
-	item_type = /obj/item/stock_parts/cell
+	supported_item_type = /obj/item/stock_parts/cell
 	var/datum/service_panel/cell/panel
 	var/low_battery_warned = FALSE
 	var/emp_generation = 0
 
 /datum/component/organ_socket/cell/equipped
-	initial_item = /obj/item/stock_parts/cell/super
 
 /datum/component/organ_socket/cell/create_item(mob/living/carbon/body)
 	if(istype(get_area(body), /area/centcom/holding/shootingrange))

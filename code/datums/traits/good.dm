@@ -253,7 +253,7 @@
 	gain_text = "<span class='notice'>Ваши пальчики ощущают когти внутри...</span>"
 	lose_text = "<span class='notice'>Ваши пальцы снова кажутся обычными.</span>"
 	medical_record_text = "Пациент имеет органические острые и длинные когти."
-	organ_layout = list(
+	organ_grants = list(
 		ORGAN_SLOT_LEFT_ARM_AUG = /obj/item/organ/cyberimp/arm/claws/left,
 		ORGAN_SLOT_RIGHT_ARM_AUG = /obj/item/organ/cyberimp/arm/claws,
 	)

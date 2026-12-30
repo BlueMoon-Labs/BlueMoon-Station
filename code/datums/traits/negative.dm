@@ -184,7 +184,7 @@ GLOBAL_LIST_EMPTY(family_heirlooms)
 	gain_text = "<span class='danger'>Вы чувствуете, как ваши извилины разглаживаются.</span>"
 	lose_text = "<span class='notice'>Извилины снова появляются на вашем мозгу.</span>"
 	medical_record_text = "У пациента опухоль, которая постепенно разрушает его мозг."
-	organ_layout = list(ORGAN_SLOT_BRAIN_TUMOR = /obj/item/organ/accessory/periodic/brain_tumor)
+	organ_grants = list(ORGAN_SLOT_BRAIN_TUMOR = /obj/item/organ/accessory/periodic/brain_tumor)
 
 /datum/quirk/nearsighted //t. errorage
 	name = "Близорукость"

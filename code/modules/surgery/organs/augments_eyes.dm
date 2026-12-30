@@ -163,6 +163,10 @@
 	desc = "A high-precision optical implant that grants a sniper scope-like zoom for long-range targeting."
 	icon_state = "kirosi_seer"
 
+/datum/body_modification/organ_cyberimp_eyes_optical_kiroshi
+	item_type = /obj/item/organ/cyberimp/eyes/optical/kiroshi
+	option = list("id" = "kiroshi", "label" = "Оптика Кироши", "cost" = 1, "path" = /obj/item/organ/cyberimp/eyes/optical/kiroshi)
+
 /obj/item/organ/cyberimp/eyes/optical/militech
 	name = "\improper Militech optical suite"
 	desc = "A high-precision optical implant with integrated flash protection and sniper scope-like zoom for long-range targeting."

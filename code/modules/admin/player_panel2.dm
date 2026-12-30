@@ -62,21 +62,17 @@ GLOBAL_LIST_INIT(pp_organs, init_pp_organs())
 	if(!istype(body) || !body.dna?.species)
 		return options
 	var/datum/species/form = body.dna.species
-	for(var/list/group as anything in GLOB.body_mod_organ_groups)
-		var/slot = group["slot"]
-		if(group["device"] == "carrier")
-			if(!ispath(form.consciousness_carrier_type, /obj/item/mmi) || !ispath(form.consciousness_carrier_family, /obj/item/mmi))
-				continue
-		else if(group["device"] == "cell")
-			if(!ispath(form.organ_sockets?[slot], /datum/component/organ_socket/cell))
-				continue
-		else
+	for(var/slot in GLOB.body_modifications.groups)
+		var/list/group = GLOB.body_modifications.groups[slot]
+		var/datum/organ_socket/socket = form.resolve_organ_socket(slot)?.socket
+		if(!group["socket_type"] || !istype(socket, group["socket_type"]))
 			continue
 		var/list/choices = list()
 		for(var/list/option as anything in group["options"])
-			if(option["path"])
+			if(option["path"] && socket.accepts_type(option["path"]))
 				choices += list(list("name" = option["label"], "path" = "[option["path"]]", "device" = TRUE))
-		options[slot] = choices
+		if(length(choices))
+			options[slot] = choices
 	return options
 
 /proc/init_pp_implants()
@@ -872,7 +868,7 @@ GLOBAL_LIST_INIT(pp_implants, init_pp_implants())
 			if(device == C.consciousness_carrier)
 				if(C.remove_consciousness_carrier() != device)
 					return
-			else if(C.dna?.species?.organ_sockets?[slot_name])
+			else if(C.get_organ_socket(slot_name))
 				var/datum/component/organ_socket/socket = C.get_organ_socket(slot_name)
 				if(socket?.disconnect() != device)
 					return

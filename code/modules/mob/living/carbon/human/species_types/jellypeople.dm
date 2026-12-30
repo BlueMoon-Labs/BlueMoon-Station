@@ -6,14 +6,6 @@
 	say_mod = "chirps"
 	species_traits = list(MUTCOLORS,EYECOLOR,HAIR,FACEHAIR,WINGCOLOR,HAS_FLESH)
 	life_functions = list(COMSIG_CARBON_BLOOD_RECOVERY = PROC_REF(recover_jelly))
-	mutantlungs = /obj/item/organ/lungs/slime
-	mutant_heart = null
-	mutantstomach = /obj/item/organ/stomach/slime
-	mutantliver = /obj/item/organ/liver/slime
-	mutant_brain = /obj/item/organ/brain/slime
-	mutanteyes = /obj/item/organ/eyes/jelly
-	mutantears = /obj/item/organ/ears/jelly
-	mutanttongue = /obj/item/organ/tongue/jelly
 	//Маркинги (а вместе с ними и татуировки-маркинги) и вторичные цвета обязаны
 	//быть у ВСЕЙ семьи желе, а не только у раундстартового подвида. Зелёный
 	//экстракт перекидывает игрока между подвидами (slime/luminescent/stargazer),
@@ -50,22 +42,25 @@
 	)
 	inherent_factions = list("slime")
 	inherent_elements = list(list(/datum/element/stackable/soft_landing))
+	organ_layout = list(
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain/slime),
+			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs/slime),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/slime),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/slime),
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
+			),
+			ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/jelly),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/jelly),
+			ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/jelly),
+		),
+	)
 	var/tmp/jelly_effects_active = FALSE
 
 /datum/species/jelly/New()
 	. = ..()
 	LAZYSET(species_signals, COMSIG_CARBON_ENERGIZED_JELLY, PROC_REF(on_energized_jelly))
-	// Включаем только перечисленные органы. Подвиды по-прежнему выбирают свои фотосенсоры.
-	organ_layout = list(
-		ORGAN_SLOT_BRAIN = mutant_brain,
-		ORGAN_SLOT_LUNGS = mutantlungs,
-		ORGAN_SLOT_LIVER = mutantliver,
-		ORGAN_SLOT_STOMACH = mutantstomach,
-		ORGAN_SLOT_APPENDIX = mutantappendix,
-		ORGAN_SLOT_EYES = mutanteyes,
-		ORGAN_SLOT_EARS = mutantears,
-		ORGAN_SLOT_TONGUE = mutanttongue,
-	)
 
 /datum/species/jelly/proc/on_energized_jelly(mob/living/carbon/body, datum/reagent/chem)
 	SIGNAL_HANDLER
@@ -586,8 +581,6 @@
 	limbs_id = SPECIES_SLIME
 	default_color = "00FFFF"
 	species_traits = list(MUTCOLORS,EYECOLOR,HAIR,FACEHAIR,HORNCOLOR,WINGCOLOR,HAS_FLESH)
-	mutant_heart = null
-	mutanteyes = /obj/item/organ/eyes/roundstartslime
 	//mutant_bodyparts наследуется от /datum/species/jelly - список там ровно тот же.
 	//Дублировать его здесь нельзя: именно расхождение этих двух списков и стирало
 	//маркинги при смене подвида зелёным экстрактом.
@@ -600,6 +593,20 @@
 	balance_point_values = TRUE
 	allowed_limb_ids = list(SPECIES_SLIME,SPECIES_STARGAZER,SPECIES_SLIME_LUMI)
 
+	organ_layout = list(
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain/slime),
+			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs/slime),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/slime),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/slime),
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
+			),
+			ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/roundstartslime),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/jelly),
+			ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/jelly),
+		),
+	)
 /datum/species/jelly/roundstartslime/proc/on_limb_loss(mob/living/carbon/body, obj/item/bodypart/part, special, dismembered, id, voluntary)
 	SIGNAL_HANDLER
 	if(special || voluntary || !is_active_on(body) || QDELETED(part) || part.owner != body || part.body_zone == BODY_ZONE_CHEST)
@@ -611,7 +618,7 @@
 ///////////////////////////////////LUMINESCENTS//////////////////////////////////////////
 
 /datum/component/organ_socket/slime_extract
-	item_type = /obj/item/slime_extract
+	supported_item_type = /obj/item/slime_extract
 
 /datum/component/organ_socket/slime_extract/accepts(obj/item/slime_extract/candidate)
 	return ..() && candidate.Uses > 0
@@ -624,7 +631,21 @@
 	name = "Luminescent Slime Entity"
 	id = SPECIES_SLIME_LUMI
 	say_mod = "says"
-	organ_sockets = list(ORGAN_SLOT_SLIME_EXTRACT = /datum/component/organ_socket/slime_extract)
+	organ_layout = list(
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain/slime),
+			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs/slime),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/slime),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/slime),
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
+			),
+			ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/jelly),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/jelly),
+			ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/jelly),
+			ORGAN_SLOT_SLIME_EXTRACT = new /datum/organ_socket/item/slime_extract,
+		),
+	)
 	species_signals = list(COMSIG_CARBON_SOCKET_CHANGED = PROC_REF(on_extract_changed))
 	var/glow_intensity = LUMINESCENT_DEFAULT_GLOW
 	var/datum/action/innate/integrate_extract/integrate_extract

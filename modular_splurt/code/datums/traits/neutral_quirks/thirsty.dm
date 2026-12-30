@@ -6,7 +6,7 @@
 	gain_text = span_danger("Вы начинаете испытывать жажду гораздо быстрее.")
 	lose_text = span_notice("Ваша повышенная тяга к воде начинает угасать.")
 	medical_record_text = "Пациент сообщает, что пьет в два раза больше жидкости в день, чем обычно для его вида."
-	organ_layout = list(ORGAN_SLOT_THIRST_GLAND = /obj/item/organ/accessory/thirst)
+	organ_grants = list(ORGAN_SLOT_THIRST_GLAND = /obj/item/organ/accessory/thirst)
 
 /obj/item/organ/accessory/thirst
 	name = "osmotic gland"

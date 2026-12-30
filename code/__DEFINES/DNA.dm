@@ -185,6 +185,7 @@
 #define ORGAN_SLOT_BRAIN "brain"
 #define ORGAN_SLOT_POWER_CELL "power_cell"
 #define ORGAN_SLOT_SLIME_EXTRACT "slime_extract"
+#define ORGAN_SLOT_SPINNERET "spinneret"
 #define ORGAN_SLOT_BIOGENERATOR "biogenerator"
 #define ORGAN_SLOT_POWER_SHARING "power_sharing"
 #define ORGAN_SLOT_APPENDIX "appendix"

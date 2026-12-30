@@ -113,6 +113,10 @@
 	desc = "A pair of synthetic tendon bundles replacing the muscles of both legs. Built-in micro-servos let the user perform a second jump in mid-air."
 	icon_state = "strengthened_tendons"
 
+/datum/body_modification/organ_cyberimp_leg_tendons
+	item_type = /obj/item/organ/cyberimp/leg/tendons
+	implant = list("id" = "reinforced_tendons", "label" = "Усиленные сухожилия", "desc" = "Синтетические сухожилия обеих ног с микросерво: позволяют совершить второй прыжок в воздухе.", "cost" = 1, "path" = /obj/item/organ/cyberimp/leg/tendons, "slots" = list(ORGAN_SLOT_LEFT_LEG_AUG = BODY_ZONE_L_LEG, ORGAN_SLOT_RIGHT_LEG_AUG = BODY_ZONE_R_LEG))
+
 /obj/item/organ/cyberimp/leg/tendons/Insert(mob/living/carbon/M, special = 0, drop_if_replaced = TRUE)
 	. = ..()
 	if(. && owner)
@@ -203,6 +207,10 @@
 	desc = "Sound-dampening pads and artificial nerves installed in both feet. The user's footsteps become completely silent."
 	icon_state = "lynx_paws"
 
+/datum/body_modification/organ_cyberimp_leg_lynx_paws
+	item_type = /obj/item/organ/cyberimp/leg/lynx_paws
+	implant = list("id" = "lynx_paws", "label" = "Лапы рыси", "desc" = "Звукопоглощающие подушечки и искусственные нервы в обеих стопах. Шаги становятся беззвучными.", "cost" = 1, "path" = /obj/item/organ/cyberimp/leg/lynx_paws, "slots" = list(ORGAN_SLOT_LEFT_LEG_AUG = BODY_ZONE_L_LEG, ORGAN_SLOT_RIGHT_LEG_AUG = BODY_ZONE_R_LEG))
+
 /obj/item/organ/cyberimp/leg/lynx_paws/Insert(mob/living/carbon/M, special = 0, drop_if_replaced = TRUE)
 	. = ..()
 	if(. && owner)
@@ -212,5 +220,3 @@
 	if(owner && !QDELETED(owner))
 		REMOVE_TRAIT(owner, TRAIT_SILENT_STEP, REF(src))
 	return ..()
-
-

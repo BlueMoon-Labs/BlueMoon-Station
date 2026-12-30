@@ -37,8 +37,16 @@ GLOBAL_VAR(posibrain_notify_cooldown)
 
 #undef POSIBRAIN_REPAIR_RESERVE
 
+/datum/body_modification/mmi_posibrain
+	item_type = /obj/item/mmi/posibrain
+	option = list("id" = "positronic", "label" = "Позитронный мозг", "cost" = 0, "path" = /obj/item/mmi/posibrain, "slot" = ORGAN_SLOT_BRAIN)
+
 /obj/item/mmi/posibrain/register_chassis_interface(operations, title, preserve_on_clear)
 	return ..(BRAIN_OP_REPAIR | BRAIN_OP_REBOOT, IPC_POSIBRAIN_NAME, FALSE)
+
+// В штатном позитронном носителе не создаём отдельного жителя или органический мозг.
+/obj/item/mmi/posibrain/prepare_starting_brain(mob/living/carbon/body)
+	return is_unclaimed_in(body) && !is_occupied()
 
 /obj/item/mmi/posibrain/Initialize(mapload, inside_chassis = FALSE)
 	. = ..()

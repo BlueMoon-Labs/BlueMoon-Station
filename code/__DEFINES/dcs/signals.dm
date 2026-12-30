@@ -632,6 +632,12 @@
 #define COMSIG_CARBON_HIVE_RECOVERY "carbon_hive_recovery"
 // (тело, строки). Установленные органы и предметы дополняют вкладку состояния владельца.
 #define COMSIG_CARBON_STATUS_TAB "carbon_status_tab"
+// (тело, роль органа, необязательный язык). Установленный орган обеспечивает отсутствующий сенсор или голос.
+#define COMSIG_CARBON_QUERY_SENSE "carbon_query_sense"
+	#define COMPONENT_SENSE_PRESENT (1<<0)
+	#define COMPONENT_SENSE_AVAILABLE (1<<1)
+// (тело, роль органа, сила, длительность). Воздействие на заменяющий сенсор орган без поиска конкретного вида.
+#define COMSIG_CARBON_SENSE_IMPACT "carbon_sense_impact"
 // (тело). Скрытие индикатора имеет приоритет перед его включением.
 #define COMSIG_CARBON_PHYSIOLOGY_HUD "carbon_physiology_hud"
 	#define PHYSIOLOGY_HUD_CHARGE (1<<0)

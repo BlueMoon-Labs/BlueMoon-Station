@@ -4,9 +4,17 @@
 	/// Reused breath sample to avoid per-breath gas_mixture churn.
 	var/datum/gas_mixture/breath_buffer
 	// Дополнения к схеме вида принадлежат телу и не копируются вместе с ДНК.
-	var/tmp/list/quirk_organ_layout
+	var/tmp/list/quirk_organ_grants
 	// У тел без установленного вида исходную схему задаёт конструктор самого тела.
 	var/tmp/list/native_organ_layout
+	// Индекс физических предметных разъёмов этого тела.
+	var/tmp/list/anatomy_devices
+
+/mob/living/carbon/proc/get_organ_socket(slot)
+	RETURN_TYPE(/datum/component/organ_socket)
+	var/datum/component/organ_socket/socket = anatomy_devices?[slot]
+	if(!QDELETED(socket) && socket.parent == src && socket.slot == slot)
+		return socket
 
 /mob/living/carbon/Initialize(mapload)
 	. = ..()
@@ -46,7 +54,7 @@
 	QDEL_NULL(small_sprite)
 	// Физические предметы уже обработаны родителем. Внешнее перемещение сохраняет предмет.
 	consciousness_carrier = null
-	quirk_organ_layout = null
+	quirk_organ_grants = null
 	native_organ_layout = null
 	QDEL_LIST(internal_organs)
 	QDEL_LIST(stomach_contents)
@@ -884,6 +892,8 @@
 	var/list/color_cutoffs_accumulator
 	var/obj/item/organ/eyes/E = getorganslot(ORGAN_SLOT_EYES)
 	if(!E)
+		see_invisible = initial(see_invisible)
+		see_in_dark = initial(see_in_dark)
 		update_tint()
 	else
 		see_invisible = E.see_invisible
@@ -1003,7 +1013,7 @@
 	if(E)
 		. += E.tint
 
-	else
+	else if(!(SEND_SIGNAL(src, COMSIG_CARBON_QUERY_SENSE, ORGAN_SLOT_EYES) & COMPONENT_SENSE_AVAILABLE))
 		. += INFINITY
 
 /mob/living/carbon/get_permeability_protection(list/target_zones = list(HANDS,CHEST,GROIN,LEGS,FEET,ARMS,HEAD))
@@ -1239,20 +1249,18 @@
 // Временная стабилизация сердца не заменяет сам орган при реанимации.
 /mob/living/carbon/proc/requires_heart_for_revival()
 	var/datum/species/species = dna?.species
-	if(!species || isnull(species.organ_layout))
-		return !species || !!species.mutant_heart
-	return !!species.resolve_organ_type(ORGAN_SLOT_HEART)
+	return !species || !!species.resolve_organ_type(ORGAN_SLOT_HEART)
 
 /mob/living/carbon/proc/has_vital_organs(require_functional = FALSE, life_tick = FALSE)
 	var/datum/species/species = dna?.species
-	if(species?.consciousness_carrier_type)
+	if(species?.resolve_consciousness_socket())
 		var/datum/component/consciousness_carrier/component = get_consciousness_component()
 		if(!component || (require_functional && !component.is_functional()))
 			return FALSE
 	var/list/vital_slots = species?.get_vital_organ_slots()
-	if(isnull(vital_slots))
-		// В старой анатомии извлечение и отказ обрабатывает сам орган.
-		if(life_tick || (species && !species.resolve_organ_type(ORGAN_SLOT_BRAIN)))
+	if(!species)
+		// У карбонов без вида извлечение и отказ обрабатывает сам орган.
+		if(life_tick)
 			return TRUE
 		// Раньше генокрад мог ожить без мозга, но медицинская реанимация требовала исправный мозг.
 		var/obj/item/organ/brain/brain = getorgan(/obj/item/organ/brain)
@@ -1265,7 +1273,7 @@
 		var/obj/item/organ/organ = getorganslot(slot)
 		// При пересадке мозг донора может принадлежать другому виду.
 		if(slot == ORGAN_SLOT_BRAIN && ispath(organ_type, /obj/item/organ/brain))
-			if(QDELETED(organ) && mind?.has_antag_datum(/datum/antagonist/changeling))
+			if(QDELETED(organ) && (life_tick || !require_functional) && mind?.has_antag_datum(/datum/antagonist/changeling))
 				continue
 			organ_type = /obj/item/organ/brain
 		if(QDELETED(organ) || !istype(organ, organ_type))
@@ -1327,7 +1335,7 @@
 /mob/living/carbon/can_be_revived()
 	if(!..())
 		return FALSE
-	return has_vital_organs(require_functional = !!dna?.species?.consciousness_carrier_type || !isnull(dna?.species?.organ_layout))
+	return has_vital_organs(require_functional = !!dna?.species)
 
 /mob/living/carbon/harvest(mob/living/user)
 	if(QDELETED(src))
@@ -1454,7 +1462,7 @@
 		var/obj/item/device = anatomy[slot]
 		if(!QDELETED(device) && !get_organ_socket(slot))
 			options["[slot] — [anatomy_location(slot, device)]: [device.name]"] = device
-	for(var/slot in dna?.species?.organ_sockets)
+	for(var/slot in anatomy_devices)
 		var/datum/component/organ_socket/socket = get_organ_socket(slot)
 		if(!QDELETED(socket))
 			options["[slot] — [anatomy_location(slot)]: [socket.item ? socket.item.name : "пустой разъём"]"] = socket

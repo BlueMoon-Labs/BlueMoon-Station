@@ -79,7 +79,7 @@
 			if(organ == C.consciousness_carrier)
 				if(C.remove_consciousness_carrier() != organ)
 					return
-			else if(device_slot && C.dna?.species?.organ_sockets?[device_slot])
+			else if(device_slot && C.get_organ_socket(device_slot))
 				var/datum/component/organ_socket/socket = C.get_organ_socket(device_slot)
 				if(socket?.disconnect() != organ)
 					return

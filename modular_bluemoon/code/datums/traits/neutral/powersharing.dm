@@ -5,7 +5,7 @@
 	gain_text = span_danger("Я могу делиться энергией с другими!")
 	lose_text = span_notice("Я вам что, павербанк? Катитесь к чёрту!")
 	on_spawn_immediate = FALSE // иначе on_spawn из-за потенциального удаления квирка ломается
-	organ_layout = list(ORGAN_SLOT_POWER_SHARING = /obj/item/organ/power_sharing)
+	organ_grants = list(ORGAN_SLOT_POWER_SHARING = /obj/item/organ/power_sharing)
 	character_setup_available = FALSE
 
 /datum/quirk/powersharing/can_grant_organs(mob/living/carbon/body)
@@ -36,6 +36,10 @@
 	ru_name_capital = "Модуль двусторонней зарядки"
 	var/power_cost_multiplier = 1.05
 	var/datum/physiology/modified_physiology
+
+/datum/body_modification/organ_power_sharing
+	item_type = /obj/item/organ/power_sharing
+	implant = list("id" = "power_sharing", "label" = "Двусторонняя зарядка", "desc" = "Позволяет отдавать энергию через зарядный кабель; повышает расход на 5%.", "cost" = 1, "path" = /obj/item/organ/power_sharing, "requires" = list(ORGAN_SLOT_POWER_CELL = /datum/organ_socket/item/cell))
 
 /obj/item/organ/power_sharing/Insert(mob/living/carbon/body, special = FALSE, drop_if_replaced = TRUE)
 	. = ..()

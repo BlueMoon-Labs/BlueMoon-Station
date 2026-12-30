@@ -1,5 +1,7 @@
 /mob/living/carbon/proc/handle_tongueless_speech(mob/living/carbon/speaker, list/speech_args)
 	SIGNAL_HANDLER
+	if(SEND_SIGNAL(src, COMSIG_CARBON_QUERY_SENSE, ORGAN_SLOT_TONGUE) & COMPONENT_SENSE_AVAILABLE)
+		return
 	var/datum/language/speaking = speech_args[SPEECH_LANGUAGE]
 	if(speaking && initial(speaking.visual_language)) //жесты языком не выговаривают
 		return
@@ -24,5 +26,4 @@
 	var/obj/item/organ/tongue/T = getorganslot(ORGAN_SLOT_TONGUE)
 	if(!QDELETED(T))
 		return T.could_speak_language(language)
-	else
-		return initial(language.flags) & TONGUELESS_SPEECH
+	return (initial(language.flags) & TONGUELESS_SPEECH) || (SEND_SIGNAL(src, COMSIG_CARBON_QUERY_SENSE, ORGAN_SLOT_TONGUE, language) & COMPONENT_SENSE_AVAILABLE)

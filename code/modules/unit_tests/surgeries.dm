@@ -38,7 +38,8 @@
 	TEST_ASSERT(!eye_repair.can_operate_at(patient, BODY_ZONE_HEAD), "Общий доступ к голове не должен давать доступ к глазам.")
 
 	var/datum/species/human/variant = new
-	variant.organ_zones = list(ORGAN_SLOT_BRAIN = BODY_ZONE_CHEST, ORGAN_SLOT_EYES = BODY_ZONE_L_ARM)
+	variant.set_organ_socket(ORGAN_SLOT_BRAIN, variant.resolve_organ_socket(ORGAN_SLOT_BRAIN).socket, BODY_ZONE_CHEST)
+	variant.set_organ_socket(ORGAN_SLOT_EYES, variant.resolve_organ_socket(ORGAN_SLOT_EYES).socket, BODY_ZONE_L_ARM)
 	patient.set_species(variant)
 	TEST_ASSERT(brain_repair.can_operate_at(patient, BODY_ZONE_CHEST), "Операция на перемещённом мозге недоступна на груди.")
 	TEST_ASSERT(!brain_repair.can_operate_at(patient, BODY_ZONE_HEAD), "Операция на грудном мозге осталась доступна через голову.")
@@ -576,7 +577,7 @@ i couldn't actually find anything in the parts of the code it's calling preventi
 	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human)
 	var/mob/living/carbon/human/surgeon = allocate(/mob/living/carbon/human)
 	var/datum/species/human/variant = new
-	variant.organ_zones = list(ORGAN_SLOT_BRAIN = BODY_ZONE_CHEST)
+	variant.set_organ_socket(ORGAN_SLOT_BRAIN, variant.resolve_organ_socket(ORGAN_SLOT_BRAIN).socket, BODY_ZONE_CHEST)
 	patient.set_species(variant)
 	var/datum/surgery/advanced/necrotic_revival/procedure = allocate(/datum/surgery/advanced/necrotic_revival, patient, BODY_ZONE_CHEST, patient.get_bodypart(BODY_ZONE_CHEST))
 	var/datum/surgery_step/bionecrosis/step = allocate(/datum/surgery_step/bionecrosis)

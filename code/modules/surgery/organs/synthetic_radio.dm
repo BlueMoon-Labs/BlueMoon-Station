@@ -22,6 +22,26 @@
 		COMSIG_CARBON_POST_ORGAN_EMP = PROC_REF(on_chassis_emp),
 	)
 
+/datum/body_modification/organ_synthetic_radio
+	item_type = /obj/item/organ/synthetic_radio
+	group = list(
+		"base" = /obj/item/organ/synthetic_radio,
+		"label" = "Встроенное радио",
+		"additional" = TRUE,
+		"requires" = list(ORGAN_SLOT_POWER_CELL = /datum/organ_socket/item/cell),
+		"options" = list(list(
+			"id" = "stock",
+			"label" = "Штатное",
+			"cost" = 0,
+		), list(
+			"id" = "none",
+			"label" = "Без радиомодуля",
+			"cost" = 0,
+			"remove" = TRUE,
+		)),
+	)
+	option = list("id" = "radio", "label" = "Радиомодуль в голове", "cost" = 0, "path" = /obj/item/organ/synthetic_radio)
+
 /obj/item/organ/synthetic_radio/on_life(seconds, times_fired)
 	var/was_emped = !!(organ_flags & ORGAN_SYNTHETIC_EMP)
 	var/before = damage

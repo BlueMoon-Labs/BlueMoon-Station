@@ -1,3 +1,52 @@
+GLOBAL_LIST_INIT(articulated_languages, typecacheof(list(
+	/datum/language/common,
+	/datum/language/machine,
+	/datum/language/draconic,
+	/datum/language/vulpkanin,
+	/datum/language/tajaran,
+	/datum/language/codespeak,
+	/datum/language/corpspeak,
+	/datum/language/monkey,
+	/datum/language/narsie,
+	/datum/language/beachbum,
+	/datum/language/ratvar,
+	/datum/language/aphasia,
+	/datum/language/slime,
+	/datum/language/vampiric,
+	/datum/language/dwarf,
+	/datum/language/signlanguage,
+	/datum/language/neokanji,
+	/datum/language/sylvan,
+	/datum/language/machine, //Skyrat change - adds machine language
+	/datum/language/modular_sand/calcic, //Skyrat change - plasmaman language
+	/datum/language/modular_sand/dunmeri, //Skyrat change - dunmer language
+	/datum/language/modular_sand/moffic, //Skyrat change - insect language
+	/datum/language/modular_sand/shadowtongue, //Skyrat change - shadowpeople language
+	/datum/language/modular_sand/solcommon, //Skyrat change - sol common blah blah
+	/datum/language/modular_sand/technorussian, //Skyrat change - russian stereotype language
+	/datum/language/modular_sand/sergal, //Sandstorm change
+	/datum/language/modular_bluemoon/german, // BM German language
+	/datum/language/modular_bluemoon/vox, // BM Vox language
+	/datum/language/modular_bluemoon/felinid, // BM Felinid language
+	/datum/language/modular_bluemoon/skrell, // BM Skrell language
+	/datum/language/modular_splurt/avian, //SPLURT change - peep peep! язык тешари
+	/datum/language/old_codes, //Bluemoon change inteq
+	/datum/language/modular_bluemoon/acratarian, // BLUEMOON ADD - язык акрадоров
+	/datum/language/modular_bluemoon/akulan, // Язык акул
+	/datum/language/modular_bluemoon/cetria, // BLUEMOON ADD - язык кеткринов
+	/datum/language/modular_bluemoon/demonic, // BLUEMOON ADD - демонический
+	/datum/language/modular_splurt/nyanese, //SPLURT change - meow meow!
+	/datum/language/arachnid, // BLUEMOON ADD - рахнидский
+	/datum/language/voltaic, // BLUEMOON ADD - язык эфириалов
+	/datum/language/mushroom, // BLUEMOON ADD - язык гриболюдов
+	/datum/language/terrorspiders, // BLUEMOON ADD - язык террор-пауков
+	/datum/language/xenocommon, // BLUEMOON ADD - ксенокоммон
+	/datum/language/drone, // BLUEMOON ADD - язык дронов
+	/datum/language/swarmer, // BLUEMOON ADD - язык свормеров
+	/datum/language/rootsong, // BLUEMOON ADD - язык дион
+	/datum/language/marish, // BLUEMOON ADD - язык шейдкинов
+)))
+
 #define TONGUE_MAX_HEALTH 60
 
 /obj/item/organ/tongue
@@ -17,54 +66,7 @@
 	maxHealth = TONGUE_MAX_HEALTH
 	var/list/initial_accents //the ones the tongue starts with, not what it currently has
 	var/list/accents = list() //done in order of priority (please always apply abductor accent and stuttering last)
-	var/static/list/languages_possible_base = typecacheof(list(
-		/datum/language/common,
-		/datum/language/machine,
-		/datum/language/draconic,
-		/datum/language/vulpkanin,
-		/datum/language/tajaran,
-		/datum/language/codespeak,
-		/datum/language/corpspeak,
-		/datum/language/monkey,
-		/datum/language/narsie,
-		/datum/language/beachbum,
-		/datum/language/ratvar,
-		/datum/language/aphasia,
-		/datum/language/slime,
-		/datum/language/vampiric,
-		/datum/language/dwarf,
-		/datum/language/signlanguage,
-		/datum/language/neokanji,
-		/datum/language/sylvan,
-		/datum/language/machine, //Skyrat change - adds machine language
-		/datum/language/modular_sand/calcic, //Skyrat change - plasmaman language
-		/datum/language/modular_sand/dunmeri, //Skyrat change - dunmer language
-		/datum/language/modular_sand/moffic, //Skyrat change - insect language
-		/datum/language/modular_sand/shadowtongue, //Skyrat change - shadowpeople language
-		/datum/language/modular_sand/solcommon, //Skyrat change - sol common blah blah
-		/datum/language/modular_sand/technorussian, //Skyrat change - russian stereotype language
-		/datum/language/modular_sand/sergal, //Sandstorm change
-		/datum/language/modular_bluemoon/german, // BM German language
-		/datum/language/modular_bluemoon/vox, // BM Vox language
-		/datum/language/modular_bluemoon/felinid, // BM Felinid language
-		/datum/language/modular_bluemoon/skrell, // BM Skrell language
-		/datum/language/modular_splurt/avian, //SPLURT change - peep peep! язык тешари
-		/datum/language/old_codes, //Bluemoon change inteq
-		/datum/language/modular_bluemoon/acratarian, // BLUEMOON ADD - язык акрадоров
-		/datum/language/modular_bluemoon/akulan, // Язык акул
-		/datum/language/modular_bluemoon/cetria, // BLUEMOON ADD - язык кеткринов
-		/datum/language/modular_bluemoon/demonic, // BLUEMOON ADD - демонический
-		/datum/language/modular_splurt/nyanese, //SPLURT change - meow meow!
-		/datum/language/arachnid, // BLUEMOON ADD - рахнидский
-		/datum/language/voltaic, // BLUEMOON ADD - язык эфириалов
-		/datum/language/mushroom, // BLUEMOON ADD - язык гриболюдов
-		/datum/language/terrorspiders, // BLUEMOON ADD - язык террор-пауков
-		/datum/language/xenocommon, // BLUEMOON ADD - ксенокоммон
-		/datum/language/drone, // BLUEMOON ADD - язык дронов
-		/datum/language/swarmer, // BLUEMOON ADD - язык свормеров
-		/datum/language/rootsong, // BLUEMOON ADD - язык дион
-		/datum/language/marish, // BLUEMOON ADD - язык шейдкинов
-	))
+
 	healing_factor = STANDARD_ORGAN_HEALING*5 //Fast!!
 	decay_factor = STANDARD_ORGAN_DECAY/2
 
@@ -78,7 +80,7 @@
 	high_threshold_cleared = "<span class='info'>The pain of your [name] has subsided a little.</span>"
 	now_failing = "<span class='warning'>Your [name] feels like it's about to fall out!.</span>"
 	now_fixed = "<span class='info'>The excruciating pain of your [name] has subsided.</span>"
-	languages_possible = languages_possible_base
+	languages_possible = GLOB.articulated_languages
 
 /obj/item/organ/tongue/proc/handle_speech(datum/source, list/speech_args) //this wont proc unless there's initial_accents on the tongue
 	for(var/datum/accent/speech_modifier in accents)

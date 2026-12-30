@@ -3,33 +3,27 @@
 /datum/component/organ_socket
 	dupe_mode = COMPONENT_DUPE_ALLOWED
 	var/slot
-	var/zone = BODY_ZONE_CHEST
-	var/item_type
-	var/initial_item
+	// Предел возможностей реализации; конфигурацию и штатную деталь задаёт схема.
+	var/supported_item_type
 	var/obj/item/item
 	var/granted_by_species = FALSE
 	var/static/list/removal_signals = list(COMSIG_MOVABLE_MOVED, COMSIG_MOVABLE_ENTERED_NULLSPACE, COMSIG_PARENT_QDELETING)
 
-/mob/living/carbon/proc/get_organ_socket(slot)
-	RETURN_TYPE(/datum/component/organ_socket)
-	var/socket_type = dna?.species?.organ_sockets?[slot]
-	if(!socket_type)
-		return
-	for(var/datum/component/organ_socket/socket as anything in GetComponents(socket_type))
-		if(!QDELETED(socket) && socket.type == socket_type && socket.slot == slot && socket.parent == src)
-			return socket
-
 /datum/component/organ_socket/Initialize(slot_id)
 	var/mob/living/carbon/body = parent
-	if(!istype(body) || !slot_id || !ispath(item_type, /obj/item) || body.get_organ_socket(slot_id))
+	if(!istype(body) || !slot_id || !ispath(supported_item_type, /obj/item) || body.get_organ_socket(slot_id))
 		return COMPONENT_INCOMPATIBLE
 	slot = slot_id
+	LAZYSET(body.anatomy_devices, slot, src)
 
 /datum/component/organ_socket/RegisterWithParent()
 	var/mob/living/carbon/body = parent
 	RegisterSignal(body, COMSIG_CARBON_POST_REMOVE_LIMB, PROC_REF(on_detach))
 	RegisterSignal(body, COMSIG_CARBON_TRANSFER_ANATOMY, PROC_REF(on_transfer_anatomy))
-	if(!initial_item)
+	var/datum/species/form = body.dna?.species
+	var/datum/organ_slot/place = form?.resolve_organ_socket(slot)
+	var/datum/organ_socket/socket = place?.socket
+	if(!socket?.item_type)
 		return
 	var/obj/item/stock = create_item(body)
 	if(!install(stock, null, TRUE) && stock?.is_unclaimed_in(body))
@@ -58,10 +52,15 @@
 		device.forceMove(fallback)
 
 /datum/component/organ_socket/proc/create_item(mob/living/carbon/body)
-	return new initial_item(body)
+	var/datum/species/form = body.dna?.species
+	var/datum/organ_slot/place = form?.resolve_organ_socket(slot)
+	var/datum/organ_socket/socket = place?.socket
+	return socket?.create_item(body)
 
 /datum/component/organ_socket/UnregisterFromParent()
 	var/mob/living/carbon/body = parent
+	if(body.anatomy_devices?[slot] == src)
+		LAZYREMOVE(body.anatomy_devices, slot)
 	UnregisterSignal(body, list(COMSIG_CARBON_POST_REMOVE_LIMB, COMSIG_CARBON_TRANSFER_ANATOMY))
 	var/stock = granted_by_species
 	var/obj/item/old = disconnect()
@@ -73,13 +72,11 @@
 		old.forceMove(body.drop_location())
 
 /datum/component/organ_socket/proc/accepts(obj/item/candidate)
-	return istype(candidate, item_type)
-
-// Обработчик смены гнезда мог забрать предмет в другой разъём или экипировать его в том же теле.
-/obj/item/proc/is_unclaimed_in(mob/living/carbon/body)
-	if(QDELETED(src) || !body || loc != body || (item_flags & IN_INVENTORY) || body.is_holding(src) || body.consciousness_carrier == src)
-		return FALSE
-	return !(SEND_SIGNAL(src, COMSIG_ITEM_CHECK_SOCKET) & COMPONENT_ITEM_INSTALLED)
+	var/mob/living/carbon/body = parent
+	var/datum/species/form = body.dna?.species
+	var/datum/organ_slot/place = form?.resolve_organ_socket(slot)
+	var/datum/organ_socket/socket = place?.socket
+	return istype(candidate, supported_item_type) && socket?.component_type == type && socket.accepts(candidate)
 
 /datum/component/organ_socket/proc/on_check_item(obj/item/candidate, mob/living/carbon/body)
 	SIGNAL_HANDLER

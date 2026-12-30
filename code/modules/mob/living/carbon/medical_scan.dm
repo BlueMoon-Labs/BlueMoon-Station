@@ -138,16 +138,22 @@
 		scan.data["speciesColor"] = human.spec_trait_examine_color()
 	var/datum/species/prototype = GLOB.species_datums[id]
 	var/compare = scan.advanced && prototype?.type == type
-	var/modified = compare && (mutanthands != prototype.mutanthands || consciousness_carrier_type != prototype.consciousness_carrier_type)
-	for(var/slot in organ_roles())
+	var/list/slots = organ_slots()
+	var/modified = compare && (mutanthands != prototype.mutanthands || length(slots) != length(prototype.organ_slots()))
+	for(var/slot in slots)
+		var/datum/organ_slot/place = slots[slot]
 		var/organ_type = resolve_organ_type(slot)
-		scan.check_organ(body, slot, organ_type)
-		if(compare && !modified && organ_type != prototype.resolve_organ_type(slot))
-			modified = TRUE
+		if(organ_type)
+			scan.check_organ(body, slot, organ_type)
+		if(compare && !modified)
+			var/datum/organ_slot/original = prototype.resolve_organ_socket(slot)
+			if(!original || place.socket.item_type != original.socket.item_type || place.socket.type != original.socket.type || place.limb_id != original.limb_id || place.zone != original.zone)
+				modified = TRUE
 	if(scan.advanced && ishuman(body))
 		if(body.dna.check_mutation(HULK) || flying_species != initial(flying_species))
 			scan.add_diagnosis(span_info("У субъекта имеются мутации."))
 		else if(modified)
 			scan.add_diagnosis(span_info("У субъекта имеются [scan.data["robotic"] ? "неоригинальные внутренние детали" : "неродные внутренние органы"]."))
-	if(consciousness_carrier_type && !body.get_consciousness_component())
-		scan.add_missing(body.get_brain_name(include_missing = TRUE), consciousness_carrier_type)
+	var/datum/organ_socket/consciousness/carrier_socket = resolve_consciousness_socket()
+	if(carrier_socket && !body.get_consciousness_component())
+		scan.add_missing(body.get_brain_name(include_missing = TRUE), carrier_socket.item_type)

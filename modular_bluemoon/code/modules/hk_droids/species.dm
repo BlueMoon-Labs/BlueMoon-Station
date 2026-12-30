@@ -11,10 +11,31 @@
 	mutant_bodyparts = list()
 	nojumpsuit = TRUE
 	no_equip = list(ITEM_SLOT_ICLOTHING, ITEM_SLOT_OCLOTHING, ITEM_SLOT_HEAD)
-	mutanteyes = /obj/item/organ/eyes/ipc/hk
-	mutanttongue = /obj/item/organ/tongue/robot/ipc/hk
 	limbs_id = "ipc"
 	has_ipc_controls = FALSE
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/ipc/hk),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/ipc),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/robot/ipc/hk),
+			),
+			ORGAN_SLOT_SYNTH_RADIO = new /datum/organ_socket/organ(/obj/item/organ/synthetic_radio, regenerates = FALSE),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart/ipc),
+			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs/ipc),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/ipc),
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/consciousness/posibrain,
+			ORGAN_SLOT_POWER_CELL = new /datum/organ_socket/item/cell/equipped/main,
+		),
+		BODY_ZONE_L_ARM = list(
+			ORGAN_SLOT_LEFT_ARM_AUG = new /datum/organ_socket/organ(/obj/item/organ/cyberimp/arm/power_cord, regenerates = FALSE),
+		),
+	)
+
 	var/hk_model
 	COOLDOWN_DECLARE(emp_stun_cooldown)
 	var/tmp/emp_blackout_timer
@@ -176,6 +197,14 @@
 	name = "HK photoreceptors"
 	desc = "Оптика дроида серии HK со встроенным светофильтром: вспышки её не слепят. Пока дроид работает, фотоприёмники светятся и видны даже в темноте; ЭМИ гасит их, пока шасси отключено, а у перепрошитых HK-47 и HK-50 они светятся голубым."
 	flash_protect = 1
+
+/datum/body_modification/organ_eyes_ipc_hk
+	item_type = /obj/item/organ/eyes/ipc/hk
+	organ_policy = list(
+		"base" = /obj/item/organ/eyes/ipc/hk,
+		"modifications" = list(/datum/organ_modification/reinforced),
+		"replacements" = list(/obj/item/organ/eyes),
+	)
 
 /obj/item/organ/tongue/robot/ipc/hk
 	name = "HK vocabulator"

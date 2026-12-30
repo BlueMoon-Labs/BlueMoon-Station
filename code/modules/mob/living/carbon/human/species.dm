@@ -110,8 +110,6 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	  * Layer hiding is handled by [/datum/species/proc/handle_mutant_bodyparts] below.
 	  */
 	var/list/mutant_bodyparts = list()
-	// Дополнительные органы и модули не отрастают при обычном лечении.
-	var/list/organ_additions
 	///Multiplier for the race's speed. Positive numbers make it move slower, negative numbers make it move faster.
 	var/speedmod = 0
 	///Percentage modifier for overall defense of the race, or less defense, if it's negative.
@@ -191,35 +189,11 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 
 	var/list/mob/living/ignored_by = list()	// list of mobs that will ignore this species
 	//Breathing!
-	var/obj/item/organ/lungs/mutantlungs = null
-	///What gas does this species breathe? Used by suffocation screen alerts, most of actual gas breathing is handled by mutantlungs. See [life.dm][code/modules/mob/living/carbon/human/life.dm]
+	// Газ для предупреждений об удушье. Газообмен определяет установленный орган дыхания.
 	var/breathid = "o2"
 
-	// Для видов без явной схемы состав тела задают поля mutant* и трейты.
-
-	///Replaces default brain with a different organ
-	var/obj/item/organ/brain/mutant_brain = /obj/item/organ/brain
-	///Replaces default heart with a different organ
-	var/obj/item/organ/heart/mutant_heart = /obj/item/organ/heart
-	///Replaces default lungs with a different organ
-	// var/obj/item/organ/lungs/mutantlungs = /obj/item/organ/lungs
-	///Replaces default eyes with a different organ
-	var/obj/item/organ/eyes/mutanteyes = /obj/item/organ/eyes
-	///Replaces default ears with a different organ
-	var/obj/item/organ/ears/mutantears = /obj/item/organ/ears
-	///Replaces default tongue with a different organ
-	var/obj/item/organ/tongue/mutanttongue = /obj/item/organ/tongue
-	///Replaces default liver with a different organ
-	var/obj/item/organ/liver/mutantliver = /obj/item/organ/liver
-	///Replaces default stomach with a different organ
-	var/obj/item/organ/stomach/mutantstomach = /obj/item/organ/stomach
-	///Replaces default appendix with a different organ.
-	var/obj/item/organ/appendix/mutantappendix = /obj/item/organ/appendix
-	///Forces an item into this species' hands. Only an honorary mutantthing because this is not an organ and not loaded in the same way, you've been warned to do your research.
+	// Предмет, выдаваемый в руки. В состав органов не входит.
 	var/obj/item/mutanthands
-
-	/// CIT SPECIFIC Mutant tail
-	var/obj/item/organ/tail/mutanttail = null
 
 	var/override_float = FALSE
 
@@ -263,32 +237,35 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 
 	COOLDOWN_DECLARE(ass) // SPLURT ADDITION: ASS-SMACK COOLDOWN
 
-	// Полная карта слот → тип. null оставляет старую анатомию, list() задаёт тело без штатных органов.
-	// При изменении схемы заменяем список целиком, чтобы обновить кэш жизненно важных слотов.
-	var/list/organ_layout
-	// У старых видов типы этих ролей ещё зависят от индивидуальных полей и свойств.
-	var/static/list/legacy_organ_roles = list(
-		ORGAN_SLOT_BRAIN, ORGAN_SLOT_HEART, ORGAN_SLOT_LUNGS, ORGAN_SLOT_LIVER, ORGAN_SLOT_STOMACH,
-		ORGAN_SLOT_APPENDIX, ORGAN_SLOT_TAIL, ORGAN_SLOT_EYES, ORGAN_SLOT_EARS, ORGAN_SLOT_TONGUE,
+	// Дерево: ID части тела → зоны доступа → роли с описаниями сокетов.
+	// Изменения выполняются через set_organ_socket(), сохраняя неизменяемость общих ветвей.
+	var/list/organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue),
+			),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart),
+			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach),
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
+			),
+		),
 	)
 	// Замена всей схемы или дополнения к исходному набору моба. Ключом служит постоянный ID места.
 	var/list/limb_layout
 	var/list/limb_additions
-	var/list/organ_limb_slots
 	var/tmp/list/indexed_organ_layout
+	var/tmp/list/organ_slot_index
 	var/tmp/list/vital_organ_slots
-	// Необязательные точные зоны по слотам. Работают и со старым набором органов.
-	var/list/organ_zones
-	// Разум хранится в съёмном предмете, который не входит в internal_organs.
-	var/consciousness_carrier_type
-	// Совместимое семейство предметов может быть шире типа штатной детали.
-	var/consciousness_carrier_family
-	// Необязательные аргументы инициализации штатного экземпляра после места создания.
-	var/list/consciousness_carrier_args
-	// Как сканер называет деталь в пустом разъёме.
-	var/consciousness_carrier_name
-	// Слот → тип разъёма. Предметы и подписки принадлежат только установленным экземплярам.
-	var/list/organ_sockets
 	// Только простые действия этого экземпляра вида. При копировании ДНК они выдаются заново.
 	var/tmp/list/species_actions
 	// Тип заклинания → начальный заряд. Без значения сохраняется заряд самого заклинания.
@@ -320,6 +297,91 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 ///////////
 // PROCS //
 ///////////
+
+// Любое изменение заменяет корень дерева. В Life и при поиске используется готовый индекс.
+/datum/species/proc/organ_slots()
+	RETURN_TYPE(/list)
+	if(indexed_organ_layout == organ_layout && organ_slot_index)
+		return organ_slot_index
+	QDEL_LIST_ASSOC_VAL(organ_slot_index)
+	organ_slot_index = list()
+	vital_organ_slots = list()
+	indexed_organ_layout = organ_layout
+	for(var/limb_id in organ_layout)
+		if(!istext(limb_id) || !islist(organ_layout[limb_id]))
+			CRASH("Схема [type] должна начинаться с ID части тела и списка её зон и сокетов.")
+		var/datum/limb_slot/limb = limb_layout?[limb_id] || limb_additions?[limb_id]
+		var/zone = limb?.zone || limb_id
+		if(!(zone in BODY_ZONE_LIST_ALL) && zone != "abstract")
+			CRASH("Неизвестная часть [limb_id] в схеме органов [type].")
+		index_organ_branch(organ_layout[limb_id], limb_id, zone, list(organ_layout))
+	return organ_slot_index
+
+/datum/species/proc/index_organ_branch(list/branch, limb_id, zone, list/ancestors)
+	if(branch in ancestors)
+		CRASH("Циклическая схема органов [type].")
+	ancestors += list(branch)
+	for(var/key in branch)
+		var/value = branch[key]
+		if(islist(value))
+			if(!(key in BODY_ZONE_LIST_ALL) || check_zone(key) != check_zone(zone))
+				CRASH("Зона [key] не принадлежит части [limb_id] в схеме [type].")
+			index_organ_branch(value, limb_id, key, ancestors)
+			continue
+		var/datum/organ_socket/socket = value
+		if(!istext(key) || !istype(socket) || QDELETED(socket))
+			CRASH("Роль [key] в схеме [type] должна содержать описание сокета.")
+		if(organ_slot_index[key])
+			CRASH("Роль [key] повторяется в схеме органов [type].")
+		organ_slot_index[key] = new /datum/organ_slot(socket, limb_id, zone)
+		if(istype(socket, /datum/organ_socket/organ))
+			var/obj/item/organ/organ_type = socket.item_type
+			if(initial(organ_type.organ_flags) & ORGAN_VITAL)
+				vital_organ_slots += key
+	ancestors.Cut(length(ancestors), length(ancestors) + 1)
+
+/datum/species/proc/resolve_organ_socket(slot)
+	RETURN_TYPE(/datum/organ_slot)
+	if(!istext(slot))
+		return null
+	var/list/slots = organ_slots()
+	return slots[slot]
+
+/datum/species/proc/resolve_consciousness_socket()
+	RETURN_TYPE(/datum/organ_socket/consciousness)
+	var/datum/organ_socket/consciousness/socket = resolve_organ_socket(ORGAN_SLOT_BRAIN)?.socket
+	return istype(socket) ? socket : null
+
+// Изменение индивидуальной анатомии одновременно инвалидирует все производные индексы.
+/datum/species/proc/set_organ_socket(slot, datum/organ_socket/socket, limb_id, zone)
+	var/datum/organ_slot/previous = resolve_organ_socket(slot)
+	var/list/next = organ_layout_without_slot(organ_layout, slot)
+	if(socket)
+		if(!limb_id)
+			limb_id = previous?.limb_id
+		if(!zone && previous && previous.limb_id == limb_id)
+			zone = previous.zone
+		if(!limb_id && istype(socket, /datum/organ_socket/organ))
+			var/obj/item/organ/organ_type = socket.item_type
+			zone = initial(organ_type.zone)
+			limb_id = check_zone(zone)
+		var/datum/limb_slot/limb = limb_layout?[limb_id] || limb_additions?[limb_id]
+		var/limb_zone = limb?.zone || limb_id
+		if(!limb_id)
+			CRASH("Для нового сокета [slot] в [type] требуется часть тела.")
+		if(!zone)
+			zone = limb_zone
+		var/list/target = next[limb_id]
+		if(!target)
+			target = list()
+			next[limb_id] = target
+		if(zone != limb_zone)
+			if(!target[zone])
+				target[zone] = list()
+			target = target[zone]
+		target[slot] = socket
+	organ_layout = next
+	organ_slots()
 
 /datum/species/New()
 
@@ -493,18 +555,9 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 /datum/species/proc/copy_properties_from(datum/species/old_species)
 	mutant_bodyparts["limbs_id"] = old_species.mutant_bodyparts["limbs_id"]
 	eye_type = old_species.eye_type
-	mutanttongue = old_species.mutanttongue
-	organ_layout = old_species.organ_layout?.Copy()
-	organ_additions = old_species.organ_additions?.Copy()
+	organ_layout = deepCopyList(old_species.organ_layout)
 	limb_layout = old_species.limb_layout?.Copy()
 	limb_additions = old_species.limb_additions?.Copy()
-	organ_limb_slots = old_species.organ_limb_slots?.Copy()
-	organ_zones = old_species.organ_zones?.Copy()
-	consciousness_carrier_type = old_species.consciousness_carrier_type
-	consciousness_carrier_family = old_species.consciousness_carrier_family
-	consciousness_carrier_args = old_species.consciousness_carrier_args?.Copy()
-	consciousness_carrier_name = old_species.consciousness_carrier_name
-	organ_sockets = old_species.organ_sockets?.Copy()
 	return
 
 //Please override this locally if you want to define when what species qualifies for what rank if human authority is enforced.
@@ -513,7 +566,6 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	//	return FALSE //It returns false when it runs the proc so they don't get jobs from the global list.
 	return TRUE //It returns 1 to say they are a-okay to continue.
 
-// Роли базового тела и дополнения для выдачи, сканирования и аудита. Список доступен только для чтения.
 /// Only species with regular blood can use a blood group chosen in character setup.
 /datum/species/proc/can_choose_blood_type()
 	return !exotic_bloodtype && (!exotic_blood || exotic_blood == /datum/reagent/blood) \
@@ -552,16 +604,16 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	if(!is_active_on(C))
 		return
 	// Новое место может появиться только при перестройке схемы. Без него сохраняем сам предмет с личностью.
-	if(consciousness_carrier_type && C.consciousness_carrier && !C.limbs_by_id?[C.anatomy_limb_id(ORGAN_SLOT_BRAIN, resolve_organ_zone(ORGAN_SLOT_BRAIN))])
+	if(resolve_consciousness_socket() && C.consciousness_carrier && !C.limbs_by_id?[C.anatomy_limb_id(ORGAN_SLOT_BRAIN, resolve_organ_zone(ORGAN_SLOT_BRAIN))])
 		C.consciousness_carrier.forceMove(C.drop_location())
 		if(!is_active_on(C))
 			return
 	regenerate_organs(C, old_species)
 	if(!is_active_on(C))
 		return
-	if(consciousness_carrier_type && !C.consciousness_carrier)
+	if(resolve_consciousness_socket() && !C.consciousness_carrier)
 		// Повторное применение той же анатомии сохраняет пустой разъём.
-		if(old_species?.consciousness_carrier_type != consciousness_carrier_type || !(C.flags_1 & INITIALIZED_1))
+		if(old_species?.resolve_consciousness_socket()?.item_type != resolve_consciousness_socket().item_type || !(C.flags_1 & INITIALIZED_1))
 			C.create_consciousness_carrier()
 			if(!is_active_on(C))
 				return
@@ -589,8 +641,18 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		if(!is_active_on(C))
 			return
 
-	for(var/slot in organ_sockets)
-		var/socket_type = organ_sockets[slot]
+	for(var/slot in organ_slots())
+		var/datum/organ_slot/place = resolve_organ_socket(slot)
+		var/socket_type = place.socket.component_type
+		if(!socket_type)
+			continue
+		var/datum/component/organ_socket/device = C.get_organ_socket(slot)
+		if(device?.item && (!C.get_bodypart(place.limb_id) || !device.accepts(device.item)))
+			var/obj/item/removed = device.disconnect()
+			if(removed?.is_unclaimed_in(C))
+				removed.forceMove(C.drop_location())
+			if(!is_active_on(C))
+				return
 		if(!C.get_organ_socket(slot))
 			C.AddComponent(socket_type, slot)
 		if(!is_active_on(C))
@@ -606,7 +668,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		return
 	RegisterSignal(C, COMSIG_CARBON_QUIRK_ORGANS_CHANGED, PROC_REF(sync_quirk_organs))
 	RegisterSignal(C, COMSIG_LIVING_MEDICAL_SCAN, PROC_REF(on_medical_scan))
-	if(length(C.quirk_organ_layout) || length(C.roundstart_quirks))
+	if(length(C.quirk_organ_grants) || length(C.roundstart_quirks))
 		SEND_SIGNAL(C, COMSIG_CARBON_QUIRK_ORGANS_CHANGED)
 		if(QDELETED(C) || C.dna?.species != src)
 			return
@@ -668,9 +730,12 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		UnregisterSignal(C, COMSIG_CARBON_REAGENT_METABOLISM)
 	if(length(species_signals))
 		UnregisterSignal(C, species_signals)
-	for(var/slot in organ_sockets)
-		var/socket_type = organ_sockets[slot]
-		if(socket_type != new_species?.organ_sockets?[slot])
+	for(var/slot in organ_slots())
+		var/socket_type = resolve_organ_socket(slot).socket.component_type
+		if(!socket_type)
+			continue
+		var/datum/organ_slot/new_place = new_species?.resolve_organ_socket(slot)
+		if(socket_type != new_place?.socket.component_type)
 			qdel(C.get_organ_socket(slot))
 	if(length(life_functions))
 		UnregisterSignal(C, life_functions)
@@ -679,7 +744,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	QDEL_NULL(glow)
 	if(species_elements)
 		remove_species_elements(C)
-	if(consciousness_carrier_type && C.consciousness_carrier && !QDELETED(C))
+	if(resolve_consciousness_socket() && C.consciousness_carrier && !QDELETED(C))
 		if(!new_species?.accepts_consciousness_carrier(C.consciousness_carrier))
 			C.clear_consciousness_carrier()
 	if(C.dna.species.exotic_bloodtype)
@@ -855,6 +920,9 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		. |= BIO_JUST_BONE
 
 /datum/species/Destroy(force)
+	QDEL_LIST_ASSOC_VAL(organ_slot_index)
+	indexed_organ_layout = null
+	vital_organ_slots = null
 	QDEL_NULL(glow)
 	remove_species_actions()
 	remove_species_spells()

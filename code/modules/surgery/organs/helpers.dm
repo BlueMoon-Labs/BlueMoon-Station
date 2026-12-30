@@ -36,24 +36,24 @@
 	SIGNAL_HANDLER
 	if(!is_active_on(body))
 		return
-	var/list/previous = body.quirk_organ_layout
+	var/list/previous = body.quirk_organ_grants
 	var/list/requested
 	for(var/datum/quirk/source as anything in body.roundstart_quirks)
-		if(QDELETED(source) || !length(source.organ_layout) || source.quirk_holder != body || (source.type in blacklisted_quirks) || !source.can_grant_organs(body))
+		if(QDELETED(source) || !length(source.organ_grants) || source.quirk_holder != body || (source.type in blacklisted_quirks) || !source.can_grant_organs(body))
 			continue
-		for(var/slot in source.organ_layout)
+		for(var/slot in source.organ_grants)
 			// Временная форма может сохранить физический орган и пустой слот, но не вырастить новый.
 			if(source.human_only && !ishuman(body) && !previous?[slot] && !(slot in incoming))
 				continue
-			if(requested?[slot] || slot == ORGAN_SLOT_BRAIN || organ_sockets?[slot] || resolve_organ_type(slot))
+			if(requested?[slot] || slot == ORGAN_SLOT_BRAIN || resolve_organ_socket(slot))
 				continue
-			var/obj/item/organ/organ_type = source.organ_layout[slot]
+			var/obj/item/organ/organ_type = source.organ_grants[slot]
 			if(ispath(organ_type, /obj/item/organ) && !(initial(organ_type.organ_flags) & ORGAN_VITAL))
 				LAZYSET(requested, slot, organ_type)
 
-	body.quirk_organ_layout = requested
+	body.quirk_organ_grants = requested
 	for(var/slot in previous)
-		if(!is_active_on(body) || body.quirk_organ_layout != requested)
+		if(!is_active_on(body) || body.quirk_organ_grants != requested)
 			return
 		var/obj/item/organ/current = body.getorganslot(slot)
 		if(previous[slot] == requested?[slot])
@@ -75,7 +75,7 @@
 			current.discard_unclaimed()
 
 	for(var/slot in requested)
-		if(!is_active_on(body) || body.quirk_organ_layout != requested)
+		if(!is_active_on(body) || body.quirk_organ_grants != requested)
 			return
 		var/organ_type = requested[slot]
 		if(previous?[slot] == organ_type || body.getorganslot(slot) || !can_grow_organ(body, slot, organ_type))
@@ -100,12 +100,9 @@
 // Для проверки места установки и хирургии доступен сам предмет, включая детали шасси.
 /mob/living/carbon/proc/get_anatomy_item(slot)
 	RETURN_TYPE(/obj/item)
-	if(slot == ORGAN_SLOT_BRAIN && dna?.species?.consciousness_carrier_type)
+	if(slot == ORGAN_SLOT_BRAIN && consciousness_carrier)
 		return consciousness_carrier
-	if(dna?.species?.organ_sockets?[slot])
-		var/datum/component/organ_socket/socket = get_organ_socket(slot)
-		return socket?.item
-	return getorganslot(slot)
+	return getorganslot(slot) || get_organ_socket(slot)?.item
 
 /mob/living/carbon/proc/get_anatomy_zone(slot)
 	var/obj/item/part = get_anatomy_item(slot)
@@ -121,7 +118,7 @@
 	var/list/result = internal_organs_slot.Copy()
 	if(consciousness_carrier)
 		result[ORGAN_SLOT_BRAIN] = consciousness_carrier
-	for(var/slot in dna?.species?.organ_sockets)
+	for(var/slot in anatomy_devices)
 		var/obj/item/device = get_anatomy_item(slot)
 		if(!QDELETED(device))
 			result[slot] = device
@@ -152,9 +149,10 @@
 	if(!include_missing)
 		return null
 	var/datum/species/species = dna?.species
-	var/obj/item/expected_item = species?.consciousness_carrier_type
+	var/datum/organ_socket/consciousness/socket = species?.resolve_consciousness_socket()
+	var/obj/item/expected_item = socket?.item_type
 	if(expected_item)
-		return species.consciousness_carrier_name || initial(expected_item.name)
+		return socket.display_name || initial(expected_item.name)
 	var/obj/item/organ/expected_brain = species?.resolve_organ_type(ORGAN_SLOT_BRAIN)
 	return expected_brain ? initial(expected_brain.ru_name) || initial(expected_brain.name) : "мозг"
 
@@ -172,11 +170,13 @@
 
 // Для точных зон глаза и рот делят голову. При нескольких одинаковых частях вид может указать конкретное место.
 /mob/living/carbon/proc/anatomy_limb_id(slot, target_zone)
-	var/id = dna?.species?.organ_limb_slots?[slot]
+	var/datum/species/form = dna?.species
+	var/datum/organ_slot/place = form?.resolve_organ_socket(slot)
+	var/id = place?.limb_id
 	if(id)
 		return id
 	if(!target_zone)
-		target_zone = get_anatomy_zone(slot) || dna?.species?.resolve_organ_zone(slot)
+		target_zone = get_anatomy_zone(slot) || form?.resolve_organ_zone(slot)
 	if(!target_zone || target_zone == "abstract")
 		return null
 	return get_surgery_zone(src, check_zone(target_zone))

@@ -65,6 +65,23 @@
 	// При выключенном автоматическом моргании создаём веки по запросу.
 	var/blink_requested = FALSE
 
+/datum/body_modification/organ_eyes
+	item_type = /obj/item/organ/eyes
+	group = list(
+		"base" = /obj/item/organ/eyes,
+		"label" = "Глаза",
+		"options" = list(list(
+			"id" = "organic",
+			"label" = "Обычные",
+			"cost" = 0,
+		)),
+	)
+	organ_policy = list(
+		"base" = /obj/item/organ/eyes,
+		"modifications" = list(/datum/organ_modification/light_filter, /datum/organ_modification/reinforced),
+		"replacements" = list(/obj/item/organ/eyes),
+	)
+
 /obj/item/organ/eyes/Insert(mob/living/carbon/M, special = FALSE, drop_if_replaced = FALSE)
 	. = ..()
 	if(!.)
@@ -168,6 +185,13 @@
 	var/list/high_light_cutoff = list(30, 45, 50)
 	var/light_level = NIGHTVISION_LIGHT_OFF
 
+/datum/body_modification/organ_eyes_night_vision
+	item_type = /obj/item/organ/eyes/night_vision
+	organ_policy = list(
+		"base" = /obj/item/organ/eyes/night_vision,
+		"modifications" = list(/datum/organ_modification/light_filter, /datum/organ_modification/reinforced),
+	)
+
 /obj/item/organ/eyes/night_vision/Initialize(mapload)
 	. = ..()
 	if(low_light_cutoff)
@@ -206,12 +230,26 @@
 	desc = "Even without their shadowy owner, looking at these eyes gives you a sense of dread."
 	icon_state = "burning_eyes"
 
+/datum/body_modification/organ_eyes_night_vision_nightmare
+	item_type = /obj/item/organ/eyes/night_vision/nightmare
+	organ_policy = list(
+		"base" = /obj/item/organ/eyes/night_vision/nightmare,
+		"modifications" = list(/datum/organ_modification/reinforced),
+	)
+
 /obj/item/organ/eyes/night_vision/mushroom
 	name = "fung-eye"
 	desc = "While on the outside they look inert and dead, the eyes of mushroom people are actually very advanced."
 	low_light_cutoff = list(0, 15, 20)
 	medium_light_cutoff = list(0, 20, 35)
 	high_light_cutoff = list(0, 40, 50)
+
+/datum/body_modification/organ_eyes_night_vision_mushroom
+	item_type = /obj/item/organ/eyes/night_vision/mushroom
+	organ_policy = list(
+		"base" = /obj/item/organ/eyes/night_vision/mushroom,
+		"modifications" = list(/datum/organ_modification/light_filter, /datum/organ_modification/reinforced),
+	)
 
 ///Robotic
 
@@ -222,6 +260,10 @@
 	desc = "Your vision is augmented."
 	status = ORGAN_ROBOTIC
 	organ_flags = ORGAN_SYNTHETIC
+
+/datum/body_modification/organ_eyes_robotic
+	item_type = /obj/item/organ/eyes/robotic
+	option = list("id" = "robotic", "label" = "Кибернетические", "cost" = 0, "path" = /obj/item/organ/eyes/robotic)
 
 /obj/item/organ/eyes/robotic/emp_act(severity)
 	. = ..()
@@ -382,6 +424,10 @@
 	var/list/obj/effect/abstract/eye_lighting/eye_lighting
 	var/obj/effect/abstract/eye_lighting/on_mob
 	var/image/mob_overlay
+
+/datum/body_modification/organ_eyes_robotic_toggled_glow
+	item_type = /obj/item/organ/eyes/robotic/toggled/glow
+	option = list("id" = "glow", "label" = "Светящиеся", "cost" = 1, "path" = /obj/item/organ/eyes/robotic/toggled/glow)
 
 /obj/item/organ/eyes/robotic/toggled/glow/Initialize(mapload)
 	. = ..()
@@ -568,6 +614,15 @@
 	desc = "A paired optical sensor package built for IPC chassis."
 	icon_state = "cybernetic_eyeballs"
 	organ_flags = ORGAN_SYNTHETIC // BLUEMOON ADD - органы синтетиков не должны гнить и должны быть подвержены ЭМИ
+	ru_name = "оптический блок"
+
+/datum/body_modification/organ_eyes_ipc
+	item_type = /obj/item/organ/eyes/ipc
+	organ_policy = list(
+		"base" = /obj/item/organ/eyes/ipc,
+		"modifications" = list(/datum/organ_modification/light_filter, /datum/organ_modification/reinforced),
+		"replacements" = list(/obj/item/organ/eyes),
+	)
 
 /obj/item/organ/eyes/ipc/emp_act(severity)
 	. = ..()
@@ -595,6 +650,13 @@
 #undef BLURRY_VISION_ONE
 #undef BLURRY_VISION_TWO
 #undef BLIND_VISION_THREE
+
+/datum/body_modification/organ_eyes_night_vision_arachnid
+	item_type = /obj/item/organ/eyes/night_vision/arachnid
+	organ_policy = list(
+		"base" = /obj/item/organ/eyes/night_vision/arachnid,
+		"modifications" = list(/datum/organ_modification/light_filter, /datum/organ_modification/reinforced),
+	)
 
 // MARK: Моргание
 
@@ -822,6 +884,13 @@
 	organ_flags = ORGAN_UNREMOVABLE
 	blink_animation = FALSE
 
+/datum/body_modification/organ_eyes_jelly
+	item_type = /obj/item/organ/eyes/jelly
+	organ_policy = list(
+		"base" = /obj/item/organ/eyes/jelly,
+		"modifications" = list(/datum/organ_modification/light_filter, /datum/organ_modification/reinforced),
+	)
+
 /obj/item/organ/eyes/roundstartslime
 	name = "photosensitive eyespots"
 	ru_name = "фотосенсорные глазки"
@@ -835,6 +904,13 @@
 #undef RAND_BLINKING_DELAY
 #undef BLINK_DURATION
 #undef BLINK_BURST_CHANCE
+
+/datum/body_modification/organ_eyes_roundstartslime
+	item_type = /obj/item/organ/eyes/roundstartslime
+	organ_policy = list(
+		"base" = /obj/item/organ/eyes/roundstartslime,
+		"modifications" = list(/datum/organ_modification/light_filter, /datum/organ_modification/reinforced),
+	)
 
 /obj/item/organ/eyes/scan_damage(datum/medical_scan/scan)
 	if(scan.advanced)

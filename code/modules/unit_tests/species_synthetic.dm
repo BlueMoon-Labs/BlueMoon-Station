@@ -116,7 +116,7 @@
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
 	var/mob/living/carbon/human/other = allocate(/mob/living/carbon/human)
 	var/datum/species/human/variant = new
-	variant.organ_sockets = list(ORGAN_SLOT_POWER_CELL = /datum/component/organ_socket/cell/equipped/main)
+	variant.set_organ_socket(ORGAN_SLOT_POWER_CELL, new /datum/organ_socket/item/cell/equipped/main, BODY_ZONE_CHEST)
 	body.set_species(variant)
 	var/obj/item/stock_parts/cell/cell = body.get_anatomy_item(ORGAN_SLOT_POWER_CELL)
 	TEST_ASSERT(!isrobotic(body) && !QDELETED(cell) && (SEND_SIGNAL(body, COMSIG_LIVING_POWER_CAPABILITIES) & POWER_CAP_CABLE), "Самостоятельной схеме питания потребовались признаки IPC.")
@@ -426,7 +426,7 @@
 	SEND_SIGNAL(body, COMSIG_PROCESS_BORGCHARGER_OCCUPANT, 10, 0)
 	TEST_ASSERT_EQUAL(active_cell.charge, SYNTH_GQ_PER_NUTRITION * generator.charge_multiplier, "Два органа дважды обработали зарядку.")
 	qdel(quirk)
-	TEST_ASSERT(QDELETED(generator) && !body.quirk_organ_layout && !body.getorganslot(ORGAN_SLOT_LEFT_ARM_AUG), "После снятия квирка остался генератор или вернулся кабель.")
+	TEST_ASSERT(QDELETED(generator) && !body.quirk_organ_grants && !body.getorganslot(ORGAN_SLOT_LEFT_ARM_AUG), "После снятия квирка остался генератор или вернулся кабель.")
 	TEST_ASSERT(HAS_TRAIT_FROM(body, TRAIT_NO_PROCESS_FOOD, SPECIES_TRAIT) && body.getorganslot(ORGAN_SLOT_STOMACH) == stomach, "Снятие квирка нарушило штатное питание.")
 	var/obj/item/organ/cyberimp/arm/power_cord/transplant = allocate(/obj/item/organ/cyberimp/arm/power_cord)
 	transplant.Insert(body)

@@ -21,6 +21,23 @@
 	high_threshold_cleared = "<span class='info'>The pain in your stomach dies down for now, but food still seems unappealing.</span>"
 	low_threshold_cleared = "<span class='info'>The last bouts of pain in your stomach have died out.</span>"
 
+/datum/body_modification/organ_stomach
+	item_type = /obj/item/organ/stomach
+	group = list(
+		"base" = /obj/item/organ/stomach,
+		"label" = "Желудок",
+		"options" = list(list(
+			"id" = "organic",
+			"label" = "Обычный",
+			"cost" = 0,
+		)),
+	)
+	organ_policy = list(
+		"base" = /obj/item/organ/stomach,
+		"modifications" = list(/datum/organ_modification/digestion, /datum/organ_modification/regenerative),
+		"replacements" = list(/obj/item/organ/stomach),
+	)
+
 /obj/item/organ/stomach/on_life(seconds, times_fired, processed = NONE)
 	. = ..()
 	if(!owner)
@@ -95,15 +112,36 @@
 	zone = BODY_ZONE_CHEST
 	organ_flags = ORGAN_UNREMOVABLE
 
+/datum/body_modification/organ_stomach_slime
+	item_type = /obj/item/organ/stomach/slime
+	organ_policy = list(
+		"base" = /obj/item/organ/stomach/slime,
+		"modifications" = list(/datum/organ_modification/reinforced, /datum/organ_modification/regenerative),
+	)
+
 /obj/item/organ/stomach/fly
 	name = "insectoid stomach"
 	icon_state = "stomach-x" //xenomorph liver? It's just a black liver so it fits.
 	desc = "A mutant stomach designed to handle the unique diet of a flyperson."
 
+/datum/body_modification/organ_stomach_fly
+	item_type = /obj/item/organ/stomach/fly
+	organ_policy = list(
+		"base" = /obj/item/organ/stomach/fly,
+		"modifications" = list(/datum/organ_modification/digestion, /datum/organ_modification/reinforced),
+	)
+
 /obj/item/organ/stomach/plasmaman
 	name = "digestive crystal"
 	icon_state = "stomach-p"
 	desc = "A strange crystal that is responsible for metabolizing the unseen energy force that feeds plasmamen."
+
+/datum/body_modification/organ_stomach_plasmaman
+	item_type = /obj/item/organ/stomach/plasmaman
+	organ_policy = list(
+		"base" = /obj/item/organ/stomach/plasmaman,
+		"modifications" = list(/datum/organ_modification/digestion, /datum/organ_modification/reinforced),
+	)
 
 /obj/item/organ/stomach/cybernetic
 	name = "basic cybernetic stomach"
@@ -113,6 +151,10 @@
 	maxHealth = STANDARD_ORGAN_THRESHOLD * 0.5
 	var/emp_vulnerability = 1 //The value the severity of emps are divided by to determine the likelihood of permanent damage.
 
+/datum/body_modification/organ_stomach_cybernetic
+	item_type = /obj/item/organ/stomach/cybernetic
+	option = list("id" = "cyber", "label" = "Кибернетический", "cost" = 0, "path" = /obj/item/organ/stomach/cybernetic)
+
 /obj/item/organ/stomach/cybernetic/tier2
 	name = "cybernetic stomach"
 	icon_state = "stomach-c-u"
@@ -121,6 +163,10 @@
 	disgust_metabolism = 2
 	emp_vulnerability = 2
 
+/datum/body_modification/organ_stomach_cybernetic_tier2
+	item_type = /obj/item/organ/stomach/cybernetic/tier2
+	option = list("id" = "tier2", "label" = "Кибернетический II", "cost" = 1, "path" = /obj/item/organ/stomach/cybernetic/tier2)
+
 /obj/item/organ/stomach/cybernetic/tier3
 	name = "upgraded cybernetic stomach"
 	icon_state = "stomach-c-u2"
@@ -128,6 +174,10 @@
 	maxHealth = 2 * STANDARD_ORGAN_THRESHOLD
 	disgust_metabolism = 3
 	emp_vulnerability = 3
+
+/datum/body_modification/organ_stomach_cybernetic_tier3
+	item_type = /obj/item/organ/stomach/cybernetic/tier3
+	option = list("id" = "tier3", "label" = "Кибернетический III", "cost" = 2, "path" = /obj/item/organ/stomach/cybernetic/tier3)
 
 /obj/item/organ/stomach/cybernetic/emp_act(severity)
 	. = ..()
@@ -146,6 +196,14 @@
 	icon_state = "stomach-ipc"
 	organ_flags = ORGAN_SYNTHETIC // BLUEMOON ADD - органы синтетиков не должны гнить и должны быть подвержены ЭМИ
 	installed_signals = list(COMSIG_CARBON_POWER_SOURCES = PROC_REF(offer_reserve))
+	ru_name = "резервный накопитель"
+
+/datum/body_modification/organ_stomach_ipc
+	item_type = /obj/item/organ/stomach/ipc
+	organ_policy = list(
+		"base" = /obj/item/organ/stomach/ipc,
+		"modifications" = list(/datum/organ_modification/reinforced),
+	)
 
 /obj/item/organ/stomach/ipc/Insert(mob/living/carbon/M, special = 0, drop_if_replaced = TRUE)
 	. = ..()
@@ -196,6 +254,10 @@
 	var/charge_multiplier = 1.25
 	var/unlocked_food = FALSE
 
+/datum/body_modification/organ_biogenerator
+	item_type = /obj/item/organ/biogenerator
+	implant = list("id" = "biogenerator", "label" = "Биогенератор", "desc" = "Преобразует пищу в энергию в отдельном слоте груди. Может работать вместе с зарядным кабелем.", "cost" = 2, "path" = /obj/item/organ/biogenerator, "requires" = list(ORGAN_SLOT_POWER_CELL = /datum/organ_socket/item/cell))
+
 /obj/item/organ/biogenerator/Insert(mob/living/carbon/body, special = FALSE, drop_if_replaced = TRUE)
 	. = ..()
 	if(!. || QDELETED(src) || QDELETED(body) || owner != body)
@@ -245,7 +307,7 @@
 		return
 	var/selected = FALSE
 	for(var/datum/quirk/source as anything in added_quirks)
-		if(!QDELETED(source) && source.quirk_holder == body && source.organ_layout?[slot] == type)
+		if(!QDELETED(source) && source.quirk_holder == body && source.organ_grants?[slot] == type)
 			selected = TRUE
 			break
 	if(!selected)
@@ -291,7 +353,17 @@
 		COMSIG_PROCESS_BORGCHARGER_OCCUPANT = PROC_REF(charge),
 		COMSIG_LIVING_ELECTROCUTE_ACT = PROC_REF(on_electrocute),
 	)
+	ru_name = "биоаккумулятор"
 	var/datum/body_store/bioelectric/storage
+	var/charge_drain = ETHEREAL_CHARGE_FACTOR
+	var/charger_efficiency = 1
+
+/datum/body_modification/organ_stomach_ethereal
+	item_type = /obj/item/organ/stomach/ethereal
+	organ_policy = list(
+		"base" = /obj/item/organ/stomach/ethereal,
+		"modifications" = list(/datum/organ_modification/bioelectric/economical, /datum/organ_modification/bioelectric/rapid),
+	)
 
 /obj/item/organ/stomach/ethereal/Initialize(mapload)
 	. = ..()
@@ -310,7 +382,7 @@
 	var/mob/living/carbon/body = owner
 	. = ..()
 	if(installed_in(body))
-		storage?.adjust(body, -ETHEREAL_CHARGE_FACTOR)
+		storage?.adjust(body, -charge_drain)
 
 /obj/item/organ/stomach/ethereal/proc/charge(mob/living/carbon/body, amount, repairs)
 	SIGNAL_HANDLER
@@ -319,7 +391,7 @@
 	if(!installed_in(body) || (SEND_SIGNAL(body, COMSIG_CARBON_CHECK_POWER, src, amount, FALSE, src) & COMPONENT_POWER_REJECTED))
 		return
 	if(!QDELETED(storage) && storage == find_body_store(body, COMSIG_CARBON_BIOELECTRIC_STORAGE))
-		storage?.adjust(body, amount / 70)
+		storage?.adjust(body, amount / 70 * charger_efficiency)
 
 /obj/item/organ/stomach/ethereal/proc/on_electrocute(mob/living/carbon/body, shock_damage, shock_source, siemens_coeff = 1, flags = NONE)
 	SIGNAL_HANDLER
@@ -336,3 +408,81 @@
 	if(damage && scan.advanced)
 		return span_alert("Риск рвоты после еды. Возрастает при больших порциях.")
 	return ..()
+
+/obj/item/organ/stomach/lizard
+	name = "reptilian stomach"
+	desc = "Пищеварительный орган рептилии. Сохраняет её рацион."
+	ru_name = "желудок рептилии"
+
+/datum/body_modification/organ_stomach_lizard
+	item_type = /obj/item/organ/stomach/lizard
+	organ_policy = list(
+		"base" = /obj/item/organ/stomach/lizard,
+		"modifications" = list(/datum/organ_modification/digestion, /datum/organ_modification/reinforced),
+		"replacements" = list(/obj/item/organ/stomach),
+	)
+
+/obj/item/organ/stomach/insect
+	name = "insect crop"
+	desc = "Пищеварительный орган насекомого. Сохраняет его рацион."
+	ru_name = "пищеварительный зоб"
+
+/datum/body_modification/organ_stomach_insect
+	item_type = /obj/item/organ/stomach/insect
+	organ_policy = list(
+		"base" = /obj/item/organ/stomach/insect,
+		"modifications" = list(/datum/organ_modification/digestion, /datum/organ_modification/regenerative),
+		"replacements" = list(/obj/item/organ/stomach),
+	)
+
+/obj/item/organ/stomach/pod
+	name = "nutrient vacuole"
+	desc = "Растительный орган переработки питания. Не устраняет зависимость организма от света."
+	ru_name = "питательная вакуоль"
+
+/datum/body_modification/organ_stomach_pod
+	item_type = /obj/item/organ/stomach/pod
+	organ_policy = list(
+		"base" = /obj/item/organ/stomach/pod,
+		"modifications" = list(/datum/organ_modification/digestion, /datum/organ_modification/regenerative),
+		"replacements" = list(/obj/item/organ/stomach),
+	)
+
+/obj/item/organ/stomach/mushroom
+	name = "fungal digestive sac"
+	desc = "Перерабатывает пищу ферментами. Не вырабатывает питание из света."
+	ru_name = "грибной пищеварительный мешок"
+
+/datum/body_modification/organ_stomach_mushroom
+	item_type = /obj/item/organ/stomach/mushroom
+	organ_policy = list(
+		"base" = /obj/item/organ/stomach/mushroom,
+		"modifications" = list(/datum/organ_modification/digestion, /datum/organ_modification/regenerative),
+		"replacements" = list(/obj/item/organ/stomach),
+	)
+
+/obj/item/organ/stomach/crystal
+	name = "crystalline digestive matrix"
+	desc = "Перерабатывает питание с сохранением рациона кристаллического организма."
+	ru_name = "кристаллическая пищевая матрица"
+
+/datum/body_modification/organ_stomach_crystal
+	item_type = /obj/item/organ/stomach/crystal
+	organ_policy = list(
+		"base" = /obj/item/organ/stomach/crystal,
+		"modifications" = list(/datum/organ_modification/digestion, /datum/organ_modification/reinforced),
+		"replacements" = list(/obj/item/organ/stomach),
+	)
+
+/obj/item/organ/stomach/golem
+	name = "mineral assimilation node"
+	desc = "Узел усвоения пищи материальным телом. Не изменяет свойства материала голема."
+	ru_name = "минеральный узел усвоения"
+
+/datum/body_modification/organ_stomach_golem
+	item_type = /obj/item/organ/stomach/golem
+	organ_policy = list(
+		"base" = /obj/item/organ/stomach/golem,
+		"modifications" = list(/datum/organ_modification/reinforced),
+		"replacements" = list(/obj/item/organ/stomach),
+	)

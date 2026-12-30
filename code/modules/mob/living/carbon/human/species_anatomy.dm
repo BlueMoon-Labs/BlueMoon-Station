@@ -1,44 +1,11 @@
-/datum/species/proc/organ_roles()
-	if(!isnull(organ_layout))
-		return organ_layout
-	return length(organ_additions) ? (legacy_organ_roles | organ_additions) : legacy_organ_roles
+// Только органные сокеты участвуют в типизированном контракте internal_organs.
+/datum/species/proc/resolve_organ_type(slot)
+	var/datum/organ_socket/organ/socket = resolve_organ_socket(slot)?.socket
+	return istype(socket) ? socket.item_type : null
 
-// Для органов, обеспечивающих штатную физиологию, отдельно проверяем основную схему.
-/datum/species/proc/resolve_organ_type(slot, include_additions = TRUE)
-	if(slot == ORGAN_SLOT_BRAIN && consciousness_carrier_type)
-		return null
-	if(!isnull(organ_layout))
-		return organ_layout[slot]
-	if(include_additions && organ_additions?[slot])
-		return organ_additions[slot]
-	switch(slot)
-		if(ORGAN_SLOT_BRAIN)
-			return mutant_brain
-		if(ORGAN_SLOT_HEART)
-			return (NOBLOOD in species_traits) ? null : mutant_heart
-		if(ORGAN_SLOT_LUNGS)
-			if((TRAIT_NOBREATH in inherent_traits) && !(TRAIT_AUXILIARY_LUNGS in inherent_traits))
-				return null
-			return mutantlungs || /obj/item/organ/lungs
-		if(ORGAN_SLOT_LIVER)
-			return (NOLIVER in species_traits) ? null : (mutantliver || /obj/item/organ/liver)
-		if(ORGAN_SLOT_STOMACH)
-			return (NOSTOMACH in species_traits) ? null : (mutantstomach || /obj/item/organ/stomach)
-		if(ORGAN_SLOT_APPENDIX)
-			return (TRAIT_NOHUNGER in inherent_traits) ? null : mutantappendix
-		if(ORGAN_SLOT_TAIL)
-			return mutanttail
-		if(ORGAN_SLOT_EYES)
-			return mutanteyes || /obj/item/organ/eyes
-		if(ORGAN_SLOT_EARS)
-			return mutantears || /obj/item/organ/ears
-		if(ORGAN_SLOT_TONGUE)
-			return mutanttongue || /obj/item/organ/tongue
-	return null
-
-// Явное размещение вида приоритетнее привязки к соседней роли. Следуем только на один уровень.
+// Индивидуальный имплант следует за связанным органом, если не имеет собственного места в дереве.
 /datum/species/proc/placement_role(slot, associated_slot)
-	if(associated_slot && !organ_zones?[slot] && !organ_limb_slots?[slot] && !organ_sockets?[slot])
+	if(associated_slot && !resolve_organ_socket(slot))
 		return associated_slot
 	return slot
 
@@ -51,15 +18,9 @@
 		if(role != slot)
 			slot = role
 			organ_type = resolve_organ_type(role) || organ_type
-	if(slot && organ_zones?[slot])
-		return organ_zones[slot]
-	var/id = organ_limb_slots?[slot]
-	if(id)
-		var/datum/limb_slot/place = limb_layout?[id] || limb_additions?[id]
-		return place?.zone || id
-	var/datum/component/organ_socket/socket_type = organ_sockets?[slot]
-	if(socket_type)
-		return initial(socket_type.zone)
+	var/datum/organ_slot/place = resolve_organ_socket(slot)
+	if(place)
+		return place.zone
 	if(organ_type)
 		return initial(organ_type.zone)
 
@@ -71,27 +32,15 @@
 		return TRUE
 	var/role = placement_role(slot, initial(organ_type.associated_slot))
 	var/target_zone = (role != slot && body.get_anatomy_zone(role)) || resolve_organ_zone(slot, organ_type)
-	return target_zone && body.get_bodypart(organ_limb_slots?[role] || check_zone(target_zone))
+	var/datum/organ_slot/place = resolve_organ_socket(role)
+	return target_zone && body.get_bodypart(place?.limb_id || check_zone(target_zone))
 
 /datum/species/proc/accepts_consciousness_carrier(obj/item/device)
-	return consciousness_carrier_type && !QDELETED(device) && istype(device, consciousness_carrier_family || consciousness_carrier_type)
+	return !!resolve_consciousness_socket()?.accepts(device)
 
-/datum/species/proc/make_consciousness_carrier(mob/living/carbon/body)
-	if(length(consciousness_carrier_args))
-		return new consciousness_carrier_type(arglist(list(body) + consciousness_carrier_args))
-	return new consciousness_carrier_type(body)
-
-// В Life достаточно обходить жизненно важные слоты. Пустая схема отличается от старой анатомии.
+// В Life достаточно обходить жизненно важные слоты, индекс меняется только вместе со схемой.
 /datum/species/proc/get_vital_organ_slots()
-	if(isnull(organ_layout))
-		return null
-	if(indexed_organ_layout != organ_layout)
-		indexed_organ_layout = organ_layout
-		vital_organ_slots = list()
-		for(var/slot in organ_layout)
-			var/obj/item/organ/organ_type = organ_layout[slot]
-			if(initial(organ_type.organ_flags) & ORGAN_VITAL)
-				vital_organ_slots += slot
+	organ_slots()
 	return vital_organ_slots
 
 // Виды вправе заменить штатный экземпляр, стороннюю деталь возвращаем владельцу.
@@ -122,13 +71,13 @@
 		return TRUE
 	if(old_species && old_species.resolve_organ_type(organ.slot) != organ_type)
 		return FALSE
-	// Обязательные слоты явной схемы проверяют тип также при каждом биологическом тике.
-	return isnull(organ_layout) || !(initial(organ_type.organ_flags) & ORGAN_VITAL) || istype(organ, organ_type)
+	// Обязательные слоты проверяют совместимость также при каждом биологическом тике.
+	return !(initial(organ_type.organ_flags) & ORGAN_VITAL) || istype(organ, organ_type) || (organ.slot == ORGAN_SLOT_BRAIN && istype(organ, /obj/item/organ/brain) && ispath(organ_type, /obj/item/organ/brain))
 
 /datum/species/proc/sync_brain(mob/living/carbon/body, datum/species/old_species, replace_current)
 	var/obj/item/organ/brain/brain = body.getorganslot(ORGAN_SLOT_BRAIN)
 	var/brain_type = resolve_organ_type(ORGAN_SLOT_BRAIN)
-	if(brain && (!brain_type || (replace_current && !brain.decoy_override && !accepts_transplant(brain, old_species, brain_type))))
+	if(brain && (!brain_type || (replace_current && brain.type != brain_type && !brain.decoy_override && !accepts_transplant(brain, old_species, brain_type))))
 		release_organ(body, brain)
 		if(!is_active_on(body))
 			return
@@ -141,23 +90,25 @@
 
 /datum/species/proc/sync_organ_slot(mob/living/carbon/body, slot, datum/species/old_species, replace_current)
 	var/organ_type = resolve_organ_type(slot)
+	// Исчезнувшие штатные органы уже сняты; у нового вида нет права забирать трансплантат.
+	if(!organ_type)
+		return
 	var/obj/item/organ/current = body.getorganslot(slot)
 	if(current && current.slot != slot)
 		return
-	var/additional = isnull(organ_layout) && organ_additions?[slot]
+	var/no_regrowth = !resolve_organ_socket(slot)?.socket.regenerates
+	var/datum/organ_slot/old_place = old_species?.resolve_organ_socket(slot)
 	// Совместимая модель сохраняет и дополнительный модуль, и пустоту после его извлечения.
-	if(additional && (body.flags_1 & INITIALIZED_1) && isnull(old_species?.organ_layout) && old_species?.organ_additions?[slot] == organ_type)
+	if(no_regrowth && (body.flags_1 & INITIALIZED_1) && old_place && !old_place.socket.regenerates && old_species.resolve_organ_type(slot) == organ_type)
 		current?.apply_species_zone(body)
 		return
 	if(!can_grow_organ(body, slot, organ_type))
-		if(current && (current.organ_origin == ORGAN_ORIGIN_SPECIES || (slot in legacy_organ_roles)))
+		if(current && (current.organ_origin == ORGAN_ORIGIN_SPECIES || old_place?.socket.regenerates))
 			release_organ(body, current)
 		return
 	if(current)
-		// Извлечение аппендикса лечит аппендицит. Дополнительная установка не вытесняет чужой модуль.
-		var/keep_module = !(slot in legacy_organ_roles) && (current.type == organ_type || (additional && current.organ_origin != ORGAN_ORIGIN_SPECIES))
-		var/keep_appendix = slot == ORGAN_SLOT_APPENDIX && current.type == organ_type
-		if(!replace_current || keep_module || keep_appendix || accepts_transplant(current, old_species, organ_type))
+		// Совместимый штатный орган сохраняет повреждения и ресурс. Дополнительный модуль не вытесняет чужую деталь.
+		if(!replace_current || current.type == organ_type || (no_regrowth && current.organ_origin != ORGAN_ORIGIN_SPECIES) || accepts_transplant(current, old_species, organ_type))
 			current.apply_species_zone(body)
 			return
 	grant_species_organ(body, slot, current, special = slot == ORGAN_SLOT_EYES)
@@ -165,29 +116,34 @@
 /datum/species/proc/regenerate_organs(mob/living/carbon/body, datum/species/old_species, replace_current = TRUE)
 	if(!is_active_on(body))
 		return
-	// Дополнения вне стандартных ролей уходят только вместе с выдавшим их видом.
-	if(length(old_species?.organ_additions) || length(old_species?.organ_layout))
+	var/is_dullahan = HAS_TRAIT(body, TRAIT_DULLAHAN)
+	// Удаляем выданные видом органы, которых больше нет в схеме.
+	if(old_species)
 		for(var/obj/item/organ/previous as anything in body.internal_organs.Copy())
-			if(QDELETED(previous) || previous.owner != body || previous.organ_origin != ORGAN_ORIGIN_SPECIES || (previous.slot in legacy_organ_roles) || resolve_organ_type(previous.slot))
+			if(QDELETED(previous) || previous.owner != body || previous.organ_origin != ORGAN_ORIGIN_SPECIES || previous.slot == ORGAN_SLOT_BRAIN || resolve_organ_type(previous.slot))
+				continue
+			if(is_dullahan && (previous.slot == ORGAN_SLOT_EYES || previous.slot == ORGAN_SLOT_EARS || previous.slot == ORGAN_SLOT_TONGUE))
+				continue
+			// При переходе между видовой и индивидуальной схемой сохраняем сам орган и его ресурс.
+			var/kept_by_quirk = FALSE
+			for(var/datum/quirk/source as anything in body.roundstart_quirks)
+				if(!QDELETED(source) && source.quirk_holder == body && !(source.type in blacklisted_quirks) && source.organ_grants?[previous.slot] == previous.type && source.can_grant_organs(body))
+					previous.organ_origin = ORGAN_ORIGIN_QUIRK
+					kept_by_quirk = TRUE
+					break
+			if(kept_by_quirk)
 				continue
 			release_organ(body, previous)
 			if(!is_active_on(body))
 				return
 
-	var/is_dullahan = HAS_TRAIT(body, TRAIT_DULLAHAN)
-	if(!is_dullahan || consciousness_carrier_type)
+	if(!is_dullahan || resolve_consciousness_socket())
 		sync_brain(body, old_species, replace_current)
 		if(!is_active_on(body))
 			return
-	for(var/slot in legacy_organ_roles)
+	var/list/roles = old_species ? (organ_slots() | old_species.organ_slots()) : organ_slots()
+	for(var/slot in roles)
 		if(slot == ORGAN_SLOT_BRAIN || (is_dullahan && (slot == ORGAN_SLOT_EYES || slot == ORGAN_SLOT_EARS || slot == ORGAN_SLOT_TONGUE)))
-			continue
-		sync_organ_slot(body, slot, old_species, replace_current)
-		if(!is_active_on(body))
-			return
-	var/list/other_roles = isnull(organ_layout) ? organ_additions : organ_layout
-	for(var/slot in other_roles)
-		if(slot in legacy_organ_roles)
 			continue
 		sync_organ_slot(body, slot, old_species, replace_current)
 		if(!is_active_on(body))

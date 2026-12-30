@@ -33,6 +33,21 @@
 	/// The strength of emmited radiation
 	var/rad_strength = 0
 
+/datum/body_modification/stock_parts_cell
+	item_type = /obj/item/stock_parts/cell
+	group = list(
+		"slot" = ORGAN_SLOT_POWER_CELL,
+		"label" = "Аккумулятор",
+		"socket_type" = /datum/organ_socket/item/cell,
+		"options" = list(list(
+			"id" = "stock",
+			"label" = "Штатная супербатарея",
+			"cost" = 0,
+		)),
+		"base" = /obj/item/stock_parts/cell,
+	)
+	option = list("id" = "basic", "label" = "Обычная — 1 000", "cost" = -3, "path" = /obj/item/stock_parts/cell, "slot" = ORGAN_SLOT_POWER_CELL)
+
 /obj/item/stock_parts/cell/get_cell()
 	return src
 
@@ -388,10 +403,18 @@
 	custom_materials = list(/datum/material/glass=50)
 	chargerate = 1000
 
+/datum/body_modification/stock_parts_cell_upgraded
+	item_type = /obj/item/stock_parts/cell/upgraded
+	option = list("id" = "upgraded", "label" = "Улучшенная — 2 500", "cost" = -3, "path" = /obj/item/stock_parts/cell/upgraded, "slot" = ORGAN_SLOT_POWER_CELL)
+
 /obj/item/stock_parts/cell/upgraded/plus
 	name = "upgraded power cell+"
 	desc = "A power cell with an even higher capacity than the base model!"
 	maxcharge = 5000
+
+/datum/body_modification/stock_parts_cell_upgraded_plus
+	item_type = /obj/item/stock_parts/cell/upgraded/plus
+	option = list("id" = "upgraded_plus", "label" = "Улучшенная плюс — 5 000", "cost" = -2, "path" = /obj/item/stock_parts/cell/upgraded/plus, "slot" = ORGAN_SLOT_POWER_CELL)
 
 /obj/item/stock_parts/cell/secborg
 	name = "security borg rechargeable D battery"
@@ -455,6 +478,10 @@
 	custom_materials = list(/datum/material/glass=60)
 	chargerate = 1500
 
+/datum/body_modification/stock_parts_cell_high
+	item_type = /obj/item/stock_parts/cell/high
+	option = list("id" = "high", "label" = "Повышенной ёмкости — 10 000", "cost" = -2, "path" = /obj/item/stock_parts/cell/high, "slot" = ORGAN_SLOT_POWER_CELL)
+
 /obj/item/stock_parts/cell/high/plus
 	name = "high-capacity power cell+"
 	desc = "Where did these come from?"
@@ -463,6 +490,10 @@
 	maxcharge = 15000
 	chargerate = 2250
 	rating = 2
+
+/datum/body_modification/stock_parts_cell_high_plus
+	item_type = /obj/item/stock_parts/cell/high/plus
+	option = list("id" = "high_plus", "label" = "Повышенной ёмкости плюс — 15 000", "cost" = -1, "path" = /obj/item/stock_parts/cell/high/plus, "slot" = ORGAN_SLOT_POWER_CELL)
 
 /obj/item/stock_parts/cell/high/empty
 	start_charged = FALSE
@@ -484,6 +515,10 @@
 	chargerate = 2000
 	rating = 3
 
+/datum/body_modification/stock_parts_cell_super
+	item_type = /obj/item/stock_parts/cell/super
+	option = list("id" = "super", "label" = "Супербатарея — 20 000", "cost" = 0, "path" = /obj/item/stock_parts/cell/super, "slot" = ORGAN_SLOT_POWER_CELL)
+
 /obj/item/stock_parts/cell/super/empty
 	start_charged = FALSE
 
@@ -495,6 +530,10 @@
 	custom_materials = list(/datum/material/glass=400)
 	chargerate = 3000
 	rating = 4
+
+/datum/body_modification/stock_parts_cell_hyper
+	item_type = /obj/item/stock_parts/cell/hyper
+	option = list("id" = "hyper", "label" = "Гипербатарея — 30 000", "cost" = 1, "path" = /obj/item/stock_parts/cell/hyper, "slot" = ORGAN_SLOT_POWER_CELL)
 
 /obj/item/stock_parts/cell/hyper/empty
 	start_charged = FALSE
@@ -508,6 +547,10 @@
 	custom_materials = list(/datum/material/glass=600)
 	chargerate = 4000
 	rating = 5
+
+/datum/body_modification/stock_parts_cell_bluespace
+	item_type = /obj/item/stock_parts/cell/bluespace
+	option = list("id" = "bluespace", "label" = "Блюспейс — 40 000", "cost" = 2, "path" = /obj/item/stock_parts/cell/bluespace, "slot" = ORGAN_SLOT_POWER_CELL)
 
 /obj/item/stock_parts/cell/bluespace/empty
 	start_charged = FALSE

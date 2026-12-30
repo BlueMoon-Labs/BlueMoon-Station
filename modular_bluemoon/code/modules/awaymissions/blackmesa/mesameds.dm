@@ -497,7 +497,7 @@
 		if(H.get_anatomy_item(slot))
 			continue
 		if(species)
-			if(species.resolve_organ_type(slot, include_additions = FALSE))
+			if(species.resolve_organ_type(slot) && species.resolve_organ_socket(slot).socket.regenerates)
 				species.grant_species_organ(H, slot)
 		else
 			var/organ_type = vital_organs[slot]

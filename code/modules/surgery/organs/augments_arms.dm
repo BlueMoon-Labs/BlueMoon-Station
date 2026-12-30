@@ -546,7 +546,28 @@
 	desc = "Внутренний зарядный кабель, подсоединённый к аккумуляторной батарее. Полезен, если вы \"питаетесь\" вольтами."
 	contents = newlist(/obj/item/apc_powercord)
 	zone = "l_arm"
+	slot = ORGAN_SLOT_LEFT_ARM_AUG
 	installed_signals = list(COMSIG_LIVING_POWER_CAPABILITIES = PROC_REF(on_cord_query))
+
+/datum/body_modification/organ_cyberimp_arm_power_cord
+	item_type = /obj/item/organ/cyberimp/arm/power_cord
+	group = list(
+		"base" = /obj/item/organ/cyberimp/arm/power_cord,
+		"label" = "Зарядный кабель",
+		"additional" = TRUE,
+		"requires" = list(ORGAN_SLOT_POWER_CELL = /datum/organ_socket/item/cell),
+		"options" = list(list(
+			"id" = "stock",
+			"label" = "Штатный",
+			"cost" = 0,
+		), list(
+			"id" = "none",
+			"label" = "Без кабеля",
+			"cost" = 0,
+			"remove" = TRUE,
+		)),
+	)
+	option = list("id" = "cord", "label" = "Встроенный зарядный кабель", "cost" = 0, "path" = /obj/item/organ/cyberimp/arm/power_cord)
 
 /obj/item/organ/cyberimp/arm/power_cord/proc/on_cord_query(mob/living/carbon/body, datum/power_connection/connection)
 	SIGNAL_HANDLER

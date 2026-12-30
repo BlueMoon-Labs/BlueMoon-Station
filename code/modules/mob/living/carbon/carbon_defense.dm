@@ -15,9 +15,9 @@
 		number += MFP.flash_protect
 
 	var/obj/item/organ/eyes/E = getorganslot(ORGAN_SLOT_EYES)
-	if(!E)
+	if(!E && !(SEND_SIGNAL(src, COMSIG_CARBON_QUERY_SENSE, ORGAN_SLOT_EYES) & COMPONENT_SENSE_PRESENT))
 		number = INFINITY //Can't get flashed without eyes
-	else
+	else if(E)
 		number += E.flash_protect
 
 	if(HAS_TRAIT(src, TRAIT_NOFLASH))
@@ -28,9 +28,9 @@
 /mob/living/carbon/get_ear_protection()
 	var/number = ..()
 	var/obj/item/organ/ears/E = getorganslot(ORGAN_SLOT_EARS)
-	if(!E)
+	if(!E && !(SEND_SIGNAL(src, COMSIG_CARBON_QUERY_SENSE, ORGAN_SLOT_EARS) & COMPONENT_SENSE_PRESENT))
 		number = INFINITY
-	else
+	else if(E)
 		number += E.bang_protect
 	return number
 
@@ -599,6 +599,8 @@
 	if(.) // we've been flashed
 		var/obj/item/organ/eyes/eyes = getorganslot(ORGAN_SLOT_EYES)
 		if (!eyes)
+			if(!visual)
+				SEND_SIGNAL(src, COMSIG_CARBON_SENSE_IMPACT, ORGAN_SLOT_EYES, damage, duration)
 			return
 		if(visual)
 			return
@@ -699,6 +701,8 @@
 				to_chat(src, "<span class='warning'>В ушах начинает звенеть!</span>")
 			SEND_SOUND(src, sound('sound/weapons/flash_ring.ogg',0,1,0,250))
 			AdjustConfused(max(10 SECONDS * effect_amount, 4 SECONDS), 0, 30 SECONDS)
+		else
+			SEND_SIGNAL(src, COMSIG_CARBON_SENSE_IMPACT, ORGAN_SLOT_EARS, damage_pwr * effect_amount, deafen_pwr * effect_amount * 2 SECONDS)
 		return effect_amount //how soundbanged we are
 
 
@@ -718,10 +722,10 @@
 			hit_clothes.take_damage(damage_amount, damage_type, damage_flag, 0)
 
 /mob/living/carbon/can_hear()
-	. = FALSE
 	var/obj/item/organ/ears/ears = getorganslot(ORGAN_SLOT_EARS)
 	if(istype(ears) && !ears.deaf)
-		. = TRUE
+		return TRUE
+	return !ears && !HAS_TRAIT(src, TRAIT_DEAF) && (SEND_SIGNAL(src, COMSIG_CARBON_QUERY_SENSE, ORGAN_SLOT_EARS) & COMPONENT_SENSE_AVAILABLE)
 
 /mob/living/carbon/getBruteLoss_nonProsthetic()
 	var/amount = 0

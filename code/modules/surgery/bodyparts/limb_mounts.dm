@@ -58,8 +58,10 @@
 	// Дополнительное гнездо или вторая пара рук не перехватывают штатную роль.
 	if(socket_id == limb_socket && part.owner.anatomy_limb_id(slot, part.body_zone) == part.limb_slot_id)
 		plan.organ_slots = roles
+		var/datum/species/form = part.owner.dna?.species
 		for(var/role in roles)
-			var/mapped_id = part.owner.dna?.species?.organ_limb_slots?[role]
+			var/datum/organ_slot/place = form?.resolve_organ_socket(role)
+			var/mapped_id = place?.limb_id
 			if(mapped_id && !plan.expected_parts[mapped_id])
 				plan.organ_slots = list()
 				break

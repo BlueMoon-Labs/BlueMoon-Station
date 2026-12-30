@@ -42,12 +42,34 @@
 	cold_offset = SYNTH_COLD_OFFSET
 	blacklisted_quirks = SPECIES_IPC_BLACKLISTED_QUIRKS
 	balance_point_values = TRUE
-	SPECIES_IPC_ORGANS
 	exotic_bloodtype = /datum/species/ipc::exotic_bloodtype
 	exotic_blood_color = BLOOD_COLOR_OIL
 	species_category = SPECIES_CATEGORY_ROBOT
 	wings_icons = SPECIES_WINGS_ROBOT
 
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/ipc),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/ipc),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/robot/ipc),
+			),
+			ORGAN_SLOT_SYNTH_RADIO = new /datum/organ_socket/organ(/obj/item/organ/synthetic_radio, regenerates = FALSE),
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/consciousness/posibrain,
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart/ipc),
+			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs/ipc),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/ipc),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/ipc),
+			ORGAN_SLOT_POWER_CELL = new /datum/organ_socket/item/cell/equipped,
+		),
+		BODY_ZONE_L_ARM = list(
+			ORGAN_SLOT_LEFT_ARM_AUG = new /datum/organ_socket/organ(/obj/item/organ/cyberimp/arm/power_cord, regenerates = FALSE),
+		),
+	)
 /datum/species/mammal/synthetic/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load)
 	attach_synth_interface(C)
 	. = ..()

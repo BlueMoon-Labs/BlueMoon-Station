@@ -369,7 +369,7 @@ GLOBAL_LIST_INIT(econ_test_butchered_mobs, list(
 		var/datum/species/species = GLOB.species_datums[species_id]
 		if(!species)
 			continue
-		for(var/slot in species.organ_roles())
+		for(var/slot in species.organ_slots())
 			add_item(species.resolve_organ_type(slot), "тело расы [species_id]")
 
 /// Руда со стен астероида и шахт и то, во что её переплавляет ORM.

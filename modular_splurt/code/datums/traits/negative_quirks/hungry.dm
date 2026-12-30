@@ -8,7 +8,7 @@
 	gain_text = span_danger("Вы хотите есть и пить чаще.")
 	lose_text = span_notice("Жор идёт на спад.")
 	medical_record_text = "Пациенту требуется вдвое большее количество еды, по сравнению с типичным представителем их вида."
-	organ_layout = list(ORGAN_SLOT_HUNGER_GLAND = /obj/item/organ/accessory/hunger)
+	organ_grants = list(ORGAN_SLOT_HUNGER_GLAND = /obj/item/organ/accessory/hunger)
 
 /obj/item/organ/accessory/hunger
 	name = "metabolic gland"

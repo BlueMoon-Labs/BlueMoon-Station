@@ -13,6 +13,21 @@
 	var/force_replace_ai_name = FALSE
 	var/overrides_aicore_laws = FALSE // Whether the laws on the MMI, if any, override possible pre-existing laws loaded on the AI core.
 
+/datum/body_modification/mmi
+	item_type = /obj/item/mmi
+	group = list(
+		"slot" = ORGAN_SLOT_BRAIN,
+		"label" = "Мозг синтетика",
+		"socket_type" = /datum/organ_socket/consciousness,
+		"options" = list(list(
+			"id" = "stock",
+			"label" = "Штатный",
+			"cost" = 0,
+		)),
+		"base" = /obj/item/mmi,
+	)
+	option = list("id" = "mmi", "label" = "ММИ с органическим мозгом", "cost" = 0, "path" = /obj/item/mmi, "slot" = ORGAN_SLOT_BRAIN)
+
 /obj/item/mmi/update_icon_state()
 	if(!brain)
 		icon_state = "mmi_off"
@@ -53,6 +68,8 @@
 		display_name = title, \
 		snapshot_contents = PROC_REF(snapshot_contents), \
 		preserve_on_clear = preserve_on_clear, \
+		prepare_starting = PROC_REF(prepare_starting_brain), \
+		check_occupied = PROC_REF(is_occupied), \
 	)
 
 /obj/item/mmi/proc/snapshot_contents()
@@ -531,7 +548,7 @@
 
 // Пустой ММИ получает новый жизнеспособный мозг, но не личность владельца тела.
 /obj/item/mmi/proc/prepare_starting_brain(mob/living/carbon/body)
-	if(type != /obj/item/mmi || brain || brainmob || !transfer_identity(body))
+	if(brain || brainmob || !transfer_identity(body))
 		return FALSE
 	brainmob.set_stat(CONSCIOUS)
 	return is_core_functional()
