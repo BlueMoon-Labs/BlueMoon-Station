@@ -590,20 +590,31 @@
 #define LIFE_FUNCTION_ALLOW_DEAD (1<<1)
 // Выбранный обработчик возвращает TRUE для замены и FALSE для продолжения обычной обработки.
 #define LIFE_FUNCTION_FILTER (1<<2)
+// Проверка готовности выбранного исполнителя без запуска самой функции. Возвращает TRUE или FALSE.
+#define LIFE_FUNCTION_CHECK (1<<3)
 #define COMSIG_CARBON_THERMOREGULATION "carbon_thermoregulation" // запрос модели теплообмена
 #define COMSIG_CARBON_CRITICAL_DECLINE "carbon_critical_decline" // урон в критическом состоянии при отсутствии дыхания
 #define COMSIG_LIVING_HANDLE_BREATHING "living_handle_breathing"
 #define COMSIG_CARBON_BIOLOGY "carbon_biology"
 #define COMSIG_CARBON_METABOLISM "carbon_metabolism"
+// Поздняя стадия отказа печени; предмет запроса — /datum/biological_tick. При замене метаболизма не вызывается.
+#define COMSIG_CARBON_LIVER_FAILURE "carbon_liver_failure"
 // Предмет обработки — конкретный /datum/reagent. Расход разрешён только выбранному исполнителю.
 #define COMSIG_CARBON_REAGENT_METABOLISM "carbon_reagent_metabolism"
 #define COMSIG_CARBON_DIGESTION "carbon_digestion"
 #define COMSIG_CARBON_HUNGER_RATE "carbon_hunger_rate" // базовый расход за тик до личных множителей
+// Запрос множителя восстановления жидкости из усвоенной воды. Только один исправный исполнитель.
+#define COMSIG_CARBON_WATER_RECOVERY "carbon_water_recovery"
 #define COMSIG_CARBON_BLOOD "carbon_blood"
 #define COMSIG_CARBON_BLOOD_RECOVERY "carbon_blood_recovery" // после интеграции, до кровотечения
 #define COMSIG_CARBON_CIRCULATORY_FAILURE "carbon_circulatory_failure" // последствия остановки кровообращения
 #define COMSIG_CARBON_BRAIN_SYMPTOM "carbon_brain_symptom" // непроизвольная реакция при повреждении носителя
 #define COMSIG_CARBON_BRAIN_TRAUMAS "carbon_brain_traumas"
+// Рассылка всем установленным органам: (тело, секунды, номер тика, /datum/biological_tick). Биты не используются.
+#define COMSIG_CARBON_ORGAN_LIFE "carbon_organ_life"
+#define COMSIG_CARBON_ORGAN_DECAY "carbon_organ_decay"
+// Неврологические симптомы после обработки traits: (тело, секунды, номер тика, /datum/biological_tick).
+#define COMSIG_CARBON_BRAIN_EFFECTS "carbon_brain_effects"
 #define COMSIG_CARBON_INTOXICATION "carbon_intoxication"
 #define COMSIG_CARBON_RADIATION_DAMAGE "carbon_radiation_damage"
 #define COMSIG_CARBON_HEARTBEAT "carbon_heartbeat"
@@ -701,6 +712,11 @@
 #define COMSIG_CARBON_POWER_LEVEL "carbon_power_level"
 // (тело). Повторная проверка питания после расхода, зарядки или утечки.
 #define COMSIG_CARBON_POWER_UPDATED "carbon_power_updated"
+// (тело, орган, запрошенные GQ). Отвечает только ячейка выбранного порта, без преобразования питания.
+#define COMSIG_CARBON_CHARGE_RESERVE "carbon_charge_reserve"
+// (орган, тело, списанные GQ). Без подтверждения COMPONENT_POWER_TRANSFERRED ячейка вернёт заряд.
+#define COMSIG_ORGAN_RECEIVE_RESERVE "organ_receive_reserve"
+	#define COMPONENT_POWER_SOURCE_ADDED (1<<2)
 // (тело, изменение, предел, источник, накопитель). Запрет до изменения, расходовать запас здесь нельзя.
 #define COMSIG_CARBON_CHECK_NUTRITION "carbon_check_nutrition"
 // (тело, изменение, предел, источник, накопитель). Исполнение одним выбранным накопителем после проверки.

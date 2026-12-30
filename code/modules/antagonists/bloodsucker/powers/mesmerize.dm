@@ -17,6 +17,10 @@
 	must_be_capacitated = TRUE
 	bloodsucker_can_buy = TRUE
 	var/success
+	var/datum/weakref/watched_target
+	var/datum/weakref/user_windup_effect
+	var/datum/weakref/target_windup_effect
+	var/windup_timer
 
 /datum/action/cooldown/bloodsucker/targeted/mesmerize/CheckCanUse(display_error)
 	. = ..()
@@ -89,22 +93,45 @@
 	return TRUE
 
 /datum/action/cooldown/bloodsucker/targeted/mesmerize/proc/ContinueTarget(atom/A)
+	SIGNAL_HANDLER
 	var/mob/living/carbon/target = A
+	if(target != watched_target?.resolve())
+		return
 	var/mob/living/L = owner
 	if(!L)
-		UnregisterSignal(target, COMSIG_MOVABLE_MOVED)
+		stop_watching()
 		return
 
 	var/cancontinue = CheckCanTarget(target)
 	if(!cancontinue)
 		success = FALSE
-		target.remove_status_effect(STATUS_EFFECT_MESMERIZE)
-		L.remove_status_effect(STATUS_EFFECT_MESMERIZE)
+		if(!windup_timer)
+			target.remove_status_effect(STATUS_EFFECT_MESMERIZE)
+			L.remove_status_effect(STATUS_EFFECT_MESMERIZE)
 		DeactivatePower()
 		DeactivateRangedAbility()
 		StartCooldown()
 		to_chat(L, "<span class='warning'>[target] ускользнул[target.ru_who()=="он" ? "" : "а"] от вашего взгляда!</span>")
+		stop_watching()
+
+/datum/action/cooldown/bloodsucker/targeted/mesmerize/proc/stop_watching()
+	if(windup_timer)
+		deltimer(windup_timer)
+		windup_timer = null
+		// Снимаем только эффекты этого замаха, не чужой гипноз и не завершённый транс.
+		qdel(user_windup_effect?.resolve())
+		qdel(target_windup_effect?.resolve())
+		user_windup_effect = null
+		target_windup_effect = null
+	var/mob/living/carbon/target = watched_target?.resolve()
+	if(target)
 		UnregisterSignal(target, COMSIG_MOVABLE_MOVED)
+	watched_target = null
+
+/datum/action/cooldown/bloodsucker/targeted/mesmerize/Remove(mob/remove_from)
+	success = FALSE
+	stop_watching()
+	return ..()
 
 /datum/action/cooldown/bloodsucker/targeted/mesmerize/FireTargetedPower(atom/A)
 	// set waitfor = FALSE   <---- DONT DO THIS!We WANT this power to hold up ClickWithPower(), so that we can unlock the power when it's done.
@@ -113,21 +140,24 @@
 	L.face_atom(A)
 	if(!istype(target))
 		return
+	stop_watching()
 	success = TRUE
 	var/power_time = 138 + level_current * 12
-	target.apply_status_effect(STATUS_EFFECT_MESMERIZE, 30)
-	L.apply_status_effect(STATUS_EFFECT_MESMERIZE, 30)
+	target_windup_effect = WEAKREF(target.apply_status_effect(STATUS_EFFECT_MESMERIZE, 3 SECONDS))
+	user_windup_effect = WEAKREF(L.apply_status_effect(STATUS_EFFECT_MESMERIZE, 3 SECONDS))
+	watched_target = WEAKREF(target)
 	RegisterSignal(target, COMSIG_MOVABLE_MOVED, PROC_REF(ContinueTarget))
-	// 5 second windup
-	addtimer(CALLBACK(src, PROC_REF(apply_effects), L, target, power_time), 6 SECONDS)
+	windup_timer = addtimer(CALLBACK(src, PROC_REF(apply_effects), L, target, power_time, owner_revision), 6 SECONDS, TIMER_STOPPABLE)
 
-/datum/action/cooldown/bloodsucker/targeted/mesmerize/proc/apply_effects(aggressor, victim, power_time)
-	// За шесть секунд замаха силу могли снять вместе с ролью.
-	if(!owner)
-		success = FALSE
-		if(victim)
-			UnregisterSignal(victim, COMSIG_MOVABLE_MOVED)
+/datum/action/cooldown/bloodsucker/targeted/mesmerize/proc/apply_effects(mob/living/aggressor, mob/living/carbon/victim, power_time, activation_revision = owner_revision)
+	if(activation_revision != owner_revision || owner != aggressor)
 		return
+	if(QDELETED(aggressor) || QDELETED(victim) || watched_target?.resolve() != victim)
+		stop_watching()
+		return
+	windup_timer = null
+	user_windup_effect = null
+	target_windup_effect = null
 	var/mob/living/carbon/target = victim
 	var/mob/living/L = aggressor
 	if(!success)

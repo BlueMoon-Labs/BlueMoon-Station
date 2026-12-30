@@ -9,12 +9,15 @@ GLOBAL_DATUM_INIT(body_modifications, /datum/body_modification_catalogue, new)
 	var/list/option
 	var/list/implant
 	var/list/organ_policy
+	// Белый список зон для этого штатного органа или одиночного дополнительного модуля.
+	var/list/placement_zones
 
 /datum/body_modification/Destroy()
 	group = null
 	option = null
 	implant = null
 	organ_policy = null
+	placement_zones = null
 	return ..()
 
 /datum/body_modification_catalogue
@@ -124,7 +127,11 @@ GLOBAL_DATUM_INIT(body_modifications, /datum/body_modification_catalogue, new)
 		return TRUE
 	for(var/slot in requirements)
 		var/datum/organ_socket/socket = form.resolve_organ_socket(slot)?.socket
-		if(!istype(socket, requirements[slot]))
+		var/required_type = requirements[slot]
+		if(ispath(required_type, /obj/item))
+			if(!ispath(socket?.item_type, required_type))
+				return FALSE
+		else if(!istype(socket, required_type))
 			return FALSE
 	return TRUE
 

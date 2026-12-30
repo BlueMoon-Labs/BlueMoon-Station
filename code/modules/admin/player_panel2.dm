@@ -75,6 +75,32 @@ GLOBAL_LIST_INIT(pp_organs, init_pp_organs())
 			options[slot] = choices
 	return options
 
+// Панель создаёт деталь фабрикой сокета; подготовка личности остаётся за самим носителем.
+/datum/player_panel/proc/install_anatomy_device(slot, candidate_type)
+	var/mob/living/carbon/body = targetMob
+	if(!istype(body))
+		return null
+	var/datum/species/form = body.dna?.species
+	var/datum/organ_socket/description = form?.resolve_organ_socket(slot)?.socket
+	if(!form?.is_active_on(body) || !description?.accepts_type(candidate_type) || body.get_anatomy_item(slot))
+		return null
+	var/datum/organ_socket/consciousness/carrier_socket = astype(description, /datum/organ_socket/consciousness)
+	var/datum/component/organ_socket/socket = body.get_organ_socket(slot)
+	if(!carrier_socket && (!istype(description, /datum/organ_socket/item) || QDELETED(socket)))
+		return null
+	var/obj/item/candidate = description.create_item(body, candidate_type)
+	if(carrier_socket)
+		var/datum/component/consciousness_carrier/component = candidate?.GetComponent(/datum/component/consciousness_carrier)
+		if(component?.prepare_starting_item(body) && form.is_active_on(body) && form.resolve_organ_socket(slot)?.socket == description && candidate?.is_unclaimed_in(body) && component.can_discard_starting_item() && body.install_consciousness_carrier(candidate, FALSE, return_to = body))
+			return candidate
+		carrier_socket.discard_starting_candidate(body, candidate)
+		return null
+	if(form.is_active_on(body) && form.resolve_organ_socket(slot)?.socket == description && body.get_organ_socket(slot) == socket && candidate?.is_unclaimed_in(body) && socket.install(candidate))
+		return candidate
+	if(candidate?.is_unclaimed_in(body))
+		qdel(candidate)
+	return null
+
 /proc/init_pp_implants()
 	var/list/implants = list()
 	for(var/itype in subtypesof(/obj/item/implant))
@@ -820,25 +846,9 @@ GLOBAL_LIST_INIT(pp_implants, init_pp_implants())
 			for(var/list/option as anything in device_options[slot])
 				if(option["path"] == params["organ_path"])
 					var/mob/living/carbon/body = targetMob
-					var/item_type = organ_path
-					var/obj/item/device = new item_type(body, TRUE)
-					if(slot == ORGAN_SLOT_BRAIN)
-						var/obj/item/mmi/mmi = device
-						if(item_type == /obj/item/mmi)
-							if(!mmi.prepare_starting_brain(body))
-								if(mmi?.is_unclaimed_in(body))
-									qdel(mmi)
-								return
-						if(!body.install_consciousness_carrier(mmi, FALSE))
-							if(mmi?.is_unclaimed_in(body))
-								qdel(mmi)
-							return
-					else
-						var/datum/component/organ_socket/socket = body.get_organ_socket(slot)
-						if(!socket?.install(device))
-							if(device?.is_unclaimed_in(body))
-								qdel(device)
-							return
+					var/obj/item/device = install_anatomy_device(slot, organ_path)
+					if(!device)
+						return
 					log_admin("[key_name(admin)] installed [device.type] in [slot] of [key_name(body)].")
 					message_admins(span_notice("[key_name_admin(admin)] установил [device.name] в [key_name_admin(body)]."))
 					return

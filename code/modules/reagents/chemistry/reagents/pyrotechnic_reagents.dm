@@ -270,13 +270,13 @@
 	. = ..()
 	if(!istype(L))
 		return
-	L.physiology.siemens_coeff *= 2
+	L.physiology.set_modifier(src, "teslium", list("siemens_coeff" = 2))
 
 /datum/reagent/teslium/on_mob_end_metabolize(mob/living/carbon/human/L)
 	. = ..()
 	if(!istype(L))
 		return
-	L.physiology.siemens_coeff *= 0.5
+	L.physiology?.remove_modifier(src, "teslium")
 
 /datum/reagent/teslium/energized_jelly
 	name = "Energized Jelly"

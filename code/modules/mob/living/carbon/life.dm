@@ -1,86 +1,3 @@
-/mob/living/carbon/BiologicalLife(delta_time, times_fired)
-	var/datum/species/current_species = dna?.species
-	if(stat != DEAD && current_species && !(status_flags & GODMODE) && !has_vital_organs(require_functional = TRUE, life_tick = TRUE))
-		death()
-		if(QDELETED(src))
-			return FALSE
-
-	// Сведения об исполненных функциях живут только в этом вызове, в том числе при вложенном тике.
-	var/processed = NONE
-	if(stat != DEAD)
-		var/handled = LIFE_FUNCTION_HANDLED(COMSIG_CARBON_BIOLOGY, delta_time, times_fired)
-		if(!handled && !QDELETED(src) && stat != DEAD && dna?.species == current_species)
-			if(LIFE_FUNCTION_HANDLED(COMSIG_CARBON_METABOLISM, delta_time, times_fired))
-				processed |= ORGAN_TICK_METABOLIZED
-			if(!QDELETED(src) && stat != DEAD && dna?.species == current_species && LIFE_FUNCTION_HANDLED(COMSIG_CARBON_DIGESTION, delta_time, times_fired))
-				processed |= ORGAN_TICK_DIGESTED
-		if(QDELETED(src))
-			return FALSE
-		if(handled || dna?.species != current_species)
-			// Родитель не запускается. Оповещаем внешних слушателей ровно один раз.
-			SEND_SIGNAL(src, COMSIG_LIVING_BIOLOGICAL_LIFE, delta_time, times_fired)
-			return FALSE
-
-	//Reagent processing needs to come before breathing, to prevent edge cases.
-	// BLUEMOON OPTIMIZATION: stagger organ processing for clientless mobs (every other fire)
-	if(client || ((times_fired + life_periodic_phase) % 2 == 0))
-		handle_organs(client ? delta_time : delta_time * 2, times_fired, processed)
-	if(QDELETED(src))
-		return FALSE
-	// Желудок и реагенты могут сменить вид до родительского оповещения о тике.
-	if(dna?.species != current_species)
-		SEND_SIGNAL(src, COMSIG_LIVING_BIOLOGICAL_LIFE, delta_time, times_fired)
-		return FALSE
-	. = ..()		// if . is false, we are dead.
-	if(QDELETED(src))
-		return FALSE
-	if(stat == DEAD)
-		stop_sound_channel(CHANNEL_HEARTBEAT)
-		handle_death()
-		rot()
-		. = FALSE
-	if(!. || dna?.species != current_species)
-		return FALSE
-	var/blood_handled = LIFE_FUNCTION_HANDLED(COMSIG_CARBON_BLOOD, delta_time, times_fired)
-	if(QDELETED(src) || dna?.species != current_species)
-		return FALSE
-	if(!blood_handled)
-		handle_blood(delta_time, times_fired)
-	if(QDELETED(src) || dna?.species != current_species)
-		return FALSE
-	// handle_blood *could* kill us.
-	// we should probably have a better system for if we need to check for death or something in the future hmw
-	if(stat != DEAD)
-		var/bprv = handle_bodyparts()
-		if(bprv & BODYPART_LIFE_UPDATE_HEALTH)
-			updatehealth()
-	update_stamina()
-	// Catch-all: update_stat() only refreshes mobility on a stat transition, so
-	// anything that changes a mobility input without calling update_mobility
-	// itself gets picked up here. Полный пересчёт (~70мкс: incapacitated,
-	// restrained, шесть Is*-процов, счёт конечностей) идёт только когда подпись
-	// входов изменилась - плюс принудительно раз в 4 тика на всякий случай.
-	update_mobility_if_dirty(times_fired)
-	doSprintBufferRegen()
-
-	if(stat != DEAD)
-		var/traumas_handled = LIFE_FUNCTION_HANDLED(COMSIG_CARBON_BRAIN_TRAUMAS, delta_time, times_fired)
-		if(QDELETED(src) || dna?.species != current_species)
-			return FALSE
-		if(!traumas_handled)
-			handle_brain_damage()
-	if(QDELETED(src) || dna?.species != current_species)
-		return FALSE
-
-	if(stat != DEAD && !(processed & ORGAN_TICK_METABOLIZED))
-		handle_liver(delta_time, times_fired)
-
-	if(QDELETED(src) || stat == DEAD || dna?.species != current_species)
-		return FALSE
-	SEND_SIGNAL(src, COMSIG_CARBON_POST_METABOLISM, delta_time, times_fired)
-	return !QDELETED(src) && stat != DEAD && dna?.species == current_species
-
-
 /mob/living/carbon/PhysicalLife(seconds, times_fired)
 	if(!(. = ..()))
 		return
@@ -108,44 +25,12 @@
 // BREATHING //
 ///////////////
 
-//Start of a breath chain, calls breathe()
+// Совместимая виртуальная точка входа; частотой вдохов управляют лёгкие.
 /mob/living/carbon/handle_breathing(times_fired)
-	if(dna?.species && !dna.species.resolve_organ_type(ORGAN_SLOT_LUNGS))
-		return
-	var/next_breath = 4
-	var/obj/item/organ/lungs/L = getorganslot(ORGAN_SLOT_LUNGS)
-	var/obj/item/organ/heart/H = getorganslot(ORGAN_SLOT_HEART)
-	if(L)
-		if(L.damage > L.high_threshold)
-			next_breath--
-	if(H)
-		if(H.damage > H.high_threshold)
-			next_breath--
-
-	// Lever 2: a healthy clientless mob breathes half as often - its air is
-	// stable and no client is there to notice, while real distress still forces a
-	// breath via failed_last_breath. Failing organs (next_breath < 4) keep their
-	// faster cadence.
-	if(!client && next_breath >= 4)
-		next_breath *= 2
-
-	var/breath_phase = client ? times_fired : times_fired + life_periodic_phase
-	if((breath_phase % next_breath) == 0 || failed_last_breath)
-		breathe() //Breathe per 4 ticks if healthy, down to 2 if our lungs or heart are damaged, unless suffocating
-		if(failed_last_breath)
-			//SEND_SIGNAL(src, COMSIG_ADD_MOOD_EVENT, "suffocation", /datum/mood_event/suffocation)
-
-			// HYPER CHANGE
-			if(!HAS_TRAIT(src, TRAIT_CHOKE_SLUT))
-				SEND_SIGNAL(src, COMSIG_ADD_MOOD_EVENT, "suffocation", /datum/mood_event/suffocation)
-			// HYPER CHANGE END
-
-		else
-			clear_mood_event_if_set("suffocation")
-	else
-		if(istype(loc, /obj/))
-			var/obj/location_as_object = loc
-			location_as_object.handle_internal_lifeform(src,0)
+	var/obj/item/organ/lungs/lungs = getorganslot(ORGAN_SLOT_LUNGS)
+	if(istype(lungs))
+		return lungs.process_breathing_cycle(src, times_fired)
+	return call(/obj/item/organ/lungs/proc/process_breathing_cycle)(src, times_fired)
 
 //Second link in a breath chain, calls check_breath()
 /mob/living/carbon/proc/breathe()
@@ -508,41 +393,6 @@
 		if(BP.needs_processing)
 			. |= BP.on_life(seconds, times_fired)
 
-///Пересобирает кэш органов, которым нужен on_life. processes_on_life - свойство
-///типа, а не состояния, поэтому кэш живёт до ближайшей смены состава органов.
-/mob/living/carbon/proc/rebuild_life_processing_organs()
-	var/list/processing = list()
-	for(var/obj/item/organ/organ as anything in internal_organs)
-		if(organ?.processes_on_life)
-			processing += organ
-	life_processing_organs = processing
-	life_processing_organs_source_count = length(internal_organs)
-	return processing
-
-///Сбрасывает кэш процессящихся органов. Зовётся из Insert()/Remove() органа.
-/mob/living/carbon/proc/invalidate_life_processing_organs()
-	life_processing_organs = null
-
-/mob/living/carbon/proc/handle_organs(seconds, times_fired, processed = NONE)
-	if(stat != DEAD)
-		var/datum/species/current_species = dna?.species
-		//сверка длины ловит прямые правки internal_organs мимо Insert()/Remove()
-		var/list/processing = life_processing_organs
-		if(isnull(processing) || life_processing_organs_source_count != length(internal_organs))
-			processing = rebuild_life_processing_organs()
-		for(var/obj/item/organ/organ as anything in processing)
-			if(organ?.owner == src)
-				organ.on_life(seconds, times_fired, processed)
-				if(QDELETED(src) || stat == DEAD || dna?.species != current_species)
-					return
-	else if(!QDELETED(src))
-		if(reagents?.has_reagent(/datum/reagent/toxin/formaldehyde, 1) || reagents?.has_reagent(/datum/reagent/preservahyde, 1)) // No organ decay if the body contains formaldehyde. Or preservahyde.
-			return
-		for(var/V in internal_organs)
-			var/obj/item/organ/O = V
-			if(O)
-				O.on_death(seconds, times_fired) //Needed so organs decay while inside the body.
-
 /mob/living/carbon/handle_diseases()
 	if(!length(diseases))
 		return
@@ -826,42 +676,6 @@ GLOBAL_LIST_INIT(ballmer_windows_me_msg, list("Йоу, а что, если мы 
 // У обезьян и вендиго есть отдельные обработчики среды, но выбор терморегуляции общий.
 /mob/living/carbon/proc/natural_bodytemperature_stabilization()
 	return thermal_regulation_for(src).natural_adjustment(src)
-
-/////////
-//LIVER//
-/////////
-
-/mob/living/carbon/proc/handle_liver(seconds, times_fired)
-	if(dna?.species && !dna.species.resolve_organ_type(ORGAN_SLOT_LIVER))
-		return
-	var/obj/item/organ/liver/liver = getorganslot(ORGAN_SLOT_LIVER)
-	if((!dna && !liver) || (NOLIVER in dna?.species.species_traits))
-		return
-	if(!liver || liver.organ_flags & ORGAN_FAILING)
-		liver_failure(seconds, times_fired)
-
-/mob/living/carbon/proc/liver_failure(seconds, times_fired)
-	if(reagents)
-		reagents.end_metabolization(src, keep_liverless = TRUE) //Stops trait-based effects on reagents, to prevent permanent buffs
-		reagents.metabolize(src, seconds, times_fired, can_overdose=FALSE, liverless = TRUE)
-	if(HAS_TRAIT(src, TRAIT_STABLELIVER))
-		return
-	adjustToxLoss(4, TRUE,  TRUE)
-	if(prob(15))
-		to_chat(src, "<span class='danger'>You feel a stabbing pain in your abdomen!</span>")
-
-
-////////////////
-//BRAIN DAMAGE//
-////////////////
-
-/mob/living/carbon/proc/handle_brain_damage()
-	var/obj/item/organ/brain/brain = get_trauma_brain()
-	if(!length(brain?.traumas))
-		return
-	for(var/datum/brain_trauma/trauma as anything in brain.traumas)
-		if(!QDELETED(trauma) && trauma.owner == src)
-			trauma.on_life()
 
 /////////////////////////////////////
 //MONKEYS WITH TOO MUCH CHOLOESTROL//

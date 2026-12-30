@@ -21,6 +21,7 @@
 /datum/unit_test/species_organ_modifications/generated_implants/Run()
 	var/list/prices = list(
 		"biogenerator" = 2, "power_sharing" = 1, "hide_backpack" = 0, "disrobe" = 0,
+		"power_saving" = 2, "coolant_generator" = 2, "backup_power" = 2,
 		"genital_fluid" = 0, "breathing_tube" = 1, "lynx_paws" = 1, "reinforced_tendons" = 1,
 		"corp_blood_pump" = 4, "razor_claws" = 3, "subdermal_armor" = 6, "reinforced_skeleton" = 6, "nutriment_pump" = 1,
 	)
@@ -76,6 +77,49 @@
 /obj/item/mmi/test_starting_anatomy/reject/prepare_starting_brain(mob/living/carbon/body)
 	return FALSE
 
+/obj/item/mmi/test_starting_anatomy/relocated
+
+/obj/item/mmi/test_starting_anatomy/relocated/prepare_starting_brain(mob/living/carbon/body)
+	. = ..()
+	forceMove(body.drop_location())
+
+/obj/item/mmi/test_starting_anatomy/reentrant
+
+/obj/item/mmi/test_starting_anatomy/reentrant/prepare_starting_brain(mob/living/carbon/body)
+	. = ..()
+	var/obj/item/mmi/posibrain/other = new(body, TRUE)
+	if(!body.install_consciousness_carrier(other, FALSE) && other.is_unclaimed_in(body))
+		qdel(other)
+
+/datum/unit_test/species_organ_modifications/admin_device_protocol/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	body.set_species(/datum/species/ipc)
+	var/datum/player_panel/panel = allocate(/datum/player_panel, body)
+	allocated += body.remove_consciousness_carrier(FALSE)
+	var/obj/item/mmi/carrier = panel.install_anatomy_device(ORGAN_SLOT_BRAIN, /obj/item/mmi/test_starting_anatomy)
+	TEST_ASSERT_NOTNULL(carrier, "Админская установка не использовала общий протокол совместимого подтипа ММИ.")
+	var/obj/item/organ/brain/brain = carrier.brain
+	TEST_ASSERT_NOTNULL(brain, "Админская установка ММИ не подготовила физический мозг.")
+	TEST_ASSERT_EQUAL(body.consciousness_carrier, carrier, "Подготовленный ММИ не подключён к телу.")
+	TEST_ASSERT_NULL(panel.install_anatomy_device(ORGAN_SLOT_BRAIN, /obj/item/mmi/posibrain), "Админская установка заменила занятый носитель.")
+	TEST_ASSERT(body.consciousness_carrier == carrier && carrier.brain == brain && brain.loc == carrier, "Занятый носитель или физический мозг потерян при отказе.")
+	allocated += body.remove_consciousness_carrier(FALSE)
+	TEST_ASSERT_NULL(panel.install_anatomy_device(ORGAN_SLOT_BRAIN, /obj/item/mmi/test_starting_anatomy/reject), "Админская установка обошла отказ подготовки подтипа ММИ.")
+	TEST_ASSERT_NULL(body.consciousness_carrier, "Неподготовленный носитель остался подключён.")
+	TEST_ASSERT_NULL(panel.install_anatomy_device(ORGAN_SLOT_BRAIN, /obj/item/mmi/test_starting_anatomy/relocated), "Админская установка забрала перемещённый обработчиком носитель.")
+	var/obj/item/mmi/test_starting_anatomy/relocated/moved = locate() in get_turf(body)
+	TEST_ASSERT(!QDELETED(moved) && moved.brain, "Отказ установки удалил перемещённый носитель с физическим мозгом.")
+	allocated += moved
+	TEST_ASSERT_NULL(panel.install_anatomy_device(ORGAN_SLOT_BRAIN, /obj/item/mmi/test_starting_anatomy/reentrant), "Повторный вход не прервал установку в уже занятый разъём.")
+	TEST_ASSERT(istype(body.consciousness_carrier, /obj/item/mmi/posibrain), "Повторный вход потерял установленный другим обработчиком носитель.")
+	var/datum/component/organ_socket/socket = body.get_organ_socket(ORGAN_SLOT_POWER_CELL)
+	allocated += socket.disconnect()
+	var/obj/item/device = panel.install_anatomy_device(ORGAN_SLOT_POWER_CELL, /obj/item/stock_parts/cell/high)
+	TEST_ASSERT(istype(device, /obj/item/stock_parts/cell/high) && socket.item == device, "Предметная фабрика админской панели не установила совместимую батарею.")
+	TEST_ASSERT(!socket.granted_by_species, "Админская деталь получила происхождение штатной детали вида.")
+	TEST_ASSERT_NULL(panel.install_anatomy_device(ORGAN_SLOT_POWER_CELL, /obj/item/stock_parts/cell), "Админская установка заменила занятую батарею.")
+	TEST_ASSERT_EQUAL(socket.item, device, "Отказ установки потерял прежнюю батарею.")
+
 /datum/unit_test/species_organ_modifications/carrier_protocol/Run()
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
 	body.set_species(/datum/species/ipc)
@@ -95,6 +139,202 @@
 	var/obj/item/foreign = body.consciousness_carrier
 	TEST_ASSERT(!socket.replace_starting_item(body, ORGAN_SLOT_BRAIN, /obj/item/mmi), "Стартовая настройка заменила чужой носитель.")
 	TEST_ASSERT_EQUAL(body.consciousness_carrier, foreign, "Неудачная настройка потеряла чужой носитель.")
+
+// Подмена использует штатный интерфейс клиента и не создаёт живое подключение.
+/datum/client_interface/organ_modification_test
+	var/mob/mob
+
+/datum/client_interface/organ_modification_test/Destroy()
+	mob = null
+	prefs = null
+	return ..()
+
+/datum/unit_test/species_organ_modifications/power_modules/Run()
+	var/datum/preferences/prefs = allocate(/datum/preferences, null)
+	prefs.pref_species = allocate(/datum/species/ipc)
+	var/datum/client_interface/organ_modification_test/fake_client = allocate(/datum/client_interface/organ_modification_test)
+	fake_client.mob = allocate(/mob/living/carbon/human)
+	prefs.parent = fake_client
+	var/datum/character_setup/setup = allocate(/datum/character_setup, prefs)
+	var/list/saving = prefs.body_mod_implant_option("power_saving")
+	var/list/generator = prefs.body_mod_implant_option("coolant_generator")
+	var/original_balance = prefs.quirk_balance()
+	setup.toggle_body_implant(list("id" = "power_saving"))
+	setup.toggle_body_implant(list("id" = "coolant_generator"))
+	setup.toggle_body_implant(list("id" = "backup_power"))
+	prefs.parent = null
+	TEST_ASSERT(prefs.organ_modification_balance() == ORGAN_MODIFICATION_BUDGET - 6 && prefs.quirk_balance() == original_balance, "Модули используют неверный бюджет или конфликтуют между собой.")
+	var/list/missing = list(ORGAN_SLOT_COOLANT_GENERATOR, ORGAN_SLOT_POWER_SAVING, ORGAN_SLOT_BACKUP_POWER)
+	for(var/list/row as anything in prefs.build_anatomy_preview())
+		if(row["zone"] == BODY_ZONE_CHEST && row["modified"])
+			missing -= row["slot"]
+	TEST_ASSERT(!length(missing), "Предпросмотр потерял модули грудной клетки.")
+	TEST_ASSERT(setup.quirk_lock_reason(/datum/quirk/hungry::name, /datum/quirk/hungry), "Регулятор не блокирует несовместимую особенность.")
+	TEST_ASSERT_NULL(setup.quirk_lock_reason(/datum/quirk/hungry::name, /datum/quirk/hungry, list(), list("coolant_generator" = TRUE)), "Пресет унаследовал конфликт текущего слота.")
+	prefs.all_quirks = list(/datum/quirk/thirsty::name)
+	TEST_ASSERT(prefs.body_mod_implant_locked(saving) && prefs.body_mod_implant_locked(generator), "Старые ограничения совместимости потеряны.")
+	prefs.all_quirks.Cut()
+	prefs.pref_species.set_organ_socket(ORGAN_SLOT_LUNGS, new /datum/organ_socket/organ(/obj/item/organ/lungs))
+	TEST_ASSERT(prefs.body_mod_implant_locked(generator) && !prefs.body_mod_implant_locked(saving), "Каталог приравнял обычные лёгкие к системе охлаждения.")
+	prefs.pref_species = allocate(/datum/species/human)
+	prefs.sanitize_body_mods()
+	TEST_ASSERT(!length(prefs.implant_mods), "Персонажу без разъёма питания оставлены модули шасси.")
+
+/datum/unit_test/species_organ_modifications/organ_placements/Run()
+	var/datum/preferences/prefs = allocate(/datum/preferences, null)
+	prefs.pref_species = allocate(/datum/species/human)
+	var/datum/character_setup/setup = allocate(/datum/character_setup, prefs)
+	setup.set_organ_placement(list("slot" = ORGAN_SLOT_BRAIN, "zone" = BODY_ZONE_CHEST))
+	setup.set_organ_placement(list("slot" = ORGAN_SLOT_HEART, "zone" = BODY_ZONE_R_LEG))
+	setup.set_organ_placement(list("slot" = ORGAN_SLOT_LIVER, "zone" = BODY_ZONE_R_ARM))
+	setup.set_organ_placement(list("slot" = -1, "zone" = list()))
+	TEST_ASSERT(!length(prefs.organ_placements), "Настройки разрешили чужое гнездо, исключённый орган или недопустимую область.")
+	setup.set_organ_placement(list("slot" = ORGAN_SLOT_LIVER, "zone" = BODY_ZONE_PRECISE_GROIN))
+	setup.set_organ_placement(list("slot" = ORGAN_SLOT_STOMACH, "zone" = BODY_ZONE_PRECISE_GROIN))
+	TEST_ASSERT(prefs.organ_placements[ORGAN_SLOT_LIVER] == BODY_ZONE_PRECISE_GROIN && !prefs.organ_placements[ORGAN_SLOT_STOMACH], "Два органа перенесены в одну область.")
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	var/obj/item/organ/liver/liver = body.getorganslot(ORGAN_SLOT_LIVER)
+	liver.setOrganDamage(12)
+	prefs.apply_prefs_body_mods(body)
+	TEST_ASSERT(body.getorganslot(ORGAN_SLOT_LIVER) == liver && liver.damage == 12 && liver.zone == BODY_ZONE_PRECISE_GROIN, "Перенос заменил печень, восстановил урон или оставил старое место.")
+	TEST_ASSERT_EQUAL(prefs.pref_species.resolve_organ_zone(ORGAN_SLOT_LIVER), BODY_ZONE_CHEST, "Перенос испортил шаблон вида.")
+	var/obj/item/bodypart/chest = body.get_bodypart(BODY_ZONE_CHEST)
+	TEST_ASSERT(liver.accessible_from_limb(chest, BODY_ZONE_PRECISE_GROIN) && !liver.accessible_from_limb(chest, BODY_ZONE_CHEST), "Перенос не изменил точку доступа для операции.")
+	liver.Remove(TRUE)
+	TEST_ASSERT(liver.zone == BODY_ZONE_CHEST && liver.can_insert_into_zone(BODY_ZONE_PRECISE_GROIN, body) && !liver.can_insert_into_zone(BODY_ZONE_CHEST, body), "Извлечённая печень унесла с собой место или потеряла новую точку доступа.")
+	qdel(liver)
+	body.regenerate_organs()
+	var/obj/item/organ/liver/restored = body.getorganslot(ORGAN_SLOT_LIVER)
+	TEST_ASSERT_EQUAL(restored?.zone, BODY_ZONE_PRECISE_GROIN, "Лечение не использовало индивидуальную схему.")
+	setup.set_organ_placement(list("slot" = ORGAN_SLOT_LIVER, "zone" = BODY_ZONE_CHEST))
+	TEST_ASSERT(!length(prefs.organ_placements), "Возврат на штатное место не освободил перенос.")
+	prefs.organ_placements = list("bad" = BODY_ZONE_L_ARM, ORGAN_SLOT_LIVER = 1, ORGAN_SLOT_APPENDIX = BODY_ZONE_CHEST, ORGAN_SLOT_BACKUP_POWER = BODY_ZONE_R_ARM)
+	prefs.sanitize_body_mods()
+	TEST_ASSERT(length(prefs.organ_placements) == 1 && prefs.organ_placements[ORGAN_SLOT_APPENDIX] == BODY_ZONE_CHEST, "Загрузка приняла недоступные роли или сбросила разрешённую.")
+
+/datum/unit_test/species_organ_modifications/module_placements/Run()
+	var/datum/preferences/prefs = allocate(/datum/preferences, null)
+	prefs.pref_species = allocate(/datum/species/ipc)
+	prefs.implant_mods = list("backup_power" = TRUE, "power_saving" = TRUE, "coolant_generator" = TRUE)
+	var/datum/character_setup/setup = allocate(/datum/character_setup, prefs)
+	setup.set_organ_placement(list("slot" = ORGAN_SLOT_BACKUP_POWER, "zone" = BODY_ZONE_R_ARM))
+	setup.set_organ_placement(list("slot" = ORGAN_SLOT_POWER_SAVING, "zone" = BODY_ZONE_L_LEG))
+	setup.set_organ_placement(list("slot" = ORGAN_SLOT_COOLANT_GENERATOR, "zone" = BODY_ZONE_PRECISE_GROIN))
+	TEST_ASSERT(length(prefs.organ_placements) == MAX_ORGAN_RELOCATIONS && !prefs.organ_placements[ORGAN_SLOT_COOLANT_GENERATOR] && prefs.organ_modification_balance() == 0, "Нарушен лимит переносов или бюджет модулей.")
+	var/list/preview
+	for(var/list/row as anything in prefs.build_anatomy_preview())
+		if(row["slot"] == ORGAN_SLOT_BACKUP_POWER)
+			preview = row
+	TEST_ASSERT(preview?["zone"] == BODY_ZONE_R_ARM && preview["position"] == BODY_ZONE_R_ARM, "Схема не отразила новое место резерва.")
+	setup.set_limb_modification(list("zone" = BODY_ZONE_L_LEG, "value" = LOADOUT_LIMB_AMPUTATED))
+	setup.set_organ_placement(list("slot" = ORGAN_SLOT_POWER_SAVING, "zone" = BODY_ZONE_L_LEG))
+	TEST_ASSERT(!prefs.organ_placements[ORGAN_SLOT_POWER_SAVING], "Ампутированная нога сохранила модуль.")
+	prefs.innate_features = list(INNATE_NAGA_TAIL)
+	prefs.features["taur"] = "Naga"
+	prefs.pref_species.mutant_bodyparts["taur"] = "None"
+	prefs.be_random_body = FALSE
+	var/list/with_leg = prefs.organ_placement_options(ORGAN_SLOT_POWER_SAVING, prefs.organ_placements)
+	TEST_ASSERT(BODY_ZONE_R_LEG in with_leg, "Недоступная из-за ампутации особенность скрыла целую ногу.")
+	setup.set_organ_placement(list("slot" = ORGAN_SLOT_POWER_SAVING, "zone" = BODY_ZONE_R_LEG))
+	TEST_ASSERT_EQUAL(prefs.organ_placements[ORGAN_SLOT_POWER_SAVING], BODY_ZONE_R_LEG, "Целая нога не приняла модуль при недоступном хвосте.")
+	setup.set_limb_modification(list("zone" = BODY_ZONE_L_LEG, "value" = LOADOUT_LIMB_NORMAL))
+	TEST_ASSERT(!prefs.organ_placements[ORGAN_SLOT_POWER_SAVING], "Возврат опорного хвоста не освободил перенос в исчезнувшую ногу.")
+	setup.set_organ_placement(list("slot" = ORGAN_SLOT_POWER_SAVING, "zone" = BODY_ZONE_R_LEG))
+	TEST_ASSERT(!prefs.organ_placements[ORGAN_SLOT_POWER_SAVING], "Хвост получил модуль отсутствующей ноги.")
+	prefs.innate_features.Cut()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/ipc)
+	var/obj/item/brain = body.get_anatomy_item(ORGAN_SLOT_BRAIN)
+	var/obj/item/stock_parts/cell/cell = body.get_anatomy_item(ORGAN_SLOT_POWER_CELL)
+	prefs.apply_prefs_body_mods(body)
+	var/obj/item/organ/accessory/power_module/backup/backup = body.getorganslot(ORGAN_SLOT_BACKUP_POWER)
+	var/obj/item/bodypart/arm = body.get_bodypart(BODY_ZONE_R_ARM)
+	TEST_ASSERT(backup && backup.accessible_from_limb(arm, BODY_ZONE_R_ARM) && !backup.can_insert_into_zone(BODY_ZONE_CHEST, body), "Купленный модуль не занял правую руку.")
+	TEST_ASSERT(body.get_anatomy_item(ORGAN_SLOT_BRAIN) == brain && body.get_anatomy_item(ORGAN_SLOT_POWER_CELL) == cell, "Перемещение модуля заменило носитель или батарею.")
+	backup.on_life(2, 1)
+	prefs.apply_prefs_body_mods(body)
+	TEST_ASSERT(body.getorganslot(ORGAN_SLOT_BACKUP_POWER) == backup && backup.charge == 10 && backup.zone == BODY_ZONE_R_ARM, "Повторная выдача настроек заменила накопитель или потеряла его заряд и адрес.")
+	TEST_ASSERT(extract_cell(body, cell) && !body.IsUnconscious(), "Установленный модуль не подхватил нагрузку.")
+	allocated += cell
+	arm.drop_limb()
+	TEST_ASSERT(backup.loc == arm && !backup.owner && body.IsUnconscious(), "Накопитель остался в теле после отделения руки.")
+	TEST_ASSERT(arm.attach_limb(body) && body.getorganslot(ORGAN_SLOT_BACKUP_POWER) == backup && backup.charge == 10 && !body.IsUnconscious(), "Пришивание руки не вернуло исходный модуль с зарядом.")
+	backup.Remove(TRUE)
+	allocated += backup
+	body.regenerate_organs()
+	TEST_ASSERT(!body.getorganslot(ORGAN_SLOT_BACKUP_POWER) && backup.can_insert_into_zone(BODY_ZONE_R_ARM, body), "Регенерация клонировала резерв или потеряла его адрес.")
+	var/mob/living/carbon/human/recipient = allocate(/mob/living/carbon/human)
+	recipient.set_species(/datum/species/ipc)
+	TEST_ASSERT(backup.Insert(recipient) && backup.zone == BODY_ZONE_CHEST && backup.charge == 10, "Пересадка перенесла адрес донора или сбросила заряд.")
+	prefs.apply_prefs_body_mods(recipient)
+	TEST_ASSERT(recipient.getorganslot(ORGAN_SLOT_BACKUP_POWER) == backup && backup.zone == BODY_ZONE_CHEST && !recipient.dna.species.resolve_organ_socket(ORGAN_SLOT_BACKUP_POWER), "Настройки присвоили чужой трансплантат.")
+	backup.Remove(TRUE)
+	TEST_ASSERT(backup.Insert(body), "Резерв нельзя вернуть после операции.")
+	body.set_species(/datum/species/human)
+	TEST_ASSERT(backup.zone == BODY_ZONE_CHEST && !backup.effects_applied, "Несовместимая форма сохранила старый адрес или питание.")
+
+/datum/unit_test/species_organ_modifications/editor_slot_mapping/Run()
+	var/datum/preferences/prefs = allocate(/datum/preferences, null)
+	prefs.pref_species = allocate(/datum/species/ipc)
+	prefs.pref_species.set_organ_socket(ORGAN_SLOT_LEFT_ARM_AUG, null)
+	var/datum/client_interface/organ_modification_test/fake_client = allocate(/datum/client_interface/organ_modification_test)
+	fake_client.mob = allocate(/mob/living/carbon/human)
+	prefs.parent = fake_client
+	var/datum/character_setup/setup = allocate(/datum/character_setup, prefs)
+	// Ненулевая цена в изолированной копии каталога делает возврат очков наблюдаемым.
+	var/list/original_group = GLOB.body_modifications.groups[ORGAN_SLOT_LEFT_ARM_AUG]
+	var/list/group = deepCopyList(original_group)
+	var/list/cord_option
+	for(var/list/option as anything in group["options"])
+		if(option["id"] == "cord")
+			cord_option = option
+			break
+	TEST_ASSERT_NOTNULL(cord_option, "Каталог потерял дополнительный зарядный кабель.")
+	cord_option["cost"] = ORGAN_MODIFICATION_BUDGET - 1
+	GLOB.body_modifications.groups[ORGAN_SLOT_LEFT_ARM_AUG] = group
+	prefs.implant_mods = list("razor_claws" = TRUE)
+	setup.set_organ_modification(list("slot" = ORGAN_SLOT_LEFT_ARM_AUG, "value" = "cord"))
+	var/organ_replaced_set = prefs.organ_mods[ORGAN_SLOT_LEFT_ARM_AUG] == "cord" && !prefs.implant_mods["razor_claws"] && prefs.organ_modification_balance() == 1
+	setup.toggle_body_implant(list("id" = "razor_claws"))
+	var/set_replaced_organ = !prefs.organ_mods[ORGAN_SLOT_LEFT_ARM_AUG] && prefs.implant_mods["razor_claws"] && prefs.organ_modification_balance() == ORGAN_MODIFICATION_BUDGET - prefs.body_mod_implant_option("razor_claws")["cost"]
+	setup.set_organ_modification(list("slot" = ORGAN_SLOT_LEFT_ARM_AUG, "value" = "stock"))
+	var/stock_removed_set = !prefs.implant_mods["razor_claws"] && !length(prefs.organ_mods)
+	prefs.implant_mods = list("razor_claws" = TRUE)
+	cord_option["cost"] = ORGAN_MODIFICATION_BUDGET + 1
+	setup.preview_dirty = FALSE
+	setup.set_organ_modification(list("slot" = ORGAN_SLOT_LEFT_ARM_AUG, "value" = "cord"))
+	var/rejected_without_changes = prefs.implant_mods["razor_claws"] && !length(prefs.organ_mods) && !setup.preview_dirty
+	GLOB.body_modifications.groups[ORGAN_SLOT_LEFT_ARM_AUG] = original_group
+	prefs.parent = null
+	TEST_ASSERT(organ_replaced_set, "Выбор органа не снял парный комплект или не вернул его стоимость.")
+	TEST_ASSERT(set_replaced_organ, "Выбор парного комплекта не снял орган из одного из его мест или не вернул стоимость.")
+	TEST_ASSERT(stock_removed_set, "Возврат к штатному выбору оставил конфликтующий парный комплект.")
+	TEST_ASSERT(rejected_without_changes, "Отказ по бюджету частично изменил выбранную анатомию.")
+
+/datum/unit_test/species_organ_modifications/editor_stock_budget/Run()
+	var/datum/preferences/prefs = allocate(/datum/preferences, null)
+	prefs.pref_species = allocate(/datum/species/ipc)
+	var/datum/client_interface/organ_modification_test/fake_client = allocate(/datum/client_interface/organ_modification_test)
+	fake_client.mob = allocate(/mob/living/carbon/human)
+	prefs.parent = fake_client
+	var/datum/character_setup/setup = allocate(/datum/character_setup, prefs)
+	prefs.organ_mods = list(ORGAN_SLOT_POWER_CELL = "basic")
+	prefs.implant_mods = list("subdermal_armor" = TRUE, "nutriment_pump" = TRUE)
+	var/original_balance = prefs.organ_modification_balance()
+	setup.preview_dirty = FALSE
+	setup.set_organ_modification(list("slot" = ORGAN_SLOT_POWER_CELL, "value" = "stock"))
+	var/stock_cannot_create_deficit = original_balance >= 0 && prefs.organ_mods[ORGAN_SLOT_POWER_CELL] == "basic" && prefs.organ_modification_balance() == original_balance && !setup.preview_dirty
+	prefs.implant_mods["reinforced_skeleton"] = TRUE
+	original_balance = prefs.organ_modification_balance()
+	setup.set_organ_modification(list("slot" = ORGAN_SLOT_POWER_CELL, "value" = "stock"))
+	var/stock_cannot_raise_deficit = original_balance < 0 && prefs.organ_mods[ORGAN_SLOT_POWER_CELL] == "basic" && prefs.organ_modification_balance() == original_balance && !setup.preview_dirty
+	prefs.implant_mods = list()
+	setup.set_organ_modification(list("slot" = ORGAN_SLOT_POWER_CELL, "value" = "stock"))
+	var/affordable_stock_allowed = !prefs.organ_mods[ORGAN_SLOT_POWER_CELL] && prefs.organ_modification_balance() == ORGAN_MODIFICATION_BUDGET && setup.preview_dirty
+	prefs.parent = null
+	TEST_ASSERT(stock_cannot_create_deficit, "Возврат штатной батареи позволил сохранить улучшения, оплаченные её недостатками.")
+	TEST_ASSERT(stock_cannot_raise_deficit, "Возврат штатной батареи увеличил уже имеющийся перерасход очков.")
+	TEST_ASSERT(affordable_stock_allowed, "Возврат штатной батареи отклонён без перерасхода очков.")
 
 /datum/unit_test/species_organ_modifications/additional_implant_installation/Run()
 	var/datum/preferences/prefs = allocate(/datum/preferences, null)

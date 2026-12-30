@@ -538,3 +538,122 @@
 	body.apply_saved_bodyparts(snapshot)
 	TEST_ASSERT(body.hand_bodyparts[1] == recreated && !body.hand_bodyparts[3], "Повторный откат породил ещё одну руку.")
 	QDEL_LIST_ASSOC_VAL(snapshot)
+
+// Дубинка поражает органический мозг в голове, сохраняя мозг в другом месте и предметный носитель.
+/datum/unit_test/species_baton_brain_location/Run()
+	var/obj/item/melee/classic_baton/telescopic/baton = allocate(/obj/item/melee/classic_baton/telescopic)
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	var/obj/item/organ/brain/brain = body.getorganslot(ORGAN_SLOT_BRAIN)
+	TEST_ASSERT_NOTNULL(brain, "У человека отсутствует исходный мозг.")
+	TEST_ASSERT_EQUAL(baton.suicide_act(body), BRUTELOSS, "Дубинка не сохранила обычный тип урона.")
+	TEST_ASSERT(QDELETED(brain) && !body.getorganslot(ORGAN_SLOT_BRAIN) && !(brain in body.internal_organs), "Удаление мозга оставило орган или его индекс у прежнего владельца.")
+
+	body = allocate(/mob/living/carbon/human)
+	var/datum/species/human/variant = new
+	variant.set_organ_socket(ORGAN_SLOT_BRAIN, variant.resolve_organ_socket(ORGAN_SLOT_BRAIN).socket, BODY_ZONE_CHEST)
+	TEST_ASSERT(body.set_species(variant), "Не удалось переместить мозг в грудь.")
+	brain = body.getorganslot(ORGAN_SLOT_BRAIN)
+	baton.suicide_act(body)
+	TEST_ASSERT(!QDELETED(brain) && brain.owner == body && body.getorganslot(ORGAN_SLOT_BRAIN) == brain, "Удар через нос уничтожил мозг в груди.")
+
+	body = allocate(/mob/living/carbon/human)
+	TEST_ASSERT(body.set_species(/datum/species/ipc), "Не удалось создать шасси IPC.")
+	var/obj/item/carrier = body.consciousness_carrier
+	TEST_ASSERT_NOTNULL(carrier, "Шасси не получило носитель сознания.")
+	baton.suicide_act(body)
+	TEST_ASSERT(!QDELETED(carrier) && body.consciousness_carrier == carrier && carrier.loc == body, "Удар по голове удалил предметный носитель в груди IPC.")
+
+/datum/unit_test/species_baton_brain_transfer
+	var/finished = FALSE
+	var/suicide_result
+
+/datum/unit_test/species_baton_brain_transfer/proc/use_baton(obj/item/melee/classic_baton/telescopic/baton, mob/living/carbon/body)
+	suicide_result = baton.suicide_act(body)
+	finished = TRUE
+
+// Извлечённый во время ожидания мозг уже принадлежит другому телу и не должен удаляться.
+/datum/unit_test/species_baton_brain_transfer/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/recipient = allocate(/mob/living/carbon/human)
+	var/obj/item/organ/brain/brain = body.getorganslot(ORGAN_SLOT_BRAIN)
+	var/obj/item/melee/classic_baton/telescopic/baton = allocate(/obj/item/melee/classic_baton/telescopic)
+	allocated += recipient.getorganslot(ORGAN_SLOT_BRAIN)
+	INVOKE_ASYNC(src, PROC_REF(use_baton), baton, body)
+	TEST_ASSERT(!finished && baton.on, "Дубинка не начала действие с ожиданием.")
+	brain.Remove(TRUE)
+	TEST_ASSERT(brain.Insert(recipient, TRUE), "Не удалось пересадить мозг во время ожидания.")
+	for(var/attempt in 1 to 10)
+		if(finished)
+			break
+		sleep(0.1 SECONDS)
+	TEST_ASSERT(finished && suicide_result == BRUTELOSS, "Действие дубинки не завершилось.")
+	TEST_ASSERT(!QDELETED(brain) && brain.owner == recipient && recipient.getorganslot(ORGAN_SLOT_BRAIN) == brain, "Отложенное действие удалило мозг у нового владельца.")
+
+// Воск использует фактическую анатомию, а отказавшие органы чинит до проверки возможности оживления.
+/datum/unit_test/species_wax_anatomy_revival/Run()
+	for(var/species_type in list(/datum/species/human, /datum/species/ipc, /datum/species/abductor, /datum/species/skeleton))
+		var/datum/antagonist/heretic/heretic = allocate_wax_phylactery()
+		var/mob/living/carbon/human/body = heretic.owner.current
+		TEST_ASSERT(body.set_species(species_type), "Не удалось создать вид [species_type].")
+		var/datum/eldritch_knowledge/base_wax/wax = heretic.get_knowledge(/datum/eldritch_knowledge/base_wax)
+		var/datum/eldritch_knowledge/final_eldritch/wax_final/final_knowledge = heretic.get_knowledge(/datum/eldritch_knowledge/final_eldritch/wax_final)
+		var/turf/start = get_turf(body)
+		var/turf/destination = locate(start.x + 2, start.y + 2, start.z)
+		var/obj/item/candle/candle = cast_wax_anchor(wax, body, destination)
+		TEST_ASSERT_NOTNULL(candle, "Вид [species_type] не создал свечу-якорь.")
+		var/obj/item/carrier = body.get_anatomy_item(ORGAN_SLOT_BRAIN)
+		TEST_ASSERT_NOTNULL(carrier, "У вида [species_type] нет носителя сознания.")
+		var/obj/item/organ/brain/brain = astype(carrier, /obj/item/organ/brain)
+		if(brain)
+			brain.setOrganDamage(brain.maxHealth)
+			TEST_ASSERT(brain.organ_flags & ORGAN_FAILING, "Не удалось вывести из строя мозг [species_type].")
+		body.death()
+		TEST_ASSERT(final_knowledge.phylactery_timer, "Смерть [species_type] не запустила возвращение.")
+		await_wax_phylactery(final_knowledge)
+		TEST_ASSERT(body.stat != DEAD && get_turf(body) == destination && QDELETED(candle), "Анатомия [species_type] помешала возвращению к свече.")
+		TEST_ASSERT(body.get_anatomy_item(ORGAN_SLOT_BRAIN) == carrier && !QDELETED(carrier), "Возвращение заменило носитель сознания [species_type].")
+		if(brain)
+			TEST_ASSERT(!(brain.organ_flags & ORGAN_FAILING) && !brain.brain_death, "Воск не восстановил повреждённый мозг [species_type].")
+
+// Отсутствие лёгких в схеме или временный отказ от дыхания не равны утрате обязательного органа.
+/datum/unit_test/species_wax_optional_lungs/Run()
+	for(var/uses_trait in list(FALSE, TRUE))
+		var/datum/antagonist/heretic/heretic = allocate_wax_phylactery()
+		var/mob/living/carbon/human/body = heretic.owner.current
+		if(uses_trait)
+			ADD_TRAIT(body, TRAIT_NOBREATH, TRAIT_GENERIC)
+			var/obj/item/organ/lungs/lungs = body.getorganslot(ORGAN_SLOT_LUNGS)
+			lungs.Remove(TRUE)
+			allocated += lungs
+		else
+			var/datum/species/human/variant = new
+			variant.set_organ_socket(ORGAN_SLOT_LUNGS, null)
+			TEST_ASSERT(body.set_species(variant), "Не удалось создать анатомию без лёгких.")
+		var/datum/eldritch_knowledge/base_wax/wax = heretic.get_knowledge(/datum/eldritch_knowledge/base_wax)
+		var/datum/eldritch_knowledge/final_eldritch/wax_final/final_knowledge = heretic.get_knowledge(/datum/eldritch_knowledge/final_eldritch/wax_final)
+		var/turf/start = get_turf(body)
+		var/turf/destination = locate(start.x + 3, start.y + 2, start.z)
+		var/obj/item/candle/candle = cast_wax_anchor(wax, body, destination)
+		TEST_ASSERT_NOTNULL(candle, "Не удалось создать свечу для тела без обязательных лёгких.")
+		body.death()
+		await_wax_phylactery(final_knowledge)
+		TEST_ASSERT(body.stat != DEAD && get_turf(body) == destination && QDELETED(candle), "Тело без обязательных лёгких не вернулось к свече.")
+
+// Человеческие сердце и лёгкие остаются обязательными, хотя не помечены ORGAN_VITAL.
+/datum/unit_test/species_wax_missing_organs/Run()
+	for(var/slot in list(ORGAN_SLOT_HEART, ORGAN_SLOT_LUNGS))
+		var/datum/antagonist/heretic/heretic = allocate_wax_phylactery()
+		var/mob/living/carbon/human/body = heretic.owner.current
+		var/datum/eldritch_knowledge/base_wax/wax = heretic.get_knowledge(/datum/eldritch_knowledge/base_wax)
+		var/datum/eldritch_knowledge/final_eldritch/wax_final/final_knowledge = heretic.get_knowledge(/datum/eldritch_knowledge/final_eldritch/wax_final)
+		var/turf/start = get_turf(body)
+		var/obj/item/candle/candle = cast_wax_anchor(wax, body, locate(start.x + 2, start.y + 3, start.z))
+		TEST_ASSERT_NOTNULL(candle, "Не удалось создать свечу перед извлечением [slot].")
+		var/obj/item/organ/organ = body.getorganslot(slot)
+		organ.Remove(TRUE)
+		allocated += organ
+		body.death()
+		TEST_ASSERT(final_knowledge.phylactery_timer, "Возвращение без [slot] не было запрошено.")
+		await_wax_phylactery(final_knowledge)
+		TEST_ASSERT(body.stat == DEAD && get_turf(body) == start, "Воск поднял человеческое тело без [slot].")
+		TEST_ASSERT(!QDELETED(candle) && COOLDOWN_FINISHED(final_knowledge, phylactery_cooldown), "Неудачная попытка без [slot] потратила свечу или перезарядку.")

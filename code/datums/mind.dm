@@ -188,6 +188,12 @@
 	if(new_current && QDELETED(new_current))
 		CRASH("Tried to set a mind's current var to a qdeleted mob, what the fuck")
 	if(current)
+		if(current != new_current && martial_art && martial_art != default_martial_art)
+			martial_art.detach_from_body(current)
+			if(martial_art.base)
+				var/datum/martial_art/temporary = martial_art
+				martial_art = temporary.base
+				temporary.base = null
 		if(enslaved_to && current != new_current)
 			current.revoke_factions(src)
 			enslaved_to.revoke_factions(src)
@@ -2039,13 +2045,8 @@ GLOBAL_LIST(objective_choices)
 	current?.client << output(null, "statbrowser:check_spells")
 
 /datum/mind/proc/transfer_martial_arts(mob/living/new_character)
-	if(!ishuman(new_character))
-		return
-	if(martial_art)
-		if(martial_art.base) //Is the martial art temporary?
-			martial_art.remove(new_character)
-		else
-			martial_art.teach(new_character)
+	if(ishuman(new_character) && martial_art && martial_art != default_martial_art && martial_art.holder?.resolve() != new_character)
+		martial_art.teach(new_character, FALSE)
 
 /datum/mind/proc/transfer_actions(mob/living/new_character)
 	if(current && current.actions)

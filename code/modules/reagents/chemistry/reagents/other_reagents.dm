@@ -301,10 +301,15 @@
 /datum/reagent/water/on_mob_life(mob/living/carbon/M)
 	. = ..()
 	if(M.blood_volume && !isjellyperson(M))
-		var/blood_restoration_multiplier = 0.5
-		if(isrobotic(M) && HAS_TRAIT(M, TRAIT_BLUEMOON_COOLANT_GENERATOR))
-			blood_restoration_multiplier *= 5 // ~0.5 юнитов крови в тик
-		M.adjust_integration_blood(blood_restoration_multiplier * metabolization_rate) // water is good for you!
+		var/recovery = 0.5 * metabolization_rate
+		if(M.comp_lookup?[COMSIG_CARBON_WATER_RECOVERY])
+			var/datum/species/form = M.dna?.species
+			var/multiplier = M.dispatch_life_function(COMSIG_CARBON_WATER_RECOVERY, 0, 0, LIFE_FUNCTION_QUERY)
+			if(QDELETED(M) || M.dna?.species != form || M.dna?.losing_species)
+				return
+			if(isnum(multiplier) && multiplier >= 0)
+				recovery *= multiplier
+		M.adjust_integration_blood(recovery)
 
 /*
  *	Water reaction to turf

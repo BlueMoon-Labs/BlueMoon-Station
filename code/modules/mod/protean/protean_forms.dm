@@ -86,11 +86,11 @@
 	if(!new_state)
 		return
 	if(new_state == PROTEAN_FORM_BEAST)
-		human.physiology.damage_resistance -= PROTEAN_BEAST_DAMAGE_VULNERABILITY
+		human.physiology.set_modifier(src, "protean_form", additions = list("damage_resistance" = -PROTEAN_BEAST_DAMAGE_VULNERABILITY))
 		human.add_movespeed_modifier(/datum/movespeed_modifier/protean_beastform)
 		to_chat(human, span_warning("Форма зверя: вы быстрее лужи, но получаете на [PROTEAN_BEAST_DAMAGE_VULNERABILITY]% больше урона и расходуете металл в полтора раза быстрее."))
 	else
-		human.physiology.damage_resistance += PROTEAN_PUDDLE_DAMAGE_RESISTANCE
+		human.physiology.set_modifier(src, "protean_form", additions = list("damage_resistance" = PROTEAN_PUDDLE_DAMAGE_RESISTANCE))
 		to_chat(human, span_notice("Форма лужи: входящий урон снижен на [PROTEAN_PUDDLE_DAMAGE_RESISTANCE]%, расход металла вдвое ниже. Руки не работают, скорость низкая."))
 
 /datum/action/innate/ability/slime_blobform/protean/proc/remove_form_effects(mob/living/carbon/human/human)
@@ -100,11 +100,9 @@
 	applied_form_state = null
 	if(!human || QDELETED(human))
 		return
+	human.physiology?.remove_modifier(src, "protean_form")
 	if(removed_state == PROTEAN_FORM_BEAST)
-		human.physiology.damage_resistance += PROTEAN_BEAST_DAMAGE_VULNERABILITY
 		human.remove_movespeed_modifier(/datum/movespeed_modifier/protean_beastform)
-	else
-		human.physiology.damage_resistance -= PROTEAN_PUDDLE_DAMAGE_RESISTANCE
 
 /datum/movespeed_modifier/protean_beastform
 	multiplicative_slowdown = -PROTEAN_BEAST_SPEEDUP

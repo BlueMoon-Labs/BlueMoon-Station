@@ -25,8 +25,7 @@
 	show_aura()
 	if(ishuman(owner))
 		var/mob/living/carbon/human/human_owner = owner
-		human_owner.physiology.stun_mod *= BROTHER_FURY_RESIST_MULT
-		human_owner.physiology.stamina_mod *= BROTHER_FURY_RESIST_MULT
+		human_owner.physiology.set_modifier(src, "brother_fury", list("stun_mod" = BROTHER_FURY_RESIST_MULT, "stamina_mod" = BROTHER_FURY_RESIST_MULT))
 		physiology_applied = TRUE
 
 /datum/status_effect/brother_fury/on_remove()
@@ -34,8 +33,7 @@
 	hide_aura()
 	if(physiology_applied && ishuman(owner))
 		var/mob/living/carbon/human/human_owner = owner
-		human_owner.physiology.stun_mod /= BROTHER_FURY_RESIST_MULT
-		human_owner.physiology.stamina_mod /= BROTHER_FURY_RESIST_MULT
+		human_owner.physiology.remove_modifier(src, "brother_fury")
 	physiology_applied = FALSE
 	return ..()
 

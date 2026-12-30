@@ -184,6 +184,27 @@
 		anatomy[row["slot"]] = row
 	TEST_ASSERT(anatomy[ORGAN_SLOT_BRAIN], "Редактор потерял съёмный носитель сознания вне списка органов.")
 	TEST_ASSERT(anatomy[ORGAN_SLOT_POWER_CELL], "Редактор потерял аккумулятор в предметном разъёме.")
+	var/list/stock = prefs.body_mod_organ_option(ORGAN_SLOT_POWER_CELL, "super")
+	TEST_ASSERT_EQUAL(anatomy[ORGAN_SLOT_POWER_CELL]["name"], stock["label"], "Штатная батарея отличается от каталога или дважды показывает ёмкость.")
+	prefs.pref_species = allocate(/datum/species/spectrebot)
+	var/datum/character_setup/setup = allocate(/datum/character_setup, prefs)
+	var/list/tab = setup.build_modifications_data()
+	for(var/list/row as anything in tab["anatomy"])
+		TEST_ASSERT(row["slot"] != ORGAN_SLOT_POWER_CELL, "Редактор принял совместимую с пустым разъёмом батарею за установленную.")
+	var/stock_label
+	for(var/list/group as anything in tab["organs"])
+		if(group["slot"] == ORGAN_SLOT_POWER_CELL)
+			for(var/list/option as anything in group["options"])
+				if(option["id"] == group["selected"])
+					stock_label = option["label"]
+	TEST_ASSERT_EQUAL(stock_label, "Пустой разъём", "Штатный выбор пустого разъёма обещает готовую батарею.")
+	prefs.organ_mods[ORGAN_SLOT_POWER_CELL] = "high"
+	var/list/chosen = prefs.body_mod_organ_option(ORGAN_SLOT_POWER_CELL, "high")
+	var/list/installed
+	for(var/list/row as anything in prefs.build_anatomy_preview())
+		if(row["slot"] == ORGAN_SLOT_POWER_CELL)
+			installed = row
+	TEST_ASSERT(installed?["modified"] && installed["name"] == chosen["label"], "Редактор не показал выбранную батарею в исходно пустом гнезде или повторил её ёмкость.")
 
 /datum/unit_test/species_anatomy/battery_signals/Run()
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
@@ -530,6 +551,69 @@
 	prefs.implant_mods -= "biogenerator"
 	prefs.migrate_synthetic_body_mods()
 	TEST_ASSERT(!prefs.implant_mods["biogenerator"], "Повторная загрузка вернула снятый игроком модуль.")
+
+/datum/unit_test/species_anatomy/independent_modification_budgets/Run()
+	var/datum/preferences/prefs = allocate(/datum/preferences)
+	prefs.pref_species = allocate(/datum/species/human)
+	prefs.body_weight = NAME_WEIGHT_NORMAL
+	prefs.modified_limbs = list()
+	prefs.all_quirks = list(/datum/quirk/freerunning::name, /datum/quirk/empath::name, /datum/quirk/jolly::name, "Глаза с Повышенной Светимостью", "Трубка для Горлового Дыхания")
+	prefs.migrate_legacy_body_mods()
+	TEST_ASSERT_EQUAL(prefs.organ_mods[ORGAN_SLOT_EYES], "glow", "Недостаток очков особенностей помешал перенести глаза в отдельный органный бюджет.")
+	TEST_ASSERT(prefs.implant_mods["breathing_tube"], "Дыхательная трубка потеряна при переносе из особенностей.")
+	TEST_ASSERT_EQUAL(prefs.organ_modifications_cost(), 2, "Миграция использовала старые цены или смешала бюджеты.")
+	TEST_ASSERT(prefs.quirk_balance() < 0, "Сценарий должен превышать бюджет особенностей.")
+	prefs.implant_mods["hide_backpack"] = TRUE
+	prefs.GetQuirkBalance(null)
+	TEST_ASSERT(!length(prefs.all_quirks), "Некорректный набор особенностей не сброшен.")
+	TEST_ASSERT_EQUAL(prefs.organ_mods[ORGAN_SLOT_EYES], "glow", "Сброс особенностей стёр независимый выбор органов.")
+	TEST_ASSERT(prefs.implant_mods["breathing_tube"] && prefs.implant_mods["hide_backpack"], "Сброс особенностей стёр органный или бесплатный имплант.")
+	TEST_ASSERT_EQUAL(prefs.quirk_balance(), BASE_QUIRK_BALANCE, "Сброс не восстановил бюджет особенностей.")
+	prefs.pref_species = allocate(/datum/species/ipc)
+	prefs.organ_mods = list(ORGAN_SLOT_BRAIN = "mmi")
+	prefs.implant_mods = list("backup_power" = TRUE, "hide_backpack" = TRUE, "disrobe" = TRUE)
+	var/datum/character_setup/setup = allocate(/datum/character_setup, prefs)
+	setup.set_organ_placement(list("slot" = ORGAN_SLOT_BACKUP_POWER, "zone" = BODY_ZONE_R_ARM))
+	// Имитируем дефицит очков особенностей, не меняя исходное объявление импланта.
+	var/list/original = prefs.body_mod_implant_option("disrobe")
+	var/list/paid = original.Copy()
+	paid["cost"] = BASE_QUIRK_BALANCE + 1
+	GLOB.body_modifications.implants["disrobe"] = paid
+	setup.quirk_reset()
+	GLOB.body_modifications.implants["disrobe"] = original
+	TEST_ASSERT(!prefs.implant_mods["disrobe"] && prefs.implant_mods["hide_backpack"], "Ручной сброс не различает платные и бесплатные импланты.")
+	TEST_ASSERT(prefs.organ_mods[ORGAN_SLOT_BRAIN] == "mmi" && prefs.implant_mods["backup_power"] && prefs.organ_placements[ORGAN_SLOT_BACKUP_POWER] == BODY_ZONE_R_ARM, "Ручной сброс стёр выбор носителя, резерв или его расположение.")
+
+/datum/unit_test/species_anatomy/legacy_modification_budget_limits/Run()
+	var/datum/preferences/prefs = allocate(/datum/preferences)
+	prefs.pref_species = allocate(/datum/species/human)
+	prefs.all_quirks = list("Глаза с Повышенной Светимостью")
+	prefs.implant_mods = list("corp_blood_pump" = TRUE, "lynx_paws" = TRUE)
+	TEST_ASSERT_EQUAL(prefs.organ_modifications_cost(), ORGAN_MODIFICATION_BUDGET - 1, "Набор должен оставлять одно очко органов.")
+	prefs.migrate_legacy_body_mods()
+	TEST_ASSERT_EQUAL(prefs.organ_mods[ORGAN_SLOT_EYES], "glow", "Миграция не использовала текущую цену светящейся оптики.")
+	TEST_ASSERT_EQUAL(prefs.organ_modification_balance(), 0, "Миграция нарушила органный бюджет.")
+	prefs.organ_mods = list()
+	prefs.implant_mods["nutriment_pump"] = TRUE
+	prefs.all_quirks = list("Глаза с Повышенной Светимостью")
+	prefs.migrate_legacy_body_mods()
+	TEST_ASSERT_EQUAL(prefs.organ_mods[ORGAN_SLOT_EYES], "robotic", "При исчерпанном бюджете не выбран бесплатный базовый протез.")
+	prefs.organ_mods = list()
+	prefs.implant_mods["breathing_tube"] = TRUE
+	prefs.all_quirks = list("Глаза с Повышенной Светимостью")
+	prefs.migrate_legacy_body_mods()
+	TEST_ASSERT_NULL(prefs.organ_mods[ORGAN_SLOT_EYES], "Миграция выдала орган сверх бюджета.")
+	prefs.implant_mods = list()
+	prefs.organ_mods = list(ORGAN_SLOT_EYES = "robotic")
+	prefs.all_quirks = list("Глаза с Повышенной Светимостью")
+	prefs.implant_mods["kiroshi_optics"] = TRUE
+	prefs.migrate_legacy_body_mods()
+	TEST_ASSERT_EQUAL(prefs.organ_mods[ORGAN_SLOT_EYES], "robotic", "Миграция перезаписала явный выбор глаз.")
+	prefs.pref_species = allocate(/datum/species/lizard/ashwalker)
+	prefs.organ_mods = list()
+	prefs.all_quirks = list("Глаза с Повышенной Светимостью")
+	prefs.migrate_legacy_body_mods()
+	TEST_ASSERT_NULL(prefs.organ_mods[ORGAN_SLOT_EYES], "Миграция обошла каталог вида и заменила особое ночное зрение.")
 
 /datum/unit_test/species_anatomy/socket_surgery/Run()
 	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)

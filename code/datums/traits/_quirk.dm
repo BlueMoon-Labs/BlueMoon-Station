@@ -36,6 +36,8 @@
 	var/list/organ_grants
 	// Старые типы остаются доступны администраторам, но больше не предлагаются в редакторе.
 	var/character_setup_available = TRUE
+	// Условие для эффектов конкретного тела. Сам квирк сохраняется при потере признака.
+	var/body_effect_trait
 
 /datum/quirk/New(mob/living/quirk_mob, spawn_effects, give_spawn_items = TRUE)
 	if(!quirk_mob || (human_only && !ishuman(quirk_mob)) || quirk_mob.has_quirk(type))
@@ -53,6 +55,7 @@
 		START_PROCESSING(SSquirks, src)
 	if(length(organ_grants))
 		SEND_SIGNAL(quirk_holder, COMSIG_CARBON_QUIRK_ORGANS_CHANGED)
+	bind_body(quirk_holder)
 	add()
 	if(spawn_effects)
 		if(on_spawn_immediate)
@@ -72,6 +75,7 @@
 			SEND_SIGNAL(quirk_holder, COMSIG_CARBON_QUIRK_ORGANS_CHANGED)
 		if(mob_trait)
 			REMOVE_TRAIT(quirk_holder, mob_trait, ROUNDSTART_TRAIT)
+		unbind_body(quirk_holder)
 		remove()
 	SSquirks.quirk_objects -= src
 	return ..()
@@ -85,10 +89,40 @@
 	if(mob_trait)
 		REMOVE_TRAIT(quirk_holder, mob_trait, ROUNDSTART_TRAIT)
 		ADD_TRAIT(to_mob, mob_trait, ROUNDSTART_TRAIT)
+	unbind_body(previous_holder)
 	quirk_holder = to_mob
 	if(length(organ_grants) && !defer_organs)
 		transfer_quirk_organs(previous_holder, to_mob)
+	bind_body(quirk_holder)
 	on_transfer()
+
+// Смена владельца не повторяет разовую выдачу из add() и on_spawn().
+/datum/quirk/proc/bind_body(mob/living/body)
+	if(QDELETED(src) || QDELETED(body) || body != quirk_holder)
+		return
+	if(body_effect_trait)
+		RegisterSignal(body, SIGNAL_TRAIT(body_effect_trait), PROC_REF(on_body_trait_changed))
+		if(!HAS_TRAIT(body, body_effect_trait))
+			return
+	on_body_gain(body)
+
+/datum/quirk/proc/unbind_body(mob/living/body)
+	if(body_effect_trait)
+		UnregisterSignal(body, SIGNAL_TRAIT(body_effect_trait))
+	on_body_loss(body)
+
+/datum/quirk/proc/on_body_trait_changed(mob/living/body)
+	SIGNAL_HANDLER
+	if(QDELETED(src) || QDELETED(body) || body != quirk_holder)
+		return
+	if(HAS_TRAIT(body, body_effect_trait))
+		on_body_gain(body)
+	else
+		on_body_loss(body)
+
+/datum/quirk/proc/on_body_gain(mob/living/body)
+
+/datum/quirk/proc/on_body_loss(mob/living/body)
 
 // Переносим орган только после ухода последнего источника. Новое тело может отклонить установку.
 /proc/transfer_quirk_organs(mob/living/previous_holder, mob/living/new_holder)

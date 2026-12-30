@@ -724,6 +724,112 @@
 	body.BiologicalLife(2, tick + 4)
 	TEST_ASSERT(!body.reagents.has_reagent(/datum/reagent/toxin/amatoxin), "После снятия фильтра собственная фильтрация печени не возобновилась.")
 
+/datum/unit_test/species_physiology/passive_life_function/proc/remove_during_check(mob/living/carbon/body)
+	SIGNAL_HANDLER
+	var/obj/item/organ/filter = body.getorganslot(TEST_SLOT_FILTER)
+	filter.Remove(TRUE)
+
+/datum/unit_test/species_physiology/passive_life_function/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	TEST_ASSERT_EQUAL(body.dispatch_life_function(COMSIG_CARBON_METABOLISM, 0, 0, LIFE_FUNCTION_CHECK), FALSE, "Проверка нашла несуществующего заменителя обмена веществ.")
+	var/obj/item/organ/test_physiology_filter/filter = allocate(/obj/item/organ/test_physiology_filter)
+	filter.Insert(body)
+	TEST_ASSERT(body.dispatch_life_function(COMSIG_CARBON_METABOLISM, 0, 0, LIFE_FUNCTION_CHECK) && !filter.calls, "Проверка не нашла работающий орган или запустила обмен веществ.")
+	filter.powered = FALSE
+	TEST_ASSERT_EQUAL(body.dispatch_life_function(COMSIG_CARBON_METABOLISM, 0, 0, LIFE_FUNCTION_CHECK), FALSE, "Обесточенный орган прошёл пассивную проверку.")
+	filter.powered = TRUE
+	filter.organ_flags |= ORGAN_FAILING
+	TEST_ASSERT_EQUAL(body.dispatch_life_function(COMSIG_CARBON_METABOLISM, 0, 0, LIFE_FUNCTION_CHECK), FALSE, "Отказавший орган прошёл пассивную проверку.")
+	filter.organ_flags &= ~ORGAN_FAILING
+	filter.organ_flags |= ORGAN_SYNTHETIC_EMP
+	TEST_ASSERT_EQUAL(body.dispatch_life_function(COMSIG_CARBON_METABOLISM, 0, 0, LIFE_FUNCTION_CHECK), FALSE, "Поражённый ЭМИ орган прошёл пассивную проверку.")
+	filter.organ_flags &= ~ORGAN_SYNTHETIC_EMP
+	RegisterSignal(body, COMSIG_CARBON_METABOLISM, PROC_REF(remove_during_check))
+	TEST_ASSERT_EQUAL(body.dispatch_life_function(COMSIG_CARBON_METABOLISM, 0, 0, LIFE_FUNCTION_CHECK), FALSE, "Извлечённый во время проверки орган остался доступен.")
+	UnregisterSignal(body, COMSIG_CARBON_METABOLISM)
+	filter.Insert(body)
+	body.death()
+	TEST_ASSERT_EQUAL(body.dispatch_life_function(COMSIG_CARBON_METABOLISM, 0, 0, LIFE_FUNCTION_CHECK), FALSE, "Проверка разрешила функцию мёртвому телу без специального флага.")
+	TEST_ASSERT(body.dispatch_life_function(COMSIG_CARBON_METABOLISM, 0, 0, LIFE_FUNCTION_CHECK | LIFE_FUNCTION_ALLOW_DEAD) && !filter.calls, "Явная проверка мёртвого тела не нашла орган или выполнила функцию.")
+	TEST_ASSERT(!body.life_request.collecting && !length(body.life_request.offers), "Пассивная проверка оставила открытый запрос или ссылки на органы.")
+
+/datum/unit_test/species_physiology/crystal_shard_metabolism/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	TEST_ASSERT(crystal_shard_can_metabolize_reagents(body), "Обычная печень потеряла обработку дозы осколка.")
+	qdel(body.getorganslot(ORGAN_SLOT_LIVER))
+	TEST_ASSERT(crystal_shard_can_metabolize_reagents(body), "Потеря штатной печени обошла обычный путь печёночной недостаточности.")
+	var/original_tox = body.getToxLoss()
+	var/datum/biological_tick/tick = new(body)
+	GLOB.default_carbon_biology.process_organ_stage(body, COMSIG_CARBON_LIVER_FAILURE, 2, 1, tick)
+	qdel(tick)
+	TEST_ASSERT(body.getToxLoss() > original_tox, "Тело со штатным слотом печени перестало получать последствия её потери.")
+
+	var/mob/living/carbon/human/skeleton = allocate(/mob/living/carbon/human)
+	skeleton.set_species(/datum/species/skeleton)
+	skeleton.reagents.add_reagent(/datum/reagent/proto_nitrate, 1)
+	var/original_radiation = skeleton.radiation
+	TEST_ASSERT(crystal_shard_can_metabolize_reagents(skeleton), "Работающий костный мозг не получил обычную дозу осколка.")
+	crystal_shard_inject(skeleton, /datum/reagent/proto_nitrate, 1)
+	TEST_ASSERT(skeleton.radiation == original_radiation && skeleton.reagents.get_reagent_amount(/datum/reagent/proto_nitrate) == 2, "Проверка костного мозга выполнила обмен веществ или применила мгновенную дозу.")
+	var/obj/item/organ/brain/bone_marrow/marrow = skeleton.getorganslot(ORGAN_SLOT_BRAIN)
+	allocated += marrow
+	marrow.Remove(TRUE)
+	TEST_ASSERT(!crystal_shard_can_metabolize_reagents(skeleton), "Извлечённый костный мозг оставил неработающий путь метаболизма.")
+	crystal_shard_inject(skeleton, /datum/reagent/proto_nitrate, 1)
+	TEST_ASSERT_EQUAL(skeleton.radiation, original_radiation + 100, "Тело без печени и костного мозга не получило мгновенный эффект.")
+
+	var/mob/living/carbon/human/clockwork = allocate(/mob/living/carbon/human)
+	clockwork.set_species(/datum/species/golem/clockwork/no_scrap)
+	TEST_ASSERT(!crystal_shard_can_metabolize_reagents(clockwork), "Механическая схема без печени получила неисполняемую очередь реагентов.")
+	var/mob/living/carbon/alien/alien = allocate(/mob/living/carbon/alien)
+	TEST_ASSERT(!crystal_shard_can_metabolize_reagents(alien), "Ксеноморф без ДНК и печени ошибочно получил обычный метаболизм.")
+	var/mob/living/simple_animal/animal = allocate(/mob/living/simple_animal)
+	TEST_ASSERT(!crystal_shard_can_metabolize_reagents(animal), "Простое животное ошибочно получило углеродный путь метаболизма.")
+
+/datum/unit_test/species_physiology/crystal_shard_transplant/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/golem/clockwork/no_scrap)
+	TEST_ASSERT_NULL(body.dna.species.resolve_organ_socket(ORGAN_SLOT_LIVER), "У контрольного голема появился штатный сокет печени.")
+	var/obj/item/organ/liver/liver = allocate(/obj/item/organ/liver)
+	TEST_ASSERT(liver.Insert(body), "Не удалось пересадить печень в тело без штатного сокета.")
+	TEST_ASSERT(!body.dispatch_life_function(COMSIG_CARBON_METABOLISM, 0, 0, LIFE_FUNCTION_CHECK), "Контрольный голем получил альтернативного исполнителя метаболизма.")
+	TEST_ASSERT(crystal_shard_can_metabolize_reagents(body), "Работающий трансплантат вне штатной схемы не получил обычную дозу осколка.")
+	var/original_radiation = body.radiation
+	crystal_shard_inject(body, /datum/reagent/proto_nitrate, 5)
+	var/datum/reagent/dose = body.reagents.has_reagent(/datum/reagent/proto_nitrate)
+	TEST_ASSERT(dose && dose.volume == 5 && !dose.current_cycle && body.radiation == original_radiation, "Проверка пересаженной печени обработала дозу до биологического тика.")
+	var/tick = body.life_periodic_phase
+	body.BiologicalLife(2, tick)
+	TEST_ASSERT(dose.current_cycle == 1 && dose.volume > 0 && dose.volume < 5, "Пересаженная печень не обработала дозу ровно один раз в полном биологическом тике.")
+	var/remaining_volume = dose.volume
+	liver.organ_flags |= ORGAN_FAILING
+	TEST_ASSERT(!crystal_shard_can_metabolize_reagents(body), "Отказавший трансплантат вне штатной схемы оставил недействующий путь метаболизма.")
+	body.BiologicalLife(2, tick + 2)
+	TEST_ASSERT(dose.current_cycle == 1 && dose.volume == remaining_volume, "Отказавшая печень или отсутствие штатного сокета запустили обработку дозы.")
+	liver.Remove()
+	TEST_ASSERT(!crystal_shard_can_metabolize_reagents(body), "Извлечённый трансплантат остался источником метаболизма.")
+	body.BiologicalLife(2, tick + 4)
+	TEST_ASSERT(dose.current_cycle == 1 && dose.volume == remaining_volume, "После извлечения печени осталась обработка реагентов прежним органом.")
+
+/datum/unit_test/species_physiology/crystal_shard_immunity/Run()
+	for(var/species_type in list(/datum/species/human, /datum/species/skeleton))
+		var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+		body.set_species(species_type)
+		var/obj/item/organ/brain/bone_marrow/marrow = body.getorganslot(ORGAN_SLOT_BRAIN)
+		if(istype(marrow))
+			marrow.organ_flags |= ORGAN_FAILING
+		var/original_radiation = body.radiation
+		ADD_TRAIT(body, TRAIT_NOMETABOLISM, TRAIT_SOURCE_UNIT_TESTS)
+		crystal_shard_inject(body, /datum/reagent/proto_nitrate, 1)
+		body.reagents.metabolize(body, 2, 1)
+		TEST_ASSERT(body.radiation == original_radiation && body.reagents.get_reagent_amount(/datum/reagent/proto_nitrate) == 1, "Осколок обошёл запрет метаболизма мгновенным эффектом у [species_type].")
+		REMOVE_TRAIT(body, TRAIT_NOMETABOLISM, TRAIT_SOURCE_UNIT_TESTS)
+	var/mob/living/carbon/human/synthetic = allocate(/mob/living/carbon/human)
+	synthetic.set_species(/datum/species/ipc)
+	var/original_radiation = synthetic.radiation
+	crystal_shard_inject(synthetic, /datum/reagent/proto_nitrate, 1)
+	TEST_ASSERT(synthetic.radiation == original_radiation && !synthetic.reagents.has_reagent(/datum/reagent/proto_nitrate), "Осколок обошёл иммунитет роботизированного организма.")
+
 /datum/unit_test/species_physiology/transplant/Run()
 	var/mob/living/carbon/human/donor = allocate(/mob/living/carbon/human)
 	var/mob/living/carbon/human/recipient = allocate(/mob/living/carbon/human)

@@ -36,17 +36,18 @@
 
 /datum/action/cooldown/bloodsucker/gohome/ActivatePower()
 	var/mob/living/carbon/user = owner
+	var/activation_revision = owner_revision
 	var/datum/antagonist/bloodsucker/bloodsuckerdatum = owner.mind.has_antag_datum(ANTAG_DATUM_BLOODSUCKER)
 			// IMPORTANT: Check for lair at every step! It might get destroyed.
 	to_chat(user, "<span class='notice'>Вы фокусируетесь на отделении души и разума от физической оболочки...</span>")
 	// STEP ONE: Flicker Lights
 	flicker_lights(3, 20)
 	sleep(50)
-	if(!owner)
+	if(activation_revision != owner_revision || QDELETED(user))
 		return
 	flicker_lights(4, 40)
 	sleep(50)
-	if(!owner)
+	if(activation_revision != owner_revision || QDELETED(user))
 		return
 	flicker_lights(4, 60)
 	for(var/obj/machinery/light/L in view(6, get_turf(owner)))

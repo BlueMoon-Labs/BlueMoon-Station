@@ -524,22 +524,28 @@
 	var/silent = FALSE
 
 /obj/item/melee/classic_baton/telescopic/suicide_act(mob/user)
-	var/mob/living/carbon/human/H = user
-	var/obj/item/organ/brain/B = H.getorgan(/obj/item/organ/brain)
+	var/mob/living/carbon/body = user
+	if(!istype(body))
+		return ..()
+	var/obj/item/bodypart/head = body.get_bodypart(BODY_ZONE_HEAD)
+	var/obj/item/organ/brain/brain
+	if(head)
+		brain = astype(body.get_organ_in_bodypart(ORGAN_SLOT_BRAIN, BODY_ZONE_HEAD), /obj/item/organ/brain)
 
-	user.visible_message("<span class='suicide'>[user] stuffs [src] up [user.ru_ego()] nose and presses the 'extend' button! It looks like [user.ru_who()] trying to clear [user.ru_ego()] mind.</span>")
+	user.visible_message(span_suicide("[user] засовывает [src] себе в нос и нажимает кнопку раскладывания! Похоже, [user.ru_who()] пытается проветрить себе мозги."))
 	if(!on)
-		src.attack_self(user)
+		attack_self(user)
 	else
 		playsound(loc, on_sound, 50, 1)
 		add_fingerprint(user)
-	sleep(3)
-	if (H && !QDELETED(H))
-		if (B && !QDELETED(B))
-			H.internal_organs -= B
-			qdel(B)
-		H.spawn_gibs()
-		return (BRUTELOSS)
+	sleep(0.3 SECONDS)
+	if(QDELETED(body))
+		return
+	// За время ожидания орган или сама голова могли оказаться у другого владельца.
+	if(!QDELETED(head) && head.owner == body && body.get_bodypart(BODY_ZONE_HEAD) == head && !QDELETED(brain) && brain.owner == body && body.get_organ_in_bodypart(ORGAN_SLOT_BRAIN, BODY_ZONE_HEAD) == brain)
+		qdel(brain)
+	body.spawn_gibs()
+	return BRUTELOSS
 
 /obj/item/melee/classic_baton/telescopic/attack_self(mob/user)
 	on = !on

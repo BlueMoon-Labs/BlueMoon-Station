@@ -161,20 +161,7 @@
 	hk_model = HK_MODEL_47
 	limbs_id = HK_MODEL_47
 	override_bp_icon = 'modular_bluemoon/icons/mob/human/hk_droid.dmi'
-	var/tmp/datum/weakref/stamina_physiology
-
-/datum/species/ipc/hk/hk47/on_species_gain(mob/living/carbon/human/droid, datum/species/old_species, pref_load)
-	. = ..()
-	if(is_active_on(droid) && !QDELETED(droid.physiology) && !stamina_physiology)
-		stamina_physiology = WEAKREF(droid.physiology)
-		droid.physiology.stamina_mod *= HK47_STAMINA_MOD
-
-/datum/species/ipc/hk/hk47/on_species_loss(mob/living/carbon/human/droid, datum/species/new_species, pref_load)
-	var/datum/physiology/modified = stamina_physiology?.resolve()
-	stamina_physiology = null
-	if(modified)
-		modified.stamina_mod /= HK47_STAMINA_MOD
-	return ..()
+	physiology_modifiers = list("stamina_mod" = HK47_STAMINA_MOD)
 
 /datum/species/ipc/hk/hk50
 	name = "HK-50"

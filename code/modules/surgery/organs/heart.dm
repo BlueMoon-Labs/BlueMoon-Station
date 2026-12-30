@@ -1,3 +1,6 @@
+#define HEART_ARREST_OXY_DAMAGE 8
+#define HEART_ARREST_BRUTE_DAMAGE 2
+
 /obj/item/organ/heart
 	name = "heart"
 	ru_name = "сердце"
@@ -17,7 +20,10 @@
 	now_fixed = span_info("Сердце снова начинает биться.")
 	high_threshold_cleared = span_info("Боль в груди утихла и дыхание стало более расслабленным.")
 
-	// Heart attack code is in code/modules/mob/living/carbon/human/life.dm
+	life_functions = list(COMSIG_CARBON_HEARTBEAT = PROC_REF(process_heartbeat))
+	life_function_priority = LIFE_PRIORITY_FALLBACK
+	absence_stage = COMSIG_CARBON_HEARTBEAT
+	absence_handler = /obj/item/organ/heart/proc/process_heartbeat
 	var/beating = 1
 	var/no_pump = FALSE
 	var/icon_base = "heart"
@@ -88,6 +94,27 @@
 	beating = 1
 	update_icon()
 	return TRUE
+
+/obj/item/organ/heart/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
+	if(function_signal == COMSIG_CARBON_HEARTBEAT)
+		// Отказавшая помпа тоже сообщает о последствиях остановки кровообращения.
+		return !QDELETED(src) && installed_in(body)
+	return ..()
+
+/obj/item/organ/heart/proc/process_heartbeat(mob/living/carbon/body, delta_time, times_fired, function_signal, datum/subject)
+	var/datum/biological_tick/tick = subject
+	if(!istype(tick) || tick.body != body || !tick.valid_organ_context(src, ORGAN_SLOT_HEART) || !body.undergoing_cardiac_arrest())
+		return
+	if(!HAS_TRAIT_FROM(body, TRAIT_NOBREATH, SPECIES_TRAIT))
+		body.adjustOxyLoss(HEART_ARREST_OXY_DAMAGE)
+		if(!tick.valid_organ_context(src, ORGAN_SLOT_HEART))
+			return
+		body.Unconscious(8 SECONDS)
+		if(!tick.valid_organ_context(src, ORGAN_SLOT_HEART))
+			return
+	var/handled = body.dispatch_life_function(COMSIG_CARBON_CIRCULATORY_FAILURE, delta_time, times_fired)
+	if(tick.valid_organ_context(src, ORGAN_SLOT_HEART) && !handled)
+		body.adjustBruteLoss(HEART_ARREST_BRUTE_DAMAGE)
 
 /obj/item/organ/heart/proc/HeartStrengthMessage()
 	if(beating)
@@ -457,3 +484,6 @@
 		"modifications" = list(/datum/organ_modification/reinforced),
 		"replacements" = list(/obj/item/organ/heart),
 	)
+
+#undef HEART_ARREST_OXY_DAMAGE
+#undef HEART_ARREST_BRUTE_DAMAGE

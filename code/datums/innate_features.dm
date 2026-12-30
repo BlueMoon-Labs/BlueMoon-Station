@@ -24,6 +24,8 @@ GLOBAL_LIST_INIT(innate_features, init_innate_features())
 	var/list/incompatible_features
 	var/medical_tooltip
 	var/required_taur_display_name
+	// Заменяемые части не могут одновременно служить местом для переносимых органов.
+	var/replaces_required_bodyparts = FALSE
 
 /datum/innate_feature/proc/requirements(datum/preferences/prefs)
 	var/list/result = list()
@@ -82,6 +84,7 @@ GLOBAL_LIST_INIT(innate_features, init_innate_features())
 	display_name = "Опорный хвост"
 	required_taur_type = /datum/sprite_accessory/taur/naga
 	required_bodyparts = list(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
+	replaces_required_bodyparts = TRUE
 	incompatible_quirks = list(/datum/quirk/hard_soles::name)
 	medical_tooltip = "У пациента отсутствуют ноги. Хирургические операции на опорном хвосте необходимо начинать в области паха. Пересадка хвоста в тело с ногами возможна после ампутации обеих ног."
 	required_taur_display_name = "Змеиный хвост-туловище"

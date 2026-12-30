@@ -23,6 +23,7 @@
 
 /datum/body_modification/organ_stomach
 	item_type = /obj/item/organ/stomach
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	group = list(
 		"base" = /obj/item/organ/stomach,
 		"label" = "Желудок",
@@ -126,6 +127,7 @@
 
 /datum/body_modification/organ_stomach_fly
 	item_type = /obj/item/organ/stomach/fly
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	organ_policy = list(
 		"base" = /obj/item/organ/stomach/fly,
 		"modifications" = list(/datum/organ_modification/digestion, /datum/organ_modification/reinforced),
@@ -138,6 +140,7 @@
 
 /datum/body_modification/organ_stomach_plasmaman
 	item_type = /obj/item/organ/stomach/plasmaman
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	organ_policy = list(
 		"base" = /obj/item/organ/stomach/plasmaman,
 		"modifications" = list(/datum/organ_modification/digestion, /datum/organ_modification/reinforced),
@@ -153,6 +156,7 @@
 
 /datum/body_modification/organ_stomach_cybernetic
 	item_type = /obj/item/organ/stomach/cybernetic
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	option = list("id" = "cyber", "label" = "Кибернетический", "cost" = 0, "path" = /obj/item/organ/stomach/cybernetic)
 
 /obj/item/organ/stomach/cybernetic/tier2
@@ -165,6 +169,7 @@
 
 /datum/body_modification/organ_stomach_cybernetic_tier2
 	item_type = /obj/item/organ/stomach/cybernetic/tier2
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	option = list("id" = "tier2", "label" = "Кибернетический II", "cost" = 1, "path" = /obj/item/organ/stomach/cybernetic/tier2)
 
 /obj/item/organ/stomach/cybernetic/tier3
@@ -177,6 +182,7 @@
 
 /datum/body_modification/organ_stomach_cybernetic_tier3
 	item_type = /obj/item/organ/stomach/cybernetic/tier3
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	option = list("id" = "tier3", "label" = "Кибернетический III", "cost" = 2, "path" = /obj/item/organ/stomach/cybernetic/tier3)
 
 /obj/item/organ/stomach/cybernetic/emp_act(severity)
@@ -200,6 +206,7 @@
 
 /datum/body_modification/organ_stomach_ipc
 	item_type = /obj/item/organ/stomach/ipc
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	organ_policy = list(
 		"base" = /obj/item/organ/stomach/ipc,
 		"modifications" = list(/datum/organ_modification/reinforced),
@@ -360,6 +367,7 @@
 
 /datum/body_modification/organ_stomach_ethereal
 	item_type = /obj/item/organ/stomach/ethereal
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	organ_policy = list(
 		"base" = /obj/item/organ/stomach/ethereal,
 		"modifications" = list(/datum/organ_modification/bioelectric/economical, /datum/organ_modification/bioelectric/rapid),
@@ -416,6 +424,7 @@
 
 /datum/body_modification/organ_stomach_lizard
 	item_type = /obj/item/organ/stomach/lizard
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	organ_policy = list(
 		"base" = /obj/item/organ/stomach/lizard,
 		"modifications" = list(/datum/organ_modification/digestion, /datum/organ_modification/reinforced),
@@ -429,6 +438,7 @@
 
 /datum/body_modification/organ_stomach_insect
 	item_type = /obj/item/organ/stomach/insect
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	organ_policy = list(
 		"base" = /obj/item/organ/stomach/insect,
 		"modifications" = list(/datum/organ_modification/digestion, /datum/organ_modification/regenerative),
@@ -442,6 +452,7 @@
 
 /datum/body_modification/organ_stomach_pod
 	item_type = /obj/item/organ/stomach/pod
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	organ_policy = list(
 		"base" = /obj/item/organ/stomach/pod,
 		"modifications" = list(/datum/organ_modification/digestion, /datum/organ_modification/regenerative),
@@ -455,6 +466,7 @@
 
 /datum/body_modification/organ_stomach_mushroom
 	item_type = /obj/item/organ/stomach/mushroom
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	organ_policy = list(
 		"base" = /obj/item/organ/stomach/mushroom,
 		"modifications" = list(/datum/organ_modification/digestion, /datum/organ_modification/regenerative),
@@ -468,6 +480,7 @@
 
 /datum/body_modification/organ_stomach_crystal
 	item_type = /obj/item/organ/stomach/crystal
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	organ_policy = list(
 		"base" = /obj/item/organ/stomach/crystal,
 		"modifications" = list(/datum/organ_modification/digestion, /datum/organ_modification/reinforced),
@@ -481,6 +494,7 @@
 
 /datum/body_modification/organ_stomach_golem
 	item_type = /obj/item/organ/stomach/golem
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	organ_policy = list(
 		"base" = /obj/item/organ/stomach/golem,
 		"modifications" = list(/datum/organ_modification/reinforced),

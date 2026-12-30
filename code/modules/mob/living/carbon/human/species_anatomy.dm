@@ -92,6 +92,10 @@
 	var/organ_type = resolve_organ_type(slot)
 	// Исчезнувшие штатные органы уже сняты; у нового вида нет права забирать трансплантат.
 	if(!organ_type)
+		// Для съёмной детали сохраняется только адрес: смена формы не должна выдавать её повторно.
+		if(istype(old_species?.resolve_organ_socket(slot)?.socket, /datum/organ_socket/optional) || istype(resolve_organ_socket(slot)?.socket, /datum/organ_socket/optional))
+			var/obj/item/organ/module = body.getorganslot(slot)
+			module?.apply_species_zone(body)
 		return
 	var/obj/item/organ/current = body.getorganslot(slot)
 	if(current && current.slot != slot)

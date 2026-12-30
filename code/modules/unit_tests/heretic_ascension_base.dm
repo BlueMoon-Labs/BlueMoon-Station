@@ -14,20 +14,24 @@
 	var/datum/eldritch_knowledge/final_eldritch/knowledge = found[1]
 	var/mob/living/carbon/human/body = heretic.owner.current
 	var/original_max_health = body.maxHealth
-	var/original_stamina_mod = body.physiology.heretic_stamina_mod
+	var/original_brute_mod = body.physiology.brute_mod
+	var/original_burn_mod = body.physiology.burn_mod
+	var/original_stamina_mod = body.physiology.stamina_mod
 	knowledge.on_body_gain(body)
 	knowledge.on_body_gain(body)
 	TEST_ASSERT_EQUAL(body.maxHealth, HERETIC_ASCENDED_MAX_HEALTH, "Вознесённый получает 150 здоровья.")
-	TEST_ASSERT_EQUAL(body.physiology.heretic_ascension_mod, HERETIC_ASCENDED_DAMAGE_MOD, "Вознесённый получает общую защиту от ран.")
-	TEST_ASSERT(abs(body.physiology.heretic_stamina_mod - original_stamina_mod * HERETIC_ASCENDED_STAMINA_MOD) < 0.001, "Урон выносливости снижен один раз.")
+	TEST_ASSERT_EQUAL(body.physiology.brute_mod, original_brute_mod * HERETIC_ASCENDED_DAMAGE_MOD, "Вознесённый получает защиту от травм.")
+	TEST_ASSERT_EQUAL(body.physiology.burn_mod, original_burn_mod * HERETIC_ASCENDED_DAMAGE_MOD, "Вознесённый получает защиту от ожогов.")
+	TEST_ASSERT(abs(body.physiology.stamina_mod - original_stamina_mod * HERETIC_ASCENDED_STAMINA_MOD) < 0.001, "Урон выносливости снижен один раз.")
 	TEST_ASSERT(HAS_TRAIT(body, TRAIT_NOSOFTCRIT), "Вознесённый дерётся до хардкрита.")
 	TEST_ASSERT(HAS_TRAIT(body, TRAIT_NOBREATH) && HAS_TRAIT(body, TRAIT_RESISTLOWPRESSURE) && HAS_TRAIT(body, TRAIT_RESISTCOLD), "Выживание в космосе приходит от общей базы.")
 	TEST_ASSERT(body.has_status_effect(/datum/status_effect/heretic_ascended), "Тело несёт эффект вознесения.")
 	knowledge.on_body_lose(body)
 	knowledge.on_body_lose(body)
 	TEST_ASSERT_EQUAL(body.maxHealth, original_max_health, "Снятие возвращает прежний предел здоровья.")
-	TEST_ASSERT(abs(body.physiology.heretic_stamina_mod - original_stamina_mod) < 0.001, "Снятие возвращает прежний урон выносливости.")
-	TEST_ASSERT_EQUAL(body.physiology.heretic_ascension_mod, 1, "Снятие убирает защиту от ран.")
+	TEST_ASSERT(abs(body.physiology.stamina_mod - original_stamina_mod) < 0.001, "Снятие возвращает прежний урон выносливости.")
+	TEST_ASSERT_EQUAL(body.physiology.brute_mod, original_brute_mod, "Снятие убирает защиту от травм.")
+	TEST_ASSERT_EQUAL(body.physiology.burn_mod, original_burn_mod, "Снятие убирает защиту от ожогов.")
 	TEST_ASSERT(!HAS_TRAIT(body, TRAIT_NOSOFTCRIT), "Снятие возвращает софткрит.")
 	TEST_ASSERT(!HAS_TRAIT(body, TRAIT_HERETIC_ASCENDED), "Снятие убирает метку вознесённого.")
 	TEST_ASSERT(!body.has_status_effect(/datum/status_effect/heretic_ascended), "Эффект вознесения снят.")

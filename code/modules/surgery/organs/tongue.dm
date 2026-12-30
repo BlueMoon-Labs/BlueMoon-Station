@@ -323,6 +323,8 @@ GLOBAL_LIST_INIT(articulated_languages, typecacheof(list(
 /obj/item/organ/tongue/robot
 	name = "robotic voicebox"
 	desc = "A voice synthesizer that can interface with organic lifeforms."
+	ru_name = "голосовой модуль"
+	ru_name_capital = "Голосовой модуль"
 	status = ORGAN_ROBOTIC
 	organ_flags = ORGAN_NO_SPOIL
 	icon_state = "tonguerobot"

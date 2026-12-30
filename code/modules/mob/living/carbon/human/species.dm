@@ -266,6 +266,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	var/tmp/list/indexed_organ_layout
 	var/tmp/list/organ_slot_index
 	var/tmp/list/vital_organ_slots
+	var/tmp/list/absent_organ_functions
 	// Только простые действия этого экземпляра вида. При копировании ДНК они выдаются заново.
 	var/tmp/list/species_actions
 	// Тип заклинания → начальный заряд. Без значения сохраняется заряд самого заклинания.
@@ -273,6 +274,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	var/tmp/list/species_spells
 	// Заменяемые функции вида используют те же запросы и подтверждения, что и органы.
 	var/list/life_functions
+	// Собственный вклад вида в коэффициенты тела; сторонние источники сохраняются при смене вида.
+	var/list/physiology_modifiers
 	// Специальный обработчик имеет приоритет над общей привязкой вида для того же сигнала.
 	var/list/species_signals
 	// Общие реакции действуют только между получением и потерей этого экземпляра вида.
@@ -306,6 +309,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	QDEL_LIST_ASSOC_VAL(organ_slot_index)
 	organ_slot_index = list()
 	vital_organ_slots = list()
+	absent_organ_functions = list()
 	indexed_organ_layout = organ_layout
 	for(var/limb_id in organ_layout)
 		if(!istext(limb_id) || !islist(organ_layout[limb_id]))
@@ -338,6 +342,16 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			var/obj/item/organ/organ_type = socket.item_type
 			if(initial(organ_type.organ_flags) & ORGAN_VITAL)
 				vital_organ_slots += key
+			var/stage = initial(organ_type.absence_stage)
+			var/handler = initial(organ_type.absence_handler)
+			if(!isnull(stage) || !isnull(handler))
+				if(!istext(stage) || !length(stage) || !handler || istext(handler))
+					CRASH("Для [organ_type] в сокете [key] вида [type] нужны и сигнал отсутствия, и абсолютный путь обработчика.")
+				var/list/stage_functions = absent_organ_functions[stage]
+				if(!stage_functions)
+					stage_functions = list()
+					absent_organ_functions[stage] = stage_functions
+				stage_functions[key] = handler
 	ancestors.Cut(length(ancestors), length(ancestors) + 1)
 
 /datum/species/proc/resolve_organ_socket(slot)
@@ -586,6 +600,9 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	set waitfor = FALSE
 	SHOULD_CALL_PARENT(TRUE)
 	if(ishuman(C))
+		var/mob/living/carbon/human/human = C
+		if(length(physiology_modifiers))
+			human.physiology.set_modifier(src, "species", physiology_modifiers)
 		for(var/signal in body_signal_handlers)
 			if(!species_signals?[signal] && !life_functions?[signal])
 				RegisterSignal(C, signal, body_signal_handlers[signal])
@@ -726,6 +743,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	SHOULD_CALL_PARENT(TRUE)
 	UnregisterSignal(C, list(COMSIG_CARBON_QUIRK_ORGANS_CHANGED, COMSIG_LIVING_MEDICAL_SCAN))
 	if(ishuman(C))
+		C.physiology?.remove_modifier(src, "species")
 		UnregisterSignal(C, body_signal_handlers)
 		UnregisterSignal(C, COMSIG_CARBON_REAGENT_METABOLISM)
 	if(length(species_signals))
@@ -833,6 +851,9 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		for(var/q in removed_quirks)
 			L.add_quirk(q)
 
+// Личная особенность меняет реакцию на еду, сохраняя исходную диету вида.
+/datum/species/proc/dislikes_food(mob/living/carbon/human/body, food_types)
+	return (food_types & disliked_food) && !HAS_TRAIT(body, TRAIT_BLUEMOON_DEVOURER)
 
 /* TODO: Snowflake trail marks
 // Impliments different trails for species depending on if they're wearing shoes.
@@ -848,6 +869,31 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 // Снимок рассылки может содержать уже сменившийся вид. Проверяем его до вызова override.
 /datum/species/proc/is_active_on(mob/living/carbon/body)
 	return !QDELETED(src) && !QDELETED(body) && !QDELETED(body.dna) && body.dna.species == src && !body.dna.losing_species
+
+// Вид управляет запуском своей биологии, общий механизм сохраняет цикл тел без вида.
+/datum/species/proc/run_biological_tick(mob/living/carbon/body, delta_time, times_fired, datum/biological_tick/tick)
+	if(tick?.body != body || tick.species != src || !is_active_on(body))
+		return FALSE
+	return GLOB.default_carbon_biology.run_biological_tick(body, delta_time, times_fired, tick)
+
+// Обработчик принадлежит типу ожидаемого органа и вызывается без физического экземпляра.
+/datum/species/proc/process_absent_organs(mob/living/carbon/body, stage, delta_time, times_fired, datum/biological_tick/tick)
+	if(!tick || tick.body != body || tick.species != src || !tick.valid() || !is_active_on(body))
+		return FALSE
+	var/list/slots = organ_slots()
+	var/list/functions = absent_organ_functions
+	var/list/stage_functions = functions[stage]
+	. = FALSE
+	for(var/slot in stage_functions)
+		if(!tick.valid() || !is_active_on(body) || organ_slot_index != slots || absent_organ_functions != functions)
+			return
+		if(body.get_anatomy_item(slot))
+			continue
+		var/callback = stage_functions[slot]
+		. = TRUE
+		call(callback)(body, delta_time, times_fired, stage, tick)
+		if(!tick.valid() || !is_active_on(body) || organ_slot_index != slots || absent_organ_functions != functions)
+			return
 
 /datum/species/proc/on_styled_speech(mob/living/carbon/source, list/speech_args)
 	SIGNAL_HANDLER
@@ -923,6 +969,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	QDEL_LIST_ASSOC_VAL(organ_slot_index)
 	indexed_organ_layout = null
 	vital_organ_slots = null
+	absent_organ_functions = null
 	QDEL_NULL(glow)
 	remove_species_actions()
 	remove_species_spells()

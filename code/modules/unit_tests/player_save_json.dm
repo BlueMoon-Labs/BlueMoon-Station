@@ -442,6 +442,113 @@
 	TEST_ASSERT_EQUAL(consent, FALSE, "миграция стёрла дополнительную настройку Sand")
 	prefs.path = null
 
+/datum/unit_test/player_save_json/organ_placements/Run()
+	prepare()
+	var/datum/preferences/prefs = new_preferences()
+	prefs.pref_species = allocate(/datum/species/human)
+	prefs.real_name = "Anatomy Placement"
+	prefs.organ_placements = list(ORGAN_SLOT_LIVER = BODY_ZONE_PRECISE_GROIN)
+	prefs.character_presets = list("A" = prefs.capture_character_preset())
+	prefs.organ_placements.Cut()
+	prefs.organ_placements[ORGAN_SLOT_STOMACH] = BODY_ZONE_PRECISE_GROIN
+	prefs.organ_placements[ORGAN_SLOT_BRAIN] = BODY_ZONE_L_LEG
+	prefs.modified_limbs = list(
+		BODY_ZONE_CHEST = list(LOADOUT_LIMB_AMPUTATED),
+		BODY_ZONE_L_ARM = list(),
+		BODY_ZONE_R_ARM = list(LOADOUT_LIMB_PROSTHETIC),
+		BODY_ZONE_L_LEG = list(LOADOUT_LIMB_AMPUTATED),
+		BODY_ZONE_R_LEG = list(LOADOUT_LIMB_PROSTHETIC, "xion"),
+	)
+	prefs.organ_mods = list(-5)
+	prefs.implant_mods = list(999)
+	TEST_ASSERT(prefs.save_preferences(TRUE, TRUE) && prefs.save_character(TRUE, TRUE, update_active_preset = FALSE), "Не записаны настройки анатомии.")
+	prefs.organ_placements = list()
+	prefs.character_presets = list()
+	TEST_ASSERT(prefs.load_character(1, TRUE), "Не прочитан слот с переносом органов.")
+	TEST_ASSERT(!length(prefs.organ_mods) && !length(prefs.implant_mods), "Числовые индексы стали ролями органов или имплантами.")
+	TEST_ASSERT(length(prefs.modified_limbs) == 3 && prefs.modified_limbs[BODY_ZONE_L_LEG][1] == LOADOUT_LIMB_AMPUTATED, "Неверные конечности попали в анатомию или потеряна настоящая ампутация.")
+	TEST_ASSERT(prefs.modified_limbs[BODY_ZONE_R_ARM][2] == "prosthetic" && prefs.modified_limbs[BODY_ZONE_R_LEG][2] == "xion", "Повреждённая запись изменила оформление других протезов.")
+	TEST_ASSERT(length(prefs.organ_placements) == 1 && prefs.organ_placements[ORGAN_SLOT_STOMACH] == BODY_ZONE_PRECISE_GROIN, "Загрузка потеряла адрес желудка или разрешила подмену места мозга.")
+	var/list/preset = prefs.character_presets["A"]
+	var/list/placements = preset?["organ_placements"]
+	TEST_ASSERT(placements?[ORGAN_SLOT_LIVER] == BODY_ZONE_PRECISE_GROIN && !placements[ORGAN_SLOT_STOMACH], "Выбор слота перезаписал расположение органов пресета.")
+	prefs.path = null
+
+/datum/unit_test/player_save_json/anatomy_budget_migration/Run()
+	prepare()
+	var/datum/preferences/prefs = new_preferences()
+	prefs.pref_species = allocate(/datum/species/human)
+	prefs.real_name = "Anatomy Migration"
+	prefs.all_quirks = list("Глаза с Повышенной Светимостью")
+	prefs.organ_mods = list(ORGAN_SLOT_BREATHING_TUBE = "legacy")
+	prefs.implant_mods = list("kiroshi_optics" = TRUE)
+	prefs.character_presets = list(
+		"Legacy" = list("job_preferences" = list(), "all_quirks" = list("Глаза с Повышенной Светимостью"), "loadout" = list()),
+		"Full" = list("job_preferences" = list(), "all_quirks" = list("Глаза с Повышенной Светимостью"), "organ_mods" = list(), "implant_mods" = list("subdermal_armor" = TRUE), "loadout" = list()),
+	)
+	TEST_ASSERT(prefs.save_preferences(TRUE, TRUE), "Не записан синтетический корень настроек.")
+	TEST_ASSERT(prefs.save_character(TRUE, TRUE, update_active_preset = FALSE), "Не записан синтетический слот.")
+	var/savefile/seed = prefs.open_player_save("/character1")
+	seed.cd = "/character1"
+	seed["version"] << 98
+	TEST_ASSERT(prefs.commit_player_save(seed, "/character1"), "Не подготовлена старая версия слота.")
+	seed = null
+	TEST_ASSERT(prefs.load_character(1, TRUE), "Старый слот не загружен.")
+	TEST_ASSERT_EQUAL(prefs.organ_mods[ORGAN_SLOT_EYES], "kiroshi", "Санитизация удалила старую оптику до миграции.")
+	TEST_ASSERT(prefs.implant_mods["breathing_tube"] && !prefs.implant_mods["kiroshi_optics"], "Старые ключи органов не перенесены при загрузке.")
+	var/list/preset = prefs.character_presets["Legacy"]
+	var/list/preset_organs = preset?["organ_mods"]
+	TEST_ASSERT_EQUAL(preset_organs?[ORGAN_SLOT_EYES], "glow", "Пресет не получил собственную миграцию органного бюджета.")
+	preset = prefs.character_presets["Full"]
+	preset_organs = preset?["organ_mods"]
+	TEST_ASSERT_EQUAL(preset_organs?[ORGAN_SLOT_EYES], "robotic", "Пресет с исчерпанным бюджетом не выбрал бесплатный вариант.")
+	prefs.organ_mods = list()
+	prefs.implant_mods = list()
+	preset = prefs.character_presets["Legacy"]
+	preset["organ_mods"] = list()
+	TEST_ASSERT(prefs.save_character(TRUE, TRUE, update_active_preset = FALSE), "Мигрированный слот не пересохранён.")
+	var/savefile/saved = prefs.open_player_save("/character1")
+	saved.cd = "/character1"
+	var/saved_version
+	saved["version"] >> saved_version
+	TEST_ASSERT_EQUAL(saved_version, current_save_version(), "Слот не получил текущую версию сохранения.")
+	TEST_ASSERT(prefs.load_character(1, TRUE), "Обновлённый слот не загружен повторно.")
+	TEST_ASSERT(!length(prefs.organ_mods) && !length(prefs.implant_mods), "Повторная загрузка вернула снятые игроком модификации.")
+	preset = prefs.character_presets["Legacy"]
+	preset_organs = preset?["organ_mods"]
+	TEST_ASSERT(!length(preset_organs), "Повторная загрузка вернула снятые органы пресета.")
+
+/datum/unit_test/player_save_json/synthetic_module_migration/Run()
+	prepare()
+	var/datum/preferences/prefs = new_preferences()
+	prefs.pref_species = allocate(/datum/species/ipc)
+	prefs.real_name = "Module Migration"
+	prefs.all_quirks = list("Эффективное Энергопотребление", "Генератор Хладагента")
+	prefs.character_presets = list(
+		"Free" = list("job_preferences" = list(), "all_quirks" = list("Генератор Хладагента"), "loadout" = list()),
+		"Full" = list("job_preferences" = list(), "all_quirks" = list("Эффективное Энергопотребление"), "implant_mods" = list("subdermal_armor" = TRUE), "loadout" = list()),
+	)
+	TEST_ASSERT(prefs.save_preferences(TRUE, TRUE) && prefs.save_character(TRUE, TRUE, update_active_preset = FALSE), "Не сохранён исходный персонаж.")
+	var/savefile/seed = prefs.open_player_save("/character1")
+	seed.cd = "/character1"
+	seed["version"] << 99
+	TEST_ASSERT(prefs.commit_player_save(seed, "/character1"), "Не подготовлена версия 99.")
+	seed = null
+	TEST_ASSERT(prefs.load_character(1, TRUE), "Слот с синтетическими особенностями не загрузился.")
+	TEST_ASSERT(!length(prefs.all_quirks) && prefs.implant_mods["power_saving"] && prefs.implant_mods["coolant_generator"], "Особенности версии 99 не стали физическими модулями.")
+	TEST_ASSERT_EQUAL(prefs.organ_modification_balance(), ORGAN_MODIFICATION_BUDGET - 4, "Перенос списал неверное количество очков органов.")
+	var/list/free = prefs.character_presets["Free"]
+	var/list/full = prefs.character_presets["Full"]
+	var/list/free_modules = free?["implant_mods"]
+	var/list/full_modules = full?["implant_mods"]
+	TEST_ASSERT(!length(free?["all_quirks"]) && length(free_modules) == 1 && free_modules["coolant_generator"], "Пресет получил чужие детали или потерял генератор.")
+	TEST_ASSERT(!length(full?["all_quirks"]) && length(full_modules) == 1 && full_modules["subdermal_armor"], "Перенос вытеснил броню или превысил бюджет пресета.")
+	prefs.implant_mods -= "coolant_generator"
+	free_modules.Cut()
+	TEST_ASSERT(prefs.save_character(TRUE, TRUE, update_active_preset = FALSE) && prefs.load_character(1, TRUE), "Не удалось повторно загрузить обновлённый слот.")
+	free = prefs.character_presets["Free"]
+	TEST_ASSERT(prefs.implant_mods["power_saving"] && !prefs.implant_mods["coolant_generator"] && !length(free?["implant_mods"]), "Загрузка вернула демонтированные генераторы.")
+
 /datum/unit_test/player_save_json/pda_album_migration
 	var/fixture_directory
 

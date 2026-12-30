@@ -83,6 +83,7 @@
 		RegisterSignal(body, COMSIG_CARBON_HEAL_ORGANS, PROC_REF(on_organs_healed))
 		RegisterSignal(body, COMSIG_CARBON_DAMAGE_ALL_ORGANS, PROC_REF(on_brain_damage))
 		RegisterSignal(body, COMSIG_CARBON_BRAIN_DAMAGE, PROC_REF(on_brain_damage))
+		RegisterSignal(body, COMSIG_CARBON_BRAIN_EFFECTS, PROC_REF(on_brain_effects))
 		RegisterSignal(body, COMSIG_CARBON_NANITE_OVERFLOW, PROC_REF(on_nanite_overflow))
 	var/connected = (!validate || validate.Invoke()) && call(item, connect)(host, transfer_identity, validate)
 	changing_connection = FALSE
@@ -125,12 +126,14 @@
 	if(brain_operations)
 		UnregisterSignal(body, COMSIG_CARBON_CHECK_SURGERY)
 	if(change_damage)
-		UnregisterSignal(body, list(COMSIG_CARBON_HEAL_ORGANS, COMSIG_CARBON_DAMAGE_ALL_ORGANS, COMSIG_CARBON_BRAIN_DAMAGE, COMSIG_CARBON_NANITE_OVERFLOW))
+		UnregisterSignal(body, list(COMSIG_CARBON_HEAL_ORGANS, COMSIG_CARBON_DAMAGE_ALL_ORGANS, COMSIG_CARBON_BRAIN_DAMAGE, COMSIG_CARBON_BRAIN_EFFECTS, COMSIG_CARBON_NANITE_OVERFLOW))
 	if(body.consciousness_carrier == parent)
 		body.consciousness_carrier = null
 		body.carrier_granted_by_species = FALSE
 	body = null
 	SEND_SIGNAL(parent, COMSIG_ITEM_CARRIER_UNBOUND, host)
+	if(read_damage && !QDELETED(host) && ishuman(host) && !host.get_anatomy_item(ORGAN_SLOT_BRAIN))
+		host.clear_mood_event_if_set("brain_damage")
 
 /datum/component/consciousness_carrier/proc/on_transfer_anatomy(mob/living/carbon/host, mob/living/carbon/destination, atom/fallback)
 	SIGNAL_HANDLER
@@ -228,6 +231,13 @@
 	if(!QDELETED(src) && !QDELETED(item) && body == host)
 		check_failure(item)
 	return COMPONENT_BRAIN_DAMAGE_HANDLED
+
+// За симптомы отвечает один установленный носитель, даже если в нём есть отдельный мозг с травмами.
+/datum/component/consciousness_carrier/proc/on_brain_effects(mob/living/carbon/host, delta_time, times_fired, datum/biological_tick/tick)
+	SIGNAL_HANDLER
+	if(QDELETED(src) || changing_connection || host != body || !ishuman(host) || tick?.body != host || !tick.valid() || host.get_consciousness_component() != src)
+		return
+	call(/obj/item/organ/brain/proc/process_brain_effects)(host, tick, parent, get_damage())
 
 /datum/component/consciousness_carrier/proc/on_medical_scan(mob/living/carbon/host, datum/medical_scan/scan)
 	SIGNAL_HANDLER

@@ -57,14 +57,16 @@
 		REMOVE_TRAIT(user, TRAIT_NOBREATH, "bloodsucker")
 	var/obj/item/organ/heart/vampheart/H = user.getorganslot(ORGAN_SLOT_HEART)
 	var/obj/item/organ/eyes/vassal/bloodsucker/E = user.getorganslot(ORGAN_SLOT_EYES)
-	E.flash_protect = 0
+	if(istype(E))
+		E.flash_protect = 0
 
 	// WE ARE ALIVE! //
 	bloodsuckerdatum.poweron_masquerade = TRUE
-	while(!QDELETED(bloodsuckerdatum) && ContinueActive(user))
+	var/activation_revision = owner_revision
+	while(activation_revision == owner_revision && !QDELETED(bloodsuckerdatum) && ContinueActive(user))
 
 		// HEART
-		if(istype(H))
+		if(istype(H) && H.owner == user)
 			H.FakeStart()
 
 		// 		PASSIVE (done from LIFE)
@@ -100,12 +102,13 @@
 	ADD_TRAIT(user, TRAIT_NOBREATH, "bloodsucker")
 
 	// HEART
-	var/obj/item/organ/heart/H = user.getorganslot(ORGAN_SLOT_HEART)
+	var/obj/item/organ/heart/vampheart/H = user.getorganslot(ORGAN_SLOT_HEART)
 	var/obj/item/organ/eyes/vassal/bloodsucker/E = user.getorganslot(ORGAN_SLOT_EYES)
-	H?.Stop()
+	if(istype(H))
+		H.Stop()
 
-	if(E)
-		E.flash_protect = 2
+	if(istype(E))
+		E.flash_protect = initial(E.flash_protect)
 
 	if(!deactivating_on_removal)
 		to_chat(user, "<span class='notice'>Твое сердце бьется в последний раз, в то время как твоя кожа высыхает и к тебе возвращается ледяная бледность.</span>")

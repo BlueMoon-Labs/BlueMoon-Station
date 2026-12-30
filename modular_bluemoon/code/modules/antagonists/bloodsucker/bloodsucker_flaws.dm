@@ -76,7 +76,7 @@
 		user.clear_cuffs(cuffs, TRUE)
 		user.clear_cuffs(legcuffs, TRUE)
 	bloodsuckerdatum.frenzied = TRUE
-	user.physiology.stamina_mod *= 0.4
+	user.physiology.set_modifier(src, "frenzy", list("stamina_mod" = 0.4))
 	return ..()
 
 /datum/status_effect/frenzy/on_remove()
@@ -95,7 +95,7 @@
 	bloodsuckerdatum.frenzied = FALSE
 	user.dizziness += 30
 	user.Paralyze(2 SECONDS)
-	user.physiology.stamina_mod /= 0.4
+	user.physiology.remove_modifier(src, "frenzy")
 
 	return ..()
 

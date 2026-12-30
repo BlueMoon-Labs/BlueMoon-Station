@@ -333,8 +333,7 @@ GLOBAL_LIST_EMPTY(blood_bond_blackouts)
 	if(!ishuman(protected) || protected == owner || QDELETED(protected) || HAS_TRAIT(protected, TRAIT_BROTHER_BULWARK))
 		return FALSE
 	ADD_TRAIT(protected, TRAIT_BROTHER_BULWARK, BLOOD_OATH_TRAIT)
-	protected.physiology.brute_mod *= BROTHER_BULWARK_SHARE
-	protected.physiology.burn_mod *= BROTHER_BULWARK_SHARE
+	protected.physiology.set_modifier(src, "brother_bulwark", list("brute_mod" = BROTHER_BULWARK_SHARE, "burn_mod" = BROTHER_BULWARK_SHARE))
 	shielding = TRUE
 	RegisterSignal(protected, COMSIG_MOB_APPLY_DAMAGE, PROC_REF(on_protected_hit))
 	RegisterSignal(protected, COMSIG_CARBON_UPDATEHEALTH, PROC_REF(on_protected_health))
@@ -350,8 +349,7 @@ GLOBAL_LIST_EMPTY(blood_bond_blackouts)
 		if(shielding)
 			REMOVE_TRAIT(protected, TRAIT_BROTHER_BULWARK, BLOOD_OATH_TRAIT)
 			if(protected.physiology)
-				protected.physiology.brute_mod /= BROTHER_BULWARK_SHARE
-				protected.physiology.burn_mod /= BROTHER_BULWARK_SHARE
+				protected.physiology.remove_modifier(src, "brother_bulwark")
 	shielding = FALSE
 	protected = null
 	return ..()

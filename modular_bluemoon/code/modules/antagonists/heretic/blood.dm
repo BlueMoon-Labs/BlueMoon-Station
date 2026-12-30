@@ -1757,7 +1757,7 @@ GLOBAL_LIST_INIT(heretic_blood_cue_sounds, list(
 		return FALSE
 	var/mob/living/carbon/human/human_owner = owner
 	affected_physiology = human_owner.physiology
-	affected_physiology.bleed_mod *= HERETIC_BLOOD_CLOT_MULTIPLIER
+	affected_physiology.set_modifier(src, "blood_clot", list("bleed_mod" = HERETIC_BLOOD_CLOT_MULTIPLIER))
 	to_chat(owner, span_notice("Ваша кровь густеет: кровотечение ослаблено вдвое на 8 секунд."))
 	return TRUE
 
@@ -1766,7 +1766,7 @@ GLOBAL_LIST_INIT(heretic_blood_cue_sounds, list(
 	if(blood?.blood_clot == src)
 		blood.blood_clot = null
 	if(!QDELETED(affected_physiology))
-		affected_physiology.bleed_mod /= HERETIC_BLOOD_CLOT_MULTIPLIER
+		affected_physiology.remove_modifier(src, "blood_clot")
 	affected_physiology = null
 	return ..()
 

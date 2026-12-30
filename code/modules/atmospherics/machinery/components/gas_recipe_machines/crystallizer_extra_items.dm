@@ -308,17 +308,18 @@
 	to_chat(user, "<span class='notice'>You crush the pack; a sharp smell of ammonia fills the air.</span>")
 	qdel(src)
 
-// === Crystal shard reagent injection (all living organisms) ===
-/// Carbons without DNA/liver (xenos, etc.) never run handle_liver metabolism — apply effects immediately instead.
+// При отсутствии обычного обмена веществ осколок воздействует сразу, не оставляя вечную дозу в реагентах.
 /proc/crystal_shard_can_metabolize_reagents(mob/living/target)
 	if(!iscarbon(target) || !target.reagents)
 		return FALSE
-	var/mob/living/carbon/C = target
-	if(!C.dna && !C.getorganslot(ORGAN_SLOT_LIVER))
-		return FALSE
-	if(C.dna && (NOLIVER in C.dna.species.species_traits))
-		return FALSE
-	return TRUE
+	var/mob/living/carbon/body = target
+	var/obj/item/organ/liver/liver = body.getorganslot(ORGAN_SLOT_LIVER)
+	// Штатная схема сохраняет обычный путь, включая печёночную недостаточность после потери печени.
+	if(body.dna?.species?.resolve_organ_type(ORGAN_SLOT_LIVER) || (!body.dna?.species && liver))
+		return TRUE
+	if(liver && !(liver.organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)))
+		return TRUE
+	return body.dispatch_life_function(COMSIG_CARBON_METABOLISM, 0, 0, LIFE_FUNCTION_CHECK)
 
 /proc/crystal_shard_apply_instant(mob/living/target, reagent_type, amount)
 	if(iscarbon(target) && target.comp_lookup?[COMSIG_CARBON_REAGENT_DOSE])
@@ -367,8 +368,19 @@
 /proc/crystal_shard_inject(mob/living/target, reagent_type, amount)
 	if(!isliving(target) || HAS_TRAIT(target, TRAIT_ROBOTIC_ORGANISM))
 		return
-	if(crystal_shard_can_metabolize_reagents(target))
+	// Запрет метаболизма не должен превращать дозу в мгновенное воздействие в обход признака.
+	if(target.reagents && HAS_TRAIT(target, TRAIT_NOMETABOLISM))
 		target.reagents.add_reagent(reagent_type, amount)
+		return
+	var/mob/living/carbon/body = astype(target, /mob/living/carbon)
+	var/datum/dna/original_dna = body?.dna
+	var/datum/species/original_species = original_dna?.species
+	var/was_dead = target.stat == DEAD
+	var/can_metabolize = crystal_shard_can_metabolize_reagents(target)
+	if(QDELETED(target) || body?.dna != original_dna || original_dna?.species != original_species || (target.stat == DEAD) != was_dead || HAS_TRAIT(target, TRAIT_ROBOTIC_ORGANISM))
+		return
+	if(can_metabolize)
+		target.reagents?.add_reagent(reagent_type, amount)
 	else
 		crystal_shard_apply_instant(target, reagent_type, amount)
 

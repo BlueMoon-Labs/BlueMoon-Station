@@ -108,12 +108,13 @@
 
 	// Wait here until we deactivate power or go unconscious
 	var/datum/antagonist/bloodsucker/bloodsuckerdatum = owner.mind.has_antag_datum(ANTAG_DATUM_BLOODSUCKER)
-	while (ContinueActive(owner) && !QDELETED(bloodsuckerdatum))//active && owner && owner.stat == CONSCIOUS)
+	var/activation_revision = owner_revision
+	while(activation_revision == owner_revision && ContinueActive(H) && !QDELETED(bloodsuckerdatum))
 		bloodsuckerdatum.AddBloodVolume(-0.2)
 		sleep(10)
 
 	// Wait for a moment if you fell unconscious...
-	if (owner && owner.stat > CONSCIOUS)
+	if(activation_revision == owner_revision && !QDELETED(H) && H.stat > CONSCIOUS)
 		sleep(50)
 
 

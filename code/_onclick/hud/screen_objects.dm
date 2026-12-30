@@ -936,8 +936,10 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/splash)
 		info_text += "<div style='margin-top:6px'>[charge_percent <= 20 ? "Работает энергосберегающий режим. Ожидается торможение физических узлов" : "Система питания в норме"].</div>"
 	else
 		info_text += "<div style='margin-top:6px'><b>Батарея не установлена.</b></div>"
+	if(!isnull(report.shared_percent))
+		info_text += "<div>Внутренний запас питания: [report.shared_percent]%.</div>"
 	if(!isnull(report.reserve_percent))
-		info_text += "<div>Внутренний запас питания: [report.reserve_percent]%.</div>"
+		info_text += "<div>Резервный накопитель: [report.reserve_percent]%.</div>"
 	if((power_capabilities & POWER_CAP_SUPPLIED) && (power_capabilities & POWER_CAP_RESERVE))
 		info_text += span_notice("Тело работает от резервного источника.")
 	qdel(report)

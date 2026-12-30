@@ -18,24 +18,6 @@
 #define THERMAL_PROTECTION_HAND_LEFT	0.025
 #define THERMAL_PROTECTION_HAND_RIGHT	0.025
 
-/mob/living/carbon/human/BiologicalLife(delta_time, times_fired)
-	if(!(. = ..()))
-		return
-	var/datum/species/current_species = dna?.species
-	handle_active_genes()
-	if(QDELETED(src) || stat == DEAD || dna?.species != current_species)
-		return FALSE
-	var/heartbeat_handled = LIFE_FUNCTION_HANDLED(COMSIG_CARBON_HEARTBEAT, delta_time, times_fired)
-	if(QDELETED(src) || stat == DEAD || dna?.species != current_species)
-		return FALSE
-	if(!heartbeat_handled)
-		handle_heart(delta_time, times_fired)
-	if(QDELETED(src) || stat == DEAD || dna?.species != current_species)
-		return FALSE
-
-	SEND_SIGNAL(src, COMSIG_CARBON_POST_BIOLOGY, delta_time, times_fired)
-	return !QDELETED(src) && stat != DEAD && dna?.species == current_species
-
 /mob/living/carbon/human/PhysicalLife(seconds, times_fired)
 	if(!(. = ..()))
 		return
@@ -67,16 +49,6 @@
 	else if(eye_blurry)			//blurry eyes heal slowly
 		adjust_blurriness(-1)
 
-	if (getOrganLoss(ORGAN_SLOT_BRAIN) >= 30) //Citadel change to make memes more often.
-		SEND_SIGNAL(src, COMSIG_ADD_MOOD_EVENT, "brain_damage", /datum/mood_event/brain_damage)
-		if(prob(3) && !LIFE_FUNCTION_HANDLED(COMSIG_CARBON_BRAIN_SYMPTOM, 0, 0))
-			if(prob(25))
-				emote("drool")
-			else
-				say(pick_list_replacements(BRAIN_DAMAGE_FILE, "brain_damage"), forced = "brain damage")
-	else
-		clear_mood_event_if_set("brain_damage")
-
 /mob/living/carbon/human/handle_mutations_and_radiation()
 	if(!(SEND_SIGNAL(src, COMSIG_CARBON_RADIATION) & COMPONENT_RADIATION_HANDLED) && !QDELETED(src))
 		..()
@@ -95,29 +67,7 @@
 
 	var/L = getorganslot(ORGAN_SLOT_LUNGS)
 	if(!L)
-		if(HAS_TRAIT(src, TRAIT_NOBREATH))
-			return
-		if(health >= crit_threshold)
-			adjustOxyLoss(HUMAN_MAX_OXYLOSS + 1)
-		else if(!HAS_TRAIT(src, TRAIT_NOCRITDAMAGE))
-			adjustOxyLoss(HUMAN_CRIT_MAX_OXYLOSS)
-
-		failed_last_breath = 1
-
-		var/datum/species/S = dna.species
-
-		if(S.breathid == "o2")
-			throw_alert("not_enough_oxy", /atom/movable/screen/alert/not_enough_oxy)
-		else if(S.breathid == "tox")
-			throw_alert("not_enough_tox", /atom/movable/screen/alert/not_enough_tox)
-		else if(S.breathid == "co2")
-			throw_alert("not_enough_co2", /atom/movable/screen/alert/not_enough_co2)
-		else if(S.breathid == "n2")
-			throw_alert("not_enough_nitro", /atom/movable/screen/alert/not_enough_nitro)
-		else if(S.breathid == "ch3br")
-			throw_alert("not_enough_ch3br", /atom/movable/screen/alert/not_enough_ch3br)
-
-		return FALSE
+		return call(/obj/item/organ/lungs/proc/process_absent_breath)(src)
 	else
 		if(istype(L, /obj/item/organ/lungs))
 			var/obj/item/organ/lungs/lun = L
@@ -375,20 +325,6 @@
 		HM.on_life(src)
 		if(QDELETED(src) || stat == DEAD || dna?.species != current_species)
 			return
-
-/mob/living/carbon/human/proc/handle_heart(delta_time, times_fired)
-	if(!undergoing_cardiac_arrest())
-		return
-	if(!HAS_TRAIT_FROM(src, TRAIT_NOBREATH, SPECIES_TRAIT))
-		var/datum/species/current_species = dna?.species
-		adjustOxyLoss(8)
-		if(QDELETED(src) || stat == DEAD || dna?.species != current_species)
-			return
-		Unconscious(8 SECONDS)
-		if(QDELETED(src) || stat == DEAD || dna?.species != current_species)
-			return
-	if(!QDELETED(src) && !LIFE_FUNCTION_HANDLED(COMSIG_CARBON_CIRCULATORY_FAILURE, delta_time, times_fired))
-		adjustBruteLoss(2)
 
 #undef THERMAL_PROTECTION_HEAD
 #undef THERMAL_PROTECTION_CHEST

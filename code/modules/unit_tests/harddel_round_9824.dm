@@ -52,7 +52,7 @@
 	TEST_ASSERT_EQUAL(saved.brain, new_brain, "У траумы не проставлен новый мозг")
 
 	// on_life на живом владельце обязан пройти без "Cannot read null.status_traits"
-	patient.handle_brain_damage()
+	patient.dispatch_life_function(COMSIG_CARBON_BRAIN_TRAUMAS, 2, 1)
 
 /// Дубль того же типа (квирк завёл трауму заново) возвращать нельзя.
 /datum/unit_test/self_actualization_keeps_traumas_alive/proc/restore_drops_duplicates()

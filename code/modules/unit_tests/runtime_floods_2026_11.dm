@@ -35,6 +35,96 @@
 	sleep(2.5 SECONDS)
 	TEST_ASSERT_NULL(mask.owner, "Сила отпустила удалённое тело.")
 
+/datum/unit_test/bloodsucker_physiology_transfer/Run()
+	var/mob/living/carbon/human/original = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/recipient = allocate(/mob/living/carbon/human)
+	original.mind_initialize()
+	var/datum/mind/vampire_mind = original.mind
+	original.physiology.set_modifier(src, "external", list("brute_mod" = 0.5))
+	recipient.physiology.set_modifier(src, "external", list("cold_mod" = 0.25))
+	var/datum/antagonist/bloodsucker/training/role = vampire_mind.add_antag_datum(/datum/antagonist/bloodsucker/training)
+	TEST_ASSERT(istype(role) && original.physiology.brute_mod == 0.4, "Защита кровососа не совместилась со сторонним эффектом.")
+	// DCS мог сохранить вызов до переноса, пока сигнал обрабатывал другой подписчик.
+	var/queued_tick = role.signal_procs?[original]?[COMSIG_LIVING_BIOLOGICAL_LIFE]
+	TEST_ASSERT_NOTNULL(queued_tick, "Кровосос не подписался на первое тело.")
+	vampire_mind.transfer_to(recipient)
+	TEST_ASSERT_EQUAL(vampire_mind.current, recipient, "Разум кровососа не перешёл во второе тело.")
+	TEST_ASSERT(!role.signal_procs?[original]?[COMSIG_LIVING_BIOLOGICAL_LIFE], "Кровосос остался подписан на первое тело.")
+	TEST_ASSERT(original.physiology.brute_mod == 0.5 && original.physiology.cold_mod == 1 && original.physiology.stun_mod == 1 && original.physiology.siemens_coeff == 1, "На первом теле осталась защита роли или пропал сторонний эффект.")
+	TEST_ASSERT(recipient.physiology.brute_mod == 0.8 && recipient.physiology.cold_mod == 0 && recipient.physiology.stun_mod == 0.5 && recipient.physiology.siemens_coeff == 0.75, "Защита кровососа не перешла во второе тело.")
+	recipient.blood_volume = role.max_blood_volume
+	call(role, queued_tick)(original, 2, 1)
+	TEST_ASSERT_EQUAL(recipient.blood_volume, role.max_blood_volume, "Запоздалый сигнал первого тела списал кровь со второго.")
+	SEND_SIGNAL(recipient, COMSIG_LIVING_BIOLOGICAL_LIFE, 2, 1)
+	TEST_ASSERT_EQUAL(recipient.blood_volume, role.max_blood_volume + role.passive_blood_drain, "Новое тело должно расходовать кровь ровно один раз за тик.")
+	vampire_mind.transfer_to(original)
+	TEST_ASSERT(vampire_mind.current == original && original.physiology.brute_mod == 0.4, "Возврат разума потерял или удвоил защиту кровососа.")
+	TEST_ASSERT(recipient.physiology.cold_mod == 0.25 && !role.signal_procs?[recipient]?[COMSIG_LIVING_BIOLOGICAL_LIFE], "На втором теле осталась подписка или не восстановился сторонний множитель холода.")
+	TEST_ASSERT(vampire_mind.remove_antag_datum(/datum/antagonist/bloodsucker/training), "Не удалось снять роль кровососа.")
+	TEST_ASSERT(original.physiology.brute_mod == 0.5 && original.physiology.cold_mod == 1, "После снятия роли нарушены коэффициенты первого тела.")
+
+/datum/unit_test/bloodsucker_powers_on_body_transfer/Run()
+	var/mob/living/carbon/human/original = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/recipient = allocate(/mob/living/carbon/human)
+	original.mind_initialize()
+	var/datum/mind/vampire_mind = original.mind
+	var/datum/antagonist/bloodsucker/training/role = vampire_mind.add_antag_datum(/datum/antagonist/bloodsucker/training)
+	var/datum/action/cooldown/bloodsucker/fortitude/fortitude = new
+	role.BuyPower(fortitude)
+	fortitude.level_current = 2
+	original.physiology.set_modifier(src, "external", list("burn_mod" = 0.5))
+	ADD_TRAIT(original, TRAIT_STUNIMMUNE, TRAIT_SOURCE_UNIT_TESTS)
+	var/datum/action/cooldown/bloodsucker/masquerade/mask = locate() in role.powers
+	original.blood_volume = role.max_blood_volume
+	INVOKE_ASYNC(fortitude, TYPE_PROC_REF(/datum/action/cooldown/bloodsucker, Trigger))
+	INVOKE_ASYNC(mask, TYPE_PROC_REF(/datum/action/cooldown/bloodsucker, Trigger))
+	TEST_ASSERT(fortitude.active && original.physiology.brute_mod == 0.4 && original.physiology.burn_mod == 0.25, "Fortitude не совместился с защитой роли и сторонним эффектом.")
+	TEST_ASSERT(role.poweron_masquerade && !HAS_TRAIT_FROM(original, TRAIT_COLDBLOODED, BLOODSUCKER_TRAIT), "Маскировка не скрыла признаки кровососа.")
+	vampire_mind.transfer_to(recipient)
+	TEST_ASSERT(!fortitude.active && !mask.active && !role.poweron_masquerade, "Активные силы пережили смену тела.")
+	TEST_ASSERT(original.physiology.brute_mod == 1 && original.physiology.burn_mod == 0.5, "Старое тело сохранило защиту Fortitude или потеряло сторонний эффект.")
+	TEST_ASSERT(!HAS_TRAIT_FROM(original, TRAIT_STUNIMMUNE, "fortitude") && HAS_TRAIT_FROM(original, TRAIT_STUNIMMUNE, TRAIT_SOURCE_UNIT_TESTS) && !HAS_TRAIT_FROM(original, TRAIT_NORUNNING, "fortitude"), "Fortitude некорректно снял черты со старого тела.")
+	TEST_ASSERT(!HAS_TRAIT_FROM(original, TRAIT_COLDBLOODED, BLOODSUCKER_TRAIT) && HAS_TRAIT_FROM(recipient, TRAIT_COLDBLOODED, BLOODSUCKER_TRAIT), "После маскировки холодная кровь осталась не на том теле.")
+	TEST_ASSERT(recipient.physiology.brute_mod == 0.8 && recipient.physiology.burn_mod == 1, "Новое тело получило активную защиту Fortitude.")
+	TEST_ASSERT(fortitude.level_current == 2 && fortitude.next_use_time > world.time, "Смена тела сбросила уровень или перезарядку Fortitude.")
+	for(var/datum/action/cooldown/bloodsucker/power as anything in role.powers)
+		TEST_ASSERT(power.owner == recipient && (power in recipient.actions) && !(power in original.actions), "[power] не переехала к новому владельцу.")
+	var/obj/item/organ/heart/heart = recipient.getorganslot(ORGAN_SLOT_HEART)
+	var/obj/item/organ/eyes/eyes = recipient.getorganslot(ORGAN_SLOT_EYES)
+	var/original_flash_protect = eyes.flash_protect
+	mask.next_use_time = 0
+	INVOKE_ASYNC(mask, TYPE_PROC_REF(/datum/action/cooldown/bloodsucker, Trigger))
+	TEST_ASSERT(mask.active && role.poweron_masquerade, "Маскировка не включилась во втором теле.")
+	sleep(2.5 SECONDS)
+	TEST_ASSERT(mask.active && role.poweron_masquerade, "Прежний цикл маскировки выключил следующую активацию.")
+	mask.Trigger()
+	TEST_ASSERT(heart.beating && eyes.flash_protect == original_flash_protect, "Маскировка изменила обычное сердце или глаза второго тела.")
+	vampire_mind.remove_antag_datum(/datum/antagonist/bloodsucker/training)
+	TEST_ASSERT(!fortitude.owner && !mask.owner && !HAS_TRAIT_FROM(recipient, TRAIT_COLDBLOODED, BLOODSUCKER_TRAIT), "Снятая роль сохранила силы или черты на новом теле.")
+
+/datum/unit_test/bloodsucker_mesmerize_on_body_transfer/Run()
+	var/mob/living/carbon/human/original = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/recipient = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, get_step(run_loc_floor_bottom_left, EAST))
+	original.mind_initialize()
+	var/datum/mind/vampire_mind = original.mind
+	var/datum/antagonist/bloodsucker/training/role = vampire_mind.add_antag_datum(/datum/antagonist/bloodsucker/training)
+	var/datum/action/cooldown/bloodsucker/targeted/mesmerize/gaze = new
+	role.BuyPower(gaze)
+	gaze.FireTargetedPower(victim)
+	TEST_ASSERT(gaze.signal_procs?[victim]?[COMSIG_MOVABLE_MOVED], "Гипноз не следит за целью в начале замаха.")
+	var/previous_revision = gaze.owner_revision
+	vampire_mind.transfer_to(recipient)
+	TEST_ASSERT(gaze.owner == recipient && !gaze.signal_procs?[victim]?[COMSIG_MOVABLE_MOVED], "После смены тела осталась подписка на старую жертву.")
+	TEST_ASSERT(!original.has_status_effect(STATUS_EFFECT_MESMERIZE) && !victim.has_status_effect(STATUS_EFFECT_MESMERIZE), "Отмена гипноза не сняла немоту и замедление замаха.")
+	vampire_mind.transfer_to(original)
+	gaze.FireTargetedPower(victim)
+	var/blood_before = original.blood_volume
+	gaze.apply_effects(original, victim, 10 SECONDS, previous_revision)
+	TEST_ASSERT(!victim.IsStun() && original.blood_volume == blood_before && gaze.signal_procs?[victim]?[COMSIG_MOVABLE_MOVED], "Отложенный вызов из первого тела вмешался в новую попытку гипноза.")
+	vampire_mind.remove_antag_datum(/datum/antagonist/bloodsucker/training)
+	qdel(gaze)
+
 /datum/unit_test/fresh_observer_not_ssd/Run()
 	var/list/prev_config = auto_cryo_test_enable_config()
 	// min_val конфига 600 больше world.time тестового мира, ставим мимо проверки.

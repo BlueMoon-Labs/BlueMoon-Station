@@ -544,6 +544,8 @@
 /obj/item/organ/cyberimp/arm/power_cord
 	name = "power cord implant"
 	desc = "Внутренний зарядный кабель, подсоединённый к аккумуляторной батарее. Полезен, если вы \"питаетесь\" вольтами."
+	ru_name = "зарядный кабель"
+	ru_name_capital = "Зарядный кабель"
 	contents = newlist(/obj/item/apc_powercord)
 	zone = "l_arm"
 	slot = ORGAN_SLOT_LEFT_ARM_AUG

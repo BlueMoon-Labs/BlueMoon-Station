@@ -52,6 +52,10 @@
 	if(!ispath(src.item_type, /obj/item/organ))
 		CRASH("Органный сокет [type] требует путь органа, получено [src.item_type].")
 
+// Описывает только место для съёмного модуля. У сокета нет штатного предмета для выдачи или регенерации.
+/datum/organ_socket/optional
+	regenerates = FALSE
+
 /datum/organ_socket/consciousness
 	regenerates = FALSE
 

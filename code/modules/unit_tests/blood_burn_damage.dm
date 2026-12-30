@@ -67,7 +67,7 @@
 	var/mob/living/carbon/human/target = allocate(/mob/living/carbon/human)
 	target.blood_volume = BLOOD_VOLUME_NORMAL
 	target.dna.species.burnmod = 0.5
-	target.physiology.burn_mod = 0.5
+	target.physiology.set_modifier(src, "test_external", list("burn_mod" = 0.5))
 	var/burn_before = target.getFireLoss()
 	target.apply_damage(20, BURN, BODY_ZONE_CHEST, wound_bonus = CANT_WOUND)
 	var/burn_received = target.getFireLoss() - burn_before

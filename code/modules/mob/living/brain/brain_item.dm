@@ -1,3 +1,7 @@
+#define BRAIN_DAMAGE_SYMPTOM_THRESHOLD 30
+#define BRAIN_DAMAGE_SYMPTOM_CHANCE 3
+#define BRAIN_DAMAGE_DROOL_CHANCE 25
+
 /obj/item/organ/brain
 	name = "brain"
 	ru_name = "мозг"
@@ -20,6 +24,8 @@
 	maxHealth	= BRAIN_DAMAGE_DEATH
 	low_threshold = 45
 	high_threshold = 120
+	life_functions = list(COMSIG_CARBON_BRAIN_TRAUMAS = PROC_REF(process_brain_traumas))
+	installed_signals = list(COMSIG_CARBON_BRAIN_EFFECTS = PROC_REF(on_brain_effects))
 	var/mob/living/brain/brainmob = null
 	var/brain_death = FALSE //if the brainmob was intentionally killed by attacking the brain after removal, or by severe braindamage
 	var/decoy_override = FALSE	//I apologize to the security players, and myself, who abused this, but this is going to go.
@@ -42,8 +48,12 @@
 	icon_state = "tonguebone"
 	ru_name = "пробуждённый костный мозг"
 	ru_name_capital = "Пробуждённый костный мозг"
-	life_functions = list(COMSIG_CARBON_METABOLISM = PROC_REF(metabolize_reagents))
+	life_functions = list(
+		COMSIG_CARBON_BRAIN_TRAUMAS = PROC_REF(process_brain_traumas),
+		COMSIG_CARBON_METABOLISM = PROC_REF(metabolize_reagents),
+	)
 	installed_signals = list(
+		COMSIG_CARBON_BRAIN_EFFECTS = PROC_REF(on_brain_effects),
 		COMSIG_CARBON_QUERY_SENSE = PROC_REF(offer_sense),
 		COMSIG_CARBON_SENSE_IMPACT = PROC_REF(on_sense_impact),
 	)
@@ -96,7 +106,7 @@
 		deaf_until = max(deaf_until, world.time + max(0, duration))
 
 /obj/item/organ/brain/bone_marrow/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
-	return ..() && !body.getorganslot(ORGAN_SLOT_LIVER)
+	return ..() && (function_signal != COMSIG_CARBON_METABOLISM || !body.getorganslot(ORGAN_SLOT_LIVER))
 
 /obj/item/organ/brain/bone_marrow/fully_heal_organ(admin_revive)
 	deaf_until = 0
@@ -207,13 +217,14 @@
 	linked_body = body
 	RegisterSignal(body, COMSIG_CARBON_QUERY_TRAUMA_BRAIN, PROC_REF(offer_trauma_brain))
 	RegisterSignal(body, COMSIG_LIVING_MEDICAL_SCAN, PROC_REF(on_neural_scan))
+	RegisterSignal(body, COMSIG_CARBON_BRAIN_TRAUMAS, PROC_REF(on_life_function))
 	apply_neural_effects(body)
 	return linked_body == body
 
 /obj/item/organ/brain/proc/disconnect_neural_interface(mob/living/carbon/body)
 	if(!body || linked_body != body)
 		return
-	UnregisterSignal(body, list(COMSIG_CARBON_QUERY_TRAUMA_BRAIN, COMSIG_LIVING_MEDICAL_SCAN))
+	UnregisterSignal(body, list(COMSIG_CARBON_QUERY_TRAUMA_BRAIN, COMSIG_LIVING_MEDICAL_SCAN, COMSIG_CARBON_BRAIN_TRAUMAS))
 	linked_body = null
 	remove_neural_effects(body)
 
@@ -221,6 +232,61 @@
 	SIGNAL_HANDLER
 	if(!QDELETED(src) && !QDELETED(body) && body == linked_body && loc == body.consciousness_carrier && body.get_consciousness_component())
 		response += src
+
+/obj/item/organ/brain/on_life_function(mob/living/carbon/body, delta_time, times_fired, function_signal, datum/life_function/request, datum/subject)
+	// Запрет сна наследуется от базового обработчика сигнала.
+	if(function_signal != COMSIG_CARBON_BRAIN_TRAUMAS)
+		return ..()
+	if(QDELETED(src) || QDELETED(body) || (owner != body && linked_body != body))
+		return
+	var/role = limb_mount ? "[limb_mount.primary_id]/[limb_mount.socket_id]" : slot
+	// Штатная обработка травм уступает органу, явно замещающему эту функцию.
+	request.offer(src, life_functions[function_signal], role, LIFE_PRIORITY_FALLBACK, PROC_REF(can_perform_life_function))
+
+/obj/item/organ/brain/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
+	if(function_signal == COMSIG_CARBON_BRAIN_TRAUMAS)
+		// Повреждение и ЭМИ не останавливают уже приобретённые травмы мозга.
+		return !QDELETED(src) && !QDELETED(body) && body.get_trauma_brain() == src
+	return ..()
+
+/obj/item/organ/brain/proc/process_brain_traumas(mob/living/carbon/body, delta_time, times_fired, function_signal, datum/subject)
+	if(!can_perform_life_function(body, function_signal, subject) || !length(traumas))
+		return
+	var/datum/dna/current_dna = body.has_dna()
+	var/datum/species/current_species = current_dna?.species
+	var/list/current_layout = current_species?.organ_layout
+	var/datum/biological_tick/tick = astype(subject, /datum/biological_tick)
+	for(var/datum/brain_trauma/trauma as anything in traumas)
+		if(QDELETED(src) || QDELETED(body) || body.stat == DEAD || body.has_dna() != current_dna || current_dna?.species != current_species || current_dna?.losing_species || current_species?.organ_layout != current_layout || (tick && (tick.body != body || !tick.valid())) || (owner != body && linked_body != body))
+			return
+		if(!QDELETED(trauma) && trauma.owner == body)
+			trauma.on_life()
+
+/obj/item/organ/brain/proc/on_brain_effects(mob/living/carbon/body, delta_time, times_fired, datum/biological_tick/tick)
+	SIGNAL_HANDLER
+	if(ishuman(body) && installed_in(body))
+		process_brain_effects(body, tick, src, damage)
+
+// Для ММИ источник — само устройство в разъёме, а урон оно читает со своего ядра.
+/obj/item/organ/brain/proc/process_brain_effects(mob/living/carbon/body, datum/biological_tick/tick, obj/item/source, brain_damage)
+	SHOULD_CALL_PARENT(TRUE)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(tick?.body != body || !tick.valid() || QDELETED(source) || body.get_anatomy_item(ORGAN_SLOT_BRAIN) != source)
+		return
+	if(brain_damage < BRAIN_DAMAGE_SYMPTOM_THRESHOLD)
+		body.clear_mood_event_if_set("brain_damage")
+		return
+	SEND_SIGNAL(body, COMSIG_ADD_MOOD_EVENT, "brain_damage", /datum/mood_event/brain_damage)
+	if(!tick.valid() || QDELETED(source) || body.get_anatomy_item(ORGAN_SLOT_BRAIN) != source)
+		return
+	if(!prob(BRAIN_DAMAGE_SYMPTOM_CHANCE) || body.dispatch_life_function(COMSIG_CARBON_BRAIN_SYMPTOM, 0, 0))
+		return
+	if(!tick.valid() || QDELETED(source) || body.get_anatomy_item(ORGAN_SLOT_BRAIN) != source)
+		return
+	if(prob(BRAIN_DAMAGE_DROOL_CHANCE))
+		body.emote("drool")
+	else
+		body.say(pick_list_replacements(BRAIN_DAMAGE_FILE, "brain_damage"), forced = "brain damage")
 
 /obj/item/organ/brain/proc/on_neural_scan(mob/living/carbon/body, datum/medical_scan/scan)
 	SIGNAL_HANDLER
@@ -256,6 +322,8 @@
 	if(!QDELETED(body))
 		REMOVE_SKILL_MODIFIER_BODY(/datum/skill_modifier/brain_damage, null, body)
 		REMOVE_SKILL_MODIFIER_BODY(/datum/skill_modifier/heavy_brain_damage, null, body)
+		if(ishuman(body) && !body.get_anatomy_item(ORGAN_SLOT_BRAIN))
+			body.clear_mood_event_if_set("brain_damage")
 
 /obj/item/organ/brain/proc/reattach_traumas()
 	if(!length(traumas))
@@ -706,3 +774,7 @@
 				. += " " + span_danger("Возможна одержимость.")
 			else
 				. += " " + span_notice("Астральная проекция.")
+
+#undef BRAIN_DAMAGE_SYMPTOM_THRESHOLD
+#undef BRAIN_DAMAGE_SYMPTOM_CHANCE
+#undef BRAIN_DAMAGE_DROOL_CHANCE

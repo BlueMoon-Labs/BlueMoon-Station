@@ -151,6 +151,7 @@
 	var/charge
 	var/capacity
 	var/reserve_percent
+	var/shared_percent
 
 /datum/power_report/New(mob/living/carbon/body)
 	SEND_SIGNAL(body, COMSIG_CARBON_POWER_REPORT, src)
@@ -175,12 +176,40 @@
 
 /obj/item/stock_parts/cell/proc/connect_power_socket(mob/living/carbon/body)
 	RegisterSignal(body, COMSIG_LIVING_POWER_CAPABILITIES, PROC_REF(on_cell_query))
+	RegisterSignal(body, COMSIG_CARBON_CHARGE_RESERVE, PROC_REF(on_charge_reserve))
 	RegisterSignal(body, COMSIG_CARBON_POWER_REPORT, PROC_REF(on_power_report))
 	RegisterSignal(body, COMSIG_CARBON_DEFIB_DISCHARGE, PROC_REF(on_defib_discharge))
 	RegisterSignal(body, COMSIG_CARBON_NUTRITION_MOOD, PROC_REF(on_nutrition_mood))
 
 /obj/item/stock_parts/cell/proc/disconnect_power_socket(mob/living/carbon/body)
-	UnregisterSignal(body, list(COMSIG_LIVING_POWER_CAPABILITIES, COMSIG_CARBON_POWER_REPORT, COMSIG_CARBON_DEFIB_DISCHARGE, COMSIG_CARBON_NUTRITION_MOOD))
+	UnregisterSignal(body, list(COMSIG_LIVING_POWER_CAPABILITIES, COMSIG_CARBON_CHARGE_RESERVE, COMSIG_CARBON_POWER_REPORT, COMSIG_CARBON_DEFIB_DISCHARGE, COMSIG_CARBON_NUTRITION_MOOD))
+
+// Внутренний перенос завершается до пересчёта питания: последняя порция уже доступна в резерве.
+/obj/item/stock_parts/cell/proc/on_charge_reserve(mob/living/carbon/body, obj/item/organ/recipient, amount)
+	SIGNAL_HANDLER
+	if(charge <= 0 || !isnum(amount) || amount <= 0 || !installed_in_body(body) || QDELETED(recipient) || !recipient.installed_in(body))
+		return
+	amount = min(amount, charge)
+	if((SEND_SIGNAL(body, COMSIG_LIVING_POWER_CAPABILITIES) & POWER_CAP_BLOCKED) || !installed_in_body(body) || QDELETED(recipient) || !recipient.installed_in(body))
+		return
+	if(SEND_SIGNAL(body, COMSIG_CARBON_CHECK_POWER, recipient, -amount, TRUE, src) & COMPONENT_POWER_REJECTED)
+		return
+	if(!installed_in_body(body) || QDELETED(recipient) || !recipient.installed_in(body) || body.stat == DEAD)
+		return
+	var/before = charge
+	if(!use(amount) || QDELETED(src))
+		return
+	var/result = NONE
+	if(installed_in_body(body) && !QDELETED(recipient) && recipient.installed_in(body))
+		result = SEND_SIGNAL(recipient, COMSIG_ORGAN_RECEIVE_RESERVE, body, amount)
+	if(!(result & COMPONENT_POWER_TRANSFERRED) && !QDELETED(src))
+		give(clamp(before - charge, 0, amount))
+	if(!QDELETED(src))
+		update_icon()
+	if(result & COMPONENT_POWER_SOURCE_ADDED)
+		refresh_power_sources(body)
+	else if(!QDELETED(body))
+		SEND_SIGNAL(body, COMSIG_CARBON_POWER_UPDATED)
 
 /obj/item/stock_parts/cell/proc/installed_in_body(mob/living/carbon/body)
 	return !QDELETED(src) && !QDELETED(body) && loc == body && (SEND_SIGNAL(src, COMSIG_ITEM_CHECK_SOCKET, body) & COMPONENT_ITEM_INSTALLED)

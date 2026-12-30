@@ -125,8 +125,10 @@
 	var/present = !QDELETED(battery)
 	var/percent = present ? clamp(round(report.percent, 1), 0, 100) : 0
 	var/status = present ? "Заряд ячейки: [percent]%." : "Батарея не установлена."
+	if(!isnull(report.shared_percent))
+		status += " Внутренний запас питания: [report.shared_percent]%."
 	if(!isnull(report.reserve_percent))
-		status += " Внутренний запас питания: [report.reserve_percent]%."
+		status += " Резервный накопитель: [report.reserve_percent]%."
 	if(capabilities & POWER_CAP_SUPPLIED)
 		status += (capabilities & POWER_CAP_RESERVE) ? " Тело работает от резерва." : " Питание поступает."
 	if(!(capabilities & POWER_CAP_SUPPLIED))
@@ -361,8 +363,12 @@
 		qdel(next)
 		return
 	if(!next.port && !next.reserve && !length(next.consumers) && !length(next.outputs))
+		// Даже при полном отключении шины модули должны снять эффекты последнего разъёма.
+		if(old?.port)
+			SEND_SIGNAL(body, COMSIG_CARBON_POWER_ROUTED, next, old.port, old.charge_target?.device)
 		qdel(next)
-		qdel(supply)
+		if(!QDELETED(supply) && supply.sources == old)
+			qdel(supply)
 		return
 	if(!supply)
 		supply = body.AddComponent(/datum/component/power_supply)
@@ -580,8 +586,10 @@
 	if(QDELETED(src) || body != parent || QDELETED(report) || !sources)
 		return
 	var/datum/power_source/output = sources.select_output(body)
-	if((output && output != sources.charge_target) || sources.uses_shared_reserve())
-		report.reserve_percent = clamp(round((output ? output.level(body) : body.nutrition) / NUTRITION_LEVEL_FULL * 100, 1), 0, 100)
+	if(sources.uses_shared_reserve())
+		report.shared_percent = clamp(round(body.nutrition / NUTRITION_LEVEL_FULL * 100, 1), 0, 100)
+	else if(output && output != sources.charge_target && isnull(report.reserve_percent))
+		report.reserve_percent = clamp(round(output.level(body) / NUTRITION_LEVEL_FULL * 100, 1), 0, 100)
 
 /datum/component/power_supply/proc/on_set_nutrition(mob/living/carbon/body, amount)
 	SIGNAL_HANDLER

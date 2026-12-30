@@ -64,6 +64,7 @@
 
 	// Find target turf, at or below Atom
 	var/mob/living/carbon/user = owner
+	var/activation_revision = owner_revision
 	var/turf/my_turf = get_turf(owner)
 
 	user.visible_message("<span class='warning'>[user] превращается в облако тумана!</span>", \
@@ -81,6 +82,7 @@
 
 	// Freeze Me
 	user.Stun(mist_delay, ignore_canstun = TRUE)
+	var/previous_density = user.density
 	user.density = FALSE
 	var/invis_was = user.invisibility
 	user.invisibility = INVISIBILITY_MAXIMUM
@@ -89,20 +91,30 @@
 
 	// Wait...
 	sleep(mist_delay / 2)
+	if(QDELETED(user))
+		return
+	if(activation_revision != owner_revision)
+		user.density = previous_density
+		user.invisibility = invis_was
+		return
 
 	// Move & Freeze
 	if(isturf(target_turf))
-		do_teleport(owner, target_turf, no_effects=TRUE, channel = TELEPORT_CHANNEL_QUANTUM) // in teleport.dm?
+		do_teleport(user, target_turf, no_effects=TRUE, channel = TELEPORT_CHANNEL_QUANTUM) // in teleport.dm?
 	user.Stun(mist_delay / 2, ignore_canstun = TRUE)
 
 	// Wait...
 	sleep(mist_delay / 2)
+	if(QDELETED(user))
+		return
+	user.density = previous_density
+	user.invisibility = invis_was
+	if(activation_revision != owner_revision)
+		return
 
 	// Un-Hide & Freeze
 	user.dir = get_dir(my_turf, target_turf)
 	user.Stun(mist_delay / 2, ignore_canstun = TRUE)
-	user.density = 1
-	user.invisibility = invis_was
 
 	// Effect Destination
 	playsound(get_turf(owner), 'sound/magic/summon_karp.ogg', 60, 1)

@@ -116,7 +116,7 @@
 	var/mob/living/carbon/human/user = heretic.owner.current
 	var/datum/eldritch_knowledge/base_blood/blood = heretic.get_knowledge(/datum/eldritch_knowledge/base_blood)
 	var/mob/living/victim = blood_minded_victim(get_step(user, EAST))
-	user.physiology.bleed_mod *= 0.25
+	user.physiology.set_modifier(src, "test_external", list("bleed_mod" = 0.25))
 	TEST_ASSERT(blood.release(user, victim) && blood.release(user, victim), "Подготовлено первое взыскание.")
 	var/datum/status_effect/heretic_blood_seal/seal = victim.has_status_effect(/datum/status_effect/heretic_blood_seal)
 	seal.collection_ready_at = world.time
@@ -132,7 +132,7 @@
 	TEST_ASSERT_EQUAL(blood.blood_clot, clot, "Повторное взыскание обновляет существующий эффект.")
 	TEST_ASSERT_EQUAL(clot.duration, world.time + 8 SECONDS, "Длительность обновлена до восьми секунд.")
 	TEST_ASSERT_EQUAL(user.physiology.bleed_mod, 0.09375, "Повторное взыскание не усиливает снижение.")
-	user.physiology.bleed_mod *= 0.1
+	user.physiology.set_modifier(src, "test_external", list("bleed_mod" = 0.025))
 	var/mob/living/carbon/human/new_body = allocate(/mob/living/carbon/human, get_turf(user))
 	user.mind.transfer_to(new_body)
 	TEST_ASSERT(QDELETED(clot), "Смена тела снимает свёртывание со старого.")

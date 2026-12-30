@@ -30,6 +30,10 @@
 	high_threshold_cleared = "<span class='info'>The constriction around your chest loosens as your breathing calms down.</span>"
 
 	food_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/medicine/salbutamol = 5)
+	life_functions = list(COMSIG_LIVING_HANDLE_BREATHING = PROC_REF(process_breathing))
+	life_function_priority = LIFE_PRIORITY_FALLBACK
+	absence_stage = COMSIG_LIVING_HANDLE_BREATHING
+	absence_handler = /obj/item/organ/lungs/proc/process_breathing
 
 	//Breath damage
 	var/breathing_class = BREATH_OXY // can be a gas instead of a breathing class
@@ -111,6 +115,81 @@
 /obj/item/organ/lungs/New()
 	. = ..()
 	populate_gas_info()
+
+/obj/item/organ/lungs/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
+	if(function_signal == COMSIG_LIVING_HANDLE_BREATHING)
+		// Отказ лёгких не отменяет попытки вдоха и удушье.
+		return installed_in(body)
+	return ..()
+
+// При утрате предусмотренных схемой лёгких этот же proc вызывается без экземпляра органа.
+/obj/item/organ/lungs/proc/process_breathing(mob/living/carbon/body, delta_time, times_fired, function_signal, datum/biological_tick/tick)
+	if(tick?.body != body || !tick.valid_organ_context(src, ORGAN_SLOT_LUNGS))
+		return
+	// Виртуальная точка входа сохраняет исключения отдельных типов тел.
+	body.handle_breathing(times_fired)
+
+// Прямой API тела и биологическая стадия используют одну последовательность вдохов.
+/obj/item/organ/lungs/proc/process_breathing_cycle(mob/living/carbon/body, times_fired)
+	if(QDELETED(body) || body.stat == DEAD || (src && !installed_in(body)))
+		return
+	var/datum/dna/current_dna = body.has_dna()
+	var/datum/species/current_species = current_dna?.species
+	var/list/current_layout = current_species?.organ_layout
+	if(current_dna?.losing_species || (current_species && !current_species.resolve_organ_type(ORGAN_SLOT_LUNGS)))
+		return
+	var/next_breath = 4
+	var/obj/item/organ/lungs = body.getorganslot(ORGAN_SLOT_LUNGS)
+	var/obj/item/organ/heart = body.getorganslot(ORGAN_SLOT_HEART)
+	if(lungs && lungs.damage > lungs.high_threshold)
+		next_breath--
+	if(heart && heart.damage > heart.high_threshold)
+		next_breath--
+	if(!body.client && next_breath >= 4)
+		next_breath *= 2
+	var/breath_phase = body.client ? times_fired : times_fired + body.life_periodic_phase
+	if((breath_phase % next_breath) != 0 && !body.failed_last_breath)
+		if(istype(body.loc, /obj/))
+			var/obj/container = body.loc
+			container.handle_internal_lifeform(body, 0)
+		return
+	body.breathe()
+	if(QDELETED(body) || body.stat == DEAD || body.has_dna() != current_dna || current_dna?.losing_species || current_dna?.species != current_species || current_species?.organ_layout != current_layout || body.getorganslot(ORGAN_SLOT_LUNGS) != lungs || (src && QDELETED(src)))
+		return
+	if(body.failed_last_breath)
+		if(!HAS_TRAIT(body, TRAIT_CHOKE_SLUT))
+			SEND_SIGNAL(body, COMSIG_ADD_MOOD_EVENT, "suffocation", /datum/mood_event/suffocation)
+	else
+		body.clear_mood_event_if_set("suffocation")
+
+// Проверка отдельного вдоха сохраняет прежний урон и вызывается только при фактической утрате лёгких.
+/obj/item/organ/lungs/proc/process_absent_breath(mob/living/carbon/human/body)
+	if(QDELETED(body) || body.stat == DEAD || body.getorganslot(ORGAN_SLOT_LUNGS) || HAS_TRAIT(body, TRAIT_NOBREATH))
+		return
+	var/datum/dna/current_dna = body.has_dna()
+	var/datum/species/current_species = current_dna?.species
+	var/list/current_layout = current_species?.organ_layout
+	if(current_dna?.losing_species || (current_species && !current_species.resolve_organ_type(ORGAN_SLOT_LUNGS)))
+		return
+	if(body.health >= body.crit_threshold)
+		body.adjustOxyLoss(HUMAN_MAX_OXYLOSS + 1)
+	else if(!HAS_TRAIT(body, TRAIT_NOCRITDAMAGE))
+		body.adjustOxyLoss(HUMAN_CRIT_MAX_OXYLOSS)
+	if(QDELETED(body) || body.stat == DEAD || body.has_dna() != current_dna || current_dna?.losing_species || current_dna?.species != current_species || current_species?.organ_layout != current_layout || body.getorganslot(ORGAN_SLOT_LUNGS))
+		return FALSE
+	body.failed_last_breath = TRUE
+	switch(current_species?.breathid)
+		if("o2")
+			body.throw_alert("not_enough_oxy", /atom/movable/screen/alert/not_enough_oxy)
+		if("tox")
+			body.throw_alert("not_enough_tox", /atom/movable/screen/alert/not_enough_tox)
+		if("co2")
+			body.throw_alert("not_enough_co2", /atom/movable/screen/alert/not_enough_co2)
+		if("n2")
+			body.throw_alert("not_enough_nitro", /atom/movable/screen/alert/not_enough_nitro)
+		if("ch3br")
+			body.throw_alert("not_enough_ch3br", /atom/movable/screen/alert/not_enough_ch3br)
+	return FALSE
 
 /obj/item/organ/lungs/proc/populate_gas_info()
 	gas_min[breathing_class] = safe_breath_min

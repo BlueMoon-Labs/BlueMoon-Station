@@ -37,6 +37,8 @@
 	var/must_be_concious = TRUE			//Can't use this ability while unconcious.
 	/// Выключение из Remove(): без реплик и эффектов возврата, о потере сил говорит farewell() антага.
 	var/deactivating_on_removal = FALSE
+	// Снятие силы разрывает даже быстрый перенос туда и обратно во время sleep().
+	var/owner_revision = 0
 
 /datum/action/cooldown/bloodsucker/New()
 	if(bloodcost > 0)
@@ -66,12 +68,14 @@
 		UpdateButtons()
 	if(!amToggle || !active)
 		StartCooldown() // Must come AFTER UpdateButton(), otherwise icon will revert.
+	var/activation_revision = owner_revision
+	var/datum/antagonist/bloodsucker/activating_role = amSingleUse ? owner.mind?.has_antag_datum(ANTAG_DATUM_BLOODSUCKER) : null
 	ActivatePower()  // NOTE: ActivatePower() freezes this power in place until it ends.
-	if(active) // Did we not manually disable? Handle it here.
+	if(activation_revision == owner_revision && active)
 		DeactivatePower()
-	// Пока ActivatePower() спал, силу могли снять вместе с антагом.
-	if(amSingleUse && owner)
-		RemoveAfterUse()
+	// Разовая сила уже оплачена, даже если во время применения разум сменил тело.
+	if(amSingleUse && !QDELETED(activating_role))
+		RemoveAfterUse(activating_role)
 
 /datum/action/cooldown/bloodsucker/proc/CheckCanPayCost(display_error)
 	if(!owner || !owner.mind)
@@ -157,6 +161,7 @@
 
 /// Цикл активной силы спит в ActivatePower(): без выключения здесь он переживал снятие силы и тянул кровь с удалённого антага.
 /datum/action/cooldown/bloodsucker/Remove(mob/remove_from)
+	owner_revision++
 	if(active)
 		if(remove_from && !QDELETED(remove_from))
 			deactivating_on_removal = TRUE
@@ -165,12 +170,10 @@
 		active = FALSE
 	return ..()
 
-/datum/action/cooldown/bloodsucker/proc/RemoveAfterUse()
-	// Un-Learn Me! (GO HOME
-	var/datum/antagonist/bloodsucker/bloodsuckerdatum = owner.mind?.has_antag_datum(ANTAG_DATUM_BLOODSUCKER)
-	if (istype(bloodsuckerdatum))
-		bloodsuckerdatum.powers -= src
-	Remove(owner)
+/datum/action/cooldown/bloodsucker/proc/RemoveAfterUse(datum/antagonist/bloodsucker/bloodsuckerdatum)
+	bloodsuckerdatum.powers -= src
+	if(owner)
+		Remove(owner)
 
 /datum/action/cooldown/bloodsucker/proc/Upgrade()
 	level_current ++

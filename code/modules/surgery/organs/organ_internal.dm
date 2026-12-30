@@ -28,10 +28,8 @@
 	var/high_threshold_cleared
 	var/low_threshold_cleared
 
-	/// FALSE у органов, чей on_life() ничего не делает (переопределён в пустой
-	/// `return`): handle_organs() их не обходит вовсе. Хвосты и генталии есть почти
-	/// у каждого игрока и давали 34k пустых вызовов проца за 2.6 минуты на проде.
-	/// Ставить FALSE можно ТОЛЬКО вместе с пустым on_life - это проверяет юнит-тест.
+	// Пустые on_life не подписываются на живую стадию. Распад обрабатывается отдельно.
+	// FALSE допустим только вместе с пустым on_life; это проверяет CI.
 	var/processes_on_life = TRUE
 
 	///When you take a bite you cant jam it in for surgery anymore.
@@ -44,6 +42,9 @@
 	var/organ_origin = ORGAN_ORIGIN_TRANSPLANT
 	// Сигналы функций, которые орган может взять на себя вместо обычной обработки тела.
 	var/list/life_functions
+	// Стадия и абсолютный путь proc доступны по типу, без создания физического органа.
+	var/absence_stage
+	var/absence_handler
 	// Дополнительный орган может следовать за анатомическим местом другой роли.
 	var/associated_slot
 	// Собственные подписки на тело подключаются и снимаются вместе с местом установки.
@@ -66,6 +67,8 @@
 		COMSIG_CARBON_STIMULATE_ORGANS = PROC_REF(on_stimulation),
 		COMSIG_CARBON_ORGAN_EMP = PROC_REF(on_organ_emp),
 	)
+	// Штатный обработчик уступает органу, явно заменяющему функцию, независимо от имён слотов.
+	var/life_function_priority = LIFE_PRIORITY_ORGAN
 
 /obj/item/organ/Initialize(mapload)
 	. = ..()
@@ -347,7 +350,9 @@
 	M.internal_organs |= src
 	for(var/organ_slot in taken_slots)
 		M.internal_organs_slot[organ_slot] = src
-	M.invalidate_life_processing_organs()
+	if(processes_on_life)
+		RegisterSignal(M, COMSIG_CARBON_ORGAN_LIFE, PROC_REF(on_body_organ_life))
+	RegisterSignal(M, COMSIG_CARBON_ORGAN_DECAY, PROC_REF(on_body_organ_decay))
 	for(var/signal in organ_signal_handlers)
 		RegisterSignal(M, signal, organ_signal_handlers[signal])
 	for(var/signal in installed_signals)
@@ -406,7 +411,7 @@
 		if(nanite_overflow_stage)
 			UnregisterSignal(owner, COMSIG_CARBON_NANITE_OVERFLOW)
 		owner.internal_organs -= src
-		owner.invalidate_life_processing_organs()
+		UnregisterSignal(owner, list(COMSIG_CARBON_ORGAN_LIFE, COMSIG_CARBON_ORGAN_DECAY))
 		for(var/organ_slot in taken_slots)
 			if(owner.internal_organs_slot[organ_slot] == src)
 				owner.internal_organs_slot.Remove(organ_slot)
@@ -504,12 +509,23 @@
 	if(overflow_damage)
 		applyOrganDamage(overflow_damage)
 
+// Каждый слушатель проверяет исходный тик: предыдущий мог сменить вид или пересадить орган.
+/obj/item/organ/proc/on_body_organ_life(mob/living/carbon/body, seconds_per_tick, times_fired, datum/biological_tick/tick)
+	SIGNAL_HANDLER
+	if(tick?.body == body && tick.valid() && installed_in(body))
+		on_life(seconds_per_tick, times_fired, tick.processed)
+
+/obj/item/organ/proc/on_body_organ_decay(mob/living/carbon/body, seconds_per_tick, times_fired, datum/biological_tick/tick)
+	SIGNAL_HANDLER
+	if(tick?.body == body && tick.valid(allow_dead = TRUE) && body.stat == DEAD && installed_in(body))
+		on_death(seconds_per_tick, times_fired)
+
 /obj/item/organ/proc/on_life_function(mob/living/carbon/body, delta_time, times_fired, function_signal, datum/life_function/request, datum/subject)
 	SIGNAL_HANDLER
 	if(owner != body || QDELETED(src))
 		return
 	var/role = limb_mount ? "[limb_mount.primary_id]/[limb_mount.socket_id]" : slot
-	request.offer(src, life_functions[function_signal], role, LIFE_PRIORITY_ORGAN, PROC_REF(can_perform_life_function))
+	request.offer(src, life_functions[function_signal], role, life_function_priority, PROC_REF(can_perform_life_function))
 
 // Переопределения дополняют эту проверку через родителя. Расход разрешён только выбранному исполнителю.
 /obj/item/organ/proc/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)

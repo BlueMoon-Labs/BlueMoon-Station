@@ -28,8 +28,7 @@
 	var/mob/living/carbon/human/bloodsucker_user = owner
 	if(IS_BLOODSUCKER(owner) || IS_VASSAL(owner))
 		fortitude_resist = max(0.3, 0.7 - level_current * 0.1)
-		bloodsucker_user.physiology.brute_mod *= fortitude_resist
-		bloodsucker_user.physiology.stamina_mod *= fortitude_resist
+		bloodsucker_user.physiology.set_modifier(src, "fortitude", list("brute_mod" = fortitude_resist, "stamina_mod" = fortitude_resist))
 
 	was_running = (bloodsucker_user.move_intent == MOVE_INTENT_RUN)
 	if(was_running)
@@ -57,9 +56,7 @@
 		return
 	var/mob/living/carbon/human/bloodsucker_user = owner
 	if(IS_BLOODSUCKER(owner) || IS_VASSAL(owner))
-		bloodsucker_user.physiology.brute_mod /= fortitude_resist
-		if(!HAS_TRAIT_FROM(bloodsucker_user, TRAIT_STUNIMMUNE, BLOODSUCKER_TRAIT))
-			bloodsucker_user.physiology.stamina_mod /= fortitude_resist
+		bloodsucker_user.physiology.remove_modifier(src, "fortitude")
 	// Remove Traits & Effects
 	owner.remove_traits(list(TRAIT_PIERCEIMMUNE, TRAIT_NODISMEMBER, TRAIT_PUSHIMMUNE, TRAIT_STUNIMMUNE), BLOODSUCKER_TRAIT)
 

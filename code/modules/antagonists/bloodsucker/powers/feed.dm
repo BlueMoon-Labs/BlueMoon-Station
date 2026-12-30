@@ -144,6 +144,7 @@
 	// set waitfor = FALSE   <---- DONT DO THIS!We WANT this power to hold up Activate(), so Deactivate() can happen after.
 	var/mob/living/target = feed_target // Stored during CheckCanUse(). Can be a grabbed OR adjecent character.
 	var/mob/living/user = owner
+	var/activation_revision = owner_revision
 	var/datum/antagonist/bloodsucker/bloodsuckerdatum = user.mind.has_antag_datum(ANTAG_DATUM_BLOODSUCKER)
 	// Am I SECRET or LOUD? It stays this way the whole time! I must END IT to try it the other way.
 	var/amSilent = (!target_grappled || owner.grab_state <= GRAB_PASSIVE) //  && iscarbon(target) // Non-carbons (animals) not passive. They go straight into aggressive.
@@ -154,9 +155,13 @@
 		to_chat(user, "<span class='notice'>Вы тихо наклоняетесь к [target] и скрытно обнажаете клыки...</span>")
 	else
 		to_chat(user, "<span class='warning'>Вы притягиваете [target] ближе к себе и обнажаете клыки...</span>")
-	if(!do_mob(user, target, feed_time, NONE, extra_checks = CALLBACK(src, PROC_REF(ContinueActive), user, target)))//sleep(10)
+	if(!do_mob(user, target, feed_time, NONE, extra_checks = CALLBACK(src, PROC_REF(ContinueActive), user, target, activation_revision)))
+		if(activation_revision != owner_revision)
+			return
 		to_chat(user, "<span class='warning'>Ваше питание было прервано.</span>")
 		//DeactivatePower(user,target)
+		return
+	if(activation_revision != owner_revision || QDELETED(target) || QDELETED(bloodsuckerdatum))
 		return
 	// Put target to Sleep (Bloodsuckers are immune to their own bite's sleep effect)
 	if(!amSilent)
@@ -164,7 +169,7 @@
 		if(target.stat <= UNCONSCIOUS)
 			sleep(1)
 			// Wait, then Cancel if Invalid
-			if(!ContinueActive(user,target)) // Cancel. They're gone.
+			if(!ContinueActive(user, target, activation_revision))
 				//DeactivatePower(user,target)
 				return
 		// Pull Target Close
@@ -225,7 +230,9 @@
 	//user.mobility_flags &= ~MOBILITY_MOVE // user.canmove = 0 // Prevents spilling blood accidentally.
 
 		// Abort? A bloody mistake.
-		if(!do_mob(user, target, 2 SECONDS, NONE, extra_checks=CALLBACK(src, PROC_REF(ContinueActive), user, target)))
+		if(!do_mob(user, target, 2 SECONDS, NONE, extra_checks = CALLBACK(src, PROC_REF(ContinueActive), user, target, activation_revision)))
+			if(activation_revision != owner_revision || QDELETED(target))
+				return
 			// May have disabled Feed during do_mob
 			if(!active || !ContinueActive(user, target))
 				break
@@ -262,6 +269,8 @@
 
 		///////////////////////////////////////////////////////////
 		// 		Handle Feeding! User & Victim Effects (per tick)
+		if(activation_revision != owner_revision || QDELETED(target) || QDELETED(bloodsuckerdatum))
+			return
 		bloodsuckerdatum.HandleFeeding(target, blood_take_mult)
 		amount_taken += amSilent ? 0.3 : 1
 		if(!amSilent)
@@ -339,8 +348,8 @@
 				SEND_SIGNAL(user, COMSIG_ADD_MOOD_EVENT, "drankkilled", /datum/mood_event/drankkilled/positive) // где-от здесь человечность на 1-3
 		// BLUEMOON ADD END
 
-/datum/action/cooldown/bloodsucker/feed/ContinueActive(mob/living/user, mob/living/target)
-	return ..()  && target && (!target_grappled || user.pulling == target) && blood_sucking_checks(target, TRUE, TRUE) // Active, and still antag,
+/datum/action/cooldown/bloodsucker/feed/ContinueActive(mob/living/user, mob/living/target, activation_revision = owner_revision)
+	return activation_revision == owner_revision && ..() && !QDELETED(target) && (!target_grappled || user.pulling == target) && blood_sucking_checks(target, TRUE, TRUE)
 	// NOTE: We only care about pulling if target started off that way. Mostly only important for Aggressive feed.
 
 /datum/action/cooldown/bloodsucker/feed/proc/ApplyVictimEffects(mob/living/target)

@@ -685,9 +685,7 @@
 		H.dna.species.punchdamagehigh += damageboost
 		H.dna.species.punchdamagelow += damageboost
 		H.dna.species.punchwoundbonus += woundboost
-		H.physiology.brute_mod *= 0.9 // slightly resilient against lethal damage, but...
-		H.physiology.burn_mod *= 0.9
-		H.physiology.stamina_mod *= 0.5 // very resistant to non-lethal damage, because they're already draining stamina every second
+		H.physiology.set_modifier(src, "mantra", list("brute_mod" = 0.9, "burn_mod" = 0.9, "stamina_mod" = 0.5))
 		to_chat(H, "<span class='notice'>Your inner mantra coalesces around you, granting you incredible strength and durability - but at what cost?</span>")
 
 /datum/status_effect/mantra/tick()
@@ -723,9 +721,7 @@
 		M.dna.species.punchdamagehigh -= damageboost
 		M.dna.species.punchdamagelow -= damageboost
 		M.dna.species.punchwoundbonus -= woundboost
-		M.physiology.brute_mod /= 0.9
-		M.physiology.burn_mod /= 0.9
-		M.physiology.stamina_mod /= 0.5
+		M.physiology?.remove_modifier(src, "mantra")
 		to_chat(M, "<span class='notice'>Your inner mantra collapses, for now.</span>")
 
 /datum/status_effect/asura // mfw miner gear

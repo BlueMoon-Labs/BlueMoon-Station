@@ -8,6 +8,7 @@
 	mob_trait = TRAIT_BLUEMOON_SYSCLEANER
 	on_spawn_immediate = FALSE // иначе on_spawn из-за потенциального удаления квирка ломается
 	processing_quirk = TRUE
+	body_effect_trait = TRAIT_ROBOTIC_ORGANISM
 	var/syscleaning_in_progress = FALSE
 	var/cooldown_until = 0
 	var/warned = FALSE // вместо трейта
@@ -23,19 +24,17 @@
 			qdel(Q)
 		qdel(src)
 
-/datum/quirk/syscleaner/proc/stop_cleaning()
-	var/mob/living/carbon/human/H = quirk_holder
+/datum/quirk/syscleaner/proc/stop_cleaning(mob/living/carbon/human/body)
 	if(!syscleaning_in_progress)
 		return
-	REMOVE_TRAIT(H, TRAIT_SYSCLEANER_IN_PROGRESS, QUIRK_TRAIT)
-	if(H.physiology)
-		H.physiology.hunger_mod /= 1.6
 	syscleaning_in_progress = FALSE
+	body.physiology?.remove_modifier(src, "system_cleaning")
+	REMOVE_TRAIT(body, TRAIT_SYSCLEANER_IN_PROGRESS, REF(src))
 
 /datum/quirk/syscleaner/on_process()
 	. = ..()
 	var/mob/living/carbon/human/H = quirk_holder
-	if (!istype(H))
+	if(!istype(H) || !isrobotic(H))
 		return
 
 	if(H.bodytemperature > BODYTEMP_HEAT_DAMAGE_LIMIT && !HAS_TRAIT(H, TRAIT_RESISTHEAT))
@@ -46,14 +45,14 @@
 			else
 				to_chat(H, span_warning("ПРЕДУПРЕЖДЕНИЕ: Критический перегрев процессора. Система резервного копирования прошивки аварийно отключена для снижения тепловыделения."))
 			warn_state = 1
-		stop_cleaning() // гасим активную очистку
+		stop_cleaning(H)
 		return
 
 	if(world.time < cooldown_until)
 		if(warn_state != 2)
 			warn_state = 2
 			to_chat(H, span_warning("УВЕДОМЛЕНИЕ: Температура нормализована, однако система резервного копирования ещё восстанавливается после перегрева. Ожидайте, приблизительное время... Минута."))
-		stop_cleaning() // на случай если очистка была активна до кулдауна
+		stop_cleaning(H)
 		return
 
 	if(warn_state != 0)
@@ -62,19 +61,16 @@
 
 	var/consumed_damage = H.getToxLoss(TOX_SYSCORRUPT)
 	if (!consumed_damage)
-		if(syscleaning_in_progress)
-			REMOVE_TRAIT(H, TRAIT_SYSCLEANER_IN_PROGRESS, QUIRK_TRAIT)
-			if(H.physiology)
-				H.physiology.hunger_mod /= 1.6
-			syscleaning_in_progress = FALSE
+		stop_cleaning(H)
 		return
 
 	if(!syscleaning_in_progress)
-		if(!H.physiology)
+		if(!H.physiology?.set_modifier(src, "system_cleaning", list("hunger_mod" = 1.6)))
 			return
-		ADD_TRAIT(H, TRAIT_SYSCLEANER_IN_PROGRESS, QUIRK_TRAIT)
-		H.physiology.hunger_mod *= 1.6
 		syscleaning_in_progress = TRUE
+		ADD_TRAIT(H, TRAIT_SYSCLEANER_IN_PROGRESS, REF(src))
+		if(!syscleaning_in_progress || H != quirk_holder || QDELETED(H))
+			return
 
 	var/heal_multiplier = H.getMaxHealth() / 100
 	var/toxheal = -0.6
@@ -83,9 +79,6 @@
 		heal_multiplier *= 0.5
 	H.adjustToxLoss(toxheal * heal_multiplier, TRUE, TRUE, TOX_SYSCORRUPT)
 
-/datum/quirk/syscleaner/remove()
-	var/mob/living/carbon/human/H = quirk_holder
-	if (!istype(H))
-		return
-	stop_cleaning()
-	REMOVE_TRAIT(quirk_holder, TRAIT_SYSCLEANER_IN_PROGRESS, QUIRK_TRAIT)
+/datum/quirk/syscleaner/on_body_loss(mob/living/body)
+	if(ishuman(body))
+		stop_cleaning(body)

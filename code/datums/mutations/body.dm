@@ -223,12 +223,12 @@
 /datum/mutation/human/fire/on_acquiring(mob/living/carbon/human/owner)
 	if(..())
 		return
-	owner.physiology.burn_mod *= 0.5
+	owner.physiology.set_modifier(src, "fiery_sweat", list("burn_mod" = 0.5))
 
 /datum/mutation/human/fire/on_losing(mob/living/carbon/human/owner)
 	if(..())
 		return
-	owner.physiology.burn_mod *= 2
+	owner.physiology.remove_modifier(src, "fiery_sweat")
 
 /datum/mutation/human/insulated
 	name = "Insulated"

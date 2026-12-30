@@ -110,7 +110,7 @@ Behavior that's still missing from this component that original food items had t
 		if(!do_mob(feeder, eater, eat_time)) //Gotta pass the minimal eat time
 			return
 		var/eatverb = pick(eatverbs)
-		if(junkiness && eater.satiety < -150 && eater.nutrition > NUTRITION_LEVEL_STARVING + 50 && !HAS_TRAIT(eater, TRAIT_VORACIOUS || TRAIT_BLUEMOON_DEVOURER))
+		if(junkiness && eater.satiety < -150 && eater.nutrition > NUTRITION_LEVEL_STARVING + 50 && !HAS_TRAIT(eater, TRAIT_VORACIOUS) && !HAS_TRAIT(eater, TRAIT_BLUEMOON_DEVOURER))
 			to_chat(eater, span_warning("Не хочу я жрать эти отбросы!"))
 			return
 		else if(fullness <= 50)
@@ -210,7 +210,7 @@ Behavior that's still missing from this component that original food items had t
 			to_chat(H,"<span class='warning'>What the hell was that thing?!</span>")
 			H.adjust_disgust(25 + 30 * fraction)
 			SEND_SIGNAL(H, COMSIG_ADD_MOOD_EVENT, "toxic_food", /datum/mood_event/disgusting_food)
-		else if(foodtypes & H.dna.species.disliked_food)
+		else if(H.dna.species.dislikes_food(H, foodtypes))
 			to_chat(H,"<span class='notice'>That didn't taste very good...</span>")
 			H.adjust_disgust(11 + 15 * fraction)
 			SEND_SIGNAL(H, COMSIG_ADD_MOOD_EVENT, "gross_food", /datum/mood_event/gross_food)

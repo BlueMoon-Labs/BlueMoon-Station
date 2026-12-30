@@ -89,6 +89,7 @@
 		last_victim.stat = DEAD
 		bodies += last_victim
 		var/original_brute_mod = old_body.physiology.brute_mod
+		var/original_burn_mod = old_body.physiology.burn_mod
 		TEST_ASSERT(rune.do_ritual(old_body, final_knowledge), "Три тела завершают вознесение [path_id].")
 		TEST_ASSERT(heretic.ascended && final_knowledge.finished, "Обряд отмечает вознесение роли и знания.")
 		for(var/mob/living/victim as anything in bodies)
@@ -100,11 +101,13 @@
 			old_spell.charge_counter = 0
 		var/mob/living/carbon/human/new_body = allocate(/mob/living/carbon/human, run_loc_floor_top_right)
 		var/new_body_brute_mod = new_body.physiology.brute_mod
+		var/new_body_burn_mod = new_body.physiology.burn_mod
 		heretic.owner.transfer_to(new_body, TRUE)
 		TEST_ASSERT_EQUAL(final_knowledge.applied_body, new_body, "Вознесение следует за разумом.")
 		TEST_ASSERT_EQUAL(old_body.physiology.brute_mod, original_brute_mod, "Прежнее тело теряет защиту.")
-		TEST_ASSERT_EQUAL(old_body.physiology.heretic_ascension_mod, 1, "Прежнее тело теряет множитель вознесения.")
-		TEST_ASSERT_EQUAL(new_body.physiology.heretic_ascension_mod, HERETIC_ASCENDED_DAMAGE_MOD, "Новое тело получает множитель вознесения.")
+		TEST_ASSERT_EQUAL(old_body.physiology.burn_mod, original_burn_mod, "Прежнее тело теряет защиту от ожогов.")
+		TEST_ASSERT_EQUAL(new_body.physiology.brute_mod, new_body_brute_mod * HERETIC_ASCENDED_DAMAGE_MOD, "Новое тело получает защиту вознесения от травм.")
+		TEST_ASSERT_EQUAL(new_body.physiology.burn_mod, new_body_burn_mod * HERETIC_ASCENDED_DAMAGE_MOD, "Новое тело получает защиту вознесения от ожогов.")
 		for(var/obj/effect/proc_holder/spell/old_spell as anything in old_spells)
 			TEST_ASSERT(QDELETED(old_spell), "Способности прежнего тела удалены.")
 		var/list/new_spells = final_knowledge.ascension_spell_instances.Copy()
@@ -116,7 +119,7 @@
 		var/trait_source = REF(final_knowledge)
 		qdel(heretic)
 		TEST_ASSERT_EQUAL(new_body.physiology.brute_mod, new_body_brute_mod, "Удаление роли возвращает защиту нового тела.")
-		TEST_ASSERT_EQUAL(new_body.physiology.heretic_ascension_mod, 1, "Снятие роли убирает множитель вознесения.")
+		TEST_ASSERT_EQUAL(new_body.physiology.burn_mod, new_body_burn_mod, "Удаление роли возвращает защиту нового тела от ожогов.")
 		for(var/obj/effect/proc_holder/spell/new_spell as anything in new_spells)
 			TEST_ASSERT(QDELETED(new_spell), "Снятие роли удаляет финальные способности.")
 		for(var/trait in ascension_traits)

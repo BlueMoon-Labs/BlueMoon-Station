@@ -213,15 +213,18 @@
 	ADD_TRAIT(H, TRAIT_NODISMEMBER, SLEEPING_CARP_TRAIT)
 	ADD_TRAIT(H, TRAIT_TASED_RESISTANCE, SLEEPING_CARP_TRAIT)
 	ADD_TRAIT(H, TRAIT_NOPUGILIST, SLEEPING_CARP_TRAIT) // cqc doesn't get this as it's intended to be able to stack with northstar gloves
-	H.physiology.brute_mod *= 0.4 //brute is really not gonna cut it
-	H.physiology.burn_mod *= 0.7 //burn is distinctly more useful against them than brute but they're still resistant
-	H.physiology.stamina_mod *= 0.4 //You take less stamina damage overall, but you do not reduce the damage from stun batons as much
-	H.physiology.stun_mod *= 0.3 //for those rare stuns
-	H.physiology.pressure_mod *= 0.3 //go hang out with carp
-	H.physiology.cold_mod *= 0.3 //cold mods are different to burn mods, they do stack however
-	H.physiology.heat_mod *= 2 //this is mostly so sleeping carp has a viable weakness. Cooking them alive. Setting them on fire and heating them will be their biggest weakness. The reason for this is....filet jokes.
-	H.physiology.stamina_buffer_mod *= 0.75 //to help with some stamina
-	H.faction |= "carp" //:D
+	// Защита боевого искусства сохраняет уязвимость к высокой температуре.
+	H.physiology.set_modifier(src, "sleeping_carp", list(
+		"brute_mod" = 0.4,
+		"burn_mod" = 0.7,
+		"stamina_mod" = 0.4,
+		"stun_mod" = 0.3,
+		"pressure_mod" = 0.3,
+		"cold_mod" = 0.3,
+		"heat_mod" = 2,
+		"stamina_buffer_mod" = 0.75,
+	))
+	H.grant_factions(src, "carp")
 
 /datum/martial_art/the_sleeping_carp/on_remove(mob/living/carbon/human/H)
 	. = ..()
@@ -230,15 +233,8 @@
 	REMOVE_TRAIT(H, TRAIT_NODISMEMBER, SLEEPING_CARP_TRAIT)
 	REMOVE_TRAIT(H, TRAIT_TASED_RESISTANCE, SLEEPING_CARP_TRAIT)
 	REMOVE_TRAIT(H, TRAIT_NOPUGILIST, SLEEPING_CARP_TRAIT)
-	H.physiology.brute_mod = initial(H.physiology.brute_mod)
-	H.physiology.burn_mod = initial(H.physiology.burn_mod)
-	H.physiology.stamina_mod = initial(H.physiology.stamina_mod)
-	H.physiology.stun_mod = initial(H.physiology.stun_mod)
-	H.physiology.pressure_mod = initial(H.physiology.pressure_mod) //no more carpies
-	H.physiology.cold_mod = initial(H.physiology.cold_mod)
-	H.physiology.heat_mod = initial(H.physiology.heat_mod)
-	H.physiology.stamina_buffer_mod = initial(H.physiology.stamina_buffer_mod)
-	H.faction -= "carp" //:(
+	H.physiology.remove_modifier(src, "sleeping_carp")
+	H.revoke_factions(src)
 
 /mob/living/carbon/human/proc/sleeping_carp_help()
 	set name = "Recall Teachings"

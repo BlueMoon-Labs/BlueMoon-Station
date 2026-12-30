@@ -210,7 +210,7 @@
 	TEST_ASSERT(original.damage == 15.25 && mmi.obj_integrity == integrity, "Защита не распространилась на мозг или ММИ.")
 	var/datum/brain_trauma/unit_test_counter/trauma = shell.gain_trauma(/datum/brain_trauma/unit_test_counter, TRAUMA_RESILIENCE_ABSOLUTE)
 	TEST_ASSERT(trauma?.brain == original && trauma.owner == shell, "Травма не связана с мозгом в интерфейсе.")
-	shell.handle_brain_damage()
+	shell.dispatch_life_function(COMSIG_CARBON_BRAIN_TRAUMAS, 2, 1)
 	TEST_ASSERT_EQUAL(trauma.life_ticks, 1, "Травма мозга в ММИ не получила ровно один вызов Life.")
 	var/list/scan = request_medical_scan(shell, shell, MEDICAL_SCAN_BRIEF)
 	TEST_ASSERT_EQUAL(scan["brainDamage"], original.damage, "Краткий опрос не получил повреждения мозга.")

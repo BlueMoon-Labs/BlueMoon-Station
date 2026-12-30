@@ -95,7 +95,7 @@
 		"blink_enabled", "blink_style", "blink_speed", "eyelid_color",
 		"hair_style", "hair_color", "facial_hair_style", "facial_hair_color", "grad_style", "grad_color",
 		"hair_paint", "facial_hair_paint",
-		"modified_limbs", "organ_mods", "implant_mods", "chosen_limb_id", "body_weight", "scars_list", "bgstate",
+		"modified_limbs", "organ_mods", "organ_placements", "implant_mods", "chosen_limb_id", "body_weight", "scars_list", "bgstate",
 		"custom_speech_verb", "custom_speech_verb_ru", "custom_tongue", "custom_laugh", "language",
 		"bark_id", "bark_speed", "bark_pitch", "bark_variance", "enable_personal_chat_color", "personal_chat_color",
 		"loadout_slot", "loadout_enabled", "loadout_data", "all_quirks", "innate_features", "antag_opt_in_level",
@@ -121,7 +121,7 @@
 	var/static/list/fields = list(
 		"job_preferences", "joblessrole", "alt_titles_preferences", "prefered_security_department",
 		"all_quirks", "phobia_type", "shriek_type", "onelife_death_type", "summon_nickname", "loadout_enabled",
-		"organ_mods", "implant_mods", "distant_start_enabled",
+		"organ_mods", "organ_placements", "implant_mods", "distant_start_enabled",
 	)
 	return fields
 
@@ -141,11 +141,10 @@
 				snapshot[field] = deepCopyList(preset[field])
 			snapshot["alt_titles_preferences"] = SANITIZE_LIST(snapshot["alt_titles_preferences"])
 			snapshot["loadout"] = deepCopyList(preset["loadout"])
-			// Старые пресеты хранят эти модификации в квирках; переносим каждый набор независимо.
 			snapshot["organ_mods"] = SANITIZE_LIST(snapshot["organ_mods"])
+			snapshot["organ_placements"] = SANITIZE_LIST(snapshot["organ_placements"])
 			snapshot["implant_mods"] = SANITIZE_LIST(snapshot["implant_mods"])
 			snapshot["distant_start_enabled"] = sanitize_integer(snapshot["distant_start_enabled"], FALSE, TRUE, TRUE)
-			migrate_legacy_body_mods(snapshot["all_quirks"], snapshot["organ_mods"], snapshot["implant_mods"])
 			sanitized[preset_name] = snapshot
 	character_presets = sanitized
 	if(!istext(active_character_preset) || !islist(character_presets[active_character_preset]))
@@ -170,7 +169,7 @@
 		var/datum/quirk/quirk_datum = SSquirks.quirks[quirk_name]
 		if(!quirk_datum)
 			return "В пресете есть квирк, которого больше нет: [quirk_name]."
-		var/reason = quirk_lock_reason(quirk_name, quirk_datum, quirks)
+		var/reason = quirk_lock_reason(quirk_name, quirk_datum, quirks, preset["implant_mods"])
 		if(reason)
 			return "Квирк «[quirk_name]» недоступен: [reason]."
 		if(initial(quirk_datum.value) > 0)
@@ -229,7 +228,7 @@
 	var/positive_count = 0
 	for(var/quirk_name in quirks.Copy())
 		var/datum/quirk/quirk_datum = istext(quirk_name) ? SSquirks.quirks[quirk_name] : null
-		if(!quirk_datum || quirk_lock_reason(quirk_name, quirk_datum, quirks))
+		if(!quirk_datum || quirk_lock_reason(quirk_name, quirk_datum, quirks, preset["implant_mods"]))
 			quirks -= list(quirk_name)
 			removed += "[quirk_name]"
 			continue
@@ -3042,9 +3041,7 @@
 		return
 	if(kind == LOADOUT_LIMB_NORMAL)
 		prefs.modified_limbs -= zone
-		preview_dirty = TRUE
-		return
-	if(kind == LOADOUT_LIMB_PROSTHETIC)
+	else if(kind == LOADOUT_LIMB_PROSTHETIC)
 		if(!brand)
 			var/list/previous = prefs.modified_limbs[zone]
 			if(islist(previous) && length(previous) > 1)
@@ -3061,6 +3058,23 @@
 		prefs.modified_limbs[zone] = list(kind, brand)
 	else
 		prefs.modified_limbs[zone] = list(kind)
+	prefs.organ_placements = prefs.valid_organ_placements()
+	preview_dirty = TRUE
+
+/datum/character_setup/proc/set_organ_placement(list/params)
+	var/slot = params["slot"]
+	var/zone = params["zone"]
+	if(!istext(slot) || !istext(zone))
+		return
+	var/list/selected = prefs.valid_organ_placements()
+	var/list/zones = prefs.organ_placement_options(slot, selected)
+	if(!(zone in zones))
+		return
+	if(zone == zones[1])
+		selected -= slot
+	else
+		selected[slot] = zone
+	prefs.organ_placements = selected
 	preview_dirty = TRUE
 
 /datum/character_setup/proc/set_organ_modification(list/params)
@@ -3078,25 +3092,14 @@
 	var/list/old_option = prefs.body_mod_organ_option(slot, prefs.organ_mods[slot])
 	if(old_option)
 		old_cost = old_option["cost"]
-	if(isnull(option["path"]) && !option["remove"])
-		prefs.organ_mods -= slot
-		// Возврат к обычному органу снимает имплант, занимавший этот слот (например, оптику Кироши).
-		var/list/slot_implants = list()
-		for(var/implant_id in prefs.implant_mods)
-			var/list/implant_option = prefs.body_mod_implant_option(implant_id)
-			if(implant_option && implant_option["organ_slot"] == slot)
-				slot_implants += implant_id
-		for(var/implant_id in slot_implants)
-			prefs.implant_mods -= implant_id
-		preview_dirty = TRUE
-		return
-	// Импланты вроде оптики Кироши занимают тот же слот: выбор органа снимает их и возвращает очки.
+	// Замена одного места снимает весь конфликтующий комплект; очки возвращаются в его бюджет.
 	var/implant_refund = 0
 	var/list/conflicting_implants = list()
 	for(var/implant_id in prefs.implant_mods)
 		var/list/implant_option = prefs.body_mod_implant_option(implant_id)
-		if(implant_option && implant_option["organ_slot"] == slot)
-			if(!prefs.body_mod_implant_locked(implant_option))
+		var/list/implant_slots = implant_option?["slots"]
+		if(slot in implant_slots)
+			if(implant_option["organ"] && !prefs.body_mod_implant_locked(implant_option))
 				implant_refund += implant_option["cost"]
 			conflicting_implants += implant_id
 	var/balance = prefs.organ_modification_balance()
@@ -3105,7 +3108,11 @@
 		return
 	for(var/implant_id in conflicting_implants)
 		prefs.implant_mods -= implant_id
-	prefs.organ_mods[slot] = option["id"]
+	if(isnull(option["path"]) && !option["remove"])
+		prefs.organ_mods -= slot
+	else
+		prefs.organ_mods[slot] = option["id"]
+	prefs.organ_placements = prefs.valid_organ_placements()
 	preview_dirty = TRUE
 
 /datum/character_setup/proc/toggle_body_implant(list/params)
@@ -3122,26 +3129,28 @@
 			to_chat(user, span_warning("Возврат этого импланта увёл бы баланс в минус!"))
 			return
 		prefs.implant_mods -= implant_id
+		prefs.organ_placements = prefs.valid_organ_placements()
 		preview_dirty = TRUE
 		return
 	if(prefs.body_mod_implant_locked(option))
 		to_chat(user, span_warning(prefs.body_mod_implant_lock_reason(option) || "Вид этого персонажа не позволяет заменить этот орган."))
 		return
-	// Снятые конфликтующие импланты (другая рука/нога/глаза) возвращают свои очки.
+	// Возврат учитывает каждое место парного комплекта и только соответствующий бюджет.
 	var/refund = prefs.body_mod_implant_swap_refund(implant_id)
-	var/organ_slot = option["organ_slot"]
-	if(organ_slot)
-		var/list/organ_option = prefs.body_mod_organ_option(organ_slot, prefs.organ_mods[organ_slot])
-		if(organ_option)
+	var/list/slots = option["slots"]
+	for(var/slot in slots)
+		var/list/organ_option = prefs.body_mod_organ_option(slot, prefs.organ_mods[slot])
+		if(option["organ"] && organ_option)
 			refund += organ_option["cost"]
 	if(balance + refund - option["cost"] < min(0, balance))
 		to_chat(user, span_warning("Недостаточно баланса для этого импланта!"))
 		return
 	for(var/conflicting_id in prefs.body_mod_implant_conflicts(implant_id))
 		prefs.implant_mods -= conflicting_id
-	if(organ_slot)
-		prefs.organ_mods -= organ_slot
+	for(var/slot in slots)
+		prefs.organ_mods -= slot
 	prefs.implant_mods[implant_id] = TRUE
+	prefs.organ_placements = prefs.valid_organ_placements()
 	preview_dirty = TRUE
 
 /datum/character_setup/proc/build_options_static()
@@ -3362,7 +3371,7 @@
 		selected_quirks = prefs.all_quirks
 	return prefs.quirk_balance(selected_quirks)
 
-/datum/character_setup/proc/quirk_lock_reason(quirk_name, datum/quirk/quirk_datum, list/selected_quirks)
+/datum/character_setup/proc/quirk_lock_reason(quirk_name, datum/quirk/quirk_datum, list/selected_quirks, list/selected_implants = prefs.implant_mods)
 	if(!initial(quirk_datum.character_setup_available))
 		return "Этот модуль теперь выбирается во вкладке «Модификации»."
 	if(isnull(selected_quirks))
@@ -3371,6 +3380,10 @@
 		return "Подсистема особенностей не готова."
 	if(initial(quirk_datum.mood_quirk) && CONFIG_GET(flag/disable_human_mood))
 		return "Настроение отключено."
+	for(var/id in selected_implants)
+		var/list/option = prefs.body_mod_implant_option(id)
+		if(quirk_name in option?["incompatible_quirks"])
+			return "Несовместимо с модулем «[option["label"]]»."
 	for(var/list/blacklist in SSquirks.quirk_blacklist)
 		if(!(quirk_name in blacklist))
 			continue
@@ -3480,6 +3493,7 @@
 	data["balance"] = quirk_balance()
 	data["organBalance"] = prefs.organ_modification_balance()
 	data["organBudget"] = ORGAN_MODIFICATION_BUDGET
+	data["relocationLimit"] = MAX_ORGAN_RELOCATIONS
 	data["anatomy"] = prefs.build_anatomy_preview()
 
 	var/list/limbs = list()
@@ -3536,7 +3550,10 @@
 			if(!prefs.body_mod_organ_option_available(slot, option))
 				continue
 			var/obj/item/organ/option_type = option["path"]
-			options += list(list("id" = option["id"], "label" = option["label"], "cost" = option["cost"], "desc" = option["desc"] || (option_type ? initial(option_type.desc) : null)))
+			var/label = option["label"]
+			if(group["socket_type"] && option["id"] == "stock" && !prefs.pref_species.resolve_organ_socket(slot)?.socket.item_type)
+				label = "Пустой разъём"
+			options += list(list("id" = option["id"], "label" = label, "cost" = option["cost"], "desc" = option["desc"] || (option_type ? initial(option_type.desc) : null)))
 		var/list/group_row = list(
 			"slot" = slot,
 			"label" = group["label"],
@@ -3616,8 +3633,8 @@
 		prefs.body_weight = NAME_WEIGHT_NORMAL
 		preview_dirty = TRUE
 		if(quirk_balance() < 0)
-			prefs.organ_mods = list()
-			prefs.implant_mods = list()
+			prefs.remove_paid_quirk_implants()
+	prefs.organ_placements = prefs.valid_organ_placements()
 
 /datum/character_setup/proc/quirk_set_phobia(list/params)
 	var/next = "[params["value"]]"
@@ -4719,6 +4736,7 @@
 			return TRUE
 		if("innate_toggle")
 			toggle_innate_feature(params["id"])
+			prefs.organ_placements = prefs.valid_organ_placements()
 			return TRUE
 
 		if("quirk_reset")
@@ -4954,6 +4972,10 @@
 
 		if("set_organ")
 			set_organ_modification(params)
+			return TRUE
+
+		if("set_organ_placement")
+			set_organ_placement(params)
 			return TRUE
 
 		if("toggle_implant")

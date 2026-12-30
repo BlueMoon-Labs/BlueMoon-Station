@@ -430,9 +430,8 @@
 	TEST_ASSERT_EQUAL(patient.movespeed_updates, 1, "Переход из movement_type = 0 обязан считаться изменением")
 	patient.setMovetype(original_movetype)
 
-/// processes_on_life = FALSE снимает орган с обхода handle_organs(). Ставить его
-/// можно только тем органам, чей on_life() и так ничего не делает - иначе орган
-/// тихо перестанет работать. Тест проверяет это для КАЖДОГО такого типа.
+// processes_on_life = FALSE отключает подписку на живую стадию.
+// Такое допустимо только при пустом on_life; проверяем каждый отмеченный тип.
 /datum/unit_test/organs_marked_lifeless_really_do_nothing
 
 /datum/unit_test/organs_marked_lifeless_really_do_nothing/Run()
@@ -524,26 +523,25 @@
 	for(var/slot in tested_slots)
 		TEST_ASSERT_NULL(patient.getorganslot(slot), "Орган в слоте [slot] выключен в ДНК и обязан быть удалён")
 
-/// Кэш процессящихся органов обязан переживать вставку и удаление органа.
-/datum/unit_test/life_processing_organ_cache_tracks_changes/Run()
+// Подписки на жизнь органа следуют за его установкой и извлечением.
+/datum/unit_test/organ_life_signals_track_changes/Run()
 	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
-	patient.handle_organs(2 SECONDS, 1) //прогреваем кэш
-	var/list/cached = patient.life_processing_organs
-	TEST_ASSERT_NOTNULL(cached, "handle_organs обязан собрать кэш процессящихся органов")
-	TEST_ASSERT(length(cached) > 0, "У гуманоида обязаны быть органы с processes_on_life")
-
-	var/obj/item/organ/liver = patient.getorganslot(ORGAN_SLOT_LIVER)
+	var/obj/item/organ/liver/liver = patient.getorganslot(ORGAN_SLOT_LIVER)
 	TEST_ASSERT_NOTNULL(liver, "У гуманоида обязана быть печень")
-	liver.Remove()
-	TEST_ASSERT_NULL(patient.life_processing_organs, "Удаление органа обязано сбросить кэш")
+	liver.setOrganDamage(1)
+	var/datum/biological_tick/tick = new(patient)
+	GLOB.default_carbon_biology.process_organs(patient, 2, 1, tick)
+	TEST_ASSERT(liver.damage < 1, "Установленная печень не получила живую стадию")
 
-	patient.handle_organs(2 SECONDS, 2)
-	TEST_ASSERT(!(liver in patient.life_processing_organs), "Удалённая печень не должна остаться в кэше")
+	liver.Remove(TRUE)
+	var/damage_before = liver.damage
+	GLOB.default_carbon_biology.process_organs(patient, 2, 2, tick)
+	TEST_ASSERT_EQUAL(liver.damage, damage_before, "Извлечённая печень продолжает получать живую стадию")
 
-	liver.Insert(patient)
-	TEST_ASSERT_NULL(patient.life_processing_organs, "Вставка органа обязана сбросить кэш")
-	patient.handle_organs(2 SECONDS, 3)
-	TEST_ASSERT((liver in patient.life_processing_organs), "Вернувшаяся печень обязана снова попасть в кэш")
+	TEST_ASSERT(liver.Insert(patient), "Не удалось вернуть ту же печень")
+	GLOB.default_carbon_biology.process_organs(patient, 2, 3, tick)
+	TEST_ASSERT(liver.damage < damage_before, "Возвращённая печень не получила живую стадию")
+	qdel(tick)
 
 /// Кэтч-олл мобильности из Life не должен пересчитывать флаги, пока входы не
 /// изменились, и обязан пересчитать их сразу после смены stat.

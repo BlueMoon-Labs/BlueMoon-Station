@@ -304,13 +304,13 @@
 	. = ..()
 	var/mob/living/carbon/human/human = owner
 	if(istype(human))
-		human.physiology.damage_resistance -= PROTEAN_REFORM_VULNERABILITY
+		human.physiology.set_modifier(src, "protean_reform", additions = list("damage_resistance" = -PROTEAN_REFORM_VULNERABILITY))
 
 /datum/status_effect/protean_low_power_mode/reform/on_remove()
 	. = ..()
 	var/mob/living/carbon/human/human = owner
 	if(istype(human))
-		human.physiology.damage_resistance += PROTEAN_REFORM_VULNERABILITY
+		human.physiology?.remove_modifier(src, "protean_reform")
 
 /datum/status_effect/protean_low_power_mode/low_power
 	var/datum/weakref/stomach_ref

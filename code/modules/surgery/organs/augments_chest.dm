@@ -464,9 +464,7 @@
 		var/mob/living/carbon/human/H = owner
 		// При уничтожении моба физиология могла быть уже разобрана.
 		if(H.physiology?.armor)
-			H.physiology.armor.melee += melee_armor_bonus
-			H.physiology.armor.bullet += bullet_armor_bonus
-			H.physiology.armor.laser += laser_armor_bonus
+			H.physiology.set_modifier(src, "subdermal_armor", armor = list("melee" = melee_armor_bonus, "bullet" = bullet_armor_bonus, "laser" = laser_armor_bonus))
 
 /obj/item/organ/cyberimp/chest/subdermal_armor/proc/remove_bonus()
 	if(!bonus_applied)
@@ -478,9 +476,7 @@
 	if(ishuman(owner))
 		var/mob/living/carbon/human/H = owner
 		if(H.physiology?.armor)
-			H.physiology.armor.melee -= melee_armor_bonus
-			H.physiology.armor.bullet -= bullet_armor_bonus
-			H.physiology.armor.laser -= laser_armor_bonus
+			H.physiology.remove_modifier(src, "subdermal_armor")
 
 /// Inverse of the granted protection: as much vulnerability as the implant used to absorb.
 /obj/item/organ/cyberimp/chest/subdermal_armor/proc/apply_penalty()
@@ -490,9 +486,7 @@
 	if(ishuman(owner))
 		var/mob/living/carbon/human/H = owner
 		if(H.physiology?.armor)
-			H.physiology.armor.melee -= melee_armor_bonus
-			H.physiology.armor.bullet -= bullet_armor_bonus
-			H.physiology.armor.laser -= laser_armor_bonus
+			H.physiology.set_modifier(src, "subdermal_armor", armor = list("melee" = -melee_armor_bonus, "bullet" = -bullet_armor_bonus, "laser" = -laser_armor_bonus))
 
 /obj/item/organ/cyberimp/chest/subdermal_armor/proc/remove_penalty()
 	if(!owner)
@@ -501,9 +495,7 @@
 	if(ishuman(owner))
 		var/mob/living/carbon/human/H = owner
 		if(H.physiology?.armor)
-			H.physiology.armor.melee += melee_armor_bonus
-			H.physiology.armor.bullet += bullet_armor_bonus
-			H.physiology.armor.laser += laser_armor_bonus
+			H.physiology.remove_modifier(src, "subdermal_armor")
 
 /obj/item/organ/cyberimp/chest/subdermal_armor/proc/restore_after_emp()
 	emp_restore_timer = null

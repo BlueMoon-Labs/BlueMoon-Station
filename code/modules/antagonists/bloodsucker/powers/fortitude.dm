@@ -13,8 +13,6 @@
 	warn_constant_cost = TRUE
 	var/was_running
 
-	var/fortitude_resist // So we can raise and lower your brute resist based on what your level_current WAS.
-
 /datum/action/cooldown/bloodsucker/fortitude/ActivatePower()
 	var/datum/antagonist/bloodsucker/B = owner.mind.has_antag_datum(ANTAG_DATUM_BLOODSUCKER)
 	var/mob/living/user = owner
@@ -24,16 +22,16 @@
 	ADD_TRAIT(user, TRAIT_NODISMEMBER, "fortitude")
 	ADD_TRAIT(user, TRAIT_STUNIMMUNE, "fortitude")
 	ADD_TRAIT(user, TRAIT_NORUNNING, "fortitude")
-	if(ishuman(owner))
-		var/mob/living/carbon/human/H = owner
-		fortitude_resist = max(0.3, 0.7 - level_current * 0.1)
-		H.physiology.brute_mod *= fortitude_resist
-		H.physiology.burn_mod *= fortitude_resist
+	if(ishuman(user))
+		var/mob/living/carbon/human/H = user
+		var/fortitude_resist = max(0.3, 0.7 - level_current * 0.1)
+		H.physiology.set_modifier(src, "fortitude", list("brute_mod" = fortitude_resist, "burn_mod" = fortitude_resist))
 		to_chat(user, "<span class='notice'>Ваша плоть, кожа и мускулы становятся как сталь. У вас есть [(1 - fortitude_resist) * 100]% защиты к ушибам и ожогам.</span>") // BLUEMOON ADD
 	was_running = (user.m_intent == MOVE_INTENT_RUN)
 	if(was_running)
 		user.toggle_move_intent()
-	while(!QDELETED(B) && ContinueActive(user))
+	var/activation_revision = owner_revision
+	while(activation_revision == owner_revision && !QDELETED(B) && ContinueActive(user))
 		if(istype(user.buckled, /obj/vehicle)) //We dont want people using fortitude being able to use vehicles
 			var/obj/vehicle/V = user.buckled
 			var/datum/component/riding/VRD = V.GetComponent(/datum/component/riding)
@@ -56,11 +54,10 @@
 	REMOVE_TRAIT(user, TRAIT_NODISMEMBER, "fortitude")
 	REMOVE_TRAIT(user, TRAIT_STUNIMMUNE, "fortitude")
 	REMOVE_TRAIT(user, TRAIT_NORUNNING, "fortitude")
-	if(!ishuman(owner))
+	if(!ishuman(user))
 		return
-	var/mob/living/carbon/human/H = owner
-	H.physiology.brute_mod /= fortitude_resist
-	H.physiology.burn_mod /= fortitude_resist
+	var/mob/living/carbon/human/H = user
+	H.physiology?.remove_modifier(src, "fortitude")
 	if(was_running && user.m_intent == MOVE_INTENT_WALK)
 		user.toggle_move_intent()
 

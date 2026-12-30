@@ -375,9 +375,11 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/custom_speech_verb_ru = FALSE // Булевый тумблер использования русских глаголов речи у куклы при сейлогах
 	var/custom_tongue = "default" //if your tongue is to be something other than your races
 	var/list/language = list() //additional language your character has
-	var/modified_limbs = list() //prosthetic/amputated limbs
-	var/organ_mods = list()
-	var/implant_mods = list()
+	var/list/modified_limbs = list()
+	var/list/organ_mods = list()
+	// Только отклонения от видовой схемы: роль органа → хирургическая зона.
+	var/list/organ_placements = list()
+	var/list/implant_mods = list()
 	var/chosen_limb_id //body sprite selected to load for the users limbs, null means default, is sanitized when loaded
 
 	// Vocal bark prefs
@@ -986,6 +988,8 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	return option
 
 /datum/preferences/proc/body_mod_implant_option(implant_id)
+	if(!istext(implant_id))
+		return null
 	return GLOB.body_modifications.implants[implant_id]
 
 /// Импланты, которые занимают те же слоты, что и указанный: их выбор взаимоисключающий.
@@ -1005,25 +1009,32 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				. += other_id
 				break
 
-/datum/preferences/proc/body_mod_implant_lock_reason(list/option, datum/species/body_species = pref_species)
+/datum/preferences/proc/body_mod_implant_lock_reason(list/option, datum/species/body_species = pref_species, list/selected_quirks = all_quirks)
 	if(!option || !body_species)
 		return null
 	if(!GLOB.body_modifications.requirements_met(option["requires"], body_species))
 		return "В анатомии отсутствует необходимый разъём."
+	for(var/quirk_name in option["incompatible_quirks"])
+		if(islist(selected_quirks) && (quirk_name in selected_quirks))
+			return "Несовместимо с особенностью «[quirk_name]»."
 	var/list/slots = option["slots"]
 	for(var/slot in slots)
-		if(body_species.resolve_organ_socket(slot))
+		var/datum/organ_socket/socket = body_species.resolve_organ_socket(slot)?.socket
+		if(socket && !(istype(socket, /datum/organ_socket/optional) && socket.accepts_type(option["path"])))
 			return "Место для импланта занято штатным органом или устройством."
 	return null
 
-/datum/preferences/proc/body_mod_implant_locked(list/option, datum/species/body_species = pref_species)
-	return !!body_mod_implant_lock_reason(option, body_species)
+/datum/preferences/proc/body_mod_implant_locked(list/option, datum/species/body_species = pref_species, list/selected_quirks = all_quirks)
+	return !!body_mod_implant_lock_reason(option, body_species, selected_quirks)
 
 /datum/preferences/proc/body_mod_implant_swap_refund(implant_id, list/selected_implants = implant_mods)
 	. = 0
+	var/list/option = body_mod_implant_option(implant_id)
+	if(!option)
+		return
 	for(var/conflicting_id in body_mod_implant_conflicts(implant_id, selected_implants))
 		var/list/conflicting = body_mod_implant_option(conflicting_id)
-		if(conflicting && !body_mod_implant_locked(conflicting))
+		if(conflicting && !!conflicting["organ"] == !!option["organ"] && !body_mod_implant_locked(conflicting))
 			. += conflicting["cost"]
 
 /datum/preferences/proc/body_mod_organ_locked(slot, datum/species/body_species = pref_species)
@@ -1047,19 +1058,108 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 		return !body_species.resolve_organ_type(group["anchor"]) || !!native_type
 	return native_type != group["base"]
 
-/datum/preferences/proc/organ_modifications_cost(list/selected_organs = organ_mods, list/selected_implants = implant_mods, datum/species/body_species = pref_species)
+/datum/preferences/proc/organ_modifications_cost(list/selected_organs = organ_mods, list/selected_implants = implant_mods, datum/species/body_species = pref_species, list/selected_quirks = all_quirks)
 	. = 0
 	for(var/slot in selected_organs)
+		if(!istext(slot))
+			continue
 		var/list/option = body_mod_organ_option_for_body(slot, selected_organs[slot], body_species)
 		if(option)
 			. += option["cost"]
 	for(var/id in selected_implants)
 		var/list/option = body_mod_implant_option(id)
-		if(option?["organ"] && !body_mod_implant_locked(option) && !body_mod_implant_locked(option, body_species))
+		if(option?["organ"] && !body_mod_implant_locked(option, pref_species, selected_quirks) && (body_species == pref_species || !body_mod_implant_locked(option, body_species, selected_quirks)))
 			. += option["cost"]
 
 /datum/preferences/proc/organ_modification_balance(datum/species/body_species = pref_species)
 	return ORGAN_MODIFICATION_BUDGET - organ_modifications_cost(body_species = body_species)
+
+// Виды определяют исходное место. Вариант замены не может открыть закрытую область своего носителя.
+/datum/preferences/proc/relocatable_organ(slot, datum/species/form = pref_species)
+	RETURN_TYPE(/datum/body_modification)
+	if(!istext(slot) || !form)
+		return
+	var/datum/organ_slot/place = form.resolve_organ_socket(slot)
+	var/obj/item/organ/organ_type = form.resolve_organ_type(slot)
+	if(organ_type)
+		var/datum/body_modification/native = GLOB.body_modifications.declarations[organ_type]
+		if(!length(native?.placement_zones) || place.limb_id != check_zone(place.zone) || !(place.zone in native.placement_zones))
+			return
+		if(organ_mods[slot])
+			var/list/option = body_mod_organ_option_for_body(slot, organ_mods[slot], form)
+			if(!option || option["remove"])
+				return
+			organ_type = option["path"] || organ_type
+	else if(!place || istype(place.socket, /datum/organ_socket/optional))
+		for(var/id in implant_mods)
+			var/list/implant = body_mod_implant_option(id)
+			var/list/slots = implant?["slots"]
+			if(!implant?["organ"] || !slots?[slot] || length(slots) != 1 || length(implant["paths"]) != 1 || body_mod_implant_locked(implant, form))
+				continue
+			organ_type = implant["path"]
+			break
+	if(!ispath(organ_type, /obj/item/organ) || initial(organ_type.slot) != slot || initial(organ_type.limb_socket) || initial(organ_type.associated_slot) || (initial(organ_type.organ_flags) & (ORGAN_VITAL | ORGAN_UNREMOVABLE | ORGAN_NO_DISMEMBERMENT)))
+		return
+	var/datum/body_modification/metadata = GLOB.body_modifications.declarations[organ_type]
+	if(length(metadata?.placement_zones))
+		return metadata
+
+/datum/preferences/proc/organ_placement_limb_available(limb_id, datum/species/form, mob/living/carbon/human/body)
+	var/datum/limb_slot/limb = body ? body.limb_slots?[limb_id] : (form.limb_additions?[limb_id] || form.limb_layout?[limb_id])
+	if((body || form.limb_layout) && !limb)
+		return FALSE
+	if(limb && (limb.zone != limb_id || !limb.allow_modules || length(limb.aliases)))
+		return FALSE
+	var/list/modified = modified_limbs?[limb_id]
+	if(islist(modified) && length(modified) && modified[1] == LOADOUT_LIMB_AMPUTATED)
+		return FALSE
+	for(var/id in innate_features)
+		var/datum/innate_feature/feature = GLOB.innate_features[id]
+		if(feature?.replaces_required_bodyparts && (limb_id in feature.required_bodyparts) && feature.available(src))
+			return FALSE
+	return TRUE
+
+// Первый вариант всегда возвращает орган на место. Остальные учитывают уже занятые области.
+/datum/preferences/proc/organ_placement_options(slot, list/selected)
+	var/datum/body_modification/metadata = relocatable_organ(slot)
+	if(!metadata)
+		return
+	var/stock = pref_species.resolve_organ_zone(slot, metadata.item_type)
+	if(!(stock in metadata.placement_zones))
+		return
+	var/list/zones = list(stock)
+	if(!selected[slot] && length(selected) >= MAX_ORGAN_RELOCATIONS)
+		return zones
+	var/stock_type = pref_species.resolve_organ_type(slot)
+	var/datum/body_modification/native = stock_type ? GLOB.body_modifications.declarations[stock_type] : null
+	for(var/zone in metadata.placement_zones)
+		if(zone == stock || (native && !(zone in native.placement_zones)))
+			continue
+		if(!organ_placement_limb_available(check_zone(zone), pref_species))
+			continue
+		var/occupied = FALSE
+		for(var/other in selected)
+			if(other != slot && selected[other] == zone)
+				occupied = TRUE
+				break
+		if(!occupied)
+			zones += zone
+	return zones
+
+/datum/preferences/proc/valid_organ_placements()
+	var/list/valid = list()
+	if(!islist(organ_placements))
+		return valid
+	for(var/slot in organ_placements)
+		if(length(valid) >= MAX_ORGAN_RELOCATIONS)
+			break
+		if(!istext(slot) || !istext(organ_placements[slot]))
+			continue
+		var/list/zones = organ_placement_options(slot, valid)
+		var/zone = organ_placements[slot]
+		if(length(zones) && zone != zones[1] && (zone in zones))
+			valid[slot] = zone
+	return valid
 
 // Предпросмотр схемы не создаёт моба и не запускает эффекты органов при каждом обновлении окна.
 /datum/preferences/proc/build_anatomy_preview()
@@ -1070,7 +1170,8 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	slots |= organ_mods
 	for(var/slot in slots)
 		var/datum/organ_socket/socket = pref_species.resolve_organ_socket(slot)?.socket
-		var/obj/item/item_type = socket?.item_type || socket?.accepted_types?[1]
+		// Совместимый предмет не обязательно установлен: разъём может быть пустым.
+		var/obj/item/item_type = socket?.item_type
 		var/list/option = body_mod_organ_locked(slot) ? null : body_mod_organ_option(slot, organ_mods[slot])
 		if(option?["path"])
 			item_type = option["path"]
@@ -1079,14 +1180,16 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 		if(option?["remove"])
 			continue
 		var/obj/item/organ/organ_type = item_type
-		var/title = ispath(organ_type, /obj/item/organ) ? initial(organ_type.ru_name) || initial(organ_type.name) : initial(item_type.name)
+		var/title
 		if(option?["path"])
 			title = option["label"]
 		else if(socket?.display_name)
 			title = socket.display_name
-		var/obj/item/stock_parts/cell/cell_type = item_type
-		if(ispath(cell_type, /obj/item/stock_parts/cell))
-			title = "[title] ([initial(cell_type.maxcharge)])"
+		else if(ispath(organ_type, /obj/item/organ))
+			title = initial(organ_type.ru_name) || initial(organ_type.name)
+		else
+			var/datum/body_modification/metadata = GLOB.body_modifications.declarations[item_type]
+			title = metadata?.option?["label"] || initial(item_type.name)
 		var/zone = pref_species.resolve_organ_zone(slot, ispath(organ_type, /obj/item/organ) ? organ_type : null)
 		rows[slot] = list("slot" = slot, "name" = capitalize(title), "location" = zone && zone != "abstract" ? ru_parse_zone(zone) : "Внутри тела", "zone" = zone ? check_zone(zone) : null, "modified" = !!option?["path"])
 	for(var/id in implant_mods)
@@ -1105,52 +1208,47 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			var/zone = pref_species.resolve_organ_zone(slot, organ_type)
 			rows[slot] = list("slot" = slot, "name" = capitalize(initial(organ_type.ru_name) || initial(organ_type.name)), "location" = zone ? ru_parse_zone(zone) : "Внутри тела", "zone" = zone ? check_zone(zone) : null, "modified" = FALSE)
 	var/list/preview = list()
+	var/list/selected = valid_organ_placements()
 	for(var/slot in rows)
-		preview += list(rows[slot])
+		var/list/row = rows[slot]
+		var/list/zones = organ_placement_options(slot, selected)
+		if(length(zones))
+			var/list/locations = list()
+			for(var/zone in zones)
+				locations += list(list("id" = zone, "label" = ru_parse_zone(zone)))
+			row["locations"] = locations
+			row["position"] = selected[slot] || zones[1]
+			if(selected[slot])
+				row["location"] = ru_parse_zone(selected[slot])
+				row["zone"] = check_zone(selected[slot])
+		preview += list(row)
 	return preview
 
-/datum/preferences/proc/body_mods_cost(list/selected_organs = organ_mods, list/selected_implants = implant_mods)
-	. = 0
-	for(var/slot in selected_organs)
-		if(body_mod_organ_locked(slot))
-			continue
-		var/list/option = body_mod_organ_option(slot, selected_organs[slot])
-		if(option)
-			. += option["cost"]
-	for(var/implant_id in selected_implants)
-		var/list/option = body_mod_implant_option(implant_id)
-		if(option && !body_mod_implant_locked(option))
-			. += option["cost"]
-
-/// Кироши раньше был отдельным имплантом, теперь это выбор в группе глаз.
+// Кироши раньше был отдельным имплантом, теперь это выбор в группе глаз.
 /datum/preferences/proc/migrate_kiroshi_body_mod(list/selected_organs = organ_mods, list/selected_implants = implant_mods)
 	if(!islist(selected_organs) || !islist(selected_implants))
 		return
 	if(!selected_implants["kiroshi_optics"])
 		return
 	selected_implants -= "kiroshi_optics"
-	if(!body_mod_organ_locked(ORGAN_SLOT_EYES))
+	if(!selected_organs[ORGAN_SLOT_EYES] && body_mod_organ_option(ORGAN_SLOT_EYES, "kiroshi"))
 		selected_organs[ORGAN_SLOT_EYES] = "kiroshi"
 
 /datum/preferences/proc/sanitize_body_mods()
-	migrate_kiroshi_body_mod()
-	if(islist(organ_mods) && organ_mods[ORGAN_SLOT_BREATHING_TUBE])
-		if(!islist(implant_mods))
-			implant_mods = list()
-		implant_mods["breathing_tube"] = TRUE
-		organ_mods -= ORGAN_SLOT_BREATHING_TUBE
 	var/list/clean_organs = list()
 	if(islist(organ_mods))
 		for(var/slot in organ_mods)
-			var/list/option = body_mod_organ_option("[slot]", organ_mods[slot])
+			if(!istext(slot))
+				continue
+			var/list/option = body_mod_organ_option(slot, organ_mods[slot])
 			if(!option || (!option["path"] && !option["remove"]))
 				continue
-			clean_organs["[slot]"] = option["id"]
+			clean_organs[slot] = option["id"]
 	organ_mods = clean_organs
 	var/list/clean_implants = list()
 	if(islist(implant_mods))
 		for(var/implant_id in implant_mods)
-			var/list/option = body_mod_implant_option("[implant_id]")
+			var/list/option = body_mod_implant_option(implant_id)
 			if(!option || body_mod_implant_locked(option))
 				continue
 			// Взаимоисключающие импланты (руки, ноги, глаза) оставляем только первый.
@@ -1162,6 +1260,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				organ_mods -= slot
 			clean_implants[option["id"]] = TRUE
 	implant_mods = clean_implants
+	organ_placements = valid_organ_placements()
 
 /datum/preferences/proc/drop_locked_body_mods()
 	var/list/dropped = list()
@@ -1178,13 +1277,33 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			dropped_implants += implant_id
 	for(var/implant_id in dropped_implants)
 		implant_mods -= implant_id
+	organ_placements = valid_organ_placements()
 
-/datum/preferences/proc/migrate_legacy_body_mods(list/quirks = all_quirks, list/selected_organs = organ_mods, list/selected_implants = implant_mods)
+/datum/preferences/proc/migrate_legacy_body_mods(list/quirks = all_quirks, list/selected_organs = organ_mods, list/selected_implants = implant_mods, current_version = 98)
+	if(!islist(quirks) || !islist(selected_organs) || !islist(selected_implants))
+		return
+	if(current_version < 99)
+		migrate_legacy_organ_choices(quirks, selected_organs, selected_implants)
+	var/static/list/power_modules = list(
+		"Эффективное Энергопотребление" = "power_saving",
+		"Генератор Хладагента" = "coolant_generator",
+	)
+	for(var/legacy_name in power_modules)
+		if(!(legacy_name in quirks))
+			continue
+		quirks -= legacy_name
+		var/id = power_modules[legacy_name]
+		var/list/option = body_mod_implant_option(id)
+		if(!option || selected_implants[id] || body_mod_implant_locked(option, pref_species, quirks))
+			continue
+		// Приоритет у уже выбранных деталей каждого конкретного пресета.
+		if(organ_modifications_cost(selected_organs, selected_implants, pref_species, quirks) + option["cost"] <= ORGAN_MODIFICATION_BUDGET)
+			selected_implants[id] = TRUE
+
+/datum/preferences/proc/migrate_legacy_organ_choices(list/quirks, list/selected_organs, list/selected_implants)
 	migrate_synthetic_body_mods(quirks, selected_organs, selected_implants)
 	migrate_kiroshi_body_mod(selected_organs, selected_implants)
-	if(islist(selected_organs) && selected_organs[ORGAN_SLOT_BREATHING_TUBE])
-		if(!islist(selected_implants))
-			selected_implants = list()
+	if(selected_organs[ORGAN_SLOT_BREATHING_TUBE])
 		selected_implants["breathing_tube"] = TRUE
 		selected_organs -= ORGAN_SLOT_BREATHING_TUBE
 	var/static/list/legacy_quirks = list(
@@ -1200,29 +1319,19 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			LAZYADD(migrated, legacy_quirks[quirk_name])
 	if(!length(migrated))
 		return
-	// Игрок может подключиться до SSquirks; цены готовим только при наличии устаревших квирков.
-	var/static/list/quirk_values
-	if(!quirk_values)
-		quirk_values = list()
-		for(var/datum/quirk/quirk_type as anything in subtypesof(/datum/quirk))
-			quirk_values[initial(quirk_type.name)] = initial(quirk_type.value)
-	var/budget = 0
-	for(var/quirk_name in quirks)
-		budget -= quirk_values[quirk_name]
-	for(var/modification in modified_limbs)
-		budget += limb_modification_bonus(modified_limbs[modification][1])
-	budget -= mob_size_name_to_quirk_cost(body_weight)
-	budget -= body_mods_cost(selected_organs, selected_implants)
-	if(("tube" in migrated) && !selected_implants["breathing_tube"] && budget >= 1)
-		selected_implants["breathing_tube"] = TRUE
-		budget -= 1
-	if(("eyes" in migrated) && !selected_organs[ORGAN_SLOT_EYES] && !body_mod_organ_locked(ORGAN_SLOT_EYES))
-		if(budget >= 2)
-			selected_organs[ORGAN_SLOT_EYES] = "glow"
-			budget -= 2
-		else if(budget >= 1)
-			selected_organs[ORGAN_SLOT_EYES] = "robotic"
-			budget -= 1
+	// Органы оплачиваются отдельно от особенностей, по текущим ценам и каталогу вида.
+	var/budget = ORGAN_MODIFICATION_BUDGET - organ_modifications_cost(selected_organs, selected_implants, pref_species, quirks)
+	if(("tube" in migrated) && !selected_implants["breathing_tube"])
+		var/list/option = body_mod_implant_option("breathing_tube")
+		if(option && !body_mod_implant_locked(option) && budget >= option["cost"])
+			selected_implants["breathing_tube"] = TRUE
+			budget -= option["cost"]
+	if(("eyes" in migrated) && !selected_organs[ORGAN_SLOT_EYES])
+		for(var/id in list("glow", "robotic"))
+			var/list/option = body_mod_organ_option(ORGAN_SLOT_EYES, id)
+			if(option && budget >= option["cost"])
+				selected_organs[ORGAN_SLOT_EYES] = id
+				break
 	if("hide_backpack" in migrated)
 		selected_implants["hide_backpack"] = TRUE
 	if("genital_fluid" in migrated)
@@ -1336,6 +1445,41 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			new_implant.implant(character, null, TRUE, TRUE, preserve = TRUE)
 		if(!QDELETED(new_implant) && !new_implant.imp_in && !new_implant.loc)
 			qdel(new_implant)
+	if(length(organ_placements) && body_species?.is_active_on(character))
+		apply_organ_placements(character, body_species)
+
+// Перемещаем только реально выданные органы. Трансплантат, общий прототип и схема настроек остаются у владельцев.
+/datum/preferences/proc/apply_organ_placements(mob/living/carbon/human/body, datum/species/form)
+	if(form == pref_species || form == GLOB.species_datums[form.id] || !form.is_active_on(body))
+		return
+	var/list/selected = valid_organ_placements()
+	for(var/slot in selected)
+		var/zone = selected[slot]
+		var/limb_id = check_zone(zone)
+		var/obj/item/bodypart/limb = body.limbs_by_id?[limb_id]
+		if(QDELETED(limb) || limb.owner != body || limb.body_zone != limb_id || !organ_placement_limb_available(limb_id, form, body))
+			continue
+		var/obj/item/organ/organ = body.getorganslot(slot)
+		if(QDELETED(organ) || !organ.installed_in(body) || organ.slot != slot || organ.contains_identity() || (organ.organ_origin != ORGAN_ORIGIN_SPECIES && organ.organ_origin != ORGAN_ORIGIN_PREFERENCES))
+			continue
+		var/datum/body_modification/metadata = relocatable_organ(slot, form)
+		if(!metadata || metadata.item_type != organ.type || metadata != relocatable_organ(slot) || !(zone in metadata.placement_zones))
+			continue
+		var/datum/organ_slot/place = form.resolve_organ_socket(slot)
+		if(place && place.zone == zone && place.limb_id == limb_id)
+			continue
+		var/native_type = form.resolve_organ_type(slot)
+		var/datum/body_modification/native = native_type ? GLOB.body_modifications.declarations[native_type] : null
+		if(native_type && !(zone in native?.placement_zones))
+			continue
+		var/datum/organ_socket/socket = place?.socket
+		if(!socket)
+			socket = new /datum/organ_socket/optional(accepted_types = list(organ.type))
+		form.set_organ_socket(slot, socket, limb_id, zone)
+		organ.apply_species_zone(body)
+	for(var/obj/item/organ/linked as anything in body.internal_organs)
+		if(linked.associated_slot && selected[linked.associated_slot])
+			linked.apply_species_zone(body)
 
 // Меняем только штатную съёмную деталь; чужой трансплантат и его личность сохраняются.
 /datum/preferences/proc/apply_anatomy_device(mob/living/carbon/human/body, datum/species/form, slot, list/option)
@@ -1386,7 +1530,10 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	for(var/modification in modified_limbs)
 		bal += limb_modification_bonus(modified_limbs[modification][1])
 	bal -= mob_size_name_to_quirk_cost(body_weight)
-	bal -= body_mods_cost() - organ_modifications_cost()
+	for(var/implant_id in implant_mods)
+		var/list/option = body_mod_implant_option(implant_id)
+		if(option && !option["organ"] && !body_mod_implant_locked(option))
+			bal -= option["cost"]
 	bal -= innate_features_cost()
 	return bal
 
@@ -1399,16 +1546,43 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			return (pref_species && istype(pref_species, /datum/species/jelly)) ? 0 : 2
 	return 0
 
+// В старых сохранениях у протеза может не быть оформления. Повреждённая запись не должна удалять конечность.
+/datum/preferences/proc/load_limb_modifications(list/saved)
+	modified_limbs = list()
+	if(!islist(saved))
+		return
+	var/prosthetics = 0
+	for(var/zone in LOADOUT_ALLOWED_LIMB_TARGETS)
+		var/list/entry = saved[zone]
+		if(!islist(entry) || !length(entry))
+			continue
+		switch(entry[1])
+			if(LOADOUT_LIMB_AMPUTATED)
+				if(length(entry) == 1)
+					modified_limbs[zone] = list(LOADOUT_LIMB_AMPUTATED)
+			if(LOADOUT_LIMB_PROSTHETIC)
+				if(length(entry) > 2 || prosthetics >= MAXIMUM_LOADOUT_PROSTHETICS)
+					continue
+				var/brand = length(entry) == 2 ? entry[2] : null
+				modified_limbs[zone] = list(LOADOUT_LIMB_PROSTHETIC, (brand in GLOB.prosthetic_limb_types) ? brand : "prosthetic")
+				prosthetics++
+
 /datum/preferences/proc/GetQuirkBalance(mob/user)
 	var/bal = quirk_balance()
 	if(bal < 0)
-		to_chat(user, "<span class='danger'>Something goes wrong and quirk balance goes to [bal], quirks and character weight reseted.</span>") //BLUEMOON ADD
+		to_chat(user, span_danger("Баланс особенностей стал отрицательным ([bal]). Особенности и связанные с ними платные настройки сброшены."))
 		all_quirks = list()
-		body_weight = NAME_WEIGHT_NORMAL //BLUEMOON ADD сброс всего сбрасывает и вес
-		organ_mods = list()
-		implant_mods = list()
+		body_weight = NAME_WEIGHT_NORMAL
+		remove_paid_quirk_implants()
 		return FALSE
 	return bal
+
+// Ручной и автоматический сброс особенностей затрагивают только их собственный бюджет.
+/datum/preferences/proc/remove_paid_quirk_implants()
+	for(var/implant_id in implant_mods.Copy())
+		var/list/option = body_mod_implant_option(implant_id)
+		if(option && !option["organ"] && option["cost"] > 0)
+			implant_mods -= implant_id
 
 /datum/preferences/proc/GetPositiveQuirkCount()
 	. = 0

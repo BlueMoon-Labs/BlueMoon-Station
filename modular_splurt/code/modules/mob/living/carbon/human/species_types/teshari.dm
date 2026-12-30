@@ -60,6 +60,7 @@
 	heatmod = TESHARI_HEATMOD
 	brutemod = TESHARI_BRUTEMOD
 	burnmod = TESHARI_BURNMOD
+	physiology_modifiers = list("hunger_mod" = TESHARI_HUNGER_MULTIPLIER)
 	organ_layout = list(
 		BODY_ZONE_HEAD = list(
 			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
@@ -93,7 +94,6 @@
 	// При потере вида возвращаем только разницу, чтобы сохранить последующие прибавки.
 	health_delta = C.maxHealth - TESHARI_MAX_HEALTH
 	C.setMaxHealth(TESHARI_MAX_HEALTH)
-	C.physiology.hunger_mod *= TESHARI_HUNGER_MULTIPLIER
 	C.add_movespeed_modifier(/datum/movespeed_modifier/teshari)
 
 /datum/species/mammal/teshari/on_species_loss(mob/living/carbon/human/C, datum/species/new_species, pref_load)
@@ -103,8 +103,6 @@
 		revoke_species_verbs(C)
 		if(!QDELETED(C))
 			C.setMaxHealth(max(1, C.maxHealth + health_delta))
-			if(C.physiology)
-				C.physiology.hunger_mod /= TESHARI_HUNGER_MULTIPLIER
 			C.remove_movespeed_modifier(/datum/movespeed_modifier/teshari)
 		health_delta = null
 	return ..()

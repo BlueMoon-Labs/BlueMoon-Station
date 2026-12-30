@@ -154,8 +154,7 @@
 #define NOZOMBIE		9
 #define DIGITIGRADE		10	//Uses weird leg sprites. Optional for Lizards, required for ashwalkers. Don't give it to other races unless you make sprites for this (see human_parts_greyscale.dmi)
 #define NO_UNDERWEAR	11
-#define NOLIVER			12
-#define NOSTOMACH		13
+// Значения 12–13 не переиспользуем: наличие печени и желудка задаёт organ_layout.
 #define NO_DNA_COPY     14
 #define DRINKSBLOOD		15
 #define NOEYES			16
@@ -188,6 +187,9 @@
 #define ORGAN_SLOT_SPINNERET "spinneret"
 #define ORGAN_SLOT_BIOGENERATOR "biogenerator"
 #define ORGAN_SLOT_POWER_SHARING "power_sharing"
+#define ORGAN_SLOT_POWER_SAVING "power_saving"
+#define ORGAN_SLOT_COOLANT_GENERATOR "coolant_generator"
+#define ORGAN_SLOT_BACKUP_POWER "backup_power"
 #define ORGAN_SLOT_APPENDIX "appendix"
 #define ORGAN_SLOT_RIGHT_ARM_AUG "r_arm_device"
 #define ORGAN_SLOT_LEFT_ARM_AUG "l_arm_device"

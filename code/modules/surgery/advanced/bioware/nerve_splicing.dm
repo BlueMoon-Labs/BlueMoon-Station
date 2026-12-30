@@ -36,7 +36,7 @@
 	mod_type = BIOWARE_NERVES
 /datum/bioware/spliced_nerves/on_gain()
 	..()
-	owner.physiology.stun_mod *= 0.5
+	owner.physiology.set_modifier(src, "spliced_nerves", list("stun_mod" = 0.5))
 /datum/bioware/spliced_nerves/on_lose()
 	..()
-	owner.physiology.stun_mod *= 2
+	owner.physiology?.remove_modifier(src, "spliced_nerves")

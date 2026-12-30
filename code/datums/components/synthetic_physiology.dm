@@ -172,7 +172,7 @@
 	RegisterSignal(body, COMSIG_ATOM_EMP_ACT, PROC_REF(protect_contents))
 	shield_owner = human.physiology
 	if(shield_owner)
-		shield_owner.hunger_mod *= EMP_SHIELD_DRAIN
+		shield_owner.set_modifier(src, "emp_shield", list("hunger_mod" = EMP_SHIELD_DRAIN))
 	shield_timer = addtimer(CALLBACK(src, PROC_REF(end_shield)), duration, TIMER_STOPPABLE)
 	to_chat(body, span_boldwarning("Обнаружен ЭМИ. Повышенная защита компонентов включена на [duration / (1 SECONDS)] с."))
 
@@ -188,7 +188,7 @@
 	shield_timer = null
 	UnregisterSignal(parent, COMSIG_ATOM_EMP_ACT)
 	if(!QDELETED(shield_owner))
-		shield_owner.hunger_mod /= EMP_SHIELD_DRAIN
+		shield_owner.remove_modifier(src, "emp_shield")
 	shield_owner = null
 	if(!silent && !QDELETED(parent))
 		to_chat(parent, span_boldwarning("Система повышенной защиты от ЭМИ отключена."))

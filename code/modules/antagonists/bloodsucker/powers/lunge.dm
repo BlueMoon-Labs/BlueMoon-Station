@@ -29,13 +29,20 @@
 	active = TRUE
 	user.toggle_throw_mode()
 	RegisterSignal(user, COMSIG_CARBON_TACKLED, PROC_REF(DelayedDeactivatePower))
-	while(!QDELETED(B) && ContinueActive(user))
+	var/activation_revision = owner_revision
+	while(activation_revision == owner_revision && !QDELETED(B) && ContinueActive(user))
 		B.AddBloodVolume(-0.1)
 		sleep(5)
 
 //Without this, the leap component would get removed too early, causing the normal crash into effects.
-/datum/action/cooldown/bloodsucker/lunge/proc/DelayedDeactivatePower()
-	addtimer(CALLBACK(src, PROC_REF(DeactivatePower)), 1 SECONDS, TIMER_UNIQUE)
+/datum/action/cooldown/bloodsucker/lunge/proc/DelayedDeactivatePower(mob/living/source)
+	SIGNAL_HANDLER
+	if(source == owner && active)
+		addtimer(CALLBACK(src, PROC_REF(finish_lunge), owner_revision), 1 SECONDS, TIMER_UNIQUE)
+
+/datum/action/cooldown/bloodsucker/lunge/proc/finish_lunge(activation_revision)
+	if(activation_revision == owner_revision && active && !QDELETED(owner))
+		DeactivatePower()
 
 /datum/action/cooldown/bloodsucker/lunge/DeactivatePower(mob/living/user = owner)
 	. = ..()

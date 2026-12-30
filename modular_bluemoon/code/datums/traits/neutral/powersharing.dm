@@ -39,6 +39,7 @@
 
 /datum/body_modification/organ_power_sharing
 	item_type = /obj/item/organ/power_sharing
+	placement_zones = ORGAN_PLACEMENT_COMPACT
 	implant = list("id" = "power_sharing", "label" = "Двусторонняя зарядка", "desc" = "Позволяет отдавать энергию через зарядный кабель; повышает расход на 5%.", "cost" = 1, "path" = /obj/item/organ/power_sharing, "requires" = list(ORGAN_SLOT_POWER_CELL = /datum/organ_socket/item/cell))
 
 /obj/item/organ/power_sharing/Insert(mob/living/carbon/body, special = FALSE, drop_if_replaced = TRUE)
@@ -63,7 +64,7 @@
 	if(!has_socket && !isrobotic(body))
 		return
 	modified_physiology = body.physiology
-	modified_physiology.hunger_mod *= power_cost_multiplier
+	modified_physiology.set_modifier(src, "power_sharing", list("hunger_mod" = power_cost_multiplier))
 	if(has_socket)
 		RegisterSignal(body, COMSIG_LIVING_POWER_CAPABILITIES, PROC_REF(on_power_query))
 	ADD_TRAIT(body, TRAIT_BLUEMOON_POWERSHARING, REF(src))
@@ -74,7 +75,7 @@
 		return
 	UnregisterSignal(body, COMSIG_LIVING_POWER_CAPABILITIES)
 	if(!QDELETED(modified_physiology))
-		modified_physiology.hunger_mod /= power_cost_multiplier
+		modified_physiology.remove_modifier(src, "power_sharing")
 	modified_physiology = null
 	REMOVE_TRAIT(body, TRAIT_BLUEMOON_POWERSHARING, REF(src))
 

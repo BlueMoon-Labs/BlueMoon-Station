@@ -19,5 +19,9 @@
 
 // Независимый бюджет физических органов и кибернетических модулей в редакторе.
 #define ORGAN_MODIFICATION_BUDGET 6
+// Перенос меняет доступ при операции и риск утраты органа, но не даёт очков.
+#define MAX_ORGAN_RELOCATIONS 2
+#define ORGAN_PLACEMENT_TORSO list(BODY_ZONE_CHEST, BODY_ZONE_PRECISE_GROIN)
+#define ORGAN_PLACEMENT_COMPACT list(BODY_ZONE_CHEST, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
 #define ORGAN_SLOT_ADAPTATION_GLAND "adaptation_gland"
 #define ORGAN_SLOT_BALANCE_GLAND "balance_gland"

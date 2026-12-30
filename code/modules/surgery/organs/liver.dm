@@ -1,6 +1,8 @@
 #define LIVER_DEFAULT_HEALTH 100 //amount of damage required for liver failure
 #define LIVER_DEFAULT_TOX_TOLERANCE 3 //amount of toxins the liver can filter out
 #define LIVER_DEFAULT_TOX_LETHALITY 0.01 //lower values lower how harmful toxins are to the liver
+#define LIVER_FAILURE_TOX_DAMAGE 4
+#define LIVER_FAILURE_PAIN_CHANCE 15
 
 /obj/item/organ/liver
 	name = "liver"
@@ -21,6 +23,10 @@
 	high_threshold_passed = "<span class='warning'>You feel a stange ache in your abdomen, almost like a stitch. This pain is encumbering your movements.</span>"
 	high_threshold_cleared = "<span class='notice'>The stitching ache in your abdomen passes away, unencumbering your movements.</span>"
 	now_fixed = "<span class='notice'>The stabbing pain in your abdomen slowly calms down into a more tolerable ache.</span>"
+	life_functions = list(COMSIG_CARBON_LIVER_FAILURE = PROC_REF(process_failure))
+	life_function_priority = LIFE_PRIORITY_FALLBACK
+	absence_stage = COMSIG_CARBON_LIVER_FAILURE
+	absence_handler = /obj/item/organ/liver/proc/process_failure
 
 	var/alcohol_tolerance = ALCOHOL_RATE//affects how much damage the liver takes from alcohol
 	var/toxTolerance = LIVER_DEFAULT_TOX_TOLERANCE//maximum amount of toxins the liver can just shrug off
@@ -33,6 +39,7 @@
 
 /datum/body_modification/organ_liver
 	item_type = /obj/item/organ/liver
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	group = list(
 		"base" = /obj/item/organ/liver,
 		"label" = "Печень",
@@ -47,6 +54,28 @@
 		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/regenerative),
 		"replacements" = list(/obj/item/organ/liver),
 	)
+
+// Отказ обрабатывается в прежней поздней стадии, независимо от каденса обычного on_life.
+/obj/item/organ/liver/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
+	if(function_signal == COMSIG_CARBON_LIVER_FAILURE)
+		return installed_in(body) && (organ_flags & ORGAN_FAILING) && (!body.dna?.species || body.dna.species.resolve_organ_type(ORGAN_SLOT_LIVER))
+	return ..()
+
+/obj/item/organ/liver/proc/process_failure(mob/living/carbon/body, seconds, times_fired, function_signal, datum/biological_tick/tick)
+	if(tick?.body != body || !tick.valid_organ_context(src, ORGAN_SLOT_LIVER) || (tick.processed & ORGAN_TICK_METABOLIZED) || (src && !(organ_flags & ORGAN_FAILING)))
+		return
+	if(body.reagents)
+		body.reagents.end_metabolization(body, keep_liverless = TRUE)
+		if(!tick.valid_organ_context(src, ORGAN_SLOT_LIVER))
+			return
+		body.reagents?.metabolize(body, seconds, times_fired, can_overdose = FALSE, liverless = TRUE)
+		if(!tick.valid_organ_context(src, ORGAN_SLOT_LIVER))
+			return
+	if(HAS_TRAIT(body, TRAIT_STABLELIVER))
+		return
+	body.adjustToxLoss(LIVER_FAILURE_TOX_DAMAGE, TRUE, TRUE)
+	if(tick.valid_organ_context(src, ORGAN_SLOT_LIVER) && prob(LIVER_FAILURE_PAIN_CHANCE))
+		to_chat(body, span_danger("Вы чувствуете колющую боль в животе!"))
 
 /obj/item/organ/liver/on_life(seconds, times_fired, processed = NONE)
 	. = ..()
@@ -149,6 +178,7 @@
 
 /datum/body_modification/organ_liver_fly
 	item_type = /obj/item/organ/liver/fly
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	organ_policy = list(
 		"base" = /obj/item/organ/liver/fly,
 		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/reinforced),
@@ -162,6 +192,7 @@
 
 /datum/body_modification/organ_liver_plasmaman
 	item_type = /obj/item/organ/liver/plasmaman
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	organ_policy = list(
 		"base" = /obj/item/organ/liver/plasmaman,
 		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/reinforced),
@@ -175,6 +206,7 @@
 
 /datum/body_modification/organ_liver_ipc
 	item_type = /obj/item/organ/liver/ipc
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	organ_policy = list(
 		"base" = /obj/item/organ/liver/ipc,
 		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/reinforced),
@@ -207,6 +239,7 @@
 
 /datum/body_modification/organ_liver_cybernetic
 	item_type = /obj/item/organ/liver/cybernetic
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	option = list("id" = "cyber", "label" = "Кибернетическая", "cost" = 0, "path" = /obj/item/organ/liver/cybernetic)
 
 /obj/item/organ/liver/cybernetic/tier2
@@ -220,6 +253,7 @@
 
 /datum/body_modification/organ_liver_cybernetic_tier2
 	item_type = /obj/item/organ/liver/cybernetic/tier2
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	option = list("id" = "tier2", "label" = "Кибернетическая II", "cost" = 1, "path" = /obj/item/organ/liver/cybernetic/tier2)
 
 /obj/item/organ/liver/cybernetic/tier3
@@ -234,6 +268,7 @@
 
 /datum/body_modification/organ_liver_cybernetic_tier3
 	item_type = /obj/item/organ/liver/cybernetic/tier3
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	option = list("id" = "tier3", "label" = "Кибернетическая III", "cost" = 2, "path" = /obj/item/organ/liver/cybernetic/tier3)
 
 /obj/item/organ/liver/cybernetic/emp_act(severity)
@@ -264,6 +299,7 @@
 
 /datum/body_modification/organ_liver_lizard
 	item_type = /obj/item/organ/liver/lizard
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	organ_policy = list(
 		"base" = /obj/item/organ/liver/lizard,
 		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/reinforced),
@@ -277,6 +313,7 @@
 
 /datum/body_modification/organ_liver_insect
 	item_type = /obj/item/organ/liver/insect
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	organ_policy = list(
 		"base" = /obj/item/organ/liver/insect,
 		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/reinforced),
@@ -290,6 +327,7 @@
 
 /datum/body_modification/organ_liver_pod
 	item_type = /obj/item/organ/liver/pod
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	organ_policy = list(
 		"base" = /obj/item/organ/liver/pod,
 		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/regenerative),
@@ -303,6 +341,7 @@
 
 /datum/body_modification/organ_liver_mushroom
 	item_type = /obj/item/organ/liver/mushroom
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	organ_policy = list(
 		"base" = /obj/item/organ/liver/mushroom,
 		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/regenerative),
@@ -316,6 +355,7 @@
 
 /datum/body_modification/organ_liver_ethereal
 	item_type = /obj/item/organ/liver/ethereal
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	organ_policy = list(
 		"base" = /obj/item/organ/liver/ethereal,
 		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/reinforced),
@@ -329,6 +369,7 @@
 
 /datum/body_modification/organ_liver_crystal
 	item_type = /obj/item/organ/liver/crystal
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	organ_policy = list(
 		"base" = /obj/item/organ/liver/crystal,
 		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/reinforced),
@@ -342,8 +383,12 @@
 
 /datum/body_modification/organ_liver_golem
 	item_type = /obj/item/organ/liver/golem
+	placement_zones = ORGAN_PLACEMENT_TORSO
 	organ_policy = list(
 		"base" = /obj/item/organ/liver/golem,
 		"modifications" = list(/datum/organ_modification/reinforced),
 		"replacements" = list(/obj/item/organ/liver),
 	)
+
+#undef LIVER_FAILURE_TOX_DAMAGE
+#undef LIVER_FAILURE_PAIN_CHANCE

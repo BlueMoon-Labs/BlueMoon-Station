@@ -73,26 +73,26 @@
 	var/list/fixture = ascend_rust_fixture()
 	var/mob/living/carbon/human/user = fixture["user"]
 	var/datum/eldritch_knowledge/final_eldritch/rust_final/finale = fixture["finale"]
-	var/base_mod = user.physiology.heretic_stamina_mod
+	var/base_mod = user.physiology.stamina_mod
 	var/turf/rust = get_step(user, EAST)
 	rust = rust.rust_heretic_act()
 	user.forceMove(rust)
-	TEST_ASSERT_EQUAL(user.physiology.heretic_stamina_mod, base_mod * HERETIC_RUST_ASCENDED_STAMINA_MOD, "Шаг на ржавчину вдвое снижает урон выносливости.")
+	TEST_ASSERT_EQUAL(user.physiology.stamina_mod, base_mod * HERETIC_RUST_ASCENDED_STAMINA_MOD, "Шаг на ржавчину вдвое снижает урон выносливости.")
 	user.forceMove(get_step(rust, NORTH))
-	TEST_ASSERT_EQUAL(user.physiology.heretic_stamina_mod, base_mod, "Уход с ржавчины возвращает множитель.")
+	TEST_ASSERT_EQUAL(user.physiology.stamina_mod, base_mod, "Уход с ржавчины возвращает множитель.")
 	user.forceMove(rust)
 	qdel(finale.ascension_heart)
-	TEST_ASSERT_EQUAL(user.physiology.heretic_stamina_mod, base_mod, "Разбитое сердце снимает сбережение сил.")
+	TEST_ASSERT_EQUAL(user.physiology.stamina_mod, base_mod, "Разбитое сердце снимает сбережение сил.")
 	user.forceMove(get_step(rust, NORTH))
 	user.forceMove(rust)
-	TEST_ASSERT_EQUAL(user.physiology.heretic_stamina_mod, base_mod, "Без сердца ржавчина больше не бережёт силы.")
+	TEST_ASSERT_EQUAL(user.physiology.stamina_mod, base_mod, "Без сердца ржавчина больше не бережёт силы.")
 	var/list/second = ascend_rust_fixture(rust)
 	var/mob/living/carbon/human/other = second["user"]
 	var/datum/eldritch_knowledge/final_eldritch/rust_final/other_finale = second["finale"]
 	other_finale.on_life(other)
-	TEST_ASSERT_EQUAL(other.physiology.heretic_stamina_mod, HERETIC_ASCENDED_STAMINA_MOD * HERETIC_RUST_ASCENDED_STAMINA_MOD, "Второй вознесённый на ржавчине получает оба множителя.")
+	TEST_ASSERT_EQUAL(other.physiology.stamina_mod, HERETIC_ASCENDED_STAMINA_MOD * HERETIC_RUST_ASCENDED_STAMINA_MOD, "Второй вознесённый на ржавчине получает оба множителя.")
 	other_finale.on_body_lose(other)
-	TEST_ASSERT_EQUAL(other.physiology.heretic_stamina_mod, 1, "Потеря тела точно возвращает исходный множитель.")
+	TEST_ASSERT_EQUAL(other.physiology.stamina_mod, 1, "Потеря тела точно возвращает исходный множитель.")
 
 /// Коррозийный вал бьёт врагов в пяти клетках, не трогает дальних и союзников, рушит обычные стены, но не наружные.
 /datum/unit_test/heretic_rust_ascension_wave/Run()

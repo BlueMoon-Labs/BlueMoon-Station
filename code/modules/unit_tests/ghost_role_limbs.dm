@@ -321,13 +321,14 @@
 	eye_prefs.organ_mods = list(ORGAN_SLOT_EYES = "kiroshi")
 	eye_prefs.sanitize_body_mods()
 	TEST_ASSERT_EQUAL(eye_prefs.organ_mods[ORGAN_SLOT_EYES], "kiroshi", "Kiroshi eye choice should survive sanitizing")
-	TEST_ASSERT_EQUAL(eye_prefs.body_mods_cost(), 1, "Оптика Кироши должна стоить одно очко органов")
+	TEST_ASSERT_EQUAL(eye_prefs.organ_modifications_cost(), 1, "Оптика Кироши должна стоить одно очко органов")
 	TEST_ASSERT_EQUAL(eye_prefs.organ_modification_balance(), ORGAN_MODIFICATION_BUDGET - 1, "Оптика Кироши должна оплачиваться из бюджета органов")
 	TEST_ASSERT_EQUAL(eye_prefs.quirk_balance(), BASE_QUIRK_BALANCE, "Оптика Кироши не должна расходовать очки квирков")
 
 	// Старые сохранения с имплантом kiroshi_optics переносятся в выбор глаз.
 	eye_prefs.organ_mods = list()
 	eye_prefs.implant_mods = list("kiroshi_optics" = TRUE)
+	eye_prefs.migrate_legacy_body_mods()
 	eye_prefs.sanitize_body_mods()
 	TEST_ASSERT_NULL(eye_prefs.implant_mods["kiroshi_optics"], "Legacy Kiroshi implant should be migrated")
 	TEST_ASSERT_EQUAL(eye_prefs.organ_mods[ORGAN_SLOT_EYES], "kiroshi", "Legacy Kiroshi implant should become the eye choice")

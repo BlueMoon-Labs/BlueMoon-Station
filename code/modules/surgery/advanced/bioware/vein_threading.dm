@@ -36,7 +36,7 @@
 	mod_type = BIOWARE_CIRCULATION
 /datum/bioware/threaded_veins/on_gain()
 	..()
-	owner.physiology.bleed_mod *= 0.25
+	owner.physiology.set_modifier(src, "threaded_veins", list("bleed_mod" = 0.25))
 /datum/bioware/threaded_veins/on_lose()
 	..()
-	owner.physiology.bleed_mod *= 4
+	owner.physiology?.remove_modifier(src, "threaded_veins")

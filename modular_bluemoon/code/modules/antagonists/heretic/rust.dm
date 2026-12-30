@@ -911,9 +911,9 @@ GLOBAL_LIST_INIT(heretic_rust_wave_sounds, list(
 	if(!owner.physiology)
 		return
 	if(active)
-		owner.physiology.heretic_stamina_mod *= HERETIC_RUST_ASCENDED_STAMINA_MOD
+		owner.physiology.set_modifier(src, "rust_ascension", list("stamina_mod" = HERETIC_RUST_ASCENDED_STAMINA_MOD))
 	else
-		owner.physiology.heretic_stamina_mod /= HERETIC_RUST_ASCENDED_STAMINA_MOD
+		owner.physiology.remove_modifier(src, "rust_ascension")
 
 /datum/component/heretic_rust_ascension/proc/on_moved(mob/living/source, atom/old_loc, movement_dir, forced)
 	SIGNAL_HANDLER
@@ -1354,19 +1354,15 @@ GLOBAL_LIST_INIT(heretic_rust_wave_sounds, list(
 	if(!. || !istype(victim) || !victim.physiology?.armor)
 		return FALSE
 	physiology_ref = WEAKREF(victim.physiology)
-	shift_armor(victim.physiology, -HERETIC_RUST_SCALE_ARMOR)
+	victim.physiology.set_modifier(src, "rust_scale", armor = list("melee" = -HERETIC_RUST_SCALE_ARMOR, "bullet" = -HERETIC_RUST_SCALE_ARMOR, "laser" = -HERETIC_RUST_SCALE_ARMOR, "energy" = -HERETIC_RUST_SCALE_ARMOR))
 	return TRUE
 
 /datum/status_effect/heretic_rust_scale/on_remove()
 	var/datum/physiology/physiology = physiology_ref?.resolve()
 	physiology_ref = null
 	if(physiology?.armor)
-		shift_armor(physiology, HERETIC_RUST_SCALE_ARMOR)
+		physiology.remove_modifier(src, "rust_scale")
 	return ..()
-
-/// Датум брони общий из кэша getArmor(): меняем ссылку, а не поля.
-/datum/status_effect/heretic_rust_scale/proc/shift_armor(datum/physiology/physiology, amount)
-	physiology.armor = physiology.armor.modifyRating(melee = amount, bullet = amount, laser = amount, energy = amount)
 
 #undef HERETIC_RUST_HINT_COLOR
 #undef HERETIC_RUST_HINT_ALPHA

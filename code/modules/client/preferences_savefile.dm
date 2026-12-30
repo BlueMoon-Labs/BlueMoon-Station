@@ -5,7 +5,7 @@
 //	You do not need to raise this if you are adding new values that have sane defaults.
 //	Only raise this value when changing the meaning/format/name/layout of an existing value
 //	where you would want the updater procs below to run
-#define SAVEFILE_VERSION_MAX	98
+#define SAVEFILE_VERSION_MAX	100
 
 /datum/preferences
 	var/tmp/pending_savefile_version
@@ -598,8 +598,21 @@
 		// Старые слоты без поля получали FALSE; новое значение по умолчанию TRUE только для новых персонажей.
 		if((S || document) && isnull(PLAYER_SAVE_VALUE(S, document, "feature_slime_independent_hair")))
 			features["slime_independent_hair"] = FALSE
-	if(current_version < 98)
-		migrate_synthetic_body_mods()
+	if(current_version < 100)
+		all_quirks = SANITIZE_LIST(all_quirks)
+		organ_mods = SANITIZE_LIST(organ_mods)
+		implant_mods = SANITIZE_LIST(implant_mods)
+		migrate_legacy_body_mods(current_version = current_version)
+		// Каждый пресет хранит независимый набор органов и собственный остаток бюджета.
+		if(islist(character_presets))
+			for(var/preset_name in character_presets)
+				var/list/preset = character_presets[preset_name]
+				if(!islist(preset))
+					continue
+				preset["all_quirks"] = SANITIZE_LIST(preset["all_quirks"])
+				preset["organ_mods"] = SANITIZE_LIST(preset["organ_mods"])
+				preset["implant_mods"] = SANITIZE_LIST(preset["implant_mods"])
+				migrate_legacy_body_mods(preset["all_quirks"], preset["organ_mods"], preset["implant_mods"], current_version)
 
 /datum/preferences/proc/load_path(ckey,filename="preferences.sav")
 	if(!ckey)
@@ -2011,10 +2024,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	nif_persistent_data = istext(nif_data) ? nif_data : null
 	var/limbmodstr
 	READ_PLAYER_SAVE(S, document, "modified_limbs", limbmodstr)
-	if(length(limbmodstr))
-		modified_limbs = safe_json_decode(limbmodstr)
-	else
-		modified_limbs = list()
+	load_limb_modifications(istext(limbmodstr) ? safe_json_decode(limbmodstr) : null)
 
 	var/organmodstr
 	READ_PLAYER_SAVE(S, document, "organ_mods", organmodstr)
@@ -2023,15 +2033,16 @@ GLOBAL_VAR(player_save_migration_timer)
 	else
 		organ_mods = list()
 
+	var/placement_data
+	READ_PLAYER_SAVE(S, document, "organ_placements", placement_data)
+	organ_placements = istext(placement_data) ? safe_json_decode(placement_data) : list()
+
 	var/implantmodstr
 	READ_PLAYER_SAVE(S, document, "implant_mods", implantmodstr)
 	if(length(implantmodstr))
 		implant_mods = safe_json_decode(implantmodstr)
 	else
 		implant_mods = list()
-	sanitize_body_mods()
-	drop_locked_body_mods()
-
 	var/tcgcardstr
 	READ_PLAYER_SAVE(S, document, "tcg_cards", tcgcardstr)
 	if(length(tcgcardstr))
@@ -2388,6 +2399,8 @@ GLOBAL_VAR(player_save_migration_timer)
 	//preference updating will handle saving the updated data for us.
 	if(needs_update >= 0)
 		update_character(needs_update, S, document)		//needs_update == savefile_version if we need an update (positive integer)
+	sanitize_body_mods()
+	drop_locked_body_mods()
 
 	//Sanitize
 
@@ -2757,8 +2770,6 @@ GLOBAL_VAR(player_save_migration_timer)
 	splurt_character_pref_load(S, document)
 
 	bluemoon_character_pref_load(S, document)
-	// Вес и остальные настройки слота уже загружены; версия 87 обновляет все слоты при входе.
-	migrate_legacy_body_mods()
 	sanitize_character_presets()
 	loadout_slot = sanitize_num_clamp(loadout_slot, LOADOUT_PRESET_SLOT, MAXIMUM_LOADOUT_SAVES, active_character_preset ? LOADOUT_PRESET_SLOT : initial(loadout_slot), TRUE)
 	if(restore_preset_loadout && active_character_preset)
@@ -3230,6 +3241,8 @@ GLOBAL_VAR(player_save_migration_timer)
 		WRITE_PLAYER_SAVE(S, document, "modified_limbs", safe_json_encode(modified_limbs))
 	if(islist(organ_mods))
 		WRITE_PLAYER_SAVE(S, document, "organ_mods", safe_json_encode(organ_mods))
+	if(islist(organ_placements))
+		WRITE_PLAYER_SAVE(S, document, "organ_placements", safe_json_encode(organ_placements))
 	if(islist(implant_mods))
 		WRITE_PLAYER_SAVE(S, document, "implant_mods", safe_json_encode(implant_mods))
 	WRITE_PLAYER_SAVE(S, document, "chosen_limb_id", chosen_limb_id)

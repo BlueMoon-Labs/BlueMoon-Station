@@ -40,6 +40,7 @@ interface ModsData {
   balance: number;
   organBalance: number;
   organBudget: number;
+  relocationLimit: number;
   anatomy: AnatomyRow[];
   limbs: LimbRow[];
   limbKinds: string[];
@@ -151,7 +152,11 @@ export const ModificationsTab = () => {
           Очки органов: {mods.organBalance} (базовый запас: {mods.organBudget})
         </Box>
       </Box>
-      <AnatomyPreview organs={mods.anatomy || []} />
+      <AnatomyPreview
+        organs={mods.anatomy}
+        relocationLimit={mods.relocationLimit}
+        onMove={(slot, zone) => act('set_organ_placement', { slot, zone })}
+      />
       <Section title="Конечности">
         <Box color="label" mb={1}>
           {mods.prostheticBonus > 0
