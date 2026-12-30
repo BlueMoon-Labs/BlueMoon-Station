@@ -3,6 +3,8 @@ Stabilized extracts:
 	Provides a passive buff to the holder.
 */
 
+#define MAX_STABILIZED_EXTRACTS 2
+
 //To add: Create an effect in crossbreeding/_status_effects.dm with the name "/datum/status_effect/stabilized/[color]"
 //Status effect will automatically be applied while held, and lost on drop.
 
@@ -11,10 +13,7 @@ Stabilized extracts:
 	desc = "It seems inert, but anything it touches glows softly..."
 	effect = "stabilized"
 	icon_state = "stabilized"
-	var/datum/status_effect/linked_effect
-	/// Слабая ссылка на того, кому экстракт выдал эффект. Жёсткая держала тело до
-	/// конца раунда: у поля нет ни Destroy, ни dropped, ни единого чтения.
-	var/datum/weakref/owner_ref
+	var/datum/status_effect/stabilized/linked_effect
 
 /obj/item/slimecross/stabilized/Initialize(mapload)
 	. = ..()
@@ -22,10 +21,14 @@ Stabilized extracts:
 
 /obj/item/slimecross/stabilized/Destroy()
 	STOP_PROCESSING(SSobj,src)
-	owner_ref = null
-	//qdel без обнуления оставлял в поле удалённый эффект
 	QDEL_NULL(linked_effect)
 	return ..()
+
+/obj/item/slimecross/stabilized/examine(mob/user)
+	. = ..()
+	. += span_notice("Одновременно действуют не более [MAX_STABILIZED_EXTRACTS] стабилизированных экстрактов разных цветов.")
+	if(linked_effect?.owner == user)
+		. += span_notice("Этот экстракт сейчас действует на вас.")
 
 /// Контейнер, внутри которого стабилизированный экстракт считается носимым.
 /// Работают только рюкзаки (включая сумки и вещмешки) и модсуит-хранилище:
@@ -34,21 +37,25 @@ Stabilized extracts:
 	return istype(container, /obj/item/storage/backpack) || istype(container, /obj/item/mod/module/storage)
 
 /obj/item/slimecross/stabilized/process()
-	var/mob/living/carbon/human/H = astype(get_held_mob(), /mob/living/carbon/human)
-	if(!H)
+	if(!QDELETED(linked_effect))
+		return PROCESS_KILL
+	var/mob/living/carbon/human/holder = get_held_mob()
+	if(!istype(holder) || QDELETED(holder))
 		return
-	var/effectpath = /datum/status_effect/stabilized
+	// Лишние экстракты продолжают искать свободное место, не вытесняя действующие.
+	var/active_count = 0
+	for(var/datum/status_effect/stabilized/active in holder.status_effects)
+		active_count++
+		if(active.colour == colour || active_count >= MAX_STABILIZED_EXTRACTS)
+			return
 	var/static/list/effects = subtypesof(/datum/status_effect/stabilized)
-	for(var/X in effects)
-		var/datum/status_effect/stabilized/S = X
-		if(initial(S.colour) == colour)
-			effectpath = S
-			break
-	if(!H.has_status_effect(effectpath))
-		var/datum/status_effect/stabilized/S = H.apply_status_effect(effectpath)
-		owner_ref = WEAKREF(H)
-		S.linked_extract = src
-		STOP_PROCESSING(SSobj,src)
+	for(var/datum/status_effect/stabilized/effect_type as anything in effects)
+		if(initial(effect_type.colour) != colour)
+			continue
+		linked_effect = holder.apply_status_effect(effect_type, src)
+		if(linked_effect)
+			return PROCESS_KILL
+		return
 
 /// Returns the mob that is currently holding us if we are in their inventory or inside an allowed container.
 /// Returns null if it's in an invalid location, so that we can check explicitly for null later.
@@ -185,12 +192,7 @@ Stabilized extracts:
 	// Пустой экстракт не должен занимать единственный радужный эффект носителя.
 	if(QDELETED(regencore))
 		return PROCESS_KILL
-	var/mob/living/carbon/human/holder = get_held_mob()
-	if(!istype(holder) || holder.has_status_effect(/datum/status_effect/stabilized/rainbow))
-		return
-	linked_effect = holder.apply_status_effect(/datum/status_effect/stabilized/rainbow, src)
-	if(linked_effect)
-		return PROCESS_KILL
+	return ..()
 
 /obj/item/slimecross/stabilized/rainbow/examine(mob/user)
 	. = ..()
@@ -225,3 +227,5 @@ Stabilized extracts:
 	QDEL_NULL(linked_effect)
 	if(!QDELETED(src))
 		update_appearance(UPDATE_OVERLAYS)
+
+#undef MAX_STABILIZED_EXTRACTS

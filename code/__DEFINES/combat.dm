@@ -265,6 +265,8 @@
 #define EXPLODE_HEAVY 2
 #define EXPLODE_LIGHT 3
 #define EXPLODE_GIB_THRESHOLD 50
+// Сила взрыва меняется для конкретной цели, остальные объекты на клетке получают полный удар.
+#define EXPLOSION_SEVERITY_FOR(target, severity) (((severity) == EXPLODE_DEVASTATE && HAS_TRAIT(target, TRAIT_SEPIA_FROZEN)) ? EXPLODE_HEAVY : (severity))
 
 #define GRENADE_CLUMSY_FUMBLE 1
 #define GRENADE_NONCLUMSY_FUMBLE 2

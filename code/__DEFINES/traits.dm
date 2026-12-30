@@ -602,6 +602,9 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_DUFFEL_CURSE_PROOF "duffel_cursed"
 /// Immune to being afflicted by time stop (spell)
 #define TRAIT_TIME_STOP_IMMUNE "time_stop_immune"
+// Сепия защищает от эпицентра только полностью застывшую цель.
+#define TRAIT_SEPIA_FROZEN "sepia_frozen"
+#define TRAIT_SEPIA_SLOWED "sepia_slowed"
 /// Revenants draining you only get a very small benefit.
 #define TRAIT_WEAK_SOUL "weak_soul"
 /// This mob has no soul

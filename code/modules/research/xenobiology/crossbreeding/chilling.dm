@@ -184,6 +184,7 @@ Chilling extracts:
 	..()
 
 /obj/item/slimecross/chilling/sepia
+	desc = "Останавливает время в квадрате 5×5 на 10 секунд. Связанные союзники и обладатели антимагии сохраняют свободу действий. Вознёсшиеся только замедляются."
 	colour = "sepia"
 	allies = list()
 
@@ -199,7 +200,7 @@ Chilling extracts:
 /obj/item/slimecross/chilling/sepia/do_effect(mob/user)
 	user.visible_message("<span class='warning'>[src] shatters, freezing time itself!</span>")
 	allies -= user //support class
-	new /obj/effect/timestop(get_turf(user), 2, 300, allies)
+	new /obj/effect/timestop/sepia(get_turf(user), null, 10 SECONDS, allies)
 	..()
 
 /obj/item/slimecross/chilling/cerulean
