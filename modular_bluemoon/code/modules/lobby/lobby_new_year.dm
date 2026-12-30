@@ -122,7 +122,7 @@
 			if(minutes > current["minutes"])
 				insert_at = index
 				break
-		top_jobs.Insert(insert_at, list(entry))
+		top_jobs.Insert(insert_at, entry)
 		if(length(top_jobs) > BM_NEW_YEAR_TOP_JOBS)
 			top_jobs.Cut(BM_NEW_YEAR_TOP_JOBS + 1)
 	return list("available" = TRUE, "living_minutes" = living, "ghost_minutes" = ghost, "total_minutes" = living + ghost, "jobs" = top_jobs)
@@ -263,7 +263,6 @@
 	page = replacetext(page, "__BM_JS__", urls["bm_new_year.js"])
 	page = replacetext(page, "__BM_FONT__", urls["bm_new_year_tiny5.ttf"])
 	page = replacetext(page, "__BM_DATA__", bm_new_year_safe_json(data))
-	page = replacetext(page, "__BM_CLOSE__", "?src=[REF(src)];close=1")
 	// Повторяем штатный способ полноэкранного режима, не меняя prefs.fullscreen.
 	if(isnewplayer(owner.mob))
 		owner << output("1", "bm_lobby_browser:bm_suspend_new_year_music")

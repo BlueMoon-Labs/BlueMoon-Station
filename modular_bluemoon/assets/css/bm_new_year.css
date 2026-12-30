@@ -5,13 +5,13 @@
   margin: 0; width: 100vw; height: 100vh; overflow: hidden;
   background: #000; color: #f5eddb; font-family: Georgia, 'Times New Roman', serif;
 }
-.bm-ny-screen button, #bm-ny-skip {
+.bm-ny-screen button {
   font: inherit; color: inherit; cursor: pointer; text-decoration: none;
   border: 0; background: transparent;
   padding: 9px 14px; transition: color 180ms;
 }
-.bm-ny-screen button:hover, #bm-ny-skip:hover { color: #f5d798; }
-.bm-ny-screen button:focus-visible, #bm-ny-skip:focus-visible {
+.bm-ny-screen button:hover { color: #f5d798; }
+.bm-ny-screen button:focus-visible {
   outline: 2px solid #ffdc99; outline-offset: 4px;
 }
 #bm-ny-start:focus, #bm-ny-card:focus, #bm-ny-greeting:focus { outline: none; }
@@ -118,13 +118,7 @@
 .bm-ny-admin-mode #bm-ny-tree-toy { opacity: .3; }
 #bm-ny-gifts { position: absolute; bottom: 0; height: 14%; width: 100%; pointer-events: none; z-index: 4; }
 .bm-ny-gift { position: absolute; object-fit: contain; object-position: center bottom; image-rendering: pixelated; }
-.bm-ny-controls {
-  position: absolute; bottom: 12%; left: 6%; right: 6%; z-index: 9;
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  font: 11px 'Trebuchet MS', Arial, sans-serif;
-}
-#bm-ny-skip { color: #b5ad9e; margin-left: auto; }
-/* До нажатия в центре видны только приглашение и возможность выйти. */
+/* До нажатия в центре видно только приглашение. */
 #bm-ny-garland, #bm-ny-snow, #bm-ny-gifts, .bm-ny-header { opacity: 0; transition: opacity 1600ms ease; }
 .bm-ny-started #bm-ny-garland, .bm-ny-started #bm-ny-snow, .bm-ny-started #bm-ny-gifts, .bm-ny-started .bm-ny-header { opacity: 1; }
 
@@ -165,8 +159,6 @@
   .bm-ny-stat-total-value { font-size: 30px; }
   .bm-ny-stat-role { font-size: 12px; }
   .bm-ny-eyebrow { font-size: 8px; }
-  .bm-ny-controls { bottom: 12%; gap: 5px; font-size: 10px; }
-  .bm-ny-controls button, #bm-ny-skip { padding: 7px; }
   #bm-ny-admin-scene { left: 4%; right: 4%; top: 122px; bottom: 23%; padding: 4px 8px 12px; }
   #bm-ny-greeting { grid-template-columns: 90px minmax(0, 1fr); gap: 12px; }
   .bm-ny-toy { min-height: 100px; }

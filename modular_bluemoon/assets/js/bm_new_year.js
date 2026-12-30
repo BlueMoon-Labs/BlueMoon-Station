@@ -362,8 +362,6 @@
         }
       });
     }
-    document.getElementById('bm-ny-skip').addEventListener('click', (event) => { event.preventDefault(); closeScreen(); });
-    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeScreen(); });
     showPage();
     document.getElementById('bm-ny-start').addEventListener('click', () => {
       if (started || closing) return;
