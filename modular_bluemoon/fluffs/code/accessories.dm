@@ -620,3 +620,24 @@
 		"Houston" = list("icon_state" = "houston_special_coat", "item_state" = "houston_special_coat"),
 		"Fluffy Houston" = list("icon_state" = "fluffy_houston_special_coat", "item_state" = "fluffy_houston_special_coat"),
 	)
+
+/obj/item/modkit/tan_webbing
+	name = "Tan webbing"
+	desc = "A modkit for making an tan version of Webbing."
+	fromitem = list(/obj/item/storage/belt/security/webbing, /obj/item/storage/belt/military)
+
+/obj/item/storage/belt/security/webbing/tan_webbing
+	name = "Tan webbing"
+	desc = "Like regular webbing, but tan."
+	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/accessories.dmi'
+	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/accessories.dmi'
+	icon_state = "tan_webbing"
+	item_state = "tan_webbing"
+
+/obj/item/storage/belt/military/tan_webbing
+	name = "Tan webbing"
+	desc = "Like regular webbing, but tan."
+	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/accessories.dmi'
+	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/accessories.dmi'
+	icon_state = "tan_webbing"
+	item_state = "tan_webbing"

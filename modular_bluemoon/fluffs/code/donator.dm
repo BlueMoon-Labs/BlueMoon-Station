@@ -2986,3 +2986,9 @@
 	slot = ITEM_SLOT_BACKPACK
 	path = /obj/item/clothing/accessory/aic_dogtag
 	ckeywhitelist = list("sawwarrr", "hartty")
+
+/datum/gear/donator/bm/tan_webbing
+	name = "Tan webbing."
+	slot = ITEM_SLOT_BACKPACK
+	path = /obj/item/modkit/tan_webbing
+	ckeywhitelist = list("hartty")
