@@ -958,8 +958,8 @@ const BundlesSection = () => {
               ) : bundle.can_budget ? (
                 <Button
                   color="good"
-                  disabled={(data.department?.balance ?? 0) < bundle.price}
-                  tooltip={`Сразу списать ${formatCredits(bundle.price)} из бюджета`}
+                  disabled={(data.department?.balance ?? 0) + surplusTopup(data, bundle.price) < bundle.price}
+                  tooltip={orderTooltip(data, bundle.price) || `Сразу списать ${formatCredits(bundle.price)} из бюджета`}
                   onClick={() => act('buy_bundle', { uid: bundle.uid })}>
                   Купить пачку
                 </Button>

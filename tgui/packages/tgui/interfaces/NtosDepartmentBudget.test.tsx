@@ -462,6 +462,24 @@ describe('NtosDepartmentBudget', () => {
     expect(text(empty.container)).not.toContain('Скупка для отдела');
   });
 
+  test.each([
+    { id: 'MED', balance: 600, cargo_spare: 1600, canBuy: true },
+    { id: 'MED', balance: 0, cargo_spare: 2200, canBuy: true },
+    { id: 'MED', balance: 600, cargo_spare: 1599, canBuy: false },
+    { id: 'MED', balance: 600, cargo_spare: 0, canBuy: false },
+    { id: 'MED', balance: 2200, cargo_spare: 0, canBuy: true },
+    { id: 'CAR', balance: 600, cargo_spare: 1600, canBuy: false },
+  ])('пачка за 2200: отдел $id, баланс $balance, доплата $cargo_spare, покупка $canBuy', ({ id, balance, cargo_spare, canBuy }) => {
+    const ui = setup({
+      department: { ...base.department!, id, balance, cargo_spare },
+      bundles: [{ uid: 4, partner: 'Вей-Мед', packs: ['Medical Supplies Crate'], full_value: 3000, price: 2200, discount: 27, left: 600, can_budget: 1 }],
+    });
+    const button = ui.getByText('Купить пачку');
+    expect(button.closest('.Button')?.classList.contains('Button--disabled')).toBe(!canBuy);
+    fireEvent.click(button);
+    expect(sent(ui.topic, 'buy_bundle')).toEqual(canBuy ? [{ uid: 4 }] : []);
+  });
+
   test('грант не нужен, когда бюджет на уровне', () => {
     const { container } = setup({ department: { ...base.department!, grant: 0 } });
     expect(text(container)).toContain('не нужен: бюджет не ниже 9 600 кр.');

@@ -312,6 +312,22 @@
 	dying.death()
 	TEST_ASSERT_NULL(dying.buckled, "Мёртвый седок остался на транспорте")
 
+// CI: отказ в посадке оглушённого пассажира не делает пустое моторизованное кресло плотным.
+/datum/unit_test/motorized_wheelchair_rejected_rider_density/Run()
+	var/obj/vehicle/ridden/wheelchair/motorized/chair = allocate(/obj/vehicle/ridden/wheelchair/motorized)
+	var/mob/living/carbon/human/rider = allocate(/mob/living/carbon/human)
+	TEST_ASSERT(!chair.density, "Пустое кресло изначально плотное")
+	TEST_ASSERT(chair.buckle_mob(rider), "Здоровый пассажир не сел в кресло")
+	TEST_ASSERT_EQUAL(rider.buckled, chair, "Здоровый пассажир не остался в кресле")
+	TEST_ASSERT(chair.density, "Занятое кресло не стало плотным")
+	chair.unbuckle_mob(rider)
+	TEST_ASSERT(!chair.density, "После высадки пустое кресло осталось плотным")
+	rider.Stun(1 MINUTES)
+	chair.buckle_mob(rider, force = TRUE)
+	TEST_ASSERT_NULL(rider.buckled, "Оглушённый пассажир остался в кресле после попытки посадки")
+	TEST_ASSERT(!chair.is_occupant(rider), "Отклонённый пассажир остался в списке пассажиров")
+	TEST_ASSERT(!chair.density, "После отказа в посадке пустое кресло стало плотным")
+
 // CI: все виды оглушения высаживают пассажира, но не неудачная попытка оглушить и не обычное замедление.
 /datum/unit_test/vehicle_stunned_rider_dismount/Run()
 	var/obj/vehicle/ridden/scooter/vehicle = allocate(/obj/vehicle/ridden/scooter)
