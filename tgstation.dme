@@ -5685,6 +5685,7 @@
 #include "modular_bluemoon\code\modules\food_and_drinks\recipes\tablecraft\recipes_tg_cuisine.dm"
 #include "modular_bluemoon\code\modules\food_and_drinks\recipes\tablecraft\recipes_vox.dm"
 #include "modular_bluemoon\code\modules\hilbertshotel\hilbertshotel.dm"
+#include "modular_bluemoon\code\modules\hilbertshotel\hotel_item.dm"
 #include "modular_bluemoon\code\modules\hilbertshotel\hotel_room_loading.dm"
 #include "modular_bluemoon\code\modules\hilbertshotel\hotel_room_templates.dm"
 #include "modular_bluemoon\code\modules\hk_droids\body_render.dm"

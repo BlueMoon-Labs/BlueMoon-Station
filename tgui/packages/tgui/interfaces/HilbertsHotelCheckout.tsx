@@ -178,8 +178,8 @@ const CATEGORIES = [
   { icon: 'umbrella-beach', label: 'Beach' },
   { icon: 'satellite', label: 'Station' },
   { icon: 'snowflake', label: 'Winter' },
-  { icon: 'heart', label: 'Special' },
   { icon: 'gem', label: 'Donator' },
+  { icon: 'user-check', label: 'Personal' },
 ];
 
 const RoomCheckIn = ({
@@ -330,13 +330,13 @@ export const CheckoutMenu = (props) => {
       selected_template={data?.selected_template}
     />,
     <RoomsTab
-      key="special"
-      category="Special"
+      key="donator"
+      category="Donator"
       selected_template={data?.selected_template}
     />,
     <RoomsTab
-      key="donator"
-      category="Donator"
+      key="personal"
+      category="Personal"
       selected_template={data?.selected_template}
     />,
   ];
@@ -388,7 +388,7 @@ const RoomsTab = (props) => {
     beach: 'umbrella-beach',
     station: 'satellite',
     winter: 'snowflake',
-    special: 'heart',
+    personal: 'user-check',
     misc: 'shuffle',
     donator: 'gem',
   };
