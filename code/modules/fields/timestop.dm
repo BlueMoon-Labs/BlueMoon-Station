@@ -60,6 +60,9 @@
 /obj/effect/timestop/sepia/ex_act(severity, target, origin)
 	return
 
+/obj/effect/timestop/sepia/wave_ex_act(power, datum/wave_explosion/explosion, dir)
+	return power
+
 /datum/movespeed_modifier/sepia_field
 	multiplicative_slowdown = 2
 

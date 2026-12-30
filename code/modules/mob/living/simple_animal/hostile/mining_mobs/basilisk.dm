@@ -52,20 +52,13 @@
 			OpenFire(target)
 
 /mob/living/simple_animal/hostile/asteroid/basilisk/ex_act(severity, target, origin)
-	switch(severity)
-		if(1)
+	switch(EXPLOSION_SEVERITY_FOR(src, severity))
+		if(EXPLODE_DEVASTATE)
 			gib()
-		if(2)
+		if(EXPLODE_HEAVY)
 			adjustBruteLoss(EXPLOSION_DAMAGE_FOR(src, 140))
-		if(3)
+		if(EXPLODE_LIGHT)
 			adjustBruteLoss(110)
-
-/mob/living/simple_animal/hostile/asteroid/basilisk/wave_ex_act(power, datum/wave_explosion/explosion, dir)
-	. = ..()
-	if(power > EXPLOSION_POWER_NORMAL_MOB_GIB)
-		gib()
-	else
-		adjustBruteLoss(EXPLOSION_POWER_STANDARD_SCALE_MOB_DAMAGE(power, explosion.mob_damage_mod))
 
 //Watcher
 /mob/living/simple_animal/hostile/asteroid/basilisk/watcher
