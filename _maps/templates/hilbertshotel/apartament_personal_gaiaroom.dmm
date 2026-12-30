@@ -8,7 +8,7 @@
 /area/hilbertshotel)
 "b" = (
 /obj/structure/table/wood,
-/obj/machinery/jukebox/soviet_record_player{
+/obj/machinery/jukebox/turntable{
 	pixel_x = 0;
 	pixel_y = 9;
 	layer = 4.1
