@@ -28,6 +28,25 @@
 		TEST_ASSERT(QDELETED(charge) && !QDELETED(extract), "При срабатывании должен расходоваться только заряд.")
 		TEST_ASSERT_NULL(holder.has_status_effect(/datum/status_effect/stabilized/rainbow), "Использованный экстракт продолжает занимать эффект.")
 
+	// Одна зарядка Cerulean должна вывести носителя из крита дважды.
+	var/obj/item/slimecross/regenerative/cerulean/double_charge = allocate(/obj/item/slimecross/regenerative/cerulean)
+	TEST_ASSERT(holder.put_in_hands(double_charge), "Не удалось взять двойной заряд.")
+	extract.attackby(double_charge, holder)
+	if(extract.process() == PROCESS_KILL)
+		STOP_PROCESSING(SSobj, extract)
+	for(var/activation in 1 to 2)
+		var/datum/status_effect/stabilized/rainbow/active_effect = holder.has_status_effect(/datum/status_effect/stabilized/rainbow)
+		TEST_ASSERT_NOTNULL(active_effect, "Нет эффекта перед срабатыванием Cerulean №[activation].")
+		holder.setOxyLoss(holder.maxHealth - holder.crit_threshold + 1)
+		TEST_ASSERT(holder.stat != DEAD && holder.health <= holder.crit_threshold, "Носитель должен быть в крите перед срабатыванием №[activation].")
+		active_effect.tick()
+		TEST_ASSERT(holder.health > holder.crit_threshold, "Cerulean не вывел носителя из крита при срабатывании №[activation].")
+		if(activation == 1)
+			TEST_ASSERT_EQUAL(extract.regencore?.loc, extract, "Второй заряд Cerulean не остался внутри радужного экстракта.")
+			TEST_ASSERT_NULL(holder.get_active_held_item(), "Второй заряд Cerulean попал в руку носителя.")
+	TEST_ASSERT_NULL(extract.regencore, "После двух срабатываний Cerulean радужный экстракт должен быть пуст.")
+	TEST_ASSERT_NULL(holder.has_status_effect(/datum/status_effect/stabilized/rainbow), "После второго срабатывания Cerulean эффект остался активен.")
+
 	// Мёртвого экстракт не оживляет, но и не тратит заряд: он снова сработает после возвращения в крит.
 	var/obj/item/slimecross/regenerative/grey/last_charge = allocate(/obj/item/slimecross/regenerative/grey)
 	TEST_ASSERT(holder.put_in_hands(last_charge), "Не удалось взять последний заряд.")
