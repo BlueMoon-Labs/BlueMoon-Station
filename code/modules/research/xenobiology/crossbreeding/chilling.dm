@@ -303,12 +303,15 @@ Chilling extracts:
 	..()
 
 /obj/item/slimecross/chilling/adamantine
+	desc = "Если наполнить экстракт плазмой и сжать, из него вырастут адамантиновые латы и шлем."
 	colour = "adamantine"
 
 /obj/item/slimecross/chilling/adamantine/do_effect(mob/user)
-	user.visible_message("<span class='notice'>[src] creaks and breaks as it shifts into a heavy set of armor!</span>")
-	new /obj/item/clothing/suit/armor/heavy/adamantine(get_turf(user))
-	..()
+	user.visible_message(span_notice("[src] с треском раскалывается, и из осколков вырастают адамантиновые латы и шлем!"))
+	var/turf/drop_turf = get_turf(user)
+	new /obj/item/clothing/suit/armor/heavy/adamantine(drop_turf)
+	new /obj/item/clothing/head/helmet/adamantine(drop_turf)
+	return ..()
 
 /obj/item/slimecross/chilling/rainbow
 	colour = "rainbow"

@@ -304,7 +304,7 @@ Charged extracts:
 
 /obj/item/slimepotion/spaceproof
 	name = "slime pressurization potion"
-	desc = "Герметизирует одежду, кроме адамантиновой брони. Хватает на два применения."
+	desc = "Герметизирует одежду. Хватает на два применения."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potblue"
 	var/uses = 2
@@ -318,9 +318,6 @@ Charged extracts:
 		return
 	if(!istype(C))
 		to_chat(user, "<span class='warning'>The potion can only be used on clothing!</span>")
-		return
-	if(istype(C, /obj/item/clothing/suit/armor/heavy/adamantine))
-		to_chat(user, span_warning("Зелье стекает с адамантиновой брони. Герметизировать её не получится."))
 		return
 	if(C.min_cold_protection_temperature == SPACE_SUIT_MIN_TEMP_PROTECT && C.clothing_flags & STOPSPRESSUREDAMAGE)
 		to_chat(user, "<span class='warning'>The [C] is already pressure-resistant!</span>")

@@ -3,8 +3,6 @@ Stabilized extracts:
 	Provides a passive buff to the holder.
 */
 
-#define MAX_STABILIZED_EXTRACTS 2
-
 //To add: Create an effect in crossbreeding/_status_effects.dm with the name "/datum/status_effect/stabilized/[color]"
 //Status effect will automatically be applied while held, and lost on drop.
 
@@ -26,7 +24,6 @@ Stabilized extracts:
 
 /obj/item/slimecross/stabilized/examine(mob/user)
 	. = ..()
-	. += span_notice("Одновременно действуют не более [MAX_STABILIZED_EXTRACTS] стабилизированных экстрактов разных цветов.")
 	if(linked_effect?.owner == user)
 		. += span_notice("Этот экстракт сейчас действует на вас.")
 
@@ -42,16 +39,12 @@ Stabilized extracts:
 	var/mob/living/carbon/human/holder = get_held_mob()
 	if(!istype(holder) || QDELETED(holder))
 		return
-	// Лишние экстракты продолжают искать свободное место, не вытесняя действующие.
-	var/active_count = 0
-	for(var/datum/status_effect/stabilized/active in holder.status_effects)
-		active_count++
-		if(active.colour == colour || active_count >= MAX_STABILIZED_EXTRACTS)
-			return
 	var/static/list/effects = subtypesof(/datum/status_effect/stabilized)
 	for(var/datum/status_effect/stabilized/effect_type as anything in effects)
 		if(initial(effect_type.colour) != colour)
 			continue
+		if(holder.has_status_effect(effect_type))
+			return
 		linked_effect = holder.apply_status_effect(effect_type, src)
 		if(linked_effect)
 			return PROCESS_KILL
@@ -232,5 +225,3 @@ Stabilized extracts:
 	QDEL_NULL(linked_effect)
 	if(!QDELETED(src))
 		update_appearance(UPDATE_OVERLAYS)
-
-#undef MAX_STABILIZED_EXTRACTS
