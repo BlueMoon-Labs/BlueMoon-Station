@@ -136,3 +136,10 @@
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/patch.dmi'
 	icon_state = "aic_dogtag"
 	item_state = "aic_dogtag"
+	unique_reskin = list(
+		"Medic" = list("icon_state" = "aic_dogtag", "item_state" = "aic_dogtag"),
+		"Chem" = list("icon_state" = "aic_dogtag_chem", "item_state" = "aic_dogtag_chem"),
+		"Virologist" = list("icon_state" = "aic_dogtag_viro", "item_state" = "aic_dogtag_viro"),
+		"Ripper" = list("icon_state" = "aic_dogtag_ripp", "item_state" = "aic_dogtag_ripp"),
+		"Genetics" = list("icon_state" = "aic_dogtag_gen", "item_state" = "aic_dogtag_gen"),
+	)

@@ -24,25 +24,26 @@
 /obj/structure/artilleryplaceholder/decorative
 	density = FALSE
 
-/obj/machinery/artillerycontrol/ui_interact(mob/user)
-	. = ..()
-	var/dat = "<B>Bluespace Artillery Control:</B><BR>"
-	dat += "Locked on<BR>"
-	dat += "<B>Charge progress: [reload]/[reload_cooldown]:</B><BR>"
-	dat += "<A href='byond://?src=[REF(src)];fire=1'>Open Fire</A><BR>"
-	dat += "Deployment of weapon authorized by <br>Nanotrasen Naval Command<br><br>Remember, friendly fire is grounds for termination of your contract and life.<HR>"
-	var/datum/browser/popup = new(user, "scroll", "Artillery Control")
-	popup.set_content(dat)
-	popup.open()
+/obj/machinery/artillerycontrol/ui_interact(mob/user, datum/tgui/ui)
+	open_simple_menu(user, ui, "Блюспейс-артиллерия")
 
-/obj/machinery/artillerycontrol/Topic(href, href_list)
+/obj/machinery/artillerycontrol/ui_data(mob/user)
+	return list("sections" = list(tgui_menu_section("Управление огнём", list(
+		tgui_menu_row("Заряд", "[reload] / [reload_cooldown]", list(tgui_menu_button("Открыть огонь", "fire", disabled = reload < reload_cooldown)))
+	), "Применение одобрено флотским командованием Nanotrasen. Огонь по своим — основание для расторжения контракта и прекращения жизни.")))
+
+/obj/machinery/artillerycontrol/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
+		return
+	if(action != "fire" || !can_interact(usr) || reload < reload_cooldown)
 		return
 	var/A
 	A = tgui_input_list(usr, "Выберите область обстрела.", "Открыть огонь", GLOB.teleportlocs, A)
-	if(isnull(A))
+	if(isnull(A) || QDELETED(src) || !can_interact(usr) || !usr.canUseTopic(src))
 		return
 	var/area/thearea = GLOB.teleportlocs[A]
+	if(QDELETED(thearea))
+		return
 	if(usr.stat || usr.restrained())
 		return
 	if(reload < reload_cooldown)
@@ -53,6 +54,9 @@
 		var/list/L = list()
 		for(var/turf/T in get_area_turfs(thearea.type))
 			L+=T
+		if(!length(L))
+			return
 		var/loc = pick(L)
 		explosion(loc,explosiondev,explosionmed,explosionlight)
 		reload = 0
+		return TRUE

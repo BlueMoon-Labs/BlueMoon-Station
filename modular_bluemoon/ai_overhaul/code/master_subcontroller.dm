@@ -142,6 +142,12 @@
 		maps += list(floor_data)
 	return list("maps" = maps, "z" = z, "rooms" = rooms)
 
+/obj/machinery/ai/master_subcontroller/update_minimap_assets(mob/user)
+	if(!can_configure(user))
+		return FALSE
+	send_camera_console_map_assets(user, z)
+	return TRUE
+
 /obj/machinery/ai/master_subcontroller/ui_data(mob/user)
 	var/list/modes = list()
 	for(var/area/zone as anything in enabled_areas)

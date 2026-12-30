@@ -238,7 +238,8 @@
 		canSmoothWith = typelist("canSmoothWith", canSmoothWith)
 
 	// apply materials properly from the default custom_materials value
-	set_custom_materials(custom_materials)
+	if(length(custom_materials))
+		set_custom_materials(custom_materials)
 
 	ComponentInitialize()
 
@@ -732,10 +733,10 @@
 				if(0)
 					managed_overlays = null
 				if(1)
-					add_overlay(new_overlays)
+					add_overlay_prepared(new_overlays)
 					managed_overlays = new_overlays[1]
 				else
-					add_overlay(new_overlays)
+					add_overlay_prepared(new_overlays)
 					managed_overlays = new_overlays
 		. |= UPDATE_OVERLAYS
 

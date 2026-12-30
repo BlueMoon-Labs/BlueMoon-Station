@@ -58,6 +58,7 @@
 	flesh_regeneration = 0
 	sanitization = 0
 	bypass_armor = TRUE
+	novariants = TRUE // У набора один спрайт для любого количества применений.
 
 	var/healing_solution_amount = 20
 

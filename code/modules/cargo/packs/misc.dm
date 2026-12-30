@@ -199,6 +199,8 @@
 					/obj/item/circuitboard/computer/arcade/tetris,
 					/obj/item/circuitboard/computer/arcade/minesweeper,
 					/obj/item/circuitboard/computer/arcade/minesweeper,
+					/obj/item/circuitboard/computer/arcade/pong,
+					/obj/item/circuitboard/computer/arcade/pong,
 					/obj/item/circuitboard/computer/slot_machine,
 					/obj/item/circuitboard/computer/slot_machine,
 					/obj/item/circuitboard/computer/slot_machine,

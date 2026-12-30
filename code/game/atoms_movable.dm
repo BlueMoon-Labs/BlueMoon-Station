@@ -148,7 +148,10 @@
 	// Созданное на нижнем этаже стопки обязано сразу встать на смещённые плоскости.
 	// От истинной плоскости: компонент из ComponentInitialize() мог уже переставить атом на этаж (stationloving).
 	if(SSmapping.max_plane_offset)
-		SET_PLANE_IMPLICIT(src, PLANE_TO_TRUE(plane))
+		var/true_plane = SSmapping.plane_offset_to_true?["[plane]"]
+		if(isnull(true_plane))
+			true_plane = plane
+		SET_PLANE_IMPLICIT(src, true_plane)
 	if(length(GLOB.antag_training_z))
 		var/turf/spot = get_turf(src)
 		if(spot && GLOB.antag_training_z[spot.z])
@@ -1205,34 +1208,41 @@
 
 ///Register a cleanable/remains/ground-trash atom in the service-bot grid.
 /atom/movable/proc/become_cleanbot_targetable()
-	if(important_recursive_contents && (src in important_recursive_contents[RECURSIVE_CONTENTS_CLEANBOT_TARGETS]))
+	register_grid_target(SPATIAL_GRID_CONTENTS_TYPE_CLEANBOT_TARGETS)
+
+// Контейнер при движении переносит цели вместе с собой.
+/atom/movable/proc/register_grid_target(channel)
+	if(important_recursive_contents && (src in important_recursive_contents[channel]))
 		return
 
 	for(var/atom/movable/movable_loc as anything in get_nested_locs(src) + src)
 		LAZYINITLIST(movable_loc.important_recursive_contents)
 		var/list/recursive_contents = movable_loc.important_recursive_contents
-		if(!length(recursive_contents[RECURSIVE_CONTENTS_CLEANBOT_TARGETS]))
-			SSspatial_grid.add_grid_awareness(movable_loc, SPATIAL_GRID_CONTENTS_TYPE_CLEANBOT_TARGETS)
-		LAZYINITLIST(recursive_contents[RECURSIVE_CONTENTS_CLEANBOT_TARGETS])
-		recursive_contents[RECURSIVE_CONTENTS_CLEANBOT_TARGETS] |= src
+		if(!length(recursive_contents[channel]))
+			SSspatial_grid.add_grid_awareness(movable_loc, channel)
+		LAZYINITLIST(recursive_contents[channel])
+		recursive_contents[channel] |= src
 
-	SSspatial_grid.add_grid_membership(src, get_turf(src), SPATIAL_GRID_CONTENTS_TYPE_CLEANBOT_TARGETS)
+	SSspatial_grid.add_grid_membership(src, get_turf(src), channel)
 
 ///Remove a service-bot target from both its cell and nested-loc bookkeeping.
 /atom/movable/proc/lose_cleanbot_targetable()
-	if(!important_recursive_contents || !(src in important_recursive_contents[RECURSIVE_CONTENTS_CLEANBOT_TARGETS]))
+	unregister_grid_target(SPATIAL_GRID_CONTENTS_TYPE_CLEANBOT_TARGETS)
+
+/atom/movable/proc/unregister_grid_target(channel)
+	if(!important_recursive_contents || !(src in important_recursive_contents[channel]))
 		return
 
-	SSspatial_grid.remove_grid_membership(src, get_turf(src), SPATIAL_GRID_CONTENTS_TYPE_CLEANBOT_TARGETS)
+	SSspatial_grid.remove_grid_membership(src, get_turf(src), channel)
 
 	for(var/atom/movable/movable_loc as anything in get_nested_locs(src) + src)
 		var/list/recursive_contents = movable_loc.important_recursive_contents
 		if(!recursive_contents)
 			continue
-		recursive_contents[RECURSIVE_CONTENTS_CLEANBOT_TARGETS] -= src
-		if(!length(recursive_contents[RECURSIVE_CONTENTS_CLEANBOT_TARGETS]))
-			SSspatial_grid.remove_grid_awareness(movable_loc, SPATIAL_GRID_CONTENTS_TYPE_CLEANBOT_TARGETS)
-		ASSOC_UNSETEMPTY(recursive_contents, RECURSIVE_CONTENTS_CLEANBOT_TARGETS)
+		recursive_contents[channel] -= src
+		if(!length(recursive_contents[channel]))
+			SSspatial_grid.remove_grid_awareness(movable_loc, channel)
+		ASSOC_UNSETEMPTY(recursive_contents, channel)
 		UNSETEMPTY(movable_loc.important_recursive_contents)
 
 ///при логине: прописать моба в CLIENTS-канал грида и вложенных locs

@@ -361,7 +361,10 @@ GLOBAL_LIST_EMPTY(teleportlocs)
 		return
 	update_areasize()
 	var/list/areas_in_z = SSmapping.areas_in_z
-	for(var/floor_z in floors)
+	for(var/floor_key in floors)
+		var/floor_z = isnum(floor_key) ? floor_key : text2num(floor_key)
+		if(isnull(floor_z))
+			continue
 		if(floor_z in z_levels)
 			continue
 		z_levels += floor_z

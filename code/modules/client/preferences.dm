@@ -1767,8 +1767,10 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 /// Resets the client's keybindings. Asks them for which
 /datum/preferences/proc/force_reset_keybindings()
-	var/choice = tgalert(parent.mob, "Your basic keybindings need to be reset, emotes will remain as before. Would you prefer 'hotkey' or 'classic' mode?", "Reset keybindings", "Hotkey", "Classic")
-	hotkeys = (choice != "Classic")
+	var/choice = tgui_alert(parent.mob, "Базовые назначения клавиш требуют сброса; эмоции сохранятся. Выберите раскладку.", "Сброс клавиш", list("Горячие клавиши", "Классика"))
+	if(QDELETED(src) || !parent)
+		return
+	hotkeys = (choice != "Классика")
 	force_reset_keybindings_direct(hotkeys)
 
 /// Does the actual reset

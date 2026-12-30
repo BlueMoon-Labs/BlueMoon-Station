@@ -125,6 +125,7 @@
 		ship = new /datum/map_template/shuttle/hunter/russian
 	else
 		ship = new /datum/map_template/shuttle/hunter/bounty
+	ship.ensure_size()
 	var/x = rand(TRANSITIONEDGE,world.maxx - TRANSITIONEDGE - ship.width)
 	var/y = rand(TRANSITIONEDGE,world.maxy - TRANSITIONEDGE - ship.height)
 	var/z = SSmapping.empty_space.z_value

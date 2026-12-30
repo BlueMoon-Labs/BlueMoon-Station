@@ -247,6 +247,12 @@
 	icon_state = "generic"
 	build_path = /obj/machinery/computer/arcade/snake
 
+/obj/item/circuitboard/computer/arcade/pong
+	name = "Pong (Computer Board)"
+	desc = "Плата игрового автомата с пинг-понгом и призами за победу."
+	icon_state = "generic"
+	build_path = /obj/machinery/computer/arcade/pong
+
 /obj/item/circuitboard/computer/holodeck// Not going to let people get this, but it's just here for future
 	name = "Holodeck Control (Computer Board)"
 	icon_state = "generic"

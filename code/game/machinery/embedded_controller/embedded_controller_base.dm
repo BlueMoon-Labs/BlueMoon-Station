@@ -34,14 +34,11 @@
 		QDEL_NULL(program)
 	. = ..()
 
-/obj/machinery/embedded_controller/ui_interact(mob/user)
-	. = ..()
-	user.set_machine(src)
-	var/datum/browser/popup = new(user, "computer", name) // Set up the popup browser window
-	popup.set_content(return_text())
-	popup.open()
+/obj/machinery/embedded_controller/ui_interact(mob/user, datum/tgui/ui)
+	open_simple_menu(user, ui, name)
 
-/obj/machinery/embedded_controller/proc/return_text()
+/obj/machinery/embedded_controller/ui_data(mob/user)
+	return list("sections" = list(tgui_menu_section("Контроллер", list(), "Программа управления не загружена.")))
 
 /obj/machinery/embedded_controller/proc/post_signal(datum/signal/signal, comm_line)
 	return FALSE
@@ -50,16 +47,21 @@
 	if(istype(signal) && program)
 		program.receive_signal(signal)
 
-/obj/machinery/embedded_controller/Topic(href, href_list)
+/obj/machinery/embedded_controller/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
 		return FALSE
-
-	if(program)
-		program.receive_user_command(href_list["command"])
+	if(!can_interact(usr) || !usr.canUseTopic(src) || action != "command")
+		return
+	var/command = params["command"]
+	var/list/allowed_commands = list()
+	if(istype(src, /obj/machinery/embedded_controller/radio/simple_vent_controller))
+		allowed_commands = list("vent_inactive", "vent_pump", "vent_clear")
+	else if(istype(src, /obj/machinery/embedded_controller/radio/airlock_controller))
+		allowed_commands = list("cycle_closed", "cycle_exterior", "cycle_interior", "abort")
+	if(program && (command in allowed_commands))
+		program.receive_user_command(command)
 		addtimer(CALLBACK(program, TYPE_PROC_REF(/datum/computer/file/embedded_program, process)), 5)
-
-	usr.set_machine(src)
-	addtimer(CALLBACK(src, PROC_REF(updateDialog)), 5)
+		return TRUE
 
 /obj/machinery/embedded_controller/process()
 	if(program)

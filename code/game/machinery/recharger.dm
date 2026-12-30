@@ -185,7 +185,7 @@
 
 		if(istype(charging, /obj/item/ammo_box/magazine/mws_mag))
 			var/obj/item/ammo_box/magazine/mws_mag/R = charging
-			for(var/B in R.stored_ammo)
+			for(var/B in R.ammo_list())
 				var/obj/item/ammo_casing/mws_batt/batt = B
 				if(batt.cell.charge < batt.cell.maxcharge)
 					batt.cell.give(batt.cell.chargerate * recharge_coeff)

@@ -119,6 +119,11 @@
 	data["maps"] = camera_console_map_data(device_turf?.z)
 	return data
 
+/datum/computer_file/program/secureye/update_minimap_assets(mob/user)
+	var/turf/device_turf = get_turf(computer) || get_turf(user)
+	send_camera_console_map_assets(user, device_turf?.z)
+	return TRUE
+
 /datum/computer_file/program/secureye/ui_act(action, params)
 	. = ..()
 	if(.)

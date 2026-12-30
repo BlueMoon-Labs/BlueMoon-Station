@@ -17,6 +17,9 @@
 		chambered = magazine.get_round(1)
 	else
 		chambered = magazine.stored_ammo[1]
+		if(ispath(chambered))
+			chambered = new chambered(magazine)
+			magazine.stored_ammo[1] = chambered
 
 /obj/item/gun/ballistic/revolver/shoot_with_empty_chamber(mob/living/user as mob|obj)
 	..()
@@ -515,8 +518,7 @@
 		if(shot.cell.charge >= shot.e_cost)
 			shot.chargeshot()
 		else
-			for(var/B in magazine.stored_ammo)
-				var/obj/item/ammo_casing/mws_batt/other_batt = B
+			for(var/obj/item/ammo_casing/mws_batt/other_batt as anything in magazine.ammo_list())
 				if(istype(other_batt,shot) && other_batt.cell.charge >= other_batt.e_cost)
 					switch_to(other_batt, user)
 					break
@@ -536,7 +538,7 @@
 	if(!chambered)
 		return
 
-	var/list/stored_ammo = magazine.stored_ammo
+	var/list/stored_ammo = magazine.ammo_list()
 
 	if(stored_ammo.len == 1)
 		return //silly you.
@@ -642,7 +644,11 @@
 	src.chambered = null
 	if(src.magazine && src.magazine.stored_ammo && src.magazine.stored_ammo.len)
 		for(var/i = src.magazine.stored_ammo.len; i > 0; i--)
-			var/obj/item/ammo_casing/CB = src.magazine.stored_ammo[i]
+			var/entry = src.magazine.stored_ammo[i]
+			if(ispath(entry))
+				entry = new entry(src.magazine)
+				src.magazine.stored_ammo[i] = entry
+			var/obj/item/ammo_casing/CB = entry
 			if(CB)
 				src.magazine.stored_ammo[i] = null
 				CB.forceMove(src.drop_location())
@@ -653,7 +659,11 @@
 	if(offhand_rev && offhand_rev.magazine && offhand_rev.magazine.stored_ammo && offhand_rev.magazine.stored_ammo.len)
 		offhand_rev.chambered = null
 		for(var/i = offhand_rev.magazine.stored_ammo.len; i > 0; i--)
-			var/obj/item/ammo_casing/CB = offhand_rev.magazine.stored_ammo[i]
+			var/entry = offhand_rev.magazine.stored_ammo[i]
+			if(ispath(entry))
+				entry = new entry(offhand_rev.magazine)
+				offhand_rev.magazine.stored_ammo[i] = entry
+			var/obj/item/ammo_casing/CB = entry
 			if(CB)
 				offhand_rev.magazine.stored_ammo[i] = null
 				CB.forceMove(offhand_rev.drop_location())

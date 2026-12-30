@@ -515,31 +515,34 @@
 	borg.mind.remove_antags_for_borging(mmi)
 
 /obj/item/robot_suit/proc/Interact(mob/user)
-			var/t1 = "Designation: <A href='?src=[REF(src)];Name=1'>[(created_name ? "[created_name]" : "Default Cyborg")]</a><br>\n"
-			t1 += "Master AI: <A href='?src=[REF(src)];Master=1'>[(forced_ai ? "[forced_ai.name]" : "Automatic")]</a><br><br>\n"
+	ui_interact(user)
 
-			t1 += "LawSync Port: <A href='?src=[REF(src)];Law=1'>[(lawsync ? "Open" : "Closed")]</a><br>\n"
-			t1 += "Законы позитронки: выбираются при установке; гост-роли могут вводить свои законы.<br>\n"
-			t1 += "AI Connection Port: <A href='?src=[REF(src)];AI=1'>[(aisync ? "Open" : "Closed")]</a><br>\n"
-			t1 += "Servo Motor Functions: <A href='?src=[REF(src)];Loco=1'>[(locomotion ? "Unlocked" : "Locked")]</a><br>\n"
-			t1 += "Panel Lock: <A href='?src=[REF(src)];Panel=1'>[(panel_locked ? "Engaged" : "Disengaged")]</a><br>\n"
-			var/datum/browser/popup = new(user, "robotdebug", "Cyborg Boot Debug", 310, 220)
-			popup.set_content(t1)
-			popup.open()
+/obj/item/robot_suit/ui_interact(mob/user, datum/tgui/ui)
+	open_simple_menu(user, ui, "Настройка рамы киборга")
 
-/obj/item/robot_suit/Topic(href, href_list)
-	if(!isliving(usr) || usr.incapacitated() || !Adjacent(usr))
+/obj/item/robot_suit/ui_data(mob/user)
+	return list("sections" = list(tgui_menu_section("Параметры киборга", list(
+		tgui_menu_row("Обозначение", created_name || "Default Cyborg", list(tgui_menu_button("Изменить", "Name"))),
+		tgui_menu_row("Ведущий ИИ", forced_ai?.name || "Автоматически", list(tgui_menu_button("Выбрать", "Master"))),
+		tgui_menu_row("Синхронизация законов", lawsync ? "Включена" : "Отключена", list(tgui_menu_button("Переключить", "Law"))),
+		tgui_menu_row("Связь с ИИ", aisync ? "Включена" : "Отключена", list(tgui_menu_button("Переключить", "AI"))),
+		tgui_menu_row("Сервоприводы", locomotion ? "Разблокированы" : "Заблокированы", list(tgui_menu_button("Переключить", "Loco"))),
+		tgui_menu_row("Замок панели", panel_locked ? "Закрыт" : "Открыт", list(tgui_menu_button("Переключить", "Panel")))
+	), "Законы позитронного мозга выбираются при установке; гост-роли могут вводить свои законы.")))
+
+/obj/item/robot_suit/proc/can_configure_frame(mob/user)
+	if(!isliving(user) || user.incapacitated() || !Adjacent(user))
+		return FALSE
+	var/obj/item/tool = user.get_active_held_item()
+	return tool?.tool_behaviour == TOOL_MULTITOOL
+
+/obj/item/robot_suit/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(..() || !can_configure_frame(usr))
 		return
 
-	var/mob/living/living_user = usr
-	var/obj/item/item_in_hand = living_user.get_active_held_item()
-	if(!item_in_hand || item_in_hand.tool_behaviour != TOOL_MULTITOOL)
-		to_chat(living_user, "<span class='warning'>You need a multitool!</span>")
-		return
-
-	if(href_list["Name"])
+	if(action == "Name")
 		var/entered_name = tgui_input_text(usr, "Введите новое обозначение. Пустое поле восстанавливает значение по умолчанию.", "Отладка киборга", src.created_name, trim_input = FALSE)
-		if(isnull(entered_name))
+		if(isnull(entered_name) || QDELETED(src) || !can_configure_frame(usr))
 			return
 		var/new_name = reject_bad_name(entered_name, 1)
 		if(!in_range(src, usr) && src.loc != usr)
@@ -550,19 +553,22 @@
 			created_name = ""
 		log_game("[key_name(usr)] renamed [src] ([REF(src)]) to [created_name].")
 
-	else if(href_list["Master"])
-		forced_ai = select_active_ai(usr)
+	else if(action == "Master")
+		var/mob/living/silicon/ai/selected_ai = select_active_ai(usr)
+		if(QDELETED(src) || !can_configure_frame(usr) || QDELETED(selected_ai))
+			return
+		forced_ai = selected_ai
 		if(!forced_ai)
 			to_chat(usr, "<span class='error'>No active AIs detected.</span>")
 
-	else if(href_list["Law"])
+	else if(action == "Law")
 		lawsync = !lawsync
-	else if(href_list["AI"])
+	else if(action == "AI")
 		aisync = !aisync
-	else if(href_list["Loco"])
+	else if(action == "Loco")
 		locomotion = !locomotion
-	else if(href_list["Panel"])
+	else if(action == "Panel")
 		panel_locked = !panel_locked
 
 	add_fingerprint(usr)
-	Interact(usr)
+	return TRUE

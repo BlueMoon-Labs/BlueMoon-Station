@@ -8,8 +8,12 @@
 /obj/item/ammo_box/magazine/internal/shot/ammo_count(countempties = 1)
 	if (!countempties)
 		var/boolets = 0
-		for(var/obj/item/ammo_casing/bullet in stored_ammo)
-			if(bullet.BB)
+		for(var/entry as anything in stored_ammo)
+			if(ispath(entry))
+				boolets++
+				continue
+			var/obj/item/ammo_casing/bullet = entry
+			if(bullet && bullet.BB)
 				boolets++
 		return boolets
 	else
