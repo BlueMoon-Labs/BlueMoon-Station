@@ -382,16 +382,31 @@ describe('NtosDepartmentBudget', () => {
     expect(ordersItself({ ...data, department: { ...base.department!, balance: 1500, reserve: 800 } }, { staple: 1 }, 800)).toBe(false);
   });
 
-  test('заказ главы: недостающее до доли цены доплатит излишек снабжения, больше доли или без излишка - нет', () => {
+  test('заказ главы: бюджет снабжения покрывает всю недостачу, но не уходит в минус', () => {
     const department = { ...base.department!, id: 'SEC', balance: 600, cargo_spare: 500 };
-    const data = { ...base, surplus_topup_share: 50, department } as BudgetData;
+    const data = { ...base, department } as BudgetData;
     expect(surplusTopup(data, 1000)).toBe(400);
-    expect(orderTooltip(data, 1000)!.replace(/\u00a0/g, ' ')).toBe('В бюджете 600 кр.: недостающие 400 кр. доплатит излишек снабжения');
-    expect(surplusTopup({ ...data, department: { ...department, balance: 400 } }, 1000)).toBe(0);
+    expect(orderTooltip(data, 1000)!.replace(/\u00a0/g, ' ')).toBe('В бюджете 600 кр.: недостающие 400 кр. доплатит бюджет снабжения');
+    expect(surplusTopup({ ...data, department: { ...department, balance: 0, cargo_spare: 1000 } }, 1000)).toBe(1000);
+    expect(surplusTopup({ ...data, department: { ...department, balance: 400, cargo_spare: 600 } }, 1000)).toBe(600);
     expect(surplusTopup({ ...data, department: { ...department, cargo_spare: 300 } }, 1000)).toBe(0);
-    expect(orderTooltip({ ...data, department: { ...department, cargo_spare: 300 } }, 1000)!.replace(/\u00a0/g, ' ')).toContain('доплачивает до 50% цены, сейчас свободно 300 кр.');
+    expect(orderTooltip({ ...data, department: { ...department, cargo_spare: 300 } }, 1000)!.replace(/\u00a0/g, ' ')).toContain('покрывает всю недостачу, сейчас доступно 300 кр.');
     expect(surplusTopup({ ...data, department: { ...department, id: 'CAR' } }, 1000)).toBe(0);
     expect(orderTooltip(data, 500)).toBeUndefined();
+  });
+
+  test('консоль: сотрудник выбирает чужой отдел и решает его заявки, но не получает функции главы', () => {
+    const ui = setup({ can_manage: 0, is_staff: 0, can_switch: 1, staff: [], requests: [{ ...base.requests![0], can_decide: 1 }] }, true);
+    fireEvent.click(ui.getByText('Наука'));
+    expect(sent(ui.topic, 'select_department')).toEqual([{ id: 'SCI' }]);
+    fireEvent.click(ui.getByText('Заявки'));
+    fireEvent.click(ui.getByText('Одобрить'));
+    fireEvent.click(ui.getByText('Отклонить'));
+    expect(sent(ui.topic, 'approve')).toEqual([{ uid: 5 }]);
+    expect(sent(ui.topic, 'deny')).toEqual([{ uid: 5 }]);
+    fireEvent.click(ui.getByText('Обзор'));
+    expect(ui.queryByText('Премия')).toBeNull();
+    expect(ui.queryByText('Запросить')).toBeNull();
   });
 
   test('на что тратить бюджет: советы и "нужно сейчас" с кнопкой', () => {
@@ -500,7 +515,8 @@ describe('NtosDepartmentBudget', () => {
     const content = text(container);
     expect(content).toContain('Решает сейчас');
     expect(content).toContain('Ждёт 12 мин. Решает ИИ; через 8 мин. без решения перейдёт и начальнику снабжения.');
-    expect(content).toContain('Решают глава отдела, ГП и капитан');
+    expect(content).toContain('На консоли бюджета все сотрудники станции могут выбирать любой отдел и одобрять или отклонять его заявки.');
+    expect(content).toContain('Также решают глава отдела, ГП и капитан');
     fireEvent.click(getByText('Копить'));
     expect(sent(topic, 'set_goal')).toEqual([{ pack: '/datum/supply_pack/medical/surgery' }]);
   });

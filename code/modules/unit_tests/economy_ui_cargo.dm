@@ -231,7 +231,7 @@
 	for(var/obj/item/paper/requisition in get_turf(console))
 		qdel(requisition)
 
-/// Консоль запросов кладёт заявку с причиной из окна в очередь заявок.
+// CI: сотрудник любого отдела подаёт и одобряет общие заявки, но не получает управление шаттлом и корзиной.
 /datum/unit_test/economy_ui_cargo/request_console/Run()
 	var/obj/machinery/computer/cargo/request/console = allocate(/obj/machinery/computer/cargo/request)
 	var/mob/living/carbon/human/doctor = make_staff(ACCOUNT_MED, list(ACCESS_MEDICAL))
@@ -241,8 +241,16 @@
 	TEST_ASSERT_EQUAL(length(SSshuttle.shoppinglist), 0, "Консоль запросов не кладёт в корзину")
 	var/datum/supply_order/request = SSshuttle.requestlist[1]
 	TEST_ASSERT_EQUAL(request.reason, "Ремонт палаты", "Причина из окна без разметки")
-	press(doctor, console, "approve", list("id" = "[request.id]"))
-	TEST_ASSERT(request in SSshuttle.requestlist, "Консоль запросов одобрила заявку")
+	var/mob/living/carbon/human/engineer = make_staff(ACCOUNT_ENG, list(ACCESS_ENGINE))
+	TEST_ASSERT(console.ui_data(engineer)["can_approve_requests"], "Консоль не разрешает сотруднику другого отдела одобрение")
+	var/mob/living/carbon/human/visitor = allocate(/mob/living/carbon/human)
+	press(visitor, console, "approve", list("id" = "[request.id]"))
+	TEST_ASSERT(request in SSshuttle.requestlist, "Без счёта сотрудника заявку одобрили")
+	press(engineer, console, "approve", list("id" = "[request.id]"))
+	TEST_ASSERT(request in SSshuttle.shoppinglist, "Инженер не одобрил общую заявку медика")
+	TEST_ASSERT(!(request in SSshuttle.requestlist), "Одобренная заявка осталась ждать решения")
+	press(engineer, console, "remove", list("id" = "[request.id]"))
+	TEST_ASSERT(request in SSshuttle.shoppinglist, "Консоль заявок разрешила менять корзину")
 	var/datum/trade_partner/traders = SSmarket.get_partner("free_traders")
 	traders.unlocked = TRUE
 	console.emag_act(doctor)

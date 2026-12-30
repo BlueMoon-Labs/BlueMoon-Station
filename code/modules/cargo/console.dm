@@ -30,11 +30,11 @@
 
 /obj/machinery/computer/cargo/request
 	name = "supply request console"
-	desc = "Консоль заявок: здесь экипаж просит снабжение заказать пак или заказывает его на свой счёт. Пак из каталога своего отдела уходит заявкой отделу и оплачивается бюджетом отдела."
+	desc = "Консоль заявок: здесь экипаж подаёт и одобряет заявки снабжению или заказывает товар на свой счёт. Пак из каталога своего отдела уходит заявкой отделу и оплачивается бюджетом отдела."
 	icon_screen = "request"
 	circuit = /obj/item/circuitboard/computer/cargo/request
 	can_send = FALSE
-	can_approve_requests = FALSE
+	can_approve_requests = TRUE
 	requestonly = TRUE
 
 /obj/machinery/computer/cargo/Initialize(mapload)
@@ -89,7 +89,7 @@
 	data["self_paid"] = self_paid
 	data["can_send"] = can_send
 	data["can_edit_cart"] = can_send
-	data["can_approve_requests"] = can_approve_requests
+	data["can_approve_requests"] = can_approve_requests && (econ_account_of(user)?.department_id in SSeconomy.departments)
 	data["budget_request"] = requestonly ? econ_budget_request_ui(user) : null
 	data["message"] = econ_cargo_message(blockade_warning, has_contraband_permit())
 	return data
@@ -272,7 +272,7 @@
 			SSshuttle.shoppinglist.Cut()
 			. = TRUE
 		if("approve")
-			if(!can_approve_requests)
+			if(!can_approve_requests || !(econ_account_of(usr)?.department_id in SSeconomy.departments))
 				return
 			var/id = text2num(params["id"])
 			for(var/datum/supply_order/SO in SSshuttle.requestlist)
@@ -282,7 +282,7 @@
 					. = TRUE
 					break
 		if("deny")
-			if(!can_approve_requests)
+			if(!can_approve_requests || !(econ_account_of(usr)?.department_id in SSeconomy.departments))
 				return
 			var/id = text2num(params["id"])
 			for(var/datum/supply_order/SO in SSshuttle.requestlist)

@@ -285,7 +285,7 @@
 	QDEL_LIST(SSeconomy.treasury_requests)
 	SSeconomy.treasury_requests = saved_requests
 
-/// Отмена заказа, оплаченного с доплатой снабжения, возвращает доплату снабжению, а остальное - отделу; глава отдела без денег снабжение не трогает.
+// CI: отмена заказа возвращает доплату снабжению, а остальное отделу; при нехватке в обоих бюджетах деньги не двигаются.
 /datum/unit_test/economy_catalog/request_handoff_topup_cancel/Run()
 	var/datum/economy_department/security = SSeconomy.get_department(ACCOUNT_SEC)
 	var/datum/economy_department/cargo = SSeconomy.get_department(ACCOUNT_CAR)
@@ -297,12 +297,13 @@
 	var/price = round(econ_pack_price(arms))
 	var/have = round(price / 3)
 	econ_test_set_balance(security.account, have)
-	econ_test_set_balance(cargo.account, price)
+	econ_test_set_balance(cargo.account, price - have - 1)
 	var/datum/econ_request/guns = security.submit_request(arms, officer, "Арсенал")
 	guns.created -= SSeconomy.settings.request_handoff_minutes MINUTES
 	security.hand_off_stale_requests()
-	TEST_ASSERT(!security.approve(guns, hos), "ГСБ без денег в бюджете заявку не одобряет")
-	TEST_ASSERT_EQUAL(cargo.account.account_balance, price, "Решение главы снабжение не тронуло")
+	TEST_ASSERT(!security.approve(guns, hos), "При нехватке в обоих бюджетах заявку не одобрить")
+	TEST_ASSERT_EQUAL(cargo.account.account_balance, price - have - 1, "Отказ снабжение не тронул")
+	econ_test_set_balance(cargo.account, price)
 	var/list/before = SSshuttle.shoppinglist.Copy()
 	TEST_ASSERT(security.approve(guns, qm), "Начальник снабжения одобрил с доплатой")
 	var/list/placed = SSshuttle.shoppinglist - before
@@ -314,7 +315,7 @@
 	TEST_ASSERT_EQUAL(security.account.account_balance, have, "Отдел получил назад своё")
 	TEST_ASSERT_EQUAL(cargo.account.account_balance, price, "Снабжение получило назад доплату")
 
-/// Переданную снабжению заявку отделу без денег одобряет капитан: недостающее доплачивает бюджет снабжения, как при решении начальника снабжения. Не переданную - нет.
+// CI: капитан получает доплату снабжения, а при нехватке денег в обоих бюджетах заявка остаётся ждать.
 /datum/unit_test/economy_catalog/request_handoff_topup_captain/Run()
 	var/datum/economy_department/security = SSeconomy.get_department(ACCOUNT_SEC)
 	var/datum/economy_department/cargo = SSeconomy.get_department(ACCOUNT_CAR)
@@ -326,13 +327,14 @@
 	var/have = round(price / 3)
 	var/shortfall = price - have
 	econ_test_set_balance(security.account, have)
-	econ_test_set_balance(cargo.account, price)
+	econ_test_set_balance(cargo.account, shortfall - 1)
 	var/datum/econ_request/guns = security.submit_request(arms, officer, "Арсенал")
 	TEST_ASSERT_EQUAL(guns?.status, ECON_REQUEST_PENDING, "Заявка СБ ждёт решения")
 	var/datum/computer_file/program/department_budget/app = allocate(/datum/computer_file/program/department_budget)
 	var/refused = budget_press(app, captain, "approve", list("uid" = guns.uid, "department" = ACCOUNT_SEC))
-	TEST_ASSERT_EQUAL(guns.status, ECON_REQUEST_PENDING, "До передачи снабжению капитан без денег в бюджете отдела не одобряет: [refused]")
-	TEST_ASSERT_EQUAL(cargo.account.account_balance, price, "До передачи снабжение не доплачивает")
+	TEST_ASSERT_EQUAL(guns.status, ECON_REQUEST_PENDING, "При нехватке денег в обоих бюджетах заявка ждёт: [refused]")
+	TEST_ASSERT_EQUAL(cargo.account.account_balance, shortfall - 1, "Отказ не списал деньги снабжения")
+	econ_test_set_balance(cargo.account, price)
 	guns.created -= SSeconomy.settings.request_handoff_minutes MINUTES
 	security.hand_off_stale_requests()
 	TEST_ASSERT(findtext(security.request_outlook(guns), "недостающие [shortfall] кр. доплатит бюджет снабжения"), "Окно обещает доплату и при капитане: [security.request_outlook(guns)]")
@@ -373,38 +375,30 @@
 	TEST_ASSERT_EQUAL(guns.cargo_topup, shortfall, "Доплата - недостача заявки")
 	TEST_ASSERT_EQUAL(cargo.held_for_requests(), 0, "Решённая заявка излишек не держит")
 
-/// Главе не хватает на пак каталога: недостающее до surplus_topup_max_share% цены доплачивает излишек снабжения сверх его порога, отмена заказа возвращает доплату снабжению. Больше доли, без излишка или автоодобрением - отказ, деньги не двигаются.
+// CI: снабжение оплачивает до полной цены из обычного бюджета, но не в долг; отмена возвращает доплату. Автоодобрение чужой бюджет не тратит.
 /datum/unit_test/economy_catalog/order_surplus_topup/Run()
-	var/datum/economy_settings/settings = SSeconomy.settings
 	var/datum/economy_department/security = SSeconomy.get_department(ACCOUNT_SEC)
 	var/datum/economy_department/cargo = SSeconomy.get_department(ACCOUNT_CAR)
 	var/mob/living/carbon/human/hos = make_with_job(/datum/job/hos)
 	var/datum/supply_pack/arms = pack_above_auto_limit(security)
 	var/price = round(econ_pack_price(arms))
-	var/max_topup = round(price * settings.surplus_topup_max_share / 100)
-	var/shortfall = max_topup - 1
-	var/cargo_base = cargo.budget_threshold() + cargo.owed_to_staff() + cargo.owed + cargo.shielded() + cargo.saving_goal_amount()
+	var/shortfall = price
 	var/datum/computer_file/program/department_budget/app = allocate(/datum/computer_file/program/department_budget)
-	econ_test_set_balance(security.account, price - max_topup - 1)
-	econ_test_set_balance(cargo.account, cargo_base + price)
+	econ_test_set_balance(security.account, 0)
+	econ_test_set_balance(cargo.account, shortfall - 1)
 	var/refused = budget_press(app, hos, "order", list("pack" = "[arms.type]"))
-	TEST_ASSERT(findtext(refused, "доплачивает до [settings.surplus_topup_max_share]% цены"), "Недостача больше доли - отказ с объяснением: [refused]")
-	TEST_ASSERT_EQUAL(cargo.account.account_balance, cargo_base + price, "Отказ не тронул снабжение")
-	econ_test_set_balance(security.account, price - shortfall)
-	econ_test_set_balance(cargo.account, cargo_base + shortfall - 1)
-	TEST_ASSERT_EQUAL(cargo.budget_surplus(), shortfall - 1, "Излишек снабжения - сверх порога и зарплат")
-	refused = budget_press(app, hos, "order", list("pack" = "[arms.type]"))
-	TEST_ASSERT(findtext(refused, "не хватает денег"), "Излишка меньше недостачи - отказ: [refused]")
+	TEST_ASSERT(findtext(refused, "не хватает денег"), "Бюджета снабжения меньше недостачи - отказ: [refused]")
+	TEST_ASSERT_EQUAL(cargo.account.account_balance, shortfall - 1, "Отказ не тронул снабжение")
 	TEST_ASSERT_EQUAL(security.account.account_balance, price - shortfall, "Отказ не тронул бюджет СБ")
-	TEST_ASSERT(!security.order_pack(arms, null, "тест", TRUE), "Автоматический заказ излишек снабжения не берёт")
-	econ_test_set_balance(cargo.account, cargo_base + shortfall)
-	TEST_ASSERT(!security.order_pack(arms, null, "тест", TRUE), "Автоматический заказ излишек снабжения не берёт и при излишке")
-	TEST_ASSERT_EQUAL(cargo.account.account_balance, cargo_base + shortfall, "Автоматический заказ снабжение не тронул")
+	TEST_ASSERT(!security.order_pack(arms, null, "тест", TRUE), "Автоматический заказ бюджет снабжения не трогает")
+	econ_test_set_balance(cargo.account, shortfall)
+	TEST_ASSERT(!security.order_pack(arms, null, "тест", TRUE), "Автоматический заказ не берёт доплату и при достаточном бюджете снабжения")
+	TEST_ASSERT_EQUAL(cargo.account.account_balance, shortfall, "Автоматический заказ снабжение не тронул")
 	var/list/before = SSshuttle.shoppinglist.Copy()
 	var/answer = budget_press(app, hos, "order", list("pack" = "[arms.type]"))
-	TEST_ASSERT(findtext(answer, "недостающие [shortfall] кр. доплатил излишек снабжения"), "Глава заказал с доплатой излишка: [answer]")
+	TEST_ASSERT(findtext(answer, "недостающие [shortfall] кр. доплатил бюджет снабжения"), "Глава заказал с полной доплатой: [answer]")
 	TEST_ASSERT_EQUAL(security.account.account_balance, 0, "Бюджет СБ отдал всё, что было")
-	TEST_ASSERT_EQUAL(cargo.account.account_balance, cargo_base, "Снабжение отдало только излишек")
+	TEST_ASSERT_EQUAL(cargo.account.account_balance, 0, "Снабжение оплатило всю цену")
 	var/list/placed = SSshuttle.shoppinglist - before
 	TEST_ASSERT_EQUAL(length(placed), 1, "Заказ в корзине")
 	var/datum/supply_order/order = placed[1]
@@ -413,28 +407,73 @@
 	SSshuttle.shoppinglist -= order
 	qdel(order)
 	TEST_ASSERT_EQUAL(security.account.account_balance, price - shortfall, "Отмена вернула отделу его часть")
-	TEST_ASSERT_EQUAL(cargo.account.account_balance, cargo_base + shortfall, "Отмена вернула доплату снабжению")
+	TEST_ASSERT_EQUAL(cargo.account.account_balance, shortfall, "Отмена вернула доплату снабжению")
 
-/// Глава одобряет заявку сотрудника, на которую не хватает: недостающее доплачивает излишек снабжения, и подавший об этом слышит.
+// CI: глава одобряет заявку с доплатой свыше половины цены из обычного бюджета снабжения.
 /datum/unit_test/economy_catalog/request_surplus_topup/Run()
-	var/datum/economy_settings/settings = SSeconomy.settings
 	var/datum/economy_department/security = SSeconomy.get_department(ACCOUNT_SEC)
 	var/datum/economy_department/cargo = SSeconomy.get_department(ACCOUNT_CAR)
 	var/mob/living/carbon/human/officer = make_staff(ACCOUNT_SEC, null, /datum/bank_account/econ_test_ear)
 	var/mob/living/carbon/human/hos = make_with_job(/datum/job/hos)
 	var/datum/supply_pack/arms = pack_above_auto_limit(security)
 	var/price = round(econ_pack_price(arms))
-	var/shortfall = round(price * settings.surplus_topup_max_share / 100) - 1
-	var/cargo_base = cargo.budget_threshold() + cargo.owed_to_staff()
+	var/shortfall = price - round(price / 3)
 	econ_test_set_balance(security.account, price - shortfall)
-	econ_test_set_balance(cargo.account, cargo_base + shortfall)
+	econ_test_set_balance(cargo.account, shortfall)
 	var/datum/econ_request/guns = security.submit_request(arms, officer, "Арсенал")
 	TEST_ASSERT_EQUAL(guns?.status, ECON_REQUEST_PENDING, "Заявка ждёт решения")
-	TEST_ASSERT(security.approve(guns, hos), "ГСБ одобрил заявку с доплатой излишка")
+	TEST_ASSERT(security.approve(guns, hos), "ГСБ одобрил заявку с доплатой снабжения")
 	TEST_ASSERT_EQUAL(guns.cargo_topup, shortfall, "Заявка помнит доплату")
-	TEST_ASSERT_EQUAL(cargo.account.account_balance, cargo_base, "Снабжение отдало только излишек")
+	TEST_ASSERT_EQUAL(cargo.account.account_balance, 0, "Снабжение доплатило всю недостачу")
 	var/datum/bank_account/econ_test_ear/officer_ear = econ_account_of(officer)
 	TEST_ASSERT(findtext(officer_ear.heard[length(officer_ear.heard)], "недостающие [shortfall] кр. доплатил бюджет снабжения"), "Подавший узнал о доплате: [officer_ear.heard[length(officer_ear.heard)]]")
+
+// CI: сотрудник на консоли решает заявки любых отделов, но не получает остальные полномочия глав.
+/datum/unit_test/economy_catalog/console_staff_decides_requests/Run()
+	var/datum/economy_department/security = SSeconomy.get_department(ACCOUNT_SEC)
+	var/datum/economy_department/cargo = SSeconomy.get_department(ACCOUNT_CAR)
+	var/mob/living/carbon/human/officer = make_staff(ACCOUNT_SEC)
+	var/mob/living/carbon/human/doctor = make_staff(ACCOUNT_MED)
+	var/datum/supply_pack/arms = pack_above_auto_limit(security)
+	var/price = round(econ_pack_price(arms))
+	econ_test_set_balance(security.account, 0)
+	econ_test_set_balance(cargo.account, price)
+	var/datum/econ_request/request = security.submit_request(arms, officer, "Снаряжение")
+	var/obj/machinery/computer/department_budget/security/console = allocate(/obj/machinery/computer/department_budget/security)
+	var/datum/computer_file/program/department_budget/app = console.program
+	TEST_ASSERT(!security.can_manage(officer), "Сотрудник ошибочно получил права главы")
+	TEST_ASSERT(!security.approve(request, officer), "Сотрудник одобрил заявку вне консоли")
+	var/datum/computer_file/program/department_budget/pda_app = allocate(/datum/computer_file/program/department_budget)
+	budget_press(pda_app, officer, "approve", list("uid" = request.uid, "allow_staff" = TRUE))
+	TEST_ASSERT_EQUAL(request.status, ECON_REQUEST_PENDING, "Подмена параметра с КПК открыла одобрение")
+	var/list/data = app.budget_data(officer)
+	var/list/entries = data["requests"]
+	var/list/entry = entries[1]
+	TEST_ASSERT(entry["can_decide"], "Консоль не показывает сотруднику кнопки решения")
+	TEST_ASSERT(findtext(data["deciders"], "сотрудники станции"), "Консоль не называет сотрудников среди решающих")
+	TEST_ASSERT(!findtext(entry["outlook"], "сейчас решить некому"), "Консоль ошибочно сообщает, что заявку некому решить")
+	data = app.budget_data(doctor)
+	entries = data["requests"]
+	entry = entries[1]
+	TEST_ASSERT(entry["can_decide"], "Консоль не разрешает сотруднику другого отдела решать заявки")
+	var/mob/living/carbon/human/visitor = allocate(/mob/living/carbon/human)
+	budget_press(app, visitor, "approve", list("uid" = request.uid, "allow_staff" = TRUE))
+	TEST_ASSERT_EQUAL(request.status, ECON_REQUEST_PENDING, "Посетитель без счёта сотрудника одобрил заявку")
+	var/answer = budget_press(app, doctor, "approve", list("uid" = request.uid))
+	TEST_ASSERT_EQUAL(request.status, ECON_REQUEST_APPROVED, "Медик не одобрил заявку СБ на консоли: [answer]")
+	TEST_ASSERT_EQUAL(request.cargo_topup, price, "Снабжение не оплатило полную недостачу")
+	TEST_ASSERT_EQUAL(cargo.account.account_balance, 0, "Из бюджета снабжения списана неверная сумма")
+	TEST_ASSERT_EQUAL(budget_press(app, doctor, "treasury_request", list("amount" = 100)), "Это может только глава отдела, ГП или капитан.", "Одобрение заявок открыло сотруднику казну")
+	var/datum/econ_request/denied = security.submit_request(arms, officer, "Ещё снаряжение")
+	budget_press(app, officer, "deny", list("uid" = denied.uid))
+	TEST_ASSERT_EQUAL(denied.status, ECON_REQUEST_DENIED, "Сотрудник не отклонил заявку своего отдела")
+	app.fixed_department = ACCOUNT_MED
+	var/datum/econ_request/other_console = security.submit_request(arms, officer, "Другая консоль")
+	econ_test_set_balance(security.account, price)
+	budget_press(app, doctor, "select_department", list("id" = ACCOUNT_SEC))
+	TEST_ASSERT_EQUAL(app.current_department(doctor), security, "Сотрудник не выбрал другой отдел на консоли")
+	budget_press(app, officer, "approve", list("uid" = other_console.uid, "department" = ACCOUNT_SEC))
+	TEST_ASSERT_EQUAL(other_console.status, ECON_REQUEST_APPROVED, "Заявка другого отдела не одобрена на консоли")
 
 /// Запрос в казну без капитана и ГП на смене дойдёт до них, когда они выйдут; подавшему честно сказано, что он ждёт.
 /datum/unit_test/economy_catalog/treasury_request_waits_for_captain/Run()

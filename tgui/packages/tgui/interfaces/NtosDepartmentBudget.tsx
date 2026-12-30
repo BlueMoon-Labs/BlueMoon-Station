@@ -22,7 +22,7 @@ type DepartmentInfo = {
   threshold?: number;
   threshold_floor?: number;
   return_due?: number;
-  /** Свободный излишек снабжения сверх его порога: из него доплачивается закупка отдела */
+  // Деньги бюджета снабжения, доступные для доплаты к закупке отдела.
   cargo_spare?: number;
   /** Долги и следующая зарплата сотрудникам: заказ без одобрения их не трогает */
   reserve?: number;
@@ -132,8 +132,6 @@ export type BudgetData = {
   grant_payroll_share: number;
   cap_paydays?: number;
   cap_share?: number;
-  /** Какую долю цены закупки отдела может доплатить излишек снабжения, проценты */
-  surplus_topup_share?: number;
   grace_minutes?: number;
   goal_minutes?: number;
   goal_cooldown_minutes?: number;
@@ -317,7 +315,7 @@ const DepartmentSwitch = () => {
       <Box className="NtTerm__hint">
         {data.is_ai
           ? 'ИИ открывает бюджет любого отдела и решает заявки сотрудников, кроме заявок СБ. Заказывать самому, выписывать премии и тратить бюджет иначе ИИ не может.'
-          : 'ГП и капитан открывают бюджет любого отдела и управляют им, как глава.'}
+          : 'На консоли все сотрудники станции выбирают отдел и решают его заявки. ГП и капитан также управляют его бюджетом, как глава.'}
       </Box>
     </Box>
   );
@@ -462,8 +460,8 @@ const BudgetHelp = () => {
           заказ; после её истечения или снятия новая - через {data.goal_cooldown_minutes} мин.). При красном коде и выше NT
           излишек не забирает.{' '}
           {department.id === 'CAR'
-            ? `Из излишка снабжения доплачиваются закупки других отделов из их каталогов, до ${data.surplus_topup_share ?? 0}% цены.`
-            : `Не хватает на закупку из каталога - до ${data.surplus_topup_share ?? 0}% цены доплатит излишек снабжения сверх его порога, если он есть.`}
+            ? 'Бюджет снабжения покрывает всю недостачу при одобренных закупках других отделов, если в нём достаточно денег.'
+            : 'Не хватает на одобренную закупку из каталога - всю недостачу доплатит бюджет снабжения, если в нём достаточно денег.'}
         </Box>
         <Box>
           Зарплаты сотрудникам платятся из этого бюджета раз в {data.wage_minutes} мин. Если денег не хватает, отдел платит
@@ -812,20 +810,20 @@ export const ordersItself = (data: BudgetData, pack: { staple?: BooleanLike }, p
   return !!data.instant_approval && data.auto_ready_in === 0 && price <= data.auto_approve_limit;
 };
 
-/** Сколько излишек снабжения доплатит к закупке за price: вся недостача, если она не больше surplus_topup_share% цены и излишка хватает; иначе 0. */
+// Бюджет снабжения покрывает всю недостачу, если в нём достаточно денег.
 export const surplusTopup = (data: BudgetData, price: number) => {
   const department = data.department;
   if (!department || department.id === 'CAR') {
     return 0;
   }
   const shortfall = price - Math.max(department.balance, 0);
-  if (shortfall <= 0 || shortfall > Math.round((price * (data.surplus_topup_share ?? 0)) / 100)) {
+  if (shortfall <= 0) {
     return 0;
   }
   return (department.cargo_spare ?? 0) >= shortfall ? shortfall : 0;
 };
 
-/** Подсказка кнопки заказа главы: хватает ли бюджета и доплатит ли излишек снабжения. */
+// Подсказка кнопки заказа: хватает ли бюджета и доплатит ли снабжение.
 export const orderTooltip = (data: BudgetData, price: number) => {
   const balance = data.department?.balance ?? 0;
   if (balance >= price) {
@@ -833,9 +831,9 @@ export const orderTooltip = (data: BudgetData, price: number) => {
   }
   const topup = surplusTopup(data, price);
   if (topup) {
-    return `В бюджете ${formatCredits(balance)}: недостающие ${formatCredits(topup)} доплатит излишек снабжения`;
+    return `В бюджете ${formatCredits(balance)}: недостающие ${formatCredits(topup)} доплатит бюджет снабжения`;
   }
-  return `В бюджете ${formatCredits(balance)}, пак стоит ${formatCredits(price)}: излишек снабжения доплачивает до ${data.surplus_topup_share ?? 0}% цены, сейчас свободно ${formatCredits(data.department?.cargo_spare ?? 0)}`;
+  return `В бюджете ${formatCredits(balance)}, пак стоит ${formatCredits(price)}: бюджет снабжения покрывает всю недостачу, сейчас доступно ${formatCredits(data.department?.cargo_spare ?? 0)}`;
 };
 
 /** Подсказка кнопки заявки, которую сотрудник сам не оплатит: ждёт денег или главу. */
@@ -1146,7 +1144,7 @@ const RequestsTab = () => {
     <>
       <NtFrame
         title="Заявки"
-        help={`Заявки сотрудников приходят отсюда, с консоли заявок снабжения и из приложения «Заказы снабжения». О новой ждущей заявке, откуда бы её ни подали, слышат канал отдела и карты начальства на смене. Решают глава отдела, ГП и капитан${data.ai_decides ? ', а ещё ИИ' : ''}${data.handoff_minutes && data.department?.id !== 'CAR' ? `; заявку без решения ${data.handoff_minutes} мин. может решить и начальник снабжения` : ''}.`}>
+        help={`Заявки сотрудников приходят отсюда, с консоли заявок снабжения и из приложения «Заказы снабжения». О новой ждущей заявке, откуда бы её ни подали, слышат канал отдела и карты начальства на смене. На консоли бюджета все сотрудники станции могут выбирать любой отдел и одобрять или отклонять его заявки. Также решают глава отдела, ГП и капитан${data.ai_decides ? ', а ещё ИИ' : ''}${data.handoff_minutes && data.department?.id !== 'CAR' ? `; заявку без решения ${data.handoff_minutes} мин. может решить и начальник снабжения` : ''}.`}>
         <NtLine label="Решает сейчас" tone={data.deciders ? undefined : 'warn'}>
           {data.deciders || 'никого нет на смене'}
         </NtLine>

@@ -447,12 +447,24 @@ test('корзина, заявки и заказы отделов шлют пр�
   expect(sent(ui.topic, 'denyall')).toHaveLength(1);
 });
 
-test('консоль запросов не правит корзину и не решает заявки', () => {
+test('без разрешения сервера консоль не показывает одобрение заявок', () => {
   const ui = setup({ requestonly: 1, can_send: 0, can_approve_requests: 0 });
   expect(ui.queryByText(/^Корзина/)).toBeNull();
   openTab(ui, /^Заявки$/);
   expect(ui.queryByText('Одобрить')).toBeNull();
   expect(ui.queryByText('Отклонить все')).toBeNull();
+});
+
+test('консоль заявок разрешает сотруднику решать общие заказы без управления корзиной и шаттлом', () => {
+  const ui = setup({ requestonly: 1, can_send: 0, can_approve_requests: 1 });
+  expect(ui.queryByText(/^Корзина/)).toBeNull();
+  openTab(ui, /^Заявки$/);
+  fireEvent.click(ui.getByText('Одобрить'));
+  fireEvent.click(ui.getByText('Отклонить'));
+  expect(sent(ui.topic, 'approve')).toEqual([{ id: 21 }]);
+  expect(sent(ui.topic, 'deny')).toEqual([{ id: 21 }]);
+  expect(ui.queryByText('Отклонить все')).toBeNull();
+  expect(sent(ui.topic, 'send')).toHaveLength(0);
 });
 
 test('накладная отдела и справка о рынке: строка без тем показывается целиком', () => {

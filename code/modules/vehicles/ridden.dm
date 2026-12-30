@@ -26,6 +26,7 @@
 		A.vehicle_ridden_target = src
 
 /obj/vehicle/ridden/post_unbuckle_mob(mob/living/M)
+	UnregisterSignal(M, list(COMSIG_MOB_STATCHANGE, COMSIG_CARBON_UPDATEHEALTH))
 	remove_occupant(M)
 	return ..()
 
@@ -34,7 +35,21 @@
 	if(M.get_num_supporting_limbs() < legs_required)
 		to_chat(M, span_warning("Для управления транспортом нужна действующая нога или опорный хвост!"))
 		unbuckle_mob(M)
-	return ..()
+	. = ..()
+	if(M.buckled != src)
+		return
+	RegisterSignal(M, list(COMSIG_MOB_STATCHANGE, COMSIG_CARBON_UPDATEHEALTH), PROC_REF(on_rider_health_changed))
+	on_rider_health_changed(M)
+
+/obj/vehicle/ridden/proc/on_rider_health_changed(mob/living/rider)
+	SIGNAL_HANDLER
+
+	if(rider.buckled != src)
+		return
+	if(rider.stat == CONSCIOUS && rider.health > rider.crit_threshold && !(rider.combat_flags & COMBAT_FLAG_HARD_STAMCRIT) && !rider.IsStun() && !rider.IsKnockdown() && !rider.IsParalyzed() && !rider.IsImmobilized() && !rider.IsDazed() && !rider.IsSleeping() && !rider.IsUnconscious() && !rider.IsStaggered())
+		return
+	visible_message(span_warning("[rider] выпадает из [src]!"))
+	unbuckle_mob(rider, TRUE)
 
 /obj/vehicle/ridden/attackby(obj/item/I, mob/user, params)
 	if(key_type && !is_key(inserted_key) && is_key(I))

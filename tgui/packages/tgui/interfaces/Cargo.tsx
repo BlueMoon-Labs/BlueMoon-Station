@@ -843,13 +843,13 @@ export const CargoCatalog = (props: { express?: boolean }) => {
 
 const CargoRequests = (props) => {
   const { act, data } = useBackend<CargoData>();
-  const { requestonly, can_send, can_approve_requests } = data;
+  const { requestonly, can_approve_requests } = data;
   const requests = data.requests || [];
-  const canDecide = (!requestonly || !!can_send) && !!can_approve_requests;
+  const canDecide = !!can_approve_requests;
   return (
     <NtFrame
       title="Заявки экипажа"
-      help='Одобренная заявка уходит в корзину и оплачивается из бюджета снабжения. Заявки сотрудников отделов на паки каталога своего отдела сюда не попадают: их оплачивает бюджет отдела, а решает глава в "Бюджете отдела".'
+      help='Одобренная заявка уходит в корзину и оплачивается из бюджета снабжения. На консоли снабжения или заявок одобрять и отклонять заявки могут все сотрудники станции. Заявки за бюджет отдела рассматриваются отдельно: на консоли «Бюджет отдела» любой сотрудник может выбрать нужный отдел и решить его заявки.'
       buttons={
         !requestonly &&
         requests.length > 0 && (
