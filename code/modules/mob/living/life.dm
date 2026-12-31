@@ -195,13 +195,14 @@
 
 // Внутри dispatch эти условия проверяют снимок после каждого внешнего вызова.
 #define LIFE_REQUEST_INTERRUPTED (QDELETED(body) || (subject && QDELING(subject)) || (body.stat == DEAD) != was_dead \
-	|| LIFE_ANATOMY_CHANGED(body.has_dna(), original_dna, original_species, original_layout))
+	|| LIFE_ANATOMY_CHANGED(carbon_body ? carbon_body.dna : body.has_dna(), original_dna, original_species, original_layout))
 #define LIFE_PROVIDER_AVAILABLE (!QDELETED(provider) && provider.signal_enabled && provider.signal_procs?[body]?[function_signal])
 
 /datum/life_function/proc/dispatch(mob/living/body, function_signal, delta_time, times_fired, flags, datum/subject)
 	SHOULD_NOT_SLEEP(TRUE)
 	var/interrupted_result = (flags & LIFE_FUNCTION_CHECK) ? FALSE : ((flags & LIFE_FUNCTION_QUERY) ? null : TRUE)
-	var/datum/dna/original_dna = body.has_dna()
+	var/mob/living/carbon/carbon_body = astype(body, /mob/living/carbon)
+	var/datum/dna/original_dna = carbon_body ? carbon_body.dna : body.has_dna()
 	var/datum/species/original_species = original_dna?.species
 	var/list/original_layout = original_species?.organ_layout
 	var/was_dead = body.stat == DEAD
@@ -245,14 +246,42 @@
 		return null
 	return LIFE_REQUEST_INTERRUPTED
 
-#undef LIFE_REQUEST_INTERRUPTED
-#undef LIFE_PROVIDER_AVAILABLE
-
 #undef LIFE_OFFER_SIZE
 #undef LIFE_OFFER_ID
 #undef LIFE_OFFER_SOURCE
 #undef LIFE_OFFER_PROC
 #undef LIFE_OFFER_CHECK
+
+// Состав функций задаёт владелец при подключении. DCS остаётся источником актуальной подписки.
+// Декларации не удерживают исполнителя; изменённую таблицу целиком регистрируют заново.
+/datum/proc/register_life_functions(mob/living/body, list/functions, handler)
+	if(QDELETED(src) || QDELETED(body) || !length(functions))
+		return
+	RegisterSignal(body, functions, handler)
+	var/list/binding = list(handler, functions)
+	var/datum/weakref/provider_ref = WEAKREF(src)
+	for(var/function_signal in functions)
+		var/list/providers = body.life_function_bindings?[function_signal]
+		if(!providers)
+			providers = list()
+			LAZYSET(body.life_function_bindings, function_signal, providers)
+		providers[provider_ref] = binding
+
+/datum/proc/unregister_life_functions(mob/living/body, list/functions)
+	if(!body)
+		return
+	for(var/function_signal in functions)
+		var/list/providers = body.life_function_bindings?[function_signal]
+		if(!providers)
+			continue
+		providers -= weak_reference
+		if(!length(providers))
+			LAZYREMOVE(body.life_function_bindings, function_signal)
+	UnregisterSignal(body, functions)
+
+/datum/proc/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
+	SHOULD_NOT_SLEEP(TRUE)
+	return FALSE
 
 /mob/living/proc/dispatch_life_function(function_signal, delta_time, times_fired, flags = NONE, datum/subject)
 	SHOULD_CALL_PARENT(TRUE)
@@ -261,6 +290,35 @@
 		return (flags & LIFE_FUNCTION_CHECK) ? FALSE : ((flags & LIFE_FUNCTION_QUERY) ? null : TRUE)
 	if(!comp_lookup?[function_signal])
 		return (flags & LIFE_FUNCTION_QUERY) && !(flags & LIFE_FUNCTION_CHECK) ? null : FALSE
+	var/datum/provider = comp_lookup[function_signal]
+	if(!islist(provider) && istype(provider) && provider.signal_enabled)
+		var/list/providers = life_function_bindings?[function_signal]
+		var/list/binding = providers?[provider.weak_reference]
+		var/list/functions = binding?[LIFE_BINDING_FUNCTIONS]
+		var/perform = binding && binding[LIFE_BINDING_HANDLER] == provider.signal_procs?[src]?[function_signal] ? functions?[function_signal] : null
+		if(perform)
+			// Единственный исполнитель не требует заявки, списка предложений и повторной диспетчеризации.
+			var/mob/living/body = src
+			var/mob/living/carbon/carbon_body = astype(src, /mob/living/carbon)
+			var/datum/dna/original_dna = carbon_body ? carbon_body.dna : has_dna()
+			var/datum/species/original_species = original_dna?.species
+			var/list/original_layout = original_species?.organ_layout
+			var/was_dead = stat == DEAD
+			if(LIFE_REQUEST_INTERRUPTED)
+				return (flags & LIFE_FUNCTION_CHECK) ? FALSE : ((flags & LIFE_FUNCTION_QUERY) ? null : TRUE)
+			var/ready = provider.can_perform_life_function(src, function_signal, subject)
+			if(LIFE_REQUEST_INTERRUPTED)
+				return (flags & LIFE_FUNCTION_CHECK) ? FALSE : ((flags & LIFE_FUNCTION_QUERY) ? null : TRUE)
+			if(!ready || !LIFE_PROVIDER_AVAILABLE)
+				return (flags & LIFE_FUNCTION_QUERY) && !(flags & LIFE_FUNCTION_CHECK) ? null : FALSE
+			if(flags & LIFE_FUNCTION_CHECK)
+				return TRUE
+			var/result = call(provider, perform)(src, delta_time, times_fired, function_signal, subject)
+			if(flags & LIFE_FUNCTION_FILTER)
+				return result || LIFE_REQUEST_INTERRUPTED
+			if(flags & LIFE_FUNCTION_QUERY)
+				return !LIFE_REQUEST_INTERRUPTED && LIFE_PROVIDER_AVAILABLE ? result : null
+			return TRUE
 	// Берём только свободную заявку. Вложенный запрос из проверки или исполнения не видит внешние предложения.
 	var/datum/life_function/request = life_request
 	if(request)
@@ -281,6 +339,9 @@
 	else
 		qdel(request)
 
+#undef LIFE_REQUEST_INTERRUPTED
+#undef LIFE_PROVIDER_AVAILABLE
+
 // Внешний виртуальный API сохраняется у мобов; последовательностью владеет физиология вида.
 /mob/living/proc/BiologicalLife(delta_time, times_fired)
 	var/datum/biological_tick/tick = new(src)
@@ -292,14 +353,15 @@
 	qdel(tick)
 
 // Вызовы обработчиков могут заменить схему даже без смены экземпляра вида.
-#define LIFE_CONTEXT_CHANGED (QDELETED(src) || LIFE_ANATOMY_CHANGED(has_dna(), current_dna, current_species, current_layout))
+#define LIFE_CONTEXT_CHANGED (QDELETED(src) || LIFE_ANATOMY_CHANGED(carbon_body ? carbon_body.dna : has_dna(), current_dna, current_species, current_layout))
 
 /**
   * Handles physical life processes like being on fire. Don't ask why this is considered "Life".
   * Returns TRUE or FALSE based on if we were interrupted. This is used by overridden variants to check if they should stop.
   */
 /mob/living/proc/PhysicalLife(seconds, times_fired)
-	var/datum/dna/current_dna = has_dna()
+	var/mob/living/carbon/carbon_body = astype(src, /mob/living/carbon)
+	var/datum/dna/current_dna = carbon_body ? carbon_body.dna : has_dna()
 	var/datum/species/current_species = current_dna?.species
 	var/list/current_layout = current_species?.organ_layout
 	SEND_SIGNAL(src, COMSIG_LIVING_PHYSICAL_LIFE, seconds, times_fired)

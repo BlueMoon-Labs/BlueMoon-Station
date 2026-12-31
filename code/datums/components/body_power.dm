@@ -183,11 +183,13 @@
 		offer_cell(choices, POWER_SOURCE_MAIN)
 
 /datum/component/organ_socket/cell/equipped/main/RegisterWithParent()
-	RegisterSignal(parent, COMSIG_CARBON_DIGESTION, PROC_REF(on_digestion))
+	var/static/list/functions = list(COMSIG_CARBON_DIGESTION = PROC_REF(digest))
+	register_life_functions(parent, functions, PROC_REF(on_digestion))
 	return ..()
 
 /datum/component/organ_socket/cell/equipped/main/UnregisterFromParent()
-	UnregisterSignal(parent, COMSIG_CARBON_DIGESTION)
+	var/static/list/functions = list(COMSIG_CARBON_DIGESTION)
+	unregister_life_functions(parent, functions)
 	return ..()
 
 /datum/component/organ_socket/cell/equipped/main/proc/on_digestion(mob/living/carbon/body, delta_time, times_fired, function_signal, datum/life_function/request)
@@ -197,6 +199,9 @@
 
 /datum/component/organ_socket/cell/equipped/main/proc/can_digest(mob/living/carbon/body)
 	return body == parent && body.dna?.species?.is_active_on(body)
+
+/datum/component/organ_socket/cell/equipped/main/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
+	return !QDELETED(src) && ishuman(body) && istext(slot) && length(slot) && can_digest(body)
 
 /datum/component/organ_socket/cell/equipped/main/proc/digest(mob/living/carbon/human/body, delta_time, times_fired, function_signal)
 	SHOULD_NOT_SLEEP(TRUE)

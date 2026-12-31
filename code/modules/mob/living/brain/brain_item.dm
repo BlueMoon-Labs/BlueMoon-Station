@@ -247,7 +247,7 @@
 		return
 	var/role = limb_mount ? "[limb_mount.primary_id]/[limb_mount.socket_id]" : slot
 	// Штатная обработка травм уступает органу, явно замещающему эту функцию.
-	request.offer(src, PROC_REF(process_brain_traumas), role, LIFE_PRIORITY_FALLBACK, PROC_REF(can_perform_life_function))
+	request.offer(src, PROC_REF(process_brain_traumas), role, LIFE_PRIORITY_FALLBACK, TYPE_PROC_REF(/datum, can_perform_life_function))
 
 /obj/item/organ/brain/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
 	if(function_signal == COMSIG_CARBON_BRAIN_TRAUMAS)
@@ -263,31 +263,31 @@
 	var/list/current_layout = current_species?.organ_layout
 	var/datum/biological_tick/tick = astype(subject, /datum/biological_tick)
 	for(var/datum/brain_trauma/trauma as anything in traumas)
-		if(QDELETED(src) || QDELETED(body) || body.stat == DEAD || LIFE_ANATOMY_CHANGED(body.dna, current_dna, current_species, current_layout) || (tick && (tick.body != body || !tick.valid())) || (owner != body && linked_body != body))
+		if(QDELETED(src) || QDELETED(body) || body.stat == DEAD || LIFE_ANATOMY_CHANGED(body.dna, current_dna, current_species, current_layout) || (tick && (tick.body != body || !BIOLOGICAL_TICK_VALID(tick, FALSE))) || (owner != body && linked_body != body))
 			return
 		if(!QDELETED(trauma) && trauma.owner == body)
 			trauma.on_life()
 
 /obj/item/organ/brain/proc/on_brain_effects(mob/living/carbon/body, delta_time, times_fired, datum/biological_tick/tick)
 	SIGNAL_HANDLER
-	if(ishuman(body) && installed_in(body))
+	if(ishuman(body) && ORGAN_INSTALLED_IN(src, body))
 		process_brain_effects(body, tick, src, damage)
 
 // Для ММИ источник — само устройство в разъёме, а урон оно читает со своего ядра.
 /obj/item/organ/brain/proc/process_brain_effects(mob/living/carbon/body, datum/biological_tick/tick, obj/item/source, brain_damage)
 	SHOULD_CALL_PARENT(TRUE)
 	SHOULD_NOT_SLEEP(TRUE)
-	if(tick?.body != body || !tick.valid() || QDELETED(source) || body.get_anatomy_item(ORGAN_SLOT_BRAIN) != source)
+	if(tick?.body != body || !BIOLOGICAL_TICK_VALID(tick, FALSE) || QDELETED(source) || body.get_anatomy_item(ORGAN_SLOT_BRAIN) != source)
 		return
 	if(brain_damage < BRAIN_DAMAGE_SYMPTOM_THRESHOLD)
 		body.clear_mood_event_if_set("brain_damage")
 		return
 	SEND_SIGNAL(body, COMSIG_ADD_MOOD_EVENT, "brain_damage", /datum/mood_event/brain_damage)
-	if(!tick.valid() || QDELETED(source) || body.get_anatomy_item(ORGAN_SLOT_BRAIN) != source)
+	if(!BIOLOGICAL_TICK_VALID(tick, FALSE) || QDELETED(source) || body.get_anatomy_item(ORGAN_SLOT_BRAIN) != source)
 		return
 	if(!prob(BRAIN_DAMAGE_SYMPTOM_CHANCE) || body.dispatch_life_function(COMSIG_CARBON_BRAIN_SYMPTOM, 0, 0))
 		return
-	if(!tick.valid() || QDELETED(source) || body.get_anatomy_item(ORGAN_SLOT_BRAIN) != source)
+	if(!BIOLOGICAL_TICK_VALID(tick, FALSE) || QDELETED(source) || body.get_anatomy_item(ORGAN_SLOT_BRAIN) != source)
 		return
 	if(prob(BRAIN_DAMAGE_DROOL_CHANCE))
 		body.emote("drool")

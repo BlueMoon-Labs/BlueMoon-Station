@@ -173,11 +173,7 @@
 
 // У парного модуля или модуля дополнительной руки может не быть глобальной роли.
 /obj/item/organ/proc/installed_in(mob/living/carbon/body)
-	if(QDELETED(src) || QDELETED(body) || owner != body)
-		return FALSE
-	if(limb_mount || !slot)
-		return src in body.internal_organs
-	return body.internal_organs_slot?[slot] == src
+	return ORGAN_INSTALLED_IN(src, body)
 
 // Привязка хранилища к действующей установке, включая парные и дополнительные модули.
 /obj/item/organ/proc/installed_owner()
@@ -368,7 +364,7 @@
 	if(supported_operations)
 		RegisterSignal(M, COMSIG_CARBON_CHECK_SURGERY, PROC_REF(on_check_surgery))
 	if(length(life_functions))
-		RegisterSignal(M, life_functions, PROC_REF(on_life_function))
+		register_life_functions(M, life_functions, PROC_REF(on_life_function))
 	if(nanite_overflow_stage)
 		RegisterSignal(M, COMSIG_CARBON_NANITE_OVERFLOW, PROC_REF(on_nanite_overflow))
 	var/atom/previous_location = loc
@@ -416,7 +412,7 @@
 		if(supported_operations)
 			UnregisterSignal(owner, COMSIG_CARBON_CHECK_SURGERY)
 		if(length(life_functions))
-			UnregisterSignal(owner, life_functions)
+			unregister_life_functions(owner, life_functions)
 		if(nanite_overflow_stage)
 			UnregisterSignal(owner, COMSIG_CARBON_NANITE_OVERFLOW)
 		owner.internal_organs -= src
@@ -522,12 +518,12 @@
 // Каждый слушатель проверяет исходный тик: предыдущий мог сменить вид или пересадить орган.
 /obj/item/organ/proc/on_body_organ_life(mob/living/carbon/body, seconds_per_tick, times_fired, datum/biological_tick/tick)
 	SIGNAL_HANDLER
-	if(tick?.body == body && tick.valid() && installed_in(body))
+	if(tick?.body == body && BIOLOGICAL_TICK_VALID(tick, FALSE) && !QDELETED(src) && ORGAN_PLACEMENT_MATCHES(src, body))
 		on_life(seconds_per_tick, times_fired, tick.processed)
 
 /obj/item/organ/proc/on_body_organ_decay(mob/living/carbon/body, seconds_per_tick, times_fired, datum/biological_tick/tick)
 	SIGNAL_HANDLER
-	if(tick?.body == body && tick.valid(allow_dead = TRUE) && body.stat == DEAD && installed_in(body))
+	if(tick?.body == body && BIOLOGICAL_TICK_VALID(tick, TRUE) && body.stat == DEAD && !QDELETED(src) && ORGAN_PLACEMENT_MATCHES(src, body))
 		on_death(seconds_per_tick, times_fired)
 
 /obj/item/organ/proc/on_life_function(mob/living/carbon/body, delta_time, times_fired, function_signal, datum/life_function/request, datum/subject)
@@ -535,12 +531,11 @@
 	if(owner != body || QDELETED(src))
 		return
 	var/role = limb_mount ? "[limb_mount.primary_id]/[limb_mount.socket_id]" : slot
-	request.offer(src, life_functions[function_signal], role, life_function_priority, PROC_REF(can_perform_life_function))
+	request.offer(src, life_functions[function_signal], role, life_function_priority, TYPE_PROC_REF(/datum, can_perform_life_function))
 
 // Переопределения дополняют эту проверку через родителя. Расход разрешён только выбранному исполнителю.
-/obj/item/organ/proc/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
-	SHOULD_NOT_SLEEP(TRUE)
-	return owner == body && !(organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP))
+/obj/item/organ/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
+	return !QDELETED(src) && owner == body && (limb_mount || (istext(slot) && length(slot))) && !(organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP))
 
 /obj/item/organ/proc/on_find(mob/living/finder)
 	return

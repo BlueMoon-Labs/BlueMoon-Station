@@ -98,7 +98,7 @@
 /obj/item/organ/heart/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
 	if(function_signal == COMSIG_CARBON_HEARTBEAT)
 		// Отказавшая помпа тоже сообщает о последствиях остановки кровообращения.
-		return !QDELETED(src) && installed_in(body)
+		return ORGAN_INSTALLED_IN(src, body)
 	return ..()
 
 /obj/item/organ/heart/proc/process_heartbeat(mob/living/carbon/body, delta_time, times_fired, function_signal, datum/subject)

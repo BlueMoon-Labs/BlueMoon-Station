@@ -37,12 +37,12 @@
 /datum/component/synthetic_physiology/RegisterWithParent()
 	for(var/event in events)
 		RegisterSignal(parent, event, events[event])
-	RegisterSignals(parent, life_functions, PROC_REF(on_life_function))
+	register_life_functions(parent, life_functions, PROC_REF(on_life_function))
 	refresh_physiology_hud(parent)
 
 /datum/component/synthetic_physiology/UnregisterFromParent()
 	UnregisterSignal(parent, events)
-	UnregisterSignal(parent, life_functions)
+	unregister_life_functions(parent, life_functions)
 	refresh_physiology_hud(parent)
 	end_shield(TRUE)
 	for(var/trait in fault_timers?.Copy())
@@ -72,6 +72,9 @@
 	SIGNAL_HANDLER
 	if(!QDELETED(src) && parent == body)
 		request.offer(src, life_functions[function_signal], "[type]")
+
+/datum/component/synthetic_physiology/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
+	return !QDELETED(src) && parent == body
 
 // Вспомогательный контур получает метаболиты BZ даже при отсутствии потребности в кислороде.
 /datum/component/synthetic_physiology/proc/on_inhaled_gas(mob/living/carbon/body, datum/gas_mixture/breath)

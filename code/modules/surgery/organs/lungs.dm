@@ -119,7 +119,7 @@
 /obj/item/organ/lungs/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
 	if(function_signal == COMSIG_LIVING_HANDLE_BREATHING)
 		// Отказ лёгких не отменяет попытки вдоха и удушье.
-		return installed_in(body)
+		return ORGAN_INSTALLED_IN(src, body)
 	return ..()
 
 // При утрате предусмотренных схемой лёгких этот же proc вызывается без экземпляра органа.
@@ -131,7 +131,7 @@
 
 // Прямой API тела и биологическая стадия используют одну последовательность вдохов.
 /obj/item/organ/lungs/proc/process_breathing_cycle(mob/living/carbon/body, times_fired)
-	if(QDELETED(body) || body.stat == DEAD || (src && !installed_in(body)))
+	if(QDELETED(body) || body.stat == DEAD || (src && (QDELETED(src) || !ORGAN_PLACEMENT_MATCHES(src, body))))
 		return
 	var/datum/dna/current_dna = body.dna
 	var/datum/species/current_species = current_dna?.species

@@ -84,6 +84,7 @@
 	med_hud_set_status()
 
 /mob/living/Destroy()
+	life_function_bindings = null
 	QDEL_NULL(life_request)
 	QDEL_NULL(nested_life_request)
 	end_parry_sequence()

@@ -58,7 +58,7 @@
 // Отказ обрабатывается в прежней поздней стадии, независимо от каденса обычного on_life.
 /obj/item/organ/liver/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
 	if(function_signal == COMSIG_CARBON_LIVER_FAILURE)
-		return (organ_flags & ORGAN_FAILING) && installed_in(body) && (!body.dna?.species || body.dna.species.resolve_organ_type(ORGAN_SLOT_LIVER))
+		return (organ_flags & ORGAN_FAILING) && ORGAN_INSTALLED_IN(src, body) && (!body.dna?.species || body.dna.species.resolve_organ_type(ORGAN_SLOT_LIVER))
 	return ..()
 
 /obj/item/organ/liver/proc/process_failure(mob/living/carbon/body, seconds, times_fired, function_signal, datum/biological_tick/tick)

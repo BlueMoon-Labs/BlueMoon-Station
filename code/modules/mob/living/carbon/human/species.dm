@@ -690,7 +690,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		if(QDELETED(C) || C.dna?.species != src)
 			return
 	if(length(life_functions))
-		RegisterSignals(C, life_functions, PROC_REF(on_life_function))
+		register_life_functions(C, life_functions, PROC_REF(on_life_function))
 
 	if(TRAIT_VIRUSIMMUNE in inherent_traits)
 		for(var/datum/disease/A in C.diseases)
@@ -758,7 +758,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		if(socket_type != new_place?.socket.component_type)
 			qdel(C.get_organ_socket(slot))
 	if(length(life_functions))
-		UnregisterSignal(C, life_functions)
+		unregister_life_functions(C, life_functions)
 	remove_species_actions()
 	remove_species_spells()
 	QDEL_NULL(glow)
@@ -911,11 +911,10 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 /datum/species/proc/on_life_function(mob/living/carbon/body, delta_time, times_fired, function_signal, datum/life_function/request, datum/subject)
 	SIGNAL_HANDLER
 	if(is_active_on(body))
-		request.offer(src, life_functions[function_signal], id, LIFE_PRIORITY_SPECIES, PROC_REF(can_perform_life_function))
+		request.offer(src, life_functions[function_signal], id, LIFE_PRIORITY_SPECIES, TYPE_PROC_REF(/datum, can_perform_life_function))
 
-/datum/species/proc/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
-	SHOULD_NOT_SLEEP(TRUE)
-	return is_active_on(body)
+/datum/species/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
+	return istext(id) && length(id) && is_active_on(body)
 
 /datum/species/proc/on_body_life(mob/living/carbon/human/body, delta_time, times_fired)
 	SIGNAL_HANDLER

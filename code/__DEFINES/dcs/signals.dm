@@ -592,6 +592,9 @@
 #define LIFE_FUNCTION_FILTER (1<<2)
 // Проверка готовности выбранного исполнителя без запуска самой функции. Возвращает TRUE или FALSE.
 #define LIFE_FUNCTION_CHECK (1<<3)
+// Поля зарегистрированной декларации: обработчик DCS и общая таблица процедур владельца.
+#define LIFE_BINDING_HANDLER 1
+#define LIFE_BINDING_FUNCTIONS 2
 #define COMSIG_CARBON_THERMOREGULATION "carbon_thermoregulation" // запрос модели теплообмена
 #define COMSIG_CARBON_CRITICAL_DECLINE "carbon_critical_decline" // урон в критическом состоянии при отсутствии дыхания
 #define COMSIG_LIVING_HANDLE_BREATHING "living_handle_breathing"

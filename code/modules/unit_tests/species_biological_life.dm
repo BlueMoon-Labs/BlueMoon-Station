@@ -1,6 +1,173 @@
 /datum/unit_test/species_biological_life
 	abstract_type = /datum/unit_test/species_biological_life
 
+/datum/biology/carbon/test_stage_registration
+	var/list/stage_calls = list()
+
+/datum/biology/carbon/test_stage_registration/process_organ_stage(mob/living/body, stage, delta_time, times_fired, datum/biological_tick/tick)
+	stage_calls[stage]++
+	return ..()
+
+/datum/unit_test/species_biological_life/empty_stages/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	var/datum/biology/carbon/test_stage_registration/biology = allocate(/datum/biology/carbon/test_stage_registration)
+	var/datum/biological_tick/tick = allocate(/datum/biological_tick, body)
+	TEST_ASSERT(biology.run_biological_tick(body, 2, 1, tick), "Пустая необязательная стадия прервала биологический цикл.")
+	TEST_ASSERT(!biology.stage_calls[COMSIG_CARBON_BRAIN_TRAUMAS], "Координатор вызвал пустую стадию травм без подписчиков и обработчика отсутствия.")
+	var/datum/unit_test_signal_listener/observer = allocate(/datum/unit_test_signal_listener)
+	observer.RegisterSignal(body, COMSIG_CARBON_BRAIN_TRAUMAS, TYPE_PROC_REF(/datum/unit_test_signal_listener, receive))
+	TEST_ASSERT(biology.run_biological_tick(body, 2, 2, tick), "Подключение необязательной стадии прервало биологический цикл.")
+	TEST_ASSERT_EQUAL(biology.stage_calls[COMSIG_CARBON_BRAIN_TRAUMAS], 1, "Новый подписчик не включил стадию на следующем цикле.")
+	observer.UnregisterSignal(body, COMSIG_CARBON_BRAIN_TRAUMAS)
+	TEST_ASSERT(biology.run_biological_tick(body, 2, 3, tick), "Отключение необязательной стадии прервало биологический цикл.")
+	TEST_ASSERT_EQUAL(biology.stage_calls[COMSIG_CARBON_BRAIN_TRAUMAS], 1, "После снятия подписчика пустая стадия продолжила вызываться.")
+
+#define TEST_SINGLE_LIFE_STAGE "test_single_life_function"
+
+/obj/item/organ/test_single_life_function
+	name = "test single life function"
+	slot = "test_single_life_function"
+	life_functions = list(TEST_SINGLE_LIFE_STAGE = PROC_REF(perform))
+	var/ready = TRUE
+	var/answer = 17
+	var/calls = 0
+	var/readiness_action
+	var/perform_action
+	var/nested_result
+	var/datum/last_subject
+	var/last_seconds
+	var/last_fire
+
+/obj/item/organ/test_single_life_function/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
+	switch(readiness_action)
+		if("remove")
+			Remove(TRUE)
+			return TRUE
+		if("unregister")
+			UnregisterSignal(body, TEST_SINGLE_LIFE_STAGE)
+			return TRUE
+		if("delete")
+			qdel(src)
+			return TRUE
+		if("delete_body")
+			qdel(body)
+			return TRUE
+		if("layout")
+			body.dna.species.set_organ_socket(ORGAN_SLOT_APPENDIX, null)
+			return TRUE
+		if("nested")
+			readiness_action = null
+			nested_result = body.dispatch_life_function(function_signal, 2, 5, LIFE_FUNCTION_QUERY, subject)
+	return ready && ..()
+
+/obj/item/organ/test_single_life_function/proc/perform(mob/living/carbon/body, delta_time, times_fired, function_signal, datum/subject)
+	calls++
+	last_subject = subject
+	last_seconds = delta_time
+	last_fire = times_fired
+	if(perform_action == "unregister")
+		UnregisterSignal(body, TEST_SINGLE_LIFE_STAGE)
+	return answer
+
+/obj/item/organ/test_single_life_function/proc/offer_dynamic(mob/living/carbon/body, delta_time, times_fired, function_signal, datum/life_function/request, datum/subject)
+	SIGNAL_HANDLER
+	request.offer(src, PROC_REF(perform_dynamic), slot)
+
+/obj/item/organ/test_single_life_function/proc/perform_dynamic(mob/living/carbon/body, delta_time, times_fired, function_signal, datum/subject)
+	return 29
+
+/obj/item/organ/test_single_life_function/Destroy()
+	last_subject = null
+	return ..()
+
+// Один и тот же контракт выполняется напрямую и через рассылку с независимым наблюдателем.
+/datum/unit_test/species_biological_life/single_function/Run()
+	for(var/with_observer in list(FALSE, TRUE))
+		var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+		var/obj/item/organ/test_single_life_function/organ = allocate(/obj/item/organ/test_single_life_function)
+		var/datum/unit_test_signal_listener/observer = allocate(/datum/unit_test_signal_listener)
+		TEST_ASSERT(organ.Insert(body), "Не удалось установить исполнителя жизненной функции.")
+		if(with_observer)
+			observer.RegisterSignal(body, TEST_SINGLE_LIFE_STAGE, TYPE_PROC_REF(/datum/unit_test_signal_listener, receive))
+		var/datum/life_function/previous_request = body.life_request
+		TEST_ASSERT(body.dispatch_life_function(TEST_SINGLE_LIFE_STAGE, 2, 3, LIFE_FUNCTION_CHECK, observer) && !organ.calls, "Пассивная проверка выполнила функцию или потеряла исполнителя.")
+		TEST_ASSERT_EQUAL(body.dispatch_life_function(TEST_SINGLE_LIFE_STAGE, 2, 3, LIFE_FUNCTION_QUERY, observer), 17, "Запрос потерял ответ единственного исполнителя.")
+		TEST_ASSERT(organ.calls == 1 && organ.last_subject == observer && organ.last_seconds == 2 && organ.last_fire == 3, "Исполнитель получил неверные аргументы или повторный вызов.")
+		organ.answer = FALSE
+		TEST_ASSERT(!body.dispatch_life_function(TEST_SINGLE_LIFE_STAGE, 2, 4, LIFE_FUNCTION_FILTER) && organ.calls == 2, "Фильтр потерял отрицательный результат исполнителя.")
+		organ.ready = FALSE
+		TEST_ASSERT(!body.dispatch_life_function(TEST_SINGLE_LIFE_STAGE, 2, 4, LIFE_FUNCTION_CHECK) && organ.calls == 2, "Неготовый исполнитель прошёл пассивную проверку.")
+		organ.ready = TRUE
+		organ.answer = 17
+		organ.readiness_action = "nested"
+		TEST_ASSERT_EQUAL(body.dispatch_life_function(TEST_SINGLE_LIFE_STAGE, 2, 6, LIFE_FUNCTION_QUERY, observer), 17, "Вложенная проверка испортила внешний ответ.")
+		TEST_ASSERT(organ.nested_result == 17 && organ.calls == 4 && organ.last_fire == 6, "Вложенная функция потеряла отдельный вызов или аргументы.")
+		if(!with_observer)
+			TEST_ASSERT(body.life_request == previous_request && !body.nested_life_request, "Декларативный одиночный вызов создал промежуточную заявку.")
+		organ.signal_enabled = FALSE
+		TEST_ASSERT(!body.dispatch_life_function(TEST_SINGLE_LIFE_STAGE, 2, 7, LIFE_FUNCTION_CHECK), "Отключённый исполнитель продолжил работу.")
+		organ.signal_enabled = TRUE
+		organ.perform_action = "unregister"
+		TEST_ASSERT_NULL(body.dispatch_life_function(TEST_SINGLE_LIFE_STAGE, 2, 8, LIFE_FUNCTION_QUERY), "Ответ сохранился после снятия подписки в исполнителе.")
+		TEST_ASSERT_EQUAL(organ.calls, 5, "Самоотключение повторило или потеряло вызов.")
+		organ.RegisterSignal(body, TEST_SINGLE_LIFE_STAGE, TYPE_PROC_REF(/obj/item/organ/test_single_life_function, offer_dynamic))
+		TEST_ASSERT_EQUAL(body.dispatch_life_function(TEST_SINGLE_LIFE_STAGE, 2, 9, LIFE_FUNCTION_QUERY), 29, "Декларация перехватила заменённый динамический обработчик.")
+		organ.Remove(TRUE)
+		TEST_ASSERT(!body.dispatch_life_function(TEST_SINGLE_LIFE_STAGE, 2, 10, LIFE_FUNCTION_CHECK), "Извлечённый исполнитель сохранил функцию.")
+
+/datum/unit_test/species_biological_life/single_function_interrupted/Run()
+	for(var/with_observer in list(FALSE, TRUE))
+		for(var/action in list("remove", "unregister", "delete", "delete_body", "layout"))
+			var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+			var/obj/item/organ/test_single_life_function/organ = allocate(/obj/item/organ/test_single_life_function)
+			TEST_ASSERT(organ.Insert(body), "Не удалось подготовить прерываемого исполнителя.")
+			if(with_observer)
+				var/datum/unit_test_signal_listener/observer = allocate(/datum/unit_test_signal_listener)
+				observer.RegisterSignal(body, TEST_SINGLE_LIFE_STAGE, TYPE_PROC_REF(/datum/unit_test_signal_listener, receive))
+			organ.readiness_action = action
+			TEST_ASSERT_NULL(body.dispatch_life_function(TEST_SINGLE_LIFE_STAGE, 2, 1, LIFE_FUNCTION_QUERY), "Прерванный запрос [action] вернул ответ.")
+			TEST_ASSERT_EQUAL(organ.calls, 0, "Исполнитель отработал после прерывания [action] в проверке готовности.")
+
+// Смена единственного исполнителя, конкуренция и пересадка используют актуальные регистрации тела.
+/datum/unit_test/species_biological_life/registered_functions/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/recipient = allocate(/mob/living/carbon/human)
+	var/obj/item/organ/test_single_life_function/first = allocate(/obj/item/organ/test_single_life_function)
+	var/obj/item/organ/test_single_life_function/second = allocate(/obj/item/organ/test_single_life_function)
+	first.slot = "test_a"
+	second.slot = "test_b"
+	second.answer = 23
+	first.life_functions = first.life_functions.Copy()
+	TEST_ASSERT(first.Insert(body) && second.Insert(body), "Не удалось установить конкурирующих исполнителей.")
+	TEST_ASSERT_EQUAL(body.dispatch_life_function(TEST_SINGLE_LIFE_STAGE, 2, 1, LIFE_FUNCTION_QUERY), 17, "Конкуренция деклараций изменила приоритет мест.")
+	first.Remove(TRUE)
+	TEST_ASSERT_EQUAL(body.dispatch_life_function(TEST_SINGLE_LIFE_STAGE, 2, 2, LIFE_FUNCTION_QUERY), 23, "После извлечения победителя оставшаяся декларация потеряна.")
+	TEST_ASSERT(first.Insert(recipient), "Не удалось пересадить исполнителя другому телу.")
+	TEST_ASSERT_EQUAL(recipient.dispatch_life_function(TEST_SINGLE_LIFE_STAGE, 2, 3, LIFE_FUNCTION_QUERY), 17, "Пересадка потеряла процедуру исполнителя.")
+	first.life_functions[TEST_SINGLE_LIFE_STAGE] = TYPE_PROC_REF(/obj/item/organ/test_single_life_function, perform_dynamic)
+	TEST_ASSERT_EQUAL(recipient.dispatch_life_function(TEST_SINGLE_LIFE_STAGE, 2, 4, LIFE_FUNCTION_QUERY), 29, "Привязка сохранила устаревшую процедуру декларации.")
+	TEST_ASSERT_EQUAL(body.dispatch_life_function(TEST_SINGLE_LIFE_STAGE, 2, 5, LIFE_FUNCTION_QUERY), 23, "Пересадка изменила независимого исполнителя прежнего тела.")
+	second.Remove(TRUE)
+	first.Remove(TRUE)
+	TEST_ASSERT(!body.dispatch_life_function(TEST_SINGLE_LIFE_STAGE, 2, 6, LIFE_FUNCTION_CHECK) && !recipient.dispatch_life_function(TEST_SINGLE_LIFE_STAGE, 2, 6, LIFE_FUNCTION_CHECK), "После извлечения последнего исполнителя сохранилась функция.")
+	TEST_ASSERT(!body.life_function_bindings?[TEST_SINGLE_LIFE_STAGE] && !recipient.life_function_bindings?[TEST_SINGLE_LIFE_STAGE], "Извлечение сохранило декларации удалённых исполнителей.")
+
+/datum/unit_test/species_biological_life/registered_stage_interrupted/Run()
+	for(var/with_observer in list(FALSE, TRUE))
+		for(var/action in list("remove", "unregister", "delete", "delete_body", "layout"))
+			var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+			var/obj/item/organ/test_single_life_function/organ = allocate(/obj/item/organ/test_single_life_function)
+			TEST_ASSERT(organ.Insert(body), "Не удалось установить исполнителя органной стадии.")
+			if(with_observer)
+				var/datum/unit_test_signal_listener/observer = allocate(/datum/unit_test_signal_listener)
+				observer.RegisterSignal(body, TEST_SINGLE_LIFE_STAGE, TYPE_PROC_REF(/datum/unit_test_signal_listener, receive))
+			var/datum/biological_tick/tick = allocate(/datum/biological_tick, body)
+			organ.readiness_action = action
+			GLOB.default_carbon_biology.process_organ_stage(body, TEST_SINGLE_LIFE_STAGE, 2, 1, tick)
+			TEST_ASSERT_EQUAL(organ.calls, 0, "Органная стадия исполнила функцию после прерывания [action].")
+
+#undef TEST_SINGLE_LIFE_STAGE
+
 #define TEST_ABSENT_ORGAN_SLOT "test_biological_absent_organ"
 #define TEST_ABSENT_ORGAN_STAGE "test_biological_absent_stage"
 #define TEST_ABSENT_ORGAN_CALLED "test_biological_absent_called"
