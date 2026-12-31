@@ -1268,19 +1268,19 @@
 		intent = tgui_alert(usr, "Что вы хотите сделать?","Действие",list("Осмотреть","Помочь выбраться","Съесть"))
 
 	else if(istype(target, /obj/item))
-		intent = tgui_alert(usr, "Что вы хотите сделать?","Действие",list("Осмотреть","Использовать руками"))
+		intent = tgui_alert(usr, "Что вы хотите сделать?","Действие",list("Осмотреть","Взять"))
 
 	switch(intent)
 		if("Осмотреть") //Examine a mob inside another mob
 			host.examinate(target)
 			return TRUE
 
-		if("Использовать как руками")
+		if("Взять")
 			if(host.stat)
 				to_chat(user, "<span class='warning'>Вы не в том состоянии, чтобы это делать!</span>")
 				return TRUE
 
-			host.ClickOn(target)
+			host.put_in_hands(target)
 			return TRUE
 
 	if(!isliving(target))
