@@ -248,12 +248,12 @@
 	if(!silent_backstab && speech_after_backstab && !user.mind?.miming)
 		// Общие фразы
 		var/list/spy_phrases = list(
-			"Вы испачкали мне костюм!",
-			"О, извините!",
-			"О Боже, что я тут устроил[user.ru_a()]!",
-			"Спасибо, что были так любезны...",
-			"Простите, что без приглашения!",
-			"Обычный рабочий день...")
+			"Вы испачкали мне костюм!" = 'sound/magic/tf2/spy_specialcompleted11_ru.ogg',
+			"О, извините!" = 'sound/magic/tf2/spy_specialcompleted02_ru.ogg',
+			"О Боже, что я тут устроил[user.ru_a()]!" = 'sound/magic/tf2/spy_specialcompleted03_ru.ogg',
+			"Спасибо, что были так любезны..." = 'sound/magic/tf2/spy_specialcompleted08_ru.ogg',
+			"Простите, что без приглашения!" = 'sound/magic/tf2/spy_specialcompleted04_ru.ogg',
+			"Обычный рабочий день..." = 'sound/magic/tf2/spy_cheers01_ru.ogg')
 		// Узнаём работу по карточке жертвы
 		var/job_on_the_card = ""
 		if(victim.get_idcard())
@@ -263,19 +263,23 @@
 		// Рофлы над сверхтяжёлыми
 		if(victim.mob_weight > MOB_WEIGHT_NORMAL)
 			spy_phrases = list(
-				"Это ЖИРНАЯ точка в твоей жизни!",
-				"Ну, толстяк, даже не ловко как-то!")
+				"Это ЖИРНАЯ точка в твоей жизни!" = 'sound/magic/tf2/spy_dominationheavy05_ru.ogg',
+				"Ну, толстяк, даже не ловко как-то!" = 'sound/magic/tf2/spy_dominationheavy01_ru.ogg')
 		// Рофлы над офицерами
 		if(findtext(job_on_the_card, "security") || findtext(job_on_the_card, "detective") || findtext(job_on_the_card, "warden"))
 			spy_phrases = list(
-				"Может быть, в следующий раз пришлют настоящего бойца!",
-				"Тебе поставят памятник \"Зелёный Салага\"!")
+				"Может быть, в следующий раз пришлют настоящего бойца!" = 'sound/magic/tf2/spy_dominationsoldier01_ru.ogg',
+				"Тебе поставят памятник \"Зелёный Салага\"!" = 'sound/magic/tf2/spy_dominationsoldier05_ru.ogg')
 		// Рофлы над медиками
 		if(findtext(job_on_the_card, "medic") || findtext(job_on_the_card, "doctor") || findtext(job_on_the_card, "virolog") || findtext(job_on_the_card, "geneti"))
 			spy_phrases = list(
-				"Всё-таки смех - лучшее лекарство!",
-				"Судя по вашей кардиограмме... вы мертвы!")
-		user.say(pick(spy_phrases), forced = "backstab")
+				"Всё-таки смех - лучшее лекарство!" = 'sound/magic/tf2/spy_dominationmedic01_ru.ogg',
+				"Судя по вашей кардиограмме... ты сдох!" = 'sound/magic/tf2/spy_dominationmedic04_ru.ogg')
+		var/spy_phrase = pick(spy_phrases)
+		user.say(spy_phrase, forced = "backstab")
+		// Даём звуку крита закончиться, прежде чем включать реплику.
+		if(victim.stat == DEAD && user != victim)
+			addtimer(CALLBACK(src, PROC_REF(play_backstab_voice), WEAKREF(user), spy_phrases[spy_phrase]), 1.5 SECONDS)
 	// Проверка то, насколько стильным было убийство, чтобы изменить итоговый кулдаун
 	var/style = check_style(user)
 	if(!silent_backstab && !speech_after_backstab)
@@ -286,6 +290,15 @@
 		to_chat(user, "<span class='notice'>\"Фу! Настоящие профессионалы не делают это в простой грязной одежде! Минус [round((style - 1) * 100)] очков!\"</span>")
 	// Уходим на кулдаун
 	go_on_cooldown(style)
+
+/obj/item/kitchen/knife/backstabber/proc/play_backstab_voice(datum/weakref/user_ref, phrase_sound)
+	var/mob/living/carbon/user = user_ref.resolve()
+	if(QDELETED(user) || !user.is_holding(src) || silent_backstab || !speech_after_backstab)
+		return
+	// За время задержки агент мог умереть, замолчать или потерять возможность говорить.
+	if(user.stat != CONSCIOUS || user.InCritical() || user.mind?.miming || HAS_TRAIT(user, TRAIT_MUTE) || user.is_muzzled() || !user.IsVocal())
+		return
+	playsound(user, phrase_sound, 50, FALSE, ignore_walls = FALSE, sound_id = "emote")
 
 /obj/item/kitchen/knife/backstabber/proc/apply_backstab_effect(mob/living/carbon/victim, mob/living/carbon/user)
 	if(!silent_backstab)
