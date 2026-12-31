@@ -5,6 +5,20 @@
 /datum/species/mammal
 	skull_type = /obj/item/digestion_remains/skull/mammal
 
+// Компактность все дела
+/datum/species/jelly/skull_type = null
+/datum/species/nucleation/skull_type = null
+/datum/species/pod/skull_type = null
+/datum/species/protean/skull_type = null
+/datum/species/xeno/skull_type = null
+/datum/species/diona/skull_type = null
+/datum/species/ethereal/skull_type = null
+/datum/species/golem/skull_type = null
+/datum/species/mammal/shadekin/skull_type = null
+/datum/species/shadow/skull_type = null
+/datum/species/mammal/xenochimera/skull_type = null
+/datum/species/mush/skull_type = null
+
 /obj/item/digestion_remains
 	name = "bone"
 	desc = "Выбеленная кость. Ее тяжело описать, как и трудно сказать, к какому виду или части тела она принадлежала."
@@ -15,7 +29,7 @@
 	w_class = WEIGHT_CLASS_SMALL
 	var/pred_ckey
 	var/pred_name
-	var/prey_size
+	var/prey_size = 1
 
 /obj/item/digestion_remains/Initialize(mapload, mob/living/pred, mob/living/prey)
 	. = ..()
@@ -37,13 +51,13 @@
 	else
 		return FALSE
 
-/obj/item/digestion_remains/handle_pickup_transform()
+/obj/item/digestion_remains/handle_inventory_transform()
 	var/matrix/M = matrix()
 	var/transform_size = clamp(prey_size, 0.8, 2)
 	M.Scale(transform_size, transform_size)
 	transform = M
 
-/obj/item/digestion_remains/handle_drop_transform()
+/obj/item/digestion_remains/handle_turf_transform()
 	var/matrix/M = matrix()
 	M.Scale(prey_size, prey_size)
 	transform = M
@@ -57,7 +71,7 @@
 
 /obj/item/digestion_remains/synth
 	name = "ruined component"
-	desc = "A ruined component. It seems to have come from some sort of robotic entity, but there's no telling what kind."
+	desc = "Поврежденный компонент. Похоже, что он принадлежит какому-то роботизированному существу, но неизвестно, какому именно."
 	icon_state = "synth-1"
 	drop_sound = 'sound/items/door_remote/door_remote_drop1.ogg'   //not organic bones, so they get different sounds
 	pickup_sound = 'sound/items/door_remote/door_remote_pick_up1.ogg'
@@ -126,10 +140,11 @@
 	if(!prey_species)
 		return
 
-	if(prey_species.id in GLOB.remainless_species)	//Don't leave anything if there is nothing to leave
+	var/skull_type = prey_species.skull_type
+	if(!skull_type) // не самая лучшая реализация, но проблем меньше
 		return
 
-	if(prob(20) && prey_robotic)	//ribcage surviving whole is some luck //Edit: no robor
+	if(prob(20) && !prey_robotic)	//ribcage surviving whole is some luck //Edit: no robor
 		new /obj/item/digestion_remains/ribcage(src, owner, H)
 		bones_amount--
 
@@ -140,11 +155,13 @@
 	if(prey_robotic)	// TODO: add synth skulls and remove this.
 		return
 
-	var/skull_type = prey_species.skull_type ? prey_species.skull_type : /obj/item/digestion_remains/skull
 	var/skull_amount = 1
 	if(HAS_TRAIT(prey, TRAIT_HYDRA_HEADS))
 		var/list/names = splittext(prey.name_archive,"-")
 		skull_amount = length(names)
+	if(HAS_TRAIT(prey, TRAIT_DULLAHAN))
+		skull_amount = 0
 
-	for(var/i in 1 to skull_amount)
-		new skull_type(src, owner, H)
+	if(skull_amount)
+		for(var/i in 1 to skull_amount)
+			new skull_type(src, owner, H)

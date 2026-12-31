@@ -197,6 +197,7 @@
 		I.pixel_y = I.base_pixel_y
 	I.on_enter_storage(master)
 	I.item_flags |= IN_STORAGE
+	I.handle_inventory_transform()
 	refresh_mob_views()
 	I.mouse_opacity = MOUSE_OPACITY_OPAQUE //So you can click on the area around the item to equip it, instead of having to pixel hunt
 	if(M)
