@@ -9,6 +9,72 @@ var _bm_audio_muted   = false;
 var _bm_audio_vol     = 35;
 var _bm_countdown_s   = -1; // секунд до старта; -1 = неактивен
 var _bm_countdown_iv  = null; // setInterval handle
+var _bm_new_year_enabled = false;
+var _bm_new_year_suspended;
+var _bm_new_year_clock = 0;
+var _bm_new_year_received = 0;
+var _bm_new_year_timer = null;
+
+function bm_update_new_year_button() {
+  var button = document.getElementById('bm-btn-new-year');
+  if (!button) return;
+  button.textContent = (_bm_new_year_enabled ? '☑ ' : '☒ ') + 'Новгодний Вайб';
+  button.setAttribute('aria-checked', String(_bm_new_year_enabled));
+}
+
+function bm_set_new_year_enabled(value) {
+  _bm_new_year_enabled = !!Number(value);
+  var root = document.getElementById('bm-ny-lobby');
+  if (root) {
+    root.classList.toggle('bm-ny-disabled', !_bm_new_year_enabled);
+    root.setAttribute('aria-hidden', String(!_bm_new_year_enabled));
+    root.inert = !_bm_new_year_enabled;
+  }
+  bm_update_new_year_button();
+}
+
+function bm_suspend_new_year_music(value) {
+  _bm_new_year_suspended = !!Number(value);
+  var audio = document.getElementById('bm-audio');
+  if (audio) audio.muted = _bm_new_year_suspended;
+}
+
+function bm_render_new_year_countdown() {
+  var label = document.getElementById('bm-ny-countdown');
+  if (!label || !_bm_new_year_clock) return;
+  var remaining = Date.parse('2027-01-01T00:00:00+03:00') - _bm_new_year_clock - (performance.now() - _bm_new_year_received);
+  var hours = Math.ceil(remaining / (60 * 60 * 1000));
+  var arrived = remaining <= 0;
+  label.textContent = arrived ? '2027' : String(hours);
+  var unit = hours % 100 >= 11 && hours % 100 <= 14 ? 'часов' : hours % 10 === 1 ? 'час' : hours % 10 >= 2 && hours % 10 <= 4 ? 'часа' : 'часов';
+  document.getElementById('bm-ny-countdown-title').textContent = arrived ? 'МЫ ДОЖДАЛИСЬ' : 'ОСТАЛОСЬ';
+  document.getElementById('bm-ny-countdown-unit').textContent = arrived ? 'С НОВЫМ ГОДОМ!' : unit + ' до Нового года · МСК';
+  document.querySelector('.bm-ny-clock-frame').classList.toggle('bm-ny-arrived', arrived);
+}
+
+function bm_sync_new_year_clock(value) {
+  var timestamp = Date.parse(value + '+03:00');
+  if (!Number.isFinite(timestamp)) return;
+  _bm_new_year_clock = timestamp;
+  _bm_new_year_received = performance.now();
+  bm_render_new_year_countdown();
+}
+
+function bm_init_new_year_lobby() {
+  var data = document.getElementById('bm-new-year-lobby-data');
+  if (!data) return;
+  var config = JSON.parse(data.textContent);
+  bm_set_new_year_enabled(config.enabled);
+  // Уже полученная команда сервера важнее снимка состояния в HTML.
+  bm_suspend_new_year_music(_bm_new_year_suspended === undefined ? Number(!!config.suspended) : Number(_bm_new_year_suspended));
+  bm_sync_new_year_clock(config.server_time);
+  if (!_bm_new_year_timer) _bm_new_year_timer = setInterval(bm_render_new_year_countdown, 1000);
+}
+
+window.addEventListener('pagehide', function () {
+  clearInterval(_bm_new_year_timer);
+  _bm_new_year_timer = null;
+});
 
 function _bm_countdown_tick() {
   if (_bm_countdown_s > 0) _bm_countdown_s--;
@@ -119,6 +185,7 @@ function bm_rebuild_menu(state) {
   h.push('<div class="bm-divider"></div>');
   h.push('<a class="bm-btn" href="?src=' + src + ';bm_lobby_action=character_setup">\u041d\u0410\u0421\u0422\u0420\u041e\u0419\u041a\u0410 \u041f\u0415\u0420\u0421\u041e\u041d\u0410\u0416\u0410</a>');
   h.push('<a class="bm-btn" href="?src=' + src + ';bm_lobby_action=game_options">\u041f\u0410\u0420\u0410\u041c\u0415\u0422\u0420\u042b \u0418\u0413\u0420\u042b</a>');
+  h.push('<a id="bm-btn-new-year" class="bm-btn" role="switch" href="?src=' + src + ';bm_lobby_action=toggle_new_year">Новгодний Вайб</a>');
   h.push('<a id="bm-btn-antag" class="bm-btn" href="?src=' + src + ';bm_lobby_action=toggle_antag">'
     + (_bm_antag_state ? '<span class="bm-checked">&#9745;</span>' : '<span class="bm-unchecked">&#9746;</span>')
     + ' \u0420\u041e\u041b\u042c \u0410\u041d\u0422\u0410\u0413\u041e\u041d\u0418\u0421\u0422\u0410</a>');
@@ -130,6 +197,7 @@ function bm_rebuild_menu(state) {
     h.push('<div class="bm-start-game-wrap"><a class="bm-btn bm-btn-admin" href="?src=' + src + ';bm_lobby_action=start_game">&#9889; \u0421\u0422\u0410\u0420\u0422 \u0418\u0413\u0420\u042b</a></div>');
   }
   el.innerHTML = h.join('');
+  bm_update_new_year_button();
 }
 
 function bm_update_character(name) {
@@ -402,6 +470,7 @@ function bm_load_audio(url) {
   if (!audio || !url || url === 'null') return;
   audio.src = url;
   audio.volume = _bm_audio_muted ? 0 : _bm_audio_vol / 100;
+  audio.muted = !!_bm_new_year_suspended;
   var sl = document.getElementById('bm-audio-vol');
   if (sl) sl.value = _bm_audio_muted ? 0 : _bm_audio_vol;
   var p = audio.play();

@@ -12,6 +12,7 @@
 	var/bm_lobby_music_cover_rsc
 	var/bm_lobby_music_cover_file
 	var/bm_lobby_music_cover_seq = 0
+	var/bm_new_year_vibe = TRUE
 
 /mob/dead/new_player
 	var/bm_lobby_ready = FALSE
@@ -203,6 +204,7 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
 	var/show_nsfw = client?.prefs?.bm_lobby_show_nsfw || FALSE
 
 	parts += SStitle_bm?.lobby_html || BM_DEFAULT_LOBBY_HTML_PREAMBLE
+	parts += bm_new_year_lobby_html(client)
 
 	parts += {"<img id="bm-bg" class="bg" src="[background_file]" alt="">"}
 	// статические части (overlay, toasts, toggle-btn) из кеша подсистемы
@@ -299,6 +301,7 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
   var _src='[R]';
   function __bm_init(){
     window._BM_SRC=_src;
+    bm_init_new_year_lobby();
     bm_update_admin_bg_indicator([show_admin_bg ? 1 : 0]);
     [admin_js]
     [registered_js]
@@ -342,6 +345,7 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
 
 	parts += {"<a class='bm-btn' href='?src=[R];bm_lobby_action=character_setup'>НАСТРОЙКА ПЕРСОНАЖА</a>"}
 	parts += {"<a class='bm-btn' href='?src=[R];bm_lobby_action=game_options'>ПАРАМЕТРЫ ИГРЫ</a>"}
+	parts += {"<a id='bm-btn-new-year' class='bm-btn' href='?src=[R];bm_lobby_action=toggle_new_year' role='switch' aria-checked='[client.bm_new_year_vibe ? "true" : "false"]'>[client.bm_new_year_vibe ? "☑" : "☒"] Новгодний Вайб</a>"}
 
 	var/is_antag_opted = !(client?.prefs?.toggles & NO_ANTAG)
 	parts += {"<a id='bm-btn-antag' class='bm-btn' href='?src=[R];bm_lobby_action=toggle_antag'>"}
@@ -380,6 +384,11 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
 	var/action = href_list["bm_lobby_action"]
 
 	switch(action)
+		if("toggle_new_year")
+			client.bm_new_year_vibe = !client.bm_new_year_vibe
+			client << output(client.bm_new_year_vibe, "bm_lobby_browser:bm_set_new_year_enabled")
+			return
+
 		if("show_disclaimer")
 			client.show_disclaimer()
 			return
@@ -388,6 +397,8 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
 			if(client.mob != src)
 				return
 			bm_lobby_ready = TRUE
+			client << output(client.bm_new_year_vibe, "bm_lobby_browser:bm_set_new_year_enabled")
+			client << output(client.bm_new_year_screen ? "1" : "0", "bm_lobby_browser:bm_suspend_new_year_music")
 			bm_push_background()
 			SStitle_bm?.push_player_count_to(src)
 			if(bm_lobby_music_path != "" || SSticker?.login_music)
