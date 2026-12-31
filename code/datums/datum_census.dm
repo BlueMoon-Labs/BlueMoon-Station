@@ -49,6 +49,9 @@ GLOBAL_REAL_VAR(list/datum_census_destroyed)
 GLOBAL_REAL_VAR(list/datum_census_snapshot_created)
 /// Снимок остатка "создано минус qdel" на прошлой переписи, по той же причине.
 GLOBAL_REAL_VAR(list/datum_census_snapshot_residue)
+/// Последний тип, для которого счётчик ещё не сброшен в datum_census_created: серии однотипных датумов не дёргают ассоциативный список на каждый экземпляр.
+GLOBAL_REAL_VAR(datum_census_pending_type)
+GLOBAL_REAL_VAR(datum_census_pending_count)
 
 /**
  * Инкремент счётчика создания.
@@ -73,12 +76,35 @@ GLOBAL_REAL_VAR(list/datum_census_snapshot_residue)
  * подряд, ни одного рантайма ни в runtime.log, ни в консоли DreamDaemon.
  */
 /datum/New()
+	// Служебные образы при инициализации создаются сотнями тысяч и в отчёте
+	// о не-атомных датумах только шумят — не тратим на них перепись.
+	if(type == /mutable_appearance || type == /image || type == /sound)
+		return ..()
+	var/pending_type = datum_census_pending_type
+	if(type == pending_type)
+		datum_census_pending_count++
+	else
+		if(pending_type)
+			var/list/created = datum_census_created
+			if(!created)
+				created = list()
+				datum_census_created = created
+			created[pending_type] += datum_census_pending_count
+		datum_census_pending_type = type
+		datum_census_pending_count = 1
+	return ..()
+
+/proc/datum_census_flush()
+	var/pending_type = datum_census_pending_type
+	if(!pending_type)
+		return
 	var/list/created = datum_census_created
 	if(!created)
 		created = list()
 		datum_census_created = created
-	created[type] += 1
-	return ..()
+	created[pending_type] += datum_census_pending_count
+	datum_census_pending_type = null
+	datum_census_pending_count = 0
 
 /**
  * Строки переписи датумов для лога мира плюс обновление снимка.
@@ -92,6 +118,7 @@ GLOBAL_REAL_VAR(list/datum_census_snapshot_residue)
  * * top_n - сколько типов выписывать в каждый топ
  */
 /proc/datum_census_lines(top_n)
+	datum_census_flush()
 	var/list/created = datum_census_created
 	var/list/destroyed = datum_census_destroyed
 	var/list/lines = datum_census_report_lines(created, destroyed, datum_census_snapshot_created, datum_census_snapshot_residue, top_n)

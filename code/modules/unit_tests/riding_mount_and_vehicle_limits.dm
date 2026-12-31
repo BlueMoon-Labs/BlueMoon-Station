@@ -135,3 +135,171 @@
 	if(test_area)
 		test_area.has_gravity = saved_gravity
 	return ..()
+
+// CI: зелье не тратится издали, на занятом или уже быстром транспорте; улучшение одноразовое.
+/datum/unit_test/vehicle_speed_potion_limits/Run()
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
+	var/obj/vehicle/ridden/scooter/vehicle = allocate(/obj/vehicle/ridden/scooter)
+	var/datum/component/riding/riding = vehicle.GetComponent(/datum/component/riding)
+	var/initial_delay = riding.vehicle_move_delay
+	var/obj/item/slimepotion/speed/potion = allocate(/obj/item/slimepotion/speed)
+
+	potion.afterattack(vehicle, user, FALSE)
+	TEST_ASSERT(!QDELETED(potion), "Зелье потратилось при нанесении издали")
+	TEST_ASSERT_EQUAL(riding.vehicle_move_delay, initial_delay, "Транспорт ускорился издали")
+	TEST_ASSERT_EQUAL(riding.speed_potion_move_delay, INFINITY, "Ускорение зелья применилось издали")
+
+	TEST_ASSERT(vehicle.buckle_mob(user), "Персонаж не сел на самокат для проверки зелья")
+	potion.afterattack(vehicle, user, TRUE)
+	TEST_ASSERT(!QDELETED(potion), "Зелье потратилось на занятый транспорт")
+	TEST_ASSERT_EQUAL(riding.vehicle_move_delay, initial_delay, "Занятый транспорт ускорился")
+	TEST_ASSERT_EQUAL(riding.speed_potion_move_delay, INFINITY, "Занятый транспорт получил ускорение зелья")
+	TEST_ASSERT(!(vehicle.obj_flags & SPEED_POTION_EFFECT), "Занятый транспорт получил отметку улучшения")
+
+	vehicle.unbuckle_mob(user)
+	potion.afterattack(vehicle, user, TRUE)
+	TEST_ASSERT(QDELETED(potion), "Зелье не израсходовалось на подходящий транспорт")
+	TEST_ASSERT(vehicle.obj_flags & SPEED_POTION_EFFECT, "Транспорт не получил отметку улучшения")
+	var/expected_delay = round(CONFIG_GET(number/movedelay/run_delay) * 0.85, 0.01)
+	TEST_ASSERT_EQUAL(riding.speed_potion_move_delay, expected_delay, "Зелье не привязало скорость к базовому бегу")
+	TEST_ASSERT_EQUAL(riding.vehicle_move_delay, initial_delay, "Зелье перезаписало базовую скорость транспорта")
+	TEST_ASSERT_EQUAL(riding.get_step_cost(FALSE), max(world.tick_lag, expected_delay), "Улучшение не изменило фактическую задержку шага")
+
+	var/obj/item/slimepotion/speed/second_potion = allocate(/obj/item/slimepotion/speed)
+	second_potion.afterattack(vehicle, user, TRUE)
+	TEST_ASSERT(!QDELETED(second_potion), "Зелье потратилось на повторное улучшение")
+	TEST_ASSERT_EQUAL(riding.speed_potion_move_delay, expected_delay, "Повторное улучшение изменило скорость")
+
+	var/obj/vehicle/ridden/space/speedbike/fast_vehicle = allocate(/obj/vehicle/ridden/space/speedbike)
+	second_potion.afterattack(fast_vehicle, user, TRUE)
+	TEST_ASSERT(!QDELETED(second_potion), "Зелье потратилось на уже быстрый спидбайк")
+	TEST_ASSERT(!(fast_vehicle.obj_flags & SPEED_POTION_EFFECT), "Спидбайк получил бесполезное улучшение")
+
+// CI: ввод направления и обновление деталей не сбрасывают улучшение колёсного транспорта.
+/datum/unit_test/vehicle_speed_potion_survives_speed_recalculation/Run()
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
+	var/expected_delay = round(CONFIG_GET(number/movedelay/run_delay) * 0.85, 0.01)
+	for(var/vehicle_type in list(/obj/vehicle/ridden/wheelchair, /obj/vehicle/ridden/wheelchair/motorized, /obj/vehicle/ridden/secway))
+		var/obj/vehicle/ridden/vehicle = allocate(vehicle_type)
+		var/datum/component/riding/riding = vehicle.GetComponent(/datum/component/riding)
+		var/obj/item/slimepotion/speed/potion = allocate(/obj/item/slimepotion/speed)
+		if(istype(vehicle, /obj/vehicle/ridden/wheelchair))
+			potion.afterattack(vehicle, user, TRUE)
+			TEST_ASSERT(!QDELETED(potion), "Зелье потратилось на кресло с нулевой задержкой")
+		if(istype(vehicle, /obj/vehicle/ridden/wheelchair/motorized))
+			var/obj/vehicle/ridden/wheelchair/motorized/motorized = vehicle
+			motorized.power_cell = allocate(/obj/item/stock_parts/cell/high, motorized)
+		if(istype(vehicle, /obj/vehicle/ridden/secway))
+			vehicle.inserted_key = allocate(/obj/item/key/security, vehicle)
+
+		TEST_ASSERT(vehicle.buckle_mob(user), "Персонаж не сел на транспорт перед пересчётом скорости")
+		vehicle.relaymove(user, EAST)
+		vehicle.unbuckle_mob(user)
+		potion.afterattack(vehicle, user, TRUE)
+		TEST_ASSERT(QDELETED(potion), "Зелье не ускорило транспорт после первого ввода направления")
+		TEST_ASSERT(vehicle.buckle_mob(user), "Персонаж не сел на улучшенный транспорт")
+		vehicle.relaymove(user, EAST)
+		TEST_ASSERT_EQUAL(riding.get_step_cost(FALSE), max(world.tick_lag, expected_delay), "Ввод направления сбросил ускорение зелья")
+		TEST_ASSERT_EQUAL(riding.get_step_cost(TRUE), max(world.tick_lag, expected_delay * SQRT_2), "Диагональный шаг потерял ускорение зелья")
+		if(istype(vehicle, /obj/vehicle/ridden/wheelchair/motorized))
+			var/obj/vehicle/ridden/wheelchair/motorized/motorized = vehicle
+			motorized.refresh_parts()
+			TEST_ASSERT_EQUAL(riding.get_step_cost(FALSE), max(world.tick_lag, expected_delay), "Обновление деталей сбросило ускорение зелья")
+		if(istype(vehicle, /obj/vehicle/ridden/secway))
+			var/obj/vehicle/ridden/secway/secway = vehicle
+			secway.chargespeed = expected_delay / 2
+			user.combat_flags |= COMBAT_FLAG_SPRINT_TOGGLED
+			vehicle.relaymove(user, EAST)
+			user.combat_flags &= ~COMBAT_FLAG_SPRINT_TOGGLED
+			TEST_ASSERT_EQUAL(riding.get_step_cost(FALSE), max(world.tick_lag, secway.chargespeed), "Зелье замедлило более быстрый режим транспорта")
+		vehicle.unbuckle_mob(user)
+
+// CI: подбор и повторное размещение скейта сохраняют скорость, цвет и одноразовость зелья.
+/datum/unit_test/skateboard_speed_potion_survives_pickup/Run()
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
+	var/obj/vehicle/ridden/scooter/skateboard/board = allocate(/obj/vehicle/ridden/scooter/skateboard)
+	var/datum/component/riding/riding = board.GetComponent(/datum/component/riding)
+	var/initial_delay = riding.vehicle_move_delay
+	var/obj/item/slimepotion/speed/potion = allocate(/obj/item/slimepotion/speed)
+	potion.afterattack(board, user, TRUE)
+	TEST_ASSERT(QDELETED(potion), "Зелье не израсходовалось на самодельный скейт")
+	var/expected_delay = round(CONFIG_GET(number/movedelay/run_delay) * 0.85, 0.01)
+	var/obj/item/slimepotion/speed/second_potion = allocate(/obj/item/slimepotion/speed)
+	for(var/cycle in 1 to 2)
+		usr = user
+		board.MouseDrop(user)
+		usr = null
+		TEST_ASSERT(QDELETED(board), "Скейт не превратился в переносимый предмет")
+		var/obj/item/melee/skateboard/item_board = locate(/obj/item/melee/skateboard) in user.held_items
+		TEST_ASSERT_NOTNULL(item_board, "Подобранный скейт не оказался в руках")
+		allocated += item_board
+		TEST_ASSERT_EQUAL(item_board.board_move_delay, initial_delay, "Подбор потерял базовую скорость доски")
+		TEST_ASSERT_EQUAL(item_board.speed_potion_move_delay, expected_delay, "Подбор потерял ускорение зелья")
+		TEST_ASSERT(item_board.obj_flags & SPEED_POTION_EFFECT, "Переносимая доска потеряла отметку улучшения")
+		TEST_ASSERT_EQUAL(item_board.atom_colours?[FIXED_COLOUR_PRIORITY], "#FF0000", "Переносимая доска потеряла цвет зелья")
+
+		item_board.attack_self(user)
+		TEST_ASSERT(QDELETED(item_board), "Размещение не удалило переносимую доску")
+		board = user.buckled
+		TEST_ASSERT(istype(board), "Персонаж не сел на повторно размещённый скейт")
+		allocated += board
+		riding = board.GetComponent(/datum/component/riding)
+		TEST_ASSERT_EQUAL(riding.vehicle_move_delay, initial_delay, "Размещение изменило базовую скорость доски")
+		TEST_ASSERT_EQUAL(riding.speed_potion_move_delay, expected_delay, "Initialize сбросил улучшение доски")
+		TEST_ASSERT_EQUAL(riding.get_step_cost(FALSE), max(world.tick_lag, expected_delay), "Размещённый скейт потерял ускорение")
+		TEST_ASSERT(board.obj_flags & SPEED_POTION_EFFECT, "Размещённый скейт потерял отметку улучшения")
+		TEST_ASSERT_EQUAL(board.atom_colours?[FIXED_COLOUR_PRIORITY], "#FF0000", "Размещённый скейт потерял цвет зелья")
+		user.toggle_move_intent()
+		TEST_ASSERT_EQUAL(riding.get_step_cost(FALSE), max(world.tick_lag, expected_delay + riding.walk_move_delay), "Зелье отменило замедление безопасной езды")
+		user.toggle_move_intent()
+		board.unbuckle_mob(user)
+		second_potion.afterattack(board, user, TRUE)
+		TEST_ASSERT(!QDELETED(second_potion), "После переноса удалось повторно улучшить скейт")
+
+// CI: ходьба действительно замедляет доску, но не меняет её базовую скорость и не вызывает аварий.
+/datum/unit_test/skateboard_walk_mode_and_crash_cooldown/Run()
+	var/obj/vehicle/ridden/scooter/skateboard/board = allocate(/obj/vehicle/ridden/scooter/skateboard)
+	var/obj/vehicle/ridden/scooter/skateboard/pro/pro_board = allocate(/obj/vehicle/ridden/scooter/skateboard/pro)
+	var/obj/vehicle/ridden/scooter/skateboard/hoverboard/hoverboard = allocate(/obj/vehicle/ridden/scooter/skateboard/hoverboard)
+	var/datum/component/riding/riding = board.GetComponent(/datum/component/riding)
+	var/datum/component/riding/pro_riding = pro_board.GetComponent(/datum/component/riding)
+	var/datum/component/riding/hover_riding = hoverboard.GetComponent(/datum/component/riding)
+	TEST_ASSERT_EQUAL(riding.vehicle_move_delay, 1.5, "Самодельный скейт не получил задержку /tg")
+	TEST_ASSERT_EQUAL(pro_riding.vehicle_move_delay, 1, "Профессиональный скейт потерял свою скорость")
+	TEST_ASSERT_EQUAL(hover_riding.vehicle_move_delay, 1, "Ховерборд потерял свою скорость")
+
+	var/mob/living/carbon/human/rider = allocate(/mob/living/carbon/human)
+	TEST_ASSERT(board.buckle_mob(rider), "Персонаж не сел на скейт")
+	for(var/cycle in 1 to 3)
+		rider.toggle_move_intent()
+		TEST_ASSERT(abs(riding.get_step_cost(FALSE) - max(world.tick_lag, 2.1)) < 0.001, "Режим ходьбы неверно замедляет скейт")
+		TEST_ASSERT(abs(riding.get_step_cost(TRUE) - max(world.tick_lag, 2.1 * SQRT_2)) < 0.001, "Безопасная езда неверно учитывает диагональ")
+		rider.toggle_move_intent()
+		TEST_ASSERT_EQUAL(riding.get_step_cost(FALSE), max(world.tick_lag, 1.5), "После переключения режима осталось лишнее замедление")
+	TEST_ASSERT_EQUAL(riding.vehicle_move_delay, 1.5, "Переключения режима изменили базовую скорость скейта")
+
+	var/obj/structure/closet/obstacle = allocate(/obj/structure/closet, get_step(run_loc_floor_bottom_left, EAST))
+	rider.toggle_move_intent()
+	board.Bump(obstacle)
+	TEST_ASSERT_EQUAL(rider.buckled, board, "Безопасное столкновение сбросило седока")
+	TEST_ASSERT_EQUAL(rider.getStaminaLoss(), 0, "Безопасное столкновение потратило стамину")
+
+	rider.toggle_move_intent()
+	board.Bump(obstacle)
+	TEST_ASSERT_EQUAL(rider.buckled, board, "Одно столкновение с препятствием сбросило свежего седока")
+	var/stamina_after_crash = rider.getStaminaLoss()
+	TEST_ASSERT(stamina_after_crash > 0, "Быстрое столкновение не потратило стамину")
+	board.Bump(obstacle)
+	TEST_ASSERT_EQUAL(rider.buckled, board, "Повторный Bump обошёл задержку между авариями")
+	TEST_ASSERT_EQUAL(rider.getStaminaLoss(), stamina_after_crash, "Повторный Bump повторно потратил стамину")
+
+// CI: при наезде на персонажа падает даже свежий седок устойчивого ховерборда.
+/datum/unit_test/skateboard_collision_drops_rider/Run()
+	var/obj/vehicle/ridden/scooter/skateboard/hoverboard/board = allocate(/obj/vehicle/ridden/scooter/skateboard/hoverboard)
+	var/mob/living/carbon/human/rider = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, get_step(run_loc_floor_bottom_left, EAST))
+	TEST_ASSERT(board.buckle_mob(rider), "Персонаж не сел на ховерборд")
+	board.Bump(victim)
+	TEST_ASSERT_NULL(rider.buckled, "Наезд на персонажа не сбросил свежего седока")
+	TEST_ASSERT(rider.IsKnockdown(), "Слетевший седок не был сбит с ног")
+	TEST_ASSERT(victim.IsKnockdown(), "Наезд не сбил пострадавшего с ног")

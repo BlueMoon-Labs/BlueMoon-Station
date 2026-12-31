@@ -17,6 +17,32 @@
 	slime.set_species(/datum/species/human)
 	TEST_ASSERT(!isstartjelly(slime) && slime.needs_heart() && slime.getorganslot(ORGAN_SLOT_HEART), "У человека должно быть сердце.")
 
+/datum/unit_test/roundstart_slime/head_regrowth/Run()
+	var/mob/living/carbon/human/slime = allocate(/mob/living/carbon/human)
+	slime.set_species(/datum/species/jelly/roundstartslime)
+	var/obj/item/organ/tongue/original_tongue = slime.getorganslot(ORGAN_SLOT_TONGUE)
+	var/obj/item/bodypart/head/head = slime.get_bodypart(BODY_ZONE_HEAD)
+	head.drop_limb()
+	qdel(head)
+	TEST_ASSERT(slime.regenerate_limb(BODY_ZONE_HEAD), "Голова слайма должна отрасти.")
+	TEST_ASSERT_EQUAL(slime.getorganslot(ORGAN_SLOT_TONGUE), original_tongue, "Регенерация не должна заменять сохранившийся желейный язык.")
+
+	slime.dna.species.mutanttongue = /obj/item/organ/tongue/lizard
+	var/obj/item/organ/tongue/lizard/custom_tongue = new
+	custom_tongue.Insert(slime, drop_if_replaced = FALSE)
+	head = slime.get_bodypart(BODY_ZONE_HEAD)
+	head.drop_limb()
+	qdel(head)
+	TEST_ASSERT_NULL(slime.getorganslot(ORGAN_SLOT_TONGUE), "Ящерский язык должен отделиться вместе с головой.")
+	slime.blood_volume = BLOOD_VOLUME_NORMAL
+	var/datum/action/innate/ability/limb_regrowth/regrowth = slime.ability_actions[INNATE_ABILITY_LIMB_REGROWTH]
+	regrowth.Activate()
+	TEST_ASSERT(slime.get_bodypart(BODY_ZONE_HEAD), "Способность слайма должна восстановить голову.")
+	TEST_ASSERT(istype(slime.getorganslot(ORGAN_SLOT_TONGUE), /obj/item/organ/tongue/lizard), "Вместе с головой должен отрасти выбранный язык.")
+	TEST_ASSERT(slime.can_speak_language(/datum/language/common), "После регенерации слайм должен снова говорить на общегалактическом.")
+	var/list/scan = medical_scan_results(slime, slime)
+	TEST_ASSERT_EQUAL(length(scan["missingOrgans"]), 0, "Анализатор не должен сообщать об отсутствии языка или сердца у восстановившегося слайма.")
+
 /datum/unit_test/roundstart_slime/jelly_volume/Run()
 	var/mob/living/carbon/human/slime = allocate(/mob/living/carbon/human)
 	slime.set_species(/datum/species/jelly/roundstartslime)

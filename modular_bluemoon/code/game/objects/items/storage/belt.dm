@@ -71,6 +71,7 @@
 			return TRUE
 
 		var/transferred_count = 0
+		box.ammo_list()
 
 		// 2. Цикл переноса: перебираем патроны в коробке с конца списка
 		for(var/i = box.stored_ammo.len; i > 0; i--)

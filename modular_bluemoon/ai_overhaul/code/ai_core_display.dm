@@ -28,6 +28,9 @@ GLOBAL_LIST_EMPTY(ai_core_displays)
 
 /obj/machinery/status_display/ai_core/examine(mob/user)
 	. = ..()
+	if(!(machine_stat & (NOPOWER | BROKEN)) && master?.controlled_display != src)
+		var/mob/living/silicon/ai/displayed_ai = displayed_ai_ref?.resolve()
+		displayed_ai?.describe_broadcast(.)
 	if(!isobserver(user))
 		return
 	. += "<b>Законы подключённых ИИ:</b>"

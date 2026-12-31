@@ -252,6 +252,8 @@
 
 /obj/machinery/status_display/examine(mob/user)
 	. = ..()
+	if(!(machine_stat & (NOPOWER | BROKEN)) && master?.controlled_display == src)
+		master.describe_broadcast(.)
 	if (current_mode == SD_MESSAGE && (message1_overlay?.message || message2_overlay?.message))
 		. += "Дисплей сообщает:"
 		if (message1_overlay.message)

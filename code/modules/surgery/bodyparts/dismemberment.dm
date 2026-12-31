@@ -487,6 +487,10 @@
 		var/datum/wound/loss/phantom_loss = new // stolen valor, really
 		scaries.generate(L, phantom_loss)
 		L.attach_limb(src, 1)
+		// Выбранный в настройках язык может остаться в оторванной голове, а желейный обычно остаётся в груди.
+		if(limb_zone == BODY_ZONE_HEAD && !noheal && isjellyperson(src) && !getorganslot(ORGAN_SLOT_TONGUE))
+			var/obj/item/organ/tongue/new_tongue = new dna.species.mutanttongue()
+			new_tongue.Insert(src)
 		if(dna?.species && (ROBOTIC_LIMBS in dna.species.species_traits)) //Snowflake trait moment, but needed.
 			L.change_bodypart_status(BODYPART_HYBRID, FALSE, TRUE) //Haha what if IPC-lings actually regenerated the right limbs instead of organic ones? That'd be pretty cool, right?
 		return TRUE

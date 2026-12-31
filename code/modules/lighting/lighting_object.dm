@@ -52,6 +52,26 @@
 	var/blended_contact_shadow = 1
 	var/blended_ambient = AMBIENT_LIGHT_DEFAULT
 
+/atom/movable/lighting_object/Initialize(mapload)
+	// Служебному объекту света не нужны компоненты и прочая обвязка
+	// /atom/Initialize: 60 тыс. вызовов на старте шли через неё впустую.
+	SHOULD_CALL_PARENT(FALSE)
+	if(flags_1 & INITIALIZED_1)
+		stack_trace("Warning: [src]([type]) initialized multiple times!")
+	flags_1 |= INITIALIZED_1
+	if(loc)
+		SEND_SIGNAL(loc, COMSIG_ATOM_CREATED, src)
+	if(SSmapping.max_plane_offset)
+		var/true_plane = SSmapping.plane_offset_to_true?["[plane]"]
+		if(isnull(true_plane))
+			true_plane = plane
+		SET_PLANE_IMPLICIT(src, true_plane)
+	if(length(GLOB.antag_training_z) && isturf(loc))
+		var/turf/spot = loc
+		if(GLOB.antag_training_z[spot.z])
+			register_training_atom()
+	return INITIALIZE_HINT_NORMAL
+
 /atom/movable/lighting_object/New(turf/source)
 	// Объект лежит на турфе (loc = source) и в vis_contents турфа не дублируется.
 	// loc обязателен: у nullspace-атома, видимого только через vis_contents, animate() цвета

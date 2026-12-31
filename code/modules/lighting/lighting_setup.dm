@@ -12,11 +12,13 @@
 	if(GLOB.lighting_update_lights.len)
 		var/list/pending_sources = GLOB.lighting_update_lights.Copy()
 		GLOB.lighting_update_lights.Cut()
+		var/checked = 0
 		for(var/datum/light_source/queued_source as anything in pending_sources)
 			if(!QDELETED(queued_source))
 				queued_source.update_corners()
 				queued_source.needs_update = LIGHTING_NO_UPDATE
-			CHECK_TICK
+			if(!(++checked & 31))
+				CHECK_TICK
 
 	if(GLOB.lighting_update_corners.len)
 		var/list/pending_corners = GLOB.lighting_update_corners.Copy()
@@ -30,16 +32,19 @@
 				continue
 			queued_corner.update_objects()
 			queued_corner.needs_update = FALSE
-			CHECK_TICK
+			if(!(corner_index & 63))
+				CHECK_TICK
 
 	if(GLOB.lighting_update_objects.len)
 		var/list/pending_objects = GLOB.lighting_update_objects.Copy()
 		GLOB.lighting_update_objects.Cut()
+		var/checked_objects = 0
 		for(var/atom/movable/lighting_object/queued_object as anything in pending_objects)
 			if(!QDELETED(queued_object))
 				queued_object.update(use_animate = FALSE)
 				queued_object.needs_update = FALSE
-			CHECK_TICK
+			if(!(++checked_objects & 31))
+				CHECK_TICK
 
 /**
  * Поднимаем ли свет этого уровня сразу, или ждём первого посетителя.
@@ -269,12 +274,14 @@
 
 	// Build set of z-levels to skip (reserved/transit/mining/away — deferred until player visits)
 	var/list/skip_z = list()
+	skip_z.len = max(world.maxz, 0)
 	if(SSmapping?.initialized)
 		for(var/datum/space_level/level as anything in SSmapping.z_list)
-			if(zlevel_lighting_deferred(level))
-				skip_z["[level.z_value]"] = TRUE
+			if(zlevel_lighting_deferred(level) && level.z_value <= skip_z.len)
+				skip_z[level.z_value] = TRUE
 
-	for(var/area/A in world)
+	var/checked = 0
+	for(var/area/A as anything in GLOB.all_areas)
 		if(!IS_DYNAMIC_LIGHTING(A))
 			continue
 
@@ -282,17 +289,20 @@
 			if(!TURF_IS_DYNAMIC_LIGHTING(T))
 				continue
 			// Skip reserved z-levels — will be initialized on demand
-			if(skip_z["[T.z]"])
+			if(T.z <= skip_z.len && skip_z[T.z])
 				continue
 
 			new /atom/movable/lighting_object(T)
-			CHECK_TICK
+			if(!(++checked & 31))
+				CHECK_TICK
 		CHECK_TICK
 
 	// Process deferred starlight (deduplicated via assoc list keys)
+	checked = 0
 	for(var/turf/open/space/S as anything in GLOB.lighting_deferred_starlight)
 		S.update_starlight()
-		CHECK_TICK
+		if(!(++checked & 63))
+			CHECK_TICK
 	GLOB.lighting_deferred_starlight.Cut()
 	SSlighting.end_lighting_build()
 
@@ -305,7 +315,7 @@
 	if(SSmapping?.initialized)
 		SSlighting.bg_queued_zlevels = list()
 		for(var/datum/space_level/level as anything in SSmapping.z_list)
-			if(!skip_z["[level.z_value]"])
+			if(level.z_value <= skip_z.len && !skip_z[level.z_value])
 				level.lighting_initialized = TRUE
 			else
 				SSlighting.bg_queued_zlevels += level.z_value

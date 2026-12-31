@@ -69,6 +69,38 @@ validPrefixes = [
 def dictToTuples(inp):
     return [(k, v) for k, v in inp.items()]
 
+def git_changelog_additions(pathspecs, since=None):
+    '''Пути YAML ченджлога -> (дата появления в основной истории, commit sha).
+
+    Дата берётся по первому появлению файла в mainline (в день слияния PR), а не
+    по дню запуска компилятора, иначе все накопившиеся записи падают на одну дату.
+    '''
+    if isinstance(pathspecs, str):
+        pathspecs = [pathspecs]
+    if not pathspecs:
+        return {}
+    command = ['git', 'log', '--first-parent', '--diff-filter=A', '--format=@@%H %ct', '--name-only']
+    if since is not None:
+        command.append('--since=' + since.isoformat())
+    command += ['--'] + list(pathspecs)
+    try:
+        output = subprocess.run(command, check=True, capture_output=True).stdout.decode('utf-8')
+    except (OSError, subprocess.CalledProcessError) as error:
+        print('Skipping git changelog dates: {0}'.format(error), file=sys.stderr)
+        return {}
+    additions = {}
+    sha = created = None
+    for line in output.splitlines():
+        if line.startswith('@@'):
+            sha, stamp = line[2:].split()
+            created = datetime.fromtimestamp(int(stamp), timezone.utc).date()
+            continue
+        path = line.strip()
+        if created is None or not path or not path.endswith('.yml') or path in additions:
+            continue
+        additions[path] = (created, sha)
+    return additions
+
 old_changelog_cache = os.path.join(args.ymlDir, '.all_changelog.yml')
 
 if os.path.isfile(old_changelog_cache):
@@ -91,7 +123,7 @@ if os.path.isfile(old_changelog_cache):
                 if not os.path.exists(archiveDir):
                     os.makedirs(archiveDir)
                 currentFile = os.path.join(archiveDir, month + '.yml')
-                with open(currentFile, 'w', encoding='utf-8') as f:
+                with open(currentFile, 'w', encoding='utf-8', newline='\n') as f:
                     yaml.dump(data[month], f, default_flow_style=False, allow_unicode=True)
         # Remove the old changelog cache, as we won't use it anymore
         print("Removing old changelog cache...")
@@ -105,12 +137,20 @@ if os.path.isfile(old_changelog_cache):
         print(e, file=sys.stderr)
 
 print('Reading changelogs...')
-for fileName in glob.glob(os.path.join(args.ymlDir, "*.yml")):
+pending_files = []
+for fileName in sorted(glob.glob(os.path.join(args.ymlDir, "*.yml"))):
     name, ext = os.path.splitext(os.path.basename(fileName))
-    if name.startswith('.'): continue
-    if name == 'example': continue
+    if name.startswith('.') or name == 'example':
+        continue
+    pending_files.append(fileName)
+pending_paths = [os.path.relpath(fileName).replace(os.sep, '/') for fileName in pending_files]
+additions = git_changelog_additions(pending_paths)
+for fileName in pending_files:
+    name, ext = os.path.splitext(os.path.basename(fileName))
     fileName = os.path.abspath(fileName)
-    formattedDate = today.strftime(fileDateFormat)
+    relative_path = os.path.relpath(fileName).replace(os.sep, '/')
+    entry_date = additions.get(relative_path, (today, None))[0]
+    formattedDate = entry_date.strftime(fileDateFormat)
     monthFile = os.path.join(archiveDir, formattedDate + '.yml')
     print(' Reading {}...'.format(fileName))
     cl = {}
@@ -120,9 +160,9 @@ for fileName in glob.glob(os.path.join(args.ymlDir, "*.yml")):
     if os.path.exists(monthFile):
         with open(monthFile,'r',encoding='utf-8') as f:
             currentEntries = yaml.load(f, Loader=yaml.SafeLoader)
-    if today not in currentEntries:
-        currentEntries[today] = {}
-    author_entries = currentEntries[today].get(cl['author'], [])
+    if entry_date not in currentEntries:
+        currentEntries[entry_date] = {}
+    author_entries = currentEntries[entry_date].get(cl['author'], [])
     # Номер PR из имени AutoChangeLog-pr-N.yml: окно ченджлога ставит по нему ссылку
     pr_match = re.match(r'AutoChangeLog-pr-(\d+)$', name)
     if len(cl['changes']):
@@ -136,7 +176,7 @@ for fileName in glob.glob(os.path.join(args.ymlDir, "*.yml")):
                     print('  {0}: Invalid prefix {1}'.format(fileName, change_type), file=sys.stderr)
                 author_entries += [change]
                 new += 1
-        currentEntries[today][cl['author']] = author_entries
+        currentEntries[entry_date][cl['author']] = author_entries
         if new > 0:
             print('  Added {0} new changelog entries.'.format(new))
 
@@ -145,77 +185,95 @@ for fileName in glob.glob(os.path.join(args.ymlDir, "*.yml")):
             print('  Deleting {0} (delete-after set)...'.format(fileName))
             os.remove(fileName)
 
-    with open(monthFile, 'w', encoding='utf-8') as f:
+    with open(monthFile, 'w', encoding='utf-8', newline='\n') as f:
         yaml.dump(currentEntries, f, default_flow_style=False, allow_unicode=True)
 
 
+def change_matches(change, cl_changes):
+    '''Сравнивает запись архива с записью исходного YAML, игнорируя добавленный позже номер PR.'''
+    base = {key: value for key, value in change.items() if key != 'pr'}
+    for source_change in cl_changes:
+        if {key: value for key, value in source_change.items() if key != 'pr'} == base:
+            return True
+    return False
+
+
 def changelog_sources(since):
-    '''AutoChangeLog-pr-N.yml, созданные в git начиная с since: (дата создания, номер PR, автор, изменения).'''
-    log = subprocess.run(
-        ['git', 'log', '--full-history', '--diff-filter=A', '--since=' + since.isoformat(), '--format=@@%H %ct', '--name-only', '--', 'html/changelogs/AutoChangeLog-pr-*.yml'],
-        check=True, capture_output=True).stdout.decode('utf-8')
+    '''YAML ченджлога, добавленные в git начиная с since: (дата, номер PR или None, автор, изменения).'''
+    additions = git_changelog_additions(':(glob)html/changelogs/*.yml', since)
     sources = []
-    sha = created = None
-    for line in log.splitlines():
-        if line.startswith('@@'):
-            sha, stamp = line[2:].split()
-            created = datetime.fromtimestamp(int(stamp), timezone.utc).date()
+    for path, (created, sha) in additions.items():
+        name = os.path.splitext(os.path.basename(path))[0]
+        if name.startswith('.') or name == 'example':
             continue
-        match = re.search(r'AutoChangeLog-pr-(\d+)\.yml$', line.strip())
-        if not match:
+        shown = subprocess.run(['git', 'cat-file', 'blob', '{0}:{1}'.format(sha, path)], capture_output=True)
+        if shown.returncode:
             continue
-        shown = subprocess.run(['git', 'cat-file', 'blob', '{0}:{1}'.format(sha, line.strip())], capture_output=True)
         try:
             cl = yaml.load(shown.stdout.decode('utf-8'), Loader=yaml.SafeLoader)
         except yaml.YAMLError:
             continue
         if isinstance(cl, dict) and cl.get('changes'):
-            sources.append((created, int(match.group(1)), str(cl.get('author')), cl['changes']))
+            match = re.match(r'AutoChangeLog-pr-(\d+)$', name)
+            pr = int(match.group(1)) if match else None
+            sources.append((created, pr, str(cl.get('author')), cl['changes']))
     return sources
 
 
-def repair_month(entries, sources, seen):
-    '''Дописывает номер PR записям без него и убирает повторную компиляцию того же PR.
+def repair_month(entries, sources, seen, month):
+    '''Дописывает номер PR, переносит запись на дату слияния PR и убирает повторную компиляцию.
     seen - уже встреченные записи, общий для месяцев, которые чинятся подряд.'''
     changed = False
+    month_key = month.strftime(fileDateFormat)
+    repaired = {}
     for day in sorted(entries.keys()):
         for author in list(entries[day].keys()):
-            kept = []
             for change in entries[day][author]:
-                if 'pr' not in change:
-                    matches = sorted(
-                        (created, pr) for created, pr, cl_author, cl_changes in sources
-                        if cl_author == str(author) and change in cl_changes and created <= day)
-                    # Компиляция идёт в день создания AutoChangeLog, поэтому берём самый поздний PR до записи;
-                    # два разных PR, созданных в тот же день с тем же текстом, не различить - номер не ставим.
-                    latest = [pr for created, pr in matches if matches and created == matches[-1][0]]
-                    if len(set(latest)) == 1:
-                        change = dict(change, pr=latest[0])
-                        changed = True
+                target_pr = change.get('pr')
+                matches = []
+                for created, pr, cl_author, cl_changes in sources:
+                    if cl_author != str(author) or created > day:
+                        continue
+                    if target_pr is not None and pr != target_pr:
+                        continue
+                    if change_matches(change, cl_changes):
+                        matches.append((created, pr))
+                matches.sort(key=lambda match: match[0])
+                target_day = day
+                if matches:
+                    latest_created = matches[-1][0]
+                    if target_pr is None:
+                        # Два разных PR, созданных в тот же день с тем же текстом, не различить - номер не ставим.
+                        latest_prs = {pr for created, pr in matches if created == latest_created and pr is not None}
+                        if len(latest_prs) == 1:
+                            change = dict(change, pr=latest_prs.pop())
+                            changed = True
+                    if latest_created.strftime(fileDateFormat) == month_key:
+                        target_day = latest_created
+                if target_day != day:
+                    changed = True
                 if 'pr' in change:
                     key = (str(author), tuple(sorted((k, str(v)) for k, v in change.items())))
                     if key in seen:
                         changed = True
                         continue
                     seen.add(key)
-                kept.append(change)
-            if kept:
-                entries[day][author] = kept
-            else:
-                del entries[day][author]
-        if not entries[day]:
-            del entries[day]
+                repaired.setdefault(target_day, {}).setdefault(str(author), []).append(change)
+    if repaired != entries:
+        changed = True
+    entries.clear()
+    entries.update(repaired)
     return changed
 
 
-# Записи, скомпилированные без номера PR (старым генератором или до слияния ветки),
-# получают его здесь; текущий и прошлый месяц, чтобы пережить смену месяца.
+# Записи без номера PR получают его, а попавшие на дату компиляции - дату слияния PR.
+# Текущий и прошлый месяц, чтобы пережить смену месяца.
 first_of_month = today.replace(day=1)
 previous_month = (first_of_month - timedelta(days=1)).replace(day=1)
 try:
     sources = changelog_sources(previous_month - timedelta(days=31))
 except (OSError, subprocess.CalledProcessError) as e:
-    print('Skipping PR number repair: {0}'.format(e), file=sys.stderr)
+    print('Skipping changelog repair: {0}'.format(e), file=sys.stderr)
     sources = None
 if sources is not None:
     seen = set()
@@ -225,7 +283,7 @@ if sources is not None:
             continue
         with open(monthFile, 'r', encoding='utf-8') as f:
             entries = yaml.load(f, Loader=yaml.SafeLoader) or {}
-        if repair_month(entries, sources, seen):
-            print('Repaired PR numbers in {0}'.format(monthFile))
-            with open(monthFile, 'w', encoding='utf-8') as f:
+        if repair_month(entries, sources, seen, month):
+            print('Repaired entries in {0}'.format(monthFile))
+            with open(monthFile, 'w', encoding='utf-8', newline='\n') as f:
                 yaml.dump(entries, f, default_flow_style=False, allow_unicode=True)

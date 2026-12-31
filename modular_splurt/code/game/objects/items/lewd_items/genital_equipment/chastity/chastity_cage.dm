@@ -210,7 +210,7 @@
 			H.cut_overlay(skin_overlay)
 
 /obj/item/genital_equipment/chastity_cage/proc/refresh_cage_overlay(obj/item/organ/genital/G, mob/living/carbon/human/H)
-	var/datum/sprite_accessory/accessory = GLOB.cock_shapes_list[G.shape]
+	var/datum/sprite_accessory/genitals/penis/accessory = GLOB.cock_shapes_list[G.shape]
 	var/use_taur = resizeable && accessory?.uses_taur_icon(H.dna.features, (G.genital_flags & GENITAL_CAN_TAUR) && H.dna.species.mutant_bodyparts["taur"])
 	var/overlay_icon = use_taur ? 'modular_splurt/icons/obj/lewd_items/chastity_taur.dmi' : initial(mob_overlay_icon)
 	var/cage_style = worn_icon_state || icon_state

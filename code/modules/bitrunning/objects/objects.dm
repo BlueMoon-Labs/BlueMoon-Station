@@ -554,21 +554,10 @@
 	squeak_override = list('sound/effects/phasein.ogg' = 1)
 	can_random_spawn = FALSE
 
-GLOBAL_LIST_EMPTY(bitrunning_landmarks)
-
 /obj/effect/landmark/bitrunning
 	name = "Generic bitrunning effect"
 	icon = 'icons/effects/bitrunning.dmi'
 	icon_state = "crate"
-
-/obj/effect/landmark/bitrunning/Initialize(mapload)
-	. = ..()
-	GLOB.bitrunning_landmarks += src
-	return .
-
-/obj/effect/landmark/bitrunning/Destroy()
-	GLOB.bitrunning_landmarks -= src
-	return ..()
 
 /obj/effect/landmark/bitrunning/loot_signal
 	name = "Mysterious aura"

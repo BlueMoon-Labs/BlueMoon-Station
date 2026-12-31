@@ -22,6 +22,8 @@ SUBSYSTEM_DEF(atoms)
 
 	/// Atoms that will be deleted once the subsystem is initialized
 	var/list/queued_deletions = list()
+	/// Турфы, которым декали запросили update_icon во время InitializeAtoms: обновляем один раз в конце прохода.
+	var/list/decal_update_queue = list()
 
 	initialized = INITIALIZATION_INSSATOMS
 
@@ -76,6 +78,7 @@ SUBSYSTEM_DEF(atoms)
 	total_start_time = world.timeofday
 	#endif									// --- END ATOM STATISTICS LOGGING ---
 
+	var/checked = 0
 	if(atoms)
 		count = atoms.len
 		for(var/I in 1 to count)
@@ -86,33 +89,65 @@ SUBSYSTEM_DEF(atoms)
 				continue
 			var/needs_initialization = !(A.flags_1 & INITIALIZED_1)
 			if(needs_initialization)
-				#ifdef ATOM_STATISTICS_LOGGING		// --- ATOM STATISTICS LOGGING ---
-				start_time = TICK_USAGE
-				InitAtom(A, mapload_arg)
-				LAZYADD(logged_atoms,A.type)
-				LAZYADD(logged_times, TICK_USAGE_TO_MS(start_time))
-				#else								// --- END ATOM STATISTICS LOGGING ---
-				InitAtom(A, mapload_arg)
-				#endif
+				if(A.type == /turf/open/space/basic && !QDELING(A))
+					var/turf/open/space/basic/basic_turf = A
+					#ifdef ATOM_STATISTICS_LOGGING		// --- ATOM STATISTICS LOGGING ---
+					start_time = TICK_USAGE
+					basic_turf.initialize_basic_map_turf()
+					LAZYADD(logged_atoms, A.type)
+					LAZYADD(logged_times, TICK_USAGE_TO_MS(start_time))
+					#else								// --- END ATOM STATISTICS LOGGING ---
+					basic_turf.initialize_basic_map_turf()
+					#endif
+					SEND_SIGNAL(A, COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZE)
+				else
+					#ifdef ATOM_STATISTICS_LOGGING		// --- ATOM STATISTICS LOGGING ---
+					start_time = TICK_USAGE
+					InitAtom(A, mapload_arg)
+					LAZYADD(logged_atoms,A.type)
+					LAZYADD(logged_times, TICK_USAGE_TO_MS(start_time))
+					#else								// --- END ATOM STATISTICS LOGGING ---
+					InitAtom(A, mapload_arg)
+					#endif
 			if(release_processed)
 				atoms[I] = null
 			A = null
-			if(needs_initialization)
+			// Бюджет тика проверяем раз в 64 атома, а не на каждом: сам
+			// world.tick_usage в цикле на 1,3 млн атомов стоил секунды.
+			if(needs_initialization && !(++checked & 63))
 				CHECK_TICK
+		// Последний неполный пакет тоже должен уступить тик, если бюджет уже исчерпан.
+		if(checked & 63)
+			CHECK_TICK
 	else
 		count = 0
-		for(var/atom/A in world)
+		for(var/atom/A as anything in world)
 			if(!(A.flags_1 & INITIALIZED_1))
-				#ifdef ATOM_STATISTICS_LOGGING		// --- ATOM STATISTICS LOGGING ---
-				start_time = TICK_USAGE
-				InitAtom(A, mapload_arg)
-				LAZYADD(logged_atoms,A.type)
-				LAZYADD(logged_times, TICK_USAGE_TO_MS(start_time))
-				#else								// --- END ATOM STATISTICS LOGGING ---
-				InitAtom(A, mapload_arg)
-				#endif
+				if(A.type == /turf/open/space/basic && !QDELING(A))
+					var/turf/open/space/basic/basic_turf = A
+					#ifdef ATOM_STATISTICS_LOGGING		// --- ATOM STATISTICS LOGGING ---
+					start_time = TICK_USAGE
+					basic_turf.initialize_basic_map_turf()
+					LAZYADD(logged_atoms, A.type)
+					LAZYADD(logged_times, TICK_USAGE_TO_MS(start_time))
+					#else								// --- END ATOM STATISTICS LOGGING ---
+					basic_turf.initialize_basic_map_turf()
+					#endif
+					SEND_SIGNAL(A, COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZE)
+				else
+					#ifdef ATOM_STATISTICS_LOGGING		// --- ATOM STATISTICS LOGGING ---
+					start_time = TICK_USAGE
+					InitAtom(A, mapload_arg)
+					LAZYADD(logged_atoms,A.type)
+					LAZYADD(logged_times, TICK_USAGE_TO_MS(start_time))
+					#else								// --- END ATOM STATISTICS LOGGING ---
+					InitAtom(A, mapload_arg)
+					#endif
 				++count
-				CHECK_TICK
+				if(!(++checked & 63))
+					CHECK_TICK
+		if(checked & 63)
+			CHECK_TICK
 
 	testing("Initialized [count] atoms")
 	pass(count)
@@ -143,10 +178,16 @@ SUBSYSTEM_DEF(atoms)
 	// Список забирается целиком: LateInitialize() может уснуть, и параллельный вызов не должен вычистить его посреди обхода.
 	var/list/to_late_init = late_loaders
 	late_loaders = list()
-	for(var/atom/A as anything in to_late_init)
-		if(QDELETED(A))
-			continue
-		A.LateInitialize()
+	try
+		for(var/atom/A as anything in to_late_init)
+			if(QDELETED(A))
+				continue
+			A.LateInitialize()
+	catch(var/exception/late_init_error)
+		// Не оставляем декали без обновления, если последний проход прервался.
+		if(!mapload_runs)
+			flush_decal_updates()
+		throw late_init_error
 	testing("Late initialized [length(to_late_init)] atoms")
 
 	var/list/to_delete = queued_deletions
@@ -157,6 +198,20 @@ SUBSYSTEM_DEF(atoms)
 
 	testing("[length(to_delete)] atoms were queued for deletion.")
 
+	if(!mapload_runs)
+		flush_decal_updates()
+
+/datum/controller/subsystem/atoms/proc/flush_decal_updates()
+	if(!length(decal_update_queue))
+		return
+	var/list/queue = decal_update_queue
+	decal_update_queue = list()
+	for(var/turf/T as anything in queue)
+		if(QDELETED(T))
+			continue
+		T.update_icon()
+		CHECK_TICK
+
 /// Init this specific atom
 /datum/controller/subsystem/atoms/proc/InitAtom(atom/A, list/arguments)
 	var/the_type = A.type
@@ -164,12 +219,33 @@ SUBSYSTEM_DEF(atoms)
 		BadInitializeCalls[the_type] |= BAD_INIT_QDEL_BEFORE
 		return TRUE
 
+	// Точный /turf/open/space/basic на маплоаде идёт быстрым путём: таких
+	// турфов ~850 тыс., и полный InitAtom/Initialize для них слишком дорог.
+	if(the_type == /turf/open/space/basic)
+		var/turf/open/space/basic/basic_turf = A
+		if(arguments[1])
+			basic_turf.initialize_basic_map_turf()
+		else
+			basic_turf.Initialize(FALSE)
+		SEND_SIGNAL(A, COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZE)
+		return FALSE
+
+	#ifdef UNIT_TESTS
 	var/start_tick = world.time
+	#endif
 
-	var/result = A.Initialize(arglist(arguments))
+	// Как в S.P.L.U.R.T-tgs: у карты/шаблонов в списке один mapload, и
+	// arglist() на каждый из ~1,5 млн атомов только добавляет накладные расходы.
+	var/result
+	if(length(arguments) == 1)
+		result = A.Initialize(arguments[1])
+	else
+		result = A.Initialize(arglist(arguments))
 
+	#ifdef UNIT_TESTS
 	if(start_tick != world.time)
 		BadInitializeCalls[the_type] |= BAD_INIT_SLEPT
+	#endif
 
 	var/qdeleted = FALSE
 
@@ -208,12 +284,14 @@ SUBSYSTEM_DEF(atoms)
 	initialized = INITIALIZATION_INSSATOMS
 
 /datum/controller/subsystem/atoms/proc/map_loader_stop()
-	if(!length(map_loader_initialized))
+	var/list/stack = map_loader_initialized
+	var/len = length(stack)
+	if(!len)
 		//Не должно случаться, но не оставляем initialized в INSSATOMS навсегда.
 		initialized = INITIALIZATION_INNEW_REGULAR
 		return
-	var/restored = map_loader_initialized[length(map_loader_initialized)]
-	map_loader_initialized.len--
+	var/restored = stack[len]
+	stack.len = len - 1
 	// Сборка, начатая посреди чужого InitializeAtoms(), сняла его MAPLOAD, а он уже закончился.
 	if(restored == INITIALIZATION_INNEW_MAPLOAD && !mapload_runs)
 		restored = INITIALIZATION_INNEW_REGULAR

@@ -907,6 +907,7 @@
 	set name = "Display overlay Log"
 	set desc = "Display SSoverlays log of everything that's passed through it."
 
+	SSoverlays.stats_enabled = TRUE
 	render_stats(SSoverlays.stats, src)
 
 /client/proc/cmd_display_init_log()

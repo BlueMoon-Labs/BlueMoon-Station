@@ -20,7 +20,7 @@ PROCESSING_SUBSYSTEM_DEF(dcs)
 		CRASH("Attempted to instantiate [eletype] as a /datum/element")
 
 	if(initial(eletype.element_flags) & ELEMENT_BESPOKE)
-		element_id = GetIdFromArguments(arguments)
+		element_id = length(arguments) == 1 ? "[arguments[1]]" : GetIdFromArguments(arguments)
 
 	. = elements_by_type[element_id]
 	if(.)
@@ -36,7 +36,7 @@ PROCESSING_SUBSYSTEM_DEF(dcs)
 /datum/controller/subsystem/processing/dcs/proc/GetIdFromArguments(list/arguments)
 	var/datum/element/eletype = arguments[1]
 	var/list/fullid = list("[eletype]")
-	var/list/named_arguments = list()
+	var/list/named_arguments
 	for(var/i in initial(eletype.id_arg_index) to length(arguments))
 		var/key = arguments[i]
 		var/value
@@ -54,11 +54,13 @@ PROCESSING_SUBSYSTEM_DEF(dcs)
 					value = deep_list2params(value)
 				else
 					value = REF(value)
-			named_arguments["[key]"] = value
+			if(!named_arguments)
+				named_arguments = list()
+			named_arguments[key] = value
 		else
-			fullid += "[key]"
+			fullid += key
 
-	if(length(named_arguments))
+	if(named_arguments)
 		named_arguments = sort_list(named_arguments)
 		fullid += named_arguments
 	return list2params(fullid)

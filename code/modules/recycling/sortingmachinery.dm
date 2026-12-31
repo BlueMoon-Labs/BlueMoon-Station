@@ -319,38 +319,37 @@
 	return BRUTELOSS
 
 /obj/item/dest_tagger/proc/openwindow(mob/user)
-	var/dat = "<tt><center><h1><b>TagMaster 2.2</b></h1></center>"
+	ui_interact(user)
 
-	dat += "<table style='width:100%; padding:4px;'><tr>"
-	for (var/i = 1, i <= GLOB.TAGGERLOCATIONS.len, i++)
-		dat += "<td><a href='?src=[REF(src)];nextTag=[i]'>[GLOB.TAGGERLOCATIONS[i]]</a></td>"
+/obj/item/dest_tagger/ui_interact(mob/user, datum/tgui/ui)
+	if(!locked_destination)
+		open_simple_menu(user, ui, "TagMaster 2.2")
 
-		if(i%4==0)
-			dat += "</tr><tr>"
-
-	dat += "</tr></table><br>Current Selection: [currTag ? GLOB.TAGGERLOCATIONS[currTag] : "None"]</tt>"
-
-	var/datum/browser/popup = new(user, "destTagScreen", "TagMaster 2.2", 450, 350)
-	popup.set_content(dat)
-	popup.open()
+/obj/item/dest_tagger/ui_data(mob/user)
+	var/list/rows = list()
+	for(var/index in 1 to length(GLOB.TAGGERLOCATIONS))
+		rows += list(tgui_menu_row(GLOB.TAGGERLOCATIONS[index], null, list(tgui_menu_button("Выбрать", "select", list("tag" = index), locked_destination, currTag == index))))
+	return list("sections" = list(tgui_menu_section("Назначение посылки", rows)))
 
 /obj/item/dest_tagger/attack_self(mob/user)
 	if(!locked_destination)
 		openwindow(user)
 		return
 
-/obj/item/dest_tagger/Topic(href, href_list)
+/obj/item/dest_tagger/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(..())
+		return
 	if(!usr.canUseTopic(src, BE_CLOSE))
 		return
 	if(locked_destination)
 		return
 	add_fingerprint(usr)
-	if(href_list["nextTag"])
-		var/n = text2num(href_list["nextTag"])
-		if(n != round(n) || n < 1 || n > length(GLOB.TAGGERLOCATIONS))
+	if(action == "select")
+		var/n = params["tag"]
+		if(!isnum(n) || n != round(n) || n < 1 || n > length(GLOB.TAGGERLOCATIONS))
 			return
 		currTag = n
-	openwindow(usr)
+		return TRUE
 
 /obj/item/sales_tagger
 	name = "sales tagger"

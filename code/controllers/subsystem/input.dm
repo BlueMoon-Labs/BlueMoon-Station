@@ -36,6 +36,8 @@ SUBSYSTEM_DEF(input)
 	var/list/slow_keyloop_z_changes = list()
 	var/next_slow_keyloop_report = 0
 	var/last_slow_keyloop_report
+	// Клиент остаётся до обработки короткого нажатия, даже если клавиша уже отпущена.
+	var/static/list/active_clients = list()
 
 /datum/controller/subsystem/input/Initialize()
 	setup_macrosets()
@@ -107,10 +109,17 @@ SUBSYSTEM_DEF(input)
 
 /datum/controller/subsystem/input/fire()
 	set waitfor = FALSE
-	var/list/clients = GLOB.clients.Copy() // Let's sing the list cache song
-	for(var/i in 1 to clients.len)
-		var/client/C = clients[i]
-		if(!C)
+	if(!length(active_clients))
+		return
+	// Внутри keyLoop клиент может отключиться или сбросить клавиши.
+	for(var/client/C as anything in active_clients.Copy())
+		if(!C || C.gc_destroyed)
+			active_clients -= C
+			continue
+		if(!length(C.keys_held) && !C.next_move_dir_add && !C.next_move_dir_sub)
+			active_clients -= C
+			if(C.mob?.focus)
+				C.move_delay = keybindings_idle_move_delay(C.move_delay, world.time, world.tick_lag)
 			continue
 		var/old_z = C.mob?.z
 		var/loop_started = TICK_USAGE

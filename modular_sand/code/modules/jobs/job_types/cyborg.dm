@@ -3,4 +3,5 @@
 	if(!istype(R))
 		return
 
-	setup_silicon_law_prefs(R, player_client)
+	// К началу смены оба синтетика уже получили свои законы и управление.
+	SSticker.OnRoundstart(CALLBACK(R, TYPE_PROC_REF(/mob/living/silicon/robot, connect_job_cyborg)))

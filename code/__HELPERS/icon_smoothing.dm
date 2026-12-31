@@ -64,51 +64,58 @@
 		return FALSE
 
 	var/adjacencies = 0
+	var/smooth_flags = A.smooth
+	var/area/source_area = isturf(A) ? A.loc : get_area(A)
 
-	var/atom/movable/AM
+	var/atom/AM
 	if(ismovable(A))
-		AM = A
-		if(AM.can_be_unanchored && !AM.anchored)
+		var/atom/movable/A_movable = A
+		if(A_movable.can_be_unanchored && !A_movable.anchored)
 			return FALSE
+	// Таблица canSmoothWith одна на все направления: строим/берём её один раз.
+	var/list/smooth_data
+	if(A.canSmoothWith)
+		smooth_data = get_smooth_canwith_data(A, A.canSmoothWith, smooth_flags & SMOOTH_MORE)
 
 	for(var/direction in GLOB.cardinals)
-		AM = find_type_in_direction(A, direction)
+		AM = find_type_in_direction(A, direction, source_area, smooth_data)
 		if(AM == NULLTURF_BORDER)
-			if((A.smooth & SMOOTH_BORDER))
+			if(smooth_flags & SMOOTH_BORDER)
 				adjacencies |= 1 << direction
-		else if( (AM && !istype(AM)) || (istype(AM) && AM.anchored) )
+		// Турф-цель (не движимый атом) считается подходящей без проверки anchored.
+		else if(AM)
 			adjacencies |= 1 << direction
 
 	if(adjacencies & N_NORTH)
 		if(adjacencies & N_WEST)
-			AM = find_type_in_direction(A, NORTHWEST)
+			AM = find_type_in_direction(A, NORTHWEST, source_area, smooth_data)
 			if(AM == NULLTURF_BORDER)
-				if((A.smooth & SMOOTH_BORDER))
+				if(smooth_flags & SMOOTH_BORDER)
 					adjacencies |= N_NORTHWEST
-			else if( (AM && !istype(AM)) || (istype(AM) && AM.anchored) )
+			else if(AM)
 				adjacencies |= N_NORTHWEST
 		if(adjacencies & N_EAST)
-			AM = find_type_in_direction(A, NORTHEAST)
+			AM = find_type_in_direction(A, NORTHEAST, source_area, smooth_data)
 			if(AM == NULLTURF_BORDER)
-				if((A.smooth & SMOOTH_BORDER))
+				if(smooth_flags & SMOOTH_BORDER)
 					adjacencies |= N_NORTHEAST
-			else if( (AM && !istype(AM)) || (istype(AM) && AM.anchored) )
+			else if(AM)
 				adjacencies |= N_NORTHEAST
 
 	if(adjacencies & N_SOUTH)
 		if(adjacencies & N_WEST)
-			AM = find_type_in_direction(A, SOUTHWEST)
+			AM = find_type_in_direction(A, SOUTHWEST, source_area, smooth_data)
 			if(AM == NULLTURF_BORDER)
-				if((A.smooth & SMOOTH_BORDER))
+				if(smooth_flags & SMOOTH_BORDER)
 					adjacencies |= N_SOUTHWEST
-			else if( (AM && !istype(AM)) || (istype(AM) && AM.anchored) )
+			else if(AM)
 				adjacencies |= N_SOUTHWEST
 		if(adjacencies & N_EAST)
-			AM = find_type_in_direction(A, SOUTHEAST)
+			AM = find_type_in_direction(A, SOUTHEAST, source_area, smooth_data)
 			if(AM == NULLTURF_BORDER)
-				if((A.smooth & SMOOTH_BORDER))
+				if(smooth_flags & SMOOTH_BORDER)
 					adjacencies |= N_SOUTHEAST
-			else if( (AM && !istype(AM)) || (istype(AM) && AM.anchored) )
+			else if(AM)
 				adjacencies |= N_SOUTHEAST
 
 	return adjacencies
@@ -193,123 +200,197 @@
 			P.roll_and_drop(src)
 
 
-/proc/cardinal_smooth(atom/A, adjacencies)
-	//NW CORNER
-	var/nw = "1-i"
-	if((adjacencies & N_NORTH) && (adjacencies & N_WEST))
-		if(adjacencies & N_NORTHWEST)
-			nw = "1-f"
-		else
-			nw = "1-nw"
-	else
-		if(adjacencies & N_NORTH)
+/// Плоская таблица строк углов для всех 2048 комбинаций битов N_*:
+/// четыре строки на вариант (NW, NE, SW, SE). cardinal_smooth вызывается
+/// сотни тысяч раз, поэтому комбинации считаются один раз.
+/proc/build_smooth_corner_table()
+	var/list/corner_table = list()
+	corner_table.len = 2048 * 4
+	for(var/adj in 0 to 2047)
+		var/nw = "1-i"
+		if((adj & N_NORTH) && (adj & N_WEST))
+			nw = (adj & N_NORTHWEST) ? "1-f" : "1-nw"
+		else if(adj & N_NORTH)
 			nw = "1-n"
-		else if(adjacencies & N_WEST)
+		else if(adj & N_WEST)
 			nw = "1-w"
 
-	//NE CORNER
-	var/ne = "2-i"
-	if((adjacencies & N_NORTH) && (adjacencies & N_EAST))
-		if(adjacencies & N_NORTHEAST)
-			ne = "2-f"
-		else
-			ne = "2-ne"
-	else
-		if(adjacencies & N_NORTH)
+		var/ne = "2-i"
+		if((adj & N_NORTH) && (adj & N_EAST))
+			ne = (adj & N_NORTHEAST) ? "2-f" : "2-ne"
+		else if(adj & N_NORTH)
 			ne = "2-n"
-		else if(adjacencies & N_EAST)
+		else if(adj & N_EAST)
 			ne = "2-e"
 
-	//SW CORNER
-	var/sw = "3-i"
-	if((adjacencies & N_SOUTH) && (adjacencies & N_WEST))
-		if(adjacencies & N_SOUTHWEST)
-			sw = "3-f"
-		else
-			sw = "3-sw"
-	else
-		if(adjacencies & N_SOUTH)
+		var/sw = "3-i"
+		if((adj & N_SOUTH) && (adj & N_WEST))
+			sw = (adj & N_SOUTHWEST) ? "3-f" : "3-sw"
+		else if(adj & N_SOUTH)
 			sw = "3-s"
-		else if(adjacencies & N_WEST)
+		else if(adj & N_WEST)
 			sw = "3-w"
 
-	//SE CORNER
-	var/se = "4-i"
-	if((adjacencies & N_SOUTH) && (adjacencies & N_EAST))
-		if(adjacencies & N_SOUTHEAST)
-			se = "4-f"
-		else
-			se = "4-se"
-	else
-		if(adjacencies & N_SOUTH)
+		var/se = "4-i"
+		if((adj & N_SOUTH) && (adj & N_EAST))
+			se = (adj & N_SOUTHEAST) ? "4-f" : "4-se"
+		else if(adj & N_SOUTH)
 			se = "4-s"
-		else if(adjacencies & N_EAST)
+		else if(adj & N_EAST)
 			se = "4-e"
 
+		var/index = adj * 4 + 1
+		corner_table[index] = nw
+		corner_table[index + 1] = ne
+		corner_table[index + 2] = sw
+		corner_table[index + 3] = se
+	return corner_table
+
+/proc/cardinal_smooth(atom/A, adjacencies)
+	var/static/list/corner_table
+	if(!corner_table)
+		corner_table = build_smooth_corner_table()
+	var/table_index = adjacencies * 4 + 1
+	var/nw = corner_table[table_index]
+	var/ne = corner_table[table_index + 1]
+	var/sw = corner_table[table_index + 2]
+	var/se = corner_table[table_index + 3]
+
 	var/list/New
+	var/list/removed
 	var/list/corners = A.smooth_corners
 	if(!corners)
 		corners = list(null, null, null, null)
 		A.smooth_corners = corners
 
 	if(corners[SMOOTH_CORNER_NW] != nw)
-		A.cut_overlay(corners[SMOOTH_CORNER_NW])
+		if(corners[SMOOTH_CORNER_NW])
+			LAZYADD(removed, corners[SMOOTH_CORNER_NW])
 		corners[SMOOTH_CORNER_NW] = nw
 		LAZYADD(New, nw)
 
 	if(corners[SMOOTH_CORNER_NE] != ne)
-		A.cut_overlay(corners[SMOOTH_CORNER_NE])
+		if(corners[SMOOTH_CORNER_NE])
+			LAZYADD(removed, corners[SMOOTH_CORNER_NE])
 		corners[SMOOTH_CORNER_NE] = ne
 		LAZYADD(New, ne)
 
 	if(corners[SMOOTH_CORNER_SW] != sw)
-		A.cut_overlay(corners[SMOOTH_CORNER_SW])
+		if(corners[SMOOTH_CORNER_SW])
+			LAZYADD(removed, corners[SMOOTH_CORNER_SW])
 		corners[SMOOTH_CORNER_SW] = sw
 		LAZYADD(New, sw)
 
 	if(corners[SMOOTH_CORNER_SE] != se)
-		A.cut_overlay(corners[SMOOTH_CORNER_SE])
+		if(corners[SMOOTH_CORNER_SE])
+			LAZYADD(removed, corners[SMOOTH_CORNER_SE])
 		corners[SMOOTH_CORNER_SE] = se
 		LAZYADD(New, se)
 
+	if(removed)
+		A.cut_overlay(removed)
 	if(New)
 		A.add_overlay(New)
 
-/proc/find_type_in_direction(atom/source, direction)
+/// Таблица «тип -> позиция в canSmoothWith» для быстрого поиска цели
+/// сглаживания. Ключ кэша — тип источника (не список: список в роли
+/// ассоциативного ключа в BYOND неожиданно дорог). У турфов canSmoothWith —
+/// отдельный список на инстанс, поэтому сравнение ссылки на список не
+/// срабатывало и таблица пересобиралась на каждый турф; содержимое задаётся
+/// типом, так что достаточно проверить тип и длину списка.
+/proc/get_smooth_canwith_data(atom/source, list/can_smooth, want_subtypes = FALSE)
+	var/static/list/exact_cache = list()
+	var/static/list/more_cache = list()
+	var/list/cache = want_subtypes ? more_cache : exact_cache
+	var/can_len = length(can_smooth)
+	var/source_type = source.type
+	var/list/entry = cache[source_type]
+	if(entry && entry[1] == can_len)
+		return entry
+	var/list/lookup = list()
+	var/min_content_index = 0
+	var/index = 0
+	if(want_subtypes)
+		for(var/a_type in can_smooth)
+			index++
+			if(!min_content_index && ispath(a_type) && (ispath(a_type, /atom/movable) || ispath(/atom/movable, a_type)))
+				min_content_index = index
+			if(ispath(a_type))
+				for(var/subtype in typesof(a_type))
+					if(isnull(lookup[subtype]))
+						lookup[subtype] = index
+			else if(isnull(lookup[a_type]))
+				lookup[a_type] = index
+	else
+		for(var/a_type in can_smooth)
+			index++
+			if(!min_content_index && ispath(a_type) && (ispath(a_type, /atom/movable) || ispath(/atom/movable, a_type)))
+				min_content_index = index
+			if(isnull(lookup[a_type]))
+				lookup[a_type] = index
+	entry = list(can_len, lookup, min_content_index)
+	cache[source_type] = entry
+	return entry
+
+/proc/find_type_in_direction(atom/source, direction, area/source_area, list/smooth_data)
 	var/turf/target_turf = get_step(source, direction)
 	if(!target_turf)
 		return NULLTURF_BORDER
 
-	var/area/target_area = get_area(target_turf)
-	var/area/source_area = get_area(source)
-	if(source_area.canSmoothWithAreas && !is_type_in_typecache(target_area, source_area.canSmoothWithAreas))
-		return null
-	if(target_area.canSmoothWithAreas && !is_type_in_typecache(source_area, target_area.canSmoothWithAreas))
-		return null
-
-	if(source.canSmoothWith)
-		var/atom/A
-		if(source.smooth & SMOOTH_MORE)
-			for(var/a_type in source.canSmoothWith)
-				if( istype(target_turf, a_type) )
-					return target_turf
-				A = locate(a_type) in target_turf
-				if(A)
-					return A
+	var/area/target_area = target_turf.loc
+	if(!source_area)
+		source_area = isturf(source) ? source.loc : get_area(source)
+	if(target_area != source_area)
+		if(source_area.canSmoothWithAreas && !is_type_in_typecache(target_area, source_area.canSmoothWithAreas))
 			return null
-
-		for(var/a_type in source.canSmoothWith)
-			if(a_type == target_turf.type)
-				return target_turf
-			A = locate(a_type) in target_turf
-			if(A && A.type == a_type)
-				return A
+		if(target_area.canSmoothWithAreas && !is_type_in_typecache(source_area, target_area.canSmoothWithAreas))
+			return null
+	else if(source_area.canSmoothWithAreas && !is_type_in_typecache(target_area, source_area.canSmoothWithAreas))
 		return null
+
+	var/list/can_smooth = source.canSmoothWith
+	if(can_smooth)
+		// Вместо перебора всего canSmoothWith и locate() по каждому типу
+		// берём индекс цели из кэша; содержимое турфа тоже проверяем одним
+		// проходом, сохраняя приоритет более ранних записей списка.
+		if(!smooth_data)
+			smooth_data = get_smooth_canwith_data(source, can_smooth, source.smooth & SMOOTH_MORE)
+		var/list/lookup = smooth_data[2]
+		var/min_content_index = smooth_data[3]
+		var/best_index = lookup[target_turf.type]
+		// Цель побеждает содержимое, если её индекс не позже первого типа,
+		// способного совпасть с движимым атомом в contents.
+		if(best_index && (!min_content_index || best_index <= min_content_index))
+			return target_turf
+		if(!best_index && !min_content_index)
+			return null
+		var/atom/best_atom = best_index ? target_turf : null
+		var/list/tcontents = target_turf.contents
+		if(length(tcontents))
+			for(var/atom/content as anything in tcontents)
+				var/content_index = lookup[content.type]
+				if(content_index && (!best_index || content_index < best_index))
+					best_index = content_index
+					best_atom = content
+		if(best_atom && ismovable(best_atom))
+			var/atom/movable/movable_best = best_atom
+			if(!movable_best.anchored)
+				return null
+		return best_atom
 	else
 		if(isturf(source))
 			return source.type == target_turf.type ? target_turf : null
+		var/list/tcontents = target_turf.contents
+		if(!length(tcontents))
+			return null
 		var/atom/A = locate(source.type) in target_turf
-		return A && A.type == source.type ? A : null
+		if(!A || A.type != source.type)
+			return null
+		if(ismovable(A))
+			var/atom/movable/movable_A = A
+			if(!movable_A.anchored)
+				return null
+		return A
 
 //Icon smoothing helpers
 /proc/smooth_zlevel(var/zlevel, now = FALSE)

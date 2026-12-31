@@ -168,6 +168,7 @@
 
 /// Find an entirely empty block rather than overwriting any CentCom facilities.
 /datum/round_event/sol_inspection/proc/find_home_turf(datum/map_template/shuttle/template)
+	template.ensure_size()
 	for(var/level in SSmapping.levels_by_trait(ZTRAIT_CENTCOM))
 		for(var/attempt in 1 to 100)
 			var/start_x = rand(TRANSITIONEDGE + 1, world.maxx - TRANSITIONEDGE - template.width)

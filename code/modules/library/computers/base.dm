@@ -11,6 +11,11 @@
 	var/num_pages = 0
 	var/num_results = 0
 	var/datum/library_query/query = new()
+	// Результаты архива обновляются по запросу, а не на каждом такте TGUI.
+	var/list/archive_books = list()
+	var/archive_loaded = FALSE
+	var/archive_request_id = 0
+	var/archive_error
 
 	icon = 'icons/obj/library.dmi'
 	icon_state = "computer"

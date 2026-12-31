@@ -288,6 +288,7 @@
 			break
 		template = null
 	TEST_ASSERT_NOTNULL(template, "Шаблон фабрики HK не попал в пул космических руин")
+	template.ensure_size()
 	var/area/round_factory = GLOB.areas_by_type[/area/ruin/space/has_grav/hk_factory]
 	if(!round_factory)
 		round_factory_stand_in = new(run_loc_floor_top_right, /area/ruin/space/has_grav/hk_factory)

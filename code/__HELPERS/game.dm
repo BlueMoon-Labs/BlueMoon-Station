@@ -618,8 +618,14 @@
 	SEND_SOUND(M, 'sound/misc/notice2.ogg') //Alerting them to their consideration
 	if(flashwindow)
 		window_flash(M.client)
-	switch(ignore_category ? askuser(M,Question,"Please answer in [DisplayTimeText(poll_time)]!","Yes","No","Never for this round", StealFocus=0, Timeout=poll_time) : askuser(M,Question,"Please answer in [DisplayTimeText(poll_time)]!","Yes","No", StealFocus=0, Timeout=poll_time))
-		if(1)
+	var/list/options = list("Да", "Нет")
+	if(ignore_category)
+		options += "Больше не спрашивать в этом раунде"
+	var/choice = tgui_alert(M, Question, "Ответьте за [DisplayTimeText(poll_time)]", options, timeout = poll_time, autofocus = FALSE)
+	if(QDELETED(M))
+		return
+	switch(choice)
+		if("Да")
 			to_chat(M, "<span class='notice'>Choice registered: Yes.</span>")
 			if(time_passed + poll_time <= world.time)
 				to_chat(M, "<span class='danger'>Sorry, you answered too late to be considered!</span>")
@@ -627,10 +633,10 @@
 				candidates -= M
 			else
 				candidates += M
-		if(2)
+		if("Нет")
 			to_chat(M, "<span class='danger'>Choice registered: No.</span>")
 			candidates -= M
-		if(3)
+		if("Больше не спрашивать в этом раунде")
 			var/list/L = GLOB.poll_ignore[ignore_category]
 			if(!L)
 				GLOB.poll_ignore[ignore_category] = list()

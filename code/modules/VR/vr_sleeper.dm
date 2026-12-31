@@ -178,21 +178,25 @@ GLOBAL_DATUM_INIT(sleeper_guest_state, /datum/ui_state/sleeper_guest_state, new)
 		if("vr_connect")
 			var/mob/M = occupant
 			if(M?.mind && M == usr)
+				ensure_vr_level_loaded()
+				// Загрузка VR могла уступить тик: кровать и обитатель за это время могут смениться.
+				if(QDELETED(src) || QDELETED(M) || !M.mind || !M.client || occupant != M || M.stat != CONSCIOUS)
+					return TRUE
 				to_chat(M, "<span class='warning'>Transferring to virtual reality...</span>")
 				var/datum/component/virtual_reality/VR
 				if(vr_mob)
 					VR = vr_mob.GetComponent(/datum/component/virtual_reality)
 				if(!(VR?.connect(M)))
 					if(allow_creating_vr_mobs)
-						to_chat(occupant, "<span class='warning'>Virtual avatar [vr_mob ? "corrupted" : "missing"], attempting to create one...</span>")
+						to_chat(M, "<span class='warning'>Virtual avatar [vr_mob ? "corrupted" : "missing"], attempting to create one...</span>")
 						var/obj/effect/landmark/vr_spawn/V = get_vr_spawnpoint()
 						var/turf/T = get_turf(V)
 						if(T)
-							new_player(occupant, T, V.vr_outfit)
+							new_player(M, T, V.vr_outfit)
 						else
-							to_chat(occupant, "<span class='warning'>Virtual world misconfigured, aborting transfer</span>")
+							to_chat(M, "<span class='warning'>Virtual world misconfigured, aborting transfer</span>")
 					else
-						to_chat(occupant, "<span class='warning'>The virtual world does not support the creation of new virtual avatars, aborting transfer</span>")
+						to_chat(M, "<span class='warning'>The virtual world does not support the creation of new virtual avatars, aborting transfer</span>")
 				else
 					to_chat(vr_mob, "<span class='notice'>Transfer successful! You are now playing as [vr_mob] in VR!</span>")
 			. = TRUE

@@ -57,12 +57,12 @@
 		overlays += image('icons/obj/guns/ammo.dmi', icon_state = "enforcer-bd")
 
 /obj/item/ammo_box/magazine/toy/enforcer/proc/is_riot()//if the topmost bullet is a riot dart
-	var/ammo = ammo_count()
-	if(!ammo)
+	if(!ammo_count())
 		return 0
-	if(istype(contents[contents.len], /obj/item/ammo_casing/caseless/foam_dart/riot))
-		return 1
-	return 0
+	var/top = stored_ammo[length(stored_ammo)]
+	if(ispath(top))
+		return ispath(top, /obj/item/ammo_casing/caseless/foam_dart/riot)
+	return istype(top, /obj/item/ammo_casing/caseless/foam_dart/riot)
 
 /obj/item/ammo_box/magazine/toy/smgm45
 	name = "donksoft SMG magazine"

@@ -3,7 +3,10 @@
 SUBSYSTEM_DEF(mapping)
 	name = "Mapping"
 	init_order = INIT_ORDER_MAPPING
-	flags = SS_NO_FIRE
+	flags = SS_BACKGROUND
+	runlevels = RUNLEVELS_DEFAULT | RUNLEVEL_LOBBY
+	wait = 1
+	can_fire = FALSE
 
 	var/list/nuke_tiles = list()
 	var/list/nuke_threats = list()
@@ -90,6 +93,25 @@ SUBSYSTEM_DEF(mapping)
 	var/obfuscation_next_id = 1
 	/// "secret" key
 	var/obfuscation_secret
+	// До окончания очистки клетки не попадают в пул свободных резерваций.
+	var/list/release_queue = list()
+
+/datum/controller/subsystem/mapping/fire(resumed = FALSE)
+	while(length(release_queue))
+		var/datum/turf_reservation/reservation = release_queue[1]
+		if(QDELETED(reservation))
+			release_queue.Cut(1, 2)
+			continue
+		var/list/tiles = reservation.reserved_turfs
+		while(length(tiles))
+			var/turf/tile = tiles[tiles.len]
+			tiles.len--
+			reservation.free_turf(tile)
+			if(MC_TICK_CHECK)
+				return
+		if(!QDELETED(reservation))
+			qdel(reservation)
+	can_fire = FALSE
 
 //dlete dis once #39770 is resolved
 /datum/controller/subsystem/mapping/proc/HACK_LoadMapConfig()
@@ -149,18 +171,8 @@ SUBSYSTEM_DEF(mapping)
 		++space_levels_so_far
 		empty_space = add_new_zlevel("Empty Area [space_levels_so_far]", list(ZTRAIT_LINKAGE = CROSSLINKED))
 
-	// Pick a random away mission.
-	if(CONFIG_GET(flag/roundstart_away))
-		createRandomZlevel()
-
-	// Load the virtual reality hub
-	if(CONFIG_GET(flag/roundstart_vr))
-		if(length(GLOB.potential_vr_levels))
-			to_chat(world, span_boldannounce("Загрузка виртуальной реальности..."))
-			if(createRandomZlevel(VIRT_REALITY_NAME, list(ZTRAIT_AWAY = TRUE, ZTRAIT_VR = TRUE), GLOB.potential_vr_levels))
-				to_chat(world, span_boldannounce("Виртуальная реальность загружена."))
-		else
-			log_world("Загрузка VR пропущена: в vr_config нет доступных карт.")
+	// Случайная away-миссия прогревается в фоне по старту раунда (on_round_start_background_work),
+	// VR загружается по первому обращению к VR-кровати: старт не ждёт неиспользуемые z.
 
 	// Generate mining ruins
 	loading_ruins = TRUE
@@ -213,7 +225,21 @@ SUBSYSTEM_DEF(mapping)
 	generate_station_area_list()
 	initialize_reserved_level(transit.z_value)
 	preload_training_levels()
+#ifndef UNIT_TESTS
+	RegisterSignal(SSticker, COMSIG_TICKER_ROUND_STARTING, PROC_REF(on_round_start_background_work))
+#endif
 	return ..()
+
+/// Фоновые задачи маппинга запускаем только по старту раунда, уже в состоянии игры.
+/datum/controller/subsystem/mapping/proc/on_round_start_background_work()
+	SIGNAL_HANDLER
+	INVOKE_ASYNC(src, PROC_REF(run_round_background_work))
+
+/datum/controller/subsystem/mapping/proc/run_round_background_work()
+#ifndef UNIT_TESTS
+	UNTIL(SSticker.current_state == GAME_STATE_PLAYING)
+	ensure_away_mission_loaded()
+#endif
 
 /* Nuke threats, for making the blue tiles on the station go RED
    Used by the AI doomsday and the self destruct nuke.
@@ -281,6 +307,8 @@ SUBSYSTEM_DEF(mapping)
 	unused_turfs = SSmapping.unused_turfs
 	turf_reservations = SSmapping.turf_reservations
 	used_turfs = SSmapping.used_turfs
+	release_queue = SSmapping.release_queue
+	can_fire = !!length(release_queue)
 
 	config = SSmapping.config
 	next_map_config = SSmapping.next_map_config
@@ -318,7 +346,8 @@ SUBSYSTEM_DEF(mapping)
 	var/list/parsed_maps = list()
 	for (var/file in files)
 		var/full_path = "_maps/[path]/[file]"
-		var/datum/parsed_map/pm = new(file(full_path))
+		// Карта грузится в мир один раз; кэш разобранных DMM не удерживает её копию.
+		var/datum/parsed_map/pm = new /datum/parsed_map(file(full_path))
 		var/bounds = pm?.bounds
 		if (!bounds)
 			errorList |= full_path
@@ -413,7 +442,7 @@ GLOBAL_LIST_EMPTY(the_station_areas)
 
 /datum/controller/subsystem/mapping/proc/generate_station_area_list()
 	var/list/station_areas_blacklist = typecacheof(list(/area/space, /area/mine, /area/ruin, /area/asteroid/nearstation))
-	for(var/area/A in world)
+	for(var/area/A as anything in GLOB.all_areas)
 		if (is_type_in_typecache(A, station_areas_blacklist))
 			continue
 		if (!A.contents.len || !(A.area_flags & UNIQUE_AREA))
@@ -426,7 +455,7 @@ GLOBAL_LIST_EMPTY(the_station_areas)
 		log_world("ERROR: Station areas list failed to generate!")
 
 /datum/controller/subsystem/mapping/proc/run_map_generation()
-	for(var/area/A in world)
+	for(var/area/A as anything in GLOB.all_areas)
 		A.RunGeneration()
 
 /datum/controller/subsystem/mapping/proc/maprotate()
@@ -611,6 +640,7 @@ GLOBAL_LIST_EMPTY(the_station_areas)
 
 	var/away_name
 	var/datum/space_level/away_level
+	possible_options = possible_options.Copy()
 	possible_options += "Custom"
 
 	var/answer = tgui_input_list(usr, "Выберите вариант.", "Миссия или ВР", possible_options)
@@ -622,15 +652,28 @@ GLOBAL_LIST_EMPTY(the_station_areas)
 			if(!mapfile)
 				return
 			away_name = "[mapfile] custom"
-			to_chat(usr,"<span class='notice'>Loading [away_name]...</span>")
-			// ztraits только именованным: третий позиционный у New() - кэш разбора, а у load_new_z() - ориентация.
-			var/datum/map_template/template = new(mapfile, choice)
-			away_level = template.load_new_z(ztraits = ztraits)
+			answer = mapfile
 		else
 			away_name = answer
-			to_chat(usr,"<span class='notice'>Loading [away_name]...</span>")
-			var/datum/map_template/template = new(away_name, choice)
-			away_level = template.load_new_z(ztraits = ztraits)
+	// Ручной путь участвует в той же блокировке, что и отложенная загрузка away/VR.
+	UNTIL(!GLOB.random_zlevel_loading)
+	if(!holder || !check_rights(R_FUN))
+		return
+	GLOB.random_zlevel_loading = TRUE
+	try
+		to_chat(src, span_notice("Загрузка [away_name]..."))
+		// ztraits только именованным: третий позиционный у New() — кэш разбора.
+		var/datum/map_template/template = new(answer, choice)
+		away_level = template.load_new_z(ztraits = ztraits)
+		if(away_level)
+			if(choice == AWAY_MISSION_NAME)
+				GLOB.roundstart_away_loaded = TRUE
+			else if(choice == VIRT_REALITY_NAME)
+				GLOB.roundstart_vr_loaded = TRUE
+	catch(var/exception/load_error)
+		GLOB.random_zlevel_loading = FALSE
+		throw load_error
+	GLOB.random_zlevel_loading = FALSE
 
 	message_admins("Admin [key_name_admin(usr)] has loaded [away_name] away mission.")
 	log_admin("Admin [key_name(usr)] has loaded [away_name] away mission.")

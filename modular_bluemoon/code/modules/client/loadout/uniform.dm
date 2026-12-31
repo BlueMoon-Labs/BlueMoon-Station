@@ -1,3 +1,26 @@
+/datum/gear/uniform/akula_wetsuit
+	name = "Shoredress Wetsuit"
+	path = /obj/item/clothing/under/bm/akula_wetsuit
+	subcategory = LOADOUT_SUBCATEGORY_UNIFORM_SUITS
+
+/datum/gear/uniform/streetwear
+	name = "Casual Streetwear"
+	path = /obj/item/clothing/under/bm/streetwear
+
+/datum/gear/uniform/striped_turtleneck
+	name = "Striped Turtleneck"
+	path = /obj/item/clothing/under/bm/striped_turtleneck
+
+/datum/gear/uniform/striped_turtleneck/skirt
+	name = "Striped Skirtleneck"
+	path = /obj/item/clothing/under/bm/striped_turtleneck/skirt
+	subcategory = LOADOUT_SUBCATEGORY_UNIFORM_SKIRTS
+
+/datum/gear/uniform/high_waisted_jeans
+	name = "High Waisted Jeans"
+	path = /obj/item/clothing/under/pants/high_waisted_jeans
+	subcategory = LOADOUT_SUBCATEGORY_UNIFORM_PANTS
+
 /datum/gear/uniform/chronos
 	name = "New Mecca Uniform"
 	path = /obj/item/clothing/under/bm/chronos

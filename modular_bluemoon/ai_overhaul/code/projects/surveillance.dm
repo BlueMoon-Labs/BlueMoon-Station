@@ -13,7 +13,7 @@
 		return .
 	ai.can_track_camera_target = TRUE
 	add_verb(ai, /mob/living/silicon/ai/proc/choose_camera_target)
-	to_chat(ai, span_notice("Программа отслеживания цели камерами запущена. Команда «Цель наблюдения камер» доступна в разделе AI Commands."))
+	to_chat(ai, span_notice("Программа отслеживания запущена. Чтобы выбрать цель, откройте AI Commands → AI Camera Target."))
 
 /datum/ai_project/camera_tracker/stop()
 	ai.can_track_camera_target = FALSE
@@ -31,17 +31,15 @@
 	/// Цель, которую выбрала программа памяти камер, без захвата ручного отслеживания.
 	var/datum/weakref/camera_memory_tracked_ref
 
-// Statbrowser вызывает команду по ASCII-имени, русская подпись остаётся в AI Commands.
-/mob/living/silicon/ai/verb/ai_camera_target()
-	set name = "AI Camera Target"
-	set hidden = TRUE
-	choose_camera_target()
-
+// Панель формирует команду BYOND из названия кнопки. Выдаём её только на время работы программы.
 /mob/living/silicon/ai/proc/choose_camera_target()
-	set name = "Цель наблюдения камер"
+	set name = "AI Camera Target"
 	set desc = "Отслеживать появление человека в поле зрения камер."
 	set category = "AI Commands"
-	if(usr != src || !client || incapacitated() || control_disabled)
+	if(usr != src || !client)
+		return
+	if(incapacitated() || control_disabled)
+		to_chat(src, span_warning("Сейчас вы не можете управлять камерами."))
 		return
 	if(!can_track_camera_target)
 		to_chat(src, span_warning("Сначала запустите программу отслеживания цели камерами."))

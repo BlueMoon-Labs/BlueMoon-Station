@@ -3258,7 +3258,7 @@
 	dir = 8
 	},
 /obj/structure/table/optable,
-/obj/machinery/defibrillator_mount/directional/south,
+/obj/machinery/defibrillator_mount/loaded,
 /turf/open/floor/plasteel/white,
 /area/awaymission/complex/research)
 "cXK" = (
@@ -23829,9 +23829,7 @@
 	dir = 5
 	},
 /obj/effect/turf_decal/bot/yellow,
-/obj/structure/cable{
-	dir = 1
-	},
+/obj/structure/cable,
 /obj/machinery/power/smes/engineering{
 	charge = 4.5e+006;
 	input_level = 150000

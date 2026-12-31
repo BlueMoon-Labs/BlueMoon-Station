@@ -25,7 +25,9 @@
 	if(isturf(target))
 		RegisterSignal(target,COMSIG_TURF_AFTER_SHUTTLE_MOVE, PROC_REF(shuttlemove_react), TRUE)
 		RegisterSignal(target, COMSIG_TURF_GET_DECALS, PROC_REF(collect_decal), TRUE)
-	if(target.flags_1 & INITIALIZED_1)
+	if(isturf(target) && SSatoms && SSatoms.mapload_runs)
+		SSatoms.decal_update_queue[target] = TRUE
+	else if(target.flags_1 & INITIALIZED_1)
 		target.update_icon() //could use some queuing here now maybe.
 	else
 		RegisterSignal(target,COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZE,PROC_REF(late_update_icon), TRUE)

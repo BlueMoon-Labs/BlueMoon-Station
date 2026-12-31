@@ -11,68 +11,73 @@
 /proc/priority_announcement_style(title = "", type, sender_override)
 	var/list/data = list(
 		"theme" = "centcom",
-		"badge" = "CENTCOM",
-		"header" = "[command_name()] Объявляет",
+		"header" = command_name(),
 		"subtitle" = title,
 	)
 
 	switch(type)
 		if("Priority")
 			data["theme"] = "priority"
-			data["badge"] = "PRIORITY"
-			data["header"] = "Приоритетное Объявление"
+			data["header"] = "Приоритетное объявление"
 		if("Captain", "CommunicationsConsole")
 			data["theme"] = "communications"
-			data["badge"] = "COMMS"
-			data["header"] = "Консоль Связи"
+			data["header"] = "Консоль связи"
 		if("RequestsConsole")
 			data["theme"] = "requests"
-			data["badge"] = "REQUESTS"
-			data["header"] = "Консоль Запросов"
+			data["header"] = "Консоль запросов"
 		if("Syndicate")
 			data["theme"] = "syndicate"
-			data["badge"] = "SYNDICATE"
-			data["header"] = "Синдикат Объявляет"
+			data["header"] = "Синдикат"
 		if("AI", "Silicon")
 			data["theme"] = "silicon"
-			data["badge"] = "SILICON"
-			data["header"] = "Силиконовое Объявление"
+			data["header"] = "Станционный ИИ"
 		if("ionstorm")
 			data["theme"] = "ionstorm"
-			data["badge"] = "ИОННЫЙ ШТОРМ"
-			data["header"] = "Ионная Аномалия"
+			data["header"] = "Ионный шторм"
 		if("aimalf")
 			data["theme"] = "aimalf"
-			data["badge"] = "СБОЙ ИИ"
 			data["header"] = "Тревога ИИ"
 		if("doomsday") // Bluemoon ADD
 			data["theme"] = "aimalf"
-			data["badge"] = "УГРОЗА"
 			data["header"] = "Угроза экстерминации"
 		if("outbreak5", "outbreak7")
 			data["theme"] = "biohazard"
-			data["badge"] = "БИОУГРОЗА"
-			data["header"] = "Биологическая Тревога"
+			data["header"] = "Биологическая тревога"
 		else
 			if(sender_override)
 				var/sender_lower = lowertext("[sender_override]")
 				var/command_lower = lowertext(command_name())
 				data["theme"] = "custom"
-				data["badge"] = "NOTICE"
 				data["header"] = sender_override
 
 				if(findtext(sender_lower, "центральное командование") || findtext(sender_lower, "central command") || findtext(sender_lower, "centcom") || findtext(sender_lower, command_lower))
 					data["theme"] = "centcom"
-					data["badge"] = "CENTCOM"
 
 	return data
 
-/proc/build_priority_announcement(text, title = "", type, sender_override, has_important_message, body_html)
+/proc/announcement_portrait(mob/speaker)
+	if(!ishuman(speaker) || !camera_can_render_subject(speaker))
+		return null
+	// Снимаем видимый облик анфас, не поворачивая самого персонажа.
+	var/image/snapshot = new()
+	snapshot.appearance = speaker.appearance
+	snapshot.dir = SOUTH
+	var/list/offsets = list()
+	var/icon/portrait = getFlatIcon(snapshot, no_anim = TRUE, icon_offsets = offsets)
+	if(!portrait)
+		return null
+	// Верхние 20 пикселей стандартной ячейки с учётом выступающих оверлеев.
+	var/const/size = 20
+	var/left = offsets["x"] + (world.icon_size - size) / 2 + 1
+	var/top = offsets["y"] + world.icon_size
+	portrait.Crop(left, top - size + 1, left + size - 1, top)
+	return icon2base64(portrait)
+
+/proc/build_priority_announcement(text, title = "", type, sender_override, has_important_message, body_html, mob/speaker)
 	var/list/style = priority_announcement_style(title, type, sender_override)
 	var/theme = style["theme"]
 	var/header_text = style["header"]
-	var/subtitle_text = style["subtitle"]
-	var/badge_text = style["badge"]
+	var/subtitle_text = (speaker && theme == "communications") ? speaker.name : style["subtitle"]
 	var/list/classes = list(
 		"priority_announcement",
 		"priority_announcement--[theme]",
@@ -84,7 +89,6 @@
 	var/class_string = jointext(classes, " ")
 	var/header = html_encode(header_text)
 	var/subtitle = html_encode(subtitle_text)
-	var/badge = html_encode(badge_text)
 	var/body
 
 	if(isnull(body_html) && SSstation.announcer.custom_alert_message && !has_important_message)
@@ -93,20 +97,21 @@
 		body = "<span class='priority_announcement__body'>[isnull(body_html) ? html_encode(text) : body_html]</span>"
 
 	var/announcement = "<span class='[class_string]'>"
-	announcement += "<span class='priority_announcement__badge'>[badge]</span>"
-	announcement += "<span class='priority_announcement__header'>"
+	if(speaker && (theme == "communications" || theme == "requests"))
+		var/portrait = announcement_portrait(speaker)
+		if(portrait)
+			announcement += "<img class='priority_announcement__portrait' src='data:image/png;base64,[portrait]' alt=''>"
 	announcement += "<span class='priority_announcement__source'>[header]</span>"
 
 	if(length(subtitle_text))
 		announcement += "<span class='priority_announcement__title'>[subtitle]</span>"
 
-	announcement += "</span>"
 	announcement += body
 	announcement += "</span>"
 
 	return announcement
 
-/proc/priority_announce(text, title = "", sound, type , sender_override, has_important_message, sound_id = "announcements", body_html, silent = FALSE) // Bluemoon EDIT
+/proc/priority_announce(text, title = "", sound, type, sender_override, has_important_message, sound_id = "announcements", body_html, silent = FALSE, mob/speaker)
 	if(!text)
 		return
 
@@ -134,7 +139,7 @@
 				var/article_title = allow_announcement_media ? html_encode(title) : title
 				GLOB.news_network.SubmitArticle(article_title + "<br><br>" + article_body, "Центральное Командование Объявляет", "Станционные Объявления", null)
 
-	announcement = build_priority_announcement(text, title, type, sender_override, has_important_message, body_html)
+	announcement = build_priority_announcement(text, title, type, sender_override, has_important_message, body_html, speaker)
 
 	var/list/sound_listeners = list()
 	for(var/mob/listener in GLOB.player_list)
@@ -245,9 +250,10 @@
 		title = html_encode(title)
 		message = html_encode(message)
 
+	var/notice = build_minor_announcement(title, message)
 	for(var/mob/M in GLOB.player_list)
 		if(!isnewplayer(M) && M.can_hear())
-			to_chat(M, "[span_minorannounce("<font color = red>[title]</font color><BR>[message]")]<BR>")
+			to_chat(M, notice)
 			if(!silent && (M.client?.prefs?.toggles & SOUND_ANNOUNCEMENTS)) // Bluemoon EDIT
 				var/pref_vol = M.client?.prefs?.get_sound_volume("announcements")
 				if(isnull(pref_vol))
@@ -256,6 +262,10 @@
 					SEND_SOUND(M, sound('sound/misc/notice1.ogg', volume = pref_vol))
 				else
 					SEND_SOUND(M, sound('sound/misc/notice2.ogg', volume = pref_vol))
+
+// minor_announce уже обработал разметку согласно своему параметру html_encode.
+/proc/build_minor_announcement(title, message)
+	return span_minorannounce("<span class='system_notice__label'>Система</span><span class='system_notice__title'>[title]</span><span class='system_notice__body'>[message]</span>")
 
 /proc/build_system_notice(title, body, theme = "notice", label = null, focus = null)
 	var/list/classes = list(
@@ -279,10 +289,10 @@
 	return announcement
 
 /proc/announce_security_level_change(level, message, raised = TRUE)
-	var/state_text = raised ? "УРОВЕНЬ ТРЕВОГИ ПОВЫШЕН" : "УРОВЕНЬ ТРЕВОГИ ИЗМЕНЁН"
-	var/focus = ">> [get_security_level_notice_name(level)] <<"
+	var/state_text = raised ? "Уровень тревоги повышен" : "Уровень тревоги изменён"
+	var/focus = get_security_level_notice_name(level)
 	var/theme = get_security_level_notice_theme(level)
-	var/html = build_system_notice(state_text, message, theme, "SECURITY LEVEL", focus)
+	var/html = build_system_notice(state_text, message, theme, "Система", focus)
 
 	for(var/mob/M in GLOB.player_list)
 		if(!isnewplayer(M) && M.can_hear())
@@ -293,8 +303,8 @@
 	if(!displayed_rank)
 		displayed_rank = "Капитан"
 
-	var/focus = captain_name ? ">> [displayed_rank] [captain_name] <<" : ">> [displayed_rank] <<"
-	var/html = build_system_notice("ПРИБЫТИЕ КОМАНДОВАНИЯ", "Прибытие на '[station_name()]' подтверждено. Мостик ожидает принятия командования.", "captain-arrival", "COMMAND", focus)
+	var/focus = captain_name ? "[displayed_rank] [captain_name]" : displayed_rank
+	var/html = build_system_notice("Прибытие командования", "Прибытие на '[station_name()]' подтверждено. Мостик ожидает принятия командования.", "captain-arrival", "Система", focus)
 
 	for(var/mob/M in GLOB.player_list)
 		if(!isnewplayer(M) && M.can_hear())
@@ -303,6 +313,6 @@
 
 /proc/build_ai_upload_notice(remote_access_restored = FALSE)
 	if(remote_access_restored)
-		return build_system_notice("АПЛОУД ПОДКЛЮЧЁН", "Вы загружены в стационарный терминал. Связь с удалёнными устройствами восстановлена.", "ai-upload", "AI UPLOAD", ">> ДОСТУП ВОССТАНОВЛЕН <<")
+		return build_system_notice("Аплоуд подключён", "Вы загружены в стационарный терминал. Связь с удалёнными устройствами восстановлена.", "ai-upload", "Система", "Доступ восстановлен")
 
-	return build_system_notice("АПЛОУД ПОДКЛЮЧЁН", "Вы загружены в стационарный терминал. Удалённый доступ к устройствам с этого терминала недоступен.", "ai-upload", "AI UPLOAD", ">> ЛОКАЛЬНЫЙ РЕЖИМ <<")
+	return build_system_notice("Аплоуд подключён", "Вы загружены в стационарный терминал. Удалённый доступ к устройствам с этого терминала недоступен.", "ai-upload", "Система", "Локальный режим")

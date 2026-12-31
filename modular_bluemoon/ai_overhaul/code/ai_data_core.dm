@@ -33,9 +33,13 @@ GLOBAL_VAR_INIT(primary_data_core, null)
 	var/obj/item/stock_parts/cell/integrated_battery
 	// Если в ядре несколько ИИ, показываем последний выбранный экран.
 	var/datum/weakref/displayed_ai_ref
+	// После криосна ядро вне стартовой точки доступно до следующего заселения.
+	var/released_for_latejoin = FALSE
 
 /obj/machinery/ai/data_core/Initialize(mapload)
 	. = ..()
+	for(var/obj/structure/ai_core/latejoin_inactive/placeholder in get_turf(src))
+		qdel(placeholder)
 	GLOB.data_cores += src
 	if(primary && !GLOB.primary_data_core)
 		GLOB.primary_data_core = src
@@ -56,12 +60,27 @@ GLOBAL_VAR_INIT(primary_data_core, null)
 		GLOB.primary_data_core = null
 
 	for(var/mob/living/silicon/ai/AI in contents)
+		AI.last_used_data_core = null
+		if(AI.stat == DEAD)
+			if(!AI.preserve_neural_state())
+				qdel(AI)
+			continue
 		if(!AI.relocate())
-			AI.forceMove(get_turf(src))
+			// До истечения срока восстановления в мире нет второго физического ядра.
+			AI.forceMove(new /obj/effect/ai_failover(get_turf(src)))
 
 	QDEL_NULL(integrated_battery)
 
 	return ..()
+
+/obj/effect/ai_failover
+	invisibility = INVISIBILITY_ABSTRACT
+	anchored = TRUE
+
+/obj/effect/ai_failover/Exited(atom/movable/gone, direction)
+	. = ..()
+	if(isAI(gone))
+		qdel(src)
 
 /obj/machinery/ai/data_core/on_deconstruction()
 	. = ..()
@@ -92,6 +111,7 @@ GLOBAL_VAR_INIT(primary_data_core, null)
 	if(istype(arrived, /obj/item/stock_parts/cell))
 		integrated_battery = arrived
 	if(isAI(arrived))
+		released_for_latejoin = FALSE
 		update_appearance()
 
 /obj/machinery/ai/data_core/Exited(atom/movable/gone, direction)
@@ -314,6 +334,9 @@ GLOBAL_VAR_INIT(primary_data_core, null)
 	if(!(machine_stat & NOPOWER))
 		return TRUE
 	return integrated_battery?.charge >= active_power_usage * CELL_POWERUSE_MULTIPLIER
+
+/obj/machinery/ai/data_core/proc/can_accept_latejoin()
+	return !neural_backup && !(locate(/mob/living/silicon/ai) in src) && can_transfer_ai()
 
 /** Проверяет готовность ядра принять ИИ; не выполняет сам перенос. */
 /obj/machinery/ai/data_core/proc/can_transfer_ai()

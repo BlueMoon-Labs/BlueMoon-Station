@@ -28,6 +28,10 @@
 		else
 			mob.control_object.forceMove(get_step(mob.control_object,direction))
 
+/client
+	// Параллакс обычного шага ждёт окончательного glide после Move().
+	var/tmp/parallax_move_in_progress = FALSE
+
 /client/Move(n, direction)
 	if(world.time < move_delay) //do not move anything ahead of this check please
 		return FALSE
@@ -132,10 +136,14 @@
 			direction = newdir
 			n = get_step(L, direction)
 
+	parallax_move_in_progress = TRUE
 	. = ..()
+	parallax_move_in_progress = FALSE
 	if(step_schedule && (mob != L || QDELETED(L)))
 		step_schedule.in_step = FALSE
 		step_schedule.invalidate()
+		if(!QDELETED(L) && L.loc != oldloc)
+			L.update_movement_parallax()
 		return
 
 	// Диагональ засчитывается только если она удалась: сорванный наискось шаг
@@ -161,6 +169,8 @@
 	last_step_target = step_schedule ? step_schedule.owned_target : move_delay
 	last_step_cost = add_delay
 	last_step_diagonal = stepped_diagonally
+	if(mob.loc != oldloc)
+		mob.update_movement_parallax()
 	if(.) // If mob is null here, we deserve the runtime
 		if(mob.throwing)
 			mob.throwing.finalize(FALSE)
@@ -514,9 +524,12 @@
 
 /mob/Moved(atom/old_loc, Dir, Forced = FALSE)
 	. = ..()
-	if(!client)
+	if(client?.parallax_move_in_progress)
 		return
-	if(client.parallax_holder)
+	update_movement_parallax()
+
+/mob/proc/update_movement_parallax()
+	if(client?.parallax_holder)
 		var/anim_time = world.tick_lag
 		if(isliving(src) && glide_size > 0)
 			anim_time = world.icon_size / glide_size * world.tick_lag

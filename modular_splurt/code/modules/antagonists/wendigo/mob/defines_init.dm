@@ -107,18 +107,8 @@
 		grant_wendigo_abilities()
 	START_PROCESSING(SSobj, src)
 
-// Теневая невидимость, как у простого вендиго
 /mob/living/carbon/wendigo/process(delta_time)
-	var/turf/T = get_turf(src)
-	if(!istype(T))
-		return
-	var/light_amount = T.get_lumcount()
-	if(light_amount < 0.3 && !shadow_hidden)
-		shadow_hidden = TRUE
-		animate(src, alpha = 0, time = 10)
-	else if(light_amount >= 0.3 && shadow_hidden)
-		shadow_hidden = FALSE
-		animate(src, alpha = 255, time = 30)
+	shadow_hidden = process_wendigo_shadow(get_turf(src), shadow_hidden, delta_time)
 
 /mob/living/carbon/wendigo/Destroy()
 	STOP_PROCESSING(SSobj, src)
