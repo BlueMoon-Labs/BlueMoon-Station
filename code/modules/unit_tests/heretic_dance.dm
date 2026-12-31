@@ -1505,25 +1505,14 @@
 	user.bullet_act(shot)
 	TEST_ASSERT(user.getFireLoss() > 0, "Вне Болеро маска пулю не принимает.")
 
-/// Солист: один на один удар шпилькой в долю на 3 сильнее, второй враг в 5 клетках это снимает; серия из 3 ударов в долю в Канкане - финт: падение и пинок на 2 клетки вместо метки.
-/datum/unit_test/heretic_dance_subpath_soloist
-	/// Без гравитации брошенное тело летит до стены, а не на дальность броска.
-	var/area/gravity_area
-	var/saved_gravity
-
-/datum/unit_test/heretic_dance_subpath_soloist/Destroy()
-	if(gravity_area)
-		gravity_area.has_gravity = saved_gravity
-		gravity_area = null
-	return ..()
-
-/// Прибавка к урону удара в долю сверх обычного.
+// Прибавка к урону удара в долю сверх обычного.
 /datum/unit_test/heretic_dance_subpath_soloist/proc/solo_bonus_strike(datum/eldritch_knowledge/base_dance/dance, mob/living/user, mob/living/victim)
 	dance.combat_resource = 0
 	var/before = victim.getBruteLoss()
 	dance.register_strike(user, victim, HERETIC_DANCE_ON_BEAT, FALSE, TRUE)
 	return round(victim.getBruteLoss() - before, 0.01)
 
+// Солист: бонус в поединке и пинок Канкана вместо метки за серию ударов в долю.
 /datum/unit_test/heretic_dance_subpath_soloist/Run()
 	var/datum/antagonist/heretic/heretic = allocate_dance_heretic(locate(run_loc_floor_bottom_left.x + 1, run_loc_floor_bottom_left.y + 2, run_loc_floor_bottom_left.z))
 	heretic.gain_knowledge(/datum/eldritch_knowledge/dance_blade_upgrade)
@@ -1557,9 +1546,9 @@
 	second.forceMove(closet)
 	TEST_ASSERT_EQUAL(solo_bonus_strike(dance, user, victim), HERETIC_DANCE_SOLO_BONUS, "Враг не на виду надбавку не снимает.")
 	qdel(second)
-	gravity_area = get_area(user)
-	saved_gravity = gravity_area.has_gravity
-	gravity_area.has_gravity = STANDARD_GRAVITY
+	// Гравитация нужна цели на всём пути броска, включая клетки за границей области еретика.
+	victim.AddElement(/datum/element/forced_gravity, STANDARD_GRAVITY)
+	var/turf/kick_start = get_turf(victim)
 	dance.style_id = HERETIC_DANCE_STYLE_CANCAN
 	var/datum/eldritch_knowledge/dance_blade_upgrade/upgrade = heretic.get_knowledge(/datum/eldritch_knowledge/dance_blade_upgrade)
 	upgrade.chain = 0
@@ -1570,7 +1559,7 @@
 	TEST_ASSERT(victim.IsKnockdown(), "Финт Канкана валит с ног.")
 	TEST_ASSERT_NULL(victim.has_status_effect(/datum/status_effect/eldritch/dance), "Солист делает финт вместо метки.")
 	TEST_ASSERT(wait_for_var(victim, NAMEOF(victim, throwing), null, 2 SECONDS), "Пинок долетает.")
-	TEST_ASSERT_EQUAL(get_dist(user, victim), 1 + HERETIC_DANCE_SOLO_KICK, "Финт Канкана отбрасывает на [HERETIC_DANCE_SOLO_KICK] клетки.")
+	TEST_ASSERT_EQUAL(get_turf(victim), get_ranged_target_turf(kick_start, EAST, HERETIC_DANCE_SOLO_KICK), "Финт Канкана отбрасывает на [HERETIC_DANCE_SOLO_KICK] клетки.")
 
 /// Маскарадник: маска ловит выстрел и без Болеро, сперва маска заражённого, его она не ранит; Маскарад на 5 танцоров, перезарядка 45 секунд.
 /datum/unit_test/heretic_dance_subpath_masker/Run()

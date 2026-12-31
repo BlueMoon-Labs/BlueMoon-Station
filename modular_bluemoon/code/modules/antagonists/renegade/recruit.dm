@@ -220,7 +220,7 @@ GLOBAL_LIST_EMPTY(renegade_recruit_portrait_cache)
 				preexisting_uplinks |= existing_uplink
 		// Начисляем бюджет после выдачи, чтобы слияние имплантов не дублировало CR.
 		var/atom/movable/uplink_holder = owner.equip_traitor(TRUE, src, 0)
-		if(!QDELETED(uplink_holder))
+		if(!QDELETED(uplink_holder) && !istype(uplink_holder, /obj/item/implant/uplink/renegade))
 			uplink = uplink_holder.GetComponent(/datum/component/uplink)
 		else
 			for(var/obj/item/implant/implant as anything in recruit.implants)

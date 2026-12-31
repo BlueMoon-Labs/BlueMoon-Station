@@ -102,6 +102,8 @@ type CartEntry = {
 
 type RequestRow = {
   id: number;
+  department_id?: string;
+  department?: string;
   object: string;
   cost: number;
   orderer: string;
@@ -843,18 +845,19 @@ export const CargoCatalog = (props: { express?: boolean }) => {
 
 const CargoRequests = (props) => {
   const { act, data } = useBackend<CargoData>();
-  const { requestonly, can_send, can_approve_requests } = data;
+  const { requestonly, can_approve_requests } = data;
   const requests = data.requests || [];
-  const canDecide = (!requestonly || !!can_send) && !!can_approve_requests;
+  const canDecide = !!can_approve_requests;
   return (
     <NtFrame
       title="Заявки экипажа"
-      help='Одобренная заявка уходит в корзину и оплачивается из бюджета снабжения. Заявки сотрудников отделов на паки каталога своего отдела сюда не попадают: их оплачивает бюджет отдела, а решает глава в "Бюджете отдела".'
+      help='На консоли снабжения все сотрудники станции могут одобрять и отклонять общие заявки и заявки отделов. На консоли заявок и в бюджете отдела обычный сотрудник только подаёт заявки. Общую заявку оплатит снабжение при закупке; заявку отдела — его бюджет сразу при одобрении, недостающее доплатит снабжение.'
       buttons={
+        canDecide &&
         !requestonly &&
-        requests.length > 0 && (
+        requests.some((request) => !request.department_id) && (
           <Button icon="times" color="transparent" onClick={() => act('denyall')}>
-            Отклонить все
+            Отклонить все общие
           </Button>
         )
       }>
@@ -872,11 +875,14 @@ const CargoRequests = (props) => {
             {canDecide && <Table.Cell collapsing />}
           </Table.Row>
           {requests.map((request) => (
-            <Table.Row key={request.id} className="candystripe">
+            <Table.Row key={`${request.department_id || 'cargo'}:${request.id}`} className="candystripe">
               <Table.Cell collapsing color="label" py={0.5}>
                 #{request.id}
               </Table.Cell>
-              <Table.Cell py={0.5}>{request.object}</Table.Cell>
+              <Table.Cell py={0.5}>
+                {request.object}
+                {!!request.department && <Box color="label">Бюджет: {request.department}</Box>}
+              </Table.Cell>
               <Table.Cell py={0.5}>
                 <b>{request.orderer}</b>
               </Table.Cell>
@@ -888,10 +894,10 @@ const CargoRequests = (props) => {
               </Table.Cell>
               {canDecide && (
                 <Table.Cell collapsing py={0.5}>
-                  <Button icon="check" color="good" onClick={() => act('approve', { id: request.id })}>
+                  <Button icon="check" color="good" onClick={() => act('approve', { id: request.id, department: request.department_id })}>
                     Одобрить
                   </Button>
-                  <Button icon="times" color="bad" onClick={() => act('deny', { id: request.id })}>
+                  <Button icon="times" color="bad" onClick={() => act('deny', { id: request.id, department: request.department_id })}>
                     Отклонить
                   </Button>
                 </Table.Cell>

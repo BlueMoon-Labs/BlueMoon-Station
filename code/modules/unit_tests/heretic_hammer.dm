@@ -67,14 +67,17 @@
 /datum/heretic_hammer_test_turf
 	var/turf/spot
 	var/original_type
+	var/original_baseturfs
 
 /datum/heretic_hammer_test_turf/New(turf/spot, new_type)
 	src.spot = spot
 	original_type = spot.type
+	original_baseturfs = spot.baseturfs
 	spot.ChangeTurf(new_type)
 
 /datum/heretic_hammer_test_turf/Destroy()
-	spot?.ChangeTurf(original_type)
+	spot?.ChangeTurf(original_type, original_baseturfs)
+	original_baseturfs = null
 	spot = null
 	return ..()
 
@@ -593,7 +596,11 @@
 	TEST_ASSERT(QDELETED(anvil), "Наковальню можно разбить.")
 	user.forceMove(heretic_lead_test_spot(0, 0))
 	var/turf/open/floor/plated = heretic_lead_test_spot(1, 0)
+	var/turf/open/floor/over_space = heretic_lead_test_spot(2, 0)
+	allocate(/datum/heretic_hammer_test_turf, plated, /turf/open/floor/plasteel)
+	allocate(/datum/heretic_hammer_test_turf, over_space, /turf/open/floor/plasteel)
 	plated.baseturfs = /turf/open/floor/plating
+	over_space.baseturfs = /turf/open/space
 	var/mob/living/carbon/human/lined = heretic_lead_test_crew(heretic_lead_test_spot(3, 0))
 	hammer_k.combat_resource = HERETIC_HAMMER_FISSURE_COST
 	TEST_ASSERT(hammer_k.fissure(user, heretic_lead_test_spot(4, 0)), "Раскол: [hammer_k.hammer_failure]")
@@ -601,7 +608,6 @@
 	TEST_ASSERT(heretic_lead_test_wait(CALLBACK(lined, TYPE_PROC_REF(/mob/living, IsKnockdown)), 2 SECONDS, "Раскол"), "Раскол валит стоящего на линии.")
 	TEST_ASSERT(lined.getBruteLoss() >= HERETIC_HAMMER_FISSURE_DAMAGE, "Раскол ранит стоящего на линии.")
 	TEST_ASSERT(isplatingturf(heretic_lead_test_spot(1, 0)), "Плитка по линии ломается до обшивки.")
-	var/turf/open/floor/over_space = heretic_lead_test_spot(2, 0)
 	TEST_ASSERT(isfloorturf(over_space) && !isplatingturf(over_space) && over_space.broken, "Плитка без обшивки под ней трескается на месте, дыры нет.")
 	TEST_ASSERT(!isplatingturf(heretic_lead_test_spot(1, 1)), "Пол рядом с линией цел.")
 

@@ -138,6 +138,7 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 	summary = "Осыпь бьёт соседей и ставит часы; Хватка в «Помощи» по полу ставит засечки."
 	details = list(
 		"Нож и стекло создают клинок истёкшего часа.",
+		"Остановка времени на вас не действует даже до вознесения.",
 		"Осыпь за единицу песка: соседям 20 ушибов, 10 выносливости и Засуха, затем часы на 4 соседних клетках.",
 		"Часы бьют свою клетку, когда пустеет верхняя колба, через 1,5 секунды: 32 ушиба, 20 выносливости; прочность 15.",
 		"Клетка удара 4,5 секунды остаётся Зыбуном: вошедший враг вязнет на 1,5 секунды, одна воронка - один раз.",
@@ -205,6 +206,7 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 	if(sand_body)
 		on_body_lose(sand_body)
 	sand_body = user
+	ADD_TRAIT(user, TRAIT_TIME_STOP_IMMUNE, REF(src))
 	RegisterSignal(user, COMSIG_PARENT_QDELETING, PROC_REF(on_body_deleted))
 	grant_combat_power(user)
 	update_capacity()
@@ -216,6 +218,7 @@ GLOBAL_LIST_INIT(heretic_sand_sounds, list(
 	stop_flip_trail()
 	if(sand_body)
 		UnregisterSignal(sand_body, COMSIG_PARENT_QDELETING)
+		REMOVE_TRAIT(sand_body, TRAIT_TIME_STOP_IMMUNE, REF(src))
 	sand_body = null
 	ascension_active = FALSE
 	remove_combat_power()

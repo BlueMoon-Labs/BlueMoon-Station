@@ -325,7 +325,7 @@
 			if(prefs.job_menu)
 				prefs.job_menu.previews.Cut()
 				prefs.job_menu.pushed_preview = null
-				SStgui.update_uis(prefs.job_menu)
+			prefs.parent?.refresh_job_menus()
 			save_notice = "Применён пресет «[preset_name]». Используется отдельный комплект «Пресет»."
 			if(length(removed))
 				save_notice += " Отключены недоступные записи: [jointext(removed, ", ")]."
@@ -2454,6 +2454,16 @@
 	var/list/feats = prefs.features
 	var/list/species_parts = prefs.pref_species.mutant_bodyparts
 	var/color_type = GLOB.colored_mutant_parts[part]
+	if(color_type && feats["color_scheme"] == ADVANCED_CHARACTER_COLORING)
+		var/part_value = feats[part] || (species_parts ? species_parts[part] : null)
+		var/list/reference = GLOB.mutant_reference_list[part]
+		var/datum/sprite_accessory/matrix_accessory = reference?[part_value]
+		if(matrix_accessory?.use_advanced_matrix_palette && matrix_accessory.color_src == MATRIXED)
+			color_type = null
+			for(var/palette_channel in matrix_accessory.advanced_matrix_palette_defaults)
+				var/color_key = "[matrix_accessory.mutant_part_string]_[palette_channel]"
+				if(!feats[color_key])
+					feats[color_key] = matrix_accessory.advanced_matrix_palette_defaults[palette_channel]
 	if(color_type)
 		if(!feats[color_type])
 			feats[color_type] = feats["wings_color"]
@@ -3683,6 +3693,7 @@
 		return
 	character_revision++
 	preview_dirty = TRUE
+	prefs.parent?.refresh_job_menus()
 	SStgui.update_uis(src)
 
 /datum/character_setup/proc/slot_import_legacy()
@@ -3693,6 +3704,7 @@
 		return
 	character_revision++
 	preview_dirty = TRUE
+	prefs.parent?.refresh_job_menus()
 	SStgui.update_uis(src)
 
 /datum/character_setup/proc/slot_give()
@@ -3764,6 +3776,7 @@
 	prefs.log_character_replacement("получение от [offer_datum.owner_ckey]", receiving_slot, prefs.real_name, current_name, backup_path)
 	character_revision++
 	preview_dirty = TRUE
+	prefs.parent?.refresh_job_menus()
 	tgui_alert_async(user, "Персонаж получен и сохранён в слот [receiving_slot].")
 	if(length(prefs.player_transfer_notices))
 		to_chat(user, span_warning("При получении [html_encode(jointext(prefs.player_transfer_notices, "; "))]."))
@@ -4160,6 +4173,7 @@
 			save_notice = save_previous ? "[previous_name]: сохранён автоматически при переключении." : null
 			character_revision++
 			preview_dirty = TRUE
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 
 		if("set_autosave_on_switch")
@@ -4194,7 +4208,7 @@
 			if(prefs.job_menu)
 				prefs.job_menu.previews.Cut()
 				prefs.job_menu.pushed_preview = null
-				SStgui.update_uis(prefs.job_menu)
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 
 		if("delete_slot")
@@ -4203,12 +4217,14 @@
 				return
 			character_revision++
 			preview_dirty = TRUE
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 
 		if("randomize")
 			prefs.random_character()
 			character_revision++
 			preview_dirty = TRUE
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 
 		if("set_preview_mode")
@@ -4733,14 +4749,17 @@
 
 		if("quirk_toggle")
 			quirk_toggle(params)
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 		if("innate_toggle")
 			toggle_innate_feature(params["id"])
 			prefs.organ_placements = prefs.valid_organ_placements()
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 
 		if("quirk_reset")
 			quirk_reset()
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 
 		if("quirk_set_shriek")
@@ -4814,6 +4833,7 @@
 
 		if("set_species")
 			apply_species_change(params["value"])
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 
 		if("set_custom_species")
@@ -4946,6 +4966,7 @@
 
 		if("set_body_weight")
 			apply_body_weight(params["value"])
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 
 		if("cycle_hair_style", "set_hair_style")
@@ -4968,10 +4989,12 @@
 
 		if("set_limb")
 			set_limb_modification(params)
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 
 		if("set_organ")
 			set_organ_modification(params)
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 
 		if("set_organ_placement")
@@ -4980,6 +5003,7 @@
 
 		if("toggle_implant")
 			toggle_body_implant(params)
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 
 		if("clear_scars")

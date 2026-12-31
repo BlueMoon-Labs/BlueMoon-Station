@@ -181,6 +181,9 @@
 		return
 	if(!isturf(owner.loc))
 		return
+	if(isspaceturf(owner.loc))
+		to_chat(owner, span_warning("В открытом космосе не от чего оттолкнуться."))
+		return
 	if(recharging_time > world.time)
 		to_chat(owner, span_warning("The hydraulic pistons need to recharge still!"))
 		return

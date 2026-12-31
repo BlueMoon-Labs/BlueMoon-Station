@@ -237,7 +237,7 @@
 		var/datum/antagonist/traitor/T = locate() in M.mind.antag_datums
 		if(T)
 			is_traitor = TRUE
-			uplink_code = T.uplink.unlock_code ? T.uplink.unlock_code : null
+			uplink_code = T.uplink?.unlock_code
 			if (uplink_code) // Реальный код от аплинка :trollface:
 				to_chat(M, "<span class='warning'>Почему бы не похвастать перед собутыльниками своими телекристаллами? Какой там код от аплинка? [uplink_code]?</span>")
 	if (!uplink_code) // Рандомный код от аплинка, чтобы по этому напитку не определяли антагов (хотя...)

@@ -14,6 +14,10 @@
 		duration = set_duration
 	. = ..()
 	if(.)
+		// Высаживаем только после применения эффекта: иммунитет и поглощение стана не сбрасывают седока.
+		if(istype(owner.buckled, /obj/vehicle/ridden) && !istype(src, /datum/status_effect/incapacitating/slowed))
+			owner.buckled.visible_message(span_warning("[owner] выпадает из [owner.buckled]!"))
+			owner.buckled.unbuckle_mob(owner, TRUE)
 		if(updating_canmove)
 			owner.update_mobility()
 			if(needs_update_stat || issilicon(owner))
@@ -267,7 +271,10 @@
 		duration = set_duration
 	if(!CONFIG_GET(flag/sprint_enabled))
 		new_owner.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/status_effect/stagger, TRUE, CONFIG_GET(number/sprintless_stagger_slowdown))
-	return ..()
+	. = ..()
+	if(. && istype(owner.buckled, /obj/vehicle/ridden))
+		owner.buckled.visible_message(span_warning("[owner] выпадает из [owner.buckled]!"))
+		owner.buckled.unbuckle_mob(owner, TRUE)
 
 /datum/status_effect/staggered/on_remove()
 	owner.remove_movespeed_modifier(/datum/movespeed_modifier/status_effect/stagger)

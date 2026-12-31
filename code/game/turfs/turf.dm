@@ -459,7 +459,7 @@ GLOBAL_LIST_EMPTY(station_turfs)
 /turf/Entered(atom/movable/AM)
 	..()
 	if(explosion_level && AM.ex_check(explosion_id))
-		AM.ex_act(explosion_level)
+		AM.ex_act(EXPLOSION_SEVERITY_FOR(AM, explosion_level))
 
 	// If an opaque movable atom moves around we need to potentially update visibility.
 	// During bulk operations (shuttle moves), skip — batch recalc handles it after.
@@ -664,7 +664,7 @@ GLOBAL_LIST_EMPTY(station_turfs)
 				var/atom/movable/AM = A
 				if(!AM.ex_check(explosion_id))
 					continue
-			A.ex_act(severity, target, origin)
+			A.ex_act(EXPLOSION_SEVERITY_FOR(A, severity), target, origin)
 			CHECK_TICK
 
 /turf/wave_ex_act(power, datum/wave_explosion/explosion, dir)

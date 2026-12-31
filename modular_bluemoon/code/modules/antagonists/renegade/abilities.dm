@@ -5,7 +5,6 @@
 
 /datum/action/innate/inteq_renegade_ability
 	check_flags = AB_CHECK_CONSCIOUS
-	icon_icon = 'modular_bluemoon/icons/obj/heretic_actions.dmi'
 	var/ability_branch
 	var/ability_threshold = 300
 	// Тип и перезарядка для карточки выбора в досье: kind — "active"/"passive", cooldown — основная задержка активации в секундах.

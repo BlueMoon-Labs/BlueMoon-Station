@@ -25,6 +25,8 @@
 	var/walk_move_delay = 0
 	// Зелье ограничивает задержку отдельно от пересчёта базовой скорости транспорта.
 	var/speed_potion_move_delay = INFINITY
+	// Множитель скорости на станционных уровнях; вне станции не применяется.
+	var/station_speed_multiplier = 1
 
 /datum/component/riding/Initialize()
 	if(!ismovable(parent))
@@ -244,7 +246,12 @@
 			var/mob/living/rider = vehicle.buckled_mobs[1]
 			if(rider.m_intent == MOVE_INTENT_WALK)
 				move_delay += walk_move_delay
-	return max(world.tick_lag, move_delay * (diagonal ? SQRT_2 : 1))
+	var/step_cost = max(world.tick_lag, move_delay * (diagonal ? SQRT_2 : 1))
+	if(station_speed_multiplier != 1)
+		var/atom/movable/vehicle = parent
+		if(is_station_level(vehicle.z))
+			step_cost /= station_speed_multiplier
+	return step_cost
 
 /datum/component/riding/proc/handle_ride(mob/user, direction)
 	var/atom/movable/AM = parent

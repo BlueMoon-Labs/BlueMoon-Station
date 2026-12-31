@@ -331,7 +331,33 @@
 	TEST_ASSERT(series.completed, "Серия не закрылась после потолка")
 	TEST_ASSERT_EQUAL(paid, cap, "Вся серия заплатила не ровно потолок")
 
-/// Один и тот же заказ человек выполняет не больше contract_repeat_per_person раз за смену: дальше его не взять и не получить личным заказом, окно это помечает, другой человек берёт как обычно.
+// CI: по умолчанию один человек может выполнять одно баунти больше двух раз, в том числе без взятия и через личные заказы.
+/datum/unit_test/economy_contract_machines/board/unlimited_repeats/Run()
+	setup()
+	var/datum/economy_settings/settings = SSeconomy.settings
+	TEST_ASSERT_EQUAL(initial(settings.contract_repeat_per_person), 0, "Повторы баунти по умолчанию ограничены")
+	for(var/attempt in 1 to 4)
+		var/datum/econ_contract/delivery/contract = post_scooter_contract()
+		TEST_ASSERT(contract.take(taker_account), "Баунти [attempt] не взято: [contract.take_refusal(taker_account)]")
+		TEST_ASSERT(econ_contracts_ship(single_item(contract), user), "Повторное баунти [attempt] не засчитано")
+		TEST_ASSERT(contract.completed, "Повторное баунти [attempt] не выполнено")
+	for(var/attempt in 1 to 4)
+		var/datum/econ_contract/delivery/contract = post_scooter_contract()
+		TEST_ASSERT(econ_contracts_ship(single_item(contract), helper), "Повторная сдача [attempt] без взятия не засчитана")
+		TEST_ASSERT(contract.completed, "Повторная сдача [attempt] не закрыла баунти")
+	var/list/by_department = econ_bounty_types_by_department()
+	var/list/pool = by_department[ACCOUNT_CIV]
+	for(var/bounty_type in pool)
+		LAZYSET(taker_account.contract_repeats, bounty_type, 10)
+	for(var/datum/econ_contract/offer as anything in SSeconomy.personal_contracts_of(taker_account))
+		qdel(offer)
+	TEST_ASSERT_NOTNULL(SSeconomy.generate_personal_contract(taker_account), "Повторы всех видов баунти закрыли личные заказы")
+	var/datum/econ_contract/delivery/again = post_scooter_contract()
+	for(var/list/entry as anything in econ_contracts_ui_data(user, taker_account)["contracts"])
+		if(entry["uid"] == again.uid)
+			TEST_ASSERT(!entry["repeat_capped"], "Окно ошибочно помечает повторное баунти исчерпанным")
+
+// CI: явно включённый лимит повторов по-прежнему соблюдается; по умолчанию он выключен.
 /datum/unit_test/economy_contract_machines/board/repeat_limit/Run()
 	setup()
 	SSeconomy.settings.contract_repeat_per_person = 2

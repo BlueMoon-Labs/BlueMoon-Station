@@ -56,6 +56,7 @@
 	. = ..()
 	var/datum/component/riding/D = LoadComponent(/datum/component/riding)
 	D.vehicle_move_delay = 1
+	D.station_speed_multiplier = 0.4
 	D.allowed_turf_typecache = typecacheof(/turf/open) //thanks Bob for telling me it was on purpose
 	D.keytype = null
 

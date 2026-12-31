@@ -869,6 +869,9 @@
 			set_resting(TRUE, FALSE, FALSE)
 			SEND_SIGNAL(src, COMSIG_DISABLE_COMBAT_MODE)
 			combat_flags |= COMBAT_FLAG_HARD_STAMCRIT
+			if(istype(buckled, /obj/vehicle/ridden))
+				buckled.visible_message(span_warning("[src] выпадает из [buckled]!"))
+				buckled.unbuckle_mob(src, TRUE)
 			add_filter("staminacrit", 1, CIT_FILTER_STAMINACRIT)
 			update_mobility()
 	if((combat_flags & COMBAT_FLAG_HARD_STAMCRIT) && total_health <= STAMINA_CRIT_REMOVAL_THRESHOLD)
