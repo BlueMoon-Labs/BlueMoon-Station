@@ -208,6 +208,7 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 		if(istype(stored_uniform))
 			stored_uniform.has_sensor = stored_has_sensor
 			stored_uniform.sensor_mode = stored_sensor_mode
+			stored_uniform.refresh_wearer_sensors()
 		stored_uniform_ref = null
 		stored_has_sensor = null
 		stored_sensor_mode = null
@@ -556,6 +557,7 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 		stored_has_sensor = host_uniform.has_sensor
 		host_uniform.sensor_mode = SENSOR_OFF
 		host_uniform.has_sensor = NO_SENSORS
+		host_uniform.refresh_wearer_sensors()
 
 	connected = TRUE
 

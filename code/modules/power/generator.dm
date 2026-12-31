@@ -101,56 +101,33 @@
 	lastgen -= power_output
 	..()
 
-/obj/machinery/power/generator/proc/get_menu(include_link = TRUE)
-	var/t = ""
+/obj/machinery/power/generator/ui_data(mob/user)
+	var/list/rows = list(tgui_menu_row("Выработка", DisplayPower(lastgenlev)))
+	var/error
 	if(!powernet)
-		t += "<span class='bad'>Unable to connect to the power network!</span>"
+		error = "Нет подключения к электросети."
 	else if(cold_circ && hot_circ)
 		var/datum/gas_mixture/cold_circ_air1 = cold_circ.airs[1]
 		var/datum/gas_mixture/cold_circ_air2 = cold_circ.airs[2]
 		var/datum/gas_mixture/hot_circ_air1 = hot_circ.airs[1]
 		var/datum/gas_mixture/hot_circ_air2 = hot_circ.airs[2]
 
-		t += "<div class='statusDisplay'>"
-
-		t += "Output: [DisplayPower(lastgenlev)]"
-
-		t += "<BR>"
-
-		t += "<B><font color='blue'>Cold loop</font></B><BR>"
-		t += "Temperature Inlet: [round(cold_circ_air2.return_temperature(), 0.1)] K / Outlet: [round(cold_circ_air1.return_temperature(), 0.1)] K<BR>"
-		t += "Pressure Inlet: [round(cold_circ_air2.return_pressure(), 0.1)] kPa /  Outlet: [round(cold_circ_air1.return_pressure(), 0.1)] kPa<BR>"
-
-		t += "<B><font color='red'>Hot loop</font></B><BR>"
-		t += "Temperature Inlet: [round(hot_circ_air2.return_temperature(), 0.1)] K / Outlet: [round(hot_circ_air1.return_temperature(), 0.1)] K<BR>"
-		t += "Pressure Inlet: [round(hot_circ_air2.return_pressure(), 0.1)] kPa / Outlet: [round(hot_circ_air1.return_pressure(), 0.1)] kPa<BR>"
-
-		t += "</div>"
+		rows += list(
+			tgui_menu_row("Холодный контур: температура", "Вход: [round(cold_circ_air2.return_temperature(), 0.1)] K; выход: [round(cold_circ_air1.return_temperature(), 0.1)] K"),
+			tgui_menu_row("Холодный контур: давление", "Вход: [round(cold_circ_air2.return_pressure(), 0.1)] кПа; выход: [round(cold_circ_air1.return_pressure(), 0.1)] кПа"),
+			tgui_menu_row("Горячий контур: температура", "Вход: [round(hot_circ_air2.return_temperature(), 0.1)] K; выход: [round(hot_circ_air1.return_temperature(), 0.1)] K"),
+			tgui_menu_row("Горячий контур: давление", "Вход: [round(hot_circ_air2.return_pressure(), 0.1)] кПа; выход: [round(hot_circ_air1.return_pressure(), 0.1)] кПа")
+		)
 	else if(!hot_circ && cold_circ)
-		t += "<span class='bad'>Unable to locate hot circulator!</span>"
+		error = "Не найден циркулятор горячего контура."
 	else if(hot_circ && !cold_circ)
-		t += "<span class='bad'>Unable to locate cold circulator!</span>"
+		error = "Не найден циркулятор холодного контура."
 	else
-		t += "<span class='bad'>Unable to locate any parts!</span>"
-	if(include_link)
-		t += "<BR><A href='?src=[REF(src)];close=1'>Close</A>"
+		error = "Циркуляторы не найдены."
+	return list("sections" = list(tgui_menu_section("Термоэлектрический генератор", rows, error)))
 
-	return t
-
-/obj/machinery/power/generator/ui_interact(mob/user)
-	. = ..()
-	var/datum/browser/popup = new(user, "teg", "Thermo-Electric Generator", 460, 300)
-	popup.set_content(get_menu())
-	popup.open()
-
-/obj/machinery/power/generator/Topic(href, href_list)
-	if(..())
-		return
-	if( href_list["close"] )
-		usr << browse(null, "window=teg")
-		usr.unset_machine()
-		return FALSE
-	return TRUE
+/obj/machinery/power/generator/ui_interact(mob/user, datum/tgui/ui)
+	open_simple_menu(user, ui, name)
 
 
 /obj/machinery/power/generator/power_change()

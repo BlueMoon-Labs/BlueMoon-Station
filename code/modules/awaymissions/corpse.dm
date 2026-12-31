@@ -366,6 +366,7 @@
 			var/obj/item/clothing/under/C = H.w_uniform
 			if(istype(C))
 				C.sensor_mode = NO_SENSORS
+				C.refresh_wearer_sensors()
 
 	var/obj/item/card/id/W = H.wear_id
 	if(W)

@@ -121,7 +121,7 @@
 				genital_entry["max_size"] = peepee.max_length ? peepee.max_length : 0
 				genital_entry["min_size"] = peepee.min_length ? peepee.min_length : 0
 			else if(istype(genital, /obj/item/organ/genital/testicles))
-				genital_entry["max_size"] = BALLS_SIZE_MAX
+				genital_entry["max_size"] = BALLS_SIZE_NEW_MAX
 				genital_entry["min_size"] = BALLS_SIZE_MIN
 			else
 				genital_entry["max_size"] = genital.max_size ? genital.max_size : 0
@@ -212,7 +212,7 @@
 				else if(istype(genital, /obj/item/organ/genital/testicles))
 					var/obj/item/organ/genital/testicles/balls = genital
 					if(params["max_size"])
-						var/new_size = clamp(params["max_size"], BALLS_SIZE_MIN, BALLS_SIZE_MAX)
+						var/new_size = clamp(params["max_size"], BALLS_SIZE_MIN, BALLS_SIZE_NEW_MAX)
 						balls.size = new_size
 						if(self.dna && self.dna.features)
 							self.dna.features["balls_size"] = new_size

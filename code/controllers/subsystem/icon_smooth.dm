@@ -36,15 +36,21 @@ SUBSYSTEM_DEF(icon_smooth)
 			can_fire = 0
 
 /datum/controller/subsystem/icon_smooth/Initialize()
-	smooth_zlevel(1,TRUE)
-	smooth_zlevel(2,TRUE)
-	var/queue = smooth_queue
+	// Как в S.P.L.U.R.T-tgs: обходим только очередь сглаживания, которую
+	// заполнили атомы при инициализации, а не сканируем целые z-уровни.
+	// На MetaStation станция вообще не z1/z2, а прежний обход z1/z2 только
+	// тратил время на пустые уровни.
+	var/list/queue = smooth_queue
 	smooth_queue = list()
-	for(var/V in queue)
-		var/atom/A = V
-		if(!A || A.z <= 2)
+	var/objects_processed = 0
+	while(length(queue))
+		var/atom/A = queue[length(queue)]
+		queue.len--
+		if(QDELETED(A) || !(A.smooth & SMOOTH_QUEUED) || !A.z)
 			continue
 		smooth_icon(A)
-		CHECK_TICK
+		objects_processed++
+		if(!(objects_processed & 63))
+			CHECK_TICK
 
 	return ..()

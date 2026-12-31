@@ -42,34 +42,17 @@
 		return ..()
 
 /obj/item/implantpad/attack_self(mob/user)
-	user.set_machine(src)
-	var/dat = "<B>Implant Mini-Computer:</B><HR>"
+	ui_interact(user)
+
+/obj/item/implantpad/ui_interact(mob/user, datum/tgui/ui)
+	open_simple_menu(user, ui, "Считыватель имплантов")
+
+/obj/item/implantpad/ui_data(mob/user)
+	var/details = "Вставьте футляр с имплантом."
 	if(case)
 		if(case.imp)
 			if(istype(case.imp, /obj/item/implant))
-				dat += case.imp.get_data()
+				details = html_decode(strip_html(replacetext(replacetext(case.imp.get_data(), "<BR>", "\n"), "<br>", "\n"), 0))
 		else
-			dat += "The implant casing is empty."
-	else
-		dat += "Please insert an implant casing!"
-	var/datum/browser/popup = new(user, "implantpad", "Implant Pad")
-	popup.set_content(dat)
-	popup.open()
-
-
-/obj/item/implantpad/Topic(href, href_list)
-	..()
-	if(usr.stat)
-		return
-	if(usr.contents.Find(src) || (in_range(src, usr) && isturf(loc)))
-		usr.set_machine(src)
-
-		if(ismob(loc))
-			attack_self(loc)
-		else
-			for(var/mob/M in fov_viewers(1, src))
-				if(M.client)
-					attack_self(M)
-		add_fingerprint(usr)
-	else
-		usr << browse(null, "window=implantpad")
+			details = "Футляр пуст."
+	return list("sections" = list(tgui_menu_section("Сведения об импланте", list(), details)))

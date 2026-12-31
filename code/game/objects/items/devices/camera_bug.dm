@@ -129,6 +129,11 @@
 	data["maps"] = camera_console_map_data(device_turf?.z)
 	return data
 
+/obj/item/camera_bug/update_minimap_assets(mob/user)
+	var/turf/device_turf = get_turf(src)
+	send_camera_console_map_assets(user, device_turf?.z)
+	return TRUE
+
 /obj/item/camera_bug/ui_act(action, params)
 	. = ..()
 	if(.)

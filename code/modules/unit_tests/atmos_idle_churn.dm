@@ -45,23 +45,18 @@
 	TEST_ASSERT(istype(middle), "middle test location is not an open turf")
 	TEST_ASSERT(istype(right), "right test location is not an open turf")
 
+	// Завершаем старый обход до заполнения клеток контрольной смесью.
+	if(SSair.zone_walk?.stage)
+		SSair.zone_walk.advance(0)
 	var/cycle = SSair.times_fired + 1
-	// Зона ограничивается тем же счётчиком, которым эквалайзер защищается от
-	// повторного обхода: заранее проштампованный турф выпадает из обхода и не
-	// раскрывает своих соседей. Так зона получается ровно из трёх наших клеток,
-	// а не из всей резервации.
-	var/list/turf/open/stamped = list()
-	var/turf/corner_low = locate(max(1, origin.x - 1), max(1, origin.y - 1), origin.z)
-	var/turf/corner_high = locate(min(world.maxx, origin.x + 5), min(world.maxy, origin.y + 5), origin.z)
-	for(var/turf/open/T in block(corner_low, corner_high))
-		if(T == left || T == middle || T == right)
-			continue
-		stamped += T
-		T.equalize_cycle = cycle
+	var/list/turf/open/zone = list(left, middle, right)
+	var/list/turf/open/stamped = stamp_zone_walk_surroundings(origin, zone, cycle)
 
 	// Равные объёмы и равная температура: после сведения у каждого окажется
 	// среднее, то есть ровно то, что уже держит середина.
-	for(var/turf/open/T as anything in list(left, middle, right))
+	for(var/turf/open/T as anything in zone)
+		// После смены пола пересчёт соседей может ещё ждать в очереди.
+		T.ImmediateCalculateAdjacentTurfs()
 		T.air.clear()
 		T.air.set_temperature(T20C)
 		SSair.remove_from_active(T)
@@ -70,22 +65,18 @@
 	right.air.set_moles(GAS_O2, 120)
 
 	var/middle_moles_before = middle.air.total_moles()
-	TEST_ASSERT(middle.equalize_pressure_in_zone(cycle), "the zone walk did not run")
+	var/did_work = middle.equalize_pressure_in_zone(cycle)
+	var/middle_moles_after = middle.air.total_moles()
+	var/middle_excited = middle.excited
+	var/left_excited = left.excited
+	var/right_excited = right.excited
+	restore_zone_walk_turfs(zone, stamped)
 
-	TEST_ASSERT(abs(middle.air.total_moles() - middle_moles_before) < TEST_CHURN_EPSILON, "the middle turf was expected to already sit on the zone average")
-	TEST_ASSERT(!middle.excited, "the equalizer woke a zone member whose air it left where it was")
-	TEST_ASSERT(left.excited, "the equalizer failed to wake a zone member it drained")
-	TEST_ASSERT(right.excited, "the equalizer failed to wake a zone member it filled")
-
-	for(var/turf/open/T as anything in stamped)
-		T.equalize_cycle = 0
-	for(var/turf/open/T as anything in list(left, middle, right))
-		T.equalize_cycle = 0
-		T.atmos_cooldown = 0
-		T.air.copy_from_turf(T)
-		if(T.excited_group)
-			T.excited_group.garbage_collect()
-		SSair.remove_from_active(T)
+	TEST_ASSERT(did_work, "Обход зоны не выполнился")
+	TEST_ASSERT(abs(middle_moles_after - middle_moles_before) < TEST_CHURN_EPSILON, "В средней клетке ожидалось [middle_moles_before] моль, получено [middle_moles_after]")
+	TEST_ASSERT(!middle_excited, "Выравнивание активировало клетку с неизменным составом воздуха")
+	TEST_ASSERT(left_excited, "Выравнивание не активировало клетку, получившую газ")
+	TEST_ASSERT(right_excited, "Выравнивание не активировало клетку, отдавшую газ")
 
 /// Машина, которую сердцебиение раз за разом будит впустую, уходит на ступень
 /// отката: период удваивается, и ротация очереди перестаёт быть постоянной

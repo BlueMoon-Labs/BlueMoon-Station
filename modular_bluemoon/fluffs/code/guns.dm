@@ -1277,9 +1277,14 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/laser/lasgun/mpl_21
 	if(magazine && !(istype(magazine, custom_mag_type)))
 		var/obj/item/ammo_box/magazine/oldmag = magazine
 		magazine = new custom_mag_type(src)
-		QDEL_LIST(magazine.stored_ammo)
+		for(var/entry as anything in magazine.stored_ammo)
+			if(!ispath(entry))
+				qdel(entry)
 		magazine.stored_ammo = oldmag.stored_ammo
-		for(var/atom/movable/A in oldmag.stored_ammo)
+		for(var/entry as anything in oldmag.stored_ammo)
+			if(ispath(entry))
+				continue
+			var/atom/movable/A = entry
 			A.forceMove(magazine)
 		oldmag.stored_ammo = list()
 		qdel(oldmag)

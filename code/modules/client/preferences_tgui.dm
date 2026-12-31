@@ -504,6 +504,8 @@
 
 		if("set_clientfps")
 			clientfps = sanitize_clientfps(text2num(params["value"]))
+			// Сохранение настройки само по себе не меняет частоту активного клиента.
+			user.client.fps = clientfps
 			save_pref_var("clientfps")
 
 		if("set_runechat_anim")
@@ -1033,7 +1035,7 @@
 			return
 
 		if("keybinding_reset")
-			var/choice = tgalert(user, "Выберите стиль раскладки:", "Сброс клавиш", "Горячие клавиши", "Классика", "Отмена")
+			var/choice = tgui_alert(user, "Выберите стиль раскладки:", "Сброс клавиш", list("Горячие клавиши", "Классика", "Отмена"))
 			if(choice == "Отмена")
 				return
 			hotkeys = (choice == "Горячие клавиши")

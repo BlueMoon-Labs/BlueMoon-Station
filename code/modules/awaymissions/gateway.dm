@@ -82,7 +82,7 @@ GLOBAL_LIST_EMPTY(gateway_destinations)
 		target_gateway.deactivate()
 
 /datum/gateway_destination/gateway/is_available()
-	return ..() && target_gateway.calibrated && !target_gateway.target && target_gateway.powered()
+	return ..() && target_gateway.calibrated && !target_gateway.target && target_gateway.powered() && get_target_turf()
 
 /datum/gateway_destination/gateway/get_available_reason()
 	. = ..()
@@ -94,6 +94,9 @@ GLOBAL_LIST_EMPTY(gateway_destinations)
 		. = "Сбой: у путевых врат отсутствует питание."
 
 /datum/gateway_destination/gateway/get_target_turf()
+	var/datum/space_level/level = SSmapping.get_level(target_gateway.z)
+	if(level && !level.template_load_complete)
+		return null
 	return get_step(target_gateway.portal, target_gateway.dir)
 
 /datum/gateway_destination/gateway/post_transfer(atom/movable/AM)
@@ -137,7 +140,17 @@ GLOBAL_LIST_EMPTY(gateway_destinations)
 	return ..()
 
 /datum/gateway_destination/point/get_target_turf()
-	return pick(target_turfs)
+	var/list/ready_turfs = list()
+	for(var/turf/target_turf as anything in target_turfs)
+		if(!target_turf)
+			continue
+		var/datum/space_level/level = SSmapping.get_level(target_turf.z)
+		if(!level || level.template_load_complete)
+			ready_turfs += target_turf
+	return length(ready_turfs) ? pick(ready_turfs) : null
+
+/datum/gateway_destination/point/is_available()
+	return ..() && !isnull(get_target_turf())
 
 /* Dense invisible object starting the teleportation. Created by gateways on activation. */
 /obj/effect/gateway_portal_bumper
@@ -328,7 +341,10 @@ GLOBAL_LIST_EMPTY(gateway_destinations)
 /obj/machinery/gateway/proc/Transfer(atom/movable/AM)
 	if(!target || !target.incoming_pass_check(AM))
 		return
-	AM.forceMove(target.get_target_turf())
+	var/turf/target_turf = target.get_target_turf()
+	if(!target_turf)
+		return
+	AM.forceMove(target_turf)
 	target.post_transfer(AM)
 
 /obj/machinery/gateway/attack_ghost(mob/user)
@@ -407,12 +423,25 @@ GLOBAL_LIST_EMPTY(gateway_destinations)
 	return ..()
 
 /obj/machinery/computer/gateway_control/ui_interact(mob/user, datum/tgui/ui)
+#ifndef LOWMEMORYMODE
+	if(SSticker.current_state == GAME_STATE_PLAYING && !GLOB.roundstart_away_loaded && CONFIG_GET(flag/roundstart_away))
+		INVOKE_ASYNC(src, PROC_REF(load_away_mission_async))
+#endif
 	. = ..()
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new(user, src, "Gateway", name)
 		ui.open()
 		G?.portal_visuals.display_to(user, ui.window)
+
+/// Фоновая загрузка away-миссии не блокирует окно консоли: загрузка уступает тик
+/// через CHECK_TICK, а после завершения обновляет уже открытый интерфейс.
+/obj/machinery/computer/gateway_control/proc/load_away_mission_async()
+	if(!ensure_away_mission_loaded())
+		return
+	if(QDELETED(src))
+		return
+	SStgui.update_uis(src)
 
 /obj/machinery/computer/gateway_control/ui_data(mob/user)
 	. = ..()

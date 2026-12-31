@@ -118,6 +118,7 @@ GLOBAL_LIST_INIT(arcade_prize_pool, list(
 								/obj/item/circuitboard/computer/arcade/snake = 50,
 								/obj/item/circuitboard/computer/arcade/tetris = 50,	//Sandstorm change
 								/obj/item/circuitboard/computer/arcade/minesweeper = 50,
+								/obj/item/circuitboard/computer/arcade/pong = 50,
 								/obj/item/circuitboard/computer/arcade/amputation = 2)
 		var/thegame = pickweight(gameodds)
 		var/obj/item/circuitboard/CB = new thegame()

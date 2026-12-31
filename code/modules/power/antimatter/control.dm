@@ -263,78 +263,53 @@
 /obj/machinery/power/am_control_unit/proc/reset_stored_core_stability_delay()
 	stored_core_stability_delay = 0
 
-/obj/machinery/power/am_control_unit/ui_interact(mob/user)
-	. = ..()
-	if((get_dist(src, user) > 1) || (machine_stat & (BROKEN|NOPOWER)))
-		if(!isAI(user))
-			user.unset_machine()
-			user << browse(null, "window=AMcontrol")
-			return
+/obj/machinery/power/am_control_unit/ui_interact(mob/user, datum/tgui/ui)
+	open_simple_menu(user, ui, "Антиматериальный реактор")
 
-	var/dat = ""
-	dat += "AntiMatter Control Panel<BR>"
-	dat += "<A href='?src=[REF(src)];close=1'>Close</A><BR>"
-	dat += "<A href='?src=[REF(src)];refresh=1'>Refresh</A><BR>"
-	dat += "<A href='?src=[REF(src)];refreshicons=1'>Force Shielding Update</A><BR><BR>"
-	dat += "Status: [(active?"Injecting":"Standby")] <BR>"
-	dat += "<A href='?src=[REF(src)];togglestatus=1'>Toggle Status</A><BR>"
+/obj/machinery/power/am_control_unit/ui_data(mob/user)
+	return list("sections" = list(
+		tgui_menu_section("Состояние реактора", list(
+			tgui_menu_row("Режим", active ? "Впрыск" : "Ожидание", list(tgui_menu_button("Переключить", "togglestatus"))),
+			tgui_menu_row("Стабильность", "[stability]%"),
+			tgui_menu_row("Экранирующие блоки", length(linked_shielding), list(tgui_menu_button("Обновить экраны", "refreshicons"))),
+			tgui_menu_row("Ядра", length(linked_cores)),
+			tgui_menu_row("Эффективность", reported_core_efficiency),
+			tgui_menu_row("Средняя стабильность", stored_core_stability, list(tgui_menu_button("Измерить", "refreshstability"))),
+			tgui_menu_row("Выработка", DisplayPower(stored_power))
+		)),
+		tgui_menu_section("Топливо", list(
+			tgui_menu_row("Контейнер", fueljar ? "[fueljar.fuel] / [fueljar.fuel_max] ед." : "Отсутствует", list(tgui_menu_button("Извлечь", "ejectjar", disabled = !fueljar))),
+			tgui_menu_row("Впрыск", "[fuel_injection] ед.", list(tgui_menu_button("−", "strengthdown"), tgui_menu_button("+", "strengthup")))
+		))
+	))
 
-	dat += "Stability: [stability]%<BR>"
-	dat += "Reactor parts: [linked_shielding.len]<BR>"//TODO: perhaps add some sort of stability check
-	dat += "Cores: [linked_cores.len]<BR><BR>"
-	dat += "-Current Efficiency: [reported_core_efficiency]<BR>"
-	dat += "-Average Stability: [stored_core_stability] <A href='?src=[REF(src)];refreshstability=1'>(update)</A><BR>"
-	dat += "Last Produced: [DisplayPower(stored_power)]<BR>"
-
-	dat += "Fuel: "
-	if(!fueljar)
-		dat += "<BR>No fuel receptacle detected."
-	else
-		dat += "<A href='?src=[REF(src)];ejectjar=1'>Eject</A><BR>"
-		dat += "- [fueljar.fuel]/[fueljar.fuel_max] Units<BR>"
-
-		dat += "- Injecting: [fuel_injection] units<BR>"
-		dat += "- <A href='?src=[REF(src)];strengthdown=1'>--</A>|<A href='?src=[REF(src)];strengthup=1'>++</A><BR><BR>"
-
-
-	var/datum/browser/popup = new(user, "AMcontrol", "Antimatter Control", 420, 500)
-	popup.set_content(dat)
-	popup.open()
-	return
-
-
-/obj/machinery/power/am_control_unit/Topic(href, href_list)
+/obj/machinery/power/am_control_unit/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
 		return
-
-	if(href_list["close"])
-		usr << browse(null, "window=AMcontrol")
-		usr.unset_machine()
+	if(!can_interact(usr) || !usr.canUseTopic(src))
 		return
-
-	if(href_list["togglestatus"])
+	if(action == "togglestatus")
 		toggle_power()
 
-	if(href_list["refreshicons"])
+	if(action == "refreshicons")
 		update_shield_icons = 1
 
-	if(href_list["ejectjar"])
+	if(action == "ejectjar")
 		if(fueljar)
 			fueljar.forceMove(drop_location())
 			fueljar = null
 			//fueljar.control_unit = null currently it does not care where it is
 			//update_icon() when we have the icon for it
 
-	if(href_list["strengthup"])
+	if(action == "strengthup")
 		fuel_injection++
 
-	if(href_list["strengthdown"])
+	if(action == "strengthdown")
 		fuel_injection--
 		if(fuel_injection < 0)
 			fuel_injection = 0
 
-	if(href_list["refreshstability"])
+	if(action == "refreshstability")
 		check_core_stability()
 
-	updateDialog()
-	return
+	return TRUE

@@ -907,6 +907,7 @@
 	set name = "Display overlay Log"
 	set desc = "Отобразить журнал SSoverlays всего, что через него прошло."
 
+	SSoverlays.stats_enabled = TRUE
 	render_stats(SSoverlays.stats, src)
 
 /client/proc/cmd_display_init_log()

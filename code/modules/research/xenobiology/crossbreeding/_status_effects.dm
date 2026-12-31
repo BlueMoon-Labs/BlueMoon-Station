@@ -480,18 +480,18 @@
 	return ..()
 
 /datum/status_effect/stabilized/tick(seconds_between_ticks)
-	if(isnull(linked_extract))
+	if(QDELETED(linked_extract))
 		qdel(src)
 		return
 	if(linked_extract.get_held_mob() == owner)
 		return
-	owner.balloon_alert(owner, "power faded!") //bluemoon edit
-	if(!QDELETED(linked_extract))
-		linked_extract.linked_effect = null
-		START_PROCESSING(SSobj,linked_extract)
+	owner.balloon_alert(owner, "эффект экстракта исчез")
 	qdel(src)
 
 /datum/status_effect/stabilized/Destroy()
+	if(!QDELETED(linked_extract) && linked_extract.linked_effect == src)
+		linked_extract.linked_effect = null
+		START_PROCESSING(SSobj, linked_extract)
 	linked_extract = null
 	return ..()
 
@@ -782,9 +782,10 @@
 				owner.mind.transfer_to(clone)
 			clone = null
 			qdel(linked_extract)
-		if(!clone || clone.stat == DEAD)
-			to_chat(owner, "<span class='notice'>[linked_extract] desperately tries to move your soul to a living body, but can't find one!</span>")
-			qdel(linked_extract)
+			return
+		to_chat(owner, span_notice("[linked_extract] пытается перенести вашу душу, но не находит живого тела!"))
+		qdel(linked_extract)
+		return
 	..()
 
 /datum/status_effect/stabilized/cerulean/on_remove()
@@ -971,7 +972,7 @@
 	if(owner.pulling && isliving(owner.pulling) && owner.grab_state == GRAB_KILL)
 		var/mob/living/M = owner.pulling
 		if(M.stat == DEAD)
-			return
+			return ..()
 		if(!messagedelivered)
 			to_chat(owner,"<span class='notice'>You feel your hands melt around [M]'s neck and start to drain [M.ru_na()] of life.</span>")
 			to_chat(owner.pulling, "<span class='userdanger'>[owner]'s hands melt around your neck, and you can feel your life starting to drain away!</span>")
@@ -1083,11 +1084,3 @@
 	owner.visible_message(span_warning("[owner] переливается всеми цветами радуги и покрывается молочно-белой регенерирующей слизью!"))
 	// При расходе заряда Exited() снимает эффект и освобождает место для следующего экстракта.
 	extract.regencore.afterattack(owner, owner, TRUE)
-
-/datum/status_effect/stabilized/rainbow/Destroy()
-	var/obj/item/slimecross/stabilized/rainbow/extract = linked_extract
-	if(istype(extract) && !QDELETED(extract) && extract.linked_effect == src)
-		extract.linked_effect = null
-		if(!QDELETED(extract.regencore))
-			START_PROCESSING(SSobj, extract)
-	return ..()

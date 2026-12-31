@@ -42,7 +42,7 @@
 	laws.associate(src)
 	update_icons()
 
-/mob/living/silicon/robot/Initialize(mapload)
+/mob/living/silicon/robot/Initialize(mapload, cyborg_job = FALSE)
 	.=..()
 	AddComponent(/datum/component/personal_crafting)
 	src.add_quirk(/datum/quirk/estrous_detection) //Bluemoon ADD

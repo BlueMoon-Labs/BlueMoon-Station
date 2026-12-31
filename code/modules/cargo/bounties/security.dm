@@ -1,9 +1,12 @@
 /datum/bounty/item/security/riotshotgun
 	name = "Riot Shotguns"
-	description = "Hooligans have boarded CentCom! Ship riot shotguns quick, or things are going to get dirty."
+	description = "На ЦК проникли хулиганы! Срочно отправьте помповые дробовики. Подойдут и купленные через снабжение."
 	reward = 16500
 	required_count = 2
 	wanted_types = list(/obj/item/gun/ballistic/shotgun/riot)
+
+/datum/bounty/item/security/riotshotgun/econ_accepts_bought(atom/movable/thing)
+	return TRUE
 
 /datum/bounty/item/security/recharger
 	name = "Rechargers"

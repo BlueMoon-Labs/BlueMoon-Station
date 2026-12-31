@@ -72,102 +72,82 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 		return remote_attackby(src, user, W)
 	return ..()
 
-/obj/machinery/ore_silo/ui_interact(mob/user)
-	user.set_machine(src)
-	var/datum/browser/popup = new(user, "ore_silo", null, 600, 550)
-	popup.set_content(generate_ui())
-	popup.open()
+/obj/machinery/ore_silo/ui_interact(mob/user, datum/tgui/ui)
+	open_simple_menu(user, ui, "Рудный силос")
 
-/obj/machinery/ore_silo/proc/generate_ui()
+/obj/machinery/ore_silo/ui_data(mob/user)
 	var/datum/component/material_container/materials = GetComponent(/datum/component/material_container)
-	var/list/ui = list("<head><title>Ore Silo</title></head><body><div class='statusDisplay'><h2>Stored Material:</h2>")
-	var/any = FALSE
+	var/list/material_rows = list()
+	var/list/machine_rows = list()
+	var/list/log_rows = list()
 	for(var/M in materials.materials)
 		var/datum/material/mat = M
 		var/amount = materials.materials[M]
 		var/sheets = round(amount) / MINERAL_MATERIAL_AMOUNT
-		var/ref = REF(M)
-		if (sheets)
-			if (sheets >= 1)
-				ui += "<a href='?src=[REF(src)];ejectsheet=[ref];eject_amt=1'>Eject</a>"
-			else
-				ui += "<span class='linkOff'>Eject</span>"
-			if (sheets >= 20)
-				ui += "<a href='?src=[REF(src)];ejectsheet=[ref];eject_amt=20'>20x</a>"
-			else
-				ui += "<span class='linkOff'>20x</span>"
-			ui += "<b>[mat.name]</b>: [sheets] sheets<br>"
-			any = TRUE
-	if(!any)
-		ui += "Nothing!"
-
-	ui += "</div><div class='statusDisplay'><h2>Connected Machines:</h2>"
+		if(sheets)
+			material_rows += list(tgui_menu_row(mat.name, "[sheets] листов", list(
+				tgui_menu_button("Выдать 1", "eject", list("ref" = REF(mat), "amount" = 1), sheets < 1),
+				tgui_menu_button("Выдать 20", "eject", list("ref" = REF(mat), "amount" = 20), sheets < 20)
+			)))
 	for(var/C in connected)
 		var/datum/component/remote_materials/mats = C
 		var/atom/parent = mats.parent
 		var/hold_key = "[get_area(parent)]/[mats.category]"
-		ui += "<a href='?src=[REF(src)];remove=[REF(mats)]'>Remove</a>"
-		ui += "<a href='?src=[REF(src)];hold[!holds[hold_key]]=[url_encode(hold_key)]'>[holds[hold_key] ? "Allow" : "Hold"]</a>"
-		ui += " <b>[parent.name]</b> in [get_area_name(parent, TRUE)]<br>"
-	if(!connected.len)
-		ui += "Nothing!"
-
-	ui += "</div><div class='statusDisplay'><h2>Access Logs:</h2>"
+		machine_rows += list(tgui_menu_row(parent.name, get_area_name(parent, TRUE), list(
+			tgui_menu_button("Отключить", "remove", list("ref" = REF(mats))),
+			tgui_menu_button(holds[hold_key] ? "Разрешить" : "Приостановить", "hold", list("ref" = REF(mats)))
+		)))
 	var/list/logs = GLOB.silo_access_logs[REF(src)]
 	var/len = LAZYLEN(logs)
-	var/num_pages = 1 + round((len - 1) / 30)
+	var/num_pages = max(1, CEILING(len / 30, 1))
 	var/page = clamp(log_page, 1, num_pages)
-	if(num_pages > 1)
-		for(var/i in 1 to num_pages)
-			if(i == page)
-				ui += "<span class='linkOff'>[i]</span>"
-			else
-				ui += "<a href='?src=[REF(src)];page=[i]'>[i]</a>"
-
-	ui += "<ol>"
-	any = FALSE
+	log_rows += list(tgui_menu_row("Страница", "[page] / [num_pages]", list(
+		tgui_menu_button("Назад", "page", list("page" = page - 1), page <= 1),
+		tgui_menu_button("Далее", "page", list("page" = page + 1), page >= num_pages)
+	)))
 	for(var/i in (page - 1) * 30 + 1 to min(page * 30, len))
 		var/datum/ore_silo_log/entry = logs[i]
-		ui += "<li value=[len + 1 - i]>[entry.formatted]</li>"
-		any = TRUE
-	if (!any)
-		ui += "<li>Nothing!</li>"
+		var/list/details = list()
+		for(var/datum/material/material as anything in entry.materials)
+			details += "[entry.amount < 0 ? "−" : "+"][round(entry.materials[material]) / MINERAL_MATERIAL_AMOUNT] [material.name]"
+		var/action_label = entry.action == "deposited" ? "Внесено" : (entry.action == "ejected" ? "Выдано" : entry.action)
+		log_rows += list(tgui_menu_row("[entry.timestamp] [entry.machine_name]", "[entry.area_name]: [action_label] [abs(entry.amount)] ([details.Join(", ")])"))
+	return list("sections" = list(tgui_menu_section("Материалы", material_rows), tgui_menu_section("Подключённые устройства", machine_rows), tgui_menu_section("Журнал доступа", log_rows)))
 
-	ui += "</ol></div>"
-	return ui.Join()
-
-/obj/machinery/ore_silo/Topic(href, href_list)
+/obj/machinery/ore_silo/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
 		return
+	if(!can_interact(usr) || !usr.canUseTopic(src))
+		return
 	add_fingerprint(usr)
-	usr.set_machine(src)
 
-	if(href_list["remove"])
-		var/datum/component/remote_materials/mats = locate(href_list["remove"]) in connected
+	if(action == "remove" || action == "hold")
+		var/datum/component/remote_materials/mats = locate(params["ref"]) in connected
 		if (mats)
-			mats.disconnect_from(src)
-			connected -= mats
-			updateUsrDialog()
+			if(action == "remove")
+				mats.disconnect_from(src)
+				connected -= mats
+			else
+				var/hold_key = "[get_area(mats.parent)]/[mats.category]"
+				if(holds[hold_key])
+					holds -= hold_key
+				else
+					holds[hold_key] = TRUE
 			return TRUE
-	else if(href_list["hold1"])
-		holds[href_list["hold1"]] = TRUE
-		updateUsrDialog()
-		return TRUE
-	else if(href_list["hold0"])
-		holds -= href_list["hold0"]
-		updateUsrDialog()
-		return TRUE
-	else if(href_list["ejectsheet"])
-		var/datum/material/eject_sheet = locate(href_list["ejectsheet"])
+	else if(action == "eject")
 		var/datum/component/material_container/materials = GetComponent(/datum/component/material_container)
-		var/count = materials.retrieve_sheets(text2num(href_list["eject_amt"]), eject_sheet, drop_location())
+		var/datum/material/eject_sheet = locate(params["ref"]) in materials.materials
+		var/amount = params["amount"]
+		if(!eject_sheet || !(amount in list(1, 20)))
+			return
+		var/count = materials.retrieve_sheets(amount, eject_sheet, drop_location())
 		var/list/matlist = list()
 		matlist[eject_sheet] = MINERAL_MATERIAL_AMOUNT
 		silo_log(src, "ejected", -count, "sheets", matlist)
 		return TRUE
-	else if(href_list["page"])
-		log_page = text2num(href_list["page"]) || 1
-		updateUsrDialog()
+	else if(action == "page" && isnum(params["page"]))
+		var/list/logs = GLOB.silo_access_logs[REF(src)]
+		log_page = clamp(round(params["page"]), 1, max(1, CEILING(LAZYLEN(logs) / 30, 1)))
 		return TRUE
 
 /obj/machinery/ore_silo/multitool_act(mob/living/user, obj/item/I)

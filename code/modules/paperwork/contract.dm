@@ -301,15 +301,17 @@
 		cooldown = TRUE
 		var/mob/living/carbon/human/H = M
 		var/mob/dead/observer/ghost = H.get_ghost()
-		var/response = "No"
+		var/response = "Нет"
 		if(ghost)
 			ghost.notify_cloning("A devil has offered you revival, at the cost of your soul.",'sound/effects/genetics.ogg', H)
-			response = tgalert(ghost, "A devil is offering you another chance at life, at the price of your soul, do you accept?", "Infernal Resurrection", "Yes", "No", "Never for this round", 0, 200)
+			response = tgui_alert(ghost, "Дьявол предлагает вам вернуться к жизни в обмен на душу. Согласиться?", "Адское воскрешение", list("Да", "Нет", "Больше не спрашивать в этом раунде"), timeout = 20 SECONDS, autofocus = FALSE)
 			if(!ghost)
 				return		//handle logouts that happen whilst the alert is waiting for a response.
 		else
-			response = tgalert(target.current, "A devil is offering you another chance at life, at the price of your soul, do you accept?", "Infernal Resurrection", "Yes", "No", "Never for this round", 0, 200)
-		if(response == "Yes")
+			response = tgui_alert(target.current, "Дьявол предлагает вам вернуться к жизни в обмен на душу. Согласиться?", "Адское воскрешение", list("Да", "Нет", "Больше не спрашивать в этом раунде"), timeout = 20 SECONDS, autofocus = FALSE)
+		if(QDELETED(src) || QDELETED(H) || QDELETED(user))
+			return
+		if(response == "Да" && target == H.mind && H.stat == DEAD && H.mind.soulOwner == H.mind)
 			H.revive(1,0)
 			log_combat(user, H, "infernally revived via contract")
 			user.visible_message("<span class='notice'>With a sudden blaze, [H] stands back up.</span>")

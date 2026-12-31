@@ -27,32 +27,23 @@ GLOBAL_LIST_EMPTY(doppler_arrays)
 	GLOB.doppler_arrays -= src
 	return ..()
 
-/obj/machinery/doppler_array/ui_interact(mob/user)
-	. = ..()
+/obj/machinery/doppler_array/ui_interact(mob/user, datum/tgui/ui)
 	if(machine_stat)
 		return FALSE
+	open_simple_menu(user, ui, name)
 
-	var/list/dat = list()
-	for(var/i in 1 to LAZYLEN(message_log))
-		dat += "Log recording #[i]: [message_log[i]]<br/><br>"
-	dat += "<A href='?src=[REF(src)];delete_log=1'>Delete logs</A><br>"
-	dat += "<hr>"
-	dat += "<A href='?src=[REF(src)];refresh=1'>(Refresh)</A><br>"
-	dat += "</body></html>"
-	var/datum/browser/popup = new(user, "computer", name, 400, 500)
-	popup.set_content(dat.Join(" "))
-	popup.open()
+/obj/machinery/doppler_array/ui_data(mob/user)
+	var/list/rows = list(tgui_menu_row("Управление", null, list(tgui_menu_button("Очистить журнал", "delete_log"))))
+	for(var/index in 1 to LAZYLEN(message_log))
+		rows += list(tgui_menu_row("Запись №[index]", message_log[index]))
+	return list("sections" = list(tgui_menu_section("Журнал измерений", rows)))
 
-/obj/machinery/doppler_array/Topic(href, href_list)
+/obj/machinery/doppler_array/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
 		return
-	if(href_list["delete_log"])
+	if(action == "delete_log" && !machine_stat)
 		LAZYCLEARLIST(message_log)
-	if(href_list["refresh"])
-		updateUsrDialog()
-
-	updateUsrDialog()
-	return
+		return TRUE
 
 /obj/machinery/doppler_array/attackby(obj/item/I, mob/user, params)
 	if(I.tool_behaviour == TOOL_WRENCH)

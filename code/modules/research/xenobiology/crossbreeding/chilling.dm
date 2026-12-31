@@ -184,6 +184,7 @@ Chilling extracts:
 	..()
 
 /obj/item/slimecross/chilling/sepia
+	desc = "Останавливает время в квадрате 5×5 на 10 секунд. Связь с экстрактом защищает союзников от заморозки, но не того, кто его активирует. Антимагия полностью защищает от действия поля. Вознёсшиеся только замедляются."
 	colour = "sepia"
 	allies = list()
 
@@ -199,7 +200,7 @@ Chilling extracts:
 /obj/item/slimecross/chilling/sepia/do_effect(mob/user)
 	user.visible_message("<span class='warning'>[src] shatters, freezing time itself!</span>")
 	allies -= user //support class
-	new /obj/effect/timestop(get_turf(user), 2, 300, allies)
+	new /obj/effect/timestop/sepia(get_turf(user), null, 10 SECONDS, allies)
 	..()
 
 /obj/item/slimecross/chilling/cerulean
@@ -302,12 +303,15 @@ Chilling extracts:
 	..()
 
 /obj/item/slimecross/chilling/adamantine
+	desc = "Если наполнить экстракт плазмой и сжать, из него вырастут адамантиновые латы и шлем."
 	colour = "adamantine"
 
 /obj/item/slimecross/chilling/adamantine/do_effect(mob/user)
-	user.visible_message("<span class='notice'>[src] creaks and breaks as it shifts into a heavy set of armor!</span>")
-	new /obj/item/clothing/suit/armor/heavy/adamantine(get_turf(user))
-	..()
+	user.visible_message(span_notice("[src] с треском раскалывается, и из осколков вырастают адамантиновые латы и шлем!"))
+	var/turf/drop_turf = get_turf(user)
+	new /obj/item/clothing/suit/armor/heavy/adamantine(drop_turf)
+	new /obj/item/clothing/head/helmet/adamantine(drop_turf)
+	return ..()
 
 /obj/item/slimecross/chilling/rainbow
 	colour = "rainbow"

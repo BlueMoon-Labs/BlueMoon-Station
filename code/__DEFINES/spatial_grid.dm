@@ -23,6 +23,8 @@
 #define RECURSIVE_CONTENTS_CLIENT_MOBS "recursive_contents_client_mobs"
 /// Канал живых мобов-целей для hostile AI (become_ai_targetable)
 #define RECURSIVE_CONTENTS_AI_TARGETS "recursive_contents_ai_targets"
+// Отдельно от живых целей: пользователи AI_TARGETS ожидают только мобов.
+#define RECURSIVE_CONTENTS_HOSTILE_MACHINES "recursive_contents_hostile_machines"
 /// Канал пятен, останков и лежащего на турфе мусора для service bots
 #define RECURSIVE_CONTENTS_CLEANBOT_TARGETS "recursive_contents_cleanbot_targets"
 
@@ -31,6 +33,7 @@
 #define SPATIAL_GRID_CONTENTS_TYPE_HEARING RECURSIVE_CONTENTS_HEARING_SENSITIVE
 #define SPATIAL_GRID_CONTENTS_TYPE_CLIENTS RECURSIVE_CONTENTS_CLIENT_MOBS
 #define SPATIAL_GRID_CONTENTS_TYPE_AI_TARGETS RECURSIVE_CONTENTS_AI_TARGETS
+#define SPATIAL_GRID_CONTENTS_TYPE_HOSTILE_MACHINES RECURSIVE_CONTENTS_HOSTILE_MACHINES
 #define SPATIAL_GRID_CONTENTS_TYPE_CLEANBOT_TARGETS RECURSIVE_CONTENTS_CLEANBOT_TARGETS
 
 /// Есть ли у movable хоть один грид-канал (свой или от содержимого)
@@ -71,4 +74,5 @@
 	GRID_CELL_REMOVE(cell.hearing_contents, movable) \
 	GRID_CELL_REMOVE(cell.client_contents, movable) \
 	GRID_CELL_REMOVE(cell.ai_target_contents, movable) \
+	GRID_CELL_REMOVE(cell.hostile_machine_contents, movable) \
 	GRID_CELL_REMOVE(cell.cleanbot_target_contents, movable)

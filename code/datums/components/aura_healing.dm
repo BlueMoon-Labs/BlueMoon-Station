@@ -106,12 +106,11 @@
 	if (should_show_effect)
 		COOLDOWN_START(src, last_heal_effect_time, HEAL_EFFECT_COOLDOWN)
 
-	var/list/to_heal = list()
-	var/alert_category = "aura_healing_[REF(src)]"
-
-	if(!length(current_alerts) && !length(SSspatial_grid.orthogonal_range_search(parent, SPATIAL_GRID_CONTENTS_TYPE_AI_TARGETS, range)))
+	if(!length(current_alerts) && !SSspatial_grid.has_ai_targets_in_cells(parent, range))
 		return
 
+	var/list/to_heal = list()
+	var/alert_category = "aura_healing_[REF(src)]"
 	if(requires_visibility)
 		for(var/mob/living/candidate in view(range, parent))
 			if (!isnull(limit_to_trait) && !HAS_TRAIT(candidate, limit_to_trait))

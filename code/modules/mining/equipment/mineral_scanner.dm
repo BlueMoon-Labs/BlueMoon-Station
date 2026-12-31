@@ -59,7 +59,7 @@
 			holder = holder.loc
 		mineral_scan_pulse(get_turf(src), range, holder)
 
-/proc/mineral_scan_pulse(turf/T, range = world.view, mob/scanner_user = null)
+/proc/mineral_scan_pulse(turf/T, range = world.view, mob/scanner_user = null, list/scanner_occupants = null)
 	var/list/minerals = list()
 	for(var/turf/closed/mineral/M in range(range, T))
 		if(M.scan_state)
@@ -67,13 +67,16 @@
 	if(!length(minerals))
 		return
 
-	// Определяем наблюдателей один раз на импульс. Владелец может находиться внутри техники.
+	// Поиск по радиусу не включает пилотов внутри меха: добавляем их явно.
+	var/list/viewers = range(range, T)
+	if(scanner_user)
+		viewers |= scanner_user
+	if(length(scanner_occupants))
+		viewers |= scanner_occupants
 	var/list/anchors = list()
-	if(isliving(scanner_user) && GET_CLIENT(scanner_user) && can_see_buried_ore(scanner_user))
-		anchors[GET_CLIENT(scanner_user)] = get_turf(scanner_user)
-	for(var/mob/living/viewer in range(range, T))
+	for(var/mob/living/viewer in viewers)
 		var/client/recipient = GET_CLIENT(viewer)
-		if(recipient && viewer != scanner_user && can_see_buried_ore(viewer))
+		if(recipient && can_see_buried_ore(viewer))
 			anchors[recipient] = get_turf(viewer)
 
 	for(var/turf/closed/mineral/M as anything in minerals)

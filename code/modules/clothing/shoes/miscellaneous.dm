@@ -340,6 +340,10 @@
 	if(jumping)
 		return
 
+	if(isspaceturf(get_turf(user)))
+		to_chat(user, span_warning("В открытом космосе не от чего оттолкнуться."))
+		return
+
 	if(recharging_time > world.time)
 		to_chat(user, "<span class='warning'>The boot's internal propulsion needs to recharge still!</span>")
 		return

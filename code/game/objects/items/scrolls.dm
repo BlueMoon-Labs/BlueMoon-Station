@@ -17,39 +17,32 @@
 
 
 /obj/item/teleportation_scroll/attack_self(mob/user)
-	user.set_machine(src)
-	var/dat = "<B>Teleportation Scroll:</B><BR>"
-	dat += "Number of uses: [src.uses]<BR>"
-	dat += "<HR>"
-	dat += "<B>Four uses, use them wisely:</B><BR>"
-	dat += "<A href='byond://?src=[REF(src)];spell_teleport=1'>Teleport</A><BR>"
-	dat += "Kind regards,<br>Wizards Federation<br><br>P.S. Don't forget to bring your gear, you'll need it to cast most spells.<HR>"
-	var/datum/browser/popup = new(user, "scroll", "Teleportation Scroll")
-	popup.set_content(dat)
-	popup.open()
-	return
+	ui_interact(user)
 
-/obj/item/teleportation_scroll/Topic(href, href_list)
-	..()
-	if (usr.stat || usr.restrained() || src.loc != usr)
+/obj/item/teleportation_scroll/ui_state(mob/user)
+	return GLOB.hands_state
+
+/obj/item/teleportation_scroll/ui_interact(mob/user, datum/tgui/ui)
+	open_simple_menu(user, ui, "Свиток телепортации")
+
+/obj/item/teleportation_scroll/ui_data(mob/user)
+	return list("sections" = list(tgui_menu_section("Телепортация", list(
+		tgui_menu_row("Осталось использований", uses, list(tgui_menu_button("Телепортироваться", "teleport", disabled = !uses)))
+	), "Не забудьте снаряжение: оно необходимо для большинства заклинаний. С уважением, Федерация волшебников.")))
+
+/obj/item/teleportation_scroll/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(..())
 		return
-	if (!ishuman(usr))
-		return TRUE
-	var/mob/living/carbon/human/H = usr
-	if(H.is_holding(src))
-		H.set_machine(src)
-		if (href_list["spell_teleport"])
-			if(uses)
-				teleportscroll(H)
-	if(H)
-		attack_self(H)
-	return
+	if(action != "teleport" || !ishuman(usr) || !usr.is_holding(src) || !uses)
+		return
+	teleportscroll(usr)
+	return TRUE
 
 /obj/item/teleportation_scroll/proc/teleportscroll(mob/user)
 
 	var/A
 
-	A = tgui_input_list(user, "Area to jump to", "BOOYEA", GLOB.teleportlocs)
+	A = tgui_input_list(user, "Выберите область назначения.", "Телепортация", GLOB.teleportlocs)
 	if(!src || QDELETED(src) || !user || !user.is_holding(src) || user.incapacitated() || !A || !uses)
 		return
 	var/area/thearea = GLOB.teleportlocs[A]

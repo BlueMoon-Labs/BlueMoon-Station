@@ -25,6 +25,7 @@
 /datum/unit_test/atmos_template_load_wakes_only_gradients/Run()
 	var/datum/map_template/shuttle/template = SSmapping.shuttle_templates["emergency_vault"]
 	TEST_ASSERT_NOTNULL(template, "premise: emergency_vault template is missing")
+	template.ensure_size()
 	placement = SSmapping.RequestBlockReservation(template.width + 2, template.height + 2)
 	TEST_ASSERT_NOTNULL(placement, "premise: no room to place the template")
 	var/turf/corner = TURF_FROM_COORDS_LIST(placement.bottom_left_coords)

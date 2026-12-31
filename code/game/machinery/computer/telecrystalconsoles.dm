@@ -85,38 +85,32 @@ GLOBAL_LIST_INIT(possible_uplinker_IDs, list("Alfa","Bravo","Charlie","Delta","E
 
 ///////
 
-/obj/machinery/computer/telecrystals/uplinker/ui_interact(mob/user)
-	. = ..()
-	var/dat = ""
-	if(linkedboss)
-		dat += "[linkedboss] has [linkedboss.storedcrystals] credits available for distribution. <BR><BR>"
-	else
-		dat += "No linked management consoles detected. Scan for uplink stations using the management console.<BR><BR>"
+/obj/machinery/computer/telecrystals/uplinker/ui_interact(mob/user, datum/tgui/ui)
+	open_simple_menu(user, ui, name)
 
-	if(uplinkholder)
-		var/datum/component/uplink/hidden_uplink = uplinkholder.GetComponent(/datum/component/uplink)
-		dat += "[hidden_uplink.telecrystals] credits remain in this uplink.<BR>"
-		if(linkedboss)
-			dat += "Donate TC: <a href='byond://?src=[REF(src)];donate=1'>1</a> | <a href='byond://?src=[REF(src)];donate=5'>5</a> | <a href='byond://?src=[REF(src)];donate=-1'>All</a>"
-		dat += "<br><a href='byond://?src=[REF(src)];eject=1'>Eject Uplink</a>"
+/obj/machinery/computer/telecrystals/uplinker/ui_data(mob/user)
+	var/datum/component/uplink/uplink = uplinkholder?.GetComponent(/datum/component/uplink)
+	return list("sections" = list(tgui_menu_section("Передача телекристаллов", list(
+		tgui_menu_row("Общий резерв", linkedboss ? "[linkedboss.storedcrystals] ТК" : "Нет связи с управляющей консолью"),
+		tgui_menu_row("Аплинк", uplink ? "[uplink.telecrystals] ТК" : "Не установлен", list(tgui_menu_button("Извлечь", "eject", disabled = !uplinkholder))),
+		tgui_menu_row("Передать в резерв", null, list(
+			tgui_menu_button("1 ТК", "donate", list("amount" = 1), !uplink || !linkedboss),
+			tgui_menu_button("5 ТК", "donate", list("amount" = 5), !uplink || !linkedboss),
+			tgui_menu_button("Все", "donate", list("amount" = -1), !uplink || !linkedboss)
+		))
+	))))
 
-
-	var/datum/browser/popup = new(user, "computer", "credits Upload/Receive Station", 700, 500)
-	popup.set_content(dat)
-	popup.open()
-
-/obj/machinery/computer/telecrystals/uplinker/Topic(href, href_list)
+/obj/machinery/computer/telecrystals/uplinker/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
 		return
-
-	if(href_list["donate"])
-		var/tcamt = text2num(href_list["donate"])
-		donateTC(tcamt)
-
-	if(href_list["eject"])
+	if(!can_interact(usr) || !usr.canUseTopic(src))
+		return
+	if(action == "donate" && (params["amount"] in list(1, 5, -1)))
+		if(!QDELETED(linkedboss) && uplinkholder?.GetComponent(/datum/component/uplink))
+			donateTC(params["amount"])
+	if(action == "eject")
 		ejectuplink()
-
-	src.updateUsrDialog()
+	return TRUE
 
 
 /////////////////////////////////////////
@@ -157,57 +151,49 @@ GLOBAL_LIST_INIT(possible_uplinker_IDs, list("Alfa","Bravo","Charlie","Delta","E
 
 /////////
 
-/obj/machinery/computer/telecrystals/boss/ui_interact(mob/user)
-	. = ..()
-	var/dat = ""
-	dat += "<a href='byond://?src=[REF(src)];scan=1'>Scan for TC stations.</a><BR>"
-	dat += "[storedcrystals] credits are available for distribution. <BR>"
-	dat += "<BR><BR>"
+/obj/machinery/computer/telecrystals/boss/ui_interact(mob/user, datum/tgui/ui)
+	open_simple_menu(user, ui, name)
 
-
-	for(var/obj/machinery/computer/telecrystals/uplinker/A in TCstations)
-		dat += "[A.name] | "
-		if(A.uplinkholder)
-			var/datum/component/uplink/hidden_uplink = A.uplinkholder.GetComponent(/datum/component/uplink)
-			dat += "[hidden_uplink.telecrystals] credits."
-		if(storedcrystals)
-			dat+= "<BR>Add TC: <a href ='?src=[REF(src)];target=[REF(A)];give=1'>1</a> | <a href ='?src=[REF(src)];target=[REF(A)];give=5'>5</a> | <a href ='?src=[REF(src)];target=[REF(A)];give=10'>10</a> | <a href ='?src=[REF(src)];target=[REF(A)];give=-1'>All</a>"
-		dat += "<BR>"
-
-	if(TCstations.len && storedcrystals)
-		dat += "<BR><BR><a href='byond://?src=[REF(src)];distrib=1'>Evenly distribute remaining TC.</a><BR><BR>"
-
-
+/obj/machinery/computer/telecrystals/boss/ui_data(mob/user)
+	var/list/rows = list(tgui_menu_row("Общий резерв", "[storedcrystals] ТК", list(tgui_menu_button("Найти станции", "scan"), tgui_menu_button("Распределить поровну", "distrib", disabled = !length(TCstations) || !storedcrystals))))
+	for(var/obj/machinery/computer/telecrystals/uplinker/station as anything in TCstations)
+		if(QDELETED(station) || station.linkedboss != src)
+			continue
+		var/datum/component/uplink/uplink = station.uplinkholder?.GetComponent(/datum/component/uplink)
+		var/list/buttons = list()
+		for(var/amount in list(1, 5, 10, -1))
+			buttons += list(tgui_menu_button(amount == -1 ? "Все" : "[amount] ТК", "give", list("target" = REF(station), "amount" = amount), !uplink || !storedcrystals))
+		rows += list(tgui_menu_row(station.name, uplink ? "[uplink.telecrystals] ТК" : "Аплинк не установлен", buttons))
+	var/list/log_rows = list()
 	for(var/entry in transferlog)
-		dat += "<small>[entry]</small><BR>"
+		log_rows += list(tgui_menu_row("", html_decode(strip_html(entry, 0))))
+	return list("sections" = list(tgui_menu_section("Управление резервом", rows), tgui_menu_section("Журнал переводов", log_rows)))
 
-
-	var/datum/browser/popup = new(user, "computer", "Team credits Management Console", 700, 500)
-	popup.set_content(dat)
-	popup.open()
-
-/obj/machinery/computer/telecrystals/boss/Topic(href, href_list)
+/obj/machinery/computer/telecrystals/boss/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
 		return
+	if(!can_interact(usr) || !usr.canUseTopic(src))
+		return
 
-	if(href_list["scan"])
+	if(action == "scan")
 		scanUplinkers()
 
-	if(href_list["give"])
-		var/tcamt = text2num(href_list["give"])
+	if(action == "give" && (params["amount"] in list(1, 5, 10, -1)))
+		var/tcamt = params["amount"]
 		if(TCstations.len) // sanity
-			var/obj/machinery/computer/telecrystals/uplinker/A = locate(href_list["target"]) in TCstations
-			A.giveTC(tcamt)
+			var/obj/machinery/computer/telecrystals/uplinker/A = locate(params["target"]) in TCstations
+			if(!QDELETED(A) && A.linkedboss == src && A.uplinkholder?.GetComponent(/datum/component/uplink))
+				A.giveTC(tcamt)
 
-	if(href_list["distrib"])
+	if(action == "distrib")
 		var/sanity = 0
 		while(storedcrystals && sanity < 100)
 			for(var/obj/machinery/computer/telecrystals/uplinker/A in TCstations)
-				A.giveTC(1,0)
+				if(!QDELETED(A) && A.linkedboss == src && A.uplinkholder?.GetComponent(/datum/component/uplink))
+					A.giveTC(1,0)
 			sanity++
 		logTransfer("[src] evenly distributed credits.")
 
-	src.updateUsrDialog()
-	return
+	return TRUE
 
 #undef NUKESCALINGMODIFIER

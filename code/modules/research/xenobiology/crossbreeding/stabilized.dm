@@ -11,10 +11,7 @@ Stabilized extracts:
 	desc = "Он кажется инертным, но все, к чему он прикасается, мягко светится..."
 	effect = "stabilized"
 	icon_state = "stabilized"
-	var/datum/status_effect/linked_effect
-	/// Слабая ссылка на того, кому экстракт выдал эффект. Жёсткая держала тело до
-	/// конца раунда: у поля нет ни Destroy, ни dropped, ни единого чтения.
-	var/datum/weakref/owner_ref
+	var/datum/status_effect/stabilized/linked_effect
 
 /obj/item/slimecross/stabilized/Initialize(mapload)
 	. = ..()
@@ -22,10 +19,13 @@ Stabilized extracts:
 
 /obj/item/slimecross/stabilized/Destroy()
 	STOP_PROCESSING(SSobj,src)
-	owner_ref = null
-	//qdel без обнуления оставлял в поле удалённый эффект
 	QDEL_NULL(linked_effect)
 	return ..()
+
+/obj/item/slimecross/stabilized/examine(mob/user)
+	. = ..()
+	if(linked_effect?.owner == user)
+		. += span_notice("Этот экстракт сейчас действует на вас.")
 
 /// Контейнер, внутри которого стабилизированный экстракт считается носимым.
 /// Работают только рюкзаки (включая сумки и вещмешки) и модсуит-хранилище:
@@ -34,21 +34,21 @@ Stabilized extracts:
 	return istype(container, /obj/item/storage/backpack) || istype(container, /obj/item/mod/module/storage)
 
 /obj/item/slimecross/stabilized/process()
-	var/mob/living/carbon/human/H = astype(get_held_mob(), /mob/living/carbon/human)
-	if(!H)
+	if(!QDELETED(linked_effect))
+		return PROCESS_KILL
+	var/mob/living/carbon/human/holder = get_held_mob()
+	if(!istype(holder) || QDELETED(holder))
 		return
-	var/effectpath = /datum/status_effect/stabilized
 	var/static/list/effects = subtypesof(/datum/status_effect/stabilized)
-	for(var/X in effects)
-		var/datum/status_effect/stabilized/S = X
-		if(initial(S.colour) == colour)
-			effectpath = S
-			break
-	if(!H.has_status_effect(effectpath))
-		var/datum/status_effect/stabilized/S = H.apply_status_effect(effectpath)
-		owner_ref = WEAKREF(H)
-		S.linked_extract = src
-		STOP_PROCESSING(SSobj,src)
+	for(var/datum/status_effect/stabilized/effect_type as anything in effects)
+		if(initial(effect_type.colour) != colour)
+			continue
+		if(holder.has_status_effect(effect_type))
+			return
+		linked_effect = holder.apply_status_effect(effect_type, src)
+		if(linked_effect)
+			return PROCESS_KILL
+		return
 
 /// Returns the mob that is currently holding us if we are in their inventory or inside an allowed container.
 /// Returns null if it's in an invalid location, so that we can check explicitly for null later.
@@ -138,31 +138,36 @@ Stabilized extracts:
 	. = ..()
 	generate_mobtype()
 
+/obj/item/slimecross/stabilized/proc/prompt_familiar_name(mob/user, current_name)
+	var/new_name = tgui_input_text(user, "Как назвать фамильяра?", "Имя фамильяра", current_name, MAX_NAME_LEN, encode = TRUE)
+	if(!new_name || QDELETED(src) || QDELETED(user) || !user.is_holding(src) || !user.canUseTopic(src, BE_CLOSE))
+		return
+	return reject_bad_name(new_name, TRUE)
+
 /obj/item/slimecross/stabilized/gold/attack_self(mob/user)
 	var/choice = tgui_input_list(user, "Что вы хотите изменить?", "Настройка фамильяра", list("Familiar Location", "Familiar Species", "Familiar Sentience", "Familiar Name"), localize = TRUE)
-	if(!user.canUseTopic(src, BE_CLOSE))
+	if(!choice || QDELETED(src) || QDELETED(user) || !user.is_holding(src) || !user.canUseTopic(src, BE_CLOSE))
 		return
-	if(isliving(user))
-		var/mob/living/L = user
-		if(L.has_status_effect(/datum/status_effect/stabilized/gold))
-			L.remove_status_effect(/datum/status_effect/stabilized/gold)
-	if(choice == "Familiar Location")
-		to_chat(user, "<span class='notice'>You prod [src], and it shudders slightly.</span>")
-		START_PROCESSING(SSobj, src)
-	if(choice == "Familiar Species")
-		to_chat(user, "<span class='notice'>You squeeze [src], and a shape seems to shift around inside.</span>")
-		generate_mobtype()
-		START_PROCESSING(SSobj, src)
-	if(choice == "Familiar Sentience")
-		to_chat(user, "<span class='notice'>You poke [src], and it lets out a glowing pulse.</span>")
-		saved_mind = null
-		START_PROCESSING(SSobj, src)
-	if(choice == "Familiar Name")
-		var/newname = reject_bad_name(stripped_input(user, "Would you like to change the name of [mob_name]", "Name change", mob_name, MAX_NAME_LEN), TRUE)
-		if(newname)
-			mob_name = newname
-		to_chat(user, "<span class='notice'>You speak softly into [src], and it shakes slightly in response.</span>")
-		START_PROCESSING(SSobj, src)
+	switch(choice)
+		if("Familiar Location")
+			to_chat(user, span_notice("Вы слегка касаетесь [src], и он вздрагивает."))
+		if("Familiar Species")
+			generate_mobtype()
+			to_chat(user, span_notice("Вы сжимаете [src], и силуэт внутри меняется."))
+		if("Familiar Sentience")
+			saved_mind = null
+			to_chat(user, span_notice("Вы нажимаете на [src], и он вспыхивает."))
+		if("Familiar Name")
+			var/new_name = prompt_familiar_name(user, mob_name)
+			if(!new_name)
+				return
+			mob_name = new_name
+			to_chat(user, span_notice("Вы шепчете новое имя, и [src] слегка дрожит в ответ."))
+		else
+			return
+	// Снятие эффекта возобновляет обработку экстракта уже с новыми настройками.
+	if(linked_effect?.owner == user)
+		qdel(linked_effect)
 
 /obj/item/slimecross/stabilized/oil
 	colour = "oil"
@@ -185,12 +190,7 @@ Stabilized extracts:
 	// Пустой экстракт не должен занимать единственный радужный эффект носителя.
 	if(QDELETED(regencore))
 		return PROCESS_KILL
-	var/mob/living/carbon/human/holder = get_held_mob()
-	if(!istype(holder) || holder.has_status_effect(/datum/status_effect/stabilized/rainbow))
-		return
-	linked_effect = holder.apply_status_effect(/datum/status_effect/stabilized/rainbow, src)
-	if(linked_effect)
-		return PROCESS_KILL
+	return ..()
 
 /obj/item/slimecross/stabilized/rainbow/examine(mob/user)
 	. = ..()

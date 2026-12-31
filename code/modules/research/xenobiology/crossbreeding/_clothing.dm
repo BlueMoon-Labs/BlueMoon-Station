@@ -156,17 +156,52 @@ Slimecrossing Armor
 
 /obj/item/clothing/suit/armor/heavy/adamantine
 	name = "adamantine armor"
-	desc = "Полный комплект адамантиновых пластинчатых доспехов. Впечатляюще устойчив к повреждениям, но весит примерно столько же, сколько и вы."
+	desc = "Массивные адамантиновые латы. В них тяжело двигаться даже с красным стабилизированным экстрактом."
 	icon_state = "adamsuit"
 	item_state = "adamsuit"
 	flags_inv = NONE
 	obj_flags = IMMUTABLE_SLOW
-	slowdown = 1 // Статичное замедление: пешие модификаторы скорости его не перебивают, джетпак не считается
-	var/hit_reflect_chance = 10 // Citadel Change: because 40% chance of bouncing lasers back into peoples faces isn't good.
+	slowdown = 0 // Штраф учитывается отдельно от общего замедления экипировки.
 	armor_type = /datum/armor/adamantine
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_SNEK_TAURIC
+	var/hit_reflect_chance = 10
+
+/obj/item/clothing/suit/armor/heavy/adamantine/equipped(mob/user, slot, initial = FALSE)
+	. = ..()
+	if(slot != ITEM_SLOT_OCLOTHING)
+		return
+	user.add_movespeed_modifier(/datum/movespeed_modifier/adamantine_armor)
+	// При удалении надетой брони dropped() пропускается, но сигнал снятия приходит.
+	RegisterSignal(user, COMSIG_MOB_UNEQUIPPED_ITEM, PROC_REF(on_unequipped), override = TRUE)
+
+/obj/item/clothing/suit/armor/heavy/adamantine/proc/on_unequipped(mob/user, obj/item/removed_item)
+	SIGNAL_HANDLER
+	if(removed_item != src)
+		return
+	UnregisterSignal(user, COMSIG_MOB_UNEQUIPPED_ITEM)
+	user.remove_movespeed_modifier(/datum/movespeed_modifier/adamantine_armor)
 
 /obj/item/clothing/suit/armor/heavy/adamantine/run_block(mob/living/owner, atom/object, damage, attack_text, attack_type, armour_penetration, mob/attacker, def_zone, final_block_chance, list/block_return)
 	if(is_energy_reflectable_projectile(object) && prob(hit_reflect_chance))
 		return BLOCK_SUCCESS | BLOCK_REDIRECTED | BLOCK_SHOULD_REDIRECT | BLOCK_PHYSICAL_INTERNAL
 	return ..()
+
+/datum/movespeed_modifier/adamantine_armor
+	flags = IGNORE_NOSLOW
+	blacklisted_movetypes = FLOATING|FLYING
+	priority = INFINITY
+	multiplicative_slowdown = 1
+
+// После спринта и прочих ускорений прибавляем вес лат как минимум к базовой задержке бега.
+/datum/movespeed_modifier/adamantine_armor/apply_multiplicative(existing, mob/target)
+	return max(existing, CONFIG_GET(number/movedelay/run_delay)) + multiplicative_slowdown
+
+/obj/item/clothing/head/helmet/adamantine
+	name = "adamantine helmet"
+	desc = "Цельный адамантиновый шлем. Под гранёным забралом мерцает узкая полоска голубого света."
+	icon_state = "adamhelm"
+	item_state = "adamhelm"
+	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE|HIDEHAIR|HIDESNOUT
+	flags_cover = HEADCOVERSEYES|HEADCOVERSMOUTH
+	armor_type = /datum/armor/adamantine
+	dog_fashion = null

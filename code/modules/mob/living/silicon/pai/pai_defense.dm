@@ -24,7 +24,7 @@
 			fold_in(force = 1)
 			DefaultCombatKnockdown(400)
 		if(3)
-			take_holo_damage(severity * 50)
+			take_holo_damage(EXPLOSION_DAMAGE_FOR(src, severity * 50))
 			fold_in(force = 1)
 			DefaultCombatKnockdown(200)
 

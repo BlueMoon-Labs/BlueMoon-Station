@@ -1,3 +1,13 @@
+/mob/living/silicon/ai/proc/describe_broadcast(list/examine_lines)
+	var/datum/mind/operator = mind || deployed_shell?.mind
+	if(stat == DEAD || !operator)
+		return
+	examine_lines += span_notice("Трансляция ИИ: <b>[html_encode(name)]</b>.")
+	if(operator.silicon_flavor_text)
+		examine_lines += span_notice(format_flavor_for_tgui(operator.silicon_flavor_text))
+	if(tempflavor)
+		examine_lines += span_notice(format_flavor_for_tgui(tempflavor))
+
 /mob/living/silicon/ai/examine(mob/user)
 	. = list("<span class='info'>This is [icon2html(src, user)] <EM>[src]</EM>!")
 	if (stat == DEAD)

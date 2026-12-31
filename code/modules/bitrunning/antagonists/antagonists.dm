@@ -156,6 +156,7 @@
 		officer_uniform.has_sensor = NO_SENSORS
 		officer_uniform.sensor_mode = SENSOR_OFF
 		officer_uniform.sensor_mode_intended = SENSOR_OFF
+		officer_uniform.refresh_wearer_sensors()
 
 /datum/antagonist/bitrunning_glitch/cyber_tac
 	name = ROLE_CYBER_TAC

@@ -103,4 +103,5 @@
 			adjustBruteLoss(40)
 
 /mob/living/simple_animal/hostile/megafauna/wave_ex_act(power, datum/wave_explosion/explosion, dir)
-	adjustBruteLoss(EXPLOSION_POWER_STANDARD_SCALE_MOB_DAMAGE(power, explosion.mob_damage_mod) / 3)
+	adjustBruteLoss(explosion.mob_damage_for(src, power) / 3)
+	return power

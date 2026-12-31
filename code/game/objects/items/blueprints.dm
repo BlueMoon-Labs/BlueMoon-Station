@@ -8,36 +8,34 @@
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "blueprints"
 	attack_verb = list("attacked", "bapped", "hit")
-	var/fluffnotice = "Nobody's gonna read this stuff!"
+	var/fluffnotice = "Всё равно никто это не читает!"
 	var/in_use = FALSE
 
 /obj/item/areaeditor/attack_self(mob/user)
 	add_fingerprint(user)
-	. = "<BODY><HTML><head><meta http-equiv='Content-Type' content='text/html; charset=utf-8'>\
-				<title>[src]</title></head> \
-				<h2>[station_name()] [src.name]</h2> \
-				<small>[fluffnotice]</small><hr>"
-	switch(get_area_type())
-		if(AREA_SPACE)
-			. += "<p>According to the [src.name], you are now in an unclaimed territory.</p>"
-		if(AREA_SPECIAL)
-			. += "<p>This place is not noted on the [src.name].</p>"
-	. += "<p><a href='?src=[REF(src)];create_area=1'>Create or modify an existing area</a></p>"
+	ui_interact(user)
 
+/obj/item/areaeditor/ui_interact(mob/user, datum/tgui/ui)
+	open_simple_menu(user, ui, name)
 
-/obj/item/areaeditor/Topic(href, href_list)
+/obj/item/areaeditor/ui_data(mob/user)
+	var/area/current_area = get_area(user)
+	return list("sections" = list(tgui_menu_section(station_name(), list(
+		tgui_menu_row("Текущая область", current_area.name, list(tgui_menu_button("Создать или изменить область", "create_area")))
+	), "[fluffnotice]\n[get_area_type(current_area) == AREA_SPACE ? "Эта территория ещё не зарегистрирована." : (get_area_type(current_area) == AREA_SPECIAL ? "Эта область не отмечена на чертежах." : "")]")))
+
+/obj/item/areaeditor/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
 		return TRUE
 	if(!usr.canUseTopic(src))
-		usr << browse(null, "window=blueprints")
 		return TRUE
-	if(href_list["create_area"])
+	if(action == "create_area")
 		if(in_use)
 			return
 		in_use = TRUE
 		create_area(usr)
 		in_use = FALSE
-	updateUsrDialog()
+		return TRUE
 
 //Station blueprints!!!
 /obj/item/areaeditor/blueprints
@@ -45,7 +43,7 @@
 	desc = "Чертежи станции. На них штамп \"Секретно\" и несколько кофейных пятен."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "blueprints"
-	fluffnotice = "Property of Nanotrasen. For heads of staff only. Store in high-secure storage."
+	fluffnotice = "Собственность Nanotrasen. Только для руководителей отделов. Хранить в защищённом месте."
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	var/list/image/showing = list()
 	var/client/viewing
@@ -57,37 +55,40 @@
 	return ..()
 
 
-/obj/item/areaeditor/blueprints/attack_self(mob/user)
+/obj/item/areaeditor/blueprints/ui_data(mob/user)
 	. = ..()
+	var/list/rows = list()
 	if(!legend)
 		var/area/A = get_area(user)
-		if(get_area_type() == AREA_STATION)
-			. += "<p>According to \the [src], you are now in <b>\"[html_encode(A.name)]\"</b>.</p>"
-			. += "<p><a href='?src=[REF(src)];edit_area=1'>Change area name</a></p>"
-		. += "<p><a href='?src=[REF(src)];view_legend=1'>View wire colour legend</a></p>"
-		if(!viewing)
-			. += "<p><a href='?src=[REF(src)];view_blueprints=1'>View structural data</a></p>"
-		else
-			. += "<p><a href='?src=[REF(src)];refresh=1'>Refresh structural data</a></p>"
-			. += "<p><a href='?src=[REF(src)];hide_blueprints=1'>Hide structural data</a></p>"
+		if(get_area_type(A) == AREA_STATION)
+			rows += list(tgui_menu_row("Область", A.name, list(tgui_menu_button("Переименовать", "edit_area"))))
+		rows += list(tgui_menu_row("Легенда проводов", null, list(tgui_menu_button("Открыть", "view_legend"))))
+		rows += list(tgui_menu_row("Структурные данные", viewing == user.client ? "Показаны" : "Скрыты", list(
+			tgui_menu_button("Показать / обновить", "view_blueprints"),
+			tgui_menu_button("Скрыть", "hide_blueprints", disabled = viewing != user.client)
+		)))
 	else
 		if(legend == TRUE)
-			. += "<a href='?src=[REF(src)];exit_legend=1'><< Back</a>"
-			. += view_wire_devices(user);
+			rows += list(tgui_menu_row("Навигация", null, list(tgui_menu_button("Назад", "exit_legend"))))
+			for(var/wireset in GLOB.wire_color_directory)
+				rows += list(tgui_menu_row(GLOB.wire_name_directory[wireset], null, list(tgui_menu_button("Посмотреть", "view_wireset", list("wireset" = "[wireset]")))))
 		else
-			//legend is a wireset
-			. += "<a href='?src=[REF(src)];view_legend=1'><< Back</a>"
-			. += view_wire_set(user, legend)
-	var/datum/browser/popup = new(user, "blueprints", "[src]", 700, 500)
-	popup.set_content(.)
-	popup.open()
-	onclose(user, "blueprints")
+			rows += list(tgui_menu_row("Навигация", null, list(tgui_menu_button("Назад", "view_legend"))))
+			for(var/wireset in GLOB.wire_color_directory)
+				if("[wireset]" != legend)
+					continue
+				var/list/wire_colors = GLOB.wire_color_directory[wireset]
+				for(var/color in wire_colors)
+					var/wire_name = wire_colors[color]
+					if(!findtext(wire_name, WIRE_DUD_PREFIX))
+						rows += list(tgui_menu_row(color, wire_name))
+	.["sections"] += list(tgui_menu_section("Чертежи станции", rows))
 
 
-/obj/item/areaeditor/blueprints/Topic(href, href_list)
+/obj/item/areaeditor/blueprints/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
-		return
-	if(href_list["edit_area"])
+		return TRUE
+	if(action == "edit_area")
 		if(get_area_type()!=AREA_STATION)
 			return
 		if(in_use)
@@ -95,21 +96,25 @@
 		in_use = TRUE
 		edit_area()
 		in_use = FALSE
-	if(href_list["exit_legend"])
+	if(action == "exit_legend")
 		legend = FALSE;
-	if(href_list["view_legend"])
+	if(action == "view_legend")
 		legend = TRUE;
-	if(href_list["view_wireset"])
-		legend = href_list["view_wireset"];
-	if(href_list["view_blueprints"])
-		set_viewer(usr, "<span class='notice'>You flip the blueprints over to view the complex information diagram.</span>")
-	if(href_list["hide_blueprints"])
-		clear_viewer(usr,"<span class='notice'>You flip the blueprints over to view the simple information diagram.</span>")
-	if(href_list["refresh"])
-		clear_viewer(usr)
+	if(action == "view_wireset")
+		for(var/wireset in GLOB.wire_color_directory)
+			if("[wireset]" == params["wireset"])
+				legend = params["wireset"]
+				break
+	if(action == "view_blueprints")
 		set_viewer(usr)
+	if(action == "hide_blueprints" && viewing == usr.client)
+		clear_viewer(usr)
+	return TRUE
 
-	attack_self(usr) //this is not the proper way, but neither of the old update procs work! it's too ancient and I'm tired shush.
+/obj/item/areaeditor/blueprints/ui_close(mob/user)
+	if(viewing == user.client)
+		clear_viewer(user)
+	return ..()
 
 /obj/item/areaeditor/blueprints/proc/get_images(turf/T, viewsize)
 	. = list()
@@ -170,30 +175,12 @@
 			return AREA_SPECIAL
 	return AREA_STATION
 
-/obj/item/areaeditor/blueprints/proc/view_wire_devices(mob/user)
-	var/message = "<br>You examine the wire legend.<br>"
-	for(var/wireset in GLOB.wire_color_directory)
-		message += "<br><a href='?src=[REF(src)];view_wireset=[wireset]'>[GLOB.wire_name_directory[wireset]]</a>"
-	message += "</p>"
-	return message
-
-/obj/item/areaeditor/blueprints/proc/view_wire_set(mob/user, wireset)
-	//for some reason you can't use wireset directly as a derefencer so this is the next best :/
-	for(var/device in GLOB.wire_color_directory)
-		if("[device]" == wireset)	//I know... don't change it...
-			var/message = "<p><b>[GLOB.wire_name_directory[device]]:</b>"
-			for(var/Col in GLOB.wire_color_directory[device])
-				var/wire_name = GLOB.wire_color_directory[device][Col]
-				if(!findtext(wire_name, WIRE_DUD_PREFIX))	//don't show duds
-					message += "<p><span style='color: [Col]'>[Col]</span>: [wire_name]</p>"
-			message += "</p>"
-			return message
-	return ""
-
 /obj/item/areaeditor/proc/edit_area()
 	var/area/A = get_area(usr)
 	var/prevname = "[A.name]"
-	var/str = stripped_input(usr,"New area name:", "Area Creation", "", MAX_NAME_LEN)
+	var/str = tgui_input_text(usr, "Введите новое название области.", "Переименование области", "", MAX_NAME_LEN, encode = TRUE)
+	if(QDELETED(src) || !usr.canUseTopic(src) || get_area(usr) != A || get_area_type(A) != AREA_STATION)
+		return
 	if(!str || !length(str) || str==prevname) //cancel
 		return
 	if(length(str) > 50)
@@ -234,4 +221,4 @@
 	desc = "Цифровая копия чертежей станции, хранящаяся в вашей памяти."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "blueprints"
-	fluffnotice = "Intellectual Property of Nanotrasen. For use in engineering cyborgs only. Wipe from memory upon departure from the station."
+	fluffnotice = "Интеллектуальная собственность Nanotrasen. Только для инженерных киборгов. Удалить из памяти при покидании станции."

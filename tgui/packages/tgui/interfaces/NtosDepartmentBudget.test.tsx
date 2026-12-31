@@ -382,16 +382,28 @@ describe('NtosDepartmentBudget', () => {
     expect(ordersItself({ ...data, department: { ...base.department!, balance: 1500, reserve: 800 } }, { staple: 1 }, 800)).toBe(false);
   });
 
-  test('заказ главы: недостающее до доли цены доплатит излишек снабжения, больше доли или без излишка - нет', () => {
+  test('заказ главы: бюджет снабжения покрывает всю недостачу, но не уходит в минус', () => {
     const department = { ...base.department!, id: 'SEC', balance: 600, cargo_spare: 500 };
-    const data = { ...base, surplus_topup_share: 50, department } as BudgetData;
+    const data = { ...base, department } as BudgetData;
     expect(surplusTopup(data, 1000)).toBe(400);
-    expect(orderTooltip(data, 1000)!.replace(/\u00a0/g, ' ')).toBe('В бюджете 600 кр.: недостающие 400 кр. доплатит излишек снабжения');
-    expect(surplusTopup({ ...data, department: { ...department, balance: 400 } }, 1000)).toBe(0);
+    expect(orderTooltip(data, 1000)!.replace(/\u00a0/g, ' ')).toBe('В бюджете 600 кр.: недостающие 400 кр. доплатит бюджет снабжения');
+    expect(surplusTopup({ ...data, department: { ...department, balance: 0, cargo_spare: 1000 } }, 1000)).toBe(1000);
+    expect(surplusTopup({ ...data, department: { ...department, balance: 400, cargo_spare: 600 } }, 1000)).toBe(600);
     expect(surplusTopup({ ...data, department: { ...department, cargo_spare: 300 } }, 1000)).toBe(0);
-    expect(orderTooltip({ ...data, department: { ...department, cargo_spare: 300 } }, 1000)!.replace(/\u00a0/g, ' ')).toContain('доплачивает до 50% цены, сейчас свободно 300 кр.');
+    expect(orderTooltip({ ...data, department: { ...department, cargo_spare: 300 } }, 1000)!.replace(/\u00a0/g, ' ')).toContain('покрывает всю недостачу, сейчас доступно 300 кр.');
     expect(surplusTopup({ ...data, department: { ...department, id: 'CAR' } }, 1000)).toBe(0);
     expect(orderTooltip(data, 500)).toBeUndefined();
+  });
+
+  test('консоль бюджета: сотрудник не переключает отдел и не решает заявки', () => {
+    const ui = setup({ can_manage: 0, is_staff: 1, can_switch: 0, staff: [], requests: [{ ...base.requests![0], can_decide: 0 }] }, true);
+    expect(ui.queryByText('Наука')).toBeNull();
+    fireEvent.click(ui.getByText('Заявки'));
+    expect(ui.queryByText('Одобрить')).toBeNull();
+    expect(ui.queryByText('Отклонить')).toBeNull();
+    fireEvent.click(ui.getByText('Обзор'));
+    expect(ui.queryByText('Премия')).toBeNull();
+    expect(ui.queryByText('Запросить')).toBeNull();
   });
 
   test('на что тратить бюджет: советы и "нужно сейчас" с кнопкой', () => {
@@ -450,6 +462,24 @@ describe('NtosDepartmentBudget', () => {
     expect(text(empty.container)).not.toContain('Скупка для отдела');
   });
 
+  test.each([
+    { id: 'MED', balance: 600, cargo_spare: 1600, canBuy: true },
+    { id: 'MED', balance: 0, cargo_spare: 2200, canBuy: true },
+    { id: 'MED', balance: 600, cargo_spare: 1599, canBuy: false },
+    { id: 'MED', balance: 600, cargo_spare: 0, canBuy: false },
+    { id: 'MED', balance: 2200, cargo_spare: 0, canBuy: true },
+    { id: 'CAR', balance: 600, cargo_spare: 1600, canBuy: false },
+  ])('пачка за 2200: отдел $id, баланс $balance, доплата $cargo_spare, покупка $canBuy', ({ id, balance, cargo_spare, canBuy }) => {
+    const ui = setup({
+      department: { ...base.department!, id, balance, cargo_spare },
+      bundles: [{ uid: 4, partner: 'Вей-Мед', packs: ['Medical Supplies Crate'], full_value: 3000, price: 2200, discount: 27, left: 600, can_budget: 1 }],
+    });
+    const button = ui.getByText('Купить пачку');
+    expect(button.closest('.Button')?.classList.contains('Button--disabled')).toBe(!canBuy);
+    fireEvent.click(button);
+    expect(sent(ui.topic, 'buy_bundle')).toEqual(canBuy ? [{ uid: 4 }] : []);
+  });
+
   test('грант не нужен, когда бюджет на уровне', () => {
     const { container } = setup({ department: { ...base.department!, grant: 0 } });
     expect(text(container)).toContain('не нужен: бюджет не ниже 9 600 кр.');
@@ -500,7 +530,8 @@ describe('NtosDepartmentBudget', () => {
     const content = text(container);
     expect(content).toContain('Решает сейчас');
     expect(content).toContain('Ждёт 12 мин. Решает ИИ; через 8 мин. без решения перейдёт и начальнику снабжения.');
-    expect(content).toContain('Решают глава отдела, ГП и капитан');
+    expect(content).toContain('Любой сотрудник станции может одобрить или отклонить заявку на консоли снабжения, но не в бюджете отдела.');
+    expect(content).toContain('Здесь решают глава отдела, ГП и капитан');
     fireEvent.click(getByText('Копить'));
     expect(sent(topic, 'set_goal')).toEqual([{ pack: '/datum/supply_pack/medical/surgery' }]);
   });

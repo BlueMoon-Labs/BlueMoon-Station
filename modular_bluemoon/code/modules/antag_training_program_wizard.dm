@@ -160,7 +160,7 @@ GLOBAL_LIST_INIT(antag_training_closed_spellbook_entries, list(
 	var/datum/antag_training_exercise/exercise = /datum/antag_training_exercise/drill/wizard_fireball
 	return jointext(list(
 		span_boldnotice("Тренировка мага Федерации."),
-		span_notice("Книга заклинаний в руке: [initial(book_type.uses)] очков. Кнопка Refund возвращает очки за выученное заклинание в любом месте полигона, в раунде - только в логове Федерации. На полигоне книга открыта целиком, в раунде часть позиций появляется лишь при высокой угрозе смены. Большинство заклинаний требует мантию и шляпу."),
+		span_notice("Книга заклинаний в руке: [initial(book_type.uses)] очков. Кнопка «Вернуть» возвращает очки за выученное заклинание в любом месте полигона, в раунде - только в логове Федерации. На полигоне книга открыта целиком, в раунде часть позиций появляется лишь при высокой угрозе смены. Большинство заклинаний требует мантию и шляпу."),
 		span_notice("В учебной книге нет ритуалов, контракта ученика, колоды стража, камней душ, шара провидения, свистка, бутылок с демонами, Bind Soul, Alive bones, ядерного посоха, посохов и жезлов превращения: они зовут призраков или действуют на станцию и раунд."),
 		span_notice("Свиток телепортации и заклинание Teleport переносят по зонам полигона, в раунде - по отсекам станции. Стержень Rod Form на полигоне живёт не дольше [DisplayTimeText(ANTAG_TRAINING_ROD_LIFETIME)] и у края арены отпускает мага."),
 		span_notice("«Пульт полигона», раздел «Моя роль»: пополнить очки книги, новый свиток и манекен для заклинаний."),
@@ -211,12 +211,14 @@ GLOBAL_LIST_INIT(antag_training_closed_spellbook_entries, list(
 		categories |= entry.category
 	tab = categories[1]
 
-/obj/item/spellbook/training/Topic(href, href_list)
+/obj/item/spellbook/training/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	var/points_before = uses
 	var/mob/buyer = usr
 	. = ..()
-	if(href_list["buy"] && uses < points_before && ismob(buyer))
-		SEND_SIGNAL(buyer, COMSIG_ANTAG_TRAINING_SPELL_LEARNED, entries[text2num(href_list["buy"])])
+	if(action == "buy" && uses < points_before && !QDELETED(buyer))
+		var/datum/spellbook_entry/entry = locate(params["ref"]) in entries
+		if(entry && !istype(entry, /datum/spellbook_entry/item))
+			SEND_SIGNAL(buyer, COMSIG_ANTAG_TRAINING_SPELL_LEARNED, entry)
 
 /obj/item/teleportation_scroll/training
 	desc = "Учебный свиток телепортации: переносит в выбранную зону тренировочного полигона."
@@ -321,7 +323,7 @@ GLOBAL_LIST_INIT(antag_training_closed_spellbook_entries, list(
 /// Цель в крите раньше, чем выучено заклинание: шаг 2 не узнает, чем её свалили.
 /datum/antag_training_exercise_step/drill/checked/wizard_learn
 	name = "Выучите заклинание-снаряд в книге"
-	hint = "Откройте книгу заклинаний в руке, вкладка Offensive, и нажмите Learn у Fireball: огненный шар появится кнопкой на панели действий. Lightning Bolt и Spell Cards тоже подойдут; Blink, Knock, Magic Missile, посохи и другие предметы из книги - нет. Цель пока не трогайте. Не хватает очков - «Пополнить очки» в «Моей роли»."
+	hint = "Откройте книгу заклинаний в руке, вкладку «Нападение», и нажмите «Выбрать» у Fireball: огненный шар появится кнопкой на панели действий. Lightning Bolt и Spell Cards тоже подойдут; Blink, Knock, Magic Missile, посохи и другие предметы из книги - нет. Цель пока не трогайте. Не хватает очков - «Пополнить очки» в «Моей роли»."
 	target_death = "цель погибла раньше, чем вы выучили заклинание"
 
 /datum/antag_training_exercise_step/drill/checked/wizard_learn/attach(datum/antag_training_exercise_run/owner)
@@ -338,7 +340,7 @@ GLOBAL_LIST_INIT(antag_training_closed_spellbook_entries, list(
 /datum/antag_training_exercise_step/drill/checked/wizard_learn/check()
 	var/mob/living/target = exercise_target()
 	if(target && target.health <= target.crit_threshold)
-		run.finish(FALSE, "цель свалена раньше, чем вы выучили заклинание в книге: сначала Learn, потом удар")
+		run.finish(FALSE, "цель свалена раньше, чем вы выучили заклинание в книге: сначала нажмите «Выбрать», потом атакуйте")
 	return FALSE
 
 /// Крит и смерть засчитываются, только если незадолго до них цель поймала снаряд заклинания участника.

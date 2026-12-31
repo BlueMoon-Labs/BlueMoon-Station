@@ -1,3 +1,42 @@
+// Повседневная одежда из лодаута SPLURT, адаптированная под местные модели персонажей.
+/obj/item/clothing/under/bm/akula_wetsuit
+	name = "Shoredress wetsuit"
+	desc = "Облегающий гидрокостюм фасона «Шордресс», популярного у акул. Контрастные полосы на груди и ногах помогают заметить пловца в воде."
+	icon_state = "akula_wetsuit"
+	item_state = "bl_suit"
+	can_adjust = FALSE
+
+/obj/item/clothing/under/bm/streetwear
+	name = "casual streetwear"
+	desc = "Свободная футболка с геометрическим принтом и потёртые синие джинсы."
+	icon_state = "streetwear"
+	item_state = "b_suit"
+	can_adjust = FALSE
+
+/obj/item/clothing/under/bm/striped_turtleneck
+	name = "striped turtleneck"
+	desc = "Мягкая водолазка в поперечную полоску и тёмные брюки с ремнём."
+	icon_state = "striped_turtleneck"
+	item_state = "gy_suit"
+	can_adjust = FALSE
+
+/obj/item/clothing/under/bm/striped_turtleneck/skirt
+	name = "striped skirtleneck"
+	desc = "Полосатая водолазка с высоким воротом и расклешённая чёрная юбка."
+	icon_state = "striped_skirtleneck"
+	item_state = "blackskirt"
+	body_parts_covered = CHEST|GROIN|ARMS
+	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON|USE_TAUR_CLIP_MASK
+
+/obj/item/clothing/under/pants/high_waisted_jeans
+	name = "high waisted jeans"
+	desc = "Светлые джинсы с высокой талией, широким поясом и медной пуговицей."
+	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
+	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniforms.dmi'
+	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/uniforms_digi.dmi'
+	icon_state = "high_waisted_jeans"
+	item_state = "b_suit"
+
 /obj/item/clothing/under/bm/gift_ribbon
 	name = "Gift ribbon"
 	desc = "Ты знаешь, как этим пользоваться, верно? Знаешь... да?"

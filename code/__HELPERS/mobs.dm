@@ -98,19 +98,19 @@
 
 	//CIT CHANGES - genitals and such
 	if(!GLOB.cock_shapes_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/penis, GLOB.cock_shapes_list)
+		init_sprite_accessory_subtypes(/datum/sprite_accessory/genitals/penis, GLOB.cock_shapes_list)
 	if(!GLOB.balls_shapes_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/testicles, GLOB.balls_shapes_list)
+		init_sprite_accessory_subtypes(/datum/sprite_accessory/genitals/testicles, GLOB.balls_shapes_list)
 	if(!GLOB.vagina_shapes_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/vagina, GLOB.vagina_shapes_list)
+		init_sprite_accessory_subtypes(/datum/sprite_accessory/genitals/vagina, GLOB.vagina_shapes_list)
 	if(!GLOB.breasts_shapes_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/breasts, GLOB.breasts_shapes_list)
+		init_sprite_accessory_subtypes(/datum/sprite_accessory/genitals/breasts, GLOB.breasts_shapes_list)
 	if(!GLOB.butt_shapes_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/butt, GLOB.butt_shapes_list)
+		init_sprite_accessory_subtypes(/datum/sprite_accessory/genitals/butt, GLOB.butt_shapes_list)
 	if(!GLOB.belly_shapes_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/belly, GLOB.belly_shapes_list)
+		init_sprite_accessory_subtypes(/datum/sprite_accessory/genitals/belly, GLOB.belly_shapes_list)
 	if(!GLOB.anus_shapes_list.len)
-		init_sprite_accessory_subtypes(/datum/sprite_accessory/anus, GLOB.anus_shapes_list)
+		init_sprite_accessory_subtypes(/datum/sprite_accessory/genitals/anus, GLOB.anus_shapes_list)
 	if(!GLOB.ipc_screens_list.len)
 		init_sprite_accessory_subtypes(/datum/sprite_accessory/screen, GLOB.ipc_screens_list)
 	if(!GLOB.ipc_antennas_list.len)
@@ -479,7 +479,7 @@ GLOBAL_LIST_EMPTY(species_datums)
 
 // Displays a message in deadchat, sent by source. source is not linkified, message is, to avoid stuff like character names to be linkified.
 // Automatically gives the class deadsay to the whole message (message + source)
-/proc/deadchat_broadcast(message, source=null, mob/follow_target=null, turf/turf_target=null, speaker_key=null, message_type=DEADCHAT_REGULAR, admin_only=FALSE)
+/proc/deadchat_broadcast(message, source=null, mob/follow_target=null, turf/turf_target=null, speaker_key=null, message_type=DEADCHAT_REGULAR, admin_only=FALSE, runechat_message=null)
 	message = span_deadsay("[source][span_linkify(message)]")
 #ifdef UNIT_TESTS
 	if(GLOB.unit_test_deadchat_messages)
@@ -492,6 +492,11 @@ GLOBAL_LIST_EMPTY(species_datums)
 			training_source = follow_target
 		else if(is_antag_training_atom(turf_target))
 			training_source = turf_target
+
+	// Рунчат дедчата доступен только соседним призракам; обычные фильтры получателей применяются ниже.
+	var/list/runechat_viewers
+	if(runechat_message && isobserver(follow_target))
+		runechat_viewers = get_hearers_in_view(DEFAULT_MESSAGE_RANGE, follow_target, SPATIAL_GRID_CONTENTS_TYPE_CLIENTS, include_relays = FALSE)
 
 	for(var/mob/M in GLOB.player_list)
 		var/chat_toggles = TOGGLES_DEFAULT_CHAT
@@ -533,6 +538,8 @@ GLOBAL_LIST_EMPTY(species_datums)
 					continue
 
 		if(isobserver(M))
+			if(M.client?.prefs?.chat_on_map && LAZYFIND(runechat_viewers, M) && follow_target.invisibility <= M.see_invisible)
+				M.create_chat_message(follow_target, raw_message = runechat_message, spans = list("deadsay"))
 			var/rendered_message = message
 
 			if(follow_target)

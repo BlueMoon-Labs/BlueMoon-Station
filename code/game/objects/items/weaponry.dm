@@ -920,11 +920,22 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 	attack_verb = list("smacked", "whacked", "slammed", "smashed")
 	///The vehicle counterpart for the board
 	var/board_item_type = /obj/vehicle/ridden/scooter/skateboard
+	// Сохранённые параметры езды после подбора; новая доска использует скорость своего типа.
+	var/board_move_delay
+	var/speed_potion_move_delay = INFINITY
 
 /obj/item/melee/skateboard/attack_self(mob/user)
 	if(!user.canUseTopic(src, TRUE, FALSE, TRUE))
 		return
 	var/obj/vehicle/ridden/scooter/skateboard/S = new board_item_type(get_turf(user))//this probably has fucky interactions with telekinesis but for the record it wasn't my fault
+	// Восстанавливаем улучшение после Initialize(), до посадки водителя.
+	var/datum/component/riding/riding = S.GetComponent(/datum/component/riding)
+	if(!isnull(board_move_delay))
+		riding.vehicle_move_delay = board_move_delay
+	riding.speed_potion_move_delay = speed_potion_move_delay
+	if(obj_flags & SPEED_POTION_EFFECT)
+		S.obj_flags |= SPEED_POTION_EFFECT
+		S.add_atom_colour(atom_colours?[FIXED_COLOUR_PRIORITY], FIXED_COLOUR_PRIORITY)
 	S.buckle_mob(user)
 	qdel(src)
 

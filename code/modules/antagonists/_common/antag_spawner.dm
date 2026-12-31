@@ -20,57 +20,50 @@
 	icon_state ="scroll2"
 
 /obj/item/antag_spawner/contract/attack_self(mob/user)
-	user.set_machine(src)
-	var/dat
-	if(used)
-		dat = "<B>You have already summoned your apprentice.</B><BR>"
-	else
-		dat = "<B>Contract of Apprenticeship:</B><BR>"
-		dat += "<I>Using this contract, you may summon an apprentice to aid you on your mission.</I><BR>"
-		dat += "<I>If you are unable to establish contact with your apprentice, you can feed the contract back to the spellbook to refund your points.</I><BR>"
-		dat += "<B>Which school of magic is your apprentice studying?:</B><BR>"
-		dat += "<A href='byond://?src=[REF(src)];school=[APPRENTICE_DESTRUCTION]'>Destruction</A><BR>"
-		dat += "<I>Your apprentice is skilled in offensive magic. They know Magic Missile and Fireball.</I><BR>"
-		dat += "<A href='byond://?src=[REF(src)];school=[APPRENTICE_BLUESPACE]'>Bluespace Manipulation</A><BR>"
-		dat += "<I>Your apprentice is able to defy physics, melting through solid objects and travelling great distances in the blink of an eye. They know Teleport and Ethereal Jaunt.</I><BR>"
-		dat += "<A href='byond://?src=[REF(src)];school=[APPRENTICE_HEALING]'>Healing</A><BR>"
-		dat += "<I>Your apprentice is training to cast spells that will aid your survival. They know Forcewall and Charge and come with a Staff of Healing.</I><BR>"
-		dat += "<A href='byond://?src=[REF(src)];school=[APPRENTICE_ROBELESS]'>Robeless</A><BR>"
-		dat += "<I>Your apprentice is training to cast spells without their robes. They know Knock and Mindswap.</I><BR>"
-		dat += "<A href='byond://?src=[REF(src)];school=[APPRENTICE_MARTIAL]'>Martial Artist</a><BR>"
-		dat += "<I>Your apprentice is training in ancient martial arts. They know an Inner Mantra and the Nuclear Fist technique.</I><BR>"
-	var/datum/browser/popup = new(user, "radio", "Contract")
-	popup.set_content(dat)
-	popup.open()
-	return
+	ui_interact(user)
 
-/obj/item/antag_spawner/contract/Topic(href, href_list)
-	..()
-	var/mob/living/carbon/human/H = usr
+/obj/item/antag_spawner/contract/ui_interact(mob/user, datum/tgui/ui)
+	open_simple_menu(user, ui, "Договор ученичества")
 
-	if(H.stat || H.restrained())
+/obj/item/antag_spawner/contract/ui_data(mob/user)
+	return list("sections" = list(tgui_menu_section("Школа магии", list(
+		tgui_menu_row("Разрушение", "Магические снаряды и огненный шар.", list(tgui_menu_button("Призвать", "summon", list("school" = APPRENTICE_DESTRUCTION), used))),
+		tgui_menu_row("Блюспейс", "Телепортация и эфирное путешествие.", list(tgui_menu_button("Призвать", "summon", list("school" = APPRENTICE_BLUESPACE), used))),
+		tgui_menu_row("Исцеление", "Силовая стена, заряд и посох исцеления.", list(tgui_menu_button("Призвать", "summon", list("school" = APPRENTICE_HEALING), used))),
+		tgui_menu_row("Без мантии", "Открытие замков и обмен разумом без магических одежд.", list(tgui_menu_button("Призвать", "summon", list("school" = APPRENTICE_ROBELESS), used))),
+		tgui_menu_row("Боевые искусства", "Внутренняя мантра и ядерный кулак.", list(tgui_menu_button("Призвать", "summon", list("school" = APPRENTICE_MARTIAL), used)))
+	), used ? "Ученик уже призван." : "Если ученик не ответит, попробуйте позже или верните договор в книгу заклинаний для возврата очков.")))
+
+/obj/item/antag_spawner/contract/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(..())
 		return
+	if(action != "summon" || !(params["school"] in list(APPRENTICE_DESTRUCTION, APPRENTICE_BLUESPACE, APPRENTICE_HEALING, APPRENTICE_ROBELESS, APPRENTICE_MARTIAL)))
+		return
+	var/mob/living/carbon/human/H = usr
 	if(!ishuman(H))
 		return TRUE
+	if(H.stat || H.restrained() || !H.canUseTopic(src))
+		return
 
 	if(loc == H || (in_range(src, H) && isturf(loc)))
 		H.set_machine(src)
-		if(href_list["school"])
+		if(params["school"])
 			if(used)
-				to_chat(H, "You already used this contract!")
+				to_chat(H, span_warning("Этот договор уже использован!"))
 				return
-			var/list/candidates = pollCandidatesForMob("Do you want to play as a wizard's [href_list["school"]] apprentice?", ROLE_WIZARD, null, ROLE_WIZARD, 150, src, ignore_category = POLL_IGNORE_WIZARD)
+			var/list/candidates = pollCandidatesForMob("Хотите сыграть за ученика волшебника (школа: [params["school"]])?", ROLE_WIZARD, null, ROLE_WIZARD, 150, src, ignore_category = POLL_IGNORE_WIZARD)
 			if(LAZYLEN(candidates))
-				if(QDELETED(src))
+				if(QDELETED(src) || QDELETED(H) || !H.canUseTopic(src) || H.stat || H.restrained())
 					return
 				if(used)
-					to_chat(H, "You already used this contract!")
+					to_chat(H, span_warning("Этот договор уже использован!"))
 					return
 				used = TRUE
 				var/mob/dead/observer/C = pick(candidates)
-				spawn_antag(C.client, get_turf(src), href_list["school"],H.mind)
+				spawn_antag(C.client, get_turf(src), params["school"], H.mind)
 			else
-				to_chat(H, "Unable to reach your apprentice! You can either attack the spellbook with the contract to refund your points, or wait and try again later.")
+				to_chat(H, span_warning("Ученик не ответил! Верните договор в книгу заклинаний для возврата очков или попробуйте позже."))
+	return TRUE
 
 /obj/item/antag_spawner/contract/spawn_antag(client/C, turf/T, kind ,datum/mind/user)
 	new /obj/effect/particle_effect/smoke(T)

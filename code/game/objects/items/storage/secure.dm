@@ -79,28 +79,37 @@
 	return ..()
 
 /obj/item/storage/secure/attack_self(mob/user)
-	var/locked = SEND_SIGNAL(src, COMSIG_IS_STORAGE_LOCKED)
-	user.set_machine(src)
-	var/dat = text("<TT><B>[]</B><BR>\n\nLock Status: []",src, (locked ? "LOCKED" : "UNLOCKED"))
-	var/message = "Code"
-	if ((l_set == 0) && (!l_setshort))
-		dat += text("<p>\n<b>5-DIGIT PASSCODE NOT SET.<br>ENTER NEW PASSCODE.</b>")
-	if (l_setshort)
-		dat += text("<p>\n<font color=red><b>ALERT: MEMORY SYSTEM ERROR - 6040 201</b></font>")
-	message = text("[]", code)
-	if (!locked)
-		message = "*****"
-	dat += text("<HR>\n>[]<BR>\n<A href='?src=[REF(src)];type=1'>1</A>-<A href='?src=[REF(src)];type=2'>2</A>-<A href='?src=[REF(src)];type=3'>3</A><BR>\n<A href='?src=[REF(src)];type=4'>4</A>-<A href='?src=[REF(src)];type=5'>5</A>-<A href='?src=[REF(src)];type=6'>6</A><BR>\n<A href='?src=[REF(src)];type=7'>7</A>-<A href='?src=[REF(src)];type=8'>8</A>-<A href='?src=[REF(src)];type=9'>9</A><BR>\n<A href='?src=[REF(src)];type=R'>R</A>-<A href='?src=[REF(src)];type=0'>0</A>-<A href='?src=[REF(src)];type=E'>E</A><BR>\n</TT>", message)
-	var/datum/browser/popup = new(user, "caselock", "Lock", 300, 280)
-	popup.set_content(dat)
-	popup.open()
+	ui_interact(user)
 
-/obj/item/storage/secure/Topic(href, href_list)
-	..()
+/obj/item/storage/secure/ui_interact(mob/user, datum/tgui/ui)
+	open_simple_menu(user, ui, "Кодовый замок")
+
+/obj/item/storage/secure/ui_data(mob/user)
+	var/locked = SEND_SIGNAL(src, COMSIG_IS_STORAGE_LOCKED)
+	var/list/rows = list(tgui_menu_row("Состояние", locked ? "Закрыт" : "Открыт"), tgui_menu_row("Ввод", locked ? code : "*****"))
+	for(var/first in list(1, 4, 7))
+		var/list/buttons = list()
+		for(var/digit in first to first + 2)
+			buttons += list(tgui_menu_button("[digit]", "key", list("key" = "[digit]")))
+		rows += list(tgui_menu_row("", null, buttons))
+	rows += list(tgui_menu_row("", null, list(
+		tgui_menu_button("Сброс / закрыть", "key", list("key" = "R")),
+		tgui_menu_button("0", "key", list("key" = "0")),
+		tgui_menu_button("Ввод", "key", list("key" = "E"))
+	)))
+	var/notice = l_setshort ? "Ошибка системы памяти: 6040 201." : (!l_set ? "Задайте новый пятизначный код." : null)
+	return list("sections" = list(tgui_menu_section("Замок", rows, notice)))
+
+/obj/item/storage/secure/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(..())
+		return
 	if ((usr.stat || usr.restrained()) || (get_dist(src, usr) > 1))
 		return
-	if (href_list["type"])
-		if (href_list["type"] == "E")
+	var/key = params["key"]
+	if(action != "key" || !(key in list("0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "R", "E")))
+		return
+	if(key)
+		if(key == "E")
 			if ((l_set == 0) && (length(code) == 5) && (!l_setshort) && (code != "ERROR"))
 				l_code = code
 				l_set = 1
@@ -111,18 +120,17 @@
 			else
 				code = "ERROR"
 		else
-			if ((href_list["type"] == "R") && (!l_setshort))
+			if ((key == "R") && (!l_setshort))
 				SEND_SIGNAL(src, COMSIG_TRY_STORAGE_SET_LOCKSTATE, TRUE)
 				update_icon()
 				code = null
 				SEND_SIGNAL(src, COMSIG_TRY_STORAGE_HIDE_FROM, usr)
 			else
-				code += text("[]", sanitize_text(href_list["type"]))
+				code += key
 				if (length(code) > 5)
 					code = "ERROR"
 		add_fingerprint(usr)
-		attack_self(usr)
-	return
+	return TRUE
 
 
 // -----------------------------

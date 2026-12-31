@@ -135,12 +135,7 @@ GLOBAL_DATUM_INIT(crewmonitor_command, /datum/crewmonitor/command, new)
 		return
 	ui = SStgui.try_update_ui(user, src, ui)
 	if (!ui)
-		var/list/map_assets = list()
-		for(var/datum/minimap/floor_map as anything in SSminimaps.station_minimaps)
-			map_assets += "minimap-[floor_map.id].png"
-			if(floor_map.department_map_icon)
-				map_assets += "minimap-[floor_map.id]-departments.png"
-		SSassets.transport.send_assets(user, map_assets)
+		SSassets.transport.send_assets(user, SSminimaps.map_asset_names())
 		ui = new(user, src, "CrewConsole")
 		if(!ui.open())
 			qdel(ui)
@@ -149,6 +144,10 @@ GLOBAL_DATUM_INIT(crewmonitor_command, /datum/crewmonitor/command, new)
 /datum/crewmonitor/ui_assets(mob/user)
 	. = ..()
 	. += get_asset_datum(/datum/asset/spritesheet_batched/jobs)
+
+/datum/crewmonitor/update_minimap_assets(mob/user)
+	SSassets.transport.send_assets(user, SSminimaps.map_asset_names())
+	return TRUE
 
 /datum/crewmonitor/proc/get_job_icon(obj/item/card/id/card)
 	var/static/list/job_icon_states = make_associative(icon_states('icons/ui_icons/tgui/jobs.dmi'))
@@ -200,6 +199,13 @@ GLOBAL_DATUM_INIT(crewmonitor_command, /datum/crewmonitor/command, new)
 		maps_by_z["[level]"] = maps
 	return maps
 
+// Без нанитов обходим индекс напрямую. При объединении один носитель даёт одну запись.
+/datum/crewmonitor/proc/active_sensor_hosts()
+	var/list/nanite_hosts = SSnanites.nanite_monitored_mobs
+	if(!length(nanite_hosts))
+		return GLOB.suit_sensors_list
+	return GLOB.suit_sensors_list | nanite_hosts
+
 /datum/crewmonitor/proc/update_data(z)
 	if(data_by_z["[z]"] && world.time == last_update["[z]"])
 		return data_by_z["[z]"]
@@ -225,10 +231,9 @@ GLOBAL_DATUM_INIT(crewmonitor_command, /datum/crewmonitor/command, new)
 	var/life_status
 	var/list/monitored_levels = SSmapping.get_connected_levels(z)
 
-	for(var/mob/living/carbon/human/H as anything in GLOB.human_list)
-		var/nanite_sensors = FALSE
-		if(H in SSnanites.nanite_monitored_mobs)
-			nanite_sensors = TRUE
+	// Наниты бывают и у нечеловеческих мобов.
+	for(var/mob/living/carbon/human/H in active_sensor_hosts())
+		var/nanite_sensors = (H in SSnanites.nanite_monitored_mobs)
 		// Check if their z-level is correct and if they are wearing a uniform.
 		// Accept H.z==0 as well in case the mob is inside an object.
 		if ((H.z == 0 || (H.z in monitored_levels) || HAS_TRAIT(H, TRAIT_MULTIZ_SUIT_SENSORS)) && istype(H.w_uniform, /obj/item/clothing/under) || nanite_sensors)
@@ -335,7 +340,7 @@ GLOBAL_DATUM_INIT(crewmonitor_command, /datum/crewmonitor/command, new)
 			radio_terminal = terminal
 	if(!length(terminals))
 		return
-	for(var/mob/living/carbon/human/patient as anything in GLOB.human_list)
+	for(var/mob/living/carbon/human/patient in active_sensor_hosts())
 		var/obj/item/clothing/under/uniform = patient.w_uniform
 		var/nanite_sensors = (patient in SSnanites.nanite_monitored_mobs)
 		if(!nanite_sensors && (!istype(uniform) || uniform.has_sensor <= 0 || uniform.sensor_mode < SENSOR_VITALS))

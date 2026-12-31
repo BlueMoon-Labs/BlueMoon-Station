@@ -188,6 +188,8 @@
 	var/last_macro_fix = 0
 	/// Keys currently held
 	var/list/keys_held = list()
+	// Время первого нажатия: автоповтор обновляет keys_held, но не эту диагностику.
+	var/list/keys_pressed_at
 	/// Last initial/repeated movement KeyDown. Native +REP and TGUI repeats lease held movement;
 	/// if focus loss eats KeyUp and the repeats stop, SSinput releases only movement keys.
 	var/last_movement_key_repeat

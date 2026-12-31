@@ -140,6 +140,12 @@
 			return FALSE
 	return ..()
 
+/obj/machinery/door/firedoor/window/CanAllowThrough(atom/movable/mover, turf/target)
+	. = ..()
+	// Пропускаем тело только при шаге вслед за Войдом. Сам по себе захват не даёт пройти сквозь заслонку.
+	if(!. && isliving(mover) && istype(mover.moving_from_pull, /mob/living/simple_animal/voidwalker))
+		return TRUE
+
 /mob/living/simple_animal/voidwalker/UnarmedAttack(atom/target, proximity, intent = a_intent, flags = NONE)
 	if(!proximity || !isturf(loc) || kidnapping || converting_wall)
 		return

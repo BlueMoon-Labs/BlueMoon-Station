@@ -37,8 +37,11 @@
 	var/datum/ui_state/state = null
 	/// If the window should update
 	var/needs_update = FALSE
-	/// md5 последнего частичного обновления: такое же повторно клиенту не шлём.
-	var/last_update_digest
+	/// JSON последнего частичного обновления: такое же повторно клиенту не шлём.
+	/// Сравнение до url_encode отсекает сборку повторной нагрузки, которая всё равно не уйдёт.
+	var/last_update_json
+	/// Длина уже собранного сообщения последнего частичного обновления, для учёта неотправленных повторов.
+	var/last_update_length = 0
 	// Полное обновление после первого ответа окна, если исходные данные успели устареть.
 	var/update_on_ready = FALSE
 	/// Rate limit client refreshes to prevent DoS.
@@ -88,6 +91,9 @@
 	//close() снимал интерфейс с учёта только когда окно уже было выдано, а
 	//любой другой путь к qdel оставлял мертвеца в трёх списках подсистемы
 	SStgui.unregister_ui(src)
+	// Кэш последней нагрузки держит строку JSON; ушедший в пул интерфейс не должен её утаскивать.
+	last_update_json = null
+	last_update_length = 0
 	if(window?.locked_by == src)
 		window.release_lock()
 	window = null
@@ -337,18 +343,24 @@
 
 /// Полное обновление несёт свои данные: следующее частичное, даже равное прошлому частичному, уже не повтор.
 /datum/tgui/proc/send_full_payload(list/payload)
-	last_update_digest = null
+	last_update_json = null
+	last_update_length = 0
 	window.send_message("update", payload)
 
 /// Частичное обновление без static_data. Повтор уже отправленного не уходит: фронтенд сливает данные поверх прежних,
 /// и та же нагрузка ничего бы не поменяла. TRUE, если сообщение ушло.
 /datum/tgui/proc/send_partial_update(list/payload)
-	var/message = TGUI_CREATE_MESSAGE("update", payload)
-	var/digest = md5(message)
-	if(digest == last_update_digest)
-		note_tgui_traffic("[interface]/update", length(message), skipped = TRUE)
+	// Сначала кодируем JSON и сравниваем с прошлым: url_encode и сборка сообщения для
+	// повторов - самая крупная статья недатумных аллокаций раунда (5.8 ГБ трафика tgui),
+	// хотя 2.4 ГБ из него всё равно выбрасывались как повторы. Точное сравнение JSON
+	// эквивалентно прежнему сравнению md5 уже собранного сообщения, но без него.
+	var/json = json_encode(payload)
+	if(!isnull(last_update_json) && json == last_update_json)
+		note_tgui_traffic("[interface]/update", last_update_length, skipped = TRUE)
 		return FALSE
-	last_update_digest = digest
+	var/message = "%7b%22type%22%3a%22update%22%2c%22payload%22%3a[url_encode(json)]%7d"
+	last_update_json = json
+	last_update_length = length(message)
 	window.send_built_message("update", payload, message)
 	return TRUE
 
@@ -514,7 +526,8 @@
 	switch(type)
 		if("ready", "pingReply")
 			if(type == "ready")
-				last_update_digest = null
+				last_update_json = null
+				last_update_length = 0
 			var/refresh = update_on_ready || (type == "ready" && initialized)
 			initialized = TRUE
 			update_on_ready = FALSE

@@ -53,7 +53,7 @@
 
 	var/x_offset = 5
 	var/current = 0
-	for(var/B in stored_ammo)
+	for(var/B in ammo_list())
 		var/obj/item/ammo_casing/mws_batt/batt = B
 		var/mutable_appearance/cap = mutable_appearance(icon, "[initial(icon_state)]_cap", color = batt.type_color)
 		cap.pixel_x = current * x_offset //Caps don't need a pixel_y offset

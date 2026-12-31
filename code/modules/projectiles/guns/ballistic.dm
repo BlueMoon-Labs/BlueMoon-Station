@@ -265,7 +265,7 @@
 // Sawing guns related proc
 /obj/item/gun/ballistic/proc/blow_up(mob/user)
 	. = 0
-	for(var/obj/item/ammo_casing/AC in magazine.stored_ammo)
+	for(var/obj/item/ammo_casing/AC as anything in magazine.ammo_list())
 		if(AC.BB && process_fire(user, user, FALSE))
 			. = 1
 

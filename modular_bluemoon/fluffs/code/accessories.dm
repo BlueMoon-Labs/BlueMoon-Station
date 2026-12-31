@@ -620,3 +620,34 @@
 		"Houston" = list("icon_state" = "houston_special_coat", "item_state" = "houston_special_coat"),
 		"Fluffy Houston" = list("icon_state" = "fluffy_houston_special_coat", "item_state" = "fluffy_houston_special_coat"),
 	)
+
+/obj/item/modkit/tan_webbing
+	name = "Tan webbing"
+	desc = "Набор для перекраски разгрузки или военного пояса в песочный цвет."
+	fromitem = list(
+		/obj/item/storage/belt/security/webbing,
+		/obj/item/storage/belt/military
+	)
+
+/obj/item/modkit/tan_webbing/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
+	if(istype(target, /obj/item/storage/belt/military))
+		product = /obj/item/storage/belt/military/tan_webbing
+	else
+		product = /obj/item/storage/belt/security/webbing/tan_webbing
+	return ..()
+
+/obj/item/storage/belt/security/webbing/tan_webbing
+	name = "Tan webbing"
+	desc = "Обычная разгрузка песочного цвета."
+	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/accessories.dmi'
+	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/accessories.dmi'
+	icon_state = "tan_webbing"
+	item_state = "tan_webbing"
+
+/obj/item/storage/belt/military/tan_webbing
+	name = "Tan webbing"
+	desc = "Обычный военный пояс песочного цвета."
+	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/accessories.dmi'
+	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/accessories.dmi'
+	icon_state = "tan_webbing"
+	item_state = "tan_webbing"

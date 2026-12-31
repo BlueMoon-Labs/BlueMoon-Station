@@ -88,15 +88,9 @@
 	if(istype(hostile_mob) && hostile_mob.search_objects && length(hostile_mob.wanted_objects))
 		potential_targets |= find_wanted_objects(hostile_mob, target_scan_range, pack_scan, !targeting_strategy.ignores_sight(hostile_mob))
 
-	//враждебные машины: сразу только текущий z-бакет вместо глобального скана
-	var/turf/perception_turf = get_turf(perception)
-	if(perception_turf && perception_turf.z <= length(GLOB.hostile_machines_by_zlevel))
-		for(var/atom/hostile_machine as anything in GLOB.hostile_machines_by_zlevel[perception_turf.z])
-			var/turf/machine_turf = get_turf(hostile_machine)
-			if(!machine_turf)
-				continue
-			if(get_dist(perception, hostile_machine) > target_scan_range)
-				continue
+	// При заторе радиус поиска уже радиуса агрессии, поэтому проверяем его до скоринга.
+	for(var/atom/hostile_machine as anything in SSspatial_grid.orthogonal_range_search(perception, SPATIAL_GRID_CONTENTS_TYPE_HOSTILE_MACHINES, target_scan_range))
+		if(!QDELETED(hostile_machine) && get_dist(perception, hostile_machine) <= target_scan_range)
 			potential_targets += hostile_machine
 
 	if(!length(potential_targets))

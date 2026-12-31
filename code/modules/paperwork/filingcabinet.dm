@@ -65,19 +65,20 @@
 		return ..()
 
 
-/obj/structure/filingcabinet/ui_interact(mob/user)
-	. = ..()
-	if(contents.len <= 0)
-		to_chat(user, "<span class='notice'>[src] is empty.</span>")
-		return
+/obj/structure/filingcabinet/ui_interact(mob/user, datum/tgui/ui)
+	open_simple_menu(user, ui, name)
 
-	var/dat = "<center><table>"
-	var/i
-	for(i=contents.len, i>=1, i--)
-		var/obj/item/P = contents[i]
-		dat += "<tr><td><a href='?src=[REF(src)];retrieve=[REF(P)]'>[P.name]</a></td></tr>"
-	dat += "</table></center>"
-	user << browse("<html><head><meta http-equiv='Content-Type' content='text/html; charset=utf-8'><title>[name]</title></head><body>[dat]</body></html>", "window=filingcabinet;size=350x300")
+/obj/structure/filingcabinet/ui_state(mob/user)
+	if(ismonkey(user))
+		return GLOB.physical_state
+	return ..()
+
+/obj/structure/filingcabinet/ui_data(mob/user)
+	var/list/rows = list()
+	for(var/index = contents.len, index >= 1, index--)
+		var/obj/item/item = contents[index]
+		rows += list(tgui_menu_row(item.name, null, list(tgui_menu_button("Взять", "retrieve", list("ref" = REF(item))))))
+	return list("sections" = list(tgui_menu_section("Содержимое", rows)))
 
 
 /obj/structure/filingcabinet/attack_tk(mob/user)
@@ -99,18 +100,19 @@
 	to_chat(user, "<span class='notice'>You find nothing in [src].</span>")
 
 
-/obj/structure/filingcabinet/Topic(href, href_list)
+/obj/structure/filingcabinet/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(..())
+		return
 	if(!usr.canUseTopic(src, BE_CLOSE, ismonkey(usr), FALSE)) //, !iscyborg(usr)))
 		return
-	if(href_list["retrieve"])
-		usr << browse("", "window=filingcabinet") // Close the menu
-
-		var/obj/item/P = locate(href_list["retrieve"]) in src //contents[retrieveindex]
+	if(action == "retrieve")
+		var/obj/item/P = locate(params["ref"]) in src
 		if(istype(P) && in_range(src, usr))
 			usr.put_in_hands(P)
 			updateUsrDialog()
 			icon_state = "[initial(icon_state)]-open"
 			addtimer(VARSET_CALLBACK(src, icon_state, initial(icon_state)), 5)
+			return TRUE
 
 
 /*

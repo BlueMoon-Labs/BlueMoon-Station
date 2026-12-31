@@ -17,26 +17,26 @@ export const TransferValve = (props) => {
       <Window.Content>
         <Section>
           <LabeledList>
-            <LabeledList.Item label="Valve Status">
+            <LabeledList.Item label="Состояние клапана">
               <Button
                 icon={valve ? "unlock" : "lock"}
-                content={valve ? "Open" : "Closed"}
+                content={valve ? "Открыт" : "Закрыт"}
                 disabled={!tank_one || !tank_two}
                 onClick={() => act('toggle')} />
             </LabeledList.Item>
           </LabeledList>
         </Section>
         <Section
-          title="Valve Attachment"
+          title="Устройство управления"
           buttons={(
             <Button
-              content="Configure"
+              content="Настроить"
               icon={"cog"}
               disabled={!attached_device}
               onClick={() => act('device')} />
           )}>
           <LabeledList>
-            <LabeledList.Item label="Attachment">
+            <LabeledList.Item label="Устройство">
               {attached_device ? (
                 <Button
                   icon={"eject"}
@@ -45,15 +45,15 @@ export const TransferValve = (props) => {
                   onClick={() => act('remove_device')} />
               ) : (
                 <Box color="average">
-                  No Assembly
+                  Не установлено
                 </Box>
               )}
             </LabeledList.Item>
           </LabeledList>
         </Section>
-        <Section title="Attachment One">
+        <Section title="Первый баллон">
           <LabeledList>
-            <LabeledList.Item label="Attachment">
+            <LabeledList.Item label="Баллон">
               {tank_one ? (
                 <Button
                   icon={"eject"}
@@ -62,15 +62,15 @@ export const TransferValve = (props) => {
                   onClick={() => act('tankone')} />
               ) : (
                 <Box color="average">
-                  No Tank
+                  Не установлен
                 </Box>
               )}
             </LabeledList.Item>
           </LabeledList>
         </Section>
-        <Section title="Attachment Two">
+        <Section title="Второй баллон">
           <LabeledList>
-            <LabeledList.Item label="Attachment">
+            <LabeledList.Item label="Баллон">
               {tank_two ? (
                 <Button
                   icon={"eject"}
@@ -79,7 +79,7 @@ export const TransferValve = (props) => {
                   onClick={() => act('tanktwo')} />
               ) : (
                 <Box color="average">
-                  No Tank
+                  Не установлен
                 </Box>
               )}
             </LabeledList.Item>

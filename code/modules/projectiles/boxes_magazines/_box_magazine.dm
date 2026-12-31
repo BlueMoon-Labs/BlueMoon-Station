@@ -109,15 +109,28 @@
 			material_amount /= max_ammo
 			LAZYSET(bullet_cost, material, material_amount)
 	if(!start_empty)
+		// Как в S.P.L.U.R.T-tgs: храним пути гильз, а объекты и снаряды создаём
+		// при первом реальном обращении через ammo_list()/get_round().
 		for(var/i = 1, i <= max_ammo, i++)
-			stored_ammo += new ammo_type(src)
+			stored_ammo += ammo_type
 	update_icon()
+
+/// Материализует ленивые пути гильз в объекты и возвращает копию списка.
+/obj/item/ammo_box/proc/ammo_list()
+	for(var/i in 1 to length(stored_ammo))
+		var/entry = stored_ammo[i]
+		if(ispath(entry))
+			stored_ammo[i] = new entry(src)
+	return stored_ammo.Copy()
 
 /// Casings live inside us, so every remaining round is a hard reference back to
 /// the box. Leaving them behind means a qdeleted magazine can never soft-GC and
 /// always costs a hard delete - which internal magazines pay on every gun death.
 /obj/item/ammo_box/Destroy()
-	for(var/obj/item/ammo_casing/casing as anything in stored_ammo)
+	for(var/entry as anything in stored_ammo)
+		if(ispath(entry))
+			continue
+		var/obj/item/ammo_casing/casing = entry
 		if(QDELETED(casing))
 			continue
 		if(casing.loc == src)
@@ -132,12 +145,14 @@
 /obj/item/ammo_box/proc/get_round(keep = 0)
 	if (!stored_ammo.len)
 		return null
-	else
-		var/b = stored_ammo[stored_ammo.len]
-		stored_ammo -= b
-		if (keep)
-			stored_ammo.Insert(1,b)
-		return b
+	var/b = stored_ammo[stored_ammo.len]
+	if(ispath(b))
+		b = new b(src)
+		stored_ammo[stored_ammo.len] = b
+	stored_ammo -= b
+	if (keep)
+		stored_ammo.Insert(1,b)
+	return b
 
 /// Калибр магазина и гильзы может быть как строкой, так и списком калибров
 /// (например, револьверные барабаны). Пустой список трактуется как «калибр не задан»,
@@ -206,7 +221,10 @@
 
 	//for accessibles magazines (e.g internal ones) when full, start replacing spent ammo
 	else if(replace_spent)
-		for(var/obj/item/ammo_casing/AC in stored_ammo)
+		for(var/entry as anything in stored_ammo)
+			if(ispath(entry))
+				continue
+			var/obj/item/ammo_casing/AC = entry
 			if(!AC.BB)//found a spent ammo
 				stored_ammo -= AC
 				AC.forceMove(get_turf(src.loc))
@@ -238,7 +256,7 @@
 		return
 	if(istype(A, /obj/item/ammo_box))
 		var/obj/item/ammo_box/AM = A
-		for(var/obj/item/ammo_casing/AC in AM.stored_ammo)
+		for(var/obj/item/ammo_casing/AC as anything in AM.ammo_list())
 			var/did_load = give_round(AC, replace_spent)
 			if(did_load)
 				AM.stored_ammo -= AC
@@ -298,11 +316,12 @@
 
 /obj/item/ammo_box/magazine/proc/empty_magazine()
 	var/turf_mag = get_turf(src)
-	for(var/obj/item/ammo_casing/ammo as anything in stored_ammo)
+	for(var/obj/item/ammo_casing/ammo as anything in ammo_list())
+		if(QDELETED(ammo))
+			continue
 		ammo.forceMove(turf_mag)
 		stored_ammo -= ammo
-		if(istype(ammo))
-			ammo.bounce_away(isnull(ammo.BB))
+		ammo.bounce_away(isnull(ammo.BB))
 
 /obj/item/ammo_box/magazine/handle_atom_del(atom/A)
 	stored_ammo -= A

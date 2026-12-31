@@ -315,7 +315,7 @@
 		alternate_magazine = new mag_type(src)
 
 /obj/item/gun/ballistic/shotgun/automatic/dual_tube/attack_self(mob/living/user)
-	if(!chambered && magazine.contents.len)
+	if(!chambered && magazine.ammo_count())
 		pump()
 	else
 		toggle_tube(user)

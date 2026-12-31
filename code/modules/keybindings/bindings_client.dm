@@ -53,7 +53,13 @@
 	// run its bindings and only needs to renew the movement lease.
 	if(was_held)
 		return
-	if(movement && !was_held && !(next_move_dir_sub & movement) && !keys_held["Ctrl"])
+	LAZYSET(keys_pressed_at, _key, world.time)
+	if(length(keys_held) == 1 && !(src in SSinput.active_clients))
+		// После простоя берём границу текущего тика, не сокращая действующий штраф.
+		if(mob?.focus && move_delay < world.time)
+			move_delay = world.time
+		SSinput.active_clients += src
+	if(movement && !(next_move_dir_sub & movement) && !keys_held["Ctrl"])
 		next_move_dir_add |= movement
 
 	// Client-level keybindings are ones anyone should be able to do at any time
@@ -134,6 +140,7 @@
 	if(!was_held)
 		return
 	keys_held -= _key
+	LAZYREMOVE(keys_pressed_at, _key)
 	last_activity = world.time
 	var/movement = movement_keys[_key]
 	if(movement && was_held && !(next_move_dir_add & movement))
@@ -156,13 +163,10 @@
 	mob?.focus?.key_up(_key, src)
 	mob?.update_mouse_pointer()
 
-// Called every game tick
+// SSinput передаёт только клиентов с зажатыми клавишами или отложенным направлением.
 /client/keyLoop()
-	if(!length(keys_held) && !next_move_dir_add && !next_move_dir_sub)
-		if(mob?.focus)
-			move_delay = keybindings_idle_move_delay(move_delay, world.time, world.tick_lag)
-		return
-	release_expired_movement_keys()
+	if(!isnull(last_movement_key_repeat) && world.time >= last_movement_key_repeat + MOVEMENT_KEY_REPEAT_TIMEOUT)
+		release_expired_movement_keys()
 	holder?.keyLoop(src)
 	mob?.focus?.keyLoop(src)
 

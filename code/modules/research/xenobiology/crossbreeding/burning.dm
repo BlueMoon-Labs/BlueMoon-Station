@@ -374,7 +374,7 @@ Burning extracts:
 	if(!on || !pictures_left || !isturf(target.loc))
 		return
 	if(!used) //refilling the film does not refill the timestop
-		new /obj/effect/timestop(get_turf(target), 2, 50, list(user))
+		new /obj/effect/timestop/sepia(get_turf(target), null, null, list(user))
 		used = TRUE
 		desc = "Этот фотоаппарат знавал лучшие времена."
 	return ..()
